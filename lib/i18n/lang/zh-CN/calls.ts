@@ -81,6 +81,8 @@ export const zhCN: Translation<typeof en> = {
   "notice.left": "{name} 离开了通话",
   "notice.hand": "{name} 举手了",
   "notice.mutedYou": "{name} 将你静音了",
+  "notice.loweredYou": "{name} 放下了你的手",
+  "notice.loweredYouLine": "放下了你的手",
   "tile.mute": "将 {name} 静音",
   "tile.message": "给 {name} 发消息",
   "participants.open": "参与者",
@@ -187,6 +189,24 @@ export const zhCN: Translation<typeof en> = {
   "request.approveName": "允许 {name} 进入",
   "request.denyName": "不允许 {name} 进入",
   "request.approveAll": "全部批准",
+  "request.admitAll_one": "让 {count} 人进入",
+  "request.admitAll_other": "让全部 {count} 人进入",
+  "request.admitted_one": "已让 {count} 人进入",
+  "request.admitted_other": "已让 {count} 人进入",
+  "lock.title": "锁定此通话",
+  "lock.sub": "新的人无法加入，也无法请求加入。正在等待的人仍可放行。",
+  "lock.on": "通话已锁定",
+  "lock.onLine": "新的人无法加入",
+  "lock.unlock": "解锁",
+  "lock.done": "通话已锁定，新的人无法加入。",
+  "lock.undone": "通话已解锁",
+  "guestCheck.open": "核对名称",
+  "guestCheck.openName": "核对 {name} 的名称",
+  "guestCheck.title": "核对 {name}",
+  "guestCheck.typed": "对方输入的名称",
+  "guestCheck.none": "访客没有 Parley 账号，所以没人核对过这个名称。如果你认识对方，再让其进入。",
+  "guestCheck.lookalike": "这个名称看起来像你在 Parley 上认识的 {contact}。对方本人会用自己的账号加入，而不是以访客身份。放这个人进入之前，请先向对方确认。",
+  "guestCheck.mixed": "这个名称混用了不同文字的字母，可能让一个名称看起来像另一个。",
   "request.more_one": "还有 {count} 人在等待",
   "request.more_other": "还有 {count} 人在等待",
   "participants.waiting": "等待加入",
@@ -260,6 +280,7 @@ export const zhCN: Translation<typeof en> = {
   "control.speakerOn": "打开扬声器",
   "control.speakerOff": "关闭扬声器",
   "control.pip": "画中画",
+  "pip.close": "关闭画中画",
   "control.shareScreen": "共享屏幕",
   "control.stopSharing": "停止共享",
   "control.cancel": "取消通话",
@@ -290,6 +311,43 @@ export const zhCN: Translation<typeof en> = {
   "link.voiceTitle": "语音通话链接",
   "link.explain_one": "任何登录 Parley 并拥有此链接的人都可以加入通话，最多同时 {count} 人。链接 24 小时内有效，或在你撤销之前有效。",
   "link.explain_other": "任何登录 Parley 并拥有此链接的人都可以加入通话，最多同时 {count} 人。链接 24 小时内有效，或在你撤销之前有效。",
+  "link.explainChoose_one": "任何拥有链接的人都可以加入通话，同一时间最多 {count} 人。链接在你选择的时长内有效，或在你撤销之前有效。",
+  "link.explainChoose_other": "任何拥有链接的人都可以加入通话，同一时间最多 {count} 人。链接在你选择的时长内有效，或在你撤销之前有效。",
+  "link.lasts": "有效期",
+  "link.lastsDay": "1 天",
+  "link.lastsWeek": "1 周",
+  "link.lastsUntil": "到指定日期",
+  "link.lastsScheduled": "无论选哪个，链接都会在通话结束后几小时内继续有效。",
+  "link.schedule": "预约通话",
+  "link.scheduleSub": "设定开始时间。你会收到提醒，拥有链接的人可以把它添加到自己的日历。",
+  "link.remindLabel": "提醒我",
+  "link.startPast": "该时间已过。请选择更晚的时间。",
+  "link.createScheduled": "创建预约链接",
+  "link.statusStopped": "已过期，无法再使用。",
+  "link.statusWorksOn_one": "有效至 {date} {time}，最多 {count} 人",
+  "link.statusWorksOn_other": "有效至 {date} {time}，最多 {count} 人",
+  "link.detailWorksOn": "有效至 {date}",
+  "link.detailStarts": "{when} 开始",
+  "link.startsAt": "通话开始时间",
+  "link.startedAt": "通话已开始",
+  "link.calendarVideo": "与 {name} 的 Parley 视频通话",
+  "link.calendarVoice": "与 {name} 的 Parley 语音通话",
+  "link.calendarVideoMine": "Parley 视频通话",
+  "link.calendarVoiceMine": "Parley 语音通话",
+  "link.calendarNote": "到时间后，请通过通话链接加入。",
+  "link.calendarPrivacy": "“添加到日历”会把通话时间（以及此设备上有的话，通话链接）发送到你选择的日历。提醒保留在 Parley 中，并为你自己的设备加密。",
+  "link.remindVideo": "{name} 的视频通话",
+  "link.remindVoice": "{name} 的语音通话",
+  "link.remindMineVideo": "你的视频通话",
+  "link.remindMineVoice": "你的语音通话",
+  "lobby.noteVoiceOn": "你将开启麦克风加入。链接有效至 {date} {time}。",
+  "lobby.noteVideoOn": "你将开启麦克风和摄像头加入。链接有效至 {date} {time}。",
+  "lobby.expiredAny": "此链接已失效。请向 {name} 索取新链接。",
+  "lobby.expiredAnyAnon": "此链接已失效。请向发送者索取新链接。",
+  "lobby.startsTitle": "通话开始时间",
+  "lobby.startsSoon": "你可以现在加入，等待其他人。",
+  "lobby.locked": "{name} 已锁定此通话。目前新的人无法加入。",
+  "lobby.joinNow": "立即加入",
   "link.create": "创建链接",
   "link.creating": "正在创建…",
   "link.copied": "链接已复制",
@@ -539,62 +597,4 @@ export const zhCN: Translation<typeof en> = {
   "native.ongoingVoice": "进行中的语音通话",
   "native.ongoingVideo": "进行中的视频通话",
   "native.channel": "进行中的通话",
-  "notice.loweredYou": "{name} lowered your hand", // en
-  "notice.loweredYouLine": "Lowered your hand", // en
-  "request.admitAll_one": "Let {count} in", // en
-  "request.admitAll_other": "Let all {count} in", // en
-  "request.admitted_one": "Let {count} person in", // en
-  "request.admitted_other": "Let {count} people in", // en
-  "lock.title": "Lock this call", // en
-  "lock.sub": "Nobody new can join or ask to join. People waiting can still be let in.", // en
-  "lock.on": "Call locked", // en
-  "lock.onLine": "Nobody new can join", // en
-  "lock.unlock": "Unlock", // en
-  "lock.done": "Call locked. Nobody new can join.", // en
-  "lock.undone": "Call unlocked", // en
-  "guestCheck.open": "Check name", // en
-  "guestCheck.openName": "Check {name}’s name", // en
-  "guestCheck.title": "Check {name}", // en
-  "guestCheck.typed": "Name they typed", // en
-  "guestCheck.none": "Guests have no Parley account, so nobody has checked this name. Let them in if you know who they are.", // en
-  "guestCheck.lookalike": "This looks like {contact}, someone you know on Parley. They would join with their own account, not as a guest. Check with them before you let this person in.", // en
-  "guestCheck.mixed": "This name mixes letters from different alphabets, which can make one name look like another.", // en
-  "link.explainChoose_one": "Anyone who has the link can join the call, up to {count} person at a time. It works for as long as you choose, or until you revoke it.", // en
-  "link.explainChoose_other": "Anyone who has the link can join the call, up to {count} people at a time. It works for as long as you choose, or until you revoke it.", // en
-  "link.lasts": "Works for", // en
-  "link.lastsDay": "1 day", // en
-  "link.lastsWeek": "1 week", // en
-  "link.lastsUntil": "Until a date", // en
-  "link.lastsScheduled": "It keeps working until a few hours after the call, whatever you pick.", // en
-  "link.schedule": "Schedule the call", // en
-  "link.scheduleSub": "Set when it starts. You get a reminder, and anyone with the link can add it to their calendar.", // en
-  "link.remindLabel": "Remind me", // en
-  "link.startPast": "That time has passed. Pick a later one.", // en
-  "link.createScheduled": "Create scheduled link", // en
-  "link.statusStopped": "Expired. It doesn’t work anymore.", // en
-  "link.statusWorksOn_one": "Works until {date}, {time}, up to {count} person", // en
-  "link.statusWorksOn_other": "Works until {date}, {time}, up to {count} people", // en
-  "link.detailWorksOn": "works until {date}", // en
-  "link.detailStarts": "starts {when}", // en
-  "link.startsAt": "Call starts", // en
-  "link.startedAt": "Call started", // en
-  "link.calendarVideo": "Parley video call with {name}", // en
-  "link.calendarVoice": "Parley voice call with {name}", // en
-  "link.calendarVideoMine": "Parley video call", // en
-  "link.calendarVoiceMine": "Parley voice call", // en
-  "link.calendarNote": "Join from the call link when it’s time.", // en
-  "link.calendarPrivacy": "Add to calendar sends the call’s time, and its link when this device has it, to the calendar you pick. The reminder stays in Parley, sealed for your own devices.", // en
-  "link.remindVideo": "{name}’s video call", // en
-  "link.remindVoice": "{name}’s voice call", // en
-  "link.remindMineVideo": "Your video call", // en
-  "link.remindMineVoice": "Your voice call", // en
-  "lobby.noteVoiceOn": "You’ll join with your microphone on. The link works until {date}, {time}.", // en
-  "lobby.noteVideoOn": "You’ll join with your microphone and camera on. The link works until {date}, {time}.", // en
-  "lobby.expiredAny": "This link has stopped working. Ask {name} for a new one.", // en
-  "lobby.expiredAnyAnon": "This link has stopped working. Ask whoever sent it for a new one.", // en
-  "lobby.startsTitle": "Call starts", // en
-  "lobby.startsSoon": "You can join now and wait for the others.", // en
-  "lobby.locked": "{name} has locked this call. Nobody new can join right now.", // en
-  "lobby.joinNow": "Join now", // en
-  "pip.close": "Close picture in picture", // en
 };

@@ -184,6 +184,12 @@ export const zu: Translation<typeof en> = {
   "nav.newChat": "Qala ingxoxo entsha",
   "connection.connecting": "Iyaxhuma…",
   "connection.waiting": "Ilinde inethiwekhi",
+  "connection.queued_one": "{count} ilindele ukuthunyelwa",
+  "connection.queued_other": "{count} zilindele ukuthunyelwa",
+  "waiting.title": "Kulindele ukuthunyelwa",
+  "waiting.note": "Lokhu kuzohamba kuphela, ngalolu hlelo, kungekudala nje lapho i-Parley ifinyelela kunethiwekhi. Izithombe, imilayezo yezwi namafayela kulinda kubethelwe kule divayisi.",
+  "waiting.none": "Konke kuthunyelwe.",
+  "waiting.clock": "Kuyalinda",
   "connection.back": "Ixhunyiwe",
   "update.ready": "Isibuyekezo sesilungile",
   "update.restart": "Qala kabusha",
@@ -204,6 +210,7 @@ export const zu: Translation<typeof en> = {
   "alert.newMessage": "Umlayezo omusha",
   "alert.mentioned": "{name} ukubhekisele engxoxweni {chat}",
   "alert.fromSender": "{name}: {text}", // en
+  "alert.forAccount": "{title} · {account}", // en
   "refreshed": "Usubekile",
   "search.archived": "Sesha izingxoxo ezigcinwe",
   "search.messages": "Imilayezo",
@@ -341,11 +348,4 @@ export const zu: Translation<typeof en> = {
   "labels.none": "Awukabi nawo amalebula. Yenza ilebula, bese uyifaka kule ngxoxo.",
   "labels.new": "Ilebula entsha",
   "labels.saved": "Amalebula agciniwe",
-  "alert.forAccount": "{title} · {account}", // en
-  "connection.queued_one": "{count} to send", // en
-  "connection.queued_other": "{count} to send", // en
-  "waiting.title": "Waiting to send", // en
-  "waiting.note": "These go by themselves, in this order, as soon as Parley can reach the network. Photos, voice messages and files wait sealed on this device.", // en
-  "waiting.none": "Everything has been sent.", // en
-  "waiting.clock": "Waiting", // en
 };

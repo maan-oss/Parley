@@ -184,6 +184,12 @@ export const ml: Translation<typeof en> = {
   "nav.newChat": "പുതിയ ചാറ്റ് തുടങ്ങുക",
   "connection.connecting": "ബന്ധിപ്പിക്കുന്നു…",
   "connection.waiting": "നെറ്റ്‌വർക്കിനായി കാത്തിരിക്കുന്നു",
+  "connection.queued_one": "അയയ്ക്കാൻ {count}",
+  "connection.queued_other": "അയയ്ക്കാൻ {count}",
+  "waiting.title": "അയയ്ക്കാൻ കാത്തിരിക്കുന്നു",
+  "waiting.note": "Parley-ക്ക് നെറ്റ്‌വർക്ക് ലഭിക്കുന്ന ഉടൻ ഇവ തനിയെ, ഇതേ ക്രമത്തിൽ പോകും. ഫോട്ടോകൾ, വോയ്സ് സന്ദേശങ്ങൾ, ഫയലുകൾ എന്നിവ ഈ ഉപകരണത്തിൽ എൻക്രിപ്റ്റ് ചെയ്ത് കാത്തിരിക്കുന്നു.",
+  "waiting.none": "എല്ലാം അയച്ചുകഴിഞ്ഞു.",
+  "waiting.clock": "കാത്തിരിക്കുന്നു",
   "connection.back": "ബന്ധിപ്പിച്ചു",
   "update.ready": "അപ്‌ഡേറ്റ് തയ്യാർ",
   "update.restart": "റീസ്റ്റാർട്ട്",
@@ -204,6 +210,7 @@ export const ml: Translation<typeof en> = {
   "alert.newMessage": "പുതിയ സന്ദേശം",
   "alert.mentioned": "{chat} ൽ {name} നിങ്ങളെ പരാമർശിച്ചു",
   "alert.fromSender": "{name}: {text}", // en
+  "alert.forAccount": "{title} · {account}", // en
   "refreshed": "പുതുക്കിയിരിക്കുന്നു",
   "search.archived": "ആർക്കൈവ് ചെയ്ത ചാറ്റുകളിൽ തിരയുക",
   "search.messages": "സന്ദേശങ്ങൾ",
@@ -341,11 +348,4 @@ export const ml: Translation<typeof en> = {
   "labels.none": "നിങ്ങൾക്ക് ഇതുവരെ ലേബലുകളൊന്നുമില്ല. ഒന്ന് ഉണ്ടാക്കിയ ശേഷം ഈ ചാറ്റിൽ ഇടുക.",
   "labels.new": "പുതിയ ലേബൽ",
   "labels.saved": "ലേബലുകൾ സേവ് ചെയ്തു",
-  "alert.forAccount": "{title} · {account}", // en
-  "connection.queued_one": "{count} to send", // en
-  "connection.queued_other": "{count} to send", // en
-  "waiting.title": "Waiting to send", // en
-  "waiting.note": "These go by themselves, in this order, as soon as Parley can reach the network. Photos, voice messages and files wait sealed on this device.", // en
-  "waiting.none": "Everything has been sent.", // en
-  "waiting.clock": "Waiting", // en
 };

@@ -123,9 +123,9 @@ export const es: Translation<typeof en> = {
   "mine.retryLabel": "Mi estado: un estado no se envió. Reintentar",
   "mine.discard": "Descartar el estado que no se envió",
   "time.justNow": "Ahora mismo",
-  "time.dayAt": "{day}, {time}", // en
+  "time.dayAt": "{day} a las {time}",
   "compose.close": "Cerrar sin compartir",
-  "compose.emoji": "Emoji", // en
+  "compose.emoji": "Emojis",
   "compose.font": "Fuente: {name}",
   "compose.backgrounds": "Fondos",
   "bg.teal": "Verde azulado",

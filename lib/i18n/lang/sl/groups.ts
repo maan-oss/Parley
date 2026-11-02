@@ -33,6 +33,13 @@ export const sl: Translation<typeof en> = {
   "community.about": "O čem je? (neobvezno)",
   "community.description": "Opis",
   "community.note": "Postanete njen skrbnik. Samo skrbniki lahko objavljajo v njenem kanalu za obvestila.",
+  "community.listed": "Prikaži v razdelku Odkrij",
+  "community.listedOff": "Zasebna. Pridružijo se lahko samo osebe, ki jih dodate, njeno ime in opis pa sta šifrirana od konca do konca.",
+  "community.listedOn": "Najde jo lahko vsak in se ji pridruži, zato njeno ime in opis nista šifrirana.",
+  "community.sealedName": "Skupnost",
+  "community.privateNote": "Zasebna · šifrirana od konca do konca",
+  "community.addMembers": "Dodaj člane",
+  "community.addMembersSub": "Iz podatkov o obvestilih",
   "community.create": "Ustvari skupnost",
   "community.ready": "{name} je pripravljena",
   "community.yours": "Vaše skupnosti",
@@ -64,6 +71,27 @@ export const sl: Translation<typeof en> = {
   "community.leave": "Zapusti",
   "community.leaveTitle": "Zapusti skupnost",
   "community.join": "Pridruži se skupnosti",
+  "community.edit": "Uredi skupnost",
+  "community.saving": "Shranjevanje…",
+  "community.saved": "Skupnost posodobljena",
+  "community.noKey": "Ta naprava še ne more odpreti ključa skupnosti. Odprite obvestila skupnosti in poskusite znova.",
+  "community.manage": "Upravljanje skupin",
+  "community.manageSub": "Dodajte skupine, katerih skrbnik ste, ali skupine odstranite",
+  "community.manageNote": "Člani skupine vidijo vrstico, ko se pridruži skupnosti ali jo zapusti. V skupnost se pridružijo sami.",
+  "community.inThis_one": "{count} skupina v tej skupnosti",
+  "community.inThis_other": "{count} skupin v tej skupnosti",
+  "community.inThis_two": "{count} skupini v tej skupnosti",
+  "community.inThis_few": "{count} skupine v tej skupnosti",
+  "community.yourGroups": "Vaše skupine, ki jih lahko dodate",
+  "community.noneToAdd": "Tukaj so prikazane skupine, katerih skrbnik ste in niso v skupnosti.",
+  "community.add": "Dodaj",
+  "community.remove": "Odstrani",
+  "community.addName": "Dodaj „{name}“ v skupnost",
+  "community.removeName": "Odstrani „{name}“ iz skupnosti",
+  "community.added": "Dodano: {name}",
+  "community.removed": "Odstranjeno: {name}",
+  "community.upcoming": "Kmalu v tej skupnosti",
+  "community.announcementsShort": "Obvestila",
   "admin.nameRequired": "Skupina mora imeti ime.",
   "admin.editInfo": "Uredi podatke o skupini",
   "admin.editInfoText": "Spremenite ime, opis in fotografijo skupine.",
@@ -210,30 +238,4 @@ export const sl: Translation<typeof en> = {
   "safety.stay": "Ostani",
   "safety.quiet": "Sporočila skupine ostanejo skrita in brez zvoka, dokler se ne odločite drugače.",
   "safety.left": "Zapustili ste skupino",
-  "community.listed": "List in Discover", // en
-  "community.listedOff": "Private. Only people you add can join, and its name and description are end-to-end encrypted.", // en
-  "community.listedOn": "Anyone can find and join it, so its name and description aren’t encrypted.", // en
-  "community.sealedName": "Community", // en
-  "community.privateNote": "Private · end-to-end encrypted", // en
-  "community.addMembers": "Add members", // en
-  "community.addMembersSub": "From the announcements’ info", // en
-  "community.edit": "Edit community", // en
-  "community.saving": "Saving…", // en
-  "community.saved": "Community updated", // en
-  "community.noKey": "This device can’t open the community’s key yet. Open the community’s announcements, then try again.", // en
-  "community.manage": "Manage groups", // en
-  "community.manageSub": "Add groups you’re an admin of, or take groups out", // en
-  "community.manageNote": "A group’s members see a line when it joins or leaves the community. They join the community themselves.", // en
-  "community.inThis_one": "{count} group in this community", // en
-  "community.inThis_other": "{count} groups in this community", // en
-  "community.yourGroups": "Your groups you can add", // en
-  "community.noneToAdd": "Groups you’re an admin of that aren’t in a community show here.", // en
-  "community.add": "Add", // en
-  "community.remove": "Remove", // en
-  "community.addName": "Add {name} to the community", // en
-  "community.removeName": "Take {name} out of the community", // en
-  "community.added": "Added {name}", // en
-  "community.removed": "Took {name} out", // en
-  "community.upcoming": "Coming up in this community", // en
-  "community.announcementsShort": "Announcements", // en
 };

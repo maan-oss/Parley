@@ -133,7 +133,11 @@ export const sk: Translation<typeof en> = {
   "preview.location": "Poloha",
   "preview.live": "Živá poloha",
   "preview.liveEnded": "Živá poloha skončila",
+  "preview.arrived": "Na mieste",
+  "preview.arrivedAt": "Na mieste: {place}",
   "preview.sticker": "Nálepka",
+  "preview.stickerPack": "Balíček nálepiek",
+  "preview.gif": "GIF", // en
   "preview.message": "Správa",
   "preview.statusMention": "Označenie v aktualizácii",
   "waiting": "Čaká sa na túto správu. Môže to chvíľu trvať.",
@@ -260,6 +264,26 @@ export const sk: Translation<typeof en> = {
   "send.retry": "Skúsiť znova",
   "send.cancel": "Zrušiť nahrávanie",
   "send.progress": "Odosiela sa, {percent}",
+  "send.pause": "Pause upload", // en
+  "send.resume": "Resume upload", // en
+  "send.paused": "Paused", // en
+  "send.waiting": "Waiting for network", // en
+  "send.cancelSend": "Cancel", // en
+  "send.cancelLabel": "Cancel sending {name}", // en
+  "transfer.sizes": "{done} of {total}", // en
+  "transfer.sizesLeft": "{done} of {total} · {left}", // en
+  "transfer.paused": "Paused · {done} of {total}", // en
+  "transfer.waiting": "Waiting for network · {done} of {total}", // en
+  "transfer.secondsLeft_one": "{count} second left", // en
+  "transfer.secondsLeft_other": "{count} seconds left", // en
+  "transfer.minutesLeft_one": "{count} min left", // en
+  "transfer.minutesLeft_other": "{count} min left", // en
+  "transfer.hoursLeft_one": "About {count} hour left", // en
+  "transfer.hoursLeft_other": "About {count} hours left", // en
+  "transfer.pauseDownload": "Pause download", // en
+  "transfer.resumeDownload": "Resume download", // en
+  "transfer.cancelDownload": "Cancel download", // en
+  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
   "voice.holdHint": "Podržte na nahrávanie, pustite na odoslanie",
   "voice.slideCancel": "Posunutím zrušíte",
   "voice.lockHint": "Posunutím hore zamknete",
@@ -337,6 +361,57 @@ export const sk: Translation<typeof en> = {
   "location.pinHint": "Posúvajte mapu, kým špendlík neukazuje na miesto, ktoré chcete odoslať.",
   "location.sendSpot": "Odoslať toto miesto",
   "location.pinned": "Vybrané miesto",
+  "location.liveHintPhone": "Aktualizuje sa približne každých 15 sekúnd, aj keď je Parley zatvorený alebo je vypnutá obrazovka. Počas zdieľania sa zobrazuje upozornenie.",
+  "location.liveHintScreen": "Aktualizuje sa približne každých 15 sekúnd, kým je táto karta otvorená. Počas zdieľania zostáva obrazovka zapnutá.",
+  "location.untilArrive": "Kým nedorazím",
+  "location.shareUntilArrive": "Zdieľať, kým nedorazím",
+  "location.destSearch": "Kam idete?",
+  "location.destHint": "Zadajte miesto alebo adresu. Zdieľanie sa samo zastaví, keď tam dorazíte.",
+  "location.destHintPin": "Zadajte miesto alebo adresu, alebo umiestnite špendlík na mapu. Zdieľanie sa samo zastaví, keď tam dorazíte.",
+  "location.destDropPin": "Umiestniť špendlík na mapu",
+  "location.destPinHint": "Posúvajte mapu, kým špendlík nie je tam, kam idete.",
+  "location.destUseSpot": "Ísť sem",
+  "location.destPinned": "Umiestnený špendlík",
+  "location.destChange": "Zmeniť cieľ",
+  "location.destAway": "{distance} odtiaľto",
+  "location.destHere": "Už ste tam. Vyberte miesto vzdialenejšie ako {distance}.",
+  "location.destStops": "Samo sa zastaví, keď dorazíte, alebo po 8 hodinách.",
+  "location.toGo": "Zostáva {distance}",
+  "location.toGoPlace": "{distance} do cieľa: {place}",
+  "location.heading": "Na ceste: {place}",
+  "location.headingPin": "Na ceste k umiestnenému špendlíku",
+  "location.stopsAtOrUntil": "Zastaví sa po príchode alebo o {time}",
+  "location.arrived": "Na mieste",
+  "location.arrivedAt": "Na mieste: {place}",
+  "location.tookAt": "Cesta trvala {took} · {time}",
+  "location.background.title": "Pokračovať v zdieľaní, keď Android zavrie Parley",
+  "location.background.body": "Pri dlhom zdieľaní Android niekedy zatvára aplikácie na pozadí. Keď je poloha povolená vždy, Parley ju sleduje aj po zatvorení, po príchode zdieľanie stále zastaví a po otvorení hneď pošle, kde ste. Používa sa len pri zdieľaní živej polohy a upozornenie je vidieť vždy, keď k tomu dochádza.",
+  "location.background.allow": "Povoliť vždy",
+  "location.background.notNow": "Teraz nie",
+  "location.notify.title": "Zdieľanie živej polohy v chate {chat}",
+  "location.notify.titleMany_one": "Zdieľanie živej polohy v {count} chate",
+  "location.notify.titleMany_other": "Zdieľanie živej polohy v {count} chatoch",
+  "location.notify.titleMany_few": "Zdieľanie živej polohy v {count} chatoch",
+  "location.notify.titleMany_many": "Zdieľanie živej polohy v {count} chate",
+  "location.notify.hidden": "Zdieľanie živej polohy",
+  "location.notify.channel": "Živá poloha",
+  "location.notify.paused": "Otvorte Parley a zdieľajte ďalej",
+  "location.notify.untilArrive": "Kým nedorazíte",
+  "location.notify.untilArrivePlace": "Kým nedorazíte do cieľa: {place}",
+  "liveNow.title": "Teraz naživo",
+  "liveNow.bandYou": "Zdieľate živú polohu",
+  "liveNow.bandOne": "{name} zdieľa živú polohu",
+  "liveNow.bandMany": "{names} zdieľajú živú polohu",
+  "liveNow.view": "Zobraziť",
+  "liveNow.updatedJustNow": "Aktualizované práve teraz",
+  "liveNow.updatedAgo": "Aktualizované {ago}",
+  "liveNow.updatedAway": "{updated} · {distance} od vás",
+  "liveNow.waiting": "Čaká sa na ich polohu",
+  "liveNow.until": "Do {time}",
+  "liveNow.showAll": "Zobraziť všetkých",
+  "liveNow.showDistance": "Zobraziť, ako ďaleko je kto",
+  "liveNow.distanceOff": "Poloha je vypnutá. Skúste to znova",
+  "liveNow.none": "Nikto v tomto chate práve nezdieľa živú polohu.",
   "emoji.smileys": "Smajlíky",
   "emoji.gestures": "Gestá",
   "emoji.hearts": "Srdiečka",
@@ -365,6 +440,39 @@ export const sk: Translation<typeof en> = {
   "gif.none": "Nenašli sa žiadne GIF-y.",
   "gif.send": "Odoslať tento GIF",
   "gif.powered": "Poskytuje GIPHY",
+  "gif.views": "Zoznamy GIFov",
+  "gif.yours": "Vaše GIFy",
+  "gif.trending": "Trendy",
+  "gif.categories": "Kategórie",
+  "gif.categoryLabel": "GIFy: {name}",
+  "gif.sendNamed": "Odoslať GIF: {title}",
+  "gif.recent": "Nedávne",
+  "gif.favourites": "Obľúbené",
+  "gif.made": "Vytvorené vami",
+  "gif.make": "Vytvoriť GIF",
+  "gif.makeLabel": "Vytvoriť GIF z videa",
+  "gif.emptyYours": "GIFy, ktoré odosielate a pridávate medzi obľúbené, zostávajú tu, v tomto zariadení.",
+  "gif.unreachable": "GIFy teraz nie sú dostupné.",
+  "gif.tryAgain": "Skúsiť znova",
+  "gif.menu": "GIF", // en
+  "gif.addFavourite": "Pridať do „Vašich GIFov“",
+  "gif.removeFavourite": "Odstrániť z „Vašich GIFov“",
+  "gif.favourited": "Pridané do „Vašich GIFov“",
+  "gif.unfavourited": "Odstránené z „Vašich GIFov“",
+  "gif.favouriteFailed": "Tento GIF sa nepodarilo uložiť do zariadenia.",
+  "gif.delete": "Vymazať GIF",
+  "gif.deleted": "GIF vymazaný",
+  "gif.makeTitle": "Vytvoriť GIF",
+  "gif.makePreview": "Váš GIF tak, ako sa bude prehrávať",
+  "gif.making": "Vytvára sa GIF… {percent} %",
+  "gif.makeHint": "Vyberte až {seconds} sekúnd. Odošle sa bez zvuku a prehráva sa v slučke.",
+  "gif.sendMade": "Odoslať GIF",
+  "gif.cantMake": "Tento prehliadač nedokáže z tohto videa vytvoriť GIF.",
+  "trim.start": "Začiatok",
+  "trim.end": "Koniec",
+  "trim.seconds": "{seconds} s", // en
+  "trim.secondsLong": "{seconds} s",
+  "trim.length": "{seconds} s", // en
   "contactSheet.title": "Zdieľať kontakt",
   "contactSheet.search": "Hľadať podľa mena, používateľského mena alebo čísla",
   "contactSheet.contacts": "Kontakty",
@@ -403,6 +511,36 @@ export const sk: Translation<typeof en> = {
   "stickerMaker.cutFailed": "Vystrihnutie nie je v tomto zariadení dostupné, takže nálepka zostane zaoblená.",
   "stickerMaker.outline": "Biely obrys",
   "stickerMaker.send": "Odoslať nálepku",
+  "stickerMaker.moving": "Animovaná",
+  "stickerMaker.making": "Vytvára sa… {percent} %",
+  "stickerMaker.hintMoving": "Vyberte až {seconds} sekúnd, potom presunutím a priblížením upravte výrez.",
+  "stickerMaker.cantMove": "Tento prehliadač nedokáže vytvoriť pohyblivú nálepku. Skúste fotku.",
+  "stickerMaker.text": "Text na nálepke",
+  "stickerMaker.textPlaceholder": "Napíšte niečo",
+  "stickerMaker.removeText": "Odstrániť text",
+  "stickerMaker.textSize": "Veľkosť",
+  "stickerPack.send": "Odoslať ako balíček",
+  "stickerPack.title": "Odoslať ako balíček",
+  "stickerPack.intro": "Vaše nálepky pôjdu do tohto chatu spolu a príjemcovia ich môžu pridať všetky jedným ťuknutím.",
+  "stickerPack.name": "Názov balíčka",
+  "stickerPack.defaultName": "Nálepky: {name}",
+  "stickerPack.pick": "Nálepky v balíčku",
+  "stickerPack.sendCount_one": "Odoslať {count} nálepku",
+  "stickerPack.sendCount_other": "Odoslať {count} nálepiek",
+  "stickerPack.sendCount_few": "Odoslať {count} nálepky",
+  "stickerPack.sendCount_many": "Odoslať {count} nálepky",
+  "stickerPack.count_one": "{count} nálepka",
+  "stickerPack.count_other": "{count} nálepiek",
+  "stickerPack.count_few": "{count} nálepky",
+  "stickerPack.count_many": "{count} nálepky",
+  "stickerPack.add": "Pridať do mojich nálepiek",
+  "stickerPack.addedButton": "Pridané do mojich nálepiek",
+  "stickerPack.show": "Zobraziť nálepky",
+  "stickerPack.added": "Balíček pridaný do vašich nálepiek",
+  "stickerPack.addFailed": "Tieto nálepky sa nepodarilo uložiť do zariadenia.",
+  "stickerPack.remove": "Odstrániť balíček",
+  "stickerPack.removeNamed": "Odstrániť „{name}“",
+  "stickerPack.removed": "Balíček odstránený",
   "wallpaper.title": "Téma konverzácie",
   "wallpaper.applied": "Použitá téma: {name}",
   "wallpaper.chatOnly": "Témy konverzácií platia iba pre túto konverzáciu.",
@@ -821,6 +959,15 @@ export const sk: Translation<typeof en> = {
   "poll.hideVotersNote": "Všetci vidia, koľko ľudí hlasovalo za jednotlivé možnosti, ale nie kto.",
   "poll.letAdd": "Nechať ľudí pridávať možnosti",
   "keyChanged": "Bezpečnostné číslo používateľa {name} sa zmenilo. Klepnutím ho skontrolujete.",
+  "keyHold.panel": "Správy zadržané kvôli novému bezpečnostnému číslu",
+  "keyHold.title": "Bezpečnostné číslo kontaktu {name} sa zmenilo. Skontrolujte ho pred odoslaním",
+  "keyHold.explain": "Kontakt {name} ste predtým overili. Správy preň tu čakajú, kým nové číslo neskontrolujete alebo nevyberiete „Napriek tomu odoslať“.",
+  "keyHold.waiting_one": "{count} správa čaká na odoslanie.",
+  "keyHold.waiting_other": "{count} správ čaká na odoslanie.",
+  "keyHold.waiting_few": "{count} správy čakajú na odoslanie.",
+  "keyHold.waiting_many": "{count} správy čaká na odoslanie.",
+  "keyHold.check": "Skontrolovať",
+  "keyHold.sendAnyway": "Napriek tomu odoslať",
   "preview.product": "Položka",
   "preview.productNamed": "Položka · {name}",
   "business.headerLine": "{category} · {seen}", // en
@@ -836,143 +983,4 @@ export const sk: Translation<typeof en> = {
   "business.sendEmpty": "Váš katalóg je prázdny. Položky pridáte v Nastaveniach v časti Firemné nástroje.",
   "business.sendOpen": "Otvoriť Firemné nástroje",
   "business.sendFailed": "Katalóg sa nenačítal. Skúste to znova.",
-  "preview.arrived": "Arrived", // en
-  "preview.arrivedAt": "Arrived at {place}", // en
-  "preview.stickerPack": "Sticker pack", // en
-  "preview.gif": "GIF", // en
-  "location.liveHintPhone": "Keeps updating about every 15 seconds, even with Parley closed or the screen off. A notification shows while you share.", // en
-  "location.liveHintScreen": "Updates about every 15 seconds while this tab stays open. The screen stays on while you share.", // en
-  "location.untilArrive": "Until I arrive", // en
-  "location.shareUntilArrive": "Share until I arrive", // en
-  "location.destSearch": "Where are you going?", // en
-  "location.destHint": "Type a place or an address. The share stops by itself when you get there.", // en
-  "location.destHintPin": "Type a place or an address, or drop a pin on the map. The share stops by itself when you get there.", // en
-  "location.destDropPin": "Drop a pin on the map", // en
-  "location.destPinHint": "Drag the map until the pin is on where you’re going.", // en
-  "location.destUseSpot": "Go here", // en
-  "location.destPinned": "Dropped pin", // en
-  "location.destChange": "Change where you’re going", // en
-  "location.destAway": "{distance} from here", // en
-  "location.destHere": "You’re already there. Pick somewhere further than {distance} away.", // en
-  "location.destStops": "Stops by itself when you get there, or after 8 hours.", // en
-  "location.toGo": "{distance} to go", // en
-  "location.toGoPlace": "{distance} to {place}", // en
-  "location.heading": "Heading to {place}", // en
-  "location.headingPin": "On the way to a dropped pin", // en
-  "location.stopsAtOrUntil": "Stops on arrival, or at {time}", // en
-  "location.arrived": "Arrived", // en
-  "location.arrivedAt": "Arrived at {place}", // en
-  "location.tookAt": "Took {took} · {time}", // en
-  "location.background.title": "Keep sharing if Android closes Parley", // en
-  "location.background.body": "On a long share, Android sometimes closes apps in the background. With location allowed all the time, Parley keeps track while it’s closed and still stops when you arrive, then sends where you are the moment it opens. It’s only used while you share live, and the notification shows whenever it is.", // en
-  "location.background.allow": "Allow all the time", // en
-  "location.background.notNow": "Not now", // en
-  "location.notify.title": "Sharing live location in {chat}", // en
-  "location.notify.titleMany_one": "Sharing live location in {count} chat", // en
-  "location.notify.titleMany_other": "Sharing live location in {count} chats", // en
-  "location.notify.hidden": "Sharing live location", // en
-  "location.notify.channel": "Live location", // en
-  "location.notify.paused": "Open Parley to keep sharing", // en
-  "location.notify.untilArrive": "Until you arrive", // en
-  "location.notify.untilArrivePlace": "Until you arrive at {place}", // en
-  "liveNow.title": "Live now", // en
-  "liveNow.bandYou": "You’re sharing live location", // en
-  "liveNow.bandOne": "{name} is sharing live location", // en
-  "liveNow.bandMany": "{names} are sharing live location", // en
-  "liveNow.view": "View", // en
-  "liveNow.updatedJustNow": "Updated just now", // en
-  "liveNow.updatedAgo": "Updated {ago}", // en
-  "liveNow.updatedAway": "{updated} · {distance} away", // en
-  "liveNow.waiting": "Waiting for their position", // en
-  "liveNow.until": "Until {time}", // en
-  "liveNow.showAll": "Show everyone", // en
-  "liveNow.showDistance": "Show how far away everyone is", // en
-  "liveNow.distanceOff": "Location is off. Try again", // en
-  "liveNow.none": "No one is sharing their live location in this chat right now.", // en
-  "gif.views": "GIF lists", // en
-  "gif.yours": "Your GIFs", // en
-  "gif.trending": "Trending", // en
-  "gif.categories": "Categories", // en
-  "gif.categoryLabel": "{name} GIFs", // en
-  "gif.sendNamed": "Send GIF: {title}", // en
-  "gif.recent": "Recent", // en
-  "gif.favourites": "Favourites", // en
-  "gif.made": "Made by you", // en
-  "gif.make": "Make a GIF", // en
-  "gif.makeLabel": "Make a GIF from a video", // en
-  "gif.emptyYours": "GIFs you send and add to your favourites stay here, on this device.", // en
-  "gif.unreachable": "GIFs can’t be reached right now.", // en
-  "gif.tryAgain": "Try again", // en
-  "gif.menu": "GIF", // en
-  "gif.addFavourite": "Add to Your GIFs", // en
-  "gif.removeFavourite": "Remove from Your GIFs", // en
-  "gif.favourited": "Added to Your GIFs", // en
-  "gif.unfavourited": "Removed from Your GIFs", // en
-  "gif.favouriteFailed": "That GIF couldn’t be kept on this device.", // en
-  "gif.delete": "Delete GIF", // en
-  "gif.deleted": "GIF deleted", // en
-  "gif.makeTitle": "Make a GIF", // en
-  "gif.makePreview": "Your GIF as it will play", // en
-  "gif.making": "Making the GIF… {percent}%", // en
-  "gif.makeHint": "Pick up to {seconds} seconds. It goes without sound and plays on a loop.", // en
-  "gif.sendMade": "Send GIF", // en
-  "gif.cantMake": "This browser can’t make a GIF from that video.", // en
-  "trim.start": "Start", // en
-  "trim.end": "End", // en
-  "trim.seconds": "{seconds} s", // en
-  "trim.secondsLong": "{seconds} seconds", // en
-  "trim.length": "{seconds} s", // en
-  "stickerMaker.moving": "Animated", // en
-  "stickerMaker.making": "Making it… {percent}%", // en
-  "stickerMaker.hintMoving": "Pick up to {seconds} seconds, then drag and zoom to frame it.", // en
-  "stickerMaker.cantMove": "This browser can’t make a sticker that moves. Try a photo instead.", // en
-  "stickerMaker.text": "Words on the sticker", // en
-  "stickerMaker.textPlaceholder": "Type something", // en
-  "stickerMaker.removeText": "Take the words off", // en
-  "stickerMaker.textSize": "Size", // en
-  "stickerPack.send": "Send as pack", // en
-  "stickerPack.title": "Send as a pack", // en
-  "stickerPack.intro": "Your stickers go to this chat together, and they can add them all with one tap.", // en
-  "stickerPack.name": "Pack name", // en
-  "stickerPack.defaultName": "{name}’s stickers", // en
-  "stickerPack.pick": "Stickers in the pack", // en
-  "stickerPack.sendCount_one": "Send {count} sticker", // en
-  "stickerPack.sendCount_other": "Send {count} stickers", // en
-  "stickerPack.count_one": "{count} sticker", // en
-  "stickerPack.count_other": "{count} stickers", // en
-  "stickerPack.add": "Add to your stickers", // en
-  "stickerPack.addedButton": "Added to your stickers", // en
-  "stickerPack.show": "Show stickers", // en
-  "stickerPack.added": "Pack added to your stickers", // en
-  "stickerPack.addFailed": "Those stickers couldn’t be kept on this device.", // en
-  "stickerPack.remove": "Remove pack", // en
-  "stickerPack.removeNamed": "Remove {name}", // en
-  "stickerPack.removed": "Pack removed", // en
-  "keyHold.panel": "Messages held for a new safety number", // en
-  "keyHold.title": "{name}’s safety number changed. Check it before you send", // en
-  "keyHold.explain": "You verified {name} before. Messages to them wait here until you check the new number, or choose Send anyway.", // en
-  "keyHold.waiting_one": "{count} message is waiting to go.", // en
-  "keyHold.waiting_other": "{count} messages are waiting to go.", // en
-  "keyHold.check": "Check", // en
-  "keyHold.sendAnyway": "Send anyway", // en
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
 };

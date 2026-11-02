@@ -226,6 +226,39 @@ export const ga: Translation<typeof en> = {
   "home.signingOut": "Ag logáil amach…",
   "home.signOutTitle": "An logálfaidh tú amach as Parley?",
   "home.signOutBody": "Déanfaidh an brabhsálaí seo dearmad ar do chomhráite agus do eochracha. Is féidir leat logáil isteach arís am ar bith.",
+  "home.signOutBodyOthers": "Déanann an gléas seo dearmad ar chomhráite agus ar eochracha an chuntais seo. Fanann do chuntais eile anseo logáilte isteach.",
+  "accounts.title": "Cuntais",
+  "accounts.switch": "Athraigh cuntas",
+  "accounts.switchTo": "Athraigh go dtí an cuntas seo",
+  "accounts.add": "Cuir cuntas leis",
+  "accounts.addSub": "Logáil isteach nó cruthaigh ceann. Suas le {max} ar an ngléas seo, agus fanann an ceann seo logáilte isteach.",
+  "accounts.addTitle": "Cuir cuntas leis",
+  "accounts.inUse": "In úsáid",
+  "accounts.unread_one": "{count} teachtaireacht gan léamh",
+  "accounts.unread_other": "{count} teachtaireacht gan léamh",
+  "accounts.unread_two": "{count} theachtaireacht gan léamh",
+  "accounts.unread_few": "{count} theachtaireacht gan léamh",
+  "accounts.unread_many": "{count} dteachtaireacht gan léamh",
+  "accounts.othersUnread_one": "{count} teachtaireacht gan léamh i do chuntais eile",
+  "accounts.othersUnread_other": "{count} teachtaireacht gan léamh i do chuntais eile",
+  "accounts.othersUnread_two": "{count} theachtaireacht gan léamh i do chuntais eile",
+  "accounts.othersUnread_few": "{count} theachtaireacht gan léamh i do chuntais eile",
+  "accounts.othersUnread_many": "{count} dteachtaireacht gan léamh i do chuntais eile",
+  "accounts.more": "Tuilleadh do {name}",
+  "accounts.remove": "Bain den ghléas seo",
+  "accounts.removeTitle": "An mbainfidh tú {name} den ghléas seo?",
+  "accounts.removeBody": "Déanann an gléas seo dearmad ar a chomhráite, a eochracha agus glas na haipe, agus stopann a fhógraí anseo. Ní athraíonn aon rud ar do ghléasanna eile, agus is féidir leat é a chur leis arís am ar bith.",
+  "accounts.removeAction": "Bain",
+  "accounts.removed": "Baineadh {name} den ghléas seo",
+  "accounts.signOutAll": "Logáil amach as gach cuntas",
+  "accounts.signOutAllTitle": "An logálfaidh tú amach as gach cuntas?",
+  "accounts.signOutAllBody": "Déanann an gléas seo dearmad ar chomhráite agus ar eochracha gach cuntais. Is féidir leat logáil isteach arís am ar bith.",
+  "accounts.signOutAllAction": "Logáil amach as gach ceann",
+  "accounts.note": "Leanann fógraí ag teacht ó gach cuntas, agus ainm gach cuntais orthu. Coinníonn gach cuntas a chomhráite, a eochracha, a mheáin agus a ghlas aipe féin anseo.",
+  "accounts.holdPhone": "Tapáil agus coinnigh Socruithe sa bharra cluaisíní chun cuntas a athrú am ar bith.",
+  "accounts.holdDesktop": "Deaschliceáil ar do ghrianghraf sa bharra taoibh chun cuntas a athrú am ar bith.",
+  "accounts.switching": "Ag athrú go {name}",
+  "accounts.inCall": "Cuir deireadh leis an nglao sula n-athraíonn tú cuntais.",
   "home.signOutAction": "Logáil amach",
   "home.signedInAs": "Logáilte isteach mar {handle}",
   "account.photoUpdated": "Nuashonraíodh grianghraf na próifíle",
@@ -238,6 +271,7 @@ export const ga: Translation<typeof en> = {
   "profile.editName": "Cuir ainm in eagar",
   "profile.editAbout": "Cuir an líne faoi in eagar",
   "profile.addAbout": "Cuir líne fút féin leis",
+  "profile.sealedNote": "Tá do líne Faoi, do ghrianghraf agus do mheirge criptithe ó cheann go ceann. Ní féidir ach leis na daoine a cheadaíonn do shocruithe príobháideachta iad a fheiceáil.",
   "profile.hint": "Tapáil d’ainm, do líne nó do mheirge chun é a athrú.",
   "profile.bannerUpdated": "Nuashonraíodh an meirge",
   "profile.bannerRemoved": "Baineadh an meirge",
@@ -581,7 +615,7 @@ export const ga: Translation<typeof en> = {
   "storage.resetUsage": "Athshocraigh na staitisticí",
   "storage.power": "Sábháil cumhachta",
   "storage.powerOff": "As",
-  "storage.powerOn": "On", // en
+  "storage.powerOn": "Ar siúl",
   "storage.powerAuto": "Uathoibríoch",
   "storage.powerNote": "Stopann sé an chuid is mó den ghluaiseacht agus de na híomhánna ionas go n-úsáideann Parley níos lú ceallraí.",
   "storage.powerAutoNote": "Cuireann sé é féin ar siúl nuair a bhíonn an ceallra faoi bhun {percent} agus gan á luchtú.",
@@ -592,6 +626,8 @@ export const ga: Translation<typeof en> = {
   "a11y.reduceMotionSub": "Cas as an gcuid is mó de na beochanna",
   "a11y.highContrast": "Codarsnacht ard",
   "a11y.highContrastSub": "Teorainneacha agus téacs níos láidre",
+  "a11y.haptics": "Aiseolas haptach",
+  "a11y.hapticsSub": "Creathanna beaga a mbraitheann tú agus tú ag roghnú, ag seoladh agus ag taifeadadh. Fágann Laghdaigh gluaiseacht ar siúl iad.",
   "a11y.textSize": "Méid téacs",
   "a11y.sizeDefault": "Réamhshocraithe",
   "a11y.sizeLarger": "Níos mó",
@@ -857,10 +893,13 @@ export const ga: Translation<typeof en> = {
   "appearance.scheduleOff": "Leanann sé do ghuthán",
   "appearance.darkHours": "Dorcha idir",
   "appearance.darkFrom": "Ó",
-  "appearance.darkTo": "To", // en
+  "appearance.darkTo": "Go",
   "appearance.black": "Dubh glan",
   "appearance.blackSub": "Dubh fíor san oíche, níos éasca ar scáileáin OLED",
   "security.notifyOn": "Faigh fógra ar do ghléasanna eile nuair a logálann do chuntas isteach in áit nua.",
+  "security.hold": "Coinnigh teachtaireachtaí ar uimhir shábháilteachta nua",
+  "security.holdSub": "Nuair a fhaigheann teagmháil a bhfuil fíoraithe agat uimhir shábháilteachta nua, fanann teachtaireachtaí chucu go seiceálfaidh tú í.",
+  "security.holdNote": "Athraíonn uimhir shábháilteachta nuair a logálann duine isteach ar ghuthán nó ar bhrabhsálaí nua. De ghnáth níl ann ach sin; cinntíonn coinneáil do chuid teachtaireachtaí é.",
   "security.alertTitle": "Logáil isteach nua i do chuntas",
   "security.alertBody": "{device}. Mura tusa a bhí ann, logáil amach é i Socruithe → Gléasanna nasctha.",
   "security.directoryTitle": "Tá eochair nach n-aithníonn tú liostaithe do do chuntas",
@@ -885,6 +924,12 @@ export const ga: Translation<typeof en> = {
   "strict.lineLinks": "No link previews, so no page is opened for a link",
   "strict.lineAlerts": "Fanann fógraí slándála ar siúl",
   "strict.lineMedia": "Fanann meáin ó dhaoine nach bhfuil aithne agat orthu go dtapálann tú iad",
+  "strict.lineVerified": "Fanann teachtaireachtaí chuig teagmháil fhíoraithe má athraíonn a n-uimhir shábháilteachta",
+  "strict.lineTwoStepOn": "Tá fíorú dhá chéim ar siúl",
+  "strict.lineTwoStepOff": "Teastaíonn aip fíoraithe ó fhíorú dhá chéim",
+  "strict.setUpTwoStep": "Socraigh",
+  "strict.twoStepMissing": "Socraigh fíorú dhá chéim chun an mód dian a chríochnú.",
+  "strict.heldShortOn": "Ar siúl nuair atá an mód dian ar siúl",
   "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
   "strict.turnOn": "Cuir ar siúl",
   "strict.turnedOn": "Tá an mód dian ar siúl",
@@ -965,6 +1010,7 @@ export const ga: Translation<typeof en> = {
   "family.teen.groups": "Cé a fhéadfaidh tú a chur le grúpaí",
   "family.teen.channels": "Cainéil",
   "family.teen.meet": "Buail le daoine",
+  "family.teen.accounts": "Cuntais eile ar an ngléas seo",
   "family.teen.profile": "Cé a fheiceann do stádas, do ghrianghraf, Faoi agus Feicthe ar deireadh ar líne",
   "family.teen.quiet": "Uaireanta ciúnais",
   "family.teen.media": "Meáin ó dhaoine nach teagmhálacha leat iad",
@@ -997,7 +1043,7 @@ export const ga: Translation<typeof en> = {
   "family.teen.endingSub": "Nó níos luaithe, má aontaíonn {name}.",
   "family.teen.keep": "Coinnigh an mhaoirseacht",
   "family.teen.kept": "Fanann an mhaoirseacht ar siúl. Cuireadh in iúl do {name}.",
-  "family.on": "On", // en
+  "family.on": "Ar siúl",
   "family.off": "As",
   "family.quiet.span": "{from} go {to}",
   "family.setBy": "Socraithe ag {name}",
@@ -1024,6 +1070,8 @@ export const ga: Translation<typeof en> = {
   "family.parent.channelsSub": "Cainéil phoiblí a leanúint",
   "family.parent.meet": "Buail le daoine",
   "family.parent.meetSub": "Daoine nach bhfuil aithne acu orthu a aimsiú, agus a bheith le fáil acu",
+  "family.parent.accounts": "Cuntais eile",
+  "family.parent.accountsSub": "Cuntas Parley eile á chur leis ar a nguthán nó ar a mbrabhsálaí",
   "family.parent.profile": "Cé a fheiceann a stádas, a ngrianghraf, Faoi agus Feicthe ar deireadh ar líne",
   "family.parent.profileContacts": "Teagmhálacha amháin",
   "family.parent.profileContactsSub": "Ní fheiceann aon duine eile ach a n-ainm",
@@ -1033,7 +1081,7 @@ export const ga: Translation<typeof en> = {
   "family.parent.quiet": "Uaireanta ciúnais",
   "family.parent.quietSub": "Gan fógraí ar ghuthán {name} idir na hamanna seo. Buaileann do ghlaonna fós.",
   "family.parent.quietFrom": "Ó",
-  "family.parent.quietTo": "To", // en
+  "family.parent.quietTo": "Go",
   "family.parent.quietNote": "Ar chlog {name} féin, cibé áit a bhfuil siad.",
   "family.parent.media": "Meáin ó dhaoine nach bhfuil aithne acu orthu",
   "family.parent.mediaSub": "Fanann grianghraif, físeáin agus comhaid ó dhaoine nach teagmhálacha le {name} iad le tapáil. I gcónaí ar siúl.",
@@ -1204,46 +1252,4 @@ export const ga: Translation<typeof en> = {
   "business.items.uploading": "Grianghraf á chur leis…",
   "business.items.full": "Tá do chatalóg lán ({max} mír). Bain ceann amach chun ceann eile a chur leis.",
   "business.items.photoFailed": "Níorbh fhéidir an grianghraf sin a chur leis. Bain triail as ceann eile.",
-  "profile.sealedNote": "Your about line, photo and banner are end-to-end encrypted. Only the people your privacy settings allow can see them.", // en
-  "security.hold": "Hold messages on a new safety number", // en
-  "security.holdSub": "When a contact you verified gets a new safety number, messages to them wait until you check it.", // en
-  "security.holdNote": "A safety number changes when someone signs in on a new phone or browser. Usually that’s all it is; holding your messages makes sure.", // en
-  "strict.lineVerified": "Messages to a verified contact wait if their safety number changes", // en
-  "strict.lineTwoStepOn": "Two-step verification is on", // en
-  "strict.lineTwoStepOff": "Two-step verification needs an authenticator app", // en
-  "strict.setUpTwoStep": "Set up", // en
-  "strict.twoStepMissing": "Set up two-step verification to finish strict mode.", // en
-  "strict.heldShortOn": "On while strict mode is on", // en
-  "home.signOutBodyOthers": "This device forgets this account’s chats and keys. Your other accounts here stay signed in.", // en
-  "accounts.title": "Accounts", // en
-  "accounts.switch": "Switch account", // en
-  "accounts.switchTo": "Switch to this account", // en
-  "accounts.add": "Add account", // en
-  "accounts.addSub": "Sign in or create one. Up to {max} on this device, and this one stays signed in.", // en
-  "accounts.addTitle": "Add account", // en
-  "accounts.inUse": "In use", // en
-  "accounts.unread_one": "{count} unread message", // en
-  "accounts.unread_other": "{count} unread messages", // en
-  "accounts.othersUnread_one": "{count} unread message in your other accounts", // en
-  "accounts.othersUnread_other": "{count} unread messages in your other accounts", // en
-  "accounts.more": "More for {name}", // en
-  "accounts.remove": "Remove from this device", // en
-  "accounts.removeTitle": "Remove {name} from this device?", // en
-  "accounts.removeBody": "This device forgets its chats, keys and app lock, and its alerts stop here. Nothing changes on your other devices, and you can add it again any time.", // en
-  "accounts.removeAction": "Remove", // en
-  "accounts.removed": "{name} removed from this device", // en
-  "accounts.signOutAll": "Sign out of all accounts", // en
-  "accounts.signOutAllTitle": "Sign out of all accounts?", // en
-  "accounts.signOutAllBody": "This device forgets every account’s chats and keys. You can sign in again any time.", // en
-  "accounts.signOutAllAction": "Sign out of all", // en
-  "accounts.note": "Alerts keep coming from every account, each one named. Each account keeps its own chats, keys, media and app lock here.", // en
-  "accounts.holdPhone": "Touch and hold Settings in the tab bar to switch at any time.", // en
-  "accounts.holdDesktop": "Right-click your photo in the sidebar to switch at any time.", // en
-  "accounts.switching": "Switching to {name}", // en
-  "accounts.inCall": "End the call before switching accounts.", // en
-  "family.teen.accounts": "Other accounts on this device", // en
-  "family.parent.accounts": "Other accounts", // en
-  "family.parent.accountsSub": "Adding another Parley account on their phone or browser", // en
-  "a11y.haptics": "Haptics", // en
-  "a11y.hapticsSub": "Taps you can feel as you choose, send and record. Reduce motion leaves them on.", // en
 };

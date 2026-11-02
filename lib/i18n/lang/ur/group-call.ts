@@ -52,35 +52,35 @@ export const ur: Translation<typeof en> = {
   "voiceChat.react": "ردعمل",
   "voiceChat.reactWith": "{emoji} سے ردعمل دیں",
   "voiceChat.noMic": "صوتی چیٹ میں شامل ہونے کے لیے Parley کو آپ کے مائیکروفون کی ضرورت ہے۔",
-  "voiceChat.noMicListen": "Parley couldn’t open your microphone. You’re still listening.", // en
-  "voiceChat.listen": "Listen", // en
-  "voiceChat.listenLabel": "Listen to the voice chat, with your microphone off", // en
-  "voiceChat.listening": "Listening · your microphone is off", // en
-  "voiceChat.admin": "Admin", // en
-  "voiceChat.personLabel": "{name}: what you can do", // en
-  "voiceChat.handPlace": "Hand raised, number {count} in line", // en
-  "voiceChat.handFirst": "Hand raised · next to speak", // en
-  "voiceChat.handLater_one": "Hand raised · {count} person before them", // en
-  "voiceChat.handLater_other": "Hand raised · {count} people before them", // en
-  "voiceChat.canSpeak": "Microphone on", // en
-  "voiceChat.next": "Next to speak", // en
-  "voiceChat.justNow": "Just now", // en
-  "voiceChat.handsUp_one": "{count} hand up", // en
-  "voiceChat.handsUp_other": "{count} hands up", // en
-  "voiceChat.invite": "Invite to speak", // en
-  "voiceChat.inviteName": "Invite {name} to speak", // en
-  "voiceChat.inviteSub": "They’re asked. Their microphone stays off until they choose.", // en
-  "voiceChat.invited": "Asked {name} to speak", // en
-  "voiceChat.lower": "Lower hand", // en
-  "voiceChat.lowerName": "Lower {name}’s hand", // en
-  "voiceChat.askTitle": "{name} invites you to speak", // en
-  "voiceChat.askNotNow": "Not now", // en
-  "voiceChat.askUnmute": "Unmute", // en
-  "voiceChat.captions": "Live captions", // en
-  "voiceChat.captionsOn": "Turn on live captions", // en
-  "voiceChat.captionsOff": "Turn off live captions", // en
-  "voiceChat.captionsPreparing": "Getting captions ready on this device…", // en
-  "voiceChat.captionsWaiting": "What people say will show here.", // en
-  "voiceChat.captionsNote": "Written on this device. The call’s audio isn’t sent anywhere.", // en
-  "voiceChat.captionsUnavailable": "Live captions aren’t available in your language on this device.", // en
+  "voiceChat.noMicListen": "Parley آپ کا مائیکروفون نہیں کھول سکا۔ آپ اب بھی سن رہے ہیں۔",
+  "voiceChat.listen": "سنیں",
+  "voiceChat.listenLabel": "مائیکروفون بند رکھ کر صوتی چیٹ سنیں",
+  "voiceChat.listening": "سن رہے ہیں · آپ کا مائیکروفون بند ہے",
+  "voiceChat.admin": "ایڈمن",
+  "voiceChat.personLabel": "{name}: آپ کیا کر سکتے ہیں",
+  "voiceChat.handPlace": "ہاتھ اٹھا ہوا ہے، قطار میں نمبر {count}",
+  "voiceChat.handFirst": "ہاتھ اٹھا ہوا ہے · بولنے کی اگلی باری",
+  "voiceChat.handLater_one": "ہاتھ اٹھا ہوا ہے · ان سے پہلے {count} شخص",
+  "voiceChat.handLater_other": "ہاتھ اٹھا ہوا ہے · ان سے پہلے {count} افراد",
+  "voiceChat.canSpeak": "مائیکروفون آن",
+  "voiceChat.next": "بولنے کی اگلی باری",
+  "voiceChat.justNow": "ابھی ابھی",
+  "voiceChat.handsUp_one": "{count} ہاتھ اٹھا ہوا",
+  "voiceChat.handsUp_other": "{count} ہاتھ اٹھے ہوئے",
+  "voiceChat.invite": "بولنے کی دعوت دیں",
+  "voiceChat.inviteName": "{name} کو بولنے کی دعوت دیں",
+  "voiceChat.inviteSub": "ان سے پوچھا جاتا ہے۔ ان کا مائیکروفون اس وقت تک بند رہتا ہے جب تک وہ خود نہ چنیں۔",
+  "voiceChat.invited": "{name} سے بولنے کو کہا گیا",
+  "voiceChat.lower": "ہاتھ نیچے کریں",
+  "voiceChat.lowerName": "{name} کا ہاتھ نیچے کریں",
+  "voiceChat.askTitle": "{name} آپ کو بولنے کی دعوت دیتے ہیں",
+  "voiceChat.askNotNow": "ابھی نہیں",
+  "voiceChat.askUnmute": "آواز کھولیں",
+  "voiceChat.captions": "لائیو کیپشنز",
+  "voiceChat.captionsOn": "لائیو کیپشنز آن کریں",
+  "voiceChat.captionsOff": "لائیو کیپشنز بند کریں",
+  "voiceChat.captionsPreparing": "اس ڈیوائس پر کیپشنز تیار ہو رہے ہیں…",
+  "voiceChat.captionsWaiting": "لوگ جو کہیں گے وہ یہاں نظر آئے گا۔",
+  "voiceChat.captionsNote": "اس ڈیوائس پر لکھے جاتے ہیں۔ کال کی آواز کہیں نہیں بھیجی جاتی۔",
+  "voiceChat.captionsUnavailable": "اس ڈیوائس پر آپ کی زبان میں لائیو کیپشنز دستیاب نہیں ہیں۔",
 };

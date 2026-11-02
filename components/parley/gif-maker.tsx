@@ -68,6 +68,28 @@ function MakerBody({ file, onDone, onClose }: { file: File; onDone: (gif: MadeGi
     };
   }, [file]);
 
+  // The clip's length and shape, once the preview knows them. Asked from the element's event and again once it is on the page:
+  // a clip that loads before the event is listened for (a small file, opened from memory) would otherwise never get them.
+  const measured = useRef(false);
+  const takeMeta = (v: HTMLVideoElement) => {
+    if (measured.current) return;
+    measured.current = true;
+    void clipLength(v).then((d) => {
+      if (!(d > 0)) return setFailed(true);
+      setDuration(d);
+      setShape({ w: v.videoWidth || 16, h: v.videoHeight || 9 });
+      setStretch({ start: 0, end: Math.min(d, GIF_MAX_SECONDS) });
+    });
+  };
+  useEffect(() => {
+    const v = video.current;
+    if (!v) return;
+    if (v.readyState >= 1) return takeMeta(v);
+    const ready = () => takeMeta(v);
+    v.addEventListener("loadedmetadata", ready);
+    return () => v.removeEventListener("loadedmetadata", ready);
+  });
+
   // The preview keeps to the stretch: back to its start once it reaches its end.
   const onTime = () => {
     const v = video.current;
@@ -120,15 +142,7 @@ function MakerBody({ file, onDone, onClose }: { file: File; onDone: (gif: MadeGi
           disablePictureInPicture
           aria-label={t("thread.gif.makePreview")}
           onTimeUpdate={onTime}
-          onLoadedMetadata={(e) => {
-            const v = e.currentTarget;
-            void clipLength(v).then((d) => {
-              if (!(d > 0)) return setFailed(true);
-              setDuration(d);
-              setShape({ w: v.videoWidth || 16, h: v.videoHeight || 9 });
-              setStretch({ start: 0, end: Math.min(d, GIF_MAX_SECONDS) });
-            });
-          }}
+          onLoadedMetadata={(e) => takeMeta(e.currentTarget)}
           onError={() => setFailed(true)}
           className="size-full object-contain"
         />

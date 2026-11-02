@@ -21,13 +21,17 @@ export const sl: Translation<typeof en> = {
   "members_other": "{count} članov",
   "members_two": "{count} člana",
   "members_few": "{count} člani",
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "membersSeeAll_one": "Prikaži vse: {count}",
+  "membersSeeAll_other": "Prikaži vse: {count}",
+  "membersSeeAll_two": "Prikaži vse: {count}",
+  "membersSeeAll_few": "Prikaži vse: {count}",
+  "membersSeeAllHint": "Iščite po imenu ali uporabniškem imenu",
+  "membersSearch": "Išči člane",
+  "membersNoMatch": "Noben član ne ustreza iskanju „{query}“",
+  "membersFound_one": "Najden {count} član",
+  "membersFound_other": "Najdenih {count} članov",
+  "membersFound_two": "Najdena {count} člana",
+  "membersFound_few": "Najdeni {count} člani",
   "subtitle.group_one": "Skupina · {count} član",
   "subtitle.group_other": "Skupina · {count} članov",
   "subtitle.group_two": "Skupina · {count} člana",
@@ -37,6 +41,7 @@ export const sl: Translation<typeof en> = {
   "subtitle.channel_two": "Kanal · {count} člana",
   "subtitle.channel_few": "Kanal · {count} člani",
   "partOf": "Del skupnosti {name}",
+  "channelMembersHidden": "V obvestilih skupnosti člani vidijo samo njene skrbnike, kdo je še v njej, pa vidijo samo skrbniki.",
   "editName": "Urediti ime skupine",
   "editDescription": "Urediti opis skupine",
   "description.add": "Dodati opis skupine",
@@ -388,6 +393,9 @@ export const sl: Translation<typeof en> = {
   "common.withMore_few": "{names} +{count}",
   "encryption.groupReactions": "Odzivi",
   "encryption.groupOpen": "Še ni šifrirano od konca do konca: fotografija skupine, kdo je v skupini in kdo so njeni skrbniki ter katera sporočila so pripeta (ne pa, kaj pišejo).",
+  "encryption.groupStillOpen": "Ni šifrirano od konca do konca: kdo je v skupini in kdo so njeni skrbniki, kar strežnik potrebuje za dostavo sporočil. Fotografija skupine, nastavljena, preden so se fotografije začele šifrirati, ostane taka, kot je bila, dokler je kdo ne spremeni.",
+  "encryption.groupPhoto": "Fotografija skupine",
+  "encryption.groupPins": "Katera sporočila so pripeta in oznake članov",
   "encryption.tabCode": "Koda",
   "encryption.tabScan": "Skeniraj",
   "encryption.qrLabel": "Vaša varnostna številka z osebo {name} kot koda QR",
@@ -452,8 +460,4 @@ export const sl: Translation<typeof en> = {
   "business.item.open": "Odpri: {name}",
   "business.labels": "Oznake",
   "business.labelsNone": "Brez",
-  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
-  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
-  "encryption.groupPhoto": "The group’s photo", // en
-  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

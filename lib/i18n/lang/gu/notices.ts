@@ -9,6 +9,10 @@ export const gu: Translation<typeof en> = {
   "addedYouTo": "{who} એ તમને ઉમેર્યા",
   "joinedByLink": "{who} આમંત્રણ લિંક વડે જોડાયા",
   "joinedByLinkYou": "તમે આમંત્રણ લિંક વડે જોડાયા",
+  "communityAdded": "{who} એ આ ગ્રુપ “{name}” કમ્યુનિટીમાં ઉમેર્યું",
+  "communityAddedYou": "તમે આ ગ્રુપ “{name}” કમ્યુનિટીમાં ઉમેર્યું",
+  "communityRemoved": "{who} એ આ ગ્રુપ “{name}” કમ્યુનિટીમાંથી દૂર કર્યું",
+  "communityRemovedYou": "તમે આ ગ્રુપ “{name}” કમ્યુનિટીમાંથી દૂર કર્યું",
   "left": "{who} એ ગ્રુપ છોડ્યું",
   "leftYou": "તમે ગ્રુપ છોડ્યું",
   "removed": "{who} એ {them} ને દૂર કર્યા",
@@ -99,8 +103,4 @@ export const gu: Translation<typeof en> = {
   "family.endKeptTeen": "તમે દેખરેખ ચાલુ રાખવાનું પસંદ કર્યું અને {parent}ને જણાવવામાં આવ્યું",
   "family.ended": "{teen}ના ખાતા પરની દેખરેખ પૂરી થઈ ગઈ છે. હવે તેમની સેટિંગ્સ તેઓ પોતે ફરી બદલી શકે છે.",
   "family.endedTeen": "{parent}ની દેખરેખ પૂરી થઈ ગઈ છે. હવે તમારી સેટિંગ્સ તમે પોતે ફરી બદલી શકો છો.",
-  "communityAdded": "{who} added this group to the community “{name}”", // en
-  "communityAddedYou": "You added this group to the community “{name}”", // en
-  "communityRemoved": "{who} removed this group from the community “{name}”", // en
-  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

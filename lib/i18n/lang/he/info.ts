@@ -13,18 +13,21 @@ export const he: Translation<typeof en> = {
   "memberAdmin": "{name}, מנהל",
   "members_one": "{count} חבר",
   "members_other": "{count} חברים",
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "membersSeeAll_one": "הצג את כולם ({count})",
+  "membersSeeAll_other": "הצג את כולם ({count})",
+  "membersSeeAll_two": "הצג את כולם ({count})",
+  "membersSeeAllHint": "חפש לפי שם או שם משתמש",
+  "membersSearch": "חיפוש חברים",
+  "membersNoMatch": "אין חבר שתואם ל-“{query}”",
+  "membersFound_one": "נמצא {count} חבר",
+  "membersFound_other": "נמצאו {count} חברים",
+  "membersFound_two": "נמצאו {count} חברים",
   "subtitle.group_one": "קבוצה · {count} חבר",
   "subtitle.group_other": "קבוצה · {count} חברים",
   "subtitle.channel_one": "ערוץ · {count} חבר",
   "subtitle.channel_other": "ערוץ · {count} חברים",
   "partOf": "חלק מ-{name}",
+  "channelMembersHidden": "בהכרזות של קהילה, החברים רואים רק את המנהלים שלה, ורק המנהלים רואים מי עוד נמצא בה.",
   "editName": "ערוך את שם הקבוצה",
   "editDescription": "ערוך את תיאור הקבוצה",
   "description.add": "הוסף תיאור לקבוצה",
@@ -365,6 +368,9 @@ export const he: Translation<typeof en> = {
   "common.withMore_two": "{names} +{count}",
   "encryption.groupReactions": "תגובות",
   "encryption.groupOpen": "עדיין לא מוצפן מקצה לקצה: תמונת הקבוצה, מי בקבוצה ומי המנהלים שלה, ואילו הודעות מוצמדות (לא מה שכתוב בהן).",
+  "encryption.groupStillOpen": "לא מוצפן מקצה לקצה: מי נמצא בקבוצה ומי המנהלים שלה, מה שהשרת צריך כדי להעביר הודעות. תמונת קבוצה שנקבעה לפני שתמונות הוצפנו נשארת כפי שהייתה עד שמישהו משנה אותה.",
+  "encryption.groupPhoto": "תמונת הקבוצה",
+  "encryption.groupPins": "אילו הודעות מוצמדות, ותגיות חברים",
   "encryption.tabCode": "קוד",
   "encryption.tabScan": "סריקה",
   "encryption.qrLabel": "מספר הבטיחות שלך עם {name}, כקוד QR",
@@ -428,8 +434,4 @@ export const he: Translation<typeof en> = {
   "business.item.open": "פתח את {name}",
   "business.labels": "תוויות",
   "business.labelsNone": "אין",
-  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
-  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
-  "encryption.groupPhoto": "The group’s photo", // en
-  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

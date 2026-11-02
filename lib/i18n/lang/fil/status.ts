@@ -162,7 +162,7 @@ export const fil: Translation<typeof en> = {
   "mention.add": "Magbanggit ng tao",
   "mention.you": "Binanggit ka",
   "mention.alert": "Binanggit ka ni {name} sa kanyang status",
-  "mention.alertBody": "Status update", // en
+  "mention.alertBody": "Update sa status",
   "reshare.from": "Muling ibinahagi mula kay {name}",
   "reshare.button": "Ibahagi ulit",
   "reshare.failed": "Hindi mabuksan ang update na iyon para ibahagi ulit.",

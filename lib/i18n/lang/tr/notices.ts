@@ -9,6 +9,10 @@ export const tr: Translation<typeof en> = {
   "addedYouTo": "{who} sizi ekledi",
   "joinedByLink": "{who} davet bağlantısıyla katıldı",
   "joinedByLinkYou": "Davet bağlantısıyla katıldınız",
+  "communityAdded": "{who} bu grubu “{name}” topluluğuna ekledi",
+  "communityAddedYou": "Bu grubu “{name}” topluluğuna eklediniz",
+  "communityRemoved": "{who} bu grubu “{name}” topluluğundan çıkardı",
+  "communityRemovedYou": "Bu grubu “{name}” topluluğundan çıkardınız",
   "left": "{who} ayrıldı",
   "leftYou": "Ayrıldınız",
   "removed": "{who} {them} kişisini çıkardı",
@@ -99,8 +103,4 @@ export const tr: Translation<typeof en> = {
   "family.endKeptTeen": "Denetimi sürdürmeyi seçtiniz ve {parent} kişisine bildirildi",
   "family.ended": "{teen} kişisinin hesabının denetimi sona erdi. Ayarlarını yeniden o değiştirebilir.",
   "family.endedTeen": "{parent} tarafından yapılan denetim sona erdi. Ayarlarınızı yeniden siz değiştirebilirsiniz.",
-  "communityAdded": "{who} added this group to the community “{name}”", // en
-  "communityAddedYou": "You added this group to the community “{name}”", // en
-  "communityRemoved": "{who} removed this group from the community “{name}”", // en
-  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

@@ -184,6 +184,12 @@ export const ps: Translation<typeof en> = {
   "nav.newChat": "نوې چټ پیل کړئ",
   "connection.connecting": "نښلېږي…",
   "connection.waiting": "د شبکې انتظار",
+  "connection.queued_one": "{count} د لېږلو په انتظار",
+  "connection.queued_other": "{count} د لېږلو په انتظار",
+  "waiting.title": "د لېږلو په انتظار",
+  "waiting.note": "دا پخپله، په همدې ترتیب، هماغه وخت لېږل کېږي چې Parley شبکې ته ورسېدلی شي. عکسونه، غږیز پیغامونه او فایلونه په دې وسیله کې کوډ شوي انتظار باسي.",
+  "waiting.none": "هر څه لېږل شوي دي.",
+  "waiting.clock": "انتظار",
   "connection.back": "نښلېدلی",
   "update.ready": "تازه کول چمتو دي",
   "update.restart": "بیا پیل کړئ",
@@ -204,6 +210,7 @@ export const ps: Translation<typeof en> = {
   "alert.newMessage": "نوی پیغام",
   "alert.mentioned": "{name} تاسو په {chat} کې یاد کړل",
   "alert.fromSender": "{name}: {text}", // en
+  "alert.forAccount": "{title} · {account}", // en
   "refreshed": "نوی شوی",
   "search.archived": "ارشیف شوي چټونه ولټوئ",
   "search.messages": "پیغامونه",
@@ -341,11 +348,4 @@ export const ps: Translation<typeof en> = {
   "labels.none": "تاسو تر اوسه هیڅ لیبل نه لرئ. یو جوړ کړئ، بیا یې پدې چټ ولګوئ.",
   "labels.new": "نوی لیبل",
   "labels.saved": "لیبلونه خوندي شول",
-  "alert.forAccount": "{title} · {account}", // en
-  "connection.queued_one": "{count} to send", // en
-  "connection.queued_other": "{count} to send", // en
-  "waiting.title": "Waiting to send", // en
-  "waiting.note": "These go by themselves, in this order, as soon as Parley can reach the network. Photos, voice messages and files wait sealed on this device.", // en
-  "waiting.none": "Everything has been sent.", // en
-  "waiting.clock": "Waiting", // en
 };

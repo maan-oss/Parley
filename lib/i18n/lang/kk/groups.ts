@@ -31,6 +31,13 @@ export const kk: Translation<typeof en> = {
   "community.about": "Ол не туралы? (міндетті емес)",
   "community.description": "Сипаттама",
   "community.note": "Сіз оның әкімшісі боласыз. Хабарландыру арнасына тек әкімшілер жаза алады.",
+  "community.listed": "«Табу» бөлімінде көрсету",
+  "community.listedOff": "Жабық. Тек өзіңіз қосқан адамдар қосыла алады, ал оның атауы мен сипаттамасы соңынан соңына дейін шифрланған.",
+  "community.listedOn": "Оны кез келген адам тауып, қосыла алады, сондықтан оның атауы мен сипаттамасы шифрланбайды.",
+  "community.sealedName": "Қауымдастық",
+  "community.privateNote": "Жабық · соңынан соңына дейін шифрланған",
+  "community.addMembers": "Мүшелерді қосу",
+  "community.addMembersSub": "Хабарландырулар ақпаратынан",
   "community.create": "Қауымдастық құру",
   "community.ready": "{name} дайын",
   "community.yours": "Сіздің қауымдастықтарыңыз",
@@ -56,6 +63,25 @@ export const kk: Translation<typeof en> = {
   "community.leave": "Шығу",
   "community.leaveTitle": "Қауымдастықтан шығу",
   "community.join": "Қауымдастыққа қосылу",
+  "community.edit": "Қауымдастықты өңдеу",
+  "community.saving": "Сақталуда…",
+  "community.saved": "Қауымдастық жаңартылды",
+  "community.noKey": "Бұл құрылғы қауымдастық кілтін әлі аша алмайды. Қауымдастық хабарландыруларын ашып, қайталап көріңіз.",
+  "community.manage": "Топтарды басқару",
+  "community.manageSub": "Өзіңіз әкімші болып табылатын топтарды қосыңыз немесе топтарды алып тастаңыз",
+  "community.manageNote": "Топ қауымдастыққа қосылғанда немесе шыққанда, оның мүшелері хабарды көреді. Қауымдастыққа олар өздері қосылады.",
+  "community.inThis_one": "Осы қауымдастықта {count} топ бар",
+  "community.inThis_other": "Осы қауымдастықта {count} топ бар",
+  "community.yourGroups": "Қоса алатын топтарыңыз",
+  "community.noneToAdd": "Қауымдастыққа кірмеген, өзіңіз әкімші болып табылатын топтар осында көрінеді.",
+  "community.add": "Қосу",
+  "community.remove": "Алып тастау",
+  "community.addName": "{name} тобын қауымдастыққа қосу",
+  "community.removeName": "{name} тобын қауымдастықтан алып тастау",
+  "community.added": "{name} қосылды",
+  "community.removed": "{name} алынып тасталды",
+  "community.upcoming": "Осы қауымдастықтағы алдағы іс-шаралар",
+  "community.announcementsShort": "Хабарландырулар",
   "admin.nameRequired": "Топтың атауы болуы керек.",
   "admin.editInfo": "Топ ақпаратын өңдеу",
   "admin.editInfoText": "Топтың атын, сипаттамасын және суретін өзгерту.",
@@ -118,7 +144,7 @@ export const kk: Translation<typeof en> = {
   "refused.sent": "Шақыру сілтемесі жіберілді",
   "refused.sentTo_one": "Шақыру сілтемесі {count} адамға жіберілді",
   "refused.sentTo_other": "Шақыру сілтемесі {count} адамға жіберілді",
-  "refused.ok": "OK", // en
+  "refused.ok": "Жарайды",
   "broadcast.recipients_one": "{count} алушы",
   "broadcast.recipients_other": "{count} алушы",
   "broadcast.separator": ", ", // en
@@ -186,30 +212,4 @@ export const kk: Translation<typeof en> = {
   "safety.stay": "Қалу",
   "safety.quiet": "Сіз таңдағанша оның хабарлары жасырын болады және дыбыс шығармайды.",
   "safety.left": "Сіз топтан шықтыңыз",
-  "community.listed": "List in Discover", // en
-  "community.listedOff": "Private. Only people you add can join, and its name and description are end-to-end encrypted.", // en
-  "community.listedOn": "Anyone can find and join it, so its name and description aren’t encrypted.", // en
-  "community.sealedName": "Community", // en
-  "community.privateNote": "Private · end-to-end encrypted", // en
-  "community.addMembers": "Add members", // en
-  "community.addMembersSub": "From the announcements’ info", // en
-  "community.edit": "Edit community", // en
-  "community.saving": "Saving…", // en
-  "community.saved": "Community updated", // en
-  "community.noKey": "This device can’t open the community’s key yet. Open the community’s announcements, then try again.", // en
-  "community.manage": "Manage groups", // en
-  "community.manageSub": "Add groups you’re an admin of, or take groups out", // en
-  "community.manageNote": "A group’s members see a line when it joins or leaves the community. They join the community themselves.", // en
-  "community.inThis_one": "{count} group in this community", // en
-  "community.inThis_other": "{count} groups in this community", // en
-  "community.yourGroups": "Your groups you can add", // en
-  "community.noneToAdd": "Groups you’re an admin of that aren’t in a community show here.", // en
-  "community.add": "Add", // en
-  "community.remove": "Remove", // en
-  "community.addName": "Add {name} to the community", // en
-  "community.removeName": "Take {name} out of the community", // en
-  "community.added": "Added {name}", // en
-  "community.removed": "Took {name} out", // en
-  "community.upcoming": "Coming up in this community", // en
-  "community.announcementsShort": "Announcements", // en
 };

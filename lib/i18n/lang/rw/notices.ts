@@ -9,6 +9,10 @@ export const rw: Translation<typeof en> = {
   "addedYouTo": "{who} yagushyizemo",
   "joinedByLink": "{who} yinjiye akoresheje umurongo w’ubutumire",
   "joinedByLinkYou": "Winjiye akoresheje umurongo w’ubutumire",
+  "communityAdded": "{who} yongeye iri tsinda mu muryango “{name}”",
+  "communityAddedYou": "Wongeye iri tsinda mu muryango “{name}”",
+  "communityRemoved": "{who} yakuye iri tsinda mu muryango “{name}”",
+  "communityRemovedYou": "Wakuye iri tsinda mu muryango “{name}”",
   "left": "{who} yavuye mu itsinda",
   "leftYou": "Wavuye mu itsinda",
   "removed": "{who} yakuyemo {them}",
@@ -99,8 +103,4 @@ export const rw: Translation<typeof en> = {
   "family.endKeptTeen": "Wahisemo gukomeza ubugenzuzi, kandi {parent} yabimenyeshejwe",
   "family.ended": "Ubugenzuzi kuri konti ya {teen} bwararangiye. Igenamiterere ryabo ni ryo bongera guhindura.",
   "family.endedTeen": "Ubugenzuzi bwa {parent} bwararangiye. Igenamiterere ryawe ni ryo wongera guhindura.",
-  "communityAdded": "{who} added this group to the community “{name}”", // en
-  "communityAddedYou": "You added this group to the community “{name}”", // en
-  "communityRemoved": "{who} removed this group from the community “{name}”", // en
-  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

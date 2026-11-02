@@ -81,6 +81,8 @@ export const be: Translation<typeof en> = {
   "notice.left": "{name} пакідае званок",
   "notice.hand": "{name} падымае руку",
   "notice.mutedYou": "{name} выключае ваш мікрафон",
+  "notice.loweredYou": "{name} апускае вашу руку",
+  "notice.loweredYouLine": "Апускае вашу руку",
   "tile.mute": "Выключыць мікрафон: {name}",
   "tile.message": "Напісаць: {name}",
   "participants.open": "Удзельнікі",
@@ -187,6 +189,28 @@ export const be: Translation<typeof en> = {
   "request.approveName": "Пусціць: {name}",
   "request.denyName": "Не пускаць: {name}",
   "request.approveAll": "Ухваліць усіх",
+  "request.admitAll_one": "Упусціць: {count}",
+  "request.admitAll_other": "Упусціць усіх: {count}",
+  "request.admitAll_few": "Упусціць усіх: {count}",
+  "request.admitAll_many": "Упусціць усіх: {count}",
+  "request.admitted_one": "Упушчана: {count}",
+  "request.admitted_other": "Упушчана: {count}",
+  "request.admitted_few": "Упушчана: {count}",
+  "request.admitted_many": "Упушчана: {count}",
+  "lock.title": "Заблакіраваць выклік",
+  "lock.sub": "Ніхто новы не зможа далучыцца ці папрасіць пра гэта. Тых, хто ўжо чакае, усё роўна можна ўпусціць.",
+  "lock.on": "Выклік заблакіраваны",
+  "lock.onLine": "Новыя ўдзельнікі не могуць далучыцца",
+  "lock.unlock": "Разблакіраваць",
+  "lock.done": "Выклік заблакіраваны. Ніхто новы не зможа далучыцца.",
+  "lock.undone": "Выклік разблакіраваны",
+  "guestCheck.open": "Праверыць імя",
+  "guestCheck.openName": "Праверыць імя: {name}",
+  "guestCheck.title": "Праверка: {name}",
+  "guestCheck.typed": "Імя, якое ўвёў госць",
+  "guestCheck.none": "У гасцей няма ўліковага запісу Parley, таму ніхто не правяраў гэта імя. Упусціце госця, калі ведаеце, хто гэта.",
+  "guestCheck.lookalike": "Гэта падобна на {contact}, вашага кантакта ў Parley. Кантакты далучаюцца са свайго ўліковага запісу, а не як госці. Звяжыцеся з гэтым кантактам, перш чым упускаць гэтага чалавека.",
+  "guestCheck.mixed": "У гэтым імені змешаны літары розных алфавітаў, праз што адно імя можа выглядаць як іншае.",
   "request.more_one": "Яшчэ {count} чакае",
   "request.more_other": "Яшчэ {count} чакаюць",
   "request.more_few": "Яшчэ {count} чакаюць",
@@ -262,6 +286,7 @@ export const be: Translation<typeof en> = {
   "control.speakerOn": "Уключыць гучную сувязь",
   "control.speakerOff": "Выключыць гучную сувязь",
   "control.pip": "Карцінка ў карцінцы",
+  "pip.close": "Закрыць «Карцінку ў карцінцы»",
   "control.shareScreen": "Дэманстраваць экран",
   "control.stopSharing": "Спыніць дэманстрацыю",
   "control.cancel": "Скасаваць выклік",
@@ -294,6 +319,47 @@ export const be: Translation<typeof en> = {
   "link.explain_other": "Кожны, хто ўвайшоў у Parley і мае спасылку, можа далучыцца да выкліку — не больш за {count} чалавек адначасова. Спасылка працуе 24 гадзіны або пакуль вы яе не адклічаце.",
   "link.explain_few": "Кожны, хто ўвайшоў у Parley і мае спасылку, можа далучыцца да выкліку — не больш за {count} чалавекі адначасова. Спасылка працуе 24 гадзіны або пакуль вы яе не адклічаце.",
   "link.explain_many": "Кожны, хто ўвайшоў у Parley і мае спасылку, можа далучыцца да выкліку — не больш за {count} чалавек адначасова. Спасылка працуе 24 гадзіны або пакуль вы яе не адклічаце.",
+  "link.explainChoose_one": "Любы, у каго ёсць спасылка, можа далучыцца да выкліку (не больш за {count} чалавека адначасова). Яна дзейнічае столькі, колькі вы абярэце, або пакуль вы яе не адклічаце.",
+  "link.explainChoose_other": "Любы, у каго ёсць спасылка, можа далучыцца да выкліку (не больш за {count} чалавека адначасова). Яна дзейнічае столькі, колькі вы абярэце, або пакуль вы яе не адклічаце.",
+  "link.explainChoose_few": "Любы, у каго ёсць спасылка, можа далучыцца да выкліку (не больш за {count} чалавек адначасова). Яна дзейнічае столькі, колькі вы абярэце, або пакуль вы яе не адклічаце.",
+  "link.explainChoose_many": "Любы, у каго ёсць спасылка, можа далучыцца да выкліку (не больш за {count} чалавек адначасова). Яна дзейнічае столькі, колькі вы абярэце, або пакуль вы яе не адклічаце.",
+  "link.lasts": "Дзейнічае",
+  "link.lastsDay": "1 дзень",
+  "link.lastsWeek": "1 тыдзень",
+  "link.lastsUntil": "Да выбранай даты",
+  "link.lastsScheduled": "Спасылка будзе працаваць яшчэ некалькі гадзін пасля выкліку, што б вы ні абралі.",
+  "link.schedule": "Запланаваць выклік",
+  "link.scheduleSub": "Укажыце час пачатку. Вы атрымаеце нагадванне, а ўсе, у каго ёсць спасылка, змогуць дадаць выклік у свой каляндар.",
+  "link.remindLabel": "Нагадаць",
+  "link.startPast": "Гэты час ужо мінуў. Абярыце пазнейшы.",
+  "link.createScheduled": "Стварыць запланаваную спасылку",
+  "link.statusStopped": "Тэрмін дзеяння скончыўся. Спасылка больш не працуе.",
+  "link.statusWorksOn_one": "Працуе да {date}, {time}, не больш за {count} чалавека",
+  "link.statusWorksOn_other": "Працуе да {date}, {time}, не больш за {count} чалавека",
+  "link.statusWorksOn_few": "Працуе да {date}, {time}, не больш за {count} чалавек",
+  "link.statusWorksOn_many": "Працуе да {date}, {time}, не больш за {count} чалавек",
+  "link.detailWorksOn": "працуе да {date}",
+  "link.detailStarts": "пачатак: {when}",
+  "link.startsAt": "Пачатак выкліку",
+  "link.startedAt": "Выклік пачаўся",
+  "link.calendarVideo": "Відэавыклік у Parley з {name}",
+  "link.calendarVoice": "Галасавы выклік у Parley з {name}",
+  "link.calendarVideoMine": "Відэавыклік у Parley",
+  "link.calendarVoiceMine": "Галасавы выклік у Parley",
+  "link.calendarNote": "Далучайцеся па спасылцы на выклік, калі прыйдзе час.",
+  "link.calendarPrivacy": "«Дадаць у каляндар» адпраўляе ў абраны вамі каляндар час выкліку і спасылку на яго, калі яна ёсць на гэтай прыладзе. Нагадванне застаецца ў Parley, зашыфраванае для вашых прылад.",
+  "link.remindVideo": "Відэавыклік з {name}",
+  "link.remindVoice": "Галасавы выклік з {name}",
+  "link.remindMineVideo": "Ваш відэавыклік",
+  "link.remindMineVoice": "Ваш галасавы выклік",
+  "lobby.noteVoiceOn": "Вы далучыцеся з уключаным мікрафонам. Спасылка працуе да {date}, {time}.",
+  "lobby.noteVideoOn": "Вы далучыцеся з уключанымі мікрафонам і камерай. Спасылка працуе да {date}, {time}.",
+  "lobby.expiredAny": "Гэтая спасылка больш не працуе. Папрасіце ў {name} новую.",
+  "lobby.expiredAnyAnon": "Гэтая спасылка больш не працуе. Папрасіце новую ў таго, хто яе адправіў.",
+  "lobby.startsTitle": "Пачатак выкліку",
+  "lobby.startsSoon": "Можна далучыцца цяпер і пачакаць астатніх.",
+  "lobby.locked": "Выклік заблакіраваны карыстальнікам {name}. Цяпер ніхто новы не можа далучыцца.",
+  "lobby.joinNow": "Далучыцца",
   "link.create": "Стварыць спасылку",
   "link.creating": "Стварэнне…",
   "link.copied": "Спасылка скапіявана",
@@ -553,62 +619,4 @@ export const be: Translation<typeof en> = {
   "native.ongoingVoice": "Ідзе галасавы выклік",
   "native.ongoingVideo": "Ідзе відэавыклік",
   "native.channel": "Бягучыя выклікі",
-  "notice.loweredYou": "{name} lowered your hand", // en
-  "notice.loweredYouLine": "Lowered your hand", // en
-  "request.admitAll_one": "Let {count} in", // en
-  "request.admitAll_other": "Let all {count} in", // en
-  "request.admitted_one": "Let {count} person in", // en
-  "request.admitted_other": "Let {count} people in", // en
-  "lock.title": "Lock this call", // en
-  "lock.sub": "Nobody new can join or ask to join. People waiting can still be let in.", // en
-  "lock.on": "Call locked", // en
-  "lock.onLine": "Nobody new can join", // en
-  "lock.unlock": "Unlock", // en
-  "lock.done": "Call locked. Nobody new can join.", // en
-  "lock.undone": "Call unlocked", // en
-  "guestCheck.open": "Check name", // en
-  "guestCheck.openName": "Check {name}’s name", // en
-  "guestCheck.title": "Check {name}", // en
-  "guestCheck.typed": "Name they typed", // en
-  "guestCheck.none": "Guests have no Parley account, so nobody has checked this name. Let them in if you know who they are.", // en
-  "guestCheck.lookalike": "This looks like {contact}, someone you know on Parley. They would join with their own account, not as a guest. Check with them before you let this person in.", // en
-  "guestCheck.mixed": "This name mixes letters from different alphabets, which can make one name look like another.", // en
-  "link.explainChoose_one": "Anyone who has the link can join the call, up to {count} person at a time. It works for as long as you choose, or until you revoke it.", // en
-  "link.explainChoose_other": "Anyone who has the link can join the call, up to {count} people at a time. It works for as long as you choose, or until you revoke it.", // en
-  "link.lasts": "Works for", // en
-  "link.lastsDay": "1 day", // en
-  "link.lastsWeek": "1 week", // en
-  "link.lastsUntil": "Until a date", // en
-  "link.lastsScheduled": "It keeps working until a few hours after the call, whatever you pick.", // en
-  "link.schedule": "Schedule the call", // en
-  "link.scheduleSub": "Set when it starts. You get a reminder, and anyone with the link can add it to their calendar.", // en
-  "link.remindLabel": "Remind me", // en
-  "link.startPast": "That time has passed. Pick a later one.", // en
-  "link.createScheduled": "Create scheduled link", // en
-  "link.statusStopped": "Expired. It doesn’t work anymore.", // en
-  "link.statusWorksOn_one": "Works until {date}, {time}, up to {count} person", // en
-  "link.statusWorksOn_other": "Works until {date}, {time}, up to {count} people", // en
-  "link.detailWorksOn": "works until {date}", // en
-  "link.detailStarts": "starts {when}", // en
-  "link.startsAt": "Call starts", // en
-  "link.startedAt": "Call started", // en
-  "link.calendarVideo": "Parley video call with {name}", // en
-  "link.calendarVoice": "Parley voice call with {name}", // en
-  "link.calendarVideoMine": "Parley video call", // en
-  "link.calendarVoiceMine": "Parley voice call", // en
-  "link.calendarNote": "Join from the call link when it’s time.", // en
-  "link.calendarPrivacy": "Add to calendar sends the call’s time, and its link when this device has it, to the calendar you pick. The reminder stays in Parley, sealed for your own devices.", // en
-  "link.remindVideo": "{name}’s video call", // en
-  "link.remindVoice": "{name}’s voice call", // en
-  "link.remindMineVideo": "Your video call", // en
-  "link.remindMineVoice": "Your voice call", // en
-  "lobby.noteVoiceOn": "You’ll join with your microphone on. The link works until {date}, {time}.", // en
-  "lobby.noteVideoOn": "You’ll join with your microphone and camera on. The link works until {date}, {time}.", // en
-  "lobby.expiredAny": "This link has stopped working. Ask {name} for a new one.", // en
-  "lobby.expiredAnyAnon": "This link has stopped working. Ask whoever sent it for a new one.", // en
-  "lobby.startsTitle": "Call starts", // en
-  "lobby.startsSoon": "You can join now and wait for the others.", // en
-  "lobby.locked": "{name} has locked this call. Nobody new can join right now.", // en
-  "lobby.joinNow": "Join now", // en
-  "pip.close": "Close picture in picture", // en
 };

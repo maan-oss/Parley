@@ -31,6 +31,13 @@ export const ms: Translation<typeof en> = {
   "community.about": "Tentang apa? (pilihan)",
   "community.description": "Perihal",
   "community.note": "Anda menjadi admin komuniti ini. Hanya admin boleh menghantar mesej dalam saluran pengumumannya.",
+  "community.listed": "Senaraikan dalam Terokai",
+  "community.listedOff": "Peribadi. Hanya orang yang anda tambah boleh menyertai, dan nama serta penerangannya disulitkan hujung ke hujung.",
+  "community.listedOn": "Sesiapa sahaja boleh menemuinya dan menyertai, jadi nama serta penerangannya tidak disulitkan.",
+  "community.sealedName": "Komuniti",
+  "community.privateNote": "Peribadi · disulitkan hujung ke hujung",
+  "community.addMembers": "Tambah ahli",
+  "community.addMembersSub": "Daripada maklumat pengumuman",
   "community.create": "Cipta komuniti",
   "community.ready": "{name} sudah sedia",
   "community.yours": "Komuniti anda",
@@ -56,6 +63,25 @@ export const ms: Translation<typeof en> = {
   "community.leave": "Keluar",
   "community.leaveTitle": "Keluar daripada komuniti",
   "community.join": "Sertai komuniti",
+  "community.edit": "Sunting komuniti",
+  "community.saving": "Menyimpan…",
+  "community.saved": "Komuniti dikemas kini",
+  "community.noKey": "Peranti ini belum dapat membuka kunci komuniti. Buka pengumuman komuniti, kemudian cuba lagi.",
+  "community.manage": "Urus kumpulan",
+  "community.manageSub": "Tambah kumpulan yang anda menjadi admin, atau alih keluar kumpulan",
+  "community.manageNote": "Ahli sesebuah kumpulan melihat satu baris apabila kumpulan itu menyertai atau meninggalkan komuniti. Mereka menyertai komuniti sendiri.",
+  "community.inThis_one": "{count} kumpulan dalam komuniti ini",
+  "community.inThis_other": "{count} kumpulan dalam komuniti ini",
+  "community.yourGroups": "Kumpulan anda yang boleh ditambah",
+  "community.noneToAdd": "Kumpulan yang anda menjadi admin dan tidak berada dalam komuniti dipaparkan di sini.",
+  "community.add": "Tambah",
+  "community.remove": "Alih keluar",
+  "community.addName": "Tambah {name} ke komuniti",
+  "community.removeName": "Alih keluar {name} daripada komuniti",
+  "community.added": "{name} ditambah",
+  "community.removed": "{name} dialih keluar",
+  "community.upcoming": "Akan datang dalam komuniti ini",
+  "community.announcementsShort": "Pengumuman",
   "admin.nameRequired": "Kumpulan memerlukan nama.",
   "admin.editInfo": "Edit maklumat kumpulan",
   "admin.editInfoText": "Tukar nama, perihal dan foto kumpulan.",
@@ -186,30 +212,4 @@ export const ms: Translation<typeof en> = {
   "safety.stay": "Kekal",
   "safety.quiet": "Mesejnya kekal tersembunyi dan ia tidak berbunyi sehingga anda memilih.",
   "safety.left": "Anda telah keluar daripada kumpulan",
-  "community.listed": "List in Discover", // en
-  "community.listedOff": "Private. Only people you add can join, and its name and description are end-to-end encrypted.", // en
-  "community.listedOn": "Anyone can find and join it, so its name and description aren’t encrypted.", // en
-  "community.sealedName": "Community", // en
-  "community.privateNote": "Private · end-to-end encrypted", // en
-  "community.addMembers": "Add members", // en
-  "community.addMembersSub": "From the announcements’ info", // en
-  "community.edit": "Edit community", // en
-  "community.saving": "Saving…", // en
-  "community.saved": "Community updated", // en
-  "community.noKey": "This device can’t open the community’s key yet. Open the community’s announcements, then try again.", // en
-  "community.manage": "Manage groups", // en
-  "community.manageSub": "Add groups you’re an admin of, or take groups out", // en
-  "community.manageNote": "A group’s members see a line when it joins or leaves the community. They join the community themselves.", // en
-  "community.inThis_one": "{count} group in this community", // en
-  "community.inThis_other": "{count} groups in this community", // en
-  "community.yourGroups": "Your groups you can add", // en
-  "community.noneToAdd": "Groups you’re an admin of that aren’t in a community show here.", // en
-  "community.add": "Add", // en
-  "community.remove": "Remove", // en
-  "community.addName": "Add {name} to the community", // en
-  "community.removeName": "Take {name} out of the community", // en
-  "community.added": "Added {name}", // en
-  "community.removed": "Took {name} out", // en
-  "community.upcoming": "Coming up in this community", // en
-  "community.announcementsShort": "Announcements", // en
 };

@@ -52,35 +52,35 @@ export const fa: Translation<typeof en> = {
   "voiceChat.react": "واکنش",
   "voiceChat.reactWith": "واکنش با {emoji}",
   "voiceChat.noMic": "Parley برای پیوستن به گفتگوی صوتی به میکروفون شما نیاز دارد.",
-  "voiceChat.noMicListen": "Parley couldn’t open your microphone. You’re still listening.", // en
-  "voiceChat.listen": "Listen", // en
-  "voiceChat.listenLabel": "Listen to the voice chat, with your microphone off", // en
-  "voiceChat.listening": "Listening · your microphone is off", // en
-  "voiceChat.admin": "Admin", // en
-  "voiceChat.personLabel": "{name}: what you can do", // en
-  "voiceChat.handPlace": "Hand raised, number {count} in line", // en
-  "voiceChat.handFirst": "Hand raised · next to speak", // en
-  "voiceChat.handLater_one": "Hand raised · {count} person before them", // en
-  "voiceChat.handLater_other": "Hand raised · {count} people before them", // en
-  "voiceChat.canSpeak": "Microphone on", // en
-  "voiceChat.next": "Next to speak", // en
-  "voiceChat.justNow": "Just now", // en
-  "voiceChat.handsUp_one": "{count} hand up", // en
-  "voiceChat.handsUp_other": "{count} hands up", // en
-  "voiceChat.invite": "Invite to speak", // en
-  "voiceChat.inviteName": "Invite {name} to speak", // en
-  "voiceChat.inviteSub": "They’re asked. Their microphone stays off until they choose.", // en
-  "voiceChat.invited": "Asked {name} to speak", // en
-  "voiceChat.lower": "Lower hand", // en
-  "voiceChat.lowerName": "Lower {name}’s hand", // en
-  "voiceChat.askTitle": "{name} invites you to speak", // en
-  "voiceChat.askNotNow": "Not now", // en
-  "voiceChat.askUnmute": "Unmute", // en
-  "voiceChat.captions": "Live captions", // en
-  "voiceChat.captionsOn": "Turn on live captions", // en
-  "voiceChat.captionsOff": "Turn off live captions", // en
-  "voiceChat.captionsPreparing": "Getting captions ready on this device…", // en
-  "voiceChat.captionsWaiting": "What people say will show here.", // en
-  "voiceChat.captionsNote": "Written on this device. The call’s audio isn’t sent anywhere.", // en
-  "voiceChat.captionsUnavailable": "Live captions aren’t available in your language on this device.", // en
+  "voiceChat.noMicListen": "Parley نتوانست میکروفون شما را باز کند. همچنان گوش می‌دهید.",
+  "voiceChat.listen": "گوش دادن",
+  "voiceChat.listenLabel": "گوش دادن به گفتگوی صوتی، با میکروفون خاموش",
+  "voiceChat.listening": "در حال گوش دادن · میکروفون شما خاموش است",
+  "voiceChat.admin": "مدیر",
+  "voiceChat.personLabel": "{name}: کارهایی که می‌توانید انجام دهید",
+  "voiceChat.handPlace": "دست بالاست، نفر {count} در صف",
+  "voiceChat.handFirst": "دست بالاست · نفر بعدی برای صحبت",
+  "voiceChat.handLater_one": "دست بالاست · {count} نفر قبل از او",
+  "voiceChat.handLater_other": "دست بالاست · {count} نفر قبل از او",
+  "voiceChat.canSpeak": "میکروفون روشن",
+  "voiceChat.next": "نفر بعدی برای صحبت",
+  "voiceChat.justNow": "هم‌اکنون",
+  "voiceChat.handsUp_one": "{count} دست بالا",
+  "voiceChat.handsUp_other": "{count} دست بالا",
+  "voiceChat.invite": "دعوت به صحبت",
+  "voiceChat.inviteName": "دعوت از {name} برای صحبت",
+  "voiceChat.inviteSub": "از آن‌ها خواسته می‌شود. میکروفونشان تا وقتی خودشان تصمیم بگیرند خاموش می‌ماند.",
+  "voiceChat.invited": "از {name} خواسته شد صحبت کند",
+  "voiceChat.lower": "پایین آوردن دست",
+  "voiceChat.lowerName": "پایین آوردن دست {name}",
+  "voiceChat.askTitle": "{name} شما را به صحبت دعوت می‌کند",
+  "voiceChat.askNotNow": "نه الان",
+  "voiceChat.askUnmute": "روشن کردن صدا",
+  "voiceChat.captions": "زیرنویس زنده",
+  "voiceChat.captionsOn": "روشن کردن زیرنویس زنده",
+  "voiceChat.captionsOff": "خاموش کردن زیرنویس زنده",
+  "voiceChat.captionsPreparing": "در حال آماده‌سازی زیرنویس روی این دستگاه…",
+  "voiceChat.captionsWaiting": "آنچه افراد می‌گویند اینجا نمایش داده می‌شود.",
+  "voiceChat.captionsNote": "روی این دستگاه نوشته می‌شود. صدای تماس به هیچ‌جا فرستاده نمی‌شود.",
+  "voiceChat.captionsUnavailable": "زیرنویس زنده روی این دستگاه به زبان شما در دسترس نیست.",
 };

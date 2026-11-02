@@ -52,35 +52,35 @@ export const sv: Translation<typeof en> = {
   "voiceChat.react": "Reagera",
   "voiceChat.reactWith": "Reagera med {emoji}",
   "voiceChat.noMic": "Parley behöver er mikrofon för att ni ska kunna gå med i röstchatten.",
-  "voiceChat.noMicListen": "Parley couldn’t open your microphone. You’re still listening.", // en
-  "voiceChat.listen": "Listen", // en
-  "voiceChat.listenLabel": "Listen to the voice chat, with your microphone off", // en
-  "voiceChat.listening": "Listening · your microphone is off", // en
+  "voiceChat.noMicListen": "Parley kunde inte öppna er mikrofon. Ni lyssnar fortfarande.",
+  "voiceChat.listen": "Lyssna",
+  "voiceChat.listenLabel": "Lyssna på röstchatten, med mikrofonen av",
+  "voiceChat.listening": "Lyssnar · er mikrofon är av",
   "voiceChat.admin": "Admin", // en
-  "voiceChat.personLabel": "{name}: what you can do", // en
-  "voiceChat.handPlace": "Hand raised, number {count} in line", // en
-  "voiceChat.handFirst": "Hand raised · next to speak", // en
-  "voiceChat.handLater_one": "Hand raised · {count} person before them", // en
-  "voiceChat.handLater_other": "Hand raised · {count} people before them", // en
-  "voiceChat.canSpeak": "Microphone on", // en
-  "voiceChat.next": "Next to speak", // en
-  "voiceChat.justNow": "Just now", // en
-  "voiceChat.handsUp_one": "{count} hand up", // en
-  "voiceChat.handsUp_other": "{count} hands up", // en
-  "voiceChat.invite": "Invite to speak", // en
-  "voiceChat.inviteName": "Invite {name} to speak", // en
-  "voiceChat.inviteSub": "They’re asked. Their microphone stays off until they choose.", // en
-  "voiceChat.invited": "Asked {name} to speak", // en
-  "voiceChat.lower": "Lower hand", // en
-  "voiceChat.lowerName": "Lower {name}’s hand", // en
-  "voiceChat.askTitle": "{name} invites you to speak", // en
-  "voiceChat.askNotNow": "Not now", // en
-  "voiceChat.askUnmute": "Unmute", // en
-  "voiceChat.captions": "Live captions", // en
-  "voiceChat.captionsOn": "Turn on live captions", // en
-  "voiceChat.captionsOff": "Turn off live captions", // en
-  "voiceChat.captionsPreparing": "Getting captions ready on this device…", // en
-  "voiceChat.captionsWaiting": "What people say will show here.", // en
-  "voiceChat.captionsNote": "Written on this device. The call’s audio isn’t sent anywhere.", // en
-  "voiceChat.captionsUnavailable": "Live captions aren’t available in your language on this device.", // en
+  "voiceChat.personLabel": "{name}: vad ni kan göra",
+  "voiceChat.handPlace": "Hand uppsträckt, nummer {count} i kön",
+  "voiceChat.handFirst": "Hand uppsträckt · näst på tur att tala",
+  "voiceChat.handLater_one": "Hand uppsträckt · {count} person före",
+  "voiceChat.handLater_other": "Hand uppsträckt · {count} personer före",
+  "voiceChat.canSpeak": "Mikrofonen på",
+  "voiceChat.next": "Näst på tur att tala",
+  "voiceChat.justNow": "Just nu",
+  "voiceChat.handsUp_one": "{count} hand uppräckt",
+  "voiceChat.handsUp_other": "{count} händer uppräckta",
+  "voiceChat.invite": "Bjud in att tala",
+  "voiceChat.inviteName": "Bjud in {name} att tala",
+  "voiceChat.inviteSub": "De får en fråga. Deras mikrofon förblir av tills de själva väljer.",
+  "voiceChat.invited": "Bad {name} att tala",
+  "voiceChat.lower": "Ta ner handen",
+  "voiceChat.lowerName": "Ta ner {name}s hand",
+  "voiceChat.askTitle": "{name} bjuder in er att tala",
+  "voiceChat.askNotNow": "Inte nu",
+  "voiceChat.askUnmute": "Slå på ljudet",
+  "voiceChat.captions": "Liveundertexter",
+  "voiceChat.captionsOn": "Slå på liveundertexter",
+  "voiceChat.captionsOff": "Slå av liveundertexter",
+  "voiceChat.captionsPreparing": "Gör undertexterna redo på den här enheten…",
+  "voiceChat.captionsWaiting": "Det folk säger visas här.",
+  "voiceChat.captionsNote": "Skrivs på den här enheten. Samtalets ljud skickas ingenstans.",
+  "voiceChat.captionsUnavailable": "Liveundertexter är inte tillgängliga på ert språk på den här enheten.",
 };

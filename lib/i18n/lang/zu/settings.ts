@@ -214,6 +214,33 @@ export const zu: Translation<typeof en> = {
   "home.signingOut": "Iyaphuma…",
   "home.signOutTitle": "Phuma ku-Parley?",
   "home.signOutBody": "Lesi siphequluli sizokhohlwa izingxoxo zakho nokhiye. Ungangena futhi noma nini.",
+  "home.signOutBodyOthers": "Le divayisi izokhohlwa izingxoxo nezihluthulelo zale akhawunti. Amanye ama-akhawunti akho ahlala engenile lapha.",
+  "accounts.title": "Ama-akhawunti",
+  "accounts.switch": "Shintsha i-akhawunti",
+  "accounts.switchTo": "Shintshela kule akhawunti",
+  "accounts.add": "Engeza i-akhawunti",
+  "accounts.addSub": "Ngena noma udale elisha. Kufika ku-{max} kule divayisi, futhi le ihlala ingenile.",
+  "accounts.addTitle": "Engeza i-akhawunti",
+  "accounts.inUse": "Iyasebenza",
+  "accounts.unread_one": "{count} umlayezo ongakafundwa",
+  "accounts.unread_other": "{count} imilayezo engakafundwa",
+  "accounts.othersUnread_one": "{count} umlayezo ongakafundwa kwamanye ama-akhawunti akho",
+  "accounts.othersUnread_other": "{count} imilayezo engakafundwa kwamanye ama-akhawunti akho",
+  "accounts.more": "Okuningi ka-{name}",
+  "accounts.remove": "Susa kule divayisi",
+  "accounts.removeTitle": "Susa u-{name} kule divayisi?",
+  "accounts.removeBody": "Le divayisi izokhohlwa izingxoxo zayo, izihluthulelo nokukhiya uhlelo lokusebenza, futhi izexwayiso zayo ziyama lapha. Akukho okushintshayo kwamanye amadivayisi akho, futhi ungayengeza futhi noma inini.",
+  "accounts.removeAction": "Susa",
+  "accounts.removed": "Kususiwe u-{name} kule divayisi",
+  "accounts.signOutAll": "Phuma kuwo wonke ama-akhawunti",
+  "accounts.signOutAllTitle": "Phuma kuwo wonke ama-akhawunti?",
+  "accounts.signOutAllBody": "Le divayisi izokhohlwa izingxoxo nezihluthulelo zawo wonke ama-akhawunti. Ungangena futhi noma inini.",
+  "accounts.signOutAllAction": "Phuma kuwo wonke",
+  "accounts.note": "Izexwayiso ziyaqhubeka zivela kuyo yonke i-akhawunti, ngayinye ibizwa ngegama. I-akhawunti ngayinye igcina izingxoxo zayo, izihluthulelo, imidiya nokukhiya uhlelo lokusebenza lapha.",
+  "accounts.holdPhone": "Thinta futhi ubambe Izilungiselelo kubha yamathebhu ukuze ushintshe noma inini.",
+  "accounts.holdDesktop": "Chofoza kwesokudla isithombe sakho kubha eseceleni ukuze ushintshe noma inini.",
+  "accounts.switching": "Iyashintshela ku-{name}",
+  "accounts.inCall": "Phothula ikholi ngaphambi kokushintsha ama-akhawunti.",
   "home.signOutAction": "Phuma",
   "home.signedInAs": "Ungene njenge-{handle}",
   "account.photoUpdated": "Isithombe sephrofayili sibuyekeziwe",
@@ -226,6 +253,7 @@ export const zu: Translation<typeof en> = {
   "profile.editName": "Hlela igama",
   "profile.editAbout": "Hlela okuthi mayelana",
   "profile.addAbout": "Engeza umugqa ngawe",
+  "profile.sealedNote": "Okukuphathelene nawe, isithombe nebhena lakho kubethelwe ngokuphela kuya kokuphela. Abantu abavunyelwe izilungiselelo zakho zobumfihlo kuphela abangakubona.",
   "profile.hint": "Thepha igama lakho, umugqa wakho noma ibhena lakho ukuze uyishintshe.",
   "profile.bannerUpdated": "Ibhena libuyekeziwe",
   "profile.bannerRemoved": "Ibhena lisusiwe",
@@ -566,7 +594,7 @@ export const zu: Translation<typeof en> = {
   "storage.resetUsage": "Setha kabusha izibalo",
   "storage.power": "Ukonga ibhethri",
   "storage.powerOff": "Kuvaliwe",
-  "storage.powerOn": "On", // en
+  "storage.powerOn": "Kuvuliwe",
   "storage.powerAuto": "Ngokuzenzakalelayo",
   "storage.powerNote": "Imisa ukunyakaza nezithombe eziningi ukuze i-Parley isebenzise ibhethri elincane.",
   "storage.powerAutoNote": "Ivuleka yodwa uma ibhethri liphansi kuka-{percent} futhi lingashajwa.",
@@ -577,6 +605,8 @@ export const zu: Translation<typeof en> = {
   "a11y.reduceMotionSub": "Vala izithombe eziningi ezinyakazayo",
   "a11y.highContrast": "Ukuqhathanisa okuphezulu",
   "a11y.highContrastSub": "Imingcele nombhalo okuqinile",
+  "a11y.haptics": "Ukudlidliza kokuthinta",
+  "a11y.hapticsSub": "Ukuthinta okukuzwayo uma ukhetha, uthumela futhi uqopha. Ukunciphisa ukunyakaza akukuvali.",
   "a11y.textSize": "Usayizi wombhalo",
   "a11y.sizeDefault": "Okuzenzakalelayo",
   "a11y.sizeLarger": "Okukhulu",
@@ -809,10 +839,13 @@ export const zu: Translation<typeof en> = {
   "appearance.scheduleOff": "Kulandela ifoni yakho",
   "appearance.darkHours": "Kumnyama phakathi kwalawa mahora",
   "appearance.darkFrom": "Kusukela",
-  "appearance.darkTo": "To", // en
+  "appearance.darkTo": "Kuze kube",
   "appearance.black": "Mnyama nya",
   "appearance.blackSub": "Omnyama ngempela ebusuku, kuthambile kuzikrini ze-OLED",
   "security.notifyOn": "Thola isexwayiso kumadivayisi akho amanye uma i-akhawunti yakho ingena endaweni entsha.",
+  "security.hold": "Bamba imilayezo uma inombolo yokuphepha entsha",
+  "security.holdSub": "Uma othintana naye oqinisekisile etholakala ngenombolo entsha yokuphepha, imilayezo eya kuye iyalinda kuze kube uyihlola.",
+  "security.holdNote": "Inombolo yokuphepha iyashintsha uma othile engena efonini noma kusiphequluli esisha. Ngokuvamile kuyilokho kuphela; ukubamba imilayezo yakho kuyaqinisekisa.",
   "security.alertTitle": "Ukungena okusha ku-akhawunti yakho",
   "security.alertBody": "{device}. Uma bekungewona wena, yikhiphe kokuthi Izilungiselelo → Amadivayisi axhunyiwe.",
   "security.directoryTitle": "Isihluthulelo ongasaziyo sibhalwe ku-akhawunti yakho",
@@ -837,6 +870,12 @@ export const zu: Translation<typeof en> = {
   "strict.lineLinks": "No link previews, so no page is opened for a link",
   "strict.lineAlerts": "Izaziso zokuphepha ziyahlala zivuliwe",
   "strict.lineMedia": "Imidiya evela kwabangaziwa ilinda uze uyithinte",
+  "strict.lineVerified": "Imilayezo eya othintana naye oqinisekisiwe iyalinda uma inombolo yakhe yokuphepha ishintsha",
+  "strict.lineTwoStepOn": "Ukuqinisekisa ngezinyathelo ezimbili kuvuliwe",
+  "strict.lineTwoStepOff": "Ukuqinisekisa ngezinyathelo ezimbili kudinga i-app ye-authenticator",
+  "strict.setUpTwoStep": "Setha",
+  "strict.twoStepMissing": "Setha ukuqinisekisa ngezinyathelo ezimbili ukuze uqedele imodi eqinile.",
+  "strict.heldShortOn": "Kuvuliwe ngenkathi imodi eqinile ivuliwe",
   "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
   "strict.turnOn": "Vula",
   "strict.turnedOn": "Imodi eqinile ivuliwe",
@@ -914,6 +953,7 @@ export const zu: Translation<typeof en> = {
   "family.teen.groups": "Ubani ongakungeza eqenjini",
   "family.teen.channels": "Amachaneli",
   "family.teen.meet": "Hlangana nabantu",
+  "family.teen.accounts": "Amanye ama-akhawunti kule divayisi",
   "family.teen.profile": "Ubani obona isimo sakho, isithombe, okwakho nokubonwe kokugcina",
   "family.teen.quiet": "Amahora okuthula",
   "family.teen.media": "Imidiya evela kubantu abangesibo oxhumana nabo",
@@ -946,7 +986,7 @@ export const zu: Translation<typeof en> = {
   "family.teen.endingSub": "Noma ngaphambili, uma {name} evuma.",
   "family.teen.keep": "Gcina ukwengamela",
   "family.teen.kept": "Ukwengamela kuyaqhubeka. {name} utshelwe.",
-  "family.on": "On", // en
+  "family.on": "Kuvuliwe",
   "family.off": "Kuvaliwe",
   "family.quiet.span": "{from} kuya ku-{to}",
   "family.setBy": "Kusethwe ngu-{name}",
@@ -973,6 +1013,8 @@ export const zu: Translation<typeof en> = {
   "family.parent.channelsSub": "Ukulandela amachaneli omphakathi",
   "family.parent.meet": "Hlangana nabantu",
   "family.parent.meetSub": "Ukuthola, nokutholwa ngabantu angabazi",
+  "family.parent.accounts": "Amanye ama-akhawunti",
+  "family.parent.accountsSub": "Ukwengeza enye i-akhawunti ye-Parley efonini noma kusiphequluli sabo",
   "family.parent.profile": "Ubani obona isimo sakhe, isithombe, okwakhe nokubonwe kokugcina",
   "family.parent.profileContacts": "Oxhumana nabo kuphela",
   "family.parent.profileContactsSub": "Abanye babona igama lakhe kuphela",
@@ -982,7 +1024,7 @@ export const zu: Translation<typeof en> = {
   "family.parent.quiet": "Amahora okuthula",
   "family.parent.quietSub": "Azikho izaziso efonini ka-{name} phakathi kwalezi zikhathi. Amakholi akho asashaya.",
   "family.parent.quietFrom": "Kusukela",
-  "family.parent.quietTo": "To", // en
+  "family.parent.quietTo": "Kuze kube",
   "family.parent.quietNote": "Ngewashi lika-{name} uqobo, noma ngabe ukuphi.",
   "family.parent.media": "Imidiya evela kubantu angabazi",
   "family.parent.mediaSub": "Izithombe, amavidiyo namafayela avela kubantu abangesibo oxhumana nabo ka-{name} ayalinda ukuthintwa. Njalo ivuliwe.",
@@ -1147,46 +1189,4 @@ export const zu: Translation<typeof en> = {
   "business.items.uploading": "Kwengezwa isithombe…",
   "business.items.full": "Ikhathalogi yakho igcwele (imikhiqizo engu-{max}). Susa owodwa ukuze wengeze omunye.",
   "business.items.photoFailed": "Leso sithombe asikwazanga ukwengezwa. Zama esinye.",
-  "profile.sealedNote": "Your about line, photo and banner are end-to-end encrypted. Only the people your privacy settings allow can see them.", // en
-  "security.hold": "Hold messages on a new safety number", // en
-  "security.holdSub": "When a contact you verified gets a new safety number, messages to them wait until you check it.", // en
-  "security.holdNote": "A safety number changes when someone signs in on a new phone or browser. Usually that’s all it is; holding your messages makes sure.", // en
-  "strict.lineVerified": "Messages to a verified contact wait if their safety number changes", // en
-  "strict.lineTwoStepOn": "Two-step verification is on", // en
-  "strict.lineTwoStepOff": "Two-step verification needs an authenticator app", // en
-  "strict.setUpTwoStep": "Set up", // en
-  "strict.twoStepMissing": "Set up two-step verification to finish strict mode.", // en
-  "strict.heldShortOn": "On while strict mode is on", // en
-  "home.signOutBodyOthers": "This device forgets this account’s chats and keys. Your other accounts here stay signed in.", // en
-  "accounts.title": "Accounts", // en
-  "accounts.switch": "Switch account", // en
-  "accounts.switchTo": "Switch to this account", // en
-  "accounts.add": "Add account", // en
-  "accounts.addSub": "Sign in or create one. Up to {max} on this device, and this one stays signed in.", // en
-  "accounts.addTitle": "Add account", // en
-  "accounts.inUse": "In use", // en
-  "accounts.unread_one": "{count} unread message", // en
-  "accounts.unread_other": "{count} unread messages", // en
-  "accounts.othersUnread_one": "{count} unread message in your other accounts", // en
-  "accounts.othersUnread_other": "{count} unread messages in your other accounts", // en
-  "accounts.more": "More for {name}", // en
-  "accounts.remove": "Remove from this device", // en
-  "accounts.removeTitle": "Remove {name} from this device?", // en
-  "accounts.removeBody": "This device forgets its chats, keys and app lock, and its alerts stop here. Nothing changes on your other devices, and you can add it again any time.", // en
-  "accounts.removeAction": "Remove", // en
-  "accounts.removed": "{name} removed from this device", // en
-  "accounts.signOutAll": "Sign out of all accounts", // en
-  "accounts.signOutAllTitle": "Sign out of all accounts?", // en
-  "accounts.signOutAllBody": "This device forgets every account’s chats and keys. You can sign in again any time.", // en
-  "accounts.signOutAllAction": "Sign out of all", // en
-  "accounts.note": "Alerts keep coming from every account, each one named. Each account keeps its own chats, keys, media and app lock here.", // en
-  "accounts.holdPhone": "Touch and hold Settings in the tab bar to switch at any time.", // en
-  "accounts.holdDesktop": "Right-click your photo in the sidebar to switch at any time.", // en
-  "accounts.switching": "Switching to {name}", // en
-  "accounts.inCall": "End the call before switching accounts.", // en
-  "family.teen.accounts": "Other accounts on this device", // en
-  "family.parent.accounts": "Other accounts", // en
-  "family.parent.accountsSub": "Adding another Parley account on their phone or browser", // en
-  "a11y.haptics": "Haptics", // en
-  "a11y.hapticsSub": "Taps you can feel as you choose, send and record. Reduce motion leaves them on.", // en
 };

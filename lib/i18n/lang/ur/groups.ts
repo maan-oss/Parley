@@ -31,6 +31,13 @@ export const ur: Translation<typeof en> = {
   "community.about": "یہ کس بارے میں ہے؟ (اختیاری)",
   "community.description": "تفصیل",
   "community.note": "آپ اس کے ایڈمن بن جائیں گے۔ اعلانات کے چینل میں صرف ایڈمنز پوسٹ کر سکتے ہیں۔",
+  "community.listed": "دریافت میں درج کریں",
+  "community.listedOff": "نجی۔ صرف وہی لوگ شامل ہو سکتے ہیں جنہیں آپ شامل کریں، اور اس کا نام اور تفصیل اینڈ ٹو اینڈ انکرپٹڈ ہیں۔",
+  "community.listedOn": "کوئی بھی اسے تلاش کر کے شامل ہو سکتا ہے، اس لیے اس کا نام اور تفصیل انکرپٹڈ نہیں ہیں۔",
+  "community.sealedName": "کمیونٹی",
+  "community.privateNote": "نجی · اینڈ ٹو اینڈ انکرپٹڈ",
+  "community.addMembers": "ارکان شامل کریں",
+  "community.addMembersSub": "اعلانات کی معلومات سے",
   "community.create": "کمیونٹی بنائیں",
   "community.ready": "{name} تیار ہے",
   "community.yours": "آپ کی کمیونٹیز",
@@ -56,6 +63,25 @@ export const ur: Translation<typeof en> = {
   "community.leave": "چھوڑیں",
   "community.leaveTitle": "کمیونٹی چھوڑیں",
   "community.join": "کمیونٹی میں شامل ہوں",
+  "community.edit": "کمیونٹی میں ترمیم کریں",
+  "community.saving": "محفوظ ہو رہا ہے…",
+  "community.saved": "کمیونٹی اپ ڈیٹ ہو گئی",
+  "community.noKey": "یہ ڈیوائس ابھی کمیونٹی کی کلید نہیں کھول سکتی۔ کمیونٹی کے اعلانات کھولیں، پھر دوبارہ کوشش کریں۔",
+  "community.manage": "گروپس کا انتظام",
+  "community.manageSub": "وہ گروپس شامل کریں جن کے آپ ایڈمن ہیں، یا گروپس کو ہٹائیں",
+  "community.manageNote": "گروپ کے ارکان کو ایک سطر نظر آتی ہے جب وہ گروپ کمیونٹی میں شامل ہوتا یا اسے چھوڑتا ہے۔ وہ کمیونٹی میں خود شامل ہوتے ہیں۔",
+  "community.inThis_one": "اس کمیونٹی میں {count} گروپ",
+  "community.inThis_other": "اس کمیونٹی میں {count} گروپس",
+  "community.yourGroups": "آپ کے وہ گروپس جو شامل کیے جا سکتے ہیں",
+  "community.noneToAdd": "وہ گروپس جن کے آپ ایڈمن ہیں اور جو کسی کمیونٹی میں نہیں ہیں، یہاں دکھائی دیتے ہیں۔",
+  "community.add": "شامل کریں",
+  "community.remove": "ہٹائیں",
+  "community.addName": "{name} کو کمیونٹی میں شامل کریں",
+  "community.removeName": "{name} کو کمیونٹی سے نکالیں",
+  "community.added": "{name} کو شامل کر دیا گیا",
+  "community.removed": "{name} کو نکال دیا گیا",
+  "community.upcoming": "اس کمیونٹی میں آنے والا",
+  "community.announcementsShort": "اعلانات",
   "admin.nameRequired": "گروپ کا ایک نام ہونا ضروری ہے۔",
   "admin.editInfo": "گروپ کی معلومات میں ترمیم کریں",
   "admin.editInfoText": "گروپ کا نام، تفصیل اور تصویر بدلیں۔",
@@ -118,7 +144,7 @@ export const ur: Translation<typeof en> = {
   "refused.sent": "دعوتی لنک بھیج دیا گیا",
   "refused.sentTo_one": "{count} شخص کو دعوتی لنک بھیج دیا گیا",
   "refused.sentTo_other": "{count} افراد کو دعوتی لنک بھیج دیا گیا",
-  "refused.ok": "OK", // en
+  "refused.ok": "ٹھیک ہے",
   "broadcast.recipients_one": "{count} وصول کنندہ",
   "broadcast.recipients_other": "{count} وصول کنندگان",
   "broadcast.separator": "، ",
@@ -186,30 +212,4 @@ export const ur: Translation<typeof en> = {
   "safety.stay": "رہیں",
   "safety.quiet": "جب تک آپ فیصلہ نہ کریں، اس کے پیغامات چھپے رہتے ہیں اور کوئی آواز نہیں آتی۔",
   "safety.left": "آپ نے گروپ چھوڑ دیا",
-  "community.listed": "List in Discover", // en
-  "community.listedOff": "Private. Only people you add can join, and its name and description are end-to-end encrypted.", // en
-  "community.listedOn": "Anyone can find and join it, so its name and description aren’t encrypted.", // en
-  "community.sealedName": "Community", // en
-  "community.privateNote": "Private · end-to-end encrypted", // en
-  "community.addMembers": "Add members", // en
-  "community.addMembersSub": "From the announcements’ info", // en
-  "community.edit": "Edit community", // en
-  "community.saving": "Saving…", // en
-  "community.saved": "Community updated", // en
-  "community.noKey": "This device can’t open the community’s key yet. Open the community’s announcements, then try again.", // en
-  "community.manage": "Manage groups", // en
-  "community.manageSub": "Add groups you’re an admin of, or take groups out", // en
-  "community.manageNote": "A group’s members see a line when it joins or leaves the community. They join the community themselves.", // en
-  "community.inThis_one": "{count} group in this community", // en
-  "community.inThis_other": "{count} groups in this community", // en
-  "community.yourGroups": "Your groups you can add", // en
-  "community.noneToAdd": "Groups you’re an admin of that aren’t in a community show here.", // en
-  "community.add": "Add", // en
-  "community.remove": "Remove", // en
-  "community.addName": "Add {name} to the community", // en
-  "community.removeName": "Take {name} out of the community", // en
-  "community.added": "Added {name}", // en
-  "community.removed": "Took {name} out", // en
-  "community.upcoming": "Coming up in this community", // en
-  "community.announcementsShort": "Announcements", // en
 };

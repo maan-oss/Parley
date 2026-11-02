@@ -56,35 +56,37 @@ export const ro: Translation<typeof en> = {
   "voiceChat.react": "Reacționați",
   "voiceChat.reactWith": "Reacționați cu {emoji}",
   "voiceChat.noMic": "Parley are nevoie de microfonul dumneavoastră ca să intrați în chatul vocal.",
-  "voiceChat.noMicListen": "Parley couldn’t open your microphone. You’re still listening.", // en
-  "voiceChat.listen": "Listen", // en
-  "voiceChat.listenLabel": "Listen to the voice chat, with your microphone off", // en
-  "voiceChat.listening": "Listening · your microphone is off", // en
-  "voiceChat.admin": "Admin", // en
-  "voiceChat.personLabel": "{name}: what you can do", // en
-  "voiceChat.handPlace": "Hand raised, number {count} in line", // en
-  "voiceChat.handFirst": "Hand raised · next to speak", // en
-  "voiceChat.handLater_one": "Hand raised · {count} person before them", // en
-  "voiceChat.handLater_other": "Hand raised · {count} people before them", // en
-  "voiceChat.canSpeak": "Microphone on", // en
-  "voiceChat.next": "Next to speak", // en
-  "voiceChat.justNow": "Just now", // en
-  "voiceChat.handsUp_one": "{count} hand up", // en
-  "voiceChat.handsUp_other": "{count} hands up", // en
-  "voiceChat.invite": "Invite to speak", // en
-  "voiceChat.inviteName": "Invite {name} to speak", // en
-  "voiceChat.inviteSub": "They’re asked. Their microphone stays off until they choose.", // en
-  "voiceChat.invited": "Asked {name} to speak", // en
-  "voiceChat.lower": "Lower hand", // en
-  "voiceChat.lowerName": "Lower {name}’s hand", // en
-  "voiceChat.askTitle": "{name} invites you to speak", // en
-  "voiceChat.askNotNow": "Not now", // en
-  "voiceChat.askUnmute": "Unmute", // en
-  "voiceChat.captions": "Live captions", // en
-  "voiceChat.captionsOn": "Turn on live captions", // en
-  "voiceChat.captionsOff": "Turn off live captions", // en
-  "voiceChat.captionsPreparing": "Getting captions ready on this device…", // en
-  "voiceChat.captionsWaiting": "What people say will show here.", // en
-  "voiceChat.captionsNote": "Written on this device. The call’s audio isn’t sent anywhere.", // en
-  "voiceChat.captionsUnavailable": "Live captions aren’t available in your language on this device.", // en
+  "voiceChat.noMicListen": "Parley nu a putut deschide microfonul dumneavoastră. Continuați să ascultați.",
+  "voiceChat.listen": "Ascultați",
+  "voiceChat.listenLabel": "Ascultați chatul vocal, cu microfonul dezactivat",
+  "voiceChat.listening": "Ascultați · microfonul este dezactivat",
+  "voiceChat.admin": "Administrator",
+  "voiceChat.personLabel": "{name}: ce puteți face",
+  "voiceChat.handPlace": "Mână ridicată, numărul {count} la rând",
+  "voiceChat.handFirst": "Mână ridicată · urmează să vorbească",
+  "voiceChat.handLater_one": "Mână ridicată · {count} persoană înainte",
+  "voiceChat.handLater_other": "Mână ridicată · {count} de persoane înainte",
+  "voiceChat.handLater_few": "Mână ridicată · {count} persoane înainte",
+  "voiceChat.canSpeak": "Microfon activat",
+  "voiceChat.next": "Urmează să vorbească",
+  "voiceChat.justNow": "Chiar acum",
+  "voiceChat.handsUp_one": "{count} mână ridicată",
+  "voiceChat.handsUp_other": "{count} de mâini ridicate",
+  "voiceChat.handsUp_few": "{count} mâini ridicate",
+  "voiceChat.invite": "Invitați să vorbească",
+  "voiceChat.inviteName": "Invitați să vorbească: {name}",
+  "voiceChat.inviteSub": "Persoana este invitată. Microfonul rămâne dezactivat până când decide să-l activeze.",
+  "voiceChat.invited": "Invitație de a vorbi trimisă către {name}",
+  "voiceChat.lower": "Coboară mâna",
+  "voiceChat.lowerName": "Coboară mâna: {name}",
+  "voiceChat.askTitle": "{name} vă invită să vorbiți",
+  "voiceChat.askNotNow": "Nu acum",
+  "voiceChat.askUnmute": "Activați microfonul",
+  "voiceChat.captions": "Subtitrări în timp real",
+  "voiceChat.captionsOn": "Activați subtitrările în timp real",
+  "voiceChat.captionsOff": "Dezactivați subtitrările în timp real",
+  "voiceChat.captionsPreparing": "Se pregătesc subtitrările pe acest dispozitiv…",
+  "voiceChat.captionsWaiting": "Aici va apărea ce spun participanții.",
+  "voiceChat.captionsNote": "Scrise pe acest dispozitiv. Sunetul apelului nu este trimis nicăieri.",
+  "voiceChat.captionsUnavailable": "Subtitrările în timp real nu sunt disponibile în limba dumneavoastră pe acest dispozitiv.",
 };

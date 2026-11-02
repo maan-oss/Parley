@@ -184,6 +184,12 @@ export const pa: Translation<typeof en> = {
   "nav.newChat": "ਨਵੀਂ ਚੈਟ ਸ਼ੁਰੂ ਕਰੋ",
   "connection.connecting": "ਜੁੜ ਰਹੇ ਹਾਂ…",
   "connection.waiting": "ਨੈੱਟਵਰਕ ਦੀ ਉਡੀਕ ਹੈ",
+  "connection.queued_one": "{count} ਭੇਜਣ ਲਈ ਬਾਕੀ",
+  "connection.queued_other": "{count} ਭੇਜਣ ਲਈ ਬਾਕੀ",
+  "waiting.title": "ਭੇਜਣ ਦੀ ਉਡੀਕ",
+  "waiting.note": "ਇਹ ਆਪਣੇ ਆਪ, ਇਸੇ ਕ੍ਰਮ ਵਿੱਚ, ਜਿਵੇਂ ਹੀ Parley ਨੂੰ ਨੈੱਟਵਰਕ ਮਿਲੇਗਾ ਚਲੇ ਜਾਣਗੇ। ਫ਼ੋਟੋਆਂ, ਵੌਇਸ ਸੁਨੇਹੇ ਅਤੇ ਫ਼ਾਈਲਾਂ ਇਸ ਡਿਵਾਈਸ ਉੱਤੇ ਐਨਕ੍ਰਿਪਟ ਹੋ ਕੇ ਉਡੀਕ ਕਰਦੀਆਂ ਹਨ।",
+  "waiting.none": "ਸਭ ਕੁਝ ਭੇਜਿਆ ਜਾ ਚੁੱਕਾ ਹੈ।",
+  "waiting.clock": "ਉਡੀਕ",
   "connection.back": "ਜੁੜ ਗਏ",
   "update.ready": "ਅੱਪਡੇਟ ਤਿਆਰ ਹੈ",
   "update.restart": "ਰੀਸਟਾਰਟ ਕਰੋ",
@@ -204,6 +210,7 @@ export const pa: Translation<typeof en> = {
   "alert.newMessage": "ਨਵਾਂ ਸੁਨੇਹਾ",
   "alert.mentioned": "{name} ਨੇ {chat} ਵਿੱਚ ਤੁਹਾਡਾ ਜ਼ਿਕਰ ਕੀਤਾ",
   "alert.fromSender": "{name}: {text}", // en
+  "alert.forAccount": "{title} · {account}", // en
   "refreshed": "ਅੱਪ-ਟੂ-ਡੇਟ",
   "search.archived": "ਆਰਕਾਈਵ ਕੀਤੀਆਂ ਚੈਟਾਂ ਖੋਜੋ",
   "search.messages": "ਸੁਨੇਹੇ",
@@ -341,11 +348,4 @@ export const pa: Translation<typeof en> = {
   "labels.none": "ਤੁਹਾਡੇ ਕੋਲ ਅਜੇ ਕੋਈ ਲੇਬਲ ਨਹੀਂ ਹੈ। ਇੱਕ ਬਣਾਓ, ਫਿਰ ਉਸਨੂੰ ਇਸ ਚੈਟ ਉੱਤੇ ਲਾਓ।",
   "labels.new": "ਨਵਾਂ ਲੇਬਲ",
   "labels.saved": "ਲੇਬਲ ਸੇਵ ਹੋ ਗਏ",
-  "alert.forAccount": "{title} · {account}", // en
-  "connection.queued_one": "{count} to send", // en
-  "connection.queued_other": "{count} to send", // en
-  "waiting.title": "Waiting to send", // en
-  "waiting.note": "These go by themselves, in this order, as soon as Parley can reach the network. Photos, voice messages and files wait sealed on this device.", // en
-  "waiting.none": "Everything has been sent.", // en
-  "waiting.clock": "Waiting", // en
 };

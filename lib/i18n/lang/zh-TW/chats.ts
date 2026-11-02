@@ -184,6 +184,12 @@ export const zhTW: Translation<typeof en> = {
   "nav.newChat": "開始新聊天",
   "connection.connecting": "連線中…",
   "connection.waiting": "等待網路連線",
+  "connection.queued_one": "{count} 則待傳送",
+  "connection.queued_other": "{count} 則待傳送",
+  "waiting.title": "等待傳送",
+  "waiting.note": "只要 Parley 連上網路，這些內容就會依此順序自動傳送。照片、語音訊息和檔案會以加密狀態留在此裝置上等待。",
+  "waiting.none": "所有內容都已傳送。",
+  "waiting.clock": "等待中",
   "connection.back": "已連線",
   "update.ready": "更新已就緒",
   "update.restart": "重新啟動",
@@ -204,6 +210,7 @@ export const zhTW: Translation<typeof en> = {
   "alert.newMessage": "新訊息",
   "alert.mentioned": "{name} 在 {chat} 中提到了你",
   "alert.fromSender": "{name}：{text}",
+  "alert.forAccount": "{title} · {account}", // en
   "refreshed": "已是最新",
   "search.archived": "搜尋已封存的聊天",
   "search.messages": "訊息",
@@ -341,11 +348,4 @@ export const zhTW: Translation<typeof en> = {
   "labels.none": "你還沒有任何標籤。先建立一個，再套用到此聊天。",
   "labels.new": "新增標籤",
   "labels.saved": "已儲存標籤",
-  "alert.forAccount": "{title} · {account}", // en
-  "connection.queued_one": "{count} to send", // en
-  "connection.queued_other": "{count} to send", // en
-  "waiting.title": "Waiting to send", // en
-  "waiting.note": "These go by themselves, in this order, as soon as Parley can reach the network. Photos, voice messages and files wait sealed on this device.", // en
-  "waiting.none": "Everything has been sent.", // en
-  "waiting.clock": "Waiting", // en
 };

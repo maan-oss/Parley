@@ -51,6 +51,10 @@ export const zu: Translation<typeof en> = {
   "videoSend.label": "Thumela ividiyo",
   "videoSend.preview": "Ividiyo oyithumelayo",
   "videoSend.close": "Ungayithumeli le vidiyo",
+  "videoSend.gif": "Thumela njenge-GIF",
+  "videoSend.gifOn": "Izohamba njenge-GIF: ngaphandle komsindo, iphindaphindeka",
+  "loadGif": "Layisha i-GIF",
+  "openGif": "Vula i-GIF",
   "editor.originalNoEdits": "“Thumela okwasekuqaleni” ithumela isithombe njengoba sathathwa, ngaphandle kokuhlela kwakho.",
   "editor.addText": "Engeza umbhalo",
   "editor.draw": "Dweba",
@@ -332,17 +336,13 @@ export const zu: Translation<typeof en> = {
   "scan.reading": "Ifunda umbhalo…",
   "scan.skipReading": "Yeqa ukufunda umbhalo",
   "viewer.playMotion": "Dlala ukunyakaza",
-  "videoSend.gif": "Send as GIF", // en
-  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
-  "loadGif": "Load GIF", // en
-  "openGif": "Open GIF", // en
-  "viewer.saveMenu": "Save", // en
-  "viewer.saveMotionVideo": "Save as video", // en
-  "editor.motionLabel": "Send with motion", // en
-  "editor.motionOn": "Motion", // en
-  "editor.motionStill": "Still", // en
-  "editor.motionOnHint": "The few seconds around the photo go with it. Tap to send the photo only.", // en
-  "editor.motionOffHint": "Only the photo goes. Tap to send its motion too.", // en
-  "editor.coverFrame": "Photo from the motion", // en
-  "editor.coverCamera": "The photo the camera took", // en
+  "viewer.saveMenu": "Gcina",
+  "viewer.saveMotionVideo": "Gcina njengevidiyo",
+  "editor.motionLabel": "Thumela nokunyakaza",
+  "editor.motionOn": "Ukunyakaza",
+  "editor.motionStill": "Okumile",
+  "editor.motionOnHint": "Imizuzwana embalwa eyizungezile isithombe iyahamba nayo. Thinta ukuze uthumele isithombe kuphela.",
+  "editor.motionOffHint": "Isithombe kuphela esihambayo. Thinta ukuze uthumele nokunyakaza kwaso.",
+  "editor.coverFrame": "Isithombe esivela ekunyakazeni",
+  "editor.coverCamera": "Isithombe esithathwe yikhamera",
 };

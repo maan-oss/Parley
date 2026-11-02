@@ -125,7 +125,11 @@ export const si: Translation<typeof en> = {
   "preview.location": "ස්ථානය",
   "preview.live": "සජීවී ස්ථානය",
   "preview.liveEnded": "සජීවී ස්ථානය අවසන් විය",
+  "preview.arrived": "ළඟා විය",
+  "preview.arrivedAt": "{place} ළඟා විය",
   "preview.sticker": "ස්ටිකරය",
+  "preview.stickerPack": "ස්ටිකර පැක්",
+  "preview.gif": "GIF", // en
   "preview.message": "පණිවිඩය",
   "preview.statusMention": "තත්ත්වයේ සඳහන් කිරීම",
   "waiting": "මෙම පණිවිඩය සඳහා බලා සිටිමින්. මදක් කාලය ගත විය හැක.",
@@ -246,6 +250,26 @@ export const si: Translation<typeof en> = {
   "send.retry": "නැවත උත්සාහ කරන්න",
   "send.cancel": "උඩුගත කිරීම අවලංගු කරන්න",
   "send.progress": "යවමින්, {percent}",
+  "send.pause": "Pause upload", // en
+  "send.resume": "Resume upload", // en
+  "send.paused": "Paused", // en
+  "send.waiting": "Waiting for network", // en
+  "send.cancelSend": "Cancel", // en
+  "send.cancelLabel": "Cancel sending {name}", // en
+  "transfer.sizes": "{done} of {total}", // en
+  "transfer.sizesLeft": "{done} of {total} · {left}", // en
+  "transfer.paused": "Paused · {done} of {total}", // en
+  "transfer.waiting": "Waiting for network · {done} of {total}", // en
+  "transfer.secondsLeft_one": "{count} second left", // en
+  "transfer.secondsLeft_other": "{count} seconds left", // en
+  "transfer.minutesLeft_one": "{count} min left", // en
+  "transfer.minutesLeft_other": "{count} min left", // en
+  "transfer.hoursLeft_one": "About {count} hour left", // en
+  "transfer.hoursLeft_other": "About {count} hours left", // en
+  "transfer.pauseDownload": "Pause download", // en
+  "transfer.resumeDownload": "Resume download", // en
+  "transfer.cancelDownload": "Cancel download", // en
+  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
   "voice.holdHint": "පටිගත කිරීමට අල්ලාගෙන සිටින්න, යැවීමට මුදා හරින්න",
   "voice.slideCancel": "අවලංගු කිරීමට ස්ලයිඩ් කරන්න",
   "voice.lockHint": "අගුළු දැමීමට ඉහළට ස්ලයිඩ් කරන්න",
@@ -321,6 +345,55 @@ export const si: Translation<typeof en> = {
   "location.pinHint": "ඔබට යැවීමට අවශ්‍ය ස්ථානය මත පින් එක පැමිණෙන තුරු සිතියම ඇදගෙන යන්න.",
   "location.sendSpot": "මෙම තැන යවන්න",
   "location.pinned": "සලකුණු කළ ස්ථානය",
+  "location.liveHintPhone": "Parley වසා ඇති විටත්, තිරය ක්‍රියාවිරහිත වූ විටත්, තත්පර 15 කට පමණ වරක් යාවත්කාලීන වේ. බෙදාගන්නා අතරතුර දැනුම්දීමක් පෙන්වයි.",
+  "location.liveHintScreen": "මෙම ටැබ් එක විවෘතව තිබෙන තුරු තත්පර 15 කට පමණ වරක් යාවත්කාලීන වේ. බෙදාගන්නා අතරතුර තිරය ක්‍රියාත්මකව පවතී.",
+  "location.untilArrive": "මම ළඟා වන තුරු",
+  "location.shareUntilArrive": "ළඟා වන තුරු බෙදාගන්න",
+  "location.destSearch": "ඔබ යන්නේ කොහේද?",
+  "location.destHint": "ස්ථානයක් හෝ ලිපිනයක් ටයිප් කරන්න. ඔබ එතැනට ළඟා වූ විට බෙදාගැනීම ඉබේම නතර වේ.",
+  "location.destHintPin": "ස්ථානයක් හෝ ලිපිනයක් ටයිප් කරන්න, නැතහොත් සිතියමේ පින් එකක් දමන්න. ඔබ එතැනට ළඟා වූ විට බෙදාගැනීම ඉබේම නතර වේ.",
+  "location.destDropPin": "සිතියමේ පින් එකක් දමන්න",
+  "location.destPinHint": "ඔබ යන ස්ථානය මත පින් එක පැමිණෙන තුරු සිතියම ඇදගෙන යන්න.",
+  "location.destUseSpot": "මෙතැනට යන්න",
+  "location.destPinned": "දැමූ පින්",
+  "location.destChange": "යන ස්ථානය වෙනස් කරන්න",
+  "location.destAway": "මෙතැනින් {distance} ක් දුරින්",
+  "location.destHere": "ඔබ දැනටමත් එතැන සිටී. {distance} ට වඩා දුර ස්ථානයක් තෝරන්න.",
+  "location.destStops": "ඔබ එතැනට ළඟා වූ විට හෝ පැය 8 කට පසු ඉබේම නතර වේ.",
+  "location.toGo": "තව {distance} ක්",
+  "location.toGoPlace": "{place} දක්වා තව {distance} ක්",
+  "location.heading": "{place} වෙත යමින්",
+  "location.headingPin": "දැමූ පින් එක වෙත යමින්",
+  "location.stopsAtOrUntil": "ළඟා වූ විට හෝ {time} ට නතර වේ",
+  "location.arrived": "ළඟා විය",
+  "location.arrivedAt": "{place} ළඟා විය",
+  "location.tookAt": "{took} ගත විය · {time}",
+  "location.background.title": "Android මගින් Parley වසා දැමුවත් බෙදාගැනීම දිගටම කරගෙන යන්න",
+  "location.background.body": "දිගු වේලාවක් බෙදාගන්නා විට Android සමහර විට පසුබිමේ ඇති යෙදුම් වසා දමයි. ස්ථානය සැමවිටම භාවිතයට ඉඩ දුන් විට, Parley වසා ඇති විටත් ඔබව සොයාගනිමින්, ඔබ ළඟා වූ විට බෙදාගැනීම නතර කර, විවෘත වූ සැණින් ඔබ සිටින ස්ථානය යවයි. එය භාවිත වන්නේ ඔබ සජීවීව බෙදාගන්නා විට පමණි, භාවිත වන සෑම විටම දැනුම්දීම පෙන්වයි.",
+  "location.background.allow": "සැමවිටම ඉඩ දෙන්න",
+  "location.background.notNow": "දැන් නොවේ",
+  "location.notify.title": "{chat} හි සජීවී ස්ථානය බෙදාගනිමින්",
+  "location.notify.titleMany_one": "චැට් {count} ක සජීවී ස්ථානය බෙදාගනිමින්",
+  "location.notify.titleMany_other": "චැට් {count} ක සජීවී ස්ථානය බෙදාගනිමින්",
+  "location.notify.hidden": "සජීවී ස්ථානය බෙදාගනිමින්",
+  "location.notify.channel": "සජීවී ස්ථානය",
+  "location.notify.paused": "බෙදාගැනීම දිගටම කිරීමට Parley විවෘත කරන්න",
+  "location.notify.untilArrive": "ඔබ ළඟා වන තුරු",
+  "location.notify.untilArrivePlace": "ඔබ {place} ළඟා වන තුරු",
+  "liveNow.title": "දැන් සජීවී",
+  "liveNow.bandYou": "ඔබ සජීවී ස්ථානය බෙදාගනිමින් සිටී",
+  "liveNow.bandOne": "{name} සජීවී ස්ථානය බෙදාගනිමින් සිටී",
+  "liveNow.bandMany": "{names} සජීවී ස්ථානය බෙදාගනිමින් සිටී",
+  "liveNow.view": "බලන්න",
+  "liveNow.updatedJustNow": "මේ දැන් යාවත්කාලීන විය",
+  "liveNow.updatedAgo": "{ago} යාවත්කාලීන විය",
+  "liveNow.updatedAway": "{updated} · {distance} ක් දුරින්",
+  "liveNow.waiting": "ඔවුන්ගේ ස්ථානය සඳහා රැඳී සිටී",
+  "liveNow.until": "{time} දක්වා",
+  "liveNow.showAll": "සියල්ලන්ම පෙන්වන්න",
+  "liveNow.showDistance": "සියල්ලන් කොපමණ දුරින් සිටීදැයි පෙන්වන්න",
+  "liveNow.distanceOff": "ස්ථානය ක්‍රියාවිරහිතයි. නැවත උත්සාහ කරන්න",
+  "liveNow.none": "මෙම චැට් එකේ දැන් කිසිවෙක් සජීවී ස්ථානය බෙදාගන්නේ නැත.",
   "emoji.smileys": "මුහුණු",
   "emoji.gestures": "අත් සංඥා",
   "emoji.hearts": "හෘද",
@@ -349,6 +422,39 @@ export const si: Translation<typeof en> = {
   "gif.none": "GIF කිසිවක් හමු නොවීය.",
   "gif.send": "මෙම GIF යවන්න",
   "gif.powered": "GIPHY මගින් බලගන්වා ඇත",
+  "gif.views": "GIF ලැයිස්තු",
+  "gif.yours": "ඔබේ GIF",
+  "gif.trending": "ට්‍රෙන්ඩින්",
+  "gif.categories": "ප්‍රවර්ග",
+  "gif.categoryLabel": "{name} GIF",
+  "gif.sendNamed": "GIF යවන්න: {title}",
+  "gif.recent": "මෑත",
+  "gif.favourites": "ප්‍රියතම",
+  "gif.made": "ඔබ සාදා ඇති",
+  "gif.make": "GIF එකක් සාදන්න",
+  "gif.makeLabel": "වීඩියෝවකින් GIF එකක් සාදන්න",
+  "gif.emptyYours": "ඔබ යවන සහ ප්‍රියතම වෙත එක් කරන GIF මෙම උපාංගයේ මෙහිම රැඳේ.",
+  "gif.unreachable": "දැන් GIF වෙත පිවිසිය නොහැක.",
+  "gif.tryAgain": "නැවත උත්සාහ කරන්න",
+  "gif.menu": "GIF", // en
+  "gif.addFavourite": "ඔබේ GIF වෙත එක් කරන්න",
+  "gif.removeFavourite": "ඔබේ GIF වෙතින් ඉවත් කරන්න",
+  "gif.favourited": "ඔබේ GIF වෙත එක් කරන ලදී",
+  "gif.unfavourited": "ඔබේ GIF වෙතින් ඉවත් කරන ලදී",
+  "gif.favouriteFailed": "එම GIF එක මෙම උපාංගයේ තබාගත නොහැකි විය.",
+  "gif.delete": "GIF මකන්න",
+  "gif.deleted": "GIF මකා දමා ඇත",
+  "gif.makeTitle": "GIF එකක් සාදන්න",
+  "gif.makePreview": "ඔබේ GIF එක ධාවනය වන ආකාරය",
+  "gif.making": "GIF සාදමින්… {percent}%",
+  "gif.makeHint": "උපරිම තත්පර {seconds} ක් තෝරන්න. එය හඬ රහිතව, නැවත නැවත ධාවනය වේ.",
+  "gif.sendMade": "GIF යවන්න",
+  "gif.cantMake": "මෙම බ්‍රවුසරයට එම වීඩියෝවෙන් GIF එකක් සෑදිය නොහැක.",
+  "trim.start": "ආරම්භය",
+  "trim.end": "අවසානය",
+  "trim.seconds": "තත්පර {seconds}",
+  "trim.secondsLong": "තත්පර {seconds}",
+  "trim.length": "තත්පර {seconds}",
   "contactSheet.title": "සම්බන්ධතාව බෙදාගන්න",
   "contactSheet.search": "නම, පරිශීලක නාමය හෝ අංකය මගින් සොයන්න",
   "contactSheet.contacts": "සම්බන්ධතා",
@@ -387,6 +493,32 @@ export const si: Translation<typeof en> = {
   "stickerMaker.cutFailed": "මෙම උපාංගයේ කපා වෙන් කිරීම නොමැත, එබැවින් ස්ටිකරය වටකුරු ලෙසම පවතී.",
   "stickerMaker.outline": "සුදු දාරය",
   "stickerMaker.send": "ස්ටිකරය යවන්න",
+  "stickerMaker.moving": "සජීවිකරණ",
+  "stickerMaker.making": "සාදමින්… {percent}%",
+  "stickerMaker.hintMoving": "උපරිම තත්පර {seconds} ක් තෝරන්න, ඉන්පසු ඇද විශාල කර රාමුවට සකසන්න.",
+  "stickerMaker.cantMove": "මෙම බ්‍රවුසරයට චලනය වන ස්ටිකරයක් සෑදිය නොහැක. ඒ වෙනුවට ඡායාරූපයක් උත්සාහ කරන්න.",
+  "stickerMaker.text": "ස්ටිකරයේ වචන",
+  "stickerMaker.textPlaceholder": "යමක් ටයිප් කරන්න",
+  "stickerMaker.removeText": "වචන ඉවත් කරන්න",
+  "stickerMaker.textSize": "ප්‍රමාණය",
+  "stickerPack.send": "පැක් එකක් ලෙස යවන්න",
+  "stickerPack.title": "පැක් එකක් ලෙස යවන්න",
+  "stickerPack.intro": "ඔබේ ස්ටිකර මෙම චැට් එකට එකට යයි, ඔවුන්ට ඒවා සියල්ල එක් තට්ටුවකින් එක් කරගත හැක.",
+  "stickerPack.name": "පැක් එකේ නම",
+  "stickerPack.defaultName": "{name}ගේ ස්ටිකර",
+  "stickerPack.pick": "පැක් එකේ ස්ටිකර",
+  "stickerPack.sendCount_one": "ස්ටිකර {count} ක් යවන්න",
+  "stickerPack.sendCount_other": "ස්ටිකර {count} ක් යවන්න",
+  "stickerPack.count_one": "ස්ටිකර {count}",
+  "stickerPack.count_other": "ස්ටිකර {count}",
+  "stickerPack.add": "ඔබේ ස්ටිකර වෙත එක් කරන්න",
+  "stickerPack.addedButton": "ඔබේ ස්ටිකර වෙත එක් කරන ලදී",
+  "stickerPack.show": "ස්ටිකර පෙන්වන්න",
+  "stickerPack.added": "පැක් එක ඔබේ ස්ටිකර වෙත එක් කරන ලදී",
+  "stickerPack.addFailed": "එම ස්ටිකර මෙම උපාංගයේ තබාගත නොහැකි විය.",
+  "stickerPack.remove": "පැක් එක ඉවත් කරන්න",
+  "stickerPack.removeNamed": "{name} ඉවත් කරන්න",
+  "stickerPack.removed": "පැක් එක ඉවත් කරන ලදී",
   "wallpaper.title": "චැට් තේමාව",
   "wallpaper.applied": "{name} යොදා ඇත",
   "wallpaper.chatOnly": "චැට් තේමා මෙම චැට් එකට පමණක් අදාළ වේ.",
@@ -790,6 +922,13 @@ export const si: Translation<typeof en> = {
   "poll.hideVotersNote": "සෑම විකල්පයකටම ඡන්දය දුන් ගණන සැමට පෙනේ, නමුත් කවුදැයි නොපෙනේ.",
   "poll.letAdd": "විකල්ප එක් කිරීමට අයට ඉඩ දෙන්න",
   "keyChanged": "{name} ගේ ආරක්ෂක අංකය වෙනස් වී ඇත. පරීක්ෂා කිරීමට තට්ටු කරන්න.",
+  "keyHold.panel": "නව ආරක්ෂක අංකයක් නිසා රඳවා ගත් පණිවිඩ",
+  "keyHold.title": "{name}ගේ ආරක්ෂක අංකය වෙනස් විය. යැවීමට පෙර එය පරීක්ෂා කරන්න",
+  "keyHold.explain": "ඔබ කලින් {name} සත්‍යාපනය කර ඇත. ඔබ නව අංකය පරීක්ෂා කරන තුරු හෝ “කෙසේ වුවත් යවන්න” තෝරන තුරු ඔවුන්ට යවන පණිවිඩ මෙහි රැඳී සිටී.",
+  "keyHold.waiting_one": "පණිවිඩ {count} ක් යැවීමට රැඳී සිටී.",
+  "keyHold.waiting_other": "පණිවිඩ {count} ක් යැවීමට රැඳී සිටී.",
+  "keyHold.check": "පරීක්ෂා කරන්න",
+  "keyHold.sendAnyway": "කෙසේ වුවත් යවන්න",
   "preview.product": "භාණ්ඩය",
   "preview.productNamed": "භාණ්ඩය · {name}",
   "business.headerLine": "{category} · {seen}", // en
@@ -805,143 +944,4 @@ export const si: Translation<typeof en> = {
   "business.sendEmpty": "ඔබේ නිෂ්පාදන නාමාවලිය හිස්ය. සැකසීම් තුළ ව්‍යාපාරික මෙවලම් යටතේ භාණ්ඩ එක් කරන්න.",
   "business.sendOpen": "ව්‍යාපාරික මෙවලම් විවෘත කරන්න",
   "business.sendFailed": "ඔබේ නිෂ්පාදන නාමාවලිය පූරණය නොවීය. නැවත උත්සාහ කරන්න.",
-  "preview.arrived": "Arrived", // en
-  "preview.arrivedAt": "Arrived at {place}", // en
-  "preview.stickerPack": "Sticker pack", // en
-  "preview.gif": "GIF", // en
-  "location.liveHintPhone": "Keeps updating about every 15 seconds, even with Parley closed or the screen off. A notification shows while you share.", // en
-  "location.liveHintScreen": "Updates about every 15 seconds while this tab stays open. The screen stays on while you share.", // en
-  "location.untilArrive": "Until I arrive", // en
-  "location.shareUntilArrive": "Share until I arrive", // en
-  "location.destSearch": "Where are you going?", // en
-  "location.destHint": "Type a place or an address. The share stops by itself when you get there.", // en
-  "location.destHintPin": "Type a place or an address, or drop a pin on the map. The share stops by itself when you get there.", // en
-  "location.destDropPin": "Drop a pin on the map", // en
-  "location.destPinHint": "Drag the map until the pin is on where you’re going.", // en
-  "location.destUseSpot": "Go here", // en
-  "location.destPinned": "Dropped pin", // en
-  "location.destChange": "Change where you’re going", // en
-  "location.destAway": "{distance} from here", // en
-  "location.destHere": "You’re already there. Pick somewhere further than {distance} away.", // en
-  "location.destStops": "Stops by itself when you get there, or after 8 hours.", // en
-  "location.toGo": "{distance} to go", // en
-  "location.toGoPlace": "{distance} to {place}", // en
-  "location.heading": "Heading to {place}", // en
-  "location.headingPin": "On the way to a dropped pin", // en
-  "location.stopsAtOrUntil": "Stops on arrival, or at {time}", // en
-  "location.arrived": "Arrived", // en
-  "location.arrivedAt": "Arrived at {place}", // en
-  "location.tookAt": "Took {took} · {time}", // en
-  "location.background.title": "Keep sharing if Android closes Parley", // en
-  "location.background.body": "On a long share, Android sometimes closes apps in the background. With location allowed all the time, Parley keeps track while it’s closed and still stops when you arrive, then sends where you are the moment it opens. It’s only used while you share live, and the notification shows whenever it is.", // en
-  "location.background.allow": "Allow all the time", // en
-  "location.background.notNow": "Not now", // en
-  "location.notify.title": "Sharing live location in {chat}", // en
-  "location.notify.titleMany_one": "Sharing live location in {count} chat", // en
-  "location.notify.titleMany_other": "Sharing live location in {count} chats", // en
-  "location.notify.hidden": "Sharing live location", // en
-  "location.notify.channel": "Live location", // en
-  "location.notify.paused": "Open Parley to keep sharing", // en
-  "location.notify.untilArrive": "Until you arrive", // en
-  "location.notify.untilArrivePlace": "Until you arrive at {place}", // en
-  "liveNow.title": "Live now", // en
-  "liveNow.bandYou": "You’re sharing live location", // en
-  "liveNow.bandOne": "{name} is sharing live location", // en
-  "liveNow.bandMany": "{names} are sharing live location", // en
-  "liveNow.view": "View", // en
-  "liveNow.updatedJustNow": "Updated just now", // en
-  "liveNow.updatedAgo": "Updated {ago}", // en
-  "liveNow.updatedAway": "{updated} · {distance} away", // en
-  "liveNow.waiting": "Waiting for their position", // en
-  "liveNow.until": "Until {time}", // en
-  "liveNow.showAll": "Show everyone", // en
-  "liveNow.showDistance": "Show how far away everyone is", // en
-  "liveNow.distanceOff": "Location is off. Try again", // en
-  "liveNow.none": "No one is sharing their live location in this chat right now.", // en
-  "gif.views": "GIF lists", // en
-  "gif.yours": "Your GIFs", // en
-  "gif.trending": "Trending", // en
-  "gif.categories": "Categories", // en
-  "gif.categoryLabel": "{name} GIFs", // en
-  "gif.sendNamed": "Send GIF: {title}", // en
-  "gif.recent": "Recent", // en
-  "gif.favourites": "Favourites", // en
-  "gif.made": "Made by you", // en
-  "gif.make": "Make a GIF", // en
-  "gif.makeLabel": "Make a GIF from a video", // en
-  "gif.emptyYours": "GIFs you send and add to your favourites stay here, on this device.", // en
-  "gif.unreachable": "GIFs can’t be reached right now.", // en
-  "gif.tryAgain": "Try again", // en
-  "gif.menu": "GIF", // en
-  "gif.addFavourite": "Add to Your GIFs", // en
-  "gif.removeFavourite": "Remove from Your GIFs", // en
-  "gif.favourited": "Added to Your GIFs", // en
-  "gif.unfavourited": "Removed from Your GIFs", // en
-  "gif.favouriteFailed": "That GIF couldn’t be kept on this device.", // en
-  "gif.delete": "Delete GIF", // en
-  "gif.deleted": "GIF deleted", // en
-  "gif.makeTitle": "Make a GIF", // en
-  "gif.makePreview": "Your GIF as it will play", // en
-  "gif.making": "Making the GIF… {percent}%", // en
-  "gif.makeHint": "Pick up to {seconds} seconds. It goes without sound and plays on a loop.", // en
-  "gif.sendMade": "Send GIF", // en
-  "gif.cantMake": "This browser can’t make a GIF from that video.", // en
-  "trim.start": "Start", // en
-  "trim.end": "End", // en
-  "trim.seconds": "{seconds} s", // en
-  "trim.secondsLong": "{seconds} seconds", // en
-  "trim.length": "{seconds} s", // en
-  "stickerMaker.moving": "Animated", // en
-  "stickerMaker.making": "Making it… {percent}%", // en
-  "stickerMaker.hintMoving": "Pick up to {seconds} seconds, then drag and zoom to frame it.", // en
-  "stickerMaker.cantMove": "This browser can’t make a sticker that moves. Try a photo instead.", // en
-  "stickerMaker.text": "Words on the sticker", // en
-  "stickerMaker.textPlaceholder": "Type something", // en
-  "stickerMaker.removeText": "Take the words off", // en
-  "stickerMaker.textSize": "Size", // en
-  "stickerPack.send": "Send as pack", // en
-  "stickerPack.title": "Send as a pack", // en
-  "stickerPack.intro": "Your stickers go to this chat together, and they can add them all with one tap.", // en
-  "stickerPack.name": "Pack name", // en
-  "stickerPack.defaultName": "{name}’s stickers", // en
-  "stickerPack.pick": "Stickers in the pack", // en
-  "stickerPack.sendCount_one": "Send {count} sticker", // en
-  "stickerPack.sendCount_other": "Send {count} stickers", // en
-  "stickerPack.count_one": "{count} sticker", // en
-  "stickerPack.count_other": "{count} stickers", // en
-  "stickerPack.add": "Add to your stickers", // en
-  "stickerPack.addedButton": "Added to your stickers", // en
-  "stickerPack.show": "Show stickers", // en
-  "stickerPack.added": "Pack added to your stickers", // en
-  "stickerPack.addFailed": "Those stickers couldn’t be kept on this device.", // en
-  "stickerPack.remove": "Remove pack", // en
-  "stickerPack.removeNamed": "Remove {name}", // en
-  "stickerPack.removed": "Pack removed", // en
-  "keyHold.panel": "Messages held for a new safety number", // en
-  "keyHold.title": "{name}’s safety number changed. Check it before you send", // en
-  "keyHold.explain": "You verified {name} before. Messages to them wait here until you check the new number, or choose Send anyway.", // en
-  "keyHold.waiting_one": "{count} message is waiting to go.", // en
-  "keyHold.waiting_other": "{count} messages are waiting to go.", // en
-  "keyHold.check": "Check", // en
-  "keyHold.sendAnyway": "Send anyway", // en
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
 };

@@ -13,18 +13,21 @@ export const ca: Translation<typeof en> = {
   "memberAdmin": "{name}, administrador",
   "members_one": "{count} membre",
   "members_other": "{count} membres",
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "membersSeeAll_one": "Veure tots ({count})",
+  "membersSeeAll_other": "Veure tots ({count})",
+  "membersSeeAll_many": "Veure tots ({count})",
+  "membersSeeAllHint": "Cerqui per nom o nom d’usuari",
+  "membersSearch": "Cercar membres",
+  "membersNoMatch": "Cap membre coincideix amb «{query}»",
+  "membersFound_one": "{count} membre trobat",
+  "membersFound_other": "{count} membres trobats",
+  "membersFound_many": "{count} de membres trobats",
   "subtitle.group_one": "Grup · {count} membre",
   "subtitle.group_other": "Grup · {count} membres",
   "subtitle.channel_one": "Canal · {count} membre",
   "subtitle.channel_other": "Canal · {count} membres",
   "partOf": "Forma part de {name}",
+  "channelMembersHidden": "Als anuncis d’una comunitat, els membres només veuen els administradors, i només els administradors veuen qui més hi és.",
   "editName": "Edita el nom del grup",
   "editDescription": "Edita la descripció del grup",
   "description.add": "Afegeix una descripció al grup",
@@ -366,6 +369,9 @@ export const ca: Translation<typeof en> = {
   "common.withMore_many": "{names} +{count}",
   "encryption.groupReactions": "Reaccions",
   "encryption.groupOpen": "Encara no xifrat d’extrem a extrem: la foto del grup, qui és al grup i qui n’és administrador, i quins missatges estan fixats (no pas què diuen).",
+  "encryption.groupStillOpen": "No xifrat de principi a fi: qui és al grup i qui en són els administradors, dades que el servidor necessita per lliurar els missatges. Una foto de grup definida abans que les fotos es xifressin es manté com estava fins que algú la canviï.",
+  "encryption.groupPhoto": "La foto del grup",
+  "encryption.groupPins": "Quins missatges estan fixats i les etiquetes dels membres",
   "encryption.tabCode": "Codi",
   "encryption.tabScan": "Escanejar",
   "encryption.qrLabel": "El seu número de seguretat amb {name}, com a codi QR",
@@ -429,8 +435,4 @@ export const ca: Translation<typeof en> = {
   "business.item.open": "Obre {name}",
   "business.labels": "Etiquetes",
   "business.labelsNone": "Cap",
-  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
-  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
-  "encryption.groupPhoto": "The group’s photo", // en
-  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

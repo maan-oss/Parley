@@ -52,35 +52,35 @@ export const fi: Translation<typeof en> = {
   "voiceChat.react": "Reagoi",
   "voiceChat.reactWith": "Reagoi emojilla {emoji}",
   "voiceChat.noMic": "Parley tarvitsee mikrofonianne, jotta voitte liittyä äänikeskusteluun.",
-  "voiceChat.noMicListen": "Parley couldn’t open your microphone. You’re still listening.", // en
-  "voiceChat.listen": "Listen", // en
-  "voiceChat.listenLabel": "Listen to the voice chat, with your microphone off", // en
-  "voiceChat.listening": "Listening · your microphone is off", // en
-  "voiceChat.admin": "Admin", // en
-  "voiceChat.personLabel": "{name}: what you can do", // en
-  "voiceChat.handPlace": "Hand raised, number {count} in line", // en
-  "voiceChat.handFirst": "Hand raised · next to speak", // en
-  "voiceChat.handLater_one": "Hand raised · {count} person before them", // en
-  "voiceChat.handLater_other": "Hand raised · {count} people before them", // en
-  "voiceChat.canSpeak": "Microphone on", // en
-  "voiceChat.next": "Next to speak", // en
-  "voiceChat.justNow": "Just now", // en
-  "voiceChat.handsUp_one": "{count} hand up", // en
-  "voiceChat.handsUp_other": "{count} hands up", // en
-  "voiceChat.invite": "Invite to speak", // en
-  "voiceChat.inviteName": "Invite {name} to speak", // en
-  "voiceChat.inviteSub": "They’re asked. Their microphone stays off until they choose.", // en
-  "voiceChat.invited": "Asked {name} to speak", // en
-  "voiceChat.lower": "Lower hand", // en
-  "voiceChat.lowerName": "Lower {name}’s hand", // en
-  "voiceChat.askTitle": "{name} invites you to speak", // en
-  "voiceChat.askNotNow": "Not now", // en
-  "voiceChat.askUnmute": "Unmute", // en
-  "voiceChat.captions": "Live captions", // en
-  "voiceChat.captionsOn": "Turn on live captions", // en
-  "voiceChat.captionsOff": "Turn off live captions", // en
-  "voiceChat.captionsPreparing": "Getting captions ready on this device…", // en
-  "voiceChat.captionsWaiting": "What people say will show here.", // en
-  "voiceChat.captionsNote": "Written on this device. The call’s audio isn’t sent anywhere.", // en
-  "voiceChat.captionsUnavailable": "Live captions aren’t available in your language on this device.", // en
+  "voiceChat.noMicListen": "Parley ei voinut avata mikrofoniannne. Kuuntelette edelleen.",
+  "voiceChat.listen": "Kuuntele",
+  "voiceChat.listenLabel": "Kuuntele äänikeskustelua mikrofoni pois päältä",
+  "voiceChat.listening": "Kuuntelette · mikrofoni on pois päältä",
+  "voiceChat.admin": "Ylläpitäjä",
+  "voiceChat.personLabel": "{name}: mitä voitte tehdä",
+  "voiceChat.handPlace": "Käsi ylhäällä, jonossa numero {count}",
+  "voiceChat.handFirst": "Käsi ylhäällä · seuraava puhuja",
+  "voiceChat.handLater_one": "Käsi ylhäällä · {count} henkilö ennen häntä",
+  "voiceChat.handLater_other": "Käsi ylhäällä · {count} henkilöä ennen häntä",
+  "voiceChat.canSpeak": "Mikrofoni päällä",
+  "voiceChat.next": "Seuraava puhuja",
+  "voiceChat.justNow": "Juuri nyt",
+  "voiceChat.handsUp_one": "{count} käsi ylhäällä",
+  "voiceChat.handsUp_other": "{count} kättä ylhäällä",
+  "voiceChat.invite": "Kutsu puhumaan",
+  "voiceChat.inviteName": "Kutsu {name} puhumaan",
+  "voiceChat.inviteSub": "Heiltä kysytään. Mikrofoni pysyy pois päältä, kunnes he itse valitsevat sen.",
+  "voiceChat.invited": "Kutsuttu {name} puhumaan",
+  "voiceChat.lower": "Laske käsi",
+  "voiceChat.lowerName": "Laske henkilön {name} käsi",
+  "voiceChat.askTitle": "{name} kutsuu teidät puhumaan",
+  "voiceChat.askNotNow": "Ei nyt",
+  "voiceChat.askUnmute": "Poista mykistys",
+  "voiceChat.captions": "Live-tekstitys",
+  "voiceChat.captionsOn": "Ota live-tekstitys käyttöön",
+  "voiceChat.captionsOff": "Poista live-tekstitys käytöstä",
+  "voiceChat.captionsPreparing": "Valmistellaan tekstitystä tällä laitteella…",
+  "voiceChat.captionsWaiting": "Se, mitä ihmiset sanovat, näkyy tässä.",
+  "voiceChat.captionsNote": "Kirjoitetaan tällä laitteella. Puhelun ääntä ei lähetetä minnekään.",
+  "voiceChat.captionsUnavailable": "Live-tekstitys ei ole saatavilla kielellänne tällä laitteella.",
 };

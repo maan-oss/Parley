@@ -13,18 +13,19 @@ export const fil: Translation<typeof en> = {
   "memberAdmin": "{name}, admin", // en
   "members_one": "{count} miyembro",
   "members_other": "{count} miyembro",
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "membersSeeAll_one": "Tingnan ang lahat ng {count}",
+  "membersSeeAll_other": "Tingnan ang lahat ng {count}",
+  "membersSeeAllHint": "Maghanap ayon sa pangalan o username",
+  "membersSearch": "Maghanap ng miyembro",
+  "membersNoMatch": "Walang miyembrong tumutugma sa “{query}”",
+  "membersFound_one": "{count} miyembro ang nahanap",
+  "membersFound_other": "{count} miyembro ang nahanap",
   "subtitle.group_one": "Grupo · {count} miyembro",
   "subtitle.group_other": "Grupo · {count} miyembro",
   "subtitle.channel_one": "Channel · {count} miyembro",
   "subtitle.channel_other": "Channel · {count} miyembro",
   "partOf": "Bahagi ng {name}",
+  "channelMembersHidden": "Sa announcements ng isang komunidad, mga admin lang ang nakikita ng mga miyembro, at mga admin lang ang nakakakita kung sino pa ang nandoon.",
   "editName": "I-edit ang pangalan ng grupo",
   "editDescription": "I-edit ang paglalarawan ng grupo",
   "description.add": "Magdagdag ng paglalarawan ng grupo",
@@ -362,6 +363,9 @@ export const fil: Translation<typeof en> = {
   "common.withMore_other": "{names} +{count}", // en
   "encryption.groupReactions": "Mga reaksyon",
   "encryption.groupOpen": "Hindi pa end-to-end encrypted: ang larawan ng grupo, kung sino ang nasa grupo at kung sino ang mga admin nito, at kung aling mga mensahe ang naka-pin (hindi ang sinasabi ng mga ito).",
+  "encryption.groupStillOpen": "Hindi naka-end-to-end encrypt: kung sino ang nasa grupo at kung sino ang mga admin nito, na kailangan ng server para maihatid ang mga mensahe. Mananatili ang larawan ng grupong itinakda bago na-encrypt ang mga larawan hanggang may magpalit nito.",
+  "encryption.groupPhoto": "Larawan ng grupo",
+  "encryption.groupPins": "Kung aling mga mensahe ang naka-pin, at mga member tag",
   "encryption.tabCode": "Code", // en
   "encryption.tabScan": "I-scan",
   "encryption.qrLabel": "Ang safety number mo kasama si {name}, bilang QR code",
@@ -424,8 +428,4 @@ export const fil: Translation<typeof en> = {
   "business.item.open": "Buksan ang {name}",
   "business.labels": "Mga label",
   "business.labelsNone": "Wala",
-  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
-  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
-  "encryption.groupPhoto": "The group’s photo", // en
-  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

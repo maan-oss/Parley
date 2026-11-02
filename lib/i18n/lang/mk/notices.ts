@@ -9,6 +9,10 @@ export const mk: Translation<typeof en> = {
   "addedYouTo": "{who} ве додаде",
   "joinedByLink": "{who} се придружи со врска за покана",
   "joinedByLinkYou": "Вие се придруживте со врска за покана",
+  "communityAdded": "{who} ја додаде оваа група во заедницата „{name}“",
+  "communityAddedYou": "Ја додадовте оваа група во заедницата „{name}“",
+  "communityRemoved": "{who} ја отстрани оваа група од заедницата „{name}“",
+  "communityRemovedYou": "Ја отстранивте оваа група од заедницата „{name}“",
   "left": "{who} излезе",
   "leftYou": "Вие излеговте",
   "removed": "{who} го отстрани {them}",
@@ -99,8 +103,4 @@ export const mk: Translation<typeof en> = {
   "family.endKeptTeen": "Решивте да ја задржите контролата, а {parent} доби известување",
   "family.ended": "Контролата врз сметката на {teen} заврши. Поставките повторно ги менува самиот корисник.",
   "family.endedTeen": "Контролата од {parent} заврши. Повторно сами ги менувате вашите поставки.",
-  "communityAdded": "{who} added this group to the community “{name}”", // en
-  "communityAddedYou": "You added this group to the community “{name}”", // en
-  "communityRemoved": "{who} removed this group from the community “{name}”", // en
-  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

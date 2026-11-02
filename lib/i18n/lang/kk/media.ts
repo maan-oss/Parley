@@ -51,6 +51,10 @@ export const kk: Translation<typeof en> = {
   "videoSend.label": "Бейне жіберу",
   "videoSend.preview": "Жіберіп жатқан бейнеңіз",
   "videoSend.close": "Бұл бейнені жібермеу",
+  "videoSend.gif": "GIF ретінде жіберу",
+  "videoSend.gifOn": "GIF ретінде жіберіледі: дыбыссыз, айналымда",
+  "loadGif": "GIF жүктеу",
+  "openGif": "GIF ашу",
   "editor.originalNoEdits": "“Түпнұсқаны жіберу” суретті түсірілген күйінде, өңдеулеріңізсіз жібереді.",
   "editor.addText": "Мәтін қосу",
   "editor.draw": "Сурет салу",
@@ -332,17 +336,13 @@ export const kk: Translation<typeof en> = {
   "scan.reading": "Мәтін оқылуда…",
   "scan.skipReading": "Мәтінді оқуды өткізіп жіберу",
   "viewer.playMotion": "Қозғалысты ойнату",
-  "videoSend.gif": "Send as GIF", // en
-  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
-  "loadGif": "Load GIF", // en
-  "openGif": "Open GIF", // en
-  "viewer.saveMenu": "Save", // en
-  "viewer.saveMotionVideo": "Save as video", // en
-  "editor.motionLabel": "Send with motion", // en
-  "editor.motionOn": "Motion", // en
-  "editor.motionStill": "Still", // en
-  "editor.motionOnHint": "The few seconds around the photo go with it. Tap to send the photo only.", // en
-  "editor.motionOffHint": "Only the photo goes. Tap to send its motion too.", // en
-  "editor.coverFrame": "Photo from the motion", // en
-  "editor.coverCamera": "The photo the camera took", // en
+  "viewer.saveMenu": "Сақтау",
+  "viewer.saveMotionVideo": "Бейне ретінде сақтау",
+  "editor.motionLabel": "Қозғалыспен жіберу",
+  "editor.motionOn": "Қозғалыс",
+  "editor.motionStill": "Қозғалыссыз",
+  "editor.motionOnHint": "Суреттің айналасындағы бірнеше секунд бірге барады. Тек суретті жіберу үшін түртіңіз.",
+  "editor.motionOffHint": "Тек сурет барады. Қозғалысын да жіберу үшін түртіңіз.",
+  "editor.coverFrame": "Қозғалыстағы сурет",
+  "editor.coverCamera": "Камера түсірген сурет",
 };

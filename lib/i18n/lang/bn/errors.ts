@@ -52,6 +52,9 @@ export const bn: Translation<typeof en> = {
   "meet.translateUnknown": "এই মেসেজ কোন ভাষায় লেখা, তা Parley বুঝতে পারেনি।",
   "meet.translateNotHere": "এই ডিভাইস এখনও এই মেসেজের ভাষা অনুবাদ করতে পারে না।",
   "network": "কিছু একটা ভুল হয়েছে। আপনার ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।",
+  "accounts.limit": "এই ডিভাইসে ইতিমধ্যে {max}টি অ্যাকাউন্ট আছে। আরেকটি যোগ করতে একটি সরিয়ে দিন।",
+  "accounts.family": "পরিবারের নিয়ম এই ডিভাইসে অন্য অ্যাকাউন্ট রাখতে দেয় না।",
+  "accounts.notHere": "ওই অ্যাকাউন্ট আর এই ডিভাইসে সাইন ইন করা নেই।",
   "auth.nameMissing": "আপনার নাম লিখুন।",
   "auth.handleInvalid": "ইউজারনেমে 3 থেকে 24 টি অক্ষর, সংখ্যা, বিন্দু বা আন্ডারস্কোর ব্যবহার করা যাবে।",
   "auth.passwordShort": "পাসওয়ার্ডে অন্তত {min} টি অক্ষর ব্যবহার করুন।",
@@ -127,6 +130,10 @@ export const bn: Translation<typeof en> = {
   "calls.removedFromCall": "আপনাকে এই কল থেকে সরানো হয়েছে।",
   "calls.waitApproval": "হোস্টের অনুমতির অপেক্ষা করা হচ্ছে।",
   "calls.lobbyFull": "এই কলে যোগ দেওয়ার জন্য অনেক বেশি মানুষ অপেক্ষা করছেন। পরে আবার চেষ্টা করুন।",
+  "calls.roomLocked": "হোস্ট এই কল লক করেছেন। এখন নতুন কেউ এতে যোগ দিতে পারবে না।",
+  "calls.onlyCreatorLocks": "যিনি এই লিংক বানিয়েছেন, শুধু তিনিই এর কল লক করতে পারেন।",
+  "calls.badStart": "এখন থেকে শুরু করে দুই বছরের মধ্যে একটি সময় বেছে নিন।",
+  "calls.badExpiry": "যে তারিখ পেরিয়ে যায়নি এমন একটি তারিখ বেছে নিন।",
   "calls.guestSignedIn": "আপনি Parley-তে সাইন ইন করে আছেন। বরং আপনার অ্যাকাউন্ট দিয়ে যোগ দিন।",
   "calls.guestName": "যোগ দিতে আপনার নাম লিখুন।",
   "calls.reasonEmpty": "আগে বলুন বা লিখুন আপনি কেন কল করছেন।",
@@ -253,6 +260,13 @@ export const bn: Translation<typeof en> = {
   "media.uploadEmpty": "এই ফাইলটি খালি।",
   "media.uploadFailed": "আপলোড শেষ হয়নি। আপনার সংযোগ দেখে আবার চেষ্টা করুন।",
   "media.uploadCancelled": "আপলোড বাতিল করা হয়েছে।",
+  "media.keptGone": "এই ফাইলটি আর এই ডিভাইসে নেই, তাই পাঠানো যাবে না। এটি মুছে আবার পাঠান।",
+  "media.fileOverLimit": "Files up to {gb} GB.", // en
+  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
+  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
+  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
+  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
+  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
   "media.micDenied": "Parley আপনার মাইক্রোফোন ব্যবহার করতে পারবে না। ব্রাউজারের সেটিংসে এই সাইটের জন্য অনুমতি দিন, তারপর আবার চেষ্টা করুন।",
   "media.micMissing": "কোনো মাইক্রোফোন পাওয়া যায়নি। একটি যুক্ত করে আবার চেষ্টা করুন।",
   "media.micUnsupported": "এই ব্রাউজারে এখানে অডিও রেকর্ড করা যায় না। ভয়েস মেসেজের জন্য নিরাপদ (HTTPS) সংযোগ দরকার।",
@@ -316,6 +330,12 @@ export const bn: Translation<typeof en> = {
   "community.joinFirst": "আগে কমিউনিটিতে যোগ দিন।",
   "community.nameMissing": "কমিউনিটির একটি নাম দিন।",
   "community.gone": "এই কমিউনিটিটি আর নেই।",
+  "community.private": "এই কমিউনিটি ব্যক্তিগত। আপনাকে যোগ করতে এর কোনো অ্যাডমিনকে বলুন।",
+  "community.adminsOnly": "শুধু কমিউনিটির অ্যাডমিনরা এটা করতে পারেন।",
+  "community.groupGone": "সেই গ্রুপটি আর নেই।",
+  "community.groupAdminOnly": "আপনি যে গ্রুপগুলোর অ্যাডমিন সেগুলো যোগ করতে পারবেন।",
+  "community.inAnother": "সেই গ্রুপ আগে থেকেই অন্য একটি কমিউনিটিতে আছে।",
+  "community.groupsFull": "একটি কমিউনিটিতে সর্বোচ্চ {max}টি গ্রুপ থাকতে পারে।",
   "broadcast.cantSave": "এই ব্রডকাস্ট তালিকাটি সংরক্ষণ করা যাচ্ছে না।",
   "broadcast.nameMissing": "ব্রডকাস্ট তালিকার একটি নাম দিন।",
   "broadcast.pickSomeone": "অন্তত একজনকে বেছে নিন।",
@@ -433,27 +453,7 @@ export const bn: Translation<typeof en> = {
   "business.labelsTooMany": "আপনি সর্বোচ্চ {max}টি লেবেল রাখতে পারেন।",
   "business.labelUnavailable": "ওই লেবেল সেভ করা যায়নি। এর নাম দেখে নিন।",
   "business.quickRepliesInvalid": "ওই দ্রুত উত্তরগুলো সেভ করা যায়নি। প্রতিটির নিজস্ব শর্টকাট আর কিছু শব্দ থাকতে হবে।",
-  "calls.roomLocked": "The host has locked this call. Nobody new can join it right now.", // en
-  "calls.onlyCreatorLocks": "Only the person who made this link can lock its call.", // en
-  "calls.badStart": "Pick a time from now on, within two years.", // en
-  "calls.badExpiry": "Pick a date that hasn’t passed.", // en
-  "community.private": "This community is private. Ask one of its admins to add you.", // en
-  "community.adminsOnly": "Only the community’s admins can do that.", // en
-  "community.groupGone": "That group no longer exists.", // en
-  "community.groupAdminOnly": "You can add groups you’re an admin of.", // en
-  "community.inAnother": "That group is already in another community.", // en
-  "community.groupsFull": "A community can hold up to {max} groups.", // en
-  "profile.keyChanged": "Your profile changed on another device just now. Try again.", // en
-  "profile.locked": "This device can’t open your profile yet. Open Parley on one of your other devices, then try again.", // en
-  "e2e.keyHeld": "Waiting: their safety number changed. Check it, or choose Send anyway.", // en
-  "accounts.limit": "This device already has {max} accounts. Remove one to add another.", // en
-  "accounts.family": "Family rules don’t allow other accounts on this device.", // en
-  "accounts.notHere": "That account isn’t signed in on this device any more.", // en
-  "media.keptGone": "This file is no longer on this device, so it can’t be sent. Delete it and send it again.", // en
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "profile.keyChanged": "একটু আগে অন্য একটি ডিভাইসে আপনার প্রোফাইল বদলেছে। আবার চেষ্টা করুন।",
+  "profile.locked": "এই ডিভাইস এখনও আপনার প্রোফাইল খুলতে পারছে না। আপনার অন্য কোনো ডিভাইসে Parley খুলুন, তারপর আবার চেষ্টা করুন।",
+  "e2e.keyHeld": "অপেক্ষায়: তাঁদের সেফটি নম্বর বদলে গেছে। সেটি যাচাই করুন, অথবা “তবুও পাঠান” বেছে নিন।",
 };

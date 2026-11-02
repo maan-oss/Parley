@@ -31,6 +31,13 @@ export const he: Translation<typeof en> = {
   "community.about": "על מה היא? (לא חובה)",
   "community.description": "תיאור",
   "community.note": "אתה הופך להיות מנהל שלה. רק מנהלים יכולים לפרסם בערוץ ההכרזות שלה.",
+  "community.listed": "הצג ב-“גילוי”",
+  "community.listedOff": "פרטית. רק אנשים שתוסיף יכולים להצטרף, והשם והתיאור שלה מוצפנים מקצה לקצה.",
+  "community.listedOn": "כל אחד יכול למצוא אותה ולהצטרף, ולכן השם והתיאור שלה לא מוצפנים.",
+  "community.sealedName": "קהילה",
+  "community.privateNote": "פרטית · מוצפנת מקצה לקצה",
+  "community.addMembers": "הוסף חברים",
+  "community.addMembersSub": "מהמידע של ההכרזות",
   "community.create": "צור קהילה",
   "community.ready": "{name} מוכנה",
   "community.yours": "הקהילות שלך",
@@ -56,6 +63,26 @@ export const he: Translation<typeof en> = {
   "community.leave": "עזוב",
   "community.leaveTitle": "עזיבת קהילה",
   "community.join": "הצטרף לקהילה",
+  "community.edit": "ערוך קהילה",
+  "community.saving": "שומר…",
+  "community.saved": "הקהילה עודכנה",
+  "community.noKey": "המכשיר הזה עדיין לא יכול לפתוח את המפתח של הקהילה. פתח את ההכרזות של הקהילה, ואז נסה שוב.",
+  "community.manage": "ניהול קבוצות",
+  "community.manageSub": "הוסף קבוצות שאתה מנהל, או הסר קבוצות",
+  "community.manageNote": "חברי קבוצה רואים שורה כשהיא מצטרפת לקהילה או עוזבת אותה. הם מצטרפים לקהילה בעצמם.",
+  "community.inThis_one": "{count} קבוצה בקהילה הזו",
+  "community.inThis_other": "{count} קבוצות בקהילה הזו",
+  "community.inThis_two": "{count} קבוצות בקהילה הזו",
+  "community.yourGroups": "הקבוצות שלך שאפשר להוסיף",
+  "community.noneToAdd": "קבוצות שאתה מנהל ושאינן בקהילה מוצגות כאן.",
+  "community.add": "הוסף",
+  "community.remove": "הסר",
+  "community.addName": "הוסף את {name} לקהילה",
+  "community.removeName": "הוצא את {name} מהקהילה",
+  "community.added": "{name} נוספה",
+  "community.removed": "{name} הוסרה",
+  "community.upcoming": "בקרוב בקהילה הזו",
+  "community.announcementsShort": "הכרזות",
   "admin.nameRequired": "לקבוצה צריך להיות שם.",
   "admin.editInfo": "ערוך פרטי קבוצה",
   "admin.editInfoText": "שנה את שם הקבוצה, התיאור והתמונה שלה.",
@@ -120,7 +147,7 @@ export const he: Translation<typeof en> = {
   "refused.sent": "קישור ההזמנה נשלח",
   "refused.sentTo_one": "קישור הזמנה נשלח ל-{count} אדם",
   "refused.sentTo_other": "קישור הזמנה נשלח ל-{count} אנשים",
-  "refused.ok": "OK", // en
+  "refused.ok": "אישור",
   "broadcast.recipients_one": "{count} נמען",
   "broadcast.recipients_other": "{count} נמענים",
   "broadcast.separator": ", ", // en
@@ -190,30 +217,4 @@ export const he: Translation<typeof en> = {
   "safety.stay": "הישאר",
   "safety.quiet": "ההודעות שלה נשארות מוסתרות והיא לא משמיעה צליל עד שתחליט אחרת.",
   "safety.left": "יצאת מהקבוצה",
-  "community.listed": "List in Discover", // en
-  "community.listedOff": "Private. Only people you add can join, and its name and description are end-to-end encrypted.", // en
-  "community.listedOn": "Anyone can find and join it, so its name and description aren’t encrypted.", // en
-  "community.sealedName": "Community", // en
-  "community.privateNote": "Private · end-to-end encrypted", // en
-  "community.addMembers": "Add members", // en
-  "community.addMembersSub": "From the announcements’ info", // en
-  "community.edit": "Edit community", // en
-  "community.saving": "Saving…", // en
-  "community.saved": "Community updated", // en
-  "community.noKey": "This device can’t open the community’s key yet. Open the community’s announcements, then try again.", // en
-  "community.manage": "Manage groups", // en
-  "community.manageSub": "Add groups you’re an admin of, or take groups out", // en
-  "community.manageNote": "A group’s members see a line when it joins or leaves the community. They join the community themselves.", // en
-  "community.inThis_one": "{count} group in this community", // en
-  "community.inThis_other": "{count} groups in this community", // en
-  "community.yourGroups": "Your groups you can add", // en
-  "community.noneToAdd": "Groups you’re an admin of that aren’t in a community show here.", // en
-  "community.add": "Add", // en
-  "community.remove": "Remove", // en
-  "community.addName": "Add {name} to the community", // en
-  "community.removeName": "Take {name} out of the community", // en
-  "community.added": "Added {name}", // en
-  "community.removed": "Took {name} out", // en
-  "community.upcoming": "Coming up in this community", // en
-  "community.announcementsShort": "Announcements", // en
 };

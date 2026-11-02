@@ -9,6 +9,10 @@ export const hu: Translation<typeof en> = {
   "addedYouTo": "{who} hozzáadta Önt",
   "joinedByLink": "{who} meghívó-hivatkozással csatlakozott",
   "joinedByLinkYou": "Ön meghívó-hivatkozással csatlakozott",
+  "communityAdded": "{who} hozzáadta ezt a csoportot a(z) „{name}” közösséghez",
+  "communityAddedYou": "Ön hozzáadta ezt a csoportot a(z) „{name}” közösséghez",
+  "communityRemoved": "{who} eltávolította ezt a csoportot a(z) „{name}” közösségből",
+  "communityRemovedYou": "Ön eltávolította ezt a csoportot a(z) „{name}” közösségből",
   "left": "{who} kilépett",
   "leftYou": "Ön kilépett",
   "removed": "{who} eltávolította: {them}",
@@ -99,8 +103,4 @@ export const hu: Translation<typeof en> = {
   "family.endKeptTeen": "A felügyelet megtartása mellett döntött, és {parent} értesült róla",
   "family.ended": "{teen} fiókjának felügyelete véget ért. A beállításait újra ő maga módosíthatja.",
   "family.endedTeen": "{parent} felügyelete véget ért. A beállításait újra Ön módosíthatja.",
-  "communityAdded": "{who} added this group to the community “{name}”", // en
-  "communityAddedYou": "You added this group to the community “{name}”", // en
-  "communityRemoved": "{who} removed this group from the community “{name}”", // en
-  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

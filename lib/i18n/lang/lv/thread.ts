@@ -133,7 +133,11 @@ export const lv: Translation<typeof en> = {
   "preview.location": "Atrašanās vieta",
   "preview.live": "Tiešraides atrašanās vieta",
   "preview.liveEnded": "Tiešraides atrašanās vieta beidzās",
+  "preview.arrived": "Ieradies",
+  "preview.arrivedAt": "Ieradies: {place}",
   "preview.sticker": "Uzlīme",
+  "preview.stickerPack": "Uzlīmju pakotne",
+  "preview.gif": "GIF", // en
   "preview.message": "Ziņa",
   "preview.statusMention": "Pieminējums statusā",
   "waiting": "Gaida šo ziņu. Tas var aizņemt kādu laiku.",
@@ -258,6 +262,26 @@ export const lv: Translation<typeof en> = {
   "send.retry": "Mēģināt vēlreiz",
   "send.cancel": "Atcelt augšupielādi",
   "send.progress": "Sūta, {percent}",
+  "send.pause": "Pause upload", // en
+  "send.resume": "Resume upload", // en
+  "send.paused": "Paused", // en
+  "send.waiting": "Waiting for network", // en
+  "send.cancelSend": "Cancel", // en
+  "send.cancelLabel": "Cancel sending {name}", // en
+  "transfer.sizes": "{done} of {total}", // en
+  "transfer.sizesLeft": "{done} of {total} · {left}", // en
+  "transfer.paused": "Paused · {done} of {total}", // en
+  "transfer.waiting": "Waiting for network · {done} of {total}", // en
+  "transfer.secondsLeft_one": "{count} second left", // en
+  "transfer.secondsLeft_other": "{count} seconds left", // en
+  "transfer.minutesLeft_one": "{count} min left", // en
+  "transfer.minutesLeft_other": "{count} min left", // en
+  "transfer.hoursLeft_one": "About {count} hour left", // en
+  "transfer.hoursLeft_other": "About {count} hours left", // en
+  "transfer.pauseDownload": "Pause download", // en
+  "transfer.resumeDownload": "Resume download", // en
+  "transfer.cancelDownload": "Cancel download", // en
+  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
   "voice.holdHint": "Turiet, lai ierakstītu, atlaidiet, lai nosūtītu",
   "voice.slideCancel": "Bīdiet, lai atceltu",
   "voice.lockHint": "Bīdiet uz augšu, lai bloķētu",
@@ -334,6 +358,56 @@ export const lv: Translation<typeof en> = {
   "location.pinHint": "Velciet karti, līdz tapa ir vietā, ko vēlaties nosūtīt.",
   "location.sendSpot": "Nosūtīt šo vietu",
   "location.pinned": "Atzīmētā vieta",
+  "location.liveHintPhone": "Atjaunojas aptuveni ik pēc 15 sekundēm, pat ja Parley ir aizvērts vai ekrāns izslēgts. Kamēr kopīgojat, tiek rādīts paziņojums.",
+  "location.liveHintScreen": "Atjaunojas aptuveni ik pēc 15 sekundēm, kamēr šī cilne paliek atvērta. Kamēr kopīgojat, ekrāns paliek ieslēgts.",
+  "location.untilArrive": "Līdz ierodos",
+  "location.shareUntilArrive": "Kopīgot, līdz ierodos",
+  "location.destSearch": "Uz kurieni dodaties?",
+  "location.destHint": "Ierakstiet vietu vai adresi. Kopīgošana apstāsies pati, kad tur nonāksiet.",
+  "location.destHintPin": "Ierakstiet vietu vai adresi, vai atzīmējiet vietu kartē ar piespraudi. Kopīgošana apstāsies pati, kad tur nonāksiet.",
+  "location.destDropPin": "Atzīmēt vietu kartē",
+  "location.destPinHint": "Velciet karti, līdz piespraude ir tur, kur dodaties.",
+  "location.destUseSpot": "Doties uz šejieni",
+  "location.destPinned": "Piespraude kartē",
+  "location.destChange": "Mainīt galamērķi",
+  "location.destAway": "{distance} no šejienes",
+  "location.destHere": "Jūs jau esat tur. Izvēlieties vietu, kas ir tālāk par {distance}.",
+  "location.destStops": "Apstājas pati, kad tur nonākat, vai pēc 8 stundām.",
+  "location.toGo": "Atlicis {distance}",
+  "location.toGoPlace": "{distance} līdz {place}",
+  "location.heading": "Ceļā uz {place}",
+  "location.headingPin": "Ceļā uz atzīmēto vietu",
+  "location.stopsAtOrUntil": "Apstāsies, ierodoties, vai plkst. {time}",
+  "location.arrived": "Ieradies",
+  "location.arrivedAt": "Ieradies: {place}",
+  "location.tookAt": "Aizņēma {took} · {time}",
+  "location.background.title": "Turpināt kopīgošanu, ja Android aizver Parley",
+  "location.background.body": "Ilgas kopīgošanas laikā Android dažkārt aizver fonā strādājošas lietotnes. Ja atrašanās vieta ir atļauta visu laiku, Parley seko tai arī aizvērts un tomēr apstājas, kad ierodaties, tad nosūta, kur esat, brīdī, kad tas tiek atvērts. To izmanto tikai tad, kad kopīgojat tiešraidē, un paziņojums tiek rādīts vienmēr, kad tas notiek.",
+  "location.background.allow": "Atļaut visu laiku",
+  "location.background.notNow": "Ne tagad",
+  "location.notify.title": "Tiešraides atrašanās vietas kopīgošana tērzēšanā {chat}",
+  "location.notify.titleMany_one": "Tiešraides atrašanās vietas kopīgošana {count} tērzēšanā",
+  "location.notify.titleMany_other": "Tiešraides atrašanās vietas kopīgošana {count} tērzēšanās",
+  "location.notify.titleMany_zero": "Tiešraides atrašanās vietas kopīgošana {count} tērzēšanās",
+  "location.notify.hidden": "Tiešraides atrašanās vietas kopīgošana",
+  "location.notify.channel": "Tiešraides atrašanās vieta",
+  "location.notify.paused": "Atveriet Parley, lai turpinātu kopīgošanu",
+  "location.notify.untilArrive": "Līdz ierodaties",
+  "location.notify.untilArrivePlace": "Līdz ierodaties: {place}",
+  "liveNow.title": "Tagad tiešraidē",
+  "liveNow.bandYou": "Jūs kopīgojat tiešraides atrašanās vietu",
+  "liveNow.bandOne": "{name} kopīgo tiešraides atrašanās vietu",
+  "liveNow.bandMany": "{names} kopīgo tiešraides atrašanās vietu",
+  "liveNow.view": "Skatīt",
+  "liveNow.updatedJustNow": "Atjaunināts tikko",
+  "liveNow.updatedAgo": "Atjaunināts {ago}",
+  "liveNow.updatedAway": "{updated} · {distance} attālumā",
+  "liveNow.waiting": "Gaida viņu atrašanās vietu",
+  "liveNow.until": "Līdz {time}",
+  "liveNow.showAll": "Rādīt visus",
+  "liveNow.showDistance": "Rādīt, cik tālu ir visi",
+  "liveNow.distanceOff": "Atrašanās vieta ir izslēgta. Mēģiniet vēlreiz",
+  "liveNow.none": "Neviens šajā tērzēšanā pašlaik nekopīgo tiešraides atrašanās vietu.",
   "emoji.smileys": "Smaidiņi",
   "emoji.gestures": "Žesti",
   "emoji.hearts": "Sirsniņas",
@@ -362,6 +436,39 @@ export const lv: Translation<typeof en> = {
   "gif.none": "GIF nav atrasti.",
   "gif.send": "Nosūtīt šo GIF",
   "gif.powered": "Nodrošina GIPHY",
+  "gif.views": "GIF saraksti",
+  "gif.yours": "Jūsu GIF",
+  "gif.trending": "Populāri",
+  "gif.categories": "Kategorijas",
+  "gif.categoryLabel": "{name} GIF",
+  "gif.sendNamed": "Sūtīt GIF: {title}",
+  "gif.recent": "Nesenie",
+  "gif.favourites": "Izlase",
+  "gif.made": "Jūsu veidotie",
+  "gif.make": "Izveidot GIF",
+  "gif.makeLabel": "Izveidot GIF no video",
+  "gif.emptyYours": "GIF, ko sūtāt un pievienojat izlasei, paliek šeit, šajā ierīcē.",
+  "gif.unreachable": "GIF pašlaik nav pieejami.",
+  "gif.tryAgain": "Mēģināt vēlreiz",
+  "gif.menu": "GIF", // en
+  "gif.addFavourite": "Pievienot jūsu GIF",
+  "gif.removeFavourite": "Noņemt no jūsu GIF",
+  "gif.favourited": "Pievienots jūsu GIF",
+  "gif.unfavourited": "Noņemts no jūsu GIF",
+  "gif.favouriteFailed": "Šo GIF nevarēja saglabāt šajā ierīcē.",
+  "gif.delete": "Dzēst GIF",
+  "gif.deleted": "GIF izdzēsts",
+  "gif.makeTitle": "Izveidot GIF",
+  "gif.makePreview": "Jūsu GIF tādā veidā, kā tas tiks atskaņots",
+  "gif.making": "Veido GIF… {percent}%",
+  "gif.makeHint": "Izvēlieties līdz {seconds} sekundēm. Tas tiek sūtīts bez skaņas un atskaņots ciklā.",
+  "gif.sendMade": "Sūtīt GIF",
+  "gif.cantMake": "Šis pārlūks no šī video nevar izveidot GIF.",
+  "trim.start": "Sākums",
+  "trim.end": "Beigas",
+  "trim.seconds": "{seconds} s", // en
+  "trim.secondsLong": "{seconds} sek.",
+  "trim.length": "{seconds} s", // en
   "contactSheet.title": "Kopīgot kontaktu",
   "contactSheet.search": "Meklēt pēc vārda, lietotājvārda vai numura",
   "contactSheet.contacts": "Kontakti",
@@ -400,6 +507,34 @@ export const lv: Translation<typeof en> = {
   "stickerMaker.cutFailed": "Izgriešana šajā ierīcē nav pieejama, tāpēc uzlīme paliek noapaļota.",
   "stickerMaker.outline": "Balta kontūra",
   "stickerMaker.send": "Sūtīt uzlīmi",
+  "stickerMaker.moving": "Animēta",
+  "stickerMaker.making": "Veido… {percent}%",
+  "stickerMaker.hintMoving": "Izvēlieties līdz {seconds} sekundēm, pēc tam velciet un tuviniet, lai iekadrētu.",
+  "stickerMaker.cantMove": "Šis pārlūks nevar izveidot kustīgu uzlīmi. Izmēģiniet fotoattēlu.",
+  "stickerMaker.text": "Teksts uz uzlīmes",
+  "stickerMaker.textPlaceholder": "Ierakstiet kaut ko",
+  "stickerMaker.removeText": "Noņemt tekstu",
+  "stickerMaker.textSize": "Izmērs",
+  "stickerPack.send": "Sūtīt kā pakotni",
+  "stickerPack.title": "Sūtīt kā pakotni",
+  "stickerPack.intro": "Jūsu uzlīmes uz šo tērzēšanu aiziet kopā, un saņēmējs tās visas var pievienot ar vienu pieskārienu.",
+  "stickerPack.name": "Pakotnes nosaukums",
+  "stickerPack.defaultName": "{name} uzlīmes",
+  "stickerPack.pick": "Uzlīmes pakotnē",
+  "stickerPack.sendCount_one": "Sūtīt {count} uzlīmi",
+  "stickerPack.sendCount_other": "Sūtīt {count} uzlīmes",
+  "stickerPack.sendCount_zero": "Sūtīt {count} uzlīmju",
+  "stickerPack.count_one": "{count} uzlīme",
+  "stickerPack.count_other": "{count} uzlīmes",
+  "stickerPack.count_zero": "{count} uzlīmju",
+  "stickerPack.add": "Pievienot jūsu uzlīmēm",
+  "stickerPack.addedButton": "Pievienots jūsu uzlīmēm",
+  "stickerPack.show": "Rādīt uzlīmes",
+  "stickerPack.added": "Pakotne pievienota jūsu uzlīmēm",
+  "stickerPack.addFailed": "Šīs uzlīmes nevarēja saglabāt šajā ierīcē.",
+  "stickerPack.remove": "Noņemt pakotni",
+  "stickerPack.removeNamed": "Noņemt {name}",
+  "stickerPack.removed": "Pakotne noņemta",
   "wallpaper.title": "Tērzēšanas motīvs",
   "wallpaper.applied": "Lietots: {name}",
   "wallpaper.chatOnly": "Tērzēšanas motīvi attiecas tikai uz šo tērzēšanu.",
@@ -813,6 +948,14 @@ export const lv: Translation<typeof en> = {
   "poll.hideVotersNote": "Visi redz, cik balsu saņēmis katrs variants, bet ne to, kas balsoja.",
   "poll.letAdd": "Ļaut cilvēkiem pievienot variantus",
   "keyChanged": "{name} drošības numurs ir mainījies. Pieskarieties, lai to pārbaudītu.",
+  "keyHold.panel": "Ziņas, kas aizturētas jauna drošības numura dēļ",
+  "keyHold.title": "Mainījies drošības numurs: {name}. Pārbaudiet to pirms sūtīšanas",
+  "keyHold.explain": "Jūs iepriekš pārbaudījāt {name}. Ziņas viņam gaida šeit, līdz pārbaudāt jauno numuru vai izvēlaties Tomēr sūtīt.",
+  "keyHold.waiting_one": "{count} ziņa gaida nosūtīšanu.",
+  "keyHold.waiting_other": "{count} ziņas gaida nosūtīšanu.",
+  "keyHold.waiting_zero": "{count} ziņu gaida nosūtīšanu.",
+  "keyHold.check": "Pārbaudīt",
+  "keyHold.sendAnyway": "Tomēr sūtīt",
   "preview.product": "Prece",
   "preview.productNamed": "Prece · {name}",
   "business.headerLine": "{category} · {seen}", // en
@@ -828,143 +971,4 @@ export const lv: Translation<typeof en> = {
   "business.sendEmpty": "Jūsu katalogs ir tukšs. Pievienojiet preces iestatījumos sadaļā „Biznesa rīki“.",
   "business.sendOpen": "Atvērt biznesa rīkus",
   "business.sendFailed": "Jūsu katalogs netika ielādēts. Mēģiniet vēlreiz.",
-  "preview.arrived": "Arrived", // en
-  "preview.arrivedAt": "Arrived at {place}", // en
-  "preview.stickerPack": "Sticker pack", // en
-  "preview.gif": "GIF", // en
-  "location.liveHintPhone": "Keeps updating about every 15 seconds, even with Parley closed or the screen off. A notification shows while you share.", // en
-  "location.liveHintScreen": "Updates about every 15 seconds while this tab stays open. The screen stays on while you share.", // en
-  "location.untilArrive": "Until I arrive", // en
-  "location.shareUntilArrive": "Share until I arrive", // en
-  "location.destSearch": "Where are you going?", // en
-  "location.destHint": "Type a place or an address. The share stops by itself when you get there.", // en
-  "location.destHintPin": "Type a place or an address, or drop a pin on the map. The share stops by itself when you get there.", // en
-  "location.destDropPin": "Drop a pin on the map", // en
-  "location.destPinHint": "Drag the map until the pin is on where you’re going.", // en
-  "location.destUseSpot": "Go here", // en
-  "location.destPinned": "Dropped pin", // en
-  "location.destChange": "Change where you’re going", // en
-  "location.destAway": "{distance} from here", // en
-  "location.destHere": "You’re already there. Pick somewhere further than {distance} away.", // en
-  "location.destStops": "Stops by itself when you get there, or after 8 hours.", // en
-  "location.toGo": "{distance} to go", // en
-  "location.toGoPlace": "{distance} to {place}", // en
-  "location.heading": "Heading to {place}", // en
-  "location.headingPin": "On the way to a dropped pin", // en
-  "location.stopsAtOrUntil": "Stops on arrival, or at {time}", // en
-  "location.arrived": "Arrived", // en
-  "location.arrivedAt": "Arrived at {place}", // en
-  "location.tookAt": "Took {took} · {time}", // en
-  "location.background.title": "Keep sharing if Android closes Parley", // en
-  "location.background.body": "On a long share, Android sometimes closes apps in the background. With location allowed all the time, Parley keeps track while it’s closed and still stops when you arrive, then sends where you are the moment it opens. It’s only used while you share live, and the notification shows whenever it is.", // en
-  "location.background.allow": "Allow all the time", // en
-  "location.background.notNow": "Not now", // en
-  "location.notify.title": "Sharing live location in {chat}", // en
-  "location.notify.titleMany_one": "Sharing live location in {count} chat", // en
-  "location.notify.titleMany_other": "Sharing live location in {count} chats", // en
-  "location.notify.hidden": "Sharing live location", // en
-  "location.notify.channel": "Live location", // en
-  "location.notify.paused": "Open Parley to keep sharing", // en
-  "location.notify.untilArrive": "Until you arrive", // en
-  "location.notify.untilArrivePlace": "Until you arrive at {place}", // en
-  "liveNow.title": "Live now", // en
-  "liveNow.bandYou": "You’re sharing live location", // en
-  "liveNow.bandOne": "{name} is sharing live location", // en
-  "liveNow.bandMany": "{names} are sharing live location", // en
-  "liveNow.view": "View", // en
-  "liveNow.updatedJustNow": "Updated just now", // en
-  "liveNow.updatedAgo": "Updated {ago}", // en
-  "liveNow.updatedAway": "{updated} · {distance} away", // en
-  "liveNow.waiting": "Waiting for their position", // en
-  "liveNow.until": "Until {time}", // en
-  "liveNow.showAll": "Show everyone", // en
-  "liveNow.showDistance": "Show how far away everyone is", // en
-  "liveNow.distanceOff": "Location is off. Try again", // en
-  "liveNow.none": "No one is sharing their live location in this chat right now.", // en
-  "gif.views": "GIF lists", // en
-  "gif.yours": "Your GIFs", // en
-  "gif.trending": "Trending", // en
-  "gif.categories": "Categories", // en
-  "gif.categoryLabel": "{name} GIFs", // en
-  "gif.sendNamed": "Send GIF: {title}", // en
-  "gif.recent": "Recent", // en
-  "gif.favourites": "Favourites", // en
-  "gif.made": "Made by you", // en
-  "gif.make": "Make a GIF", // en
-  "gif.makeLabel": "Make a GIF from a video", // en
-  "gif.emptyYours": "GIFs you send and add to your favourites stay here, on this device.", // en
-  "gif.unreachable": "GIFs can’t be reached right now.", // en
-  "gif.tryAgain": "Try again", // en
-  "gif.menu": "GIF", // en
-  "gif.addFavourite": "Add to Your GIFs", // en
-  "gif.removeFavourite": "Remove from Your GIFs", // en
-  "gif.favourited": "Added to Your GIFs", // en
-  "gif.unfavourited": "Removed from Your GIFs", // en
-  "gif.favouriteFailed": "That GIF couldn’t be kept on this device.", // en
-  "gif.delete": "Delete GIF", // en
-  "gif.deleted": "GIF deleted", // en
-  "gif.makeTitle": "Make a GIF", // en
-  "gif.makePreview": "Your GIF as it will play", // en
-  "gif.making": "Making the GIF… {percent}%", // en
-  "gif.makeHint": "Pick up to {seconds} seconds. It goes without sound and plays on a loop.", // en
-  "gif.sendMade": "Send GIF", // en
-  "gif.cantMake": "This browser can’t make a GIF from that video.", // en
-  "trim.start": "Start", // en
-  "trim.end": "End", // en
-  "trim.seconds": "{seconds} s", // en
-  "trim.secondsLong": "{seconds} seconds", // en
-  "trim.length": "{seconds} s", // en
-  "stickerMaker.moving": "Animated", // en
-  "stickerMaker.making": "Making it… {percent}%", // en
-  "stickerMaker.hintMoving": "Pick up to {seconds} seconds, then drag and zoom to frame it.", // en
-  "stickerMaker.cantMove": "This browser can’t make a sticker that moves. Try a photo instead.", // en
-  "stickerMaker.text": "Words on the sticker", // en
-  "stickerMaker.textPlaceholder": "Type something", // en
-  "stickerMaker.removeText": "Take the words off", // en
-  "stickerMaker.textSize": "Size", // en
-  "stickerPack.send": "Send as pack", // en
-  "stickerPack.title": "Send as a pack", // en
-  "stickerPack.intro": "Your stickers go to this chat together, and they can add them all with one tap.", // en
-  "stickerPack.name": "Pack name", // en
-  "stickerPack.defaultName": "{name}’s stickers", // en
-  "stickerPack.pick": "Stickers in the pack", // en
-  "stickerPack.sendCount_one": "Send {count} sticker", // en
-  "stickerPack.sendCount_other": "Send {count} stickers", // en
-  "stickerPack.count_one": "{count} sticker", // en
-  "stickerPack.count_other": "{count} stickers", // en
-  "stickerPack.add": "Add to your stickers", // en
-  "stickerPack.addedButton": "Added to your stickers", // en
-  "stickerPack.show": "Show stickers", // en
-  "stickerPack.added": "Pack added to your stickers", // en
-  "stickerPack.addFailed": "Those stickers couldn’t be kept on this device.", // en
-  "stickerPack.remove": "Remove pack", // en
-  "stickerPack.removeNamed": "Remove {name}", // en
-  "stickerPack.removed": "Pack removed", // en
-  "keyHold.panel": "Messages held for a new safety number", // en
-  "keyHold.title": "{name}’s safety number changed. Check it before you send", // en
-  "keyHold.explain": "You verified {name} before. Messages to them wait here until you check the new number, or choose Send anyway.", // en
-  "keyHold.waiting_one": "{count} message is waiting to go.", // en
-  "keyHold.waiting_other": "{count} messages are waiting to go.", // en
-  "keyHold.check": "Check", // en
-  "keyHold.sendAnyway": "Send anyway", // en
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
 };

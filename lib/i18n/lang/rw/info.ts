@@ -13,18 +13,19 @@ export const rw: Translation<typeof en> = {
   "memberAdmin": "{name}, umuyobozi",
   "members_one": "Umunyamuryango {count}",
   "members_other": "Abanyamuryango {count}",
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "membersSeeAll_one": "Reba bose {count}",
+  "membersSeeAll_other": "Reba bose {count}",
+  "membersSeeAllHint": "Shakisha ukoresheje izina cyangwa izina ry’ukoresha",
+  "membersSearch": "Shakisha abanyamuryango",
+  "membersNoMatch": "Nta munyamuryango uhuye na “{query}”",
+  "membersFound_one": "Umunyamuryango {count} yabonetse",
+  "membersFound_other": "Abanyamuryango {count} babonetse",
   "subtitle.group_one": "Itsinda · umunyamuryango {count}",
   "subtitle.group_other": "Itsinda · abanyamuryango {count}",
   "subtitle.channel_one": "Umuyoboro · umunyamuryango {count}",
   "subtitle.channel_other": "Umuyoboro · abanyamuryango {count}",
   "partOf": "Igice cya {name}",
+  "channelMembersHidden": "Mu matangazo y’umuryango, abanyamuryango babona abawuyobora gusa, kandi abayobozi gusa ni bo babona abandi bawurimo.",
   "editName": "Hindura izina ry’itsinda",
   "editDescription": "Hindura ibisobanuro by’itsinda",
   "description.add": "Ongeraho ibisobanuro by’itsinda",
@@ -362,6 +363,9 @@ export const rw: Translation<typeof en> = {
   "common.withMore_other": "{names} +{count}", // en
   "encryption.groupReactions": "Ibyiyumvo",
   "encryption.groupOpen": "Ntibirarindwa kuva ku ruhande rumwe kugeza ku rundi: ifoto y’itsinda, abari mu itsinda n’abayobozi baryo, n’ubutumwa bwashyizwe hejuru (si ibyo buvuga).",
+  "encryption.groupStillOpen": "Ntirinzwe kuva ku ruhande rumwe kugeza ku rundi: abari mu itsinda n’abayobozi baryo, ibyo seriveri ikenera kugira ngo igeze ubutumwa. Ifoto y’itsinda yashyizweho mbere y’uko amafoto atangira kurindwa iguma uko yari iri kugeza igihe umuntu ayihinduriye.",
+  "encryption.groupPhoto": "Ifoto y’itsinda",
+  "encryption.groupPins": "Ubutumwa bwashyizwe hejuru, n’ibirango by’abanyamuryango",
   "encryption.tabCode": "Kode",
   "encryption.tabScan": "Sikana",
   "encryption.qrLabel": "Umubare wawe w’umutekano na {name}, nka QR code",
@@ -424,8 +428,4 @@ export const rw: Translation<typeof en> = {
   "business.item.open": "Fungura {name}",
   "business.labels": "Ibirango",
   "business.labelsNone": "Nta na kimwe",
-  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
-  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
-  "encryption.groupPhoto": "The group’s photo", // en
-  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

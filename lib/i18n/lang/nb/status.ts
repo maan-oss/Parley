@@ -123,7 +123,7 @@ export const nb: Translation<typeof en> = {
   "mine.retryLabel": "Min status: en oppdatering ble ikke sendt. Prøv igjen",
   "mine.discard": "Forkast oppdateringen som ikke ble sendt",
   "time.justNow": "Nettopp",
-  "time.dayAt": "{day}, {time}", // en
+  "time.dayAt": "{day} kl. {time}",
   "compose.close": "Lukk uten å dele",
   "compose.emoji": "Emoji", // en
   "compose.font": "Skrifttype: {name}",

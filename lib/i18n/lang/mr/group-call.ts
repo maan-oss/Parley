@@ -52,35 +52,35 @@ export const mr: Translation<typeof en> = {
   "voiceChat.react": "प्रतिक्रिया द्या",
   "voiceChat.reactWith": "{emoji} ने प्रतिक्रिया द्या",
   "voiceChat.noMic": "व्हॉइस चॅटमध्ये सामील होण्यासाठी Parley ला तुमचा मायक्रोफोन हवा आहे.",
-  "voiceChat.noMicListen": "Parley couldn’t open your microphone. You’re still listening.", // en
-  "voiceChat.listen": "Listen", // en
-  "voiceChat.listenLabel": "Listen to the voice chat, with your microphone off", // en
-  "voiceChat.listening": "Listening · your microphone is off", // en
-  "voiceChat.admin": "Admin", // en
-  "voiceChat.personLabel": "{name}: what you can do", // en
-  "voiceChat.handPlace": "Hand raised, number {count} in line", // en
-  "voiceChat.handFirst": "Hand raised · next to speak", // en
-  "voiceChat.handLater_one": "Hand raised · {count} person before them", // en
-  "voiceChat.handLater_other": "Hand raised · {count} people before them", // en
-  "voiceChat.canSpeak": "Microphone on", // en
-  "voiceChat.next": "Next to speak", // en
-  "voiceChat.justNow": "Just now", // en
-  "voiceChat.handsUp_one": "{count} hand up", // en
-  "voiceChat.handsUp_other": "{count} hands up", // en
-  "voiceChat.invite": "Invite to speak", // en
-  "voiceChat.inviteName": "Invite {name} to speak", // en
-  "voiceChat.inviteSub": "They’re asked. Their microphone stays off until they choose.", // en
-  "voiceChat.invited": "Asked {name} to speak", // en
-  "voiceChat.lower": "Lower hand", // en
-  "voiceChat.lowerName": "Lower {name}’s hand", // en
-  "voiceChat.askTitle": "{name} invites you to speak", // en
-  "voiceChat.askNotNow": "Not now", // en
-  "voiceChat.askUnmute": "Unmute", // en
-  "voiceChat.captions": "Live captions", // en
-  "voiceChat.captionsOn": "Turn on live captions", // en
-  "voiceChat.captionsOff": "Turn off live captions", // en
-  "voiceChat.captionsPreparing": "Getting captions ready on this device…", // en
-  "voiceChat.captionsWaiting": "What people say will show here.", // en
-  "voiceChat.captionsNote": "Written on this device. The call’s audio isn’t sent anywhere.", // en
-  "voiceChat.captionsUnavailable": "Live captions aren’t available in your language on this device.", // en
+  "voiceChat.noMicListen": "Parley ला तुमचा मायक्रोफोन उघडता आला नाही. तुम्ही अजूनही ऐकत आहात.",
+  "voiceChat.listen": "ऐका",
+  "voiceChat.listenLabel": "मायक्रोफोन बंद ठेवून व्हॉइस चॅट ऐका",
+  "voiceChat.listening": "ऐकत आहात · तुमचा मायक्रोफोन बंद आहे",
+  "voiceChat.admin": "ॲडमिन",
+  "voiceChat.personLabel": "{name}: तुम्ही काय करू शकता",
+  "voiceChat.handPlace": "हात वर केला आहे, रांगेत {count} क्रमांकावर",
+  "voiceChat.handFirst": "हात वर केला आहे · बोलण्याची पुढची पाळी",
+  "voiceChat.handLater_one": "हात वर केला आहे · त्यांच्या आधी {count} व्यक्ती",
+  "voiceChat.handLater_other": "हात वर केला आहे · त्यांच्या आधी {count} जण",
+  "voiceChat.canSpeak": "मायक्रोफोन चालू",
+  "voiceChat.next": "बोलण्याची पुढची पाळी",
+  "voiceChat.justNow": "आत्ताच",
+  "voiceChat.handsUp_one": "{count} हात वर",
+  "voiceChat.handsUp_other": "{count} हात वर",
+  "voiceChat.invite": "बोलण्यासाठी आमंत्रित करा",
+  "voiceChat.inviteName": "{name} यांना बोलण्यासाठी आमंत्रित करा",
+  "voiceChat.inviteSub": "त्यांना विचारले जाते. त्यांनी स्वतः निवडेपर्यंत त्यांचा मायक्रोफोन बंद राहतो.",
+  "voiceChat.invited": "{name} यांना बोलण्यास सांगितले",
+  "voiceChat.lower": "हात खाली करा",
+  "voiceChat.lowerName": "{name} यांचा हात खाली करा",
+  "voiceChat.askTitle": "{name} तुम्हाला बोलण्यासाठी आमंत्रित करत आहेत",
+  "voiceChat.askNotNow": "आत्ता नको",
+  "voiceChat.askUnmute": "अनम्यूट करा",
+  "voiceChat.captions": "लाइव्ह कॅप्शन",
+  "voiceChat.captionsOn": "लाइव्ह कॅप्शन चालू करा",
+  "voiceChat.captionsOff": "लाइव्ह कॅप्शन बंद करा",
+  "voiceChat.captionsPreparing": "या डिव्हाइसवर कॅप्शन तयार होत आहेत…",
+  "voiceChat.captionsWaiting": "लोक जे बोलतील ते इथे दिसेल.",
+  "voiceChat.captionsNote": "हे या डिव्हाइसवरच लिहिले जाते. कॉलचा ऑडिओ कुठेही पाठवला जात नाही.",
+  "voiceChat.captionsUnavailable": "या डिव्हाइसवर तुमच्या भाषेत लाइव्ह कॅप्शन उपलब्ध नाहीत.",
 };

@@ -200,6 +200,14 @@ export const sl: Translation<typeof en> = {
   "nav.newChat": "Začni nov klepet",
   "connection.connecting": "Povezujem…",
   "connection.waiting": "Čakam na omrežje",
+  "connection.queued_one": "Za pošiljanje: {count}",
+  "connection.queued_other": "Za pošiljanje: {count}",
+  "connection.queued_two": "Za pošiljanje: {count}",
+  "connection.queued_few": "Za pošiljanje: {count}",
+  "waiting.title": "Čakajo na pošiljanje",
+  "waiting.note": "Poslana bodo sama, v tem vrstnem redu, takoj ko se bo Parley lahko povezal z omrežjem. Fotografije, glasovna sporočila in datoteke čakajo šifrirani v tej napravi.",
+  "waiting.none": "Vse je poslano.",
+  "waiting.clock": "Čaka",
   "connection.back": "Povezano",
   "update.ready": "Posodobitev je pripravljena",
   "update.restart": "Znova zaženi",
@@ -222,6 +230,7 @@ export const sl: Translation<typeof en> = {
   "alert.newMessage": "Novo sporočilo",
   "alert.mentioned": "{name} vas je omenil/a v klepetu {chat}",
   "alert.fromSender": "{name}: {text}", // en
+  "alert.forAccount": "{title} · {account}", // en
   "refreshed": "Posodobljeno",
   "search.archived": "Išči med arhiviranimi klepeti",
   "search.messages": "Sporočila",
@@ -377,11 +386,4 @@ export const sl: Translation<typeof en> = {
   "labels.none": "Oznak še nimate. Ustvarite eno in jo dodajte temu klepetu.",
   "labels.new": "Nova oznaka",
   "labels.saved": "Oznake shranjene",
-  "alert.forAccount": "{title} · {account}", // en
-  "connection.queued_one": "{count} to send", // en
-  "connection.queued_other": "{count} to send", // en
-  "waiting.title": "Waiting to send", // en
-  "waiting.note": "These go by themselves, in this order, as soon as Parley can reach the network. Photos, voice messages and files wait sealed on this device.", // en
-  "waiting.none": "Everything has been sent.", // en
-  "waiting.clock": "Waiting", // en
 };

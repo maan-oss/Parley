@@ -13,18 +13,19 @@ export const az: Translation<typeof en> = {
   "memberAdmin": "{name}, admin", // en
   "members_one": "{count} üzv",
   "members_other": "{count} üzv",
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "membersSeeAll_one": "Hamısına bax ({count})",
+  "membersSeeAll_other": "Hamısına bax ({count})",
+  "membersSeeAllHint": "Ad və ya istifadəçi adı ilə axtarın",
+  "membersSearch": "Üzvləri axtar",
+  "membersNoMatch": "“{query}” sorğusuna uyğun üzv yoxdur",
+  "membersFound_one": "{count} üzv tapıldı",
+  "membersFound_other": "{count} üzv tapıldı",
   "subtitle.group_one": "Qrup · {count} üzv",
   "subtitle.group_other": "Qrup · {count} üzv",
   "subtitle.channel_one": "Kanal · {count} üzv",
   "subtitle.channel_other": "Kanal · {count} üzv",
   "partOf": "{name} cəmiyyətinin tərkibində",
+  "channelMembersHidden": "İcmanın elanlarında üzvlər yalnız adminləri görür, başqa kimin olduğunu isə yalnız adminlər görür.",
   "editName": "Qrup adını redaktə et",
   "editDescription": "Qrup təsvirini redaktə et",
   "description.add": "Qrup təsviri əlavə et",
@@ -362,6 +363,9 @@ export const az: Translation<typeof en> = {
   "common.withMore_other": "{names} +{count}", // en
   "encryption.groupReactions": "Reaksiyalar",
   "encryption.groupOpen": "Hələ başdan-sona şifrələnməyib: qrupun şəkli, qrupda kimlərin olması və adminlərin kimlər olması, hansı mesajların sancaqlandığı (mesajların məzmunu yox).",
+  "encryption.groupStillOpen": "Başdan-sona şifrələnməyib: qrupda kimin olduğu və adminlərinin kim olduğu; server mesajları çatdırmaq üçün buna ehtiyac duyur. Fotoşəkillər şifrələnməyə başlamazdan əvvəl təyin edilmiş qrup fotoşəkli kimsə onu dəyişənə qədər olduğu kimi qalır.",
+  "encryption.groupPhoto": "Qrupun fotoşəkli",
+  "encryption.groupPins": "Hansı mesajların sancıldığı və üzv etiketləri",
   "encryption.tabCode": "Kod",
   "encryption.tabScan": "Skan",
   "encryption.qrLabel": "{name} ilə təhlükəsizlik nömrəniz, QR kod şəklində",
@@ -424,8 +428,4 @@ export const az: Translation<typeof en> = {
   "business.item.open": "{name} məhsulunu aç",
   "business.labels": "Etiketlər",
   "business.labelsNone": "Yoxdur",
-  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
-  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
-  "encryption.groupPhoto": "The group’s photo", // en
-  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

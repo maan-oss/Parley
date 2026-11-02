@@ -52,35 +52,35 @@ export const th: Translation<typeof en> = {
   "voiceChat.react": "แสดงรีแอ็กชัน",
   "voiceChat.reactWith": "แสดงรีแอ็กชันด้วย {emoji}",
   "voiceChat.noMic": "Parley ต้องใช้ไมโครโฟนของคุณเพื่อเข้าร่วมแชทเสียง",
-  "voiceChat.noMicListen": "Parley couldn’t open your microphone. You’re still listening.", // en
-  "voiceChat.listen": "Listen", // en
-  "voiceChat.listenLabel": "Listen to the voice chat, with your microphone off", // en
-  "voiceChat.listening": "Listening · your microphone is off", // en
-  "voiceChat.admin": "Admin", // en
-  "voiceChat.personLabel": "{name}: what you can do", // en
-  "voiceChat.handPlace": "Hand raised, number {count} in line", // en
-  "voiceChat.handFirst": "Hand raised · next to speak", // en
-  "voiceChat.handLater_one": "Hand raised · {count} person before them", // en
-  "voiceChat.handLater_other": "Hand raised · {count} people before them", // en
-  "voiceChat.canSpeak": "Microphone on", // en
-  "voiceChat.next": "Next to speak", // en
-  "voiceChat.justNow": "Just now", // en
-  "voiceChat.handsUp_one": "{count} hand up", // en
-  "voiceChat.handsUp_other": "{count} hands up", // en
-  "voiceChat.invite": "Invite to speak", // en
-  "voiceChat.inviteName": "Invite {name} to speak", // en
-  "voiceChat.inviteSub": "They’re asked. Their microphone stays off until they choose.", // en
-  "voiceChat.invited": "Asked {name} to speak", // en
-  "voiceChat.lower": "Lower hand", // en
-  "voiceChat.lowerName": "Lower {name}’s hand", // en
-  "voiceChat.askTitle": "{name} invites you to speak", // en
-  "voiceChat.askNotNow": "Not now", // en
-  "voiceChat.askUnmute": "Unmute", // en
-  "voiceChat.captions": "Live captions", // en
-  "voiceChat.captionsOn": "Turn on live captions", // en
-  "voiceChat.captionsOff": "Turn off live captions", // en
-  "voiceChat.captionsPreparing": "Getting captions ready on this device…", // en
-  "voiceChat.captionsWaiting": "What people say will show here.", // en
-  "voiceChat.captionsNote": "Written on this device. The call’s audio isn’t sent anywhere.", // en
-  "voiceChat.captionsUnavailable": "Live captions aren’t available in your language on this device.", // en
+  "voiceChat.noMicListen": "Parley เปิดไมโครโฟนของคุณไม่ได้ คุณยังฟังอยู่ได้",
+  "voiceChat.listen": "ฟัง",
+  "voiceChat.listenLabel": "ฟังแชทเสียงโดยปิดไมโครโฟน",
+  "voiceChat.listening": "กำลังฟัง · ไมโครโฟนของคุณปิดอยู่",
+  "voiceChat.admin": "ผู้ดูแล",
+  "voiceChat.personLabel": "{name}: สิ่งที่คุณทำได้",
+  "voiceChat.handPlace": "ยกมือแล้ว คิวที่ {count}",
+  "voiceChat.handFirst": "ยกมือแล้ว · คนถัดไปที่จะพูด",
+  "voiceChat.handLater_one": "ยกมือแล้ว · มี {count} คนก่อนหน้า",
+  "voiceChat.handLater_other": "ยกมือแล้ว · มี {count} คนก่อนหน้า",
+  "voiceChat.canSpeak": "เปิดไมโครโฟนอยู่",
+  "voiceChat.next": "คนถัดไปที่จะพูด",
+  "voiceChat.justNow": "เมื่อครู่",
+  "voiceChat.handsUp_one": "ยกมือ {count} คน",
+  "voiceChat.handsUp_other": "ยกมือ {count} คน",
+  "voiceChat.invite": "เชิญให้พูด",
+  "voiceChat.inviteName": "เชิญ {name} ให้พูด",
+  "voiceChat.inviteSub": "ระบบจะถามเขา ไมโครโฟนของเขาจะปิดอยู่จนกว่าเขาจะเลือกเปิด",
+  "voiceChat.invited": "เชิญ {name} ให้พูดแล้ว",
+  "voiceChat.lower": "เอามือลง",
+  "voiceChat.lowerName": "เอามือของ {name} ลง",
+  "voiceChat.askTitle": "{name} เชิญคุณพูด",
+  "voiceChat.askNotNow": "ไว้ทีหลัง",
+  "voiceChat.askUnmute": "เปิดเสียง",
+  "voiceChat.captions": "คำบรรยายสด",
+  "voiceChat.captionsOn": "เปิดคำบรรยายสด",
+  "voiceChat.captionsOff": "ปิดคำบรรยายสด",
+  "voiceChat.captionsPreparing": "กำลังเตรียมคำบรรยายบนอุปกรณ์นี้…",
+  "voiceChat.captionsWaiting": "สิ่งที่ผู้คนพูดจะแสดงที่นี่",
+  "voiceChat.captionsNote": "เขียนบนอุปกรณ์นี้ เสียงของการโทรไม่ถูกส่งไปที่ใด",
+  "voiceChat.captionsUnavailable": "คำบรรยายสดยังไม่รองรับภาษาของคุณบนอุปกรณ์นี้",
 };

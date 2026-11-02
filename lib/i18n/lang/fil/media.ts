@@ -51,6 +51,10 @@ export const fil: Translation<typeof en> = {
   "videoSend.label": "Ipadala ang video",
   "videoSend.preview": "Ang video na ipinapadala mo",
   "videoSend.close": "Huwag ipadala ang video na ito",
+  "videoSend.gif": "Ipadala bilang GIF",
+  "videoSend.gifOn": "Ipapadala bilang GIF: walang tunog, paulit-ulit",
+  "loadGif": "I-load ang GIF",
+  "openGif": "Buksan ang GIF",
   "editor.originalNoEdits": "Ipinapadala ng “Ipadala ang orihinal” ang larawan gaya ng pagkakakuha nito, nang wala ang iyong mga edit.",
   "editor.addText": "Magdagdag ng teksto",
   "editor.draw": "Gumuhit",
@@ -332,17 +336,13 @@ export const fil: Translation<typeof en> = {
   "scan.reading": "Binabasa ang text…",
   "scan.skipReading": "Laktawan ang pagbasa ng text",
   "viewer.playMotion": "I-play ang galaw",
-  "videoSend.gif": "Send as GIF", // en
-  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
-  "loadGif": "Load GIF", // en
-  "openGif": "Open GIF", // en
-  "viewer.saveMenu": "Save", // en
-  "viewer.saveMotionVideo": "Save as video", // en
-  "editor.motionLabel": "Send with motion", // en
-  "editor.motionOn": "Motion", // en
-  "editor.motionStill": "Still", // en
-  "editor.motionOnHint": "The few seconds around the photo go with it. Tap to send the photo only.", // en
-  "editor.motionOffHint": "Only the photo goes. Tap to send its motion too.", // en
-  "editor.coverFrame": "Photo from the motion", // en
-  "editor.coverCamera": "The photo the camera took", // en
+  "viewer.saveMenu": "I-save",
+  "viewer.saveMotionVideo": "I-save bilang video",
+  "editor.motionLabel": "Ipadala nang may galaw",
+  "editor.motionOn": "Galaw",
+  "editor.motionStill": "Tahimik na larawan",
+  "editor.motionOnHint": "Kasama ang ilang segundo sa paligid ng larawan. I-tap para larawan lang ang ipadala.",
+  "editor.motionOffHint": "Larawan lang ang ipapadala. I-tap para isama rin ang galaw nito.",
+  "editor.coverFrame": "Larawan mula sa galaw",
+  "editor.coverCamera": "Ang larawang kinuha ng camera",
 };

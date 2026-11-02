@@ -200,6 +200,14 @@ export const pl: Translation<typeof en> = {
   "nav.newChat": "Rozpocznij nowy czat",
   "connection.connecting": "Łączenie…",
   "connection.waiting": "Oczekiwanie na sieć",
+  "connection.queued_one": "Do wysłania: {count}",
+  "connection.queued_other": "Do wysłania: {count}",
+  "connection.queued_few": "Do wysłania: {count}",
+  "connection.queued_many": "Do wysłania: {count}",
+  "waiting.title": "Oczekujące na wysłanie",
+  "waiting.note": "Zostaną wysłane same, w tej kolejności, gdy tylko Parley połączy się z siecią. Zdjęcia, wiadomości głosowe i pliki czekają zaszyfrowane na tym urządzeniu.",
+  "waiting.none": "Wszystko zostało wysłane.",
+  "waiting.clock": "Oczekuje",
   "connection.back": "Połączono",
   "update.ready": "Aktualizacja jest gotowa",
   "update.restart": "Uruchom ponownie",
@@ -222,6 +230,7 @@ export const pl: Translation<typeof en> = {
   "alert.newMessage": "Nowa wiadomość",
   "alert.mentioned": "{name} wspomniał(a) o Tobie w: {chat}",
   "alert.fromSender": "{name}: {text}", // en
+  "alert.forAccount": "{title} · {account}", // en
   "refreshed": "Wszystko aktualne",
   "search.archived": "Szukaj w zarchiwizowanych czatach",
   "search.messages": "Wiadomości",
@@ -377,11 +386,4 @@ export const pl: Translation<typeof en> = {
   "labels.none": "Nie masz jeszcze żadnych etykiet. Utwórz etykietę, a potem dodaj ją do tego czatu.",
   "labels.new": "Nowa etykieta",
   "labels.saved": "Zapisano etykiety",
-  "alert.forAccount": "{title} · {account}", // en
-  "connection.queued_one": "{count} to send", // en
-  "connection.queued_other": "{count} to send", // en
-  "waiting.title": "Waiting to send", // en
-  "waiting.note": "These go by themselves, in this order, as soon as Parley can reach the network. Photos, voice messages and files wait sealed on this device.", // en
-  "waiting.none": "Everything has been sent.", // en
-  "waiting.clock": "Waiting", // en
 };

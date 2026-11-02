@@ -31,6 +31,13 @@ export const fr: Translation<typeof en> = {
   "community.about": "De quoi s’agit-il ? (facultatif)",
   "community.description": "Description", // en
   "community.note": "Vous en devenez l’admin. Seuls les admins peuvent publier dans sa chaîne d’annonces.",
+  "community.listed": "Lister dans Découvrir",
+  "community.listedOff": "Privée. Seules les personnes que vous ajoutez peuvent la rejoindre, et son nom et sa description sont chiffrés de bout en bout.",
+  "community.listedOn": "Tout le monde peut la trouver et la rejoindre, donc son nom et sa description ne sont pas chiffrés.",
+  "community.sealedName": "Communauté",
+  "community.privateNote": "Privée · chiffrée de bout en bout",
+  "community.addMembers": "Ajouter des membres",
+  "community.addMembersSub": "Depuis les infos des annonces",
   "community.create": "Créer la communauté",
   "community.ready": "{name} est prête",
   "community.yours": "Vos communautés",
@@ -56,6 +63,26 @@ export const fr: Translation<typeof en> = {
   "community.leave": "Quitter",
   "community.leaveTitle": "Quitter la communauté",
   "community.join": "Rejoindre la communauté",
+  "community.edit": "Modifier la communauté",
+  "community.saving": "Enregistrement…",
+  "community.saved": "Communauté mise à jour",
+  "community.noKey": "Cet appareil ne peut pas encore ouvrir la clé de la communauté. Ouvrez les annonces de la communauté, puis réessayez.",
+  "community.manage": "Gérer les groupes",
+  "community.manageSub": "Ajoutez des groupes dont vous êtes admin, ou retirez-en",
+  "community.manageNote": "Les membres d’un groupe voient une ligne quand il rejoint ou quitte la communauté. Ils rejoignent la communauté eux-mêmes.",
+  "community.inThis_one": "{count} groupe dans cette communauté",
+  "community.inThis_other": "{count} groupes dans cette communauté",
+  "community.inThis_many": "{count} de groupes dans cette communauté",
+  "community.yourGroups": "Vos groupes que vous pouvez ajouter",
+  "community.noneToAdd": "Les groupes dont vous êtes admin et qui ne font partie d’aucune communauté s’affichent ici.",
+  "community.add": "Ajouter",
+  "community.remove": "Retirer",
+  "community.addName": "Ajouter {name} à la communauté",
+  "community.removeName": "Retirer {name} de la communauté",
+  "community.added": "{name} a été ajouté(e)",
+  "community.removed": "{name} a été retiré(e)",
+  "community.upcoming": "À venir dans cette communauté",
+  "community.announcementsShort": "Annonces",
   "admin.nameRequired": "Un groupe doit avoir un nom.",
   "admin.editInfo": "Modifier les infos du groupe",
   "admin.editInfoText": "Changer le nom, la description et la photo du groupe.",
@@ -90,7 +117,7 @@ export const fr: Translation<typeof en> = {
   "share.hundred": "100 derniers messages",
   "share.messages_one": "{count} message", // en
   "share.messages_other": "{count} messages", // en
-  "share.messages_many": "{count} messages",
+  "share.messages_many": "{count} de messages",
   "share.countNone": "Aucun",
   "share.note": "Ils sont partagés depuis cet appareil et chiffrés uniquement pour les appareils de {name} : le serveur de Parley ne peut pas les lire. Le groupe voit que vous avez partagé des messages récents.",
   "share.add": "Ajouter",
@@ -187,30 +214,4 @@ export const fr: Translation<typeof en> = {
   "safety.stay": "Rester",
   "safety.quiet": "Ses messages restent masqués et il ne fait aucun bruit tant que vous ne décidez pas autrement.",
   "safety.left": "Vous avez quitté le groupe",
-  "community.listed": "List in Discover", // en
-  "community.listedOff": "Private. Only people you add can join, and its name and description are end-to-end encrypted.", // en
-  "community.listedOn": "Anyone can find and join it, so its name and description aren’t encrypted.", // en
-  "community.sealedName": "Community", // en
-  "community.privateNote": "Private · end-to-end encrypted", // en
-  "community.addMembers": "Add members", // en
-  "community.addMembersSub": "From the announcements’ info", // en
-  "community.edit": "Edit community", // en
-  "community.saving": "Saving…", // en
-  "community.saved": "Community updated", // en
-  "community.noKey": "This device can’t open the community’s key yet. Open the community’s announcements, then try again.", // en
-  "community.manage": "Manage groups", // en
-  "community.manageSub": "Add groups you’re an admin of, or take groups out", // en
-  "community.manageNote": "A group’s members see a line when it joins or leaves the community. They join the community themselves.", // en
-  "community.inThis_one": "{count} group in this community", // en
-  "community.inThis_other": "{count} groups in this community", // en
-  "community.yourGroups": "Your groups you can add", // en
-  "community.noneToAdd": "Groups you’re an admin of that aren’t in a community show here.", // en
-  "community.add": "Add", // en
-  "community.remove": "Remove", // en
-  "community.addName": "Add {name} to the community", // en
-  "community.removeName": "Take {name} out of the community", // en
-  "community.added": "Added {name}", // en
-  "community.removed": "Took {name} out", // en
-  "community.upcoming": "Coming up in this community", // en
-  "community.announcementsShort": "Announcements", // en
 };

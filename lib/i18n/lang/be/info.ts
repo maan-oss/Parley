@@ -15,13 +15,17 @@ export const be: Translation<typeof en> = {
   "members_other": "{count} удзельнікаў",
   "members_few": "{count} удзельнікі",
   "members_many": "{count} удзельнікаў",
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "membersSeeAll_one": "Паказаць усіх: {count}",
+  "membersSeeAll_other": "Паказаць усіх: {count}",
+  "membersSeeAll_few": "Паказаць усіх: {count}",
+  "membersSeeAll_many": "Паказаць усіх: {count}",
+  "membersSeeAllHint": "Шукайце па імені або імені карыстальніка",
+  "membersSearch": "Пошук удзельнікаў",
+  "membersNoMatch": "Няма ўдзельнікаў па запыце «{query}»",
+  "membersFound_one": "Знойдзена ўдзельнікаў: {count}",
+  "membersFound_other": "Знойдзена ўдзельнікаў: {count}",
+  "membersFound_few": "Знойдзена ўдзельнікаў: {count}",
+  "membersFound_many": "Знойдзена ўдзельнікаў: {count}",
   "subtitle.group_one": "Група · {count} удзельнік",
   "subtitle.group_other": "Група · {count} удзельнікаў",
   "subtitle.group_few": "Група · {count} удзельнікі",
@@ -31,6 +35,7 @@ export const be: Translation<typeof en> = {
   "subtitle.channel_few": "Канал · {count} удзельнікі",
   "subtitle.channel_many": "Канал · {count} удзельнікаў",
   "partOf": "Частка {name}",
+  "channelMembersHidden": "У канале аб’яў супольнасці ўдзельнікі бачаць толькі яе адміністратараў, а хто яшчэ ў ёй ёсць, бачаць толькі адміністратары.",
   "editName": "Змяніць назву групы",
   "editDescription": "Змяніць апісанне групы",
   "description.add": "Дадаць апісанне групы",
@@ -380,6 +385,9 @@ export const be: Translation<typeof en> = {
   "common.withMore_many": "{names} +{count}",
   "encryption.groupReactions": "Рэакцыі",
   "encryption.groupOpen": "Пакуль без скразнога шыфравання: фота групы, склад групы і яе адміністратары, а таксама тое, якія паведамленні замацаваны (але не іх змест).",
+  "encryption.groupStillOpen": "Без скразнога шыфравання: хто ў групе і хто яе адміністратары — гэта патрэбна серверу, каб дастаўляць паведамленні. Фота групы, усталяванае да таго, як фота пачалі шыфраваць, застаецца як было, пакуль хтосьці яго не зменіць.",
+  "encryption.groupPhoto": "Фота групы",
+  "encryption.groupPins": "Якія паведамленні замацаваны, і тэгі ўдзельнікаў",
   "encryption.tabCode": "Код",
   "encryption.tabScan": "Сканіраванне",
   "encryption.qrLabel": "Ваш нумар бяспекі з {name} у выглядзе QR-кода",
@@ -444,8 +452,4 @@ export const be: Translation<typeof en> = {
   "business.item.open": "Адкрыць: {name}",
   "business.labels": "Ярлыкі",
   "business.labelsNone": "Няма",
-  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
-  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
-  "encryption.groupPhoto": "The group’s photo", // en
-  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

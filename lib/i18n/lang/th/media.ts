@@ -51,6 +51,10 @@ export const th: Translation<typeof en> = {
   "videoSend.label": "ส่งวิดีโอ",
   "videoSend.preview": "วิดีโอที่คุณกำลังส่ง",
   "videoSend.close": "ไม่ส่งวิดีโอนี้",
+  "videoSend.gif": "ส่งเป็น GIF",
+  "videoSend.gifOn": "จะส่งเป็น GIF: ไม่มีเสียง เล่นวนซ้ำ",
+  "loadGif": "โหลด GIF",
+  "openGif": "เปิด GIF",
   "editor.originalNoEdits": "“ส่งต้นฉบับ” จะส่งรูปภาพตามที่ถ่ายไว้ โดยไม่มีการแก้ไขของคุณ",
   "editor.addText": "เพิ่มข้อความ",
   "editor.draw": "วาด",
@@ -332,17 +336,13 @@ export const th: Translation<typeof en> = {
   "scan.reading": "กำลังอ่านข้อความ…",
   "scan.skipReading": "ข้ามการอ่านข้อความ",
   "viewer.playMotion": "เล่นภาพเคลื่อนไหว",
-  "videoSend.gif": "Send as GIF", // en
-  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
-  "loadGif": "Load GIF", // en
-  "openGif": "Open GIF", // en
-  "viewer.saveMenu": "Save", // en
-  "viewer.saveMotionVideo": "Save as video", // en
-  "editor.motionLabel": "Send with motion", // en
-  "editor.motionOn": "Motion", // en
-  "editor.motionStill": "Still", // en
-  "editor.motionOnHint": "The few seconds around the photo go with it. Tap to send the photo only.", // en
-  "editor.motionOffHint": "Only the photo goes. Tap to send its motion too.", // en
-  "editor.coverFrame": "Photo from the motion", // en
-  "editor.coverCamera": "The photo the camera took", // en
+  "viewer.saveMenu": "บันทึก",
+  "viewer.saveMotionVideo": "บันทึกเป็นวิดีโอ",
+  "editor.motionLabel": "ส่งพร้อมภาพเคลื่อนไหว",
+  "editor.motionOn": "ภาพเคลื่อนไหว",
+  "editor.motionStill": "ภาพนิ่ง",
+  "editor.motionOnHint": "ช่วงไม่กี่วินาทีรอบภาพถ่ายจะส่งไปด้วย แตะเพื่อส่งเฉพาะภาพถ่าย",
+  "editor.motionOffHint": "ส่งเฉพาะภาพถ่าย แตะเพื่อส่งภาพเคลื่อนไหวไปด้วย",
+  "editor.coverFrame": "ภาพถ่ายจากภาพเคลื่อนไหว",
+  "editor.coverCamera": "ภาพที่กล้องถ่ายไว้",
 };

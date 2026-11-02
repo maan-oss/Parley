@@ -147,7 +147,11 @@ export const uk: Translation<typeof en> = {
   "preview.location": "Геолокація",
   "preview.live": "Геолокація наживо",
   "preview.liveEnded": "Геолокацію наживо завершено",
+  "preview.arrived": "На місці",
+  "preview.arrivedAt": "На місці: {place}",
   "preview.sticker": "Стікер",
+  "preview.stickerPack": "Набір стікерів",
+  "preview.gif": "GIF", // en
   "preview.message": "Повідомлення",
   "preview.statusMention": "Згадка в статусі",
   "waiting": "Очікуємо на це повідомлення. Це може тривати деякий час.",
@@ -276,6 +280,26 @@ export const uk: Translation<typeof en> = {
   "send.retry": "Повторити",
   "send.cancel": "Скасувати завантаження",
   "send.progress": "Надсилання, {percent}",
+  "send.pause": "Pause upload", // en
+  "send.resume": "Resume upload", // en
+  "send.paused": "Paused", // en
+  "send.waiting": "Waiting for network", // en
+  "send.cancelSend": "Cancel", // en
+  "send.cancelLabel": "Cancel sending {name}", // en
+  "transfer.sizes": "{done} of {total}", // en
+  "transfer.sizesLeft": "{done} of {total} · {left}", // en
+  "transfer.paused": "Paused · {done} of {total}", // en
+  "transfer.waiting": "Waiting for network · {done} of {total}", // en
+  "transfer.secondsLeft_one": "{count} second left", // en
+  "transfer.secondsLeft_other": "{count} seconds left", // en
+  "transfer.minutesLeft_one": "{count} min left", // en
+  "transfer.minutesLeft_other": "{count} min left", // en
+  "transfer.hoursLeft_one": "About {count} hour left", // en
+  "transfer.hoursLeft_other": "About {count} hours left", // en
+  "transfer.pauseDownload": "Pause download", // en
+  "transfer.resumeDownload": "Resume download", // en
+  "transfer.cancelDownload": "Cancel download", // en
+  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
   "voice.holdHint": "Утримуйте, щоб записати, відпустіть, щоб надіслати",
   "voice.slideCancel": "Проведіть, щоб скасувати",
   "voice.lockHint": "Проведіть вгору, щоб зафіксувати",
@@ -353,6 +377,57 @@ export const uk: Translation<typeof en> = {
   "location.pinHint": "Перетягуйте карту, доки маркер не опиниться на місці, яке ви хочете надіслати.",
   "location.sendSpot": "Надіслати цю точку",
   "location.pinned": "Позначене місце",
+  "location.liveHintPhone": "Оновлюється приблизно кожні 15 секунд, навіть коли Parley закрито або екран вимкнено. Поки ви ділитеся геолокацією, показується сповіщення.",
+  "location.liveHintScreen": "Оновлюється приблизно кожні 15 секунд, поки ця вкладка відкрита. Поки ви ділитеся геолокацією, екран не гасне.",
+  "location.untilArrive": "Доки не дістануся",
+  "location.shareUntilArrive": "Ділитися, доки не дістануся",
+  "location.destSearch": "Куди ви прямуєте?",
+  "location.destHint": "Введіть місце або адресу. Передавання геолокації зупиниться саме, коли ви дістанетеся.",
+  "location.destHintPin": "Введіть місце або адресу чи поставте маркер на карті. Передавання геолокації зупиниться саме, коли ви дістанетеся.",
+  "location.destDropPin": "Поставити маркер на карті",
+  "location.destPinHint": "Пересувайте карту, доки маркер не опиниться там, куди ви прямуєте.",
+  "location.destUseSpot": "Прямувати сюди",
+  "location.destPinned": "Поставлений маркер",
+  "location.destChange": "Змінити пункт призначення",
+  "location.destAway": "{distance} звідси",
+  "location.destHere": "Ви вже на місці. Виберіть точку далі ніж за {distance} звідси.",
+  "location.destStops": "Зупиниться саме, коли ви дістанетеся, або через 8 годин.",
+  "location.toGo": "Залишилося {distance}",
+  "location.toGoPlace": "{distance} до {place}",
+  "location.heading": "Прямує до {place}",
+  "location.headingPin": "Прямує до поставленого маркера",
+  "location.stopsAtOrUntil": "Зупиниться по прибутті або о {time}",
+  "location.arrived": "На місці",
+  "location.arrivedAt": "На місці: {place}",
+  "location.tookAt": "Дорога зайняла {took} · {time}",
+  "location.background.title": "Не припиняти ділитися, якщо Android закриє Parley",
+  "location.background.body": "Під час тривалого поширення Android іноді закриває застосунки у фоні. Якщо геолокацію дозволено завжди, Parley стежить за вашим місцем, навіть коли закритий, сам зупиняє поширення, коли ви прибуваєте, і надсилає, де ви перебуваєте, щойно ви його відкриєте. Доступ використовується лише поки ви ділитеся геолокацією наживо, а сповіщення видно щоразу, коли це відбувається.",
+  "location.background.allow": "Дозволити завжди",
+  "location.background.notNow": "Не зараз",
+  "location.notify.title": "Геолокація наживо в чаті {chat}",
+  "location.notify.titleMany_one": "Геолокація наживо в {count} чаті",
+  "location.notify.titleMany_other": "Геолокація наживо в {count} чату",
+  "location.notify.titleMany_few": "Геолокація наживо в {count} чатах",
+  "location.notify.titleMany_many": "Геолокація наживо в {count} чатах",
+  "location.notify.hidden": "Геолокація наживо",
+  "location.notify.channel": "Геолокація наживо",
+  "location.notify.paused": "Відкрийте Parley, щоб ділитися далі",
+  "location.notify.untilArrive": "Доки ви не дістанетеся",
+  "location.notify.untilArrivePlace": "Доки ви не дістанетеся до {place}",
+  "liveNow.title": "Наживо зараз",
+  "liveNow.bandYou": "Ви ділитеся геолокацією наживо",
+  "liveNow.bandOne": "{name} ділиться геолокацією наживо",
+  "liveNow.bandMany": "{names} діляться геолокацією наживо",
+  "liveNow.view": "Переглянути",
+  "liveNow.updatedJustNow": "Оновлено щойно",
+  "liveNow.updatedAgo": "Оновлено {ago}",
+  "liveNow.updatedAway": "{updated} · {distance} від вас",
+  "liveNow.waiting": "Очікуємо геопозицію",
+  "liveNow.until": "До {time}",
+  "liveNow.showAll": "Показати всіх",
+  "liveNow.showDistance": "Показати, хто як далеко",
+  "liveNow.distanceOff": "Геолокацію вимкнено. Спробуйте ще раз",
+  "liveNow.none": "Зараз ніхто в цьому чаті не ділиться геолокацією наживо.",
   "emoji.smileys": "Смайли",
   "emoji.gestures": "Жести",
   "emoji.hearts": "Серця",
@@ -381,6 +456,39 @@ export const uk: Translation<typeof en> = {
   "gif.none": "GIF не знайдено.",
   "gif.send": "Надіслати цей GIF",
   "gif.powered": "Працює на GIPHY",
+  "gif.views": "Списки GIF",
+  "gif.yours": "Ваші GIF",
+  "gif.trending": "Популярні",
+  "gif.categories": "Категорії",
+  "gif.categoryLabel": "GIF: {name}",
+  "gif.sendNamed": "Надіслати GIF: {title}",
+  "gif.recent": "Нещодавні",
+  "gif.favourites": "Обрані",
+  "gif.made": "Створені вами",
+  "gif.make": "Створити GIF",
+  "gif.makeLabel": "Створити GIF із відео",
+  "gif.emptyYours": "GIF, які ви надсилаєте й додаєте до обраних, зберігаються тут, на цьому пристрої.",
+  "gif.unreachable": "Зараз GIF недоступні.",
+  "gif.tryAgain": "Спробувати знову",
+  "gif.menu": "GIF", // en
+  "gif.addFavourite": "Додати до «Ваших GIF»",
+  "gif.removeFavourite": "Прибрати з «Ваших GIF»",
+  "gif.favourited": "Додано до «Ваших GIF»",
+  "gif.unfavourited": "Прибрано з «Ваших GIF»",
+  "gif.favouriteFailed": "Не вдалося зберегти цей GIF на пристрої.",
+  "gif.delete": "Видалити GIF",
+  "gif.deleted": "GIF видалено",
+  "gif.makeTitle": "Створити GIF",
+  "gif.makePreview": "Ваш GIF у тому вигляді, в якому він відтворюватиметься",
+  "gif.making": "Створюємо GIF… {percent}%",
+  "gif.makeHint": "Виберіть до {seconds} секунд. GIF піде без звуку й відтворюватиметься по колу.",
+  "gif.sendMade": "Надіслати GIF",
+  "gif.cantMake": "Цей браузер не може створити GIF із цього відео.",
+  "trim.start": "Початок",
+  "trim.end": "Кінець",
+  "trim.seconds": "{seconds} с",
+  "trim.secondsLong": "{seconds} сек.",
+  "trim.length": "{seconds} с",
   "contactSheet.title": "Поділитися контактом",
   "contactSheet.search": "Пошук за іменем, іменем користувача або номером",
   "contactSheet.contacts": "Контакти",
@@ -419,6 +527,36 @@ export const uk: Translation<typeof en> = {
   "stickerMaker.cutFailed": "Вирізання недоступне на цьому пристрої, тому стікер лишається із заокругленими кутами.",
   "stickerMaker.outline": "Білий контур",
   "stickerMaker.send": "Надіслати стікер",
+  "stickerMaker.moving": "Анімований",
+  "stickerMaker.making": "Створюємо… {percent}%",
+  "stickerMaker.hintMoving": "Виберіть до {seconds} секунд, потім перетягніть і наблизьте, щоб підібрати кадр.",
+  "stickerMaker.cantMove": "Цей браузер не може створити рухомий стікер. Спробуйте використати фото.",
+  "stickerMaker.text": "Напис на стікері",
+  "stickerMaker.textPlaceholder": "Введіть текст",
+  "stickerMaker.removeText": "Прибрати напис",
+  "stickerMaker.textSize": "Розмір",
+  "stickerPack.send": "Надіслати набором",
+  "stickerPack.title": "Надіслати набором",
+  "stickerPack.intro": "Ваші стікери підуть у цей чат разом, і співрозмовники зможуть додати їх усі одним дотиком.",
+  "stickerPack.name": "Назва набору",
+  "stickerPack.defaultName": "Стікери {name}",
+  "stickerPack.pick": "Стікери в наборі",
+  "stickerPack.sendCount_one": "Надіслати {count} стікер",
+  "stickerPack.sendCount_other": "Надіслати {count} стікера",
+  "stickerPack.sendCount_few": "Надіслати {count} стікери",
+  "stickerPack.sendCount_many": "Надіслати {count} стікерів",
+  "stickerPack.count_one": "{count} стікер",
+  "stickerPack.count_other": "{count} стікера",
+  "stickerPack.count_few": "{count} стікери",
+  "stickerPack.count_many": "{count} стікерів",
+  "stickerPack.add": "Додати до моїх стікерів",
+  "stickerPack.addedButton": "Додано до моїх стікерів",
+  "stickerPack.show": "Показати стікери",
+  "stickerPack.added": "Набір додано до ваших стікерів",
+  "stickerPack.addFailed": "Не вдалося зберегти ці стікери на пристрої.",
+  "stickerPack.remove": "Видалити набір",
+  "stickerPack.removeNamed": "Видалити «{name}»",
+  "stickerPack.removed": "Набір видалено",
   "wallpaper.title": "Тема чату",
   "wallpaper.applied": "Застосовано: {name}",
   "wallpaper.chatOnly": "Теми чатів застосовуються лише до цього чату.",
@@ -842,6 +980,15 @@ export const uk: Translation<typeof en> = {
   "poll.hideVotersNote": "Усі бачать, скільки людей проголосувало за кожен варіант, але не бачать, хто саме.",
   "poll.letAdd": "Дозволити додавати варіанти",
   "keyChanged": "Код безпеки {name} змінився. Торкніться, щоб перевірити.",
+  "keyHold.panel": "Повідомлення призупинено через новий код безпеки",
+  "keyHold.title": "Код безпеки {name} змінився. Перевірте його, перш ніж надсилати",
+  "keyHold.explain": "Ви раніше підтверджували {name}. Повідомлення цьому контакту чекають тут, доки ви не перевірите новий код або не виберете «Усе одно надіслати».",
+  "keyHold.waiting_one": "{count} повідомлення чекає на надсилання.",
+  "keyHold.waiting_other": "{count} повідомлення чекають на надсилання.",
+  "keyHold.waiting_few": "{count} повідомлення чекають на надсилання.",
+  "keyHold.waiting_many": "{count} повідомлень чекають на надсилання.",
+  "keyHold.check": "Перевірити",
+  "keyHold.sendAnyway": "Усе одно надіслати",
   "preview.product": "Товар",
   "preview.productNamed": "Товар · {name}",
   "business.headerLine": "{category} · {seen}", // en
@@ -857,143 +1004,4 @@ export const uk: Translation<typeof en> = {
   "business.sendEmpty": "Ваш каталог порожній. Додайте товари в налаштуваннях, у розділі «Інструменти для бізнесу».",
   "business.sendOpen": "Відкрити інструменти для бізнесу",
   "business.sendFailed": "Не вдалося завантажити каталог. Спробуйте ще раз.",
-  "preview.arrived": "Arrived", // en
-  "preview.arrivedAt": "Arrived at {place}", // en
-  "preview.stickerPack": "Sticker pack", // en
-  "preview.gif": "GIF", // en
-  "location.liveHintPhone": "Keeps updating about every 15 seconds, even with Parley closed or the screen off. A notification shows while you share.", // en
-  "location.liveHintScreen": "Updates about every 15 seconds while this tab stays open. The screen stays on while you share.", // en
-  "location.untilArrive": "Until I arrive", // en
-  "location.shareUntilArrive": "Share until I arrive", // en
-  "location.destSearch": "Where are you going?", // en
-  "location.destHint": "Type a place or an address. The share stops by itself when you get there.", // en
-  "location.destHintPin": "Type a place or an address, or drop a pin on the map. The share stops by itself when you get there.", // en
-  "location.destDropPin": "Drop a pin on the map", // en
-  "location.destPinHint": "Drag the map until the pin is on where you’re going.", // en
-  "location.destUseSpot": "Go here", // en
-  "location.destPinned": "Dropped pin", // en
-  "location.destChange": "Change where you’re going", // en
-  "location.destAway": "{distance} from here", // en
-  "location.destHere": "You’re already there. Pick somewhere further than {distance} away.", // en
-  "location.destStops": "Stops by itself when you get there, or after 8 hours.", // en
-  "location.toGo": "{distance} to go", // en
-  "location.toGoPlace": "{distance} to {place}", // en
-  "location.heading": "Heading to {place}", // en
-  "location.headingPin": "On the way to a dropped pin", // en
-  "location.stopsAtOrUntil": "Stops on arrival, or at {time}", // en
-  "location.arrived": "Arrived", // en
-  "location.arrivedAt": "Arrived at {place}", // en
-  "location.tookAt": "Took {took} · {time}", // en
-  "location.background.title": "Keep sharing if Android closes Parley", // en
-  "location.background.body": "On a long share, Android sometimes closes apps in the background. With location allowed all the time, Parley keeps track while it’s closed and still stops when you arrive, then sends where you are the moment it opens. It’s only used while you share live, and the notification shows whenever it is.", // en
-  "location.background.allow": "Allow all the time", // en
-  "location.background.notNow": "Not now", // en
-  "location.notify.title": "Sharing live location in {chat}", // en
-  "location.notify.titleMany_one": "Sharing live location in {count} chat", // en
-  "location.notify.titleMany_other": "Sharing live location in {count} chats", // en
-  "location.notify.hidden": "Sharing live location", // en
-  "location.notify.channel": "Live location", // en
-  "location.notify.paused": "Open Parley to keep sharing", // en
-  "location.notify.untilArrive": "Until you arrive", // en
-  "location.notify.untilArrivePlace": "Until you arrive at {place}", // en
-  "liveNow.title": "Live now", // en
-  "liveNow.bandYou": "You’re sharing live location", // en
-  "liveNow.bandOne": "{name} is sharing live location", // en
-  "liveNow.bandMany": "{names} are sharing live location", // en
-  "liveNow.view": "View", // en
-  "liveNow.updatedJustNow": "Updated just now", // en
-  "liveNow.updatedAgo": "Updated {ago}", // en
-  "liveNow.updatedAway": "{updated} · {distance} away", // en
-  "liveNow.waiting": "Waiting for their position", // en
-  "liveNow.until": "Until {time}", // en
-  "liveNow.showAll": "Show everyone", // en
-  "liveNow.showDistance": "Show how far away everyone is", // en
-  "liveNow.distanceOff": "Location is off. Try again", // en
-  "liveNow.none": "No one is sharing their live location in this chat right now.", // en
-  "gif.views": "GIF lists", // en
-  "gif.yours": "Your GIFs", // en
-  "gif.trending": "Trending", // en
-  "gif.categories": "Categories", // en
-  "gif.categoryLabel": "{name} GIFs", // en
-  "gif.sendNamed": "Send GIF: {title}", // en
-  "gif.recent": "Recent", // en
-  "gif.favourites": "Favourites", // en
-  "gif.made": "Made by you", // en
-  "gif.make": "Make a GIF", // en
-  "gif.makeLabel": "Make a GIF from a video", // en
-  "gif.emptyYours": "GIFs you send and add to your favourites stay here, on this device.", // en
-  "gif.unreachable": "GIFs can’t be reached right now.", // en
-  "gif.tryAgain": "Try again", // en
-  "gif.menu": "GIF", // en
-  "gif.addFavourite": "Add to Your GIFs", // en
-  "gif.removeFavourite": "Remove from Your GIFs", // en
-  "gif.favourited": "Added to Your GIFs", // en
-  "gif.unfavourited": "Removed from Your GIFs", // en
-  "gif.favouriteFailed": "That GIF couldn’t be kept on this device.", // en
-  "gif.delete": "Delete GIF", // en
-  "gif.deleted": "GIF deleted", // en
-  "gif.makeTitle": "Make a GIF", // en
-  "gif.makePreview": "Your GIF as it will play", // en
-  "gif.making": "Making the GIF… {percent}%", // en
-  "gif.makeHint": "Pick up to {seconds} seconds. It goes without sound and plays on a loop.", // en
-  "gif.sendMade": "Send GIF", // en
-  "gif.cantMake": "This browser can’t make a GIF from that video.", // en
-  "trim.start": "Start", // en
-  "trim.end": "End", // en
-  "trim.seconds": "{seconds} s", // en
-  "trim.secondsLong": "{seconds} seconds", // en
-  "trim.length": "{seconds} s", // en
-  "stickerMaker.moving": "Animated", // en
-  "stickerMaker.making": "Making it… {percent}%", // en
-  "stickerMaker.hintMoving": "Pick up to {seconds} seconds, then drag and zoom to frame it.", // en
-  "stickerMaker.cantMove": "This browser can’t make a sticker that moves. Try a photo instead.", // en
-  "stickerMaker.text": "Words on the sticker", // en
-  "stickerMaker.textPlaceholder": "Type something", // en
-  "stickerMaker.removeText": "Take the words off", // en
-  "stickerMaker.textSize": "Size", // en
-  "stickerPack.send": "Send as pack", // en
-  "stickerPack.title": "Send as a pack", // en
-  "stickerPack.intro": "Your stickers go to this chat together, and they can add them all with one tap.", // en
-  "stickerPack.name": "Pack name", // en
-  "stickerPack.defaultName": "{name}’s stickers", // en
-  "stickerPack.pick": "Stickers in the pack", // en
-  "stickerPack.sendCount_one": "Send {count} sticker", // en
-  "stickerPack.sendCount_other": "Send {count} stickers", // en
-  "stickerPack.count_one": "{count} sticker", // en
-  "stickerPack.count_other": "{count} stickers", // en
-  "stickerPack.add": "Add to your stickers", // en
-  "stickerPack.addedButton": "Added to your stickers", // en
-  "stickerPack.show": "Show stickers", // en
-  "stickerPack.added": "Pack added to your stickers", // en
-  "stickerPack.addFailed": "Those stickers couldn’t be kept on this device.", // en
-  "stickerPack.remove": "Remove pack", // en
-  "stickerPack.removeNamed": "Remove {name}", // en
-  "stickerPack.removed": "Pack removed", // en
-  "keyHold.panel": "Messages held for a new safety number", // en
-  "keyHold.title": "{name}’s safety number changed. Check it before you send", // en
-  "keyHold.explain": "You verified {name} before. Messages to them wait here until you check the new number, or choose Send anyway.", // en
-  "keyHold.waiting_one": "{count} message is waiting to go.", // en
-  "keyHold.waiting_other": "{count} messages are waiting to go.", // en
-  "keyHold.check": "Check", // en
-  "keyHold.sendAnyway": "Send anyway", // en
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
 };

@@ -184,6 +184,12 @@ export const lo: Translation<typeof en> = {
   "nav.newChat": "ເລີ່ມແຊັດໃໝ່",
   "connection.connecting": "ກຳລັງເຊື່ອມຕໍ່…",
   "connection.waiting": "ກຳລັງລໍຖ້າເຄືອຂ່າຍ",
+  "connection.queued_one": "ລໍຖ້າສົ່ງ {count} ລາຍການ",
+  "connection.queued_other": "ລໍຖ້າສົ່ງ {count} ລາຍການ",
+  "waiting.title": "ລໍຖ້າສົ່ງ",
+  "waiting.note": "ລາຍການເຫຼົ່ານີ້ຈະສົ່ງເອງຕາມລຳດັບນີ້ ທັນທີທີ່ Parley ເຊື່ອມຕໍ່ເຄືອຂ່າຍໄດ້. ຮູບ, ຂໍ້ຄວາມສຽງ ແລະ ໄຟລ໌ຈະລໍຢູ່ໃນອຸປະກອນນີ້ແບບເຂົ້າລະຫັດ.",
+  "waiting.none": "ສົ່ງທຸກຢ່າງແລ້ວ.",
+  "waiting.clock": "ກຳລັງລໍຖ້າ",
   "connection.back": "ເຊື່ອມຕໍ່ແລ້ວ",
   "update.ready": "ອັບເດດພ້ອມແລ້ວ",
   "update.restart": "ເລີ່ມໃໝ່",
@@ -204,6 +210,7 @@ export const lo: Translation<typeof en> = {
   "alert.newMessage": "ຂໍ້ຄວາມໃໝ່",
   "alert.mentioned": "{name} ໄດ້ກ່າວເຖິງທ່ານໃນ {chat}",
   "alert.fromSender": "{name}: {text}", // en
+  "alert.forAccount": "{title} · {account}", // en
   "refreshed": "ອັບເດດແລ້ວ",
   "search.archived": "ຄົ້ນຫາແຊັດທີ່ເກັບໄວ້",
   "search.messages": "ຂໍ້ຄວາມ",
@@ -341,11 +348,4 @@ export const lo: Translation<typeof en> = {
   "labels.none": "ທ່ານຍັງບໍ່ມີປ້າຍກຳກັບ. ສ້າງໜຶ່ງອັນ, ແລ້ວຕິດໃສ່ແຊັດນີ້.",
   "labels.new": "ປ້າຍກຳກັບໃໝ່",
   "labels.saved": "ບັນທຶກປ້າຍກຳກັບແລ້ວ",
-  "alert.forAccount": "{title} · {account}", // en
-  "connection.queued_one": "{count} to send", // en
-  "connection.queued_other": "{count} to send", // en
-  "waiting.title": "Waiting to send", // en
-  "waiting.note": "These go by themselves, in this order, as soon as Parley can reach the network. Photos, voice messages and files wait sealed on this device.", // en
-  "waiting.none": "Everything has been sent.", // en
-  "waiting.clock": "Waiting", // en
 };

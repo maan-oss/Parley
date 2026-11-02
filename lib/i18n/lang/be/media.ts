@@ -60,6 +60,10 @@ export const be: Translation<typeof en> = {
   "videoSend.label": "Адправіць відэа",
   "videoSend.preview": "Відэа, якое вы адпраўляеце",
   "videoSend.close": "Не адпраўляць гэта відэа",
+  "videoSend.gif": "Адправіць як GIF",
+  "videoSend.gifOn": "Пойдзе як GIF: без гуку, па крузе",
+  "loadGif": "Загрузіць GIF",
+  "openGif": "Адкрыць GIF",
   "editor.originalNoEdits": "«Адпраўляць арыгінал» адпраўляе фота такім, якім яно было знята, без вашых правак.",
   "editor.addText": "Дадаць тэкст",
   "editor.draw": "Маляваць",
@@ -347,17 +351,13 @@ export const be: Translation<typeof en> = {
   "scan.reading": "Счытваем тэкст…",
   "scan.skipReading": "Прапусціць счытванне тэксту",
   "viewer.playMotion": "Прайграць рух",
-  "videoSend.gif": "Send as GIF", // en
-  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
-  "loadGif": "Load GIF", // en
-  "openGif": "Open GIF", // en
-  "viewer.saveMenu": "Save", // en
-  "viewer.saveMotionVideo": "Save as video", // en
-  "editor.motionLabel": "Send with motion", // en
-  "editor.motionOn": "Motion", // en
-  "editor.motionStill": "Still", // en
-  "editor.motionOnHint": "The few seconds around the photo go with it. Tap to send the photo only.", // en
-  "editor.motionOffHint": "Only the photo goes. Tap to send its motion too.", // en
-  "editor.coverFrame": "Photo from the motion", // en
-  "editor.coverCamera": "The photo the camera took", // en
+  "viewer.saveMenu": "Захаваць",
+  "viewer.saveMotionVideo": "Захаваць як відэа",
+  "editor.motionLabel": "Адправіць з рухам",
+  "editor.motionOn": "З рухам",
+  "editor.motionStill": "Без руху",
+  "editor.motionOnHint": "Разам з фота пойдуць некалькі секунд да і пасля яго. Націсніце, каб адправіць толькі фота.",
+  "editor.motionOffHint": "Пойдзе толькі фота. Націсніце, каб адправіць і рух.",
+  "editor.coverFrame": "Кадр з рухомага фота",
+  "editor.coverCamera": "Фота, зробленае камерай",
 };

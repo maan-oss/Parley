@@ -51,6 +51,10 @@ export const ptPT: Translation<typeof en> = {
   "videoSend.label": "Enviar vídeo",
   "videoSend.preview": "O vídeo que está a enviar",
   "videoSend.close": "Não enviar este vídeo",
+  "videoSend.gif": "Enviar como GIF",
+  "videoSend.gifOn": "Vai como GIF: sem som, em ciclo",
+  "loadGif": "Carregar GIF",
+  "openGif": "Abrir GIF",
   "editor.originalNoEdits": "“Enviar original” envia a foto tal como foi tirada, sem as suas edições.",
   "editor.addText": "Adicionar texto",
   "editor.draw": "Desenhar",
@@ -334,17 +338,13 @@ export const ptPT: Translation<typeof en> = {
   "scan.reading": "A ler o texto…",
   "scan.skipReading": "Saltar a leitura do texto",
   "viewer.playMotion": "Reproduzir movimento",
-  "videoSend.gif": "Send as GIF", // en
-  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
-  "loadGif": "Load GIF", // en
-  "openGif": "Open GIF", // en
-  "viewer.saveMenu": "Save", // en
-  "viewer.saveMotionVideo": "Save as video", // en
-  "editor.motionLabel": "Send with motion", // en
-  "editor.motionOn": "Motion", // en
-  "editor.motionStill": "Still", // en
-  "editor.motionOnHint": "The few seconds around the photo go with it. Tap to send the photo only.", // en
-  "editor.motionOffHint": "Only the photo goes. Tap to send its motion too.", // en
-  "editor.coverFrame": "Photo from the motion", // en
-  "editor.coverCamera": "The photo the camera took", // en
+  "viewer.saveMenu": "Guardar",
+  "viewer.saveMotionVideo": "Guardar como vídeo",
+  "editor.motionLabel": "Enviar com movimento",
+  "editor.motionOn": "Movimento",
+  "editor.motionStill": "Estática",
+  "editor.motionOnHint": "Os poucos segundos à volta da foto seguem com ela. Toque para enviar só a foto.",
+  "editor.motionOffHint": "Só a foto é enviada. Toque para enviar também o movimento.",
+  "editor.coverFrame": "Foto do movimento",
+  "editor.coverCamera": "A foto que a câmara tirou",
 };

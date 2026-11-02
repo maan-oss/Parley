@@ -9,6 +9,10 @@ export const el: Translation<typeof en> = {
   "addedYouTo": "{who} σας πρόσθεσε",
   "joinedByLink": "{who} συμμετείχε μέσω συνδέσμου πρόσκλησης",
   "joinedByLinkYou": "Συμμετείχατε μέσω συνδέσμου πρόσκλησης",
+  "communityAdded": "{who} πρόσθεσε αυτή την ομάδα στην κοινότητα «{name}»",
+  "communityAddedYou": "Προσθέσατε αυτή την ομάδα στην κοινότητα «{name}»",
+  "communityRemoved": "{who} αφαίρεσε αυτή την ομάδα από την κοινότητα «{name}»",
+  "communityRemovedYou": "Αφαιρέσατε αυτή την ομάδα από την κοινότητα «{name}»",
   "left": "{who} αποχώρησε",
   "leftYou": "Αποχωρήσατε",
   "removed": "{who} αφαίρεσε {them}",
@@ -99,8 +103,4 @@ export const el: Translation<typeof en> = {
   "family.endKeptTeen": "Επιλέξατε να διατηρηθεί η επίβλεψη και ο/η {parent} ενημερώθηκε",
   "family.ended": "Η επίβλεψη του λογαριασμού του/της {teen} τερματίστηκε. Οι ρυθμίσεις του/της είναι πάλι δικές του/της να τις αλλάζει.",
   "family.endedTeen": "Η επίβλεψη από τον/την {parent} τερματίστηκε. Οι ρυθμίσεις σας είναι πάλι δικές σας να τις αλλάζετε.",
-  "communityAdded": "{who} added this group to the community “{name}”", // en
-  "communityAddedYou": "You added this group to the community “{name}”", // en
-  "communityRemoved": "{who} removed this group from the community “{name}”", // en
-  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

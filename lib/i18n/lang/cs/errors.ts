@@ -52,6 +52,9 @@ export const cs: Translation<typeof en> = {
   "meet.translateUnknown": "Nepodařilo se rozpoznat, v jakém jazyce je tato zpráva.",
   "meet.translateNotHere": "Toto zařízení zatím neumí přeložit jazyk této zprávy.",
   "network": "Něco se pokazilo. Zkontrolujte připojení a zkuste to znovu.",
+  "accounts.limit": "V tomto zařízení už je {max} účtů. Odeberte jeden, abyste mohli přidat další.",
+  "accounts.family": "Rodinná pravidla nedovolují další účty v tomto zařízení.",
+  "accounts.notHere": "Tento účet už v tomto zařízení není přihlášený.",
   "auth.nameMissing": "Zadejte své jméno.",
   "auth.handleInvalid": "Uživatelská jména používají 3–24 písmen, číslic, teček nebo podtržítek.",
   "auth.passwordShort": "Heslo musí mít alespoň {min} znaků.",
@@ -130,6 +133,10 @@ export const cs: Translation<typeof en> = {
   "calls.removedFromCall": "Byli jste odebráni z tohoto hovoru.",
   "calls.waitApproval": "Čeká se, až vás hostitel pustí dovnitř.",
   "calls.lobbyFull": "Na připojení k tomuto hovoru čeká příliš mnoho lidí. Zkuste to později.",
+  "calls.roomLocked": "Hostitel tento hovor zamkl. Nikdo nový se teď nemůže připojit.",
+  "calls.onlyCreatorLocks": "Hovor může zamknout jen ten, kdo tento odkaz vytvořil.",
+  "calls.badStart": "Vyberte čas od teď, nejpozději za dva roky.",
+  "calls.badExpiry": "Vyberte datum, které ještě nenastalo.",
   "calls.guestSignedIn": "Jste přihlášeni do Parley. Připojte se raději se svým účtem.",
   "calls.guestName": "Pro připojení zadejte své jméno.",
   "calls.reasonEmpty": "Nejdřív řekněte nebo napište, proč voláte.",
@@ -257,6 +264,13 @@ export const cs: Translation<typeof en> = {
   "media.uploadEmpty": "Tento soubor je prázdný.",
   "media.uploadFailed": "Nahrávání se nedokončilo. Zkontrolujte připojení a zkuste to znovu.",
   "media.uploadCancelled": "Nahrávání zrušeno.",
+  "media.keptGone": "Tento soubor už v zařízení není, takže ho nelze odeslat. Smažte ho a odešlete znovu.",
+  "media.fileOverLimit": "Files up to {gb} GB.", // en
+  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
+  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
+  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
+  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
+  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
   "media.micDenied": "Parley nemůže používat váš mikrofon. Povolte ho pro tento web v nastavení prohlížeče a zkuste to znovu.",
   "media.micMissing": "Nebyl nalezen žádný mikrofon. Připojte ho a zkuste to znovu.",
   "media.micUnsupported": "Tento prohlížeč zde nemůže nahrávat zvuk. Hlasové zprávy vyžadují zabezpečené připojení (HTTPS).",
@@ -321,6 +335,12 @@ export const cs: Translation<typeof en> = {
   "community.joinFirst": "Nejdřív se připojte ke komunitě.",
   "community.nameMissing": "Zadejte komunitě název.",
   "community.gone": "Tato komunita už neexistuje.",
+  "community.private": "Tato komunita je soukromá. Požádejte některého z jejích správců, aby vás přidal.",
+  "community.adminsOnly": "To mohou dělat jen správci komunity.",
+  "community.groupGone": "Tato skupina už neexistuje.",
+  "community.groupAdminOnly": "Přidávat můžete skupiny, kde jste správce.",
+  "community.inAnother": "Tato skupina už je v jiné komunitě.",
+  "community.groupsFull": "Komunita může mít nejvýše {max} skupin.",
   "broadcast.cantSave": "Tento seznam pro hromadné zprávy nelze uložit.",
   "broadcast.nameMissing": "Zadejte seznamu pro hromadné zprávy název.",
   "broadcast.pickSomeone": "Vyberte alespoň jednu osobu.",
@@ -442,27 +462,7 @@ export const cs: Translation<typeof en> = {
   "business.labelsTooMany": "Můžete mít nejvýše {max} štítků.",
   "business.labelUnavailable": "Tento štítek se nepodařilo uložit. Zkontrolujte jeho název.",
   "business.quickRepliesInvalid": "Tyto rychlé odpovědi se nepodařilo uložit. Každá potřebuje vlastní zkratku a nějaký text.",
-  "calls.roomLocked": "The host has locked this call. Nobody new can join it right now.", // en
-  "calls.onlyCreatorLocks": "Only the person who made this link can lock its call.", // en
-  "calls.badStart": "Pick a time from now on, within two years.", // en
-  "calls.badExpiry": "Pick a date that hasn’t passed.", // en
-  "community.private": "This community is private. Ask one of its admins to add you.", // en
-  "community.adminsOnly": "Only the community’s admins can do that.", // en
-  "community.groupGone": "That group no longer exists.", // en
-  "community.groupAdminOnly": "You can add groups you’re an admin of.", // en
-  "community.inAnother": "That group is already in another community.", // en
-  "community.groupsFull": "A community can hold up to {max} groups.", // en
-  "profile.keyChanged": "Your profile changed on another device just now. Try again.", // en
-  "profile.locked": "This device can’t open your profile yet. Open Parley on one of your other devices, then try again.", // en
-  "e2e.keyHeld": "Waiting: their safety number changed. Check it, or choose Send anyway.", // en
-  "accounts.limit": "This device already has {max} accounts. Remove one to add another.", // en
-  "accounts.family": "Family rules don’t allow other accounts on this device.", // en
-  "accounts.notHere": "That account isn’t signed in on this device any more.", // en
-  "media.keptGone": "This file is no longer on this device, so it can’t be sent. Delete it and send it again.", // en
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "profile.keyChanged": "Váš profil se právě změnil v jiném zařízení. Zkuste to znovu.",
+  "profile.locked": "Toto zařízení zatím nemůže otevřít váš profil. Otevřete Parley v jednom z ostatních zařízení a zkuste to znovu.",
+  "e2e.keyHeld": "Čeká: jejich bezpečnostní číslo se změnilo. Zkontrolujte ho, nebo vyberte „Přesto odeslat“.",
 };

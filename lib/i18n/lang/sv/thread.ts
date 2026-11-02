@@ -125,7 +125,11 @@ export const sv: Translation<typeof en> = {
   "preview.location": "Plats",
   "preview.live": "Live-plats",
   "preview.liveEnded": "Live-platsen avslutades",
+  "preview.arrived": "Framme",
+  "preview.arrivedAt": "Framme vid {place}",
   "preview.sticker": "Klistermärke",
+  "preview.stickerPack": "Klistermärkespaket",
+  "preview.gif": "GIF", // en
   "preview.message": "Meddelande",
   "preview.statusMention": "Nämnd i status",
   "waiting": "Väntar på det här meddelandet. Det kan ta en stund.",
@@ -246,6 +250,26 @@ export const sv: Translation<typeof en> = {
   "send.retry": "Försök igen",
   "send.cancel": "Avbryt uppladdningen",
   "send.progress": "Skickar, {percent}",
+  "send.pause": "Pause upload", // en
+  "send.resume": "Resume upload", // en
+  "send.paused": "Paused", // en
+  "send.waiting": "Waiting for network", // en
+  "send.cancelSend": "Cancel", // en
+  "send.cancelLabel": "Cancel sending {name}", // en
+  "transfer.sizes": "{done} of {total}", // en
+  "transfer.sizesLeft": "{done} of {total} · {left}", // en
+  "transfer.paused": "Paused · {done} of {total}", // en
+  "transfer.waiting": "Waiting for network · {done} of {total}", // en
+  "transfer.secondsLeft_one": "{count} second left", // en
+  "transfer.secondsLeft_other": "{count} seconds left", // en
+  "transfer.minutesLeft_one": "{count} min left", // en
+  "transfer.minutesLeft_other": "{count} min left", // en
+  "transfer.hoursLeft_one": "About {count} hour left", // en
+  "transfer.hoursLeft_other": "About {count} hours left", // en
+  "transfer.pauseDownload": "Pause download", // en
+  "transfer.resumeDownload": "Resume download", // en
+  "transfer.cancelDownload": "Cancel download", // en
+  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
   "voice.holdHint": "Håll in för att spela in, släpp för att skicka",
   "voice.slideCancel": "Dra för att avbryta",
   "voice.lockHint": "Dra uppåt för att låsa",
@@ -321,6 +345,55 @@ export const sv: Translation<typeof en> = {
   "location.pinHint": "Dra kartan tills nålen sitter på den plats ni vill skicka.",
   "location.sendSpot": "Skicka den här punkten",
   "location.pinned": "Markerad plats",
+  "location.liveHintPhone": "Uppdateras ungefär var 15:e sekund, även när Parley är stängt eller skärmen är av. En avisering visas medan ni delar.",
+  "location.liveHintScreen": "Uppdateras ungefär var 15:e sekund så länge den här fliken är öppen. Skärmen förblir på medan ni delar.",
+  "location.untilArrive": "Tills jag är framme",
+  "location.shareUntilArrive": "Dela tills jag är framme",
+  "location.destSearch": "Vart ska ni?",
+  "location.destHint": "Skriv en plats eller en adress. Delningen avslutas av sig själv när ni är framme.",
+  "location.destHintPin": "Skriv en plats eller en adress, eller sätt ut en nål på kartan. Delningen avslutas av sig själv när ni är framme.",
+  "location.destDropPin": "Sätt ut en nål på kartan",
+  "location.destPinHint": "Dra kartan tills nålen står där ni ska.",
+  "location.destUseSpot": "Åk hit",
+  "location.destPinned": "Utsatt nål",
+  "location.destChange": "Ändra vart ni ska",
+  "location.destAway": "{distance} härifrån",
+  "location.destHere": "Ni är redan där. Välj en plats som är längre bort än {distance}.",
+  "location.destStops": "Avslutas av sig själv när ni är framme, eller efter 8 timmar.",
+  "location.toGo": "{distance} kvar",
+  "location.toGoPlace": "{distance} till {place}",
+  "location.heading": "På väg till {place}",
+  "location.headingPin": "På väg till en utsatt nål",
+  "location.stopsAtOrUntil": "Avslutas vid ankomst, eller kl. {time}",
+  "location.arrived": "Framme",
+  "location.arrivedAt": "Framme vid {place}",
+  "location.tookAt": "Tog {took} · {time}",
+  "location.background.title": "Fortsätt dela om Android stänger Parley",
+  "location.background.body": "Vid en lång delning stänger Android ibland appar i bakgrunden. Med plats tillåten hela tiden håller Parley reda på er medan den är stängd, avslutar delningen när ni är framme och skickar var ni är i samma ögonblick som den öppnas. Den används bara medan ni delar live, och aviseringen visar när den är i bruk.",
+  "location.background.allow": "Tillåt hela tiden",
+  "location.background.notNow": "Inte nu",
+  "location.notify.title": "Delar live-plats i {chat}",
+  "location.notify.titleMany_one": "Delar live-plats i {count} chatt",
+  "location.notify.titleMany_other": "Delar live-plats i {count} chattar",
+  "location.notify.hidden": "Delar live-plats",
+  "location.notify.channel": "Live-plats",
+  "location.notify.paused": "Öppna Parley för att fortsätta dela",
+  "location.notify.untilArrive": "Tills ni är framme",
+  "location.notify.untilArrivePlace": "Tills ni är framme vid {place}",
+  "liveNow.title": "Live nu",
+  "liveNow.bandYou": "Ni delar live-plats",
+  "liveNow.bandOne": "{name} delar live-plats",
+  "liveNow.bandMany": "{names} delar live-plats",
+  "liveNow.view": "Visa",
+  "liveNow.updatedJustNow": "Uppdaterades just nu",
+  "liveNow.updatedAgo": "Uppdaterades {ago}",
+  "liveNow.updatedAway": "{updated} · {distance} bort",
+  "liveNow.waiting": "Väntar på deras position",
+  "liveNow.until": "Till {time}",
+  "liveNow.showAll": "Visa alla",
+  "liveNow.showDistance": "Visa hur långt bort alla är",
+  "liveNow.distanceOff": "Plats är av. Försök igen",
+  "liveNow.none": "Ingen delar sin live-plats i den här chatten just nu.",
   "emoji.smileys": "Smileys", // en
   "emoji.gestures": "Gester",
   "emoji.hearts": "Hjärtan",
@@ -349,6 +422,39 @@ export const sv: Translation<typeof en> = {
   "gif.none": "Inga GIF:ar hittades.",
   "gif.send": "Skicka den här GIF:en",
   "gif.powered": "Drivs av GIPHY",
+  "gif.views": "GIF-listor",
+  "gif.yours": "Era GIF:ar",
+  "gif.trending": "Populärt",
+  "gif.categories": "Kategorier",
+  "gif.categoryLabel": "{name}-GIF:ar",
+  "gif.sendNamed": "Skicka GIF: {title}",
+  "gif.recent": "Senaste",
+  "gif.favourites": "Favoriter",
+  "gif.made": "Gjorda av er",
+  "gif.make": "Skapa en GIF",
+  "gif.makeLabel": "Skapa en GIF från en video",
+  "gif.emptyYours": "GIF:ar som ni skickar och lägger till som favoriter blir kvar här på den här enheten.",
+  "gif.unreachable": "GIF:ar kan inte nås just nu.",
+  "gif.tryAgain": "Försök igen",
+  "gif.menu": "GIF", // en
+  "gif.addFavourite": "Lägg till i Era GIF:ar",
+  "gif.removeFavourite": "Ta bort från Era GIF:ar",
+  "gif.favourited": "Lades till i Era GIF:ar",
+  "gif.unfavourited": "Togs bort från Era GIF:ar",
+  "gif.favouriteFailed": "Den GIF:en kunde inte sparas på den här enheten.",
+  "gif.delete": "Ta bort GIF",
+  "gif.deleted": "GIF borttagen",
+  "gif.makeTitle": "Skapa en GIF",
+  "gif.makePreview": "Er GIF som den spelas upp",
+  "gif.making": "Skapar GIF… {percent} %",
+  "gif.makeHint": "Välj upp till {seconds} sekunder. Den har inget ljud och spelas upp i en loop.",
+  "gif.sendMade": "Skicka GIF",
+  "gif.cantMake": "Den här webbläsaren kan inte skapa en GIF av den videon.",
+  "trim.start": "Start", // en
+  "trim.end": "Slut",
+  "trim.seconds": "{seconds} s", // en
+  "trim.secondsLong": "{seconds} sekunder",
+  "trim.length": "{seconds} s", // en
   "contactSheet.title": "Dela kontakt",
   "contactSheet.search": "Sök på namn, användarnamn eller nummer",
   "contactSheet.contacts": "Kontakter",
@@ -387,6 +493,32 @@ export const sv: Translation<typeof en> = {
   "stickerMaker.cutFailed": "Utklippning är inte tillgänglig på den här enheten, så det förblir rundat.",
   "stickerMaker.outline": "Vit kontur",
   "stickerMaker.send": "Skicka klistermärke",
+  "stickerMaker.moving": "Animerad",
+  "stickerMaker.making": "Skapar… {percent} %",
+  "stickerMaker.hintMoving": "Välj upp till {seconds} sekunder, dra och zooma sedan för att rama in den.",
+  "stickerMaker.cantMove": "Den här webbläsaren kan inte skapa ett rörligt klistermärke. Prova en bild i stället.",
+  "stickerMaker.text": "Text på klistermärket",
+  "stickerMaker.textPlaceholder": "Skriv något",
+  "stickerMaker.removeText": "Ta bort texten",
+  "stickerMaker.textSize": "Storlek",
+  "stickerPack.send": "Skicka som paket",
+  "stickerPack.title": "Skicka som ett paket",
+  "stickerPack.intro": "Era klistermärken går till den här chatten tillsammans, och de kan lägga till alla med ett tryck.",
+  "stickerPack.name": "Paketets namn",
+  "stickerPack.defaultName": "{name}s klistermärken",
+  "stickerPack.pick": "Klistermärken i paketet",
+  "stickerPack.sendCount_one": "Skicka {count} klistermärke",
+  "stickerPack.sendCount_other": "Skicka {count} klistermärken",
+  "stickerPack.count_one": "{count} klistermärke",
+  "stickerPack.count_other": "{count} klistermärken",
+  "stickerPack.add": "Lägg till i era klistermärken",
+  "stickerPack.addedButton": "Tillagt i era klistermärken",
+  "stickerPack.show": "Visa klistermärken",
+  "stickerPack.added": "Paketet lades till i era klistermärken",
+  "stickerPack.addFailed": "De klistermärkena kunde inte sparas på den här enheten.",
+  "stickerPack.remove": "Ta bort paket",
+  "stickerPack.removeNamed": "Ta bort {name}",
+  "stickerPack.removed": "Paketet togs bort",
   "wallpaper.title": "Chatttema",
   "wallpaper.applied": "{name} användes",
   "wallpaper.chatOnly": "Chatttemat gäller bara för den här chatten.",
@@ -790,6 +922,13 @@ export const sv: Translation<typeof en> = {
   "poll.hideVotersNote": "Alla ser hur många som har röstat på varje alternativ, men inte vem.",
   "poll.letAdd": "Låt personer lägga till alternativ",
   "keyChanged": "Säkerhetsnumret för {name} har ändrats. Tryck för att kontrollera det.",
+  "keyHold.panel": "Meddelanden som hålls tillbaka för ett nytt säkerhetsnummer",
+  "keyHold.title": "Säkerhetsnumret för {name} har ändrats. Kontrollera det innan ni skickar",
+  "keyHold.explain": "Ni har verifierat {name} tidigare. Meddelanden till dem väntar här tills ni har kontrollerat det nya numret, eller väljer ”Skicka ändå”.",
+  "keyHold.waiting_one": "{count} meddelande väntar på att skickas.",
+  "keyHold.waiting_other": "{count} meddelanden väntar på att skickas.",
+  "keyHold.check": "Kontrollera",
+  "keyHold.sendAnyway": "Skicka ändå",
   "preview.product": "Vara",
   "preview.productNamed": "Vara · {name}",
   "business.headerLine": "{category} · {seen}", // en
@@ -805,143 +944,4 @@ export const sv: Translation<typeof en> = {
   "business.sendEmpty": "Er katalog är tom. Lägg till varor i Inställningar, under Företagsverktyg.",
   "business.sendOpen": "Öppna Företagsverktyg",
   "business.sendFailed": "Er katalog kunde inte laddas. Försök igen.",
-  "preview.arrived": "Arrived", // en
-  "preview.arrivedAt": "Arrived at {place}", // en
-  "preview.stickerPack": "Sticker pack", // en
-  "preview.gif": "GIF", // en
-  "location.liveHintPhone": "Keeps updating about every 15 seconds, even with Parley closed or the screen off. A notification shows while you share.", // en
-  "location.liveHintScreen": "Updates about every 15 seconds while this tab stays open. The screen stays on while you share.", // en
-  "location.untilArrive": "Until I arrive", // en
-  "location.shareUntilArrive": "Share until I arrive", // en
-  "location.destSearch": "Where are you going?", // en
-  "location.destHint": "Type a place or an address. The share stops by itself when you get there.", // en
-  "location.destHintPin": "Type a place or an address, or drop a pin on the map. The share stops by itself when you get there.", // en
-  "location.destDropPin": "Drop a pin on the map", // en
-  "location.destPinHint": "Drag the map until the pin is on where you’re going.", // en
-  "location.destUseSpot": "Go here", // en
-  "location.destPinned": "Dropped pin", // en
-  "location.destChange": "Change where you’re going", // en
-  "location.destAway": "{distance} from here", // en
-  "location.destHere": "You’re already there. Pick somewhere further than {distance} away.", // en
-  "location.destStops": "Stops by itself when you get there, or after 8 hours.", // en
-  "location.toGo": "{distance} to go", // en
-  "location.toGoPlace": "{distance} to {place}", // en
-  "location.heading": "Heading to {place}", // en
-  "location.headingPin": "On the way to a dropped pin", // en
-  "location.stopsAtOrUntil": "Stops on arrival, or at {time}", // en
-  "location.arrived": "Arrived", // en
-  "location.arrivedAt": "Arrived at {place}", // en
-  "location.tookAt": "Took {took} · {time}", // en
-  "location.background.title": "Keep sharing if Android closes Parley", // en
-  "location.background.body": "On a long share, Android sometimes closes apps in the background. With location allowed all the time, Parley keeps track while it’s closed and still stops when you arrive, then sends where you are the moment it opens. It’s only used while you share live, and the notification shows whenever it is.", // en
-  "location.background.allow": "Allow all the time", // en
-  "location.background.notNow": "Not now", // en
-  "location.notify.title": "Sharing live location in {chat}", // en
-  "location.notify.titleMany_one": "Sharing live location in {count} chat", // en
-  "location.notify.titleMany_other": "Sharing live location in {count} chats", // en
-  "location.notify.hidden": "Sharing live location", // en
-  "location.notify.channel": "Live location", // en
-  "location.notify.paused": "Open Parley to keep sharing", // en
-  "location.notify.untilArrive": "Until you arrive", // en
-  "location.notify.untilArrivePlace": "Until you arrive at {place}", // en
-  "liveNow.title": "Live now", // en
-  "liveNow.bandYou": "You’re sharing live location", // en
-  "liveNow.bandOne": "{name} is sharing live location", // en
-  "liveNow.bandMany": "{names} are sharing live location", // en
-  "liveNow.view": "View", // en
-  "liveNow.updatedJustNow": "Updated just now", // en
-  "liveNow.updatedAgo": "Updated {ago}", // en
-  "liveNow.updatedAway": "{updated} · {distance} away", // en
-  "liveNow.waiting": "Waiting for their position", // en
-  "liveNow.until": "Until {time}", // en
-  "liveNow.showAll": "Show everyone", // en
-  "liveNow.showDistance": "Show how far away everyone is", // en
-  "liveNow.distanceOff": "Location is off. Try again", // en
-  "liveNow.none": "No one is sharing their live location in this chat right now.", // en
-  "gif.views": "GIF lists", // en
-  "gif.yours": "Your GIFs", // en
-  "gif.trending": "Trending", // en
-  "gif.categories": "Categories", // en
-  "gif.categoryLabel": "{name} GIFs", // en
-  "gif.sendNamed": "Send GIF: {title}", // en
-  "gif.recent": "Recent", // en
-  "gif.favourites": "Favourites", // en
-  "gif.made": "Made by you", // en
-  "gif.make": "Make a GIF", // en
-  "gif.makeLabel": "Make a GIF from a video", // en
-  "gif.emptyYours": "GIFs you send and add to your favourites stay here, on this device.", // en
-  "gif.unreachable": "GIFs can’t be reached right now.", // en
-  "gif.tryAgain": "Try again", // en
-  "gif.menu": "GIF", // en
-  "gif.addFavourite": "Add to Your GIFs", // en
-  "gif.removeFavourite": "Remove from Your GIFs", // en
-  "gif.favourited": "Added to Your GIFs", // en
-  "gif.unfavourited": "Removed from Your GIFs", // en
-  "gif.favouriteFailed": "That GIF couldn’t be kept on this device.", // en
-  "gif.delete": "Delete GIF", // en
-  "gif.deleted": "GIF deleted", // en
-  "gif.makeTitle": "Make a GIF", // en
-  "gif.makePreview": "Your GIF as it will play", // en
-  "gif.making": "Making the GIF… {percent}%", // en
-  "gif.makeHint": "Pick up to {seconds} seconds. It goes without sound and plays on a loop.", // en
-  "gif.sendMade": "Send GIF", // en
-  "gif.cantMake": "This browser can’t make a GIF from that video.", // en
-  "trim.start": "Start", // en
-  "trim.end": "End", // en
-  "trim.seconds": "{seconds} s", // en
-  "trim.secondsLong": "{seconds} seconds", // en
-  "trim.length": "{seconds} s", // en
-  "stickerMaker.moving": "Animated", // en
-  "stickerMaker.making": "Making it… {percent}%", // en
-  "stickerMaker.hintMoving": "Pick up to {seconds} seconds, then drag and zoom to frame it.", // en
-  "stickerMaker.cantMove": "This browser can’t make a sticker that moves. Try a photo instead.", // en
-  "stickerMaker.text": "Words on the sticker", // en
-  "stickerMaker.textPlaceholder": "Type something", // en
-  "stickerMaker.removeText": "Take the words off", // en
-  "stickerMaker.textSize": "Size", // en
-  "stickerPack.send": "Send as pack", // en
-  "stickerPack.title": "Send as a pack", // en
-  "stickerPack.intro": "Your stickers go to this chat together, and they can add them all with one tap.", // en
-  "stickerPack.name": "Pack name", // en
-  "stickerPack.defaultName": "{name}’s stickers", // en
-  "stickerPack.pick": "Stickers in the pack", // en
-  "stickerPack.sendCount_one": "Send {count} sticker", // en
-  "stickerPack.sendCount_other": "Send {count} stickers", // en
-  "stickerPack.count_one": "{count} sticker", // en
-  "stickerPack.count_other": "{count} stickers", // en
-  "stickerPack.add": "Add to your stickers", // en
-  "stickerPack.addedButton": "Added to your stickers", // en
-  "stickerPack.show": "Show stickers", // en
-  "stickerPack.added": "Pack added to your stickers", // en
-  "stickerPack.addFailed": "Those stickers couldn’t be kept on this device.", // en
-  "stickerPack.remove": "Remove pack", // en
-  "stickerPack.removeNamed": "Remove {name}", // en
-  "stickerPack.removed": "Pack removed", // en
-  "keyHold.panel": "Messages held for a new safety number", // en
-  "keyHold.title": "{name}’s safety number changed. Check it before you send", // en
-  "keyHold.explain": "You verified {name} before. Messages to them wait here until you check the new number, or choose Send anyway.", // en
-  "keyHold.waiting_one": "{count} message is waiting to go.", // en
-  "keyHold.waiting_other": "{count} messages are waiting to go.", // en
-  "keyHold.check": "Check", // en
-  "keyHold.sendAnyway": "Send anyway", // en
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
 };

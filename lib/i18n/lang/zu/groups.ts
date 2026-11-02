@@ -31,6 +31,13 @@ export const zu: Translation<typeof en> = {
   "community.about": "Kuphathelene nani? (ayidingekile)",
   "community.description": "Incazelo",
   "community.note": "Uba ngumphathi wawo. Abaphathi kuphela abangathumela imilayezo kuchaneli yezimemezelo zawo.",
+  "community.listed": "Bhala ku-Thola",
+  "community.listedOff": "Yimfihlo. Abantu obabengeze kuphela abangajoyina, futhi igama nencazelo yawo kubethelwe ngokuphela kuya kokuphela.",
+  "community.listedOn": "Noma ubani angawuthola futhi ajoyine, ngakho igama nencazelo yawo akubethelwe.",
+  "community.sealedName": "Umphakathi",
+  "community.privateNote": "Imfihlo · kubethelwe ngokuphela kuya kokuphela",
+  "community.addMembers": "Engeza amalungu",
+  "community.addMembersSub": "Kusuka olwazini lwezimemezelo",
   "community.create": "Dala umphakathi",
   "community.ready": "{name} ulungele",
   "community.yours": "Imiphakathi yakho",
@@ -56,6 +63,25 @@ export const zu: Translation<typeof en> = {
   "community.leave": "Shiya",
   "community.leaveTitle": "Shiya umphakathi",
   "community.join": "Joyina umphakathi",
+  "community.edit": "Hlela umphakathi",
+  "community.saving": "Iyagcina…",
+  "community.saved": "Umphakathi uvuselelwe",
+  "community.noKey": "Le divayisi ayikwazi ukuvula ukhiye womphakathi okwamanje. Vula izimemezelo zomphakathi, bese uyazama futhi.",
+  "community.manage": "Phatha amaqembu",
+  "community.manageSub": "Engeza amaqembu oyisiphathi sawo, noma susa amaqembu",
+  "community.manageNote": "Amalungu eqembu abona umugqa lapho iqembu lijoyina noma liphuma emphakathini. Ajoyina umphakathi bona ngokwabo.",
+  "community.inThis_one": "{count} iqembu kulo mphakathi",
+  "community.inThis_other": "Amaqembu angu-{count} kulo mphakathi",
+  "community.yourGroups": "Amaqembu akho ongawengeza",
+  "community.noneToAdd": "Amaqembu oyisiphathi sawo angekho kunoma yimuphi umphakathi avela lapha.",
+  "community.add": "Engeza",
+  "community.remove": "Susa",
+  "community.addName": "Engeza u-{name} emphakathini",
+  "community.removeName": "Susa u-{name} emphakathini",
+  "community.added": "Kwengeziwe u-{name}",
+  "community.removed": "Kususiwe u-{name}",
+  "community.upcoming": "Okuzayo kulo mphakathi",
+  "community.announcementsShort": "Izimemezelo",
   "admin.nameRequired": "Iqembu kudingeka libe negama.",
   "admin.editInfo": "Hlela ulwazi lweqembu",
   "admin.editInfoText": "Shintsha igama leqembu, incazelo nesithombe salo.",
@@ -186,30 +212,4 @@ export const zu: Translation<typeof en> = {
   "safety.stay": "Hlala",
   "safety.quiet": "Imilayezo yalo ihlala ifihliwe futhi alimsindo uze ukhethe.",
   "safety.left": "Ushiye iqembu",
-  "community.listed": "List in Discover", // en
-  "community.listedOff": "Private. Only people you add can join, and its name and description are end-to-end encrypted.", // en
-  "community.listedOn": "Anyone can find and join it, so its name and description aren’t encrypted.", // en
-  "community.sealedName": "Community", // en
-  "community.privateNote": "Private · end-to-end encrypted", // en
-  "community.addMembers": "Add members", // en
-  "community.addMembersSub": "From the announcements’ info", // en
-  "community.edit": "Edit community", // en
-  "community.saving": "Saving…", // en
-  "community.saved": "Community updated", // en
-  "community.noKey": "This device can’t open the community’s key yet. Open the community’s announcements, then try again.", // en
-  "community.manage": "Manage groups", // en
-  "community.manageSub": "Add groups you’re an admin of, or take groups out", // en
-  "community.manageNote": "A group’s members see a line when it joins or leaves the community. They join the community themselves.", // en
-  "community.inThis_one": "{count} group in this community", // en
-  "community.inThis_other": "{count} groups in this community", // en
-  "community.yourGroups": "Your groups you can add", // en
-  "community.noneToAdd": "Groups you’re an admin of that aren’t in a community show here.", // en
-  "community.add": "Add", // en
-  "community.remove": "Remove", // en
-  "community.addName": "Add {name} to the community", // en
-  "community.removeName": "Take {name} out of the community", // en
-  "community.added": "Added {name}", // en
-  "community.removed": "Took {name} out", // en
-  "community.upcoming": "Coming up in this community", // en
-  "community.announcementsShort": "Announcements", // en
 };

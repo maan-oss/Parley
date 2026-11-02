@@ -9,6 +9,10 @@ export const lo: Translation<typeof en> = {
   "addedYouTo": "{who} ໄດ້ເພີ່ມທ່ານ",
   "joinedByLink": "{who} ໄດ້ເຂົ້າຮ່ວມດ້ວຍລິ້ງເຊີນ",
   "joinedByLinkYou": "ທ່ານໄດ້ເຂົ້າຮ່ວມດ້ວຍລິ້ງເຊີນ",
+  "communityAdded": "{who} ເພີ່ມກຸ່ມນີ້ໃສ່ຊຸມຊົນ “{name}”",
+  "communityAddedYou": "ທ່ານເພີ່ມກຸ່ມນີ້ໃສ່ຊຸມຊົນ “{name}”",
+  "communityRemoved": "{who} ເອົາກຸ່ມນີ້ອອກຈາກຊຸມຊົນ “{name}”",
+  "communityRemovedYou": "ທ່ານເອົາກຸ່ມນີ້ອອກຈາກຊຸມຊົນ “{name}”",
   "left": "{who} ໄດ້ອອກໄປແລ້ວ",
   "leftYou": "ທ່ານໄດ້ອອກໄປແລ້ວ",
   "removed": "{who} ໄດ້ລຶບ {them} ອອກ",
@@ -99,8 +103,4 @@ export const lo: Translation<typeof en> = {
   "family.endKeptTeen": "ທ່ານເລືອກທີ່ຈະຢູ່ພາຍໃຕ້ການກຳກັບດູແລຕໍ່ໄປ ແລະ {parent} ໄດ້ຮັບແຈ້ງແລ້ວ",
   "family.ended": "ການກຳກັບດູແລບັນຊີຂອງ {teen} ສິ້ນສຸດແລ້ວ. ເຂົາເຈົ້າປ່ຽນການຕັ້ງຄ່າຂອງຕົນເອງໄດ້ອີກຄັ້ງ.",
   "family.endedTeen": "ການກຳກັບດູແລໂດຍ {parent} ສິ້ນສຸດແລ້ວ. ທ່ານປ່ຽນການຕັ້ງຄ່າຂອງຕົນເອງໄດ້ອີກຄັ້ງ.",
-  "communityAdded": "{who} added this group to the community “{name}”", // en
-  "communityAddedYou": "You added this group to the community “{name}”", // en
-  "communityRemoved": "{who} removed this group from the community “{name}”", // en
-  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

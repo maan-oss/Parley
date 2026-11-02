@@ -54,6 +54,10 @@ export const cs: Translation<typeof en> = {
   "videoSend.label": "Odeslat video",
   "videoSend.preview": "Video, které posíláte",
   "videoSend.close": "Neodesílat toto video",
+  "videoSend.gif": "Odeslat jako GIF",
+  "videoSend.gifOn": "Odešle se jako GIF: bez zvuku, ve smyčce",
+  "loadGif": "Načíst GIF",
+  "openGif": "Otevřít GIF",
   "editor.originalNoEdits": "Odeslat originál pošle fotografii tak, jak byla pořízena, bez vašich úprav.",
   "editor.addText": "Přidat text",
   "editor.draw": "Kreslit",
@@ -340,17 +344,13 @@ export const cs: Translation<typeof en> = {
   "scan.reading": "Čtení textu…",
   "scan.skipReading": "Přeskočit čtení textu",
   "viewer.playMotion": "Přehrát pohyb",
-  "videoSend.gif": "Send as GIF", // en
-  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
-  "loadGif": "Load GIF", // en
-  "openGif": "Open GIF", // en
-  "viewer.saveMenu": "Save", // en
-  "viewer.saveMotionVideo": "Save as video", // en
-  "editor.motionLabel": "Send with motion", // en
-  "editor.motionOn": "Motion", // en
-  "editor.motionStill": "Still", // en
-  "editor.motionOnHint": "The few seconds around the photo go with it. Tap to send the photo only.", // en
-  "editor.motionOffHint": "Only the photo goes. Tap to send its motion too.", // en
-  "editor.coverFrame": "Photo from the motion", // en
-  "editor.coverCamera": "The photo the camera took", // en
+  "viewer.saveMenu": "Uložit",
+  "viewer.saveMotionVideo": "Uložit jako video",
+  "editor.motionLabel": "Odeslat s pohybem",
+  "editor.motionOn": "S pohybem",
+  "editor.motionStill": "Bez pohybu",
+  "editor.motionOnHint": "S fotkou odejde i pár sekund kolem ní. Klepnutím odešlete jen fotku.",
+  "editor.motionOffHint": "Odejde jen fotka. Klepnutím odešlete i pohyb.",
+  "editor.coverFrame": "Fotka z pohybu",
+  "editor.coverCamera": "Fotka pořízená fotoaparátem",
 };

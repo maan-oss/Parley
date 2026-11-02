@@ -184,6 +184,12 @@ export const th: Translation<typeof en> = {
   "nav.newChat": "เริ่มแชทใหม่",
   "connection.connecting": "กำลังเชื่อมต่อ…",
   "connection.waiting": "กำลังรอการเชื่อมต่อเครือข่าย",
+  "connection.queued_one": "รอส่ง {count} รายการ",
+  "connection.queued_other": "รอส่ง {count} รายการ",
+  "waiting.title": "รอส่ง",
+  "waiting.note": "รายการเหล่านี้จะส่งเองตามลำดับนี้ ทันทีที่ Parley เชื่อมต่อเครือข่ายได้ รูปภาพ ข้อความเสียง และไฟล์จะรออยู่ในอุปกรณ์นี้แบบเข้ารหัส",
+  "waiting.none": "ส่งทุกอย่างแล้ว",
+  "waiting.clock": "กำลังรอ",
   "connection.back": "เชื่อมต่อแล้ว",
   "update.ready": "มีอัปเดตพร้อมแล้ว",
   "update.restart": "รีสตาร์ท",
@@ -204,6 +210,7 @@ export const th: Translation<typeof en> = {
   "alert.newMessage": "ข้อความใหม่",
   "alert.mentioned": "{name} กล่าวถึงคุณใน {chat}",
   "alert.fromSender": "{name}: {text}", // en
+  "alert.forAccount": "{title} · {account}", // en
   "refreshed": "เป็นปัจจุบันแล้ว",
   "search.archived": "ค้นหาแชทในที่เก็บถาวร",
   "search.messages": "ข้อความ",
@@ -341,11 +348,4 @@ export const th: Translation<typeof en> = {
   "labels.none": "คุณยังไม่มีป้ายกำกับ สร้างสักอัน แล้วติดกับแชทนี้",
   "labels.new": "ป้ายกำกับใหม่",
   "labels.saved": "บันทึกป้ายกำกับแล้ว",
-  "alert.forAccount": "{title} · {account}", // en
-  "connection.queued_one": "{count} to send", // en
-  "connection.queued_other": "{count} to send", // en
-  "waiting.title": "Waiting to send", // en
-  "waiting.note": "These go by themselves, in this order, as soon as Parley can reach the network. Photos, voice messages and files wait sealed on this device.", // en
-  "waiting.none": "Everything has been sent.", // en
-  "waiting.clock": "Waiting", // en
 };

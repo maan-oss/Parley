@@ -13,18 +13,19 @@ export const pa: Translation<typeof en> = {
   "memberAdmin": "{name}, ਐਡਮਿਨ",
   "members_one": "{count} ਮੈਂਬਰ",
   "members_other": "{count} ਮੈਂਬਰ",
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "membersSeeAll_one": "ਸਾਰੇ {count} ਵੇਖੋ",
+  "membersSeeAll_other": "ਸਾਰੇ {count} ਵੇਖੋ",
+  "membersSeeAllHint": "ਨਾਮ ਜਾਂ ਯੂਜ਼ਰਨੇਮ ਨਾਲ ਖੋਜੋ",
+  "membersSearch": "ਮੈਂਬਰ ਖੋਜੋ",
+  "membersNoMatch": "“{query}” ਨਾਲ ਕੋਈ ਮੈਂਬਰ ਮੇਲ ਨਹੀਂ ਖਾਂਦਾ",
+  "membersFound_one": "{count} ਮੈਂਬਰ ਮਿਲਿਆ",
+  "membersFound_other": "{count} ਮੈਂਬਰ ਮਿਲੇ",
   "subtitle.group_one": "ਗਰੁੱਪ · {count} ਮੈਂਬਰ",
   "subtitle.group_other": "ਗਰੁੱਪ · {count} ਮੈਂਬਰ",
   "subtitle.channel_one": "ਚੈਨਲ · {count} ਮੈਂਬਰ",
   "subtitle.channel_other": "ਚੈਨਲ · {count} ਮੈਂਬਰ",
   "partOf": "{name} ਦਾ ਹਿੱਸਾ",
+  "channelMembersHidden": "ਕਮਿਊਨਿਟੀ ਦੇ ਐਲਾਨਾਂ ਵਿੱਚ ਮੈਂਬਰ ਸਿਰਫ਼ ਇਸ ਦੇ ਐਡਮਿਨ ਵੇਖਦੇ ਹਨ, ਅਤੇ ਅੰਦਰ ਹੋਰ ਕੌਣ ਹੈ ਇਹ ਸਿਰਫ਼ ਐਡਮਿਨ ਹੀ ਵੇਖ ਸਕਦੇ ਹਨ।",
   "editName": "ਗਰੁੱਪ ਦਾ ਨਾਮ ਬਦਲੋ",
   "editDescription": "ਗਰੁੱਪ ਦਾ ਵੇਰਵਾ ਬਦਲੋ",
   "description.add": "ਗਰੁੱਪ ਦਾ ਵੇਰਵਾ ਜੋੜੋ",
@@ -362,6 +363,9 @@ export const pa: Translation<typeof en> = {
   "common.withMore_other": "{names} +{count}", // en
   "encryption.groupReactions": "ਰਿਐਕਸ਼ਨ",
   "encryption.groupOpen": "ਅਜੇ ਸਿਰੇ ਤੋਂ ਸਿਰੇ ਤੱਕ ਐਨਕ੍ਰਿਪਟ ਨਹੀਂ: ਗਰੁੱਪ ਦੀ ਫ਼ੋਟੋ, ਗਰੁੱਪ ਵਿੱਚ ਕੌਣ ਹੈ ਅਤੇ ਇਸਦੇ ਐਡਮਿਨ ਕੌਣ ਹਨ, ਅਤੇ ਕਿਹੜੇ ਸੁਨੇਹੇ ਪਿੰਨ ਕੀਤੇ ਹਨ (ਉਹਨਾਂ ਵਿੱਚ ਕੀ ਲਿਖਿਆ ਹੈ, ਇਹ ਨਹੀਂ)।",
+  "encryption.groupStillOpen": "ਸਿਰੇ ਤੋਂ ਸਿਰੇ ਤੱਕ ਐਨਕ੍ਰਿਪਟ ਨਹੀਂ: ਗਰੁੱਪ ਵਿੱਚ ਕੌਣ ਹੈ ਅਤੇ ਇਸ ਦੇ ਐਡਮਿਨ ਕੌਣ ਹਨ, ਜੋ ਸਰਵਰ ਨੂੰ ਸੁਨੇਹੇ ਪਹੁੰਚਾਉਣ ਲਈ ਚਾਹੀਦਾ ਹੈ। ਫ਼ੋਟੋਆਂ ਦੇ ਐਨਕ੍ਰਿਪਟ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਲਾਈ ਗਈ ਗਰੁੱਪ ਫ਼ੋਟੋ ਉਦੋਂ ਤੱਕ ਉਹੀ ਰਹਿੰਦੀ ਹੈ ਜਦੋਂ ਤੱਕ ਕੋਈ ਉਸਨੂੰ ਬਦਲ ਨਹੀਂ ਦਿੰਦਾ।",
+  "encryption.groupPhoto": "ਗਰੁੱਪ ਦੀ ਫ਼ੋਟੋ",
+  "encryption.groupPins": "ਕਿਹੜੇ ਸੁਨੇਹੇ ਪਿੰਨ ਕੀਤੇ ਹਨ, ਅਤੇ ਮੈਂਬਰਾਂ ਦੇ ਟੈਗ",
   "encryption.tabCode": "ਕੋਡ",
   "encryption.tabScan": "ਸਕੈਨ ਕਰੋ",
   "encryption.qrLabel": "{name} ਨਾਲ ਤੁਹਾਡਾ ਸੁਰੱਖਿਆ ਨੰਬਰ, QR ਕੋਡ ਵਜੋਂ",
@@ -424,8 +428,4 @@ export const pa: Translation<typeof en> = {
   "business.item.open": "{name} ਖੋਲ੍ਹੋ",
   "business.labels": "ਲੇਬਲ",
   "business.labelsNone": "ਕੋਈ ਨਹੀਂ",
-  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
-  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
-  "encryption.groupPhoto": "The group’s photo", // en
-  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

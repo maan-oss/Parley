@@ -52,35 +52,35 @@ export const az: Translation<typeof en> = {
   "voiceChat.react": "Reaksiya ver",
   "voiceChat.reactWith": "{emoji} ilə reaksiya ver",
   "voiceChat.noMic": "Səsli söhbətə qoşulmaq üçün Parley-ə mikrofonunuz lazımdır.",
-  "voiceChat.noMicListen": "Parley couldn’t open your microphone. You’re still listening.", // en
-  "voiceChat.listen": "Listen", // en
-  "voiceChat.listenLabel": "Listen to the voice chat, with your microphone off", // en
-  "voiceChat.listening": "Listening · your microphone is off", // en
+  "voiceChat.noMicListen": "Parley mikrofonunuzu aça bilmədi. Dinləməyə davam edirsiniz.",
+  "voiceChat.listen": "Dinlə",
+  "voiceChat.listenLabel": "Səsli söhbəti mikrofonunuz söndürülü halda dinləyin",
+  "voiceChat.listening": "Dinləyirsiniz · mikrofonunuz söndürülüb",
   "voiceChat.admin": "Admin", // en
-  "voiceChat.personLabel": "{name}: what you can do", // en
-  "voiceChat.handPlace": "Hand raised, number {count} in line", // en
-  "voiceChat.handFirst": "Hand raised · next to speak", // en
-  "voiceChat.handLater_one": "Hand raised · {count} person before them", // en
-  "voiceChat.handLater_other": "Hand raised · {count} people before them", // en
-  "voiceChat.canSpeak": "Microphone on", // en
-  "voiceChat.next": "Next to speak", // en
-  "voiceChat.justNow": "Just now", // en
-  "voiceChat.handsUp_one": "{count} hand up", // en
-  "voiceChat.handsUp_other": "{count} hands up", // en
-  "voiceChat.invite": "Invite to speak", // en
-  "voiceChat.inviteName": "Invite {name} to speak", // en
-  "voiceChat.inviteSub": "They’re asked. Their microphone stays off until they choose.", // en
-  "voiceChat.invited": "Asked {name} to speak", // en
-  "voiceChat.lower": "Lower hand", // en
-  "voiceChat.lowerName": "Lower {name}’s hand", // en
-  "voiceChat.askTitle": "{name} invites you to speak", // en
-  "voiceChat.askNotNow": "Not now", // en
-  "voiceChat.askUnmute": "Unmute", // en
-  "voiceChat.captions": "Live captions", // en
-  "voiceChat.captionsOn": "Turn on live captions", // en
-  "voiceChat.captionsOff": "Turn off live captions", // en
-  "voiceChat.captionsPreparing": "Getting captions ready on this device…", // en
-  "voiceChat.captionsWaiting": "What people say will show here.", // en
-  "voiceChat.captionsNote": "Written on this device. The call’s audio isn’t sent anywhere.", // en
-  "voiceChat.captionsUnavailable": "Live captions aren’t available in your language on this device.", // en
+  "voiceChat.personLabel": "{name}: nə edə bilərsiniz",
+  "voiceChat.handPlace": "Əl qaldırılıb, növbə nömrəsi: {count}",
+  "voiceChat.handFirst": "Əl qaldırılıb · növbəti danışan",
+  "voiceChat.handLater_one": "Əl qaldırılıb · qarşısında {count} nəfər var",
+  "voiceChat.handLater_other": "Əl qaldırılıb · qarşısında {count} nəfər var",
+  "voiceChat.canSpeak": "Mikrofon açıqdır",
+  "voiceChat.next": "Növbəti danışan",
+  "voiceChat.justNow": "İndicə",
+  "voiceChat.handsUp_one": "{count} əl qalxıb",
+  "voiceChat.handsUp_other": "{count} əl qalxıb",
+  "voiceChat.invite": "Danışmağa dəvət et",
+  "voiceChat.inviteName": "{name} adlı şəxsi danışmağa dəvət et",
+  "voiceChat.inviteSub": "Onlardan soruşulur. Mikrofonları özləri seçənə qədər söndürülü qalır.",
+  "voiceChat.invited": "{name} adlı şəxsdən danışmaq xahiş edildi",
+  "voiceChat.lower": "Əli endir",
+  "voiceChat.lowerName": "{name} adlı şəxsin əlini endir",
+  "voiceChat.askTitle": "{name} sizi danışmağa dəvət edir",
+  "voiceChat.askNotNow": "İndi yox",
+  "voiceChat.askUnmute": "Səsi aç",
+  "voiceChat.captions": "Canlı altyazılar",
+  "voiceChat.captionsOn": "Canlı altyazıları aç",
+  "voiceChat.captionsOff": "Canlı altyazıları söndür",
+  "voiceChat.captionsPreparing": "Altyazılar bu cihazda hazırlanır…",
+  "voiceChat.captionsWaiting": "İnsanların dedikləri burada görünəcək.",
+  "voiceChat.captionsNote": "Bu cihazda yazıya köçürülür. Zəngin səsi heç yerə göndərilmir.",
+  "voiceChat.captionsUnavailable": "Canlı altyazılar bu cihazda sizin dilinizdə əlçatan deyil.",
 };

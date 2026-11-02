@@ -78,7 +78,7 @@ export const nb: Translation<typeof en> = {
   "chatBackup.noneYet": "Den første sikkerhetskopien er ikke ferdig ennå.",
   "chatBackup.lastBackup": "Siste sikkerhetskopi",
   "chatBackup.size": "Størrelse",
-  "chatBackup.when": "{day}, {time}", // en
+  "chatBackup.when": "{day} kl. {time}",
   "chatBackup.madeHere": "Laget på denne enheten",
   "chatBackup.madeOn": "Laget på {device}",
   "chatBackup.otherDevice": "{device} lager sikkerhetskopiene dine. Ta sikkerhetskopi nå for å lage dem på denne enheten i stedet.",
@@ -214,6 +214,33 @@ export const nb: Translation<typeof en> = {
   "home.signingOut": "Logger ut…",
   "home.signOutTitle": "Logge ut av Parley?",
   "home.signOutBody": "Denne nettleseren glemmer chattene og nøklene dine. Du kan logge inn igjen når som helst.",
+  "home.signOutBodyOthers": "Denne enheten glemmer chattene og nøklene til denne kontoen. De andre kontoene dine her forblir logget inn.",
+  "accounts.title": "Kontoer",
+  "accounts.switch": "Bytt konto",
+  "accounts.switchTo": "Bytt til denne kontoen",
+  "accounts.add": "Legg til konto",
+  "accounts.addSub": "Logg inn eller opprett en. Opptil {max} på denne enheten, og denne forblir logget inn.",
+  "accounts.addTitle": "Legg til konto",
+  "accounts.inUse": "I bruk",
+  "accounts.unread_one": "{count} ulest melding",
+  "accounts.unread_other": "{count} uleste meldinger",
+  "accounts.othersUnread_one": "{count} ulest melding i de andre kontoene dine",
+  "accounts.othersUnread_other": "{count} uleste meldinger i de andre kontoene dine",
+  "accounts.more": "Mer fra {name}",
+  "accounts.remove": "Fjern fra denne enheten",
+  "accounts.removeTitle": "Fjerne {name} fra denne enheten?",
+  "accounts.removeBody": "Denne enheten glemmer chattene, nøklene og applåsen til kontoen, og varslene fra den stopper her. Ingenting endres på de andre enhetene dine, og du kan legge den til igjen når som helst.",
+  "accounts.removeAction": "Fjern",
+  "accounts.removed": "{name} er fjernet fra denne enheten",
+  "accounts.signOutAll": "Logg ut av alle kontoer",
+  "accounts.signOutAllTitle": "Logge ut av alle kontoer?",
+  "accounts.signOutAllBody": "Denne enheten glemmer chattene og nøklene til alle kontoer. Du kan logge inn igjen når som helst.",
+  "accounts.signOutAllAction": "Logg ut av alle",
+  "accounts.note": "Varsler fortsetter å komme fra alle kontoer, hver med sitt navn. Hver konto beholder sine egne chatter, nøkler, medier og sin egen applås her.",
+  "accounts.holdPhone": "Trykk og hold på Innstillinger i fanelinjen for å bytte når som helst.",
+  "accounts.holdDesktop": "Høyreklikk på bildet ditt i sidefeltet for å bytte når som helst.",
+  "accounts.switching": "Bytter til {name}",
+  "accounts.inCall": "Avslutt samtalen før du bytter konto.",
   "home.signOutAction": "Logg ut",
   "home.signedInAs": "Logget inn som {handle}",
   "account.photoUpdated": "Profilbildet er oppdatert",
@@ -226,6 +253,7 @@ export const nb: Translation<typeof en> = {
   "profile.editName": "Rediger navn",
   "profile.editAbout": "Rediger om",
   "profile.addAbout": "Legg til en linje om deg selv",
+  "profile.sealedNote": "Om-linjen, bildet og banneret ditt er ende-til-ende-kryptert. Bare de personene personverninnstillingene dine tillater, kan se dem.",
   "profile.hint": "Trykk på navnet, linjen eller banneret ditt for å endre det.",
   "profile.bannerUpdated": "Banneret er oppdatert",
   "profile.bannerRemoved": "Banneret er fjernet",
@@ -566,7 +594,7 @@ export const nb: Translation<typeof en> = {
   "storage.resetUsage": "Nullstill statistikk",
   "storage.power": "Strømsparing",
   "storage.powerOff": "Av",
-  "storage.powerOn": "On", // en
+  "storage.powerOn": "På",
   "storage.powerAuto": "Automatisk",
   "storage.powerNote": "Stopper det meste av bevegelse og bilder, så Parley bruker mindre batteri.",
   "storage.powerAutoNote": "Slår seg på av seg selv når batteriet er under {percent} og ikke lader.",
@@ -577,6 +605,8 @@ export const nb: Translation<typeof en> = {
   "a11y.reduceMotionSub": "Slå av de fleste animasjoner",
   "a11y.highContrast": "Høy kontrast",
   "a11y.highContrastSub": "Sterkere kanter og tekst",
+  "a11y.haptics": "Haptikk",
+  "a11y.hapticsSub": "Tapp du kjenner når du velger, sender og tar opp. «Reduser bevegelse» lar dem være på.",
   "a11y.textSize": "Tekststørrelse",
   "a11y.sizeDefault": "Standard",
   "a11y.sizeLarger": "Større",
@@ -809,10 +839,13 @@ export const nb: Translation<typeof en> = {
   "appearance.scheduleOff": "Følger telefonen din",
   "appearance.darkHours": "Mørkt mellom",
   "appearance.darkFrom": "Fra",
-  "appearance.darkTo": "To", // en
+  "appearance.darkTo": "Til",
   "appearance.black": "Helsvart",
   "appearance.blackSub": "Ekte svart om natten, skånsommere for OLED-skjermer",
   "security.notifyOn": "Få et varsel på de andre enhetene dine når kontoen din logges inn et nytt sted.",
+  "security.hold": "Hold tilbake meldinger ved nytt sikkerhetsnummer",
+  "security.holdSub": "Når en kontakt du har verifisert får et nytt sikkerhetsnummer, venter meldinger til vedkommende til du har sjekket det.",
+  "security.holdNote": "Et sikkerhetsnummer endres når noen logger inn på en ny telefon eller nettleser. Som regel er det alt det er; når du holder meldingene tilbake, er du trygg.",
   "security.alertTitle": "Ny pålogging på kontoen din",
   "security.alertBody": "{device}. Hvis dette ikke var deg, logger du den ut under Innstillinger → Koblede enheter.",
   "security.directoryTitle": "En nøkkel du ikke kjenner til, er oppført for kontoen din",
@@ -837,6 +870,12 @@ export const nb: Translation<typeof en> = {
   "strict.lineLinks": "No link previews, so no page is opened for a link",
   "strict.lineAlerts": "Sikkerhetsvarsler forblir på",
   "strict.lineMedia": "Medier fra personer du ikke kjenner, venter til du trykker på dem",
+  "strict.lineVerified": "Meldinger til en verifisert kontakt venter hvis sikkerhetsnummeret endres",
+  "strict.lineTwoStepOn": "Totrinnsbekreftelse er på",
+  "strict.lineTwoStepOff": "Totrinnsbekreftelse krever en autentiseringsapp",
+  "strict.setUpTwoStep": "Sett opp",
+  "strict.twoStepMissing": "Sett opp totrinnsbekreftelse for å fullføre strikt modus.",
+  "strict.heldShortOn": "På så lenge strikt modus er på",
   "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
   "strict.turnOn": "Slå på",
   "strict.turnedOn": "Strikt modus er på",
@@ -914,6 +953,7 @@ export const nb: Translation<typeof en> = {
   "family.teen.groups": "Hvem som kan legge deg til i grupper",
   "family.teen.channels": "Kanaler",
   "family.teen.meet": "Møt folk",
+  "family.teen.accounts": "Andre kontoer på denne enheten",
   "family.teen.profile": "Hvem som ser status, bilde, om og sist pålogget",
   "family.teen.quiet": "Stille timer",
   "family.teen.media": "Medier fra personer som ikke er kontaktene dine",
@@ -946,7 +986,7 @@ export const nb: Translation<typeof en> = {
   "family.teen.endingSub": "Eller tidligere, hvis {name} er enig.",
   "family.teen.keep": "Behold tilsynet",
   "family.teen.kept": "Tilsynet fortsetter. {name} fikk beskjed.",
-  "family.on": "On", // en
+  "family.on": "På",
   "family.off": "Av",
   "family.quiet.span": "{from} til {to}",
   "family.setBy": "Stilt inn av {name}",
@@ -973,6 +1013,8 @@ export const nb: Translation<typeof en> = {
   "family.parent.channelsSub": "Følge offentlige kanaler",
   "family.parent.meet": "Møt folk",
   "family.parent.meetSub": "Finne, og bli funnet av, personer vedkommende ikke kjenner",
+  "family.parent.accounts": "Andre kontoer",
+  "family.parent.accountsSub": "Legger til enda en Parley-konto på telefonen eller nettleseren deres",
   "family.parent.profile": "Hvem som ser status, bilde, om og sist pålogget",
   "family.parent.profileContacts": "Bare kontakter",
   "family.parent.profileContactsSub": "Alle andre ser bare navnet",
@@ -982,7 +1024,7 @@ export const nb: Translation<typeof en> = {
   "family.parent.quiet": "Stille timer",
   "family.parent.quietSub": "Ingen varsler for {name} mellom disse tidene. Samtalene dine ringer fortsatt.",
   "family.parent.quietFrom": "Fra",
-  "family.parent.quietTo": "To", // en
+  "family.parent.quietTo": "Til",
   "family.parent.quietNote": "Etter klokken der {name} befinner seg.",
   "family.parent.media": "Medier fra personer vedkommende ikke kjenner",
   "family.parent.mediaSub": "Bilder, videoer og filer fra personer som ikke er kontakter hos {name}, venter på et trykk. Alltid på.",
@@ -1147,46 +1189,4 @@ export const nb: Translation<typeof en> = {
   "business.items.uploading": "Legger til bilde…",
   "business.items.full": "Katalogen din er full ({max} varer). Fjern én for å legge til en annen.",
   "business.items.photoFailed": "Bildet kunne ikke legges til. Prøv et annet.",
-  "profile.sealedNote": "Your about line, photo and banner are end-to-end encrypted. Only the people your privacy settings allow can see them.", // en
-  "security.hold": "Hold messages on a new safety number", // en
-  "security.holdSub": "When a contact you verified gets a new safety number, messages to them wait until you check it.", // en
-  "security.holdNote": "A safety number changes when someone signs in on a new phone or browser. Usually that’s all it is; holding your messages makes sure.", // en
-  "strict.lineVerified": "Messages to a verified contact wait if their safety number changes", // en
-  "strict.lineTwoStepOn": "Two-step verification is on", // en
-  "strict.lineTwoStepOff": "Two-step verification needs an authenticator app", // en
-  "strict.setUpTwoStep": "Set up", // en
-  "strict.twoStepMissing": "Set up two-step verification to finish strict mode.", // en
-  "strict.heldShortOn": "On while strict mode is on", // en
-  "home.signOutBodyOthers": "This device forgets this account’s chats and keys. Your other accounts here stay signed in.", // en
-  "accounts.title": "Accounts", // en
-  "accounts.switch": "Switch account", // en
-  "accounts.switchTo": "Switch to this account", // en
-  "accounts.add": "Add account", // en
-  "accounts.addSub": "Sign in or create one. Up to {max} on this device, and this one stays signed in.", // en
-  "accounts.addTitle": "Add account", // en
-  "accounts.inUse": "In use", // en
-  "accounts.unread_one": "{count} unread message", // en
-  "accounts.unread_other": "{count} unread messages", // en
-  "accounts.othersUnread_one": "{count} unread message in your other accounts", // en
-  "accounts.othersUnread_other": "{count} unread messages in your other accounts", // en
-  "accounts.more": "More for {name}", // en
-  "accounts.remove": "Remove from this device", // en
-  "accounts.removeTitle": "Remove {name} from this device?", // en
-  "accounts.removeBody": "This device forgets its chats, keys and app lock, and its alerts stop here. Nothing changes on your other devices, and you can add it again any time.", // en
-  "accounts.removeAction": "Remove", // en
-  "accounts.removed": "{name} removed from this device", // en
-  "accounts.signOutAll": "Sign out of all accounts", // en
-  "accounts.signOutAllTitle": "Sign out of all accounts?", // en
-  "accounts.signOutAllBody": "This device forgets every account’s chats and keys. You can sign in again any time.", // en
-  "accounts.signOutAllAction": "Sign out of all", // en
-  "accounts.note": "Alerts keep coming from every account, each one named. Each account keeps its own chats, keys, media and app lock here.", // en
-  "accounts.holdPhone": "Touch and hold Settings in the tab bar to switch at any time.", // en
-  "accounts.holdDesktop": "Right-click your photo in the sidebar to switch at any time.", // en
-  "accounts.switching": "Switching to {name}", // en
-  "accounts.inCall": "End the call before switching accounts.", // en
-  "family.teen.accounts": "Other accounts on this device", // en
-  "family.parent.accounts": "Other accounts", // en
-  "family.parent.accountsSub": "Adding another Parley account on their phone or browser", // en
-  "a11y.haptics": "Haptics", // en
-  "a11y.hapticsSub": "Taps you can feel as you choose, send and record. Reduce motion leaves them on.", // en
 };

@@ -52,35 +52,35 @@ export const sq: Translation<typeof en> = {
   "voiceChat.react": "Reago",
   "voiceChat.reactWith": "Reago me {emoji}",
   "voiceChat.noMic": "Parley ka nevojë për mikrofonin tuaj që të bashkoheni me bisedën zanore.",
-  "voiceChat.noMicListen": "Parley couldn’t open your microphone. You’re still listening.", // en
-  "voiceChat.listen": "Listen", // en
-  "voiceChat.listenLabel": "Listen to the voice chat, with your microphone off", // en
-  "voiceChat.listening": "Listening · your microphone is off", // en
-  "voiceChat.admin": "Admin", // en
-  "voiceChat.personLabel": "{name}: what you can do", // en
-  "voiceChat.handPlace": "Hand raised, number {count} in line", // en
-  "voiceChat.handFirst": "Hand raised · next to speak", // en
-  "voiceChat.handLater_one": "Hand raised · {count} person before them", // en
-  "voiceChat.handLater_other": "Hand raised · {count} people before them", // en
-  "voiceChat.canSpeak": "Microphone on", // en
-  "voiceChat.next": "Next to speak", // en
-  "voiceChat.justNow": "Just now", // en
-  "voiceChat.handsUp_one": "{count} hand up", // en
-  "voiceChat.handsUp_other": "{count} hands up", // en
-  "voiceChat.invite": "Invite to speak", // en
-  "voiceChat.inviteName": "Invite {name} to speak", // en
-  "voiceChat.inviteSub": "They’re asked. Their microphone stays off until they choose.", // en
-  "voiceChat.invited": "Asked {name} to speak", // en
-  "voiceChat.lower": "Lower hand", // en
-  "voiceChat.lowerName": "Lower {name}’s hand", // en
-  "voiceChat.askTitle": "{name} invites you to speak", // en
-  "voiceChat.askNotNow": "Not now", // en
-  "voiceChat.askUnmute": "Unmute", // en
-  "voiceChat.captions": "Live captions", // en
-  "voiceChat.captionsOn": "Turn on live captions", // en
-  "voiceChat.captionsOff": "Turn off live captions", // en
-  "voiceChat.captionsPreparing": "Getting captions ready on this device…", // en
-  "voiceChat.captionsWaiting": "What people say will show here.", // en
-  "voiceChat.captionsNote": "Written on this device. The call’s audio isn’t sent anywhere.", // en
-  "voiceChat.captionsUnavailable": "Live captions aren’t available in your language on this device.", // en
+  "voiceChat.noMicListen": "Parley nuk e hapi dot mikrofonin tuaj. Po dëgjoni ende.",
+  "voiceChat.listen": "Dëgjo",
+  "voiceChat.listenLabel": "Dëgjo bisedën zanore, me mikrofonin joaktiv",
+  "voiceChat.listening": "Po dëgjoni · mikrofoni juaj është joaktiv",
+  "voiceChat.admin": "Administrator",
+  "voiceChat.personLabel": "{name}: çfarë mund të bëni",
+  "voiceChat.handPlace": "Dora e ngritur, numri {count} në radhë",
+  "voiceChat.handFirst": "Dora e ngritur · i radhës për të folur",
+  "voiceChat.handLater_one": "Dora e ngritur · {count} person para tyre",
+  "voiceChat.handLater_other": "Dora e ngritur · {count} persona para tyre",
+  "voiceChat.canSpeak": "Mikrofoni aktiv",
+  "voiceChat.next": "I radhës për të folur",
+  "voiceChat.justNow": "Pikërisht tani",
+  "voiceChat.handsUp_one": "{count} dorë e ngritur",
+  "voiceChat.handsUp_other": "{count} duar të ngritura",
+  "voiceChat.invite": "Fto të flasë",
+  "voiceChat.inviteName": "Fto {name} të flasë",
+  "voiceChat.inviteSub": "Ata po ftohen. Mikrofoni i tyre mbetet joaktiv derisa të zgjedhin.",
+  "voiceChat.invited": "{name} u ftua të flasë",
+  "voiceChat.lower": "Ul dorën",
+  "voiceChat.lowerName": "Ul dorën e {name}",
+  "voiceChat.askTitle": "{name} ju fton të flisni",
+  "voiceChat.askNotNow": "Jo tani",
+  "voiceChat.askUnmute": "Aktivizo zërin",
+  "voiceChat.captions": "Titra të drejtpërdrejtë",
+  "voiceChat.captionsOn": "Aktivizo titrat e drejtpërdrejtë",
+  "voiceChat.captionsOff": "Çaktivizo titrat e drejtpërdrejtë",
+  "voiceChat.captionsPreparing": "Po përgatiten titrat në këtë pajisje…",
+  "voiceChat.captionsWaiting": "Ajo që thonë njerëzit do të shfaqet këtu.",
+  "voiceChat.captionsNote": "Shkruhet në këtë pajisje. Zëri i telefonatës nuk dërgohet askund.",
+  "voiceChat.captionsUnavailable": "Titrat e drejtpërdrejtë nuk janë të disponueshëm në gjuhën tuaj në këtë pajisje.",
 };

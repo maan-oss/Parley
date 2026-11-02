@@ -184,6 +184,13 @@ export const he: Translation<typeof en> = {
   "nav.newChat": "התחל צ'אט חדש",
   "connection.connecting": "מתחבר…",
   "connection.waiting": "ממתין לרשת",
+  "connection.queued_one": "{count} לשליחה",
+  "connection.queued_other": "{count} לשליחה",
+  "connection.queued_two": "{count} לשליחה",
+  "waiting.title": "ממתין לשליחה",
+  "waiting.note": "אלה נשלחים מעצמם, לפי הסדר הזה, ברגע ש-Parley מצליח להגיע לרשת. תמונות, הודעות קוליות וקבצים ממתינים כשהם מוצפנים במכשיר הזה.",
+  "waiting.none": "הכול נשלח.",
+  "waiting.clock": "ממתין",
   "connection.back": "מחובר",
   "update.ready": "עדכון מוכן",
   "update.restart": "הפעל מחדש",
@@ -204,6 +211,7 @@ export const he: Translation<typeof en> = {
   "alert.newMessage": "הודעה חדשה",
   "alert.mentioned": "{name} הזכיר/ה אותך ב-{chat}",
   "alert.fromSender": "{name}: {text}", // en
+  "alert.forAccount": "{title} · {account}", // en
   "refreshed": "מעודכן",
   "search.archived": "חפש בצ'אטים בארכיון",
   "search.messages": "הודעות",
@@ -350,11 +358,4 @@ export const he: Translation<typeof en> = {
   "labels.none": "עדיין אין לך תוויות. צור תווית ואז הוסף אותה לצ'אט הזה.",
   "labels.new": "תווית חדשה",
   "labels.saved": "התוויות נשמרו",
-  "alert.forAccount": "{title} · {account}", // en
-  "connection.queued_one": "{count} to send", // en
-  "connection.queued_other": "{count} to send", // en
-  "waiting.title": "Waiting to send", // en
-  "waiting.note": "These go by themselves, in this order, as soon as Parley can reach the network. Photos, voice messages and files wait sealed on this device.", // en
-  "waiting.none": "Everything has been sent.", // en
-  "waiting.clock": "Waiting", // en
 };

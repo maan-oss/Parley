@@ -13,18 +13,19 @@ export const et: Translation<typeof en> = {
   "memberAdmin": "{name}, admin", // en
   "members_one": "{count} liige",
   "members_other": "{count} liiget",
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "membersSeeAll_one": "Vaata kõiki {count}",
+  "membersSeeAll_other": "Vaata kõiki {count}",
+  "membersSeeAllHint": "Otsi nime või kasutajanime järgi",
+  "membersSearch": "Otsi liikmeid",
+  "membersNoMatch": "Ükski liige ei vasta otsingule „{query}“",
+  "membersFound_one": "{count} liige leitud",
+  "membersFound_other": "{count} liiget leitud",
   "subtitle.group_one": "Grupp · {count} liige",
   "subtitle.group_other": "Grupp · {count} liiget",
   "subtitle.channel_one": "Kanal · {count} liige",
   "subtitle.channel_other": "Kanal · {count} liiget",
   "partOf": "Kogukonna {name} osa",
+  "channelMembersHidden": "Kogukonna teadaannetes näevad liikmed ainult selle admine ja ainult adminid näevad, kes veel selles on.",
   "editName": "Muuda grupi nime",
   "editDescription": "Muuda grupi kirjeldust",
   "description.add": "Lisa grupi kirjeldus",
@@ -362,6 +363,9 @@ export const et: Translation<typeof en> = {
   "common.withMore_other": "{names} +{count}", // en
   "encryption.groupReactions": "Reaktsioonid",
   "encryption.groupOpen": "Pole veel otsast-lõpuni krüptitud: grupi foto, kes grupis on ja kes on selle adminid ning millised sõnumid on kinnitatud (mitte see, mida need ütlevad).",
+  "encryption.groupStillOpen": "Pole otsast-lõpuni krüptitud: kes on grupis ja kes on selle adminid, mida server vajab sõnumite kohaletoimetamiseks. Enne fotode krüptimist määratud grupi foto jääb samaks, kuni keegi seda muudab.",
+  "encryption.groupPhoto": "Grupi foto",
+  "encryption.groupPins": "Millised sõnumid on kinnitatud, ja liikmesildid",
   "encryption.tabCode": "Kood",
   "encryption.tabScan": "Skaneeri",
   "encryption.qrLabel": "Teie turvanumber kasutajaga {name} QR-koodina",
@@ -424,8 +428,4 @@ export const et: Translation<typeof en> = {
   "business.item.open": "Ava {name}",
   "business.labels": "Sildid",
   "business.labelsNone": "Pole",
-  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
-  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
-  "encryption.groupPhoto": "The group’s photo", // en
-  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

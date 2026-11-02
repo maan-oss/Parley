@@ -9,6 +9,10 @@ export const ja: Translation<typeof en> = {
   "addedYouTo": "{who}があなたを追加しました",
   "joinedByLink": "{who}が招待リンクから参加しました",
   "joinedByLinkYou": "招待リンクから参加しました",
+  "communityAdded": "{who}がこのグループをコミュニティ「{name}」に追加しました",
+  "communityAddedYou": "このグループをコミュニティ「{name}」に追加しました",
+  "communityRemoved": "{who}がこのグループをコミュニティ「{name}」から外しました",
+  "communityRemovedYou": "このグループをコミュニティ「{name}」から外しました",
   "left": "{who}が退出しました",
   "leftYou": "退出しました",
   "removed": "{who}が{them}を削除しました",
@@ -99,8 +103,4 @@ export const ja: Translation<typeof en> = {
   "family.endKeptTeen": "あなたは見守りを続けることにし、{parent}に通知されました",
   "family.ended": "{teen}のアカウントの見守りが終了しました。設定は、本人が再び変更できます。",
   "family.endedTeen": "{parent}による見守りが終了しました。設定は、あなたが再び変更できます。",
-  "communityAdded": "{who} added this group to the community “{name}”", // en
-  "communityAddedYou": "You added this group to the community “{name}”", // en
-  "communityRemoved": "{who} removed this group from the community “{name}”", // en
-  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

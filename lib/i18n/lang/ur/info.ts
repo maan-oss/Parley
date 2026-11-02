@@ -13,18 +13,19 @@ export const ur: Translation<typeof en> = {
   "memberAdmin": "{name}، ایڈمن",
   "members_one": "{count} رکن",
   "members_other": "{count} ارکان",
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "membersSeeAll_one": "سب دیکھیں ({count})",
+  "membersSeeAll_other": "سب دیکھیں ({count})",
+  "membersSeeAllHint": "نام یا یوزرنیم سے تلاش کریں",
+  "membersSearch": "ارکان تلاش کریں",
+  "membersNoMatch": "کوئی رکن “{query}” سے میل نہیں کھاتا",
+  "membersFound_one": "{count} رکن ملا",
+  "membersFound_other": "{count} ارکان ملے",
   "subtitle.group_one": "گروپ · {count} رکن",
   "subtitle.group_other": "گروپ · {count} ارکان",
   "subtitle.channel_one": "چینل · {count} رکن",
   "subtitle.channel_other": "چینل · {count} ارکان",
   "partOf": "{name} کا حصہ",
+  "channelMembersHidden": "کمیونٹی کے اعلانات میں ارکان صرف اس کے ایڈمنز کو دیکھتے ہیں، اور صرف ایڈمنز دیکھ سکتے ہیں کہ اس میں اور کون ہے۔",
   "editName": "گروپ کا نام بدلیں",
   "editDescription": "گروپ کی تفصیل بدلیں",
   "description.add": "گروپ کی تفصیل شامل کریں",
@@ -362,6 +363,9 @@ export const ur: Translation<typeof en> = {
   "common.withMore_other": "{names} +{count}", // en
   "encryption.groupReactions": "ردعمل",
   "encryption.groupOpen": "ابھی اینڈ ٹو اینڈ انکرپٹڈ نہیں: گروپ کی تصویر، گروپ میں کون ہے اور اس کے ایڈمنز کون ہیں، اور کون سے پیغامات پن ہیں (ان میں کیا لکھا ہے، وہ نہیں)۔",
+  "encryption.groupStillOpen": "اینڈ ٹو اینڈ انکرپٹڈ نہیں: گروپ میں کون ہے اور اس کے ایڈمنز کون ہیں، جو سرور کو پیغامات پہنچانے کے لیے درکار ہے۔ تصاویر کے انکرپٹ ہونے سے پہلے لگائی گئی گروپ کی تصویر تب تک ویسی ہی رہتی ہے جب تک کوئی اسے بدل نہ دے۔",
+  "encryption.groupPhoto": "گروپ کی تصویر",
+  "encryption.groupPins": "کون سے پیغامات پن کیے گئے ہیں، اور ممبر ٹیگز",
   "encryption.tabCode": "کوڈ",
   "encryption.tabScan": "اسکین",
   "encryption.qrLabel": "{name} کے ساتھ آپ کا سیفٹی نمبر، QR کوڈ کی صورت میں",
@@ -424,8 +428,4 @@ export const ur: Translation<typeof en> = {
   "business.item.open": "{name} کھولیں",
   "business.labels": "لیبلز",
   "business.labelsNone": "کوئی نہیں",
-  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
-  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
-  "encryption.groupPhoto": "The group’s photo", // en
-  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

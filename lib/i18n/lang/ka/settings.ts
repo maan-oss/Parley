@@ -221,6 +221,33 @@ export const ka: Translation<typeof en> = {
   "home.signingOut": "გადის…",
   "home.signOutTitle": "გავიდეთ Parley-დან?",
   "home.signOutBody": "ეს ბრაუზერი დაივიწყებს თქვენს ჩატებსა და გასაღებებს. ნებისმიერ დროს შეგიძლიათ ხელახლა შეხვიდეთ.",
+  "home.signOutBodyOthers": "ეს მოწყობილობა ამ ანგარიშის ჩატებსა და გასაღებებს დაივიწყებს. აქ დანარჩენი ანგარიშები შესული დარჩება.",
+  "accounts.title": "ანგარიშები",
+  "accounts.switch": "ანგარიშის გადართვა",
+  "accounts.switchTo": "ამ ანგარიშზე გადართვა",
+  "accounts.add": "ანგარიშის დამატება",
+  "accounts.addSub": "შედით ან შექმენით ახალი. ამ მოწყობილობაზე არაუმეტეს {max}, ეს ანგარიში კი შესული დარჩება.",
+  "accounts.addTitle": "ანგარიშის დამატება",
+  "accounts.inUse": "გამოიყენება",
+  "accounts.unread_one": "{count} წაუკითხავი შეტყობინება",
+  "accounts.unread_other": "{count} წაუკითხავი შეტყობინება",
+  "accounts.othersUnread_one": "{count} წაუკითხავი შეტყობინება თქვენს სხვა ანგარიშებში",
+  "accounts.othersUnread_other": "{count} წაუკითხავი შეტყობინება თქვენს სხვა ანგარიშებში",
+  "accounts.more": "მეტი {name}-ისთვის",
+  "accounts.remove": "ამ მოწყობილობიდან მოცილება",
+  "accounts.removeTitle": "მოვაცილოთ {name} ამ მოწყობილობას?",
+  "accounts.removeBody": "ეს მოწყობილობა დაივიწყებს ანგარიშის ჩატებს, გასაღებებსა და აპლიკაციის ჩაკეტვას, შეტყობინებები კი აქ შეწყდება. თქვენს სხვა მოწყობილობებზე არაფერი იცვლება, ანგარიშის ხელახლა დამატება კი ნებისმიერ დროს შეგიძლიათ.",
+  "accounts.removeAction": "მოცილება",
+  "accounts.removed": "{name} მოცილებულია ამ მოწყობილობიდან",
+  "accounts.signOutAll": "ყველა ანგარიშიდან გასვლა",
+  "accounts.signOutAllTitle": "გავიდეთ ყველა ანგარიშიდან?",
+  "accounts.signOutAllBody": "ეს მოწყობილობა ყველა ანგარიშის ჩატებსა და გასაღებებს დაივიწყებს. ხელახლა შესვლა ნებისმიერ დროს შეგიძლიათ.",
+  "accounts.signOutAllAction": "ყველასგან გასვლა",
+  "accounts.note": "შეტყობინებები ყველა ანგარიშიდან მოდის, თითოეული თავისი სახელით. თითოეული ანგარიში აქ თავის ჩატებს, გასაღებებს, მედიასა და აპლიკაციის ჩაკეტვას ინახავს.",
+  "accounts.holdPhone": "გადასართავად ნებისმიერ დროს დააჭირეთ და ცოტა ხანს დაიჭირეთ „პარამეტრებს“ ჩანართების ზოლში.",
+  "accounts.holdDesktop": "გადასართავად ნებისმიერ დროს დააწკაპუნეთ მარჯვენა ღილაკით თქვენს ფოტოზე გვერდით პანელში.",
+  "accounts.switching": "გადადის ანგარიშზე: {name}",
+  "accounts.inCall": "ანგარიშის გადართვამდე დაასრულეთ ზარი.",
   "home.signOutAction": "გასვლა",
   "home.signedInAs": "შესული ხართ როგორც {handle}",
   "account.photoUpdated": "პროფილის ფოტო განახლდა",
@@ -233,6 +260,7 @@ export const ka: Translation<typeof en> = {
   "profile.editName": "სახელის რედაქტირება",
   "profile.editAbout": "ინფორმაციის რედაქტირება",
   "profile.addAbout": "დაწერეთ ერთი ხაზი თქვენს შესახებ",
+  "profile.sealedNote": "თქვენი ინფორმაციის ხაზი, ფოტო და ბანერი ბოლომდე დაშიფრულია. მათი ნახვა მხოლოდ იმ ადამიანებს შეუძლიათ, ვისაც თქვენი კონფიდენციალურობის პარამეტრები უშვებს.",
   "profile.hint": "შეეხეთ თქვენს სახელს, ხაზს ან ბანერს მის შესაცვლელად.",
   "profile.bannerUpdated": "ბანერი განახლდა",
   "profile.bannerRemoved": "ბანერი წაიშალა",
@@ -573,7 +601,7 @@ export const ka: Translation<typeof en> = {
   "storage.resetUsage": "სტატისტიკის განულება",
   "storage.power": "ენერგიის დაზოგვა",
   "storage.powerOff": "გამორთულია",
-  "storage.powerOn": "On", // en
+  "storage.powerOn": "ჩართულია",
   "storage.powerAuto": "ავტომატური",
   "storage.powerNote": "ამცირებს მოძრაობასა და სურათებს, რომ Parley-მ ნაკლები ბატარეა მოიხმაროს.",
   "storage.powerAutoNote": "ავტომატურად ირთვება, როცა ბატარეა {percent}-ზე დაბალია და არ იტენება.",
@@ -584,6 +612,8 @@ export const ka: Translation<typeof en> = {
   "a11y.reduceMotionSub": "ანიმაციების უმეტესობის გამორთვა",
   "a11y.highContrast": "მაღალი კონტრასტი",
   "a11y.highContrastSub": "უფრო მკვეთრი საზღვრები და ტექსტი",
+  "a11y.haptics": "ვიბრაციული უკუკავშირი",
+  "a11y.hapticsSub": "შეხებები, რომლებსაც გრძნობთ არჩევისას, გაგზავნისას და ჩაწერისას. „მოძრაობის შემცირება“ მათ ჩართულს ტოვებს.",
   "a11y.textSize": "ტექსტის ზომა",
   "a11y.sizeDefault": "ნაგულისხმევი",
   "a11y.sizeLarger": "უფრო დიდი",
@@ -816,10 +846,13 @@ export const ka: Translation<typeof en> = {
   "appearance.scheduleOff": "ტელეფონს მისდევს",
   "appearance.darkHours": "მუქი ამ საათებს შორის",
   "appearance.darkFrom": "დაწყება",
-  "appearance.darkTo": "To", // en
+  "appearance.darkTo": "დასრულება",
   "appearance.black": "სუფთა შავი",
   "appearance.blackSub": "ღამით ნამდვილად შავი, OLED ეკრანებისთვის უკეთესია",
   "security.notifyOn": "მიიღეთ გაფრთხილება თქვენს სხვა მოწყობილობებზე, როცა თქვენს ანგარიშში ახალ ადგილას შეიყვანენ.",
+  "security.hold": "შეტყობინებების შეჩერება უსაფრთხოების ახალი ნომრის შემთხვევაში",
+  "security.holdSub": "როცა თქვენ მიერ დადასტურებულ კონტაქტს უსაფრთხოების ახალი ნომერი ექნება, მისთვის გაგზავნილი შეტყობინებები დაელოდება, სანამ არ შეამოწმებთ.",
+  "security.holdNote": "უსაფრთხოების ნომერი იცვლება, როცა ვინმე ახალი ტელეფონიდან ან ბრაუზერიდან შედის. ჩვეულებრივ, სხვა არაფერია, შეტყობინებების შეჩერება კი დამატებით დაცულობას იძლევა.",
   "security.alertTitle": "თქვენს ანგარიშში ახალი შესვლა",
   "security.alertBody": "{device}. თუ ეს თქვენ არ იყავით, გამოიყვანეთ ის: პარამეტრები → დაკავშირებული მოწყობილობები.",
   "security.directoryTitle": "თქვენი ანგარიშისთვის უცნობი გასაღებია ჩამოთვლილი",
@@ -844,6 +877,12 @@ export const ka: Translation<typeof en> = {
   "strict.lineLinks": "No link previews, so no page is opened for a link",
   "strict.lineAlerts": "უსაფრთხოების შეტყობინებები ჩართული რჩება",
   "strict.lineMedia": "უცნობებისგან მიღებული მედია შეხებამდე არ ჩამოიტვირთება",
+  "strict.lineVerified": "დადასტურებულ კონტაქტთან შეტყობინებები ელოდება, თუ მისი უსაფრთხოების ნომერი შეიცვლება",
+  "strict.lineTwoStepOn": "ორსაფეხურიანი დადასტურება ჩართულია",
+  "strict.lineTwoStepOff": "ორსაფეხურიან დადასტურებას ავთენტიფიკატორის აპი სჭირდება",
+  "strict.setUpTwoStep": "დაყენება",
+  "strict.twoStepMissing": "მკაცრი რეჟიმის დასასრულებლად დააყენეთ ორსაფეხურიანი დადასტურება.",
+  "strict.heldShortOn": "ჩართულია, სანამ მკაცრი რეჟიმი ჩართულია",
   "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
   "strict.turnOn": "ჩართვა",
   "strict.turnedOn": "მკაცრი რეჟიმი ჩართულია",
@@ -921,6 +960,7 @@ export const ka: Translation<typeof en> = {
   "family.teen.groups": "ვის შეუძლია ჯგუფებში დამატება",
   "family.teen.channels": "არხები",
   "family.teen.meet": "ადამიანების გაცნობა",
+  "family.teen.accounts": "სხვა ანგარიშები ამ მოწყობილობაზე",
   "family.teen.profile": "ვინ ხედავს თქვენს სტატუსს, ფოტოს, ინფორმაციას და ბოლო ნახვას",
   "family.teen.quiet": "მშვიდი საათები",
   "family.teen.media": "მედია ადამიანებისგან, რომლებიც თქვენი კონტაქტები არ არიან",
@@ -953,7 +993,7 @@ export const ka: Translation<typeof en> = {
   "family.teen.endingSub": "ან უფრო ადრე, თუ {name} დათანხმდება.",
   "family.teen.keep": "ზედამხედველობის დატოვება",
   "family.teen.kept": "ზედამხედველობა რჩება. {name}-ს შეატყობინეს.",
-  "family.on": "On", // en
+  "family.on": "ჩართულია",
   "family.off": "გამორთულია",
   "family.quiet.span": "{from}-დან {to}-მდე",
   "family.setBy": "დააყენა {name}-მა",
@@ -980,6 +1020,8 @@ export const ka: Translation<typeof en> = {
   "family.parent.channelsSub": "საჯარო არხების გამოწერა",
   "family.parent.meet": "ადამიანების გაცნობა",
   "family.parent.meetSub": "უცნობი ადამიანების პოვნა და მათ მიერ პოვნა",
+  "family.parent.accounts": "სხვა ანგარიშები",
+  "family.parent.accountsSub": "მათ ტელეფონზე ან ბრაუზერში სხვა Parley-ის ანგარიშის დამატება",
   "family.parent.profile": "ვინ ხედავს მათ სტატუსს, ფოტოს, ინფორმაციას და ბოლო ნახვას",
   "family.parent.profileContacts": "მხოლოდ კონტაქტებს",
   "family.parent.profileContactsSub": "დანარჩენები მხოლოდ მათ სახელს ხედავენ",
@@ -989,7 +1031,7 @@ export const ka: Translation<typeof en> = {
   "family.parent.quiet": "მშვიდი საათები",
   "family.parent.quietSub": "ამ დროებს შორის {name}-ის ტელეფონზე გაფრთხილებები არ მოდის. თქვენი ზარები მაინც რეკავს.",
   "family.parent.quietFrom": "დაწყება",
-  "family.parent.quietTo": "To", // en
+  "family.parent.quietTo": "დასრულება",
   "family.parent.quietNote": "{name}-ის საკუთარი საათით, სადაც არ უნდა იყოს.",
   "family.parent.media": "მედია უცნობებისგან",
   "family.parent.mediaSub": "ფოტოები, ვიდეოები და ფაილები ადამიანებისგან, რომლებიც {name}-ის კონტაქტები არ არიან, შეხებას ელოდება. ყოველთვის ჩართულია.",
@@ -1154,46 +1196,4 @@ export const ka: Translation<typeof en> = {
   "business.items.uploading": "ფოტო ემატება…",
   "business.items.full": "თქვენი კატალოგი სავსეა ({max} ნივთი). სხვის დასამატებლად ერთი წაშალეთ.",
   "business.items.photoFailed": "ამ ფოტოს დამატება ვერ მოხერხდა. სცადეთ სხვა.",
-  "profile.sealedNote": "Your about line, photo and banner are end-to-end encrypted. Only the people your privacy settings allow can see them.", // en
-  "security.hold": "Hold messages on a new safety number", // en
-  "security.holdSub": "When a contact you verified gets a new safety number, messages to them wait until you check it.", // en
-  "security.holdNote": "A safety number changes when someone signs in on a new phone or browser. Usually that’s all it is; holding your messages makes sure.", // en
-  "strict.lineVerified": "Messages to a verified contact wait if their safety number changes", // en
-  "strict.lineTwoStepOn": "Two-step verification is on", // en
-  "strict.lineTwoStepOff": "Two-step verification needs an authenticator app", // en
-  "strict.setUpTwoStep": "Set up", // en
-  "strict.twoStepMissing": "Set up two-step verification to finish strict mode.", // en
-  "strict.heldShortOn": "On while strict mode is on", // en
-  "home.signOutBodyOthers": "This device forgets this account’s chats and keys. Your other accounts here stay signed in.", // en
-  "accounts.title": "Accounts", // en
-  "accounts.switch": "Switch account", // en
-  "accounts.switchTo": "Switch to this account", // en
-  "accounts.add": "Add account", // en
-  "accounts.addSub": "Sign in or create one. Up to {max} on this device, and this one stays signed in.", // en
-  "accounts.addTitle": "Add account", // en
-  "accounts.inUse": "In use", // en
-  "accounts.unread_one": "{count} unread message", // en
-  "accounts.unread_other": "{count} unread messages", // en
-  "accounts.othersUnread_one": "{count} unread message in your other accounts", // en
-  "accounts.othersUnread_other": "{count} unread messages in your other accounts", // en
-  "accounts.more": "More for {name}", // en
-  "accounts.remove": "Remove from this device", // en
-  "accounts.removeTitle": "Remove {name} from this device?", // en
-  "accounts.removeBody": "This device forgets its chats, keys and app lock, and its alerts stop here. Nothing changes on your other devices, and you can add it again any time.", // en
-  "accounts.removeAction": "Remove", // en
-  "accounts.removed": "{name} removed from this device", // en
-  "accounts.signOutAll": "Sign out of all accounts", // en
-  "accounts.signOutAllTitle": "Sign out of all accounts?", // en
-  "accounts.signOutAllBody": "This device forgets every account’s chats and keys. You can sign in again any time.", // en
-  "accounts.signOutAllAction": "Sign out of all", // en
-  "accounts.note": "Alerts keep coming from every account, each one named. Each account keeps its own chats, keys, media and app lock here.", // en
-  "accounts.holdPhone": "Touch and hold Settings in the tab bar to switch at any time.", // en
-  "accounts.holdDesktop": "Right-click your photo in the sidebar to switch at any time.", // en
-  "accounts.switching": "Switching to {name}", // en
-  "accounts.inCall": "End the call before switching accounts.", // en
-  "family.teen.accounts": "Other accounts on this device", // en
-  "family.parent.accounts": "Other accounts", // en
-  "family.parent.accountsSub": "Adding another Parley account on their phone or browser", // en
-  "a11y.haptics": "Haptics", // en
-  "a11y.hapticsSub": "Taps you can feel as you choose, send and record. Reduce motion leaves them on.", // en
 };

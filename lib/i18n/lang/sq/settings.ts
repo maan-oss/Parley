@@ -214,6 +214,33 @@ export const sq: Translation<typeof en> = {
   "home.signingOut": "Po dilni nga llogaria…",
   "home.signOutTitle": "Të dilet nga Parley?",
   "home.signOutBody": "Ky shfletues do të harrojë bisedat dhe çelësat tuaj. Mund të hyni sërish në llogari kur të dëshironi.",
+  "home.signOutBodyOthers": "Kjo pajisje harron bisedat dhe çelësat e kësaj llogarie. Llogaritë tuaja të tjera këtu mbeten të identifikuara.",
+  "accounts.title": "Llogaritë",
+  "accounts.switch": "Ndërro llogarinë",
+  "accounts.switchTo": "Ndërro te kjo llogari",
+  "accounts.add": "Shto llogari",
+  "accounts.addSub": "Hyni ose krijoni një. Deri në {max} në këtë pajisje, dhe kjo mbetet e identifikuar.",
+  "accounts.addTitle": "Shto llogari",
+  "accounts.inUse": "Në përdorim",
+  "accounts.unread_one": "{count} mesazh i palexuar",
+  "accounts.unread_other": "{count} mesazhe të palexuara",
+  "accounts.othersUnread_one": "{count} mesazh i palexuar në llogaritë tuaja të tjera",
+  "accounts.othersUnread_other": "{count} mesazhe të palexuara në llogaritë tuaja të tjera",
+  "accounts.more": "Më shumë për {name}",
+  "accounts.remove": "Hiq nga kjo pajisje",
+  "accounts.removeTitle": "Të hiqet {name} nga kjo pajisje?",
+  "accounts.removeBody": "Kjo pajisje harron bisedat, çelësat dhe kyçjen e aplikacionit të saj, dhe njoftimet e saj ndalojnë këtu. Asgjë nuk ndryshon në pajisjet tuaja të tjera dhe mund ta shtoni përsëri në çdo kohë.",
+  "accounts.removeAction": "Hiq",
+  "accounts.removed": "{name} u hoq nga kjo pajisje",
+  "accounts.signOutAll": "Dil nga të gjitha llogaritë",
+  "accounts.signOutAllTitle": "Të dilni nga të gjitha llogaritë?",
+  "accounts.signOutAllBody": "Kjo pajisje harron bisedat dhe çelësat e çdo llogarie. Mund të hyni përsëri në çdo kohë.",
+  "accounts.signOutAllAction": "Dil nga të gjitha",
+  "accounts.note": "Njoftimet vazhdojnë të vijnë nga çdo llogari, secila e emërtuar. Secila llogari mban bisedat, çelësat, median dhe kyçjen e aplikacionit të vet këtu.",
+  "accounts.holdPhone": "Prekni dhe mbani të shtypur Cilësimet në shiritin e skedave për të ndërruar në çdo kohë.",
+  "accounts.holdDesktop": "Klikoni me të djathtën mbi foton tuaj në shiritin anësor për të ndërruar në çdo kohë.",
+  "accounts.switching": "Po ndërrohet te {name}",
+  "accounts.inCall": "Mbyllni telefonatën para se të ndërroni llogari.",
   "home.signOutAction": "Dil nga llogaria",
   "home.signedInAs": "I futur si {handle}",
   "account.photoUpdated": "Foto e profilit u përditësua",
@@ -226,6 +253,7 @@ export const sq: Translation<typeof en> = {
   "profile.editName": "Ndrysho emrin",
   "profile.editAbout": "Ndrysho rrethin",
   "profile.addAbout": "Shkruani një rresht për veten",
+  "profile.sealedNote": "Rreshti juaj “Rreth”, fotoja dhe baneri janë të enkriptuara nga skaji në skaj. Vetëm njerëzit që lejojnë cilësimet tuaja të privatësisë mund t’i shohin.",
   "profile.hint": "Prekni emrin, rreshtin ose banderolën tuaj për ta ndryshuar.",
   "profile.bannerUpdated": "Banderola u përditësua",
   "profile.bannerRemoved": "Banderola u hoq",
@@ -566,7 +594,7 @@ export const sq: Translation<typeof en> = {
   "storage.resetUsage": "Rivendos statistikat",
   "storage.power": "Kursim energjie",
   "storage.powerOff": "Joaktiv",
-  "storage.powerOn": "On", // en
+  "storage.powerOn": "Aktiv",
   "storage.powerAuto": "Automatik",
   "storage.powerNote": "Ndalon pjesën më të madhe të lëvizjes dhe imazheve që Parley të përdorë më pak bateri.",
   "storage.powerAutoNote": "Aktivizohet vetë kur bateria është nën {percent} dhe nuk po ngarkohet.",
@@ -577,6 +605,8 @@ export const sq: Translation<typeof en> = {
   "a11y.reduceMotionSub": "Fik shumicën e animacioneve",
   "a11y.highContrast": "Kontrast i lartë",
   "a11y.highContrastSub": "Kufij dhe tekst më të theksuar",
+  "a11y.haptics": "Reagim haptik",
+  "a11y.hapticsSub": "Dridhje të lehta që i ndjeni kur zgjidhni, dërgoni dhe regjistroni. Zvogëlo lëvizjen i lë aktive.",
   "a11y.textSize": "Madhësia e tekstit",
   "a11y.sizeDefault": "Standarde",
   "a11y.sizeLarger": "Më e madhe",
@@ -809,10 +839,13 @@ export const sq: Translation<typeof en> = {
   "appearance.scheduleOff": "Ndjek telefonin tuaj",
   "appearance.darkHours": "E errët midis",
   "appearance.darkFrom": "Nga",
-  "appearance.darkTo": "To", // en
+  "appearance.darkTo": "Deri",
   "appearance.black": "E zezë e pastër",
   "appearance.blackSub": "E zezë e vërtetë natën, më e lehtë për ekranet OLED",
   "security.notifyOn": "Merrni një njoftim në pajisjet tuaja të tjera kur llogaria juaj hyn diku të re.",
+  "security.hold": "Mbaj mesazhet te një numër i ri sigurie",
+  "security.holdSub": "Kur një kontakt që keni verifikuar merr një numër të ri sigurie, mesazhet për të presin derisa ta kontrolloni.",
+  "security.holdNote": "Një numër sigurie ndryshon kur dikush hyn në një telefon ose shfletues të ri. Zakonisht kjo është e gjitha; mbajtja e mesazheve tuaja e siguron.",
   "security.alertTitle": "Hyrje e re në llogarinë tuaj",
   "security.alertBody": "{device}. Nëse nuk ishit ju, nxirreni nga Cilësimet → Pajisjet e lidhura.",
   "security.directoryTitle": "Një çelës që nuk e njihni është i listuar për llogarinë tuaj",
@@ -837,6 +870,12 @@ export const sq: Translation<typeof en> = {
   "strict.lineLinks": "No link previews, so no page is opened for a link",
   "strict.lineAlerts": "Njoftimet e sigurisë mbeten aktive",
   "strict.lineMedia": "Media nga persona të panjohur pret derisa ta prekni",
+  "strict.lineVerified": "Mesazhet për një kontakt të verifikuar presin nëse numri i tij i sigurisë ndryshon",
+  "strict.lineTwoStepOn": "Verifikimi me dy hapa është aktiv",
+  "strict.lineTwoStepOff": "Verifikimi me dy hapa ka nevojë për një aplikacion autentikimi",
+  "strict.setUpTwoStep": "Konfiguro",
+  "strict.twoStepMissing": "Konfiguroni verifikimin me dy hapa për të përfunduar modalitetin e rreptë.",
+  "strict.heldShortOn": "Aktiv për sa kohë modaliteti i rreptë është aktiv",
   "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
   "strict.turnOn": "Aktivizo",
   "strict.turnedOn": "Modaliteti i rreptë është aktiv",
@@ -914,6 +953,7 @@ export const sq: Translation<typeof en> = {
   "family.teen.groups": "Kush mund t’ju shtojë në grupe",
   "family.teen.channels": "Kanalet",
   "family.teen.meet": "Takoni persona",
+  "family.teen.accounts": "Llogari të tjera në këtë pajisje",
   "family.teen.profile": "Kush e sheh statusin, foton, “Rreth” dhe herën tuaj të fundit online",
   "family.teen.quiet": "Orët e qetësisë",
   "family.teen.media": "Media nga persona që nuk janë kontaktet tuaja",
@@ -946,7 +986,7 @@ export const sq: Translation<typeof en> = {
   "family.teen.endingSub": "Ose më herët, nëse pranon {name}.",
   "family.teen.keep": "Mbaj mbikëqyrjen",
   "family.teen.kept": "Mbikëqyrja mbetet aktive. {name} u njoftua.",
-  "family.on": "On", // en
+  "family.on": "Aktiv",
   "family.off": "Joaktiv",
   "family.quiet.span": "{from} deri në {to}",
   "family.setBy": "Vendosur nga {name}",
@@ -973,6 +1013,8 @@ export const sq: Translation<typeof en> = {
   "family.parent.channelsSub": "Ndjekja e kanaleve publike",
   "family.parent.meet": "Takoni persona",
   "family.parent.meetSub": "Gjetja e personave që nuk i njohin, dhe të qenit të gjetur prej tyre",
+  "family.parent.accounts": "Llogari të tjera",
+  "family.parent.accountsSub": "Shtimi i një llogarie tjetër Parley në telefonin ose shfletuesin e tyre",
   "family.parent.profile": "Kush e sheh statusin, foton, “Rreth” dhe herën e fundit online të tyre",
   "family.parent.profileContacts": "Vetëm kontaktet",
   "family.parent.profileContactsSub": "Të gjithë të tjerët shohin vetëm emrin e tyre",
@@ -982,7 +1024,7 @@ export const sq: Translation<typeof en> = {
   "family.parent.quiet": "Orët e qetësisë",
   "family.parent.quietSub": "Pa njoftime në telefonin e {name} midis këtyre orëve. Telefonatat tuaja bien prapë.",
   "family.parent.quietFrom": "Nga",
-  "family.parent.quietTo": "To", // en
+  "family.parent.quietTo": "Deri",
   "family.parent.quietNote": "Sipas orës së vetë {name}, kudo që ndodhet.",
   "family.parent.media": "Media nga persona që nuk i njohin",
   "family.parent.mediaSub": "Fotot, videot dhe skedarët nga persona që nuk janë kontaktet e {name} presin një prekje. Gjithmonë aktive.",
@@ -1147,46 +1189,4 @@ export const sq: Translation<typeof en> = {
   "business.items.uploading": "Po shtohet foto…",
   "business.items.full": "Katalogu juaj është plot ({max} artikuj). Hiqni një për të shtuar një tjetër.",
   "business.items.photoFailed": "Ajo foto nuk u shtua dot. Provoni një tjetër.",
-  "profile.sealedNote": "Your about line, photo and banner are end-to-end encrypted. Only the people your privacy settings allow can see them.", // en
-  "security.hold": "Hold messages on a new safety number", // en
-  "security.holdSub": "When a contact you verified gets a new safety number, messages to them wait until you check it.", // en
-  "security.holdNote": "A safety number changes when someone signs in on a new phone or browser. Usually that’s all it is; holding your messages makes sure.", // en
-  "strict.lineVerified": "Messages to a verified contact wait if their safety number changes", // en
-  "strict.lineTwoStepOn": "Two-step verification is on", // en
-  "strict.lineTwoStepOff": "Two-step verification needs an authenticator app", // en
-  "strict.setUpTwoStep": "Set up", // en
-  "strict.twoStepMissing": "Set up two-step verification to finish strict mode.", // en
-  "strict.heldShortOn": "On while strict mode is on", // en
-  "home.signOutBodyOthers": "This device forgets this account’s chats and keys. Your other accounts here stay signed in.", // en
-  "accounts.title": "Accounts", // en
-  "accounts.switch": "Switch account", // en
-  "accounts.switchTo": "Switch to this account", // en
-  "accounts.add": "Add account", // en
-  "accounts.addSub": "Sign in or create one. Up to {max} on this device, and this one stays signed in.", // en
-  "accounts.addTitle": "Add account", // en
-  "accounts.inUse": "In use", // en
-  "accounts.unread_one": "{count} unread message", // en
-  "accounts.unread_other": "{count} unread messages", // en
-  "accounts.othersUnread_one": "{count} unread message in your other accounts", // en
-  "accounts.othersUnread_other": "{count} unread messages in your other accounts", // en
-  "accounts.more": "More for {name}", // en
-  "accounts.remove": "Remove from this device", // en
-  "accounts.removeTitle": "Remove {name} from this device?", // en
-  "accounts.removeBody": "This device forgets its chats, keys and app lock, and its alerts stop here. Nothing changes on your other devices, and you can add it again any time.", // en
-  "accounts.removeAction": "Remove", // en
-  "accounts.removed": "{name} removed from this device", // en
-  "accounts.signOutAll": "Sign out of all accounts", // en
-  "accounts.signOutAllTitle": "Sign out of all accounts?", // en
-  "accounts.signOutAllBody": "This device forgets every account’s chats and keys. You can sign in again any time.", // en
-  "accounts.signOutAllAction": "Sign out of all", // en
-  "accounts.note": "Alerts keep coming from every account, each one named. Each account keeps its own chats, keys, media and app lock here.", // en
-  "accounts.holdPhone": "Touch and hold Settings in the tab bar to switch at any time.", // en
-  "accounts.holdDesktop": "Right-click your photo in the sidebar to switch at any time.", // en
-  "accounts.switching": "Switching to {name}", // en
-  "accounts.inCall": "End the call before switching accounts.", // en
-  "family.teen.accounts": "Other accounts on this device", // en
-  "family.parent.accounts": "Other accounts", // en
-  "family.parent.accountsSub": "Adding another Parley account on their phone or browser", // en
-  "a11y.haptics": "Haptics", // en
-  "a11y.hapticsSub": "Taps you can feel as you choose, send and record. Reduce motion leaves them on.", // en
 };

@@ -81,6 +81,8 @@ export const ps: Translation<typeof en> = {
   "notice.left": "{name} ووت",
   "notice.hand": "{name} لاس پورته کړ",
   "notice.mutedYou": "{name} تاسو چوپ کړئ",
+  "notice.loweredYou": "{name} ستاسو لاس ښکته کړ",
+  "notice.loweredYouLine": "ستاسو لاس ښکته شو",
   "tile.mute": "{name} چوپ کړئ",
   "tile.message": "{name} ته پیغام",
   "participants.open": "ګډونوال",
@@ -187,6 +189,24 @@ export const ps: Translation<typeof en> = {
   "request.approveName": "{name} دننه پرېږدئ",
   "request.denyName": "{name} دننه مه پرېږدئ",
   "request.approveAll": "ټول منظور کړئ",
+  "request.admitAll_one": "{count} دننه پرېږدئ",
+  "request.admitAll_other": "ټول {count} دننه پرېږدئ",
+  "request.admitted_one": "{count} کس دننه پرېښودل شو",
+  "request.admitted_other": "{count} کسان دننه پرېښودل شول",
+  "lock.title": "دا زنګ قفل کړئ",
+  "lock.sub": "هیڅ نوی کس نشي ګډون کولی یا د ګډون غوښتنه کولی. هغه څوک چې انتظار باسي، بیا هم دننه پرېښودل کېدی شي.",
+  "lock.on": "زنګ قفل شوی",
+  "lock.onLine": "هیڅ نوی کس نشي ګډون کولی",
+  "lock.unlock": "قفل پرانیزئ",
+  "lock.done": "زنګ قفل شو. هیڅ نوی کس نشي ګډون کولی.",
+  "lock.undone": "د زنګ قفل پرانیستل شو",
+  "guestCheck.open": "نوم وګورئ",
+  "guestCheck.openName": "د {name} نوم وګورئ",
+  "guestCheck.title": "{name} وګورئ",
+  "guestCheck.typed": "هغه نوم چې دوی لیکلی",
+  "guestCheck.none": "مېلمنو ته د Parley حساب نشته، نو دا نوم هیچا نه دی کتلی. که پوهېږئ چې څوک دی، دننه یې پرېږدئ.",
+  "guestCheck.lookalike": "دا د {contact} په څېر ښکاري، هغه څوک چې تاسو یې په Parley کې پېژنئ. هغه به د مېلمه په توګه نه، بلکې د خپل حساب سره ګډون کوي. مخکې له دې چې دا کس دننه پرېږدئ، له هغه څخه وپوښتئ.",
+  "guestCheck.mixed": "په دې نوم کې د بېلابېلو الفبا توري ګډ شوي دي، چې کېدای شي یو نوم د بل په څېر وښيي.",
   "request.more_one": "{count} بل کس په تمه دی",
   "request.more_other": "{count} نور په تمه دي",
   "participants.waiting": "د ګډون په تمه",
@@ -260,6 +280,7 @@ export const ps: Translation<typeof en> = {
   "control.speakerOn": "سپیکر پرانیزئ",
   "control.speakerOff": "سپیکر وتړئ",
   "control.pip": "انځور په انځور کې",
+  "pip.close": "په انځور کې انځور بند کړئ",
   "control.shareScreen": "سکرین شریک کړئ",
   "control.stopSharing": "شریکول ودروئ",
   "control.cancel": "زنګ لغوه کړئ",
@@ -290,6 +311,43 @@ export const ps: Translation<typeof en> = {
   "link.voiceTitle": "د غږیز زنګ لینک",
   "link.explain_one": "هر هغه څوک چې په Parley کې ننوتی وي او لینک یې ولري، کولی شي زنګ ته ګډون وکړي، یوځل تر {count} کس پورې. دا ۲۴ ساعته کار کوي، یا تر هغې چې تاسو یې لغوه کړئ.",
   "link.explain_other": "هر هغه څوک چې په Parley کې ننوتی وي او لینک یې ولري، کولی شي زنګ ته ګډون وکړي، یوځل تر {count} کسانو پورې. دا ۲۴ ساعته کار کوي، یا تر هغې چې تاسو یې لغوه کړئ.",
+  "link.explainChoose_one": "هر هغه څوک چې لینک ولري زنګ ته ګډون کولی شي، په یو وخت کې تر {count} کس پورې. دا تر هغه وخته کار کوي چې تاسو یې ټاکئ، یا تر هغه چې لغوه یې کړئ.",
+  "link.explainChoose_other": "هر هغه څوک چې لینک ولري زنګ ته ګډون کولی شي، په یو وخت کې تر {count} کسانو پورې. دا تر هغه وخته کار کوي چې تاسو یې ټاکئ، یا تر هغه چې لغوه یې کړئ.",
+  "link.lasts": "د کار موده",
+  "link.lastsDay": "۱ ورځ",
+  "link.lastsWeek": "۱ اوونۍ",
+  "link.lastsUntil": "تر یوې نېټې پورې",
+  "link.lastsScheduled": "ستاسو د ټاکنې په پام کې نیولو پرته، دا د زنګ څخه څو ساعته وروسته پورې کار کوي.",
+  "link.schedule": "زنګ مهالویش کړئ",
+  "link.scheduleSub": "د پیل وخت وټاکئ. تاسو ته یادونه رسېږي، او هر څوک چې لینک ولري خپل کیلنډر ته یې اضافه کولی شي.",
+  "link.remindLabel": "ما ته یادونه وکړئ",
+  "link.startPast": "دا وخت تېر شوی دی. یو وروسته وخت وټاکئ.",
+  "link.createScheduled": "مهالویش شوی لینک جوړ کړئ",
+  "link.statusStopped": "پای ته ورسېد. نور کار نه کوي.",
+  "link.statusWorksOn_one": "تر {date}، {time} پورې کار کوي، تر {count} کس پورې",
+  "link.statusWorksOn_other": "تر {date}، {time} پورې کار کوي، تر {count} کسانو پورې",
+  "link.detailWorksOn": "تر {date} پورې کار کوي",
+  "link.detailStarts": "پیل: {when}",
+  "link.startsAt": "د زنګ پیل",
+  "link.startedAt": "زنګ پیل شو",
+  "link.calendarVideo": "له {name} سره د Parley ویډیو زنګ",
+  "link.calendarVoice": "له {name} سره د Parley غږیز زنګ",
+  "link.calendarVideoMine": "د Parley ویډیو زنګ",
+  "link.calendarVoiceMine": "د Parley غږیز زنګ",
+  "link.calendarNote": "کله چې وخت وي، د زنګ له لینک څخه ګډون وکړئ.",
+  "link.calendarPrivacy": "کیلنډر ته اضافه کول د زنګ وخت، او لینک یې که دا وسیله ولري، هغه کیلنډر ته لېږي چې تاسو یې ټاکئ. یادونه په Parley کې پاتې کېږي، او یوازې ستاسو د خپلو وسیلو لپاره کوډ شوې وي.",
+  "link.remindVideo": "د {name} ویډیو زنګ",
+  "link.remindVoice": "د {name} غږیز زنګ",
+  "link.remindMineVideo": "ستاسو ویډیو زنګ",
+  "link.remindMineVoice": "ستاسو غږیز زنګ",
+  "lobby.noteVoiceOn": "تاسو به د چالان مایکروفون سره ګډون وکړئ. لینک تر {date}، {time} پورې کار کوي.",
+  "lobby.noteVideoOn": "تاسو به د چالان مایکروفون او کامرې سره ګډون وکړئ. لینک تر {date}، {time} پورې کار کوي.",
+  "lobby.expiredAny": "دا لینک کار کول بند کړي دي. له {name} څخه نوی لینک وغواړئ.",
+  "lobby.expiredAnyAnon": "دا لینک کار کول بند کړي دي. له هغه چا څخه نوی لینک وغواړئ چې لېږلی یې و.",
+  "lobby.startsTitle": "زنګ پیلېږي",
+  "lobby.startsSoon": "تاسو همدا اوس ګډون کولی شئ او د نورو انتظار وکړئ.",
+  "lobby.locked": "{name} دا زنګ قفل کړی دی. همدا اوس هیڅ نوی کس نشي ګډون کولی.",
+  "lobby.joinNow": "همدا اوس ګډون وکړئ",
   "link.create": "لینک جوړ کړئ",
   "link.creating": "جوړېږي…",
   "link.copied": "لینک کاپي شو",
@@ -539,62 +597,4 @@ export const ps: Translation<typeof en> = {
   "native.ongoingVoice": "روان غږیز زنګ",
   "native.ongoingVideo": "روان ویډیو زنګ",
   "native.channel": "روان زنګونه",
-  "notice.loweredYou": "{name} lowered your hand", // en
-  "notice.loweredYouLine": "Lowered your hand", // en
-  "request.admitAll_one": "Let {count} in", // en
-  "request.admitAll_other": "Let all {count} in", // en
-  "request.admitted_one": "Let {count} person in", // en
-  "request.admitted_other": "Let {count} people in", // en
-  "lock.title": "Lock this call", // en
-  "lock.sub": "Nobody new can join or ask to join. People waiting can still be let in.", // en
-  "lock.on": "Call locked", // en
-  "lock.onLine": "Nobody new can join", // en
-  "lock.unlock": "Unlock", // en
-  "lock.done": "Call locked. Nobody new can join.", // en
-  "lock.undone": "Call unlocked", // en
-  "guestCheck.open": "Check name", // en
-  "guestCheck.openName": "Check {name}’s name", // en
-  "guestCheck.title": "Check {name}", // en
-  "guestCheck.typed": "Name they typed", // en
-  "guestCheck.none": "Guests have no Parley account, so nobody has checked this name. Let them in if you know who they are.", // en
-  "guestCheck.lookalike": "This looks like {contact}, someone you know on Parley. They would join with their own account, not as a guest. Check with them before you let this person in.", // en
-  "guestCheck.mixed": "This name mixes letters from different alphabets, which can make one name look like another.", // en
-  "link.explainChoose_one": "Anyone who has the link can join the call, up to {count} person at a time. It works for as long as you choose, or until you revoke it.", // en
-  "link.explainChoose_other": "Anyone who has the link can join the call, up to {count} people at a time. It works for as long as you choose, or until you revoke it.", // en
-  "link.lasts": "Works for", // en
-  "link.lastsDay": "1 day", // en
-  "link.lastsWeek": "1 week", // en
-  "link.lastsUntil": "Until a date", // en
-  "link.lastsScheduled": "It keeps working until a few hours after the call, whatever you pick.", // en
-  "link.schedule": "Schedule the call", // en
-  "link.scheduleSub": "Set when it starts. You get a reminder, and anyone with the link can add it to their calendar.", // en
-  "link.remindLabel": "Remind me", // en
-  "link.startPast": "That time has passed. Pick a later one.", // en
-  "link.createScheduled": "Create scheduled link", // en
-  "link.statusStopped": "Expired. It doesn’t work anymore.", // en
-  "link.statusWorksOn_one": "Works until {date}, {time}, up to {count} person", // en
-  "link.statusWorksOn_other": "Works until {date}, {time}, up to {count} people", // en
-  "link.detailWorksOn": "works until {date}", // en
-  "link.detailStarts": "starts {when}", // en
-  "link.startsAt": "Call starts", // en
-  "link.startedAt": "Call started", // en
-  "link.calendarVideo": "Parley video call with {name}", // en
-  "link.calendarVoice": "Parley voice call with {name}", // en
-  "link.calendarVideoMine": "Parley video call", // en
-  "link.calendarVoiceMine": "Parley voice call", // en
-  "link.calendarNote": "Join from the call link when it’s time.", // en
-  "link.calendarPrivacy": "Add to calendar sends the call’s time, and its link when this device has it, to the calendar you pick. The reminder stays in Parley, sealed for your own devices.", // en
-  "link.remindVideo": "{name}’s video call", // en
-  "link.remindVoice": "{name}’s voice call", // en
-  "link.remindMineVideo": "Your video call", // en
-  "link.remindMineVoice": "Your voice call", // en
-  "lobby.noteVoiceOn": "You’ll join with your microphone on. The link works until {date}, {time}.", // en
-  "lobby.noteVideoOn": "You’ll join with your microphone and camera on. The link works until {date}, {time}.", // en
-  "lobby.expiredAny": "This link has stopped working. Ask {name} for a new one.", // en
-  "lobby.expiredAnyAnon": "This link has stopped working. Ask whoever sent it for a new one.", // en
-  "lobby.startsTitle": "Call starts", // en
-  "lobby.startsSoon": "You can join now and wait for the others.", // en
-  "lobby.locked": "{name} has locked this call. Nobody new can join right now.", // en
-  "lobby.joinNow": "Join now", // en
-  "pip.close": "Close picture in picture", // en
 };

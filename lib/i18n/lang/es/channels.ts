@@ -147,7 +147,7 @@ export const es: Translation<typeof en> = {
   "info.commentsNote": "Los seguidores pueden comentar en cada publicación. Tanto tú como tus admins pueden eliminar cualquier comentario. Si se desactivan, los comentarios se ocultan, no se eliminan.",
   "info.commentsOn": "Los comentarios están activados",
   "info.commentsOffDone": "Los comentarios están desactivados",
-  "info.admins": "Admins", // en
+  "info.admins": "Administradores",
   "info.adminsNote": "Los admins pueden publicar, programar publicaciones, eliminar comentarios y ver las estadísticas. Un canal puede tener hasta {max}.",
   "info.addAdmin": "Añadir admin",
   "info.removeAdmin": "Quitar a {name} como admin",

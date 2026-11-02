@@ -31,6 +31,13 @@ export const ha: Translation<typeof en> = {
   "community.about": "Game da me ne? (ba dole ba ne)",
   "community.description": "Bayani",
   "community.note": "Za ku zama mai gudanarwarta. Masu gudanarwa ne kawai za su iya aika saƙo a tashar sanarwarta.",
+  "community.listed": "Saka a Gano",
+  "community.listedOff": "Ta sirri. Mutanen da kuka ƙara ne kawai za su iya shiga, kuma an ɓoye sunanta da bayaninta daga ƙarshe zuwa ƙarshe.",
+  "community.listedOn": "Kowa zai iya samunta ya shiga, don haka ba a ɓoye sunanta da bayaninta ba.",
+  "community.sealedName": "Al'umma",
+  "community.privateNote": "Ta sirri · an ɓoye daga ƙarshe zuwa ƙarshe",
+  "community.addMembers": "Ƙara membobi",
+  "community.addMembersSub": "Daga bayanin sanarwa",
   "community.create": "Ƙirƙiri al'umma",
   "community.ready": "{name} ya shirya",
   "community.yours": "Al'ummominku",
@@ -56,6 +63,25 @@ export const ha: Translation<typeof en> = {
   "community.leave": "Bar",
   "community.leaveTitle": "Bar al'umma",
   "community.join": "Shiga al'umma",
+  "community.edit": "Gyara al'umma",
+  "community.saving": "Ana ajiyewa…",
+  "community.saved": "An sabunta al'ummar",
+  "community.noKey": "Wannan na'urar ba za ta iya buɗe maɓallin al'umma ba tukuna. Ku buɗe sanarwar al'ummar, sannan ku sake gwadawa.",
+  "community.manage": "Sarrafa rukunai",
+  "community.manageSub": "Ƙara rukunan da ku masu gudanarwa ne a ciki, ko ku cire rukunai",
+  "community.manageNote": "Membobin rukuni suna ganin wani layi idan rukunin ya shiga ko ya bar al'umma. Su da kansu suke shiga al'ummar.",
+  "community.inThis_one": "Rukuni {count} a wannan al'umma",
+  "community.inThis_other": "Rukunai {count} a wannan al'umma",
+  "community.yourGroups": "Rukunanku da za ku iya ƙarawa",
+  "community.noneToAdd": "Rukunan da ku masu gudanarwa ne a ciki waɗanda ba su cikin wata al'umma suna bayyana a nan.",
+  "community.add": "Ƙara",
+  "community.remove": "Cire",
+  "community.addName": "Ƙara {name} a al'umma",
+  "community.removeName": "Cire {name} daga al'umma",
+  "community.added": "An ƙara {name}",
+  "community.removed": "An cire {name}",
+  "community.upcoming": "Masu zuwa a wannan al'umma",
+  "community.announcementsShort": "Sanarwa",
   "admin.nameRequired": "Rukuni yana buƙatar suna.",
   "admin.editInfo": "Gyara bayanin rukuni",
   "admin.editInfoText": "Canja sunan rukuni, bayani da hoto.",
@@ -186,30 +212,4 @@ export const ha: Translation<typeof en> = {
   "safety.stay": "Ku zauna",
   "safety.quiet": "Saƙonninsa suna nan a ɓoye kuma ba ya yin sauti har sai kun zaɓa.",
   "safety.left": "Kun fita daga rukunin",
-  "community.listed": "List in Discover", // en
-  "community.listedOff": "Private. Only people you add can join, and its name and description are end-to-end encrypted.", // en
-  "community.listedOn": "Anyone can find and join it, so its name and description aren’t encrypted.", // en
-  "community.sealedName": "Community", // en
-  "community.privateNote": "Private · end-to-end encrypted", // en
-  "community.addMembers": "Add members", // en
-  "community.addMembersSub": "From the announcements’ info", // en
-  "community.edit": "Edit community", // en
-  "community.saving": "Saving…", // en
-  "community.saved": "Community updated", // en
-  "community.noKey": "This device can’t open the community’s key yet. Open the community’s announcements, then try again.", // en
-  "community.manage": "Manage groups", // en
-  "community.manageSub": "Add groups you’re an admin of, or take groups out", // en
-  "community.manageNote": "A group’s members see a line when it joins or leaves the community. They join the community themselves.", // en
-  "community.inThis_one": "{count} group in this community", // en
-  "community.inThis_other": "{count} groups in this community", // en
-  "community.yourGroups": "Your groups you can add", // en
-  "community.noneToAdd": "Groups you’re an admin of that aren’t in a community show here.", // en
-  "community.add": "Add", // en
-  "community.remove": "Remove", // en
-  "community.addName": "Add {name} to the community", // en
-  "community.removeName": "Take {name} out of the community", // en
-  "community.added": "Added {name}", // en
-  "community.removed": "Took {name} out", // en
-  "community.upcoming": "Coming up in this community", // en
-  "community.announcementsShort": "Announcements", // en
 };

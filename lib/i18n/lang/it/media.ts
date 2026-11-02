@@ -58,6 +58,10 @@ export const it: Translation<typeof en> = {
   "videoSend.label": "Invia video",
   "videoSend.preview": "Il video che sta inviando",
   "videoSend.close": "Non inviare questo video",
+  "videoSend.gif": "Invia come GIF",
+  "videoSend.gifOn": "Viene inviato come GIF: senza audio, in loop",
+  "loadGif": "Carica GIF",
+  "openGif": "Apri GIF",
   "editor.originalNoEdits": "Invia originale invia la foto così com’è stata scattata, senza le Sue modifiche.",
   "editor.addText": "Aggiungi testo",
   "editor.draw": "Disegna",
@@ -110,7 +114,7 @@ export const it: Translation<typeof en> = {
   "viewer.closeOnceVideo": "Chiudi video a visualizzazione singola",
   "viewer.oncePhoto": "Questa foto può essere vista una sola volta",
   "viewer.onceVideo": "Questo video può essere visto una sola volta",
-  "viewer.sentAt": "{day}, {time}", // en
+  "viewer.sentAt": "{day} alle {time}",
   "viewer.video": "Video", // en
   "viewer.saveVideo": "Salva video",
   "viewer.fullscreen": "Schermo intero",
@@ -339,17 +343,13 @@ export const it: Translation<typeof en> = {
   "scan.reading": "Lettura del testo in corso…",
   "scan.skipReading": "Salta la lettura del testo",
   "viewer.playMotion": "Riproduci movimento",
-  "videoSend.gif": "Send as GIF", // en
-  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
-  "loadGif": "Load GIF", // en
-  "openGif": "Open GIF", // en
-  "viewer.saveMenu": "Save", // en
-  "viewer.saveMotionVideo": "Save as video", // en
-  "editor.motionLabel": "Send with motion", // en
-  "editor.motionOn": "Motion", // en
-  "editor.motionStill": "Still", // en
-  "editor.motionOnHint": "The few seconds around the photo go with it. Tap to send the photo only.", // en
-  "editor.motionOffHint": "Only the photo goes. Tap to send its motion too.", // en
-  "editor.coverFrame": "Photo from the motion", // en
-  "editor.coverCamera": "The photo the camera took", // en
+  "viewer.saveMenu": "Salva",
+  "viewer.saveMotionVideo": "Salva come video",
+  "editor.motionLabel": "Invia con il movimento",
+  "editor.motionOn": "Movimento",
+  "editor.motionStill": "Statica",
+  "editor.motionOnHint": "Con la foto vanno anche i pochi secondi intorno. Tocchi per inviare solo la foto.",
+  "editor.motionOffHint": "Va solo la foto. Tocchi per inviare anche il movimento.",
+  "editor.coverFrame": "Foto dal movimento",
+  "editor.coverCamera": "La foto scattata dalla fotocamera",
 };

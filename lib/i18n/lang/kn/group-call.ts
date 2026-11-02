@@ -52,35 +52,35 @@ export const kn: Translation<typeof en> = {
   "voiceChat.react": "ಪ್ರತಿಕ್ರಿಯಿಸಿ",
   "voiceChat.reactWith": "{emoji} ಮೂಲಕ ಪ್ರತಿಕ್ರಿಯಿಸಿ",
   "voiceChat.noMic": "ಧ್ವನಿ ಚಾಟ್‌ಗೆ ಸೇರಲು Parley ಗೆ ನಿಮ್ಮ ಮೈಕ್ರೋಫೋನ್ ಬೇಕು.",
-  "voiceChat.noMicListen": "Parley couldn’t open your microphone. You’re still listening.", // en
-  "voiceChat.listen": "Listen", // en
-  "voiceChat.listenLabel": "Listen to the voice chat, with your microphone off", // en
-  "voiceChat.listening": "Listening · your microphone is off", // en
-  "voiceChat.admin": "Admin", // en
-  "voiceChat.personLabel": "{name}: what you can do", // en
-  "voiceChat.handPlace": "Hand raised, number {count} in line", // en
-  "voiceChat.handFirst": "Hand raised · next to speak", // en
-  "voiceChat.handLater_one": "Hand raised · {count} person before them", // en
-  "voiceChat.handLater_other": "Hand raised · {count} people before them", // en
-  "voiceChat.canSpeak": "Microphone on", // en
-  "voiceChat.next": "Next to speak", // en
-  "voiceChat.justNow": "Just now", // en
-  "voiceChat.handsUp_one": "{count} hand up", // en
-  "voiceChat.handsUp_other": "{count} hands up", // en
-  "voiceChat.invite": "Invite to speak", // en
-  "voiceChat.inviteName": "Invite {name} to speak", // en
-  "voiceChat.inviteSub": "They’re asked. Their microphone stays off until they choose.", // en
-  "voiceChat.invited": "Asked {name} to speak", // en
-  "voiceChat.lower": "Lower hand", // en
-  "voiceChat.lowerName": "Lower {name}’s hand", // en
-  "voiceChat.askTitle": "{name} invites you to speak", // en
-  "voiceChat.askNotNow": "Not now", // en
-  "voiceChat.askUnmute": "Unmute", // en
-  "voiceChat.captions": "Live captions", // en
-  "voiceChat.captionsOn": "Turn on live captions", // en
-  "voiceChat.captionsOff": "Turn off live captions", // en
-  "voiceChat.captionsPreparing": "Getting captions ready on this device…", // en
-  "voiceChat.captionsWaiting": "What people say will show here.", // en
-  "voiceChat.captionsNote": "Written on this device. The call’s audio isn’t sent anywhere.", // en
-  "voiceChat.captionsUnavailable": "Live captions aren’t available in your language on this device.", // en
+  "voiceChat.noMicListen": "Parley ಗೆ ನಿಮ್ಮ ಮೈಕ್ರೋಫೋನ್ ತೆರೆಯಲು ಆಗಲಿಲ್ಲ. ನೀವು ಇನ್ನೂ ಆಲಿಸುತ್ತಿದ್ದೀರಿ.",
+  "voiceChat.listen": "ಆಲಿಸಿ",
+  "voiceChat.listenLabel": "ಮೈಕ್ರೋಫೋನ್ ಆಫ್ ಮಾಡಿ ಧ್ವನಿ ಚಾಟ್ ಆಲಿಸಿ",
+  "voiceChat.listening": "ಆಲಿಸುತ್ತಿದ್ದೀರಿ · ನಿಮ್ಮ ಮೈಕ್ರೋಫೋನ್ ಆಫ್ ಆಗಿದೆ",
+  "voiceChat.admin": "ನಿರ್ವಾಹಕ",
+  "voiceChat.personLabel": "{name}: ನೀವು ಏನು ಮಾಡಬಹುದು",
+  "voiceChat.handPlace": "ಕೈ ಎತ್ತಲಾಗಿದೆ, ಸಾಲಿನಲ್ಲಿ {count}ನೇ ಸ್ಥಾನ",
+  "voiceChat.handFirst": "ಕೈ ಎತ್ತಲಾಗಿದೆ · ಮುಂದೆ ಮಾತನಾಡುವವರು",
+  "voiceChat.handLater_one": "ಕೈ ಎತ್ತಲಾಗಿದೆ · ಅವರ ಮುಂದೆ {count} ವ್ಯಕ್ತಿ",
+  "voiceChat.handLater_other": "ಕೈ ಎತ್ತಲಾಗಿದೆ · ಅವರ ಮುಂದೆ {count} ಜನ",
+  "voiceChat.canSpeak": "ಮೈಕ್ರೋಫೋನ್ ಆನ್",
+  "voiceChat.next": "ಮುಂದೆ ಮಾತನಾಡುವವರು",
+  "voiceChat.justNow": "ಈಗಷ್ಟೇ",
+  "voiceChat.handsUp_one": "{count} ಕೈ ಎತ್ತಲಾಗಿದೆ",
+  "voiceChat.handsUp_other": "{count} ಕೈಗಳನ್ನು ಎತ್ತಲಾಗಿದೆ",
+  "voiceChat.invite": "ಮಾತನಾಡಲು ಆಹ್ವಾನಿಸಿ",
+  "voiceChat.inviteName": "{name} ಅವರನ್ನು ಮಾತನಾಡಲು ಆಹ್ವಾನಿಸಿ",
+  "voiceChat.inviteSub": "ಅವರನ್ನು ಕೇಳಲಾಗುತ್ತದೆ. ಅವರು ಆರಿಸುವವರೆಗೆ ಅವರ ಮೈಕ್ರೋಫೋನ್ ಆಫ್ ಆಗಿಯೇ ಇರುತ್ತದೆ.",
+  "voiceChat.invited": "{name} ಅವರನ್ನು ಮಾತನಾಡಲು ಕೇಳಲಾಗಿದೆ",
+  "voiceChat.lower": "ಕೈ ಇಳಿಸಿ",
+  "voiceChat.lowerName": "{name} ಅವರ ಕೈ ಇಳಿಸಿ",
+  "voiceChat.askTitle": "{name} ನಿಮ್ಮನ್ನು ಮಾತನಾಡಲು ಆಹ್ವಾನಿಸುತ್ತಿದ್ದಾರೆ",
+  "voiceChat.askNotNow": "ಈಗ ಬೇಡ",
+  "voiceChat.askUnmute": "ಅನ್‌ಮ್ಯೂಟ್ ಮಾಡಿ",
+  "voiceChat.captions": "ನೇರ ಉಪಶೀರ್ಷಿಕೆಗಳು",
+  "voiceChat.captionsOn": "ನೇರ ಉಪಶೀರ್ಷಿಕೆಗಳನ್ನು ಆನ್ ಮಾಡಿ",
+  "voiceChat.captionsOff": "ನೇರ ಉಪಶೀರ್ಷಿಕೆಗಳನ್ನು ಆಫ್ ಮಾಡಿ",
+  "voiceChat.captionsPreparing": "ಈ ಸಾಧನದಲ್ಲಿ ಉಪಶೀರ್ಷಿಕೆಗಳನ್ನು ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ…",
+  "voiceChat.captionsWaiting": "ಜನರು ಹೇಳುವುದು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ.",
+  "voiceChat.captionsNote": "ಇವುಗಳನ್ನು ಈ ಸಾಧನದಲ್ಲೇ ಬರೆಯಲಾಗುತ್ತದೆ. ಕರೆಯ ಆಡಿಯೊವನ್ನು ಎಲ್ಲಿಗೂ ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ.",
+  "voiceChat.captionsUnavailable": "ಈ ಸಾಧನದಲ್ಲಿ ನಿಮ್ಮ ಭಾಷೆಯಲ್ಲಿ ನೇರ ಉಪಶೀರ್ಷಿಕೆಗಳು ಲಭ್ಯವಿಲ್ಲ.",
 };

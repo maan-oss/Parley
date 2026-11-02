@@ -13,18 +13,19 @@ export const te: Translation<typeof en> = {
   "memberAdmin": "{name}, అడ్మిన్",
   "members_one": "{count} సభ్యుడు",
   "members_other": "{count} మంది సభ్యులు",
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "membersSeeAll_one": "మొత్తం {count} చూడండి",
+  "membersSeeAll_other": "మొత్తం {count} చూడండి",
+  "membersSeeAllHint": "పేరు లేదా యూజర్‌నేమ్‌తో వెతకండి",
+  "membersSearch": "సభ్యులను వెతకండి",
+  "membersNoMatch": "“{query}”కి సరిపోలే సభ్యులు ఎవరూ లేరు",
+  "membersFound_one": "{count} సభ్యుడు కనిపించారు",
+  "membersFound_other": "{count} సభ్యులు కనిపించారు",
   "subtitle.group_one": "గ్రూప్ · {count} సభ్యుడు",
   "subtitle.group_other": "గ్రూప్ · {count} మంది సభ్యులు",
   "subtitle.channel_one": "ఛానల్ · {count} సభ్యుడు",
   "subtitle.channel_other": "ఛానల్ · {count} మంది సభ్యులు",
   "partOf": "{name}లో భాగం",
+  "channelMembersHidden": "కమ్యూనిటీ ప్రకటనలలో సభ్యులకు దాని అడ్మిన్‌లు మాత్రమే కనిపిస్తారు, లోపల ఇంకా ఎవరున్నారో అడ్మిన్‌లకు మాత్రమే తెలుస్తుంది.",
   "editName": "గ్రూప్ పేరు ఎడిట్ చేయండి",
   "editDescription": "గ్రూప్ వివరణ ఎడిట్ చేయండి",
   "description.add": "గ్రూప్ వివరణ జోడించండి",
@@ -362,6 +363,9 @@ export const te: Translation<typeof en> = {
   "common.withMore_other": "{names} +{count}", // en
   "encryption.groupReactions": "రియాక్షన్‌లు",
   "encryption.groupOpen": "ఇంకా ఎండ్-టు-ఎండ్ ఎన్‌క్రిప్ట్ కానివి: గ్రూప్ ఫోటో, గ్రూప్‌లో ఎవరు ఉన్నారు, అడ్మిన్‌లు ఎవరు, ఏ మెసేజ్‌లు పిన్ చేయబడ్డాయి (వాటిలో ఏముందో కాదు).",
+  "encryption.groupStillOpen": "ఎండ్-టు-ఎండ్ ఎన్‌క్రిప్ట్ కానివి: గ్రూప్‌లో ఎవరున్నారు, దాని అడ్మిన్‌లు ఎవరు, ఇవి సర్వర్ మెసేజ్‌లను చేరవేయడానికి అవసరం. ఫోటోలు ఎన్‌క్రిప్ట్ చేయడానికి ముందు పెట్టిన గ్రూప్ ఫోటో ఎవరైనా మార్చే వరకు అలాగే ఉంటుంది.",
+  "encryption.groupPhoto": "గ్రూప్ ఫోటో",
+  "encryption.groupPins": "ఏ మెసేజ్‌లు పిన్ చేశారు, సభ్యుల ట్యాగ్‌లు",
   "encryption.tabCode": "కోడ్",
   "encryption.tabScan": "స్కాన్",
   "encryption.qrLabel": "{name}తో మీ భద్రతా సంఖ్య, QR కోడ్ రూపంలో",
@@ -424,8 +428,4 @@ export const te: Translation<typeof en> = {
   "business.item.open": "{name} తెరవండి",
   "business.labels": "లేబుల్‌లు",
   "business.labelsNone": "ఏవీ లేవు",
-  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
-  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
-  "encryption.groupPhoto": "The group’s photo", // en
-  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

@@ -36,6 +36,13 @@ export const it: Translation<typeof en> = {
   "community.about": "Di cosa si tratta? (facoltativo)",
   "community.description": "Descrizione",
   "community.note": "Lei ne diventa amministratore. Solo gli amministratori possono pubblicare nel canale degli annunci.",
+  "community.listed": "Mostra in Scopri",
+  "community.listedOff": "Privata. Possono entrare solo le persone che aggiunge, e il nome e la descrizione sono crittografati end-to-end.",
+  "community.listedOn": "Chiunque può trovarla ed entrare, quindi nome e descrizione non sono crittografati.",
+  "community.sealedName": "Comunità",
+  "community.privateNote": "Privata · crittografata end-to-end",
+  "community.addMembers": "Aggiungi membri",
+  "community.addMembersSub": "Dalle info degli annunci",
   "community.create": "Crea comunità",
   "community.ready": "{name} è pronta",
   "community.yours": "Le sue comunità",
@@ -61,6 +68,26 @@ export const it: Translation<typeof en> = {
   "community.leave": "Esci",
   "community.leaveTitle": "Esci dalla comunità",
   "community.join": "Entra nella comunità",
+  "community.edit": "Modifica comunità",
+  "community.saving": "Salvataggio…",
+  "community.saved": "Comunità aggiornata",
+  "community.noKey": "Questo dispositivo non può ancora aprire la chiave della comunità. Apra gli annunci della comunità, poi riprovi.",
+  "community.manage": "Gestisci gruppi",
+  "community.manageSub": "Aggiunga i gruppi di cui è amministratore, oppure ne tolga alcuni",
+  "community.manageNote": "I membri di un gruppo vedono una riga quando entra nella comunità o ne esce. Entrano nella comunità da soli.",
+  "community.inThis_one": "{count} gruppo in questa comunità",
+  "community.inThis_other": "{count} gruppi in questa comunità",
+  "community.inThis_many": "{count} di gruppi in questa comunità",
+  "community.yourGroups": "I Suoi gruppi che può aggiungere",
+  "community.noneToAdd": "I gruppi di cui è amministratore e che non sono in una comunità compaiono qui.",
+  "community.add": "Aggiungi",
+  "community.remove": "Rimuovi",
+  "community.addName": "Aggiungi {name} alla comunità",
+  "community.removeName": "Togli {name} dalla comunità",
+  "community.added": "Aggiunto {name}",
+  "community.removed": "Tolto {name}",
+  "community.upcoming": "Prossimamente in questa comunità",
+  "community.announcementsShort": "Annunci",
   "admin.nameRequired": "Un gruppo deve avere un nome.",
   "admin.editInfo": "Modifica informazioni del gruppo",
   "admin.editInfoText": "Cambia il nome, la descrizione e la foto del gruppo.",
@@ -191,30 +218,4 @@ export const it: Translation<typeof en> = {
   "safety.stay": "Resta",
   "safety.quiet": "I messaggi restano nascosti e il gruppo non emette suoni finché non decide.",
   "safety.left": "Ha lasciato il gruppo",
-  "community.listed": "List in Discover", // en
-  "community.listedOff": "Private. Only people you add can join, and its name and description are end-to-end encrypted.", // en
-  "community.listedOn": "Anyone can find and join it, so its name and description aren’t encrypted.", // en
-  "community.sealedName": "Community", // en
-  "community.privateNote": "Private · end-to-end encrypted", // en
-  "community.addMembers": "Add members", // en
-  "community.addMembersSub": "From the announcements’ info", // en
-  "community.edit": "Edit community", // en
-  "community.saving": "Saving…", // en
-  "community.saved": "Community updated", // en
-  "community.noKey": "This device can’t open the community’s key yet. Open the community’s announcements, then try again.", // en
-  "community.manage": "Manage groups", // en
-  "community.manageSub": "Add groups you’re an admin of, or take groups out", // en
-  "community.manageNote": "A group’s members see a line when it joins or leaves the community. They join the community themselves.", // en
-  "community.inThis_one": "{count} group in this community", // en
-  "community.inThis_other": "{count} groups in this community", // en
-  "community.yourGroups": "Your groups you can add", // en
-  "community.noneToAdd": "Groups you’re an admin of that aren’t in a community show here.", // en
-  "community.add": "Add", // en
-  "community.remove": "Remove", // en
-  "community.addName": "Add {name} to the community", // en
-  "community.removeName": "Take {name} out of the community", // en
-  "community.added": "Added {name}", // en
-  "community.removed": "Took {name} out", // en
-  "community.upcoming": "Coming up in this community", // en
-  "community.announcementsShort": "Announcements", // en
 };

@@ -214,6 +214,33 @@ export const ms: Translation<typeof en> = {
   "home.signingOut": "Sedang log keluar…",
   "home.signOutTitle": "Log keluar daripada Parley?",
   "home.signOutBody": "Pelayar ini akan melupakan sembang dan kunci anda. Anda boleh log masuk semula bila-bila masa.",
+  "home.signOutBodyOthers": "Peranti ini melupakan sembang dan kunci akaun ini. Akaun anda yang lain di sini kekal dilog masuk.",
+  "accounts.title": "Akaun",
+  "accounts.switch": "Tukar akaun",
+  "accounts.switchTo": "Tukar ke akaun ini",
+  "accounts.add": "Tambah akaun",
+  "accounts.addSub": "Log masuk atau cipta akaun baharu. Sehingga {max} pada peranti ini, dan akaun ini kekal dilog masuk.",
+  "accounts.addTitle": "Tambah akaun",
+  "accounts.inUse": "Sedang digunakan",
+  "accounts.unread_one": "{count} mesej belum dibaca",
+  "accounts.unread_other": "{count} mesej belum dibaca",
+  "accounts.othersUnread_one": "{count} mesej belum dibaca dalam akaun anda yang lain",
+  "accounts.othersUnread_other": "{count} mesej belum dibaca dalam akaun anda yang lain",
+  "accounts.more": "Lagi untuk {name}",
+  "accounts.remove": "Alih keluar daripada peranti ini",
+  "accounts.removeTitle": "Alih keluar {name} daripada peranti ini?",
+  "accounts.removeBody": "Peranti ini melupakan sembang, kunci dan kunci aplnya, dan pemberitahuannya berhenti di sini. Tiada apa-apa yang berubah pada peranti anda yang lain, dan anda boleh menambahnya semula pada bila-bila masa.",
+  "accounts.removeAction": "Alih keluar",
+  "accounts.removed": "{name} dialih keluar daripada peranti ini",
+  "accounts.signOutAll": "Log keluar daripada semua akaun",
+  "accounts.signOutAllTitle": "Log keluar daripada semua akaun?",
+  "accounts.signOutAllBody": "Peranti ini melupakan sembang dan kunci setiap akaun. Anda boleh log masuk semula pada bila-bila masa.",
+  "accounts.signOutAllAction": "Log keluar semua",
+  "accounts.note": "Pemberitahuan terus datang daripada setiap akaun, masing-masing dengan namanya. Setiap akaun menyimpan sembang, kunci, media dan kunci aplnya sendiri di sini.",
+  "accounts.holdPhone": "Sentuh dan tahan Tetapan pada bar tab untuk bertukar pada bila-bila masa.",
+  "accounts.holdDesktop": "Klik kanan foto anda pada bar sisi untuk bertukar pada bila-bila masa.",
+  "accounts.switching": "Bertukar kepada {name}",
+  "accounts.inCall": "Tamatkan panggilan sebelum menukar akaun.",
   "home.signOutAction": "Log keluar",
   "home.signedInAs": "Log masuk sebagai {handle}",
   "account.photoUpdated": "Foto profil dikemas kini",
@@ -226,6 +253,7 @@ export const ms: Translation<typeof en> = {
   "profile.editName": "Edit nama",
   "profile.editAbout": "Edit perihal",
   "profile.addAbout": "Tambah baris tentang diri anda",
+  "profile.sealedNote": "Baris perihal anda, foto dan sepanduk anda disulitkan hujung ke hujung. Hanya orang yang dibenarkan oleh tetapan privasi anda boleh melihatnya.",
   "profile.hint": "Ketik nama, baris atau sepanduk anda untuk menukarnya.",
   "profile.bannerUpdated": "Sepanduk dikemas kini",
   "profile.bannerRemoved": "Sepanduk dialih keluar",
@@ -566,7 +594,7 @@ export const ms: Translation<typeof en> = {
   "storage.resetUsage": "Tetapkan semula statistik",
   "storage.power": "Penjimatan kuasa",
   "storage.powerOff": "Mati",
-  "storage.powerOn": "On", // en
+  "storage.powerOn": "Hidup",
   "storage.powerAuto": "Automatik",
   "storage.powerNote": "Menghentikan kebanyakan gerakan dan imej supaya Parley menggunakan kurang bateri.",
   "storage.powerAutoNote": "Hidup sendiri apabila bateri di bawah {percent} dan tidak sedang dicas.",
@@ -577,6 +605,8 @@ export const ms: Translation<typeof en> = {
   "a11y.reduceMotionSub": "Matikan kebanyakan animasi",
   "a11y.highContrast": "Kontras tinggi",
   "a11y.highContrastSub": "Sempadan dan teks yang lebih tegas",
+  "a11y.haptics": "Haptik",
+  "a11y.hapticsSub": "Ketukan yang boleh anda rasa semasa memilih, menghantar dan merakam. Kurangkan pergerakan membiarkannya hidup.",
   "a11y.textSize": "Saiz teks",
   "a11y.sizeDefault": "Lalai",
   "a11y.sizeLarger": "Lebih besar",
@@ -809,10 +839,13 @@ export const ms: Translation<typeof en> = {
   "appearance.scheduleOff": "Mengikut telefon anda",
   "appearance.darkHours": "Gelap antara",
   "appearance.darkFrom": "Dari",
-  "appearance.darkTo": "To", // en
+  "appearance.darkTo": "Hingga",
   "appearance.black": "Hitam tulen",
   "appearance.blackSub": "Hitam sebenar pada waktu malam, lebih lembut pada skrin OLED",
   "security.notifyOn": "Dapatkan makluman pada peranti anda yang lain apabila akaun anda log masuk di tempat baharu.",
+  "security.hold": "Tahan mesej pada nombor keselamatan baharu",
+  "security.holdSub": "Apabila kenalan yang telah anda sahkan mendapat nombor keselamatan baharu, mesej kepada mereka menunggu sehingga anda menyemaknya.",
+  "security.holdNote": "Nombor keselamatan berubah apabila seseorang log masuk pada telefon atau pelayar baharu. Biasanya itu sahaja puncanya; menahan mesej anda memastikannya.",
   "security.alertTitle": "Log masuk baharu ke akaun anda",
   "security.alertBody": "{device}. Jika ini bukan anda, log keluarkannya dalam Tetapan → Peranti dipautkan.",
   "security.directoryTitle": "Terdapat kunci yang tidak anda kenali disenaraikan untuk akaun anda",
@@ -837,6 +870,12 @@ export const ms: Translation<typeof en> = {
   "strict.lineLinks": "No link previews, so no page is opened for a link",
   "strict.lineAlerts": "Pemberitahuan keselamatan kekal hidup",
   "strict.lineMedia": "Media daripada orang asing menunggu sehingga anda mengetiknya",
+  "strict.lineVerified": "Mesej kepada kenalan yang disahkan menunggu jika nombor keselamatan mereka berubah",
+  "strict.lineTwoStepOn": "Pengesahan dua langkah dihidupkan",
+  "strict.lineTwoStepOff": "Pengesahan dua langkah memerlukan aplikasi pengesahan",
+  "strict.setUpTwoStep": "Sediakan",
+  "strict.twoStepMissing": "Sediakan pengesahan dua langkah untuk melengkapkan mod ketat.",
+  "strict.heldShortOn": "Hidup selagi mod ketat dihidupkan",
   "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
   "strict.turnOn": "Hidupkan",
   "strict.turnedOn": "Mod ketat dihidupkan",
@@ -914,6 +953,7 @@ export const ms: Translation<typeof en> = {
   "family.teen.groups": "Siapa yang boleh menambah anda ke kumpulan",
   "family.teen.channels": "Saluran",
   "family.teen.meet": "Temui orang",
+  "family.teen.accounts": "Akaun lain pada peranti ini",
   "family.teen.profile": "Siapa yang melihat status, foto, perihal dan kali terakhir dalam talian anda",
   "family.teen.quiet": "Waktu senyap",
   "family.teen.media": "Media daripada orang yang bukan kenalan anda",
@@ -946,7 +986,7 @@ export const ms: Translation<typeof en> = {
   "family.teen.endingSub": "Atau lebih awal, jika {name} bersetuju.",
   "family.teen.keep": "Kekalkan penyeliaan",
   "family.teen.kept": "Penyeliaan kekal aktif. {name} telah diberitahu.",
-  "family.on": "On", // en
+  "family.on": "Hidup",
   "family.off": "Mati",
   "family.quiet.span": "{from} hingga {to}",
   "family.setBy": "Ditetapkan oleh {name}",
@@ -973,6 +1013,8 @@ export const ms: Translation<typeof en> = {
   "family.parent.channelsSub": "Mengikuti saluran awam",
   "family.parent.meet": "Temui orang",
   "family.parent.meetSub": "Mencari, dan ditemui oleh, orang yang tidak mereka kenali",
+  "family.parent.accounts": "Akaun lain",
+  "family.parent.accountsSub": "Menambah akaun Parley lain pada telefon atau pelayar mereka",
   "family.parent.profile": "Siapa yang melihat status, foto, perihal dan kali terakhir dalam talian mereka",
   "family.parent.profileContacts": "Kenalan sahaja",
   "family.parent.profileContactsSub": "Orang lain hanya melihat nama mereka",
@@ -982,7 +1024,7 @@ export const ms: Translation<typeof en> = {
   "family.parent.quiet": "Waktu senyap",
   "family.parent.quietSub": "Tiada makluman pada telefon {name} antara waktu ini. Panggilan anda masih berdering.",
   "family.parent.quietFrom": "Dari",
-  "family.parent.quietTo": "To", // en
+  "family.parent.quietTo": "Hingga",
   "family.parent.quietNote": "Mengikut jam {name} sendiri, di mana-mana sahaja mereka berada.",
   "family.parent.media": "Media daripada orang yang tidak mereka kenali",
   "family.parent.mediaSub": "Foto, video dan fail daripada orang yang bukan kenalan {name} menunggu ketikan. Sentiasa hidup.",
@@ -1147,46 +1189,4 @@ export const ms: Translation<typeof en> = {
   "business.items.uploading": "Menambah foto…",
   "business.items.full": "Katalog anda penuh ({max} item). Alih keluar satu untuk menambah yang lain.",
   "business.items.photoFailed": "Foto itu tidak dapat ditambah. Cuba foto lain.",
-  "profile.sealedNote": "Your about line, photo and banner are end-to-end encrypted. Only the people your privacy settings allow can see them.", // en
-  "security.hold": "Hold messages on a new safety number", // en
-  "security.holdSub": "When a contact you verified gets a new safety number, messages to them wait until you check it.", // en
-  "security.holdNote": "A safety number changes when someone signs in on a new phone or browser. Usually that’s all it is; holding your messages makes sure.", // en
-  "strict.lineVerified": "Messages to a verified contact wait if their safety number changes", // en
-  "strict.lineTwoStepOn": "Two-step verification is on", // en
-  "strict.lineTwoStepOff": "Two-step verification needs an authenticator app", // en
-  "strict.setUpTwoStep": "Set up", // en
-  "strict.twoStepMissing": "Set up two-step verification to finish strict mode.", // en
-  "strict.heldShortOn": "On while strict mode is on", // en
-  "home.signOutBodyOthers": "This device forgets this account’s chats and keys. Your other accounts here stay signed in.", // en
-  "accounts.title": "Accounts", // en
-  "accounts.switch": "Switch account", // en
-  "accounts.switchTo": "Switch to this account", // en
-  "accounts.add": "Add account", // en
-  "accounts.addSub": "Sign in or create one. Up to {max} on this device, and this one stays signed in.", // en
-  "accounts.addTitle": "Add account", // en
-  "accounts.inUse": "In use", // en
-  "accounts.unread_one": "{count} unread message", // en
-  "accounts.unread_other": "{count} unread messages", // en
-  "accounts.othersUnread_one": "{count} unread message in your other accounts", // en
-  "accounts.othersUnread_other": "{count} unread messages in your other accounts", // en
-  "accounts.more": "More for {name}", // en
-  "accounts.remove": "Remove from this device", // en
-  "accounts.removeTitle": "Remove {name} from this device?", // en
-  "accounts.removeBody": "This device forgets its chats, keys and app lock, and its alerts stop here. Nothing changes on your other devices, and you can add it again any time.", // en
-  "accounts.removeAction": "Remove", // en
-  "accounts.removed": "{name} removed from this device", // en
-  "accounts.signOutAll": "Sign out of all accounts", // en
-  "accounts.signOutAllTitle": "Sign out of all accounts?", // en
-  "accounts.signOutAllBody": "This device forgets every account’s chats and keys. You can sign in again any time.", // en
-  "accounts.signOutAllAction": "Sign out of all", // en
-  "accounts.note": "Alerts keep coming from every account, each one named. Each account keeps its own chats, keys, media and app lock here.", // en
-  "accounts.holdPhone": "Touch and hold Settings in the tab bar to switch at any time.", // en
-  "accounts.holdDesktop": "Right-click your photo in the sidebar to switch at any time.", // en
-  "accounts.switching": "Switching to {name}", // en
-  "accounts.inCall": "End the call before switching accounts.", // en
-  "family.teen.accounts": "Other accounts on this device", // en
-  "family.parent.accounts": "Other accounts", // en
-  "family.parent.accountsSub": "Adding another Parley account on their phone or browser", // en
-  "a11y.haptics": "Haptics", // en
-  "a11y.hapticsSub": "Taps you can feel as you choose, send and record. Reduce motion leaves them on.", // en
 };

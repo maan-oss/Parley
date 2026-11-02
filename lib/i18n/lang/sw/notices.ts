@@ -9,6 +9,10 @@ export const sw: Translation<typeof en> = {
   "addedYouTo": "{who} amekuongeza",
   "joinedByLink": "{who} amejiunga kwa kutumia kiungo cha mwaliko",
   "joinedByLinkYou": "Umejiunga kwa kutumia kiungo cha mwaliko",
+  "communityAdded": "{who} aliongeza kikundi hiki kwenye jumuiya ya “{name}”",
+  "communityAddedYou": "Uliongeza kikundi hiki kwenye jumuiya ya “{name}”",
+  "communityRemoved": "{who} aliondoa kikundi hiki kwenye jumuiya ya “{name}”",
+  "communityRemovedYou": "Uliondoa kikundi hiki kwenye jumuiya ya “{name}”",
   "left": "{who} ametoka",
   "leftYou": "Umetoka",
   "removed": "{who} ameondoa {them}",
@@ -99,8 +103,4 @@ export const sw: Translation<typeof en> = {
   "family.endKeptTeen": "Umechagua kuendelea na usimamizi, na {parent} ameambiwa",
   "family.ended": "Usimamizi wa akaunti ya {teen} umeisha. Mipangilio yake ni yake kubadilisha tena.",
   "family.endedTeen": "Usimamizi wa {parent} umeisha. Mipangilio yako ni yako kubadilisha tena.",
-  "communityAdded": "{who} added this group to the community “{name}”", // en
-  "communityAddedYou": "You added this group to the community “{name}”", // en
-  "communityRemoved": "{who} removed this group from the community “{name}”", // en
-  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

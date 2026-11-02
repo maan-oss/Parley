@@ -214,6 +214,33 @@ export const fa: Translation<typeof en> = {
   "home.signingOut": "در حال خروج…",
   "home.signOutTitle": "از Parley خارج شوید؟",
   "home.signOutBody": "این مرورگر گفتگوها و کلیدهای شما را فراموش می‌کند. هر زمان بخواهید می‌توانید دوباره وارد شوید.",
+  "home.signOutBodyOthers": "این دستگاه گفتگوها و کلیدهای این حساب را فراموش می‌کند. حساب‌های دیگر شما اینجا وارد شده باقی می‌مانند.",
+  "accounts.title": "حساب‌ها",
+  "accounts.switch": "تغییر حساب",
+  "accounts.switchTo": "تغییر به این حساب",
+  "accounts.add": "افزودن حساب",
+  "accounts.addSub": "وارد شوید یا حسابی بسازید. تا {max} حساب روی این دستگاه، و این حساب وارد‌شده باقی می‌ماند.",
+  "accounts.addTitle": "افزودن حساب",
+  "accounts.inUse": "در حال استفاده",
+  "accounts.unread_one": "{count} پیام خوانده‌نشده",
+  "accounts.unread_other": "{count} پیام خوانده‌نشده",
+  "accounts.othersUnread_one": "{count} پیام خوانده‌نشده در حساب‌های دیگر شما",
+  "accounts.othersUnread_other": "{count} پیام خوانده‌نشده در حساب‌های دیگر شما",
+  "accounts.more": "گزینه‌های بیشتر برای {name}",
+  "accounts.remove": "حذف از این دستگاه",
+  "accounts.removeTitle": "{name} از این دستگاه حذف شود؟",
+  "accounts.removeBody": "این دستگاه گفتگوها، کلیدها و قفل برنامه این حساب را فراموش می‌کند و اعلان‌های آن اینجا متوقف می‌شوند. چیزی در دستگاه‌های دیگر شما تغییر نمی‌کند و هر زمان بخواهید می‌توانید دوباره آن را اضافه کنید.",
+  "accounts.removeAction": "حذف",
+  "accounts.removed": "{name} از این دستگاه حذف شد",
+  "accounts.signOutAll": "خروج از همه حساب‌ها",
+  "accounts.signOutAllTitle": "از همه حساب‌ها خارج می‌شوید؟",
+  "accounts.signOutAllBody": "این دستگاه گفتگوها و کلیدهای همه حساب‌ها را فراموش می‌کند. هر زمان بخواهید می‌توانید دوباره وارد شوید.",
+  "accounts.signOutAllAction": "خروج از همه",
+  "accounts.note": "اعلان‌ها از همه حساب‌ها می‌رسند و نام هر حساب در آن‌ها آمده است. هر حساب گفتگوها، کلیدها، رسانه‌ها و قفل برنامه خودش را اینجا نگه می‌دارد.",
+  "accounts.holdPhone": "برای تغییر حساب در هر زمان، روی «تنظیمات» در نوار تب‌ها ضربه بزنید و نگه دارید.",
+  "accounts.holdDesktop": "برای تغییر حساب در هر زمان، روی عکس خودتان در نوار کناری کلیک راست کنید.",
+  "accounts.switching": "در حال رفتن به {name}",
+  "accounts.inCall": "پیش از تغییر حساب، تماس را پایان دهید.",
   "home.signOutAction": "خروج",
   "home.signedInAs": "وارد شده به عنوان {handle}",
   "account.photoUpdated": "عکس پروفایل به‌روز شد",
@@ -226,6 +253,7 @@ export const fa: Translation<typeof en> = {
   "profile.editName": "ویرایش نام",
   "profile.editAbout": "ویرایش درباره",
   "profile.addAbout": "یک خط درباره خودتان بنویسید",
+  "profile.sealedNote": "جمله معرفی، عکس و بنر شما سرتاسری رمزگذاری شده‌اند. فقط کسانی که تنظیمات حریم خصوصی شما اجازه می‌دهد می‌توانند آن‌ها را ببینند.",
   "profile.hint": "برای تغییر، روی نام، خط یا بنر خود ضربه بزنید.",
   "profile.bannerUpdated": "بنر به‌روز شد",
   "profile.bannerRemoved": "بنر حذف شد",
@@ -566,7 +594,7 @@ export const fa: Translation<typeof en> = {
   "storage.resetUsage": "بازنشانی آمار",
   "storage.power": "صرفه‌جویی انرژی",
   "storage.powerOff": "خاموش",
-  "storage.powerOn": "On", // en
+  "storage.powerOn": "روشن",
   "storage.powerAuto": "خودکار",
   "storage.powerNote": "بیشتر حرکت‌ها و تصویرها را متوقف می‌کند تا Parley باتری کمتری مصرف کند.",
   "storage.powerAutoNote": "وقتی باتری زیر {percent} است و شارژ نمی‌شود، خودش روشن می‌شود.",
@@ -577,6 +605,8 @@ export const fa: Translation<typeof en> = {
   "a11y.reduceMotionSub": "بیشتر انیمیشن‌ها خاموش می‌شوند",
   "a11y.highContrast": "کنتراست بالا",
   "a11y.highContrastSub": "حاشیه‌ها و متن پررنگ‌تر",
+  "a11y.haptics": "بازخورد لمسی",
+  "a11y.hapticsSub": "ضربه‌هایی که هنگام انتخاب، ارسال و ضبط حس می‌کنید. «کاهش حرکت» آن‌ها را روشن نگه می‌دارد.",
   "a11y.textSize": "اندازه متن",
   "a11y.sizeDefault": "پیش‌فرض",
   "a11y.sizeLarger": "بزرگ‌تر",
@@ -809,10 +839,13 @@ export const fa: Translation<typeof en> = {
   "appearance.scheduleOff": "از گوشی شما پیروی می‌کند",
   "appearance.darkHours": "تیره بین",
   "appearance.darkFrom": "از",
-  "appearance.darkTo": "To", // en
+  "appearance.darkTo": "تا",
   "appearance.black": "سیاه خالص",
   "appearance.blackSub": "سیاه واقعی در شب، ملایم‌تر برای صفحه‌های OLED",
   "security.notifyOn": "وقتی حساب شما در جای جدیدی وارد می‌شود، روی دستگاه‌های دیگرتان اعلان بگیرید.",
+  "security.hold": "نگه داشتن پیام‌ها هنگام شماره امنیتی جدید",
+  "security.holdSub": "وقتی مخاطبی که تأیید کرده‌اید شماره امنیتی جدیدی پیدا می‌کند، پیام‌های ارسالی به او تا زمانی که آن را بررسی کنید منتظر می‌مانند.",
+  "security.holdNote": "وقتی کسی روی تلفن یا مرورگر جدیدی وارد می‌شود، شماره امنیتی تغییر می‌کند. معمولاً همین است و بس؛ نگه داشتن پیام‌ها مطمئن‌تان می‌کند.",
   "security.alertTitle": "ورود جدید به حساب شما",
   "security.alertBody": "{device}. اگر این شما نبودید، آن را در تنظیمات ← دستگاه‌های پیوندشده از حساب خارج کنید.",
   "security.directoryTitle": "کلیدی که نمی‌شناسید برای حساب شما فهرست شده است",
@@ -837,6 +870,12 @@ export const fa: Translation<typeof en> = {
   "strict.lineLinks": "No link previews, so no page is opened for a link",
   "strict.lineAlerts": "اعلان‌های امنیتی روشن می‌مانند",
   "strict.lineMedia": "رسانه‌های افراد غریبه منتظر ضربه شما می‌مانند",
+  "strict.lineVerified": "اگر شماره امنیتی مخاطب تأییدشده تغییر کند، پیام‌های ارسالی به او منتظر می‌مانند",
+  "strict.lineTwoStepOn": "تأیید دو مرحله‌ای روشن است",
+  "strict.lineTwoStepOff": "تأیید دو مرحله‌ای به یک برنامه احراز هویت نیاز دارد",
+  "strict.setUpTwoStep": "راه‌اندازی",
+  "strict.twoStepMissing": "برای تکمیل حالت سخت‌گیرانه، تأیید دو مرحله‌ای را راه‌اندازی کنید.",
+  "strict.heldShortOn": "تا وقتی حالت سخت‌گیرانه روشن است، روشن است",
   "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
   "strict.turnOn": "روشن کردن",
   "strict.turnedOn": "حالت سخت‌گیرانه روشن است",
@@ -914,6 +953,7 @@ export const fa: Translation<typeof en> = {
   "family.teen.groups": "چه کسی می‌تواند شما را به گروه‌ها اضافه کند",
   "family.teen.channels": "کانال‌ها",
   "family.teen.meet": "آشنایی با افراد",
+  "family.teen.accounts": "حساب‌های دیگر روی این دستگاه",
   "family.teen.profile": "چه کسی وضعیت، عکس، درباره و آخرین بازدید شما را می‌بیند",
   "family.teen.quiet": "ساعت‌های سکوت",
   "family.teen.media": "رسانه‌های افرادی که مخاطب شما نیستند",
@@ -946,7 +986,7 @@ export const fa: Translation<typeof en> = {
   "family.teen.endingSub": "یا زودتر، اگر {name} موافقت کند.",
   "family.teen.keep": "ادامه نظارت",
   "family.teen.kept": "نظارت ادامه دارد. به {name} گفته شد.",
-  "family.on": "On", // en
+  "family.on": "روشن",
   "family.off": "خاموش",
   "family.quiet.span": "{from} تا {to}",
   "family.setBy": "تنظیم‌شده توسط {name}",
@@ -973,6 +1013,8 @@ export const fa: Translation<typeof en> = {
   "family.parent.channelsSub": "دنبال کردن کانال‌های عمومی",
   "family.parent.meet": "آشنایی با افراد",
   "family.parent.meetSub": "پیدا کردن افرادی که نمی‌شناسد، و پیدا شدن توسط آن‌ها",
+  "family.parent.accounts": "حساب‌های دیگر",
+  "family.parent.accountsSub": "افزودن حساب Parley دیگری روی تلفن یا مرورگر او",
   "family.parent.profile": "چه کسی وضعیت، عکس، درباره و آخرین بازدید او را می‌بیند",
   "family.parent.profileContacts": "فقط مخاطبان",
   "family.parent.profileContactsSub": "بقیه فقط نام او را می‌بینند",
@@ -982,7 +1024,7 @@ export const fa: Translation<typeof en> = {
   "family.parent.quiet": "ساعت‌های سکوت",
   "family.parent.quietSub": "بین این ساعت‌ها هیچ هشداری در گوشی {name} نمی‌آید. تماس‌های شما همچنان زنگ می‌خورد.",
   "family.parent.quietFrom": "از",
-  "family.parent.quietTo": "To", // en
+  "family.parent.quietTo": "تا",
   "family.parent.quietNote": "بر اساس ساعت خود {name}، هر جا که باشد.",
   "family.parent.media": "رسانه‌های افرادی که نمی‌شناسد",
   "family.parent.mediaSub": "عکس‌ها، ویدیوها و فایل‌های افرادی که مخاطب {name} نیستند منتظر ضربه می‌مانند. همیشه روشن.",
@@ -1147,46 +1189,4 @@ export const fa: Translation<typeof en> = {
   "business.items.uploading": "در حال افزودن عکس…",
   "business.items.full": "کاتالوگ شما پر است ({max} محصول). برای افزودن محصول تازه یکی را حذف کنید.",
   "business.items.photoFailed": "افزودن آن عکس ممکن نشد. عکس دیگری را امتحان کنید.",
-  "profile.sealedNote": "Your about line, photo and banner are end-to-end encrypted. Only the people your privacy settings allow can see them.", // en
-  "security.hold": "Hold messages on a new safety number", // en
-  "security.holdSub": "When a contact you verified gets a new safety number, messages to them wait until you check it.", // en
-  "security.holdNote": "A safety number changes when someone signs in on a new phone or browser. Usually that’s all it is; holding your messages makes sure.", // en
-  "strict.lineVerified": "Messages to a verified contact wait if their safety number changes", // en
-  "strict.lineTwoStepOn": "Two-step verification is on", // en
-  "strict.lineTwoStepOff": "Two-step verification needs an authenticator app", // en
-  "strict.setUpTwoStep": "Set up", // en
-  "strict.twoStepMissing": "Set up two-step verification to finish strict mode.", // en
-  "strict.heldShortOn": "On while strict mode is on", // en
-  "home.signOutBodyOthers": "This device forgets this account’s chats and keys. Your other accounts here stay signed in.", // en
-  "accounts.title": "Accounts", // en
-  "accounts.switch": "Switch account", // en
-  "accounts.switchTo": "Switch to this account", // en
-  "accounts.add": "Add account", // en
-  "accounts.addSub": "Sign in or create one. Up to {max} on this device, and this one stays signed in.", // en
-  "accounts.addTitle": "Add account", // en
-  "accounts.inUse": "In use", // en
-  "accounts.unread_one": "{count} unread message", // en
-  "accounts.unread_other": "{count} unread messages", // en
-  "accounts.othersUnread_one": "{count} unread message in your other accounts", // en
-  "accounts.othersUnread_other": "{count} unread messages in your other accounts", // en
-  "accounts.more": "More for {name}", // en
-  "accounts.remove": "Remove from this device", // en
-  "accounts.removeTitle": "Remove {name} from this device?", // en
-  "accounts.removeBody": "This device forgets its chats, keys and app lock, and its alerts stop here. Nothing changes on your other devices, and you can add it again any time.", // en
-  "accounts.removeAction": "Remove", // en
-  "accounts.removed": "{name} removed from this device", // en
-  "accounts.signOutAll": "Sign out of all accounts", // en
-  "accounts.signOutAllTitle": "Sign out of all accounts?", // en
-  "accounts.signOutAllBody": "This device forgets every account’s chats and keys. You can sign in again any time.", // en
-  "accounts.signOutAllAction": "Sign out of all", // en
-  "accounts.note": "Alerts keep coming from every account, each one named. Each account keeps its own chats, keys, media and app lock here.", // en
-  "accounts.holdPhone": "Touch and hold Settings in the tab bar to switch at any time.", // en
-  "accounts.holdDesktop": "Right-click your photo in the sidebar to switch at any time.", // en
-  "accounts.switching": "Switching to {name}", // en
-  "accounts.inCall": "End the call before switching accounts.", // en
-  "family.teen.accounts": "Other accounts on this device", // en
-  "family.parent.accounts": "Other accounts", // en
-  "family.parent.accountsSub": "Adding another Parley account on their phone or browser", // en
-  "a11y.haptics": "Haptics", // en
-  "a11y.hapticsSub": "Taps you can feel as you choose, send and record. Reduce motion leaves them on.", // en
 };

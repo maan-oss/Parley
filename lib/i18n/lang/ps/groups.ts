@@ -31,6 +31,13 @@ export const ps: Translation<typeof en> = {
   "community.about": "دا د څه په اړه ده؟ (اختیاري)",
   "community.description": "تشریح",
   "community.note": "تاسو د هغې ادمین کیږئ. یوازې ادمینان د هغې د اعلاناتو چینل کې پیغام کولی شي.",
+  "community.listed": "په “پیدا کړئ” کې لیست کړئ",
+  "community.listedOff": "شخصي. یوازې هغه خلک ګډون کولی شي چې تاسو یې اضافه کړئ، او نوم او تشریح یې له سره تر پایه کوډ شوي دي.",
+  "community.listedOn": "هر څوک یې موندلی او ګډون پکې کولی شي، نو نوم او تشریح یې کوډ شوي نه دي.",
+  "community.sealedName": "ټولنه",
+  "community.privateNote": "شخصي · له سره تر پایه کوډ شوی",
+  "community.addMembers": "غړي اضافه کړئ",
+  "community.addMembersSub": "د اعلاناتو له معلوماتو",
   "community.create": "ټولنه جوړه کړئ",
   "community.ready": "{name} چمتو دی",
   "community.yours": "ستاسو ټولنې",
@@ -56,6 +63,25 @@ export const ps: Translation<typeof en> = {
   "community.leave": "ووځئ",
   "community.leaveTitle": "له ټولنې ووځئ",
   "community.join": "ټولنې ته ګډون وکړئ",
+  "community.edit": "ټولنه سم کړئ",
+  "community.saving": "خوندي کېږي…",
+  "community.saved": "ټولنه تازه شوه",
+  "community.noKey": "دا وسیله لا نشي کولی د ټولنې کیلي پرانیزي. د ټولنې اعلانات پرانیزئ، بیا بیا هڅه وکړئ.",
+  "community.manage": "ډلې اداره کړئ",
+  "community.manageSub": "هغه ډلې اضافه کړئ چې ادمین یې یاست، یا ډلې لرې کړئ",
+  "community.manageNote": "د ډلې غړي یوه کرښه ویني کله چې ډله ټولنې ته ګډېږي یا ترې وځي. دوی پخپله ټولنې ته ګډون کوي.",
+  "community.inThis_one": "پدې ټولنه کې {count} ډله",
+  "community.inThis_other": "پدې ټولنه کې {count} ډلې",
+  "community.yourGroups": "ستاسو ډلې چې اضافه کېدای شي",
+  "community.noneToAdd": "هغه ډلې چې ادمین یې یاست او په هیڅ ټولنه کې نه دي دلته ښکاري.",
+  "community.add": "اضافه کړئ",
+  "community.remove": "لرې کړئ",
+  "community.addName": "{name} ټولنې ته اضافه کړئ",
+  "community.removeName": "{name} له ټولنې وباسئ",
+  "community.added": "{name} اضافه شو",
+  "community.removed": "{name} لرې شو",
+  "community.upcoming": "پدې ټولنه کې راتلونکي",
+  "community.announcementsShort": "اعلانونه",
   "admin.nameRequired": "یوې ډلې ته نوم اړین دی.",
   "admin.editInfo": "د ډلې معلومات سم کړئ",
   "admin.editInfoText": "د ډلې نوم، تشریح او عکس بدل کړئ.",
@@ -186,30 +212,4 @@ export const ps: Translation<typeof en> = {
   "safety.stay": "پاتې شئ",
   "safety.quiet": "پیغامونه یې پټ پاتې کېږي او تر هغه چې تاسو ونه ټاکئ غږ نه کوي.",
   "safety.left": "تاسو له ډلې ووتئ",
-  "community.listed": "List in Discover", // en
-  "community.listedOff": "Private. Only people you add can join, and its name and description are end-to-end encrypted.", // en
-  "community.listedOn": "Anyone can find and join it, so its name and description aren’t encrypted.", // en
-  "community.sealedName": "Community", // en
-  "community.privateNote": "Private · end-to-end encrypted", // en
-  "community.addMembers": "Add members", // en
-  "community.addMembersSub": "From the announcements’ info", // en
-  "community.edit": "Edit community", // en
-  "community.saving": "Saving…", // en
-  "community.saved": "Community updated", // en
-  "community.noKey": "This device can’t open the community’s key yet. Open the community’s announcements, then try again.", // en
-  "community.manage": "Manage groups", // en
-  "community.manageSub": "Add groups you’re an admin of, or take groups out", // en
-  "community.manageNote": "A group’s members see a line when it joins or leaves the community. They join the community themselves.", // en
-  "community.inThis_one": "{count} group in this community", // en
-  "community.inThis_other": "{count} groups in this community", // en
-  "community.yourGroups": "Your groups you can add", // en
-  "community.noneToAdd": "Groups you’re an admin of that aren’t in a community show here.", // en
-  "community.add": "Add", // en
-  "community.remove": "Remove", // en
-  "community.addName": "Add {name} to the community", // en
-  "community.removeName": "Take {name} out of the community", // en
-  "community.added": "Added {name}", // en
-  "community.removed": "Took {name} out", // en
-  "community.upcoming": "Coming up in this community", // en
-  "community.announcementsShort": "Announcements", // en
 };

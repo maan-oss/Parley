@@ -184,6 +184,12 @@ export const sw: Translation<typeof en> = {
   "nav.newChat": "Anza mazungumzo mapya",
   "connection.connecting": "Inaunganisha…",
   "connection.waiting": "Inasubiri mtandao",
+  "connection.queued_one": "Inasubiri kutumwa: {count}",
+  "connection.queued_other": "Inasubiri kutumwa: {count}",
+  "waiting.title": "Inasubiri kutumwa",
+  "waiting.note": "Hizi zitaenda zenyewe, kwa mpangilio huu, mara Parley itakapofikia mtandao. Picha, jumbe za sauti na faili zinasubiri zimesimbwa fiche kwenye kifaa hiki.",
+  "waiting.none": "Kila kitu kimetumwa.",
+  "waiting.clock": "Inasubiri",
   "connection.back": "Imeunganishwa",
   "update.ready": "Sasisho liko tayari",
   "update.restart": "Anzisha upya",
@@ -204,6 +210,7 @@ export const sw: Translation<typeof en> = {
   "alert.newMessage": "Ujumbe mpya",
   "alert.mentioned": "{name} amekutaja kwenye {chat}",
   "alert.fromSender": "{name}: {text}", // en
+  "alert.forAccount": "{title} · {account}", // en
   "refreshed": "Umesasishwa",
   "search.archived": "Tafuta mazungumzo yaliyohifadhiwa",
   "search.messages": "Ujumbe",
@@ -341,11 +348,4 @@ export const sw: Translation<typeof en> = {
   "labels.none": "Bado huna lebo yoyote. Tengeneza moja, kisha uiweke kwenye mazungumzo haya.",
   "labels.new": "Lebo mpya",
   "labels.saved": "Lebo zimehifadhiwa",
-  "alert.forAccount": "{title} · {account}", // en
-  "connection.queued_one": "{count} to send", // en
-  "connection.queued_other": "{count} to send", // en
-  "waiting.title": "Waiting to send", // en
-  "waiting.note": "These go by themselves, in this order, as soon as Parley can reach the network. Photos, voice messages and files wait sealed on this device.", // en
-  "waiting.none": "Everything has been sent.", // en
-  "waiting.clock": "Waiting", // en
 };

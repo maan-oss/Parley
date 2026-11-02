@@ -214,6 +214,33 @@ export const zhTW: Translation<typeof en> = {
   "home.signingOut": "正在登出…",
   "home.signOutTitle": "要登出 Parley 嗎？",
   "home.signOutBody": "此瀏覽器將忘記你的聊天和金鑰。你隨時可以再次登入。",
+  "home.signOutBodyOthers": "此裝置會忘記該帳號的聊天和金鑰。你在這裡的其他帳號仍保持登入。",
+  "accounts.title": "帳號",
+  "accounts.switch": "切換帳號",
+  "accounts.switchTo": "切換到此帳號",
+  "accounts.add": "新增帳號",
+  "accounts.addSub": "登入或建立帳號。此裝置上最多 {max} 個，目前的帳號保持登入。",
+  "accounts.addTitle": "新增帳號",
+  "accounts.inUse": "使用中",
+  "accounts.unread_one": "{count} 則未讀訊息",
+  "accounts.unread_other": "{count} 則未讀訊息",
+  "accounts.othersUnread_one": "其他帳號有 {count} 則未讀訊息",
+  "accounts.othersUnread_other": "其他帳號有 {count} 則未讀訊息",
+  "accounts.more": "{name} 的更多選項",
+  "accounts.remove": "從此裝置移除",
+  "accounts.removeTitle": "要從此裝置移除 {name} 嗎？",
+  "accounts.removeBody": "此裝置會忘記該帳號的聊天、金鑰和應用程式鎖定，其通知也會在這裡停止。你的其他裝置不受影響，也可以隨時重新新增。",
+  "accounts.removeAction": "移除",
+  "accounts.removed": "已從此裝置移除 {name}",
+  "accounts.signOutAll": "登出所有帳號",
+  "accounts.signOutAllTitle": "要登出所有帳號嗎？",
+  "accounts.signOutAllBody": "此裝置會忘記每個帳號的聊天和金鑰。你可以隨時重新登入。",
+  "accounts.signOutAllAction": "全部登出",
+  "accounts.note": "每個帳號的通知都會繼續送達，並標明是哪個帳號。每個帳號的聊天、金鑰、媒體和應用程式鎖定都分別儲存在此裝置上。",
+  "accounts.holdPhone": "長按分頁列中的「設定」，可隨時切換帳號。",
+  "accounts.holdDesktop": "在側邊欄中對你的大頭貼按右鍵，可隨時切換帳號。",
+  "accounts.switching": "正在切換到 {name}",
+  "accounts.inCall": "切換帳號前，請先結束通話。",
   "home.signOutAction": "登出",
   "home.signedInAs": "已以 {handle} 登入",
   "account.photoUpdated": "已更新大頭貼",
@@ -226,6 +253,7 @@ export const zhTW: Translation<typeof en> = {
   "profile.editName": "編輯名稱",
   "profile.editAbout": "編輯自我介紹",
   "profile.addAbout": "新增一段關於你自己的介紹",
+  "profile.sealedNote": "你的個人簡介、大頭貼和橫幅都經過端對端加密。只有你的隱私設定允許的人才能看到。",
   "profile.hint": "點選你的名稱、自我介紹或橫幅即可變更。",
   "profile.bannerUpdated": "已更新橫幅",
   "profile.bannerRemoved": "已移除橫幅",
@@ -566,7 +594,7 @@ export const zhTW: Translation<typeof en> = {
   "storage.resetUsage": "重設統計資料",
   "storage.power": "省電模式",
   "storage.powerOff": "關閉",
-  "storage.powerOn": "On", // en
+  "storage.powerOn": "開啟",
   "storage.powerAuto": "自動",
   "storage.powerNote": "停止大部分動態效果和圖片，讓 Parley 更省電。",
   "storage.powerAutoNote": "電量低於 {percent} 且未充電時自動開啟。",
@@ -577,6 +605,8 @@ export const zhTW: Translation<typeof en> = {
   "a11y.reduceMotionSub": "關閉大部分動畫",
   "a11y.highContrast": "高對比",
   "a11y.highContrastSub": "加強邊框和文字",
+  "a11y.haptics": "觸覺回饋",
+  "a11y.hapticsSub": "選取、傳送和錄音時你能感受到的輕觸回饋。開啟「減少動態效果」後仍會保留。",
   "a11y.textSize": "文字大小",
   "a11y.sizeDefault": "預設",
   "a11y.sizeLarger": "較大",
@@ -809,10 +839,13 @@ export const zhTW: Translation<typeof en> = {
   "appearance.scheduleOff": "跟隨手機",
   "appearance.darkHours": "深色時段",
   "appearance.darkFrom": "開始",
-  "appearance.darkTo": "To", // en
+  "appearance.darkTo": "結束",
   "appearance.black": "純黑",
   "appearance.blackSub": "夜間使用純黑，對 OLED 螢幕更友善",
   "security.notifyOn": "當你的帳號在新的地方登入時，在你的其他裝置上收到通知。",
+  "security.hold": "安全號碼變更時暫緩傳送訊息",
+  "security.holdSub": "當你已驗證的聯絡人安全號碼變更時，傳給對方的訊息會等你核對後再傳送。",
+  "security.holdNote": "有人在新手機或新瀏覽器上登入時，安全號碼就會變更。通常只是這個原因；暫緩傳送訊息能讓你更放心。",
   "security.alertTitle": "你的帳號有新的登入",
   "security.alertBody": "{device}。如果不是你本人，請在「設定 → 已連結的裝置」中將其登出。",
   "security.directoryTitle": "你的帳號下列有一把你不認識的金鑰",
@@ -837,6 +870,12 @@ export const zhTW: Translation<typeof en> = {
   "strict.lineLinks": "No link previews, so no page is opened for a link",
   "strict.lineAlerts": "安全通知會保持開啟",
   "strict.lineMedia": "陌生人傳來的媒體需點選後才會載入",
+  "strict.lineVerified": "已驗證聯絡人的安全號碼變更後，傳給對方的訊息會等待",
+  "strict.lineTwoStepOn": "兩步驟驗證已開啟",
+  "strict.lineTwoStepOff": "兩步驟驗證需要驗證器應用程式",
+  "strict.setUpTwoStep": "設定",
+  "strict.twoStepMissing": "請先設定兩步驟驗證，才能完成嚴格模式。",
+  "strict.heldShortOn": "嚴格模式開啟時保持開啟",
   "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
   "strict.turnOn": "開啟",
   "strict.turnedOn": "嚴格模式已開啟",
@@ -914,6 +953,7 @@ export const zhTW: Translation<typeof en> = {
   "family.teen.groups": "誰能將你加入群組",
   "family.teen.channels": "頻道",
   "family.teen.meet": "認識新朋友",
+  "family.teen.accounts": "此裝置上的其他帳號",
   "family.teen.profile": "誰能看到你的動態、大頭貼照、簡介和上次上線時間",
   "family.teen.quiet": "安靜時段",
   "family.teen.media": "不在你聯絡人中的人傳來的媒體",
@@ -946,7 +986,7 @@ export const zhTW: Translation<typeof en> = {
   "family.teen.endingSub": "如果{name}同意，會更早結束。",
   "family.teen.keep": "繼續接受監護",
   "family.teen.kept": "監護將繼續。已通知{name}。",
-  "family.on": "On", // en
+  "family.on": "開啟",
   "family.off": "關閉",
   "family.quiet.span": "{from} 至 {to}",
   "family.setBy": "由{name}設定",
@@ -973,6 +1013,8 @@ export const zhTW: Translation<typeof en> = {
   "family.parent.channelsSub": "追蹤公開頻道",
   "family.parent.meet": "認識新朋友",
   "family.parent.meetSub": "尋找不認識的人，也被不認識的人找到",
+  "family.parent.accounts": "其他帳號",
+  "family.parent.accountsSub": "在對方的手機或瀏覽器上新增另一個 Parley 帳號",
   "family.parent.profile": "誰能看到對方的動態、大頭貼照、簡介和上次上線時間",
   "family.parent.profileContacts": "僅限聯絡人",
   "family.parent.profileContactsSub": "其他人只能看到對方的名稱",
@@ -982,7 +1024,7 @@ export const zhTW: Translation<typeof en> = {
   "family.parent.quiet": "安靜時段",
   "family.parent.quietSub": "在這段時間內，{name}的手機不會收到通知。你的來電仍會響鈴。",
   "family.parent.quietFrom": "開始時間",
-  "family.parent.quietTo": "To", // en
+  "family.parent.quietTo": "結束",
   "family.parent.quietNote": "以{name}自己的時鐘為準，無論對方身在何處。",
   "family.parent.media": "不認識的人傳來的媒體",
   "family.parent.mediaSub": "不在{name}聯絡人中的人傳來的照片、影片和檔案，需要點選後才會載入。一律開啟。",
@@ -1147,46 +1189,4 @@ export const zhTW: Translation<typeof en> = {
   "business.items.uploading": "正在新增照片…",
   "business.items.full": "你的商品目錄已滿（{max} 件）。請先移除一件，再新增其他商品。",
   "business.items.photoFailed": "未能新增這張照片。請換一張試試。",
-  "profile.sealedNote": "Your about line, photo and banner are end-to-end encrypted. Only the people your privacy settings allow can see them.", // en
-  "security.hold": "Hold messages on a new safety number", // en
-  "security.holdSub": "When a contact you verified gets a new safety number, messages to them wait until you check it.", // en
-  "security.holdNote": "A safety number changes when someone signs in on a new phone or browser. Usually that’s all it is; holding your messages makes sure.", // en
-  "strict.lineVerified": "Messages to a verified contact wait if their safety number changes", // en
-  "strict.lineTwoStepOn": "Two-step verification is on", // en
-  "strict.lineTwoStepOff": "Two-step verification needs an authenticator app", // en
-  "strict.setUpTwoStep": "Set up", // en
-  "strict.twoStepMissing": "Set up two-step verification to finish strict mode.", // en
-  "strict.heldShortOn": "On while strict mode is on", // en
-  "home.signOutBodyOthers": "This device forgets this account’s chats and keys. Your other accounts here stay signed in.", // en
-  "accounts.title": "Accounts", // en
-  "accounts.switch": "Switch account", // en
-  "accounts.switchTo": "Switch to this account", // en
-  "accounts.add": "Add account", // en
-  "accounts.addSub": "Sign in or create one. Up to {max} on this device, and this one stays signed in.", // en
-  "accounts.addTitle": "Add account", // en
-  "accounts.inUse": "In use", // en
-  "accounts.unread_one": "{count} unread message", // en
-  "accounts.unread_other": "{count} unread messages", // en
-  "accounts.othersUnread_one": "{count} unread message in your other accounts", // en
-  "accounts.othersUnread_other": "{count} unread messages in your other accounts", // en
-  "accounts.more": "More for {name}", // en
-  "accounts.remove": "Remove from this device", // en
-  "accounts.removeTitle": "Remove {name} from this device?", // en
-  "accounts.removeBody": "This device forgets its chats, keys and app lock, and its alerts stop here. Nothing changes on your other devices, and you can add it again any time.", // en
-  "accounts.removeAction": "Remove", // en
-  "accounts.removed": "{name} removed from this device", // en
-  "accounts.signOutAll": "Sign out of all accounts", // en
-  "accounts.signOutAllTitle": "Sign out of all accounts?", // en
-  "accounts.signOutAllBody": "This device forgets every account’s chats and keys. You can sign in again any time.", // en
-  "accounts.signOutAllAction": "Sign out of all", // en
-  "accounts.note": "Alerts keep coming from every account, each one named. Each account keeps its own chats, keys, media and app lock here.", // en
-  "accounts.holdPhone": "Touch and hold Settings in the tab bar to switch at any time.", // en
-  "accounts.holdDesktop": "Right-click your photo in the sidebar to switch at any time.", // en
-  "accounts.switching": "Switching to {name}", // en
-  "accounts.inCall": "End the call before switching accounts.", // en
-  "family.teen.accounts": "Other accounts on this device", // en
-  "family.parent.accounts": "Other accounts", // en
-  "family.parent.accountsSub": "Adding another Parley account on their phone or browser", // en
-  "a11y.haptics": "Haptics", // en
-  "a11y.hapticsSub": "Taps you can feel as you choose, send and record. Reduce motion leaves them on.", // en
 };

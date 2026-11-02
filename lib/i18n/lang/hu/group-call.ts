@@ -52,35 +52,35 @@ export const hu: Translation<typeof en> = {
   "voiceChat.react": "Reagálás",
   "voiceChat.reactWith": "Reagálás: {emoji}",
   "voiceChat.noMic": "A hangcsevegéshez való csatlakozáshoz a Parleynak szüksége van a mikrofonjára.",
-  "voiceChat.noMicListen": "Parley couldn’t open your microphone. You’re still listening.", // en
-  "voiceChat.listen": "Listen", // en
-  "voiceChat.listenLabel": "Listen to the voice chat, with your microphone off", // en
-  "voiceChat.listening": "Listening · your microphone is off", // en
-  "voiceChat.admin": "Admin", // en
-  "voiceChat.personLabel": "{name}: what you can do", // en
-  "voiceChat.handPlace": "Hand raised, number {count} in line", // en
-  "voiceChat.handFirst": "Hand raised · next to speak", // en
-  "voiceChat.handLater_one": "Hand raised · {count} person before them", // en
-  "voiceChat.handLater_other": "Hand raised · {count} people before them", // en
-  "voiceChat.canSpeak": "Microphone on", // en
-  "voiceChat.next": "Next to speak", // en
-  "voiceChat.justNow": "Just now", // en
-  "voiceChat.handsUp_one": "{count} hand up", // en
-  "voiceChat.handsUp_other": "{count} hands up", // en
-  "voiceChat.invite": "Invite to speak", // en
-  "voiceChat.inviteName": "Invite {name} to speak", // en
-  "voiceChat.inviteSub": "They’re asked. Their microphone stays off until they choose.", // en
-  "voiceChat.invited": "Asked {name} to speak", // en
-  "voiceChat.lower": "Lower hand", // en
-  "voiceChat.lowerName": "Lower {name}’s hand", // en
-  "voiceChat.askTitle": "{name} invites you to speak", // en
-  "voiceChat.askNotNow": "Not now", // en
-  "voiceChat.askUnmute": "Unmute", // en
-  "voiceChat.captions": "Live captions", // en
-  "voiceChat.captionsOn": "Turn on live captions", // en
-  "voiceChat.captionsOff": "Turn off live captions", // en
-  "voiceChat.captionsPreparing": "Getting captions ready on this device…", // en
-  "voiceChat.captionsWaiting": "What people say will show here.", // en
-  "voiceChat.captionsNote": "Written on this device. The call’s audio isn’t sent anywhere.", // en
-  "voiceChat.captionsUnavailable": "Live captions aren’t available in your language on this device.", // en
+  "voiceChat.noMicListen": "A Parley nem tudta megnyitni a mikrofonját. Továbbra is hallgat.",
+  "voiceChat.listen": "Hallgatás",
+  "voiceChat.listenLabel": "A hangcsevegés hallgatása kikapcsolt mikrofonnal",
+  "voiceChat.listening": "Hallgatás · a mikrofonja ki van kapcsolva",
+  "voiceChat.admin": "Adminisztrátor",
+  "voiceChat.personLabel": "{name}: lehetőségek",
+  "voiceChat.handPlace": "Kéz feltartva, {count}. a sorban",
+  "voiceChat.handFirst": "Kéz feltartva · következőként szólhat",
+  "voiceChat.handLater_one": "Kéz feltartva · előtte {count} fő",
+  "voiceChat.handLater_other": "Kéz feltartva · előtte {count} fő",
+  "voiceChat.canSpeak": "Mikrofon bekapcsolva",
+  "voiceChat.next": "Következőként szólhat",
+  "voiceChat.justNow": "Épp most",
+  "voiceChat.handsUp_one": "{count} kéz feltartva",
+  "voiceChat.handsUp_other": "{count} kéz feltartva",
+  "voiceChat.invite": "Felkérés a megszólalásra",
+  "voiceChat.inviteName": "{name} felkérése a megszólalásra",
+  "voiceChat.inviteSub": "Felkérést kap. A mikrofonja kikapcsolva marad, amíg nem dönt úgy.",
+  "voiceChat.invited": "{name} felkérve a megszólalásra",
+  "voiceChat.lower": "Kéz leengedése",
+  "voiceChat.lowerName": "{name} kezének leengedése",
+  "voiceChat.askTitle": "{name} felkéri Önt a megszólalásra",
+  "voiceChat.askNotNow": "Most nem",
+  "voiceChat.askUnmute": "Némítás feloldása",
+  "voiceChat.captions": "Élő feliratok",
+  "voiceChat.captionsOn": "Élő feliratok bekapcsolása",
+  "voiceChat.captionsOff": "Élő feliratok kikapcsolása",
+  "voiceChat.captionsPreparing": "A feliratok előkészítése ezen az eszközön…",
+  "voiceChat.captionsWaiting": "Itt jelenik meg, amit az emberek mondanak.",
+  "voiceChat.captionsNote": "Ezen az eszközön készül. A hívás hangja nem megy sehová.",
+  "voiceChat.captionsUnavailable": "Az élő feliratok az Ön nyelvén nem érhetők el ezen az eszközön.",
 };

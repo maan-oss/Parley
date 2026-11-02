@@ -13,18 +13,19 @@ export const ko: Translation<typeof en> = {
   "memberAdmin": "{name}, 관리자",
   "members_one": "멤버 {count}명",
   "members_other": "멤버 {count}명",
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "membersSeeAll_one": "모두 보기 ({count})",
+  "membersSeeAll_other": "모두 보기 ({count})",
+  "membersSeeAllHint": "이름 또는 사용자 이름으로 검색",
+  "membersSearch": "멤버 검색",
+  "membersNoMatch": "“{query}”와(과) 일치하는 멤버가 없어요",
+  "membersFound_one": "멤버 {count}명을 찾았어요",
+  "membersFound_other": "멤버 {count}명을 찾았어요",
   "subtitle.group_one": "그룹 · 멤버 {count}명",
   "subtitle.group_other": "그룹 · 멤버 {count}명",
   "subtitle.channel_one": "채널 · 멤버 {count}명",
   "subtitle.channel_other": "채널 · 멤버 {count}명",
   "partOf": "{name} 소속",
+  "channelMembersHidden": "커뮤니티 공지에서는 멤버에게 관리자만 보이고, 그 밖에 누가 있는지는 관리자만 볼 수 있어요.",
   "editName": "그룹 이름 수정",
   "editDescription": "그룹 설명 수정",
   "description.add": "그룹 설명 추가",
@@ -362,6 +363,9 @@ export const ko: Translation<typeof en> = {
   "common.withMore_other": "{names} 외 {count}명",
   "encryption.groupReactions": "반응",
   "encryption.groupOpen": "아직 종단간 암호화되지 않는 항목: 그룹 사진, 그룹 멤버와 관리자, 어떤 메시지가 고정되어 있는지(메시지 내용은 제외).",
+  "encryption.groupStillOpen": "종단간 암호화되지 않는 정보: 그룹에 누가 있고 관리자가 누구인지로, 서버가 메시지를 전달하는 데 필요해요. 사진이 암호화되기 전에 설정한 그룹 사진은 누군가 바꿀 때까지 그대로 유지돼요.",
+  "encryption.groupPhoto": "그룹 사진",
+  "encryption.groupPins": "고정된 메시지와 멤버 태그",
   "encryption.tabCode": "코드",
   "encryption.tabScan": "스캔",
   "encryption.qrLabel": "{name}님과의 보안 번호 QR 코드",
@@ -424,8 +428,4 @@ export const ko: Translation<typeof en> = {
   "business.item.open": "{name} 열기",
   "business.labels": "라벨",
   "business.labelsNone": "없음",
-  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
-  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
-  "encryption.groupPhoto": "The group’s photo", // en
-  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

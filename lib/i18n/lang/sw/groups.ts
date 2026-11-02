@@ -31,6 +31,13 @@ export const sw: Translation<typeof en> = {
   "community.about": "Inahusu nini? (hiari)",
   "community.description": "Maelezo",
   "community.note": "Unakuwa msimamizi wake. Ni wasimamizi pekee wanaoweza kuchapisha kwenye chaneli yake ya matangazo.",
+  "community.listed": "Orodhesha kwenye Gundua",
+  "community.listedOff": "Ya faragha. Ni watu uliowaongeza pekee wanaoweza kujiunga, na jina na maelezo yake vimesimbwa fiche kutoka mwanzo hadi mwisho.",
+  "community.listedOn": "Mtu yeyote anaweza kuipata na kujiunga, kwa hivyo jina na maelezo yake hayajasimbwa fiche.",
+  "community.sealedName": "Jumuiya",
+  "community.privateNote": "Ya faragha · imesimbwa fiche kutoka mwanzo hadi mwisho",
+  "community.addMembers": "Ongeza wanachama",
+  "community.addMembersSub": "Kutoka kwenye maelezo ya matangazo",
   "community.create": "Unda jumuiya",
   "community.ready": "{name} iko tayari",
   "community.yours": "Jumuiya zako",
@@ -56,6 +63,25 @@ export const sw: Translation<typeof en> = {
   "community.leave": "Ondoka",
   "community.leaveTitle": "Ondoka kwenye jumuiya",
   "community.join": "Jiunge na jumuiya",
+  "community.edit": "Hariri jumuiya",
+  "community.saving": "Inahifadhi…",
+  "community.saved": "Jumuiya imesasishwa",
+  "community.noKey": "Kifaa hiki hakiwezi kufungua ufunguo wa jumuiya bado. Fungua matangazo ya jumuiya, kisha ujaribu tena.",
+  "community.manage": "Simamia vikundi",
+  "community.manageSub": "Ongeza vikundi ambavyo wewe ni msimamizi wake, au viondoe vikundi",
+  "community.manageNote": "Wanachama wa kikundi wanaona mstari kikundi kinapojiunga na jumuiya au kuiacha. Wanajiunga na jumuiya wenyewe.",
+  "community.inThis_one": "Kikundi {count} kwenye jumuiya hii",
+  "community.inThis_other": "Vikundi {count} kwenye jumuiya hii",
+  "community.yourGroups": "Vikundi vyako unavyoweza kuongeza",
+  "community.noneToAdd": "Vikundi ambavyo wewe ni msimamizi wake na ambavyo havimo kwenye jumuiya yoyote vinaonekana hapa.",
+  "community.add": "Ongeza",
+  "community.remove": "Ondoa",
+  "community.addName": "Ongeza {name} kwenye jumuiya",
+  "community.removeName": "Ondoa {name} kwenye jumuiya",
+  "community.added": "Imeongezwa: {name}",
+  "community.removed": "Imeondolewa: {name}",
+  "community.upcoming": "Yanayokuja kwenye jumuiya hii",
+  "community.announcementsShort": "Matangazo",
   "admin.nameRequired": "Kikundi kinahitaji jina.",
   "admin.editInfo": "Hariri taarifa za kikundi",
   "admin.editInfoText": "Badilisha jina, maelezo na picha ya kikundi.",
@@ -186,30 +212,4 @@ export const sw: Translation<typeof en> = {
   "safety.stay": "Baki",
   "safety.quiet": "Ujumbe wake unabaki umefichwa na hakitoi sauti hadi utakapochagua.",
   "safety.left": "Umeondoka kwenye kikundi",
-  "community.listed": "List in Discover", // en
-  "community.listedOff": "Private. Only people you add can join, and its name and description are end-to-end encrypted.", // en
-  "community.listedOn": "Anyone can find and join it, so its name and description aren’t encrypted.", // en
-  "community.sealedName": "Community", // en
-  "community.privateNote": "Private · end-to-end encrypted", // en
-  "community.addMembers": "Add members", // en
-  "community.addMembersSub": "From the announcements’ info", // en
-  "community.edit": "Edit community", // en
-  "community.saving": "Saving…", // en
-  "community.saved": "Community updated", // en
-  "community.noKey": "This device can’t open the community’s key yet. Open the community’s announcements, then try again.", // en
-  "community.manage": "Manage groups", // en
-  "community.manageSub": "Add groups you’re an admin of, or take groups out", // en
-  "community.manageNote": "A group’s members see a line when it joins or leaves the community. They join the community themselves.", // en
-  "community.inThis_one": "{count} group in this community", // en
-  "community.inThis_other": "{count} groups in this community", // en
-  "community.yourGroups": "Your groups you can add", // en
-  "community.noneToAdd": "Groups you’re an admin of that aren’t in a community show here.", // en
-  "community.add": "Add", // en
-  "community.remove": "Remove", // en
-  "community.addName": "Add {name} to the community", // en
-  "community.removeName": "Take {name} out of the community", // en
-  "community.added": "Added {name}", // en
-  "community.removed": "Took {name} out", // en
-  "community.upcoming": "Coming up in this community", // en
-  "community.announcementsShort": "Announcements", // en
 };

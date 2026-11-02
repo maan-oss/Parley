@@ -51,6 +51,10 @@ export const sv: Translation<typeof en> = {
   "videoSend.label": "Skicka video",
   "videoSend.preview": "Videon ni skickar",
   "videoSend.close": "Skicka inte den här videon",
+  "videoSend.gif": "Skicka som GIF",
+  "videoSend.gifOn": "Skickas som en GIF: ljudlös, i en loop",
+  "loadGif": "Ladda GIF",
+  "openGif": "Öppna GIF",
   "editor.originalNoEdits": "”Skicka original” skickar fotot så som det togs, utan era ändringar.",
   "editor.addText": "Lägg till text",
   "editor.draw": "Rita",
@@ -66,7 +70,7 @@ export const sv: Translation<typeof en> = {
   "editor.font.sans": "Sans serif", // en
   "editor.font.serif": "Serif", // en
   "editor.font.rounded": "Rundad",
-  "editor.font.mono": "Monospace", // en
+  "editor.font.mono": "Kod",
   "editor.font.impact": "Smal och fet",
   "editor.font.hand": "Handskriven",
   "editor.penWidth": "Pennbredd {n}",
@@ -103,7 +107,7 @@ export const sv: Translation<typeof en> = {
   "viewer.closeOnceVideo": "Stäng video som visas en gång",
   "viewer.oncePhoto": "Det här fotot kan bara visas en gång",
   "viewer.onceVideo": "Den här videon kan bara visas en gång",
-  "viewer.sentAt": "{day}, {time}", // en
+  "viewer.sentAt": "{day} kl. {time}",
   "viewer.video": "Video", // en
   "viewer.saveVideo": "Spara video",
   "viewer.fullscreen": "Helskärm",
@@ -332,17 +336,13 @@ export const sv: Translation<typeof en> = {
   "scan.reading": "Läser texten…",
   "scan.skipReading": "Hoppa över textläsning",
   "viewer.playMotion": "Spela upp rörelse",
-  "videoSend.gif": "Send as GIF", // en
-  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
-  "loadGif": "Load GIF", // en
-  "openGif": "Open GIF", // en
-  "viewer.saveMenu": "Save", // en
-  "viewer.saveMotionVideo": "Save as video", // en
-  "editor.motionLabel": "Send with motion", // en
-  "editor.motionOn": "Motion", // en
-  "editor.motionStill": "Still", // en
-  "editor.motionOnHint": "The few seconds around the photo go with it. Tap to send the photo only.", // en
-  "editor.motionOffHint": "Only the photo goes. Tap to send its motion too.", // en
-  "editor.coverFrame": "Photo from the motion", // en
-  "editor.coverCamera": "The photo the camera took", // en
+  "viewer.saveMenu": "Spara",
+  "viewer.saveMotionVideo": "Spara som video",
+  "editor.motionLabel": "Skicka med rörelse",
+  "editor.motionOn": "Rörelse",
+  "editor.motionStill": "Stillbild",
+  "editor.motionOnHint": "De få sekunderna runt bilden följer med. Tryck för att bara skicka bilden.",
+  "editor.motionOffHint": "Bara bilden skickas. Tryck för att skicka rörelsen också.",
+  "editor.coverFrame": "Bild från rörelsen",
+  "editor.coverCamera": "Bilden som kameran tog",
 };

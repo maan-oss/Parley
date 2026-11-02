@@ -51,6 +51,10 @@ export const ko: Translation<typeof en> = {
   "videoSend.label": "동영상 보내기",
   "videoSend.preview": "보낼 동영상",
   "videoSend.close": "이 동영상 보내지 않기",
+  "videoSend.gif": "GIF로 보내기",
+  "videoSend.gifOn": "GIF로 전송돼요: 소리 없이 반복 재생",
+  "loadGif": "GIF 불러오기",
+  "openGif": "GIF 열기",
   "editor.originalNoEdits": "“원본 보내기”를 켜면 편집 내용 없이 찍은 그대로 사진을 보내요.",
   "editor.addText": "텍스트 추가",
   "editor.draw": "그리기",
@@ -332,17 +336,13 @@ export const ko: Translation<typeof en> = {
   "scan.reading": "텍스트를 읽는 중…",
   "scan.skipReading": "텍스트 읽기 건너뛰기",
   "viewer.playMotion": "모션 재생",
-  "videoSend.gif": "Send as GIF", // en
-  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
-  "loadGif": "Load GIF", // en
-  "openGif": "Open GIF", // en
-  "viewer.saveMenu": "Save", // en
-  "viewer.saveMotionVideo": "Save as video", // en
-  "editor.motionLabel": "Send with motion", // en
-  "editor.motionOn": "Motion", // en
-  "editor.motionStill": "Still", // en
-  "editor.motionOnHint": "The few seconds around the photo go with it. Tap to send the photo only.", // en
-  "editor.motionOffHint": "Only the photo goes. Tap to send its motion too.", // en
-  "editor.coverFrame": "Photo from the motion", // en
-  "editor.coverCamera": "The photo the camera took", // en
+  "viewer.saveMenu": "저장",
+  "viewer.saveMotionVideo": "동영상으로 저장",
+  "editor.motionLabel": "모션과 함께 보내기",
+  "editor.motionOn": "모션",
+  "editor.motionStill": "정지",
+  "editor.motionOnHint": "사진 앞뒤 몇 초가 함께 전송돼요. 탭하면 사진만 보내요.",
+  "editor.motionOffHint": "사진만 전송돼요. 탭하면 모션도 함께 보내요.",
+  "editor.coverFrame": "모션 중 한 장면",
+  "editor.coverCamera": "카메라로 찍은 사진",
 };

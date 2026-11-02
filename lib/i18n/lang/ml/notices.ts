@@ -9,6 +9,10 @@ export const ml: Translation<typeof en> = {
   "addedYouTo": "{who} നിങ്ങളെ ചേർത്തു",
   "joinedByLink": "{who} ഒരു ക്ഷണ ലിങ്ക് വഴി ഗ്രൂപ്പിൽ ചേർന്നു",
   "joinedByLinkYou": "നിങ്ങൾ ഒരു ക്ഷണ ലിങ്ക് വഴി ഗ്രൂപ്പിൽ ചേർന്നു",
+  "communityAdded": "{who} ഈ ഗ്രൂപ്പിനെ “{name}” കമ്മ്യൂണിറ്റിയിലേക്ക് ചേർത്തു",
+  "communityAddedYou": "നിങ്ങൾ ഈ ഗ്രൂപ്പിനെ “{name}” കമ്മ്യൂണിറ്റിയിലേക്ക് ചേർത്തു",
+  "communityRemoved": "{who} ഈ ഗ്രൂപ്പിനെ “{name}” കമ്മ്യൂണിറ്റിയിൽ നിന്ന് നീക്കം ചെയ്തു",
+  "communityRemovedYou": "നിങ്ങൾ ഈ ഗ്രൂപ്പിനെ “{name}” കമ്മ്യൂണിറ്റിയിൽ നിന്ന് നീക്കം ചെയ്തു",
   "left": "{who} ഗ്രൂപ്പ് വിട്ടു",
   "leftYou": "നിങ്ങൾ ഗ്രൂപ്പ് വിട്ടു",
   "removed": "{who} {them} നെ നീക്കം ചെയ്തു",
@@ -99,8 +103,4 @@ export const ml: Translation<typeof en> = {
   "family.endKeptTeen": "മേൽനോട്ടം തുടരാൻ നിങ്ങൾ തീരുമാനിച്ചു, {parent} നെ അറിയിച്ചിട്ടുണ്ട്",
   "family.ended": "{teen} ന്റെ അക്കൗണ്ടിന്റെ മേൽനോട്ടം അവസാനിച്ചു. അവരുടെ സെറ്റിംഗ്സ് വീണ്ടും അവർക്ക് തന്നെ മാറ്റാം.",
   "family.endedTeen": "{parent} ന്റെ മേൽനോട്ടം അവസാനിച്ചു. നിങ്ങളുടെ സെറ്റിംഗ്സ് വീണ്ടും നിങ്ങൾക്ക് തന്നെ മാറ്റാം.",
-  "communityAdded": "{who} added this group to the community “{name}”", // en
-  "communityAddedYou": "You added this group to the community “{name}”", // en
-  "communityRemoved": "{who} removed this group from the community “{name}”", // en
-  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

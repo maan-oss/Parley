@@ -13,18 +13,19 @@ export const ha: Translation<typeof en> = {
   "memberAdmin": "{name}, admin", // en
   "members_one": "memba {count}",
   "members_other": "membobi {count}",
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "membersSeeAll_one": "Duba duka {count}",
+  "membersSeeAll_other": "Duba duka {count}",
+  "membersSeeAllHint": "Bincika da suna ko sunan mai amfani",
+  "membersSearch": "Bincika membobi",
+  "membersNoMatch": "Babu memba da ya dace da “{query}”",
+  "membersFound_one": "An sami memba {count}",
+  "membersFound_other": "An sami membobi {count}",
   "subtitle.group_one": "Rukuni · memba {count}",
   "subtitle.group_other": "Rukuni · membobi {count}",
   "subtitle.channel_one": "Tasha · memba {count}",
   "subtitle.channel_other": "Tasha · membobi {count}",
   "partOf": "Wani ɓangare na {name}",
+  "channelMembersHidden": "A sanarwar al'umma, membobi suna ganin masu gudanarwarta ne kawai, kuma masu gudanarwa ne kawai ke ganin wanda ke cikinta.",
   "editName": "Gyara sunan rukuni",
   "editDescription": "Gyara bayanin rukuni",
   "description.add": "Ƙara bayanin rukuni",
@@ -362,6 +363,9 @@ export const ha: Translation<typeof en> = {
   "common.withMore_other": "{names} +{count}", // en
   "encryption.groupReactions": "Martani",
   "encryption.groupOpen": "Ba a ɓoye shi daga ƙarshe zuwa ƙarshe ba tukuna: hoton rukuni, wanda ke cikin rukunin da kuma masu gudanarwarsa, da kuma saƙonnin da aka manna (ba abin da suka ce ba).",
+  "encryption.groupStillOpen": "Ba a ɓoye daga ƙarshe zuwa ƙarshe: wanda ke cikin rukunin da kuma masu gudanarwarsa, abin da uwar garken ke buƙata don isar da saƙonni. Hoton rukuni da aka saita kafin a fara ɓoye hotuna yana nan yadda yake har sai wani ya canja shi.",
+  "encryption.groupPhoto": "Hoton rukunin",
+  "encryption.groupPins": "Waɗanne saƙonni aka manna, da lakabin membobi",
   "encryption.tabCode": "Lamba",
   "encryption.tabScan": "Duba",
   "encryption.qrLabel": "Lambar tsaronku da {name}, a matsayin lambar QR",
@@ -424,8 +428,4 @@ export const ha: Translation<typeof en> = {
   "business.item.open": "Buɗe {name}",
   "business.labels": "Lakabi",
   "business.labelsNone": "Babu",
-  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
-  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
-  "encryption.groupPhoto": "The group’s photo", // en
-  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

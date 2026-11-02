@@ -52,35 +52,35 @@ export const de: Translation<typeof en> = {
   "voiceChat.react": "Reagieren",
   "voiceChat.reactWith": "Mit {emoji} reagieren",
   "voiceChat.noMic": "Parley benötigt Ihr Mikrofon, um dem Sprachchat beizutreten.",
-  "voiceChat.noMicListen": "Parley couldn’t open your microphone. You’re still listening.", // en
-  "voiceChat.listen": "Listen", // en
-  "voiceChat.listenLabel": "Listen to the voice chat, with your microphone off", // en
-  "voiceChat.listening": "Listening · your microphone is off", // en
+  "voiceChat.noMicListen": "Parley konnte Ihr Mikrofon nicht öffnen. Sie hören weiter zu.",
+  "voiceChat.listen": "Zuhören",
+  "voiceChat.listenLabel": "Dem Sprachchat zuhören, mit ausgeschaltetem Mikrofon",
+  "voiceChat.listening": "Zuhören · Ihr Mikrofon ist aus",
   "voiceChat.admin": "Admin", // en
-  "voiceChat.personLabel": "{name}: what you can do", // en
-  "voiceChat.handPlace": "Hand raised, number {count} in line", // en
-  "voiceChat.handFirst": "Hand raised · next to speak", // en
-  "voiceChat.handLater_one": "Hand raised · {count} person before them", // en
-  "voiceChat.handLater_other": "Hand raised · {count} people before them", // en
-  "voiceChat.canSpeak": "Microphone on", // en
-  "voiceChat.next": "Next to speak", // en
-  "voiceChat.justNow": "Just now", // en
-  "voiceChat.handsUp_one": "{count} hand up", // en
-  "voiceChat.handsUp_other": "{count} hands up", // en
-  "voiceChat.invite": "Invite to speak", // en
-  "voiceChat.inviteName": "Invite {name} to speak", // en
-  "voiceChat.inviteSub": "They’re asked. Their microphone stays off until they choose.", // en
-  "voiceChat.invited": "Asked {name} to speak", // en
-  "voiceChat.lower": "Lower hand", // en
-  "voiceChat.lowerName": "Lower {name}’s hand", // en
-  "voiceChat.askTitle": "{name} invites you to speak", // en
-  "voiceChat.askNotNow": "Not now", // en
-  "voiceChat.askUnmute": "Unmute", // en
-  "voiceChat.captions": "Live captions", // en
-  "voiceChat.captionsOn": "Turn on live captions", // en
-  "voiceChat.captionsOff": "Turn off live captions", // en
-  "voiceChat.captionsPreparing": "Getting captions ready on this device…", // en
-  "voiceChat.captionsWaiting": "What people say will show here.", // en
-  "voiceChat.captionsNote": "Written on this device. The call’s audio isn’t sent anywhere.", // en
-  "voiceChat.captionsUnavailable": "Live captions aren’t available in your language on this device.", // en
+  "voiceChat.personLabel": "{name}: Das können Sie tun",
+  "voiceChat.handPlace": "Hand gehoben, Nummer {count} in der Reihe",
+  "voiceChat.handFirst": "Hand gehoben · als Nächstes dran",
+  "voiceChat.handLater_one": "Hand gehoben · {count} Person davor",
+  "voiceChat.handLater_other": "Hand gehoben · {count} Personen davor",
+  "voiceChat.canSpeak": "Mikrofon an",
+  "voiceChat.next": "Als Nächstes dran",
+  "voiceChat.justNow": "Gerade eben",
+  "voiceChat.handsUp_one": "{count} Hand oben",
+  "voiceChat.handsUp_other": "{count} Hände oben",
+  "voiceChat.invite": "Zum Sprechen einladen",
+  "voiceChat.inviteName": "{name} zum Sprechen einladen",
+  "voiceChat.inviteSub": "Die Person wird gefragt. Ihr Mikrofon bleibt aus, bis sie sich entscheidet.",
+  "voiceChat.invited": "{name} zum Sprechen eingeladen",
+  "voiceChat.lower": "Hand senken",
+  "voiceChat.lowerName": "Hand von {name} senken",
+  "voiceChat.askTitle": "{name} lädt Sie zum Sprechen ein",
+  "voiceChat.askNotNow": "Nicht jetzt",
+  "voiceChat.askUnmute": "Stummschaltung aufheben",
+  "voiceChat.captions": "Live-Untertitel",
+  "voiceChat.captionsOn": "Live-Untertitel einschalten",
+  "voiceChat.captionsOff": "Live-Untertitel ausschalten",
+  "voiceChat.captionsPreparing": "Untertitel werden auf diesem Gerät vorbereitet…",
+  "voiceChat.captionsWaiting": "Was gesagt wird, erscheint hier.",
+  "voiceChat.captionsNote": "Auf diesem Gerät geschrieben. Der Ton des Anrufs wird nirgendwohin gesendet.",
+  "voiceChat.captionsUnavailable": "Live-Untertitel sind in Ihrer Sprache auf diesem Gerät nicht verfügbar.",
 };

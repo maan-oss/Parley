@@ -214,6 +214,33 @@ export const lo: Translation<typeof en> = {
   "home.signingOut": "ກຳລັງອອກຈາກລະບົບ…",
   "home.signOutTitle": "ອອກຈາກ Parley ບໍ?",
   "home.signOutBody": "ໂປຣແກຣມທ່ອງເວັບນີ້ຈະລືມແຊັດ ແລະ ກະແຈຂອງທ່ານ. ທ່ານສາມາດເຂົ້າສູ່ລະບົບອີກເມື່ອໃດກໍໄດ້.",
+  "home.signOutBodyOthers": "ອຸປະກອນນີ້ຈະລືມແຊັດ ແລະ ກະແຈຂອງບັນຊີນີ້. ບັນຊີອື່ນຂອງທ່ານຢູ່ບ່ອນນີ້ຍັງເຂົ້າສູ່ລະບົບຢູ່.",
+  "accounts.title": "ບັນຊີ",
+  "accounts.switch": "ສະຫຼັບບັນຊີ",
+  "accounts.switchTo": "ສະຫຼັບໄປບັນຊີນີ້",
+  "accounts.add": "ເພີ່ມບັນຊີ",
+  "accounts.addSub": "ເຂົ້າສູ່ລະບົບ ຫຼື ສ້າງບັນຊີໃໝ່. ສູງສຸດ {max} ໃນອຸປະກອນນີ້, ແລະ ບັນຊີນີ້ຍັງເຂົ້າສູ່ລະບົບຢູ່.",
+  "accounts.addTitle": "ເພີ່ມບັນຊີ",
+  "accounts.inUse": "ກຳລັງໃຊ້ຢູ່",
+  "accounts.unread_one": "ຂໍ້ຄວາມທີ່ຍັງບໍ່ໄດ້ອ່ານ {count} ຂໍ້ຄວາມ",
+  "accounts.unread_other": "ຂໍ້ຄວາມທີ່ຍັງບໍ່ໄດ້ອ່ານ {count} ຂໍ້ຄວາມ",
+  "accounts.othersUnread_one": "ຂໍ້ຄວາມທີ່ຍັງບໍ່ໄດ້ອ່ານ {count} ຂໍ້ຄວາມໃນບັນຊີອື່ນຂອງທ່ານ",
+  "accounts.othersUnread_other": "ຂໍ້ຄວາມທີ່ຍັງບໍ່ໄດ້ອ່ານ {count} ຂໍ້ຄວາມໃນບັນຊີອື່ນຂອງທ່ານ",
+  "accounts.more": "ຕົວເລືອກເພີ່ມເຕີມສຳລັບ {name}",
+  "accounts.remove": "ເອົາອອກຈາກອຸປະກອນນີ້",
+  "accounts.removeTitle": "ເອົາ {name} ອອກຈາກອຸປະກອນນີ້ບໍ?",
+  "accounts.removeBody": "ອຸປະກອນນີ້ຈະລືມແຊັດ, ກະແຈ ແລະ ລັອກແອັບຂອງບັນຊີ, ແລະ ການແຈ້ງເຕືອນຂອງບັນຊີຈະຢຸດຢູ່ບ່ອນນີ້. ບໍ່ມີຫຍັງປ່ຽນໃນອຸປະກອນອື່ນຂອງທ່ານ, ແລະ ທ່ານເພີ່ມກັບຄືນໄດ້ທຸກເວລາ.",
+  "accounts.removeAction": "ເອົາອອກ",
+  "accounts.removed": "ເອົາ {name} ອອກຈາກອຸປະກອນນີ້ແລ້ວ",
+  "accounts.signOutAll": "ອອກຈາກລະບົບທຸກບັນຊີ",
+  "accounts.signOutAllTitle": "ອອກຈາກລະບົບທຸກບັນຊີບໍ?",
+  "accounts.signOutAllBody": "ອຸປະກອນນີ້ຈະລືມແຊັດ ແລະ ກະແຈຂອງທຸກບັນຊີ. ທ່ານເຂົ້າສູ່ລະບົບໃໝ່ໄດ້ທຸກເວລາ.",
+  "accounts.signOutAllAction": "ອອກຈາກລະບົບທັງໝົດ",
+  "accounts.note": "ການແຈ້ງເຕືອນຍັງມາຈາກທຸກບັນຊີ, ແຕ່ລະອັນລະບຸຊື່ບັນຊີ. ແຕ່ລະບັນຊີເກັບແຊັດ, ກະແຈ, ສື່ ແລະ ລັອກແອັບຂອງຕົນເອງໄວ້ທີ່ນີ້.",
+  "accounts.holdPhone": "ແຕະຄ້າງທີ່ ການຕັ້ງຄ່າ ໃນແຖບແທັບເພື່ອສະຫຼັບໄດ້ທຸກເວລາ.",
+  "accounts.holdDesktop": "ຄລິກຂວາທີ່ຮູບຂອງທ່ານໃນແຖບຂ້າງເພື່ອສະຫຼັບໄດ້ທຸກເວລາ.",
+  "accounts.switching": "ກຳລັງສະຫຼັບໄປ {name}",
+  "accounts.inCall": "ວາງສາຍກ່ອນສະຫຼັບບັນຊີ.",
   "home.signOutAction": "ອອກຈາກລະບົບ",
   "home.signedInAs": "ເຂົ້າສູ່ລະບົບເປັນ {handle}",
   "account.photoUpdated": "ອັບເດດຮູບໂປຣໄຟລ໌ແລ້ວ",
@@ -226,6 +253,7 @@ export const lo: Translation<typeof en> = {
   "profile.editName": "ແກ້ໄຂຊື່",
   "profile.editAbout": "ແກ້ໄຂຂໍ້ຄວາມກ່ຽວກັບ",
   "profile.addAbout": "ເພີ່ມຂໍ້ຄວາມກ່ຽວກັບຕົວທ່ານເອງ",
+  "profile.sealedNote": "ແຖວແນະນຳຕົວ, ຮູບ ແລະ ແບນເນີຂອງທ່ານເຂົ້າລະຫັດແບບ end-to-end. ມີແຕ່ຄົນທີ່ການຕັ້ງຄ່າຄວາມເປັນສ່ວນຕົວຂອງທ່ານອະນຸຍາດເທົ່ານັ້ນທີ່ເຫັນໄດ້.",
   "profile.hint": "ແຕະທີ່ຊື່, ຂໍ້ຄວາມ ຫຼື ແບນເນີຂອງທ່ານເພື່ອປ່ຽນ.",
   "profile.bannerUpdated": "ອັບເດດແບນເນີແລ້ວ",
   "profile.bannerRemoved": "ລຶບແບນເນີແລ້ວ",
@@ -566,7 +594,7 @@ export const lo: Translation<typeof en> = {
   "storage.resetUsage": "ຣີເຊັດສະຖິຕິ",
   "storage.power": "ໂໝດປະຢັດພະລັງງານ",
   "storage.powerOff": "ປິດ",
-  "storage.powerOn": "On", // en
+  "storage.powerOn": "ເປີດ",
   "storage.powerAuto": "ອັດຕະໂນມັດ",
   "storage.powerNote": "ຢຸດການເຄື່ອນໄຫວ ແລະ ຮູບສ່ວນໃຫຍ່ເພື່ອໃຫ້ Parley ໃຊ້ແບັດເຕີຣີໜ້ອຍລົງ.",
   "storage.powerAutoNote": "ເປີດເອງເມື່ອແບັດເຕີຣີຕ່ຳກວ່າ {percent} ແລະ ບໍ່ໄດ້ສາກ.",
@@ -577,6 +605,8 @@ export const lo: Translation<typeof en> = {
   "a11y.reduceMotionSub": "ປິດອະນິເມຊັນສ່ວນໃຫຍ່",
   "a11y.highContrast": "ຄວາມຄົມຊັດສູງ",
   "a11y.highContrastSub": "ເສັ້ນຂອບ ແລະ ຕົວໜັງສືທີ່ຊັດເຈນຂຶ້ນ",
+  "a11y.haptics": "ການສັ່ນຕອບສະໜອງ",
+  "a11y.hapticsSub": "ການສັ່ນເບົາໆ ທີ່ທ່ານຮູ້ສຶກໄດ້ເວລາເລືອກ, ສົ່ງ ແລະ ບັນທຶກ. ການຫຼຸດການເຄື່ອນໄຫວຍັງເປີດສິ່ງນີ້ໄວ້.",
   "a11y.textSize": "ຂະໜາດຕົວໜັງສື",
   "a11y.sizeDefault": "ປົກກະຕິ",
   "a11y.sizeLarger": "ໃຫຍ່ຂຶ້ນ",
@@ -809,10 +839,13 @@ export const lo: Translation<typeof en> = {
   "appearance.scheduleOff": "ຕາມໂທລະສັບຂອງທ່ານ",
   "appearance.darkHours": "ມືດລະຫວ່າງ",
   "appearance.darkFrom": "ແຕ່",
-  "appearance.darkTo": "To", // en
+  "appearance.darkTo": "ເຖິງ",
   "appearance.black": "ດຳລ້ວນ",
   "appearance.blackSub": "ສີດຳຢ່າງແທ້ຈິງໃນຕອນກາງຄືນ, ເບົາກວ່າສຳລັບໜ້າຈໍ OLED",
   "security.notifyOn": "ຮັບການແຈ້ງເຕືອນໃນອຸປະກອນອື່ນຂອງທ່ານເມື່ອບັນຊີຂອງທ່ານມີການເຂົ້າສູ່ລະບົບຈາກບ່ອນໃໝ່.",
+  "security.hold": "ພັກຂໍ້ຄວາມໄວ້ເມື່ອມີເລກຄວາມປອດໄພໃໝ່",
+  "security.holdSub": "ເມື່ອຜູ້ຕິດຕໍ່ທີ່ທ່ານຢືນຢັນໄວ້ມີເລກຄວາມປອດໄພໃໝ່, ຂໍ້ຄວາມຫາເຂົາຈະລໍຖ້າຈົນກວ່າທ່ານຈະກວດ.",
+  "security.holdNote": "ເລກຄວາມປອດໄພປ່ຽນເມື່ອມີຄົນເຂົ້າສູ່ລະບົບໃນໂທລະສັບ ຫຼື ໂປຣແກຣມທ່ອງເວັບເຄື່ອງໃໝ່. ໂດຍປົກກະຕິກໍມີແຕ່ເທົ່ານັ້ນ; ການພັກຂໍ້ຄວາມຂອງທ່ານໄວ້ຊ່ວຍໃຫ້ແນ່ໃຈ.",
   "security.alertTitle": "ມີການເຂົ້າສູ່ລະບົບບັນຊີຂອງທ່ານຄັ້ງໃໝ່",
   "security.alertBody": "{device}. ຖ້າບໍ່ແມ່ນທ່ານ, ໃຫ້ອອກຈາກລະບົບໃນ ການຕັ້ງຄ່າ → ອຸປະກອນທີ່ເຊື່ອມຕໍ່.",
   "security.directoryTitle": "ມີກະແຈທີ່ທ່ານບໍ່ຮູ້ຈັກຢູ່ໃນລາຍການຂອງບັນຊີທ່ານ",
@@ -837,6 +870,12 @@ export const lo: Translation<typeof en> = {
   "strict.lineLinks": "No link previews, so no page is opened for a link",
   "strict.lineAlerts": "ການແຈ້ງເຕືອນຄວາມປອດໄພຍັງເປີດຢູ່",
   "strict.lineMedia": "ສື່ຈາກຄົນແປກໜ້າຈະລໍຖ້າຈົນກວ່າທ່ານຈະແຕະ",
+  "strict.lineVerified": "ຂໍ້ຄວາມຫາຜູ້ຕິດຕໍ່ທີ່ຢືນຢັນແລ້ວຈະລໍຖ້າ ຖ້າເລກຄວາມປອດໄພຂອງເຂົາປ່ຽນ",
+  "strict.lineTwoStepOn": "ການຢືນຢັນສອງຂັ້ນຕອນເປີດຢູ່",
+  "strict.lineTwoStepOff": "ການຢືນຢັນສອງຂັ້ນຕອນຕ້ອງໃຊ້ແອັບຢືນຢັນ",
+  "strict.setUpTwoStep": "ຕັ້ງຄ່າ",
+  "strict.twoStepMissing": "ຕັ້ງຄ່າການຢືນຢັນສອງຂັ້ນຕອນເພື່ອເຮັດໂໝດເຂັ້ມງວດໃຫ້ສົມບູນ.",
+  "strict.heldShortOn": "ເປີດຢູ່ໃນຂະນະທີ່ໂໝດເຂັ້ມງວດເປີດຢູ່",
   "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
   "strict.turnOn": "ເປີດ",
   "strict.turnedOn": "ເປີດໂໝດເຂັ້ມງວດແລ້ວ",
@@ -914,6 +953,7 @@ export const lo: Translation<typeof en> = {
   "family.teen.groups": "ໃຜເພີ່ມທ່ານເຂົ້າກຸ່ມໄດ້",
   "family.teen.channels": "ຊ່ອງ",
   "family.teen.meet": "ພົບຄົນ",
+  "family.teen.accounts": "ບັນຊີອື່ນໃນອຸປະກອນນີ້",
   "family.teen.profile": "ໃຜເຫັນສະຖານະ, ຮູບ, ກ່ຽວກັບ ແລະ ເວລາອອນລາຍຄັ້ງສຸດທ້າຍຂອງທ່ານ",
   "family.teen.quiet": "ຊ່ວງເວລາງຽບ",
   "family.teen.media": "ສື່ຈາກຄົນທີ່ບໍ່ແມ່ນລາຍຊື່ຂອງທ່ານ",
@@ -946,7 +986,7 @@ export const lo: Translation<typeof en> = {
   "family.teen.endingSub": "ຫຼື ໄວກວ່ານັ້ນ ຖ້າ {name} ຕົກລົງ.",
   "family.teen.keep": "ຄົງການກຳກັບດູແລໄວ້",
   "family.teen.kept": "ການກຳກັບດູແລຍັງເປີດຢູ່. ແຈ້ງ {name} ແລ້ວ.",
-  "family.on": "On", // en
+  "family.on": "ເປີດ",
   "family.off": "ປິດ",
   "family.quiet.span": "{from} ຫາ {to}",
   "family.setBy": "ຕັ້ງໂດຍ {name}",
@@ -973,6 +1013,8 @@ export const lo: Translation<typeof en> = {
   "family.parent.channelsSub": "ຕິດຕາມຊ່ອງສາທາລະນະ",
   "family.parent.meet": "ພົບຄົນ",
   "family.parent.meetSub": "ຊອກຫາ ແລະ ຖືກຊອກພົບໂດຍຄົນທີ່ເຂົາເຈົ້າບໍ່ຮູ້ຈັກ",
+  "family.parent.accounts": "ບັນຊີອື່ນ",
+  "family.parent.accountsSub": "ການເພີ່ມບັນຊີ Parley ອີກບັນຊີໃນໂທລະສັບ ຫຼື ໂປຣແກຣມທ່ອງເວັບຂອງເຂົາ",
   "family.parent.profile": "ໃຜເຫັນສະຖານະ, ຮູບ, ກ່ຽວກັບ ແລະ ເວລາອອນລາຍຄັ້ງສຸດທ້າຍຂອງເຂົາເຈົ້າ",
   "family.parent.profileContacts": "ສະເພາະລາຍຊື່",
   "family.parent.profileContactsSub": "ຄົນອື່ນເຫັນສະເພາະຊື່ຂອງເຂົາເຈົ້າ",
@@ -982,7 +1024,7 @@ export const lo: Translation<typeof en> = {
   "family.parent.quiet": "ຊ່ວງເວລາງຽບ",
   "family.parent.quietSub": "ບໍ່ມີການແຈ້ງເຕືອນໃນໂທລະສັບຂອງ {name} ລະຫວ່າງເວລາເຫຼົ່ານີ້. ສາຍຂອງທ່ານຍັງດັງຢູ່.",
   "family.parent.quietFrom": "ແຕ່",
-  "family.parent.quietTo": "To", // en
+  "family.parent.quietTo": "ເຖິງ",
   "family.parent.quietNote": "ຕາມເວລາຂອງ {name} ເອງ, ບໍ່ວ່າເຂົາເຈົ້າຈະຢູ່ໃສ.",
   "family.parent.media": "ສື່ຈາກຄົນທີ່ເຂົາເຈົ້າບໍ່ຮູ້ຈັກ",
   "family.parent.mediaSub": "ຮູບ, ວິດີໂອ ແລະ ໄຟລ໌ຈາກຄົນທີ່ບໍ່ແມ່ນລາຍຊື່ຂອງ {name} ຈະລໍຖ້າໃຫ້ແຕະ. ເປີດຢູ່ສະເໝີ.",
@@ -1147,46 +1189,4 @@ export const lo: Translation<typeof en> = {
   "business.items.uploading": "ກຳລັງເພີ່ມຮູບ…",
   "business.items.full": "ແຄັດຕາລັອກຂອງທ່ານເຕັມແລ້ວ ({max} ລາຍການ). ລຶບໜຶ່ງລາຍການເພື່ອເພີ່ມອັນໃໝ່.",
   "business.items.photoFailed": "ເພີ່ມຮູບນັ້ນບໍ່ສຳເລັດ. ລອງຮູບອື່ນ.",
-  "profile.sealedNote": "Your about line, photo and banner are end-to-end encrypted. Only the people your privacy settings allow can see them.", // en
-  "security.hold": "Hold messages on a new safety number", // en
-  "security.holdSub": "When a contact you verified gets a new safety number, messages to them wait until you check it.", // en
-  "security.holdNote": "A safety number changes when someone signs in on a new phone or browser. Usually that’s all it is; holding your messages makes sure.", // en
-  "strict.lineVerified": "Messages to a verified contact wait if their safety number changes", // en
-  "strict.lineTwoStepOn": "Two-step verification is on", // en
-  "strict.lineTwoStepOff": "Two-step verification needs an authenticator app", // en
-  "strict.setUpTwoStep": "Set up", // en
-  "strict.twoStepMissing": "Set up two-step verification to finish strict mode.", // en
-  "strict.heldShortOn": "On while strict mode is on", // en
-  "home.signOutBodyOthers": "This device forgets this account’s chats and keys. Your other accounts here stay signed in.", // en
-  "accounts.title": "Accounts", // en
-  "accounts.switch": "Switch account", // en
-  "accounts.switchTo": "Switch to this account", // en
-  "accounts.add": "Add account", // en
-  "accounts.addSub": "Sign in or create one. Up to {max} on this device, and this one stays signed in.", // en
-  "accounts.addTitle": "Add account", // en
-  "accounts.inUse": "In use", // en
-  "accounts.unread_one": "{count} unread message", // en
-  "accounts.unread_other": "{count} unread messages", // en
-  "accounts.othersUnread_one": "{count} unread message in your other accounts", // en
-  "accounts.othersUnread_other": "{count} unread messages in your other accounts", // en
-  "accounts.more": "More for {name}", // en
-  "accounts.remove": "Remove from this device", // en
-  "accounts.removeTitle": "Remove {name} from this device?", // en
-  "accounts.removeBody": "This device forgets its chats, keys and app lock, and its alerts stop here. Nothing changes on your other devices, and you can add it again any time.", // en
-  "accounts.removeAction": "Remove", // en
-  "accounts.removed": "{name} removed from this device", // en
-  "accounts.signOutAll": "Sign out of all accounts", // en
-  "accounts.signOutAllTitle": "Sign out of all accounts?", // en
-  "accounts.signOutAllBody": "This device forgets every account’s chats and keys. You can sign in again any time.", // en
-  "accounts.signOutAllAction": "Sign out of all", // en
-  "accounts.note": "Alerts keep coming from every account, each one named. Each account keeps its own chats, keys, media and app lock here.", // en
-  "accounts.holdPhone": "Touch and hold Settings in the tab bar to switch at any time.", // en
-  "accounts.holdDesktop": "Right-click your photo in the sidebar to switch at any time.", // en
-  "accounts.switching": "Switching to {name}", // en
-  "accounts.inCall": "End the call before switching accounts.", // en
-  "family.teen.accounts": "Other accounts on this device", // en
-  "family.parent.accounts": "Other accounts", // en
-  "family.parent.accountsSub": "Adding another Parley account on their phone or browser", // en
-  "a11y.haptics": "Haptics", // en
-  "a11y.hapticsSub": "Taps you can feel as you choose, send and record. Reduce motion leaves them on.", // en
 };

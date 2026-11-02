@@ -51,6 +51,10 @@ export const te: Translation<typeof en> = {
   "videoSend.label": "వీడియో పంపండి",
   "videoSend.preview": "మీరు పంపుతున్న వీడియో",
   "videoSend.close": "ఈ వీడియో పంపవద్దు",
+  "videoSend.gif": "GIFగా పంపండి",
+  "videoSend.gifOn": "GIFగా వెళ్తుంది: శబ్దం లేకుండా, లూప్‌లో",
+  "loadGif": "GIF లోడ్ చేయండి",
+  "openGif": "GIF తెరవండి",
   "editor.originalNoEdits": "“ఒరిజినల్ పంపండి” మీ ఎడిట్‌లు లేకుండా, ఫోటోను తీసినట్లుగానే పంపుతుంది.",
   "editor.addText": "టెక్స్ట్ జోడించండి",
   "editor.draw": "గీయండి",
@@ -332,17 +336,13 @@ export const te: Translation<typeof en> = {
   "scan.reading": "టెక్స్ట్‌ను చదువుతోంది…",
   "scan.skipReading": "టెక్స్ట్ చదవడాన్ని దాటవేయండి",
   "viewer.playMotion": "మోషన్ ప్లే చేయండి",
-  "videoSend.gif": "Send as GIF", // en
-  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
-  "loadGif": "Load GIF", // en
-  "openGif": "Open GIF", // en
-  "viewer.saveMenu": "Save", // en
-  "viewer.saveMotionVideo": "Save as video", // en
-  "editor.motionLabel": "Send with motion", // en
-  "editor.motionOn": "Motion", // en
-  "editor.motionStill": "Still", // en
-  "editor.motionOnHint": "The few seconds around the photo go with it. Tap to send the photo only.", // en
-  "editor.motionOffHint": "Only the photo goes. Tap to send its motion too.", // en
-  "editor.coverFrame": "Photo from the motion", // en
-  "editor.coverCamera": "The photo the camera took", // en
+  "viewer.saveMenu": "సేవ్ చేయండి",
+  "viewer.saveMotionVideo": "వీడియోగా సేవ్ చేయండి",
+  "editor.motionLabel": "మోషన్‌తో పంపండి",
+  "editor.motionOn": "మోషన్",
+  "editor.motionStill": "స్టిల్",
+  "editor.motionOnHint": "ఫోటో చుట్టూ ఉన్న కొన్ని సెకన్లు కూడా దానితో వెళ్తాయి. ఫోటోను మాత్రమే పంపడానికి నొక్కండి.",
+  "editor.motionOffHint": "ఫోటో మాత్రమే వెళ్తుంది. దాని మోషన్‌ను కూడా పంపడానికి నొక్కండి.",
+  "editor.coverFrame": "మోషన్ నుండి తీసిన ఫోటో",
+  "editor.coverCamera": "కెమెరా తీసిన ఫోటో",
 };

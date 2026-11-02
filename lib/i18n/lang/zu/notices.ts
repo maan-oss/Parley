@@ -9,6 +9,10 @@ export const zu: Translation<typeof en> = {
   "addedYouTo": "{who} ukungezile",
   "joinedByLink": "{who} ujoyine ngexhumanisi lokumemela",
   "joinedByLinkYou": "Ujoyine ngexhumanisi lokumemela",
+  "communityAdded": "{who} wengeze leli qembu emphakathini othi “{name}”",
+  "communityAddedYou": "Wengeze leli qembu emphakathini othi “{name}”",
+  "communityRemoved": "{who} wasusa leli qembu emphakathini othi “{name}”",
+  "communityRemovedYou": "Wasusa leli qembu emphakathini othi “{name}”",
   "left": "{who} ushiyile",
   "leftYou": "Ushiyile",
   "removed": "{who} ususe {them}",
@@ -99,8 +103,4 @@ export const zu: Translation<typeof en> = {
   "family.endKeptTeen": "Ukhethe ukugcina ukwengamela, futhi {parent} utshelwe",
   "family.ended": "Ukwengamela i-akhawunti ka-{teen} kuphelile. Izilungiselelo zakhe ziphinde ziba ngezakhe ukuzishintsha.",
   "family.endedTeen": "Ukwengamela kuka-{parent} kuphelile. Izilungiselelo zakho ziphinde ziba ngezakho ukuzishintsha.",
-  "communityAdded": "{who} added this group to the community “{name}”", // en
-  "communityAddedYou": "You added this group to the community “{name}”", // en
-  "communityRemoved": "{who} removed this group from the community “{name}”", // en
-  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

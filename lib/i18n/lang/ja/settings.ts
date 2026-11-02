@@ -214,6 +214,33 @@ export const ja: Translation<typeof en> = {
   "home.signingOut": "サインアウトしています…",
   "home.signOutTitle": "Parley からサインアウトしますか？",
   "home.signOutBody": "このブラウザーは、チャットと鍵を忘れます。いつでもまたサインインできます。",
+  "home.signOutBodyOthers": "この端末は、このアカウントのチャットと鍵を忘れます。ほかのアカウントは、ここでサインインしたままです。",
+  "accounts.title": "アカウント",
+  "accounts.switch": "アカウントを切り替え",
+  "accounts.switchTo": "このアカウントに切り替え",
+  "accounts.add": "アカウントを追加",
+  "accounts.addSub": "サインインするか、新しく作成します。この端末には最大 {max} 個まで追加でき、このアカウントはサインインしたままです。",
+  "accounts.addTitle": "アカウントを追加",
+  "accounts.inUse": "使用中",
+  "accounts.unread_one": "未読メッセージ {count} 件",
+  "accounts.unread_other": "未読メッセージ {count} 件",
+  "accounts.othersUnread_one": "ほかのアカウントに未読メッセージ {count} 件",
+  "accounts.othersUnread_other": "ほかのアカウントに未読メッセージ {count} 件",
+  "accounts.more": "{name}のその他の操作",
+  "accounts.remove": "この端末から削除",
+  "accounts.removeTitle": "{name}をこの端末から削除しますか？",
+  "accounts.removeBody": "この端末は、このアカウントのチャット、鍵、アプリのロックを忘れ、通知もここには届かなくなります。ほかの端末には何も起こらず、いつでもまた追加できます。",
+  "accounts.removeAction": "削除",
+  "accounts.removed": "{name}をこの端末から削除しました",
+  "accounts.signOutAll": "すべてのアカウントからサインアウト",
+  "accounts.signOutAllTitle": "すべてのアカウントからサインアウトしますか？",
+  "accounts.signOutAllBody": "この端末は、すべてのアカウントのチャットと鍵を忘れます。いつでもまたサインインできます。",
+  "accounts.signOutAllAction": "すべてサインアウト",
+  "accounts.note": "通知は、どのアカウントからも届き続け、それぞれアカウント名が付きます。各アカウントのチャット、鍵、メディア、アプリのロックは、この端末で別々に保管されます。",
+  "accounts.holdPhone": "タブバーの「設定」を長押しすると、いつでも切り替えられます。",
+  "accounts.holdDesktop": "サイドバーの自分の写真を右クリックすると、いつでも切り替えられます。",
+  "accounts.switching": "{name}に切り替えています",
+  "accounts.inCall": "アカウントを切り替える前に、通話を終了してください。",
   "home.signOutAction": "サインアウト",
   "home.signedInAs": "{handle} としてサインイン中",
   "account.photoUpdated": "プロフィール写真を更新しました",
@@ -226,6 +253,7 @@ export const ja: Translation<typeof en> = {
   "profile.editName": "名前を編集",
   "profile.editAbout": "自己紹介を編集",
   "profile.addAbout": "自己紹介を一言追加",
+  "profile.sealedNote": "自己紹介、写真、バナーはエンドツーエンド暗号化されています。プライバシー設定で許可した人だけが見られます。",
   "profile.hint": "名前、一言、バナーをタップすると変更できます。",
   "profile.bannerUpdated": "バナーを更新しました",
   "profile.bannerRemoved": "バナーを削除しました",
@@ -566,7 +594,7 @@ export const ja: Translation<typeof en> = {
   "storage.resetUsage": "統計をリセット",
   "storage.power": "省電力",
   "storage.powerOff": "オフ",
-  "storage.powerOn": "On", // en
+  "storage.powerOn": "オン",
   "storage.powerAuto": "自動",
   "storage.powerNote": "ほとんどのアニメーションと画像を止めて、Parley のバッテリー消費を抑えます。",
   "storage.powerAutoNote": "充電しておらず、バッテリー残量が{percent}未満のときに自動でオンになります。",
@@ -577,6 +605,8 @@ export const ja: Translation<typeof en> = {
   "a11y.reduceMotionSub": "ほとんどのアニメーションをオフにします",
   "a11y.highContrast": "ハイコントラスト",
   "a11y.highContrastSub": "枠線と文字を濃くします",
+  "a11y.haptics": "触覚フィードバック",
+  "a11y.hapticsSub": "選択、送信、録音のときに感じるタップ感です。「動きを減らす」をオンにしても有効のままです。",
   "a11y.textSize": "文字サイズ",
   "a11y.sizeDefault": "標準",
   "a11y.sizeLarger": "大きい",
@@ -809,10 +839,13 @@ export const ja: Translation<typeof en> = {
   "appearance.scheduleOff": "スマートフォンの設定に従う",
   "appearance.darkHours": "ダークにする時間帯",
   "appearance.darkFrom": "開始",
-  "appearance.darkTo": "To", // en
+  "appearance.darkTo": "終了",
   "appearance.black": "純黒",
   "appearance.blackSub": "夜間は真っ黒で表示。OLED 画面に優しい設定です",
   "security.notifyOn": "あなたのアカウントが新しい場所でサインインしたときに、ほかの端末に通知が届きます。",
+  "security.hold": "安全番号が変わったらメッセージを保留",
+  "security.holdSub": "確認済みの連絡先の安全番号が変わると、あなたが確認するまで、その連絡先へのメッセージは保留されます。",
+  "security.holdNote": "安全番号は、相手が新しいスマートフォンやブラウザーでサインインしたときに変わります。たいていはそれだけのことですが、メッセージを保留しておけば確実です。",
   "security.alertTitle": "アカウントへの新しいサインイン",
   "security.alertBody": "{device}。心当たりがない場合は、設定 → リンクされた端末 からサインアウトしてください。",
   "security.directoryTitle": "知らないキーがあなたのアカウントに登録されています",
@@ -837,6 +870,12 @@ export const ja: Translation<typeof en> = {
   "strict.lineLinks": "リンクのプレビューなし",
   "strict.lineAlerts": "セキュリティ通知はオンのまま",
   "strict.lineMedia": "知らない人からのメディアは、タップするまで読み込まれません",
+  "strict.lineVerified": "確認済みの連絡先の安全番号が変わると、その連絡先へのメッセージは保留されます",
+  "strict.lineTwoStepOn": "2 段階認証はオンです",
+  "strict.lineTwoStepOff": "2 段階認証には認証アプリが必要です",
+  "strict.setUpTwoStep": "設定する",
+  "strict.twoStepMissing": "厳格モードを完了するには、2 段階認証を設定してください。",
+  "strict.heldShortOn": "厳格モードがオンの間はオン",
   "strict.askNote": "いつでもオフにして元の設定に戻せます。",
   "strict.turnOn": "オンにする",
   "strict.turnedOn": "厳格モードはオンです",
@@ -914,6 +953,7 @@ export const ja: Translation<typeof en> = {
   "family.teen.groups": "グループに追加できる人",
   "family.teen.channels": "チャンネル",
   "family.teen.meet": "人を探す",
+  "family.teen.accounts": "この端末のほかのアカウント",
   "family.teen.profile": "ステータス・写真・自己紹介・最終接続を見られる人",
   "family.teen.quiet": "おやすみ時間",
   "family.teen.media": "連絡先にいない人からのメディア",
@@ -946,7 +986,7 @@ export const ja: Translation<typeof en> = {
   "family.teen.endingSub": "{name}が同意すれば、それより早く終了します。",
   "family.teen.keep": "見守りを続ける",
   "family.teen.kept": "見守りは続きます。{name}に通知しました。",
-  "family.on": "On", // en
+  "family.on": "オン",
   "family.off": "オフ",
   "family.quiet.span": "{from}～{to}",
   "family.setBy": "設定者：{name}",
@@ -973,6 +1013,8 @@ export const ja: Translation<typeof en> = {
   "family.parent.channelsSub": "公開チャンネルのフォロー",
   "family.parent.meet": "人を探す",
   "family.parent.meetSub": "知らない人を探したり、探されたりすること",
+  "family.parent.accounts": "ほかのアカウント",
+  "family.parent.accountsSub": "相手のスマートフォンやブラウザーに別の Parley アカウントを追加すること",
   "family.parent.profile": "ステータス・写真・自己紹介・最終接続を見られる人",
   "family.parent.profileContacts": "連絡先のみ",
   "family.parent.profileContactsSub": "それ以外の人には名前だけが表示されます",
@@ -982,7 +1024,7 @@ export const ja: Translation<typeof en> = {
   "family.parent.quiet": "おやすみ時間",
   "family.parent.quietSub": "この時間帯、{name}のスマートフォンには通知が届きません。あなたからの通話は鳴ります。",
   "family.parent.quietFrom": "開始",
-  "family.parent.quietTo": "To", // en
+  "family.parent.quietTo": "終了",
   "family.parent.quietNote": "{name}がどこにいても、本人の時計の時刻です。",
   "family.parent.media": "知らない人からのメディア",
   "family.parent.mediaSub": "{name}の連絡先にいない人からの写真、動画、ファイルは、タップするまで待機します。常にオンです。",
@@ -1147,46 +1189,4 @@ export const ja: Translation<typeof en> = {
   "business.items.uploading": "写真を追加しています…",
   "business.items.full": "カタログがいっぱいです（{max} 点）。追加するには、どれか 1 点を削除してください。",
   "business.items.photoFailed": "その写真を追加できませんでした。別の写真をお試しください。",
-  "profile.sealedNote": "Your about line, photo and banner are end-to-end encrypted. Only the people your privacy settings allow can see them.", // en
-  "security.hold": "Hold messages on a new safety number", // en
-  "security.holdSub": "When a contact you verified gets a new safety number, messages to them wait until you check it.", // en
-  "security.holdNote": "A safety number changes when someone signs in on a new phone or browser. Usually that’s all it is; holding your messages makes sure.", // en
-  "strict.lineVerified": "Messages to a verified contact wait if their safety number changes", // en
-  "strict.lineTwoStepOn": "Two-step verification is on", // en
-  "strict.lineTwoStepOff": "Two-step verification needs an authenticator app", // en
-  "strict.setUpTwoStep": "Set up", // en
-  "strict.twoStepMissing": "Set up two-step verification to finish strict mode.", // en
-  "strict.heldShortOn": "On while strict mode is on", // en
-  "home.signOutBodyOthers": "This device forgets this account’s chats and keys. Your other accounts here stay signed in.", // en
-  "accounts.title": "Accounts", // en
-  "accounts.switch": "Switch account", // en
-  "accounts.switchTo": "Switch to this account", // en
-  "accounts.add": "Add account", // en
-  "accounts.addSub": "Sign in or create one. Up to {max} on this device, and this one stays signed in.", // en
-  "accounts.addTitle": "Add account", // en
-  "accounts.inUse": "In use", // en
-  "accounts.unread_one": "{count} unread message", // en
-  "accounts.unread_other": "{count} unread messages", // en
-  "accounts.othersUnread_one": "{count} unread message in your other accounts", // en
-  "accounts.othersUnread_other": "{count} unread messages in your other accounts", // en
-  "accounts.more": "More for {name}", // en
-  "accounts.remove": "Remove from this device", // en
-  "accounts.removeTitle": "Remove {name} from this device?", // en
-  "accounts.removeBody": "This device forgets its chats, keys and app lock, and its alerts stop here. Nothing changes on your other devices, and you can add it again any time.", // en
-  "accounts.removeAction": "Remove", // en
-  "accounts.removed": "{name} removed from this device", // en
-  "accounts.signOutAll": "Sign out of all accounts", // en
-  "accounts.signOutAllTitle": "Sign out of all accounts?", // en
-  "accounts.signOutAllBody": "This device forgets every account’s chats and keys. You can sign in again any time.", // en
-  "accounts.signOutAllAction": "Sign out of all", // en
-  "accounts.note": "Alerts keep coming from every account, each one named. Each account keeps its own chats, keys, media and app lock here.", // en
-  "accounts.holdPhone": "Touch and hold Settings in the tab bar to switch at any time.", // en
-  "accounts.holdDesktop": "Right-click your photo in the sidebar to switch at any time.", // en
-  "accounts.switching": "Switching to {name}", // en
-  "accounts.inCall": "End the call before switching accounts.", // en
-  "family.teen.accounts": "Other accounts on this device", // en
-  "family.parent.accounts": "Other accounts", // en
-  "family.parent.accountsSub": "Adding another Parley account on their phone or browser", // en
-  "a11y.haptics": "Haptics", // en
-  "a11y.hapticsSub": "Taps you can feel as you choose, send and record. Reduce motion leaves them on.", // en
 };

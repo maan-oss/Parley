@@ -31,6 +31,13 @@ export const rw: Translation<typeof en> = {
   "community.about": "Ibyerekeye iki? (si ngombwa)",
   "community.description": "Ibisobanuro",
   "community.note": "Uba umuyobozi wawo. Abayobozi gusa ni bo boherereza mu muyoboro w’amatangazo wawo.",
+  "community.listed": "Garagaza muri Shakisha",
+  "community.listedOff": "Uw’ibanga. Abantu wongeyeho gusa ni bo bashobora kuwinjiramo, kandi izina n’ibisobanuro byawo birinzwe kuva ku ruhande rumwe kugeza ku rundi.",
+  "community.listedOn": "Umuntu wese ashobora kuwubona akawinjiramo, bityo izina n’ibisobanuro byawo ntibirinzwe.",
+  "community.sealedName": "Umuryango",
+  "community.privateNote": "Uw’ibanga · urinzwe kuva ku ruhande rumwe kugeza ku rundi",
+  "community.addMembers": "Ongeramo abanyamuryango",
+  "community.addMembersSub": "Biva ku makuru y’amatangazo",
   "community.create": "Kora umuryango",
   "community.ready": "{name} yiteguye",
   "community.yours": "Imiryango yawe",
@@ -56,6 +63,25 @@ export const rw: Translation<typeof en> = {
   "community.leave": "Sohoka",
   "community.leaveTitle": "Sohoka mu muryango",
   "community.join": "Injira mu muryango",
+  "community.edit": "Hindura umuryango",
+  "community.saving": "Birabikwa…",
+  "community.saved": "Umuryango wavuguruwe",
+  "community.noKey": "Iki gikoresho ntikiremera gufungura urufunguzo rw’umuryango. Fungura amatangazo y’umuryango, hanyuma ongera ugerageze.",
+  "community.manage": "Gucunga amatsinda",
+  "community.manageSub": "Ongeramo amatsinda uyobora, cyangwa ukureho amatsinda",
+  "community.manageNote": "Abanyamuryango b’itsinda babona umurongo iyo itsinda ryinjiye mu muryango cyangwa rikawuvamo. Bo ubwabo binjira mu muryango.",
+  "community.inThis_one": "Itsinda {count} muri uyu muryango",
+  "community.inThis_other": "Amatsinda {count} muri uyu muryango",
+  "community.yourGroups": "Amatsinda yawe ushobora kongeramo",
+  "community.noneToAdd": "Amatsinda uyobora atari mu muryango uwo ari wo wose agaragara hano.",
+  "community.add": "Ongeramo",
+  "community.remove": "Kuraho",
+  "community.addName": "Ongeramo {name} mu muryango",
+  "community.removeName": "Kuraho {name} mu muryango",
+  "community.added": "{name} yongeweho",
+  "community.removed": "{name} yakuweho",
+  "community.upcoming": "Biri hafi muri uyu muryango",
+  "community.announcementsShort": "Amatangazo",
   "admin.nameRequired": "Itsinda rigomba kugira izina.",
   "admin.editInfo": "Hindura amakuru y’itsinda",
   "admin.editInfoText": "Hindura izina ry’itsinda, ibisobanuro n’ifoto yaryo.",
@@ -186,30 +212,4 @@ export const rw: Translation<typeof en> = {
   "safety.stay": "Guma hano",
   "safety.quiet": "Ubutumwa bwaryo buguma buhishwe kandi nta jwi ritanga kugeza ubihisemo.",
   "safety.left": "Wavuye mu itsinda",
-  "community.listed": "List in Discover", // en
-  "community.listedOff": "Private. Only people you add can join, and its name and description are end-to-end encrypted.", // en
-  "community.listedOn": "Anyone can find and join it, so its name and description aren’t encrypted.", // en
-  "community.sealedName": "Community", // en
-  "community.privateNote": "Private · end-to-end encrypted", // en
-  "community.addMembers": "Add members", // en
-  "community.addMembersSub": "From the announcements’ info", // en
-  "community.edit": "Edit community", // en
-  "community.saving": "Saving…", // en
-  "community.saved": "Community updated", // en
-  "community.noKey": "This device can’t open the community’s key yet. Open the community’s announcements, then try again.", // en
-  "community.manage": "Manage groups", // en
-  "community.manageSub": "Add groups you’re an admin of, or take groups out", // en
-  "community.manageNote": "A group’s members see a line when it joins or leaves the community. They join the community themselves.", // en
-  "community.inThis_one": "{count} group in this community", // en
-  "community.inThis_other": "{count} groups in this community", // en
-  "community.yourGroups": "Your groups you can add", // en
-  "community.noneToAdd": "Groups you’re an admin of that aren’t in a community show here.", // en
-  "community.add": "Add", // en
-  "community.remove": "Remove", // en
-  "community.addName": "Add {name} to the community", // en
-  "community.removeName": "Take {name} out of the community", // en
-  "community.added": "Added {name}", // en
-  "community.removed": "Took {name} out", // en
-  "community.upcoming": "Coming up in this community", // en
-  "community.announcementsShort": "Announcements", // en
 };

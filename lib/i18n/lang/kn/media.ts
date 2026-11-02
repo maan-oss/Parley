@@ -51,6 +51,10 @@ export const kn: Translation<typeof en> = {
   "videoSend.label": "ವೀಡಿಯೊ ಕಳುಹಿಸಿ",
   "videoSend.preview": "ನೀವು ಕಳುಹಿಸುತ್ತಿರುವ ವೀಡಿಯೊ",
   "videoSend.close": "ಈ ವೀಡಿಯೊ ಕಳುಹಿಸಬೇಡಿ",
+  "videoSend.gif": "GIF ಆಗಿ ಕಳುಹಿಸಿ",
+  "videoSend.gifOn": "GIF ಆಗಿ ಹೋಗುತ್ತದೆ: ಶಬ್ದವಿಲ್ಲದೆ, ಲೂಪ್‌ನಲ್ಲಿ",
+  "loadGif": "GIF ಲೋಡ್ ಮಾಡಿ",
+  "openGif": "GIF ತೆರೆಯಿರಿ",
   "editor.originalNoEdits": "“ಮೂಲ ಕಳುಹಿಸಿ” ಫೋಟೋವನ್ನು ನಿಮ್ಮ ಬದಲಾವಣೆಗಳಿಲ್ಲದೆ, ತೆಗೆದಂತೆಯೇ ಕಳುಹಿಸುತ್ತದೆ.",
   "editor.addText": "ಪಠ್ಯ ಸೇರಿಸಿ",
   "editor.draw": "ಚಿತ್ರಿಸಿ",
@@ -332,17 +336,13 @@ export const kn: Translation<typeof en> = {
   "scan.reading": "ಪಠ್ಯವನ್ನು ಓದಲಾಗುತ್ತಿದೆ…",
   "scan.skipReading": "ಪಠ್ಯ ಓದುವುದನ್ನು ಬಿಟ್ಟುಬಿಡಿ",
   "viewer.playMotion": "ಚಲನೆ ಪ್ಲೇ ಮಾಡಿ",
-  "videoSend.gif": "Send as GIF", // en
-  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
-  "loadGif": "Load GIF", // en
-  "openGif": "Open GIF", // en
-  "viewer.saveMenu": "Save", // en
-  "viewer.saveMotionVideo": "Save as video", // en
-  "editor.motionLabel": "Send with motion", // en
-  "editor.motionOn": "Motion", // en
-  "editor.motionStill": "Still", // en
-  "editor.motionOnHint": "The few seconds around the photo go with it. Tap to send the photo only.", // en
-  "editor.motionOffHint": "Only the photo goes. Tap to send its motion too.", // en
-  "editor.coverFrame": "Photo from the motion", // en
-  "editor.coverCamera": "The photo the camera took", // en
+  "viewer.saveMenu": "ಉಳಿಸಿ",
+  "viewer.saveMotionVideo": "ವೀಡಿಯೊ ಆಗಿ ಉಳಿಸಿ",
+  "editor.motionLabel": "ಚಲನೆಯೊಂದಿಗೆ ಕಳುಹಿಸಿ",
+  "editor.motionOn": "ಚಲನೆ",
+  "editor.motionStill": "ಸ್ಥಿರ",
+  "editor.motionOnHint": "ಫೋಟೋ ಸುತ್ತಲಿನ ಕೆಲವು ಸೆಕೆಂಡುಗಳೂ ಅದರೊಂದಿಗೆ ಹೋಗುತ್ತವೆ. ಫೋಟೋ ಮಾತ್ರ ಕಳುಹಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ.",
+  "editor.motionOffHint": "ಫೋಟೋ ಮಾತ್ರ ಹೋಗುತ್ತದೆ. ಅದರ ಚಲನೆಯನ್ನೂ ಕಳುಹಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ.",
+  "editor.coverFrame": "ಚಲನೆಯಿಂದ ತೆಗೆದ ಫೋಟೋ",
+  "editor.coverCamera": "ಕ್ಯಾಮೆರಾ ತೆಗೆದ ಫೋಟೋ",
 };

@@ -123,7 +123,7 @@ export const de: Translation<typeof en> = {
   "mine.retryLabel": "Mein Status: Ein Update wurde nicht gesendet. Erneut versuchen",
   "mine.discard": "Das nicht gesendete Update verwerfen",
   "time.justNow": "Gerade eben",
-  "time.dayAt": "{day}, {time}", // en
+  "time.dayAt": "{day} um {time}",
   "compose.close": "Ohne zu teilen schließen",
   "compose.emoji": "Emoji", // en
   "compose.font": "Schrift: {name}",

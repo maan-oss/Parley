@@ -51,6 +51,10 @@ export const si: Translation<typeof en> = {
   "videoSend.label": "වීඩියෝව යවන්න",
   "videoSend.preview": "ඔබ යවන වීඩියෝව",
   "videoSend.close": "මෙම වීඩියෝව යවන්න එපා",
+  "videoSend.gif": "GIF ලෙස යවන්න",
+  "videoSend.gifOn": "GIF ලෙස යයි: නිහඬව, නැවත නැවත ධාවනය වේ",
+  "loadGif": "GIF පූරණය කරන්න",
+  "openGif": "GIF විවෘත කරන්න",
   "editor.originalNoEdits": "“මුල් ගොනුව යවන්න” ඔබේ සංස්කරණ නොමැතිව, ගත් ආකාරයටම ඡායාරූපය යවයි.",
   "editor.addText": "පෙළ එකතු කරන්න",
   "editor.draw": "අඳින්න",
@@ -332,17 +336,13 @@ export const si: Translation<typeof en> = {
   "scan.reading": "පෙළ කියවමින්…",
   "scan.skipReading": "පෙළ කියවීම මඟ හරින්න",
   "viewer.playMotion": "චලනය වාදනය කරන්න",
-  "videoSend.gif": "Send as GIF", // en
-  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
-  "loadGif": "Load GIF", // en
-  "openGif": "Open GIF", // en
-  "viewer.saveMenu": "Save", // en
-  "viewer.saveMotionVideo": "Save as video", // en
-  "editor.motionLabel": "Send with motion", // en
-  "editor.motionOn": "Motion", // en
-  "editor.motionStill": "Still", // en
-  "editor.motionOnHint": "The few seconds around the photo go with it. Tap to send the photo only.", // en
-  "editor.motionOffHint": "Only the photo goes. Tap to send its motion too.", // en
-  "editor.coverFrame": "Photo from the motion", // en
-  "editor.coverCamera": "The photo the camera took", // en
+  "viewer.saveMenu": "සුරකින්න",
+  "viewer.saveMotionVideo": "වීඩියෝවක් ලෙස සුරකින්න",
+  "editor.motionLabel": "චලනය සමඟ යවන්න",
+  "editor.motionOn": "චලනය",
+  "editor.motionStill": "ස්ථිර",
+  "editor.motionOnHint": "ඡායාරූපය වටා ඇති තත්පර කිහිපයත් ඒ සමඟ යයි. ඡායාරූපය පමණක් යැවීමට තට්ටු කරන්න.",
+  "editor.motionOffHint": "ඡායාරූපය පමණක් යයි. එහි චලනයත් යැවීමට තට්ටු කරන්න.",
+  "editor.coverFrame": "චලනයෙන් ගත් ඡායාරූපය",
+  "editor.coverCamera": "කැමරාව ගත් ඡායාරූපය",
 };

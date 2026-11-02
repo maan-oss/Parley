@@ -223,6 +223,37 @@ export const lt: Translation<typeof en> = {
   "home.signingOut": "Atsijungiama…",
   "home.signOutTitle": "Atsijungti nuo Parley?",
   "home.signOutBody": "Ši naršyklė pamirš jūsų pokalbius ir raktus. Galite prisijungti iš naujo bet kada.",
+  "home.signOutBodyOthers": "Šis įrenginys pamirš šios paskyros pokalbius ir raktus. Kitos jūsų paskyros čia liks prisijungusios.",
+  "accounts.title": "Paskyros",
+  "accounts.switch": "Perjungti paskyrą",
+  "accounts.switchTo": "Perjungti į šią paskyrą",
+  "accounts.add": "Pridėti paskyrą",
+  "accounts.addSub": "Prisijunkite arba susikurkite paskyrą. Iki {max} šiame įrenginyje, o ši liks prisijungusi.",
+  "accounts.addTitle": "Pridėti paskyrą",
+  "accounts.inUse": "Naudojama",
+  "accounts.unread_one": "{count} neperskaityta žinutė",
+  "accounts.unread_other": "{count} neperskaitytų žinučių",
+  "accounts.unread_few": "{count} neperskaitytos žinutės",
+  "accounts.unread_many": "{count} neperskaitytos žinutės",
+  "accounts.othersUnread_one": "{count} neperskaityta žinutė kitose jūsų paskyrose",
+  "accounts.othersUnread_other": "{count} neperskaitytų žinučių kitose jūsų paskyrose",
+  "accounts.othersUnread_few": "{count} neperskaitytos žinutės kitose jūsų paskyrose",
+  "accounts.othersUnread_many": "{count} neperskaitytos žinutės kitose jūsų paskyrose",
+  "accounts.more": "Daugiau: {name}",
+  "accounts.remove": "Pašalinti iš šio įrenginio",
+  "accounts.removeTitle": "Pašalinti {name} iš šio įrenginio?",
+  "accounts.removeBody": "Šis įrenginys pamirš jos pokalbius, raktus ir programėlės užraktą, o jos pranešimai čia nutrūks. Kituose jūsų įrenginiuose niekas nesikeičia, o ją vėl galite pridėti bet kada.",
+  "accounts.removeAction": "Pašalinti",
+  "accounts.removed": "{name} pašalinta iš šio įrenginio",
+  "accounts.signOutAll": "Atsijungti nuo visų paskyrų",
+  "accounts.signOutAllTitle": "Atsijungti nuo visų paskyrų?",
+  "accounts.signOutAllBody": "Šis įrenginys pamirš visų paskyrų pokalbius ir raktus. Prisijungti iš naujo galite bet kada.",
+  "accounts.signOutAllAction": "Atsijungti nuo visų",
+  "accounts.note": "Pranešimai ir toliau ateina iš kiekvienos paskyros, nurodant jos pavadinimą. Kiekviena paskyra čia išsaugo savo pokalbius, raktus, mediją ir programėlės užraktą.",
+  "accounts.holdPhone": "Bet kada galite perjungti paskyrą palietę ir palaikę Nustatymus skirtukų juostoje.",
+  "accounts.holdDesktop": "Bet kada galite perjungti paskyrą dešiniuoju pelės mygtuku spustelėję savo nuotrauką šoninėje juostoje.",
+  "accounts.switching": "Perjungiama į {name}",
+  "accounts.inCall": "Prieš perjungdami paskyras, baikite skambutį.",
   "home.signOutAction": "Atsijungti",
   "home.signedInAs": "Prisijungta kaip {handle}",
   "account.photoUpdated": "Profilio nuotrauka atnaujinta",
@@ -235,6 +266,7 @@ export const lt: Translation<typeof en> = {
   "profile.editName": "Keisti vardą",
   "profile.editAbout": "Keisti eilutę „Apie“",
   "profile.addAbout": "Pridėkite eilutę apie save",
+  "profile.sealedNote": "Jūsų aprašas, nuotrauka ir baneris šifruojami nuo galo iki galo. Juos mato tik tie žmonės, kuriems leidžia jūsų privatumo nustatymai.",
   "profile.hint": "Palieskite savo vardą, eilutę ar baneris, kad jį pakeistumėte.",
   "profile.bannerUpdated": "Baneris atnaujintas",
   "profile.bannerRemoved": "Baneris pašalintas",
@@ -576,7 +608,7 @@ export const lt: Translation<typeof en> = {
   "storage.resetUsage": "Nustatyti statistiką iš naujo",
   "storage.power": "Energijos taupymas",
   "storage.powerOff": "Išjungta",
-  "storage.powerOn": "On", // en
+  "storage.powerOn": "Įjungta",
   "storage.powerAuto": "Automatinis",
   "storage.powerNote": "Sustabdo daugumą judesio ir paveikslėlių, kad Parley naudotų mažiau akumuliatoriaus energijos.",
   "storage.powerAutoNote": "Įsijungia pats, kai akumuliatoriaus įkrova mažesnė nei {percent} ir įrenginys nekraunamas.",
@@ -587,6 +619,8 @@ export const lt: Translation<typeof en> = {
   "a11y.reduceMotionSub": "Išjungti daugumą animacijų",
   "a11y.highContrast": "Didelis kontrastas",
   "a11y.highContrastSub": "Ryškesni rėmeliai ir tekstas",
+  "a11y.haptics": "Haptinis atsakas",
+  "a11y.hapticsSub": "Palietimai, kuriuos junčiate, kai pasirenkate, siunčiate ir įrašote. Judesio mažinimas jų neišjungia.",
   "a11y.textSize": "Teksto dydis",
   "a11y.sizeDefault": "Numatytasis",
   "a11y.sizeLarger": "Didesnis",
@@ -841,10 +875,13 @@ export const lt: Translation<typeof en> = {
   "appearance.scheduleOff": "Seka jūsų telefoną",
   "appearance.darkHours": "Tamsi tarp",
   "appearance.darkFrom": "Nuo",
-  "appearance.darkTo": "To", // en
+  "appearance.darkTo": "Iki",
   "appearance.black": "Grynai juoda",
   "appearance.blackSub": "Tikra juoda naktį, malonesnė OLED ekranams",
   "security.notifyOn": "Gaukite pranešimą kituose savo įrenginiuose, kai kas nors prisijungia prie jūsų paskyros naujoje vietoje.",
+  "security.hold": "Sulaikyti žinutes pasikeitus saugos numeriui",
+  "security.holdSub": "Kai jūsų patvirtinto kontakto saugos numeris pasikeičia, jam skirtos žinutės laukia, kol jį patikrinsite.",
+  "security.holdNote": "Saugos numeris pasikeičia, kai kas nors prisijungia naujame telefone ar naršyklėje. Dažniausiai tai ir yra priežastis; žinučių sulaikymas leidžia įsitikinti.",
   "security.alertTitle": "Naujas prisijungimas prie jūsų paskyros",
   "security.alertBody": "{device}. Jei tai nebuvote jūs, atjunkite jį skiltyje Nustatymai → Susieti įrenginiai.",
   "security.directoryTitle": "Jūsų paskyrai išvardytas raktas, kurio nepažįstate",
@@ -869,6 +906,12 @@ export const lt: Translation<typeof en> = {
   "strict.lineLinks": "No link previews, so no page is opened for a link",
   "strict.lineAlerts": "Saugos pranešimai lieka įjungti",
   "strict.lineMedia": "Nepažįstamų žmonių medija laukia, kol ją bakstelėsite",
+  "strict.lineVerified": "Patvirtintam kontaktui skirtos žinutės laukia, jei pasikeičia jo saugos numeris",
+  "strict.lineTwoStepOn": "Dviejų žingsnių patvirtinimas įjungtas",
+  "strict.lineTwoStepOff": "Dviejų žingsnių patvirtinimui reikia autentifikavimo programėlės",
+  "strict.setUpTwoStep": "Nustatyti",
+  "strict.twoStepMissing": "Nustatykite dviejų žingsnių patvirtinimą, kad užbaigtumėte griežtąjį režimą.",
+  "strict.heldShortOn": "Įjungta, kai įjungtas griežtasis režimas",
   "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
   "strict.turnOn": "Įjungti",
   "strict.turnedOn": "Griežtasis režimas įjungtas",
@@ -948,6 +991,7 @@ export const lt: Translation<typeof en> = {
   "family.teen.groups": "Kas gali jus pridėti prie grupių",
   "family.teen.channels": "Kanalai",
   "family.teen.meet": "Susipažinti su žmonėmis",
+  "family.teen.accounts": "Kitos paskyros šiame įrenginyje",
   "family.teen.profile": "Kas mato jūsų būseną, nuotrauką, skiltį Apie ir paskutinį apsilankymą internete",
   "family.teen.quiet": "Ramybės valandos",
   "family.teen.media": "Medija iš žmonių, kurie nėra jūsų kontaktai",
@@ -980,7 +1024,7 @@ export const lt: Translation<typeof en> = {
   "family.teen.endingSub": "Arba anksčiau, jei {name} sutiks.",
   "family.teen.keep": "Palikti priežiūrą",
   "family.teen.kept": "Priežiūra lieka. {name} gavo pranešimą.",
-  "family.on": "On", // en
+  "family.on": "Įjungta",
   "family.off": "Išjungta",
   "family.quiet.span": "{from}–{to}",
   "family.setBy": "Nustatė {name}",
@@ -1007,6 +1051,8 @@ export const lt: Translation<typeof en> = {
   "family.parent.channelsSub": "Viešų kanalų sekimas",
   "family.parent.meet": "Susipažinti su žmonėmis",
   "family.parent.meetSub": "Nepažįstamų žmonių paieška ir buvimas jų randamam",
+  "family.parent.accounts": "Kitos paskyros",
+  "family.parent.accountsSub": "Kitos Parley paskyros pridėjimas jų telefone ar naršyklėje",
   "family.parent.profile": "Kas mato jų būseną, nuotrauką, skiltį Apie ir paskutinį apsilankymą",
   "family.parent.profileContacts": "Tik kontaktai",
   "family.parent.profileContactsSub": "Visi kiti mato tik vardą",
@@ -1016,7 +1062,7 @@ export const lt: Translation<typeof en> = {
   "family.parent.quiet": "Ramybės valandos",
   "family.parent.quietSub": "Vartotojo {name} telefone tarp šių laikų pranešimų nėra. Jūsų skambučiai vis tiek skamba.",
   "family.parent.quietFrom": "Nuo",
-  "family.parent.quietTo": "To", // en
+  "family.parent.quietTo": "Iki",
   "family.parent.quietNote": "Pagal paties vartotojo {name} laikrodį, kad ir kur būtų.",
   "family.parent.media": "Medija iš nepažįstamų žmonių",
   "family.parent.mediaSub": "Nuotraukos, vaizdo įrašai ir failai iš žmonių, kurie nėra vartotojo {name} kontaktai, laukia bakstelėjimo. Visada įjungta.",
@@ -1185,46 +1231,4 @@ export const lt: Translation<typeof en> = {
   "business.items.uploading": "Pridedama nuotrauka…",
   "business.items.full": "Jūsų katalogas pilnas ({max} prekių). Pašalinkite vieną, kad pridėtumėte kitą.",
   "business.items.photoFailed": "Šios nuotraukos nepavyko pridėti. Išbandykite kitą.",
-  "profile.sealedNote": "Your about line, photo and banner are end-to-end encrypted. Only the people your privacy settings allow can see them.", // en
-  "security.hold": "Hold messages on a new safety number", // en
-  "security.holdSub": "When a contact you verified gets a new safety number, messages to them wait until you check it.", // en
-  "security.holdNote": "A safety number changes when someone signs in on a new phone or browser. Usually that’s all it is; holding your messages makes sure.", // en
-  "strict.lineVerified": "Messages to a verified contact wait if their safety number changes", // en
-  "strict.lineTwoStepOn": "Two-step verification is on", // en
-  "strict.lineTwoStepOff": "Two-step verification needs an authenticator app", // en
-  "strict.setUpTwoStep": "Set up", // en
-  "strict.twoStepMissing": "Set up two-step verification to finish strict mode.", // en
-  "strict.heldShortOn": "On while strict mode is on", // en
-  "home.signOutBodyOthers": "This device forgets this account’s chats and keys. Your other accounts here stay signed in.", // en
-  "accounts.title": "Accounts", // en
-  "accounts.switch": "Switch account", // en
-  "accounts.switchTo": "Switch to this account", // en
-  "accounts.add": "Add account", // en
-  "accounts.addSub": "Sign in or create one. Up to {max} on this device, and this one stays signed in.", // en
-  "accounts.addTitle": "Add account", // en
-  "accounts.inUse": "In use", // en
-  "accounts.unread_one": "{count} unread message", // en
-  "accounts.unread_other": "{count} unread messages", // en
-  "accounts.othersUnread_one": "{count} unread message in your other accounts", // en
-  "accounts.othersUnread_other": "{count} unread messages in your other accounts", // en
-  "accounts.more": "More for {name}", // en
-  "accounts.remove": "Remove from this device", // en
-  "accounts.removeTitle": "Remove {name} from this device?", // en
-  "accounts.removeBody": "This device forgets its chats, keys and app lock, and its alerts stop here. Nothing changes on your other devices, and you can add it again any time.", // en
-  "accounts.removeAction": "Remove", // en
-  "accounts.removed": "{name} removed from this device", // en
-  "accounts.signOutAll": "Sign out of all accounts", // en
-  "accounts.signOutAllTitle": "Sign out of all accounts?", // en
-  "accounts.signOutAllBody": "This device forgets every account’s chats and keys. You can sign in again any time.", // en
-  "accounts.signOutAllAction": "Sign out of all", // en
-  "accounts.note": "Alerts keep coming from every account, each one named. Each account keeps its own chats, keys, media and app lock here.", // en
-  "accounts.holdPhone": "Touch and hold Settings in the tab bar to switch at any time.", // en
-  "accounts.holdDesktop": "Right-click your photo in the sidebar to switch at any time.", // en
-  "accounts.switching": "Switching to {name}", // en
-  "accounts.inCall": "End the call before switching accounts.", // en
-  "family.teen.accounts": "Other accounts on this device", // en
-  "family.parent.accounts": "Other accounts", // en
-  "family.parent.accountsSub": "Adding another Parley account on their phone or browser", // en
-  "a11y.haptics": "Haptics", // en
-  "a11y.hapticsSub": "Taps you can feel as you choose, send and record. Reduce motion leaves them on.", // en
 };

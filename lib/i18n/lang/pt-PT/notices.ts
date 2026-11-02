@@ -9,6 +9,10 @@ export const ptPT: Translation<typeof en> = {
   "addedYouTo": "{who} adicionou-o",
   "joinedByLink": "{who} entrou através de uma ligação de convite",
   "joinedByLinkYou": "Você entrou através de uma ligação de convite",
+  "communityAdded": "{who} adicionou este grupo à comunidade “{name}”",
+  "communityAddedYou": "Adicionou este grupo à comunidade “{name}”",
+  "communityRemoved": "{who} retirou este grupo da comunidade “{name}”",
+  "communityRemovedYou": "Retirou este grupo da comunidade “{name}”",
   "left": "{who} saiu",
   "leftYou": "Você saiu",
   "removed": "{who} removeu {them}",
@@ -107,8 +111,4 @@ export const ptPT: Translation<typeof en> = {
   "family.endKeptTeen": "Escolheu manter a supervisão e foi enviado um aviso a {parent}",
   "family.ended": "A supervisão da conta de {teen} terminou. Agora só essa pessoa altera as suas próprias definições.",
   "family.endedTeen": "A supervisão de {parent} terminou. Agora só você altera as suas definições.",
-  "communityAdded": "{who} added this group to the community “{name}”", // en
-  "communityAddedYou": "You added this group to the community “{name}”", // en
-  "communityRemoved": "{who} removed this group from the community “{name}”", // en
-  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

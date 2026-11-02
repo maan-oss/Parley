@@ -190,6 +190,14 @@ export const ru: Translation<typeof en> = {
   "nav.newChat": "Начать новый чат",
   "connection.connecting": "Подключаем…",
   "connection.waiting": "Ждём сеть",
+  "connection.queued_one": "В очереди: {count}",
+  "connection.queued_other": "В очереди: {count}",
+  "connection.queued_few": "В очереди: {count}",
+  "connection.queued_many": "В очереди: {count}",
+  "waiting.title": "Ожидают отправки",
+  "waiting.note": "Они уйдут сами, в этом порядке, как только Parley сможет подключиться к сети. Фото, голосовые сообщения и файлы ждут на этом устройстве в зашифрованном виде.",
+  "waiting.none": "Всё отправлено.",
+  "waiting.clock": "Ожидание",
   "connection.back": "Подключено",
   "update.ready": "Обновление готово",
   "update.restart": "Перезапустить",
@@ -212,6 +220,7 @@ export const ru: Translation<typeof en> = {
   "alert.newMessage": "Новое сообщение",
   "alert.mentioned": "{name} упомянул(а) вас в чате «{chat}»",
   "alert.fromSender": "{name}: {text}", // en
+  "alert.forAccount": "{title} · {account}", // en
   "refreshed": "Всё актуально",
   "search.archived": "Поиск в архиве",
   "search.messages": "Сообщения",
@@ -367,11 +376,4 @@ export const ru: Translation<typeof en> = {
   "labels.none": "У вас пока нет ярлыков. Создайте ярлык и добавьте его к этому чату.",
   "labels.new": "Новый ярлык",
   "labels.saved": "Ярлыки сохранены",
-  "alert.forAccount": "{title} · {account}", // en
-  "connection.queued_one": "{count} to send", // en
-  "connection.queued_other": "{count} to send", // en
-  "waiting.title": "Waiting to send", // en
-  "waiting.note": "These go by themselves, in this order, as soon as Parley can reach the network. Photos, voice messages and files wait sealed on this device.", // en
-  "waiting.none": "Everything has been sent.", // en
-  "waiting.clock": "Waiting", // en
 };

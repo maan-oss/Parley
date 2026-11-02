@@ -56,35 +56,39 @@ export const sk: Translation<typeof en> = {
   "voiceChat.react": "Reagovať",
   "voiceChat.reactWith": "Reagovať: {emoji}",
   "voiceChat.noMic": "Parley potrebuje váš mikrofón, aby ste sa mohli pripojiť k hlasovému chatu.",
-  "voiceChat.noMicListen": "Parley couldn’t open your microphone. You’re still listening.", // en
-  "voiceChat.listen": "Listen", // en
-  "voiceChat.listenLabel": "Listen to the voice chat, with your microphone off", // en
-  "voiceChat.listening": "Listening · your microphone is off", // en
-  "voiceChat.admin": "Admin", // en
-  "voiceChat.personLabel": "{name}: what you can do", // en
-  "voiceChat.handPlace": "Hand raised, number {count} in line", // en
-  "voiceChat.handFirst": "Hand raised · next to speak", // en
-  "voiceChat.handLater_one": "Hand raised · {count} person before them", // en
-  "voiceChat.handLater_other": "Hand raised · {count} people before them", // en
-  "voiceChat.canSpeak": "Microphone on", // en
-  "voiceChat.next": "Next to speak", // en
-  "voiceChat.justNow": "Just now", // en
-  "voiceChat.handsUp_one": "{count} hand up", // en
-  "voiceChat.handsUp_other": "{count} hands up", // en
-  "voiceChat.invite": "Invite to speak", // en
-  "voiceChat.inviteName": "Invite {name} to speak", // en
-  "voiceChat.inviteSub": "They’re asked. Their microphone stays off until they choose.", // en
-  "voiceChat.invited": "Asked {name} to speak", // en
-  "voiceChat.lower": "Lower hand", // en
-  "voiceChat.lowerName": "Lower {name}’s hand", // en
-  "voiceChat.askTitle": "{name} invites you to speak", // en
-  "voiceChat.askNotNow": "Not now", // en
-  "voiceChat.askUnmute": "Unmute", // en
-  "voiceChat.captions": "Live captions", // en
-  "voiceChat.captionsOn": "Turn on live captions", // en
-  "voiceChat.captionsOff": "Turn off live captions", // en
-  "voiceChat.captionsPreparing": "Getting captions ready on this device…", // en
-  "voiceChat.captionsWaiting": "What people say will show here.", // en
-  "voiceChat.captionsNote": "Written on this device. The call’s audio isn’t sent anywhere.", // en
-  "voiceChat.captionsUnavailable": "Live captions aren’t available in your language on this device.", // en
+  "voiceChat.noMicListen": "Parley sa nepodarilo otvoriť váš mikrofón. Stále počúvate.",
+  "voiceChat.listen": "Počúvať",
+  "voiceChat.listenLabel": "Počúvať hlasový chat s vypnutým mikrofónom",
+  "voiceChat.listening": "Počúvate · mikrofón je vypnutý",
+  "voiceChat.admin": "Správca",
+  "voiceChat.personLabel": "{name}: čo môžete urobiť",
+  "voiceChat.handPlace": "Ruka zdvihnutá, poradie {count}",
+  "voiceChat.handFirst": "Ruka zdvihnutá · ďalší na rade",
+  "voiceChat.handLater_one": "Ruka zdvihnutá · pred nimi je {count} osoba",
+  "voiceChat.handLater_other": "Ruka zdvihnutá · pred nimi je {count} osôb",
+  "voiceChat.handLater_few": "Ruka zdvihnutá · pred nimi sú {count} osoby",
+  "voiceChat.handLater_many": "Ruka zdvihnutá · pred nimi je {count} osoby",
+  "voiceChat.canSpeak": "Mikrofón zapnutý",
+  "voiceChat.next": "Ďalší na rade",
+  "voiceChat.justNow": "Práve teraz",
+  "voiceChat.handsUp_one": "{count} zdvihnutá ruka",
+  "voiceChat.handsUp_other": "{count} zdvihnutých rúk",
+  "voiceChat.handsUp_few": "{count} zdvihnuté ruky",
+  "voiceChat.handsUp_many": "{count} zdvihnutej ruky",
+  "voiceChat.invite": "Pozvať hovoriť",
+  "voiceChat.inviteName": "Pozvať kontakt {name} hovoriť",
+  "voiceChat.inviteSub": "Dostanú pozvanie. Ich mikrofón zostane vypnutý, kým sa sami nerozhodnú.",
+  "voiceChat.invited": "Pozvanie hovoriť odoslané: {name}",
+  "voiceChat.lower": "Spustiť ruku",
+  "voiceChat.lowerName": "Spustiť ruku: {name}",
+  "voiceChat.askTitle": "{name} vás pozýva hovoriť",
+  "voiceChat.askNotNow": "Teraz nie",
+  "voiceChat.askUnmute": "Zapnúť mikrofón",
+  "voiceChat.captions": "Živé titulky",
+  "voiceChat.captionsOn": "Zapnúť živé titulky",
+  "voiceChat.captionsOff": "Vypnúť živé titulky",
+  "voiceChat.captionsPreparing": "Príprava titulkov v tomto zariadení…",
+  "voiceChat.captionsWaiting": "To, čo ľudia hovoria, sa zobrazí tu.",
+  "voiceChat.captionsNote": "Vytvára sa v tomto zariadení. Zvuk hovoru sa nikam neodosiela.",
+  "voiceChat.captionsUnavailable": "Živé titulky nie sú vo vašom jazyku v tomto zariadení dostupné.",
 };

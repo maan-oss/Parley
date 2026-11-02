@@ -52,6 +52,9 @@ export const lv: Translation<typeof en> = {
   "meet.translateUnknown": "Parley nevarēja noteikt, kādā valodā ir šī ziņa.",
   "meet.translateNotHere": "Šī ierīce vēl nevar tulkot šīs ziņas valodu.",
   "network": "Radās kļūda. Pārbaudiet interneta savienojumu un mēģiniet vēlreiz.",
+  "accounts.limit": "Šajā ierīcē jau sasniegts kontu skaita ierobežojums: {max}. Noņemiet vienu, lai pievienotu citu.",
+  "accounts.family": "Ģimenes noteikumi neļauj šajā ierīcē izmantot citus kontus.",
+  "accounts.notHere": "Šis konts šajā ierīcē vairs nav pierakstīts.",
   "auth.nameMissing": "Ievadiet savu vārdu.",
   "auth.handleInvalid": "Lietotājvārdos izmantojami 3–24 burti, cipari, punkti vai pasvītras.",
   "auth.passwordShort": "Parolē izmantojiet vismaz {min} rakstzīmes.",
@@ -129,6 +132,10 @@ export const lv: Translation<typeof en> = {
   "calls.removedFromCall": "Jūs noņēma no šī zvana.",
   "calls.waitApproval": "Gaida, kad organizators jūs ielaidīs.",
   "calls.lobbyFull": "Pārāk daudz cilvēku gaida, lai pievienotos šim zvanam. Mēģiniet vēlāk.",
+  "calls.roomLocked": "Vadītājs ir aizslēdzis šo zvanu. Neviens jauns pašlaik nevar tam pievienoties.",
+  "calls.onlyCreatorLocks": "Zvanu var aizslēgt tikai cilvēks, kas izveidoja šo saiti.",
+  "calls.badStart": "Izvēlieties laiku no šī brīža, ne vēlāk kā pēc diviem gadiem.",
+  "calls.badExpiry": "Izvēlieties datumu, kas vēl nav pagājis.",
   "calls.guestSignedIn": "Jūs esat pierakstījies Parley. Tā vietā pievienojieties ar savu kontu.",
   "calls.guestName": "Ierakstiet savu vārdu, lai pievienotos.",
   "calls.reasonEmpty": "Vispirms pasakiet vai uzrakstiet, kāpēc zvanāt.",
@@ -256,6 +263,13 @@ export const lv: Translation<typeof en> = {
   "media.uploadEmpty": "Šis fails ir tukšs.",
   "media.uploadFailed": "Augšupielāde nepabeidzās. Pārbaudiet savienojumu un mēģiniet vēlreiz.",
   "media.uploadCancelled": "Augšupielāde atcelta.",
+  "media.keptGone": "Šī faila šajā ierīcē vairs nav, tāpēc to nevar nosūtīt. Izdzēsiet to un nosūtiet vēlreiz.",
+  "media.fileOverLimit": "Files up to {gb} GB.", // en
+  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
+  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
+  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
+  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
+  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
   "media.micDenied": "Parley nevar izmantot jūsu mikrofonu. Pārlūkprogrammas iestatījumos atļaujiet to šai vietnei un mēģiniet vēlreiz.",
   "media.micMissing": "Mikrofons nav atrasts. Pievienojiet to un mēģiniet vēlreiz.",
   "media.micUnsupported": "Šī pārlūkprogramma šeit nevar ierakstīt audio. Balss ziņām nepieciešams drošs (HTTPS) savienojums.",
@@ -320,6 +334,12 @@ export const lv: Translation<typeof en> = {
   "community.joinFirst": "Vispirms pievienojieties kopienai.",
   "community.nameMissing": "Ievadiet kopienas nosaukumu.",
   "community.gone": "Šī kopiena vairs nepastāv.",
+  "community.private": "Šī kopiena ir privāta. Palūdziet kādam no tās administratoriem jūs pievienot.",
+  "community.adminsOnly": "To var darīt tikai kopienas administratori.",
+  "community.groupGone": "Šīs grupas vairs nav.",
+  "community.groupAdminOnly": "Varat pievienot grupas, kurās esat administrators.",
+  "community.inAnother": "Šī grupa jau ir citā kopienā.",
+  "community.groupsFull": "Kopienā var būt līdz {max} grupām.",
   "broadcast.cantSave": "Šo izplatīšanas sarakstu nevar saglabāt.",
   "broadcast.nameMissing": "Ievadiet izplatīšanas saraksta nosaukumu.",
   "broadcast.pickSomeone": "Izvēlieties vismaz vienu personu.",
@@ -441,27 +461,7 @@ export const lv: Translation<typeof en> = {
   "business.labelsTooMany": "Maksimālais etiķešu skaits: {max}.",
   "business.labelUnavailable": "Šo etiķeti neizdevās saglabāt. Pārbaudiet tās nosaukumu.",
   "business.quickRepliesInvalid": "Šīs ātrās atbildes neizdevās saglabāt. Katrai vajadzīga sava saīsne un teksts.",
-  "calls.roomLocked": "The host has locked this call. Nobody new can join it right now.", // en
-  "calls.onlyCreatorLocks": "Only the person who made this link can lock its call.", // en
-  "calls.badStart": "Pick a time from now on, within two years.", // en
-  "calls.badExpiry": "Pick a date that hasn’t passed.", // en
-  "community.private": "This community is private. Ask one of its admins to add you.", // en
-  "community.adminsOnly": "Only the community’s admins can do that.", // en
-  "community.groupGone": "That group no longer exists.", // en
-  "community.groupAdminOnly": "You can add groups you’re an admin of.", // en
-  "community.inAnother": "That group is already in another community.", // en
-  "community.groupsFull": "A community can hold up to {max} groups.", // en
-  "profile.keyChanged": "Your profile changed on another device just now. Try again.", // en
-  "profile.locked": "This device can’t open your profile yet. Open Parley on one of your other devices, then try again.", // en
-  "e2e.keyHeld": "Waiting: their safety number changed. Check it, or choose Send anyway.", // en
-  "accounts.limit": "This device already has {max} accounts. Remove one to add another.", // en
-  "accounts.family": "Family rules don’t allow other accounts on this device.", // en
-  "accounts.notHere": "That account isn’t signed in on this device any more.", // en
-  "media.keptGone": "This file is no longer on this device, so it can’t be sent. Delete it and send it again.", // en
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "profile.keyChanged": "Jūsu profils tikko mainījās citā ierīcē. Mēģiniet vēlreiz.",
+  "profile.locked": "Šī ierīce vēl nevar atvērt jūsu profilu. Atveriet Parley kādā citā savā ierīcē un mēģiniet vēlreiz.",
+  "e2e.keyHeld": "Gaida: viņu drošības numurs mainījās. Pārbaudiet to vai izvēlieties Tomēr sūtīt.",
 };

@@ -13,18 +13,19 @@ export const zu: Translation<typeof en> = {
   "memberAdmin": "{name}, umphathi",
   "members_one": "Ilungu elingu-{count}",
   "members_other": "Amalungu angu-{count}",
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "membersSeeAll_one": "Bona konke: {count}",
+  "membersSeeAll_other": "Bona konke: {count}",
+  "membersSeeAllHint": "Sesha ngegama noma igama lomsebenzisi",
+  "membersSearch": "Sesha amalungu",
+  "membersNoMatch": "Alikho ilungu elifana nokuthi “{query}”",
+  "membersFound_one": "Ilungu elingu-{count} litholakele",
+  "membersFound_other": "Amalungu angu-{count} atholakele",
   "subtitle.group_one": "Iqembu · ilungu elingu-{count}",
   "subtitle.group_other": "Iqembu · amalungu angu-{count}",
   "subtitle.channel_one": "Ichaneli · ilungu elingu-{count}",
   "subtitle.channel_other": "Ichaneli · amalungu angu-{count}",
   "partOf": "Ingxenye ye-{name}",
+  "channelMembersHidden": "Ezimemezelweni zomphakathi, amalungu abona abaphathi bawo kuphela, futhi abaphathi kuphela ababona ukuthi ngobani abanye abakuwo.",
   "editName": "Hlela igama leqembu",
   "editDescription": "Hlela incazelo yeqembu",
   "description.add": "Engeza incazelo yeqembu",
@@ -362,6 +363,9 @@ export const zu: Translation<typeof en> = {
   "common.withMore_other": "{names} +{count}", // en
   "encryption.groupReactions": "Ukuphendula",
   "encryption.groupOpen": "Akukabethelwa ukusukela esandleni kuya esandleni: isithombe seqembu, ukuthi ubani oseqenjini nokuthi ngobani abaphathi balo, nokuthi imiphi imilayezo ephinwe (hhayi lokho okushiwo yiyo).",
+  "encryption.groupStillOpen": "Akubethelwe ngokuphela kuya kokuphela: ukuthi ngobani abakweqembu nokuthi ngobani abaphathi balo, okudingwa yiseva ukuze ilethe imilayezo. Isithombe seqembu esisethwe ngaphambi kokuba izithombe zibethelwe sihlala njengoba sinjalo kuze kube omunye uyasishintsha.",
+  "encryption.groupPhoto": "Isithombe seqembu",
+  "encryption.groupPins": "Ukuthi yimiphi imilayezo ephinwe, namalebula amalungu",
   "encryption.tabCode": "Ikhodi",
   "encryption.tabScan": "Skena",
   "encryption.qrLabel": "Inombolo yakho yokuphepha no-{name}, njengekhodi ye-QR",
@@ -424,8 +428,4 @@ export const zu: Translation<typeof en> = {
   "business.item.open": "Vula {name}",
   "business.labels": "Amalebula",
   "business.labelsNone": "Lutho",
-  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
-  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
-  "encryption.groupPhoto": "The group’s photo", // en
-  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

@@ -184,6 +184,12 @@ export const si: Translation<typeof en> = {
   "nav.newChat": "නව චැට් ආරම්භ කරන්න",
   "connection.connecting": "සම්බන්ධ වෙමින්…",
   "connection.waiting": "ජාලය සඳහා බලා සිටිමින්",
+  "connection.queued_one": "යැවීමට {count}",
+  "connection.queued_other": "යැවීමට {count}",
+  "waiting.title": "යැවීමට බලා සිටී",
+  "waiting.note": "Parley ට ජාලය ලැබුණු විගස මේවා ඉබේම, මෙම පිළිවෙලින්ම යයි. ඡායාරූප, හඬ පණිවිඩ සහ ගොනු මෙම උපාංගයේ සංකේතනය කර බලා සිටී.",
+  "waiting.none": "සියල්ල යවා ඇත.",
+  "waiting.clock": "බලා සිටී",
   "connection.back": "සම්බන්ධ විය",
   "update.ready": "යාවත්කාලීනය සූදානම්",
   "update.restart": "නැවත ආරම්භ කරන්න",
@@ -204,6 +210,7 @@ export const si: Translation<typeof en> = {
   "alert.newMessage": "නව පණිවිඩයක්",
   "alert.mentioned": "{name} ඔබව {chat} හි සඳහන් කළා",
   "alert.fromSender": "{name}: {text}", // en
+  "alert.forAccount": "{title} · {account}", // en
   "refreshed": "යාවත්කාලීනයි",
   "search.archived": "සංරක්ෂිත චැට් සොයන්න",
   "search.messages": "පණිවිඩ",
@@ -341,11 +348,4 @@ export const si: Translation<typeof en> = {
   "labels.none": "ඔබට තවම ලේබල නැත. එකක් සාදා, මෙම චැට් එකට යොදන්න.",
   "labels.new": "නව ලේබලය",
   "labels.saved": "ලේබල සුරැකිණි",
-  "alert.forAccount": "{title} · {account}", // en
-  "connection.queued_one": "{count} to send", // en
-  "connection.queued_other": "{count} to send", // en
-  "waiting.title": "Waiting to send", // en
-  "waiting.note": "These go by themselves, in this order, as soon as Parley can reach the network. Photos, voice messages and files wait sealed on this device.", // en
-  "waiting.none": "Everything has been sent.", // en
-  "waiting.clock": "Waiting", // en
 };

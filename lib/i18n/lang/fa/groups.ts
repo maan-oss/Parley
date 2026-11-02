@@ -31,6 +31,13 @@ export const fa: Translation<typeof en> = {
   "community.about": "موضوع چیست؟ (اختیاری)",
   "community.description": "توضیحات",
   "community.note": "شما مدیر آن می‌شوید. فقط مدیران می‌توانند در کانال اعلان‌های آن پست بگذارند.",
+  "community.listed": "فهرست شدن در «کاوش»",
+  "community.listedOff": "خصوصی. فقط کسانی که شما اضافه می‌کنید می‌توانند بپیوندند، و نام و توضیحات آن سرتاسری رمزگذاری می‌شود.",
+  "community.listedOn": "هر کسی می‌تواند آن را پیدا کند و بپیوندد، پس نام و توضیحات آن رمزگذاری نمی‌شود.",
+  "community.sealedName": "جامعه",
+  "community.privateNote": "خصوصی · سرتاسری رمزگذاری‌شده",
+  "community.addMembers": "افزودن عضو",
+  "community.addMembersSub": "از اطلاعات اعلان‌ها",
   "community.create": "ساخت جامعه",
   "community.ready": "{name} آماده است",
   "community.yours": "جامعه‌های شما",
@@ -56,6 +63,25 @@ export const fa: Translation<typeof en> = {
   "community.leave": "ترک کردن",
   "community.leaveTitle": "ترک جامعه",
   "community.join": "پیوستن به جامعه",
+  "community.edit": "ویرایش جامعه",
+  "community.saving": "در حال ذخیره…",
+  "community.saved": "جامعه به‌روز شد",
+  "community.noKey": "این دستگاه هنوز نمی‌تواند کلید جامعه را باز کند. اعلان‌های جامعه را باز کنید، سپس دوباره امتحان کنید.",
+  "community.manage": "مدیریت گروه‌ها",
+  "community.manageSub": "گروه‌هایی را که در آن‌ها مدیر هستید اضافه کنید، یا گروه‌ها را بردارید",
+  "community.manageNote": "اعضای یک گروه هنگام پیوستن یا خروج آن از جامعه، خطی می‌بینند. خودشان به جامعه می‌پیوندند.",
+  "community.inThis_one": "{count} گروه در این جامعه",
+  "community.inThis_other": "{count} گروه در این جامعه",
+  "community.yourGroups": "گروه‌های شما که می‌توانید اضافه کنید",
+  "community.noneToAdd": "گروه‌هایی که در آن‌ها مدیر هستید و در هیچ جامعه‌ای نیستند اینجا نمایش داده می‌شوند.",
+  "community.add": "افزودن",
+  "community.remove": "حذف",
+  "community.addName": "افزودن {name} به جامعه",
+  "community.removeName": "برداشتن {name} از جامعه",
+  "community.added": "{name} اضافه شد",
+  "community.removed": "{name} برداشته شد",
+  "community.upcoming": "به‌زودی در این جامعه",
+  "community.announcementsShort": "اعلان‌ها",
   "admin.nameRequired": "گروه به نام نیاز دارد.",
   "admin.editInfo": "ویرایش اطلاعات گروه",
   "admin.editInfoText": "نام، توضیحات و عکس گروه را تغییر دهید.",
@@ -118,7 +144,7 @@ export const fa: Translation<typeof en> = {
   "refused.sent": "پیوند دعوت ارسال شد",
   "refused.sentTo_one": "پیوند دعوت برای {count} نفر ارسال شد",
   "refused.sentTo_other": "پیوند دعوت برای {count} نفر ارسال شد",
-  "refused.ok": "OK", // en
+  "refused.ok": "باشه",
   "broadcast.recipients_one": "{count} گیرنده",
   "broadcast.recipients_other": "{count} گیرنده",
   "broadcast.separator": "، ",
@@ -186,30 +212,4 @@ export const fa: Translation<typeof en> = {
   "safety.stay": "ماندن",
   "safety.quiet": "پیام‌های آن پنهان می‌مانند و تا وقتی خودتان تصمیم نگیرید صدایی ندارد.",
   "safety.left": "از گروه خارج شدید",
-  "community.listed": "List in Discover", // en
-  "community.listedOff": "Private. Only people you add can join, and its name and description are end-to-end encrypted.", // en
-  "community.listedOn": "Anyone can find and join it, so its name and description aren’t encrypted.", // en
-  "community.sealedName": "Community", // en
-  "community.privateNote": "Private · end-to-end encrypted", // en
-  "community.addMembers": "Add members", // en
-  "community.addMembersSub": "From the announcements’ info", // en
-  "community.edit": "Edit community", // en
-  "community.saving": "Saving…", // en
-  "community.saved": "Community updated", // en
-  "community.noKey": "This device can’t open the community’s key yet. Open the community’s announcements, then try again.", // en
-  "community.manage": "Manage groups", // en
-  "community.manageSub": "Add groups you’re an admin of, or take groups out", // en
-  "community.manageNote": "A group’s members see a line when it joins or leaves the community. They join the community themselves.", // en
-  "community.inThis_one": "{count} group in this community", // en
-  "community.inThis_other": "{count} groups in this community", // en
-  "community.yourGroups": "Your groups you can add", // en
-  "community.noneToAdd": "Groups you’re an admin of that aren’t in a community show here.", // en
-  "community.add": "Add", // en
-  "community.remove": "Remove", // en
-  "community.addName": "Add {name} to the community", // en
-  "community.removeName": "Take {name} out of the community", // en
-  "community.added": "Added {name}", // en
-  "community.removed": "Took {name} out", // en
-  "community.upcoming": "Coming up in this community", // en
-  "community.announcementsShort": "Announcements", // en
 };

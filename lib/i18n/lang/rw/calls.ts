@@ -81,6 +81,8 @@ export const rw: Translation<typeof en> = {
   "notice.left": "{name} yavuyemo",
   "notice.hand": "{name} yazamuye ukuboko",
   "notice.mutedYou": "{name} yagucecekesheje",
+  "notice.loweredYou": "{name} yamanuye ukuboko kwawe",
+  "notice.loweredYouLine": "Yamanuye ukuboko kwawe",
   "tile.mute": "Cecekesha {name}",
   "tile.message": "Andikira {name}",
   "participants.open": "Abitabiriye",
@@ -187,6 +189,24 @@ export const rw: Translation<typeof en> = {
   "request.approveName": "Emerera {name} kwinjira",
   "request.denyName": "Angira {name} kwinjira",
   "request.approveAll": "Emera bose",
+  "request.admitAll_one": "Emerera {count} kwinjira",
+  "request.admitAll_other": "Emerera bose {count} kwinjira",
+  "request.admitted_one": "Umuntu {count} yemerewe kwinjira",
+  "request.admitted_other": "Abantu {count} bemerewe kwinjira",
+  "lock.title": "Funga iri hamagarwa",
+  "lock.sub": "Nta muntu mushya ushobora kwinjira cyangwa gusaba kwinjira. Abategereje baracyashobora kwemererwa kwinjira.",
+  "lock.on": "Ihamagarwa ryafunzwe",
+  "lock.onLine": "Nta muntu mushya ushobora kwinjira",
+  "lock.unlock": "Fungura",
+  "lock.done": "Ihamagarwa ryafunzwe. Nta muntu mushya ushobora kwinjira.",
+  "lock.undone": "Ihamagarwa ryafunguwe",
+  "guestCheck.open": "Genzura izina",
+  "guestCheck.openName": "Genzura izina rya {name}",
+  "guestCheck.title": "Genzura {name}",
+  "guestCheck.typed": "Izina yanditse",
+  "guestCheck.none": "Abashyitsi nta konti ya Parley bafite, bityo nta muntu wigeze agenzura iri zina. Bemerere kwinjira niba uzi uwo ari we.",
+  "guestCheck.lookalike": "Ibi bisa na {contact}, umuntu uzi kuri Parley. Yakwinjira akoresheje konti ye, atari umushyitsi. Banza umubaze mbere yo kwemerera uyu muntu kwinjira.",
+  "guestCheck.mixed": "Iri zina rivanga inyuguti zo mu mashusho atandukanye y’inyuguti, bishobora gutuma izina rimwe risa n’irindi.",
   "request.more_one": "Undi {count} arategereje",
   "request.more_other": "Abandi {count} barategereje",
   "participants.waiting": "Bategereje kwinjira",
@@ -260,6 +280,7 @@ export const rw: Translation<typeof en> = {
   "control.speakerOn": "Fungura indangururamajwi",
   "control.speakerOff": "Zimya indangururamajwi",
   "control.pip": "Ishusho mu yindi",
+  "pip.close": "Funga ishusho mu yindi",
   "control.shareScreen": "Sangiza ecran",
   "control.stopSharing": "Hagarika gusangiza",
   "control.cancel": "Hagarika ihamagarwa",
@@ -290,6 +311,43 @@ export const rw: Translation<typeof en> = {
   "link.voiceTitle": "Umurongo w’ihamagarwa ry’amajwi",
   "link.explain_one": "Umuntu wese winjiye kuri Parley ufite uyu murongo ashobora kwinjira mu ihamagarwa, ari umuntu {count} icyarimwe. Ukora amasaha 24, cyangwa kugeza ubwo uyihagaritse.",
   "link.explain_other": "Umuntu wese winjiye kuri Parley ufite uyu murongo ashobora kwinjira mu ihamagarwa, ari abantu bagera kuri {count} icyarimwe. Ukora amasaha 24, cyangwa kugeza ubwo uyihagaritse.",
+  "link.explainChoose_one": "Umuntu wese ufite umurongo ashobora kwinjira mu ihamagarwa, kugeza ku muntu {count} icyarimwe. Ukora igihe uhisemo, cyangwa kugeza uwuhagaritse.",
+  "link.explainChoose_other": "Umuntu wese ufite umurongo ashobora kwinjira mu ihamagarwa, kugeza ku bantu {count} icyarimwe. Ukora igihe uhisemo, cyangwa kugeza uwuhagaritse.",
+  "link.lasts": "Ukora mu gihe cya",
+  "link.lastsDay": "Umunsi 1",
+  "link.lastsWeek": "Icyumweru 1",
+  "link.lastsUntil": "Kugeza ku munsi runaka",
+  "link.lastsScheduled": "Ukomeza gukora kugeza hashize amasaha make nyuma y’ihamagarwa, nubwo wahitamo iki.",
+  "link.schedule": "Tegura ihamagarwa",
+  "link.scheduleSub": "Shyiraho igihe rizatangirira. Uzabona ibyibutsa, kandi umuntu wese ufite umurongo ashobora kuryongera muri kalendari ye.",
+  "link.remindLabel": "Nyibutsa",
+  "link.startPast": "Icyo gihe cyararenze. Hitamo ikizakurikiraho.",
+  "link.createScheduled": "Kora umurongo uteguye",
+  "link.statusStopped": "Warangiye. Ntukigikora.",
+  "link.statusWorksOn_one": "Ukora kugeza {date}, {time}, kugeza ku muntu {count}",
+  "link.statusWorksOn_other": "Ukora kugeza {date}, {time}, kugeza ku bantu {count}",
+  "link.detailWorksOn": "ukora kugeza {date}",
+  "link.detailStarts": "rizatangira {when}",
+  "link.startsAt": "Ihamagarwa ritangira",
+  "link.startedAt": "Ihamagarwa ryatangiye",
+  "link.calendarVideo": "Ihamagarwa rya video rya Parley na {name}",
+  "link.calendarVoice": "Ihamagarwa ry’amajwi rya Parley na {name}",
+  "link.calendarVideoMine": "Ihamagarwa rya video rya Parley",
+  "link.calendarVoiceMine": "Ihamagarwa ry’amajwi rya Parley",
+  "link.calendarNote": "Injira unyuze ku murongo w’ihamagarwa igihe kigeze.",
+  "link.calendarPrivacy": "Kongeramo muri kalendari byohereza igihe cy’ihamagarwa, n’umurongo waryo niba iki gikoresho kiwufite, muri kalendari uhisemo. Ibyibutsa biguma muri Parley, birinzwe ku bikoresho byawe gusa.",
+  "link.remindVideo": "Ihamagarwa rya video rya {name}",
+  "link.remindVoice": "Ihamagarwa ry’amajwi rya {name}",
+  "link.remindMineVideo": "Ihamagarwa ryawe rya video",
+  "link.remindMineVoice": "Ihamagarwa ryawe ry’amajwi",
+  "lobby.noteVoiceOn": "Uzinjira mikoro ifunguye. Umurongo ukora kugeza {date}, {time}.",
+  "lobby.noteVideoOn": "Uzinjira mikoro na kamera bifunguye. Umurongo ukora kugeza {date}, {time}.",
+  "lobby.expiredAny": "Uyu murongo wahagaritse gukora. Saba {name} undi mushya.",
+  "lobby.expiredAnyAnon": "Uyu murongo wahagaritse gukora. Saba uwawohereje undi mushya.",
+  "lobby.startsTitle": "Ihamagarwa ritangira",
+  "lobby.startsSoon": "Ushobora kwinjira ubu ugategereza abandi.",
+  "lobby.locked": "{name} yafunze iri hamagarwa. Nta muntu mushya ushobora kwinjira ubu.",
+  "lobby.joinNow": "Injira ubu",
   "link.create": "Kora umurongo",
   "link.creating": "Birimo gukorwa…",
   "link.copied": "Umurongo wakopiwe",
@@ -539,62 +597,4 @@ export const rw: Translation<typeof en> = {
   "native.ongoingVoice": "Ihamagarwa ry’amajwi rirakomeje",
   "native.ongoingVideo": "Ihamagarwa rya video rirakomeje",
   "native.channel": "Amahamagarwa akomeje",
-  "notice.loweredYou": "{name} lowered your hand", // en
-  "notice.loweredYouLine": "Lowered your hand", // en
-  "request.admitAll_one": "Let {count} in", // en
-  "request.admitAll_other": "Let all {count} in", // en
-  "request.admitted_one": "Let {count} person in", // en
-  "request.admitted_other": "Let {count} people in", // en
-  "lock.title": "Lock this call", // en
-  "lock.sub": "Nobody new can join or ask to join. People waiting can still be let in.", // en
-  "lock.on": "Call locked", // en
-  "lock.onLine": "Nobody new can join", // en
-  "lock.unlock": "Unlock", // en
-  "lock.done": "Call locked. Nobody new can join.", // en
-  "lock.undone": "Call unlocked", // en
-  "guestCheck.open": "Check name", // en
-  "guestCheck.openName": "Check {name}’s name", // en
-  "guestCheck.title": "Check {name}", // en
-  "guestCheck.typed": "Name they typed", // en
-  "guestCheck.none": "Guests have no Parley account, so nobody has checked this name. Let them in if you know who they are.", // en
-  "guestCheck.lookalike": "This looks like {contact}, someone you know on Parley. They would join with their own account, not as a guest. Check with them before you let this person in.", // en
-  "guestCheck.mixed": "This name mixes letters from different alphabets, which can make one name look like another.", // en
-  "link.explainChoose_one": "Anyone who has the link can join the call, up to {count} person at a time. It works for as long as you choose, or until you revoke it.", // en
-  "link.explainChoose_other": "Anyone who has the link can join the call, up to {count} people at a time. It works for as long as you choose, or until you revoke it.", // en
-  "link.lasts": "Works for", // en
-  "link.lastsDay": "1 day", // en
-  "link.lastsWeek": "1 week", // en
-  "link.lastsUntil": "Until a date", // en
-  "link.lastsScheduled": "It keeps working until a few hours after the call, whatever you pick.", // en
-  "link.schedule": "Schedule the call", // en
-  "link.scheduleSub": "Set when it starts. You get a reminder, and anyone with the link can add it to their calendar.", // en
-  "link.remindLabel": "Remind me", // en
-  "link.startPast": "That time has passed. Pick a later one.", // en
-  "link.createScheduled": "Create scheduled link", // en
-  "link.statusStopped": "Expired. It doesn’t work anymore.", // en
-  "link.statusWorksOn_one": "Works until {date}, {time}, up to {count} person", // en
-  "link.statusWorksOn_other": "Works until {date}, {time}, up to {count} people", // en
-  "link.detailWorksOn": "works until {date}", // en
-  "link.detailStarts": "starts {when}", // en
-  "link.startsAt": "Call starts", // en
-  "link.startedAt": "Call started", // en
-  "link.calendarVideo": "Parley video call with {name}", // en
-  "link.calendarVoice": "Parley voice call with {name}", // en
-  "link.calendarVideoMine": "Parley video call", // en
-  "link.calendarVoiceMine": "Parley voice call", // en
-  "link.calendarNote": "Join from the call link when it’s time.", // en
-  "link.calendarPrivacy": "Add to calendar sends the call’s time, and its link when this device has it, to the calendar you pick. The reminder stays in Parley, sealed for your own devices.", // en
-  "link.remindVideo": "{name}’s video call", // en
-  "link.remindVoice": "{name}’s voice call", // en
-  "link.remindMineVideo": "Your video call", // en
-  "link.remindMineVoice": "Your voice call", // en
-  "lobby.noteVoiceOn": "You’ll join with your microphone on. The link works until {date}, {time}.", // en
-  "lobby.noteVideoOn": "You’ll join with your microphone and camera on. The link works until {date}, {time}.", // en
-  "lobby.expiredAny": "This link has stopped working. Ask {name} for a new one.", // en
-  "lobby.expiredAnyAnon": "This link has stopped working. Ask whoever sent it for a new one.", // en
-  "lobby.startsTitle": "Call starts", // en
-  "lobby.startsSoon": "You can join now and wait for the others.", // en
-  "lobby.locked": "{name} has locked this call. Nobody new can join right now.", // en
-  "lobby.joinNow": "Join now", // en
-  "pip.close": "Close picture in picture", // en
 };

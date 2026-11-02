@@ -9,6 +9,10 @@ export const et: Translation<typeof en> = {
   "addedYouTo": "{who} lisas teid",
   "joinedByLink": "{who} liitus kutselingi kaudu",
   "joinedByLinkYou": "Teie liitusite kutselingi kaudu",
+  "communityAdded": "{who} lisas selle grupi kogukonda „{name}“",
+  "communityAddedYou": "Lisasite selle grupi kogukonda „{name}“",
+  "communityRemoved": "{who} eemaldas selle grupi kogukonnast „{name}“",
+  "communityRemovedYou": "Eemaldasite selle grupi kogukonnast „{name}“",
   "left": "{who} lahkus",
   "leftYou": "Teie lahkusite",
   "removed": "{who} eemaldas {them}",
@@ -99,8 +103,4 @@ export const et: Translation<typeof en> = {
   "family.endKeptTeen": "Otsustasite järelevalve alles jätta ja {parent} sai sellest teada",
   "family.ended": "Kasutaja {teen} konto järelevalve on lõppenud. Tema seaded on taas tema enda muuta.",
   "family.endedTeen": "Kasutaja {parent} järelevalve on lõppenud. Teie seaded on taas teie enda muuta.",
-  "communityAdded": "{who} added this group to the community “{name}”", // en
-  "communityAddedYou": "You added this group to the community “{name}”", // en
-  "communityRemoved": "{who} removed this group from the community “{name}”", // en
-  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

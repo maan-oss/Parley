@@ -65,7 +65,7 @@ export const ms: Translation<typeof en> = {
   "create.creating": "Mencipta…",
   "create.ready": "{name} sudah sedia",
   "post.menu": "Pilihan hantaran",
-  "post.edit": "Edit", // en
+  "post.edit": "Sunting",
   "post.editTitle": "Edit hantaran",
   "post.editNote": "Pengikut akan melihat bahawa ia telah diedit.",
   "post.edited": "Hantaran dikemas kini",
@@ -120,7 +120,7 @@ export const ms: Translation<typeof en> = {
   "scheduled.tomorrow": "Esok",
   "scheduled.goesAt": "Disiarkan {when}",
   "scheduled.options": "Pilihan hantaran yang dijadualkan",
-  "scheduled.edit": "Edit", // en
+  "scheduled.edit": "Sunting",
   "scheduled.postNow": "Siarkan sekarang",
   "scheduled.cancel": "Batalkan hantaran",
   "scheduled.all": "Tunjukkan semua {n}",

@@ -52,6 +52,9 @@ export const ta: Translation<typeof en> = {
   "meet.translateUnknown": "இந்தச் செய்தி எந்த மொழியில் உள்ளது என்பதை Parley-ஆல் கண்டறிய முடியவில்லை.",
   "meet.translateNotHere": "இந்தச் செய்தியின் மொழியை இந்தச் சாதனத்தால் இன்னும் மொழிபெயர்க்க முடியாது.",
   "network": "ஏதோ தவறு நடந்துவிட்டது. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சி செய்யுங்கள்.",
+  "accounts.limit": "இந்தச் சாதனத்தில் ஏற்கெனவே {max} கணக்குகள் உள்ளன. மற்றொன்றைச் சேர்க்க ஒன்றை நீக்குங்கள்.",
+  "accounts.family": "குடும்ப விதிகள் இந்தச் சாதனத்தில் வேறு கணக்குகளை அனுமதிக்காது.",
+  "accounts.notHere": "அந்தக் கணக்கு இனி இந்தச் சாதனத்தில் உள்நுழைந்திருக்கவில்லை.",
   "auth.nameMissing": "உங்கள் பெயரைச் சேருங்கள்.",
   "auth.handleInvalid": "பயனர் பெயர்களில் 3–24 எழுத்துகள், எண்கள், புள்ளிகள் அல்லது அடிக்கோடுகள் இருக்கலாம்.",
   "auth.passwordShort": "உங்கள் கடவுச்சொல்லுக்கு குறைந்தது {min} எழுத்துகளைப் பயன்படுத்துங்கள்.",
@@ -127,6 +130,10 @@ export const ta: Translation<typeof en> = {
   "calls.removedFromCall": "நீங்கள் இந்த அழைப்பிலிருந்து நீக்கப்பட்டீர்கள்.",
   "calls.waitApproval": "ஹோஸ்ட் உங்களை உள்ளே அனுமதிக்கக் காத்திருக்கிறது.",
   "calls.lobbyFull": "இந்த அழைப்பில் சேர மிக அதிகமானோர் காத்திருக்கிறார்கள். சிறிது நேரம் கழித்து மீண்டும் முயற்சி செய்யுங்கள்.",
+  "calls.roomLocked": "ஹோஸ்ட் இந்த அழைப்பைப் பூட்டிவிட்டார். இப்போது புதிதாக யாரும் இதில் சேர முடியாது.",
+  "calls.onlyCreatorLocks": "இந்த இணைப்பை உருவாக்கியவர் மட்டுமே அதன் அழைப்பைப் பூட்ட முடியும்.",
+  "calls.badStart": "இப்போதிலிருந்து இரண்டு ஆண்டுகளுக்குள் ஒரு நேரத்தைத் தேர்ந்தெடுங்கள்.",
+  "calls.badExpiry": "கடந்து போகாத ஒரு தேதியைத் தேர்ந்தெடுங்கள்.",
   "calls.guestSignedIn": "நீங்கள் Parley இல் உள்நுழைந்துள்ளீர்கள். பதிலாக உங்கள் கணக்கின் மூலம் சேருங்கள்.",
   "calls.guestName": "சேர உங்கள் பெயரை உள்ளிடுங்கள்.",
   "calls.reasonEmpty": "முதலில் நீங்கள் ஏன் அழைக்கிறீர்கள் என்று சொல்லுங்கள் அல்லது தட்டச்சு செய்யுங்கள்.",
@@ -253,6 +260,13 @@ export const ta: Translation<typeof en> = {
   "media.uploadEmpty": "அந்தக் கோப்பு காலியாக உள்ளது.",
   "media.uploadFailed": "பதிவேற்றம் முடியவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சி செய்யுங்கள்.",
   "media.uploadCancelled": "பதிவேற்றம் ரத்துசெய்யப்பட்டது.",
+  "media.keptGone": "இந்தக் கோப்பு இனி இந்தச் சாதனத்தில் இல்லை, எனவே அனுப்ப முடியாது. இதை நீக்கிவிட்டு மீண்டும் அனுப்புங்கள்.",
+  "media.fileOverLimit": "Files up to {gb} GB.", // en
+  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
+  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
+  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
+  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
+  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
   "media.micDenied": "Parley உங்கள் மைக்ரோஃபோனைப் பயன்படுத்த முடியாது. உங்கள் உலாவி அமைப்புகளில் இந்தத் தளத்திற்கு அனுமதியுங்கள், பிறகு மீண்டும் முயற்சி செய்யுங்கள்.",
   "media.micMissing": "மைக்ரோஃபோன் எதுவும் கண்டறியப்படவில்லை. ஒன்றை இணைத்து மீண்டும் முயற்சி செய்யுங்கள்.",
   "media.micUnsupported": "இந்த உலாவியால் இங்கே ஒலியைப் பதிவு செய்ய முடியாது. குரல் செய்திகளுக்குப் பாதுகாப்பான (HTTPS) இணைப்பு தேவை.",
@@ -316,6 +330,12 @@ export const ta: Translation<typeof en> = {
   "community.joinFirst": "முதலில் சமூகத்தில் சேருங்கள்.",
   "community.nameMissing": "சமூகத்திற்குப் பெயர் கொடுங்கள்.",
   "community.gone": "அந்தச் சமூகம் இனி இல்லை.",
+  "community.private": "இந்தச் சமூகம் தனிப்பட்டது. உங்களைச் சேர்க்க இதன் நிர்வாகிகளில் ஒருவரிடம் கேளுங்கள்.",
+  "community.adminsOnly": "சமூகத்தின் நிர்வாகிகள் மட்டுமே இதைச் செய்ய முடியும்.",
+  "community.groupGone": "அந்தக் குழு இப்போது இல்லை.",
+  "community.groupAdminOnly": "நீங்கள் நிர்வாகியாக இருக்கும் குழுக்களைச் சேர்க்கலாம்.",
+  "community.inAnother": "அந்தக் குழு ஏற்கெனவே வேறொரு சமூகத்தில் உள்ளது.",
+  "community.groupsFull": "ஒரு சமூகத்தில் அதிகபட்சம் {max} குழுக்கள் இருக்கலாம்.",
   "broadcast.cantSave": "அந்த ஒளிபரப்புப் பட்டியலைச் சேமிக்க முடியாது.",
   "broadcast.nameMissing": "ஒளிபரப்புப் பட்டியலுக்குப் பெயர் கொடுங்கள்.",
   "broadcast.pickSomeone": "குறைந்தது ஒருவரைத் தேர்ந்தெடுங்கள்.",
@@ -433,27 +453,7 @@ export const ta: Translation<typeof en> = {
   "business.labelsTooMany": "அதிகபட்சம் {max} லேபிள்கள் வரை வைத்திருக்கலாம்.",
   "business.labelUnavailable": "அந்த லேபிளைச் சேமிக்க முடியவில்லை. அதன் பெயரைச் சரிபாருங்கள்.",
   "business.quickRepliesInvalid": "அந்த விரைவு பதில்களைச் சேமிக்க முடியவில்லை. ஒவ்வொன்றுக்கும் தனிக் குறுக்குவழியும் சில சொற்களும் தேவை.",
-  "calls.roomLocked": "The host has locked this call. Nobody new can join it right now.", // en
-  "calls.onlyCreatorLocks": "Only the person who made this link can lock its call.", // en
-  "calls.badStart": "Pick a time from now on, within two years.", // en
-  "calls.badExpiry": "Pick a date that hasn’t passed.", // en
-  "community.private": "This community is private. Ask one of its admins to add you.", // en
-  "community.adminsOnly": "Only the community’s admins can do that.", // en
-  "community.groupGone": "That group no longer exists.", // en
-  "community.groupAdminOnly": "You can add groups you’re an admin of.", // en
-  "community.inAnother": "That group is already in another community.", // en
-  "community.groupsFull": "A community can hold up to {max} groups.", // en
-  "profile.keyChanged": "Your profile changed on another device just now. Try again.", // en
-  "profile.locked": "This device can’t open your profile yet. Open Parley on one of your other devices, then try again.", // en
-  "e2e.keyHeld": "Waiting: their safety number changed. Check it, or choose Send anyway.", // en
-  "accounts.limit": "This device already has {max} accounts. Remove one to add another.", // en
-  "accounts.family": "Family rules don’t allow other accounts on this device.", // en
-  "accounts.notHere": "That account isn’t signed in on this device any more.", // en
-  "media.keptGone": "This file is no longer on this device, so it can’t be sent. Delete it and send it again.", // en
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "profile.keyChanged": "உங்கள் சுயவிவரம் இப்போதுதான் வேறொரு சாதனத்தில் மாற்றப்பட்டது. மீண்டும் முயற்சி செய்யுங்கள்.",
+  "profile.locked": "இந்தச் சாதனத்தால் உங்கள் சுயவிவரத்தை இன்னும் திறக்க முடியவில்லை. உங்கள் வேறொரு சாதனத்தில் Parley ஐத் திறந்து, பிறகு மீண்டும் முயற்சி செய்யுங்கள்.",
+  "e2e.keyHeld": "காத்திருக்கிறது: அவர்களின் பாதுகாப்பு எண் மாறிவிட்டது. அதைச் சரிபாருங்கள், அல்லது “இருந்தாலும் அனுப்பு” என்பதைத் தேர்ந்தெடுங்கள்.",
 };

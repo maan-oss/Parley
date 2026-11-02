@@ -214,6 +214,33 @@ export const et: Translation<typeof en> = {
   "home.signingOut": "Login välja…",
   "home.signOutTitle": "Kas logida Parleyst välja?",
   "home.signOutBody": "See brauser unustab teie vestlused ja võtmed. Saate igal ajal uuesti sisse logida.",
+  "home.signOutBodyOthers": "See seade unustab selle konto vestlused ja võtmed. Teised teie kontod jäävad siin sisse logituks.",
+  "accounts.title": "Kontod",
+  "accounts.switch": "Vaheta kontot",
+  "accounts.switchTo": "Vaheta sellele kontole",
+  "accounts.add": "Lisa konto",
+  "accounts.addSub": "Logige sisse või looge uus. Kuni {max} selles seadmes ja see jääb sisse logituks.",
+  "accounts.addTitle": "Lisa konto",
+  "accounts.inUse": "Kasutusel",
+  "accounts.unread_one": "{count} lugemata sõnum",
+  "accounts.unread_other": "{count} lugemata sõnumit",
+  "accounts.othersUnread_one": "{count} lugemata sõnum teie teistel kontodel",
+  "accounts.othersUnread_other": "{count} lugemata sõnumit teie teistel kontodel",
+  "accounts.more": "Veel: {name}",
+  "accounts.remove": "Eemalda sellest seadmest",
+  "accounts.removeTitle": "Kas eemaldada {name} sellest seadmest?",
+  "accounts.removeBody": "See seade unustab selle vestlused, võtmed ja rakenduse luku ning selle teavitused siin lõppevad. Teie teistes seadmetes ei muutu midagi ja saate selle igal ajal uuesti lisada.",
+  "accounts.removeAction": "Eemalda",
+  "accounts.removed": "{name} eemaldati sellest seadmest",
+  "accounts.signOutAll": "Logi kõigist kontodest välja",
+  "accounts.signOutAllTitle": "Kas logida kõigist kontodest välja?",
+  "accounts.signOutAllBody": "See seade unustab kõigi kontode vestlused ja võtmed. Saate igal ajal uuesti sisse logida.",
+  "accounts.signOutAllAction": "Logi kõigist välja",
+  "accounts.note": "Teavitused tulevad jätkuvalt igalt kontolt, igaüks nimega. Iga konto hoiab siin oma vestlusi, võtmeid, meediat ja rakenduse lukku.",
+  "accounts.holdPhone": "Konto vahetamiseks puudutage ja hoidke igal ajal vahekaardiribal Seaded.",
+  "accounts.holdDesktop": "Konto vahetamiseks paremklõpsake igal ajal külgribal oma fotol.",
+  "accounts.switching": "Vahetan kontole {name}",
+  "accounts.inCall": "Lõpetage kõne enne konto vahetamist.",
   "home.signOutAction": "Logi välja",
   "home.signedInAs": "Sisse logitud kui {handle}",
   "account.photoUpdated": "Profiilifoto uuendati",
@@ -226,6 +253,7 @@ export const et: Translation<typeof en> = {
   "profile.editName": "Muuda nime",
   "profile.editAbout": "Muuda kirjeldust",
   "profile.addAbout": "Lisage lühike kirjeldus endast",
+  "profile.sealedNote": "Teie kirjeldus, foto ja bänner on otsast-lõpuni krüptitud. Neid näevad ainult need inimesed, keda teie privaatsusseaded lubavad.",
   "profile.hint": "Muutmiseks puudutage oma nime, kirjeldust või bännerit.",
   "profile.bannerUpdated": "Bänner uuendati",
   "profile.bannerRemoved": "Bänner eemaldati",
@@ -566,7 +594,7 @@ export const et: Translation<typeof en> = {
   "storage.resetUsage": "Lähtesta statistika",
   "storage.power": "Energiasääst",
   "storage.powerOff": "Väljas",
-  "storage.powerOn": "On", // en
+  "storage.powerOn": "Sees",
   "storage.powerAuto": "Automaatne",
   "storage.powerNote": "Peatab enamiku liikumisest ja piltidest, et Parley kasutaks vähem akut.",
   "storage.powerAutoNote": "Lülitub ise sisse, kui aku tase on alla {percent} ja seade ei lae.",
@@ -577,6 +605,8 @@ export const et: Translation<typeof en> = {
   "a11y.reduceMotionSub": "Lülita välja enamik animatsioone",
   "a11y.highContrast": "Kõrge kontrast",
   "a11y.highContrastSub": "Tugevamad piirjooned ja tekst",
+  "a11y.haptics": "Haptiline tagasiside",
+  "a11y.hapticsSub": "Puudutused, mida tunnete valides, saates ja salvestades. Liikumise vähendamine jätab need sisse.",
   "a11y.textSize": "Teksti suurus",
   "a11y.sizeDefault": "Tavaline",
   "a11y.sizeLarger": "Suurem",
@@ -809,10 +839,13 @@ export const et: Translation<typeof en> = {
   "appearance.scheduleOff": "Järgib teie telefoni",
   "appearance.darkHours": "Tume ajavahemikus",
   "appearance.darkFrom": "Alates",
-  "appearance.darkTo": "To", // en
+  "appearance.darkTo": "Kuni",
   "appearance.black": "Päris must",
   "appearance.blackSub": "Tõeliselt must öösel, õrnem OLED-ekraanidele",
   "security.notifyOn": "Saate teavituse oma teistes seadmetes, kui teie kontole logitakse sisse uues kohas.",
+  "security.hold": "Peata sõnumid uue turvanumbri korral",
+  "security.holdSub": "Kui teie kinnitatud kontakti turvanumber muutub, jäävad talle saadetavad sõnumid ootele, kuni selle üle kontrollite.",
+  "security.holdNote": "Turvanumber muutub, kui keegi logib sisse uues telefonis või brauseris. Tavaliselt on see kõik, mis juhtus; sõnumite peatamine annab kindluse.",
   "security.alertTitle": "Uus sisselogimine teie kontole",
   "security.alertBody": "{device}. Kui see ei olnud teie, logige see välja jaotises Seaded → Seotud seadmed.",
   "security.directoryTitle": "Teie kontole on loetletud võti, mida te ei tunne",
@@ -837,6 +870,12 @@ export const et: Translation<typeof en> = {
   "strict.lineLinks": "No link previews, so no page is opened for a link",
   "strict.lineAlerts": "Turvateavitused jäävad sisse",
   "strict.lineMedia": "Võõraste meedia ootab, kuni seda puudutate",
+  "strict.lineVerified": "Kinnitatud kontaktile saadetavad sõnumid jäävad ootele, kui tema turvanumber muutub",
+  "strict.lineTwoStepOn": "Kaheastmeline kinnitamine on sees",
+  "strict.lineTwoStepOff": "Kaheastmeline kinnitamine vajab autentimisrakendust",
+  "strict.setUpTwoStep": "Seadista",
+  "strict.twoStepMissing": "Seadistage kaheastmeline kinnitamine, et range režiim valmis saada.",
+  "strict.heldShortOn": "Sees, kui range režiim on sees",
   "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
   "strict.turnOn": "Lülita sisse",
   "strict.turnedOn": "Range režiim on sees",
@@ -914,6 +953,7 @@ export const et: Translation<typeof en> = {
   "family.teen.groups": "Kes saavad teid gruppidesse lisada",
   "family.teen.channels": "Kanalid",
   "family.teen.meet": "Kohtu inimestega",
+  "family.teen.accounts": "Teised kontod selles seadmes",
   "family.teen.profile": "Kes näevad teie olekut, fotot, kirjeldust ja viimast võrgusolekut",
   "family.teen.quiet": "Vaiksed tunnid",
   "family.teen.media": "Meedia inimestelt, kes ei ole teie kontaktid",
@@ -946,7 +986,7 @@ export const et: Translation<typeof en> = {
   "family.teen.endingSub": "Või varem, kui {name} nõustub.",
   "family.teen.keep": "Jäta järelevalve",
   "family.teen.kept": "Järelevalve jääb. {name} sai teada.",
-  "family.on": "On", // en
+  "family.on": "Sees",
   "family.off": "Väljas",
   "family.quiet.span": "{from}–{to}",
   "family.setBy": "Määranud {name}",
@@ -973,6 +1013,8 @@ export const et: Translation<typeof en> = {
   "family.parent.channelsSub": "Avalike kanalite jälgimine",
   "family.parent.meet": "Kohtu inimestega",
   "family.parent.meetSub": "Tundmatute inimeste leidmine ja nende poolt leitud olemine",
+  "family.parent.accounts": "Teised kontod",
+  "family.parent.accountsSub": "Teise Parley konto lisamine nende telefonis või brauseris",
   "family.parent.profile": "Kes näevad nende olekut, fotot, kirjeldust ja viimast võrgusolekut",
   "family.parent.profileContacts": "Ainult kontaktid",
   "family.parent.profileContactsSub": "Kõik teised näevad ainult nende nime",
@@ -982,7 +1024,7 @@ export const et: Translation<typeof en> = {
   "family.parent.quiet": "Vaiksed tunnid",
   "family.parent.quietSub": "Kasutaja {name} telefonis pole nende kellaaegade vahel teavitusi. Teie kõned helisevad ikka.",
   "family.parent.quietFrom": "Alates",
-  "family.parent.quietTo": "To", // en
+  "family.parent.quietTo": "Kuni",
   "family.parent.quietNote": "Kasutaja {name} enda kella järgi, kus iganes ta ka on.",
   "family.parent.media": "Meedia inimestelt, keda nad ei tunne",
   "family.parent.mediaSub": "Fotod, videod ja failid inimestelt, kes ei ole kasutaja {name} kontaktid, ootavad puudutust. Alati sees.",
@@ -1147,46 +1189,4 @@ export const et: Translation<typeof en> = {
   "business.items.uploading": "Lisan fotot…",
   "business.items.full": "Teie kataloog on täis ({max} toodet). Eemaldage üks, et lisada uus.",
   "business.items.photoFailed": "Seda fotot ei õnnestunud lisada. Proovige mõnda teist.",
-  "profile.sealedNote": "Your about line, photo and banner are end-to-end encrypted. Only the people your privacy settings allow can see them.", // en
-  "security.hold": "Hold messages on a new safety number", // en
-  "security.holdSub": "When a contact you verified gets a new safety number, messages to them wait until you check it.", // en
-  "security.holdNote": "A safety number changes when someone signs in on a new phone or browser. Usually that’s all it is; holding your messages makes sure.", // en
-  "strict.lineVerified": "Messages to a verified contact wait if their safety number changes", // en
-  "strict.lineTwoStepOn": "Two-step verification is on", // en
-  "strict.lineTwoStepOff": "Two-step verification needs an authenticator app", // en
-  "strict.setUpTwoStep": "Set up", // en
-  "strict.twoStepMissing": "Set up two-step verification to finish strict mode.", // en
-  "strict.heldShortOn": "On while strict mode is on", // en
-  "home.signOutBodyOthers": "This device forgets this account’s chats and keys. Your other accounts here stay signed in.", // en
-  "accounts.title": "Accounts", // en
-  "accounts.switch": "Switch account", // en
-  "accounts.switchTo": "Switch to this account", // en
-  "accounts.add": "Add account", // en
-  "accounts.addSub": "Sign in or create one. Up to {max} on this device, and this one stays signed in.", // en
-  "accounts.addTitle": "Add account", // en
-  "accounts.inUse": "In use", // en
-  "accounts.unread_one": "{count} unread message", // en
-  "accounts.unread_other": "{count} unread messages", // en
-  "accounts.othersUnread_one": "{count} unread message in your other accounts", // en
-  "accounts.othersUnread_other": "{count} unread messages in your other accounts", // en
-  "accounts.more": "More for {name}", // en
-  "accounts.remove": "Remove from this device", // en
-  "accounts.removeTitle": "Remove {name} from this device?", // en
-  "accounts.removeBody": "This device forgets its chats, keys and app lock, and its alerts stop here. Nothing changes on your other devices, and you can add it again any time.", // en
-  "accounts.removeAction": "Remove", // en
-  "accounts.removed": "{name} removed from this device", // en
-  "accounts.signOutAll": "Sign out of all accounts", // en
-  "accounts.signOutAllTitle": "Sign out of all accounts?", // en
-  "accounts.signOutAllBody": "This device forgets every account’s chats and keys. You can sign in again any time.", // en
-  "accounts.signOutAllAction": "Sign out of all", // en
-  "accounts.note": "Alerts keep coming from every account, each one named. Each account keeps its own chats, keys, media and app lock here.", // en
-  "accounts.holdPhone": "Touch and hold Settings in the tab bar to switch at any time.", // en
-  "accounts.holdDesktop": "Right-click your photo in the sidebar to switch at any time.", // en
-  "accounts.switching": "Switching to {name}", // en
-  "accounts.inCall": "End the call before switching accounts.", // en
-  "family.teen.accounts": "Other accounts on this device", // en
-  "family.parent.accounts": "Other accounts", // en
-  "family.parent.accountsSub": "Adding another Parley account on their phone or browser", // en
-  "a11y.haptics": "Haptics", // en
-  "a11y.hapticsSub": "Taps you can feel as you choose, send and record. Reduce motion leaves them on.", // en
 };

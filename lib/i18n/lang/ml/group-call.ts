@@ -52,35 +52,35 @@ export const ml: Translation<typeof en> = {
   "voiceChat.react": "പ്രതികരിക്കുക",
   "voiceChat.reactWith": "{emoji} ഉപയോഗിച്ച് പ്രതികരിക്കുക",
   "voiceChat.noMic": "വോയ്സ് ചാറ്റിൽ ചേരാൻ Parley-ക്ക് നിങ്ങളുടെ മൈക്രോഫോൺ ആവശ്യമാണ്.",
-  "voiceChat.noMicListen": "Parley couldn’t open your microphone. You’re still listening.", // en
-  "voiceChat.listen": "Listen", // en
-  "voiceChat.listenLabel": "Listen to the voice chat, with your microphone off", // en
-  "voiceChat.listening": "Listening · your microphone is off", // en
-  "voiceChat.admin": "Admin", // en
-  "voiceChat.personLabel": "{name}: what you can do", // en
-  "voiceChat.handPlace": "Hand raised, number {count} in line", // en
-  "voiceChat.handFirst": "Hand raised · next to speak", // en
-  "voiceChat.handLater_one": "Hand raised · {count} person before them", // en
-  "voiceChat.handLater_other": "Hand raised · {count} people before them", // en
-  "voiceChat.canSpeak": "Microphone on", // en
-  "voiceChat.next": "Next to speak", // en
-  "voiceChat.justNow": "Just now", // en
-  "voiceChat.handsUp_one": "{count} hand up", // en
-  "voiceChat.handsUp_other": "{count} hands up", // en
-  "voiceChat.invite": "Invite to speak", // en
-  "voiceChat.inviteName": "Invite {name} to speak", // en
-  "voiceChat.inviteSub": "They’re asked. Their microphone stays off until they choose.", // en
-  "voiceChat.invited": "Asked {name} to speak", // en
-  "voiceChat.lower": "Lower hand", // en
-  "voiceChat.lowerName": "Lower {name}’s hand", // en
-  "voiceChat.askTitle": "{name} invites you to speak", // en
-  "voiceChat.askNotNow": "Not now", // en
-  "voiceChat.askUnmute": "Unmute", // en
-  "voiceChat.captions": "Live captions", // en
-  "voiceChat.captionsOn": "Turn on live captions", // en
-  "voiceChat.captionsOff": "Turn off live captions", // en
-  "voiceChat.captionsPreparing": "Getting captions ready on this device…", // en
-  "voiceChat.captionsWaiting": "What people say will show here.", // en
-  "voiceChat.captionsNote": "Written on this device. The call’s audio isn’t sent anywhere.", // en
-  "voiceChat.captionsUnavailable": "Live captions aren’t available in your language on this device.", // en
+  "voiceChat.noMicListen": "Parley-ക്ക് നിങ്ങളുടെ മൈക്രോഫോൺ തുറക്കാനായില്ല. നിങ്ങൾ ഇപ്പോഴും കേൾക്കുന്നുണ്ട്.",
+  "voiceChat.listen": "കേൾക്കുക",
+  "voiceChat.listenLabel": "മൈക്രോഫോൺ ഓഫാക്കി വോയ്സ് ചാറ്റ് കേൾക്കുക",
+  "voiceChat.listening": "കേൾക്കുന്നു · നിങ്ങളുടെ മൈക്രോഫോൺ ഓഫാണ്",
+  "voiceChat.admin": "അഡ്മിൻ",
+  "voiceChat.personLabel": "{name}: നിങ്ങൾക്ക് ചെയ്യാവുന്നത്",
+  "voiceChat.handPlace": "കൈ ഉയർത്തി, നിരയിൽ {count}-ാമത്",
+  "voiceChat.handFirst": "കൈ ഉയർത്തി · അടുത്തതായി സംസാരിക്കും",
+  "voiceChat.handLater_one": "കൈ ഉയർത്തി · അവർക്ക് മുമ്പ് {count} വ്യക്തി",
+  "voiceChat.handLater_other": "കൈ ഉയർത്തി · അവർക്ക് മുമ്പ് {count} പേർ",
+  "voiceChat.canSpeak": "മൈക്രോഫോൺ ഓൺ",
+  "voiceChat.next": "അടുത്തതായി സംസാരിക്കും",
+  "voiceChat.justNow": "ഇപ്പോൾ",
+  "voiceChat.handsUp_one": "{count} കൈ ഉയർന്നു",
+  "voiceChat.handsUp_other": "{count} കൈകൾ ഉയർന്നു",
+  "voiceChat.invite": "സംസാരിക്കാൻ ക്ഷണിക്കുക",
+  "voiceChat.inviteName": "{name}-നെ സംസാരിക്കാൻ ക്ഷണിക്കുക",
+  "voiceChat.inviteSub": "അവരോട് ചോദിക്കും. അവർ തിരഞ്ഞെടുക്കുന്നതുവരെ അവരുടെ മൈക്രോഫോൺ ഓഫായിരിക്കും.",
+  "voiceChat.invited": "{name}-നോട് സംസാരിക്കാൻ ആവശ്യപ്പെട്ടു",
+  "voiceChat.lower": "കൈ താഴ്ത്തുക",
+  "voiceChat.lowerName": "{name}-ന്റെ കൈ താഴ്ത്തുക",
+  "voiceChat.askTitle": "{name} നിങ്ങളെ സംസാരിക്കാൻ ക്ഷണിക്കുന്നു",
+  "voiceChat.askNotNow": "ഇപ്പോൾ വേണ്ട",
+  "voiceChat.askUnmute": "മ്യൂട്ട് മാറ്റുക",
+  "voiceChat.captions": "ലൈവ് ക്യാപ്ഷനുകൾ",
+  "voiceChat.captionsOn": "ലൈവ് ക്യാപ്ഷനുകൾ ഓണാക്കുക",
+  "voiceChat.captionsOff": "ലൈവ് ക്യാപ്ഷനുകൾ ഓഫാക്കുക",
+  "voiceChat.captionsPreparing": "ഈ ഉപകരണത്തിൽ ക്യാപ്ഷനുകൾ തയ്യാറാക്കുന്നു…",
+  "voiceChat.captionsWaiting": "ആളുകൾ പറയുന്നത് ഇവിടെ കാണിക്കും.",
+  "voiceChat.captionsNote": "ഇവ ഈ ഉപകരണത്തിൽ തന്നെയാണ് എഴുതുന്നത്. കോളിന്റെ ഓഡിയോ എവിടെയും അയയ്ക്കില്ല.",
+  "voiceChat.captionsUnavailable": "ഈ ഉപകരണത്തിൽ നിങ്ങളുടെ ഭാഷയിൽ ലൈവ് ക്യാപ്ഷനുകൾ ലഭ്യമല്ല.",
 };

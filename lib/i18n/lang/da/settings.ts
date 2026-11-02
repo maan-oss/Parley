@@ -78,7 +78,7 @@ export const da: Translation<typeof en> = {
   "chatBackup.noneYet": "Den første backup er ikke færdig endnu.",
   "chatBackup.lastBackup": "Seneste backup",
   "chatBackup.size": "Størrelse",
-  "chatBackup.when": "{day}, {time}", // en
+  "chatBackup.when": "{day} kl. {time}",
   "chatBackup.madeHere": "Lavet på denne enhed",
   "chatBackup.madeOn": "Lavet på {device}",
   "chatBackup.otherDevice": "{device} laver dine backups. Tag backup nu for i stedet at lave dem på denne enhed.",
@@ -214,6 +214,33 @@ export const da: Translation<typeof en> = {
   "home.signingOut": "Logger ud…",
   "home.signOutTitle": "Log ud af Parley?",
   "home.signOutBody": "Denne browser glemmer dine chats og nøgler. Du kan logge ind igen når som helst.",
+  "home.signOutBodyOthers": "Denne enhed glemmer denne kontos chats og nøgler. Dine andre konti her forbliver logget ind.",
+  "accounts.title": "Konti",
+  "accounts.switch": "Skift konto",
+  "accounts.switchTo": "Skift til denne konto",
+  "accounts.add": "Tilføj konto",
+  "accounts.addSub": "Log ind, eller opret en. Op til {max} på denne enhed, og denne forbliver logget ind.",
+  "accounts.addTitle": "Tilføj konto",
+  "accounts.inUse": "I brug",
+  "accounts.unread_one": "{count} ulæst besked",
+  "accounts.unread_other": "{count} ulæste beskeder",
+  "accounts.othersUnread_one": "{count} ulæst besked på dine andre konti",
+  "accounts.othersUnread_other": "{count} ulæste beskeder på dine andre konti",
+  "accounts.more": "Flere fra {name}",
+  "accounts.remove": "Fjern fra denne enhed",
+  "accounts.removeTitle": "Fjern {name} fra denne enhed?",
+  "accounts.removeBody": "Denne enhed glemmer kontoens chats, nøgler og app-lås, og dens notifikationer stopper her. Der ændres intet på dine andre enheder, og du kan tilføje den igen når som helst.",
+  "accounts.removeAction": "Fjern",
+  "accounts.removed": "{name} fjernet fra denne enhed",
+  "accounts.signOutAll": "Log ud af alle konti",
+  "accounts.signOutAllTitle": "Log ud af alle konti?",
+  "accounts.signOutAllBody": "Denne enhed glemmer hver kontos chats og nøgler. Du kan logge ind igen når som helst.",
+  "accounts.signOutAllAction": "Log ud af alle",
+  "accounts.note": "Notifikationer kommer stadig fra alle konti, hver med sit navn. Hver konto beholder sine egne chats, nøgler, medier og sin egen app-lås her.",
+  "accounts.holdPhone": "Tryk og hold på Indstillinger i fanelinjen for at skifte når som helst.",
+  "accounts.holdDesktop": "Højreklik på dit billede i sidebjælken for at skifte når som helst.",
+  "accounts.switching": "Skifter til {name}",
+  "accounts.inCall": "Afslut opkaldet, før du skifter konto.",
   "home.signOutAction": "Log ud",
   "home.signedInAs": "Logget ind som {handle}",
   "account.photoUpdated": "Profilbillede opdateret",
@@ -226,6 +253,7 @@ export const da: Translation<typeof en> = {
   "profile.editName": "Redigér navn",
   "profile.editAbout": "Redigér om",
   "profile.addAbout": "Skriv en linje om dig selv",
+  "profile.sealedNote": "Din Om-linje, dit foto og dit banner er end-to-end-krypteret. Kun de personer, dine privatlivsindstillinger tillader, kan se dem.",
   "profile.hint": "Tryk på dit navn, din linje eller dit banner for at ændre det.",
   "profile.bannerUpdated": "Banner opdateret",
   "profile.bannerRemoved": "Banner fjernet",
@@ -566,7 +594,7 @@ export const da: Translation<typeof en> = {
   "storage.resetUsage": "Nulstil statistik",
   "storage.power": "Strømbesparelse",
   "storage.powerOff": "Fra",
-  "storage.powerOn": "On", // en
+  "storage.powerOn": "Til",
   "storage.powerAuto": "Automatisk",
   "storage.powerNote": "Stopper det meste bevægelse og billeder, så Parley bruger mindre batteri.",
   "storage.powerAutoNote": "Slår sig selv til, når batteriet er under {percent} og ikke oplader.",
@@ -577,6 +605,8 @@ export const da: Translation<typeof en> = {
   "a11y.reduceMotionSub": "Slå de fleste animationer fra",
   "a11y.highContrast": "Høj kontrast",
   "a11y.highContrastSub": "Kraftigere kanter og tekst",
+  "a11y.haptics": "Haptik",
+  "a11y.hapticsSub": "Tap, du kan mærke, når du vælger, sender og optager. „Reducér bevægelse“ lader dem være slået til.",
   "a11y.textSize": "Tekststørrelse",
   "a11y.sizeDefault": "Standard",
   "a11y.sizeLarger": "Større",
@@ -809,10 +839,13 @@ export const da: Translation<typeof en> = {
   "appearance.scheduleOff": "Følger din telefon",
   "appearance.darkHours": "Mørk mellem",
   "appearance.darkFrom": "Fra",
-  "appearance.darkTo": "To", // en
+  "appearance.darkTo": "Til",
   "appearance.black": "Ren sort",
   "appearance.blackSub": "Ægte sort om natten, skånsomt for OLED-skærme",
   "security.notifyOn": "Få en notifikation på dine andre enheder, når din konto logger ind et nyt sted.",
+  "security.hold": "Hold beskeder tilbage ved nyt sikkerhedsnummer",
+  "security.holdSub": "Når en kontakt, du har verificeret, får et nyt sikkerhedsnummer, venter beskeder til vedkommende, til du har tjekket det.",
+  "security.holdNote": "Et sikkerhedsnummer ændres, når nogen logger ind på en ny telefon eller browser. Normalt er det alt, det er; når du holder dine beskeder tilbage, er du sikker.",
   "security.alertTitle": "Ny login på din konto",
   "security.alertBody": "{device}. Hvis det ikke var dig, så log den ud under Indstillinger → Tilknyttede enheder.",
   "security.directoryTitle": "En nøgle, du ikke kender, er opført for din konto",
@@ -837,6 +870,12 @@ export const da: Translation<typeof en> = {
   "strict.lineLinks": "No link previews, so no page is opened for a link",
   "strict.lineAlerts": "Sikkerhedsnotifikationer forbliver slået til",
   "strict.lineMedia": "Medier fra fremmede venter, til du trykker på dem",
+  "strict.lineVerified": "Beskeder til en verificeret kontakt venter, hvis kontaktens sikkerhedsnummer ændres",
+  "strict.lineTwoStepOn": "To-trinsbekræftelse er slået til",
+  "strict.lineTwoStepOff": "To-trinsbekræftelse kræver en autentificeringsapp",
+  "strict.setUpTwoStep": "Opsæt",
+  "strict.twoStepMissing": "Opsæt to-trinsbekræftelse for at gøre streng tilstand færdig.",
+  "strict.heldShortOn": "Til, så længe streng tilstand er slået til",
   "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
   "strict.turnOn": "Slå til",
   "strict.turnedOn": "Streng tilstand er slået til",
@@ -914,6 +953,7 @@ export const da: Translation<typeof en> = {
   "family.teen.groups": "Hvem der kan tilføje dig til grupper",
   "family.teen.channels": "Kanaler",
   "family.teen.meet": "Mød mennesker",
+  "family.teen.accounts": "Andre konti på denne enhed",
   "family.teen.profile": "Hvem der ser din status, dit foto, din info og sidst set",
   "family.teen.quiet": "Stille timer",
   "family.teen.media": "Medier fra folk, der ikke er dine kontakter",
@@ -946,7 +986,7 @@ export const da: Translation<typeof en> = {
   "family.teen.endingSub": "Eller før, hvis {name} er enig.",
   "family.teen.keep": "Behold tilsynet",
   "family.teen.kept": "Tilsynet fortsætter. {name} fik besked.",
-  "family.on": "On", // en
+  "family.on": "Til",
   "family.off": "Fra",
   "family.quiet.span": "{from} til {to}",
   "family.setBy": "Indstillet af {name}",
@@ -973,6 +1013,8 @@ export const da: Translation<typeof en> = {
   "family.parent.channelsSub": "Følge offentlige kanaler",
   "family.parent.meet": "Mød mennesker",
   "family.parent.meetSub": "Finde folk, de ikke kender, og blive fundet af dem",
+  "family.parent.accounts": "Andre konti",
+  "family.parent.accountsSub": "Tilføjelse af endnu en Parley-konto på deres telefon eller browser",
   "family.parent.profile": "Hvem der ser status, foto, info og sidst set",
   "family.parent.profileContacts": "Kun kontakter",
   "family.parent.profileContactsSub": "Alle andre ser kun navnet",
@@ -982,7 +1024,7 @@ export const da: Translation<typeof en> = {
   "family.parent.quiet": "Stille timer",
   "family.parent.quietSub": "Ingen notifikationer på {name}s telefon mellem disse tidspunkter. Dine opkald ringer stadig.",
   "family.parent.quietFrom": "Fra",
-  "family.parent.quietTo": "To", // en
+  "family.parent.quietTo": "Til",
   "family.parent.quietNote": "Efter {name}s eget ur, uanset hvor vedkommende er.",
   "family.parent.media": "Medier fra folk, de ikke kender",
   "family.parent.mediaSub": "Fotos, videoer og filer fra folk, der ikke er {name}s kontakter, venter på et tryk. Altid slået til.",
@@ -1030,7 +1072,7 @@ export const da: Translation<typeof en> = {
   "business.descriptionHint": "Hvad du sælger eller gør, på en linje eller to",
   "business.address": "Adresse",
   "business.addressHint": "Hvor kunder kan finde dig",
-  "business.website": "Website", // en
+  "business.website": "Websted",
   "business.websiteHint": "shop.example.com", // en
   "business.email": "E-mail",
   "business.emailHint": "orders@example.com", // en
@@ -1147,46 +1189,4 @@ export const da: Translation<typeof en> = {
   "business.items.uploading": "Tilføjer foto…",
   "business.items.full": "Dit katalog er fyldt op ({max} varer). Fjern en for at tilføje en anden.",
   "business.items.photoFailed": "Det foto kunne ikke tilføjes. Prøv et andet.",
-  "profile.sealedNote": "Your about line, photo and banner are end-to-end encrypted. Only the people your privacy settings allow can see them.", // en
-  "security.hold": "Hold messages on a new safety number", // en
-  "security.holdSub": "When a contact you verified gets a new safety number, messages to them wait until you check it.", // en
-  "security.holdNote": "A safety number changes when someone signs in on a new phone or browser. Usually that’s all it is; holding your messages makes sure.", // en
-  "strict.lineVerified": "Messages to a verified contact wait if their safety number changes", // en
-  "strict.lineTwoStepOn": "Two-step verification is on", // en
-  "strict.lineTwoStepOff": "Two-step verification needs an authenticator app", // en
-  "strict.setUpTwoStep": "Set up", // en
-  "strict.twoStepMissing": "Set up two-step verification to finish strict mode.", // en
-  "strict.heldShortOn": "On while strict mode is on", // en
-  "home.signOutBodyOthers": "This device forgets this account’s chats and keys. Your other accounts here stay signed in.", // en
-  "accounts.title": "Accounts", // en
-  "accounts.switch": "Switch account", // en
-  "accounts.switchTo": "Switch to this account", // en
-  "accounts.add": "Add account", // en
-  "accounts.addSub": "Sign in or create one. Up to {max} on this device, and this one stays signed in.", // en
-  "accounts.addTitle": "Add account", // en
-  "accounts.inUse": "In use", // en
-  "accounts.unread_one": "{count} unread message", // en
-  "accounts.unread_other": "{count} unread messages", // en
-  "accounts.othersUnread_one": "{count} unread message in your other accounts", // en
-  "accounts.othersUnread_other": "{count} unread messages in your other accounts", // en
-  "accounts.more": "More for {name}", // en
-  "accounts.remove": "Remove from this device", // en
-  "accounts.removeTitle": "Remove {name} from this device?", // en
-  "accounts.removeBody": "This device forgets its chats, keys and app lock, and its alerts stop here. Nothing changes on your other devices, and you can add it again any time.", // en
-  "accounts.removeAction": "Remove", // en
-  "accounts.removed": "{name} removed from this device", // en
-  "accounts.signOutAll": "Sign out of all accounts", // en
-  "accounts.signOutAllTitle": "Sign out of all accounts?", // en
-  "accounts.signOutAllBody": "This device forgets every account’s chats and keys. You can sign in again any time.", // en
-  "accounts.signOutAllAction": "Sign out of all", // en
-  "accounts.note": "Alerts keep coming from every account, each one named. Each account keeps its own chats, keys, media and app lock here.", // en
-  "accounts.holdPhone": "Touch and hold Settings in the tab bar to switch at any time.", // en
-  "accounts.holdDesktop": "Right-click your photo in the sidebar to switch at any time.", // en
-  "accounts.switching": "Switching to {name}", // en
-  "accounts.inCall": "End the call before switching accounts.", // en
-  "family.teen.accounts": "Other accounts on this device", // en
-  "family.parent.accounts": "Other accounts", // en
-  "family.parent.accountsSub": "Adding another Parley account on their phone or browser", // en
-  "a11y.haptics": "Haptics", // en
-  "a11y.hapticsSub": "Taps you can feel as you choose, send and record. Reduce motion leaves them on.", // en
 };

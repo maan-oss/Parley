@@ -52,35 +52,35 @@ export const nl: Translation<typeof en> = {
   "voiceChat.react": "Reageren",
   "voiceChat.reactWith": "Reageren met {emoji}",
   "voiceChat.noMic": "Parley heeft uw microfoon nodig om deel te nemen aan de spraakchat.",
-  "voiceChat.noMicListen": "Parley couldn’t open your microphone. You’re still listening.", // en
-  "voiceChat.listen": "Listen", // en
-  "voiceChat.listenLabel": "Listen to the voice chat, with your microphone off", // en
-  "voiceChat.listening": "Listening · your microphone is off", // en
-  "voiceChat.admin": "Admin", // en
-  "voiceChat.personLabel": "{name}: what you can do", // en
-  "voiceChat.handPlace": "Hand raised, number {count} in line", // en
-  "voiceChat.handFirst": "Hand raised · next to speak", // en
-  "voiceChat.handLater_one": "Hand raised · {count} person before them", // en
-  "voiceChat.handLater_other": "Hand raised · {count} people before them", // en
-  "voiceChat.canSpeak": "Microphone on", // en
-  "voiceChat.next": "Next to speak", // en
-  "voiceChat.justNow": "Just now", // en
-  "voiceChat.handsUp_one": "{count} hand up", // en
-  "voiceChat.handsUp_other": "{count} hands up", // en
-  "voiceChat.invite": "Invite to speak", // en
-  "voiceChat.inviteName": "Invite {name} to speak", // en
-  "voiceChat.inviteSub": "They’re asked. Their microphone stays off until they choose.", // en
-  "voiceChat.invited": "Asked {name} to speak", // en
-  "voiceChat.lower": "Lower hand", // en
-  "voiceChat.lowerName": "Lower {name}’s hand", // en
-  "voiceChat.askTitle": "{name} invites you to speak", // en
-  "voiceChat.askNotNow": "Not now", // en
-  "voiceChat.askUnmute": "Unmute", // en
-  "voiceChat.captions": "Live captions", // en
-  "voiceChat.captionsOn": "Turn on live captions", // en
-  "voiceChat.captionsOff": "Turn off live captions", // en
-  "voiceChat.captionsPreparing": "Getting captions ready on this device…", // en
-  "voiceChat.captionsWaiting": "What people say will show here.", // en
-  "voiceChat.captionsNote": "Written on this device. The call’s audio isn’t sent anywhere.", // en
-  "voiceChat.captionsUnavailable": "Live captions aren’t available in your language on this device.", // en
+  "voiceChat.noMicListen": "Parley kon uw microfoon niet openen. U luistert nog steeds mee.",
+  "voiceChat.listen": "Luisteren",
+  "voiceChat.listenLabel": "Naar de spraakchat luisteren, met uw microfoon uit",
+  "voiceChat.listening": "Luisteren · uw microfoon staat uit",
+  "voiceChat.admin": "Beheerder",
+  "voiceChat.personLabel": "{name}: wat u kunt doen",
+  "voiceChat.handPlace": "Hand opgestoken, nummer {count} in de rij",
+  "voiceChat.handFirst": "Hand opgestoken · eerstvolgende spreker",
+  "voiceChat.handLater_one": "Hand opgestoken · {count} persoon voor hen",
+  "voiceChat.handLater_other": "Hand opgestoken · {count} mensen voor hen",
+  "voiceChat.canSpeak": "Microfoon aan",
+  "voiceChat.next": "Eerstvolgende spreker",
+  "voiceChat.justNow": "Net",
+  "voiceChat.handsUp_one": "{count} hand omhoog",
+  "voiceChat.handsUp_other": "{count} handen omhoog",
+  "voiceChat.invite": "Uitnodigen om te spreken",
+  "voiceChat.inviteName": "{name} uitnodigen om te spreken",
+  "voiceChat.inviteSub": "Ze krijgen een verzoek. Hun microfoon blijft uit totdat ze zelf kiezen.",
+  "voiceChat.invited": "{name} gevraagd om te spreken",
+  "voiceChat.lower": "Hand laten zakken",
+  "voiceChat.lowerName": "Hand van {name} laten zakken",
+  "voiceChat.askTitle": "{name} nodigt u uit om te spreken",
+  "voiceChat.askNotNow": "Niet nu",
+  "voiceChat.askUnmute": "Dempen opheffen",
+  "voiceChat.captions": "Live ondertiteling",
+  "voiceChat.captionsOn": "Live ondertiteling aanzetten",
+  "voiceChat.captionsOff": "Live ondertiteling uitzetten",
+  "voiceChat.captionsPreparing": "Ondertiteling wordt op dit apparaat voorbereid…",
+  "voiceChat.captionsWaiting": "Wat mensen zeggen, verschijnt hier.",
+  "voiceChat.captionsNote": "Op dit apparaat geschreven. De audio van de oproep wordt nergens naartoe verzonden.",
+  "voiceChat.captionsUnavailable": "Live ondertiteling is op dit apparaat niet beschikbaar in uw taal.",
 };

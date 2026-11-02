@@ -51,6 +51,10 @@ export const uz: Translation<typeof en> = {
   "videoSend.label": "Videoni yuborish",
   "videoSend.preview": "Siz yuborayotgan video",
   "videoSend.close": "Bu videoni yubormaslik",
+  "videoSend.gif": "GIF sifatida yuborish",
+  "videoSend.gifOn": "GIF sifatida ketadi: ovozsiz, takrorlanadi",
+  "loadGif": "GIF yuklash",
+  "openGif": "GIF ochish",
   "editor.originalNoEdits": "“Asl nusxani yuborish” rasmni o‘zgartirishlaringizsiz, olingani kabi yuboradi.",
   "editor.addText": "Matn qo‘shish",
   "editor.draw": "Chizish",
@@ -63,10 +67,10 @@ export const uz: Translation<typeof en> = {
   "editor.tool.lasso": "Lasso: chiziqlarni tanlash va ko‘chirish",
   "editor.penSize": "Qalam o‘lchami",
   "editor.font": "Shrift",
-  "editor.font.sans": "Sans serif", // en
-  "editor.font.serif": "Serif", // en
+  "editor.font.sans": "Serifsiz",
+  "editor.font.serif": "Serifli",
   "editor.font.rounded": "Yumaloq",
-  "editor.font.mono": "Monospace", // en
+  "editor.font.mono": "Teng kenglikdagi",
   "editor.font.impact": "Siqilgan qalin",
   "editor.font.hand": "Qo‘lyozma",
   "editor.penWidth": "Qalam qalinligi {n}",
@@ -332,17 +336,13 @@ export const uz: Translation<typeof en> = {
   "scan.reading": "Matn o‘qilmoqda…",
   "scan.skipReading": "Matnni o‘qishni o‘tkazib yuborish",
   "viewer.playMotion": "Harakatni ijro etish",
-  "videoSend.gif": "Send as GIF", // en
-  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
-  "loadGif": "Load GIF", // en
-  "openGif": "Open GIF", // en
-  "viewer.saveMenu": "Save", // en
-  "viewer.saveMotionVideo": "Save as video", // en
-  "editor.motionLabel": "Send with motion", // en
-  "editor.motionOn": "Motion", // en
-  "editor.motionStill": "Still", // en
-  "editor.motionOnHint": "The few seconds around the photo go with it. Tap to send the photo only.", // en
-  "editor.motionOffHint": "Only the photo goes. Tap to send its motion too.", // en
-  "editor.coverFrame": "Photo from the motion", // en
-  "editor.coverCamera": "The photo the camera took", // en
+  "viewer.saveMenu": "Saqlash",
+  "viewer.saveMotionVideo": "Video sifatida saqlash",
+  "editor.motionLabel": "Harakat bilan yuborish",
+  "editor.motionOn": "Harakat",
+  "editor.motionStill": "Harakatsiz",
+  "editor.motionOnHint": "Rasm atrofidagi bir necha soniya u bilan birga ketadi. Faqat rasmni yuborish uchun bosing.",
+  "editor.motionOffHint": "Faqat rasm ketadi. Harakatini ham yuborish uchun bosing.",
+  "editor.coverFrame": "Harakatdagi rasm",
+  "editor.coverCamera": "Kamera olgan rasm",
 };

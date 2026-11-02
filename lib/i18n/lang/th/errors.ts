@@ -52,6 +52,9 @@ export const th: Translation<typeof en> = {
   "meet.translateUnknown": "Parley ไม่สามารถระบุได้ว่าข้อความนี้เป็นภาษาอะไร",
   "meet.translateNotHere": "อุปกรณ์นี้ยังแปลภาษาของข้อความนี้ไม่ได้",
   "network": "เกิดข้อผิดพลาด กรุณาตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
+  "accounts.limit": "อุปกรณ์นี้มี {max} บัญชีแล้ว นำออกหนึ่งบัญชีเพื่อเพิ่มบัญชีอื่น",
+  "accounts.family": "กฎของครอบครัวไม่อนุญาตให้มีบัญชีอื่นบนอุปกรณ์นี้",
+  "accounts.notHere": "บัญชีนั้นไม่ได้ลงชื่อเข้าใช้บนอุปกรณ์นี้อีกต่อไป",
   "auth.nameMissing": "กรุณากรอกชื่อของคุณ",
   "auth.handleInvalid": "ชื่อผู้ใช้ใช้ได้เฉพาะตัวอักษร ตัวเลข จุด หรือขีดล่าง ความยาว 3–24 ตัวอักษร",
   "auth.passwordShort": "รหัสผ่านต้องมีอย่างน้อย {min} ตัวอักษร",
@@ -127,6 +130,10 @@ export const th: Translation<typeof en> = {
   "calls.removedFromCall": "คุณถูกนำออกจากการโทรนี้",
   "calls.waitApproval": "กำลังรอโฮสต์อนุญาตให้คุณเข้ามา",
   "calls.lobbyFull": "มีคนรอเข้าร่วมการโทรนี้มากเกินไป กรุณาลองใหม่ภายหลัง",
+  "calls.roomLocked": "โฮสต์ล็อกการโทรนี้แล้ว ตอนนี้ไม่มีใครเข้าร่วมได้",
+  "calls.onlyCreatorLocks": "เฉพาะคนที่สร้างลิงก์นี้เท่านั้นที่ล็อกการโทรของลิงก์ได้",
+  "calls.badStart": "เลือกเวลานับจากนี้ภายในสองปี",
+  "calls.badExpiry": "เลือกวันที่ที่ยังไม่ผ่านไป",
   "calls.guestSignedIn": "คุณลงชื่อเข้าใช้ Parley อยู่แล้ว เข้าร่วมด้วยบัญชีของคุณแทน",
   "calls.guestName": "พิมพ์ชื่อของคุณเพื่อเข้าร่วม",
   "calls.reasonEmpty": "พูดหรือพิมพ์ก่อนว่าคุณโทรมาเรื่องอะไร",
@@ -253,6 +260,13 @@ export const th: Translation<typeof en> = {
   "media.uploadEmpty": "ไฟล์นั้นว่างเปล่า",
   "media.uploadFailed": "การอัปโหลดไม่เสร็จ กรุณาตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
   "media.uploadCancelled": "ยกเลิกการอัปโหลดแล้ว",
+  "media.keptGone": "ไฟล์นี้ไม่อยู่ในอุปกรณ์นี้แล้ว จึงส่งไม่ได้ ลบแล้วส่งใหม่",
+  "media.fileOverLimit": "Files up to {gb} GB.", // en
+  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
+  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
+  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
+  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
+  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
   "media.micDenied": "Parley ไม่สามารถใช้ไมโครโฟนของคุณได้ กรุณาอนุญาตในการตั้งค่าเบราว์เซอร์สำหรับไซต์นี้ แล้วลองอีกครั้ง",
   "media.micMissing": "ไม่พบไมโครโฟน กรุณาเชื่อมต่อไมโครโฟนแล้วลองอีกครั้ง",
   "media.micUnsupported": "เบราว์เซอร์นี้บันทึกเสียงที่นี่ไม่ได้ ข้อความเสียงต้องใช้การเชื่อมต่อที่ปลอดภัย (HTTPS)",
@@ -316,6 +330,12 @@ export const th: Translation<typeof en> = {
   "community.joinFirst": "กรุณาเข้าร่วมชุมชนก่อน",
   "community.nameMissing": "กรุณาตั้งชื่อชุมชน",
   "community.gone": "ไม่มีชุมชนนั้นอีกต่อไป",
+  "community.private": "ชุมชนนี้เป็นส่วนตัว ขอให้ผู้ดูแลคนใดคนหนึ่งเพิ่มคุณ",
+  "community.adminsOnly": "เฉพาะผู้ดูแลของชุมชนเท่านั้นที่ทำได้",
+  "community.groupGone": "กลุ่มนั้นไม่มีแล้ว",
+  "community.groupAdminOnly": "คุณเพิ่มได้เฉพาะกลุ่มที่คุณเป็นผู้ดูแล",
+  "community.inAnother": "กลุ่มนั้นอยู่ในอีกชุมชนหนึ่งแล้ว",
+  "community.groupsFull": "ชุมชนหนึ่งมีได้สูงสุด {max} กลุ่ม",
   "broadcast.cantSave": "บันทึกรายการ Broadcast นั้นไม่ได้",
   "broadcast.nameMissing": "กรุณาตั้งชื่อรายการ Broadcast",
   "broadcast.pickSomeone": "เลือกอย่างน้อยหนึ่งคน",
@@ -433,27 +453,7 @@ export const th: Translation<typeof en> = {
   "business.labelsTooMany": "คุณมีป้ายกำกับได้สูงสุด {max} ป้าย",
   "business.labelUnavailable": "บันทึกป้ายกำกับนั้นไม่ได้ ตรวจสอบชื่อ",
   "business.quickRepliesInvalid": "บันทึกการตอบกลับด่วนเหล่านั้นไม่ได้ แต่ละรายการต้องมีทางลัดของตัวเองและมีข้อความ",
-  "calls.roomLocked": "The host has locked this call. Nobody new can join it right now.", // en
-  "calls.onlyCreatorLocks": "Only the person who made this link can lock its call.", // en
-  "calls.badStart": "Pick a time from now on, within two years.", // en
-  "calls.badExpiry": "Pick a date that hasn’t passed.", // en
-  "community.private": "This community is private. Ask one of its admins to add you.", // en
-  "community.adminsOnly": "Only the community’s admins can do that.", // en
-  "community.groupGone": "That group no longer exists.", // en
-  "community.groupAdminOnly": "You can add groups you’re an admin of.", // en
-  "community.inAnother": "That group is already in another community.", // en
-  "community.groupsFull": "A community can hold up to {max} groups.", // en
-  "profile.keyChanged": "Your profile changed on another device just now. Try again.", // en
-  "profile.locked": "This device can’t open your profile yet. Open Parley on one of your other devices, then try again.", // en
-  "e2e.keyHeld": "Waiting: their safety number changed. Check it, or choose Send anyway.", // en
-  "accounts.limit": "This device already has {max} accounts. Remove one to add another.", // en
-  "accounts.family": "Family rules don’t allow other accounts on this device.", // en
-  "accounts.notHere": "That account isn’t signed in on this device any more.", // en
-  "media.keptGone": "This file is no longer on this device, so it can’t be sent. Delete it and send it again.", // en
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "profile.keyChanged": "โปรไฟล์ของคุณเพิ่งเปลี่ยนบนอุปกรณ์เครื่องอื่น ลองอีกครั้ง",
+  "profile.locked": "อุปกรณ์นี้ยังเปิดโปรไฟล์ของคุณไม่ได้ เปิด Parley บนอุปกรณ์เครื่องอื่นของคุณ แล้วลองอีกครั้ง",
+  "e2e.keyHeld": "กำลังรอ: หมายเลขความปลอดภัยของเขาเปลี่ยนไป ตรวจสอบหมายเลข หรือเลือกส่งอยู่ดี",
 };

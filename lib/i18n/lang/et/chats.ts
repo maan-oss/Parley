@@ -184,6 +184,12 @@ export const et: Translation<typeof en> = {
   "nav.newChat": "Alusta uut vestlust",
   "connection.connecting": "Ühendamine…",
   "connection.waiting": "Ootan võrku",
+  "connection.queued_one": "{count} ootab saatmist",
+  "connection.queued_other": "{count} ootavad saatmist",
+  "waiting.title": "Saatmist ootamas",
+  "waiting.note": "Need lähevad ise, selles järjekorras, niipea kui Parley võrku saab. Fotod, häälsõnumid ja failid ootavad selles seadmes krüptituna.",
+  "waiting.none": "Kõik on saadetud.",
+  "waiting.clock": "Ootel",
   "connection.back": "Ühendatud",
   "update.ready": "Värskendus on valmis",
   "update.restart": "Taaskäivita",
@@ -204,6 +210,7 @@ export const et: Translation<typeof en> = {
   "alert.newMessage": "Uus sõnum",
   "alert.mentioned": "{name} mainis teid vestluses {chat}",
   "alert.fromSender": "{name}: {text}", // en
+  "alert.forAccount": "{title} · {account}", // en
   "refreshed": "Kõik on ajakohane",
   "search.archived": "Otsi arhiveeritud vestlustest",
   "search.messages": "Sõnumid",
@@ -341,11 +348,4 @@ export const et: Translation<typeof en> = {
   "labels.none": "Teil pole veel ühtegi silti. Looge üks ja lisage see sellele vestlusele.",
   "labels.new": "Uus silt",
   "labels.saved": "Sildid salvestatud",
-  "alert.forAccount": "{title} · {account}", // en
-  "connection.queued_one": "{count} to send", // en
-  "connection.queued_other": "{count} to send", // en
-  "waiting.title": "Waiting to send", // en
-  "waiting.note": "These go by themselves, in this order, as soon as Parley can reach the network. Photos, voice messages and files wait sealed on this device.", // en
-  "waiting.none": "Everything has been sent.", // en
-  "waiting.clock": "Waiting", // en
 };

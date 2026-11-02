@@ -51,6 +51,10 @@ export const lo: Translation<typeof en> = {
   "videoSend.label": "ສົ່ງວິດີໂອ",
   "videoSend.preview": "ວິດີໂອທີ່ທ່ານກຳລັງສົ່ງ",
   "videoSend.close": "ບໍ່ສົ່ງວິດີໂອນີ້",
+  "videoSend.gif": "ສົ່ງເປັນ GIF",
+  "videoSend.gifOn": "ຈະສົ່ງເປັນ GIF: ບໍ່ມີສຽງ, ຫຼິ້ນວົນຊ້ຳ",
+  "loadGif": "ໂຫຼດ GIF",
+  "openGif": "ເປີດ GIF",
   "editor.originalNoEdits": "“ສົ່ງຕົ້ນສະບັບ” ຈະສົ່ງຮູບຕາມທີ່ຖ່າຍມາ, ໂດຍບໍ່ມີການແກ້ໄຂຂອງທ່ານ.",
   "editor.addText": "ເພີ່ມຂໍ້ຄວາມ",
   "editor.draw": "ແຕ້ມ",
@@ -332,17 +336,13 @@ export const lo: Translation<typeof en> = {
   "scan.reading": "ກຳລັງອ່ານຂໍ້ຄວາມ…",
   "scan.skipReading": "ຂ້າມການອ່ານຂໍ້ຄວາມ",
   "viewer.playMotion": "ຫຼິ້ນພາບເຄື່ອນໄຫວ",
-  "videoSend.gif": "Send as GIF", // en
-  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
-  "loadGif": "Load GIF", // en
-  "openGif": "Open GIF", // en
-  "viewer.saveMenu": "Save", // en
-  "viewer.saveMotionVideo": "Save as video", // en
-  "editor.motionLabel": "Send with motion", // en
-  "editor.motionOn": "Motion", // en
-  "editor.motionStill": "Still", // en
-  "editor.motionOnHint": "The few seconds around the photo go with it. Tap to send the photo only.", // en
-  "editor.motionOffHint": "Only the photo goes. Tap to send its motion too.", // en
-  "editor.coverFrame": "Photo from the motion", // en
-  "editor.coverCamera": "The photo the camera took", // en
+  "viewer.saveMenu": "ບັນທຶກ",
+  "viewer.saveMotionVideo": "ບັນທຶກເປັນວິດີໂອ",
+  "editor.motionLabel": "ສົ່ງພ້ອມພາບເຄື່ອນໄຫວ",
+  "editor.motionOn": "ພາບເຄື່ອນໄຫວ",
+  "editor.motionStill": "ພາບນິ້ງ",
+  "editor.motionOnHint": "ສອງສາມວິນາທີອ້ອມຮູບຖ່າຍຈະຖືກສົ່ງໄປນຳ. ແຕະເພື່ອສົ່ງສະເພາະຮູບຖ່າຍ.",
+  "editor.motionOffHint": "ສົ່ງສະເພາະຮູບຖ່າຍ. ແຕະເພື່ອສົ່ງພາບເຄື່ອນໄຫວຂອງມັນນຳ.",
+  "editor.coverFrame": "ຮູບຖ່າຍຈາກພາບເຄື່ອນໄຫວ",
+  "editor.coverCamera": "ຮູບທີ່ກ້ອງຖ່າຍໄວ້",
 };

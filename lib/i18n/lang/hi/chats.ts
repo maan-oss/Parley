@@ -184,6 +184,12 @@ export const hi: Translation<typeof en> = {
   "nav.newChat": "नई चैट शुरू करें",
   "connection.connecting": "कनेक्ट हो रहा है…",
   "connection.waiting": "नेटवर्क का इंतज़ार",
+  "connection.queued_one": "{count} भेजने के लिए",
+  "connection.queued_other": "{count} भेजने के लिए",
+  "waiting.title": "भेजने का इंतज़ार",
+  "waiting.note": "ये अपने-आप, इसी क्रम में, जैसे ही Parley नेटवर्क तक पहुँच पाएगा, चले जाएँगे। फ़ोटो, वॉइस मैसेज और फ़ाइलें इस डिवाइस पर सील होकर इंतज़ार करती हैं।",
+  "waiting.none": "सब कुछ भेजा जा चुका है।",
+  "waiting.clock": "इंतज़ार",
   "connection.back": "कनेक्ट हो गया",
   "update.ready": "अपडेट तैयार है",
   "update.restart": "फिर से शुरू करें",
@@ -204,6 +210,7 @@ export const hi: Translation<typeof en> = {
   "alert.newMessage": "नया मैसेज",
   "alert.mentioned": "{name} ने {chat} में आपको मेंशन किया",
   "alert.fromSender": "{name}: {text}", // en
+  "alert.forAccount": "{title} · {account}", // en
   "refreshed": "सब अप टू डेट है",
   "search.archived": "आर्काइव की गई चैट खोजें",
   "search.messages": "मैसेज",
@@ -341,11 +348,4 @@ export const hi: Translation<typeof en> = {
   "labels.none": "आपके पास अभी कोई लेबल नहीं है। एक बनाएँ, फिर उसे इस चैट पर लगाएँ।",
   "labels.new": "नया लेबल",
   "labels.saved": "लेबल सेव हो गए",
-  "alert.forAccount": "{title} · {account}", // en
-  "connection.queued_one": "{count} to send", // en
-  "connection.queued_other": "{count} to send", // en
-  "waiting.title": "Waiting to send", // en
-  "waiting.note": "These go by themselves, in this order, as soon as Parley can reach the network. Photos, voice messages and files wait sealed on this device.", // en
-  "waiting.none": "Everything has been sent.", // en
-  "waiting.clock": "Waiting", // en
 };

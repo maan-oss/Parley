@@ -31,6 +31,13 @@ export const kn: Translation<typeof en> = {
   "community.about": "ಇದು ಯಾವುದರ ಬಗ್ಗೆ? (ಐಚ್ಛಿಕ)",
   "community.description": "ವಿವರಣೆ",
   "community.note": "ನೀವು ಇದರ ನಿರ್ವಾಹಕರಾಗುತ್ತೀರಿ. ಇದರ ಪ್ರಕಟಣೆಗಳ ಚಾನಲ್‌ನಲ್ಲಿ ನಿರ್ವಾಹಕರು ಮಾತ್ರ ಪೋಸ್ಟ್ ಮಾಡಬಹುದು.",
+  "community.listed": "“ಅನ್ವೇಷಿಸಿ”ಯಲ್ಲಿ ತೋರಿಸಿ",
+  "community.listedOff": "ಖಾಸಗಿ. ನೀವು ಸೇರಿಸುವವರು ಮಾತ್ರ ಸೇರಬಹುದು, ಮತ್ತು ಇದರ ಹೆಸರು ಹಾಗೂ ವಿವರಣೆ ಎಂಡ್-ಟು-ಎಂಡ್ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗಿವೆ.",
+  "community.listedOn": "ಯಾರು ಬೇಕಾದರೂ ಇದನ್ನು ಹುಡುಕಿ ಸೇರಬಹುದು, ಆದ್ದರಿಂದ ಇದರ ಹೆಸರು ಮತ್ತು ವಿವರಣೆ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗಿಲ್ಲ.",
+  "community.sealedName": "ಸಮುದಾಯ",
+  "community.privateNote": "ಖಾಸಗಿ · ಎಂಡ್-ಟು-ಎಂಡ್ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗಿದೆ",
+  "community.addMembers": "ಸದಸ್ಯರನ್ನು ಸೇರಿಸಿ",
+  "community.addMembersSub": "ಪ್ರಕಟಣೆಗಳ ಮಾಹಿತಿಯಿಂದ",
   "community.create": "ಸಮುದಾಯ ರಚಿಸಿ",
   "community.ready": "{name} ಸಿದ್ಧವಾಗಿದೆ",
   "community.yours": "ನಿಮ್ಮ ಸಮುದಾಯಗಳು",
@@ -56,6 +63,25 @@ export const kn: Translation<typeof en> = {
   "community.leave": "ಬಿಟ್ಟುಹೋಗಿ",
   "community.leaveTitle": "ಸಮುದಾಯ ಬಿಟ್ಟುಹೋಗಿ",
   "community.join": "ಸಮುದಾಯಕ್ಕೆ ಸೇರಿ",
+  "community.edit": "ಸಮುದಾಯವನ್ನು ಸಂಪಾದಿಸಿ",
+  "community.saving": "ಉಳಿಸಲಾಗುತ್ತಿದೆ…",
+  "community.saved": "ಸಮುದಾಯವನ್ನು ನವೀಕರಿಸಲಾಗಿದೆ",
+  "community.noKey": "ಈ ಸಾಧನಕ್ಕೆ ಇನ್ನೂ ಸಮುದಾಯದ ಕೀ ತೆರೆಯಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ. ಸಮುದಾಯದ ಪ್ರಕಟಣೆಗಳನ್ನು ತೆರೆದು, ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+  "community.manage": "ಗುಂಪುಗಳನ್ನು ನಿರ್ವಹಿಸಿ",
+  "community.manageSub": "ನೀವು ನಿರ್ವಾಹಕರಾಗಿರುವ ಗುಂಪುಗಳನ್ನು ಸೇರಿಸಿ, ಅಥವಾ ಗುಂಪುಗಳನ್ನು ತೆಗೆದುಹಾಕಿ",
+  "community.manageNote": "ಒಂದು ಗುಂಪು ಸಮುದಾಯಕ್ಕೆ ಸೇರಿದಾಗ ಅಥವಾ ಬಿಟ್ಟಾಗ ಅದರ ಸದಸ್ಯರಿಗೆ ಒಂದು ಸಾಲು ಕಾಣಿಸುತ್ತದೆ. ಸಮುದಾಯಕ್ಕೆ ಅವರು ತಾವೇ ಸೇರುತ್ತಾರೆ.",
+  "community.inThis_one": "ಈ ಸಮುದಾಯದಲ್ಲಿ {count} ಗುಂಪು",
+  "community.inThis_other": "ಈ ಸಮುದಾಯದಲ್ಲಿ {count} ಗುಂಪುಗಳು",
+  "community.yourGroups": "ನೀವು ಸೇರಿಸಬಹುದಾದ ನಿಮ್ಮ ಗುಂಪುಗಳು",
+  "community.noneToAdd": "ನೀವು ನಿರ್ವಾಹಕರಾಗಿರುವ ಮತ್ತು ಯಾವ ಸಮುದಾಯದಲ್ಲೂ ಇಲ್ಲದ ಗುಂಪುಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.",
+  "community.add": "ಸೇರಿಸಿ",
+  "community.remove": "ತೆಗೆದುಹಾಕಿ",
+  "community.addName": "{name} ಅನ್ನು ಸಮುದಾಯಕ್ಕೆ ಸೇರಿಸಿ",
+  "community.removeName": "{name} ಅನ್ನು ಸಮುದಾಯದಿಂದ ತೆಗೆದುಹಾಕಿ",
+  "community.added": "{name} ಸೇರಿಸಲಾಗಿದೆ",
+  "community.removed": "{name} ತೆಗೆದುಹಾಕಲಾಗಿದೆ",
+  "community.upcoming": "ಈ ಸಮುದಾಯದಲ್ಲಿ ಬರಲಿರುವುದು",
+  "community.announcementsShort": "ಪ್ರಕಟಣೆಗಳು",
   "admin.nameRequired": "ಗುಂಪಿಗೆ ಒಂದು ಹೆಸರು ಬೇಕು.",
   "admin.editInfo": "ಗುಂಪಿನ ಮಾಹಿತಿ ಸಂಪಾದಿಸಿ",
   "admin.editInfoText": "ಗುಂಪಿನ ಹೆಸರು, ವಿವರಣೆ ಮತ್ತು ಫೋಟೋ ಬದಲಿಸಿ.",
@@ -186,30 +212,4 @@ export const kn: Translation<typeof en> = {
   "safety.stay": "ಇಲ್ಲೇ ಇರಿ",
   "safety.quiet": "ನೀವು ಆರಿಸುವವರೆಗೆ ಇದರ ಸಂದೇಶಗಳು ಮರೆಯಾಗಿರುತ್ತವೆ ಮತ್ತು ಯಾವುದೇ ಶಬ್ದ ಬರುವುದಿಲ್ಲ.",
   "safety.left": "ನೀವು ಗುಂಪಿನಿಂದ ಹೊರಬಂದಿರಿ",
-  "community.listed": "List in Discover", // en
-  "community.listedOff": "Private. Only people you add can join, and its name and description are end-to-end encrypted.", // en
-  "community.listedOn": "Anyone can find and join it, so its name and description aren’t encrypted.", // en
-  "community.sealedName": "Community", // en
-  "community.privateNote": "Private · end-to-end encrypted", // en
-  "community.addMembers": "Add members", // en
-  "community.addMembersSub": "From the announcements’ info", // en
-  "community.edit": "Edit community", // en
-  "community.saving": "Saving…", // en
-  "community.saved": "Community updated", // en
-  "community.noKey": "This device can’t open the community’s key yet. Open the community’s announcements, then try again.", // en
-  "community.manage": "Manage groups", // en
-  "community.manageSub": "Add groups you’re an admin of, or take groups out", // en
-  "community.manageNote": "A group’s members see a line when it joins or leaves the community. They join the community themselves.", // en
-  "community.inThis_one": "{count} group in this community", // en
-  "community.inThis_other": "{count} groups in this community", // en
-  "community.yourGroups": "Your groups you can add", // en
-  "community.noneToAdd": "Groups you’re an admin of that aren’t in a community show here.", // en
-  "community.add": "Add", // en
-  "community.remove": "Remove", // en
-  "community.addName": "Add {name} to the community", // en
-  "community.removeName": "Take {name} out of the community", // en
-  "community.added": "Added {name}", // en
-  "community.removed": "Took {name} out", // en
-  "community.upcoming": "Coming up in this community", // en
-  "community.announcementsShort": "Announcements", // en
 };

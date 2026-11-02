@@ -9,6 +9,10 @@ export const ka: Translation<typeof en> = {
   "addedYouTo": "{who} დაგამატათ",
   "joinedByLink": "{who} შეუერთდა მოსაწვევი ბმულით",
   "joinedByLinkYou": "თქვენ შეუერთდით მოსაწვევი ბმულით",
+  "communityAdded": "{who}-მა ეს ჯგუფი საზოგადოებაში „{name}“ დაამატა",
+  "communityAddedYou": "თქვენ ეს ჯგუფი საზოგადოებაში „{name}“ დაამატეთ",
+  "communityRemoved": "{who}-მა ეს ჯგუფი საზოგადოებიდან „{name}“ გამოიყვანა",
+  "communityRemovedYou": "თქვენ ეს ჯგუფი საზოგადოებიდან „{name}“ გამოიყვანეთ",
   "left": "{who} დატოვა",
   "leftYou": "თქვენ დატოვეთ",
   "removed": "{who} გააძევა {them}",
@@ -99,8 +103,4 @@ export const ka: Translation<typeof en> = {
   "family.endKeptTeen": "თქვენ ზედამხედველობის შენარჩუნება აირჩიეთ და {parent}-ს ეცნობა",
   "family.ended": "{teen}-ის ანგარიშზე ზედამხედველობა დასრულდა. მისი პარამეტრების შეცვლა ისევ მას შეუძლია.",
   "family.endedTeen": "{parent}-ის ზედამხედველობა დასრულდა. თქვენი პარამეტრების შეცვლა ისევ თქვენ შეგიძლიათ.",
-  "communityAdded": "{who} added this group to the community “{name}”", // en
-  "communityAddedYou": "You added this group to the community “{name}”", // en
-  "communityRemoved": "{who} removed this group from the community “{name}”", // en
-  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

@@ -81,6 +81,8 @@ export const fil: Translation<typeof en> = {
   "notice.left": "Umalis si {name}",
   "notice.hand": "Nagtaas ng kamay si {name}",
   "notice.mutedYou": "Mi-nute ka ni {name}",
+  "notice.loweredYou": "Ibinaba ni {name} ang kamay mo",
+  "notice.loweredYouLine": "Ibinaba ang kamay mo",
   "tile.mute": "I-mute si {name}",
   "tile.message": "I-message si {name}",
   "participants.open": "Mga kalahok",
@@ -187,6 +189,24 @@ export const fil: Translation<typeof en> = {
   "request.approveName": "Papasukin si {name}",
   "request.denyName": "Huwag papasukin si {name}",
   "request.approveAll": "Aprubahan lahat",
+  "request.admitAll_one": "Papasukin ang {count}",
+  "request.admitAll_other": "Papasukin lahat ng {count}",
+  "request.admitted_one": "Papasukin ang {count} tao",
+  "request.admitted_other": "Papasukin ang {count} tao",
+  "lock.title": "I-lock ang tawag na ito",
+  "lock.sub": "Walang bagong makakasali o makakahiling na sumali. Maaari pa ring papasukin ang mga naghihintay.",
+  "lock.on": "Naka-lock ang tawag",
+  "lock.onLine": "Walang bagong makakasali",
+  "lock.unlock": "I-unlock",
+  "lock.done": "Naka-lock na ang tawag. Walang bagong makakasali.",
+  "lock.undone": "Na-unlock na ang tawag",
+  "guestCheck.open": "Suriin ang pangalan",
+  "guestCheck.openName": "Suriin ang pangalan ni {name}",
+  "guestCheck.title": "Suriin si {name}",
+  "guestCheck.typed": "Pangalang tinype nila",
+  "guestCheck.none": "Walang Parley account ang mga bisita, kaya walang nakasuri sa pangalang ito. Papasukin sila kung kilala mo sila.",
+  "guestCheck.lookalike": "Mukhang si {contact} ito, isang kakilala mo sa Parley. Sasali sila gamit ang sarili nilang account, hindi bilang bisita. Tanungin muna sila bago mo papasukin ang taong ito.",
+  "guestCheck.mixed": "Pinaghalo ng pangalang ito ang mga letra mula sa magkakaibang alpabeto, kaya puwedeng magmukhang ibang pangalan ang isang pangalan.",
   "request.more_one": "{count} pa ang naghihintay",
   "request.more_other": "{count} pa ang naghihintay",
   "participants.waiting": "Naghihintay na makasali",
@@ -260,6 +280,7 @@ export const fil: Translation<typeof en> = {
   "control.speakerOn": "I-on ang speaker",
   "control.speakerOff": "I-off ang speaker",
   "control.pip": "Larawan sa larawan",
+  "pip.close": "Isara ang picture in picture",
   "control.shareScreen": "I-share ang screen",
   "control.stopSharing": "Itigil ang pag-share",
   "control.cancel": "Kanselahin ang tawag",
@@ -290,6 +311,43 @@ export const fil: Translation<typeof en> = {
   "link.voiceTitle": "Link ng voice call",
   "link.explain_one": "Sinumang naka-sign in sa Parley na may link ay maaaring sumali sa tawag, hanggang {count} tao sa isang pagkakataon. Gumagana ito nang 24 na oras, o hanggang mabawi ito.",
   "link.explain_other": "Sinumang naka-sign in sa Parley na may link ay maaaring sumali sa tawag, hanggang {count} tao sa isang pagkakataon. Gumagana ito nang 24 na oras, o hanggang mabawi ito.",
+  "link.explainChoose_one": "Sinumang may link ay makakasali sa tawag, hanggang {count} tao nang sabay-sabay. Gumagana ito sa tagal na pipiliin mo, o hanggang bawiin mo ito.",
+  "link.explainChoose_other": "Sinumang may link ay makakasali sa tawag, hanggang {count} tao nang sabay-sabay. Gumagana ito sa tagal na pipiliin mo, o hanggang bawiin mo ito.",
+  "link.lasts": "Gagana nang",
+  "link.lastsDay": "1 araw",
+  "link.lastsWeek": "1 linggo",
+  "link.lastsUntil": "Hanggang sa isang petsa",
+  "link.lastsScheduled": "Patuloy itong gagana hanggang ilang oras pagkatapos ng tawag, anuman ang piliin mo.",
+  "link.schedule": "I-schedule ang tawag",
+  "link.scheduleSub": "Itakda kung kailan magsisimula. Makakatanggap ka ng paalala, at maidaragdag ito ng sinumang may link sa kanilang kalendaryo.",
+  "link.remindLabel": "Paalalahanan ako",
+  "link.startPast": "Lumipas na ang oras na iyon. Pumili ng mas huli.",
+  "link.createScheduled": "Gumawa ng naka-schedule na link",
+  "link.statusStopped": "Nag-expire na. Hindi na ito gumagana.",
+  "link.statusWorksOn_one": "Gumagana hanggang {date}, {time}, hanggang {count} tao",
+  "link.statusWorksOn_other": "Gumagana hanggang {date}, {time}, hanggang {count} tao",
+  "link.detailWorksOn": "gumagana hanggang {date}",
+  "link.detailStarts": "magsisimula {when}",
+  "link.startsAt": "Magsisimula ang tawag",
+  "link.startedAt": "Nagsimula ang tawag",
+  "link.calendarVideo": "Video call sa Parley kasama si {name}",
+  "link.calendarVoice": "Voice call sa Parley kasama si {name}",
+  "link.calendarVideoMine": "Video call sa Parley",
+  "link.calendarVoiceMine": "Voice call sa Parley",
+  "link.calendarNote": "Sumali gamit ang link ng tawag kapag oras na.",
+  "link.calendarPrivacy": "Ipinapadala ng Idagdag sa kalendaryo ang oras ng tawag, at ang link nito kung mayroon ang device na ito, sa kalendaryong pipiliin mo. Nananatili ang paalala sa Parley, naka-encrypt para sa sarili mong mga device.",
+  "link.remindVideo": "Video call ni {name}",
+  "link.remindVoice": "Voice call ni {name}",
+  "link.remindMineVideo": "Ang video call mo",
+  "link.remindMineVoice": "Ang voice call mo",
+  "lobby.noteVoiceOn": "Sasali ka nang naka-on ang mikropono mo. Gumagana ang link hanggang {date}, {time}.",
+  "lobby.noteVideoOn": "Sasali ka nang naka-on ang mikropono at camera mo. Gumagana ang link hanggang {date}, {time}.",
+  "lobby.expiredAny": "Hindi na gumagana ang link na ito. Humingi ng bago kay {name}.",
+  "lobby.expiredAnyAnon": "Hindi na gumagana ang link na ito. Humingi ng bago sa nagpadala nito.",
+  "lobby.startsTitle": "Magsisimula ang tawag",
+  "lobby.startsSoon": "Puwede kang sumali ngayon at hintayin ang iba.",
+  "lobby.locked": "Ni-lock ni {name} ang tawag na ito. Walang bagong makakasali sa ngayon.",
+  "lobby.joinNow": "Sumali na",
   "link.create": "Gumawa ng link",
   "link.creating": "Ginagawa…",
   "link.copied": "Nakopya na ang link",
@@ -539,62 +597,4 @@ export const fil: Translation<typeof en> = {
   "native.ongoingVoice": "Kasalukuyang voice call",
   "native.ongoingVideo": "Kasalukuyang video call",
   "native.channel": "Mga kasalukuyang tawag",
-  "notice.loweredYou": "{name} lowered your hand", // en
-  "notice.loweredYouLine": "Lowered your hand", // en
-  "request.admitAll_one": "Let {count} in", // en
-  "request.admitAll_other": "Let all {count} in", // en
-  "request.admitted_one": "Let {count} person in", // en
-  "request.admitted_other": "Let {count} people in", // en
-  "lock.title": "Lock this call", // en
-  "lock.sub": "Nobody new can join or ask to join. People waiting can still be let in.", // en
-  "lock.on": "Call locked", // en
-  "lock.onLine": "Nobody new can join", // en
-  "lock.unlock": "Unlock", // en
-  "lock.done": "Call locked. Nobody new can join.", // en
-  "lock.undone": "Call unlocked", // en
-  "guestCheck.open": "Check name", // en
-  "guestCheck.openName": "Check {name}’s name", // en
-  "guestCheck.title": "Check {name}", // en
-  "guestCheck.typed": "Name they typed", // en
-  "guestCheck.none": "Guests have no Parley account, so nobody has checked this name. Let them in if you know who they are.", // en
-  "guestCheck.lookalike": "This looks like {contact}, someone you know on Parley. They would join with their own account, not as a guest. Check with them before you let this person in.", // en
-  "guestCheck.mixed": "This name mixes letters from different alphabets, which can make one name look like another.", // en
-  "link.explainChoose_one": "Anyone who has the link can join the call, up to {count} person at a time. It works for as long as you choose, or until you revoke it.", // en
-  "link.explainChoose_other": "Anyone who has the link can join the call, up to {count} people at a time. It works for as long as you choose, or until you revoke it.", // en
-  "link.lasts": "Works for", // en
-  "link.lastsDay": "1 day", // en
-  "link.lastsWeek": "1 week", // en
-  "link.lastsUntil": "Until a date", // en
-  "link.lastsScheduled": "It keeps working until a few hours after the call, whatever you pick.", // en
-  "link.schedule": "Schedule the call", // en
-  "link.scheduleSub": "Set when it starts. You get a reminder, and anyone with the link can add it to their calendar.", // en
-  "link.remindLabel": "Remind me", // en
-  "link.startPast": "That time has passed. Pick a later one.", // en
-  "link.createScheduled": "Create scheduled link", // en
-  "link.statusStopped": "Expired. It doesn’t work anymore.", // en
-  "link.statusWorksOn_one": "Works until {date}, {time}, up to {count} person", // en
-  "link.statusWorksOn_other": "Works until {date}, {time}, up to {count} people", // en
-  "link.detailWorksOn": "works until {date}", // en
-  "link.detailStarts": "starts {when}", // en
-  "link.startsAt": "Call starts", // en
-  "link.startedAt": "Call started", // en
-  "link.calendarVideo": "Parley video call with {name}", // en
-  "link.calendarVoice": "Parley voice call with {name}", // en
-  "link.calendarVideoMine": "Parley video call", // en
-  "link.calendarVoiceMine": "Parley voice call", // en
-  "link.calendarNote": "Join from the call link when it’s time.", // en
-  "link.calendarPrivacy": "Add to calendar sends the call’s time, and its link when this device has it, to the calendar you pick. The reminder stays in Parley, sealed for your own devices.", // en
-  "link.remindVideo": "{name}’s video call", // en
-  "link.remindVoice": "{name}’s voice call", // en
-  "link.remindMineVideo": "Your video call", // en
-  "link.remindMineVoice": "Your voice call", // en
-  "lobby.noteVoiceOn": "You’ll join with your microphone on. The link works until {date}, {time}.", // en
-  "lobby.noteVideoOn": "You’ll join with your microphone and camera on. The link works until {date}, {time}.", // en
-  "lobby.expiredAny": "This link has stopped working. Ask {name} for a new one.", // en
-  "lobby.expiredAnyAnon": "This link has stopped working. Ask whoever sent it for a new one.", // en
-  "lobby.startsTitle": "Call starts", // en
-  "lobby.startsSoon": "You can join now and wait for the others.", // en
-  "lobby.locked": "{name} has locked this call. Nobody new can join right now.", // en
-  "lobby.joinNow": "Join now", // en
-  "pip.close": "Close picture in picture", // en
 };

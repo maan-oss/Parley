@@ -64,35 +64,41 @@ export const ga: Translation<typeof en> = {
   "voiceChat.react": "Freagair",
   "voiceChat.reactWith": "Freagair le {emoji}",
   "voiceChat.noMic": "Teastaíonn do mhicreafón ó Parley chun dul isteach sa chomhrá gutha.",
-  "voiceChat.noMicListen": "Parley couldn’t open your microphone. You’re still listening.", // en
-  "voiceChat.listen": "Listen", // en
-  "voiceChat.listenLabel": "Listen to the voice chat, with your microphone off", // en
-  "voiceChat.listening": "Listening · your microphone is off", // en
-  "voiceChat.admin": "Admin", // en
-  "voiceChat.personLabel": "{name}: what you can do", // en
-  "voiceChat.handPlace": "Hand raised, number {count} in line", // en
-  "voiceChat.handFirst": "Hand raised · next to speak", // en
-  "voiceChat.handLater_one": "Hand raised · {count} person before them", // en
-  "voiceChat.handLater_other": "Hand raised · {count} people before them", // en
-  "voiceChat.canSpeak": "Microphone on", // en
-  "voiceChat.next": "Next to speak", // en
-  "voiceChat.justNow": "Just now", // en
-  "voiceChat.handsUp_one": "{count} hand up", // en
-  "voiceChat.handsUp_other": "{count} hands up", // en
-  "voiceChat.invite": "Invite to speak", // en
-  "voiceChat.inviteName": "Invite {name} to speak", // en
-  "voiceChat.inviteSub": "They’re asked. Their microphone stays off until they choose.", // en
-  "voiceChat.invited": "Asked {name} to speak", // en
-  "voiceChat.lower": "Lower hand", // en
-  "voiceChat.lowerName": "Lower {name}’s hand", // en
-  "voiceChat.askTitle": "{name} invites you to speak", // en
-  "voiceChat.askNotNow": "Not now", // en
-  "voiceChat.askUnmute": "Unmute", // en
-  "voiceChat.captions": "Live captions", // en
-  "voiceChat.captionsOn": "Turn on live captions", // en
-  "voiceChat.captionsOff": "Turn off live captions", // en
-  "voiceChat.captionsPreparing": "Getting captions ready on this device…", // en
-  "voiceChat.captionsWaiting": "What people say will show here.", // en
-  "voiceChat.captionsNote": "Written on this device. The call’s audio isn’t sent anywhere.", // en
-  "voiceChat.captionsUnavailable": "Live captions aren’t available in your language on this device.", // en
+  "voiceChat.noMicListen": "Níorbh fhéidir le Parley do mhicreafón a oscailt. Tá tú ag éisteacht go fóill.",
+  "voiceChat.listen": "Éist",
+  "voiceChat.listenLabel": "Éist leis an gcomhrá gutha, agus do mhicreafón as",
+  "voiceChat.listening": "Ag éisteacht · tá do mhicreafón as",
+  "voiceChat.admin": "Riarthóir",
+  "voiceChat.personLabel": "{name}: cad is féidir leat a dhéanamh",
+  "voiceChat.handPlace": "Lámh ardaithe, uimhir {count} sa scuaine",
+  "voiceChat.handFirst": "Lámh ardaithe · an chéad duine eile le labhairt",
+  "voiceChat.handLater_one": "Lámh ardaithe · {count} duine rompu",
+  "voiceChat.handLater_other": "Lámh ardaithe · {count} duine rompu",
+  "voiceChat.handLater_two": "Lámh ardaithe · beirt rompu",
+  "voiceChat.handLater_few": "Lámh ardaithe · {count} dhuine rompu",
+  "voiceChat.handLater_many": "Lámh ardaithe · {count} nduine rompu",
+  "voiceChat.canSpeak": "Micreafón ar siúl",
+  "voiceChat.next": "An chéad duine eile le labhairt",
+  "voiceChat.justNow": "Díreach anois",
+  "voiceChat.handsUp_one": "{count} lámh ardaithe",
+  "voiceChat.handsUp_other": "{count} lámh ardaithe",
+  "voiceChat.handsUp_two": "{count} lámh ardaithe",
+  "voiceChat.handsUp_few": "{count} lámh ardaithe",
+  "voiceChat.handsUp_many": "{count} lámh ardaithe",
+  "voiceChat.invite": "Tabhair cuireadh labhairt",
+  "voiceChat.inviteName": "Tabhair cuireadh do {name} labhairt",
+  "voiceChat.inviteSub": "Fiafraítear díobh. Fanann a micreafón as go roghnaíonn siad.",
+  "voiceChat.invited": "Iarradh ar {name} labhairt",
+  "voiceChat.lower": "Ísligh lámh",
+  "voiceChat.lowerName": "Ísligh lámh {name}",
+  "voiceChat.askTitle": "Tugann {name} cuireadh duit labhairt",
+  "voiceChat.askNotNow": "Ní anois",
+  "voiceChat.askUnmute": "Bain an ciúnú",
+  "voiceChat.captions": "Fotheidil bheo",
+  "voiceChat.captionsOn": "Cuir fotheidil bheo ar siúl",
+  "voiceChat.captionsOff": "Cuir fotheidil bheo as",
+  "voiceChat.captionsPreparing": "Ag réiteach na bhfotheidil ar an ngléas seo…",
+  "voiceChat.captionsWaiting": "Taispeánfar anseo an méid a deir daoine.",
+  "voiceChat.captionsNote": "Scríofa ar an ngléas seo. Ní sheoltar fuaim an ghlao áit ar bith.",
+  "voiceChat.captionsUnavailable": "Níl fotheidil bheo ar fáil i do theanga ar an ngléas seo.",
 };

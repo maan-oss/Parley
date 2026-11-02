@@ -81,6 +81,8 @@ export const lt: Translation<typeof en> = {
   "notice.left": "{name} išėjo",
   "notice.hand": "{name} pakėlė ranką",
   "notice.mutedYou": "{name} išjungė jūsų mikrofoną",
+  "notice.loweredYou": "{name} nuleido jūsų ranką",
+  "notice.loweredYouLine": "Nuleido jūsų ranką",
   "tile.mute": "Išjungti mikrofoną: {name}",
   "tile.message": "Rašyti: {name}",
   "participants.open": "Dalyviai",
@@ -187,6 +189,28 @@ export const lt: Translation<typeof en> = {
   "request.approveName": "Įleisti: {name}",
   "request.denyName": "Neįleisti: {name}",
   "request.approveAll": "Patvirtinti visus",
+  "request.admitAll_one": "Įleisti {count}",
+  "request.admitAll_other": "Įleisti visus {count}",
+  "request.admitAll_few": "Įleisti visus {count}",
+  "request.admitAll_many": "Įleisti visus {count}",
+  "request.admitted_one": "Įleidote {count} žmogų",
+  "request.admitted_other": "Įleidote {count} žmonių",
+  "request.admitted_few": "Įleidote {count} žmones",
+  "request.admitted_many": "Įleidote {count} žmogaus",
+  "lock.title": "Užrakinti šį skambutį",
+  "lock.sub": "Niekas naujas negali prisijungti ar prašyti prisijungti. Laukiančius vis tiek galima įleisti.",
+  "lock.on": "Skambutis užrakintas",
+  "lock.onLine": "Niekas naujas negali prisijungti",
+  "lock.unlock": "Atrakinti",
+  "lock.done": "Skambutis užrakintas. Niekas naujas negali prisijungti.",
+  "lock.undone": "Skambutis atrakintas",
+  "guestCheck.open": "Patikrinti vardą",
+  "guestCheck.openName": "Patikrinti vardą: {name}",
+  "guestCheck.title": "Patikrinti: {name}",
+  "guestCheck.typed": "Jų įvestas vardas",
+  "guestCheck.none": "Svečiai neturi Parley paskyros, todėl niekas šio vardo nepatikrino. Įleiskite juos, jei žinote, kas jie.",
+  "guestCheck.lookalike": "Tai panašu į {contact}, kurį pažįstate Parley. Jis prisijungtų su savo paskyra, o ne kaip svečias. Prieš įleisdami šį žmogų, pasitikrinkite su juo.",
+  "guestCheck.mixed": "Šiame varde sumaišytos raidės iš skirtingų abėcėlių, todėl vienas vardas gali atrodyti kaip kitas.",
   "request.more_one": "Dar {count} laukia",
   "request.more_other": "Dar {count} laukia",
   "request.more_few": "Dar {count} laukia",
@@ -261,6 +285,7 @@ export const lt: Translation<typeof en> = {
   "control.speakerOn": "Įjungti garsiakalbį",
   "control.speakerOff": "Išjungti garsiakalbį",
   "control.pip": "Vaizdas vaizde",
+  "pip.close": "Uždaryti vaizdą vaizde",
   "control.shareScreen": "Bendrinti ekraną",
   "control.stopSharing": "Nustoti bendrinti",
   "control.cancel": "Atšaukti skambutį",
@@ -292,6 +317,47 @@ export const lt: Translation<typeof en> = {
   "link.explain_one": "Bet kas, prisijungęs prie Parley ir turintis nuorodą, gali prisijungti prie skambučio – ne daugiau kaip {count} asmuo vienu metu. Ji veikia 24 valandas arba kol ją panaikinsite.",
   "link.explain_other": "Bet kas, prisijungęs prie Parley ir turintis nuorodą, gali prisijungti prie skambučio – ne daugiau kaip {count} asmenų vienu metu. Ji veikia 24 valandas arba kol ją panaikinsite.",
   "link.explain_few": "Bet kas, prisijungęs prie Parley ir turintis nuorodą, gali prisijungti prie skambučio – ne daugiau kaip {count} asmenys vienu metu. Ji veikia 24 valandas arba kol ją panaikinsite.",
+  "link.explainChoose_one": "Kiekvienas, turintis nuorodą, gali prisijungti prie skambučio – vienu metu iki {count} žmogaus. Ji veikia tiek, kiek pasirinksite, arba kol ją panaikinsite.",
+  "link.explainChoose_other": "Kiekvienas, turintis nuorodą, gali prisijungti prie skambučio – vienu metu iki {count} žmonių. Ji veikia tiek, kiek pasirinksite, arba kol ją panaikinsite.",
+  "link.explainChoose_few": "Kiekvienas, turintis nuorodą, gali prisijungti prie skambučio – vienu metu iki {count} žmonių. Ji veikia tiek, kiek pasirinksite, arba kol ją panaikinsite.",
+  "link.explainChoose_many": "Kiekvienas, turintis nuorodą, gali prisijungti prie skambučio – vienu metu iki {count} žmogaus. Ji veikia tiek, kiek pasirinksite, arba kol ją panaikinsite.",
+  "link.lasts": "Galioja",
+  "link.lastsDay": "1 diena",
+  "link.lastsWeek": "1 savaitė",
+  "link.lastsUntil": "Iki datos",
+  "link.lastsScheduled": "Nuoroda veikia dar kelias valandas po skambučio, ką bepasirinktumėte.",
+  "link.schedule": "Suplanuoti skambutį",
+  "link.scheduleSub": "Nustatykite pradžios laiką. Gausite priminimą, o kiekvienas, turintis nuorodą, galės pridėti skambutį į savo kalendorių.",
+  "link.remindLabel": "Priminti man",
+  "link.startPast": "Šis laikas jau praėjo. Pasirinkite vėlesnį.",
+  "link.createScheduled": "Sukurti suplanuotą nuorodą",
+  "link.statusStopped": "Nebegalioja. Ji daugiau neveikia.",
+  "link.statusWorksOn_one": "Galioja iki {date}, {time}, iki {count} žmogaus",
+  "link.statusWorksOn_other": "Galioja iki {date}, {time}, iki {count} žmonių",
+  "link.statusWorksOn_few": "Galioja iki {date}, {time}, iki {count} žmonių",
+  "link.statusWorksOn_many": "Galioja iki {date}, {time}, iki {count} žmogaus",
+  "link.detailWorksOn": "galioja iki {date}",
+  "link.detailStarts": "prasideda {when}",
+  "link.startsAt": "Skambutis prasideda",
+  "link.startedAt": "Skambutis prasidėjo",
+  "link.calendarVideo": "Parley vaizdo skambutis su {name}",
+  "link.calendarVoice": "Parley balso skambutis su {name}",
+  "link.calendarVideoMine": "Parley vaizdo skambutis",
+  "link.calendarVoiceMine": "Parley balso skambutis",
+  "link.calendarNote": "Kai ateis laikas, prisijunkite per skambučio nuorodą.",
+  "link.calendarPrivacy": "Pridėjus į kalendorių, jūsų pasirinktam kalendoriui išsiunčiamas skambučio laikas ir, jei šis įrenginys ją turi, nuoroda. Priminimas lieka Parley, užšifruotas tik jūsų įrenginiams.",
+  "link.remindVideo": "Vaizdo skambutis su {name}",
+  "link.remindVoice": "Balso skambutis su {name}",
+  "link.remindMineVideo": "Jūsų vaizdo skambutis",
+  "link.remindMineVoice": "Jūsų balso skambutis",
+  "lobby.noteVoiceOn": "Prisijungsite įjungę mikrofoną. Nuoroda veikia iki {date}, {time}.",
+  "lobby.noteVideoOn": "Prisijungsite įjungę mikrofoną ir kamerą. Nuoroda veikia iki {date}, {time}.",
+  "lobby.expiredAny": "Ši nuoroda nebeveikia. Paprašykite {name} naujos.",
+  "lobby.expiredAnyAnon": "Ši nuoroda nebeveikia. Paprašykite naujos to, kas ją atsiuntė.",
+  "lobby.startsTitle": "Skambutis prasideda",
+  "lobby.startsSoon": "Galite prisijungti dabar ir palaukti kitų.",
+  "lobby.locked": "{name} užrakino šį skambutį. Šiuo metu niekas naujas negali prisijungti.",
+  "lobby.joinNow": "Prisijungti dabar",
   "link.create": "Sukurti nuorodą",
   "link.creating": "Kuriama…",
   "link.copied": "Nuoroda nukopijuota",
@@ -547,62 +613,4 @@ export const lt: Translation<typeof en> = {
   "native.ongoingVoice": "Vykstantis balso skambutis",
   "native.ongoingVideo": "Vykstantis vaizdo skambutis",
   "native.channel": "Vykstantys skambučiai",
-  "notice.loweredYou": "{name} lowered your hand", // en
-  "notice.loweredYouLine": "Lowered your hand", // en
-  "request.admitAll_one": "Let {count} in", // en
-  "request.admitAll_other": "Let all {count} in", // en
-  "request.admitted_one": "Let {count} person in", // en
-  "request.admitted_other": "Let {count} people in", // en
-  "lock.title": "Lock this call", // en
-  "lock.sub": "Nobody new can join or ask to join. People waiting can still be let in.", // en
-  "lock.on": "Call locked", // en
-  "lock.onLine": "Nobody new can join", // en
-  "lock.unlock": "Unlock", // en
-  "lock.done": "Call locked. Nobody new can join.", // en
-  "lock.undone": "Call unlocked", // en
-  "guestCheck.open": "Check name", // en
-  "guestCheck.openName": "Check {name}’s name", // en
-  "guestCheck.title": "Check {name}", // en
-  "guestCheck.typed": "Name they typed", // en
-  "guestCheck.none": "Guests have no Parley account, so nobody has checked this name. Let them in if you know who they are.", // en
-  "guestCheck.lookalike": "This looks like {contact}, someone you know on Parley. They would join with their own account, not as a guest. Check with them before you let this person in.", // en
-  "guestCheck.mixed": "This name mixes letters from different alphabets, which can make one name look like another.", // en
-  "link.explainChoose_one": "Anyone who has the link can join the call, up to {count} person at a time. It works for as long as you choose, or until you revoke it.", // en
-  "link.explainChoose_other": "Anyone who has the link can join the call, up to {count} people at a time. It works for as long as you choose, or until you revoke it.", // en
-  "link.lasts": "Works for", // en
-  "link.lastsDay": "1 day", // en
-  "link.lastsWeek": "1 week", // en
-  "link.lastsUntil": "Until a date", // en
-  "link.lastsScheduled": "It keeps working until a few hours after the call, whatever you pick.", // en
-  "link.schedule": "Schedule the call", // en
-  "link.scheduleSub": "Set when it starts. You get a reminder, and anyone with the link can add it to their calendar.", // en
-  "link.remindLabel": "Remind me", // en
-  "link.startPast": "That time has passed. Pick a later one.", // en
-  "link.createScheduled": "Create scheduled link", // en
-  "link.statusStopped": "Expired. It doesn’t work anymore.", // en
-  "link.statusWorksOn_one": "Works until {date}, {time}, up to {count} person", // en
-  "link.statusWorksOn_other": "Works until {date}, {time}, up to {count} people", // en
-  "link.detailWorksOn": "works until {date}", // en
-  "link.detailStarts": "starts {when}", // en
-  "link.startsAt": "Call starts", // en
-  "link.startedAt": "Call started", // en
-  "link.calendarVideo": "Parley video call with {name}", // en
-  "link.calendarVoice": "Parley voice call with {name}", // en
-  "link.calendarVideoMine": "Parley video call", // en
-  "link.calendarVoiceMine": "Parley voice call", // en
-  "link.calendarNote": "Join from the call link when it’s time.", // en
-  "link.calendarPrivacy": "Add to calendar sends the call’s time, and its link when this device has it, to the calendar you pick. The reminder stays in Parley, sealed for your own devices.", // en
-  "link.remindVideo": "{name}’s video call", // en
-  "link.remindVoice": "{name}’s voice call", // en
-  "link.remindMineVideo": "Your video call", // en
-  "link.remindMineVoice": "Your voice call", // en
-  "lobby.noteVoiceOn": "You’ll join with your microphone on. The link works until {date}, {time}.", // en
-  "lobby.noteVideoOn": "You’ll join with your microphone and camera on. The link works until {date}, {time}.", // en
-  "lobby.expiredAny": "This link has stopped working. Ask {name} for a new one.", // en
-  "lobby.expiredAnyAnon": "This link has stopped working. Ask whoever sent it for a new one.", // en
-  "lobby.startsTitle": "Call starts", // en
-  "lobby.startsSoon": "You can join now and wait for the others.", // en
-  "lobby.locked": "{name} has locked this call. Nobody new can join right now.", // en
-  "lobby.joinNow": "Join now", // en
-  "pip.close": "Close picture in picture", // en
 };

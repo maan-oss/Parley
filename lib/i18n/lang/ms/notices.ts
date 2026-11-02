@@ -9,6 +9,10 @@ export const ms: Translation<typeof en> = {
   "addedYouTo": "{who} menambah anda",
   "joinedByLink": "{who} menyertai menggunakan pautan jemputan",
   "joinedByLinkYou": "Anda menyertai menggunakan pautan jemputan",
+  "communityAdded": "{who} menambah kumpulan ini ke komuniti “{name}”",
+  "communityAddedYou": "Anda menambah kumpulan ini ke komuniti “{name}”",
+  "communityRemoved": "{who} mengalih keluar kumpulan ini daripada komuniti “{name}”",
+  "communityRemovedYou": "Anda mengalih keluar kumpulan ini daripada komuniti “{name}”",
   "left": "{who} telah keluar",
   "leftYou": "Anda telah keluar",
   "removed": "{who} mengeluarkan {them}",
@@ -99,8 +103,4 @@ export const ms: Translation<typeof en> = {
   "family.endKeptTeen": "Anda memilih untuk mengekalkan penyeliaan, dan {parent} telah dimaklumkan",
   "family.ended": "Penyeliaan akaun {teen} telah tamat. Tetapan mereka boleh diubah sendiri semula.",
   "family.endedTeen": "Penyeliaan oleh {parent} telah tamat. Tetapan anda boleh anda ubah sendiri semula.",
-  "communityAdded": "{who} added this group to the community “{name}”", // en
-  "communityAddedYou": "You added this group to the community “{name}”", // en
-  "communityRemoved": "{who} removed this group from the community “{name}”", // en
-  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

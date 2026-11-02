@@ -9,6 +9,10 @@ export const hi: Translation<typeof en> = {
   "addedYouTo": "{who} ने आपको जोड़ा",
   "joinedByLink": "{who} इनवाइट लिंक से ग्रुप में शामिल हुए",
   "joinedByLinkYou": "आप इनवाइट लिंक से ग्रुप में शामिल हुए",
+  "communityAdded": "{who} ने इस ग्रुप को कम्युनिटी “{name}” में जोड़ा",
+  "communityAddedYou": "आपने इस ग्रुप को कम्युनिटी “{name}” में जोड़ा",
+  "communityRemoved": "{who} ने इस ग्रुप को कम्युनिटी “{name}” से हटाया",
+  "communityRemovedYou": "आपने इस ग्रुप को कम्युनिटी “{name}” से हटाया",
   "left": "{who} ने ग्रुप छोड़ दिया",
   "leftYou": "आपने ग्रुप छोड़ दिया",
   "removed": "{who} ने {them} को हटाया",
@@ -99,8 +103,4 @@ export const hi: Translation<typeof en> = {
   "family.endKeptTeen": "आपने देखरेख जारी रखने का फ़ैसला किया, और {parent} को बता दिया गया",
   "family.ended": "{teen} के अकाउंट की देखरेख खत्म हो गई है। अब वे अपनी सेटिंग्स खुद बदल सकते हैं।",
   "family.endedTeen": "{parent} की देखरेख खत्म हो गई है। अब आप अपनी सेटिंग्स खुद बदल सकते हैं।",
-  "communityAdded": "{who} added this group to the community “{name}”", // en
-  "communityAddedYou": "You added this group to the community “{name}”", // en
-  "communityRemoved": "{who} removed this group from the community “{name}”", // en
-  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

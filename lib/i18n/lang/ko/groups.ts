@@ -31,6 +31,13 @@ export const ko: Translation<typeof en> = {
   "community.about": "어떤 커뮤니티인가요? (선택)",
   "community.description": "설명",
   "community.note": "회원님이 관리자가 돼요. 공지 채널에는 관리자만 글을 올릴 수 있어요.",
+  "community.listed": "“둘러보기”에 표시",
+  "community.listedOff": "비공개예요. 내가 추가한 사람만 참여할 수 있고, 이름과 설명은 종단간 암호화돼요.",
+  "community.listedOn": "누구나 찾아서 참여할 수 있어서 이름과 설명은 암호화되지 않아요.",
+  "community.sealedName": "커뮤니티",
+  "community.privateNote": "비공개 · 종단간 암호화",
+  "community.addMembers": "멤버 추가",
+  "community.addMembersSub": "공지 정보에서",
   "community.create": "커뮤니티 만들기",
   "community.ready": "{name} 커뮤니티가 준비됐어요",
   "community.yours": "내 커뮤니티",
@@ -56,6 +63,25 @@ export const ko: Translation<typeof en> = {
   "community.leave": "나가기",
   "community.leaveTitle": "커뮤니티 나가기",
   "community.join": "커뮤니티 참여하기",
+  "community.edit": "커뮤니티 수정",
+  "community.saving": "저장하는 중…",
+  "community.saved": "커뮤니티를 업데이트했어요",
+  "community.noKey": "이 기기에서는 아직 커뮤니티 키를 열 수 없어요. 커뮤니티 공지를 연 다음 다시 시도하세요.",
+  "community.manage": "그룹 관리",
+  "community.manageSub": "내가 관리자인 그룹을 추가하거나 그룹을 빼요",
+  "community.manageNote": "그룹이 커뮤니티에 들어오거나 나가면 그룹 멤버에게 안내 문구가 표시돼요. 커뮤니티에는 멤버가 직접 참여해요.",
+  "community.inThis_one": "이 커뮤니티의 그룹 {count}개",
+  "community.inThis_other": "이 커뮤니티의 그룹 {count}개",
+  "community.yourGroups": "추가할 수 있는 내 그룹",
+  "community.noneToAdd": "커뮤니티에 속하지 않은, 내가 관리자인 그룹이 여기에 표시돼요.",
+  "community.add": "추가",
+  "community.remove": "빼기",
+  "community.addName": "{name}을(를) 커뮤니티에 추가",
+  "community.removeName": "{name}을(를) 커뮤니티에서 빼기",
+  "community.added": "{name}을(를) 추가했어요",
+  "community.removed": "{name}을(를) 뺐어요",
+  "community.upcoming": "이 커뮤니티의 예정된 일정",
+  "community.announcementsShort": "공지",
   "admin.nameRequired": "그룹에는 이름이 필요해요.",
   "admin.editInfo": "그룹 정보 수정",
   "admin.editInfoText": "그룹 이름, 설명, 사진을 바꿀 수 있어요.",
@@ -118,7 +144,7 @@ export const ko: Translation<typeof en> = {
   "refused.sent": "초대 링크를 보냈어요",
   "refused.sentTo_one": "{count}명에게 초대 링크를 보냈어요",
   "refused.sentTo_other": "{count}명에게 초대 링크를 보냈어요",
-  "refused.ok": "OK", // en
+  "refused.ok": "확인",
   "broadcast.recipients_one": "받는 사람 {count}명",
   "broadcast.recipients_other": "받는 사람 {count}명",
   "broadcast.separator": ", ", // en
@@ -186,30 +212,4 @@ export const ko: Translation<typeof en> = {
   "safety.stay": "남기",
   "safety.quiet": "내가 선택하기 전까지 메시지는 숨겨지고 알림음도 울리지 않아요.",
   "safety.left": "그룹에서 나갔어요",
-  "community.listed": "List in Discover", // en
-  "community.listedOff": "Private. Only people you add can join, and its name and description are end-to-end encrypted.", // en
-  "community.listedOn": "Anyone can find and join it, so its name and description aren’t encrypted.", // en
-  "community.sealedName": "Community", // en
-  "community.privateNote": "Private · end-to-end encrypted", // en
-  "community.addMembers": "Add members", // en
-  "community.addMembersSub": "From the announcements’ info", // en
-  "community.edit": "Edit community", // en
-  "community.saving": "Saving…", // en
-  "community.saved": "Community updated", // en
-  "community.noKey": "This device can’t open the community’s key yet. Open the community’s announcements, then try again.", // en
-  "community.manage": "Manage groups", // en
-  "community.manageSub": "Add groups you’re an admin of, or take groups out", // en
-  "community.manageNote": "A group’s members see a line when it joins or leaves the community. They join the community themselves.", // en
-  "community.inThis_one": "{count} group in this community", // en
-  "community.inThis_other": "{count} groups in this community", // en
-  "community.yourGroups": "Your groups you can add", // en
-  "community.noneToAdd": "Groups you’re an admin of that aren’t in a community show here.", // en
-  "community.add": "Add", // en
-  "community.remove": "Remove", // en
-  "community.addName": "Add {name} to the community", // en
-  "community.removeName": "Take {name} out of the community", // en
-  "community.added": "Added {name}", // en
-  "community.removed": "Took {name} out", // en
-  "community.upcoming": "Coming up in this community", // en
-  "community.announcementsShort": "Announcements", // en
 };

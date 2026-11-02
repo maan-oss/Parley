@@ -13,18 +13,19 @@ export const sw: Translation<typeof en> = {
   "memberAdmin": "{name}, msimamizi",
   "members_one": "Mwanachama {count}",
   "members_other": "Wanachama {count}",
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "membersSeeAll_one": "Tazama wote {count}",
+  "membersSeeAll_other": "Tazama wote {count}",
+  "membersSeeAllHint": "Tafuta kwa jina au jina la mtumiaji",
+  "membersSearch": "Tafuta wanachama",
+  "membersNoMatch": "Hakuna mwanachama anayelingana na “{query}”",
+  "membersFound_one": "Mwanachama {count} amepatikana",
+  "membersFound_other": "Wanachama {count} wamepatikana",
   "subtitle.group_one": "Kikundi · mwanachama {count}",
   "subtitle.group_other": "Kikundi · wanachama {count}",
   "subtitle.channel_one": "Chaneli · mwanachama {count}",
   "subtitle.channel_other": "Chaneli · wanachama {count}",
   "partOf": "Sehemu ya {name}",
+  "channelMembersHidden": "Kwenye matangazo ya jumuiya, wanachama wanaona wasimamizi wake pekee, na wasimamizi pekee ndio wanaoona ni nani mwingine yumo.",
   "editName": "Hariri jina la kikundi",
   "editDescription": "Hariri maelezo ya kikundi",
   "description.add": "Ongeza maelezo ya kikundi",
@@ -362,6 +363,9 @@ export const sw: Translation<typeof en> = {
   "common.withMore_other": "{names} +{count}", // en
   "encryption.groupReactions": "Majibu",
   "encryption.groupOpen": "Bado haijasimbwa fiche kutoka mwanzo hadi mwisho: picha ya kikundi, nani yumo kwenye kikundi na nani ni wasimamizi wake, na ujumbe gani umebandikwa (si maudhui yake).",
+  "encryption.groupStillOpen": "Haijasimbwa fiche kutoka mwanzo hadi mwisho: nani yumo kwenye kikundi na wasimamizi wake ni akina nani, ambavyo seva inahitaji ili kuwasilisha jumbe. Picha ya kikundi iliyowekwa kabla picha hazijaanza kusimbwa fiche inabaki ilivyo hadi mtu aibadilishe.",
+  "encryption.groupPhoto": "Picha ya kikundi",
+  "encryption.groupPins": "Jumbe zipi zimebandikwa, na lebo za wanachama",
   "encryption.tabCode": "Msimbo",
   "encryption.tabScan": "Changanua",
   "encryption.qrLabel": "Nambari yako ya usalama na {name}, kama msimbo wa QR",
@@ -424,8 +428,4 @@ export const sw: Translation<typeof en> = {
   "business.item.open": "Fungua {name}",
   "business.labels": "Lebo",
   "business.labelsNone": "Hakuna",
-  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
-  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
-  "encryption.groupPhoto": "The group’s photo", // en
-  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

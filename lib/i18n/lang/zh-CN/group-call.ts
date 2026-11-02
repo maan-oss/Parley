@@ -52,35 +52,35 @@ export const zhCN: Translation<typeof en> = {
   "voiceChat.react": "回应",
   "voiceChat.reactWith": "用 {emoji} 回应",
   "voiceChat.noMic": "Parley 需要使用你的麦克风才能加入语音聊天。",
-  "voiceChat.noMicListen": "Parley couldn’t open your microphone. You’re still listening.", // en
-  "voiceChat.listen": "Listen", // en
-  "voiceChat.listenLabel": "Listen to the voice chat, with your microphone off", // en
-  "voiceChat.listening": "Listening · your microphone is off", // en
-  "voiceChat.admin": "Admin", // en
-  "voiceChat.personLabel": "{name}: what you can do", // en
-  "voiceChat.handPlace": "Hand raised, number {count} in line", // en
-  "voiceChat.handFirst": "Hand raised · next to speak", // en
-  "voiceChat.handLater_one": "Hand raised · {count} person before them", // en
-  "voiceChat.handLater_other": "Hand raised · {count} people before them", // en
-  "voiceChat.canSpeak": "Microphone on", // en
-  "voiceChat.next": "Next to speak", // en
-  "voiceChat.justNow": "Just now", // en
-  "voiceChat.handsUp_one": "{count} hand up", // en
-  "voiceChat.handsUp_other": "{count} hands up", // en
-  "voiceChat.invite": "Invite to speak", // en
-  "voiceChat.inviteName": "Invite {name} to speak", // en
-  "voiceChat.inviteSub": "They’re asked. Their microphone stays off until they choose.", // en
-  "voiceChat.invited": "Asked {name} to speak", // en
-  "voiceChat.lower": "Lower hand", // en
-  "voiceChat.lowerName": "Lower {name}’s hand", // en
-  "voiceChat.askTitle": "{name} invites you to speak", // en
-  "voiceChat.askNotNow": "Not now", // en
-  "voiceChat.askUnmute": "Unmute", // en
-  "voiceChat.captions": "Live captions", // en
-  "voiceChat.captionsOn": "Turn on live captions", // en
-  "voiceChat.captionsOff": "Turn off live captions", // en
-  "voiceChat.captionsPreparing": "Getting captions ready on this device…", // en
-  "voiceChat.captionsWaiting": "What people say will show here.", // en
-  "voiceChat.captionsNote": "Written on this device. The call’s audio isn’t sent anywhere.", // en
-  "voiceChat.captionsUnavailable": "Live captions aren’t available in your language on this device.", // en
+  "voiceChat.noMicListen": "Parley 无法打开你的麦克风。你仍然可以收听。",
+  "voiceChat.listen": "收听",
+  "voiceChat.listenLabel": "关闭麦克风收听语音聊天",
+  "voiceChat.listening": "正在收听 · 麦克风已关闭",
+  "voiceChat.admin": "管理员",
+  "voiceChat.personLabel": "{name}：你可以做什么",
+  "voiceChat.handPlace": "已举手，排在第 {count} 位",
+  "voiceChat.handFirst": "已举手 · 下一位发言",
+  "voiceChat.handLater_one": "已举手 · 前面还有 {count} 人",
+  "voiceChat.handLater_other": "已举手 · 前面还有 {count} 人",
+  "voiceChat.canSpeak": "麦克风已开启",
+  "voiceChat.next": "下一位发言",
+  "voiceChat.justNow": "刚刚",
+  "voiceChat.handsUp_one": "{count} 人举手",
+  "voiceChat.handsUp_other": "{count} 人举手",
+  "voiceChat.invite": "邀请发言",
+  "voiceChat.inviteName": "邀请 {name} 发言",
+  "voiceChat.inviteSub": "会向对方发出询问。在对方选择之前，对方的麦克风保持关闭。",
+  "voiceChat.invited": "已邀请 {name} 发言",
+  "voiceChat.lower": "放下手",
+  "voiceChat.lowerName": "放下 {name} 的手",
+  "voiceChat.askTitle": "{name} 邀请你发言",
+  "voiceChat.askNotNow": "暂不",
+  "voiceChat.askUnmute": "取消静音",
+  "voiceChat.captions": "实时字幕",
+  "voiceChat.captionsOn": "开启实时字幕",
+  "voiceChat.captionsOff": "关闭实时字幕",
+  "voiceChat.captionsPreparing": "正在此设备上准备字幕…",
+  "voiceChat.captionsWaiting": "大家说的话会显示在这里。",
+  "voiceChat.captionsNote": "字幕在此设备上生成，通话音频不会发送到任何地方。",
+  "voiceChat.captionsUnavailable": "此设备上暂不支持你所用语言的实时字幕。",
 };

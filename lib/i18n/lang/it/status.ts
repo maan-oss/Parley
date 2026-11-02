@@ -127,7 +127,7 @@ export const it: Translation<typeof en> = {
   "mine.retryLabel": "Il mio stato: un aggiornamento non è stato inviato. Riprovi",
   "mine.discard": "Scarta l’aggiornamento non inviato",
   "time.justNow": "Adesso",
-  "time.dayAt": "{day}, {time}", // en
+  "time.dayAt": "{day} alle {time}",
   "compose.close": "Chiudi senza condividere",
   "compose.emoji": "Emoji", // en
   "compose.font": "Carattere: {name}",

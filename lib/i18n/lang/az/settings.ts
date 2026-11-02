@@ -214,6 +214,33 @@ export const az: Translation<typeof en> = {
   "home.signingOut": "Çıxış edilir…",
   "home.signOutTitle": "Parley-dən çıxılsın?",
   "home.signOutBody": "Bu brauzer söhbətlərinizi və açarlarınızı unudacaq. İstənilən vaxt yenidən daxil ola bilərsiniz.",
+  "home.signOutBodyOthers": "Bu cihaz bu hesabın söhbətlərini və açarlarını unudur. Burada digər hesablarınız daxil olmuş qalır.",
+  "accounts.title": "Hesablar",
+  "accounts.switch": "Hesabı dəyiş",
+  "accounts.switchTo": "Bu hesaba keç",
+  "accounts.add": "Hesab əlavə et",
+  "accounts.addSub": "Daxil olun və ya yenisini yaradın. Bu cihazda ən çox {max} hesab ola bilər, bu hesab isə daxil olmuş qalır.",
+  "accounts.addTitle": "Hesab əlavə et",
+  "accounts.inUse": "İstifadədədir",
+  "accounts.unread_one": "{count} oxunmamış mesaj",
+  "accounts.unread_other": "{count} oxunmamış mesaj",
+  "accounts.othersUnread_one": "Digər hesablarınızda {count} oxunmamış mesaj",
+  "accounts.othersUnread_other": "Digər hesablarınızda {count} oxunmamış mesaj",
+  "accounts.more": "{name} üçün daha çox",
+  "accounts.remove": "Bu cihazdan çıxar",
+  "accounts.removeTitle": "{name} bu cihazdan çıxarılsın?",
+  "accounts.removeBody": "Bu cihaz hesabın söhbətlərini, açarlarını və tətbiq kilidini unudur, bildirişləri də burada dayanır. Digər cihazlarınızda heç nə dəyişmir, hesabı istənilən vaxt yenidən əlavə edə bilərsiniz.",
+  "accounts.removeAction": "Çıxar",
+  "accounts.removed": "{name} bu cihazdan çıxarıldı",
+  "accounts.signOutAll": "Bütün hesablardan çıx",
+  "accounts.signOutAllTitle": "Bütün hesablardan çıxılsın?",
+  "accounts.signOutAllBody": "Bu cihaz hər hesabın söhbətlərini və açarlarını unudur. İstənilən vaxt yenidən daxil ola bilərsiniz.",
+  "accounts.signOutAllAction": "Hamısından çıx",
+  "accounts.note": "Bildirişlər hər hesabdan gəlməyə davam edir, hər biri adı ilə göstərilir. Hər hesab burada öz söhbətlərini, açarlarını, mediasını və tətbiq kilidini ayrıca saxlayır.",
+  "accounts.holdPhone": "İstənilən vaxt hesabı dəyişmək üçün tab çubuğunda Parametrlər düyməsinə toxunub saxlayın.",
+  "accounts.holdDesktop": "İstənilən vaxt hesabı dəyişmək üçün yan paneldəki şəklinizə sağ klikləyin.",
+  "accounts.switching": "{name} hesabına keçilir",
+  "accounts.inCall": "Hesabı dəyişməzdən əvvəl zəngi bitirin.",
   "home.signOutAction": "Çıxış et",
   "home.signedInAs": "{handle} kimi daxil olmusunuz",
   "account.photoUpdated": "Profil fotoşəkili yeniləndi",
@@ -226,6 +253,7 @@ export const az: Translation<typeof en> = {
   "profile.editName": "Adı redaktə et",
   "profile.editAbout": "Haqqında məlumatı redaktə et",
   "profile.addAbout": "Özünüz haqqında bir sətir yazın",
+  "profile.sealedNote": "Haqqında sətriniz, şəkliniz və banneriniz başdan-sona şifrələnib. Onları yalnız məxfilik parametrlərinizin icazə verdiyi şəxslər görə bilər.",
   "profile.hint": "Dəyişmək üçün adınıza, sətirinizə və ya bannerinizə toxunun.",
   "profile.bannerUpdated": "Banner yeniləndi",
   "profile.bannerRemoved": "Banner silindi",
@@ -566,7 +594,7 @@ export const az: Translation<typeof en> = {
   "storage.resetUsage": "Statistikanı sıfırla",
   "storage.power": "Enerjiyə qənaət",
   "storage.powerOff": "Söndürülüb",
-  "storage.powerOn": "On", // en
+  "storage.powerOn": "Aktiv",
   "storage.powerAuto": "Avtomatik",
   "storage.powerNote": "Parley-nin daha az batareya işlətməsi üçün hərəkətlərin və şəkillərin çoxunu dayandırır.",
   "storage.powerAutoNote": "Batareya {percent}-dən aşağı olduqda və şarj olunmadıqda özü aktiv olur.",
@@ -577,6 +605,8 @@ export const az: Translation<typeof en> = {
   "a11y.reduceMotionSub": "Animasiyaların çoxunu söndür",
   "a11y.highContrast": "Yüksək kontrast",
   "a11y.highContrastSub": "Daha qalın sərhədlər və mətn",
+  "a11y.haptics": "Haptik",
+  "a11y.hapticsSub": "Seçəndə, göndərəndə və yazanda hiss etdiyiniz toxunuşlar. Hərəkəti azalt onları söndürmür.",
   "a11y.textSize": "Mətn ölçüsü",
   "a11y.sizeDefault": "Standart",
   "a11y.sizeLarger": "Böyük",
@@ -641,7 +671,7 @@ export const az: Translation<typeof en> = {
   "autoDownload.none": "Media yoxdur",
   "autoDownload.all": "Bütün media",
   "autoDownload.photos": "Şəkillər",
-  "autoDownload.audio": "Audio", // en
+  "autoDownload.audio": "Səs",
   "autoDownload.videos": "Videolar",
   "autoDownload.documents": "Sənədlər",
   "autoDownload.audioSub": "Səsli mesajlar və audio fayllar",
@@ -718,7 +748,7 @@ export const az: Translation<typeof en> = {
   "manage.file": "Fayl",
   "manage.legendPhotos": "Şəkillər",
   "manage.legendVideos": "Videolar",
-  "manage.legendAudio": "Audio", // en
+  "manage.legendAudio": "Səs",
   "manage.legendDocuments": "Sənədlər",
   "manage.legendOtherMedia": "Digər media",
   "manage.kindValue": "{kind} {size}", // en
@@ -754,7 +784,7 @@ export const az: Translation<typeof en> = {
   "home.paymentsSub": "Ödəniş sorğuları üçün UPI ID-niz",
   "payments.yourId": "UPI ID-niz",
   "payments.idLabel": "UPI ID", // en
-  "payments.idPlaceholder": "yourname@bank", // en
+  "payments.idPlaceholder": "adiniz@bank",
   "payments.idInvalid": "name@bank kimi UPI ID daxil edin.",
   "payments.nameLabel": "Ödəyənlərə göstərilən ad",
   "payments.sealedNote": "Yalnız öz cihazlarınız üçün şifrələnib. Başqaları onu yalnız göndərdiyiniz ödəniş kartlarında görür.",
@@ -809,10 +839,13 @@ export const az: Translation<typeof en> = {
   "appearance.scheduleOff": "Telefonunuza uyğun gedir",
   "appearance.darkHours": "Tünd rejim saatları",
   "appearance.darkFrom": "Başlanğıc",
-  "appearance.darkTo": "To", // en
+  "appearance.darkTo": "Bitiş",
   "appearance.black": "Təmiz qara",
   "appearance.blackSub": "Gecələr həqiqi qara, OLED ekranlar üçün daha rahat",
   "security.notifyOn": "Hesabınız yeni yerdən daxil olduqda digər cihazlarınızda xəbərdarlıq alın.",
+  "security.hold": "Yeni təhlükəsizlik nömrəsində mesajları saxla",
+  "security.holdSub": "Təsdiqlədiyiniz kontaktın təhlükəsizlik nömrəsi dəyişəndə, siz yoxlayana qədər ona gedən mesajlar gözləyir.",
+  "security.holdNote": "Təhlükəsizlik nömrəsi kimsə yeni telefon və ya brauzerdən daxil olanda dəyişir. Adətən məsələ elə bundan ibarətdir; mesajlarınızı saxlamaq isə əmin olmağa kömək edir.",
   "security.alertTitle": "Hesabınıza yeni giriş",
   "security.alertBody": "{device}. Bu siz deyilsinizsə, Parametrlər → Bağlı cihazlar bölməsindən onu çıxarın.",
   "security.directoryTitle": "Hesabınız üçün tanımadığınız açar siyahıdadır",
@@ -837,6 +870,12 @@ export const az: Translation<typeof en> = {
   "strict.lineLinks": "No link previews, so no page is opened for a link",
   "strict.lineAlerts": "Təhlükəsizlik bildirişləri aktiv qalır",
   "strict.lineMedia": "Tanımadığınız insanlardan gələn media siz toxunana qədər gözləyir",
+  "strict.lineVerified": "Təsdiqlənmiş kontakta gedən mesajlar onun təhlükəsizlik nömrəsi dəyişərsə gözləyir",
+  "strict.lineTwoStepOn": "İki addımlı doğrulama aktivdir",
+  "strict.lineTwoStepOff": "İki addımlı doğrulama üçün autentifikator tətbiqi lazımdır",
+  "strict.setUpTwoStep": "Quraşdır",
+  "strict.twoStepMissing": "Sərt rejimi tamamlamaq üçün iki addımlı doğrulamanı quraşdırın.",
+  "strict.heldShortOn": "Sərt rejim aktiv olduqda aktivdir",
   "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
   "strict.turnOn": "Aktiv et",
   "strict.turnedOn": "Sərt rejim aktivdir",
@@ -914,6 +953,7 @@ export const az: Translation<typeof en> = {
   "family.teen.groups": "Sizi kimlər qruplara əlavə edə bilər",
   "family.teen.channels": "Kanallar",
   "family.teen.meet": "İnsanlarla tanış olun",
+  "family.teen.accounts": "Bu cihazdakı digər hesablar",
   "family.teen.profile": "Statusunuzu, şəklinizi, haqqınızdakı məlumatı və son görünmənizi kimlər görür",
   "family.teen.quiet": "Sakit saatlar",
   "family.teen.media": "Kontaktlarınızda olmayanlardan gələn media",
@@ -946,7 +986,7 @@ export const az: Translation<typeof en> = {
   "family.teen.endingSub": "Və ya {name} razılaşsa daha tez.",
   "family.teen.keep": "Nəzarət qalsın",
   "family.teen.kept": "Nəzarət davam edir. {name} adlı şəxsə bildirildi.",
-  "family.on": "On", // en
+  "family.on": "Aktiv",
   "family.off": "Söndürülüb",
   "family.quiet.span": "{from} ilə {to} arası",
   "family.setBy": "Təyin edən: {name}",
@@ -973,6 +1013,8 @@ export const az: Translation<typeof en> = {
   "family.parent.channelsSub": "Açıq kanalları izləmək",
   "family.parent.meet": "İnsanlarla tanış olun",
   "family.parent.meetSub": "Tanımadığı insanları tapmaq və onlar tərəfindən tapılmaq",
+  "family.parent.accounts": "Digər hesablar",
+  "family.parent.accountsSub": "Onların telefonunda və ya brauzerində başqa Parley hesabı əlavə etmək",
   "family.parent.profile": "Statusunu, şəklini, haqqındakı məlumatı və son görünməsini kimlər görür",
   "family.parent.profileContacts": "Yalnız kontaktlar",
   "family.parent.profileContactsSub": "Başqaları yalnız onun adını görür",
@@ -982,7 +1024,7 @@ export const az: Translation<typeof en> = {
   "family.parent.quiet": "Sakit saatlar",
   "family.parent.quietSub": "Bu saatlar arasında {name} adlı şəxsin telefonunda xəbərdarlıq olmur. Sizin zənglər yenə çalır.",
   "family.parent.quietFrom": "Başlanğıc",
-  "family.parent.quietTo": "To", // en
+  "family.parent.quietTo": "Bitiş",
   "family.parent.quietNote": "{name} adlı şəxsin öz saatı ilə, harada olursa olsun.",
   "family.parent.media": "Tanımadığı insanlardan gələn media",
   "family.parent.mediaSub": "{name} adlı şəxsin kontaktlarında olmayanlardan gələn şəkillər, videolar və fayllar toxunmağı gözləyir. Həmişə aktivdir.",
@@ -1147,46 +1189,4 @@ export const az: Translation<typeof en> = {
   "business.items.uploading": "Şəkil əlavə edilir…",
   "business.items.full": "Kataloqunuz doludur ({max} məhsul). Başqasını əlavə etmək üçün birini silin.",
   "business.items.photoFailed": "Bu şəkil əlavə edilə bilmədi. Başqasını sınayın.",
-  "profile.sealedNote": "Your about line, photo and banner are end-to-end encrypted. Only the people your privacy settings allow can see them.", // en
-  "security.hold": "Hold messages on a new safety number", // en
-  "security.holdSub": "When a contact you verified gets a new safety number, messages to them wait until you check it.", // en
-  "security.holdNote": "A safety number changes when someone signs in on a new phone or browser. Usually that’s all it is; holding your messages makes sure.", // en
-  "strict.lineVerified": "Messages to a verified contact wait if their safety number changes", // en
-  "strict.lineTwoStepOn": "Two-step verification is on", // en
-  "strict.lineTwoStepOff": "Two-step verification needs an authenticator app", // en
-  "strict.setUpTwoStep": "Set up", // en
-  "strict.twoStepMissing": "Set up two-step verification to finish strict mode.", // en
-  "strict.heldShortOn": "On while strict mode is on", // en
-  "home.signOutBodyOthers": "This device forgets this account’s chats and keys. Your other accounts here stay signed in.", // en
-  "accounts.title": "Accounts", // en
-  "accounts.switch": "Switch account", // en
-  "accounts.switchTo": "Switch to this account", // en
-  "accounts.add": "Add account", // en
-  "accounts.addSub": "Sign in or create one. Up to {max} on this device, and this one stays signed in.", // en
-  "accounts.addTitle": "Add account", // en
-  "accounts.inUse": "In use", // en
-  "accounts.unread_one": "{count} unread message", // en
-  "accounts.unread_other": "{count} unread messages", // en
-  "accounts.othersUnread_one": "{count} unread message in your other accounts", // en
-  "accounts.othersUnread_other": "{count} unread messages in your other accounts", // en
-  "accounts.more": "More for {name}", // en
-  "accounts.remove": "Remove from this device", // en
-  "accounts.removeTitle": "Remove {name} from this device?", // en
-  "accounts.removeBody": "This device forgets its chats, keys and app lock, and its alerts stop here. Nothing changes on your other devices, and you can add it again any time.", // en
-  "accounts.removeAction": "Remove", // en
-  "accounts.removed": "{name} removed from this device", // en
-  "accounts.signOutAll": "Sign out of all accounts", // en
-  "accounts.signOutAllTitle": "Sign out of all accounts?", // en
-  "accounts.signOutAllBody": "This device forgets every account’s chats and keys. You can sign in again any time.", // en
-  "accounts.signOutAllAction": "Sign out of all", // en
-  "accounts.note": "Alerts keep coming from every account, each one named. Each account keeps its own chats, keys, media and app lock here.", // en
-  "accounts.holdPhone": "Touch and hold Settings in the tab bar to switch at any time.", // en
-  "accounts.holdDesktop": "Right-click your photo in the sidebar to switch at any time.", // en
-  "accounts.switching": "Switching to {name}", // en
-  "accounts.inCall": "End the call before switching accounts.", // en
-  "family.teen.accounts": "Other accounts on this device", // en
-  "family.parent.accounts": "Other accounts", // en
-  "family.parent.accountsSub": "Adding another Parley account on their phone or browser", // en
-  "a11y.haptics": "Haptics", // en
-  "a11y.hapticsSub": "Taps you can feel as you choose, send and record. Reduce motion leaves them on.", // en
 };

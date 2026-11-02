@@ -31,6 +31,13 @@ export const ka: Translation<typeof en> = {
   "community.about": "რაზეა? (არასავალდებულო)",
   "community.description": "აღწერა",
   "community.note": "თქვენ მისი ადმინი იქნებით. მის გამოცხადებების არხში მხოლოდ ადმინები წერენ.",
+  "community.listed": "„აღმოჩენაში“ ჩვენება",
+  "community.listedOff": "კერძოა. შემოერთება მხოლოდ თქვენ მიერ დამატებულ ადამიანებს შეუძლიათ, მისი სახელი და აღწერა კი ბოლომდე დაშიფრულია.",
+  "community.listedOn": "მისი პოვნა და შემოერთება ნებისმიერს შეუძლია, ამიტომ მისი სახელი და აღწერა დაშიფრული არ არის.",
+  "community.sealedName": "საზოგადოება",
+  "community.privateNote": "კერძო · ბოლომდე დაშიფრულია",
+  "community.addMembers": "წევრების დამატება",
+  "community.addMembersSub": "განცხადებების ინფორმაციიდან",
   "community.create": "საზოგადოების შექმნა",
   "community.ready": "{name} მზადაა",
   "community.yours": "თქვენი საზოგადოებები",
@@ -56,6 +63,25 @@ export const ka: Translation<typeof en> = {
   "community.leave": "დატოვება",
   "community.leaveTitle": "საზოგადოების დატოვება",
   "community.join": "საზოგადოებაში შეერთება",
+  "community.edit": "საზოგადოების რედაქტირება",
+  "community.saving": "ინახება…",
+  "community.saved": "საზოგადოება განახლდა",
+  "community.noKey": "ეს მოწყობილობა საზოგადოების გასაღებს ჯერ ვერ ხსნის. გახსენით საზოგადოების განცხადებები და სცადეთ ხელახლა.",
+  "community.manage": "ჯგუფების მართვა",
+  "community.manageSub": "დაამატეთ ჯგუფები, რომლებშიც ადმინისტრატორი ხართ, ან გამოიყვანეთ ჯგუფები",
+  "community.manageNote": "ჯგუფის წევრები ხედავენ ჩანაწერს, როცა ჯგუფი საზოგადოებას უერთდება ან ტოვებს. საზოგადოებას ისინი თავად უერთდებიან.",
+  "community.inThis_one": "ამ საზოგადოებაში {count} ჯგუფია",
+  "community.inThis_other": "ამ საზოგადოებაში {count} ჯგუფია",
+  "community.yourGroups": "თქვენი ჯგუფები, რომელთა დამატებაც შეგიძლიათ",
+  "community.noneToAdd": "აქ გამოჩნდება ის ჯგუფები, რომლებშიც ადმინისტრატორი ხართ და რომლებიც საზოგადოებაში არ არის.",
+  "community.add": "დამატება",
+  "community.remove": "გამოყვანა",
+  "community.addName": "{name}-ის საზოგადოებაში დამატება",
+  "community.removeName": "{name}-ის საზოგადოებიდან გამოყვანა",
+  "community.added": "{name} დაემატა",
+  "community.removed": "{name} გამოყვანილია",
+  "community.upcoming": "მოახლოებული ღონისძიებები ამ საზოგადოებაში",
+  "community.announcementsShort": "განცხადებები",
   "admin.nameRequired": "ჯგუფს სახელი სჭირდება.",
   "admin.editInfo": "ჯგუფის ინფორმაციის რედაქტირება",
   "admin.editInfoText": "შეცვალეთ ჯგუფის სახელი, აღწერა და ფოტო.",
@@ -118,7 +144,7 @@ export const ka: Translation<typeof en> = {
   "refused.sent": "მოსაწვევი ბმული გაიგზავნა",
   "refused.sentTo_one": "მოსაწვევი ბმული გაიგზავნა {count} ადამიანთან",
   "refused.sentTo_other": "მოსაწვევი ბმული გაიგზავნა {count} ადამიანთან",
-  "refused.ok": "OK", // en
+  "refused.ok": "კარგი",
   "broadcast.recipients_one": "{count} მიმღები",
   "broadcast.recipients_other": "{count} მიმღები",
   "broadcast.separator": ", ", // en
@@ -186,30 +212,4 @@ export const ka: Translation<typeof en> = {
   "safety.stay": "დარჩენა",
   "safety.quiet": "მისი შეტყობინებები დამალული რჩება და ხმას არ გამოსცემს, სანამ თავად არ გადაწყვეტთ.",
   "safety.left": "ჯგუფიდან გახვედით",
-  "community.listed": "List in Discover", // en
-  "community.listedOff": "Private. Only people you add can join, and its name and description are end-to-end encrypted.", // en
-  "community.listedOn": "Anyone can find and join it, so its name and description aren’t encrypted.", // en
-  "community.sealedName": "Community", // en
-  "community.privateNote": "Private · end-to-end encrypted", // en
-  "community.addMembers": "Add members", // en
-  "community.addMembersSub": "From the announcements’ info", // en
-  "community.edit": "Edit community", // en
-  "community.saving": "Saving…", // en
-  "community.saved": "Community updated", // en
-  "community.noKey": "This device can’t open the community’s key yet. Open the community’s announcements, then try again.", // en
-  "community.manage": "Manage groups", // en
-  "community.manageSub": "Add groups you’re an admin of, or take groups out", // en
-  "community.manageNote": "A group’s members see a line when it joins or leaves the community. They join the community themselves.", // en
-  "community.inThis_one": "{count} group in this community", // en
-  "community.inThis_other": "{count} groups in this community", // en
-  "community.yourGroups": "Your groups you can add", // en
-  "community.noneToAdd": "Groups you’re an admin of that aren’t in a community show here.", // en
-  "community.add": "Add", // en
-  "community.remove": "Remove", // en
-  "community.addName": "Add {name} to the community", // en
-  "community.removeName": "Take {name} out of the community", // en
-  "community.added": "Added {name}", // en
-  "community.removed": "Took {name} out", // en
-  "community.upcoming": "Coming up in this community", // en
-  "community.announcementsShort": "Announcements", // en
 };

@@ -52,6 +52,9 @@ export const fil: Translation<typeof en> = {
   "meet.translateUnknown": "Hindi matukoy ng Parley kung anong wika ang mensaheng ito.",
   "meet.translateNotHere": "Hindi pa kayang isalin ng device na ito ang wika ng mensaheng ito.",
   "network": "May nangyaring problema. Tingnan ang koneksyon sa internet at subukang muli.",
+  "accounts.limit": "May {max} account na ang device na ito. Mag-alis ng isa para makapagdagdag ng iba.",
+  "accounts.family": "Hindi pinapayagan ng mga patakaran ng pamilya ang ibang account sa device na ito.",
+  "accounts.notHere": "Hindi na naka-sign in ang account na iyon sa device na ito.",
   "auth.nameMissing": "Ilagay ang iyong pangalan.",
   "auth.handleInvalid": "Ang username ay gumagamit ng 3–24 na letra, numero, tuldok o underscore.",
   "auth.passwordShort": "Gumamit ng hindi bababa sa {min} na karakter para sa iyong password.",
@@ -127,6 +130,10 @@ export const fil: Translation<typeof en> = {
   "calls.removedFromCall": "Inalis kayo sa tawag na ito.",
   "calls.waitApproval": "Hinihintay na papasukin kayo ng host.",
   "calls.lobbyFull": "Masyadong maraming tao ang naghihintay na sumali sa tawag na ito. Subukan ulit mamaya.",
+  "calls.roomLocked": "Ni-lock ng host ang tawag na ito. Walang bagong makakasali sa ngayon.",
+  "calls.onlyCreatorLocks": "Ang taong gumawa lang ng link na ito ang makakapag-lock ng tawag nito.",
+  "calls.badStart": "Pumili ng oras mula ngayon, sa loob ng dalawang taon.",
+  "calls.badExpiry": "Pumili ng petsang hindi pa lumilipas.",
   "calls.guestSignedIn": "Naka-sign in ka sa Parley. Sumali na lang gamit ang iyong account.",
   "calls.guestName": "I-type ang iyong pangalan para sumali.",
   "calls.reasonEmpty": "Sabihin o i-type muna kung bakit ka tumatawag.",
@@ -253,6 +260,13 @@ export const fil: Translation<typeof en> = {
   "media.uploadEmpty": "Walang laman ang file na iyon.",
   "media.uploadFailed": "Hindi natapos ang pag-upload. Tingnan ang koneksyon at subukang muli.",
   "media.uploadCancelled": "Kinansela ang pag-upload.",
+  "media.keptGone": "Wala na sa device na ito ang file na ito, kaya hindi ito maipapadala. Burahin ito at ipadala ulit.",
+  "media.fileOverLimit": "Files up to {gb} GB.", // en
+  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
+  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
+  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
+  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
+  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
   "media.micDenied": "Hindi magamit ng Parley ang iyong mikropono. Payagan ito para sa site na ito sa mga setting ng browser, saka subukang muli.",
   "media.micMissing": "Walang nakitang mikropono. Magkabit ng isa at subukang muli.",
   "media.micUnsupported": "Hindi kayang mag-record ng audio dito ng browser na ito. Kailangan ng voice message ang secure (HTTPS) na koneksyon.",
@@ -316,6 +330,12 @@ export const fil: Translation<typeof en> = {
   "community.joinFirst": "Sumali muna sa community.",
   "community.nameMissing": "Bigyan ng pangalan ang community.",
   "community.gone": "Wala na ang community na iyon.",
+  "community.private": "Pribado ang komunidad na ito. Hilingin sa isa sa mga admin nito na idagdag ka.",
+  "community.adminsOnly": "Mga admin lang ng komunidad ang makakagawa niyan.",
+  "community.groupGone": "Wala na ang grupong iyon.",
+  "community.groupAdminOnly": "Maaari kang magdagdag ng mga grupong admin ka.",
+  "community.inAnother": "Nasa ibang komunidad na ang grupong iyon.",
+  "community.groupsFull": "Hanggang {max} grupo ang kayang paglamanan ng isang komunidad.",
   "broadcast.cantSave": "Hindi ma-save ang broadcast list na iyon.",
   "broadcast.nameMissing": "Bigyan ng pangalan ang broadcast list.",
   "broadcast.pickSomeone": "Pumili ng kahit isang tao.",
@@ -433,27 +453,7 @@ export const fil: Translation<typeof en> = {
   "business.labelsTooMany": "Hanggang {max} label ang puwede mo.",
   "business.labelUnavailable": "Hindi na-save ang label na iyon. Tingnan ang pangalan nito.",
   "business.quickRepliesInvalid": "Hindi na-save ang mga quick reply na iyon. Kailangan ng bawat isa ng sariling shortcut at ilang salita.",
-  "calls.roomLocked": "The host has locked this call. Nobody new can join it right now.", // en
-  "calls.onlyCreatorLocks": "Only the person who made this link can lock its call.", // en
-  "calls.badStart": "Pick a time from now on, within two years.", // en
-  "calls.badExpiry": "Pick a date that hasn’t passed.", // en
-  "community.private": "This community is private. Ask one of its admins to add you.", // en
-  "community.adminsOnly": "Only the community’s admins can do that.", // en
-  "community.groupGone": "That group no longer exists.", // en
-  "community.groupAdminOnly": "You can add groups you’re an admin of.", // en
-  "community.inAnother": "That group is already in another community.", // en
-  "community.groupsFull": "A community can hold up to {max} groups.", // en
-  "profile.keyChanged": "Your profile changed on another device just now. Try again.", // en
-  "profile.locked": "This device can’t open your profile yet. Open Parley on one of your other devices, then try again.", // en
-  "e2e.keyHeld": "Waiting: their safety number changed. Check it, or choose Send anyway.", // en
-  "accounts.limit": "This device already has {max} accounts. Remove one to add another.", // en
-  "accounts.family": "Family rules don’t allow other accounts on this device.", // en
-  "accounts.notHere": "That account isn’t signed in on this device any more.", // en
-  "media.keptGone": "This file is no longer on this device, so it can’t be sent. Delete it and send it again.", // en
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "profile.keyChanged": "Nagbago ang profile mo sa ibang device ngayon lang. Subukan ulit.",
+  "profile.locked": "Hindi pa mabuksan ng device na ito ang profile mo. Buksan ang Parley sa isa sa iba mong device, saka subukan ulit.",
+  "e2e.keyHeld": "Naghihintay: nagbago ang safety number nila. Suriin ito, o piliin ang Ipadala pa rin.",
 };

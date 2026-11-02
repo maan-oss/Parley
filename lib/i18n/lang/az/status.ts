@@ -146,7 +146,7 @@ export const az: Translation<typeof en> = {
   "compose.tooLongText": "Video yeniliklər {max} saniyəyə qədər ola bilər. Daha qısa klip seçin.",
   "compose.chooseAnother": "Başqa video seçin",
   "font.sans": "Sadə",
-  "font.serif": "Serif", // en
+  "font.serif": "Serifli",
   "font.hand": "Əl yazısı",
   "font.condensed": "Sıx",
   "font.mono": "Makinada yazı",

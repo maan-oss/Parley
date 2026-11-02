@@ -52,35 +52,35 @@ export const ja: Translation<typeof en> = {
   "voiceChat.react": "リアクション",
   "voiceChat.reactWith": "{emoji} でリアクション",
   "voiceChat.noMic": "ボイスチャットに参加するには、Parley にマイクの使用を許可してください。",
-  "voiceChat.noMicListen": "Parley couldn’t open your microphone. You’re still listening.", // en
-  "voiceChat.listen": "Listen", // en
-  "voiceChat.listenLabel": "Listen to the voice chat, with your microphone off", // en
-  "voiceChat.listening": "Listening · your microphone is off", // en
-  "voiceChat.admin": "Admin", // en
-  "voiceChat.personLabel": "{name}: what you can do", // en
-  "voiceChat.handPlace": "Hand raised, number {count} in line", // en
-  "voiceChat.handFirst": "Hand raised · next to speak", // en
-  "voiceChat.handLater_one": "Hand raised · {count} person before them", // en
-  "voiceChat.handLater_other": "Hand raised · {count} people before them", // en
-  "voiceChat.canSpeak": "Microphone on", // en
-  "voiceChat.next": "Next to speak", // en
-  "voiceChat.justNow": "Just now", // en
-  "voiceChat.handsUp_one": "{count} hand up", // en
-  "voiceChat.handsUp_other": "{count} hands up", // en
-  "voiceChat.invite": "Invite to speak", // en
-  "voiceChat.inviteName": "Invite {name} to speak", // en
-  "voiceChat.inviteSub": "They’re asked. Their microphone stays off until they choose.", // en
-  "voiceChat.invited": "Asked {name} to speak", // en
-  "voiceChat.lower": "Lower hand", // en
-  "voiceChat.lowerName": "Lower {name}’s hand", // en
-  "voiceChat.askTitle": "{name} invites you to speak", // en
-  "voiceChat.askNotNow": "Not now", // en
-  "voiceChat.askUnmute": "Unmute", // en
-  "voiceChat.captions": "Live captions", // en
-  "voiceChat.captionsOn": "Turn on live captions", // en
-  "voiceChat.captionsOff": "Turn off live captions", // en
-  "voiceChat.captionsPreparing": "Getting captions ready on this device…", // en
-  "voiceChat.captionsWaiting": "What people say will show here.", // en
-  "voiceChat.captionsNote": "Written on this device. The call’s audio isn’t sent anywhere.", // en
-  "voiceChat.captionsUnavailable": "Live captions aren’t available in your language on this device.", // en
+  "voiceChat.noMicListen": "Parley がマイクを開けませんでした。聞くことはできます。",
+  "voiceChat.listen": "聞く",
+  "voiceChat.listenLabel": "マイクをオフにしてボイスチャットを聞く",
+  "voiceChat.listening": "聞いています · マイクはオフです",
+  "voiceChat.admin": "管理者",
+  "voiceChat.personLabel": "{name}さん：できること",
+  "voiceChat.handPlace": "挙手中、順番は {count} 番目",
+  "voiceChat.handFirst": "挙手中 · 次に発言",
+  "voiceChat.handLater_one": "挙手中 · 先に {count} 人",
+  "voiceChat.handLater_other": "挙手中 · 先に {count} 人",
+  "voiceChat.canSpeak": "マイクオン",
+  "voiceChat.next": "次に発言",
+  "voiceChat.justNow": "たった今",
+  "voiceChat.handsUp_one": "{count}人が挙手",
+  "voiceChat.handsUp_other": "{count}人が挙手",
+  "voiceChat.invite": "発言を依頼",
+  "voiceChat.inviteName": "{name}さんに発言を依頼",
+  "voiceChat.inviteSub": "相手に確認が届きます。相手が選ぶまで、マイクはオフのままです。",
+  "voiceChat.invited": "{name}さんに発言を依頼しました",
+  "voiceChat.lower": "手を下げる",
+  "voiceChat.lowerName": "{name}さんの手を下げる",
+  "voiceChat.askTitle": "{name}さんが発言を依頼しています",
+  "voiceChat.askNotNow": "今はしない",
+  "voiceChat.askUnmute": "ミュートを解除",
+  "voiceChat.captions": "ライブキャプション",
+  "voiceChat.captionsOn": "ライブキャプションをオンにする",
+  "voiceChat.captionsOff": "ライブキャプションをオフにする",
+  "voiceChat.captionsPreparing": "この端末でキャプションを準備しています…",
+  "voiceChat.captionsWaiting": "話した内容がここに表示されます。",
+  "voiceChat.captionsNote": "この端末で文字に起こしています。通話の音声はどこにも送信されません。",
+  "voiceChat.captionsUnavailable": "この端末では、ライブキャプションはお使いの言語に対応していません。",
 };

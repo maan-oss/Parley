@@ -13,18 +13,19 @@ export const ja: Translation<typeof en> = {
   "memberAdmin": "{name}、管理者",
   "members_one": "メンバー {count} 人",
   "members_other": "メンバー {count} 人",
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "membersSeeAll_one": "すべて表示（{count}）",
+  "membersSeeAll_other": "すべて表示（{count}）",
+  "membersSeeAllHint": "名前またはユーザー名で検索",
+  "membersSearch": "メンバーを検索",
+  "membersNoMatch": "「{query}」に一致するメンバーはいません",
+  "membersFound_one": "{count} 人のメンバーが見つかりました",
+  "membersFound_other": "{count} 人のメンバーが見つかりました",
   "subtitle.group_one": "グループ · メンバー {count} 人",
   "subtitle.group_other": "グループ · メンバー {count} 人",
   "subtitle.channel_one": "チャンネル · メンバー {count} 人",
   "subtitle.channel_other": "チャンネル · メンバー {count} 人",
   "partOf": "{name} の一部",
+  "channelMembersHidden": "コミュニティのお知らせでは、メンバーには管理者だけが表示され、ほかに誰がいるかは管理者にしかわかりません。",
   "editName": "グループ名を編集",
   "editDescription": "グループの説明を編集",
   "description.add": "グループの説明を追加",
@@ -362,6 +363,9 @@ export const ja: Translation<typeof en> = {
   "common.withMore_other": "{names} ほか {count} 人",
   "encryption.groupReactions": "リアクション",
   "encryption.groupOpen": "まだエンドツーエンドで暗号化されていないもの：グループの写真、グループのメンバーと管理者、どのメッセージが固定されているか（メッセージの内容は含みません）。",
+  "encryption.groupStillOpen": "エンドツーエンド暗号化されないもの：グループにいる人と管理者。サーバーがメッセージを届けるために必要です。写真が暗号化されるようになる前に設定したグループの写真は、誰かが変更するまでそのままです。",
+  "encryption.groupPhoto": "グループの写真",
+  "encryption.groupPins": "固定されているメッセージと、メンバータグ",
   "encryption.tabCode": "コード",
   "encryption.tabScan": "スキャン",
   "encryption.qrLabel": "{name} との安全番号の QR コード",
@@ -424,8 +428,4 @@ export const ja: Translation<typeof en> = {
   "business.item.open": "{name}を開く",
   "business.labels": "ラベル",
   "business.labelsNone": "なし",
-  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
-  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
-  "encryption.groupPhoto": "The group’s photo", // en
-  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

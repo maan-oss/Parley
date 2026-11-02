@@ -51,6 +51,10 @@ export const mr: Translation<typeof en> = {
   "videoSend.label": "व्हिडिओ पाठवा",
   "videoSend.preview": "तुम्ही पाठवत असलेला व्हिडिओ",
   "videoSend.close": "हा व्हिडिओ पाठवू नका",
+  "videoSend.gif": "GIF म्हणून पाठवा",
+  "videoSend.gifOn": "GIF म्हणून जाईल: आवाजाशिवाय, लूपमध्ये",
+  "loadGif": "GIF लोड करा",
+  "openGif": "GIF उघडा",
   "editor.originalNoEdits": "“ओरिजिनल पाठवा” फोटो तुमच्या बदलांशिवाय, जसा घेतला तसाच पाठवते.",
   "editor.addText": "मजकूर जोडा",
   "editor.draw": "रेखाटा",
@@ -332,17 +336,13 @@ export const mr: Translation<typeof en> = {
   "scan.reading": "मजकूर वाचत आहे…",
   "scan.skipReading": "मजकूर वाचणे वगळा",
   "viewer.playMotion": "मोशन प्ले करा",
-  "videoSend.gif": "Send as GIF", // en
-  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
-  "loadGif": "Load GIF", // en
-  "openGif": "Open GIF", // en
-  "viewer.saveMenu": "Save", // en
-  "viewer.saveMotionVideo": "Save as video", // en
-  "editor.motionLabel": "Send with motion", // en
-  "editor.motionOn": "Motion", // en
-  "editor.motionStill": "Still", // en
-  "editor.motionOnHint": "The few seconds around the photo go with it. Tap to send the photo only.", // en
-  "editor.motionOffHint": "Only the photo goes. Tap to send its motion too.", // en
-  "editor.coverFrame": "Photo from the motion", // en
-  "editor.coverCamera": "The photo the camera took", // en
+  "viewer.saveMenu": "सेव्ह करा",
+  "viewer.saveMotionVideo": "व्हिडिओ म्हणून सेव्ह करा",
+  "editor.motionLabel": "मोशनसह पाठवा",
+  "editor.motionOn": "मोशन",
+  "editor.motionStill": "स्थिर",
+  "editor.motionOnHint": "फोटोच्या आसपासचे काही सेकंदही त्याच्यासोबत जातात. फक्त फोटो पाठवण्यासाठी टॅप करा.",
+  "editor.motionOffHint": "फक्त फोटो जातो. त्याचे मोशनही पाठवण्यासाठी टॅप करा.",
+  "editor.coverFrame": "मोशनमधील फोटो",
+  "editor.coverCamera": "कॅमेऱ्याने काढलेला फोटो",
 };

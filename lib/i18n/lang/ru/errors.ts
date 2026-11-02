@@ -52,6 +52,9 @@ export const ru: Translation<typeof en> = {
   "meet.translateUnknown": "Parley не удалось определить язык этого сообщения.",
   "meet.translateNotHere": "Это устройство пока не может переводить с языка этого сообщения.",
   "network": "Что-то пошло не так. Проверьте подключение к интернету и попробуйте снова.",
+  "accounts.limit": "На этом устройстве уже {max} аккаунтов. Удалите один, чтобы добавить другой.",
+  "accounts.family": "Семейные правила не позволяют использовать другие аккаунты на этом устройстве.",
+  "accounts.notHere": "Вход в этот аккаунт на этом устройстве больше не выполнен.",
   "auth.nameMissing": "Укажите ваше имя.",
   "auth.handleInvalid": "Имя пользователя может содержать от 3 до 24 букв, цифр, точек или подчёркиваний.",
   "auth.passwordShort": "Пароль должен содержать не менее {min} символов.",
@@ -133,6 +136,10 @@ export const ru: Translation<typeof en> = {
   "calls.removedFromCall": "Вас удалили из этого звонка.",
   "calls.waitApproval": "Ждём, пока организатор впустит вас.",
   "calls.lobbyFull": "Слишком много людей ждут входа в этот звонок. Попробуйте позже.",
+  "calls.roomLocked": "Организатор заблокировал этот звонок. Сейчас никто новый не может присоединиться.",
+  "calls.onlyCreatorLocks": "Заблокировать звонок может только тот, кто создал эту ссылку.",
+  "calls.badStart": "Выберите время не раньше текущего и не позднее чем через два года.",
+  "calls.badExpiry": "Выберите дату, которая ещё не прошла.",
   "calls.guestSignedIn": "Вы вошли в Parley. Присоединяйтесь через свой аккаунт.",
   "calls.guestName": "Введите имя, чтобы присоединиться.",
   "calls.reasonEmpty": "Сначала скажите или напишите, зачем вы звоните.",
@@ -261,6 +268,13 @@ export const ru: Translation<typeof en> = {
   "media.uploadEmpty": "Этот файл пустой.",
   "media.uploadFailed": "Загрузка не завершилась. Проверьте подключение и попробуйте снова.",
   "media.uploadCancelled": "Загрузка отменена.",
+  "media.keptGone": "Этого файла больше нет на устройстве, поэтому его нельзя отправить. Удалите его и отправьте снова.",
+  "media.fileOverLimit": "Files up to {gb} GB.", // en
+  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
+  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
+  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
+  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
+  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
   "media.micDenied": "Parley не может использовать ваш микрофон. Разрешите его для этого сайта в настройках браузера и попробуйте снова.",
   "media.micMissing": "Микрофон не найден. Подключите его и попробуйте снова.",
   "media.micUnsupported": "Этот браузер не может записывать звук здесь. Для голосовых сообщений нужно защищённое (HTTPS) соединение.",
@@ -326,6 +340,12 @@ export const ru: Translation<typeof en> = {
   "community.joinFirst": "Сначала вступите в сообщество.",
   "community.nameMissing": "Дайте сообществу название.",
   "community.gone": "Этого сообщества больше нет.",
+  "community.private": "Это сообщество закрытое. Попросите одного из его администраторов добавить вас.",
+  "community.adminsOnly": "Это могут делать только администраторы сообщества.",
+  "community.groupGone": "Этой группы больше нет.",
+  "community.groupAdminOnly": "Добавлять можно группы, где вы администратор.",
+  "community.inAnother": "Эта группа уже входит в другое сообщество.",
+  "community.groupsFull": "В сообществе может быть до {max} групп.",
   "broadcast.cantSave": "Не удалось сохранить этот список рассылки.",
   "broadcast.nameMissing": "Дайте списку рассылки название.",
   "broadcast.pickSomeone": "Выберите хотя бы одного человека.",
@@ -451,27 +471,7 @@ export const ru: Translation<typeof en> = {
   "business.labelsTooMany": "Ярлыков может быть не более {max}.",
   "business.labelUnavailable": "Не удалось сохранить ярлык. Проверьте его название.",
   "business.quickRepliesInvalid": "Не удалось сохранить быстрые ответы. У каждого должна быть своя быстрая команда и какой-нибудь текст.",
-  "calls.roomLocked": "The host has locked this call. Nobody new can join it right now.", // en
-  "calls.onlyCreatorLocks": "Only the person who made this link can lock its call.", // en
-  "calls.badStart": "Pick a time from now on, within two years.", // en
-  "calls.badExpiry": "Pick a date that hasn’t passed.", // en
-  "community.private": "This community is private. Ask one of its admins to add you.", // en
-  "community.adminsOnly": "Only the community’s admins can do that.", // en
-  "community.groupGone": "That group no longer exists.", // en
-  "community.groupAdminOnly": "You can add groups you’re an admin of.", // en
-  "community.inAnother": "That group is already in another community.", // en
-  "community.groupsFull": "A community can hold up to {max} groups.", // en
-  "profile.keyChanged": "Your profile changed on another device just now. Try again.", // en
-  "profile.locked": "This device can’t open your profile yet. Open Parley on one of your other devices, then try again.", // en
-  "e2e.keyHeld": "Waiting: their safety number changed. Check it, or choose Send anyway.", // en
-  "accounts.limit": "This device already has {max} accounts. Remove one to add another.", // en
-  "accounts.family": "Family rules don’t allow other accounts on this device.", // en
-  "accounts.notHere": "That account isn’t signed in on this device any more.", // en
-  "media.keptGone": "This file is no longer on this device, so it can’t be sent. Delete it and send it again.", // en
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "profile.keyChanged": "Ваш профиль только что изменили на другом устройстве. Попробуйте снова.",
+  "profile.locked": "Это устройство пока не может открыть ваш профиль. Откройте Parley на одном из других своих устройств и попробуйте снова.",
+  "e2e.keyHeld": "Ожидание: код безопасности собеседника изменился. Проверьте его или выберите «Всё равно отправить».",
 };

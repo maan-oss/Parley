@@ -32,6 +32,13 @@ export const sk: Translation<typeof en> = {
   "community.about": "O čom to je? (nepovinné)",
   "community.description": "Popis",
   "community.note": "Stanete sa jej správcom. Do oznamovacieho kanála môžu písať iba správcovia.",
+  "community.listed": "Zobraziť v sekcii Objaviť",
+  "community.listedOff": "Súkromná. Pripojiť sa môžu len ľudia, ktorých pridáte, a jej názov aj popis sú šifrované end-to-end.",
+  "community.listedOn": "Môže ju nájsť a pripojiť sa k nej ktokoľvek, takže jej názov a popis nie sú šifrované.",
+  "community.sealedName": "Komunita",
+  "community.privateNote": "Súkromná · šifrovaná end-to-end",
+  "community.addMembers": "Pridať členov",
+  "community.addMembersSub": "Z informácií o oznámeniach",
   "community.create": "Vytvoriť komunitu",
   "community.ready": "{name} je pripravená",
   "community.yours": "Vaše komunity",
@@ -60,6 +67,27 @@ export const sk: Translation<typeof en> = {
   "community.leave": "Opustiť",
   "community.leaveTitle": "Opustiť komunitu",
   "community.join": "Pripojiť sa ku komunite",
+  "community.edit": "Upraviť komunitu",
+  "community.saving": "Ukladá sa…",
+  "community.saved": "Komunita aktualizovaná",
+  "community.noKey": "Toto zariadenie zatiaľ nemôže otvoriť kľúč komunity. Otvorte oznámenia komunity a skúste to znova.",
+  "community.manage": "Spravovať skupiny",
+  "community.manageSub": "Pridajte skupiny, kde ste správca, alebo skupiny odstráňte",
+  "community.manageNote": "Členovia skupiny uvidia riadok, keď sa pripojí ku komunite alebo ju opustí. Ku komunite sa pripájajú sami.",
+  "community.inThis_one": "{count} skupina v tejto komunite",
+  "community.inThis_other": "{count} skupín v tejto komunite",
+  "community.inThis_few": "{count} skupiny v tejto komunite",
+  "community.inThis_many": "{count} skupiny v tejto komunite",
+  "community.yourGroups": "Vaše skupiny, ktoré môžete pridať",
+  "community.noneToAdd": "Tu sa zobrazia skupiny, kde ste správca a ktoré nie sú v komunite.",
+  "community.add": "Pridať",
+  "community.remove": "Odstrániť",
+  "community.addName": "Pridať „{name}“ do komunity",
+  "community.removeName": "Odstrániť „{name}“ z komunity",
+  "community.added": "Pridané: {name}",
+  "community.removed": "Odstránené: {name}",
+  "community.upcoming": "Čoskoro v tejto komunite",
+  "community.announcementsShort": "Oznámenia",
   "admin.nameRequired": "Skupina potrebuje názov.",
   "admin.editInfo": "Upraviť informácie o skupine",
   "admin.editInfoText": "Zmeňte názov, popis a fotografiu skupiny.",
@@ -202,30 +230,4 @@ export const sk: Translation<typeof en> = {
   "safety.stay": "Zostať",
   "safety.quiet": "Jej správy zostanú skryté a skupina nevydá žiadny zvuk, kým sa nerozhodnete inak.",
   "safety.left": "Opustili ste skupinu",
-  "community.listed": "List in Discover", // en
-  "community.listedOff": "Private. Only people you add can join, and its name and description are end-to-end encrypted.", // en
-  "community.listedOn": "Anyone can find and join it, so its name and description aren’t encrypted.", // en
-  "community.sealedName": "Community", // en
-  "community.privateNote": "Private · end-to-end encrypted", // en
-  "community.addMembers": "Add members", // en
-  "community.addMembersSub": "From the announcements’ info", // en
-  "community.edit": "Edit community", // en
-  "community.saving": "Saving…", // en
-  "community.saved": "Community updated", // en
-  "community.noKey": "This device can’t open the community’s key yet. Open the community’s announcements, then try again.", // en
-  "community.manage": "Manage groups", // en
-  "community.manageSub": "Add groups you’re an admin of, or take groups out", // en
-  "community.manageNote": "A group’s members see a line when it joins or leaves the community. They join the community themselves.", // en
-  "community.inThis_one": "{count} group in this community", // en
-  "community.inThis_other": "{count} groups in this community", // en
-  "community.yourGroups": "Your groups you can add", // en
-  "community.noneToAdd": "Groups you’re an admin of that aren’t in a community show here.", // en
-  "community.add": "Add", // en
-  "community.remove": "Remove", // en
-  "community.addName": "Add {name} to the community", // en
-  "community.removeName": "Take {name} out of the community", // en
-  "community.added": "Added {name}", // en
-  "community.removed": "Took {name} out", // en
-  "community.upcoming": "Coming up in this community", // en
-  "community.announcementsShort": "Announcements", // en
 };

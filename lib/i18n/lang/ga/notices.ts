@@ -9,6 +9,10 @@ export const ga: Translation<typeof en> = {
   "addedYouTo": "Chuir {who} leis thú",
   "joinedByLink": "Tháinig {who} isteach trí nasc cuiridh",
   "joinedByLinkYou": "Tháinig tú isteach trí nasc cuiridh",
+  "communityAdded": "Chuir {who} an grúpa seo leis an bpobal “{name}”",
+  "communityAddedYou": "Chuir tú an grúpa seo leis an bpobal “{name}”",
+  "communityRemoved": "Bhain {who} an grúpa seo den phobal “{name}”",
+  "communityRemovedYou": "Bhain tú an grúpa seo den phobal “{name}”",
   "left": "D’fhág {who}",
   "leftYou": "D’fhág tú",
   "removed": "Bhain {who} {them} den ghrúpa",
@@ -123,8 +127,4 @@ export const ga: Translation<typeof en> = {
   "family.endKeptTeen": "Roghnaigh tú an mhaoirseacht a choinneáil, agus cuireadh in iúl do {parent}",
   "family.ended": "Tá deireadh leis an maoirseacht ar chuntas {teen}. Is faoin duine féin a socruithe a athrú arís.",
   "family.endedTeen": "Tá deireadh leis an maoirseacht ag {parent}. Is fút féin do shocruithe a athrú arís.",
-  "communityAdded": "{who} added this group to the community “{name}”", // en
-  "communityAddedYou": "You added this group to the community “{name}”", // en
-  "communityRemoved": "{who} removed this group from the community “{name}”", // en
-  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

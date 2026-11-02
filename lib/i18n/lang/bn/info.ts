@@ -13,18 +13,19 @@ export const bn: Translation<typeof en> = {
   "memberAdmin": "{name}, অ্যাডমিন",
   "members_one": "{count} জন সদস্য",
   "members_other": "{count} জন সদস্য",
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "membersSeeAll_one": "সব {count} জনকে দেখুন",
+  "membersSeeAll_other": "সব {count} জনকে দেখুন",
+  "membersSeeAllHint": "নাম বা ইউজারনেম দিয়ে খুঁজুন",
+  "membersSearch": "সদস্য খুঁজুন",
+  "membersNoMatch": "“{query}”-এর সঙ্গে কোনো সদস্য মেলেনি",
+  "membersFound_one": "{count} জন সদস্য পাওয়া গেছে",
+  "membersFound_other": "{count} জন সদস্য পাওয়া গেছে",
   "subtitle.group_one": "গ্রুপ · {count} জন সদস্য",
   "subtitle.group_other": "গ্রুপ · {count} জন সদস্য",
   "subtitle.channel_one": "চ্যানেল · {count} জন সদস্য",
   "subtitle.channel_other": "চ্যানেল · {count} জন সদস্য",
   "partOf": "{name}-এর অংশ",
+  "channelMembersHidden": "কমিউনিটির ঘোষণায় সদস্যরা শুধু এর অ্যাডমিনদের দেখতে পান, আর ভেতরে আর কে আছেন তা শুধু অ্যাডমিনরাই দেখতে পান।",
   "editName": "গ্রুপের নাম বদলান",
   "editDescription": "গ্রুপের বিবরণ বদলান",
   "description.add": "গ্রুপের বিবরণ যোগ করুন",
@@ -362,6 +363,9 @@ export const bn: Translation<typeof en> = {
   "common.withMore_other": "{names} +{count}", // en
   "encryption.groupReactions": "প্রতিক্রিয়া",
   "encryption.groupOpen": "এখনও এন্ড-টু-এন্ড এনক্রিপ্টেড নয়: গ্রুপের ছবি, গ্রুপে কারা আছেন ও অ্যাডমিন কারা, আর কোন মেসেজগুলো পিন করা আছে (মেসেজে কী লেখা আছে তা নয়)।",
+  "encryption.groupStillOpen": "এন্ড-টু-এন্ড এনক্রিপ্টেড নয়: গ্রুপে কে আছেন এবং এর অ্যাডমিন কারা, যা সার্ভারের মেসেজ পৌঁছে দেওয়ার জন্য লাগে। ছবি এনক্রিপ্ট হওয়ার আগে সেট করা গ্রুপের ছবি কেউ না বদলানো পর্যন্ত আগের মতোই থাকে।",
+  "encryption.groupPhoto": "গ্রুপের ছবি",
+  "encryption.groupPins": "কোন কোন মেসেজ পিন করা আছে, আর সদস্যদের ট্যাগ",
   "encryption.tabCode": "কোড",
   "encryption.tabScan": "স্ক্যান",
   "encryption.qrLabel": "{name}-এর সঙ্গে আপনার সেফটি নম্বর, QR কোড হিসেবে",
@@ -424,8 +428,4 @@ export const bn: Translation<typeof en> = {
   "business.item.open": "{name} খুলুন",
   "business.labels": "লেবেল",
   "business.labelsNone": "কিছু নেই",
-  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
-  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
-  "encryption.groupPhoto": "The group’s photo", // en
-  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

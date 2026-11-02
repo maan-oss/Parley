@@ -52,35 +52,35 @@ export const zu: Translation<typeof en> = {
   "voiceChat.react": "Phendula",
   "voiceChat.reactWith": "Phendula nge-{emoji}",
   "voiceChat.noMic": "I-Parley idinga imakrofoni yakho ukuze ujoyine ingxoxo yezwi.",
-  "voiceChat.noMicListen": "Parley couldn’t open your microphone. You’re still listening.", // en
-  "voiceChat.listen": "Listen", // en
-  "voiceChat.listenLabel": "Listen to the voice chat, with your microphone off", // en
-  "voiceChat.listening": "Listening · your microphone is off", // en
-  "voiceChat.admin": "Admin", // en
-  "voiceChat.personLabel": "{name}: what you can do", // en
-  "voiceChat.handPlace": "Hand raised, number {count} in line", // en
-  "voiceChat.handFirst": "Hand raised · next to speak", // en
-  "voiceChat.handLater_one": "Hand raised · {count} person before them", // en
-  "voiceChat.handLater_other": "Hand raised · {count} people before them", // en
-  "voiceChat.canSpeak": "Microphone on", // en
-  "voiceChat.next": "Next to speak", // en
-  "voiceChat.justNow": "Just now", // en
-  "voiceChat.handsUp_one": "{count} hand up", // en
-  "voiceChat.handsUp_other": "{count} hands up", // en
-  "voiceChat.invite": "Invite to speak", // en
-  "voiceChat.inviteName": "Invite {name} to speak", // en
-  "voiceChat.inviteSub": "They’re asked. Their microphone stays off until they choose.", // en
-  "voiceChat.invited": "Asked {name} to speak", // en
-  "voiceChat.lower": "Lower hand", // en
-  "voiceChat.lowerName": "Lower {name}’s hand", // en
-  "voiceChat.askTitle": "{name} invites you to speak", // en
-  "voiceChat.askNotNow": "Not now", // en
-  "voiceChat.askUnmute": "Unmute", // en
-  "voiceChat.captions": "Live captions", // en
-  "voiceChat.captionsOn": "Turn on live captions", // en
-  "voiceChat.captionsOff": "Turn off live captions", // en
-  "voiceChat.captionsPreparing": "Getting captions ready on this device…", // en
-  "voiceChat.captionsWaiting": "What people say will show here.", // en
-  "voiceChat.captionsNote": "Written on this device. The call’s audio isn’t sent anywhere.", // en
-  "voiceChat.captionsUnavailable": "Live captions aren’t available in your language on this device.", // en
+  "voiceChat.noMicListen": "I-Parley ayikwazanga ukuvula imakrofoni yakho. Usalalele.",
+  "voiceChat.listen": "Lalela",
+  "voiceChat.listenLabel": "Lalela ingxoxo yezwi, imakrofoni yakho ivaliwe",
+  "voiceChat.listening": "Uyalalela · imakrofoni yakho ivaliwe",
+  "voiceChat.admin": "Umphathi",
+  "voiceChat.personLabel": "{name}: lokho ongakwenza",
+  "voiceChat.handPlace": "Isandla siphakanyisiwe, inombolo {count} emgqeni",
+  "voiceChat.handFirst": "Isandla siphakanyisiwe · olandelayo ukukhuluma",
+  "voiceChat.handLater_one": "Isandla siphakanyisiwe · umuntu o-{count} ngaphambi kwabo",
+  "voiceChat.handLater_other": "Isandla siphakanyisiwe · abantu aba-{count} ngaphambi kwabo",
+  "voiceChat.canSpeak": "Imakrofoni ivuliwe",
+  "voiceChat.next": "Olandelayo ukukhuluma",
+  "voiceChat.justNow": "Khona manje",
+  "voiceChat.handsUp_one": "Isandla siphakanyisiwe: {count}",
+  "voiceChat.handsUp_other": "Izandla ziphakanyisiwe: {count}",
+  "voiceChat.invite": "Mema ukuthi akhulume",
+  "voiceChat.inviteName": "Mema u-{name} ukuthi akhulume",
+  "voiceChat.inviteSub": "Bayabuzwa. Imakrofoni yabo ihlala ivaliwe kuze kube yilapho bekhetha.",
+  "voiceChat.invited": "Kumenywe u-{name} ukuthi akhulume",
+  "voiceChat.lower": "Yehlisa isandla",
+  "voiceChat.lowerName": "Yehlisa isandla sika-{name}",
+  "voiceChat.askTitle": "U-{name} ukumema ukuthi ukhulume",
+  "voiceChat.askNotNow": "Hhayi manje",
+  "voiceChat.askUnmute": "Vula umsindo",
+  "voiceChat.captions": "Izicaphuno eziphilayo",
+  "voiceChat.captionsOn": "Vula izicaphuno eziphilayo",
+  "voiceChat.captionsOff": "Vala izicaphuno eziphilayo",
+  "voiceChat.captionsPreparing": "Silungiselela izicaphuno kule divayisi…",
+  "voiceChat.captionsWaiting": "Lokho abantu abakushoyo kuzovela lapha.",
+  "voiceChat.captionsNote": "Kubhalwa kule divayisi. Umsindo wekholi awuthunyelwandawo.",
+  "voiceChat.captionsUnavailable": "Izicaphuno eziphilayo azitholakali ngolimi lwakho kule divayisi.",
 };

@@ -214,6 +214,33 @@ export const uz: Translation<typeof en> = {
   "home.signingOut": "Chiqilmoqda…",
   "home.signOutTitle": "Parley’dan chiqilsinmi?",
   "home.signOutBody": "Bu brauzer suhbatlaringiz va kalitlaringizni unutadi. Istalgan vaqtda yana kirishingiz mumkin.",
+  "home.signOutBodyOthers": "Bu qurilma ushbu hisobning suhbatlari va kalitlarini unutadi. Bu yerdagi boshqa hisoblaringiz tizimda qoladi.",
+  "accounts.title": "Hisoblar",
+  "accounts.switch": "Hisobni almashtirish",
+  "accounts.switchTo": "Bu hisobga o‘tish",
+  "accounts.add": "Hisob qo‘shish",
+  "accounts.addSub": "Kiring yoki yangisini yarating. Bu qurilmada ko‘pi bilan {max} ta, bu hisob esa tizimda qoladi.",
+  "accounts.addTitle": "Hisob qo‘shish",
+  "accounts.inUse": "Ishlatilmoqda",
+  "accounts.unread_one": "{count} ta o‘qilmagan xabar",
+  "accounts.unread_other": "{count} ta o‘qilmagan xabar",
+  "accounts.othersUnread_one": "Boshqa hisoblaringizda {count} ta o‘qilmagan xabar",
+  "accounts.othersUnread_other": "Boshqa hisoblaringizda {count} ta o‘qilmagan xabar",
+  "accounts.more": "{name} uchun yana",
+  "accounts.remove": "Bu qurilmadan olib tashlash",
+  "accounts.removeTitle": "{name} hisobi bu qurilmadan olib tashlansinmi?",
+  "accounts.removeBody": "Bu qurilma hisobning suhbatlari, kalitlari va ilova qulfini unutadi, bildirishnomalar esa shu yerda to‘xtaydi. Boshqa qurilmalaringizda hech narsa o‘zgarmaydi, hisobni istalgan vaqtda qayta qo‘shishingiz mumkin.",
+  "accounts.removeAction": "Olib tashlash",
+  "accounts.removed": "{name} bu qurilmadan olib tashlandi",
+  "accounts.signOutAll": "Barcha hisoblardan chiqish",
+  "accounts.signOutAllTitle": "Barcha hisoblardan chiqilsinmi?",
+  "accounts.signOutAllBody": "Bu qurilma har bir hisobning suhbatlari va kalitlarini unutadi. Istalgan vaqtda qayta kirishingiz mumkin.",
+  "accounts.signOutAllAction": "Hammasidan chiqish",
+  "accounts.note": "Bildirishnomalar har bir hisobdan kelaveradi, har biri o‘z nomi bilan. Har bir hisob bu yerda o‘z suhbatlari, kalitlari, mediasi va ilova qulfini saqlaydi.",
+  "accounts.holdPhone": "Istalgan payt almashtirish uchun tablar qatoridagi “Sozlamalar” ni bosib turing.",
+  "accounts.holdDesktop": "Istalgan payt almashtirish uchun yon paneldagi rasmingizni sichqonchaning o‘ng tugmasi bilan bosing.",
+  "accounts.switching": "{name} hisobiga o‘tilmoqda",
+  "accounts.inCall": "Hisobni almashtirishdan oldin qo‘ng‘iroqni tugating.",
   "home.signOutAction": "Chiqish",
   "home.signedInAs": "{handle} sifatida kirilgan",
   "account.photoUpdated": "Profil rasmi yangilandi",
@@ -226,6 +253,7 @@ export const uz: Translation<typeof en> = {
   "profile.editName": "Ismni tahrirlash",
   "profile.editAbout": "“Haqida” ni tahrirlash",
   "profile.addAbout": "O‘zingiz haqingizda bir qator yozing",
+  "profile.sealedNote": "O‘zingiz haqingizdagi qator, rasm va banneringiz uchidan uchigacha shifrlangan. Ularni faqat maxfiylik sozlamalaringiz ruxsat bergan odamlar ko‘ra oladi.",
   "profile.hint": "O‘zgartirish uchun ismingiz, qatoringiz yoki banneringizni bosing.",
   "profile.bannerUpdated": "Banner yangilandi",
   "profile.bannerRemoved": "Banner o‘chirildi",
@@ -566,7 +594,7 @@ export const uz: Translation<typeof en> = {
   "storage.resetUsage": "Statistikani nolga tushirish",
   "storage.power": "Quvvat tejash",
   "storage.powerOff": "O‘chiq",
-  "storage.powerOn": "On", // en
+  "storage.powerOn": "Yoqilgan",
   "storage.powerAuto": "Avtomatik",
   "storage.powerNote": "Parley batareyani kamroq sarflashi uchun ko‘pchilik harakat va rasmlarni to‘xtatadi.",
   "storage.powerAutoNote": "Batareya {percent} dan past bo‘lib, quvvatlanmayotganda o‘zi yoqiladi.",
@@ -577,6 +605,8 @@ export const uz: Translation<typeof en> = {
   "a11y.reduceMotionSub": "Ko‘pchilik animatsiyalarni o‘chirish",
   "a11y.highContrast": "Yuqori kontrast",
   "a11y.highContrastSub": "Kuchliroq chegaralar va matn",
+  "a11y.haptics": "Tebranish",
+  "a11y.hapticsSub": "Tanlaganingizda, yuborganingizda va yozganingizda seziladigan tebranishlar. “Harakatni kamaytirish” ularni yoqilgan holda qoldiradi.",
   "a11y.textSize": "Matn hajmi",
   "a11y.sizeDefault": "Standart",
   "a11y.sizeLarger": "Kattaroq",
@@ -809,10 +839,13 @@ export const uz: Translation<typeof en> = {
   "appearance.scheduleOff": "Telefoningizga mos",
   "appearance.darkHours": "Qorong‘i rejim soatlari",
   "appearance.darkFrom": "Boshlanishi",
-  "appearance.darkTo": "To", // en
+  "appearance.darkTo": "Tugashi",
   "appearance.black": "Sof qora",
   "appearance.blackSub": "Kechasi haqiqiy qora, OLED ekranlarga qulayroq",
   "security.notifyOn": "Hisobingiz yangi joydan kirganda boshqa qurilmalaringizda ogohlantirish oling.",
+  "security.hold": "Yangi xavfsizlik raqamida xabarlarni ushlab turish",
+  "security.holdSub": "Siz tasdiqlagan kontaktning xavfsizlik raqami yangilansa, unga yuboriladigan xabarlar siz tekshirmaguningizcha kutadi.",
+  "security.holdNote": "Xavfsizlik raqami kimdir yangi telefon yoki brauzerda kirganida o‘zgaradi. Odatda gap faqat shunda, xabarlaringizni ushlab turish esa ishonch beradi.",
   "security.alertTitle": "Hisobingizga yangi kirish",
   "security.alertBody": "{device}. Agar bu siz bo‘lmasangiz, uni Sozlamalar → Ulangan qurilmalar bo‘limidan chiqarib yuboring.",
   "security.directoryTitle": "Hisobingiz uchun sizga notanish kalit ro‘yxatda turibdi",
@@ -837,6 +870,12 @@ export const uz: Translation<typeof en> = {
   "strict.lineLinks": "No link previews, so no page is opened for a link",
   "strict.lineAlerts": "Xavfsizlik bildirishnomalari yoqiq qoladi",
   "strict.lineMedia": "Notanish odamlardan kelgan media siz bosmaguningizcha kutadi",
+  "strict.lineVerified": "Tasdiqlangan kontaktning xavfsizlik raqami o‘zgarsa, unga yuboriladigan xabarlar kutadi",
+  "strict.lineTwoStepOn": "Ikki bosqichli tasdiqlash yoqilgan",
+  "strict.lineTwoStepOff": "Ikki bosqichli tasdiqlash uchun autentifikator ilovasi kerak",
+  "strict.setUpTwoStep": "Sozlash",
+  "strict.twoStepMissing": "Qat’iy rejimni yakunlash uchun ikki bosqichli tasdiqlashni sozlang.",
+  "strict.heldShortOn": "Qat’iy rejim yoqilganda yoqiladi",
   "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
   "strict.turnOn": "Yoqish",
   "strict.turnedOn": "Qat’iy rejim yoqilgan",
@@ -914,6 +953,7 @@ export const uz: Translation<typeof en> = {
   "family.teen.groups": "Sizni kim guruhlarga qo‘sha oladi",
   "family.teen.channels": "Kanallar",
   "family.teen.meet": "Odamlar bilan tanishish",
+  "family.teen.accounts": "Bu qurilmadagi boshqa hisoblar",
   "family.teen.profile": "Holatingizni, rasmingizni, o‘zingiz haqingizdagi ma’lumotni va oxirgi marta onlayn bo‘lganingizni kim ko‘radi",
   "family.teen.quiet": "Sokin soatlar",
   "family.teen.media": "Kontaktlaringizda yo‘q odamlardan kelgan media",
@@ -946,7 +986,7 @@ export const uz: Translation<typeof en> = {
   "family.teen.endingSub": "Yoki {name} rozi bo‘lsa, ertaroq.",
   "family.teen.keep": "Nazoratni saqlab qolish",
   "family.teen.kept": "Nazorat davom etadi. {name} ga xabar berildi.",
-  "family.on": "On", // en
+  "family.on": "Yoqilgan",
   "family.off": "O‘chiq",
   "family.quiet.span": "{from} dan {to} gacha",
   "family.setBy": "Belgilagan: {name}",
@@ -973,6 +1013,8 @@ export const uz: Translation<typeof en> = {
   "family.parent.channelsSub": "Ommaviy kanallarni kuzatish",
   "family.parent.meet": "Odamlar bilan tanishish",
   "family.parent.meetSub": "Tanimaydigan odamlarni topish va ular tomonidan topilish",
+  "family.parent.accounts": "Boshqa hisoblar",
+  "family.parent.accountsSub": "Ularning telefoni yoki brauzeriga yana bir Parley hisobini qo‘shish",
   "family.parent.profile": "Uning holatini, rasmini, o‘zi haqidagi ma’lumotni va oxirgi marta onlayn bo‘lganini kim ko‘radi",
   "family.parent.profileContacts": "Faqat kontaktlar",
   "family.parent.profileContactsSub": "Boshqalar faqat uning ismini ko‘radi",
@@ -982,7 +1024,7 @@ export const uz: Translation<typeof en> = {
   "family.parent.quiet": "Sokin soatlar",
   "family.parent.quietSub": "Shu vaqtlar orasida {name} ning telefonida ogohlantirishlar bo‘lmaydi. Sizning qo‘ng‘iroqlaringiz baribir jiringlaydi.",
   "family.parent.quietFrom": "Boshlanishi",
-  "family.parent.quietTo": "To", // en
+  "family.parent.quietTo": "Tugashi",
   "family.parent.quietNote": "{name} ning o‘z soatiga ko‘ra, qayerda bo‘lmasin.",
   "family.parent.media": "Tanimaydigan odamlardan kelgan media",
   "family.parent.mediaSub": "{name} ning kontaktlarida yo‘q odamlardan kelgan rasmlar, videolar va fayllar bosishni kutadi. Doim yoqiq.",
@@ -1147,46 +1189,4 @@ export const uz: Translation<typeof en> = {
   "business.items.uploading": "Rasm qo‘shilmoqda…",
   "business.items.full": "Katalogingiz to‘la ({max} ta mahsulot). Boshqasini qo‘shish uchun birini olib tashlang.",
   "business.items.photoFailed": "Bu rasmni qo‘shib bo‘lmadi. Boshqasini sinab ko‘ring.",
-  "profile.sealedNote": "Your about line, photo and banner are end-to-end encrypted. Only the people your privacy settings allow can see them.", // en
-  "security.hold": "Hold messages on a new safety number", // en
-  "security.holdSub": "When a contact you verified gets a new safety number, messages to them wait until you check it.", // en
-  "security.holdNote": "A safety number changes when someone signs in on a new phone or browser. Usually that’s all it is; holding your messages makes sure.", // en
-  "strict.lineVerified": "Messages to a verified contact wait if their safety number changes", // en
-  "strict.lineTwoStepOn": "Two-step verification is on", // en
-  "strict.lineTwoStepOff": "Two-step verification needs an authenticator app", // en
-  "strict.setUpTwoStep": "Set up", // en
-  "strict.twoStepMissing": "Set up two-step verification to finish strict mode.", // en
-  "strict.heldShortOn": "On while strict mode is on", // en
-  "home.signOutBodyOthers": "This device forgets this account’s chats and keys. Your other accounts here stay signed in.", // en
-  "accounts.title": "Accounts", // en
-  "accounts.switch": "Switch account", // en
-  "accounts.switchTo": "Switch to this account", // en
-  "accounts.add": "Add account", // en
-  "accounts.addSub": "Sign in or create one. Up to {max} on this device, and this one stays signed in.", // en
-  "accounts.addTitle": "Add account", // en
-  "accounts.inUse": "In use", // en
-  "accounts.unread_one": "{count} unread message", // en
-  "accounts.unread_other": "{count} unread messages", // en
-  "accounts.othersUnread_one": "{count} unread message in your other accounts", // en
-  "accounts.othersUnread_other": "{count} unread messages in your other accounts", // en
-  "accounts.more": "More for {name}", // en
-  "accounts.remove": "Remove from this device", // en
-  "accounts.removeTitle": "Remove {name} from this device?", // en
-  "accounts.removeBody": "This device forgets its chats, keys and app lock, and its alerts stop here. Nothing changes on your other devices, and you can add it again any time.", // en
-  "accounts.removeAction": "Remove", // en
-  "accounts.removed": "{name} removed from this device", // en
-  "accounts.signOutAll": "Sign out of all accounts", // en
-  "accounts.signOutAllTitle": "Sign out of all accounts?", // en
-  "accounts.signOutAllBody": "This device forgets every account’s chats and keys. You can sign in again any time.", // en
-  "accounts.signOutAllAction": "Sign out of all", // en
-  "accounts.note": "Alerts keep coming from every account, each one named. Each account keeps its own chats, keys, media and app lock here.", // en
-  "accounts.holdPhone": "Touch and hold Settings in the tab bar to switch at any time.", // en
-  "accounts.holdDesktop": "Right-click your photo in the sidebar to switch at any time.", // en
-  "accounts.switching": "Switching to {name}", // en
-  "accounts.inCall": "End the call before switching accounts.", // en
-  "family.teen.accounts": "Other accounts on this device", // en
-  "family.parent.accounts": "Other accounts", // en
-  "family.parent.accountsSub": "Adding another Parley account on their phone or browser", // en
-  "a11y.haptics": "Haptics", // en
-  "a11y.hapticsSub": "Taps you can feel as you choose, send and record. Reduce motion leaves them on.", // en
 };

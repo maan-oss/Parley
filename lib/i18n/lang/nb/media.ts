@@ -51,6 +51,10 @@ export const nb: Translation<typeof en> = {
   "videoSend.label": "Send video", // en
   "videoSend.preview": "Videoen du sender",
   "videoSend.close": "Ikke send denne videoen",
+  "videoSend.gif": "Send som GIF",
+  "videoSend.gifOn": "Sendes som en GIF: uten lyd, i en løkke",
+  "loadGif": "Last inn GIF",
+  "openGif": "Åpne GIF",
   "editor.originalNoEdits": "«Send originalen» sender bildet slik det ble tatt, uten endringene dine.",
   "editor.addText": "Legg til tekst",
   "editor.draw": "Tegn",
@@ -103,7 +107,7 @@ export const nb: Translation<typeof en> = {
   "viewer.closeOnceVideo": "Lukk videoen som vises én gang",
   "viewer.oncePhoto": "Dette bildet kan bare vises én gang",
   "viewer.onceVideo": "Denne videoen kan bare vises én gang",
-  "viewer.sentAt": "{day}, {time}", // en
+  "viewer.sentAt": "{day} kl. {time}",
   "viewer.video": "Video", // en
   "viewer.saveVideo": "Lagre video",
   "viewer.fullscreen": "Fullskjerm",
@@ -332,17 +336,13 @@ export const nb: Translation<typeof en> = {
   "scan.reading": "Leser teksten…",
   "scan.skipReading": "Hopp over lesing av teksten",
   "viewer.playMotion": "Spill av bevegelse",
-  "videoSend.gif": "Send as GIF", // en
-  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
-  "loadGif": "Load GIF", // en
-  "openGif": "Open GIF", // en
-  "viewer.saveMenu": "Save", // en
-  "viewer.saveMotionVideo": "Save as video", // en
-  "editor.motionLabel": "Send with motion", // en
-  "editor.motionOn": "Motion", // en
-  "editor.motionStill": "Still", // en
-  "editor.motionOnHint": "The few seconds around the photo go with it. Tap to send the photo only.", // en
-  "editor.motionOffHint": "Only the photo goes. Tap to send its motion too.", // en
-  "editor.coverFrame": "Photo from the motion", // en
-  "editor.coverCamera": "The photo the camera took", // en
+  "viewer.saveMenu": "Lagre",
+  "viewer.saveMotionVideo": "Lagre som video",
+  "editor.motionLabel": "Send med bevegelse",
+  "editor.motionOn": "Bevegelse",
+  "editor.motionStill": "Stillbilde",
+  "editor.motionOnHint": "De få sekundene rundt bildet følger med. Trykk for å sende bare bildet.",
+  "editor.motionOffHint": "Bare bildet sendes. Trykk for å sende bevegelsen også.",
+  "editor.coverFrame": "Bilde fra bevegelsen",
+  "editor.coverCamera": "Bildet kameraet tok",
 };

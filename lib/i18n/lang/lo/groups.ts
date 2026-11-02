@@ -31,6 +31,13 @@ export const lo: Translation<typeof en> = {
   "community.about": "ກ່ຽວກັບຫຍັງ? (ບໍ່ບັງຄັບ)",
   "community.description": "ຄຳອະທິບາຍ",
   "community.note": "ທ່ານຈະເປັນຜູ້ດູແລຂອງມັນ. ມີແຕ່ຜູ້ດູແລເທົ່ານັ້ນທີ່ໂພສໃນຊ່ອງປະກາດໄດ້.",
+  "community.listed": "ສະແດງໃນ ຄົ້ນພົບ",
+  "community.listedOff": "ເປັນສ່ວນຕົວ. ມີແຕ່ຄົນທີ່ທ່ານເພີ່ມເທົ່ານັ້ນທີ່ເຂົ້າຮ່ວມໄດ້, ແລະ ຊື່ກັບຄຳອະທິບາຍຂອງມັນເຂົ້າລະຫັດແບບ end-to-end.",
+  "community.listedOn": "ທຸກຄົນຊອກເຫັນ ແລະ ເຂົ້າຮ່ວມໄດ້, ສະນັ້ນຊື່ກັບຄຳອະທິບາຍຂອງມັນບໍ່ໄດ້ເຂົ້າລະຫັດ.",
+  "community.sealedName": "ຊຸມຊົນ",
+  "community.privateNote": "ເປັນສ່ວນຕົວ · ເຂົ້າລະຫັດແບບ end-to-end",
+  "community.addMembers": "ເພີ່ມສະມາຊິກ",
+  "community.addMembersSub": "ຈາກຂໍ້ມູນຂອງປະກາດ",
   "community.create": "ສ້າງຊຸມຊົນ",
   "community.ready": "{name} ພ້ອມແລ້ວ",
   "community.yours": "ຊຸມຊົນຂອງທ່ານ",
@@ -56,6 +63,25 @@ export const lo: Translation<typeof en> = {
   "community.leave": "ອອກ",
   "community.leaveTitle": "ອອກຈາກຊຸມຊົນ",
   "community.join": "ເຂົ້າຮ່ວມຊຸມຊົນ",
+  "community.edit": "ແກ້ໄຂຊຸມຊົນ",
+  "community.saving": "ກຳລັງບັນທຶກ…",
+  "community.saved": "ອັບເດດຊຸມຊົນແລ້ວ",
+  "community.noKey": "ອຸປະກອນນີ້ຍັງເປີດກະແຈຂອງຊຸມຊົນບໍ່ໄດ້. ເປີດປະກາດຂອງຊຸມຊົນ, ແລ້ວລອງອີກຄັ້ງ.",
+  "community.manage": "ຈັດການກຸ່ມ",
+  "community.manageSub": "ເພີ່ມກຸ່ມທີ່ທ່ານເປັນຜູ້ດູແລ, ຫຼື ເອົາກຸ່ມອອກ",
+  "community.manageNote": "ສະມາຊິກຂອງກຸ່ມຈະເຫັນຂໍ້ຄວາມໜຶ່ງແຖວເມື່ອກຸ່ມເຂົ້າຮ່ວມ ຫຼື ອອກຈາກຊຸມຊົນ. ເຂົາເຈົ້າເຂົ້າຮ່ວມຊຸມຊົນດ້ວຍຕົນເອງ.",
+  "community.inThis_one": "{count} ກຸ່ມໃນຊຸມຊົນນີ້",
+  "community.inThis_other": "{count} ກຸ່ມໃນຊຸມຊົນນີ້",
+  "community.yourGroups": "ກຸ່ມຂອງທ່ານທີ່ເພີ່ມໄດ້",
+  "community.noneToAdd": "ກຸ່ມທີ່ທ່ານເປັນຜູ້ດູແລ ແລະ ຍັງບໍ່ຢູ່ໃນຊຸມຊົນຈະສະແດງຢູ່ບ່ອນນີ້.",
+  "community.add": "ເພີ່ມ",
+  "community.remove": "ເອົາອອກ",
+  "community.addName": "ເພີ່ມ {name} ໃສ່ຊຸມຊົນ",
+  "community.removeName": "ເອົາ {name} ອອກຈາກຊຸມຊົນ",
+  "community.added": "ເພີ່ມ {name} ແລ້ວ",
+  "community.removed": "ເອົາ {name} ອອກແລ້ວ",
+  "community.upcoming": "ກຳລັງຈະມາໃນຊຸມຊົນນີ້",
+  "community.announcementsShort": "ປະກາດ",
   "admin.nameRequired": "ກຸ່ມຕ້ອງມີຊື່.",
   "admin.editInfo": "ແກ້ໄຂຂໍ້ມູນກຸ່ມ",
   "admin.editInfoText": "ປ່ຽນຊື່, ຄຳອະທິບາຍ ແລະ ຮູບຂອງກຸ່ມ.",
@@ -186,30 +212,4 @@ export const lo: Translation<typeof en> = {
   "safety.stay": "ຢູ່ຕໍ່",
   "safety.quiet": "ຂໍ້ຄວາມຂອງກຸ່ມຈະຖືກເຊື່ອງໄວ້ ແລະ ບໍ່ມີສຽງຈົນກວ່າທ່ານຈະເລືອກ.",
   "safety.left": "ທ່ານອອກຈາກກຸ່ມແລ້ວ",
-  "community.listed": "List in Discover", // en
-  "community.listedOff": "Private. Only people you add can join, and its name and description are end-to-end encrypted.", // en
-  "community.listedOn": "Anyone can find and join it, so its name and description aren’t encrypted.", // en
-  "community.sealedName": "Community", // en
-  "community.privateNote": "Private · end-to-end encrypted", // en
-  "community.addMembers": "Add members", // en
-  "community.addMembersSub": "From the announcements’ info", // en
-  "community.edit": "Edit community", // en
-  "community.saving": "Saving…", // en
-  "community.saved": "Community updated", // en
-  "community.noKey": "This device can’t open the community’s key yet. Open the community’s announcements, then try again.", // en
-  "community.manage": "Manage groups", // en
-  "community.manageSub": "Add groups you’re an admin of, or take groups out", // en
-  "community.manageNote": "A group’s members see a line when it joins or leaves the community. They join the community themselves.", // en
-  "community.inThis_one": "{count} group in this community", // en
-  "community.inThis_other": "{count} groups in this community", // en
-  "community.yourGroups": "Your groups you can add", // en
-  "community.noneToAdd": "Groups you’re an admin of that aren’t in a community show here.", // en
-  "community.add": "Add", // en
-  "community.remove": "Remove", // en
-  "community.addName": "Add {name} to the community", // en
-  "community.removeName": "Take {name} out of the community", // en
-  "community.added": "Added {name}", // en
-  "community.removed": "Took {name} out", // en
-  "community.upcoming": "Coming up in this community", // en
-  "community.announcementsShort": "Announcements", // en
 };

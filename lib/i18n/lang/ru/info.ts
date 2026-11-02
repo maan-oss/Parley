@@ -15,13 +15,17 @@ export const ru: Translation<typeof en> = {
   "members_other": "{count} участника",
   "members_few": "{count} участника",
   "members_many": "{count} участников",
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "membersSeeAll_one": "Показать всех: {count}",
+  "membersSeeAll_other": "Показать всех: {count}",
+  "membersSeeAll_few": "Показать всех: {count}",
+  "membersSeeAll_many": "Показать всех: {count}",
+  "membersSeeAllHint": "Поиск по имени или имени пользователя",
+  "membersSearch": "Поиск участников",
+  "membersNoMatch": "Нет участников по запросу «{query}»",
+  "membersFound_one": "Найден {count} участник",
+  "membersFound_other": "Найдено {count} участника",
+  "membersFound_few": "Найдено {count} участника",
+  "membersFound_many": "Найдено {count} участников",
   "subtitle.group_one": "Группа · {count} участник",
   "subtitle.group_other": "Группа · {count} участника",
   "subtitle.group_few": "Группа · {count} участника",
@@ -31,6 +35,7 @@ export const ru: Translation<typeof en> = {
   "subtitle.channel_few": "Канал · {count} участника",
   "subtitle.channel_many": "Канал · {count} участников",
   "partOf": "Входит в {name}",
+  "channelMembersHidden": "В канале объявлений сообщества участники видят только его администраторов, а кто ещё в нём состоит, видят только администраторы.",
   "editName": "Изменить название группы",
   "editDescription": "Изменить описание группы",
   "description.add": "Добавить описание группы",
@@ -382,6 +387,9 @@ export const ru: Translation<typeof en> = {
   "common.withMore_many": "{names} +{count}",
   "encryption.groupReactions": "Реакции",
   "encryption.groupOpen": "Пока без сквозного шифрования: фото группы, кто в ней состоит и кто её администраторы, а также какие сообщения закреплены (но не их текст).",
+  "encryption.groupStillOpen": "Не защищено сквозным шифрованием: кто состоит в группе и кто её администраторы — это нужно серверу для доставки сообщений. Фото группы, установленное до того, как фото стали шифровать, остаётся прежним, пока кто-нибудь его не изменит.",
+  "encryption.groupPhoto": "Фото группы",
+  "encryption.groupPins": "Какие сообщения закреплены и теги участников",
   "encryption.tabCode": "Код",
   "encryption.tabScan": "Сканировать",
   "encryption.qrLabel": "Ваш код безопасности с {name} в виде QR-кода",
@@ -446,8 +454,4 @@ export const ru: Translation<typeof en> = {
   "business.item.open": "Открыть: {name}",
   "business.labels": "Ярлыки",
   "business.labelsNone": "Нет",
-  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
-  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
-  "encryption.groupPhoto": "The group’s photo", // en
-  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

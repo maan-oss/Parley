@@ -214,6 +214,33 @@ export const hu: Translation<typeof en> = {
   "home.signingOut": "Kijelentkezés…",
   "home.signOutTitle": "Kijelentkezik a Parleyból?",
   "home.signOutBody": "Ez a böngésző elfelejti a csevegéseit és kulcsait. Bármikor újra bejelentkezhet.",
+  "home.signOutBodyOthers": "Ez az eszköz elfelejti a fiók csevegéseit és kulcsait. A többi itt lévő fiókja bejelentkezve marad.",
+  "accounts.title": "Fiókok",
+  "accounts.switch": "Fiókváltás",
+  "accounts.switchTo": "Váltás erre a fiókra",
+  "accounts.add": "Fiók hozzáadása",
+  "accounts.addSub": "Jelentkezzen be, vagy hozzon létre egyet. Legfeljebb {max} lehet ezen az eszközön, és ez a fiók bejelentkezve marad.",
+  "accounts.addTitle": "Fiók hozzáadása",
+  "accounts.inUse": "Használatban",
+  "accounts.unread_one": "{count} olvasatlan üzenet",
+  "accounts.unread_other": "{count} olvasatlan üzenet",
+  "accounts.othersUnread_one": "{count} olvasatlan üzenet a többi fiókjában",
+  "accounts.othersUnread_other": "{count} olvasatlan üzenet a többi fiókjában",
+  "accounts.more": "További lehetőségek: {name}",
+  "accounts.remove": "Eltávolítás erről az eszközről",
+  "accounts.removeTitle": "Eltávolítja a(z) {name} fiókot erről az eszközről?",
+  "accounts.removeBody": "Ez az eszköz elfelejti a fiók csevegéseit, kulcsait és alkalmazászárát, és az értesítései itt leállnak. A többi eszközén semmi sem változik, és bármikor újra hozzáadhatja.",
+  "accounts.removeAction": "Eltávolítás",
+  "accounts.removed": "{name} eltávolítva erről az eszközről",
+  "accounts.signOutAll": "Kijelentkezés az összes fiókból",
+  "accounts.signOutAllTitle": "Kijelentkezik az összes fiókból?",
+  "accounts.signOutAllBody": "Ez az eszköz elfelejti minden fiók csevegéseit és kulcsait. Bármikor újra bejelentkezhet.",
+  "accounts.signOutAllAction": "Kijelentkezés mindből",
+  "accounts.note": "Az értesítések minden fiókból tovább érkeznek, mindegyik a saját nevével. Minden fiók itt megtartja a saját csevegéseit, kulcsait, médiafájljait és alkalmazászárát.",
+  "accounts.holdPhone": "A váltáshoz bármikor tartsa nyomva a Beállítások gombot a fülsávon.",
+  "accounts.holdDesktop": "A váltáshoz bármikor kattintson jobb gombbal a fotójára az oldalsávon.",
+  "accounts.switching": "Váltás erre: {name}",
+  "accounts.inCall": "A fiókváltás előtt fejezze be a hívást.",
   "home.signOutAction": "Kijelentkezés",
   "home.signedInAs": "Bejelentkezve mint: {handle}",
   "account.photoUpdated": "Profilfotó frissítve",
@@ -226,6 +253,7 @@ export const hu: Translation<typeof en> = {
   "profile.editName": "Név szerkesztése",
   "profile.editAbout": "Bemutatkozás szerkesztése",
   "profile.addAbout": "Írjon egy sort magáról",
+  "profile.sealedNote": "A bemutatkozása, a fotója és a borítóképe végpontok között titkosított. Csak azok láthatják, akiket az adatvédelmi beállításai engednek.",
   "profile.hint": "A módosításhoz koppintson a nevére, a bemutatkozására vagy a borítóképére.",
   "profile.bannerUpdated": "Borítókép frissítve",
   "profile.bannerRemoved": "Borítókép eltávolítva",
@@ -566,7 +594,7 @@ export const hu: Translation<typeof en> = {
   "storage.resetUsage": "Statisztika nullázása",
   "storage.power": "Energiatakarékos mód",
   "storage.powerOff": "Ki",
-  "storage.powerOn": "On", // en
+  "storage.powerOn": "Be",
   "storage.powerAuto": "Automatikus",
   "storage.powerNote": "Leállítja a legtöbb mozgást és képet, hogy a Parley kevesebb akkumulátort használjon.",
   "storage.powerAutoNote": "Magától bekapcsol, amikor az akkumulátor {percent} alatt van, és nem töltődik.",
@@ -577,6 +605,8 @@ export const hu: Translation<typeof en> = {
   "a11y.reduceMotionSub": "A legtöbb animáció kikapcsolása",
   "a11y.highContrast": "Nagy kontraszt",
   "a11y.highContrastSub": "Erősebb keretek és szöveg",
+  "a11y.haptics": "Tapintási visszajelzés",
+  "a11y.hapticsSub": "Érezhető koppintások választáskor, küldéskor és rögzítéskor. A mozgás csökkentése ezeket bekapcsolva hagyja.",
   "a11y.textSize": "Szövegméret",
   "a11y.sizeDefault": "Alapértelmezett",
   "a11y.sizeLarger": "Nagyobb",
@@ -809,10 +839,13 @@ export const hu: Translation<typeof en> = {
   "appearance.scheduleOff": "A telefon beállítását követi",
   "appearance.darkHours": "Sötét ebben az időszakban",
   "appearance.darkFrom": "Kezdete",
-  "appearance.darkTo": "To", // en
+  "appearance.darkTo": "Vége",
   "appearance.black": "Tiszta fekete",
   "appearance.blackSub": "Valódi fekete éjszaka, kíméletesebb az OLED-képernyőknek",
   "security.notifyOn": "Értesítést kap a többi eszközén, ha a fiókjába valahol új helyről bejelentkeznek.",
+  "security.hold": "Üzenetek visszatartása új biztonsági számnál",
+  "security.holdSub": "Ha egy ellenőrzött névjegy új biztonsági számot kap, a neki szóló üzenetek várnak, amíg meg nem nézi.",
+  "security.holdNote": "A biztonsági szám akkor változik, ha valaki új telefonon vagy böngészőben jelentkezik be. Általában csak ennyi történt, de az üzenetek visszatartásával biztos lehet benne.",
   "security.alertTitle": "Új bejelentkezés a fiókjába",
   "security.alertBody": "{device}. Ha nem Ön volt, jelentkeztesse ki a Beállítások → Összekapcsolt eszközök menüpontban.",
   "security.directoryTitle": "Az Ön fiókjához egy Ön számára ismeretlen kulcs tartozik",
@@ -837,6 +870,12 @@ export const hu: Translation<typeof en> = {
   "strict.lineLinks": "No link previews, so no page is opened for a link",
   "strict.lineAlerts": "A biztonsági értesítések bekapcsolva maradnak",
   "strict.lineMedia": "Az idegenektől érkező média megvárja a koppintást",
+  "strict.lineVerified": "Az ellenőrzött névjegynek szóló üzenetek várnak, ha megváltozik a biztonsági száma",
+  "strict.lineTwoStepOn": "A kétlépcsős ellenőrzés be van kapcsolva",
+  "strict.lineTwoStepOff": "A kétlépcsős ellenőrzéshez hitelesítő alkalmazás kell",
+  "strict.setUpTwoStep": "Beállítás",
+  "strict.twoStepMissing": "A szigorú mód befejezéséhez állítsa be a kétlépcsős ellenőrzést.",
+  "strict.heldShortOn": "Be van kapcsolva, amíg a szigorú mód be van kapcsolva",
   "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
   "strict.turnOn": "Bekapcsolás",
   "strict.turnedOn": "A szigorú mód be van kapcsolva",
@@ -914,6 +953,7 @@ export const hu: Translation<typeof en> = {
   "family.teen.groups": "Ki adhatja hozzá csoportokhoz",
   "family.teen.channels": "Csatornák",
   "family.teen.meet": "Emberek keresése",
+  "family.teen.accounts": "További fiókok ezen az eszközön",
   "family.teen.profile": "Ki látja az állapotát, fényképét, bemutatkozását és utolsó megjelenését",
   "family.teen.quiet": "Csendes órák",
   "family.teen.media": "Nem a névjegyei közé tartozó emberektől érkező média",
@@ -946,7 +986,7 @@ export const hu: Translation<typeof en> = {
   "family.teen.endingSub": "Vagy hamarabb, ha {name} beleegyezik.",
   "family.teen.keep": "Felügyelet megtartása",
   "family.teen.kept": "A felügyelet marad. {name} értesült róla.",
-  "family.on": "On", // en
+  "family.on": "Be",
   "family.off": "Ki",
   "family.quiet.span": "{from} – {to}",
   "family.setBy": "Beállította: {name}",
@@ -973,6 +1013,8 @@ export const hu: Translation<typeof en> = {
   "family.parent.channelsSub": "Nyilvános csatornák követése",
   "family.parent.meet": "Emberek keresése",
   "family.parent.meetSub": "Ismeretlen emberek megtalálása, és hogy ők megtalálják",
+  "family.parent.accounts": "További fiókok",
+  "family.parent.accountsSub": "Másik Parley-fiók hozzáadása a telefonján vagy böngészőjében",
   "family.parent.profile": "Ki látja az állapotát, fényképét, bemutatkozását és utolsó megjelenését",
   "family.parent.profileContacts": "Csak a névjegyek",
   "family.parent.profileContactsSub": "Mindenki más csak a nevét látja",
@@ -982,7 +1024,7 @@ export const hu: Translation<typeof en> = {
   "family.parent.quiet": "Csendes órák",
   "family.parent.quietSub": "Ezen időpontok között nincs értesítés {name} telefonján. Az Ön hívásai továbbra is csörögnek.",
   "family.parent.quietFrom": "Kezdete",
-  "family.parent.quietTo": "To", // en
+  "family.parent.quietTo": "Vége",
   "family.parent.quietNote": "{name} saját órája szerint, bárhol is tartózkodik.",
   "family.parent.media": "Ismeretlen emberektől érkező média",
   "family.parent.mediaSub": "A nem {name} névjegyei közé tartozó emberek fényképei, videói és fájljai koppintásra várnak. Mindig bekapcsolva.",
@@ -1147,46 +1189,4 @@ export const hu: Translation<typeof en> = {
   "business.items.uploading": "Fénykép hozzáadása…",
   "business.items.full": "A katalógus megtelt ({max} termék). Egy másik hozzáadásához távolítson el egyet.",
   "business.items.photoFailed": "A fénykép hozzáadása nem sikerült. Próbáljon másikat.",
-  "profile.sealedNote": "Your about line, photo and banner are end-to-end encrypted. Only the people your privacy settings allow can see them.", // en
-  "security.hold": "Hold messages on a new safety number", // en
-  "security.holdSub": "When a contact you verified gets a new safety number, messages to them wait until you check it.", // en
-  "security.holdNote": "A safety number changes when someone signs in on a new phone or browser. Usually that’s all it is; holding your messages makes sure.", // en
-  "strict.lineVerified": "Messages to a verified contact wait if their safety number changes", // en
-  "strict.lineTwoStepOn": "Two-step verification is on", // en
-  "strict.lineTwoStepOff": "Two-step verification needs an authenticator app", // en
-  "strict.setUpTwoStep": "Set up", // en
-  "strict.twoStepMissing": "Set up two-step verification to finish strict mode.", // en
-  "strict.heldShortOn": "On while strict mode is on", // en
-  "home.signOutBodyOthers": "This device forgets this account’s chats and keys. Your other accounts here stay signed in.", // en
-  "accounts.title": "Accounts", // en
-  "accounts.switch": "Switch account", // en
-  "accounts.switchTo": "Switch to this account", // en
-  "accounts.add": "Add account", // en
-  "accounts.addSub": "Sign in or create one. Up to {max} on this device, and this one stays signed in.", // en
-  "accounts.addTitle": "Add account", // en
-  "accounts.inUse": "In use", // en
-  "accounts.unread_one": "{count} unread message", // en
-  "accounts.unread_other": "{count} unread messages", // en
-  "accounts.othersUnread_one": "{count} unread message in your other accounts", // en
-  "accounts.othersUnread_other": "{count} unread messages in your other accounts", // en
-  "accounts.more": "More for {name}", // en
-  "accounts.remove": "Remove from this device", // en
-  "accounts.removeTitle": "Remove {name} from this device?", // en
-  "accounts.removeBody": "This device forgets its chats, keys and app lock, and its alerts stop here. Nothing changes on your other devices, and you can add it again any time.", // en
-  "accounts.removeAction": "Remove", // en
-  "accounts.removed": "{name} removed from this device", // en
-  "accounts.signOutAll": "Sign out of all accounts", // en
-  "accounts.signOutAllTitle": "Sign out of all accounts?", // en
-  "accounts.signOutAllBody": "This device forgets every account’s chats and keys. You can sign in again any time.", // en
-  "accounts.signOutAllAction": "Sign out of all", // en
-  "accounts.note": "Alerts keep coming from every account, each one named. Each account keeps its own chats, keys, media and app lock here.", // en
-  "accounts.holdPhone": "Touch and hold Settings in the tab bar to switch at any time.", // en
-  "accounts.holdDesktop": "Right-click your photo in the sidebar to switch at any time.", // en
-  "accounts.switching": "Switching to {name}", // en
-  "accounts.inCall": "End the call before switching accounts.", // en
-  "family.teen.accounts": "Other accounts on this device", // en
-  "family.parent.accounts": "Other accounts", // en
-  "family.parent.accountsSub": "Adding another Parley account on their phone or browser", // en
-  "a11y.haptics": "Haptics", // en
-  "a11y.hapticsSub": "Taps you can feel as you choose, send and record. Reduce motion leaves them on.", // en
 };

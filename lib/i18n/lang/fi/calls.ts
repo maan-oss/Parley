@@ -81,6 +81,8 @@ export const fi: Translation<typeof en> = {
   "notice.left": "{name} poistui",
   "notice.hand": "{name} nosti kätensä",
   "notice.mutedYou": "{name} mykisti sinut",
+  "notice.loweredYou": "{name} laski kätesi",
+  "notice.loweredYouLine": "Kätesi laskettiin",
   "tile.mute": "Mykistä {name}",
   "tile.message": "Lähetä viesti: {name}",
   "participants.open": "Osallistujat",
@@ -187,6 +189,24 @@ export const fi: Translation<typeof en> = {
   "request.approveName": "Päästä sisään: {name}",
   "request.denyName": "Älä päästä sisään: {name}",
   "request.approveAll": "Hyväksy kaikki",
+  "request.admitAll_one": "Päästä {count} sisään",
+  "request.admitAll_other": "Päästä kaikki {count} sisään",
+  "request.admitted_one": "{count} henkilö päästettiin sisään",
+  "request.admitted_other": "{count} henkilöä päästettiin sisään",
+  "lock.title": "Lukitse tämä puhelu",
+  "lock.sub": "Kukaan uusi ei voi liittyä eikä pyytää liittymistä. Odottavat voidaan silti päästää sisään.",
+  "lock.on": "Puhelu lukittu",
+  "lock.onLine": "Kukaan uusi ei voi liittyä",
+  "lock.unlock": "Avaa lukitus",
+  "lock.done": "Puhelu lukittu. Kukaan uusi ei voi liittyä.",
+  "lock.undone": "Puhelun lukitus avattu",
+  "guestCheck.open": "Tarkista nimi",
+  "guestCheck.openName": "Tarkista henkilön {name} nimi",
+  "guestCheck.title": "Tarkista {name}",
+  "guestCheck.typed": "Nimi, jonka hän kirjoitti",
+  "guestCheck.none": "Vierailla ei ole Parley-tiliä, joten kukaan ei ole tarkistanut tätä nimeä. Päästä hänet sisään, jos tiedätte, kuka hän on.",
+  "guestCheck.lookalike": "Tämä näyttää henkilöltä {contact}, jonka tunnette Parleyssa. Hän liittyisi omalla tilillään, ei vieraana. Varmista asia häneltä, ennen kuin päästätte tämän henkilön sisään.",
+  "guestCheck.mixed": "Tässä nimessä on kirjaimia eri aakkosista, minkä vuoksi nimi voi näyttää toiselta nimeltä.",
   "request.more_one": "{count} muu odottaa",
   "request.more_other": "{count} muuta odottaa",
   "participants.waiting": "Odottaa liittymistä",
@@ -260,6 +280,7 @@ export const fi: Translation<typeof en> = {
   "control.speakerOn": "Ota kaiutin käyttöön",
   "control.speakerOff": "Poista kaiutin käytöstä",
   "control.pip": "Kuva kuvassa",
+  "pip.close": "Sulje kuva kuvassa",
   "control.shareScreen": "Jaa näyttö",
   "control.stopSharing": "Lopeta jakaminen",
   "control.cancel": "Peru puhelu",
@@ -290,6 +311,43 @@ export const fi: Translation<typeof en> = {
   "link.voiceTitle": "Äänipuhelun linkki",
   "link.explain_one": "Kuka tahansa Parleyyn kirjautunut, jolla on linkki, voi liittyä puheluun. Puheluun mahtuu kerrallaan enintään {count} henkilö. Linkki toimii 24 tuntia tai kunnes peruutatte sen.",
   "link.explain_other": "Kuka tahansa Parleyyn kirjautunut, jolla on linkki, voi liittyä puheluun. Puheluun mahtuu kerrallaan enintään {count} henkilöä. Linkki toimii 24 tuntia tai kunnes peruutatte sen.",
+  "link.explainChoose_one": "Kuka tahansa, jolla on linkki, voi liittyä puheluun, enintään {count} henkilö kerrallaan. Linkki toimii valitsemanne ajan tai kunnes perutte sen.",
+  "link.explainChoose_other": "Kuka tahansa, jolla on linkki, voi liittyä puheluun, enintään {count} henkilöä kerrallaan. Linkki toimii valitsemanne ajan tai kunnes perutte sen.",
+  "link.lasts": "Voimassa",
+  "link.lastsDay": "1 päivä",
+  "link.lastsWeek": "1 viikko",
+  "link.lastsUntil": "Tiettyyn päivään asti",
+  "link.lastsScheduled": "Linkki toimii vielä muutaman tunnin puhelun jälkeen valinnastanne riippumatta.",
+  "link.schedule": "Ajasta puhelu",
+  "link.scheduleSub": "Aseta alkamisaika. Saatte muistutuksen, ja kuka tahansa linkin saanut voi lisätä puhelun kalenteriinsa.",
+  "link.remindLabel": "Muistuta minua",
+  "link.startPast": "Tämä ajankohta on jo mennyt. Valitse myöhempi.",
+  "link.createScheduled": "Luo ajastettu linkki",
+  "link.statusStopped": "Vanhentunut. Se ei enää toimi.",
+  "link.statusWorksOn_one": "Voimassa {date} klo {time} asti, enintään {count} henkilö",
+  "link.statusWorksOn_other": "Voimassa {date} klo {time} asti, enintään {count} henkilöä",
+  "link.detailWorksOn": "voimassa {date} asti",
+  "link.detailStarts": "alkaa {when}",
+  "link.startsAt": "Puhelu alkaa",
+  "link.startedAt": "Puhelu alkoi",
+  "link.calendarVideo": "Parley-videopuhelu henkilön {name} kanssa",
+  "link.calendarVoice": "Parley-äänipuhelu henkilön {name} kanssa",
+  "link.calendarVideoMine": "Parley-videopuhelu",
+  "link.calendarVoiceMine": "Parley-äänipuhelu",
+  "link.calendarNote": "Liity puheluun puhelulinkistä, kun on aika.",
+  "link.calendarPrivacy": "Kalenteriin lisääminen lähettää puhelun ajan sekä linkin, jos tällä laitteella on se, valitsemaanne kalenteriin. Muistutus pysyy Parleyssa, salattuna vain omille laitteillenne.",
+  "link.remindVideo": "Henkilön {name} videopuhelu",
+  "link.remindVoice": "Henkilön {name} äänipuhelu",
+  "link.remindMineVideo": "Videopuhelunne",
+  "link.remindMineVoice": "Äänipuhelunne",
+  "lobby.noteVoiceOn": "Liitytte mikrofoni päällä. Linkki toimii {date} klo {time} asti.",
+  "lobby.noteVideoOn": "Liitytte mikrofoni ja kamera päällä. Linkki toimii {date} klo {time} asti.",
+  "lobby.expiredAny": "Tämä linkki ei enää toimi. Pyydä henkilöltä {name} uusi.",
+  "lobby.expiredAnyAnon": "Tämä linkki ei enää toimi. Pyydä uusi lähettäjältä.",
+  "lobby.startsTitle": "Puhelu alkaa",
+  "lobby.startsSoon": "Voitte liittyä nyt ja odottaa muita.",
+  "lobby.locked": "{name} on lukinnut tämän puhelun. Kukaan uusi ei voi liittyä juuri nyt.",
+  "lobby.joinNow": "Liity nyt",
   "link.create": "Luo linkki",
   "link.creating": "Luodaan…",
   "link.copied": "Linkki kopioitu",
@@ -539,62 +597,4 @@ export const fi: Translation<typeof en> = {
   "native.ongoingVoice": "Käynnissä oleva äänipuhelu",
   "native.ongoingVideo": "Käynnissä oleva videopuhelu",
   "native.channel": "Käynnissä olevat puhelut",
-  "notice.loweredYou": "{name} lowered your hand", // en
-  "notice.loweredYouLine": "Lowered your hand", // en
-  "request.admitAll_one": "Let {count} in", // en
-  "request.admitAll_other": "Let all {count} in", // en
-  "request.admitted_one": "Let {count} person in", // en
-  "request.admitted_other": "Let {count} people in", // en
-  "lock.title": "Lock this call", // en
-  "lock.sub": "Nobody new can join or ask to join. People waiting can still be let in.", // en
-  "lock.on": "Call locked", // en
-  "lock.onLine": "Nobody new can join", // en
-  "lock.unlock": "Unlock", // en
-  "lock.done": "Call locked. Nobody new can join.", // en
-  "lock.undone": "Call unlocked", // en
-  "guestCheck.open": "Check name", // en
-  "guestCheck.openName": "Check {name}’s name", // en
-  "guestCheck.title": "Check {name}", // en
-  "guestCheck.typed": "Name they typed", // en
-  "guestCheck.none": "Guests have no Parley account, so nobody has checked this name. Let them in if you know who they are.", // en
-  "guestCheck.lookalike": "This looks like {contact}, someone you know on Parley. They would join with their own account, not as a guest. Check with them before you let this person in.", // en
-  "guestCheck.mixed": "This name mixes letters from different alphabets, which can make one name look like another.", // en
-  "link.explainChoose_one": "Anyone who has the link can join the call, up to {count} person at a time. It works for as long as you choose, or until you revoke it.", // en
-  "link.explainChoose_other": "Anyone who has the link can join the call, up to {count} people at a time. It works for as long as you choose, or until you revoke it.", // en
-  "link.lasts": "Works for", // en
-  "link.lastsDay": "1 day", // en
-  "link.lastsWeek": "1 week", // en
-  "link.lastsUntil": "Until a date", // en
-  "link.lastsScheduled": "It keeps working until a few hours after the call, whatever you pick.", // en
-  "link.schedule": "Schedule the call", // en
-  "link.scheduleSub": "Set when it starts. You get a reminder, and anyone with the link can add it to their calendar.", // en
-  "link.remindLabel": "Remind me", // en
-  "link.startPast": "That time has passed. Pick a later one.", // en
-  "link.createScheduled": "Create scheduled link", // en
-  "link.statusStopped": "Expired. It doesn’t work anymore.", // en
-  "link.statusWorksOn_one": "Works until {date}, {time}, up to {count} person", // en
-  "link.statusWorksOn_other": "Works until {date}, {time}, up to {count} people", // en
-  "link.detailWorksOn": "works until {date}", // en
-  "link.detailStarts": "starts {when}", // en
-  "link.startsAt": "Call starts", // en
-  "link.startedAt": "Call started", // en
-  "link.calendarVideo": "Parley video call with {name}", // en
-  "link.calendarVoice": "Parley voice call with {name}", // en
-  "link.calendarVideoMine": "Parley video call", // en
-  "link.calendarVoiceMine": "Parley voice call", // en
-  "link.calendarNote": "Join from the call link when it’s time.", // en
-  "link.calendarPrivacy": "Add to calendar sends the call’s time, and its link when this device has it, to the calendar you pick. The reminder stays in Parley, sealed for your own devices.", // en
-  "link.remindVideo": "{name}’s video call", // en
-  "link.remindVoice": "{name}’s voice call", // en
-  "link.remindMineVideo": "Your video call", // en
-  "link.remindMineVoice": "Your voice call", // en
-  "lobby.noteVoiceOn": "You’ll join with your microphone on. The link works until {date}, {time}.", // en
-  "lobby.noteVideoOn": "You’ll join with your microphone and camera on. The link works until {date}, {time}.", // en
-  "lobby.expiredAny": "This link has stopped working. Ask {name} for a new one.", // en
-  "lobby.expiredAnyAnon": "This link has stopped working. Ask whoever sent it for a new one.", // en
-  "lobby.startsTitle": "Call starts", // en
-  "lobby.startsSoon": "You can join now and wait for the others.", // en
-  "lobby.locked": "{name} has locked this call. Nobody new can join right now.", // en
-  "lobby.joinNow": "Join now", // en
-  "pip.close": "Close picture in picture", // en
 };

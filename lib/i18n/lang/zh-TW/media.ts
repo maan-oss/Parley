@@ -51,6 +51,10 @@ export const zhTW: Translation<typeof en> = {
   "videoSend.label": "傳送影片",
   "videoSend.preview": "你要傳送的影片",
   "videoSend.close": "不傳送這部影片",
+  "videoSend.gif": "以 GIF 傳送",
+  "videoSend.gifOn": "將以 GIF 傳送：無聲、循環播放",
+  "loadGif": "載入 GIF",
+  "openGif": "開啟 GIF",
   "editor.originalNoEdits": "「傳送原始檔案」會依拍攝時的樣子傳送照片，不包含你的編輯。",
   "editor.addText": "新增文字",
   "editor.draw": "畫筆",
@@ -332,17 +336,13 @@ export const zhTW: Translation<typeof en> = {
   "scan.reading": "正在辨識文字…",
   "scan.skipReading": "略過文字辨識",
   "viewer.playMotion": "播放動態",
-  "videoSend.gif": "Send as GIF", // en
-  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
-  "loadGif": "Load GIF", // en
-  "openGif": "Open GIF", // en
-  "viewer.saveMenu": "Save", // en
-  "viewer.saveMotionVideo": "Save as video", // en
-  "editor.motionLabel": "Send with motion", // en
-  "editor.motionOn": "Motion", // en
-  "editor.motionStill": "Still", // en
-  "editor.motionOnHint": "The few seconds around the photo go with it. Tap to send the photo only.", // en
-  "editor.motionOffHint": "Only the photo goes. Tap to send its motion too.", // en
-  "editor.coverFrame": "Photo from the motion", // en
-  "editor.coverCamera": "The photo the camera took", // en
+  "viewer.saveMenu": "儲存",
+  "viewer.saveMotionVideo": "儲存為影片",
+  "editor.motionLabel": "連同動態傳送",
+  "editor.motionOn": "動態",
+  "editor.motionStill": "靜態",
+  "editor.motionOnHint": "照片前後的幾秒鐘會一起傳送。點一下即可只傳送照片。",
+  "editor.motionOffHint": "只傳送照片。點一下即可連同動態一起傳送。",
+  "editor.coverFrame": "動態中的一格畫面",
+  "editor.coverCamera": "相機拍攝的照片",
 };

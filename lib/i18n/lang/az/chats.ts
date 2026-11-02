@@ -184,6 +184,12 @@ export const az: Translation<typeof en> = {
   "nav.newChat": "Yeni söhbət başlayın",
   "connection.connecting": "Qoşulur…",
   "connection.waiting": "Şəbəkə gözlənilir",
+  "connection.queued_one": "{count} göndəriləcək",
+  "connection.queued_other": "{count} göndəriləcək",
+  "waiting.title": "Göndərilməyi gözləyənlər",
+  "waiting.note": "Bunlar Parley şəbəkəyə çıxa bildiyi anda özləri və bu ardıcıllıqla göndərilir. Şəkillər, səsli mesajlar və fayllar bu cihazda şifrələnmiş şəkildə gözləyir.",
+  "waiting.none": "Hər şey göndərildi.",
+  "waiting.clock": "Gözləyir",
   "connection.back": "Qoşuldu",
   "update.ready": "Yeniləmə hazırdır",
   "update.restart": "Yenidən başladın",
@@ -204,6 +210,7 @@ export const az: Translation<typeof en> = {
   "alert.newMessage": "Yeni mesaj",
   "alert.mentioned": "{name} sizi {chat} söhbətində qeyd etdi",
   "alert.fromSender": "{name}: {text}", // en
+  "alert.forAccount": "{title} · {account}", // en
   "refreshed": "Hər şey yenidir",
   "search.archived": "Arxivlənmiş söhbətlərdə axtarın",
   "search.messages": "Mesajlar",
@@ -341,11 +348,4 @@ export const az: Translation<typeof en> = {
   "labels.none": "Hələ etiketiniz yoxdur. Etiket yaradın, sonra onu bu söhbətə əlavə edin.",
   "labels.new": "Yeni etiket",
   "labels.saved": "Etiketlər yadda saxlanıldı",
-  "alert.forAccount": "{title} · {account}", // en
-  "connection.queued_one": "{count} to send", // en
-  "connection.queued_other": "{count} to send", // en
-  "waiting.title": "Waiting to send", // en
-  "waiting.note": "These go by themselves, in this order, as soon as Parley can reach the network. Photos, voice messages and files wait sealed on this device.", // en
-  "waiting.none": "Everything has been sent.", // en
-  "waiting.clock": "Waiting", // en
 };

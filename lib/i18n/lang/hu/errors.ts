@@ -52,6 +52,9 @@ export const hu: Translation<typeof en> = {
   "meet.translateUnknown": "A Parley nem tudta megállapítani, milyen nyelven van ez az üzenet.",
   "meet.translateNotHere": "Ez az eszköz még nem tudja lefordítani ennek az üzenetnek a nyelvét.",
   "network": "Valami hiba történt. Ellenőrizze a kapcsolatot, és próbálja újra.",
+  "accounts.limit": "Ezen az eszközön már {max} fiók van. Távolítson el egyet, ha másikat szeretne hozzáadni.",
+  "accounts.family": "A családi szabályok nem engedélyeznek további fiókokat ezen az eszközön.",
+  "accounts.notHere": "Ez a fiók már nincs bejelentkezve ezen az eszközön.",
   "auth.nameMissing": "Adja meg a nevét.",
   "auth.handleInvalid": "A felhasználónév 3–24 betűből, számból, pontból vagy aláhúzásjelből állhat.",
   "auth.passwordShort": "A jelszava legalább {min} karakterből álljon.",
@@ -127,6 +130,10 @@ export const hu: Translation<typeof en> = {
   "calls.removedFromCall": "Eltávolították Önt ebből a hívásból.",
   "calls.waitApproval": "Várakozás, hogy a házigazda beengedje.",
   "calls.lobbyFull": "Túl sokan várnak arra, hogy csatlakozzanak ehhez a híváshoz. Próbálja újra később.",
+  "calls.roomLocked": "A házigazda zárolta ezt a hívást. Jelenleg új résztvevő nem csatlakozhat.",
+  "calls.onlyCreatorLocks": "Csak az zárolhatja a hívást, aki a hivatkozást létrehozta.",
+  "calls.badStart": "Válasszon mostantól számított időpontot, két éven belül.",
+  "calls.badExpiry": "Válasszon olyan dátumot, amely még nem telt el.",
   "calls.guestSignedIn": "Be van jelentkezve a Parleyba. Inkább a fiókjával csatlakozzon.",
   "calls.guestName": "A csatlakozáshoz írja be a nevét.",
   "calls.reasonEmpty": "Először mondja el vagy írja be, miért hív.",
@@ -253,6 +260,13 @@ export const hu: Translation<typeof en> = {
   "media.uploadEmpty": "Ez a fájl üres.",
   "media.uploadFailed": "A feltöltés nem fejeződött be. Ellenőrizze a kapcsolatot, és próbálja újra.",
   "media.uploadCancelled": "A feltöltés megszakítva.",
+  "media.keptGone": "Ez a fájl már nincs ezen az eszközön, ezért nem küldhető el. Törölje, és küldje el újra.",
+  "media.fileOverLimit": "Files up to {gb} GB.", // en
+  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
+  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
+  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
+  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
+  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
   "media.micDenied": "A Parley nem használhatja a mikrofont. A böngésző beállításaiban engedélyezze ehhez a webhelyhez, majd próbálja újra.",
   "media.micMissing": "Nem található mikrofon. Csatlakoztasson egyet, és próbálja újra.",
   "media.micUnsupported": "Ez a böngésző itt nem tud hangot rögzíteni. A hangüzenetekhez biztonságos (HTTPS) kapcsolat szükséges.",
@@ -316,6 +330,12 @@ export const hu: Translation<typeof en> = {
   "community.joinFirst": "Először csatlakozzon a közösséghez.",
   "community.nameMissing": "Adjon nevet a közösségnek.",
   "community.gone": "Ez a közösség már nem létezik.",
+  "community.private": "Ez a közösség privát. Kérje meg valamelyik adminisztrátorát, hogy adja hozzá.",
+  "community.adminsOnly": "Ezt csak a közösség adminisztrátorai tehetik meg.",
+  "community.groupGone": "Ez a csoport már nem létezik.",
+  "community.groupAdminOnly": "Csak olyan csoportokat adhat hozzá, amelyeknek adminisztrátora.",
+  "community.inAnother": "Ez a csoport már egy másik közösségben van.",
+  "community.groupsFull": "Egy közösség legfeljebb {max} csoportot tartalmazhat.",
   "broadcast.cantSave": "Ezt a műsorszóró-listát nem lehet menteni.",
   "broadcast.nameMissing": "Adjon nevet a műsorszóró-listának.",
   "broadcast.pickSomeone": "Válasszon legalább egy személyt.",
@@ -433,27 +453,7 @@ export const hu: Translation<typeof en> = {
   "business.labelsTooMany": "Legfeljebb {max} címkéje lehet.",
   "business.labelUnavailable": "A címke mentése nem sikerült. Ellenőrizze a nevét.",
   "business.quickRepliesInvalid": "A gyors válaszok mentése nem sikerült. Mindegyiknek külön rövidítés és némi szöveg kell.",
-  "calls.roomLocked": "The host has locked this call. Nobody new can join it right now.", // en
-  "calls.onlyCreatorLocks": "Only the person who made this link can lock its call.", // en
-  "calls.badStart": "Pick a time from now on, within two years.", // en
-  "calls.badExpiry": "Pick a date that hasn’t passed.", // en
-  "community.private": "This community is private. Ask one of its admins to add you.", // en
-  "community.adminsOnly": "Only the community’s admins can do that.", // en
-  "community.groupGone": "That group no longer exists.", // en
-  "community.groupAdminOnly": "You can add groups you’re an admin of.", // en
-  "community.inAnother": "That group is already in another community.", // en
-  "community.groupsFull": "A community can hold up to {max} groups.", // en
-  "profile.keyChanged": "Your profile changed on another device just now. Try again.", // en
-  "profile.locked": "This device can’t open your profile yet. Open Parley on one of your other devices, then try again.", // en
-  "e2e.keyHeld": "Waiting: their safety number changed. Check it, or choose Send anyway.", // en
-  "accounts.limit": "This device already has {max} accounts. Remove one to add another.", // en
-  "accounts.family": "Family rules don’t allow other accounts on this device.", // en
-  "accounts.notHere": "That account isn’t signed in on this device any more.", // en
-  "media.keptGone": "This file is no longer on this device, so it can’t be sent. Delete it and send it again.", // en
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "profile.keyChanged": "A profilja épp most változott egy másik eszközön. Próbálja újra.",
+  "profile.locked": "Ez az eszköz még nem tudja megnyitni a profilját. Nyissa meg a Parleyt valamelyik másik eszközén, majd próbálja újra.",
+  "e2e.keyHeld": "Várakozik: megváltozott a biztonsági számuk. Ellenőrizze, vagy válassza a Küldés mindenképp lehetőséget.",
 };

@@ -31,6 +31,13 @@ export const si: Translation<typeof en> = {
   "community.about": "එය කුමක් ගැනද? (අනිවාර්ය නොවේ)",
   "community.description": "විස්තරය",
   "community.note": "ඔබ එහි පරිපාලක වේ. එහි නිවේදන නාලිකාවට පරිපාලකයින්ට පමණක් පළ කළ හැක.",
+  "community.listed": "“සොයා ගන්න” හි පෙන්වන්න",
+  "community.listedOff": "පෞද්ගලිකයි. ඔබ එක් කරන අයට පමණක් එක් විය හැක, එහි නම සහ විස්තරය අගින් අගටම සංකේතනය කර ඇත.",
+  "community.listedOn": "ඕනෑම කෙනෙකුට එය සොයාගෙන එක් විය හැක, එබැවින් එහි නම සහ විස්තරය සංකේතනය කර නැත.",
+  "community.sealedName": "ප්‍රජාව",
+  "community.privateNote": "පෞද්ගලිකයි · අගින් අගටම සංකේතනය කර ඇත",
+  "community.addMembers": "සාමාජිකයින් එක් කරන්න",
+  "community.addMembersSub": "නිවේදනවල තොරතුරු වලින්",
   "community.create": "ප්‍රජාව සාදන්න",
   "community.ready": "{name} සූදානම්",
   "community.yours": "ඔබේ ප්‍රජාවන්",
@@ -56,6 +63,25 @@ export const si: Translation<typeof en> = {
   "community.leave": "ඉවත් වන්න",
   "community.leaveTitle": "ප්‍රජාවෙන් ඉවත් වන්න",
   "community.join": "ප්‍රජාවට එක්වන්න",
+  "community.edit": "ප්‍රජාව සංස්කරණය කරන්න",
+  "community.saving": "සුරකිමින්…",
+  "community.saved": "ප්‍රජාව යාවත්කාලීන කළා",
+  "community.noKey": "මෙම උපාංගයට තවමත් ප්‍රජාවේ යතුර විවෘත කළ නොහැක. ප්‍රජාවේ නිවේදන විවෘත කර, නැවත උත්සාහ කරන්න.",
+  "community.manage": "ග්‍රූප් කළමනාකරණය කරන්න",
+  "community.manageSub": "ඔබ පරිපාලකයා වන ග්‍රූප් එක් කරන්න, නැතහොත් ග්‍රූප් ඉවත් කරන්න",
+  "community.manageNote": "ග්‍රූප් එකක් ප්‍රජාවට එක් වූ විට හෝ හැරගිය විට එහි සාමාජිකයින්ට පේළියක් පෙනේ. ප්‍රජාවට ඔවුන් තමන්ම එක් වේ.",
+  "community.inThis_one": "මෙම ප්‍රජාවේ ග්‍රූප් {count} ක්",
+  "community.inThis_other": "මෙම ප්‍රජාවේ ග්‍රූප් {count} ක්",
+  "community.yourGroups": "ඔබට එක් කළ හැකි ඔබේ ග්‍රූප්",
+  "community.noneToAdd": "ඔබ පරිපාලකයා වන, කිසිදු ප්‍රජාවක නොමැති ග්‍රූප් මෙහි පෙනේ.",
+  "community.add": "එක් කරන්න",
+  "community.remove": "ඉවත් කරන්න",
+  "community.addName": "{name} ප්‍රජාවට එක් කරන්න",
+  "community.removeName": "{name} ප්‍රජාවෙන් ඉවත් කරන්න",
+  "community.added": "{name} එක් කළා",
+  "community.removed": "{name} ඉවත් කළා",
+  "community.upcoming": "මෙම ප්‍රජාවේ ඉදිරියේදී",
+  "community.announcementsShort": "නිවේදන",
   "admin.nameRequired": "ග්‍රූප් එකකට නමක් අවශ්‍යයි.",
   "admin.editInfo": "ග්‍රූප් තොරතුරු සංස්කරණය කරන්න",
   "admin.editInfoText": "ග්‍රූප් එකේ නම, විස්තරය සහ ඡායාරූපය වෙනස් කරන්න.",
@@ -118,7 +144,7 @@ export const si: Translation<typeof en> = {
   "refused.sent": "ආරාධනා සබැඳිය යැව්වා",
   "refused.sentTo_one": "ආරාධනා සබැඳිය පුද්ගලයින් {count} දෙනෙකුට යැව්වා",
   "refused.sentTo_other": "ආරාධනා සබැඳිය පුද්ගලයින් {count} දෙනෙකුට යැව්වා",
-  "refused.ok": "OK", // en
+  "refused.ok": "හරි",
   "broadcast.recipients_one": "ලබන්නන් {count}",
   "broadcast.recipients_other": "ලබන්නන් {count}",
   "broadcast.separator": ", ", // en
@@ -186,30 +212,4 @@ export const si: Translation<typeof en> = {
   "safety.stay": "රැඳී සිටින්න",
   "safety.quiet": "ඔබ තෝරන තුරු එහි පණිවිඩ සැඟවී පවතින අතර එය ශබ්දයක් නොකරයි.",
   "safety.left": "ඔබ ග්‍රූප් එකෙන් ඉවත් වුණා",
-  "community.listed": "List in Discover", // en
-  "community.listedOff": "Private. Only people you add can join, and its name and description are end-to-end encrypted.", // en
-  "community.listedOn": "Anyone can find and join it, so its name and description aren’t encrypted.", // en
-  "community.sealedName": "Community", // en
-  "community.privateNote": "Private · end-to-end encrypted", // en
-  "community.addMembers": "Add members", // en
-  "community.addMembersSub": "From the announcements’ info", // en
-  "community.edit": "Edit community", // en
-  "community.saving": "Saving…", // en
-  "community.saved": "Community updated", // en
-  "community.noKey": "This device can’t open the community’s key yet. Open the community’s announcements, then try again.", // en
-  "community.manage": "Manage groups", // en
-  "community.manageSub": "Add groups you’re an admin of, or take groups out", // en
-  "community.manageNote": "A group’s members see a line when it joins or leaves the community. They join the community themselves.", // en
-  "community.inThis_one": "{count} group in this community", // en
-  "community.inThis_other": "{count} groups in this community", // en
-  "community.yourGroups": "Your groups you can add", // en
-  "community.noneToAdd": "Groups you’re an admin of that aren’t in a community show here.", // en
-  "community.add": "Add", // en
-  "community.remove": "Remove", // en
-  "community.addName": "Add {name} to the community", // en
-  "community.removeName": "Take {name} out of the community", // en
-  "community.added": "Added {name}", // en
-  "community.removed": "Took {name} out", // en
-  "community.upcoming": "Coming up in this community", // en
-  "community.announcementsShort": "Announcements", // en
 };

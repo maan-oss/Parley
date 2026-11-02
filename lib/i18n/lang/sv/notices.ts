@@ -9,6 +9,10 @@ export const sv: Translation<typeof en> = {
   "addedYouTo": "{who} lade till er",
   "joinedByLink": "{who} gick med via en inbjudningslänk",
   "joinedByLinkYou": "Ni gick med via en inbjudningslänk",
+  "communityAdded": "{who} lade till den här gruppen i gemenskapen ”{name}”",
+  "communityAddedYou": "Ni lade till den här gruppen i gemenskapen ”{name}”",
+  "communityRemoved": "{who} tog bort den här gruppen från gemenskapen ”{name}”",
+  "communityRemovedYou": "Ni tog bort den här gruppen från gemenskapen ”{name}”",
   "left": "{who} lämnade",
   "leftYou": "Ni lämnade",
   "removed": "{who} tog bort {them}",
@@ -99,8 +103,4 @@ export const sv: Translation<typeof en> = {
   "family.endKeptTeen": "Ni valde att behålla tillsynen, och {parent} fick veta det",
   "family.ended": "Tillsynen över kontot som tillhör {teen} har avslutats. Inställningarna kan nu återigen ändras av personen själv.",
   "family.endedTeen": "Tillsynen från {parent} har avslutats. Era inställningar kan ni själva ändra igen.",
-  "communityAdded": "{who} added this group to the community “{name}”", // en
-  "communityAddedYou": "You added this group to the community “{name}”", // en
-  "communityRemoved": "{who} removed this group from the community “{name}”", // en
-  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

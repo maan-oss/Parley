@@ -81,6 +81,8 @@ export const sw: Translation<typeof en> = {
   "notice.left": "{name} ameondoka",
   "notice.hand": "{name} ameinua mkono",
   "notice.mutedYou": "{name} amezima sauti yako",
+  "notice.loweredYou": "{name} ameshusha mkono wako",
+  "notice.loweredYouLine": "Ameshusha mkono wako",
   "tile.mute": "Zima sauti ya {name}",
   "tile.message": "Tuma ujumbe kwa {name}",
   "participants.open": "Washiriki",
@@ -187,6 +189,24 @@ export const sw: Translation<typeof en> = {
   "request.approveName": "Mruhusu {name} aingie",
   "request.denyName": "Usimruhusu {name} aingie",
   "request.approveAll": "Idhinisha wote",
+  "request.admitAll_one": "Mruhusu {count} aingie",
+  "request.admitAll_other": "Waruhusu wote {count} waingie",
+  "request.admitted_one": "Mtu {count} ameruhusiwa kuingia",
+  "request.admitted_other": "Watu {count} wameruhusiwa kuingia",
+  "lock.title": "Funga simu hii",
+  "lock.sub": "Hakuna mtu mpya anayeweza kujiunga wala kuomba kujiunga. Wanaosubiri bado wanaweza kuruhusiwa kuingia.",
+  "lock.on": "Simu imefungwa",
+  "lock.onLine": "Hakuna mtu mpya anayeweza kujiunga",
+  "lock.unlock": "Fungua",
+  "lock.done": "Simu imefungwa. Hakuna mtu mpya anayeweza kujiunga.",
+  "lock.undone": "Simu imefunguliwa",
+  "guestCheck.open": "Kagua jina",
+  "guestCheck.openName": "Kagua jina la {name}",
+  "guestCheck.title": "Kagua {name}",
+  "guestCheck.typed": "Jina walilolichapa",
+  "guestCheck.none": "Wageni hawana akaunti ya Parley, kwa hivyo hakuna aliyekagua jina hili. Waruhusu waingie ikiwa unajua ni nani.",
+  "guestCheck.lookalike": "Hii inaonekana kama {contact}, mtu unayemjua kwenye Parley. Angejiunga na akaunti yake mwenyewe, si kama mgeni. Thibitisha naye kabla ya kumruhusu mtu huyu aingie.",
+  "guestCheck.mixed": "Jina hili linachanganya herufi kutoka alfabeti tofauti, jambo linaloweza kufanya jina moja lionekane kama lingine.",
   "request.more_one": "Mtu {count} zaidi anasubiri",
   "request.more_other": "Watu {count} zaidi wanasubiri",
   "participants.waiting": "Wanaosubiri kujiunga",
@@ -260,6 +280,7 @@ export const sw: Translation<typeof en> = {
   "control.speakerOn": "Washa spika",
   "control.speakerOff": "Zima spika",
   "control.pip": "Picha ndani ya picha",
+  "pip.close": "Funga picha ndani ya picha",
   "control.shareScreen": "Shiriki skrini",
   "control.stopSharing": "Acha kushiriki",
   "control.cancel": "Ghairi simu",
@@ -290,6 +311,43 @@ export const sw: Translation<typeof en> = {
   "link.voiceTitle": "Kiungo cha simu ya sauti",
   "link.explain_one": "Yeyote aliyeingia kwenye Parley mwenye kiungo anaweza kujiunga na simu, hadi mtu {count} kwa wakati mmoja. Kinafanya kazi kwa saa 24, au hadi ukibatilishe.",
   "link.explain_other": "Yeyote aliyeingia kwenye Parley mwenye kiungo anaweza kujiunga na simu, hadi watu {count} kwa wakati mmoja. Kinafanya kazi kwa saa 24, au hadi ukibatilishe.",
+  "link.explainChoose_one": "Yeyote mwenye kiungo anaweza kujiunga na simu, hadi mtu {count} kwa wakati mmoja. Kinafanya kazi kwa muda utakaochagua, au hadi utakapokibatilisha.",
+  "link.explainChoose_other": "Yeyote mwenye kiungo anaweza kujiunga na simu, hadi watu {count} kwa wakati mmoja. Kinafanya kazi kwa muda utakaochagua, au hadi utakapokibatilisha.",
+  "link.lasts": "Kinafanya kazi kwa",
+  "link.lastsDay": "Siku 1",
+  "link.lastsWeek": "Wiki 1",
+  "link.lastsUntil": "Hadi tarehe fulani",
+  "link.lastsScheduled": "Kinaendelea kufanya kazi hadi saa chache baada ya simu, bila kujali unachochagua.",
+  "link.schedule": "Panga simu",
+  "link.scheduleSub": "Weka itaanza lini. Utapata kikumbusho, na yeyote mwenye kiungo anaweza kukiongeza kwenye kalenda yake.",
+  "link.remindLabel": "Nikumbushe",
+  "link.startPast": "Muda huo umepita. Chagua wa baadaye.",
+  "link.createScheduled": "Unda kiungo kilichopangwa",
+  "link.statusStopped": "Kimeisha muda. Hakifanyi kazi tena.",
+  "link.statusWorksOn_one": "Kinafanya kazi hadi {date}, {time}, hadi mtu {count}",
+  "link.statusWorksOn_other": "Kinafanya kazi hadi {date}, {time}, hadi watu {count}",
+  "link.detailWorksOn": "kinafanya kazi hadi {date}",
+  "link.detailStarts": "inaanza {when}",
+  "link.startsAt": "Simu inaanza",
+  "link.startedAt": "Simu ilianza",
+  "link.calendarVideo": "Simu ya video ya Parley na {name}",
+  "link.calendarVoice": "Simu ya sauti ya Parley na {name}",
+  "link.calendarVideoMine": "Simu ya video ya Parley",
+  "link.calendarVoiceMine": "Simu ya sauti ya Parley",
+  "link.calendarNote": "Jiunge kupitia kiungo cha simu wakati ukifika.",
+  "link.calendarPrivacy": "Kuongeza kwenye kalenda hutuma muda wa simu, na kiungo chake kama kifaa hiki kinacho, kwenye kalenda unayochagua. Kikumbusho kinabaki ndani ya Parley, kimesimbwa fiche kwa vifaa vyako pekee.",
+  "link.remindVideo": "Simu ya video ya {name}",
+  "link.remindVoice": "Simu ya sauti ya {name}",
+  "link.remindMineVideo": "Simu yako ya video",
+  "link.remindMineVoice": "Simu yako ya sauti",
+  "lobby.noteVoiceOn": "Utajiunga ukiwa umewasha maikrofoni. Kiungo kinafanya kazi hadi {date}, {time}.",
+  "lobby.noteVideoOn": "Utajiunga ukiwa umewasha maikrofoni na kamera. Kiungo kinafanya kazi hadi {date}, {time}.",
+  "lobby.expiredAny": "Kiungo hiki kimeacha kufanya kazi. Mwombe {name} kipya.",
+  "lobby.expiredAnyAnon": "Kiungo hiki kimeacha kufanya kazi. Mwombe aliyekutumia kipya.",
+  "lobby.startsTitle": "Simu inaanza",
+  "lobby.startsSoon": "Unaweza kujiunga sasa na kuwasubiri wengine.",
+  "lobby.locked": "{name} amefunga simu hii. Hakuna mtu mpya anayeweza kujiunga kwa sasa.",
+  "lobby.joinNow": "Jiunge sasa",
   "link.create": "Tengeneza kiungo",
   "link.creating": "Inatengeneza…",
   "link.copied": "Kiungo kimenakiliwa",
@@ -539,62 +597,4 @@ export const sw: Translation<typeof en> = {
   "native.ongoingVoice": "Simu ya sauti inayoendelea",
   "native.ongoingVideo": "Simu ya video inayoendelea",
   "native.channel": "Simu zinazoendelea",
-  "notice.loweredYou": "{name} lowered your hand", // en
-  "notice.loweredYouLine": "Lowered your hand", // en
-  "request.admitAll_one": "Let {count} in", // en
-  "request.admitAll_other": "Let all {count} in", // en
-  "request.admitted_one": "Let {count} person in", // en
-  "request.admitted_other": "Let {count} people in", // en
-  "lock.title": "Lock this call", // en
-  "lock.sub": "Nobody new can join or ask to join. People waiting can still be let in.", // en
-  "lock.on": "Call locked", // en
-  "lock.onLine": "Nobody new can join", // en
-  "lock.unlock": "Unlock", // en
-  "lock.done": "Call locked. Nobody new can join.", // en
-  "lock.undone": "Call unlocked", // en
-  "guestCheck.open": "Check name", // en
-  "guestCheck.openName": "Check {name}’s name", // en
-  "guestCheck.title": "Check {name}", // en
-  "guestCheck.typed": "Name they typed", // en
-  "guestCheck.none": "Guests have no Parley account, so nobody has checked this name. Let them in if you know who they are.", // en
-  "guestCheck.lookalike": "This looks like {contact}, someone you know on Parley. They would join with their own account, not as a guest. Check with them before you let this person in.", // en
-  "guestCheck.mixed": "This name mixes letters from different alphabets, which can make one name look like another.", // en
-  "link.explainChoose_one": "Anyone who has the link can join the call, up to {count} person at a time. It works for as long as you choose, or until you revoke it.", // en
-  "link.explainChoose_other": "Anyone who has the link can join the call, up to {count} people at a time. It works for as long as you choose, or until you revoke it.", // en
-  "link.lasts": "Works for", // en
-  "link.lastsDay": "1 day", // en
-  "link.lastsWeek": "1 week", // en
-  "link.lastsUntil": "Until a date", // en
-  "link.lastsScheduled": "It keeps working until a few hours after the call, whatever you pick.", // en
-  "link.schedule": "Schedule the call", // en
-  "link.scheduleSub": "Set when it starts. You get a reminder, and anyone with the link can add it to their calendar.", // en
-  "link.remindLabel": "Remind me", // en
-  "link.startPast": "That time has passed. Pick a later one.", // en
-  "link.createScheduled": "Create scheduled link", // en
-  "link.statusStopped": "Expired. It doesn’t work anymore.", // en
-  "link.statusWorksOn_one": "Works until {date}, {time}, up to {count} person", // en
-  "link.statusWorksOn_other": "Works until {date}, {time}, up to {count} people", // en
-  "link.detailWorksOn": "works until {date}", // en
-  "link.detailStarts": "starts {when}", // en
-  "link.startsAt": "Call starts", // en
-  "link.startedAt": "Call started", // en
-  "link.calendarVideo": "Parley video call with {name}", // en
-  "link.calendarVoice": "Parley voice call with {name}", // en
-  "link.calendarVideoMine": "Parley video call", // en
-  "link.calendarVoiceMine": "Parley voice call", // en
-  "link.calendarNote": "Join from the call link when it’s time.", // en
-  "link.calendarPrivacy": "Add to calendar sends the call’s time, and its link when this device has it, to the calendar you pick. The reminder stays in Parley, sealed for your own devices.", // en
-  "link.remindVideo": "{name}’s video call", // en
-  "link.remindVoice": "{name}’s voice call", // en
-  "link.remindMineVideo": "Your video call", // en
-  "link.remindMineVoice": "Your voice call", // en
-  "lobby.noteVoiceOn": "You’ll join with your microphone on. The link works until {date}, {time}.", // en
-  "lobby.noteVideoOn": "You’ll join with your microphone and camera on. The link works until {date}, {time}.", // en
-  "lobby.expiredAny": "This link has stopped working. Ask {name} for a new one.", // en
-  "lobby.expiredAnyAnon": "This link has stopped working. Ask whoever sent it for a new one.", // en
-  "lobby.startsTitle": "Call starts", // en
-  "lobby.startsSoon": "You can join now and wait for the others.", // en
-  "lobby.locked": "{name} has locked this call. Nobody new can join right now.", // en
-  "lobby.joinNow": "Join now", // en
-  "pip.close": "Close picture in picture", // en
 };

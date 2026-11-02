@@ -215,6 +215,35 @@ export const he: Translation<typeof en> = {
   "home.signingOut": "מתנתק…",
   "home.signOutTitle": "להתנתק מ-Parley?",
   "home.signOutBody": "הדפדפן הזה ישכח את הצ'אטים והמפתחות שלך. אפשר להתחבר שוב בכל עת.",
+  "home.signOutBodyOthers": "המכשיר הזה ישכח את הצ'אטים והמפתחות של החשבון הזה. החשבונות האחרים שלך כאן נשארים מחוברים.",
+  "accounts.title": "חשבונות",
+  "accounts.switch": "החלף חשבון",
+  "accounts.switchTo": "עבור לחשבון הזה",
+  "accounts.add": "הוסף חשבון",
+  "accounts.addSub": "התחבר או צור חשבון. עד {max} במכשיר הזה, והחשבון הזה נשאר מחובר.",
+  "accounts.addTitle": "הוספת חשבון",
+  "accounts.inUse": "בשימוש",
+  "accounts.unread_one": "{count} הודעה שלא נקראה",
+  "accounts.unread_other": "{count} הודעות שלא נקראו",
+  "accounts.unread_two": "{count} הודעות שלא נקראו",
+  "accounts.othersUnread_one": "{count} הודעה שלא נקראה בחשבונות האחרים שלך",
+  "accounts.othersUnread_other": "{count} הודעות שלא נקראו בחשבונות האחרים שלך",
+  "accounts.othersUnread_two": "{count} הודעות שלא נקראו בחשבונות האחרים שלך",
+  "accounts.more": "עוד עבור {name}",
+  "accounts.remove": "הסר מהמכשיר הזה",
+  "accounts.removeTitle": "להסיר את {name} מהמכשיר הזה?",
+  "accounts.removeBody": "המכשיר הזה שוכח את הצ'אטים, המפתחות ונעילת האפליקציה של החשבון, וההתראות שלו מפסיקות להגיע לכאן. שום דבר לא משתנה במכשירים האחרים שלך, ואפשר להוסיף אותו שוב בכל עת.",
+  "accounts.removeAction": "הסר",
+  "accounts.removed": "{name} הוסר מהמכשיר הזה",
+  "accounts.signOutAll": "התנתק מכל החשבונות",
+  "accounts.signOutAllTitle": "להתנתק מכל החשבונות?",
+  "accounts.signOutAllBody": "המכשיר הזה ישכח את הצ'אטים והמפתחות של כל חשבון. אפשר להתחבר שוב בכל עת.",
+  "accounts.signOutAllAction": "התנתק מהכול",
+  "accounts.note": "התראות ממשיכות להגיע מכל חשבון, וכל אחת מציינת את שמו. כל חשבון שומר כאן את הצ'אטים, המפתחות, המדיה ונעילת האפליקציה שלו בנפרד.",
+  "accounts.holdPhone": "לחץ לחיצה ארוכה על “הגדרות” בסרגל הלשוניות כדי להחליף בכל עת.",
+  "accounts.holdDesktop": "לחץ לחיצה ימנית על התמונה שלך בסרגל הצד כדי להחליף בכל עת.",
+  "accounts.switching": "עובר אל {name}",
+  "accounts.inCall": "סיים את השיחה לפני שמחליפים חשבון.",
   "home.signOutAction": "התנתק",
   "home.signedInAs": "מחובר בתור {handle}",
   "account.photoUpdated": "תמונת הפרופיל עודכנה",
@@ -227,6 +256,7 @@ export const he: Translation<typeof en> = {
   "profile.editName": "ערוך שם",
   "profile.editAbout": "ערוך אודות",
   "profile.addAbout": "הוסף שורה על עצמך",
+  "profile.sealedNote": "שורת האודות, התמונה והבאנר שלך מוצפנים מקצה לקצה. רק מי שהגדרות הפרטיות שלך מאפשרות יכול לראות אותם.",
   "profile.hint": "הקש על השם, על השורה או על הבאנר שלך כדי לשנות אותם.",
   "profile.bannerUpdated": "הבאנר עודכן",
   "profile.bannerRemoved": "הבאנר הוסר",
@@ -567,7 +597,7 @@ export const he: Translation<typeof en> = {
   "storage.resetUsage": "אפס סטטיסטיקות",
   "storage.power": "חיסכון באנרגיה",
   "storage.powerOff": "כבוי",
-  "storage.powerOn": "On", // en
+  "storage.powerOn": "פועל",
   "storage.powerAuto": "אוטומטי",
   "storage.powerNote": "עוצר את רוב התנועה והתמונות כדי ש-Parley ישתמש בפחות סוללה.",
   "storage.powerAutoNote": "נדלק מעצמו כשהסוללה מתחת ל-{percent} והמכשיר לא נטען.",
@@ -578,6 +608,8 @@ export const he: Translation<typeof en> = {
   "a11y.reduceMotionSub": "כבה את רוב האנימציות",
   "a11y.highContrast": "ניגודיות גבוהה",
   "a11y.highContrastSub": "מסגרות וטקסט חזקים יותר",
+  "a11y.haptics": "משוב מישושי",
+  "a11y.hapticsSub": "נקישות שאפשר להרגיש בזמן בחירה, שליחה והקלטה. “הפחת תנועה” משאיר אותן פועלות.",
   "a11y.textSize": "גודל טקסט",
   "a11y.sizeDefault": "ברירת מחדל",
   "a11y.sizeLarger": "גדול יותר",
@@ -821,10 +853,13 @@ export const he: Translation<typeof en> = {
   "appearance.scheduleOff": "לפי הטלפון שלך",
   "appearance.darkHours": "כהה בין",
   "appearance.darkFrom": "מ-",
-  "appearance.darkTo": "To", // en
+  "appearance.darkTo": "עד",
   "appearance.black": "שחור טהור",
   "appearance.blackSub": "שחור אמיתי בלילה, נוח יותר למסכי OLED",
   "security.notifyOn": "קבל התראה במכשירים האחרים שלך כשהחשבון שלך מתחבר ממקום חדש.",
+  "security.hold": "החזק הודעות במספר בטיחות חדש",
+  "security.holdSub": "כשמספר הבטיחות של איש קשר שאימתת משתנה, הודעות אליו ממתינות עד שתבדוק אותו.",
+  "security.holdNote": "מספר בטיחות משתנה כשמישהו מתחבר בטלפון או בדפדפן חדש. בדרך כלל זה כל העניין; החזקת ההודעות שלך מוודאת זאת.",
   "security.alertTitle": "התחברות חדשה לחשבון שלך",
   "security.alertBody": "{device}. אם זה לא היית אתה, נתק אותו בהגדרות ← מכשירים מקושרים.",
   "security.directoryTitle": "מפתח שאתה לא מכיר רשום בחשבון שלך",
@@ -849,6 +884,12 @@ export const he: Translation<typeof en> = {
   "strict.lineLinks": "No link previews, so no page is opened for a link",
   "strict.lineAlerts": "התראות האבטחה נשארות פועלות",
   "strict.lineMedia": "מדיה מאנשים זרים ממתינה עד שתקיש עליה",
+  "strict.lineVerified": "הודעות לאיש קשר מאומת ממתינות אם מספר הבטיחות שלו משתנה",
+  "strict.lineTwoStepOn": "אימות דו-שלבי פועל",
+  "strict.lineTwoStepOff": "אימות דו-שלבי דורש אפליקציית אימות",
+  "strict.setUpTwoStep": "הגדר",
+  "strict.twoStepMissing": "הגדר אימות דו-שלבי כדי להשלים את המצב הקפדני.",
+  "strict.heldShortOn": "פועל כל עוד המצב הקפדני פועל",
   "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
   "strict.turnOn": "הפעל",
   "strict.turnedOn": "המצב הקפדני פועל",
@@ -927,6 +968,7 @@ export const he: Translation<typeof en> = {
   "family.teen.groups": "מי יכול להוסיף אותך לקבוצות",
   "family.teen.channels": "ערוצים",
   "family.teen.meet": "הכר אנשים",
+  "family.teen.accounts": "חשבונות אחרים במכשיר הזה",
   "family.teen.profile": "מי רואה את הסטטוס, התמונה, האודות והנראה לאחרונה שלך",
   "family.teen.quiet": "שעות שקט",
   "family.teen.media": "מדיה מאנשים שאינם אנשי הקשר שלך",
@@ -959,7 +1001,7 @@ export const he: Translation<typeof en> = {
   "family.teen.endingSub": "או מוקדם יותר, אם {name} מסכים/ה.",
   "family.teen.keep": "המשך בפיקוח",
   "family.teen.kept": "הפיקוח נשאר פעיל. {name} קיבל/ה הודעה.",
-  "family.on": "On", // en
+  "family.on": "פועל",
   "family.off": "כבוי",
   "family.quiet.span": "{from} עד {to}",
   "family.setBy": "נקבע על ידי {name}",
@@ -986,6 +1028,8 @@ export const he: Translation<typeof en> = {
   "family.parent.channelsSub": "מעקב אחרי ערוצים ציבוריים",
   "family.parent.meet": "הכר אנשים",
   "family.parent.meetSub": "למצוא אנשים שהם לא מכירים, ולהימצא על ידיהם",
+  "family.parent.accounts": "חשבונות אחרים",
+  "family.parent.accountsSub": "הוספת חשבון Parley נוסף בטלפון או בדפדפן שלהם",
   "family.parent.profile": "מי רואה את הסטטוס, התמונה, האודות והנראה לאחרונה שלהם",
   "family.parent.profileContacts": "אנשי קשר בלבד",
   "family.parent.profileContactsSub": "כל השאר רואים רק את השם שלהם",
@@ -995,7 +1039,7 @@ export const he: Translation<typeof en> = {
   "family.parent.quiet": "שעות שקט",
   "family.parent.quietSub": "אין התראות בטלפון של {name} בין השעות האלה. השיחות שלך עדיין מצלצלות.",
   "family.parent.quietFrom": "מ-",
-  "family.parent.quietTo": "To", // en
+  "family.parent.quietTo": "עד",
   "family.parent.quietNote": "לפי השעון של {name} עצמו/ה, בכל מקום שהוא/היא נמצא/ת.",
   "family.parent.media": "מדיה מאנשים שהם לא מכירים",
   "family.parent.mediaSub": "תמונות, סרטונים וקבצים מאנשים שאינם אנשי הקשר של {name} ממתינים להקשה. תמיד פעיל.",
@@ -1162,46 +1206,4 @@ export const he: Translation<typeof en> = {
   "business.items.uploading": "מוסיף תמונה…",
   "business.items.full": "הקטלוג שלך מלא ({max} פריטים). הסר פריט כדי להוסיף אחר.",
   "business.items.photoFailed": "אי אפשר היה להוסיף את התמונה הזו. נסה אחרת.",
-  "profile.sealedNote": "Your about line, photo and banner are end-to-end encrypted. Only the people your privacy settings allow can see them.", // en
-  "security.hold": "Hold messages on a new safety number", // en
-  "security.holdSub": "When a contact you verified gets a new safety number, messages to them wait until you check it.", // en
-  "security.holdNote": "A safety number changes when someone signs in on a new phone or browser. Usually that’s all it is; holding your messages makes sure.", // en
-  "strict.lineVerified": "Messages to a verified contact wait if their safety number changes", // en
-  "strict.lineTwoStepOn": "Two-step verification is on", // en
-  "strict.lineTwoStepOff": "Two-step verification needs an authenticator app", // en
-  "strict.setUpTwoStep": "Set up", // en
-  "strict.twoStepMissing": "Set up two-step verification to finish strict mode.", // en
-  "strict.heldShortOn": "On while strict mode is on", // en
-  "home.signOutBodyOthers": "This device forgets this account’s chats and keys. Your other accounts here stay signed in.", // en
-  "accounts.title": "Accounts", // en
-  "accounts.switch": "Switch account", // en
-  "accounts.switchTo": "Switch to this account", // en
-  "accounts.add": "Add account", // en
-  "accounts.addSub": "Sign in or create one. Up to {max} on this device, and this one stays signed in.", // en
-  "accounts.addTitle": "Add account", // en
-  "accounts.inUse": "In use", // en
-  "accounts.unread_one": "{count} unread message", // en
-  "accounts.unread_other": "{count} unread messages", // en
-  "accounts.othersUnread_one": "{count} unread message in your other accounts", // en
-  "accounts.othersUnread_other": "{count} unread messages in your other accounts", // en
-  "accounts.more": "More for {name}", // en
-  "accounts.remove": "Remove from this device", // en
-  "accounts.removeTitle": "Remove {name} from this device?", // en
-  "accounts.removeBody": "This device forgets its chats, keys and app lock, and its alerts stop here. Nothing changes on your other devices, and you can add it again any time.", // en
-  "accounts.removeAction": "Remove", // en
-  "accounts.removed": "{name} removed from this device", // en
-  "accounts.signOutAll": "Sign out of all accounts", // en
-  "accounts.signOutAllTitle": "Sign out of all accounts?", // en
-  "accounts.signOutAllBody": "This device forgets every account’s chats and keys. You can sign in again any time.", // en
-  "accounts.signOutAllAction": "Sign out of all", // en
-  "accounts.note": "Alerts keep coming from every account, each one named. Each account keeps its own chats, keys, media and app lock here.", // en
-  "accounts.holdPhone": "Touch and hold Settings in the tab bar to switch at any time.", // en
-  "accounts.holdDesktop": "Right-click your photo in the sidebar to switch at any time.", // en
-  "accounts.switching": "Switching to {name}", // en
-  "accounts.inCall": "End the call before switching accounts.", // en
-  "family.teen.accounts": "Other accounts on this device", // en
-  "family.parent.accounts": "Other accounts", // en
-  "family.parent.accountsSub": "Adding another Parley account on their phone or browser", // en
-  "a11y.haptics": "Haptics", // en
-  "a11y.hapticsSub": "Taps you can feel as you choose, send and record. Reduce motion leaves them on.", // en
 };

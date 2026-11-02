@@ -9,6 +9,10 @@ export const da: Translation<typeof en> = {
   "addedYouTo": "{who} tilføjede dig",
   "joinedByLink": "{who} kom med via et invitationslink",
   "joinedByLinkYou": "Du kom med via et invitationslink",
+  "communityAdded": "{who} føjede denne gruppe til fællesskabet „{name}“",
+  "communityAddedYou": "Du føjede denne gruppe til fællesskabet „{name}“",
+  "communityRemoved": "{who} fjernede denne gruppe fra fællesskabet „{name}“",
+  "communityRemovedYou": "Du fjernede denne gruppe fra fællesskabet „{name}“",
   "left": "{who} forlod gruppen",
   "leftYou": "Du forlod gruppen",
   "removed": "{who} fjernede {them}",
@@ -99,8 +103,4 @@ export const da: Translation<typeof en> = {
   "family.endKeptTeen": "Du valgte at beholde tilsynet, og {parent} fik besked",
   "family.ended": "Tilsynet med {teen}s konto er afsluttet. Indstillingerne kan nu igen ændres af personen selv.",
   "family.endedTeen": "Tilsynet fra {parent} er afsluttet. Dine indstillinger kan du nu selv ændre igen.",
-  "communityAdded": "{who} added this group to the community “{name}”", // en
-  "communityAddedYou": "You added this group to the community “{name}”", // en
-  "communityRemoved": "{who} removed this group from the community “{name}”", // en
-  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

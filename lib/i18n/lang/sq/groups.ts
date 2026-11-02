@@ -31,6 +31,13 @@ export const sq: Translation<typeof en> = {
   "community.about": "Për çfarë është? (opsionale)",
   "community.description": "Përshkrimi",
   "community.note": "Ju bëheni administratori i tij. Vetëm administratorët mund të postojnë në kanalin e tij të njoftimeve.",
+  "community.listed": "Listo te Zbulo",
+  "community.listedOff": "Privat. Vetëm njerëzit që shtoni mund të bashkohen, dhe emri e përshkrimi i tij janë të enkriptuar nga skaji në skaj.",
+  "community.listedOn": "Kushdo mund ta gjejë dhe të bashkohet, ndaj emri dhe përshkrimi i tij nuk janë të enkriptuar.",
+  "community.sealedName": "Komunitet",
+  "community.privateNote": "Privat · i enkriptuar nga skaji në skaj",
+  "community.addMembers": "Shto anëtarë",
+  "community.addMembersSub": "Nga informacioni i njoftimeve",
   "community.create": "Krijo komunitetin",
   "community.ready": "{name} është gati",
   "community.yours": "Komunitetet tuaja",
@@ -56,6 +63,25 @@ export const sq: Translation<typeof en> = {
   "community.leave": "Largohu",
   "community.leaveTitle": "Largohu nga komuniteti",
   "community.join": "Bashkohu me komunitetin",
+  "community.edit": "Redakto komunitetin",
+  "community.saving": "Po ruhet…",
+  "community.saved": "Komuniteti u përditësua",
+  "community.noKey": "Kjo pajisje nuk mund ta hapë ende çelësin e komunitetit. Hapni njoftimet e komunitetit, pastaj provoni përsëri.",
+  "community.manage": "Menaxho grupet",
+  "community.manageSub": "Shtoni grupe ku jeni administrator, ose hiqni grupe",
+  "community.manageNote": "Anëtarët e një grupi shohin një rresht kur ai bashkohet me komunitetin ose largohet prej tij. Ata bashkohen vetë me komunitetin.",
+  "community.inThis_one": "{count} grup në këtë komunitet",
+  "community.inThis_other": "{count} grupe në këtë komunitet",
+  "community.yourGroups": "Grupet tuaja që mund t’i shtoni",
+  "community.noneToAdd": "Grupet ku jeni administrator dhe që nuk janë në një komunitet shfaqen këtu.",
+  "community.add": "Shto",
+  "community.remove": "Hiq",
+  "community.addName": "Shto {name} në komunitet",
+  "community.removeName": "Hiq {name} nga komuniteti",
+  "community.added": "U shtua {name}",
+  "community.removed": "U hoq {name}",
+  "community.upcoming": "Së shpejti në këtë komunitet",
+  "community.announcementsShort": "Njoftime",
   "admin.nameRequired": "Një grup duhet të ketë emër.",
   "admin.editInfo": "Redakto informacionin e grupit",
   "admin.editInfoText": "Ndryshoni emrin, përshkrimin dhe foton e grupit.",
@@ -186,30 +212,4 @@ export const sq: Translation<typeof en> = {
   "safety.stay": "Qëndro",
   "safety.quiet": "Mesazhet e saj mbeten të fshehura dhe nuk bën zë derisa ta zgjidhni ju.",
   "safety.left": "U larguat nga grupi",
-  "community.listed": "List in Discover", // en
-  "community.listedOff": "Private. Only people you add can join, and its name and description are end-to-end encrypted.", // en
-  "community.listedOn": "Anyone can find and join it, so its name and description aren’t encrypted.", // en
-  "community.sealedName": "Community", // en
-  "community.privateNote": "Private · end-to-end encrypted", // en
-  "community.addMembers": "Add members", // en
-  "community.addMembersSub": "From the announcements’ info", // en
-  "community.edit": "Edit community", // en
-  "community.saving": "Saving…", // en
-  "community.saved": "Community updated", // en
-  "community.noKey": "This device can’t open the community’s key yet. Open the community’s announcements, then try again.", // en
-  "community.manage": "Manage groups", // en
-  "community.manageSub": "Add groups you’re an admin of, or take groups out", // en
-  "community.manageNote": "A group’s members see a line when it joins or leaves the community. They join the community themselves.", // en
-  "community.inThis_one": "{count} group in this community", // en
-  "community.inThis_other": "{count} groups in this community", // en
-  "community.yourGroups": "Your groups you can add", // en
-  "community.noneToAdd": "Groups you’re an admin of that aren’t in a community show here.", // en
-  "community.add": "Add", // en
-  "community.remove": "Remove", // en
-  "community.addName": "Add {name} to the community", // en
-  "community.removeName": "Take {name} out of the community", // en
-  "community.added": "Added {name}", // en
-  "community.removed": "Took {name} out", // en
-  "community.upcoming": "Coming up in this community", // en
-  "community.announcementsShort": "Announcements", // en
 };

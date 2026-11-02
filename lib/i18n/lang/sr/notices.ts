@@ -9,6 +9,10 @@ export const sr: Translation<typeof en> = {
   "addedYouTo": "{who} vas je dodao/dodala",
   "joinedByLink": "{who} se pridružio/pridružila preko linka za pozivnicu",
   "joinedByLinkYou": "Pridružili ste se preko linka za pozivnicu",
+  "communityAdded": "{who} je dodao/dodala ovu grupu u zajednicu „{name}“",
+  "communityAddedYou": "Dodali ste ovu grupu u zajednicu „{name}“",
+  "communityRemoved": "{who} je uklonio/uklonila ovu grupu iz zajednice „{name}“",
+  "communityRemovedYou": "Uklonili ste ovu grupu iz zajednice „{name}“",
   "left": "{who} je napustio/napustila grupu",
   "leftYou": "Vi ste napustili grupu",
   "removed": "{who} je uklonio/uklonila člana „{them}“",
@@ -107,8 +111,4 @@ export const sr: Translation<typeof en> = {
   "family.endKeptTeen": "Odlučili ste da zadržite kontrolu, a {parent} je dobio/dobila obaveštenje",
   "family.ended": "Kontrola nad nalogom korisnika {teen} je završena. Podešavanja ponovo menja sam korisnik.",
   "family.endedTeen": "Kontrola korisnika {parent} je završena. Svoja podešavanja ponovo možete da menjate sami.",
-  "communityAdded": "{who} added this group to the community “{name}”", // en
-  "communityAddedYou": "You added this group to the community “{name}”", // en
-  "communityRemoved": "{who} removed this group from the community “{name}”", // en
-  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

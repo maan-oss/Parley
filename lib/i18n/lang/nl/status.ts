@@ -123,7 +123,7 @@ export const nl: Translation<typeof en> = {
   "mine.retryLabel": "Mijn status: een update is niet verzonden. Probeer het opnieuw",
   "mine.discard": "De update die niet is verzonden, verwijderen",
   "time.justNow": "Net",
-  "time.dayAt": "{day}, {time}", // en
+  "time.dayAt": "{day} om {time}",
   "compose.close": "Sluiten zonder te delen",
   "compose.emoji": "Emoji", // en
   "compose.font": "Lettertype: {name}",

@@ -125,7 +125,11 @@ export const zu: Translation<typeof en> = {
   "preview.location": "Indawo",
   "preview.live": "Indawo ephilayo",
   "preview.liveEnded": "Indawo ephilayo iphelile",
+  "preview.arrived": "Ifikile",
+  "preview.arrivedAt": "Ifike ku-{place}",
   "preview.sticker": "Isitika",
+  "preview.stickerPack": "Iphakheji lezitika",
+  "preview.gif": "GIF", // en
   "preview.message": "Umlayezo",
   "preview.statusMention": "Ukubhekiselwa esimweni",
   "waiting": "Silinda lo mlayezo. Kungathatha isikhathi.",
@@ -246,6 +250,26 @@ export const zu: Translation<typeof en> = {
   "send.retry": "Zama futhi",
   "send.cancel": "Khansela ukulayisha",
   "send.progress": "Iyathumela, {percent}",
+  "send.pause": "Pause upload", // en
+  "send.resume": "Resume upload", // en
+  "send.paused": "Paused", // en
+  "send.waiting": "Waiting for network", // en
+  "send.cancelSend": "Cancel", // en
+  "send.cancelLabel": "Cancel sending {name}", // en
+  "transfer.sizes": "{done} of {total}", // en
+  "transfer.sizesLeft": "{done} of {total} · {left}", // en
+  "transfer.paused": "Paused · {done} of {total}", // en
+  "transfer.waiting": "Waiting for network · {done} of {total}", // en
+  "transfer.secondsLeft_one": "{count} second left", // en
+  "transfer.secondsLeft_other": "{count} seconds left", // en
+  "transfer.minutesLeft_one": "{count} min left", // en
+  "transfer.minutesLeft_other": "{count} min left", // en
+  "transfer.hoursLeft_one": "About {count} hour left", // en
+  "transfer.hoursLeft_other": "About {count} hours left", // en
+  "transfer.pauseDownload": "Pause download", // en
+  "transfer.resumeDownload": "Resume download", // en
+  "transfer.cancelDownload": "Cancel download", // en
+  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
   "voice.holdHint": "Bamba ukuze uqope, khipha ukuze uthumele",
   "voice.slideCancel": "Shayisela ukuze ukhansele",
   "voice.lockHint": "Shayisela phezulu ukuze uvale",
@@ -321,6 +345,55 @@ export const zu: Translation<typeof en> = {
   "location.pinHint": "Hudula imephu uze ufike lapho iphini lisendaweni ofuna ukuyithumela khona.",
   "location.sendSpot": "Thumela le ndawo",
   "location.pinned": "Indawo ephiniwe",
+  "location.liveHintPhone": "Iqhubeka nokuvuselela cishe njalo ngemizuzwana engu-15, noma i-Parley ivaliwe noma isikrini sivaliwe. Isaziso siyavela ngenkathi wabelana.",
+  "location.liveHintScreen": "Ivuselela cishe njalo ngemizuzwana engu-15 ngenkathi leli thebhu lihlala livuliwe. Isikrini sihlala sivuliwe ngenkathi wabelana.",
+  "location.untilArrive": "Kuze ngifike",
+  "location.shareUntilArrive": "Yabelana kuze ngifike",
+  "location.destSearch": "Uyaphi?",
+  "location.destHint": "Bhala indawo noma ikheli. Ukwabelana kuyama kuphela uma usufikile.",
+  "location.destHintPin": "Bhala indawo noma ikheli, noma ubeke iphini kumephu. Ukwabelana kuyama kuphela uma usufikile.",
+  "location.destDropPin": "Beka iphini kumephu",
+  "location.destPinHint": "Hudulela imephu kuze kube yilapho iphini likuleyo ndawo oya kuyo.",
+  "location.destUseSpot": "Hamba lapha",
+  "location.destPinned": "Iphini elibekiwe",
+  "location.destChange": "Shintsha lapho uya khona",
+  "location.destAway": "{distance} kusuka lapha",
+  "location.destHere": "Usevele ulapho. Khetha indawo esekude ngaphezu kuka-{distance}.",
+  "location.destStops": "Iyama yodwa uma usufikile, noma ngemuva kwamahora angu-8.",
+  "location.toGo": "Kusele {distance}",
+  "location.toGoPlace": "{distance} ukuya ku-{place}",
+  "location.heading": "Uyaya ku-{place}",
+  "location.headingPin": "Usendleleni eya kuphini elibekiwe",
+  "location.stopsAtOrUntil": "Iyama uma ufika, noma ngo-{time}",
+  "location.arrived": "Ifikile",
+  "location.arrivedAt": "Ifike ku-{place}",
+  "location.tookAt": "Kuthathe {took} · {time}",
+  "location.background.title": "Qhubeka wabelana uma i-Android ivala i-Parley",
+  "location.background.body": "Uma wabelana isikhathi eside, i-Android kwesinye isikhathi ivala ama-app asemuva. Uma indawo ivunyelwe ngaso sonke isikhathi, i-Parley iyaqhubeka nokulandelela ivaliwe futhi ime uma ufika, bese ithumela lapho ukhona ngomzuzwana uma ivulwa. Isetshenziswa kuphela ngenkathi wabelana bukhoma, futhi isaziso siyavela noma kunini lapho isetshenziswa.",
+  "location.background.allow": "Vumela ngaso sonke isikhathi",
+  "location.background.notNow": "Hhayi manje",
+  "location.notify.title": "Ukwabelana ngendawo ephilayo ku-{chat}",
+  "location.notify.titleMany_one": "Ukwabelana ngendawo ephilayo engxoxweni engu-{count}",
+  "location.notify.titleMany_other": "Ukwabelana ngendawo ephilayo ezingxoxweni ezingu-{count}",
+  "location.notify.hidden": "Ukwabelana ngendawo ephilayo",
+  "location.notify.channel": "Indawo ephilayo",
+  "location.notify.paused": "Vula i-Parley ukuze uqhubeke wabelana",
+  "location.notify.untilArrive": "Kuze ufike",
+  "location.notify.untilArrivePlace": "Kuze ufike ku-{place}",
+  "liveNow.title": "Bukhoma manje",
+  "liveNow.bandYou": "Wabelana ngendawo ephilayo",
+  "liveNow.bandOne": "U-{name} wabelana ngendawo ephilayo",
+  "liveNow.bandMany": "{names} babelana ngendawo ephilayo",
+  "liveNow.view": "Buka",
+  "liveNow.updatedJustNow": "Kuvuselelwe khona manje",
+  "liveNow.updatedAgo": "Kuvuselelwe {ago}",
+  "liveNow.updatedAway": "{updated} · {distance} ukude",
+  "liveNow.waiting": "Kulindwe indawo yabo",
+  "liveNow.until": "Kuze kube {time}",
+  "liveNow.showAll": "Khombisa wonke umuntu",
+  "liveNow.showDistance": "Khombisa ukuthi wonke umuntu ukude kangakanani",
+  "liveNow.distanceOff": "Indawo ivaliwe. Zama futhi",
+  "liveNow.none": "Akekho wabelana ngendawo yakhe ephilayo kule ngxoxo okwamanje.",
   "emoji.smileys": "Ubuso",
   "emoji.gestures": "Izenzo zezandla",
   "emoji.hearts": "Izinhliziyo",
@@ -349,6 +422,39 @@ export const zu: Translation<typeof en> = {
   "gif.none": "Azikho ama-GIF atholakele.",
   "gif.send": "Thumela i-GIF le",
   "gif.powered": "Kusetshenziswa yi-GIPHY",
+  "gif.views": "Uhlu lwama-GIF",
+  "gif.yours": "Ama-GIF akho",
+  "gif.trending": "Okuthandwayo",
+  "gif.categories": "Izigaba",
+  "gif.categoryLabel": "Ama-GIF e-{name}",
+  "gif.sendNamed": "Thumela i-GIF: {title}",
+  "gif.recent": "Ezakamuva",
+  "gif.favourites": "Izintandokazi",
+  "gif.made": "Okwenziwe nguwe",
+  "gif.make": "Yenza i-GIF",
+  "gif.makeLabel": "Yenza i-GIF ngevidiyo",
+  "gif.emptyYours": "Ama-GIF owathumelayo nowengeza kuzintandokazi ahlala lapha, kule divayisi.",
+  "gif.unreachable": "Ama-GIF awatholakali okwamanje.",
+  "gif.tryAgain": "Zama futhi",
+  "gif.menu": "GIF", // en
+  "gif.addFavourite": "Engeza kuma-GIF akho",
+  "gif.removeFavourite": "Susa kuma-GIF akho",
+  "gif.favourited": "Kwengezwe kuma-GIF akho",
+  "gif.unfavourited": "Kususwe kuma-GIF akho",
+  "gif.favouriteFailed": "Leyo GIF ayikwazanga ukugcinwa kule divayisi.",
+  "gif.delete": "Susa i-GIF",
+  "gif.deleted": "I-GIF isusiwe",
+  "gif.makeTitle": "Yenza i-GIF",
+  "gif.makePreview": "I-GIF yakho njengoba izodlala",
+  "gif.making": "Yenza i-GIF… {percent}%",
+  "gif.makeHint": "Khetha kufika kumizuzwana engu-{seconds}. Ihamba ngaphandle komsindo futhi iphindaphindeka.",
+  "gif.sendMade": "Thumela i-GIF",
+  "gif.cantMake": "Lesi siphequluli asikwazi ukwenza i-GIF kuleyo vidiyo.",
+  "trim.start": "Isiqalo",
+  "trim.end": "Isiphetho",
+  "trim.seconds": "{seconds} s", // en
+  "trim.secondsLong": "Imizuzwana engu-{seconds}",
+  "trim.length": "{seconds} s", // en
   "contactSheet.title": "Yabelana ngoxhumana naye",
   "contactSheet.search": "Sesha ngegama, igama lomsebenzisi noma inombolo",
   "contactSheet.contacts": "Oxhumana nabo",
@@ -387,6 +493,32 @@ export const zu: Translation<typeof en> = {
   "stickerMaker.cutFailed": "Ukusika akutholakali kule divayisi, ngakho sihlala sinamakhona ayindilinga.",
   "stickerMaker.outline": "Uhlaka olumhlophe",
   "stickerMaker.send": "Thumela isitika",
+  "stickerMaker.moving": "Enokunyakaza",
+  "stickerMaker.making": "Iyenziwa… {percent}%",
+  "stickerMaker.hintMoving": "Khetha kufika kumizuzwana engu-{seconds}, bese uhudula futhi usondeze ukuze uyilungise.",
+  "stickerMaker.cantMove": "Lesi siphequluli asikwazi ukwenza isitika esinyakazayo. Zama isithombe kunalokho.",
+  "stickerMaker.text": "Amagama esitikeni",
+  "stickerMaker.textPlaceholder": "Bhala okuthile",
+  "stickerMaker.removeText": "Susa amagama",
+  "stickerMaker.textSize": "Usayizi",
+  "stickerPack.send": "Thumela njengephakheji",
+  "stickerPack.title": "Thumela njengephakheji",
+  "stickerPack.intro": "Izitika zakho ziya kule ngxoxo ndawonye, futhi bangazengeza zonke ngokuthinta okukodwa.",
+  "stickerPack.name": "Igama lephakheji",
+  "stickerPack.defaultName": "Izitika ze-{name}",
+  "stickerPack.pick": "Izitika ephakhejini",
+  "stickerPack.sendCount_one": "Thumela isitika esingu-{count}",
+  "stickerPack.sendCount_other": "Thumela izitika ezingu-{count}",
+  "stickerPack.count_one": "Isitika esingu-{count}",
+  "stickerPack.count_other": "Izitika ezingu-{count}",
+  "stickerPack.add": "Engeza ezitikeni zakho",
+  "stickerPack.addedButton": "Kwengezwe ezitikeni zakho",
+  "stickerPack.show": "Khombisa izitika",
+  "stickerPack.added": "Iphakheji lengezwe ezitikeni zakho",
+  "stickerPack.addFailed": "Lezo zitika azikwazanga ukugcinwa kule divayisi.",
+  "stickerPack.remove": "Susa iphakheji",
+  "stickerPack.removeNamed": "Susa u-{name}",
+  "stickerPack.removed": "Iphakheji lisusiwe",
   "wallpaper.title": "Itimu yengxoxo",
   "wallpaper.applied": "{name} isetshenzisiwe",
   "wallpaper.chatOnly": "Amathimu engxoxo asebenza kule ngxoxo kuphela.",
@@ -790,6 +922,13 @@ export const zu: Translation<typeof en> = {
   "poll.hideVotersNote": "Wonke umuntu ubona ukuthi bangaki abavotele inketho ngayinye, kodwa hhayi ukuthi ngobani.",
   "poll.letAdd": "Vumela abantu bengeze izinketho",
   "keyChanged": "Inombolo yokuphepha ka-{name} ishintshile. Thepha ukuze uyihlole.",
+  "keyHold.panel": "Imilayezo ebanjiwe ngenxa yenombolo entsha yokuphepha",
+  "keyHold.title": "Inombolo yokuphepha ka-{name} ishintshile. Iyihlole ngaphambi kokuthumela",
+  "keyHold.explain": "Uqinisekise u-{name} ngaphambilini. Imilayezo eya kuye ilinda lapha kuze kube uhlola inombolo entsha, noma ukhethe Thumela noma kunjalo.",
+  "keyHold.waiting_one": "{count} umlayezo ulindele ukuhamba.",
+  "keyHold.waiting_other": "{count} imilayezo ilindele ukuhamba.",
+  "keyHold.check": "Hlola",
+  "keyHold.sendAnyway": "Thumela noma kunjalo",
   "preview.product": "Umkhiqizo",
   "preview.productNamed": "Umkhiqizo · {name}",
   "business.headerLine": "{category} · {seen}", // en
@@ -805,143 +944,4 @@ export const zu: Translation<typeof en> = {
   "business.sendEmpty": "Ikhathalogi yakho ayinalutho. Engeza imikhiqizo ezilungiselelweni, ngaphansi kwamathuluzi ebhizinisi.",
   "business.sendOpen": "Vula Amathuluzi ebhizinisi",
   "business.sendFailed": "Ikhathalogi yakho ayilayishekanga. Zama futhi.",
-  "preview.arrived": "Arrived", // en
-  "preview.arrivedAt": "Arrived at {place}", // en
-  "preview.stickerPack": "Sticker pack", // en
-  "preview.gif": "GIF", // en
-  "location.liveHintPhone": "Keeps updating about every 15 seconds, even with Parley closed or the screen off. A notification shows while you share.", // en
-  "location.liveHintScreen": "Updates about every 15 seconds while this tab stays open. The screen stays on while you share.", // en
-  "location.untilArrive": "Until I arrive", // en
-  "location.shareUntilArrive": "Share until I arrive", // en
-  "location.destSearch": "Where are you going?", // en
-  "location.destHint": "Type a place or an address. The share stops by itself when you get there.", // en
-  "location.destHintPin": "Type a place or an address, or drop a pin on the map. The share stops by itself when you get there.", // en
-  "location.destDropPin": "Drop a pin on the map", // en
-  "location.destPinHint": "Drag the map until the pin is on where you’re going.", // en
-  "location.destUseSpot": "Go here", // en
-  "location.destPinned": "Dropped pin", // en
-  "location.destChange": "Change where you’re going", // en
-  "location.destAway": "{distance} from here", // en
-  "location.destHere": "You’re already there. Pick somewhere further than {distance} away.", // en
-  "location.destStops": "Stops by itself when you get there, or after 8 hours.", // en
-  "location.toGo": "{distance} to go", // en
-  "location.toGoPlace": "{distance} to {place}", // en
-  "location.heading": "Heading to {place}", // en
-  "location.headingPin": "On the way to a dropped pin", // en
-  "location.stopsAtOrUntil": "Stops on arrival, or at {time}", // en
-  "location.arrived": "Arrived", // en
-  "location.arrivedAt": "Arrived at {place}", // en
-  "location.tookAt": "Took {took} · {time}", // en
-  "location.background.title": "Keep sharing if Android closes Parley", // en
-  "location.background.body": "On a long share, Android sometimes closes apps in the background. With location allowed all the time, Parley keeps track while it’s closed and still stops when you arrive, then sends where you are the moment it opens. It’s only used while you share live, and the notification shows whenever it is.", // en
-  "location.background.allow": "Allow all the time", // en
-  "location.background.notNow": "Not now", // en
-  "location.notify.title": "Sharing live location in {chat}", // en
-  "location.notify.titleMany_one": "Sharing live location in {count} chat", // en
-  "location.notify.titleMany_other": "Sharing live location in {count} chats", // en
-  "location.notify.hidden": "Sharing live location", // en
-  "location.notify.channel": "Live location", // en
-  "location.notify.paused": "Open Parley to keep sharing", // en
-  "location.notify.untilArrive": "Until you arrive", // en
-  "location.notify.untilArrivePlace": "Until you arrive at {place}", // en
-  "liveNow.title": "Live now", // en
-  "liveNow.bandYou": "You’re sharing live location", // en
-  "liveNow.bandOne": "{name} is sharing live location", // en
-  "liveNow.bandMany": "{names} are sharing live location", // en
-  "liveNow.view": "View", // en
-  "liveNow.updatedJustNow": "Updated just now", // en
-  "liveNow.updatedAgo": "Updated {ago}", // en
-  "liveNow.updatedAway": "{updated} · {distance} away", // en
-  "liveNow.waiting": "Waiting for their position", // en
-  "liveNow.until": "Until {time}", // en
-  "liveNow.showAll": "Show everyone", // en
-  "liveNow.showDistance": "Show how far away everyone is", // en
-  "liveNow.distanceOff": "Location is off. Try again", // en
-  "liveNow.none": "No one is sharing their live location in this chat right now.", // en
-  "gif.views": "GIF lists", // en
-  "gif.yours": "Your GIFs", // en
-  "gif.trending": "Trending", // en
-  "gif.categories": "Categories", // en
-  "gif.categoryLabel": "{name} GIFs", // en
-  "gif.sendNamed": "Send GIF: {title}", // en
-  "gif.recent": "Recent", // en
-  "gif.favourites": "Favourites", // en
-  "gif.made": "Made by you", // en
-  "gif.make": "Make a GIF", // en
-  "gif.makeLabel": "Make a GIF from a video", // en
-  "gif.emptyYours": "GIFs you send and add to your favourites stay here, on this device.", // en
-  "gif.unreachable": "GIFs can’t be reached right now.", // en
-  "gif.tryAgain": "Try again", // en
-  "gif.menu": "GIF", // en
-  "gif.addFavourite": "Add to Your GIFs", // en
-  "gif.removeFavourite": "Remove from Your GIFs", // en
-  "gif.favourited": "Added to Your GIFs", // en
-  "gif.unfavourited": "Removed from Your GIFs", // en
-  "gif.favouriteFailed": "That GIF couldn’t be kept on this device.", // en
-  "gif.delete": "Delete GIF", // en
-  "gif.deleted": "GIF deleted", // en
-  "gif.makeTitle": "Make a GIF", // en
-  "gif.makePreview": "Your GIF as it will play", // en
-  "gif.making": "Making the GIF… {percent}%", // en
-  "gif.makeHint": "Pick up to {seconds} seconds. It goes without sound and plays on a loop.", // en
-  "gif.sendMade": "Send GIF", // en
-  "gif.cantMake": "This browser can’t make a GIF from that video.", // en
-  "trim.start": "Start", // en
-  "trim.end": "End", // en
-  "trim.seconds": "{seconds} s", // en
-  "trim.secondsLong": "{seconds} seconds", // en
-  "trim.length": "{seconds} s", // en
-  "stickerMaker.moving": "Animated", // en
-  "stickerMaker.making": "Making it… {percent}%", // en
-  "stickerMaker.hintMoving": "Pick up to {seconds} seconds, then drag and zoom to frame it.", // en
-  "stickerMaker.cantMove": "This browser can’t make a sticker that moves. Try a photo instead.", // en
-  "stickerMaker.text": "Words on the sticker", // en
-  "stickerMaker.textPlaceholder": "Type something", // en
-  "stickerMaker.removeText": "Take the words off", // en
-  "stickerMaker.textSize": "Size", // en
-  "stickerPack.send": "Send as pack", // en
-  "stickerPack.title": "Send as a pack", // en
-  "stickerPack.intro": "Your stickers go to this chat together, and they can add them all with one tap.", // en
-  "stickerPack.name": "Pack name", // en
-  "stickerPack.defaultName": "{name}’s stickers", // en
-  "stickerPack.pick": "Stickers in the pack", // en
-  "stickerPack.sendCount_one": "Send {count} sticker", // en
-  "stickerPack.sendCount_other": "Send {count} stickers", // en
-  "stickerPack.count_one": "{count} sticker", // en
-  "stickerPack.count_other": "{count} stickers", // en
-  "stickerPack.add": "Add to your stickers", // en
-  "stickerPack.addedButton": "Added to your stickers", // en
-  "stickerPack.show": "Show stickers", // en
-  "stickerPack.added": "Pack added to your stickers", // en
-  "stickerPack.addFailed": "Those stickers couldn’t be kept on this device.", // en
-  "stickerPack.remove": "Remove pack", // en
-  "stickerPack.removeNamed": "Remove {name}", // en
-  "stickerPack.removed": "Pack removed", // en
-  "keyHold.panel": "Messages held for a new safety number", // en
-  "keyHold.title": "{name}’s safety number changed. Check it before you send", // en
-  "keyHold.explain": "You verified {name} before. Messages to them wait here until you check the new number, or choose Send anyway.", // en
-  "keyHold.waiting_one": "{count} message is waiting to go.", // en
-  "keyHold.waiting_other": "{count} messages are waiting to go.", // en
-  "keyHold.check": "Check", // en
-  "keyHold.sendAnyway": "Send anyway", // en
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
 };

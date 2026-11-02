@@ -51,6 +51,10 @@ export const el: Translation<typeof en> = {
   "videoSend.label": "Αποστολή βίντεο",
   "videoSend.preview": "Το βίντεο που στέλνετε",
   "videoSend.close": "Να μην σταλεί αυτό το βίντεο",
+  "videoSend.gif": "Αποστολή ως GIF",
+  "videoSend.gifOn": "Στέλνεται ως GIF: χωρίς ήχο, σε επανάληψη",
+  "loadGif": "Φόρτωση GIF",
+  "openGif": "Άνοιγμα GIF",
   "editor.originalNoEdits": "Η Αποστολή πρωτοτύπου στέλνει τη φωτογραφία όπως τραβήχτηκε, χωρίς τις επεξεργασίες σας.",
   "editor.addText": "Προσθήκη κειμένου",
   "editor.draw": "Σχεδίαση",
@@ -332,17 +336,13 @@ export const el: Translation<typeof en> = {
   "scan.reading": "Ανάγνωση του κειμένου…",
   "scan.skipReading": "Παράλειψη ανάγνωσης κειμένου",
   "viewer.playMotion": "Αναπαραγωγή κίνησης",
-  "videoSend.gif": "Send as GIF", // en
-  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
-  "loadGif": "Load GIF", // en
-  "openGif": "Open GIF", // en
-  "viewer.saveMenu": "Save", // en
-  "viewer.saveMotionVideo": "Save as video", // en
-  "editor.motionLabel": "Send with motion", // en
-  "editor.motionOn": "Motion", // en
-  "editor.motionStill": "Still", // en
-  "editor.motionOnHint": "The few seconds around the photo go with it. Tap to send the photo only.", // en
-  "editor.motionOffHint": "Only the photo goes. Tap to send its motion too.", // en
-  "editor.coverFrame": "Photo from the motion", // en
-  "editor.coverCamera": "The photo the camera took", // en
+  "viewer.saveMenu": "Αποθήκευση",
+  "viewer.saveMotionVideo": "Αποθήκευση ως βίντεο",
+  "editor.motionLabel": "Αποστολή με κίνηση",
+  "editor.motionOn": "Κίνηση",
+  "editor.motionStill": "Στατική",
+  "editor.motionOnHint": "Τα λίγα δευτερόλεπτα γύρω από τη φωτογραφία στέλνονται μαζί της. Πατήστε για αποστολή μόνο της φωτογραφίας.",
+  "editor.motionOffHint": "Στέλνεται μόνο η φωτογραφία. Πατήστε για αποστολή και της κίνησής της.",
+  "editor.coverFrame": "Φωτογραφία από την κίνηση",
+  "editor.coverCamera": "Η φωτογραφία που τράβηξε η κάμερα",
 };

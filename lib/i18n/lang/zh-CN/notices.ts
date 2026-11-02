@@ -9,6 +9,10 @@ export const zhCN: Translation<typeof en> = {
   "addedYouTo": "{who} 把你加了进来",
   "joinedByLink": "{who} 通过邀请链接加入了群组",
   "joinedByLinkYou": "你通过邀请链接加入了群组",
+  "communityAdded": "{who} 将此群组添加到了社区“{name}”",
+  "communityAddedYou": "你将此群组添加到了社区“{name}”",
+  "communityRemoved": "{who} 将此群组移出了社区“{name}”",
+  "communityRemovedYou": "你将此群组移出了社区“{name}”",
   "left": "{who} 退出了群组",
   "leftYou": "你退出了群组",
   "removed": "{who} 移除了 {them}",
@@ -99,8 +103,4 @@ export const zhCN: Translation<typeof en> = {
   "family.endKeptTeen": "你选择继续接受监护，并已通知 {parent}",
   "family.ended": "对 {teen} 账号的监护已结束。对方可以重新自行更改设置。",
   "family.endedTeen": "{parent} 的监护已结束。你可以重新自行更改设置。",
-  "communityAdded": "{who} added this group to the community “{name}”", // en
-  "communityAddedYou": "You added this group to the community “{name}”", // en
-  "communityRemoved": "{who} removed this group from the community “{name}”", // en
-  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

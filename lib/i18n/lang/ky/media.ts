@@ -51,6 +51,10 @@ export const ky: Translation<typeof en> = {
   "videoSend.label": "Видео жөнөтүү",
   "videoSend.preview": "Сиз жөнөтүп жаткан видео",
   "videoSend.close": "Бул видеону жөнөтпөө",
+  "videoSend.gif": "GIF катары жөнөтүү",
+  "videoSend.gifOn": "GIF катары кетет: үнсүз, айлампада",
+  "loadGif": "GIF жүктөө",
+  "openGif": "GIF ачуу",
   "editor.originalNoEdits": "«Оригиналды жөнөтүү» сүрөттү түзөтүүлөрүңүзсүз, түшүрүлгөн бойдон жөнөтөт.",
   "editor.addText": "Текст кошуу",
   "editor.draw": "Сүрөт тартуу",
@@ -332,17 +336,13 @@ export const ky: Translation<typeof en> = {
   "scan.reading": "Текст окулууда…",
   "scan.skipReading": "Текстти окууну өткөрүп жиберүү",
   "viewer.playMotion": "Кыймылды ойнотуу",
-  "videoSend.gif": "Send as GIF", // en
-  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
-  "loadGif": "Load GIF", // en
-  "openGif": "Open GIF", // en
-  "viewer.saveMenu": "Save", // en
-  "viewer.saveMotionVideo": "Save as video", // en
-  "editor.motionLabel": "Send with motion", // en
-  "editor.motionOn": "Motion", // en
-  "editor.motionStill": "Still", // en
-  "editor.motionOnHint": "The few seconds around the photo go with it. Tap to send the photo only.", // en
-  "editor.motionOffHint": "Only the photo goes. Tap to send its motion too.", // en
-  "editor.coverFrame": "Photo from the motion", // en
-  "editor.coverCamera": "The photo the camera took", // en
+  "viewer.saveMenu": "Сактоо",
+  "viewer.saveMotionVideo": "Видео катары сактоо",
+  "editor.motionLabel": "Кыймыл менен жөнөтүү",
+  "editor.motionOn": "Кыймыл",
+  "editor.motionStill": "Кыймылсыз",
+  "editor.motionOnHint": "Сүрөттүн айланасындагы бир нече секунд кошо кетет. Сүрөттү гана жөнөтүү үчүн басыңыз.",
+  "editor.motionOffHint": "Сүрөт гана кетет. Кыймылын да жөнөтүү үчүн басыңыз.",
+  "editor.coverFrame": "Кыймылдагы сүрөт",
+  "editor.coverCamera": "Камера тарткан сүрөт",
 };

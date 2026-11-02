@@ -52,35 +52,35 @@ export const et: Translation<typeof en> = {
   "voiceChat.react": "Reageeri",
   "voiceChat.reactWith": "Reageeri: {emoji}",
   "voiceChat.noMic": "Häälvestlusega liitumiseks vajab Parley teie mikrofoni.",
-  "voiceChat.noMicListen": "Parley couldn’t open your microphone. You’re still listening.", // en
-  "voiceChat.listen": "Listen", // en
-  "voiceChat.listenLabel": "Listen to the voice chat, with your microphone off", // en
-  "voiceChat.listening": "Listening · your microphone is off", // en
+  "voiceChat.noMicListen": "Parley ei saanud teie mikrofoni avada. Te ikka kuulate.",
+  "voiceChat.listen": "Kuula",
+  "voiceChat.listenLabel": "Kuula häälvestlust, mikrofon välja lülitatud",
+  "voiceChat.listening": "Kuulamine · teie mikrofon on väljas",
   "voiceChat.admin": "Admin", // en
-  "voiceChat.personLabel": "{name}: what you can do", // en
-  "voiceChat.handPlace": "Hand raised, number {count} in line", // en
-  "voiceChat.handFirst": "Hand raised · next to speak", // en
-  "voiceChat.handLater_one": "Hand raised · {count} person before them", // en
-  "voiceChat.handLater_other": "Hand raised · {count} people before them", // en
-  "voiceChat.canSpeak": "Microphone on", // en
-  "voiceChat.next": "Next to speak", // en
-  "voiceChat.justNow": "Just now", // en
-  "voiceChat.handsUp_one": "{count} hand up", // en
-  "voiceChat.handsUp_other": "{count} hands up", // en
-  "voiceChat.invite": "Invite to speak", // en
-  "voiceChat.inviteName": "Invite {name} to speak", // en
-  "voiceChat.inviteSub": "They’re asked. Their microphone stays off until they choose.", // en
-  "voiceChat.invited": "Asked {name} to speak", // en
-  "voiceChat.lower": "Lower hand", // en
-  "voiceChat.lowerName": "Lower {name}’s hand", // en
-  "voiceChat.askTitle": "{name} invites you to speak", // en
-  "voiceChat.askNotNow": "Not now", // en
-  "voiceChat.askUnmute": "Unmute", // en
-  "voiceChat.captions": "Live captions", // en
-  "voiceChat.captionsOn": "Turn on live captions", // en
-  "voiceChat.captionsOff": "Turn off live captions", // en
-  "voiceChat.captionsPreparing": "Getting captions ready on this device…", // en
-  "voiceChat.captionsWaiting": "What people say will show here.", // en
-  "voiceChat.captionsNote": "Written on this device. The call’s audio isn’t sent anywhere.", // en
-  "voiceChat.captionsUnavailable": "Live captions aren’t available in your language on this device.", // en
+  "voiceChat.personLabel": "{name}: mida saate teha",
+  "voiceChat.handPlace": "Käsi tõstetud, järjekorras number {count}",
+  "voiceChat.handFirst": "Käsi tõstetud · järgmine kõneleja",
+  "voiceChat.handLater_one": "Käsi tõstetud · {count} inimene enne",
+  "voiceChat.handLater_other": "Käsi tõstetud · {count} inimest enne",
+  "voiceChat.canSpeak": "Mikrofon sees",
+  "voiceChat.next": "Järgmine kõneleja",
+  "voiceChat.justNow": "Just praegu",
+  "voiceChat.handsUp_one": "{count} käsi üleval",
+  "voiceChat.handsUp_other": "{count} kätt üleval",
+  "voiceChat.invite": "Kutsu rääkima",
+  "voiceChat.inviteName": "Kutsu {name} rääkima",
+  "voiceChat.inviteSub": "Neilt küsitakse. Nende mikrofon jääb väljas, kuni nad ise valivad.",
+  "voiceChat.invited": "{name} kutsuti rääkima",
+  "voiceChat.lower": "Langeta käsi",
+  "voiceChat.lowerName": "Langeta {name} käsi",
+  "voiceChat.askTitle": "{name} kutsub teid rääkima",
+  "voiceChat.askNotNow": "Mitte praegu",
+  "voiceChat.askUnmute": "Lülita heli sisse",
+  "voiceChat.captions": "Reaalajas pealdised",
+  "voiceChat.captionsOn": "Lülita reaalajas pealdised sisse",
+  "voiceChat.captionsOff": "Lülita reaalajas pealdised välja",
+  "voiceChat.captionsPreparing": "Pealdiste ettevalmistamine selles seadmes…",
+  "voiceChat.captionsWaiting": "Siin kuvatakse, mida inimesed ütlevad.",
+  "voiceChat.captionsNote": "Kirjutatakse selles seadmes. Kõne heli ei saadeta kuhugi.",
+  "voiceChat.captionsUnavailable": "Reaalajas pealdised ei ole teie keeles selles seadmes saadaval.",
 };

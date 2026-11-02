@@ -13,18 +13,19 @@ export const hi: Translation<typeof en> = {
   "memberAdmin": "{name}, एडमिन",
   "members_one": "{count} सदस्य",
   "members_other": "{count} सदस्य",
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "membersSeeAll_one": "सभी {count} देखें",
+  "membersSeeAll_other": "सभी {count} देखें",
+  "membersSeeAllHint": "नाम या यूज़रनेम से खोजें",
+  "membersSearch": "सदस्य खोजें",
+  "membersNoMatch": "“{query}” से कोई सदस्य मेल नहीं खाता",
+  "membersFound_one": "{count} सदस्य मिला",
+  "membersFound_other": "{count} सदस्य मिले",
   "subtitle.group_one": "ग्रुप · {count} सदस्य",
   "subtitle.group_other": "ग्रुप · {count} सदस्य",
   "subtitle.channel_one": "चैनल · {count} सदस्य",
   "subtitle.channel_other": "चैनल · {count} सदस्य",
   "partOf": "{name} का हिस्सा",
+  "channelMembersHidden": "कम्युनिटी की घोषणाओं में सदस्य सिर्फ़ उसके एडमिन देखते हैं, और अंदर और कौन है, यह सिर्फ़ एडमिन देख सकते हैं।",
   "editName": "ग्रुप का नाम बदलें",
   "editDescription": "ग्रुप का विवरण बदलें",
   "description.add": "ग्रुप का विवरण जोड़ें",
@@ -362,6 +363,9 @@ export const hi: Translation<typeof en> = {
   "common.withMore_other": "{names} +{count}", // en
   "encryption.groupReactions": "रिएक्शन",
   "encryption.groupOpen": "अभी एंड-टू-एंड एन्क्रिप्टेड नहीं: ग्रुप फ़ोटो, ग्रुप में कौन है और एडमिन कौन हैं, और कौन-से मैसेज पिन हैं (उनमें क्या लिखा है, यह नहीं)।",
+  "encryption.groupStillOpen": "एंड-टू-एंड एन्क्रिप्टेड नहीं: ग्रुप में कौन है और उसके एडमिन कौन हैं, जो सर्वर को मैसेज पहुँचाने के लिए चाहिए। फ़ोटो के एन्क्रिप्ट होने से पहले लगाई गई ग्रुप फ़ोटो तब तक वैसी ही रहती है जब तक कोई उसे बदल न दे।",
+  "encryption.groupPhoto": "ग्रुप की फ़ोटो",
+  "encryption.groupPins": "कौन-से मैसेज पिन हैं, और सदस्यों के टैग",
   "encryption.tabCode": "कोड",
   "encryption.tabScan": "स्कैन",
   "encryption.qrLabel": "{name} के साथ आपका सेफ़्टी नंबर, QR कोड के रूप में",
@@ -424,8 +428,4 @@ export const hi: Translation<typeof en> = {
   "business.item.open": "{name} खोलें",
   "business.labels": "लेबल",
   "business.labelsNone": "कोई नहीं",
-  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
-  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
-  "encryption.groupPhoto": "The group’s photo", // en
-  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

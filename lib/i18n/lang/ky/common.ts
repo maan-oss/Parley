@@ -32,10 +32,10 @@ export const ky: Translation<typeof en> = {
   "presence.lastSeenToday": "акыркы жолу бүгүн саат {time} көрүлгөн",
   "presence.lastSeenYesterday": "акыркы жолу кечээ саат {time} көрүлгөн",
   "presence.lastSeenOn": "акыркы жолу {date} көрүлгөн",
-  "size.bytes": "{n} B", // en
-  "size.kilobytes": "{n} KB", // en
-  "size.megabytes": "{n} MB", // en
-  "size.gigabytes": "{n} GB", // en
+  "size.bytes": "{n} Б",
+  "size.kilobytes": "{n} КБ",
+  "size.megabytes": "{n} МБ",
+  "size.gigabytes": "{n} ГБ",
   "languageName.en": "Англисче",
   "languageName.hi": "Хиндиче",
   "languageName.es": "Испанча",

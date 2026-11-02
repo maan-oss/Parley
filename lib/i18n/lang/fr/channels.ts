@@ -88,7 +88,7 @@ export const fr: Translation<typeof en> = {
   "composer.removePoll": "Supprimer le sondage",
   "composer.pollOptions_one": "{count} option", // en
   "composer.pollOptions_other": "{count} options", // en
-  "composer.pollOptions_many": "{count} options",
+  "composer.pollOptions_many": "{count} d’options",
   "composer.schedule": "Programmer la publication",
   "poll.voters_one": "{count} personne a voté",
   "poll.voters_other": "{count} personnes ont voté",

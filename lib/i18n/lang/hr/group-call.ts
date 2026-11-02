@@ -56,35 +56,37 @@ export const hr: Translation<typeof en> = {
   "voiceChat.react": "Reagiraj",
   "voiceChat.reactWith": "Reagiraj s {emoji}",
   "voiceChat.noMic": "Parley treba vaš mikrofon da biste se pridružili glasovnom chatu.",
-  "voiceChat.noMicListen": "Parley couldn’t open your microphone. You’re still listening.", // en
-  "voiceChat.listen": "Listen", // en
-  "voiceChat.listenLabel": "Listen to the voice chat, with your microphone off", // en
-  "voiceChat.listening": "Listening · your microphone is off", // en
-  "voiceChat.admin": "Admin", // en
-  "voiceChat.personLabel": "{name}: what you can do", // en
-  "voiceChat.handPlace": "Hand raised, number {count} in line", // en
-  "voiceChat.handFirst": "Hand raised · next to speak", // en
-  "voiceChat.handLater_one": "Hand raised · {count} person before them", // en
-  "voiceChat.handLater_other": "Hand raised · {count} people before them", // en
-  "voiceChat.canSpeak": "Microphone on", // en
-  "voiceChat.next": "Next to speak", // en
-  "voiceChat.justNow": "Just now", // en
-  "voiceChat.handsUp_one": "{count} hand up", // en
-  "voiceChat.handsUp_other": "{count} hands up", // en
-  "voiceChat.invite": "Invite to speak", // en
-  "voiceChat.inviteName": "Invite {name} to speak", // en
-  "voiceChat.inviteSub": "They’re asked. Their microphone stays off until they choose.", // en
-  "voiceChat.invited": "Asked {name} to speak", // en
-  "voiceChat.lower": "Lower hand", // en
-  "voiceChat.lowerName": "Lower {name}’s hand", // en
-  "voiceChat.askTitle": "{name} invites you to speak", // en
-  "voiceChat.askNotNow": "Not now", // en
-  "voiceChat.askUnmute": "Unmute", // en
-  "voiceChat.captions": "Live captions", // en
-  "voiceChat.captionsOn": "Turn on live captions", // en
-  "voiceChat.captionsOff": "Turn off live captions", // en
-  "voiceChat.captionsPreparing": "Getting captions ready on this device…", // en
-  "voiceChat.captionsWaiting": "What people say will show here.", // en
-  "voiceChat.captionsNote": "Written on this device. The call’s audio isn’t sent anywhere.", // en
-  "voiceChat.captionsUnavailable": "Live captions aren’t available in your language on this device.", // en
+  "voiceChat.noMicListen": "Parley nije uspio otvoriti vaš mikrofon. I dalje slušate.",
+  "voiceChat.listen": "Slušaj",
+  "voiceChat.listenLabel": "Slušaj glasovni chat s isključenim mikrofonom",
+  "voiceChat.listening": "Slušate · mikrofon je isključen",
+  "voiceChat.admin": "Administrator",
+  "voiceChat.personLabel": "{name}: što možete učiniti",
+  "voiceChat.handPlace": "Ruka podignuta, broj {count} u redu",
+  "voiceChat.handFirst": "Ruka podignuta · sljedeći na redu",
+  "voiceChat.handLater_one": "Ruka podignuta · {count} osoba ispred",
+  "voiceChat.handLater_other": "Ruka podignuta · {count} osoba ispred",
+  "voiceChat.handLater_few": "Ruka podignuta · {count} osobe ispred",
+  "voiceChat.canSpeak": "Mikrofon je uključen",
+  "voiceChat.next": "Sljedeći na redu",
+  "voiceChat.justNow": "Upravo sada",
+  "voiceChat.handsUp_one": "{count} podignuta ruka",
+  "voiceChat.handsUp_other": "{count} podignutih ruku",
+  "voiceChat.handsUp_few": "{count} podignute ruke",
+  "voiceChat.invite": "Pozovi da govori",
+  "voiceChat.inviteName": "Pozovi osobu {name} da govori",
+  "voiceChat.inviteSub": "Dobivaju poziv. Njihov mikrofon ostaje isključen dok ne odluče.",
+  "voiceChat.invited": "Poziv za govor poslan osobi {name}",
+  "voiceChat.lower": "Spusti ruku",
+  "voiceChat.lowerName": "Spusti ruku: {name}",
+  "voiceChat.askTitle": "{name} vas poziva da govorite",
+  "voiceChat.askNotNow": "Ne sada",
+  "voiceChat.askUnmute": "Uključi mikrofon",
+  "voiceChat.captions": "Titlovi uživo",
+  "voiceChat.captionsOn": "Uključi titlove uživo",
+  "voiceChat.captionsOff": "Isključi titlove uživo",
+  "voiceChat.captionsPreparing": "Priprema titlova na ovom uređaju…",
+  "voiceChat.captionsWaiting": "Ovdje će se prikazivati ono što ljudi govore.",
+  "voiceChat.captionsNote": "Stvaraju se na ovom uređaju. Zvuk poziva ne šalje se nikamo.",
+  "voiceChat.captionsUnavailable": "Titlovi uživo nisu dostupni na vašem jeziku na ovom uređaju.",
 };

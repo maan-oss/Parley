@@ -9,6 +9,10 @@ export const ro: Translation<typeof en> = {
   "addedYouTo": "{who} v-a adăugat",
   "joinedByLink": "{who} s-a alăturat folosind un link de invitație",
   "joinedByLinkYou": "V-ați alăturat folosind un link de invitație",
+  "communityAdded": "{who} a adăugat acest grup în comunitatea „{name}”",
+  "communityAddedYou": "Ați adăugat acest grup în comunitatea „{name}”",
+  "communityRemoved": "{who} a eliminat acest grup din comunitatea „{name}”",
+  "communityRemovedYou": "Ați eliminat acest grup din comunitatea „{name}”",
   "left": "{who} a părăsit grupul",
   "leftYou": "Ați părăsit grupul",
   "removed": "{who} l-a eliminat pe {them}",
@@ -107,8 +111,4 @@ export const ro: Translation<typeof en> = {
   "family.endKeptTeen": "Ați ales să păstrați supravegherea, iar {parent} a fost informat",
   "family.ended": "Supravegherea contului lui {teen} s-a încheiat. Setările lui pot fi din nou schimbate de el.",
   "family.endedTeen": "Supravegherea de către {parent} s-a încheiat. Setările dumneavoastră pot fi din nou schimbate de dumneavoastră.",
-  "communityAdded": "{who} added this group to the community “{name}”", // en
-  "communityAddedYou": "You added this group to the community “{name}”", // en
-  "communityRemoved": "{who} removed this group from the community “{name}”", // en
-  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

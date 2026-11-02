@@ -184,6 +184,12 @@ export const bg: Translation<typeof en> = {
   "nav.newChat": "Започнете нов чат",
   "connection.connecting": "Свързване…",
   "connection.waiting": "Изчакване на мрежа",
+  "connection.queued_one": "{count} за изпращане",
+  "connection.queued_other": "{count} за изпращане",
+  "waiting.title": "Чакат изпращане",
+  "waiting.note": "Ще тръгнат сами, в този ред, щом Parley има връзка с мрежата. Снимките, гласовите съобщения и файловете чакат шифровани на това устройство.",
+  "waiting.none": "Всичко е изпратено.",
+  "waiting.clock": "Изчакване",
   "connection.back": "Свързано",
   "update.ready": "Обновяването е готово",
   "update.restart": "Рестартирай",
@@ -204,6 +210,7 @@ export const bg: Translation<typeof en> = {
   "alert.newMessage": "Ново съобщение",
   "alert.mentioned": "{name} ви спомена в {chat}",
   "alert.fromSender": "{name}: {text}", // en
+  "alert.forAccount": "{title} · {account}", // en
   "refreshed": "Актуално",
   "search.archived": "Търсене в архивираните чатове",
   "search.messages": "Съобщения",
@@ -341,11 +348,4 @@ export const bg: Translation<typeof en> = {
   "labels.none": "Все още нямате етикети. Създайте един и го добавете към този чат.",
   "labels.new": "Нов етикет",
   "labels.saved": "Етикетите са запазени",
-  "alert.forAccount": "{title} · {account}", // en
-  "connection.queued_one": "{count} to send", // en
-  "connection.queued_other": "{count} to send", // en
-  "waiting.title": "Waiting to send", // en
-  "waiting.note": "These go by themselves, in this order, as soon as Parley can reach the network. Photos, voice messages and files wait sealed on this device.", // en
-  "waiting.none": "Everything has been sent.", // en
-  "waiting.clock": "Waiting", // en
 };

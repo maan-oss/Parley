@@ -52,35 +52,35 @@ export const sw: Translation<typeof en> = {
   "voiceChat.react": "Jibu",
   "voiceChat.reactWith": "Jibu kwa {emoji}",
   "voiceChat.noMic": "Parley inahitaji maikrofoni yako ili ujiunge na gumzo la sauti.",
-  "voiceChat.noMicListen": "Parley couldn’t open your microphone. You’re still listening.", // en
-  "voiceChat.listen": "Listen", // en
-  "voiceChat.listenLabel": "Listen to the voice chat, with your microphone off", // en
-  "voiceChat.listening": "Listening · your microphone is off", // en
-  "voiceChat.admin": "Admin", // en
-  "voiceChat.personLabel": "{name}: what you can do", // en
-  "voiceChat.handPlace": "Hand raised, number {count} in line", // en
-  "voiceChat.handFirst": "Hand raised · next to speak", // en
-  "voiceChat.handLater_one": "Hand raised · {count} person before them", // en
-  "voiceChat.handLater_other": "Hand raised · {count} people before them", // en
-  "voiceChat.canSpeak": "Microphone on", // en
-  "voiceChat.next": "Next to speak", // en
-  "voiceChat.justNow": "Just now", // en
-  "voiceChat.handsUp_one": "{count} hand up", // en
-  "voiceChat.handsUp_other": "{count} hands up", // en
-  "voiceChat.invite": "Invite to speak", // en
-  "voiceChat.inviteName": "Invite {name} to speak", // en
-  "voiceChat.inviteSub": "They’re asked. Their microphone stays off until they choose.", // en
-  "voiceChat.invited": "Asked {name} to speak", // en
-  "voiceChat.lower": "Lower hand", // en
-  "voiceChat.lowerName": "Lower {name}’s hand", // en
-  "voiceChat.askTitle": "{name} invites you to speak", // en
-  "voiceChat.askNotNow": "Not now", // en
-  "voiceChat.askUnmute": "Unmute", // en
-  "voiceChat.captions": "Live captions", // en
-  "voiceChat.captionsOn": "Turn on live captions", // en
-  "voiceChat.captionsOff": "Turn off live captions", // en
-  "voiceChat.captionsPreparing": "Getting captions ready on this device…", // en
-  "voiceChat.captionsWaiting": "What people say will show here.", // en
-  "voiceChat.captionsNote": "Written on this device. The call’s audio isn’t sent anywhere.", // en
-  "voiceChat.captionsUnavailable": "Live captions aren’t available in your language on this device.", // en
+  "voiceChat.noMicListen": "Parley haikuweza kufungua maikrofoni yako. Bado unasikiliza.",
+  "voiceChat.listen": "Sikiliza",
+  "voiceChat.listenLabel": "Sikiliza gumzo la sauti, ukiwa umezima maikrofoni",
+  "voiceChat.listening": "Inasikiliza · maikrofoni yako imezimwa",
+  "voiceChat.admin": "Msimamizi",
+  "voiceChat.personLabel": "{name}: unachoweza kufanya",
+  "voiceChat.handPlace": "Mkono umeinuliwa, nambari {count} kwenye foleni",
+  "voiceChat.handFirst": "Mkono umeinuliwa · anayefuata kuzungumza",
+  "voiceChat.handLater_one": "Mkono umeinuliwa · mtu {count} kabla yao",
+  "voiceChat.handLater_other": "Mkono umeinuliwa · watu {count} kabla yao",
+  "voiceChat.canSpeak": "Maikrofoni imewashwa",
+  "voiceChat.next": "Anayefuata kuzungumza",
+  "voiceChat.justNow": "Sasa hivi",
+  "voiceChat.handsUp_one": "Mkono {count} umeinuliwa",
+  "voiceChat.handsUp_other": "Mikono {count} imeinuliwa",
+  "voiceChat.invite": "Alika kuzungumza",
+  "voiceChat.inviteName": "Mwalike {name} kuzungumza",
+  "voiceChat.inviteSub": "Wanaulizwa. Maikrofoni yao inabaki imezimwa hadi watakapochagua.",
+  "voiceChat.invited": "{name} amealikwa kuzungumza",
+  "voiceChat.lower": "Shusha mkono",
+  "voiceChat.lowerName": "Shusha mkono wa {name}",
+  "voiceChat.askTitle": "{name} anakualika kuzungumza",
+  "voiceChat.askNotNow": "Si sasa",
+  "voiceChat.askUnmute": "Washa sauti",
+  "voiceChat.captions": "Manukuu ya moja kwa moja",
+  "voiceChat.captionsOn": "Washa manukuu ya moja kwa moja",
+  "voiceChat.captionsOff": "Zima manukuu ya moja kwa moja",
+  "voiceChat.captionsPreparing": "Inaandaa manukuu kwenye kifaa hiki…",
+  "voiceChat.captionsWaiting": "Wanachosema watu kitaonekana hapa.",
+  "voiceChat.captionsNote": "Yanaandikwa kwenye kifaa hiki. Sauti ya simu haitumwi popote.",
+  "voiceChat.captionsUnavailable": "Manukuu ya moja kwa moja hayapatikani kwa lugha yako kwenye kifaa hiki.",
 };

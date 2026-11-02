@@ -125,7 +125,11 @@ export const he: Translation<typeof en> = {
   "preview.location": "מיקום",
   "preview.live": "מיקום חי",
   "preview.liveEnded": "המיקום החי הסתיים",
+  "preview.arrived": "הגיע/ה",
+  "preview.arrivedAt": "הגיע/ה אל {place}",
   "preview.sticker": "סטיקר",
+  "preview.stickerPack": "חבילת סטיקרים",
+  "preview.gif": "GIF", // en
   "preview.message": "הודעה",
   "preview.statusMention": "אזכור בסטטוס",
   "waiting": "ממתין להודעה הזו. זה יכול לקחת זמן.",
@@ -248,6 +252,26 @@ export const he: Translation<typeof en> = {
   "send.retry": "נסה שוב",
   "send.cancel": "בטל העלאה",
   "send.progress": "שולח, {percent}",
+  "send.pause": "Pause upload", // en
+  "send.resume": "Resume upload", // en
+  "send.paused": "Paused", // en
+  "send.waiting": "Waiting for network", // en
+  "send.cancelSend": "Cancel", // en
+  "send.cancelLabel": "Cancel sending {name}", // en
+  "transfer.sizes": "{done} of {total}", // en
+  "transfer.sizesLeft": "{done} of {total} · {left}", // en
+  "transfer.paused": "Paused · {done} of {total}", // en
+  "transfer.waiting": "Waiting for network · {done} of {total}", // en
+  "transfer.secondsLeft_one": "{count} second left", // en
+  "transfer.secondsLeft_other": "{count} seconds left", // en
+  "transfer.minutesLeft_one": "{count} min left", // en
+  "transfer.minutesLeft_other": "{count} min left", // en
+  "transfer.hoursLeft_one": "About {count} hour left", // en
+  "transfer.hoursLeft_other": "About {count} hours left", // en
+  "transfer.pauseDownload": "Pause download", // en
+  "transfer.resumeDownload": "Resume download", // en
+  "transfer.cancelDownload": "Cancel download", // en
+  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
   "voice.holdHint": "החזק כדי להקליט, שחרר כדי לשלוח",
   "voice.slideCancel": "החלק כדי לבטל",
   "voice.lockHint": "החלק למעלה כדי לנעול",
@@ -324,6 +348,56 @@ export const he: Translation<typeof en> = {
   "location.pinHint": "גרור את המפה עד שהסיכה נמצאת על הנקודה שברצונך לשלוח.",
   "location.sendSpot": "שלח את הנקודה הזו",
   "location.pinned": "נקודה מסומנת",
+  "location.liveHintPhone": "ממשיך להתעדכן בערך כל 15 שניות, גם כש-Parley סגור או שהמסך כבוי. מוצגת התראה בזמן השיתוף.",
+  "location.liveHintScreen": "מתעדכן בערך כל 15 שניות כל עוד הלשונית הזו נשארת פתוחה. המסך נשאר דלוק בזמן השיתוף.",
+  "location.untilArrive": "עד שאגיע",
+  "location.shareUntilArrive": "שתף עד שאגיע",
+  "location.destSearch": "לאן אתה הולך?",
+  "location.destHint": "הקלד מקום או כתובת. השיתוף נעצר מעצמו כשתגיע.",
+  "location.destHintPin": "הקלד מקום או כתובת, או הצב סיכה במפה. השיתוף נעצר מעצמו כשתגיע.",
+  "location.destDropPin": "הצב סיכה במפה",
+  "location.destPinHint": "גרור את המפה עד שהסיכה תהיה על המקום שאליו אתה הולך.",
+  "location.destUseSpot": "לך לכאן",
+  "location.destPinned": "סיכה שהוצבה",
+  "location.destChange": "שנה לאן אתה הולך",
+  "location.destAway": "{distance} מכאן",
+  "location.destHere": "אתה כבר שם. בחר מקום רחוק יותר מ-{distance}.",
+  "location.destStops": "נעצר מעצמו כשתגיע, או אחרי 8 שעות.",
+  "location.toGo": "נשארו {distance}",
+  "location.toGoPlace": "נשארו {distance} אל {place}",
+  "location.heading": "בדרך אל {place}",
+  "location.headingPin": "בדרך אל סיכה שהוצבה",
+  "location.stopsAtOrUntil": "נעצר עם ההגעה, או ב-{time}",
+  "location.arrived": "הגיע/ה",
+  "location.arrivedAt": "הגיע/ה אל {place}",
+  "location.tookAt": "לקח {took} · {time}",
+  "location.background.title": "המשך לשתף גם אם Android סוגר את Parley",
+  "location.background.body": "בשיתוף ארוך, Android לפעמים סוגר אפליקציות ברקע. כשהמיקום מותר כל הזמן, Parley ממשיך לעקוב גם כשהוא סגור ועדיין נעצר כשתגיע, ואז שולח איפה אתה ברגע שהוא נפתח. הוא משמש רק בזמן שאתה משתף מיקום חי, וההתראה מוצגת בכל פעם שהוא בשימוש.",
+  "location.background.allow": "אפשר כל הזמן",
+  "location.background.notNow": "לא עכשיו",
+  "location.notify.title": "משתף מיקום חי ב-{chat}",
+  "location.notify.titleMany_one": "משתף מיקום חי ב-{count} צ'אט",
+  "location.notify.titleMany_other": "משתף מיקום חי ב-{count} צ'אטים",
+  "location.notify.titleMany_two": "משתף מיקום חי ב-{count} צ'אטים",
+  "location.notify.hidden": "משתף מיקום חי",
+  "location.notify.channel": "מיקום חי",
+  "location.notify.paused": "פתח את Parley כדי להמשיך לשתף",
+  "location.notify.untilArrive": "עד שתגיע",
+  "location.notify.untilArrivePlace": "עד שתגיע אל {place}",
+  "liveNow.title": "חי עכשיו",
+  "liveNow.bandYou": "אתה משתף מיקום חי",
+  "liveNow.bandOne": "{name} משתף/ת מיקום חי",
+  "liveNow.bandMany": "{names} משתפים מיקום חי",
+  "liveNow.view": "הצג",
+  "liveNow.updatedJustNow": "עודכן ממש עכשיו",
+  "liveNow.updatedAgo": "עודכן {ago}",
+  "liveNow.updatedAway": "{updated} · במרחק {distance}",
+  "liveNow.waiting": "ממתין למיקום שלהם",
+  "liveNow.until": "עד {time}",
+  "liveNow.showAll": "הצג את כולם",
+  "liveNow.showDistance": "הצג כמה רחוק כל אחד",
+  "liveNow.distanceOff": "המיקום כבוי. נסה שוב",
+  "liveNow.none": "אף אחד לא משתף כרגע מיקום חי בצ'אט הזה.",
   "emoji.smileys": "פרצופים",
   "emoji.gestures": "תנועות יד",
   "emoji.hearts": "לבבות",
@@ -352,6 +426,39 @@ export const he: Translation<typeof en> = {
   "gif.none": "לא נמצאו GIF.",
   "gif.send": "שלח את ה-GIF הזה",
   "gif.powered": "מופעל על ידי GIPHY",
+  "gif.views": "רשימות GIF",
+  "gif.yours": "ה-GIFים שלך",
+  "gif.trending": "פופולריים",
+  "gif.categories": "קטגוריות",
+  "gif.categoryLabel": "GIF: {name}",
+  "gif.sendNamed": "שלח GIF: {title}",
+  "gif.recent": "אחרונים",
+  "gif.favourites": "מועדפים",
+  "gif.made": "נוצרו על ידך",
+  "gif.make": "צור GIF",
+  "gif.makeLabel": "צור GIF מסרטון",
+  "gif.emptyYours": "ה-GIFים שאתה שולח ומוסיף למועדפים נשארים כאן, במכשיר הזה.",
+  "gif.unreachable": "אי אפשר להגיע ל-GIFים כרגע.",
+  "gif.tryAgain": "נסה שוב",
+  "gif.menu": "GIF", // en
+  "gif.addFavourite": "הוסף ל-GIFים שלך",
+  "gif.removeFavourite": "הסר מה-GIFים שלך",
+  "gif.favourited": "נוסף ל-GIFים שלך",
+  "gif.unfavourited": "הוסר מה-GIFים שלך",
+  "gif.favouriteFailed": "אי אפשר היה לשמור את ה-GIF הזה במכשיר הזה.",
+  "gif.delete": "מחק GIF",
+  "gif.deleted": "ה-GIF נמחק",
+  "gif.makeTitle": "יצירת GIF",
+  "gif.makePreview": "ה-GIF שלך כפי שיתנגן",
+  "gif.making": "יוצר את ה-GIF… {percent}%",
+  "gif.makeHint": "בחר עד {seconds} שניות. הוא נשלח בלי קול ומתנגן בלולאה.",
+  "gif.sendMade": "שלח GIF",
+  "gif.cantMake": "הדפדפן הזה לא יכול ליצור GIF מהסרטון הזה.",
+  "trim.start": "התחלה",
+  "trim.end": "סיום",
+  "trim.seconds": "{seconds} שנ׳",
+  "trim.secondsLong": "{seconds} שניות",
+  "trim.length": "{seconds} שנ׳",
   "contactSheet.title": "שתף איש קשר",
   "contactSheet.search": "חפש לפי שם, שם משתמש או מספר",
   "contactSheet.contacts": "אנשי קשר",
@@ -390,6 +497,34 @@ export const he: Translation<typeof en> = {
   "stickerMaker.cutFailed": "גזירה לא זמינה במכשיר הזה, לכן הסטיקר יישאר מעוגל.",
   "stickerMaker.outline": "קו מתאר לבן",
   "stickerMaker.send": "שלח סטיקר",
+  "stickerMaker.moving": "מונפש",
+  "stickerMaker.making": "יוצר… {percent}%",
+  "stickerMaker.hintMoving": "בחר עד {seconds} שניות, ואז גרור ושנה גודל כדי לתחום אותו.",
+  "stickerMaker.cantMove": "הדפדפן הזה לא יכול ליצור סטיקר נע. נסה תמונה במקום.",
+  "stickerMaker.text": "מילים על הסטיקר",
+  "stickerMaker.textPlaceholder": "הקלד משהו",
+  "stickerMaker.removeText": "הסר את המילים",
+  "stickerMaker.textSize": "גודל",
+  "stickerPack.send": "שלח כחבילה",
+  "stickerPack.title": "שליחה כחבילה",
+  "stickerPack.intro": "הסטיקרים שלך נשלחים לצ'אט הזה יחד, ואפשר להוסיף את כולם בהקשה אחת.",
+  "stickerPack.name": "שם החבילה",
+  "stickerPack.defaultName": "הסטיקרים של {name}",
+  "stickerPack.pick": "סטיקרים בחבילה",
+  "stickerPack.sendCount_one": "שלח {count} סטיקר",
+  "stickerPack.sendCount_other": "שלח {count} סטיקרים",
+  "stickerPack.sendCount_two": "שלח {count} סטיקרים",
+  "stickerPack.count_one": "{count} סטיקר",
+  "stickerPack.count_other": "{count} סטיקרים",
+  "stickerPack.count_two": "{count} סטיקרים",
+  "stickerPack.add": "הוסף לסטיקרים שלך",
+  "stickerPack.addedButton": "נוסף לסטיקרים שלך",
+  "stickerPack.show": "הצג סטיקרים",
+  "stickerPack.added": "החבילה נוספה לסטיקרים שלך",
+  "stickerPack.addFailed": "אי אפשר היה לשמור את הסטיקרים האלה במכשיר הזה.",
+  "stickerPack.remove": "הסר חבילה",
+  "stickerPack.removeNamed": "הסר את {name}",
+  "stickerPack.removed": "החבילה הוסרה",
   "wallpaper.title": "ערכת נושא לצ'אט",
   "wallpaper.applied": "{name} הוחל",
   "wallpaper.chatOnly": "ערכות נושא חלות על הצ'אט הזה בלבד.",
@@ -798,6 +933,14 @@ export const he: Translation<typeof en> = {
   "poll.hideVotersNote": "כולם רואים כמה הצביעו לכל אפשרות, אבל לא מי.",
   "poll.letAdd": "אפשר לאנשים להוסיף אפשרויות",
   "keyChanged": "מספר הבטיחות של {name} השתנה. הקש כדי לבדוק.",
+  "keyHold.panel": "הודעות מוחזקות בגלל מספר בטיחות חדש",
+  "keyHold.title": "מספר הבטיחות של {name} השתנה. בדוק אותו לפני שתשלח",
+  "keyHold.explain": "אימתת את {name} בעבר. הודעות אליו/אליה ממתינות כאן עד שתבדוק את המספר החדש, או תבחר “שלח בכל זאת”.",
+  "keyHold.waiting_one": "{count} הודעה ממתינה לשליחה.",
+  "keyHold.waiting_other": "{count} הודעות ממתינות לשליחה.",
+  "keyHold.waiting_two": "{count} הודעות ממתינות לשליחה.",
+  "keyHold.check": "בדוק",
+  "keyHold.sendAnyway": "שלח בכל זאת",
   "preview.product": "פריט",
   "preview.productNamed": "פריט · {name}",
   "business.headerLine": "{category} · {seen}", // en
@@ -813,143 +956,4 @@ export const he: Translation<typeof en> = {
   "business.sendEmpty": "הקטלוג שלך ריק. הוסף פריטים בהגדרות, תחת כלי עסקים.",
   "business.sendOpen": "פתח כלי עסקים",
   "business.sendFailed": "הקטלוג שלך לא נטען. נסה שוב.",
-  "preview.arrived": "Arrived", // en
-  "preview.arrivedAt": "Arrived at {place}", // en
-  "preview.stickerPack": "Sticker pack", // en
-  "preview.gif": "GIF", // en
-  "location.liveHintPhone": "Keeps updating about every 15 seconds, even with Parley closed or the screen off. A notification shows while you share.", // en
-  "location.liveHintScreen": "Updates about every 15 seconds while this tab stays open. The screen stays on while you share.", // en
-  "location.untilArrive": "Until I arrive", // en
-  "location.shareUntilArrive": "Share until I arrive", // en
-  "location.destSearch": "Where are you going?", // en
-  "location.destHint": "Type a place or an address. The share stops by itself when you get there.", // en
-  "location.destHintPin": "Type a place or an address, or drop a pin on the map. The share stops by itself when you get there.", // en
-  "location.destDropPin": "Drop a pin on the map", // en
-  "location.destPinHint": "Drag the map until the pin is on where you’re going.", // en
-  "location.destUseSpot": "Go here", // en
-  "location.destPinned": "Dropped pin", // en
-  "location.destChange": "Change where you’re going", // en
-  "location.destAway": "{distance} from here", // en
-  "location.destHere": "You’re already there. Pick somewhere further than {distance} away.", // en
-  "location.destStops": "Stops by itself when you get there, or after 8 hours.", // en
-  "location.toGo": "{distance} to go", // en
-  "location.toGoPlace": "{distance} to {place}", // en
-  "location.heading": "Heading to {place}", // en
-  "location.headingPin": "On the way to a dropped pin", // en
-  "location.stopsAtOrUntil": "Stops on arrival, or at {time}", // en
-  "location.arrived": "Arrived", // en
-  "location.arrivedAt": "Arrived at {place}", // en
-  "location.tookAt": "Took {took} · {time}", // en
-  "location.background.title": "Keep sharing if Android closes Parley", // en
-  "location.background.body": "On a long share, Android sometimes closes apps in the background. With location allowed all the time, Parley keeps track while it’s closed and still stops when you arrive, then sends where you are the moment it opens. It’s only used while you share live, and the notification shows whenever it is.", // en
-  "location.background.allow": "Allow all the time", // en
-  "location.background.notNow": "Not now", // en
-  "location.notify.title": "Sharing live location in {chat}", // en
-  "location.notify.titleMany_one": "Sharing live location in {count} chat", // en
-  "location.notify.titleMany_other": "Sharing live location in {count} chats", // en
-  "location.notify.hidden": "Sharing live location", // en
-  "location.notify.channel": "Live location", // en
-  "location.notify.paused": "Open Parley to keep sharing", // en
-  "location.notify.untilArrive": "Until you arrive", // en
-  "location.notify.untilArrivePlace": "Until you arrive at {place}", // en
-  "liveNow.title": "Live now", // en
-  "liveNow.bandYou": "You’re sharing live location", // en
-  "liveNow.bandOne": "{name} is sharing live location", // en
-  "liveNow.bandMany": "{names} are sharing live location", // en
-  "liveNow.view": "View", // en
-  "liveNow.updatedJustNow": "Updated just now", // en
-  "liveNow.updatedAgo": "Updated {ago}", // en
-  "liveNow.updatedAway": "{updated} · {distance} away", // en
-  "liveNow.waiting": "Waiting for their position", // en
-  "liveNow.until": "Until {time}", // en
-  "liveNow.showAll": "Show everyone", // en
-  "liveNow.showDistance": "Show how far away everyone is", // en
-  "liveNow.distanceOff": "Location is off. Try again", // en
-  "liveNow.none": "No one is sharing their live location in this chat right now.", // en
-  "gif.views": "GIF lists", // en
-  "gif.yours": "Your GIFs", // en
-  "gif.trending": "Trending", // en
-  "gif.categories": "Categories", // en
-  "gif.categoryLabel": "{name} GIFs", // en
-  "gif.sendNamed": "Send GIF: {title}", // en
-  "gif.recent": "Recent", // en
-  "gif.favourites": "Favourites", // en
-  "gif.made": "Made by you", // en
-  "gif.make": "Make a GIF", // en
-  "gif.makeLabel": "Make a GIF from a video", // en
-  "gif.emptyYours": "GIFs you send and add to your favourites stay here, on this device.", // en
-  "gif.unreachable": "GIFs can’t be reached right now.", // en
-  "gif.tryAgain": "Try again", // en
-  "gif.menu": "GIF", // en
-  "gif.addFavourite": "Add to Your GIFs", // en
-  "gif.removeFavourite": "Remove from Your GIFs", // en
-  "gif.favourited": "Added to Your GIFs", // en
-  "gif.unfavourited": "Removed from Your GIFs", // en
-  "gif.favouriteFailed": "That GIF couldn’t be kept on this device.", // en
-  "gif.delete": "Delete GIF", // en
-  "gif.deleted": "GIF deleted", // en
-  "gif.makeTitle": "Make a GIF", // en
-  "gif.makePreview": "Your GIF as it will play", // en
-  "gif.making": "Making the GIF… {percent}%", // en
-  "gif.makeHint": "Pick up to {seconds} seconds. It goes without sound and plays on a loop.", // en
-  "gif.sendMade": "Send GIF", // en
-  "gif.cantMake": "This browser can’t make a GIF from that video.", // en
-  "trim.start": "Start", // en
-  "trim.end": "End", // en
-  "trim.seconds": "{seconds} s", // en
-  "trim.secondsLong": "{seconds} seconds", // en
-  "trim.length": "{seconds} s", // en
-  "stickerMaker.moving": "Animated", // en
-  "stickerMaker.making": "Making it… {percent}%", // en
-  "stickerMaker.hintMoving": "Pick up to {seconds} seconds, then drag and zoom to frame it.", // en
-  "stickerMaker.cantMove": "This browser can’t make a sticker that moves. Try a photo instead.", // en
-  "stickerMaker.text": "Words on the sticker", // en
-  "stickerMaker.textPlaceholder": "Type something", // en
-  "stickerMaker.removeText": "Take the words off", // en
-  "stickerMaker.textSize": "Size", // en
-  "stickerPack.send": "Send as pack", // en
-  "stickerPack.title": "Send as a pack", // en
-  "stickerPack.intro": "Your stickers go to this chat together, and they can add them all with one tap.", // en
-  "stickerPack.name": "Pack name", // en
-  "stickerPack.defaultName": "{name}’s stickers", // en
-  "stickerPack.pick": "Stickers in the pack", // en
-  "stickerPack.sendCount_one": "Send {count} sticker", // en
-  "stickerPack.sendCount_other": "Send {count} stickers", // en
-  "stickerPack.count_one": "{count} sticker", // en
-  "stickerPack.count_other": "{count} stickers", // en
-  "stickerPack.add": "Add to your stickers", // en
-  "stickerPack.addedButton": "Added to your stickers", // en
-  "stickerPack.show": "Show stickers", // en
-  "stickerPack.added": "Pack added to your stickers", // en
-  "stickerPack.addFailed": "Those stickers couldn’t be kept on this device.", // en
-  "stickerPack.remove": "Remove pack", // en
-  "stickerPack.removeNamed": "Remove {name}", // en
-  "stickerPack.removed": "Pack removed", // en
-  "keyHold.panel": "Messages held for a new safety number", // en
-  "keyHold.title": "{name}’s safety number changed. Check it before you send", // en
-  "keyHold.explain": "You verified {name} before. Messages to them wait here until you check the new number, or choose Send anyway.", // en
-  "keyHold.waiting_one": "{count} message is waiting to go.", // en
-  "keyHold.waiting_other": "{count} messages are waiting to go.", // en
-  "keyHold.check": "Check", // en
-  "keyHold.sendAnyway": "Send anyway", // en
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
 };

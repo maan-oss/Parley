@@ -31,6 +31,13 @@ export const nb: Translation<typeof en> = {
   "community.about": "Hva handler det om? (valgfritt)",
   "community.description": "Beskrivelse",
   "community.note": "Du blir administrator for det. Bare administratorer kan skrive i kanalen for kunngjøringer.",
+  "community.listed": "Vis i Utforsk",
+  "community.listedOff": "Privat. Bare personer du legger til, kan bli med, og navnet og beskrivelsen er ende-til-ende-kryptert.",
+  "community.listedOn": "Alle kan finne det og bli med, så navnet og beskrivelsen er ikke kryptert.",
+  "community.sealedName": "Fellesskap",
+  "community.privateNote": "Privat · ende-til-ende-kryptert",
+  "community.addMembers": "Legg til medlemmer",
+  "community.addMembersSub": "Fra infoen til kunngjøringene",
   "community.create": "Opprett fellesskap",
   "community.ready": "{name} er klart",
   "community.yours": "Dine fellesskap",
@@ -56,6 +63,25 @@ export const nb: Translation<typeof en> = {
   "community.leave": "Forlat",
   "community.leaveTitle": "Forlat fellesskapet",
   "community.join": "Bli med i fellesskapet",
+  "community.edit": "Rediger fellesskap",
+  "community.saving": "Lagrer…",
+  "community.saved": "Fellesskapet er oppdatert",
+  "community.noKey": "Denne enheten kan ikke åpne nøkkelen til fellesskapet ennå. Åpne kunngjøringene i fellesskapet, og prøv igjen.",
+  "community.manage": "Administrer grupper",
+  "community.manageSub": "Legg til grupper du er administrator for, eller fjern grupper",
+  "community.manageNote": "Medlemmene i en gruppe ser en linje når gruppen blir med i fellesskapet eller forlater det. De blir selv med i fellesskapet.",
+  "community.inThis_one": "{count} gruppe i dette fellesskapet",
+  "community.inThis_other": "{count} grupper i dette fellesskapet",
+  "community.yourGroups": "Gruppene dine du kan legge til",
+  "community.noneToAdd": "Grupper du er administrator for som ikke er i et fellesskap, vises her.",
+  "community.add": "Legg til",
+  "community.remove": "Fjern",
+  "community.addName": "Legg til {name} i fellesskapet",
+  "community.removeName": "Ta {name} ut av fellesskapet",
+  "community.added": "La til {name}",
+  "community.removed": "Tok ut {name}",
+  "community.upcoming": "På gang i dette fellesskapet",
+  "community.announcementsShort": "Kunngjøringer",
   "admin.nameRequired": "En gruppe trenger et navn.",
   "admin.editInfo": "Rediger gruppeinformasjon",
   "admin.editInfoText": "Endre gruppens navn, beskrivelse og bilde.",
@@ -186,30 +212,4 @@ export const nb: Translation<typeof en> = {
   "safety.stay": "Bli",
   "safety.quiet": "Meldingene forblir skjult, og gruppen lager ingen lyd før du bestemmer noe annet.",
   "safety.left": "Du forlot gruppen",
-  "community.listed": "List in Discover", // en
-  "community.listedOff": "Private. Only people you add can join, and its name and description are end-to-end encrypted.", // en
-  "community.listedOn": "Anyone can find and join it, so its name and description aren’t encrypted.", // en
-  "community.sealedName": "Community", // en
-  "community.privateNote": "Private · end-to-end encrypted", // en
-  "community.addMembers": "Add members", // en
-  "community.addMembersSub": "From the announcements’ info", // en
-  "community.edit": "Edit community", // en
-  "community.saving": "Saving…", // en
-  "community.saved": "Community updated", // en
-  "community.noKey": "This device can’t open the community’s key yet. Open the community’s announcements, then try again.", // en
-  "community.manage": "Manage groups", // en
-  "community.manageSub": "Add groups you’re an admin of, or take groups out", // en
-  "community.manageNote": "A group’s members see a line when it joins or leaves the community. They join the community themselves.", // en
-  "community.inThis_one": "{count} group in this community", // en
-  "community.inThis_other": "{count} groups in this community", // en
-  "community.yourGroups": "Your groups you can add", // en
-  "community.noneToAdd": "Groups you’re an admin of that aren’t in a community show here.", // en
-  "community.add": "Add", // en
-  "community.remove": "Remove", // en
-  "community.addName": "Add {name} to the community", // en
-  "community.removeName": "Take {name} out of the community", // en
-  "community.added": "Added {name}", // en
-  "community.removed": "Took {name} out", // en
-  "community.upcoming": "Coming up in this community", // en
-  "community.announcementsShort": "Announcements", // en
 };

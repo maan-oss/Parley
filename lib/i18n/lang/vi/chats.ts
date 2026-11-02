@@ -184,6 +184,12 @@ export const vi: Translation<typeof en> = {
   "nav.newChat": "Bắt đầu trò chuyện mới",
   "connection.connecting": "Đang kết nối…",
   "connection.waiting": "Đang chờ mạng",
+  "connection.queued_one": "{count} đang chờ gửi",
+  "connection.queued_other": "{count} đang chờ gửi",
+  "waiting.title": "Đang chờ gửi",
+  "waiting.note": "Những tin này sẽ tự gửi, theo thứ tự này, ngay khi Parley kết nối được mạng. Ảnh, tin nhắn thoại và tệp chờ ở trạng thái đã mã hóa trên thiết bị này.",
+  "waiting.none": "Mọi thứ đã được gửi.",
+  "waiting.clock": "Đang chờ",
   "connection.back": "Đã kết nối",
   "update.ready": "Đã có bản cập nhật",
   "update.restart": "Khởi động lại",
@@ -204,6 +210,7 @@ export const vi: Translation<typeof en> = {
   "alert.newMessage": "Tin nhắn mới",
   "alert.mentioned": "{name} đã nhắc đến bạn trong {chat}",
   "alert.fromSender": "{name}: {text}", // en
+  "alert.forAccount": "{title} · {account}", // en
   "refreshed": "Đã cập nhật mới nhất",
   "search.archived": "Tìm trong trò chuyện đã lưu trữ",
   "search.messages": "Tin nhắn",
@@ -341,11 +348,4 @@ export const vi: Translation<typeof en> = {
   "labels.none": "Bạn chưa có nhãn nào. Hãy tạo một nhãn rồi gắn vào trò chuyện này.",
   "labels.new": "Nhãn mới",
   "labels.saved": "Đã lưu nhãn",
-  "alert.forAccount": "{title} · {account}", // en
-  "connection.queued_one": "{count} to send", // en
-  "connection.queued_other": "{count} to send", // en
-  "waiting.title": "Waiting to send", // en
-  "waiting.note": "These go by themselves, in this order, as soon as Parley can reach the network. Photos, voice messages and files wait sealed on this device.", // en
-  "waiting.none": "Everything has been sent.", // en
-  "waiting.clock": "Waiting", // en
 };

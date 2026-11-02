@@ -9,6 +9,10 @@ export const nb: Translation<typeof en> = {
   "addedYouTo": "{who} la deg til",
   "joinedByLink": "{who} ble med via en invitasjonslenke",
   "joinedByLinkYou": "Du ble med via en invitasjonslenke",
+  "communityAdded": "{who} la denne gruppen til i fellesskapet «{name}»",
+  "communityAddedYou": "Du la denne gruppen til i fellesskapet «{name}»",
+  "communityRemoved": "{who} tok denne gruppen ut av fellesskapet «{name}»",
+  "communityRemovedYou": "Du tok denne gruppen ut av fellesskapet «{name}»",
   "left": "{who} forlot",
   "leftYou": "Du forlot",
   "removed": "{who} fjernet {them}",
@@ -99,8 +103,4 @@ export const nb: Translation<typeof en> = {
   "family.endKeptTeen": "Du valgte å beholde tilsynet, og {parent} fikk beskjed",
   "family.ended": "Tilsynet med kontoen til {teen} er avsluttet. Innstillingene kan tenåringen endre selv igjen.",
   "family.endedTeen": "Tilsynet fra {parent} er avsluttet. Innstillingene dine kan du endre selv igjen.",
-  "communityAdded": "{who} added this group to the community “{name}”", // en
-  "communityAddedYou": "You added this group to the community “{name}”", // en
-  "communityRemoved": "{who} removed this group from the community “{name}”", // en
-  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

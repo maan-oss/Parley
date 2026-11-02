@@ -184,6 +184,12 @@ export const sq: Translation<typeof en> = {
   "nav.newChat": "Fillo një bisedë të re",
   "connection.connecting": "Duke u lidhur…",
   "connection.waiting": "Duke pritur rrjetin",
+  "connection.queued_one": "{count} për t’u dërguar",
+  "connection.queued_other": "{count} për t’u dërguar",
+  "waiting.title": "Në pritje të dërgimit",
+  "waiting.note": "Këto dërgohen vetë, në këtë renditje, sapo Parley arrin rrjetin. Fotot, mesazhet zanore dhe skedarët presin të enkriptuara në këtë pajisje.",
+  "waiting.none": "Gjithçka u dërgua.",
+  "waiting.clock": "Në pritje",
   "connection.back": "I lidhur",
   "update.ready": "Përditësimi është gati",
   "update.restart": "Rinis",
@@ -204,6 +210,7 @@ export const sq: Translation<typeof en> = {
   "alert.newMessage": "Mesazh i ri",
   "alert.mentioned": "{name} të ka përmendur në {chat}",
   "alert.fromSender": "{name}: {text}", // en
+  "alert.forAccount": "{title} · {account}", // en
   "refreshed": "Gjithçka është e përditësuar",
   "search.archived": "Kërko në bisedat e arkivuara",
   "search.messages": "Mesazhet",
@@ -341,11 +348,4 @@ export const sq: Translation<typeof en> = {
   "labels.none": "Nuk keni ende asnjë etiketë. Krijoni një dhe vendoseni te kjo bisedë.",
   "labels.new": "Etiketë e re",
   "labels.saved": "Etiketat u ruajtën",
-  "alert.forAccount": "{title} · {account}", // en
-  "connection.queued_one": "{count} to send", // en
-  "connection.queued_other": "{count} to send", // en
-  "waiting.title": "Waiting to send", // en
-  "waiting.note": "These go by themselves, in this order, as soon as Parley can reach the network. Photos, voice messages and files wait sealed on this device.", // en
-  "waiting.none": "Everything has been sent.", // en
-  "waiting.clock": "Waiting", // en
 };

@@ -13,18 +13,19 @@ export const nl: Translation<typeof en> = {
   "memberAdmin": "{name}, beheerder",
   "members_one": "{count} lid",
   "members_other": "{count} leden",
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "membersSeeAll_one": "Alle {count} bekijken",
+  "membersSeeAll_other": "Alle {count} bekijken",
+  "membersSeeAllHint": "Zoeken op naam of gebruikersnaam",
+  "membersSearch": "Leden zoeken",
+  "membersNoMatch": "Geen lid komt overeen met “{query}”",
+  "membersFound_one": "{count} lid gevonden",
+  "membersFound_other": "{count} leden gevonden",
   "subtitle.group_one": "Groep · {count} lid",
   "subtitle.group_other": "Groep · {count} leden",
   "subtitle.channel_one": "Kanaal · {count} lid",
   "subtitle.channel_other": "Kanaal · {count} leden",
   "partOf": "Onderdeel van {name}",
+  "channelMembersHidden": "In de aankondigingen van een community zien leden alleen de beheerders, en alleen de beheerders zien wie er verder in zit.",
   "editName": "Groepsnaam bewerken",
   "editDescription": "Groepsbeschrijving bewerken",
   "description.add": "Groepsbeschrijving toevoegen",
@@ -362,6 +363,9 @@ export const nl: Translation<typeof en> = {
   "common.withMore_other": "{names} +{count}", // en
   "encryption.groupReactions": "Reacties",
   "encryption.groupOpen": "Nog niet eind-tot-eind versleuteld: de groepsfoto, wie er in de groep zit en wie de beheerders zijn, en welke berichten zijn vastgezet (niet wat erin staat).",
+  "encryption.groupStillOpen": "Niet eind-tot-eind versleuteld: wie er in de groep zit en wie de beheerders zijn, wat de server nodig heeft om berichten af te leveren. Een groepsfoto die is ingesteld voordat foto’s werden versleuteld, blijft zoals hij was totdat iemand hem wijzigt.",
+  "encryption.groupPhoto": "De foto van de groep",
+  "encryption.groupPins": "Welke berichten zijn vastgezet, en ledentags",
   "encryption.tabCode": "Code", // en
   "encryption.tabScan": "Scannen",
   "encryption.qrLabel": "Uw veiligheidsnummer met {name}, als QR-code",
@@ -424,8 +428,4 @@ export const nl: Translation<typeof en> = {
   "business.item.open": "{name} openen",
   "business.labels": "Labels", // en
   "business.labelsNone": "Geen",
-  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
-  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
-  "encryption.groupPhoto": "The group’s photo", // en
-  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

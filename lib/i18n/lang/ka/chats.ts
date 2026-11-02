@@ -184,6 +184,12 @@ export const ka: Translation<typeof en> = {
   "nav.newChat": "ახალი ჩატის დაწყება",
   "connection.connecting": "უკავშირდება…",
   "connection.waiting": "ქსელის ლოდინი",
+  "connection.queued_one": "{count} გასაგზავნია",
+  "connection.queued_other": "{count} გასაგზავნია",
+  "waiting.title": "გაგზავნას ელოდება",
+  "waiting.note": "ეს შეტყობინებები თავისით გაიგზავნება ამავე რიგით, როგორც კი Parley ქსელს დაუკავშირდება. ფოტოები, ხმოვანი შეტყობინებები და ფაილები ამ მოწყობილობაზე დაშიფრულად ელოდება.",
+  "waiting.none": "ყველაფერი გაიგზავნა.",
+  "waiting.clock": "ელოდება",
   "connection.back": "დაკავშირებულია",
   "update.ready": "განახლება მზადაა",
   "update.restart": "გადატვირთვა",
@@ -204,6 +210,7 @@ export const ka: Translation<typeof en> = {
   "alert.newMessage": "ახალი შეტყობინება",
   "alert.mentioned": "{name} მოგიხსენიათ ჩატში: {chat}",
   "alert.fromSender": "{name}: {text}", // en
+  "alert.forAccount": "{title} · {account}", // en
   "refreshed": "ყველაფერი განახლებულია",
   "search.archived": "დაარქივებული ჩატების ძებნა",
   "search.messages": "შეტყობინებები",
@@ -341,11 +348,4 @@ export const ka: Translation<typeof en> = {
   "labels.none": "ლეიბლები ჯერ არ გაქვთ. შექმენით ლეიბლი და დაადეთ ამ ჩატს.",
   "labels.new": "ახალი ლეიბლი",
   "labels.saved": "ლეიბლები შენახულია",
-  "alert.forAccount": "{title} · {account}", // en
-  "connection.queued_one": "{count} to send", // en
-  "connection.queued_other": "{count} to send", // en
-  "waiting.title": "Waiting to send", // en
-  "waiting.note": "These go by themselves, in this order, as soon as Parley can reach the network. Photos, voice messages and files wait sealed on this device.", // en
-  "waiting.none": "Everything has been sent.", // en
-  "waiting.clock": "Waiting", // en
 };

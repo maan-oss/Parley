@@ -52,35 +52,35 @@ export const ta: Translation<typeof en> = {
   "voiceChat.react": "எதிர்வினையாற்று",
   "voiceChat.reactWith": "{emoji} மூலம் எதிர்வினையாற்று",
   "voiceChat.noMic": "குரல் அரட்டையில் சேர Parley-க்கு உங்கள் மைக்ரோஃபோன் தேவை.",
-  "voiceChat.noMicListen": "Parley couldn’t open your microphone. You’re still listening.", // en
-  "voiceChat.listen": "Listen", // en
-  "voiceChat.listenLabel": "Listen to the voice chat, with your microphone off", // en
-  "voiceChat.listening": "Listening · your microphone is off", // en
-  "voiceChat.admin": "Admin", // en
-  "voiceChat.personLabel": "{name}: what you can do", // en
-  "voiceChat.handPlace": "Hand raised, number {count} in line", // en
-  "voiceChat.handFirst": "Hand raised · next to speak", // en
-  "voiceChat.handLater_one": "Hand raised · {count} person before them", // en
-  "voiceChat.handLater_other": "Hand raised · {count} people before them", // en
-  "voiceChat.canSpeak": "Microphone on", // en
-  "voiceChat.next": "Next to speak", // en
-  "voiceChat.justNow": "Just now", // en
-  "voiceChat.handsUp_one": "{count} hand up", // en
-  "voiceChat.handsUp_other": "{count} hands up", // en
-  "voiceChat.invite": "Invite to speak", // en
-  "voiceChat.inviteName": "Invite {name} to speak", // en
-  "voiceChat.inviteSub": "They’re asked. Their microphone stays off until they choose.", // en
-  "voiceChat.invited": "Asked {name} to speak", // en
-  "voiceChat.lower": "Lower hand", // en
-  "voiceChat.lowerName": "Lower {name}’s hand", // en
-  "voiceChat.askTitle": "{name} invites you to speak", // en
-  "voiceChat.askNotNow": "Not now", // en
-  "voiceChat.askUnmute": "Unmute", // en
-  "voiceChat.captions": "Live captions", // en
-  "voiceChat.captionsOn": "Turn on live captions", // en
-  "voiceChat.captionsOff": "Turn off live captions", // en
-  "voiceChat.captionsPreparing": "Getting captions ready on this device…", // en
-  "voiceChat.captionsWaiting": "What people say will show here.", // en
-  "voiceChat.captionsNote": "Written on this device. The call’s audio isn’t sent anywhere.", // en
-  "voiceChat.captionsUnavailable": "Live captions aren’t available in your language on this device.", // en
+  "voiceChat.noMicListen": "Parley ஆல் உங்கள் மைக்ரோஃபோனைத் திறக்க முடியவில்லை. நீங்கள் இன்னும் கேட்டுக்கொண்டிருக்கிறீர்கள்.",
+  "voiceChat.listen": "கேள்",
+  "voiceChat.listenLabel": "மைக்ரோஃபோனை அணைத்துவிட்டு குரல் அரட்டையைக் கேள்",
+  "voiceChat.listening": "கேட்கிறீர்கள் · உங்கள் மைக்ரோஃபோன் அணைந்துள்ளது",
+  "voiceChat.admin": "நிர்வாகி",
+  "voiceChat.personLabel": "{name}: நீங்கள் செய்யக்கூடியவை",
+  "voiceChat.handPlace": "கை உயர்த்தப்பட்டுள்ளது, வரிசையில் {count}-வது இடத்தில்",
+  "voiceChat.handFirst": "கை உயர்த்தப்பட்டுள்ளது · அடுத்துப் பேசுபவர்",
+  "voiceChat.handLater_one": "கை உயர்த்தப்பட்டுள்ளது · இவருக்கு முன் {count} நபர்",
+  "voiceChat.handLater_other": "கை உயர்த்தப்பட்டுள்ளது · இவருக்கு முன் {count} பேர்",
+  "voiceChat.canSpeak": "மைக்ரோஃபோன் இயக்கத்தில்",
+  "voiceChat.next": "அடுத்துப் பேசுபவர்",
+  "voiceChat.justNow": "இப்போதுதான்",
+  "voiceChat.handsUp_one": "{count} கை உயர்ந்துள்ளது",
+  "voiceChat.handsUp_other": "{count} கைகள் உயர்ந்துள்ளன",
+  "voiceChat.invite": "பேச அழை",
+  "voiceChat.inviteName": "{name} ஐப் பேச அழை",
+  "voiceChat.inviteSub": "அவர்களிடம் கேட்கப்படும். அவர்கள் தேர்ந்தெடுக்கும் வரை அவர்களின் மைக்ரோஃபோன் அணைந்தே இருக்கும்.",
+  "voiceChat.invited": "{name} ஐப் பேசச் சொல்லிக் கேட்கப்பட்டது",
+  "voiceChat.lower": "கையைக் கீழே இறக்கு",
+  "voiceChat.lowerName": "{name} இன் கையைக் கீழே இறக்கு",
+  "voiceChat.askTitle": "{name} உங்களைப் பேச அழைக்கிறார்",
+  "voiceChat.askNotNow": "இப்போது வேண்டாம்",
+  "voiceChat.askUnmute": "ஒலியை இயக்கு",
+  "voiceChat.captions": "நேரடி வசனங்கள்",
+  "voiceChat.captionsOn": "நேரடி வசனங்களை இயக்கு",
+  "voiceChat.captionsOff": "நேரடி வசனங்களை நிறுத்து",
+  "voiceChat.captionsPreparing": "இந்தச் சாதனத்தில் வசனங்கள் தயாராகின்றன…",
+  "voiceChat.captionsWaiting": "மக்கள் பேசுவது இங்கே தோன்றும்.",
+  "voiceChat.captionsNote": "இவை இந்தச் சாதனத்திலேயே எழுதப்படுகின்றன. அழைப்பின் ஒலி எங்கும் அனுப்பப்படுவதில்லை.",
+  "voiceChat.captionsUnavailable": "உங்கள் மொழியில் நேரடி வசனங்கள் இந்தச் சாதனத்தில் கிடைக்காது.",
 };

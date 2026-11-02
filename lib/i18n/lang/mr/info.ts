@@ -13,18 +13,19 @@ export const mr: Translation<typeof en> = {
   "memberAdmin": "{name}, ॲडमिन",
   "members_one": "{count} सदस्य",
   "members_other": "{count} सदस्य",
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "membersSeeAll_one": "सर्व {count} पहा",
+  "membersSeeAll_other": "सर्व {count} पहा",
+  "membersSeeAllHint": "नाव किंवा युजरनेमने शोधा",
+  "membersSearch": "सदस्य शोधा",
+  "membersNoMatch": "“{query}” शी कोणताही सदस्य जुळत नाही",
+  "membersFound_one": "{count} सदस्य सापडला",
+  "membersFound_other": "{count} सदस्य सापडले",
   "subtitle.group_one": "ग्रुप · {count} सदस्य",
   "subtitle.group_other": "ग्रुप · {count} सदस्य",
   "subtitle.channel_one": "चॅनेल · {count} सदस्य",
   "subtitle.channel_other": "चॅनेल · {count} सदस्य",
   "partOf": "{name} चा भाग",
+  "channelMembersHidden": "समुदायाच्या घोषणांमध्ये सदस्यांना फक्त त्याचे ॲडमिन दिसतात, आणि आत आणखी कोण आहे हे फक्त ॲडमिनना दिसते.",
   "editName": "ग्रुपचे नाव बदला",
   "editDescription": "ग्रुपचे वर्णन बदला",
   "description.add": "ग्रुपचे वर्णन जोडा",
@@ -362,6 +363,9 @@ export const mr: Translation<typeof en> = {
   "common.withMore_other": "{names} +{count}", // en
   "encryption.groupReactions": "प्रतिक्रिया",
   "encryption.groupOpen": "अजून एंड-टू-एंड एन्क्रिप्टेड नाही: ग्रुपचा फोटो, ग्रुपमध्ये कोण आहे आणि ॲडमिन कोण आहेत, आणि कोणते संदेश पिन केले आहेत (त्यांत काय लिहिले आहे ते नाही).",
+  "encryption.groupStillOpen": "एंड-टू-एंड एन्क्रिप्टेड नाही: ग्रुपमध्ये कोण आहे आणि त्याचे ॲडमिन कोण आहेत, जे सर्व्हरला संदेश पोहोचवण्यासाठी लागते. फोटो एन्क्रिप्ट होण्यापूर्वी ठेवलेला ग्रुप फोटो कोणी बदलेपर्यंत तसाच राहतो.",
+  "encryption.groupPhoto": "ग्रुपचा फोटो",
+  "encryption.groupPins": "कोणते संदेश पिन केले आहेत, आणि सदस्यांचे टॅग",
   "encryption.tabCode": "कोड",
   "encryption.tabScan": "स्कॅन",
   "encryption.qrLabel": "{name} सोबतचा तुमचा सुरक्षा क्रमांक, QR कोडच्या स्वरूपात",
@@ -424,8 +428,4 @@ export const mr: Translation<typeof en> = {
   "business.item.open": "{name} उघडा",
   "business.labels": "लेबल",
   "business.labelsNone": "काहीही नाही",
-  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
-  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
-  "encryption.groupPhoto": "The group’s photo", // en
-  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

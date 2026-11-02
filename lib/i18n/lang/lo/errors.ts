@@ -52,6 +52,9 @@ export const lo: Translation<typeof en> = {
   "meet.translateUnknown": "Parley ບໍ່ສາມາດບອກໄດ້ວ່າຂໍ້ຄວາມນີ້ເປັນພາສາໃດ.",
   "meet.translateNotHere": "ອຸປະກອນນີ້ຍັງແປພາສາຂອງຂໍ້ຄວາມນີ້ບໍ່ໄດ້.",
   "network": "ມີບາງຢ່າງຜິດພາດ. ກວດການເຊື່ອມຕໍ່ຂອງທ່ານ ແລ້ວລອງໃໝ່.",
+  "accounts.limit": "ອຸປະກອນນີ້ມີ {max} ບັນຊີແລ້ວ. ລຶບອອກໜຶ່ງບັນຊີເພື່ອເພີ່ມບັນຊີອື່ນ.",
+  "accounts.family": "ກົດຂອງຄອບຄົວບໍ່ອະນຸຍາດບັນຊີອື່ນໃນອຸປະກອນນີ້.",
+  "accounts.notHere": "ບັນຊີນັ້ນບໍ່ໄດ້ເຂົ້າສູ່ລະບົບໃນອຸປະກອນນີ້ອີກແລ້ວ.",
   "auth.nameMissing": "ກະລຸນາໃສ່ຊື່ຂອງທ່ານ.",
   "auth.handleInvalid": "ຊື່ຜູ້ໃຊ້ໃຊ້ໄດ້ 3–24 ຕົວອັກສອນ, ຕົວເລກ, ຈຸດ ຫຼື ຂີດກ້ອງ.",
   "auth.passwordShort": "ກະລຸນາໃຊ້ລະຫັດຜ່ານຢ່າງໜ້ອຍ {min} ຕົວອັກສອນ.",
@@ -127,6 +130,10 @@ export const lo: Translation<typeof en> = {
   "calls.removedFromCall": "ທ່ານຖືກລຶບອອກຈາກການໂທນີ້.",
   "calls.waitApproval": "ກຳລັງລໍຖ້າເຈົ້າພາບອະນຸຍາດໃຫ້ທ່ານເຂົ້າ.",
   "calls.lobbyFull": "ມີຄົນລໍຖ້າເຂົ້າຮ່ວມການໂທນີ້ຫຼາຍເກີນໄປ. ລອງໃໝ່ໃນພາຍຫຼັງ.",
+  "calls.roomLocked": "ເຈົ້າພາບລັອກການໂທນີ້ແລ້ວ. ດຽວນີ້ບໍ່ມີໃຜໃໝ່ເຂົ້າຮ່ວມໄດ້.",
+  "calls.onlyCreatorLocks": "ມີແຕ່ຄົນທີ່ສ້າງລິ້ງນີ້ເທົ່ານັ້ນທີ່ລັອກການໂທຂອງມັນໄດ້.",
+  "calls.badStart": "ເລືອກເວລາຈາກນີ້ໄປ, ພາຍໃນສອງປີ.",
+  "calls.badExpiry": "ເລືອກວັນທີທີ່ຍັງບໍ່ຜ່ານໄປ.",
   "calls.guestSignedIn": "ທ່ານເຂົ້າສູ່ລະບົບ Parley ຢູ່ແລ້ວ. ກະລຸນາເຂົ້າຮ່ວມດ້ວຍບັນຊີຂອງທ່ານແທນ.",
   "calls.guestName": "ພິມຊື່ຂອງທ່ານເພື່ອເຂົ້າຮ່ວມ.",
   "calls.reasonEmpty": "ກະລຸນາເວົ້າ ຫຼື ພິມເຫດຜົນທີ່ທ່ານໂທກ່ອນ.",
@@ -253,6 +260,13 @@ export const lo: Translation<typeof en> = {
   "media.uploadEmpty": "ໄຟລ໌ນັ້ນວ່າງເປົ່າ.",
   "media.uploadFailed": "ການອັບໂຫຼດບໍ່ສຳເລັດ. ກວດການເຊື່ອມຕໍ່ ແລ້ວລອງໃໝ່.",
   "media.uploadCancelled": "ຍົກເລີກການອັບໂຫຼດແລ້ວ.",
+  "media.keptGone": "ໄຟລ໌ນີ້ບໍ່ຢູ່ໃນອຸປະກອນນີ້ແລ້ວ, ຈຶ່ງສົ່ງບໍ່ໄດ້. ລຶບມັນແລ້ວສົ່ງໃໝ່.",
+  "media.fileOverLimit": "Files up to {gb} GB.", // en
+  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
+  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
+  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
+  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
+  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
   "media.micDenied": "Parley ບໍ່ສາມາດໃຊ້ໄມໂຄຣໂຟນຂອງທ່ານໄດ້. ອະນຸຍາດສຳລັບເວັບໄຊນີ້ໃນການຕັ້ງຄ່າຂອງໂປຣແກຣມທ່ອງເວັບ, ແລ້ວລອງອີກຄັ້ງ.",
   "media.micMissing": "ບໍ່ພົບໄມໂຄຣໂຟນ. ເຊື່ອມຕໍ່ໜຶ່ງອັນ ແລ້ວລອງອີກຄັ້ງ.",
   "media.micUnsupported": "ໂປຣແກຣມທ່ອງເວັບນີ້ບໍ່ສາມາດບັນທຶກສຽງຢູ່ບ່ອນນີ້ໄດ້. ຂໍ້ຄວາມສຽງຕ້ອງໃຊ້ການເຊື່ອມຕໍ່ທີ່ປອດໄພ (HTTPS).",
@@ -316,6 +330,12 @@ export const lo: Translation<typeof en> = {
   "community.joinFirst": "ກະລຸນາເຂົ້າຮ່ວມຊຸມຊົນກ່ອນ.",
   "community.nameMissing": "ກະລຸນາຕັ້ງຊື່ໃຫ້ຊຸມຊົນ.",
   "community.gone": "ຊຸມຊົນນັ້ນບໍ່ມີແລ້ວ.",
+  "community.private": "ຊຸມຊົນນີ້ເປັນສ່ວນຕົວ. ຂໍໃຫ້ຜູ້ດູແລຄົນໃດຄົນໜຶ່ງຂອງມັນເພີ່ມທ່ານ.",
+  "community.adminsOnly": "ມີແຕ່ຜູ້ດູແລຂອງຊຸມຊົນເທົ່ານັ້ນທີ່ເຮັດແບບນັ້ນໄດ້.",
+  "community.groupGone": "ກຸ່ມນັ້ນບໍ່ມີແລ້ວ.",
+  "community.groupAdminOnly": "ທ່ານເພີ່ມໄດ້ສະເພາະກຸ່ມທີ່ທ່ານເປັນຜູ້ດູແລ.",
+  "community.inAnother": "ກຸ່ມນັ້ນຢູ່ໃນຊຸມຊົນອື່ນແລ້ວ.",
+  "community.groupsFull": "ຊຸມຊົນໜຶ່ງມີໄດ້ສູງສຸດ {max} ກຸ່ມ.",
   "broadcast.cantSave": "ບໍ່ສາມາດບັນທຶກລາຍຊື່ການສົ່ງນັ້ນໄດ້.",
   "broadcast.nameMissing": "ກະລຸນາຕັ້ງຊື່ໃຫ້ລາຍຊື່ການສົ່ງ.",
   "broadcast.pickSomeone": "ເລືອກຢ່າງໜ້ອຍໜຶ່ງຄົນ.",
@@ -433,27 +453,7 @@ export const lo: Translation<typeof en> = {
   "business.labelsTooMany": "ທ່ານມີປ້າຍກຳກັບໄດ້ສູງສຸດ {max} ປ້າຍ.",
   "business.labelUnavailable": "ບັນທຶກປ້າຍກຳກັບນັ້ນບໍ່ໄດ້. ກວດຊື່ຂອງມັນ.",
   "business.quickRepliesInvalid": "ບັນທຶກຄຳຕອບດ່ວນເຫຼົ່ານັ້ນບໍ່ໄດ້. ແຕ່ລະອັນຕ້ອງມີທາງລັດຂອງຕົນເອງ ແລະ ມີຂໍ້ຄວາມ.",
-  "calls.roomLocked": "The host has locked this call. Nobody new can join it right now.", // en
-  "calls.onlyCreatorLocks": "Only the person who made this link can lock its call.", // en
-  "calls.badStart": "Pick a time from now on, within two years.", // en
-  "calls.badExpiry": "Pick a date that hasn’t passed.", // en
-  "community.private": "This community is private. Ask one of its admins to add you.", // en
-  "community.adminsOnly": "Only the community’s admins can do that.", // en
-  "community.groupGone": "That group no longer exists.", // en
-  "community.groupAdminOnly": "You can add groups you’re an admin of.", // en
-  "community.inAnother": "That group is already in another community.", // en
-  "community.groupsFull": "A community can hold up to {max} groups.", // en
-  "profile.keyChanged": "Your profile changed on another device just now. Try again.", // en
-  "profile.locked": "This device can’t open your profile yet. Open Parley on one of your other devices, then try again.", // en
-  "e2e.keyHeld": "Waiting: their safety number changed. Check it, or choose Send anyway.", // en
-  "accounts.limit": "This device already has {max} accounts. Remove one to add another.", // en
-  "accounts.family": "Family rules don’t allow other accounts on this device.", // en
-  "accounts.notHere": "That account isn’t signed in on this device any more.", // en
-  "media.keptGone": "This file is no longer on this device, so it can’t be sent. Delete it and send it again.", // en
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "profile.keyChanged": "ໂປຣໄຟລ໌ຂອງທ່ານຫາກໍປ່ຽນໃນອຸປະກອນອື່ນ. ລອງອີກຄັ້ງ.",
+  "profile.locked": "ອຸປະກອນນີ້ຍັງເປີດໂປຣໄຟລ໌ຂອງທ່ານບໍ່ໄດ້. ເປີດ Parley ໃນອຸປະກອນອື່ນຂອງທ່ານເຄື່ອງໜຶ່ງ, ແລ້ວລອງອີກຄັ້ງ.",
+  "e2e.keyHeld": "ກຳລັງລໍຖ້າ: ເລກຄວາມປອດໄພຂອງເຂົາປ່ຽນແລ້ວ. ກວດເບິ່ງມັນ, ຫຼື ເລືອກສົ່ງຢູ່ດີ.",
 };

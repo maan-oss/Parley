@@ -81,6 +81,8 @@ export const ga: Translation<typeof en> = {
   "notice.left": "D’fhág {name}",
   "notice.hand": "D’ardaigh {name} lámh",
   "notice.mutedYou": "Bhalbhaigh {name} thú",
+  "notice.loweredYou": "D’ísligh {name} do lámh",
+  "notice.loweredYouLine": "Íslíodh do lámh",
   "tile.mute": "Balbhaigh {name}",
   "tile.message": "Teachtaireacht chuig {name}",
   "participants.open": "Rannpháirtithe",
@@ -187,6 +189,30 @@ export const ga: Translation<typeof en> = {
   "request.approveName": "Lig {name} isteach",
   "request.denyName": "Ná lig {name} isteach",
   "request.approveAll": "Ceadaigh gach duine",
+  "request.admitAll_one": "Lig {count} isteach",
+  "request.admitAll_other": "Lig isteach na {count} uile",
+  "request.admitAll_two": "Lig isteach an bheirt",
+  "request.admitAll_few": "Lig isteach na {count} uile",
+  "request.admitAll_many": "Lig isteach na {count} uile",
+  "request.admitted_one": "Ligeadh {count} duine isteach",
+  "request.admitted_other": "Ligeadh {count} duine isteach",
+  "request.admitted_two": "Ligeadh beirt isteach",
+  "request.admitted_few": "Ligeadh {count} dhuine isteach",
+  "request.admitted_many": "Ligeadh {count} nduine isteach",
+  "lock.title": "Glasáil an glao seo",
+  "lock.sub": "Ní féidir le duine nua teacht isteach ná iarraidh teacht isteach. Is féidir daoine atá ag fanacht a ligean isteach fós.",
+  "lock.on": "Glao glasáilte",
+  "lock.onLine": "Ní féidir le duine nua teacht isteach",
+  "lock.unlock": "Díghlasáil",
+  "lock.done": "Glao glasáilte. Ní féidir le duine nua teacht isteach.",
+  "lock.undone": "Glao díghlasáilte",
+  "guestCheck.open": "Seiceáil an t-ainm",
+  "guestCheck.openName": "Seiceáil ainm {name}",
+  "guestCheck.title": "Seiceáil {name}",
+  "guestCheck.typed": "An t-ainm a scríobh siad",
+  "guestCheck.none": "Níl cuntas Parley ag aíonna, mar sin níl an t-ainm seo seiceáilte ag aon duine. Lig isteach iad má tá a fhios agat cé hiad.",
+  "guestCheck.lookalike": "Is cosúil gur {contact} é seo, duine a bhfuil aithne agat air ar Parley. Thiocfaidís isteach lena gcuntas féin, ní mar aoi. Seiceáil leo sula ligfidh tú an duine seo isteach.",
+  "guestCheck.mixed": "Measctar litreacha ó aibítreacha éagsúla san ainm seo, rud a fhéadfaidh ainm amháin a dhéanamh cosúil le hainm eile.",
   "request.more_one": "{count} duine eile ag fanacht",
   "request.more_other": "{count} duine eile ag fanacht",
   "request.more_two": "Beirt eile ag fanacht",
@@ -263,6 +289,7 @@ export const ga: Translation<typeof en> = {
   "control.speakerOn": "Cas an callaire air",
   "control.speakerOff": "Cas an callaire as",
   "control.pip": "Pictiúr i bpictiúr",
+  "pip.close": "Dún pictiúr i bpictiúr",
   "control.shareScreen": "Roinn an scáileán",
   "control.stopSharing": "Stop an roinnt",
   "control.cancel": "Cealaigh an glao",
@@ -296,6 +323,49 @@ export const ga: Translation<typeof en> = {
   "link.explain_two": "Is féidir le duine ar bith atá logáilte isteach ar Parley a bhfuil an nasc aige teacht isteach sa ghlao, ar a mhéad beirt ag an am. Oibríonn sé ar feadh 24 uair an chloig, nó go dtí go gcúlghairfidh tú é.",
   "link.explain_few": "Is féidir le duine ar bith atá logáilte isteach ar Parley a bhfuil an nasc aige teacht isteach sa ghlao, ar a mhéad {count} dhuine ag an am. Oibríonn sé ar feadh 24 uair an chloig, nó go dtí go gcúlghairfidh tú é.",
   "link.explain_many": "Is féidir le duine ar bith atá logáilte isteach ar Parley a bhfuil an nasc aige teacht isteach sa ghlao, ar a mhéad {count} nduine ag an am. Oibríonn sé ar feadh 24 uair an chloig, nó go dtí go gcúlghairfidh tú é.",
+  "link.explainChoose_one": "Is féidir le duine ar bith a bhfuil an nasc aige teacht isteach sa ghlao, ar a mhéad {count} duine ag an am. Oibríonn sé chomh fada agus a roghnaíonn tú, nó go gcúlghairfidh tú é.",
+  "link.explainChoose_other": "Is féidir le duine ar bith a bhfuil an nasc aige teacht isteach sa ghlao, ar a mhéad {count} duine ag an am. Oibríonn sé chomh fada agus a roghnaíonn tú, nó go gcúlghairfidh tú é.",
+  "link.explainChoose_two": "Is féidir le duine ar bith a bhfuil an nasc aige teacht isteach sa ghlao, ar a mhéad beirt ag an am. Oibríonn sé chomh fada agus a roghnaíonn tú, nó go gcúlghairfidh tú é.",
+  "link.explainChoose_few": "Is féidir le duine ar bith a bhfuil an nasc aige teacht isteach sa ghlao, ar a mhéad {count} dhuine ag an am. Oibríonn sé chomh fada agus a roghnaíonn tú, nó go gcúlghairfidh tú é.",
+  "link.explainChoose_many": "Is féidir le duine ar bith a bhfuil an nasc aige teacht isteach sa ghlao, ar a mhéad {count} nduine ag an am. Oibríonn sé chomh fada agus a roghnaíonn tú, nó go gcúlghairfidh tú é.",
+  "link.lasts": "Oibríonn sé ar feadh",
+  "link.lastsDay": "1 lá",
+  "link.lastsWeek": "1 seachtain",
+  "link.lastsUntil": "Go dtí dáta",
+  "link.lastsScheduled": "Leanann sé de bheith ag obair go dtí cúpla uair an chloig tar éis an ghlao, pé rud a roghnaíonn tú.",
+  "link.schedule": "Sceidealaigh an glao",
+  "link.scheduleSub": "Socraigh cathain a thosaíonn sé. Gheobhaidh tú meabhrúchán, agus is féidir le duine ar bith a bhfuil an nasc aige é a chur lena bhféilire.",
+  "link.remindLabel": "Cuir i gcuimhne dom",
+  "link.startPast": "Tá an t-am sin imithe. Roghnaigh am níos déanaí.",
+  "link.createScheduled": "Cruthaigh nasc sceidealaithe",
+  "link.statusStopped": "Caite. Ní oibríonn sé a thuilleadh.",
+  "link.statusWorksOn_one": "Oibríonn sé go dtí {date}, {time}, ar a mhéad {count} duine",
+  "link.statusWorksOn_other": "Oibríonn sé go dtí {date}, {time}, ar a mhéad {count} duine",
+  "link.statusWorksOn_two": "Oibríonn sé go dtí {date}, {time}, ar a mhéad beirt",
+  "link.statusWorksOn_few": "Oibríonn sé go dtí {date}, {time}, ar a mhéad {count} dhuine",
+  "link.statusWorksOn_many": "Oibríonn sé go dtí {date}, {time}, ar a mhéad {count} nduine",
+  "link.detailWorksOn": "oibríonn sé go dtí {date}",
+  "link.detailStarts": "tosaíonn {when}",
+  "link.startsAt": "Tosaíonn an glao",
+  "link.startedAt": "Thosaigh an glao",
+  "link.calendarVideo": "Glao físe Parley le {name}",
+  "link.calendarVoice": "Glao gutha Parley le {name}",
+  "link.calendarVideoMine": "Glao físe Parley",
+  "link.calendarVoiceMine": "Glao gutha Parley",
+  "link.calendarNote": "Téigh isteach ón nasc glao nuair a thiocfaidh an t-am.",
+  "link.calendarPrivacy": "Seolann Cuir leis an bhféilire am an ghlao, agus a nasc nuair atá sé ag an ngléas seo, chuig an bhféilire a roghnaíonn tú. Fanann an meabhrúchán i Parley, criptithe do do ghléasanna féin.",
+  "link.remindVideo": "Glao físe {name}",
+  "link.remindVoice": "Glao gutha {name}",
+  "link.remindMineVideo": "Do ghlao físe",
+  "link.remindMineVoice": "Do ghlao gutha",
+  "lobby.noteVoiceOn": "Rachaidh tú isteach agus do mhicreafón ar siúl. Oibríonn an nasc go dtí {date}, {time}.",
+  "lobby.noteVideoOn": "Rachaidh tú isteach agus do mhicreafón agus do cheamara ar siúl. Oibríonn an nasc go dtí {date}, {time}.",
+  "lobby.expiredAny": "Tá an nasc seo stoptha ag obair. Iarr nasc nua ar {name}.",
+  "lobby.expiredAnyAnon": "Tá an nasc seo stoptha ag obair. Iarr nasc nua ar an duine a sheol é.",
+  "lobby.startsTitle": "Tosaíonn an glao",
+  "lobby.startsSoon": "Is féidir leat dul isteach anois agus fanacht leis na daoine eile.",
+  "lobby.locked": "Tá an glao seo glasáilte ag {name}. Ní féidir le duine nua teacht isteach faoi láthair.",
+  "lobby.joinNow": "Téigh isteach anois",
   "link.create": "Cruthaigh nasc",
   "link.creating": "Ag cruthú…",
   "link.copied": "Cóipeáladh an nasc",
@@ -560,62 +630,4 @@ export const ga: Translation<typeof en> = {
   "native.ongoingVoice": "Glao gutha ar siúl",
   "native.ongoingVideo": "Glao físe ar siúl",
   "native.channel": "Glaonna ar siúl",
-  "notice.loweredYou": "{name} lowered your hand", // en
-  "notice.loweredYouLine": "Lowered your hand", // en
-  "request.admitAll_one": "Let {count} in", // en
-  "request.admitAll_other": "Let all {count} in", // en
-  "request.admitted_one": "Let {count} person in", // en
-  "request.admitted_other": "Let {count} people in", // en
-  "lock.title": "Lock this call", // en
-  "lock.sub": "Nobody new can join or ask to join. People waiting can still be let in.", // en
-  "lock.on": "Call locked", // en
-  "lock.onLine": "Nobody new can join", // en
-  "lock.unlock": "Unlock", // en
-  "lock.done": "Call locked. Nobody new can join.", // en
-  "lock.undone": "Call unlocked", // en
-  "guestCheck.open": "Check name", // en
-  "guestCheck.openName": "Check {name}’s name", // en
-  "guestCheck.title": "Check {name}", // en
-  "guestCheck.typed": "Name they typed", // en
-  "guestCheck.none": "Guests have no Parley account, so nobody has checked this name. Let them in if you know who they are.", // en
-  "guestCheck.lookalike": "This looks like {contact}, someone you know on Parley. They would join with their own account, not as a guest. Check with them before you let this person in.", // en
-  "guestCheck.mixed": "This name mixes letters from different alphabets, which can make one name look like another.", // en
-  "link.explainChoose_one": "Anyone who has the link can join the call, up to {count} person at a time. It works for as long as you choose, or until you revoke it.", // en
-  "link.explainChoose_other": "Anyone who has the link can join the call, up to {count} people at a time. It works for as long as you choose, or until you revoke it.", // en
-  "link.lasts": "Works for", // en
-  "link.lastsDay": "1 day", // en
-  "link.lastsWeek": "1 week", // en
-  "link.lastsUntil": "Until a date", // en
-  "link.lastsScheduled": "It keeps working until a few hours after the call, whatever you pick.", // en
-  "link.schedule": "Schedule the call", // en
-  "link.scheduleSub": "Set when it starts. You get a reminder, and anyone with the link can add it to their calendar.", // en
-  "link.remindLabel": "Remind me", // en
-  "link.startPast": "That time has passed. Pick a later one.", // en
-  "link.createScheduled": "Create scheduled link", // en
-  "link.statusStopped": "Expired. It doesn’t work anymore.", // en
-  "link.statusWorksOn_one": "Works until {date}, {time}, up to {count} person", // en
-  "link.statusWorksOn_other": "Works until {date}, {time}, up to {count} people", // en
-  "link.detailWorksOn": "works until {date}", // en
-  "link.detailStarts": "starts {when}", // en
-  "link.startsAt": "Call starts", // en
-  "link.startedAt": "Call started", // en
-  "link.calendarVideo": "Parley video call with {name}", // en
-  "link.calendarVoice": "Parley voice call with {name}", // en
-  "link.calendarVideoMine": "Parley video call", // en
-  "link.calendarVoiceMine": "Parley voice call", // en
-  "link.calendarNote": "Join from the call link when it’s time.", // en
-  "link.calendarPrivacy": "Add to calendar sends the call’s time, and its link when this device has it, to the calendar you pick. The reminder stays in Parley, sealed for your own devices.", // en
-  "link.remindVideo": "{name}’s video call", // en
-  "link.remindVoice": "{name}’s voice call", // en
-  "link.remindMineVideo": "Your video call", // en
-  "link.remindMineVoice": "Your voice call", // en
-  "lobby.noteVoiceOn": "You’ll join with your microphone on. The link works until {date}, {time}.", // en
-  "lobby.noteVideoOn": "You’ll join with your microphone and camera on. The link works until {date}, {time}.", // en
-  "lobby.expiredAny": "This link has stopped working. Ask {name} for a new one.", // en
-  "lobby.expiredAnyAnon": "This link has stopped working. Ask whoever sent it for a new one.", // en
-  "lobby.startsTitle": "Call starts", // en
-  "lobby.startsSoon": "You can join now and wait for the others.", // en
-  "lobby.locked": "{name} has locked this call. Nobody new can join right now.", // en
-  "lobby.joinNow": "Join now", // en
-  "pip.close": "Close picture in picture", // en
 };

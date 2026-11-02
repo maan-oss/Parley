@@ -184,6 +184,12 @@ export const ta: Translation<typeof en> = {
   "nav.newChat": "புதிய உரையாடலைத் தொடங்கு",
   "connection.connecting": "இணைக்கிறது…",
   "connection.waiting": "நெட்வொர்க்கிற்காகக் காத்திருக்கிறது",
+  "connection.queued_one": "அனுப்பக் காத்திருப்பவை: {count}",
+  "connection.queued_other": "அனுப்பக் காத்திருப்பவை: {count}",
+  "waiting.title": "அனுப்பக் காத்திருக்கிறது",
+  "waiting.note": "இவை Parley நெட்வொர்க்கை அடைந்ததும் தானாகவே, இதே வரிசையில் செல்லும். படங்கள், குரல் செய்திகள், கோப்புகள் இந்தச் சாதனத்தில் பூட்டப்பட்டு காத்திருக்கும்.",
+  "waiting.none": "அனைத்தும் அனுப்பப்பட்டுவிட்டன.",
+  "waiting.clock": "காத்திருக்கிறது",
   "connection.back": "இணைக்கப்பட்டது",
   "update.ready": "புதுப்பிப்பு தயார்",
   "update.restart": "மீண்டும் தொடங்கு",
@@ -204,6 +210,7 @@ export const ta: Translation<typeof en> = {
   "alert.newMessage": "புதிய செய்தி",
   "alert.mentioned": "{chat} இல் {name} உங்களைக் குறிப்பிட்டார்",
   "alert.fromSender": "{name}: {text}", // en
+  "alert.forAccount": "{title} · {account}", // en
   "refreshed": "புதுப்பிக்கப்பட்டது",
   "search.archived": "காப்பகப்படுத்திய உரையாடல்களில் தேடு",
   "search.messages": "செய்திகள்",
@@ -341,11 +348,4 @@ export const ta: Translation<typeof en> = {
   "labels.none": "உங்களிடம் இன்னும் லேபிள்கள் இல்லை. ஒன்றை உருவாக்கி, இந்த உரையாடலில் இடுங்கள்.",
   "labels.new": "புதிய லேபிள்",
   "labels.saved": "லேபிள்கள் சேமிக்கப்பட்டன",
-  "alert.forAccount": "{title} · {account}", // en
-  "connection.queued_one": "{count} to send", // en
-  "connection.queued_other": "{count} to send", // en
-  "waiting.title": "Waiting to send", // en
-  "waiting.note": "These go by themselves, in this order, as soon as Parley can reach the network. Photos, voice messages and files wait sealed on this device.", // en
-  "waiting.none": "Everything has been sent.", // en
-  "waiting.clock": "Waiting", // en
 };

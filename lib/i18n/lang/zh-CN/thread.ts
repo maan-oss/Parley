@@ -125,7 +125,11 @@ export const zhCN: Translation<typeof en> = {
   "preview.location": "位置",
   "preview.live": "实时位置",
   "preview.liveEnded": "实时位置已结束",
+  "preview.arrived": "已到达",
+  "preview.arrivedAt": "已到达{place}",
   "preview.sticker": "贴纸",
+  "preview.stickerPack": "贴纸包",
+  "preview.gif": "GIF", // en
   "preview.message": "消息",
   "preview.statusMention": "动态提及",
   "waiting": "正在等待此消息。可能需要一些时间。",
@@ -246,6 +250,26 @@ export const zhCN: Translation<typeof en> = {
   "send.retry": "重试",
   "send.cancel": "取消上传",
   "send.progress": "正在发送，{percent}",
+  "send.pause": "Pause upload", // en
+  "send.resume": "Resume upload", // en
+  "send.paused": "Paused", // en
+  "send.waiting": "Waiting for network", // en
+  "send.cancelSend": "Cancel", // en
+  "send.cancelLabel": "Cancel sending {name}", // en
+  "transfer.sizes": "{done} of {total}", // en
+  "transfer.sizesLeft": "{done} of {total} · {left}", // en
+  "transfer.paused": "Paused · {done} of {total}", // en
+  "transfer.waiting": "Waiting for network · {done} of {total}", // en
+  "transfer.secondsLeft_one": "{count} second left", // en
+  "transfer.secondsLeft_other": "{count} seconds left", // en
+  "transfer.minutesLeft_one": "{count} min left", // en
+  "transfer.minutesLeft_other": "{count} min left", // en
+  "transfer.hoursLeft_one": "About {count} hour left", // en
+  "transfer.hoursLeft_other": "About {count} hours left", // en
+  "transfer.pauseDownload": "Pause download", // en
+  "transfer.resumeDownload": "Resume download", // en
+  "transfer.cancelDownload": "Cancel download", // en
+  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
   "voice.holdHint": "按住录音，松开发送",
   "voice.slideCancel": "滑动取消",
   "voice.lockHint": "上滑锁定",
@@ -321,6 +345,55 @@ export const zhCN: Translation<typeof en> = {
   "location.pinHint": "拖动地图，让图钉对准你要发送的位置。",
   "location.sendSpot": "发送此位置",
   "location.pinned": "标记的位置",
+  "location.liveHintPhone": "即使 Parley 已关闭或屏幕熄灭，也会大约每 15 秒持续更新。分享期间会显示一条通知。",
+  "location.liveHintScreen": "此标签页保持打开时，大约每 15 秒更新一次。分享期间屏幕会保持常亮。",
+  "location.untilArrive": "直到我到达",
+  "location.shareUntilArrive": "分享到我到达为止",
+  "location.destSearch": "你要去哪里？",
+  "location.destHint": "输入地点或地址。到达后分享会自动停止。",
+  "location.destHintPin": "输入地点或地址，或在地图上放置大头针。到达后分享会自动停止。",
+  "location.destDropPin": "在地图上放置大头针",
+  "location.destPinHint": "拖动地图，直到大头针落在你要去的地方。",
+  "location.destUseSpot": "前往这里",
+  "location.destPinned": "已放置的大头针",
+  "location.destChange": "更改目的地",
+  "location.destAway": "距此 {distance}",
+  "location.destHere": "你已经在那里了。请选择距离超过 {distance} 的地点。",
+  "location.destStops": "到达后或 8 小时后自动停止。",
+  "location.toGo": "还有 {distance}",
+  "location.toGoPlace": "距{place}还有 {distance}",
+  "location.heading": "正前往{place}",
+  "location.headingPin": "正前往已放置的大头针",
+  "location.stopsAtOrUntil": "到达时停止，或在 {time} 停止",
+  "location.arrived": "已到达",
+  "location.arrivedAt": "已到达{place}",
+  "location.tookAt": "用时 {took} · {time}",
+  "location.background.title": "即使 Android 关闭 Parley 也继续分享",
+  "location.background.body": "长时间分享时，Android 有时会关闭后台应用。如果始终允许使用位置信息，Parley 在关闭时也会继续追踪你的位置，并在你到达时停止，然后在应用打开的瞬间发送你所在的位置。它只在你分享实时位置时使用，使用期间会一直显示通知。",
+  "location.background.allow": "始终允许",
+  "location.background.notNow": "暂不",
+  "location.notify.title": "正在 {chat} 中分享实时位置",
+  "location.notify.titleMany_one": "正在 {count} 个聊天中分享实时位置",
+  "location.notify.titleMany_other": "正在 {count} 个聊天中分享实时位置",
+  "location.notify.hidden": "正在分享实时位置",
+  "location.notify.channel": "实时位置",
+  "location.notify.paused": "打开 Parley 以继续分享",
+  "location.notify.untilArrive": "直到你到达",
+  "location.notify.untilArrivePlace": "直到你到达{place}",
+  "liveNow.title": "正在分享",
+  "liveNow.bandYou": "你正在分享实时位置",
+  "liveNow.bandOne": "{name} 正在分享实时位置",
+  "liveNow.bandMany": "{names} 正在分享实时位置",
+  "liveNow.view": "查看",
+  "liveNow.updatedJustNow": "刚刚更新",
+  "liveNow.updatedAgo": "{ago}更新",
+  "liveNow.updatedAway": "{updated} · 距离 {distance}",
+  "liveNow.waiting": "正在等待对方的位置",
+  "liveNow.until": "至 {time}",
+  "liveNow.showAll": "显示所有人",
+  "liveNow.showDistance": "显示每个人的距离",
+  "liveNow.distanceOff": "位置信息已关闭。请重试",
+  "liveNow.none": "此聊天中目前没有人在分享实时位置。",
   "emoji.smileys": "表情",
   "emoji.gestures": "手势",
   "emoji.hearts": "爱心",
@@ -349,6 +422,39 @@ export const zhCN: Translation<typeof en> = {
   "gif.none": "未找到 GIF。",
   "gif.send": "发送此 GIF",
   "gif.powered": "由 GIPHY 提供支持",
+  "gif.views": "GIF 列表",
+  "gif.yours": "你的 GIF",
+  "gif.trending": "热门",
+  "gif.categories": "分类",
+  "gif.categoryLabel": "{name} GIF",
+  "gif.sendNamed": "发送 GIF：{title}",
+  "gif.recent": "最近",
+  "gif.favourites": "收藏",
+  "gif.made": "你制作的",
+  "gif.make": "制作 GIF",
+  "gif.makeLabel": "用视频制作 GIF",
+  "gif.emptyYours": "你发送过和收藏的 GIF 会保存在这台设备上。",
+  "gif.unreachable": "目前无法连接 GIF。",
+  "gif.tryAgain": "重试",
+  "gif.menu": "GIF", // en
+  "gif.addFavourite": "添加到你的 GIF",
+  "gif.removeFavourite": "从你的 GIF 中移除",
+  "gif.favourited": "已添加到你的 GIF",
+  "gif.unfavourited": "已从你的 GIF 中移除",
+  "gif.favouriteFailed": "无法将此 GIF 保存在这台设备上。",
+  "gif.delete": "删除 GIF",
+  "gif.deleted": "GIF 已删除",
+  "gif.makeTitle": "制作 GIF",
+  "gif.makePreview": "你的 GIF 播放效果",
+  "gif.making": "正在制作 GIF… {percent}%",
+  "gif.makeHint": "最多选择 {seconds} 秒。发送时无声，并循环播放。",
+  "gif.sendMade": "发送 GIF",
+  "gif.cantMake": "此浏览器无法用该视频制作 GIF。",
+  "trim.start": "开始",
+  "trim.end": "结束",
+  "trim.seconds": "{seconds} 秒",
+  "trim.secondsLong": "{seconds} 秒",
+  "trim.length": "{seconds} 秒",
   "contactSheet.title": "分享联系人",
   "contactSheet.search": "按姓名、用户名或号码搜索",
   "contactSheet.contacts": "联系人",
@@ -387,6 +493,32 @@ export const zhCN: Translation<typeof en> = {
   "stickerMaker.cutFailed": "此设备不支持抠图，因此保持圆角。",
   "stickerMaker.outline": "白色描边",
   "stickerMaker.send": "发送贴纸",
+  "stickerMaker.moving": "动态",
+  "stickerMaker.making": "正在制作… {percent}%",
+  "stickerMaker.hintMoving": "最多选择 {seconds} 秒，然后拖动并缩放来取景。",
+  "stickerMaker.cantMove": "此浏览器无法制作动态贴纸。请改用照片。",
+  "stickerMaker.text": "贴纸上的文字",
+  "stickerMaker.textPlaceholder": "输入内容",
+  "stickerMaker.removeText": "移除文字",
+  "stickerMaker.textSize": "大小",
+  "stickerPack.send": "以贴纸包发送",
+  "stickerPack.title": "以贴纸包发送",
+  "stickerPack.intro": "你的贴纸会一起发送到此聊天，对方轻触一下就能全部添加。",
+  "stickerPack.name": "贴纸包名称",
+  "stickerPack.defaultName": "{name} 的贴纸",
+  "stickerPack.pick": "贴纸包中的贴纸",
+  "stickerPack.sendCount_one": "发送 {count} 张贴纸",
+  "stickerPack.sendCount_other": "发送 {count} 张贴纸",
+  "stickerPack.count_one": "{count} 张贴纸",
+  "stickerPack.count_other": "{count} 张贴纸",
+  "stickerPack.add": "添加到你的贴纸",
+  "stickerPack.addedButton": "已添加到你的贴纸",
+  "stickerPack.show": "显示贴纸",
+  "stickerPack.added": "贴纸包已添加到你的贴纸",
+  "stickerPack.addFailed": "无法将这些贴纸保存在这台设备上。",
+  "stickerPack.remove": "移除贴纸包",
+  "stickerPack.removeNamed": "移除 {name}",
+  "stickerPack.removed": "贴纸包已移除",
   "wallpaper.title": "聊天主题",
   "wallpaper.applied": "已应用{name}",
   "wallpaper.chatOnly": "聊天主题仅应用于此聊天。",
@@ -790,6 +922,13 @@ export const zhCN: Translation<typeof en> = {
   "poll.hideVotersNote": "所有人都能看到每个选项的得票数，但看不到是谁投的。",
   "poll.letAdd": "允许他人添加选项",
   "keyChanged": "{name} 的安全码已更改。点按查看。",
+  "keyHold.panel": "因新安全码而暂缓的消息",
+  "keyHold.title": "{name} 的安全码已更改。发送前请先核对",
+  "keyHold.explain": "你之前验证过 {name}。发给对方的消息会在这里等待，直到你核对新的安全码，或选择“仍然发送”。",
+  "keyHold.waiting_one": "{count} 条消息等待发送。",
+  "keyHold.waiting_other": "{count} 条消息等待发送。",
+  "keyHold.check": "核对",
+  "keyHold.sendAnyway": "仍然发送",
   "preview.product": "商品",
   "preview.productNamed": "商品 · {name}",
   "business.headerLine": "{category} · {seen}", // en
@@ -805,143 +944,4 @@ export const zhCN: Translation<typeof en> = {
   "business.sendEmpty": "你的商品目录是空的。请在“设置”的“商家工具”中添加商品。",
   "business.sendOpen": "打开商家工具",
   "business.sendFailed": "未能加载你的商品目录。请重试。",
-  "preview.arrived": "Arrived", // en
-  "preview.arrivedAt": "Arrived at {place}", // en
-  "preview.stickerPack": "Sticker pack", // en
-  "preview.gif": "GIF", // en
-  "location.liveHintPhone": "Keeps updating about every 15 seconds, even with Parley closed or the screen off. A notification shows while you share.", // en
-  "location.liveHintScreen": "Updates about every 15 seconds while this tab stays open. The screen stays on while you share.", // en
-  "location.untilArrive": "Until I arrive", // en
-  "location.shareUntilArrive": "Share until I arrive", // en
-  "location.destSearch": "Where are you going?", // en
-  "location.destHint": "Type a place or an address. The share stops by itself when you get there.", // en
-  "location.destHintPin": "Type a place or an address, or drop a pin on the map. The share stops by itself when you get there.", // en
-  "location.destDropPin": "Drop a pin on the map", // en
-  "location.destPinHint": "Drag the map until the pin is on where you’re going.", // en
-  "location.destUseSpot": "Go here", // en
-  "location.destPinned": "Dropped pin", // en
-  "location.destChange": "Change where you’re going", // en
-  "location.destAway": "{distance} from here", // en
-  "location.destHere": "You’re already there. Pick somewhere further than {distance} away.", // en
-  "location.destStops": "Stops by itself when you get there, or after 8 hours.", // en
-  "location.toGo": "{distance} to go", // en
-  "location.toGoPlace": "{distance} to {place}", // en
-  "location.heading": "Heading to {place}", // en
-  "location.headingPin": "On the way to a dropped pin", // en
-  "location.stopsAtOrUntil": "Stops on arrival, or at {time}", // en
-  "location.arrived": "Arrived", // en
-  "location.arrivedAt": "Arrived at {place}", // en
-  "location.tookAt": "Took {took} · {time}", // en
-  "location.background.title": "Keep sharing if Android closes Parley", // en
-  "location.background.body": "On a long share, Android sometimes closes apps in the background. With location allowed all the time, Parley keeps track while it’s closed and still stops when you arrive, then sends where you are the moment it opens. It’s only used while you share live, and the notification shows whenever it is.", // en
-  "location.background.allow": "Allow all the time", // en
-  "location.background.notNow": "Not now", // en
-  "location.notify.title": "Sharing live location in {chat}", // en
-  "location.notify.titleMany_one": "Sharing live location in {count} chat", // en
-  "location.notify.titleMany_other": "Sharing live location in {count} chats", // en
-  "location.notify.hidden": "Sharing live location", // en
-  "location.notify.channel": "Live location", // en
-  "location.notify.paused": "Open Parley to keep sharing", // en
-  "location.notify.untilArrive": "Until you arrive", // en
-  "location.notify.untilArrivePlace": "Until you arrive at {place}", // en
-  "liveNow.title": "Live now", // en
-  "liveNow.bandYou": "You’re sharing live location", // en
-  "liveNow.bandOne": "{name} is sharing live location", // en
-  "liveNow.bandMany": "{names} are sharing live location", // en
-  "liveNow.view": "View", // en
-  "liveNow.updatedJustNow": "Updated just now", // en
-  "liveNow.updatedAgo": "Updated {ago}", // en
-  "liveNow.updatedAway": "{updated} · {distance} away", // en
-  "liveNow.waiting": "Waiting for their position", // en
-  "liveNow.until": "Until {time}", // en
-  "liveNow.showAll": "Show everyone", // en
-  "liveNow.showDistance": "Show how far away everyone is", // en
-  "liveNow.distanceOff": "Location is off. Try again", // en
-  "liveNow.none": "No one is sharing their live location in this chat right now.", // en
-  "gif.views": "GIF lists", // en
-  "gif.yours": "Your GIFs", // en
-  "gif.trending": "Trending", // en
-  "gif.categories": "Categories", // en
-  "gif.categoryLabel": "{name} GIFs", // en
-  "gif.sendNamed": "Send GIF: {title}", // en
-  "gif.recent": "Recent", // en
-  "gif.favourites": "Favourites", // en
-  "gif.made": "Made by you", // en
-  "gif.make": "Make a GIF", // en
-  "gif.makeLabel": "Make a GIF from a video", // en
-  "gif.emptyYours": "GIFs you send and add to your favourites stay here, on this device.", // en
-  "gif.unreachable": "GIFs can’t be reached right now.", // en
-  "gif.tryAgain": "Try again", // en
-  "gif.menu": "GIF", // en
-  "gif.addFavourite": "Add to Your GIFs", // en
-  "gif.removeFavourite": "Remove from Your GIFs", // en
-  "gif.favourited": "Added to Your GIFs", // en
-  "gif.unfavourited": "Removed from Your GIFs", // en
-  "gif.favouriteFailed": "That GIF couldn’t be kept on this device.", // en
-  "gif.delete": "Delete GIF", // en
-  "gif.deleted": "GIF deleted", // en
-  "gif.makeTitle": "Make a GIF", // en
-  "gif.makePreview": "Your GIF as it will play", // en
-  "gif.making": "Making the GIF… {percent}%", // en
-  "gif.makeHint": "Pick up to {seconds} seconds. It goes without sound and plays on a loop.", // en
-  "gif.sendMade": "Send GIF", // en
-  "gif.cantMake": "This browser can’t make a GIF from that video.", // en
-  "trim.start": "Start", // en
-  "trim.end": "End", // en
-  "trim.seconds": "{seconds} s", // en
-  "trim.secondsLong": "{seconds} seconds", // en
-  "trim.length": "{seconds} s", // en
-  "stickerMaker.moving": "Animated", // en
-  "stickerMaker.making": "Making it… {percent}%", // en
-  "stickerMaker.hintMoving": "Pick up to {seconds} seconds, then drag and zoom to frame it.", // en
-  "stickerMaker.cantMove": "This browser can’t make a sticker that moves. Try a photo instead.", // en
-  "stickerMaker.text": "Words on the sticker", // en
-  "stickerMaker.textPlaceholder": "Type something", // en
-  "stickerMaker.removeText": "Take the words off", // en
-  "stickerMaker.textSize": "Size", // en
-  "stickerPack.send": "Send as pack", // en
-  "stickerPack.title": "Send as a pack", // en
-  "stickerPack.intro": "Your stickers go to this chat together, and they can add them all with one tap.", // en
-  "stickerPack.name": "Pack name", // en
-  "stickerPack.defaultName": "{name}’s stickers", // en
-  "stickerPack.pick": "Stickers in the pack", // en
-  "stickerPack.sendCount_one": "Send {count} sticker", // en
-  "stickerPack.sendCount_other": "Send {count} stickers", // en
-  "stickerPack.count_one": "{count} sticker", // en
-  "stickerPack.count_other": "{count} stickers", // en
-  "stickerPack.add": "Add to your stickers", // en
-  "stickerPack.addedButton": "Added to your stickers", // en
-  "stickerPack.show": "Show stickers", // en
-  "stickerPack.added": "Pack added to your stickers", // en
-  "stickerPack.addFailed": "Those stickers couldn’t be kept on this device.", // en
-  "stickerPack.remove": "Remove pack", // en
-  "stickerPack.removeNamed": "Remove {name}", // en
-  "stickerPack.removed": "Pack removed", // en
-  "keyHold.panel": "Messages held for a new safety number", // en
-  "keyHold.title": "{name}’s safety number changed. Check it before you send", // en
-  "keyHold.explain": "You verified {name} before. Messages to them wait here until you check the new number, or choose Send anyway.", // en
-  "keyHold.waiting_one": "{count} message is waiting to go.", // en
-  "keyHold.waiting_other": "{count} messages are waiting to go.", // en
-  "keyHold.check": "Check", // en
-  "keyHold.sendAnyway": "Send anyway", // en
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
 };

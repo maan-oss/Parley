@@ -52,6 +52,9 @@ export const sw: Translation<typeof en> = {
   "meet.translateUnknown": "Parley haikuweza kutambua ujumbe huu uko katika lugha gani.",
   "meet.translateNotHere": "Kifaa hiki hakiwezi kutafsiri lugha ya ujumbe huu bado.",
   "network": "Kuna tatizo lililotokea. Angalia muunganisho wako kisha ujaribu tena.",
+  "accounts.limit": "Kifaa hiki tayari kina akaunti {max}. Ondoa moja ili kuongeza nyingine.",
+  "accounts.family": "Sheria za familia haziruhusu akaunti nyingine kwenye kifaa hiki.",
+  "accounts.notHere": "Akaunti hiyo haijaingia tena kwenye kifaa hiki.",
   "auth.nameMissing": "Ongeza jina lako.",
   "auth.handleInvalid": "Majina ya watumiaji yanatumia herufi 3–24, namba, nukta au mstari wa chini.",
   "auth.passwordShort": "Tumia angalau herufi {min} kwa nenosiri lako.",
@@ -127,6 +130,10 @@ export const sw: Translation<typeof en> = {
   "calls.removedFromCall": "Umeondolewa kwenye simu hii.",
   "calls.waitApproval": "Inasubiri mwenyeji akuruhusu uingie.",
   "calls.lobbyFull": "Watu wengi mno wanasubiri kujiunga na simu hii. Jaribu tena baadaye.",
+  "calls.roomLocked": "Mwenyeji amefunga simu hii. Hakuna mtu mpya anayeweza kujiunga nayo kwa sasa.",
+  "calls.onlyCreatorLocks": "Ni mtu aliyeunda kiungo hiki pekee anayeweza kufunga simu yake.",
+  "calls.badStart": "Chagua muda kuanzia sasa, ndani ya miaka miwili.",
+  "calls.badExpiry": "Chagua tarehe ambayo haijapita.",
   "calls.guestSignedIn": "Umeingia kwenye Parley. Jiunge kwa akaunti yako badala yake.",
   "calls.guestName": "Andika jina lako ili ujiunge.",
   "calls.reasonEmpty": "Kwanza sema au andika kwa nini unapiga simu.",
@@ -253,6 +260,13 @@ export const sw: Translation<typeof en> = {
   "media.uploadEmpty": "Faili hiyo ni tupu.",
   "media.uploadFailed": "Upakiaji haukukamilika. Angalia muunganisho wako kisha ujaribu tena.",
   "media.uploadCancelled": "Upakiaji umeghairiwa.",
+  "media.keptGone": "Faili hili halipo tena kwenye kifaa hiki, kwa hivyo haliwezi kutumwa. Lifute kisha ulitume tena.",
+  "media.fileOverLimit": "Files up to {gb} GB.", // en
+  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
+  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
+  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
+  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
+  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
   "media.micDenied": "Parley haiwezi kutumia maikrofoni yako. Ruhusu kwa tovuti hii kwenye mipangilio ya kivinjari chako, kisha ujaribu tena.",
   "media.micMissing": "Maikrofoni haikupatikana. Iunganishe kisha ujaribu tena.",
   "media.micUnsupported": "Kivinjari hiki hakiwezi kurekodi sauti hapa. Ujumbe wa sauti unahitaji muunganisho salama (HTTPS).",
@@ -316,6 +330,12 @@ export const sw: Translation<typeof en> = {
   "community.joinFirst": "Jiunge na jumuiya kwanza.",
   "community.nameMissing": "Lipe jumuiya jina.",
   "community.gone": "Jumuiya hiyo haipo tena.",
+  "community.private": "Jumuiya hii ni ya faragha. Mwombe mmoja wa wasimamizi wake akuongeze.",
+  "community.adminsOnly": "Ni wasimamizi wa jumuiya pekee wanaoweza kufanya hivyo.",
+  "community.groupGone": "Kikundi hicho hakipo tena.",
+  "community.groupAdminOnly": "Unaweza kuongeza vikundi ambavyo wewe ni msimamizi wake.",
+  "community.inAnother": "Kikundi hicho kiko tayari kwenye jumuiya nyingine.",
+  "community.groupsFull": "Jumuiya inaweza kuwa na hadi vikundi {max}.",
   "broadcast.cantSave": "Orodha hiyo ya matangazo haiwezi kuhifadhiwa.",
   "broadcast.nameMissing": "Lipe orodha ya matangazo jina.",
   "broadcast.pickSomeone": "Chagua angalau mtu mmoja.",
@@ -433,27 +453,7 @@ export const sw: Translation<typeof en> = {
   "business.labelsTooMany": "Unaweza kuwa na hadi lebo {max}.",
   "business.labelUnavailable": "Lebo hiyo haikuweza kuhifadhiwa. Angalia jina lake.",
   "business.quickRepliesInvalid": "Majibu hayo ya haraka hayakuweza kuhifadhiwa. Kila moja linahitaji njia ya mkato yake na maneno fulani.",
-  "calls.roomLocked": "The host has locked this call. Nobody new can join it right now.", // en
-  "calls.onlyCreatorLocks": "Only the person who made this link can lock its call.", // en
-  "calls.badStart": "Pick a time from now on, within two years.", // en
-  "calls.badExpiry": "Pick a date that hasn’t passed.", // en
-  "community.private": "This community is private. Ask one of its admins to add you.", // en
-  "community.adminsOnly": "Only the community’s admins can do that.", // en
-  "community.groupGone": "That group no longer exists.", // en
-  "community.groupAdminOnly": "You can add groups you’re an admin of.", // en
-  "community.inAnother": "That group is already in another community.", // en
-  "community.groupsFull": "A community can hold up to {max} groups.", // en
-  "profile.keyChanged": "Your profile changed on another device just now. Try again.", // en
-  "profile.locked": "This device can’t open your profile yet. Open Parley on one of your other devices, then try again.", // en
-  "e2e.keyHeld": "Waiting: their safety number changed. Check it, or choose Send anyway.", // en
-  "accounts.limit": "This device already has {max} accounts. Remove one to add another.", // en
-  "accounts.family": "Family rules don’t allow other accounts on this device.", // en
-  "accounts.notHere": "That account isn’t signed in on this device any more.", // en
-  "media.keptGone": "This file is no longer on this device, so it can’t be sent. Delete it and send it again.", // en
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "profile.keyChanged": "Wasifu wako umebadilika sasa hivi kwenye kifaa kingine. Jaribu tena.",
+  "profile.locked": "Kifaa hiki hakiwezi kufungua wasifu wako bado. Fungua Parley kwenye kimojawapo cha vifaa vyako vingine, kisha ujaribu tena.",
+  "e2e.keyHeld": "Inasubiri: nambari yao ya usalama imebadilika. Iangalie, au chagua Tuma hata hivyo.",
 };

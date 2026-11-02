@@ -13,18 +13,19 @@ export const kn: Translation<typeof en> = {
   "memberAdmin": "{name}, ನಿರ್ವಾಹಕ",
   "members_one": "{count} ಸದಸ್ಯ",
   "members_other": "{count} ಸದಸ್ಯರು",
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "membersSeeAll_one": "ಎಲ್ಲಾ {count} ನೋಡಿ",
+  "membersSeeAll_other": "ಎಲ್ಲಾ {count} ನೋಡಿ",
+  "membersSeeAllHint": "ಹೆಸರು ಅಥವಾ ಬಳಕೆದಾರಹೆಸರಿನಿಂದ ಹುಡುಕಿ",
+  "membersSearch": "ಸದಸ್ಯರನ್ನು ಹುಡುಕಿ",
+  "membersNoMatch": "“{query}” ಗೆ ಹೊಂದುವ ಯಾವ ಸದಸ್ಯರೂ ಇಲ್ಲ",
+  "membersFound_one": "{count} ಸದಸ್ಯ ಸಿಕ್ಕಿದ್ದಾರೆ",
+  "membersFound_other": "{count} ಸದಸ್ಯರು ಸಿಕ್ಕಿದ್ದಾರೆ",
   "subtitle.group_one": "ಗುಂಪು · {count} ಸದಸ್ಯ",
   "subtitle.group_other": "ಗುಂಪು · {count} ಸದಸ್ಯರು",
   "subtitle.channel_one": "ಚಾನಲ್ · {count} ಸದಸ್ಯ",
   "subtitle.channel_other": "ಚಾನಲ್ · {count} ಸದಸ್ಯರು",
   "partOf": "{name} ರ ಭಾಗ",
+  "channelMembersHidden": "ಸಮುದಾಯದ ಪ್ರಕಟಣೆಗಳಲ್ಲಿ ಸದಸ್ಯರಿಗೆ ಅದರ ನಿರ್ವಾಹಕರು ಮಾತ್ರ ಕಾಣುತ್ತಾರೆ, ಒಳಗೆ ಬೇರೆ ಯಾರಿದ್ದಾರೆ ಎಂಬುದು ನಿರ್ವಾಹಕರಿಗೆ ಮಾತ್ರ ಕಾಣುತ್ತದೆ.",
   "editName": "ಗುಂಪಿನ ಹೆಸರು ಸಂಪಾದಿಸಿ",
   "editDescription": "ಗುಂಪಿನ ವಿವರಣೆ ಸಂಪಾದಿಸಿ",
   "description.add": "ಗುಂಪಿನ ವಿವರಣೆ ಸೇರಿಸಿ",
@@ -362,6 +363,9 @@ export const kn: Translation<typeof en> = {
   "common.withMore_other": "{names} +{count}", // en
   "encryption.groupReactions": "ಪ್ರತಿಕ್ರಿಯೆಗಳು",
   "encryption.groupOpen": "ಇನ್ನೂ ಎಂಡ್-ಟು-ಎಂಡ್ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗಿಲ್ಲ: ಗುಂಪಿನ ಫೋಟೋ, ಗುಂಪಿನಲ್ಲಿ ಯಾರಿದ್ದಾರೆ ಮತ್ತು ಅದರ ನಿರ್ವಾಹಕರು ಯಾರು, ಹಾಗೂ ಯಾವ ಸಂದೇಶಗಳು ಪಿನ್ ಆಗಿವೆ (ಅವು ಏನು ಹೇಳುತ್ತವೆ ಎಂಬುದಲ್ಲ).",
+  "encryption.groupStillOpen": "ಎಂಡ್-ಟು-ಎಂಡ್ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗಿಲ್ಲ: ಗುಂಪಿನಲ್ಲಿ ಯಾರಿದ್ದಾರೆ ಮತ್ತು ಅದರ ನಿರ್ವಾಹಕರು ಯಾರು, ಇದು ಸಂದೇಶಗಳನ್ನು ತಲುಪಿಸಲು ಸರ್ವರ್‌ಗೆ ಬೇಕು. ಫೋಟೋಗಳು ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗುವ ಮೊದಲು ಹೊಂದಿಸಿದ ಗುಂಪಿನ ಫೋಟೋ, ಯಾರಾದರೂ ಬದಲಾಯಿಸುವವರೆಗೆ ಹಾಗೆಯೇ ಇರುತ್ತದೆ.",
+  "encryption.groupPhoto": "ಗುಂಪಿನ ಫೋಟೋ",
+  "encryption.groupPins": "ಯಾವ ಸಂದೇಶಗಳನ್ನು ಪಿನ್ ಮಾಡಲಾಗಿದೆ, ಮತ್ತು ಸದಸ್ಯರ ಟ್ಯಾಗ್‌ಗಳು",
   "encryption.tabCode": "ಕೋಡ್",
   "encryption.tabScan": "ಸ್ಕ್ಯಾನ್",
   "encryption.qrLabel": "{name} ಅವರೊಂದಿಗಿನ ನಿಮ್ಮ ಸುರಕ್ಷತಾ ಸಂಖ್ಯೆ, QR ಕೋಡ್ ರೂಪದಲ್ಲಿ",
@@ -424,8 +428,4 @@ export const kn: Translation<typeof en> = {
   "business.item.open": "{name} ತೆರೆಯಿರಿ",
   "business.labels": "ಲೇಬಲ್‌ಗಳು",
   "business.labelsNone": "ಯಾವುದೂ ಇಲ್ಲ",
-  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
-  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
-  "encryption.groupPhoto": "The group’s photo", // en
-  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

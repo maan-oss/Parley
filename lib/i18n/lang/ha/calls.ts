@@ -81,6 +81,8 @@ export const ha: Translation<typeof en> = {
   "notice.left": "{name} ya fita",
   "notice.hand": "{name} ya ɗaga hannu",
   "notice.mutedYou": "{name} ya kashe maka murya",
+  "notice.loweredYou": "{name} ya sauke hannunku",
+  "notice.loweredYouLine": "An sauke hannunku",
   "tile.mute": "Kashe muryar {name}",
   "tile.message": "Aika saƙo ga {name}",
   "participants.open": "Mahalarta",
@@ -187,6 +189,24 @@ export const ha: Translation<typeof en> = {
   "request.approveName": "Bar {name} ya shiga",
   "request.denyName": "Kar a bar {name} ya shiga",
   "request.approveAll": "Amince da duka",
+  "request.admitAll_one": "Bar {count} ya shiga",
+  "request.admitAll_other": "Bar dukan {count} su shiga",
+  "request.admitted_one": "An bar mutum {count} ya shiga",
+  "request.admitted_other": "An bar mutane {count} su shiga",
+  "lock.title": "Kulle wannan kiran",
+  "lock.sub": "Babu sabon mutum da zai iya shiga ko neman shiga. Ana iya barin masu jira su shiga har yanzu.",
+  "lock.on": "An kulle kiran",
+  "lock.onLine": "Babu sabon mutum da zai iya shiga",
+  "lock.unlock": "Buɗe",
+  "lock.done": "An kulle kiran. Babu sabon mutum da zai iya shiga.",
+  "lock.undone": "An buɗe kiran",
+  "guestCheck.open": "Duba suna",
+  "guestCheck.openName": "Duba sunan {name}",
+  "guestCheck.title": "Duba {name}",
+  "guestCheck.typed": "Sunan da suka rubuta",
+  "guestCheck.none": "Baƙi ba su da asusun Parley, don haka babu wanda ya duba wannan sunan. Ku bar su su shiga idan kun san ko su wane ne.",
+  "guestCheck.lookalike": "Wannan yana kama da {contact}, wanda kuka sani a Parley. Zai shiga da asusunsa, ba a matsayin baƙo ba. Ku tuntuɓe shi kafin ku bar wannan mutumin ya shiga.",
+  "guestCheck.mixed": "Wannan sunan ya haɗa haruffa daga haruffan rubutu daban-daban, wanda zai iya sa suna ɗaya ya yi kama da wani.",
   "request.more_one": "Ƙarin mutum {count} yana jira",
   "request.more_other": "Ƙarin mutane {count} suna jira",
   "participants.waiting": "Suna jiran shiga",
@@ -260,6 +280,7 @@ export const ha: Translation<typeof en> = {
   "control.speakerOn": "Kunna lasifika",
   "control.speakerOff": "Kashe lasifika",
   "control.pip": "Hoto cikin hoto",
+  "pip.close": "Rufe hoto cikin hoto",
   "control.shareScreen": "Raba allo",
   "control.stopSharing": "Daina raba allo",
   "control.cancel": "Soke kira",
@@ -290,6 +311,43 @@ export const ha: Translation<typeof en> = {
   "link.voiceTitle": "Hanyar haɗin kiran murya",
   "link.explain_one": "Duk wanda ya shiga Parley kuma yana da wannan hanyar haɗi zai iya shiga kiran, har mutum {count} a lokaci guda. Tana aiki na awa 24, ko har sai kun soke ta.",
   "link.explain_other": "Duk wanda ya shiga Parley kuma yana da wannan hanyar haɗi zai iya shiga kiran, har mutane {count} a lokaci guda. Tana aiki na awa 24, ko har sai kun soke ta.",
+  "link.explainChoose_one": "Duk wanda ke da hanyar haɗin zai iya shiga kiran, har mutum {count} a lokaci guda. Tana aiki har tsawon lokacin da kuka zaɓa, ko har sai kun soke ta.",
+  "link.explainChoose_other": "Duk wanda ke da hanyar haɗin zai iya shiga kiran, har mutane {count} a lokaci guda. Tana aiki har tsawon lokacin da kuka zaɓa, ko har sai kun soke ta.",
+  "link.lasts": "Tana aiki na tsawon",
+  "link.lastsDay": "Kwana 1",
+  "link.lastsWeek": "Mako 1",
+  "link.lastsUntil": "Har zuwa wata rana",
+  "link.lastsScheduled": "Tana ci gaba da aiki har sa'o'i kaɗan bayan kiran, ko da me kuka zaɓa.",
+  "link.schedule": "Tsara kiran",
+  "link.scheduleSub": "Saita lokacin da zai fara. Za ku sami tunatarwa, kuma duk wanda ke da hanyar haɗin zai iya ƙara shi a kalandarsa.",
+  "link.remindLabel": "Tuna min",
+  "link.startPast": "Wannan lokacin ya wuce. Zaɓi na gaba.",
+  "link.createScheduled": "Ƙirƙiri hanyar haɗin da aka tsara",
+  "link.statusStopped": "Ta ƙare. Ba ta aiki kuma.",
+  "link.statusWorksOn_one": "Tana aiki har {date}, {time}, har mutum {count}",
+  "link.statusWorksOn_other": "Tana aiki har {date}, {time}, har mutane {count}",
+  "link.detailWorksOn": "tana aiki har {date}",
+  "link.detailStarts": "yana farawa {when}",
+  "link.startsAt": "Kiran yana farawa",
+  "link.startedAt": "Kiran ya fara",
+  "link.calendarVideo": "Kiran bidiyo na Parley da {name}",
+  "link.calendarVoice": "Kiran murya na Parley da {name}",
+  "link.calendarVideoMine": "Kiran bidiyo na Parley",
+  "link.calendarVoiceMine": "Kiran murya na Parley",
+  "link.calendarNote": "Ku shiga daga hanyar haɗin kiran lokacin da ya yi.",
+  "link.calendarPrivacy": "Ƙara a kalanda yana aika lokacin kiran, da hanyar haɗinsa idan wannan na'urar tana da ita, zuwa kalandar da kuka zaɓa. Tunatarwar tana nan a Parley, an ɓoye ta ga na'urorinku kawai.",
+  "link.remindVideo": "Kiran bidiyo na {name}",
+  "link.remindVoice": "Kiran murya na {name}",
+  "link.remindMineVideo": "Kiran bidiyonku",
+  "link.remindMineVoice": "Kiran muryarku",
+  "lobby.noteVoiceOn": "Za ku shiga da makirifo a kunne. Hanyar haɗin tana aiki har {date}, {time}.",
+  "lobby.noteVideoOn": "Za ku shiga da makirifo da kyamara a kunne. Hanyar haɗin tana aiki har {date}, {time}.",
+  "lobby.expiredAny": "Wannan hanyar haɗin ta daina aiki. Ku roƙi {name} sabuwa.",
+  "lobby.expiredAnyAnon": "Wannan hanyar haɗin ta daina aiki. Ku roƙi wanda ya aiko ta sabuwa.",
+  "lobby.startsTitle": "Kiran yana farawa",
+  "lobby.startsSoon": "Kuna iya shiga yanzu ku jira sauran.",
+  "lobby.locked": "{name} ya kulle wannan kiran. Babu sabon mutum da zai iya shiga a yanzu.",
+  "lobby.joinNow": "Shiga yanzu",
   "link.create": "Ƙirƙiri hanyar haɗi",
   "link.creating": "Ana ƙirƙira…",
   "link.copied": "An kwafi hanyar haɗi",
@@ -539,62 +597,4 @@ export const ha: Translation<typeof en> = {
   "native.ongoingVoice": "Kiran murya da ake yi",
   "native.ongoingVideo": "Kiran bidiyo da ake yi",
   "native.channel": "Kiraye-kirayen da ake yi",
-  "notice.loweredYou": "{name} lowered your hand", // en
-  "notice.loweredYouLine": "Lowered your hand", // en
-  "request.admitAll_one": "Let {count} in", // en
-  "request.admitAll_other": "Let all {count} in", // en
-  "request.admitted_one": "Let {count} person in", // en
-  "request.admitted_other": "Let {count} people in", // en
-  "lock.title": "Lock this call", // en
-  "lock.sub": "Nobody new can join or ask to join. People waiting can still be let in.", // en
-  "lock.on": "Call locked", // en
-  "lock.onLine": "Nobody new can join", // en
-  "lock.unlock": "Unlock", // en
-  "lock.done": "Call locked. Nobody new can join.", // en
-  "lock.undone": "Call unlocked", // en
-  "guestCheck.open": "Check name", // en
-  "guestCheck.openName": "Check {name}’s name", // en
-  "guestCheck.title": "Check {name}", // en
-  "guestCheck.typed": "Name they typed", // en
-  "guestCheck.none": "Guests have no Parley account, so nobody has checked this name. Let them in if you know who they are.", // en
-  "guestCheck.lookalike": "This looks like {contact}, someone you know on Parley. They would join with their own account, not as a guest. Check with them before you let this person in.", // en
-  "guestCheck.mixed": "This name mixes letters from different alphabets, which can make one name look like another.", // en
-  "link.explainChoose_one": "Anyone who has the link can join the call, up to {count} person at a time. It works for as long as you choose, or until you revoke it.", // en
-  "link.explainChoose_other": "Anyone who has the link can join the call, up to {count} people at a time. It works for as long as you choose, or until you revoke it.", // en
-  "link.lasts": "Works for", // en
-  "link.lastsDay": "1 day", // en
-  "link.lastsWeek": "1 week", // en
-  "link.lastsUntil": "Until a date", // en
-  "link.lastsScheduled": "It keeps working until a few hours after the call, whatever you pick.", // en
-  "link.schedule": "Schedule the call", // en
-  "link.scheduleSub": "Set when it starts. You get a reminder, and anyone with the link can add it to their calendar.", // en
-  "link.remindLabel": "Remind me", // en
-  "link.startPast": "That time has passed. Pick a later one.", // en
-  "link.createScheduled": "Create scheduled link", // en
-  "link.statusStopped": "Expired. It doesn’t work anymore.", // en
-  "link.statusWorksOn_one": "Works until {date}, {time}, up to {count} person", // en
-  "link.statusWorksOn_other": "Works until {date}, {time}, up to {count} people", // en
-  "link.detailWorksOn": "works until {date}", // en
-  "link.detailStarts": "starts {when}", // en
-  "link.startsAt": "Call starts", // en
-  "link.startedAt": "Call started", // en
-  "link.calendarVideo": "Parley video call with {name}", // en
-  "link.calendarVoice": "Parley voice call with {name}", // en
-  "link.calendarVideoMine": "Parley video call", // en
-  "link.calendarVoiceMine": "Parley voice call", // en
-  "link.calendarNote": "Join from the call link when it’s time.", // en
-  "link.calendarPrivacy": "Add to calendar sends the call’s time, and its link when this device has it, to the calendar you pick. The reminder stays in Parley, sealed for your own devices.", // en
-  "link.remindVideo": "{name}’s video call", // en
-  "link.remindVoice": "{name}’s voice call", // en
-  "link.remindMineVideo": "Your video call", // en
-  "link.remindMineVoice": "Your voice call", // en
-  "lobby.noteVoiceOn": "You’ll join with your microphone on. The link works until {date}, {time}.", // en
-  "lobby.noteVideoOn": "You’ll join with your microphone and camera on. The link works until {date}, {time}.", // en
-  "lobby.expiredAny": "This link has stopped working. Ask {name} for a new one.", // en
-  "lobby.expiredAnyAnon": "This link has stopped working. Ask whoever sent it for a new one.", // en
-  "lobby.startsTitle": "Call starts", // en
-  "lobby.startsSoon": "You can join now and wait for the others.", // en
-  "lobby.locked": "{name} has locked this call. Nobody new can join right now.", // en
-  "lobby.joinNow": "Join now", // en
-  "pip.close": "Close picture in picture", // en
 };

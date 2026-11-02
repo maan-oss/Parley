@@ -13,18 +13,19 @@ export const fa: Translation<typeof en> = {
   "memberAdmin": "{name}، مدیر",
   "members_one": "{count} عضو",
   "members_other": "{count} عضو",
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "membersSeeAll_one": "دیدن همه ({count})",
+  "membersSeeAll_other": "دیدن همه ({count})",
+  "membersSeeAllHint": "جستجو با نام یا نام کاربری",
+  "membersSearch": "جستجوی اعضا",
+  "membersNoMatch": "هیچ عضوی با «{query}» مطابقت ندارد",
+  "membersFound_one": "{count} عضو پیدا شد",
+  "membersFound_other": "{count} عضو پیدا شد",
   "subtitle.group_one": "گروه · {count} عضو",
   "subtitle.group_other": "گروه · {count} عضو",
   "subtitle.channel_one": "کانال · {count} عضو",
   "subtitle.channel_other": "کانال · {count} عضو",
   "partOf": "بخشی از {name}",
+  "channelMembersHidden": "در اعلان‌های یک جامعه، اعضا فقط مدیران آن را می‌بینند، و فقط مدیران می‌بینند چه کسان دیگری در آن هستند.",
   "editName": "ویرایش نام گروه",
   "editDescription": "ویرایش توضیحات گروه",
   "description.add": "افزودن توضیحات گروه",
@@ -362,6 +363,9 @@ export const fa: Translation<typeof en> = {
   "common.withMore_other": "{names} +{count}", // en
   "encryption.groupReactions": "واکنش‌ها",
   "encryption.groupOpen": "هنوز سرتاسری رمزگذاری نشده: عکس گروه، اینکه چه کسانی در گروه هستند و مدیرانش چه کسانی‌اند، و اینکه کدام پیام‌ها سنجاق شده‌اند (نه محتوای آن‌ها).",
+  "encryption.groupStillOpen": "سرتاسری رمزگذاری نمی‌شود: اینکه چه کسانی در گروه هستند و مدیران آن چه کسانی‌اند، که سرور برای رساندن پیام‌ها به آن نیاز دارد. عکس گروهی که پیش از رمزگذاری عکس‌ها تنظیم شده، همان‌طور می‌ماند تا کسی آن را تغییر دهد.",
+  "encryption.groupPhoto": "عکس گروه",
+  "encryption.groupPins": "اینکه کدام پیام‌ها سنجاق شده‌اند، و برچسب‌های اعضا",
   "encryption.tabCode": "کد",
   "encryption.tabScan": "اسکن",
   "encryption.qrLabel": "شماره امنیتی شما با {name}، به‌صورت کد QR",
@@ -424,8 +428,4 @@ export const fa: Translation<typeof en> = {
   "business.item.open": "باز کردن {name}",
   "business.labels": "برچسب‌ها",
   "business.labelsNone": "هیچ‌کدام",
-  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
-  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
-  "encryption.groupPhoto": "The group’s photo", // en
-  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

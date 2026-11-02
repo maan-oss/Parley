@@ -9,6 +9,10 @@ export const cs: Translation<typeof en> = {
   "addedYouTo": "{who} vás přidal(a)",
   "joinedByLink": "{who} se připojil(a) pomocí odkazu s pozvánkou",
   "joinedByLinkYou": "Připojil(a) jste se pomocí odkazu s pozvánkou",
+  "communityAdded": "{who} přidal(a) tuto skupinu do komunity „{name}“",
+  "communityAddedYou": "Přidal(a) jste tuto skupinu do komunity „{name}“",
+  "communityRemoved": "{who} odebral(a) tuto skupinu z komunity „{name}“",
+  "communityRemovedYou": "Odebral(a) jste tuto skupinu z komunity „{name}“",
   "left": "{who} opustil(a) skupinu",
   "leftYou": "Opustil(a) jste skupinu",
   "removed": "{who} odebral(a) ze skupiny: {them}",
@@ -115,8 +119,4 @@ export const cs: Translation<typeof en> = {
   "family.endKeptTeen": "Rozhodl(a) jste se dohled ponechat a {parent} byl(a) informován(a)",
   "family.ended": "Dohled nad účtem uživatele {teen} skončil. Své nastavení si teď může zase měnit samostatně.",
   "family.endedTeen": "Dohled uživatele {parent} skončil. Své nastavení si můžete zase měnit sami.",
-  "communityAdded": "{who} added this group to the community “{name}”", // en
-  "communityAddedYou": "You added this group to the community “{name}”", // en
-  "communityRemoved": "{who} removed this group from the community “{name}”", // en
-  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

@@ -145,7 +145,7 @@ export const fa: Translation<typeof en> = {
   "keys.shift": "Shift", // en
   "keys.enter": "Enter", // en
   "keys.esc": "Esc", // en
-  "keys.space": "Space", // en
+  "keys.space": "فاصله",
   "new.search": "نام، نام کاربری یا تلفن",
   "new.broadcastHint": "یک پیام که جداگانه برای هر نفر ارسال می‌شود",
   "new.contacts": "مخاطبین شما",
@@ -184,6 +184,12 @@ export const fa: Translation<typeof en> = {
   "nav.newChat": "شروع گفتگوی جدید",
   "connection.connecting": "در حال اتصال…",
   "connection.waiting": "در انتظار شبکه",
+  "connection.queued_one": "{count} در انتظار ارسال",
+  "connection.queued_other": "{count} در انتظار ارسال",
+  "waiting.title": "در انتظار ارسال",
+  "waiting.note": "این‌ها خودبه‌خود و به همین ترتیب ارسال می‌شوند، به‌محض اینکه Parley به شبکه دسترسی پیدا کند. عکس‌ها، پیام‌های صوتی و فایل‌ها رمزگذاری‌شده روی این دستگاه منتظر می‌مانند.",
+  "waiting.none": "همه‌چیز ارسال شد.",
+  "waiting.clock": "در انتظار",
   "connection.back": "متصل شد",
   "update.ready": "به‌روزرسانی آماده است",
   "update.restart": "راه‌اندازی مجدد",
@@ -204,6 +210,7 @@ export const fa: Translation<typeof en> = {
   "alert.newMessage": "پیام جدید",
   "alert.mentioned": "{name} شما را در {chat} منشن کرد",
   "alert.fromSender": "{name}: {text}", // en
+  "alert.forAccount": "{title} · {account}", // en
   "refreshed": "به‌روز است",
   "search.archived": "جستجو در گفتگوهای بایگانی‌شده",
   "search.messages": "پیام‌ها",
@@ -341,11 +348,4 @@ export const fa: Translation<typeof en> = {
   "labels.none": "هنوز برچسبی ندارید. یکی بسازید و روی این گفتگو بگذارید.",
   "labels.new": "برچسب جدید",
   "labels.saved": "برچسب‌ها ذخیره شد",
-  "alert.forAccount": "{title} · {account}", // en
-  "connection.queued_one": "{count} to send", // en
-  "connection.queued_other": "{count} to send", // en
-  "waiting.title": "Waiting to send", // en
-  "waiting.note": "These go by themselves, in this order, as soon as Parley can reach the network. Photos, voice messages and files wait sealed on this device.", // en
-  "waiting.none": "Everything has been sent.", // en
-  "waiting.clock": "Waiting", // en
 };

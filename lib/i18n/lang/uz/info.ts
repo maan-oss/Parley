@@ -13,18 +13,19 @@ export const uz: Translation<typeof en> = {
   "memberAdmin": "{name}, administrator",
   "members_one": "{count} a’zo",
   "members_other": "{count} a’zo",
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "membersSeeAll_one": "Barcha {count} a’zoni ko‘rish",
+  "membersSeeAll_other": "Barcha {count} a’zoni ko‘rish",
+  "membersSeeAllHint": "Ism yoki foydalanuvchi nomi bo‘yicha qidirish",
+  "membersSearch": "A’zolarni qidirish",
+  "membersNoMatch": "“{query}” ga mos a’zo yo‘q",
+  "membersFound_one": "{count} a’zo topildi",
+  "membersFound_other": "{count} a’zo topildi",
   "subtitle.group_one": "Guruh · {count} a’zo",
   "subtitle.group_other": "Guruh · {count} a’zo",
   "subtitle.channel_one": "Kanal · {count} a’zo",
   "subtitle.channel_other": "Kanal · {count} a’zo",
   "partOf": "{name} tarkibida",
+  "channelMembersHidden": "Hamjamiyat e’lonlarida a’zolar faqat administratorlarni ko‘radi, boshqa kimlar borligini esa faqat administratorlar ko‘radi.",
   "editName": "Guruh nomini tahrirlash",
   "editDescription": "Guruh tavsifini tahrirlash",
   "description.add": "Guruh tavsifini qo‘shish",
@@ -362,6 +363,9 @@ export const uz: Translation<typeof en> = {
   "common.withMore_other": "{names} +{count}", // en
   "encryption.groupReactions": "Reaksiyalar",
   "encryption.groupOpen": "Hali uchidan uchigacha shifrlanmagan: guruh rasmi, guruhda kimlar borligi va administratorlar kimligi, qaysi xabarlar mahkamlangani (ularning mazmuni emas).",
+  "encryption.groupStillOpen": "Uchidan uchigacha shifrlanmagan: guruhda kimlar borligi va administratorlari kimligi, buni server xabarlarni yetkazish uchun ishlatadi. Rasmlar shifrlanishidan oldin o‘rnatilgan guruh rasmi kimdir o‘zgartirmaguncha o‘zicha qoladi.",
+  "encryption.groupPhoto": "Guruh rasmi",
+  "encryption.groupPins": "Qaysi xabarlar mahkamlangani va a’zo belgilari",
   "encryption.tabCode": "Kod",
   "encryption.tabScan": "Skanerlash",
   "encryption.qrLabel": "{name} bilan xavfsizlik raqamingiz, QR kod ko‘rinishida",
@@ -424,8 +428,4 @@ export const uz: Translation<typeof en> = {
   "business.item.open": "{name} mahsulotini ochish",
   "business.labels": "Yorliqlar",
   "business.labelsNone": "Yo‘q",
-  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
-  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
-  "encryption.groupPhoto": "The group’s photo", // en
-  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

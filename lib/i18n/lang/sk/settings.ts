@@ -223,6 +223,37 @@ export const sk: Translation<typeof en> = {
   "home.signingOut": "Odhlasuje sa…",
   "home.signOutTitle": "Odhlásiť sa z Parley?",
   "home.signOutBody": "Tento prehliadač zabudne vaše konverzácie a kľúče. Kedykoľvek sa môžete znova prihlásiť.",
+  "home.signOutBodyOthers": "Toto zariadenie zabudne chaty a kľúče tohto účtu. Vaše ostatné účty tu zostanú prihlásené.",
+  "accounts.title": "Účty",
+  "accounts.switch": "Prepnúť účet",
+  "accounts.switchTo": "Prepnúť na tento účet",
+  "accounts.add": "Pridať účet",
+  "accounts.addSub": "Prihláste sa alebo vytvorte nový. V tomto zariadení ich môže byť až {max} a tento zostane prihlásený.",
+  "accounts.addTitle": "Pridať účet",
+  "accounts.inUse": "Používa sa",
+  "accounts.unread_one": "{count} neprečítaná správa",
+  "accounts.unread_other": "{count} neprečítaných správ",
+  "accounts.unread_few": "{count} neprečítané správy",
+  "accounts.unread_many": "{count} neprečítanej správy",
+  "accounts.othersUnread_one": "{count} neprečítaná správa vo vašich ostatných účtoch",
+  "accounts.othersUnread_other": "{count} neprečítaných správ vo vašich ostatných účtoch",
+  "accounts.othersUnread_few": "{count} neprečítané správy vo vašich ostatných účtoch",
+  "accounts.othersUnread_many": "{count} neprečítanej správy vo vašich ostatných účtoch",
+  "accounts.more": "Viac pre: {name}",
+  "accounts.remove": "Odstrániť z tohto zariadenia",
+  "accounts.removeTitle": "Odstrániť účet {name} z tohto zariadenia?",
+  "accounts.removeBody": "Toto zariadenie zabudne chaty, kľúče a zámok aplikácie tohto účtu a jeho upozornenia tu prestanú chodiť. V ostatných vašich zariadeniach sa nič nezmení a účet môžete kedykoľvek pridať znova.",
+  "accounts.removeAction": "Odstrániť",
+  "accounts.removed": "Účet {name} bol odstránený z tohto zariadenia",
+  "accounts.signOutAll": "Odhlásiť sa zo všetkých účtov",
+  "accounts.signOutAllTitle": "Odhlásiť sa zo všetkých účtov?",
+  "accounts.signOutAllBody": "Toto zariadenie zabudne chaty a kľúče každého účtu. Prihlásiť sa môžete znova kedykoľvek.",
+  "accounts.signOutAllAction": "Odhlásiť všetko",
+  "accounts.note": "Upozornenia chodia ďalej z každého účtu, každé s názvom účtu. Každý účet si tu drží vlastné chaty, kľúče, médiá a zámok aplikácie.",
+  "accounts.holdPhone": "Ťuknite na Nastavenia na lište kariet a podržte, aby ste mohli kedykoľvek prepnúť.",
+  "accounts.holdDesktop": "Kliknite pravým tlačidlom myši na svoju fotku v bočnom paneli, aby ste mohli kedykoľvek prepnúť.",
+  "accounts.switching": "Prepína sa na účet {name}",
+  "accounts.inCall": "Pred prepnutím účtu ukončite hovor.",
   "home.signOutAction": "Odhlásiť sa",
   "home.signedInAs": "Prihlásený ako {handle}",
   "account.photoUpdated": "Profilová fotka bola zmenená",
@@ -235,6 +266,7 @@ export const sk: Translation<typeof en> = {
   "profile.editName": "Upraviť meno",
   "profile.editAbout": "Upraviť údaj O mne",
   "profile.addAbout": "Pridajte riadok o sebe",
+  "profile.sealedNote": "Váš riadok „O mne“, fotka a banner sú šifrované end-to-end. Uvidia ich len ľudia, ktorým to vaše nastavenia súkromia povolia.",
   "profile.hint": "Ak chcete niečo zmeniť, ťuknite na svoje meno, riadok alebo banner.",
   "profile.bannerUpdated": "Banner bol zmenený",
   "profile.bannerRemoved": "Banner bol odstránený",
@@ -576,7 +608,7 @@ export const sk: Translation<typeof en> = {
   "storage.resetUsage": "Vynulovať štatistiky",
   "storage.power": "Úspora energie",
   "storage.powerOff": "Vypnuté",
-  "storage.powerOn": "On", // en
+  "storage.powerOn": "Zapnuté",
   "storage.powerAuto": "Automaticky",
   "storage.powerNote": "Zastaví väčšinu pohybu a obrázkov, aby Parley menej vybíjal batériu.",
   "storage.powerAutoNote": "Zapne sa samo, keď je batéria pod {percent} a nenabíja sa.",
@@ -587,6 +619,8 @@ export const sk: Translation<typeof en> = {
   "a11y.reduceMotionSub": "Vypnúť väčšinu animácií",
   "a11y.highContrast": "Vysoký kontrast",
   "a11y.highContrastSub": "Výraznejšie okraje a text",
+  "a11y.haptics": "Haptika",
+  "a11y.hapticsSub": "Hmatové odozvy pri výbere, odosielaní a nahrávaní. Obmedziť pohyb ich nevypína.",
   "a11y.textSize": "Veľkosť textu",
   "a11y.sizeDefault": "Predvolená",
   "a11y.sizeLarger": "Väčšia",
@@ -841,10 +875,13 @@ export const sk: Translation<typeof en> = {
   "appearance.scheduleOff": "Podľa vášho telefónu",
   "appearance.darkHours": "Tmavá medzi",
   "appearance.darkFrom": "Od",
-  "appearance.darkTo": "To", // en
+  "appearance.darkTo": "Do",
   "appearance.black": "Čisto čierna",
   "appearance.blackSub": "Skutočná čerň v noci, šetrnejšia k OLED displejom",
   "security.notifyOn": "Keď sa váš účet prihlási na novom mieste, dostanete upozornenie na svojich ďalších zariadeniach.",
+  "security.hold": "Zadržať správy pri novom bezpečnostnom čísle",
+  "security.holdSub": "Keď kontakt, ktorý ste overili, získa nové bezpečnostné číslo, správy preň čakajú, kým ho neskontrolujete.",
+  "security.holdNote": "Bezpečnostné číslo sa zmení, keď sa niekto prihlási na novom telefóne alebo v novom prehliadači. Zvyčajne ide len o to, ale zadržanie správ vám dá istotu.",
   "security.alertTitle": "Nové prihlásenie do vášho účtu",
   "security.alertBody": "{device}. Ak ste to neboli vy, odhláste toto zariadenie v Nastavenia → Prepojené zariadenia.",
   "security.directoryTitle": "Pri vašom účte je uvedený neznámy kľúč",
@@ -869,6 +906,12 @@ export const sk: Translation<typeof en> = {
   "strict.lineLinks": "No link previews, so no page is opened for a link",
   "strict.lineAlerts": "Bezpečnostné upozornenia zostanú zapnuté",
   "strict.lineMedia": "Médiá od cudzích ľudí čakajú, kým na ne neklepnete",
+  "strict.lineVerified": "Správy overenému kontaktu čakajú, ak sa jeho bezpečnostné číslo zmení",
+  "strict.lineTwoStepOn": "Dvojstupňové overenie je zapnuté",
+  "strict.lineTwoStepOff": "Dvojstupňové overenie vyžaduje overovaciu aplikáciu",
+  "strict.setUpTwoStep": "Nastaviť",
+  "strict.twoStepMissing": "Nastavte dvojstupňové overenie, aby ste dokončili prísny režim.",
+  "strict.heldShortOn": "Zapnuté, kým je zapnutý prísny režim",
   "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
   "strict.turnOn": "Zapnúť",
   "strict.turnedOn": "Prísny režim je zapnutý",
@@ -948,6 +991,7 @@ export const sk: Translation<typeof en> = {
   "family.teen.groups": "Kto vás môže pridávať do skupín",
   "family.teen.channels": "Kanály",
   "family.teen.meet": "Spoznávanie ľudí",
+  "family.teen.accounts": "Ďalšie účty v tomto zariadení",
   "family.teen.profile": "Kto vidí váš stav, fotku, popis a posledné prihlásenie",
   "family.teen.quiet": "Tiché hodiny",
   "family.teen.media": "Médiá od ľudí, ktorí nie sú vašimi kontaktmi",
@@ -980,7 +1024,7 @@ export const sk: Translation<typeof en> = {
   "family.teen.endingSub": "Alebo skôr, ak bude súhlasiť {name}.",
   "family.teen.keep": "Ponechať dohľad",
   "family.teen.kept": "Dohľad zostáva zapnutý. Oznámenie bolo odoslané: {name}.",
-  "family.on": "On", // en
+  "family.on": "Zapnuté",
   "family.off": "Vypnuté",
   "family.quiet.span": "od {from} do {to}",
   "family.setBy": "Nastavenie od: {name}",
@@ -1007,6 +1051,8 @@ export const sk: Translation<typeof en> = {
   "family.parent.channelsSub": "Sledovanie verejných kanálov",
   "family.parent.meet": "Spoznávanie ľudí",
   "family.parent.meetSub": "Hľadanie ľudí, ktorých nepozná, a možnosť, aby našli ich",
+  "family.parent.accounts": "Ďalšie účty",
+  "family.parent.accountsSub": "Pridanie ďalšieho účtu Parley na ich telefóne alebo v prehliadači",
   "family.parent.profile": "Kto vidí stav, fotku, popis a posledné prihlásenie",
   "family.parent.profileContacts": "Iba kontakty",
   "family.parent.profileContactsSub": "Ostatní vidia iba meno",
@@ -1016,7 +1062,7 @@ export const sk: Translation<typeof en> = {
   "family.parent.quiet": "Tiché hodiny",
   "family.parent.quietSub": "V týchto hodinách žiadne upozornenia v telefóne používateľa {name}. Vaše hovory naďalej zvonia.",
   "family.parent.quietFrom": "Od",
-  "family.parent.quietTo": "To", // en
+  "family.parent.quietTo": "Do",
   "family.parent.quietNote": "Podľa hodín používateľa {name}, nech je kdekoľvek.",
   "family.parent.media": "Médiá od ľudí, ktorých nepozná",
   "family.parent.mediaSub": "Fotky, videá a súbory od ľudí, ktorí nie sú v kontaktoch používateľa {name}, čakajú na klepnutie. Vždy zapnuté.",
@@ -1185,46 +1231,4 @@ export const sk: Translation<typeof en> = {
   "business.items.uploading": "Pridáva sa fotka…",
   "business.items.full": "Váš katalóg je plný (najviac {max} položiek). Odstráňte jednu a pridajte ďalšiu.",
   "business.items.photoFailed": "Túto fotku sa nepodarilo pridať. Skúste inú.",
-  "profile.sealedNote": "Your about line, photo and banner are end-to-end encrypted. Only the people your privacy settings allow can see them.", // en
-  "security.hold": "Hold messages on a new safety number", // en
-  "security.holdSub": "When a contact you verified gets a new safety number, messages to them wait until you check it.", // en
-  "security.holdNote": "A safety number changes when someone signs in on a new phone or browser. Usually that’s all it is; holding your messages makes sure.", // en
-  "strict.lineVerified": "Messages to a verified contact wait if their safety number changes", // en
-  "strict.lineTwoStepOn": "Two-step verification is on", // en
-  "strict.lineTwoStepOff": "Two-step verification needs an authenticator app", // en
-  "strict.setUpTwoStep": "Set up", // en
-  "strict.twoStepMissing": "Set up two-step verification to finish strict mode.", // en
-  "strict.heldShortOn": "On while strict mode is on", // en
-  "home.signOutBodyOthers": "This device forgets this account’s chats and keys. Your other accounts here stay signed in.", // en
-  "accounts.title": "Accounts", // en
-  "accounts.switch": "Switch account", // en
-  "accounts.switchTo": "Switch to this account", // en
-  "accounts.add": "Add account", // en
-  "accounts.addSub": "Sign in or create one. Up to {max} on this device, and this one stays signed in.", // en
-  "accounts.addTitle": "Add account", // en
-  "accounts.inUse": "In use", // en
-  "accounts.unread_one": "{count} unread message", // en
-  "accounts.unread_other": "{count} unread messages", // en
-  "accounts.othersUnread_one": "{count} unread message in your other accounts", // en
-  "accounts.othersUnread_other": "{count} unread messages in your other accounts", // en
-  "accounts.more": "More for {name}", // en
-  "accounts.remove": "Remove from this device", // en
-  "accounts.removeTitle": "Remove {name} from this device?", // en
-  "accounts.removeBody": "This device forgets its chats, keys and app lock, and its alerts stop here. Nothing changes on your other devices, and you can add it again any time.", // en
-  "accounts.removeAction": "Remove", // en
-  "accounts.removed": "{name} removed from this device", // en
-  "accounts.signOutAll": "Sign out of all accounts", // en
-  "accounts.signOutAllTitle": "Sign out of all accounts?", // en
-  "accounts.signOutAllBody": "This device forgets every account’s chats and keys. You can sign in again any time.", // en
-  "accounts.signOutAllAction": "Sign out of all", // en
-  "accounts.note": "Alerts keep coming from every account, each one named. Each account keeps its own chats, keys, media and app lock here.", // en
-  "accounts.holdPhone": "Touch and hold Settings in the tab bar to switch at any time.", // en
-  "accounts.holdDesktop": "Right-click your photo in the sidebar to switch at any time.", // en
-  "accounts.switching": "Switching to {name}", // en
-  "accounts.inCall": "End the call before switching accounts.", // en
-  "family.teen.accounts": "Other accounts on this device", // en
-  "family.parent.accounts": "Other accounts", // en
-  "family.parent.accountsSub": "Adding another Parley account on their phone or browser", // en
-  "a11y.haptics": "Haptics", // en
-  "a11y.hapticsSub": "Taps you can feel as you choose, send and record. Reduce motion leaves them on.", // en
 };

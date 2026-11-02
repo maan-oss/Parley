@@ -184,6 +184,12 @@ export const id: Translation<typeof en> = {
   "nav.newChat": "Mulai chat baru",
   "connection.connecting": "Menghubungkan…",
   "connection.waiting": "Menunggu jaringan",
+  "connection.queued_one": "{count} menunggu dikirim",
+  "connection.queued_other": "{count} menunggu dikirim",
+  "waiting.title": "Menunggu dikirim",
+  "waiting.note": "Pesan-pesan ini terkirim sendiri, dalam urutan ini, begitu Parley tersambung ke jaringan. Foto, pesan suara, dan file menunggu dalam keadaan terenkripsi di perangkat ini.",
+  "waiting.none": "Semuanya sudah terkirim.",
+  "waiting.clock": "Menunggu",
   "connection.back": "Terhubung",
   "update.ready": "Pembaruan siap",
   "update.restart": "Mulai ulang",
@@ -204,6 +210,7 @@ export const id: Translation<typeof en> = {
   "alert.newMessage": "Pesan baru",
   "alert.mentioned": "{name} menyebut Anda di {chat}",
   "alert.fromSender": "{name}: {text}", // en
+  "alert.forAccount": "{title} · {account}", // en
   "refreshed": "Sudah terbaru",
   "search.archived": "Cari chat yang diarsipkan",
   "search.messages": "Pesan",
@@ -341,11 +348,4 @@ export const id: Translation<typeof en> = {
   "labels.none": "Anda belum punya label. Buat satu, lalu pasang di chat ini.",
   "labels.new": "Label baru",
   "labels.saved": "Label disimpan",
-  "alert.forAccount": "{title} · {account}", // en
-  "connection.queued_one": "{count} to send", // en
-  "connection.queued_other": "{count} to send", // en
-  "waiting.title": "Waiting to send", // en
-  "waiting.note": "These go by themselves, in this order, as soon as Parley can reach the network. Photos, voice messages and files wait sealed on this device.", // en
-  "waiting.none": "Everything has been sent.", // en
-  "waiting.clock": "Waiting", // en
 };

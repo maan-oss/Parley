@@ -184,6 +184,12 @@ export const af: Translation<typeof en> = {
   "nav.newChat": "Begin ’n nuwe klets",
   "connection.connecting": "Koppel…",
   "connection.waiting": "Wag vir netwerk",
+  "connection.queued_one": "{count} om te stuur",
+  "connection.queued_other": "{count} om te stuur",
+  "waiting.title": "Wag om te stuur",
+  "waiting.note": "Dit gaan vanself, in hierdie volgorde, sodra Parley die netwerk kan bereik. Foto’s, stemboodskappe en lêers wag geënkripteer op hierdie toestel.",
+  "waiting.none": "Alles is gestuur.",
+  "waiting.clock": "Wag",
   "connection.back": "Gekoppel",
   "update.ready": "Opdatering gereed",
   "update.restart": "Herbegin",
@@ -204,6 +210,7 @@ export const af: Translation<typeof en> = {
   "alert.newMessage": "Nuwe boodskap",
   "alert.mentioned": "{name} het u in {chat} genoem",
   "alert.fromSender": "{name}: {text}", // en
+  "alert.forAccount": "{title} · {account}", // en
   "refreshed": "Op datum",
   "search.archived": "Soek geargiveerde klets",
   "search.messages": "Boodskappe",
@@ -341,11 +348,4 @@ export const af: Translation<typeof en> = {
   "labels.none": "U het nog geen etikette nie. Skep een en plaas dit dan op hierdie klets.",
   "labels.new": "Nuwe etiket",
   "labels.saved": "Etikette gestoor",
-  "alert.forAccount": "{title} · {account}", // en
-  "connection.queued_one": "{count} to send", // en
-  "connection.queued_other": "{count} to send", // en
-  "waiting.title": "Waiting to send", // en
-  "waiting.note": "These go by themselves, in this order, as soon as Parley can reach the network. Photos, voice messages and files wait sealed on this device.", // en
-  "waiting.none": "Everything has been sent.", // en
-  "waiting.clock": "Waiting", // en
 };

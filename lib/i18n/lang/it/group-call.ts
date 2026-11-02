@@ -52,35 +52,37 @@ export const it: Translation<typeof en> = {
   "voiceChat.react": "Reagisci",
   "voiceChat.reactWith": "Reagisci con {emoji}",
   "voiceChat.noMic": "Parley ha bisogno del microfono per partecipare alla chat vocale.",
-  "voiceChat.noMicListen": "Parley couldn’t open your microphone. You’re still listening.", // en
-  "voiceChat.listen": "Listen", // en
-  "voiceChat.listenLabel": "Listen to the voice chat, with your microphone off", // en
-  "voiceChat.listening": "Listening · your microphone is off", // en
-  "voiceChat.admin": "Admin", // en
-  "voiceChat.personLabel": "{name}: what you can do", // en
-  "voiceChat.handPlace": "Hand raised, number {count} in line", // en
-  "voiceChat.handFirst": "Hand raised · next to speak", // en
-  "voiceChat.handLater_one": "Hand raised · {count} person before them", // en
-  "voiceChat.handLater_other": "Hand raised · {count} people before them", // en
-  "voiceChat.canSpeak": "Microphone on", // en
-  "voiceChat.next": "Next to speak", // en
-  "voiceChat.justNow": "Just now", // en
-  "voiceChat.handsUp_one": "{count} hand up", // en
-  "voiceChat.handsUp_other": "{count} hands up", // en
-  "voiceChat.invite": "Invite to speak", // en
-  "voiceChat.inviteName": "Invite {name} to speak", // en
-  "voiceChat.inviteSub": "They’re asked. Their microphone stays off until they choose.", // en
-  "voiceChat.invited": "Asked {name} to speak", // en
-  "voiceChat.lower": "Lower hand", // en
-  "voiceChat.lowerName": "Lower {name}’s hand", // en
-  "voiceChat.askTitle": "{name} invites you to speak", // en
-  "voiceChat.askNotNow": "Not now", // en
-  "voiceChat.askUnmute": "Unmute", // en
-  "voiceChat.captions": "Live captions", // en
-  "voiceChat.captionsOn": "Turn on live captions", // en
-  "voiceChat.captionsOff": "Turn off live captions", // en
-  "voiceChat.captionsPreparing": "Getting captions ready on this device…", // en
-  "voiceChat.captionsWaiting": "What people say will show here.", // en
-  "voiceChat.captionsNote": "Written on this device. The call’s audio isn’t sent anywhere.", // en
-  "voiceChat.captionsUnavailable": "Live captions aren’t available in your language on this device.", // en
+  "voiceChat.noMicListen": "Parley non è riuscito ad aprire il Suo microfono. Sta ancora ascoltando.",
+  "voiceChat.listen": "Ascolta",
+  "voiceChat.listenLabel": "Ascolta la chat vocale, con il microfono spento",
+  "voiceChat.listening": "In ascolto · il Suo microfono è spento",
+  "voiceChat.admin": "Amministratore",
+  "voiceChat.personLabel": "{name}: cosa può fare",
+  "voiceChat.handPlace": "Mano alzata, numero {count} in coda",
+  "voiceChat.handFirst": "Mano alzata · prossimo a parlare",
+  "voiceChat.handLater_one": "Mano alzata · {count} persona prima",
+  "voiceChat.handLater_other": "Mano alzata · {count} persone prima",
+  "voiceChat.handLater_many": "Mano alzata · {count} di persone prima",
+  "voiceChat.canSpeak": "Microfono attivo",
+  "voiceChat.next": "Prossimo a parlare",
+  "voiceChat.justNow": "Adesso",
+  "voiceChat.handsUp_one": "{count} mano alzata",
+  "voiceChat.handsUp_other": "{count} mani alzate",
+  "voiceChat.handsUp_many": "{count} di mani alzate",
+  "voiceChat.invite": "Invita a parlare",
+  "voiceChat.inviteName": "Invita {name} a parlare",
+  "voiceChat.inviteSub": "Alla persona viene chiesto. Il suo microfono resta spento finché non decide.",
+  "voiceChat.invited": "Invito a parlare inviato a {name}",
+  "voiceChat.lower": "Abbassa la mano",
+  "voiceChat.lowerName": "Abbassa la mano di {name}",
+  "voiceChat.askTitle": "{name} La invita a parlare",
+  "voiceChat.askNotNow": "Non ora",
+  "voiceChat.askUnmute": "Riattiva audio",
+  "voiceChat.captions": "Sottotitoli in tempo reale",
+  "voiceChat.captionsOn": "Attiva i sottotitoli in tempo reale",
+  "voiceChat.captionsOff": "Disattiva i sottotitoli in tempo reale",
+  "voiceChat.captionsPreparing": "Preparazione dei sottotitoli su questo dispositivo…",
+  "voiceChat.captionsWaiting": "Quello che dicono le persone comparirà qui.",
+  "voiceChat.captionsNote": "Scritti su questo dispositivo. L’audio della chiamata non viene inviato da nessuna parte.",
+  "voiceChat.captionsUnavailable": "I sottotitoli in tempo reale non sono disponibili nella Sua lingua su questo dispositivo.",
 };

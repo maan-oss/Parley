@@ -81,6 +81,8 @@ export const ms: Translation<typeof en> = {
   "notice.left": "{name} keluar",
   "notice.hand": "{name} mengangkat tangan",
   "notice.mutedYou": "{name} meredamkan anda",
+  "notice.loweredYou": "{name} menurunkan tangan anda",
+  "notice.loweredYouLine": "Menurunkan tangan anda",
   "tile.mute": "Redam {name}",
   "tile.message": "Mesej {name}",
   "participants.open": "Peserta",
@@ -187,6 +189,24 @@ export const ms: Translation<typeof en> = {
   "request.approveName": "Benarkan {name} masuk",
   "request.denyName": "Jangan benarkan {name} masuk",
   "request.approveAll": "Luluskan semua",
+  "request.admitAll_one": "Benarkan {count} orang masuk",
+  "request.admitAll_other": "Benarkan semua {count} orang masuk",
+  "request.admitted_one": "Benarkan {count} orang masuk",
+  "request.admitted_other": "Benarkan {count} orang masuk",
+  "lock.title": "Kunci panggilan ini",
+  "lock.sub": "Tiada orang baharu boleh menyertai atau meminta untuk menyertai. Orang yang sedang menunggu masih boleh dibenarkan masuk.",
+  "lock.on": "Panggilan dikunci",
+  "lock.onLine": "Tiada orang baharu boleh menyertai",
+  "lock.unlock": "Buka kunci",
+  "lock.done": "Panggilan dikunci. Tiada orang baharu boleh menyertai.",
+  "lock.undone": "Kunci panggilan dibuka",
+  "guestCheck.open": "Semak nama",
+  "guestCheck.openName": "Semak nama {name}",
+  "guestCheck.title": "Semak {name}",
+  "guestCheck.typed": "Nama yang mereka taip",
+  "guestCheck.none": "Tetamu tidak mempunyai akaun Parley, jadi tiada sesiapa yang menyemak nama ini. Benarkan mereka masuk jika anda tahu siapa mereka.",
+  "guestCheck.lookalike": "Ini kelihatan seperti {contact}, seseorang yang anda kenali di Parley. Mereka akan menyertai dengan akaun sendiri, bukan sebagai tetamu. Semak dengan mereka sebelum anda membenarkan orang ini masuk.",
+  "guestCheck.mixed": "Nama ini mencampurkan huruf daripada abjad yang berbeza, yang boleh menjadikan satu nama kelihatan seperti nama lain.",
   "request.more_one": "{count} lagi menunggu",
   "request.more_other": "{count} lagi menunggu",
   "participants.waiting": "Menunggu untuk menyertai",
@@ -260,6 +280,7 @@ export const ms: Translation<typeof en> = {
   "control.speakerOn": "Hidupkan pembesar suara",
   "control.speakerOff": "Matikan pembesar suara",
   "control.pip": "Gambar dalam gambar",
+  "pip.close": "Tutup gambar dalam gambar",
   "control.shareScreen": "Kongsi skrin",
   "control.stopSharing": "Henti berkongsi",
   "control.cancel": "Batalkan panggilan",
@@ -290,6 +311,43 @@ export const ms: Translation<typeof en> = {
   "link.voiceTitle": "Pautan panggilan suara",
   "link.explain_one": "Sesiapa yang log masuk ke Parley dan mempunyai pautan boleh menyertai panggilan, sehingga {count} orang pada satu-satu masa. Ia berfungsi selama 24 jam, atau sehingga anda membatalkannya.",
   "link.explain_other": "Sesiapa yang log masuk ke Parley dan mempunyai pautan boleh menyertai panggilan, sehingga {count} orang pada satu-satu masa. Ia berfungsi selama 24 jam, atau sehingga anda membatalkannya.",
+  "link.explainChoose_one": "Sesiapa yang mempunyai pautan boleh menyertai panggilan, sehingga {count} orang pada satu-satu masa. Ia berfungsi selama tempoh yang anda pilih, atau sehingga anda membatalkannya.",
+  "link.explainChoose_other": "Sesiapa yang mempunyai pautan boleh menyertai panggilan, sehingga {count} orang pada satu-satu masa. Ia berfungsi selama tempoh yang anda pilih, atau sehingga anda membatalkannya.",
+  "link.lasts": "Berfungsi selama",
+  "link.lastsDay": "1 hari",
+  "link.lastsWeek": "1 minggu",
+  "link.lastsUntil": "Sehingga tarikh",
+  "link.lastsScheduled": "Pautan terus berfungsi sehingga beberapa jam selepas panggilan, apa pun yang anda pilih.",
+  "link.schedule": "Jadualkan panggilan",
+  "link.scheduleSub": "Tetapkan bila panggilan bermula. Anda akan mendapat peringatan, dan sesiapa yang mempunyai pautan boleh menambahkannya ke kalendar mereka.",
+  "link.remindLabel": "Ingatkan saya",
+  "link.startPast": "Masa itu sudah berlalu. Pilih masa yang lebih lewat.",
+  "link.createScheduled": "Cipta pautan berjadual",
+  "link.statusStopped": "Tamat tempoh. Pautan ini tidak berfungsi lagi.",
+  "link.statusWorksOn_one": "Berfungsi sehingga {date}, {time}, sehingga {count} orang",
+  "link.statusWorksOn_other": "Berfungsi sehingga {date}, {time}, sehingga {count} orang",
+  "link.detailWorksOn": "berfungsi sehingga {date}",
+  "link.detailStarts": "bermula {when}",
+  "link.startsAt": "Panggilan bermula",
+  "link.startedAt": "Panggilan telah bermula",
+  "link.calendarVideo": "Panggilan video Parley dengan {name}",
+  "link.calendarVoice": "Panggilan suara Parley dengan {name}",
+  "link.calendarVideoMine": "Panggilan video Parley",
+  "link.calendarVoiceMine": "Panggilan suara Parley",
+  "link.calendarNote": "Sertai melalui pautan panggilan apabila tiba masanya.",
+  "link.calendarPrivacy": "Tambah ke kalendar menghantar masa panggilan, dan pautannya jika peranti ini mempunyainya, ke kalendar yang anda pilih. Peringatan kekal dalam Parley, disulitkan untuk peranti anda sendiri.",
+  "link.remindVideo": "Panggilan video {name}",
+  "link.remindVoice": "Panggilan suara {name}",
+  "link.remindMineVideo": "Panggilan video anda",
+  "link.remindMineVoice": "Panggilan suara anda",
+  "lobby.noteVoiceOn": "Anda akan menyertai dengan mikrofon dihidupkan. Pautan berfungsi sehingga {date}, {time}.",
+  "lobby.noteVideoOn": "Anda akan menyertai dengan mikrofon dan kamera dihidupkan. Pautan berfungsi sehingga {date}, {time}.",
+  "lobby.expiredAny": "Pautan ini tidak berfungsi lagi. Minta pautan baharu daripada {name}.",
+  "lobby.expiredAnyAnon": "Pautan ini tidak berfungsi lagi. Minta pautan baharu daripada orang yang menghantarnya.",
+  "lobby.startsTitle": "Panggilan akan bermula",
+  "lobby.startsSoon": "Anda boleh menyertai sekarang dan menunggu yang lain.",
+  "lobby.locked": "{name} telah mengunci panggilan ini. Tiada orang baharu boleh menyertai sekarang.",
+  "lobby.joinNow": "Sertai sekarang",
   "link.create": "Cipta pautan",
   "link.creating": "Sedang mencipta…",
   "link.copied": "Pautan disalin",
@@ -539,62 +597,4 @@ export const ms: Translation<typeof en> = {
   "native.ongoingVoice": "Panggilan suara sedang berlangsung",
   "native.ongoingVideo": "Panggilan video sedang berlangsung",
   "native.channel": "Panggilan sedang berlangsung",
-  "notice.loweredYou": "{name} lowered your hand", // en
-  "notice.loweredYouLine": "Lowered your hand", // en
-  "request.admitAll_one": "Let {count} in", // en
-  "request.admitAll_other": "Let all {count} in", // en
-  "request.admitted_one": "Let {count} person in", // en
-  "request.admitted_other": "Let {count} people in", // en
-  "lock.title": "Lock this call", // en
-  "lock.sub": "Nobody new can join or ask to join. People waiting can still be let in.", // en
-  "lock.on": "Call locked", // en
-  "lock.onLine": "Nobody new can join", // en
-  "lock.unlock": "Unlock", // en
-  "lock.done": "Call locked. Nobody new can join.", // en
-  "lock.undone": "Call unlocked", // en
-  "guestCheck.open": "Check name", // en
-  "guestCheck.openName": "Check {name}’s name", // en
-  "guestCheck.title": "Check {name}", // en
-  "guestCheck.typed": "Name they typed", // en
-  "guestCheck.none": "Guests have no Parley account, so nobody has checked this name. Let them in if you know who they are.", // en
-  "guestCheck.lookalike": "This looks like {contact}, someone you know on Parley. They would join with their own account, not as a guest. Check with them before you let this person in.", // en
-  "guestCheck.mixed": "This name mixes letters from different alphabets, which can make one name look like another.", // en
-  "link.explainChoose_one": "Anyone who has the link can join the call, up to {count} person at a time. It works for as long as you choose, or until you revoke it.", // en
-  "link.explainChoose_other": "Anyone who has the link can join the call, up to {count} people at a time. It works for as long as you choose, or until you revoke it.", // en
-  "link.lasts": "Works for", // en
-  "link.lastsDay": "1 day", // en
-  "link.lastsWeek": "1 week", // en
-  "link.lastsUntil": "Until a date", // en
-  "link.lastsScheduled": "It keeps working until a few hours after the call, whatever you pick.", // en
-  "link.schedule": "Schedule the call", // en
-  "link.scheduleSub": "Set when it starts. You get a reminder, and anyone with the link can add it to their calendar.", // en
-  "link.remindLabel": "Remind me", // en
-  "link.startPast": "That time has passed. Pick a later one.", // en
-  "link.createScheduled": "Create scheduled link", // en
-  "link.statusStopped": "Expired. It doesn’t work anymore.", // en
-  "link.statusWorksOn_one": "Works until {date}, {time}, up to {count} person", // en
-  "link.statusWorksOn_other": "Works until {date}, {time}, up to {count} people", // en
-  "link.detailWorksOn": "works until {date}", // en
-  "link.detailStarts": "starts {when}", // en
-  "link.startsAt": "Call starts", // en
-  "link.startedAt": "Call started", // en
-  "link.calendarVideo": "Parley video call with {name}", // en
-  "link.calendarVoice": "Parley voice call with {name}", // en
-  "link.calendarVideoMine": "Parley video call", // en
-  "link.calendarVoiceMine": "Parley voice call", // en
-  "link.calendarNote": "Join from the call link when it’s time.", // en
-  "link.calendarPrivacy": "Add to calendar sends the call’s time, and its link when this device has it, to the calendar you pick. The reminder stays in Parley, sealed for your own devices.", // en
-  "link.remindVideo": "{name}’s video call", // en
-  "link.remindVoice": "{name}’s voice call", // en
-  "link.remindMineVideo": "Your video call", // en
-  "link.remindMineVoice": "Your voice call", // en
-  "lobby.noteVoiceOn": "You’ll join with your microphone on. The link works until {date}, {time}.", // en
-  "lobby.noteVideoOn": "You’ll join with your microphone and camera on. The link works until {date}, {time}.", // en
-  "lobby.expiredAny": "This link has stopped working. Ask {name} for a new one.", // en
-  "lobby.expiredAnyAnon": "This link has stopped working. Ask whoever sent it for a new one.", // en
-  "lobby.startsTitle": "Call starts", // en
-  "lobby.startsSoon": "You can join now and wait for the others.", // en
-  "lobby.locked": "{name} has locked this call. Nobody new can join right now.", // en
-  "lobby.joinNow": "Join now", // en
-  "pip.close": "Close picture in picture", // en
 };

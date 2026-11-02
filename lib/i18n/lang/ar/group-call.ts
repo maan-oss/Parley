@@ -64,35 +64,43 @@ export const ar: Translation<typeof en> = {
   "voiceChat.react": "تفاعل",
   "voiceChat.reactWith": "التفاعل بـ {emoji}",
   "voiceChat.noMic": "يحتاج Parley إلى الميكروفون للانضمام إلى الدردشة الصوتية.",
-  "voiceChat.noMicListen": "Parley couldn’t open your microphone. You’re still listening.", // en
-  "voiceChat.listen": "Listen", // en
-  "voiceChat.listenLabel": "Listen to the voice chat, with your microphone off", // en
-  "voiceChat.listening": "Listening · your microphone is off", // en
-  "voiceChat.admin": "Admin", // en
-  "voiceChat.personLabel": "{name}: what you can do", // en
-  "voiceChat.handPlace": "Hand raised, number {count} in line", // en
-  "voiceChat.handFirst": "Hand raised · next to speak", // en
-  "voiceChat.handLater_one": "Hand raised · {count} person before them", // en
-  "voiceChat.handLater_other": "Hand raised · {count} people before them", // en
-  "voiceChat.canSpeak": "Microphone on", // en
-  "voiceChat.next": "Next to speak", // en
-  "voiceChat.justNow": "Just now", // en
-  "voiceChat.handsUp_one": "{count} hand up", // en
-  "voiceChat.handsUp_other": "{count} hands up", // en
-  "voiceChat.invite": "Invite to speak", // en
-  "voiceChat.inviteName": "Invite {name} to speak", // en
-  "voiceChat.inviteSub": "They’re asked. Their microphone stays off until they choose.", // en
-  "voiceChat.invited": "Asked {name} to speak", // en
-  "voiceChat.lower": "Lower hand", // en
-  "voiceChat.lowerName": "Lower {name}’s hand", // en
-  "voiceChat.askTitle": "{name} invites you to speak", // en
-  "voiceChat.askNotNow": "Not now", // en
-  "voiceChat.askUnmute": "Unmute", // en
-  "voiceChat.captions": "Live captions", // en
-  "voiceChat.captionsOn": "Turn on live captions", // en
-  "voiceChat.captionsOff": "Turn off live captions", // en
-  "voiceChat.captionsPreparing": "Getting captions ready on this device…", // en
-  "voiceChat.captionsWaiting": "What people say will show here.", // en
-  "voiceChat.captionsNote": "Written on this device. The call’s audio isn’t sent anywhere.", // en
-  "voiceChat.captionsUnavailable": "Live captions aren’t available in your language on this device.", // en
+  "voiceChat.noMicListen": "تعذّر على Parley فتح الميكروفون. ما زلت تستمع.",
+  "voiceChat.listen": "استماع",
+  "voiceChat.listenLabel": "الاستماع إلى الدردشة الصوتية مع إيقاف الميكروفون",
+  "voiceChat.listening": "تستمع · الميكروفون متوقف",
+  "voiceChat.admin": "مشرف",
+  "voiceChat.personLabel": "{name}: ما يمكنك فعله",
+  "voiceChat.handPlace": "اليد مرفوعة، الترتيب {count} في الدور",
+  "voiceChat.handFirst": "اليد مرفوعة · التالي في التحدث",
+  "voiceChat.handLater_one": "اليد مرفوعة · قبله {count} شخص",
+  "voiceChat.handLater_other": "اليد مرفوعة · قبله {count} شخص",
+  "voiceChat.handLater_zero": "اليد مرفوعة · قبله {count} شخص",
+  "voiceChat.handLater_two": "اليد مرفوعة · قبله شخصان",
+  "voiceChat.handLater_few": "اليد مرفوعة · قبله {count} أشخاص",
+  "voiceChat.handLater_many": "اليد مرفوعة · قبله {count} شخصًا",
+  "voiceChat.canSpeak": "الميكروفون مفعّل",
+  "voiceChat.next": "التالي في التحدث",
+  "voiceChat.justNow": "قبل لحظات",
+  "voiceChat.handsUp_one": "{count} يد مرفوعة",
+  "voiceChat.handsUp_other": "{count} يد مرفوعة",
+  "voiceChat.handsUp_zero": "{count} يد مرفوعة",
+  "voiceChat.handsUp_two": "يدان مرفوعتان",
+  "voiceChat.handsUp_few": "{count} أيدٍ مرفوعة",
+  "voiceChat.handsUp_many": "{count} يدًا مرفوعة",
+  "voiceChat.invite": "دعوة للتحدث",
+  "voiceChat.inviteName": "دعوة {name} للتحدث",
+  "voiceChat.inviteSub": "يُوجَّه إليهم الطلب. يبقى الميكروفون متوقفًا حتى يقرروا تشغيله.",
+  "voiceChat.invited": "طُلب من {name} التحدث",
+  "voiceChat.lower": "خفض اليد",
+  "voiceChat.lowerName": "خفض يد {name}",
+  "voiceChat.askTitle": "يدعوك {name} إلى التحدث",
+  "voiceChat.askNotNow": "ليس الآن",
+  "voiceChat.askUnmute": "إلغاء كتم الصوت",
+  "voiceChat.captions": "التسميات التوضيحية المباشرة",
+  "voiceChat.captionsOn": "تشغيل التسميات التوضيحية المباشرة",
+  "voiceChat.captionsOff": "إيقاف التسميات التوضيحية المباشرة",
+  "voiceChat.captionsPreparing": "جارٍ تجهيز التسميات التوضيحية على هذا الجهاز…",
+  "voiceChat.captionsWaiting": "سيظهر هنا ما يقوله الناس.",
+  "voiceChat.captionsNote": "تُكتب على هذا الجهاز. لا يُرسل صوت المكالمة إلى أي مكان.",
+  "voiceChat.captionsUnavailable": "التسميات التوضيحية المباشرة غير متاحة بلغتك على هذا الجهاز.",
 };

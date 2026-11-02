@@ -54,6 +54,10 @@ export const lv: Translation<typeof en> = {
   "videoSend.label": "Sūtīt video",
   "videoSend.preview": "Video, ko sūtāt",
   "videoSend.close": "Nesūtīt šo video",
+  "videoSend.gif": "Sūtīt kā GIF",
+  "videoSend.gifOn": "Tiks nosūtīts kā GIF: bez skaņas, ciklā",
+  "loadGif": "Ielādēt GIF",
+  "openGif": "Atvērt GIF",
   "editor.originalNoEdits": "„Sūtīt oriģinālu“ nosūta fotoattēlu tādu, kāds tas tika uzņemts, bez jūsu labojumiem.",
   "editor.addText": "Pievienot tekstu",
   "editor.draw": "Zīmēt",
@@ -338,17 +342,13 @@ export const lv: Translation<typeof en> = {
   "scan.reading": "Lasa tekstu…",
   "scan.skipReading": "Izlaist teksta lasīšanu",
   "viewer.playMotion": "Atskaņot kustību",
-  "videoSend.gif": "Send as GIF", // en
-  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
-  "loadGif": "Load GIF", // en
-  "openGif": "Open GIF", // en
-  "viewer.saveMenu": "Save", // en
-  "viewer.saveMotionVideo": "Save as video", // en
-  "editor.motionLabel": "Send with motion", // en
-  "editor.motionOn": "Motion", // en
-  "editor.motionStill": "Still", // en
-  "editor.motionOnHint": "The few seconds around the photo go with it. Tap to send the photo only.", // en
-  "editor.motionOffHint": "Only the photo goes. Tap to send its motion too.", // en
-  "editor.coverFrame": "Photo from the motion", // en
-  "editor.coverCamera": "The photo the camera took", // en
+  "viewer.saveMenu": "Saglabāt",
+  "viewer.saveMotionVideo": "Saglabāt kā video",
+  "editor.motionLabel": "Sūtīt ar kustību",
+  "editor.motionOn": "Kustība",
+  "editor.motionStill": "Statisks",
+  "editor.motionOnHint": "Kopā ar fotoattēlu tiks nosūtītas dažas sekundes ap to. Pieskarieties, lai sūtītu tikai fotoattēlu.",
+  "editor.motionOffHint": "Tiek nosūtīts tikai fotoattēls. Pieskarieties, lai nosūtītu arī tā kustību.",
+  "editor.coverFrame": "Fotoattēls no kustības",
+  "editor.coverCamera": "Kameras uzņemtais fotoattēls",
 };

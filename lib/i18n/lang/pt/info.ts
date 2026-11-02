@@ -13,18 +13,21 @@ export const pt: Translation<typeof en> = {
   "memberAdmin": "{name}, admin", // en
   "members_one": "{count} membro",
   "members_other": "{count} membros",
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "membersSeeAll_one": "Ver {count}",
+  "membersSeeAll_other": "Ver {count}",
+  "membersSeeAll_many": "Ver {count}",
+  "membersSeeAllHint": "Pesquise por nome ou nome de usuário",
+  "membersSearch": "Pesquisar membros",
+  "membersNoMatch": "Nenhum membro corresponde a “{query}”",
+  "membersFound_one": "{count} membro encontrado",
+  "membersFound_other": "{count} membros encontrados",
+  "membersFound_many": "{count} de membros encontrados",
   "subtitle.group_one": "Grupo · {count} membro",
   "subtitle.group_other": "Grupo · {count} membros",
   "subtitle.channel_one": "Canal · {count} membro",
   "subtitle.channel_other": "Canal · {count} membros",
   "partOf": "Parte de {name}",
+  "channelMembersHidden": "Nos avisos de uma comunidade, os membros veem apenas os admins dela, e só os admins veem quem mais está lá.",
   "editName": "Editar nome do grupo",
   "editDescription": "Editar descrição do grupo",
   "description.add": "Adicionar descrição do grupo",
@@ -363,6 +366,9 @@ export const pt: Translation<typeof en> = {
   "common.withMore_many": "{names} +{count}",
   "encryption.groupReactions": "Reações",
   "encryption.groupOpen": "Ainda sem criptografia de ponta a ponta: a foto do grupo, quem está no grupo e quem são os admins, e quais mensagens estão fixadas (não o que elas dizem).",
+  "encryption.groupStillOpen": "Sem criptografia de ponta a ponta: quem está no grupo e quem são os admins, o que o servidor precisa para entregar as mensagens. Uma foto de grupo definida antes de as fotos serem criptografadas fica como estava até alguém alterá-la.",
+  "encryption.groupPhoto": "A foto do grupo",
+  "encryption.groupPins": "Quais mensagens estão fixadas e as etiquetas dos membros",
   "encryption.tabCode": "Código",
   "encryption.tabScan": "Escanear",
   "encryption.qrLabel": "Seu número de segurança com {name}, como código QR",
@@ -426,8 +432,4 @@ export const pt: Translation<typeof en> = {
   "business.item.open": "Abrir {name}",
   "business.labels": "Etiquetas",
   "business.labelsNone": "Nenhuma",
-  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
-  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
-  "encryption.groupPhoto": "The group’s photo", // en
-  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

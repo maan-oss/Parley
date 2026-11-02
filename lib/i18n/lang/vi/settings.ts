@@ -214,6 +214,33 @@ export const vi: Translation<typeof en> = {
   "home.signingOut": "Đang đăng xuất…",
   "home.signOutTitle": "Đăng xuất khỏi Parley?",
   "home.signOutBody": "Trình duyệt này sẽ quên các trò chuyện và khóa của bạn. Bạn có thể đăng nhập lại bất cứ lúc nào.",
+  "home.signOutBodyOthers": "Thiết bị này sẽ quên các cuộc trò chuyện và khóa của tài khoản này. Các tài khoản khác của bạn ở đây vẫn đăng nhập.",
+  "accounts.title": "Tài khoản",
+  "accounts.switch": "Chuyển tài khoản",
+  "accounts.switchTo": "Chuyển sang tài khoản này",
+  "accounts.add": "Thêm tài khoản",
+  "accounts.addSub": "Đăng nhập hoặc tạo tài khoản mới. Tối đa {max} trên thiết bị này, và tài khoản này vẫn đăng nhập.",
+  "accounts.addTitle": "Thêm tài khoản",
+  "accounts.inUse": "Đang dùng",
+  "accounts.unread_one": "{count} tin nhắn chưa đọc",
+  "accounts.unread_other": "{count} tin nhắn chưa đọc",
+  "accounts.othersUnread_one": "{count} tin nhắn chưa đọc trong các tài khoản khác của bạn",
+  "accounts.othersUnread_other": "{count} tin nhắn chưa đọc trong các tài khoản khác của bạn",
+  "accounts.more": "Thêm tùy chọn cho {name}",
+  "accounts.remove": "Gỡ khỏi thiết bị này",
+  "accounts.removeTitle": "Gỡ {name} khỏi thiết bị này?",
+  "accounts.removeBody": "Thiết bị này sẽ quên các cuộc trò chuyện, khóa và khóa ứng dụng của tài khoản, và thông báo của tài khoản sẽ dừng ở đây. Các thiết bị khác của bạn không thay đổi, và bạn có thể thêm lại bất cứ lúc nào.",
+  "accounts.removeAction": "Gỡ",
+  "accounts.removed": "Đã gỡ {name} khỏi thiết bị này",
+  "accounts.signOutAll": "Đăng xuất khỏi tất cả tài khoản",
+  "accounts.signOutAllTitle": "Đăng xuất khỏi tất cả tài khoản?",
+  "accounts.signOutAllBody": "Thiết bị này sẽ quên các cuộc trò chuyện và khóa của mọi tài khoản. Bạn có thể đăng nhập lại bất cứ lúc nào.",
+  "accounts.signOutAllAction": "Đăng xuất tất cả",
+  "accounts.note": "Thông báo vẫn đến từ mọi tài khoản, mỗi thông báo kèm tên tài khoản. Mỗi tài khoản giữ riêng các cuộc trò chuyện, khóa, phương tiện và khóa ứng dụng của mình ở đây.",
+  "accounts.holdPhone": "Chạm và giữ Cài đặt trên thanh tab để chuyển bất cứ lúc nào.",
+  "accounts.holdDesktop": "Nhấp chuột phải vào ảnh của bạn trên thanh bên để chuyển bất cứ lúc nào.",
+  "accounts.switching": "Đang chuyển sang {name}",
+  "accounts.inCall": "Hãy kết thúc cuộc gọi trước khi chuyển tài khoản.",
   "home.signOutAction": "Đăng xuất",
   "home.signedInAs": "Đã đăng nhập với {handle}",
   "account.photoUpdated": "Đã cập nhật ảnh hồ sơ",
@@ -226,6 +253,7 @@ export const vi: Translation<typeof en> = {
   "profile.editName": "Sửa tên",
   "profile.editAbout": "Sửa giới thiệu",
   "profile.addAbout": "Thêm một dòng giới thiệu về bạn",
+  "profile.sealedNote": "Dòng giới thiệu, ảnh và ảnh bìa của bạn được mã hóa đầu cuối. Chỉ những người mà cài đặt quyền riêng tư của bạn cho phép mới xem được.",
   "profile.hint": "Chạm vào tên, dòng giới thiệu hoặc ảnh bìa của bạn để thay đổi.",
   "profile.bannerUpdated": "Đã cập nhật ảnh bìa",
   "profile.bannerRemoved": "Đã xóa ảnh bìa",
@@ -566,7 +594,7 @@ export const vi: Translation<typeof en> = {
   "storage.resetUsage": "Đặt lại thống kê",
   "storage.power": "Tiết kiệm pin",
   "storage.powerOff": "Tắt",
-  "storage.powerOn": "On", // en
+  "storage.powerOn": "Bật",
   "storage.powerAuto": "Tự động",
   "storage.powerNote": "Dừng hầu hết chuyển động và hình ảnh để Parley tốn ít pin hơn.",
   "storage.powerAutoNote": "Tự bật khi pin dưới {percent} và không sạc.",
@@ -577,6 +605,8 @@ export const vi: Translation<typeof en> = {
   "a11y.reduceMotionSub": "Tắt phần lớn hiệu ứng động",
   "a11y.highContrast": "Độ tương phản cao",
   "a11y.highContrastSub": "Viền và chữ đậm hơn",
+  "a11y.haptics": "Phản hồi rung",
+  "a11y.hapticsSub": "Những cái chạm rung mà bạn cảm nhận được khi chọn, gửi và ghi âm. Giảm chuyển động vẫn để chúng bật.",
   "a11y.textSize": "Cỡ chữ",
   "a11y.sizeDefault": "Mặc định",
   "a11y.sizeLarger": "Lớn hơn",
@@ -809,10 +839,13 @@ export const vi: Translation<typeof en> = {
   "appearance.scheduleOff": "Theo điện thoại của bạn",
   "appearance.darkHours": "Tối trong khoảng",
   "appearance.darkFrom": "Từ",
-  "appearance.darkTo": "To", // en
+  "appearance.darkTo": "Đến",
   "appearance.black": "Đen tuyền",
   "appearance.blackSub": "Màu đen thực sự vào ban đêm, dịu hơn cho màn hình OLED",
   "security.notifyOn": "Nhận cảnh báo trên các thiết bị khác khi tài khoản của bạn được đăng nhập ở nơi mới.",
+  "security.hold": "Giữ tin nhắn khi có mã an toàn mới",
+  "security.holdSub": "Khi một liên hệ bạn đã xác minh có mã an toàn mới, tin nhắn gửi cho họ sẽ chờ cho đến khi bạn kiểm tra.",
+  "security.holdNote": "Mã an toàn thay đổi khi ai đó đăng nhập trên điện thoại hoặc trình duyệt mới. Thường thì chỉ có vậy; việc giữ tin nhắn giúp bạn chắc chắn.",
   "security.alertTitle": "Có lượt đăng nhập mới vào tài khoản của bạn",
   "security.alertBody": "{device}. Nếu đó không phải bạn, hãy đăng xuất thiết bị đó trong Cài đặt → Thiết bị đã liên kết.",
   "security.directoryTitle": "Có một khóa bạn không biết được liệt kê cho tài khoản của bạn",
@@ -837,6 +870,12 @@ export const vi: Translation<typeof en> = {
   "strict.lineLinks": "Không xem trước liên kết",
   "strict.lineAlerts": "Thông báo bảo mật vẫn bật",
   "strict.lineMedia": "Phương tiện từ người lạ chờ đến khi bạn chạm",
+  "strict.lineVerified": "Tin nhắn gửi cho liên hệ đã xác minh sẽ chờ nếu mã an toàn của họ thay đổi",
+  "strict.lineTwoStepOn": "Xác minh hai bước đang bật",
+  "strict.lineTwoStepOff": "Xác minh hai bước cần một ứng dụng xác thực",
+  "strict.setUpTwoStep": "Thiết lập",
+  "strict.twoStepMissing": "Hãy thiết lập xác minh hai bước để hoàn tất chế độ nghiêm ngặt.",
+  "strict.heldShortOn": "Bật khi chế độ nghiêm ngặt đang bật",
   "strict.askNote": "Tắt bất cứ lúc nào để trả mọi thứ về như cũ.",
   "strict.turnOn": "Bật",
   "strict.turnedOn": "Đã bật chế độ nghiêm ngặt",
@@ -914,6 +953,7 @@ export const vi: Translation<typeof en> = {
   "family.teen.groups": "Ai có thể thêm bạn vào nhóm",
   "family.teen.channels": "Kênh",
   "family.teen.meet": "Kết nối với mọi người",
+  "family.teen.accounts": "Các tài khoản khác trên thiết bị này",
   "family.teen.profile": "Ai thấy trạng thái, ảnh, giới thiệu và lần truy cập gần nhất của bạn",
   "family.teen.quiet": "Giờ yên tĩnh",
   "family.teen.media": "Phương tiện từ người không có trong danh bạ của bạn",
@@ -946,7 +986,7 @@ export const vi: Translation<typeof en> = {
   "family.teen.endingSub": "Hoặc sớm hơn, nếu {name} đồng ý.",
   "family.teen.keep": "Giữ giám sát",
   "family.teen.kept": "Giám sát vẫn bật. {name} đã được thông báo.",
-  "family.on": "On", // en
+  "family.on": "Bật",
   "family.off": "Tắt",
   "family.quiet.span": "{from} đến {to}",
   "family.setBy": "Do {name} đặt",
@@ -973,6 +1013,8 @@ export const vi: Translation<typeof en> = {
   "family.parent.channelsSub": "Theo dõi các kênh công khai",
   "family.parent.meet": "Kết nối với mọi người",
   "family.parent.meetSub": "Tìm và được tìm thấy bởi những người họ không quen",
+  "family.parent.accounts": "Các tài khoản khác",
+  "family.parent.accountsSub": "Thêm một tài khoản Parley khác trên điện thoại hoặc trình duyệt của họ",
   "family.parent.profile": "Ai thấy trạng thái, ảnh, giới thiệu và lần truy cập gần nhất của họ",
   "family.parent.profileContacts": "Chỉ danh bạ",
   "family.parent.profileContactsSub": "Những người khác chỉ thấy tên của họ",
@@ -982,7 +1024,7 @@ export const vi: Translation<typeof en> = {
   "family.parent.quiet": "Giờ yên tĩnh",
   "family.parent.quietSub": "Không có thông báo trên điện thoại của {name} trong khoảng thời gian này. Cuộc gọi của bạn vẫn đổ chuông.",
   "family.parent.quietFrom": "Từ",
-  "family.parent.quietTo": "To", // en
+  "family.parent.quietTo": "Đến",
   "family.parent.quietNote": "Theo đồng hồ của riêng {name}, dù họ ở đâu.",
   "family.parent.media": "Phương tiện từ người họ không quen",
   "family.parent.mediaSub": "Ảnh, video và tệp từ những người không có trong danh bạ của {name} sẽ chờ một lần chạm. Luôn bật.",
@@ -1147,46 +1189,4 @@ export const vi: Translation<typeof en> = {
   "business.items.uploading": "Đang thêm ảnh…",
   "business.items.full": "Danh mục sản phẩm của bạn đã đầy ({max} mặt hàng). Hãy xóa một mặt hàng để thêm mặt hàng khác.",
   "business.items.photoFailed": "Không thêm được ảnh đó. Hãy thử ảnh khác.",
-  "profile.sealedNote": "Your about line, photo and banner are end-to-end encrypted. Only the people your privacy settings allow can see them.", // en
-  "security.hold": "Hold messages on a new safety number", // en
-  "security.holdSub": "When a contact you verified gets a new safety number, messages to them wait until you check it.", // en
-  "security.holdNote": "A safety number changes when someone signs in on a new phone or browser. Usually that’s all it is; holding your messages makes sure.", // en
-  "strict.lineVerified": "Messages to a verified contact wait if their safety number changes", // en
-  "strict.lineTwoStepOn": "Two-step verification is on", // en
-  "strict.lineTwoStepOff": "Two-step verification needs an authenticator app", // en
-  "strict.setUpTwoStep": "Set up", // en
-  "strict.twoStepMissing": "Set up two-step verification to finish strict mode.", // en
-  "strict.heldShortOn": "On while strict mode is on", // en
-  "home.signOutBodyOthers": "This device forgets this account’s chats and keys. Your other accounts here stay signed in.", // en
-  "accounts.title": "Accounts", // en
-  "accounts.switch": "Switch account", // en
-  "accounts.switchTo": "Switch to this account", // en
-  "accounts.add": "Add account", // en
-  "accounts.addSub": "Sign in or create one. Up to {max} on this device, and this one stays signed in.", // en
-  "accounts.addTitle": "Add account", // en
-  "accounts.inUse": "In use", // en
-  "accounts.unread_one": "{count} unread message", // en
-  "accounts.unread_other": "{count} unread messages", // en
-  "accounts.othersUnread_one": "{count} unread message in your other accounts", // en
-  "accounts.othersUnread_other": "{count} unread messages in your other accounts", // en
-  "accounts.more": "More for {name}", // en
-  "accounts.remove": "Remove from this device", // en
-  "accounts.removeTitle": "Remove {name} from this device?", // en
-  "accounts.removeBody": "This device forgets its chats, keys and app lock, and its alerts stop here. Nothing changes on your other devices, and you can add it again any time.", // en
-  "accounts.removeAction": "Remove", // en
-  "accounts.removed": "{name} removed from this device", // en
-  "accounts.signOutAll": "Sign out of all accounts", // en
-  "accounts.signOutAllTitle": "Sign out of all accounts?", // en
-  "accounts.signOutAllBody": "This device forgets every account’s chats and keys. You can sign in again any time.", // en
-  "accounts.signOutAllAction": "Sign out of all", // en
-  "accounts.note": "Alerts keep coming from every account, each one named. Each account keeps its own chats, keys, media and app lock here.", // en
-  "accounts.holdPhone": "Touch and hold Settings in the tab bar to switch at any time.", // en
-  "accounts.holdDesktop": "Right-click your photo in the sidebar to switch at any time.", // en
-  "accounts.switching": "Switching to {name}", // en
-  "accounts.inCall": "End the call before switching accounts.", // en
-  "family.teen.accounts": "Other accounts on this device", // en
-  "family.parent.accounts": "Other accounts", // en
-  "family.parent.accountsSub": "Adding another Parley account on their phone or browser", // en
-  "a11y.haptics": "Haptics", // en
-  "a11y.hapticsSub": "Taps you can feel as you choose, send and record. Reduce motion leaves them on.", // en
 };

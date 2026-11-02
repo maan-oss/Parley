@@ -32,10 +32,10 @@ export const kk: Translation<typeof en> = {
   "presence.lastSeenToday": "бүгін {time} уақытында соңғы рет көрінді",
   "presence.lastSeenYesterday": "кеше {time} уақытында соңғы рет көрінді",
   "presence.lastSeenOn": "соңғы рет {date} күні көрінді",
-  "size.bytes": "{n} B", // en
-  "size.kilobytes": "{n} KB", // en
-  "size.megabytes": "{n} MB", // en
-  "size.gigabytes": "{n} GB", // en
+  "size.bytes": "{n} Б",
+  "size.kilobytes": "{n} КБ",
+  "size.megabytes": "{n} МБ",
+  "size.gigabytes": "{n} ГБ",
   "languageName.en": "Ағылшын",
   "languageName.hi": "Хинди",
   "languageName.es": "Испан",

@@ -46,27 +46,27 @@ export const fil: Translation<typeof en> = {
   "languageName.af": "Afrikaans", // en
   "languageName.sq": "Albanes",
   "languageName.az": "Azerbaijani", // en
-  "languageName.be": "Belarusian", // en
+  "languageName.be": "Belarusyano",
   "languageName.bn": "Bengali", // en
   "languageName.bg": "Bulgaro",
-  "languageName.ca": "Catalan", // en
+  "languageName.ca": "Katalan",
   "languageName.zh-CN": "Tsino (Pinasimple)",
   "languageName.zh-TW": "Tsino (Tradisyonal)",
   "languageName.hr": "Kroato",
-  "languageName.cs": "Czech", // en
+  "languageName.cs": "Tseko",
   "languageName.da": "Danes",
   "languageName.nl": "Olandes",
-  "languageName.et": "Estonian", // en
+  "languageName.et": "Estonyano",
   "languageName.fil": "Filipino", // en
-  "languageName.fi": "Finnish", // en
-  "languageName.ka": "Georgian", // en
+  "languageName.fi": "Finlandes",
+  "languageName.ka": "Heorhiyano",
   "languageName.de": "Aleman",
   "languageName.el": "Griyego",
   "languageName.ha": "Hausa", // en
   "languageName.he": "Hebreo",
   "languageName.hu": "Hungaro",
   "languageName.id": "Indones",
-  "languageName.ga": "Irish", // en
+  "languageName.ga": "Irlandes",
   "languageName.it": "Italyano",
   "languageName.ja": "Hapon",
   "languageName.kn": "Kannada", // en
@@ -81,7 +81,7 @@ export const fil: Translation<typeof en> = {
   "languageName.ms": "Malay", // en
   "languageName.ml": "Malayalam", // en
   "languageName.mr": "Marathi", // en
-  "languageName.nb": "Norwegian", // en
+  "languageName.nb": "Noruwego",
   "languageName.ps": "Pashto", // en
   "languageName.fa": "Persyano",
   "languageName.pl": "Polish", // en
@@ -94,12 +94,12 @@ export const fil: Translation<typeof en> = {
   "languageName.sk": "Slovak", // en
   "languageName.sl": "Slovenian", // en
   "languageName.sw": "Swahili", // en
-  "languageName.sv": "Swedish", // en
+  "languageName.sv": "Suweko",
   "languageName.ta": "Tamil", // en
   "languageName.te": "Telugu", // en
   "languageName.th": "Thai", // en
   "languageName.tr": "Turko",
-  "languageName.uk": "Ukrainian", // en
+  "languageName.uk": "Ukranyano",
   "languageName.ur": "Urdu", // en
   "languageName.uz": "Uzbek", // en
   "languageName.vi": "Biyetnames",

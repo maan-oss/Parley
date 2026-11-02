@@ -56,6 +56,9 @@ export const ka: Translation<typeof en> = {
   "meet.translateUnknown": "Parley-მ ვერ გაარკვია, რა ენაზეა ეს შეტყობინება.",
   "meet.translateNotHere": "ამ მოწყობილობას ამ შეტყობინების ენის თარგმნა ჯერ არ შეუძლია.",
   "network": "რაღაც შეცდომა მოხდა. შეამოწმეთ კავშირი და სცადეთ ხელახლა.",
+  "accounts.limit": "ამ მოწყობილობაზე უკვე {max} ანგარიშია. ახლის დასამატებლად ერთი მოაცილეთ.",
+  "accounts.family": "ოჯახის წესები ამ მოწყობილობაზე სხვა ანგარიშებს არ დაუშვებს.",
+  "accounts.notHere": "ეს ანგარიში ამ მოწყობილობაზე აღარ არის შესული.",
   "auth.nameMissing": "შეიყვანეთ თქვენი სახელი.",
   "auth.handleInvalid": "მომხმარებლის სახელში გამოიყენეთ 3–24 ასო, ციფრი, წერტილი ან ქვედა ტირე.",
   "auth.passwordShort": "პაროლისთვის გამოიყენეთ მინიმუმ {min} სიმბოლო.",
@@ -131,6 +134,10 @@ export const ka: Translation<typeof en> = {
   "calls.removedFromCall": "ამ ზარიდან წაგშალეს.",
   "calls.waitApproval": "ველოდებით, რომ ორგანიზატორმა შემოგიშვათ.",
   "calls.lobbyFull": "ამ ზარში შემოერთებას ძალიან ბევრი ადამიანი ელოდება. სცადეთ მოგვიანებით.",
+  "calls.roomLocked": "ორგანიზატორმა ეს ზარი ჩაკეტა. ახლა ახალი ადამიანი ვერ შემოუერთდება.",
+  "calls.onlyCreatorLocks": "ზარის ჩაკეტვა მხოლოდ იმ ადამიანს შეუძლია, ვინც ეს ბმული შექმნა.",
+  "calls.badStart": "აირჩიეთ დრო ახლიდან ორი წლის ფარგლებში.",
+  "calls.badExpiry": "აირჩიეთ თარიღი, რომელიც ჯერ არ გასულა.",
   "calls.guestSignedIn": "Parley-ში შესული ხართ. ამის ნაცვლად შემოუერთდით თქვენი ანგარიშით.",
   "calls.guestName": "შემოსაერთებლად შეიყვანეთ თქვენი სახელი.",
   "calls.reasonEmpty": "ჯერ თქვით ან დაწერეთ, რატომ რეკავთ.",
@@ -257,6 +264,13 @@ export const ka: Translation<typeof en> = {
   "media.uploadEmpty": "ეს ფაილი ცარიელია.",
   "media.uploadFailed": "ატვირთვა არ დასრულდა. შეამოწმეთ კავშირი და სცადეთ ხელახლა.",
   "media.uploadCancelled": "ატვირთვა გაუქმდა.",
+  "media.keptGone": "ეს ფაილი ამ მოწყობილობაზე აღარ არის, ამიტომ მისი გაგზავნა შეუძლებელია. წაშალეთ და თავიდან გააგზავნეთ.",
+  "media.fileOverLimit": "Files up to {gb} GB.", // en
+  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
+  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
+  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
+  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
+  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
   "media.micDenied": "Parley ვერ იყენებს თქვენს მიკროფონს. ამ საიტისთვის ჩართეთ იგი ბრაუზერის პარამეტრებში, შემდეგ სცადეთ ხელახლა.",
   "media.micMissing": "მიკროფონი ვერ მოიძებნა. მიაერთეთ ერთი და სცადეთ ხელახლა.",
   "media.micUnsupported": "ეს ბრაუზერი აქ აუდიოს ვერ ჩაწერს. ხმოვან შეტყობინებებს უსაფრთხო (HTTPS) კავშირი სჭირდება.",
@@ -320,6 +334,12 @@ export const ka: Translation<typeof en> = {
   "community.joinFirst": "ჯერ შეუერთდით საზოგადოებას.",
   "community.nameMissing": "მიანიჭეთ საზოგადოებას სახელი.",
   "community.gone": "ეს საზოგადოება აღარ არსებობს.",
+  "community.private": "ეს საზოგადოება კერძოა. სთხოვეთ მის ადმინისტრატორს, დაგამატოთ.",
+  "community.adminsOnly": "ამის გაკეთება მხოლოდ საზოგადოების ადმინისტრატორებს შეუძლიათ.",
+  "community.groupGone": "ეს ჯგუფი აღარ არსებობს.",
+  "community.groupAdminOnly": "შეგიძლიათ დაამატოთ მხოლოდ ის ჯგუფები, რომლებშიც ადმინისტრატორი ხართ.",
+  "community.inAnother": "ეს ჯგუფი უკვე სხვა საზოგადოებაშია.",
+  "community.groupsFull": "საზოგადოებაში არაუმეტეს {max} ჯგუფი შეიძლება იყოს.",
   "broadcast.cantSave": "ეს სამაუწყებლო სია ვერ შეინახა.",
   "broadcast.nameMissing": "მიანიჭეთ სამაუწყებლო სიას სახელი.",
   "broadcast.pickSomeone": "აირჩიეთ მინიმუმ ერთი ადამიანი.",
@@ -437,27 +457,7 @@ export const ka: Translation<typeof en> = {
   "business.labelsTooMany": "შეიძლება გქონდეთ მაქსიმუმ {max} ლეიბლი.",
   "business.labelUnavailable": "ეს ლეიბლი ვერ შეინახა. შეამოწმეთ მისი სახელი.",
   "business.quickRepliesInvalid": "ეს სწრაფი პასუხები ვერ შეინახა. თითოეულს უნდა ჰქონდეს საკუთარი მალსახმობი და რამდენიმე სიტყვა.",
-  "calls.roomLocked": "The host has locked this call. Nobody new can join it right now.", // en
-  "calls.onlyCreatorLocks": "Only the person who made this link can lock its call.", // en
-  "calls.badStart": "Pick a time from now on, within two years.", // en
-  "calls.badExpiry": "Pick a date that hasn’t passed.", // en
-  "community.private": "This community is private. Ask one of its admins to add you.", // en
-  "community.adminsOnly": "Only the community’s admins can do that.", // en
-  "community.groupGone": "That group no longer exists.", // en
-  "community.groupAdminOnly": "You can add groups you’re an admin of.", // en
-  "community.inAnother": "That group is already in another community.", // en
-  "community.groupsFull": "A community can hold up to {max} groups.", // en
-  "profile.keyChanged": "Your profile changed on another device just now. Try again.", // en
-  "profile.locked": "This device can’t open your profile yet. Open Parley on one of your other devices, then try again.", // en
-  "e2e.keyHeld": "Waiting: their safety number changed. Check it, or choose Send anyway.", // en
-  "accounts.limit": "This device already has {max} accounts. Remove one to add another.", // en
-  "accounts.family": "Family rules don’t allow other accounts on this device.", // en
-  "accounts.notHere": "That account isn’t signed in on this device any more.", // en
-  "media.keptGone": "This file is no longer on this device, so it can’t be sent. Delete it and send it again.", // en
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "profile.keyChanged": "თქვენი პროფილი ახლახან შეიცვალა სხვა მოწყობილობაზე. სცადეთ ხელახლა.",
+  "profile.locked": "ეს მოწყობილობა თქვენს პროფილს ჯერ ვერ ხსნის. გახსენით Parley სხვა მოწყობილობაზე და სცადეთ ხელახლა.",
+  "e2e.keyHeld": "ელოდება: მათი უსაფრთხოების ნომერი შეიცვალა. შეამოწმეთ ან აირჩიეთ „მაინც გაგზავნა“.",
 };

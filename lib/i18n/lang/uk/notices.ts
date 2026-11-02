@@ -9,6 +9,10 @@ export const uk: Translation<typeof en> = {
   "addedYouTo": "{who} додав(ла) вас",
   "joinedByLink": "{who} приєднався(лася) за посиланням-запрошенням",
   "joinedByLinkYou": "Ви приєдналися за посиланням-запрошенням",
+  "communityAdded": "{who} додав(ла) цю групу до спільноти “{name}”",
+  "communityAddedYou": "Ви додали цю групу до спільноти “{name}”",
+  "communityRemoved": "{who} прибрав(ла) цю групу зі спільноти “{name}”",
+  "communityRemovedYou": "Ви прибрали цю групу зі спільноти “{name}”",
   "left": "{who} вийшов(ла)",
   "leftYou": "Ви вийшли",
   "removed": "{who} видалив(ла) {them}",
@@ -115,8 +119,4 @@ export const uk: Translation<typeof en> = {
   "family.endKeptTeen": "Ви вирішили залишити контроль, і {parent} отримав(ла) сповіщення",
   "family.ended": "Контроль над обліковим записом користувача {teen} завершено. Налаштування знову змінює сам користувач.",
   "family.endedTeen": "Контроль з боку {parent} завершено. Свої налаштування ви знову можете змінювати самі.",
-  "communityAdded": "{who} added this group to the community “{name}”", // en
-  "communityAddedYou": "You added this group to the community “{name}”", // en
-  "communityRemoved": "{who} removed this group from the community “{name}”", // en
-  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

@@ -78,7 +78,7 @@ export const sv: Translation<typeof en> = {
   "chatBackup.noneYet": "Den första säkerhetskopian är inte klar än.",
   "chatBackup.lastBackup": "Senaste säkerhetskopia",
   "chatBackup.size": "Storlek",
-  "chatBackup.when": "{day}, {time}", // en
+  "chatBackup.when": "{day} kl. {time}",
   "chatBackup.madeHere": "Gjord på den här enheten",
   "chatBackup.madeOn": "Gjord på {device}",
   "chatBackup.otherDevice": "{device} gör era säkerhetskopior. Säkerhetskopiera nu för att göra dem på den här enheten i stället.",
@@ -214,6 +214,33 @@ export const sv: Translation<typeof en> = {
   "home.signingOut": "Loggar ut…",
   "home.signOutTitle": "Vill ni logga ut från Parley?",
   "home.signOutBody": "Den här webbläsaren glömmer era chattar och nycklar. Ni kan logga in igen när som helst.",
+  "home.signOutBodyOthers": "Den här enheten glömmer det här kontots chattar och nycklar. Era andra konton här förblir inloggade.",
+  "accounts.title": "Konton",
+  "accounts.switch": "Byt konto",
+  "accounts.switchTo": "Byt till det här kontot",
+  "accounts.add": "Lägg till konto",
+  "accounts.addSub": "Logga in eller skapa ett. Upp till {max} på den här enheten, och det här förblir inloggat.",
+  "accounts.addTitle": "Lägg till konto",
+  "accounts.inUse": "Används",
+  "accounts.unread_one": "{count} oläst meddelande",
+  "accounts.unread_other": "{count} olästa meddelanden",
+  "accounts.othersUnread_one": "{count} oläst meddelande i era andra konton",
+  "accounts.othersUnread_other": "{count} olästa meddelanden i era andra konton",
+  "accounts.more": "Mer från {name}",
+  "accounts.remove": "Ta bort från den här enheten",
+  "accounts.removeTitle": "Ta bort {name} från den här enheten?",
+  "accounts.removeBody": "Den här enheten glömmer kontots chattar, nycklar och applås, och dess aviseringar upphör här. Inget ändras på era andra enheter, och ni kan lägga till det igen när som helst.",
+  "accounts.removeAction": "Ta bort",
+  "accounts.removed": "{name} togs bort från den här enheten",
+  "accounts.signOutAll": "Logga ut från alla konton",
+  "accounts.signOutAllTitle": "Logga ut från alla konton?",
+  "accounts.signOutAllBody": "Den här enheten glömmer alla kontons chattar och nycklar. Ni kan logga in igen när som helst.",
+  "accounts.signOutAllAction": "Logga ut från alla",
+  "accounts.note": "Aviseringar fortsätter att komma från alla konton, var och en med sitt namn. Varje konto behåller sina egna chattar, nycklar, media och sitt eget applås här.",
+  "accounts.holdPhone": "Tryck och håll på Inställningar i flikfältet för att byta när som helst.",
+  "accounts.holdDesktop": "Högerklicka på er bild i sidofältet för att byta när som helst.",
+  "accounts.switching": "Byter till {name}",
+  "accounts.inCall": "Avsluta samtalet innan ni byter konto.",
   "home.signOutAction": "Logga ut",
   "home.signedInAs": "Inloggad som {handle}",
   "account.photoUpdated": "Profilfotot uppdaterades",
@@ -226,6 +253,7 @@ export const sv: Translation<typeof en> = {
   "profile.editName": "Redigera namn",
   "profile.editAbout": "Redigera presentation",
   "profile.addAbout": "Skriv en rad om er själva",
+  "profile.sealedNote": "Er presentation, bild och banner är krypterade från början till slut. Bara de personer som era sekretessinställningar tillåter kan se dem.",
   "profile.hint": "Tryck på ert namn, er rad eller er banner för att ändra den.",
   "profile.bannerUpdated": "Bannern uppdaterades",
   "profile.bannerRemoved": "Bannern togs bort",
@@ -566,7 +594,7 @@ export const sv: Translation<typeof en> = {
   "storage.resetUsage": "Nollställ statistik",
   "storage.power": "Strömsparläge",
   "storage.powerOff": "Av",
-  "storage.powerOn": "On", // en
+  "storage.powerOn": "På",
   "storage.powerAuto": "Automatiskt",
   "storage.powerNote": "Stoppar det mesta av rörelserna och bilderna så att Parley drar mindre batteri.",
   "storage.powerAutoNote": "Slås på av sig själv när batteriet är under {percent} och inte laddas.",
@@ -577,6 +605,8 @@ export const sv: Translation<typeof en> = {
   "a11y.reduceMotionSub": "Stäng av de flesta animeringar",
   "a11y.highContrast": "Hög kontrast",
   "a11y.highContrastSub": "Tydligare kanter och text",
+  "a11y.haptics": "Haptik",
+  "a11y.hapticsSub": "Knackningar som ni känner när ni väljer, skickar och spelar in. ”Minska rörelse” låter dem vara på.",
   "a11y.textSize": "Textstorlek",
   "a11y.sizeDefault": "Standard",
   "a11y.sizeLarger": "Större",
@@ -809,10 +839,13 @@ export const sv: Translation<typeof en> = {
   "appearance.scheduleOff": "Följer er telefon",
   "appearance.darkHours": "Mörkt mellan",
   "appearance.darkFrom": "Från",
-  "appearance.darkTo": "To", // en
+  "appearance.darkTo": "Till",
   "appearance.black": "Helsvart",
   "appearance.blackSub": "Äkta svart på natten, skonsammare för OLED-skärmar",
   "security.notifyOn": "Få en avisering på era andra enheter när ert konto loggas in på ett nytt ställe.",
+  "security.hold": "Håll tillbaka meddelanden vid nytt säkerhetsnummer",
+  "security.holdSub": "När en kontakt som ni har verifierat får ett nytt säkerhetsnummer väntar meddelanden till dem tills ni har kontrollerat det.",
+  "security.holdNote": "Ett säkerhetsnummer ändras när någon loggar in på en ny telefon eller webbläsare. Oftast är det allt det är; genom att hålla tillbaka era meddelanden är ni säkra.",
   "security.alertTitle": "Ny inloggning på ert konto",
   "security.alertBody": "{device}. Om det inte var ni, logga ut den under Inställningar → Länkade enheter.",
   "security.directoryTitle": "En nyckel ni inte känner till finns registrerad för ert konto",
@@ -837,6 +870,12 @@ export const sv: Translation<typeof en> = {
   "strict.lineLinks": "No link previews, so no page is opened for a link",
   "strict.lineAlerts": "Säkerhetsaviseringar förblir på",
   "strict.lineMedia": "Media från personer ni inte känner väntar tills ni trycker på dem",
+  "strict.lineVerified": "Meddelanden till en verifierad kontakt väntar om kontaktens säkerhetsnummer ändras",
+  "strict.lineTwoStepOn": "Tvåstegsverifiering är på",
+  "strict.lineTwoStepOff": "Tvåstegsverifiering kräver en autentiseringsapp",
+  "strict.setUpTwoStep": "Ställ in",
+  "strict.twoStepMissing": "Ställ in tvåstegsverifiering för att slutföra strikt läge.",
+  "strict.heldShortOn": "På så länge strikt läge är på",
   "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
   "strict.turnOn": "Slå på",
   "strict.turnedOn": "Strikt läge är på",
@@ -914,6 +953,7 @@ export const sv: Translation<typeof en> = {
   "family.teen.groups": "Vem som kan lägga till er i grupper",
   "family.teen.channels": "Kanaler",
   "family.teen.meet": "Träffa personer",
+  "family.teen.accounts": "Andra konton på den här enheten",
   "family.teen.profile": "Vem som ser er status, ert foto, er presentation och senast sedd",
   "family.teen.quiet": "Tysta timmar",
   "family.teen.media": "Media från personer som inte är era kontakter",
@@ -946,7 +986,7 @@ export const sv: Translation<typeof en> = {
   "family.teen.endingSub": "Eller tidigare, om {name} går med på det.",
   "family.teen.keep": "Behåll tillsynen",
   "family.teen.kept": "Tillsynen fortsätter. {name} har fått veta.",
-  "family.on": "On", // en
+  "family.on": "På",
   "family.off": "Av",
   "family.quiet.span": "{from} till {to}",
   "family.setBy": "Inställt av {name}",
@@ -973,6 +1013,8 @@ export const sv: Translation<typeof en> = {
   "family.parent.channelsSub": "Följa offentliga kanaler",
   "family.parent.meet": "Träffa personer",
   "family.parent.meetSub": "Hitta, och bli hittad av, personer hen inte känner",
+  "family.parent.accounts": "Andra konton",
+  "family.parent.accountsSub": "Lägger till ytterligare ett Parley-konto på deras telefon eller webbläsare",
   "family.parent.profile": "Vem som ser hens status, foto, presentation och senast sedd",
   "family.parent.profileContacts": "Bara kontakter",
   "family.parent.profileContactsSub": "Alla andra ser bara namnet",
@@ -982,7 +1024,7 @@ export const sv: Translation<typeof en> = {
   "family.parent.quiet": "Tysta timmar",
   "family.parent.quietSub": "Inga aviseringar för {name} mellan de här tiderna. Era samtal ringer fortfarande.",
   "family.parent.quietFrom": "Från",
-  "family.parent.quietTo": "To", // en
+  "family.parent.quietTo": "Till",
   "family.parent.quietNote": "Enligt klockan där {name} befinner sig.",
   "family.parent.media": "Media från personer hen inte känner",
   "family.parent.mediaSub": "Foton, videor och filer från personer som inte är kontakter till {name} väntar på ett tryck. Alltid på.",
@@ -1147,46 +1189,4 @@ export const sv: Translation<typeof en> = {
   "business.items.uploading": "Lägger till foto…",
   "business.items.full": "Er katalog är full ({max} varor). Ta bort en för att lägga till en annan.",
   "business.items.photoFailed": "Fotot kunde inte läggas till. Prova ett annat.",
-  "profile.sealedNote": "Your about line, photo and banner are end-to-end encrypted. Only the people your privacy settings allow can see them.", // en
-  "security.hold": "Hold messages on a new safety number", // en
-  "security.holdSub": "When a contact you verified gets a new safety number, messages to them wait until you check it.", // en
-  "security.holdNote": "A safety number changes when someone signs in on a new phone or browser. Usually that’s all it is; holding your messages makes sure.", // en
-  "strict.lineVerified": "Messages to a verified contact wait if their safety number changes", // en
-  "strict.lineTwoStepOn": "Two-step verification is on", // en
-  "strict.lineTwoStepOff": "Two-step verification needs an authenticator app", // en
-  "strict.setUpTwoStep": "Set up", // en
-  "strict.twoStepMissing": "Set up two-step verification to finish strict mode.", // en
-  "strict.heldShortOn": "On while strict mode is on", // en
-  "home.signOutBodyOthers": "This device forgets this account’s chats and keys. Your other accounts here stay signed in.", // en
-  "accounts.title": "Accounts", // en
-  "accounts.switch": "Switch account", // en
-  "accounts.switchTo": "Switch to this account", // en
-  "accounts.add": "Add account", // en
-  "accounts.addSub": "Sign in or create one. Up to {max} on this device, and this one stays signed in.", // en
-  "accounts.addTitle": "Add account", // en
-  "accounts.inUse": "In use", // en
-  "accounts.unread_one": "{count} unread message", // en
-  "accounts.unread_other": "{count} unread messages", // en
-  "accounts.othersUnread_one": "{count} unread message in your other accounts", // en
-  "accounts.othersUnread_other": "{count} unread messages in your other accounts", // en
-  "accounts.more": "More for {name}", // en
-  "accounts.remove": "Remove from this device", // en
-  "accounts.removeTitle": "Remove {name} from this device?", // en
-  "accounts.removeBody": "This device forgets its chats, keys and app lock, and its alerts stop here. Nothing changes on your other devices, and you can add it again any time.", // en
-  "accounts.removeAction": "Remove", // en
-  "accounts.removed": "{name} removed from this device", // en
-  "accounts.signOutAll": "Sign out of all accounts", // en
-  "accounts.signOutAllTitle": "Sign out of all accounts?", // en
-  "accounts.signOutAllBody": "This device forgets every account’s chats and keys. You can sign in again any time.", // en
-  "accounts.signOutAllAction": "Sign out of all", // en
-  "accounts.note": "Alerts keep coming from every account, each one named. Each account keeps its own chats, keys, media and app lock here.", // en
-  "accounts.holdPhone": "Touch and hold Settings in the tab bar to switch at any time.", // en
-  "accounts.holdDesktop": "Right-click your photo in the sidebar to switch at any time.", // en
-  "accounts.switching": "Switching to {name}", // en
-  "accounts.inCall": "End the call before switching accounts.", // en
-  "family.teen.accounts": "Other accounts on this device", // en
-  "family.parent.accounts": "Other accounts", // en
-  "family.parent.accountsSub": "Adding another Parley account on their phone or browser", // en
-  "a11y.haptics": "Haptics", // en
-  "a11y.hapticsSub": "Taps you can feel as you choose, send and record. Reduce motion leaves them on.", // en
 };

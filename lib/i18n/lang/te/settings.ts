@@ -214,6 +214,33 @@ export const te: Translation<typeof en> = {
   "home.signingOut": "సైన్ అవుట్ అవుతోంది…",
   "home.signOutTitle": "Parley నుండి సైన్ అవుట్ అవ్వాలా?",
   "home.signOutBody": "ఈ బ్రౌజర్ మీ చాట్‌లు మరియు కీలను మర్చిపోతుంది. మీరు ఎప్పుడైనా మళ్ళీ సైన్ ఇన్ అవ్వవచ్చు.",
+  "home.signOutBodyOthers": "ఈ పరికరం ఈ ఖాతా చాట్‌లను, కీలను మరచిపోతుంది. ఇక్కడ మీ ఇతర ఖాతాలు సైన్ ఇన్‌లోనే ఉంటాయి.",
+  "accounts.title": "ఖాతాలు",
+  "accounts.switch": "ఖాతా మార్చండి",
+  "accounts.switchTo": "ఈ ఖాతాకు మారండి",
+  "accounts.add": "ఖాతా జోడించండి",
+  "accounts.addSub": "సైన్ ఇన్ చేయండి లేదా కొత్తది సృష్టించండి. ఈ పరికరంలో గరిష్ఠంగా {max}, ఈ ఖాతా సైన్ ఇన్‌లోనే ఉంటుంది.",
+  "accounts.addTitle": "ఖాతా జోడించండి",
+  "accounts.inUse": "వాడుకలో ఉంది",
+  "accounts.unread_one": "{count} చదవని మెసేజ్",
+  "accounts.unread_other": "{count} చదవని మెసేజ్‌లు",
+  "accounts.othersUnread_one": "మీ ఇతర ఖాతాలలో {count} చదవని మెసేజ్",
+  "accounts.othersUnread_other": "మీ ఇతర ఖాతాలలో {count} చదవని మెసేజ్‌లు",
+  "accounts.more": "{name} కోసం మరిన్ని",
+  "accounts.remove": "ఈ పరికరం నుండి తీసేయండి",
+  "accounts.removeTitle": "{name}ని ఈ పరికరం నుండి తీసేయాలా?",
+  "accounts.removeBody": "ఈ పరికరం దీని చాట్‌లను, కీలను, యాప్ లాక్‌ను మరచిపోతుంది, దీని అలర్ట్‌లు ఇక్కడ రావడం ఆగిపోతుంది. మీ ఇతర పరికరాల్లో ఏమీ మారదు, దీన్ని ఎప్పుడైనా మళ్ళీ జోడించవచ్చు.",
+  "accounts.removeAction": "తీసేయండి",
+  "accounts.removed": "{name}ని ఈ పరికరం నుండి తీసేశారు",
+  "accounts.signOutAll": "అన్ని ఖాతాల నుండి సైన్ అవుట్ చేయండి",
+  "accounts.signOutAllTitle": "అన్ని ఖాతాల నుండి సైన్ అవుట్ చేయాలా?",
+  "accounts.signOutAllBody": "ఈ పరికరం ప్రతి ఖాతా చాట్‌లను, కీలను మరచిపోతుంది. మీరు ఎప్పుడైనా మళ్ళీ సైన్ ఇన్ చేయవచ్చు.",
+  "accounts.signOutAllAction": "అన్నింటి నుండి సైన్ అవుట్ చేయండి",
+  "accounts.note": "ప్రతి ఖాతా నుండి అలర్ట్‌లు వస్తూనే ఉంటాయి, ప్రతిదానిపై దాని పేరు ఉంటుంది. ఇక్కడ ప్రతి ఖాతాకు దాని సొంత చాట్‌లు, కీలు, మీడియా, యాప్ లాక్ ఉంటాయి.",
+  "accounts.holdPhone": "ఎప్పుడైనా మారడానికి ట్యాబ్ బార్‌లో “సెట్టింగ్‌లు”ను నొక్కి పట్టుకోండి.",
+  "accounts.holdDesktop": "ఎప్పుడైనా మారడానికి సైడ్‌బార్‌లో మీ ఫోటోపై రైట్-క్లిక్ చేయండి.",
+  "accounts.switching": "{name}కి మారుతోంది",
+  "accounts.inCall": "ఖాతాలు మార్చే ముందు కాల్‌ను ముగించండి.",
   "home.signOutAction": "సైన్ అవుట్",
   "home.signedInAs": "{handle}గా సైన్ ఇన్ అయ్యారు",
   "account.photoUpdated": "ప్రొఫైల్ ఫోటో అప్‌డేట్ అయింది",
@@ -226,6 +253,7 @@ export const te: Translation<typeof en> = {
   "profile.editName": "పేరు ఎడిట్ చేయండి",
   "profile.editAbout": "గురించి ఎడిట్ చేయండి",
   "profile.addAbout": "మీ గురించి ఒక లైన్ జోడించండి",
+  "profile.sealedNote": "మీ గురించి లైన్, ఫోటో, బ్యానర్ ఎండ్-టు-ఎండ్ ఎన్‌క్రిప్ట్ చేయబడ్డాయి. మీ గోప్యతా సెట్టింగ్‌లు అనుమతించిన వారు మాత్రమే వాటిని చూడగలరు.",
   "profile.hint": "మార్చడానికి మీ పేరు, మీ లైన్ లేదా మీ బ్యానర్ నొక్కండి.",
   "profile.bannerUpdated": "బ్యానర్ అప్‌డేట్ అయింది",
   "profile.bannerRemoved": "బ్యానర్ తీసేయబడింది",
@@ -566,7 +594,7 @@ export const te: Translation<typeof en> = {
   "storage.resetUsage": "గణాంకాలను రీసెట్ చేయండి",
   "storage.power": "పవర్ సేవింగ్",
   "storage.powerOff": "ఆఫ్",
-  "storage.powerOn": "On", // en
+  "storage.powerOn": "ఆన్",
   "storage.powerAuto": "ఆటోమేటిక్",
   "storage.powerNote": "Parley తక్కువ బ్యాటరీ వాడేలా చాలా వరకు యానిమేషన్‌లు, చిత్రాలను ఆపుతుంది.",
   "storage.powerAutoNote": "బ్యాటరీ {percent} కంటే తక్కువ ఉండి, ఛార్జ్ అవ్వనప్పుడు దానంతట అదే ఆన్ అవుతుంది.",
@@ -577,6 +605,8 @@ export const te: Translation<typeof en> = {
   "a11y.reduceMotionSub": "చాలా యానిమేషన్‌లు ఆఫ్ చేయండి",
   "a11y.highContrast": "హై కాంట్రాస్ట్",
   "a11y.highContrastSub": "బలమైన సరిహద్దులు మరియు టెక్స్ట్",
+  "a11y.haptics": "హాప్టిక్స్",
+  "a11y.hapticsSub": "ఎంచుకునేటప్పుడు, పంపేటప్పుడు, రికార్డ్ చేసేటప్పుడు మీరు అనుభూతి చెందే ట్యాప్‌లు. మోషన్ తగ్గించండి ఆన్‌లో ఉన్నా ఇవి ఆన్‌లోనే ఉంటాయి.",
   "a11y.textSize": "టెక్స్ట్ పరిమాణం",
   "a11y.sizeDefault": "డిఫాల్ట్",
   "a11y.sizeLarger": "పెద్దది",
@@ -809,10 +839,13 @@ export const te: Translation<typeof en> = {
   "appearance.scheduleOff": "మీ ఫోన్‌ను అనుసరిస్తుంది",
   "appearance.darkHours": "డార్క్ ఉండే సమయం",
   "appearance.darkFrom": "నుండి",
-  "appearance.darkTo": "To", // en
+  "appearance.darkTo": "వరకు",
   "appearance.black": "స్వచ్ఛమైన నలుపు",
   "appearance.blackSub": "రాత్రి నిజమైన నలుపు, OLED స్క్రీన్‌లకు మెరుగైనది",
   "security.notifyOn": "మీ ఖాతా కొత్త చోట సైన్ ఇన్ అయినప్పుడు మీ ఇతర పరికరాల్లో అలర్ట్ పొందండి.",
+  "security.hold": "కొత్త భద్రతా సంఖ్య వస్తే మెసేజ్‌లను ఆపి ఉంచండి",
+  "security.holdSub": "మీరు ధృవీకరించిన కాంటాక్ట్‌కు కొత్త భద్రతా సంఖ్య వచ్చినప్పుడు, మీరు దాన్ని తనిఖీ చేసే వరకు వారికి వెళ్ళే మెసేజ్‌లు ఆగి ఉంటాయి.",
+  "security.holdNote": "ఎవరైనా కొత్త ఫోన్ లేదా బ్రౌజర్‌లో సైన్ ఇన్ చేసినప్పుడు భద్రతా సంఖ్య మారుతుంది. సాధారణంగా కారణం అంతే; మెసేజ్‌లను ఆపి ఉంచడం దాన్ని నిర్ధారిస్తుంది.",
   "security.alertTitle": "మీ ఖాతాలో కొత్త సైన్-ఇన్",
   "security.alertBody": "{device}. ఇది మీరు కాకపోతే, సెట్టింగ్‌లు → లింక్ చేసిన పరికరాలకు వెళ్లి దాన్ని సైన్ అవుట్ చేయండి.",
   "security.directoryTitle": "మీ ఖాతాకు మీకు తెలియని ఒక కీ జాబితాలో ఉంది",
@@ -837,6 +870,12 @@ export const te: Translation<typeof en> = {
   "strict.lineLinks": "లింక్ ప్రివ్యూలు లేవు",
   "strict.lineAlerts": "భద్రతా నోటిఫికేషన్లు ఆన్‌లోనే ఉంటాయి",
   "strict.lineMedia": "అపరిచితుల మీడియా మీరు ట్యాప్ చేసే వరకు వేచి ఉంటుంది",
+  "strict.lineVerified": "ధృవీకరించిన కాంటాక్ట్ భద్రతా సంఖ్య మారితే వారికి వెళ్ళే మెసేజ్‌లు ఆగి ఉంటాయి",
+  "strict.lineTwoStepOn": "టూ-స్టెప్ వెరిఫికేషన్ ఆన్‌లో ఉంది",
+  "strict.lineTwoStepOff": "టూ-స్టెప్ వెరిఫికేషన్‌కు ఆథెంటికేటర్ యాప్ కావాలి",
+  "strict.setUpTwoStep": "సెటప్ చేయండి",
+  "strict.twoStepMissing": "కఠిన మోడ్‌ను పూర్తి చేయడానికి టూ-స్టెప్ వెరిఫికేషన్ సెటప్ చేయండి.",
+  "strict.heldShortOn": "కఠిన మోడ్ ఆన్‌లో ఉన్నంత వరకు ఆన్",
   "strict.askNote": "ఎప్పుడైనా ఆఫ్ చేస్తే అన్నీ మునుపటిలా వస్తాయి.",
   "strict.turnOn": "ఆన్ చేయండి",
   "strict.turnedOn": "కఠిన మోడ్ ఆన్‌లో ఉంది",
@@ -914,6 +953,7 @@ export const te: Translation<typeof en> = {
   "family.teen.groups": "మిమ్మల్ని ఎవరు గ్రూప్‌లలో చేర్చవచ్చు",
   "family.teen.channels": "ఛానల్‌లు",
   "family.teen.meet": "వ్యక్తులను కలవండి",
+  "family.teen.accounts": "ఈ పరికరంలోని ఇతర ఖాతాలు",
   "family.teen.profile": "మీ స్టేటస్, ఫోటో, గురించి, చివరిసారి చూసినది ఎవరికి కనిపిస్తాయి",
   "family.teen.quiet": "నిశ్శబ్ద వేళలు",
   "family.teen.media": "మీ కాంటాక్ట్‌లు కాని వారి మీడియా",
@@ -946,7 +986,7 @@ export const te: Translation<typeof en> = {
   "family.teen.endingSub": "లేదా {name} అంగీకరిస్తే అంతకంటే ముందే.",
   "family.teen.keep": "పర్యవేక్షణను కొనసాగించండి",
   "family.teen.kept": "పర్యవేక్షణ కొనసాగుతుంది. {name}కు తెలియజేయబడింది.",
-  "family.on": "On", // en
+  "family.on": "ఆన్",
   "family.off": "ఆఫ్",
   "family.quiet.span": "{from} నుండి {to} వరకు",
   "family.setBy": "{name} సెట్ చేశారు",
@@ -973,6 +1013,8 @@ export const te: Translation<typeof en> = {
   "family.parent.channelsSub": "పబ్లిక్ ఛానల్‌లను ఫాలో అవ్వడం",
   "family.parent.meet": "వ్యక్తులను కలవండి",
   "family.parent.meetSub": "తమకు తెలియని వ్యక్తులను కనుగొనడం, వారికి కనిపించడం",
+  "family.parent.accounts": "ఇతర ఖాతాలు",
+  "family.parent.accountsSub": "వారి ఫోన్ లేదా బ్రౌజర్‌లో మరో Parley ఖాతాను జోడించడం",
   "family.parent.profile": "వారి స్టేటస్, ఫోటో, గురించి, చివరిసారి చూసినది ఎవరికి కనిపిస్తాయి",
   "family.parent.profileContacts": "కాంటాక్ట్‌లు మాత్రమే",
   "family.parent.profileContactsSub": "మిగతా అందరికీ వారి పేరు మాత్రమే కనిపిస్తుంది",
@@ -982,7 +1024,7 @@ export const te: Translation<typeof en> = {
   "family.parent.quiet": "నిశ్శబ్ద వేళలు",
   "family.parent.quietSub": "ఈ సమయాల మధ్య {name} ఫోన్‌లో అలర్ట్‌లు రావు. మీ కాల్స్ మాత్రం రింగ్ అవుతాయి.",
   "family.parent.quietFrom": "నుండి",
-  "family.parent.quietTo": "To", // en
+  "family.parent.quietTo": "వరకు",
   "family.parent.quietNote": "{name} సొంత గడియార సమయం ప్రకారం, వారు ఎక్కడ ఉన్నా.",
   "family.parent.media": "వారికి తెలియని వ్యక్తుల నుండి వచ్చే మీడియా",
   "family.parent.mediaSub": "{name} కాంటాక్ట్‌లు కాని వారి నుండి వచ్చే ఫోటోలు, వీడియోలు, ఫైల్‌లు ట్యాప్ కోసం వేచి ఉంటాయి. ఎల్లప్పుడూ ఆన్‌లో ఉంటుంది.",
@@ -1147,46 +1189,4 @@ export const te: Translation<typeof en> = {
   "business.items.uploading": "ఫోటోను జోడిస్తోంది…",
   "business.items.full": "మీ కేటలాగ్ నిండిపోయింది ({max} ఐటెమ్‌లు). మరొకటి జోడించడానికి ఒకదాన్ని తీసివేయండి.",
   "business.items.photoFailed": "ఆ ఫోటోను జోడించలేకపోయాం. మరొకటి ప్రయత్నించండి.",
-  "profile.sealedNote": "Your about line, photo and banner are end-to-end encrypted. Only the people your privacy settings allow can see them.", // en
-  "security.hold": "Hold messages on a new safety number", // en
-  "security.holdSub": "When a contact you verified gets a new safety number, messages to them wait until you check it.", // en
-  "security.holdNote": "A safety number changes when someone signs in on a new phone or browser. Usually that’s all it is; holding your messages makes sure.", // en
-  "strict.lineVerified": "Messages to a verified contact wait if their safety number changes", // en
-  "strict.lineTwoStepOn": "Two-step verification is on", // en
-  "strict.lineTwoStepOff": "Two-step verification needs an authenticator app", // en
-  "strict.setUpTwoStep": "Set up", // en
-  "strict.twoStepMissing": "Set up two-step verification to finish strict mode.", // en
-  "strict.heldShortOn": "On while strict mode is on", // en
-  "home.signOutBodyOthers": "This device forgets this account’s chats and keys. Your other accounts here stay signed in.", // en
-  "accounts.title": "Accounts", // en
-  "accounts.switch": "Switch account", // en
-  "accounts.switchTo": "Switch to this account", // en
-  "accounts.add": "Add account", // en
-  "accounts.addSub": "Sign in or create one. Up to {max} on this device, and this one stays signed in.", // en
-  "accounts.addTitle": "Add account", // en
-  "accounts.inUse": "In use", // en
-  "accounts.unread_one": "{count} unread message", // en
-  "accounts.unread_other": "{count} unread messages", // en
-  "accounts.othersUnread_one": "{count} unread message in your other accounts", // en
-  "accounts.othersUnread_other": "{count} unread messages in your other accounts", // en
-  "accounts.more": "More for {name}", // en
-  "accounts.remove": "Remove from this device", // en
-  "accounts.removeTitle": "Remove {name} from this device?", // en
-  "accounts.removeBody": "This device forgets its chats, keys and app lock, and its alerts stop here. Nothing changes on your other devices, and you can add it again any time.", // en
-  "accounts.removeAction": "Remove", // en
-  "accounts.removed": "{name} removed from this device", // en
-  "accounts.signOutAll": "Sign out of all accounts", // en
-  "accounts.signOutAllTitle": "Sign out of all accounts?", // en
-  "accounts.signOutAllBody": "This device forgets every account’s chats and keys. You can sign in again any time.", // en
-  "accounts.signOutAllAction": "Sign out of all", // en
-  "accounts.note": "Alerts keep coming from every account, each one named. Each account keeps its own chats, keys, media and app lock here.", // en
-  "accounts.holdPhone": "Touch and hold Settings in the tab bar to switch at any time.", // en
-  "accounts.holdDesktop": "Right-click your photo in the sidebar to switch at any time.", // en
-  "accounts.switching": "Switching to {name}", // en
-  "accounts.inCall": "End the call before switching accounts.", // en
-  "family.teen.accounts": "Other accounts on this device", // en
-  "family.parent.accounts": "Other accounts", // en
-  "family.parent.accountsSub": "Adding another Parley account on their phone or browser", // en
-  "a11y.haptics": "Haptics", // en
-  "a11y.hapticsSub": "Taps you can feel as you choose, send and record. Reduce motion leaves them on.", // en
 };

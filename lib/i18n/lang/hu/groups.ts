@@ -31,6 +31,13 @@ export const hu: Translation<typeof en> = {
   "community.about": "Miről szól? (nem kötelező)",
   "community.description": "Leírás",
   "community.note": "Ön lesz az adminisztrátora. Csak az adminisztrátorok küldhetnek üzenetet a közlemények csatornáján.",
+  "community.listed": "Megjelenítés a Felfedezésben",
+  "community.listedOff": "Privát. Csak az Ön által hozzáadott emberek csatlakozhatnak, és a neve és leírása végpontok között titkosított.",
+  "community.listedOn": "Bárki megtalálhatja és csatlakozhat, ezért a neve és leírása nincs titkosítva.",
+  "community.sealedName": "Közösség",
+  "community.privateNote": "Privát · végpontok között titkosított",
+  "community.addMembers": "Tagok hozzáadása",
+  "community.addMembersSub": "A közlemények adatlapjáról",
   "community.create": "Közösség létrehozása",
   "community.ready": "A(z) {name} elkészült",
   "community.yours": "Az Ön közösségei",
@@ -56,6 +63,25 @@ export const hu: Translation<typeof en> = {
   "community.leave": "Kilépés",
   "community.leaveTitle": "Kilépés a közösségből",
   "community.join": "Csatlakozás a közösséghez",
+  "community.edit": "Közösség szerkesztése",
+  "community.saving": "Mentés…",
+  "community.saved": "Közösség frissítve",
+  "community.noKey": "Ez az eszköz még nem tudja megnyitni a közösség kulcsát. Nyissa meg a közösség közleményeit, majd próbálja újra.",
+  "community.manage": "Csoportok kezelése",
+  "community.manageSub": "Adjon hozzá olyan csoportokat, amelyeknek adminisztrátora, vagy vegyen ki csoportokat",
+  "community.manageNote": "A csoport tagjai látnak egy sort, amikor a csoport csatlakozik a közösséghez vagy kilép belőle. A közösséghez ők maguk csatlakoznak.",
+  "community.inThis_one": "{count} csoport ebben a közösségben",
+  "community.inThis_other": "{count} csoport ebben a közösségben",
+  "community.yourGroups": "Az Ön hozzáadható csoportjai",
+  "community.noneToAdd": "Itt jelennek meg azok a csoportok, amelyeknek Ön adminisztrátora, és nincsenek közösségben.",
+  "community.add": "Hozzáadás",
+  "community.remove": "Eltávolítás",
+  "community.addName": "{name} hozzáadása a közösséghez",
+  "community.removeName": "{name} kivétele a közösségből",
+  "community.added": "Hozzáadva: {name}",
+  "community.removed": "Kivéve: {name}",
+  "community.upcoming": "Közelgő a közösségben",
+  "community.announcementsShort": "Közlemények",
   "admin.nameRequired": "A csoportnak nevet kell adni.",
   "admin.editInfo": "Csoportadatok szerkesztése",
   "admin.editInfoText": "A csoport nevének, leírásának és fényképének módosítása.",
@@ -186,30 +212,4 @@ export const hu: Translation<typeof en> = {
   "safety.stay": "Maradok",
   "safety.quiet": "Az üzenetei rejtve maradnak, és nem ad hangot, amíg Ön másképp nem dönt.",
   "safety.left": "Kilépett a csoportból",
-  "community.listed": "List in Discover", // en
-  "community.listedOff": "Private. Only people you add can join, and its name and description are end-to-end encrypted.", // en
-  "community.listedOn": "Anyone can find and join it, so its name and description aren’t encrypted.", // en
-  "community.sealedName": "Community", // en
-  "community.privateNote": "Private · end-to-end encrypted", // en
-  "community.addMembers": "Add members", // en
-  "community.addMembersSub": "From the announcements’ info", // en
-  "community.edit": "Edit community", // en
-  "community.saving": "Saving…", // en
-  "community.saved": "Community updated", // en
-  "community.noKey": "This device can’t open the community’s key yet. Open the community’s announcements, then try again.", // en
-  "community.manage": "Manage groups", // en
-  "community.manageSub": "Add groups you’re an admin of, or take groups out", // en
-  "community.manageNote": "A group’s members see a line when it joins or leaves the community. They join the community themselves.", // en
-  "community.inThis_one": "{count} group in this community", // en
-  "community.inThis_other": "{count} groups in this community", // en
-  "community.yourGroups": "Your groups you can add", // en
-  "community.noneToAdd": "Groups you’re an admin of that aren’t in a community show here.", // en
-  "community.add": "Add", // en
-  "community.remove": "Remove", // en
-  "community.addName": "Add {name} to the community", // en
-  "community.removeName": "Take {name} out of the community", // en
-  "community.added": "Added {name}", // en
-  "community.removed": "Took {name} out", // en
-  "community.upcoming": "Coming up in this community", // en
-  "community.announcementsShort": "Announcements", // en
 };

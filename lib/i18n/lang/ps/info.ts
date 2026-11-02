@@ -13,18 +13,19 @@ export const ps: Translation<typeof en> = {
   "memberAdmin": "{name}، ادمین",
   "members_one": "{count} غړی",
   "members_other": "{count} غړي",
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "membersSeeAll_one": "ټول وګورئ ({count})",
+  "membersSeeAll_other": "ټول وګورئ ({count})",
+  "membersSeeAllHint": "د نوم یا کارن نوم له مخې ولټوئ",
+  "membersSearch": "غړي ولټوئ",
+  "membersNoMatch": "هیڅ غړی د “{query}” سره سمون نه خوري",
+  "membersFound_one": "{count} غړی وموندل شو",
+  "membersFound_other": "{count} غړي وموندل شول",
   "subtitle.group_one": "ډله · {count} غړی",
   "subtitle.group_other": "ډله · {count} غړي",
   "subtitle.channel_one": "چینل · {count} غړی",
   "subtitle.channel_other": "چینل · {count} غړي",
   "partOf": "د {name} برخه",
+  "channelMembersHidden": "د ټولنې په اعلاناتو کې، غړي یوازې ادمینان ویني، او یوازې ادمینان ویني چې نور څوک پکې دي.",
   "editName": "د ډلې نوم سم کړئ",
   "editDescription": "د ډلې تشریح سم کړئ",
   "description.add": "د ډلې تشریح اضافه کړئ",
@@ -362,6 +363,9 @@ export const ps: Translation<typeof en> = {
   "common.withMore_other": "{names} +{count}", // en
   "encryption.groupReactions": "عکس‌العملونه",
   "encryption.groupOpen": "لا له سره تر پایه انکرپت شوي نه دي: د ډلې عکس، په ډله کې څوک شته او ادمینان یې څوک دي، او کوم پیغامونه پین شوي دي (نه دا چې څه وايي).",
+  "encryption.groupStillOpen": "له سره تر پایه کوډ شوي نه دي: په ډله کې څوک دي او ادمینان یې څوک دي، چې سرور د پیغامونو د رسولو لپاره ورته اړتیا لري. د ډلې عکس چې د عکسونو له کوډولو مخکې ټاکل شوی، همداسې پاتې کېږي تر هغه چې څوک یې بدل کړي.",
+  "encryption.groupPhoto": "د ډلې عکس",
+  "encryption.groupPins": "کوم پیغامونه پین شوي، او د غړو لیبلونه",
   "encryption.tabCode": "کوډ",
   "encryption.tabScan": "سکین",
   "encryption.qrLabel": "له {name} سره ستاسو د خوندیتوب شمېره، د QR کوډ په بڼه",
@@ -424,8 +428,4 @@ export const ps: Translation<typeof en> = {
   "business.item.open": "{name} پرانیزئ",
   "business.labels": "لیبلونه",
   "business.labelsNone": "هیڅ",
-  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
-  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
-  "encryption.groupPhoto": "The group’s photo", // en
-  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

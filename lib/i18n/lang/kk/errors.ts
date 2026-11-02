@@ -52,6 +52,9 @@ export const kk: Translation<typeof en> = {
   "meet.translateUnknown": "Parley бұл хабардың қай тілде екенін анықтай алмады.",
   "meet.translateNotHere": "Бұл құрылғы бұл хабардың тілін әлі аудара алмайды.",
   "network": "Бірдеңе дұрыс болмады. Байланысты тексеріп, қайта көріңіз.",
+  "accounts.limit": "Бұл құрылғыда {max} аккаунт бар. Жаңасын қосу үшін біреуін алып тастаңыз.",
+  "accounts.family": "Отбасы ережелері бұл құрылғыда басқа аккаунттарға рұқсат бермейді.",
+  "accounts.notHere": "Бұл аккаунт енді осы құрылғыда кірген жоқ.",
   "auth.nameMissing": "Атыңызды жазыңыз.",
   "auth.handleInvalid": "Пайдаланушы аттары 3–24 әріп, сан, нүкте немесе астын сызықтан тұрады.",
   "auth.passwordShort": "Құпия сөзіңіз үшін кемінде {min} таңба қолданыңыз.",
@@ -127,6 +130,10 @@ export const kk: Translation<typeof en> = {
   "calls.removedFromCall": "Сіз бұл қоңыраудан шығарылдыңыз.",
   "calls.waitApproval": "Ұйымдастырушының сізді кіргізуін күтуде.",
   "calls.lobbyFull": "Бұл қоңырауға қосылуды тым көп адам күтіп тұр. Кейінірек қайта көріңіз.",
+  "calls.roomLocked": "Ұйымдастырушы бұл қоңырауды құлыптады. Қазір жаңа ешкім қосыла алмайды.",
+  "calls.onlyCreatorLocks": "Қоңырауды тек осы сілтемені жасаған адам құлыптай алады.",
+  "calls.badStart": "Қазірден бастап екі жыл ішіндегі уақытты таңдаңыз.",
+  "calls.badExpiry": "Өтіп кетпеген күнді таңдаңыз.",
   "calls.guestSignedIn": "Сіз Parley-ге кіргенсіз. Оның орнына аккаунтыңызбен қосылыңыз.",
   "calls.guestName": "Қосылу үшін атыңызды енгізіңіз.",
   "calls.reasonEmpty": "Алдымен неге қоңырау шалып жатқаныңызды айтыңыз немесе жазыңыз.",
@@ -253,6 +260,13 @@ export const kk: Translation<typeof en> = {
   "media.uploadEmpty": "Бұл файл бос.",
   "media.uploadFailed": "Жүктеу аяқталмады. Байланысты тексеріп, қайта көріңіз.",
   "media.uploadCancelled": "Жүктеу болдырылды.",
+  "media.keptGone": "Бұл файл енді осы құрылғыда жоқ, сондықтан оны жіберу мүмкін емес. Оны жойып, қайта жіберіңіз.",
+  "media.fileOverLimit": "Files up to {gb} GB.", // en
+  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
+  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
+  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
+  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
+  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
   "media.micDenied": "Parley микрофоныңызды пайдалана алмайды. Браузердің баптауында осы сайт үшін рұқсат беріп, қайта көріңіз.",
   "media.micMissing": "Микрофон табылмады. Бір микрофон қосып, қайта көріңіз.",
   "media.micUnsupported": "Бұл браузер мұнда дыбыс жаза алмайды. Дауыстық хабарларға қауіпсіз (HTTPS) байланыс керек.",
@@ -316,6 +330,12 @@ export const kk: Translation<typeof en> = {
   "community.joinFirst": "Алдымен қауымдастыққа қосылыңыз.",
   "community.nameMissing": "Қауымдастыққа атау беріңіз.",
   "community.gone": "Бұл қауымдастық енді жоқ.",
+  "community.private": "Бұл қауымдастық жабық. Оның әкімшілерінің біріне қосуын сұраңыз.",
+  "community.adminsOnly": "Мұны тек қауымдастық әкімшілері жасай алады.",
+  "community.groupGone": "Ол топ енді жоқ.",
+  "community.groupAdminOnly": "Өзіңіз әкімші болып табылатын топтарды қоса аласыз.",
+  "community.inAnother": "Ол топ басқа қауымдастықта бар.",
+  "community.groupsFull": "Қауымдастыққа ең көбі {max} топ кіре алады.",
   "broadcast.cantSave": "Бұл таратылым тізімі сақталмайды.",
   "broadcast.nameMissing": "Таратылым тізіміне атау беріңіз.",
   "broadcast.pickSomeone": "Кем дегенде бір адам таңдаңыз.",
@@ -433,27 +453,7 @@ export const kk: Translation<typeof en> = {
   "business.labelsTooMany": "Сізде ең көбі {max} жапсырма болуы мүмкін.",
   "business.labelUnavailable": "Бұл жапсырма сақталмады. Оның атауын тексеріңіз.",
   "business.quickRepliesInvalid": "Бұл жылдам жауаптар сақталмады. Әрқайсысының өз төте жолы және бірнеше сөзі болуы керек.",
-  "calls.roomLocked": "The host has locked this call. Nobody new can join it right now.", // en
-  "calls.onlyCreatorLocks": "Only the person who made this link can lock its call.", // en
-  "calls.badStart": "Pick a time from now on, within two years.", // en
-  "calls.badExpiry": "Pick a date that hasn’t passed.", // en
-  "community.private": "This community is private. Ask one of its admins to add you.", // en
-  "community.adminsOnly": "Only the community’s admins can do that.", // en
-  "community.groupGone": "That group no longer exists.", // en
-  "community.groupAdminOnly": "You can add groups you’re an admin of.", // en
-  "community.inAnother": "That group is already in another community.", // en
-  "community.groupsFull": "A community can hold up to {max} groups.", // en
-  "profile.keyChanged": "Your profile changed on another device just now. Try again.", // en
-  "profile.locked": "This device can’t open your profile yet. Open Parley on one of your other devices, then try again.", // en
-  "e2e.keyHeld": "Waiting: their safety number changed. Check it, or choose Send anyway.", // en
-  "accounts.limit": "This device already has {max} accounts. Remove one to add another.", // en
-  "accounts.family": "Family rules don’t allow other accounts on this device.", // en
-  "accounts.notHere": "That account isn’t signed in on this device any more.", // en
-  "media.keptGone": "This file is no longer on this device, so it can’t be sent. Delete it and send it again.", // en
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "profile.keyChanged": "Профиліңіз жаңа ғана басқа құрылғыда өзгерді. Қайталап көріңіз.",
+  "profile.locked": "Бұл құрылғы профиліңізді әлі аша алмайды. Басқа құрылғыларыңыздың бірінде Parley-ді ашып, қайталап көріңіз.",
+  "e2e.keyHeld": "Күтуде: олардың қауіпсіздік нөмірі өзгерді. Оны тексеріңіз немесе «Бәрібір жіберу» опциясын таңдаңыз.",
 };

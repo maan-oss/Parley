@@ -60,6 +60,10 @@ export const ar: Translation<typeof en> = {
   "videoSend.label": "إرسال فيديو",
   "videoSend.preview": "الفيديو الذي ترسله",
   "videoSend.close": "عدم إرسال هذا الفيديو",
+  "videoSend.gif": "إرسال كـ GIF",
+  "videoSend.gifOn": "يُرسل كـ GIF: بلا صوت، ويتكرر",
+  "loadGif": "تحميل GIF",
+  "openGif": "فتح GIF",
   "editor.originalNoEdits": "يُرسل «إرسال الأصل» الصورة كما التُقطت، بدون تعديلاتك.",
   "editor.addText": "إضافة نص",
   "editor.draw": "رسم",
@@ -344,17 +348,13 @@ export const ar: Translation<typeof en> = {
   "scan.reading": "جارٍ قراءة النص…",
   "scan.skipReading": "تخطي قراءة النص",
   "viewer.playMotion": "تشغيل الحركة",
-  "videoSend.gif": "Send as GIF", // en
-  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
-  "loadGif": "Load GIF", // en
-  "openGif": "Open GIF", // en
-  "viewer.saveMenu": "Save", // en
-  "viewer.saveMotionVideo": "Save as video", // en
-  "editor.motionLabel": "Send with motion", // en
-  "editor.motionOn": "Motion", // en
-  "editor.motionStill": "Still", // en
-  "editor.motionOnHint": "The few seconds around the photo go with it. Tap to send the photo only.", // en
-  "editor.motionOffHint": "Only the photo goes. Tap to send its motion too.", // en
-  "editor.coverFrame": "Photo from the motion", // en
-  "editor.coverCamera": "The photo the camera took", // en
+  "viewer.saveMenu": "حفظ",
+  "viewer.saveMotionVideo": "حفظ كفيديو",
+  "editor.motionLabel": "الإرسال مع الحركة",
+  "editor.motionOn": "حركة",
+  "editor.motionStill": "ثابتة",
+  "editor.motionOnHint": "تُرسل معها الثواني القليلة المحيطة بالصورة. اضغط لإرسال الصورة فقط.",
+  "editor.motionOffHint": "تُرسل الصورة فقط. اضغط لإرسال حركتها أيضًا.",
+  "editor.coverFrame": "صورة من الحركة",
+  "editor.coverCamera": "الصورة التي التقطتها الكاميرا",
 };

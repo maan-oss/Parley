@@ -192,6 +192,13 @@ export const hr: Translation<typeof en> = {
   "nav.newChat": "Započni novi razgovor",
   "connection.connecting": "Povezivanje…",
   "connection.waiting": "Čeka se mreža",
+  "connection.queued_one": "Za slanje: {count}",
+  "connection.queued_other": "Za slanje: {count}",
+  "connection.queued_few": "Za slanje: {count}",
+  "waiting.title": "Čekaju slanje",
+  "waiting.note": "Poslat će se same, ovim redoslijedom, čim se Parley uspije povezati s mrežom. Fotografije, glasovne poruke i datoteke čekaju šifrirane na ovom uređaju.",
+  "waiting.none": "Sve je poslano.",
+  "waiting.clock": "Na čekanju",
   "connection.back": "Povezano",
   "update.ready": "Ažuriranje je spremno",
   "update.restart": "Ponovo pokreni",
@@ -213,6 +220,7 @@ export const hr: Translation<typeof en> = {
   "alert.newMessage": "Nova poruka",
   "alert.mentioned": "{name} vas je spomenuo u razgovoru {chat}",
   "alert.fromSender": "{name}: {text}", // en
+  "alert.forAccount": "{title} · {account}", // en
   "refreshed": "Ažurirano",
   "search.archived": "Pretraži arhivirane razgovore",
   "search.messages": "Poruke",
@@ -359,11 +367,4 @@ export const hr: Translation<typeof en> = {
   "labels.none": "Još nemate nijednu oznaku. Napravite jednu pa je dodajte ovom razgovoru.",
   "labels.new": "Nova oznaka",
   "labels.saved": "Oznake spremljene",
-  "alert.forAccount": "{title} · {account}", // en
-  "connection.queued_one": "{count} to send", // en
-  "connection.queued_other": "{count} to send", // en
-  "waiting.title": "Waiting to send", // en
-  "waiting.note": "These go by themselves, in this order, as soon as Parley can reach the network. Photos, voice messages and files wait sealed on this device.", // en
-  "waiting.none": "Everything has been sent.", // en
-  "waiting.clock": "Waiting", // en
 };

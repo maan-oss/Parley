@@ -52,6 +52,9 @@ export const zu: Translation<typeof en> = {
   "meet.translateUnknown": "I-Parley ayikwazanga ukubona ukuthi lo mlayezo ulimi luni.",
   "meet.translateNotHere": "Le divayisi ayikwazi ukuhumusha ulimi lwalo mlayezo okwamanje.",
   "network": "Kukhona okungahambanga kahle. Hlola uxhumo lwakho bese uzama futhi.",
+  "accounts.limit": "Le divayisi isinama-akhawunti angu-{max}. Susa eyodwa ukuze wengeze enye.",
+  "accounts.family": "Imithetho yomndeni ayivumeli ama-akhawunti amanye kule divayisi.",
+  "accounts.notHere": "Leyo akhawunti ayisangenile kule divayisi.",
   "auth.nameMissing": "Engeza igama lakho.",
   "auth.handleInvalid": "Amagama omsebenzisi asebenzisa izinhlamvu ezingu-3–24, izinombolo, amachashazi noma amabha aphansi.",
   "auth.passwordShort": "Sebenzisa okungenani izinhlamvu ezingu-{min} ephasiwedini lakho.",
@@ -127,6 +130,10 @@ export const zu: Translation<typeof en> = {
   "calls.removedFromCall": "Ususiwe kule kholi.",
   "calls.waitApproval": "Silinde umsingathi ukuthi akungenise.",
   "calls.lobbyFull": "Baningi kakhulu abantu abalinde ukujoyina le kholi. Zama futhi ngemva kwesikhathi.",
+  "calls.roomLocked": "Umsingathi ukhiye le kholi. Akekho omusha ongajoyina okwamanje.",
+  "calls.onlyCreatorLocks": "Umuntu owenze lelixhumanisi kuphela ongakhiya ikholi yalo.",
+  "calls.badStart": "Khetha isikhathi kusukela manje, phakathi neminyaka emibili.",
+  "calls.badExpiry": "Khetha usuku olungakadluli.",
   "calls.guestSignedIn": "Ungenile ku-Parley. Joyina nge-akhawunti yakho esikhundleni salokho.",
   "calls.guestName": "Bhala igama lakho ukuze ujoyine.",
   "calls.reasonEmpty": "Qala ngokusho noma ubhale ukuthi kungani ushayela.",
@@ -253,6 +260,13 @@ export const zu: Translation<typeof en> = {
   "media.uploadEmpty": "Leli fayela alinalutho.",
   "media.uploadFailed": "Ukulayisha akuqedanga. Hlola uxhumo lwakho bese uzama futhi.",
   "media.uploadCancelled": "Ukulayisha kukhanseliwe.",
+  "media.keptGone": "Leli fayela alisekho kule divayisi, ngakho alikwazi ukuthunyelwa. Lisuse bese ulithumela futhi.",
+  "media.fileOverLimit": "Files up to {gb} GB.", // en
+  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
+  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
+  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
+  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
+  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
   "media.micDenied": "I-Parley ayikwazi ukusebenzisa imakrofoni yakho. Vumela le sayithi kumasethingi esiphequluli sakho, bese uzama futhi.",
   "media.micMissing": "Akutholakalanga imakrofoni. Xhuma enye bese uzama futhi.",
   "media.micUnsupported": "Lesi siphequluli asikwazi ukuqopha umsindo lapha. Imilayezo yezwi idinga uxhumo oluphephile (HTTPS).",
@@ -316,6 +330,12 @@ export const zu: Translation<typeof en> = {
   "community.joinFirst": "Joyina umphakathi kuqala.",
   "community.nameMissing": "Nika umphakathi igama.",
   "community.gone": "Lowo mphakathi awusekho.",
+  "community.private": "Lo mphakathi uyimfihlo. Cela omunye wabaphathi bawo ukuthi akwengeze.",
+  "community.adminsOnly": "Abaphathi bomphakathi kuphela abangakwenza lokho.",
+  "community.groupGone": "Leli qembu alisekho.",
+  "community.groupAdminOnly": "Ungengeza amaqembu oyisiphathi sawo.",
+  "community.inAnother": "Leli qembu seliyingxenye yomunye umphakathi.",
+  "community.groupsFull": "Umphakathi ungabamba amaqembu aze abe ngu-{max}.",
   "broadcast.cantSave": "Lolu hlu lokusakaza alukwazi ukugcinwa.",
   "broadcast.nameMissing": "Nika uhlu lokusakaza igama.",
   "broadcast.pickSomeone": "Khetha okungenani umuntu oyedwa.",
@@ -433,27 +453,7 @@ export const zu: Translation<typeof en> = {
   "business.labelsTooMany": "Ungaba namalebula afika ku-{max}.",
   "business.labelUnavailable": "Leyo lebula ayikwazanga ukugcinwa. Hlola igama layo.",
   "business.quickRepliesInvalid": "Lezo zimpendulo ezisheshayo azikwazanga ukugcinwa. Ngayinye idinga isinqamuleli sayo namagama athile.",
-  "calls.roomLocked": "The host has locked this call. Nobody new can join it right now.", // en
-  "calls.onlyCreatorLocks": "Only the person who made this link can lock its call.", // en
-  "calls.badStart": "Pick a time from now on, within two years.", // en
-  "calls.badExpiry": "Pick a date that hasn’t passed.", // en
-  "community.private": "This community is private. Ask one of its admins to add you.", // en
-  "community.adminsOnly": "Only the community’s admins can do that.", // en
-  "community.groupGone": "That group no longer exists.", // en
-  "community.groupAdminOnly": "You can add groups you’re an admin of.", // en
-  "community.inAnother": "That group is already in another community.", // en
-  "community.groupsFull": "A community can hold up to {max} groups.", // en
-  "profile.keyChanged": "Your profile changed on another device just now. Try again.", // en
-  "profile.locked": "This device can’t open your profile yet. Open Parley on one of your other devices, then try again.", // en
-  "e2e.keyHeld": "Waiting: their safety number changed. Check it, or choose Send anyway.", // en
-  "accounts.limit": "This device already has {max} accounts. Remove one to add another.", // en
-  "accounts.family": "Family rules don’t allow other accounts on this device.", // en
-  "accounts.notHere": "That account isn’t signed in on this device any more.", // en
-  "media.keptGone": "This file is no longer on this device, so it can’t be sent. Delete it and send it again.", // en
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "profile.keyChanged": "Iphrofayili yakho isanda kushintsha kwenye idivayisi. Zama futhi.",
+  "profile.locked": "Le divayisi ayikwazi ukuvula iphrofayili yakho okwamanje. Vula i-Parley kwenye yamadivayisi akho, bese uyazama futhi.",
+  "e2e.keyHeld": "Kuyalinda: inombolo yabo yokuphepha ishintshile. Iyihlole, noma ukhethe Thumela noma kunjalo.",
 };

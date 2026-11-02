@@ -13,18 +13,19 @@ export const af: Translation<typeof en> = {
   "memberAdmin": "{name}, admin", // en
   "members_one": "{count} lid",
   "members_other": "{count} lede",
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "membersSeeAll_one": "Sien al {count}",
+  "membersSeeAll_other": "Sien al {count}",
+  "membersSeeAllHint": "Soek op naam of gebruikersnaam",
+  "membersSearch": "Soek lede",
+  "membersNoMatch": "Geen lid pas by “{query}” nie",
+  "membersFound_one": "{count} lid gevind",
+  "membersFound_other": "{count} lede gevind",
   "subtitle.group_one": "Groep · {count} lid",
   "subtitle.group_other": "Groep · {count} lede",
   "subtitle.channel_one": "Kanaal · {count} lid",
   "subtitle.channel_other": "Kanaal · {count} lede",
   "partOf": "Deel van {name}",
+  "channelMembersHidden": "In ’n gemeenskap se aankondigings sien lede net sy admins, en net die admins sien wie anders daarin is.",
   "editName": "Wysig groepnaam",
   "editDescription": "Wysig groepbeskrywing",
   "description.add": "Voeg groepbeskrywing by",
@@ -362,6 +363,9 @@ export const af: Translation<typeof en> = {
   "common.withMore_other": "{names} +{count}", // en
   "encryption.groupReactions": "Reaksies",
   "encryption.groupOpen": "Nog nie end-tot-end geënkripteer nie: die groepfoto, wie in die groep is en wie die admins is, en watter boodskappe vasgemaak is (nie wat hulle sê nie).",
+  "encryption.groupStillOpen": "Nie end-tot-end geënkripteer nie: wie in die groep is en wie sy admins is, wat die bediener nodig het om boodskappe af te lewer. ’n Groepfoto wat gestel is voordat foto’s geënkripteer is, bly soos dit was totdat iemand dit verander.",
+  "encryption.groupPhoto": "Die groep se foto",
+  "encryption.groupPins": "Watter boodskappe vasgemaak is, en lidetikette",
   "encryption.tabCode": "Kode",
   "encryption.tabScan": "Skandeer",
   "encryption.qrLabel": "U veiligheidsnommer met {name}, as ’n QR-kode",
@@ -424,8 +428,4 @@ export const af: Translation<typeof en> = {
   "business.item.open": "Maak {name} oop",
   "business.labels": "Etikette",
   "business.labelsNone": "Geen",
-  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
-  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
-  "encryption.groupPhoto": "The group’s photo", // en
-  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

@@ -78,7 +78,7 @@ export const nl: Translation<typeof en> = {
   "chatBackup.noneYet": "De eerste back-up is nog niet voltooid.",
   "chatBackup.lastBackup": "Laatste back-up",
   "chatBackup.size": "Grootte",
-  "chatBackup.when": "{day}, {time}", // en
+  "chatBackup.when": "{day} om {time}",
   "chatBackup.madeHere": "Gemaakt op dit apparaat",
   "chatBackup.madeOn": "Gemaakt op {device}",
   "chatBackup.otherDevice": "{device} maakt uw back-ups. Maak nu een back-up om ze voortaan op dit apparaat te maken.",
@@ -214,6 +214,33 @@ export const nl: Translation<typeof en> = {
   "home.signingOut": "Uitloggen…",
   "home.signOutTitle": "Uitloggen bij Parley?",
   "home.signOutBody": "Deze browser vergeet uw chats en sleutels. U kunt altijd weer inloggen.",
+  "home.signOutBodyOthers": "Dit apparaat vergeet de chats en sleutels van dit account. Uw andere accounts hier blijven aangemeld.",
+  "accounts.title": "Accounts", // en
+  "accounts.switch": "Van account wisselen",
+  "accounts.switchTo": "Naar dit account overschakelen",
+  "accounts.add": "Account toevoegen",
+  "accounts.addSub": "Meld u aan of maak er een. Maximaal {max} op dit apparaat, en dit account blijft aangemeld.",
+  "accounts.addTitle": "Account toevoegen",
+  "accounts.inUse": "In gebruik",
+  "accounts.unread_one": "{count} ongelezen bericht",
+  "accounts.unread_other": "{count} ongelezen berichten",
+  "accounts.othersUnread_one": "{count} ongelezen bericht in uw andere accounts",
+  "accounts.othersUnread_other": "{count} ongelezen berichten in uw andere accounts",
+  "accounts.more": "Meer van {name}",
+  "accounts.remove": "Van dit apparaat verwijderen",
+  "accounts.removeTitle": "{name} van dit apparaat verwijderen?",
+  "accounts.removeBody": "Dit apparaat vergeet de chats, sleutels en appvergrendeling van dit account, en de meldingen ervan stoppen hier. Op uw andere apparaten verandert er niets, en u kunt het account altijd weer toevoegen.",
+  "accounts.removeAction": "Verwijderen",
+  "accounts.removed": "{name} van dit apparaat verwijderd",
+  "accounts.signOutAll": "Afmelden bij alle accounts",
+  "accounts.signOutAllTitle": "Afmelden bij alle accounts?",
+  "accounts.signOutAllBody": "Dit apparaat vergeet de chats en sleutels van elk account. U kunt zich altijd weer aanmelden.",
+  "accounts.signOutAllAction": "Overal afmelden",
+  "accounts.note": "Meldingen blijven van elk account komen, elk met zijn naam. Elk account houdt hier zijn eigen chats, sleutels, media en appvergrendeling.",
+  "accounts.holdPhone": "Houd Instellingen in de tabbalk ingedrukt om op elk moment te wisselen.",
+  "accounts.holdDesktop": "Klik met de rechtermuisknop op uw foto in de zijbalk om op elk moment te wisselen.",
+  "accounts.switching": "Overschakelen naar {name}",
+  "accounts.inCall": "Beëindig de oproep voordat u van account wisselt.",
   "home.signOutAction": "Uitloggen",
   "home.signedInAs": "Ingelogd als {handle}",
   "account.photoUpdated": "Profielfoto bijgewerkt",
@@ -226,6 +253,7 @@ export const nl: Translation<typeof en> = {
   "profile.editName": "Naam bewerken",
   "profile.editAbout": "Info bewerken",
   "profile.addAbout": "Schrijf een regel over uzelf",
+  "profile.sealedNote": "Uw info, foto en banner zijn eind-tot-eind versleuteld. Alleen mensen die uw privacyinstellingen toestaan, kunnen ze zien.",
   "profile.hint": "Tik op uw naam, uw regel of uw banner om die te wijzigen.",
   "profile.bannerUpdated": "Banner bijgewerkt",
   "profile.bannerRemoved": "Banner verwijderd",
@@ -566,7 +594,7 @@ export const nl: Translation<typeof en> = {
   "storage.resetUsage": "Statistieken opnieuw instellen",
   "storage.power": "Energiebesparing",
   "storage.powerOff": "Uit",
-  "storage.powerOn": "On", // en
+  "storage.powerOn": "Aan",
   "storage.powerAuto": "Automatisch",
   "storage.powerNote": "Stopt de meeste beweging en afbeeldingen, zodat Parley minder batterij gebruikt.",
   "storage.powerAutoNote": "Gaat vanzelf aan als de batterij onder {percent} staat en niet wordt opgeladen.",
@@ -577,6 +605,8 @@ export const nl: Translation<typeof en> = {
   "a11y.reduceMotionSub": "Zet de meeste animaties uit",
   "a11y.highContrast": "Hoog contrast",
   "a11y.highContrastSub": "Sterkere randen en tekst",
+  "a11y.haptics": "Haptische feedback",
+  "a11y.hapticsSub": "Tikjes die u voelt wanneer u kiest, verzendt en opneemt. “Beweging verminderen” laat ze aan.",
   "a11y.textSize": "Tekstgrootte",
   "a11y.sizeDefault": "Standaard",
   "a11y.sizeLarger": "Groter",
@@ -809,10 +839,13 @@ export const nl: Translation<typeof en> = {
   "appearance.scheduleOff": "Volgt uw telefoon",
   "appearance.darkHours": "Donker tussen",
   "appearance.darkFrom": "Van",
-  "appearance.darkTo": "To", // en
+  "appearance.darkTo": "Tot",
   "appearance.black": "Zuiver zwart",
   "appearance.blackSub": "Echt zwart in de nacht, zachter voor OLED-schermen",
   "security.notifyOn": "Ontvang een melding op uw andere apparaten wanneer er ergens nieuw op uw account wordt ingelogd.",
+  "security.hold": "Berichten vasthouden bij een nieuw veiligheidsnummer",
+  "security.holdSub": "Als een contact dat u hebt geverifieerd een nieuw veiligheidsnummer krijgt, wachten berichten aan dat contact totdat u het hebt gecontroleerd.",
+  "security.holdNote": "Een veiligheidsnummer verandert wanneer iemand zich aanmeldt op een nieuwe telefoon of browser. Meestal is dat alles; door uw berichten vast te houden weet u het zeker.",
   "security.alertTitle": "Nieuwe aanmelding bij uw account",
   "security.alertBody": "{device}. Was u dit niet? Log het uit via Instellingen → Gekoppelde apparaten.",
   "security.directoryTitle": "Voor uw account staat een onbekende sleutel vermeld",
@@ -837,6 +870,12 @@ export const nl: Translation<typeof en> = {
   "strict.lineLinks": "No link previews, so no page is opened for a link",
   "strict.lineAlerts": "Beveiligingsmeldingen blijven aan",
   "strict.lineMedia": "Media van onbekenden wachten tot u erop tikt",
+  "strict.lineVerified": "Berichten aan een geverifieerd contact wachten als diens veiligheidsnummer verandert",
+  "strict.lineTwoStepOn": "Tweestapsverificatie staat aan",
+  "strict.lineTwoStepOff": "Voor tweestapsverificatie is een authenticator-app nodig",
+  "strict.setUpTwoStep": "Instellen",
+  "strict.twoStepMissing": "Stel tweestapsverificatie in om de strikte modus af te ronden.",
+  "strict.heldShortOn": "Aan zolang de strikte modus aan staat",
   "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
   "strict.turnOn": "Aanzetten",
   "strict.turnedOn": "Strikte modus staat aan",
@@ -914,6 +953,7 @@ export const nl: Translation<typeof en> = {
   "family.teen.groups": "Wie u aan groepen mag toevoegen",
   "family.teen.channels": "Kanalen",
   "family.teen.meet": "Mensen ontmoeten",
+  "family.teen.accounts": "Andere accounts op dit apparaat",
   "family.teen.profile": "Wie uw status, foto, info en laatst gezien ziet",
   "family.teen.quiet": "Rustige uren",
   "family.teen.media": "Media van mensen die geen contact van u zijn",
@@ -946,7 +986,7 @@ export const nl: Translation<typeof en> = {
   "family.teen.endingSub": "Of eerder, als {name} akkoord gaat.",
   "family.teen.keep": "Toezicht behouden",
   "family.teen.kept": "Het toezicht blijft aan. {name} is op de hoogte gebracht.",
-  "family.on": "On", // en
+  "family.on": "Aan",
   "family.off": "Uit",
   "family.quiet.span": "{from} tot {to}",
   "family.setBy": "Ingesteld door {name}",
@@ -973,6 +1013,8 @@ export const nl: Translation<typeof en> = {
   "family.parent.channelsSub": "Openbare kanalen volgen",
   "family.parent.meet": "Mensen ontmoeten",
   "family.parent.meetSub": "Onbekende mensen vinden en door hen gevonden worden",
+  "family.parent.accounts": "Andere accounts",
+  "family.parent.accountsSub": "Nog een Parley-account toevoegen op hun telefoon of browser",
   "family.parent.profile": "Wie status, foto, info en laatst gezien ziet",
   "family.parent.profileContacts": "Alleen contacten",
   "family.parent.profileContactsSub": "Iedereen anders ziet alleen de naam",
@@ -982,7 +1024,7 @@ export const nl: Translation<typeof en> = {
   "family.parent.quiet": "Rustige uren",
   "family.parent.quietSub": "Tussen deze tijden geen meldingen op de telefoon van {name}. Uw oproepen gaan nog steeds over.",
   "family.parent.quietFrom": "Van",
-  "family.parent.quietTo": "To", // en
+  "family.parent.quietTo": "Tot",
   "family.parent.quietNote": "Volgens de eigen klok van {name}, waar die ook is.",
   "family.parent.media": "Media van onbekende mensen",
   "family.parent.mediaSub": "Foto’s, video’s en bestanden van mensen die geen contact van {name} zijn, wachten op een tik. Altijd aan.",
@@ -1147,46 +1189,4 @@ export const nl: Translation<typeof en> = {
   "business.items.uploading": "Foto wordt toegevoegd…",
   "business.items.full": "Uw catalogus is vol ({max} artikelen). Verwijder er een om er een toe te voegen.",
   "business.items.photoFailed": "Die foto kon niet worden toegevoegd. Probeer een andere.",
-  "profile.sealedNote": "Your about line, photo and banner are end-to-end encrypted. Only the people your privacy settings allow can see them.", // en
-  "security.hold": "Hold messages on a new safety number", // en
-  "security.holdSub": "When a contact you verified gets a new safety number, messages to them wait until you check it.", // en
-  "security.holdNote": "A safety number changes when someone signs in on a new phone or browser. Usually that’s all it is; holding your messages makes sure.", // en
-  "strict.lineVerified": "Messages to a verified contact wait if their safety number changes", // en
-  "strict.lineTwoStepOn": "Two-step verification is on", // en
-  "strict.lineTwoStepOff": "Two-step verification needs an authenticator app", // en
-  "strict.setUpTwoStep": "Set up", // en
-  "strict.twoStepMissing": "Set up two-step verification to finish strict mode.", // en
-  "strict.heldShortOn": "On while strict mode is on", // en
-  "home.signOutBodyOthers": "This device forgets this account’s chats and keys. Your other accounts here stay signed in.", // en
-  "accounts.title": "Accounts", // en
-  "accounts.switch": "Switch account", // en
-  "accounts.switchTo": "Switch to this account", // en
-  "accounts.add": "Add account", // en
-  "accounts.addSub": "Sign in or create one. Up to {max} on this device, and this one stays signed in.", // en
-  "accounts.addTitle": "Add account", // en
-  "accounts.inUse": "In use", // en
-  "accounts.unread_one": "{count} unread message", // en
-  "accounts.unread_other": "{count} unread messages", // en
-  "accounts.othersUnread_one": "{count} unread message in your other accounts", // en
-  "accounts.othersUnread_other": "{count} unread messages in your other accounts", // en
-  "accounts.more": "More for {name}", // en
-  "accounts.remove": "Remove from this device", // en
-  "accounts.removeTitle": "Remove {name} from this device?", // en
-  "accounts.removeBody": "This device forgets its chats, keys and app lock, and its alerts stop here. Nothing changes on your other devices, and you can add it again any time.", // en
-  "accounts.removeAction": "Remove", // en
-  "accounts.removed": "{name} removed from this device", // en
-  "accounts.signOutAll": "Sign out of all accounts", // en
-  "accounts.signOutAllTitle": "Sign out of all accounts?", // en
-  "accounts.signOutAllBody": "This device forgets every account’s chats and keys. You can sign in again any time.", // en
-  "accounts.signOutAllAction": "Sign out of all", // en
-  "accounts.note": "Alerts keep coming from every account, each one named. Each account keeps its own chats, keys, media and app lock here.", // en
-  "accounts.holdPhone": "Touch and hold Settings in the tab bar to switch at any time.", // en
-  "accounts.holdDesktop": "Right-click your photo in the sidebar to switch at any time.", // en
-  "accounts.switching": "Switching to {name}", // en
-  "accounts.inCall": "End the call before switching accounts.", // en
-  "family.teen.accounts": "Other accounts on this device", // en
-  "family.parent.accounts": "Other accounts", // en
-  "family.parent.accountsSub": "Adding another Parley account on their phone or browser", // en
-  "a11y.haptics": "Haptics", // en
-  "a11y.hapticsSub": "Taps you can feel as you choose, send and record. Reduce motion leaves them on.", // en
 };

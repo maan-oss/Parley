@@ -54,6 +54,10 @@ export const sr: Translation<typeof en> = {
   "videoSend.label": "Pošalji video",
   "videoSend.preview": "Video koji šaljete",
   "videoSend.close": "Ne šalji ovaj video",
+  "videoSend.gif": "Pošalji kao GIF",
+  "videoSend.gifOn": "Ide kao GIF: bez zvuka, u petlji",
+  "loadGif": "Učitaj GIF",
+  "openGif": "Otvori GIF",
   "editor.originalNoEdits": "„Pošalji original“ šalje fotografiju onakvu kakva je snimljena, bez vaših izmena.",
   "editor.addText": "Dodaj tekst",
   "editor.draw": "Crtaj",
@@ -69,7 +73,7 @@ export const sr: Translation<typeof en> = {
   "editor.font.sans": "Bez serifa",
   "editor.font.serif": "Sa serifima",
   "editor.font.rounded": "Zaobljeno",
-  "editor.font.mono": "Monospace", // en
+  "editor.font.mono": "Nerazmerni font",
   "editor.font.impact": "Uski podebljani",
   "editor.font.hand": "Rukopis",
   "editor.penWidth": "Debljina olovke {n}",
@@ -338,17 +342,13 @@ export const sr: Translation<typeof en> = {
   "scan.reading": "Čitanje teksta…",
   "scan.skipReading": "Preskoči čitanje teksta",
   "viewer.playMotion": "Pusti pokret",
-  "videoSend.gif": "Send as GIF", // en
-  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
-  "loadGif": "Load GIF", // en
-  "openGif": "Open GIF", // en
-  "viewer.saveMenu": "Save", // en
-  "viewer.saveMotionVideo": "Save as video", // en
-  "editor.motionLabel": "Send with motion", // en
-  "editor.motionOn": "Motion", // en
-  "editor.motionStill": "Still", // en
-  "editor.motionOnHint": "The few seconds around the photo go with it. Tap to send the photo only.", // en
-  "editor.motionOffHint": "Only the photo goes. Tap to send its motion too.", // en
-  "editor.coverFrame": "Photo from the motion", // en
-  "editor.coverCamera": "The photo the camera took", // en
+  "viewer.saveMenu": "Sačuvaj",
+  "viewer.saveMotionVideo": "Sačuvaj kao video",
+  "editor.motionLabel": "Pošalji sa pokretom",
+  "editor.motionOn": "Sa pokretom",
+  "editor.motionStill": "Bez pokreta",
+  "editor.motionOnHint": "Nekoliko sekundi oko fotografije ide sa njom. Dodirnite da pošaljete samo fotografiju.",
+  "editor.motionOffHint": "Ide samo fotografija. Dodirnite da pošaljete i pokret.",
+  "editor.coverFrame": "Fotografija iz pokreta",
+  "editor.coverCamera": "Fotografija koju je snimila kamera",
 };

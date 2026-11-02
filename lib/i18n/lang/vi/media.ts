@@ -51,6 +51,10 @@ export const vi: Translation<typeof en> = {
   "videoSend.label": "Gửi video",
   "videoSend.preview": "Video bạn đang gửi",
   "videoSend.close": "Không gửi video này",
+  "videoSend.gif": "Gửi dưới dạng GIF",
+  "videoSend.gifOn": "Gửi dưới dạng GIF: không tiếng, lặp lại",
+  "loadGif": "Tải GIF",
+  "openGif": "Mở GIF",
   "editor.originalNoEdits": "“Gửi bản gốc” sẽ gửi ảnh như khi được chụp, không kèm các chỉnh sửa của bạn.",
   "editor.addText": "Thêm chữ",
   "editor.draw": "Vẽ",
@@ -332,17 +336,13 @@ export const vi: Translation<typeof en> = {
   "scan.reading": "Đang đọc văn bản…",
   "scan.skipReading": "Bỏ qua đọc văn bản",
   "viewer.playMotion": "Phát chuyển động",
-  "videoSend.gif": "Send as GIF", // en
-  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
-  "loadGif": "Load GIF", // en
-  "openGif": "Open GIF", // en
-  "viewer.saveMenu": "Save", // en
-  "viewer.saveMotionVideo": "Save as video", // en
-  "editor.motionLabel": "Send with motion", // en
-  "editor.motionOn": "Motion", // en
-  "editor.motionStill": "Still", // en
-  "editor.motionOnHint": "The few seconds around the photo go with it. Tap to send the photo only.", // en
-  "editor.motionOffHint": "Only the photo goes. Tap to send its motion too.", // en
-  "editor.coverFrame": "Photo from the motion", // en
-  "editor.coverCamera": "The photo the camera took", // en
+  "viewer.saveMenu": "Lưu",
+  "viewer.saveMotionVideo": "Lưu dưới dạng video",
+  "editor.motionLabel": "Gửi kèm chuyển động",
+  "editor.motionOn": "Chuyển động",
+  "editor.motionStill": "Ảnh tĩnh",
+  "editor.motionOnHint": "Vài giây quanh bức ảnh sẽ được gửi kèm. Chạm để chỉ gửi ảnh.",
+  "editor.motionOffHint": "Chỉ gửi ảnh. Chạm để gửi kèm cả chuyển động.",
+  "editor.coverFrame": "Ảnh từ đoạn chuyển động",
+  "editor.coverCamera": "Ảnh do máy ảnh chụp",
 };

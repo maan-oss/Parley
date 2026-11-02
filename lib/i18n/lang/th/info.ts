@@ -13,18 +13,19 @@ export const th: Translation<typeof en> = {
   "memberAdmin": "{name} ผู้ดูแล",
   "members_one": "สมาชิก {count} คน",
   "members_other": "สมาชิก {count} คน",
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "membersSeeAll_one": "ดูทั้งหมด {count} คน",
+  "membersSeeAll_other": "ดูทั้งหมด {count} คน",
+  "membersSeeAllHint": "ค้นหาด้วยชื่อหรือชื่อผู้ใช้",
+  "membersSearch": "ค้นหาสมาชิก",
+  "membersNoMatch": "ไม่มีสมาชิกที่ตรงกับ “{query}”",
+  "membersFound_one": "พบสมาชิก {count} คน",
+  "membersFound_other": "พบสมาชิก {count} คน",
   "subtitle.group_one": "กลุ่ม · สมาชิก {count} คน",
   "subtitle.group_other": "กลุ่ม · สมาชิก {count} คน",
   "subtitle.channel_one": "ช่อง · สมาชิก {count} คน",
   "subtitle.channel_other": "ช่อง · สมาชิก {count} คน",
   "partOf": "อยู่ใน {name}",
+  "channelMembersHidden": "ในประกาศของชุมชน สมาชิกจะเห็นเฉพาะผู้ดูแล และมีเพียงผู้ดูแลเท่านั้นที่เห็นว่ามีใครอยู่อีกบ้าง",
   "editName": "แก้ไขชื่อกลุ่ม",
   "editDescription": "แก้ไขคำอธิบายกลุ่ม",
   "description.add": "เพิ่มคำอธิบายกลุ่ม",
@@ -362,6 +363,9 @@ export const th: Translation<typeof en> = {
   "common.withMore_other": "{names} +{count}", // en
   "encryption.groupReactions": "ปฏิกิริยา",
   "encryption.groupOpen": "ยังไม่ได้เข้ารหัสแบบ end-to-end: รูปกลุ่ม รายชื่อสมาชิกและผู้ดูแล และข้อความที่ปักหมุด (ไม่รวมเนื้อหาข้อความ)",
+  "encryption.groupStillOpen": "ไม่ได้เข้ารหัสแบบ end-to-end: ใครอยู่ในกลุ่มและใครเป็นผู้ดูแล ซึ่งเซิร์ฟเวอร์ต้องใช้เพื่อส่งข้อความ รูปกลุ่มที่ตั้งไว้ก่อนที่จะเข้ารหัสรูปภาพจะคงเดิมจนกว่าจะมีคนเปลี่ยน",
+  "encryption.groupPhoto": "รูปของกลุ่ม",
+  "encryption.groupPins": "ข้อความที่ปักหมุดไว้ และแท็กของสมาชิก",
   "encryption.tabCode": "รหัส",
   "encryption.tabScan": "สแกน",
   "encryption.qrLabel": "หมายเลขความปลอดภัยของคุณกับ {name} ในรูปแบบรหัส QR",
@@ -424,8 +428,4 @@ export const th: Translation<typeof en> = {
   "business.item.open": "เปิด {name}",
   "business.labels": "ป้ายกำกับ",
   "business.labelsNone": "ไม่มี",
-  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
-  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
-  "encryption.groupPhoto": "The group’s photo", // en
-  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

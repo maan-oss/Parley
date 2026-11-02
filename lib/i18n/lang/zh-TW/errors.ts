@@ -52,6 +52,9 @@ export const zhTW: Translation<typeof en> = {
   "meet.translateUnknown": "Parley 無法判斷這則訊息使用的是哪種語言。",
   "meet.translateNotHere": "這台裝置目前還無法翻譯這則訊息所使用的語言。",
   "network": "發生錯誤。請檢查網路連線後再試一次。",
+  "accounts.limit": "此裝置上已有 {max} 個帳號。請移除一個再新增其他帳號。",
+  "accounts.family": "家庭規則不允許在此裝置上使用其他帳號。",
+  "accounts.notHere": "該帳號已不在此裝置上登入。",
   "auth.nameMissing": "請輸入你的名字。",
   "auth.handleInvalid": "使用者名稱須為 3 至 24 個字母、數字、句點或底線。",
   "auth.passwordShort": "密碼請至少使用 {min} 個字元。",
@@ -127,6 +130,10 @@ export const zhTW: Translation<typeof en> = {
   "calls.removedFromCall": "你已被移出這通通話。",
   "calls.waitApproval": "正在等待主持人讓你進入。",
   "calls.lobbyFull": "等待加入這通通話的人太多了。請稍後再試。",
+  "calls.roomLocked": "主持人已鎖定此通話。目前新的人無法加入。",
+  "calls.onlyCreatorLocks": "只有建立此連結的人才能鎖定它的通話。",
+  "calls.badStart": "請選擇從現在起、兩年內的時間。",
+  "calls.badExpiry": "請選擇尚未過去的日期。",
   "calls.guestSignedIn": "你已登入 Parley。請改用你的帳號加入。",
   "calls.guestName": "請輸入你的名字以加入。",
   "calls.reasonEmpty": "請先說出或輸入你的來電原因。",
@@ -253,6 +260,13 @@ export const zhTW: Translation<typeof en> = {
   "media.uploadEmpty": "此檔案是空的。",
   "media.uploadFailed": "上傳未完成。請檢查網路連線後再試一次。",
   "media.uploadCancelled": "已取消上傳。",
+  "media.keptGone": "此檔案已不在這台裝置上，無法傳送。請刪除後重新傳送。",
+  "media.fileOverLimit": "Files up to {gb} GB.", // en
+  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
+  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
+  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
+  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
+  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
   "media.micDenied": "Parley 無法使用你的麥克風。請在瀏覽器設定中允許此網站使用麥克風，然後再試一次。",
   "media.micMissing": "找不到麥克風。請連接麥克風後再試一次。",
   "media.micUnsupported": "此瀏覽器無法在此錄製音訊。語音訊息需要安全（HTTPS）連線。",
@@ -316,6 +330,12 @@ export const zhTW: Translation<typeof en> = {
   "community.joinFirst": "請先加入社群。",
   "community.nameMissing": "請為社群命名。",
   "community.gone": "該社群已不存在。",
+  "community.private": "這個社群是私密的。請讓其管理員新增你。",
+  "community.adminsOnly": "只有社群管理員才能這樣做。",
+  "community.groupGone": "該群組已不存在。",
+  "community.groupAdminOnly": "你可以新增自己擔任管理員的群組。",
+  "community.inAnother": "該群組已在另一個社群中。",
+  "community.groupsFull": "一個社群最多可容納 {max} 個群組。",
   "broadcast.cantSave": "無法儲存此廣播清單。",
   "broadcast.nameMissing": "請為廣播清單命名。",
   "broadcast.pickSomeone": "請至少選擇一位成員。",
@@ -433,27 +453,7 @@ export const zhTW: Translation<typeof en> = {
   "business.labelsTooMany": "你最多可以建立 {max} 個標籤。",
   "business.labelUnavailable": "無法儲存該標籤。請檢查名稱。",
   "business.quickRepliesInvalid": "快速回覆無法儲存。每則都需要一個不重複的捷徑，以及一些內容。",
-  "calls.roomLocked": "The host has locked this call. Nobody new can join it right now.", // en
-  "calls.onlyCreatorLocks": "Only the person who made this link can lock its call.", // en
-  "calls.badStart": "Pick a time from now on, within two years.", // en
-  "calls.badExpiry": "Pick a date that hasn’t passed.", // en
-  "community.private": "This community is private. Ask one of its admins to add you.", // en
-  "community.adminsOnly": "Only the community’s admins can do that.", // en
-  "community.groupGone": "That group no longer exists.", // en
-  "community.groupAdminOnly": "You can add groups you’re an admin of.", // en
-  "community.inAnother": "That group is already in another community.", // en
-  "community.groupsFull": "A community can hold up to {max} groups.", // en
-  "profile.keyChanged": "Your profile changed on another device just now. Try again.", // en
-  "profile.locked": "This device can’t open your profile yet. Open Parley on one of your other devices, then try again.", // en
-  "e2e.keyHeld": "Waiting: their safety number changed. Check it, or choose Send anyway.", // en
-  "accounts.limit": "This device already has {max} accounts. Remove one to add another.", // en
-  "accounts.family": "Family rules don’t allow other accounts on this device.", // en
-  "accounts.notHere": "That account isn’t signed in on this device any more.", // en
-  "media.keptGone": "This file is no longer on this device, so it can’t be sent. Delete it and send it again.", // en
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "profile.keyChanged": "你的個人資料剛剛在另一台裝置上變更了。請再試一次。",
+  "profile.locked": "此裝置暫時無法開啟你的個人資料。請在你的其他裝置上開啟 Parley，然後再試一次。",
+  "e2e.keyHeld": "等待中：對方的安全號碼已變更。請核對，或選擇「仍要傳送」。",
 };

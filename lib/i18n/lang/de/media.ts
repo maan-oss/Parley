@@ -51,6 +51,10 @@ export const de: Translation<typeof en> = {
   "videoSend.label": "Video senden",
   "videoSend.preview": "Das Video, das Sie senden",
   "videoSend.close": "Dieses Video nicht senden",
+  "videoSend.gif": "Als GIF senden",
+  "videoSend.gifOn": "Wird als GIF gesendet: stumm, in Dauerschleife",
+  "loadGif": "GIF laden",
+  "openGif": "GIF öffnen",
   "editor.originalNoEdits": "„Original senden“ sendet das Foto so, wie es aufgenommen wurde, ohne Ihre Bearbeitungen.",
   "editor.addText": "Text hinzufügen",
   "editor.draw": "Zeichnen",
@@ -103,7 +107,7 @@ export const de: Translation<typeof en> = {
   "viewer.closeOnceVideo": "Video zum einmaligen Ansehen schließen",
   "viewer.oncePhoto": "Dieses Foto kann nur einmal angesehen werden",
   "viewer.onceVideo": "Dieses Video kann nur einmal angesehen werden",
-  "viewer.sentAt": "{day}, {time}", // en
+  "viewer.sentAt": "{day} um {time}",
   "viewer.video": "Video", // en
   "viewer.saveVideo": "Video speichern",
   "viewer.fullscreen": "Vollbild",
@@ -332,17 +336,13 @@ export const de: Translation<typeof en> = {
   "scan.reading": "Text wird gelesen…",
   "scan.skipReading": "Text nicht lesen",
   "viewer.playMotion": "Bewegung abspielen",
-  "videoSend.gif": "Send as GIF", // en
-  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
-  "loadGif": "Load GIF", // en
-  "openGif": "Open GIF", // en
-  "viewer.saveMenu": "Save", // en
-  "viewer.saveMotionVideo": "Save as video", // en
-  "editor.motionLabel": "Send with motion", // en
-  "editor.motionOn": "Motion", // en
-  "editor.motionStill": "Still", // en
-  "editor.motionOnHint": "The few seconds around the photo go with it. Tap to send the photo only.", // en
-  "editor.motionOffHint": "Only the photo goes. Tap to send its motion too.", // en
-  "editor.coverFrame": "Photo from the motion", // en
-  "editor.coverCamera": "The photo the camera took", // en
+  "viewer.saveMenu": "Speichern",
+  "viewer.saveMotionVideo": "Als Video speichern",
+  "editor.motionLabel": "Mit Bewegung senden",
+  "editor.motionOn": "Bewegung",
+  "editor.motionStill": "Standbild",
+  "editor.motionOnHint": "Die Sekunden rund um das Foto werden mitgesendet. Tippen, um nur das Foto zu senden.",
+  "editor.motionOffHint": "Nur das Foto wird gesendet. Tippen, um auch die Bewegung zu senden.",
+  "editor.coverFrame": "Foto aus der Bewegung",
+  "editor.coverCamera": "Das Foto, das die Kamera aufgenommen hat",
 };

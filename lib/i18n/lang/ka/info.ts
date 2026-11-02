@@ -19,18 +19,19 @@ export const ka: Translation<typeof en> = {
   "memberAdmin": "{name}, ადმინისტრატორი",
   "members_one": "{count} წევრი",
   "members_other": "{count} წევრი",
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "membersSeeAll_one": "ყველა {count} წევრის ნახვა",
+  "membersSeeAll_other": "ყველა {count} წევრის ნახვა",
+  "membersSeeAllHint": "ძებნა სახელით ან მომხმარებლის სახელით",
+  "membersSearch": "წევრების ძებნა",
+  "membersNoMatch": "„{query}“-ს არცერთი წევრი არ ემთხვევა",
+  "membersFound_one": "ნაპოვნია {count} წევრი",
+  "membersFound_other": "ნაპოვნია {count} წევრი",
   "subtitle.group_one": "ჯგუფი · {count} წევრი",
   "subtitle.group_other": "ჯგუფი · {count} წევრი",
   "subtitle.channel_one": "არხი · {count} წევრი",
   "subtitle.channel_other": "არხი · {count} წევრი",
   "partOf": "ეს არის {name}-ის ნაწილი",
+  "channelMembersHidden": "საზოგადოების განცხადებებში წევრები მხოლოდ ადმინისტრატორებს ხედავენ, ვინ არის კიდევ იქ, მხოლოდ ადმინისტრატორებს შეუძლიათ ნახონ.",
   "editName": "ჯგუფის სახელის რედაქტირება",
   "editDescription": "ჯგუფის აღწერის რედაქტირება",
   "description.add": "ჯგუფის აღწერის დამატება",
@@ -368,6 +369,9 @@ export const ka: Translation<typeof en> = {
   "common.withMore_other": "{names} +{count}", // en
   "encryption.groupReactions": "რეაქციები",
   "encryption.groupOpen": "ჯერ ბოლომდე დაშიფრული არ არის: ჯგუფის ფოტო, ჯგუფის წევრები და ადმინები, და დამაგრებული შეტყობინებები (არა მათი შინაარსი).",
+  "encryption.groupStillOpen": "ბოლომდე დაშიფრული არ არის: ვინ არის ჯგუფში და ვინ არიან მისი ადმინისტრატორები. ეს სერვერს შეტყობინებების მიწოდებისთვის სჭირდება. ფოტოების დაშიფვრამდე დაყენებული ჯგუფის ფოტო უცვლელი რჩება, სანამ ვინმე არ შეცვლის.",
+  "encryption.groupPhoto": "ჯგუფის ფოტო",
+  "encryption.groupPins": "რომელი შეტყობინებებია დამაგრებული და წევრის ტეგები",
   "encryption.tabCode": "კოდი",
   "encryption.tabScan": "სკანირება",
   "encryption.qrLabel": "თქვენი უსაფრთხოების ნომერი {name}-თან, QR კოდის სახით",
@@ -430,8 +434,4 @@ export const ka: Translation<typeof en> = {
   "business.item.open": "{name}-ის გახსნა",
   "business.labels": "ლეიბლები",
   "business.labelsNone": "არცერთი",
-  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
-  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
-  "encryption.groupPhoto": "The group’s photo", // en
-  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

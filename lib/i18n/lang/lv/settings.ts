@@ -218,6 +218,35 @@ export const lv: Translation<typeof en> = {
   "home.signingOut": "Izraksta…",
   "home.signOutTitle": "Izrakstīties no Parley?",
   "home.signOutBody": "Šī pārlūkprogramma aizmirsīs jūsu tērzēšanas un atslēgas. Jūs jebkurā laikā varat pierakstīties atkal.",
+  "home.signOutBodyOthers": "Šī ierīce aizmirsīs šī konta tērzēšanas un atslēgas. Jūsu pārējie konti šeit paliks pierakstīti.",
+  "accounts.title": "Konti",
+  "accounts.switch": "Pārslēgt kontu",
+  "accounts.switchTo": "Pārslēgt uz šo kontu",
+  "accounts.add": "Pievienot kontu",
+  "accounts.addSub": "Pierakstieties vai izveidojiet kontu. Līdz {max} šajā ierīcē, un šis paliks pierakstīts.",
+  "accounts.addTitle": "Pievienot kontu",
+  "accounts.inUse": "Lietošanā",
+  "accounts.unread_one": "{count} nelasīta ziņa",
+  "accounts.unread_other": "{count} nelasītas ziņas",
+  "accounts.unread_zero": "{count} nelasītu ziņu",
+  "accounts.othersUnread_one": "{count} nelasīta ziņa jūsu citos kontos",
+  "accounts.othersUnread_other": "{count} nelasītas ziņas jūsu citos kontos",
+  "accounts.othersUnread_zero": "{count} nelasītu ziņu jūsu citos kontos",
+  "accounts.more": "Vairāk: {name}",
+  "accounts.remove": "Noņemt no šīs ierīces",
+  "accounts.removeTitle": "Vai noņemt {name} no šīs ierīces?",
+  "accounts.removeBody": "Šī ierīce aizmirsīs tā tērzēšanas, atslēgas un lietotnes bloķēšanu, un tā paziņojumi šeit apstāsies. Jūsu citās ierīcēs nekas nemainās, un to varat pievienot atkal jebkurā laikā.",
+  "accounts.removeAction": "Noņemt",
+  "accounts.removed": "Noņemts no šīs ierīces: {name}",
+  "accounts.signOutAll": "Izrakstīties no visiem kontiem",
+  "accounts.signOutAllTitle": "Vai izrakstīties no visiem kontiem?",
+  "accounts.signOutAllBody": "Šī ierīce aizmirsīs visu kontu tērzēšanas un atslēgas. Pierakstīties varat atkal jebkurā laikā.",
+  "accounts.signOutAllAction": "Izrakstīties no visiem",
+  "accounts.note": "Paziņojumi turpina ienākt no katra konta, katrs ar savu nosaukumu. Katrs konts šeit glabā savas tērzēšanas, atslēgas, multividi un lietotnes bloķēšanu.",
+  "accounts.holdPhone": "Lai jebkurā laikā pārslēgtu kontu, nospiediet un turiet Iestatījumus cilņu joslā.",
+  "accounts.holdDesktop": "Lai jebkurā laikā pārslēgtu kontu, ar peles labo pogu noklikšķiniet uz sava fotoattēla sānjoslā.",
+  "accounts.switching": "Pārslēdz uz {name}",
+  "accounts.inCall": "Pirms kontu pārslēgšanas beidziet zvanu.",
   "home.signOutAction": "Izrakstīties",
   "home.signedInAs": "Pierakstīts kā {handle}",
   "account.photoUpdated": "Profila fotoattēls atjaunināts",
@@ -230,6 +259,7 @@ export const lv: Translation<typeof en> = {
   "profile.editName": "Rediģēt vārdu",
   "profile.editAbout": "Rediģēt aprakstu",
   "profile.addAbout": "Pievienojiet rindiņu par sevi",
+  "profile.sealedNote": "Jūsu apraksts, fotoattēls un baneris ir šifrēti no gala līdz galam. Tos var redzēt tikai cilvēki, kurus atļauj jūsu privātuma iestatījumi.",
   "profile.hint": "Pieskarieties savam vārdam, aprakstam vai baneram, lai to mainītu.",
   "profile.bannerUpdated": "Baneris atjaunināts",
   "profile.bannerRemoved": "Baneris noņemts",
@@ -571,7 +601,7 @@ export const lv: Translation<typeof en> = {
   "storage.resetUsage": "Atiestatīt statistiku",
   "storage.power": "Enerģijas taupīšana",
   "storage.powerOff": "Izslēgta",
-  "storage.powerOn": "On", // en
+  "storage.powerOn": "Ieslēgts",
   "storage.powerAuto": "Automātiska",
   "storage.powerNote": "Aptur lielāko daļu kustības un attēlu, lai Parley patērētu mazāk akumulatora enerģijas.",
   "storage.powerAutoNote": "Ieslēdzas pati, kamēr akumulatora uzlādes līmenis ir zem {percent} un ierīce neuzlādējas.",
@@ -582,6 +612,8 @@ export const lv: Translation<typeof en> = {
   "a11y.reduceMotionSub": "Izslēgt vairumu animāciju",
   "a11y.highContrast": "Augsts kontrasts",
   "a11y.highContrastSub": "Spēcīgākas malas un teksts",
+  "a11y.haptics": "Haptiskā atgriezeniskā saite",
+  "a11y.hapticsSub": "Pieskārieni, ko sajūtat, kad izvēlaties, sūtāt un ierakstāt. Kustības samazināšana tos atstāj ieslēgtus.",
   "a11y.textSize": "Teksta izmērs",
   "a11y.sizeDefault": "Noklusējums",
   "a11y.sizeLarger": "Lielāks",
@@ -825,10 +857,13 @@ export const lv: Translation<typeof en> = {
   "appearance.scheduleOff": "Seko jūsu tālrunim",
   "appearance.darkHours": "Tumšs laikā starp",
   "appearance.darkFrom": "No",
-  "appearance.darkTo": "To", // en
+  "appearance.darkTo": "Līdz",
   "appearance.black": "Tīri melns",
   "appearance.blackSub": "Patiesi melns naktī, saudzīgāks OLED ekrāniem",
   "security.notifyOn": "Saņemiet paziņojumu savās citās ierīcēs, kad jūsu kontā kāds pierakstās jaunā vietā.",
+  "security.hold": "Aizturēt ziņas pie jauna drošības numura",
+  "security.holdSub": "Kad jūsu pārbaudīta kontaktpersona iegūst jaunu drošības numuru, ziņas tai gaida, līdz to pārbaudāt.",
+  "security.holdNote": "Drošības numurs mainās, kad kāds pierakstās jaunā tālrunī vai pārlūkā. Parasti tas arī ir viss; ziņu aizturēšana ļauj to pārliecināties.",
   "security.alertTitle": "Jauna pierakstīšanās jūsu kontā",
   "security.alertBody": "{device}. Ja tas nebijāt jūs, izrakstiet to sadaļā Iestatījumi → Saistītās ierīces.",
   "security.directoryTitle": "Jūsu kontam ir norādīta atslēga, ko nepazīstat",
@@ -853,6 +888,12 @@ export const lv: Translation<typeof en> = {
   "strict.lineLinks": "No link previews, so no page is opened for a link",
   "strict.lineAlerts": "Drošības paziņojumi paliek ieslēgti",
   "strict.lineMedia": "Multivide no nepazīstamiem cilvēkiem gaida, līdz uz tās pieskaraties",
+  "strict.lineVerified": "Ziņas pārbaudītai kontaktpersonai gaida, ja mainās viņas drošības numurs",
+  "strict.lineTwoStepOn": "Divpakāpju verifikācija ir ieslēgta",
+  "strict.lineTwoStepOff": "Divpakāpju verifikācijai nepieciešama autentifikatora lietotne",
+  "strict.setUpTwoStep": "Iestatīt",
+  "strict.twoStepMissing": "Iestatiet divpakāpju verifikāciju, lai pabeigtu stingro režīmu.",
+  "strict.heldShortOn": "Ieslēgts, kamēr ir ieslēgts stingrais režīms",
   "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
   "strict.turnOn": "Ieslēgt",
   "strict.turnedOn": "Stingrais režīms ir ieslēgts",
@@ -931,6 +972,7 @@ export const lv: Translation<typeof en> = {
   "family.teen.groups": "Kas var jūs pievienot grupām",
   "family.teen.channels": "Kanāli",
   "family.teen.meet": "Satikt cilvēkus",
+  "family.teen.accounts": "Citi konti šajā ierīcē",
   "family.teen.profile": "Kas redz jūsu statusu, fotoattēlu, aprakstu un pēdējo reizi tiešsaistē",
   "family.teen.quiet": "Klusuma stundas",
   "family.teen.media": "Multivide no cilvēkiem, kas nav jūsu kontakti",
@@ -963,7 +1005,7 @@ export const lv: Translation<typeof en> = {
   "family.teen.endingSub": "Vai agrāk, ja {name} piekritīs.",
   "family.teen.keep": "Saglabāt uzraudzību",
   "family.teen.kept": "Uzraudzība paliek spēkā. {name} saņēma paziņojumu.",
-  "family.on": "On", // en
+  "family.on": "Ieslēgts",
   "family.off": "Izslēgts",
   "family.quiet.span": "no {from} līdz {to}",
   "family.setBy": "Iestatīja {name}",
@@ -990,6 +1032,8 @@ export const lv: Translation<typeof en> = {
   "family.parent.channelsSub": "Publisku kanālu sekošana",
   "family.parent.meet": "Satikt cilvēkus",
   "family.parent.meetSub": "Nepazīstamu cilvēku meklēšana un atrodamība",
+  "family.parent.accounts": "Citi konti",
+  "family.parent.accountsSub": "Cita Parley konta pievienošana viņu tālrunī vai pārlūkā",
   "family.parent.profile": "Kas redz statusu, fotoattēlu, aprakstu un pēdējo reizi tiešsaistē",
   "family.parent.profileContacts": "Tikai kontakti",
   "family.parent.profileContactsSub": "Pārējie redz tikai vārdu",
@@ -999,7 +1043,7 @@ export const lv: Translation<typeof en> = {
   "family.parent.quiet": "Klusuma stundas",
   "family.parent.quietSub": "Starp šiem laikiem {name} tālrunī nav paziņojumu. Jūsu zvani joprojām zvana.",
   "family.parent.quietFrom": "No",
-  "family.parent.quietTo": "To", // en
+  "family.parent.quietTo": "Līdz",
   "family.parent.quietNote": "Pēc paša {name} pulksteņa, lai kur šī persona atrastos.",
   "family.parent.media": "Multivide no nepazīstamiem cilvēkiem",
   "family.parent.mediaSub": "Fotoattēli, video un faili no cilvēkiem, kas nav {name} kontakti, gaida pieskārienu. Vienmēr ieslēgts.",
@@ -1166,46 +1210,4 @@ export const lv: Translation<typeof en> = {
   "business.items.uploading": "Pievieno fotoattēlu…",
   "business.items.full": "Jūsu katalogs ir pilns (maksimums: {max}). Noņemiet vienu preci, lai pievienotu citu.",
   "business.items.photoFailed": "Šo fotoattēlu neizdevās pievienot. Izmēģiniet citu.",
-  "profile.sealedNote": "Your about line, photo and banner are end-to-end encrypted. Only the people your privacy settings allow can see them.", // en
-  "security.hold": "Hold messages on a new safety number", // en
-  "security.holdSub": "When a contact you verified gets a new safety number, messages to them wait until you check it.", // en
-  "security.holdNote": "A safety number changes when someone signs in on a new phone or browser. Usually that’s all it is; holding your messages makes sure.", // en
-  "strict.lineVerified": "Messages to a verified contact wait if their safety number changes", // en
-  "strict.lineTwoStepOn": "Two-step verification is on", // en
-  "strict.lineTwoStepOff": "Two-step verification needs an authenticator app", // en
-  "strict.setUpTwoStep": "Set up", // en
-  "strict.twoStepMissing": "Set up two-step verification to finish strict mode.", // en
-  "strict.heldShortOn": "On while strict mode is on", // en
-  "home.signOutBodyOthers": "This device forgets this account’s chats and keys. Your other accounts here stay signed in.", // en
-  "accounts.title": "Accounts", // en
-  "accounts.switch": "Switch account", // en
-  "accounts.switchTo": "Switch to this account", // en
-  "accounts.add": "Add account", // en
-  "accounts.addSub": "Sign in or create one. Up to {max} on this device, and this one stays signed in.", // en
-  "accounts.addTitle": "Add account", // en
-  "accounts.inUse": "In use", // en
-  "accounts.unread_one": "{count} unread message", // en
-  "accounts.unread_other": "{count} unread messages", // en
-  "accounts.othersUnread_one": "{count} unread message in your other accounts", // en
-  "accounts.othersUnread_other": "{count} unread messages in your other accounts", // en
-  "accounts.more": "More for {name}", // en
-  "accounts.remove": "Remove from this device", // en
-  "accounts.removeTitle": "Remove {name} from this device?", // en
-  "accounts.removeBody": "This device forgets its chats, keys and app lock, and its alerts stop here. Nothing changes on your other devices, and you can add it again any time.", // en
-  "accounts.removeAction": "Remove", // en
-  "accounts.removed": "{name} removed from this device", // en
-  "accounts.signOutAll": "Sign out of all accounts", // en
-  "accounts.signOutAllTitle": "Sign out of all accounts?", // en
-  "accounts.signOutAllBody": "This device forgets every account’s chats and keys. You can sign in again any time.", // en
-  "accounts.signOutAllAction": "Sign out of all", // en
-  "accounts.note": "Alerts keep coming from every account, each one named. Each account keeps its own chats, keys, media and app lock here.", // en
-  "accounts.holdPhone": "Touch and hold Settings in the tab bar to switch at any time.", // en
-  "accounts.holdDesktop": "Right-click your photo in the sidebar to switch at any time.", // en
-  "accounts.switching": "Switching to {name}", // en
-  "accounts.inCall": "End the call before switching accounts.", // en
-  "family.teen.accounts": "Other accounts on this device", // en
-  "family.parent.accounts": "Other accounts", // en
-  "family.parent.accountsSub": "Adding another Parley account on their phone or browser", // en
-  "a11y.haptics": "Haptics", // en
-  "a11y.hapticsSub": "Taps you can feel as you choose, send and record. Reduce motion leaves them on.", // en
 };

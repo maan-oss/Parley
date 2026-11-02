@@ -184,6 +184,12 @@ export const da: Translation<typeof en> = {
   "nav.newChat": "Start en ny chat",
   "connection.connecting": "Opretter forbindelse…",
   "connection.waiting": "Venter på netværk",
+  "connection.queued_one": "{count} at sende",
+  "connection.queued_other": "{count} at sende",
+  "waiting.title": "Venter på at blive sendt",
+  "waiting.note": "Disse sendes af sig selv, i denne rækkefølge, så snart Parley kan nå netværket. Billeder, talebeskeder og filer venter krypteret på denne enhed.",
+  "waiting.none": "Alt er sendt.",
+  "waiting.clock": "Venter",
   "connection.back": "Forbundet",
   "update.ready": "Opdatering klar",
   "update.restart": "Genstart",
@@ -204,6 +210,7 @@ export const da: Translation<typeof en> = {
   "alert.newMessage": "Ny besked",
   "alert.mentioned": "{name} nævnte dig i {chat}",
   "alert.fromSender": "{name}: {text}", // en
+  "alert.forAccount": "{title} · {account}", // en
   "refreshed": "Opdateret",
   "search.archived": "Søg i arkiverede chats",
   "search.messages": "Beskeder",
@@ -283,7 +290,7 @@ export const da: Translation<typeof en> = {
   "reminder.setAt": "Påmind mig {when}",
   "reminder.setFor": "Påmindelse sat til {when}",
   "reminder.tomorrowAt": "I morgen, {time}",
-  "reminder.dayAt": "{day}, {time}", // en
+  "reminder.dayAt": "{day} kl. {time}",
   "reminder.remove": "Fjern påmindelse",
   "reminder.removed": "Påmindelse fjernet",
   "reminder.badTime": "Vælg et tidspunkt fra om et minut til et år frem.",
@@ -341,11 +348,4 @@ export const da: Translation<typeof en> = {
   "labels.none": "Du har ingen labels endnu. Opret en, og sæt den på denne chat.",
   "labels.new": "Ny label",
   "labels.saved": "Labels gemt",
-  "alert.forAccount": "{title} · {account}", // en
-  "connection.queued_one": "{count} to send", // en
-  "connection.queued_other": "{count} to send", // en
-  "waiting.title": "Waiting to send", // en
-  "waiting.note": "These go by themselves, in this order, as soon as Parley can reach the network. Photos, voice messages and files wait sealed on this device.", // en
-  "waiting.none": "Everything has been sent.", // en
-  "waiting.clock": "Waiting", // en
 };

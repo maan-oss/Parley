@@ -81,6 +81,8 @@ export const uz: Translation<typeof en> = {
   "notice.left": "{name} chiqib ketdi",
   "notice.hand": "{name} qo‘l ko‘tardi",
   "notice.mutedYou": "{name} mikrofoningizni o‘chirdi",
+  "notice.loweredYou": "{name} qo‘lingizni tushirdi",
+  "notice.loweredYouLine": "Qo‘lingizni tushirdi",
   "tile.mute": "{name}: mikrofonni o‘chirish",
   "tile.message": "{name}: xabar yozish",
   "participants.open": "Ishtirokchilar",
@@ -187,6 +189,24 @@ export const uz: Translation<typeof en> = {
   "request.approveName": "{name} ni kiritish",
   "request.denyName": "{name} ni kiritmaslik",
   "request.approveAll": "Hammasini tasdiqlash",
+  "request.admitAll_one": "{count} kishini kiritish",
+  "request.admitAll_other": "Hammasini, {count} kishini kiritish",
+  "request.admitted_one": "{count} kishini kiritish",
+  "request.admitted_other": "{count} kishini kiritish",
+  "lock.title": "Bu qo‘ng‘iroqni qulflash",
+  "lock.sub": "Yangi hech kim qo‘shila olmaydi yoki qo‘shilishni so‘ray olmaydi. Kutayotganlarni hali ham kiritish mumkin.",
+  "lock.on": "Qo‘ng‘iroq qulflangan",
+  "lock.onLine": "Yangi hech kim qo‘shila olmaydi",
+  "lock.unlock": "Qulfni ochish",
+  "lock.done": "Qo‘ng‘iroq qulflandi. Yangi hech kim qo‘shila olmaydi.",
+  "lock.undone": "Qo‘ng‘iroq qulfi ochildi",
+  "guestCheck.open": "Ismni tekshirish",
+  "guestCheck.openName": "{name} ismini tekshirish",
+  "guestCheck.title": "{name} ni tekshirish",
+  "guestCheck.typed": "Ular yozgan ism",
+  "guestCheck.none": "Mehmonlarning Parley hisobi yo‘q, shuning uchun bu ismni hech kim tekshirmagan. Kimligini bilsangiz, kiriting.",
+  "guestCheck.lookalike": "Bu Parley’da tanishingiz bo‘lgan {contact} ga o‘xshaydi. U mehmon sifatida emas, o‘z hisobi bilan qo‘shilgan bo‘lardi. Bu odamni kiritishdan oldin undan so‘rang.",
+  "guestCheck.mixed": "Bu ismda turli alifbolardagi harflar aralashgan, shuning uchun bir ism boshqasiga o‘xshab ko‘rinishi mumkin.",
   "request.more_one": "Yana {count} kishi kutmoqda",
   "request.more_other": "Yana {count} kishi kutmoqda",
   "participants.waiting": "Qo‘shilishni kutmoqda",
@@ -260,6 +280,7 @@ export const uz: Translation<typeof en> = {
   "control.speakerOn": "Karnayni yoqish",
   "control.speakerOff": "Karnayni o‘chirish",
   "control.pip": "Rasm ichidagi rasm",
+  "pip.close": "Rasm ichidagi rasmni yopish",
   "control.shareScreen": "Ekranni ulashish",
   "control.stopSharing": "Ulashishni to‘xtatish",
   "control.cancel": "Qo‘ng‘iroqni bekor qilish",
@@ -290,6 +311,43 @@ export const uz: Translation<typeof en> = {
   "link.voiceTitle": "Ovozli qo‘ng‘iroq havolasi",
   "link.explain_one": "Parley’ga kirgan va havolasi bor har kim qo‘ng‘iroqqa qo‘shilishi mumkin, bir vaqtda ko‘pi bilan {count} kishi. U 24 soat davomida ishlaydi yoki siz uni bekor qilguningizcha.",
   "link.explain_other": "Parley’ga kirgan va havolasi bor har kim qo‘ng‘iroqqa qo‘shilishi mumkin, bir vaqtda ko‘pi bilan {count} kishi. U 24 soat davomida ishlaydi yoki siz uni bekor qilguningizcha.",
+  "link.explainChoose_one": "Havolasi bor har kim qo‘ng‘iroqqa qo‘shilishi mumkin, bir vaqtda ko‘pi bilan {count} kishi. U siz tanlagan muddat davomida yoki bekor qilguningizcha ishlaydi.",
+  "link.explainChoose_other": "Havolasi bor har kim qo‘ng‘iroqqa qo‘shilishi mumkin, bir vaqtda ko‘pi bilan {count} kishi. U siz tanlagan muddat davomida yoki bekor qilguningizcha ishlaydi.",
+  "link.lasts": "Amal qilish muddati",
+  "link.lastsDay": "1 kun",
+  "link.lastsWeek": "1 hafta",
+  "link.lastsUntil": "Sanagacha",
+  "link.lastsScheduled": "Nimani tanlamang, havola qo‘ng‘iroqdan keyin yana bir necha soat ishlaydi.",
+  "link.schedule": "Qo‘ng‘iroqni rejalashtirish",
+  "link.scheduleSub": "Boshlanish vaqtini belgilang. Sizga eslatma keladi, havolasi bor har kim esa uni o‘z kalendariga qo‘sha oladi.",
+  "link.remindLabel": "Menga eslatish",
+  "link.startPast": "Bu vaqt o‘tib ketgan. Keyingisini tanlang.",
+  "link.createScheduled": "Rejalashtirilgan havola yaratish",
+  "link.statusStopped": "Muddati tugadi. U endi ishlamaydi.",
+  "link.statusWorksOn_one": "{date}, {time} gacha ishlaydi, ko‘pi bilan {count} kishi",
+  "link.statusWorksOn_other": "{date}, {time} gacha ishlaydi, ko‘pi bilan {count} kishi",
+  "link.detailWorksOn": "{date} gacha ishlaydi",
+  "link.detailStarts": "{when} boshlanadi",
+  "link.startsAt": "Qo‘ng‘iroq boshlanadi",
+  "link.startedAt": "Qo‘ng‘iroq boshlandi",
+  "link.calendarVideo": "{name} bilan Parley video qo‘ng‘irog‘i",
+  "link.calendarVoice": "{name} bilan Parley ovozli qo‘ng‘irog‘i",
+  "link.calendarVideoMine": "Parley video qo‘ng‘irog‘i",
+  "link.calendarVoiceMine": "Parley ovozli qo‘ng‘irog‘i",
+  "link.calendarNote": "Vaqti kelganda qo‘ng‘iroq havolasi orqali qo‘shiling.",
+  "link.calendarPrivacy": "Kalendarga qo‘shish qo‘ng‘iroq vaqtini va, agar bu qurilmada bo‘lsa, havolasini siz tanlagan kalendarga yuboradi. Eslatma Parley’da qoladi, faqat o‘z qurilmalaringiz uchun shifrlangan.",
+  "link.remindVideo": "{name} video qo‘ng‘irog‘i",
+  "link.remindVoice": "{name} ovozli qo‘ng‘irog‘i",
+  "link.remindMineVideo": "Sizning video qo‘ng‘irog‘ingiz",
+  "link.remindMineVoice": "Sizning ovozli qo‘ng‘irog‘ingiz",
+  "lobby.noteVoiceOn": "Mikrofoningiz yoqilgan holda qo‘shilasiz. Havola {date}, {time} gacha ishlaydi.",
+  "lobby.noteVideoOn": "Mikrofon va kamerangiz yoqilgan holda qo‘shilasiz. Havola {date}, {time} gacha ishlaydi.",
+  "lobby.expiredAny": "Bu havola ishlamay qoldi. {name} dan yangisini so‘rang.",
+  "lobby.expiredAnyAnon": "Bu havola ishlamay qoldi. Yuborgan odamdan yangisini so‘rang.",
+  "lobby.startsTitle": "Qo‘ng‘iroq boshlanadi",
+  "lobby.startsSoon": "Hozir qo‘shilib, boshqalarni kutishingiz mumkin.",
+  "lobby.locked": "{name} bu qo‘ng‘iroqni qulfladi. Hozir yangi hech kim qo‘shila olmaydi.",
+  "lobby.joinNow": "Hozir qo‘shilish",
   "link.create": "Havola yaratish",
   "link.creating": "Yaratilmoqda…",
   "link.copied": "Havola nusxalandi",
@@ -539,62 +597,4 @@ export const uz: Translation<typeof en> = {
   "native.ongoingVoice": "Davom etayotgan ovozli qo‘ng‘iroq",
   "native.ongoingVideo": "Davom etayotgan video qo‘ng‘iroq",
   "native.channel": "Davom etayotgan qo‘ng‘iroqlar",
-  "notice.loweredYou": "{name} lowered your hand", // en
-  "notice.loweredYouLine": "Lowered your hand", // en
-  "request.admitAll_one": "Let {count} in", // en
-  "request.admitAll_other": "Let all {count} in", // en
-  "request.admitted_one": "Let {count} person in", // en
-  "request.admitted_other": "Let {count} people in", // en
-  "lock.title": "Lock this call", // en
-  "lock.sub": "Nobody new can join or ask to join. People waiting can still be let in.", // en
-  "lock.on": "Call locked", // en
-  "lock.onLine": "Nobody new can join", // en
-  "lock.unlock": "Unlock", // en
-  "lock.done": "Call locked. Nobody new can join.", // en
-  "lock.undone": "Call unlocked", // en
-  "guestCheck.open": "Check name", // en
-  "guestCheck.openName": "Check {name}’s name", // en
-  "guestCheck.title": "Check {name}", // en
-  "guestCheck.typed": "Name they typed", // en
-  "guestCheck.none": "Guests have no Parley account, so nobody has checked this name. Let them in if you know who they are.", // en
-  "guestCheck.lookalike": "This looks like {contact}, someone you know on Parley. They would join with their own account, not as a guest. Check with them before you let this person in.", // en
-  "guestCheck.mixed": "This name mixes letters from different alphabets, which can make one name look like another.", // en
-  "link.explainChoose_one": "Anyone who has the link can join the call, up to {count} person at a time. It works for as long as you choose, or until you revoke it.", // en
-  "link.explainChoose_other": "Anyone who has the link can join the call, up to {count} people at a time. It works for as long as you choose, or until you revoke it.", // en
-  "link.lasts": "Works for", // en
-  "link.lastsDay": "1 day", // en
-  "link.lastsWeek": "1 week", // en
-  "link.lastsUntil": "Until a date", // en
-  "link.lastsScheduled": "It keeps working until a few hours after the call, whatever you pick.", // en
-  "link.schedule": "Schedule the call", // en
-  "link.scheduleSub": "Set when it starts. You get a reminder, and anyone with the link can add it to their calendar.", // en
-  "link.remindLabel": "Remind me", // en
-  "link.startPast": "That time has passed. Pick a later one.", // en
-  "link.createScheduled": "Create scheduled link", // en
-  "link.statusStopped": "Expired. It doesn’t work anymore.", // en
-  "link.statusWorksOn_one": "Works until {date}, {time}, up to {count} person", // en
-  "link.statusWorksOn_other": "Works until {date}, {time}, up to {count} people", // en
-  "link.detailWorksOn": "works until {date}", // en
-  "link.detailStarts": "starts {when}", // en
-  "link.startsAt": "Call starts", // en
-  "link.startedAt": "Call started", // en
-  "link.calendarVideo": "Parley video call with {name}", // en
-  "link.calendarVoice": "Parley voice call with {name}", // en
-  "link.calendarVideoMine": "Parley video call", // en
-  "link.calendarVoiceMine": "Parley voice call", // en
-  "link.calendarNote": "Join from the call link when it’s time.", // en
-  "link.calendarPrivacy": "Add to calendar sends the call’s time, and its link when this device has it, to the calendar you pick. The reminder stays in Parley, sealed for your own devices.", // en
-  "link.remindVideo": "{name}’s video call", // en
-  "link.remindVoice": "{name}’s voice call", // en
-  "link.remindMineVideo": "Your video call", // en
-  "link.remindMineVoice": "Your voice call", // en
-  "lobby.noteVoiceOn": "You’ll join with your microphone on. The link works until {date}, {time}.", // en
-  "lobby.noteVideoOn": "You’ll join with your microphone and camera on. The link works until {date}, {time}.", // en
-  "lobby.expiredAny": "This link has stopped working. Ask {name} for a new one.", // en
-  "lobby.expiredAnyAnon": "This link has stopped working. Ask whoever sent it for a new one.", // en
-  "lobby.startsTitle": "Call starts", // en
-  "lobby.startsSoon": "You can join now and wait for the others.", // en
-  "lobby.locked": "{name} has locked this call. Nobody new can join right now.", // en
-  "lobby.joinNow": "Join now", // en
-  "pip.close": "Close picture in picture", // en
 };

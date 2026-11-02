@@ -81,6 +81,8 @@ export const sr: Translation<typeof en> = {
   "notice.left": "{name} odlazi",
   "notice.hand": "{name} diže ruku",
   "notice.mutedYou": "{name} vam isključuje mikrofon",
+  "notice.loweredYou": "{name} spušta vašu ruku",
+  "notice.loweredYouLine": "Spušta vašu ruku",
   "tile.mute": "Isključi mikrofon: {name}",
   "tile.message": "Poruka za: {name}",
   "participants.open": "Učesnici",
@@ -187,6 +189,26 @@ export const sr: Translation<typeof en> = {
   "request.approveName": "Pusti: {name}",
   "request.denyName": "Ne puštaj: {name}",
   "request.approveAll": "Odobri sve",
+  "request.admitAll_one": "Pusti unutra: {count}",
+  "request.admitAll_other": "Pusti sve unutra: {count}",
+  "request.admitAll_few": "Pusti sve unutra: {count}",
+  "request.admitted_one": "Pušteno unutra: {count}",
+  "request.admitted_other": "Pušteno unutra: {count}",
+  "request.admitted_few": "Pušteno unutra: {count}",
+  "lock.title": "Zaključaj ovaj poziv",
+  "lock.sub": "Niko novi ne može da se pridruži niti da zatraži pridruživanje. Oni koji čekaju i dalje mogu biti pušteni.",
+  "lock.on": "Poziv je zaključan",
+  "lock.onLine": "Niko novi ne može da se pridruži",
+  "lock.unlock": "Otključaj",
+  "lock.done": "Poziv je zaključan. Niko novi ne može da se pridruži.",
+  "lock.undone": "Poziv je otključan",
+  "guestCheck.open": "Proveri ime",
+  "guestCheck.openName": "Proveri ime korisnika {name}",
+  "guestCheck.title": "Provera: {name}",
+  "guestCheck.typed": "Ime koje su uneli",
+  "guestCheck.none": "Gosti nemaju Parley nalog, pa niko nije proverio ovo ime. Pustite ih ako znate ko su.",
+  "guestCheck.lookalike": "Ovo liči na kontakt {contact} koji imate na Parleyju. Kontakti se pridružuju sa sopstvenim nalogom, a ne kao gosti. Proverite sa tim kontaktom pre nego što pustite ovu osobu.",
+  "guestCheck.mixed": "Ovo ime meša slova iz različitih pisama, zbog čega jedno ime može da liči na drugo.",
   "request.more_one": "Još {count} čeka",
   "request.more_other": "Još {count} čeka",
   "request.more_few": "Još {count} čekaju",
@@ -261,6 +283,7 @@ export const sr: Translation<typeof en> = {
   "control.speakerOn": "Uključi zvučnik",
   "control.speakerOff": "Isključi zvučnik",
   "control.pip": "Slika u slici",
+  "pip.close": "Zatvori „Sliku u slici“",
   "control.shareScreen": "Deli ekran",
   "control.stopSharing": "Prestanite da delite",
   "control.cancel": "Otkaži poziv",
@@ -292,6 +315,45 @@ export const sr: Translation<typeof en> = {
   "link.explain_one": "Svako ko je prijavljen na Parley i ima vezu može da se pridruži pozivu, najviše {count} osoba istovremeno. Veza važi 24 sata ili dok je ne opozovete.",
   "link.explain_other": "Svako ko je prijavljen na Parley i ima vezu može da se pridruži pozivu, najviše {count} osoba istovremeno. Veza važi 24 sata ili dok je ne opozovete.",
   "link.explain_few": "Svako ko je prijavljen na Parley i ima vezu može da se pridruži pozivu, najviše {count} osobe istovremeno. Veza važi 24 sata ili dok je ne opozovete.",
+  "link.explainChoose_one": "Svako ko ima vezu može da se pridruži pozivu, do {count} osobe istovremeno. Važi onoliko dugo koliko izaberete ili dok je ne opozovete.",
+  "link.explainChoose_other": "Svako ko ima vezu može da se pridruži pozivu, do {count} osoba istovremeno. Važi onoliko dugo koliko izaberete ili dok je ne opozovete.",
+  "link.explainChoose_few": "Svako ko ima vezu može da se pridruži pozivu, do {count} osobe istovremeno. Važi onoliko dugo koliko izaberete ili dok je ne opozovete.",
+  "link.lasts": "Važi",
+  "link.lastsDay": "1 dan",
+  "link.lastsWeek": "1 nedelja",
+  "link.lastsUntil": "Do datuma",
+  "link.lastsScheduled": "Nastavlja da radi još nekoliko sati posle poziva, bez obzira na vaš izbor.",
+  "link.schedule": "Zakaži poziv",
+  "link.scheduleSub": "Podesite kada počinje. Dobijate podsetnik, a svako ko ima vezu može da ga doda u svoj kalendar.",
+  "link.remindLabel": "Podseti me",
+  "link.startPast": "To vreme je prošlo. Izaberite kasnije.",
+  "link.createScheduled": "Napravi zakazanu vezu",
+  "link.statusStopped": "Isteklo. Više ne radi.",
+  "link.statusWorksOn_one": "Važi do {date}, {time}, do {count} osobe",
+  "link.statusWorksOn_other": "Važi do {date}, {time}, do {count} osoba",
+  "link.statusWorksOn_few": "Važi do {date}, {time}, do {count} osobe",
+  "link.detailWorksOn": "važi do {date}",
+  "link.detailStarts": "počinje {when}",
+  "link.startsAt": "Poziv počinje",
+  "link.startedAt": "Poziv je počeo",
+  "link.calendarVideo": "Parley video poziv sa korisnikom {name}",
+  "link.calendarVoice": "Parley glasovni poziv sa korisnikom {name}",
+  "link.calendarVideoMine": "Parley video poziv",
+  "link.calendarVoiceMine": "Parley glasovni poziv",
+  "link.calendarNote": "Pridružite se preko veze za poziv kad dođe vreme.",
+  "link.calendarPrivacy": "„Dodaj u kalendar“ šalje vreme poziva i njegovu vezu, kad je ovaj uređaj ima, u kalendar koji izaberete. Podsetnik ostaje u Parleyju, šifrovan za vaše uređaje.",
+  "link.remindVideo": "Video poziv sa korisnikom {name}",
+  "link.remindVoice": "Glasovni poziv sa korisnikom {name}",
+  "link.remindMineVideo": "Vaš video poziv",
+  "link.remindMineVoice": "Vaš glasovni poziv",
+  "lobby.noteVoiceOn": "Pridružićete se sa uključenim mikrofonom. Veza važi do {date}, {time}.",
+  "lobby.noteVideoOn": "Pridružićete se sa uključenim mikrofonom i kamerom. Veza važi do {date}, {time}.",
+  "lobby.expiredAny": "Ova veza više ne radi. Zatražite novu od korisnika {name}.",
+  "lobby.expiredAnyAnon": "Ova veza više ne radi. Zatražite novu od osobe koja ju je poslala.",
+  "lobby.startsTitle": "Poziv počinje",
+  "lobby.startsSoon": "Možete se pridružiti sada i sačekati ostale.",
+  "lobby.locked": "{name} je zaključao/zaključala ovaj poziv. Niko novi sada ne može da se pridruži.",
+  "lobby.joinNow": "Pridruži se sada",
   "link.create": "Napravi vezu",
   "link.creating": "Pravi se…",
   "link.copied": "Veza je kopirana",
@@ -553,62 +615,4 @@ export const sr: Translation<typeof en> = {
   "native.ongoingVoice": "Glasovni poziv je u toku",
   "native.ongoingVideo": "Video poziv je u toku",
   "native.channel": "Pozivi u toku",
-  "notice.loweredYou": "{name} lowered your hand", // en
-  "notice.loweredYouLine": "Lowered your hand", // en
-  "request.admitAll_one": "Let {count} in", // en
-  "request.admitAll_other": "Let all {count} in", // en
-  "request.admitted_one": "Let {count} person in", // en
-  "request.admitted_other": "Let {count} people in", // en
-  "lock.title": "Lock this call", // en
-  "lock.sub": "Nobody new can join or ask to join. People waiting can still be let in.", // en
-  "lock.on": "Call locked", // en
-  "lock.onLine": "Nobody new can join", // en
-  "lock.unlock": "Unlock", // en
-  "lock.done": "Call locked. Nobody new can join.", // en
-  "lock.undone": "Call unlocked", // en
-  "guestCheck.open": "Check name", // en
-  "guestCheck.openName": "Check {name}’s name", // en
-  "guestCheck.title": "Check {name}", // en
-  "guestCheck.typed": "Name they typed", // en
-  "guestCheck.none": "Guests have no Parley account, so nobody has checked this name. Let them in if you know who they are.", // en
-  "guestCheck.lookalike": "This looks like {contact}, someone you know on Parley. They would join with their own account, not as a guest. Check with them before you let this person in.", // en
-  "guestCheck.mixed": "This name mixes letters from different alphabets, which can make one name look like another.", // en
-  "link.explainChoose_one": "Anyone who has the link can join the call, up to {count} person at a time. It works for as long as you choose, or until you revoke it.", // en
-  "link.explainChoose_other": "Anyone who has the link can join the call, up to {count} people at a time. It works for as long as you choose, or until you revoke it.", // en
-  "link.lasts": "Works for", // en
-  "link.lastsDay": "1 day", // en
-  "link.lastsWeek": "1 week", // en
-  "link.lastsUntil": "Until a date", // en
-  "link.lastsScheduled": "It keeps working until a few hours after the call, whatever you pick.", // en
-  "link.schedule": "Schedule the call", // en
-  "link.scheduleSub": "Set when it starts. You get a reminder, and anyone with the link can add it to their calendar.", // en
-  "link.remindLabel": "Remind me", // en
-  "link.startPast": "That time has passed. Pick a later one.", // en
-  "link.createScheduled": "Create scheduled link", // en
-  "link.statusStopped": "Expired. It doesn’t work anymore.", // en
-  "link.statusWorksOn_one": "Works until {date}, {time}, up to {count} person", // en
-  "link.statusWorksOn_other": "Works until {date}, {time}, up to {count} people", // en
-  "link.detailWorksOn": "works until {date}", // en
-  "link.detailStarts": "starts {when}", // en
-  "link.startsAt": "Call starts", // en
-  "link.startedAt": "Call started", // en
-  "link.calendarVideo": "Parley video call with {name}", // en
-  "link.calendarVoice": "Parley voice call with {name}", // en
-  "link.calendarVideoMine": "Parley video call", // en
-  "link.calendarVoiceMine": "Parley voice call", // en
-  "link.calendarNote": "Join from the call link when it’s time.", // en
-  "link.calendarPrivacy": "Add to calendar sends the call’s time, and its link when this device has it, to the calendar you pick. The reminder stays in Parley, sealed for your own devices.", // en
-  "link.remindVideo": "{name}’s video call", // en
-  "link.remindVoice": "{name}’s voice call", // en
-  "link.remindMineVideo": "Your video call", // en
-  "link.remindMineVoice": "Your voice call", // en
-  "lobby.noteVoiceOn": "You’ll join with your microphone on. The link works until {date}, {time}.", // en
-  "lobby.noteVideoOn": "You’ll join with your microphone and camera on. The link works until {date}, {time}.", // en
-  "lobby.expiredAny": "This link has stopped working. Ask {name} for a new one.", // en
-  "lobby.expiredAnyAnon": "This link has stopped working. Ask whoever sent it for a new one.", // en
-  "lobby.startsTitle": "Call starts", // en
-  "lobby.startsSoon": "You can join now and wait for the others.", // en
-  "lobby.locked": "{name} has locked this call. Nobody new can join right now.", // en
-  "lobby.joinNow": "Join now", // en
-  "pip.close": "Close picture in picture", // en
 };

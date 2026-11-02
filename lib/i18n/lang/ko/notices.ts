@@ -9,6 +9,10 @@ export const ko: Translation<typeof en> = {
   "addedYouTo": "{who}님이 회원님을 추가했습니다.",
   "joinedByLink": "{who}님이 초대 링크로 참여했습니다.",
   "joinedByLinkYou": "초대 링크로 참여했습니다.",
+  "communityAdded": "{who}님이 이 그룹을 “{name}” 커뮤니티에 추가했습니다.",
+  "communityAddedYou": "이 그룹을 “{name}” 커뮤니티에 추가했습니다.",
+  "communityRemoved": "{who}님이 이 그룹을 “{name}” 커뮤니티에서 뺐습니다.",
+  "communityRemovedYou": "이 그룹을 “{name}” 커뮤니티에서 뺐습니다.",
   "left": "{who}님이 나갔습니다.",
   "leftYou": "나갔습니다.",
   "removed": "{who}님이 {them}님을 내보냈습니다.",
@@ -99,8 +103,4 @@ export const ko: Translation<typeof en> = {
   "family.endKeptTeen": "회원님이 감독을 유지하기로 했고, {parent}님에게 전달되었습니다.",
   "family.ended": "{teen}님의 계정 감독이 종료되었습니다. 이제 설정은 본인이 다시 바꿀 수 있습니다.",
   "family.endedTeen": "{parent}님의 감독이 종료되었습니다. 이제 설정은 회원님이 다시 바꿀 수 있습니다.",
-  "communityAdded": "{who} added this group to the community “{name}”", // en
-  "communityAddedYou": "You added this group to the community “{name}”", // en
-  "communityRemoved": "{who} removed this group from the community “{name}”", // en
-  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

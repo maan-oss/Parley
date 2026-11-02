@@ -52,6 +52,9 @@ export const ga: Translation<typeof en> = {
   "meet.translateUnknown": "Níorbh fhéidir le Parley a insint cén teanga ina bhfuil an teachtaireacht seo.",
   "meet.translateNotHere": "Ní féidir leis an ngléas seo teanga na teachtaireachta seo a aistriú go fóill.",
   "network": "Tharla rud éigin mícheart. Seiceáil do nasc agus bain triail eile as.",
+  "accounts.limit": "Tá {max} cuntas ar an ngléas seo cheana. Bain ceann chun ceann eile a chur leis.",
+  "accounts.family": "Ní cheadaíonn rialacha an teaghlaigh cuntais eile ar an ngléas seo.",
+  "accounts.notHere": "Níl an cuntas sin logáilte isteach ar an ngléas seo a thuilleadh.",
   "auth.nameMissing": "Cuir d’ainm leis.",
   "auth.handleInvalid": "Úsáideann ainmneacha úsáideora 3–24 litir, uimhir, poncanna nó íoslínte.",
   "auth.passwordShort": "Úsáid {min} gcarachtar ar a laghad don phasfhocal.",
@@ -130,6 +133,10 @@ export const ga: Translation<typeof en> = {
   "calls.removedFromCall": "Baineadh as an nglao seo thú.",
   "calls.waitApproval": "Ag fanacht go ligfidh an t-óstach isteach thú.",
   "calls.lobbyFull": "Tá an iomarca daoine ag fanacht le dul isteach sa ghlao seo. Bain triail eile as níos déanaí.",
+  "calls.roomLocked": "Tá an glao seo glasáilte ag an óstach. Ní féidir le duine nua teacht isteach ann faoi láthair.",
+  "calls.onlyCreatorLocks": "Ní féidir ach leis an duine a rinne an nasc seo a ghlao a ghlasáil.",
+  "calls.badStart": "Roghnaigh am ón nóiméad seo ar aghaidh, laistigh de dhá bhliain.",
+  "calls.badExpiry": "Roghnaigh dáta nach bhfuil caite.",
   "calls.guestSignedIn": "Tá tú logáilte isteach ar Parley. Téigh isteach le do chuntas ina ionad sin.",
   "calls.guestName": "Clóscríobh d’ainm chun dul isteach.",
   "calls.reasonEmpty": "Abair nó clóscríobh ar dtús cén fáth a bhfuil tú ag glaoch.",
@@ -256,6 +263,13 @@ export const ga: Translation<typeof en> = {
   "media.uploadEmpty": "Tá an comhad sin folamh.",
   "media.uploadFailed": "Níor chríochnaigh an uaslódáil. Seiceáil do nasc agus bain triail eile as.",
   "media.uploadCancelled": "Cealaíodh an uaslódáil.",
+  "media.keptGone": "Níl an comhad seo ar an ngléas seo a thuilleadh, mar sin ní féidir é a sheoladh. Scrios é agus seol arís é.",
+  "media.fileOverLimit": "Files up to {gb} GB.", // en
+  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
+  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
+  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
+  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
+  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
   "media.micDenied": "Ní féidir le Parley do mhicreafón a úsáid. Ceadaigh é don suíomh seo i socruithe do bhrabhsálaí, agus bain triail eile as.",
   "media.micMissing": "Níor aimsíodh micreafón. Ceangail ceann agus bain triail eile as.",
   "media.micUnsupported": "Ní féidir leis an mbrabhsálaí seo fuaim a thaifeadadh anseo. Teastaíonn nasc slán (HTTPS) do theachtaireachtaí gutha.",
@@ -319,6 +333,12 @@ export const ga: Translation<typeof en> = {
   "community.joinFirst": "Téigh isteach sa phobal ar dtús.",
   "community.nameMissing": "Tabhair ainm don phobal.",
   "community.gone": "Níl an pobal sin ann a thuilleadh.",
+  "community.private": "Tá an pobal seo príobháideach. Iarr ar dhuine dá riarthóirí thú a chur leis.",
+  "community.adminsOnly": "Ní féidir ach le riarthóirí an phobail é sin a dhéanamh.",
+  "community.groupGone": "Níl an grúpa sin ann a thuilleadh.",
+  "community.groupAdminOnly": "Is féidir leat grúpaí a bhfuil tú i do riarthóir orthu a chur leis.",
+  "community.inAnother": "Tá an grúpa sin i bpobal eile cheana.",
+  "community.groupsFull": "Is féidir suas le {max} grúpa a choinneáil i bpobal.",
   "broadcast.cantSave": "Ní féidir an liosta craolta sin a shábháil.",
   "broadcast.nameMissing": "Tabhair ainm don liosta craolta.",
   "broadcast.pickSomeone": "Roghnaigh duine amháin ar a laghad.",
@@ -448,27 +468,7 @@ export const ga: Translation<typeof en> = {
   "business.labelsTooMany": "Is féidir suas le {max} lipéad a bheith agat.",
   "business.labelUnavailable": "Níorbh fhéidir an lipéad sin a shábháil. Seiceáil a ainm.",
   "business.quickRepliesInvalid": "Níorbh fhéidir na tapfhreagraí sin a shábháil. Teastaíonn aicearra uathúil agus roinnt focal ó gach ceann acu.",
-  "calls.roomLocked": "The host has locked this call. Nobody new can join it right now.", // en
-  "calls.onlyCreatorLocks": "Only the person who made this link can lock its call.", // en
-  "calls.badStart": "Pick a time from now on, within two years.", // en
-  "calls.badExpiry": "Pick a date that hasn’t passed.", // en
-  "community.private": "This community is private. Ask one of its admins to add you.", // en
-  "community.adminsOnly": "Only the community’s admins can do that.", // en
-  "community.groupGone": "That group no longer exists.", // en
-  "community.groupAdminOnly": "You can add groups you’re an admin of.", // en
-  "community.inAnother": "That group is already in another community.", // en
-  "community.groupsFull": "A community can hold up to {max} groups.", // en
-  "profile.keyChanged": "Your profile changed on another device just now. Try again.", // en
-  "profile.locked": "This device can’t open your profile yet. Open Parley on one of your other devices, then try again.", // en
-  "e2e.keyHeld": "Waiting: their safety number changed. Check it, or choose Send anyway.", // en
-  "accounts.limit": "This device already has {max} accounts. Remove one to add another.", // en
-  "accounts.family": "Family rules don’t allow other accounts on this device.", // en
-  "accounts.notHere": "That account isn’t signed in on this device any more.", // en
-  "media.keptGone": "This file is no longer on this device, so it can’t be sent. Delete it and send it again.", // en
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "profile.keyChanged": "Athraíodh do phróifíl ar ghléas eile díreach anois. Bain triail eile as.",
+  "profile.locked": "Ní féidir leis an ngléas seo do phróifíl a oscailt go fóill. Oscail Parley ar cheann de do ghléasanna eile, ansin bain triail eile as.",
+  "e2e.keyHeld": "Ag fanacht: d’athraigh a n-uimhir shábháilteachta. Seiceáil í, nó roghnaigh Seol ar aon nós.",
 };

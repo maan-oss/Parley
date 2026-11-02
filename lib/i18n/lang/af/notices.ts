@@ -9,6 +9,10 @@ export const af: Translation<typeof en> = {
   "addedYouTo": "{who} het u bygevoeg",
   "joinedByLink": "{who} het deur ’n uitnodigingskakel aangesluit",
   "joinedByLinkYou": "U het deur ’n uitnodigingskakel aangesluit",
+  "communityAdded": "{who} het hierdie groep by die gemeenskap “{name}” gevoeg",
+  "communityAddedYou": "U het hierdie groep by die gemeenskap “{name}” gevoeg",
+  "communityRemoved": "{who} het hierdie groep uit die gemeenskap “{name}” verwyder",
+  "communityRemovedYou": "U het hierdie groep uit die gemeenskap “{name}” verwyder",
   "left": "{who} het verlaat",
   "leftYou": "U het verlaat",
   "removed": "{who} het {them} verwyder",
@@ -99,8 +103,4 @@ export const af: Translation<typeof en> = {
   "family.endKeptTeen": "U het gekies om die toesig te behou, en {parent} is meegedeel",
   "family.ended": "Toesig oor {teen} se rekening het geëindig. Hul instellings is weer hulle s’n om te verander.",
   "family.endedTeen": "Toesig deur {parent} het geëindig. U instellings is weer u s’n om te verander.",
-  "communityAdded": "{who} added this group to the community “{name}”", // en
-  "communityAddedYou": "You added this group to the community “{name}”", // en
-  "communityRemoved": "{who} removed this group from the community “{name}”", // en
-  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

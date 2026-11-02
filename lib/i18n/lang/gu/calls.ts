@@ -81,6 +81,8 @@ export const gu: Translation<typeof en> = {
   "notice.left": "{name} નીકળી ગયા",
   "notice.hand": "{name}એ હાથ ઊંચો કર્યો",
   "notice.mutedYou": "{name}એ તમને મ્યૂટ કર્યા",
+  "notice.loweredYou": "{name} એ તમારો હાથ નીચે કર્યો",
+  "notice.loweredYouLine": "તમારો હાથ નીચે કર્યો",
   "tile.mute": "{name}ને મ્યૂટ કરો",
   "tile.message": "{name}ને મેસેજ કરો",
   "participants.open": "સહભાગીઓ",
@@ -187,6 +189,24 @@ export const gu: Translation<typeof en> = {
   "request.approveName": "{name} ને અંદર આવવા દો",
   "request.denyName": "{name} ને અંદર આવવા ન દો",
   "request.approveAll": "બધાને મંજૂર કરો",
+  "request.admitAll_one": "{count} વ્યક્તિને અંદર આવવા દો",
+  "request.admitAll_other": "બધા {count} ને અંદર આવવા દો",
+  "request.admitted_one": "{count} વ્યક્તિને અંદર આવવા દીધી",
+  "request.admitted_other": "{count} લોકોને અંદર આવવા દીધા",
+  "lock.title": "આ કૉલ લૉક કરો",
+  "lock.sub": "કોઈ નવું જોડાઈ શકતું નથી કે જોડાવાની વિનંતી કરી શકતું નથી. રાહ જોઈ રહેલા લોકોને હજી પણ અંદર આવવા દઈ શકાય છે.",
+  "lock.on": "કૉલ લૉક છે",
+  "lock.onLine": "કોઈ નવું જોડાઈ શકતું નથી",
+  "lock.unlock": "અનલૉક કરો",
+  "lock.done": "કૉલ લૉક થયો. કોઈ નવું જોડાઈ શકતું નથી.",
+  "lock.undone": "કૉલ અનલૉક થયો",
+  "guestCheck.open": "નામ તપાસો",
+  "guestCheck.openName": "{name} નું નામ તપાસો",
+  "guestCheck.title": "{name} ને તપાસો",
+  "guestCheck.typed": "તેમણે લખેલું નામ",
+  "guestCheck.none": "મહેમાનો પાસે Parley એકાઉન્ટ હોતું નથી, એટલે આ નામ કોઈએ તપાસ્યું નથી. તમે જાણતા હો કે તેઓ કોણ છે, તો જ તેમને અંદર આવવા દો.",
+  "guestCheck.lookalike": "આ નામ {contact} જેવું લાગે છે, જેમને તમે Parley પર ઓળખો છો. તેઓ મહેમાન તરીકે નહીં, પોતાના એકાઉન્ટથી જોડાયા હોત. આ વ્યક્તિને અંદર આવવા દેતાં પહેલાં તેમની સાથે વાત કરી લો.",
+  "guestCheck.mixed": "આ નામમાં અલગ અલગ લિપિઓના અક્ષરો ભેળવેલા છે, જેનાથી એક નામ બીજા જેવું દેખાઈ શકે છે.",
   "request.more_one": "વધુ {count} વ્યક્તિ રાહ જોઈ રહી છે",
   "request.more_other": "વધુ {count} લોકો રાહ જોઈ રહ્યા છે",
   "participants.waiting": "જોડાવાની રાહ જોઈ રહ્યા છે",
@@ -260,6 +280,7 @@ export const gu: Translation<typeof en> = {
   "control.speakerOn": "સ્પીકર ચાલુ કરો",
   "control.speakerOff": "સ્પીકર બંધ કરો",
   "control.pip": "પિક્ચર ઇન પિક્ચર",
+  "pip.close": "પિક્ચર-ઇન-પિક્ચર બંધ કરો",
   "control.shareScreen": "સ્ક્રીન શેર કરો",
   "control.stopSharing": "શેર કરવાનું બંધ કરો",
   "control.cancel": "કૉલ રદ કરો",
@@ -290,6 +311,43 @@ export const gu: Translation<typeof en> = {
   "link.voiceTitle": "વૉઇસ કૉલ લિંક",
   "link.explain_one": "Parley પર સાઇન ઇન કરેલી કોઈપણ વ્યક્તિ, જેની પાસે લિંક છે, તે કૉલમાં જોડાઈ શકે છે, એક સમયે વધુમાં વધુ {count} વ્યક્તિ. લિંક 24 કલાક સુધી કામ કરશે, અથવા જ્યાં સુધી તમે તેને રદ ન કરો ત્યાં સુધી.",
   "link.explain_other": "Parley પર સાઇન ઇન કરેલી કોઈપણ વ્યક્તિ, જેની પાસે લિંક છે, તે કૉલમાં જોડાઈ શકે છે, એક સમયે વધુમાં વધુ {count} લોકો. લિંક 24 કલાક સુધી કામ કરશે, અથવા જ્યાં સુધી તમે તેને રદ ન કરો ત્યાં સુધી.",
+  "link.explainChoose_one": "લિંક ધરાવનાર કોઈપણ વ્યક્તિ કૉલમાં જોડાઈ શકે છે, એક સમયે વધુમાં વધુ {count} વ્યક્તિ. તમે જેટલો સમય પસંદ કરો તેટલો સમય અથવા તમે તેને રદ કરો ત્યાં સુધી તે ચાલે છે.",
+  "link.explainChoose_other": "લિંક ધરાવનાર કોઈપણ વ્યક્તિ કૉલમાં જોડાઈ શકે છે, એક સમયે વધુમાં વધુ {count} લોકો. તમે જેટલો સમય પસંદ કરો તેટલો સમય અથવા તમે તેને રદ કરો ત્યાં સુધી તે ચાલે છે.",
+  "link.lasts": "કેટલો સમય ચાલશે",
+  "link.lastsDay": "1 દિવસ",
+  "link.lastsWeek": "1 અઠવાડિયું",
+  "link.lastsUntil": "તારીખ સુધી",
+  "link.lastsScheduled": "તમે ગમે તે પસંદ કરો, તે કૉલ પછી થોડા કલાકો સુધી ચાલુ રહે છે.",
+  "link.schedule": "કૉલ શેડ્યૂલ કરો",
+  "link.scheduleSub": "તે ક્યારે શરૂ થશે તે નક્કી કરો. તમને રિમાઇન્ડર મળશે, અને લિંક ધરાવનાર કોઈપણ તેને પોતાના કૅલેન્ડરમાં ઉમેરી શકે છે.",
+  "link.remindLabel": "મને યાદ અપાવો",
+  "link.startPast": "તે સમય વીતી ગયો છે. પછીનો સમય પસંદ કરો.",
+  "link.createScheduled": "શેડ્યૂલ કરેલી લિંક બનાવો",
+  "link.statusStopped": "સમય પૂરો થયો. હવે તે કામ કરતી નથી.",
+  "link.statusWorksOn_one": "{date}, {time} સુધી ચાલશે, વધુમાં વધુ {count} વ્યક્તિ",
+  "link.statusWorksOn_other": "{date}, {time} સુધી ચાલશે, વધુમાં વધુ {count} લોકો",
+  "link.detailWorksOn": "{date} સુધી ચાલશે",
+  "link.detailStarts": "{when} શરૂ થાય છે",
+  "link.startsAt": "કૉલ શરૂ થશે",
+  "link.startedAt": "કૉલ શરૂ થયો",
+  "link.calendarVideo": "{name} સાથે Parley વિડિયો કૉલ",
+  "link.calendarVoice": "{name} સાથે Parley વૉઇસ કૉલ",
+  "link.calendarVideoMine": "Parley વિડિયો કૉલ",
+  "link.calendarVoiceMine": "Parley વૉઇસ કૉલ",
+  "link.calendarNote": "સમય થાય ત્યારે કૉલ લિંકથી જોડાઓ.",
+  "link.calendarPrivacy": "કૅલેન્ડરમાં ઉમેરવાથી કૉલનો સમય, અને આ ડિવાઇસ પાસે લિંક હોય તો તે પણ, તમે પસંદ કરેલા કૅલેન્ડરને મોકલાય છે. રિમાઇન્ડર Parley માં જ રહે છે, તમારા પોતાના ડિવાઇસ માટે એન્ક્રિપ્ટેડ.",
+  "link.remindVideo": "{name} નો વિડિયો કૉલ",
+  "link.remindVoice": "{name} નો વૉઇસ કૉલ",
+  "link.remindMineVideo": "તમારો વિડિયો કૉલ",
+  "link.remindMineVoice": "તમારો વૉઇસ કૉલ",
+  "lobby.noteVoiceOn": "તમે માઇક્રોફોન ચાલુ રાખીને જોડાશો. લિંક {date}, {time} સુધી કામ કરે છે.",
+  "lobby.noteVideoOn": "તમે માઇક્રોફોન અને કૅમેરા ચાલુ રાખીને જોડાશો. લિંક {date}, {time} સુધી કામ કરે છે.",
+  "lobby.expiredAny": "આ લિંક હવે કામ કરતી નથી. {name} પાસે નવી લિંક માગો.",
+  "lobby.expiredAnyAnon": "આ લિંક હવે કામ કરતી નથી. જેમણે મોકલી હોય તેમની પાસે નવી લિંક માગો.",
+  "lobby.startsTitle": "કૉલ શરૂ થશે",
+  "lobby.startsSoon": "તમે હમણાં જોડાઈને બીજાની રાહ જોઈ શકો છો.",
+  "lobby.locked": "{name} એ આ કૉલ લૉક કર્યો છે. અત્યારે કોઈ નવું જોડાઈ શકતું નથી.",
+  "lobby.joinNow": "હમણાં જોડાઓ",
   "link.create": "લિંક બનાવો",
   "link.creating": "બનાવી રહ્યા છીએ…",
   "link.copied": "લિંક કૉપી થઈ ગઈ",
@@ -539,62 +597,4 @@ export const gu: Translation<typeof en> = {
   "native.ongoingVoice": "ચાલુ વૉઇસ કૉલ",
   "native.ongoingVideo": "ચાલુ વીડિયો કૉલ",
   "native.channel": "ચાલુ કૉલ",
-  "notice.loweredYou": "{name} lowered your hand", // en
-  "notice.loweredYouLine": "Lowered your hand", // en
-  "request.admitAll_one": "Let {count} in", // en
-  "request.admitAll_other": "Let all {count} in", // en
-  "request.admitted_one": "Let {count} person in", // en
-  "request.admitted_other": "Let {count} people in", // en
-  "lock.title": "Lock this call", // en
-  "lock.sub": "Nobody new can join or ask to join. People waiting can still be let in.", // en
-  "lock.on": "Call locked", // en
-  "lock.onLine": "Nobody new can join", // en
-  "lock.unlock": "Unlock", // en
-  "lock.done": "Call locked. Nobody new can join.", // en
-  "lock.undone": "Call unlocked", // en
-  "guestCheck.open": "Check name", // en
-  "guestCheck.openName": "Check {name}’s name", // en
-  "guestCheck.title": "Check {name}", // en
-  "guestCheck.typed": "Name they typed", // en
-  "guestCheck.none": "Guests have no Parley account, so nobody has checked this name. Let them in if you know who they are.", // en
-  "guestCheck.lookalike": "This looks like {contact}, someone you know on Parley. They would join with their own account, not as a guest. Check with them before you let this person in.", // en
-  "guestCheck.mixed": "This name mixes letters from different alphabets, which can make one name look like another.", // en
-  "link.explainChoose_one": "Anyone who has the link can join the call, up to {count} person at a time. It works for as long as you choose, or until you revoke it.", // en
-  "link.explainChoose_other": "Anyone who has the link can join the call, up to {count} people at a time. It works for as long as you choose, or until you revoke it.", // en
-  "link.lasts": "Works for", // en
-  "link.lastsDay": "1 day", // en
-  "link.lastsWeek": "1 week", // en
-  "link.lastsUntil": "Until a date", // en
-  "link.lastsScheduled": "It keeps working until a few hours after the call, whatever you pick.", // en
-  "link.schedule": "Schedule the call", // en
-  "link.scheduleSub": "Set when it starts. You get a reminder, and anyone with the link can add it to their calendar.", // en
-  "link.remindLabel": "Remind me", // en
-  "link.startPast": "That time has passed. Pick a later one.", // en
-  "link.createScheduled": "Create scheduled link", // en
-  "link.statusStopped": "Expired. It doesn’t work anymore.", // en
-  "link.statusWorksOn_one": "Works until {date}, {time}, up to {count} person", // en
-  "link.statusWorksOn_other": "Works until {date}, {time}, up to {count} people", // en
-  "link.detailWorksOn": "works until {date}", // en
-  "link.detailStarts": "starts {when}", // en
-  "link.startsAt": "Call starts", // en
-  "link.startedAt": "Call started", // en
-  "link.calendarVideo": "Parley video call with {name}", // en
-  "link.calendarVoice": "Parley voice call with {name}", // en
-  "link.calendarVideoMine": "Parley video call", // en
-  "link.calendarVoiceMine": "Parley voice call", // en
-  "link.calendarNote": "Join from the call link when it’s time.", // en
-  "link.calendarPrivacy": "Add to calendar sends the call’s time, and its link when this device has it, to the calendar you pick. The reminder stays in Parley, sealed for your own devices.", // en
-  "link.remindVideo": "{name}’s video call", // en
-  "link.remindVoice": "{name}’s voice call", // en
-  "link.remindMineVideo": "Your video call", // en
-  "link.remindMineVoice": "Your voice call", // en
-  "lobby.noteVoiceOn": "You’ll join with your microphone on. The link works until {date}, {time}.", // en
-  "lobby.noteVideoOn": "You’ll join with your microphone and camera on. The link works until {date}, {time}.", // en
-  "lobby.expiredAny": "This link has stopped working. Ask {name} for a new one.", // en
-  "lobby.expiredAnyAnon": "This link has stopped working. Ask whoever sent it for a new one.", // en
-  "lobby.startsTitle": "Call starts", // en
-  "lobby.startsSoon": "You can join now and wait for the others.", // en
-  "lobby.locked": "{name} has locked this call. Nobody new can join right now.", // en
-  "lobby.joinNow": "Join now", // en
-  "pip.close": "Close picture in picture", // en
 };

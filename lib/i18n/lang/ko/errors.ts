@@ -52,6 +52,9 @@ export const ko: Translation<typeof en> = {
   "meet.translateUnknown": "이 메시지가 어떤 언어인지 Parley가 알아내지 못했어요.",
   "meet.translateNotHere": "이 기기에서는 아직 이 메시지의 언어를 번역할 수 없어요.",
   "network": "문제가 생겼어요. 연결을 확인하고 다시 시도하세요.",
+  "accounts.limit": "이 기기에는 이미 계정이 {max}개 있어요. 다른 계정을 추가하려면 하나를 삭제하세요.",
+  "accounts.family": "가족 규칙에 따라 이 기기에서는 다른 계정을 사용할 수 없어요.",
+  "accounts.notHere": "그 계정은 이 기기에서 더 이상 로그인되어 있지 않아요.",
   "auth.nameMissing": "이름을 입력하세요.",
   "auth.handleInvalid": "사용자 이름은 영문자, 숫자, 점(.), 밑줄(_)을 사용해 3~24자로 입력하세요.",
   "auth.passwordShort": "비밀번호는 {min}자 이상으로 입력하세요.",
@@ -127,6 +130,10 @@ export const ko: Translation<typeof en> = {
   "calls.removedFromCall": "이 통화에서 내보내졌어요.",
   "calls.waitApproval": "호스트가 입장을 수락하기를 기다리는 중이에요.",
   "calls.lobbyFull": "이 통화에 참여하려고 기다리는 사람이 너무 많아요. 나중에 다시 시도하세요.",
+  "calls.roomLocked": "호스트가 이 통화를 잠갔어요. 지금은 새로운 사람이 참여할 수 없어요.",
+  "calls.onlyCreatorLocks": "통화는 이 링크를 만든 사람만 잠글 수 있어요.",
+  "calls.badStart": "지금부터 2년 이내의 시간을 선택하세요.",
+  "calls.badExpiry": "지나지 않은 날짜를 선택하세요.",
   "calls.guestSignedIn": "Parley에 로그인되어 있어요. 대신 계정으로 참여하세요.",
   "calls.guestName": "참여하려면 이름을 입력하세요.",
   "calls.reasonEmpty": "먼저 전화한 이유를 말하거나 입력하세요.",
@@ -253,6 +260,13 @@ export const ko: Translation<typeof en> = {
   "media.uploadEmpty": "그 파일은 비어 있어요.",
   "media.uploadFailed": "업로드가 끝나지 않았어요. 연결을 확인하고 다시 시도하세요.",
   "media.uploadCancelled": "업로드를 취소했어요.",
+  "media.keptGone": "이 파일이 더 이상 이 기기에 없어서 보낼 수 없어요. 삭제한 뒤 다시 보내세요.",
+  "media.fileOverLimit": "Files up to {gb} GB.", // en
+  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
+  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
+  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
+  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
+  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
   "media.micDenied": "Parley가 마이크를 사용할 수 없어요. 브라우저 설정에서 이 사이트의 마이크를 허용한 뒤 다시 시도하세요.",
   "media.micMissing": "마이크를 찾을 수 없어요. 마이크를 연결한 뒤 다시 시도하세요.",
   "media.micUnsupported": "이 브라우저에서는 여기서 오디오를 녹음할 수 없어요. 음성 메시지는 보안(HTTPS) 연결이 필요해요.",
@@ -316,6 +330,12 @@ export const ko: Translation<typeof en> = {
   "community.joinFirst": "먼저 커뮤니티에 참여하세요.",
   "community.nameMissing": "커뮤니티 이름을 입력하세요.",
   "community.gone": "그 커뮤니티는 더 이상 없어요.",
+  "community.private": "비공개 커뮤니티예요. 관리자에게 추가해 달라고 요청하세요.",
+  "community.adminsOnly": "커뮤니티 관리자만 할 수 있어요.",
+  "community.groupGone": "그 그룹은 더 이상 없어요.",
+  "community.groupAdminOnly": "내가 관리자인 그룹만 추가할 수 있어요.",
+  "community.inAnother": "그 그룹은 이미 다른 커뮤니티에 있어요.",
+  "community.groupsFull": "커뮤니티 하나에는 그룹을 최대 {max}개까지 넣을 수 있어요.",
   "broadcast.cantSave": "그 브로드캐스트 목록을 저장할 수 없어요.",
   "broadcast.nameMissing": "브로드캐스트 목록 이름을 입력하세요.",
   "broadcast.pickSomeone": "한 명 이상 선택하세요.",
@@ -433,27 +453,7 @@ export const ko: Translation<typeof en> = {
   "business.labelsTooMany": "라벨은 최대 {max}개까지 만들 수 있어요.",
   "business.labelUnavailable": "그 라벨을 저장하지 못했어요. 이름을 확인하세요.",
   "business.quickRepliesInvalid": "빠른 답장을 저장하지 못했어요. 각 답장에는 다른 것과 겹치지 않는 단축키와 내용이 필요해요.",
-  "calls.roomLocked": "The host has locked this call. Nobody new can join it right now.", // en
-  "calls.onlyCreatorLocks": "Only the person who made this link can lock its call.", // en
-  "calls.badStart": "Pick a time from now on, within two years.", // en
-  "calls.badExpiry": "Pick a date that hasn’t passed.", // en
-  "community.private": "This community is private. Ask one of its admins to add you.", // en
-  "community.adminsOnly": "Only the community’s admins can do that.", // en
-  "community.groupGone": "That group no longer exists.", // en
-  "community.groupAdminOnly": "You can add groups you’re an admin of.", // en
-  "community.inAnother": "That group is already in another community.", // en
-  "community.groupsFull": "A community can hold up to {max} groups.", // en
-  "profile.keyChanged": "Your profile changed on another device just now. Try again.", // en
-  "profile.locked": "This device can’t open your profile yet. Open Parley on one of your other devices, then try again.", // en
-  "e2e.keyHeld": "Waiting: their safety number changed. Check it, or choose Send anyway.", // en
-  "accounts.limit": "This device already has {max} accounts. Remove one to add another.", // en
-  "accounts.family": "Family rules don’t allow other accounts on this device.", // en
-  "accounts.notHere": "That account isn’t signed in on this device any more.", // en
-  "media.keptGone": "This file is no longer on this device, so it can’t be sent. Delete it and send it again.", // en
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "profile.keyChanged": "방금 다른 기기에서 프로필이 바뀌었어요. 다시 시도하세요.",
+  "profile.locked": "이 기기에서는 아직 프로필을 열 수 없어요. 다른 기기 중 하나에서 Parley를 연 다음 다시 시도하세요.",
+  "e2e.keyHeld": "대기 중: 상대의 보안 번호가 바뀌었어요. 확인하거나 “그래도 보내기”를 선택하세요.",
 };

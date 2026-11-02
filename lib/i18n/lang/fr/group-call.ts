@@ -52,35 +52,37 @@ export const fr: Translation<typeof en> = {
   "voiceChat.react": "Réagir",
   "voiceChat.reactWith": "Réagir avec {emoji}",
   "voiceChat.noMic": "Parley a besoin de votre micro pour rejoindre la discussion vocale.",
-  "voiceChat.noMicListen": "Parley couldn’t open your microphone. You’re still listening.", // en
-  "voiceChat.listen": "Listen", // en
-  "voiceChat.listenLabel": "Listen to the voice chat, with your microphone off", // en
-  "voiceChat.listening": "Listening · your microphone is off", // en
+  "voiceChat.noMicListen": "Parley n’a pas pu ouvrir votre micro. Vous écoutez toujours.",
+  "voiceChat.listen": "Écouter",
+  "voiceChat.listenLabel": "Écouter la discussion vocale, micro coupé",
+  "voiceChat.listening": "À l’écoute · votre micro est coupé",
   "voiceChat.admin": "Admin", // en
-  "voiceChat.personLabel": "{name}: what you can do", // en
-  "voiceChat.handPlace": "Hand raised, number {count} in line", // en
-  "voiceChat.handFirst": "Hand raised · next to speak", // en
-  "voiceChat.handLater_one": "Hand raised · {count} person before them", // en
-  "voiceChat.handLater_other": "Hand raised · {count} people before them", // en
-  "voiceChat.canSpeak": "Microphone on", // en
-  "voiceChat.next": "Next to speak", // en
-  "voiceChat.justNow": "Just now", // en
-  "voiceChat.handsUp_one": "{count} hand up", // en
-  "voiceChat.handsUp_other": "{count} hands up", // en
-  "voiceChat.invite": "Invite to speak", // en
-  "voiceChat.inviteName": "Invite {name} to speak", // en
-  "voiceChat.inviteSub": "They’re asked. Their microphone stays off until they choose.", // en
-  "voiceChat.invited": "Asked {name} to speak", // en
-  "voiceChat.lower": "Lower hand", // en
-  "voiceChat.lowerName": "Lower {name}’s hand", // en
-  "voiceChat.askTitle": "{name} invites you to speak", // en
-  "voiceChat.askNotNow": "Not now", // en
-  "voiceChat.askUnmute": "Unmute", // en
-  "voiceChat.captions": "Live captions", // en
-  "voiceChat.captionsOn": "Turn on live captions", // en
-  "voiceChat.captionsOff": "Turn off live captions", // en
-  "voiceChat.captionsPreparing": "Getting captions ready on this device…", // en
-  "voiceChat.captionsWaiting": "What people say will show here.", // en
-  "voiceChat.captionsNote": "Written on this device. The call’s audio isn’t sent anywhere.", // en
-  "voiceChat.captionsUnavailable": "Live captions aren’t available in your language on this device.", // en
+  "voiceChat.personLabel": "{name} : ce que vous pouvez faire",
+  "voiceChat.handPlace": "Main levée, numéro {count} dans la file",
+  "voiceChat.handFirst": "Main levée · prend la parole ensuite",
+  "voiceChat.handLater_one": "Main levée · {count} personne avant",
+  "voiceChat.handLater_other": "Main levée · {count} personnes avant",
+  "voiceChat.handLater_many": "Main levée · {count} de personnes avant",
+  "voiceChat.canSpeak": "Micro activé",
+  "voiceChat.next": "Prend la parole ensuite",
+  "voiceChat.justNow": "À l’instant",
+  "voiceChat.handsUp_one": "{count} main levée",
+  "voiceChat.handsUp_other": "{count} mains levées",
+  "voiceChat.handsUp_many": "{count} de mains levées",
+  "voiceChat.invite": "Inviter à parler",
+  "voiceChat.inviteName": "Inviter {name} à parler",
+  "voiceChat.inviteSub": "La demande lui est envoyée. Son micro reste coupé jusqu’à ce qu’elle choisisse de l’activer.",
+  "voiceChat.invited": "{name} invité(e) à parler",
+  "voiceChat.lower": "Baisser la main",
+  "voiceChat.lowerName": "Baisser la main de {name}",
+  "voiceChat.askTitle": "{name} vous invite à parler",
+  "voiceChat.askNotNow": "Pas maintenant",
+  "voiceChat.askUnmute": "Réactiver le micro",
+  "voiceChat.captions": "Sous-titres en direct",
+  "voiceChat.captionsOn": "Activer les sous-titres en direct",
+  "voiceChat.captionsOff": "Désactiver les sous-titres en direct",
+  "voiceChat.captionsPreparing": "Préparation des sous-titres sur cet appareil…",
+  "voiceChat.captionsWaiting": "Ce que disent les gens s’affichera ici.",
+  "voiceChat.captionsNote": "Écrits sur cet appareil. L’audio de l’appel n’est envoyé nulle part.",
+  "voiceChat.captionsUnavailable": "Les sous-titres en direct ne sont pas disponibles dans votre langue sur cet appareil.",
 };

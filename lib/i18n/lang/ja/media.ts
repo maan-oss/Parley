@@ -51,6 +51,10 @@ export const ja: Translation<typeof en> = {
   "videoSend.label": "動画を送信",
   "videoSend.preview": "送信する動画",
   "videoSend.close": "この動画を送信しない",
+  "videoSend.gif": "GIF として送信",
+  "videoSend.gifOn": "GIF として送信されます：音なし、ループ再生",
+  "loadGif": "GIF を読み込む",
+  "openGif": "GIF を開く",
   "editor.originalNoEdits": "「オリジナルを送信」では、編集を反映せずに撮影したままの写真を送信します。",
   "editor.addText": "テキストを追加",
   "editor.draw": "描画",
@@ -332,17 +336,13 @@ export const ja: Translation<typeof en> = {
   "scan.reading": "文字を読み取っています…",
   "scan.skipReading": "文字の読み取りをスキップ",
   "viewer.playMotion": "モーションを再生",
-  "videoSend.gif": "Send as GIF", // en
-  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
-  "loadGif": "Load GIF", // en
-  "openGif": "Open GIF", // en
-  "viewer.saveMenu": "Save", // en
-  "viewer.saveMotionVideo": "Save as video", // en
-  "editor.motionLabel": "Send with motion", // en
-  "editor.motionOn": "Motion", // en
-  "editor.motionStill": "Still", // en
-  "editor.motionOnHint": "The few seconds around the photo go with it. Tap to send the photo only.", // en
-  "editor.motionOffHint": "Only the photo goes. Tap to send its motion too.", // en
-  "editor.coverFrame": "Photo from the motion", // en
-  "editor.coverCamera": "The photo the camera took", // en
+  "viewer.saveMenu": "保存",
+  "viewer.saveMotionVideo": "動画として保存",
+  "editor.motionLabel": "モーション付きで送信",
+  "editor.motionOn": "モーション",
+  "editor.motionStill": "静止画",
+  "editor.motionOnHint": "写真の前後の数秒が一緒に送られます。タップすると写真だけを送ります。",
+  "editor.motionOffHint": "写真だけが送られます。タップするとモーションも一緒に送ります。",
+  "editor.coverFrame": "モーションの中の写真",
+  "editor.coverCamera": "カメラが撮影した写真",
 };

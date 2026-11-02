@@ -9,6 +9,10 @@ export const he: Translation<typeof en> = {
   "addedYouTo": "{who} הוסיף/ה אותך",
   "joinedByLink": "{who} הצטרף/ה באמצעות קישור הזמנה",
   "joinedByLinkYou": "הצטרפת באמצעות קישור הזמנה",
+  "communityAdded": "{who} הוסיף/ה את הקבוצה הזו לקהילה “{name}”",
+  "communityAddedYou": "הוספת את הקבוצה הזו לקהילה “{name}”",
+  "communityRemoved": "{who} הסיר/ה את הקבוצה הזו מהקהילה “{name}”",
+  "communityRemovedYou": "הסרת את הקבוצה הזו מהקהילה “{name}”",
   "left": "{who} עזב/ה",
   "leftYou": "עזבת",
   "removed": "{who} הסיר/ה את {them}",
@@ -107,8 +111,4 @@ export const he: Translation<typeof en> = {
   "family.endKeptTeen": "בחרת להמשיך את הפיקוח, ו-{parent} קיבל/ה הודעה",
   "family.ended": "הפיקוח על החשבון של {teen} הסתיים. ההגדרות שלו/ה שוב בשליטתו/ה.",
   "family.endedTeen": "הפיקוח של {parent} הסתיים. ההגדרות שלך שוב בשליטתך.",
-  "communityAdded": "{who} added this group to the community “{name}”", // en
-  "communityAddedYou": "You added this group to the community “{name}”", // en
-  "communityRemoved": "{who} removed this group from the community “{name}”", // en
-  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

@@ -214,6 +214,33 @@ export const ur: Translation<typeof en> = {
   "home.signingOut": "سائن آؤٹ ہو رہا ہے…",
   "home.signOutTitle": "Parley سے سائن آؤٹ کریں؟",
   "home.signOutBody": "یہ براؤزر آپ کی چیٹس اور کیز بھول جائے گا۔ آپ جب چاہیں دوبارہ سائن ان کر سکتے ہیں۔",
+  "home.signOutBodyOthers": "یہ ڈیوائس اس اکاؤنٹ کی چیٹس اور کیز بھول جائے گی۔ یہاں آپ کے دوسرے اکاؤنٹس سائن ان رہیں گے۔",
+  "accounts.title": "اکاؤنٹس",
+  "accounts.switch": "اکاؤنٹ بدلیں",
+  "accounts.switchTo": "اس اکاؤنٹ پر جائیں",
+  "accounts.add": "اکاؤنٹ شامل کریں",
+  "accounts.addSub": "سائن ان کریں یا نیا بنائیں۔ اس ڈیوائس پر زیادہ سے زیادہ {max}، اور یہ اکاؤنٹ سائن ان رہے گا۔",
+  "accounts.addTitle": "اکاؤنٹ شامل کریں",
+  "accounts.inUse": "استعمال میں",
+  "accounts.unread_one": "{count} غیر پڑھا پیغام",
+  "accounts.unread_other": "{count} غیر پڑھے پیغامات",
+  "accounts.othersUnread_one": "آپ کے دوسرے اکاؤنٹس میں {count} غیر پڑھا پیغام",
+  "accounts.othersUnread_other": "آپ کے دوسرے اکاؤنٹس میں {count} غیر پڑھے پیغامات",
+  "accounts.more": "{name} کے لیے مزید",
+  "accounts.remove": "اس ڈیوائس سے ہٹائیں",
+  "accounts.removeTitle": "{name} کو اس ڈیوائس سے ہٹائیں؟",
+  "accounts.removeBody": "یہ ڈیوائس اس کی چیٹس، کیز اور ایپ لاک بھول جاتی ہے، اور اس کے الرٹس یہاں رک جاتے ہیں۔ آپ کی دوسری ڈیوائسز پر کچھ نہیں بدلتا، اور آپ اسے کسی بھی وقت دوبارہ شامل کر سکتے ہیں۔",
+  "accounts.removeAction": "ہٹائیں",
+  "accounts.removed": "{name} کو اس ڈیوائس سے ہٹا دیا گیا",
+  "accounts.signOutAll": "تمام اکاؤنٹس سے سائن آؤٹ کریں",
+  "accounts.signOutAllTitle": "تمام اکاؤنٹس سے سائن آؤٹ کریں؟",
+  "accounts.signOutAllBody": "یہ ڈیوائس ہر اکاؤنٹ کی چیٹس اور کیز بھول جائے گی۔ آپ کسی بھی وقت دوبارہ سائن ان کر سکتے ہیں۔",
+  "accounts.signOutAllAction": "سب سے سائن آؤٹ کریں",
+  "accounts.note": "الرٹس ہر اکاؤنٹ سے آتے رہتے ہیں، اور ہر ایک پر اس کا نام لکھا ہوتا ہے۔ ہر اکاؤنٹ یہاں اپنی چیٹس، کیز، میڈیا اور ایپ لاک الگ رکھتا ہے۔",
+  "accounts.holdPhone": "کسی بھی وقت اکاؤنٹ بدلنے کے لیے ٹیب بار میں ترتیبات کو ٹچ کر کے پکڑے رکھیں۔",
+  "accounts.holdDesktop": "کسی بھی وقت اکاؤنٹ بدلنے کے لیے سائڈ بار میں اپنی تصویر پر رائٹ کلک کریں۔",
+  "accounts.switching": "{name} پر جا رہے ہیں",
+  "accounts.inCall": "اکاؤنٹ بدلنے سے پہلے کال ختم کریں۔",
   "home.signOutAction": "سائن آؤٹ",
   "home.signedInAs": "{handle} کے طور پر سائن ان",
   "account.photoUpdated": "پروفائل تصویر اپ ڈیٹ ہو گئی",
@@ -226,6 +253,7 @@ export const ur: Translation<typeof en> = {
   "profile.editName": "نام میں ترمیم کریں",
   "profile.editAbout": "تعارف میں ترمیم کریں",
   "profile.addAbout": "اپنے بارے میں ایک سطر شامل کریں",
+  "profile.sealedNote": "آپ کا تعارف، تصویر اور بینر اینڈ ٹو اینڈ انکرپٹڈ ہیں۔ انہیں صرف وہی لوگ دیکھ سکتے ہیں جنہیں آپ کی پرائیویسی ترتیبات اجازت دیں۔",
   "profile.hint": "بدلنے کے لیے اپنا نام، تعارف یا بینر ٹیپ کریں۔",
   "profile.bannerUpdated": "بینر اپ ڈیٹ ہو گیا",
   "profile.bannerRemoved": "بینر ہٹا دیا گیا",
@@ -566,7 +594,7 @@ export const ur: Translation<typeof en> = {
   "storage.resetUsage": "اعداد و شمار ری سیٹ کریں",
   "storage.power": "پاور سیونگ",
   "storage.powerOff": "بند",
-  "storage.powerOn": "On", // en
+  "storage.powerOn": "آن",
   "storage.powerAuto": "خودکار",
   "storage.powerNote": "زیادہ تر حرکت اور تصاویر روک دیتا ہے تاکہ Parley کم بیٹری استعمال کرے۔",
   "storage.powerAutoNote": "جب بیٹری {percent} سے کم ہو اور چارج نہ ہو رہی ہو تو خود بخود آن ہو جاتا ہے۔",
@@ -577,6 +605,8 @@ export const ur: Translation<typeof en> = {
   "a11y.reduceMotionSub": "زیادہ تر حرکت پذیر اثرات بند کریں",
   "a11y.highContrast": "ہائی کنٹراسٹ",
   "a11y.highContrastSub": "زیادہ نمایاں بارڈرز اور متن",
+  "a11y.haptics": "لمسی فیڈبیک",
+  "a11y.hapticsSub": "منتخب کرنے، بھیجنے اور ریکارڈ کرتے وقت محسوس ہونے والی ٹیپس۔ “حرکت کم کریں” انہیں آن رہنے دیتا ہے۔",
   "a11y.textSize": "متن کا سائز",
   "a11y.sizeDefault": "ڈیفالٹ",
   "a11y.sizeLarger": "بڑا",
@@ -809,10 +839,13 @@ export const ur: Translation<typeof en> = {
   "appearance.scheduleOff": "آپ کے فون کے مطابق",
   "appearance.darkHours": "ڈارک کے اوقات",
   "appearance.darkFrom": "سے",
-  "appearance.darkTo": "To", // en
+  "appearance.darkTo": "تک",
   "appearance.black": "خالص کالا",
   "appearance.blackSub": "رات میں اصلی کالا، OLED اسکرینز کے لیے آسان",
   "security.notifyOn": "جب آپ کا اکاؤنٹ کسی نئی جگہ سائن ان ہو تو اپنے دوسرے ڈیوائسز پر الرٹ حاصل کریں۔",
+  "security.hold": "نئے سیفٹی نمبر پر پیغامات روک لیں",
+  "security.holdSub": "جب آپ کے تصدیق شدہ کسی رابطے کا سیفٹی نمبر نیا ہو جائے، تو انہیں بھیجے گئے پیغامات اس وقت تک رکے رہتے ہیں جب تک آپ اسے چیک نہ کر لیں۔",
+  "security.holdNote": "جب کوئی نئے فون یا براؤزر پر سائن ان کرتا ہے تو سیفٹی نمبر بدل جاتا ہے۔ عام طور پر بس یہی بات ہوتی ہے؛ پیغامات روک لینے سے اس کی تسلی ہو جاتی ہے۔",
   "security.alertTitle": "آپ کے اکاؤنٹ میں نیا سائن ان",
   "security.alertBody": "{device}۔ اگر یہ آپ نہیں تھے تو ترتیبات → منسلک ڈیوائسز میں جا کر اسے سائن آؤٹ کریں۔",
   "security.directoryTitle": "آپ کے اکاؤنٹ کے لیے ایک نامعلوم کی درج ہے",
@@ -837,6 +870,12 @@ export const ur: Translation<typeof en> = {
   "strict.lineLinks": "لنک پری ویو نہیں",
   "strict.lineAlerts": "سیکیورٹی اطلاعات آن رہتی ہیں",
   "strict.lineMedia": "اجنبیوں کا میڈیا آپ کے ٹیپ کرنے تک رکا رہتا ہے",
+  "strict.lineVerified": "تصدیق شدہ رابطے کو بھیجے گئے پیغامات رک جاتے ہیں اگر اس کا سیفٹی نمبر بدل جائے",
+  "strict.lineTwoStepOn": "دو مرحلہ تصدیق آن ہے",
+  "strict.lineTwoStepOff": "دو مرحلہ تصدیق کے لیے ایک آتھنٹیکیٹر ایپ درکار ہے",
+  "strict.setUpTwoStep": "سیٹ اپ کریں",
+  "strict.twoStepMissing": "سخت موڈ مکمل کرنے کے لیے دو مرحلہ تصدیق سیٹ اپ کریں۔",
+  "strict.heldShortOn": "جب تک سخت موڈ آن ہے، آن رہتا ہے",
   "strict.askNote": "کبھی بھی بند کر کے سب پہلے جیسا کر لیں۔",
   "strict.turnOn": "آن کریں",
   "strict.turnedOn": "سخت موڈ آن ہے",
@@ -914,6 +953,7 @@ export const ur: Translation<typeof en> = {
   "family.teen.groups": "کون آپ کو گروپس میں شامل کر سکتا ہے",
   "family.teen.channels": "چینلز",
   "family.teen.meet": "لوگوں سے ملیں",
+  "family.teen.accounts": "اس ڈیوائس پر دوسرے اکاؤنٹس",
   "family.teen.profile": "کون آپ کا اسٹیٹس، تصویر، تعارف اور آخری بار دیکھتا ہے",
   "family.teen.quiet": "خاموش اوقات",
   "family.teen.media": "ان لوگوں کا میڈیا جو آپ کے رابطے نہیں ہیں",
@@ -946,7 +986,7 @@ export const ur: Translation<typeof en> = {
   "family.teen.endingSub": "یا جلد، اگر {name} راضی ہوں۔",
   "family.teen.keep": "نگرانی جاری رکھیں",
   "family.teen.kept": "نگرانی جاری رہتی ہے۔ {name} کو بتا دیا گیا۔",
-  "family.on": "On", // en
+  "family.on": "آن",
   "family.off": "بند",
   "family.quiet.span": "{from} سے {to}",
   "family.setBy": "{name} کا مقرر کردہ",
@@ -973,6 +1013,8 @@ export const ur: Translation<typeof en> = {
   "family.parent.channelsSub": "عوامی چینلز کو فالو کرنا",
   "family.parent.meet": "لوگوں سے ملیں",
   "family.parent.meetSub": "ان لوگوں کو ڈھونڈنا، اور ان کے ڈھونڈے جانا، جنہیں وہ نہیں جانتے",
+  "family.parent.accounts": "دوسرے اکاؤنٹس",
+  "family.parent.accountsSub": "ان کے فون یا براؤزر پر ایک اور Parley اکاؤنٹ شامل کرنا",
   "family.parent.profile": "کون ان کا اسٹیٹس، تصویر، تعارف اور آخری بار دیکھتا ہے",
   "family.parent.profileContacts": "صرف رابطے",
   "family.parent.profileContactsSub": "باقی سب کو صرف ان کا نام نظر آتا ہے",
@@ -982,7 +1024,7 @@ export const ur: Translation<typeof en> = {
   "family.parent.quiet": "خاموش اوقات",
   "family.parent.quietSub": "ان اوقات کے درمیان {name} کے فون پر کوئی الرٹ نہیں آتا۔ آپ کی کالز پھر بھی بجتی ہیں۔",
   "family.parent.quietFrom": "سے",
-  "family.parent.quietTo": "To", // en
+  "family.parent.quietTo": "تک",
   "family.parent.quietNote": "{name} کی اپنی گھڑی کے مطابق، وہ جہاں بھی ہوں۔",
   "family.parent.media": "ان لوگوں کا میڈیا جنہیں وہ نہیں جانتے",
   "family.parent.mediaSub": "ان لوگوں کی تصاویر، ویڈیوز اور فائلیں جو {name} کے رابطے نہیں ہیں، ٹیپ کا انتظار کرتی ہیں۔ ہمیشہ آن۔",
@@ -1147,46 +1189,4 @@ export const ur: Translation<typeof en> = {
   "business.items.uploading": "تصویر شامل ہو رہی ہے…",
   "business.items.full": "آپ کا کیٹلاگ بھر گیا ہے ({max} آئٹمز)۔ دوسرا شامل کرنے کے لیے ایک ہٹائیں۔",
   "business.items.photoFailed": "وہ تصویر شامل نہیں ہو سکی۔ دوسری آزمائیں۔",
-  "profile.sealedNote": "Your about line, photo and banner are end-to-end encrypted. Only the people your privacy settings allow can see them.", // en
-  "security.hold": "Hold messages on a new safety number", // en
-  "security.holdSub": "When a contact you verified gets a new safety number, messages to them wait until you check it.", // en
-  "security.holdNote": "A safety number changes when someone signs in on a new phone or browser. Usually that’s all it is; holding your messages makes sure.", // en
-  "strict.lineVerified": "Messages to a verified contact wait if their safety number changes", // en
-  "strict.lineTwoStepOn": "Two-step verification is on", // en
-  "strict.lineTwoStepOff": "Two-step verification needs an authenticator app", // en
-  "strict.setUpTwoStep": "Set up", // en
-  "strict.twoStepMissing": "Set up two-step verification to finish strict mode.", // en
-  "strict.heldShortOn": "On while strict mode is on", // en
-  "home.signOutBodyOthers": "This device forgets this account’s chats and keys. Your other accounts here stay signed in.", // en
-  "accounts.title": "Accounts", // en
-  "accounts.switch": "Switch account", // en
-  "accounts.switchTo": "Switch to this account", // en
-  "accounts.add": "Add account", // en
-  "accounts.addSub": "Sign in or create one. Up to {max} on this device, and this one stays signed in.", // en
-  "accounts.addTitle": "Add account", // en
-  "accounts.inUse": "In use", // en
-  "accounts.unread_one": "{count} unread message", // en
-  "accounts.unread_other": "{count} unread messages", // en
-  "accounts.othersUnread_one": "{count} unread message in your other accounts", // en
-  "accounts.othersUnread_other": "{count} unread messages in your other accounts", // en
-  "accounts.more": "More for {name}", // en
-  "accounts.remove": "Remove from this device", // en
-  "accounts.removeTitle": "Remove {name} from this device?", // en
-  "accounts.removeBody": "This device forgets its chats, keys and app lock, and its alerts stop here. Nothing changes on your other devices, and you can add it again any time.", // en
-  "accounts.removeAction": "Remove", // en
-  "accounts.removed": "{name} removed from this device", // en
-  "accounts.signOutAll": "Sign out of all accounts", // en
-  "accounts.signOutAllTitle": "Sign out of all accounts?", // en
-  "accounts.signOutAllBody": "This device forgets every account’s chats and keys. You can sign in again any time.", // en
-  "accounts.signOutAllAction": "Sign out of all", // en
-  "accounts.note": "Alerts keep coming from every account, each one named. Each account keeps its own chats, keys, media and app lock here.", // en
-  "accounts.holdPhone": "Touch and hold Settings in the tab bar to switch at any time.", // en
-  "accounts.holdDesktop": "Right-click your photo in the sidebar to switch at any time.", // en
-  "accounts.switching": "Switching to {name}", // en
-  "accounts.inCall": "End the call before switching accounts.", // en
-  "family.teen.accounts": "Other accounts on this device", // en
-  "family.parent.accounts": "Other accounts", // en
-  "family.parent.accountsSub": "Adding another Parley account on their phone or browser", // en
-  "a11y.haptics": "Haptics", // en
-  "a11y.hapticsSub": "Taps you can feel as you choose, send and record. Reduce motion leaves them on.", // en
 };

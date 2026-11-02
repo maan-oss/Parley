@@ -4,7 +4,7 @@ import type { en } from "../../ns/media";
 export const az: Translation<typeof en> = {
   "attach.photos": "Şəkillər",
   "attach.camera": "Kamera",
-  "attach.audio": "Audio", // en
+  "attach.audio": "Səs",
   "attach.gallery": "Qalereya",
   "attach.event": "Tədbir",
   "sending.photo": "Şəkil göndərilir",
@@ -51,22 +51,26 @@ export const az: Translation<typeof en> = {
   "videoSend.label": "Videonu göndərin",
   "videoSend.preview": "Göndərdiyiniz video",
   "videoSend.close": "Bu videonu göndərməyin",
+  "videoSend.gif": "GIF kimi göndər",
+  "videoSend.gifOn": "GIF kimi gedir: səssiz, dövrə ilə",
+  "loadGif": "GIF-i yüklə",
+  "openGif": "GIF-i aç",
   "editor.originalNoEdits": "“Orijinalı göndər” şəkli düzəlişləriniz olmadan, çəkildiyi kimi göndərir.",
   "editor.addText": "Mətn əlavə edin",
   "editor.draw": "Çəkin",
   "editor.tools": "Çəkmə alətləri",
   "editor.tool.pen": "Qələm",
-  "editor.tool.marker": "Marker", // en
+  "editor.tool.marker": "Flomaster",
   "editor.tool.highlighter": "Vurğulayıcı",
   "editor.tool.ruler": "Xətkeş (düz xətt)",
   "editor.tool.eraser": "Pozan",
   "editor.tool.lasso": "Lasso: xətləri seçin və köçürün",
   "editor.penSize": "Qələm ölçüsü",
   "editor.font": "Şrift",
-  "editor.font.sans": "Sans serif", // en
-  "editor.font.serif": "Serif", // en
+  "editor.font.sans": "Serifsiz",
+  "editor.font.serif": "Serifli",
   "editor.font.rounded": "Yumru",
-  "editor.font.mono": "Monospace", // en
+  "editor.font.mono": "Bərabər enli",
   "editor.font.impact": "Dar qalın",
   "editor.font.hand": "Əl yazısı",
   "editor.penWidth": "Qələm qalınlığı {n}",
@@ -332,17 +336,13 @@ export const az: Translation<typeof en> = {
   "scan.reading": "Mətn oxunur…",
   "scan.skipReading": "Mətnin oxunmasını keç",
   "viewer.playMotion": "Hərəkəti oynadın",
-  "videoSend.gif": "Send as GIF", // en
-  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
-  "loadGif": "Load GIF", // en
-  "openGif": "Open GIF", // en
-  "viewer.saveMenu": "Save", // en
-  "viewer.saveMotionVideo": "Save as video", // en
-  "editor.motionLabel": "Send with motion", // en
-  "editor.motionOn": "Motion", // en
-  "editor.motionStill": "Still", // en
-  "editor.motionOnHint": "The few seconds around the photo go with it. Tap to send the photo only.", // en
-  "editor.motionOffHint": "Only the photo goes. Tap to send its motion too.", // en
-  "editor.coverFrame": "Photo from the motion", // en
-  "editor.coverCamera": "The photo the camera took", // en
+  "viewer.saveMenu": "Yadda saxla",
+  "viewer.saveMotionVideo": "Video kimi yadda saxla",
+  "editor.motionLabel": "Hərəkətlə göndər",
+  "editor.motionOn": "Hərəkətli",
+  "editor.motionStill": "Statik",
+  "editor.motionOnHint": "Fotoşəklin ətrafındakı bir neçə saniyə də onunla birlikdə gedir. Yalnız fotoşəkli göndərmək üçün toxunun.",
+  "editor.motionOffHint": "Yalnız fotoşəkil gedir. Hərəkəti də göndərmək üçün toxunun.",
+  "editor.coverFrame": "Hərəkətdən fotoşəkil",
+  "editor.coverCamera": "Kameranın çəkdiyi fotoşəkil",
 };

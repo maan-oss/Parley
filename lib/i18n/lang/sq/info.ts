@@ -13,18 +13,19 @@ export const sq: Translation<typeof en> = {
   "memberAdmin": "{name}, administrator",
   "members_one": "{count} anëtar",
   "members_other": "{count} anëtarë",
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "membersSeeAll_one": "Shiko të gjithë {count}",
+  "membersSeeAll_other": "Shiko të gjithë {count}",
+  "membersSeeAllHint": "Kërko sipas emrit ose emrit të përdoruesit",
+  "membersSearch": "Kërko anëtarë",
+  "membersNoMatch": "Asnjë anëtar nuk përputhet me “{query}”",
+  "membersFound_one": "U gjet {count} anëtar",
+  "membersFound_other": "U gjetën {count} anëtarë",
   "subtitle.group_one": "Grup · {count} anëtar",
   "subtitle.group_other": "Grup · {count} anëtarë",
   "subtitle.channel_one": "Kanal · {count} anëtar",
   "subtitle.channel_other": "Kanal · {count} anëtarë",
   "partOf": "Pjesë e {name}",
+  "channelMembersHidden": "Në njoftimet e një komuniteti, anëtarët shohin vetëm administratorët e tij, dhe vetëm administratorët shohin kush tjetër është aty.",
   "editName": "Ndrysho emrin e grupit",
   "editDescription": "Ndrysho përshkrimin e grupit",
   "description.add": "Shto përshkrimin e grupit",
@@ -362,6 +363,9 @@ export const sq: Translation<typeof en> = {
   "common.withMore_other": "{names} +{count}", // en
   "encryption.groupReactions": "Reagime",
   "encryption.groupOpen": "Ende nuk janë të enkriptuara nga skaji në skaj: fotoja e grupit, kush është në grup dhe kush janë administratorët e tij, dhe cilat mesazhe janë të fiksuara (jo çfarë thonë).",
+  "encryption.groupStillOpen": "Nuk është i enkriptuar nga skaji në skaj: kush është në grup dhe kush janë administratorët e tij, gjë që serveri e ka nevojë për të dorëzuar mesazhet. Një foto grupi e vendosur përpara se fotot të enkriptoheshin mbetet siç ishte derisa dikush ta ndryshojë.",
+  "encryption.groupPhoto": "Fotoja e grupit",
+  "encryption.groupPins": "Cilat mesazhe janë të fiksuara, dhe etiketat e anëtarëve",
   "encryption.tabCode": "Kodi",
   "encryption.tabScan": "Skano",
   "encryption.qrLabel": "Numri juaj i sigurisë me {name}, si kod QR",
@@ -424,8 +428,4 @@ export const sq: Translation<typeof en> = {
   "business.item.open": "Hap {name}",
   "business.labels": "Etiketat",
   "business.labelsNone": "Asnjë",
-  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
-  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
-  "encryption.groupPhoto": "The group’s photo", // en
-  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

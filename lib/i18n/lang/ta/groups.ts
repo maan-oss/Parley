@@ -31,6 +31,13 @@ export const ta: Translation<typeof en> = {
   "community.about": "இது எதைப் பற்றியது? (விருப்பம்)",
   "community.description": "விளக்கம்",
   "community.note": "நீங்கள் அதன் நிர்வாகியாவீர்கள். அறிவிப்புகள் சேனலில் நிர்வாகிகள் மட்டுமே இடுகையிட முடியும்.",
+  "community.listed": "“கண்டறி” பகுதியில் காட்டு",
+  "community.listedOff": "தனிப்பட்டது. நீங்கள் சேர்ப்பவர்கள் மட்டுமே சேர முடியும்; இதன் பெயரும் விளக்கமும் முனையிலிருந்து முனைவரை குறியாக்கம் செய்யப்பட்டுள்ளன.",
+  "community.listedOn": "யார் வேண்டுமானாலும் இதைக் கண்டறிந்து சேரலாம், எனவே இதன் பெயரும் விளக்கமும் குறியாக்கம் செய்யப்படவில்லை.",
+  "community.sealedName": "சமூகம்",
+  "community.privateNote": "தனிப்பட்டது · முனையிலிருந்து முனைவரை குறியாக்கம்",
+  "community.addMembers": "உறுப்பினர்களைச் சேர்",
+  "community.addMembersSub": "அறிவிப்புகளின் தகவலிலிருந்து",
   "community.create": "சமூகத்தை உருவாக்கு",
   "community.ready": "{name} தயார்",
   "community.yours": "உங்கள் சமூகங்கள்",
@@ -56,6 +63,25 @@ export const ta: Translation<typeof en> = {
   "community.leave": "வெளியேறு",
   "community.leaveTitle": "சமூகத்திலிருந்து வெளியேறு",
   "community.join": "சமூகத்தில் சேர்",
+  "community.edit": "சமூகத்தைத் திருத்து",
+  "community.saving": "சேமிக்கிறது…",
+  "community.saved": "சமூகம் புதுப்பிக்கப்பட்டது",
+  "community.noKey": "இந்தச் சாதனத்தால் சமூகத்தின் விசையை இன்னும் திறக்க முடியவில்லை. சமூகத்தின் அறிவிப்புகளைத் திறந்து, மீண்டும் முயற்சி செய்யுங்கள்.",
+  "community.manage": "குழுக்களை நிர்வகி",
+  "community.manageSub": "நீங்கள் நிர்வாகியாக இருக்கும் குழுக்களைச் சேர்க்கவும், அல்லது குழுக்களை நீக்கவும்",
+  "community.manageNote": "ஒரு குழு சமூகத்தில் சேரும்போது அல்லது வெளியேறும்போது அதன் உறுப்பினர்களுக்கு ஒரு வரி தெரியும். சமூகத்தில் அவர்களே சேர்கிறார்கள்.",
+  "community.inThis_one": "இந்தச் சமூகத்தில் {count} குழு",
+  "community.inThis_other": "இந்தச் சமூகத்தில் {count} குழுக்கள்",
+  "community.yourGroups": "நீங்கள் சேர்க்கக்கூடிய உங்கள் குழுக்கள்",
+  "community.noneToAdd": "நீங்கள் நிர்வாகியாக இருந்து, எந்தச் சமூகத்திலும் இல்லாத குழுக்கள் இங்கே தெரியும்.",
+  "community.add": "சேர்",
+  "community.remove": "நீக்கு",
+  "community.addName": "{name} ஐச் சமூகத்தில் சேர்",
+  "community.removeName": "{name} ஐச் சமூகத்திலிருந்து நீக்கு",
+  "community.added": "{name} சேர்க்கப்பட்டது",
+  "community.removed": "{name} நீக்கப்பட்டது",
+  "community.upcoming": "இந்தச் சமூகத்தில் வரவிருப்பவை",
+  "community.announcementsShort": "அறிவிப்புகள்",
   "admin.nameRequired": "குழுவுக்குப் பெயர் வேண்டும்.",
   "admin.editInfo": "குழுத் தகவலைத் திருத்து",
   "admin.editInfoText": "குழுவின் பெயர், விளக்கம் மற்றும் படத்தை மாற்றுங்கள்.",
@@ -186,30 +212,4 @@ export const ta: Translation<typeof en> = {
   "safety.stay": "இருக்கட்டும்",
   "safety.quiet": "நீங்கள் முடிவு செய்யும் வரை இதன் செய்திகள் மறைந்திருக்கும், ஒலியும் எழுப்பாது.",
   "safety.left": "நீங்கள் குழுவிலிருந்து வெளியேறினீர்கள்",
-  "community.listed": "List in Discover", // en
-  "community.listedOff": "Private. Only people you add can join, and its name and description are end-to-end encrypted.", // en
-  "community.listedOn": "Anyone can find and join it, so its name and description aren’t encrypted.", // en
-  "community.sealedName": "Community", // en
-  "community.privateNote": "Private · end-to-end encrypted", // en
-  "community.addMembers": "Add members", // en
-  "community.addMembersSub": "From the announcements’ info", // en
-  "community.edit": "Edit community", // en
-  "community.saving": "Saving…", // en
-  "community.saved": "Community updated", // en
-  "community.noKey": "This device can’t open the community’s key yet. Open the community’s announcements, then try again.", // en
-  "community.manage": "Manage groups", // en
-  "community.manageSub": "Add groups you’re an admin of, or take groups out", // en
-  "community.manageNote": "A group’s members see a line when it joins or leaves the community. They join the community themselves.", // en
-  "community.inThis_one": "{count} group in this community", // en
-  "community.inThis_other": "{count} groups in this community", // en
-  "community.yourGroups": "Your groups you can add", // en
-  "community.noneToAdd": "Groups you’re an admin of that aren’t in a community show here.", // en
-  "community.add": "Add", // en
-  "community.remove": "Remove", // en
-  "community.addName": "Add {name} to the community", // en
-  "community.removeName": "Take {name} out of the community", // en
-  "community.added": "Added {name}", // en
-  "community.removed": "Took {name} out", // en
-  "community.upcoming": "Coming up in this community", // en
-  "community.announcementsShort": "Announcements", // en
 };

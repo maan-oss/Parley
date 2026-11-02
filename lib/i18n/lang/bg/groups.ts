@@ -31,6 +31,13 @@ export const bg: Translation<typeof en> = {
   "community.about": "За какво е? (незадължително)",
   "community.description": "Описание",
   "community.note": "Ставате неин администратор. Само администраторите могат да публикуват в канала ѝ за обяви.",
+  "community.listed": "Покажи в „Откриване“",
+  "community.listedOff": "Частна. Могат да се присъединят само хората, които добавите, а името и описанието ѝ са шифровани от край до край.",
+  "community.listedOn": "Всеки може да я намери и да се присъедини, затова името и описанието ѝ не са шифровани.",
+  "community.sealedName": "Общност",
+  "community.privateNote": "Частна · шифрована от край до край",
+  "community.addMembers": "Добави членове",
+  "community.addMembersSub": "От информацията за обявите",
   "community.create": "Създай общност",
   "community.ready": "{name} е готова",
   "community.yours": "Вашите общности",
@@ -56,6 +63,25 @@ export const bg: Translation<typeof en> = {
   "community.leave": "Напусни",
   "community.leaveTitle": "Напусни общността",
   "community.join": "Присъедини се към общността",
+  "community.edit": "Редактирай общността",
+  "community.saving": "Запазване…",
+  "community.saved": "Общността е обновена",
+  "community.noKey": "Това устройство още не може да отвори ключа на общността. Отворете обявите на общността и опитайте отново.",
+  "community.manage": "Управление на групите",
+  "community.manageSub": "Добавете групи, в които сте администратор, или ги премахнете",
+  "community.manageNote": "Членовете на групата виждат ред, когато тя се присъедини към общността или я напусне. В общността те се присъединяват сами.",
+  "community.inThis_one": "{count} група в тази общност",
+  "community.inThis_other": "{count} групи в тази общност",
+  "community.yourGroups": "Ваши групи, които можете да добавите",
+  "community.noneToAdd": "Тук се показват групите, в които сте администратор и които не са в общност.",
+  "community.add": "Добави",
+  "community.remove": "Премахни",
+  "community.addName": "Добави „{name}“ към общността",
+  "community.removeName": "Премахни „{name}“ от общността",
+  "community.added": "Добавено: {name}",
+  "community.removed": "Премахнато: {name}",
+  "community.upcoming": "Предстоящо в тази общност",
+  "community.announcementsShort": "Обяви",
   "admin.nameRequired": "Групата трябва да има име.",
   "admin.editInfo": "Редактиране на информацията за групата",
   "admin.editInfoText": "Променете името, описанието и снимката на групата.",
@@ -186,30 +212,4 @@ export const bg: Translation<typeof en> = {
   "safety.stay": "Остани",
   "safety.quiet": "Съобщенията ѝ остават скрити и тя не издава звук, докато не решите.",
   "safety.left": "Напуснахте групата",
-  "community.listed": "List in Discover", // en
-  "community.listedOff": "Private. Only people you add can join, and its name and description are end-to-end encrypted.", // en
-  "community.listedOn": "Anyone can find and join it, so its name and description aren’t encrypted.", // en
-  "community.sealedName": "Community", // en
-  "community.privateNote": "Private · end-to-end encrypted", // en
-  "community.addMembers": "Add members", // en
-  "community.addMembersSub": "From the announcements’ info", // en
-  "community.edit": "Edit community", // en
-  "community.saving": "Saving…", // en
-  "community.saved": "Community updated", // en
-  "community.noKey": "This device can’t open the community’s key yet. Open the community’s announcements, then try again.", // en
-  "community.manage": "Manage groups", // en
-  "community.manageSub": "Add groups you’re an admin of, or take groups out", // en
-  "community.manageNote": "A group’s members see a line when it joins or leaves the community. They join the community themselves.", // en
-  "community.inThis_one": "{count} group in this community", // en
-  "community.inThis_other": "{count} groups in this community", // en
-  "community.yourGroups": "Your groups you can add", // en
-  "community.noneToAdd": "Groups you’re an admin of that aren’t in a community show here.", // en
-  "community.add": "Add", // en
-  "community.remove": "Remove", // en
-  "community.addName": "Add {name} to the community", // en
-  "community.removeName": "Take {name} out of the community", // en
-  "community.added": "Added {name}", // en
-  "community.removed": "Took {name} out", // en
-  "community.upcoming": "Coming up in this community", // en
-  "community.announcementsShort": "Announcements", // en
 };

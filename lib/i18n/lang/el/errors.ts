@@ -52,6 +52,9 @@ export const el: Translation<typeof en> = {
   "meet.translateUnknown": "Το Parley δεν μπόρεσε να εντοπίσει σε ποια γλώσσα είναι αυτό το μήνυμα.",
   "meet.translateNotHere": "Αυτή η συσκευή δεν μπορεί ακόμη να μεταφράσει τη γλώσσα αυτού του μηνύματος.",
   "network": "Παρουσιάστηκε πρόβλημα. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.",
+  "accounts.limit": "Αυτή η συσκευή έχει ήδη {max} λογαριασμούς. Αφαιρέστε έναν για να προσθέσετε άλλον.",
+  "accounts.family": "Οι οικογενειακοί κανόνες δεν επιτρέπουν άλλους λογαριασμούς σε αυτή τη συσκευή.",
+  "accounts.notHere": "Αυτός ο λογαριασμός δεν είναι πια συνδεδεμένος σε αυτή τη συσκευή.",
   "auth.nameMissing": "Προσθέστε το όνομά σας.",
   "auth.handleInvalid": "Τα ονόματα χρήστη περιέχουν 3–24 γράμματα, αριθμούς, τελείες ή κάτω παύλες.",
   "auth.passwordShort": "Χρησιμοποιήστε τουλάχιστον {min} χαρακτήρες για τον κωδικό πρόσβασής σας.",
@@ -127,6 +130,10 @@ export const el: Translation<typeof en> = {
   "calls.removedFromCall": "Αφαιρεθήκατε από αυτή την κλήση.",
   "calls.waitApproval": "Αναμονή για έγκριση εισόδου από τον οικοδεσπότη.",
   "calls.lobbyFull": "Πάρα πολλά άτομα περιμένουν να συμμετάσχουν σε αυτή την κλήση. Δοκιμάστε ξανά αργότερα.",
+  "calls.roomLocked": "Ο οικοδεσπότης κλείδωσε αυτή την κλήση. Προς το παρόν κανείς νέος δεν μπορεί να συμμετάσχει.",
+  "calls.onlyCreatorLocks": "Μόνο όποιος δημιούργησε αυτόν τον σύνδεσμο μπορεί να κλειδώσει την κλήση του.",
+  "calls.badStart": "Επιλέξτε ώρα από τώρα και μέσα σε δύο χρόνια.",
+  "calls.badExpiry": "Επιλέξτε ημερομηνία που δεν έχει περάσει.",
   "calls.guestSignedIn": "Είστε συνδεδεμένοι στο Parley. Συμμετάσχετε με τον λογαριασμό σας.",
   "calls.guestName": "Πληκτρολογήστε το όνομά σας για να συμμετάσχετε.",
   "calls.reasonEmpty": "Πείτε ή γράψτε πρώτα γιατί καλείτε.",
@@ -253,6 +260,13 @@ export const el: Translation<typeof en> = {
   "media.uploadEmpty": "Αυτό το αρχείο είναι κενό.",
   "media.uploadFailed": "Η μεταφόρτωση δεν ολοκληρώθηκε. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.",
   "media.uploadCancelled": "Η μεταφόρτωση ακυρώθηκε.",
+  "media.keptGone": "Αυτό το αρχείο δεν υπάρχει πια σε αυτή τη συσκευή, οπότε δεν μπορεί να σταλεί. Διαγράψτε το και στείλτε το ξανά.",
+  "media.fileOverLimit": "Files up to {gb} GB.", // en
+  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
+  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
+  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
+  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
+  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
   "media.micDenied": "Το Parley δεν μπορεί να χρησιμοποιήσει το μικρόφωνό σας. Επιτρέψτε το για αυτόν τον ιστότοπο στις ρυθμίσεις του προγράμματος περιήγησης, και δοκιμάστε ξανά.",
   "media.micMissing": "Δεν βρέθηκε μικρόφωνο. Συνδέστε ένα και δοκιμάστε ξανά.",
   "media.micUnsupported": "Αυτό το πρόγραμμα περιήγησης δεν μπορεί να εγγράψει ήχο εδώ. Τα φωνητικά μηνύματα απαιτούν ασφαλή σύνδεση (HTTPS).",
@@ -316,6 +330,12 @@ export const el: Translation<typeof en> = {
   "community.joinFirst": "Συμμετάσχετε πρώτα στην κοινότητα.",
   "community.nameMissing": "Δώστε στην κοινότητα ένα όνομα.",
   "community.gone": "Αυτή η κοινότητα δεν υπάρχει πια.",
+  "community.private": "Αυτή η κοινότητα είναι ιδιωτική. Ζητήστε από έναν διαχειριστή της να σας προσθέσει.",
+  "community.adminsOnly": "Μόνο οι διαχειριστές της κοινότητας μπορούν να το κάνουν.",
+  "community.groupGone": "Αυτή η ομάδα δεν υπάρχει πια.",
+  "community.groupAdminOnly": "Μπορείτε να προσθέσετε ομάδες στις οποίες είστε διαχειριστής.",
+  "community.inAnother": "Αυτή η ομάδα ανήκει ήδη σε άλλη κοινότητα.",
+  "community.groupsFull": "Μια κοινότητα μπορεί να έχει έως {max} ομάδες.",
   "broadcast.cantSave": "Αυτή η λίστα εκπομπής δεν μπορεί να αποθηκευτεί.",
   "broadcast.nameMissing": "Δώστε στη λίστα εκπομπής ένα όνομα.",
   "broadcast.pickSomeone": "Επιλέξτε τουλάχιστον ένα άτομο.",
@@ -433,27 +453,7 @@ export const el: Translation<typeof en> = {
   "business.labelsTooMany": "Μπορείτε να έχετε έως {max} ετικέτες.",
   "business.labelUnavailable": "Η ετικέτα δεν αποθηκεύτηκε. Ελέγξτε το όνομά της.",
   "business.quickRepliesInvalid": "Οι γρήγορες απαντήσεις δεν αποθηκεύτηκαν. Κάθε μία χρειάζεται δική της συντόμευση και κάποιο κείμενο.",
-  "calls.roomLocked": "The host has locked this call. Nobody new can join it right now.", // en
-  "calls.onlyCreatorLocks": "Only the person who made this link can lock its call.", // en
-  "calls.badStart": "Pick a time from now on, within two years.", // en
-  "calls.badExpiry": "Pick a date that hasn’t passed.", // en
-  "community.private": "This community is private. Ask one of its admins to add you.", // en
-  "community.adminsOnly": "Only the community’s admins can do that.", // en
-  "community.groupGone": "That group no longer exists.", // en
-  "community.groupAdminOnly": "You can add groups you’re an admin of.", // en
-  "community.inAnother": "That group is already in another community.", // en
-  "community.groupsFull": "A community can hold up to {max} groups.", // en
-  "profile.keyChanged": "Your profile changed on another device just now. Try again.", // en
-  "profile.locked": "This device can’t open your profile yet. Open Parley on one of your other devices, then try again.", // en
-  "e2e.keyHeld": "Waiting: their safety number changed. Check it, or choose Send anyway.", // en
-  "accounts.limit": "This device already has {max} accounts. Remove one to add another.", // en
-  "accounts.family": "Family rules don’t allow other accounts on this device.", // en
-  "accounts.notHere": "That account isn’t signed in on this device any more.", // en
-  "media.keptGone": "This file is no longer on this device, so it can’t be sent. Delete it and send it again.", // en
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "profile.keyChanged": "Το προφίλ σας μόλις άλλαξε σε άλλη συσκευή. Δοκιμάστε ξανά.",
+  "profile.locked": "Αυτή η συσκευή δεν μπορεί ακόμη να ανοίξει το προφίλ σας. Ανοίξτε το Parley σε μία από τις άλλες συσκευές σας και δοκιμάστε ξανά.",
+  "e2e.keyHeld": "Σε αναμονή: ο αριθμός ασφαλείας του άλλαξε. Ελέγξτε τον ή επιλέξτε Αποστολή ούτως ή άλλως.",
 };

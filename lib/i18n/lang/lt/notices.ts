@@ -9,6 +9,10 @@ export const lt: Translation<typeof en> = {
   "addedYouTo": "{who} jus pridėjo",
   "joinedByLink": "{who} prisijungė naudodamas kvietimo nuorodą",
   "joinedByLinkYou": "Jūs prisijungėte naudodami kvietimo nuorodą",
+  "communityAdded": "{who} pridėjo šią grupę į bendruomenę „{name}“",
+  "communityAddedYou": "Pridėjote šią grupę į bendruomenę „{name}“",
+  "communityRemoved": "{who} pašalino šią grupę iš bendruomenės „{name}“",
+  "communityRemovedYou": "Pašalinote šią grupę iš bendruomenės „{name}“",
   "left": "{who} išėjo",
   "leftYou": "Jūs išėjote",
   "removed": "{who} pašalino {them}",
@@ -115,8 +119,4 @@ export const lt: Translation<typeof en> = {
   "family.endKeptTeen": "Nusprendėte palikti priežiūrą, ir {parent} apie tai sužinojo",
   "family.ended": "Vartotojo {teen} paskyros priežiūra baigėsi. Nustatymus vėl gali keisti pats vartotojas.",
   "family.endedTeen": "Vartotojo {parent} vykdyta priežiūra baigėsi. Nustatymus vėl galite keisti patys.",
-  "communityAdded": "{who} added this group to the community “{name}”", // en
-  "communityAddedYou": "You added this group to the community “{name}”", // en
-  "communityRemoved": "{who} removed this group from the community “{name}”", // en
-  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

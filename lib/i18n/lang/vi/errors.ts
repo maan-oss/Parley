@@ -52,6 +52,9 @@ export const vi: Translation<typeof en> = {
   "meet.translateUnknown": "Parley không xác định được tin nhắn này bằng ngôn ngữ nào.",
   "meet.translateNotHere": "Thiết bị này chưa dịch được ngôn ngữ của tin nhắn này.",
   "network": "Đã xảy ra lỗi. Hãy kiểm tra kết nối và thử lại.",
+  "accounts.limit": "Thiết bị này đã có {max} tài khoản. Hãy gỡ một tài khoản để thêm tài khoản khác.",
+  "accounts.family": "Quy tắc gia đình không cho phép thêm tài khoản khác trên thiết bị này.",
+  "accounts.notHere": "Tài khoản đó không còn đăng nhập trên thiết bị này.",
   "auth.nameMissing": "Hãy thêm tên của bạn.",
   "auth.handleInvalid": "Tên người dùng dùng 3–24 chữ cái, số, dấu chấm hoặc dấu gạch dưới.",
   "auth.passwordShort": "Mật khẩu cần có ít nhất {min} ký tự.",
@@ -127,6 +130,10 @@ export const vi: Translation<typeof en> = {
   "calls.removedFromCall": "Bạn đã bị xóa khỏi cuộc gọi này.",
   "calls.waitApproval": "Đang chờ người tổ chức cho bạn vào.",
   "calls.lobbyFull": "Có quá nhiều người đang chờ tham gia cuộc gọi này. Hãy thử lại sau.",
+  "calls.roomLocked": "Người tổ chức đã khóa cuộc gọi này. Hiện không ai mới có thể tham gia.",
+  "calls.onlyCreatorLocks": "Chỉ người tạo liên kết này mới có thể khóa cuộc gọi của nó.",
+  "calls.badStart": "Hãy chọn một thời điểm từ bây giờ, trong vòng hai năm.",
+  "calls.badExpiry": "Hãy chọn một ngày chưa qua.",
   "calls.guestSignedIn": "Bạn đã đăng nhập Parley. Hãy tham gia bằng tài khoản của bạn.",
   "calls.guestName": "Hãy nhập tên của bạn để tham gia.",
   "calls.reasonEmpty": "Hãy nói hoặc nhập lý do bạn gọi trước.",
@@ -253,6 +260,13 @@ export const vi: Translation<typeof en> = {
   "media.uploadEmpty": "Tệp đó trống.",
   "media.uploadFailed": "Việc tải lên chưa hoàn tất. Hãy kiểm tra kết nối và thử lại.",
   "media.uploadCancelled": "Đã hủy tải lên.",
+  "media.keptGone": "Tệp này không còn trên thiết bị này nên không thể gửi. Hãy xóa tệp rồi gửi lại.",
+  "media.fileOverLimit": "Files up to {gb} GB.", // en
+  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
+  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
+  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
+  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
+  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
   "media.micDenied": "Parley không thể dùng micro của bạn. Hãy cho phép micro cho trang này trong cài đặt trình duyệt, rồi thử lại.",
   "media.micMissing": "Không tìm thấy micro. Hãy kết nối micro và thử lại.",
   "media.micUnsupported": "Trình duyệt này không thể ghi âm ở đây. Tin nhắn thoại cần kết nối an toàn (HTTPS).",
@@ -316,6 +330,12 @@ export const vi: Translation<typeof en> = {
   "community.joinFirst": "Hãy tham gia cộng đồng trước.",
   "community.nameMissing": "Hãy đặt tên cho cộng đồng.",
   "community.gone": "Cộng đồng đó không còn tồn tại.",
+  "community.private": "Cộng đồng này ở chế độ riêng tư. Hãy nhờ một quản trị viên của cộng đồng thêm bạn.",
+  "community.adminsOnly": "Chỉ quản trị viên của cộng đồng mới làm được việc đó.",
+  "community.groupGone": "Nhóm đó không còn tồn tại.",
+  "community.groupAdminOnly": "Bạn chỉ có thể thêm những nhóm mà bạn là quản trị viên.",
+  "community.inAnother": "Nhóm đó đã thuộc một cộng đồng khác.",
+  "community.groupsFull": "Một cộng đồng có thể có tối đa {max} nhóm.",
   "broadcast.cantSave": "Không thể lưu danh sách phát đó.",
   "broadcast.nameMissing": "Hãy đặt tên cho danh sách phát.",
   "broadcast.pickSomeone": "Hãy chọn ít nhất một người.",
@@ -433,27 +453,7 @@ export const vi: Translation<typeof en> = {
   "business.labelsTooMany": "Bạn có thể có tối đa {max} nhãn.",
   "business.labelUnavailable": "Không thể lưu nhãn đó. Hãy kiểm tra tên nhãn.",
   "business.quickRepliesInvalid": "Không thể lưu các tin nhắn trả lời nhanh đó. Mỗi tin cần có lối tắt riêng và một vài từ.",
-  "calls.roomLocked": "The host has locked this call. Nobody new can join it right now.", // en
-  "calls.onlyCreatorLocks": "Only the person who made this link can lock its call.", // en
-  "calls.badStart": "Pick a time from now on, within two years.", // en
-  "calls.badExpiry": "Pick a date that hasn’t passed.", // en
-  "community.private": "This community is private. Ask one of its admins to add you.", // en
-  "community.adminsOnly": "Only the community’s admins can do that.", // en
-  "community.groupGone": "That group no longer exists.", // en
-  "community.groupAdminOnly": "You can add groups you’re an admin of.", // en
-  "community.inAnother": "That group is already in another community.", // en
-  "community.groupsFull": "A community can hold up to {max} groups.", // en
-  "profile.keyChanged": "Your profile changed on another device just now. Try again.", // en
-  "profile.locked": "This device can’t open your profile yet. Open Parley on one of your other devices, then try again.", // en
-  "e2e.keyHeld": "Waiting: their safety number changed. Check it, or choose Send anyway.", // en
-  "accounts.limit": "This device already has {max} accounts. Remove one to add another.", // en
-  "accounts.family": "Family rules don’t allow other accounts on this device.", // en
-  "accounts.notHere": "That account isn’t signed in on this device any more.", // en
-  "media.keptGone": "This file is no longer on this device, so it can’t be sent. Delete it and send it again.", // en
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "profile.keyChanged": "Hồ sơ của bạn vừa thay đổi trên một thiết bị khác. Hãy thử lại.",
+  "profile.locked": "Thiết bị này chưa mở được hồ sơ của bạn. Hãy mở Parley trên một thiết bị khác của bạn, rồi thử lại.",
+  "e2e.keyHeld": "Đang chờ: mã an toàn của họ đã thay đổi. Hãy kiểm tra mã, hoặc chọn Vẫn gửi.",
 };

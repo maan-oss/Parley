@@ -54,6 +54,10 @@ export const ro: Translation<typeof en> = {
   "videoSend.label": "Trimiteți videoclipul",
   "videoSend.preview": "Videoclipul pe care îl trimiteți",
   "videoSend.close": "Nu trimiteți acest videoclip",
+  "videoSend.gif": "Trimiteți ca GIF",
+  "videoSend.gifOn": "Se trimite ca GIF: fără sunet, în buclă",
+  "loadGif": "Încărcați GIF-ul",
+  "openGif": "Deschideți GIF-ul",
   "editor.originalNoEdits": "„Trimite originalul” trimite fotografia așa cum a fost făcută, fără modificările dumneavoastră.",
   "editor.addText": "Adăugați text",
   "editor.draw": "Desenați",
@@ -338,17 +342,13 @@ export const ro: Translation<typeof en> = {
   "scan.reading": "Se citește textul…",
   "scan.skipReading": "Omiteți citirea textului",
   "viewer.playMotion": "Redați mișcarea",
-  "videoSend.gif": "Send as GIF", // en
-  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
-  "loadGif": "Load GIF", // en
-  "openGif": "Open GIF", // en
-  "viewer.saveMenu": "Save", // en
-  "viewer.saveMotionVideo": "Save as video", // en
-  "editor.motionLabel": "Send with motion", // en
-  "editor.motionOn": "Motion", // en
-  "editor.motionStill": "Still", // en
-  "editor.motionOnHint": "The few seconds around the photo go with it. Tap to send the photo only.", // en
-  "editor.motionOffHint": "Only the photo goes. Tap to send its motion too.", // en
-  "editor.coverFrame": "Photo from the motion", // en
-  "editor.coverCamera": "The photo the camera took", // en
+  "viewer.saveMenu": "Salvați",
+  "viewer.saveMotionVideo": "Salvați ca videoclip",
+  "editor.motionLabel": "Trimiteți cu mișcare",
+  "editor.motionOn": "Mișcare",
+  "editor.motionStill": "Statică",
+  "editor.motionOnHint": "Cele câteva secunde din jurul fotografiei merg împreună cu ea. Atingeți pentru a trimite doar fotografia.",
+  "editor.motionOffHint": "Se trimite doar fotografia. Atingeți pentru a trimite și mișcarea ei.",
+  "editor.coverFrame": "Fotografie din mișcare",
+  "editor.coverCamera": "Fotografia făcută de cameră",
 };

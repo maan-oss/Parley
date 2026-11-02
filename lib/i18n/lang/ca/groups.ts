@@ -31,6 +31,13 @@ export const ca: Translation<typeof en> = {
   "community.about": "De què va? (opcional)",
   "community.description": "Descripció",
   "community.note": "Vostè en serà administrador. Només els administradors poden publicar al canal d’anuncis.",
+  "community.listed": "Mostrar a Descobrir",
+  "community.listedOff": "Privada. Només hi poden entrar les persones que afegeixi, i el nom i la descripció estan xifrats de principi a fi.",
+  "community.listedOn": "Qualsevol persona la pot trobar i entrar-hi, així que el nom i la descripció no estan xifrats.",
+  "community.sealedName": "Comunitat",
+  "community.privateNote": "Privada · xifrada de principi a fi",
+  "community.addMembers": "Afegir membres",
+  "community.addMembersSub": "Des de la informació dels anuncis",
   "community.create": "Crear comunitat",
   "community.ready": "{name} ja està a punt",
   "community.yours": "Les seves comunitats",
@@ -56,6 +63,26 @@ export const ca: Translation<typeof en> = {
   "community.leave": "Sortir",
   "community.leaveTitle": "Sortir de la comunitat",
   "community.join": "Unir-se a la comunitat",
+  "community.edit": "Editar comunitat",
+  "community.saving": "Desant…",
+  "community.saved": "Comunitat actualitzada",
+  "community.noKey": "Aquest dispositiu encara no pot obrir la clau de la comunitat. Obri els anuncis de la comunitat i torni-ho a provar.",
+  "community.manage": "Gestionar grups",
+  "community.manageSub": "Afegeixi grups dels quals és administrador, o tregui’n",
+  "community.manageNote": "Els membres d’un grup veuen una línia quan s’uneix a la comunitat o en surt. S’uneixen a la comunitat per si mateixos.",
+  "community.inThis_one": "{count} grup en aquesta comunitat",
+  "community.inThis_other": "{count} grups en aquesta comunitat",
+  "community.inThis_many": "{count} de grups en aquesta comunitat",
+  "community.yourGroups": "Els seus grups que pot afegir",
+  "community.noneToAdd": "Els grups dels quals és administrador i que no són en cap comunitat apareixen aquí.",
+  "community.add": "Afegir",
+  "community.remove": "Elimina",
+  "community.addName": "Afegeix {name} a la comunitat",
+  "community.removeName": "Treu {name} de la comunitat",
+  "community.added": "S’ha afegit {name}",
+  "community.removed": "S’ha tret {name}",
+  "community.upcoming": "Properament en aquesta comunitat",
+  "community.announcementsShort": "Anuncis",
   "admin.nameRequired": "Un grup necessita un nom.",
   "admin.editInfo": "Editar la informació del grup",
   "admin.editInfoText": "Canviar el nom, la descripció i la foto del grup.",
@@ -120,7 +147,7 @@ export const ca: Translation<typeof en> = {
   "refused.sent": "Enllaç d’invitació enviat",
   "refused.sentTo_one": "Enllaç d’invitació enviat a {count} persona",
   "refused.sentTo_other": "Enllaç d’invitació enviat a {count} persones",
-  "refused.ok": "OK", // en
+  "refused.ok": "D’acord",
   "broadcast.recipients_one": "{count} destinatari",
   "broadcast.recipients_other": "{count} destinataris",
   "broadcast.separator": ", ", // en
@@ -190,30 +217,4 @@ export const ca: Translation<typeof en> = {
   "safety.stay": "Quedar-se",
   "safety.quiet": "Els seus missatges queden amagats i no fa cap so fins que vostè ho decideixi.",
   "safety.left": "Ha sortit del grup",
-  "community.listed": "List in Discover", // en
-  "community.listedOff": "Private. Only people you add can join, and its name and description are end-to-end encrypted.", // en
-  "community.listedOn": "Anyone can find and join it, so its name and description aren’t encrypted.", // en
-  "community.sealedName": "Community", // en
-  "community.privateNote": "Private · end-to-end encrypted", // en
-  "community.addMembers": "Add members", // en
-  "community.addMembersSub": "From the announcements’ info", // en
-  "community.edit": "Edit community", // en
-  "community.saving": "Saving…", // en
-  "community.saved": "Community updated", // en
-  "community.noKey": "This device can’t open the community’s key yet. Open the community’s announcements, then try again.", // en
-  "community.manage": "Manage groups", // en
-  "community.manageSub": "Add groups you’re an admin of, or take groups out", // en
-  "community.manageNote": "A group’s members see a line when it joins or leaves the community. They join the community themselves.", // en
-  "community.inThis_one": "{count} group in this community", // en
-  "community.inThis_other": "{count} groups in this community", // en
-  "community.yourGroups": "Your groups you can add", // en
-  "community.noneToAdd": "Groups you’re an admin of that aren’t in a community show here.", // en
-  "community.add": "Add", // en
-  "community.remove": "Remove", // en
-  "community.addName": "Add {name} to the community", // en
-  "community.removeName": "Take {name} out of the community", // en
-  "community.added": "Added {name}", // en
-  "community.removed": "Took {name} out", // en
-  "community.upcoming": "Coming up in this community", // en
-  "community.announcementsShort": "Announcements", // en
 };

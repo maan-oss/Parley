@@ -184,6 +184,12 @@ export const ja: Translation<typeof en> = {
   "nav.newChat": "新規チャットを開始",
   "connection.connecting": "接続しています…",
   "connection.waiting": "ネットワークを待っています",
+  "connection.queued_one": "{count} 件が送信待ち",
+  "connection.queued_other": "{count} 件が送信待ち",
+  "waiting.title": "送信待ち",
+  "waiting.note": "これらは、Parley がネットワークに接続できるようになり次第、この順番で自動的に送信されます。写真、ボイスメッセージ、ファイルは、この端末で暗号化されたまま待機します。",
+  "waiting.none": "すべて送信しました。",
+  "waiting.clock": "待機中",
   "connection.back": "接続しました",
   "update.ready": "アップデートの準備ができました",
   "update.restart": "再起動",
@@ -204,6 +210,7 @@ export const ja: Translation<typeof en> = {
   "alert.newMessage": "新しいメッセージ",
   "alert.mentioned": "{name}が{chat}であなたをメンションしました",
   "alert.fromSender": "{name}：{text}",
+  "alert.forAccount": "{title} · {account}", // en
   "refreshed": "最新の状態です",
   "search.archived": "アーカイブされたチャットを検索",
   "search.messages": "メッセージ",
@@ -341,11 +348,4 @@ export const ja: Translation<typeof en> = {
   "labels.none": "ラベルはまだありません。ラベルを作成して、このチャットに付けましょう。",
   "labels.new": "新しいラベル",
   "labels.saved": "ラベルを保存しました",
-  "alert.forAccount": "{title} · {account}", // en
-  "connection.queued_one": "{count} to send", // en
-  "connection.queued_other": "{count} to send", // en
-  "waiting.title": "Waiting to send", // en
-  "waiting.note": "These go by themselves, in this order, as soon as Parley can reach the network. Photos, voice messages and files wait sealed on this device.", // en
-  "waiting.none": "Everything has been sent.", // en
-  "waiting.clock": "Waiting", // en
 };

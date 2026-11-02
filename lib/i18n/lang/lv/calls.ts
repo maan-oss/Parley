@@ -81,6 +81,8 @@ export const lv: Translation<typeof en> = {
   "notice.left": "{name} izgāja",
   "notice.hand": "{name} pacēla roku",
   "notice.mutedYou": "{name} izslēdza jūsu mikrofonu",
+  "notice.loweredYou": "{name} nolaida jūsu roku",
+  "notice.loweredYouLine": "Nolaida jūsu roku",
   "tile.mute": "Izslēgt mikrofonu: {name}",
   "tile.message": "Rakstīt: {name}",
   "participants.open": "Dalībnieki",
@@ -187,6 +189,26 @@ export const lv: Translation<typeof en> = {
   "request.approveName": "Ielaist {name}",
   "request.denyName": "Neielaist {name}",
   "request.approveAll": "Apstiprināt visus",
+  "request.admitAll_one": "Ielaist {count}",
+  "request.admitAll_other": "Ielaist visus {count}",
+  "request.admitAll_zero": "Ielaist visus {count}",
+  "request.admitted_one": "Ielaists {count} cilvēks",
+  "request.admitted_other": "Ielaisti {count} cilvēki",
+  "request.admitted_zero": "Ielaisti {count} cilvēku",
+  "lock.title": "Aizslēgt šo zvanu",
+  "lock.sub": "Neviens jauns nevar pievienoties vai lūgt pievienoties. Gaidošos joprojām var ielaist.",
+  "lock.on": "Zvans aizslēgts",
+  "lock.onLine": "Neviens jauns nevar pievienoties",
+  "lock.unlock": "Atslēgt",
+  "lock.done": "Zvans aizslēgts. Neviens jauns nevar pievienoties.",
+  "lock.undone": "Zvans atslēgts",
+  "guestCheck.open": "Pārbaudīt vārdu",
+  "guestCheck.openName": "Pārbaudīt vārdu: {name}",
+  "guestCheck.title": "Pārbaudīt: {name}",
+  "guestCheck.typed": "Viņu ierakstītais vārds",
+  "guestCheck.none": "Viesiem nav Parley konta, tāpēc neviens šo vārdu nav pārbaudījis. Ielaidiet viņus, ja zināt, kas viņi ir.",
+  "guestCheck.lookalike": "Tas izskatās pēc {contact}, kuru pazīstat Parley. Viņš pievienotos ar savu kontu, nevis kā viesis. Pirms ielaižat šo cilvēku, pārbaudiet to ar viņu.",
+  "guestCheck.mixed": "Šajā vārdā sajauktas burtu zīmes no dažādiem alfabētiem, tāpēc viens vārds var izskatīties kā cits.",
   "request.more_one": "Vēl {count} gaida",
   "request.more_other": "Vēl {count} gaida",
   "request.more_zero": "Vēl {count} gaida",
@@ -261,6 +283,7 @@ export const lv: Translation<typeof en> = {
   "control.speakerOn": "Ieslēgt skaļruni",
   "control.speakerOff": "Izslēgt skaļruni",
   "control.pip": "Attēls attēlā",
+  "pip.close": "Aizvērt attēlu attēlā",
   "control.shareScreen": "Kopīgot ekrānu",
   "control.stopSharing": "Pārtraukt kopīgošanu",
   "control.cancel": "Atcelt zvanu",
@@ -291,6 +314,45 @@ export const lv: Translation<typeof en> = {
   "link.voiceTitle": "Balss zvana saite",
   "link.explain_one": "Ikviens, kas ir pierakstījies Parley un kam ir saite, var pievienoties zvanam, līdz {count} personai vienlaikus. Saite darbojas 24 stundas vai līdz to atsauksiet.",
   "link.explain_other": "Ikviens, kas ir pierakstījies Parley un kam ir saite, var pievienoties zvanam, līdz {count} cilvēkiem vienlaikus. Saite darbojas 24 stundas vai līdz to atsauksiet.",
+  "link.explainChoose_one": "Ikviens, kam ir saite, var pievienoties zvanam, vienlaikus līdz {count} cilvēkam. Tā darbojas tik ilgi, cik izvēlēsieties, vai līdz to atsauksiet.",
+  "link.explainChoose_other": "Ikviens, kam ir saite, var pievienoties zvanam, vienlaikus līdz {count} cilvēkiem. Tā darbojas tik ilgi, cik izvēlēsieties, vai līdz to atsauksiet.",
+  "link.explainChoose_zero": "Ikviens, kam ir saite, var pievienoties zvanam, vienlaikus līdz {count} cilvēkiem. Tā darbojas tik ilgi, cik izvēlēsieties, vai līdz to atsauksiet.",
+  "link.lasts": "Darbojas",
+  "link.lastsDay": "1 diena",
+  "link.lastsWeek": "1 nedēļa",
+  "link.lastsUntil": "Līdz datumam",
+  "link.lastsScheduled": "Saite darbojas vēl dažas stundas pēc zvana neatkarīgi no jūsu izvēles.",
+  "link.schedule": "Ieplānot zvanu",
+  "link.scheduleSub": "Iestatiet sākuma laiku. Jūs saņemsiet atgādinājumu, un ikviens, kam ir saite, varēs pievienot zvanu savam kalendāram.",
+  "link.remindLabel": "Atgādināt man",
+  "link.startPast": "Šis laiks ir pagājis. Izvēlieties vēlāku.",
+  "link.createScheduled": "Izveidot ieplānotu saiti",
+  "link.statusStopped": "Derīguma termiņš beidzies. Tā vairs nedarbojas.",
+  "link.statusWorksOn_one": "Derīga līdz {date}, {time}, līdz {count} cilvēkam",
+  "link.statusWorksOn_other": "Derīga līdz {date}, {time}, līdz {count} cilvēkiem",
+  "link.statusWorksOn_zero": "Derīga līdz {date}, {time}, līdz {count} cilvēkiem",
+  "link.detailWorksOn": "derīga līdz {date}",
+  "link.detailStarts": "sākas {when}",
+  "link.startsAt": "Zvans sākas",
+  "link.startedAt": "Zvans sākās",
+  "link.calendarVideo": "Parley video zvans ar {name}",
+  "link.calendarVoice": "Parley balss zvans ar {name}",
+  "link.calendarVideoMine": "Parley video zvans",
+  "link.calendarVoiceMine": "Parley balss zvans",
+  "link.calendarNote": "Pievienojieties no zvana saites, kad pienāks laiks.",
+  "link.calendarPrivacy": "Pievienojot kalendāram, jūsu izvēlētajam kalendāram tiek nosūtīts zvana laiks un saite, ja šajā ierīcē tā ir. Atgādinājums paliek Parley, šifrēts tikai jūsu pašu ierīcēm.",
+  "link.remindVideo": "Video zvans ar {name}",
+  "link.remindVoice": "Balss zvans ar {name}",
+  "link.remindMineVideo": "Jūsu video zvans",
+  "link.remindMineVoice": "Jūsu balss zvans",
+  "lobby.noteVoiceOn": "Pievienosieties ar ieslēgtu mikrofonu. Saite darbojas līdz {date}, {time}.",
+  "lobby.noteVideoOn": "Pievienosieties ar ieslēgtu mikrofonu un kameru. Saite darbojas līdz {date}, {time}.",
+  "lobby.expiredAny": "Šī saite vairs nedarbojas. Lūdziet {name} jaunu.",
+  "lobby.expiredAnyAnon": "Šī saite vairs nedarbojas. Palūdziet jaunu tam, kas to nosūtīja.",
+  "lobby.startsTitle": "Zvans sākas",
+  "lobby.startsSoon": "Varat pievienoties tagad un pagaidīt pārējos.",
+  "lobby.locked": "{name} ir aizslēdzis šo zvanu. Neviens jauns pašlaik nevar pievienoties.",
+  "lobby.joinNow": "Pievienoties tagad",
   "link.create": "Izveidot saiti",
   "link.creating": "Izveido…",
   "link.copied": "Saite nokopēta",
@@ -541,62 +603,4 @@ export const lv: Translation<typeof en> = {
   "native.ongoingVoice": "Notiekošs balss zvans",
   "native.ongoingVideo": "Notiekošs video zvans",
   "native.channel": "Notiekoši zvani",
-  "notice.loweredYou": "{name} lowered your hand", // en
-  "notice.loweredYouLine": "Lowered your hand", // en
-  "request.admitAll_one": "Let {count} in", // en
-  "request.admitAll_other": "Let all {count} in", // en
-  "request.admitted_one": "Let {count} person in", // en
-  "request.admitted_other": "Let {count} people in", // en
-  "lock.title": "Lock this call", // en
-  "lock.sub": "Nobody new can join or ask to join. People waiting can still be let in.", // en
-  "lock.on": "Call locked", // en
-  "lock.onLine": "Nobody new can join", // en
-  "lock.unlock": "Unlock", // en
-  "lock.done": "Call locked. Nobody new can join.", // en
-  "lock.undone": "Call unlocked", // en
-  "guestCheck.open": "Check name", // en
-  "guestCheck.openName": "Check {name}’s name", // en
-  "guestCheck.title": "Check {name}", // en
-  "guestCheck.typed": "Name they typed", // en
-  "guestCheck.none": "Guests have no Parley account, so nobody has checked this name. Let them in if you know who they are.", // en
-  "guestCheck.lookalike": "This looks like {contact}, someone you know on Parley. They would join with their own account, not as a guest. Check with them before you let this person in.", // en
-  "guestCheck.mixed": "This name mixes letters from different alphabets, which can make one name look like another.", // en
-  "link.explainChoose_one": "Anyone who has the link can join the call, up to {count} person at a time. It works for as long as you choose, or until you revoke it.", // en
-  "link.explainChoose_other": "Anyone who has the link can join the call, up to {count} people at a time. It works for as long as you choose, or until you revoke it.", // en
-  "link.lasts": "Works for", // en
-  "link.lastsDay": "1 day", // en
-  "link.lastsWeek": "1 week", // en
-  "link.lastsUntil": "Until a date", // en
-  "link.lastsScheduled": "It keeps working until a few hours after the call, whatever you pick.", // en
-  "link.schedule": "Schedule the call", // en
-  "link.scheduleSub": "Set when it starts. You get a reminder, and anyone with the link can add it to their calendar.", // en
-  "link.remindLabel": "Remind me", // en
-  "link.startPast": "That time has passed. Pick a later one.", // en
-  "link.createScheduled": "Create scheduled link", // en
-  "link.statusStopped": "Expired. It doesn’t work anymore.", // en
-  "link.statusWorksOn_one": "Works until {date}, {time}, up to {count} person", // en
-  "link.statusWorksOn_other": "Works until {date}, {time}, up to {count} people", // en
-  "link.detailWorksOn": "works until {date}", // en
-  "link.detailStarts": "starts {when}", // en
-  "link.startsAt": "Call starts", // en
-  "link.startedAt": "Call started", // en
-  "link.calendarVideo": "Parley video call with {name}", // en
-  "link.calendarVoice": "Parley voice call with {name}", // en
-  "link.calendarVideoMine": "Parley video call", // en
-  "link.calendarVoiceMine": "Parley voice call", // en
-  "link.calendarNote": "Join from the call link when it’s time.", // en
-  "link.calendarPrivacy": "Add to calendar sends the call’s time, and its link when this device has it, to the calendar you pick. The reminder stays in Parley, sealed for your own devices.", // en
-  "link.remindVideo": "{name}’s video call", // en
-  "link.remindVoice": "{name}’s voice call", // en
-  "link.remindMineVideo": "Your video call", // en
-  "link.remindMineVoice": "Your voice call", // en
-  "lobby.noteVoiceOn": "You’ll join with your microphone on. The link works until {date}, {time}.", // en
-  "lobby.noteVideoOn": "You’ll join with your microphone and camera on. The link works until {date}, {time}.", // en
-  "lobby.expiredAny": "This link has stopped working. Ask {name} for a new one.", // en
-  "lobby.expiredAnyAnon": "This link has stopped working. Ask whoever sent it for a new one.", // en
-  "lobby.startsTitle": "Call starts", // en
-  "lobby.startsSoon": "You can join now and wait for the others.", // en
-  "lobby.locked": "{name} has locked this call. Nobody new can join right now.", // en
-  "lobby.joinNow": "Join now", // en
-  "pip.close": "Close picture in picture", // en
 };

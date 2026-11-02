@@ -214,6 +214,33 @@ export const ky: Translation<typeof en> = {
   "home.signingOut": "Чыгууда…",
   "home.signOutTitle": "Parley'ден чыгасызбы?",
   "home.signOutBody": "Бул браузер сиздин чаттарыңызды жана ачкычтарыңызды унутат. Каалаган убакта кайра кирсеңиз болот.",
+  "home.signOutBodyOthers": "Бул түзмөк ушул аккаунттун чаттарын жана ачкычтарын унутат. Бул жердеги башка аккаунттарыңыз кирген бойдон калат.",
+  "accounts.title": "Аккаунттар",
+  "accounts.switch": "Аккаунтту которуу",
+  "accounts.switchTo": "Ушул аккаунтка өтүү",
+  "accounts.add": "Аккаунт кошуу",
+  "accounts.addSub": "Кириңиз же жаңысын түзүңүз. Бул түзмөктө максимум {max}, ал эми ушул аккаунт кирген бойдон калат.",
+  "accounts.addTitle": "Аккаунт кошуу",
+  "accounts.inUse": "Колдонулууда",
+  "accounts.unread_one": "{count} окулбаган билдирүү",
+  "accounts.unread_other": "{count} окулбаган билдирүү",
+  "accounts.othersUnread_one": "Башка аккаунттарыңызда {count} окулбаган билдирүү",
+  "accounts.othersUnread_other": "Башка аккаунттарыңызда {count} окулбаган билдирүү",
+  "accounts.more": "{name} үчүн дагы",
+  "accounts.remove": "Бул түзмөктөн алып салуу",
+  "accounts.removeTitle": "{name} аккаунтун бул түзмөктөн алып саласызбы?",
+  "accounts.removeBody": "Бул түзмөк аккаунттун чаттарын, ачкычтарын жана колдонмо кулпусун унутат, ал эми билдирмелер бул жерде токтойт. Башка түзмөктөрүңүздө эч нерсе өзгөрбөйт, аккаунтту каалаган убакта кайра кошо аласыз.",
+  "accounts.removeAction": "Алып салуу",
+  "accounts.removed": "{name} бул түзмөктөн алынып салынды",
+  "accounts.signOutAll": "Бардык аккаунттардан чыгуу",
+  "accounts.signOutAllTitle": "Бардык аккаунттардан чыгасызбы?",
+  "accounts.signOutAllBody": "Бул түзмөк ар бир аккаунттун чаттарын жана ачкычтарын унутат. Каалаган убакта кайра кире аласыз.",
+  "accounts.signOutAllAction": "Баарынан чыгуу",
+  "accounts.note": "Билдирмелер ар бир аккаунттан келе берет, ар бири өз аты менен. Ар бир аккаунт бул жерде өз чаттарын, ачкычтарын, медиасын жана колдонмо кулпусун сактайт.",
+  "accounts.holdPhone": "Каалаган убакта которуу үчүн таб тилкесиндеги «Жөндөөлөр» баскычын басып туруңуз.",
+  "accounts.holdDesktop": "Каалаган убакта которуу үчүн каптал панелдеги сүрөтүңүздү оң баскыч менен чыкылдатыңыз.",
+  "accounts.switching": "{name} аккаунтуна өтүүдө",
+  "accounts.inCall": "Аккаунтту которуудан мурун чалууну аяктаңыз.",
   "home.signOutAction": "Чыгуу",
   "home.signedInAs": "{handle} катары кирилген",
   "account.photoUpdated": "Профиль сүрөтү жаңыланды",
@@ -226,6 +253,7 @@ export const ky: Translation<typeof en> = {
   "profile.editName": "Атты түзөтүү",
   "profile.editAbout": "Жөнүндөнү түзөтүү",
   "profile.addAbout": "Өзүңүз жөнүндө сап кошуңуз",
+  "profile.sealedNote": "Өзүңүз тууралуу сап, сүрөт жана баннер башынан аягына чейин шифрленген. Аларды купуялык жөндөөлөрүңүз уруксат берген адамдар гана көрө алат.",
   "profile.hint": "Өзгөртүү үчүн атыңызды, сапыңызды же баннериңизди басыңыз.",
   "profile.bannerUpdated": "Баннер жаңыланды",
   "profile.bannerRemoved": "Баннер алынып салынды",
@@ -566,7 +594,7 @@ export const ky: Translation<typeof en> = {
   "storage.resetUsage": "Статистиканы тазалоо",
   "storage.power": "Кубатты үнөмдөө",
   "storage.powerOff": "Өчүк",
-  "storage.powerOn": "On", // en
+  "storage.powerOn": "Күйгүзүлгөн",
   "storage.powerAuto": "Автоматтык",
   "storage.powerNote": "Анимациялардын жана сүрөттөрдүн көбүн токтотот, ошондо Parley батареяны азыраак колдонот.",
   "storage.powerAutoNote": "Батареянын заряды {percent} деңгээлинен төмөн болуп, түзмөк зарядданбай жатканда өзү күйгүзүлөт.",
@@ -577,6 +605,8 @@ export const ky: Translation<typeof en> = {
   "a11y.reduceMotionSub": "Көпчүлүк анимацияны өчүрүү",
   "a11y.highContrast": "Жогорку контраст",
   "a11y.highContrastSub": "Күчтүү чектер жана текст",
+  "a11y.haptics": "Дирилдөө",
+  "a11y.hapticsSub": "Тандаганда, жөнөткөндө жана жазганда сезилген тийүүлөр. «Кыймылды азайтуу» аларды күйгүзүлгөн бойдон калтырат.",
   "a11y.textSize": "Текст өлчөмү",
   "a11y.sizeDefault": "Демейки",
   "a11y.sizeLarger": "Чоңураак",
@@ -809,10 +839,13 @@ export const ky: Translation<typeof en> = {
   "appearance.scheduleOff": "Телефонуңузга ылайык",
   "appearance.darkHours": "Караңгы режимдин убактысы",
   "appearance.darkFrom": "Башталышы",
-  "appearance.darkTo": "To", // en
+  "appearance.darkTo": "Аякташы",
   "appearance.black": "Таза кара",
   "appearance.blackSub": "Түнкүсүн чыныгы кара, OLED экрандарга ыңгайлуураак",
   "security.notifyOn": "Аккаунтуңузга жаңы жерден кирилгенде башка түзмөктөрүңүздө билдирме алыңыз.",
+  "security.hold": "Жаңы коопсуздук номеринде билдирүүлөрдү кармап туруу",
+  "security.holdSub": "Текшерилген байланышыңыздын коопсуздук номери жаңырганда, ага жөнөтүлгөн билдирүүлөр сиз аны текшергенге чейин күтөт.",
+  "security.holdNote": "Коопсуздук номери бирөө жаңы телефондо же браузерде киргенде өзгөрөт. Адатта иш ушуну менен гана чектелет, ал эми билдирүүлөрүңүздү кармап туруу бул жагынан ишенимдүү.",
   "security.alertTitle": "Аккаунтуңузга жаңы кирүү",
   "security.alertBody": "{device}. Бул сиз болбосоңуз, Жөндөөлөр → Байланышкан түзмөктөр бөлүмүндө сеансты аяктаңыз.",
   "security.directoryTitle": "Аккаунтуңуз үчүн сизге тааныш эмес ачкыч тизмеде турат",
@@ -837,6 +870,12 @@ export const ky: Translation<typeof en> = {
   "strict.lineLinks": "No link previews, so no page is opened for a link",
   "strict.lineAlerts": "Коопсуздук билдирмелери күйгүзүлгөн бойдон калат",
   "strict.lineMedia": "Бейтааныш адамдардын медиасы сиз басмайынча күтөт",
+  "strict.lineVerified": "Текшерилген байланыштын коопсуздук номери өзгөрсө, ага жөнөтүлгөн билдирүүлөр күтөт",
+  "strict.lineTwoStepOn": "Эки баскычтуу текшерүү күйгүзүлгөн",
+  "strict.lineTwoStepOff": "Эки баскычтуу текшерүү үчүн аутентификатор колдонмосу керек",
+  "strict.setUpTwoStep": "Орнотуу",
+  "strict.twoStepMissing": "Катуу режимди бүтүрүү үчүн эки баскычтуу текшерүүнү орнотуңуз.",
+  "strict.heldShortOn": "Катуу режим күйгүзүлгөндө күйөт",
   "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
   "strict.turnOn": "Күйгүзүү",
   "strict.turnedOn": "Катуу режим күйгүзүлгөн",
@@ -914,6 +953,7 @@ export const ky: Translation<typeof en> = {
   "family.teen.groups": "Сизди ким топторго кошо алат",
   "family.teen.channels": "Каналдар",
   "family.teen.meet": "Адамдар менен таанышуу",
+  "family.teen.accounts": "Бул түзмөктөгү башка аккаунттар",
   "family.teen.profile": "Статусуңузду, сүрөтүңүздү, өзүңүз жөнүндөгү маалыматты жана акыркы кирген убактыңызды ким көрөт",
   "family.teen.quiet": "Тынчтык убактысы",
   "family.teen.media": "Байланыштарыңызда жок адамдардын медиасы",
@@ -946,7 +986,7 @@ export const ky: Translation<typeof en> = {
   "family.teen.endingSub": "Же {name} макул болсо, эртерээк.",
   "family.teen.keep": "Көзөмөлдү калтыруу",
   "family.teen.kept": "Көзөмөл уланат. {name} адамына кабарланды.",
-  "family.on": "On", // en
+  "family.on": "Күйгүзүлгөн",
   "family.off": "Өчүк",
   "family.quiet.span": "{from} менен {to} аралыгы",
   "family.setBy": "Койгон: {name}",
@@ -973,6 +1013,8 @@ export const ky: Translation<typeof en> = {
   "family.parent.channelsSub": "Ачык каналдарга жазылуу",
   "family.parent.meet": "Адамдар менен таанышуу",
   "family.parent.meetSub": "Тааныбаган адамдарды табуу жана алар тарабынан табылуу",
+  "family.parent.accounts": "Башка аккаунттар",
+  "family.parent.accountsSub": "Алардын телефонуна же браузерине дагы бир Parley аккаунтун кошуу",
   "family.parent.profile": "Анын статусун, сүрөтүн, өзү жөнүндөгү маалыматын жана акыркы кирген убактысын ким көрөт",
   "family.parent.profileContacts": "Байланыштар гана",
   "family.parent.profileContactsSub": "Калгандары анын атын гана көрөт",
@@ -982,7 +1024,7 @@ export const ky: Translation<typeof en> = {
   "family.parent.quiet": "Тынчтык убактысы",
   "family.parent.quietSub": "Бул убакыттын аралыгында {name} адамынын телефонунда эскертүүлөр болбойт. Сиздин чалууларыңыз шыңгырай берет.",
   "family.parent.quietFrom": "Башталышы",
-  "family.parent.quietTo": "To", // en
+  "family.parent.quietTo": "Аякташы",
   "family.parent.quietNote": "{name} адамынын өз саатына жараша, кайда болбосун.",
   "family.parent.media": "Тааныбаган адамдардын медиасы",
   "family.parent.mediaSub": "{name} адамынын байланыштарында жок адамдардын сүрөттөрү, видеолору жана файлдары басууну күтөт. Дайыма күйүк.",
@@ -1147,46 +1189,4 @@ export const ky: Translation<typeof en> = {
   "business.items.uploading": "Сүрөт кошулууда…",
   "business.items.full": "Каталогуңуз толгон ({max} товар). Башкасын кошуу үчүн бирин өчүрүңүз.",
   "business.items.photoFailed": "Бул сүрөттү кошуу мүмкүн болгон жок. Башкасын байкап көрүңүз.",
-  "profile.sealedNote": "Your about line, photo and banner are end-to-end encrypted. Only the people your privacy settings allow can see them.", // en
-  "security.hold": "Hold messages on a new safety number", // en
-  "security.holdSub": "When a contact you verified gets a new safety number, messages to them wait until you check it.", // en
-  "security.holdNote": "A safety number changes when someone signs in on a new phone or browser. Usually that’s all it is; holding your messages makes sure.", // en
-  "strict.lineVerified": "Messages to a verified contact wait if their safety number changes", // en
-  "strict.lineTwoStepOn": "Two-step verification is on", // en
-  "strict.lineTwoStepOff": "Two-step verification needs an authenticator app", // en
-  "strict.setUpTwoStep": "Set up", // en
-  "strict.twoStepMissing": "Set up two-step verification to finish strict mode.", // en
-  "strict.heldShortOn": "On while strict mode is on", // en
-  "home.signOutBodyOthers": "This device forgets this account’s chats and keys. Your other accounts here stay signed in.", // en
-  "accounts.title": "Accounts", // en
-  "accounts.switch": "Switch account", // en
-  "accounts.switchTo": "Switch to this account", // en
-  "accounts.add": "Add account", // en
-  "accounts.addSub": "Sign in or create one. Up to {max} on this device, and this one stays signed in.", // en
-  "accounts.addTitle": "Add account", // en
-  "accounts.inUse": "In use", // en
-  "accounts.unread_one": "{count} unread message", // en
-  "accounts.unread_other": "{count} unread messages", // en
-  "accounts.othersUnread_one": "{count} unread message in your other accounts", // en
-  "accounts.othersUnread_other": "{count} unread messages in your other accounts", // en
-  "accounts.more": "More for {name}", // en
-  "accounts.remove": "Remove from this device", // en
-  "accounts.removeTitle": "Remove {name} from this device?", // en
-  "accounts.removeBody": "This device forgets its chats, keys and app lock, and its alerts stop here. Nothing changes on your other devices, and you can add it again any time.", // en
-  "accounts.removeAction": "Remove", // en
-  "accounts.removed": "{name} removed from this device", // en
-  "accounts.signOutAll": "Sign out of all accounts", // en
-  "accounts.signOutAllTitle": "Sign out of all accounts?", // en
-  "accounts.signOutAllBody": "This device forgets every account’s chats and keys. You can sign in again any time.", // en
-  "accounts.signOutAllAction": "Sign out of all", // en
-  "accounts.note": "Alerts keep coming from every account, each one named. Each account keeps its own chats, keys, media and app lock here.", // en
-  "accounts.holdPhone": "Touch and hold Settings in the tab bar to switch at any time.", // en
-  "accounts.holdDesktop": "Right-click your photo in the sidebar to switch at any time.", // en
-  "accounts.switching": "Switching to {name}", // en
-  "accounts.inCall": "End the call before switching accounts.", // en
-  "family.teen.accounts": "Other accounts on this device", // en
-  "family.parent.accounts": "Other accounts", // en
-  "family.parent.accountsSub": "Adding another Parley account on their phone or browser", // en
-  "a11y.haptics": "Haptics", // en
-  "a11y.hapticsSub": "Taps you can feel as you choose, send and record. Reduce motion leaves them on.", // en
 };

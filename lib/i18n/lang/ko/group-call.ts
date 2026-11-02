@@ -52,35 +52,35 @@ export const ko: Translation<typeof en> = {
   "voiceChat.react": "반응",
   "voiceChat.reactWith": "{emoji} 반응 보내기",
   "voiceChat.noMic": "음성 채팅에 참여하려면 Parley에서 마이크를 사용할 수 있어야 해요.",
-  "voiceChat.noMicListen": "Parley couldn’t open your microphone. You’re still listening.", // en
-  "voiceChat.listen": "Listen", // en
-  "voiceChat.listenLabel": "Listen to the voice chat, with your microphone off", // en
-  "voiceChat.listening": "Listening · your microphone is off", // en
-  "voiceChat.admin": "Admin", // en
-  "voiceChat.personLabel": "{name}: what you can do", // en
-  "voiceChat.handPlace": "Hand raised, number {count} in line", // en
-  "voiceChat.handFirst": "Hand raised · next to speak", // en
-  "voiceChat.handLater_one": "Hand raised · {count} person before them", // en
-  "voiceChat.handLater_other": "Hand raised · {count} people before them", // en
-  "voiceChat.canSpeak": "Microphone on", // en
-  "voiceChat.next": "Next to speak", // en
-  "voiceChat.justNow": "Just now", // en
-  "voiceChat.handsUp_one": "{count} hand up", // en
-  "voiceChat.handsUp_other": "{count} hands up", // en
-  "voiceChat.invite": "Invite to speak", // en
-  "voiceChat.inviteName": "Invite {name} to speak", // en
-  "voiceChat.inviteSub": "They’re asked. Their microphone stays off until they choose.", // en
-  "voiceChat.invited": "Asked {name} to speak", // en
-  "voiceChat.lower": "Lower hand", // en
-  "voiceChat.lowerName": "Lower {name}’s hand", // en
-  "voiceChat.askTitle": "{name} invites you to speak", // en
-  "voiceChat.askNotNow": "Not now", // en
-  "voiceChat.askUnmute": "Unmute", // en
-  "voiceChat.captions": "Live captions", // en
-  "voiceChat.captionsOn": "Turn on live captions", // en
-  "voiceChat.captionsOff": "Turn off live captions", // en
-  "voiceChat.captionsPreparing": "Getting captions ready on this device…", // en
-  "voiceChat.captionsWaiting": "What people say will show here.", // en
-  "voiceChat.captionsNote": "Written on this device. The call’s audio isn’t sent anywhere.", // en
-  "voiceChat.captionsUnavailable": "Live captions aren’t available in your language on this device.", // en
+  "voiceChat.noMicListen": "Parley에서 마이크를 열 수 없었어요. 듣기는 계속할 수 있어요.",
+  "voiceChat.listen": "듣기",
+  "voiceChat.listenLabel": "마이크를 끄고 음성 채팅 듣기",
+  "voiceChat.listening": "듣는 중 · 마이크 꺼짐",
+  "voiceChat.admin": "관리자",
+  "voiceChat.personLabel": "{name}님: 할 수 있는 일",
+  "voiceChat.handPlace": "손 든 상태, 대기 {count}번째",
+  "voiceChat.handFirst": "손 든 상태 · 다음 발언자",
+  "voiceChat.handLater_one": "손 든 상태 · 앞에 {count}명",
+  "voiceChat.handLater_other": "손 든 상태 · 앞에 {count}명",
+  "voiceChat.canSpeak": "마이크 켜짐",
+  "voiceChat.next": "다음 발언자",
+  "voiceChat.justNow": "방금",
+  "voiceChat.handsUp_one": "{count}명 손 듦",
+  "voiceChat.handsUp_other": "{count}명 손 듦",
+  "voiceChat.invite": "발언 요청",
+  "voiceChat.inviteName": "{name}님에게 발언 요청",
+  "voiceChat.inviteSub": "상대에게 요청이 가요. 상대가 선택하기 전까지 마이크는 꺼져 있어요.",
+  "voiceChat.invited": "{name}님에게 발언을 요청했어요",
+  "voiceChat.lower": "손 내리기",
+  "voiceChat.lowerName": "{name}님의 손 내리기",
+  "voiceChat.askTitle": "{name}님이 발언을 요청했어요",
+  "voiceChat.askNotNow": "나중에",
+  "voiceChat.askUnmute": "음소거 해제",
+  "voiceChat.captions": "실시간 자막",
+  "voiceChat.captionsOn": "실시간 자막 켜기",
+  "voiceChat.captionsOff": "실시간 자막 끄기",
+  "voiceChat.captionsPreparing": "이 기기에서 자막을 준비하는 중…",
+  "voiceChat.captionsWaiting": "사람들이 말하는 내용이 여기에 표시돼요.",
+  "voiceChat.captionsNote": "이 기기에서 작성돼요. 통화 오디오는 어디로도 전송되지 않아요.",
+  "voiceChat.captionsUnavailable": "이 기기에서는 사용 중인 언어의 실시간 자막을 지원하지 않아요.",
 };

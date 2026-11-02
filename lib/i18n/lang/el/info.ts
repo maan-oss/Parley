@@ -13,18 +13,19 @@ export const el: Translation<typeof en> = {
   "memberAdmin": "{name}, διαχειριστής",
   "members_one": "{count} μέλος",
   "members_other": "{count} μέλη",
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "membersSeeAll_one": "Εμφάνιση όλων ({count})",
+  "membersSeeAll_other": "Εμφάνιση όλων ({count})",
+  "membersSeeAllHint": "Αναζήτηση με όνομα ή όνομα χρήστη",
+  "membersSearch": "Αναζήτηση μελών",
+  "membersNoMatch": "Κανένα μέλος δεν ταιριάζει με «{query}»",
+  "membersFound_one": "Βρέθηκε {count} μέλος",
+  "membersFound_other": "Βρέθηκαν {count} μέλη",
   "subtitle.group_one": "Ομάδα · {count} μέλος",
   "subtitle.group_other": "Ομάδα · {count} μέλη",
   "subtitle.channel_one": "Κανάλι · {count} μέλος",
   "subtitle.channel_other": "Κανάλι · {count} μέλη",
   "partOf": "Μέρος του {name}",
+  "channelMembersHidden": "Στις ανακοινώσεις μιας κοινότητας, τα μέλη βλέπουν μόνο τους διαχειριστές της, και μόνο οι διαχειριστές βλέπουν ποιοι άλλοι συμμετέχουν.",
   "editName": "Επεξεργασία ονόματος ομάδας",
   "editDescription": "Επεξεργασία περιγραφής ομάδας",
   "description.add": "Προσθήκη περιγραφής ομάδας",
@@ -362,6 +363,9 @@ export const el: Translation<typeof en> = {
   "common.withMore_other": "{names} +{count}", // en
   "encryption.groupReactions": "Αντιδράσεις",
   "encryption.groupOpen": "Δεν είναι ακόμη κρυπτογραφημένα από άκρο σε άκρο: η φωτογραφία της ομάδας, ποιοι είναι στην ομάδα και ποιοι είναι οι διαχειριστές της, και ποια μηνύματα είναι καρφιτσωμένα (όχι τι λένε).",
+  "encryption.groupStillOpen": "Δεν είναι κρυπτογραφημένα από άκρο σε άκρο: ποιοι είναι στην ομάδα και ποιοι είναι οι διαχειριστές της, κάτι που χρειάζεται ο διακομιστής για να παραδίδει μηνύματα. Μια φωτογραφία ομάδας που ορίστηκε προτού κρυπτογραφούνται οι φωτογραφίες μένει όπως ήταν μέχρι να την αλλάξει κάποιος.",
+  "encryption.groupPhoto": "Η φωτογραφία της ομάδας",
+  "encryption.groupPins": "Ποια μηνύματα είναι καρφιτσωμένα, και οι ετικέτες μελών",
   "encryption.tabCode": "Κωδικός",
   "encryption.tabScan": "Σάρωση",
   "encryption.qrLabel": "Ο αριθμός ασφαλείας σας με τον/την {name}, ως κωδικός QR",
@@ -424,8 +428,4 @@ export const el: Translation<typeof en> = {
   "business.item.open": "Άνοιγμα: {name}",
   "business.labels": "Ετικέτες",
   "business.labelsNone": "Καμία",
-  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
-  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
-  "encryption.groupPhoto": "The group’s photo", // en
-  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

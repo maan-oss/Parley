@@ -184,6 +184,12 @@ export const mr: Translation<typeof en> = {
   "nav.newChat": "नवीन चॅट सुरू करा",
   "connection.connecting": "जोडणी होत आहे…",
   "connection.waiting": "नेटवर्कची वाट पाहत आहे",
+  "connection.queued_one": "{count} पाठवायचे",
+  "connection.queued_other": "{count} पाठवायचे",
+  "waiting.title": "पाठवण्याच्या प्रतीक्षेत",
+  "waiting.note": "हे आपोआप, याच क्रमाने, Parley ला नेटवर्क मिळताच जातात. फोटो, व्हॉइस संदेश आणि फाइल्स या डिव्हाइसवर सीलबंद राहून थांबतात.",
+  "waiting.none": "सर्व काही पाठवले गेले आहे.",
+  "waiting.clock": "प्रतीक्षा",
   "connection.back": "जोडले गेले",
   "update.ready": "अपडेट तयार आहे",
   "update.restart": "रीस्टार्ट करा",
@@ -204,6 +210,7 @@ export const mr: Translation<typeof en> = {
   "alert.newMessage": "नवीन संदेश",
   "alert.mentioned": "{name} ने {chat} मध्ये तुमचा उल्लेख केला",
   "alert.fromSender": "{name}: {text}", // en
+  "alert.forAccount": "{title} · {account}", // en
   "refreshed": "सर्व अद्ययावत आहे",
   "search.archived": "आर्काइव्ह केलेल्या चॅटमध्ये शोधा",
   "search.messages": "संदेश",
@@ -341,11 +348,4 @@ export const mr: Translation<typeof en> = {
   "labels.none": "तुमच्याकडे अजून कोणतेही लेबल नाही. एक तयार करा, मग ते या चॅटला लावा.",
   "labels.new": "नवीन लेबल",
   "labels.saved": "लेबल सेव्ह झाले",
-  "alert.forAccount": "{title} · {account}", // en
-  "connection.queued_one": "{count} to send", // en
-  "connection.queued_other": "{count} to send", // en
-  "waiting.title": "Waiting to send", // en
-  "waiting.note": "These go by themselves, in this order, as soon as Parley can reach the network. Photos, voice messages and files wait sealed on this device.", // en
-  "waiting.none": "Everything has been sent.", // en
-  "waiting.clock": "Waiting", // en
 };

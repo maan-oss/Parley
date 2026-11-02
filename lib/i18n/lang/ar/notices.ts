@@ -9,6 +9,10 @@ export const ar: Translation<typeof en> = {
   "addedYouTo": "أضافك {who}",
   "joinedByLink": "انضم {who} باستخدام رابط دعوة",
   "joinedByLinkYou": "انضممت باستخدام رابط دعوة",
+  "communityAdded": "أضاف {who} هذه المجموعة إلى المجتمع «{name}»",
+  "communityAddedYou": "أضفت هذه المجموعة إلى المجتمع «{name}»",
+  "communityRemoved": "أزال {who} هذه المجموعة من المجتمع «{name}»",
+  "communityRemovedYou": "أزلت هذه المجموعة من المجتمع «{name}»",
   "left": "غادر {who} المجموعة",
   "leftYou": "غادرت المجموعة",
   "removed": "أزال {who} {them}",
@@ -131,8 +135,4 @@ export const ar: Translation<typeof en> = {
   "family.endKeptTeen": "اخترت إبقاء الإشراف وأُبلغ {parent}",
   "family.ended": "انتهى الإشراف على حساب {teen}. أصبح بإمكانه تغيير إعداداته من جديد.",
   "family.endedTeen": "انتهى إشراف {parent}. أصبح بإمكانك تغيير إعداداتك من جديد.",
-  "communityAdded": "{who} added this group to the community “{name}”", // en
-  "communityAddedYou": "You added this group to the community “{name}”", // en
-  "communityRemoved": "{who} removed this group from the community “{name}”", // en
-  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

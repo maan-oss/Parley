@@ -13,18 +13,19 @@ export const de: Translation<typeof en> = {
   "memberAdmin": "{name}, Administrator",
   "members_one": "{count} Mitglied",
   "members_other": "{count} Mitglieder",
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "membersSeeAll_one": "Alle {count} ansehen",
+  "membersSeeAll_other": "Alle {count} ansehen",
+  "membersSeeAllHint": "Nach Name oder Benutzername suchen",
+  "membersSearch": "Mitglieder suchen",
+  "membersNoMatch": "Kein Mitglied passt zu „{query}“",
+  "membersFound_one": "{count} Mitglied gefunden",
+  "membersFound_other": "{count} Mitglieder gefunden",
   "subtitle.group_one": "Gruppe · {count} Mitglied",
   "subtitle.group_other": "Gruppe · {count} Mitglieder",
   "subtitle.channel_one": "Kanal · {count} Mitglied",
   "subtitle.channel_other": "Kanal · {count} Mitglieder",
   "partOf": "Teil von {name}",
+  "channelMembersHidden": "In den Ankündigungen einer Community sehen Mitglieder nur deren Administratoren, und nur die Administratoren sehen, wer sonst noch dabei ist.",
   "editName": "Gruppennamen bearbeiten",
   "editDescription": "Gruppenbeschreibung bearbeiten",
   "description.add": "Gruppenbeschreibung hinzufügen",
@@ -362,6 +363,9 @@ export const de: Translation<typeof en> = {
   "common.withMore_other": "{names} +{count}", // en
   "encryption.groupReactions": "Reaktionen",
   "encryption.groupOpen": "Noch nicht Ende-zu-Ende-verschlüsselt: das Gruppenfoto, wer in der Gruppe ist und wer Administrator ist, und welche Nachrichten angeheftet sind (nicht, was darin steht).",
+  "encryption.groupStillOpen": "Nicht Ende-zu-Ende-verschlüsselt: wer in der Gruppe ist und wer ihre Administratoren sind, was der Server braucht, um Nachrichten zuzustellen. Ein Gruppenfoto, das gesetzt wurde, bevor Fotos verschlüsselt wurden, bleibt so, bis es jemand ändert.",
+  "encryption.groupPhoto": "Das Foto der Gruppe",
+  "encryption.groupPins": "Welche Nachrichten angeheftet sind, und Mitglieder-Tags",
   "encryption.tabCode": "Code", // en
   "encryption.tabScan": "Scannen",
   "encryption.qrLabel": "Ihre Sicherheitsnummer mit {name} als QR-Code",
@@ -424,8 +428,4 @@ export const de: Translation<typeof en> = {
   "business.item.open": "{name} öffnen",
   "business.labels": "Labels", // en
   "business.labelsNone": "Keine",
-  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
-  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
-  "encryption.groupPhoto": "The group’s photo", // en
-  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

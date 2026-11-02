@@ -14,13 +14,15 @@ export const ro: Translation<typeof en> = {
   "members_one": "{count} membru",
   "members_other": "{count} de membri",
   "members_few": "{count} membri",
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "membersSeeAll_one": "Afișați ({count})",
+  "membersSeeAll_other": "Afișați toți ({count})",
+  "membersSeeAll_few": "Afișați toți ({count})",
+  "membersSeeAllHint": "Căutați după nume sau nume de utilizator",
+  "membersSearch": "Căutați membri",
+  "membersNoMatch": "Niciun membru nu se potrivește cu „{query}”",
+  "membersFound_one": "{count} membru găsit",
+  "membersFound_other": "{count} de membri găsiți",
+  "membersFound_few": "{count} membri găsiți",
   "subtitle.group_one": "Grup · {count} membru",
   "subtitle.group_other": "Grup · {count} de membri",
   "subtitle.group_few": "Grup · {count} membri",
@@ -28,6 +30,7 @@ export const ro: Translation<typeof en> = {
   "subtitle.channel_other": "Canal · {count} de membri",
   "subtitle.channel_few": "Canal · {count} membri",
   "partOf": "Parte din {name}",
+  "channelMembersHidden": "În anunțurile unei comunități, membrii văd doar administratorii acesteia, iar doar administratorii văd cine mai face parte din ea.",
   "editName": "Editați numele grupului",
   "editDescription": "Editați descrierea grupului",
   "description.add": "Adăugați descrierea grupului",
@@ -372,6 +375,9 @@ export const ro: Translation<typeof en> = {
   "common.withMore_few": "{names} +{count}",
   "encryption.groupReactions": "Reacții",
   "encryption.groupOpen": "Încă necriptate cap-coadă: fotografia grupului, cine face parte din grup și cine sunt administratorii, precum și ce mesaje sunt fixate (nu și ce spun acestea).",
+  "encryption.groupStillOpen": "Necriptat integral: cine face parte din grup și cine sunt administratorii acestuia, lucruri de care serverul are nevoie pentru a livra mesajele. O fotografie de grup setată înainte ca fotografiile să fie criptate rămâne așa până când cineva o schimbă.",
+  "encryption.groupPhoto": "Fotografia grupului",
+  "encryption.groupPins": "Ce mesaje sunt fixate și etichetele membrilor",
   "encryption.tabCode": "Cod",
   "encryption.tabScan": "Scanare",
   "encryption.qrLabel": "Numărul dumneavoastră de siguranță cu {name}, sub formă de cod QR",
@@ -435,8 +441,4 @@ export const ro: Translation<typeof en> = {
   "business.item.open": "Deschideți {name}",
   "business.labels": "Etichete",
   "business.labelsNone": "Niciuna",
-  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
-  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
-  "encryption.groupPhoto": "The group’s photo", // en
-  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

@@ -81,6 +81,8 @@ export const hu: Translation<typeof en> = {
   "notice.left": "{name} kilépett",
   "notice.hand": "{name} feltartotta a kezét",
   "notice.mutedYou": "{name} lenémította Önt",
+  "notice.loweredYou": "{name} leengedte az Ön kezét",
+  "notice.loweredYouLine": "Leengedte az Ön kezét",
   "tile.mute": "{name} némítása",
   "tile.message": "Üzenet neki: {name}",
   "participants.open": "Résztvevők",
@@ -187,6 +189,24 @@ export const hu: Translation<typeof en> = {
   "request.approveName": "{name} beengedése",
   "request.denyName": "{name} elutasítása",
   "request.approveAll": "Összes jóváhagyása",
+  "request.admitAll_one": "{count} fő beengedése",
+  "request.admitAll_other": "Mindenki beengedése ({count})",
+  "request.admitted_one": "{count} fő beengedve",
+  "request.admitted_other": "{count} fő beengedve",
+  "lock.title": "A hívás zárolása",
+  "lock.sub": "Új résztvevő nem csatlakozhat, és nem kérhet csatlakozást. A várakozókat továbbra is be lehet engedni.",
+  "lock.on": "A hívás zárolva van",
+  "lock.onLine": "Új résztvevő nem csatlakozhat",
+  "lock.unlock": "Feloldás",
+  "lock.done": "A hívás zárolva. Új résztvevő nem csatlakozhat.",
+  "lock.undone": "A hívás feloldva",
+  "guestCheck.open": "Név ellenőrzése",
+  "guestCheck.openName": "{name} nevének ellenőrzése",
+  "guestCheck.title": "{name} ellenőrzése",
+  "guestCheck.typed": "A megadott név",
+  "guestCheck.none": "A vendégeknek nincs Parley-fiókjuk, ezért senki sem ellenőrizte ezt a nevet. Ha tudja, ki ő, engedje be.",
+  "guestCheck.lookalike": "Ez hasonlít a következőre: {contact}, akit ismer a Parleyn. Ő a saját fiókjával csatlakozna, nem vendégként. Mielőtt beengedi ezt a személyt, egyeztessen vele.",
+  "guestCheck.mixed": "Ez a név különböző ábécék betűit keveri, ami miatt egy név másnak tűnhet.",
   "request.more_one": "Még {count} személy vár",
   "request.more_other": "Még {count} személy vár",
   "participants.waiting": "Csatlakozásra vár",
@@ -260,6 +280,7 @@ export const hu: Translation<typeof en> = {
   "control.speakerOn": "Kihangosító bekapcsolása",
   "control.speakerOff": "Kihangosító kikapcsolása",
   "control.pip": "Kép a képben",
+  "pip.close": "Kép a képben bezárása",
   "control.shareScreen": "Képernyő megosztása",
   "control.stopSharing": "Megosztás leállítása",
   "control.cancel": "Hívás megszakítása",
@@ -290,6 +311,43 @@ export const hu: Translation<typeof en> = {
   "link.voiceTitle": "Hanghívási hivatkozás",
   "link.explain_one": "Bárki, aki be van jelentkezve a Parleyba és birtokolja a hivatkozást, csatlakozhat a híváshoz, egyszerre legfeljebb {count} személy. 24 óráig működik, vagy amíg vissza nem vonja.",
   "link.explain_other": "Bárki, aki be van jelentkezve a Parleyba és birtokolja a hivatkozást, csatlakozhat a híváshoz, egyszerre legfeljebb {count} személy. 24 óráig működik, vagy amíg vissza nem vonja.",
+  "link.explainChoose_one": "A hivatkozással bárki csatlakozhat a híváshoz, egyszerre legfeljebb {count} fő. Addig működik, ameddig Ön megadja, vagy amíg vissza nem vonja.",
+  "link.explainChoose_other": "A hivatkozással bárki csatlakozhat a híváshoz, egyszerre legfeljebb {count} fő. Addig működik, ameddig Ön megadja, vagy amíg vissza nem vonja.",
+  "link.lasts": "Érvényesség",
+  "link.lastsDay": "1 nap",
+  "link.lastsWeek": "1 hét",
+  "link.lastsUntil": "Egy dátumig",
+  "link.lastsScheduled": "A hívás után még néhány óráig működik, bármit választ is.",
+  "link.schedule": "A hívás ütemezése",
+  "link.scheduleSub": "Adja meg a kezdést. Emlékeztetőt kap, és a hivatkozással bárki hozzáadhatja a naptárához.",
+  "link.remindLabel": "Emlékeztessen",
+  "link.startPast": "Ez az időpont már elmúlt. Válasszon későbbit.",
+  "link.createScheduled": "Ütemezett hivatkozás létrehozása",
+  "link.statusStopped": "Lejárt. Már nem működik.",
+  "link.statusWorksOn_one": "Érvényes eddig: {date}, {time}, legfeljebb {count} fő",
+  "link.statusWorksOn_other": "Érvényes eddig: {date}, {time}, legfeljebb {count} fő",
+  "link.detailWorksOn": "érvényes eddig: {date}",
+  "link.detailStarts": "kezdés: {when}",
+  "link.startsAt": "A hívás kezdete",
+  "link.startedAt": "A hívás elkezdődött",
+  "link.calendarVideo": "Parley-videóhívás: {name}",
+  "link.calendarVoice": "Parley-hanghívás: {name}",
+  "link.calendarVideoMine": "Parley-videóhívás",
+  "link.calendarVoiceMine": "Parley-hanghívás",
+  "link.calendarNote": "Amikor eljön az idő, csatlakozzon a hívási hivatkozásról.",
+  "link.calendarPrivacy": "A naptárhoz adás elküldi a hívás időpontját – és a hivatkozását, ha ez az eszköz ismeri – az Ön által választott naptárnak. Az emlékeztető a Parleyban marad, és csak a saját eszközeire van titkosítva.",
+  "link.remindVideo": "{name} videóhívása",
+  "link.remindVoice": "{name} hanghívása",
+  "link.remindMineVideo": "Az Ön videóhívása",
+  "link.remindMineVoice": "Az Ön hanghívása",
+  "lobby.noteVoiceOn": "Bekapcsolt mikrofonnal csatlakozik. A hivatkozás eddig működik: {date}, {time}.",
+  "lobby.noteVideoOn": "Bekapcsolt mikrofonnal és kamerával csatlakozik. A hivatkozás eddig működik: {date}, {time}.",
+  "lobby.expiredAny": "Ez a hivatkozás már nem működik. Kérjen újat Tőle: {name}.",
+  "lobby.expiredAnyAnon": "Ez a hivatkozás már nem működik. Kérjen újat attól, aki küldte.",
+  "lobby.startsTitle": "A hívás kezdete",
+  "lobby.startsSoon": "Most is csatlakozhat, és megvárhatja a többieket.",
+  "lobby.locked": "{name} zárolta ezt a hívást. Jelenleg új résztvevő nem csatlakozhat.",
+  "lobby.joinNow": "Csatlakozás most",
   "link.create": "Hivatkozás létrehozása",
   "link.creating": "Létrehozás…",
   "link.copied": "Hivatkozás másolva",
@@ -539,62 +597,4 @@ export const hu: Translation<typeof en> = {
   "native.ongoingVoice": "Folyamatban lévő hanghívás",
   "native.ongoingVideo": "Folyamatban lévő videóhívás",
   "native.channel": "Folyamatban lévő hívások",
-  "notice.loweredYou": "{name} lowered your hand", // en
-  "notice.loweredYouLine": "Lowered your hand", // en
-  "request.admitAll_one": "Let {count} in", // en
-  "request.admitAll_other": "Let all {count} in", // en
-  "request.admitted_one": "Let {count} person in", // en
-  "request.admitted_other": "Let {count} people in", // en
-  "lock.title": "Lock this call", // en
-  "lock.sub": "Nobody new can join or ask to join. People waiting can still be let in.", // en
-  "lock.on": "Call locked", // en
-  "lock.onLine": "Nobody new can join", // en
-  "lock.unlock": "Unlock", // en
-  "lock.done": "Call locked. Nobody new can join.", // en
-  "lock.undone": "Call unlocked", // en
-  "guestCheck.open": "Check name", // en
-  "guestCheck.openName": "Check {name}’s name", // en
-  "guestCheck.title": "Check {name}", // en
-  "guestCheck.typed": "Name they typed", // en
-  "guestCheck.none": "Guests have no Parley account, so nobody has checked this name. Let them in if you know who they are.", // en
-  "guestCheck.lookalike": "This looks like {contact}, someone you know on Parley. They would join with their own account, not as a guest. Check with them before you let this person in.", // en
-  "guestCheck.mixed": "This name mixes letters from different alphabets, which can make one name look like another.", // en
-  "link.explainChoose_one": "Anyone who has the link can join the call, up to {count} person at a time. It works for as long as you choose, or until you revoke it.", // en
-  "link.explainChoose_other": "Anyone who has the link can join the call, up to {count} people at a time. It works for as long as you choose, or until you revoke it.", // en
-  "link.lasts": "Works for", // en
-  "link.lastsDay": "1 day", // en
-  "link.lastsWeek": "1 week", // en
-  "link.lastsUntil": "Until a date", // en
-  "link.lastsScheduled": "It keeps working until a few hours after the call, whatever you pick.", // en
-  "link.schedule": "Schedule the call", // en
-  "link.scheduleSub": "Set when it starts. You get a reminder, and anyone with the link can add it to their calendar.", // en
-  "link.remindLabel": "Remind me", // en
-  "link.startPast": "That time has passed. Pick a later one.", // en
-  "link.createScheduled": "Create scheduled link", // en
-  "link.statusStopped": "Expired. It doesn’t work anymore.", // en
-  "link.statusWorksOn_one": "Works until {date}, {time}, up to {count} person", // en
-  "link.statusWorksOn_other": "Works until {date}, {time}, up to {count} people", // en
-  "link.detailWorksOn": "works until {date}", // en
-  "link.detailStarts": "starts {when}", // en
-  "link.startsAt": "Call starts", // en
-  "link.startedAt": "Call started", // en
-  "link.calendarVideo": "Parley video call with {name}", // en
-  "link.calendarVoice": "Parley voice call with {name}", // en
-  "link.calendarVideoMine": "Parley video call", // en
-  "link.calendarVoiceMine": "Parley voice call", // en
-  "link.calendarNote": "Join from the call link when it’s time.", // en
-  "link.calendarPrivacy": "Add to calendar sends the call’s time, and its link when this device has it, to the calendar you pick. The reminder stays in Parley, sealed for your own devices.", // en
-  "link.remindVideo": "{name}’s video call", // en
-  "link.remindVoice": "{name}’s voice call", // en
-  "link.remindMineVideo": "Your video call", // en
-  "link.remindMineVoice": "Your voice call", // en
-  "lobby.noteVoiceOn": "You’ll join with your microphone on. The link works until {date}, {time}.", // en
-  "lobby.noteVideoOn": "You’ll join with your microphone and camera on. The link works until {date}, {time}.", // en
-  "lobby.expiredAny": "This link has stopped working. Ask {name} for a new one.", // en
-  "lobby.expiredAnyAnon": "This link has stopped working. Ask whoever sent it for a new one.", // en
-  "lobby.startsTitle": "Call starts", // en
-  "lobby.startsSoon": "You can join now and wait for the others.", // en
-  "lobby.locked": "{name} has locked this call. Nobody new can join right now.", // en
-  "lobby.joinNow": "Join now", // en
-  "pip.close": "Close picture in picture", // en
 };

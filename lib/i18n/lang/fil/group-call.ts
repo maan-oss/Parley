@@ -52,35 +52,35 @@ export const fil: Translation<typeof en> = {
   "voiceChat.react": "Mag-react",
   "voiceChat.reactWith": "Mag-react ng {emoji}",
   "voiceChat.noMic": "Kailangan ng Parley ang iyong mikropono para makasali sa voice chat.",
-  "voiceChat.noMicListen": "Parley couldn’t open your microphone. You’re still listening.", // en
-  "voiceChat.listen": "Listen", // en
-  "voiceChat.listenLabel": "Listen to the voice chat, with your microphone off", // en
-  "voiceChat.listening": "Listening · your microphone is off", // en
+  "voiceChat.noMicListen": "Hindi mabuksan ng Parley ang mikropono mo. Nakikinig ka pa rin.",
+  "voiceChat.listen": "Makinig",
+  "voiceChat.listenLabel": "Makinig sa voice chat, nang naka-off ang mikropono mo",
+  "voiceChat.listening": "Nakikinig · naka-off ang mikropono mo",
   "voiceChat.admin": "Admin", // en
-  "voiceChat.personLabel": "{name}: what you can do", // en
-  "voiceChat.handPlace": "Hand raised, number {count} in line", // en
-  "voiceChat.handFirst": "Hand raised · next to speak", // en
-  "voiceChat.handLater_one": "Hand raised · {count} person before them", // en
-  "voiceChat.handLater_other": "Hand raised · {count} people before them", // en
-  "voiceChat.canSpeak": "Microphone on", // en
-  "voiceChat.next": "Next to speak", // en
-  "voiceChat.justNow": "Just now", // en
-  "voiceChat.handsUp_one": "{count} hand up", // en
-  "voiceChat.handsUp_other": "{count} hands up", // en
-  "voiceChat.invite": "Invite to speak", // en
-  "voiceChat.inviteName": "Invite {name} to speak", // en
-  "voiceChat.inviteSub": "They’re asked. Their microphone stays off until they choose.", // en
-  "voiceChat.invited": "Asked {name} to speak", // en
-  "voiceChat.lower": "Lower hand", // en
-  "voiceChat.lowerName": "Lower {name}’s hand", // en
-  "voiceChat.askTitle": "{name} invites you to speak", // en
-  "voiceChat.askNotNow": "Not now", // en
-  "voiceChat.askUnmute": "Unmute", // en
-  "voiceChat.captions": "Live captions", // en
-  "voiceChat.captionsOn": "Turn on live captions", // en
-  "voiceChat.captionsOff": "Turn off live captions", // en
-  "voiceChat.captionsPreparing": "Getting captions ready on this device…", // en
-  "voiceChat.captionsWaiting": "What people say will show here.", // en
-  "voiceChat.captionsNote": "Written on this device. The call’s audio isn’t sent anywhere.", // en
-  "voiceChat.captionsUnavailable": "Live captions aren’t available in your language on this device.", // en
+  "voiceChat.personLabel": "{name}: ang puwede mong gawin",
+  "voiceChat.handPlace": "Nakataas ang kamay, ika-{count} sa pila",
+  "voiceChat.handFirst": "Nakataas ang kamay · susunod na magsasalita",
+  "voiceChat.handLater_one": "Nakataas ang kamay · {count} tao ang nauuna",
+  "voiceChat.handLater_other": "Nakataas ang kamay · {count} tao ang nauuna",
+  "voiceChat.canSpeak": "Naka-on ang mikropono",
+  "voiceChat.next": "Susunod na magsasalita",
+  "voiceChat.justNow": "Ngayon lang",
+  "voiceChat.handsUp_one": "{count} kamay ang nakataas",
+  "voiceChat.handsUp_other": "{count} kamay ang nakataas",
+  "voiceChat.invite": "Anyayahang magsalita",
+  "voiceChat.inviteName": "Anyayahan si {name} na magsalita",
+  "voiceChat.inviteSub": "Tatanungin sila. Mananatiling naka-off ang mikropono nila hanggang sila mismo ang pumili.",
+  "voiceChat.invited": "Inanyayahan si {name} na magsalita",
+  "voiceChat.lower": "Ibaba ang kamay",
+  "voiceChat.lowerName": "Ibaba ang kamay ni {name}",
+  "voiceChat.askTitle": "Inaanyayahan ka ni {name} na magsalita",
+  "voiceChat.askNotNow": "Hindi muna",
+  "voiceChat.askUnmute": "I-unmute",
+  "voiceChat.captions": "Live na caption",
+  "voiceChat.captionsOn": "I-on ang live na caption",
+  "voiceChat.captionsOff": "I-off ang live na caption",
+  "voiceChat.captionsPreparing": "Inihahanda ang mga caption sa device na ito…",
+  "voiceChat.captionsWaiting": "Lalabas dito ang sinasabi ng mga tao.",
+  "voiceChat.captionsNote": "Isinusulat sa device na ito. Hindi ipinapadala saanman ang audio ng tawag.",
+  "voiceChat.captionsUnavailable": "Hindi available ang live na caption sa wika mo sa device na ito.",
 };

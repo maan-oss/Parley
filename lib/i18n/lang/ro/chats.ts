@@ -188,6 +188,13 @@ export const ro: Translation<typeof en> = {
   "nav.newChat": "Începeți o conversație nouă",
   "connection.connecting": "Se conectează…",
   "connection.waiting": "Se așteaptă rețeaua",
+  "connection.queued_one": "{count} de trimis",
+  "connection.queued_other": "{count} de trimis",
+  "connection.queued_few": "{count} de trimis",
+  "waiting.title": "În așteptare pentru trimitere",
+  "waiting.note": "Acestea pleacă de la sine, în această ordine, imediat ce Parley ajunge la rețea. Fotografiile, mesajele vocale și fișierele așteaptă criptate pe acest dispozitiv.",
+  "waiting.none": "Totul a fost trimis.",
+  "waiting.clock": "În așteptare",
   "connection.back": "Conectat",
   "update.ready": "Actualizare pregătită",
   "update.restart": "Reporniți",
@@ -209,6 +216,7 @@ export const ro: Translation<typeof en> = {
   "alert.newMessage": "Mesaj nou",
   "alert.mentioned": "{name} v-a menționat în {chat}",
   "alert.fromSender": "{name}: {text}", // en
+  "alert.forAccount": "{title} · {account}", // en
   "refreshed": "Actualizat",
   "search.archived": "Căutare în conversațiile arhivate",
   "search.messages": "Mesaje",
@@ -355,11 +363,4 @@ export const ro: Translation<typeof en> = {
   "labels.none": "Nu aveți încă nicio etichetă. Creați una, apoi aplicați-o acestei conversații.",
   "labels.new": "Etichetă nouă",
   "labels.saved": "Etichete salvate",
-  "alert.forAccount": "{title} · {account}", // en
-  "connection.queued_one": "{count} to send", // en
-  "connection.queued_other": "{count} to send", // en
-  "waiting.title": "Waiting to send", // en
-  "waiting.note": "These go by themselves, in this order, as soon as Parley can reach the network. Photos, voice messages and files wait sealed on this device.", // en
-  "waiting.none": "Everything has been sent.", // en
-  "waiting.clock": "Waiting", // en
 };

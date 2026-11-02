@@ -51,6 +51,10 @@ export const ca: Translation<typeof en> = {
   "videoSend.label": "Enviar el vídeo",
   "videoSend.preview": "El vídeo que envia",
   "videoSend.close": "No enviar aquest vídeo",
+  "videoSend.gif": "Enviar com a GIF",
+  "videoSend.gifOn": "S’envia com a GIF: sense so, en bucle",
+  "loadGif": "Carregar GIF",
+  "openGif": "Obrir GIF",
   "editor.originalNoEdits": "Envia l’original envia la foto tal com es va fer, sense les seves edicions.",
   "editor.addText": "Afegir text",
   "editor.draw": "Dibuixar",
@@ -103,7 +107,7 @@ export const ca: Translation<typeof en> = {
   "viewer.closeOnceVideo": "Tancar el vídeo de visualització única",
   "viewer.oncePhoto": "Aquesta foto només es pot veure una vegada",
   "viewer.onceVideo": "Aquest vídeo només es pot veure una vegada",
-  "viewer.sentAt": "{day}, {time}", // en
+  "viewer.sentAt": "{day} a les {time}",
   "viewer.video": "Vídeo",
   "viewer.saveVideo": "Desar el vídeo",
   "viewer.fullscreen": "Pantalla completa",
@@ -334,17 +338,13 @@ export const ca: Translation<typeof en> = {
   "scan.reading": "Llegint el text…",
   "scan.skipReading": "Omet la lectura del text",
   "viewer.playMotion": "Reproduir el moviment",
-  "videoSend.gif": "Send as GIF", // en
-  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
-  "loadGif": "Load GIF", // en
-  "openGif": "Open GIF", // en
-  "viewer.saveMenu": "Save", // en
-  "viewer.saveMotionVideo": "Save as video", // en
-  "editor.motionLabel": "Send with motion", // en
-  "editor.motionOn": "Motion", // en
-  "editor.motionStill": "Still", // en
-  "editor.motionOnHint": "The few seconds around the photo go with it. Tap to send the photo only.", // en
-  "editor.motionOffHint": "Only the photo goes. Tap to send its motion too.", // en
-  "editor.coverFrame": "Photo from the motion", // en
-  "editor.coverCamera": "The photo the camera took", // en
+  "viewer.saveMenu": "Desar",
+  "viewer.saveMotionVideo": "Desar com a vídeo",
+  "editor.motionLabel": "Enviar amb moviment",
+  "editor.motionOn": "Moviment",
+  "editor.motionStill": "Estàtica",
+  "editor.motionOnHint": "Els pocs segons al voltant de la foto hi van inclosos. Toqui per enviar només la foto.",
+  "editor.motionOffHint": "Només s’envia la foto. Toqui per enviar-ne també el moviment.",
+  "editor.coverFrame": "Foto del moviment",
+  "editor.coverCamera": "La foto que ha fet la càmera",
 };

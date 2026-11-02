@@ -123,9 +123,9 @@ export const fr: Translation<typeof en> = {
   "mine.retryLabel": "Mon statut : un statut n’a pas été envoyé. Réessayer",
   "mine.discard": "Supprimer le statut non envoyé",
   "time.justNow": "À l’instant",
-  "time.dayAt": "{day}, {time}", // en
+  "time.dayAt": "{day} à {time}",
   "compose.close": "Fermer sans partager",
-  "compose.emoji": "Emoji", // en
+  "compose.emoji": "Émojis",
   "compose.font": "Police : {name}",
   "compose.backgrounds": "Fonds",
   "bg.teal": "Bleu canard",
@@ -146,7 +146,7 @@ export const fr: Translation<typeof en> = {
   "compose.tooLongText": "Les statuts vidéo peuvent durer jusqu’à {max} secondes. Choisissez un extrait plus court.",
   "compose.chooseAnother": "Choisir une autre vidéo",
   "font.sans": "Épurée",
-  "font.serif": "Serif", // en
+  "font.serif": "Avec empattement",
   "font.hand": "Manuscrite",
   "font.condensed": "Condensée",
   "font.mono": "Machine à écrire",
@@ -186,10 +186,10 @@ export const fr: Translation<typeof en> = {
   "sticker.answersToChats": "Les réponses arrivent dans vos discussions",
   "sticker.votes_one": "{count} vote", // en
   "sticker.votes_other": "{count} votes", // en
-  "sticker.votes_many": "{count} votes",
+  "sticker.votes_many": "{count} de votes",
   "sticker.votesFor_one": "{count} vote", // en
   "sticker.votesFor_other": "{count} votes", // en
-  "sticker.votesFor_many": "{count} votes",
+  "sticker.votesFor_many": "{count} de votes",
   "sticker.noVotes": "Pas encore de votes",
   "sticker.onlyOwner": "Les résultats ne sont visibles que par {name}",
   "sticker.onlyYou": "Vous seul verrez les résultats",
@@ -291,7 +291,7 @@ export const fr: Translation<typeof en> = {
   "scheduled.cancelConfirm": "Annuler le statut",
   "scheduled.cancelled": "Statut programmé annulé",
   "scheduled.mentionNote": "Mention dans votre statut programmé",
-  "archive.title": "Archive", // en
+  "archive.title": "Archives",
   "archive.open_one": "Archive, {count} statut conservé sur cet appareil",
   "archive.open_other": "Archive, {count} statuts conservés sur cet appareil",
   "archive.open_many": "Archive, {count} statuts conservés sur cet appareil",

@@ -9,6 +9,10 @@ export const ps: Translation<typeof en> = {
   "addedYouTo": "{who} تاسو ور اضافه کړل",
   "joinedByLink": "{who} د بلنې لینک په مرسته ګډون وکړ",
   "joinedByLinkYou": "تاسو د بلنې لینک په مرسته ګډون وکړل",
+  "communityAdded": "{who} دا ډله ټولنې “{name}” ته اضافه کړه",
+  "communityAddedYou": "تاسو دا ډله ټولنې “{name}” ته اضافه کړه",
+  "communityRemoved": "{who} دا ډله له ټولنې “{name}” څخه لرې کړه",
+  "communityRemovedYou": "تاسو دا ډله له ټولنې “{name}” څخه لرې کړه",
   "left": "{who} ووت",
   "leftYou": "تاسو ووتل",
   "removed": "{who} {them} لرې کړ",
@@ -99,8 +103,4 @@ export const ps: Translation<typeof en> = {
   "family.endKeptTeen": "تاسو د څارنې ادامه غوره کړه، او {parent} ته ویل شول",
   "family.ended": "د {teen} د حساب څارنه پای ته ورسېده. د دوی تنظیمات بیا د دوی د بدلولو دي.",
   "family.endedTeen": "د {parent} څارنه پای ته ورسېده. ستاسو تنظیمات بیا ستاسو د بدلولو دي.",
-  "communityAdded": "{who} added this group to the community “{name}”", // en
-  "communityAddedYou": "You added this group to the community “{name}”", // en
-  "communityRemoved": "{who} removed this group from the community “{name}”", // en
-  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

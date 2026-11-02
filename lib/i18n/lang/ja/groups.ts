@@ -31,6 +31,13 @@ export const ja: Translation<typeof en> = {
   "community.about": "どんなコミュニティですか？（任意）",
   "community.description": "説明",
   "community.note": "あなたが管理者になります。お知らせチャンネルに投稿できるのは管理者だけです。",
+  "community.listed": "「見つける」に掲載",
+  "community.listedOff": "非公開です。参加できるのは追加した人だけで、名前と説明はエンドツーエンド暗号化されます。",
+  "community.listedOn": "誰でも見つけて参加できるため、名前と説明は暗号化されません。",
+  "community.sealedName": "コミュニティ",
+  "community.privateNote": "非公開 · エンドツーエンド暗号化",
+  "community.addMembers": "メンバーを追加",
+  "community.addMembersSub": "お知らせの情報から",
   "community.create": "コミュニティを作成",
   "community.ready": "{name}の準備ができました",
   "community.yours": "あなたのコミュニティ",
@@ -56,6 +63,25 @@ export const ja: Translation<typeof en> = {
   "community.leave": "退出",
   "community.leaveTitle": "コミュニティを退出",
   "community.join": "コミュニティに参加",
+  "community.edit": "コミュニティを編集",
+  "community.saving": "保存中…",
+  "community.saved": "コミュニティを更新しました",
+  "community.noKey": "この端末ではまだコミュニティの鍵を開けません。コミュニティのお知らせを開いてから、もう一度お試しください。",
+  "community.manage": "グループを管理",
+  "community.manageSub": "自分が管理者のグループを追加するか、グループを外します",
+  "community.manageNote": "グループがコミュニティに加わったり抜けたりすると、そのグループのメンバーに通知の行が表示されます。コミュニティへの参加は、メンバー自身が行います。",
+  "community.inThis_one": "このコミュニティにグループ {count} 個",
+  "community.inThis_other": "このコミュニティにグループ {count} 個",
+  "community.yourGroups": "追加できるあなたのグループ",
+  "community.noneToAdd": "コミュニティに入っていない、自分が管理者のグループがここに表示されます。",
+  "community.add": "追加",
+  "community.remove": "外す",
+  "community.addName": "{name}をコミュニティに追加",
+  "community.removeName": "{name}をコミュニティから外す",
+  "community.added": "{name}を追加しました",
+  "community.removed": "{name}を外しました",
+  "community.upcoming": "このコミュニティの予定",
+  "community.announcementsShort": "お知らせ",
   "admin.nameRequired": "グループには名前が必要です。",
   "admin.editInfo": "グループ情報を編集",
   "admin.editInfoText": "グループの名前、説明、写真を変更します。",
@@ -186,30 +212,4 @@ export const ja: Translation<typeof en> = {
   "safety.stay": "残る",
   "safety.quiet": "あなたが選ぶまで、メッセージは非表示のままで、通知音も鳴りません。",
   "safety.left": "グループを退出しました",
-  "community.listed": "List in Discover", // en
-  "community.listedOff": "Private. Only people you add can join, and its name and description are end-to-end encrypted.", // en
-  "community.listedOn": "Anyone can find and join it, so its name and description aren’t encrypted.", // en
-  "community.sealedName": "Community", // en
-  "community.privateNote": "Private · end-to-end encrypted", // en
-  "community.addMembers": "Add members", // en
-  "community.addMembersSub": "From the announcements’ info", // en
-  "community.edit": "Edit community", // en
-  "community.saving": "Saving…", // en
-  "community.saved": "Community updated", // en
-  "community.noKey": "This device can’t open the community’s key yet. Open the community’s announcements, then try again.", // en
-  "community.manage": "Manage groups", // en
-  "community.manageSub": "Add groups you’re an admin of, or take groups out", // en
-  "community.manageNote": "A group’s members see a line when it joins or leaves the community. They join the community themselves.", // en
-  "community.inThis_one": "{count} group in this community", // en
-  "community.inThis_other": "{count} groups in this community", // en
-  "community.yourGroups": "Your groups you can add", // en
-  "community.noneToAdd": "Groups you’re an admin of that aren’t in a community show here.", // en
-  "community.add": "Add", // en
-  "community.remove": "Remove", // en
-  "community.addName": "Add {name} to the community", // en
-  "community.removeName": "Take {name} out of the community", // en
-  "community.added": "Added {name}", // en
-  "community.removed": "Took {name} out", // en
-  "community.upcoming": "Coming up in this community", // en
-  "community.announcementsShort": "Announcements", // en
 };

@@ -52,35 +52,35 @@ export const el: Translation<typeof en> = {
   "voiceChat.react": "Αντίδραση",
   "voiceChat.reactWith": "Αντίδραση με {emoji}",
   "voiceChat.noMic": "Το Parley χρειάζεται το μικρόφωνό σας για να συμμετάσχετε στη φωνητική συνομιλία.",
-  "voiceChat.noMicListen": "Parley couldn’t open your microphone. You’re still listening.", // en
-  "voiceChat.listen": "Listen", // en
-  "voiceChat.listenLabel": "Listen to the voice chat, with your microphone off", // en
-  "voiceChat.listening": "Listening · your microphone is off", // en
-  "voiceChat.admin": "Admin", // en
-  "voiceChat.personLabel": "{name}: what you can do", // en
-  "voiceChat.handPlace": "Hand raised, number {count} in line", // en
-  "voiceChat.handFirst": "Hand raised · next to speak", // en
-  "voiceChat.handLater_one": "Hand raised · {count} person before them", // en
-  "voiceChat.handLater_other": "Hand raised · {count} people before them", // en
-  "voiceChat.canSpeak": "Microphone on", // en
-  "voiceChat.next": "Next to speak", // en
-  "voiceChat.justNow": "Just now", // en
-  "voiceChat.handsUp_one": "{count} hand up", // en
-  "voiceChat.handsUp_other": "{count} hands up", // en
-  "voiceChat.invite": "Invite to speak", // en
-  "voiceChat.inviteName": "Invite {name} to speak", // en
-  "voiceChat.inviteSub": "They’re asked. Their microphone stays off until they choose.", // en
-  "voiceChat.invited": "Asked {name} to speak", // en
-  "voiceChat.lower": "Lower hand", // en
-  "voiceChat.lowerName": "Lower {name}’s hand", // en
-  "voiceChat.askTitle": "{name} invites you to speak", // en
-  "voiceChat.askNotNow": "Not now", // en
-  "voiceChat.askUnmute": "Unmute", // en
-  "voiceChat.captions": "Live captions", // en
-  "voiceChat.captionsOn": "Turn on live captions", // en
-  "voiceChat.captionsOff": "Turn off live captions", // en
-  "voiceChat.captionsPreparing": "Getting captions ready on this device…", // en
-  "voiceChat.captionsWaiting": "What people say will show here.", // en
-  "voiceChat.captionsNote": "Written on this device. The call’s audio isn’t sent anywhere.", // en
-  "voiceChat.captionsUnavailable": "Live captions aren’t available in your language on this device.", // en
+  "voiceChat.noMicListen": "Το Parley δεν μπόρεσε να ανοίξει το μικρόφωνό σας. Συνεχίζετε να ακούτε.",
+  "voiceChat.listen": "Ακρόαση",
+  "voiceChat.listenLabel": "Ακρόαση της φωνητικής συνομιλίας, με κλειστό μικρόφωνο",
+  "voiceChat.listening": "Ακρόαση · το μικρόφωνό σας είναι κλειστό",
+  "voiceChat.admin": "Διαχειριστής",
+  "voiceChat.personLabel": "{name}: τι μπορείτε να κάνετε",
+  "voiceChat.handPlace": "Σηκωμένο χέρι, θέση {count} στη σειρά",
+  "voiceChat.handFirst": "Σηκωμένο χέρι · επόμενο στη σειρά",
+  "voiceChat.handLater_one": "Σηκωμένο χέρι · {count} άτομο πριν",
+  "voiceChat.handLater_other": "Σηκωμένο χέρι · {count} άτομα πριν",
+  "voiceChat.canSpeak": "Μικρόφωνο ανοιχτό",
+  "voiceChat.next": "Επόμενος/η στη σειρά",
+  "voiceChat.justNow": "Μόλις τώρα",
+  "voiceChat.handsUp_one": "{count} χέρι σηκωμένο",
+  "voiceChat.handsUp_other": "{count} χέρια σηκωμένα",
+  "voiceChat.invite": "Πρόσκληση για ομιλία",
+  "voiceChat.inviteName": "Πρόσκληση του/της {name} για ομιλία",
+  "voiceChat.inviteSub": "Το άτομο ειδοποιείται. Το μικρόφωνό του μένει κλειστό μέχρι να το ανοίξει.",
+  "voiceChat.invited": "Στάλθηκε πρόσκληση ομιλίας στον/στην {name}",
+  "voiceChat.lower": "Κατέβασμα χεριού",
+  "voiceChat.lowerName": "Κατέβασμα του χεριού του/της {name}",
+  "voiceChat.askTitle": "Ο/Η {name} σας προσκαλεί να μιλήσετε",
+  "voiceChat.askNotNow": "Όχι τώρα",
+  "voiceChat.askUnmute": "Κατάργηση σίγασης",
+  "voiceChat.captions": "Ζωντανοί υπότιτλοι",
+  "voiceChat.captionsOn": "Ενεργοποίηση ζωντανών υποτίτλων",
+  "voiceChat.captionsOff": "Απενεργοποίηση ζωντανών υποτίτλων",
+  "voiceChat.captionsPreparing": "Προετοιμασία υποτίτλων σε αυτή τη συσκευή…",
+  "voiceChat.captionsWaiting": "Όσα λένε οι συμμετέχοντες θα εμφανίζονται εδώ.",
+  "voiceChat.captionsNote": "Γράφονται σε αυτή τη συσκευή. Ο ήχος της κλήσης δεν στέλνεται πουθενά.",
+  "voiceChat.captionsUnavailable": "Οι ζωντανοί υπότιτλοι δεν είναι διαθέσιμοι στη γλώσσα σας σε αυτή τη συσκευή.",
 };

@@ -31,6 +31,13 @@ export const sv: Translation<typeof en> = {
   "community.about": "Vad handlar den om? (valfritt)",
   "community.description": "Beskrivning",
   "community.note": "Ni blir dess admin. Bara admins kan skriva i annonskanalen.",
+  "community.listed": "Visa i Upptäck",
+  "community.listedOff": "Privat. Bara personer ni lägger till kan gå med, och dess namn och beskrivning är krypterade från början till slut.",
+  "community.listedOn": "Vem som helst kan hitta och gå med i den, så dess namn och beskrivning är inte krypterade.",
+  "community.sealedName": "Gemenskap",
+  "community.privateNote": "Privat · krypterad från början till slut",
+  "community.addMembers": "Lägg till medlemmar",
+  "community.addMembersSub": "Från annonsernas info",
   "community.create": "Skapa gemenskap",
   "community.ready": "{name} är klar",
   "community.yours": "Era gemenskaper",
@@ -56,6 +63,25 @@ export const sv: Translation<typeof en> = {
   "community.leave": "Lämna",
   "community.leaveTitle": "Lämna gemenskapen",
   "community.join": "Gå med i gemenskapen",
+  "community.edit": "Redigera gemenskap",
+  "community.saving": "Sparar…",
+  "community.saved": "Gemenskapen uppdaterades",
+  "community.noKey": "Den här enheten kan inte öppna gemenskapens nyckel än. Öppna gemenskapens annonser och försök sedan igen.",
+  "community.manage": "Hantera grupper",
+  "community.manageSub": "Lägg till grupper som ni är admin för, eller ta bort grupper",
+  "community.manageNote": "Medlemmarna i en grupp ser en rad när den går med i gemenskapen eller lämnar den. De går med i gemenskapen själva.",
+  "community.inThis_one": "{count} grupp i den här gemenskapen",
+  "community.inThis_other": "{count} grupper i den här gemenskapen",
+  "community.yourGroups": "Era grupper som ni kan lägga till",
+  "community.noneToAdd": "Grupper som ni är admin för och som inte ingår i en gemenskap visas här.",
+  "community.add": "Lägg till",
+  "community.remove": "Ta bort",
+  "community.addName": "Lägg till {name} i gemenskapen",
+  "community.removeName": "Ta bort {name} från gemenskapen",
+  "community.added": "Lade till {name}",
+  "community.removed": "Tog bort {name}",
+  "community.upcoming": "På gång i den här gemenskapen",
+  "community.announcementsShort": "Annonser",
   "admin.nameRequired": "En grupp behöver ett namn.",
   "admin.editInfo": "Redigera gruppinfo",
   "admin.editInfoText": "Ändra gruppens namn, beskrivning och bild.",
@@ -186,30 +212,4 @@ export const sv: Translation<typeof en> = {
   "safety.stay": "Stanna",
   "safety.quiet": "Dess meddelanden förblir dolda och gruppen är tyst tills ni väljer något annat.",
   "safety.left": "Ni lämnade gruppen",
-  "community.listed": "List in Discover", // en
-  "community.listedOff": "Private. Only people you add can join, and its name and description are end-to-end encrypted.", // en
-  "community.listedOn": "Anyone can find and join it, so its name and description aren’t encrypted.", // en
-  "community.sealedName": "Community", // en
-  "community.privateNote": "Private · end-to-end encrypted", // en
-  "community.addMembers": "Add members", // en
-  "community.addMembersSub": "From the announcements’ info", // en
-  "community.edit": "Edit community", // en
-  "community.saving": "Saving…", // en
-  "community.saved": "Community updated", // en
-  "community.noKey": "This device can’t open the community’s key yet. Open the community’s announcements, then try again.", // en
-  "community.manage": "Manage groups", // en
-  "community.manageSub": "Add groups you’re an admin of, or take groups out", // en
-  "community.manageNote": "A group’s members see a line when it joins or leaves the community. They join the community themselves.", // en
-  "community.inThis_one": "{count} group in this community", // en
-  "community.inThis_other": "{count} groups in this community", // en
-  "community.yourGroups": "Your groups you can add", // en
-  "community.noneToAdd": "Groups you’re an admin of that aren’t in a community show here.", // en
-  "community.add": "Add", // en
-  "community.remove": "Remove", // en
-  "community.addName": "Add {name} to the community", // en
-  "community.removeName": "Take {name} out of the community", // en
-  "community.added": "Added {name}", // en
-  "community.removed": "Took {name} out", // en
-  "community.upcoming": "Coming up in this community", // en
-  "community.announcementsShort": "Announcements", // en
 };

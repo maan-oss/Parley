@@ -249,7 +249,7 @@ export const ms: Translation<typeof en> = {
   "close.title": "Kawan rapat",
   "close.empty": "Pilih siapa yang menerima kemas kini kawan rapat anda",
   "close.edit": "Edit kawan rapat anda",
-  "close.editShort": "Edit", // en
+  "close.editShort": "Sunting",
   "close.note": "Apabila anda berkongsi kemas kini, anda boleh menghantarnya kepada kawan rapat sahaja. Mereka melihat cincin hijau padanya, dan tiada orang lain yang menerimanya, apa pun tetapan privasi status anda.",
   "close.saved": "Kawan rapat: {who}",
   "close.cleared": "Senarai kawan rapat anda kosong",

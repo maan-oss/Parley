@@ -60,35 +60,39 @@ export const pl: Translation<typeof en> = {
   "voiceChat.react": "Zareaguj",
   "voiceChat.reactWith": "Zareaguj: {emoji}",
   "voiceChat.noMic": "Aby dołączyć do czatu głosowego, Parley potrzebuje dostępu do Twojego mikrofonu.",
-  "voiceChat.noMicListen": "Parley couldn’t open your microphone. You’re still listening.", // en
-  "voiceChat.listen": "Listen", // en
-  "voiceChat.listenLabel": "Listen to the voice chat, with your microphone off", // en
-  "voiceChat.listening": "Listening · your microphone is off", // en
-  "voiceChat.admin": "Admin", // en
-  "voiceChat.personLabel": "{name}: what you can do", // en
-  "voiceChat.handPlace": "Hand raised, number {count} in line", // en
-  "voiceChat.handFirst": "Hand raised · next to speak", // en
-  "voiceChat.handLater_one": "Hand raised · {count} person before them", // en
-  "voiceChat.handLater_other": "Hand raised · {count} people before them", // en
-  "voiceChat.canSpeak": "Microphone on", // en
-  "voiceChat.next": "Next to speak", // en
-  "voiceChat.justNow": "Just now", // en
-  "voiceChat.handsUp_one": "{count} hand up", // en
-  "voiceChat.handsUp_other": "{count} hands up", // en
-  "voiceChat.invite": "Invite to speak", // en
-  "voiceChat.inviteName": "Invite {name} to speak", // en
-  "voiceChat.inviteSub": "They’re asked. Their microphone stays off until they choose.", // en
-  "voiceChat.invited": "Asked {name} to speak", // en
-  "voiceChat.lower": "Lower hand", // en
-  "voiceChat.lowerName": "Lower {name}’s hand", // en
-  "voiceChat.askTitle": "{name} invites you to speak", // en
-  "voiceChat.askNotNow": "Not now", // en
-  "voiceChat.askUnmute": "Unmute", // en
-  "voiceChat.captions": "Live captions", // en
-  "voiceChat.captionsOn": "Turn on live captions", // en
-  "voiceChat.captionsOff": "Turn off live captions", // en
-  "voiceChat.captionsPreparing": "Getting captions ready on this device…", // en
-  "voiceChat.captionsWaiting": "What people say will show here.", // en
-  "voiceChat.captionsNote": "Written on this device. The call’s audio isn’t sent anywhere.", // en
-  "voiceChat.captionsUnavailable": "Live captions aren’t available in your language on this device.", // en
+  "voiceChat.noMicListen": "Parley nie udało się otworzyć Twojego mikrofonu. Nadal słuchasz.",
+  "voiceChat.listen": "Słuchaj",
+  "voiceChat.listenLabel": "Słuchaj czatu głosowego z wyłączonym mikrofonem",
+  "voiceChat.listening": "Słuchasz · mikrofon wyłączony",
+  "voiceChat.admin": "Administrator",
+  "voiceChat.personLabel": "{name}: co możesz zrobić",
+  "voiceChat.handPlace": "Ręka podniesiona, numer {count} w kolejce",
+  "voiceChat.handFirst": "Ręka podniesiona · następna osoba do głosu",
+  "voiceChat.handLater_one": "Ręka podniesiona · {count} osoba przed nimi",
+  "voiceChat.handLater_other": "Ręka podniesiona · {count} osoby przed nimi",
+  "voiceChat.handLater_few": "Ręka podniesiona · {count} osoby przed nimi",
+  "voiceChat.handLater_many": "Ręka podniesiona · {count} osób przed nimi",
+  "voiceChat.canSpeak": "Mikrofon włączony",
+  "voiceChat.next": "Następna osoba do głosu",
+  "voiceChat.justNow": "Przed chwilą",
+  "voiceChat.handsUp_one": "{count} podniesiona ręka",
+  "voiceChat.handsUp_other": "{count} podniesionej ręki",
+  "voiceChat.handsUp_few": "{count} podniesione ręce",
+  "voiceChat.handsUp_many": "{count} podniesionych rąk",
+  "voiceChat.invite": "Zaproś do mówienia",
+  "voiceChat.inviteName": "Zaproś osobę {name} do mówienia",
+  "voiceChat.inviteSub": "Dostają zaproszenie. Ich mikrofon pozostaje wyłączony, dopóki sami nie zdecydują.",
+  "voiceChat.invited": "Wysłano zaproszenie do mówienia: {name}",
+  "voiceChat.lower": "Opuść rękę",
+  "voiceChat.lowerName": "Opuść rękę: {name}",
+  "voiceChat.askTitle": "{name} zaprasza Cię do mówienia",
+  "voiceChat.askNotNow": "Nie teraz",
+  "voiceChat.askUnmute": "Włącz mikrofon",
+  "voiceChat.captions": "Napisy na żywo",
+  "voiceChat.captionsOn": "Włącz napisy na żywo",
+  "voiceChat.captionsOff": "Wyłącz napisy na żywo",
+  "voiceChat.captionsPreparing": "Przygotowywanie napisów na tym urządzeniu…",
+  "voiceChat.captionsWaiting": "To, co mówią ludzie, pojawi się tutaj.",
+  "voiceChat.captionsNote": "Tworzone na tym urządzeniu. Dźwięk rozmowy nie jest nigdzie wysyłany.",
+  "voiceChat.captionsUnavailable": "Napisy na żywo nie są dostępne w Twoim języku na tym urządzeniu.",
 };

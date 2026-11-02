@@ -51,6 +51,10 @@ export const rw: Translation<typeof en> = {
   "videoSend.label": "Ohereza video",
   "videoSend.preview": "Video urimo kohereza",
   "videoSend.close": "Ntukohereze iyi video",
+  "videoSend.gif": "Ohereza nka GIF",
+  "videoSend.gifOn": "Izoherezwa nka GIF: nta majwi, isubiramo",
+  "loadGif": "Shyiramo GIF",
+  "openGif": "Fungura GIF",
   "editor.originalNoEdits": "“Ohereza umwimerere” yohereza ifoto uko yafashwe, nta mpinduka wakoze.",
   "editor.addText": "Ongeraho inyandiko",
   "editor.draw": "Shushanya",
@@ -332,17 +336,13 @@ export const rw: Translation<typeof en> = {
   "scan.reading": "Irimo gusoma inyandiko…",
   "scan.skipReading": "Simbuka gusoma inyandiko",
   "viewer.playMotion": "Tangiza ibigenda",
-  "videoSend.gif": "Send as GIF", // en
-  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
-  "loadGif": "Load GIF", // en
-  "openGif": "Open GIF", // en
-  "viewer.saveMenu": "Save", // en
-  "viewer.saveMotionVideo": "Save as video", // en
-  "editor.motionLabel": "Send with motion", // en
-  "editor.motionOn": "Motion", // en
-  "editor.motionStill": "Still", // en
-  "editor.motionOnHint": "The few seconds around the photo go with it. Tap to send the photo only.", // en
-  "editor.motionOffHint": "Only the photo goes. Tap to send its motion too.", // en
-  "editor.coverFrame": "Photo from the motion", // en
-  "editor.coverCamera": "The photo the camera took", // en
+  "viewer.saveMenu": "Bika",
+  "viewer.saveMotionVideo": "Bika nka video",
+  "editor.motionLabel": "Ohereza n’imigendere",
+  "editor.motionOn": "Imigendere",
+  "editor.motionStill": "Ihagaze",
+  "editor.motionOnHint": "Amasegonda make akikije ifoto agendana na yo. Kanda kugira ngo wohereze ifoto gusa.",
+  "editor.motionOffHint": "Ifoto gusa ni yo igenda. Kanda kugira ngo wohereze n’imigendere yayo.",
+  "editor.coverFrame": "Ifoto iva mu migendere",
+  "editor.coverCamera": "Ifoto yafashwe na kamera",
 };

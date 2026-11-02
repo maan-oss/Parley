@@ -9,6 +9,10 @@ export const fi: Translation<typeof en> = {
   "addedYouTo": "{who} lisäsi teidät",
   "joinedByLink": "{who} liittyi kutsulinkin kautta",
   "joinedByLinkYou": "Liityitte kutsulinkin kautta",
+  "communityAdded": "{who} lisäsi tämän ryhmän yhteisöön ”{name}”",
+  "communityAddedYou": "Lisäsitte tämän ryhmän yhteisöön ”{name}”",
+  "communityRemoved": "{who} poisti tämän ryhmän yhteisöstä ”{name}”",
+  "communityRemovedYou": "Poistitte tämän ryhmän yhteisöstä ”{name}”",
   "left": "{who} poistui",
   "leftYou": "Poistuitte",
   "removed": "{who} poisti käyttäjän {them}",
@@ -99,8 +103,4 @@ export const fi: Translation<typeof en> = {
   "family.endKeptTeen": "Päätitte jatkaa valvontaa, ja {parent} sai tiedon",
   "family.ended": "Käyttäjän {teen} tilin valvonta on päättynyt. Hän voi taas itse muuttaa asetuksiaan.",
   "family.endedTeen": "{parent} ei enää valvo tiliänne. Voitte taas itse muuttaa asetuksianne.",
-  "communityAdded": "{who} added this group to the community “{name}”", // en
-  "communityAddedYou": "You added this group to the community “{name}”", // en
-  "communityRemoved": "{who} removed this group from the community “{name}”", // en
-  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

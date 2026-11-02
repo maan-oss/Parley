@@ -31,6 +31,13 @@ export const zhCN: Translation<typeof en> = {
   "community.about": "社区主题是什么？（可选）",
   "community.description": "描述",
   "community.note": "你将成为该社区的管理员。只有管理员可以在其公告频道中发布内容。",
+  "community.listed": "列入“发现”",
+  "community.listedOff": "私密。只有你添加的人才能加入，名称和描述都经过端到端加密。",
+  "community.listedOn": "任何人都可以找到并加入，所以名称和描述不加密。",
+  "community.sealedName": "社区",
+  "community.privateNote": "私密 · 端到端加密",
+  "community.addMembers": "添加成员",
+  "community.addMembersSub": "在公告的信息页中",
   "community.create": "创建社区",
   "community.ready": "{name} 已就绪",
   "community.yours": "你的社区",
@@ -56,6 +63,25 @@ export const zhCN: Translation<typeof en> = {
   "community.leave": "退出",
   "community.leaveTitle": "退出社区",
   "community.join": "加入社区",
+  "community.edit": "编辑社区",
+  "community.saving": "正在保存…",
+  "community.saved": "社区已更新",
+  "community.noKey": "此设备暂时无法打开社区密钥。请先打开该社区的公告，然后重试。",
+  "community.manage": "管理群组",
+  "community.manageSub": "添加你担任管理员的群组，或移出群组",
+  "community.manageNote": "群组加入或离开社区时，群成员会看到一行提示。成员需要自行加入社区。",
+  "community.inThis_one": "此社区有 {count} 个群组",
+  "community.inThis_other": "此社区有 {count} 个群组",
+  "community.yourGroups": "可添加的你的群组",
+  "community.noneToAdd": "你担任管理员且不在任何社区的群组会显示在这里。",
+  "community.add": "添加",
+  "community.remove": "移出",
+  "community.addName": "将 {name} 添加到社区",
+  "community.removeName": "将 {name} 移出社区",
+  "community.added": "已添加 {name}",
+  "community.removed": "已移出 {name}",
+  "community.upcoming": "此社区的近期活动",
+  "community.announcementsShort": "公告",
   "admin.nameRequired": "群组需要一个名称。",
   "admin.editInfo": "编辑群组信息",
   "admin.editInfoText": "更改群组的名称、描述和照片。",
@@ -118,7 +144,7 @@ export const zhCN: Translation<typeof en> = {
   "refused.sent": "邀请链接已发送",
   "refused.sentTo_one": "已向 {count} 位用户发送邀请链接",
   "refused.sentTo_other": "已向 {count} 位用户发送邀请链接",
-  "refused.ok": "OK", // en
+  "refused.ok": "好的",
   "broadcast.recipients_one": "{count} 位收件人",
   "broadcast.recipients_other": "{count} 位收件人",
   "broadcast.separator": "、",
@@ -186,30 +212,4 @@ export const zhCN: Translation<typeof en> = {
   "safety.stay": "留下",
   "safety.quiet": "在你做出选择之前，此群组的消息会保持隐藏，也不会发出提示音。",
   "safety.left": "你已退出群组",
-  "community.listed": "List in Discover", // en
-  "community.listedOff": "Private. Only people you add can join, and its name and description are end-to-end encrypted.", // en
-  "community.listedOn": "Anyone can find and join it, so its name and description aren’t encrypted.", // en
-  "community.sealedName": "Community", // en
-  "community.privateNote": "Private · end-to-end encrypted", // en
-  "community.addMembers": "Add members", // en
-  "community.addMembersSub": "From the announcements’ info", // en
-  "community.edit": "Edit community", // en
-  "community.saving": "Saving…", // en
-  "community.saved": "Community updated", // en
-  "community.noKey": "This device can’t open the community’s key yet. Open the community’s announcements, then try again.", // en
-  "community.manage": "Manage groups", // en
-  "community.manageSub": "Add groups you’re an admin of, or take groups out", // en
-  "community.manageNote": "A group’s members see a line when it joins or leaves the community. They join the community themselves.", // en
-  "community.inThis_one": "{count} group in this community", // en
-  "community.inThis_other": "{count} groups in this community", // en
-  "community.yourGroups": "Your groups you can add", // en
-  "community.noneToAdd": "Groups you’re an admin of that aren’t in a community show here.", // en
-  "community.add": "Add", // en
-  "community.remove": "Remove", // en
-  "community.addName": "Add {name} to the community", // en
-  "community.removeName": "Take {name} out of the community", // en
-  "community.added": "Added {name}", // en
-  "community.removed": "Took {name} out", // en
-  "community.upcoming": "Coming up in this community", // en
-  "community.announcementsShort": "Announcements", // en
 };

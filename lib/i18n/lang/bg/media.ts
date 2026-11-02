@@ -51,6 +51,10 @@ export const bg: Translation<typeof en> = {
   "videoSend.label": "Изпращане на видео",
   "videoSend.preview": "Видеото, което изпращате",
   "videoSend.close": "Не изпращай това видео",
+  "videoSend.gif": "Изпрати като GIF",
+  "videoSend.gifOn": "Изпраща се като GIF: без звук, в цикъл",
+  "loadGif": "Зареди GIF",
+  "openGif": "Отвори GIF",
   "editor.originalNoEdits": "„Изпрати оригинала“ изпраща снимката такава, каквато е заснета, без вашите редакции.",
   "editor.addText": "Добави текст",
   "editor.draw": "Рисуване",
@@ -332,17 +336,13 @@ export const bg: Translation<typeof en> = {
   "scan.reading": "Четене на текста…",
   "scan.skipReading": "Пропусни четенето на текста",
   "viewer.playMotion": "Пусни движението",
-  "videoSend.gif": "Send as GIF", // en
-  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
-  "loadGif": "Load GIF", // en
-  "openGif": "Open GIF", // en
-  "viewer.saveMenu": "Save", // en
-  "viewer.saveMotionVideo": "Save as video", // en
-  "editor.motionLabel": "Send with motion", // en
-  "editor.motionOn": "Motion", // en
-  "editor.motionStill": "Still", // en
-  "editor.motionOnHint": "The few seconds around the photo go with it. Tap to send the photo only.", // en
-  "editor.motionOffHint": "Only the photo goes. Tap to send its motion too.", // en
-  "editor.coverFrame": "Photo from the motion", // en
-  "editor.coverCamera": "The photo the camera took", // en
+  "viewer.saveMenu": "Запази",
+  "viewer.saveMotionVideo": "Запази като видео",
+  "editor.motionLabel": "Изпрати с движение",
+  "editor.motionOn": "С движение",
+  "editor.motionStill": "Без движение",
+  "editor.motionOnHint": "Няколкото секунди около снимката тръгват с нея. Докоснете, за да изпратите само снимката.",
+  "editor.motionOffHint": "Тръгва само снимката. Докоснете, за да изпратите и движението.",
+  "editor.coverFrame": "Снимка от движението",
+  "editor.coverCamera": "Снимката, направена от камерата",
 };

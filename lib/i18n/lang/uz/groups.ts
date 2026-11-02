@@ -31,6 +31,13 @@ export const uz: Translation<typeof en> = {
   "community.about": "Bu nima haqida? (ixtiyoriy)",
   "community.description": "Tavsif",
   "community.note": "Siz uning administratori bo‘lasiz. E’lonlar kanaliga faqat administratorlar yoza oladi.",
+  "community.listed": "“Kashf etish” bo‘limida ko‘rsatish",
+  "community.listedOff": "Yopiq. Faqat siz qo‘shgan odamlar qo‘shila oladi, uning nomi va tavsifi esa uchidan uchigacha shifrlangan.",
+  "community.listedOn": "Uni har kim topib, qo‘shilishi mumkin, shuning uchun uning nomi va tavsifi shifrlanmaydi.",
+  "community.sealedName": "Hamjamiyat",
+  "community.privateNote": "Yopiq · uchidan uchigacha shifrlangan",
+  "community.addMembers": "A’zolarni qo‘shish",
+  "community.addMembersSub": "E’lonlar ma’lumotidan",
   "community.create": "Hamjamiyat yaratish",
   "community.ready": "{name} tayyor",
   "community.yours": "Sizning hamjamiyatlaringiz",
@@ -56,6 +63,25 @@ export const uz: Translation<typeof en> = {
   "community.leave": "Chiqish",
   "community.leaveTitle": "Hamjamiyatdan chiqish",
   "community.join": "Hamjamiyatga qo‘shilish",
+  "community.edit": "Hamjamiyatni tahrirlash",
+  "community.saving": "Saqlanmoqda…",
+  "community.saved": "Hamjamiyat yangilandi",
+  "community.noKey": "Bu qurilma hamjamiyat kalitini hali ocha olmaydi. Hamjamiyat e’lonlarini ochib, qayta urinib ko‘ring.",
+  "community.manage": "Guruhlarni boshqarish",
+  "community.manageSub": "O‘zingiz administrator bo‘lgan guruhlarni qo‘shing yoki guruhlarni chiqaring",
+  "community.manageNote": "Guruh hamjamiyatga qo‘shilganda yoki undan chiqqanda, uning a’zolari bu haqda yozuvni ko‘radi. Hamjamiyatga ular o‘zlari qo‘shiladi.",
+  "community.inThis_one": "Bu hamjamiyatda {count} ta guruh bor",
+  "community.inThis_other": "Bu hamjamiyatda {count} ta guruh bor",
+  "community.yourGroups": "Qo‘sha oladigan guruhlaringiz",
+  "community.noneToAdd": "Hamjamiyatda bo‘lmagan, o‘zingiz administrator bo‘lgan guruhlar shu yerda ko‘rinadi.",
+  "community.add": "Qo‘shish",
+  "community.remove": "Chiqarish",
+  "community.addName": "{name} ni hamjamiyatga qo‘shish",
+  "community.removeName": "{name} ni hamjamiyatdan chiqarish",
+  "community.added": "{name} qo‘shildi",
+  "community.removed": "{name} chiqarildi",
+  "community.upcoming": "Bu hamjamiyatdagi yaqinlashayotgan tadbirlar",
+  "community.announcementsShort": "E’lonlar",
   "admin.nameRequired": "Guruhga nom kerak.",
   "admin.editInfo": "Guruh ma’lumotini tahrirlash",
   "admin.editInfoText": "Guruh nomi, tavsifi va rasmini o‘zgartirish.",
@@ -118,7 +144,7 @@ export const uz: Translation<typeof en> = {
   "refused.sent": "Taklif havolasi yuborildi",
   "refused.sentTo_one": "Taklif havolasi {count} kishiga yuborildi",
   "refused.sentTo_other": "Taklif havolasi {count} kishiga yuborildi",
-  "refused.ok": "OK", // en
+  "refused.ok": "Mayli",
   "broadcast.recipients_one": "{count} ta qabul qiluvchi",
   "broadcast.recipients_other": "{count} ta qabul qiluvchi",
   "broadcast.separator": ", ", // en
@@ -186,30 +212,4 @@ export const uz: Translation<typeof en> = {
   "safety.stay": "Qolish",
   "safety.quiet": "Siz tanlamaguningizcha, uning xabarlari yashirin turadi va ovoz chiqarmaydi.",
   "safety.left": "Siz guruhdan chiqdingiz",
-  "community.listed": "List in Discover", // en
-  "community.listedOff": "Private. Only people you add can join, and its name and description are end-to-end encrypted.", // en
-  "community.listedOn": "Anyone can find and join it, so its name and description aren’t encrypted.", // en
-  "community.sealedName": "Community", // en
-  "community.privateNote": "Private · end-to-end encrypted", // en
-  "community.addMembers": "Add members", // en
-  "community.addMembersSub": "From the announcements’ info", // en
-  "community.edit": "Edit community", // en
-  "community.saving": "Saving…", // en
-  "community.saved": "Community updated", // en
-  "community.noKey": "This device can’t open the community’s key yet. Open the community’s announcements, then try again.", // en
-  "community.manage": "Manage groups", // en
-  "community.manageSub": "Add groups you’re an admin of, or take groups out", // en
-  "community.manageNote": "A group’s members see a line when it joins or leaves the community. They join the community themselves.", // en
-  "community.inThis_one": "{count} group in this community", // en
-  "community.inThis_other": "{count} groups in this community", // en
-  "community.yourGroups": "Your groups you can add", // en
-  "community.noneToAdd": "Groups you’re an admin of that aren’t in a community show here.", // en
-  "community.add": "Add", // en
-  "community.remove": "Remove", // en
-  "community.addName": "Add {name} to the community", // en
-  "community.removeName": "Take {name} out of the community", // en
-  "community.added": "Added {name}", // en
-  "community.removed": "Took {name} out", // en
-  "community.upcoming": "Coming up in this community", // en
-  "community.announcementsShort": "Announcements", // en
 };

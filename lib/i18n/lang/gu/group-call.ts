@@ -52,35 +52,35 @@ export const gu: Translation<typeof en> = {
   "voiceChat.react": "રિએક્ટ કરો",
   "voiceChat.reactWith": "{emoji} થી રિએક્ટ કરો",
   "voiceChat.noMic": "વૉઇસ ચૅટમાં જોડાવા માટે Parley ને તમારા માઇક્રોફોનની જરૂર છે.",
-  "voiceChat.noMicListen": "Parley couldn’t open your microphone. You’re still listening.", // en
-  "voiceChat.listen": "Listen", // en
-  "voiceChat.listenLabel": "Listen to the voice chat, with your microphone off", // en
-  "voiceChat.listening": "Listening · your microphone is off", // en
-  "voiceChat.admin": "Admin", // en
-  "voiceChat.personLabel": "{name}: what you can do", // en
-  "voiceChat.handPlace": "Hand raised, number {count} in line", // en
-  "voiceChat.handFirst": "Hand raised · next to speak", // en
-  "voiceChat.handLater_one": "Hand raised · {count} person before them", // en
-  "voiceChat.handLater_other": "Hand raised · {count} people before them", // en
-  "voiceChat.canSpeak": "Microphone on", // en
-  "voiceChat.next": "Next to speak", // en
-  "voiceChat.justNow": "Just now", // en
-  "voiceChat.handsUp_one": "{count} hand up", // en
-  "voiceChat.handsUp_other": "{count} hands up", // en
-  "voiceChat.invite": "Invite to speak", // en
-  "voiceChat.inviteName": "Invite {name} to speak", // en
-  "voiceChat.inviteSub": "They’re asked. Their microphone stays off until they choose.", // en
-  "voiceChat.invited": "Asked {name} to speak", // en
-  "voiceChat.lower": "Lower hand", // en
-  "voiceChat.lowerName": "Lower {name}’s hand", // en
-  "voiceChat.askTitle": "{name} invites you to speak", // en
-  "voiceChat.askNotNow": "Not now", // en
-  "voiceChat.askUnmute": "Unmute", // en
-  "voiceChat.captions": "Live captions", // en
-  "voiceChat.captionsOn": "Turn on live captions", // en
-  "voiceChat.captionsOff": "Turn off live captions", // en
-  "voiceChat.captionsPreparing": "Getting captions ready on this device…", // en
-  "voiceChat.captionsWaiting": "What people say will show here.", // en
-  "voiceChat.captionsNote": "Written on this device. The call’s audio isn’t sent anywhere.", // en
-  "voiceChat.captionsUnavailable": "Live captions aren’t available in your language on this device.", // en
+  "voiceChat.noMicListen": "Parley તમારું માઇક્રોફોન ખોલી શક્યું નહીં. તમે હજી પણ સાંભળી રહ્યા છો.",
+  "voiceChat.listen": "સાંભળો",
+  "voiceChat.listenLabel": "માઇક્રોફોન બંધ રાખીને વૉઇસ ચૅટ સાંભળો",
+  "voiceChat.listening": "સાંભળી રહ્યા છો · તમારો માઇક્રોફોન બંધ છે",
+  "voiceChat.admin": "એડમિન",
+  "voiceChat.personLabel": "{name}: તમે શું કરી શકો છો",
+  "voiceChat.handPlace": "હાથ ઊંચો છે, લાઇનમાં {count} નંબરે",
+  "voiceChat.handFirst": "હાથ ઊંચો છે · બોલવાનો આગળનો વારો",
+  "voiceChat.handLater_one": "હાથ ઊંચો છે · તેમની પહેલાં {count} વ્યક્તિ",
+  "voiceChat.handLater_other": "હાથ ઊંચો છે · તેમની પહેલાં {count} લોકો",
+  "voiceChat.canSpeak": "માઇક્રોફોન ચાલુ",
+  "voiceChat.next": "બોલવાનો આગળનો વારો",
+  "voiceChat.justNow": "હમણાં જ",
+  "voiceChat.handsUp_one": "{count} હાથ ઊંચો",
+  "voiceChat.handsUp_other": "{count} હાથ ઊંચા",
+  "voiceChat.invite": "બોલવા માટે આમંત્રણ આપો",
+  "voiceChat.inviteName": "{name} ને બોલવા માટે આમંત્રણ આપો",
+  "voiceChat.inviteSub": "તેમને પૂછવામાં આવે છે. તેઓ પોતે પસંદ ન કરે ત્યાં સુધી તેમનો માઇક્રોફોન બંધ રહે છે.",
+  "voiceChat.invited": "{name} ને બોલવા કહેવામાં આવ્યું",
+  "voiceChat.lower": "હાથ નીચો કરો",
+  "voiceChat.lowerName": "{name} નો હાથ નીચો કરો",
+  "voiceChat.askTitle": "{name} તમને બોલવા માટે આમંત્રણ આપે છે",
+  "voiceChat.askNotNow": "અત્યારે નહીં",
+  "voiceChat.askUnmute": "અનમ્યૂટ કરો",
+  "voiceChat.captions": "લાઇવ કૅપ્શન",
+  "voiceChat.captionsOn": "લાઇવ કૅપ્શન ચાલુ કરો",
+  "voiceChat.captionsOff": "લાઇવ કૅપ્શન બંધ કરો",
+  "voiceChat.captionsPreparing": "આ ડિવાઇસ પર કૅપ્શન તૈયાર થઈ રહ્યાં છે…",
+  "voiceChat.captionsWaiting": "લોકો જે બોલશે તે અહીં દેખાશે.",
+  "voiceChat.captionsNote": "આ ડિવાઇસ પર જ લખાય છે. કૉલનો ઑડિયો ક્યાંય મોકલાતો નથી.",
+  "voiceChat.captionsUnavailable": "આ ડિવાઇસ પર તમારી ભાષામાં લાઇવ કૅપ્શન ઉપલબ્ધ નથી.",
 };

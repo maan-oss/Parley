@@ -32,6 +32,13 @@ export const lt: Translation<typeof en> = {
   "community.about": "Apie ką ji? (neprivaloma)",
   "community.description": "Aprašymas",
   "community.note": "Jūs tampate jos administratoriumi. Tik administratoriai gali skelbti skelbimų kanale.",
+  "community.listed": "Rodyti skiltyje Atrasti",
+  "community.listedOff": "Privati. Prisijungti gali tik jūsų pridėti žmonės, o jos pavadinimas ir aprašymas šifruojami nuo galo iki galo.",
+  "community.listedOn": "Bet kas gali ją rasti ir prisijungti, todėl jos pavadinimas ir aprašymas nešifruojami.",
+  "community.sealedName": "Bendruomenė",
+  "community.privateNote": "Privati · šifruojama nuo galo iki galo",
+  "community.addMembers": "Pridėti narių",
+  "community.addMembersSub": "Iš skelbimų informacijos",
   "community.create": "Sukurti bendruomenę",
   "community.ready": "{name} paruošta",
   "community.yours": "Jūsų bendruomenės",
@@ -60,6 +67,27 @@ export const lt: Translation<typeof en> = {
   "community.leave": "Išeiti",
   "community.leaveTitle": "Išeiti iš bendruomenės",
   "community.join": "Prisijungti prie bendruomenės",
+  "community.edit": "Redaguoti bendruomenę",
+  "community.saving": "Saugoma…",
+  "community.saved": "Bendruomenė atnaujinta",
+  "community.noKey": "Šis įrenginys dar negali atidaryti bendruomenės rakto. Atidarykite bendruomenės skelbimus ir bandykite dar kartą.",
+  "community.manage": "Tvarkyti grupes",
+  "community.manageSub": "Pridėkite grupes, kurių esate administratorius, arba pašalinkite grupes",
+  "community.manageNote": "Grupės nariai mato eilutę, kai grupė prisijungia prie bendruomenės arba ją palieka. Prie bendruomenės jie prisijungia patys.",
+  "community.inThis_one": "{count} grupė šioje bendruomenėje",
+  "community.inThis_other": "{count} grupių šioje bendruomenėje",
+  "community.inThis_few": "{count} grupės šioje bendruomenėje",
+  "community.inThis_many": "{count} grupės šioje bendruomenėje",
+  "community.yourGroups": "Jūsų grupės, kurias galite pridėti",
+  "community.noneToAdd": "Čia rodomos grupės, kurių esate administratorius ir kurios nėra jokioje bendruomenėje.",
+  "community.add": "Pridėti",
+  "community.remove": "Pašalinti",
+  "community.addName": "Pridėti {name} į bendruomenę",
+  "community.removeName": "Pašalinti {name} iš bendruomenės",
+  "community.added": "Pridėta: {name}",
+  "community.removed": "Pašalinta: {name}",
+  "community.upcoming": "Netrukus šioje bendruomenėje",
+  "community.announcementsShort": "Skelbimai",
   "admin.nameRequired": "Grupei reikia pavadinimo.",
   "admin.editInfo": "Keisti grupės informaciją",
   "admin.editInfoText": "Keisti grupės pavadinimą, aprašymą ir nuotrauką.",
@@ -201,30 +229,4 @@ export const lt: Translation<typeof en> = {
   "safety.stay": "Likti",
   "safety.quiet": "Jos žinutės lieka paslėptos ir ji neskleidžia garso, kol nuspręsite kitaip.",
   "safety.left": "Išėjote iš grupės",
-  "community.listed": "List in Discover", // en
-  "community.listedOff": "Private. Only people you add can join, and its name and description are end-to-end encrypted.", // en
-  "community.listedOn": "Anyone can find and join it, so its name and description aren’t encrypted.", // en
-  "community.sealedName": "Community", // en
-  "community.privateNote": "Private · end-to-end encrypted", // en
-  "community.addMembers": "Add members", // en
-  "community.addMembersSub": "From the announcements’ info", // en
-  "community.edit": "Edit community", // en
-  "community.saving": "Saving…", // en
-  "community.saved": "Community updated", // en
-  "community.noKey": "This device can’t open the community’s key yet. Open the community’s announcements, then try again.", // en
-  "community.manage": "Manage groups", // en
-  "community.manageSub": "Add groups you’re an admin of, or take groups out", // en
-  "community.manageNote": "A group’s members see a line when it joins or leaves the community. They join the community themselves.", // en
-  "community.inThis_one": "{count} group in this community", // en
-  "community.inThis_other": "{count} groups in this community", // en
-  "community.yourGroups": "Your groups you can add", // en
-  "community.noneToAdd": "Groups you’re an admin of that aren’t in a community show here.", // en
-  "community.add": "Add", // en
-  "community.remove": "Remove", // en
-  "community.addName": "Add {name} to the community", // en
-  "community.removeName": "Take {name} out of the community", // en
-  "community.added": "Added {name}", // en
-  "community.removed": "Took {name} out", // en
-  "community.upcoming": "Coming up in this community", // en
-  "community.announcementsShort": "Announcements", // en
 };

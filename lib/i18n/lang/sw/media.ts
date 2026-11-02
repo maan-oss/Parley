@@ -51,6 +51,10 @@ export const sw: Translation<typeof en> = {
   "videoSend.label": "Tuma video",
   "videoSend.preview": "Video unayotuma",
   "videoSend.close": "Usitume video hii",
+  "videoSend.gif": "Tuma kama GIF",
+  "videoSend.gifOn": "Itaenda kama GIF: bila sauti, ikijirudia",
+  "loadGif": "Pakia GIF",
+  "openGif": "Fungua GIF",
   "editor.originalNoEdits": "“Tuma faili asili” hutuma picha kama ilivyopigwa, bila mabadiliko yako.",
   "editor.addText": "Ongeza maandishi",
   "editor.draw": "Chora",
@@ -332,17 +336,13 @@ export const sw: Translation<typeof en> = {
   "scan.reading": "Inasoma maandishi…",
   "scan.skipReading": "Ruka kusoma maandishi",
   "viewer.playMotion": "Cheza mwendo",
-  "videoSend.gif": "Send as GIF", // en
-  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
-  "loadGif": "Load GIF", // en
-  "openGif": "Open GIF", // en
-  "viewer.saveMenu": "Save", // en
-  "viewer.saveMotionVideo": "Save as video", // en
-  "editor.motionLabel": "Send with motion", // en
-  "editor.motionOn": "Motion", // en
-  "editor.motionStill": "Still", // en
-  "editor.motionOnHint": "The few seconds around the photo go with it. Tap to send the photo only.", // en
-  "editor.motionOffHint": "Only the photo goes. Tap to send its motion too.", // en
-  "editor.coverFrame": "Photo from the motion", // en
-  "editor.coverCamera": "The photo the camera took", // en
+  "viewer.saveMenu": "Hifadhi",
+  "viewer.saveMotionVideo": "Hifadhi kama video",
+  "editor.motionLabel": "Tuma na mwendo",
+  "editor.motionOn": "Mwendo",
+  "editor.motionStill": "Tulivu",
+  "editor.motionOnHint": "Sekunde chache kuzunguka picha zinaenda nayo. Gusa ili kutuma picha pekee.",
+  "editor.motionOffHint": "Picha pekee ndiyo inaenda. Gusa ili kutuma na mwendo wake pia.",
+  "editor.coverFrame": "Picha kutoka kwenye mwendo",
+  "editor.coverCamera": "Picha iliyopigwa na kamera",
 };

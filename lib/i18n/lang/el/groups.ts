@@ -31,6 +31,13 @@ export const el: Translation<typeof en> = {
   "community.about": "Για τι είναι; (προαιρετικό)",
   "community.description": "Περιγραφή",
   "community.note": "Γίνεστε διαχειριστής της. Μόνο οι διαχειριστές μπορούν να δημοσιεύουν στο κανάλι ανακοινώσεών της.",
+  "community.listed": "Εμφάνιση στην Εξερεύνηση",
+  "community.listedOff": "Ιδιωτική. Μπορούν να συμμετάσχουν μόνο όσοι προσθέσετε, και το όνομα και η περιγραφή της είναι κρυπτογραφημένα από άκρο σε άκρο.",
+  "community.listedOn": "Οποιοσδήποτε μπορεί να τη βρει και να συμμετάσχει, οπότε το όνομα και η περιγραφή της δεν είναι κρυπτογραφημένα.",
+  "community.sealedName": "Κοινότητα",
+  "community.privateNote": "Ιδιωτική · κρυπτογραφημένη από άκρο σε άκρο",
+  "community.addMembers": "Προσθήκη μελών",
+  "community.addMembersSub": "Από τις πληροφορίες των ανακοινώσεων",
   "community.create": "Δημιουργία κοινότητας",
   "community.ready": "Η κοινότητα «{name}» είναι έτοιμη",
   "community.yours": "Οι κοινότητές σας",
@@ -56,6 +63,25 @@ export const el: Translation<typeof en> = {
   "community.leave": "Αποχώρηση",
   "community.leaveTitle": "Αποχώρηση από την κοινότητα",
   "community.join": "Συμμετοχή στην κοινότητα",
+  "community.edit": "Επεξεργασία κοινότητας",
+  "community.saving": "Αποθήκευση…",
+  "community.saved": "Η κοινότητα ενημερώθηκε",
+  "community.noKey": "Αυτή η συσκευή δεν μπορεί ακόμη να ανοίξει το κλειδί της κοινότητας. Ανοίξτε τις ανακοινώσεις της κοινότητας και δοκιμάστε ξανά.",
+  "community.manage": "Διαχείριση ομάδων",
+  "community.manageSub": "Προσθέστε ομάδες στις οποίες είστε διαχειριστής ή αφαιρέστε ομάδες",
+  "community.manageNote": "Τα μέλη μιας ομάδας βλέπουν μια γραμμή όταν η ομάδα προστίθεται στην κοινότητα ή αφαιρείται από αυτήν. Συμμετέχουν οι ίδιοι στην κοινότητα.",
+  "community.inThis_one": "{count} ομάδα σε αυτή την κοινότητα",
+  "community.inThis_other": "{count} ομάδες σε αυτή την κοινότητα",
+  "community.yourGroups": "Ομάδες σας που μπορείτε να προσθέσετε",
+  "community.noneToAdd": "Εδώ εμφανίζονται οι ομάδες στις οποίες είστε διαχειριστής και που δεν ανήκουν σε κοινότητα.",
+  "community.add": "Προσθήκη",
+  "community.remove": "Αφαίρεση",
+  "community.addName": "Προσθήκη της ομάδας {name} στην κοινότητα",
+  "community.removeName": "Αφαίρεση της ομάδας {name} από την κοινότητα",
+  "community.added": "Προστέθηκε: {name}",
+  "community.removed": "Αφαιρέθηκε: {name}",
+  "community.upcoming": "Προσεχώς σε αυτή την κοινότητα",
+  "community.announcementsShort": "Ανακοινώσεις",
   "admin.nameRequired": "Μια ομάδα χρειάζεται όνομα.",
   "admin.editInfo": "Επεξεργασία πληροφοριών ομάδας",
   "admin.editInfoText": "Αλλάξτε το όνομα, την περιγραφή και τη φωτογραφία της ομάδας.",
@@ -186,30 +212,4 @@ export const el: Translation<typeof en> = {
   "safety.stay": "Παραμονή",
   "safety.quiet": "Τα μηνύματά της μένουν κρυφά και δεν κάνει ήχο μέχρι να αποφασίσετε εσείς.",
   "safety.left": "Αποχωρήσατε από την ομάδα",
-  "community.listed": "List in Discover", // en
-  "community.listedOff": "Private. Only people you add can join, and its name and description are end-to-end encrypted.", // en
-  "community.listedOn": "Anyone can find and join it, so its name and description aren’t encrypted.", // en
-  "community.sealedName": "Community", // en
-  "community.privateNote": "Private · end-to-end encrypted", // en
-  "community.addMembers": "Add members", // en
-  "community.addMembersSub": "From the announcements’ info", // en
-  "community.edit": "Edit community", // en
-  "community.saving": "Saving…", // en
-  "community.saved": "Community updated", // en
-  "community.noKey": "This device can’t open the community’s key yet. Open the community’s announcements, then try again.", // en
-  "community.manage": "Manage groups", // en
-  "community.manageSub": "Add groups you’re an admin of, or take groups out", // en
-  "community.manageNote": "A group’s members see a line when it joins or leaves the community. They join the community themselves.", // en
-  "community.inThis_one": "{count} group in this community", // en
-  "community.inThis_other": "{count} groups in this community", // en
-  "community.yourGroups": "Your groups you can add", // en
-  "community.noneToAdd": "Groups you’re an admin of that aren’t in a community show here.", // en
-  "community.add": "Add", // en
-  "community.remove": "Remove", // en
-  "community.addName": "Add {name} to the community", // en
-  "community.removeName": "Take {name} out of the community", // en
-  "community.added": "Added {name}", // en
-  "community.removed": "Took {name} out", // en
-  "community.upcoming": "Coming up in this community", // en
-  "community.announcementsShort": "Announcements", // en
 };

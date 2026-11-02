@@ -214,6 +214,33 @@ export const ha: Translation<typeof en> = {
   "home.signingOut": "Ana fita…",
   "home.signOutTitle": "Fita daga Parley?",
   "home.signOutBody": "Wannan burauza za ta manta hirarrakinku da makullanku. Kuna iya sake shiga a kowane lokaci.",
+  "home.signOutBodyOthers": "Wannan na'urar za ta manta da hirorin wannan asusun da maɓallansa. Sauran asusunku suna nan a shiga a nan.",
+  "accounts.title": "Asusu",
+  "accounts.switch": "Sauya asusu",
+  "accounts.switchTo": "Sauya zuwa wannan asusun",
+  "accounts.add": "Ƙara asusu",
+  "accounts.addSub": "Ku shiga ko ku ƙirƙiri sabo. Har {max} a wannan na'urar, kuma wannan yana nan a shiga.",
+  "accounts.addTitle": "Ƙara asusu",
+  "accounts.inUse": "Ana amfani",
+  "accounts.unread_one": "Saƙo {count} da ba a karanta ba",
+  "accounts.unread_other": "Saƙonni {count} da ba a karanta ba",
+  "accounts.othersUnread_one": "Saƙo {count} da ba a karanta ba a sauran asusunku",
+  "accounts.othersUnread_other": "Saƙonni {count} da ba a karanta ba a sauran asusunku",
+  "accounts.more": "Ƙari don {name}",
+  "accounts.remove": "Cire daga wannan na'urar",
+  "accounts.removeTitle": "Cire {name} daga wannan na'urar?",
+  "accounts.removeBody": "Wannan na'urar za ta manta da hirorin sa, maɓallansa da kulle manhajarsa, kuma sanarwarsa za ta tsaya a nan. Babu abin da zai canja a sauran na'urorinku, kuma kuna iya ƙara shi kowane lokaci.",
+  "accounts.removeAction": "Cire",
+  "accounts.removed": "An cire {name} daga wannan na'urar",
+  "accounts.signOutAll": "Fita daga duk asusu",
+  "accounts.signOutAllTitle": "Fita daga duk asusu?",
+  "accounts.signOutAllBody": "Wannan na'urar za ta manta da hirori da maɓallan kowane asusu. Kuna iya sake shiga kowane lokaci.",
+  "accounts.signOutAllAction": "Fita daga duka",
+  "accounts.note": "Sanarwa na ci gaba da zuwa daga kowane asusu, kowanne da sunansa. Kowane asusu yana ajiye hirorinsa, maɓallansa, kafofinsa da kulle manhajarsa a nan.",
+  "accounts.holdPhone": "Danna ka riƙe Saituna a mashayar shafuka don canjawa a kowane lokaci.",
+  "accounts.holdDesktop": "Danna dama a kan hotonku a gefen shafi don canjawa a kowane lokaci.",
+  "accounts.switching": "Ana sauyawa zuwa {name}",
+  "accounts.inCall": "Ku ƙare kiran kafin ku sauya asusu.",
   "home.signOutAction": "Fita",
   "home.signedInAs": "An shiga a matsayin {handle}",
   "account.photoUpdated": "An sabunta hoton bayanin martaba",
@@ -226,6 +253,7 @@ export const ha: Translation<typeof en> = {
   "profile.editName": "Gyara suna",
   "profile.editAbout": "Gyara game da ku",
   "profile.addAbout": "Ƙara layi game da kanku",
+  "profile.sealedNote": "Bayanin kanku, hotonku da banner ɗinku an ɓoye su daga ƙarshe zuwa ƙarshe. Mutanen da saitunan sirrinku suka ba da dama ne kawai ke iya ganinsu.",
   "profile.hint": "Ku taɓa sunanku, layinku ko bannarku don canza shi.",
   "profile.bannerUpdated": "An sabunta banna",
   "profile.bannerRemoved": "An cire banna",
@@ -566,7 +594,7 @@ export const ha: Translation<typeof en> = {
   "storage.resetUsage": "Sake saita ƙididdiga",
   "storage.power": "Adana wuta",
   "storage.powerOff": "A kashe",
-  "storage.powerOn": "On", // en
+  "storage.powerOn": "A kunne",
   "storage.powerAuto": "Ta atomatik",
   "storage.powerNote": "Yana dakatar da mafi yawan motsi da hotuna don Parley ta yi amfani da ƙarancin batir.",
   "storage.powerAutoNote": "Yana kunnuwa da kansa lokacin da batir ke ƙasa da {percent} kuma ba a caji.",
@@ -577,6 +605,8 @@ export const ha: Translation<typeof en> = {
   "a11y.reduceMotionSub": "Kashe mafi yawan raye-raye",
   "a11y.highContrast": "Babban bambanci",
   "a11y.highContrastSub": "Iyakoki da rubutu masu ƙarfi",
+  "a11y.haptics": "Girgizar taɓawa",
+  "a11y.hapticsSub": "Taɓawar da kuke ji yayin da kuke zaɓa, aikawa da rikodi. Rage motsi ba ya kashe su.",
   "a11y.textSize": "Girman rubutu",
   "a11y.sizeDefault": "Na asali",
   "a11y.sizeLarger": "Mafi girma",
@@ -809,10 +839,13 @@ export const ha: Translation<typeof en> = {
   "appearance.scheduleOff": "Yana bin wayarku",
   "appearance.darkHours": "Duhu tsakanin",
   "appearance.darkFrom": "Daga",
-  "appearance.darkTo": "To", // en
+  "appearance.darkTo": "Zuwa",
   "appearance.black": "Baƙi sosai",
   "appearance.blackSub": "Baƙi na gaske da dare, ya fi sauƙi ga allon OLED",
   "security.notifyOn": "Ku sami sanarwa a sauran na'urorinku lokacin da aka shiga asusunku a wani sabon wuri.",
+  "security.hold": "Riƙe saƙonni idan lambar tsaro ta canja",
+  "security.holdSub": "Idan wanda kuka tabbatar ya sami sabuwar lambar tsaro, saƙonni zuwa gare shi suna jira har sai kun duba ta.",
+  "security.holdNote": "Lambar tsaro tana canjawa idan wani ya shiga a sabuwar waya ko burauza. Yawanci wannan ne kawai; riƙe saƙonninku yana tabbatar da hakan.",
   "security.alertTitle": "Sabon shiga cikin asusunku",
   "security.alertBody": "{device}. Idan ba ku ba ne, ku fitar da shi a Saituna → Na'urorin da aka haɗa.",
   "security.directoryTitle": "An lissafa maɓalli da ba ku sani ba a asusunku",
@@ -837,6 +870,12 @@ export const ha: Translation<typeof en> = {
   "strict.lineLinks": "No link previews, so no page is opened for a link",
   "strict.lineAlerts": "Sanarwar tsaro tana nan a kunne",
   "strict.lineMedia": "Kafofin watsa labarai daga baƙi suna jira sai kun taɓa su",
+  "strict.lineVerified": "Saƙonni zuwa wanda aka tabbatar suna jira idan lambar tsaronsa ta canja",
+  "strict.lineTwoStepOn": "Tabbatarwar matakai biyu tana kunne",
+  "strict.lineTwoStepOff": "Tabbatarwar matakai biyu na buƙatar manhajar tabbatarwa",
+  "strict.setUpTwoStep": "Saita",
+  "strict.twoStepMissing": "Saita tabbatarwar matakai biyu don kammala yanayin tsauri.",
+  "strict.heldShortOn": "A kunne yayin da yanayin tsauri yake kunne",
   "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
   "strict.turnOn": "Kunna",
   "strict.turnedOn": "Yanayin tsauri yana kunne",
@@ -914,6 +953,7 @@ export const ha: Translation<typeof en> = {
   "family.teen.groups": "Wanda zai iya ƙara ku a rukuni",
   "family.teen.channels": "Tashoshi",
   "family.teen.meet": "Haɗu da mutane",
+  "family.teen.accounts": "Sauran asusu a wannan na'urar",
   "family.teen.profile": "Wanda ke ganin matsayinku, hotonku, bayananku da lokacin ƙarshe da aka ganku",
   "family.teen.quiet": "Lokutan shiru",
   "family.teen.media": "Kafofin watsa labarai daga mutanen da ba abokan hulɗarku ba",
@@ -946,7 +986,7 @@ export const ha: Translation<typeof en> = {
   "family.teen.endingSub": "Ko da wuri, idan {name} ya amince.",
   "family.teen.keep": "Ci gaba da sa ido",
   "family.teen.kept": "Sa ido yana nan. An gaya wa {name}.",
-  "family.on": "On", // en
+  "family.on": "A kunne",
   "family.off": "A kashe",
   "family.quiet.span": "{from} zuwa {to}",
   "family.setBy": "{name} ne ya saita",
@@ -973,6 +1013,8 @@ export const ha: Translation<typeof en> = {
   "family.parent.channelsSub": "Bin tashoshi na jama'a",
   "family.parent.meet": "Haɗu da mutane",
   "family.parent.meetSub": "Nemo, da kuma a same shi daga, mutanen da bai sani ba",
+  "family.parent.accounts": "Sauran asusu",
+  "family.parent.accountsSub": "Ƙara wani asusun Parley a wayarsu ko burauzarsu",
   "family.parent.profile": "Wanda ke ganin matsayinsa, hotonsa, bayanansa da lokacin ƙarshe da aka gan shi",
   "family.parent.profileContacts": "Abokan hulɗa kawai",
   "family.parent.profileContactsSub": "Sauran mutane suna ganin sunansa kawai",
@@ -982,7 +1024,7 @@ export const ha: Translation<typeof en> = {
   "family.parent.quiet": "Lokutan shiru",
   "family.parent.quietSub": "Babu sanarwa a wayar {name} tsakanin waɗannan lokuta. Kiranku har yanzu yana ƙara.",
   "family.parent.quietFrom": "Daga",
-  "family.parent.quietTo": "To", // en
+  "family.parent.quietTo": "Zuwa",
   "family.parent.quietNote": "Bisa agogon {name} da kansa, duk inda yake.",
   "family.parent.media": "Kafofin watsa labarai daga mutanen da bai sani ba",
   "family.parent.mediaSub": "Hotuna, bidiyo da fayiloli daga mutanen da ba abokan hulɗar {name} ba suna jiran taɓawa. Koyaushe a kunne.",
@@ -1147,46 +1189,4 @@ export const ha: Translation<typeof en> = {
   "business.items.uploading": "Ana ƙara hoto…",
   "business.items.full": "Katalojinku ya cika (kaya {max}). Ku cire ɗaya don ƙara wani.",
   "business.items.photoFailed": "Ba a iya ƙara wannan hoton ba. Ku gwada wani.",
-  "profile.sealedNote": "Your about line, photo and banner are end-to-end encrypted. Only the people your privacy settings allow can see them.", // en
-  "security.hold": "Hold messages on a new safety number", // en
-  "security.holdSub": "When a contact you verified gets a new safety number, messages to them wait until you check it.", // en
-  "security.holdNote": "A safety number changes when someone signs in on a new phone or browser. Usually that’s all it is; holding your messages makes sure.", // en
-  "strict.lineVerified": "Messages to a verified contact wait if their safety number changes", // en
-  "strict.lineTwoStepOn": "Two-step verification is on", // en
-  "strict.lineTwoStepOff": "Two-step verification needs an authenticator app", // en
-  "strict.setUpTwoStep": "Set up", // en
-  "strict.twoStepMissing": "Set up two-step verification to finish strict mode.", // en
-  "strict.heldShortOn": "On while strict mode is on", // en
-  "home.signOutBodyOthers": "This device forgets this account’s chats and keys. Your other accounts here stay signed in.", // en
-  "accounts.title": "Accounts", // en
-  "accounts.switch": "Switch account", // en
-  "accounts.switchTo": "Switch to this account", // en
-  "accounts.add": "Add account", // en
-  "accounts.addSub": "Sign in or create one. Up to {max} on this device, and this one stays signed in.", // en
-  "accounts.addTitle": "Add account", // en
-  "accounts.inUse": "In use", // en
-  "accounts.unread_one": "{count} unread message", // en
-  "accounts.unread_other": "{count} unread messages", // en
-  "accounts.othersUnread_one": "{count} unread message in your other accounts", // en
-  "accounts.othersUnread_other": "{count} unread messages in your other accounts", // en
-  "accounts.more": "More for {name}", // en
-  "accounts.remove": "Remove from this device", // en
-  "accounts.removeTitle": "Remove {name} from this device?", // en
-  "accounts.removeBody": "This device forgets its chats, keys and app lock, and its alerts stop here. Nothing changes on your other devices, and you can add it again any time.", // en
-  "accounts.removeAction": "Remove", // en
-  "accounts.removed": "{name} removed from this device", // en
-  "accounts.signOutAll": "Sign out of all accounts", // en
-  "accounts.signOutAllTitle": "Sign out of all accounts?", // en
-  "accounts.signOutAllBody": "This device forgets every account’s chats and keys. You can sign in again any time.", // en
-  "accounts.signOutAllAction": "Sign out of all", // en
-  "accounts.note": "Alerts keep coming from every account, each one named. Each account keeps its own chats, keys, media and app lock here.", // en
-  "accounts.holdPhone": "Touch and hold Settings in the tab bar to switch at any time.", // en
-  "accounts.holdDesktop": "Right-click your photo in the sidebar to switch at any time.", // en
-  "accounts.switching": "Switching to {name}", // en
-  "accounts.inCall": "End the call before switching accounts.", // en
-  "family.teen.accounts": "Other accounts on this device", // en
-  "family.parent.accounts": "Other accounts", // en
-  "family.parent.accountsSub": "Adding another Parley account on their phone or browser", // en
-  "a11y.haptics": "Haptics", // en
-  "a11y.hapticsSub": "Taps you can feel as you choose, send and record. Reduce motion leaves them on.", // en
 };

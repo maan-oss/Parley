@@ -13,18 +13,19 @@ export const ml: Translation<typeof en> = {
   "memberAdmin": "{name}, അഡ്മിൻ",
   "members_one": "{count} അംഗം",
   "members_other": "{count} അംഗങ്ങൾ",
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "membersSeeAll_one": "എല്ലാം കാണുക ({count})",
+  "membersSeeAll_other": "എല്ലാം കാണുക ({count})",
+  "membersSeeAllHint": "പേരോ ഉപയോക്തൃനാമമോ ഉപയോഗിച്ച് തിരയുക",
+  "membersSearch": "അംഗങ്ങളെ തിരയുക",
+  "membersNoMatch": "“{query}” എന്നതുമായി ഒരു അംഗവും പൊരുത്തപ്പെടുന്നില്ല",
+  "membersFound_one": "{count} അംഗത്തെ കണ്ടെത്തി",
+  "membersFound_other": "{count} അംഗങ്ങളെ കണ്ടെത്തി",
   "subtitle.group_one": "ഗ്രൂപ്പ് · {count} അംഗം",
   "subtitle.group_other": "ഗ്രൂപ്പ് · {count} അംഗങ്ങൾ",
   "subtitle.channel_one": "ചാനൽ · {count} അംഗം",
   "subtitle.channel_other": "ചാനൽ · {count} അംഗങ്ങൾ",
   "partOf": "{name} ന്റെ ഭാഗം",
+  "channelMembersHidden": "ഒരു കമ്മ്യൂണിറ്റിയുടെ അറിയിപ്പുകളിൽ അംഗങ്ങൾക്ക് അതിന്റെ അഡ്മിൻമാരെ മാത്രമേ കാണാനാകൂ, അകത്ത് മറ്റാരൊക്കെയുണ്ടെന്ന് അഡ്മിൻമാർക്ക് മാത്രമേ കാണാനാകൂ.",
   "editName": "ഗ്രൂപ്പിന്റെ പേര് എഡിറ്റ് ചെയ്യുക",
   "editDescription": "ഗ്രൂപ്പ് വിവരണം എഡിറ്റ് ചെയ്യുക",
   "description.add": "ഗ്രൂപ്പ് വിവരണം ചേർക്കുക",
@@ -362,6 +363,9 @@ export const ml: Translation<typeof en> = {
   "common.withMore_other": "{names} +{count}", // en
   "encryption.groupReactions": "പ്രതികരണങ്ങൾ",
   "encryption.groupOpen": "ഇതുവരെ എൻഡ്-ടു-എൻഡ് എൻക്രിപ്റ്റ് ചെയ്തിട്ടില്ല: ഗ്രൂപ്പ് ഫോട്ടോ, ഗ്രൂപ്പിൽ ആരൊക്കെയുണ്ട്, അതിന്റെ അഡ്മിൻമാർ ആരൊക്കെ, ഏതൊക്കെ സന്ദേശങ്ങൾ പിൻ ചെയ്തിട്ടുണ്ട് (അവയിൽ എന്താണെന്നല്ല).",
+  "encryption.groupStillOpen": "എൻഡ്-ടു-എൻഡ് എൻക്രിപ്റ്റ് ചെയ്തിട്ടില്ലാത്തവ: ഗ്രൂപ്പിൽ ആരൊക്കെയുണ്ട്, അതിന്റെ അഡ്മിൻമാർ ആരൊക്കെ എന്നിവ; സന്ദേശങ്ങൾ എത്തിക്കാൻ സെർവറിന് ഇത് വേണം. ഫോട്ടോകൾ എൻക്രിപ്റ്റ് ചെയ്യുന്നതിന് മുമ്പ് സജ്ജമാക്കിയ ഗ്രൂപ്പ് ഫോട്ടോ ആരെങ്കിലും മാറ്റുന്നതുവരെ അതേപടി തുടരും.",
+  "encryption.groupPhoto": "ഗ്രൂപ്പിന്റെ ഫോട്ടോ",
+  "encryption.groupPins": "ഏതൊക്കെ സന്ദേശങ്ങൾ പിൻ ചെയ്തിരിക്കുന്നു, അംഗങ്ങളുടെ ടാഗുകൾ",
   "encryption.tabCode": "കോഡ്",
   "encryption.tabScan": "സ്കാൻ",
   "encryption.qrLabel": "{name} യുമായുള്ള നിങ്ങളുടെ സുരക്ഷാ നമ്പർ, QR കോഡ് ആയി",
@@ -424,8 +428,4 @@ export const ml: Translation<typeof en> = {
   "business.item.open": "{name} തുറക്കുക",
   "business.labels": "ലേബലുകൾ",
   "business.labelsNone": "ഒന്നുമില്ല",
-  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
-  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
-  "encryption.groupPhoto": "The group’s photo", // en
-  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

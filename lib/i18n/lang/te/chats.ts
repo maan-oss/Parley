@@ -184,6 +184,12 @@ export const te: Translation<typeof en> = {
   "nav.newChat": "కొత్త చాట్ ప్రారంభించండి",
   "connection.connecting": "కనెక్ట్ అవుతోంది…",
   "connection.waiting": "నెట్‌వర్క్ కోసం వేచి ఉంది",
+  "connection.queued_one": "{count} పంపవలసినవి",
+  "connection.queued_other": "{count} పంపవలసినవి",
+  "waiting.title": "పంపడానికి వేచి ఉన్నవి",
+  "waiting.note": "Parleyకి నెట్‌వర్క్ అందగానే ఇవి వాటంతట అవే, ఇదే క్రమంలో వెళ్తాయి. ఫోటోలు, వాయిస్ మెసేజ్‌లు, ఫైల్‌లు ఈ పరికరంలో భద్రపరచబడి వేచి ఉంటాయి.",
+  "waiting.none": "అన్నీ పంపబడ్డాయి.",
+  "waiting.clock": "వేచి ఉంది",
   "connection.back": "కనెక్ట్ అయింది",
   "update.ready": "అప్‌డేట్ సిద్ధంగా ఉంది",
   "update.restart": "రీస్టార్ట్ చేయండి",
@@ -204,6 +210,7 @@ export const te: Translation<typeof en> = {
   "alert.newMessage": "కొత్త మెసేజ్",
   "alert.mentioned": "{chat}లో {name} మిమ్మల్ని ప్రస్తావించారు",
   "alert.fromSender": "{name}: {text}", // en
+  "alert.forAccount": "{title} · {account}", // en
   "refreshed": "తాజాగా ఉంది",
   "search.archived": "ఆర్కైవ్ చేసిన చాట్‌లను వెతకండి",
   "search.messages": "మెసేజ్‌లు",
@@ -341,11 +348,4 @@ export const te: Translation<typeof en> = {
   "labels.none": "మీకు ఇంకా లేబుల్‌లు లేవు. ఒకటి తయారు చేసి, ఈ చాట్‌కు పెట్టండి.",
   "labels.new": "కొత్త లేబుల్",
   "labels.saved": "లేబుల్‌లు సేవ్ అయ్యాయి",
-  "alert.forAccount": "{title} · {account}", // en
-  "connection.queued_one": "{count} to send", // en
-  "connection.queued_other": "{count} to send", // en
-  "waiting.title": "Waiting to send", // en
-  "waiting.note": "These go by themselves, in this order, as soon as Parley can reach the network. Photos, voice messages and files wait sealed on this device.", // en
-  "waiting.none": "Everything has been sent.", // en
-  "waiting.clock": "Waiting", // en
 };

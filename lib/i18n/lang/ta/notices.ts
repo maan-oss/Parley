@@ -9,6 +9,10 @@ export const ta: Translation<typeof en> = {
   "addedYouTo": "{who} உங்களைச் சேர்த்தார்",
   "joinedByLink": "{who} அழைப்பு இணைப்பின் மூலம் சேர்ந்தார்",
   "joinedByLinkYou": "நீங்கள் அழைப்பு இணைப்பின் மூலம் சேர்ந்தீர்கள்",
+  "communityAdded": "{who} இந்தக் குழுவை “{name}” சமூகத்தில் சேர்த்தார்",
+  "communityAddedYou": "நீங்கள் இந்தக் குழுவை “{name}” சமூகத்தில் சேர்த்தீர்கள்",
+  "communityRemoved": "{who} இந்தக் குழுவை “{name}” சமூகத்திலிருந்து நீக்கினார்",
+  "communityRemovedYou": "நீங்கள் இந்தக் குழுவை “{name}” சமூகத்திலிருந்து நீக்கினீர்கள்",
   "left": "{who} வெளியேறினார்",
   "leftYou": "நீங்கள் வெளியேறினீர்கள்",
   "removed": "{who} {them} ஐ நீக்கினார்",
@@ -99,8 +103,4 @@ export const ta: Translation<typeof en> = {
   "family.endKeptTeen": "மேற்பார்வை தொடர வேண்டும் என்று தேர்ந்தெடுத்தீர்கள், அது {parent} க்குத் தெரிவிக்கப்பட்டது",
   "family.ended": "{teen} இன் கணக்கின் மேற்பார்வை முடிந்தது. அவர்களின் அமைப்புகளை மீண்டும் அவர்களே மாற்றலாம்.",
   "family.endedTeen": "{parent} இன் மேற்பார்வை முடிந்தது. உங்கள் அமைப்புகளை மீண்டும் நீங்களே மாற்றலாம்.",
-  "communityAdded": "{who} added this group to the community “{name}”", // en
-  "communityAddedYou": "You added this group to the community “{name}”", // en
-  "communityRemoved": "{who} removed this group from the community “{name}”", // en
-  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

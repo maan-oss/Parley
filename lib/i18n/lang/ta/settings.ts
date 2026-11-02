@@ -214,6 +214,33 @@ export const ta: Translation<typeof en> = {
   "home.signingOut": "வெளியேறுகிறது…",
   "home.signOutTitle": "Parley இலிருந்து வெளியேறவா?",
   "home.signOutBody": "இந்த உலாவி உங்கள் உரையாடல்களையும் சாவிகளையும் மறந்துவிடும். நீங்கள் எந்த நேரத்திலும் மீண்டும் உள்நுழையலாம்.",
+  "home.signOutBodyOthers": "இந்தச் சாதனம் இந்தக் கணக்கின் உரையாடல்களையும் விசைகளையும் மறந்துவிடும். இங்குள்ள உங்கள் மற்ற கணக்குகள் உள்நுழைந்தே இருக்கும்.",
+  "accounts.title": "கணக்குகள்",
+  "accounts.switch": "கணக்கை மாற்று",
+  "accounts.switchTo": "இந்தக் கணக்குக்கு மாறு",
+  "accounts.add": "கணக்கைச் சேர்",
+  "accounts.addSub": "உள்நுழையுங்கள் அல்லது புதிதாக உருவாக்குங்கள். இந்தச் சாதனத்தில் அதிகபட்சம் {max}; இந்தக் கணக்கு உள்நுழைந்தே இருக்கும்.",
+  "accounts.addTitle": "கணக்கைச் சேர்",
+  "accounts.inUse": "பயன்பாட்டில் உள்ளது",
+  "accounts.unread_one": "{count} படிக்காத செய்தி",
+  "accounts.unread_other": "{count} படிக்காத செய்திகள்",
+  "accounts.othersUnread_one": "உங்கள் மற்ற கணக்குகளில் {count} படிக்காத செய்தி",
+  "accounts.othersUnread_other": "உங்கள் மற்ற கணக்குகளில் {count} படிக்காத செய்திகள்",
+  "accounts.more": "{name} க்கான கூடுதல் விருப்பங்கள்",
+  "accounts.remove": "இந்தச் சாதனத்திலிருந்து நீக்கு",
+  "accounts.removeTitle": "{name} ஐ இந்தச் சாதனத்திலிருந்து நீக்கவா?",
+  "accounts.removeBody": "இந்தச் சாதனம் இதன் உரையாடல்கள், விசைகள், ஆப் பூட்டை மறந்துவிடும்; இதன் அறிவிப்புகள் இங்கு வருவதும் நின்றுவிடும். உங்கள் மற்ற சாதனங்களில் எதுவும் மாறாது; எப்போது வேண்டுமானாலும் மீண்டும் சேர்க்கலாம்.",
+  "accounts.removeAction": "நீக்கு",
+  "accounts.removed": "{name} இந்தச் சாதனத்திலிருந்து நீக்கப்பட்டது",
+  "accounts.signOutAll": "எல்லாக் கணக்குகளிலிருந்தும் வெளியேறு",
+  "accounts.signOutAllTitle": "எல்லாக் கணக்குகளிலிருந்தும் வெளியேறவா?",
+  "accounts.signOutAllBody": "இந்தச் சாதனம் ஒவ்வொரு கணக்கின் உரையாடல்களையும் விசைகளையும் மறந்துவிடும். எப்போது வேண்டுமானாலும் மீண்டும் உள்நுழையலாம்.",
+  "accounts.signOutAllAction": "அனைத்திலிருந்தும் வெளியேறு",
+  "accounts.note": "ஒவ்வொரு கணக்கின் அறிவிப்புகளும் தொடர்ந்து வரும், ஒவ்வொன்றிலும் அதன் பெயர் இருக்கும். ஒவ்வொரு கணக்கும் இங்கே தனது சொந்த உரையாடல்கள், விசைகள், மீடியா, ஆப் பூட்டை வைத்திருக்கும்.",
+  "accounts.holdPhone": "எப்போது வேண்டுமானாலும் மாற, தாவல் பட்டியில் “அமைப்புகள்” ஐ அழுத்திப் பிடியுங்கள்.",
+  "accounts.holdDesktop": "எப்போது வேண்டுமானாலும் மாற, பக்கப்பட்டியில் உங்கள் படத்தின் மீது வலது கிளிக் செய்யுங்கள்.",
+  "accounts.switching": "{name} க்கு மாறுகிறது",
+  "accounts.inCall": "கணக்குகளை மாற்றும் முன் அழைப்பை முடியுங்கள்.",
   "home.signOutAction": "வெளியேறு",
   "home.signedInAs": "{handle} ஆக உள்நுழைந்துள்ளீர்கள்",
   "account.photoUpdated": "சுயவிவரப் படம் புதுப்பிக்கப்பட்டது",
@@ -226,6 +253,7 @@ export const ta: Translation<typeof en> = {
   "profile.editName": "பெயரைத் திருத்து",
   "profile.editAbout": "பற்றியைத் திருத்து",
   "profile.addAbout": "உங்களைப் பற்றி ஒரு வரி சேருங்கள்",
+  "profile.sealedNote": "உங்கள் பற்றி வரி, படம், பேனர் ஆகியவை முனையிலிருந்து முனைவரை குறியாக்கம் செய்யப்பட்டுள்ளன. உங்கள் தனியுரிமை அமைப்புகள் அனுமதிப்பவர்கள் மட்டுமே இவற்றைப் பார்க்க முடியும்.",
   "profile.hint": "மாற்ற உங்கள் பெயரையோ வரியையோ பேனரையோ தட்டுங்கள்.",
   "profile.bannerUpdated": "பேனர் புதுப்பிக்கப்பட்டது",
   "profile.bannerRemoved": "பேனர் நீக்கப்பட்டது",
@@ -566,7 +594,7 @@ export const ta: Translation<typeof en> = {
   "storage.resetUsage": "புள்ளிவிவரங்களை மீட்டமை",
   "storage.power": "மின் சேமிப்பு",
   "storage.powerOff": "முடக்கம்",
-  "storage.powerOn": "On", // en
+  "storage.powerOn": "இயக்கம்",
   "storage.powerAuto": "தானியங்கு",
   "storage.powerNote": "Parley குறைவான பேட்டரியைப் பயன்படுத்த, பெரும்பாலான அசைவுகளையும் படங்களையும் நிறுத்தும்.",
   "storage.powerAutoNote": "பேட்டரி {percent} க்குக் கீழ் இருந்து, சார்ஜ் ஆகாதபோது தானாக இயங்கும்.",
@@ -577,6 +605,8 @@ export const ta: Translation<typeof en> = {
   "a11y.reduceMotionSub": "பெரும்பாலான அனிமேஷன்களை நிறுத்து",
   "a11y.highContrast": "அதிக மாறுபாடு",
   "a11y.highContrastSub": "வலுவான எல்லைகளும் உரையும்",
+  "a11y.haptics": "தொடு அதிர்வுகள்",
+  "a11y.hapticsSub": "தேர்வு செய்யும்போதும், அனுப்பும்போதும், பதிவு செய்யும்போதும் உணரக்கூடிய தட்டல்கள். இயக்கத்தைக் குறை என்பதை இயக்கினாலும் இவை இயக்கத்திலேயே இருக்கும்.",
   "a11y.textSize": "எழுத்தின் அளவு",
   "a11y.sizeDefault": "இயல்பு",
   "a11y.sizeLarger": "பெரியது",
@@ -809,10 +839,13 @@ export const ta: Translation<typeof en> = {
   "appearance.scheduleOff": "உங்கள் தொலைபேசியைப் பின்பற்றும்",
   "appearance.darkHours": "இருள் இருக்கும் நேரம்",
   "appearance.darkFrom": "தொடக்கம்",
-  "appearance.darkTo": "To", // en
+  "appearance.darkTo": "முடிவு",
   "appearance.black": "தூய கருப்பு",
   "appearance.blackSub": "இரவில் உண்மையான கருப்பு, OLED திரைகளுக்கு இதமானது",
   "security.notifyOn": "உங்கள் கணக்கு புதிய இடத்தில் உள்நுழையும்போது உங்கள் மற்ற சாதனங்களில் எச்சரிக்கையைப் பெறுங்கள்.",
+  "security.hold": "புதிய பாதுகாப்பு எண்ணில் செய்திகளை நிறுத்தி வை",
+  "security.holdSub": "நீங்கள் சரிபார்த்த தொடர்பின் பாதுகாப்பு எண் மாறினால், நீங்கள் அதைச் சரிபார்க்கும் வரை அவருக்கு அனுப்பிய செய்திகள் காத்திருக்கும்.",
+  "security.holdNote": "யாராவது புதிய தொலைபேசி அல்லது உலாவியில் உள்நுழைந்தால் பாதுகாப்பு எண் மாறும். பெரும்பாலும் காரணம் அதுவாகவே இருக்கும்; செய்திகளை நிறுத்தி வைப்பது அதை உறுதிசெய்யும்.",
   "security.alertTitle": "உங்கள் கணக்கில் புதிய உள்நுழைவு",
   "security.alertBody": "{device}. இது நீங்கள் இல்லையென்றால், அமைப்புகள் → இணைக்கப்பட்ட சாதனங்கள் என்பதில் அதை வெளியேற்றுங்கள்.",
   "security.directoryTitle": "உங்கள் கணக்கிற்குத் தெரியாத ஒரு விசை பட்டியலிடப்பட்டுள்ளது",
@@ -837,6 +870,12 @@ export const ta: Translation<typeof en> = {
   "strict.lineLinks": "இணைப்பு முன்னோட்டம் இல்லை",
   "strict.lineAlerts": "பாதுகாப்பு அறிவிப்புகள் இயக்கத்தில் இருக்கும்",
   "strict.lineMedia": "அந்நியர்களின் மீடியா நீங்கள் தட்டும் வரை காத்திருக்கும்",
+  "strict.lineVerified": "சரிபார்க்கப்பட்ட தொடர்பின் பாதுகாப்பு எண் மாறினால் அவருக்கான செய்திகள் காத்திருக்கும்",
+  "strict.lineTwoStepOn": "இரு-படி சரிபார்ப்பு இயக்கத்தில் உள்ளது",
+  "strict.lineTwoStepOff": "இரு-படி சரிபார்ப்புக்கு அங்கீகரிப்பு ஆப் தேவை",
+  "strict.setUpTwoStep": "அமை",
+  "strict.twoStepMissing": "கடுமையான பயன்முறையை முடிக்க இரு-படி சரிபார்ப்பை அமையுங்கள்.",
+  "strict.heldShortOn": "கடுமையான பயன்முறை இயக்கத்தில் இருக்கும்போது இயக்கம்",
   "strict.askNote": "எப்போது வேண்டுமானாலும் அணைத்து எல்லாவற்றையும் முன்பு போல் ஆக்கலாம்.",
   "strict.turnOn": "இயக்கு",
   "strict.turnedOn": "கடுமையான பயன்முறை இயக்கத்தில் உள்ளது",
@@ -914,6 +953,7 @@ export const ta: Translation<typeof en> = {
   "family.teen.groups": "உங்களை யார் குழுக்களில் சேர்க்கலாம்",
   "family.teen.channels": "சேனல்கள்",
   "family.teen.meet": "நபர்களைச் சந்தி",
+  "family.teen.accounts": "இந்தச் சாதனத்தில் உள்ள பிற கணக்குகள்",
   "family.teen.profile": "உங்கள் நிலை, படம், பற்றி, கடைசியாகப் பார்த்தது ஆகியவற்றை யார் பார்க்கலாம்",
   "family.teen.quiet": "அமைதி நேரம்",
   "family.teen.media": "உங்கள் தொடர்புகளில் இல்லாதவர்களின் மீடியா",
@@ -946,7 +986,7 @@ export const ta: Translation<typeof en> = {
   "family.teen.endingSub": "அல்லது {name} ஒப்புக்கொண்டால் அதற்கு முன்பே.",
   "family.teen.keep": "மேற்பார்வையைத் தொடர்",
   "family.teen.kept": "மேற்பார்வை தொடர்கிறது. {name} க்குத் தெரிவிக்கப்பட்டது.",
-  "family.on": "On", // en
+  "family.on": "இயக்கம்",
   "family.off": "முடக்கம்",
   "family.quiet.span": "{from} முதல் {to} வரை",
   "family.setBy": "{name} அமைத்தது",
@@ -973,6 +1013,8 @@ export const ta: Translation<typeof en> = {
   "family.parent.channelsSub": "பொது சேனல்களைப் பின்தொடர்வது",
   "family.parent.meet": "நபர்களைச் சந்தி",
   "family.parent.meetSub": "தெரியாதவர்களைக் கண்டறிவதும், அவர்களால் கண்டறியப்படுவதும்",
+  "family.parent.accounts": "பிற கணக்குகள்",
+  "family.parent.accountsSub": "அவர்களின் தொலைபேசி அல்லது உலாவியில் மற்றொரு Parley கணக்கைச் சேர்ப்பது",
   "family.parent.profile": "அவர்களின் நிலை, படம், பற்றி, கடைசியாகப் பார்த்தது ஆகியவற்றை யார் பார்க்கலாம்",
   "family.parent.profileContacts": "தொடர்புகள் மட்டும்",
   "family.parent.profileContactsSub": "மற்ற அனைவரும் அவர்களின் பெயரை மட்டுமே பார்ப்பார்கள்",
@@ -982,7 +1024,7 @@ export const ta: Translation<typeof en> = {
   "family.parent.quiet": "அமைதி நேரம்",
   "family.parent.quietSub": "இந்த நேரங்களுக்கு இடையே {name} இன் தொலைபேசியில் அறிவிப்புகள் வராது. உங்கள் அழைப்புகள் இன்னும் ஒலிக்கும்.",
   "family.parent.quietFrom": "தொடக்கம்",
-  "family.parent.quietTo": "To", // en
+  "family.parent.quietTo": "முடிவு",
   "family.parent.quietNote": "{name} இன் சொந்த நேரப்படி, அவர்கள் எங்கிருந்தாலும்.",
   "family.parent.media": "அவர்களுக்குத் தெரியாதவர்களிடமிருந்து வரும் மீடியா",
   "family.parent.mediaSub": "{name} இன் தொடர்புகளில் இல்லாதவர்களிடமிருந்து வரும் படங்கள், வீடியோக்கள், கோப்புகள் ஒரு தட்டலுக்காகக் காத்திருக்கும். எப்போதும் இயக்கத்தில்.",
@@ -1147,46 +1189,4 @@ export const ta: Translation<typeof en> = {
   "business.items.uploading": "படத்தைச் சேர்க்கிறது…",
   "business.items.full": "உங்கள் பொருள் பட்டியல் நிரம்பிவிட்டது ({max} பொருட்கள்). இன்னொன்றைச் சேர்க்க ஒன்றை நீக்குங்கள்.",
   "business.items.photoFailed": "அந்தப் படத்தைச் சேர்க்க முடியவில்லை. வேறொன்றை முயற்சி செய்யுங்கள்.",
-  "profile.sealedNote": "Your about line, photo and banner are end-to-end encrypted. Only the people your privacy settings allow can see them.", // en
-  "security.hold": "Hold messages on a new safety number", // en
-  "security.holdSub": "When a contact you verified gets a new safety number, messages to them wait until you check it.", // en
-  "security.holdNote": "A safety number changes when someone signs in on a new phone or browser. Usually that’s all it is; holding your messages makes sure.", // en
-  "strict.lineVerified": "Messages to a verified contact wait if their safety number changes", // en
-  "strict.lineTwoStepOn": "Two-step verification is on", // en
-  "strict.lineTwoStepOff": "Two-step verification needs an authenticator app", // en
-  "strict.setUpTwoStep": "Set up", // en
-  "strict.twoStepMissing": "Set up two-step verification to finish strict mode.", // en
-  "strict.heldShortOn": "On while strict mode is on", // en
-  "home.signOutBodyOthers": "This device forgets this account’s chats and keys. Your other accounts here stay signed in.", // en
-  "accounts.title": "Accounts", // en
-  "accounts.switch": "Switch account", // en
-  "accounts.switchTo": "Switch to this account", // en
-  "accounts.add": "Add account", // en
-  "accounts.addSub": "Sign in or create one. Up to {max} on this device, and this one stays signed in.", // en
-  "accounts.addTitle": "Add account", // en
-  "accounts.inUse": "In use", // en
-  "accounts.unread_one": "{count} unread message", // en
-  "accounts.unread_other": "{count} unread messages", // en
-  "accounts.othersUnread_one": "{count} unread message in your other accounts", // en
-  "accounts.othersUnread_other": "{count} unread messages in your other accounts", // en
-  "accounts.more": "More for {name}", // en
-  "accounts.remove": "Remove from this device", // en
-  "accounts.removeTitle": "Remove {name} from this device?", // en
-  "accounts.removeBody": "This device forgets its chats, keys and app lock, and its alerts stop here. Nothing changes on your other devices, and you can add it again any time.", // en
-  "accounts.removeAction": "Remove", // en
-  "accounts.removed": "{name} removed from this device", // en
-  "accounts.signOutAll": "Sign out of all accounts", // en
-  "accounts.signOutAllTitle": "Sign out of all accounts?", // en
-  "accounts.signOutAllBody": "This device forgets every account’s chats and keys. You can sign in again any time.", // en
-  "accounts.signOutAllAction": "Sign out of all", // en
-  "accounts.note": "Alerts keep coming from every account, each one named. Each account keeps its own chats, keys, media and app lock here.", // en
-  "accounts.holdPhone": "Touch and hold Settings in the tab bar to switch at any time.", // en
-  "accounts.holdDesktop": "Right-click your photo in the sidebar to switch at any time.", // en
-  "accounts.switching": "Switching to {name}", // en
-  "accounts.inCall": "End the call before switching accounts.", // en
-  "family.teen.accounts": "Other accounts on this device", // en
-  "family.parent.accounts": "Other accounts", // en
-  "family.parent.accountsSub": "Adding another Parley account on their phone or browser", // en
-  "a11y.haptics": "Haptics", // en
-  "a11y.hapticsSub": "Taps you can feel as you choose, send and record. Reduce motion leaves them on.", // en
 };

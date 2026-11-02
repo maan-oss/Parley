@@ -13,18 +13,19 @@ export const nb: Translation<typeof en> = {
   "memberAdmin": "{name}, administrator",
   "members_one": "{count} medlem",
   "members_other": "{count} medlemmer",
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "membersSeeAll_one": "Se alle {count}",
+  "membersSeeAll_other": "Se alle {count}",
+  "membersSeeAllHint": "Søk etter navn eller brukernavn",
+  "membersSearch": "Søk etter medlemmer",
+  "membersNoMatch": "Ingen medlemmer samsvarer med «{query}»",
+  "membersFound_one": "{count} medlem funnet",
+  "membersFound_other": "{count} medlemmer funnet",
   "subtitle.group_one": "Gruppe · {count} medlem",
   "subtitle.group_other": "Gruppe · {count} medlemmer",
   "subtitle.channel_one": "Kanal · {count} medlem",
   "subtitle.channel_other": "Kanal · {count} medlemmer",
   "partOf": "Del av {name}",
+  "channelMembersHidden": "I kunngjøringene til et fellesskap ser medlemmer bare administratorene, og bare administratorene ser hvem andre som er med.",
   "editName": "Rediger gruppenavn",
   "editDescription": "Rediger gruppebeskrivelse",
   "description.add": "Legg til gruppebeskrivelse",
@@ -362,6 +363,9 @@ export const nb: Translation<typeof en> = {
   "common.withMore_other": "{names} +{count}", // en
   "encryption.groupReactions": "Reaksjoner",
   "encryption.groupOpen": "Ikke ende-til-ende-kryptert ennå: gruppebildet, hvem som er i gruppen og hvem som er administratorer, og hvilke meldinger som er festet (ikke hva de sier).",
+  "encryption.groupStillOpen": "Ikke ende-til-ende-kryptert: hvem som er i gruppen og hvem som er administratorer, som serveren trenger for å levere meldinger. Et gruppebilde som ble satt før bilder ble kryptert, forblir som det var til noen endrer det.",
+  "encryption.groupPhoto": "Gruppebildet",
+  "encryption.groupPins": "Hvilke meldinger som er festet, og medlemsmerker",
   "encryption.tabCode": "Kode",
   "encryption.tabScan": "Skann",
   "encryption.qrLabel": "Sikkerhetsnummeret ditt med {name}, som en QR-kode",
@@ -424,8 +428,4 @@ export const nb: Translation<typeof en> = {
   "business.item.open": "Åpne {name}",
   "business.labels": "Etiketter",
   "business.labelsNone": "Ingen",
-  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
-  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
-  "encryption.groupPhoto": "The group’s photo", // en
-  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

@@ -31,6 +31,13 @@ export const ky: Translation<typeof en> = {
   "community.about": "Ал эмне жөнүндө? (милдеттүү эмес)",
   "community.description": "Сүрөттөмө",
   "community.note": "Сиз анын админи болосуз. Анын жарыялар каналына болгону админдер жаза алат.",
+  "community.listed": "«Издеп табуу» бөлүмүндө көрсөтүү",
+  "community.listedOff": "Жабык. Сиз кошкон адамдар гана кошула алат, ал эми анын аты менен сыпаттамасы башынан аягына чейин шифрленген.",
+  "community.listedOn": "Аны ар ким таап, кошула алат, ошондуктан анын аты менен сыпаттамасы шифрленбейт.",
+  "community.sealedName": "Коомчулук",
+  "community.privateNote": "Жабык · башынан аягына чейин шифрленген",
+  "community.addMembers": "Мүчөлөрдү кошуу",
+  "community.addMembersSub": "Жарыялардын маалыматынан",
   "community.create": "Коомчулук түзүү",
   "community.ready": "{name} даяр",
   "community.yours": "Сиздин коомчулуктар",
@@ -56,6 +63,25 @@ export const ky: Translation<typeof en> = {
   "community.leave": "Чыгуу",
   "community.leaveTitle": "Коомчулуктан чыгуу",
   "community.join": "Коомчулукка кошулуу",
+  "community.edit": "Коомчулукту түзөтүү",
+  "community.saving": "Сакталууда…",
+  "community.saved": "Коомчулук жаңыртылды",
+  "community.noKey": "Бул түзмөк коомчулуктун ачкычын азырынча ача албайт. Коомчулуктун жарыяларын ачып, кайра аракет кылыңыз.",
+  "community.manage": "Топторду башкаруу",
+  "community.manageSub": "Өзүңүз админ болгон топторду кошуңуз же топторду чыгарыңыз",
+  "community.manageNote": "Топ коомчулукка кошулганда же чыкканда, анын мүчөлөрү бул тууралуу билдирүү көрөт. Коомчулукка алар өздөрү кошулат.",
+  "community.inThis_one": "Бул коомчулукта {count} топ бар",
+  "community.inThis_other": "Бул коомчулукта {count} топ бар",
+  "community.yourGroups": "Кошо турган топторуңуз",
+  "community.noneToAdd": "Коомчулукка кирбеген, өзүңүз админ болгон топтор ушул жерде көрүнөт.",
+  "community.add": "Кошуу",
+  "community.remove": "Чыгаруу",
+  "community.addName": "{name} тобун коомчулукка кошуу",
+  "community.removeName": "{name} тобун коомчулуктан чыгаруу",
+  "community.added": "{name} кошулду",
+  "community.removed": "{name} чыгарылды",
+  "community.upcoming": "Бул коомчулуктагы алдыдагы иш-чаралар",
+  "community.announcementsShort": "Жарыялар",
   "admin.nameRequired": "Топтун аты керек.",
   "admin.editInfo": "Топтун маалыматын түзөтүү",
   "admin.editInfoText": "Топтун атын, сүрөттөмөсүн жана сүрөтүн өзгөртүңүз.",
@@ -186,30 +212,4 @@ export const ky: Translation<typeof en> = {
   "safety.stay": "Калуу",
   "safety.quiet": "Сиз тандамайынча анын билдирүүлөрү жашыруун болот жана үн чыгарбайт.",
   "safety.left": "Сиз топтон чыктыңыз",
-  "community.listed": "List in Discover", // en
-  "community.listedOff": "Private. Only people you add can join, and its name and description are end-to-end encrypted.", // en
-  "community.listedOn": "Anyone can find and join it, so its name and description aren’t encrypted.", // en
-  "community.sealedName": "Community", // en
-  "community.privateNote": "Private · end-to-end encrypted", // en
-  "community.addMembers": "Add members", // en
-  "community.addMembersSub": "From the announcements’ info", // en
-  "community.edit": "Edit community", // en
-  "community.saving": "Saving…", // en
-  "community.saved": "Community updated", // en
-  "community.noKey": "This device can’t open the community’s key yet. Open the community’s announcements, then try again.", // en
-  "community.manage": "Manage groups", // en
-  "community.manageSub": "Add groups you’re an admin of, or take groups out", // en
-  "community.manageNote": "A group’s members see a line when it joins or leaves the community. They join the community themselves.", // en
-  "community.inThis_one": "{count} group in this community", // en
-  "community.inThis_other": "{count} groups in this community", // en
-  "community.yourGroups": "Your groups you can add", // en
-  "community.noneToAdd": "Groups you’re an admin of that aren’t in a community show here.", // en
-  "community.add": "Add", // en
-  "community.remove": "Remove", // en
-  "community.addName": "Add {name} to the community", // en
-  "community.removeName": "Take {name} out of the community", // en
-  "community.added": "Added {name}", // en
-  "community.removed": "Took {name} out", // en
-  "community.upcoming": "Coming up in this community", // en
-  "community.announcementsShort": "Announcements", // en
 };

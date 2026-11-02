@@ -9,6 +9,10 @@ export const fa: Translation<typeof en> = {
   "addedYouTo": "{who} شما را اضافه کرد",
   "joinedByLink": "{who} با پیوند دعوت پیوست",
   "joinedByLinkYou": "شما با پیوند دعوت پیوستید",
+  "communityAdded": "{who} این گروه را به جامعه «{name}» اضافه کرد",
+  "communityAddedYou": "شما این گروه را به جامعه «{name}» اضافه کردید",
+  "communityRemoved": "{who} این گروه را از جامعه «{name}» برداشت",
+  "communityRemovedYou": "شما این گروه را از جامعه «{name}» برداشتید",
   "left": "{who} ترک کرد",
   "leftYou": "شما ترک کردید",
   "removed": "{who} {them} را حذف کرد",
@@ -99,8 +103,4 @@ export const fa: Translation<typeof en> = {
   "family.endKeptTeen": "ادامه نظارت را انتخاب کردید و به {parent} گفته شد",
   "family.ended": "نظارت بر حساب {teen} پایان یافت. اکنون دوباره تنظیمات او دست خودش است.",
   "family.endedTeen": "نظارت {parent} پایان یافت. اکنون دوباره تنظیمات شما دست خودتان است.",
-  "communityAdded": "{who} added this group to the community “{name}”", // en
-  "communityAddedYou": "You added this group to the community “{name}”", // en
-  "communityRemoved": "{who} removed this group from the community “{name}”", // en
-  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

@@ -9,6 +9,10 @@ export const si: Translation<typeof en> = {
   "addedYouTo": "{who} ඔබව එකතු කළා",
   "joinedByLink": "{who} ආරාධනා සබැඳිය හරහා එක් වුණා",
   "joinedByLinkYou": "ඔබ ආරාධනා සබැඳිය හරහා එක් වුණා",
+  "communityAdded": "{who} මෙම ග්‍රූප් එක “{name}” ප්‍රජාවට එක් කළා",
+  "communityAddedYou": "ඔබ මෙම ග්‍රූප් එක “{name}” ප්‍රජාවට එක් කළා",
+  "communityRemoved": "{who} මෙම ග්‍රූප් එක “{name}” ප්‍රජාවෙන් ඉවත් කළා",
+  "communityRemovedYou": "ඔබ මෙම ග්‍රූප් එක “{name}” ප්‍රජාවෙන් ඉවත් කළා",
   "left": "{who} ඉවත් වුණා",
   "leftYou": "ඔබ ඉවත් වුණා",
   "removed": "{who} {them} ඉවත් කළා",
@@ -99,8 +103,4 @@ export const si: Translation<typeof en> = {
   "family.endKeptTeen": "අධීක්ෂණය පවත්වා ගැනීමට ඔබ තීරණය කළ බව {parent} ට දැනුම් දුන්නා",
   "family.ended": "{teen} ගේ ගිණුමේ අධීක්ෂණය අවසන් වී ඇත. ඔවුන්ගේ සැකසීම් නැවත ඔවුන්ට වෙනස් කළ හැක.",
   "family.endedTeen": "{parent} ගේ අධීක්ෂණය අවසන් වී ඇත. ඔබේ සැකසීම් නැවත ඔබට වෙනස් කළ හැක.",
-  "communityAdded": "{who} added this group to the community “{name}”", // en
-  "communityAddedYou": "You added this group to the community “{name}”", // en
-  "communityRemoved": "{who} removed this group from the community “{name}”", // en
-  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

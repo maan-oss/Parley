@@ -51,6 +51,10 @@ export const hu: Translation<typeof en> = {
   "videoSend.label": "Videó küldése",
   "videoSend.preview": "Az elküldendő videó",
   "videoSend.close": "Ne küldje el ezt a videót",
+  "videoSend.gif": "Küldés GIF-ként",
+  "videoSend.gifOn": "GIF-ként megy: hang nélkül, ismétlődve",
+  "loadGif": "GIF betöltése",
+  "openGif": "GIF megnyitása",
   "editor.originalNoEdits": "Az Eredeti küldése a fényképet úgy küldi el, ahogy készült, a szerkesztései nélkül.",
   "editor.addText": "Szöveg hozzáadása",
   "editor.draw": "Rajzolás",
@@ -332,17 +336,13 @@ export const hu: Translation<typeof en> = {
   "scan.reading": "A szöveg olvasása…",
   "scan.skipReading": "A szöveg olvasásának kihagyása",
   "viewer.playMotion": "Mozgás lejátszása",
-  "videoSend.gif": "Send as GIF", // en
-  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
-  "loadGif": "Load GIF", // en
-  "openGif": "Open GIF", // en
-  "viewer.saveMenu": "Save", // en
-  "viewer.saveMotionVideo": "Save as video", // en
-  "editor.motionLabel": "Send with motion", // en
-  "editor.motionOn": "Motion", // en
-  "editor.motionStill": "Still", // en
-  "editor.motionOnHint": "The few seconds around the photo go with it. Tap to send the photo only.", // en
-  "editor.motionOffHint": "Only the photo goes. Tap to send its motion too.", // en
-  "editor.coverFrame": "Photo from the motion", // en
-  "editor.coverCamera": "The photo the camera took", // en
+  "viewer.saveMenu": "Mentés",
+  "viewer.saveMotionVideo": "Mentés videóként",
+  "editor.motionLabel": "Küldés mozgással",
+  "editor.motionOn": "Mozgás",
+  "editor.motionStill": "Állókép",
+  "editor.motionOnHint": "A fénykép körüli néhány másodperc is vele megy. Koppintson, ha csak a fényképet küldené.",
+  "editor.motionOffHint": "Csak a fénykép megy. Koppintson, ha a mozgását is küldené.",
+  "editor.coverFrame": "Fénykép a mozgásból",
+  "editor.coverCamera": "A kamera által készített fénykép",
 };

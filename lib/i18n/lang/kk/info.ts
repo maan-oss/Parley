@@ -13,18 +13,19 @@ export const kk: Translation<typeof en> = {
   "memberAdmin": "{name}, әкімші",
   "members_one": "{count} мүше",
   "members_other": "{count} мүше",
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "membersSeeAll_one": "Барлық {count} мүшені көру",
+  "membersSeeAll_other": "Барлық {count} мүшені көру",
+  "membersSeeAllHint": "Аты немесе пайдаланушы аты бойынша іздеу",
+  "membersSearch": "Мүшелерді іздеу",
+  "membersNoMatch": "«{query}» сұранысына сәйкес мүше жоқ",
+  "membersFound_one": "{count} мүше табылды",
+  "membersFound_other": "{count} мүше табылды",
   "subtitle.group_one": "Топ · {count} мүше",
   "subtitle.group_other": "Топ · {count} мүше",
   "subtitle.channel_one": "Арна · {count} мүше",
   "subtitle.channel_other": "Арна · {count} мүше",
   "partOf": "{name} құрамында",
+  "channelMembersHidden": "Қауымдастық хабарландыруларында мүшелер тек әкімшілерді көреді, ал онда басқа кімнің бар екенін тек әкімшілер көреді.",
   "editName": "Топ атауын өңдеу",
   "editDescription": "Топ сипаттамасын өңдеу",
   "description.add": "Топ сипаттамасын қосу",
@@ -362,6 +363,9 @@ export const kk: Translation<typeof en> = {
   "common.withMore_other": "{names} +{count}", // en
   "encryption.groupReactions": "Реакциялар",
   "encryption.groupOpen": "Әлі соңынан соңына дейін шифрланбаған: топ суреті, топта кім бар және оның әкімшілері кім екені, сондай-ақ қандай хабарлар бекітілгені (олардың мазмұны емес).",
+  "encryption.groupStillOpen": "Соңынан соңына дейін шифрланбаған: топта кімнің бар екені және әкімшілері кім екені, оны сервер хабарларды жеткізу үшін пайдаланады. Фотолар шифрланбай тұрып қойылған топ фотосы біреу өзгертпейінше сол күйінде қалады.",
+  "encryption.groupPhoto": "Топтың фотосы",
+  "encryption.groupPins": "Қандай хабарлардың бекітілгені және мүше белгілері",
   "encryption.tabCode": "Код",
   "encryption.tabScan": "Сканерлеу",
   "encryption.qrLabel": "{name} адамымен қауіпсіздік нөміріңіз QR коды түрінде",
@@ -424,8 +428,4 @@ export const kk: Translation<typeof en> = {
   "business.item.open": "{name} тауарын ашу",
   "business.labels": "Жапсырмалар",
   "business.labelsNone": "Жоқ",
-  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
-  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
-  "encryption.groupPhoto": "The group’s photo", // en
-  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

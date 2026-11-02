@@ -13,18 +13,21 @@ export const fr: Translation<typeof en> = {
   "memberAdmin": "{name}, admin", // en
   "members_one": "{count} membre",
   "members_other": "{count} membres",
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "membersSeeAll_one": "Voir tout ({count})",
+  "membersSeeAll_other": "Voir tout ({count})",
+  "membersSeeAll_many": "Voir tout ({count})",
+  "membersSeeAllHint": "Rechercher par nom ou nom d’utilisateur",
+  "membersSearch": "Rechercher des membres",
+  "membersNoMatch": "Aucun membre ne correspond à « {query} »",
+  "membersFound_one": "{count} membre trouvé",
+  "membersFound_other": "{count} membres trouvés",
+  "membersFound_many": "{count} de membres trouvés",
   "subtitle.group_one": "Groupe · {count} membre",
   "subtitle.group_other": "Groupe · {count} membres",
   "subtitle.channel_one": "Chaîne · {count} membre",
   "subtitle.channel_other": "Chaîne · {count} membres",
   "partOf": "Fait partie de {name}",
+  "channelMembersHidden": "Dans les annonces d’une communauté, les membres ne voient que ses admins, et seuls les admins voient qui d’autre en fait partie.",
   "editName": "Modifier le nom du groupe",
   "editDescription": "Modifier la description du groupe",
   "description.add": "Ajouter une description du groupe",
@@ -65,10 +68,10 @@ export const fr: Translation<typeof en> = {
   "media.none": "Aucune photo partagée pour l’instant",
   "media.photos_one": "{count} photo", // en
   "media.photos_other": "{count} photos", // en
-  "media.photos_many": "{count} photos",
+  "media.photos_many": "{count} de photos",
   "media.documents_one": "{count} document", // en
   "media.documents_other": "{count} documents", // en
-  "media.documents_many": "{count} documents",
+  "media.documents_many": "{count} de documents",
   "clear.title": "Vider cette discussion ?",
   "clear.body": "Les messages sont supprimés de votre copie de cette discussion.",
   "clear.action": "Vider la discussion",
@@ -238,7 +241,7 @@ export const fr: Translation<typeof en> = {
   "export.intro": "Une copie de cette discussion en fichier texte",
   "export.count_one": "{count} message", // en
   "export.count_other": "{count} messages", // en
-  "export.count_many": "{count} messages",
+  "export.count_many": "{count} de messages",
   "export.range": "Du {from} au {to}",
   "export.preview": "Journal de la discussion",
   "export.more_one": "{count} ligne précédente non affichée",
@@ -366,6 +369,9 @@ export const fr: Translation<typeof en> = {
   "common.withMore_many": "{names} +{count}",
   "encryption.groupReactions": "Réactions",
   "encryption.groupOpen": "Pas encore chiffrés de bout en bout : la photo du groupe, qui en fait partie et qui l’administre, et quels messages sont épinglés (pas leur contenu).",
+  "encryption.groupStillOpen": "Non chiffrés de bout en bout : qui fait partie du groupe et qui l’administre, ce dont le serveur a besoin pour distribuer les messages. Une photo de groupe définie avant que les photos ne soient chiffrées reste telle quelle jusqu’à ce que quelqu’un la modifie.",
+  "encryption.groupPhoto": "La photo du groupe",
+  "encryption.groupPins": "Quels messages sont épinglés, et les étiquettes des membres",
   "encryption.tabCode": "Code", // en
   "encryption.tabScan": "Scanner",
   "encryption.qrLabel": "Votre numéro de sécurité avec {name}, en code QR",
@@ -429,8 +435,4 @@ export const fr: Translation<typeof en> = {
   "business.item.open": "Ouvrir {name}",
   "business.labels": "Étiquettes",
   "business.labelsNone": "Aucune",
-  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
-  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
-  "encryption.groupPhoto": "The group’s photo", // en
-  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

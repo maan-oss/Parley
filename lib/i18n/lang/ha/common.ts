@@ -54,7 +54,7 @@ export const ha: Translation<typeof en> = {
   "languageName.zh-TW": "Sinanci (Na gargajiya)",
   "languageName.hr": "Kurowatanci",
   "languageName.cs": "Cek",
-  "languageName.da": "Danish", // en
+  "languageName.da": "Danishanci",
   "languageName.nl": "Holanci",
   "languageName.et": "Estoniyanci",
   "languageName.fil": "Filipino", // en
@@ -66,11 +66,11 @@ export const ha: Translation<typeof en> = {
   "languageName.he": "Ibraniyanci",
   "languageName.hu": "Hangariyanci",
   "languageName.id": "Indonesiyanci",
-  "languageName.ga": "Irish", // en
+  "languageName.ga": "Irishanci",
   "languageName.it": "Italiyanci",
   "languageName.ja": "Japanci",
   "languageName.kn": "Kannada", // en
-  "languageName.kk": "Kazakh", // en
+  "languageName.kk": "Kazakhanci",
   "languageName.rw": "Kinyarwanda", // en
   "languageName.ko": "Koriyanci",
   "languageName.ky": "Kirgizanci",
@@ -78,7 +78,7 @@ export const ha: Translation<typeof en> = {
   "languageName.lv": "Latbiyanci",
   "languageName.lt": "Lithuaniyanci",
   "languageName.mk": "Makedoniyanci",
-  "languageName.ms": "Malay", // en
+  "languageName.ms": "Malayanci",
   "languageName.ml": "Malayalam", // en
   "languageName.mr": "Marathi", // en
   "languageName.nb": "Norwejanci",
@@ -101,7 +101,7 @@ export const ha: Translation<typeof en> = {
   "languageName.tr": "Turkanci",
   "languageName.uk": "Yukiranci",
   "languageName.ur": "Urdu", // en
-  "languageName.uz": "Uzbek", // en
+  "languageName.uz": "Uzbekanci",
   "languageName.vi": "Vietnamanci",
   "languageName.zu": "Zulu", // en
   "languageSearch": "Bincika harsuna",

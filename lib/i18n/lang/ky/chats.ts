@@ -184,6 +184,12 @@ export const ky: Translation<typeof en> = {
   "nav.newChat": "Жаңы чат баштоо",
   "connection.connecting": "Туташууда…",
   "connection.waiting": "Тармак күтүлүүдө",
+  "connection.queued_one": "{count} жөнөтүүнү күтүүдө",
+  "connection.queued_other": "{count} жөнөтүүнү күтүүдө",
+  "waiting.title": "Жөнөтүүнү күтүүдө",
+  "waiting.note": "Булар Parley тармакка туташысымен, ушул тартипте өзүнөн өзү жөнөтүлөт. Сүрөттөр, үн билдирүүлөрү жана файлдар бул түзмөктө шифрленген бойдон күтөт.",
+  "waiting.none": "Баары жөнөтүлдү.",
+  "waiting.clock": "Күтүүдө",
   "connection.back": "Туташты",
   "update.ready": "Жаңыртуу даяр",
   "update.restart": "Кайра иштетүү",
@@ -204,6 +210,7 @@ export const ky: Translation<typeof en> = {
   "alert.newMessage": "Жаңы билдирүү",
   "alert.mentioned": "{name} сизди {chat} чатында атап өттү",
   "alert.fromSender": "{name}: {text}", // en
+  "alert.forAccount": "{title} · {account}", // en
   "refreshed": "Жаңыртылды",
   "search.archived": "Архивделген чаттарды издөө",
   "search.messages": "Билдирүүлөр",
@@ -341,11 +348,4 @@ export const ky: Translation<typeof en> = {
   "labels.none": "Азырынча энбелгиңиз жок. Энбелги түзүп, аны ушул чатка коюңуз.",
   "labels.new": "Жаңы энбелги",
   "labels.saved": "Энбелгилер сакталды",
-  "alert.forAccount": "{title} · {account}", // en
-  "connection.queued_one": "{count} to send", // en
-  "connection.queued_other": "{count} to send", // en
-  "waiting.title": "Waiting to send", // en
-  "waiting.note": "These go by themselves, in this order, as soon as Parley can reach the network. Photos, voice messages and files wait sealed on this device.", // en
-  "waiting.none": "Everything has been sent.", // en
-  "waiting.clock": "Waiting", // en
 };

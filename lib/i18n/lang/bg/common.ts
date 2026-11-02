@@ -32,10 +32,10 @@ export const bg: Translation<typeof en> = {
   "presence.lastSeenToday": "последно онлайн днес в {time}",
   "presence.lastSeenYesterday": "последно онлайн вчера в {time}",
   "presence.lastSeenOn": "последно онлайн на {date}",
-  "size.bytes": "{n} B", // en
-  "size.kilobytes": "{n} KB", // en
-  "size.megabytes": "{n} MB", // en
-  "size.gigabytes": "{n} GB", // en
+  "size.bytes": "{n} Б",
+  "size.kilobytes": "{n} КБ",
+  "size.megabytes": "{n} МБ",
+  "size.gigabytes": "{n} ГБ",
   "languageName.en": "Английски",
   "languageName.hi": "Хинди",
   "languageName.es": "Испански",

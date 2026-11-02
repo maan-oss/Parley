@@ -52,6 +52,9 @@ export const nb: Translation<typeof en> = {
   "meet.translateUnknown": "Parley klarte ikke å se hvilket språk denne meldingen er på.",
   "meet.translateNotHere": "Denne enheten kan ikke oversette språket i denne meldingen ennå.",
   "network": "Noe gikk galt. Sjekk tilkoblingen din, og prøv igjen.",
+  "accounts.limit": "Denne enheten har allerede {max} kontoer. Fjern én for å legge til en ny.",
+  "accounts.family": "Familiereglene tillater ikke andre kontoer på denne enheten.",
+  "accounts.notHere": "Den kontoen er ikke lenger logget inn på denne enheten.",
   "auth.nameMissing": "Legg til navnet ditt.",
   "auth.handleInvalid": "Brukernavn bruker 3–24 bokstaver, tall, punktum eller understrek.",
   "auth.passwordShort": "Bruk minst {min} tegn i passordet ditt.",
@@ -127,6 +130,10 @@ export const nb: Translation<typeof en> = {
   "calls.removedFromCall": "Du ble fjernet fra denne samtalen.",
   "calls.waitApproval": "Venter på at verten skal slippe deg inn.",
   "calls.lobbyFull": "For mange venter på å bli med i denne samtalen. Prøv igjen senere.",
+  "calls.roomLocked": "Verten har låst denne samtalen. Ingen nye kan bli med akkurat nå.",
+  "calls.onlyCreatorLocks": "Bare den som lagde denne lenken, kan låse samtalen.",
+  "calls.badStart": "Velg et tidspunkt fra nå av, innen to år.",
+  "calls.badExpiry": "Velg en dato som ikke har passert.",
   "calls.guestSignedIn": "Du er logget inn på Parley. Bruk kontoen din for å bli med i stedet.",
   "calls.guestName": "Skriv inn navnet ditt for å bli med.",
   "calls.reasonEmpty": "Si eller skriv hvorfor du ringer først.",
@@ -253,6 +260,13 @@ export const nb: Translation<typeof en> = {
   "media.uploadEmpty": "Den filen er tom.",
   "media.uploadFailed": "Opplastingen ble ikke ferdig. Sjekk tilkoblingen din, og prøv igjen.",
   "media.uploadCancelled": "Opplastingen ble avbrutt.",
+  "media.keptGone": "Denne filen er ikke lenger på denne enheten, så den kan ikke sendes. Slett den og send den på nytt.",
+  "media.fileOverLimit": "Files up to {gb} GB.", // en
+  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
+  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
+  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
+  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
+  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
   "media.micDenied": "Parley kan ikke bruke mikrofonen din. Tillat den for denne siden i nettleserinnstillingene, og prøv igjen.",
   "media.micMissing": "Fant ingen mikrofon. Koble til en, og prøv igjen.",
   "media.micUnsupported": "Denne nettleseren kan ikke ta opp lyd her. Talemeldinger krever en sikker (HTTPS) tilkobling.",
@@ -316,6 +330,12 @@ export const nb: Translation<typeof en> = {
   "community.joinFirst": "Bli med i fellesskapet først.",
   "community.nameMissing": "Gi fellesskapet et navn.",
   "community.gone": "Det fellesskapet finnes ikke lenger.",
+  "community.private": "Dette fellesskapet er privat. Be en av administratorene om å legge deg til.",
+  "community.adminsOnly": "Bare administratorene i fellesskapet kan gjøre det.",
+  "community.groupGone": "Den gruppen finnes ikke lenger.",
+  "community.groupAdminOnly": "Du kan legge til grupper du er administrator for.",
+  "community.inAnother": "Den gruppen er allerede i et annet fellesskap.",
+  "community.groupsFull": "Et fellesskap kan ha opptil {max} grupper.",
   "broadcast.cantSave": "Den kringkastingslisten kan ikke lagres.",
   "broadcast.nameMissing": "Gi kringkastingslisten et navn.",
   "broadcast.pickSomeone": "Velg minst én person.",
@@ -433,27 +453,7 @@ export const nb: Translation<typeof en> = {
   "business.labelsTooMany": "Du kan ha opptil {max} etiketter.",
   "business.labelUnavailable": "Etiketten kunne ikke lagres. Sjekk navnet.",
   "business.quickRepliesInvalid": "Hurtigsvarene kunne ikke lagres. Hvert av dem trenger sin egen snarvei og noen ord.",
-  "calls.roomLocked": "The host has locked this call. Nobody new can join it right now.", // en
-  "calls.onlyCreatorLocks": "Only the person who made this link can lock its call.", // en
-  "calls.badStart": "Pick a time from now on, within two years.", // en
-  "calls.badExpiry": "Pick a date that hasn’t passed.", // en
-  "community.private": "This community is private. Ask one of its admins to add you.", // en
-  "community.adminsOnly": "Only the community’s admins can do that.", // en
-  "community.groupGone": "That group no longer exists.", // en
-  "community.groupAdminOnly": "You can add groups you’re an admin of.", // en
-  "community.inAnother": "That group is already in another community.", // en
-  "community.groupsFull": "A community can hold up to {max} groups.", // en
-  "profile.keyChanged": "Your profile changed on another device just now. Try again.", // en
-  "profile.locked": "This device can’t open your profile yet. Open Parley on one of your other devices, then try again.", // en
-  "e2e.keyHeld": "Waiting: their safety number changed. Check it, or choose Send anyway.", // en
-  "accounts.limit": "This device already has {max} accounts. Remove one to add another.", // en
-  "accounts.family": "Family rules don’t allow other accounts on this device.", // en
-  "accounts.notHere": "That account isn’t signed in on this device any more.", // en
-  "media.keptGone": "This file is no longer on this device, so it can’t be sent. Delete it and send it again.", // en
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "profile.keyChanged": "Profilen din ble nettopp endret på en annen enhet. Prøv igjen.",
+  "profile.locked": "Denne enheten kan ikke åpne profilen din ennå. Åpne Parley på en av de andre enhetene dine, og prøv igjen.",
+  "e2e.keyHeld": "Venter: sikkerhetsnummeret deres er endret. Sjekk det, eller velg «Send likevel».",
 };

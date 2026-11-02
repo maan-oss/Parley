@@ -184,6 +184,12 @@ export const ha: Translation<typeof en> = {
   "nav.newChat": "Fara sabuwar hira",
   "connection.connecting": "Ana haɗawa…",
   "connection.waiting": "Ana jiran hanyar sadarwa",
+  "connection.queued_one": "{count} don aikawa",
+  "connection.queued_other": "{count} don aikawa",
+  "waiting.title": "Ana jiran aikawa",
+  "waiting.note": "Waɗannan za su tafi da kansu, bisa tsari, da zarar Parley ya samu hanyar sadarwa. Hotuna, saƙonnin murya da fayiloli suna jira a ɓoye a wannan na'urar.",
+  "waiting.none": "An aika komai.",
+  "waiting.clock": "Ana jira",
   "connection.back": "An haɗa",
   "update.ready": "Sabuntawa ta shirya",
   "update.restart": "Sake farawa",
@@ -204,6 +210,7 @@ export const ha: Translation<typeof en> = {
   "alert.newMessage": "Sabon saƙo",
   "alert.mentioned": "{name} ya ambaci sunanku a {chat}",
   "alert.fromSender": "{name}: {text}", // en
+  "alert.forAccount": "{title} · {account}", // en
   "refreshed": "Komai ya zamani",
   "search.archived": "Bincika hirorin da aka adana",
   "search.messages": "Saƙonni",
@@ -341,11 +348,4 @@ export const ha: Translation<typeof en> = {
   "labels.none": "Ba ku da wani lakabi tukuna. Ku ƙirƙiri ɗaya, sannan ku sanya shi a wannan hira.",
   "labels.new": "Sabon lakabi",
   "labels.saved": "An adana lakabi",
-  "alert.forAccount": "{title} · {account}", // en
-  "connection.queued_one": "{count} to send", // en
-  "connection.queued_other": "{count} to send", // en
-  "waiting.title": "Waiting to send", // en
-  "waiting.note": "These go by themselves, in this order, as soon as Parley can reach the network. Photos, voice messages and files wait sealed on this device.", // en
-  "waiting.none": "Everything has been sent.", // en
-  "waiting.clock": "Waiting", // en
 };

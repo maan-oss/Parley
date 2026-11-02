@@ -125,7 +125,11 @@ export const ha: Translation<typeof en> = {
   "preview.location": "Wuri",
   "preview.live": "Wurin kai tsaye",
   "preview.liveEnded": "Wurin kai tsaye ya ƙare",
+  "preview.arrived": "Ya isa",
+  "preview.arrivedAt": "Ya isa {place}",
   "preview.sticker": "Sitika",
+  "preview.stickerPack": "Fakitin sitika",
+  "preview.gif": "GIF", // en
   "preview.message": "Saƙo",
   "preview.statusMention": "Ambaton matsayi",
   "waiting": "Ana jiran wannan saƙon. Yana iya ɗaukar lokaci.",
@@ -246,6 +250,26 @@ export const ha: Translation<typeof en> = {
   "send.retry": "Sake gwadawa",
   "send.cancel": "Soke ɗorawa",
   "send.progress": "Ana aikawa, {percent}",
+  "send.pause": "Pause upload", // en
+  "send.resume": "Resume upload", // en
+  "send.paused": "Paused", // en
+  "send.waiting": "Waiting for network", // en
+  "send.cancelSend": "Cancel", // en
+  "send.cancelLabel": "Cancel sending {name}", // en
+  "transfer.sizes": "{done} of {total}", // en
+  "transfer.sizesLeft": "{done} of {total} · {left}", // en
+  "transfer.paused": "Paused · {done} of {total}", // en
+  "transfer.waiting": "Waiting for network · {done} of {total}", // en
+  "transfer.secondsLeft_one": "{count} second left", // en
+  "transfer.secondsLeft_other": "{count} seconds left", // en
+  "transfer.minutesLeft_one": "{count} min left", // en
+  "transfer.minutesLeft_other": "{count} min left", // en
+  "transfer.hoursLeft_one": "About {count} hour left", // en
+  "transfer.hoursLeft_other": "About {count} hours left", // en
+  "transfer.pauseDownload": "Pause download", // en
+  "transfer.resumeDownload": "Resume download", // en
+  "transfer.cancelDownload": "Cancel download", // en
+  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
   "voice.holdHint": "Riƙe don yin rikodi, saki don aikawa",
   "voice.slideCancel": "Zame don soke",
   "voice.lockHint": "Zame sama don kullewa",
@@ -321,6 +345,55 @@ export const ha: Translation<typeof en> = {
   "location.pinHint": "Ja taswirar har sai alamar ta kasance a wurin da kuke so ku aika.",
   "location.sendSpot": "Aika wannan wuri",
   "location.pinned": "Wurin da aka manna",
+  "location.liveHintPhone": "Yana ci gaba da sabuntawa kusan kowane daƙiƙa 15, ko da Parley a rufe ko allon a kashe. Sanarwa tana bayyana yayin da kuke rabawa.",
+  "location.liveHintScreen": "Yana sabuntawa kusan kowane daƙiƙa 15 muddin wannan shafin yana buɗe. Allon yana nan a kunne yayin da kuke rabawa.",
+  "location.untilArrive": "Har in isa",
+  "location.shareUntilArrive": "Raba har in isa",
+  "location.destSearch": "Ina za ku?",
+  "location.destHint": "Rubuta wuri ko adireshi. Rabon yana tsayawa da kansa idan kun isa can.",
+  "location.destHintPin": "Rubuta wuri ko adireshi, ko ku sa fil a taswira. Rabon yana tsayawa da kansa idan kun isa can.",
+  "location.destDropPin": "Sa fil a taswira",
+  "location.destPinHint": "Ja taswirar har sai fil ya kasance a inda za ku.",
+  "location.destUseSpot": "Je nan",
+  "location.destPinned": "Fil da aka sa",
+  "location.destChange": "Canja inda za ku",
+  "location.destAway": "{distance} daga nan",
+  "location.destHere": "Kun riga kun isa can. Zaɓi wuri mafi nisa da {distance}.",
+  "location.destStops": "Yana tsayawa da kansa idan kun isa can, ko bayan awa 8.",
+  "location.toGo": "Saura {distance}",
+  "location.toGoPlace": "{distance} zuwa {place}",
+  "location.heading": "Ana tafiya zuwa {place}",
+  "location.headingPin": "A hanya zuwa fil da aka sa",
+  "location.stopsAtOrUntil": "Yana tsayawa idan an isa, ko ƙarfe {time}",
+  "location.arrived": "Ya isa",
+  "location.arrivedAt": "Ya isa {place}",
+  "location.tookAt": "Ya ɗauki {took} · {time}",
+  "location.background.title": "Ci gaba da rabawa idan Android ta rufe Parley",
+  "location.background.body": "Idan kuna rabawa na dogon lokaci, Android wani lokaci tana rufe manhajoji da ke bango. Idan an ba da izinin wuri a kowane lokaci, Parley tana ci gaba da bibiya ko da a rufe take kuma tana tsayawa idan kun isa, sannan ta aika inda kuke da zarar an buɗe ta. Ana amfani da ita ne kawai yayin da kuke rabawa kai tsaye, kuma sanarwa tana bayyana a duk lokacin da ake amfani da ita.",
+  "location.background.allow": "Ba da izini a kowane lokaci",
+  "location.background.notNow": "Ba yanzu ba",
+  "location.notify.title": "Ana raba wuri kai tsaye a {chat}",
+  "location.notify.titleMany_one": "Ana raba wuri kai tsaye a hira {count}",
+  "location.notify.titleMany_other": "Ana raba wuri kai tsaye a hirori {count}",
+  "location.notify.hidden": "Ana raba wuri kai tsaye",
+  "location.notify.channel": "Wurin kai tsaye",
+  "location.notify.paused": "Ku buɗe Parley don ci gaba da rabawa",
+  "location.notify.untilArrive": "Har sai kun isa",
+  "location.notify.untilArrivePlace": "Har sai kun isa {place}",
+  "liveNow.title": "Kai tsaye yanzu",
+  "liveNow.bandYou": "Kuna raba wurin kai tsaye",
+  "liveNow.bandOne": "{name} yana raba wurin kai tsaye",
+  "liveNow.bandMany": "{names} suna raba wurin kai tsaye",
+  "liveNow.view": "Duba",
+  "liveNow.updatedJustNow": "An sabunta yanzu-yanzu",
+  "liveNow.updatedAgo": "An sabunta {ago}",
+  "liveNow.updatedAway": "{updated} · nisa {distance}",
+  "liveNow.waiting": "Ana jiran wurinsu",
+  "liveNow.until": "Har {time}",
+  "liveNow.showAll": "Nuna kowa",
+  "liveNow.showDistance": "Nuna nisan kowa",
+  "liveNow.distanceOff": "Wuri a kashe yake. Ku sake gwadawa",
+  "liveNow.none": "Babu wanda ke raba wurinsa kai tsaye a wannan hira a yanzu.",
   "emoji.smileys": "Fuskoki",
   "emoji.gestures": "Motsin hannu",
   "emoji.hearts": "Zukata",
@@ -349,6 +422,39 @@ export const ha: Translation<typeof en> = {
   "gif.none": "Ba a sami GIF ba.",
   "gif.send": "Aika wannan GIF",
   "gif.powered": "GIPHY ne ke samar da shi",
+  "gif.views": "Jerin GIF",
+  "gif.yours": "GIF ɗinku",
+  "gif.trending": "Masu tashe",
+  "gif.categories": "Nau'o'i",
+  "gif.categoryLabel": "GIF na {name}",
+  "gif.sendNamed": "Aika GIF: {title}",
+  "gif.recent": "Na kwanan nan",
+  "gif.favourites": "Waɗanda aka fi so",
+  "gif.made": "Waɗanda kuka yi",
+  "gif.make": "Yi GIF",
+  "gif.makeLabel": "Yi GIF daga bidiyo",
+  "gif.emptyYours": "GIF ɗin da kuke aikawa da waɗanda kuka ƙara a waɗanda aka fi so suna nan a nan, a wannan na'urar.",
+  "gif.unreachable": "Ba a iya samun GIF a yanzu.",
+  "gif.tryAgain": "Sake gwadawa",
+  "gif.menu": "GIF", // en
+  "gif.addFavourite": "Ƙara a GIF ɗinku",
+  "gif.removeFavourite": "Cire daga GIF ɗinku",
+  "gif.favourited": "An ƙara a GIF ɗinku",
+  "gif.unfavourited": "An cire daga GIF ɗinku",
+  "gif.favouriteFailed": "Ba a iya ajiye wannan GIF a wannan na'urar ba.",
+  "gif.delete": "Goge GIF",
+  "gif.deleted": "An goge GIF",
+  "gif.makeTitle": "Yi GIF",
+  "gif.makePreview": "GIF ɗinku yadda zai yi wasa",
+  "gif.making": "Ana yin GIF… {percent}%",
+  "gif.makeHint": "Zaɓi har daƙiƙa {seconds}. Yana tafiya ba sauti kuma yana maimaitawa.",
+  "gif.sendMade": "Aika GIF",
+  "gif.cantMake": "Wannan burauzar ba za ta iya yin GIF daga wannan bidiyon ba.",
+  "trim.start": "Farawa",
+  "trim.end": "Ƙarshe",
+  "trim.seconds": "{seconds} s", // en
+  "trim.secondsLong": "Daƙiƙa {seconds}",
+  "trim.length": "{seconds} s", // en
   "contactSheet.title": "Raba abokin hulɗa",
   "contactSheet.search": "Bincika ta suna, sunan mai amfani ko lamba",
   "contactSheet.contacts": "Abokan hulɗa",
@@ -387,6 +493,32 @@ export const ha: Translation<typeof en> = {
   "stickerMaker.cutFailed": "Ba a iya ware mutum a wannan na'urar, don haka zai kasance zagaye.",
   "stickerMaker.outline": "Iyaka fara",
   "stickerMaker.send": "Aika sitika",
+  "stickerMaker.moving": "Mai motsi",
+  "stickerMaker.making": "Ana yi… {percent}%",
+  "stickerMaker.hintMoving": "Zaɓi har daƙiƙa {seconds}, sannan ja ka kuma zuƙo don daidaita shi.",
+  "stickerMaker.cantMove": "Wannan burauzar ba za ta iya yin sitika mai motsi ba. Gwada hoto maimakon haka.",
+  "stickerMaker.text": "Kalmomi a kan sitika",
+  "stickerMaker.textPlaceholder": "Rubuta wani abu",
+  "stickerMaker.removeText": "Cire kalmomin",
+  "stickerMaker.textSize": "Girma",
+  "stickerPack.send": "Aika a matsayin fakiti",
+  "stickerPack.title": "Aika a matsayin fakiti",
+  "stickerPack.intro": "Sitikokinku suna tafiya wannan hira tare, kuma suna iya ƙara su duka da taɓawa ɗaya.",
+  "stickerPack.name": "Sunan fakiti",
+  "stickerPack.defaultName": "Sitikokin {name}",
+  "stickerPack.pick": "Sitikoki a fakitin",
+  "stickerPack.sendCount_one": "Aika sitika {count}",
+  "stickerPack.sendCount_other": "Aika sitikoki {count}",
+  "stickerPack.count_one": "Sitika {count}",
+  "stickerPack.count_other": "Sitikoki {count}",
+  "stickerPack.add": "Ƙara a sitikokinku",
+  "stickerPack.addedButton": "An ƙara a sitikokinku",
+  "stickerPack.show": "Nuna sitikoki",
+  "stickerPack.added": "An ƙara fakitin a sitikokinku",
+  "stickerPack.addFailed": "Ba a iya ajiye waɗannan sitikokin a wannan na'urar ba.",
+  "stickerPack.remove": "Cire fakitin",
+  "stickerPack.removeNamed": "Cire {name}",
+  "stickerPack.removed": "An cire fakitin",
   "wallpaper.title": "Salon hira",
   "wallpaper.applied": "An yi amfani da {name}",
   "wallpaper.chatOnly": "Salon hira yana aiki ga wannan hira kawai.",
@@ -790,6 +922,13 @@ export const ha: Translation<typeof en> = {
   "poll.hideVotersNote": "Kowa yana ganin mutane nawa ne suka zaɓi kowane zaɓi, amma ba su wane ba.",
   "poll.letAdd": "Bari mutane su ƙara zaɓuɓɓuka",
   "keyChanged": "Lambar tsaron {name} ta canja. Taɓa don duba ta.",
+  "keyHold.panel": "Saƙonnin da aka riƙe saboda sabuwar lambar tsaro",
+  "keyHold.title": "Lambar tsaron {name} ta canja. Ku duba ta kafin ku aika",
+  "keyHold.explain": "Kun tabbatar da {name} a baya. Saƙonni zuwa gare shi suna jira a nan har sai kun duba sabuwar lambar, ko ku zaɓi Aika ko da haka.",
+  "keyHold.waiting_one": "Saƙo {count} yana jiran tafiya.",
+  "keyHold.waiting_other": "Saƙonni {count} suna jiran tafiya.",
+  "keyHold.check": "Duba",
+  "keyHold.sendAnyway": "Aika ko da haka",
   "preview.product": "Kaya",
   "preview.productNamed": "Kaya · {name}",
   "business.headerLine": "{category} · {seen}", // en
@@ -805,143 +944,4 @@ export const ha: Translation<typeof en> = {
   "business.sendEmpty": "Kataloji ɗinku fanko ne. Ku ƙara kaya a Saituna, ƙarƙashin Kayan aikin kasuwanci.",
   "business.sendOpen": "Buɗe Kayan aikin kasuwanci",
   "business.sendFailed": "Ba a loda kataloji ɗinku ba. Ku sake gwadawa.",
-  "preview.arrived": "Arrived", // en
-  "preview.arrivedAt": "Arrived at {place}", // en
-  "preview.stickerPack": "Sticker pack", // en
-  "preview.gif": "GIF", // en
-  "location.liveHintPhone": "Keeps updating about every 15 seconds, even with Parley closed or the screen off. A notification shows while you share.", // en
-  "location.liveHintScreen": "Updates about every 15 seconds while this tab stays open. The screen stays on while you share.", // en
-  "location.untilArrive": "Until I arrive", // en
-  "location.shareUntilArrive": "Share until I arrive", // en
-  "location.destSearch": "Where are you going?", // en
-  "location.destHint": "Type a place or an address. The share stops by itself when you get there.", // en
-  "location.destHintPin": "Type a place or an address, or drop a pin on the map. The share stops by itself when you get there.", // en
-  "location.destDropPin": "Drop a pin on the map", // en
-  "location.destPinHint": "Drag the map until the pin is on where you’re going.", // en
-  "location.destUseSpot": "Go here", // en
-  "location.destPinned": "Dropped pin", // en
-  "location.destChange": "Change where you’re going", // en
-  "location.destAway": "{distance} from here", // en
-  "location.destHere": "You’re already there. Pick somewhere further than {distance} away.", // en
-  "location.destStops": "Stops by itself when you get there, or after 8 hours.", // en
-  "location.toGo": "{distance} to go", // en
-  "location.toGoPlace": "{distance} to {place}", // en
-  "location.heading": "Heading to {place}", // en
-  "location.headingPin": "On the way to a dropped pin", // en
-  "location.stopsAtOrUntil": "Stops on arrival, or at {time}", // en
-  "location.arrived": "Arrived", // en
-  "location.arrivedAt": "Arrived at {place}", // en
-  "location.tookAt": "Took {took} · {time}", // en
-  "location.background.title": "Keep sharing if Android closes Parley", // en
-  "location.background.body": "On a long share, Android sometimes closes apps in the background. With location allowed all the time, Parley keeps track while it’s closed and still stops when you arrive, then sends where you are the moment it opens. It’s only used while you share live, and the notification shows whenever it is.", // en
-  "location.background.allow": "Allow all the time", // en
-  "location.background.notNow": "Not now", // en
-  "location.notify.title": "Sharing live location in {chat}", // en
-  "location.notify.titleMany_one": "Sharing live location in {count} chat", // en
-  "location.notify.titleMany_other": "Sharing live location in {count} chats", // en
-  "location.notify.hidden": "Sharing live location", // en
-  "location.notify.channel": "Live location", // en
-  "location.notify.paused": "Open Parley to keep sharing", // en
-  "location.notify.untilArrive": "Until you arrive", // en
-  "location.notify.untilArrivePlace": "Until you arrive at {place}", // en
-  "liveNow.title": "Live now", // en
-  "liveNow.bandYou": "You’re sharing live location", // en
-  "liveNow.bandOne": "{name} is sharing live location", // en
-  "liveNow.bandMany": "{names} are sharing live location", // en
-  "liveNow.view": "View", // en
-  "liveNow.updatedJustNow": "Updated just now", // en
-  "liveNow.updatedAgo": "Updated {ago}", // en
-  "liveNow.updatedAway": "{updated} · {distance} away", // en
-  "liveNow.waiting": "Waiting for their position", // en
-  "liveNow.until": "Until {time}", // en
-  "liveNow.showAll": "Show everyone", // en
-  "liveNow.showDistance": "Show how far away everyone is", // en
-  "liveNow.distanceOff": "Location is off. Try again", // en
-  "liveNow.none": "No one is sharing their live location in this chat right now.", // en
-  "gif.views": "GIF lists", // en
-  "gif.yours": "Your GIFs", // en
-  "gif.trending": "Trending", // en
-  "gif.categories": "Categories", // en
-  "gif.categoryLabel": "{name} GIFs", // en
-  "gif.sendNamed": "Send GIF: {title}", // en
-  "gif.recent": "Recent", // en
-  "gif.favourites": "Favourites", // en
-  "gif.made": "Made by you", // en
-  "gif.make": "Make a GIF", // en
-  "gif.makeLabel": "Make a GIF from a video", // en
-  "gif.emptyYours": "GIFs you send and add to your favourites stay here, on this device.", // en
-  "gif.unreachable": "GIFs can’t be reached right now.", // en
-  "gif.tryAgain": "Try again", // en
-  "gif.menu": "GIF", // en
-  "gif.addFavourite": "Add to Your GIFs", // en
-  "gif.removeFavourite": "Remove from Your GIFs", // en
-  "gif.favourited": "Added to Your GIFs", // en
-  "gif.unfavourited": "Removed from Your GIFs", // en
-  "gif.favouriteFailed": "That GIF couldn’t be kept on this device.", // en
-  "gif.delete": "Delete GIF", // en
-  "gif.deleted": "GIF deleted", // en
-  "gif.makeTitle": "Make a GIF", // en
-  "gif.makePreview": "Your GIF as it will play", // en
-  "gif.making": "Making the GIF… {percent}%", // en
-  "gif.makeHint": "Pick up to {seconds} seconds. It goes without sound and plays on a loop.", // en
-  "gif.sendMade": "Send GIF", // en
-  "gif.cantMake": "This browser can’t make a GIF from that video.", // en
-  "trim.start": "Start", // en
-  "trim.end": "End", // en
-  "trim.seconds": "{seconds} s", // en
-  "trim.secondsLong": "{seconds} seconds", // en
-  "trim.length": "{seconds} s", // en
-  "stickerMaker.moving": "Animated", // en
-  "stickerMaker.making": "Making it… {percent}%", // en
-  "stickerMaker.hintMoving": "Pick up to {seconds} seconds, then drag and zoom to frame it.", // en
-  "stickerMaker.cantMove": "This browser can’t make a sticker that moves. Try a photo instead.", // en
-  "stickerMaker.text": "Words on the sticker", // en
-  "stickerMaker.textPlaceholder": "Type something", // en
-  "stickerMaker.removeText": "Take the words off", // en
-  "stickerMaker.textSize": "Size", // en
-  "stickerPack.send": "Send as pack", // en
-  "stickerPack.title": "Send as a pack", // en
-  "stickerPack.intro": "Your stickers go to this chat together, and they can add them all with one tap.", // en
-  "stickerPack.name": "Pack name", // en
-  "stickerPack.defaultName": "{name}’s stickers", // en
-  "stickerPack.pick": "Stickers in the pack", // en
-  "stickerPack.sendCount_one": "Send {count} sticker", // en
-  "stickerPack.sendCount_other": "Send {count} stickers", // en
-  "stickerPack.count_one": "{count} sticker", // en
-  "stickerPack.count_other": "{count} stickers", // en
-  "stickerPack.add": "Add to your stickers", // en
-  "stickerPack.addedButton": "Added to your stickers", // en
-  "stickerPack.show": "Show stickers", // en
-  "stickerPack.added": "Pack added to your stickers", // en
-  "stickerPack.addFailed": "Those stickers couldn’t be kept on this device.", // en
-  "stickerPack.remove": "Remove pack", // en
-  "stickerPack.removeNamed": "Remove {name}", // en
-  "stickerPack.removed": "Pack removed", // en
-  "keyHold.panel": "Messages held for a new safety number", // en
-  "keyHold.title": "{name}’s safety number changed. Check it before you send", // en
-  "keyHold.explain": "You verified {name} before. Messages to them wait here until you check the new number, or choose Send anyway.", // en
-  "keyHold.waiting_one": "{count} message is waiting to go.", // en
-  "keyHold.waiting_other": "{count} messages are waiting to go.", // en
-  "keyHold.check": "Check", // en
-  "keyHold.sendAnyway": "Send anyway", // en
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
 };

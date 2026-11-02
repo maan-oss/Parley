@@ -13,18 +13,19 @@ export const ky: Translation<typeof en> = {
   "memberAdmin": "{name}, админ",
   "members_one": "{count} мүчө",
   "members_other": "{count} мүчө",
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "membersSeeAll_one": "Бардык {count} мүчөнү көрүү",
+  "membersSeeAll_other": "Бардык {count} мүчөнү көрүү",
+  "membersSeeAllHint": "Аты же колдонуучунун аты боюнча издөө",
+  "membersSearch": "Мүчөлөрдү издөө",
+  "membersNoMatch": "«{query}» дегенге туура келген мүчө жок",
+  "membersFound_one": "{count} мүчө табылды",
+  "membersFound_other": "{count} мүчө табылды",
   "subtitle.group_one": "Топ · {count} мүчө",
   "subtitle.group_other": "Топ · {count} мүчө",
   "subtitle.channel_one": "Канал · {count} мүчө",
   "subtitle.channel_other": "Канал · {count} мүчө",
   "partOf": "{name} курамында",
+  "channelMembersHidden": "Коомчулуктун жарыяларында мүчөлөр админдерди гана көрөт, ал эми анда дагы кимдер бар экенин админдер гана көрөт.",
   "editName": "Топтун атын түзөтүү",
   "editDescription": "Топтун сүрөттөмөсүн түзөтүү",
   "description.add": "Топтун сүрөттөмөсүн кошуу",
@@ -362,6 +363,9 @@ export const ky: Translation<typeof en> = {
   "common.withMore_other": "{names} +{count}", // en
   "encryption.groupReactions": "Реакциялар",
   "encryption.groupOpen": "Азырынча башынан аягына чейин шифрленген эмес: топтун сүрөтү, топто кимдер бар жана анын админдери ким экени, ошондой эле кайсы билдирүүлөр кадалганы (алардын мазмуну эмес).",
+  "encryption.groupStillOpen": "Башынан аягына чейин шифрленген эмес: топто кимдер бар экени жана анын админдери кимдер экени, аны сервер билдирүүлөрдү жеткирүү үчүн колдонот. Сүрөттөр шифрленгенге чейин коюлган топтун сүрөтү кимдир бирөө өзгөрткөнчө эле кала берет.",
+  "encryption.groupPhoto": "Топтун сүрөтү",
+  "encryption.groupPins": "Кайсы билдирүүлөр кадалганы жана мүчөнүн белгилери",
   "encryption.tabCode": "Код",
   "encryption.tabScan": "Сканерлөө",
   "encryption.qrLabel": "{name} менен коопсуздук номериңиз QR код түрүндө",
@@ -424,8 +428,4 @@ export const ky: Translation<typeof en> = {
   "business.item.open": "{name} товарын ачуу",
   "business.labels": "Энбелгилер",
   "business.labelsNone": "Жок",
-  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
-  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
-  "encryption.groupPhoto": "The group’s photo", // en
-  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

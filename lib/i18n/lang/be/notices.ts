@@ -15,6 +15,10 @@ export const be: Translation<typeof en> = {
   "addedYouTo": "{who} дадаў(-ла) вас",
   "joinedByLink": "{who} далучыўся(-лася) па запрашальнай спасылцы",
   "joinedByLinkYou": "Вы далучыліся па запрашальнай спасылцы",
+  "communityAdded": "{who} дадаў(-ла) гэту групу ў супольнасць «{name}»",
+  "communityAddedYou": "Вы дадалі гэту групу ў супольнасць «{name}»",
+  "communityRemoved": "{who} прыбраў(-ла) гэту групу з супольнасці «{name}»",
+  "communityRemovedYou": "Вы прыбралі гэту групу з супольнасці «{name}»",
   "left": "{who} выйшаў(-шла)",
   "leftYou": "Вы выйшлі",
   "removed": "{who} выдаліў(-ла) з групы: {them}",
@@ -121,8 +125,4 @@ export const be: Translation<typeof en> = {
   "family.endKeptTeen": "Вы вырашылі захаваць кантроль, і {parent} атрымаў(-ла) апавяшчэнне",
   "family.ended": "Кантроль над уліковым запісам карыстальніка {teen} скончыўся. Налады зноў змяняе сам карыстальнік.",
   "family.endedTeen": "Кантроль з боку {parent} скончыўся. Свае налады вы зноў можаце змяняць самі.",
-  "communityAdded": "{who} added this group to the community “{name}”", // en
-  "communityAddedYou": "You added this group to the community “{name}”", // en
-  "communityRemoved": "{who} removed this group from the community “{name}”", // en
-  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

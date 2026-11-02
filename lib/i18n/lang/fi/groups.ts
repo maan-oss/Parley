@@ -31,6 +31,13 @@ export const fi: Translation<typeof en> = {
   "community.about": "Mistä yhteisössä on kyse? (valinnainen)",
   "community.description": "Kuvaus",
   "community.note": "Teistä tulee yhteisön ylläpitäjä. Vain ylläpitäjät voivat kirjoittaa ilmoituskanavalle.",
+  "community.listed": "Näytä Selaa-osiossa",
+  "community.listedOff": "Yksityinen. Vain lisäämänne henkilöt voivat liittyä, ja sen nimi ja kuvaus on salattu päästä päähän.",
+  "community.listedOn": "Kuka tahansa voi löytää sen ja liittyä siihen, joten sen nimeä ja kuvausta ei ole salattu.",
+  "community.sealedName": "Yhteisö",
+  "community.privateNote": "Yksityinen · salattu päästä päähän",
+  "community.addMembers": "Lisää jäseniä",
+  "community.addMembersSub": "Ilmoitusten tiedoista",
   "community.create": "Luo yhteisö",
   "community.ready": "{name} on valmis",
   "community.yours": "Omat yhteisönne",
@@ -56,6 +63,25 @@ export const fi: Translation<typeof en> = {
   "community.leave": "Poistu",
   "community.leaveTitle": "Poistu yhteisöstä",
   "community.join": "Liity yhteisöön",
+  "community.edit": "Muokkaa yhteisöä",
+  "community.saving": "Tallennetaan…",
+  "community.saved": "Yhteisö päivitetty",
+  "community.noKey": "Tämä laite ei voi vielä avata yhteisön avainta. Avaa yhteisön ilmoitukset ja yritä sitten uudelleen.",
+  "community.manage": "Hallitse ryhmiä",
+  "community.manageSub": "Lisää ryhmiä, joiden ylläpitäjä olette, tai poista ryhmiä",
+  "community.manageNote": "Ryhmän jäsenet näkevät rivin, kun ryhmä liittyy yhteisöön tai poistuu siitä. Jäsenet liittyvät yhteisöön itse.",
+  "community.inThis_one": "{count} ryhmä tässä yhteisössä",
+  "community.inThis_other": "{count} ryhmää tässä yhteisössä",
+  "community.yourGroups": "Ryhmänne, jotka voitte lisätä",
+  "community.noneToAdd": "Täällä näkyvät ryhmät, joiden ylläpitäjä olette ja jotka eivät kuulu mihinkään yhteisöön.",
+  "community.add": "Lisää",
+  "community.remove": "Poista",
+  "community.addName": "Lisää {name} yhteisöön",
+  "community.removeName": "Poista {name} yhteisöstä",
+  "community.added": "{name} lisätty",
+  "community.removed": "{name} poistettu",
+  "community.upcoming": "Tulossa tässä yhteisössä",
+  "community.announcementsShort": "Ilmoitukset",
   "admin.nameRequired": "Ryhmällä on oltava nimi.",
   "admin.editInfo": "Muokkaa ryhmän tietoja",
   "admin.editInfoText": "Vaihda ryhmän nimi, kuvaus ja kuva.",
@@ -186,30 +212,4 @@ export const fi: Translation<typeof en> = {
   "safety.stay": "Jää",
   "safety.quiet": "Ryhmän viestit pysyvät piilossa, eikä se päästä ääntä, ennen kuin päätätte toisin.",
   "safety.left": "Poistuitte ryhmästä",
-  "community.listed": "List in Discover", // en
-  "community.listedOff": "Private. Only people you add can join, and its name and description are end-to-end encrypted.", // en
-  "community.listedOn": "Anyone can find and join it, so its name and description aren’t encrypted.", // en
-  "community.sealedName": "Community", // en
-  "community.privateNote": "Private · end-to-end encrypted", // en
-  "community.addMembers": "Add members", // en
-  "community.addMembersSub": "From the announcements’ info", // en
-  "community.edit": "Edit community", // en
-  "community.saving": "Saving…", // en
-  "community.saved": "Community updated", // en
-  "community.noKey": "This device can’t open the community’s key yet. Open the community’s announcements, then try again.", // en
-  "community.manage": "Manage groups", // en
-  "community.manageSub": "Add groups you’re an admin of, or take groups out", // en
-  "community.manageNote": "A group’s members see a line when it joins or leaves the community. They join the community themselves.", // en
-  "community.inThis_one": "{count} group in this community", // en
-  "community.inThis_other": "{count} groups in this community", // en
-  "community.yourGroups": "Your groups you can add", // en
-  "community.noneToAdd": "Groups you’re an admin of that aren’t in a community show here.", // en
-  "community.add": "Add", // en
-  "community.remove": "Remove", // en
-  "community.addName": "Add {name} to the community", // en
-  "community.removeName": "Take {name} out of the community", // en
-  "community.added": "Added {name}", // en
-  "community.removed": "Took {name} out", // en
-  "community.upcoming": "Coming up in this community", // en
-  "community.announcementsShort": "Announcements", // en
 };

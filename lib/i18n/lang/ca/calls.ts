@@ -81,6 +81,8 @@ export const ca: Translation<typeof en> = {
   "notice.left": "{name} ha sortit",
   "notice.hand": "{name} ha aixecat la mà",
   "notice.mutedYou": "{name} t’ha silenciat",
+  "notice.loweredYou": "{name} t’ha abaixat la mà",
+  "notice.loweredYouLine": "T’han abaixat la mà",
   "tile.mute": "Silencia {name}",
   "tile.message": "Envia un missatge a {name}",
   "participants.open": "Participants", // en
@@ -187,6 +189,26 @@ export const ca: Translation<typeof en> = {
   "request.approveName": "Deixa entrar {name}",
   "request.denyName": "No deixis entrar {name}",
   "request.approveAll": "Aprova tothom",
+  "request.admitAll_one": "Deixa entrar {count}",
+  "request.admitAll_other": "Deixa entrar els {count}",
+  "request.admitAll_many": "Deixa entrar els {count}",
+  "request.admitted_one": "Ha deixat entrar {count} persona",
+  "request.admitted_other": "Ha deixat entrar {count} persones",
+  "request.admitted_many": "Ha deixat entrar {count} de persones",
+  "lock.title": "Bloqueja aquesta trucada",
+  "lock.sub": "Ningú més no pot unir-s’hi ni demanar-ho. Qui ja espera encara pot entrar.",
+  "lock.on": "Trucada bloquejada",
+  "lock.onLine": "Ningú més no pot unir-s’hi",
+  "lock.unlock": "Desbloqueja",
+  "lock.done": "Trucada bloquejada. Ningú més no pot unir-s’hi.",
+  "lock.undone": "Trucada desbloquejada",
+  "guestCheck.open": "Comprova el nom",
+  "guestCheck.openName": "Comprova el nom de {name}",
+  "guestCheck.title": "Comprova {name}",
+  "guestCheck.typed": "Nom escrit",
+  "guestCheck.none": "Els convidats no tenen compte de Parley, així que ningú ha comprovat aquest nom. Deixi’ls entrar si sap qui són.",
+  "guestCheck.lookalike": "Sembla {contact}, algú que coneix a Parley. Entraria amb el seu propi compte, no com a convidat. Ho comprovi amb aquesta persona abans de deixar entrar l’altra.",
+  "guestCheck.mixed": "Aquest nom barreja lletres d’alfabets diferents, cosa que pot fer que un nom sembli un altre.",
   "request.more_one": "{count} més en espera",
   "request.more_other": "{count} més en espera",
   "participants.waiting": "Esperant per unir-se",
@@ -260,6 +282,7 @@ export const ca: Translation<typeof en> = {
   "control.speakerOn": "Activa l’altaveu",
   "control.speakerOff": "Desactiva l’altaveu",
   "control.pip": "Imatge en imatge",
+  "pip.close": "Tanca la imatge en imatge",
   "control.shareScreen": "Comparteix la pantalla",
   "control.stopSharing": "Deixa de compartir",
   "control.cancel": "Cancel·la la trucada",
@@ -290,6 +313,45 @@ export const ca: Translation<typeof en> = {
   "link.voiceTitle": "Enllaç de trucada de veu",
   "link.explain_one": "Qualsevol persona que hagi iniciat sessió a Parley i tingui l’enllaç pot unir-se a la trucada, fins a {count} persona alhora. Funciona durant 24 hores, o fins que el reviqui.",
   "link.explain_other": "Qualsevol persona que hagi iniciat sessió a Parley i tingui l’enllaç pot unir-se a la trucada, fins a {count} persones alhora. Funciona durant 24 hores, o fins que el reviqui.",
+  "link.explainChoose_one": "Qualsevol persona que tingui l’enllaç pot unir-se a la trucada, fins a {count} persona alhora. Funciona durant el temps que triï, o fins que el revoqui.",
+  "link.explainChoose_other": "Qualsevol persona que tingui l’enllaç pot unir-se a la trucada, fins a {count} persones alhora. Funciona durant el temps que triï, o fins que el revoqui.",
+  "link.explainChoose_many": "Qualsevol persona que tingui l’enllaç pot unir-se a la trucada, fins a {count} de persones alhora. Funciona durant el temps que triï, o fins que el revoqui.",
+  "link.lasts": "Funciona durant",
+  "link.lastsDay": "1 dia",
+  "link.lastsWeek": "1 setmana",
+  "link.lastsUntil": "Fins a una data",
+  "link.lastsScheduled": "Continua funcionant fins unes hores després de la trucada, triï el que triï.",
+  "link.schedule": "Programa la trucada",
+  "link.scheduleSub": "Defineixi quan comença. Rebrà un recordatori, i qualsevol persona amb l’enllaç podrà afegir-la al seu calendari.",
+  "link.remindLabel": "Recorda-m’ho",
+  "link.startPast": "Aquesta hora ja ha passat. Triï’n una de posterior.",
+  "link.createScheduled": "Crea un enllaç programat",
+  "link.statusStopped": "Caducat. Ja no funciona.",
+  "link.statusWorksOn_one": "Funciona fins a {date}, {time}, fins a {count} persona",
+  "link.statusWorksOn_other": "Funciona fins a {date}, {time}, fins a {count} persones",
+  "link.statusWorksOn_many": "Funciona fins a {date}, {time}, fins a {count} de persones",
+  "link.detailWorksOn": "funciona fins a {date}",
+  "link.detailStarts": "comença {when}",
+  "link.startsAt": "La trucada comença",
+  "link.startedAt": "La trucada ha començat",
+  "link.calendarVideo": "Videotrucada de Parley amb {name}",
+  "link.calendarVoice": "Trucada de veu de Parley amb {name}",
+  "link.calendarVideoMine": "Videotrucada de Parley",
+  "link.calendarVoiceMine": "Trucada de veu de Parley",
+  "link.calendarNote": "Uneixi’s des de l’enllaç de la trucada quan sigui l’hora.",
+  "link.calendarPrivacy": "«Afegeix al calendari» envia l’hora de la trucada, i el seu enllaç si aquest dispositiu el té, al calendari que triï. El recordatori es queda a Parley, xifrat per als seus propis dispositius.",
+  "link.remindVideo": "Videotrucada de {name}",
+  "link.remindVoice": "Trucada de veu de {name}",
+  "link.remindMineVideo": "La seva videotrucada",
+  "link.remindMineVoice": "La seva trucada de veu",
+  "lobby.noteVoiceOn": "S’hi unirà amb el micròfon activat. L’enllaç funciona fins a {date}, {time}.",
+  "lobby.noteVideoOn": "S’hi unirà amb el micròfon i la càmera activats. L’enllaç funciona fins a {date}, {time}.",
+  "lobby.expiredAny": "Aquest enllaç ha deixat de funcionar. Demani’n un de nou a {name}.",
+  "lobby.expiredAnyAnon": "Aquest enllaç ha deixat de funcionar. Demani’n un de nou a qui l’hagi enviat.",
+  "lobby.startsTitle": "La trucada comença",
+  "lobby.startsSoon": "Pot unir-s’hi ara i esperar els altres.",
+  "lobby.locked": "{name} ha bloquejat aquesta trucada. Ara per ara ningú més no pot unir-s’hi.",
+  "lobby.joinNow": "Uneix-t’hi ara",
   "link.create": "Crea l’enllaç",
   "link.creating": "Creant…",
   "link.copied": "Enllaç copiat",
@@ -517,7 +579,7 @@ export const ca: Translation<typeof en> = {
   "callback.setFor": "Recordatori definit per a {when}",
   "callback.bubble": "Recordatori · {when}",
   "callback.tomorrowAt": "Demà, {time}",
-  "callback.dayAt": "{day}, {time}", // en
+  "callback.dayAt": "{day} a les {time}",
   "callback.badTime": "Triï una hora entre d’aquí a un minut i d’aquí a 30 dies.",
   "callback.remove": "Elimina el recordatori",
   "callback.removed": "S’ha eliminat el recordatori",
@@ -539,62 +601,4 @@ export const ca: Translation<typeof en> = {
   "native.ongoingVoice": "Trucada de veu en curs",
   "native.ongoingVideo": "Videotrucada en curs",
   "native.channel": "Trucades en curs",
-  "notice.loweredYou": "{name} lowered your hand", // en
-  "notice.loweredYouLine": "Lowered your hand", // en
-  "request.admitAll_one": "Let {count} in", // en
-  "request.admitAll_other": "Let all {count} in", // en
-  "request.admitted_one": "Let {count} person in", // en
-  "request.admitted_other": "Let {count} people in", // en
-  "lock.title": "Lock this call", // en
-  "lock.sub": "Nobody new can join or ask to join. People waiting can still be let in.", // en
-  "lock.on": "Call locked", // en
-  "lock.onLine": "Nobody new can join", // en
-  "lock.unlock": "Unlock", // en
-  "lock.done": "Call locked. Nobody new can join.", // en
-  "lock.undone": "Call unlocked", // en
-  "guestCheck.open": "Check name", // en
-  "guestCheck.openName": "Check {name}’s name", // en
-  "guestCheck.title": "Check {name}", // en
-  "guestCheck.typed": "Name they typed", // en
-  "guestCheck.none": "Guests have no Parley account, so nobody has checked this name. Let them in if you know who they are.", // en
-  "guestCheck.lookalike": "This looks like {contact}, someone you know on Parley. They would join with their own account, not as a guest. Check with them before you let this person in.", // en
-  "guestCheck.mixed": "This name mixes letters from different alphabets, which can make one name look like another.", // en
-  "link.explainChoose_one": "Anyone who has the link can join the call, up to {count} person at a time. It works for as long as you choose, or until you revoke it.", // en
-  "link.explainChoose_other": "Anyone who has the link can join the call, up to {count} people at a time. It works for as long as you choose, or until you revoke it.", // en
-  "link.lasts": "Works for", // en
-  "link.lastsDay": "1 day", // en
-  "link.lastsWeek": "1 week", // en
-  "link.lastsUntil": "Until a date", // en
-  "link.lastsScheduled": "It keeps working until a few hours after the call, whatever you pick.", // en
-  "link.schedule": "Schedule the call", // en
-  "link.scheduleSub": "Set when it starts. You get a reminder, and anyone with the link can add it to their calendar.", // en
-  "link.remindLabel": "Remind me", // en
-  "link.startPast": "That time has passed. Pick a later one.", // en
-  "link.createScheduled": "Create scheduled link", // en
-  "link.statusStopped": "Expired. It doesn’t work anymore.", // en
-  "link.statusWorksOn_one": "Works until {date}, {time}, up to {count} person", // en
-  "link.statusWorksOn_other": "Works until {date}, {time}, up to {count} people", // en
-  "link.detailWorksOn": "works until {date}", // en
-  "link.detailStarts": "starts {when}", // en
-  "link.startsAt": "Call starts", // en
-  "link.startedAt": "Call started", // en
-  "link.calendarVideo": "Parley video call with {name}", // en
-  "link.calendarVoice": "Parley voice call with {name}", // en
-  "link.calendarVideoMine": "Parley video call", // en
-  "link.calendarVoiceMine": "Parley voice call", // en
-  "link.calendarNote": "Join from the call link when it’s time.", // en
-  "link.calendarPrivacy": "Add to calendar sends the call’s time, and its link when this device has it, to the calendar you pick. The reminder stays in Parley, sealed for your own devices.", // en
-  "link.remindVideo": "{name}’s video call", // en
-  "link.remindVoice": "{name}’s voice call", // en
-  "link.remindMineVideo": "Your video call", // en
-  "link.remindMineVoice": "Your voice call", // en
-  "lobby.noteVoiceOn": "You’ll join with your microphone on. The link works until {date}, {time}.", // en
-  "lobby.noteVideoOn": "You’ll join with your microphone and camera on. The link works until {date}, {time}.", // en
-  "lobby.expiredAny": "This link has stopped working. Ask {name} for a new one.", // en
-  "lobby.expiredAnyAnon": "This link has stopped working. Ask whoever sent it for a new one.", // en
-  "lobby.startsTitle": "Call starts", // en
-  "lobby.startsSoon": "You can join now and wait for the others.", // en
-  "lobby.locked": "{name} has locked this call. Nobody new can join right now.", // en
-  "lobby.joinNow": "Join now", // en
-  "pip.close": "Close picture in picture", // en
 };

@@ -52,35 +52,37 @@ export const pt: Translation<typeof en> = {
   "voiceChat.react": "Reagir",
   "voiceChat.reactWith": "Reagir com {emoji}",
   "voiceChat.noMic": "O Parley precisa do seu microfone para entrar na conversa por voz.",
-  "voiceChat.noMicListen": "Parley couldn’t open your microphone. You’re still listening.", // en
-  "voiceChat.listen": "Listen", // en
-  "voiceChat.listenLabel": "Listen to the voice chat, with your microphone off", // en
-  "voiceChat.listening": "Listening · your microphone is off", // en
+  "voiceChat.noMicListen": "O Parley não conseguiu abrir seu microfone. Você continua ouvindo.",
+  "voiceChat.listen": "Ouvir",
+  "voiceChat.listenLabel": "Ouvir a conversa por voz, com o microfone desligado",
+  "voiceChat.listening": "Ouvindo · seu microfone está desligado",
   "voiceChat.admin": "Admin", // en
-  "voiceChat.personLabel": "{name}: what you can do", // en
-  "voiceChat.handPlace": "Hand raised, number {count} in line", // en
-  "voiceChat.handFirst": "Hand raised · next to speak", // en
-  "voiceChat.handLater_one": "Hand raised · {count} person before them", // en
-  "voiceChat.handLater_other": "Hand raised · {count} people before them", // en
-  "voiceChat.canSpeak": "Microphone on", // en
-  "voiceChat.next": "Next to speak", // en
-  "voiceChat.justNow": "Just now", // en
-  "voiceChat.handsUp_one": "{count} hand up", // en
-  "voiceChat.handsUp_other": "{count} hands up", // en
-  "voiceChat.invite": "Invite to speak", // en
-  "voiceChat.inviteName": "Invite {name} to speak", // en
-  "voiceChat.inviteSub": "They’re asked. Their microphone stays off until they choose.", // en
-  "voiceChat.invited": "Asked {name} to speak", // en
-  "voiceChat.lower": "Lower hand", // en
-  "voiceChat.lowerName": "Lower {name}’s hand", // en
-  "voiceChat.askTitle": "{name} invites you to speak", // en
-  "voiceChat.askNotNow": "Not now", // en
-  "voiceChat.askUnmute": "Unmute", // en
-  "voiceChat.captions": "Live captions", // en
-  "voiceChat.captionsOn": "Turn on live captions", // en
-  "voiceChat.captionsOff": "Turn off live captions", // en
-  "voiceChat.captionsPreparing": "Getting captions ready on this device…", // en
-  "voiceChat.captionsWaiting": "What people say will show here.", // en
-  "voiceChat.captionsNote": "Written on this device. The call’s audio isn’t sent anywhere.", // en
-  "voiceChat.captionsUnavailable": "Live captions aren’t available in your language on this device.", // en
+  "voiceChat.personLabel": "{name}: o que você pode fazer",
+  "voiceChat.handPlace": "Mão levantada, número {count} na fila",
+  "voiceChat.handFirst": "Mão levantada · próximo a falar",
+  "voiceChat.handLater_one": "Mão levantada · {count} pessoa antes",
+  "voiceChat.handLater_other": "Mão levantada · {count} pessoas antes",
+  "voiceChat.handLater_many": "Mão levantada · {count} de pessoas antes",
+  "voiceChat.canSpeak": "Microfone ligado",
+  "voiceChat.next": "Próximo a falar",
+  "voiceChat.justNow": "Agora mesmo",
+  "voiceChat.handsUp_one": "{count} mão levantada",
+  "voiceChat.handsUp_other": "{count} mãos levantadas",
+  "voiceChat.handsUp_many": "{count} de mãos levantadas",
+  "voiceChat.invite": "Convidar para falar",
+  "voiceChat.inviteName": "Convidar {name} para falar",
+  "voiceChat.inviteSub": "A pessoa é consultada. O microfone dela continua desligado até ela decidir.",
+  "voiceChat.invited": "{name} foi convidado(a) para falar",
+  "voiceChat.lower": "Abaixar a mão",
+  "voiceChat.lowerName": "Abaixar a mão de {name}",
+  "voiceChat.askTitle": "{name} convida você para falar",
+  "voiceChat.askNotNow": "Agora não",
+  "voiceChat.askUnmute": "Ativar microfone",
+  "voiceChat.captions": "Legendas ao vivo",
+  "voiceChat.captionsOn": "Ativar legendas ao vivo",
+  "voiceChat.captionsOff": "Desativar legendas ao vivo",
+  "voiceChat.captionsPreparing": "Preparando as legendas neste dispositivo…",
+  "voiceChat.captionsWaiting": "O que as pessoas disserem aparecerá aqui.",
+  "voiceChat.captionsNote": "Escritas neste dispositivo. O áudio da ligação não é enviado para lugar nenhum.",
+  "voiceChat.captionsUnavailable": "As legendas ao vivo não estão disponíveis no seu idioma neste dispositivo.",
 };

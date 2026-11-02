@@ -52,6 +52,9 @@ export const lt: Translation<typeof en> = {
   "meet.translateUnknown": "Parley nepavyko nustatyti, kokia kalba parašyta ši žinutė.",
   "meet.translateNotHere": "Šis įrenginys dar negali išversti šios žinutės kalbos.",
   "network": "Kažkas nutiko. Patikrinkite ryšį ir bandykite dar kartą.",
+  "accounts.limit": "Šiame įrenginyje jau pasiektas paskyrų limitas: {max}. Pašalinkite vieną, kad pridėtumėte kitą.",
+  "accounts.family": "Šeimos taisyklės neleidžia kitų paskyrų šiame įrenginyje.",
+  "accounts.notHere": "Ši paskyra šiame įrenginyje nebėra prisijungusi.",
   "auth.nameMissing": "Įveskite savo vardą.",
   "auth.handleInvalid": "Naudotojo vardai gali turėti 3–24 raides, skaičius, taškus ar pabraukimus.",
   "auth.passwordShort": "Slaptažodyje naudokite bent {min} simbolių.",
@@ -129,6 +132,10 @@ export const lt: Translation<typeof en> = {
   "calls.removedFromCall": "Jūs buvote pašalinti iš šio skambučio.",
   "calls.waitApproval": "Laukiama, kol organizatorius jus įleis.",
   "calls.lobbyFull": "Per daug žmonių laukia, kol galės prisijungti prie šio skambučio. Bandykite vėliau.",
+  "calls.roomLocked": "Vedėjas užrakino šį skambutį. Šiuo metu niekas naujas negali prie jo prisijungti.",
+  "calls.onlyCreatorLocks": "Skambutį gali užrakinti tik šią nuorodą sukūręs žmogus.",
+  "calls.badStart": "Pasirinkite laiką nuo dabar, per ne daugiau kaip dvejus metus.",
+  "calls.badExpiry": "Pasirinkite datą, kuri dar nepraėjo.",
   "calls.guestSignedIn": "Esate prisijungę prie Parley. Verčiau prisijunkite prie skambučio su savo paskyra.",
   "calls.guestName": "Įveskite savo vardą, kad prisijungtumėte.",
   "calls.reasonEmpty": "Pirmiausia pasakykite arba parašykite, kodėl skambinate.",
@@ -256,6 +263,13 @@ export const lt: Translation<typeof en> = {
   "media.uploadEmpty": "Šis failas tuščias.",
   "media.uploadFailed": "Įkėlimas neužbaigtas. Patikrinkite ryšį ir bandykite dar kartą.",
   "media.uploadCancelled": "Įkėlimas atšauktas.",
+  "media.keptGone": "Šio failo šiame įrenginyje nebėra, todėl jo išsiųsti negalima. Ištrinkite jį ir išsiųskite iš naujo.",
+  "media.fileOverLimit": "Files up to {gb} GB.", // en
+  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
+  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
+  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
+  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
+  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
   "media.micDenied": "Parley negali naudoti jūsų mikrofono. Leiskite jį šiai svetainei naršyklės nustatymuose, tada bandykite dar kartą.",
   "media.micMissing": "Mikrofono nerasta. Prijunkite jį ir bandykite dar kartą.",
   "media.micUnsupported": "Ši naršyklė čia negali įrašyti garso. Balso žinutėms reikalingas saugus (HTTPS) ryšys.",
@@ -319,6 +333,12 @@ export const lt: Translation<typeof en> = {
   "community.joinFirst": "Pirma prisijunkite prie bendruomenės.",
   "community.nameMissing": "Suteikite bendruomenei pavadinimą.",
   "community.gone": "Šios bendruomenės nebėra.",
+  "community.private": "Ši bendruomenė yra privati. Paprašykite vieno iš jos administratorių jus pridėti.",
+  "community.adminsOnly": "Tai gali daryti tik bendruomenės administratoriai.",
+  "community.groupGone": "Tos grupės nebėra.",
+  "community.groupAdminOnly": "Galite pridėti grupes, kurių esate administratorius.",
+  "community.inAnother": "Ta grupė jau yra kitoje bendruomenėje.",
+  "community.groupsFull": "Bendruomenėje gali būti iki {max} grupių.",
   "broadcast.cantSave": "Šio transliacijos sąrašo nepavyko išsaugoti.",
   "broadcast.nameMissing": "Suteikite transliacijos sąrašui pavadinimą.",
   "broadcast.pickSomeone": "Pasirinkite bent vieną asmenį.",
@@ -440,27 +460,7 @@ export const lt: Translation<typeof en> = {
   "business.labelsTooMany": "Galite turėti iki {max} etikečių.",
   "business.labelUnavailable": "Šios etiketės nepavyko išsaugoti. Patikrinkite jos pavadinimą.",
   "business.quickRepliesInvalid": "Šių greitų atsakymų nepavyko išsaugoti. Kiekvienas turi turėti savo trumpinį ir šiek tiek teksto.",
-  "calls.roomLocked": "The host has locked this call. Nobody new can join it right now.", // en
-  "calls.onlyCreatorLocks": "Only the person who made this link can lock its call.", // en
-  "calls.badStart": "Pick a time from now on, within two years.", // en
-  "calls.badExpiry": "Pick a date that hasn’t passed.", // en
-  "community.private": "This community is private. Ask one of its admins to add you.", // en
-  "community.adminsOnly": "Only the community’s admins can do that.", // en
-  "community.groupGone": "That group no longer exists.", // en
-  "community.groupAdminOnly": "You can add groups you’re an admin of.", // en
-  "community.inAnother": "That group is already in another community.", // en
-  "community.groupsFull": "A community can hold up to {max} groups.", // en
-  "profile.keyChanged": "Your profile changed on another device just now. Try again.", // en
-  "profile.locked": "This device can’t open your profile yet. Open Parley on one of your other devices, then try again.", // en
-  "e2e.keyHeld": "Waiting: their safety number changed. Check it, or choose Send anyway.", // en
-  "accounts.limit": "This device already has {max} accounts. Remove one to add another.", // en
-  "accounts.family": "Family rules don’t allow other accounts on this device.", // en
-  "accounts.notHere": "That account isn’t signed in on this device any more.", // en
-  "media.keptGone": "This file is no longer on this device, so it can’t be sent. Delete it and send it again.", // en
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "profile.keyChanged": "Jūsų profilis ką tik pasikeitė kitame įrenginyje. Bandykite dar kartą.",
+  "profile.locked": "Šis įrenginys dar negali atidaryti jūsų profilio. Atidarykite Parley viename iš kitų savo įrenginių ir bandykite dar kartą.",
+  "e2e.keyHeld": "Laukiama: jų saugos numeris pasikeitė. Patikrinkite jį arba pasirinkite Siųsti vis tiek.",
 };

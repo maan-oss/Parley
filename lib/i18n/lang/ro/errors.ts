@@ -52,6 +52,9 @@ export const ro: Translation<typeof en> = {
   "meet.translateUnknown": "Parley nu a putut stabili în ce limbă este acest mesaj.",
   "meet.translateNotHere": "Acest dispozitiv nu poate traduce încă limba acestui mesaj.",
   "network": "A apărut o problemă. Verificați conexiunea la internet și încercați din nou.",
+  "accounts.limit": "Acest dispozitiv are deja {max} conturi. Eliminați unul pentru a adăuga altul.",
+  "accounts.family": "Regulile familiei nu permit alte conturi pe acest dispozitiv.",
+  "accounts.notHere": "Contul acela nu mai este conectat pe acest dispozitiv.",
   "auth.nameMissing": "Adăugați numele dumneavoastră.",
   "auth.handleInvalid": "Numele de utilizator poate avea între 3 și 24 de litere, cifre, puncte sau liniuțe de subliniere.",
   "auth.passwordShort": "Folosiți cel puțin {min} caractere pentru parolă.",
@@ -130,6 +133,10 @@ export const ro: Translation<typeof en> = {
   "calls.removedFromCall": "Ați fost eliminat din acest apel.",
   "calls.waitApproval": "Se așteaptă ca organizatorul să vă lase să intrați.",
   "calls.lobbyFull": "Prea multe persoane așteaptă să intre în acest apel. Încercați mai târziu.",
+  "calls.roomLocked": "Organizatorul a blocat acest apel. Deocamdată nimeni nou nu poate intra.",
+  "calls.onlyCreatorLocks": "Doar persoana care a creat acest link îi poate bloca apelul.",
+  "calls.badStart": "Alegeți o oră din acest moment încolo, în următorii doi ani.",
+  "calls.badExpiry": "Alegeți o dată care nu a trecut.",
   "calls.guestSignedIn": "Sunteți conectat la Parley. Intrați cu contul dumneavoastră.",
   "calls.guestName": "Scrieți-vă numele ca să intrați.",
   "calls.reasonEmpty": "Mai întâi spuneți sau scrieți de ce sunați.",
@@ -257,6 +264,13 @@ export const ro: Translation<typeof en> = {
   "media.uploadEmpty": "Fișierul este gol.",
   "media.uploadFailed": "Încărcarea nu s-a terminat. Verificați conexiunea și încercați din nou.",
   "media.uploadCancelled": "Încărcare anulată.",
+  "media.keptGone": "Acest fișier nu se mai află pe acest dispozitiv, așa că nu poate fi trimis. Ștergeți-l și trimiteți-l din nou.",
+  "media.fileOverLimit": "Files up to {gb} GB.", // en
+  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
+  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
+  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
+  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
+  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
   "media.micDenied": "Parley nu poate folosi microfonul dumneavoastră. Permiteți-l pentru acest site în setările browserului, apoi încercați din nou.",
   "media.micMissing": "Nu s-a găsit niciun microfon. Conectați unul și încercați din nou.",
   "media.micUnsupported": "Acest browser nu poate înregistra sunet aici. Mesajele vocale au nevoie de o conexiune sigură (HTTPS).",
@@ -321,6 +335,12 @@ export const ro: Translation<typeof en> = {
   "community.joinFirst": "Alăturați-vă mai întâi comunității.",
   "community.nameMissing": "Dați comunității un nume.",
   "community.gone": "Această comunitate nu mai există.",
+  "community.private": "Această comunitate este privată. Cereți unuia dintre administratorii ei să vă adauge.",
+  "community.adminsOnly": "Doar administratorii comunității pot face asta.",
+  "community.groupGone": "Grupul acela nu mai există.",
+  "community.groupAdminOnly": "Puteți adăuga grupuri în care sunteți administrator.",
+  "community.inAnother": "Grupul acela este deja într-o altă comunitate.",
+  "community.groupsFull": "O comunitate poate conține cel mult {max} de grupuri.",
   "broadcast.cantSave": "Lista de difuzare nu poate fi salvată.",
   "broadcast.nameMissing": "Dați listei de difuzare un nume.",
   "broadcast.pickSomeone": "Alegeți cel puțin o persoană.",
@@ -442,27 +462,7 @@ export const ro: Translation<typeof en> = {
   "business.labelsTooMany": "Puteți avea cel mult {max} etichete.",
   "business.labelUnavailable": "Eticheta nu a putut fi salvată. Verificați numele ei.",
   "business.quickRepliesInvalid": "Răspunsurile rapide nu au putut fi salvate. Fiecare are nevoie de o comandă rapidă proprie și de ceva text.",
-  "calls.roomLocked": "The host has locked this call. Nobody new can join it right now.", // en
-  "calls.onlyCreatorLocks": "Only the person who made this link can lock its call.", // en
-  "calls.badStart": "Pick a time from now on, within two years.", // en
-  "calls.badExpiry": "Pick a date that hasn’t passed.", // en
-  "community.private": "This community is private. Ask one of its admins to add you.", // en
-  "community.adminsOnly": "Only the community’s admins can do that.", // en
-  "community.groupGone": "That group no longer exists.", // en
-  "community.groupAdminOnly": "You can add groups you’re an admin of.", // en
-  "community.inAnother": "That group is already in another community.", // en
-  "community.groupsFull": "A community can hold up to {max} groups.", // en
-  "profile.keyChanged": "Your profile changed on another device just now. Try again.", // en
-  "profile.locked": "This device can’t open your profile yet. Open Parley on one of your other devices, then try again.", // en
-  "e2e.keyHeld": "Waiting: their safety number changed. Check it, or choose Send anyway.", // en
-  "accounts.limit": "This device already has {max} accounts. Remove one to add another.", // en
-  "accounts.family": "Family rules don’t allow other accounts on this device.", // en
-  "accounts.notHere": "That account isn’t signed in on this device any more.", // en
-  "media.keptGone": "This file is no longer on this device, so it can’t be sent. Delete it and send it again.", // en
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "profile.keyChanged": "Profilul dumneavoastră s-a schimbat chiar acum pe alt dispozitiv. Încercați din nou.",
+  "profile.locked": "Acest dispozitiv nu vă poate deschide încă profilul. Deschideți Parley pe unul dintre celelalte dispozitive, apoi încercați din nou.",
+  "e2e.keyHeld": "În așteptare: numărul de siguranță al persoanei s-a schimbat. Verificați-l sau alegeți Trimiteți oricum.",
 };

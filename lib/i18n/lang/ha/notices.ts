@@ -9,6 +9,10 @@ export const ha: Translation<typeof en> = {
   "addedYouTo": "{who} ya ƙara ku",
   "joinedByLink": "{who} ya shiga ta hanyar gayyatar hanyar haɗi",
   "joinedByLinkYou": "Kun shiga ta hanyar gayyatar hanyar haɗi",
+  "communityAdded": "{who} ya ƙara wannan rukunin a al'ummar “{name}”",
+  "communityAddedYou": "Kun ƙara wannan rukunin a al'ummar “{name}”",
+  "communityRemoved": "{who} ya cire wannan rukunin daga al'ummar “{name}”",
+  "communityRemovedYou": "Kun cire wannan rukunin daga al'ummar “{name}”",
   "left": "{who} ya bar",
   "leftYou": "Kun bar",
   "removed": "{who} ya cire {them}",
@@ -99,8 +103,4 @@ export const ha: Translation<typeof en> = {
   "family.endKeptTeen": "Kun zaɓi ci gaba da sa ido, kuma an gaya wa {parent}",
   "family.ended": "Sa ido kan asusun {teen} ya ƙare. Saitunansa nasa ne su sake canzawa.",
   "family.endedTeen": "Sa ido daga {parent} ya ƙare. Saitunanku naku ne ku sake canzawa.",
-  "communityAdded": "{who} added this group to the community “{name}”", // en
-  "communityAddedYou": "You added this group to the community “{name}”", // en
-  "communityRemoved": "{who} removed this group from the community “{name}”", // en
-  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

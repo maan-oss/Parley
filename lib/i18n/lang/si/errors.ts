@@ -52,6 +52,9 @@ export const si: Translation<typeof en> = {
   "meet.translateUnknown": "මෙම පණිවිඩය කුමන භාෂාවෙන් ඇත්දැයි Parley ට හඳුනාගත නොහැකි විය.",
   "meet.translateNotHere": "මෙම පණිවිඩයේ භාෂාව මෙම උපාංගයට තවම පරිවර්තනය කළ නොහැක.",
   "network": "යම් දෝෂයක් ඇති විය. ඔබේ සම්බන්ධතාව පරීක්ෂා කර නැවත උත්සාහ කරන්න.",
+  "accounts.limit": "මෙම උපාංගයේ දැනටමත් ගිණුම් {max} ක් ඇත. තවත් එකක් එක් කිරීමට එකක් ඉවත් කරන්න.",
+  "accounts.family": "පවුල් නීති මගින් මෙම උපාංගයේ වෙනත් ගිණුම්වලට ඉඩ නොදේ.",
+  "accounts.notHere": "එම ගිණුම මෙම උපාංගයේ තවදුරටත් පිවිසී නැත.",
   "auth.nameMissing": "ඔබේ නම එක් කරන්න.",
   "auth.handleInvalid": "පරිශීලක නාම සඳහා ඉංග්‍රීසි අකුරු 3–24, අංක, තිත් හෝ යටි ඉරි භාවිත කරන්න.",
   "auth.passwordShort": "ඔබේ මුරපදය සඳහා අවම වශයෙන් අක්ෂර {min} භාවිත කරන්න.",
@@ -127,6 +130,10 @@ export const si: Translation<typeof en> = {
   "calls.removedFromCall": "ඔබව මෙම ඇමතුමෙන් ඉවත් කරන ලදී.",
   "calls.waitApproval": "සංවිධායක ඔබට ඇතුළු වීමට ඉඩ දෙන තුරු බලා සිටිමින්.",
   "calls.lobbyFull": "මෙම ඇමතුමට එක්වීමට බොහෝ දෙනෙක් බලා සිටිති. පසුව නැවත උත්සාහ කරන්න.",
+  "calls.roomLocked": "සංවිධායක මෙම ඇමතුමට අගුළු දමා ඇත. දැනට අලුතින් කිසිවෙකුට එයට එක් විය නොහැක.",
+  "calls.onlyCreatorLocks": "මෙම සබැඳිය සාදන ලද පුද්ගලයාට පමණක් එහි ඇමතුමට අගුළු දැමිය හැක.",
+  "calls.badStart": "දැන් සිට වසර දෙකක් ඇතුළත වේලාවක් තෝරන්න.",
+  "calls.badExpiry": "ගතවී නොමැති දිනයක් තෝරන්න.",
   "calls.guestSignedIn": "ඔබ Parley වෙත පිවිසී සිටී. ඒ වෙනුවට ඔබේ ගිණුමෙන් එක්වන්න.",
   "calls.guestName": "එක්වීමට ඔබේ නම ටයිප් කරන්න.",
   "calls.reasonEmpty": "පළමුව ඔබ අමතන්නේ ඇයි දැයි කියන්න හෝ ටයිප් කරන්න.",
@@ -253,6 +260,13 @@ export const si: Translation<typeof en> = {
   "media.uploadEmpty": "එම ගොනුව හිස් ය.",
   "media.uploadFailed": "උඩුගත කිරීම අවසන් වුණේ නැත. ඔබේ සම්බන්ධතාව පරීක්ෂා කර නැවත උත්සාහ කරන්න.",
   "media.uploadCancelled": "උඩුගත කිරීම අවලංගු කළා.",
+  "media.keptGone": "මෙම ගොනුව තවදුරටත් මෙම උපාංගයේ නැත, එබැවින් එය යැවිය නොහැක. එය මකා නැවත යවන්න.",
+  "media.fileOverLimit": "Files up to {gb} GB.", // en
+  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
+  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
+  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
+  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
+  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
   "media.micDenied": "Parley හට ඔබේ මයික්‍රොෆෝනය භාවිත කළ නොහැක. ඔබේ බ්‍රව්සරයේ සැකසීම් වලින් මෙම අඩවියට එයට ඉඩ දී, නැවත උත්සාහ කරන්න.",
   "media.micMissing": "මයික්‍රොෆෝනයක් හමු නොවීය. එකක් සම්බන්ධ කර නැවත උත්සාහ කරන්න.",
   "media.micUnsupported": "මෙම බ්‍රව්සරයට මෙහි හඬ පටිගත කළ නොහැක. හඬ පණිවිඩ සඳහා ආරක්ෂිත (HTTPS) සම්බන්ධතාවයක් අවශ්‍යයි.",
@@ -316,6 +330,12 @@ export const si: Translation<typeof en> = {
   "community.joinFirst": "පළමුව ප්‍රජාවට එක්වන්න.",
   "community.nameMissing": "ප්‍රජාවට නමක් දෙන්න.",
   "community.gone": "එම ප්‍රජාව තවදුරටත් නැත.",
+  "community.private": "මෙම ප්‍රජාව පෞද්ගලිකයි. ඔබව එක් කිරීමට එහි පරිපාලකයෙකුගෙන් ඉල්ලන්න.",
+  "community.adminsOnly": "ප්‍රජාවේ පරිපාලකයින්ට පමණක් එය කළ හැක.",
+  "community.groupGone": "එම ග්‍රූප් එක තවදුරටත් නැත.",
+  "community.groupAdminOnly": "ඔබ පරිපාලකයා වන ග්‍රූප් ඔබට එක් කළ හැක.",
+  "community.inAnother": "එම ග්‍රූප් එක දැනටමත් වෙනත් ප්‍රජාවක ඇත.",
+  "community.groupsFull": "ප්‍රජාවකට උපරිම ග්‍රූප් {max} ක් තිබිය හැක.",
   "broadcast.cantSave": "එම විකාශන ලැයිස්තුව සුරැකිය නොහැක.",
   "broadcast.nameMissing": "විකාශන ලැයිස්තුවට නමක් දෙන්න.",
   "broadcast.pickSomeone": "අවම වශයෙන් එක් පුද්ගලයෙකු තෝරන්න.",
@@ -433,27 +453,7 @@ export const si: Translation<typeof en> = {
   "business.labelsTooMany": "ඔබට උපරිම ලේබල {max}ක් තිබිය හැක.",
   "business.labelUnavailable": "එම ලේබලය සුරැකිය නොහැකි විය. එහි නම පරීක්ෂා කරන්න.",
   "business.quickRepliesInvalid": "එම ඉක්මන් පිළිතුරු සුරැකිය නොහැකි විය. එක් එක් එකට තමන්ගේම කෙටිමඟක් සහ වචන කිහිපයක් අවශ්‍යයි.",
-  "calls.roomLocked": "The host has locked this call. Nobody new can join it right now.", // en
-  "calls.onlyCreatorLocks": "Only the person who made this link can lock its call.", // en
-  "calls.badStart": "Pick a time from now on, within two years.", // en
-  "calls.badExpiry": "Pick a date that hasn’t passed.", // en
-  "community.private": "This community is private. Ask one of its admins to add you.", // en
-  "community.adminsOnly": "Only the community’s admins can do that.", // en
-  "community.groupGone": "That group no longer exists.", // en
-  "community.groupAdminOnly": "You can add groups you’re an admin of.", // en
-  "community.inAnother": "That group is already in another community.", // en
-  "community.groupsFull": "A community can hold up to {max} groups.", // en
-  "profile.keyChanged": "Your profile changed on another device just now. Try again.", // en
-  "profile.locked": "This device can’t open your profile yet. Open Parley on one of your other devices, then try again.", // en
-  "e2e.keyHeld": "Waiting: their safety number changed. Check it, or choose Send anyway.", // en
-  "accounts.limit": "This device already has {max} accounts. Remove one to add another.", // en
-  "accounts.family": "Family rules don’t allow other accounts on this device.", // en
-  "accounts.notHere": "That account isn’t signed in on this device any more.", // en
-  "media.keptGone": "This file is no longer on this device, so it can’t be sent. Delete it and send it again.", // en
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "profile.keyChanged": "ඔබේ පැතිකඩ මේ මොහොතේ වෙනත් උපාංගයක වෙනස් විය. නැවත උත්සාහ කරන්න.",
+  "profile.locked": "මෙම උපාංගයට තවමත් ඔබේ පැතිකඩ විවෘත කළ නොහැක. ඔබේ වෙනත් උපාංගයක Parley විවෘත කර, නැවත උත්සාහ කරන්න.",
+  "e2e.keyHeld": "බලා සිටී: ඔවුන්ගේ ආරක්ෂක අංකය වෙනස් විය. එය පරීක්ෂා කරන්න, නැතහොත් “කෙසේ වුවත් යවන්න” තෝරන්න.",
 };

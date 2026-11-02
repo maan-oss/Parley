@@ -52,6 +52,9 @@ export const af: Translation<typeof en> = {
   "meet.translateUnknown": "Parley kon nie sê in watter taal hierdie boodskap is nie.",
   "meet.translateNotHere": "Hierdie toestel kan nog nie hierdie boodskap se taal vertaal nie.",
   "network": "Iets het verkeerd gegaan. Kontroleer u verbinding en probeer weer.",
+  "accounts.limit": "Hierdie toestel het reeds {max} rekeninge. Verwyder een om nog een by te voeg.",
+  "accounts.family": "Gesinsreëls laat nie ander rekeninge op hierdie toestel toe nie.",
+  "accounts.notHere": "Daardie rekening is nie meer op hierdie toestel aangemeld nie.",
   "auth.nameMissing": "Voeg u naam by.",
   "auth.handleInvalid": "Gebruikersname gebruik 3–24 letters, syfers, punte of onderstrepings.",
   "auth.passwordShort": "Gebruik ten minste {min} karakters vir u wagwoord.",
@@ -127,6 +130,10 @@ export const af: Translation<typeof en> = {
   "calls.removedFromCall": "U is uit hierdie oproep verwyder.",
   "calls.waitApproval": "Wag vir die gasheer om u in te laat.",
   "calls.lobbyFull": "Te veel mense wag om by hierdie oproep aan te sluit. Probeer later weer.",
+  "calls.roomLocked": "Die gasheer het hierdie oproep gesluit. Geen nuwe persoon kan nou daarby aansluit nie.",
+  "calls.onlyCreatorLocks": "Net die persoon wat hierdie skakel gemaak het, kan sy oproep sluit.",
+  "calls.badStart": "Kies ’n tyd van nou af, binne twee jaar.",
+  "calls.badExpiry": "Kies ’n datum wat nog nie verby is nie.",
   "calls.guestSignedIn": "U is by Parley aangemeld. Sluit eerder met u rekening aan.",
   "calls.guestName": "Tik u naam om aan te sluit.",
   "calls.reasonEmpty": "Sê of tik eers waarom u bel.",
@@ -253,6 +260,13 @@ export const af: Translation<typeof en> = {
   "media.uploadEmpty": "Daardie lêer is leeg.",
   "media.uploadFailed": "Die oplaai het nie klaar geword nie. Kontroleer u verbinding en probeer weer.",
   "media.uploadCancelled": "Oplaai is gekanselleer.",
+  "media.keptGone": "Hierdie lêer is nie meer op hierdie toestel nie, so dit kan nie gestuur word nie. Vee dit uit en stuur dit weer.",
+  "media.fileOverLimit": "Files up to {gb} GB.", // en
+  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
+  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
+  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
+  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
+  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
   "media.micDenied": "Parley kan nie u mikrofoon gebruik nie. Laat dit vir hierdie webwerf toe in u blaaier se instellings, en probeer dan weer.",
   "media.micMissing": "Geen mikrofoon is gevind nie. Koppel een en probeer weer.",
   "media.micUnsupported": "Hierdie blaaier kan nie hier klank opneem nie. Stemboodskappe benodig ’n veilige (HTTPS) verbinding.",
@@ -316,6 +330,12 @@ export const af: Translation<typeof en> = {
   "community.joinFirst": "Sluit eers by die gemeenskap aan.",
   "community.nameMissing": "Gee die gemeenskap ’n naam.",
   "community.gone": "Daardie gemeenskap bestaan nie meer nie.",
+  "community.private": "Hierdie gemeenskap is privaat. Vra een van sy admins om u by te voeg.",
+  "community.adminsOnly": "Net die gemeenskap se admins kan dit doen.",
+  "community.groupGone": "Daardie groep bestaan nie meer nie.",
+  "community.groupAdminOnly": "U kan groepe byvoeg waarvan u ’n admin is.",
+  "community.inAnother": "Daardie groep is reeds in ’n ander gemeenskap.",
+  "community.groupsFull": "’n Gemeenskap kan tot {max} groepe hou.",
   "broadcast.cantSave": "Daardie uitsendlys kan nie gestoor word nie.",
   "broadcast.nameMissing": "Gee die uitsendlys ’n naam.",
   "broadcast.pickSomeone": "Kies ten minste een persoon.",
@@ -433,27 +453,7 @@ export const af: Translation<typeof en> = {
   "business.labelsTooMany": "U kan tot {max} etikette hê.",
   "business.labelUnavailable": "Daardie etiket kon nie gestoor word nie. Kontroleer die naam.",
   "business.quickRepliesInvalid": "Daardie kitsantwoorde kon nie gestoor word nie. Elkeen het sy eie kortpad en ’n paar woorde nodig.",
-  "calls.roomLocked": "The host has locked this call. Nobody new can join it right now.", // en
-  "calls.onlyCreatorLocks": "Only the person who made this link can lock its call.", // en
-  "calls.badStart": "Pick a time from now on, within two years.", // en
-  "calls.badExpiry": "Pick a date that hasn’t passed.", // en
-  "community.private": "This community is private. Ask one of its admins to add you.", // en
-  "community.adminsOnly": "Only the community’s admins can do that.", // en
-  "community.groupGone": "That group no longer exists.", // en
-  "community.groupAdminOnly": "You can add groups you’re an admin of.", // en
-  "community.inAnother": "That group is already in another community.", // en
-  "community.groupsFull": "A community can hold up to {max} groups.", // en
-  "profile.keyChanged": "Your profile changed on another device just now. Try again.", // en
-  "profile.locked": "This device can’t open your profile yet. Open Parley on one of your other devices, then try again.", // en
-  "e2e.keyHeld": "Waiting: their safety number changed. Check it, or choose Send anyway.", // en
-  "accounts.limit": "This device already has {max} accounts. Remove one to add another.", // en
-  "accounts.family": "Family rules don’t allow other accounts on this device.", // en
-  "accounts.notHere": "That account isn’t signed in on this device any more.", // en
-  "media.keptGone": "This file is no longer on this device, so it can’t be sent. Delete it and send it again.", // en
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "profile.keyChanged": "U profiel het sopas op ’n ander toestel verander. Probeer weer.",
+  "profile.locked": "Hierdie toestel kan nog nie u profiel oopmaak nie. Maak Parley op een van u ander toestelle oop, en probeer dan weer.",
+  "e2e.keyHeld": "Wag: hul veiligheidsnommer het verander. Kontroleer dit, of kies Stuur in elk geval.",
 };

@@ -16,7 +16,7 @@ export const fil: Translation<typeof en> = {
   "import.empty.text": "Naka-end-to-end encrypt ang mga chat na iimport mo. Lumalabas ang mga ito sa lahat ng iyong device, at hindi ito mababasa ng Parley.",
   "import.count_one": "{count} mensahe",
   "import.count_other": "{count} na mensahe",
-  "import.files_one": "{count} file", // en
+  "import.files_one": "{count} na file",
   "import.files_other": "{count} na file",
   "import.choose": "Pumili ng file",
   "import.another": "Pumili ng ibang file",
@@ -214,6 +214,33 @@ export const fil: Translation<typeof en> = {
   "home.signingOut": "Nagsa-sign out…",
   "home.signOutTitle": "Mag-sign out sa Parley?",
   "home.signOutBody": "Kalilimutan ng browser na ito ang iyong mga chat at key. Maaari kang mag-sign in ulit anumang oras.",
+  "home.signOutBodyOthers": "Kakalimutan ng device na ito ang mga chat at key ng account na ito. Mananatiling naka-sign in ang iba mo pang account dito.",
+  "accounts.title": "Mga account",
+  "accounts.switch": "Magpalit ng account",
+  "accounts.switchTo": "Lumipat sa account na ito",
+  "accounts.add": "Magdagdag ng account",
+  "accounts.addSub": "Mag-sign in o gumawa ng bago. Hanggang {max} sa device na ito, at mananatiling naka-sign in ang account na ito.",
+  "accounts.addTitle": "Magdagdag ng account",
+  "accounts.inUse": "Ginagamit",
+  "accounts.unread_one": "{count} hindi pa nababasang mensahe",
+  "accounts.unread_other": "{count} hindi pa nababasang mensahe",
+  "accounts.othersUnread_one": "{count} hindi pa nababasang mensahe sa iba mong account",
+  "accounts.othersUnread_other": "{count} hindi pa nababasang mensahe sa iba mong account",
+  "accounts.more": "Higit pa para kay {name}",
+  "accounts.remove": "Alisin sa device na ito",
+  "accounts.removeTitle": "Alisin si {name} sa device na ito?",
+  "accounts.removeBody": "Kakalimutan ng device na ito ang mga chat, key at app lock nito, at titigil dito ang mga alerto nito. Walang magbabago sa iba mong device, at maaari mo itong idagdag ulit anumang oras.",
+  "accounts.removeAction": "Alisin",
+  "accounts.removed": "Naalis si {name} sa device na ito",
+  "accounts.signOutAll": "Mag-sign out sa lahat ng account",
+  "accounts.signOutAllTitle": "Mag-sign out sa lahat ng account?",
+  "accounts.signOutAllBody": "Kakalimutan ng device na ito ang mga chat at key ng bawat account. Puwede kang mag-sign in ulit anumang oras.",
+  "accounts.signOutAllAction": "Mag-sign out sa lahat",
+  "accounts.note": "Patuloy na darating ang mga alerto mula sa bawat account, may pangalan ang bawat isa. Pinapanatili ng bawat account dito ang sarili nitong mga chat, key, media at app lock.",
+  "accounts.holdPhone": "Pindutin nang matagal ang Mga setting sa tab bar para lumipat anumang oras.",
+  "accounts.holdDesktop": "I-right-click ang larawan mo sa sidebar para lumipat anumang oras.",
+  "accounts.switching": "Lumilipat kay {name}",
+  "accounts.inCall": "Tapusin ang tawag bago magpalit ng account.",
   "home.signOutAction": "Mag-sign out",
   "home.signedInAs": "Naka-sign in bilang {handle}",
   "account.photoUpdated": "Na-update ang larawan sa profile",
@@ -226,6 +253,7 @@ export const fil: Translation<typeof en> = {
   "profile.editName": "I-edit ang pangalan",
   "profile.editAbout": "I-edit ang tungkol",
   "profile.addAbout": "Magdagdag ng linya tungkol sa sarili",
+  "profile.sealedNote": "Naka-end-to-end encrypt ang iyong about line, larawan at banner. Ang mga taong pinapayagan ng mga setting mo sa privacy lang ang makakakita ng mga ito.",
   "profile.hint": "I-tap ang iyong pangalan, linya o banner para palitan ito.",
   "profile.bannerUpdated": "Na-update ang banner",
   "profile.bannerRemoved": "Inalis ang banner",
@@ -566,7 +594,7 @@ export const fil: Translation<typeof en> = {
   "storage.resetUsage": "I-reset ang mga istatistika",
   "storage.power": "Power saving", // en
   "storage.powerOff": "Naka-off",
-  "storage.powerOn": "On", // en
+  "storage.powerOn": "Naka-on",
   "storage.powerAuto": "Awtomatiko",
   "storage.powerNote": "Pinipigilan ang karamihan sa galaw at larawan para mas kaunting baterya ang magamit ng Parley.",
   "storage.powerAutoNote": "Kusang mag-o-on kapag mababa sa {percent} ang baterya at hindi nagcha-charge.",
@@ -577,6 +605,8 @@ export const fil: Translation<typeof en> = {
   "a11y.reduceMotionSub": "I-off ang karamihan ng animation",
   "a11y.highContrast": "Mataas na contrast",
   "a11y.highContrastSub": "Mas matibay na border at teksto",
+  "a11y.haptics": "Haptics", // en
+  "a11y.hapticsSub": "Mga tap na nararamdaman mo habang pumipili, nagpapadala at nagre-record. Hindi ito pinapatay ng Bawasan ang galaw.",
   "a11y.textSize": "Laki ng teksto",
   "a11y.sizeDefault": "Default", // en
   "a11y.sizeLarger": "Mas malaki",
@@ -809,10 +839,13 @@ export const fil: Translation<typeof en> = {
   "appearance.scheduleOff": "Sinusunod ang telepono mo",
   "appearance.darkHours": "Madilim sa pagitan ng",
   "appearance.darkFrom": "Mula",
-  "appearance.darkTo": "To", // en
+  "appearance.darkTo": "Hanggang",
   "appearance.black": "Purong itim",
   "appearance.blackSub": "Totoong itim sa gabi, mas banayad sa mga OLED screen",
   "security.notifyOn": "Makatanggap ng alerto sa iba mong device kapag nag-sign in ang account mo sa bagong lugar.",
+  "security.hold": "Hawakan ang mga mensahe kapag may bagong safety number",
+  "security.holdSub": "Kapag nagkaroon ng bagong safety number ang isang na-verify mong contact, maghihintay ang mga mensahe sa kanila hanggang masuri mo ito.",
+  "security.holdNote": "Nagbabago ang safety number kapag may nag-sign in sa bagong telepono o browser. Karaniwan, iyon lang iyon; sinisigurado ito ng paghawak sa mga mensahe mo.",
   "security.alertTitle": "Bagong pag-sign in sa account mo",
   "security.alertBody": "{device}. Kung hindi ikaw ito, i-sign out ito sa Mga setting → Mga naka-link na device.",
   "security.directoryTitle": "May nakalistang key na hindi mo kilala para sa account mo",
@@ -837,6 +870,12 @@ export const fil: Translation<typeof en> = {
   "strict.lineLinks": "No link previews, so no page is opened for a link",
   "strict.lineAlerts": "Mananatiling naka-on ang mga notification sa seguridad",
   "strict.lineMedia": "Naghihintay ng tap mo ang media mula sa mga estranghero",
+  "strict.lineVerified": "Naghihintay ang mga mensahe sa na-verify na contact kung magbago ang safety number nila",
+  "strict.lineTwoStepOn": "Naka-on ang two-step verification",
+  "strict.lineTwoStepOff": "Kailangan ng two-step verification ng authenticator app",
+  "strict.setUpTwoStep": "I-set up",
+  "strict.twoStepMissing": "I-set up ang two-step verification para matapos ang mahigpit na mode.",
+  "strict.heldShortOn": "Naka-on habang naka-on ang mahigpit na mode",
   "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
   "strict.turnOn": "I-on",
   "strict.turnedOn": "Naka-on ang mahigpit na mode",
@@ -914,6 +953,7 @@ export const fil: Translation<typeof en> = {
   "family.teen.groups": "Sino ang puwedeng magdagdag sa iyo sa mga grupo",
   "family.teen.channels": "Mga channel",
   "family.teen.meet": "Makipagkilala sa mga tao",
+  "family.teen.accounts": "Iba pang account sa device na ito",
   "family.teen.profile": "Sino ang nakakakita ng status, larawan, tungkol at huling online mo",
   "family.teen.quiet": "Tahimik na oras",
   "family.teen.media": "Media mula sa mga taong hindi mo contact",
@@ -946,7 +986,7 @@ export const fil: Translation<typeof en> = {
   "family.teen.endingSub": "O mas maaga, kung papayag si {name}.",
   "family.teen.keep": "Ituloy ang pangangasiwa",
   "family.teen.kept": "Mananatiling naka-on ang pangangasiwa. Nasabihan si {name}.",
-  "family.on": "On", // en
+  "family.on": "Naka-on",
   "family.off": "Naka-off",
   "family.quiet.span": "{from} hanggang {to}",
   "family.setBy": "Itinakda ni {name}",
@@ -973,6 +1013,8 @@ export const fil: Translation<typeof en> = {
   "family.parent.channelsSub": "Pagsubaybay sa mga pampublikong channel",
   "family.parent.meet": "Makipagkilala sa mga tao",
   "family.parent.meetSub": "Makakita at makita ng mga taong hindi nila kilala",
+  "family.parent.accounts": "Iba pang account",
+  "family.parent.accountsSub": "Pagdaragdag ng isa pang Parley account sa telepono o browser nila",
   "family.parent.profile": "Sino ang nakakakita ng status, larawan, tungkol at huling online nila",
   "family.parent.profileContacts": "Mga contact lang",
   "family.parent.profileContactsSub": "Pangalan lang nila ang makikita ng iba",
@@ -982,7 +1024,7 @@ export const fil: Translation<typeof en> = {
   "family.parent.quiet": "Tahimik na oras",
   "family.parent.quietSub": "Walang alerto sa telepono ni {name} sa pagitan ng mga oras na ito. Tumutunog pa rin ang mga tawag mo.",
   "family.parent.quietFrom": "Mula",
-  "family.parent.quietTo": "To", // en
+  "family.parent.quietTo": "Hanggang",
   "family.parent.quietNote": "Ayon sa sariling oras ni {name}, saan man siya naroroon.",
   "family.parent.media": "Media mula sa mga taong hindi nila kilala",
   "family.parent.mediaSub": "Naghihintay ng tap ang mga larawan, video at file mula sa mga taong hindi contact ni {name}. Laging naka-on.",
@@ -1147,46 +1189,4 @@ export const fil: Translation<typeof en> = {
   "business.items.uploading": "Nagdaragdag ng larawan…",
   "business.items.full": "Puno na ang catalogue mo ({max} item). Mag-alis ng isa para makapagdagdag ng iba.",
   "business.items.photoFailed": "Hindi naidagdag ang larawang iyon. Subukan ang iba.",
-  "profile.sealedNote": "Your about line, photo and banner are end-to-end encrypted. Only the people your privacy settings allow can see them.", // en
-  "security.hold": "Hold messages on a new safety number", // en
-  "security.holdSub": "When a contact you verified gets a new safety number, messages to them wait until you check it.", // en
-  "security.holdNote": "A safety number changes when someone signs in on a new phone or browser. Usually that’s all it is; holding your messages makes sure.", // en
-  "strict.lineVerified": "Messages to a verified contact wait if their safety number changes", // en
-  "strict.lineTwoStepOn": "Two-step verification is on", // en
-  "strict.lineTwoStepOff": "Two-step verification needs an authenticator app", // en
-  "strict.setUpTwoStep": "Set up", // en
-  "strict.twoStepMissing": "Set up two-step verification to finish strict mode.", // en
-  "strict.heldShortOn": "On while strict mode is on", // en
-  "home.signOutBodyOthers": "This device forgets this account’s chats and keys. Your other accounts here stay signed in.", // en
-  "accounts.title": "Accounts", // en
-  "accounts.switch": "Switch account", // en
-  "accounts.switchTo": "Switch to this account", // en
-  "accounts.add": "Add account", // en
-  "accounts.addSub": "Sign in or create one. Up to {max} on this device, and this one stays signed in.", // en
-  "accounts.addTitle": "Add account", // en
-  "accounts.inUse": "In use", // en
-  "accounts.unread_one": "{count} unread message", // en
-  "accounts.unread_other": "{count} unread messages", // en
-  "accounts.othersUnread_one": "{count} unread message in your other accounts", // en
-  "accounts.othersUnread_other": "{count} unread messages in your other accounts", // en
-  "accounts.more": "More for {name}", // en
-  "accounts.remove": "Remove from this device", // en
-  "accounts.removeTitle": "Remove {name} from this device?", // en
-  "accounts.removeBody": "This device forgets its chats, keys and app lock, and its alerts stop here. Nothing changes on your other devices, and you can add it again any time.", // en
-  "accounts.removeAction": "Remove", // en
-  "accounts.removed": "{name} removed from this device", // en
-  "accounts.signOutAll": "Sign out of all accounts", // en
-  "accounts.signOutAllTitle": "Sign out of all accounts?", // en
-  "accounts.signOutAllBody": "This device forgets every account’s chats and keys. You can sign in again any time.", // en
-  "accounts.signOutAllAction": "Sign out of all", // en
-  "accounts.note": "Alerts keep coming from every account, each one named. Each account keeps its own chats, keys, media and app lock here.", // en
-  "accounts.holdPhone": "Touch and hold Settings in the tab bar to switch at any time.", // en
-  "accounts.holdDesktop": "Right-click your photo in the sidebar to switch at any time.", // en
-  "accounts.switching": "Switching to {name}", // en
-  "accounts.inCall": "End the call before switching accounts.", // en
-  "family.teen.accounts": "Other accounts on this device", // en
-  "family.parent.accounts": "Other accounts", // en
-  "family.parent.accountsSub": "Adding another Parley account on their phone or browser", // en
-  "a11y.haptics": "Haptics", // en
-  "a11y.hapticsSub": "Taps you can feel as you choose, send and record. Reduce motion leaves them on.", // en
 };

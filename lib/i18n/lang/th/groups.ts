@@ -31,6 +31,13 @@ export const th: Translation<typeof en> = {
   "community.about": "เกี่ยวกับอะไร (ไม่บังคับ)",
   "community.description": "คำอธิบาย",
   "community.note": "คุณจะเป็นผู้ดูแลชุมชนนี้ มีเพียงผู้ดูแลเท่านั้นที่โพสต์ในช่องประกาศได้",
+  "community.listed": "แสดงใน ค้นพบ",
+  "community.listedOff": "ส่วนตัว เฉพาะคนที่คุณเพิ่มเท่านั้นที่เข้าร่วมได้ และชื่อกับคำอธิบายเข้ารหัสแบบ end-to-end",
+  "community.listedOn": "ใครก็หาเจอและเข้าร่วมได้ ชื่อและคำอธิบายจึงไม่ได้เข้ารหัส",
+  "community.sealedName": "ชุมชน",
+  "community.privateNote": "ส่วนตัว · เข้ารหัสแบบ end-to-end",
+  "community.addMembers": "เพิ่มสมาชิก",
+  "community.addMembersSub": "จากข้อมูลของประกาศ",
   "community.create": "สร้างชุมชน",
   "community.ready": "{name} พร้อมใช้งานแล้ว",
   "community.yours": "ชุมชนของคุณ",
@@ -56,6 +63,25 @@ export const th: Translation<typeof en> = {
   "community.leave": "ออก",
   "community.leaveTitle": "ออกจากชุมชน",
   "community.join": "เข้าร่วมชุมชน",
+  "community.edit": "แก้ไขชุมชน",
+  "community.saving": "กำลังบันทึก…",
+  "community.saved": "อัปเดตชุมชนแล้ว",
+  "community.noKey": "อุปกรณ์นี้ยังเปิดคีย์ของชุมชนไม่ได้ เปิดประกาศของชุมชน แล้วลองอีกครั้ง",
+  "community.manage": "จัดการกลุ่ม",
+  "community.manageSub": "เพิ่มกลุ่มที่คุณเป็นผู้ดูแล หรือนำกลุ่มออก",
+  "community.manageNote": "สมาชิกของกลุ่มจะเห็นข้อความหนึ่งบรรทัดเมื่อกลุ่มเข้าร่วมหรือออกจากชุมชน สมาชิกต้องเข้าร่วมชุมชนด้วยตัวเอง",
+  "community.inThis_one": "{count} กลุ่มในชุมชนนี้",
+  "community.inThis_other": "{count} กลุ่มในชุมชนนี้",
+  "community.yourGroups": "กลุ่มของคุณที่เพิ่มได้",
+  "community.noneToAdd": "กลุ่มที่คุณเป็นผู้ดูแลและยังไม่อยู่ในชุมชนจะแสดงที่นี่",
+  "community.add": "เพิ่ม",
+  "community.remove": "นำออก",
+  "community.addName": "เพิ่ม {name} ในชุมชน",
+  "community.removeName": "นำ {name} ออกจากชุมชน",
+  "community.added": "เพิ่ม {name} แล้ว",
+  "community.removed": "นำ {name} ออกแล้ว",
+  "community.upcoming": "ที่กำลังจะมาถึงในชุมชนนี้",
+  "community.announcementsShort": "ประกาศ",
   "admin.nameRequired": "กลุ่มต้องมีชื่อ",
   "admin.editInfo": "แก้ไขข้อมูลกลุ่ม",
   "admin.editInfoText": "เปลี่ยนชื่อ คำอธิบาย และรูปของกลุ่ม",
@@ -118,7 +144,7 @@ export const th: Translation<typeof en> = {
   "refused.sent": "ส่งลิงก์เชิญแล้ว",
   "refused.sentTo_one": "ส่งลิงก์เชิญให้ {count} คนแล้ว",
   "refused.sentTo_other": "ส่งลิงก์เชิญให้ {count} คนแล้ว",
-  "refused.ok": "OK", // en
+  "refused.ok": "โอเค",
   "broadcast.recipients_one": "ผู้รับ {count} คน",
   "broadcast.recipients_other": "ผู้รับ {count} คน",
   "broadcast.separator": ", ", // en
@@ -186,30 +212,4 @@ export const th: Translation<typeof en> = {
   "safety.stay": "อยู่ต่อ",
   "safety.quiet": "ข้อความของกลุ่มจะถูกซ่อนไว้และไม่มีเสียงจนกว่าคุณจะเลือก",
   "safety.left": "คุณออกจากกลุ่มแล้ว",
-  "community.listed": "List in Discover", // en
-  "community.listedOff": "Private. Only people you add can join, and its name and description are end-to-end encrypted.", // en
-  "community.listedOn": "Anyone can find and join it, so its name and description aren’t encrypted.", // en
-  "community.sealedName": "Community", // en
-  "community.privateNote": "Private · end-to-end encrypted", // en
-  "community.addMembers": "Add members", // en
-  "community.addMembersSub": "From the announcements’ info", // en
-  "community.edit": "Edit community", // en
-  "community.saving": "Saving…", // en
-  "community.saved": "Community updated", // en
-  "community.noKey": "This device can’t open the community’s key yet. Open the community’s announcements, then try again.", // en
-  "community.manage": "Manage groups", // en
-  "community.manageSub": "Add groups you’re an admin of, or take groups out", // en
-  "community.manageNote": "A group’s members see a line when it joins or leaves the community. They join the community themselves.", // en
-  "community.inThis_one": "{count} group in this community", // en
-  "community.inThis_other": "{count} groups in this community", // en
-  "community.yourGroups": "Your groups you can add", // en
-  "community.noneToAdd": "Groups you’re an admin of that aren’t in a community show here.", // en
-  "community.add": "Add", // en
-  "community.remove": "Remove", // en
-  "community.addName": "Add {name} to the community", // en
-  "community.removeName": "Take {name} out of the community", // en
-  "community.added": "Added {name}", // en
-  "community.removed": "Took {name} out", // en
-  "community.upcoming": "Coming up in this community", // en
-  "community.announcementsShort": "Announcements", // en
 };

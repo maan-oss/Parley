@@ -52,6 +52,9 @@ export const ha: Translation<typeof en> = {
   "meet.translateUnknown": "Parley ba ta iya gane yaren da wannan saƙon yake ciki ba.",
   "meet.translateNotHere": "Wannan na'urar ba za ta iya fassara yaren wannan saƙon ba tukuna.",
   "network": "An sami matsala. Ku duba haɗin intanet ɗinku, sannan ku sake gwadawa.",
+  "accounts.limit": "Wannan na'urar tana da asusu {max} tuni. Cire ɗaya don ƙara wani.",
+  "accounts.family": "Dokokin iyali ba sa barin wasu asusu a wannan na'urar.",
+  "accounts.notHere": "Wannan asusun ba a shiga a ciki a wannan na'urar kuma.",
   "auth.nameMissing": "Ku ƙara sunanku.",
   "auth.handleInvalid": "Sunayen masu amfani suna amfani da haruffa 3–24, lambobi, digo ko alamar ƙasa.",
   "auth.passwordShort": "Yi amfani da aƙalla haruffa {min} don kalmar sirrinku.",
@@ -127,6 +130,10 @@ export const ha: Translation<typeof en> = {
   "calls.removedFromCall": "An cire ku daga wannan kiran.",
   "calls.waitApproval": "Ana jiran mai masaukin baki ya bar ku ku shiga.",
   "calls.lobbyFull": "Mutane da yawa suna jiran shiga wannan kiran. Ku sake gwadawa daga baya.",
+  "calls.roomLocked": "Mai masaukin baki ya kulle wannan kiran. Babu sabon mutum da zai iya shiga a yanzu.",
+  "calls.onlyCreatorLocks": "Mutumin da ya ƙirƙiri wannan hanyar haɗin ne kawai zai iya kulle kiranta.",
+  "calls.badStart": "Zaɓi lokaci daga yanzu, cikin shekaru biyu.",
+  "calls.badExpiry": "Zaɓi ranar da ba ta wuce ba.",
   "calls.guestSignedIn": "Kun riga kun shiga Parley. Ku shiga da asusunku a maimakon haka.",
   "calls.guestName": "Rubuta sunanku don shiga.",
   "calls.reasonEmpty": "Ku faɗi ko ku rubuta dalilin da kuke kira tukuna.",
@@ -253,6 +260,13 @@ export const ha: Translation<typeof en> = {
   "media.uploadEmpty": "Wannan fayil babu komai a cikinsa.",
   "media.uploadFailed": "Ɗorawa bai gama ba. Ku duba haɗin intanet ɗinku, sannan ku sake gwadawa.",
   "media.uploadCancelled": "An soke ɗorawa.",
+  "media.keptGone": "Wannan fayil ɗin ba ya cikin wannan na'urar kuma, don haka ba za a iya aika shi ba. Ku goge shi ku sake aika shi.",
+  "media.fileOverLimit": "Files up to {gb} GB.", // en
+  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
+  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
+  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
+  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
+  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
   "media.micDenied": "Parley ba ta iya amfani da makirifon ku ba. Ku ba da izini ga wannan shafin a saitunan burauzanku, sannan ku sake gwadawa.",
   "media.micMissing": "Ba a sami makirifo ba. Ku haɗa ɗaya, sannan ku sake gwadawa.",
   "media.micUnsupported": "Wannan burauzan ba zai iya yin rikodin sauti a nan ba. Saƙonnin murya suna buƙatar haɗi mai tsaro (HTTPS).",
@@ -316,6 +330,12 @@ export const ha: Translation<typeof en> = {
   "community.joinFirst": "Ku fara shiga al'umma.",
   "community.nameMissing": "Ku ba al'ummar suna.",
   "community.gone": "Wannan al'umma ba ta wanzu ba.",
+  "community.private": "Wannan al'ummar ta sirri ce. Ku roƙi ɗaya daga cikin masu gudanarwarta ya ƙara ku.",
+  "community.adminsOnly": "Masu gudanarwar al'ummar ne kawai za su iya yin hakan.",
+  "community.groupGone": "Wannan rukunin ba ya nan kuma.",
+  "community.groupAdminOnly": "Kuna iya ƙara rukunan da ku masu gudanarwa ne a ciki.",
+  "community.inAnother": "Wannan rukunin yana cikin wata al'umma tuni.",
+  "community.groupsFull": "Al'umma tana iya ɗaukar rukuni har {max}.",
   "broadcast.cantSave": "Ba a iya ajiye wannan jerin watsawa ba.",
   "broadcast.nameMissing": "Ku ba jerin watsawar suna.",
   "broadcast.pickSomeone": "Zaɓi aƙalla mutum ɗaya.",
@@ -433,27 +453,7 @@ export const ha: Translation<typeof en> = {
   "business.labelsTooMany": "Za ku iya samun lakabi har {max}.",
   "business.labelUnavailable": "Ba a iya adana wannan lakabin ba. Ku duba sunansa.",
   "business.quickRepliesInvalid": "Ba a iya adana waɗannan amsoshin gaggawa ba. Kowanne yana buƙatar gajeriyar hanya tasa da wasu kalmomi.",
-  "calls.roomLocked": "The host has locked this call. Nobody new can join it right now.", // en
-  "calls.onlyCreatorLocks": "Only the person who made this link can lock its call.", // en
-  "calls.badStart": "Pick a time from now on, within two years.", // en
-  "calls.badExpiry": "Pick a date that hasn’t passed.", // en
-  "community.private": "This community is private. Ask one of its admins to add you.", // en
-  "community.adminsOnly": "Only the community’s admins can do that.", // en
-  "community.groupGone": "That group no longer exists.", // en
-  "community.groupAdminOnly": "You can add groups you’re an admin of.", // en
-  "community.inAnother": "That group is already in another community.", // en
-  "community.groupsFull": "A community can hold up to {max} groups.", // en
-  "profile.keyChanged": "Your profile changed on another device just now. Try again.", // en
-  "profile.locked": "This device can’t open your profile yet. Open Parley on one of your other devices, then try again.", // en
-  "e2e.keyHeld": "Waiting: their safety number changed. Check it, or choose Send anyway.", // en
-  "accounts.limit": "This device already has {max} accounts. Remove one to add another.", // en
-  "accounts.family": "Family rules don’t allow other accounts on this device.", // en
-  "accounts.notHere": "That account isn’t signed in on this device any more.", // en
-  "media.keptGone": "This file is no longer on this device, so it can’t be sent. Delete it and send it again.", // en
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "profile.keyChanged": "Bayanin martabarku ya canja yanzu a wata na'ura. Ku sake gwadawa.",
+  "profile.locked": "Wannan na'urar ba za ta iya buɗe bayanin martabarku ba tukuna. Ku buɗe Parley a ɗaya daga cikin sauran na'urorinku, sannan ku sake gwadawa.",
+  "e2e.keyHeld": "Ana jira: lambar tsaronsu ta canja. Ku duba ta, ko ku zaɓi Aika ko da haka.",
 };

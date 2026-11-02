@@ -31,6 +31,13 @@ export const et: Translation<typeof en> = {
   "community.about": "Millest see räägib? (valikuline)",
   "community.description": "Kirjeldus",
   "community.note": "Teist saab selle haldaja. Ainult haldajad saavad postitada selle teadetekanalisse.",
+  "community.listed": "Näita jaotises Avasta",
+  "community.listedOff": "Privaatne. Liituda saavad ainult teie lisatud inimesed ning selle nimi ja kirjeldus on otsast-lõpuni krüptitud.",
+  "community.listedOn": "Igaüks saab selle leida ja sellega liituda, seega selle nimi ja kirjeldus pole krüptitud.",
+  "community.sealedName": "Kogukond",
+  "community.privateNote": "Privaatne · otsast-lõpuni krüptitud",
+  "community.addMembers": "Lisa liikmeid",
+  "community.addMembersSub": "Teadaannete teabest",
   "community.create": "Loo kogukond",
   "community.ready": "{name} on valmis",
   "community.yours": "Teie kogukonnad",
@@ -56,6 +63,25 @@ export const et: Translation<typeof en> = {
   "community.leave": "Lahku",
   "community.leaveTitle": "Lahku kogukonnast",
   "community.join": "Liitu kogukonnaga",
+  "community.edit": "Muuda kogukonda",
+  "community.saving": "Salvestan…",
+  "community.saved": "Kogukond uuendatud",
+  "community.noKey": "See seade ei saa kogukonna võtit veel avada. Avage kogukonna teadaanded ja proovige siis uuesti.",
+  "community.manage": "Halda gruppe",
+  "community.manageSub": "Lisage grupid, mille admin te olete, või eemaldage grupid",
+  "community.manageNote": "Grupi liikmed näevad rida, kui grupp kogukonnaga liitub või sealt lahkub. Kogukonnaga liituvad nad ise.",
+  "community.inThis_one": "{count} grupp selles kogukonnas",
+  "community.inThis_other": "{count} gruppi selles kogukonnas",
+  "community.yourGroups": "Teie grupid, mida saate lisada",
+  "community.noneToAdd": "Siin kuvatakse grupid, mille admin te olete ja mis ei ole üheski kogukonnas.",
+  "community.add": "Lisa",
+  "community.remove": "Eemalda",
+  "community.addName": "Lisa {name} kogukonda",
+  "community.removeName": "Eemalda {name} kogukonnast",
+  "community.added": "{name} lisatud",
+  "community.removed": "{name} eemaldatud",
+  "community.upcoming": "Tulemas selles kogukonnas",
+  "community.announcementsShort": "Teadaanded",
   "admin.nameRequired": "Grupil peab olema nimi.",
   "admin.editInfo": "Muuda grupi teavet",
   "admin.editInfoText": "Muutke grupi nime, kirjeldust ja fotot.",
@@ -186,30 +212,4 @@ export const et: Translation<typeof en> = {
   "safety.stay": "Jää",
   "safety.quiet": "Selle sõnumid jäävad peidetuks ja see ei tee häält, kuni te otsustate.",
   "safety.left": "Lahkusite grupist",
-  "community.listed": "List in Discover", // en
-  "community.listedOff": "Private. Only people you add can join, and its name and description are end-to-end encrypted.", // en
-  "community.listedOn": "Anyone can find and join it, so its name and description aren’t encrypted.", // en
-  "community.sealedName": "Community", // en
-  "community.privateNote": "Private · end-to-end encrypted", // en
-  "community.addMembers": "Add members", // en
-  "community.addMembersSub": "From the announcements’ info", // en
-  "community.edit": "Edit community", // en
-  "community.saving": "Saving…", // en
-  "community.saved": "Community updated", // en
-  "community.noKey": "This device can’t open the community’s key yet. Open the community’s announcements, then try again.", // en
-  "community.manage": "Manage groups", // en
-  "community.manageSub": "Add groups you’re an admin of, or take groups out", // en
-  "community.manageNote": "A group’s members see a line when it joins or leaves the community. They join the community themselves.", // en
-  "community.inThis_one": "{count} group in this community", // en
-  "community.inThis_other": "{count} groups in this community", // en
-  "community.yourGroups": "Your groups you can add", // en
-  "community.noneToAdd": "Groups you’re an admin of that aren’t in a community show here.", // en
-  "community.add": "Add", // en
-  "community.remove": "Remove", // en
-  "community.addName": "Add {name} to the community", // en
-  "community.removeName": "Take {name} out of the community", // en
-  "community.added": "Added {name}", // en
-  "community.removed": "Took {name} out", // en
-  "community.upcoming": "Coming up in this community", // en
-  "community.announcementsShort": "Announcements", // en
 };

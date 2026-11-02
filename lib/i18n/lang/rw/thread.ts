@@ -125,7 +125,11 @@ export const rw: Translation<typeof en> = {
   "preview.location": "Aho uherereye",
   "preview.live": "Aho uherereye mu buryo bwa nyabwo",
   "preview.liveEnded": "Aho uherereye mu buryo bwa nyabwo harangiye",
+  "preview.arrived": "Yahageze",
+  "preview.arrivedAt": "Yageze kuri {place}",
   "preview.sticker": "Isitikeri",
+  "preview.stickerPack": "Ipaki y’amasitikeri",
+  "preview.gif": "GIF", // en
   "preview.message": "Ubutumwa",
   "preview.statusMention": "Kuvugwa muri status",
   "waiting": "Turindiye ubu butumwa. Bishobora gufata igihe.",
@@ -246,6 +250,26 @@ export const rw: Translation<typeof en> = {
   "send.retry": "Ongera ugerageze",
   "send.cancel": "Hagarika gushyira hejuru",
   "send.progress": "Birimo koherezwa, {percent}",
+  "send.pause": "Pause upload", // en
+  "send.resume": "Resume upload", // en
+  "send.paused": "Paused", // en
+  "send.waiting": "Waiting for network", // en
+  "send.cancelSend": "Cancel", // en
+  "send.cancelLabel": "Cancel sending {name}", // en
+  "transfer.sizes": "{done} of {total}", // en
+  "transfer.sizesLeft": "{done} of {total} · {left}", // en
+  "transfer.paused": "Paused · {done} of {total}", // en
+  "transfer.waiting": "Waiting for network · {done} of {total}", // en
+  "transfer.secondsLeft_one": "{count} second left", // en
+  "transfer.secondsLeft_other": "{count} seconds left", // en
+  "transfer.minutesLeft_one": "{count} min left", // en
+  "transfer.minutesLeft_other": "{count} min left", // en
+  "transfer.hoursLeft_one": "About {count} hour left", // en
+  "transfer.hoursLeft_other": "About {count} hours left", // en
+  "transfer.pauseDownload": "Pause download", // en
+  "transfer.resumeDownload": "Resume download", // en
+  "transfer.cancelDownload": "Cancel download", // en
+  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
   "voice.holdHint": "Komeza ukande kugira ngo ufate, ureke kugira ngo wohereze",
   "voice.slideCancel": "Nyerera kugira ngo uhagarike",
   "voice.lockHint": "Nyerera hejuru kugira ngo ufunge",
@@ -321,6 +345,55 @@ export const rw: Translation<typeof en> = {
   "location.pinHint": "Kurura ikarita kugeza igipimo kiri ku hantu ushaka kohereza.",
   "location.sendSpot": "Ohereza aka gace",
   "location.pinned": "Ahantu hashyizweho ikimenyetso",
+  "location.liveHintPhone": "Ikomeza kuvugururwa nka buri masegonda 15, nubwo Parley ifunze cyangwa ecran ifunze. Imenyesha rigaragara mu gihe usangiza.",
+  "location.liveHintScreen": "Ivugururwa nka buri masegonda 15 mu gihe iki kibaho gifunguye. Ecran iguma ifunguye mu gihe usangiza.",
+  "location.untilArrive": "Kugeza ngeze",
+  "location.shareUntilArrive": "Sangiza kugeza ngeze",
+  "location.destSearch": "Urajya he?",
+  "location.destHint": "Andika ahantu cyangwa aderesi. Gusangiza kuzahagarara ubwako ugezeyo.",
+  "location.destHintPin": "Andika ahantu cyangwa aderesi, cyangwa ushyire ikimenyetso ku ikarita. Gusangiza kuzahagarara ubwako ugezeyo.",
+  "location.destDropPin": "Shyira ikimenyetso ku ikarita",
+  "location.destPinHint": "Kurura ikarita kugeza ikimenyetso kiri aho ujya.",
+  "location.destUseSpot": "Jya hano",
+  "location.destPinned": "Ikimenyetso cyashyizweho",
+  "location.destChange": "Hindura aho ujya",
+  "location.destAway": "{distance} uvuye hano",
+  "location.destHere": "Usanzwe uri aho. Hitamo ahantu hari kure ya {distance}.",
+  "location.destStops": "Guhagarara ubwabyo ugezeyo, cyangwa nyuma y’amasaha 8.",
+  "location.toGo": "Hasigaye {distance}",
+  "location.toGoPlace": "{distance} ujya kuri {place}",
+  "location.heading": "Mu nzira ujya kuri {place}",
+  "location.headingPin": "Mu nzira ujya ku kimenyetso cyashyizweho",
+  "location.stopsAtOrUntil": "Guhagarara ugezeyo, cyangwa saa {time}",
+  "location.arrived": "Yahageze",
+  "location.arrivedAt": "Yageze kuri {place}",
+  "location.tookAt": "Byafashe {took} · {time}",
+  "location.background.title": "Komeza gusangiza niba Android ifunze Parley",
+  "location.background.body": "Iyo usangiza igihe kirekire, rimwe na rimwe Android ifunga porogaramu ziri inyuma. Iyo aho uherereye hemewe igihe cyose, Parley ikomeza gukurikirana nubwo ifunze, kandi igahagarara ugeze, hanyuma ikohereza aho uri ako kanya ifunguwe. Ikoreshwa gusa mu gihe usangiza ako kanya, kandi imenyesha rigaragara igihe cyose ikoreshwa.",
+  "location.background.allow": "Emera igihe cyose",
+  "location.background.notNow": "Ntabwo ubu",
+  "location.notify.title": "Gusangiza aho uherereye mu buryo bwa nyabwo muri {chat}",
+  "location.notify.titleMany_one": "Gusangiza aho uherereye mu buryo bwa nyabwo mu kiganiro {count}",
+  "location.notify.titleMany_other": "Gusangiza aho uherereye mu buryo bwa nyabwo mu biganiro {count}",
+  "location.notify.hidden": "Gusangiza aho uherereye mu buryo bwa nyabwo",
+  "location.notify.channel": "Aho uherereye mu buryo bwa nyabwo",
+  "location.notify.paused": "Fungura Parley kugira ngo ukomeze gusangiza",
+  "location.notify.untilArrive": "Kugeza ugeze",
+  "location.notify.untilArrivePlace": "Kugeza ugeze kuri {place}",
+  "liveNow.title": "Ubu mu buryo bwa nyabwo",
+  "liveNow.bandYou": "Urasangiza aho uherereye mu buryo bwa nyabwo",
+  "liveNow.bandOne": "{name} arasangiza aho aherereye mu buryo bwa nyabwo",
+  "liveNow.bandMany": "{names} barasangiza aho baherereye mu buryo bwa nyabwo",
+  "liveNow.view": "Reba",
+  "liveNow.updatedJustNow": "Byavuguruwe ubu nyine",
+  "liveNow.updatedAgo": "Byavuguruwe {ago}",
+  "liveNow.updatedAway": "{updated} · kure ya {distance}",
+  "liveNow.waiting": "Turategereje aho bari",
+  "liveNow.until": "Kugeza {time}",
+  "liveNow.showAll": "Erekana bose",
+  "liveNow.showDistance": "Erekana uko buri wese ari kure",
+  "liveNow.distanceOff": "Aho uherereye hazimye. Ongera ugerageze",
+  "liveNow.none": "Nta muntu usangiza aho aherereye mu buryo bwa nyabwo muri iki kiganiro ubu.",
   "emoji.smileys": "Imisusire",
   "emoji.gestures": "Ibimenyetso by’intoki",
   "emoji.hearts": "Imitima",
@@ -349,6 +422,39 @@ export const rw: Translation<typeof en> = {
   "gif.none": "Nta GIF yabonetse.",
   "gif.send": "Ohereza iyi GIF",
   "gif.powered": "Byatanzwe na GIPHY",
+  "gif.views": "Urutonde rwa GIF",
+  "gif.yours": "GIF zawe",
+  "gif.trending": "Izikunzwe cyane",
+  "gif.categories": "Ibyiciro",
+  "gif.categoryLabel": "GIF za {name}",
+  "gif.sendNamed": "Ohereza GIF: {title}",
+  "gif.recent": "Ibya vuba",
+  "gif.favourites": "Abakunzwe",
+  "gif.made": "Izo wakoze",
+  "gif.make": "Kora GIF",
+  "gif.makeLabel": "Kora GIF muri video",
+  "gif.emptyYours": "GIF wohereza n’izo wongeraho mu bakunzwe ziguma hano, kuri iki gikoresho.",
+  "gif.unreachable": "GIF ntizishoboye kuboneka ubu.",
+  "gif.tryAgain": "Ongera ugerageze",
+  "gif.menu": "GIF", // en
+  "gif.addFavourite": "Ongeraho muri GIF zawe",
+  "gif.removeFavourite": "Kuraho muri GIF zawe",
+  "gif.favourited": "Yongewe muri GIF zawe",
+  "gif.unfavourited": "Yakuwe muri GIF zawe",
+  "gif.favouriteFailed": "Iyo GIF ntiyabashije kubikwa kuri iki gikoresho.",
+  "gif.delete": "Siba GIF",
+  "gif.deleted": "GIF yasibwe",
+  "gif.makeTitle": "Kora GIF",
+  "gif.makePreview": "GIF yawe uko izakinwa",
+  "gif.making": "Turi gukora GIF… {percent}%",
+  "gif.makeHint": "Hitamo kugeza ku masegonda {seconds}. Igenda nta majwi kandi igasubiramo.",
+  "gif.sendMade": "Ohereza GIF",
+  "gif.cantMake": "Iyi mushakisha ntishobora gukora GIF muri iyo video.",
+  "trim.start": "Intangiriro",
+  "trim.end": "Iherezo",
+  "trim.seconds": "{seconds} s", // en
+  "trim.secondsLong": "Amasegonda {seconds}",
+  "trim.length": "{seconds} s", // en
   "contactSheet.title": "Sangiza umuntu",
   "contactSheet.search": "Shakisha ukoresheje izina, izina ry’ukoresha cyangwa nimero",
   "contactSheet.contacts": "Abo muvugana",
@@ -387,6 +493,32 @@ export const rw: Translation<typeof en> = {
   "stickerMaker.cutFailed": "Gukata ntibiboneka kuri iki gikoresho, bityo isitikeri igumana impande zizengurutse.",
   "stickerMaker.outline": "Urubibi rwera",
   "stickerMaker.send": "Ohereza isitikeri",
+  "stickerMaker.moving": "Ifite imigendere",
+  "stickerMaker.making": "Turi gukora… {percent}%",
+  "stickerMaker.hintMoving": "Hitamo kugeza ku masegonda {seconds}, hanyuma ukurure kandi wagure kugira ngo uyishyire neza.",
+  "stickerMaker.cantMove": "Iyi mushakisha ntishobora gukora isitikeri igenda. Gerageza ifoto aho.",
+  "stickerMaker.text": "Amagambo ku isitikeri",
+  "stickerMaker.textPlaceholder": "Andika ikintu",
+  "stickerMaker.removeText": "Kuraho amagambo",
+  "stickerMaker.textSize": "Ingano",
+  "stickerPack.send": "Ohereza nk’ipaki",
+  "stickerPack.title": "Ohereza nk’ipaki",
+  "stickerPack.intro": "Amasitikeri yawe ajya muri iki kiganiro hamwe, kandi bashobora kuyongeraho yose bakanze rimwe.",
+  "stickerPack.name": "Izina ry’ipaki",
+  "stickerPack.defaultName": "Amasitikeri ya {name}",
+  "stickerPack.pick": "Amasitikeri ari mu ipaki",
+  "stickerPack.sendCount_one": "Ohereza isitikeri {count}",
+  "stickerPack.sendCount_other": "Ohereza amasitikeri {count}",
+  "stickerPack.count_one": "Isitikeri {count}",
+  "stickerPack.count_other": "Amasitikeri {count}",
+  "stickerPack.add": "Ongeraho mu masitikeri yawe",
+  "stickerPack.addedButton": "Yongewe mu masitikeri yawe",
+  "stickerPack.show": "Erekana amasitikeri",
+  "stickerPack.added": "Ipaki yongewe mu masitikeri yawe",
+  "stickerPack.addFailed": "Ayo masitikeri ntiyabashije kubikwa kuri iki gikoresho.",
+  "stickerPack.remove": "Kuraho ipaki",
+  "stickerPack.removeNamed": "Kuraho {name}",
+  "stickerPack.removed": "Ipaki yakuweho",
   "wallpaper.title": "Insanganyamatsiko y’ikiganiro",
   "wallpaper.applied": "{name} yashyizweho",
   "wallpaper.chatOnly": "Insanganyamatsiko z’ibiganiro zireba iki kiganiro gusa.",
@@ -790,6 +922,13 @@ export const rw: Translation<typeof en> = {
   "poll.hideVotersNote": "Buri wese abona umubare w’abatoye buri hitamo, ariko ntabona abo ari bo.",
   "poll.letAdd": "Emerera abantu kongeraho amahitamo",
   "keyChanged": "Umubare w’umutekano wa {name} warahindutse. Kanda urebe.",
+  "keyHold.panel": "Ubutumwa bwafashwe kubera umubare mushya w’umutekano",
+  "keyHold.title": "Umubare w’umutekano wa {name} wahindutse. Ugenzure mbere yo kohereza",
+  "keyHold.explain": "Wemeje {name} mbere. Ubutumwa bumugenewe butegereza hano kugeza ugenzuye umubare mushya, cyangwa uhisemo Ohereza uko byagenda kose.",
+  "keyHold.waiting_one": "Ubutumwa {count} butegereje kugenda.",
+  "keyHold.waiting_other": "Ubutumwa {count} butegereje kugenda.",
+  "keyHold.check": "Genzura",
+  "keyHold.sendAnyway": "Ohereza uko byagenda kose",
   "preview.product": "Igicuruzwa",
   "preview.productNamed": "Igicuruzwa · {name}",
   "business.headerLine": "{category} · {seen}", // en
@@ -805,143 +944,4 @@ export const rw: Translation<typeof en> = {
   "business.sendEmpty": "Katalogi yawe irimo ubusa. Ongeramo ibicuruzwa muri Igenamiterere, munsi ya Ibikoresho by’ubucuruzi.",
   "business.sendOpen": "Fungura Ibikoresho by’ubucuruzi",
   "business.sendFailed": "Katalogi yawe ntiyafunguka. Ongera ugerageze.",
-  "preview.arrived": "Arrived", // en
-  "preview.arrivedAt": "Arrived at {place}", // en
-  "preview.stickerPack": "Sticker pack", // en
-  "preview.gif": "GIF", // en
-  "location.liveHintPhone": "Keeps updating about every 15 seconds, even with Parley closed or the screen off. A notification shows while you share.", // en
-  "location.liveHintScreen": "Updates about every 15 seconds while this tab stays open. The screen stays on while you share.", // en
-  "location.untilArrive": "Until I arrive", // en
-  "location.shareUntilArrive": "Share until I arrive", // en
-  "location.destSearch": "Where are you going?", // en
-  "location.destHint": "Type a place or an address. The share stops by itself when you get there.", // en
-  "location.destHintPin": "Type a place or an address, or drop a pin on the map. The share stops by itself when you get there.", // en
-  "location.destDropPin": "Drop a pin on the map", // en
-  "location.destPinHint": "Drag the map until the pin is on where you’re going.", // en
-  "location.destUseSpot": "Go here", // en
-  "location.destPinned": "Dropped pin", // en
-  "location.destChange": "Change where you’re going", // en
-  "location.destAway": "{distance} from here", // en
-  "location.destHere": "You’re already there. Pick somewhere further than {distance} away.", // en
-  "location.destStops": "Stops by itself when you get there, or after 8 hours.", // en
-  "location.toGo": "{distance} to go", // en
-  "location.toGoPlace": "{distance} to {place}", // en
-  "location.heading": "Heading to {place}", // en
-  "location.headingPin": "On the way to a dropped pin", // en
-  "location.stopsAtOrUntil": "Stops on arrival, or at {time}", // en
-  "location.arrived": "Arrived", // en
-  "location.arrivedAt": "Arrived at {place}", // en
-  "location.tookAt": "Took {took} · {time}", // en
-  "location.background.title": "Keep sharing if Android closes Parley", // en
-  "location.background.body": "On a long share, Android sometimes closes apps in the background. With location allowed all the time, Parley keeps track while it’s closed and still stops when you arrive, then sends where you are the moment it opens. It’s only used while you share live, and the notification shows whenever it is.", // en
-  "location.background.allow": "Allow all the time", // en
-  "location.background.notNow": "Not now", // en
-  "location.notify.title": "Sharing live location in {chat}", // en
-  "location.notify.titleMany_one": "Sharing live location in {count} chat", // en
-  "location.notify.titleMany_other": "Sharing live location in {count} chats", // en
-  "location.notify.hidden": "Sharing live location", // en
-  "location.notify.channel": "Live location", // en
-  "location.notify.paused": "Open Parley to keep sharing", // en
-  "location.notify.untilArrive": "Until you arrive", // en
-  "location.notify.untilArrivePlace": "Until you arrive at {place}", // en
-  "liveNow.title": "Live now", // en
-  "liveNow.bandYou": "You’re sharing live location", // en
-  "liveNow.bandOne": "{name} is sharing live location", // en
-  "liveNow.bandMany": "{names} are sharing live location", // en
-  "liveNow.view": "View", // en
-  "liveNow.updatedJustNow": "Updated just now", // en
-  "liveNow.updatedAgo": "Updated {ago}", // en
-  "liveNow.updatedAway": "{updated} · {distance} away", // en
-  "liveNow.waiting": "Waiting for their position", // en
-  "liveNow.until": "Until {time}", // en
-  "liveNow.showAll": "Show everyone", // en
-  "liveNow.showDistance": "Show how far away everyone is", // en
-  "liveNow.distanceOff": "Location is off. Try again", // en
-  "liveNow.none": "No one is sharing their live location in this chat right now.", // en
-  "gif.views": "GIF lists", // en
-  "gif.yours": "Your GIFs", // en
-  "gif.trending": "Trending", // en
-  "gif.categories": "Categories", // en
-  "gif.categoryLabel": "{name} GIFs", // en
-  "gif.sendNamed": "Send GIF: {title}", // en
-  "gif.recent": "Recent", // en
-  "gif.favourites": "Favourites", // en
-  "gif.made": "Made by you", // en
-  "gif.make": "Make a GIF", // en
-  "gif.makeLabel": "Make a GIF from a video", // en
-  "gif.emptyYours": "GIFs you send and add to your favourites stay here, on this device.", // en
-  "gif.unreachable": "GIFs can’t be reached right now.", // en
-  "gif.tryAgain": "Try again", // en
-  "gif.menu": "GIF", // en
-  "gif.addFavourite": "Add to Your GIFs", // en
-  "gif.removeFavourite": "Remove from Your GIFs", // en
-  "gif.favourited": "Added to Your GIFs", // en
-  "gif.unfavourited": "Removed from Your GIFs", // en
-  "gif.favouriteFailed": "That GIF couldn’t be kept on this device.", // en
-  "gif.delete": "Delete GIF", // en
-  "gif.deleted": "GIF deleted", // en
-  "gif.makeTitle": "Make a GIF", // en
-  "gif.makePreview": "Your GIF as it will play", // en
-  "gif.making": "Making the GIF… {percent}%", // en
-  "gif.makeHint": "Pick up to {seconds} seconds. It goes without sound and plays on a loop.", // en
-  "gif.sendMade": "Send GIF", // en
-  "gif.cantMake": "This browser can’t make a GIF from that video.", // en
-  "trim.start": "Start", // en
-  "trim.end": "End", // en
-  "trim.seconds": "{seconds} s", // en
-  "trim.secondsLong": "{seconds} seconds", // en
-  "trim.length": "{seconds} s", // en
-  "stickerMaker.moving": "Animated", // en
-  "stickerMaker.making": "Making it… {percent}%", // en
-  "stickerMaker.hintMoving": "Pick up to {seconds} seconds, then drag and zoom to frame it.", // en
-  "stickerMaker.cantMove": "This browser can’t make a sticker that moves. Try a photo instead.", // en
-  "stickerMaker.text": "Words on the sticker", // en
-  "stickerMaker.textPlaceholder": "Type something", // en
-  "stickerMaker.removeText": "Take the words off", // en
-  "stickerMaker.textSize": "Size", // en
-  "stickerPack.send": "Send as pack", // en
-  "stickerPack.title": "Send as a pack", // en
-  "stickerPack.intro": "Your stickers go to this chat together, and they can add them all with one tap.", // en
-  "stickerPack.name": "Pack name", // en
-  "stickerPack.defaultName": "{name}’s stickers", // en
-  "stickerPack.pick": "Stickers in the pack", // en
-  "stickerPack.sendCount_one": "Send {count} sticker", // en
-  "stickerPack.sendCount_other": "Send {count} stickers", // en
-  "stickerPack.count_one": "{count} sticker", // en
-  "stickerPack.count_other": "{count} stickers", // en
-  "stickerPack.add": "Add to your stickers", // en
-  "stickerPack.addedButton": "Added to your stickers", // en
-  "stickerPack.show": "Show stickers", // en
-  "stickerPack.added": "Pack added to your stickers", // en
-  "stickerPack.addFailed": "Those stickers couldn’t be kept on this device.", // en
-  "stickerPack.remove": "Remove pack", // en
-  "stickerPack.removeNamed": "Remove {name}", // en
-  "stickerPack.removed": "Pack removed", // en
-  "keyHold.panel": "Messages held for a new safety number", // en
-  "keyHold.title": "{name}’s safety number changed. Check it before you send", // en
-  "keyHold.explain": "You verified {name} before. Messages to them wait here until you check the new number, or choose Send anyway.", // en
-  "keyHold.waiting_one": "{count} message is waiting to go.", // en
-  "keyHold.waiting_other": "{count} messages are waiting to go.", // en
-  "keyHold.check": "Check", // en
-  "keyHold.sendAnyway": "Send anyway", // en
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
 };

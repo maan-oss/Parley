@@ -31,6 +31,13 @@ export const id: Translation<typeof en> = {
   "community.about": "Tentang apa? (opsional)",
   "community.description": "Deskripsi",
   "community.note": "Anda menjadi adminnya. Hanya admin yang bisa mengirim pesan di saluran pengumumannya.",
+  "community.listed": "Tampilkan di Jelajahi",
+  "community.listedOff": "Privat. Hanya orang yang Anda tambahkan yang bisa bergabung, dan nama serta deskripsinya dienkripsi end-to-end.",
+  "community.listedOn": "Siapa pun dapat menemukan dan bergabung, jadi nama dan deskripsinya tidak dienkripsi.",
+  "community.sealedName": "Komunitas",
+  "community.privateNote": "Privat · dienkripsi end-to-end",
+  "community.addMembers": "Tambah anggota",
+  "community.addMembersSub": "Dari info pengumuman",
   "community.create": "Buat komunitas",
   "community.ready": "{name} sudah siap",
   "community.yours": "Komunitas Anda",
@@ -56,6 +63,25 @@ export const id: Translation<typeof en> = {
   "community.leave": "Keluar",
   "community.leaveTitle": "Keluar dari komunitas",
   "community.join": "Gabung ke komunitas",
+  "community.edit": "Edit komunitas",
+  "community.saving": "Menyimpan…",
+  "community.saved": "Komunitas diperbarui",
+  "community.noKey": "Perangkat ini belum bisa membuka kunci komunitas. Buka pengumuman komunitas, lalu coba lagi.",
+  "community.manage": "Kelola grup",
+  "community.manageSub": "Tambahkan grup yang Anda adminkan, atau keluarkan grup",
+  "community.manageNote": "Anggota grup melihat satu baris saat grupnya bergabung atau keluar dari komunitas. Mereka bergabung ke komunitas sendiri.",
+  "community.inThis_one": "{count} grup di komunitas ini",
+  "community.inThis_other": "{count} grup di komunitas ini",
+  "community.yourGroups": "Grup Anda yang bisa ditambahkan",
+  "community.noneToAdd": "Grup yang Anda adminkan dan belum berada di komunitas akan muncul di sini.",
+  "community.add": "Tambah",
+  "community.remove": "Keluarkan",
+  "community.addName": "Tambahkan {name} ke komunitas",
+  "community.removeName": "Keluarkan {name} dari komunitas",
+  "community.added": "{name} ditambahkan",
+  "community.removed": "{name} dikeluarkan",
+  "community.upcoming": "Segera di komunitas ini",
+  "community.announcementsShort": "Pengumuman",
   "admin.nameRequired": "Grup memerlukan nama.",
   "admin.editInfo": "Edit info grup",
   "admin.editInfoText": "Ubah nama, deskripsi, dan foto grup.",
@@ -118,7 +144,7 @@ export const id: Translation<typeof en> = {
   "refused.sent": "Tautan undangan terkirim",
   "refused.sentTo_one": "Tautan undangan terkirim ke {count} orang",
   "refused.sentTo_other": "Tautan undangan terkirim ke {count} orang",
-  "refused.ok": "OK", // en
+  "refused.ok": "Oke",
   "broadcast.recipients_one": "{count} penerima",
   "broadcast.recipients_other": "{count} penerima",
   "broadcast.separator": ", ", // en
@@ -186,30 +212,4 @@ export const id: Translation<typeof en> = {
   "safety.stay": "Tetap di grup",
   "safety.quiet": "Pesannya tetap disembunyikan dan tidak berbunyi sampai Anda memutuskan.",
   "safety.left": "Anda keluar dari grup",
-  "community.listed": "List in Discover", // en
-  "community.listedOff": "Private. Only people you add can join, and its name and description are end-to-end encrypted.", // en
-  "community.listedOn": "Anyone can find and join it, so its name and description aren’t encrypted.", // en
-  "community.sealedName": "Community", // en
-  "community.privateNote": "Private · end-to-end encrypted", // en
-  "community.addMembers": "Add members", // en
-  "community.addMembersSub": "From the announcements’ info", // en
-  "community.edit": "Edit community", // en
-  "community.saving": "Saving…", // en
-  "community.saved": "Community updated", // en
-  "community.noKey": "This device can’t open the community’s key yet. Open the community’s announcements, then try again.", // en
-  "community.manage": "Manage groups", // en
-  "community.manageSub": "Add groups you’re an admin of, or take groups out", // en
-  "community.manageNote": "A group’s members see a line when it joins or leaves the community. They join the community themselves.", // en
-  "community.inThis_one": "{count} group in this community", // en
-  "community.inThis_other": "{count} groups in this community", // en
-  "community.yourGroups": "Your groups you can add", // en
-  "community.noneToAdd": "Groups you’re an admin of that aren’t in a community show here.", // en
-  "community.add": "Add", // en
-  "community.remove": "Remove", // en
-  "community.addName": "Add {name} to the community", // en
-  "community.removeName": "Take {name} out of the community", // en
-  "community.added": "Added {name}", // en
-  "community.removed": "Took {name} out", // en
-  "community.upcoming": "Coming up in this community", // en
-  "community.announcementsShort": "Announcements", // en
 };

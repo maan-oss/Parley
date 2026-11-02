@@ -187,6 +187,13 @@ export const sr: Translation<typeof en> = {
   "nav.newChat": "Započnite novo ćaskanje",
   "connection.connecting": "Povezujemo se…",
   "connection.waiting": "Čekamo mrežu",
+  "connection.queued_one": "Za slanje: {count}",
+  "connection.queued_other": "Za slanje: {count}",
+  "connection.queued_few": "Za slanje: {count}",
+  "waiting.title": "Čekaju slanje",
+  "waiting.note": "Poslaće se same, ovim redom, čim Parley uspe da se poveže sa mrežom. Fotografije, glasovne poruke i datoteke čekaju šifrovane na ovom uređaju.",
+  "waiting.none": "Sve je poslato.",
+  "waiting.clock": "Na čekanju",
   "connection.back": "Povezano",
   "update.ready": "Ažuriranje je spremno",
   "update.restart": "Ponovo pokreni",
@@ -208,6 +215,7 @@ export const sr: Translation<typeof en> = {
   "alert.newMessage": "Nova poruka",
   "alert.mentioned": "{name} vas je spomenuo/la u ćaskanju „{chat}“",
   "alert.fromSender": "{name}: {text}", // en
+  "alert.forAccount": "{title} · {account}", // en
   "refreshed": "Sve je ažurirano",
   "search.archived": "Pretraži arhivirana ćaskanja",
   "search.messages": "Poruke",
@@ -354,11 +362,4 @@ export const sr: Translation<typeof en> = {
   "labels.none": "Još nemate nijednu etiketu. Napravite je, pa je dodajte ovom ćaskanju.",
   "labels.new": "Nova etiketa",
   "labels.saved": "Etikete su sačuvane",
-  "alert.forAccount": "{title} · {account}", // en
-  "connection.queued_one": "{count} to send", // en
-  "connection.queued_other": "{count} to send", // en
-  "waiting.title": "Waiting to send", // en
-  "waiting.note": "These go by themselves, in this order, as soon as Parley can reach the network. Photos, voice messages and files wait sealed on this device.", // en
-  "waiting.none": "Everything has been sent.", // en
-  "waiting.clock": "Waiting", // en
 };

@@ -9,6 +9,10 @@ export const pl: Translation<typeof en> = {
   "addedYouTo": "{who} dodał(a) Cię",
   "joinedByLink": "{who} dołączył(a) przez link z zaproszeniem",
   "joinedByLinkYou": "Dołączono przez link z zaproszeniem",
+  "communityAdded": "{who} dodał(a) tę grupę do społeczności „{name}”",
+  "communityAddedYou": "Dodano tę grupę do społeczności „{name}”",
+  "communityRemoved": "{who} usunął(ęła) tę grupę ze społeczności „{name}”",
+  "communityRemovedYou": "Usunięto tę grupę ze społeczności „{name}”",
   "left": "{who} opuścił(a) grupę",
   "leftYou": "Opuszczono grupę",
   "removed": "{who} usunął(ęła) z grupy: {them}",
@@ -115,8 +119,4 @@ export const pl: Translation<typeof en> = {
   "family.endKeptTeen": "Wybrano pozostawienie nadzoru, a {parent} został(a) o tym poinformowany(-a)",
   "family.ended": "Nadzór nad kontem użytkownika {teen} się zakończył. Może on znów samodzielnie zmieniać swoje ustawienia.",
   "family.endedTeen": "Nadzór ze strony {parent} się zakończył. Możesz znów samodzielnie zmieniać swoje ustawienia.",
-  "communityAdded": "{who} added this group to the community “{name}”", // en
-  "communityAddedYou": "You added this group to the community “{name}”", // en
-  "communityRemoved": "{who} removed this group from the community “{name}”", // en
-  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

@@ -51,6 +51,10 @@ export const af: Translation<typeof en> = {
   "videoSend.label": "Stuur video",
   "videoSend.preview": "Die video wat u stuur",
   "videoSend.close": "Moenie hierdie video stuur nie",
+  "videoSend.gif": "Stuur as GIF",
+  "videoSend.gifOn": "Gaan as ’n GIF: stil, in ’n lus",
+  "loadGif": "Laai GIF",
+  "openGif": "Maak GIF oop",
   "editor.originalNoEdits": "Stuur oorspronklike stuur die foto soos dit geneem is, sonder u wysigings.",
   "editor.addText": "Voeg teks by",
   "editor.draw": "Teken",
@@ -332,17 +336,13 @@ export const af: Translation<typeof en> = {
   "scan.reading": "Lees tans die teks…",
   "scan.skipReading": "Slaan die lees van die teks oor",
   "viewer.playMotion": "Speel beweging",
-  "videoSend.gif": "Send as GIF", // en
-  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
-  "loadGif": "Load GIF", // en
-  "openGif": "Open GIF", // en
-  "viewer.saveMenu": "Save", // en
-  "viewer.saveMotionVideo": "Save as video", // en
-  "editor.motionLabel": "Send with motion", // en
-  "editor.motionOn": "Motion", // en
-  "editor.motionStill": "Still", // en
-  "editor.motionOnHint": "The few seconds around the photo go with it. Tap to send the photo only.", // en
-  "editor.motionOffHint": "Only the photo goes. Tap to send its motion too.", // en
-  "editor.coverFrame": "Photo from the motion", // en
-  "editor.coverCamera": "The photo the camera took", // en
+  "viewer.saveMenu": "Stoor",
+  "viewer.saveMotionVideo": "Stoor as video",
+  "editor.motionLabel": "Stuur met beweging",
+  "editor.motionOn": "Beweging",
+  "editor.motionStill": "Stil",
+  "editor.motionOnHint": "Die paar sekondes rondom die foto gaan saam. Tik om net die foto te stuur.",
+  "editor.motionOffHint": "Net die foto gaan. Tik om sy beweging ook te stuur.",
+  "editor.coverFrame": "Foto uit die beweging",
+  "editor.coverCamera": "Die foto wat die kamera geneem het",
 };

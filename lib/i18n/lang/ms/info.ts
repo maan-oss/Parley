@@ -13,18 +13,19 @@ export const ms: Translation<typeof en> = {
   "memberAdmin": "{name}, admin", // en
   "members_one": "{count} ahli",
   "members_other": "{count} ahli",
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "membersSeeAll_one": "Lihat semua {count}",
+  "membersSeeAll_other": "Lihat semua {count}",
+  "membersSeeAllHint": "Cari mengikut nama atau nama pengguna",
+  "membersSearch": "Cari ahli",
+  "membersNoMatch": "Tiada ahli yang sepadan dengan “{query}”",
+  "membersFound_one": "{count} ahli ditemui",
+  "membersFound_other": "{count} ahli ditemui",
   "subtitle.group_one": "Kumpulan · {count} ahli",
   "subtitle.group_other": "Kumpulan · {count} ahli",
   "subtitle.channel_one": "Saluran · {count} ahli",
   "subtitle.channel_other": "Saluran · {count} ahli",
   "partOf": "Sebahagian daripada {name}",
+  "channelMembersHidden": "Dalam pengumuman komuniti, ahli hanya melihat admin, dan hanya admin yang melihat siapa lagi yang ada di dalamnya.",
   "editName": "Edit nama kumpulan",
   "editDescription": "Edit perihal kumpulan",
   "description.add": "Tambah perihal kumpulan",
@@ -362,6 +363,9 @@ export const ms: Translation<typeof en> = {
   "common.withMore_other": "{names} +{count}", // en
   "encryption.groupReactions": "Reaksi",
   "encryption.groupOpen": "Belum disulitkan hujung ke hujung: foto kumpulan, siapa yang berada dalam kumpulan dan siapa adminnya, serta mesej yang disemat (bukan kandungannya).",
+  "encryption.groupStillOpen": "Tidak disulitkan hujung ke hujung: siapa yang berada dalam kumpulan dan siapa adminnya, yang diperlukan oleh pelayan untuk menghantar mesej. Foto kumpulan yang ditetapkan sebelum foto disulitkan kekal seperti sedia ada sehingga seseorang menukarnya.",
+  "encryption.groupPhoto": "Foto kumpulan",
+  "encryption.groupPins": "Mesej mana yang disemat, dan teg ahli",
   "encryption.tabCode": "Kod",
   "encryption.tabScan": "Imbas",
   "encryption.qrLabel": "Nombor keselamatan anda dengan {name}, sebagai kod QR",
@@ -424,8 +428,4 @@ export const ms: Translation<typeof en> = {
   "business.item.open": "Buka {name}",
   "business.labels": "Label",
   "business.labelsNone": "Tiada",
-  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
-  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
-  "encryption.groupPhoto": "The group’s photo", // en
-  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

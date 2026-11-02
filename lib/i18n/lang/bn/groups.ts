@@ -31,6 +31,13 @@ export const bn: Translation<typeof en> = {
   "community.about": "এটি কীসের জন্য? (ঐচ্ছিক)",
   "community.description": "বিবরণ",
   "community.note": "আপনি এর অ্যাডমিন হবেন। ঘোষণা চ্যানেলে শুধু অ্যাডমিনরা পোস্ট করতে পারবেন।",
+  "community.listed": "“খুঁজে দেখুন” বিভাগে দেখান",
+  "community.listedOff": "ব্যক্তিগত। শুধু আপনার যোগ করা লোকজন যোগ দিতে পারে, আর এর নাম ও বিবরণ এন্ড-টু-এন্ড এনক্রিপ্টেড।",
+  "community.listedOn": "যে কেউ এটি খুঁজে নিয়ে যোগ দিতে পারে, তাই এর নাম ও বিবরণ এনক্রিপ্টেড নয়।",
+  "community.sealedName": "কমিউনিটি",
+  "community.privateNote": "ব্যক্তিগত · এন্ড-টু-এন্ড এনক্রিপ্টেড",
+  "community.addMembers": "সদস্য যোগ করুন",
+  "community.addMembersSub": "ঘোষণার তথ্য থেকে",
   "community.create": "কমিউনিটি তৈরি করুন",
   "community.ready": "{name} প্রস্তুত",
   "community.yours": "আপনার কমিউনিটি",
@@ -56,6 +63,25 @@ export const bn: Translation<typeof en> = {
   "community.leave": "ছেড়ে যান",
   "community.leaveTitle": "কমিউনিটি ছেড়ে যান",
   "community.join": "কমিউনিটিতে যোগ দিন",
+  "community.edit": "কমিউনিটি সম্পাদনা করুন",
+  "community.saving": "সংরক্ষণ করা হচ্ছে…",
+  "community.saved": "কমিউনিটি আপডেট হয়েছে",
+  "community.noKey": "এই ডিভাইস এখনও কমিউনিটির কী খুলতে পারছে না। কমিউনিটির ঘোষণা খুলুন, তারপর আবার চেষ্টা করুন।",
+  "community.manage": "গ্রুপ পরিচালনা করুন",
+  "community.manageSub": "যেসব গ্রুপের আপনি অ্যাডমিন সেগুলো যোগ করুন, অথবা গ্রুপ সরিয়ে দিন",
+  "community.manageNote": "কোনো গ্রুপ কমিউনিটিতে যোগ দিলে বা ছাড়লে তার সদস্যরা একটি লাইন দেখতে পান। কমিউনিটিতে তাঁরা নিজেরাই যোগ দেন।",
+  "community.inThis_one": "এই কমিউনিটিতে {count}টি গ্রুপ",
+  "community.inThis_other": "এই কমিউনিটিতে {count}টি গ্রুপ",
+  "community.yourGroups": "আপনার যে গ্রুপগুলো যোগ করা যায়",
+  "community.noneToAdd": "আপনি যেসব গ্রুপের অ্যাডমিন এবং যেগুলো কোনো কমিউনিটিতে নেই, সেগুলো এখানে দেখাবে।",
+  "community.add": "যোগ করুন",
+  "community.remove": "সরান",
+  "community.addName": "{name}-কে কমিউনিটিতে যোগ করুন",
+  "community.removeName": "{name}-কে কমিউনিটি থেকে সরান",
+  "community.added": "{name} যোগ করা হয়েছে",
+  "community.removed": "{name}-কে সরানো হয়েছে",
+  "community.upcoming": "এই কমিউনিটিতে আসছে",
+  "community.announcementsShort": "ঘোষণা",
   "admin.nameRequired": "একটি গ্রুপের নাম থাকতে হবে।",
   "admin.editInfo": "গ্রুপের তথ্য সম্পাদনা করুন",
   "admin.editInfoText": "গ্রুপের নাম, বিবরণ ও ছবি বদলান।",
@@ -186,30 +212,4 @@ export const bn: Translation<typeof en> = {
   "safety.stay": "থাকুন",
   "safety.quiet": "আপনি সিদ্ধান্ত না নেওয়া পর্যন্ত এর মেসেজ লুকানো থাকবে আর কোনো শব্দ হবে না।",
   "safety.left": "আপনি গ্রুপটি ছেড়ে দিয়েছেন",
-  "community.listed": "List in Discover", // en
-  "community.listedOff": "Private. Only people you add can join, and its name and description are end-to-end encrypted.", // en
-  "community.listedOn": "Anyone can find and join it, so its name and description aren’t encrypted.", // en
-  "community.sealedName": "Community", // en
-  "community.privateNote": "Private · end-to-end encrypted", // en
-  "community.addMembers": "Add members", // en
-  "community.addMembersSub": "From the announcements’ info", // en
-  "community.edit": "Edit community", // en
-  "community.saving": "Saving…", // en
-  "community.saved": "Community updated", // en
-  "community.noKey": "This device can’t open the community’s key yet. Open the community’s announcements, then try again.", // en
-  "community.manage": "Manage groups", // en
-  "community.manageSub": "Add groups you’re an admin of, or take groups out", // en
-  "community.manageNote": "A group’s members see a line when it joins or leaves the community. They join the community themselves.", // en
-  "community.inThis_one": "{count} group in this community", // en
-  "community.inThis_other": "{count} groups in this community", // en
-  "community.yourGroups": "Your groups you can add", // en
-  "community.noneToAdd": "Groups you’re an admin of that aren’t in a community show here.", // en
-  "community.add": "Add", // en
-  "community.remove": "Remove", // en
-  "community.addName": "Add {name} to the community", // en
-  "community.removeName": "Take {name} out of the community", // en
-  "community.added": "Added {name}", // en
-  "community.removed": "Took {name} out", // en
-  "community.upcoming": "Coming up in this community", // en
-  "community.announcementsShort": "Announcements", // en
 };

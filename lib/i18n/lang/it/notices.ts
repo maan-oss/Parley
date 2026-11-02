@@ -15,6 +15,10 @@ export const it: Translation<typeof en> = {
   "addedYouTo": "{who} ha aggiunto Lei",
   "joinedByLink": "{who} è entrato tramite un link di invito",
   "joinedByLinkYou": "Ha usato un link di invito per entrare",
+  "communityAdded": "{who} ha aggiunto questo gruppo alla comunità “{name}”",
+  "communityAddedYou": "Ha aggiunto questo gruppo alla comunità “{name}”",
+  "communityRemoved": "{who} ha tolto questo gruppo dalla comunità “{name}”",
+  "communityRemovedYou": "Ha tolto questo gruppo dalla comunità “{name}”",
   "left": "{who} ha lasciato il gruppo",
   "leftYou": "Ha lasciato il gruppo",
   "removed": "{who} ha rimosso {them}",
@@ -113,8 +117,4 @@ export const it: Translation<typeof en> = {
   "family.endKeptTeen": "Ha scelto di mantenere la supervisione e {parent} ne ha ricevuto avviso",
   "family.ended": "La supervisione dell’account di {teen} è terminata. Ora la persona può modificare di nuovo le proprie impostazioni.",
   "family.endedTeen": "La supervisione da parte di {parent} è terminata. Le Sue impostazioni sono di nuovo nelle Sue mani.",
-  "communityAdded": "{who} added this group to the community “{name}”", // en
-  "communityAddedYou": "You added this group to the community “{name}”", // en
-  "communityRemoved": "{who} removed this group from the community “{name}”", // en
-  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

@@ -51,6 +51,10 @@ export const et: Translation<typeof en> = {
   "videoSend.label": "Saada video",
   "videoSend.preview": "Video, mida saadate",
   "videoSend.close": "Ära saada seda videot",
+  "videoSend.gif": "Saada GIF-ina",
+  "videoSend.gifOn": "Läheb GIF-ina: hääleta ja kordub ringiga",
+  "loadGif": "Laadi GIF",
+  "openGif": "Ava GIF",
   "editor.originalNoEdits": "Saada originaal saadab foto nii, nagu see tehti, ilma teie muudatusteta.",
   "editor.addText": "Lisa tekst",
   "editor.draw": "Joonista",
@@ -332,17 +336,13 @@ export const et: Translation<typeof en> = {
   "scan.reading": "Loen teksti…",
   "scan.skipReading": "Jäta teksti lugemine vahele",
   "viewer.playMotion": "Esita liikumine",
-  "videoSend.gif": "Send as GIF", // en
-  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
-  "loadGif": "Load GIF", // en
-  "openGif": "Open GIF", // en
-  "viewer.saveMenu": "Save", // en
-  "viewer.saveMotionVideo": "Save as video", // en
-  "editor.motionLabel": "Send with motion", // en
-  "editor.motionOn": "Motion", // en
-  "editor.motionStill": "Still", // en
-  "editor.motionOnHint": "The few seconds around the photo go with it. Tap to send the photo only.", // en
-  "editor.motionOffHint": "Only the photo goes. Tap to send its motion too.", // en
-  "editor.coverFrame": "Photo from the motion", // en
-  "editor.coverCamera": "The photo the camera took", // en
+  "viewer.saveMenu": "Salvesta",
+  "viewer.saveMotionVideo": "Salvesta videona",
+  "editor.motionLabel": "Saada liikumisega",
+  "editor.motionOn": "Liikumine",
+  "editor.motionStill": "Paigal",
+  "editor.motionOnHint": "Foto ümber olevad mõned sekundid lähevad sellega kaasa. Puudutage, et saata ainult foto.",
+  "editor.motionOffHint": "Läheb ainult foto. Puudutage, et saata ka selle liikumine.",
+  "editor.coverFrame": "Foto liikumisest",
+  "editor.coverCamera": "Kaamera tehtud foto",
 };

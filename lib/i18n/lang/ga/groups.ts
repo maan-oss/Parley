@@ -34,6 +34,13 @@ export const ga: Translation<typeof en> = {
   "community.about": "Cad atá ann? (roghnach)",
   "community.description": "Cur síos",
   "community.note": "Éireoidh tú ina riarthóir air. Ní féidir ach le riarthóirí postáil i gcainéal na bhfógairtí.",
+  "community.listed": "Liostaigh in Aimsigh",
+  "community.listedOff": "Príobháideach. Ní féidir ach leis na daoine a chuireann tú leis dul isteach, agus tá a ainm agus a thuairisc criptithe ó cheann go ceann.",
+  "community.listedOn": "Is féidir le duine ar bith é a aimsiú agus dul isteach ann, mar sin níl a ainm agus a thuairisc criptithe.",
+  "community.sealedName": "Pobal",
+  "community.privateNote": "Príobháideach · criptithe ó cheann go ceann",
+  "community.addMembers": "Cuir baill leis",
+  "community.addMembersSub": "Ó fhaisnéis na bhfógairtí",
   "community.create": "Cruthaigh pobal",
   "community.ready": "Tá {name} réidh",
   "community.yours": "Do phobail",
@@ -68,6 +75,28 @@ export const ga: Translation<typeof en> = {
   "community.leave": "Fág",
   "community.leaveTitle": "Fág an pobal",
   "community.join": "Téigh isteach sa phobal",
+  "community.edit": "Cuir an pobal in eagar",
+  "community.saving": "Ag sábháil…",
+  "community.saved": "Nuashonraíodh an pobal",
+  "community.noKey": "Ní féidir leis an ngléas seo eochair an phobail a oscailt go fóill. Oscail fógairtí an phobail, ansin bain triail eile as.",
+  "community.manage": "Bainistigh grúpaí",
+  "community.manageSub": "Cuir grúpaí a bhfuil tú i do riarthóir orthu leis, nó bain grúpaí amach",
+  "community.manageNote": "Feiceann baill grúpa líne nuair a théann sé isteach sa phobal nó nuair a fhágann sé é. Téann siad isteach sa phobal iad féin.",
+  "community.inThis_one": "{count} grúpa sa phobal seo",
+  "community.inThis_other": "{count} grúpa sa phobal seo",
+  "community.inThis_two": "{count} ghrúpa sa phobal seo",
+  "community.inThis_few": "{count} ghrúpa sa phobal seo",
+  "community.inThis_many": "{count} ngrúpa sa phobal seo",
+  "community.yourGroups": "Do ghrúpaí is féidir leat a chur leis",
+  "community.noneToAdd": "Taispeántar anseo grúpaí a bhfuil tú i do riarthóir orthu nach bhfuil i bpobal.",
+  "community.add": "Cuir leis",
+  "community.remove": "Bain",
+  "community.addName": "Cuir {name} leis an bpobal",
+  "community.removeName": "Bain {name} den phobal",
+  "community.added": "Cuireadh {name} leis",
+  "community.removed": "Baineadh {name} amach",
+  "community.upcoming": "Ag teacht go luath sa phobal seo",
+  "community.announcementsShort": "Fógairtí",
   "admin.nameRequired": "Ní mór ainm a bheith ag grúpa.",
   "admin.editInfo": "Cuir eolas an ghrúpa in eagar",
   "admin.editInfoText": "Athraigh ainm, cur síos agus grianghraf an ghrúpa.",
@@ -219,30 +248,4 @@ export const ga: Translation<typeof en> = {
   "safety.stay": "Fan",
   "safety.quiet": "Fanann a theachtaireachtaí i bhfolach agus ní dhéanann sé fuaim go dtí go roghnaíonn tú.",
   "safety.left": "D’fhág tú an grúpa",
-  "community.listed": "List in Discover", // en
-  "community.listedOff": "Private. Only people you add can join, and its name and description are end-to-end encrypted.", // en
-  "community.listedOn": "Anyone can find and join it, so its name and description aren’t encrypted.", // en
-  "community.sealedName": "Community", // en
-  "community.privateNote": "Private · end-to-end encrypted", // en
-  "community.addMembers": "Add members", // en
-  "community.addMembersSub": "From the announcements’ info", // en
-  "community.edit": "Edit community", // en
-  "community.saving": "Saving…", // en
-  "community.saved": "Community updated", // en
-  "community.noKey": "This device can’t open the community’s key yet. Open the community’s announcements, then try again.", // en
-  "community.manage": "Manage groups", // en
-  "community.manageSub": "Add groups you’re an admin of, or take groups out", // en
-  "community.manageNote": "A group’s members see a line when it joins or leaves the community. They join the community themselves.", // en
-  "community.inThis_one": "{count} group in this community", // en
-  "community.inThis_other": "{count} groups in this community", // en
-  "community.yourGroups": "Your groups you can add", // en
-  "community.noneToAdd": "Groups you’re an admin of that aren’t in a community show here.", // en
-  "community.add": "Add", // en
-  "community.remove": "Remove", // en
-  "community.addName": "Add {name} to the community", // en
-  "community.removeName": "Take {name} out of the community", // en
-  "community.added": "Added {name}", // en
-  "community.removed": "Took {name} out", // en
-  "community.upcoming": "Coming up in this community", // en
-  "community.announcementsShort": "Announcements", // en
 };

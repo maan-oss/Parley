@@ -31,6 +31,13 @@ export const te: Translation<typeof en> = {
   "community.about": "ఇది దేని గురించి? (ఐచ్ఛికం)",
   "community.description": "వివరణ",
   "community.note": "మీరు దానికి అడ్మిన్ అవుతారు. దాని ప్రకటనల ఛానల్‌లో అడ్మిన్‌లు మాత్రమే పోస్ట్ చేయగలరు.",
+  "community.listed": "“కనుగొనండి”లో చూపించండి",
+  "community.listedOff": "ప్రైవేట్. మీరు జోడించిన వారు మాత్రమే చేరగలరు, దీని పేరు, వివరణ ఎండ్-టు-ఎండ్ ఎన్‌క్రిప్ట్ చేయబడ్డాయి.",
+  "community.listedOn": "ఎవరైనా దీన్ని కనుగొని చేరవచ్చు, కాబట్టి దీని పేరు, వివరణ ఎన్‌క్రిప్ట్ కావు.",
+  "community.sealedName": "కమ్యూనిటీ",
+  "community.privateNote": "ప్రైవేట్ · ఎండ్-టు-ఎండ్ ఎన్‌క్రిప్ట్ చేయబడింది",
+  "community.addMembers": "సభ్యులను జోడించండి",
+  "community.addMembersSub": "ప్రకటనల సమాచారం నుండి",
   "community.create": "కమ్యూనిటీ సృష్టించండి",
   "community.ready": "{name} సిద్ధంగా ఉంది",
   "community.yours": "మీ కమ్యూనిటీలు",
@@ -56,6 +63,25 @@ export const te: Translation<typeof en> = {
   "community.leave": "వెళ్ళిపోండి",
   "community.leaveTitle": "కమ్యూనిటీ నుండి వెళ్ళిపోండి",
   "community.join": "కమ్యూనిటీలో చేరండి",
+  "community.edit": "కమ్యూనిటీని సవరించండి",
+  "community.saving": "సేవ్ అవుతోంది…",
+  "community.saved": "కమ్యూనిటీ అప్‌డేట్ అయింది",
+  "community.noKey": "ఈ పరికరం ఇంకా కమ్యూనిటీ కీని తెరవలేకపోతోంది. కమ్యూనిటీ ప్రకటనలను తెరిచి, మళ్ళీ ప్రయత్నించండి.",
+  "community.manage": "గ్రూప్‌లను నిర్వహించండి",
+  "community.manageSub": "మీరు అడ్మిన్‌గా ఉన్న గ్రూప్‌లను జోడించండి, లేదా గ్రూప్‌లను తీసేయండి",
+  "community.manageNote": "ఒక గ్రూప్ కమ్యూనిటీలో చేరినప్పుడు లేదా వదిలినప్పుడు దాని సభ్యులకు ఒక లైన్ కనిపిస్తుంది. వారు కమ్యూనిటీలో స్వయంగా చేరతారు.",
+  "community.inThis_one": "ఈ కమ్యూనిటీలో {count} గ్రూప్",
+  "community.inThis_other": "ఈ కమ్యూనిటీలో {count} గ్రూప్‌లు",
+  "community.yourGroups": "మీరు జోడించగల మీ గ్రూప్‌లు",
+  "community.noneToAdd": "మీరు అడ్మిన్‌గా ఉన్న, ఏ కమ్యూనిటీలోనూ లేని గ్రూప్‌లు ఇక్కడ కనిపిస్తాయి.",
+  "community.add": "జోడించండి",
+  "community.remove": "తీసేయండి",
+  "community.addName": "{name}ని కమ్యూనిటీకి జోడించండి",
+  "community.removeName": "{name}ని కమ్యూనిటీ నుండి తీసేయండి",
+  "community.added": "{name} జోడించబడింది",
+  "community.removed": "{name} తీసివేయబడింది",
+  "community.upcoming": "ఈ కమ్యూనిటీలో రాబోయేవి",
+  "community.announcementsShort": "ప్రకటనలు",
   "admin.nameRequired": "గ్రూప్‌కు పేరు ఉండాలి.",
   "admin.editInfo": "గ్రూప్ సమాచారం ఎడిట్ చేయండి",
   "admin.editInfoText": "గ్రూప్ పేరు, వివరణ మరియు ఫోటోను మార్చండి.",
@@ -186,30 +212,4 @@ export const te: Translation<typeof en> = {
   "safety.stay": "ఉండండి",
   "safety.quiet": "మీరు నిర్ణయించే వరకు దీని మెసేజ్‌లు దాగి ఉంటాయి, శబ్దం కూడా రాదు.",
   "safety.left": "మీరు గ్రూప్ నుండి నిష్క్రమించారు",
-  "community.listed": "List in Discover", // en
-  "community.listedOff": "Private. Only people you add can join, and its name and description are end-to-end encrypted.", // en
-  "community.listedOn": "Anyone can find and join it, so its name and description aren’t encrypted.", // en
-  "community.sealedName": "Community", // en
-  "community.privateNote": "Private · end-to-end encrypted", // en
-  "community.addMembers": "Add members", // en
-  "community.addMembersSub": "From the announcements’ info", // en
-  "community.edit": "Edit community", // en
-  "community.saving": "Saving…", // en
-  "community.saved": "Community updated", // en
-  "community.noKey": "This device can’t open the community’s key yet. Open the community’s announcements, then try again.", // en
-  "community.manage": "Manage groups", // en
-  "community.manageSub": "Add groups you’re an admin of, or take groups out", // en
-  "community.manageNote": "A group’s members see a line when it joins or leaves the community. They join the community themselves.", // en
-  "community.inThis_one": "{count} group in this community", // en
-  "community.inThis_other": "{count} groups in this community", // en
-  "community.yourGroups": "Your groups you can add", // en
-  "community.noneToAdd": "Groups you’re an admin of that aren’t in a community show here.", // en
-  "community.add": "Add", // en
-  "community.remove": "Remove", // en
-  "community.addName": "Add {name} to the community", // en
-  "community.removeName": "Take {name} out of the community", // en
-  "community.added": "Added {name}", // en
-  "community.removed": "Took {name} out", // en
-  "community.upcoming": "Coming up in this community", // en
-  "community.announcementsShort": "Announcements", // en
 };

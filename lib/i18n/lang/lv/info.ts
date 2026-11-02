@@ -14,13 +14,15 @@ export const lv: Translation<typeof en> = {
   "members_one": "{count} dalībnieks",
   "members_other": "{count} dalībnieki",
   "members_zero": "{count} dalībnieku",
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "membersSeeAll_one": "Skatīt visus {count}",
+  "membersSeeAll_other": "Skatīt visus {count}",
+  "membersSeeAll_zero": "Skatīt visus {count}",
+  "membersSeeAllHint": "Meklēt pēc vārda vai lietotājvārda",
+  "membersSearch": "Meklēt dalībniekus",
+  "membersNoMatch": "Neviens dalībnieks neatbilst „{query}“",
+  "membersFound_one": "Atrasts {count} dalībnieks",
+  "membersFound_other": "Atrasti {count} dalībnieki",
+  "membersFound_zero": "Atrasti {count} dalībnieku",
   "subtitle.group_one": "Grupa · {count} dalībnieks",
   "subtitle.group_other": "Grupa · {count} dalībnieki",
   "subtitle.group_zero": "Grupa · {count} dalībnieku",
@@ -28,6 +30,7 @@ export const lv: Translation<typeof en> = {
   "subtitle.channel_other": "Kanāls · {count} dalībnieki",
   "subtitle.channel_zero": "Kanāls · {count} dalībnieku",
   "partOf": "Daļa no {name}",
+  "channelMembersHidden": "Kopienas sludinājumos dalībnieki redz tikai tās administratorus, un tikai administratori redz, kas vēl tajā ir.",
   "editName": "Rediģēt grupas nosaukumu",
   "editDescription": "Rediģēt grupas aprakstu",
   "description.add": "Pievienot grupas aprakstu",
@@ -372,6 +375,9 @@ export const lv: Translation<typeof en> = {
   "common.withMore_zero": "{names} +{count}",
   "encryption.groupReactions": "Reakcijas",
   "encryption.groupOpen": "Vēl nav šifrēts no gala līdz galam: grupas fotoattēls, tas, kas ir grupā un kas ir tās administratori, kā arī tas, kuras ziņas ir piespraustas (nevis to saturs).",
+  "encryption.groupStillOpen": "Nav šifrēts no gala līdz galam: kas ir grupā un kas ir tās administratori, ko serveris izmanto ziņu piegādei. Grupas fotoattēls, kas iestatīts pirms fotoattēlu šifrēšanas, paliek nemainīgs, līdz kāds to nomaina.",
+  "encryption.groupPhoto": "Grupas fotoattēls",
+  "encryption.groupPins": "Kuras ziņas ir piespraustas, un dalībnieku birkas",
   "encryption.tabCode": "Kods",
   "encryption.tabScan": "Skenēt",
   "encryption.qrLabel": "Jūsu drošības numurs ar {name} kā QR kods",
@@ -435,8 +441,4 @@ export const lv: Translation<typeof en> = {
   "business.item.open": "Atvērt: {name}",
   "business.labels": "Etiķetes",
   "business.labelsNone": "Nav",
-  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
-  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
-  "encryption.groupPhoto": "The group’s photo", // en
-  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

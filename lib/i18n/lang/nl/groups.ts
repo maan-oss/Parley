@@ -31,6 +31,13 @@ export const nl: Translation<typeof en> = {
   "community.about": "Waar gaat het over? (optioneel)",
   "community.description": "Beschrijving",
   "community.note": "U wordt de beheerder ervan. Alleen beheerders kunnen berichten plaatsen in het aankondigingskanaal.",
+  "community.listed": "Opnemen in Ontdekken",
+  "community.listedOff": "Privé. Alleen mensen die u toevoegt, kunnen deelnemen, en de naam en beschrijving zijn eind-tot-eind versleuteld.",
+  "community.listedOn": "Iedereen kan de community vinden en eraan deelnemen, dus de naam en beschrijving zijn niet versleuteld.",
+  "community.sealedName": "Community", // en
+  "community.privateNote": "Privé · eind-tot-eind versleuteld",
+  "community.addMembers": "Leden toevoegen",
+  "community.addMembersSub": "Vanuit de info van de aankondigingen",
   "community.create": "Community maken",
   "community.ready": "{name} is klaar",
   "community.yours": "Uw communities",
@@ -56,6 +63,25 @@ export const nl: Translation<typeof en> = {
   "community.leave": "Verlaten",
   "community.leaveTitle": "Community verlaten",
   "community.join": "Lid worden van community",
+  "community.edit": "Community bewerken",
+  "community.saving": "Opslaan…",
+  "community.saved": "Community bijgewerkt",
+  "community.noKey": "Dit apparaat kan de sleutel van de community nog niet openen. Open de aankondigingen van de community en probeer het dan opnieuw.",
+  "community.manage": "Groepen beheren",
+  "community.manageSub": "Voeg groepen toe waarvan u beheerder bent, of haal groepen weg",
+  "community.manageNote": "De leden van een groep zien een regel wanneer de groep zich bij de community voegt of de community verlaat. Ze treden zelf toe tot de community.",
+  "community.inThis_one": "{count} groep in deze community",
+  "community.inThis_other": "{count} groepen in deze community",
+  "community.yourGroups": "Uw groepen die u kunt toevoegen",
+  "community.noneToAdd": "Groepen waarvan u beheerder bent en die niet in een community zitten, verschijnen hier.",
+  "community.add": "Toevoegen",
+  "community.remove": "Verwijderen",
+  "community.addName": "{name} aan de community toevoegen",
+  "community.removeName": "{name} uit de community halen",
+  "community.added": "{name} toegevoegd",
+  "community.removed": "{name} verwijderd",
+  "community.upcoming": "Binnenkort in deze community",
+  "community.announcementsShort": "Aankondigingen",
   "admin.nameRequired": "Een groep heeft een naam nodig.",
   "admin.editInfo": "Groepsinfo bewerken",
   "admin.editInfoText": "Wijzig de naam, beschrijving en foto van de groep.",
@@ -118,7 +144,7 @@ export const nl: Translation<typeof en> = {
   "refused.sent": "Uitnodigingslink verstuurd",
   "refused.sentTo_one": "Uitnodigingslink verstuurd naar {count} persoon",
   "refused.sentTo_other": "Uitnodigingslink verstuurd naar {count} personen",
-  "refused.ok": "OK", // en
+  "refused.ok": "Oké",
   "broadcast.recipients_one": "{count} ontvanger",
   "broadcast.recipients_other": "{count} ontvangers",
   "broadcast.separator": ", ", // en
@@ -186,30 +212,4 @@ export const nl: Translation<typeof en> = {
   "safety.stay": "Blijven",
   "safety.quiet": "De berichten blijven verborgen en er is geen geluid totdat u een keuze maakt.",
   "safety.left": "U heeft de groep verlaten",
-  "community.listed": "List in Discover", // en
-  "community.listedOff": "Private. Only people you add can join, and its name and description are end-to-end encrypted.", // en
-  "community.listedOn": "Anyone can find and join it, so its name and description aren’t encrypted.", // en
-  "community.sealedName": "Community", // en
-  "community.privateNote": "Private · end-to-end encrypted", // en
-  "community.addMembers": "Add members", // en
-  "community.addMembersSub": "From the announcements’ info", // en
-  "community.edit": "Edit community", // en
-  "community.saving": "Saving…", // en
-  "community.saved": "Community updated", // en
-  "community.noKey": "This device can’t open the community’s key yet. Open the community’s announcements, then try again.", // en
-  "community.manage": "Manage groups", // en
-  "community.manageSub": "Add groups you’re an admin of, or take groups out", // en
-  "community.manageNote": "A group’s members see a line when it joins or leaves the community. They join the community themselves.", // en
-  "community.inThis_one": "{count} group in this community", // en
-  "community.inThis_other": "{count} groups in this community", // en
-  "community.yourGroups": "Your groups you can add", // en
-  "community.noneToAdd": "Groups you’re an admin of that aren’t in a community show here.", // en
-  "community.add": "Add", // en
-  "community.remove": "Remove", // en
-  "community.addName": "Add {name} to the community", // en
-  "community.removeName": "Take {name} out of the community", // en
-  "community.added": "Added {name}", // en
-  "community.removed": "Took {name} out", // en
-  "community.upcoming": "Coming up in this community", // en
-  "community.announcementsShort": "Announcements", // en
 };

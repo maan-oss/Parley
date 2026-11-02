@@ -52,35 +52,35 @@ export const ms: Translation<typeof en> = {
   "voiceChat.react": "Beri reaksi",
   "voiceChat.reactWith": "Beri reaksi {emoji}",
   "voiceChat.noMic": "Parley memerlukan mikrofon anda untuk menyertai sembang suara.",
-  "voiceChat.noMicListen": "Parley couldn’t open your microphone. You’re still listening.", // en
-  "voiceChat.listen": "Listen", // en
-  "voiceChat.listenLabel": "Listen to the voice chat, with your microphone off", // en
-  "voiceChat.listening": "Listening · your microphone is off", // en
+  "voiceChat.noMicListen": "Parley tidak dapat membuka mikrofon anda. Anda masih mendengar.",
+  "voiceChat.listen": "Dengar",
+  "voiceChat.listenLabel": "Dengar sembang suara, dengan mikrofon dimatikan",
+  "voiceChat.listening": "Mendengar · mikrofon anda dimatikan",
   "voiceChat.admin": "Admin", // en
-  "voiceChat.personLabel": "{name}: what you can do", // en
-  "voiceChat.handPlace": "Hand raised, number {count} in line", // en
-  "voiceChat.handFirst": "Hand raised · next to speak", // en
-  "voiceChat.handLater_one": "Hand raised · {count} person before them", // en
-  "voiceChat.handLater_other": "Hand raised · {count} people before them", // en
-  "voiceChat.canSpeak": "Microphone on", // en
-  "voiceChat.next": "Next to speak", // en
-  "voiceChat.justNow": "Just now", // en
-  "voiceChat.handsUp_one": "{count} hand up", // en
-  "voiceChat.handsUp_other": "{count} hands up", // en
-  "voiceChat.invite": "Invite to speak", // en
-  "voiceChat.inviteName": "Invite {name} to speak", // en
-  "voiceChat.inviteSub": "They’re asked. Their microphone stays off until they choose.", // en
-  "voiceChat.invited": "Asked {name} to speak", // en
-  "voiceChat.lower": "Lower hand", // en
-  "voiceChat.lowerName": "Lower {name}’s hand", // en
-  "voiceChat.askTitle": "{name} invites you to speak", // en
-  "voiceChat.askNotNow": "Not now", // en
-  "voiceChat.askUnmute": "Unmute", // en
-  "voiceChat.captions": "Live captions", // en
-  "voiceChat.captionsOn": "Turn on live captions", // en
-  "voiceChat.captionsOff": "Turn off live captions", // en
-  "voiceChat.captionsPreparing": "Getting captions ready on this device…", // en
-  "voiceChat.captionsWaiting": "What people say will show here.", // en
-  "voiceChat.captionsNote": "Written on this device. The call’s audio isn’t sent anywhere.", // en
-  "voiceChat.captionsUnavailable": "Live captions aren’t available in your language on this device.", // en
+  "voiceChat.personLabel": "{name}: apa yang boleh anda lakukan",
+  "voiceChat.handPlace": "Tangan diangkat, nombor {count} dalam barisan",
+  "voiceChat.handFirst": "Tangan diangkat · seterusnya bercakap",
+  "voiceChat.handLater_one": "Tangan diangkat · {count} orang sebelum mereka",
+  "voiceChat.handLater_other": "Tangan diangkat · {count} orang sebelum mereka",
+  "voiceChat.canSpeak": "Mikrofon dihidupkan",
+  "voiceChat.next": "Seterusnya bercakap",
+  "voiceChat.justNow": "Sebentar tadi",
+  "voiceChat.handsUp_one": "{count} tangan diangkat",
+  "voiceChat.handsUp_other": "{count} tangan diangkat",
+  "voiceChat.invite": "Jemput bercakap",
+  "voiceChat.inviteName": "Jemput {name} bercakap",
+  "voiceChat.inviteSub": "Mereka akan ditanya. Mikrofon mereka kekal dimatikan sehingga mereka memilih.",
+  "voiceChat.invited": "{name} diminta bercakap",
+  "voiceChat.lower": "Turunkan tangan",
+  "voiceChat.lowerName": "Turunkan tangan {name}",
+  "voiceChat.askTitle": "{name} menjemput anda bercakap",
+  "voiceChat.askNotNow": "Bukan sekarang",
+  "voiceChat.askUnmute": "Nyahsenyapkan",
+  "voiceChat.captions": "Sari kata langsung",
+  "voiceChat.captionsOn": "Hidupkan sari kata langsung",
+  "voiceChat.captionsOff": "Matikan sari kata langsung",
+  "voiceChat.captionsPreparing": "Menyediakan sari kata pada peranti ini…",
+  "voiceChat.captionsWaiting": "Apa yang orang katakan akan dipaparkan di sini.",
+  "voiceChat.captionsNote": "Ditulis pada peranti ini. Audio panggilan tidak dihantar ke mana-mana.",
+  "voiceChat.captionsUnavailable": "Sari kata langsung tidak tersedia dalam bahasa anda pada peranti ini.",
 };

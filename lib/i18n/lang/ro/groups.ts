@@ -32,6 +32,13 @@ export const ro: Translation<typeof en> = {
   "community.about": "Despre ce este? (opțional)",
   "community.description": "Descriere",
   "community.note": "Dumneavoastră deveniți administratorul ei. Doar administratorii pot scrie în canalul de anunțuri.",
+  "community.listed": "Afișați în Descoperiți",
+  "community.listedOff": "Privată. Doar persoanele pe care le adăugați pot intra, iar numele și descrierea ei sunt criptate integral.",
+  "community.listedOn": "Oricine o poate găsi și poate intra în ea, așa că numele și descrierea ei nu sunt criptate.",
+  "community.sealedName": "Comunitate",
+  "community.privateNote": "Privată · criptată integral",
+  "community.addMembers": "Adăugați membri",
+  "community.addMembersSub": "Din informațiile despre anunțuri",
   "community.create": "Creați comunitatea",
   "community.ready": "{name} este gata",
   "community.yours": "Comunitățile dumneavoastră",
@@ -60,6 +67,26 @@ export const ro: Translation<typeof en> = {
   "community.leave": "Părăsiți",
   "community.leaveTitle": "Părăsiți comunitatea",
   "community.join": "Alăturați-vă comunității",
+  "community.edit": "Editați comunitatea",
+  "community.saving": "Se salvează…",
+  "community.saved": "Comunitate actualizată",
+  "community.noKey": "Acest dispozitiv nu poate deschide încă cheia comunității. Deschideți anunțurile comunității, apoi încercați din nou.",
+  "community.manage": "Gestionați grupurile",
+  "community.manageSub": "Adăugați grupuri în care sunteți administrator sau scoateți grupuri",
+  "community.manageNote": "Membrii unui grup văd un rând când grupul intră în comunitate sau iese din ea. Ei se alătură singuri comunității.",
+  "community.inThis_one": "{count} grup în această comunitate",
+  "community.inThis_other": "{count} de grupuri în această comunitate",
+  "community.inThis_few": "{count} grupuri în această comunitate",
+  "community.yourGroups": "Grupurile dumneavoastră pe care le puteți adăuga",
+  "community.noneToAdd": "Grupurile în care sunteți administrator și care nu sunt într-o comunitate apar aici.",
+  "community.add": "Adăugați",
+  "community.remove": "Eliminați",
+  "community.addName": "Adăugați {name} în comunitate",
+  "community.removeName": "Scoateți {name} din comunitate",
+  "community.added": "S-a adăugat {name}",
+  "community.removed": "S-a scos {name}",
+  "community.upcoming": "Urmează în această comunitate",
+  "community.announcementsShort": "Anunțuri",
   "admin.nameRequired": "Un grup trebuie să aibă un nume.",
   "admin.editInfo": "Editați informațiile grupului",
   "admin.editInfoText": "Schimbați numele, descrierea și fotografia grupului.",
@@ -197,30 +224,4 @@ export const ro: Translation<typeof en> = {
   "safety.stay": "Rămâneți",
   "safety.quiet": "Mesajele sale rămân ascunse și nu face niciun sunet până când alegeți dumneavoastră.",
   "safety.left": "Ați părăsit grupul",
-  "community.listed": "List in Discover", // en
-  "community.listedOff": "Private. Only people you add can join, and its name and description are end-to-end encrypted.", // en
-  "community.listedOn": "Anyone can find and join it, so its name and description aren’t encrypted.", // en
-  "community.sealedName": "Community", // en
-  "community.privateNote": "Private · end-to-end encrypted", // en
-  "community.addMembers": "Add members", // en
-  "community.addMembersSub": "From the announcements’ info", // en
-  "community.edit": "Edit community", // en
-  "community.saving": "Saving…", // en
-  "community.saved": "Community updated", // en
-  "community.noKey": "This device can’t open the community’s key yet. Open the community’s announcements, then try again.", // en
-  "community.manage": "Manage groups", // en
-  "community.manageSub": "Add groups you’re an admin of, or take groups out", // en
-  "community.manageNote": "A group’s members see a line when it joins or leaves the community. They join the community themselves.", // en
-  "community.inThis_one": "{count} group in this community", // en
-  "community.inThis_other": "{count} groups in this community", // en
-  "community.yourGroups": "Your groups you can add", // en
-  "community.noneToAdd": "Groups you’re an admin of that aren’t in a community show here.", // en
-  "community.add": "Add", // en
-  "community.remove": "Remove", // en
-  "community.addName": "Add {name} to the community", // en
-  "community.removeName": "Take {name} out of the community", // en
-  "community.added": "Added {name}", // en
-  "community.removed": "Took {name} out", // en
-  "community.upcoming": "Coming up in this community", // en
-  "community.announcementsShort": "Announcements", // en
 };

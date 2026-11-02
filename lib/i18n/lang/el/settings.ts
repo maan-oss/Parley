@@ -214,6 +214,33 @@ export const el: Translation<typeof en> = {
   "home.signingOut": "Αποσύνδεση…",
   "home.signOutTitle": "Αποσύνδεση από το Parley;",
   "home.signOutBody": "Αυτό το πρόγραμμα περιήγησης θα ξεχάσει τις συνομιλίες και τα κλειδιά σας. Μπορείτε να συνδεθείτε ξανά όποτε θέλετε.",
+  "home.signOutBodyOthers": "Αυτή η συσκευή ξεχνά τις συνομιλίες και τα κλειδιά αυτού του λογαριασμού. Οι άλλοι λογαριασμοί σας εδώ παραμένουν συνδεδεμένοι.",
+  "accounts.title": "Λογαριασμοί",
+  "accounts.switch": "Εναλλαγή λογαριασμού",
+  "accounts.switchTo": "Εναλλαγή σε αυτόν τον λογαριασμό",
+  "accounts.add": "Προσθήκη λογαριασμού",
+  "accounts.addSub": "Συνδεθείτε ή δημιουργήστε έναν. Έως {max} σε αυτή τη συσκευή, και αυτός ο λογαριασμός παραμένει συνδεδεμένος.",
+  "accounts.addTitle": "Προσθήκη λογαριασμού",
+  "accounts.inUse": "Σε χρήση",
+  "accounts.unread_one": "{count} μη αναγνωσμένο μήνυμα",
+  "accounts.unread_other": "{count} μη αναγνωσμένα μηνύματα",
+  "accounts.othersUnread_one": "{count} μη αναγνωσμένο μήνυμα στους άλλους λογαριασμούς σας",
+  "accounts.othersUnread_other": "{count} μη αναγνωσμένα μηνύματα στους άλλους λογαριασμούς σας",
+  "accounts.more": "Περισσότερα για {name}",
+  "accounts.remove": "Αφαίρεση από αυτή τη συσκευή",
+  "accounts.removeTitle": "Αφαίρεση του λογαριασμού {name} από αυτή τη συσκευή;",
+  "accounts.removeBody": "Αυτή η συσκευή ξεχνά τις συνομιλίες, τα κλειδιά και το κλείδωμα εφαρμογής του, και οι ειδοποιήσεις του σταματούν εδώ. Δεν αλλάζει τίποτα στις άλλες συσκευές σας και μπορείτε να τον προσθέσετε ξανά οποιαδήποτε στιγμή.",
+  "accounts.removeAction": "Αφαίρεση",
+  "accounts.removed": "Ο λογαριασμός {name} αφαιρέθηκε από αυτή τη συσκευή",
+  "accounts.signOutAll": "Αποσύνδεση από όλους τους λογαριασμούς",
+  "accounts.signOutAllTitle": "Αποσύνδεση από όλους τους λογαριασμούς;",
+  "accounts.signOutAllBody": "Αυτή η συσκευή ξεχνά τις συνομιλίες και τα κλειδιά κάθε λογαριασμού. Μπορείτε να συνδεθείτε ξανά οποιαδήποτε στιγμή.",
+  "accounts.signOutAllAction": "Αποσύνδεση από όλους",
+  "accounts.note": "Οι ειδοποιήσεις συνεχίζουν να έρχονται από κάθε λογαριασμό, με το όνομά του. Κάθε λογαριασμός κρατά εδώ τις δικές του συνομιλίες, κλειδιά, πολυμέσα και κλείδωμα εφαρμογής.",
+  "accounts.holdPhone": "Αγγίξτε παρατεταμένα τις Ρυθμίσεις στη γραμμή καρτελών για εναλλαγή οποιαδήποτε στιγμή.",
+  "accounts.holdDesktop": "Κάντε δεξί κλικ στη φωτογραφία σας στην πλαϊνή στήλη για εναλλαγή οποιαδήποτε στιγμή.",
+  "accounts.switching": "Εναλλαγή στον λογαριασμό {name}",
+  "accounts.inCall": "Τερματίστε την κλήση πριν αλλάξετε λογαριασμό.",
   "home.signOutAction": "Αποσύνδεση",
   "home.signedInAs": "Συνδεδεμένος/η ως {handle}",
   "account.photoUpdated": "Η φωτογραφία προφίλ ενημερώθηκε",
@@ -226,6 +253,7 @@ export const el: Translation<typeof en> = {
   "profile.editName": "Επεξεργασία ονόματος",
   "profile.editAbout": "Επεξεργασία σχετικά με εσάς",
   "profile.addAbout": "Προσθέστε μια γραμμή για εσάς",
+  "profile.sealedNote": "Η γραμμή «σχετικά», η φωτογραφία και το banner σας είναι κρυπτογραφημένα από άκρο σε άκρο. Μόνο όσοι επιτρέπουν οι ρυθμίσεις απορρήτου σας μπορούν να τα δουν.",
   "profile.hint": "Πατήστε το όνομα, τη γραμμή σας ή το banner σας για να το αλλάξετε.",
   "profile.bannerUpdated": "Το banner ενημερώθηκε",
   "profile.bannerRemoved": "Το banner αφαιρέθηκε",
@@ -566,7 +594,7 @@ export const el: Translation<typeof en> = {
   "storage.resetUsage": "Επαναφορά στατιστικών",
   "storage.power": "Εξοικονόμηση ενέργειας",
   "storage.powerOff": "Ανενεργό",
-  "storage.powerOn": "On", // en
+  "storage.powerOn": "Ενεργό",
   "storage.powerAuto": "Αυτόματο",
   "storage.powerNote": "Σταματά τα περισσότερα εφέ κίνησης και εικόνες ώστε το Parley να καταναλώνει λιγότερη μπαταρία.",
   "storage.powerAutoNote": "Ενεργοποιείται από μόνο του όταν η μπαταρία είναι κάτω από {percent} και δεν φορτίζει.",
@@ -577,6 +605,8 @@ export const el: Translation<typeof en> = {
   "a11y.reduceMotionSub": "Απενεργοποιεί τις περισσότερες κινούμενες εικόνες",
   "a11y.highContrast": "Υψηλή αντίθεση",
   "a11y.highContrastSub": "Πιο έντονα περιγράμματα και κείμενο",
+  "a11y.haptics": "Απτική ανάδραση",
+  "a11y.hapticsSub": "Δονήσεις που αισθάνεστε όταν επιλέγετε, στέλνετε και ηχογραφείτε. Η Μείωση κίνησης τις αφήνει ενεργές.",
   "a11y.textSize": "Μέγεθος κειμένου",
   "a11y.sizeDefault": "Προεπιλεγμένο",
   "a11y.sizeLarger": "Μεγαλύτερο",
@@ -809,10 +839,13 @@ export const el: Translation<typeof en> = {
   "appearance.scheduleOff": "Ακολουθεί το τηλέφωνό σας",
   "appearance.darkHours": "Σκοτεινό μεταξύ",
   "appearance.darkFrom": "Από",
-  "appearance.darkTo": "To", // en
+  "appearance.darkTo": "Έως",
   "appearance.black": "Αμιγώς μαύρο",
   "appearance.blackSub": "Πραγματικό μαύρο τη νύχτα, πιο ήπιο για οθόνες OLED",
   "security.notifyOn": "Λάβετε ειδοποίηση στις άλλες συσκευές σας όταν ο λογαριασμός σας συνδεθεί κάπου νέα.",
+  "security.hold": "Αναμονή μηνυμάτων όταν αλλάζει ο αριθμός ασφαλείας",
+  "security.holdSub": "Όταν μια επαφή που έχετε επαληθεύσει αποκτά νέο αριθμό ασφαλείας, τα μηνύματα προς αυτήν περιμένουν μέχρι να τον ελέγξετε.",
+  "security.holdNote": "Ο αριθμός ασφαλείας αλλάζει όταν κάποιος συνδέεται σε νέο τηλέφωνο ή πρόγραμμα περιήγησης. Συνήθως αυτό είναι όλο, αλλά η αναμονή των μηνυμάτων σας σάς δίνει τη βεβαιότητα.",
   "security.alertTitle": "Νέα σύνδεση στον λογαριασμό σας",
   "security.alertBody": "{device}. Αν δεν ήσασταν εσείς, αποσυνδέστε την από τις Ρυθμίσεις → Συνδεδεμένες συσκευές.",
   "security.directoryTitle": "Στον λογαριασμό σας αναφέρεται ένα κλειδί που δεν γνωρίζετε",
@@ -837,6 +870,12 @@ export const el: Translation<typeof en> = {
   "strict.lineLinks": "No link previews, so no page is opened for a link",
   "strict.lineAlerts": "Οι ειδοποιήσεις ασφαλείας παραμένουν ενεργές",
   "strict.lineMedia": "Τα πολυμέσα από αγνώστους περιμένουν μέχρι να τα πατήσετε",
+  "strict.lineVerified": "Τα μηνύματα προς επαληθευμένη επαφή περιμένουν αν αλλάξει ο αριθμός ασφαλείας της",
+  "strict.lineTwoStepOn": "Η επαλήθευση σε δύο βήματα είναι ενεργή",
+  "strict.lineTwoStepOff": "Η επαλήθευση σε δύο βήματα χρειάζεται εφαρμογή ταυτοποίησης",
+  "strict.setUpTwoStep": "Ρύθμιση",
+  "strict.twoStepMissing": "Ρυθμίστε την επαλήθευση σε δύο βήματα για να ολοκληρώσετε την αυστηρή λειτουργία.",
+  "strict.heldShortOn": "Ενεργό όσο είναι ενεργή η αυστηρή λειτουργία",
   "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
   "strict.turnOn": "Ενεργοποίηση",
   "strict.turnedOn": "Η αυστηρή λειτουργία είναι ενεργή",
@@ -914,6 +953,7 @@ export const el: Translation<typeof en> = {
   "family.teen.groups": "Ποιοι μπορούν να σας προσθέτουν σε ομάδες",
   "family.teen.channels": "Κανάλια",
   "family.teen.meet": "Γνωρίστε ανθρώπους",
+  "family.teen.accounts": "Άλλοι λογαριασμοί σε αυτή τη συσκευή",
   "family.teen.profile": "Ποιοι βλέπουν την κατάσταση, τη φωτογραφία, το «Σχετικά» και την τελευταία σας εμφάνιση",
   "family.teen.quiet": "Ώρες ησυχίας",
   "family.teen.media": "Πολυμέσα από άτομα που δεν είναι στις επαφές σας",
@@ -946,7 +986,7 @@ export const el: Translation<typeof en> = {
   "family.teen.endingSub": "Ή νωρίτερα, αν συμφωνήσει ο/η {name}.",
   "family.teen.keep": "Διατήρηση της επίβλεψης",
   "family.teen.kept": "Η επίβλεψη συνεχίζεται. Ο/Η {name} ενημερώθηκε.",
-  "family.on": "On", // en
+  "family.on": "Ενεργό",
   "family.off": "Ανενεργό",
   "family.quiet.span": "{from} έως {to}",
   "family.setBy": "Ορίστηκε από τον/την {name}",
@@ -973,6 +1013,8 @@ export const el: Translation<typeof en> = {
   "family.parent.channelsSub": "Ακολούθηση δημόσιων καναλιών",
   "family.parent.meet": "Γνωρίστε ανθρώπους",
   "family.parent.meetSub": "Εύρεση ατόμων που δεν γνωρίζει και εύρεσή του/της από αυτά",
+  "family.parent.accounts": "Άλλοι λογαριασμοί",
+  "family.parent.accountsSub": "Προσθήκη άλλου λογαριασμού Parley στο τηλέφωνο ή το πρόγραμμα περιήγησής τους",
   "family.parent.profile": "Ποιοι βλέπουν την κατάσταση, τη φωτογραφία, το «Σχετικά» και την τελευταία του/της εμφάνιση",
   "family.parent.profileContacts": "Μόνο επαφές",
   "family.parent.profileContactsSub": "Οποιοσδήποτε άλλος βλέπει μόνο το όνομά του/της",
@@ -982,7 +1024,7 @@ export const el: Translation<typeof en> = {
   "family.parent.quiet": "Ώρες ησυχίας",
   "family.parent.quietSub": "Καμία ειδοποίηση στο τηλέφωνο του/της {name} ανάμεσα σε αυτές τις ώρες. Οι κλήσεις σας εξακολουθούν να χτυπούν.",
   "family.parent.quietFrom": "Από",
-  "family.parent.quietTo": "To", // en
+  "family.parent.quietTo": "Έως",
   "family.parent.quietNote": "Με το ρολόι του/της {name}, όπου κι αν βρίσκεται.",
   "family.parent.media": "Πολυμέσα από άτομα που δεν γνωρίζει",
   "family.parent.mediaSub": "Φωτογραφίες, βίντεο και αρχεία από άτομα που δεν είναι στις επαφές του/της {name} περιμένουν πάτημα. Πάντα ενεργό.",
@@ -1147,46 +1189,4 @@ export const el: Translation<typeof en> = {
   "business.items.uploading": "Προσθήκη φωτογραφίας…",
   "business.items.full": "Ο κατάλογός σας είναι γεμάτος ({max} προϊόντα). Αφαιρέστε ένα για να προσθέσετε άλλο.",
   "business.items.photoFailed": "Η φωτογραφία δεν προστέθηκε. Δοκιμάστε μια άλλη.",
-  "profile.sealedNote": "Your about line, photo and banner are end-to-end encrypted. Only the people your privacy settings allow can see them.", // en
-  "security.hold": "Hold messages on a new safety number", // en
-  "security.holdSub": "When a contact you verified gets a new safety number, messages to them wait until you check it.", // en
-  "security.holdNote": "A safety number changes when someone signs in on a new phone or browser. Usually that’s all it is; holding your messages makes sure.", // en
-  "strict.lineVerified": "Messages to a verified contact wait if their safety number changes", // en
-  "strict.lineTwoStepOn": "Two-step verification is on", // en
-  "strict.lineTwoStepOff": "Two-step verification needs an authenticator app", // en
-  "strict.setUpTwoStep": "Set up", // en
-  "strict.twoStepMissing": "Set up two-step verification to finish strict mode.", // en
-  "strict.heldShortOn": "On while strict mode is on", // en
-  "home.signOutBodyOthers": "This device forgets this account’s chats and keys. Your other accounts here stay signed in.", // en
-  "accounts.title": "Accounts", // en
-  "accounts.switch": "Switch account", // en
-  "accounts.switchTo": "Switch to this account", // en
-  "accounts.add": "Add account", // en
-  "accounts.addSub": "Sign in or create one. Up to {max} on this device, and this one stays signed in.", // en
-  "accounts.addTitle": "Add account", // en
-  "accounts.inUse": "In use", // en
-  "accounts.unread_one": "{count} unread message", // en
-  "accounts.unread_other": "{count} unread messages", // en
-  "accounts.othersUnread_one": "{count} unread message in your other accounts", // en
-  "accounts.othersUnread_other": "{count} unread messages in your other accounts", // en
-  "accounts.more": "More for {name}", // en
-  "accounts.remove": "Remove from this device", // en
-  "accounts.removeTitle": "Remove {name} from this device?", // en
-  "accounts.removeBody": "This device forgets its chats, keys and app lock, and its alerts stop here. Nothing changes on your other devices, and you can add it again any time.", // en
-  "accounts.removeAction": "Remove", // en
-  "accounts.removed": "{name} removed from this device", // en
-  "accounts.signOutAll": "Sign out of all accounts", // en
-  "accounts.signOutAllTitle": "Sign out of all accounts?", // en
-  "accounts.signOutAllBody": "This device forgets every account’s chats and keys. You can sign in again any time.", // en
-  "accounts.signOutAllAction": "Sign out of all", // en
-  "accounts.note": "Alerts keep coming from every account, each one named. Each account keeps its own chats, keys, media and app lock here.", // en
-  "accounts.holdPhone": "Touch and hold Settings in the tab bar to switch at any time.", // en
-  "accounts.holdDesktop": "Right-click your photo in the sidebar to switch at any time.", // en
-  "accounts.switching": "Switching to {name}", // en
-  "accounts.inCall": "End the call before switching accounts.", // en
-  "family.teen.accounts": "Other accounts on this device", // en
-  "family.parent.accounts": "Other accounts", // en
-  "family.parent.accountsSub": "Adding another Parley account on their phone or browser", // en
-  "a11y.haptics": "Haptics", // en
-  "a11y.hapticsSub": "Taps you can feel as you choose, send and record. Reduce motion leaves them on.", // en
 };

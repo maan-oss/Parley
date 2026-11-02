@@ -192,6 +192,14 @@ export const cs: Translation<typeof en> = {
   "nav.newChat": "Začít nový chat",
   "connection.connecting": "Připojování…",
   "connection.waiting": "Čekání na síť",
+  "connection.queued_one": "K odeslání: {count}",
+  "connection.queued_other": "K odeslání: {count}",
+  "connection.queued_few": "K odeslání: {count}",
+  "connection.queued_many": "K odeslání: {count}",
+  "waiting.title": "Čeká na odeslání",
+  "waiting.note": "Odešlou se samy, v tomto pořadí, jakmile se Parley dostane k síti. Fotky, hlasové zprávy a soubory čekají zašifrované v tomto zařízení.",
+  "waiting.none": "Vše bylo odesláno.",
+  "waiting.clock": "Čeká",
   "connection.back": "Připojeno",
   "update.ready": "Aktualizace je připravena",
   "update.restart": "Restartovat",
@@ -213,6 +221,7 @@ export const cs: Translation<typeof en> = {
   "alert.newMessage": "Nová zpráva",
   "alert.mentioned": "Zmínka o vás v chatu {chat}: {name}",
   "alert.fromSender": "{name}: {text}", // en
+  "alert.forAccount": "{title} · {account}", // en
   "refreshed": "Aktuální",
   "search.archived": "Hledat v archivovaných chatech",
   "search.messages": "Zprávy",
@@ -368,11 +377,4 @@ export const cs: Translation<typeof en> = {
   "labels.none": "Zatím nemáte žádné štítky. Vytvořte jeden a přidejte ho k tomuto chatu.",
   "labels.new": "Nový štítek",
   "labels.saved": "Štítky uloženy",
-  "alert.forAccount": "{title} · {account}", // en
-  "connection.queued_one": "{count} to send", // en
-  "connection.queued_other": "{count} to send", // en
-  "waiting.title": "Waiting to send", // en
-  "waiting.note": "These go by themselves, in this order, as soon as Parley can reach the network. Photos, voice messages and files wait sealed on this device.", // en
-  "waiting.none": "Everything has been sent.", // en
-  "waiting.clock": "Waiting", // en
 };

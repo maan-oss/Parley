@@ -51,6 +51,10 @@ export const ha: Translation<typeof en> = {
   "videoSend.label": "Aika bidiyo",
   "videoSend.preview": "Bidiyon da kuke aikawa",
   "videoSend.close": "Kada a aika wannan bidiyon",
+  "videoSend.gif": "Aika a matsayin GIF",
+  "videoSend.gifOn": "Zai tafi a matsayin GIF: ba sauti, yana maimaitawa",
+  "loadGif": "Ɗora GIF",
+  "openGif": "Buɗe GIF",
   "editor.originalNoEdits": "“Aika ainihin fayil” yana aika hoton kamar yadda aka ɗauka, ba tare da gyare-gyarenku ba.",
   "editor.addText": "Saka rubutu",
   "editor.draw": "Zana",
@@ -332,17 +336,13 @@ export const ha: Translation<typeof en> = {
   "scan.reading": "Ana karanta rubutun…",
   "scan.skipReading": "Tsallake karanta rubutun",
   "viewer.playMotion": "Kunna motsi",
-  "videoSend.gif": "Send as GIF", // en
-  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
-  "loadGif": "Load GIF", // en
-  "openGif": "Open GIF", // en
-  "viewer.saveMenu": "Save", // en
-  "viewer.saveMotionVideo": "Save as video", // en
-  "editor.motionLabel": "Send with motion", // en
-  "editor.motionOn": "Motion", // en
-  "editor.motionStill": "Still", // en
-  "editor.motionOnHint": "The few seconds around the photo go with it. Tap to send the photo only.", // en
-  "editor.motionOffHint": "Only the photo goes. Tap to send its motion too.", // en
-  "editor.coverFrame": "Photo from the motion", // en
-  "editor.coverCamera": "The photo the camera took", // en
+  "viewer.saveMenu": "Ajiye",
+  "viewer.saveMotionVideo": "Ajiye a matsayin bidiyo",
+  "editor.motionLabel": "Aika da motsi",
+  "editor.motionOn": "Motsi",
+  "editor.motionStill": "Tsayayye",
+  "editor.motionOnHint": "Daƙiƙu kaɗan a kewayen hoton suna tafiya tare da shi. Danna don aika hoton kaɗai.",
+  "editor.motionOffHint": "Hoton kaɗai ke tafiya. Danna don aika motsinsa shi ma.",
+  "editor.coverFrame": "Hoto daga motsin",
+  "editor.coverCamera": "Hoton da kyamara ta ɗauka",
 };

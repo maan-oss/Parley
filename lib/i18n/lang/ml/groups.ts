@@ -31,6 +31,13 @@ export const ml: Translation<typeof en> = {
   "community.about": "ഇത് എന്തിനെക്കുറിച്ചാണ്? (ഓപ്ഷണൽ)",
   "community.description": "വിവരണം",
   "community.note": "നിങ്ങൾ ഇതിന്റെ അഡ്മിൻ ആകും. അറിയിപ്പുകളുടെ ചാനലിൽ അഡ്മിൻമാർക്ക് മാത്രമേ പോസ്റ്റ് ചെയ്യാനാകൂ.",
+  "community.listed": "“കണ്ടെത്തുക”യിൽ കാണിക്കുക",
+  "community.listedOff": "സ്വകാര്യം. നിങ്ങൾ ചേർക്കുന്നവർക്ക് മാത്രമേ ചേരാനാകൂ, ഇതിന്റെ പേരും വിവരണവും എൻഡ്-ടു-എൻഡ് എൻക്രിപ്റ്റ് ചെയ്തവയാണ്.",
+  "community.listedOn": "ആർക്കും ഇത് കണ്ടെത്തി ചേരാം, അതിനാൽ ഇതിന്റെ പേരും വിവരണവും എൻക്രിപ്റ്റ് ചെയ്തിട്ടില്ല.",
+  "community.sealedName": "കമ്മ്യൂണിറ്റി",
+  "community.privateNote": "സ്വകാര്യം · എൻഡ്-ടു-എൻഡ് എൻക്രിപ്റ്റ് ചെയ്തത്",
+  "community.addMembers": "അംഗങ്ങളെ ചേർക്കുക",
+  "community.addMembersSub": "അറിയിപ്പുകളുടെ വിവരങ്ങളിൽ നിന്ന്",
   "community.create": "കമ്മ്യൂണിറ്റി ഉണ്ടാക്കുക",
   "community.ready": "{name} തയ്യാർ",
   "community.yours": "നിങ്ങളുടെ കമ്മ്യൂണിറ്റികൾ",
@@ -56,6 +63,25 @@ export const ml: Translation<typeof en> = {
   "community.leave": "വിടുക",
   "community.leaveTitle": "കമ്മ്യൂണിറ്റി വിടുക",
   "community.join": "കമ്മ്യൂണിറ്റിയിൽ ചേരുക",
+  "community.edit": "കമ്മ്യൂണിറ്റി എഡിറ്റ് ചെയ്യുക",
+  "community.saving": "സേവ് ചെയ്യുന്നു…",
+  "community.saved": "കമ്മ്യൂണിറ്റി അപ്‌ഡേറ്റ് ചെയ്തു",
+  "community.noKey": "ഈ ഉപകരണത്തിന് ഇതുവരെ കമ്മ്യൂണിറ്റിയുടെ കീ തുറക്കാനാകില്ല. കമ്മ്യൂണിറ്റിയുടെ അറിയിപ്പുകൾ തുറന്ന ശേഷം വീണ്ടും ശ്രമിക്കുക.",
+  "community.manage": "ഗ്രൂപ്പുകൾ കൈകാര്യം ചെയ്യുക",
+  "community.manageSub": "നിങ്ങൾ അഡ്മിനായ ഗ്രൂപ്പുകൾ ചേർക്കുക, അല്ലെങ്കിൽ ഗ്രൂപ്പുകൾ നീക്കം ചെയ്യുക",
+  "community.manageNote": "ഒരു ഗ്രൂപ്പ് കമ്മ്യൂണിറ്റിയിൽ ചേരുകയോ വിടുകയോ ചെയ്യുമ്പോൾ അതിലെ അംഗങ്ങൾക്ക് ഒരു വരി കാണാം. കമ്മ്യൂണിറ്റിയിൽ അവർ സ്വയം ചേരുന്നു.",
+  "community.inThis_one": "ഈ കമ്മ്യൂണിറ്റിയിൽ {count} ഗ്രൂപ്പ്",
+  "community.inThis_other": "ഈ കമ്മ്യൂണിറ്റിയിൽ {count} ഗ്രൂപ്പുകൾ",
+  "community.yourGroups": "നിങ്ങൾക്ക് ചേർക്കാവുന്ന ഗ്രൂപ്പുകൾ",
+  "community.noneToAdd": "നിങ്ങൾ അഡ്മിനായതും ഒരു കമ്മ്യൂണിറ്റിയിലും ഇല്ലാത്തതുമായ ഗ്രൂപ്പുകൾ ഇവിടെ കാണിക്കും.",
+  "community.add": "ചേർക്കുക",
+  "community.remove": "നീക്കം ചെയ്യുക",
+  "community.addName": "{name}-നെ കമ്മ്യൂണിറ്റിയിലേക്ക് ചേർക്കുക",
+  "community.removeName": "{name}-നെ കമ്മ്യൂണിറ്റിയിൽ നിന്ന് നീക്കം ചെയ്യുക",
+  "community.added": "{name} ചേർത്തു",
+  "community.removed": "{name} നീക്കം ചെയ്തു",
+  "community.upcoming": "ഈ കമ്മ്യൂണിറ്റിയിൽ വരാനിരിക്കുന്നത്",
+  "community.announcementsShort": "അറിയിപ്പുകൾ",
   "admin.nameRequired": "ഒരു ഗ്രൂപ്പിന് പേര് വേണം.",
   "admin.editInfo": "ഗ്രൂപ്പ് വിവരങ്ങൾ എഡിറ്റ് ചെയ്യുക",
   "admin.editInfoText": "ഗ്രൂപ്പിന്റെ പേര്, വിവരണം, ഫോട്ടോ എന്നിവ മാറ്റുക.",
@@ -186,30 +212,4 @@ export const ml: Translation<typeof en> = {
   "safety.stay": "തുടരുക",
   "safety.quiet": "നിങ്ങൾ തിരഞ്ഞെടുക്കുന്നതുവരെ ഇതിലെ സന്ദേശങ്ങൾ മറഞ്ഞിരിക്കും, ശബ്ദവും ഉണ്ടാകില്ല.",
   "safety.left": "നിങ്ങൾ ഗ്രൂപ്പ് വിട്ടു",
-  "community.listed": "List in Discover", // en
-  "community.listedOff": "Private. Only people you add can join, and its name and description are end-to-end encrypted.", // en
-  "community.listedOn": "Anyone can find and join it, so its name and description aren’t encrypted.", // en
-  "community.sealedName": "Community", // en
-  "community.privateNote": "Private · end-to-end encrypted", // en
-  "community.addMembers": "Add members", // en
-  "community.addMembersSub": "From the announcements’ info", // en
-  "community.edit": "Edit community", // en
-  "community.saving": "Saving…", // en
-  "community.saved": "Community updated", // en
-  "community.noKey": "This device can’t open the community’s key yet. Open the community’s announcements, then try again.", // en
-  "community.manage": "Manage groups", // en
-  "community.manageSub": "Add groups you’re an admin of, or take groups out", // en
-  "community.manageNote": "A group’s members see a line when it joins or leaves the community. They join the community themselves.", // en
-  "community.inThis_one": "{count} group in this community", // en
-  "community.inThis_other": "{count} groups in this community", // en
-  "community.yourGroups": "Your groups you can add", // en
-  "community.noneToAdd": "Groups you’re an admin of that aren’t in a community show here.", // en
-  "community.add": "Add", // en
-  "community.remove": "Remove", // en
-  "community.addName": "Add {name} to the community", // en
-  "community.removeName": "Take {name} out of the community", // en
-  "community.added": "Added {name}", // en
-  "community.removed": "Took {name} out", // en
-  "community.upcoming": "Coming up in this community", // en
-  "community.announcementsShort": "Announcements", // en
 };

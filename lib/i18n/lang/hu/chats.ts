@@ -184,6 +184,12 @@ export const hu: Translation<typeof en> = {
   "nav.newChat": "Új csevegés indítása",
   "connection.connecting": "Csatlakozás…",
   "connection.waiting": "Várakozás a hálózatra",
+  "connection.queued_one": "{count} küldésre vár",
+  "connection.queued_other": "{count} küldésre vár",
+  "waiting.title": "Küldésre vár",
+  "waiting.note": "Ezek maguktól, ebben a sorrendben mennek el, amint a Parley eléri a hálózatot. A fotók, hangüzenetek és fájlok titkosítva várnak ezen az eszközön.",
+  "waiting.none": "Minden el lett küldve.",
+  "waiting.clock": "Várakozik",
   "connection.back": "Csatlakozva",
   "update.ready": "A frissítés kész",
   "update.restart": "Újraindítás",
@@ -204,6 +210,7 @@ export const hu: Translation<typeof en> = {
   "alert.newMessage": "Új üzenet",
   "alert.mentioned": "{name} megemlítette Önt ebben: {chat}",
   "alert.fromSender": "{name}: {text}", // en
+  "alert.forAccount": "{title} · {account}", // en
   "refreshed": "Naprakész",
   "search.archived": "Archivált csevegések keresése",
   "search.messages": "Üzenetek",
@@ -341,11 +348,4 @@ export const hu: Translation<typeof en> = {
   "labels.none": "Még nincsenek címkéi. Készítsen egyet, majd tegye rá erre a csevegésre.",
   "labels.new": "Új címke",
   "labels.saved": "Címkék mentve",
-  "alert.forAccount": "{title} · {account}", // en
-  "connection.queued_one": "{count} to send", // en
-  "connection.queued_other": "{count} to send", // en
-  "waiting.title": "Waiting to send", // en
-  "waiting.note": "These go by themselves, in this order, as soon as Parley can reach the network. Photos, voice messages and files wait sealed on this device.", // en
-  "waiting.none": "Everything has been sent.", // en
-  "waiting.clock": "Waiting", // en
 };

@@ -13,18 +13,19 @@ export const mk: Translation<typeof en> = {
   "memberAdmin": "{name}, администратор",
   "members_one": "{count} член",
   "members_other": "{count} членови",
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "membersSeeAll_one": "Види ги сите {count}",
+  "membersSeeAll_other": "Види ги сите {count}",
+  "membersSeeAllHint": "Пребарувајте по име или корисничко име",
+  "membersSearch": "Пребарај членови",
+  "membersNoMatch": "Ниту еден член не одговара на „{query}“",
+  "membersFound_one": "Најден е {count} член",
+  "membersFound_other": "Најдени се {count} членови",
   "subtitle.group_one": "Група · {count} член",
   "subtitle.group_other": "Група · {count} членови",
   "subtitle.channel_one": "Канал · {count} член",
   "subtitle.channel_other": "Канал · {count} членови",
   "partOf": "Дел од {name}",
+  "channelMembersHidden": "Во известувањата на заедницата членовите ги гледаат само нејзините администратори, а кој друг е во неа гледаат само администраторите.",
   "editName": "Уреди име на група",
   "editDescription": "Уреди опис на група",
   "description.add": "Додај опис на група",
@@ -362,6 +363,9 @@ export const mk: Translation<typeof en> = {
   "common.withMore_other": "{names} +{count}", // en
   "encryption.groupReactions": "Реакции",
   "encryption.groupOpen": "Сè уште не се шифрирани од крај до крај: фотографијата на групата, кој е во групата и кои се нејзините администратори, и кои пораки се закачени (не и што пишува во нив).",
+  "encryption.groupStillOpen": "Не е шифрирано од крај до крај: кој е во групата и кои се нејзините администратори, што му треба на серверот за да ги доставува пораките. Фотографија на групата поставена пред да се шифрираат фотографиите останува каква што била додека некој не ја промени.",
+  "encryption.groupPhoto": "Фотографијата на групата",
+  "encryption.groupPins": "Кои пораки се закачени и ознаките на членовите",
   "encryption.tabCode": "Код",
   "encryption.tabScan": "Скенирање",
   "encryption.qrLabel": "Вашиот безбеден број со {name}, како QR код",
@@ -424,8 +428,4 @@ export const mk: Translation<typeof en> = {
   "business.item.open": "Отвори: {name}",
   "business.labels": "Ознаки",
   "business.labelsNone": "Нема",
-  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
-  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
-  "encryption.groupPhoto": "The group’s photo", // en
-  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

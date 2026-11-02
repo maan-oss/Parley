@@ -81,6 +81,8 @@ export const sv: Translation<typeof en> = {
   "notice.left": "{name} lämnade",
   "notice.hand": "{name} räckte upp handen",
   "notice.mutedYou": "{name} stängde av ert ljud",
+  "notice.loweredYou": "{name} sänkte er hand",
+  "notice.loweredYouLine": "Er hand sänktes",
   "tile.mute": "Stäng av ljudet för {name}",
   "tile.message": "Skicka meddelande till {name}",
   "participants.open": "Deltagare",
@@ -187,6 +189,24 @@ export const sv: Translation<typeof en> = {
   "request.approveName": "Släpp in {name}",
   "request.denyName": "Släpp inte in {name}",
   "request.approveAll": "Godkänn alla",
+  "request.admitAll_one": "Släpp in {count}",
+  "request.admitAll_other": "Släpp in alla {count}",
+  "request.admitted_one": "Släppte in {count} person",
+  "request.admitted_other": "Släppte in {count} personer",
+  "lock.title": "Lås det här samtalet",
+  "lock.sub": "Ingen ny kan gå med eller be om att få gå med. De som väntar kan fortfarande släppas in.",
+  "lock.on": "Samtalet är låst",
+  "lock.onLine": "Ingen ny kan gå med",
+  "lock.unlock": "Lås upp",
+  "lock.done": "Samtalet är låst. Ingen ny kan gå med.",
+  "lock.undone": "Samtalet är upplåst",
+  "guestCheck.open": "Kontrollera namn",
+  "guestCheck.openName": "Kontrollera namnet på {name}",
+  "guestCheck.title": "Kontrollera {name}",
+  "guestCheck.typed": "Namnet de skrev",
+  "guestCheck.none": "Gäster har inget Parley-konto, så ingen har kontrollerat det här namnet. Släpp in dem om ni vet vilka de är.",
+  "guestCheck.lookalike": "Det här liknar {contact}, någon ni känner på Parley. Den personen skulle gå med via sitt eget konto, inte som gäst. Fråga personen innan ni släpper in den här personen.",
+  "guestCheck.mixed": "Det här namnet blandar bokstäver från olika alfabet, vilket kan få ett namn att se ut som ett annat.",
   "request.more_one": "{count} till väntar",
   "request.more_other": "{count} till väntar",
   "participants.waiting": "Väntar på att ansluta",
@@ -260,6 +280,7 @@ export const sv: Translation<typeof en> = {
   "control.speakerOn": "Slå på högtalaren",
   "control.speakerOff": "Stäng av högtalaren",
   "control.pip": "Bild-i-bild",
+  "pip.close": "Stäng bild-i-bild",
   "control.shareScreen": "Dela skärm",
   "control.stopSharing": "Sluta dela",
   "control.cancel": "Avbryt samtalet",
@@ -290,6 +311,43 @@ export const sv: Translation<typeof en> = {
   "link.voiceTitle": "Länk till röstsamtal",
   "link.explain_one": "Alla som är inloggade på Parley och har länken kan delta i samtalet, upp till {count} person åt gången. Den fungerar i 24 timmar, eller tills ni återkallar den.",
   "link.explain_other": "Alla som är inloggade på Parley och har länken kan delta i samtalet, upp till {count} personer åt gången. Den fungerar i 24 timmar, eller tills ni återkallar den.",
+  "link.explainChoose_one": "Alla med länken kan gå med i samtalet, högst {count} person åt gången. Länken fungerar så länge ni väljer, eller tills ni återkallar den.",
+  "link.explainChoose_other": "Alla med länken kan gå med i samtalet, högst {count} personer åt gången. Länken fungerar så länge ni väljer, eller tills ni återkallar den.",
+  "link.lasts": "Fungerar i",
+  "link.lastsDay": "1 dag",
+  "link.lastsWeek": "1 vecka",
+  "link.lastsUntil": "Till ett datum",
+  "link.lastsScheduled": "Länken fungerar till några timmar efter samtalet, oavsett vad ni väljer.",
+  "link.schedule": "Schemalägg samtalet",
+  "link.scheduleSub": "Ange när det börjar. Ni får en påminnelse, och alla med länken kan lägga till det i sin kalender.",
+  "link.remindLabel": "Påminn mig",
+  "link.startPast": "Den tiden har passerat. Välj en senare.",
+  "link.createScheduled": "Skapa schemalagd länk",
+  "link.statusStopped": "Har gått ut. Länken fungerar inte längre.",
+  "link.statusWorksOn_one": "Fungerar till {date}, {time}, högst {count} person",
+  "link.statusWorksOn_other": "Fungerar till {date}, {time}, högst {count} personer",
+  "link.detailWorksOn": "fungerar till {date}",
+  "link.detailStarts": "börjar {when}",
+  "link.startsAt": "Samtalet börjar",
+  "link.startedAt": "Samtalet började",
+  "link.calendarVideo": "Parley videosamtal med {name}",
+  "link.calendarVoice": "Parley röstsamtal med {name}",
+  "link.calendarVideoMine": "Parley videosamtal",
+  "link.calendarVoiceMine": "Parley röstsamtal",
+  "link.calendarNote": "Gå med via samtalslänken när det är dags.",
+  "link.calendarPrivacy": "”Lägg till i kalender” skickar samtalets tid, och dess länk om den här enheten har den, till den kalender ni väljer. Påminnelsen stannar i Parley, krypterad för era egna enheter.",
+  "link.remindVideo": "{name}s videosamtal",
+  "link.remindVoice": "{name}s röstsamtal",
+  "link.remindMineVideo": "Ert videosamtal",
+  "link.remindMineVoice": "Ert röstsamtal",
+  "lobby.noteVoiceOn": "Ni går med med mikrofonen på. Länken fungerar till {date}, {time}.",
+  "lobby.noteVideoOn": "Ni går med med mikrofonen och kameran på. Länken fungerar till {date}, {time}.",
+  "lobby.expiredAny": "Den här länken fungerar inte längre. Be {name} om en ny.",
+  "lobby.expiredAnyAnon": "Den här länken fungerar inte längre. Be den som skickade den om en ny.",
+  "lobby.startsTitle": "Samtalet börjar",
+  "lobby.startsSoon": "Ni kan gå med nu och vänta på de andra.",
+  "lobby.locked": "{name} har låst det här samtalet. Ingen ny kan gå med just nu.",
+  "lobby.joinNow": "Gå med nu",
   "link.create": "Skapa länk",
   "link.creating": "Skapar…",
   "link.copied": "Länken kopierades",
@@ -539,62 +597,4 @@ export const sv: Translation<typeof en> = {
   "native.ongoingVoice": "Pågående röstsamtal",
   "native.ongoingVideo": "Pågående videosamtal",
   "native.channel": "Pågående samtal",
-  "notice.loweredYou": "{name} lowered your hand", // en
-  "notice.loweredYouLine": "Lowered your hand", // en
-  "request.admitAll_one": "Let {count} in", // en
-  "request.admitAll_other": "Let all {count} in", // en
-  "request.admitted_one": "Let {count} person in", // en
-  "request.admitted_other": "Let {count} people in", // en
-  "lock.title": "Lock this call", // en
-  "lock.sub": "Nobody new can join or ask to join. People waiting can still be let in.", // en
-  "lock.on": "Call locked", // en
-  "lock.onLine": "Nobody new can join", // en
-  "lock.unlock": "Unlock", // en
-  "lock.done": "Call locked. Nobody new can join.", // en
-  "lock.undone": "Call unlocked", // en
-  "guestCheck.open": "Check name", // en
-  "guestCheck.openName": "Check {name}’s name", // en
-  "guestCheck.title": "Check {name}", // en
-  "guestCheck.typed": "Name they typed", // en
-  "guestCheck.none": "Guests have no Parley account, so nobody has checked this name. Let them in if you know who they are.", // en
-  "guestCheck.lookalike": "This looks like {contact}, someone you know on Parley. They would join with their own account, not as a guest. Check with them before you let this person in.", // en
-  "guestCheck.mixed": "This name mixes letters from different alphabets, which can make one name look like another.", // en
-  "link.explainChoose_one": "Anyone who has the link can join the call, up to {count} person at a time. It works for as long as you choose, or until you revoke it.", // en
-  "link.explainChoose_other": "Anyone who has the link can join the call, up to {count} people at a time. It works for as long as you choose, or until you revoke it.", // en
-  "link.lasts": "Works for", // en
-  "link.lastsDay": "1 day", // en
-  "link.lastsWeek": "1 week", // en
-  "link.lastsUntil": "Until a date", // en
-  "link.lastsScheduled": "It keeps working until a few hours after the call, whatever you pick.", // en
-  "link.schedule": "Schedule the call", // en
-  "link.scheduleSub": "Set when it starts. You get a reminder, and anyone with the link can add it to their calendar.", // en
-  "link.remindLabel": "Remind me", // en
-  "link.startPast": "That time has passed. Pick a later one.", // en
-  "link.createScheduled": "Create scheduled link", // en
-  "link.statusStopped": "Expired. It doesn’t work anymore.", // en
-  "link.statusWorksOn_one": "Works until {date}, {time}, up to {count} person", // en
-  "link.statusWorksOn_other": "Works until {date}, {time}, up to {count} people", // en
-  "link.detailWorksOn": "works until {date}", // en
-  "link.detailStarts": "starts {when}", // en
-  "link.startsAt": "Call starts", // en
-  "link.startedAt": "Call started", // en
-  "link.calendarVideo": "Parley video call with {name}", // en
-  "link.calendarVoice": "Parley voice call with {name}", // en
-  "link.calendarVideoMine": "Parley video call", // en
-  "link.calendarVoiceMine": "Parley voice call", // en
-  "link.calendarNote": "Join from the call link when it’s time.", // en
-  "link.calendarPrivacy": "Add to calendar sends the call’s time, and its link when this device has it, to the calendar you pick. The reminder stays in Parley, sealed for your own devices.", // en
-  "link.remindVideo": "{name}’s video call", // en
-  "link.remindVoice": "{name}’s voice call", // en
-  "link.remindMineVideo": "Your video call", // en
-  "link.remindMineVoice": "Your voice call", // en
-  "lobby.noteVoiceOn": "You’ll join with your microphone on. The link works until {date}, {time}.", // en
-  "lobby.noteVideoOn": "You’ll join with your microphone and camera on. The link works until {date}, {time}.", // en
-  "lobby.expiredAny": "This link has stopped working. Ask {name} for a new one.", // en
-  "lobby.expiredAnyAnon": "This link has stopped working. Ask whoever sent it for a new one.", // en
-  "lobby.startsTitle": "Call starts", // en
-  "lobby.startsSoon": "You can join now and wait for the others.", // en
-  "lobby.locked": "{name} has locked this call. Nobody new can join right now.", // en
-  "lobby.joinNow": "Join now", // en
-  "pip.close": "Close picture in picture", // en
 };

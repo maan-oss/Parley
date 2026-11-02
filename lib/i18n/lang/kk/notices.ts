@@ -9,6 +9,10 @@ export const kk: Translation<typeof en> = {
   "addedYouTo": "{who} сізді қосты",
   "joinedByLink": "{who} шақыру сілтемесі арқылы қосылды",
   "joinedByLinkYou": "Сіз шақыру сілтемесі арқылы қостыңыз",
+  "communityAdded": "{who} бұл топты “{name}” қауымдастығына қосты",
+  "communityAddedYou": "Сіз бұл топты “{name}” қауымдастығына қостыңыз",
+  "communityRemoved": "{who} бұл топты “{name}” қауымдастығынан алып тастады",
+  "communityRemovedYou": "Сіз бұл топты “{name}” қауымдастығынан алып тастадыңыз",
   "left": "{who} шықты",
   "leftYou": "Сіз шықтыңыз",
   "removed": "{who} {them} шығарды",
@@ -99,8 +103,4 @@ export const kk: Translation<typeof en> = {
   "family.endKeptTeen": "Сіз бақылауды сақтауды таңдадыңыз, {parent} қолданушысына хабарланды",
   "family.ended": "{teen} қолданушысының аккаунтын бақылау аяқталды. Оның баптауларын енді өзі өзгерте алады.",
   "family.endedTeen": "{parent} қолданушысының бақылауы аяқталды. Баптауларыңызды енді өзіңіз өзгерте аласыз.",
-  "communityAdded": "{who} added this group to the community “{name}”", // en
-  "communityAddedYou": "You added this group to the community “{name}”", // en
-  "communityRemoved": "{who} removed this group from the community “{name}”", // en
-  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

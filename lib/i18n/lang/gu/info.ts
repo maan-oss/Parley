@@ -13,18 +13,19 @@ export const gu: Translation<typeof en> = {
   "memberAdmin": "{name}, એડમિન",
   "members_one": "{count} સભ્ય",
   "members_other": "{count} સભ્યો",
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "membersSeeAll_one": "બધા {count} જુઓ",
+  "membersSeeAll_other": "બધા {count} જુઓ",
+  "membersSeeAllHint": "નામ અથવા યુઝરનેમથી શોધો",
+  "membersSearch": "સભ્યો શોધો",
+  "membersNoMatch": "“{query}” સાથે કોઈ સભ્ય મેળ ખાતો નથી",
+  "membersFound_one": "{count} સભ્ય મળ્યા",
+  "membersFound_other": "{count} સભ્યો મળ્યા",
   "subtitle.group_one": "ગ્રુપ · {count} સભ્ય",
   "subtitle.group_other": "ગ્રુપ · {count} સભ્યો",
   "subtitle.channel_one": "ચૅનલ · {count} સભ્ય",
   "subtitle.channel_other": "ચૅનલ · {count} સભ્યો",
   "partOf": "{name}નો ભાગ",
+  "channelMembersHidden": "કમ્યુનિટીની જાહેરાતોમાં સભ્યો ફક્ત તેના એડમિન જુએ છે, અને અંદર બીજું કોણ છે તે ફક્ત એડમિન જ જોઈ શકે છે.",
   "editName": "ગ્રુપનું નામ બદલો",
   "editDescription": "ગ્રુપનું વર્ણન બદલો",
   "description.add": "ગ્રુપનું વર્ણન ઉમેરો",
@@ -362,6 +363,9 @@ export const gu: Translation<typeof en> = {
   "common.withMore_other": "{names} +{count}", // en
   "encryption.groupReactions": "રિએક્શન",
   "encryption.groupOpen": "હજી એન્ડ-ટુ-એન્ડ એન્ક્રિપ્ટેડ નથી: ગ્રુપ ફોટો, ગ્રુપમાં કોણ છે અને એડમિન કોણ છે, અને કયા મેસેજ પિન છે (તેમાં શું લખ્યું છે તે નહીં).",
+  "encryption.groupStillOpen": "એન્ડ-ટુ-એન્ડ એન્ક્રિપ્ટેડ નથી: ગ્રુપમાં કોણ છે અને તેના એડમિન કોણ છે, જે સર્વરને મેસેજ પહોંચાડવા માટે જોઈએ. ફોટા એન્ક્રિપ્ટ થતા પહેલાં મૂકેલો ગ્રુપ ફોટો કોઈ બદલે નહીં ત્યાં સુધી એવો જ રહે છે.",
+  "encryption.groupPhoto": "ગ્રુપનો ફોટો",
+  "encryption.groupPins": "કયા મેસેજ પિન કરેલા છે, અને સભ્યોના ટૅગ",
   "encryption.tabCode": "કોડ",
   "encryption.tabScan": "સ્કેન",
   "encryption.qrLabel": "{name} સાથેનો તમારો સેફ્ટી નંબર, QR કોડ તરીકે",
@@ -424,8 +428,4 @@ export const gu: Translation<typeof en> = {
   "business.item.open": "{name} ખોલો",
   "business.labels": "લેબલ",
   "business.labelsNone": "કોઈ નહીં",
-  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
-  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
-  "encryption.groupPhoto": "The group’s photo", // en
-  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

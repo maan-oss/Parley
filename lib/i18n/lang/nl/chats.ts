@@ -184,6 +184,12 @@ export const nl: Translation<typeof en> = {
   "nav.newChat": "Een nieuwe chat starten",
   "connection.connecting": "Verbinden…",
   "connection.waiting": "Wachten op netwerk",
+  "connection.queued_one": "{count} te verzenden",
+  "connection.queued_other": "{count} te verzenden",
+  "waiting.title": "Wacht op verzending",
+  "waiting.note": "Deze worden vanzelf in deze volgorde verzonden zodra Parley het netwerk kan bereiken. Foto’s, spraakberichten en bestanden wachten versleuteld op dit apparaat.",
+  "waiting.none": "Alles is verzonden.",
+  "waiting.clock": "Wachten",
   "connection.back": "Verbonden",
   "update.ready": "Update gereed",
   "update.restart": "Herstarten",
@@ -204,6 +210,7 @@ export const nl: Translation<typeof en> = {
   "alert.newMessage": "Nieuw bericht",
   "alert.mentioned": "{name} heeft u genoemd in {chat}",
   "alert.fromSender": "{name}: {text}", // en
+  "alert.forAccount": "{title} · {account}", // en
   "refreshed": "Bijgewerkt",
   "search.archived": "Gearchiveerde chats doorzoeken",
   "search.messages": "Berichten",
@@ -283,7 +290,7 @@ export const nl: Translation<typeof en> = {
   "reminder.setAt": "Herinner mij {when}",
   "reminder.setFor": "Herinnering ingesteld voor {when}",
   "reminder.tomorrowAt": "Morgen, {time}",
-  "reminder.dayAt": "{day}, {time}", // en
+  "reminder.dayAt": "{day} om {time}",
   "reminder.remove": "Herinnering verwijderen",
   "reminder.removed": "Herinnering verwijderd",
   "reminder.badTime": "Kies een tijdstip tussen over een minuut en over een jaar.",
@@ -341,11 +348,4 @@ export const nl: Translation<typeof en> = {
   "labels.none": "U heeft nog geen labels. Maak er een en zet die op deze chat.",
   "labels.new": "Nieuw label",
   "labels.saved": "Labels opgeslagen",
-  "alert.forAccount": "{title} · {account}", // en
-  "connection.queued_one": "{count} to send", // en
-  "connection.queued_other": "{count} to send", // en
-  "waiting.title": "Waiting to send", // en
-  "waiting.note": "These go by themselves, in this order, as soon as Parley can reach the network. Photos, voice messages and files wait sealed on this device.", // en
-  "waiting.none": "Everything has been sent.", // en
-  "waiting.clock": "Waiting", // en
 };

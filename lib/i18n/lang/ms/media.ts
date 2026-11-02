@@ -51,6 +51,10 @@ export const ms: Translation<typeof en> = {
   "videoSend.label": "Hantar video",
   "videoSend.preview": "Video yang anda hantar",
   "videoSend.close": "Jangan hantar video ini",
+  "videoSend.gif": "Hantar sebagai GIF",
+  "videoSend.gifOn": "Dihantar sebagai GIF: tanpa bunyi, berulang",
+  "loadGif": "Muatkan GIF",
+  "openGif": "Buka GIF",
   "editor.originalNoEdits": "“Hantar yang asal” menghantar foto seperti yang diambil, tanpa suntingan anda.",
   "editor.addText": "Tambah teks",
   "editor.draw": "Lukis",
@@ -332,17 +336,13 @@ export const ms: Translation<typeof en> = {
   "scan.reading": "Membaca teks…",
   "scan.skipReading": "Langkau pembacaan teks",
   "viewer.playMotion": "Mainkan gerakan",
-  "videoSend.gif": "Send as GIF", // en
-  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
-  "loadGif": "Load GIF", // en
-  "openGif": "Open GIF", // en
-  "viewer.saveMenu": "Save", // en
-  "viewer.saveMotionVideo": "Save as video", // en
-  "editor.motionLabel": "Send with motion", // en
-  "editor.motionOn": "Motion", // en
-  "editor.motionStill": "Still", // en
-  "editor.motionOnHint": "The few seconds around the photo go with it. Tap to send the photo only.", // en
-  "editor.motionOffHint": "Only the photo goes. Tap to send its motion too.", // en
-  "editor.coverFrame": "Photo from the motion", // en
-  "editor.coverCamera": "The photo the camera took", // en
+  "viewer.saveMenu": "Simpan",
+  "viewer.saveMotionVideo": "Simpan sebagai video",
+  "editor.motionLabel": "Hantar dengan gerakan",
+  "editor.motionOn": "Gerakan",
+  "editor.motionStill": "Pegun",
+  "editor.motionOnHint": "Beberapa saat di sekitar foto turut dihantar. Ketik untuk menghantar foto sahaja.",
+  "editor.motionOffHint": "Hanya foto yang dihantar. Ketik untuk menghantar gerakannya juga.",
+  "editor.coverFrame": "Foto daripada gerakan",
+  "editor.coverCamera": "Foto yang diambil oleh kamera",
 };

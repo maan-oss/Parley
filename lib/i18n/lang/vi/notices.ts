@@ -9,6 +9,10 @@ export const vi: Translation<typeof en> = {
   "addedYouTo": "{who} đã thêm bạn",
   "joinedByLink": "{who} đã tham gia bằng liên kết mời",
   "joinedByLinkYou": "Bạn đã tham gia bằng liên kết mời",
+  "communityAdded": "{who} đã thêm nhóm này vào cộng đồng “{name}”",
+  "communityAddedYou": "Bạn đã thêm nhóm này vào cộng đồng “{name}”",
+  "communityRemoved": "{who} đã đưa nhóm này ra khỏi cộng đồng “{name}”",
+  "communityRemovedYou": "Bạn đã đưa nhóm này ra khỏi cộng đồng “{name}”",
   "left": "{who} đã rời đi",
   "leftYou": "Bạn đã rời đi",
   "removed": "{who} đã xóa {them}",
@@ -99,8 +103,4 @@ export const vi: Translation<typeof en> = {
   "family.endKeptTeen": "Bạn đã chọn tiếp tục được giám sát và {parent} đã được báo",
   "family.ended": "Việc giám sát tài khoản của {teen} đã kết thúc. Họ có thể tự đổi lại cài đặt của mình.",
   "family.endedTeen": "Việc giám sát bởi {parent} đã kết thúc. Bạn có thể tự đổi lại cài đặt của mình.",
-  "communityAdded": "{who} added this group to the community “{name}”", // en
-  "communityAddedYou": "You added this group to the community “{name}”", // en
-  "communityRemoved": "{who} removed this group from the community “{name}”", // en
-  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

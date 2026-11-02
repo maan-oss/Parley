@@ -16,13 +16,19 @@ export const ga: Translation<typeof en> = {
   "members_two": "{count} bhall",
   "members_few": "{count} bhall",
   "members_many": "{count} mball",
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "membersSeeAll_one": "Féach ar {count}",
+  "membersSeeAll_other": "Féach ar na {count} uile",
+  "membersSeeAll_two": "Féach ar an mbeirt",
+  "membersSeeAll_few": "Féach ar na {count} uile",
+  "membersSeeAll_many": "Féach ar na {count} uile",
+  "membersSeeAllHint": "Cuardaigh de réir ainm nó ainm úsáideora",
+  "membersSearch": "Cuardaigh baill",
+  "membersNoMatch": "Níl aon bhall ag teacht le “{query}”",
+  "membersFound_one": "Aimsíodh {count} ball",
+  "membersFound_other": "Aimsíodh {count} ball",
+  "membersFound_two": "Aimsíodh {count} bhall",
+  "membersFound_few": "Aimsíodh {count} bhall",
+  "membersFound_many": "Aimsíodh {count} mball",
   "subtitle.group_one": "Grúpa · {count} ball",
   "subtitle.group_other": "Grúpa · {count} ball",
   "subtitle.group_two": "Grúpa · {count} bhall",
@@ -34,6 +40,7 @@ export const ga: Translation<typeof en> = {
   "subtitle.channel_few": "Cainéal · {count} bhall",
   "subtitle.channel_many": "Cainéal · {count} mball",
   "partOf": "Cuid de {name}",
+  "channelMembersHidden": "I bhfógairtí pobail, ní fheiceann baill ach a riarthóirí, agus ní fheiceann ach na riarthóirí cé eile atá ann.",
   "editName": "Cuir ainm an ghrúpa in eagar",
   "editDescription": "Cuir cur síos an ghrúpa in eagar",
   "description.add": "Cuir cur síos an ghrúpa leis",
@@ -389,6 +396,9 @@ export const ga: Translation<typeof en> = {
   "common.withMore_many": "{names} +{count}",
   "encryption.groupReactions": "Frithghníomhartha",
   "encryption.groupOpen": "Níl sé criptithe ó cheann go ceann go fóill: grianghraf an ghrúpa, cé atá sa ghrúpa agus cé hiad na riarthóirí, agus cé na teachtaireachtaí atá greamaithe (ní an méid atá iontu).",
+  "encryption.groupStillOpen": "Níl sé criptithe ó cheann go ceann: cé atá sa ghrúpa agus cé hiad a riarthóirí, rud a theastaíonn ón bhfreastalaí chun teachtaireachtaí a sheachadadh. Fanann grianghraf grúpa a socraíodh sula raibh grianghraif criptithe mar a bhí go dtí go n-athraíonn duine éigin é.",
+  "encryption.groupPhoto": "Grianghraf an ghrúpa",
+  "encryption.groupPins": "Na teachtaireachtaí atá greamaithe, agus clibeanna baill",
   "encryption.tabCode": "Cód",
   "encryption.tabScan": "Scan", // en
   "encryption.qrLabel": "Do uimhir shábháilteachta le {name}, mar chód QR",
@@ -454,8 +464,4 @@ export const ga: Translation<typeof en> = {
   "business.item.open": "Oscail {name}",
   "business.labels": "Lipéid",
   "business.labelsNone": "Ceann ar bith",
-  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
-  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
-  "encryption.groupPhoto": "The group’s photo", // en
-  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

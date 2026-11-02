@@ -189,6 +189,13 @@ export const lv: Translation<typeof en> = {
   "nav.newChat": "Sākt jaunu tērzēšanu",
   "connection.connecting": "Savienojas…",
   "connection.waiting": "Gaida tīklu",
+  "connection.queued_one": "{count} gaida nosūtīšanu",
+  "connection.queued_other": "{count} gaida nosūtīšanu",
+  "connection.queued_zero": "{count} gaida nosūtīšanu",
+  "waiting.title": "Gaida nosūtīšanu",
+  "waiting.note": "Tās aizies pašas, šādā secībā, tiklīdz Parley sasniegs tīklu. Fotoattēli, balss ziņas un faili gaida šifrēti šajā ierīcē.",
+  "waiting.none": "Viss ir nosūtīts.",
+  "waiting.clock": "Gaida",
   "connection.back": "Savienots",
   "update.ready": "Atjauninājums ir gatavs",
   "update.restart": "Restartēt",
@@ -210,6 +217,7 @@ export const lv: Translation<typeof en> = {
   "alert.newMessage": "Jauna ziņa",
   "alert.mentioned": "{name} jūs pieminēja tērzēšanā {chat}",
   "alert.fromSender": "{name}: {text}", // en
+  "alert.forAccount": "{title} · {account}", // en
   "refreshed": "Atjaunināts",
   "search.archived": "Meklēt arhivētajās tērzēšanās",
   "search.messages": "Ziņas",
@@ -356,11 +364,4 @@ export const lv: Translation<typeof en> = {
   "labels.none": "Jums vēl nav etiķešu. Izveidojiet vienu un piešķiriet to šai tērzēšanai.",
   "labels.new": "Jauna etiķete",
   "labels.saved": "Etiķetes saglabātas",
-  "alert.forAccount": "{title} · {account}", // en
-  "connection.queued_one": "{count} to send", // en
-  "connection.queued_other": "{count} to send", // en
-  "waiting.title": "Waiting to send", // en
-  "waiting.note": "These go by themselves, in this order, as soon as Parley can reach the network. Photos, voice messages and files wait sealed on this device.", // en
-  "waiting.none": "Everything has been sent.", // en
-  "waiting.clock": "Waiting", // en
 };

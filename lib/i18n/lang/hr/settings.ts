@@ -228,6 +228,35 @@ export const hr: Translation<typeof en> = {
   "home.signingOut": "Odjava…",
   "home.signOutTitle": "Odjaviti se s Parleyja?",
   "home.signOutBody": "Ovaj preglednik će zaboraviti vaše razgovore i ključeve. Ponovo se možete prijaviti kad god želite.",
+  "home.signOutBodyOthers": "Ovaj uređaj zaboravlja razgovore i ključeve ovog računa. Vaši drugi računi ovdje ostaju prijavljeni.",
+  "accounts.title": "Računi",
+  "accounts.switch": "Promijeni račun",
+  "accounts.switchTo": "Prijeđi na ovaj račun",
+  "accounts.add": "Dodaj račun",
+  "accounts.addSub": "Prijavite se ili izradite novi. Do {max} na ovom uređaju, a ovaj ostaje prijavljen.",
+  "accounts.addTitle": "Dodaj račun",
+  "accounts.inUse": "U upotrebi",
+  "accounts.unread_one": "{count} nepročitana poruka",
+  "accounts.unread_other": "{count} nepročitanih poruka",
+  "accounts.unread_few": "{count} nepročitane poruke",
+  "accounts.othersUnread_one": "{count} nepročitana poruka na vašim drugim računima",
+  "accounts.othersUnread_other": "{count} nepročitanih poruka na vašim drugim računima",
+  "accounts.othersUnread_few": "{count} nepročitane poruke na vašim drugim računima",
+  "accounts.more": "Više za: {name}",
+  "accounts.remove": "Ukloni s ovog uređaja",
+  "accounts.removeTitle": "Ukloniti račun {name} s ovog uređaja?",
+  "accounts.removeBody": "Ovaj uređaj zaboravlja razgovore, ključeve i zaključavanje aplikacije za ovaj račun, a njegove obavijesti ovdje prestaju. Ništa se ne mijenja na vašim drugim uređajima, a račun možete ponovo dodati kad god želite.",
+  "accounts.removeAction": "Ukloni",
+  "accounts.removed": "Račun {name} uklonjen je s ovog uređaja",
+  "accounts.signOutAll": "Odjava sa svih računa",
+  "accounts.signOutAllTitle": "Odjaviti se sa svih računa?",
+  "accounts.signOutAllBody": "Ovaj uređaj zaboravlja razgovore i ključeve svakog računa. Ponovo se možete prijaviti kad god želite.",
+  "accounts.signOutAllAction": "Odjavi sve",
+  "accounts.note": "Obavijesti i dalje stižu sa svakog računa, svaki je naveden imenom. Svaki račun ovdje čuva vlastite razgovore, ključeve, medije i zaključavanje aplikacije.",
+  "accounts.holdPhone": "Dodirnite i držite Postavke na traci kartica da biste u bilo kojem trenutku prešli na drugi račun.",
+  "accounts.holdDesktop": "Desnom tipkom miša kliknite svoju fotografiju na bočnoj traci da biste u bilo kojem trenutku prešli na drugi račun.",
+  "accounts.switching": "Prelazak na račun {name}",
+  "accounts.inCall": "Završite poziv prije promjene računa.",
   "home.signOutAction": "Odjavi se",
   "home.signedInAs": "Prijavljeni ste kao {handle}",
   "account.photoUpdated": "Profilna fotografija je ažurirana",
@@ -240,6 +269,7 @@ export const hr: Translation<typeof en> = {
   "profile.editName": "Uredi ime",
   "profile.editAbout": "Uredi opis",
   "profile.addAbout": "Dodajte redak o sebi",
+  "profile.sealedNote": "Vaš redak „O meni“, fotografija i naslovna slika šifrirani su od kraja do kraja. Mogu ih vidjeti samo osobe koje dopuštaju vaše postavke privatnosti.",
   "profile.hint": "Dodirnite svoje ime, redak ili baner da biste ih promijenili.",
   "profile.bannerUpdated": "Baner je ažuriran",
   "profile.bannerRemoved": "Baner je uklonjen",
@@ -581,7 +611,7 @@ export const hr: Translation<typeof en> = {
   "storage.resetUsage": "Resetiraj statistiku",
   "storage.power": "Štednja energije",
   "storage.powerOff": "Isključeno",
-  "storage.powerOn": "On", // en
+  "storage.powerOn": "Uključeno",
   "storage.powerAuto": "Automatski",
   "storage.powerNote": "Zaustavlja većinu pokreta i slika kako bi Parley trošio manje baterije.",
   "storage.powerAutoNote": "Uključuje se samo kad je baterija ispod {percent} i ne puni se.",
@@ -592,6 +622,8 @@ export const hr: Translation<typeof en> = {
   "a11y.reduceMotionSub": "Isključi većinu animacija",
   "a11y.highContrast": "Visoki kontrast",
   "a11y.highContrastSub": "Jači obrubi i tekst",
+  "a11y.haptics": "Haptika",
+  "a11y.hapticsSub": "Dodiri koje osjećate dok birate, šaljete i snimate. Smanjivanje animacija ih ne isključuje.",
   "a11y.textSize": "Veličina teksta",
   "a11y.sizeDefault": "Zadano",
   "a11y.sizeLarger": "Veće",
@@ -835,10 +867,13 @@ export const hr: Translation<typeof en> = {
   "appearance.scheduleOff": "Prati vaš telefon",
   "appearance.darkHours": "Tamna između",
   "appearance.darkFrom": "Od",
-  "appearance.darkTo": "To", // en
+  "appearance.darkTo": "Do",
   "appearance.black": "Potpuno crna",
   "appearance.blackSub": "Prava crna noću, ugodnija za OLED zaslone",
   "security.notifyOn": "Primite obavijest na svojim drugim uređajima kad se vaš račun prijavi negdje novo.",
+  "security.hold": "Zadrži poruke pri novom sigurnosnom broju",
+  "security.holdSub": "Kad kontakt koji ste provjerili dobije novi sigurnosni broj, poruke njemu čekaju dok ga ne provjerite.",
+  "security.holdNote": "Sigurnosni broj mijenja se kad se netko prijavi na novom telefonu ili pregledniku. Obično je to sve, ali zadržavanje poruka daje vam sigurnost.",
   "security.alertTitle": "Nova prijava na vaš račun",
   "security.alertBody": "{device}. Ako to niste bili vi, odjavite ga u Postavke → Povezani uređaji.",
   "security.directoryTitle": "Ključ koji ne poznajete naveden je za vaš račun",
@@ -863,6 +898,12 @@ export const hr: Translation<typeof en> = {
   "strict.lineLinks": "No link previews, so no page is opened for a link",
   "strict.lineAlerts": "Sigurnosne obavijesti ostaju uključene",
   "strict.lineMedia": "Mediji od nepoznatih osoba čekaju dok ih ne dodirnete",
+  "strict.lineVerified": "Poruke provjerenom kontaktu čekaju ako se njegov sigurnosni broj promijeni",
+  "strict.lineTwoStepOn": "Dvostupanjska provjera je uključena",
+  "strict.lineTwoStepOff": "Dvostupanjska provjera zahtijeva aplikaciju za autentifikaciju",
+  "strict.setUpTwoStep": "Postavi",
+  "strict.twoStepMissing": "Postavite dvostupanjsku provjeru da biste dovršili strogi način.",
+  "strict.heldShortOn": "Uključeno dok je strogi način uključen",
   "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
   "strict.turnOn": "Uključi",
   "strict.turnedOn": "Strogi način je uključen",
@@ -941,6 +982,7 @@ export const hr: Translation<typeof en> = {
   "family.teen.groups": "Tko vas može dodati u grupe",
   "family.teen.channels": "Kanali",
   "family.teen.meet": "Upoznavanje ljudi",
+  "family.teen.accounts": "Drugi računi na ovom uređaju",
   "family.teen.profile": "Tko vidi vaš status, fotografiju, opis i zadnji put viđen",
   "family.teen.quiet": "Tihi sati",
   "family.teen.media": "Mediji od osoba koje nisu vaši kontakti",
@@ -973,7 +1015,7 @@ export const hr: Translation<typeof en> = {
   "family.teen.endingSub": "Ili ranije, ako se {name} složi.",
   "family.teen.keep": "Zadrži nadzor",
   "family.teen.kept": "Nadzor ostaje uključen. Osoba {name} je obaviještena.",
-  "family.on": "On", // en
+  "family.on": "Uključeno",
   "family.off": "Isključeno",
   "family.quiet.span": "Od {from} do {to}",
   "family.setBy": "Postavio/postavila {name}",
@@ -1000,6 +1042,8 @@ export const hr: Translation<typeof en> = {
   "family.parent.channelsSub": "Praćenje javnih kanala",
   "family.parent.meet": "Upoznavanje ljudi",
   "family.parent.meetSub": "Pronalazak nepoznatih osoba i mogućnost da ih nepoznate osobe pronađu",
+  "family.parent.accounts": "Drugi računi",
+  "family.parent.accountsSub": "Dodavanje još jednog Parley računa na njihovu telefonu ili pregledniku",
   "family.parent.profile": "Tko vidi status, fotografiju, opis i zadnji put viđen",
   "family.parent.profileContacts": "Samo kontakti",
   "family.parent.profileContactsSub": "Svi ostali vide samo ime",
@@ -1009,7 +1053,7 @@ export const hr: Translation<typeof en> = {
   "family.parent.quiet": "Tihi sati",
   "family.parent.quietSub": "Bez upozorenja na telefonu osobe {name} između ovih vremena. Vaši pozivi i dalje zvone.",
   "family.parent.quietFrom": "Od",
-  "family.parent.quietTo": "To", // en
+  "family.parent.quietTo": "Do",
   "family.parent.quietNote": "Prema satu osobe {name}, gdje god se nalazi.",
   "family.parent.media": "Mediji od nepoznatih osoba",
   "family.parent.mediaSub": "Fotografije, videozapisi i datoteke od osoba koje nisu kontakti osobe {name} čekaju dodir. Uvijek uključeno.",
@@ -1176,46 +1220,4 @@ export const hr: Translation<typeof en> = {
   "business.items.uploading": "Dodavanje fotografije…",
   "business.items.full": "Vaš je katalog pun (najviše {max} proizvoda). Uklonite jedan da biste dodali drugi.",
   "business.items.photoFailed": "Ta se fotografija nije mogla dodati. Pokušajte s drugom.",
-  "profile.sealedNote": "Your about line, photo and banner are end-to-end encrypted. Only the people your privacy settings allow can see them.", // en
-  "security.hold": "Hold messages on a new safety number", // en
-  "security.holdSub": "When a contact you verified gets a new safety number, messages to them wait until you check it.", // en
-  "security.holdNote": "A safety number changes when someone signs in on a new phone or browser. Usually that’s all it is; holding your messages makes sure.", // en
-  "strict.lineVerified": "Messages to a verified contact wait if their safety number changes", // en
-  "strict.lineTwoStepOn": "Two-step verification is on", // en
-  "strict.lineTwoStepOff": "Two-step verification needs an authenticator app", // en
-  "strict.setUpTwoStep": "Set up", // en
-  "strict.twoStepMissing": "Set up two-step verification to finish strict mode.", // en
-  "strict.heldShortOn": "On while strict mode is on", // en
-  "home.signOutBodyOthers": "This device forgets this account’s chats and keys. Your other accounts here stay signed in.", // en
-  "accounts.title": "Accounts", // en
-  "accounts.switch": "Switch account", // en
-  "accounts.switchTo": "Switch to this account", // en
-  "accounts.add": "Add account", // en
-  "accounts.addSub": "Sign in or create one. Up to {max} on this device, and this one stays signed in.", // en
-  "accounts.addTitle": "Add account", // en
-  "accounts.inUse": "In use", // en
-  "accounts.unread_one": "{count} unread message", // en
-  "accounts.unread_other": "{count} unread messages", // en
-  "accounts.othersUnread_one": "{count} unread message in your other accounts", // en
-  "accounts.othersUnread_other": "{count} unread messages in your other accounts", // en
-  "accounts.more": "More for {name}", // en
-  "accounts.remove": "Remove from this device", // en
-  "accounts.removeTitle": "Remove {name} from this device?", // en
-  "accounts.removeBody": "This device forgets its chats, keys and app lock, and its alerts stop here. Nothing changes on your other devices, and you can add it again any time.", // en
-  "accounts.removeAction": "Remove", // en
-  "accounts.removed": "{name} removed from this device", // en
-  "accounts.signOutAll": "Sign out of all accounts", // en
-  "accounts.signOutAllTitle": "Sign out of all accounts?", // en
-  "accounts.signOutAllBody": "This device forgets every account’s chats and keys. You can sign in again any time.", // en
-  "accounts.signOutAllAction": "Sign out of all", // en
-  "accounts.note": "Alerts keep coming from every account, each one named. Each account keeps its own chats, keys, media and app lock here.", // en
-  "accounts.holdPhone": "Touch and hold Settings in the tab bar to switch at any time.", // en
-  "accounts.holdDesktop": "Right-click your photo in the sidebar to switch at any time.", // en
-  "accounts.switching": "Switching to {name}", // en
-  "accounts.inCall": "End the call before switching accounts.", // en
-  "family.teen.accounts": "Other accounts on this device", // en
-  "family.parent.accounts": "Other accounts", // en
-  "family.parent.accountsSub": "Adding another Parley account on their phone or browser", // en
-  "a11y.haptics": "Haptics", // en
-  "a11y.hapticsSub": "Taps you can feel as you choose, send and record. Reduce motion leaves them on.", // en
 };

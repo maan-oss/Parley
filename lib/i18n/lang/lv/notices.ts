@@ -9,6 +9,10 @@ export const lv: Translation<typeof en> = {
   "addedYouTo": "{who} pievienoja jūs",
   "joinedByLink": "{who} pievienojās, izmantojot uzaicinājuma saiti",
   "joinedByLinkYou": "Jūs pievienojāties, izmantojot uzaicinājuma saiti",
+  "communityAdded": "{who} pievienoja šo grupu kopienai „{name}“",
+  "communityAddedYou": "Jūs pievienojāt šo grupu kopienai „{name}“",
+  "communityRemoved": "{who} noņēma šo grupu no kopienas „{name}“",
+  "communityRemovedYou": "Jūs noņēmāt šo grupu no kopienas „{name}“",
   "left": "{who} izgāja",
   "leftYou": "Jūs izgājāt",
   "removed": "{who} izslēdza: {them}",
@@ -107,8 +111,4 @@ export const lv: Translation<typeof en> = {
   "family.endKeptTeen": "Jūs izvēlējāties saglabāt uzraudzību, un {parent} saņēma paziņojumu",
   "family.ended": "Uzraudzība personai {teen} ir beigusies. Iestatījumus atkal var mainīt pati persona.",
   "family.endedTeen": "Uzraudzība, ko veica {parent}, ir beigusies. Iestatījumus atkal varat mainīt paši.",
-  "communityAdded": "{who} added this group to the community “{name}”", // en
-  "communityAddedYou": "You added this group to the community “{name}”", // en
-  "communityRemoved": "{who} removed this group from the community “{name}”", // en
-  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

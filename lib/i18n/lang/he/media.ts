@@ -51,6 +51,10 @@ export const he: Translation<typeof en> = {
   "videoSend.label": "שלח וידאו",
   "videoSend.preview": "הווידאו שאתה שולח",
   "videoSend.close": "אל תשלח את הווידאו הזה",
+  "videoSend.gif": "שלח כ-GIF",
+  "videoSend.gifOn": "יישלח כ-GIF: בלי קול, בלולאה",
+  "loadGif": "טען GIF",
+  "openGif": "פתח GIF",
   "editor.originalNoEdits": "'שלח את המקור' שולח את התמונה כפי שצולמה, בלי העריכות שלך.",
   "editor.addText": "הוסף טקסט",
   "editor.draw": "ציור",
@@ -334,17 +338,13 @@ export const he: Translation<typeof en> = {
   "scan.reading": "קורא את הטקסט…",
   "scan.skipReading": "דלג על קריאת הטקסט",
   "viewer.playMotion": "הפעל תנועה",
-  "videoSend.gif": "Send as GIF", // en
-  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
-  "loadGif": "Load GIF", // en
-  "openGif": "Open GIF", // en
-  "viewer.saveMenu": "Save", // en
-  "viewer.saveMotionVideo": "Save as video", // en
-  "editor.motionLabel": "Send with motion", // en
-  "editor.motionOn": "Motion", // en
-  "editor.motionStill": "Still", // en
-  "editor.motionOnHint": "The few seconds around the photo go with it. Tap to send the photo only.", // en
-  "editor.motionOffHint": "Only the photo goes. Tap to send its motion too.", // en
-  "editor.coverFrame": "Photo from the motion", // en
-  "editor.coverCamera": "The photo the camera took", // en
+  "viewer.saveMenu": "שמור",
+  "viewer.saveMotionVideo": "שמור כסרטון",
+  "editor.motionLabel": "שלח עם תנועה",
+  "editor.motionOn": "תנועה",
+  "editor.motionStill": "סטטית",
+  "editor.motionOnHint": "כמה שניות מסביב לתמונה נשלחות איתה. הקש כדי לשלוח רק את התמונה.",
+  "editor.motionOffHint": "נשלחת רק התמונה. הקש כדי לשלוח גם את התנועה שלה.",
+  "editor.coverFrame": "תמונה מתוך התנועה",
+  "editor.coverCamera": "התמונה שהמצלמה צילמה",
 };

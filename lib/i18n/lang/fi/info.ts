@@ -13,18 +13,19 @@ export const fi: Translation<typeof en> = {
   "memberAdmin": "{name}, ylläpitäjä",
   "members_one": "{count} jäsen",
   "members_other": "{count} jäsentä",
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "membersSeeAll_one": "Näytä kaikki {count}",
+  "membersSeeAll_other": "Näytä kaikki {count}",
+  "membersSeeAllHint": "Hae nimellä tai käyttäjänimellä",
+  "membersSearch": "Hae jäseniä",
+  "membersNoMatch": "Hakua ”{query}” vastaavaa jäsentä ei löydy",
+  "membersFound_one": "{count} jäsen löytyi",
+  "membersFound_other": "{count} jäsentä löytyi",
   "subtitle.group_one": "Ryhmä · {count} jäsen",
   "subtitle.group_other": "Ryhmä · {count} jäsentä",
   "subtitle.channel_one": "Kanava · {count} jäsen",
   "subtitle.channel_other": "Kanava · {count} jäsentä",
   "partOf": "Osa yhteisöä {name}",
+  "channelMembersHidden": "Yhteisön ilmoituksissa jäsenet näkevät vain sen ylläpitäjät, ja vain ylläpitäjät näkevät, ketkä muut siinä ovat.",
   "editName": "Muokkaa ryhmän nimeä",
   "editDescription": "Muokkaa ryhmän kuvausta",
   "description.add": "Lisää ryhmän kuvaus",
@@ -362,6 +363,9 @@ export const fi: Translation<typeof en> = {
   "common.withMore_other": "{names} +{count}", // en
   "encryption.groupReactions": "Reaktiot",
   "encryption.groupOpen": "Ei vielä salattu päästä päähän: ryhmän kuva, ketkä ovat ryhmässä ja ketkä ovat sen ylläpitäjiä sekä mitkä viestit on kiinnitetty (ei se, mitä ne sanovat).",
+  "encryption.groupStillOpen": "Ei salattu päästä päähän: ketkä ryhmässä ovat ja ketkä sen ylläpitäjiä ovat, sillä palvelin tarvitsee tiedon viestien toimittamiseen. Ennen kuvien salausta asetettu ryhmän kuva pysyy sellaisenaan, kunnes joku vaihtaa sen.",
+  "encryption.groupPhoto": "Ryhmän kuva",
+  "encryption.groupPins": "Mitkä viestit on kiinnitetty, sekä jäsennimikkeet",
   "encryption.tabCode": "Koodi",
   "encryption.tabScan": "Skannaa",
   "encryption.qrLabel": "Turvanumeronne henkilön {name} kanssa QR-koodina",
@@ -424,8 +428,4 @@ export const fi: Translation<typeof en> = {
   "business.item.open": "Avaa {name}",
   "business.labels": "Tunnisteet",
   "business.labelsNone": "Ei yhtään",
-  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
-  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
-  "encryption.groupPhoto": "The group’s photo", // en
-  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

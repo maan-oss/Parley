@@ -13,18 +13,19 @@ export const si: Translation<typeof en> = {
   "memberAdmin": "{name}, පරිපාලක",
   "members_one": "සාමාජිකයින් {count}",
   "members_other": "සාමාජිකයින් {count}",
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "membersSeeAll_one": "සියල්ල බලන්න ({count})",
+  "membersSeeAll_other": "සියල්ල බලන්න ({count})",
+  "membersSeeAllHint": "නමෙන් හෝ පරිශීලක නාමයෙන් සොයන්න",
+  "membersSearch": "සාමාජිකයින් සොයන්න",
+  "membersNoMatch": "“{query}” ට ගැළපෙන සාමාජිකයෙක් නැත",
+  "membersFound_one": "සාමාජිකයින් {count} ක් හමු විය",
+  "membersFound_other": "සාමාජිකයින් {count} ක් හමු විය",
   "subtitle.group_one": "ග්‍රූප් · සාමාජිකයින් {count}",
   "subtitle.group_other": "ග්‍රූප් · සාමාජිකයින් {count}",
   "subtitle.channel_one": "නාලිකාව · සාමාජිකයින් {count}",
   "subtitle.channel_other": "නාලිකාව · සාමාජිකයින් {count}",
   "partOf": "{name} හි කොටසකි",
+  "channelMembersHidden": "ප්‍රජාවක නිවේදනවල සාමාජිකයින්ට පෙනෙන්නේ එහි පරිපාලකයින් පමණි, තවත් කවුරුන් සිටීදැයි පරිපාලකයින්ට පමණක් පෙනේ.",
   "editName": "ග්‍රූප් නම සංස්කරණය කරන්න",
   "editDescription": "ග්‍රූප් විස්තරය සංස්කරණය කරන්න",
   "description.add": "ග්‍රූප් විස්තරයක් එකතු කරන්න",
@@ -362,6 +363,9 @@ export const si: Translation<typeof en> = {
   "common.withMore_other": "{names} +{count}", // en
   "encryption.groupReactions": "ප්‍රතික්‍රියා",
   "encryption.groupOpen": "තවම අන්ත-සිට-අන්ත සංකේතනය කර නැත: ග්‍රූප් ඡායාරූපය, ග්‍රූප් එකේ සිටින්නන් සහ එහි පරිපාලකයින් කවුද යන්න, සහ කුමන පණිවිඩ ඉහළින් තබා ඇත්ද යන්න (ඒවායේ ඇති දේ නොවේ).",
+  "encryption.groupStillOpen": "අගින් අගටම සංකේතනය නොකර ඇත්තේ: ග්‍රූප් එකේ සිටින්නේ කවුද සහ එහි පරිපාලකයින් කවුද යන්න, පණිවිඩ බෙදා හැරීමට සේවාදායකයට මෙය අවශ්‍යයි. ඡායාරූප සංකේතනය කිරීමට පෙර සකසන ලද ග්‍රූප් ඡායාරූපය කවුරුන් හෝ වෙනස් කරන තුරු එලෙසම පවතී.",
+  "encryption.groupPhoto": "ග්‍රූප් එකේ ඡායාරූපය",
+  "encryption.groupPins": "කුමන පණිවිඩ ඉහළින් තබා ඇත්ද, සාමාජික ටැග්",
   "encryption.tabCode": "කේතය",
   "encryption.tabScan": "ස්කෑන් කරන්න",
   "encryption.qrLabel": "{name} සමඟ ඔබේ ආරක්ෂක අංකය, QR කේතයක් ලෙස",
@@ -424,8 +428,4 @@ export const si: Translation<typeof en> = {
   "business.item.open": "{name} විවෘත කරන්න",
   "business.labels": "ලේබල",
   "business.labelsNone": "කිසිවක් නැත",
-  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
-  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
-  "encryption.groupPhoto": "The group’s photo", // en
-  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

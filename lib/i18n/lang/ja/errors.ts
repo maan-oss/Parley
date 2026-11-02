@@ -52,6 +52,9 @@ export const ja: Translation<typeof en> = {
   "meet.translateUnknown": "このメッセージの言語を Parley が判別できませんでした。",
   "meet.translateNotHere": "この端末では、このメッセージの言語はまだ翻訳できません。",
   "network": "問題が起きました。接続を確認して、もう一度お試しください。",
+  "accounts.limit": "この端末にはすでに {max} 個のアカウントがあります。別のアカウントを追加するには、1 つ削除してください。",
+  "accounts.family": "ファミリーのルールにより、この端末ではほかのアカウントを使えません。",
+  "accounts.notHere": "そのアカウントは、この端末ではもうサインインしていません。",
   "auth.nameMissing": "名前を入力してください。",
   "auth.handleInvalid": "ユーザー名には、3〜24 文字の英字、数字、ピリオド、アンダースコアを使ってください。",
   "auth.passwordShort": "パスワードは {min} 文字以上にしてください。",
@@ -127,6 +130,10 @@ export const ja: Translation<typeof en> = {
   "calls.removedFromCall": "この通話から削除されました。",
   "calls.waitApproval": "ホストの承認を待っています。",
   "calls.lobbyFull": "この通話への参加を待っている人が多すぎます。しばらくしてから、もう一度お試しください。",
+  "calls.roomLocked": "ホストがこの通話をロックしました。今は新しい人は参加できません。",
+  "calls.onlyCreatorLocks": "通話をロックできるのは、このリンクを作った人だけです。",
+  "calls.badStart": "現在から 2 年以内の時刻を選んでください。",
+  "calls.badExpiry": "過ぎていない日付を選んでください。",
   "calls.guestSignedIn": "Parley にサインインしています。アカウントで参加してください。",
   "calls.guestName": "参加するには名前を入力してください。",
   "calls.reasonEmpty": "先に通話の用件を話すか入力してください。",
@@ -253,6 +260,13 @@ export const ja: Translation<typeof en> = {
   "media.uploadEmpty": "そのファイルは空です。",
   "media.uploadFailed": "アップロードが完了しませんでした。接続を確認して、もう一度お試しください。",
   "media.uploadCancelled": "アップロードをキャンセルしました。",
+  "media.keptGone": "このファイルはもうこの端末にないため、送信できません。削除してから、もう一度送ってください。",
+  "media.fileOverLimit": "Files up to {gb} GB.", // en
+  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
+  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
+  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
+  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
+  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
   "media.micDenied": "Parley はマイクを使えません。ブラウザーの設定でこのサイトに許可してから、もう一度お試しください。",
   "media.micMissing": "マイクが見つかりませんでした。接続してから、もう一度お試しください。",
   "media.micUnsupported": "このブラウザーではここで録音できません。ボイスメッセージには、安全な（HTTPS）接続が必要です。",
@@ -316,6 +330,12 @@ export const ja: Translation<typeof en> = {
   "community.joinFirst": "先にコミュニティに参加してください。",
   "community.nameMissing": "コミュニティ名を入力してください。",
   "community.gone": "そのコミュニティは、もうありません。",
+  "community.private": "このコミュニティは非公開です。管理者に追加してもらってください。",
+  "community.adminsOnly": "この操作ができるのは、コミュニティの管理者だけです。",
+  "community.groupGone": "そのグループはもう存在しません。",
+  "community.groupAdminOnly": "追加できるのは、自分が管理者のグループです。",
+  "community.inAnother": "そのグループはすでに別のコミュニティに入っています。",
+  "community.groupsFull": "1 つのコミュニティに入れるグループは最大 {max} 個です。",
   "broadcast.cantSave": "そのブロードキャストリストは保存できません。",
   "broadcast.nameMissing": "ブロードキャストリストの名前を入力してください。",
   "broadcast.pickSomeone": "1 人以上を選んでください。",
@@ -433,27 +453,7 @@ export const ja: Translation<typeof en> = {
   "business.labelsTooMany": "ラベルは最大 {max} 個まで作成できます。",
   "business.labelUnavailable": "そのラベルを保存できませんでした。名前を確認してください。",
   "business.quickRepliesInvalid": "クイック返信を保存できませんでした。それぞれに、ほかと重複しないショートカットと本文が必要です。",
-  "calls.roomLocked": "The host has locked this call. Nobody new can join it right now.", // en
-  "calls.onlyCreatorLocks": "Only the person who made this link can lock its call.", // en
-  "calls.badStart": "Pick a time from now on, within two years.", // en
-  "calls.badExpiry": "Pick a date that hasn’t passed.", // en
-  "community.private": "This community is private. Ask one of its admins to add you.", // en
-  "community.adminsOnly": "Only the community’s admins can do that.", // en
-  "community.groupGone": "That group no longer exists.", // en
-  "community.groupAdminOnly": "You can add groups you’re an admin of.", // en
-  "community.inAnother": "That group is already in another community.", // en
-  "community.groupsFull": "A community can hold up to {max} groups.", // en
-  "profile.keyChanged": "Your profile changed on another device just now. Try again.", // en
-  "profile.locked": "This device can’t open your profile yet. Open Parley on one of your other devices, then try again.", // en
-  "e2e.keyHeld": "Waiting: their safety number changed. Check it, or choose Send anyway.", // en
-  "accounts.limit": "This device already has {max} accounts. Remove one to add another.", // en
-  "accounts.family": "Family rules don’t allow other accounts on this device.", // en
-  "accounts.notHere": "That account isn’t signed in on this device any more.", // en
-  "media.keptGone": "This file is no longer on this device, so it can’t be sent. Delete it and send it again.", // en
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "profile.keyChanged": "たった今、別の端末でプロフィールが変更されました。もう一度お試しください。",
+  "profile.locked": "この端末ではまだプロフィールを開けません。ほかの端末のどれかで Parley を開いてから、もう一度お試しください。",
+  "e2e.keyHeld": "待機中：相手の安全番号が変わりました。確認するか、「そのまま送信」を選んでください。",
 };

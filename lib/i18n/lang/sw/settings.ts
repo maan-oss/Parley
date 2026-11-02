@@ -214,6 +214,33 @@ export const sw: Translation<typeof en> = {
   "home.signingOut": "Inatoka…",
   "home.signOutTitle": "Utoke kwenye Parley?",
   "home.signOutBody": "Kivinjari hiki kitasahau mazungumzo yako na funguo zako. Unaweza kuingia tena wakati wowote.",
+  "home.signOutBodyOthers": "Kifaa hiki kinasahau mazungumzo na funguo za akaunti hii. Akaunti zako nyingine zinabaki zimeingia hapa.",
+  "accounts.title": "Akaunti",
+  "accounts.switch": "Badilisha akaunti",
+  "accounts.switchTo": "Badilisha kwenda akaunti hii",
+  "accounts.add": "Ongeza akaunti",
+  "accounts.addSub": "Ingia au unda akaunti. Hadi {max} kwenye kifaa hiki, na hii inabaki imeingia.",
+  "accounts.addTitle": "Ongeza akaunti",
+  "accounts.inUse": "Inatumika",
+  "accounts.unread_one": "Ujumbe {count} ambao haujasomwa",
+  "accounts.unread_other": "Jumbe {count} ambazo hazijasomwa",
+  "accounts.othersUnread_one": "Ujumbe {count} ambao haujasomwa kwenye akaunti zako nyingine",
+  "accounts.othersUnread_other": "Jumbe {count} ambazo hazijasomwa kwenye akaunti zako nyingine",
+  "accounts.more": "Zaidi kwa {name}",
+  "accounts.remove": "Ondoa kwenye kifaa hiki",
+  "accounts.removeTitle": "Uondoe {name} kwenye kifaa hiki?",
+  "accounts.removeBody": "Kifaa hiki kinasahau mazungumzo, funguo na kufuli ya programu ya akaunti hii, na arifa zake zinakoma hapa. Hakuna kinachobadilika kwenye vifaa vyako vingine, na unaweza kuiongeza tena wakati wowote.",
+  "accounts.removeAction": "Ondoa",
+  "accounts.removed": "Imeondolewa kwenye kifaa hiki: {name}",
+  "accounts.signOutAll": "Toka kwenye akaunti zote",
+  "accounts.signOutAllTitle": "Utoke kwenye akaunti zote?",
+  "accounts.signOutAllBody": "Kifaa hiki kinasahau mazungumzo na funguo za kila akaunti. Unaweza kuingia tena wakati wowote.",
+  "accounts.signOutAllAction": "Toka kwenye zote",
+  "accounts.note": "Arifa zinaendelea kuja kutoka kila akaunti, kila moja ikitajwa kwa jina. Kila akaunti inahifadhi mazungumzo, funguo, midia na kufuli ya programu yake hapa.",
+  "accounts.holdPhone": "Gusa na ushikilie Mipangilio kwenye upau wa vichupo ili kubadilisha wakati wowote.",
+  "accounts.holdDesktop": "Bofya kulia picha yako kwenye utepe wa pembeni ili kubadilisha wakati wowote.",
+  "accounts.switching": "Inabadilisha kwenda {name}",
+  "accounts.inCall": "Maliza simu kabla ya kubadilisha akaunti.",
   "home.signOutAction": "Toka",
   "home.signedInAs": "Umeingia kama {handle}",
   "account.photoUpdated": "Picha ya wasifu imesasishwa",
@@ -226,6 +253,7 @@ export const sw: Translation<typeof en> = {
   "profile.editName": "Hariri jina",
   "profile.editAbout": "Hariri kuhusu",
   "profile.addAbout": "Ongeza mstari kukuhusu",
+  "profile.sealedNote": "Maelezo yako, picha na bango vimesimbwa fiche kutoka mwanzo hadi mwisho. Ni watu tu wanaoruhusiwa na mipangilio yako ya faragha wanaoweza kuviona.",
   "profile.hint": "Gusa jina lako, mstari wako au bango lako ili ubadilishe.",
   "profile.bannerUpdated": "Bango limesasishwa",
   "profile.bannerRemoved": "Bango limeondolewa",
@@ -566,7 +594,7 @@ export const sw: Translation<typeof en> = {
   "storage.resetUsage": "Weka upya takwimu",
   "storage.power": "Kuokoa nishati",
   "storage.powerOff": "Imezimwa",
-  "storage.powerOn": "On", // en
+  "storage.powerOn": "Imewashwa",
   "storage.powerAuto": "Kiotomatiki",
   "storage.powerNote": "Inasimamisha mwendo na picha nyingi ili Parley itumie betri kidogo.",
   "storage.powerAutoNote": "Inawaka yenyewe betri ikiwa chini ya {percent} na haichajiwi.",
@@ -577,6 +605,8 @@ export const sw: Translation<typeof en> = {
   "a11y.reduceMotionSub": "Zima uhuishaji mwingi",
   "a11y.highContrast": "Utofautishaji wa juu",
   "a11y.highContrastSub": "Mipaka na maandishi yenye nguvu zaidi",
+  "a11y.haptics": "Mtetemo wa kugusa",
+  "a11y.hapticsSub": "Mitetemo unayoihisi unapochagua, kutuma na kurekodi. Kupunguza mwendo hakuizimi.",
   "a11y.textSize": "Ukubwa wa maandishi",
   "a11y.sizeDefault": "Chaguo-msingi",
   "a11y.sizeLarger": "Kubwa zaidi",
@@ -809,10 +839,13 @@ export const sw: Translation<typeof en> = {
   "appearance.scheduleOff": "Hufuata simu yako",
   "appearance.darkHours": "Giza kati ya",
   "appearance.darkFrom": "Kuanzia",
-  "appearance.darkTo": "To", // en
+  "appearance.darkTo": "Hadi",
   "appearance.black": "Nyeusi kabisa",
   "appearance.blackSub": "Nyeusi halisi usiku, rahisi kwa skrini za OLED",
   "security.notifyOn": "Pata arifa kwenye vifaa vyako vingine akaunti yako inapoingia mahali papya.",
+  "security.hold": "Zuia jumbe nambari ya usalama inapobadilika",
+  "security.holdSub": "Mtu uliyemthibitisha anapopata nambari mpya ya usalama, jumbe kwake zinasubiri hadi uikague.",
+  "security.holdNote": "Nambari ya usalama hubadilika mtu anapoingia kwenye simu au kivinjari kipya. Kwa kawaida ndivyo ilivyo tu; kuzuia jumbe zako kunakuhakikishia.",
   "security.alertTitle": "Kuingia kwingine kwenye akaunti yako",
   "security.alertBody": "{device}. Kama hukuwa wewe, mtoe kwenye Mipangilio → Vifaa vilivyounganishwa.",
   "security.directoryTitle": "Ufunguo usioufahamu umeorodheshwa kwa akaunti yako",
@@ -837,6 +870,12 @@ export const sw: Translation<typeof en> = {
   "strict.lineLinks": "No link previews, so no page is opened for a link",
   "strict.lineAlerts": "Arifa za usalama zinabaki zimewashwa",
   "strict.lineMedia": "Midia kutoka kwa wageni inasubiri ubonyeze",
+  "strict.lineVerified": "Jumbe kwa mtu uliyemthibitisha zinasubiri nambari yake ya usalama ikibadilika",
+  "strict.lineTwoStepOn": "Uthibitishaji wa hatua mbili umewashwa",
+  "strict.lineTwoStepOff": "Uthibitishaji wa hatua mbili unahitaji programu ya uthibitishaji",
+  "strict.setUpTwoStep": "Sanidi",
+  "strict.twoStepMissing": "Sanidi uthibitishaji wa hatua mbili ili kukamilisha hali kali.",
+  "strict.heldShortOn": "Imewashwa wakati hali kali imewashwa",
   "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
   "strict.turnOn": "Washa",
   "strict.turnedOn": "Hali kali imewashwa",
@@ -914,6 +953,7 @@ export const sw: Translation<typeof en> = {
   "family.teen.groups": "Nani anaweza kukuongeza kwenye vikundi",
   "family.teen.channels": "Chaneli",
   "family.teen.meet": "Kutana na watu",
+  "family.teen.accounts": "Akaunti nyingine kwenye kifaa hiki",
   "family.teen.profile": "Nani anaona hali yako, picha, maelezo na mara ya mwisho kuonekana",
   "family.teen.quiet": "Saa za utulivu",
   "family.teen.media": "Midia kutoka kwa watu ambao si anwani zako",
@@ -946,7 +986,7 @@ export const sw: Translation<typeof en> = {
   "family.teen.endingSub": "Au mapema, {name} akikubali.",
   "family.teen.keep": "Endelea na usimamizi",
   "family.teen.kept": "Usimamizi unaendelea. {name} ameambiwa.",
-  "family.on": "On", // en
+  "family.on": "Imewashwa",
   "family.off": "Imezimwa",
   "family.quiet.span": "{from} hadi {to}",
   "family.setBy": "Imewekwa na {name}",
@@ -973,6 +1013,8 @@ export const sw: Translation<typeof en> = {
   "family.parent.channelsSub": "Kufuata chaneli za umma",
   "family.parent.meet": "Kutana na watu",
   "family.parent.meetSub": "Kutafuta watu asiowajua, na kupatikana nao",
+  "family.parent.accounts": "Akaunti nyingine",
+  "family.parent.accountsSub": "Kuongeza akaunti nyingine ya Parley kwenye simu au kivinjari chao",
   "family.parent.profile": "Nani anaona hali, picha, maelezo na mara ya mwisho kuonekana kwake",
   "family.parent.profileContacts": "Anwani pekee",
   "family.parent.profileContactsSub": "Wengine wanaona jina lake tu",
@@ -982,7 +1024,7 @@ export const sw: Translation<typeof en> = {
   "family.parent.quiet": "Saa za utulivu",
   "family.parent.quietSub": "Hakuna arifa kwenye simu ya {name} kati ya nyakati hizi. Simu zako bado zinalia.",
   "family.parent.quietFrom": "Kuanzia",
-  "family.parent.quietTo": "To", // en
+  "family.parent.quietTo": "Hadi",
   "family.parent.quietNote": "Kwa saa ya {name} mwenyewe, popote alipo.",
   "family.parent.media": "Midia kutoka kwa watu asiowajua",
   "family.parent.mediaSub": "Picha, video na faili kutoka kwa watu ambao si anwani za {name} husubiri kubonyezwa. Huwa imewashwa kila wakati.",
@@ -1147,46 +1189,4 @@ export const sw: Translation<typeof en> = {
   "business.items.uploading": "Inaongeza picha…",
   "business.items.full": "Katalogi yako imejaa (bidhaa {max}). Ondoa moja ili kuongeza nyingine.",
   "business.items.photoFailed": "Picha hiyo haikuweza kuongezwa. Jaribu nyingine.",
-  "profile.sealedNote": "Your about line, photo and banner are end-to-end encrypted. Only the people your privacy settings allow can see them.", // en
-  "security.hold": "Hold messages on a new safety number", // en
-  "security.holdSub": "When a contact you verified gets a new safety number, messages to them wait until you check it.", // en
-  "security.holdNote": "A safety number changes when someone signs in on a new phone or browser. Usually that’s all it is; holding your messages makes sure.", // en
-  "strict.lineVerified": "Messages to a verified contact wait if their safety number changes", // en
-  "strict.lineTwoStepOn": "Two-step verification is on", // en
-  "strict.lineTwoStepOff": "Two-step verification needs an authenticator app", // en
-  "strict.setUpTwoStep": "Set up", // en
-  "strict.twoStepMissing": "Set up two-step verification to finish strict mode.", // en
-  "strict.heldShortOn": "On while strict mode is on", // en
-  "home.signOutBodyOthers": "This device forgets this account’s chats and keys. Your other accounts here stay signed in.", // en
-  "accounts.title": "Accounts", // en
-  "accounts.switch": "Switch account", // en
-  "accounts.switchTo": "Switch to this account", // en
-  "accounts.add": "Add account", // en
-  "accounts.addSub": "Sign in or create one. Up to {max} on this device, and this one stays signed in.", // en
-  "accounts.addTitle": "Add account", // en
-  "accounts.inUse": "In use", // en
-  "accounts.unread_one": "{count} unread message", // en
-  "accounts.unread_other": "{count} unread messages", // en
-  "accounts.othersUnread_one": "{count} unread message in your other accounts", // en
-  "accounts.othersUnread_other": "{count} unread messages in your other accounts", // en
-  "accounts.more": "More for {name}", // en
-  "accounts.remove": "Remove from this device", // en
-  "accounts.removeTitle": "Remove {name} from this device?", // en
-  "accounts.removeBody": "This device forgets its chats, keys and app lock, and its alerts stop here. Nothing changes on your other devices, and you can add it again any time.", // en
-  "accounts.removeAction": "Remove", // en
-  "accounts.removed": "{name} removed from this device", // en
-  "accounts.signOutAll": "Sign out of all accounts", // en
-  "accounts.signOutAllTitle": "Sign out of all accounts?", // en
-  "accounts.signOutAllBody": "This device forgets every account’s chats and keys. You can sign in again any time.", // en
-  "accounts.signOutAllAction": "Sign out of all", // en
-  "accounts.note": "Alerts keep coming from every account, each one named. Each account keeps its own chats, keys, media and app lock here.", // en
-  "accounts.holdPhone": "Touch and hold Settings in the tab bar to switch at any time.", // en
-  "accounts.holdDesktop": "Right-click your photo in the sidebar to switch at any time.", // en
-  "accounts.switching": "Switching to {name}", // en
-  "accounts.inCall": "End the call before switching accounts.", // en
-  "family.teen.accounts": "Other accounts on this device", // en
-  "family.parent.accounts": "Other accounts", // en
-  "family.parent.accountsSub": "Adding another Parley account on their phone or browser", // en
-  "a11y.haptics": "Haptics", // en
-  "a11y.hapticsSub": "Taps you can feel as you choose, send and record. Reduce motion leaves them on.", // en
 };

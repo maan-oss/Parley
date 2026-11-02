@@ -52,35 +52,35 @@ export const vi: Translation<typeof en> = {
   "voiceChat.react": "Thả cảm xúc",
   "voiceChat.reactWith": "Thả cảm xúc {emoji}",
   "voiceChat.noMic": "Parley cần micro của bạn để tham gia trò chuyện thoại.",
-  "voiceChat.noMicListen": "Parley couldn’t open your microphone. You’re still listening.", // en
-  "voiceChat.listen": "Listen", // en
-  "voiceChat.listenLabel": "Listen to the voice chat, with your microphone off", // en
-  "voiceChat.listening": "Listening · your microphone is off", // en
-  "voiceChat.admin": "Admin", // en
-  "voiceChat.personLabel": "{name}: what you can do", // en
-  "voiceChat.handPlace": "Hand raised, number {count} in line", // en
-  "voiceChat.handFirst": "Hand raised · next to speak", // en
-  "voiceChat.handLater_one": "Hand raised · {count} person before them", // en
-  "voiceChat.handLater_other": "Hand raised · {count} people before them", // en
-  "voiceChat.canSpeak": "Microphone on", // en
-  "voiceChat.next": "Next to speak", // en
-  "voiceChat.justNow": "Just now", // en
-  "voiceChat.handsUp_one": "{count} hand up", // en
-  "voiceChat.handsUp_other": "{count} hands up", // en
-  "voiceChat.invite": "Invite to speak", // en
-  "voiceChat.inviteName": "Invite {name} to speak", // en
-  "voiceChat.inviteSub": "They’re asked. Their microphone stays off until they choose.", // en
-  "voiceChat.invited": "Asked {name} to speak", // en
-  "voiceChat.lower": "Lower hand", // en
-  "voiceChat.lowerName": "Lower {name}’s hand", // en
-  "voiceChat.askTitle": "{name} invites you to speak", // en
-  "voiceChat.askNotNow": "Not now", // en
-  "voiceChat.askUnmute": "Unmute", // en
-  "voiceChat.captions": "Live captions", // en
-  "voiceChat.captionsOn": "Turn on live captions", // en
-  "voiceChat.captionsOff": "Turn off live captions", // en
-  "voiceChat.captionsPreparing": "Getting captions ready on this device…", // en
-  "voiceChat.captionsWaiting": "What people say will show here.", // en
-  "voiceChat.captionsNote": "Written on this device. The call’s audio isn’t sent anywhere.", // en
-  "voiceChat.captionsUnavailable": "Live captions aren’t available in your language on this device.", // en
+  "voiceChat.noMicListen": "Parley không mở được micro của bạn. Bạn vẫn đang nghe.",
+  "voiceChat.listen": "Nghe",
+  "voiceChat.listenLabel": "Nghe trò chuyện thoại, với micro đang tắt",
+  "voiceChat.listening": "Đang nghe · micro của bạn đang tắt",
+  "voiceChat.admin": "Quản trị viên",
+  "voiceChat.personLabel": "{name}: những gì bạn có thể làm",
+  "voiceChat.handPlace": "Đã giơ tay, thứ {count} trong hàng",
+  "voiceChat.handFirst": "Đã giơ tay · người nói tiếp theo",
+  "voiceChat.handLater_one": "Đã giơ tay · có {count} người trước họ",
+  "voiceChat.handLater_other": "Đã giơ tay · có {count} người trước họ",
+  "voiceChat.canSpeak": "Micro đang bật",
+  "voiceChat.next": "Người nói tiếp theo",
+  "voiceChat.justNow": "Vừa xong",
+  "voiceChat.handsUp_one": "{count} tay đang giơ",
+  "voiceChat.handsUp_other": "{count} tay đang giơ",
+  "voiceChat.invite": "Mời phát biểu",
+  "voiceChat.inviteName": "Mời {name} phát biểu",
+  "voiceChat.inviteSub": "Họ sẽ được hỏi. Micro của họ vẫn tắt cho đến khi họ tự chọn bật.",
+  "voiceChat.invited": "Đã mời {name} phát biểu",
+  "voiceChat.lower": "Hạ tay",
+  "voiceChat.lowerName": "Hạ tay của {name}",
+  "voiceChat.askTitle": "{name} mời bạn phát biểu",
+  "voiceChat.askNotNow": "Để sau",
+  "voiceChat.askUnmute": "Bật tiếng",
+  "voiceChat.captions": "Phụ đề trực tiếp",
+  "voiceChat.captionsOn": "Bật phụ đề trực tiếp",
+  "voiceChat.captionsOff": "Tắt phụ đề trực tiếp",
+  "voiceChat.captionsPreparing": "Đang chuẩn bị phụ đề trên thiết bị này…",
+  "voiceChat.captionsWaiting": "Những gì mọi người nói sẽ hiện ở đây.",
+  "voiceChat.captionsNote": "Được viết ngay trên thiết bị này. Âm thanh cuộc gọi không được gửi đi đâu cả.",
+  "voiceChat.captionsUnavailable": "Phụ đề trực tiếp chưa hỗ trợ ngôn ngữ của bạn trên thiết bị này.",
 };

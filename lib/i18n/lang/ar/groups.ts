@@ -34,6 +34,13 @@ export const ar: Translation<typeof en> = {
   "community.about": "عمّ يدور؟ (اختياري)",
   "community.description": "الوصف",
   "community.note": "ستصبح مشرفه، ولا يمكن النشر في قناة إعلاناته إلا للمشرفين.",
+  "community.listed": "الإدراج في «استكشاف»",
+  "community.listedOff": "خاص. لا ينضم إليه إلا من تضيفهم، واسمه ووصفه مشفّران من طرف إلى طرف.",
+  "community.listedOn": "يمكن لأي شخص العثور عليه والانضمام إليه، لذا فاسمه ووصفه غير مشفّرين.",
+  "community.sealedName": "مجتمع",
+  "community.privateNote": "خاص · مشفّر من طرف إلى طرف",
+  "community.addMembers": "إضافة أعضاء",
+  "community.addMembersSub": "من معلومات الإعلانات",
   "community.create": "إنشاء المجتمع",
   "community.ready": "أصبح {name} جاهزًا",
   "community.yours": "مجتمعاتك",
@@ -68,6 +75,29 @@ export const ar: Translation<typeof en> = {
   "community.leave": "مغادرة",
   "community.leaveTitle": "مغادرة المجتمع",
   "community.join": "الانضمام إلى المجتمع",
+  "community.edit": "تعديل المجتمع",
+  "community.saving": "جارٍ الحفظ…",
+  "community.saved": "تم تحديث المجتمع",
+  "community.noKey": "لا يستطيع هذا الجهاز فتح مفتاح المجتمع بعد. افتح إعلانات المجتمع، ثم حاول مرة أخرى.",
+  "community.manage": "إدارة المجموعات",
+  "community.manageSub": "أضف مجموعات أنت مشرف عليها، أو أزل مجموعات",
+  "community.manageNote": "يرى أعضاء المجموعة سطرًا عند انضمامها إلى المجتمع أو مغادرتها له. أما انضمامهم هم إلى المجتمع فيتم بأنفسهم.",
+  "community.inThis_one": "{count} مجموعة في هذا المجتمع",
+  "community.inThis_other": "{count} مجموعة في هذا المجتمع",
+  "community.inThis_zero": "{count} مجموعة في هذا المجتمع",
+  "community.inThis_two": "مجموعتان في هذا المجتمع",
+  "community.inThis_few": "{count} مجموعات في هذا المجتمع",
+  "community.inThis_many": "{count} مجموعة في هذا المجتمع",
+  "community.yourGroups": "مجموعاتك التي يمكنك إضافتها",
+  "community.noneToAdd": "تظهر هنا المجموعات التي أنت مشرف عليها وليست ضمن أي مجتمع.",
+  "community.add": "إضافة",
+  "community.remove": "إزالة",
+  "community.addName": "إضافة {name} إلى المجتمع",
+  "community.removeName": "إخراج {name} من المجتمع",
+  "community.added": "تمت إضافة {name}",
+  "community.removed": "تمت إزالة {name}",
+  "community.upcoming": "قريبًا في هذا المجتمع",
+  "community.announcementsShort": "الإعلانات",
   "admin.nameRequired": "يجب أن يكون للمجموعة اسم.",
   "admin.editInfo": "تعديل معلومات المجموعة",
   "admin.editInfoText": "تغيير اسم المجموعة ووصفها وصورتها.",
@@ -207,30 +237,4 @@ export const ar: Translation<typeof en> = {
   "safety.stay": "البقاء",
   "safety.quiet": "تبقى رسائلها مخفية ولا تُصدر أي صوت حتى تختار غير ذلك.",
   "safety.left": "غادرت المجموعة",
-  "community.listed": "List in Discover", // en
-  "community.listedOff": "Private. Only people you add can join, and its name and description are end-to-end encrypted.", // en
-  "community.listedOn": "Anyone can find and join it, so its name and description aren’t encrypted.", // en
-  "community.sealedName": "Community", // en
-  "community.privateNote": "Private · end-to-end encrypted", // en
-  "community.addMembers": "Add members", // en
-  "community.addMembersSub": "From the announcements’ info", // en
-  "community.edit": "Edit community", // en
-  "community.saving": "Saving…", // en
-  "community.saved": "Community updated", // en
-  "community.noKey": "This device can’t open the community’s key yet. Open the community’s announcements, then try again.", // en
-  "community.manage": "Manage groups", // en
-  "community.manageSub": "Add groups you’re an admin of, or take groups out", // en
-  "community.manageNote": "A group’s members see a line when it joins or leaves the community. They join the community themselves.", // en
-  "community.inThis_one": "{count} group in this community", // en
-  "community.inThis_other": "{count} groups in this community", // en
-  "community.yourGroups": "Your groups you can add", // en
-  "community.noneToAdd": "Groups you’re an admin of that aren’t in a community show here.", // en
-  "community.add": "Add", // en
-  "community.remove": "Remove", // en
-  "community.addName": "Add {name} to the community", // en
-  "community.removeName": "Take {name} out of the community", // en
-  "community.added": "Added {name}", // en
-  "community.removed": "Took {name} out", // en
-  "community.upcoming": "Coming up in this community", // en
-  "community.announcementsShort": "Announcements", // en
 };

@@ -14,13 +14,17 @@ export const cs: Translation<typeof en> = {
   "members_one": "{count} člen",
   "members_other": "{count} členů",
   "members_few": "{count} členové",
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "membersSeeAll_one": "Zobrazit všechny: {count}",
+  "membersSeeAll_other": "Zobrazit všechny: {count}",
+  "membersSeeAll_few": "Zobrazit všechny: {count}",
+  "membersSeeAll_many": "Zobrazit všechny: {count}",
+  "membersSeeAllHint": "Hledejte podle jména nebo uživatelského jména",
+  "membersSearch": "Hledat členy",
+  "membersNoMatch": "Žádný člen neodpovídá „{query}“",
+  "membersFound_one": "Nalezen {count} člen",
+  "membersFound_other": "Nalezeno {count} členů",
+  "membersFound_few": "Nalezeni {count} členové",
+  "membersFound_many": "Nalezeno {count} člena",
   "subtitle.group_one": "Skupina · {count} člen",
   "subtitle.group_other": "Skupina · {count} členů",
   "subtitle.group_few": "Skupina · {count} členové",
@@ -28,6 +32,7 @@ export const cs: Translation<typeof en> = {
   "subtitle.channel_other": "Kanál · {count} členů",
   "subtitle.channel_few": "Kanál · {count} členové",
   "partOf": "Součást: {name}",
+  "channelMembersHidden": "V oznámeních komunity vidí členové jen její správce a kdo další v ní je, vidí jen správci.",
   "editName": "Upravit název skupiny",
   "editDescription": "Upravit popis skupiny",
   "description.add": "Přidat popis skupiny",
@@ -375,6 +380,9 @@ export const cs: Translation<typeof en> = {
   "common.withMore_many": "{names} +{count}",
   "encryption.groupReactions": "Reakce",
   "encryption.groupOpen": "Zatím nešifrováno end-to-end: fotka skupiny, kdo ve skupině je a kdo jsou její správci, a které zprávy jsou připnuté (ne jejich obsah).",
+  "encryption.groupStillOpen": "Není šifrováno end-to-end: kdo je ve skupině a kdo jsou její správci, což server potřebuje k doručování zpráv. Fotka skupiny nastavená dříve, než se fotky začaly šifrovat, zůstává, jaká byla, dokud ji někdo nezmění.",
+  "encryption.groupPhoto": "Fotka skupiny",
+  "encryption.groupPins": "Které zprávy jsou připnuté a štítky členů",
   "encryption.tabCode": "Kód",
   "encryption.tabScan": "Skenovat",
   "encryption.qrLabel": "Vaše bezpečnostní číslo s {name} jako QR kód",
@@ -439,8 +447,4 @@ export const cs: Translation<typeof en> = {
   "business.item.open": "Otevřít: {name}",
   "business.labels": "Štítky",
   "business.labelsNone": "Žádné",
-  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
-  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
-  "encryption.groupPhoto": "The group’s photo", // en
-  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

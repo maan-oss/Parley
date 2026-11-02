@@ -184,6 +184,12 @@ export const rw: Translation<typeof en> = {
   "nav.newChat": "Tangira ikiganiro gishya",
   "connection.connecting": "Birimo guhuza…",
   "connection.waiting": "Turindiye interineti",
+  "connection.queued_one": "{count} bitegereje koherezwa",
+  "connection.queued_other": "{count} bitegereje koherezwa",
+  "waiting.title": "Bitegereje koherezwa",
+  "waiting.note": "Ibi bizagenda ubwabyo, uko bikurikirana, vuba Parley igeze kuri interineti. Amafoto, ubutumwa bw’amajwi na dosiye bitegereza birinzwe kuri iki gikoresho.",
+  "waiting.none": "Byose byoherejwe.",
+  "waiting.clock": "Bitegereje",
   "connection.back": "Wahuye",
   "update.ready": "Ivugurura ryiteguye",
   "update.restart": "Ongera utangire",
@@ -204,6 +210,7 @@ export const rw: Translation<typeof en> = {
   "alert.newMessage": "Ubutumwa bushya",
   "alert.mentioned": "{name} yakuvuze mu {chat}",
   "alert.fromSender": "{name}: {text}", // en
+  "alert.forAccount": "{title} · {account}", // en
   "refreshed": "Bigezweho",
   "search.archived": "Shakisha mu biganiro biri mu bubiko",
   "search.messages": "Ubutumwa",
@@ -341,11 +348,4 @@ export const rw: Translation<typeof en> = {
   "labels.none": "Nta birango urabona. Kora ikirango, hanyuma ukishyire kuri iki kiganiro.",
   "labels.new": "Ikirango gishya",
   "labels.saved": "Ibirango byabitswe",
-  "alert.forAccount": "{title} · {account}", // en
-  "connection.queued_one": "{count} to send", // en
-  "connection.queued_other": "{count} to send", // en
-  "waiting.title": "Waiting to send", // en
-  "waiting.note": "These go by themselves, in this order, as soon as Parley can reach the network. Photos, voice messages and files wait sealed on this device.", // en
-  "waiting.none": "Everything has been sent.", // en
-  "waiting.clock": "Waiting", // en
 };

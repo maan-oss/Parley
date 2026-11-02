@@ -9,6 +9,10 @@ export const sq: Translation<typeof en> = {
   "addedYouTo": "{who} ju shtoi",
   "joinedByLink": "{who} u bashkua duke përdorur një lidhje ftese",
   "joinedByLinkYou": "Ju u bashkuat duke përdorur një lidhje ftese",
+  "communityAdded": "{who} e shtoi këtë grup në komunitetin “{name}”",
+  "communityAddedYou": "Ju e shtuat këtë grup në komunitetin “{name}”",
+  "communityRemoved": "{who} e hoqi këtë grup nga komuniteti “{name}”",
+  "communityRemovedYou": "Ju e hoqët këtë grup nga komuniteti “{name}”",
   "left": "{who} u largua",
   "leftYou": "Ju u larguat",
   "removed": "{who} hoqi {them}",
@@ -99,8 +103,4 @@ export const sq: Translation<typeof en> = {
   "family.endKeptTeen": "Zgjodhët ta mbani mbikëqyrjen dhe {parent} u njoftua",
   "family.ended": "Mbikëqyrja e llogarisë së {teen} ka mbaruar. Cilësimet mund t’i ndryshojë sërish vetë.",
   "family.endedTeen": "Mbikëqyrja nga {parent} ka mbaruar. Cilësimet tuaja mund t’i ndryshoni sërish vetë.",
-  "communityAdded": "{who} added this group to the community “{name}”", // en
-  "communityAddedYou": "You added this group to the community “{name}”", // en
-  "communityRemoved": "{who} removed this group from the community “{name}”", // en
-  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

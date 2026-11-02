@@ -13,18 +13,19 @@ export const hu: Translation<typeof en> = {
   "memberAdmin": "{name}, adminisztrátor",
   "members_one": "{count} tag",
   "members_other": "{count} tag",
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "membersSeeAll_one": "Az összes megtekintése ({count})",
+  "membersSeeAll_other": "Az összes megtekintése ({count})",
+  "membersSeeAllHint": "Keresés név vagy felhasználónév alapján",
+  "membersSearch": "Tagok keresése",
+  "membersNoMatch": "Egy tag sem egyezik a következővel: „{query}”",
+  "membersFound_one": "{count} tag található",
+  "membersFound_other": "{count} tag található",
   "subtitle.group_one": "Csoport · {count} tag",
   "subtitle.group_other": "Csoport · {count} tag",
   "subtitle.channel_one": "Csatorna · {count} tag",
   "subtitle.channel_other": "Csatorna · {count} tag",
   "partOf": "Része: {name}",
+  "channelMembersHidden": "Egy közösség közleményeiben a tagok csak az adminisztrátorokat látják, és csak az adminisztrátorok látják, ki van még ott.",
   "editName": "Csoportnév szerkesztése",
   "editDescription": "Csoportleírás szerkesztése",
   "description.add": "Csoportleírás hozzáadása",
@@ -362,6 +363,9 @@ export const hu: Translation<typeof en> = {
   "common.withMore_other": "{names} +{count}", // en
   "encryption.groupReactions": "Reakciók",
   "encryption.groupOpen": "Még nincs végpontok közötti titkosítással védve: a csoport fényképe, hogy kik vannak a csoportban és kik az adminisztrátorai, valamint hogy mely üzenetek vannak rögzítve (a tartalmuk nem).",
+  "encryption.groupStillOpen": "Nem végpontok között titkosított: kik vannak a csoportban és kik az adminisztrátorai, amit a szerver az üzenetek kézbesítéséhez használ. A fotók titkosítása előtt beállított csoportfotó addig marad, amíg valaki meg nem változtatja.",
+  "encryption.groupPhoto": "A csoport fotója",
+  "encryption.groupPins": "Mely üzenetek vannak rögzítve, és a tagcímkék",
   "encryption.tabCode": "Kód",
   "encryption.tabScan": "Beolvasás",
   "encryption.qrLabel": "Az Ön és {name} közötti biztonsági szám QR-kódként",
@@ -424,8 +428,4 @@ export const hu: Translation<typeof en> = {
   "business.item.open": "{name} megnyitása",
   "business.labels": "Címkék",
   "business.labelsNone": "Nincs",
-  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
-  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
-  "encryption.groupPhoto": "The group’s photo", // en
-  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

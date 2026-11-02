@@ -53,6 +53,10 @@ export const lt: Translation<typeof en> = {
   "videoSend.label": "Siųsti vaizdo įrašą",
   "videoSend.preview": "Vaizdo įrašas, kurį siunčiate",
   "videoSend.close": "Nesiųsti šio vaizdo įrašo",
+  "videoSend.gif": "Siųsti kaip GIF",
+  "videoSend.gifOn": "Bus išsiųsta kaip GIF: be garso, kartojama",
+  "loadGif": "Įkelti GIF",
+  "openGif": "Atidaryti GIF",
   "editor.originalNoEdits": "„Siųsti originalą“ išsiunčia nuotrauką tokią, kokia buvo nufotografuota, be jūsų pakeitimų.",
   "editor.addText": "Pridėti tekstą",
   "editor.draw": "Piešti",
@@ -339,17 +343,13 @@ export const lt: Translation<typeof en> = {
   "scan.reading": "Skaitomas tekstas…",
   "scan.skipReading": "Praleisti teksto skaitymą",
   "viewer.playMotion": "Paleisti judesį",
-  "videoSend.gif": "Send as GIF", // en
-  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
-  "loadGif": "Load GIF", // en
-  "openGif": "Open GIF", // en
-  "viewer.saveMenu": "Save", // en
-  "viewer.saveMotionVideo": "Save as video", // en
-  "editor.motionLabel": "Send with motion", // en
-  "editor.motionOn": "Motion", // en
-  "editor.motionStill": "Still", // en
-  "editor.motionOnHint": "The few seconds around the photo go with it. Tap to send the photo only.", // en
-  "editor.motionOffHint": "Only the photo goes. Tap to send its motion too.", // en
-  "editor.coverFrame": "Photo from the motion", // en
-  "editor.coverCamera": "The photo the camera took", // en
+  "viewer.saveMenu": "Išsaugoti",
+  "viewer.saveMotionVideo": "Išsaugoti kaip vaizdo įrašą",
+  "editor.motionLabel": "Siųsti su judesiu",
+  "editor.motionOn": "Judesys",
+  "editor.motionStill": "Nejudanti",
+  "editor.motionOnHint": "Kartu bus išsiųstos kelios sekundės aplink nuotrauką. Bakstelėkite, jei norite siųsti tik nuotrauką.",
+  "editor.motionOffHint": "Siunčiama tik nuotrauka. Bakstelėkite, jei norite siųsti ir jos judesį.",
+  "editor.coverFrame": "Nuotrauka iš judesio",
+  "editor.coverCamera": "Kameros padaryta nuotrauka",
 };

@@ -123,7 +123,7 @@ export const ca: Translation<typeof en> = {
   "mine.retryLabel": "El meu estat: una actualització no s’ha enviat. Torni-ho a provar",
   "mine.discard": "Descartar l’actualització que no s’ha enviat",
   "time.justNow": "Ara mateix",
-  "time.dayAt": "{day}, {time}", // en
+  "time.dayAt": "{day} a les {time}",
   "compose.close": "Tancar sense compartir",
   "compose.emoji": "Emoji", // en
   "compose.font": "Lletra: {name}",

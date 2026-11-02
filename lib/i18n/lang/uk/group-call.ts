@@ -60,35 +60,39 @@ export const uk: Translation<typeof en> = {
   "voiceChat.react": "Реакція",
   "voiceChat.reactWith": "Відреагувати: {emoji}",
   "voiceChat.noMic": "Parley потрібен доступ до мікрофона, щоб приєднатися до голосового чату.",
-  "voiceChat.noMicListen": "Parley couldn’t open your microphone. You’re still listening.", // en
-  "voiceChat.listen": "Listen", // en
-  "voiceChat.listenLabel": "Listen to the voice chat, with your microphone off", // en
-  "voiceChat.listening": "Listening · your microphone is off", // en
-  "voiceChat.admin": "Admin", // en
-  "voiceChat.personLabel": "{name}: what you can do", // en
-  "voiceChat.handPlace": "Hand raised, number {count} in line", // en
-  "voiceChat.handFirst": "Hand raised · next to speak", // en
-  "voiceChat.handLater_one": "Hand raised · {count} person before them", // en
-  "voiceChat.handLater_other": "Hand raised · {count} people before them", // en
-  "voiceChat.canSpeak": "Microphone on", // en
-  "voiceChat.next": "Next to speak", // en
-  "voiceChat.justNow": "Just now", // en
-  "voiceChat.handsUp_one": "{count} hand up", // en
-  "voiceChat.handsUp_other": "{count} hands up", // en
-  "voiceChat.invite": "Invite to speak", // en
-  "voiceChat.inviteName": "Invite {name} to speak", // en
-  "voiceChat.inviteSub": "They’re asked. Their microphone stays off until they choose.", // en
-  "voiceChat.invited": "Asked {name} to speak", // en
-  "voiceChat.lower": "Lower hand", // en
-  "voiceChat.lowerName": "Lower {name}’s hand", // en
-  "voiceChat.askTitle": "{name} invites you to speak", // en
-  "voiceChat.askNotNow": "Not now", // en
-  "voiceChat.askUnmute": "Unmute", // en
-  "voiceChat.captions": "Live captions", // en
-  "voiceChat.captionsOn": "Turn on live captions", // en
-  "voiceChat.captionsOff": "Turn off live captions", // en
-  "voiceChat.captionsPreparing": "Getting captions ready on this device…", // en
-  "voiceChat.captionsWaiting": "What people say will show here.", // en
-  "voiceChat.captionsNote": "Written on this device. The call’s audio isn’t sent anywhere.", // en
-  "voiceChat.captionsUnavailable": "Live captions aren’t available in your language on this device.", // en
+  "voiceChat.noMicListen": "Parley не вдалося отримати доступ до вашого мікрофона. Ви все ще слухаєте.",
+  "voiceChat.listen": "Слухати",
+  "voiceChat.listenLabel": "Слухати голосовий чат із вимкненим мікрофоном",
+  "voiceChat.listening": "Ви слухаєте · мікрофон вимкнено",
+  "voiceChat.admin": "Адміністратор",
+  "voiceChat.personLabel": "{name}: доступні дії",
+  "voiceChat.handPlace": "Руку піднято, номер {count} у черзі",
+  "voiceChat.handFirst": "Руку піднято · наступний промовець",
+  "voiceChat.handLater_one": "Руку піднято · попереду {count} людина",
+  "voiceChat.handLater_other": "Руку піднято · попереду {count} людини",
+  "voiceChat.handLater_few": "Руку піднято · попереду {count} людини",
+  "voiceChat.handLater_many": "Руку піднято · попереду {count} людей",
+  "voiceChat.canSpeak": "Мікрофон увімкнено",
+  "voiceChat.next": "Наступний промовець",
+  "voiceChat.justNow": "Щойно",
+  "voiceChat.handsUp_one": "{count} піднята рука",
+  "voiceChat.handsUp_other": "{count} піднятої руки",
+  "voiceChat.handsUp_few": "{count} підняті руки",
+  "voiceChat.handsUp_many": "{count} піднятих рук",
+  "voiceChat.invite": "Запросити виступити",
+  "voiceChat.inviteName": "Запросити {name} виступити",
+  "voiceChat.inviteSub": "Запрошення надіслано. Мікрофон лишатиметься вимкненим, доки людина сама його не ввімкне.",
+  "voiceChat.invited": "Запрошення виступити надіслано: {name}",
+  "voiceChat.lower": "Опустити руку",
+  "voiceChat.lowerName": "Опустити руку: {name}",
+  "voiceChat.askTitle": "{name} запрошує вас виступити",
+  "voiceChat.askNotNow": "Не зараз",
+  "voiceChat.askUnmute": "Увімкнути мікрофон",
+  "voiceChat.captions": "Живі субтитри",
+  "voiceChat.captionsOn": "Увімкнути живі субтитри",
+  "voiceChat.captionsOff": "Вимкнути живі субтитри",
+  "voiceChat.captionsPreparing": "Готуємо субтитри на цьому пристрої…",
+  "voiceChat.captionsWaiting": "Тут з’явиться те, що кажуть люди.",
+  "voiceChat.captionsNote": "Текст створюється на цьому пристрої. Звук дзвінка нікуди не надсилається.",
+  "voiceChat.captionsUnavailable": "Живі субтитри вашою мовою на цьому пристрої недоступні.",
 };

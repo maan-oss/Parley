@@ -52,35 +52,35 @@ export const si: Translation<typeof en> = {
   "voiceChat.react": "ප්‍රතික්‍රියා දක්වන්න",
   "voiceChat.reactWith": "{emoji} සමඟ ප්‍රතික්‍රියා දක්වන්න",
   "voiceChat.noMic": "හඬ චැට් එකට එක්වීමට Parley හට ඔබේ මයික්‍රොෆෝනය අවශ්‍යයි.",
-  "voiceChat.noMicListen": "Parley couldn’t open your microphone. You’re still listening.", // en
-  "voiceChat.listen": "Listen", // en
-  "voiceChat.listenLabel": "Listen to the voice chat, with your microphone off", // en
-  "voiceChat.listening": "Listening · your microphone is off", // en
-  "voiceChat.admin": "Admin", // en
-  "voiceChat.personLabel": "{name}: what you can do", // en
-  "voiceChat.handPlace": "Hand raised, number {count} in line", // en
-  "voiceChat.handFirst": "Hand raised · next to speak", // en
-  "voiceChat.handLater_one": "Hand raised · {count} person before them", // en
-  "voiceChat.handLater_other": "Hand raised · {count} people before them", // en
-  "voiceChat.canSpeak": "Microphone on", // en
-  "voiceChat.next": "Next to speak", // en
-  "voiceChat.justNow": "Just now", // en
-  "voiceChat.handsUp_one": "{count} hand up", // en
-  "voiceChat.handsUp_other": "{count} hands up", // en
-  "voiceChat.invite": "Invite to speak", // en
-  "voiceChat.inviteName": "Invite {name} to speak", // en
-  "voiceChat.inviteSub": "They’re asked. Their microphone stays off until they choose.", // en
-  "voiceChat.invited": "Asked {name} to speak", // en
-  "voiceChat.lower": "Lower hand", // en
-  "voiceChat.lowerName": "Lower {name}’s hand", // en
-  "voiceChat.askTitle": "{name} invites you to speak", // en
-  "voiceChat.askNotNow": "Not now", // en
-  "voiceChat.askUnmute": "Unmute", // en
-  "voiceChat.captions": "Live captions", // en
-  "voiceChat.captionsOn": "Turn on live captions", // en
-  "voiceChat.captionsOff": "Turn off live captions", // en
-  "voiceChat.captionsPreparing": "Getting captions ready on this device…", // en
-  "voiceChat.captionsWaiting": "What people say will show here.", // en
-  "voiceChat.captionsNote": "Written on this device. The call’s audio isn’t sent anywhere.", // en
-  "voiceChat.captionsUnavailable": "Live captions aren’t available in your language on this device.", // en
+  "voiceChat.noMicListen": "Parley ට ඔබේ මයික්‍රොෆෝනය විවෘත කළ නොහැකි විය. ඔබ තවමත් සවන් දෙමින් සිටී.",
+  "voiceChat.listen": "සවන් දෙන්න",
+  "voiceChat.listenLabel": "මයික්‍රොෆෝනය ක්‍රියාවිරහිත කර හඬ චැට් එකට සවන් දෙන්න",
+  "voiceChat.listening": "සවන් දෙමින් · ඔබේ මයික්‍රොෆෝනය ක්‍රියාවිරහිතයි",
+  "voiceChat.admin": "පරිපාලක",
+  "voiceChat.personLabel": "{name}: ඔබට කළ හැකි දේ",
+  "voiceChat.handPlace": "අත ඔසවා ඇත, පෝලිමේ {count} වැනි",
+  "voiceChat.handFirst": "අත ඔසවා ඇත · ඊළඟට කතා කරන්නේ",
+  "voiceChat.handLater_one": "අත ඔසවා ඇත · ඔවුන්ට පෙර {count} කෙනෙක්",
+  "voiceChat.handLater_other": "අත ඔසවා ඇත · ඔවුන්ට පෙර {count} දෙනෙක්",
+  "voiceChat.canSpeak": "මයික්‍රොෆෝනය ක්‍රියාත්මකයි",
+  "voiceChat.next": "ඊළඟට කතා කරන්නේ",
+  "voiceChat.justNow": "මේ දැන්",
+  "voiceChat.handsUp_one": "අත {count} ක් ඔසවා ඇත",
+  "voiceChat.handsUp_other": "අත් {count} ක් ඔසවා ඇත",
+  "voiceChat.invite": "කතා කිරීමට ආරාධනා කරන්න",
+  "voiceChat.inviteName": "{name} ට කතා කිරීමට ආරාධනා කරන්න",
+  "voiceChat.inviteSub": "ඔවුන්ගෙන් විමසනු ලැබේ. ඔවුන් තෝරන තුරු ඔවුන්ගේ මයික්‍රොෆෝනය ක්‍රියාවිරහිතව පවතී.",
+  "voiceChat.invited": "{name} ගෙන් කතා කිරීමට ඉල්ලා සිටියා",
+  "voiceChat.lower": "අත පහත් කරන්න",
+  "voiceChat.lowerName": "{name} ගේ අත පහත් කරන්න",
+  "voiceChat.askTitle": "{name} ඔබට කතා කිරීමට ආරාධනා කරයි",
+  "voiceChat.askNotNow": "දැන් නොවේ",
+  "voiceChat.askUnmute": "නිහඬතාව ඉවත් කරන්න",
+  "voiceChat.captions": "සජීවී උපසිරැසි",
+  "voiceChat.captionsOn": "සජීවී උපසිරැසි ක්‍රියාත්මක කරන්න",
+  "voiceChat.captionsOff": "සජීවී උපසිරැසි ක්‍රියාවිරහිත කරන්න",
+  "voiceChat.captionsPreparing": "මෙම උපාංගයේ උපසිරැසි සූදානම් කරමින්…",
+  "voiceChat.captionsWaiting": "මිනිසුන් කියන දේ මෙහි පෙන්වයි.",
+  "voiceChat.captionsNote": "මෙය මෙම උපාංගයේම ලියනු ලැබේ. ඇමතුමේ ශ්‍රව්‍ය කොතැනකටවත් නොයැවේ.",
+  "voiceChat.captionsUnavailable": "මෙම උපාංගයේ ඔබේ භාෂාවෙන් සජීවී උපසිරැසි නොමැත.",
 };

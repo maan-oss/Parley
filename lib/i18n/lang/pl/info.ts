@@ -15,13 +15,17 @@ export const pl: Translation<typeof en> = {
   "members_other": "{count} członków",
   "members_few": "{count} członkowie",
   "members_many": "{count} członków",
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "membersSeeAll_one": "Zobacz wszystkich: {count}",
+  "membersSeeAll_other": "Zobacz wszystkich: {count}",
+  "membersSeeAll_few": "Zobacz wszystkich: {count}",
+  "membersSeeAll_many": "Zobacz wszystkich: {count}",
+  "membersSeeAllHint": "Szukaj według imienia lub nazwy użytkownika",
+  "membersSearch": "Szukaj członków",
+  "membersNoMatch": "Żaden członek nie pasuje do „{query}”",
+  "membersFound_one": "Znaleziono {count} członka",
+  "membersFound_other": "Znaleziono {count} członka",
+  "membersFound_few": "Znaleziono {count} członków",
+  "membersFound_many": "Znaleziono {count} członków",
   "subtitle.group_one": "Grupa · {count} członek",
   "subtitle.group_other": "Grupa · {count} członków",
   "subtitle.group_few": "Grupa · {count} członkowie",
@@ -31,6 +35,7 @@ export const pl: Translation<typeof en> = {
   "subtitle.channel_few": "Kanał · {count} członkowie",
   "subtitle.channel_many": "Kanał · {count} członków",
   "partOf": "Część: {name}",
+  "channelMembersHidden": "W ogłoszeniach społeczności członkowie widzą tylko jej administratorów, a kto jeszcze w niej jest, widzą tylko administratorzy.",
   "editName": "Edytuj nazwę grupy",
   "editDescription": "Edytuj opis grupy",
   "description.add": "Dodaj opis grupy",
@@ -382,6 +387,9 @@ export const pl: Translation<typeof en> = {
   "common.withMore_many": "{names} +{count}",
   "encryption.groupReactions": "Reakcje",
   "encryption.groupOpen": "Jeszcze nie szyfrowane end-to-end: zdjęcie grupy, kto jest w grupie i kto jest administratorem oraz które wiadomości są przypięte (nie ich treść).",
+  "encryption.groupStillOpen": "Bez szyfrowania end-to-end: kto jest w grupie i kto jest jej administratorem — serwer tego potrzebuje, aby dostarczać wiadomości. Zdjęcie grupy ustawione, zanim zdjęcia zaczęły być szyfrowane, zostaje takie, jakie było, dopóki ktoś go nie zmieni.",
+  "encryption.groupPhoto": "Zdjęcie grupy",
+  "encryption.groupPins": "Które wiadomości są przypięte oraz tagi członków",
   "encryption.tabCode": "Kod",
   "encryption.tabScan": "Skanuj",
   "encryption.qrLabel": "Twój numer bezpieczeństwa z {name} jako kod QR",
@@ -446,8 +454,4 @@ export const pl: Translation<typeof en> = {
   "business.item.open": "Otwórz: {name}",
   "business.labels": "Etykiety",
   "business.labelsNone": "Brak",
-  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
-  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
-  "encryption.groupPhoto": "The group’s photo", // en
-  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

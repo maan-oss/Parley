@@ -14,13 +14,15 @@ export const sr: Translation<typeof en> = {
   "members_one": "{count} član",
   "members_other": "{count} članova",
   "members_few": "{count} člana",
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "membersSeeAll_one": "Prikaži sve: {count}",
+  "membersSeeAll_other": "Prikaži sve: {count}",
+  "membersSeeAll_few": "Prikaži sve: {count}",
+  "membersSeeAllHint": "Pretražite po imenu ili korisničkom imenu",
+  "membersSearch": "Pretraži članove",
+  "membersNoMatch": "Nijedan član ne odgovara pretrazi „{query}“",
+  "membersFound_one": "Pronađen je {count} član",
+  "membersFound_other": "Pronađeno je {count} članova",
+  "membersFound_few": "Pronađena su {count} člana",
   "subtitle.group_one": "Grupa · {count} član",
   "subtitle.group_other": "Grupa · {count} članova",
   "subtitle.group_few": "Grupa · {count} člana",
@@ -28,6 +30,7 @@ export const sr: Translation<typeof en> = {
   "subtitle.channel_other": "Kanal · {count} članova",
   "subtitle.channel_few": "Kanal · {count} člana",
   "partOf": "Deo zajednice {name}",
+  "channelMembersHidden": "U obaveštenjima zajednice članovi vide samo njene administratore, a ko je još u njoj vide samo administratori.",
   "editName": "Izmeni naziv grupe",
   "editDescription": "Izmeni opis grupe",
   "description.add": "Dodaj opis grupe",
@@ -372,6 +375,9 @@ export const sr: Translation<typeof en> = {
   "common.withMore_few": "{names} +{count}",
   "encryption.groupReactions": "Reakcije",
   "encryption.groupOpen": "Još nije šifrovano od kraja do kraja: fotografija grupe, ko je u grupi i ko su njeni administratori, kao i koje su poruke prikačene (ne i šta u njima piše).",
+  "encryption.groupStillOpen": "Nije šifrovano od kraja do kraja: ko je u grupi i ko su njeni administratori, što serveru treba da bi isporučivao poruke. Fotografija grupe postavljena pre nego što su se fotografije šifrovale ostaje kakva je bila dok je neko ne promeni.",
+  "encryption.groupPhoto": "Fotografija grupe",
+  "encryption.groupPins": "Koje su poruke prikačene i oznake članova",
   "encryption.tabCode": "Kod",
   "encryption.tabScan": "Skeniraj",
   "encryption.qrLabel": "Vaš bezbednosni broj sa osobom {name} kao QR kod",
@@ -435,8 +441,4 @@ export const sr: Translation<typeof en> = {
   "business.item.open": "Otvori: {name}",
   "business.labels": "Oznake",
   "business.labelsNone": "Nema",
-  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
-  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
-  "encryption.groupPhoto": "The group’s photo", // en
-  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

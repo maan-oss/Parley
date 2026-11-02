@@ -184,6 +184,12 @@ export const de: Translation<typeof en> = {
   "nav.newChat": "Neuen Chat starten",
   "connection.connecting": "Verbindung wird hergestellt…",
   "connection.waiting": "Warten auf Netzwerk",
+  "connection.queued_one": "{count} zu senden",
+  "connection.queued_other": "{count} zu senden",
+  "waiting.title": "Wartet auf Versand",
+  "waiting.note": "Diese werden von selbst und in dieser Reihenfolge gesendet, sobald Parley das Netzwerk erreicht. Fotos, Sprachnachrichten und Dateien warten verschlüsselt auf diesem Gerät.",
+  "waiting.none": "Alles wurde gesendet.",
+  "waiting.clock": "Wartet",
   "connection.back": "Verbunden",
   "update.ready": "Update bereit",
   "update.restart": "Neu starten",
@@ -204,6 +210,7 @@ export const de: Translation<typeof en> = {
   "alert.newMessage": "Neue Nachricht",
   "alert.mentioned": "{name} hat Sie in {chat} erwähnt",
   "alert.fromSender": "{name}: {text}", // en
+  "alert.forAccount": "{title} · {account}", // en
   "refreshed": "Auf dem neuesten Stand",
   "search.archived": "Archivierte Chats durchsuchen",
   "search.messages": "Nachrichten",
@@ -283,7 +290,7 @@ export const de: Translation<typeof en> = {
   "reminder.setAt": "{when} erinnern",
   "reminder.setFor": "Erinnerung für {when} eingestellt",
   "reminder.tomorrowAt": "Morgen, {time}",
-  "reminder.dayAt": "{day}, {time}", // en
+  "reminder.dayAt": "{day} um {time}",
   "reminder.remove": "Erinnerung entfernen",
   "reminder.removed": "Erinnerung entfernt",
   "reminder.badTime": "Wählen Sie eine Zeit zwischen einer Minute ab jetzt und einem Jahr.",
@@ -341,11 +348,4 @@ export const de: Translation<typeof en> = {
   "labels.none": "Sie haben noch keine Labels. Erstellen Sie eines und weisen Sie es diesem Chat zu.",
   "labels.new": "Neues Label",
   "labels.saved": "Labels gespeichert",
-  "alert.forAccount": "{title} · {account}", // en
-  "connection.queued_one": "{count} to send", // en
-  "connection.queued_other": "{count} to send", // en
-  "waiting.title": "Waiting to send", // en
-  "waiting.note": "These go by themselves, in this order, as soon as Parley can reach the network. Photos, voice messages and files wait sealed on this device.", // en
-  "waiting.none": "Everything has been sent.", // en
-  "waiting.clock": "Waiting", // en
 };

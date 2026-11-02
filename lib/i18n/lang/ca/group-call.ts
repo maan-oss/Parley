@@ -52,35 +52,37 @@ export const ca: Translation<typeof en> = {
   "voiceChat.react": "Reacciona",
   "voiceChat.reactWith": "Reacciona amb {emoji}",
   "voiceChat.noMic": "Parley necessita el micròfon per unir-se al xat de veu.",
-  "voiceChat.noMicListen": "Parley couldn’t open your microphone. You’re still listening.", // en
-  "voiceChat.listen": "Listen", // en
-  "voiceChat.listenLabel": "Listen to the voice chat, with your microphone off", // en
-  "voiceChat.listening": "Listening · your microphone is off", // en
-  "voiceChat.admin": "Admin", // en
-  "voiceChat.personLabel": "{name}: what you can do", // en
-  "voiceChat.handPlace": "Hand raised, number {count} in line", // en
-  "voiceChat.handFirst": "Hand raised · next to speak", // en
-  "voiceChat.handLater_one": "Hand raised · {count} person before them", // en
-  "voiceChat.handLater_other": "Hand raised · {count} people before them", // en
-  "voiceChat.canSpeak": "Microphone on", // en
-  "voiceChat.next": "Next to speak", // en
-  "voiceChat.justNow": "Just now", // en
-  "voiceChat.handsUp_one": "{count} hand up", // en
-  "voiceChat.handsUp_other": "{count} hands up", // en
-  "voiceChat.invite": "Invite to speak", // en
-  "voiceChat.inviteName": "Invite {name} to speak", // en
-  "voiceChat.inviteSub": "They’re asked. Their microphone stays off until they choose.", // en
-  "voiceChat.invited": "Asked {name} to speak", // en
-  "voiceChat.lower": "Lower hand", // en
-  "voiceChat.lowerName": "Lower {name}’s hand", // en
-  "voiceChat.askTitle": "{name} invites you to speak", // en
-  "voiceChat.askNotNow": "Not now", // en
-  "voiceChat.askUnmute": "Unmute", // en
-  "voiceChat.captions": "Live captions", // en
-  "voiceChat.captionsOn": "Turn on live captions", // en
-  "voiceChat.captionsOff": "Turn off live captions", // en
-  "voiceChat.captionsPreparing": "Getting captions ready on this device…", // en
-  "voiceChat.captionsWaiting": "What people say will show here.", // en
-  "voiceChat.captionsNote": "Written on this device. The call’s audio isn’t sent anywhere.", // en
-  "voiceChat.captionsUnavailable": "Live captions aren’t available in your language on this device.", // en
+  "voiceChat.noMicListen": "Parley no ha pogut obrir el seu micròfon. Continua escoltant.",
+  "voiceChat.listen": "Escoltar",
+  "voiceChat.listenLabel": "Escoltar el xat de veu, amb el micròfon apagat",
+  "voiceChat.listening": "Escoltant · el seu micròfon està apagat",
+  "voiceChat.admin": "Administrador",
+  "voiceChat.personLabel": "{name}: què pot fer",
+  "voiceChat.handPlace": "Mà aixecada, número {count} a la cua",
+  "voiceChat.handFirst": "Mà aixecada · el proper a parlar",
+  "voiceChat.handLater_one": "Mà aixecada · {count} persona abans",
+  "voiceChat.handLater_other": "Mà aixecada · {count} persones abans",
+  "voiceChat.handLater_many": "Mà aixecada · {count} de persones abans",
+  "voiceChat.canSpeak": "Micròfon activat",
+  "voiceChat.next": "El proper a parlar",
+  "voiceChat.justNow": "Ara mateix",
+  "voiceChat.handsUp_one": "{count} mà aixecada",
+  "voiceChat.handsUp_other": "{count} mans aixecades",
+  "voiceChat.handsUp_many": "{count} de mans aixecades",
+  "voiceChat.invite": "Convidar a parlar",
+  "voiceChat.inviteName": "Convidar {name} a parlar",
+  "voiceChat.inviteSub": "Se li pregunta. El seu micròfon continua apagat fins que decideixi.",
+  "voiceChat.invited": "S’ha convidat {name} a parlar",
+  "voiceChat.lower": "Abaixa la mà",
+  "voiceChat.lowerName": "Abaixa la mà de {name}",
+  "voiceChat.askTitle": "{name} el convida a parlar",
+  "voiceChat.askNotNow": "Ara no",
+  "voiceChat.askUnmute": "Deixar de silenciar",
+  "voiceChat.captions": "Subtítols en directe",
+  "voiceChat.captionsOn": "Activar els subtítols en directe",
+  "voiceChat.captionsOff": "Desactivar els subtítols en directe",
+  "voiceChat.captionsPreparing": "Preparant els subtítols en aquest dispositiu…",
+  "voiceChat.captionsWaiting": "Aquí es mostrarà el que diguin les persones.",
+  "voiceChat.captionsNote": "Escrits en aquest dispositiu. L’àudio de la trucada no s’envia enlloc.",
+  "voiceChat.captionsUnavailable": "Els subtítols en directe no estan disponibles en el seu idioma en aquest dispositiu.",
 };

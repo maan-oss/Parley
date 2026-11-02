@@ -78,7 +78,7 @@ export const ca: Translation<typeof en> = {
   "chatBackup.noneYet": "La primera còpia de seguretat encara no ha acabat.",
   "chatBackup.lastBackup": "Última còpia de seguretat",
   "chatBackup.size": "Mida",
-  "chatBackup.when": "{day}, {time}", // en
+  "chatBackup.when": "{day} a les {time}",
   "chatBackup.madeHere": "Feta en aquest dispositiu",
   "chatBackup.madeOn": "Feta a {device}",
   "chatBackup.otherDevice": "{device} fa les seves còpies de seguretat. Faci una còpia ara perquè es facin en aquest dispositiu.",
@@ -215,6 +215,35 @@ export const ca: Translation<typeof en> = {
   "home.signingOut": "Tancant la sessió…",
   "home.signOutTitle": "Vol tancar la sessió de Parley?",
   "home.signOutBody": "Aquest navegador oblidarà els seus xats i les seves claus. Pot tornar a iniciar sessió quan vulgui.",
+  "home.signOutBodyOthers": "Aquest dispositiu oblida els xats i les claus d’aquest compte. Els seus altres comptes aquí continuen amb la sessió iniciada.",
+  "accounts.title": "Comptes",
+  "accounts.switch": "Canviar de compte",
+  "accounts.switchTo": "Canviar a aquest compte",
+  "accounts.add": "Afegir compte",
+  "accounts.addSub": "Iniciï la sessió o en creï un. Fins a {max} en aquest dispositiu, i aquest manté la sessió iniciada.",
+  "accounts.addTitle": "Afegir compte",
+  "accounts.inUse": "En ús",
+  "accounts.unread_one": "{count} missatge no llegit",
+  "accounts.unread_other": "{count} missatges no llegits",
+  "accounts.unread_many": "{count} de missatges no llegits",
+  "accounts.othersUnread_one": "{count} missatge no llegit en els seus altres comptes",
+  "accounts.othersUnread_other": "{count} missatges no llegits en els seus altres comptes",
+  "accounts.othersUnread_many": "{count} de missatges no llegits en els seus altres comptes",
+  "accounts.more": "Més de {name}",
+  "accounts.remove": "Eliminar d’aquest dispositiu",
+  "accounts.removeTitle": "Vol eliminar {name} d’aquest dispositiu?",
+  "accounts.removeBody": "Aquest dispositiu oblida els xats, les claus i el bloqueig de l’aplicació d’aquest compte, i els seus avisos s’aturen aquí. No canvia res en els seus altres dispositius, i pot tornar-lo a afegir quan vulgui.",
+  "accounts.removeAction": "Elimina",
+  "accounts.removed": "S’ha eliminat {name} d’aquest dispositiu",
+  "accounts.signOutAll": "Tanca la sessió de tots els comptes",
+  "accounts.signOutAllTitle": "Vol tancar la sessió de tots els comptes?",
+  "accounts.signOutAllBody": "Aquest dispositiu oblida els xats i les claus de tots els comptes. Pot tornar a iniciar la sessió quan vulgui.",
+  "accounts.signOutAllAction": "Tanca la sessió de tots",
+  "accounts.note": "Els avisos continuen arribant de tots els comptes, cadascun amb el nom del compte. Cada compte conserva aquí els seus propis xats, claus, fitxers multimèdia i bloqueig de l’aplicació.",
+  "accounts.holdPhone": "Mantingui premut Configuració a la barra de pestanyes per canviar en qualsevol moment.",
+  "accounts.holdDesktop": "Faci clic amb el botó dret sobre la seva foto a la barra lateral per canviar en qualsevol moment.",
+  "accounts.switching": "Canviant a {name}",
+  "accounts.inCall": "Acabi la trucada abans de canviar de compte.",
   "home.signOutAction": "Tanca la sessió",
   "home.signedInAs": "Sessió iniciada com a {handle}",
   "account.photoUpdated": "Foto de perfil actualitzada",
@@ -227,6 +256,7 @@ export const ca: Translation<typeof en> = {
   "profile.editName": "Edita el nom",
   "profile.editAbout": "Edita la informació",
   "profile.addAbout": "Afegeixi una línia sobre vostè",
+  "profile.sealedNote": "La seva Informació, la foto i el bàner estan xifrats de principi a fi. Només les persones que permeti la seva configuració de privadesa els poden veure.",
   "profile.hint": "Toqui el seu nom, la seva línia o la seva imatge de capçalera per canviar-los.",
   "profile.bannerUpdated": "Imatge de capçalera actualitzada",
   "profile.bannerRemoved": "Imatge de capçalera eliminada",
@@ -567,7 +597,7 @@ export const ca: Translation<typeof en> = {
   "storage.resetUsage": "Restableix les estadístiques",
   "storage.power": "Estalvi d’energia",
   "storage.powerOff": "Desactivat",
-  "storage.powerOn": "On", // en
+  "storage.powerOn": "Activat",
   "storage.powerAuto": "Automàtic",
   "storage.powerNote": "Atura la major part del moviment i de les imatges perquè Parley gasti menys bateria.",
   "storage.powerAutoNote": "S’activa sol mentre la bateria està per sota del {percent} i no es carrega.",
@@ -578,6 +608,8 @@ export const ca: Translation<typeof en> = {
   "a11y.reduceMotionSub": "Desactiva la majoria d’animacions",
   "a11y.highContrast": "Contrast alt",
   "a11y.highContrastSub": "Vores i text més marcats",
+  "a11y.haptics": "Resposta tàctil",
+  "a11y.hapticsSub": "Tocs que nota quan tria, envia i grava. «Redueix el moviment» els manté activats.",
   "a11y.textSize": "Mida del text",
   "a11y.sizeDefault": "Per defecte",
   "a11y.sizeLarger": "Més gran",
@@ -821,10 +853,13 @@ export const ca: Translation<typeof en> = {
   "appearance.scheduleOff": "Segueix el seu telèfon",
   "appearance.darkHours": "Fosc entre",
   "appearance.darkFrom": "De",
-  "appearance.darkTo": "To", // en
+  "appearance.darkTo": "A",
   "appearance.black": "Negre pur",
   "appearance.blackSub": "Negre de debò a la nit, més còmode per a les pantalles OLED",
   "security.notifyOn": "Rebi una alerta als seus altres dispositius quan el seu compte iniciï la sessió en un lloc nou.",
+  "security.hold": "Retenir missatges amb un número de seguretat nou",
+  "security.holdSub": "Quan un contacte que ha verificat obté un número de seguretat nou, els missatges per a ell esperen fins que el comprovi.",
+  "security.holdNote": "Un número de seguretat canvia quan algú inicia la sessió en un telèfon o navegador nou. Normalment només és això; retenir els missatges ho assegura.",
   "security.alertTitle": "Nou inici de sessió al seu compte",
   "security.alertBody": "{device}. Si no ha estat vostè, tanqui’n la sessió a Configuració → Dispositius enllaçats.",
   "security.directoryTitle": "Hi ha una clau que no coneix al seu compte",
@@ -849,6 +884,12 @@ export const ca: Translation<typeof en> = {
   "strict.lineLinks": "No link previews, so no page is opened for a link",
   "strict.lineAlerts": "Les notificacions de seguretat es mantenen activades",
   "strict.lineMedia": "El contingut multimèdia de desconeguts espera fins que el toqui",
+  "strict.lineVerified": "Els missatges a un contacte verificat esperen si el seu número de seguretat canvia",
+  "strict.lineTwoStepOn": "La verificació en dos passos està activada",
+  "strict.lineTwoStepOff": "La verificació en dos passos necessita una aplicació d’autenticació",
+  "strict.setUpTwoStep": "Configura",
+  "strict.twoStepMissing": "Configuri la verificació en dos passos per acabar el mode estricte.",
+  "strict.heldShortOn": "Activat mentre el mode estricte està activat",
   "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
   "strict.turnOn": "Activa",
   "strict.turnedOn": "El mode estricte està activat",
@@ -927,6 +968,7 @@ export const ca: Translation<typeof en> = {
   "family.teen.groups": "Qui pot afegir el seu compte a grups",
   "family.teen.channels": "Canals",
   "family.teen.meet": "Conèixer persones",
+  "family.teen.accounts": "Altres comptes en aquest dispositiu",
   "family.teen.profile": "Qui veu el seu estat, la seva foto, la seva informació i la seva última connexió",
   "family.teen.quiet": "Hores de silenci",
   "family.teen.media": "Contingut multimèdia de persones que no són als seus contactes",
@@ -959,7 +1001,7 @@ export const ca: Translation<typeof en> = {
   "family.teen.endingSub": "O abans, si {name} hi està d’acord.",
   "family.teen.keep": "Mantenir la supervisió",
   "family.teen.kept": "La supervisió continua activada. {name} ha rebut un avís.",
-  "family.on": "On", // en
+  "family.on": "Activat",
   "family.off": "Desactivat",
   "family.quiet.span": "De {from} a {to}",
   "family.setBy": "Definit per {name}",
@@ -986,6 +1028,8 @@ export const ca: Translation<typeof en> = {
   "family.parent.channelsSub": "Seguir canals públics",
   "family.parent.meet": "Conèixer persones",
   "family.parent.meetSub": "Trobar persones desconegudes i ser trobat per elles",
+  "family.parent.accounts": "Altres comptes",
+  "family.parent.accountsSub": "Afegir un altre compte de Parley al seu telèfon o navegador",
   "family.parent.profile": "Qui veu el seu estat, la seva foto, la seva informació i la seva última connexió",
   "family.parent.profileContacts": "Només contactes",
   "family.parent.profileContactsSub": "Qualsevol altra persona només en veu el nom",
@@ -995,7 +1039,7 @@ export const ca: Translation<typeof en> = {
   "family.parent.quiet": "Hores de silenci",
   "family.parent.quietSub": "Cap avís al telèfon de {name} entre aquestes hores. Les seves trucades continuen sonant.",
   "family.parent.quietFrom": "De",
-  "family.parent.quietTo": "To", // en
+  "family.parent.quietTo": "A",
   "family.parent.quietNote": "Segons el rellotge de {name}, estigui on estigui.",
   "family.parent.media": "Contingut multimèdia de persones que no coneix",
   "family.parent.mediaSub": "Les fotos, els vídeos i els fitxers de persones que no són als contactes de {name} esperen un toc. Sempre activat.",
@@ -1162,46 +1206,4 @@ export const ca: Translation<typeof en> = {
   "business.items.uploading": "Afegint la foto…",
   "business.items.full": "El seu catàleg és ple ({max} articles). Tregui’n un per afegir-ne un altre.",
   "business.items.photoFailed": "No s’ha pogut afegir aquesta foto. Provi’n una altra.",
-  "profile.sealedNote": "Your about line, photo and banner are end-to-end encrypted. Only the people your privacy settings allow can see them.", // en
-  "security.hold": "Hold messages on a new safety number", // en
-  "security.holdSub": "When a contact you verified gets a new safety number, messages to them wait until you check it.", // en
-  "security.holdNote": "A safety number changes when someone signs in on a new phone or browser. Usually that’s all it is; holding your messages makes sure.", // en
-  "strict.lineVerified": "Messages to a verified contact wait if their safety number changes", // en
-  "strict.lineTwoStepOn": "Two-step verification is on", // en
-  "strict.lineTwoStepOff": "Two-step verification needs an authenticator app", // en
-  "strict.setUpTwoStep": "Set up", // en
-  "strict.twoStepMissing": "Set up two-step verification to finish strict mode.", // en
-  "strict.heldShortOn": "On while strict mode is on", // en
-  "home.signOutBodyOthers": "This device forgets this account’s chats and keys. Your other accounts here stay signed in.", // en
-  "accounts.title": "Accounts", // en
-  "accounts.switch": "Switch account", // en
-  "accounts.switchTo": "Switch to this account", // en
-  "accounts.add": "Add account", // en
-  "accounts.addSub": "Sign in or create one. Up to {max} on this device, and this one stays signed in.", // en
-  "accounts.addTitle": "Add account", // en
-  "accounts.inUse": "In use", // en
-  "accounts.unread_one": "{count} unread message", // en
-  "accounts.unread_other": "{count} unread messages", // en
-  "accounts.othersUnread_one": "{count} unread message in your other accounts", // en
-  "accounts.othersUnread_other": "{count} unread messages in your other accounts", // en
-  "accounts.more": "More for {name}", // en
-  "accounts.remove": "Remove from this device", // en
-  "accounts.removeTitle": "Remove {name} from this device?", // en
-  "accounts.removeBody": "This device forgets its chats, keys and app lock, and its alerts stop here. Nothing changes on your other devices, and you can add it again any time.", // en
-  "accounts.removeAction": "Remove", // en
-  "accounts.removed": "{name} removed from this device", // en
-  "accounts.signOutAll": "Sign out of all accounts", // en
-  "accounts.signOutAllTitle": "Sign out of all accounts?", // en
-  "accounts.signOutAllBody": "This device forgets every account’s chats and keys. You can sign in again any time.", // en
-  "accounts.signOutAllAction": "Sign out of all", // en
-  "accounts.note": "Alerts keep coming from every account, each one named. Each account keeps its own chats, keys, media and app lock here.", // en
-  "accounts.holdPhone": "Touch and hold Settings in the tab bar to switch at any time.", // en
-  "accounts.holdDesktop": "Right-click your photo in the sidebar to switch at any time.", // en
-  "accounts.switching": "Switching to {name}", // en
-  "accounts.inCall": "End the call before switching accounts.", // en
-  "family.teen.accounts": "Other accounts on this device", // en
-  "family.parent.accounts": "Other accounts", // en
-  "family.parent.accountsSub": "Adding another Parley account on their phone or browser", // en
-  "a11y.haptics": "Haptics", // en
-  "a11y.hapticsSub": "Taps you can feel as you choose, send and record. Reduce motion leaves them on.", // en
 };

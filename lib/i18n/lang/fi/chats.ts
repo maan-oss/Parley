@@ -184,6 +184,12 @@ export const fi: Translation<typeof en> = {
   "nav.newChat": "Aloita uusi keskustelu",
   "connection.connecting": "Yhdistetään…",
   "connection.waiting": "Odotetaan verkkoyhteyttä",
+  "connection.queued_one": "{count} lähetettävänä",
+  "connection.queued_other": "{count} lähetettävänä",
+  "waiting.title": "Odottaa lähetystä",
+  "waiting.note": "Nämä lähtevät itsestään tässä järjestyksessä heti, kun Parley saa yhteyden verkkoon. Kuvat, ääniviestit ja tiedostot odottavat salattuina tällä laitteella.",
+  "waiting.none": "Kaikki on lähetetty.",
+  "waiting.clock": "Odottaa",
   "connection.back": "Yhdistetty",
   "update.ready": "Päivitys valmis",
   "update.restart": "Käynnistä uudelleen",
@@ -204,6 +210,7 @@ export const fi: Translation<typeof en> = {
   "alert.newMessage": "Uusi viesti",
   "alert.mentioned": "{name} mainitsi teidät keskustelussa {chat}",
   "alert.fromSender": "{name}: {text}", // en
+  "alert.forAccount": "{title} · {account}", // en
   "refreshed": "Ajan tasalla",
   "search.archived": "Hae arkistoiduista keskusteluista",
   "search.messages": "Viestit",
@@ -341,11 +348,4 @@ export const fi: Translation<typeof en> = {
   "labels.none": "Teillä ei ole vielä yhtään tunnistetta. Luo yksi ja lisää se tälle keskustelulle.",
   "labels.new": "Uusi tunniste",
   "labels.saved": "Tunnisteet tallennettu",
-  "alert.forAccount": "{title} · {account}", // en
-  "connection.queued_one": "{count} to send", // en
-  "connection.queued_other": "{count} to send", // en
-  "waiting.title": "Waiting to send", // en
-  "waiting.note": "These go by themselves, in this order, as soon as Parley can reach the network. Photos, voice messages and files wait sealed on this device.", // en
-  "waiting.none": "Everything has been sent.", // en
-  "waiting.clock": "Waiting", // en
 };

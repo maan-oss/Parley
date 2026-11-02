@@ -13,18 +13,19 @@ export const vi: Translation<typeof en> = {
   "memberAdmin": "{name}, quản trị viên",
   "members_one": "{count} thành viên",
   "members_other": "{count} thành viên",
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "membersSeeAll_one": "Xem tất cả {count}",
+  "membersSeeAll_other": "Xem tất cả {count}",
+  "membersSeeAllHint": "Tìm theo tên hoặc tên người dùng",
+  "membersSearch": "Tìm thành viên",
+  "membersNoMatch": "Không có thành viên nào khớp với “{query}”",
+  "membersFound_one": "Tìm thấy {count} thành viên",
+  "membersFound_other": "Tìm thấy {count} thành viên",
   "subtitle.group_one": "Nhóm · {count} thành viên",
   "subtitle.group_other": "Nhóm · {count} thành viên",
   "subtitle.channel_one": "Kênh · {count} thành viên",
   "subtitle.channel_other": "Kênh · {count} thành viên",
   "partOf": "Thuộc {name}",
+  "channelMembersHidden": "Trong kênh thông báo của cộng đồng, thành viên chỉ thấy các quản trị viên, và chỉ quản trị viên mới thấy còn ai khác trong đó.",
   "editName": "Sửa tên nhóm",
   "editDescription": "Sửa mô tả nhóm",
   "description.add": "Thêm mô tả nhóm",
@@ -362,6 +363,9 @@ export const vi: Translation<typeof en> = {
   "common.withMore_other": "{names} +{count}", // en
   "encryption.groupReactions": "Cảm xúc",
   "encryption.groupOpen": "Chưa được mã hóa đầu cuối: ảnh nhóm, ai ở trong nhóm và ai là quản trị viên, cùng những tin nhắn được ghim (không phải nội dung của chúng).",
+  "encryption.groupStillOpen": "Không được mã hóa đầu cuối: ai ở trong nhóm và ai là quản trị viên, thông tin máy chủ cần để chuyển tin nhắn. Ảnh nhóm đặt trước khi ảnh được mã hóa vẫn giữ nguyên cho đến khi có người thay đổi.",
+  "encryption.groupPhoto": "Ảnh của nhóm",
+  "encryption.groupPins": "Tin nhắn nào được ghim, và thẻ thành viên",
   "encryption.tabCode": "Mã",
   "encryption.tabScan": "Quét",
   "encryption.qrLabel": "Mã an toàn của bạn với {name}, dưới dạng mã QR",
@@ -424,8 +428,4 @@ export const vi: Translation<typeof en> = {
   "business.item.open": "Mở {name}",
   "business.labels": "Nhãn",
   "business.labelsNone": "Không có",
-  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
-  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
-  "encryption.groupPhoto": "The group’s photo", // en
-  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

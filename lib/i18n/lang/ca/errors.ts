@@ -52,6 +52,9 @@ export const ca: Translation<typeof en> = {
   "meet.translateUnknown": "Parley no ha pogut saber en quin idioma està escrit aquest missatge.",
   "meet.translateNotHere": "Aquest dispositiu encara no pot traduir l’idioma d’aquest missatge.",
   "network": "Alguna cosa no ha funcionat. Comprovi la connexió i torni-ho a provar.",
+  "accounts.limit": "Aquest dispositiu ja té {max} comptes. Elimini’n un per afegir-ne un altre.",
+  "accounts.family": "Les normes de la família no permeten altres comptes en aquest dispositiu.",
+  "accounts.notHere": "Aquest compte ja no té la sessió iniciada en aquest dispositiu.",
   "auth.nameMissing": "Afegeixi el seu nom.",
   "auth.handleInvalid": "Els noms d’usuari tenen entre 3 i 24 lletres, números, punts o guions baixos.",
   "auth.passwordShort": "Utilitzi almenys {min} caràcters per a la contrasenya.",
@@ -127,6 +130,10 @@ export const ca: Translation<typeof en> = {
   "calls.removedFromCall": "L’han tret d’aquesta trucada.",
   "calls.waitApproval": "Esperant que l’amfitrió l’admeti.",
   "calls.lobbyFull": "Hi ha massa persones esperant per unir-se a aquesta trucada. Torni-ho a provar més tard.",
+  "calls.roomLocked": "L’amfitrió ha bloquejat aquesta trucada. Ara per ara ningú més no s’hi pot unir.",
+  "calls.onlyCreatorLocks": "Només qui ha creat aquest enllaç en pot bloquejar la trucada.",
+  "calls.badStart": "Triï una hora a partir d’ara, dins de dos anys.",
+  "calls.badExpiry": "Triï una data que encara no hagi passat.",
   "calls.guestSignedIn": "Ha iniciat sessió a Parley. Uneixi’s amb el seu compte.",
   "calls.guestName": "Escrigui el seu nom per unir-se.",
   "calls.reasonEmpty": "Primer digui o escrigui per què truca.",
@@ -253,6 +260,13 @@ export const ca: Translation<typeof en> = {
   "media.uploadEmpty": "Aquest fitxer és buit.",
   "media.uploadFailed": "La pujada no ha acabat. Comprovi la connexió i torni-ho a provar.",
   "media.uploadCancelled": "Pujada cancel·lada.",
+  "media.keptGone": "Aquest fitxer ja no és en aquest dispositiu, així que no es pot enviar. Elimini’l i torni a enviar-lo.",
+  "media.fileOverLimit": "Files up to {gb} GB.", // en
+  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
+  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
+  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
+  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
+  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
   "media.micDenied": "Parley no pot utilitzar el seu micròfon. Permeti’l per a aquest lloc a la configuració del navegador, i després torni-ho a provar.",
   "media.micMissing": "No s’ha trobat cap micròfon. Connecti’n un i torni-ho a provar.",
   "media.micUnsupported": "Aquest navegador no pot gravar àudio aquí. Els missatges de veu necessiten una connexió segura (HTTPS).",
@@ -316,6 +330,12 @@ export const ca: Translation<typeof en> = {
   "community.joinFirst": "Uneixi’s primer a la comunitat.",
   "community.nameMissing": "Posi un nom a la comunitat.",
   "community.gone": "Aquesta comunitat ja no existeix.",
+  "community.private": "Aquesta comunitat és privada. Demani a un dels seus administradors que l’afegeixi.",
+  "community.adminsOnly": "Només els administradors de la comunitat ho poden fer.",
+  "community.groupGone": "Aquest grup ja no existeix.",
+  "community.groupAdminOnly": "Pot afegir grups dels quals és administrador.",
+  "community.inAnother": "Aquest grup ja és en una altra comunitat.",
+  "community.groupsFull": "Una comunitat pot tenir fins a {max} grups.",
   "broadcast.cantSave": "Aquesta llista de difusió no es pot desar.",
   "broadcast.nameMissing": "Posi un nom a la llista de difusió.",
   "broadcast.pickSomeone": "Triï almenys una persona.",
@@ -433,27 +453,7 @@ export const ca: Translation<typeof en> = {
   "business.labelsTooMany": "Pot tenir fins a {max} etiquetes.",
   "business.labelUnavailable": "No s’ha pogut desar aquesta etiqueta. Comprovi’n el nom.",
   "business.quickRepliesInvalid": "No s’han pogut desar aquestes respostes ràpides. Cadascuna necessita una drecera pròpia i algunes paraules.",
-  "calls.roomLocked": "The host has locked this call. Nobody new can join it right now.", // en
-  "calls.onlyCreatorLocks": "Only the person who made this link can lock its call.", // en
-  "calls.badStart": "Pick a time from now on, within two years.", // en
-  "calls.badExpiry": "Pick a date that hasn’t passed.", // en
-  "community.private": "This community is private. Ask one of its admins to add you.", // en
-  "community.adminsOnly": "Only the community’s admins can do that.", // en
-  "community.groupGone": "That group no longer exists.", // en
-  "community.groupAdminOnly": "You can add groups you’re an admin of.", // en
-  "community.inAnother": "That group is already in another community.", // en
-  "community.groupsFull": "A community can hold up to {max} groups.", // en
-  "profile.keyChanged": "Your profile changed on another device just now. Try again.", // en
-  "profile.locked": "This device can’t open your profile yet. Open Parley on one of your other devices, then try again.", // en
-  "e2e.keyHeld": "Waiting: their safety number changed. Check it, or choose Send anyway.", // en
-  "accounts.limit": "This device already has {max} accounts. Remove one to add another.", // en
-  "accounts.family": "Family rules don’t allow other accounts on this device.", // en
-  "accounts.notHere": "That account isn’t signed in on this device any more.", // en
-  "media.keptGone": "This file is no longer on this device, so it can’t be sent. Delete it and send it again.", // en
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "profile.keyChanged": "El seu perfil acaba de canviar en un altre dispositiu. Torni-ho a provar.",
+  "profile.locked": "Aquest dispositiu encara no pot obrir el seu perfil. Obri Parley en un dels seus altres dispositius i torni-ho a provar.",
+  "e2e.keyHeld": "En espera: el número de seguretat ha canviat. Comprovi’l o triï «Enviar igualment».",
 };

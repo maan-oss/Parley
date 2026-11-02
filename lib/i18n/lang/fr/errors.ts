@@ -52,6 +52,9 @@ export const fr: Translation<typeof en> = {
   "meet.translateUnknown": "Parley n’a pas pu déterminer la langue de ce message.",
   "meet.translateNotHere": "Cet appareil ne peut pas encore traduire la langue de ce message.",
   "network": "Un problème est survenu. Vérifiez votre connexion et réessayez.",
+  "accounts.limit": "Cet appareil compte déjà {max} comptes. Supprimez-en un pour en ajouter un autre.",
+  "accounts.family": "Les règles familiales n’autorisent pas d’autres comptes sur cet appareil.",
+  "accounts.notHere": "Ce compte n’est plus connecté sur cet appareil.",
   "auth.nameMissing": "Indiquez votre nom.",
   "auth.handleInvalid": "Le nom d’utilisateur doit compter de 3 à 24 lettres, chiffres, points ou tirets bas.",
   "auth.passwordShort": "Votre mot de passe doit contenir au moins {min} caractères.",
@@ -127,6 +130,10 @@ export const fr: Translation<typeof en> = {
   "calls.removedFromCall": "Vous ne faites plus partie de cet appel.",
   "calls.waitApproval": "En attente de l’accord de l’organisateur.",
   "calls.lobbyFull": "Trop de personnes attendent de rejoindre cet appel. Réessayez plus tard.",
+  "calls.roomLocked": "L’hôte a verrouillé cet appel. Plus personne ne peut le rejoindre pour l’instant.",
+  "calls.onlyCreatorLocks": "Seule la personne qui a créé ce lien peut verrouiller son appel.",
+  "calls.badStart": "Choisissez une heure à partir de maintenant, dans les deux ans.",
+  "calls.badExpiry": "Choisissez une date qui n’est pas déjà passée.",
   "calls.guestSignedIn": "Vous êtes connecté à Parley. Rejoignez plutôt l’appel avec votre compte.",
   "calls.guestName": "Saisissez votre nom pour rejoindre l’appel.",
   "calls.reasonEmpty": "Dites ou écrivez d’abord pourquoi vous appelez.",
@@ -253,6 +260,13 @@ export const fr: Translation<typeof en> = {
   "media.uploadEmpty": "Ce fichier est vide.",
   "media.uploadFailed": "L’envoi n’a pas abouti. Vérifiez votre connexion et réessayez.",
   "media.uploadCancelled": "Envoi annulé.",
+  "media.keptGone": "Ce fichier n’est plus sur cet appareil, il ne peut donc pas être envoyé. Supprimez-le et envoyez-le à nouveau.",
+  "media.fileOverLimit": "Files up to {gb} GB.", // en
+  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
+  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
+  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
+  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
+  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
   "media.micDenied": "Parley ne peut pas utiliser votre micro. Autorisez-le pour ce site dans les réglages du navigateur, puis réessayez.",
   "media.micMissing": "Aucun micro trouvé. Branchez-en un et réessayez.",
   "media.micUnsupported": "Ce navigateur ne peut pas enregistrer de son ici. Les messages vocaux ont besoin d’une connexion sécurisée (HTTPS).",
@@ -316,6 +330,12 @@ export const fr: Translation<typeof en> = {
   "community.joinFirst": "Rejoignez d’abord la communauté.",
   "community.nameMissing": "Donnez un nom à la communauté.",
   "community.gone": "Cette communauté n’existe plus.",
+  "community.private": "Cette communauté est privée. Demandez à l’un de ses admins de vous ajouter.",
+  "community.adminsOnly": "Seuls les admins de la communauté peuvent faire cela.",
+  "community.groupGone": "Ce groupe n’existe plus.",
+  "community.groupAdminOnly": "Vous pouvez ajouter les groupes dont vous êtes admin.",
+  "community.inAnother": "Ce groupe fait déjà partie d’une autre communauté.",
+  "community.groupsFull": "Une communauté peut contenir jusqu’à {max} groupes.",
   "broadcast.cantSave": "Impossible d’enregistrer cette liste de diffusion.",
   "broadcast.nameMissing": "Donnez un nom à la liste de diffusion.",
   "broadcast.pickSomeone": "Choisissez au moins une personne.",
@@ -433,27 +453,7 @@ export const fr: Translation<typeof en> = {
   "business.labelsTooMany": "Vous pouvez avoir jusqu’à {max} étiquettes.",
   "business.labelUnavailable": "Cette étiquette n’a pas pu être enregistrée. Vérifiez son nom.",
   "business.quickRepliesInvalid": "Ces réponses rapides n’ont pas pu être enregistrées. Chacune doit avoir son propre raccourci et quelques mots.",
-  "calls.roomLocked": "The host has locked this call. Nobody new can join it right now.", // en
-  "calls.onlyCreatorLocks": "Only the person who made this link can lock its call.", // en
-  "calls.badStart": "Pick a time from now on, within two years.", // en
-  "calls.badExpiry": "Pick a date that hasn’t passed.", // en
-  "community.private": "This community is private. Ask one of its admins to add you.", // en
-  "community.adminsOnly": "Only the community’s admins can do that.", // en
-  "community.groupGone": "That group no longer exists.", // en
-  "community.groupAdminOnly": "You can add groups you’re an admin of.", // en
-  "community.inAnother": "That group is already in another community.", // en
-  "community.groupsFull": "A community can hold up to {max} groups.", // en
-  "profile.keyChanged": "Your profile changed on another device just now. Try again.", // en
-  "profile.locked": "This device can’t open your profile yet. Open Parley on one of your other devices, then try again.", // en
-  "e2e.keyHeld": "Waiting: their safety number changed. Check it, or choose Send anyway.", // en
-  "accounts.limit": "This device already has {max} accounts. Remove one to add another.", // en
-  "accounts.family": "Family rules don’t allow other accounts on this device.", // en
-  "accounts.notHere": "That account isn’t signed in on this device any more.", // en
-  "media.keptGone": "This file is no longer on this device, so it can’t be sent. Delete it and send it again.", // en
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "profile.keyChanged": "Votre profil vient d’être modifié sur un autre appareil. Réessayez.",
+  "profile.locked": "Cet appareil ne peut pas encore ouvrir votre profil. Ouvrez Parley sur l’un de vos autres appareils, puis réessayez.",
+  "e2e.keyHeld": "En attente : son numéro de sécurité a changé. Vérifiez-le ou choisissez « Envoyer quand même ».",
 };

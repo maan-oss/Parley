@@ -52,6 +52,9 @@ export const ps: Translation<typeof en> = {
   "meet.translateUnknown": "Parley ونه توانېد ومومي چې دا پیغام په کومه ژبه دی.",
   "meet.translateNotHere": "دا وسیله تر اوسه د دې پیغام ژبه نشي ژباړلی.",
   "network": "یوه ستونزه پېښه شوه. خپل اړیکه وګورئ او بیا هڅه وکړئ.",
+  "accounts.limit": "پدې وسیله کې دمخه {max} حسابونه شته. بل اضافه کولو لپاره یو لرې کړئ.",
+  "accounts.family": "د کورنۍ قواعد پدې وسیله کې نورو حسابونو ته اجازه نه ورکوي.",
+  "accounts.notHere": "هغه حساب نور پدې وسیله کې ننوتی نه دی.",
   "auth.nameMissing": "خپل نوم اضافه کړئ.",
   "auth.handleInvalid": "کارن نومونه ۳ تر ۲۴ توري، شمېرې، ټکي یا ټیټ کرښې کاروي.",
   "auth.passwordShort": "د پټنوم لپاره لږ تر لږه {min} نښې وکاروئ.",
@@ -127,6 +130,10 @@ export const ps: Translation<typeof en> = {
   "calls.removedFromCall": "تاسو له دې زنګ څخه لرې شوئ.",
   "calls.waitApproval": "د کوربه انتظار چې تاسو دننه پرېږدي.",
   "calls.lobbyFull": "ډېر خلک دې زنګ ته د ګډون په تمه دي. وروسته بیا هڅه وکړئ.",
+  "calls.roomLocked": "کوربه دا زنګ قفل کړی دی. همدا اوس هیڅ نوی کس نشي پکې ګډون کولی.",
+  "calls.onlyCreatorLocks": "یوازې هغه څوک چې دا لینک جوړ کړی، د هغه زنګ قفلولی شي.",
+  "calls.badStart": "له همدې اوس نه تر دوو کلونو پورې یو وخت وټاکئ.",
+  "calls.badExpiry": "داسې نېټه وټاکئ چې نه وي تېره شوې.",
   "calls.guestSignedIn": "تاسو Parley ته ننوتي یاست. پرځای یې د خپل حساب سره ګډون وکړئ.",
   "calls.guestName": "د ګډون لپاره خپل نوم ولیکئ.",
   "calls.reasonEmpty": "لومړی ووایاست یا ولیکئ چې ولې زنګ وهئ.",
@@ -253,6 +260,13 @@ export const ps: Translation<typeof en> = {
   "media.uploadEmpty": "دا فایل خالي دی.",
   "media.uploadFailed": "پورته کول بشپړ نه شول. خپل اړیکه وګورئ او بیا هڅه وکړئ.",
   "media.uploadCancelled": "پورته کول لغوه شول.",
+  "media.keptGone": "دا فایل نور پدې وسیله کې نشته، نو نشي لېږل کېدای. حذف یې کړئ او بیا یې ولېږئ.",
+  "media.fileOverLimit": "Files up to {gb} GB.", // en
+  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
+  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
+  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
+  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
+  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
   "media.micDenied": "Parley نشي کولی ستاسو مایکروفون وکاروي. د براوزر په تنظیماتو کې د دې سایټ لپاره یې اجازه ورکړئ، بیا هڅه وکړئ.",
   "media.micMissing": "هیڅ مایکروفون ونه موندل شو. یو وصل کړئ او بیا هڅه وکړئ.",
   "media.micUnsupported": "دا براوزر دلته غږ نشي ثبتولی. غږیز پیغامونو ته خوندي (HTTPS) اړیکه اړینه ده.",
@@ -316,6 +330,12 @@ export const ps: Translation<typeof en> = {
   "community.joinFirst": "لومړی ټولنې ته ګډون وکړئ.",
   "community.nameMissing": "ټولنې ته نوم ورکړئ.",
   "community.gone": "دا ټولنه نور نشته.",
+  "community.private": "دا ټولنه شخصي ده. له یوه ادمین څخه وغواړئ چې تاسو اضافه کړي.",
+  "community.adminsOnly": "یوازې د ټولنې ادمینان دا کار کولی شي.",
+  "community.groupGone": "هغه ډله نور شتون نلري.",
+  "community.groupAdminOnly": "تاسو هغه ډلې اضافه کولی شئ چې ادمین یې یاست.",
+  "community.inAnother": "هغه ډله لا دمخه په بله ټولنه کې ده.",
+  "community.groupsFull": "یوه ټولنه تر {max} ډلو پورې نیولی شي.",
   "broadcast.cantSave": "دا د خپرونې لیست نشي خوندي کېدای.",
   "broadcast.nameMissing": "د خپرونې لیست ته نوم ورکړئ.",
   "broadcast.pickSomeone": "لږ تر لږه یو کس وټاکئ.",
@@ -433,27 +453,7 @@ export const ps: Translation<typeof en> = {
   "business.labelsTooMany": "تاسو تر ډېره {max} لیبلونه لرلی شئ.",
   "business.labelUnavailable": "دا لیبل خوندي نشو. نوم یې وګورئ.",
   "business.quickRepliesInvalid": "هغه چټک ځوابونه خوندي نشول. هر یو ته خپل شارټکټ او یو څه کلمې پکار دي.",
-  "calls.roomLocked": "The host has locked this call. Nobody new can join it right now.", // en
-  "calls.onlyCreatorLocks": "Only the person who made this link can lock its call.", // en
-  "calls.badStart": "Pick a time from now on, within two years.", // en
-  "calls.badExpiry": "Pick a date that hasn’t passed.", // en
-  "community.private": "This community is private. Ask one of its admins to add you.", // en
-  "community.adminsOnly": "Only the community’s admins can do that.", // en
-  "community.groupGone": "That group no longer exists.", // en
-  "community.groupAdminOnly": "You can add groups you’re an admin of.", // en
-  "community.inAnother": "That group is already in another community.", // en
-  "community.groupsFull": "A community can hold up to {max} groups.", // en
-  "profile.keyChanged": "Your profile changed on another device just now. Try again.", // en
-  "profile.locked": "This device can’t open your profile yet. Open Parley on one of your other devices, then try again.", // en
-  "e2e.keyHeld": "Waiting: their safety number changed. Check it, or choose Send anyway.", // en
-  "accounts.limit": "This device already has {max} accounts. Remove one to add another.", // en
-  "accounts.family": "Family rules don’t allow other accounts on this device.", // en
-  "accounts.notHere": "That account isn’t signed in on this device any more.", // en
-  "media.keptGone": "This file is no longer on this device, so it can’t be sent. Delete it and send it again.", // en
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "profile.keyChanged": "ستاسو پروفایل همدا اوس په بلې وسیله کې بدل شو. بیا هڅه وکړئ.",
+  "profile.locked": "دا وسیله لا نشي کولی ستاسو پروفایل پرانیزي. Parley په خپلو نورو وسیلو کې په یوه کې پرانیزئ، بیا بیا هڅه وکړئ.",
+  "e2e.keyHeld": "انتظار: د دوی د خوندیتوب شمېره بدله شوې. وګورئ یې، یا “بیا هم ولېږئ” وټاکئ.",
 };

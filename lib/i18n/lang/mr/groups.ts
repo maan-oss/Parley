@@ -31,6 +31,13 @@ export const mr: Translation<typeof en> = {
   "community.about": "हा कशाबद्दल आहे? (ऐच्छिक)",
   "community.description": "वर्णन",
   "community.note": "तुम्ही त्याचे ॲडमिन व्हाल. त्याच्या घोषणा चॅनेलमध्ये फक्त ॲडमिन पोस्ट करू शकतात.",
+  "community.listed": "“शोधा” मध्ये दाखवा",
+  "community.listedOff": "खाजगी. फक्त तुम्ही जोडलेले लोकच सामील होऊ शकतात, आणि याचे नाव व वर्णन एंड-टू-एंड एन्क्रिप्टेड आहे.",
+  "community.listedOn": "कोणीही हे शोधून सामील होऊ शकतो, त्यामुळे याचे नाव आणि वर्णन एन्क्रिप्टेड नाही.",
+  "community.sealedName": "समुदाय",
+  "community.privateNote": "खाजगी · एंड-टू-एंड एन्क्रिप्टेड",
+  "community.addMembers": "सदस्य जोडा",
+  "community.addMembersSub": "घोषणांच्या माहितीतून",
   "community.create": "समुदाय तयार करा",
   "community.ready": "{name} तयार आहे",
   "community.yours": "तुमचे समुदाय",
@@ -56,6 +63,25 @@ export const mr: Translation<typeof en> = {
   "community.leave": "सोडा",
   "community.leaveTitle": "समुदाय सोडा",
   "community.join": "समुदायात सामील व्हा",
+  "community.edit": "समुदाय संपादित करा",
+  "community.saving": "सेव्ह होत आहे…",
+  "community.saved": "समुदाय अपडेट केला",
+  "community.noKey": "हे डिव्हाइस अजून समुदायाची की उघडू शकत नाही. समुदायाच्या घोषणा उघडा, मग पुन्हा प्रयत्न करा.",
+  "community.manage": "ग्रुप व्यवस्थापित करा",
+  "community.manageSub": "तुम्ही ज्यांचे ॲडमिन आहात ते ग्रुप जोडा, किंवा ग्रुप काढा",
+  "community.manageNote": "एखादा ग्रुप समुदायात सामील झाला किंवा बाहेर पडला की त्याच्या सदस्यांना एक ओळ दिसते. समुदायात ते स्वतः सामील होतात.",
+  "community.inThis_one": "या समुदायात {count} ग्रुप",
+  "community.inThis_other": "या समुदायात {count} ग्रुप",
+  "community.yourGroups": "तुम्ही जोडू शकता असे तुमचे ग्रुप",
+  "community.noneToAdd": "तुम्ही ज्यांचे ॲडमिन आहात आणि जे कोणत्याही समुदायात नाहीत असे ग्रुप इथे दिसतात.",
+  "community.add": "जोडा",
+  "community.remove": "काढा",
+  "community.addName": "{name} समुदायात जोडा",
+  "community.removeName": "{name} समुदायातून काढा",
+  "community.added": "{name} जोडला",
+  "community.removed": "{name} काढला",
+  "community.upcoming": "या समुदायात लवकरच",
+  "community.announcementsShort": "घोषणा",
   "admin.nameRequired": "ग्रुपला नाव हवे.",
   "admin.editInfo": "ग्रुपची माहिती बदला",
   "admin.editInfoText": "ग्रुपचे नाव, वर्णन आणि फोटो बदला.",
@@ -118,7 +144,7 @@ export const mr: Translation<typeof en> = {
   "refused.sent": "आमंत्रण लिंक पाठवली",
   "refused.sentTo_one": "{count} व्यक्तीला आमंत्रण लिंक पाठवली",
   "refused.sentTo_other": "{count} लोकांना आमंत्रण लिंक पाठवली",
-  "refused.ok": "OK", // en
+  "refused.ok": "ठीक आहे",
   "broadcast.recipients_one": "{count} प्राप्तकर्ता",
   "broadcast.recipients_other": "{count} प्राप्तकर्ते",
   "broadcast.separator": ", ", // en
@@ -186,30 +212,4 @@ export const mr: Translation<typeof en> = {
   "safety.stay": "राहा",
   "safety.quiet": "तुम्ही ठरवेपर्यंत याचे संदेश लपलेले राहतात आणि आवाजही होत नाही.",
   "safety.left": "तुम्ही ग्रुप सोडला",
-  "community.listed": "List in Discover", // en
-  "community.listedOff": "Private. Only people you add can join, and its name and description are end-to-end encrypted.", // en
-  "community.listedOn": "Anyone can find and join it, so its name and description aren’t encrypted.", // en
-  "community.sealedName": "Community", // en
-  "community.privateNote": "Private · end-to-end encrypted", // en
-  "community.addMembers": "Add members", // en
-  "community.addMembersSub": "From the announcements’ info", // en
-  "community.edit": "Edit community", // en
-  "community.saving": "Saving…", // en
-  "community.saved": "Community updated", // en
-  "community.noKey": "This device can’t open the community’s key yet. Open the community’s announcements, then try again.", // en
-  "community.manage": "Manage groups", // en
-  "community.manageSub": "Add groups you’re an admin of, or take groups out", // en
-  "community.manageNote": "A group’s members see a line when it joins or leaves the community. They join the community themselves.", // en
-  "community.inThis_one": "{count} group in this community", // en
-  "community.inThis_other": "{count} groups in this community", // en
-  "community.yourGroups": "Your groups you can add", // en
-  "community.noneToAdd": "Groups you’re an admin of that aren’t in a community show here.", // en
-  "community.add": "Add", // en
-  "community.remove": "Remove", // en
-  "community.addName": "Add {name} to the community", // en
-  "community.removeName": "Take {name} out of the community", // en
-  "community.added": "Added {name}", // en
-  "community.removed": "Took {name} out", // en
-  "community.upcoming": "Coming up in this community", // en
-  "community.announcementsShort": "Announcements", // en
 };

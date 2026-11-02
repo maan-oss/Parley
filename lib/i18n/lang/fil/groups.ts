@@ -31,6 +31,13 @@ export const fil: Translation<typeof en> = {
   "community.about": "Tungkol saan ito? (opsyonal)",
   "community.description": "Paglalarawan",
   "community.note": "Ikaw ang magiging admin nito. Admin lang ang maaaring mag-post sa announcements channel nito.",
+  "community.listed": "Ilista sa Tumuklas",
+  "community.listedOff": "Pribado. Ang mga idinagdag mo lang ang makakasali, at naka-end-to-end encrypt ang pangalan at paglalarawan nito.",
+  "community.listedOn": "Kahit sino ay makakahanap at makakasali rito, kaya hindi naka-encrypt ang pangalan at paglalarawan nito.",
+  "community.sealedName": "Komunidad",
+  "community.privateNote": "Pribado · naka-end-to-end encrypt",
+  "community.addMembers": "Magdagdag ng miyembro",
+  "community.addMembersSub": "Mula sa impormasyon ng announcements",
   "community.create": "Gumawa ng komunidad",
   "community.ready": "Handa na ang {name}",
   "community.yours": "Iyong mga komunidad",
@@ -56,6 +63,25 @@ export const fil: Translation<typeof en> = {
   "community.leave": "Umalis",
   "community.leaveTitle": "Umalis sa komunidad",
   "community.join": "Sumali sa komunidad",
+  "community.edit": "I-edit ang komunidad",
+  "community.saving": "Sine-save…",
+  "community.saved": "Na-update ang komunidad",
+  "community.noKey": "Hindi pa mabuksan ng device na ito ang key ng komunidad. Buksan ang announcements ng komunidad, saka subukan ulit.",
+  "community.manage": "Pamahalaan ang mga grupo",
+  "community.manageSub": "Magdagdag ng mga grupong admin ka, o mag-alis ng mga grupo",
+  "community.manageNote": "May makikitang linya ang mga miyembro ng isang grupo kapag sumali o umalis ito sa komunidad. Sila mismo ang sasali sa komunidad.",
+  "community.inThis_one": "{count} grupo sa komunidad na ito",
+  "community.inThis_other": "{count} grupo sa komunidad na ito",
+  "community.yourGroups": "Mga grupo mong puwedeng idagdag",
+  "community.noneToAdd": "Dito lalabas ang mga grupong admin ka na wala sa isang komunidad.",
+  "community.add": "Idagdag",
+  "community.remove": "Alisin",
+  "community.addName": "Idagdag si {name} sa komunidad",
+  "community.removeName": "Alisin si {name} sa komunidad",
+  "community.added": "Naidagdag si {name}",
+  "community.removed": "Naalis si {name}",
+  "community.upcoming": "Paparating sa komunidad na ito",
+  "community.announcementsShort": "Announcements", // en
   "admin.nameRequired": "Kailangan ng grupo ng pangalan.",
   "admin.editInfo": "I-edit ang impormasyon ng grupo",
   "admin.editInfoText": "Baguhin ang pangalan, paglalarawan at larawan ng grupo.",
@@ -186,30 +212,4 @@ export const fil: Translation<typeof en> = {
   "safety.stay": "Manatili",
   "safety.quiet": "Mananatiling nakatago ang mga mensahe nito at hindi ito tutunog hanggang sa piliin mo.",
   "safety.left": "Umalis ka sa grupo",
-  "community.listed": "List in Discover", // en
-  "community.listedOff": "Private. Only people you add can join, and its name and description are end-to-end encrypted.", // en
-  "community.listedOn": "Anyone can find and join it, so its name and description aren’t encrypted.", // en
-  "community.sealedName": "Community", // en
-  "community.privateNote": "Private · end-to-end encrypted", // en
-  "community.addMembers": "Add members", // en
-  "community.addMembersSub": "From the announcements’ info", // en
-  "community.edit": "Edit community", // en
-  "community.saving": "Saving…", // en
-  "community.saved": "Community updated", // en
-  "community.noKey": "This device can’t open the community’s key yet. Open the community’s announcements, then try again.", // en
-  "community.manage": "Manage groups", // en
-  "community.manageSub": "Add groups you’re an admin of, or take groups out", // en
-  "community.manageNote": "A group’s members see a line when it joins or leaves the community. They join the community themselves.", // en
-  "community.inThis_one": "{count} group in this community", // en
-  "community.inThis_other": "{count} groups in this community", // en
-  "community.yourGroups": "Your groups you can add", // en
-  "community.noneToAdd": "Groups you’re an admin of that aren’t in a community show here.", // en
-  "community.add": "Add", // en
-  "community.remove": "Remove", // en
-  "community.addName": "Add {name} to the community", // en
-  "community.removeName": "Take {name} out of the community", // en
-  "community.added": "Added {name}", // en
-  "community.removed": "Took {name} out", // en
-  "community.upcoming": "Coming up in this community", // en
-  "community.announcementsShort": "Announcements", // en
 };

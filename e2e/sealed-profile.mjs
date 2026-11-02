@@ -206,7 +206,8 @@ try {
   await composer(A).fill(HELLO);
   await composer(A).press("Enter");
   await B.goto(`${BASE}/chats/${dm}`);
-  await check("Ben gets Ada's first message", B.getByText(HELLO, { exact: true }).first().waitFor({ timeout: T }));
+  // The bubble itself: the page also carries the words where they aren't shown (the chat list behind a request, a live region).
+  await check("Ben gets Ada's first message", B.locator("div[id^='m-']").filter({ hasText: HELLO }).first().waitFor({ timeout: T }));
 
   await A.goto(`${BASE}/settings/account`);
   await A.waitForFunction(() => {
@@ -307,7 +308,7 @@ try {
     await A.locator("form button[type=submit]").last().click();
     await A.waitForURL(/\/communities\/cm_[^/?]+$/, { timeout: T });
     await A.getByText(COMMUNITY, { exact: true }).first().waitFor({ timeout: T });
-    await A.getByText("Private · end-to-end encrypted", { exact: true }).waitFor({ timeout: T });
+    await A.getByText(/Private · end-to-end encrypted/).first().waitFor({ timeout: T });
     const id = new URL(A.url()).pathname.split("/").pop();
     const row = await withDb((db) => db.one("SELECT c.name, c.name_cipher, a.name AS channel, a.name_cipher AS channel_cipher FROM communities c JOIN chats a ON a.id = c.announcement_chat_id WHERE c.id = ?", id));
     if (row.name !== "" || !SEALED.test(row.name_cipher ?? "") || row.channel !== "" || row.channel_cipher !== row.name_cipher) throw new Error(JSON.stringify(row));
@@ -370,7 +371,7 @@ try {
   await check("Send anyway lets it go, and the new browser gets it", (async () => {
     await A.locator("[data-key-hold]").getByRole("button", { name: "Send anyway", exact: true }).click();
     await A.locator("[data-key-hold]").waitFor({ state: "detached", timeout: T });
-    await B2.getByText(HELD, { exact: true }).first().waitFor({ timeout: T });
+    await B2.locator("div[id^='m-']").filter({ hasText: HELD }).first().waitFor({ timeout: T });
   })());
 
   // ===== A block: Ben loses the profile, and the key is replaced =====

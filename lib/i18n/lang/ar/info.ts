@@ -16,13 +16,21 @@ export const ar: Translation<typeof en> = {
   "members_two": "عضوان",
   "members_few": "{count} أعضاء",
   "members_many": "{count} عضوًا",
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "membersSeeAll_one": "عرض الكل ({count})",
+  "membersSeeAll_other": "عرض الكل ({count})",
+  "membersSeeAll_zero": "عرض الكل ({count})",
+  "membersSeeAll_two": "عرض الكل ({count})",
+  "membersSeeAll_few": "عرض الكل ({count})",
+  "membersSeeAll_many": "عرض الكل ({count})",
+  "membersSeeAllHint": "ابحث بالاسم أو باسم المستخدم",
+  "membersSearch": "البحث في الأعضاء",
+  "membersNoMatch": "لا يوجد عضو يطابق «{query}»",
+  "membersFound_one": "تم العثور على {count} عضو",
+  "membersFound_other": "تم العثور على {count} عضو",
+  "membersFound_zero": "تم العثور على {count} عضو",
+  "membersFound_two": "تم العثور على عضوين",
+  "membersFound_few": "تم العثور على {count} أعضاء",
+  "membersFound_many": "تم العثور على {count} عضوًا",
   "subtitle.group_one": "مجموعة · عضو واحد",
   "subtitle.group_other": "مجموعة · {count} عضو",
   "subtitle.group_two": "مجموعة · عضوان",
@@ -34,6 +42,7 @@ export const ar: Translation<typeof en> = {
   "subtitle.channel_few": "قناة · {count} أعضاء",
   "subtitle.channel_many": "قناة · {count} عضوًا",
   "partOf": "جزء من {name}",
+  "channelMembersHidden": "في إعلانات المجتمع، لا يرى الأعضاء إلا مشرفيه، ولا يرى من فيه غيرهم إلا المشرفون.",
   "editName": "تعديل اسم المجموعة",
   "editDescription": "تعديل وصف المجموعة",
   "description.add": "إضافة وصف للمجموعة",
@@ -391,6 +400,9 @@ export const ar: Translation<typeof en> = {
   "common.withMore_many": "{names} +{count}",
   "encryption.groupReactions": "التفاعلات",
   "encryption.groupOpen": "غير مشفّر تمامًا بعد: صورة المجموعة، ومن فيها ومن مشرفوها، وأي الرسائل مثبّتة (لا ما تقوله).",
+  "encryption.groupStillOpen": "غير مشفّرة من طرف إلى طرف: من في المجموعة ومن هم مشرفوها، وهو ما يحتاجه الخادم لتسليم الرسائل. وتبقى صورة المجموعة التي عُيّنت قبل تشفير الصور كما هي حتى يغيّرها أحد.",
+  "encryption.groupPhoto": "صورة المجموعة",
+  "encryption.groupPins": "أي الرسائل مثبّتة، وألقاب الأعضاء",
   "encryption.tabCode": "الرمز",
   "encryption.tabScan": "مسح",
   "encryption.qrLabel": "رقم الأمان بينك وبين {name}، كرمز QR",
@@ -457,8 +469,4 @@ export const ar: Translation<typeof en> = {
   "business.item.open": "فتح {name}",
   "business.labels": "التصنيفات",
   "business.labelsNone": "لا يوجد",
-  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
-  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
-  "encryption.groupPhoto": "The group’s photo", // en
-  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

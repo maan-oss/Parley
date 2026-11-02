@@ -214,6 +214,33 @@ export const rw: Translation<typeof en> = {
   "home.signingOut": "Birimo gusohoka…",
   "home.signOutTitle": "Usohoke muri Parley?",
   "home.signOutBody": "Iyi browser izibagirwa ibiganiro byawe n’urufunguzo rwawe. Ushobora kongera kwinjira igihe cyose.",
+  "home.signOutBodyOthers": "Iki gikoresho kizibagirwa ibiganiro n’imfunguzo by’iyi konti. Izindi konti zawe ziguma zinjiye hano.",
+  "accounts.title": "Konti",
+  "accounts.switch": "Hindura konti",
+  "accounts.switchTo": "Hindukira kuri iyi konti",
+  "accounts.add": "Ongeraho konti",
+  "accounts.addSub": "Injira cyangwa ukore indi. Kugeza kuri {max} kuri iki gikoresho, kandi iyi iguma yinjiye.",
+  "accounts.addTitle": "Ongeraho konti",
+  "accounts.inUse": "Iri gukoreshwa",
+  "accounts.unread_one": "Ubutumwa {count} butarasomwa",
+  "accounts.unread_other": "Ubutumwa {count} butarasomwa",
+  "accounts.othersUnread_one": "Ubutumwa {count} butarasomwa kuri izindi konti zawe",
+  "accounts.othersUnread_other": "Ubutumwa {count} butarasomwa kuri izindi konti zawe",
+  "accounts.more": "Ibindi bya {name}",
+  "accounts.remove": "Kuraho kuri iki gikoresho",
+  "accounts.removeTitle": "Kuraho {name} kuri iki gikoresho?",
+  "accounts.removeBody": "Iki gikoresho kizibagirwa ibiganiro byayo, imfunguzo no gufunga porogaramu, kandi imenyesha ryayo rizahagarara hano. Nta kintu gihinduka ku bindi bikoresho byawe, kandi ushobora kuyongera igihe icyo ari cyo cyose.",
+  "accounts.removeAction": "Kuraho",
+  "accounts.removed": "{name} yakuwe kuri iki gikoresho",
+  "accounts.signOutAll": "Sohoka muri konti zose",
+  "accounts.signOutAllTitle": "Usohoke muri konti zose?",
+  "accounts.signOutAllBody": "Iki gikoresho kizibagirwa ibiganiro n’imfunguzo bya buri konti. Ushobora kongera kwinjira igihe icyo ari cyo cyose.",
+  "accounts.signOutAllAction": "Sohoka muri zose",
+  "accounts.note": "Imenyesha rikomeza kuza riva kuri buri konti, buri imwe ifite izina ryayo. Buri konti ibika hano ibiganiro byayo, imfunguzo, amafoto n’amajwi no gufunga porogaramu.",
+  "accounts.holdPhone": "Kanda umare igihe kuri Igenamiterere ku murongo w’ibibaho kugira ngo uhindure igihe cyose.",
+  "accounts.holdDesktop": "Kanda iburyo ku ifoto yawe mu ruhande kugira ngo uhindure igihe cyose.",
+  "accounts.switching": "Birahindukira kuri {name}",
+  "accounts.inCall": "Rangiza ihamagarwa mbere yo guhindura konti.",
   "home.signOutAction": "Sohoka",
   "home.signedInAs": "Winjiye nka {handle}",
   "account.photoUpdated": "Ifoto y’umwirondoro yavuguruwe",
@@ -226,6 +253,7 @@ export const rw: Translation<typeof en> = {
   "profile.editName": "Hindura izina",
   "profile.editAbout": "Hindura ibyerekeye",
   "profile.addAbout": "Ongeraho umurongo uvuga kuri wowe",
+  "profile.sealedNote": "Amagambo akuranga, ifoto na banner byawe birinzwe kuva ku ruhande rumwe kugeza ku rundi. Abantu bonyine bemerewe n’igenamiterere ry’ibanga ryawe ni bo bashobora kubibona.",
   "profile.hint": "Kanda izina ryawe, umurongo wawe cyangwa banner yawe kugira ngo uyihindure.",
   "profile.bannerUpdated": "Banner yavuguruwe",
   "profile.bannerRemoved": "Banner yakuweho",
@@ -566,7 +594,7 @@ export const rw: Translation<typeof en> = {
   "storage.resetUsage": "Subiza imibare ku ntangiriro",
   "storage.power": "Kuzigama umuriro",
   "storage.powerOff": "Zimye",
-  "storage.powerOn": "On", // en
+  "storage.powerOn": "Biri gukora",
   "storage.powerAuto": "Mu buryo bwikora",
   "storage.powerNote": "Ihagarika ibyinshi mu bigenda n’amashusho kugira ngo Parley ikoreshe batiri nke.",
   "storage.powerAutoNote": "Ikora yonyine igihe batiri iri munsi ya {percent} kandi idacometse.",
@@ -577,6 +605,8 @@ export const rw: Translation<typeof en> = {
   "a11y.reduceMotionSub": "Zimya animasiyo nyinshi",
   "a11y.highContrast": "Itandukaniro rinini",
   "a11y.highContrastSub": "Imipaka n’inyandiko bikomeye kurushaho",
+  "a11y.haptics": "Kunyeganyega ukoze",
+  "a11y.hapticsSub": "Kunyeganyega wumva igihe uhitamo, wohereza no gufata amajwi. Gabanya imigendere ntibizimya.",
   "a11y.textSize": "Ingano y’inyandiko",
   "a11y.sizeDefault": "Isanzwe",
   "a11y.sizeLarger": "Nini",
@@ -680,7 +710,7 @@ export const rw: Translation<typeof en> = {
   "quality.hdSub": "Irasa neza kurushaho, kandi ikubye hafi inshuro enye",
   "quality.note": "Ifoto cyangwa video byose bishobora kujya mu rundi ruhande: kanda HD mbere yo koherezwa.",
   "manage.onDevice": "Media ziri kuri iki gikoresho",
-  "manage.legendMedia": "Media", // en
+  "manage.legendMedia": "Mediya",
   "manage.legendOther": "Other Parley data",
   "manage.legendFree": "Free for Parley",
   "manage.barLabel": "Ububiko iyi browser iha Parley: {media} za media, {other} z’andi makuru, {free} zisigaye",
@@ -809,10 +839,13 @@ export const rw: Translation<typeof en> = {
   "appearance.scheduleOff": "Ukurikiza telefoni yawe",
   "appearance.darkHours": "Umwijima hagati ya",
   "appearance.darkFrom": "Kuva",
-  "appearance.darkTo": "To", // en
+  "appearance.darkTo": "Kugeza",
   "appearance.black": "Umukara rwose",
   "appearance.blackSub": "Umukara nyakuri nijoro, woroheye ecran za OLED",
   "security.notifyOn": "Bonera imenyesha ku bindi bikoresho byawe iyo konti yawe yinjiye ahantu hashya.",
+  "security.hold": "Fata ubutumwa umubare w’umutekano uhindutse",
+  "security.holdSub": "Iyo umuntu wemeje abonye umubare mushya w’umutekano, ubutumwa bumugenewe butegereza kugeza wuwugenzuye.",
+  "security.holdNote": "Umubare w’umutekano uhinduka iyo umuntu yinjiye kuri telefoni cyangwa mushakisha nshya. Akenshi ni ko biba bimeze; gufata ubutumwa bwawe birabyizeza.",
   "security.alertTitle": "Hari winjiye mu konti yawe ahashya",
   "security.alertBody": "{device}. Niba atari wowe, uyisohoreho muri Igenamiterere → Ibikoresho bihujwe.",
   "security.directoryTitle": "Urufunguzo utazi rwanditswe kuri konti yawe",
@@ -837,6 +870,12 @@ export const rw: Translation<typeof en> = {
   "strict.lineLinks": "No link previews, so no page is opened for a link",
   "strict.lineAlerts": "Amatangazo y’umutekano aguma akora",
   "strict.lineMedia": "Media ituruka ku batazwi itegereza ko ukanda",
+  "strict.lineVerified": "Ubutumwa bugenewe uwo wemeje butegereza iyo umubare we w’umutekano uhindutse",
+  "strict.lineTwoStepOn": "Kwemeza mu ntambwe ebyiri biri gukora",
+  "strict.lineTwoStepOff": "Kwemeza mu ntambwe ebyiri bisaba porogaramu yo kwemeza",
+  "strict.setUpTwoStep": "Shyiraho",
+  "strict.twoStepMissing": "Shyiraho kwemeza mu ntambwe ebyiri kugira ngo urangize uburyo bukomeye.",
+  "strict.heldShortOn": "Biri gukora mu gihe uburyo bukomeye buri gukora",
   "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
   "strict.turnOn": "Fungura",
   "strict.turnedOn": "Uburyo bukomeye burakora",
@@ -914,6 +953,7 @@ export const rw: Translation<typeof en> = {
   "family.teen.groups": "Ushobora kukwongera mu matsinda",
   "family.teen.channels": "Imiyoboro",
   "family.teen.meet": "Hura n’abantu",
+  "family.teen.accounts": "Izindi konti kuri iki gikoresho",
   "family.teen.profile": "Ubona status yawe, ifoto yawe, ibikwerekeyeho n’igihe wagaragariye bwa nyuma",
   "family.teen.quiet": "Amasaha y’ituze",
   "family.teen.media": "Media ituruka ku bantu batari abo muvugana",
@@ -946,7 +986,7 @@ export const rw: Translation<typeof en> = {
   "family.teen.endingSub": "Cyangwa vuba, {name} abyemeye.",
   "family.teen.keep": "Komeza ubugenzuzi",
   "family.teen.kept": "Ubugenzuzi buracyakomeje. {name} yabimenyeshejwe.",
-  "family.on": "On", // en
+  "family.on": "Biri gukora",
   "family.off": "Byazimye",
   "family.quiet.span": "{from} kugeza {to}",
   "family.setBy": "Byashyizweho na {name}",
@@ -973,6 +1013,8 @@ export const rw: Translation<typeof en> = {
   "family.parent.channelsSub": "Gukurikira imiyoboro rusange",
   "family.parent.meet": "Hura n’abantu",
   "family.parent.meetSub": "Gushaka no kuboneka ku bantu atazi",
+  "family.parent.accounts": "Izindi konti",
+  "family.parent.accountsSub": "Kongeraho indi konti ya Parley kuri telefoni cyangwa mushakisha yabo",
   "family.parent.profile": "Ubona status ye, ifoto, ibimwerekeyeho n’igihe yagaragariye bwa nyuma",
   "family.parent.profileContacts": "Abo muvugana gusa",
   "family.parent.profileContactsSub": "Abandi babona izina rye gusa",
@@ -982,7 +1024,7 @@ export const rw: Translation<typeof en> = {
   "family.parent.quiet": "Amasaha y’ituze",
   "family.parent.quietSub": "Nta menyesha kuri telefoni ya {name} hagati y’ibi bihe. Amahamagara yawe aracyavuga.",
   "family.parent.quietFrom": "Kuva",
-  "family.parent.quietTo": "To", // en
+  "family.parent.quietTo": "Kugeza",
   "family.parent.quietNote": "Ku isaha ya {name} ubwe, aho ari hose.",
   "family.parent.media": "Media ituruka ku bantu atazi",
   "family.parent.mediaSub": "Amafoto, amashusho na dosiye biturutse ku bantu batari abo {name} avugana na bo bitegereza gukandwa. Buri gihe birakora.",
@@ -1147,46 +1189,4 @@ export const rw: Translation<typeof en> = {
   "business.items.uploading": "Birimo kongeraho ifoto…",
   "business.items.full": "Katalogi yawe yuzuye (ibicuruzwa {max}). Kuraho kimwe ngo wongereho ikindi.",
   "business.items.photoFailed": "Iyo foto ntiyashoboye kongerwaho. Gerageza indi.",
-  "profile.sealedNote": "Your about line, photo and banner are end-to-end encrypted. Only the people your privacy settings allow can see them.", // en
-  "security.hold": "Hold messages on a new safety number", // en
-  "security.holdSub": "When a contact you verified gets a new safety number, messages to them wait until you check it.", // en
-  "security.holdNote": "A safety number changes when someone signs in on a new phone or browser. Usually that’s all it is; holding your messages makes sure.", // en
-  "strict.lineVerified": "Messages to a verified contact wait if their safety number changes", // en
-  "strict.lineTwoStepOn": "Two-step verification is on", // en
-  "strict.lineTwoStepOff": "Two-step verification needs an authenticator app", // en
-  "strict.setUpTwoStep": "Set up", // en
-  "strict.twoStepMissing": "Set up two-step verification to finish strict mode.", // en
-  "strict.heldShortOn": "On while strict mode is on", // en
-  "home.signOutBodyOthers": "This device forgets this account’s chats and keys. Your other accounts here stay signed in.", // en
-  "accounts.title": "Accounts", // en
-  "accounts.switch": "Switch account", // en
-  "accounts.switchTo": "Switch to this account", // en
-  "accounts.add": "Add account", // en
-  "accounts.addSub": "Sign in or create one. Up to {max} on this device, and this one stays signed in.", // en
-  "accounts.addTitle": "Add account", // en
-  "accounts.inUse": "In use", // en
-  "accounts.unread_one": "{count} unread message", // en
-  "accounts.unread_other": "{count} unread messages", // en
-  "accounts.othersUnread_one": "{count} unread message in your other accounts", // en
-  "accounts.othersUnread_other": "{count} unread messages in your other accounts", // en
-  "accounts.more": "More for {name}", // en
-  "accounts.remove": "Remove from this device", // en
-  "accounts.removeTitle": "Remove {name} from this device?", // en
-  "accounts.removeBody": "This device forgets its chats, keys and app lock, and its alerts stop here. Nothing changes on your other devices, and you can add it again any time.", // en
-  "accounts.removeAction": "Remove", // en
-  "accounts.removed": "{name} removed from this device", // en
-  "accounts.signOutAll": "Sign out of all accounts", // en
-  "accounts.signOutAllTitle": "Sign out of all accounts?", // en
-  "accounts.signOutAllBody": "This device forgets every account’s chats and keys. You can sign in again any time.", // en
-  "accounts.signOutAllAction": "Sign out of all", // en
-  "accounts.note": "Alerts keep coming from every account, each one named. Each account keeps its own chats, keys, media and app lock here.", // en
-  "accounts.holdPhone": "Touch and hold Settings in the tab bar to switch at any time.", // en
-  "accounts.holdDesktop": "Right-click your photo in the sidebar to switch at any time.", // en
-  "accounts.switching": "Switching to {name}", // en
-  "accounts.inCall": "End the call before switching accounts.", // en
-  "family.teen.accounts": "Other accounts on this device", // en
-  "family.parent.accounts": "Other accounts", // en
-  "family.parent.accountsSub": "Adding another Parley account on their phone or browser", // en
-  "a11y.haptics": "Haptics", // en
-  "a11y.hapticsSub": "Taps you can feel as you choose, send and record. Reduce motion leaves them on.", // en
 };

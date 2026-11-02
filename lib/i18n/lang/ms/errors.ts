@@ -52,6 +52,9 @@ export const ms: Translation<typeof en> = {
   "meet.translateUnknown": "Parley tidak dapat mengenal pasti bahasa mesej ini.",
   "meet.translateNotHere": "Peranti ini belum dapat menterjemah bahasa mesej ini.",
   "network": "Ada yang tidak kena. Semak sambungan anda dan cuba lagi.",
+  "accounts.limit": "Peranti ini sudah mempunyai {max} akaun. Alih keluar satu untuk menambah yang lain.",
+  "accounts.family": "Peraturan keluarga tidak membenarkan akaun lain pada peranti ini.",
+  "accounts.notHere": "Akaun itu tidak lagi dilog masuk pada peranti ini.",
   "auth.nameMissing": "Tambah nama anda.",
   "auth.handleInvalid": "Nama pengguna menggunakan 3–24 huruf, nombor, titik atau garis bawah.",
   "auth.passwordShort": "Gunakan sekurang-kurangnya {min} aksara untuk kata laluan anda.",
@@ -127,6 +130,10 @@ export const ms: Translation<typeof en> = {
   "calls.removedFromCall": "Anda telah dialih keluar daripada panggilan ini.",
   "calls.waitApproval": "Menunggu hos membenarkan anda masuk.",
   "calls.lobbyFull": "Terlalu ramai orang sedang menunggu untuk menyertai panggilan ini. Cuba lagi kemudian.",
+  "calls.roomLocked": "Hos telah mengunci panggilan ini. Tiada orang baharu boleh menyertai sekarang.",
+  "calls.onlyCreatorLocks": "Hanya orang yang membuat pautan ini boleh mengunci panggilannya.",
+  "calls.badStart": "Pilih masa dari sekarang, dalam tempoh dua tahun.",
+  "calls.badExpiry": "Pilih tarikh yang belum berlalu.",
   "calls.guestSignedIn": "Anda telah log masuk ke Parley. Sertai dengan akaun anda sebaliknya.",
   "calls.guestName": "Taip nama anda untuk menyertai.",
   "calls.reasonEmpty": "Nyatakan atau taip sebab anda memanggil dahulu.",
@@ -253,6 +260,13 @@ export const ms: Translation<typeof en> = {
   "media.uploadEmpty": "Fail itu kosong.",
   "media.uploadFailed": "Muat naik tidak selesai. Semak sambungan anda dan cuba lagi.",
   "media.uploadCancelled": "Muat naik dibatalkan.",
+  "media.keptGone": "Fail ini tidak lagi berada pada peranti ini, jadi ia tidak boleh dihantar. Padamkannya dan hantar semula.",
+  "media.fileOverLimit": "Files up to {gb} GB.", // en
+  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
+  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
+  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
+  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
+  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
   "media.micDenied": "Parley tidak dapat menggunakan mikrofon anda. Benarkannya untuk laman ini dalam tetapan pelayar anda, kemudian cuba lagi.",
   "media.micMissing": "Tiada mikrofon ditemui. Sambungkan satu dan cuba lagi.",
   "media.micUnsupported": "Pelayar ini tidak dapat merakam audio di sini. Mesej suara memerlukan sambungan selamat (HTTPS).",
@@ -316,6 +330,12 @@ export const ms: Translation<typeof en> = {
   "community.joinFirst": "Sertai komuniti dahulu.",
   "community.nameMissing": "Berikan nama kepada komuniti.",
   "community.gone": "Komuniti itu tidak lagi wujud.",
+  "community.private": "Komuniti ini peribadi. Minta salah seorang adminnya untuk menambah anda.",
+  "community.adminsOnly": "Hanya admin komuniti yang boleh melakukannya.",
+  "community.groupGone": "Kumpulan itu tidak wujud lagi.",
+  "community.groupAdminOnly": "Anda boleh menambah kumpulan yang anda menjadi admin.",
+  "community.inAnother": "Kumpulan itu sudah berada dalam komuniti lain.",
+  "community.groupsFull": "Satu komuniti boleh memuatkan sehingga {max} kumpulan.",
   "broadcast.cantSave": "Senarai siaran itu tidak dapat disimpan.",
   "broadcast.nameMissing": "Berikan nama kepada senarai siaran.",
   "broadcast.pickSomeone": "Pilih sekurang-kurangnya seorang.",
@@ -433,27 +453,7 @@ export const ms: Translation<typeof en> = {
   "business.labelsTooMany": "Anda boleh mempunyai sehingga {max} label.",
   "business.labelUnavailable": "Label itu tidak dapat disimpan. Semak namanya.",
   "business.quickRepliesInvalid": "Balasan pantas itu tidak dapat disimpan. Setiap satu memerlukan pintasan sendiri dan beberapa perkataan.",
-  "calls.roomLocked": "The host has locked this call. Nobody new can join it right now.", // en
-  "calls.onlyCreatorLocks": "Only the person who made this link can lock its call.", // en
-  "calls.badStart": "Pick a time from now on, within two years.", // en
-  "calls.badExpiry": "Pick a date that hasn’t passed.", // en
-  "community.private": "This community is private. Ask one of its admins to add you.", // en
-  "community.adminsOnly": "Only the community’s admins can do that.", // en
-  "community.groupGone": "That group no longer exists.", // en
-  "community.groupAdminOnly": "You can add groups you’re an admin of.", // en
-  "community.inAnother": "That group is already in another community.", // en
-  "community.groupsFull": "A community can hold up to {max} groups.", // en
-  "profile.keyChanged": "Your profile changed on another device just now. Try again.", // en
-  "profile.locked": "This device can’t open your profile yet. Open Parley on one of your other devices, then try again.", // en
-  "e2e.keyHeld": "Waiting: their safety number changed. Check it, or choose Send anyway.", // en
-  "accounts.limit": "This device already has {max} accounts. Remove one to add another.", // en
-  "accounts.family": "Family rules don’t allow other accounts on this device.", // en
-  "accounts.notHere": "That account isn’t signed in on this device any more.", // en
-  "media.keptGone": "This file is no longer on this device, so it can’t be sent. Delete it and send it again.", // en
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "profile.keyChanged": "Profil anda baru sahaja berubah pada peranti lain. Cuba lagi.",
+  "profile.locked": "Peranti ini belum dapat membuka profil anda. Buka Parley pada salah satu peranti anda yang lain, kemudian cuba lagi.",
+  "e2e.keyHeld": "Menunggu: nombor keselamatan mereka berubah. Semak nombor itu, atau pilih Hantar juga.",
 };

@@ -204,6 +204,16 @@ export const ar: Translation<typeof en> = {
   "nav.newChat": "بدء دردشة جديدة",
   "connection.connecting": "جارٍ الاتصال…",
   "connection.waiting": "في انتظار الشبكة",
+  "connection.queued_one": "{count} بانتظار الإرسال",
+  "connection.queued_other": "{count} بانتظار الإرسال",
+  "connection.queued_zero": "{count} بانتظار الإرسال",
+  "connection.queued_two": "{count} بانتظار الإرسال",
+  "connection.queued_few": "{count} بانتظار الإرسال",
+  "connection.queued_many": "{count} بانتظار الإرسال",
+  "waiting.title": "بانتظار الإرسال",
+  "waiting.note": "تُرسل هذه من تلقاء نفسها، بهذا الترتيب، بمجرد أن يتمكن Parley من الوصول إلى الشبكة. أما الصور والرسائل الصوتية والملفات فتنتظر مختومةً على هذا الجهاز.",
+  "waiting.none": "تم إرسال كل شيء.",
+  "waiting.clock": "قيد الانتظار",
   "connection.back": "تم الاتصال",
   "update.ready": "التحديث جاهز",
   "update.restart": "إعادة التشغيل",
@@ -228,6 +238,7 @@ export const ar: Translation<typeof en> = {
   "alert.newMessage": "رسالة جديدة",
   "alert.mentioned": "أشار إليك {name} في {chat}",
   "alert.fromSender": "{name}: {text}", // en
+  "alert.forAccount": "{title} · {account}", // en
   "refreshed": "كل شيء محدّث",
   "search.archived": "ابحث في الدردشات المؤرشفة",
   "search.messages": "الرسائل",
@@ -365,11 +376,4 @@ export const ar: Translation<typeof en> = {
   "labels.none": "ليس لديك أي تصنيفات بعد. أنشئ تصنيفًا ثم ضعه على هذه الدردشة.",
   "labels.new": "تصنيف جديد",
   "labels.saved": "تم حفظ التصنيفات",
-  "alert.forAccount": "{title} · {account}", // en
-  "connection.queued_one": "{count} to send", // en
-  "connection.queued_other": "{count} to send", // en
-  "waiting.title": "Waiting to send", // en
-  "waiting.note": "These go by themselves, in this order, as soon as Parley can reach the network. Photos, voice messages and files wait sealed on this device.", // en
-  "waiting.none": "Everything has been sent.", // en
-  "waiting.clock": "Waiting", // en
 };

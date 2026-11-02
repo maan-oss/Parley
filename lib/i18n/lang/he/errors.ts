@@ -52,6 +52,9 @@ export const he: Translation<typeof en> = {
   "meet.translateUnknown": "Parley לא הצליח לזהות באיזו שפה ההודעה הזו.",
   "meet.translateNotHere": "המכשיר הזה עדיין לא יכול לתרגם את השפה של ההודעה הזו.",
   "network": "משהו השתבש. בדוק את החיבור שלך ונסה שוב.",
+  "accounts.limit": "כבר יש {max} חשבונות במכשיר הזה. הסר אחד כדי להוסיף אחר.",
+  "accounts.family": "כללי המשפחה לא מאפשרים חשבונות אחרים במכשיר הזה.",
+  "accounts.notHere": "החשבון הזה כבר לא מחובר במכשיר הזה.",
   "auth.nameMissing": "הוסף את השם שלך.",
   "auth.handleInvalid": "שמות משתמש מכילים 3–24 אותיות, ספרות, נקודות או קווים תחתונים.",
   "auth.passwordShort": "השתמש בלפחות {min} תווים לסיסמה שלך.",
@@ -127,6 +130,10 @@ export const he: Translation<typeof en> = {
   "calls.removedFromCall": "הוסרת מהשיחה הזו.",
   "calls.waitApproval": "ממתין שהמארח יכניס אותך.",
   "calls.lobbyFull": "יותר מדי אנשים ממתינים להצטרף לשיחה הזו. נסה שוב מאוחר יותר.",
+  "calls.roomLocked": "המארח נעל את השיחה הזו. אף אחד חדש לא יכול להצטרף אליה כרגע.",
+  "calls.onlyCreatorLocks": "רק מי שיצר את הקישור הזה יכול לנעול את השיחה שלו.",
+  "calls.badStart": "בחר זמן מעכשיו והלאה, בתוך שנתיים.",
+  "calls.badExpiry": "בחר תאריך שלא עבר.",
   "calls.guestSignedIn": "אתה מחובר ל-Parley. הצטרף עם החשבון שלך במקום זאת.",
   "calls.guestName": "הזן את השם שלך כדי להצטרף.",
   "calls.reasonEmpty": "קודם אמור או כתוב למה אתה מתקשר.",
@@ -253,6 +260,13 @@ export const he: Translation<typeof en> = {
   "media.uploadEmpty": "הקובץ הזה ריק.",
   "media.uploadFailed": "ההעלאה לא הסתיימה. בדוק את החיבור שלך ונסה שוב.",
   "media.uploadCancelled": "ההעלאה בוטלה.",
+  "media.keptGone": "הקובץ הזה כבר לא נמצא במכשיר הזה, ולכן אי אפשר לשלוח אותו. מחק אותו ושלח אותו שוב.",
+  "media.fileOverLimit": "Files up to {gb} GB.", // en
+  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
+  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
+  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
+  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
+  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
   "media.micDenied": "ל-Parley אין אפשרות להשתמש במיקרופון שלך. אשר זאת לאתר הזה בהגדרות הדפדפן, ואז נסה שוב.",
   "media.micMissing": "לא נמצא מיקרופון. חבר אחד ונסה שוב.",
   "media.micUnsupported": "הדפדפן הזה לא יכול להקליט אודיו כאן. הודעות קוליות דורשות חיבור מאובטח (HTTPS).",
@@ -316,6 +330,12 @@ export const he: Translation<typeof en> = {
   "community.joinFirst": "הצטרף לקהילה קודם.",
   "community.nameMissing": "תן לקהילה שם.",
   "community.gone": "הקהילה הזו כבר אינה קיימת.",
+  "community.private": "הקהילה הזו פרטית. בקש ממנהל שלה להוסיף אותך.",
+  "community.adminsOnly": "רק מנהלי הקהילה יכולים לעשות את זה.",
+  "community.groupGone": "הקבוצה הזו כבר לא קיימת.",
+  "community.groupAdminOnly": "אפשר להוסיף קבוצות שאתה מנהל בהן.",
+  "community.inAnother": "הקבוצה הזו כבר נמצאת בקהילה אחרת.",
+  "community.groupsFull": "קהילה יכולה להכיל עד {max} קבוצות.",
   "broadcast.cantSave": "אי אפשר לשמור את רשימת התפוצה הזו.",
   "broadcast.nameMissing": "תן לרשימת התפוצה שם.",
   "broadcast.pickSomeone": "בחר לפחות אדם אחד.",
@@ -433,27 +453,7 @@ export const he: Translation<typeof en> = {
   "business.labelsTooMany": "יכולות להיות לך עד {max} תוויות.",
   "business.labelUnavailable": "אי אפשר היה לשמור את התווית הזו. בדוק את השם שלה.",
   "business.quickRepliesInvalid": "אי אפשר היה לשמור את התשובות המהירות האלה. לכל אחת צריך קיצור משלה וכמה מילים.",
-  "calls.roomLocked": "The host has locked this call. Nobody new can join it right now.", // en
-  "calls.onlyCreatorLocks": "Only the person who made this link can lock its call.", // en
-  "calls.badStart": "Pick a time from now on, within two years.", // en
-  "calls.badExpiry": "Pick a date that hasn’t passed.", // en
-  "community.private": "This community is private. Ask one of its admins to add you.", // en
-  "community.adminsOnly": "Only the community’s admins can do that.", // en
-  "community.groupGone": "That group no longer exists.", // en
-  "community.groupAdminOnly": "You can add groups you’re an admin of.", // en
-  "community.inAnother": "That group is already in another community.", // en
-  "community.groupsFull": "A community can hold up to {max} groups.", // en
-  "profile.keyChanged": "Your profile changed on another device just now. Try again.", // en
-  "profile.locked": "This device can’t open your profile yet. Open Parley on one of your other devices, then try again.", // en
-  "e2e.keyHeld": "Waiting: their safety number changed. Check it, or choose Send anyway.", // en
-  "accounts.limit": "This device already has {max} accounts. Remove one to add another.", // en
-  "accounts.family": "Family rules don’t allow other accounts on this device.", // en
-  "accounts.notHere": "That account isn’t signed in on this device any more.", // en
-  "media.keptGone": "This file is no longer on this device, so it can’t be sent. Delete it and send it again.", // en
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "profile.keyChanged": "הפרופיל שלך השתנה הרגע במכשיר אחר. נסה שוב.",
+  "profile.locked": "המכשיר הזה עדיין לא יכול לפתוח את הפרופיל שלך. פתח את Parley באחד המכשירים האחרים שלך, ואז נסה שוב.",
+  "e2e.keyHeld": "ממתין: מספר הבטיחות שלו השתנה. בדוק אותו, או בחר “שלח בכל זאת”.",
 };

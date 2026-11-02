@@ -92,7 +92,7 @@ export const ms: Translation<typeof en> = {
   "folders.rule.unread": "Semua sembang yang belum dibaca",
   "folders.rule.excludeMuted": "Sembang yang disenyapkan",
   "folders.rule.excludeRead": "Sembang yang telah anda baca",
-  "folders.edit": "Edit folder", // en
+  "folders.edit": "Sunting folder",
   "folders.name": "Nama folder",
   "folders.chats": "Sembang dalam folder ini",
   "folders.hint": "Pilih sembang yang dipaparkan di bawah folder ini dalam senarai Sembang anda.",
@@ -184,6 +184,12 @@ export const ms: Translation<typeof en> = {
   "nav.newChat": "Mulakan sembang baharu",
   "connection.connecting": "Sedang menyambung…",
   "connection.waiting": "Menunggu rangkaian",
+  "connection.queued_one": "{count} menunggu untuk dihantar",
+  "connection.queued_other": "{count} menunggu untuk dihantar",
+  "waiting.title": "Menunggu untuk dihantar",
+  "waiting.note": "Ini dihantar dengan sendirinya, mengikut urutan ini, sebaik sahaja Parley dapat mencapai rangkaian. Foto, mesej suara dan fail menunggu dalam keadaan disulitkan pada peranti ini.",
+  "waiting.none": "Semuanya telah dihantar.",
+  "waiting.clock": "Menunggu",
   "connection.back": "Disambungkan",
   "update.ready": "Kemas kini sudah sedia",
   "update.restart": "Mulakan semula",
@@ -204,6 +210,7 @@ export const ms: Translation<typeof en> = {
   "alert.newMessage": "Mesej baharu",
   "alert.mentioned": "{name} menyebut anda dalam {chat}",
   "alert.fromSender": "{name}: {text}", // en
+  "alert.forAccount": "{title} · {account}", // en
   "refreshed": "Terkini",
   "search.archived": "Cari sembang diarkibkan",
   "search.messages": "Mesej",
@@ -341,11 +348,4 @@ export const ms: Translation<typeof en> = {
   "labels.none": "Anda belum mempunyai sebarang label. Cipta satu, kemudian letakkannya pada sembang ini.",
   "labels.new": "Label baharu",
   "labels.saved": "Label disimpan",
-  "alert.forAccount": "{title} · {account}", // en
-  "connection.queued_one": "{count} to send", // en
-  "connection.queued_other": "{count} to send", // en
-  "waiting.title": "Waiting to send", // en
-  "waiting.note": "These go by themselves, in this order, as soon as Parley can reach the network. Photos, voice messages and files wait sealed on this device.", // en
-  "waiting.none": "Everything has been sent.", // en
-  "waiting.clock": "Waiting", // en
 };

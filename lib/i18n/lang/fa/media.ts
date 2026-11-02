@@ -51,6 +51,10 @@ export const fa: Translation<typeof en> = {
   "videoSend.label": "ارسال ویدیو",
   "videoSend.preview": "ویدیویی که ارسال می‌کنید",
   "videoSend.close": "این ویدیو ارسال نشود",
+  "videoSend.gif": "ارسال به‌صورت GIF",
+  "videoSend.gifOn": "به‌صورت GIF ارسال می‌شود: بی‌صدا و تکرارشونده",
+  "loadGif": "بارگذاری GIF",
+  "openGif": "باز کردن GIF",
   "editor.originalNoEdits": "«ارسال اصل» عکس را همان‌طور که گرفته شده، بدون ویرایش‌های شما ارسال می‌کند.",
   "editor.addText": "افزودن متن",
   "editor.draw": "نقاشی",
@@ -332,17 +336,13 @@ export const fa: Translation<typeof en> = {
   "scan.reading": "در حال خواندن متن…",
   "scan.skipReading": "رد کردن خواندن متن",
   "viewer.playMotion": "پخش حرکت",
-  "videoSend.gif": "Send as GIF", // en
-  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
-  "loadGif": "Load GIF", // en
-  "openGif": "Open GIF", // en
-  "viewer.saveMenu": "Save", // en
-  "viewer.saveMotionVideo": "Save as video", // en
-  "editor.motionLabel": "Send with motion", // en
-  "editor.motionOn": "Motion", // en
-  "editor.motionStill": "Still", // en
-  "editor.motionOnHint": "The few seconds around the photo go with it. Tap to send the photo only.", // en
-  "editor.motionOffHint": "Only the photo goes. Tap to send its motion too.", // en
-  "editor.coverFrame": "Photo from the motion", // en
-  "editor.coverCamera": "The photo the camera took", // en
+  "viewer.saveMenu": "ذخیره",
+  "viewer.saveMotionVideo": "ذخیره به‌صورت ویدیو",
+  "editor.motionLabel": "ارسال همراه با حرکت",
+  "editor.motionOn": "حرکت",
+  "editor.motionStill": "ثابت",
+  "editor.motionOnHint": "چند ثانیه پیرامون عکس هم همراه آن ارسال می‌شود. برای ارسال فقط عکس ضربه بزنید.",
+  "editor.motionOffHint": "فقط عکس ارسال می‌شود. برای ارسال حرکت آن هم ضربه بزنید.",
+  "editor.coverFrame": "عکسی از حرکت",
+  "editor.coverCamera": "عکسی که دوربین گرفته است",
 };

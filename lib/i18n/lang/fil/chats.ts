@@ -184,6 +184,12 @@ export const fil: Translation<typeof en> = {
   "nav.newChat": "Magsimula ng bagong chat",
   "connection.connecting": "Kumokonekta…",
   "connection.waiting": "Naghihintay ng network",
+  "connection.queued_one": "{count} ang ipapadala",
+  "connection.queued_other": "{count} ang ipapadala",
+  "waiting.title": "Naghihintay na maipadala",
+  "waiting.note": "Kusa itong maipapadala, sa ayos na ito, sa sandaling maabot ng Parley ang network. Naghihintay nang naka-encrypt sa device na ito ang mga larawan, voice message at file.",
+  "waiting.none": "Naipadala na ang lahat.",
+  "waiting.clock": "Naghihintay",
   "connection.back": "Nakakonekta",
   "update.ready": "Handa na ang update",
   "update.restart": "I-restart",
@@ -204,6 +210,7 @@ export const fil: Translation<typeof en> = {
   "alert.newMessage": "Bagong mensahe",
   "alert.mentioned": "Binanggit ka ni {name} sa {chat}",
   "alert.fromSender": "{name}: {text}", // en
+  "alert.forAccount": "{title} · {account}", // en
   "refreshed": "Napapanahon na",
   "search.archived": "Maghanap sa mga naka-archive na chat",
   "search.messages": "Mga mensahe",
@@ -341,11 +348,4 @@ export const fil: Translation<typeof en> = {
   "labels.none": "Wala ka pang label. Gumawa ng isa, saka ilagay sa chat na ito.",
   "labels.new": "Bagong label",
   "labels.saved": "Na-save ang mga label",
-  "alert.forAccount": "{title} · {account}", // en
-  "connection.queued_one": "{count} to send", // en
-  "connection.queued_other": "{count} to send", // en
-  "waiting.title": "Waiting to send", // en
-  "waiting.note": "These go by themselves, in this order, as soon as Parley can reach the network. Photos, voice messages and files wait sealed on this device.", // en
-  "waiting.none": "Everything has been sent.", // en
-  "waiting.clock": "Waiting", // en
 };

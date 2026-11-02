@@ -52,6 +52,9 @@ export const uz: Translation<typeof en> = {
   "meet.translateUnknown": "Parley bu xabar qaysi tilda ekanini aniqlay olmadi.",
   "meet.translateNotHere": "Bu qurilma bu xabarning tilini hali tarjima qila olmaydi.",
   "network": "Nimadir noto‘g‘ri ketdi. Ulanishingizni tekshirib, qayta urinib ko‘ring.",
+  "accounts.limit": "Bu qurilmada allaqachon {max} ta hisob bor. Yangisini qo‘shish uchun bittasini olib tashlang.",
+  "accounts.family": "Oila qoidalari bu qurilmada boshqa hisoblarga ruxsat bermaydi.",
+  "accounts.notHere": "Bu hisob endi bu qurilmada tizimga kirmagan.",
   "auth.nameMissing": "Ismingizni kiriting.",
   "auth.handleInvalid": "Foydalanuvchi nomlarida 3–24 ta harf, raqam, nuqta yoki pastki chiziq bo‘lishi mumkin.",
   "auth.passwordShort": "Parolingiz uchun kamida {min} ta belgi kiriting.",
@@ -127,6 +130,10 @@ export const uz: Translation<typeof en> = {
   "calls.removedFromCall": "Siz bu qo‘ng‘iroqdan chiqarildingiz.",
   "calls.waitApproval": "Tashkilotchi sizni kiritishi kutilmoqda.",
   "calls.lobbyFull": "Bu qo‘ng‘iroqqa qo‘shilishni juda ko‘p odam kutmoqda. Keyinroq qayta urinib ko‘ring.",
+  "calls.roomLocked": "Tashkilotchi bu qo‘ng‘iroqni qulfladi. Hozir yangi hech kim qo‘shila olmaydi.",
+  "calls.onlyCreatorLocks": "Qo‘ng‘iroqni faqat bu havolani yaratgan odam qulflay oladi.",
+  "calls.badStart": "Hozirdan boshlab ikki yil ichidagi vaqtni tanlang.",
+  "calls.badExpiry": "O‘tib ketmagan sanani tanlang.",
   "calls.guestSignedIn": "Siz Parley’ga kirgansiz. Buning o‘rniga hisobingiz bilan qo‘shiling.",
   "calls.guestName": "Qo‘shilish uchun ismingizni kiriting.",
   "calls.reasonEmpty": "Avval nega qo‘ng‘iroq qilayotganingizni ayting yoki yozing.",
@@ -253,6 +260,13 @@ export const uz: Translation<typeof en> = {
   "media.uploadEmpty": "Bu fayl bo‘sh.",
   "media.uploadFailed": "Yuklash tugamadi. Ulanishni tekshirib, qayta urinib ko‘ring.",
   "media.uploadCancelled": "Yuklash bekor qilindi.",
+  "media.keptGone": "Bu fayl endi bu qurilmada yo‘q, shuning uchun uni yuborib bo‘lmaydi. Uni o‘chirib, qayta yuboring.",
+  "media.fileOverLimit": "Files up to {gb} GB.", // en
+  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
+  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
+  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
+  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
+  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
   "media.micDenied": "Parley mikrofondan foydalana olmaydi. Brauzer sozlamalarida bu sayt uchun ruxsat bering, so‘ng qayta urinib ko‘ring.",
   "media.micMissing": "Mikrofon topilmadi. Mikrofon ulab, qayta urinib ko‘ring.",
   "media.micUnsupported": "Bu brauzer bu yerda audio yozib ola olmaydi. Ovozli xabarlar xavfsiz (HTTPS) ulanishni talab qiladi.",
@@ -316,6 +330,12 @@ export const uz: Translation<typeof en> = {
   "community.joinFirst": "Avval hamjamiyatga qo‘shiling.",
   "community.nameMissing": "Hamjamiyatga nom bering.",
   "community.gone": "Bu hamjamiyat endi mavjud emas.",
+  "community.private": "Bu hamjamiyat yopiq. Uning administratorlaridan biridan sizni qo‘shishini so‘rang.",
+  "community.adminsOnly": "Buni faqat hamjamiyat administratorlari qila oladi.",
+  "community.groupGone": "Bu guruh endi mavjud emas.",
+  "community.groupAdminOnly": "Faqat o‘zingiz administrator bo‘lgan guruhlarni qo‘sha olasiz.",
+  "community.inAnother": "Bu guruh allaqachon boshqa hamjamiyatda.",
+  "community.groupsFull": "Hamjamiyatda ko‘pi bilan {max} ta guruh bo‘lishi mumkin.",
   "broadcast.cantSave": "Bu ommaviy ro‘yxatni saqlab bo‘lmaydi.",
   "broadcast.nameMissing": "Ommaviy ro‘yxatga nom bering.",
   "broadcast.pickSomeone": "Kamida bitta odamni tanlang.",
@@ -433,27 +453,7 @@ export const uz: Translation<typeof en> = {
   "business.labelsTooMany": "Sizda ko‘pi bilan {max} ta yorliq bo‘lishi mumkin.",
   "business.labelUnavailable": "Bu yorliq saqlanmadi. Uning nomini tekshiring.",
   "business.quickRepliesInvalid": "Bu tezkor javoblar saqlanmadi. Har birining o‘z qisqa yo‘li va bir nechta so‘zi bo‘lishi kerak.",
-  "calls.roomLocked": "The host has locked this call. Nobody new can join it right now.", // en
-  "calls.onlyCreatorLocks": "Only the person who made this link can lock its call.", // en
-  "calls.badStart": "Pick a time from now on, within two years.", // en
-  "calls.badExpiry": "Pick a date that hasn’t passed.", // en
-  "community.private": "This community is private. Ask one of its admins to add you.", // en
-  "community.adminsOnly": "Only the community’s admins can do that.", // en
-  "community.groupGone": "That group no longer exists.", // en
-  "community.groupAdminOnly": "You can add groups you’re an admin of.", // en
-  "community.inAnother": "That group is already in another community.", // en
-  "community.groupsFull": "A community can hold up to {max} groups.", // en
-  "profile.keyChanged": "Your profile changed on another device just now. Try again.", // en
-  "profile.locked": "This device can’t open your profile yet. Open Parley on one of your other devices, then try again.", // en
-  "e2e.keyHeld": "Waiting: their safety number changed. Check it, or choose Send anyway.", // en
-  "accounts.limit": "This device already has {max} accounts. Remove one to add another.", // en
-  "accounts.family": "Family rules don’t allow other accounts on this device.", // en
-  "accounts.notHere": "That account isn’t signed in on this device any more.", // en
-  "media.keptGone": "This file is no longer on this device, so it can’t be sent. Delete it and send it again.", // en
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "profile.keyChanged": "Profilingiz hozirgina boshqa qurilmada o‘zgardi. Qayta urinib ko‘ring.",
+  "profile.locked": "Bu qurilma profilingizni hali ocha olmaydi. Boshqa qurilmalaringizdan birida Parley’ni ochib, qayta urinib ko‘ring.",
+  "e2e.keyHeld": "Kutilmoqda: ularning xavfsizlik raqami o‘zgardi. Uni tekshiring yoki “Baribir yuborish” ni tanlang.",
 };

@@ -51,6 +51,10 @@ export const nl: Translation<typeof en> = {
   "videoSend.label": "Video versturen",
   "videoSend.preview": "De video die u verstuurt",
   "videoSend.close": "Deze video niet versturen",
+  "videoSend.gif": "Verzenden als GIF",
+  "videoSend.gifOn": "Wordt verzonden als GIF: zonder geluid, in een lus",
+  "loadGif": "GIF laden",
+  "openGif": "GIF openen",
   "editor.originalNoEdits": "Met “Origineel verzenden” wordt de foto verzonden zoals hij is gemaakt, zonder uw bewerkingen.",
   "editor.addText": "Tekst toevoegen",
   "editor.draw": "Tekenen",
@@ -103,7 +107,7 @@ export const nl: Translation<typeof en> = {
   "viewer.closeOnceVideo": "Eenmalig te bekijken video sluiten",
   "viewer.oncePhoto": "Deze foto kan maar één keer worden bekeken",
   "viewer.onceVideo": "Deze video kan maar één keer worden bekeken",
-  "viewer.sentAt": "{day}, {time}", // en
+  "viewer.sentAt": "{day} om {time}",
   "viewer.video": "Video", // en
   "viewer.saveVideo": "Video opslaan",
   "viewer.fullscreen": "Volledig scherm",
@@ -332,17 +336,13 @@ export const nl: Translation<typeof en> = {
   "scan.reading": "Tekst wordt gelezen…",
   "scan.skipReading": "Tekst niet lezen",
   "viewer.playMotion": "Beweging afspelen",
-  "videoSend.gif": "Send as GIF", // en
-  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
-  "loadGif": "Load GIF", // en
-  "openGif": "Open GIF", // en
-  "viewer.saveMenu": "Save", // en
-  "viewer.saveMotionVideo": "Save as video", // en
-  "editor.motionLabel": "Send with motion", // en
-  "editor.motionOn": "Motion", // en
-  "editor.motionStill": "Still", // en
-  "editor.motionOnHint": "The few seconds around the photo go with it. Tap to send the photo only.", // en
-  "editor.motionOffHint": "Only the photo goes. Tap to send its motion too.", // en
-  "editor.coverFrame": "Photo from the motion", // en
-  "editor.coverCamera": "The photo the camera took", // en
+  "viewer.saveMenu": "Opslaan",
+  "viewer.saveMotionVideo": "Opslaan als video",
+  "editor.motionLabel": "Verzenden met beweging",
+  "editor.motionOn": "Beweging",
+  "editor.motionStill": "Stilstaand",
+  "editor.motionOnHint": "De paar seconden rond de foto gaan mee. Tik om alleen de foto te verzenden.",
+  "editor.motionOffHint": "Alleen de foto wordt verzonden. Tik om de beweging ook mee te sturen.",
+  "editor.coverFrame": "Foto uit de beweging",
+  "editor.coverCamera": "De foto die de camera heeft gemaakt",
 };

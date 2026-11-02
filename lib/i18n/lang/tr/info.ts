@@ -13,18 +13,19 @@ export const tr: Translation<typeof en> = {
   "memberAdmin": "{name}, yönetici",
   "members_one": "{count} üye",
   "members_other": "{count} üye",
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "membersSeeAll_one": "Tümünü gör ({count})",
+  "membersSeeAll_other": "Tümünü gör ({count})",
+  "membersSeeAllHint": "Ada veya kullanıcı adına göre ara",
+  "membersSearch": "Üyelerde ara",
+  "membersNoMatch": "“{query}” ile eşleşen üye yok",
+  "membersFound_one": "{count} üye bulundu",
+  "membersFound_other": "{count} üye bulundu",
   "subtitle.group_one": "Grup · {count} üye",
   "subtitle.group_other": "Grup · {count} üye",
   "subtitle.channel_one": "Kanal · {count} üye",
   "subtitle.channel_other": "Kanal · {count} üye",
   "partOf": "Şu topluluğun parçası: {name}",
+  "channelMembersHidden": "Bir topluluğun duyurularında üyeler yalnızca yöneticileri görür; kimlerin katıldığını da yalnızca yöneticiler görür.",
   "editName": "Grup adını düzenle",
   "editDescription": "Grup açıklamasını düzenle",
   "description.add": "Grup açıklaması ekle",
@@ -36,7 +37,7 @@ export const tr: Translation<typeof en> = {
   "photo.updated": "Grup fotoğrafı güncellendi",
   "photo.removed": "Grup fotoğrafı kaldırıldı",
   "action.audio": "Ses",
-  "action.video": "Video", // en
+  "action.video": "Görüntülü",
   "action.schedule": "Planla",
   "action.addPeople": "Kişi ekle",
   "addNoMatch": "Parley’de bununla eşleşen kimse yok.",
@@ -362,6 +363,9 @@ export const tr: Translation<typeof en> = {
   "common.withMore_other": "{names} +{count}", // en
   "encryption.groupReactions": "Tepkiler",
   "encryption.groupOpen": "Henüz uçtan uca şifreli değil: grup fotoğrafı, grupta kimlerin olduğu ve yöneticilerin kim olduğu, hangi mesajların sabitlendiği (içerikleri değil).",
+  "encryption.groupStillOpen": "Uçtan uca şifreli değil: gruptakiler ve yöneticileri; sunucunun mesajları iletmek için buna ihtiyacı var. Fotoğraflar şifrelenmeye başlamadan önce ayarlanmış bir grup fotoğrafı, biri değiştirene kadar olduğu gibi kalır.",
+  "encryption.groupPhoto": "Grubun fotoğrafı",
+  "encryption.groupPins": "Hangi mesajların sabitlendiği ve üye etiketleri",
   "encryption.tabCode": "Kod",
   "encryption.tabScan": "Tara",
   "encryption.qrLabel": "{name} ile güvenlik numaranız, QR kodu olarak",
@@ -424,8 +428,4 @@ export const tr: Translation<typeof en> = {
   "business.item.open": "{name} ürününü aç",
   "business.labels": "Etiketler",
   "business.labelsNone": "Yok",
-  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
-  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
-  "encryption.groupPhoto": "The group’s photo", // en
-  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

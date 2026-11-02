@@ -13,18 +13,19 @@ export const lo: Translation<typeof en> = {
   "memberAdmin": "{name}, ຜູ້ດູແລ",
   "members_one": "ສະມາຊິກ {count} ຄົນ",
   "members_other": "ສະມາຊິກ {count} ຄົນ",
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "membersSeeAll_one": "ເບິ່ງທັງໝົດ {count} ຄົນ",
+  "membersSeeAll_other": "ເບິ່ງທັງໝົດ {count} ຄົນ",
+  "membersSeeAllHint": "ຄົ້ນຫາດ້ວຍຊື່ ຫຼື ຊື່ຜູ້ໃຊ້",
+  "membersSearch": "ຄົ້ນຫາສະມາຊິກ",
+  "membersNoMatch": "ບໍ່ມີສະມາຊິກທີ່ກົງກັບ “{query}”",
+  "membersFound_one": "ພົບສະມາຊິກ {count} ຄົນ",
+  "membersFound_other": "ພົບສະມາຊິກ {count} ຄົນ",
   "subtitle.group_one": "ກຸ່ມ · ສະມາຊິກ {count} ຄົນ",
   "subtitle.group_other": "ກຸ່ມ · ສະມາຊິກ {count} ຄົນ",
   "subtitle.channel_one": "ຊ່ອງ · ສະມາຊິກ {count} ຄົນ",
   "subtitle.channel_other": "ຊ່ອງ · ສະມາຊິກ {count} ຄົນ",
   "partOf": "ເປັນສ່ວນໜຶ່ງຂອງ {name}",
+  "channelMembersHidden": "ໃນປະກາດຂອງຊຸມຊົນ, ສະມາຊິກເຫັນສະເພາະຜູ້ດູແລ, ແລະ ມີແຕ່ຜູ້ດູແລທີ່ເຫັນວ່າມີໃຜຢູ່ໃນນັ້ນອີກ.",
   "editName": "ແກ້ໄຂຊື່ກຸ່ມ",
   "editDescription": "ແກ້ໄຂຄຳອະທິບາຍກຸ່ມ",
   "description.add": "ເພີ່ມຄຳອະທິບາຍກຸ່ມ",
@@ -362,6 +363,9 @@ export const lo: Translation<typeof en> = {
   "common.withMore_other": "{names} +{count}", // en
   "encryption.groupReactions": "ປະຕິກິລິຍາ",
   "encryption.groupOpen": "ຍັງບໍ່ໄດ້ເຂົ້າລະຫັດແບບຕົ້ນທາງເຖິງປາຍທາງ: ຮູບກຸ່ມ, ໃຜຢູ່ໃນກຸ່ມ ແລະ ໃຜເປັນຜູ້ດູແລ, ແລະ ຂໍ້ຄວາມໃດຖືກປັກໝຸດ (ບໍ່ລວມເນື້ອຫາຂອງຂໍ້ຄວາມ).",
+  "encryption.groupStillOpen": "ບໍ່ໄດ້ເຂົ້າລະຫັດແບບ end-to-end: ມີໃຜຢູ່ໃນກຸ່ມ ແລະ ໃຜເປັນຜູ້ດູແລ, ເຊິ່ງເຊີບເວີຕ້ອງໃຊ້ເພື່ອສົ່ງຂໍ້ຄວາມ. ຮູບກຸ່ມທີ່ຕັ້ງໄວ້ກ່ອນທີ່ຮູບຈະຖືກເຂົ້າລະຫັດຈະຄົງເດີມຈົນກວ່າຈະມີຄົນປ່ຽນ.",
+  "encryption.groupPhoto": "ຮູບຂອງກຸ່ມ",
+  "encryption.groupPins": "ຂໍ້ຄວາມໃດທີ່ປັກໝຸດໄວ້, ແລະ ແທັກສະມາຊິກ",
   "encryption.tabCode": "ລະຫັດ",
   "encryption.tabScan": "ສະແກນ",
   "encryption.qrLabel": "ເລກຄວາມປອດໄພຂອງທ່ານກັບ {name} ໃນຮູບແບບລະຫັດ QR",
@@ -424,8 +428,4 @@ export const lo: Translation<typeof en> = {
   "business.item.open": "ເປີດ {name}",
   "business.labels": "ປ້າຍກຳກັບ",
   "business.labelsNone": "ບໍ່ມີ",
-  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
-  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
-  "encryption.groupPhoto": "The group’s photo", // en
-  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

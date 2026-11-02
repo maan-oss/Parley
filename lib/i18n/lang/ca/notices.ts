@@ -9,6 +9,10 @@ export const ca: Translation<typeof en> = {
   "addedYouTo": "{who} l’ha afegit",
   "joinedByLink": "{who} s’ha unit amb un enllaç d’invitació",
   "joinedByLinkYou": "S’ha unit amb un enllaç d’invitació",
+  "communityAdded": "{who} ha afegit aquest grup a la comunitat «{name}»",
+  "communityAddedYou": "Ha afegit aquest grup a la comunitat «{name}»",
+  "communityRemoved": "{who} ha tret aquest grup de la comunitat «{name}»",
+  "communityRemovedYou": "Ha tret aquest grup de la comunitat «{name}»",
   "left": "{who} ha sortit",
   "leftYou": "Ha sortit",
   "removed": "{who} ha eliminat {them}",
@@ -107,8 +111,4 @@ export const ca: Translation<typeof en> = {
   "family.endKeptTeen": "Ha decidit mantenir la supervisió, i {parent} n’ha rebut l’avís",
   "family.ended": "La supervisió del compte de {teen} ha acabat. Ara aquesta persona pot tornar a canviar la seva configuració.",
   "family.endedTeen": "La supervisió de {parent} ha acabat. Ara pot tornar a canviar la seva configuració.",
-  "communityAdded": "{who} added this group to the community “{name}”", // en
-  "communityAddedYou": "You added this group to the community “{name}”", // en
-  "communityRemoved": "{who} removed this group from the community “{name}”", // en
-  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

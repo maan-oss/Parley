@@ -214,6 +214,33 @@ export const fi: Translation<typeof en> = {
   "home.signingOut": "Kirjaudutaan ulos…",
   "home.signOutTitle": "Kirjaudutaanko Parleysta ulos?",
   "home.signOutBody": "Tämä selain unohtaa keskustelunne ja avaimenne. Voitte kirjautua uudelleen milloin tahansa.",
+  "home.signOutBodyOthers": "Tämä laite unohtaa tämän tilin keskustelut ja avaimet. Muut tilinne pysyvät täällä kirjautuneina.",
+  "accounts.title": "Tilit",
+  "accounts.switch": "Vaihda tiliä",
+  "accounts.switchTo": "Vaihda tähän tiliin",
+  "accounts.add": "Lisää tili",
+  "accounts.addSub": "Kirjaudu sisään tai luo uusi. Enintään {max} tällä laitteella, ja tämä tili pysyy kirjautuneena.",
+  "accounts.addTitle": "Lisää tili",
+  "accounts.inUse": "Käytössä",
+  "accounts.unread_one": "{count} lukematon viesti",
+  "accounts.unread_other": "{count} lukematonta viestiä",
+  "accounts.othersUnread_one": "{count} lukematon viesti muilla tileillänne",
+  "accounts.othersUnread_other": "{count} lukematonta viestiä muilla tileillänne",
+  "accounts.more": "Lisää: {name}",
+  "accounts.remove": "Poista tältä laitteelta",
+  "accounts.removeTitle": "Poistetaanko {name} tältä laitteelta?",
+  "accounts.removeBody": "Tämä laite unohtaa sen keskustelut, avaimet ja sovelluslukon, ja sen hälytykset loppuvat täällä. Muilla laitteillanne mikään ei muutu, ja voitte lisätä tilin uudelleen milloin tahansa.",
+  "accounts.removeAction": "Poista",
+  "accounts.removed": "{name} poistettu tältä laitteelta",
+  "accounts.signOutAll": "Kirjaudu ulos kaikista tileistä",
+  "accounts.signOutAllTitle": "Kirjaudutaanko ulos kaikista tileistä?",
+  "accounts.signOutAllBody": "Tämä laite unohtaa kaikkien tilien keskustelut ja avaimet. Voitte kirjautua uudelleen sisään milloin tahansa.",
+  "accounts.signOutAllAction": "Kirjaudu ulos kaikista",
+  "accounts.note": "Hälytykset tulevat edelleen jokaisesta tilistä, ja kunkin tilin nimi näkyy. Jokaisella tilillä on täällä omat keskustelunsa, avaimensa, mediansa ja sovelluslukkonsa.",
+  "accounts.holdPhone": "Voitte vaihtaa tiliä milloin tahansa painamalla pitkään välilehtipalkin Asetukset-kohtaa.",
+  "accounts.holdDesktop": "Voitte vaihtaa tiliä milloin tahansa napsauttamalla kuvaanne sivupalkissa hiiren kakkospainikkeella.",
+  "accounts.switching": "Vaihdetaan tiliin {name}",
+  "accounts.inCall": "Päätä puhelu ennen tilin vaihtamista.",
   "home.signOutAction": "Kirjaudu ulos",
   "home.signedInAs": "Kirjautunut nimellä {handle}",
   "account.photoUpdated": "Profiilikuva päivitetty",
@@ -226,6 +253,7 @@ export const fi: Translation<typeof en> = {
   "profile.editName": "Muokkaa nimeä",
   "profile.editAbout": "Muokkaa tietoja",
   "profile.addAbout": "Lisää rivi itsestänne",
+  "profile.sealedNote": "Tietoja-tekstinne, kuvanne ja bannerinne on salattu päästä päähän. Vain tietosuoja-asetustenne sallimat henkilöt voivat nähdä ne.",
   "profile.hint": "Napauta nimeänne, riviänne tai bannerinne muuttaaksenne sitä.",
   "profile.bannerUpdated": "Banneri päivitetty",
   "profile.bannerRemoved": "Banneri poistettu",
@@ -566,7 +594,7 @@ export const fi: Translation<typeof en> = {
   "storage.resetUsage": "Nollaa tilastot",
   "storage.power": "Virransäästö",
   "storage.powerOff": "Pois",
-  "storage.powerOn": "On", // en
+  "storage.powerOn": "Päällä",
   "storage.powerAuto": "Automaattinen",
   "storage.powerNote": "Pysäyttää suurimman osan liikkeestä ja kuvista, jotta Parley kuluttaa vähemmän akkua.",
   "storage.powerAutoNote": "Käynnistyy itsestään, kun akun varaus on alle {percent} eikä akkua ladata.",
@@ -577,6 +605,8 @@ export const fi: Translation<typeof en> = {
   "a11y.reduceMotionSub": "Kytkee pois suurimman osan animaatioista",
   "a11y.highContrast": "Suuri kontrasti",
   "a11y.highContrastSub": "Vahvemmat reunat ja teksti",
+  "a11y.haptics": "Haptinen palaute",
+  "a11y.hapticsSub": "Tuntuvat napautukset, kun valitsette, lähetätte ja äänitätte. Liikkeen vähentäminen ei poista niitä käytöstä.",
   "a11y.textSize": "Tekstin koko",
   "a11y.sizeDefault": "Oletus",
   "a11y.sizeLarger": "Suurempi",
@@ -809,10 +839,13 @@ export const fi: Translation<typeof en> = {
   "appearance.scheduleOff": "Seuraa puhelintanne",
   "appearance.darkHours": "Tumma välillä",
   "appearance.darkFrom": "Alkaen",
-  "appearance.darkTo": "To", // en
+  "appearance.darkTo": "Asti",
   "appearance.black": "Täysmusta",
   "appearance.blackSub": "Aito musta yöllä, miellyttävämpi OLED-näytöille",
   "security.notifyOn": "Saatte hälytyksen muille laitteillenne, kun tilillenne kirjaudutaan uudessa paikassa.",
+  "security.hold": "Pidätä viestit uuden turvanumeron kohdalla",
+  "security.holdSub": "Kun vahvistamallenne yhteystiedolle tulee uusi turvanumero, viestit hänelle odottavat, kunnes tarkistatte sen.",
+  "security.holdNote": "Turvanumero muuttuu, kun joku kirjautuu uudella puhelimella tai selaimella. Yleensä syy on vain se, mutta viestien pidättäminen varmistaa asian.",
   "security.alertTitle": "Uusi kirjautuminen tilillenne",
   "security.alertBody": "{device}. Jos tämä ei ollut te, kirjaa se ulos kohdassa Asetukset → Linkitetyt laitteet.",
   "security.directoryTitle": "Tilillenne on listattu avain, jota ette tunne",
@@ -837,6 +870,12 @@ export const fi: Translation<typeof en> = {
   "strict.lineLinks": "No link previews, so no page is opened for a link",
   "strict.lineAlerts": "Turvallisuusilmoitukset pysyvät päällä",
   "strict.lineMedia": "Tuntemattomien lähettämä media odottaa, kunnes napautatte sitä",
+  "strict.lineVerified": "Vahvistetulle yhteystiedolle menevät viestit odottavat, jos hänen turvanumeronsa muuttuu",
+  "strict.lineTwoStepOn": "Kaksivaiheinen vahvistus on päällä",
+  "strict.lineTwoStepOff": "Kaksivaiheinen vahvistus vaatii todennussovelluksen",
+  "strict.setUpTwoStep": "Ota käyttöön",
+  "strict.twoStepMissing": "Ota kaksivaiheinen vahvistus käyttöön, jotta tiukka tila on valmis.",
+  "strict.heldShortOn": "Päällä, kun tiukka tila on päällä",
   "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
   "strict.turnOn": "Ota käyttöön",
   "strict.turnedOn": "Tiukka tila on päällä",
@@ -914,6 +953,7 @@ export const fi: Translation<typeof en> = {
   "family.teen.groups": "Kuka voi lisätä teidät ryhmiin",
   "family.teen.channels": "Kanavat",
   "family.teen.meet": "Tapaa ihmisiä",
+  "family.teen.accounts": "Muut tilit tällä laitteella",
   "family.teen.profile": "Ketkä näkevät tilapäivityksenne, profiilikuvanne, tietonne ja viimeksi verkossa -aikanne",
   "family.teen.quiet": "Hiljaiset tunnit",
   "family.teen.media": "Media ihmisiltä, jotka eivät ole yhteystietojanne",
@@ -946,7 +986,7 @@ export const fi: Translation<typeof en> = {
   "family.teen.endingSub": "Tai aiemmin, jos {name} suostuu.",
   "family.teen.keep": "Jatka valvontaa",
   "family.teen.kept": "Valvonta jatkuu. {name} sai tiedon.",
-  "family.on": "On", // en
+  "family.on": "Päällä",
   "family.off": "Pois",
   "family.quiet.span": "{from}–{to}",
   "family.setBy": "Asettanut {name}",
@@ -973,6 +1013,8 @@ export const fi: Translation<typeof en> = {
   "family.parent.channelsSub": "Julkisten kanavien seuraaminen",
   "family.parent.meet": "Tapaa ihmisiä",
   "family.parent.meetSub": "Tuntemattomien löytäminen ja heidän löydettävissään oleminen",
+  "family.parent.accounts": "Muut tilit",
+  "family.parent.accountsSub": "Toisen Parley-tilin lisääminen heidän puhelimeensa tai selaimeensa",
   "family.parent.profile": "Ketkä näkevät hänen tilapäivityksensä, profiilikuvansa, tietonsa ja viimeksi verkossa -aikansa",
   "family.parent.profileContacts": "Vain yhteystiedot",
   "family.parent.profileContactsSub": "Kaikki muut näkevät vain hänen nimensä",
@@ -982,7 +1024,7 @@ export const fi: Translation<typeof en> = {
   "family.parent.quiet": "Hiljaiset tunnit",
   "family.parent.quietSub": "Ei ilmoituksia käyttäjän {name} puhelimessa näiden aikojen välillä. Teidän puhelunne soivat silti.",
   "family.parent.quietFrom": "Alkaen",
-  "family.parent.quietTo": "To", // en
+  "family.parent.quietTo": "Asti",
   "family.parent.quietNote": "Käyttäjän {name} omalla kellolla, missä tahansa hän onkin.",
   "family.parent.media": "Media tuntemattomilta",
   "family.parent.mediaSub": "Kuvat, videot ja tiedostot ihmisiltä, jotka eivät ole käyttäjän {name} yhteystietoja, odottavat napautusta. Aina päällä.",
@@ -1147,46 +1189,4 @@ export const fi: Translation<typeof en> = {
   "business.items.uploading": "Lisätään kuvaa…",
   "business.items.full": "Tuoteluettelonne on täynnä ({max} tuotetta). Poista yksi, jotta voitte lisätä uuden.",
   "business.items.photoFailed": "Kuvaa ei voitu lisätä. Kokeile toista.",
-  "profile.sealedNote": "Your about line, photo and banner are end-to-end encrypted. Only the people your privacy settings allow can see them.", // en
-  "security.hold": "Hold messages on a new safety number", // en
-  "security.holdSub": "When a contact you verified gets a new safety number, messages to them wait until you check it.", // en
-  "security.holdNote": "A safety number changes when someone signs in on a new phone or browser. Usually that’s all it is; holding your messages makes sure.", // en
-  "strict.lineVerified": "Messages to a verified contact wait if their safety number changes", // en
-  "strict.lineTwoStepOn": "Two-step verification is on", // en
-  "strict.lineTwoStepOff": "Two-step verification needs an authenticator app", // en
-  "strict.setUpTwoStep": "Set up", // en
-  "strict.twoStepMissing": "Set up two-step verification to finish strict mode.", // en
-  "strict.heldShortOn": "On while strict mode is on", // en
-  "home.signOutBodyOthers": "This device forgets this account’s chats and keys. Your other accounts here stay signed in.", // en
-  "accounts.title": "Accounts", // en
-  "accounts.switch": "Switch account", // en
-  "accounts.switchTo": "Switch to this account", // en
-  "accounts.add": "Add account", // en
-  "accounts.addSub": "Sign in or create one. Up to {max} on this device, and this one stays signed in.", // en
-  "accounts.addTitle": "Add account", // en
-  "accounts.inUse": "In use", // en
-  "accounts.unread_one": "{count} unread message", // en
-  "accounts.unread_other": "{count} unread messages", // en
-  "accounts.othersUnread_one": "{count} unread message in your other accounts", // en
-  "accounts.othersUnread_other": "{count} unread messages in your other accounts", // en
-  "accounts.more": "More for {name}", // en
-  "accounts.remove": "Remove from this device", // en
-  "accounts.removeTitle": "Remove {name} from this device?", // en
-  "accounts.removeBody": "This device forgets its chats, keys and app lock, and its alerts stop here. Nothing changes on your other devices, and you can add it again any time.", // en
-  "accounts.removeAction": "Remove", // en
-  "accounts.removed": "{name} removed from this device", // en
-  "accounts.signOutAll": "Sign out of all accounts", // en
-  "accounts.signOutAllTitle": "Sign out of all accounts?", // en
-  "accounts.signOutAllBody": "This device forgets every account’s chats and keys. You can sign in again any time.", // en
-  "accounts.signOutAllAction": "Sign out of all", // en
-  "accounts.note": "Alerts keep coming from every account, each one named. Each account keeps its own chats, keys, media and app lock here.", // en
-  "accounts.holdPhone": "Touch and hold Settings in the tab bar to switch at any time.", // en
-  "accounts.holdDesktop": "Right-click your photo in the sidebar to switch at any time.", // en
-  "accounts.switching": "Switching to {name}", // en
-  "accounts.inCall": "End the call before switching accounts.", // en
-  "family.teen.accounts": "Other accounts on this device", // en
-  "family.parent.accounts": "Other accounts", // en
-  "family.parent.accountsSub": "Adding another Parley account on their phone or browser", // en
-  "a11y.haptics": "Haptics", // en
-  "a11y.hapticsSub": "Taps you can feel as you choose, send and record. Reduce motion leaves them on.", // en
 };

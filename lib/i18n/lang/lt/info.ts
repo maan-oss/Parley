@@ -14,13 +14,17 @@ export const lt: Translation<typeof en> = {
   "members_one": "{count} narys",
   "members_other": "{count} narių",
   "members_few": "{count} nariai",
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "membersSeeAll_one": "Peržiūrėti visus {count}",
+  "membersSeeAll_other": "Peržiūrėti visus {count}",
+  "membersSeeAll_few": "Peržiūrėti visus {count}",
+  "membersSeeAll_many": "Peržiūrėti visus {count}",
+  "membersSeeAllHint": "Ieškoti pagal vardą ar naudotojo vardą",
+  "membersSearch": "Ieškoti narių",
+  "membersNoMatch": "Nėra nario, atitinkančio „{query}“",
+  "membersFound_one": "Rastas {count} narys",
+  "membersFound_other": "Rasta {count} narių",
+  "membersFound_few": "Rasti {count} nariai",
+  "membersFound_many": "Rasta {count} nario",
   "subtitle.group_one": "Grupė · {count} narys",
   "subtitle.group_other": "Grupė · {count} narių",
   "subtitle.group_few": "Grupė · {count} nariai",
@@ -28,6 +32,7 @@ export const lt: Translation<typeof en> = {
   "subtitle.channel_other": "Kanalas · {count} narių",
   "subtitle.channel_few": "Kanalas · {count} nariai",
   "partOf": "Dalis: {name}",
+  "channelMembersHidden": "Bendruomenės skelbimuose nariai mato tik jos administratorius, o kas dar joje yra, mato tik administratoriai.",
   "editName": "Keisti grupės pavadinimą",
   "editDescription": "Keisti grupės aprašymą",
   "description.add": "Pridėti grupės aprašymą",
@@ -375,6 +380,9 @@ export const lt: Translation<typeof en> = {
   "common.withMore_many": "{names} +{count}",
   "encryption.groupReactions": "Reakcijos",
   "encryption.groupOpen": "Dar neužšifruota nuo galo iki galo: grupės nuotrauka, kas yra grupėje ir kas yra jos administratoriai, taip pat kurios žinutės prisegtos (ne tai, ką jos sako).",
+  "encryption.groupStillOpen": "Nešifruojama nuo galo iki galo: kas yra grupėje ir kas yra jos administratoriai – serveriui to reikia žinutėms pristatyti. Grupės nuotrauka, nustatyta prieš pradedant šifruoti nuotraukas, lieka tokia, kokia buvo, kol kas nors ją pakeis.",
+  "encryption.groupPhoto": "Grupės nuotrauka",
+  "encryption.groupPins": "Kurios žinutės prisegtos ir narių žymos",
   "encryption.tabCode": "Kodas",
   "encryption.tabScan": "Nuskaityti",
   "encryption.qrLabel": "Jūsų saugos numeris su {name} kaip QR kodas",
@@ -439,8 +447,4 @@ export const lt: Translation<typeof en> = {
   "business.item.open": "Atidaryti: {name}",
   "business.labels": "Etiketės",
   "business.labelsNone": "Nėra",
-  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
-  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
-  "encryption.groupPhoto": "The group’s photo", // en
-  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

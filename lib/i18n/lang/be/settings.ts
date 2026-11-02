@@ -230,6 +230,37 @@ export const be: Translation<typeof en> = {
   "home.signingOut": "Выхад…",
   "home.signOutTitle": "Выйсці з Parley?",
   "home.signOutBody": "Гэты браўзер забудзе вашы чаты і ключы. Увайсці зноў можна ў любы час.",
+  "home.signOutBodyOthers": "Гэта прылада забудзе чаты і ключы гэтага ўліковага запісу. Вашы іншыя ўліковыя запісы тут застануцца ў сістэме.",
+  "accounts.title": "Уліковыя запісы",
+  "accounts.switch": "Змяніць уліковы запіс",
+  "accounts.switchTo": "Перайсці на гэты ўліковы запіс",
+  "accounts.add": "Дадаць уліковы запіс",
+  "accounts.addSub": "Увайдзіце або стварыце новы. Усяго да {max} на гэтай прыладзе, а гэты застанецца ў сістэме.",
+  "accounts.addTitle": "Дадаць уліковы запіс",
+  "accounts.inUse": "Выкарыстоўваецца",
+  "accounts.unread_one": "{count} непрачытанае паведамленне",
+  "accounts.unread_other": "{count} непрачытанага паведамлення",
+  "accounts.unread_few": "{count} непрачытаныя паведамленні",
+  "accounts.unread_many": "{count} непрачытаных паведамленняў",
+  "accounts.othersUnread_one": "{count} непрачытанае паведамленне ў іншых вашых уліковых запісах",
+  "accounts.othersUnread_other": "{count} непрачытанага паведамлення ў іншых вашых уліковых запісах",
+  "accounts.othersUnread_few": "{count} непрачытаныя паведамленні ў іншых вашых уліковых запісах",
+  "accounts.othersUnread_many": "{count} непрачытаных паведамленняў у іншых вашых уліковых запісах",
+  "accounts.more": "Яшчэ для {name}",
+  "accounts.remove": "Выдаліць з гэтай прылады",
+  "accounts.removeTitle": "Выдаліць {name} з гэтай прылады?",
+  "accounts.removeBody": "Гэта прылада забудзе чаты, ключы і блакіроўку праграмы гэтага ўліковага запісу, а апавяшчэнні тут спыняцца. На вашых іншых прыладах нічога не зменіцца, а ўліковы запіс можна дадаць зноў у любы момант.",
+  "accounts.removeAction": "Выдаліць",
+  "accounts.removed": "Уліковы запіс {name} выдалены з гэтай прылады",
+  "accounts.signOutAll": "Выйсці з усіх уліковых запісаў",
+  "accounts.signOutAllTitle": "Выйсці з усіх уліковых запісаў?",
+  "accounts.signOutAllBody": "Гэта прылада забудзе чаты і ключы кожнага ўліковага запісу. Вы зможаце зноў увайсці ў любы момант.",
+  "accounts.signOutAllAction": "Выйсці з усіх",
+  "accounts.note": "Апавяшчэнні прыходзяць ад кожнага ўліковага запісу з яго назвай. Кожны ўліковы запіс мае тут свае чаты, ключы, медыя і блакіроўку праграмы.",
+  "accounts.holdPhone": "Націсніце і ўтрымлівайце «Налады» на панэлі ўкладак, каб у любы момант пераключыцца.",
+  "accounts.holdDesktop": "Пстрыкніце правай кнопкай мышы па сваім фота на бакавой панэлі, каб у любы момант пераключыцца.",
+  "accounts.switching": "Пераключэнне на ўліковы запіс {name}",
+  "accounts.inCall": "Завяршыце выклік, перш чым змяняць уліковы запіс.",
   "home.signOutAction": "Выйсці",
   "home.signedInAs": "Вы ўвайшлі як {handle}",
   "account.photoUpdated": "Фота профілю абноўлена",
@@ -242,6 +273,7 @@ export const be: Translation<typeof en> = {
   "profile.editName": "Змяніць імя",
   "profile.editAbout": "Змяніць радок пра сябе",
   "profile.addAbout": "Дадайце радок пра сябе",
+  "profile.sealedNote": "Ваш радок «Пра сябе», фота і баннер абаронены скразным шыфраваннем. Бачыць іх могуць толькі тыя, каму гэта дазваляюць вашы налады прыватнасці.",
   "profile.hint": "Націсніце на імя, радок або банер, каб іх змяніць.",
   "profile.bannerUpdated": "Банер абноўлены",
   "profile.bannerRemoved": "Банер выдалены",
@@ -584,7 +616,7 @@ export const be: Translation<typeof en> = {
   "storage.resetUsage": "Скінуць статыстыку",
   "storage.power": "Эканомія энергіі",
   "storage.powerOff": "Выключана",
-  "storage.powerOn": "On", // en
+  "storage.powerOn": "Уключана",
   "storage.powerAuto": "Аўтаматычна",
   "storage.powerNote": "Спыняе большасць анімацый і малюнкаў, каб Parley расходаваў менш зараду батарэі.",
   "storage.powerAutoNote": "Уключаецца сама, калі зарад батарэі ніжэй за {percent} і прылада не зараджаецца.",
@@ -595,6 +627,8 @@ export const be: Translation<typeof en> = {
   "a11y.reduceMotionSub": "Выключыць большасць анімацый",
   "a11y.highContrast": "Высокі кантраст",
   "a11y.highContrastSub": "Мацнейшыя межы і тэкст",
+  "a11y.haptics": "Тактыльны водгук",
+  "a11y.hapticsSub": "Адчувальныя дотыкі пры выбары, адпраўцы і запісе. Рэжым «Паменшыць рух» іх не выключае.",
   "a11y.textSize": "Памер тэксту",
   "a11y.sizeDefault": "Стандартны",
   "a11y.sizeLarger": "Большы",
@@ -849,10 +883,13 @@ export const be: Translation<typeof en> = {
   "appearance.scheduleOff": "Як на вашым тэлефоне",
   "appearance.darkHours": "Гадзіны цёмнай тэмы",
   "appearance.darkFrom": "З",
-  "appearance.darkTo": "To", // en
+  "appearance.darkTo": "Да",
   "appearance.black": "Чыста чорная",
   "appearance.blackSub": "Сапраўдны чорны ўначы, мякчэй для OLED-экранаў",
   "security.notifyOn": "Атрымлівайце апавяшчэнне на іншых прыладах, калі ў ваш уліковы запіс заходзяць з новага месца.",
+  "security.hold": "Прыпыняць паведамленні пры новым нумары бяспекі",
+  "security.holdSub": "Калі ў праверанага вамі кантакта з’яўляецца новы нумар бяспекі, паведамленні яму чакаюць, пакуль вы яго не праверыце.",
+  "security.holdNote": "Нумар бяспекі змяняецца, калі нехта ўваходзіць на новым тэлефоне або ў новым браўзеры. Звычайна справа проста ў гэтым, але прыпыненне паведамленняў дазваляе пераканацца.",
   "security.alertTitle": "Новы ўваход у ваш уліковы запіс",
   "security.alertBody": "{device}. Калі гэта былі не вы, завяршыце гэты сеанс у Наладах → Звязаныя прылады.",
   "security.directoryTitle": "Для вашага ўліковага запісу ўказаны ключ, які вам невядомы",
@@ -877,6 +914,12 @@ export const be: Translation<typeof en> = {
   "strict.lineLinks": "No link previews, so no page is opened for a link",
   "strict.lineAlerts": "Апавяшчэнні бяспекі застаюцца ўключанымі",
   "strict.lineMedia": "Медыя ад незнаёмых людзей чакаюць націску",
+  "strict.lineVerified": "Паведамленні праверанаму кантакту чакаюць, калі яго нумар бяспекі зменіцца",
+  "strict.lineTwoStepOn": "Двухэтапная праверка ўключана",
+  "strict.lineTwoStepOff": "Для двухэтапнай праверкі патрэбна праграма-аўтэнтыфікатар",
+  "strict.setUpTwoStep": "Наладзіць",
+  "strict.twoStepMissing": "Наладзьце двухэтапную праверку, каб завяршыць налады строгага рэжыму.",
+  "strict.heldShortOn": "Уключана, пакуль уключаны строгі рэжым",
   "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
   "strict.turnOn": "Уключыць",
   "strict.turnedOn": "Строгі рэжым уключаны",
@@ -956,6 +999,7 @@ export const be: Translation<typeof en> = {
   "family.teen.groups": "Хто можа дадаваць вас у групы",
   "family.teen.channels": "Каналы",
   "family.teen.meet": "Знаёмства з людзьмі",
+  "family.teen.accounts": "Іншыя ўліковыя запісы на гэтай прыладзе",
   "family.teen.profile": "Хто бачыць ваш статус, фота, радок пра сябе і час апошняга знаходжання ў сетцы",
   "family.teen.quiet": "Ціхія гадзіны",
   "family.teen.media": "Медыя ад людзей, якіх няма ў вашых кантактах",
@@ -988,7 +1032,7 @@ export const be: Translation<typeof en> = {
   "family.teen.endingSub": "Або раней, калі карыстальнік {name} пагодзіцца.",
   "family.teen.keep": "Захаваць кантроль",
   "family.teen.kept": "Кантроль застаецца. Карыстальнік {name} атрымаў(-ла) апавяшчэнне.",
-  "family.on": "On", // en
+  "family.on": "Уключана",
   "family.off": "Выключана",
   "family.quiet.span": "з {from} да {to}",
   "family.setBy": "Зададзена: {name}",
@@ -1015,6 +1059,8 @@ export const be: Translation<typeof en> = {
   "family.parent.channelsSub": "Падпіска на публічныя каналы",
   "family.parent.meet": "Знаёмства з людзьмі",
   "family.parent.meetSub": "Пошук незнаёмых людзей і з’яўленне ў іх пошуку",
+  "family.parent.accounts": "Іншыя ўліковыя запісы",
+  "family.parent.accountsSub": "Даданне яшчэ аднаго ўліковага запісу Parley на іх тэлефоне або ў браўзеры",
   "family.parent.profile": "Хто бачыць статус, фота, радок пра сябе і час апошняга знаходжання ў сетцы",
   "family.parent.profileContacts": "Толькі кантакты",
   "family.parent.profileContactsSub": "Астатнія бачаць толькі імя",
@@ -1024,7 +1070,7 @@ export const be: Translation<typeof en> = {
   "family.parent.quiet": "Ціхія гадзіны",
   "family.parent.quietSub": "У гэты час на тэлефоне карыстальніка {name} не будзе апавяшчэнняў. Вашы званкі ўсё роўна прайдуць.",
   "family.parent.quietFrom": "З",
-  "family.parent.quietTo": "To", // en
+  "family.parent.quietTo": "Да",
   "family.parent.quietNote": "Па часе карыстальніка {name}, дзе б гэты чалавек ні знаходзіўся.",
   "family.parent.media": "Медыя ад незнаёмых людзей",
   "family.parent.mediaSub": "Фота, відэа і файлы ад людзей, якіх няма ў кантактах карыстальніка {name}, чакаюць націску. Заўсёды ўключана.",
@@ -1193,46 +1239,4 @@ export const be: Translation<typeof en> = {
   "business.items.uploading": "Дадаём фота…",
   "business.items.full": "Каталог запоўнены (максімум тавараў: {max}). Выдаліце адзін, каб дадаць іншы.",
   "business.items.photoFailed": "Не ўдалося дадаць гэта фота. Паспрабуйце іншае.",
-  "profile.sealedNote": "Your about line, photo and banner are end-to-end encrypted. Only the people your privacy settings allow can see them.", // en
-  "security.hold": "Hold messages on a new safety number", // en
-  "security.holdSub": "When a contact you verified gets a new safety number, messages to them wait until you check it.", // en
-  "security.holdNote": "A safety number changes when someone signs in on a new phone or browser. Usually that’s all it is; holding your messages makes sure.", // en
-  "strict.lineVerified": "Messages to a verified contact wait if their safety number changes", // en
-  "strict.lineTwoStepOn": "Two-step verification is on", // en
-  "strict.lineTwoStepOff": "Two-step verification needs an authenticator app", // en
-  "strict.setUpTwoStep": "Set up", // en
-  "strict.twoStepMissing": "Set up two-step verification to finish strict mode.", // en
-  "strict.heldShortOn": "On while strict mode is on", // en
-  "home.signOutBodyOthers": "This device forgets this account’s chats and keys. Your other accounts here stay signed in.", // en
-  "accounts.title": "Accounts", // en
-  "accounts.switch": "Switch account", // en
-  "accounts.switchTo": "Switch to this account", // en
-  "accounts.add": "Add account", // en
-  "accounts.addSub": "Sign in or create one. Up to {max} on this device, and this one stays signed in.", // en
-  "accounts.addTitle": "Add account", // en
-  "accounts.inUse": "In use", // en
-  "accounts.unread_one": "{count} unread message", // en
-  "accounts.unread_other": "{count} unread messages", // en
-  "accounts.othersUnread_one": "{count} unread message in your other accounts", // en
-  "accounts.othersUnread_other": "{count} unread messages in your other accounts", // en
-  "accounts.more": "More for {name}", // en
-  "accounts.remove": "Remove from this device", // en
-  "accounts.removeTitle": "Remove {name} from this device?", // en
-  "accounts.removeBody": "This device forgets its chats, keys and app lock, and its alerts stop here. Nothing changes on your other devices, and you can add it again any time.", // en
-  "accounts.removeAction": "Remove", // en
-  "accounts.removed": "{name} removed from this device", // en
-  "accounts.signOutAll": "Sign out of all accounts", // en
-  "accounts.signOutAllTitle": "Sign out of all accounts?", // en
-  "accounts.signOutAllBody": "This device forgets every account’s chats and keys. You can sign in again any time.", // en
-  "accounts.signOutAllAction": "Sign out of all", // en
-  "accounts.note": "Alerts keep coming from every account, each one named. Each account keeps its own chats, keys, media and app lock here.", // en
-  "accounts.holdPhone": "Touch and hold Settings in the tab bar to switch at any time.", // en
-  "accounts.holdDesktop": "Right-click your photo in the sidebar to switch at any time.", // en
-  "accounts.switching": "Switching to {name}", // en
-  "accounts.inCall": "End the call before switching accounts.", // en
-  "family.teen.accounts": "Other accounts on this device", // en
-  "family.parent.accounts": "Other accounts", // en
-  "family.parent.accountsSub": "Adding another Parley account on their phone or browser", // en
-  "a11y.haptics": "Haptics", // en
-  "a11y.hapticsSub": "Taps you can feel as you choose, send and record. Reduce motion leaves them on.", // en
 };

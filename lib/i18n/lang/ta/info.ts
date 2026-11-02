@@ -13,18 +13,19 @@ export const ta: Translation<typeof en> = {
   "memberAdmin": "{name}, நிர்வாகி",
   "members_one": "{count} உறுப்பினர்",
   "members_other": "{count} உறுப்பினர்கள்",
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "membersSeeAll_one": "அனைத்தையும் பார் ({count})",
+  "membersSeeAll_other": "அனைத்தையும் பார் ({count})",
+  "membersSeeAllHint": "பெயர் அல்லது பயனர்பெயரால் தேடு",
+  "membersSearch": "உறுப்பினர்களைத் தேடு",
+  "membersNoMatch": "“{query}” உடன் எந்த உறுப்பினரும் பொருந்தவில்லை",
+  "membersFound_one": "{count} உறுப்பினர் கிடைத்தார்",
+  "membersFound_other": "{count} உறுப்பினர்கள் கிடைத்தனர்",
   "subtitle.group_one": "குழு · {count} உறுப்பினர்",
   "subtitle.group_other": "குழு · {count} உறுப்பினர்கள்",
   "subtitle.channel_one": "சேனல் · {count} உறுப்பினர்",
   "subtitle.channel_other": "சேனல் · {count} உறுப்பினர்கள்",
   "partOf": "{name} இன் ஒரு பகுதி",
+  "channelMembersHidden": "சமூகத்தின் அறிவிப்புகளில் உறுப்பினர்கள் அதன் நிர்வாகிகளை மட்டுமே பார்ப்பார்கள்; உள்ளே வேறு யார் இருக்கிறார்கள் என்பதை நிர்வாகிகள் மட்டுமே பார்க்க முடியும்.",
   "editName": "குழுவின் பெயரைத் திருத்து",
   "editDescription": "குழு விளக்கத்தைத் திருத்து",
   "description.add": "குழு விளக்கத்தைச் சேர்",
@@ -362,6 +363,9 @@ export const ta: Translation<typeof en> = {
   "common.withMore_other": "{names} +{count}", // en
   "encryption.groupReactions": "எதிர்வினைகள்",
   "encryption.groupOpen": "இன்னும் முனையிலிருந்து முனைவரை குறியாக்கம் செய்யப்படாதவை: குழுப் படம், குழுவில் யார் உள்ளனர், நிர்வாகிகள் யார், எந்தச் செய்திகள் பின் செய்யப்பட்டுள்ளன (அவற்றில் என்ன உள்ளது என்பது அல்ல).",
+  "encryption.groupStillOpen": "முனையிலிருந்து முனைவரை குறியாக்கம் செய்யப்படாதவை: குழுவில் யார் இருக்கிறார்கள், அதன் நிர்வாகிகள் யார் என்பது; செய்திகளை வழங்க சேவையகத்துக்கு இது தேவை. படங்கள் குறியாக்கம் செய்யப்படுவதற்கு முன் அமைக்கப்பட்ட குழுப் படம், யாராவது மாற்றும் வரை அப்படியே இருக்கும்.",
+  "encryption.groupPhoto": "குழுவின் படம்",
+  "encryption.groupPins": "எந்தெந்த செய்திகள் பின் செய்யப்பட்டுள்ளன, உறுப்பினர்களின் குறிச்சொற்கள்",
   "encryption.tabCode": "குறியீடு",
   "encryption.tabScan": "ஸ்கேன்",
   "encryption.qrLabel": "{name} உடனான உங்கள் பாதுகாப்பு எண், QR குறியீடாக",
@@ -424,8 +428,4 @@ export const ta: Translation<typeof en> = {
   "business.item.open": "{name} ஐத் திற",
   "business.labels": "லேபிள்கள்",
   "business.labelsNone": "எதுவுமில்லை",
-  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
-  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
-  "encryption.groupPhoto": "The group’s photo", // en
-  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

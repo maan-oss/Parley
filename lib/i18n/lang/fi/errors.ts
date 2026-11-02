@@ -52,6 +52,9 @@ export const fi: Translation<typeof en> = {
   "meet.translateUnknown": "Parley ei pystynyt päättelemään, millä kielellä tämä viesti on kirjoitettu.",
   "meet.translateNotHere": "Tämä laite ei vielä osaa kääntää tämän viestin kieltä.",
   "network": "Jotain meni pieleen. Tarkista yhteytenne ja yritä uudelleen.",
+  "accounts.limit": "Tällä laitteella on jo {max} tiliä. Poista yksi, jotta voitte lisätä toisen.",
+  "accounts.family": "Perhesäännöt eivät salli muita tilejä tällä laitteella.",
+  "accounts.notHere": "Tämä tili ei ole enää kirjautuneena tällä laitteella.",
   "auth.nameMissing": "Lisää nimenne.",
   "auth.handleInvalid": "Käyttäjätunnuksessa voi olla 3–24 kirjainta, numeroa, pistettä tai alaviivaa.",
   "auth.passwordShort": "Käytä salasanassa vähintään {min} merkkiä.",
@@ -127,6 +130,10 @@ export const fi: Translation<typeof en> = {
   "calls.removedFromCall": "Teidät poistettiin tästä puhelusta.",
   "calls.waitApproval": "Odotetaan, että isäntä päästää teidät sisään.",
   "calls.lobbyFull": "Liian moni odottaa pääsyä tähän puheluun. Yritä myöhemmin uudelleen.",
+  "calls.roomLocked": "Isäntä on lukinnut tämän puhelun. Kukaan uusi ei voi liittyä siihen juuri nyt.",
+  "calls.onlyCreatorLocks": "Vain linkin tehnyt henkilö voi lukita sen puhelun.",
+  "calls.badStart": "Valitse ajankohta tästä hetkestä alkaen, enintään kahden vuoden päästä.",
+  "calls.badExpiry": "Valitse päivä, joka ei ole vielä mennyt.",
   "calls.guestSignedIn": "Olette kirjautuneet Parleyyn. Liittykää sen sijaan omalla tilillänne.",
   "calls.guestName": "Kirjoita nimi, jotta voitte liittyä.",
   "calls.reasonEmpty": "Kertokaa tai kirjoittakaa ensin, miksi soitatte.",
@@ -253,6 +260,13 @@ export const fi: Translation<typeof en> = {
   "media.uploadEmpty": "Tämä tiedosto on tyhjä.",
   "media.uploadFailed": "Lataus ei valmistunut. Tarkista yhteytenne ja yritä uudelleen.",
   "media.uploadCancelled": "Lataus peruttu.",
+  "media.keptGone": "Tätä tiedostoa ei enää ole tällä laitteella, joten sitä ei voi lähettää. Poista se ja lähetä se uudelleen.",
+  "media.fileOverLimit": "Files up to {gb} GB.", // en
+  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
+  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
+  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
+  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
+  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
   "media.micDenied": "Parley ei voi käyttää mikrofonianne. Salli se tälle sivustolle selaimen asetuksista ja yritä uudelleen.",
   "media.micMissing": "Mikrofonia ei löytynyt. Liitä mikrofoni ja yritä uudelleen.",
   "media.micUnsupported": "Tämä selain ei voi tallentaa ääntä täällä. Ääniviestit vaativat suojatun (HTTPS) yhteyden.",
@@ -316,6 +330,12 @@ export const fi: Translation<typeof en> = {
   "community.joinFirst": "Liity ensin yhteisöön.",
   "community.nameMissing": "Anna yhteisölle nimi.",
   "community.gone": "Tätä yhteisöä ei ole enää olemassa.",
+  "community.private": "Tämä yhteisö on yksityinen. Pyydä jotakuta sen ylläpitäjistä lisäämään teidät.",
+  "community.adminsOnly": "Vain yhteisön ylläpitäjät voivat tehdä sen.",
+  "community.groupGone": "Tätä ryhmää ei enää ole.",
+  "community.groupAdminOnly": "Voitte lisätä ryhmiä, joiden ylläpitäjä olette.",
+  "community.inAnother": "Tämä ryhmä kuuluu jo toiseen yhteisöön.",
+  "community.groupsFull": "Yhteisössä voi olla enintään {max} ryhmää.",
   "broadcast.cantSave": "Tätä lähetyslistaa ei voitu tallentaa.",
   "broadcast.nameMissing": "Anna lähetyslistalle nimi.",
   "broadcast.pickSomeone": "Valitse vähintään yksi henkilö.",
@@ -433,27 +453,7 @@ export const fi: Translation<typeof en> = {
   "business.labelsTooMany": "Tunnisteita voi olla enintään {max}.",
   "business.labelUnavailable": "Tunnistetta ei voitu tallentaa. Tarkista sen nimi.",
   "business.quickRepliesInvalid": "Pikavastauksia ei voitu tallentaa. Jokaisella on oltava oma pikakomento ja jotain tekstiä.",
-  "calls.roomLocked": "The host has locked this call. Nobody new can join it right now.", // en
-  "calls.onlyCreatorLocks": "Only the person who made this link can lock its call.", // en
-  "calls.badStart": "Pick a time from now on, within two years.", // en
-  "calls.badExpiry": "Pick a date that hasn’t passed.", // en
-  "community.private": "This community is private. Ask one of its admins to add you.", // en
-  "community.adminsOnly": "Only the community’s admins can do that.", // en
-  "community.groupGone": "That group no longer exists.", // en
-  "community.groupAdminOnly": "You can add groups you’re an admin of.", // en
-  "community.inAnother": "That group is already in another community.", // en
-  "community.groupsFull": "A community can hold up to {max} groups.", // en
-  "profile.keyChanged": "Your profile changed on another device just now. Try again.", // en
-  "profile.locked": "This device can’t open your profile yet. Open Parley on one of your other devices, then try again.", // en
-  "e2e.keyHeld": "Waiting: their safety number changed. Check it, or choose Send anyway.", // en
-  "accounts.limit": "This device already has {max} accounts. Remove one to add another.", // en
-  "accounts.family": "Family rules don’t allow other accounts on this device.", // en
-  "accounts.notHere": "That account isn’t signed in on this device any more.", // en
-  "media.keptGone": "This file is no longer on this device, so it can’t be sent. Delete it and send it again.", // en
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "profile.keyChanged": "Profiilinne muuttui juuri toisella laitteella. Yritä uudelleen.",
+  "profile.locked": "Tämä laite ei voi vielä avata profiiliannne. Avaa Parley jollakin toisella laitteellanne ja yritä sitten uudelleen.",
+  "e2e.keyHeld": "Odottaa: heidän turvanumeronsa muuttui. Tarkista se tai valitse Lähetä silti.",
 };

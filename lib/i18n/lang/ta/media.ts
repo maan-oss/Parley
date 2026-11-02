@@ -51,6 +51,10 @@ export const ta: Translation<typeof en> = {
   "videoSend.label": "வீடியோவை அனுப்பு",
   "videoSend.preview": "நீங்கள் அனுப்பும் வீடியோ",
   "videoSend.close": "இந்த வீடியோவை அனுப்ப வேண்டாம்",
+  "videoSend.gif": "GIF ஆக அனுப்பு",
+  "videoSend.gifOn": "GIF ஆகச் செல்லும்: ஒலியின்றி, தொடர்ந்து சுழன்று",
+  "loadGif": "GIF ஐ ஏற்று",
+  "openGif": "GIF ஐத் திற",
   "editor.originalNoEdits": "“அசல் கோப்பை அனுப்பு” படத்தை உங்கள் திருத்தங்கள் இல்லாமல், எடுத்தபடியே அனுப்பும்.",
   "editor.addText": "உரையைச் சேர்",
   "editor.draw": "வரை",
@@ -332,17 +336,13 @@ export const ta: Translation<typeof en> = {
   "scan.reading": "உரையைப் படிக்கிறது…",
   "scan.skipReading": "உரையைப் படிப்பதைத் தவிர்",
   "viewer.playMotion": "அசைவை இயக்கு",
-  "videoSend.gif": "Send as GIF", // en
-  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
-  "loadGif": "Load GIF", // en
-  "openGif": "Open GIF", // en
-  "viewer.saveMenu": "Save", // en
-  "viewer.saveMotionVideo": "Save as video", // en
-  "editor.motionLabel": "Send with motion", // en
-  "editor.motionOn": "Motion", // en
-  "editor.motionStill": "Still", // en
-  "editor.motionOnHint": "The few seconds around the photo go with it. Tap to send the photo only.", // en
-  "editor.motionOffHint": "Only the photo goes. Tap to send its motion too.", // en
-  "editor.coverFrame": "Photo from the motion", // en
-  "editor.coverCamera": "The photo the camera took", // en
+  "viewer.saveMenu": "சேமி",
+  "viewer.saveMotionVideo": "வீடியோவாகச் சேமி",
+  "editor.motionLabel": "இயக்கத்துடன் அனுப்பு",
+  "editor.motionOn": "இயக்கம்",
+  "editor.motionStill": "நிலைப்படம்",
+  "editor.motionOnHint": "படத்தைச் சுற்றியுள்ள சில வினாடிகளும் அதனுடன் செல்லும். படத்தை மட்டும் அனுப்ப தட்டவும்.",
+  "editor.motionOffHint": "படம் மட்டும் செல்லும். அதன் இயக்கத்தையும் அனுப்ப தட்டவும்.",
+  "editor.coverFrame": "இயக்கத்திலிருந்து எடுத்த படம்",
+  "editor.coverCamera": "கேமரா எடுத்த படம்",
 };

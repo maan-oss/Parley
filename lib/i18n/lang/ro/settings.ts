@@ -222,6 +222,35 @@ export const ro: Translation<typeof en> = {
   "home.signingOut": "Se deconectează…",
   "home.signOutTitle": "Vă deconectați de la Parley?",
   "home.signOutBody": "Acest browser va uita conversațiile și cheile dumneavoastră. Vă puteți conecta din nou oricând.",
+  "home.signOutBodyOthers": "Acest dispozitiv uită conversațiile și cheile acestui cont. Celelalte conturi ale dumneavoastră rămân conectate aici.",
+  "accounts.title": "Conturi",
+  "accounts.switch": "Schimbați contul",
+  "accounts.switchTo": "Treceți la acest cont",
+  "accounts.add": "Adăugați un cont",
+  "accounts.addSub": "Conectați-vă sau creați unul. Cel mult {max} pe acest dispozitiv, iar acest cont rămâne conectat.",
+  "accounts.addTitle": "Adăugați un cont",
+  "accounts.inUse": "În uz",
+  "accounts.unread_one": "{count} mesaj necitit",
+  "accounts.unread_other": "{count} de mesaje necitite",
+  "accounts.unread_few": "{count} mesaje necitite",
+  "accounts.othersUnread_one": "{count} mesaj necitit în celelalte conturi ale dumneavoastră",
+  "accounts.othersUnread_other": "{count} de mesaje necitite în celelalte conturi ale dumneavoastră",
+  "accounts.othersUnread_few": "{count} mesaje necitite în celelalte conturi ale dumneavoastră",
+  "accounts.more": "Mai multe pentru {name}",
+  "accounts.remove": "Eliminați de pe acest dispozitiv",
+  "accounts.removeTitle": "Eliminați {name} de pe acest dispozitiv?",
+  "accounts.removeBody": "Acest dispozitiv uită conversațiile, cheile și blocarea aplicației acestui cont, iar alertele lui se opresc aici. Nimic nu se schimbă pe celelalte dispozitive ale dumneavoastră, iar contul poate fi adăugat din nou oricând.",
+  "accounts.removeAction": "Eliminați",
+  "accounts.removed": "{name} a fost eliminat de pe acest dispozitiv",
+  "accounts.signOutAll": "Deconectați-vă de la toate conturile",
+  "accounts.signOutAllTitle": "Vă deconectați de la toate conturile?",
+  "accounts.signOutAllBody": "Acest dispozitiv uită conversațiile și cheile fiecărui cont. Vă puteți conecta din nou oricând.",
+  "accounts.signOutAllAction": "Deconectați-vă de la toate",
+  "accounts.note": "Alertele continuă să vină de la fiecare cont, fiecare cu numele lui. Fiecare cont își păstrează aici propriile conversații, chei, fișiere media și blocare a aplicației.",
+  "accounts.holdPhone": "Atingeți lung Setări din bara de file ca să schimbați oricând.",
+  "accounts.holdDesktop": "Faceți clic dreapta pe fotografia dumneavoastră din bara laterală ca să schimbați oricând.",
+  "accounts.switching": "Se trece la {name}",
+  "accounts.inCall": "Încheiați apelul înainte de a schimba contul.",
   "home.signOutAction": "Deconectați-vă",
   "home.signedInAs": "Conectat ca {handle}",
   "account.photoUpdated": "Fotografia de profil a fost actualizată",
@@ -234,6 +263,7 @@ export const ro: Translation<typeof en> = {
   "profile.editName": "Editați numele",
   "profile.editAbout": "Editați rubrica Despre",
   "profile.addAbout": "Adăugați o linie despre dumneavoastră",
+  "profile.sealedNote": "Linia „despre”, fotografia și bannerul dumneavoastră sunt criptate integral. Doar persoanele permise de setările dumneavoastră de confidențialitate le pot vedea.",
   "profile.hint": "Atingeți numele, linia sau bannerul pentru a le schimba.",
   "profile.bannerUpdated": "Bannerul a fost actualizat",
   "profile.bannerRemoved": "Bannerul a fost eliminat",
@@ -575,7 +605,7 @@ export const ro: Translation<typeof en> = {
   "storage.resetUsage": "Resetați statisticile",
   "storage.power": "Economisire energie",
   "storage.powerOff": "Dezactivat",
-  "storage.powerOn": "On", // en
+  "storage.powerOn": "Activat",
   "storage.powerAuto": "Automat",
   "storage.powerNote": "Oprește majoritatea animațiilor și a imaginilor pentru ca Parley să consume mai puțină baterie.",
   "storage.powerAutoNote": "Se activează singur cât timp bateria este sub {percent} și nu se încarcă.",
@@ -586,6 +616,8 @@ export const ro: Translation<typeof en> = {
   "a11y.reduceMotionSub": "Dezactivează majoritatea animațiilor",
   "a11y.highContrast": "Contrast ridicat",
   "a11y.highContrastSub": "Margini și text mai accentuate",
+  "a11y.haptics": "Feedback haptic",
+  "a11y.hapticsSub": "Atingeri pe care le simțiți când alegeți, trimiteți și înregistrați. Reducerea animațiilor le lasă activate.",
   "a11y.textSize": "Mărimea textului",
   "a11y.sizeDefault": "Implicită",
   "a11y.sizeLarger": "Mai mare",
@@ -829,10 +861,13 @@ export const ro: Translation<typeof en> = {
   "appearance.scheduleOff": "Urmează telefonul dumneavoastră",
   "appearance.darkHours": "Întunecat între",
   "appearance.darkFrom": "De la",
-  "appearance.darkTo": "To", // en
+  "appearance.darkTo": "Până la",
   "appearance.black": "Negru pur",
   "appearance.blackSub": "Negru real noaptea, mai blând cu ecranele OLED",
   "security.notifyOn": "Primiți o alertă pe celelalte dispozitive atunci când contul dumneavoastră se conectează dintr-un loc nou.",
+  "security.hold": "Rețineți mesajele la un număr de siguranță nou",
+  "security.holdSub": "Când o persoană de contact verificată de dumneavoastră primește un număr de siguranță nou, mesajele către ea așteaptă până îl verificați.",
+  "security.holdNote": "Un număr de siguranță se schimbă când cineva se conectează pe un telefon sau browser nou. De obicei asta este tot, dar reținerea mesajelor vă oferă certitudinea.",
   "security.alertTitle": "Conectare nouă la contul dumneavoastră",
   "security.alertBody": "{device}. Dacă nu ați fost dumneavoastră, deconectați-l din Setări → Dispozitive conectate.",
   "security.directoryTitle": "Pentru contul dumneavoastră este listată o cheie pe care nu o cunoașteți",
@@ -857,6 +892,12 @@ export const ro: Translation<typeof en> = {
   "strict.lineLinks": "No link previews, so no page is opened for a link",
   "strict.lineAlerts": "Notificările de securitate rămân active",
   "strict.lineMedia": "Fișierele media de la necunoscuți așteaptă până când le atingeți",
+  "strict.lineVerified": "Mesajele către un contact verificat așteaptă dacă numărul lui de siguranță se schimbă",
+  "strict.lineTwoStepOn": "Verificarea în doi pași este activată",
+  "strict.lineTwoStepOff": "Verificarea în doi pași necesită o aplicație de autentificare",
+  "strict.setUpTwoStep": "Configurați",
+  "strict.twoStepMissing": "Configurați verificarea în doi pași pentru a finaliza modul strict.",
+  "strict.heldShortOn": "Activat cât timp modul strict este activ",
   "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
   "strict.turnOn": "Activați",
   "strict.turnedOn": "Modul strict este activ",
@@ -935,6 +976,7 @@ export const ro: Translation<typeof en> = {
   "family.teen.groups": "Cine vă poate adăuga în grupuri",
   "family.teen.channels": "Canale",
   "family.teen.meet": "Cunoașteți persoane",
+  "family.teen.accounts": "Alte conturi de pe acest dispozitiv",
   "family.teen.profile": "Cine vă vede starea, fotografia, descrierea și ultima conectare",
   "family.teen.quiet": "Ore de liniște",
   "family.teen.media": "Fișiere media de la persoane care nu sunt contacte",
@@ -967,7 +1009,7 @@ export const ro: Translation<typeof en> = {
   "family.teen.endingSub": "Sau mai repede, dacă {name} este de acord.",
   "family.teen.keep": "Păstrați supravegherea",
   "family.teen.kept": "Supravegherea rămâne activă. {name} a fost informat.",
-  "family.on": "On", // en
+  "family.on": "Activat",
   "family.off": "Dezactivat",
   "family.quiet.span": "de la {from} până la {to}",
   "family.setBy": "Setat de {name}",
@@ -994,6 +1036,8 @@ export const ro: Translation<typeof en> = {
   "family.parent.channelsSub": "Urmărirea canalelor publice",
   "family.parent.meet": "Cunoașteți persoane",
   "family.parent.meetSub": "Găsirea persoanelor pe care nu le cunoaște și faptul că este găsit de ele",
+  "family.parent.accounts": "Alte conturi",
+  "family.parent.accountsSub": "Adăugarea unui alt cont Parley pe telefonul sau browserul adolescentului",
   "family.parent.profile": "Cine îi vede starea, fotografia, descrierea și ultima conectare",
   "family.parent.profileContacts": "Doar contacte",
   "family.parent.profileContactsSub": "Oricine altcineva îi vede doar numele",
@@ -1003,7 +1047,7 @@ export const ro: Translation<typeof en> = {
   "family.parent.quiet": "Ore de liniște",
   "family.parent.quietSub": "Nicio alertă pe telefonul lui {name} între aceste ore. Apelurile dumneavoastră sună în continuare.",
   "family.parent.quietFrom": "De la",
-  "family.parent.quietTo": "To", // en
+  "family.parent.quietTo": "Până la",
   "family.parent.quietNote": "După ceasul lui {name}, oriunde s-ar afla.",
   "family.parent.media": "Fișiere media de la persoane pe care nu le cunoaște",
   "family.parent.mediaSub": "Fotografiile, videoclipurile și fișierele de la persoane care nu sunt contactele lui {name} așteaptă o atingere. Mereu activ.",
@@ -1170,46 +1214,4 @@ export const ro: Translation<typeof en> = {
   "business.items.uploading": "Se adaugă fotografia…",
   "business.items.full": "Catalogul dumneavoastră este plin ({max} de produse). Eliminați unul pentru a adăuga altul.",
   "business.items.photoFailed": "Fotografia nu a putut fi adăugată. Încercați alta.",
-  "profile.sealedNote": "Your about line, photo and banner are end-to-end encrypted. Only the people your privacy settings allow can see them.", // en
-  "security.hold": "Hold messages on a new safety number", // en
-  "security.holdSub": "When a contact you verified gets a new safety number, messages to them wait until you check it.", // en
-  "security.holdNote": "A safety number changes when someone signs in on a new phone or browser. Usually that’s all it is; holding your messages makes sure.", // en
-  "strict.lineVerified": "Messages to a verified contact wait if their safety number changes", // en
-  "strict.lineTwoStepOn": "Two-step verification is on", // en
-  "strict.lineTwoStepOff": "Two-step verification needs an authenticator app", // en
-  "strict.setUpTwoStep": "Set up", // en
-  "strict.twoStepMissing": "Set up two-step verification to finish strict mode.", // en
-  "strict.heldShortOn": "On while strict mode is on", // en
-  "home.signOutBodyOthers": "This device forgets this account’s chats and keys. Your other accounts here stay signed in.", // en
-  "accounts.title": "Accounts", // en
-  "accounts.switch": "Switch account", // en
-  "accounts.switchTo": "Switch to this account", // en
-  "accounts.add": "Add account", // en
-  "accounts.addSub": "Sign in or create one. Up to {max} on this device, and this one stays signed in.", // en
-  "accounts.addTitle": "Add account", // en
-  "accounts.inUse": "In use", // en
-  "accounts.unread_one": "{count} unread message", // en
-  "accounts.unread_other": "{count} unread messages", // en
-  "accounts.othersUnread_one": "{count} unread message in your other accounts", // en
-  "accounts.othersUnread_other": "{count} unread messages in your other accounts", // en
-  "accounts.more": "More for {name}", // en
-  "accounts.remove": "Remove from this device", // en
-  "accounts.removeTitle": "Remove {name} from this device?", // en
-  "accounts.removeBody": "This device forgets its chats, keys and app lock, and its alerts stop here. Nothing changes on your other devices, and you can add it again any time.", // en
-  "accounts.removeAction": "Remove", // en
-  "accounts.removed": "{name} removed from this device", // en
-  "accounts.signOutAll": "Sign out of all accounts", // en
-  "accounts.signOutAllTitle": "Sign out of all accounts?", // en
-  "accounts.signOutAllBody": "This device forgets every account’s chats and keys. You can sign in again any time.", // en
-  "accounts.signOutAllAction": "Sign out of all", // en
-  "accounts.note": "Alerts keep coming from every account, each one named. Each account keeps its own chats, keys, media and app lock here.", // en
-  "accounts.holdPhone": "Touch and hold Settings in the tab bar to switch at any time.", // en
-  "accounts.holdDesktop": "Right-click your photo in the sidebar to switch at any time.", // en
-  "accounts.switching": "Switching to {name}", // en
-  "accounts.inCall": "End the call before switching accounts.", // en
-  "family.teen.accounts": "Other accounts on this device", // en
-  "family.parent.accounts": "Other accounts", // en
-  "family.parent.accountsSub": "Adding another Parley account on their phone or browser", // en
-  "a11y.haptics": "Haptics", // en
-  "a11y.hapticsSub": "Taps you can feel as you choose, send and record. Reduce motion leaves them on.", // en
 };

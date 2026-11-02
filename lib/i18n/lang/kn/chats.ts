@@ -184,6 +184,12 @@ export const kn: Translation<typeof en> = {
   "nav.newChat": "ಹೊಸ ಚಾಟ್ ಪ್ರಾರಂಭಿಸಿ",
   "connection.connecting": "ಸಂಪರ್ಕಿಸಲಾಗುತ್ತಿದೆ…",
   "connection.waiting": "ನೆಟ್‌ವರ್ಕ್‌ಗಾಗಿ ಕಾಯಲಾಗುತ್ತಿದೆ",
+  "connection.queued_one": "ಕಳುಹಿಸಲು {count}",
+  "connection.queued_other": "ಕಳುಹಿಸಲು {count}",
+  "waiting.title": "ಕಳುಹಿಸಲು ಕಾಯುತ್ತಿದೆ",
+  "waiting.note": "Parley ಗೆ ನೆಟ್‌ವರ್ಕ್ ಸಿಕ್ಕ ತಕ್ಷಣ ಇವು ತಾನಾಗಿಯೇ, ಇದೇ ಕ್ರಮದಲ್ಲಿ ಹೋಗುತ್ತವೆ. ಫೋಟೋಗಳು, ಧ್ವನಿ ಸಂದೇಶಗಳು ಮತ್ತು ಫೈಲ್‌ಗಳು ಈ ಸಾಧನದಲ್ಲಿ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗಿ ಕಾಯುತ್ತವೆ.",
+  "waiting.none": "ಎಲ್ಲವನ್ನೂ ಕಳುಹಿಸಲಾಗಿದೆ.",
+  "waiting.clock": "ಕಾಯುತ್ತಿದೆ",
   "connection.back": "ಸಂಪರ್ಕಗೊಂಡಿದೆ",
   "update.ready": "ಅಪ್‌ಡೇಟ್ ಸಿದ್ಧವಾಗಿದೆ",
   "update.restart": "ಮರುಪ್ರಾರಂಭಿಸಿ",
@@ -204,6 +210,7 @@ export const kn: Translation<typeof en> = {
   "alert.newMessage": "ಹೊಸ ಸಂದೇಶ",
   "alert.mentioned": "{chat} ನಲ್ಲಿ {name} ನಿಮ್ಮನ್ನು ಉಲ್ಲೇಖಿಸಿದ್ದಾರೆ",
   "alert.fromSender": "{name}: {text}", // en
+  "alert.forAccount": "{title} · {account}", // en
   "refreshed": "ಇತ್ತೀಚಿನದಾಗಿದೆ",
   "search.archived": "ಆರ್ಕೈವ್ ಮಾಡಿದ ಚಾಟ್‌ಗಳನ್ನು ಹುಡುಕಿ",
   "search.messages": "ಸಂದೇಶಗಳು",
@@ -341,11 +348,4 @@ export const kn: Translation<typeof en> = {
   "labels.none": "ನಿಮಗೆ ಇನ್ನೂ ಲೇಬಲ್‌ಗಳಿಲ್ಲ. ಒಂದನ್ನು ರಚಿಸಿ, ನಂತರ ಈ ಚಾಟ್‌ಗೆ ಹಾಕಿ.",
   "labels.new": "ಹೊಸ ಲೇಬಲ್",
   "labels.saved": "ಲೇಬಲ್‌ಗಳನ್ನು ಉಳಿಸಲಾಗಿದೆ",
-  "alert.forAccount": "{title} · {account}", // en
-  "connection.queued_one": "{count} to send", // en
-  "connection.queued_other": "{count} to send", // en
-  "waiting.title": "Waiting to send", // en
-  "waiting.note": "These go by themselves, in this order, as soon as Parley can reach the network. Photos, voice messages and files wait sealed on this device.", // en
-  "waiting.none": "Everything has been sent.", // en
-  "waiting.clock": "Waiting", // en
 };

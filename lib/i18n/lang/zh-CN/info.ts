@@ -13,18 +13,19 @@ export const zhCN: Translation<typeof en> = {
   "memberAdmin": "{name}，管理员",
   "members_one": "{count} 位成员",
   "members_other": "{count} 位成员",
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "membersSeeAll_one": "查看全部（{count}）",
+  "membersSeeAll_other": "查看全部（{count}）",
+  "membersSeeAllHint": "按名称或用户名搜索",
+  "membersSearch": "搜索成员",
+  "membersNoMatch": "没有与“{query}”匹配的成员",
+  "membersFound_one": "找到 {count} 位成员",
+  "membersFound_other": "找到 {count} 位成员",
   "subtitle.group_one": "群组 · {count} 位成员",
   "subtitle.group_other": "群组 · {count} 位成员",
   "subtitle.channel_one": "频道 · {count} 位成员",
   "subtitle.channel_other": "频道 · {count} 位成员",
   "partOf": "属于 {name}",
+  "channelMembersHidden": "在社区公告中，成员只能看到管理员，只有管理员能看到里面还有谁。",
   "editName": "编辑群组名称",
   "editDescription": "编辑群组简介",
   "description.add": "添加群组简介",
@@ -362,6 +363,9 @@ export const zhCN: Translation<typeof en> = {
   "common.withMore_other": "{names} +{count}", // en
   "encryption.groupReactions": "表情回应",
   "encryption.groupOpen": "暂未端到端加密：群组头像、群组成员和管理员，以及哪些消息被置顶（不包括消息内容）。",
+  "encryption.groupStillOpen": "未经过端到端加密的内容：群里有谁、管理员是谁，这些是服务器投递消息所需要的。在照片加密功能推出之前设置的群组照片，会保持原样，直到有人更改。",
+  "encryption.groupPhoto": "群组照片",
+  "encryption.groupPins": "哪些消息被置顶，以及成员标签",
   "encryption.tabCode": "安全码",
   "encryption.tabScan": "扫码",
   "encryption.qrLabel": "你与 {name} 的安全码二维码",
@@ -424,8 +428,4 @@ export const zhCN: Translation<typeof en> = {
   "business.item.open": "打开 {name}",
   "business.labels": "标签",
   "business.labelsNone": "无",
-  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
-  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
-  "encryption.groupPhoto": "The group’s photo", // en
-  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

@@ -123,9 +123,9 @@ export const ptPT: Translation<typeof en> = {
   "mine.retryLabel": "O meu estado: uma atualização não foi enviada. Tentar novamente",
   "mine.discard": "Descartar a atualização que não foi enviada",
   "time.justNow": "Agora mesmo",
-  "time.dayAt": "{day}, {time}", // en
+  "time.dayAt": "{day} às {time}",
   "compose.close": "Fechar sem partilhar",
-  "compose.emoji": "Emoji", // en
+  "compose.emoji": "Emojis",
   "compose.font": "Tipo de letra: {name}",
   "compose.backgrounds": "Fundos",
   "bg.teal": "Azul-petróleo",

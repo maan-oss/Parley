@@ -52,35 +52,35 @@ export const tr: Translation<typeof en> = {
   "voiceChat.react": "Tepki ver",
   "voiceChat.reactWith": "{emoji} ile tepki ver",
   "voiceChat.noMic": "Parley’nin sesli sohbete katılmak için mikrofonunuza ihtiyacı var.",
-  "voiceChat.noMicListen": "Parley couldn’t open your microphone. You’re still listening.", // en
-  "voiceChat.listen": "Listen", // en
-  "voiceChat.listenLabel": "Listen to the voice chat, with your microphone off", // en
-  "voiceChat.listening": "Listening · your microphone is off", // en
-  "voiceChat.admin": "Admin", // en
-  "voiceChat.personLabel": "{name}: what you can do", // en
-  "voiceChat.handPlace": "Hand raised, number {count} in line", // en
-  "voiceChat.handFirst": "Hand raised · next to speak", // en
-  "voiceChat.handLater_one": "Hand raised · {count} person before them", // en
-  "voiceChat.handLater_other": "Hand raised · {count} people before them", // en
-  "voiceChat.canSpeak": "Microphone on", // en
-  "voiceChat.next": "Next to speak", // en
-  "voiceChat.justNow": "Just now", // en
-  "voiceChat.handsUp_one": "{count} hand up", // en
-  "voiceChat.handsUp_other": "{count} hands up", // en
-  "voiceChat.invite": "Invite to speak", // en
-  "voiceChat.inviteName": "Invite {name} to speak", // en
-  "voiceChat.inviteSub": "They’re asked. Their microphone stays off until they choose.", // en
-  "voiceChat.invited": "Asked {name} to speak", // en
-  "voiceChat.lower": "Lower hand", // en
-  "voiceChat.lowerName": "Lower {name}’s hand", // en
-  "voiceChat.askTitle": "{name} invites you to speak", // en
-  "voiceChat.askNotNow": "Not now", // en
-  "voiceChat.askUnmute": "Unmute", // en
-  "voiceChat.captions": "Live captions", // en
-  "voiceChat.captionsOn": "Turn on live captions", // en
-  "voiceChat.captionsOff": "Turn off live captions", // en
-  "voiceChat.captionsPreparing": "Getting captions ready on this device…", // en
-  "voiceChat.captionsWaiting": "What people say will show here.", // en
-  "voiceChat.captionsNote": "Written on this device. The call’s audio isn’t sent anywhere.", // en
-  "voiceChat.captionsUnavailable": "Live captions aren’t available in your language on this device.", // en
+  "voiceChat.noMicListen": "Parley mikrofonunuzu açamadı. Dinlemeye devam ediyorsunuz.",
+  "voiceChat.listen": "Dinle",
+  "voiceChat.listenLabel": "Sesli sohbeti mikrofonunuz kapalıyken dinleyin",
+  "voiceChat.listening": "Dinliyorsunuz · mikrofonunuz kapalı",
+  "voiceChat.admin": "Yönetici",
+  "voiceChat.personLabel": "{name}: neler yapabilirsiniz",
+  "voiceChat.handPlace": "El kaldırıldı, sırada {count}. kişi",
+  "voiceChat.handFirst": "El kaldırıldı · konuşacak sıradaki kişi",
+  "voiceChat.handLater_one": "El kaldırıldı · önünde {count} kişi var",
+  "voiceChat.handLater_other": "El kaldırıldı · önünde {count} kişi var",
+  "voiceChat.canSpeak": "Mikrofon açık",
+  "voiceChat.next": "Konuşacak sıradaki",
+  "voiceChat.justNow": "Az önce",
+  "voiceChat.handsUp_one": "{count} el kalktı",
+  "voiceChat.handsUp_other": "{count} el kalktı",
+  "voiceChat.invite": "Konuşmaya davet et",
+  "voiceChat.inviteName": "{name} adlı kişiyi konuşmaya davet et",
+  "voiceChat.inviteSub": "Kendilerine sorulur. Mikrofonları, onlar seçene kadar kapalı kalır.",
+  "voiceChat.invited": "{name} adlı kişiden konuşması istendi",
+  "voiceChat.lower": "Eli indir",
+  "voiceChat.lowerName": "{name} adlı kişinin elini indir",
+  "voiceChat.askTitle": "{name} sizi konuşmaya davet ediyor",
+  "voiceChat.askNotNow": "Şimdi değil",
+  "voiceChat.askUnmute": "Sesi aç",
+  "voiceChat.captions": "Canlı altyazı",
+  "voiceChat.captionsOn": "Canlı altyazıyı aç",
+  "voiceChat.captionsOff": "Canlı altyazıyı kapat",
+  "voiceChat.captionsPreparing": "Altyazılar bu cihazda hazırlanıyor…",
+  "voiceChat.captionsWaiting": "İnsanların söyledikleri burada görünecek.",
+  "voiceChat.captionsNote": "Bu cihazda yazıya dökülür. Aramanın sesi hiçbir yere gönderilmez.",
+  "voiceChat.captionsUnavailable": "Canlı altyazı bu cihazda dilinizde kullanılamıyor.",
 };

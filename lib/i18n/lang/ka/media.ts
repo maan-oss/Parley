@@ -51,6 +51,10 @@ export const ka: Translation<typeof en> = {
   "videoSend.label": "ვიდეოს გაგზავნა",
   "videoSend.preview": "ვიდეო, რომელსაც აგზავნით",
   "videoSend.close": "ვიდეოს გაგზავნის გაუქმება",
+  "videoSend.gif": "GIF-ად გაგზავნა",
+  "videoSend.gifOn": "გაიგზავნება GIF-ად: უხმოდ, განმეორებით",
+  "loadGif": "GIF-ის ჩატვირთვა",
+  "openGif": "GIF-ის გახსნა",
   "editor.originalNoEdits": "„ორიგინალის გაგზავნა“ ფოტოს ისე აგზავნის, როგორც გადაღებულია, თქვენი ცვლილებების გარეშე.",
   "editor.addText": "ტექსტის დამატება",
   "editor.draw": "ხატვა",
@@ -332,17 +336,13 @@ export const ka: Translation<typeof en> = {
   "scan.reading": "ტექსტი იკითხება…",
   "scan.skipReading": "ტექსტის წაკითხვის გამოტოვება",
   "viewer.playMotion": "მოძრაობის დაკვრა",
-  "videoSend.gif": "Send as GIF", // en
-  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
-  "loadGif": "Load GIF", // en
-  "openGif": "Open GIF", // en
-  "viewer.saveMenu": "Save", // en
-  "viewer.saveMotionVideo": "Save as video", // en
-  "editor.motionLabel": "Send with motion", // en
-  "editor.motionOn": "Motion", // en
-  "editor.motionStill": "Still", // en
-  "editor.motionOnHint": "The few seconds around the photo go with it. Tap to send the photo only.", // en
-  "editor.motionOffHint": "Only the photo goes. Tap to send its motion too.", // en
-  "editor.coverFrame": "Photo from the motion", // en
-  "editor.coverCamera": "The photo the camera took", // en
+  "viewer.saveMenu": "შენახვა",
+  "viewer.saveMotionVideo": "ვიდეოდ შენახვა",
+  "editor.motionLabel": "მოძრაობით გაგზავნა",
+  "editor.motionOn": "მოძრაობა",
+  "editor.motionStill": "უძრავი",
+  "editor.motionOnHint": "ფოტოსთან ერთად გაიგზავნება მის გარშემო რამდენიმე წამი. შეეხეთ, რომ მხოლოდ ფოტო გაიგზავნოს.",
+  "editor.motionOffHint": "გაიგზავნება მხოლოდ ფოტო. შეეხეთ, რომ მისი მოძრაობაც გაიგზავნოს.",
+  "editor.coverFrame": "ფოტო მოძრაობიდან",
+  "editor.coverCamera": "კამერით გადაღებული ფოტო",
 };

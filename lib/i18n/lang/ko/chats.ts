@@ -184,6 +184,12 @@ export const ko: Translation<typeof en> = {
   "nav.newChat": "새 채팅 시작",
   "connection.connecting": "연결하는 중…",
   "connection.waiting": "네트워크 연결을 기다리는 중",
+  "connection.queued_one": "보내기 대기 {count}개",
+  "connection.queued_other": "보내기 대기 {count}개",
+  "waiting.title": "보내기 대기 중",
+  "waiting.note": "Parley가 네트워크에 연결되는 대로 이 순서대로 자동으로 전송돼요. 사진, 음성 메시지, 파일은 이 기기에 암호화된 채로 대기해요.",
+  "waiting.none": "모두 전송했어요.",
+  "waiting.clock": "대기 중",
   "connection.back": "연결됨",
   "update.ready": "업데이트 준비 완료",
   "update.restart": "다시 시작",
@@ -204,6 +210,7 @@ export const ko: Translation<typeof en> = {
   "alert.newMessage": "새 메시지",
   "alert.mentioned": "{name}님이 {chat}에서 회원님을 멘션했어요",
   "alert.fromSender": "{name}: {text}", // en
+  "alert.forAccount": "{title} · {account}", // en
   "refreshed": "최신 상태예요",
   "search.archived": "보관된 채팅 검색",
   "search.messages": "메시지",
@@ -341,11 +348,4 @@ export const ko: Translation<typeof en> = {
   "labels.none": "아직 라벨이 없어요. 라벨을 만들어 이 채팅에 달아 보세요.",
   "labels.new": "새 라벨",
   "labels.saved": "라벨을 저장했어요",
-  "alert.forAccount": "{title} · {account}", // en
-  "connection.queued_one": "{count} to send", // en
-  "connection.queued_other": "{count} to send", // en
-  "waiting.title": "Waiting to send", // en
-  "waiting.note": "These go by themselves, in this order, as soon as Parley can reach the network. Photos, voice messages and files wait sealed on this device.", // en
-  "waiting.none": "Everything has been sent.", // en
-  "waiting.clock": "Waiting", // en
 };

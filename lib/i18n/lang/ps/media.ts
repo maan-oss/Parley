@@ -51,6 +51,10 @@ export const ps: Translation<typeof en> = {
   "videoSend.label": "ویډیو ولېږئ",
   "videoSend.preview": "هغه ویډیو چې تاسو یې لېږئ",
   "videoSend.close": "دا ویډیو مه لېږئ",
+  "videoSend.gif": "د GIF په توګه ولېږئ",
+  "videoSend.gifOn": "د GIF په توګه ځي: بې غږه، په لوپ کې",
+  "loadGif": "GIF پورته کړئ",
+  "openGif": "GIF پرانیزئ",
   "editor.originalNoEdits": "«اصلي واستوئ» عکس لکه څنګه چې اخیستل شوی، ستاسو له سمونونو پرته لېږي.",
   "editor.addText": "متن اضافه کړئ",
   "editor.draw": "رسم کړئ",
@@ -332,17 +336,13 @@ export const ps: Translation<typeof en> = {
   "scan.reading": "متن لوستل کېږي…",
   "scan.skipReading": "د متن لوستل پرېږدئ",
   "viewer.playMotion": "حرکت پیل کړئ",
-  "videoSend.gif": "Send as GIF", // en
-  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
-  "loadGif": "Load GIF", // en
-  "openGif": "Open GIF", // en
-  "viewer.saveMenu": "Save", // en
-  "viewer.saveMotionVideo": "Save as video", // en
-  "editor.motionLabel": "Send with motion", // en
-  "editor.motionOn": "Motion", // en
-  "editor.motionStill": "Still", // en
-  "editor.motionOnHint": "The few seconds around the photo go with it. Tap to send the photo only.", // en
-  "editor.motionOffHint": "Only the photo goes. Tap to send its motion too.", // en
-  "editor.coverFrame": "Photo from the motion", // en
-  "editor.coverCamera": "The photo the camera took", // en
+  "viewer.saveMenu": "خوندي کړئ",
+  "viewer.saveMotionVideo": "د ویډیو په توګه خوندي کړئ",
+  "editor.motionLabel": "له حرکت سره ولېږئ",
+  "editor.motionOn": "حرکت",
+  "editor.motionStill": "ثابت",
+  "editor.motionOnHint": "د عکس شاوخوا څو ثانیې ورسره ځي. ټک وکړئ ترڅو یوازې عکس ولېږئ.",
+  "editor.motionOffHint": "یوازې عکس ځي. ټک وکړئ ترڅو حرکت یې هم ولېږئ.",
+  "editor.coverFrame": "له حرکت څخه عکس",
+  "editor.coverCamera": "هغه عکس چې کامرې اخیستی",
 };

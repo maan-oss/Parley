@@ -123,7 +123,7 @@ export const sv: Translation<typeof en> = {
   "mine.retryLabel": "Min status: en uppdatering skickades inte. Försök igen",
   "mine.discard": "Ta bort uppdateringen som inte skickades",
   "time.justNow": "Just nu",
-  "time.dayAt": "{day}, {time}", // en
+  "time.dayAt": "{day} kl. {time}",
   "compose.close": "Stäng utan att dela",
   "compose.emoji": "Emoji", // en
   "compose.font": "Typsnitt: {name}",

@@ -60,6 +60,10 @@ export const ga: Translation<typeof en> = {
   "videoSend.label": "Seol físeán",
   "videoSend.preview": "An físeán atá á sheoladh agat",
   "videoSend.close": "Ná seol an físeán seo",
+  "videoSend.gif": "Seol mar GIF",
+  "videoSend.gifOn": "Téann sé mar GIF: ciúin, ar lúb",
+  "loadGif": "Lódáil GIF",
+  "openGif": "Oscail GIF",
   "editor.originalNoEdits": "Seolann “Seol an bunchóip” an grianghraf mar a glacadh é, gan d’athruithe.",
   "editor.addText": "Cuir téacs leis",
   "editor.draw": "Tarraing",
@@ -72,7 +76,7 @@ export const ga: Translation<typeof en> = {
   "editor.tool.lasso": "Lasó: roghnaigh agus bog stríoca",
   "editor.penSize": "Méid an phinn",
   "editor.font": "Cló",
-  "editor.font.sans": "Sans serif", // en
+  "editor.font.sans": "Gan serif",
   "editor.font.serif": "Serif", // en
   "editor.font.rounded": "Cruinn",
   "editor.font.mono": "Monaspás",
@@ -350,17 +354,13 @@ export const ga: Translation<typeof en> = {
   "scan.reading": "Ag léamh an téacs…",
   "scan.skipReading": "Léim thar léamh an téacs",
   "viewer.playMotion": "Seinn an ghluaiseacht",
-  "videoSend.gif": "Send as GIF", // en
-  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
-  "loadGif": "Load GIF", // en
-  "openGif": "Open GIF", // en
-  "viewer.saveMenu": "Save", // en
-  "viewer.saveMotionVideo": "Save as video", // en
-  "editor.motionLabel": "Send with motion", // en
-  "editor.motionOn": "Motion", // en
-  "editor.motionStill": "Still", // en
-  "editor.motionOnHint": "The few seconds around the photo go with it. Tap to send the photo only.", // en
-  "editor.motionOffHint": "Only the photo goes. Tap to send its motion too.", // en
-  "editor.coverFrame": "Photo from the motion", // en
-  "editor.coverCamera": "The photo the camera took", // en
+  "viewer.saveMenu": "Sábháil",
+  "viewer.saveMotionVideo": "Sábháil mar fhíseán",
+  "editor.motionLabel": "Seol le gluaiseacht",
+  "editor.motionOn": "Gluaiseacht",
+  "editor.motionStill": "Statach",
+  "editor.motionOnHint": "Téann an chúpla soicind timpeall an ghrianghraif leis. Tapáil chun an grianghraf amháin a sheoladh.",
+  "editor.motionOffHint": "Ní théann ach an grianghraf. Tapáil chun a ghluaiseacht a sheoladh freisin.",
+  "editor.coverFrame": "Grianghraf ón ngluaiseacht",
+  "editor.coverCamera": "An grianghraf a thóg an ceamara",
 };

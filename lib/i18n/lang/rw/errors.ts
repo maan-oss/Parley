@@ -52,6 +52,9 @@ export const rw: Translation<typeof en> = {
   "meet.translateUnknown": "Parley ntiyashoboye kumenya ururimi ubu butumwa buriho.",
   "meet.translateNotHere": "Iki gikoresho ntikiragira ubushobozi bwo guhindura ururimi rw’ubu butumwa.",
   "network": "Habaye ikibazo. Reba interineti yawe, hanyuma ongere ugerageze.",
+  "accounts.limit": "Iki gikoresho kimaze kugira konti {max}. Kuraho imwe kugira ngo wongereho indi.",
+  "accounts.family": "Amategeko y’umuryango ntiyemera izindi konti kuri iki gikoresho.",
+  "accounts.notHere": "Iyo konti ntikiri muri iki gikoresho.",
   "auth.nameMissing": "Ongeramo izina ryawe.",
   "auth.handleInvalid": "Amazina y’abakoresha agizwe n’inyuguti 3–24, imibare, utudomo cyangwa _.",
   "auth.passwordShort": "Koresha byibura inyuguti {min} mu ijambobanga ryawe.",
@@ -127,6 +130,10 @@ export const rw: Translation<typeof en> = {
   "calls.removedFromCall": "Wakuwe muri iri hamagarwa.",
   "calls.waitApproval": "Dutegereje ko uwateguye ihamagarwa akwemerera kwinjira.",
   "calls.lobbyFull": "Abantu benshi cyane bategereje kwinjira muri iri hamagarwa. Ongera ugerageze nyuma.",
+  "calls.roomLocked": "Nyiri iri hamagarwa yaryafunze. Nta muntu mushya ushobora kurinjiramo ubu.",
+  "calls.onlyCreatorLocks": "Ni umuntu wakoze uyu murongo gusa ushobora gufunga ihamagarwa ryawo.",
+  "calls.badStart": "Hitamo igihe guhera ubu, mu myaka ibiri.",
+  "calls.badExpiry": "Hitamo itariki itarenze.",
   "calls.guestSignedIn": "Winjiye muri Parley. Ahubwo injira ukoresheje konti yawe.",
   "calls.guestName": "Andika izina ryawe kugira ngo winjire.",
   "calls.reasonEmpty": "Banza uvuge cyangwa wandike impamvu uhamagaye.",
@@ -253,6 +260,13 @@ export const rw: Translation<typeof en> = {
   "media.uploadEmpty": "Iyo dosiye nta kintu irimo.",
   "media.uploadFailed": "Gushyira hejuru ntibyarangiye. Reba interineti yawe hanyuma ongere ugerageze.",
   "media.uploadCancelled": "Gushyira hejuru byahagaritswe.",
+  "media.keptGone": "Iyi dosiye ntikiri kuri iki gikoresho, bityo ntishobora koherezwa. Yisibe, hanyuma uyohereze nanone.",
+  "media.fileOverLimit": "Files up to {gb} GB.", // en
+  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
+  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
+  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
+  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
+  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
   "media.micDenied": "Parley ntishobora gukoresha mikoro yawe. Yemerere kuri uru rubuga mu igenamiterere rya browser yawe, hanyuma ongere ugerageze.",
   "media.micMissing": "Nta mikoro yabonetse. Shyiramo imwe hanyuma ongere ugerageze.",
   "media.micUnsupported": "Iyi browser ntishobora gufata amajwi hano. Ubutumwa bw’ijwi bukeneye umurongo w’umutekano (HTTPS).",
@@ -316,6 +330,12 @@ export const rw: Translation<typeof en> = {
   "community.joinFirst": "Banza winjire mu muryango.",
   "community.nameMissing": "Ha umuryango izina.",
   "community.gone": "Uwo muryango ntukibaho ukundi.",
+  "community.private": "Uyu muryango ni uw’ibanga. Saba umwe mu bawuyobora kukwongeramo.",
+  "community.adminsOnly": "Ni abayobozi b’umuryango gusa bashobora kubikora.",
+  "community.groupGone": "Iryo tsinda ntiriho ukundi.",
+  "community.groupAdminOnly": "Ushobora kongeramo amatsinda uyobora.",
+  "community.inAnother": "Iryo tsinda rimaze kuba mu wundi muryango.",
+  "community.groupsFull": "Umuryango ushobora kugira amatsinda agera kuri {max}.",
   "broadcast.cantSave": "Urutonde rw’ubutumwa rusange ntirwashoboye kubikwa.",
   "broadcast.nameMissing": "Ha urutonde rw’ubutumwa rusange izina.",
   "broadcast.pickSomeone": "Hitamo nibura umuntu umwe.",
@@ -433,27 +453,7 @@ export const rw: Translation<typeof en> = {
   "business.labelsTooMany": "Ushobora kugira ibirango bigera kuri {max}.",
   "business.labelUnavailable": "Icyo kirango ntikibashije kubikwa. Reba izina ryacyo.",
   "business.quickRepliesInvalid": "Ibyo bisubizo byihuse ntibyabashije kubikwa. Buri kimwe gikeneye inzira y’ihuse yacyo n’amagambo amwe.",
-  "calls.roomLocked": "The host has locked this call. Nobody new can join it right now.", // en
-  "calls.onlyCreatorLocks": "Only the person who made this link can lock its call.", // en
-  "calls.badStart": "Pick a time from now on, within two years.", // en
-  "calls.badExpiry": "Pick a date that hasn’t passed.", // en
-  "community.private": "This community is private. Ask one of its admins to add you.", // en
-  "community.adminsOnly": "Only the community’s admins can do that.", // en
-  "community.groupGone": "That group no longer exists.", // en
-  "community.groupAdminOnly": "You can add groups you’re an admin of.", // en
-  "community.inAnother": "That group is already in another community.", // en
-  "community.groupsFull": "A community can hold up to {max} groups.", // en
-  "profile.keyChanged": "Your profile changed on another device just now. Try again.", // en
-  "profile.locked": "This device can’t open your profile yet. Open Parley on one of your other devices, then try again.", // en
-  "e2e.keyHeld": "Waiting: their safety number changed. Check it, or choose Send anyway.", // en
-  "accounts.limit": "This device already has {max} accounts. Remove one to add another.", // en
-  "accounts.family": "Family rules don’t allow other accounts on this device.", // en
-  "accounts.notHere": "That account isn’t signed in on this device any more.", // en
-  "media.keptGone": "This file is no longer on this device, so it can’t be sent. Delete it and send it again.", // en
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "profile.keyChanged": "Umwirondoro wawe uhindutse ubu kuri ikindi gikoresho. Ongera ugerageze.",
+  "profile.locked": "Iki gikoresho ntikiremera gufungura umwirondoro wawe. Fungura Parley ku kimwe mu bindi bikoresho byawe, hanyuma ongera ugerageze.",
+  "e2e.keyHeld": "Biratereje: umubare wabo w’umutekano wahindutse. Wugenzure, cyangwa uhitemo Ohereza uko byagenda kose.",
 };

@@ -31,6 +31,13 @@ export const vi: Translation<typeof en> = {
   "community.about": "Cộng đồng nói về điều gì? (không bắt buộc)",
   "community.description": "Mô tả",
   "community.note": "Bạn sẽ là quản trị viên của cộng đồng. Chỉ quản trị viên mới đăng được trong kênh thông báo.",
+  "community.listed": "Hiển thị trong Khám phá",
+  "community.listedOff": "Riêng tư. Chỉ những người bạn thêm mới tham gia được, và tên cùng mô tả của cộng đồng được mã hóa đầu cuối.",
+  "community.listedOn": "Ai cũng có thể tìm thấy và tham gia, nên tên và mô tả của cộng đồng không được mã hóa.",
+  "community.sealedName": "Cộng đồng",
+  "community.privateNote": "Riêng tư · được mã hóa đầu cuối",
+  "community.addMembers": "Thêm thành viên",
+  "community.addMembersSub": "Từ thông tin của kênh thông báo",
   "community.create": "Tạo cộng đồng",
   "community.ready": "{name} đã sẵn sàng",
   "community.yours": "Cộng đồng của bạn",
@@ -56,6 +63,25 @@ export const vi: Translation<typeof en> = {
   "community.leave": "Rời",
   "community.leaveTitle": "Rời cộng đồng",
   "community.join": "Tham gia cộng đồng",
+  "community.edit": "Sửa cộng đồng",
+  "community.saving": "Đang lưu…",
+  "community.saved": "Đã cập nhật cộng đồng",
+  "community.noKey": "Thiết bị này chưa mở được khóa của cộng đồng. Hãy mở thông báo của cộng đồng, rồi thử lại.",
+  "community.manage": "Quản lý nhóm",
+  "community.manageSub": "Thêm các nhóm bạn làm quản trị viên, hoặc đưa nhóm ra khỏi cộng đồng",
+  "community.manageNote": "Thành viên của một nhóm sẽ thấy một dòng khi nhóm tham gia hoặc rời cộng đồng. Họ tự tham gia cộng đồng.",
+  "community.inThis_one": "{count} nhóm trong cộng đồng này",
+  "community.inThis_other": "{count} nhóm trong cộng đồng này",
+  "community.yourGroups": "Các nhóm của bạn có thể thêm",
+  "community.noneToAdd": "Các nhóm bạn làm quản trị viên mà chưa thuộc cộng đồng nào sẽ hiện ở đây.",
+  "community.add": "Thêm",
+  "community.remove": "Gỡ",
+  "community.addName": "Thêm {name} vào cộng đồng",
+  "community.removeName": "Đưa {name} ra khỏi cộng đồng",
+  "community.added": "Đã thêm {name}",
+  "community.removed": "Đã đưa {name} ra ngoài",
+  "community.upcoming": "Sắp diễn ra trong cộng đồng này",
+  "community.announcementsShort": "Thông báo",
   "admin.nameRequired": "Nhóm cần có tên.",
   "admin.editInfo": "Sửa thông tin nhóm",
   "admin.editInfoText": "Thay đổi tên, mô tả và ảnh của nhóm.",
@@ -186,30 +212,4 @@ export const vi: Translation<typeof en> = {
   "safety.stay": "Ở lại",
   "safety.quiet": "Tin nhắn của nhóm vẫn bị ẩn và không phát âm thanh cho đến khi bạn quyết định.",
   "safety.left": "Bạn đã rời nhóm",
-  "community.listed": "List in Discover", // en
-  "community.listedOff": "Private. Only people you add can join, and its name and description are end-to-end encrypted.", // en
-  "community.listedOn": "Anyone can find and join it, so its name and description aren’t encrypted.", // en
-  "community.sealedName": "Community", // en
-  "community.privateNote": "Private · end-to-end encrypted", // en
-  "community.addMembers": "Add members", // en
-  "community.addMembersSub": "From the announcements’ info", // en
-  "community.edit": "Edit community", // en
-  "community.saving": "Saving…", // en
-  "community.saved": "Community updated", // en
-  "community.noKey": "This device can’t open the community’s key yet. Open the community’s announcements, then try again.", // en
-  "community.manage": "Manage groups", // en
-  "community.manageSub": "Add groups you’re an admin of, or take groups out", // en
-  "community.manageNote": "A group’s members see a line when it joins or leaves the community. They join the community themselves.", // en
-  "community.inThis_one": "{count} group in this community", // en
-  "community.inThis_other": "{count} groups in this community", // en
-  "community.yourGroups": "Your groups you can add", // en
-  "community.noneToAdd": "Groups you’re an admin of that aren’t in a community show here.", // en
-  "community.add": "Add", // en
-  "community.remove": "Remove", // en
-  "community.addName": "Add {name} to the community", // en
-  "community.removeName": "Take {name} out of the community", // en
-  "community.added": "Added {name}", // en
-  "community.removed": "Took {name} out", // en
-  "community.upcoming": "Coming up in this community", // en
-  "community.announcementsShort": "Announcements", // en
 };
