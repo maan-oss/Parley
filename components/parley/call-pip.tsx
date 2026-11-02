@@ -240,8 +240,13 @@ export function useCallPip(call: PipCall | null, video: () => HTMLVideoElement |
   useEffect(() => {
     const session = mediaSession();
     if (!live || !session) return;
-    void session.setMicrophoneActive?.(!muted).catch(() => {});
-    void session.setCameraActive?.(cameraOn).catch(() => {});
+    // Some browsers return nothing rather than a promise from these, and some throw: either way the call goes on.
+    try {
+      void Promise.resolve(session.setMicrophoneActive?.(!muted)).catch(() => {});
+      void Promise.resolve(session.setCameraActive?.(cameraOn)).catch(() => {});
+    } catch {
+      // Not allowed here: the system's own buttons just don't show the state.
+    }
   }, [live, muted, cameraOn]);
 
   // A browser without automatic picture in picture may still float a video marked autopictureinpicture by itself as the
