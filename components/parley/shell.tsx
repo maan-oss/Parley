@@ -397,9 +397,11 @@ function ConnectionBar() {
   );
 }
 
-// Every message of mine still waiting to go: texts with their clock in the chats, and messages whose files wait on this
-// device or are on their way up (the outbox), oldest first. A message that didn't go (it shows its reason in the chat) isn't
-// waiting. Only counted while the connection bar is up (`active`), so a chat full of messages isn't walked for nothing.
+// Every message of mine still waiting to go: texts with their clock in the chats, and messages with files in the outbox,
+// oldest first, whichever way they wait: sealed and kept on this device, a large send kept to carry on from the server's
+// parts, or stopped on the way up when the network went. A message that didn't go (it shows its reason in the chat) isn't
+// waiting, nor is one paused, which goes only on Resume. Only counted while the connection bar is up (`active`), so a chat
+// full of messages isn't walked for nothing.
 function useWaitingToSend(active: boolean): WaitingMessage[] {
   const { state } = useApp();
   const outbox = useOutbox();
@@ -421,7 +423,7 @@ function useWaitingToSend(active: boolean): WaitingMessage[] {
     }
     for (const o of Object.values(outbox)) {
       const chat = byId.get(o.message.chatId);
-      if (o.error || !chat || seen.has(o.message.id)) continue;
+      if (o.error || o.paused || !chat || seen.has(o.message.id)) continue;
       out.push({ message: o.message, chat });
     }
     return out.sort((a, b) => a.message.createdAt - b.message.createdAt);

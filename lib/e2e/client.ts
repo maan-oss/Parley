@@ -213,17 +213,20 @@ export function forgetDevice(): Promise<void> {
 }
 
 // The other things this browser keeps for an account: imported chats, its own pictures (call backgrounds and
-// stickers), Your GIFs, the media it keeps and the status archive. Their stores load only for this, so opening the app doesn't
-// download them.
+// stickers), Your GIFs, the media it keeps, the status archive and the copies of big files on their way out. Their
+// stores load only for this, so opening the app doesn't download them.
 async function clearDeviceKept(): Promise<void> {
-  const [{ clearImports }, { clearOwnPhotos }, { clearStickers }, { clearGifs }, { clearMediaCache }, { clearStatusArchive }] = await Promise.all([
+  const [{ clearImports }, { clearOwnPhotos }, { clearStickers }, { clearGifs }, { clearMediaCache }, { clearStatusArchive }, { clearSavedSends }] = await Promise.all([
     import("@/lib/import/store"),
     import("@/lib/video-effects/own-photos"),
     import("@/lib/sticker-store"),
     import("@/lib/gif-store"),
     import("@/lib/media-cache"),
     import("@/lib/status-archive"),
+    import("@/lib/outgoing-files"),
   ]);
+  // The copies of files that were on their way out (their sends' records went with the encryption store).
+  await clearSavedSends().catch(() => {});
   await clearImports();
   await clearOwnPhotos().catch(() => {});
   await clearStickers().catch(() => {});

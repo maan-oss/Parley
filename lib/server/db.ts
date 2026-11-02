@@ -586,6 +586,9 @@ export const SCHEMA = `
     created_at BIGINT NOT NULL,
     touched_at BIGINT NOT NULL DEFAULT 0
   );
+  -- An account's files on their way, and those started in the last day, are summed when it starts another
+  -- (lib/server/uploads.ts, startChunked).
+  CREATE INDEX IF NOT EXISTS media_chunks_owner ON media_chunks(owner_id, created_at);
 
   CREATE TABLE IF NOT EXISTS media_parts (
     media_id TEXT NOT NULL REFERENCES media(id) ON DELETE CASCADE,

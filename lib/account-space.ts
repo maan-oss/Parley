@@ -1,8 +1,9 @@
 // Up to five accounts on one browser (Settings → Accounts, components/parley/accounts.tsx). Everything this browser keeps for
 // an account lives under names of that account's own, so one account never opens another's keys, read messages, media,
 // stickers or settings: its encryption store (lib/e2e/store.ts), its copy of the chats (lib/device-store.ts), its media
-// (lib/media-cache.ts), its stickers, imports, status archive and call backgrounds, and its localStorage keys (the app lock
-// among them). The service worker (public/sw-core.js) opens the same names.
+// (lib/media-cache.ts), its stickers, imports, status archive and call backgrounds, the copies of big files it is sending
+// (lib/outgoing-files.ts), and its localStorage keys (the app lock among them). The service worker (public/sw-core.js) opens
+// the same names.
 //
 // The first account a browser signs in to keeps the plain names (parley-e2e, parley-device, parley.appLock, ...), so someone
 // who used Parley here before more than one account was possible keeps everything as it was, under the names it was saved
@@ -21,7 +22,7 @@ export const SPACE_CACHE = "parley-space";
 export const SPACE_URL = "/__parley-space";
 
 // Every database and cache that belongs to an account, by its plain name.
-export const SPACED_DBS = ["parley-e2e", "parley-device", "parley-stickers", "parley-imports", "parley-status-archive", "parley-call-backgrounds", "parley-gifs"] as const;
+export const SPACED_DBS = ["parley-e2e", "parley-device", "parley-stickers", "parley-imports", "parley-status-archive", "parley-call-backgrounds", "parley-gifs", "parley-outgoing"] as const;
 export const SPACED_CACHES = ["parley-media-v1"] as const;
 // localStorage keys that belong to an account. Device preferences (theme, layout, the camera and microphone picked for
 // calls, emoji skin tone) stay shared by every account on the browser.
@@ -34,6 +35,7 @@ const SPACED_KEYS = [
   "parley.loadedMedia",
   "parley.freedMedia",
   "parley.mediaCleanup",
+  "parley.pausedMedia",
   "parley.stickers.recent",
   "parley.stickers.favourites",
   "parley.statusArchive",

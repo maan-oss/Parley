@@ -184,11 +184,11 @@ try {
     await A.waitForTimeout(1200);
     await shot(A, "5-a-uploading.png");
     await ring.click();
-    await check("Cancel stops it and leaves Retry", A.locator("[data-retry]").first().waitFor({ timeout: 5000 }));
+    await check("a tap on the ring pauses it and leaves Resume", A.locator("[data-resume]").first().waitFor({ timeout: 5000 }));
     await cdpA.send("Network.emulateNetworkConditions", { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
     const plays = await B.getByRole("button", { name: "Play video" }).count();
-    await A.locator("[data-retry]").first().click();
-    await check("Retry uploads and sends the clip", B.waitForFunction((n) => document.querySelectorAll('button[aria-label="Play video"]').length > n, plays, { timeout: T }));
+    await A.locator("[data-resume]").first().click();
+    await check("Resume uploads and sends the clip", B.waitForFunction((n) => document.querySelectorAll('button[aria-label="Play video"]').length > n, plays, { timeout: T }));
   }
 
   // ----- 5. The emoji panel -----

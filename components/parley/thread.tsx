@@ -14,7 +14,7 @@ import {
   ArrowLeft, BellOff, Bell, Check, ChevronDown, Download, Eraser, EllipsisVertical, Flag, Forward, List,
   Lock, LogOut, Pencil, Phone, Pin, PinOff, Plus, Reply, RotateCw, Search, Smile, Star, Timer, Trash2, Wallpaper,
   X, Copy, Info, UserX, UserCheck, Megaphone, ListChecks, ShieldCheck, CalendarClock, MessageCircleX, Languages, FolderDown, FolderOpen, MessageCircle,
-  Heart, HeartOff, AlarmClock, CalendarSearch, Image as ImageIcon, Link2, FileText, Mic, ChevronRight, Captions,
+  Heart, HeartOff, AlarmClock, CalendarSearch, Image as ImageIcon, Link2, FileText, Mic, ChevronRight, Captions, Pause, Play,
 } from "lucide-react";
 import { messageText } from "./search-results";
 import { canFavorite, isFavorite } from "@/lib/favorites";
@@ -912,7 +912,9 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
     const out = outbox[m.id];
     if (out) {
       const items: MenuItem[] = [];
-      if (out.progress !== null) items.push({ key: "cancel", label: t("thread.send.cancel"), icon: X, onSelect: () => cancelSend(m.id) });
+      // Going, or waiting for the network: Pause. Paused: Resume, from the next part the server doesn't have.
+      if (out.progress !== null || out.waiting) items.push({ key: "pause", label: t("thread.send.pause"), icon: Pause, onSelect: () => cancelSend(m.id) });
+      else if (out.paused) items.push({ key: "resume", label: t("thread.send.resume"), icon: Play, onSelect: () => retrySend(m.id) });
       else if (retryable(out.error)) items.push({ key: "retry", label: t("thread.send.retry"), icon: RotateCw, onSelect: () => retrySend(m.id) });
       if (m.kind === "text") items.push({ key: "copy", label: t("common.copy"), icon: Copy, onSelect: () => void copyToClipboard(m.body).then((ok) => toast(t(ok ? "common.copied" : "common.copyFailed"))) });
       items.push({ key: "delete", label: t("common.delete"), icon: Trash2, danger: true, divider: items.length > 0, onSelect: () => discardSend(m.id) });
@@ -1419,7 +1421,21 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
                           tag={isGroup ? tags[m.senderId] : undefined}
                           outgoing={
                             outbox[m.id]
-                              ? { progress: outbox[m.id].progress, phase: outbox[m.id].phase ?? null, error: outbox[m.id].error, waiting: outbox[m.id].waiting, onRetry: () => retrySend(m.id), onCancel: () => cancelSend(m.id), onDiscard: () => discardSend(m.id) }
+                              ? {
+                                  progress: outbox[m.id].progress,
+                                  phase: outbox[m.id].phase ?? null,
+                                  error: outbox[m.id].error,
+                                  done: outbox[m.id].done,
+                                  paused: outbox[m.id].paused,
+                                  waiting: outbox[m.id].waiting,
+                                  sent: outbox[m.id].sent,
+                                  total: outbox[m.id].total,
+                                  left: outbox[m.id].left,
+                                  onRetry: () => retrySend(m.id),
+                                  onCancel: () => cancelSend(m.id),
+                                  onPause: () => cancelSend(m.id),
+                                  onDiscard: () => discardSend(m.id),
+                                }
                               : undefined
                           }
                         />
