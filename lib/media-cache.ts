@@ -8,6 +8,7 @@
 // unreadable, and signing out removes both.
 import { getItem, setItem } from "@/lib/e2e/store";
 import { countReceived } from "@/lib/usage";
+import { rateMeter, type RateMeter } from "@/lib/transfer-rate";
 import type { Message } from "@/lib/types";
 
 export const MEDIA_CACHE = "parley-media-v1";
@@ -199,7 +200,10 @@ export async function clearMediaCache(): Promise<void> {
   index = {};
   loaded = [];
   freed = [];
-  for (const key of [LOADED_KEY, FREED_KEY, CLEANUP_KEY]) {
+  pausedList = [];
+  downloads.clear();
+  saveAs.clear();
+  for (const key of [LOADED_KEY, FREED_KEY, CLEANUP_KEY, PAUSED_KEY]) {
     try {
       localStorage.removeItem(key);
     } catch {
@@ -361,12 +365,15 @@ export function markFreed(messageIds: string[]): void {
 // ----- Download progress -----
 
 // While the service worker fetches a file it says how far it has got (sealed bytes of the whole file), so a bubble can
-// show a ring. Done files are dropped from this list.
+// show a ring, and about how many seconds are left at the recent rate (lib/transfer-rate.ts; null until known). Done files
+// are dropped from this list.
 export interface Progress {
   loaded: number;
   total: number;
+  left?: number | null;
 }
 const progress = new Map<string, Progress>();
+const meters = new Map<string, RateMeter>();
 let progressVersion = 0;
 const progressListeners = new Set<() => void>();
 export function subscribeProgress(listener: () => void): () => void {
@@ -396,8 +403,19 @@ export function startMediaCache(): void {
       keep(d.id, String(d.part), d.bytes ?? 0, d.at ?? Date.now());
       changed();
     } else if (d.type === "media-progress" && d.id) {
-      if (d.done || (d.total && (d.loaded ?? 0) >= d.total)) progress.delete(d.id);
-      else progress.set(d.id, { loaded: d.loaded ?? 0, total: d.total ?? 0 });
+      if (d.done || (d.total && (d.loaded ?? 0) >= d.total)) {
+        progress.delete(d.id);
+        meters.delete(d.id);
+      } else {
+        let meter = meters.get(d.id);
+        if (!meter) {
+          meter = rateMeter();
+          meters.set(d.id, meter);
+        }
+        const loaded = d.loaded ?? 0;
+        const total = d.total ?? 0;
+        progress.set(d.id, { loaded, total, left: total ? meter.note(loaded, total) : null });
+      }
       progressChanged();
     } else if (d.type === "media-net" && typeof d.bytes === "number") {
       // What the service worker really fetched from the network for media, for Network usage. A file opened from this
@@ -408,35 +426,124 @@ export function startMediaCache(): void {
       changed();
     }
   });
+  // Downloads that stopped when the network went carry on by themselves when it is back, from the parts kept here.
+  window.addEventListener("online", () => {
+    for (const [src, state] of [...downloads]) {
+      if (state !== "waiting") continue;
+      downloads.delete(src);
+      void prefetchMedia(src);
+    }
+    progressChanged();
+  });
 }
 
 // ----- Fetching a file ahead of time -----
 
 // Videos and documents that auto-download allows, and ones tapped to download, are read through once in the background,
 // one at a time, so they open at once and without a network later. Reading the whole response is enough: the service
-// worker keeps each part as it goes.
+// worker keeps each part as it goes, one part in memory at a time, so a 4 GB file is never held whole. A read that stops
+// leaves the parts it got on this device, and the next read takes those from here and fetches only the rest: a download
+// carries on rather than starting again.
 const queue: { src: string; resolve: () => void }[] = [];
 const queued = new Set<string>();
 let running = false;
 let current: AbortController | null = null;
 let currentSrc: string | null = null;
 
+// Where a download stands while it isn't simply done or untouched: on its way (or queued behind another), waiting for the
+// network (it carries on by itself when the network is back), paused by the person (it stays paused after a reload, by
+// its address in PAUSED_KEY, until Resume), or stopped for another reason after a few tries (Retry).
+export type DownloadState = "running" | "waiting" | "paused" | "failed";
+const downloads = new Map<string, DownloadState>();
+const PAUSED_KEY = "parley.pausedMedia";
+const PAUSED_MAX = 300;
+let pausedList: string[] | null = null;
+// A download that fails with the network up (the server restarting, say) is tried again after these waits.
+const RETRY_MS = [2000, 8000];
+const tries = new Map<string, number>();
+// Files to save once they are all here, by address: the ones Download was tapped on.
+const saveAs = new Map<string, string>();
+
+function isPaused(src: string): boolean {
+  pausedList ??= readList(PAUSED_KEY);
+  return pausedList.includes(src);
+}
+function setPaused(src: string, on: boolean): void {
+  pausedList ??= readList(PAUSED_KEY);
+  pausedList = on ? [...pausedList.filter((s) => s !== src), src].slice(-PAUSED_MAX) : pausedList.filter((s) => s !== src);
+  writeList(PAUSED_KEY, pausedList);
+}
+function setDownload(src: string, state: DownloadState | null): void {
+  if (state) downloads.set(src, state);
+  else downloads.delete(src);
+  progressChanged();
+}
+
+export function downloadStateOf(src: string): DownloadState | undefined {
+  return downloads.get(src) ?? (isPaused(src) ? "paused" : undefined);
+}
+
 export function prefetchMedia(src: string): Promise<void> {
-  if (typeof window === "undefined" || queued.has(src)) return Promise.resolve();
+  if (typeof window === "undefined" || queued.has(src) || isPaused(src)) return Promise.resolve();
   queued.add(src);
+  setDownload(src, "running");
   return new Promise<void>((resolve) => {
     queue.push({ src, resolve });
     void pump();
   });
 }
 
+// Stops a download without anything more said about it (a video's ring): what has come down stays on this device.
 export function cancelPrefetch(src: string): void {
   const at = queue.findIndex((q) => q.src === src);
   if (at >= 0) {
     queue.splice(at, 1)[0].resolve();
     queued.delete(src);
+    setDownload(src, null);
   }
   if (currentSrc === src) current?.abort();
+}
+
+// Pause: the download stops, and the parts that came down stay on this device for Resume, after a reload too.
+export function pauseDownload(src: string): void {
+  setPaused(src, true);
+  cancelPrefetch(src);
+  setDownload(src, "paused");
+}
+
+// Resume, or Retry: carries on from the parts already kept here.
+export function resumeDownload(src: string): void {
+  setPaused(src, false);
+  tries.delete(src);
+  setDownload(src, null);
+  void prefetchMedia(src);
+}
+
+// Download on a file that isn't on this device: it comes down as above, and is saved once all of it is here.
+export function downloadFile(src: string, name: string): void {
+  saveAs.set(src, name);
+  resumeDownload(src);
+}
+
+// Cancel: the download stops and what came down of it is taken off this device. It doesn't come down again by itself.
+export async function cancelDownload(src: string, id: string, messageId: string): Promise<void> {
+  saveAs.delete(src);
+  tries.delete(src);
+  setPaused(src, false);
+  cancelPrefetch(src);
+  setDownload(src, null);
+  markFreed([messageId]);
+  await dropFromDevice([id]);
+}
+
+function saveNow(src: string, name: string): void {
+  const a = document.createElement("a");
+  a.href = src;
+  a.download = name;
+  a.rel = "noopener";
+  document.body.append(a);
+  a.click();
+  a.remove();
 }
 
 async function pump() {
@@ -444,17 +551,48 @@ async function pump() {
   running = true;
   while (queue.length) {
     const next = queue.shift()!;
-    current = new AbortController();
-    currentSrc = next.src;
+    const src = next.src;
+    const stop = new AbortController();
+    current = stop;
+    currentSrc = src;
+    let finished = false;
     try {
-      const res = await fetch(next.src, { credentials: "same-origin", signal: current.signal });
+      const res = await fetch(src, { credentials: "same-origin", signal: stop.signal });
+      if (!res.ok) throw new Error(String(res.status));
       const reader = res.body?.getReader();
       if (reader) for (;;) if ((await reader.read()).done) break;
+      finished = true;
     } catch {
-      // Stopped, or offline: it can be tapped again later.
+      // Stopped, offline, or refused: said below.
     }
-    queued.delete(next.src);
+    queued.delete(src);
     currentSrc = null;
+    if (finished) {
+      tries.delete(src);
+      setDownload(src, null);
+      const name = saveAs.get(src);
+      saveAs.delete(src);
+      if (name) saveNow(src, name);
+    } else if (stop.signal.aborted) {
+      setDownload(src, isPaused(src) ? "paused" : null);
+    } else if (!navigator.onLine) {
+      // Carries on when the network is back (the "online" listener in startMediaCache).
+      setDownload(src, "waiting");
+    } else {
+      const n = tries.get(src) ?? 0;
+      if (n < RETRY_MS.length) {
+        tries.set(src, n + 1);
+        setDownload(src, "running");
+        window.setTimeout(() => {
+          if (downloads.get(src) !== "running" || queued.has(src)) return;
+          downloads.delete(src);
+          void prefetchMedia(src);
+        }, RETRY_MS[n]);
+      } else {
+        tries.delete(src);
+        setDownload(src, "failed");
+      }
+    }
     next.resolve();
   }
   running = false;

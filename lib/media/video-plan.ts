@@ -30,17 +30,20 @@ export interface VideoPlan {
 const WORTH = 1.25;
 // The container and the encoder's swings around the rate it is asked for.
 const OVERHEAD = 1.04;
+// The smaller clip is made in memory (lib/media/transcode.ts keeps it until it is done), so a clip that would still be over
+// this once made smaller goes as it is instead, read and sent a part at a time: no file of gigabytes is ever held whole.
+export const COMPRESS_MAX_BYTES = 256 * 1024 * 1024;
 
 export function planVideo(src: { bytes: number; seconds: number; width: number; height: number }, quality: MediaQuality): VideoPlan {
   const t = VIDEO_TARGETS[quality];
   // Nothing known about the clip (the browser can't read it): it is tried, and goes as it is if that fails.
-  if (!(src.seconds > 0) || !src.width || !src.height) return { compress: true, bytes: src.bytes };
+  if (!(src.seconds > 0) || !src.width || !src.height) return { compress: src.bytes <= COMPRESS_MAX_BYTES, bytes: src.bytes };
   const size = targetSize(src.width, src.height, quality);
   const bps = videoBitrate(size.width, size.height, quality) + t.opusBps;
   const own = (src.bytes * 8) / src.seconds;
   if (Math.max(src.width, src.height) <= t.side && own <= bps * WORTH) return { compress: false, bytes: src.bytes };
   const made = Math.round(((bps * src.seconds) / 8) * OVERHEAD);
-  return made >= src.bytes * 0.9 ? { compress: false, bytes: src.bytes } : { compress: true, bytes: made };
+  return made >= src.bytes * 0.9 || made > COMPRESS_MAX_BYTES ? { compress: false, bytes: src.bytes } : { compress: true, bytes: made };
 }
 
 // The picture size a clip is made at: its own when it fits, otherwise its longer side brought down to the target's. Even

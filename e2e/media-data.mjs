@@ -279,13 +279,13 @@ try {
   }
 
   // ===== Video: stopped while it is being made smaller =====
-  await check("a tap on the ring while it is being made smaller stops it, and Retry sends it", async () => {
+  await check("a tap on the ring while it is being made smaller pauses it, and Resume sends it", async () => {
     const n = await bubbles(A);
     await sendClip(CLIP);
     await A.getByText(/^Preparing · /).first().waitFor({ timeout: T });
     await A.locator("[data-upload-ring]").last().click();
-    await A.locator("[data-failed]").last().waitFor({ timeout: T });
-    await A.getByRole("button", { name: "Retry", exact: true }).last().click();
+    await A.locator("[data-paused]").last().waitFor({ timeout: T });
+    await A.locator("[data-paused]").last().getByRole("button", { name: "Resume", exact: true }).click();
     await waitSent(A, n);
     const after = await bubbles(A);
     if (after !== n + 1) throw new Error(`${after - n} new messages`);

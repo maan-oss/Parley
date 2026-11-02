@@ -115,9 +115,15 @@ type ViewerProps = {
   ext: string;
   color?: string;
   details: string;
+  // The file's size in bytes, when the message says it.
+  size?: number;
   onClose: () => void;
   origin?: Origin;
 };
+
+// A PDF, a text or a picture is read whole to be shown here. One larger than this shows its card instead (Save and Open in
+// another app), so a file of gigabytes is never read into memory to be shown.
+const PREVIEW_MAX_BYTES = 256 * 1024 * 1024;
 
 // What a search found, as the PDF reports it to the header: which match is shown (from 0), how many there are, whether
 // pages are still being read, and whether there were more than are counted.
@@ -129,10 +135,10 @@ type PdfApi = { step: (by: 1 | -1) => void };
 // bubble's own: a press and hold (to select words) would open the message's menu, a right click its desktop menu.
 const keepInside = (e: { stopPropagation: () => void }) => e.stopPropagation();
 
-function Viewer({ src, name, ext, color, details, onClose, origin }: ViewerProps) {
+function Viewer({ src, name, ext, color, details, size, onClose, origin }: ViewerProps) {
   const { t } = useI18n();
   const desktop = useIsDesktop();
-  const show = docShowOf(ext);
+  const show = size !== undefined && size > PREVIEW_MAX_BYTES ? "card" : docShowOf(ext);
   const [file, setFile] = useState<Blob | null>(null);
   const [failed, setFailed] = useState(false);
   const [page, setPage] = useState<{ n: number; count: number } | null>(null);

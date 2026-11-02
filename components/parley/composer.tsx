@@ -38,7 +38,7 @@ import { EASE, fade, Avatar, Button, Sheet, spring, useIsDesktop, useLayer, useM
 import { PhotoEditor, type EditedPhoto, type PhotoEditorError } from "./photo-editor";
 import { VideoSend } from "./video-send";
 import { rememberLiveShare } from "./live-location";
-import { MAX_UPLOAD_BYTES, VIEW_ONCE_MAX_BYTES, canvasToJpeg, mediaIdFor, uploadBlob as uploadBlobRaw } from "./upload";
+import { MAX_UPLOAD_BYTES, VIEW_ONCE_MAX_BYTES, canvasToJpeg, mediaIdFor, sendFile, uploadBlob as uploadBlobRaw, uploadSpec, type SendSpec } from "./upload";
 import { HdButton, QualityHint, useQualityHint } from "./media-quality";
 import { PHOTO_SIDE, drawScaled, encodePhoto, primeImageFormats, tinyThumb, tinyThumbOf } from "@/lib/media/image";
 import { planVideo } from "@/lib/media/video-plan";
@@ -272,7 +272,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
   const { state, act, send, sendWithUpload, scheduleSend, toast, notifyTyping } = useApp();
   const remindEvent = useEventReminder();
   const { t, format, errorText, dir } = useI18n();
-  // The largest file, as people say it: "2 GB", not "2.0 GB".
+  // The largest file, as people say it: "4 GB", not "4.0 GB".
   const sizeLimit = t("common.size.gigabytes", { n: format.number(MAX_UPLOAD_BYTES / 1024 ** 3) });
   // A reply to a message in this chat points at it. One to a message in another chat (Message privately) carries a copy.
   const reply = replyTo && replyTo.chatId === chat.id ? replyTo.id : null;
@@ -502,7 +502,9 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
   const voice = useVoiceRecorder({
     onSend: sendVoice,
     onProblem: showNotice,
-    onLimit: () => showNotice(failure("media.voiceLimit", { mb: MAX_UPLOAD_BYTES / 1024 / 1024 })),
+    // A recording is held in memory while it is made, so it stops just under 100 MB (voice-recorder.tsx), not at the 4 GB a
+    // file may be.
+    onLimit: () => showNotice(failure("media.voiceLimit", { mb: 100 })),
     transcribe: state.settings.voiceTranscripts ? SPEECH_LANG[state.settings.language] : null,
   });
   const recState = voice.state;
@@ -1013,9 +1015,10 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
     requestAnimationFrame(() => taRef.current?.focus({ preventScroll: true }));
   };
 
-  // A clip up to 100 MB with its caption, from VideoSend, with its still frame (and a tiny picture of it) made here. In
+  // A clip up to 4 GB with its caption, from VideoSend, with its still frame (and a tiny picture of it) made here. In
   // standard quality it is made smaller before it goes, and in HD too when it's larger than HD (lib/media/video-plan.ts); a
-  // clip this browser can't make smaller goes as it is. A view once clip: 12 MB once made, and no still frame or caption.
+  // clip this browser can't make smaller, or one that would still be over 256 MB made smaller, goes as it is. A view once
+  // clip: 12 MB once made, and no still frame or caption.
   // A clip this browser can't read still goes, without a still.
   const sendVideo = async (f: File, viewOnce: boolean, caption: string, quality: MediaQuality) => {
     if (f.size > MAX_UPLOAD_BYTES) return toast(t("errors.media.videoTooBig", { size: sizeLimit }));
@@ -1045,7 +1048,8 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
 
   // A clip with its still frame (if any). It shows at once from this device and goes through the sealed upload
   // (lib/e2e/media.ts): first made smaller when `compress` says so (the ring fills its first half while that runs, and a tap
-  // on it stops it), then the still, then the clip. A Retry doesn't make it again. A video from the gallery and a recorded
+  // on it pauses it), then the still, then the clip. A Resume or Retry doesn't make it again, and a large clip carries on
+  // after a reload (the provider keeps its files once they are known: SendSpec). A video from the gallery and a recorded
   // video message both go this way.
   const sendClip = (clip: Blob, still: Blob | null, base: Meta, viewOnce: boolean, compress: MediaQuality | null = null) => {
     const src = URL.createObjectURL(clip);
@@ -1054,7 +1058,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
     let made: Blob | null | undefined = compress ? undefined : null;
     sendFiles(
       { kind: "video", body: "", meta: { src, ...(poster ? { poster } : {}), ...base }, replyToId: reply },
-      async (report, signal) => {
+      async (report, signal, resumable) => {
         const prep = compress ? PREPARE_SHARE : 0;
         if (made === undefined) {
           const out = await compressVideo(clip, compress ?? "standard", { signal, onProgress: (p) => report(p * prep, "preparing") });
@@ -1063,6 +1067,11 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
         }
         const file = made ?? clip;
         if (viewOnce && file.size > VIEW_ONCE_MAX_BYTES) return failure("media.viewOnceTooBig", { mb: VIEW_ONCE_MAX_BYTES / 1024 / 1024 });
+        if (!viewOnce) {
+          const parts = [...(still ? [sendFile(mediaIdFor(still), still, { role: "poster" })] : []), sendFile(mediaIdFor(file), file, { role: "src" })];
+          const spec: SendSpec = { files: parts, meta: { src: `/media/${parts[parts.length - 1].media}`, ...(still ? { poster: `/media/${parts[0].media}` } : {}), ...base } };
+          return resumable ? resumable(spec, prep) : uploadSpec(spec, (f, phase, bytes) => report(prep + (1 - prep) * f, phase, bytes), signal);
+        }
         const total = file.size + (still?.size ?? 0);
         const up = (done: number) => report(prep + (1 - prep) * (done / total));
         let posterSrc: string | undefined;
@@ -1129,16 +1138,36 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
     );
   };
 
-  const onDocs = (files: ArrayLike<File>) => {
+  // A document, up to 4 GB. It goes as plain data (SendSpec), so a large one carries on after a lost network, a pause or a
+  // reload from the next part the server doesn't have. `handle` is the file on the disk, when the system picker gave one.
+  const onDocs = (files: ArrayLike<File>, handle?: FileSystemFileHandle) => {
     const f = files[0];
     if (!f) return;
     if (f.size > MAX_UPLOAD_BYTES) return toast(t("errors.media.fileTooBig", { size: sizeLimit }));
     const meta = { name: f.name, size: f.size };
-    sendFiles({ kind: "document", meta, replyToId: reply }, async (report, signal) => {
+    sendFiles({ kind: "document", meta, replyToId: reply }, (report, signal, resumable) => {
       const id = mediaIdFor(f);
-      const res = await uploadMessageBlob(id, f, { signal, onProgress: report });
-      return res.ok ? { ok: true, meta: { src: `/media/${id}`, ...meta } } : res;
+      const spec: SendSpec = { files: [sendFile(id, f, handle ? { handle } : {})], meta: { src: `/media/${id}`, ...meta } };
+      return resumable ? resumable(spec) : uploadSpec(spec, report, signal);
     });
+  };
+
+  // Document in the attach menu. On a computer with Chrome or Edge the system picker hands over the file's handle on the
+  // disk with it, so a send cut off by a reload or a closed browser reads it again from there rather than this browser
+  // keeping a copy of it (lib/outgoing-files.ts). Elsewhere, and if the picker can't be used, the file input as before.
+  const pickDocument = async () => {
+    const pick = (window as Window & { showOpenFilePicker?: (o: { multiple: boolean }) => Promise<FileSystemFileHandle[]> }).showOpenFilePicker;
+    if (!pick) return docs.open();
+    let handle: FileSystemFileHandle | undefined;
+    try {
+      [handle] = await pick.call(window, { multiple: false });
+    } catch (err) {
+      // Closed without choosing: nothing to do. Refused for any other reason: the file input instead.
+      if (err instanceof DOMException && err.name === "AbortError") return;
+      return docs.open();
+    }
+    const file = handle ? await handle.getFile().catch(() => null) : null;
+    if (file && handle) onDocs([file], handle);
   };
 
   const onAudioFile = (files: FileList) => {
@@ -1149,10 +1178,10 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
     const meta = { duration: 0, wave: wave(28, f.size % 97) };
     sendFiles(
       { kind: "voice", meta: { src: preview, ...meta }, replyToId: reply },
-      async (report, signal) => {
+      (report, signal, resumable) => {
         const id = mediaIdFor(f);
-        const res = await uploadMessageBlob(id, f, { signal, onProgress: report });
-        return res.ok ? { ok: true, meta: { src: `/media/${id}`, ...meta } } : res;
+        const spec: SendSpec = { files: [sendFile(id, f, { role: "src" })], meta: { src: `/media/${id}`, ...meta } };
+        return resumable ? resumable(spec) : uploadSpec(spec, report, signal);
       },
       () => URL.revokeObjectURL(preview),
     );
@@ -1231,7 +1260,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
     { key: "camera", label: t("media.attach.camera"), icon: Camera, run: () => camera.open() },
     { key: "location", label: t("thread.preview.location"), icon: MapPin, run: () => setSheet("location") },
     { key: "contact", label: t("thread.preview.contact"), icon: Contact, run: () => setSheet("contact") },
-    { key: "document", label: t("thread.preview.document"), icon: FileText, run: () => docs.open() },
+    { key: "document", label: t("thread.preview.document"), icon: FileText, run: () => void pickDocument() },
     { key: "scan", label: t("media.attach.scan"), icon: ScanLine, run: () => setScanning(true) },
     { key: "audio", label: t("media.attach.audio"), icon: Headphones, run: () => audio.open() },
     { key: "poll", label: t("thread.preview.poll"), icon: BarChart3, run: () => setSheet("poll") },

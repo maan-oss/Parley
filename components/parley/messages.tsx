@@ -7,7 +7,7 @@ import { buzz } from "@/lib/buzz";
 import { swallowNextClick } from "@/lib/swallow-click";
 import { hasFlight, launch } from "@/lib/send-flight";
 import { Fragment, Suspense, createContext, lazy, memo, useContext, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import { AlarmClock, AlertCircle, AtSign, BarChart3, Camera, Check, CalendarDays, CalendarPlus, ChevronDown, CircleSlash, Copy, Download, ExternalLink, Eye, EyeOff, FileText, Forward, Globe, GraduationCap, Loader2, Lock, MapPin, MessageCircle, MessageCircleQuestion, Mic, Minus, Pause, Pin, Play, Plus, Repeat2, Reply, RotateCw, Search, ShoppingBag, Smile, Star, Trash2, UserPlus, X } from "lucide-react";
+import { AlarmClock, AlertCircle, AtSign, BarChart3, Camera, Check, CalendarDays, CalendarPlus, ChevronDown, CircleSlash, CloudOff, Copy, Download, ExternalLink, Eye, EyeOff, FileText, Forward, Globe, GraduationCap, Loader2, Lock, MapPin, MessageCircle, MessageCircleQuestion, Mic, Minus, Pause, Pin, Play, Plus, Repeat2, Reply, RotateCw, Search, ShoppingBag, Smile, Star, Trash2, UserPlus, X } from "lucide-react";
 import { VideoGlyph as Video } from "./call-glyphs";
 import { retrySealed, retrySealedImage } from "./sealed-retry";
 import { useRouter } from "next/navigation";
@@ -46,9 +46,10 @@ import { ItemPicture, ItemSheet, PriceText, setAsk, shownFromCard } from "./busi
 import { formatPrice, readProductCard, type ProductCard } from "@/lib/business";
 import { useApp, usePrefs } from "./provider";
 import { useStillSrc } from "./still-frame";
-import { MediaFrom, mediaSourceOf, useDownloadProgress, useMediaGate, useMediaSize, useNearScreen, usePrefetch } from "./media-gate";
+import { MediaFrom, mediaSourceOf, useDownloadProgress, useDownloadState, useKeptShare, useMediaGate, useMediaSize, useNearScreen, usePrefetch } from "./media-gate";
 import { BlurThumb, DownloadPill, DownloadRing } from "./media-preview";
-import { cancelPrefetch, isOnDevice } from "@/lib/media-cache";
+import { cancelDownload, cancelPrefetch, downloadFile, isOnDevice, pauseDownload, resumeDownload } from "@/lib/media-cache";
+import { Swap, TransferLine, TransferRing, transferText, type TransferState } from "./transfer";
 import { forgetLiveShare } from "./live-location";
 import { ViewOnceViewer, type ViewerItem } from "./viewer";
 import { TranslatedText } from "./translation";
@@ -185,7 +186,9 @@ interface MessageRowProps {
 export const MessageRow = memo(MessageRowView, (a, b) => {
   const ao = a.outgoing;
   const bo = b.outgoing;
-  const sameOutgoing = ao === bo || (!!ao && !!bo && ao.progress === bo.progress && ao.error === bo.error);
+  const sameOutgoing =
+    ao === bo ||
+    (!!ao && !!bo && ao.progress === bo.progress && ao.error === bo.error && ao.paused === bo.paused && ao.waiting === bo.waiting && ao.done === bo.done && ao.sent === bo.sent && ao.total === bo.total && ao.left === bo.left);
   return (
     a.message === b.message &&
     a.state === b.state &&
@@ -360,7 +363,7 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
     <div
       id={`m-${m.id}`}
       onClick={picking && !m.deleted && !outgoing ? onPick : undefined}
-      data-outgoing={outgoing ? (outgoing.error ? "failed" : "sending") : undefined}
+      data-outgoing={outgoing ? (outgoing.error ? "failed" : outgoing.paused ? "paused" : outgoing.waiting ? "waiting" : "sending") : undefined}
       className={cn(
         // The space between rows is the row's own padding, so a selected row's wash meets the next one's. The row
         // rises as it scrolls into view; the bubble inside keeps its own drag and layout motion.
@@ -493,6 +496,7 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
             </div>
           </PinnedCtx.Provider>
           <FailedLine mine={mine} />
+          <HeldLine mine={mine} inline={m.kind === "document"} />
         </OutgoingCtx.Provider>
 
         <AnimatePresence initial={false}>
@@ -571,16 +575,27 @@ function ReactionCount({ n, className = "text-[11px] font-semibold text-muted-fo
 
 // ----- Messages on their way out -----
 
-// A message this screen is still sending: its upload's progress, or why it didn't go. The bubble draws a ring
-// with the progress on its picture (or in place of its play button or file icon), and once something has gone
-// wrong a Retry and the reason under it. Read through context, so every kind of bubble can show it.
+// A message this screen is still sending: its upload's progress, or why it didn't go. The bubble draws a ring with the
+// progress on its picture (or in place of its play button or file icon): Pause on it while it goes, Resume once it is
+// paused, a breathing arc while it waits for the network (it carries on by itself when the network is back), and once
+// something has gone wrong a Retry and the reason under it. Read through context, so every kind of bubble can show it.
 interface OutgoingView {
   progress: number | null;
   // "preparing" while a video is made smaller before its upload.
   phase?: "preparing" | null;
   error: Failure | null;
+  // How far it had got (0 to 1) while it is paused, waiting or stopped.
+  done?: number;
+  paused?: boolean;
+  waiting?: boolean;
+  // A large file's bytes sent and in all, and about how many seconds are left (null until known).
+  sent?: number;
+  total?: number;
+  left?: number | null;
   onRetry: () => void;
+  // Stops it: a broadcast list's upload stops and offers Retry. A chat's own pauses instead (onPause).
   onCancel: () => void;
+  onPause?: () => void;
   onDiscard: () => void;
 }
 const OutgoingCtx = createContext<OutgoingView | null>(null);
@@ -589,54 +604,43 @@ const useOutgoing = () => useContext(OutgoingCtx);
 const PinnedCtx = createContext(false);
 
 // Errors a second try can fix. Anything else (too big, a kind of file the server won't take, a chat that
-// can't take messages) offers only Delete.
-const RETRYABLE = new Set(["media.uploadFailed", "media.uploadCancelled", "message.notSent", "sync.failed", "sync.offline"]);
+// can't take messages, a file that changed or went from this device) offers only Delete.
+const RETRYABLE = new Set(["media.uploadFailed", "media.uploadCancelled", "media.fileNeedsAccess", "media.uploadsPending", "media.uploadDailyLimit", "message.notSent", "sync.failed", "sync.offline"]);
 export function retryable(error: Failure | null): boolean {
   return !!error && (!error.code || RETRYABLE.has(error.code));
 }
 
-// A ring that fills as the upload goes, with a cross to stop it. It spins until the first bytes have gone.
-function UploadRing({ value, size = 48, tone = "dark", onCancel }: { value: number; size?: number; tone?: "dark" | "bubble"; onCancel: () => void }) {
-  const { t, locale } = useI18n();
-  const r = size / 2 - 3;
-  const c = 2 * Math.PI * r;
-  const started = value > 0.015;
-  const percent = new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 0 }).format(value);
-  return (
-    <button
-      type="button"
-      onClick={(e) => {
-        e.stopPropagation();
-        onCancel();
-      }}
-      onPointerDown={(e) => e.stopPropagation()}
-      aria-label={`${t("thread.send.cancel")}. ${t("thread.send.progress", { percent })}`}
-      data-upload-ring
-      className={cn(
-        "relative grid shrink-0 place-items-center rounded-full transition-transform duration-150 active:scale-90",
-        tone === "dark" ? "bg-black/45 text-white ring-1 ring-white/20 backdrop-blur-md" : "bg-current/15",
-      )}
-      style={{ width: size, height: size }}
-    >
-      <svg viewBox={`0 0 ${size} ${size}`} width={size} height={size} aria-hidden className={cn("absolute inset-0 -rotate-90", !started && "animate-spin")}>
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="currentColor" strokeOpacity={0.22} strokeWidth={2.5} />
-        <motion.circle
-          cx={size / 2}
-          cy={size / 2}
-          r={r}
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={2.5}
-          strokeLinecap="round"
-          strokeDasharray={c}
-          initial={false}
-          animate={{ strokeDashoffset: started ? c * (1 - value) : c * 0.75 }}
-          transition={progressSpring}
-        />
-      </svg>
-      <X size={Math.round(size * 0.36)} strokeWidth={2.2} className="relative" />
-    </button>
-  );
+// What a message's ring shows while it is on its way, or null when it shows none (not started, or stopped).
+function ringState(out: OutgoingView | null): TransferState | null {
+  if (!out) return null;
+  if (out.progress !== null) return "running";
+  if (out.waiting) return "waiting";
+  if (out.paused) return "paused";
+  return null;
+}
+
+// Files this large say their sizes and the time left as they go, rather than a percentage.
+const SIZES_FROM = 8 * 1024 * 1024;
+
+// The ring on a message on its way out, in the place each kind of bubble gives it: Pause while it goes (and while it waits
+// for the network), Resume once paused, and Retry once it has stopped for a reason a second try can fix.
+function OutgoingControl({ size = 48, tone = "dark", label }: { size?: number; tone?: "dark" | "bubble"; label?: boolean }) {
+  const out = useOutgoing();
+  const state = ringState(out);
+  if (!out) return null;
+  if (state) {
+    return (
+      <TransferRing
+        value={state === "running" ? (out.progress ?? 0) : (out.done ?? 0)}
+        state={state}
+        direction="up"
+        size={size}
+        onToggle={state === "paused" ? out.onRetry : (out.onPause ?? out.onCancel)}
+        className={tone === "dark" ? "bg-black/45 text-white ring-1 ring-white/20 backdrop-blur-md" : "bg-current/15"}
+      />
+    );
+  }
+  return retryable(out.error) ? <RetryDisc size={size} tone={tone} onRetry={out.onRetry} label={label} /> : null;
 }
 
 // The round Retry button that takes the ring's place once an upload has stopped.
@@ -666,20 +670,25 @@ function RetryDisc({ size = 48, tone = "dark", onRetry, label }: { size?: number
 }
 
 // Over a photo, an album or a clip while it uploads: a dimmed picture, the ring, and for an album how many are
-// going. Once it has stopped, Retry (or nothing, when retrying can't help; the line under the bubble says why).
+// going; a large clip says its sizes and the time left. Paused or waiting for the network, the ring stays where it got to
+// and says so. Once it has stopped, Retry (or nothing, when retrying can't help; the line under the bubble says why).
 function UploadVeil({ label: given }: { label?: string }) {
   const out = useOutgoing();
-  const { t, locale } = useI18n();
-  if (!out || (out.progress === null && !out.error)) return null;
-  const percent = new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 0 }).format(out.progress ?? 0);
-  const label = out.phase === "preparing" ? t("media.preparingVideo") : given;
+  const { t, locale, format } = useI18n();
+  const state = ringState(out);
+  if (!out || (!state && !out.error)) return null;
+  const value = state === "running" ? (out.progress ?? 0) : (out.done ?? 0);
+  const percent = new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 0 }).format(value);
+  const sizes = out.phase !== "preparing" && out.total !== undefined && out.total >= SIZES_FROM && out.sent !== undefined;
+  const label = out.phase === "preparing" ? t("media.preparingVideo") : state === "waiting" ? t("thread.send.waiting") : state === "paused" ? t("thread.send.paused") : given;
+  const text = sizes && state ? transferText(t, format, { state, done: out.sent ?? 0, total: out.total ?? 0, left: out.left }) : label ? `${label} · ${percent}` : percent;
   return (
     <div data-upload-veil className="absolute inset-0 z-[2] flex flex-col items-center justify-center gap-2 bg-black/30" onClick={(e) => e.stopPropagation()}>
-      {out.progress !== null ? (
+      {state ? (
         <>
-          <UploadRing value={out.progress} onCancel={out.onCancel} />
-          <span className="rounded-full bg-black/45 px-2.5 py-1 text-[11.5px] font-medium text-white tabular-nums backdrop-blur-sm" aria-hidden={!label}>
-            {label ? `${label} · ${percent}` : percent}
+          <OutgoingControl />
+          <span className="max-w-[calc(100%-16px)] rounded-full bg-black/45 px-2.5 py-1 text-[11.5px] font-medium text-white backdrop-blur-sm" aria-hidden={!label && !sizes}>
+            <TransferLine text={text} kind={out.phase === "preparing" ? "preparing" : state} />
           </span>
         </>
       ) : retryable(out.error) ? (
@@ -690,6 +699,54 @@ function UploadVeil({ label: given }: { label?: string }) {
         </span>
       )}
     </div>
+  );
+}
+
+// Under a bubble that is paused or waits for the network: which, with Resume (when paused) and Delete. A document says it
+// on its own card instead (`inline`), with its sizes.
+function HeldLine({ mine, inline }: { mine: boolean; inline?: boolean }) {
+  const out = useOutgoing();
+  const { t } = useI18n();
+  const held = out && !out.error && out.progress === null ? (out.paused ? "paused" : out.waiting ? "waiting" : null) : null;
+  return (
+    <AnimatePresence initial={false}>
+      {held && !inline && out && (
+        <motion.div
+          key={held}
+          role="status"
+          data-paused={held === "paused" ? "" : undefined}
+          data-waiting-line={held === "waiting" ? "" : undefined}
+          initial={{ opacity: 0, y: -4 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, transition: fadeFast }}
+          transition={spring}
+          className={cn("mt-1.5 flex w-[300px] max-w-full items-center gap-2 text-muted-foreground", mine ? "self-end" : "self-start")}
+        >
+          <p className="flex min-w-0 flex-1 items-center gap-1.5 text-[12.5px] leading-[18px]">
+            {held === "paused" ? <Pause size={13} strokeWidth={2.2} className="shrink-0" aria-hidden /> : <CloudOff size={14} strokeWidth={2} className="shrink-0" aria-hidden />}
+            <span className="min-w-0 truncate text-start">{t(held === "paused" ? "thread.send.paused" : "thread.send.waiting")}</span>
+          </p>
+          {held === "paused" && (
+            <button
+              type="button"
+              onClick={out.onRetry}
+              className="inline-flex h-7 shrink-0 items-center gap-1 rounded-full bg-foreground/[0.07] px-2.5 text-[12.5px] font-semibold text-foreground transition-colors hover:bg-foreground/[0.11] active:scale-95"
+            >
+              <Play size={12} strokeWidth={2.4} aria-hidden />
+              {t("thread.send.resume")}
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={out.onDiscard}
+            aria-label={t("common.delete")}
+            className="hit-area relative grid size-7 shrink-0 place-items-center rounded-full transition-colors hover:bg-foreground/[0.07] active:scale-95"
+          >
+            <Trash2 size={14} strokeWidth={2} aria-hidden />
+          </button>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }
 
@@ -1274,9 +1331,9 @@ function StickerMessage({ m, mine, header }: { m: Message; mine: boolean; header
         ) : (
           <span className="grid size-full place-items-center rounded-[28px] border border-dashed border-foreground/15 text-[13px] text-muted-foreground">{alt}</span>
         )}
-        {out && (out.progress !== null || out.error) && (
+        {out && (ringState(out) || out.error) && (
           <span className="absolute inset-0 grid place-items-center" onClick={(e) => e.stopPropagation()}>
-            {out.progress !== null ? <UploadRing value={out.progress} onCancel={out.onCancel} /> : retryable(out.error) ? <RetryDisc onRetry={out.onRetry} /> : null}
+            <OutgoingControl />
           </span>
         )}
         <span className="absolute end-0.5 bottom-0.5">
@@ -2552,16 +2609,44 @@ export const DOC_KINDS: Record<string, { color: string }> = {
 // The document viewer, loaded the first time a document is opened.
 const DocumentViewer = lazy(() => import("./document-viewer").then((mod) => ({ default: mod.DocumentViewer })));
 
+// A document on its way out, or coming down, says how far it has got under its name ("1.2 GB of 3.4 GB · 4 min left"), with
+// Pause or Resume on its ring and Cancel beside the line. A download that stops (a lost network, a pause, a reload, the
+// browser closed) carries on from the parts already kept on this device; offline it waits and carries on by itself.
+// Download on a file that isn't here brings it onto this device that way first, then saves it.
 function DocumentCard({ m, mine, className, restricted }: { m: Message; mine: boolean; className?: string; restricted: boolean }) {
   const { t, format } = useI18n();
   const out = useOutgoing();
   // A document that auto-download allows is kept on this device ahead of time, so it opens at once and without a network.
   const gate = useMediaGate(m, mine, "documents");
   const docId = mediaIdOf(m.meta.src);
+  const src = m.meta.src;
   const [nearRef, near] = useNearScreen<HTMLDivElement>();
-  usePrefetch(m.meta.src, gate.show && near && !out, gate.onDevice);
+  const kept = useKeptShare(out ? undefined : docId);
+  const dl = useDownloadState(out ? undefined : src);
+  // Carried on by itself unless it was paused, or stopped for a reason a tap on Retry should see to.
+  usePrefetch(src, gate.show && near && !out && dl !== "paused" && dl !== "failed", kept.whole);
   const fetching = useDownloadProgress(out ? undefined : docId);
   const name = m.meta.name ?? t("thread.preview.document");
+  // Where the download stands: nothing to do (all of it is here, or none and not asked for), or on its way, waiting,
+  // paused, or stopped. A file partly here with no download going is about to carry on (usePrefetch).
+  const down: TransferState | "failed" | null = out || kept.whole || !src ? null : dl === "failed" ? "failed" : dl === "paused" ? "paused" : dl === "waiting" ? "waiting" : dl === "running" || fetching || kept.bytes > 0 ? "running" : null;
+  const plainTotal = kept.size ?? m.meta.size ?? 0;
+  const sealedTotal = kept.sealed ?? fetching?.total ?? 0;
+  const downDone = sealedTotal ? ((fetching && down === "running" ? fetching.loaded : kept.bytes) / sealedTotal) * plainTotal : 0;
+  const downShare = plainTotal ? Math.min(1, downDone / plainTotal) : 0;
+  const up = ringState(out);
+  const upTotal = out?.total ?? m.meta.size ?? 0;
+  const upDone = out?.sent ?? (out ? (out.progress ?? out.done ?? 0) * upTotal : 0);
+  const line = up
+    ? { text: transferText(t, format, { state: up, done: upDone, total: upTotal, left: out?.left }), kind: up }
+    : down && plainTotal
+      ? { text: transferText(t, format, { state: down, done: downDone, total: plainTotal, left: down === "running" ? fetching?.left : null }), kind: down }
+      : null;
+  const startDownload = () => {
+    if (!src) return;
+    gate.load();
+    downloadFile(src, m.meta.name ?? name);
+  };
   const ext = (/\.([a-z0-9]{1,5})$/i.exec(m.meta.name ?? "")?.[1] ?? "").toUpperCase();
   const details = [m.meta.pages ? t("thread.doc.pages", { count: m.meta.pages }) : null, ext || null, m.meta.size ? format.bytes(m.meta.size) : null].filter(Boolean).join(" · ");
   // Each kind of file has its own colour, so a PDF, a sheet and a text file read apart at a glance.
@@ -2585,7 +2670,7 @@ function DocumentCard({ m, mine, className, restricted }: { m: Message; mine: bo
   );
   return (
     <div ref={nearRef} className="group/doc flex w-full max-w-[272px] min-w-0 flex-col">
-      <div ref={cardRef} className={cn("flex items-center gap-1 rounded-(--bubble-inner-radius) p-1", mine ? "bg-(--bubble-out-wash)/[0.08]" : "bg-foreground/[0.045]", className)}>
+      <div ref={cardRef} className={cn("relative flex items-center gap-1 rounded-(--bubble-inner-radius) p-1", mine ? "bg-(--bubble-out-wash)/[0.08]" : "bg-foreground/[0.045]", className)}>
         {m.meta.src && !out ? (
           <a
             href={m.meta.src}
@@ -2605,27 +2690,69 @@ function DocumentCard({ m, mine, className, restricted }: { m: Message; mine: bo
         ) : (
           <div className="flex min-w-0 flex-1 items-center gap-3 p-1.5">{face}</div>
         )}
-        {out && out.progress !== null ? (
-          <span className="me-1"><UploadRing value={out.progress} size={36} tone="bubble" onCancel={out.onCancel} /></span>
-        ) : fetching && fetching.total > 0 ? (
-          <span className="me-1">
-            <DownloadRing value={fetching.loaded / fetching.total} size={36} className={mine ? "bg-(--bubble-out-wash)/15 text-current ring-0 backdrop-blur-none" : "bg-foreground/[0.07] text-foreground ring-0 backdrop-blur-none"} onCancel={m.meta.src ? () => cancelPrefetch(m.meta.src!) : undefined} />
-          </span>
-        ) : out?.error && retryable(out.error) ? (
-          <span className="me-1"><RetryDisc size={36} tone="bubble" onRetry={out.onRetry} /></span>
-        ) : m.meta.src && !restricted && (
-          <a
-            href={m.meta.src}
-            download={m.meta.name}
-            aria-label={t("thread.doc.download")}
-            className={cn("me-1 grid size-9 shrink-0 place-items-center rounded-full transition-colors", mine ? "bg-(--bubble-out-wash)/15 hover:bg-(--bubble-out-wash)/25" : "bg-foreground/[0.07] hover:bg-foreground/[0.12]")}
-          >
-            <Download size={16} />
-          </a>
-        )}
+        {/* The control beside the name trades places with a small pop: the upload's ring, the download's ring (one ring
+            through going, paused and waiting, its glyph turning over inside), Retry, or Download. */}
+        <Swap
+          id={out && (up || retryable(out.error)) ? "up" : down === "failed" && src ? "retry" : down && src ? "down" : src && !restricted && !out ? "save" : null}
+          className="me-1 grid shrink-0 place-items-center"
+        >
+          {out && (up || retryable(out.error)) ? (
+            <OutgoingControl size={36} tone="bubble" />
+          ) : down === "failed" && src ? (
+            <RetryDisc size={36} tone="bubble" onRetry={() => resumeDownload(src)} />
+          ) : down && down !== "failed" && src ? (
+            <TransferRing
+              value={downShare}
+              state={down}
+              direction="down"
+              size={36}
+              className={mine ? "bg-(--bubble-out-wash)/15 text-current" : "bg-foreground/[0.07] text-foreground"}
+              onToggle={() => {
+                if (down !== "paused") return pauseDownload(src);
+                gate.load();
+                resumeDownload(src);
+              }}
+            />
+          ) : src && !restricted && !out ? (
+            // All of it here: saved from this device at once. Not here yet: brought onto this device first, part by part,
+            // so a download cut off carries on rather than starting again, and saved once it is all here.
+            <a
+              href={src}
+              download={m.meta.name}
+              aria-label={t("thread.doc.download")}
+              onClick={(e) => {
+                if (kept.whole) return;
+                e.preventDefault();
+                startDownload();
+              }}
+              className={cn("grid size-9 shrink-0 place-items-center rounded-full transition-[background-color,transform] duration-150 active:scale-90", mine ? "bg-(--bubble-out-wash)/15 hover:bg-(--bubble-out-wash)/25" : "bg-foreground/[0.07] hover:bg-foreground/[0.12]")}
+            >
+              <Download size={16} />
+            </a>
+          ) : null}
+        </Swap>
       </div>
-      <div className="flex items-center justify-between gap-3 px-2 pt-1 pb-0.5">
-        <span className="min-w-0 truncate text-[11.5px] opacity-70">{details}</span>
+      <div className="flex min-h-[22px] items-center justify-between gap-3 px-2 pt-1 pb-0.5">
+        {line ? (
+          <span className="flex min-w-0 flex-1 items-center gap-1.5 text-[11.5px]" data-transfer-line={line.kind}>
+            <TransferLine text={line.text} kind={line.kind} className="flex-1 opacity-80" tone={line.kind === "failed" ? "danger" : undefined} />
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                if (out) out.onDiscard();
+                else if (src && docId) void cancelDownload(src, docId, m.id);
+              }}
+              aria-label={out ? t("thread.send.cancelLabel", { name }) : t("thread.transfer.cancelDownload")}
+              data-transfer-cancel
+              className="hit-area relative -my-1 inline-flex h-6 shrink-0 items-center rounded-full px-2 text-[11.5px] font-semibold transition-[background-color,transform] duration-150 hover:bg-current/10 active:scale-95"
+            >
+              {t("thread.send.cancelSend")}
+            </button>
+          </span>
+        ) : (
+          <span className="min-w-0 truncate text-[11.5px] opacity-70">{details}</span>
+        )}
         <Stamp m={m} mine={mine} />
       </div>
       {m.meta.src && opened && (
@@ -2637,6 +2764,7 @@ function DocumentCard({ m, mine, className, restricted }: { m: Message; mine: bo
             ext={ext}
             color={kind?.color}
             details={details}
+            size={m.meta.size}
             onClose={() => setViewing(false)}
             origin={() => cardRef.current?.closest<HTMLElement>("[data-bubble]") ?? cardRef.current}
           />
@@ -2819,10 +2947,8 @@ export function VoiceNote({ m, mine, state, stamp, showWho = true }: { m: Messag
   return (
     <div className="flex w-[260px] max-w-full flex-col">
       <div className="flex items-center gap-2.5">
-        {out && out.progress !== null ? (
-          <UploadRing value={out.progress} size={40} tone="bubble" onCancel={out.onCancel} />
-        ) : out?.error && retryable(out.error) ? (
-          <RetryDisc size={40} tone="bubble" onRetry={out.onRetry} />
+        {out && (ringState(out) || retryable(out.error)) ? (
+          <OutgoingControl size={40} tone="bubble" />
         ) : (
         <button
           type="button"
@@ -3339,9 +3465,9 @@ function ViewOnceBubble({ m, state, mine, tail, header, senderName }: { m: Messa
   const live = !mine && !opened;
 
   const out = useOutgoing();
-  const face = out && mine && (out.progress !== null || retryable(out.error)) ? (
+  const face = out && mine && (ringState(out) || retryable(out.error)) ? (
     <>
-      {out.progress !== null ? <UploadRing value={out.progress} size={40} tone="bubble" onCancel={out.onCancel} /> : <RetryDisc size={40} tone="bubble" onRetry={out.onRetry} />}
+      <OutgoingControl size={40} tone="bubble" />
       <span className="min-w-0 flex-1 text-start">
         <span className="block text-[14.5px] leading-snug font-medium">{title}</span>
       </span>

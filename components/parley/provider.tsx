@@ -47,6 +47,12 @@ import { startUsage } from "@/lib/usage";
 import { earlierOnStart, takeEarlier, takeEarlierFor } from "@/lib/e2e/history";
 import { answerAskedAgain, takeAnswer } from "@/lib/e2e/resend";
 import { forgetPending, forgetPendingSetting, keepPending, keepPendingSetting, keepsAcrossReload, markPendingFailed, pendingSends, pendingSettings } from "@/lib/outbox";
+import { askFileAccess, forgetSend, holdSendLock, keepFileCopy, keepSend, markSendPaused, noteSendPart, openKeptFile, savedHandle, savedSends, type SavedSend } from "@/lib/outgoing-files";
+import { rateMeter } from "@/lib/transfer-rate";
+import { plainPartBytes, partCount } from "@/lib/e2e/chunks";
+// The upload code loads when something is first sent (or a kept send carries on), so opening the app doesn't carry it.
+import type { Report, SendFile, SendSpec, UploadOutcome } from "./upload";
+const uploadCode = () => import("./upload");
 import { HISTORY_EVENT, HistoryShare } from "./history-share";
 import { BackupBoot } from "./backup-boot";
 import { StatusArchiveKeeper } from "./status-archive-keeper";
@@ -93,7 +99,9 @@ export interface SendInput {
 
 // A message on its way out that the server doesn't have yet: a photo, video, voice message or document while
 // its file uploads, or anything that couldn't be sent. It shows in its chat at once, after everything else,
-// with the upload's progress on the bubble, or why it didn't go and a Retry. Kept on this screen only.
+// with the upload's progress on the bubble, or why it didn't go and a Retry. A send with large files is also kept on
+// this device (lib/outgoing-files.ts), so after a reload it is back here and carries on; anything else is kept on this
+// screen only.
 export interface Outgoing {
   // As it's drawn here: while uploading, its pictures and sound play from this device (blob: addresses).
   message: Message;
@@ -102,12 +110,72 @@ export interface Outgoing {
   // "preparing" while a video is made smaller before it goes up (lib/media/video-compress.ts).
   phase?: "preparing" | null;
   error: Failure | null;
+  // How far it had got (0 to 1), kept while it is paused, waiting or stopped, so its ring stays where it was.
+  done?: number;
+  // Paused by the person (Pause on its ring). Resume carries on from the next part the server doesn't have.
+  paused?: boolean;
+  // The network went on the way: it carries on by itself, from where it stopped, once the server can be reached again.
+  waiting?: boolean;
+  // Bytes of its files sent and in all, and about how many seconds are left at the recent rate (null until known), for
+  // a large file's "1.2 GB of 3.4 GB · 4 min left".
+  sent?: number;
+  total?: number;
+  left?: number | null;
 }
 
 // Uploads a message's files, reporting how far it has got, and gives back what the message carries once they're
 // on the server (the kind can change: an album whose other photos failed goes as one photo).
-// `phase` says what the progress is of, when it isn't the upload itself ("preparing": a video being made smaller).
-export type UploadJob = (report: (fraction: number, phase?: "preparing") => void, signal: AbortSignal) => Promise<({ ok: true; meta: Meta; kind?: MessageKind }) | Failure>;
+// `phase` says what the progress is of, when it isn't the upload itself ("preparing": a video being made smaller), and
+// `bytes` how many bytes have gone of how many.
+// `resumable`, when given, takes over once the job knows its files: it sends them as plain data (components/parley/
+// upload.ts, SendSpec), so a Resume or a Retry sends them again without making them again, and a send with large files is
+// kept on this device to carry on after a reload. A broadcast list's thread doesn't give one; the job then sends its
+// files itself (uploadSpec).
+// `from` is how much of the ring the job has filled already (a video made smaller first fills its first half), so the
+// upload fills the rest.
+export type UploadJob = (report: Report, signal: AbortSignal, resumable?: (spec: SendSpec, from?: number) => Promise<UploadOutcome>) => Promise<UploadOutcome>;
+
+// An upload on its way, as this screen runs it.
+interface UploadRun {
+  input: SendInput;
+  chatId: Id;
+  upload: UploadJob;
+  cleanup?: () => void;
+  abort: AbortController | null;
+  // Stopped by Pause (rather than by Delete, which lets go of it first). The network going stops a part by itself
+  // (components/parley/upload.ts), and the upload then waits for it.
+  stop?: "pause" | null;
+  // Its files, once it has said what they are. The server is asked to clear their parts on Cancel.
+  spec?: SendSpec;
+  // Kept on this device to carry on after a reload (lib/outgoing-files.ts).
+  kept?: boolean;
+  // Lets go of this tab's hold on the kept send (holdSendLock), once it is sent or deleted.
+  release?: (() => void) | null;
+  // While it is being written down on this device, so it is forgotten only after.
+  keeping?: Promise<void>;
+}
+
+// The message's meta less what only this page can show (blob: addresses of its previews), as a kept send stores it.
+function withoutLocal(meta: Meta): Meta {
+  const out: Meta = { ...meta };
+  if (out.src?.startsWith("blob:")) delete out.src;
+  if (out.poster?.startsWith("blob:")) delete out.poster;
+  return out;
+}
+
+// A send is kept on this device to carry on after a reload when its files come to more than this: a few seconds' upload
+// on most connections. Smaller ones simply go, and a reload in the middle loses them, as before.
+const KEEP_SEND_BYTES = 8 * 1024 * 1024;
+
+// How much of a kept send the server had taken when it was last heard from, in bytes, for its ring after a reload.
+function keptBytes(saved: SavedSend): number {
+  let n = 0;
+  for (const f of saved.files) {
+    const parts = partCount(f.size);
+    for (const i of new Set(f.have ?? [])) if (i >= 0 && i < parts) n += plainPartBytes(f.size, i);
+  }
+  return n;
+}
 
 interface AppContext {
   state: State;
@@ -125,10 +193,11 @@ interface AppContext {
   // A message with files: shown at once from `input` (previews from this device), sent once `upload` has put the
   // files on the server. `cleanup` runs when the previews are no longer needed.
   sendWithUpload: (chatId: Id, input: SendInput, upload: UploadJob, cleanup?: () => void) => Id | null;
+  // Sends again what didn't go, or resumes a paused upload from the next part the server doesn't have.
   retrySend: (messageId: Id) => void;
-  // Stops an upload; the bubble stays, with Retry.
+  // Pauses an upload; the bubble stays, with Resume.
   cancelSend: (messageId: Id) => void;
-  // Removes a message that hasn't gone, for good.
+  // Removes a message that hasn't gone, for good, and has the server clear the parts it had of its files.
   discardSend: (messageId: Id) => void;
   // Books a text to go at sendAt (lib/server/scheduled.ts). It isn't shown in the chat until it goes.
   // The booking's id comes back, so a booking made along with another (the notes of a booked status update) can be moved or
@@ -472,7 +541,7 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
   const [listView, setListView] = useState<ListView>("chats");
   const [lockedOpen, setLockedOpen] = useState(false);
   const [outbox, setOutbox] = useState<Record<Id, Outgoing>>({});
-  const jobs = useRef(new Map<Id, { input: SendInput; chatId: Id; upload: UploadJob; cleanup?: () => void; abort: AbortController | null }>());
+  const jobs = useRef(new Map<Id, UploadRun>());
 
   // ----- The link to the server -----
   // Up while the event stream is open and the device has a network. Anything that fails for want of a network
@@ -1344,12 +1413,13 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
     };
   }, [clientId, controller, dropTyper, groupController, notifyIncoming, queueInbound, noteOp, refreshRequests, reopenWaiting, router, showAlert, setLinkUp, syncDelta, toast]);
 
-  // Uploads that stopped for want of a network start again once the server can be reached.
+  // Uploads that stopped for want of a network carry on, from the next part the server doesn't have, once the server can
+  // be reached. One paused in the meantime stays paused.
   useEffect(() => {
     if (link !== "online" || waitingUploads.current.size === 0) return;
     const ids = [...waitingUploads.current];
     waitingUploads.current.clear();
-    for (const id of ids) if (jobs.current.has(id)) runUploadRef.current?.(id);
+    for (const id of ids) if (jobs.current.has(id) && !outboxRef.current[id]?.paused) runUploadRef.current?.(id);
   }, [link]);
 
   // Scheduled calls: a reminder five minutes before each one, and it stays up for ten minutes after the start time.
@@ -1594,6 +1664,51 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
     [],
   );
 
+  // One outgoing message's state, changed if it is still here.
+  const patchOut = useCallback((id: Id, patch: Partial<Outgoing>) => {
+    setOutbox((o) => (o[id] ? { ...o, [id]: { ...o[id], ...patch } } : o));
+  }, []);
+
+  // A send whose files have said what they are (SendSpec) goes as plain data from then on: a Resume, a Retry, or a run
+  // after a reload sends the same files again, from the next part the server doesn't have, without making them again.
+  const specJob = useCallback(
+    (id: Id, job: UploadRun, spec: SendSpec): UploadJob =>
+      async (report, signal) =>
+        (await uploadCode()).uploadSpec(spec, report, signal, {
+          open: openKeptFile,
+          onPart: (media, idx) => {
+            if (job.kept) void noteSendPart(id, media, idx);
+          },
+        }),
+    [],
+  );
+
+  // A send with large files is kept on this device (lib/outgoing-files.ts) so it carries on after a reload: its record
+  // first, then each file's handle or copy, in the background while it goes up. This tab holds it while it runs here.
+  const keepRun = useCallback((id: Id, job: UploadRun, spec: SendSpec) => {
+    if (job.kept || spec.files.reduce((n, f) => n + f.size, 0) <= KEEP_SEND_BYTES) return;
+    job.kept = true;
+    const shown = outboxRef.current[id]?.message;
+    const saved: SavedSend = {
+      id,
+      chatId: job.chatId,
+      kind: job.input.kind,
+      body: job.input.body ?? "",
+      replyToId: job.input.replyToId ?? null,
+      forwarded: job.input.forwarded ?? false,
+      shown: withoutLocal(shown?.meta ?? job.input.meta ?? {}),
+      meta: spec.meta,
+      ...(spec.kind ? { sentKind: spec.kind } : {}),
+      files: spec.files.map(({ media, size, type, role }) => ({ media, size, type, ...(role ? { role } : {}) })),
+      at: shown?.createdAt ?? serverNow(),
+    };
+    job.keeping = (async () => {
+      if (job.release === undefined) job.release = await holdSendLock(id);
+      await keepSend(saved);
+      for (const f of spec.files) await keepFileCopy(f);
+    })();
+  }, []);
+
   // Runs (or runs again) a message's upload, then sends it. The message keeps its place at the end of the chat while
   // it goes up, and joins the chat for real, with the time it was sent, once the server has its files.
   const runUpload = useCallback(
@@ -1603,28 +1718,69 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
       job.abort?.abort();
       const abort = new AbortController();
       job.abort = abort;
-      setOutbox((o) => (o[id] ? { ...o, [id]: { ...o[id], progress: 0, phase: null, error: null } } : o));
-      let last = 0;
+      job.stop = null;
+      waitingUploads.current.delete(id);
+      if (job.kept) void markSendPaused(id, false);
+      // It starts again from where it had got to: the share of its bytes the server had, as last heard.
+      setOutbox((o) => {
+        const cur = o[id];
+        if (!cur) return o;
+        const from = cur.sent !== undefined && cur.total ? cur.sent / cur.total : (cur.done ?? 0);
+        return { ...o, [id]: { ...cur, progress: job.spec ? from : 0, phase: null, error: null, paused: false, waiting: false, left: null } };
+      });
+      let last = -1;
+      let lastAt = 0;
       let lastPhase: "preparing" | null = null;
-      const report = (fraction: number, phase?: "preparing") => {
+      const meter = rateMeter();
+      const report: Report = (fraction, phase, bytes) => {
         const now = phase ?? null;
-        // At most one repaint a frame's worth of progress.
-        if (fraction < 1 && fraction - last < 0.01 && now === lastPhase) return;
+        const at = performance.now();
+        const left = bytes && !now ? meter.note(bytes.done, bytes.total, at) : null;
+        // At most one repaint for each hundredth of the way, or a few a second while a large file's sizes change.
+        if (fraction < 1 && fraction - last < 0.01 && now === lastPhase && (!bytes || at - lastAt < 400)) return;
         last = fraction;
+        lastAt = at;
         lastPhase = now;
-        setOutbox((o) => (o[id] && o[id].progress !== null ? { ...o, [id]: { ...o[id], progress: Math.max(o[id].progress ?? 0, fraction), phase: now } } : o));
+        setOutbox((o) => {
+          const cur = o[id];
+          if (!cur || cur.progress === null) return o;
+          const p = Math.max(cur.progress, fraction);
+          return { ...o, [id]: { ...cur, progress: p, done: p, phase: now, ...(bytes ? { sent: bytes.done, total: bytes.total, left } : {}) } };
+        });
       };
-      void job.upload(report, abort.signal).then((out) => {
+      const resumable = async (spec: SendSpec, from = 0): Promise<UploadOutcome> => {
+        job.spec = spec;
+        job.upload = specJob(id, job, spec);
+        keepRun(id, job, spec);
+        return job.upload((f, phase, bytes) => report(from + (1 - from) * f, phase, bytes), abort.signal);
+      };
+      void job.upload(report, abort.signal, resumable).then((out) => {
         if (job.abort !== abort) return;
         job.abort = null;
+        job.stop = null;
         if (abort.signal.aborted) {
-          setOutbox((o) => (o[id] ? { ...o, [id]: { ...o[id], progress: null, phase: null, error: failure("media.uploadCancelled") } } : o));
+          // Paused (its ring, or the message's menu): it stays where it got to, with Resume, after a reload too.
+          patchOut(id, { progress: null, phase: null, paused: true, waiting: false, error: null, left: null });
+          if (job.kept) void markSendPaused(id, true);
           return;
         }
         if (!out.ok) {
-          // Lost the network on the way: it shows Retry, and starts again by itself once it's back.
-          if (out.code === "media.uploadFailed" && (!navigator.onLine || !linkUp.current)) waitingUploads.current.add(id);
-          setOutbox((o) => (o[id] ? { ...o, [id]: { ...o[id], progress: null, phase: null, error: out } } : o));
+          // Lost the network on the way: it waits, and carries on by itself from where it stopped once it's back.
+          if (out.code === "media.uploadFailed" && (!navigator.onLine || !linkUp.current)) {
+            waitingUploads.current.add(id);
+            patchOut(id, { progress: null, phase: null, waiting: true, error: null, left: null });
+            // The link coming back starts it (the effect on `link`). This looks again every few seconds as well, for a
+            // network that was back before the stop was noticed here.
+            const look = () => {
+              if (!waitingUploads.current.has(id)) return;
+              if (!navigator.onLine || !linkUp.current) return void window.setTimeout(look, 5000);
+              waitingUploads.current.delete(id);
+              if (jobs.current.has(id) && !outboxRef.current[id]?.paused) runUploadRef.current?.(id);
+            };
+            window.setTimeout(look, 5000);
+            return;
+          }
+          patchOut(id, { progress: null, phase: null, waiting: false, error: out, left: null });
           return;
         }
         const current = stateRef.current;
@@ -1637,6 +1793,12 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
         jobs.current.delete(id);
         // The previews stay a little longer, while the pictures switch over to the server's copies.
         if (job.cleanup) window.setTimeout(job.cleanup, 60_000);
+        // Its files are on the server: the copy kept on this device goes (the message itself is kept by lib/outbox.ts
+        // until the server has it), and this tab lets go of it.
+        if (job.kept) {
+          const media = job.spec?.files.map((f) => f.media) ?? [];
+          void (job.keeping ?? Promise.resolve()).then(() => forgetSend(id, media)).finally(() => job.release?.());
+        }
         if (!target || target.exited) return;
         const message: Message = {
           id,
@@ -1657,7 +1819,7 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
         act({ type: "insert", message, bumpUnread: false });
       });
     },
-    [act],
+    [act, keepRun, patchOut, specJob],
   );
 
   useEffect(() => {
@@ -1698,7 +1860,14 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
 
   const retrySend = useCallback(
     (id: Id) => {
-      if (jobs.current.has(id)) return runUpload(id);
+      const job = jobs.current.get(id);
+      if (job) {
+        // A file chosen with the system picker is read again from the disk after a reload, which the browser allows only
+        // from a tap: so it is asked here, in the tap, before anything else.
+        const handles = (job.spec?.files ?? []).flatMap((f) => (!f.blob && f.handle ? [f.handle] : []));
+        if (handles.length) return void askFileAccess(handles).then(() => runUpload(id));
+        return runUpload(id);
+      }
       // A message without files: send it again as it was, now.
       const found = outboxRef.current[id]?.message;
       if (!found) return;
@@ -1712,15 +1881,41 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
     [act, runUpload],
   );
 
-  const cancelSend = useCallback((id: Id) => {
-    jobs.current.get(id)?.abort?.abort();
-  }, []);
+  // Pause: the part on its way stops, and what the server has stays there (a day after its last part) for Resume.
+  const cancelSend = useCallback(
+    (id: Id) => {
+      const job = jobs.current.get(id);
+      if (!job) return;
+      waitingUploads.current.delete(id);
+      if (job.abort) {
+        job.stop = "pause";
+        job.abort.abort();
+        return;
+      }
+      // Not running (waiting for the network): it stays where it is, paused, and no longer carries on by itself.
+      patchOut(id, { progress: null, paused: true, waiting: false, error: null, left: null });
+      if (job.kept) void markSendPaused(id, true);
+    },
+    [patchOut],
+  );
 
   const discardSend = useCallback((id: Id) => {
     const job = jobs.current.get(id);
-    job?.abort?.abort();
-    job?.cleanup?.();
+    if (job) {
+      // Let go first, so the upload stopping here isn't taken for a pause.
+      const running = job.abort;
+      job.abort = null;
+      running?.abort();
+      job.cleanup?.();
+      // The server clears what it has of the files now, rather than keeping their parts for a day.
+      const media = job.spec?.files.map((f) => f.media) ?? [];
+      if (media.length) void uploadCode().then(async ({ cancelUpload }) => {
+        for (const m of media) await cancelUpload(m);
+      });
+      if (job.kept) void (job.keeping ?? Promise.resolve()).then(() => forgetSend(id, media)).finally(() => job.release?.());
+    }
     jobs.current.delete(id);
+    waitingUploads.current.delete(id);
     void forgetPending(id);
     setOutbox((o) => {
       if (!o[id]) return o;
@@ -1729,6 +1924,94 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
       return next;
     });
   }, []);
+
+  // After a reload, or the browser opened again: sends with large files that were on their way are back in their chats and
+  // carry on from the next part the server doesn't have (lib/outgoing-files.ts); one that was paused stays paused. One the
+  // server has by now (its message went just before the reload, and lib/outbox.ts has it) is let go, and so is one whose
+  // chat is gone. Another tab of this browser that has it already keeps it. As with texts on their way, a send whose chat
+  // isn't in this device's copy yet waits for the server's word.
+  const heldKept = useRef<SavedSend[]>([]);
+  const restoreKept = useCallback(
+    async (list: SavedSend[], sure: boolean) => {
+      if (!list.length) return;
+      const pending = new Set((await pendingSends()).map((p) => p.op.message.id));
+      for (const saved of list) {
+        const id = saved.id;
+        if (jobs.current.has(id)) continue;
+        const current = stateRef.current;
+        const landed = pending.has(id) || !!current.messages[saved.chatId]?.some((m) => m.id === id);
+        const chat = current.chats.find((c) => c.id === saved.chatId);
+        if (!chat && !landed && !sure) {
+          heldKept.current.push(saved);
+          continue;
+        }
+        if (landed || !chat || chat.exited) {
+          await forgetSend(id, saved.files.map((f) => f.media));
+          continue;
+        }
+        const release = await holdSendLock(id);
+        if (!release) continue;
+        const files: SendFile[] = [];
+        for (const f of saved.files) {
+          const handle = await savedHandle(f.media);
+          files.push({ media: f.media, size: f.size, type: f.type, ...(f.role ? { role: f.role } : {}), ...(handle ? { handle } : {}) });
+        }
+        // A photo or clip shows again from the copy kept here. A document shows its card, and needs no preview.
+        const shown: Meta = { ...saved.shown };
+        const urls: string[] = [];
+        if (saved.kind !== "document") {
+          for (const f of files) {
+            if (!f.role || f.handle) continue;
+            const blob = await openKeptFile(f);
+            if (!(blob instanceof Blob)) continue;
+            const url = URL.createObjectURL(blob);
+            urls.push(url);
+            shown[f.role] = url;
+          }
+        }
+        const spec: SendSpec = { files, meta: saved.meta, ...(saved.sentKind ? { kind: saved.sentKind } : {}) };
+        const input: SendInput = { kind: saved.kind, body: saved.body, meta: shown, replyToId: saved.replyToId, forwarded: saved.forwarded };
+        const job: UploadRun = { input, chatId: saved.chatId, upload: () => Promise.resolve(failure("media.uploadFailed")), cleanup: () => urls.forEach((u) => URL.revokeObjectURL(u)), abort: null, spec, kept: true, release };
+        job.upload = specJob(id, job, spec);
+        jobs.current.set(id, job);
+        const total = saved.files.reduce((n, f) => n + f.size, 0);
+        const sent = keptBytes(saved);
+        const message: Message = {
+          id,
+          chatId: saved.chatId,
+          senderId: current.me.id,
+          kind: saved.kind,
+          body: saved.body,
+          meta: shown,
+          replyToId: saved.replyToId,
+          forwarded: saved.forwarded,
+          createdAt: saved.at,
+          ticks: "sending",
+          starred: false,
+          deleted: false,
+          edited: false,
+          reactions: {},
+        };
+        setOutbox((o) => ({ ...o, [id]: { message, progress: null, done: total ? sent / total : 0, sent, total, left: null, error: null, paused: !!saved.paused } }));
+        if (!saved.paused) runUpload(id);
+      }
+    },
+    [runUpload, specJob],
+  );
+  // Once for this page: a send finishing here forgets its record a moment after it goes, and must not be taken up again.
+  const restoredKept = useRef(false);
+  useEffect(() => {
+    if (restoredKept.current) return;
+    restoredKept.current = true;
+    queueInbound(async () => restoreKept(await savedSends(), confirmedAtStart.current));
+  }, [queueInbound, restoreKept]);
+  useEffect(() => {
+    if (!confirmed) return;
+    queueInbound(async () => {
+      const held = heldKept.current.splice(0);
+      if (held.length) await restoreKept(held, true);
+    });
+  }, [confirmed, queueInbound, restoreKept]);
 
   // The account's language is the app's language; choosing one saves it like any other setting.
   const setLanguage = useCallback((language: Lang) => act({ type: "settings", patch: { language } }), [act]);

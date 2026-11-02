@@ -6,9 +6,12 @@ import { waitReason, type MediaSource, type Network } from "@/lib/auto-download"
 import { isRequest, knownSender, onSafetyCard } from "@/lib/requests";
 import { nativeNetwork, subscribeNativeNetwork } from "@/lib/native/network";
 import { mediaKey } from "@/lib/e2e/media";
+import { sealedBytes } from "@/lib/e2e/chunks";
 import {
+  deviceFile,
   deviceRead,
   deviceVersion,
+  downloadStateOf,
   isOnDevice,
   markLoaded,
   mediaIdsOf,
@@ -20,6 +23,7 @@ import {
   subscribeProgress,
   wasFreed,
   wasLoaded,
+  type DownloadState,
   type Progress,
 } from "@/lib/media-cache";
 import { usePrefs } from "./provider";
@@ -117,11 +121,13 @@ export function useMediaGate(m: Message, mine: boolean, kind: AutoMediaKind): Me
   const onDevice = useMemo(() => version >= 0 && ids.some(isOnDevice), [version, ids]);
   const tapped = useMemo(() => version >= 0 && wasLoaded(m.id), [version, m.id]);
   const freed = useMemo(() => version >= 0 && wasFreed(m.id), [version, m.id]);
-  // A file over 100 MB waits for a tap whatever the settings say, as in WhatsApp: it could be a 2 GB download.
+  // A file over 100 MB waits for a tap whatever the settings say, as in WhatsApp: it could be a 4 GB download. That holds
+  // for your own too: the sender keeps no copy of a file that large here (components/parley/upload.ts), and it is still
+  // on the disk it was sent from, so it isn't brought back down unless asked for.
   const size = useMediaSize(ids);
   const big = size !== null && size > AUTO_MAX_BYTES;
   const why = mine ? null : supervisedStranger ? "stranger" : waitReason(settings, kind, network, from);
-  const auto = (mine || (why === null && !big)) && !freed;
+  const auto = why === null && !big && !freed;
   const show = ready && (tapped || onDevice || auto);
   // Shown in a chat, its files are noted with the chat (and whether the message is starred), so Manage storage can sort
   // what is kept by chat, and removing old media keeps a starred message's files.
@@ -136,6 +142,65 @@ export function useMediaGate(m: Message, mine: boolean, kind: AutoMediaKind): Me
 export function useDownloadProgress(id: string | undefined): Progress | undefined {
   const version = useSyncExternalStore(subscribeProgress, progressVersionNow, () => 0);
   return useMemo(() => (version >= 0 && id ? progressOf(id) : undefined), [version, id]);
+}
+
+// Where a file's download stands (lib/media-cache.ts, DownloadState): on its way, waiting for the network, paused or
+// stopped; undefined when it is done or was never started.
+export function useDownloadState(src: string | undefined): DownloadState | undefined {
+  const version = useSyncExternalStore(subscribeProgress, progressVersionNow, () => 0);
+  return useMemo(() => (version >= 0 && src ? downloadStateOf(src) : undefined), [version, src]);
+}
+
+// A file in parts as its key describes it: its plaintext size and how many parts it has. Null for a file sent in one
+// request, or one this browser has no key for; undefined while its key is still being read.
+type Shape = { size: number; parts: number };
+const shapes = new Map<string, Shape | null>();
+function useMediaShape(id: string | undefined): Shape | null | undefined {
+  const [read, setRead] = useState<{ id: string; shape: Shape | null } | null>(() => (id && shapes.has(id) ? { id, shape: shapes.get(id) ?? null } : null));
+  useEffect(() => {
+    if (!id) return;
+    let live = true;
+    const known = shapes.has(id)
+      ? Promise.resolve()
+      : mediaKey(id).then(
+          (r) => {
+            if (r?.format === 2 && typeof r.size === "number" && r.parts) shapes.set(id, { size: r.size, parts: r.parts });
+            // A key not here yet (its message is still being opened) is looked for again next time.
+            else if (r) shapes.set(id, null);
+          },
+          () => undefined,
+        );
+    void known.then(() => {
+      if (live) setRead({ id, shape: shapes.get(id) ?? null });
+    });
+    return () => {
+      live = false;
+    };
+  }, [id]);
+  if (!id) return null;
+  return read?.id === id ? read.shape : undefined;
+}
+
+// How much of a file this device keeps: its sealed bytes here and in all, its plaintext size, and whether all of it is
+// here (every part of a file in parts, or the whole of one sent in one request). While its key is still being read,
+// anything of it here counts as all of it, so nothing is fetched on a guess.
+export interface KeptShare {
+  bytes: number;
+  sealed: number | null;
+  size: number | null;
+  whole: boolean;
+}
+export function useKeptShare(id: string | undefined): KeptShare {
+  const version = useSyncExternalStore(subscribeDevice, deviceVersion, () => -1);
+  const shape = useMediaShape(id);
+  return useMemo(() => {
+    const f = version >= 0 && id ? deviceFile(id) : undefined;
+    if (shape === undefined) return { bytes: f?.bytes ?? 0, sealed: null, size: null, whole: !!f };
+    if (!shape) return { bytes: f?.bytes ?? 0, sealed: null, size: null, whole: !!f?.parts.has("w") };
+    let have = 0;
+    for (let i = 0; i < shape.parts; i++) if (f?.parts.has(String(i))) have++;
+    return { bytes: f?.bytes ?? 0, sealed: sealedBytes(shape.size), size: shape.size, whole: have >= shape.parts };
+  }, [version, id, shape]);
 }
 
 // The plaintext size of a message's files, from the keys this browser holds (lib/e2e/media.ts), for a placeholder's
