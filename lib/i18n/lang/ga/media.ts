@@ -22,6 +22,7 @@ export const ga: Translation<typeof en> = {
   "playVideo": "Seinn an físeán",
   "videoLength": "Físeán · {length}",
   "tapToLoad": "Tapáil chun lódáil",
+  "notContact": "Ní duine de do theagmhálacha é",
   "loadPhoto": "Lódáil an grianghraf",
   "loadPhotos_one": "Lódáil grianghraf amháin",
   "loadPhotos_other": "Lódáil {count} grianghraf",
@@ -158,7 +159,7 @@ export const ga: Translation<typeof en> = {
   "sticker.name.sparklingHeart": "Croí drithleach",
   "sticker.name.beatingHeart": "Croí ag preabadh",
   "sticker.name.revolvingHearts": "Croíthe ag casadh",
-  "sticker.name.cupid": "Cupid", // en
+  "sticker.name.cupid": "Cúipid",
   "sticker.name.loveLetter": "Litir ghrá",
   "sticker.name.heartOnFire": "Croí trí thine",
   "sticker.name.hug": "Barróg",
@@ -346,8 +347,7 @@ export const ga: Translation<typeof en> = {
   "scan.filter.color": "Dath",
   "scan.filter.gray": "Liathscála",
   "scan.send": "Seol",
+  "scan.reading": "Ag léamh an téacs…",
+  "scan.skipReading": "Léim thar léamh an téacs",
   "viewer.playMotion": "Seinn an ghluaiseacht",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

@@ -49,6 +49,8 @@ export const sw: Translation<typeof en> = {
   "meet.translateOff": "Tafsiri haijasanidiwa kwenye seva hii ya Parley.",
   "meet.translateLimit": "Tafsiri nyingi kwa wakati mmoja. Subiri dakika moja kisha ujaribu tena.",
   "meet.translateTooLong": "Ujumbe huu ni mrefu mno kutafsiriwa.",
+  "meet.translateUnknown": "Parley haikuweza kutambua ujumbe huu uko katika lugha gani.",
+  "meet.translateNotHere": "Kifaa hiki hakiwezi kutafsiri lugha ya ujumbe huu bado.",
   "network": "Kuna tatizo lililotokea. Angalia muunganisho wako kisha ujaribu tena.",
   "auth.nameMissing": "Ongeza jina lako.",
   "auth.handleInvalid": "Majina ya watumiaji yanatumia herufi 3–24, namba, nukta au mstari wa chini.",
@@ -64,6 +66,18 @@ export const sw: Translation<typeof en> = {
   "auth.recoveryMismatch": "Msimbo huo wa urejeshaji hauendani na jina hili la mtumiaji.",
   "auth.botCheck": "Hatukuweza kuthibitisha kuwa wewe ni binadamu. Kamilisha ukaguzi kisha ujaribu tena.",
   "settings.languageUnavailable": "Lugha hiyo haipatikani.",
+  "settings.setByParent": "Mzazi au mlezi wako ameiweka hii kwenye Familia, kwa hivyo haiwezi kubadilishwa hapa.",
+  "family.meetOff": "Kutana na watu kumezimwa kwa akaunti yako kwenye Familia.",
+  "family.channelsOff": "Chaneli zimezimwa kwa akaunti yako kwenye Familia.",
+  "family.teenCantSupervise": "Akaunti inayosimamiwa haiwezi kusimamia akaunti nyingine.",
+  "family.codeWrong": "Msimbo huo si sahihi, au muda wake umeisha. Omba msimbo mpya.",
+  "family.ownCode": "Huo ni msimbo wako mwenyewe. Uweke kwenye simu ya kijana wako.",
+  "family.alreadySupervised": "Akaunti yako tayari iko kwenye familia.",
+  "family.parentCantJoin": "Unasimamia akaunti, kwa hivyo yako haiwezi kusimamiwa pia.",
+  "family.tooManyTries": "Umejaribu mara nyingi mno. Subiri dakika 15, kisha ujaribu tena.",
+  "family.gone": "Kiungo hiki cha familia kimebadilika. Fungua Familia tena uone hali ilivyo.",
+  "family.rulesUnavailable": "Mipangilio hiyo haikuweza kuhifadhiwa. Jaribu tena.",
+  "family.askGone": "Ombi hili lilishajibiwa, au kikundi au mtu aliyeomba hayupo tena.",
   "chats.shortcutsFull": "Njia za mkato zimejaa. Ondoa moja kwanza (kiwango cha juu {max}).",
   "pin.digits": "Tumia tarakimu 4 hadi 6.",
   "pin.mismatch": "PIN hizo hazilingani. Chagua PIN yako tena.",
@@ -168,6 +182,9 @@ export const sw: Translation<typeof en> = {
   "schedule.badTime": "Chagua muda ulio angalau dakika moja kutoka sasa, na ndani ya mwaka mmoja.",
   "schedule.tooMany": "Una ujumbe mwingi uliopangwa mno. Tuma au ghairi baadhi kwanza.",
   "schedule.gone": "Ujumbe huo uliopangwa umeshatumwa au umeghairiwa.",
+  "schedule.statusBadTime": "Chagua muda usiopungua dakika moja kutoka sasa, na usiozidi siku 30.",
+  "schedule.statusTooMany": "Una masasisho mengi mno yaliyopangwa. Shiriki au ghairi baadhi kwanza.",
+  "schedule.statusGone": "Sasisho hilo lililopangwa tayari limeshirikiwa au limeghairiwa.",
   "chats.notMember": "Hauko kwenye mazungumzo haya.",
   "chats.blocked": "Huwezi kumtumia ujumbe mwasiliani huyu.",
   "chats.notInList": "Mazungumzo hayo hayamo kwenye orodha yako.",
@@ -373,64 +390,47 @@ export const sw: Translation<typeof en> = {
   "channels.postNotFound": "Chapisho hilo halipo tena.",
   "e2e.directDevices": "Mtu huyu ana kifaa kipya, kwa hiyo ujumbe haukutumwa. Jaribu kuutuma tena.",
   "channels.editWindowClosed": "Chapisho linaweza kuhaririwa ndani ya siku 30 baada ya kuchapishwa.",
-  "channels.cannotPost": "Only the owner and admins can post in this channel.", // en
-  "channels.ownerOnly": "Only the channel’s owner can do that.", // en
-  "channels.adminOnly": "Only the channel’s owner and admins can do that.", // en
-  "channels.notYourPost": "Admins can only change or delete their own posts.", // en
-  "channels.adminNotFollower": "Only people who follow the channel can be made admins.", // en
-  "channels.adminsFull": "A channel can have at most {max} admins.", // en
-  "channels.pollInvalid": "That poll couldn’t be read. Make it again.", // en
-  "channels.pollQuestionRequired": "Ask a question for the poll.", // en
-  "channels.pollQuestionTooLong": "A poll question can be at most {max} characters.", // en
-  "channels.pollOptionTooLong": "A poll option can be at most {max} characters.", // en
-  "channels.pollOptions": "A poll needs {min} to {max} different options.", // en
-  "channels.notPoll": "That post doesn’t have a poll.", // en
-  "channels.pollClosed": "Voting on this poll has closed.", // en
-  "channels.voteInvalid": "Pick one of the poll’s options.", // en
-  "channels.commentsOff": "Comments are turned off in this channel.", // en
-  "channels.commentRequired": "Write a comment first.", // en
-  "channels.commentTooLong": "A comment can be at most {max} characters.", // en
-  "channels.commentNotFound": "That comment isn’t here any more.", // en
-  "channels.notYourComment": "You can only delete your own comments.", // en
-  "channels.reportOwn": "You can’t report your own comment.", // en
-  "channels.scheduleBadTime": "Pick a time at least a minute from now, and within a year.", // en
-  "channels.scheduleTooMany": "This channel already has {max} scheduled posts. Post or cancel some first.", // en
-  "channels.scheduleGone": "That post has already gone out or been cancelled.", // en
-  "channels.authorCannotPost": "It wasn’t posted: whoever scheduled it is no longer an admin of this channel.", // en
-  "channels.scheduleFailed": "It couldn’t be posted. Change its time or post it now to try again.", // en
-  "settings.setByParent": "Your parent or carer set this in Family, so it can’t be changed here.", // en
-  "family.meetOff": "Meet people is turned off for your account in Family.", // en
-  "family.channelsOff": "Channels are turned off for your account in Family.", // en
-  "family.teenCantSupervise": "A supervised account can’t supervise another one.", // en
-  "family.codeWrong": "That code isn’t right, or it has run out. Ask for a new one.", // en
-  "family.ownCode": "That’s your own code. Enter it on your teen’s phone.", // en
-  "family.alreadySupervised": "Your account is already in a family.", // en
-  "family.parentCantJoin": "You supervise an account, so yours can’t be supervised as well.", // en
-  "family.tooManyTries": "Too many tries. Wait 15 minutes, then try again.", // en
-  "family.gone": "This family link has changed. Open Family again to see where it stands.", // en
-  "family.rulesUnavailable": "Those settings couldn’t be saved. Try again.", // en
-  "family.askGone": "This request was already answered, or the group or the person who asked is gone.", // en
-  "meet.translateUnknown": "Parley couldn’t tell which language this message is in.", // en
-  "meet.translateNotHere": "This device can’t translate this message’s language yet.", // en
-  "business.off": "Turn on Business tools first, in Settings.", // en
-  "business.categoryUnavailable": "Pick one of the categories in the list.", // en
-  "business.textTooLong": "That’s longer than this field allows ({max} characters).", // en
-  "business.websiteInvalid": "That web address doesn’t look right. Write it like shop.example.com.", // en
-  "business.emailInvalid": "That email address doesn’t look right.", // en
-  "business.hoursInvalid": "Those opening hours couldn’t be saved. Check each day’s times.", // en
-  "business.itemName": "Give the item a name.", // en
-  "business.itemsFull": "A catalogue can hold {max} items. Remove one to add another.", // en
-  "business.priceInvalid": "Write the price as a number, like 250 or 99.50.", // en
-  "business.currencyUnavailable": "Pick one of the currencies in the list.", // en
-  "business.photosTooMany": "An item can have up to {max} photos.", // en
-  "business.photoMissing": "A photo didn’t finish uploading. Add it again.", // en
-  "business.linkInvalid": "That link doesn’t look right. Write it like shop.example.com/item.", // en
-  "business.itemGone": "That item isn’t in the catalogue any more.", // en
-  "business.notBusiness": "This account doesn’t have a business profile.", // en
-  "business.labelsTooMany": "You can have up to {max} labels.", // en
-  "business.labelUnavailable": "That label couldn’t be saved. Check its name.", // en
-  "business.quickRepliesInvalid": "Those quick replies couldn’t be saved. Each needs a shortcut of its own and some words.", // en
-  "schedule.statusBadTime": "Pick a time at least a minute from now, and within 30 days.", // en
-  "schedule.statusTooMany": "You have too many scheduled updates. Share or cancel some first.", // en
-  "schedule.statusGone": "That scheduled update has already been shared or cancelled.", // en
+  "channels.cannotPost": "Mmiliki na wasimamizi pekee ndio wanaoweza kuchapisha kwenye chaneli hii.",
+  "channels.ownerOnly": "Mmiliki wa chaneli pekee ndiye anayeweza kufanya hivyo.",
+  "channels.adminOnly": "Mmiliki na wasimamizi wa chaneli pekee ndio wanaoweza kufanya hivyo.",
+  "channels.notYourPost": "Wasimamizi wanaweza kubadilisha au kufuta machapisho yao wenyewe pekee.",
+  "channels.adminNotFollower": "Watu wanaofuata chaneli pekee ndio wanaoweza kufanywa wasimamizi.",
+  "channels.adminsFull": "Chaneli inaweza kuwa na wasimamizi {max} kwa upeo.",
+  "channels.pollInvalid": "Kura hiyo haikuweza kusomwa. Itengeneze tena.",
+  "channels.pollQuestionRequired": "Andika swali la kura.",
+  "channels.pollQuestionTooLong": "Swali la kura linaweza kuwa na herufi {max} kwa upeo.",
+  "channels.pollOptionTooLong": "Chaguo la kura linaweza kuwa na herufi {max} kwa upeo.",
+  "channels.pollOptions": "Kura inahitaji chaguo tofauti {min} hadi {max}.",
+  "channels.notPoll": "Chapisho hilo halina kura.",
+  "channels.pollClosed": "Upigaji kura kwenye kura hii umefungwa.",
+  "channels.voteInvalid": "Chagua mojawapo ya chaguo za kura.",
+  "channels.commentsOff": "Maoni yamezimwa kwenye chaneli hii.",
+  "channels.commentRequired": "Andika maoni kwanza.",
+  "channels.commentTooLong": "Maoni yanaweza kuwa na herufi {max} kwa upeo.",
+  "channels.commentNotFound": "Maoni hayo hayapo tena.",
+  "channels.notYourComment": "Unaweza kufuta maoni yako mwenyewe pekee.",
+  "channels.reportOwn": "Huwezi kuripoti maoni yako mwenyewe.",
+  "channels.scheduleBadTime": "Chagua muda usiopungua dakika moja kutoka sasa, na usiozidi mwaka mmoja.",
+  "channels.scheduleTooMany": "Chaneli hii tayari ina machapisho {max} yaliyopangwa. Chapisha au ghairi baadhi kwanza.",
+  "channels.scheduleGone": "Chapisho hilo tayari limechapishwa au limeghairiwa.",
+  "channels.authorCannotPost": "Halikuchapishwa: aliyelipanga si msimamizi wa chaneli hii tena.",
+  "channels.scheduleFailed": "Halikuweza kuchapishwa. Badilisha muda wake au lichapishe sasa ujaribu tena.",
+  "business.off": "Washa Zana za biashara kwanza, kwenye Mipangilio.",
+  "business.categoryUnavailable": "Chagua mojawapo ya kategoria zilizo kwenye orodha.",
+  "business.textTooLong": "Hiyo ni ndefu kuliko inavyoruhusiwa kwenye sehemu hii (herufi {max}).",
+  "business.websiteInvalid": "Anwani hiyo ya wavuti haionekani sawa. Iandike kama shop.example.com.",
+  "business.emailInvalid": "Anwani hiyo ya barua pepe haionekani sawa.",
+  "business.hoursInvalid": "Saa hizo za kufungua hazikuweza kuhifadhiwa. Angalia muda wa kila siku.",
+  "business.itemName": "Ipe bidhaa jina.",
+  "business.itemsFull": "Katalogi inaweza kuwa na bidhaa {max}. Ondoa moja ili kuongeza nyingine.",
+  "business.priceInvalid": "Andika bei kama nambari, kama 250 au 99.50.",
+  "business.currencyUnavailable": "Chagua mojawapo ya sarafu zilizo kwenye orodha.",
+  "business.photosTooMany": "Bidhaa inaweza kuwa na hadi picha {max}.",
+  "business.photoMissing": "Picha moja haikumaliza kupakiwa. Iongeze tena.",
+  "business.linkInvalid": "Kiungo hicho hakionekani sawa. Kiandike kama shop.example.com/item.",
+  "business.itemGone": "Bidhaa hiyo haimo kwenye katalogi tena.",
+  "business.notBusiness": "Akaunti hii haina wasifu wa biashara.",
+  "business.labelsTooMany": "Unaweza kuwa na hadi lebo {max}.",
+  "business.labelUnavailable": "Lebo hiyo haikuweza kuhifadhiwa. Angalia jina lake.",
+  "business.quickRepliesInvalid": "Majibu hayo ya haraka hayakuweza kuhifadhiwa. Kila moja linahitaji njia ya mkato yake na maneno fulani.",
 };

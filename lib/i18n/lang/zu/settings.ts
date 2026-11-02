@@ -416,6 +416,10 @@ export const zu: Translation<typeof en> = {
   "chats.voiceTranscriptsOn": "Imilayezo yezwi ithola inguqulo ebhaliwe, ithunyelwa nayo.",
   "chats.voiceTranscriptsOff": "Imilayezo yezwi ithunyelwa ngaphandle kwenguqulo ebhaliwe.",
   "chats.voiceTranscriptsNote": "I-Chrome ne-Edge zithumela umsindo kusevisi yazo yokukhuluma. Ezinye iziphequluli aziyithumeli imibhalo.",
+  "chats.voiceTranscriptsNoteLocal": "Imilayezo yakho yezwi ibhalwa phansi kule divayisi. Ukurekhoda akushiyi kuyo.",
+  "chats.voiceTranscriptsNoteSoon": "Lesi siphequluli singabhala ulimi {language} kule divayisi uma sesisilandile, lokho okuzoqala ngomlayezo wakho olandelayo wezwi. Kuze kube yileso sikhathi, isevisi yaso yenkulumo ilalela ukurekhoda ngakunye: i-Chrome iyithumela ku-Google, ne-Edge ku-Microsoft.",
+  "chats.voiceTranscriptsNoteService": "Ukuze kubhalwe phansi umlayezo wezwi, isevisi yenkulumo yalesi siphequluli ilalela ukurekhoda: i-Chrome iyithumela ku-Google, ne-Edge ku-Microsoft.",
+  "chats.voiceTranscriptsNoteNone": "Lesi siphequluli asikwazi ukubhala phansi imilayezo yezwi, ngakho ithunyelwa ngaphandle kwamagama.",
   "chats.linkPreviewsNote": "Iseva ye-Parley ilanda isixhumanisi ngasinye kanye ukuze yenze ikhadi laso.",
   "chats.history": "Umlando",
   "chats.clearAll": "Sula zonke izingxoxo",
@@ -644,6 +648,30 @@ export const zu: Translation<typeof en> = {
   "autoDownload.documentsSub": "Agcinwa kule divayisi, ngakho avuleka ngokushesha",
   "autoDownload.note": "Imidiya yakho ihlala iboniswa. Amakhompyutha ahlala ebalwa njenge-Wi-Fi.",
   "autoDownload.sheetNote": "Okumakiwe kulandwa ngokwako kule nethiwekhi. Konke okunye kulinda ukuthepha.",
+  "autoDownload.roaming": "Uma ku-roaming",
+  "autoDownload.roamingNote": "Okuthikiwe kulandwa kuzenzakalela ngenkathi ifoni yakho ku-roaming. Okunye konke kulinda ukuthinta.",
+  "autoDownload.roamingUnknown": "Okuthikiwe kulandwa kuzenzakalela ngenkathi ifoni yakho ku-roaming. Le divayisi ayikwazi ukukhomba ukuthi iku-roaming yini, ngakho kudatha yefoni ilandela uhlu lwedatha yefoni. I-app ye-Android ingakwazi ukukhomba.",
+  "autoDownload.strangers": "Kubantu abangesibo oxhumana nabo",
+  "autoDownload.strangersOn": "Kuphela uma uthinta",
+  "autoDownload.strangersOff": "Njengoba uhlu olungenhla lusho",
+  "autoDownload.strangersSwitch": "Kuphela uma uthinta, kubantu abangesibo oxhumana nabo",
+  "cleanup.title": "Susa imidiya endala kule divayisi",
+  "cleanup.off": "Kuvaliwe",
+  "cleanup.30d": "Ngemva kwezinsuku ezingu-30",
+  "cleanup.90d": "Ngemva kwezinsuku ezingu-90",
+  "cleanup.1y": "Ngemva konyaka o-1",
+  "cleanup.offSub": "Imidiya ihlala kule divayisi uze uyisuse",
+  "cleanup.30dSub": "Kwifoni enesikhala esincane",
+  "cleanup.90dSub": "Igcina cishe izinyanga ezintathu zokugcina",
+  "cleanup.1ySub": "Igcina cishe unyaka wokugcina",
+  "cleanup.note": "Imidiya le divayisi ebigcine isikhathi eside iyasuswa, uma i-Parley ivulwa futhi kanye ngosuku. Imilayezo enenkanyezi, amafayela owalondolozile nezithombe zetimu yengxoxo ziyaqhubeka nokuba khona. Ikhophi esekule divayisi kuphela esuswayo: umlayezo uyahlala, futhi imidiya yawo iyalandwa futhi uma uwuvula.",
+  "cleanup.pending": "Isebenza uma i-Parley ivulwa, bese kanye ngosuku emva kwalokho.",
+  "cleanup.last_one": "Isikhathi sokugcina {when}: kususwe ifayela elingu-{count}, kukhululwe {size}.",
+  "cleanup.last_other": "Isikhathi sokugcina {when}: kususwe amafayela angu-{count}, kukhululwe {size}.",
+  "cleanup.lastNone": "Isikhathi sokugcina {when}: akukho okwakudala ngokwanele ukuze kususwe.",
+  "cleanup.done_one": "Kususwe ifayela elidala elingu-{count} kule divayisi, kukhululwe {size}",
+  "cleanup.done_other": "Kususwe amafayela amadala angu-{count} kule divayisi, kukhululwe {size}",
+  "cleanup.doneNone": "Akukho okukule divayisi okwakudala ngokwanele ukuze kususwe okwamanje",
   "quality.title": "Ikhwalithi yokulayisha imidiya",
   "quality.row": "Izithombe namavidiyo",
   "quality.standard": "Ikhwalithi ejwayelekile",
@@ -688,11 +716,45 @@ export const zu: Translation<typeof en> = {
   "manage.chatEmpty": "Akukho okuvela kule ngxoxo okukule divayisi",
   "manage.back": "Buyela ku-Phatha isitoreji",
   "manage.file": "Ifayela",
+  "manage.legendPhotos": "Izithombe",
+  "manage.legendVideos": "Amavidiyo",
+  "manage.legendAudio": "I-odiyo",
+  "manage.legendDocuments": "Amadokhumenti",
+  "manage.legendOtherMedia": "Eminye imidiya",
+  "manage.kindValue": "{kind} {size}", // en
+  "manage.barKinds": "Isitoreji lesi siphequluli esinikeza i-Parley. Imidiya: {kinds}. Enye idatha: {other}. Okukhululekile: {free}.",
+  "manage.biggest": "Amafayela amakhulu kakhulu",
+  "manage.biggestSub": "Konke okukule divayisi, okukhulu kuqala, nengxoxo yakho nosuku",
+  "manage.rowLabel": "{name}, {place}, {date}, {size}", // en
+  "manage.showMore_one": "Bonisa okungu-{count} okwengeziwe",
+  "manage.showMore_other": "Bonisa okungu-{count} okwengeziwe",
+  "manage.dupes": "Amakhophi afanayo",
+  "manage.dupesChecking": "Kufunwa amakhophi…",
+  "manage.dupesCheckingCount_one": "Kuqhathaniswa ifayela elingu-{count}…",
+  "manage.dupesCheckingCount_other": "Kuqhathaniswa amafayela angu-{count}…",
+  "manage.dupesNone": "Akukho okutholakele",
+  "manage.dupesFound_one": "Ikhophi eyengeziwe engu-{count} · {size} ongayikhulula",
+  "manage.dupesFound_other": "Amakhophi ayengeziwe angu-{count} · {size} ongawakhulula",
+  "manage.dupesFree": "{size} ongayikhulula",
+  "manage.dupesSub_one": "Ikhophi eyengeziwe engu-{count} yefayela elilondolozwe lapha",
+  "manage.dupesSub_other": "Amakhophi ayengeziwe angu-{count} amafayela alondolozwe lapha",
+  "manage.dupesAll": "Gcina elilodwa lawo wonke",
+  "manage.dupesAllBody": "Ikhophi eyodwa yefayela ngalinye ihlala kule divayisi. Amanye ayasuswa: imilayezo yawo iyahlala, futhi ayalandwa futhi uma uwavula.",
+  "manage.copies_one": "Ikhophi engu-{count} · {size}",
+  "manage.copies_other": "Amakhophi angu-{count} · {size} ngalinye",
+  "manage.frees": "Kukhulula {size}",
+  "manage.keep": "Gcina",
+  "manage.keepWhich": "Iyiphi ikhophi ongayigcina",
+  "manage.keepThis": "Gcina le khophi: {name}, {place}, {date}",
+  "manage.keepOne": "Gcina eyodwa, ususe eziseleyo",
+  "manage.dupesEmptyTitle": "Awekho amakhophi afanayo kule divayisi",
+  "manage.dupesEmptyText": "Uma ifayela elifanayo ligcinwe lapha kabili, lithunyelwe ezingxoxweni ezimbili noma lithunyelwe futhi, livela lapha.",
+  "manage.dupesNote": "Amakhophi atholakala ngokuqukethwe kuwo, hhayi amagama awo, futhi phakathi kwamafayela asekule divayisi ngokuphelele kuphela. Amakhophi owasusayo ahlala ezingxoxweni zawo futhi alandwa futhi uma uwavula.",
   "section.payments": "Izinkokhelo",
   "home.paymentsSub": "I-UPI ID yakho yezicelo zokukhokha",
   "payments.yourId": "I-UPI ID yakho",
   "payments.idLabel": "I-UPI ID",
-  "payments.idPlaceholder": "yourname@bank", // en
+  "payments.idPlaceholder": "igamalakho@ibhange",
   "payments.idInvalid": "Faka i-UPI ID efana ne-name@bank.",
   "payments.nameLabel": "Igama elibonwa abakhokhayo",
   "payments.sealedNote": "Ibethelwe amadivayisi akho kuphela. Abanye bayibona kumakhadi okukhokha owathumela kubo kuphela.",
@@ -742,17 +804,21 @@ export const zu: Translation<typeof en> = {
   "security.notify": "Izaziso zokuphepha",
   "appearance.themeAuto": "Ngokuzenzakalelayo",
   "appearance.themeNote": "Ngokuzenzakalelayo kulandela ukusetha kwefoni yakho kokukhanya noma ubumnyama.",
-  "appearance.schedule": "On a schedule", // en
-  "appearance.scheduleSub": "Dark from {from} to {to}", // en
-  "appearance.scheduleOff": "Follows your phone", // en
-  "appearance.darkHours": "Dark between", // en
-  "appearance.darkFrom": "From", // en
+  "appearance.schedule": "Ngohlelo",
+  "appearance.scheduleSub": "Kumnyama kusukela ku-{from} kuya ku-{to}",
+  "appearance.scheduleOff": "Kulandela ifoni yakho",
+  "appearance.darkHours": "Kumnyama phakathi kwalawa mahora",
+  "appearance.darkFrom": "Kusukela",
   "appearance.darkTo": "To", // en
-  "appearance.black": "Pure black", // en
-  "appearance.blackSub": "True black at night, easier on OLED screens", // en
+  "appearance.black": "Mnyama nya",
+  "appearance.blackSub": "Omnyama ngempela ebusuku, kuthambile kuzikrini ze-OLED",
   "security.notifyOn": "Thola isexwayiso kumadivayisi akho amanye uma i-akhawunti yakho ingena endaweni entsha.",
   "security.alertTitle": "Ukungena okusha ku-akhawunti yakho",
   "security.alertBody": "{device}. Uma bekungewona wena, yikhiphe kokuthi Izilungiselelo → Amadivayisi axhunyiwe.",
+  "security.directoryTitle": "Isihluthulelo ongasaziyo sibhalwe ku-akhawunti yakho",
+  "security.directoryBody": "Uhlu lwezihluthulelo lwe-Parley lubhala isihluthulelo se-akhawunti yakho okungesona esinye samadivayisi akho. Hlola Izilungiselelo → Amadivayisi axhunyiwe uphume kunoma yiziphi ongazaziyo.",
+  "security.directoryCheckTitle": "Izihluthulelo ze-akhawunti yakho azikwazanga ukuqinisekiswa",
+  "security.directoryCheckBody": "Uhlu lwezihluthulelo lwe-Parley lubonise le divayisi into engahambelani. Qhathanisa izinombolo zokuphepha ubuso nobuso ngaphambi kokwabelana nganoma yini eyimfihlo.",
   "strict.group": "Imodi eqinile",
   "strict.title": "Imodi eqinile",
   "strict.sub": "The tightest privacy and security, in one switch",
@@ -770,381 +836,315 @@ export const zu: Translation<typeof en> = {
   "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address",
   "strict.lineLinks": "No link previews, so no page is opened for a link",
   "strict.lineAlerts": "Izaziso zokuphepha ziyahlala zivuliwe",
+  "strict.lineMedia": "Imidiya evela kwabangaziwa ilinda uze uyithinte",
   "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
   "strict.turnOn": "Vula",
   "strict.turnedOn": "Imodi eqinile ivuliwe",
   "strict.turnedOff": "Imodi eqinile ivaliwe. Izilungiselelo zakho zibuyile njengoba zazinjalo.",
-  "security.directoryTitle": "A key you don’t know is listed for your account", // en
-  "security.directoryBody": "Parley’s key directory lists a key for your account that isn’t one of your devices. Check Settings → Linked devices and sign out any you don’t recognise.", // en
-  "security.directoryCheckTitle": "Your account’s keys couldn’t be confirmed", // en
-  "security.directoryCheckBody": "Parley’s key directory showed this device something that doesn’t add up. Compare safety numbers in person before you share anything private.", // en
-  "section.family": "Family", // en
-  "home.familySub": "Supervise a teen’s account, or join a family", // en
-  "home.familySupervising": "Supervising {name}", // en
-  "home.familySupervisingMany_one": "Supervising {count} account", // en
-  "home.familySupervisingMany_other": "Supervising {count} accounts", // en
-  "home.familySupervisedBy": "Supervised by {name}", // en
-  "home.familyWaiting": "Waiting for {name} to confirm", // en
-  "family.alertTitle": "Family", // en
-  "family.intro.title": "Family supervision", // en
-  "family.intro.text": "A parent or carer can choose who reaches a teen on Parley. Messages stay end-to-end encrypted: nobody in the family can read them, and neither can Parley.", // en
-  "family.start.group": "Get started", // en
-  "family.start.supervise": "Supervise a teen’s account", // en
-  "family.start.superviseSub": "Show a code for your teen to enter on their phone", // en
-  "family.start.join": "Join a family", // en
-  "family.start.joinSub": "Enter the code from your parent or carer", // en
-  "family.sees.title": "What a parent sees", // en
-  "family.sees.groups": "When the teen joins or leaves a group, and how many people are in it", // en
-  "family.sees.size": "When a group the teen is in reaches 30, 100 or 250 people", // en
-  "family.sees.requests": "When the teen gets a message request, but not who it’s from", // en
-  "family.sees.approve": "Who wants to message the teen or add them to a group, if the parent chose to say yes or no to those", // en
-  "family.never.title": "What a parent never sees", // en
-  "family.never.messages": "Messages, photos, voice notes, calls or status updates", // en
-  "family.never.who": "Who the teen talks to", // en
-  "family.never.groups": "Group names, or who is in them", // en
-  "family.never.note": "Parley can’t read messages either: they’re end-to-end encrypted. Every alert the parent gets also shows to the teen, in their chat with each other.", // en
-  "family.code.title": "Supervise a teen’s account", // en
-  "family.code.making": "Making a code…", // en
-  "family.code.label": "Family code {digits}", // en
-  "family.code.qr": "QR code for joining {name}’s family", // en
-  "family.code.orType": "Or type this code on their phone", // en
-  "family.code.until": "Works until {time}", // en
-  "family.code.step1": "On your teen’s phone, open Parley and go to Settings → Family.", // en
-  "family.code.step2": "Tap Join a family, then scan this code or type the six digits.", // en
-  "family.code.step3": "They see your name and exactly what you can see, and say yes. Then you confirm here.", // en
-  "family.code.expiredTitle": "This code has run out", // en
-  "family.code.expiredText": "Codes work for 15 minutes. Make a new one when your teen is ready.", // en
-  "family.code.new": "New code", // en
-  "family.code.failed": "Couldn’t make a code", // en
-  "family.confirm.title": "{name} entered your code", // en
-  "family.confirm.text": "Confirm only if this is your teen’s account. Next you choose who can reach them.", // en
-  "family.confirm.yes": "Confirm", // en
-  "family.confirm.no": "Not my teen", // en
-  "family.confirm.done": "You now supervise {name}’s account", // en
-  "family.confirm.declined": "Done. {name} isn’t linked to you.", // en
-  "family.join.title": "Join a family", // en
-  "family.join.enter": "Enter the six-digit code from your parent or carer.", // en
-  "family.join.codeLabel": "Family code", // en
-  "family.join.continue": "Continue", // en
-  "family.join.scan": "Scan their code", // en
-  "family.join.type": "Type the code instead", // en
-  "family.join.pointCamera": "Point your camera at the code on their phone", // en
-  "family.join.who": "{name} will supervise your account", // en
-  "family.join.can": "{name} will be able to", // en
-  "family.join.canRules": "Choose who can message you and who can add you to groups", // en
-  "family.join.canApps": "Turn channels and Meet people on or off, and set quiet hours", // en
-  "family.join.canAlerts": "Get the alerts below. You’ll see each one too.", // en
-  "family.join.cant": "{name} won’t be able to read your messages or see who you talk to.", // en
-  "family.join.leave": "You can ask to end it at any time. It ends 7 days later, or sooner if {name} agrees.", // en
-  "family.join.yes": "Join", // en
-  "family.join.joining": "Joining…", // en
-  "family.join.sent": "Now {name} confirms on their phone", // en
-  "family.join.back": "Use another code", // en
-  "family.pending.title": "Waiting for {name}", // en
-  "family.pending.text": "{name} confirms on their phone. Nothing changes until they do.", // en
-  "family.pending.cancel": "Cancel", // en
-  "family.pending.cancelled": "Cancelled. You’re not in a family.", // en
-  "family.teen.title": "Your account is supervised by {name}", // en
-  "family.teen.since": "Since {date}", // en
-  "family.teen.setTitle": "What {name} has set", // en
-  "family.teen.messages": "Who can message you", // en
-  "family.teen.groups": "Who can add you to groups", // en
-  "family.teen.channels": "Channels", // en
-  "family.teen.meet": "Meet people", // en
-  "family.teen.profile": "Who sees your status, photo, about and last seen", // en
-  "family.teen.quiet": "Quiet hours", // en
-  "family.teen.media": "Media from people who aren’t your contacts", // en
-  "family.teen.mediaValue": "Waits for you to tap it", // en
-  "family.teen.lockedNote": "These stay as {name} set them while you’re supervised. Ask them if you’d like one changed.", // en
-  "family.teen.messagesContacts": "Your contacts", // en
-  "family.teen.messagesApprove": "Your contacts, and people {name} says yes to", // en
-  "family.teen.groupsContacts": "Your contacts", // en
-  "family.teen.groupsApprove": "Only with {name}’s yes", // en
-  "family.teen.groupsNobody": "Nobody. Invite links still work.", // en
-  "family.teen.profileContacts": "Your contacts", // en
-  "family.teen.profileNobody": "Nobody", // en
-  "family.teen.sees.title": "What {name} sees", // en
-  "family.teen.sees.groups": "When you join or leave a group, and how many people are in it", // en
-  "family.teen.sees.size": "When a group you’re in reaches 30, 100 or 250 people", // en
-  "family.teen.sees.requests": "When you get a message request, but not who it’s from", // en
-  "family.teen.sees.approve": "Who wants to message you or add you to a group, so they can say yes or no", // en
-  "family.teen.never.title": "What {name} never sees", // en
-  "family.teen.never.messages": "Your messages, photos, voice notes, calls or status updates", // en
-  "family.teen.never.who": "Who you talk to", // en
-  "family.teen.never.groups": "Group names, or who is in them", // en
-  "family.teen.never.note": "Parley can’t read your messages either. Every alert {name} gets also shows to you, in your chat with them.", // en
-  "family.teen.askEnd": "Ask to end supervision", // en
-  "family.teen.askEndSub": "{name} is told. It ends after 7 days, or sooner if they agree.", // en
-  "family.teen.askEndTitle": "Ask to end supervision?", // en
-  "family.teen.askEndBody": "{name} will be told. Supervision ends on {date}, or sooner if they agree. You can change your mind until then.", // en
-  "family.teen.askEndAction": "Ask to end", // en
-  "family.teen.asked": "{name} was told", // en
-  "family.teen.ending": "Supervision ends on {date}", // en
-  "family.teen.endingSub": "Or sooner, if {name} agrees.", // en
-  "family.teen.keep": "Keep supervision", // en
-  "family.teen.kept": "Supervision stays on. {name} was told.", // en
+  "section.family": "Umndeni",
+  "home.familySub": "Yengamela i-akhawunti yentsha, noma ujoyine umndeni",
+  "home.familySupervising": "Uyengamela {name}",
+  "home.familySupervisingMany_one": "Uyengamela i-akhawunti engu-{count}",
+  "home.familySupervisingMany_other": "Uyengamela ama-akhawunti angu-{count}",
+  "home.familySupervisedBy": "Uyengamelwa ngu-{name}",
+  "home.familyWaiting": "Kulindwe ukuthi {name} aqinisekise",
+  "family.alertTitle": "Umndeni",
+  "family.intro.title": "Ukwengamela komndeni",
+  "family.intro.text": "Umzali noma umnakekeli angakhetha ukuthi ubani ofinyelela entsheni ku-Parley. Imilayezo ihlala ibethelwe ukusukela esandleni kuya esandleni: akekho emndenini ongayifunda, futhi ne-Parley ayikwazi.",
+  "family.start.group": "Qalisa",
+  "family.start.supervise": "Yengamela i-akhawunti yentsha",
+  "family.start.superviseSub": "Bonisa ikhodi ukuze intsha yakho iyifake efonini yayo",
+  "family.start.join": "Joyina umndeni",
+  "family.start.joinSub": "Faka ikhodi evela kumzali wakho noma kumnakekeli wakho",
+  "family.sees.title": "Lokho umzali akubonayo",
+  "family.sees.groups": "Lapho intsha ijoyina noma ishiya iqembu, nokuthi bangaki abantu abaliqukethe",
+  "family.sees.size": "Lapho iqembu intsha ekulo lifinyelela kubantu abangu-30, 100 noma 250",
+  "family.sees.requests": "Lapho intsha ithola isicelo somlayezo, kodwa hhayi ukuthi sivela kubani",
+  "family.sees.approve": "Ubani ofuna ukuthumela umlayezo entsheni noma ukuyingeza eqenjini, uma umzali ekhethe ukusho yebo noma cha kulokho",
+  "family.never.title": "Lokho umzali angakaze akubone",
+  "family.never.messages": "Imilayezo, izithombe, imilayezo yezwi, amakholi noma izibuyekezo zesimo",
+  "family.never.who": "Ubani intsha ekhuluma naye",
+  "family.never.groups": "Amagama amaqembu, noma ukuthi ubani ukuwo",
+  "family.never.note": "I-Parley ayikwazi nokufunda imilayezo: ibethelwe ukusukela esandleni kuya esandleni. Sonke isaziso umzali asitholayo sibonakala nasentsheni, engxoxweni yabo.",
+  "family.code.title": "Yengamela i-akhawunti yentsha",
+  "family.code.making": "Yenza ikhodi…",
+  "family.code.label": "Ikhodi yomndeni {digits}",
+  "family.code.qr": "Ikhodi ye-QR yokujoyina umndeni ka-{name}",
+  "family.code.orType": "Noma thayipha le khodi efonini yayo",
+  "family.code.until": "Isebenza kuze kube ngu-{time}",
+  "family.code.step1": "Efonini yentsha yakho, vula i-Parley uye ku-Izilungiselelo → Umndeni.",
+  "family.code.step2": "Thinta Joyina umndeni, bese uskena le khodi noma uthayiphe izinombolo eziyisithupha.",
+  "family.code.step3": "Babona igama lakho nokuthi ungabona ini kanye, bese bebuye bavume. Bese uqinisekisa lapha.",
+  "family.code.expiredTitle": "Le khodi iphelelwe yisikhathi",
+  "family.code.expiredText": "Amakhodi asebenza imizuzu engu-15. Yenza entsha lapho intsha yakho isilungile.",
+  "family.code.new": "Ikhodi entsha",
+  "family.code.failed": "Ikhodi ayikwazanga ukwenziwa",
+  "family.confirm.title": "{name} ufake ikhodi yakho",
+  "family.confirm.text": "Qinisekisa kuphela uma lena i-akhawunti yentsha yakho. Okulandelayo ukhetha ukuthi ubani ongayifinyelela.",
+  "family.confirm.yes": "Qinisekisa",
+  "family.confirm.no": "Akusiyo intsha yami",
+  "family.confirm.done": "Manje uyayengamela i-akhawunti ka-{name}",
+  "family.confirm.declined": "Kwenziwe. {name} akaxhunyiwe nawe.",
+  "family.join.title": "Joyina umndeni",
+  "family.join.enter": "Faka ikhodi enezinombolo eziyisithupha evela kumzali wakho noma kumnakekeli wakho.",
+  "family.join.codeLabel": "Ikhodi yomndeni",
+  "family.join.continue": "Qhubeka",
+  "family.join.scan": "Skena ikhodi yabo",
+  "family.join.type": "Thayipha ikhodi esikhundleni salokho",
+  "family.join.pointCamera": "Khomba ikhamera yakho ekhodini esefonini yabo",
+  "family.join.who": "{name} uzoyengamela i-akhawunti yakho",
+  "family.join.can": "{name} uzokwazi",
+  "family.join.canRules": "Khetha ukuthi ubani ongakuthumelela umlayezo nokuthi ubani ongakungeza eqenjini",
+  "family.join.canApps": "Vula noma uvale amachaneli no-“Hlangana nabantu”, futhi usethe amahora okuthula",
+  "family.join.canAlerts": "Thola izaziso ezingezansi. Uzobona ngayinye nawe.",
+  "family.join.cant": "{name} ngeke akwazi ukufunda imilayezo yakho noma ukubona ukuthi ukhuluma nobani.",
+  "family.join.leave": "Ungacela ukuthi iphele noma nini. Iphela ngemva kwezinsuku ezingu-7, noma ngaphambili uma {name} evuma.",
+  "family.join.yes": "Joyina",
+  "family.join.joining": "Iyajoyina…",
+  "family.join.sent": "Manje {name} uqinisekisa efonini yakhe",
+  "family.join.back": "Sebenzisa enye ikhodi",
+  "family.pending.title": "Kulindwe {name}",
+  "family.pending.text": "{name} uqinisekisa efonini yakhe. Akukho okushintshayo kuze kube yilapho enza njalo.",
+  "family.pending.cancel": "Khansela",
+  "family.pending.cancelled": "Kukhanseliwe. Awukho emndenini.",
+  "family.teen.title": "I-akhawunti yakho iyengamelwa ngu-{name}",
+  "family.teen.since": "Kusukela ngo-{date}",
+  "family.teen.setTitle": "Lokho {name} akubekile",
+  "family.teen.messages": "Ubani ongakuthumelela umlayezo",
+  "family.teen.groups": "Ubani ongakungeza eqenjini",
+  "family.teen.channels": "Amachaneli",
+  "family.teen.meet": "Hlangana nabantu",
+  "family.teen.profile": "Ubani obona isimo sakho, isithombe, okwakho nokubonwe kokugcina",
+  "family.teen.quiet": "Amahora okuthula",
+  "family.teen.media": "Imidiya evela kubantu abangesibo oxhumana nabo",
+  "family.teen.mediaValue": "Ilinda ukuthi uyithinte",
+  "family.teen.lockedNote": "Lokhu kuhlala njengoba {name} ekubeke kuyilapho uyengamelwa. Mbuze uma ufuna ukuthi okukodwa kushintshwe.",
+  "family.teen.messagesContacts": "Oxhumana nabo",
+  "family.teen.messagesApprove": "Oxhumana nabo, nabantu {name} avuma ngabo",
+  "family.teen.groupsContacts": "Oxhumana nabo",
+  "family.teen.groupsApprove": "Ngokuvuma kuka-{name} kuphela",
+  "family.teen.groupsNobody": "Akekho. Izixhumanisi zesimemo ziyasebenza.",
+  "family.teen.profileContacts": "Oxhumana nabo",
+  "family.teen.profileNobody": "Akekho",
+  "family.teen.sees.title": "Lokho {name} akubonayo",
+  "family.teen.sees.groups": "Lapho ujoyina noma ushiya iqembu, nokuthi bangaki abantu abaliqukethe",
+  "family.teen.sees.size": "Lapho iqembu ekulo lifinyelela kubantu abangu-30, 100 noma 250",
+  "family.teen.sees.requests": "Lapho uthola isicelo somlayezo, kodwa hhayi ukuthi sivela kubani",
+  "family.teen.sees.approve": "Ubani ofuna ukukuthumelela umlayezo noma ukukungeza eqenjini, ukuze athi yebo noma cha",
+  "family.teen.never.title": "Lokho {name} angakaze akubone",
+  "family.teen.never.messages": "Imilayezo yakho, izithombe, imilayezo yezwi, amakholi noma izibuyekezo zesimo",
+  "family.teen.never.who": "Ubani okhuluma naye",
+  "family.teen.never.groups": "Amagama amaqembu, noma ukuthi ubani ukuwo",
+  "family.teen.never.note": "I-Parley ayikwazi nokufunda imilayezo yakho. Sonke isaziso {name} asitholayo sibonakala nakuwe, engxoxweni yakho naye.",
+  "family.teen.askEnd": "Cela ukuthi ukwengamela kuphele",
+  "family.teen.askEndSub": "{name} uyatshelwa. Kuphela ngemva kwezinsuku ezingu-7, noma ngaphambili uma evuma.",
+  "family.teen.askEndTitle": "Cela ukuthi ukwengamela kuphele?",
+  "family.teen.askEndBody": "{name} uzotshelwa. Ukwengamela kuphela ngo-{date}, noma ngaphambili uma evuma. Ungashintsha umqondo kuze kube yileso sikhathi.",
+  "family.teen.askEndAction": "Cela ukuphela",
+  "family.teen.asked": "{name} utshelwe",
+  "family.teen.ending": "Ukwengamela kuphela ngo-{date}",
+  "family.teen.endingSub": "Noma ngaphambili, uma {name} evuma.",
+  "family.teen.keep": "Gcina ukwengamela",
+  "family.teen.kept": "Ukwengamela kuyaqhubeka. {name} utshelwe.",
   "family.on": "On", // en
-  "family.off": "Off", // en
-  "family.quiet.span": "{from} to {to}", // en
-  "family.setBy": "Set by {name}", // en
-  "family.held": "{name} set this in Family. Ask them if you’d like it changed.", // en
-  "family.quietRow": "Quiet hours", // en
-  "family.quietRowSub": "{span}, set by {name}. Only {name}’s calls ring then.", // en
-  "family.parent.pick": "Whose account", // en
-  "family.parent.since": "Supervised since {date}", // en
-  "family.parent.reach": "Who can reach {name}", // en
-  "family.parent.messages": "Who can message {name}", // en
-  "family.parent.groups": "Who can add {name} to groups", // en
-  "family.parent.messagesContacts": "Contacts only", // en
-  "family.parent.messagesContactsSub": "People {name} doesn’t know can’t start a chat", // en
-  "family.parent.messagesApprove": "Contacts, and people you say yes to", // en
-  "family.parent.messagesApproveSub": "Someone new waits for your yes before {name} sees anything from them", // en
-  "family.parent.groupsContacts": "Contacts only", // en
-  "family.parent.groupsContactsSub": "Only people {name} knows can add them", // en
-  "family.parent.groupsApprove": "Ask me first", // en
-  "family.parent.groupsApproveSub": "Each time someone adds {name} to a group, you say yes or no", // en
-  "family.parent.groupsNobody": "Nobody", // en
-  "family.parent.groupsNobodySub": "{name} can still join with an invite link someone sends them", // en
-  "family.parent.use": "What {name} can use", // en
-  "family.parent.channels": "Channels", // en
-  "family.parent.channelsSub": "Following public channels", // en
-  "family.parent.meet": "Meet people", // en
-  "family.parent.meetSub": "Finding, and being found by, people they don’t know", // en
-  "family.parent.profile": "Who sees their status, photo, about and last seen", // en
-  "family.parent.profileContacts": "Contacts only", // en
-  "family.parent.profileContactsSub": "Anyone else sees only their name", // en
-  "family.parent.profileNobody": "Nobody", // en
-  "family.parent.profileNobodySub": "No one sees their status, photo, about or last seen", // en
-  "family.parent.profileGroup": "Profile", // en
-  "family.parent.quiet": "Quiet hours", // en
-  "family.parent.quietSub": "No alerts on {name}’s phone between these times. Your calls still ring.", // en
-  "family.parent.quietFrom": "From", // en
+  "family.off": "Kuvaliwe",
+  "family.quiet.span": "{from} kuya ku-{to}",
+  "family.setBy": "Kusethwe ngu-{name}",
+  "family.held": "{name} usethe lokhu ku-Umndeni. Mbuze uma ufuna ukuthi kushintshwe.",
+  "family.quietRow": "Amahora okuthula",
+  "family.quietRowSub": "{span}, kusethwe ngu-{name}. Amakholi ka-{name} kuphela ashaya ngaleso sikhathi.",
+  "family.parent.pick": "I-akhawunti yakabani",
+  "family.parent.since": "Uyengamelwa kusukela ngo-{date}",
+  "family.parent.reach": "Ubani ongafinyelela ku-{name}",
+  "family.parent.messages": "Ubani ongathumelela {name} umlayezo",
+  "family.parent.groups": "Ubani ongangeza {name} eqenjini",
+  "family.parent.messagesContacts": "Oxhumana nabo kuphela",
+  "family.parent.messagesContactsSub": "Abantu {name} abangabazi abakwazi ukuqala ingxoxo",
+  "family.parent.messagesApprove": "Oxhumana nabo, nabantu ovuma ngabo",
+  "family.parent.messagesApproveSub": "Umuntu omusha ulinda ukuvuma kwakho ngaphambi kokuba {name} abone noma yini evela kuye",
+  "family.parent.groupsContacts": "Oxhumana nabo kuphela",
+  "family.parent.groupsContactsSub": "Abantu {name} abaziyo kuphela abangamngeza",
+  "family.parent.groupsApprove": "Ngicele kuqala",
+  "family.parent.groupsApproveSub": "Njalo uma othile engeza {name} eqenjini, uthi yebo noma cha",
+  "family.parent.groupsNobody": "Akekho",
+  "family.parent.groupsNobodySub": "{name} usengajoyina ngesixhumanisi sesimemo asithunyelwa othile",
+  "family.parent.use": "Lokho {name} angakusebenzisa",
+  "family.parent.channels": "Amachaneli",
+  "family.parent.channelsSub": "Ukulandela amachaneli omphakathi",
+  "family.parent.meet": "Hlangana nabantu",
+  "family.parent.meetSub": "Ukuthola, nokutholwa ngabantu angabazi",
+  "family.parent.profile": "Ubani obona isimo sakhe, isithombe, okwakhe nokubonwe kokugcina",
+  "family.parent.profileContacts": "Oxhumana nabo kuphela",
+  "family.parent.profileContactsSub": "Abanye babona igama lakhe kuphela",
+  "family.parent.profileNobody": "Akekho",
+  "family.parent.profileNobodySub": "Akekho obona isimo sakhe, isithombe, okwakhe noma ukubonwa kokugcina",
+  "family.parent.profileGroup": "Iphrofayela",
+  "family.parent.quiet": "Amahora okuthula",
+  "family.parent.quietSub": "Azikho izaziso efonini ka-{name} phakathi kwalezi zikhathi. Amakholi akho asashaya.",
+  "family.parent.quietFrom": "Kusukela",
   "family.parent.quietTo": "To", // en
-  "family.parent.quietNote": "On {name}’s own clock, wherever they are.", // en
-  "family.parent.media": "Media from people they don’t know", // en
-  "family.parent.mediaSub": "Photos, videos and files from people who aren’t {name}’s contacts wait for a tap. Always on.", // en
-  "family.parent.waiting": "Waiting for you", // en
-  "family.parent.askMessage": "Wants to message {name}", // en
-  "family.parent.askGroup_one": "Wants to add {name} to a group of {count} person", // en
-  "family.parent.askGroup_other": "Wants to add {name} to a group of {count} people", // en
-  "family.parent.askNote": "You see who is asking, so you can decide. You never see what they wrote.", // en
-  "family.parent.allow": "Say yes", // en
-  "family.parent.decline": "Say no", // en
-  "family.parent.allowLabel": "Say yes to {name}", // en
-  "family.parent.declineLabel": "Say no to {name}", // en
-  "family.parent.allowedMessage": "Done. {name} sees it in their message requests.", // en
-  "family.parent.allowedGroup": "Done. {name} is in the group now.", // en
-  "family.parent.declined": "Done. {name} won’t see it.", // en
-  "family.parent.endAsked": "{name} asked to end supervision", // en
-  "family.parent.endAskedSub": "It ends on {date}. You can agree and end it now.", // en
-  "family.parent.agree": "End it now", // en
-  "family.parent.end": "Stop supervising", // en
-  "family.parent.endTitle": "Stop supervising {name}?", // en
-  "family.parent.endBody": "Their settings stay as they are now, and become theirs to change. You’ll both be told.", // en
-  "family.parent.endAction": "Stop supervising", // en
-  "family.parent.ended": "You no longer supervise {name}’s account", // en
-  "family.parent.another": "Supervise another account", // en
-  "family.parent.anotherSub": "Each teen has their own settings", // en
-  "family.channelsOff.title": "Channels are off", // en
-  "family.channelsOff.text": "{name} turned off channels for your account in Family. You can ask them about it.", // en
-  "family.meetOff.title": "Meet people is off", // en
-  "family.meetOff.text": "{name} turned off Meet people for your account, so people you don’t know can’t find you here.", // en
-  "chats.voiceTranscriptsNoteLocal": "Your voice messages are written down on this device. The recording doesn’t leave it.", // en
-  "chats.voiceTranscriptsNoteSoon": "This browser can write {language} down on this device once it has downloaded it, which starts with your next voice message. Until then, its speech service hears each recording: Chrome sends it to Google, and Edge to Microsoft.", // en
-  "chats.voiceTranscriptsNoteService": "To write a voice message down, this browser’s speech service hears the recording: Chrome sends it to Google, and Edge to Microsoft.", // en
-  "chats.voiceTranscriptsNoteNone": "This browser can’t write voice messages down, so they’re sent without words.", // en
-  "section.business": "Business tools", // en
-  "home.businessSub": "Profile, hours, catalogue, labels", // en
-  "home.businessOn": "On · {category}", // en
-  "business.introTitle": "Parley for business", // en
-  "business.introBody": "Everything a small shop needs, free: a business profile, opening hours, greeting and away notes, quick replies, labels and a catalogue. No fees per message, no ads, and your chats stay end-to-end encrypted.", // en
-  "business.account": "Business account", // en
-  "business.accountOn": "Customers see your business profile and the Business mark", // en
-  "business.accountOff": "Turn on to use the tools below", // en
-  "business.turnedOn": "Business tools are on", // en
-  "business.turnedOff": "Business tools are off. Your profile is kept for when you turn them back on.", // en
-  "business.cantLoad": "Business tools didn’t load. Check your connection and try again.", // en
-  "business.profileTitle": "Business profile", // en
-  "business.profileNote": "Your business profile is public: anyone on Parley who can see you can read it, as they can your name and photo.", // en
-  "business.category": "Category", // en
-  "business.description": "Description", // en
-  "business.descriptionHint": "What you sell or do, in a line or two", // en
-  "business.address": "Address", // en
-  "business.addressHint": "Where customers can find you", // en
-  "business.website": "Website", // en
+  "family.parent.quietNote": "Ngewashi lika-{name} uqobo, noma ngabe ukuphi.",
+  "family.parent.media": "Imidiya evela kubantu angabazi",
+  "family.parent.mediaSub": "Izithombe, amavidiyo namafayela avela kubantu abangesibo oxhumana nabo ka-{name} ayalinda ukuthintwa. Njalo ivuliwe.",
+  "family.parent.waiting": "Zikulindile",
+  "family.parent.askMessage": "Ufuna ukuthumelela {name} umlayezo",
+  "family.parent.askGroup_one": "Ufuna ukwengeza {name} eqenjini lomuntu o-{count}",
+  "family.parent.askGroup_other": "Ufuna ukwengeza {name} eqenjini labantu abangu-{count}",
+  "family.parent.askNote": "Ubona ukuthi ubani ocelayo, ukuze unqume. Awukaze ubone lokho akubhalile.",
+  "family.parent.allow": "Thi yebo",
+  "family.parent.decline": "Thi cha",
+  "family.parent.allowLabel": "Thi yebo ku-{name}",
+  "family.parent.declineLabel": "Thi cha ku-{name}",
+  "family.parent.allowedMessage": "Kwenziwe. {name} uyakubona ezicelweni zakhe zemilayezo.",
+  "family.parent.allowedGroup": "Kwenziwe. {name} usekuqenjini manje.",
+  "family.parent.declined": "Kwenziwe. {name} ngeke akubone.",
+  "family.parent.endAsked": "{name} ucele ukuthi ukwengamela kuphele",
+  "family.parent.endAskedSub": "Kuphela ngo-{date}. Ungavuma ukuphelise manje.",
+  "family.parent.agree": "Kuqede manje",
+  "family.parent.end": "Yeka ukuyengamela",
+  "family.parent.endTitle": "Yeka ukuyengamela {name}?",
+  "family.parent.endBody": "Izilungiselelo zakhe zihlala njengoba zinjalo manje, futhi kuba yizakhe ukuzishintsha. Nobabili nizotshelwa.",
+  "family.parent.endAction": "Yeka ukuyengamela",
+  "family.parent.ended": "Awusayengameli i-akhawunti ka-{name}",
+  "family.parent.another": "Yengamela enye i-akhawunti",
+  "family.parent.anotherSub": "Intsha ngayinye inezilungiselelo zayo",
+  "family.channelsOff.title": "Amachaneli avaliwe",
+  "family.channelsOff.text": "{name} uvale amachaneli e-akhawunti yakho ku-Umndeni. Ungambuza ngalokho.",
+  "family.meetOff.title": "“Hlangana nabantu” kuvaliwe",
+  "family.meetOff.text": "{name} uvale “Hlangana nabantu” ku-akhawunti yakho, ngakho abantu ongabazi abakwazi ukukuthola lapha.",
+  "section.business": "Amathuluzi ebhizinisi",
+  "home.businessSub": "Iphrofayela, amahora, ikhathalogi, amalebula",
+  "home.businessOn": "Kuvuliwe · {category}",
+  "business.introTitle": "I-Parley yebhizinisi",
+  "business.introBody": "Konke okudingwa isitolo esincane, mahhala: iphrofayela yebhizinisi, amahora okuvula, amanothi okubingelela nokungabi khona, izimpendulo ezisheshayo, amalebula nekhathalogi. Akukho mali ngomlayezo ngamunye, akukho zikhangiso, futhi izingxoxo zakho zihlala zibethelwe ukusukela esandleni kuya esandleni.",
+  "business.account": "I-akhawunti yebhizinisi",
+  "business.accountOn": "Amakhasimende abona iphrofayela yebhizinisi lakho nophawu Lebhizinisi",
+  "business.accountOff": "Vula ukuze usebenzise amathuluzi angezansi",
+  "business.turnedOn": "Amathuluzi ebhizinisi avuliwe",
+  "business.turnedOff": "Amathuluzi ebhizinisi avaliwe. Iphrofayela yakho igcinwa kuze kube yilapho uwavula futhi.",
+  "business.cantLoad": "Amathuluzi ebhizinisi awalayishekanga. Hlola uxhumo lwakho uzame futhi.",
+  "business.profileTitle": "Iphrofayela yebhizinisi",
+  "business.profileNote": "Iphrofayela yebhizinisi lakho ingeyomphakathi: noma ubani ku-Parley ongakubona angayifunda, njengegama lakho nesithombe.",
+  "business.category": "Isigaba",
+  "business.description": "Incazelo",
+  "business.descriptionHint": "Lokho okuthengisayo noma okwenzayo, ngomugqa owodwa noma emibili",
+  "business.address": "Ikheli",
+  "business.addressHint": "Lapho amakhasimende engakuthola khona",
+  "business.website": "Iwebhusayithi",
   "business.websiteHint": "shop.example.com", // en
-  "business.email": "Email", // en
+  "business.email": "I-imeyili",
   "business.emailHint": "orders@example.com", // en
-  "business.notSet": "Not set", // en
-  "business.saved": "Saved", // en
-  "business.hoursTitle": "Opening hours", // en
-  "business.hoursRow": "Hours", // en
-  "business.hoursNone": "Not set, so customers never see you as closed", // en
+  "business.notSet": "Akusethiwe",
+  "business.saved": "Kulondoloziwe",
+  "business.hoursTitle": "Amahora okuvula",
+  "business.hoursRow": "Amahora",
+  "business.hoursNone": "Akusethiwe, ngakho amakhasimende awakubona kuvaliwe",
   "business.hoursSummary": "{state} · {when}", // en
-  "business.hoursSetHint": "While you’re closed, your away note shows by itself.", // en
-  "business.hoursZone": "Time zone", // en
-  "business.hoursZoneHint": "Your hours are kept in this time zone, so customers anywhere see when you’re open.", // en
-  "business.hoursOpen": "Opens", // en
-  "business.hoursClose": "Closes", // en
-  "business.hoursOpenOn": "Opens on {day}", // en
-  "business.hoursCloseOn": "Closes on {day}", // en
-  "business.hoursAllDay": "Open 24 hours", // en
-  "business.hoursClosed": "Closed", // en
-  "business.hoursDay": "Open on {day}", // en
-  "business.hoursPastMidnight": "Closes after midnight", // en
-  "business.hoursSaved": "Opening hours saved", // en
-  "business.hoursCleared": "Opening hours removed", // en
-  "business.hoursRemove": "Remove opening hours", // en
-  "business.hoursNoneOpen": "Open at least one day, or remove your opening hours.", // en
-  "business.notesTitle": "Messages to customers", // en
-  "business.notesNote": "These show in your customers’ own app. Nothing is sent as a message, so your chats stay end-to-end encrypted.", // en
-  "business.greeting": "Greeting", // en
-  "business.greetingSub": "Shows at the top of a new chat with you", // en
-  "business.greetingPlaceholder": "Hi! Thanks for getting in touch. How can we help?", // en
-  "business.away": "Away note", // en
-  "business.awaySub": "Shows above the message box while you’re closed", // en
-  "business.awayPlaceholder": "We’re closed right now. We’ll reply as soon as we open.", // en
-  "business.awayNow": "Away now", // en
-  "business.awayNowSub": "Show your away note now, whatever your hours say", // en
-  "business.awayNowNeedsNote": "Write an away note first, then turn on Away now.", // en
-  "business.toolsTitle": "Tools", // en
-  "business.quickReplies": "Quick replies", // en
-  "business.quickRepliesSub": "Type / in a chat to use one", // en
-  "business.labels": "Labels", // en
-  "business.labelsSub": "Sort your chats: New customer, Paid…", // en
-  "business.catalogue": "Catalogue", // en
-  "business.catalogueSub": "Show what you sell, and send it into any chat", // en
-  "business.preview": "See your profile as customers do", // en
-  "business.previewTitle": "Your business profile", // en
-  "business.free": "Free for every business. No fees per message, no paid badges, no ads.", // en
-  "business.category.shop": "Shop", // en
-  "business.category.food": "Food and drink", // en
-  "business.category.grocery": "Grocery", // en
-  "business.category.clothing": "Clothing and shoes", // en
-  "business.category.beauty": "Beauty, salon and spa", // en
-  "business.category.health": "Health and medical", // en
-  "business.category.education": "Education and tuition", // en
-  "business.category.professional": "Professional services", // en
-  "business.category.home": "Home services and repairs", // en
-  "business.category.auto": "Cars and bikes", // en
-  "business.category.travel": "Travel and hotels", // en
-  "business.category.events": "Events and photography", // en
-  "business.category.tech": "Phones, computers and electronics", // en
-  "business.category.other": "Other business", // en
-  "business.quick.title": "Quick replies", // en
-  "business.quick.empty": "No quick replies yet. Save the answers you give most, then type / in any chat to send one.", // en
-  "business.quick.add": "New quick reply", // en
-  "business.quick.edit": "Edit quick reply", // en
-  "business.quick.shortcut": "Shortcut", // en
-  "business.quick.shortcutHint": "Letters and numbers, no spaces", // en
-  "business.quick.text": "Reply", // en
-  "business.quick.delete": "Delete quick reply", // en
-  "business.quick.taken": "Another quick reply already has this shortcut.", // en
-  "business.quick.limit": "You can save up to {max} quick replies.", // en
-  "business.quick.defaultThanks": "Thank you for your order! We’ll let you know as soon as it’s ready.", // en
-  "business.quick.defaultShortcut": "thanks", // en
-  "business.quick.saved": "Quick reply saved", // en
-  "business.quick.deleted": "Quick reply deleted", // en
-  "business.labels.title": "Labels", // en
-  "business.labels.hint": "Put labels on chats from a chat’s menu or its info, then filter by them in Chats.", // en
-  "business.labels.add": "New label", // en
-  "business.labels.edit": "Edit label", // en
-  "business.labels.name": "Label name", // en
-  "business.labels.color": "Colour", // en
-  "business.labels.colorName": "Colour {n}", // en
-  "business.labels.delete": "Delete label", // en
-  "business.labels.deleteTitle": "Delete this label?", // en
-  "business.labels.deleteBody": "It comes off every chat it’s on. The chats stay as they are.", // en
-  "business.labels.chats_one": "{count} chat", // en
-  "business.labels.chats_other": "{count} chats", // en
-  "business.labels.limit": "You can have up to {max} labels.", // en
-  "business.labels.empty": "No labels yet.", // en
-  "business.labels.default.newCustomer": "New customer", // en
-  "business.labels.default.newOrder": "New order", // en
-  "business.labels.default.pendingPayment": "Pending payment", // en
-  "business.labels.default.paid": "Paid", // en
-  "business.labels.default.orderComplete": "Order complete", // en
-  "business.items.title": "Catalogue", // en
-  "business.items.empty": "Add what you sell: a photo, a name and a price. Customers see it on your profile, and you can send any item into a chat.", // en
-  "business.items.add": "Add item", // en
-  "business.items.edit": "Edit item", // en
-  "business.items.count": "{count} of {max}", // en
-  "business.items.photos": "Photos", // en
-  "business.items.addPhoto": "Add photo", // en
-  "business.items.removePhoto": "Remove photo", // en
-  "business.items.photosHint": "Up to {max} photos. The first one shows in your catalogue.", // en
-  "business.items.name": "Name", // en
-  "business.items.price": "Price", // en
-  "business.items.priceHint": "Leave empty to show no price", // en
-  "business.items.currency": "Currency", // en
-  "business.items.description": "Description", // en
-  "business.items.link": "Link", // en
-  "business.items.linkHint": "A web page for this item, if it has one", // en
-  "business.items.delete": "Remove from catalogue", // en
-  "business.items.deleteTitle": "Remove this item?", // en
-  "business.items.deleteBody": "It goes from your catalogue. Cards you’ve already sent stay in their chats.", // en
-  "business.items.saved": "Item saved", // en
-  "business.items.removed": "Item removed", // en
-  "business.items.uploading": "Adding photo…", // en
-  "business.items.full": "Your catalogue is full ({max} items). Remove one to add another.", // en
-  "business.items.photoFailed": "That photo couldn’t be added. Try another one.", // en
-  "autoDownload.roaming": "When roaming", // en
-  "autoDownload.roamingNote": "What’s ticked downloads by itself while your phone is roaming. Anything else waits for a tap.", // en
-  "autoDownload.roamingUnknown": "What’s ticked downloads by itself while your phone is roaming. This device can’t tell when it’s roaming, so on mobile data it follows the mobile data list. The Android app can tell.", // en
-  "autoDownload.strangers": "From people who aren’t your contacts", // en
-  "autoDownload.strangersOn": "Only when you tap", // en
-  "autoDownload.strangersOff": "As the lists above say", // en
-  "autoDownload.strangersSwitch": "Only when you tap, from people who aren’t your contacts", // en
-  "cleanup.title": "Remove old media from this device", // en
-  "cleanup.off": "Off", // en
-  "cleanup.30d": "After 30 days", // en
-  "cleanup.90d": "After 90 days", // en
-  "cleanup.1y": "After 1 year", // en
-  "cleanup.offSub": "Media stays on this device until you delete it", // en
-  "cleanup.30dSub": "For a phone that’s short on space", // en
-  "cleanup.90dSub": "Keeps about the last three months", // en
-  "cleanup.1ySub": "Keeps about the last year", // en
-  "cleanup.note": "Media this device has kept for longer goes, when Parley opens and once a day. Starred messages, your saved files and chat theme photos keep theirs. Only the copy on this device goes: the message stays, and its media downloads again when you open it.", // en
-  "cleanup.pending": "Runs when Parley opens, and once a day after that.", // en
-  "cleanup.last_one": "Last run {when}: removed {count} file, freeing {size}.", // en
-  "cleanup.last_other": "Last run {when}: removed {count} files, freeing {size}.", // en
-  "cleanup.lastNone": "Last run {when}: nothing was old enough to remove.", // en
-  "cleanup.done_one": "Removed {count} old file from this device, freeing {size}", // en
-  "cleanup.done_other": "Removed {count} old files from this device, freeing {size}", // en
-  "cleanup.doneNone": "Nothing on this device is old enough to remove yet", // en
-  "manage.legendPhotos": "Photos", // en
-  "manage.legendVideos": "Videos", // en
-  "manage.legendAudio": "Audio", // en
-  "manage.legendDocuments": "Documents", // en
-  "manage.legendOtherMedia": "Other media", // en
-  "manage.kindValue": "{kind} {size}", // en
-  "manage.barKinds": "Storage this browser gives Parley. Media: {kinds}. Other data: {other}. Free: {free}.", // en
-  "manage.biggest": "Biggest files", // en
-  "manage.biggestSub": "Everything on this device, largest first, with its chat and date", // en
-  "manage.rowLabel": "{name}, {place}, {date}, {size}", // en
-  "manage.showMore_one": "Show {count} more", // en
-  "manage.showMore_other": "Show {count} more", // en
-  "manage.dupes": "Duplicates", // en
-  "manage.dupesChecking": "Looking for copies…", // en
-  "manage.dupesCheckingCount_one": "Comparing {count} file…", // en
-  "manage.dupesCheckingCount_other": "Comparing {count} files…", // en
-  "manage.dupesNone": "None found", // en
-  "manage.dupesFound_one": "{count} extra copy · {size} to free", // en
-  "manage.dupesFound_other": "{count} extra copies · {size} to free", // en
-  "manage.dupesFree": "{size} to free", // en
-  "manage.dupesSub_one": "{count} extra copy of a file kept here", // en
-  "manage.dupesSub_other": "{count} extra copies of files kept here", // en
-  "manage.dupesAll": "Keep one of each", // en
-  "manage.dupesAllBody": "One copy of each file stays on this device. The others leave it: their messages stay, and download again when you open them.", // en
-  "manage.copies_one": "{count} copy · {size}", // en
-  "manage.copies_other": "{count} copies · {size} each", // en
-  "manage.frees": "Frees {size}", // en
-  "manage.keep": "Keep", // en
-  "manage.keepWhich": "Which copy to keep", // en
-  "manage.keepThis": "Keep this copy: {name}, {place}, {date}", // en
-  "manage.keepOne": "Keep one, delete the rest", // en
-  "manage.dupesEmptyTitle": "No duplicates on this device", // en
-  "manage.dupesEmptyText": "When the same file is kept here twice, sent in two chats or sent again, it shows here.", // en
-  "manage.dupesNote": "Copies are found by what’s in them, not their names, and only among files that are wholly on this device. The copies you delete stay in their chats and download again when you open them.", // en
-  "strict.lineMedia": "Media from strangers waits until you tap it", // en
+  "business.hoursSetHint": "Ngenkathi uvaliwe, inothi lakho lokungabi khona liyazibonisa.",
+  "business.hoursZone": "Indawo yesikhathi",
+  "business.hoursZoneHint": "Amahora akho agcinwa kule ndawo yesikhathi, ngakho amakhasimende noma ukuphi abona lapho uvulwe khona.",
+  "business.hoursOpen": "Kuvulwa",
+  "business.hoursClose": "Kuvalwa",
+  "business.hoursOpenOn": "Kuvulwa ngo-{day}",
+  "business.hoursCloseOn": "Kuvalwa ngo-{day}",
+  "business.hoursAllDay": "Kuvuliwe amahora angu-24",
+  "business.hoursClosed": "Kuvaliwe",
+  "business.hoursDay": "Kuvuliwe ngo-{day}",
+  "business.hoursPastMidnight": "Kuvalwa ngemva kwamabili",
+  "business.hoursSaved": "Amahora okuvula alondoloziwe",
+  "business.hoursCleared": "Amahora okuvula asusiwe",
+  "business.hoursRemove": "Susa amahora okuvula",
+  "business.hoursNoneOpen": "Vula okungenani usuku olulodwa, noma ususe amahora akho okuvula.",
+  "business.notesTitle": "Imilayezo emakhasimendeni",
+  "business.notesNote": "Lokhu kubonakala kuma-app amakhasimende akho ngokwawo. Akukho okuthunyelwa njengomlayezo, ngakho izingxoxo zakho zihlala zibethelwe ukusukela esandleni kuya esandleni.",
+  "business.greeting": "Ukubingelela",
+  "business.greetingSub": "Kubonakala phezulu engxoxweni entsha nawe",
+  "business.greetingPlaceholder": "Sawubona! Siyabonga ngokuxhumana nathi. Singakusiza kanjani?",
+  "business.away": "Inothi lokungabi khona",
+  "business.awaySub": "Libonakala ngenhla kwebhokisi lomlayezo ngenkathi uvaliwe",
+  "business.awayPlaceholder": "Sivaliwe njengamanje. Sizophendula ngokushesha lapho sivula.",
+  "business.awayNow": "Awukho manje",
+  "business.awayNowSub": "Bonisa inothi lakho lokungabi khona manje, kungakhathaliseki amahora akho",
+  "business.awayNowNeedsNote": "Bhala inothi lokungabi khona kuqala, bese uvula Awukho manje.",
+  "business.toolsTitle": "Amathuluzi",
+  "business.quickReplies": "Izimpendulo ezisheshayo",
+  "business.quickRepliesSub": "Thayipha / engxoxweni ukuze usebenzise eyodwa",
+  "business.labels": "Amalebula",
+  "business.labelsSub": "Hlela izingxoxo zakho: Ikhasimende elisha, Kukhokhiwe…",
+  "business.catalogue": "Ikhathalogi",
+  "business.catalogueSub": "Bonisa okuthengisayo, bese ukuthumela kunoma iyiphi ingxoxo",
+  "business.preview": "Bona iphrofayela yakho njengoba amakhasimende ayibona",
+  "business.previewTitle": "Iphrofayela yakho yebhizinisi",
+  "business.free": "Mahhala kuwo wonke amabhizinisi. Akukho mali ngomlayezo ngamunye, akukho zimpawu zokukhokha, akukho zikhangiso.",
+  "business.category.shop": "Isitolo",
+  "business.category.food": "Ukudla nokunatha",
+  "business.category.grocery": "Amagrosa",
+  "business.category.clothing": "Izimpahla nezicathulo",
+  "business.category.beauty": "Ubuhle, isalon ne-spa",
+  "business.category.health": "Impilo nezokwelapha",
+  "business.category.education": "Imfundo nezifundo",
+  "business.category.professional": "Amasevisi ochwepheshe",
+  "business.category.home": "Amasevisi asekhaya nokulungisa",
+  "business.category.auto": "Izimoto namabhayisikili",
+  "business.category.travel": "Uhambo namahhotela",
+  "business.category.events": "Imicimbi nokuthwebula izithombe",
+  "business.category.tech": "Amafoni, amakhompyutha nezinto zikagesi",
+  "business.category.other": "Elinye ibhizinisi",
+  "business.quick.title": "Izimpendulo ezisheshayo",
+  "business.quick.empty": "Azikho izimpendulo ezisheshayo okwamanje. Londoloza izimpendulo ozinikeza kakhulu, bese uthayipha / kunoma iyiphi ingxoxo ukuze uthumele eyodwa.",
+  "business.quick.add": "Impendulo esheshayo entsha",
+  "business.quick.edit": "Hlela impendulo esheshayo",
+  "business.quick.shortcut": "Isinqamuleli",
+  "business.quick.shortcutHint": "Izinhlamvu nezinombolo, azikho izikhala",
+  "business.quick.text": "Impendulo",
+  "business.quick.delete": "Susa impendulo esheshayo",
+  "business.quick.taken": "Enye impendulo esheshayo isivele inalesi sinqamuleli.",
+  "business.quick.limit": "Ungalondoloza izimpendulo ezisheshayo ezifika ku-{max}.",
+  "business.quick.defaultThanks": "Siyabonga ngomyalo wakho! Sizokwazisa ngokushesha lapho usulungile.",
+  "business.quick.defaultShortcut": "siyabonga",
+  "business.quick.saved": "Impendulo esheshayo ilondoloziwe",
+  "business.quick.deleted": "Impendulo esheshayo isusiwe",
+  "business.labels.title": "Amalebula",
+  "business.labels.hint": "Beka amalebula ezingxoxweni ngemenyu yengxoxo noma ulwazi lwayo, bese uhlunga ngawo kuzingxoxo.",
+  "business.labels.add": "Ilebula entsha",
+  "business.labels.edit": "Hlela ilebula",
+  "business.labels.name": "Igama lelebula",
+  "business.labels.color": "Umbala",
+  "business.labels.colorName": "Umbala {n}",
+  "business.labels.delete": "Susa ilebula",
+  "business.labels.deleteTitle": "Susa leli lebula?",
+  "business.labels.deleteBody": "Liyasuswa kuzo zonke izingxoxo eliphezu kwazo. Izingxoxo zihlala njengoba zinjalo.",
+  "business.labels.chats_one": "Ingxoxo engu-{count}",
+  "business.labels.chats_other": "Izingxoxo ezingu-{count}",
+  "business.labels.limit": "Ungaba namalebula afika ku-{max}.",
+  "business.labels.empty": "Awekho amalebula okwamanje.",
+  "business.labels.default.newCustomer": "Ikhasimende elisha",
+  "business.labels.default.newOrder": "Umyalo omusha",
+  "business.labels.default.pendingPayment": "Inkokhelo ilindile",
+  "business.labels.default.paid": "Kukhokhiwe",
+  "business.labels.default.orderComplete": "Umyalo ugcwalisiwe",
+  "business.items.title": "Ikhathalogi",
+  "business.items.empty": "Engeza okuthengisayo: isithombe, igama nentengo. Amakhasimende akubona kuphrofayela yakho, futhi ungathumela noma yimuphi umkhiqizo engxoxweni.",
+  "business.items.add": "Engeza umkhiqizo",
+  "business.items.edit": "Hlela umkhiqizo",
+  "business.items.count": "{count} kwangu-{max}",
+  "business.items.photos": "Izithombe",
+  "business.items.addPhoto": "Engeza isithombe",
+  "business.items.removePhoto": "Susa isithombe",
+  "business.items.photosHint": "Kufika ezithombeni ezingu-{max}. Esokuqala sibonakala ekhathalogi yakho.",
+  "business.items.name": "Igama",
+  "business.items.price": "Intengo",
+  "business.items.priceHint": "Shiya kungenalutho ukuze ungabonisi ntengo",
+  "business.items.currency": "Imali",
+  "business.items.description": "Incazelo",
+  "business.items.link": "Isixhumanisi",
+  "business.items.linkHint": "Ikhasi lewebhu lalo mkhiqizo, uma linalo",
+  "business.items.delete": "Susa ekhathalogi",
+  "business.items.deleteTitle": "Susa lo mkhiqizo?",
+  "business.items.deleteBody": "Uyasuswa ekhathalogi yakho. Amakhadi osuwathumele ahlala ezingxoxweni zawo.",
+  "business.items.saved": "Umkhiqizo ulondoloziwe",
+  "business.items.removed": "Umkhiqizo ususiwe",
+  "business.items.uploading": "Kwengezwa isithombe…",
+  "business.items.full": "Ikhathalogi yakho igcwele (imikhiqizo engu-{max}). Susa owodwa ukuze wengeze omunye.",
+  "business.items.photoFailed": "Leso sithombe asikwazanga ukwengezwa. Zama esinye.",
 };

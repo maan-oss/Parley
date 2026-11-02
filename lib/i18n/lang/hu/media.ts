@@ -19,6 +19,7 @@ export const hu: Translation<typeof en> = {
   "playVideo": "Videó lejátszása",
   "videoLength": "Videó · {length}",
   "tapToLoad": "Koppintson a betöltéshez",
+  "notContact": "Nincs a névjegyei között",
   "loadPhoto": "Fénykép betöltése",
   "loadPhotos_one": "{count} fénykép betöltése",
   "loadPhotos_other": "{count} fénykép betöltése",
@@ -236,7 +237,7 @@ export const hu: Translation<typeof en> = {
   "sticker.name.bubbleTea": "Bubble tea", // en
   "sticker.name.mango": "Mangó",
   "sticker.name.watermelon": "Görögdinnye",
-  "sticker.name.popcorn": "Popcorn", // en
+  "sticker.name.popcorn": "Pattogatott kukorica",
   "photo.profile": "Profilkép",
   "photo.group": "Csoportkép",
   "photo.channel": "Csatornakép",
@@ -328,8 +329,7 @@ export const hu: Translation<typeof en> = {
   "scan.filter.color": "Színes",
   "scan.filter.gray": "Szürkeárnyalat",
   "scan.send": "Küldés",
+  "scan.reading": "A szöveg olvasása…",
+  "scan.skipReading": "A szöveg olvasásának kihagyása",
   "viewer.playMotion": "Mozgás lejátszása",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

@@ -146,7 +146,7 @@ export const fi: Translation<typeof en> = {
   "compose.tooLongText": "Videopäivitys voi olla enintään {max} sekuntia. Valitse lyhyempi pätkä.",
   "compose.chooseAnother": "Valitse toinen video",
   "font.sans": "Selkeä",
-  "font.serif": "Serif", // en
+  "font.serif": "Päätteellinen",
   "font.hand": "Käsiala",
   "font.condensed": "Kapea",
   "font.mono": "Kirjoituskone",
@@ -246,75 +246,75 @@ export const fi: Translation<typeof en> = {
   "music.part": "Kappaleen toistettava osa",
   "music.dragNote": "Valitse toistettavat 15 sekuntia vetämällä kappaletta pitkin.",
   "music.another": "Valitse toinen",
-  "close.title": "Close friends", // en
-  "close.empty": "Choose who gets your close friends updates", // en
-  "close.edit": "Edit your close friends", // en
-  "close.editShort": "Edit", // en
-  "close.note": "When you share an update you can send it to your close friends only. They see a green ring on it, and nobody else gets it, whatever your status privacy says.", // en
-  "close.saved": "Close friends: {who}", // en
-  "close.cleared": "Your close friends list is empty", // en
-  "close.none": "No close friends yet", // en
-  "close.count_one": "{count} close friend", // en
-  "close.count_other": "{count} close friends", // en
-  "tile.closeLabel": "{label}, for close friends", // en
-  "share.whoTitle": "Who gets this update", // en
-  "share.rule": "My status privacy", // en
-  "share.note": "A close friends update goes only to the people on your list, even if your status privacy changes later, and shows a green ring.", // en
-  "schedule.button": "Schedule", // en
-  "schedule.set": "Shares {when}. Change the time", // en
+  "close.title": "Läheiset ystävät",
+  "close.empty": "Valitse, kuka saa läheisille ystäville tarkoitetut päivitykset",
+  "close.edit": "Muokkaa läheisiä ystäviänne",
+  "close.editShort": "Muokkaa",
+  "close.note": "Kun jaatte päivityksen, voitte lähettää sen vain läheisille ystävillenne. He näkevät siinä vihreän renkaan, eikä kukaan muu saa sitä, riippumatta tilan yksityisyysasetuksista.",
+  "close.saved": "Läheiset ystävät: {who}",
+  "close.cleared": "Läheisten ystävienne luettelo on tyhjä",
+  "close.none": "Ei vielä läheisiä ystäviä",
+  "close.count_one": "{count} läheinen ystävä",
+  "close.count_other": "{count} läheistä ystävää",
+  "tile.closeLabel": "{label}, läheisille ystäville",
+  "share.whoTitle": "Kuka saa tämän päivityksen",
+  "share.rule": "Tilan yksityisyysasetukseni",
+  "share.note": "Läheisten ystävien päivitys menee vain luettelossanne oleville, vaikka tilan yksityisyysasetukset myöhemmin muuttuisivat, ja siinä näkyy vihreä rengas.",
+  "schedule.button": "Ajasta",
+  "schedule.set": "Jaetaan {when}. Muuta aikaa",
   "schedule.shortWhen": "{day} {time}", // en
-  "schedule.clear": "Share now instead", // en
-  "schedule.title": "Schedule update", // en
-  "schedule.note": "The update is sealed on this device now, so Parley holds it without being able to read it. It’s shared at this time and lasts 24 hours from then. You can change or cancel it from My status.", // en
-  "schedule.confirm": "Schedule for {when}", // en
-  "schedule.shareLater": "Schedule update", // en
-  "schedule.booked": "Update scheduled for {when}", // en
-  "scheduled.title": "Scheduled", // en
-  "scheduled.hidden": "Scheduled on another device", // en
-  "scheduled.label": "Scheduled update: {what}, shares {when}", // en
-  "scheduled.closeLine": "Close friends · {what}", // en
-  "scheduled.edit": "Change the scheduled update", // en
-  "scheduled.cancel": "Cancel the scheduled update", // en
-  "scheduled.editTitle": "Scheduled update", // en
-  "scheduled.editNote": "It’s shared at the new time and lasts 24 hours from then.", // en
-  "scheduled.save": "Save for {when}", // en
-  "scheduled.shareNow": "Share now", // en
-  "scheduled.cancelShort": "Cancel it", // en
-  "scheduled.moved": "Update now shares {when}", // en
-  "scheduled.sharedNow": "Update shared", // en
-  "scheduled.cancelTitle": "Cancel this scheduled update?", // en
-  "scheduled.cancelBody": "It won’t be shared. Its photo or video is deleted from Parley’s server, and nobody it mentions gets a note.", // en
-  "scheduled.keep": "Keep it", // en
-  "scheduled.cancelConfirm": "Cancel update", // en
-  "scheduled.cancelled": "Scheduled update cancelled", // en
-  "scheduled.mentionNote": "Mention in your scheduled update", // en
-  "archive.title": "Archive", // en
-  "archive.open_one": "Archive, {count} update kept on this device", // en
-  "archive.open_other": "Archive, {count} updates kept on this device", // en
-  "archive.rowSub_one": "{count} update kept on this device", // en
-  "archive.rowSub_other": "{count} updates kept on this device", // en
-  "archive.onlyHere": "On this device only", // en
-  "archive.settings": "Archive settings", // en
-  "archive.offTitle": "The archive is off on this device", // en
-  "archive.offText": "New updates aren’t kept here. Turn on “Keep my updates in the archive on this device” to keep them.", // en
-  "archive.emptyTitle": "Nothing in your archive yet", // en
-  "archive.emptyText": "Your updates are kept here after they leave your status, on this device only.", // en
-  "archive.count_one": "{count} update", // en
-  "archive.count_other": "{count} updates", // en
+  "schedule.clear": "Jaa sen sijaan nyt",
+  "schedule.title": "Ajasta päivitys",
+  "schedule.note": "Päivitys salataan nyt tällä laitteella, joten Parley säilyttää sitä pystymättä lukemaan sitä. Se jaetaan tähän aikaan ja näkyy 24 tuntia siitä alkaen. Voitte muuttaa tai peruuttaa sen kohdassa Oma tila.",
+  "schedule.confirm": "Ajasta ajalle {when}",
+  "schedule.shareLater": "Ajasta päivitys",
+  "schedule.booked": "Päivitys ajastettu: {when}",
+  "scheduled.title": "Ajastetut",
+  "scheduled.hidden": "Ajastettu toisella laitteella",
+  "scheduled.label": "Ajastettu päivitys: {what}, jaetaan {when}",
+  "scheduled.closeLine": "Läheiset ystävät · {what}",
+  "scheduled.edit": "Muuta ajastettua päivitystä",
+  "scheduled.cancel": "Peruuta ajastettu päivitys",
+  "scheduled.editTitle": "Ajastettu päivitys",
+  "scheduled.editNote": "Se jaetaan uuteen aikaan ja näkyy 24 tuntia siitä alkaen.",
+  "scheduled.save": "Tallenna ajalle {when}",
+  "scheduled.shareNow": "Jaa nyt",
+  "scheduled.cancelShort": "Peruuta se",
+  "scheduled.moved": "Päivitys jaetaan nyt {when}",
+  "scheduled.sharedNow": "Päivitys jaettu",
+  "scheduled.cancelTitle": "Perutaanko tämä ajastettu päivitys?",
+  "scheduled.cancelBody": "Sitä ei jaeta. Sen kuva tai video poistetaan Parleyn palvelimelta, eikä kukaan mainituista saa ilmoitusta.",
+  "scheduled.keep": "Säilytä se",
+  "scheduled.cancelConfirm": "Peruuta päivitys",
+  "scheduled.cancelled": "Ajastettu päivitys peruttu",
+  "scheduled.mentionNote": "Maininta ajastetussa päivityksessänne",
+  "archive.title": "Arkisto",
+  "archive.open_one": "Arkisto, {count} päivitys tallennettu tälle laitteelle",
+  "archive.open_other": "Arkisto, {count} päivitystä tallennettu tälle laitteelle",
+  "archive.rowSub_one": "{count} päivitys tallennettu tälle laitteelle",
+  "archive.rowSub_other": "{count} päivitystä tallennettu tälle laitteelle",
+  "archive.onlyHere": "Vain tällä laitteella",
+  "archive.settings": "Arkiston asetukset",
+  "archive.offTitle": "Arkisto on pois päältä tällä laitteella",
+  "archive.offText": "Uusia päivityksiä ei tallenneta tänne. Ota käyttöön ”Tallenna päivitykseni arkistoon tälle laitteelle”, niin ne säilyvät.",
+  "archive.emptyTitle": "Arkistossanne ei ole vielä mitään",
+  "archive.emptyText": "Päivityksenne tallentuvat tänne sen jälkeen, kun ne poistuvat tilastanne, vain tälle laitteelle.",
+  "archive.count_one": "{count} päivitys",
+  "archive.count_other": "{count} päivitystä",
   "archive.tile": "{what}, {date}", // en
-  "archive.liveLabel": "{label}, still on your status", // en
-  "archive.viewer": "Archived update", // en
-  "archive.shareAgain": "Share again", // en
-  "archive.delete": "Delete from archive", // en
-  "archive.deleteTitle": "Delete from the archive?", // en
-  "archive.deleteBody": "It’s deleted from this device. If it’s still on your status, it stays there until it expires.", // en
-  "archive.gone": "That update isn’t in the archive on this device any more.", // en
-  "archive.setting": "Keep my updates in the archive on this device", // en
-  "archive.settingNote": "Your updates are kept on this device only, never on Parley’s server, so you can see them and share them again after they expire. Up to your latest {max}. Signing out of this browser clears them.", // en
-  "archive.clear": "Clear the archive on this device", // en
-  "archive.clearTitle": "Clear the archive?", // en
-  "archive.clearBody_one": "{count} update kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearBody_other": "{count} updates kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearConfirm": "Clear", // en
-  "archive.cleared": "Archive cleared", // en
+  "archive.liveLabel": "{label}, vielä tilassanne",
+  "archive.viewer": "Arkistoitu päivitys",
+  "archive.shareAgain": "Jaa uudelleen",
+  "archive.delete": "Poista arkistosta",
+  "archive.deleteTitle": "Poistetaanko arkistosta?",
+  "archive.deleteBody": "Se poistetaan tältä laitteelta. Jos se on vielä tilassanne, se pysyy siellä, kunnes vanhenee.",
+  "archive.gone": "Tätä päivitystä ei enää ole tämän laitteen arkistossa.",
+  "archive.setting": "Tallenna päivitykseni arkistoon tälle laitteelle",
+  "archive.settingNote": "Päivityksenne tallennetaan vain tälle laitteelle, ei koskaan Parleyn palvelimelle, joten voitte nähdä ne ja jakaa ne uudelleen niiden vanhettua. Enintään {max} viimeisintä. Uloskirjautuminen tästä selaimesta tyhjentää ne.",
+  "archive.clear": "Tyhjennä tämän laitteen arkisto",
+  "archive.clearTitle": "Tyhjennetäänkö arkisto?",
+  "archive.clearBody_one": "Tälle laitteelle tallennettu {count} päivitys poistetaan. Tilaanne ei muuteta.",
+  "archive.clearBody_other": "Tälle laitteelle tallennetut {count} päivitystä poistetaan. Tilaanne ei muuteta.",
+  "archive.clearConfirm": "Tyhjennä",
+  "archive.cleared": "Arkisto tyhjennetty",
 };

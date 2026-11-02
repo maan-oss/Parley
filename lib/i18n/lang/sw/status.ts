@@ -246,75 +246,75 @@ export const sw: Translation<typeof en> = {
   "music.part": "Sehemu ya wimbo inayochezwa",
   "music.dragNote": "Buruta kwenye wimbo ili uchague sekunde 15 zitakazochezwa.",
   "music.another": "Chagua mwingine",
-  "close.title": "Close friends", // en
-  "close.empty": "Choose who gets your close friends updates", // en
-  "close.edit": "Edit your close friends", // en
-  "close.editShort": "Edit", // en
-  "close.note": "When you share an update you can send it to your close friends only. They see a green ring on it, and nobody else gets it, whatever your status privacy says.", // en
-  "close.saved": "Close friends: {who}", // en
-  "close.cleared": "Your close friends list is empty", // en
-  "close.none": "No close friends yet", // en
-  "close.count_one": "{count} close friend", // en
-  "close.count_other": "{count} close friends", // en
-  "tile.closeLabel": "{label}, for close friends", // en
-  "share.whoTitle": "Who gets this update", // en
-  "share.rule": "My status privacy", // en
-  "share.note": "A close friends update goes only to the people on your list, even if your status privacy changes later, and shows a green ring.", // en
-  "schedule.button": "Schedule", // en
-  "schedule.set": "Shares {when}. Change the time", // en
+  "close.title": "Marafiki wa karibu",
+  "close.empty": "Chagua nani anapata masasisho yako ya marafiki wa karibu",
+  "close.edit": "Hariri marafiki wako wa karibu",
+  "close.editShort": "Hariri",
+  "close.note": "Unaposhiriki sasisho unaweza kulituma kwa marafiki wako wa karibu pekee. Wanaliona likiwa na duara la kijani, na hakuna mwingine anayelipata, bila kujali mipangilio ya faragha ya hali yako.",
+  "close.saved": "Marafiki wa karibu: {who}",
+  "close.cleared": "Orodha yako ya marafiki wa karibu ni tupu",
+  "close.none": "Bado huna marafiki wa karibu",
+  "close.count_one": "Rafiki wa karibu {count}",
+  "close.count_other": "Marafiki wa karibu {count}",
+  "tile.closeLabel": "{label}, kwa marafiki wa karibu",
+  "share.whoTitle": "Nani anapata sasisho hili",
+  "share.rule": "Faragha ya hali yangu",
+  "share.note": "Sasisho la marafiki wa karibu huenda kwa watu walio kwenye orodha yako pekee, hata faragha ya hali yako ikibadilika baadaye, na huonyesha duara la kijani.",
+  "schedule.button": "Panga",
+  "schedule.set": "Itashirikiwa {when}. Badilisha muda",
   "schedule.shortWhen": "{day} {time}", // en
-  "schedule.clear": "Share now instead", // en
-  "schedule.title": "Schedule update", // en
-  "schedule.note": "The update is sealed on this device now, so Parley holds it without being able to read it. It’s shared at this time and lasts 24 hours from then. You can change or cancel it from My status.", // en
-  "schedule.confirm": "Schedule for {when}", // en
-  "schedule.shareLater": "Schedule update", // en
-  "schedule.booked": "Update scheduled for {when}", // en
-  "scheduled.title": "Scheduled", // en
-  "scheduled.hidden": "Scheduled on another device", // en
-  "scheduled.label": "Scheduled update: {what}, shares {when}", // en
-  "scheduled.closeLine": "Close friends · {what}", // en
-  "scheduled.edit": "Change the scheduled update", // en
-  "scheduled.cancel": "Cancel the scheduled update", // en
-  "scheduled.editTitle": "Scheduled update", // en
-  "scheduled.editNote": "It’s shared at the new time and lasts 24 hours from then.", // en
-  "scheduled.save": "Save for {when}", // en
-  "scheduled.shareNow": "Share now", // en
-  "scheduled.cancelShort": "Cancel it", // en
-  "scheduled.moved": "Update now shares {when}", // en
-  "scheduled.sharedNow": "Update shared", // en
-  "scheduled.cancelTitle": "Cancel this scheduled update?", // en
-  "scheduled.cancelBody": "It won’t be shared. Its photo or video is deleted from Parley’s server, and nobody it mentions gets a note.", // en
-  "scheduled.keep": "Keep it", // en
-  "scheduled.cancelConfirm": "Cancel update", // en
-  "scheduled.cancelled": "Scheduled update cancelled", // en
-  "scheduled.mentionNote": "Mention in your scheduled update", // en
-  "archive.title": "Archive", // en
-  "archive.open_one": "Archive, {count} update kept on this device", // en
-  "archive.open_other": "Archive, {count} updates kept on this device", // en
-  "archive.rowSub_one": "{count} update kept on this device", // en
-  "archive.rowSub_other": "{count} updates kept on this device", // en
-  "archive.onlyHere": "On this device only", // en
-  "archive.settings": "Archive settings", // en
-  "archive.offTitle": "The archive is off on this device", // en
-  "archive.offText": "New updates aren’t kept here. Turn on “Keep my updates in the archive on this device” to keep them.", // en
-  "archive.emptyTitle": "Nothing in your archive yet", // en
-  "archive.emptyText": "Your updates are kept here after they leave your status, on this device only.", // en
-  "archive.count_one": "{count} update", // en
-  "archive.count_other": "{count} updates", // en
+  "schedule.clear": "Shiriki sasa badala yake",
+  "schedule.title": "Panga sasisho",
+  "schedule.note": "Sasisho hili sasa limesimbwa fiche kwenye kifaa hiki, kwa hivyo Parley inalishikilia bila kuweza kulisoma. Litashirikiwa wakati huu na litadumu saa 24 kuanzia hapo. Unaweza kulibadilisha au kulighairi kutoka Hali yangu.",
+  "schedule.confirm": "Panga kwa {when}",
+  "schedule.shareLater": "Panga sasisho",
+  "schedule.booked": "Sasisho limepangwa kwa {when}",
+  "scheduled.title": "Zilizopangwa",
+  "scheduled.hidden": "Imepangwa kwenye kifaa kingine",
+  "scheduled.label": "Sasisho lililopangwa: {what}, litashirikiwa {when}",
+  "scheduled.closeLine": "Marafiki wa karibu · {what}",
+  "scheduled.edit": "Badilisha sasisho lililopangwa",
+  "scheduled.cancel": "Ghairi sasisho lililopangwa",
+  "scheduled.editTitle": "Sasisho lililopangwa",
+  "scheduled.editNote": "Litashirikiwa kwa muda mpya na litadumu saa 24 kuanzia hapo.",
+  "scheduled.save": "Hifadhi kwa {when}",
+  "scheduled.shareNow": "Shiriki sasa",
+  "scheduled.cancelShort": "Lighairi",
+  "scheduled.moved": "Sasisho sasa litashirikiwa {when}",
+  "scheduled.sharedNow": "Sasisho limeshirikiwa",
+  "scheduled.cancelTitle": "Ughairi sasisho hili lililopangwa?",
+  "scheduled.cancelBody": "Halitashirikiwa. Picha au video yake inafutwa kwenye seva ya Parley, na hakuna mtu aliyetajwa atakayepata arifa.",
+  "scheduled.keep": "Liache",
+  "scheduled.cancelConfirm": "Ghairi sasisho",
+  "scheduled.cancelled": "Sasisho lililopangwa limeghairiwa",
+  "scheduled.mentionNote": "Kutajwa kwenye sasisho lako lililopangwa",
+  "archive.title": "Kumbukumbu",
+  "archive.open_one": "Kumbukumbu, sasisho {count} limehifadhiwa kwenye kifaa hiki",
+  "archive.open_other": "Kumbukumbu, masasisho {count} yamehifadhiwa kwenye kifaa hiki",
+  "archive.rowSub_one": "Sasisho {count} limehifadhiwa kwenye kifaa hiki",
+  "archive.rowSub_other": "Masasisho {count} yamehifadhiwa kwenye kifaa hiki",
+  "archive.onlyHere": "Kwenye kifaa hiki pekee",
+  "archive.settings": "Mipangilio ya kumbukumbu",
+  "archive.offTitle": "Kumbukumbu imezimwa kwenye kifaa hiki",
+  "archive.offText": "Masasisho mapya hayahifadhiwi hapa. Washa “Hifadhi masasisho yangu kwenye kumbukumbu kwenye kifaa hiki” ili yahifadhiwe.",
+  "archive.emptyTitle": "Bado hakuna kitu kwenye kumbukumbu yako",
+  "archive.emptyText": "Masasisho yako huhifadhiwa hapa baada ya kuondoka kwenye hali yako, kwenye kifaa hiki pekee.",
+  "archive.count_one": "Sasisho {count}",
+  "archive.count_other": "Masasisho {count}",
   "archive.tile": "{what}, {date}", // en
-  "archive.liveLabel": "{label}, still on your status", // en
-  "archive.viewer": "Archived update", // en
-  "archive.shareAgain": "Share again", // en
-  "archive.delete": "Delete from archive", // en
-  "archive.deleteTitle": "Delete from the archive?", // en
-  "archive.deleteBody": "It’s deleted from this device. If it’s still on your status, it stays there until it expires.", // en
-  "archive.gone": "That update isn’t in the archive on this device any more.", // en
-  "archive.setting": "Keep my updates in the archive on this device", // en
-  "archive.settingNote": "Your updates are kept on this device only, never on Parley’s server, so you can see them and share them again after they expire. Up to your latest {max}. Signing out of this browser clears them.", // en
-  "archive.clear": "Clear the archive on this device", // en
-  "archive.clearTitle": "Clear the archive?", // en
-  "archive.clearBody_one": "{count} update kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearBody_other": "{count} updates kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearConfirm": "Clear", // en
-  "archive.cleared": "Archive cleared", // en
+  "archive.liveLabel": "{label}, bado liko kwenye hali yako",
+  "archive.viewer": "Sasisho la kumbukumbu",
+  "archive.shareAgain": "Shiriki tena",
+  "archive.delete": "Futa kutoka kumbukumbu",
+  "archive.deleteTitle": "Ufute kutoka kumbukumbu?",
+  "archive.deleteBody": "Litafutwa kwenye kifaa hiki. Likiwa bado kwenye hali yako, litabaki huko hadi liishe muda.",
+  "archive.gone": "Sasisho hilo halimo tena kwenye kumbukumbu ya kifaa hiki.",
+  "archive.setting": "Hifadhi masasisho yangu kwenye kumbukumbu kwenye kifaa hiki",
+  "archive.settingNote": "Masasisho yako yanahifadhiwa kwenye kifaa hiki pekee, kamwe si kwenye seva ya Parley, ili uyaone na kuyashiriki tena baada ya muda wake kuisha. Hadi {max} ya hivi karibuni. Ukitoka kwenye kivinjari hiki, yanafutwa.",
+  "archive.clear": "Futa kumbukumbu kwenye kifaa hiki",
+  "archive.clearTitle": "Ufute kumbukumbu?",
+  "archive.clearBody_one": "Sasisho {count} lililohifadhiwa kwenye kifaa hiki litafutwa. Hali yako haibadiliki.",
+  "archive.clearBody_other": "Masasisho {count} yaliyohifadhiwa kwenye kifaa hiki yatafutwa. Hali yako haibadiliki.",
+  "archive.clearConfirm": "Futa",
+  "archive.cleared": "Kumbukumbu imefutwa",
 };

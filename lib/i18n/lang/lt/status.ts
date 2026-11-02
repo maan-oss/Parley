@@ -262,75 +262,85 @@ export const lt: Translation<typeof en> = {
   "music.part": "Dainos dalis, kuri grojama",
   "music.dragNote": "Vilkite išilgai dainos, kad pasirinktumėte 15 sekundžių, kurios grojamos.",
   "music.another": "Pasirinkti kitą",
-  "close.title": "Close friends", // en
-  "close.empty": "Choose who gets your close friends updates", // en
-  "close.edit": "Edit your close friends", // en
-  "close.editShort": "Edit", // en
-  "close.note": "When you share an update you can send it to your close friends only. They see a green ring on it, and nobody else gets it, whatever your status privacy says.", // en
-  "close.saved": "Close friends: {who}", // en
-  "close.cleared": "Your close friends list is empty", // en
-  "close.none": "No close friends yet", // en
-  "close.count_one": "{count} close friend", // en
-  "close.count_other": "{count} close friends", // en
-  "tile.closeLabel": "{label}, for close friends", // en
-  "share.whoTitle": "Who gets this update", // en
-  "share.rule": "My status privacy", // en
-  "share.note": "A close friends update goes only to the people on your list, even if your status privacy changes later, and shows a green ring.", // en
-  "schedule.button": "Schedule", // en
-  "schedule.set": "Shares {when}. Change the time", // en
+  "close.title": "Artimi draugai",
+  "close.empty": "Pasirinkite, kas gauna jūsų artimų draugų atnaujinimus",
+  "close.edit": "Redaguoti artimus draugus",
+  "close.editShort": "Redaguoti",
+  "close.note": "Dalindamiesi atnaujinimu galite jį išsiųsti tik artimiems draugams. Jie jame mato žalią žiedą, o niekas kitas jo negauna, kad ir ką sakytų jūsų būsenos privatumo nustatymai.",
+  "close.saved": "Artimi draugai: {who}",
+  "close.cleared": "Jūsų artimų draugų sąrašas tuščias",
+  "close.none": "Artimų draugų dar nėra",
+  "close.count_one": "{count} artimas draugas",
+  "close.count_other": "{count} artimų draugų",
+  "close.count_few": "{count} artimi draugai",
+  "close.count_many": "{count} artimo draugo",
+  "tile.closeLabel": "{label}, artimiems draugams",
+  "share.whoTitle": "Kas gauna šį atnaujinimą",
+  "share.rule": "Mano būsenos privatumas",
+  "share.note": "Artimų draugų atnaujinimas pasiekia tik sąraše esančius žmones, net jei vėliau pasikeistų jūsų būsenos privatumas, ir turi žalią žiedą.",
+  "schedule.button": "Suplanuoti",
+  "schedule.set": "Bus paskelbta {when}. Keisti laiką",
   "schedule.shortWhen": "{day} {time}", // en
-  "schedule.clear": "Share now instead", // en
-  "schedule.title": "Schedule update", // en
-  "schedule.note": "The update is sealed on this device now, so Parley holds it without being able to read it. It’s shared at this time and lasts 24 hours from then. You can change or cancel it from My status.", // en
-  "schedule.confirm": "Schedule for {when}", // en
-  "schedule.shareLater": "Schedule update", // en
-  "schedule.booked": "Update scheduled for {when}", // en
-  "scheduled.title": "Scheduled", // en
-  "scheduled.hidden": "Scheduled on another device", // en
-  "scheduled.label": "Scheduled update: {what}, shares {when}", // en
-  "scheduled.closeLine": "Close friends · {what}", // en
-  "scheduled.edit": "Change the scheduled update", // en
-  "scheduled.cancel": "Cancel the scheduled update", // en
-  "scheduled.editTitle": "Scheduled update", // en
-  "scheduled.editNote": "It’s shared at the new time and lasts 24 hours from then.", // en
-  "scheduled.save": "Save for {when}", // en
-  "scheduled.shareNow": "Share now", // en
-  "scheduled.cancelShort": "Cancel it", // en
-  "scheduled.moved": "Update now shares {when}", // en
-  "scheduled.sharedNow": "Update shared", // en
-  "scheduled.cancelTitle": "Cancel this scheduled update?", // en
-  "scheduled.cancelBody": "It won’t be shared. Its photo or video is deleted from Parley’s server, and nobody it mentions gets a note.", // en
-  "scheduled.keep": "Keep it", // en
-  "scheduled.cancelConfirm": "Cancel update", // en
-  "scheduled.cancelled": "Scheduled update cancelled", // en
-  "scheduled.mentionNote": "Mention in your scheduled update", // en
-  "archive.title": "Archive", // en
-  "archive.open_one": "Archive, {count} update kept on this device", // en
-  "archive.open_other": "Archive, {count} updates kept on this device", // en
-  "archive.rowSub_one": "{count} update kept on this device", // en
-  "archive.rowSub_other": "{count} updates kept on this device", // en
-  "archive.onlyHere": "On this device only", // en
-  "archive.settings": "Archive settings", // en
-  "archive.offTitle": "The archive is off on this device", // en
-  "archive.offText": "New updates aren’t kept here. Turn on “Keep my updates in the archive on this device” to keep them.", // en
-  "archive.emptyTitle": "Nothing in your archive yet", // en
-  "archive.emptyText": "Your updates are kept here after they leave your status, on this device only.", // en
-  "archive.count_one": "{count} update", // en
-  "archive.count_other": "{count} updates", // en
+  "schedule.clear": "Vietoj to paskelbti dabar",
+  "schedule.title": "Suplanuoti atnaujinimą",
+  "schedule.note": "Atnaujinimas dabar užšifruojamas šiame įrenginyje, todėl Parley jį saugo negalėdamas perskaityti. Jis paskelbiamas tuo laiku ir galioja 24 valandas. Galite jį pakeisti ar atšaukti skiltyje Mano būsena.",
+  "schedule.confirm": "Suplanuoti {when}",
+  "schedule.shareLater": "Suplanuoti atnaujinimą",
+  "schedule.booked": "Atnaujinimas suplanuotas {when}",
+  "scheduled.title": "Suplanuota",
+  "scheduled.hidden": "Suplanuota kitame įrenginyje",
+  "scheduled.label": "Suplanuotas atnaujinimas: {what}, bus paskelbtas {when}",
+  "scheduled.closeLine": "Artimi draugai · {what}",
+  "scheduled.edit": "Keisti suplanuotą atnaujinimą",
+  "scheduled.cancel": "Atšaukti suplanuotą atnaujinimą",
+  "scheduled.editTitle": "Suplanuotas atnaujinimas",
+  "scheduled.editNote": "Jis paskelbiamas naujuoju laiku ir galioja 24 valandas.",
+  "scheduled.save": "Išsaugoti {when}",
+  "scheduled.shareNow": "Paskelbti dabar",
+  "scheduled.cancelShort": "Atšaukti",
+  "scheduled.moved": "Atnaujinimas dabar bus paskelbtas {when}",
+  "scheduled.sharedNow": "Atnaujinimas paskelbtas",
+  "scheduled.cancelTitle": "Atšaukti šį suplanuotą atnaujinimą?",
+  "scheduled.cancelBody": "Jis nebus paskelbtas. Jo nuotrauka ar vaizdo įrašas bus ištrintas iš Parley serverio, o niekas, kas jame paminėtas, negaus pranešimo.",
+  "scheduled.keep": "Palikti",
+  "scheduled.cancelConfirm": "Atšaukti atnaujinimą",
+  "scheduled.cancelled": "Suplanuotas atnaujinimas atšauktas",
+  "scheduled.mentionNote": "Paminėjimas jūsų suplanuotame atnaujinime",
+  "archive.title": "Archyvas",
+  "archive.open_one": "Archyvas, šiame įrenginyje: {count} atnaujinimas",
+  "archive.open_other": "Archyvas, šiame įrenginyje: {count} atnaujinimų",
+  "archive.open_few": "Archyvas, šiame įrenginyje: {count} atnaujinimai",
+  "archive.open_many": "Archyvas, šiame įrenginyje: {count} atnaujinimo",
+  "archive.rowSub_one": "Šiame įrenginyje: {count} atnaujinimas",
+  "archive.rowSub_other": "Šiame įrenginyje: {count} atnaujinimų",
+  "archive.rowSub_few": "Šiame įrenginyje: {count} atnaujinimai",
+  "archive.rowSub_many": "Šiame įrenginyje: {count} atnaujinimo",
+  "archive.onlyHere": "Tik šiame įrenginyje",
+  "archive.settings": "Archyvo nustatymai",
+  "archive.offTitle": "Archyvas šiame įrenginyje išjungtas",
+  "archive.offText": "Nauji atnaujinimai čia nesaugomi. Įjunkite „Saugoti mano atnaujinimus šio įrenginio archyve“, kad jie būtų saugomi.",
+  "archive.emptyTitle": "Jūsų archyve dar nieko nėra",
+  "archive.emptyText": "Jūsų atnaujinimai čia saugomi po to, kai jie dingsta iš jūsų būsenos, tik šiame įrenginyje.",
+  "archive.count_one": "{count} atnaujinimas",
+  "archive.count_other": "{count} atnaujinimų",
+  "archive.count_few": "{count} atnaujinimai",
+  "archive.count_many": "{count} atnaujinimo",
   "archive.tile": "{what}, {date}", // en
-  "archive.liveLabel": "{label}, still on your status", // en
-  "archive.viewer": "Archived update", // en
-  "archive.shareAgain": "Share again", // en
-  "archive.delete": "Delete from archive", // en
-  "archive.deleteTitle": "Delete from the archive?", // en
-  "archive.deleteBody": "It’s deleted from this device. If it’s still on your status, it stays there until it expires.", // en
-  "archive.gone": "That update isn’t in the archive on this device any more.", // en
-  "archive.setting": "Keep my updates in the archive on this device", // en
-  "archive.settingNote": "Your updates are kept on this device only, never on Parley’s server, so you can see them and share them again after they expire. Up to your latest {max}. Signing out of this browser clears them.", // en
-  "archive.clear": "Clear the archive on this device", // en
-  "archive.clearTitle": "Clear the archive?", // en
-  "archive.clearBody_one": "{count} update kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearBody_other": "{count} updates kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearConfirm": "Clear", // en
-  "archive.cleared": "Archive cleared", // en
+  "archive.liveLabel": "{label}, vis dar jūsų būsenoje",
+  "archive.viewer": "Archyvuotas atnaujinimas",
+  "archive.shareAgain": "Paskelbti dar kartą",
+  "archive.delete": "Ištrinti iš archyvo",
+  "archive.deleteTitle": "Ištrinti iš archyvo?",
+  "archive.deleteBody": "Jis ištrinamas iš šio įrenginio. Jei jis vis dar jūsų būsenoje, ten išliks, kol nustos galioti.",
+  "archive.gone": "Šio atnaujinimo šio įrenginio archyve nebėra.",
+  "archive.setting": "Saugoti mano atnaujinimus šio įrenginio archyve",
+  "archive.settingNote": "Jūsų atnaujinimai saugomi tik šiame įrenginyje, niekada Parley serveryje, todėl galite juos matyti ir paskelbti dar kartą jiems nustojus galioti. Iki jūsų paskutinių {max}. Atsijungus nuo šios naršyklės jie išvalomi.",
+  "archive.clear": "Išvalyti šio įrenginio archyvą",
+  "archive.clearTitle": "Išvalyti archyvą?",
+  "archive.clearBody_one": "Bus ištrintas {count} šiame įrenginyje saugomas atnaujinimas. Jūsų būsena nesikeičia.",
+  "archive.clearBody_other": "Bus ištrinta {count} šiame įrenginyje saugomų atnaujinimų. Jūsų būsena nesikeičia.",
+  "archive.clearBody_few": "Bus ištrinti {count} šiame įrenginyje saugomi atnaujinimai. Jūsų būsena nesikeičia.",
+  "archive.clearBody_many": "Bus ištrinta {count} šiame įrenginyje saugomo atnaujinimo. Jūsų būsena nesikeičia.",
+  "archive.clearConfirm": "Išvalyti",
+  "archive.cleared": "Archyvas išvalytas",
 };

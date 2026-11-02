@@ -416,6 +416,10 @@ export const el: Translation<typeof en> = {
   "chats.voiceTranscriptsOn": "Τα φωνητικά μηνύματα αποστέλλονται με γραπτή εκδοχή.",
   "chats.voiceTranscriptsOff": "Τα φωνητικά μηνύματα αποστέλλονται χωρίς γραπτή εκδοχή.",
   "chats.voiceTranscriptsNote": "Το Chrome και το Edge στέλνουν τον ήχο στη δική τους υπηρεσία ομιλίας. Άλλα προγράμματα περιήγησης δεν στέλνουν κείμενο.",
+  "chats.voiceTranscriptsNoteLocal": "Τα φωνητικά σας μηνύματα μεταγράφονται σε αυτή τη συσκευή. Η ηχογράφηση δεν φεύγει από αυτήν.",
+  "chats.voiceTranscriptsNoteSoon": "Αυτό το πρόγραμμα περιήγησης μπορεί να μεταγράφει τα {language} σε αυτή τη συσκευή μόλις τα κατεβάσει, κάτι που ξεκινά με το επόμενο φωνητικό σας μήνυμα. Μέχρι τότε, η υπηρεσία ομιλίας του ακούει κάθε ηχογράφηση: το Chrome τη στέλνει στη Google και το Edge στη Microsoft.",
+  "chats.voiceTranscriptsNoteService": "Για να μεταγράψει ένα φωνητικό μήνυμα, η υπηρεσία ομιλίας αυτού του προγράμματος περιήγησης ακούει την ηχογράφηση: το Chrome τη στέλνει στη Google και το Edge στη Microsoft.",
+  "chats.voiceTranscriptsNoteNone": "Αυτό το πρόγραμμα περιήγησης δεν μπορεί να μεταγράψει φωνητικά μηνύματα, οπότε στέλνονται χωρίς κείμενο.",
   "chats.linkPreviewsNote": "Ο διακομιστής του Parley ανακτά κάθε σύνδεσμο μία φορά για να δημιουργήσει την κάρτα του.",
   "chats.history": "Ιστορικό",
   "chats.clearAll": "Εκκαθάριση όλων των συνομιλιών",
@@ -644,6 +648,30 @@ export const el: Translation<typeof en> = {
   "autoDownload.documentsSub": "Αποθηκεύονται σε αυτή τη συσκευή, ώστε να ανοίγουν αμέσως",
   "autoDownload.note": "Τα δικά σας πολυμέσα εμφανίζονται πάντα. Οι υπολογιστές θεωρούνται πάντα Wi-Fi.",
   "autoDownload.sheetNote": "Ό,τι είναι επιλεγμένο κατεβαίνει από μόνο του σε αυτό το δίκτυο. Τα υπόλοιπα περιμένουν ένα πάτημα.",
+  "autoDownload.roaming": "Σε περιαγωγή",
+  "autoDownload.roamingNote": "Ό,τι είναι επιλεγμένο κατεβαίνει μόνο του όταν το τηλέφωνό σας βρίσκεται σε περιαγωγή. Οτιδήποτε άλλο περιμένει πάτημα.",
+  "autoDownload.roamingUnknown": "Ό,τι είναι επιλεγμένο κατεβαίνει μόνο του όταν το τηλέφωνό σας βρίσκεται σε περιαγωγή. Αυτή η συσκευή δεν μπορεί να καταλάβει πότε βρίσκεται σε περιαγωγή, οπότε στα δεδομένα κινητής ακολουθεί τη λίστα για τα δεδομένα κινητής. Η εφαρμογή Android μπορεί.",
+  "autoDownload.strangers": "Από άτομα που δεν είναι στις επαφές σας",
+  "autoDownload.strangersOn": "Μόνο όταν πατάτε",
+  "autoDownload.strangersOff": "Όπως ορίζουν οι παραπάνω λίστες",
+  "autoDownload.strangersSwitch": "Μόνο όταν πατάτε, από άτομα που δεν είναι στις επαφές σας",
+  "cleanup.title": "Αφαίρεση παλιών πολυμέσων από αυτή τη συσκευή",
+  "cleanup.off": "Ανενεργό",
+  "cleanup.30d": "Μετά από 30 ημέρες",
+  "cleanup.90d": "Μετά από 90 ημέρες",
+  "cleanup.1y": "Μετά από 1 έτος",
+  "cleanup.offSub": "Τα πολυμέσα μένουν σε αυτή τη συσκευή μέχρι να τα διαγράψετε",
+  "cleanup.30dSub": "Για τηλέφωνο με λίγο χώρο",
+  "cleanup.90dSub": "Κρατά περίπου τους τελευταίους τρεις μήνες",
+  "cleanup.1ySub": "Κρατά περίπου το τελευταίο έτος",
+  "cleanup.note": "Τα πολυμέσα που κρατά αυτή η συσκευή για περισσότερο αφαιρούνται όταν ανοίγει το Parley και μία φορά την ημέρα. Τα μηνύματα με αστέρι, τα αποθηκευμένα αρχεία σας και οι φωτογραφίες θέματος συνομιλίας διατηρούνται. Αφαιρείται μόνο το αντίγραφο σε αυτή τη συσκευή: το μήνυμα μένει και τα πολυμέσα του κατεβαίνουν ξανά όταν το ανοίξετε.",
+  "cleanup.pending": "Εκτελείται όταν ανοίγει το Parley και μία φορά την ημέρα μετά.",
+  "cleanup.last_one": "Τελευταία εκτέλεση {when}: αφαιρέθηκε {count} αρχείο, ελευθερώθηκαν {size}.",
+  "cleanup.last_other": "Τελευταία εκτέλεση {when}: αφαιρέθηκαν {count} αρχεία, ελευθερώθηκαν {size}.",
+  "cleanup.lastNone": "Τελευταία εκτέλεση {when}: τίποτα δεν ήταν αρκετά παλιό για αφαίρεση.",
+  "cleanup.done_one": "Αφαιρέθηκε {count} παλιό αρχείο από αυτή τη συσκευή, ελευθερώθηκαν {size}",
+  "cleanup.done_other": "Αφαιρέθηκαν {count} παλιά αρχεία από αυτή τη συσκευή, ελευθερώθηκαν {size}",
+  "cleanup.doneNone": "Τίποτα σε αυτή τη συσκευή δεν είναι ακόμη αρκετά παλιό για αφαίρεση",
   "quality.title": "Ποιότητα μεταφόρτωσης πολυμέσων",
   "quality.row": "Φωτογραφίες και βίντεο",
   "quality.standard": "Τυπική ποιότητα",
@@ -688,11 +716,45 @@ export const el: Translation<typeof en> = {
   "manage.chatEmpty": "Τίποτα από αυτή τη συνομιλία δεν βρίσκεται σε αυτή τη συσκευή",
   "manage.back": "Πίσω στη Διαχείριση αποθηκευτικού χώρου",
   "manage.file": "Αρχείο",
+  "manage.legendPhotos": "Φωτογραφίες",
+  "manage.legendVideos": "Βίντεο",
+  "manage.legendAudio": "Ήχος",
+  "manage.legendDocuments": "Έγγραφα",
+  "manage.legendOtherMedia": "Άλλα πολυμέσα",
+  "manage.kindValue": "{kind} {size}", // en
+  "manage.barKinds": "Χώρος αποθήκευσης που δίνει αυτό το πρόγραμμα περιήγησης στο Parley. Πολυμέσα: {kinds}. Άλλα δεδομένα: {other}. Ελεύθερος: {free}.",
+  "manage.biggest": "Τα μεγαλύτερα αρχεία",
+  "manage.biggestSub": "Τα πάντα σε αυτή τη συσκευή, από το μεγαλύτερο, με τη συνομιλία και την ημερομηνία τους",
+  "manage.rowLabel": "{name}, {place}, {date}, {size}", // en
+  "manage.showMore_one": "Εμφάνιση {count} ακόμη",
+  "manage.showMore_other": "Εμφάνιση {count} ακόμη",
+  "manage.dupes": "Διπλότυπα",
+  "manage.dupesChecking": "Αναζήτηση αντιγράφων…",
+  "manage.dupesCheckingCount_one": "Σύγκριση {count} αρχείου…",
+  "manage.dupesCheckingCount_other": "Σύγκριση {count} αρχείων…",
+  "manage.dupesNone": "Δεν βρέθηκαν",
+  "manage.dupesFound_one": "{count} επιπλέον αντίγραφο · {size} προς απελευθέρωση",
+  "manage.dupesFound_other": "{count} επιπλέον αντίγραφα · {size} προς απελευθέρωση",
+  "manage.dupesFree": "{size} προς απελευθέρωση",
+  "manage.dupesSub_one": "{count} επιπλέον αντίγραφο ενός αρχείου που φυλάσσεται εδώ",
+  "manage.dupesSub_other": "{count} επιπλέον αντίγραφα αρχείων που φυλάσσονται εδώ",
+  "manage.dupesAll": "Διατήρηση ενός από το καθένα",
+  "manage.dupesAllBody": "Ένα αντίγραφο από κάθε αρχείο μένει σε αυτή τη συσκευή. Τα υπόλοιπα φεύγουν: τα μηνύματά τους μένουν και κατεβαίνουν ξανά όταν τα ανοίξετε.",
+  "manage.copies_one": "{count} αντίγραφο · {size}",
+  "manage.copies_other": "{count} αντίγραφα · {size} το καθένα",
+  "manage.frees": "Ελευθερώνει {size}",
+  "manage.keep": "Διατήρηση",
+  "manage.keepWhich": "Ποιο αντίγραφο να διατηρηθεί",
+  "manage.keepThis": "Διατήρηση αυτού του αντιγράφου: {name}, {place}, {date}",
+  "manage.keepOne": "Διατήρηση ενός, διαγραφή των υπολοίπων",
+  "manage.dupesEmptyTitle": "Δεν υπάρχουν διπλότυπα σε αυτή τη συσκευή",
+  "manage.dupesEmptyText": "Όταν το ίδιο αρχείο φυλάσσεται εδώ δύο φορές, επειδή στάλθηκε σε δύο συνομιλίες ή στάλθηκε ξανά, εμφανίζεται εδώ.",
+  "manage.dupesNote": "Τα αντίγραφα εντοπίζονται από το περιεχόμενό τους, όχι από τα ονόματά τους, και μόνο ανάμεσα σε αρχεία που βρίσκονται ολόκληρα σε αυτή τη συσκευή. Τα αντίγραφα που διαγράφετε μένουν στις συνομιλίες τους και κατεβαίνουν ξανά όταν τα ανοίξετε.",
   "section.payments": "Πληρωμές",
   "home.paymentsSub": "Το UPI ID σας για αιτήματα πληρωμής",
   "payments.yourId": "Το UPI ID σας",
   "payments.idLabel": "UPI ID", // en
-  "payments.idPlaceholder": "yourname@bank", // en
+  "payments.idPlaceholder": "onomasas@trapeza",
   "payments.idInvalid": "Εισαγάγετε ένα UPI ID, όπως name@bank.",
   "payments.nameLabel": "Όνομα που εμφανίζεται στους πληρωτές",
   "payments.sealedNote": "Κρυπτογραφημένο μόνο για τις δικές σας συσκευές. Οι άλλοι το βλέπουν μόνο στις κάρτες πληρωμής που τους στέλνετε.",
@@ -742,17 +804,21 @@ export const el: Translation<typeof en> = {
   "security.notify": "Ειδοποιήσεις ασφαλείας",
   "appearance.themeAuto": "Αυτόματο",
   "appearance.themeNote": "Το Αυτόματο ακολουθεί τη ρύθμιση φωτεινού ή σκούρου θέματος του τηλεφώνου σας.",
-  "appearance.schedule": "On a schedule", // en
-  "appearance.scheduleSub": "Dark from {from} to {to}", // en
-  "appearance.scheduleOff": "Follows your phone", // en
-  "appearance.darkHours": "Dark between", // en
-  "appearance.darkFrom": "From", // en
+  "appearance.schedule": "Με πρόγραμμα",
+  "appearance.scheduleSub": "Σκοτεινό από {from} έως {to}",
+  "appearance.scheduleOff": "Ακολουθεί το τηλέφωνό σας",
+  "appearance.darkHours": "Σκοτεινό μεταξύ",
+  "appearance.darkFrom": "Από",
   "appearance.darkTo": "To", // en
-  "appearance.black": "Pure black", // en
-  "appearance.blackSub": "True black at night, easier on OLED screens", // en
+  "appearance.black": "Αμιγώς μαύρο",
+  "appearance.blackSub": "Πραγματικό μαύρο τη νύχτα, πιο ήπιο για οθόνες OLED",
   "security.notifyOn": "Λάβετε ειδοποίηση στις άλλες συσκευές σας όταν ο λογαριασμός σας συνδεθεί κάπου νέα.",
   "security.alertTitle": "Νέα σύνδεση στον λογαριασμό σας",
   "security.alertBody": "{device}. Αν δεν ήσασταν εσείς, αποσυνδέστε την από τις Ρυθμίσεις → Συνδεδεμένες συσκευές.",
+  "security.directoryTitle": "Στον λογαριασμό σας αναφέρεται ένα κλειδί που δεν γνωρίζετε",
+  "security.directoryBody": "Ο κατάλογος κλειδιών του Parley αναφέρει για τον λογαριασμό σας ένα κλειδί που δεν ανήκει σε καμία από τις συσκευές σας. Ελέγξτε τις Ρυθμίσεις → Συνδεδεμένες συσκευές και αποσυνδέστε όσες δεν αναγνωρίζετε.",
+  "security.directoryCheckTitle": "Δεν ήταν δυνατή η επιβεβαίωση των κλειδιών του λογαριασμού σας",
+  "security.directoryCheckBody": "Ο κατάλογος κλειδιών του Parley έδειξε σε αυτή τη συσκευή κάτι που δεν βγάζει νόημα. Συγκρίνετε αριθμούς ασφαλείας αυτοπροσώπως προτού μοιραστείτε οτιδήποτε ιδιωτικό.",
   "strict.group": "Αυστηρή λειτουργία",
   "strict.title": "Αυστηρή λειτουργία",
   "strict.sub": "The tightest privacy and security, in one switch",
@@ -770,381 +836,315 @@ export const el: Translation<typeof en> = {
   "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address",
   "strict.lineLinks": "No link previews, so no page is opened for a link",
   "strict.lineAlerts": "Οι ειδοποιήσεις ασφαλείας παραμένουν ενεργές",
+  "strict.lineMedia": "Τα πολυμέσα από αγνώστους περιμένουν μέχρι να τα πατήσετε",
   "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
   "strict.turnOn": "Ενεργοποίηση",
   "strict.turnedOn": "Η αυστηρή λειτουργία είναι ενεργή",
   "strict.turnedOff": "Η αυστηρή λειτουργία είναι απενεργοποιημένη. Οι ρυθμίσεις σας επανήλθαν όπως ήταν.",
-  "security.directoryTitle": "A key you don’t know is listed for your account", // en
-  "security.directoryBody": "Parley’s key directory lists a key for your account that isn’t one of your devices. Check Settings → Linked devices and sign out any you don’t recognise.", // en
-  "security.directoryCheckTitle": "Your account’s keys couldn’t be confirmed", // en
-  "security.directoryCheckBody": "Parley’s key directory showed this device something that doesn’t add up. Compare safety numbers in person before you share anything private.", // en
-  "section.family": "Family", // en
-  "home.familySub": "Supervise a teen’s account, or join a family", // en
-  "home.familySupervising": "Supervising {name}", // en
-  "home.familySupervisingMany_one": "Supervising {count} account", // en
-  "home.familySupervisingMany_other": "Supervising {count} accounts", // en
-  "home.familySupervisedBy": "Supervised by {name}", // en
-  "home.familyWaiting": "Waiting for {name} to confirm", // en
-  "family.alertTitle": "Family", // en
-  "family.intro.title": "Family supervision", // en
-  "family.intro.text": "A parent or carer can choose who reaches a teen on Parley. Messages stay end-to-end encrypted: nobody in the family can read them, and neither can Parley.", // en
-  "family.start.group": "Get started", // en
-  "family.start.supervise": "Supervise a teen’s account", // en
-  "family.start.superviseSub": "Show a code for your teen to enter on their phone", // en
-  "family.start.join": "Join a family", // en
-  "family.start.joinSub": "Enter the code from your parent or carer", // en
-  "family.sees.title": "What a parent sees", // en
-  "family.sees.groups": "When the teen joins or leaves a group, and how many people are in it", // en
-  "family.sees.size": "When a group the teen is in reaches 30, 100 or 250 people", // en
-  "family.sees.requests": "When the teen gets a message request, but not who it’s from", // en
-  "family.sees.approve": "Who wants to message the teen or add them to a group, if the parent chose to say yes or no to those", // en
-  "family.never.title": "What a parent never sees", // en
-  "family.never.messages": "Messages, photos, voice notes, calls or status updates", // en
-  "family.never.who": "Who the teen talks to", // en
-  "family.never.groups": "Group names, or who is in them", // en
-  "family.never.note": "Parley can’t read messages either: they’re end-to-end encrypted. Every alert the parent gets also shows to the teen, in their chat with each other.", // en
-  "family.code.title": "Supervise a teen’s account", // en
-  "family.code.making": "Making a code…", // en
-  "family.code.label": "Family code {digits}", // en
-  "family.code.qr": "QR code for joining {name}’s family", // en
-  "family.code.orType": "Or type this code on their phone", // en
-  "family.code.until": "Works until {time}", // en
-  "family.code.step1": "On your teen’s phone, open Parley and go to Settings → Family.", // en
-  "family.code.step2": "Tap Join a family, then scan this code or type the six digits.", // en
-  "family.code.step3": "They see your name and exactly what you can see, and say yes. Then you confirm here.", // en
-  "family.code.expiredTitle": "This code has run out", // en
-  "family.code.expiredText": "Codes work for 15 minutes. Make a new one when your teen is ready.", // en
-  "family.code.new": "New code", // en
-  "family.code.failed": "Couldn’t make a code", // en
-  "family.confirm.title": "{name} entered your code", // en
-  "family.confirm.text": "Confirm only if this is your teen’s account. Next you choose who can reach them.", // en
-  "family.confirm.yes": "Confirm", // en
-  "family.confirm.no": "Not my teen", // en
-  "family.confirm.done": "You now supervise {name}’s account", // en
-  "family.confirm.declined": "Done. {name} isn’t linked to you.", // en
-  "family.join.title": "Join a family", // en
-  "family.join.enter": "Enter the six-digit code from your parent or carer.", // en
-  "family.join.codeLabel": "Family code", // en
-  "family.join.continue": "Continue", // en
-  "family.join.scan": "Scan their code", // en
-  "family.join.type": "Type the code instead", // en
-  "family.join.pointCamera": "Point your camera at the code on their phone", // en
-  "family.join.who": "{name} will supervise your account", // en
-  "family.join.can": "{name} will be able to", // en
-  "family.join.canRules": "Choose who can message you and who can add you to groups", // en
-  "family.join.canApps": "Turn channels and Meet people on or off, and set quiet hours", // en
-  "family.join.canAlerts": "Get the alerts below. You’ll see each one too.", // en
-  "family.join.cant": "{name} won’t be able to read your messages or see who you talk to.", // en
-  "family.join.leave": "You can ask to end it at any time. It ends 7 days later, or sooner if {name} agrees.", // en
-  "family.join.yes": "Join", // en
-  "family.join.joining": "Joining…", // en
-  "family.join.sent": "Now {name} confirms on their phone", // en
-  "family.join.back": "Use another code", // en
-  "family.pending.title": "Waiting for {name}", // en
-  "family.pending.text": "{name} confirms on their phone. Nothing changes until they do.", // en
-  "family.pending.cancel": "Cancel", // en
-  "family.pending.cancelled": "Cancelled. You’re not in a family.", // en
-  "family.teen.title": "Your account is supervised by {name}", // en
-  "family.teen.since": "Since {date}", // en
-  "family.teen.setTitle": "What {name} has set", // en
-  "family.teen.messages": "Who can message you", // en
-  "family.teen.groups": "Who can add you to groups", // en
-  "family.teen.channels": "Channels", // en
-  "family.teen.meet": "Meet people", // en
-  "family.teen.profile": "Who sees your status, photo, about and last seen", // en
-  "family.teen.quiet": "Quiet hours", // en
-  "family.teen.media": "Media from people who aren’t your contacts", // en
-  "family.teen.mediaValue": "Waits for you to tap it", // en
-  "family.teen.lockedNote": "These stay as {name} set them while you’re supervised. Ask them if you’d like one changed.", // en
-  "family.teen.messagesContacts": "Your contacts", // en
-  "family.teen.messagesApprove": "Your contacts, and people {name} says yes to", // en
-  "family.teen.groupsContacts": "Your contacts", // en
-  "family.teen.groupsApprove": "Only with {name}’s yes", // en
-  "family.teen.groupsNobody": "Nobody. Invite links still work.", // en
-  "family.teen.profileContacts": "Your contacts", // en
-  "family.teen.profileNobody": "Nobody", // en
-  "family.teen.sees.title": "What {name} sees", // en
-  "family.teen.sees.groups": "When you join or leave a group, and how many people are in it", // en
-  "family.teen.sees.size": "When a group you’re in reaches 30, 100 or 250 people", // en
-  "family.teen.sees.requests": "When you get a message request, but not who it’s from", // en
-  "family.teen.sees.approve": "Who wants to message you or add you to a group, so they can say yes or no", // en
-  "family.teen.never.title": "What {name} never sees", // en
-  "family.teen.never.messages": "Your messages, photos, voice notes, calls or status updates", // en
-  "family.teen.never.who": "Who you talk to", // en
-  "family.teen.never.groups": "Group names, or who is in them", // en
-  "family.teen.never.note": "Parley can’t read your messages either. Every alert {name} gets also shows to you, in your chat with them.", // en
-  "family.teen.askEnd": "Ask to end supervision", // en
-  "family.teen.askEndSub": "{name} is told. It ends after 7 days, or sooner if they agree.", // en
-  "family.teen.askEndTitle": "Ask to end supervision?", // en
-  "family.teen.askEndBody": "{name} will be told. Supervision ends on {date}, or sooner if they agree. You can change your mind until then.", // en
-  "family.teen.askEndAction": "Ask to end", // en
-  "family.teen.asked": "{name} was told", // en
-  "family.teen.ending": "Supervision ends on {date}", // en
-  "family.teen.endingSub": "Or sooner, if {name} agrees.", // en
-  "family.teen.keep": "Keep supervision", // en
-  "family.teen.kept": "Supervision stays on. {name} was told.", // en
+  "section.family": "Οικογένεια",
+  "home.familySub": "Επίβλεψη λογαριασμού εφήβου ή συμμετοχή σε οικογένεια",
+  "home.familySupervising": "Επιβλέπετε τον/την {name}",
+  "home.familySupervisingMany_one": "Επιβλέπετε {count} λογαριασμό",
+  "home.familySupervisingMany_other": "Επιβλέπετε {count} λογαριασμούς",
+  "home.familySupervisedBy": "Υπό την επίβλεψη του/της {name}",
+  "home.familyWaiting": "Αναμονή επιβεβαίωσης από τον/την {name}",
+  "family.alertTitle": "Οικογένεια",
+  "family.intro.title": "Επίβλεψη οικογένειας",
+  "family.intro.text": "Ένας γονέας ή κηδεμόνας μπορεί να επιλέγει ποιοι επικοινωνούν με έναν έφηβο στο Parley. Τα μηνύματα παραμένουν κρυπτογραφημένα από άκρο σε άκρο: κανείς στην οικογένεια δεν μπορεί να τα διαβάσει, ούτε το Parley.",
+  "family.start.group": "Ξεκινήστε",
+  "family.start.supervise": "Επίβλεψη λογαριασμού εφήβου",
+  "family.start.superviseSub": "Εμφανίστε έναν κωδικό για να τον εισαγάγει ο έφηβος στο τηλέφωνό του",
+  "family.start.join": "Συμμετοχή σε οικογένεια",
+  "family.start.joinSub": "Εισαγάγετε τον κωδικό από τον γονέα ή κηδεμόνα σας",
+  "family.sees.title": "Τι βλέπει ο γονέας",
+  "family.sees.groups": "Πότε ο έφηβος μπαίνει ή φεύγει από μια ομάδα και πόσα άτομα έχει",
+  "family.sees.size": "Πότε μια ομάδα στην οποία συμμετέχει ο έφηβος φτάνει τα 30, 100 ή 250 άτομα",
+  "family.sees.requests": "Πότε ο έφηβος λαμβάνει αίτημα μηνύματος, αλλά όχι από ποιον",
+  "family.sees.approve": "Ποιος θέλει να στείλει μήνυμα στον έφηβο ή να τον προσθέσει σε ομάδα, αν ο γονέας επέλεξε να απαντά ναι ή όχι σε αυτά",
+  "family.never.title": "Τι δεν βλέπει ποτέ ο γονέας",
+  "family.never.messages": "Μηνύματα, φωτογραφίες, φωνητικά, κλήσεις ή ενημερώσεις κατάστασης",
+  "family.never.who": "Με ποιους μιλά ο έφηβος",
+  "family.never.groups": "Ονόματα ομάδων ή ποιοι συμμετέχουν σε αυτές",
+  "family.never.note": "Ούτε το Parley μπορεί να διαβάσει τα μηνύματα: είναι κρυπτογραφημένα από άκρο σε άκρο. Κάθε ειδοποίηση που λαμβάνει ο γονέας εμφανίζεται και στον έφηβο, στη συνομιλία τους μεταξύ τους.",
+  "family.code.title": "Επίβλεψη λογαριασμού εφήβου",
+  "family.code.making": "Δημιουργία κωδικού…",
+  "family.code.label": "Κωδικός οικογένειας {digits}",
+  "family.code.qr": "Κωδικός QR για συμμετοχή στην οικογένεια του/της {name}",
+  "family.code.orType": "Ή πληκτρολογήστε αυτόν τον κωδικό στο τηλέφωνό του",
+  "family.code.until": "Ισχύει έως {time}",
+  "family.code.step1": "Στο τηλέφωνο του εφήβου, ανοίξτε το Parley και πηγαίνετε στις Ρυθμίσεις → Οικογένεια.",
+  "family.code.step2": "Πατήστε «Συμμετοχή σε οικογένεια» και σαρώστε αυτόν τον κωδικό ή πληκτρολογήστε τα έξι ψηφία.",
+  "family.code.step3": "Ο έφηβος βλέπει το όνομά σας και ακριβώς τι μπορείτε να δείτε και απαντά ναι. Μετά επιβεβαιώνετε εδώ.",
+  "family.code.expiredTitle": "Ο κωδικός έχει λήξει",
+  "family.code.expiredText": "Οι κωδικοί ισχύουν για 15 λεπτά. Δημιουργήστε νέο όταν είναι έτοιμος ο έφηβος.",
+  "family.code.new": "Νέος κωδικός",
+  "family.code.failed": "Ο κωδικός δεν δημιουργήθηκε",
+  "family.confirm.title": "Ο/Η {name} εισήγαγε τον κωδικό σας",
+  "family.confirm.text": "Επιβεβαιώστε μόνο αν αυτός είναι ο λογαριασμός του εφήβου σας. Στη συνέχεια επιλέγετε ποιοι μπορούν να επικοινωνούν μαζί του.",
+  "family.confirm.yes": "Επιβεβαίωση",
+  "family.confirm.no": "Δεν είναι ο έφηβός μου",
+  "family.confirm.done": "Επιβλέπετε πλέον τον λογαριασμό του/της {name}",
+  "family.confirm.declined": "Έγινε. Ο/Η {name} δεν είναι συνδεδεμένος/η με εσάς.",
+  "family.join.title": "Συμμετοχή σε οικογένεια",
+  "family.join.enter": "Εισαγάγετε τον εξαψήφιο κωδικό από τον γονέα ή κηδεμόνα σας.",
+  "family.join.codeLabel": "Κωδικός οικογένειας",
+  "family.join.continue": "Συνέχεια",
+  "family.join.scan": "Σάρωση του κωδικού τους",
+  "family.join.type": "Πληκτρολόγηση του κωδικού",
+  "family.join.pointCamera": "Στρέψτε την κάμερα στον κωδικό στο τηλέφωνό τους",
+  "family.join.who": "Ο/Η {name} θα επιβλέπει τον λογαριασμό σας",
+  "family.join.can": "Ο/Η {name} θα μπορεί",
+  "family.join.canRules": "Να επιλέγει ποιοι μπορούν να σας στέλνουν μηνύματα και ποιοι να σας προσθέτουν σε ομάδες",
+  "family.join.canApps": "Να ενεργοποιεί ή να απενεργοποιεί τα κανάλια και τη λειτουργία «Γνωρίστε ανθρώπους» και να ορίζει ώρες ησυχίας",
+  "family.join.canAlerts": "Να λαμβάνει τις παρακάτω ειδοποιήσεις. Θα τις βλέπετε κι εσείς.",
+  "family.join.cant": "Ο/Η {name} δεν θα μπορεί να διαβάσει τα μηνύματά σας ούτε να δει με ποιους μιλάτε.",
+  "family.join.leave": "Μπορείτε να ζητήσετε τη λήξη ανά πάσα στιγμή. Λήγει 7 ημέρες αργότερα ή νωρίτερα, αν συμφωνήσει ο/η {name}.",
+  "family.join.yes": "Συμμετοχή",
+  "family.join.joining": "Γίνεται συμμετοχή…",
+  "family.join.sent": "Τώρα επιβεβαιώνει ο/η {name} στο τηλέφωνό του/της",
+  "family.join.back": "Χρήση άλλου κωδικού",
+  "family.pending.title": "Αναμονή για τον/την {name}",
+  "family.pending.text": "Ο/Η {name} επιβεβαιώνει στο τηλέφωνό του/της. Τίποτα δεν αλλάζει μέχρι να το κάνει.",
+  "family.pending.cancel": "Ακύρωση",
+  "family.pending.cancelled": "Ακυρώθηκε. Δεν είστε σε οικογένεια.",
+  "family.teen.title": "Ο λογαριασμός σας επιβλέπεται από τον/την {name}",
+  "family.teen.since": "Από {date}",
+  "family.teen.setTitle": "Τι έχει ορίσει ο/η {name}",
+  "family.teen.messages": "Ποιοι μπορούν να σας στέλνουν μηνύματα",
+  "family.teen.groups": "Ποιοι μπορούν να σας προσθέτουν σε ομάδες",
+  "family.teen.channels": "Κανάλια",
+  "family.teen.meet": "Γνωρίστε ανθρώπους",
+  "family.teen.profile": "Ποιοι βλέπουν την κατάσταση, τη φωτογραφία, το «Σχετικά» και την τελευταία σας εμφάνιση",
+  "family.teen.quiet": "Ώρες ησυχίας",
+  "family.teen.media": "Πολυμέσα από άτομα που δεν είναι στις επαφές σας",
+  "family.teen.mediaValue": "Περιμένουν πάτημα",
+  "family.teen.lockedNote": "Αυτά μένουν όπως τα όρισε ο/η {name} όσο επιβλέπεστε. Ρωτήστε τον/την αν θέλετε να αλλάξει κάποιο.",
+  "family.teen.messagesContacts": "Οι επαφές σας",
+  "family.teen.messagesApprove": "Οι επαφές σας και όσοι εγκρίνονται από τον/την {name}",
+  "family.teen.groupsContacts": "Οι επαφές σας",
+  "family.teen.groupsApprove": "Μόνο με το «ναι» του/της {name}",
+  "family.teen.groupsNobody": "Κανείς. Οι σύνδεσμοι πρόσκλησης εξακολουθούν να λειτουργούν.",
+  "family.teen.profileContacts": "Οι επαφές σας",
+  "family.teen.profileNobody": "Κανείς",
+  "family.teen.sees.title": "Τι βλέπει ο/η {name}",
+  "family.teen.sees.groups": "Πότε μπαίνετε ή φεύγετε από μια ομάδα και πόσα άτομα έχει",
+  "family.teen.sees.size": "Πότε μια ομάδα στην οποία συμμετέχετε φτάνει τα 30, 100 ή 250 άτομα",
+  "family.teen.sees.requests": "Πότε λαμβάνετε αίτημα μηνύματος, αλλά όχι από ποιον",
+  "family.teen.sees.approve": "Ποιος θέλει να σας στείλει μήνυμα ή να σας προσθέσει σε ομάδα, ώστε να απαντήσει ναι ή όχι",
+  "family.teen.never.title": "Τι δεν βλέπει ποτέ ο/η {name}",
+  "family.teen.never.messages": "Τα μηνύματα, οι φωτογραφίες, τα φωνητικά, οι κλήσεις ή οι ενημερώσεις κατάστασής σας",
+  "family.teen.never.who": "Με ποιους μιλάτε",
+  "family.teen.never.groups": "Ονόματα ομάδων ή ποιοι συμμετέχουν σε αυτές",
+  "family.teen.never.note": "Ούτε το Parley μπορεί να διαβάσει τα μηνύματά σας. Κάθε ειδοποίηση που λαμβάνει ο/η {name} εμφανίζεται και σε εσάς, στη συνομιλία σας μαζί του/της.",
+  "family.teen.askEnd": "Αίτημα λήξης επίβλεψης",
+  "family.teen.askEndSub": "Ο/Η {name} ενημερώνεται. Λήγει μετά από 7 ημέρες ή νωρίτερα, αν συμφωνήσει.",
+  "family.teen.askEndTitle": "Αίτημα λήξης επίβλεψης;",
+  "family.teen.askEndBody": "Ο/Η {name} θα ενημερωθεί. Η επίβλεψη λήγει στις {date} ή νωρίτερα, αν συμφωνήσει. Μπορείτε να αλλάξετε γνώμη μέχρι τότε.",
+  "family.teen.askEndAction": "Αίτημα λήξης",
+  "family.teen.asked": "Ο/Η {name} ενημερώθηκε",
+  "family.teen.ending": "Η επίβλεψη λήγει στις {date}",
+  "family.teen.endingSub": "Ή νωρίτερα, αν συμφωνήσει ο/η {name}.",
+  "family.teen.keep": "Διατήρηση της επίβλεψης",
+  "family.teen.kept": "Η επίβλεψη συνεχίζεται. Ο/Η {name} ενημερώθηκε.",
   "family.on": "On", // en
-  "family.off": "Off", // en
-  "family.quiet.span": "{from} to {to}", // en
-  "family.setBy": "Set by {name}", // en
-  "family.held": "{name} set this in Family. Ask them if you’d like it changed.", // en
-  "family.quietRow": "Quiet hours", // en
-  "family.quietRowSub": "{span}, set by {name}. Only {name}’s calls ring then.", // en
-  "family.parent.pick": "Whose account", // en
-  "family.parent.since": "Supervised since {date}", // en
-  "family.parent.reach": "Who can reach {name}", // en
-  "family.parent.messages": "Who can message {name}", // en
-  "family.parent.groups": "Who can add {name} to groups", // en
-  "family.parent.messagesContacts": "Contacts only", // en
-  "family.parent.messagesContactsSub": "People {name} doesn’t know can’t start a chat", // en
-  "family.parent.messagesApprove": "Contacts, and people you say yes to", // en
-  "family.parent.messagesApproveSub": "Someone new waits for your yes before {name} sees anything from them", // en
-  "family.parent.groupsContacts": "Contacts only", // en
-  "family.parent.groupsContactsSub": "Only people {name} knows can add them", // en
-  "family.parent.groupsApprove": "Ask me first", // en
-  "family.parent.groupsApproveSub": "Each time someone adds {name} to a group, you say yes or no", // en
-  "family.parent.groupsNobody": "Nobody", // en
-  "family.parent.groupsNobodySub": "{name} can still join with an invite link someone sends them", // en
-  "family.parent.use": "What {name} can use", // en
-  "family.parent.channels": "Channels", // en
-  "family.parent.channelsSub": "Following public channels", // en
-  "family.parent.meet": "Meet people", // en
-  "family.parent.meetSub": "Finding, and being found by, people they don’t know", // en
-  "family.parent.profile": "Who sees their status, photo, about and last seen", // en
-  "family.parent.profileContacts": "Contacts only", // en
-  "family.parent.profileContactsSub": "Anyone else sees only their name", // en
-  "family.parent.profileNobody": "Nobody", // en
-  "family.parent.profileNobodySub": "No one sees their status, photo, about or last seen", // en
-  "family.parent.profileGroup": "Profile", // en
-  "family.parent.quiet": "Quiet hours", // en
-  "family.parent.quietSub": "No alerts on {name}’s phone between these times. Your calls still ring.", // en
-  "family.parent.quietFrom": "From", // en
+  "family.off": "Ανενεργό",
+  "family.quiet.span": "{from} έως {to}",
+  "family.setBy": "Ορίστηκε από τον/την {name}",
+  "family.held": "Ο/Η {name} το όρισε στην Οικογένεια. Ρωτήστε τον/την αν θέλετε να αλλάξει.",
+  "family.quietRow": "Ώρες ησυχίας",
+  "family.quietRowSub": "{span}, ορίστηκε από τον/την {name}. Τότε χτυπούν μόνο οι κλήσεις του/της {name}.",
+  "family.parent.pick": "Ποιος λογαριασμός",
+  "family.parent.since": "Υπό επίβλεψη από {date}",
+  "family.parent.reach": "Ποιοι μπορούν να επικοινωνούν με τον/την {name}",
+  "family.parent.messages": "Ποιοι μπορούν να στέλνουν μηνύματα στον/στην {name}",
+  "family.parent.groups": "Ποιοι μπορούν να προσθέτουν τον/την {name} σε ομάδες",
+  "family.parent.messagesContacts": "Μόνο επαφές",
+  "family.parent.messagesContactsSub": "Άτομα που ο/η {name} δεν γνωρίζει δεν μπορούν να ξεκινήσουν συνομιλία",
+  "family.parent.messagesApprove": "Επαφές και άτομα στα οποία απαντάτε ναι",
+  "family.parent.messagesApproveSub": "Κάποιος νέος περιμένει το «ναι» σας προτού ο/η {name} δει οτιδήποτε από αυτόν",
+  "family.parent.groupsContacts": "Μόνο επαφές",
+  "family.parent.groupsContactsSub": "Μόνο άτομα που γνωρίζει ο/η {name} μπορούν να τον/την προσθέσουν",
+  "family.parent.groupsApprove": "Ερώτηση σε εμένα πρώτα",
+  "family.parent.groupsApproveSub": "Κάθε φορά που κάποιος προσθέτει τον/την {name} σε μια ομάδα, απαντάτε ναι ή όχι",
+  "family.parent.groupsNobody": "Κανείς",
+  "family.parent.groupsNobodySub": "Ο/Η {name} μπορεί και πάλι να συμμετέχει με σύνδεσμο πρόσκλησης που του/της στέλνει κάποιος",
+  "family.parent.use": "Τι μπορεί να χρησιμοποιεί ο/η {name}",
+  "family.parent.channels": "Κανάλια",
+  "family.parent.channelsSub": "Ακολούθηση δημόσιων καναλιών",
+  "family.parent.meet": "Γνωρίστε ανθρώπους",
+  "family.parent.meetSub": "Εύρεση ατόμων που δεν γνωρίζει και εύρεσή του/της από αυτά",
+  "family.parent.profile": "Ποιοι βλέπουν την κατάσταση, τη φωτογραφία, το «Σχετικά» και την τελευταία του/της εμφάνιση",
+  "family.parent.profileContacts": "Μόνο επαφές",
+  "family.parent.profileContactsSub": "Οποιοσδήποτε άλλος βλέπει μόνο το όνομά του/της",
+  "family.parent.profileNobody": "Κανείς",
+  "family.parent.profileNobodySub": "Κανείς δεν βλέπει την κατάσταση, τη φωτογραφία, το «Σχετικά» ή την τελευταία εμφάνισή του/της",
+  "family.parent.profileGroup": "Προφίλ",
+  "family.parent.quiet": "Ώρες ησυχίας",
+  "family.parent.quietSub": "Καμία ειδοποίηση στο τηλέφωνο του/της {name} ανάμεσα σε αυτές τις ώρες. Οι κλήσεις σας εξακολουθούν να χτυπούν.",
+  "family.parent.quietFrom": "Από",
   "family.parent.quietTo": "To", // en
-  "family.parent.quietNote": "On {name}’s own clock, wherever they are.", // en
-  "family.parent.media": "Media from people they don’t know", // en
-  "family.parent.mediaSub": "Photos, videos and files from people who aren’t {name}’s contacts wait for a tap. Always on.", // en
-  "family.parent.waiting": "Waiting for you", // en
-  "family.parent.askMessage": "Wants to message {name}", // en
-  "family.parent.askGroup_one": "Wants to add {name} to a group of {count} person", // en
-  "family.parent.askGroup_other": "Wants to add {name} to a group of {count} people", // en
-  "family.parent.askNote": "You see who is asking, so you can decide. You never see what they wrote.", // en
-  "family.parent.allow": "Say yes", // en
-  "family.parent.decline": "Say no", // en
-  "family.parent.allowLabel": "Say yes to {name}", // en
-  "family.parent.declineLabel": "Say no to {name}", // en
-  "family.parent.allowedMessage": "Done. {name} sees it in their message requests.", // en
-  "family.parent.allowedGroup": "Done. {name} is in the group now.", // en
-  "family.parent.declined": "Done. {name} won’t see it.", // en
-  "family.parent.endAsked": "{name} asked to end supervision", // en
-  "family.parent.endAskedSub": "It ends on {date}. You can agree and end it now.", // en
-  "family.parent.agree": "End it now", // en
-  "family.parent.end": "Stop supervising", // en
-  "family.parent.endTitle": "Stop supervising {name}?", // en
-  "family.parent.endBody": "Their settings stay as they are now, and become theirs to change. You’ll both be told.", // en
-  "family.parent.endAction": "Stop supervising", // en
-  "family.parent.ended": "You no longer supervise {name}’s account", // en
-  "family.parent.another": "Supervise another account", // en
-  "family.parent.anotherSub": "Each teen has their own settings", // en
-  "family.channelsOff.title": "Channels are off", // en
-  "family.channelsOff.text": "{name} turned off channels for your account in Family. You can ask them about it.", // en
-  "family.meetOff.title": "Meet people is off", // en
-  "family.meetOff.text": "{name} turned off Meet people for your account, so people you don’t know can’t find you here.", // en
-  "chats.voiceTranscriptsNoteLocal": "Your voice messages are written down on this device. The recording doesn’t leave it.", // en
-  "chats.voiceTranscriptsNoteSoon": "This browser can write {language} down on this device once it has downloaded it, which starts with your next voice message. Until then, its speech service hears each recording: Chrome sends it to Google, and Edge to Microsoft.", // en
-  "chats.voiceTranscriptsNoteService": "To write a voice message down, this browser’s speech service hears the recording: Chrome sends it to Google, and Edge to Microsoft.", // en
-  "chats.voiceTranscriptsNoteNone": "This browser can’t write voice messages down, so they’re sent without words.", // en
-  "section.business": "Business tools", // en
-  "home.businessSub": "Profile, hours, catalogue, labels", // en
-  "home.businessOn": "On · {category}", // en
-  "business.introTitle": "Parley for business", // en
-  "business.introBody": "Everything a small shop needs, free: a business profile, opening hours, greeting and away notes, quick replies, labels and a catalogue. No fees per message, no ads, and your chats stay end-to-end encrypted.", // en
-  "business.account": "Business account", // en
-  "business.accountOn": "Customers see your business profile and the Business mark", // en
-  "business.accountOff": "Turn on to use the tools below", // en
-  "business.turnedOn": "Business tools are on", // en
-  "business.turnedOff": "Business tools are off. Your profile is kept for when you turn them back on.", // en
-  "business.cantLoad": "Business tools didn’t load. Check your connection and try again.", // en
-  "business.profileTitle": "Business profile", // en
-  "business.profileNote": "Your business profile is public: anyone on Parley who can see you can read it, as they can your name and photo.", // en
-  "business.category": "Category", // en
-  "business.description": "Description", // en
-  "business.descriptionHint": "What you sell or do, in a line or two", // en
-  "business.address": "Address", // en
-  "business.addressHint": "Where customers can find you", // en
-  "business.website": "Website", // en
+  "family.parent.quietNote": "Με το ρολόι του/της {name}, όπου κι αν βρίσκεται.",
+  "family.parent.media": "Πολυμέσα από άτομα που δεν γνωρίζει",
+  "family.parent.mediaSub": "Φωτογραφίες, βίντεο και αρχεία από άτομα που δεν είναι στις επαφές του/της {name} περιμένουν πάτημα. Πάντα ενεργό.",
+  "family.parent.waiting": "Σε αναμονή για εσάς",
+  "family.parent.askMessage": "Θέλει να στείλει μήνυμα στον/στην {name}",
+  "family.parent.askGroup_one": "Θέλει να προσθέσει τον/την {name} σε μια ομάδα με {count} άτομο",
+  "family.parent.askGroup_other": "Θέλει να προσθέσει τον/την {name} σε μια ομάδα με {count} άτομα",
+  "family.parent.askNote": "Βλέπετε ποιος ρωτά, ώστε να αποφασίσετε. Δεν βλέπετε ποτέ τι έγραψε.",
+  "family.parent.allow": "Απάντηση ναι",
+  "family.parent.decline": "Απάντηση όχι",
+  "family.parent.allowLabel": "Απάντηση ναι για τον/την {name}",
+  "family.parent.declineLabel": "Απάντηση όχι για τον/την {name}",
+  "family.parent.allowedMessage": "Έγινε. Ο/Η {name} το βλέπει στα αιτήματα μηνυμάτων του/της.",
+  "family.parent.allowedGroup": "Έγινε. Ο/Η {name} είναι τώρα στην ομάδα.",
+  "family.parent.declined": "Έγινε. Ο/Η {name} δεν θα το δει.",
+  "family.parent.endAsked": "Ο/Η {name} ζήτησε τη λήξη της επίβλεψης",
+  "family.parent.endAskedSub": "Λήγει στις {date}. Μπορείτε να συμφωνήσετε και να τη λήξετε τώρα.",
+  "family.parent.agree": "Λήξη τώρα",
+  "family.parent.end": "Τέλος επίβλεψης",
+  "family.parent.endTitle": "Τέλος επίβλεψης του/της {name};",
+  "family.parent.endBody": "Οι ρυθμίσεις του/της μένουν όπως είναι τώρα και γίνονται δικές του/της να τις αλλάζει. Και οι δύο θα ενημερωθείτε.",
+  "family.parent.endAction": "Τέλος επίβλεψης",
+  "family.parent.ended": "Δεν επιβλέπετε πια τον λογαριασμό του/της {name}",
+  "family.parent.another": "Επίβλεψη άλλου λογαριασμού",
+  "family.parent.anotherSub": "Κάθε έφηβος έχει τις δικές του ρυθμίσεις",
+  "family.channelsOff.title": "Τα κανάλια είναι ανενεργά",
+  "family.channelsOff.text": "Ο/Η {name} απενεργοποίησε τα κανάλια για τον λογαριασμό σας στην Οικογένεια. Μπορείτε να τον/την ρωτήσετε σχετικά.",
+  "family.meetOff.title": "Η λειτουργία «Γνωρίστε ανθρώπους» είναι ανενεργή",
+  "family.meetOff.text": "Ο/Η {name} απενεργοποίησε τη λειτουργία «Γνωρίστε ανθρώπους» για τον λογαριασμό σας, οπότε άτομα που δεν γνωρίζετε δεν μπορούν να σας βρουν εδώ.",
+  "section.business": "Εργαλεία επιχείρησης",
+  "home.businessSub": "Προφίλ, ωράριο, κατάλογος, ετικέτες",
+  "home.businessOn": "Ενεργό · {category}",
+  "business.introTitle": "Το Parley για επιχειρήσεις",
+  "business.introBody": "Ό,τι χρειάζεται ένα μικρό κατάστημα, δωρεάν: προφίλ επιχείρησης, ωράριο, μηνύματα καλωσορίσματος και απουσίας, γρήγορες απαντήσεις, ετικέτες και κατάλογος. Χωρίς χρεώσεις ανά μήνυμα, χωρίς διαφημίσεις και οι συνομιλίες σας παραμένουν κρυπτογραφημένες από άκρο σε άκρο.",
+  "business.account": "Λογαριασμός επιχείρησης",
+  "business.accountOn": "Οι πελάτες βλέπουν το προφίλ της επιχείρησής σας και το σήμα Επιχείρησης",
+  "business.accountOff": "Ενεργοποιήστε το για να χρησιμοποιήσετε τα παρακάτω εργαλεία",
+  "business.turnedOn": "Τα Εργαλεία επιχείρησης είναι ενεργά",
+  "business.turnedOff": "Τα Εργαλεία επιχείρησης είναι ανενεργά. Το προφίλ σας διατηρείται για όταν τα ενεργοποιήσετε ξανά.",
+  "business.cantLoad": "Τα Εργαλεία επιχείρησης δεν φορτώθηκαν. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.",
+  "business.profileTitle": "Προφίλ επιχείρησης",
+  "business.profileNote": "Το προφίλ της επιχείρησής σας είναι δημόσιο: όποιος στο Parley μπορεί να σας δει μπορεί να το διαβάσει, όπως και το όνομα και τη φωτογραφία σας.",
+  "business.category": "Κατηγορία",
+  "business.description": "Περιγραφή",
+  "business.descriptionHint": "Τι πουλάτε ή τι κάνετε, σε μία-δύο γραμμές",
+  "business.address": "Διεύθυνση",
+  "business.addressHint": "Πού μπορούν να σας βρουν οι πελάτες",
+  "business.website": "Ιστότοπος",
   "business.websiteHint": "shop.example.com", // en
   "business.email": "Email", // en
   "business.emailHint": "orders@example.com", // en
-  "business.notSet": "Not set", // en
-  "business.saved": "Saved", // en
-  "business.hoursTitle": "Opening hours", // en
-  "business.hoursRow": "Hours", // en
-  "business.hoursNone": "Not set, so customers never see you as closed", // en
+  "business.notSet": "Δεν έχει οριστεί",
+  "business.saved": "Αποθηκεύτηκε",
+  "business.hoursTitle": "Ωράριο λειτουργίας",
+  "business.hoursRow": "Ωράριο",
+  "business.hoursNone": "Δεν έχει οριστεί, οπότε οι πελάτες δεν σας βλέπουν ποτέ ως κλειστούς",
   "business.hoursSummary": "{state} · {when}", // en
-  "business.hoursSetHint": "While you’re closed, your away note shows by itself.", // en
-  "business.hoursZone": "Time zone", // en
-  "business.hoursZoneHint": "Your hours are kept in this time zone, so customers anywhere see when you’re open.", // en
-  "business.hoursOpen": "Opens", // en
-  "business.hoursClose": "Closes", // en
-  "business.hoursOpenOn": "Opens on {day}", // en
-  "business.hoursCloseOn": "Closes on {day}", // en
-  "business.hoursAllDay": "Open 24 hours", // en
-  "business.hoursClosed": "Closed", // en
-  "business.hoursDay": "Open on {day}", // en
-  "business.hoursPastMidnight": "Closes after midnight", // en
-  "business.hoursSaved": "Opening hours saved", // en
-  "business.hoursCleared": "Opening hours removed", // en
-  "business.hoursRemove": "Remove opening hours", // en
-  "business.hoursNoneOpen": "Open at least one day, or remove your opening hours.", // en
-  "business.notesTitle": "Messages to customers", // en
-  "business.notesNote": "These show in your customers’ own app. Nothing is sent as a message, so your chats stay end-to-end encrypted.", // en
-  "business.greeting": "Greeting", // en
-  "business.greetingSub": "Shows at the top of a new chat with you", // en
-  "business.greetingPlaceholder": "Hi! Thanks for getting in touch. How can we help?", // en
-  "business.away": "Away note", // en
-  "business.awaySub": "Shows above the message box while you’re closed", // en
-  "business.awayPlaceholder": "We’re closed right now. We’ll reply as soon as we open.", // en
-  "business.awayNow": "Away now", // en
-  "business.awayNowSub": "Show your away note now, whatever your hours say", // en
-  "business.awayNowNeedsNote": "Write an away note first, then turn on Away now.", // en
-  "business.toolsTitle": "Tools", // en
-  "business.quickReplies": "Quick replies", // en
-  "business.quickRepliesSub": "Type / in a chat to use one", // en
-  "business.labels": "Labels", // en
-  "business.labelsSub": "Sort your chats: New customer, Paid…", // en
-  "business.catalogue": "Catalogue", // en
-  "business.catalogueSub": "Show what you sell, and send it into any chat", // en
-  "business.preview": "See your profile as customers do", // en
-  "business.previewTitle": "Your business profile", // en
-  "business.free": "Free for every business. No fees per message, no paid badges, no ads.", // en
-  "business.category.shop": "Shop", // en
-  "business.category.food": "Food and drink", // en
-  "business.category.grocery": "Grocery", // en
-  "business.category.clothing": "Clothing and shoes", // en
-  "business.category.beauty": "Beauty, salon and spa", // en
-  "business.category.health": "Health and medical", // en
-  "business.category.education": "Education and tuition", // en
-  "business.category.professional": "Professional services", // en
-  "business.category.home": "Home services and repairs", // en
-  "business.category.auto": "Cars and bikes", // en
-  "business.category.travel": "Travel and hotels", // en
-  "business.category.events": "Events and photography", // en
-  "business.category.tech": "Phones, computers and electronics", // en
-  "business.category.other": "Other business", // en
-  "business.quick.title": "Quick replies", // en
-  "business.quick.empty": "No quick replies yet. Save the answers you give most, then type / in any chat to send one.", // en
-  "business.quick.add": "New quick reply", // en
-  "business.quick.edit": "Edit quick reply", // en
-  "business.quick.shortcut": "Shortcut", // en
-  "business.quick.shortcutHint": "Letters and numbers, no spaces", // en
-  "business.quick.text": "Reply", // en
-  "business.quick.delete": "Delete quick reply", // en
-  "business.quick.taken": "Another quick reply already has this shortcut.", // en
-  "business.quick.limit": "You can save up to {max} quick replies.", // en
-  "business.quick.defaultThanks": "Thank you for your order! We’ll let you know as soon as it’s ready.", // en
-  "business.quick.defaultShortcut": "thanks", // en
-  "business.quick.saved": "Quick reply saved", // en
-  "business.quick.deleted": "Quick reply deleted", // en
-  "business.labels.title": "Labels", // en
-  "business.labels.hint": "Put labels on chats from a chat’s menu or its info, then filter by them in Chats.", // en
-  "business.labels.add": "New label", // en
-  "business.labels.edit": "Edit label", // en
-  "business.labels.name": "Label name", // en
-  "business.labels.color": "Colour", // en
-  "business.labels.colorName": "Colour {n}", // en
-  "business.labels.delete": "Delete label", // en
-  "business.labels.deleteTitle": "Delete this label?", // en
-  "business.labels.deleteBody": "It comes off every chat it’s on. The chats stay as they are.", // en
-  "business.labels.chats_one": "{count} chat", // en
-  "business.labels.chats_other": "{count} chats", // en
-  "business.labels.limit": "You can have up to {max} labels.", // en
-  "business.labels.empty": "No labels yet.", // en
-  "business.labels.default.newCustomer": "New customer", // en
-  "business.labels.default.newOrder": "New order", // en
-  "business.labels.default.pendingPayment": "Pending payment", // en
-  "business.labels.default.paid": "Paid", // en
-  "business.labels.default.orderComplete": "Order complete", // en
-  "business.items.title": "Catalogue", // en
-  "business.items.empty": "Add what you sell: a photo, a name and a price. Customers see it on your profile, and you can send any item into a chat.", // en
-  "business.items.add": "Add item", // en
-  "business.items.edit": "Edit item", // en
-  "business.items.count": "{count} of {max}", // en
-  "business.items.photos": "Photos", // en
-  "business.items.addPhoto": "Add photo", // en
-  "business.items.removePhoto": "Remove photo", // en
-  "business.items.photosHint": "Up to {max} photos. The first one shows in your catalogue.", // en
-  "business.items.name": "Name", // en
-  "business.items.price": "Price", // en
-  "business.items.priceHint": "Leave empty to show no price", // en
-  "business.items.currency": "Currency", // en
-  "business.items.description": "Description", // en
-  "business.items.link": "Link", // en
-  "business.items.linkHint": "A web page for this item, if it has one", // en
-  "business.items.delete": "Remove from catalogue", // en
-  "business.items.deleteTitle": "Remove this item?", // en
-  "business.items.deleteBody": "It goes from your catalogue. Cards you’ve already sent stay in their chats.", // en
-  "business.items.saved": "Item saved", // en
-  "business.items.removed": "Item removed", // en
-  "business.items.uploading": "Adding photo…", // en
-  "business.items.full": "Your catalogue is full ({max} items). Remove one to add another.", // en
-  "business.items.photoFailed": "That photo couldn’t be added. Try another one.", // en
-  "autoDownload.roaming": "When roaming", // en
-  "autoDownload.roamingNote": "What’s ticked downloads by itself while your phone is roaming. Anything else waits for a tap.", // en
-  "autoDownload.roamingUnknown": "What’s ticked downloads by itself while your phone is roaming. This device can’t tell when it’s roaming, so on mobile data it follows the mobile data list. The Android app can tell.", // en
-  "autoDownload.strangers": "From people who aren’t your contacts", // en
-  "autoDownload.strangersOn": "Only when you tap", // en
-  "autoDownload.strangersOff": "As the lists above say", // en
-  "autoDownload.strangersSwitch": "Only when you tap, from people who aren’t your contacts", // en
-  "cleanup.title": "Remove old media from this device", // en
-  "cleanup.off": "Off", // en
-  "cleanup.30d": "After 30 days", // en
-  "cleanup.90d": "After 90 days", // en
-  "cleanup.1y": "After 1 year", // en
-  "cleanup.offSub": "Media stays on this device until you delete it", // en
-  "cleanup.30dSub": "For a phone that’s short on space", // en
-  "cleanup.90dSub": "Keeps about the last three months", // en
-  "cleanup.1ySub": "Keeps about the last year", // en
-  "cleanup.note": "Media this device has kept for longer goes, when Parley opens and once a day. Starred messages, your saved files and chat theme photos keep theirs. Only the copy on this device goes: the message stays, and its media downloads again when you open it.", // en
-  "cleanup.pending": "Runs when Parley opens, and once a day after that.", // en
-  "cleanup.last_one": "Last run {when}: removed {count} file, freeing {size}.", // en
-  "cleanup.last_other": "Last run {when}: removed {count} files, freeing {size}.", // en
-  "cleanup.lastNone": "Last run {when}: nothing was old enough to remove.", // en
-  "cleanup.done_one": "Removed {count} old file from this device, freeing {size}", // en
-  "cleanup.done_other": "Removed {count} old files from this device, freeing {size}", // en
-  "cleanup.doneNone": "Nothing on this device is old enough to remove yet", // en
-  "manage.legendPhotos": "Photos", // en
-  "manage.legendVideos": "Videos", // en
-  "manage.legendAudio": "Audio", // en
-  "manage.legendDocuments": "Documents", // en
-  "manage.legendOtherMedia": "Other media", // en
-  "manage.kindValue": "{kind} {size}", // en
-  "manage.barKinds": "Storage this browser gives Parley. Media: {kinds}. Other data: {other}. Free: {free}.", // en
-  "manage.biggest": "Biggest files", // en
-  "manage.biggestSub": "Everything on this device, largest first, with its chat and date", // en
-  "manage.rowLabel": "{name}, {place}, {date}, {size}", // en
-  "manage.showMore_one": "Show {count} more", // en
-  "manage.showMore_other": "Show {count} more", // en
-  "manage.dupes": "Duplicates", // en
-  "manage.dupesChecking": "Looking for copies…", // en
-  "manage.dupesCheckingCount_one": "Comparing {count} file…", // en
-  "manage.dupesCheckingCount_other": "Comparing {count} files…", // en
-  "manage.dupesNone": "None found", // en
-  "manage.dupesFound_one": "{count} extra copy · {size} to free", // en
-  "manage.dupesFound_other": "{count} extra copies · {size} to free", // en
-  "manage.dupesFree": "{size} to free", // en
-  "manage.dupesSub_one": "{count} extra copy of a file kept here", // en
-  "manage.dupesSub_other": "{count} extra copies of files kept here", // en
-  "manage.dupesAll": "Keep one of each", // en
-  "manage.dupesAllBody": "One copy of each file stays on this device. The others leave it: their messages stay, and download again when you open them.", // en
-  "manage.copies_one": "{count} copy · {size}", // en
-  "manage.copies_other": "{count} copies · {size} each", // en
-  "manage.frees": "Frees {size}", // en
-  "manage.keep": "Keep", // en
-  "manage.keepWhich": "Which copy to keep", // en
-  "manage.keepThis": "Keep this copy: {name}, {place}, {date}", // en
-  "manage.keepOne": "Keep one, delete the rest", // en
-  "manage.dupesEmptyTitle": "No duplicates on this device", // en
-  "manage.dupesEmptyText": "When the same file is kept here twice, sent in two chats or sent again, it shows here.", // en
-  "manage.dupesNote": "Copies are found by what’s in them, not their names, and only among files that are wholly on this device. The copies you delete stay in their chats and download again when you open them.", // en
-  "strict.lineMedia": "Media from strangers waits until you tap it", // en
+  "business.hoursSetHint": "Όσο είστε κλειστοί, το μήνυμα απουσίας εμφανίζεται αυτόματα.",
+  "business.hoursZone": "Ζώνη ώρας",
+  "business.hoursZoneHint": "Το ωράριό σας φυλάσσεται σε αυτή τη ζώνη ώρας, ώστε οι πελάτες παντού να βλέπουν πότε είστε ανοιχτοί.",
+  "business.hoursOpen": "Ανοίγει",
+  "business.hoursClose": "Κλείνει",
+  "business.hoursOpenOn": "Ανοίγει {day}",
+  "business.hoursCloseOn": "Κλείνει {day}",
+  "business.hoursAllDay": "Ανοιχτά όλο το 24ωρο",
+  "business.hoursClosed": "Κλειστά",
+  "business.hoursDay": "Ανοιχτά {day}",
+  "business.hoursPastMidnight": "Κλείνει μετά τα μεσάνυχτα",
+  "business.hoursSaved": "Το ωράριο λειτουργίας αποθηκεύτηκε",
+  "business.hoursCleared": "Το ωράριο λειτουργίας αφαιρέθηκε",
+  "business.hoursRemove": "Αφαίρεση ωραρίου λειτουργίας",
+  "business.hoursNoneOpen": "Ορίστε ανοιχτή τουλάχιστον μία ημέρα ή αφαιρέστε το ωράριό σας.",
+  "business.notesTitle": "Μηνύματα προς τους πελάτες",
+  "business.notesNote": "Εμφανίζονται στην εφαρμογή των ίδιων των πελατών σας. Τίποτα δεν στέλνεται ως μήνυμα, οπότε οι συνομιλίες σας παραμένουν κρυπτογραφημένες από άκρο σε άκρο.",
+  "business.greeting": "Μήνυμα καλωσορίσματος",
+  "business.greetingSub": "Εμφανίζεται στην κορυφή μιας νέας συνομιλίας μαζί σας",
+  "business.greetingPlaceholder": "Γεια σας! Ευχαριστούμε που επικοινωνήσατε. Πώς μπορούμε να βοηθήσουμε;",
+  "business.away": "Μήνυμα απουσίας",
+  "business.awaySub": "Εμφανίζεται πάνω από το πλαίσιο μηνύματος όσο είστε κλειστοί",
+  "business.awayPlaceholder": "Είμαστε κλειστά αυτή τη στιγμή. Θα απαντήσουμε μόλις ανοίξουμε.",
+  "business.awayNow": "Απουσία τώρα",
+  "business.awayNowSub": "Εμφάνιση του μηνύματος απουσίας τώρα, ανεξάρτητα από το ωράριό σας",
+  "business.awayNowNeedsNote": "Γράψτε πρώτα ένα μήνυμα απουσίας και μετά ενεργοποιήστε την Απουσία τώρα.",
+  "business.toolsTitle": "Εργαλεία",
+  "business.quickReplies": "Γρήγορες απαντήσεις",
+  "business.quickRepliesSub": "Πληκτρολογήστε / σε μια συνομιλία για να χρησιμοποιήσετε μία",
+  "business.labels": "Ετικέτες",
+  "business.labelsSub": "Ταξινομήστε τις συνομιλίες σας: Νέος πελάτης, Πληρωμένο…",
+  "business.catalogue": "Κατάλογος",
+  "business.catalogueSub": "Δείξτε τι πουλάτε και στείλτε το σε οποιαδήποτε συνομιλία",
+  "business.preview": "Δείτε το προφίλ σας όπως το βλέπουν οι πελάτες",
+  "business.previewTitle": "Το προφίλ της επιχείρησής σας",
+  "business.free": "Δωρεάν για κάθε επιχείρηση. Χωρίς χρεώσεις ανά μήνυμα, χωρίς πληρωμένα σήματα, χωρίς διαφημίσεις.",
+  "business.category.shop": "Κατάστημα",
+  "business.category.food": "Φαγητό και ποτό",
+  "business.category.grocery": "Παντοπωλείο",
+  "business.category.clothing": "Ρούχα και παπούτσια",
+  "business.category.beauty": "Ομορφιά, κομμωτήριο και σπα",
+  "business.category.health": "Υγεία και ιατρικές υπηρεσίες",
+  "business.category.education": "Εκπαίδευση και φροντιστήριο",
+  "business.category.professional": "Επαγγελματικές υπηρεσίες",
+  "business.category.home": "Υπηρεσίες και επισκευές σπιτιού",
+  "business.category.auto": "Αυτοκίνητα και μοτοσυκλέτες",
+  "business.category.travel": "Ταξίδια και ξενοδοχεία",
+  "business.category.events": "Εκδηλώσεις και φωτογραφία",
+  "business.category.tech": "Τηλέφωνα, υπολογιστές και ηλεκτρονικά",
+  "business.category.other": "Άλλη επιχείρηση",
+  "business.quick.title": "Γρήγορες απαντήσεις",
+  "business.quick.empty": "Δεν υπάρχουν γρήγορες απαντήσεις ακόμη. Αποθηκεύστε τις απαντήσεις που δίνετε συχνότερα και πληκτρολογήστε / σε οποιαδήποτε συνομιλία για να στείλετε μία.",
+  "business.quick.add": "Νέα γρήγορη απάντηση",
+  "business.quick.edit": "Επεξεργασία γρήγορης απάντησης",
+  "business.quick.shortcut": "Συντόμευση",
+  "business.quick.shortcutHint": "Γράμματα και αριθμοί, χωρίς κενά",
+  "business.quick.text": "Απάντηση",
+  "business.quick.delete": "Διαγραφή γρήγορης απάντησης",
+  "business.quick.taken": "Μια άλλη γρήγορη απάντηση έχει ήδη αυτή τη συντόμευση.",
+  "business.quick.limit": "Μπορείτε να αποθηκεύσετε έως {max} γρήγορες απαντήσεις.",
+  "business.quick.defaultThanks": "Ευχαριστούμε για την παραγγελία σας! Θα σας ενημερώσουμε μόλις είναι έτοιμη.",
+  "business.quick.defaultShortcut": "ευχαριστω",
+  "business.quick.saved": "Η γρήγορη απάντηση αποθηκεύτηκε",
+  "business.quick.deleted": "Η γρήγορη απάντηση διαγράφηκε",
+  "business.labels.title": "Ετικέτες",
+  "business.labels.hint": "Βάλτε ετικέτες στις συνομιλίες από το μενού μιας συνομιλίας ή τις πληροφορίες της και μετά φιλτράρετε με αυτές στις Συνομιλίες.",
+  "business.labels.add": "Νέα ετικέτα",
+  "business.labels.edit": "Επεξεργασία ετικέτας",
+  "business.labels.name": "Όνομα ετικέτας",
+  "business.labels.color": "Χρώμα",
+  "business.labels.colorName": "Χρώμα {n}",
+  "business.labels.delete": "Διαγραφή ετικέτας",
+  "business.labels.deleteTitle": "Διαγραφή αυτής της ετικέτας;",
+  "business.labels.deleteBody": "Αφαιρείται από κάθε συνομιλία στην οποία υπάρχει. Οι συνομιλίες μένουν όπως είναι.",
+  "business.labels.chats_one": "{count} συνομιλία",
+  "business.labels.chats_other": "{count} συνομιλίες",
+  "business.labels.limit": "Μπορείτε να έχετε έως {max} ετικέτες.",
+  "business.labels.empty": "Δεν υπάρχουν ετικέτες ακόμη.",
+  "business.labels.default.newCustomer": "Νέος πελάτης",
+  "business.labels.default.newOrder": "Νέα παραγγελία",
+  "business.labels.default.pendingPayment": "Εκκρεμής πληρωμή",
+  "business.labels.default.paid": "Πληρώθηκε",
+  "business.labels.default.orderComplete": "Η παραγγελία ολοκληρώθηκε",
+  "business.items.title": "Κατάλογος",
+  "business.items.empty": "Προσθέστε ό,τι πουλάτε: φωτογραφία, όνομα και τιμή. Οι πελάτες το βλέπουν στο προφίλ σας και μπορείτε να στείλετε οποιοδήποτε προϊόν σε μια συνομιλία.",
+  "business.items.add": "Προσθήκη προϊόντος",
+  "business.items.edit": "Επεξεργασία προϊόντος",
+  "business.items.count": "{count} από {max}",
+  "business.items.photos": "Φωτογραφίες",
+  "business.items.addPhoto": "Προσθήκη φωτογραφίας",
+  "business.items.removePhoto": "Αφαίρεση φωτογραφίας",
+  "business.items.photosHint": "Έως {max} φωτογραφίες. Η πρώτη εμφανίζεται στον κατάλογό σας.",
+  "business.items.name": "Όνομα",
+  "business.items.price": "Τιμή",
+  "business.items.priceHint": "Αφήστε το κενό για να μην εμφανίζεται τιμή",
+  "business.items.currency": "Νόμισμα",
+  "business.items.description": "Περιγραφή",
+  "business.items.link": "Σύνδεσμος",
+  "business.items.linkHint": "Μια ιστοσελίδα για αυτό το προϊόν, αν έχει",
+  "business.items.delete": "Αφαίρεση από τον κατάλογο",
+  "business.items.deleteTitle": "Αφαίρεση αυτού του προϊόντος;",
+  "business.items.deleteBody": "Φεύγει από τον κατάλογό σας. Οι κάρτες που έχετε ήδη στείλει μένουν στις συνομιλίες τους.",
+  "business.items.saved": "Το προϊόν αποθηκεύτηκε",
+  "business.items.removed": "Το προϊόν αφαιρέθηκε",
+  "business.items.uploading": "Προσθήκη φωτογραφίας…",
+  "business.items.full": "Ο κατάλογός σας είναι γεμάτος ({max} προϊόντα). Αφαιρέστε ένα για να προσθέσετε άλλο.",
+  "business.items.photoFailed": "Η φωτογραφία δεν προστέθηκε. Δοκιμάστε μια άλλη.",
 };

@@ -85,13 +85,13 @@ export const af: Translation<typeof en> = {
   "favorites.rowTitle": "Gunsteling",
   "favorites.rowHint": "Word in Gunstelinge gewys",
   "folders.new": "Nuwe vouer",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
+  "folders.auto": "Voeg outomaties by",
+  "folders.leaveOut": "Laat uit",
+  "folders.rule.groups": "Alle groepe",
+  "folders.rule.direct": "Alle een-tot-een-kletse",
+  "folders.rule.unread": "Alle ongelese kletse",
+  "folders.rule.excludeMuted": "Gedempte kletse",
+  "folders.rule.excludeRead": "Kletse wat u gelees het",
   "folders.edit": "Wysig vouer",
   "folders.name": "Vouernaam",
   "folders.chats": "Klets in hierdie vouer",
@@ -334,11 +334,11 @@ export const af: Translation<typeof en> = {
   "select.unfavourited_one": "{count} klets uit gunstelinge verwyder",
   "select.unfavourited_other": "{count} kletse uit gunstelinge verwyder",
   "alert.reacted": "Het op u boodskap gereageer",
-  "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.on": "Etikette: {names}",
+  "labels.menu": "Etiketteer klets",
+  "labels.sheetTitle": "Etiketteer klets",
+  "labels.sheetHint": "Merk die etikette wat hierdie klets moet hê.",
+  "labels.none": "U het nog geen etikette nie. Skep een en plaas dit dan op hierdie klets.",
+  "labels.new": "Nuwe etiket",
+  "labels.saved": "Etikette gestoor",
 };

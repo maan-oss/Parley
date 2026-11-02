@@ -167,24 +167,26 @@ export const lv: Translation<typeof en> = {
   "event.remind.formHint": "Visiem, kas atbild „Apmeklēšu“, tad tiek atgādināts. Katrs var mainīt savu atgādinājumu.",
   "event.withGuests_one": "{name} +{count}", // en
   "event.withGuests_other": "{name} +{count}", // en
-  "event.repeat.weekly": "Every week", // en
-  "event.repeat.monthly": "Every month", // en
-  "event.repeat.none": "Doesn’t repeat", // en
-  "event.repeat.label": "Repeats", // en
-  "event.theirTime": "{time} in {place}, {name}’s time", // en
-  "event.yourZoneTime": "{time} in {place}, where you made it", // en
-  "event.guests_one": "Bringing {count} guest", // en
-  "event.guests_other": "Bringing {count} guests", // en
-  "event.guestLess": "One guest fewer", // en
-  "event.guestMore": "One more guest", // en
-  "event.joinCall": "Join call", // en
-  "event.details": "What’s it about? (optional)", // en
-  "event.ends": "Ends", // en
-  "event.endsBefore": "It has to end after it starts.", // en
-  "event.allowGuests": "Guests can bring someone", // en
-  "event.callLink": "Add a call link", // en
-  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
-  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.withGuests_zero": "{name} +{count}",
+  "event.repeat.weekly": "Katru nedēļu",
+  "event.repeat.monthly": "Katru mēnesi",
+  "event.repeat.none": "Neatkārtojas",
+  "event.repeat.label": "Atkārtojas",
+  "event.theirTime": "{time}, {place}: personas {name} laiks",
+  "event.yourZoneTime": "{time}, {place}: tur, kur to izveidojāt",
+  "event.guests_one": "Ņem līdzi viesus: {count}",
+  "event.guests_other": "Ņem līdzi viesus: {count}",
+  "event.guests_zero": "Ņem līdzi viesus: {count}",
+  "event.guestLess": "Par vienu viesi mazāk",
+  "event.guestMore": "Vēl viens viesis",
+  "event.joinCall": "Pievienoties zvanam",
+  "event.details": "Par ko tas ir? (neobligāti)",
+  "event.ends": "Beidzas",
+  "event.endsBefore": "Beigu laikam jābūt pēc sākuma laika.",
+  "event.allowGuests": "Viesi var atvest kādu līdzi",
+  "event.callLink": "Pievienot zvana saiti",
+  "event.callLinkNote": "Cilvēki var pievienoties Parley video zvanam no pasākuma.",
+  "event.callLinkFailed": "Zvana saiti neizdevās izveidot. Pasākums netika nosūtīts.",
   "event.calendar.action": "Pievienot kalendāram",
   "event.calendar.title": "Pievienot kalendāram",
   "event.calendar.google": "Google Calendar", // en
@@ -232,6 +234,21 @@ export const lv: Translation<typeof en> = {
   "voice.pause": "Pauzēt balss ziņu",
   "voice.yours": "Jūsu balss ziņa",
   "voice.transcript": "Transkripts",
+  "voice.transcribe": "Transkribēt",
+  "voice.transcriptHere": "Transkripts, izveidots šajā ierīcē",
+  "voice.transcribing": "Transkribē…",
+  "voice.transcribingPercent": "Transkribē… {percent}",
+  "voice.gettingReady": "Sagatavo {language} valodu šajā ierīcē…",
+  "voice.gettingReadyPhone": "Sagatavo {language} valodu šajā tālrunī…",
+  "voice.readyLater": "{language} valoda tiek lejupielādēta šajā tālrunī. Pamēģiniet vēlreiz pēc brīža.",
+  "voice.cantPhone": "Šis tālrunis vēl nevar transkribēt balss ziņas",
+  "voice.cantBrowser": "Šī pārlūkprogramma vēl nevar transkribēt balss ziņas",
+  "voice.cantLanguage": "Šī ierīce vēl nevar transkribēt ziņas {language} valodā",
+  "voice.cantLanguagePhone": "Šis tālrunis vēl nevar transkribēt ziņas {language} valodā",
+  "voice.noWords": "Šajā balss ziņā netika sadzirdēti vārdi.",
+  "voice.tooLong": "Šī balss ziņa ir pārāk gara, lai to transkribētu šajā tālrunī.",
+  "voice.needsMicrophone": "Android ļauj Parley transkribēt balss ziņas tikai ar mikrofona atļauju.",
+  "voice.transcribeFailed": "Šo balss ziņu neizdevās transkribēt. Pēc brīža mēģiniet vēlreiz.",
   "voice.theirs": "Balss ziņa",
   "voice.record": "Ierakstīt balss ziņu",
   "voice.recording": "Ieraksta…",
@@ -271,6 +288,9 @@ export const lv: Translation<typeof en> = {
   "videoNote.theirs": "Video ziņa",
   "mention.message": "Rakstīt {name}",
   "mention.everyone": "Visi šajā grupā",
+  "mention.tag_one": "Pieminēt · {count} cilvēks",
+  "mention.tag_other": "Pieminēt · {count} cilvēki",
+  "mention.tag_zero": "Pieminēt · {count} cilvēku",
   "mention.list": "Pieminēt kādu",
   "composer.placeholder": "Ziņa",
   "composer.editPlaceholder": "Rediģēt ziņu",
@@ -479,6 +499,8 @@ export const lv: Translation<typeof en> = {
   "forward.manyNote": "Pārsūtīts daudzas reizes. Lai palēninātu baumu izplatīšanos, to var nosūtīt uz vienu tērzēšanu vienlaikus.",
   "forward.limitChats": "Vienlaikus var pārsūtīt uz ne vairāk kā {count} tērzēšanām",
   "forward.limitGroups": "Pārsūtītu ziņu var nosūtīt uz vienu grupu vienlaikus",
+  "forward.viralOff": "Šajā grupā tikai administratori var kopīgot daudzreiz pārsūtītas ziņas",
+  "forward.viralOffShort": "Šeit to var kopīgot tikai administratori",
   "forward.noMatch": "Neviena tērzēšana neatbilst vaicājumam „{query}“",
   "forward.noChats": "Vēl nav tērzēšanu, uz kurām pārsūtīt",
   "forward.doneChats_one": "Pārsūtīts uz {count} tērzēšanu",
@@ -589,7 +611,7 @@ export const lv: Translation<typeof en> = {
   "pay.form.total": "Kopā",
   "pay.form.amount": "Summa",
   "pay.form.limit": "Līdz {max} par maksājumu",
-  "pay.form.each_one": "{each} from {count} person", // en
+  "pay.form.each_one": "{each} no katra no {count} cilvēka",
   "pay.form.each_other": "{each} no katra no {count} cilvēkiem",
   "pay.form.each_zero": "{each} no katra no {count} cilvēkiem",
   "pay.form.eachWithYou_one": "{each} katram, sadalīts kopā ar jums (cilvēku skaits: {count})",
@@ -711,7 +733,7 @@ export const lv: Translation<typeof en> = {
   "wallpaper.custom.brightness": "Spilgtums",
   "wallpaper.custom.swatch": "{n}. krāsa",
   "wallpaper.live": "Animēts",
-  "wallpaper.aurora": "Aurora", // en
+  "wallpaper.aurora": "Ziemeļblāzma",
   "wallpaper.tide": "Plūdmaiņa",
   "wallpaper.glow": "Mirdzums",
   "wallpaper.select": "Atlasīt",
@@ -726,7 +748,25 @@ export const lv: Translation<typeof en> = {
   "pdf.share": "Kopīgot",
   "pdf.zoomIn": "Tuvināt",
   "pdf.zoomOut": "Tālināt",
+  "pdf.copyText": "Kopēt tekstu",
+  "pdf.textCopied": "Teksts nokopēts",
+  "pdf.copyFailed": "Tekstu neizdevās nokopēt",
   "pdf.label": "{name}, PDF", // en
+  "pdf.find.open": "Meklēt dokumentā",
+  "pdf.find.label": "Meklēt dokumentā",
+  "pdf.find.placeholder": "Meklēt dokumentā",
+  "pdf.find.close": "Aizvērt meklēšanu",
+  "pdf.find.next": "Nākamā atbilstība",
+  "pdf.find.previous": "Iepriekšējā atbilstība",
+  "pdf.find.count": "{n} no {count}",
+  "pdf.find.countMore": "{n} no {count}+",
+  "pdf.find.none": "Nav atbilstību",
+  "pdf.find.searching": "Meklē…",
+  "pdf.pages.show": "Lapas",
+  "pdf.pages.page": "{n}. lapa",
+  "pdf.pages.hits_one": "{n}. lapa, {count} atbilstība",
+  "pdf.pages.hits_other": "{n}. lapa, {count} atbilstības",
+  "pdf.pages.hits_zero": "{n}. lapa, {count} atbilstību",
   "doc.viewerLabel": "{name}", // en
   "doc.noPreview": "Parley nevar parādīt šāda veida failu. Atveriet to citā lietotnē vai saglabājiet.",
   "doc.openElsewhere": "Atvērt citā lietotnē",
@@ -734,8 +774,17 @@ export const lv: Translation<typeof en> = {
   "doc.cutShort": "Tiek rādīts gara faila sākums. Saglabājiet to, lai redzētu visu.",
   "pinSheet.always": "Līdz atspraudīšu",
   "pinned.noEnd": "Līdz kāds atspraudīs",
-  "pinNotice": "{name} pinned a message", // en
-  "pinNoticeYou": "You pinned a message", // en
+  "linkCheck.title": "Vispirms pārbaudiet šo saiti",
+  "linkCheck.lookalike": "Tajā izmantots nosaukums {brand}, bet saite ved uz {host}, kas nav {brand} vietne. Krāpnieciskas saites bieži aizņemas bankas vai lietotnes nosaukumu.",
+  "linkCheck.letters": "Tās adresē ir burti no cita alfabēta, kas izskatās pēc mūsējiem. Tas ir bieži izmantots triks, lai izliktos par jums zināmu vietni.",
+  "linkCheck.number": "Tā ved uz skaitļu virkni, nevis uz vietnes nosaukumu, ko īstas bankas un veikali neizmanto.",
+  "linkCheck.short": "Šī ir saīsināta saite, tāpēc nevar redzēt, kur tā ved, kamēr tā nav atvērta.",
+  "linkCheck.app": "Tā lejupielādē lietotnes failu. Lietotne no ziņas var pārņemt jūsu tālruņa kontroli.",
+  "linkCheck.note": "Parley pārbauda saites jūsu tālrunī. Informācija par šo saiti netika nekur nosūtīta.",
+  "linkCheck.open": "Tomēr atvērt",
+  "linkCheck.cancel": "Neatvērt",
+  "pinNotice": "{name} piesprauda ziņu",
+  "pinNoticeYou": "Jūs piespraudāt ziņu",
   "poll.ends": "Balsošana beidzas",
   "poll.end.never": "Nekad",
   "poll.end.hour": "Pēc 1 stundas",
@@ -744,84 +793,39 @@ export const lv: Translation<typeof en> = {
   "poll.end.week": "Pēc 7 dienām",
   "poll.endsAt": "{choice} · Beidzas {when}",
   "poll.closed": "Balsošana beigusies",
-  "poll.closes": "Closes {when}", // en
-  "poll.quiz": "Quiz", // en
-  "poll.hiddenVoters": "Votes are anonymous", // en
-  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
-  "poll.viewResults": "View results", // en
-  "poll.addedBy": "added by {name}", // en
-  "poll.addYours": "Your option", // en
-  "poll.optionExists": "That option is already in the poll", // en
-  "poll.why": "Why:", // en
-  "poll.answerToSee": "Answer to see the results", // en
-  "poll.rightAnswer": "Right answer", // en
-  "poll.quizMode": "Quiz", // en
-  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
-  "poll.pickRight": "Mark {option} as the right answer", // en
-  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
-  "poll.explain": "Why it’s right (optional)", // en
-  "poll.hideVoters": "Hide who voted", // en
-  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
-  "poll.letAdd": "Let people add options", // en
+  "poll.closes": "Beidzas {when}",
+  "poll.quiz": "Viktorīna",
+  "poll.hiddenVoters": "Balsis ir anonīmas",
+  "poll.hiddenNote": "Šī aptauja nerāda, kas balsoja, pat ne tās veidotājam.",
+  "poll.viewResults": "Skatīt rezultātus",
+  "poll.addedBy": "pievienoja {name}",
+  "poll.addYours": "Jūsu variants",
+  "poll.optionExists": "Šāds variants aptaujā jau ir",
+  "poll.why": "Kāpēc:",
+  "poll.answerToSee": "Atbildiet, lai redzētu rezultātus",
+  "poll.rightAnswer": "Pareizā atbilde",
+  "poll.quizMode": "Viktorīna",
+  "poll.quizModeNote": "Izvēlieties pareizo atbildi. Cilvēki to redz, kad ir atbildējuši, un nevar mainīt savu atbildi.",
+  "poll.pickRight": "Atzīmēt {option} kā pareizo atbildi",
+  "poll.pickRightFirst": "Pieskarieties aplim blakus pareizajai atbildei",
+  "poll.explain": "Kāpēc tā ir pareiza (neobligāti)",
+  "poll.hideVoters": "Paslēpt, kas balsoja",
+  "poll.hideVotersNote": "Visi redz, cik balsu saņēmis katrs variants, bet ne to, kas balsoja.",
+  "poll.letAdd": "Ļaut cilvēkiem pievienot variantus",
   "keyChanged": "{name} drošības numurs ir mainījies. Pieskarieties, lai to pārbaudītu.",
-  "pdf.copyText": "Copy text", // en
-  "pdf.textCopied": "Text copied", // en
-  "pdf.copyFailed": "Couldn’t copy the text", // en
-  "pdf.find.open": "Find in document", // en
-  "pdf.find.label": "Find in document", // en
-  "pdf.find.placeholder": "Find in document", // en
-  "pdf.find.close": "Close find", // en
-  "pdf.find.next": "Next match", // en
-  "pdf.find.previous": "Previous match", // en
-  "pdf.find.count": "{n} of {count}", // en
-  "pdf.find.countMore": "{n} of {count}+", // en
-  "pdf.find.none": "No matches", // en
-  "pdf.find.searching": "Searching…", // en
-  "pdf.pages.show": "Pages", // en
-  "pdf.pages.page": "Page {n}", // en
-  "pdf.pages.hits_one": "Page {n}, {count} match", // en
-  "pdf.pages.hits_other": "Page {n}, {count} matches", // en
-  "linkCheck.title": "Check this link first", // en
-  "linkCheck.lookalike": "It uses {brand}’s name, but it goes to {host}, which isn’t a {brand} website. Scam links often borrow a bank’s or an app’s name.", // en
-  "linkCheck.letters": "Its address uses letters from another alphabet that look like ours. It’s a common trick to pass for a website you know.", // en
-  "linkCheck.number": "It goes to a bare number instead of a website’s name, which real banks and shops don’t use.", // en
-  "linkCheck.short": "It’s a shortened link, so you can’t see where it goes until it opens.", // en
-  "linkCheck.app": "It downloads an app file. An app from a message can take over your phone.", // en
-  "linkCheck.note": "Parley checks links on your phone. Nothing about this link was sent anywhere.", // en
-  "linkCheck.open": "Open anyway", // en
-  "linkCheck.cancel": "Don’t open", // en
-  "mention.tag_one": "Tag · {count} person", // en
-  "mention.tag_other": "Tag · {count} people", // en
-  "voice.transcribe": "Transcribe", // en
-  "voice.transcriptHere": "Transcript, written down on this device", // en
-  "voice.transcribing": "Writing it down…", // en
-  "voice.transcribingPercent": "Writing it down… {percent}", // en
-  "voice.gettingReady": "Getting {language} ready on this device…", // en
-  "voice.gettingReadyPhone": "Getting {language} ready on this phone…", // en
-  "voice.readyLater": "{language} is downloading to this phone. Try again in a little while.", // en
-  "voice.cantPhone": "This phone can’t write down voice messages yet", // en
-  "voice.cantBrowser": "This browser can’t write down voice messages yet", // en
-  "voice.cantLanguage": "This device can’t write down {language} yet", // en
-  "voice.cantLanguagePhone": "This phone can’t write down {language} yet", // en
-  "voice.noWords": "No words were heard in this voice message.", // en
-  "voice.tooLong": "This voice message is too long to write down on this phone.", // en
-  "voice.needsMicrophone": "Android lets Parley write down voice messages only with the microphone permission.", // en
-  "voice.transcribeFailed": "This voice message couldn’t be written down. Try again in a moment.", // en
-  "forward.viralOff": "In this group, only admins can share messages forwarded many times", // en
-  "forward.viralOffShort": "Only admins can share this here", // en
-  "preview.product": "Item", // en
-  "preview.productNamed": "Item · {name}", // en
+  "preview.product": "Prece",
+  "preview.productNamed": "Prece · {name}",
   "business.headerLine": "{category} · {seen}", // en
-  "business.greetingNote": "From {name}’s business profile, shown by your app. It isn’t a message, so nothing in your chat changes.", // en
-  "business.awayTitle": "{name} is away", // en
-  "business.awayHide": "Hide", // en
-  "business.asking": "Asking about", // en
-  "business.product.view": "View", // en
-  "business.quick.list": "Quick replies", // en
-  "business.quick.manage": "Manage", // en
-  "business.attach": "Catalogue", // en
-  "business.sendTitle": "Send an item", // en
-  "business.sendEmpty": "Your catalogue is empty. Add items in Settings, under Business tools.", // en
-  "business.sendOpen": "Open Business tools", // en
-  "business.sendFailed": "Your catalogue didn’t load. Try again.", // en
+  "business.greetingNote": "Biznesa profils: {name}. To rāda jūsu lietotne. Šī nav ziņa, tāpēc nekas jūsu tērzēšanā nemainās.",
+  "business.awayTitle": "{name} ir prombūtnē",
+  "business.awayHide": "Paslēpt",
+  "business.asking": "Jautā par",
+  "business.product.view": "Skatīt",
+  "business.quick.list": "Ātrās atbildes",
+  "business.quick.manage": "Pārvaldīt",
+  "business.attach": "Katalogs",
+  "business.sendTitle": "Nosūtīt preci",
+  "business.sendEmpty": "Jūsu katalogs ir tukšs. Pievienojiet preces iestatījumos sadaļā „Biznesa rīki“.",
+  "business.sendOpen": "Atvērt biznesa rīkus",
+  "business.sendFailed": "Jūsu katalogs netika ielādēts. Mēģiniet vēlreiz.",
 };

@@ -127,7 +127,7 @@ export const hu: Translation<typeof en> = {
   "reason.nearbyUnder": "1 km-nél közelebb van Öntől",
   "reason.language": "Beszéli: {languages}",
   "reason.interest": "Szereti: {interests}",
-  "reason.mutual_one": "{count} friend in common", // en
+  "reason.mutual_one": "{count} közös ismerős",
   "reason.mutual_other": "{count} közös ismerős",
   "sayHi.title": "Köszönjön {name} személynek",
   "sayHi.text": "Ha szeretné, írjon egy rövid üzenetet. {name} elfogadhatja vagy elutasíthatja a kérést. Ha nemet mond, senki más nem értesül róla, és {days} nap múlva ismét kérhet.",
@@ -170,15 +170,15 @@ export const hu: Translation<typeof en> = {
   "translate.same": "Ez az üzenet már {language} nyelven van.",
   "translate.autoTitle": "Új üzenetek fordítása",
   "translate.autoText": "A csevegésben mások üzenetei érkezésükkor {language} nyelven jelennek meg. A fordítást csak Ön látja.",
-  "translate.labelPhone": "Translated to {language} on this phone", // en
-  "translate.labelDevice": "Translated to {language} on this device", // en
-  "translate.labelServer": "Translated to {language} by Parley’s server", // en
-  "translate.downloading": "Getting {language} ready on this device…", // en
-  "translate.downloadingPercent": "Getting {language} ready on this device… {percent}", // en
-  "translate.downloadingPhone": "Getting {language} ready on this phone…", // en
-  "translate.tapToStart": "Translate to {language} on this device", // en
-  "translate.serverTitle": "Translate with Parley’s server?", // en
-  "translate.serverBody": "The message’s words leave this device for translating, and aren’t kept.", // en
-  "translate.serverBodyPhone": "The message’s words leave your phone for translating, and aren’t kept.", // en
-  "translate.notNow": "Not now", // en
+  "translate.labelPhone": "Lefordítva erre a nyelvre: {language}, ezen a telefonon",
+  "translate.labelDevice": "Lefordítva erre a nyelvre: {language}, ezen az eszközön",
+  "translate.labelServer": "Lefordítva erre a nyelvre: {language}, a Parley szerverén",
+  "translate.downloading": "{language} előkészítése ezen az eszközön…",
+  "translate.downloadingPercent": "{language} előkészítése ezen az eszközön… {percent}",
+  "translate.downloadingPhone": "{language} előkészítése ezen a telefonon…",
+  "translate.tapToStart": "Fordítás erre a nyelvre: {language}, ezen az eszközön",
+  "translate.serverTitle": "Fordítás a Parley szerverével?",
+  "translate.serverBody": "Az üzenet szövege elhagyja ezt az eszközt a fordításhoz, és nem kerül megőrzésre.",
+  "translate.serverBodyPhone": "Az üzenet szövege elhagyja a telefonját a fordításhoz, és nem kerül megőrzésre.",
+  "translate.notNow": "Most nem",
 };

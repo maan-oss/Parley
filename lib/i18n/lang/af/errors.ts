@@ -49,6 +49,8 @@ export const af: Translation<typeof en> = {
   "meet.translateOff": "Vertaling is nie op hierdie Parley-bediener opgestel nie.",
   "meet.translateLimit": "Te veel vertalings op een slag. Wag ’n minuut en probeer weer.",
   "meet.translateTooLong": "Hierdie boodskap is te lank om te vertaal.",
+  "meet.translateUnknown": "Parley kon nie sê in watter taal hierdie boodskap is nie.",
+  "meet.translateNotHere": "Hierdie toestel kan nog nie hierdie boodskap se taal vertaal nie.",
   "network": "Iets het verkeerd gegaan. Kontroleer u verbinding en probeer weer.",
   "auth.nameMissing": "Voeg u naam by.",
   "auth.handleInvalid": "Gebruikersname gebruik 3–24 letters, syfers, punte of onderstrepings.",
@@ -64,6 +66,18 @@ export const af: Translation<typeof en> = {
   "auth.recoveryMismatch": "Daardie herstelkode pas nie by hierdie gebruikersnaam nie.",
   "auth.botCheck": "Ons kon nie bevestig dat u ’n mens is nie. Voltooi die toets en probeer weer.",
   "settings.languageUnavailable": "Daardie taal is nie beskikbaar nie.",
+  "settings.setByParent": "U ouer of versorger het dit in Gesin gestel, so dit kan nie hier verander word nie.",
+  "family.meetOff": "Ontmoet mense is vir u rekening in Gesin afgeskakel.",
+  "family.channelsOff": "Kanale is vir u rekening in Gesin afgeskakel.",
+  "family.teenCantSupervise": "’n Rekening onder toesig kan nie toesig oor ’n ander een hou nie.",
+  "family.codeWrong": "Daardie kode is nie reg nie, of dit het verstryk. Vra vir ’n nuwe een.",
+  "family.ownCode": "Dit is u eie kode. Voer dit op u tiener se foon in.",
+  "family.alreadySupervised": "U rekening is reeds in ’n gesin.",
+  "family.parentCantJoin": "U hou toesig oor ’n rekening, so u s’n kan nie ook onder toesig wees nie.",
+  "family.tooManyTries": "Te veel pogings. Wag 15 minute en probeer dan weer.",
+  "family.gone": "Hierdie gesinskakel het verander. Maak Gesin weer oop om te sien hoe dit staan.",
+  "family.rulesUnavailable": "Daardie instellings kon nie gestoor word nie. Probeer weer.",
+  "family.askGone": "Hierdie versoek is reeds beantwoord, of die groep of persoon wat gevra het, is weg.",
   "chats.shortcutsFull": "Kortpaaie is vol. Verwyder eers een (maksimum {max}).",
   "pin.digits": "Gebruik 4 tot 6 syfers.",
   "pin.mismatch": "Daardie PIN’s stem nie ooreen nie. Kies u PIN weer.",
@@ -168,6 +182,9 @@ export const af: Translation<typeof en> = {
   "schedule.badTime": "Kies ’n tyd wat ten minste ’n minuut van nou af is, en binne ’n jaar.",
   "schedule.tooMany": "U het te veel geskeduleerde boodskappe. Stuur of kanselleer eers sommige.",
   "schedule.gone": "Daardie geskeduleerde boodskap is reeds gestuur of gekanselleer.",
+  "schedule.statusBadTime": "Kies ’n tyd minstens ’n minuut van nou af, en binne 30 dae.",
+  "schedule.statusTooMany": "U het te veel geskeduleerde opdaterings. Deel of kanselleer eers sommige.",
+  "schedule.statusGone": "Daardie geskeduleerde opdatering is reeds gedeel of gekanselleer.",
   "chats.notMember": "U is nie in hierdie klets nie.",
   "chats.blocked": "U kan nie aan hierdie kontak boodskappe stuur nie.",
   "chats.notInList": "Daardie klets is nie in u lys nie.",
@@ -373,64 +390,47 @@ export const af: Translation<typeof en> = {
   "channels.postNotFound": "Daardie plasing is nie meer hier nie.",
   "e2e.directDevices": "Hierdie persoon het ’n nuwe toestel, so die boodskap is nie gestuur nie. Probeer dit weer stuur.",
   "channels.editWindowClosed": "’n Plasing kan tot 30 dae nadat dit geplaas is, gewysig word.",
-  "channels.cannotPost": "Only the owner and admins can post in this channel.", // en
-  "channels.ownerOnly": "Only the channel’s owner can do that.", // en
-  "channels.adminOnly": "Only the channel’s owner and admins can do that.", // en
-  "channels.notYourPost": "Admins can only change or delete their own posts.", // en
-  "channels.adminNotFollower": "Only people who follow the channel can be made admins.", // en
-  "channels.adminsFull": "A channel can have at most {max} admins.", // en
-  "channels.pollInvalid": "That poll couldn’t be read. Make it again.", // en
-  "channels.pollQuestionRequired": "Ask a question for the poll.", // en
-  "channels.pollQuestionTooLong": "A poll question can be at most {max} characters.", // en
-  "channels.pollOptionTooLong": "A poll option can be at most {max} characters.", // en
-  "channels.pollOptions": "A poll needs {min} to {max} different options.", // en
-  "channels.notPoll": "That post doesn’t have a poll.", // en
-  "channels.pollClosed": "Voting on this poll has closed.", // en
-  "channels.voteInvalid": "Pick one of the poll’s options.", // en
-  "channels.commentsOff": "Comments are turned off in this channel.", // en
-  "channels.commentRequired": "Write a comment first.", // en
-  "channels.commentTooLong": "A comment can be at most {max} characters.", // en
-  "channels.commentNotFound": "That comment isn’t here any more.", // en
-  "channels.notYourComment": "You can only delete your own comments.", // en
-  "channels.reportOwn": "You can’t report your own comment.", // en
-  "channels.scheduleBadTime": "Pick a time at least a minute from now, and within a year.", // en
-  "channels.scheduleTooMany": "This channel already has {max} scheduled posts. Post or cancel some first.", // en
-  "channels.scheduleGone": "That post has already gone out or been cancelled.", // en
-  "channels.authorCannotPost": "It wasn’t posted: whoever scheduled it is no longer an admin of this channel.", // en
-  "channels.scheduleFailed": "It couldn’t be posted. Change its time or post it now to try again.", // en
-  "settings.setByParent": "Your parent or carer set this in Family, so it can’t be changed here.", // en
-  "family.meetOff": "Meet people is turned off for your account in Family.", // en
-  "family.channelsOff": "Channels are turned off for your account in Family.", // en
-  "family.teenCantSupervise": "A supervised account can’t supervise another one.", // en
-  "family.codeWrong": "That code isn’t right, or it has run out. Ask for a new one.", // en
-  "family.ownCode": "That’s your own code. Enter it on your teen’s phone.", // en
-  "family.alreadySupervised": "Your account is already in a family.", // en
-  "family.parentCantJoin": "You supervise an account, so yours can’t be supervised as well.", // en
-  "family.tooManyTries": "Too many tries. Wait 15 minutes, then try again.", // en
-  "family.gone": "This family link has changed. Open Family again to see where it stands.", // en
-  "family.rulesUnavailable": "Those settings couldn’t be saved. Try again.", // en
-  "family.askGone": "This request was already answered, or the group or the person who asked is gone.", // en
-  "meet.translateUnknown": "Parley couldn’t tell which language this message is in.", // en
-  "meet.translateNotHere": "This device can’t translate this message’s language yet.", // en
-  "business.off": "Turn on Business tools first, in Settings.", // en
-  "business.categoryUnavailable": "Pick one of the categories in the list.", // en
-  "business.textTooLong": "That’s longer than this field allows ({max} characters).", // en
-  "business.websiteInvalid": "That web address doesn’t look right. Write it like shop.example.com.", // en
-  "business.emailInvalid": "That email address doesn’t look right.", // en
-  "business.hoursInvalid": "Those opening hours couldn’t be saved. Check each day’s times.", // en
-  "business.itemName": "Give the item a name.", // en
-  "business.itemsFull": "A catalogue can hold {max} items. Remove one to add another.", // en
-  "business.priceInvalid": "Write the price as a number, like 250 or 99.50.", // en
-  "business.currencyUnavailable": "Pick one of the currencies in the list.", // en
-  "business.photosTooMany": "An item can have up to {max} photos.", // en
-  "business.photoMissing": "A photo didn’t finish uploading. Add it again.", // en
-  "business.linkInvalid": "That link doesn’t look right. Write it like shop.example.com/item.", // en
-  "business.itemGone": "That item isn’t in the catalogue any more.", // en
-  "business.notBusiness": "This account doesn’t have a business profile.", // en
-  "business.labelsTooMany": "You can have up to {max} labels.", // en
-  "business.labelUnavailable": "That label couldn’t be saved. Check its name.", // en
-  "business.quickRepliesInvalid": "Those quick replies couldn’t be saved. Each needs a shortcut of its own and some words.", // en
-  "schedule.statusBadTime": "Pick a time at least a minute from now, and within 30 days.", // en
-  "schedule.statusTooMany": "You have too many scheduled updates. Share or cancel some first.", // en
-  "schedule.statusGone": "That scheduled update has already been shared or cancelled.", // en
+  "channels.cannotPost": "Net die eienaar en admins kan in hierdie kanaal plaas.",
+  "channels.ownerOnly": "Net die kanaal se eienaar kan dit doen.",
+  "channels.adminOnly": "Net die kanaal se eienaar en admins kan dit doen.",
+  "channels.notYourPost": "Admins kan net hul eie plasings verander of uitvee.",
+  "channels.adminNotFollower": "Net mense wat die kanaal volg, kan admins gemaak word.",
+  "channels.adminsFull": "’n Kanaal kan hoogstens {max} admins hê.",
+  "channels.pollInvalid": "Daardie peiling kon nie gelees word nie. Maak dit weer.",
+  "channels.pollQuestionRequired": "Stel ’n vraag vir die peiling.",
+  "channels.pollQuestionTooLong": "’n Peilingvraag kan hoogstens {max} karakters lank wees.",
+  "channels.pollOptionTooLong": "’n Peilingopsie kan hoogstens {max} karakters lank wees.",
+  "channels.pollOptions": "’n Peiling het {min} tot {max} verskillende opsies nodig.",
+  "channels.notPoll": "Daardie plasing het nie ’n peiling nie.",
+  "channels.pollClosed": "Stemming op hierdie peiling is gesluit.",
+  "channels.voteInvalid": "Kies een van die peiling se opsies.",
+  "channels.commentsOff": "Opmerkings is in hierdie kanaal afgeskakel.",
+  "channels.commentRequired": "Skryf eers ’n opmerking.",
+  "channels.commentTooLong": "’n Opmerking kan hoogstens {max} karakters lank wees.",
+  "channels.commentNotFound": "Daardie opmerking is nie meer hier nie.",
+  "channels.notYourComment": "U kan net u eie opmerkings uitvee.",
+  "channels.reportOwn": "U kan nie u eie opmerking rapporteer nie.",
+  "channels.scheduleBadTime": "Kies ’n tyd minstens ’n minuut van nou af, en binne ’n jaar.",
+  "channels.scheduleTooMany": "Hierdie kanaal het reeds {max} geskeduleerde plasings. Plaas of kanselleer eers sommige.",
+  "channels.scheduleGone": "Daardie plasing is reeds geplaas of gekanselleer.",
+  "channels.authorCannotPost": "Dit is nie geplaas nie: wie dit geskeduleer het, is nie meer ’n admin van hierdie kanaal nie.",
+  "channels.scheduleFailed": "Dit kon nie geplaas word nie. Verander die tyd daarvan of plaas dit nou om weer te probeer.",
+  "business.off": "Skakel eers Besigheidshulpmiddels aan, in Instellings.",
+  "business.categoryUnavailable": "Kies een van die kategorieë in die lys.",
+  "business.textTooLong": "Dit is langer as wat hierdie veld toelaat ({max} karakters).",
+  "business.websiteInvalid": "Daardie webadres lyk nie reg nie. Skryf dit soos shop.example.com.",
+  "business.emailInvalid": "Daardie e-posadres lyk nie reg nie.",
+  "business.hoursInvalid": "Daardie openingstye kon nie gestoor word nie. Kontroleer elke dag se tye.",
+  "business.itemName": "Gee die item ’n naam.",
+  "business.itemsFull": "’n Katalogus kan {max} items hou. Verwyder een om nog een by te voeg.",
+  "business.priceInvalid": "Skryf die prys as ’n getal, soos 250 of 99.50.",
+  "business.currencyUnavailable": "Kies een van die geldeenhede in die lys.",
+  "business.photosTooMany": "’n Item kan tot {max} foto’s hê.",
+  "business.photoMissing": "’n Foto het nie klaar opgelaai nie. Voeg dit weer by.",
+  "business.linkInvalid": "Daardie skakel lyk nie reg nie. Skryf dit soos shop.example.com/item.",
+  "business.itemGone": "Daardie item is nie meer in die katalogus nie.",
+  "business.notBusiness": "Hierdie rekening het nie ’n besigheidsprofiel nie.",
+  "business.labelsTooMany": "U kan tot {max} etikette hê.",
+  "business.labelUnavailable": "Daardie etiket kon nie gestoor word nie. Kontroleer die naam.",
+  "business.quickRepliesInvalid": "Daardie kitsantwoorde kon nie gestoor word nie. Elkeen het sy eie kortpad en ’n paar woorde nodig.",
 };

@@ -416,6 +416,10 @@ export const sw: Translation<typeof en> = {
   "chats.voiceTranscriptsOn": "Ujumbe wa sauti unapata toleo la maandishi, linalotumwa nao.",
   "chats.voiceTranscriptsOff": "Ujumbe wa sauti unatumwa bila toleo la maandishi.",
   "chats.voiceTranscriptsNote": "Chrome na Edge hutuma sauti kwa huduma yao ya usemi. Vivinjari vingine havitumi maandishi.",
+  "chats.voiceTranscriptsNoteLocal": "Ujumbe wako wa sauti unaandikwa kwenye kifaa hiki. Rekodi haitoki humo.",
+  "chats.voiceTranscriptsNoteSoon": "Kivinjari hiki kinaweza kuandika {language} kwenye kifaa hiki baada ya kupakua lugha hiyo, jambo litakaloanza na ujumbe wako unaofuata wa sauti. Hadi wakati huo, huduma yake ya usemi husikia kila rekodi: Chrome huituma kwa Google, na Edge kwa Microsoft.",
+  "chats.voiceTranscriptsNoteService": "Ili kuandika ujumbe wa sauti, huduma ya usemi ya kivinjari hiki husikia rekodi: Chrome huituma kwa Google, na Edge kwa Microsoft.",
+  "chats.voiceTranscriptsNoteNone": "Kivinjari hiki hakiwezi kuandika ujumbe wa sauti, kwa hivyo hutumwa bila maneno.",
   "chats.linkPreviewsNote": "Seva ya Parley hupakua kila kiungo mara moja ili kutengeneza kadi yake.",
   "chats.history": "Historia",
   "chats.clearAll": "Futa mazungumzo yote",
@@ -644,6 +648,30 @@ export const sw: Translation<typeof en> = {
   "autoDownload.documentsSub": "Zinahifadhiwa kwenye kifaa hiki, kwa hiyo zinafunguka mara moja",
   "autoDownload.note": "Midia yako mwenyewe huonekana kila wakati. Kompyuta huhesabiwa kila wakati kama Wi-Fi.",
   "autoDownload.sheetNote": "Kilichowekewa alama kinapakuliwa chenyewe kwenye mtandao huu. Chochote kingine kinasubiri uguse.",
+  "autoDownload.roaming": "Ukiwa kwenye roaming",
+  "autoDownload.roamingNote": "Vilivyochaguliwa hupakuliwa vyenyewe simu yako ikiwa kwenye roaming. Vingine vinasubiri ubonyeze.",
+  "autoDownload.roamingUnknown": "Vilivyochaguliwa hupakuliwa vyenyewe simu yako ikiwa kwenye roaming. Kifaa hiki hakiwezi kujua kama kiko kwenye roaming, kwa hivyo kwenye data ya simu hufuata orodha ya data ya simu. Programu ya Android inaweza kujua.",
+  "autoDownload.strangers": "Kutoka kwa watu ambao si anwani zako",
+  "autoDownload.strangersOn": "Unapogusa tu",
+  "autoDownload.strangersOff": "Kama orodha za juu zinavyosema",
+  "autoDownload.strangersSwitch": "Unapogusa tu, kutoka kwa watu ambao si anwani zako",
+  "cleanup.title": "Ondoa midia ya zamani kwenye kifaa hiki",
+  "cleanup.off": "Imezimwa",
+  "cleanup.30d": "Baada ya siku 30",
+  "cleanup.90d": "Baada ya siku 90",
+  "cleanup.1y": "Baada ya mwaka 1",
+  "cleanup.offSub": "Midia hubaki kwenye kifaa hiki hadi uifute",
+  "cleanup.30dSub": "Kwa simu yenye nafasi ndogo",
+  "cleanup.90dSub": "Huweka takriban miezi mitatu iliyopita",
+  "cleanup.1ySub": "Huweka takriban mwaka uliopita",
+  "cleanup.note": "Midia ambayo kifaa hiki kimeitunza kwa muda mrefu huondolewa Parley inapofunguliwa na mara moja kwa siku. Ujumbe uliowekwa nyota, faili ulizohifadhi na picha za mandhari ya mazungumzo hubaki. Ni nakala iliyo kwenye kifaa hiki pekee inayoondoka: ujumbe unabaki, na midia yake hupakuliwa tena unapoufungua.",
+  "cleanup.pending": "Huendeshwa Parley inapofunguliwa, na mara moja kwa siku baada ya hapo.",
+  "cleanup.last_one": "Mara ya mwisho {when}: imeondoa faili {count}, na kuachilia {size}.",
+  "cleanup.last_other": "Mara ya mwisho {when}: imeondoa mafaili {count}, na kuachilia {size}.",
+  "cleanup.lastNone": "Mara ya mwisho {when}: hakuna kilichokuwa cha zamani vya kutosha kuondolewa.",
+  "cleanup.done_one": "Faili {count} la zamani limeondolewa kwenye kifaa hiki, na kuachilia {size}",
+  "cleanup.done_other": "Mafaili {count} ya zamani yameondolewa kwenye kifaa hiki, na kuachilia {size}",
+  "cleanup.doneNone": "Hakuna kitu kwenye kifaa hiki ambacho ni cha zamani vya kutosha kuondolewa bado",
   "quality.title": "Ubora wa kupakia midia",
   "quality.row": "Picha na video",
   "quality.standard": "Ubora wa kawaida",
@@ -688,11 +716,45 @@ export const sw: Translation<typeof en> = {
   "manage.chatEmpty": "Hakuna kutoka kwenye mazungumzo haya kilicho kwenye kifaa hiki",
   "manage.back": "Rudi kwenye Simamia hifadhi",
   "manage.file": "Faili",
+  "manage.legendPhotos": "Picha",
+  "manage.legendVideos": "Video",
+  "manage.legendAudio": "Sauti",
+  "manage.legendDocuments": "Hati",
+  "manage.legendOtherMedia": "Midia nyingine",
+  "manage.kindValue": "{kind} {size}", // en
+  "manage.barKinds": "Hifadhi ambayo kivinjari hiki kinaipa Parley. Midia: {kinds}. Data nyingine: {other}. Nafasi iliyobaki: {free}.",
+  "manage.biggest": "Mafaili makubwa zaidi",
+  "manage.biggestSub": "Kila kitu kwenye kifaa hiki, kikubwa zaidi kwanza, pamoja na mazungumzo na tarehe yake",
+  "manage.rowLabel": "{name}, {place}, {date}, {size}", // en
+  "manage.showMore_one": "Onyesha {count} zaidi",
+  "manage.showMore_other": "Onyesha {count} zaidi",
+  "manage.dupes": "Nakala rudufu",
+  "manage.dupesChecking": "Inatafuta nakala…",
+  "manage.dupesCheckingCount_one": "Inalinganisha faili {count}…",
+  "manage.dupesCheckingCount_other": "Inalinganisha mafaili {count}…",
+  "manage.dupesNone": "Hakuna zilizopatikana",
+  "manage.dupesFound_one": "Nakala ya ziada {count} · {size} za kuachilia",
+  "manage.dupesFound_other": "Nakala za ziada {count} · {size} za kuachilia",
+  "manage.dupesFree": "{size} za kuachilia",
+  "manage.dupesSub_one": "Nakala ya ziada {count} ya faili iliyohifadhiwa hapa",
+  "manage.dupesSub_other": "Nakala za ziada {count} za mafaili yaliyohifadhiwa hapa",
+  "manage.dupesAll": "Weka moja ya kila faili",
+  "manage.dupesAllBody": "Nakala moja ya kila faili inabaki kwenye kifaa hiki. Zingine zinaondoka: jumbe zake zinabaki, na hupakuliwa tena unapozifungua.",
+  "manage.copies_one": "Nakala {count} · {size}",
+  "manage.copies_other": "Nakala {count} · {size} kila moja",
+  "manage.frees": "Inaachilia {size}",
+  "manage.keep": "Weka",
+  "manage.keepWhich": "Nakala ipi ya kuweka",
+  "manage.keepThis": "Weka nakala hii: {name}, {place}, {date}",
+  "manage.keepOne": "Weka moja, futa zilizobaki",
+  "manage.dupesEmptyTitle": "Hakuna nakala rudufu kwenye kifaa hiki",
+  "manage.dupesEmptyText": "Faili moja likihifadhiwa hapa mara mbili, likitumwa kwenye mazungumzo mawili au likitumwa tena, linaonekana hapa.",
+  "manage.dupesNote": "Nakala hutambuliwa kwa kilichomo, si majina yake, na ni kwa mafaili yaliyo kamili kwenye kifaa hiki tu. Nakala unazofuta hubaki kwenye mazungumzo yake na hupakuliwa tena unapozifungua.",
   "section.payments": "Malipo",
   "home.paymentsSub": "UPI ID yako kwa maombi ya malipo",
   "payments.yourId": "UPI ID yako",
   "payments.idLabel": "UPI ID", // en
-  "payments.idPlaceholder": "yourname@bank", // en
+  "payments.idPlaceholder": "jinalako@benki",
   "payments.idInvalid": "Weka UPI ID kama name@bank.",
   "payments.nameLabel": "Jina linaloonyeshwa kwa wanaolipa",
   "payments.sealedNote": "Imesimbwa fiche kwa vifaa vyako pekee. Wengine wanaiona tu kwenye kadi za malipo unazowatumia.",
@@ -742,17 +804,21 @@ export const sw: Translation<typeof en> = {
   "security.notify": "Arifa za usalama",
   "appearance.themeAuto": "Kiotomatiki",
   "appearance.themeNote": "Kiotomatiki hufuata mpangilio wa mwanga au giza wa simu yako.",
-  "appearance.schedule": "On a schedule", // en
-  "appearance.scheduleSub": "Dark from {from} to {to}", // en
-  "appearance.scheduleOff": "Follows your phone", // en
-  "appearance.darkHours": "Dark between", // en
-  "appearance.darkFrom": "From", // en
+  "appearance.schedule": "Kwa ratiba",
+  "appearance.scheduleSub": "Giza kuanzia {from} hadi {to}",
+  "appearance.scheduleOff": "Hufuata simu yako",
+  "appearance.darkHours": "Giza kati ya",
+  "appearance.darkFrom": "Kuanzia",
   "appearance.darkTo": "To", // en
-  "appearance.black": "Pure black", // en
-  "appearance.blackSub": "True black at night, easier on OLED screens", // en
+  "appearance.black": "Nyeusi kabisa",
+  "appearance.blackSub": "Nyeusi halisi usiku, rahisi kwa skrini za OLED",
   "security.notifyOn": "Pata arifa kwenye vifaa vyako vingine akaunti yako inapoingia mahali papya.",
   "security.alertTitle": "Kuingia kwingine kwenye akaunti yako",
   "security.alertBody": "{device}. Kama hukuwa wewe, mtoe kwenye Mipangilio → Vifaa vilivyounganishwa.",
+  "security.directoryTitle": "Ufunguo usioufahamu umeorodheshwa kwa akaunti yako",
+  "security.directoryBody": "Saraka ya funguo ya Parley inaorodhesha ufunguo wa akaunti yako ambao si mojawapo ya vifaa vyako. Angalia Mipangilio → Vifaa vilivyounganishwa na utoke kwenye vyovyote usivyovitambua.",
+  "security.directoryCheckTitle": "Funguo za akaunti yako hazikuweza kuthibitishwa",
+  "security.directoryCheckBody": "Saraka ya funguo ya Parley ilionyesha kifaa hiki kitu ambacho hakiingii akilini. Linganisha nambari za usalama ana kwa ana kabla ya kushiriki chochote cha faragha.",
   "strict.group": "Hali kali",
   "strict.title": "Hali kali",
   "strict.sub": "The tightest privacy and security, in one switch",
@@ -770,381 +836,315 @@ export const sw: Translation<typeof en> = {
   "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address",
   "strict.lineLinks": "No link previews, so no page is opened for a link",
   "strict.lineAlerts": "Arifa za usalama zinabaki zimewashwa",
+  "strict.lineMedia": "Midia kutoka kwa wageni inasubiri ubonyeze",
   "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
   "strict.turnOn": "Washa",
   "strict.turnedOn": "Hali kali imewashwa",
   "strict.turnedOff": "Hali kali imezimwa. Mipangilio yako imerudi kama ilivyokuwa.",
-  "security.directoryTitle": "A key you don’t know is listed for your account", // en
-  "security.directoryBody": "Parley’s key directory lists a key for your account that isn’t one of your devices. Check Settings → Linked devices and sign out any you don’t recognise.", // en
-  "security.directoryCheckTitle": "Your account’s keys couldn’t be confirmed", // en
-  "security.directoryCheckBody": "Parley’s key directory showed this device something that doesn’t add up. Compare safety numbers in person before you share anything private.", // en
-  "section.family": "Family", // en
-  "home.familySub": "Supervise a teen’s account, or join a family", // en
-  "home.familySupervising": "Supervising {name}", // en
-  "home.familySupervisingMany_one": "Supervising {count} account", // en
-  "home.familySupervisingMany_other": "Supervising {count} accounts", // en
-  "home.familySupervisedBy": "Supervised by {name}", // en
-  "home.familyWaiting": "Waiting for {name} to confirm", // en
-  "family.alertTitle": "Family", // en
-  "family.intro.title": "Family supervision", // en
-  "family.intro.text": "A parent or carer can choose who reaches a teen on Parley. Messages stay end-to-end encrypted: nobody in the family can read them, and neither can Parley.", // en
-  "family.start.group": "Get started", // en
-  "family.start.supervise": "Supervise a teen’s account", // en
-  "family.start.superviseSub": "Show a code for your teen to enter on their phone", // en
-  "family.start.join": "Join a family", // en
-  "family.start.joinSub": "Enter the code from your parent or carer", // en
-  "family.sees.title": "What a parent sees", // en
-  "family.sees.groups": "When the teen joins or leaves a group, and how many people are in it", // en
-  "family.sees.size": "When a group the teen is in reaches 30, 100 or 250 people", // en
-  "family.sees.requests": "When the teen gets a message request, but not who it’s from", // en
-  "family.sees.approve": "Who wants to message the teen or add them to a group, if the parent chose to say yes or no to those", // en
-  "family.never.title": "What a parent never sees", // en
-  "family.never.messages": "Messages, photos, voice notes, calls or status updates", // en
-  "family.never.who": "Who the teen talks to", // en
-  "family.never.groups": "Group names, or who is in them", // en
-  "family.never.note": "Parley can’t read messages either: they’re end-to-end encrypted. Every alert the parent gets also shows to the teen, in their chat with each other.", // en
-  "family.code.title": "Supervise a teen’s account", // en
-  "family.code.making": "Making a code…", // en
-  "family.code.label": "Family code {digits}", // en
-  "family.code.qr": "QR code for joining {name}’s family", // en
-  "family.code.orType": "Or type this code on their phone", // en
-  "family.code.until": "Works until {time}", // en
-  "family.code.step1": "On your teen’s phone, open Parley and go to Settings → Family.", // en
-  "family.code.step2": "Tap Join a family, then scan this code or type the six digits.", // en
-  "family.code.step3": "They see your name and exactly what you can see, and say yes. Then you confirm here.", // en
-  "family.code.expiredTitle": "This code has run out", // en
-  "family.code.expiredText": "Codes work for 15 minutes. Make a new one when your teen is ready.", // en
-  "family.code.new": "New code", // en
-  "family.code.failed": "Couldn’t make a code", // en
-  "family.confirm.title": "{name} entered your code", // en
-  "family.confirm.text": "Confirm only if this is your teen’s account. Next you choose who can reach them.", // en
-  "family.confirm.yes": "Confirm", // en
-  "family.confirm.no": "Not my teen", // en
-  "family.confirm.done": "You now supervise {name}’s account", // en
-  "family.confirm.declined": "Done. {name} isn’t linked to you.", // en
-  "family.join.title": "Join a family", // en
-  "family.join.enter": "Enter the six-digit code from your parent or carer.", // en
-  "family.join.codeLabel": "Family code", // en
-  "family.join.continue": "Continue", // en
-  "family.join.scan": "Scan their code", // en
-  "family.join.type": "Type the code instead", // en
-  "family.join.pointCamera": "Point your camera at the code on their phone", // en
-  "family.join.who": "{name} will supervise your account", // en
-  "family.join.can": "{name} will be able to", // en
-  "family.join.canRules": "Choose who can message you and who can add you to groups", // en
-  "family.join.canApps": "Turn channels and Meet people on or off, and set quiet hours", // en
-  "family.join.canAlerts": "Get the alerts below. You’ll see each one too.", // en
-  "family.join.cant": "{name} won’t be able to read your messages or see who you talk to.", // en
-  "family.join.leave": "You can ask to end it at any time. It ends 7 days later, or sooner if {name} agrees.", // en
-  "family.join.yes": "Join", // en
-  "family.join.joining": "Joining…", // en
-  "family.join.sent": "Now {name} confirms on their phone", // en
-  "family.join.back": "Use another code", // en
-  "family.pending.title": "Waiting for {name}", // en
-  "family.pending.text": "{name} confirms on their phone. Nothing changes until they do.", // en
-  "family.pending.cancel": "Cancel", // en
-  "family.pending.cancelled": "Cancelled. You’re not in a family.", // en
-  "family.teen.title": "Your account is supervised by {name}", // en
-  "family.teen.since": "Since {date}", // en
-  "family.teen.setTitle": "What {name} has set", // en
-  "family.teen.messages": "Who can message you", // en
-  "family.teen.groups": "Who can add you to groups", // en
-  "family.teen.channels": "Channels", // en
-  "family.teen.meet": "Meet people", // en
-  "family.teen.profile": "Who sees your status, photo, about and last seen", // en
-  "family.teen.quiet": "Quiet hours", // en
-  "family.teen.media": "Media from people who aren’t your contacts", // en
-  "family.teen.mediaValue": "Waits for you to tap it", // en
-  "family.teen.lockedNote": "These stay as {name} set them while you’re supervised. Ask them if you’d like one changed.", // en
-  "family.teen.messagesContacts": "Your contacts", // en
-  "family.teen.messagesApprove": "Your contacts, and people {name} says yes to", // en
-  "family.teen.groupsContacts": "Your contacts", // en
-  "family.teen.groupsApprove": "Only with {name}’s yes", // en
-  "family.teen.groupsNobody": "Nobody. Invite links still work.", // en
-  "family.teen.profileContacts": "Your contacts", // en
-  "family.teen.profileNobody": "Nobody", // en
-  "family.teen.sees.title": "What {name} sees", // en
-  "family.teen.sees.groups": "When you join or leave a group, and how many people are in it", // en
-  "family.teen.sees.size": "When a group you’re in reaches 30, 100 or 250 people", // en
-  "family.teen.sees.requests": "When you get a message request, but not who it’s from", // en
-  "family.teen.sees.approve": "Who wants to message you or add you to a group, so they can say yes or no", // en
-  "family.teen.never.title": "What {name} never sees", // en
-  "family.teen.never.messages": "Your messages, photos, voice notes, calls or status updates", // en
-  "family.teen.never.who": "Who you talk to", // en
-  "family.teen.never.groups": "Group names, or who is in them", // en
-  "family.teen.never.note": "Parley can’t read your messages either. Every alert {name} gets also shows to you, in your chat with them.", // en
-  "family.teen.askEnd": "Ask to end supervision", // en
-  "family.teen.askEndSub": "{name} is told. It ends after 7 days, or sooner if they agree.", // en
-  "family.teen.askEndTitle": "Ask to end supervision?", // en
-  "family.teen.askEndBody": "{name} will be told. Supervision ends on {date}, or sooner if they agree. You can change your mind until then.", // en
-  "family.teen.askEndAction": "Ask to end", // en
-  "family.teen.asked": "{name} was told", // en
-  "family.teen.ending": "Supervision ends on {date}", // en
-  "family.teen.endingSub": "Or sooner, if {name} agrees.", // en
-  "family.teen.keep": "Keep supervision", // en
-  "family.teen.kept": "Supervision stays on. {name} was told.", // en
+  "section.family": "Familia",
+  "home.familySub": "Simamia akaunti ya kijana, au jiunge na familia",
+  "home.familySupervising": "Unamsimamia {name}",
+  "home.familySupervisingMany_one": "Unasimamia akaunti {count}",
+  "home.familySupervisingMany_other": "Unasimamia akaunti {count}",
+  "home.familySupervisedBy": "Anasimamiwa na {name}",
+  "home.familyWaiting": "Inasubiri {name} athibitishe",
+  "family.alertTitle": "Familia",
+  "family.intro.title": "Usimamizi wa familia",
+  "family.intro.text": "Mzazi au mlezi anaweza kuchagua nani anayemfikia kijana kwenye Parley. Ujumbe unabaki umesimbwa fiche kutoka mwanzo hadi mwisho: hakuna mtu katika familia anayeweza kuusoma, wala Parley.",
+  "family.start.group": "Anza",
+  "family.start.supervise": "Simamia akaunti ya kijana",
+  "family.start.superviseSub": "Onyesha msimbo ili kijana wako auweke kwenye simu yake",
+  "family.start.join": "Jiunge na familia",
+  "family.start.joinSub": "Weka msimbo kutoka kwa mzazi au mlezi wako",
+  "family.sees.title": "Anachoona mzazi",
+  "family.sees.groups": "Kijana anapojiunga na kikundi au kukiacha, na watu wangapi walio ndani yake",
+  "family.sees.size": "Kikundi alichomo kijana kinapofikia watu 30, 100 au 250",
+  "family.sees.requests": "Kijana anapopata ombi la ujumbe, lakini si kutoka kwa nani",
+  "family.sees.approve": "Nani anataka kumtumia kijana ujumbe au kumwongeza kwenye kikundi, kama mzazi alichagua kusema ndiyo au hapana kwa hayo",
+  "family.never.title": "Asichoona mzazi kamwe",
+  "family.never.messages": "Ujumbe, picha, ujumbe wa sauti, simu au masasisho ya hali",
+  "family.never.who": "Kijana anazungumza na nani",
+  "family.never.groups": "Majina ya vikundi, au walio ndani yake",
+  "family.never.note": "Parley haiwezi kusoma ujumbe pia: umesimbwa fiche kutoka mwanzo hadi mwisho. Kila arifa anayopata mzazi pia inaonekana kwa kijana, kwenye mazungumzo yao.",
+  "family.code.title": "Simamia akaunti ya kijana",
+  "family.code.making": "Inatengeneza msimbo…",
+  "family.code.label": "Msimbo wa familia {digits}",
+  "family.code.qr": "Msimbo wa QR wa kujiunga na familia ya {name}",
+  "family.code.orType": "Au andika msimbo huu kwenye simu yake",
+  "family.code.until": "Unafanya kazi hadi {time}",
+  "family.code.step1": "Kwenye simu ya kijana wako, fungua Parley kisha nenda kwenye Mipangilio → Familia.",
+  "family.code.step2": "Gusa Jiunge na familia, kisha changanua msimbo huu au andika tarakimu sita.",
+  "family.code.step3": "Wanaona jina lako na hasa unachoweza kuona, kisha wanasema ndiyo. Kisha unathibitisha hapa.",
+  "family.code.expiredTitle": "Msimbo huu umeisha muda",
+  "family.code.expiredText": "Misimbo hufanya kazi kwa dakika 15. Tengeneza mpya kijana wako atakapokuwa tayari.",
+  "family.code.new": "Msimbo mpya",
+  "family.code.failed": "Msimbo haukuweza kutengenezwa",
+  "family.confirm.title": "{name} ameingiza msimbo wako",
+  "family.confirm.text": "Thibitisha tu kama hii ni akaunti ya kijana wako. Kisha utachagua nani anayeweza kumfikia.",
+  "family.confirm.yes": "Thibitisha",
+  "family.confirm.no": "Si kijana wangu",
+  "family.confirm.done": "Sasa unasimamia akaunti ya {name}",
+  "family.confirm.declined": "Imekamilika. {name} hajaunganishwa nawe.",
+  "family.join.title": "Jiunge na familia",
+  "family.join.enter": "Weka msimbo wa tarakimu sita kutoka kwa mzazi au mlezi wako.",
+  "family.join.codeLabel": "Msimbo wa familia",
+  "family.join.continue": "Endelea",
+  "family.join.scan": "Changanua msimbo wao",
+  "family.join.type": "Andika msimbo badala yake",
+  "family.join.pointCamera": "Elekeza kamera yako kwenye msimbo ulio kwenye simu yao",
+  "family.join.who": "{name} atasimamia akaunti yako",
+  "family.join.can": "{name} ataweza",
+  "family.join.canRules": "Chagua nani anaweza kukutumia ujumbe na nani anaweza kukuongeza kwenye vikundi",
+  "family.join.canApps": "Washa au zima chaneli na Kutana na watu, na uweke saa za utulivu",
+  "family.join.canAlerts": "Pata arifa zilizo hapa chini. Utaona kila moja pia.",
+  "family.join.cant": "{name} hataweza kusoma ujumbe wako wala kuona unayezungumza naye.",
+  "family.join.leave": "Unaweza kuomba ikomeshwe wakati wowote. Inaisha baada ya siku 7, au mapema {name} akikubali.",
+  "family.join.yes": "Jiunge",
+  "family.join.joining": "Inajiunga…",
+  "family.join.sent": "Sasa {name} anathibitisha kwenye simu yake",
+  "family.join.back": "Tumia msimbo mwingine",
+  "family.pending.title": "Inasubiri {name}",
+  "family.pending.text": "{name} anathibitisha kwenye simu yake. Hakuna kinachobadilika hadi afanye hivyo.",
+  "family.pending.cancel": "Ghairi",
+  "family.pending.cancelled": "Imeghairiwa. Hauko kwenye familia.",
+  "family.teen.title": "Akaunti yako inasimamiwa na {name}",
+  "family.teen.since": "Tangu {date}",
+  "family.teen.setTitle": "Alichoweka {name}",
+  "family.teen.messages": "Nani anaweza kukutumia ujumbe",
+  "family.teen.groups": "Nani anaweza kukuongeza kwenye vikundi",
+  "family.teen.channels": "Chaneli",
+  "family.teen.meet": "Kutana na watu",
+  "family.teen.profile": "Nani anaona hali yako, picha, maelezo na mara ya mwisho kuonekana",
+  "family.teen.quiet": "Saa za utulivu",
+  "family.teen.media": "Midia kutoka kwa watu ambao si anwani zako",
+  "family.teen.mediaValue": "Inasubiri ubonyeze",
+  "family.teen.lockedNote": "Haya hubaki kama alivyoweka {name} ukisimamiwa. Muulize ukitaka mojawapo libadilishwe.",
+  "family.teen.messagesContacts": "Anwani zako",
+  "family.teen.messagesApprove": "Anwani zako, na watu ambao {name} anasema ndiyo kwao",
+  "family.teen.groupsContacts": "Anwani zako",
+  "family.teen.groupsApprove": "Kwa ndiyo ya {name} pekee",
+  "family.teen.groupsNobody": "Hakuna. Viungo vya mwaliko bado vinafanya kazi.",
+  "family.teen.profileContacts": "Anwani zako",
+  "family.teen.profileNobody": "Hakuna",
+  "family.teen.sees.title": "Anachoona {name}",
+  "family.teen.sees.groups": "Unapojiunga na kikundi au kukiacha, na watu wangapi walio ndani yake",
+  "family.teen.sees.size": "Kikundi ulichomo kinapofikia watu 30, 100 au 250",
+  "family.teen.sees.requests": "Unapopata ombi la ujumbe, lakini si kutoka kwa nani",
+  "family.teen.sees.approve": "Nani anataka kukutumia ujumbe au kukuongeza kwenye kikundi, ili aseme ndiyo au hapana",
+  "family.teen.never.title": "Asichoona {name} kamwe",
+  "family.teen.never.messages": "Ujumbe wako, picha, ujumbe wa sauti, simu au masasisho ya hali",
+  "family.teen.never.who": "Unazungumza na nani",
+  "family.teen.never.groups": "Majina ya vikundi, au walio ndani yake",
+  "family.teen.never.note": "Parley haiwezi kusoma ujumbe wako pia. Kila arifa anayopata {name} pia inaonekana kwako, kwenye mazungumzo yako naye.",
+  "family.teen.askEnd": "Omba usimamizi ukomeshwe",
+  "family.teen.askEndSub": "{name} anaambiwa. Unaisha baada ya siku 7, au mapema akikubali.",
+  "family.teen.askEndTitle": "Kuomba usimamizi ukomeshwe?",
+  "family.teen.askEndBody": "{name} ataambiwa. Usimamizi unaisha tarehe {date}, au mapema akikubali. Unaweza kubadili mawazo hadi wakati huo.",
+  "family.teen.askEndAction": "Omba ukomeshwe",
+  "family.teen.asked": "{name} ameambiwa",
+  "family.teen.ending": "Usimamizi unaisha tarehe {date}",
+  "family.teen.endingSub": "Au mapema, {name} akikubali.",
+  "family.teen.keep": "Endelea na usimamizi",
+  "family.teen.kept": "Usimamizi unaendelea. {name} ameambiwa.",
   "family.on": "On", // en
-  "family.off": "Off", // en
-  "family.quiet.span": "{from} to {to}", // en
-  "family.setBy": "Set by {name}", // en
-  "family.held": "{name} set this in Family. Ask them if you’d like it changed.", // en
-  "family.quietRow": "Quiet hours", // en
-  "family.quietRowSub": "{span}, set by {name}. Only {name}’s calls ring then.", // en
-  "family.parent.pick": "Whose account", // en
-  "family.parent.since": "Supervised since {date}", // en
-  "family.parent.reach": "Who can reach {name}", // en
-  "family.parent.messages": "Who can message {name}", // en
-  "family.parent.groups": "Who can add {name} to groups", // en
-  "family.parent.messagesContacts": "Contacts only", // en
-  "family.parent.messagesContactsSub": "People {name} doesn’t know can’t start a chat", // en
-  "family.parent.messagesApprove": "Contacts, and people you say yes to", // en
-  "family.parent.messagesApproveSub": "Someone new waits for your yes before {name} sees anything from them", // en
-  "family.parent.groupsContacts": "Contacts only", // en
-  "family.parent.groupsContactsSub": "Only people {name} knows can add them", // en
-  "family.parent.groupsApprove": "Ask me first", // en
-  "family.parent.groupsApproveSub": "Each time someone adds {name} to a group, you say yes or no", // en
-  "family.parent.groupsNobody": "Nobody", // en
-  "family.parent.groupsNobodySub": "{name} can still join with an invite link someone sends them", // en
-  "family.parent.use": "What {name} can use", // en
-  "family.parent.channels": "Channels", // en
-  "family.parent.channelsSub": "Following public channels", // en
-  "family.parent.meet": "Meet people", // en
-  "family.parent.meetSub": "Finding, and being found by, people they don’t know", // en
-  "family.parent.profile": "Who sees their status, photo, about and last seen", // en
-  "family.parent.profileContacts": "Contacts only", // en
-  "family.parent.profileContactsSub": "Anyone else sees only their name", // en
-  "family.parent.profileNobody": "Nobody", // en
-  "family.parent.profileNobodySub": "No one sees their status, photo, about or last seen", // en
-  "family.parent.profileGroup": "Profile", // en
-  "family.parent.quiet": "Quiet hours", // en
-  "family.parent.quietSub": "No alerts on {name}’s phone between these times. Your calls still ring.", // en
-  "family.parent.quietFrom": "From", // en
+  "family.off": "Imezimwa",
+  "family.quiet.span": "{from} hadi {to}",
+  "family.setBy": "Imewekwa na {name}",
+  "family.held": "{name} ameweka hili kwenye Familia. Muulize ukitaka libadilishwe.",
+  "family.quietRow": "Saa za utulivu",
+  "family.quietRowSub": "{span}, imewekwa na {name}. Ni simu za {name} pekee zinazolia wakati huo.",
+  "family.parent.pick": "Akaunti ya nani",
+  "family.parent.since": "Anasimamiwa tangu {date}",
+  "family.parent.reach": "Nani anaweza kumfikia {name}",
+  "family.parent.messages": "Nani anaweza kumtumia {name} ujumbe",
+  "family.parent.groups": "Nani anaweza kumwongeza {name} kwenye vikundi",
+  "family.parent.messagesContacts": "Anwani pekee",
+  "family.parent.messagesContactsSub": "Watu ambao {name} hawafahamu hawawezi kuanzisha mazungumzo",
+  "family.parent.messagesApprove": "Anwani, na watu unaosema ndiyo kwao",
+  "family.parent.messagesApproveSub": "Mtu mpya husubiri ndiyo yako kabla {name} hajaona chochote kutoka kwake",
+  "family.parent.groupsContacts": "Anwani pekee",
+  "family.parent.groupsContactsSub": "Ni watu ambao {name} anawafahamu pekee wanaoweza kumwongeza",
+  "family.parent.groupsApprove": "Niulize kwanza",
+  "family.parent.groupsApproveSub": "Kila mtu anapomwongeza {name} kwenye kikundi, unasema ndiyo au hapana",
+  "family.parent.groupsNobody": "Hakuna",
+  "family.parent.groupsNobodySub": "{name} bado anaweza kujiunga kwa kiungo cha mwaliko anachotumiwa na mtu",
+  "family.parent.use": "Anachoweza kutumia {name}",
+  "family.parent.channels": "Chaneli",
+  "family.parent.channelsSub": "Kufuata chaneli za umma",
+  "family.parent.meet": "Kutana na watu",
+  "family.parent.meetSub": "Kutafuta watu asiowajua, na kupatikana nao",
+  "family.parent.profile": "Nani anaona hali, picha, maelezo na mara ya mwisho kuonekana kwake",
+  "family.parent.profileContacts": "Anwani pekee",
+  "family.parent.profileContactsSub": "Wengine wanaona jina lake tu",
+  "family.parent.profileNobody": "Hakuna",
+  "family.parent.profileNobodySub": "Hakuna anayeona hali, picha, maelezo wala mara yake ya mwisho kuonekana",
+  "family.parent.profileGroup": "Wasifu",
+  "family.parent.quiet": "Saa za utulivu",
+  "family.parent.quietSub": "Hakuna arifa kwenye simu ya {name} kati ya nyakati hizi. Simu zako bado zinalia.",
+  "family.parent.quietFrom": "Kuanzia",
   "family.parent.quietTo": "To", // en
-  "family.parent.quietNote": "On {name}’s own clock, wherever they are.", // en
-  "family.parent.media": "Media from people they don’t know", // en
-  "family.parent.mediaSub": "Photos, videos and files from people who aren’t {name}’s contacts wait for a tap. Always on.", // en
-  "family.parent.waiting": "Waiting for you", // en
-  "family.parent.askMessage": "Wants to message {name}", // en
-  "family.parent.askGroup_one": "Wants to add {name} to a group of {count} person", // en
-  "family.parent.askGroup_other": "Wants to add {name} to a group of {count} people", // en
-  "family.parent.askNote": "You see who is asking, so you can decide. You never see what they wrote.", // en
-  "family.parent.allow": "Say yes", // en
-  "family.parent.decline": "Say no", // en
-  "family.parent.allowLabel": "Say yes to {name}", // en
-  "family.parent.declineLabel": "Say no to {name}", // en
-  "family.parent.allowedMessage": "Done. {name} sees it in their message requests.", // en
-  "family.parent.allowedGroup": "Done. {name} is in the group now.", // en
-  "family.parent.declined": "Done. {name} won’t see it.", // en
-  "family.parent.endAsked": "{name} asked to end supervision", // en
-  "family.parent.endAskedSub": "It ends on {date}. You can agree and end it now.", // en
-  "family.parent.agree": "End it now", // en
-  "family.parent.end": "Stop supervising", // en
-  "family.parent.endTitle": "Stop supervising {name}?", // en
-  "family.parent.endBody": "Their settings stay as they are now, and become theirs to change. You’ll both be told.", // en
-  "family.parent.endAction": "Stop supervising", // en
-  "family.parent.ended": "You no longer supervise {name}’s account", // en
-  "family.parent.another": "Supervise another account", // en
-  "family.parent.anotherSub": "Each teen has their own settings", // en
-  "family.channelsOff.title": "Channels are off", // en
-  "family.channelsOff.text": "{name} turned off channels for your account in Family. You can ask them about it.", // en
-  "family.meetOff.title": "Meet people is off", // en
-  "family.meetOff.text": "{name} turned off Meet people for your account, so people you don’t know can’t find you here.", // en
-  "chats.voiceTranscriptsNoteLocal": "Your voice messages are written down on this device. The recording doesn’t leave it.", // en
-  "chats.voiceTranscriptsNoteSoon": "This browser can write {language} down on this device once it has downloaded it, which starts with your next voice message. Until then, its speech service hears each recording: Chrome sends it to Google, and Edge to Microsoft.", // en
-  "chats.voiceTranscriptsNoteService": "To write a voice message down, this browser’s speech service hears the recording: Chrome sends it to Google, and Edge to Microsoft.", // en
-  "chats.voiceTranscriptsNoteNone": "This browser can’t write voice messages down, so they’re sent without words.", // en
-  "section.business": "Business tools", // en
-  "home.businessSub": "Profile, hours, catalogue, labels", // en
-  "home.businessOn": "On · {category}", // en
-  "business.introTitle": "Parley for business", // en
-  "business.introBody": "Everything a small shop needs, free: a business profile, opening hours, greeting and away notes, quick replies, labels and a catalogue. No fees per message, no ads, and your chats stay end-to-end encrypted.", // en
-  "business.account": "Business account", // en
-  "business.accountOn": "Customers see your business profile and the Business mark", // en
-  "business.accountOff": "Turn on to use the tools below", // en
-  "business.turnedOn": "Business tools are on", // en
-  "business.turnedOff": "Business tools are off. Your profile is kept for when you turn them back on.", // en
-  "business.cantLoad": "Business tools didn’t load. Check your connection and try again.", // en
-  "business.profileTitle": "Business profile", // en
-  "business.profileNote": "Your business profile is public: anyone on Parley who can see you can read it, as they can your name and photo.", // en
-  "business.category": "Category", // en
-  "business.description": "Description", // en
-  "business.descriptionHint": "What you sell or do, in a line or two", // en
-  "business.address": "Address", // en
-  "business.addressHint": "Where customers can find you", // en
-  "business.website": "Website", // en
+  "family.parent.quietNote": "Kwa saa ya {name} mwenyewe, popote alipo.",
+  "family.parent.media": "Midia kutoka kwa watu asiowajua",
+  "family.parent.mediaSub": "Picha, video na faili kutoka kwa watu ambao si anwani za {name} husubiri kubonyezwa. Huwa imewashwa kila wakati.",
+  "family.parent.waiting": "Zinakusubiri",
+  "family.parent.askMessage": "Anataka kumtumia {name} ujumbe",
+  "family.parent.askGroup_one": "Anataka kumwongeza {name} kwenye kikundi cha mtu {count}",
+  "family.parent.askGroup_other": "Anataka kumwongeza {name} kwenye kikundi cha watu {count}",
+  "family.parent.askNote": "Unaona nani anaomba, ili uamue. Hutawahi kuona alichoandika.",
+  "family.parent.allow": "Sema ndiyo",
+  "family.parent.decline": "Sema hapana",
+  "family.parent.allowLabel": "Sema ndiyo kwa {name}",
+  "family.parent.declineLabel": "Sema hapana kwa {name}",
+  "family.parent.allowedMessage": "Imekamilika. {name} anakiona kwenye maombi yake ya ujumbe.",
+  "family.parent.allowedGroup": "Imekamilika. {name} sasa yuko kwenye kikundi.",
+  "family.parent.declined": "Imekamilika. {name} hataliona.",
+  "family.parent.endAsked": "{name} ameomba usimamizi ukomeshwe",
+  "family.parent.endAskedSub": "Unaisha tarehe {date}. Unaweza kukubali na kuukomesha sasa.",
+  "family.parent.agree": "Ukomeshe sasa",
+  "family.parent.end": "Acha kusimamia",
+  "family.parent.endTitle": "Uache kumsimamia {name}?",
+  "family.parent.endBody": "Mipangilio yake inabaki kama ilivyo sasa, na inakuwa yake kuibadilisha. Nyote mtaambiwa.",
+  "family.parent.endAction": "Acha kusimamia",
+  "family.parent.ended": "Hausimamii tena akaunti ya {name}",
+  "family.parent.another": "Simamia akaunti nyingine",
+  "family.parent.anotherSub": "Kila kijana ana mipangilio yake",
+  "family.channelsOff.title": "Chaneli zimezimwa",
+  "family.channelsOff.text": "{name} amezima chaneli kwa akaunti yako kwenye Familia. Unaweza kumuuliza kuhusu hilo.",
+  "family.meetOff.title": "Kutana na watu imezimwa",
+  "family.meetOff.text": "{name} amezima Kutana na watu kwa akaunti yako, kwa hivyo watu usiowajua hawawezi kukupata hapa.",
+  "section.business": "Zana za biashara",
+  "home.businessSub": "Wasifu, saa, katalogi, lebo",
+  "home.businessOn": "Imewashwa · {category}",
+  "business.introTitle": "Parley kwa biashara",
+  "business.introBody": "Kila kitu ambacho duka dogo linahitaji, bila malipo: wasifu wa biashara, saa za kufungua, ujumbe wa kukaribisha na wa kutokuwepo, majibu ya haraka, lebo na katalogi. Hakuna ada kwa kila ujumbe, hakuna matangazo, na mazungumzo yako yanabaki yamesimbwa fiche kutoka mwanzo hadi mwisho.",
+  "business.account": "Akaunti ya biashara",
+  "business.accountOn": "Wateja wanaona wasifu wa biashara yako na alama ya Biashara",
+  "business.accountOff": "Washa ili utumie zana zilizo hapa chini",
+  "business.turnedOn": "Zana za biashara zimewashwa",
+  "business.turnedOff": "Zana za biashara zimezimwa. Wasifu wako unahifadhiwa hadi uzirudishe.",
+  "business.cantLoad": "Zana za biashara hazikupakia. Angalia muunganisho wako kisha ujaribu tena.",
+  "business.profileTitle": "Wasifu wa biashara",
+  "business.profileNote": "Wasifu wa biashara yako ni wa umma: yeyote kwenye Parley anayeweza kukuona anaweza kuusoma, kama jina na picha yako.",
+  "business.category": "Kategoria",
+  "business.description": "Maelezo",
+  "business.descriptionHint": "Unachouza au kufanya, kwa mstari mmoja au miwili",
+  "business.address": "Anwani ya mahali",
+  "business.addressHint": "Mahali wateja wanapoweza kukupata",
+  "business.website": "Tovuti",
   "business.websiteHint": "shop.example.com", // en
-  "business.email": "Email", // en
+  "business.email": "Barua pepe",
   "business.emailHint": "orders@example.com", // en
-  "business.notSet": "Not set", // en
-  "business.saved": "Saved", // en
-  "business.hoursTitle": "Opening hours", // en
-  "business.hoursRow": "Hours", // en
-  "business.hoursNone": "Not set, so customers never see you as closed", // en
+  "business.notSet": "Haijawekwa",
+  "business.saved": "Imehifadhiwa",
+  "business.hoursTitle": "Saa za kufungua",
+  "business.hoursRow": "Saa",
+  "business.hoursNone": "Haijawekwa, kwa hivyo wateja hawakuoni umefungwa kamwe",
   "business.hoursSummary": "{state} · {when}", // en
-  "business.hoursSetHint": "While you’re closed, your away note shows by itself.", // en
-  "business.hoursZone": "Time zone", // en
-  "business.hoursZoneHint": "Your hours are kept in this time zone, so customers anywhere see when you’re open.", // en
-  "business.hoursOpen": "Opens", // en
-  "business.hoursClose": "Closes", // en
-  "business.hoursOpenOn": "Opens on {day}", // en
-  "business.hoursCloseOn": "Closes on {day}", // en
-  "business.hoursAllDay": "Open 24 hours", // en
-  "business.hoursClosed": "Closed", // en
-  "business.hoursDay": "Open on {day}", // en
-  "business.hoursPastMidnight": "Closes after midnight", // en
-  "business.hoursSaved": "Opening hours saved", // en
-  "business.hoursCleared": "Opening hours removed", // en
-  "business.hoursRemove": "Remove opening hours", // en
-  "business.hoursNoneOpen": "Open at least one day, or remove your opening hours.", // en
-  "business.notesTitle": "Messages to customers", // en
-  "business.notesNote": "These show in your customers’ own app. Nothing is sent as a message, so your chats stay end-to-end encrypted.", // en
-  "business.greeting": "Greeting", // en
-  "business.greetingSub": "Shows at the top of a new chat with you", // en
-  "business.greetingPlaceholder": "Hi! Thanks for getting in touch. How can we help?", // en
-  "business.away": "Away note", // en
-  "business.awaySub": "Shows above the message box while you’re closed", // en
-  "business.awayPlaceholder": "We’re closed right now. We’ll reply as soon as we open.", // en
-  "business.awayNow": "Away now", // en
-  "business.awayNowSub": "Show your away note now, whatever your hours say", // en
-  "business.awayNowNeedsNote": "Write an away note first, then turn on Away now.", // en
-  "business.toolsTitle": "Tools", // en
-  "business.quickReplies": "Quick replies", // en
-  "business.quickRepliesSub": "Type / in a chat to use one", // en
-  "business.labels": "Labels", // en
-  "business.labelsSub": "Sort your chats: New customer, Paid…", // en
-  "business.catalogue": "Catalogue", // en
-  "business.catalogueSub": "Show what you sell, and send it into any chat", // en
-  "business.preview": "See your profile as customers do", // en
-  "business.previewTitle": "Your business profile", // en
-  "business.free": "Free for every business. No fees per message, no paid badges, no ads.", // en
-  "business.category.shop": "Shop", // en
-  "business.category.food": "Food and drink", // en
-  "business.category.grocery": "Grocery", // en
-  "business.category.clothing": "Clothing and shoes", // en
-  "business.category.beauty": "Beauty, salon and spa", // en
-  "business.category.health": "Health and medical", // en
-  "business.category.education": "Education and tuition", // en
-  "business.category.professional": "Professional services", // en
-  "business.category.home": "Home services and repairs", // en
-  "business.category.auto": "Cars and bikes", // en
-  "business.category.travel": "Travel and hotels", // en
-  "business.category.events": "Events and photography", // en
-  "business.category.tech": "Phones, computers and electronics", // en
-  "business.category.other": "Other business", // en
-  "business.quick.title": "Quick replies", // en
-  "business.quick.empty": "No quick replies yet. Save the answers you give most, then type / in any chat to send one.", // en
-  "business.quick.add": "New quick reply", // en
-  "business.quick.edit": "Edit quick reply", // en
-  "business.quick.shortcut": "Shortcut", // en
-  "business.quick.shortcutHint": "Letters and numbers, no spaces", // en
-  "business.quick.text": "Reply", // en
-  "business.quick.delete": "Delete quick reply", // en
-  "business.quick.taken": "Another quick reply already has this shortcut.", // en
-  "business.quick.limit": "You can save up to {max} quick replies.", // en
-  "business.quick.defaultThanks": "Thank you for your order! We’ll let you know as soon as it’s ready.", // en
-  "business.quick.defaultShortcut": "thanks", // en
-  "business.quick.saved": "Quick reply saved", // en
-  "business.quick.deleted": "Quick reply deleted", // en
-  "business.labels.title": "Labels", // en
-  "business.labels.hint": "Put labels on chats from a chat’s menu or its info, then filter by them in Chats.", // en
-  "business.labels.add": "New label", // en
-  "business.labels.edit": "Edit label", // en
-  "business.labels.name": "Label name", // en
-  "business.labels.color": "Colour", // en
-  "business.labels.colorName": "Colour {n}", // en
-  "business.labels.delete": "Delete label", // en
-  "business.labels.deleteTitle": "Delete this label?", // en
-  "business.labels.deleteBody": "It comes off every chat it’s on. The chats stay as they are.", // en
-  "business.labels.chats_one": "{count} chat", // en
-  "business.labels.chats_other": "{count} chats", // en
-  "business.labels.limit": "You can have up to {max} labels.", // en
-  "business.labels.empty": "No labels yet.", // en
-  "business.labels.default.newCustomer": "New customer", // en
-  "business.labels.default.newOrder": "New order", // en
-  "business.labels.default.pendingPayment": "Pending payment", // en
-  "business.labels.default.paid": "Paid", // en
-  "business.labels.default.orderComplete": "Order complete", // en
-  "business.items.title": "Catalogue", // en
-  "business.items.empty": "Add what you sell: a photo, a name and a price. Customers see it on your profile, and you can send any item into a chat.", // en
-  "business.items.add": "Add item", // en
-  "business.items.edit": "Edit item", // en
-  "business.items.count": "{count} of {max}", // en
-  "business.items.photos": "Photos", // en
-  "business.items.addPhoto": "Add photo", // en
-  "business.items.removePhoto": "Remove photo", // en
-  "business.items.photosHint": "Up to {max} photos. The first one shows in your catalogue.", // en
-  "business.items.name": "Name", // en
-  "business.items.price": "Price", // en
-  "business.items.priceHint": "Leave empty to show no price", // en
-  "business.items.currency": "Currency", // en
-  "business.items.description": "Description", // en
-  "business.items.link": "Link", // en
-  "business.items.linkHint": "A web page for this item, if it has one", // en
-  "business.items.delete": "Remove from catalogue", // en
-  "business.items.deleteTitle": "Remove this item?", // en
-  "business.items.deleteBody": "It goes from your catalogue. Cards you’ve already sent stay in their chats.", // en
-  "business.items.saved": "Item saved", // en
-  "business.items.removed": "Item removed", // en
-  "business.items.uploading": "Adding photo…", // en
-  "business.items.full": "Your catalogue is full ({max} items). Remove one to add another.", // en
-  "business.items.photoFailed": "That photo couldn’t be added. Try another one.", // en
-  "autoDownload.roaming": "When roaming", // en
-  "autoDownload.roamingNote": "What’s ticked downloads by itself while your phone is roaming. Anything else waits for a tap.", // en
-  "autoDownload.roamingUnknown": "What’s ticked downloads by itself while your phone is roaming. This device can’t tell when it’s roaming, so on mobile data it follows the mobile data list. The Android app can tell.", // en
-  "autoDownload.strangers": "From people who aren’t your contacts", // en
-  "autoDownload.strangersOn": "Only when you tap", // en
-  "autoDownload.strangersOff": "As the lists above say", // en
-  "autoDownload.strangersSwitch": "Only when you tap, from people who aren’t your contacts", // en
-  "cleanup.title": "Remove old media from this device", // en
-  "cleanup.off": "Off", // en
-  "cleanup.30d": "After 30 days", // en
-  "cleanup.90d": "After 90 days", // en
-  "cleanup.1y": "After 1 year", // en
-  "cleanup.offSub": "Media stays on this device until you delete it", // en
-  "cleanup.30dSub": "For a phone that’s short on space", // en
-  "cleanup.90dSub": "Keeps about the last three months", // en
-  "cleanup.1ySub": "Keeps about the last year", // en
-  "cleanup.note": "Media this device has kept for longer goes, when Parley opens and once a day. Starred messages, your saved files and chat theme photos keep theirs. Only the copy on this device goes: the message stays, and its media downloads again when you open it.", // en
-  "cleanup.pending": "Runs when Parley opens, and once a day after that.", // en
-  "cleanup.last_one": "Last run {when}: removed {count} file, freeing {size}.", // en
-  "cleanup.last_other": "Last run {when}: removed {count} files, freeing {size}.", // en
-  "cleanup.lastNone": "Last run {when}: nothing was old enough to remove.", // en
-  "cleanup.done_one": "Removed {count} old file from this device, freeing {size}", // en
-  "cleanup.done_other": "Removed {count} old files from this device, freeing {size}", // en
-  "cleanup.doneNone": "Nothing on this device is old enough to remove yet", // en
-  "manage.legendPhotos": "Photos", // en
-  "manage.legendVideos": "Videos", // en
-  "manage.legendAudio": "Audio", // en
-  "manage.legendDocuments": "Documents", // en
-  "manage.legendOtherMedia": "Other media", // en
-  "manage.kindValue": "{kind} {size}", // en
-  "manage.barKinds": "Storage this browser gives Parley. Media: {kinds}. Other data: {other}. Free: {free}.", // en
-  "manage.biggest": "Biggest files", // en
-  "manage.biggestSub": "Everything on this device, largest first, with its chat and date", // en
-  "manage.rowLabel": "{name}, {place}, {date}, {size}", // en
-  "manage.showMore_one": "Show {count} more", // en
-  "manage.showMore_other": "Show {count} more", // en
-  "manage.dupes": "Duplicates", // en
-  "manage.dupesChecking": "Looking for copies…", // en
-  "manage.dupesCheckingCount_one": "Comparing {count} file…", // en
-  "manage.dupesCheckingCount_other": "Comparing {count} files…", // en
-  "manage.dupesNone": "None found", // en
-  "manage.dupesFound_one": "{count} extra copy · {size} to free", // en
-  "manage.dupesFound_other": "{count} extra copies · {size} to free", // en
-  "manage.dupesFree": "{size} to free", // en
-  "manage.dupesSub_one": "{count} extra copy of a file kept here", // en
-  "manage.dupesSub_other": "{count} extra copies of files kept here", // en
-  "manage.dupesAll": "Keep one of each", // en
-  "manage.dupesAllBody": "One copy of each file stays on this device. The others leave it: their messages stay, and download again when you open them.", // en
-  "manage.copies_one": "{count} copy · {size}", // en
-  "manage.copies_other": "{count} copies · {size} each", // en
-  "manage.frees": "Frees {size}", // en
-  "manage.keep": "Keep", // en
-  "manage.keepWhich": "Which copy to keep", // en
-  "manage.keepThis": "Keep this copy: {name}, {place}, {date}", // en
-  "manage.keepOne": "Keep one, delete the rest", // en
-  "manage.dupesEmptyTitle": "No duplicates on this device", // en
-  "manage.dupesEmptyText": "When the same file is kept here twice, sent in two chats or sent again, it shows here.", // en
-  "manage.dupesNote": "Copies are found by what’s in them, not their names, and only among files that are wholly on this device. The copies you delete stay in their chats and download again when you open them.", // en
-  "strict.lineMedia": "Media from strangers waits until you tap it", // en
+  "business.hoursSetHint": "Ukiwa umefungwa, ujumbe wako wa kutokuwepo huonyeshwa wenyewe.",
+  "business.hoursZone": "Eneo la saa",
+  "business.hoursZoneHint": "Saa zako huhifadhiwa katika eneo hili la saa, kwa hivyo wateja popote wanaona unapofunguliwa.",
+  "business.hoursOpen": "Hufunguliwa",
+  "business.hoursClose": "Hufungwa",
+  "business.hoursOpenOn": "Hufunguliwa {day}",
+  "business.hoursCloseOn": "Hufungwa {day}",
+  "business.hoursAllDay": "Wazi saa 24",
+  "business.hoursClosed": "Imefungwa",
+  "business.hoursDay": "Wazi {day}",
+  "business.hoursPastMidnight": "Hufungwa baada ya saa sita usiku",
+  "business.hoursSaved": "Saa za kufungua zimehifadhiwa",
+  "business.hoursCleared": "Saa za kufungua zimeondolewa",
+  "business.hoursRemove": "Ondoa saa za kufungua",
+  "business.hoursNoneOpen": "Fungua angalau siku moja, au ondoa saa zako za kufungua.",
+  "business.notesTitle": "Ujumbe kwa wateja",
+  "business.notesNote": "Haya yanaonekana kwenye programu ya wateja wako wenyewe. Hakuna kinachotumwa kama ujumbe, kwa hivyo mazungumzo yako yanabaki yamesimbwa fiche kutoka mwanzo hadi mwisho.",
+  "business.greeting": "Salamu",
+  "business.greetingSub": "Huonekana juu ya mazungumzo mapya nawe",
+  "business.greetingPlaceholder": "Hujambo! Asante kwa kuwasiliana nasi. Tunawezaje kukusaidia?",
+  "business.away": "Ujumbe wa kutokuwepo",
+  "business.awaySub": "Huonekana juu ya kisanduku cha ujumbe ukiwa umefungwa",
+  "business.awayPlaceholder": "Tumefungwa sasa hivi. Tutajibu mara tutakapofungua.",
+  "business.awayNow": "Haupo sasa",
+  "business.awayNowSub": "Onyesha ujumbe wako wa kutokuwepo sasa, bila kujali saa zako",
+  "business.awayNowNeedsNote": "Andika ujumbe wa kutokuwepo kwanza, kisha uwashe Haupo sasa.",
+  "business.toolsTitle": "Zana",
+  "business.quickReplies": "Majibu ya haraka",
+  "business.quickRepliesSub": "Andika / kwenye mazungumzo ili utumie moja",
+  "business.labels": "Lebo",
+  "business.labelsSub": "Panga mazungumzo yako: Mteja mpya, Imelipwa…",
+  "business.catalogue": "Katalogi",
+  "business.catalogueSub": "Onyesha unachouza, na kitume kwenye mazungumzo yoyote",
+  "business.preview": "Ona wasifu wako kama wateja wanavyouona",
+  "business.previewTitle": "Wasifu wa biashara yako",
+  "business.free": "Bila malipo kwa kila biashara. Hakuna ada kwa kila ujumbe, hakuna beji za kulipia, hakuna matangazo.",
+  "business.category.shop": "Duka",
+  "business.category.food": "Chakula na vinywaji",
+  "business.category.grocery": "Mboga na vyakula",
+  "business.category.clothing": "Nguo na viatu",
+  "business.category.beauty": "Urembo, saluni na spa",
+  "business.category.health": "Afya na matibabu",
+  "business.category.education": "Elimu na masomo ya ziada",
+  "business.category.professional": "Huduma za kitaalamu",
+  "business.category.home": "Huduma na ukarabati wa nyumba",
+  "business.category.auto": "Magari na baiskeli",
+  "business.category.travel": "Usafiri na hoteli",
+  "business.category.events": "Matukio na upigaji picha",
+  "business.category.tech": "Simu, kompyuta na vifaa vya kielektroniki",
+  "business.category.other": "Biashara nyingine",
+  "business.quick.title": "Majibu ya haraka",
+  "business.quick.empty": "Bado hakuna majibu ya haraka. Hifadhi majibu unayotoa mara nyingi, kisha andika / kwenye mazungumzo yoyote ili kutuma moja.",
+  "business.quick.add": "Jibu jipya la haraka",
+  "business.quick.edit": "Hariri jibu la haraka",
+  "business.quick.shortcut": "Njia ya mkato",
+  "business.quick.shortcutHint": "Herufi na nambari, bila nafasi",
+  "business.quick.text": "Jibu",
+  "business.quick.delete": "Futa jibu la haraka",
+  "business.quick.taken": "Jibu jingine la haraka tayari lina njia hii ya mkato.",
+  "business.quick.limit": "Unaweza kuhifadhi hadi majibu {max} ya haraka.",
+  "business.quick.defaultThanks": "Asante kwa oda yako! Tutakujulisha mara itakapokuwa tayari.",
+  "business.quick.defaultShortcut": "asante",
+  "business.quick.saved": "Jibu la haraka limehifadhiwa",
+  "business.quick.deleted": "Jibu la haraka limefutwa",
+  "business.labels.title": "Lebo",
+  "business.labels.hint": "Weka lebo kwenye mazungumzo kutoka kwenye menyu ya mazungumzo au maelezo yake, kisha uchuje kwazo kwenye Mazungumzo.",
+  "business.labels.add": "Lebo mpya",
+  "business.labels.edit": "Hariri lebo",
+  "business.labels.name": "Jina la lebo",
+  "business.labels.color": "Rangi",
+  "business.labels.colorName": "Rangi {n}",
+  "business.labels.delete": "Futa lebo",
+  "business.labels.deleteTitle": "Ufute lebo hii?",
+  "business.labels.deleteBody": "Inaondoka kwenye kila mazungumzo iliyopo. Mazungumzo yanabaki kama yalivyo.",
+  "business.labels.chats_one": "Mazungumzo {count}",
+  "business.labels.chats_other": "Mazungumzo {count}",
+  "business.labels.limit": "Unaweza kuwa na hadi lebo {max}.",
+  "business.labels.empty": "Bado hakuna lebo.",
+  "business.labels.default.newCustomer": "Mteja mpya",
+  "business.labels.default.newOrder": "Oda mpya",
+  "business.labels.default.pendingPayment": "Malipo yanasubiri",
+  "business.labels.default.paid": "Imelipwa",
+  "business.labels.default.orderComplete": "Oda imekamilika",
+  "business.items.title": "Katalogi",
+  "business.items.empty": "Ongeza unachouza: picha, jina na bei. Wateja wanaiona kwenye wasifu wako, na unaweza kutuma bidhaa yoyote kwenye mazungumzo.",
+  "business.items.add": "Ongeza bidhaa",
+  "business.items.edit": "Hariri bidhaa",
+  "business.items.count": "{count} kati ya {max}",
+  "business.items.photos": "Picha",
+  "business.items.addPhoto": "Ongeza picha",
+  "business.items.removePhoto": "Ondoa picha",
+  "business.items.photosHint": "Hadi picha {max}. Ya kwanza inaonekana kwenye katalogi yako.",
+  "business.items.name": "Jina",
+  "business.items.price": "Bei",
+  "business.items.priceHint": "Acha tupu usionyeshe bei",
+  "business.items.currency": "Sarafu",
+  "business.items.description": "Maelezo",
+  "business.items.link": "Kiungo",
+  "business.items.linkHint": "Ukurasa wa wavuti wa bidhaa hii, kama upo",
+  "business.items.delete": "Ondoa kwenye katalogi",
+  "business.items.deleteTitle": "Uondoe bidhaa hii?",
+  "business.items.deleteBody": "Inaondoka kwenye katalogi yako. Kadi ulizokwisha kutuma zinabaki kwenye mazungumzo yake.",
+  "business.items.saved": "Bidhaa imehifadhiwa",
+  "business.items.removed": "Bidhaa imeondolewa",
+  "business.items.uploading": "Inaongeza picha…",
+  "business.items.full": "Katalogi yako imejaa (bidhaa {max}). Ondoa moja ili kuongeza nyingine.",
+  "business.items.photoFailed": "Picha hiyo haikuweza kuongezwa. Jaribu nyingine.",
 };

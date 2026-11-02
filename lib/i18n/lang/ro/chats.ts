@@ -89,13 +89,13 @@ export const ro: Translation<typeof en> = {
   "favorites.rowTitle": "Favorit",
   "favorites.rowHint": "Apare în Favorite",
   "folders.new": "Dosar nou",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
+  "folders.auto": "Adăugare automată",
+  "folders.leaveOut": "Excludeți",
+  "folders.rule.groups": "Toate grupurile",
+  "folders.rule.direct": "Toate conversațiile individuale",
+  "folders.rule.unread": "Toate conversațiile necitite",
+  "folders.rule.excludeMuted": "Conversații pe silențios",
+  "folders.rule.excludeRead": "Conversații pe care le-ați citit",
   "folders.edit": "Editați dosarul",
   "folders.name": "Numele dosarului",
   "folders.chats": "Conversații din acest dosar",
@@ -348,11 +348,11 @@ export const ro: Translation<typeof en> = {
   "select.unfavourited_other": "{count} de conversații eliminate din favorite",
   "select.unfavourited_few": "{count} conversații eliminate din favorite",
   "alert.reacted": "A reacționat la mesajul dumneavoastră",
-  "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.on": "Etichete: {names}",
+  "labels.menu": "Etichetați conversația",
+  "labels.sheetTitle": "Etichetați conversația",
+  "labels.sheetHint": "Bifați etichetele pe care să le aibă această conversație.",
+  "labels.none": "Nu aveți încă nicio etichetă. Creați una, apoi aplicați-o acestei conversații.",
+  "labels.new": "Etichetă nouă",
+  "labels.saved": "Etichete salvate",
 };

@@ -67,8 +67,8 @@ export const af: Translation<typeof en> = {
   "admin.onlyAdmins": "Net admins",
   "admin.note": "Admins kan altyd al hierdie dinge doen. Veranderinge word vir almal in die groep gewys.",
   "admin.tags": "Stel lidetikette",
-  "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
+  "admin.viral": "Deel boodskappe wat baie keer aangestuur is",
+  "admin.viralText": "Kettingboodskappe en gerugte kom dikwels aan as “Baie keer aangestuur”. Met Net admins kan ander lede hulle nie na hierdie groep aanstuur nie.",
   "admin.tagsText": "Almal: elke lid stel sy eie etiket, en admins kan enigiemand s’n stel. Net admins: slegs admins stel etikette.",
   "tags.yours": "U lidetiket",
   "tags.addHint": "’n Kort etiket langs u naam hier, soos “Tesourier”",

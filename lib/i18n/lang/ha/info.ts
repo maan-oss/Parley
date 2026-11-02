@@ -13,6 +13,13 @@ export const ha: Translation<typeof en> = {
   "memberAdmin": "{name}, admin", // en
   "members_one": "memba {count}",
   "members_other": "membobi {count}",
+  "membersSeeAll_one": "See all {count}", // en
+  "membersSeeAll_other": "See all {count}", // en
+  "membersSeeAllHint": "Search by name or username", // en
+  "membersSearch": "Search members", // en
+  "membersNoMatch": "No member matches “{query}”", // en
+  "membersFound_one": "{count} member found", // en
+  "membersFound_other": "{count} members found", // en
   "subtitle.group_one": "Rukuni · memba {count}",
   "subtitle.group_other": "Rukuni · membobi {count}",
   "subtitle.channel_one": "Tasha · memba {count}",
@@ -203,6 +210,11 @@ export const ha: Translation<typeof en> = {
   "translate.tipOne": "Don fassara saƙo ɗaya kawai, ku danna ku riƙe shi, sannan ku zaɓi Fassara.",
   "translate.tipOriginal": "A ƙarƙashin fassara, ku taɓa Nuna asali don ganin kalmomin yadda aka aika su.",
   "translate.tipPrivacy": "Sabis ɗin fassara na Parley ne ke fassarawa. Ku kawai kuke ganin sakamakon, kuma saƙonninku naku suna tafiya yadda kuka rubuta su.",
+  "translate.tipDevice": "Wannan na'urar ce ke yin fassarar idan za ta iya, don haka kalmomin su ci gaba da kasancewa a cikinta. Ku kaɗai ne kuke ganin sakamakon, kuma saƙonninku suna tafiya yadda kuka rubuta su.",
+  "translate.server": "Yi amfani da sabar Parley",
+  "translate.serverOn": "Idan wannan na'urar ba ta iya, kalmomin suna zuwa sabar Parley, wadda ba ta riƙe komai.",
+  "translate.serverOff": "Wannan na'urar ce kaɗai ke fassara. Saƙonnin da ba za ta iya ba suna nan yadda suke.",
+  "translate.serverAsk": "Parley tana tambaya a karon farko da wannan na'urar ta kasa fassara saƙo.",
   "privacy.name": "Sirrin hira",
   "privacy.onShort": "Babu fitarwa, turawa ko adana kafofin watsa labarai",
   "privacy.offShort": "Dakatar da fitarwa, turawa da adana kafofin watsa labarai",
@@ -323,6 +335,19 @@ export const ha: Translation<typeof en> = {
   "notify.vibrateLong": "Doguwa",
   "notify.vibrateNone": "Wannan na'urar ba ta girgiza don Parley. Zaɓin yana nan yana aiki a wayarku.",
   "notify.vibrateHint": "Saƙo a wannan hira yana girgiza haka yayin da Parley ke buɗe, kuma sanarwarsa tana yi haka a duk inda wayar ta ba da dama.",
+  "mediaDownload.title": "Sauke kafofi ta atomatik",
+  "mediaDownload.default": "Na asali",
+  "mediaDownload.always": "Koyaushe",
+  "mediaDownload.never": "Ba a taɓa ba",
+  "mediaDownload.defaultSub": "Yadda jerinku a Saituna suka ce ga kowace hanyar sadarwa",
+  "mediaDownload.alwaysSub": "Hotuna, bidiyo, sauti da takardu suna sauka da kansu a kowace hanyar sadarwa",
+  "mediaDownload.alwaysGroupSub": "Komai yana sauka da kansa a kowace hanyar sadarwa, daga kowa a nan, ko abokin hulɗa ko ba abokin hulɗa ba",
+  "mediaDownload.neverSub": "Komai yana jira har sai kun taɓa shi",
+  "mediaDownload.rowDefault": "Na asali: yadda Saituna suka ce",
+  "mediaDownload.rowAlways": "Koyaushe: yana sauka da kansa",
+  "mediaDownload.rowNever": "Ba a taɓa ba: yana jiran taɓawa",
+  "mediaDownload.note": "Kafofinku naku koyaushe suna bayyana. Fayil da ya fi MB 100 koyaushe yana jiran taɓawa.",
+  "mediaDownload.waitingNote": "Har sai kun karɓi wannan hira, kafofi daga mutanen da ba abokan hulɗarku ba suna jiran taɓawa, ko da me kuka zaɓa a nan.",
   "notify.summary": "{tone} · Girgiza: {vibration}",
   "notify.note": "Don wannan hira kaɗai, a duk na'urorinku. Sanarwa yayin da Parley ke rufe tana amfani da sautin wayar kanta, kuma tana zuwa a hankali idan an saita hirar a Shiru.",
   "common.title_one": "Rukuni {count} da kuke tare a ciki",
@@ -354,74 +379,49 @@ export const ha: Translation<typeof en> = {
   "encryption.scan.otherBody": "Ku roƙi {name} ya buɗe lambar tsaron hirarku ya nuna lambar.",
   "encryption.scan.noCamera": "Kyamara ba ta samuwa",
   "encryption.scan.noCameraBody": "Ku ba Parley izinin amfani da kyamara, ko ku kwatanta lambobin da {name}.",
-  "encryption.directory.checking": "Checking Parley’s key directory…", // en
-  "encryption.directory.checked": "Checked in Parley’s key directory · {when}", // en
-  "encryption.directory.unchecked": "Not checked in Parley’s key directory yet", // en
-  "encryption.directory.how": "How this works", // en
-  "encryption.directory.failed": "These keys don’t match Parley’s key directory", // en
-  "encryption.directory.failedBody": "Your app couldn’t confirm that the keys it was given for {name} are the ones Parley lists for everyone. Compare safety numbers in person before you share anything private.", // en
-  "encryption.directory.howTitle": "Key directory", // en
-  "encryption.directory.howHeading": "Everyone sees the same list of keys", // en
-  "encryption.directory.howIntro": "Your app checked that the keys it uses to encrypt to {name} are in Parley’s key directory.", // en
-  "encryption.directory.howFailed": "This time the check failed: the keys your app was given for {name} weren’t in the list everyone sees, or the list wasn’t the one your app saw before.", // en
-  "encryption.directory.howList": "The key directory is a public list of every key Parley hands out. Keys are only ever added to it. Nothing in it can be changed or taken out.", // en
-  "encryption.directory.howSame": "Everyone’s app sees the same list. Each time yours looks, it checks that the list has only grown since the last time.", // en
-  "encryption.directory.howFool": "To slip in a key that isn’t {name}’s, Parley would have to show different lists to different people. Your app checks for that.", // en
-  "encryption.directory.howOwn": "{name}’s app watches the list for their own account and warns them if a key shows up that isn’t one of their devices. Yours does the same for you.", // en
-  "encryption.directory.howFoot": "This happens on its own, in the background. Comparing safety numbers in person is still the surest check.", // en
-  "translate.tipDevice": "This device does the translating when it can, so the words stay on it. Only you see the result, and your own messages go as you wrote them.", // en
-  "translate.server": "Use Parley’s server", // en
-  "translate.serverOn": "When this device can’t, the words go to Parley’s server, which keeps nothing.", // en
-  "translate.serverOff": "Only this device translates. Messages it can’t do stay as they are.", // en
-  "translate.serverAsk": "Parley asks the first time this device can’t translate a message.", // en
-  "business.mark": "Business", // en
-  "business.markLabel": "Business account", // en
-  "business.hours": "Hours", // en
-  "business.openNow": "Open now", // en
-  "business.closedNow": "Closed now", // en
-  "business.awayNow": "Away right now", // en
-  "business.closesAt": "Closes at {time}", // en
-  "business.opensToday": "Opens today at {time}", // en
-  "business.opensTomorrow": "Opens tomorrow at {time}", // en
-  "business.opensOn": "Opens {day} at {time}", // en
-  "business.allDay": "Open 24 hours", // en
-  "business.closedDay": "Closed", // en
+  "encryption.directory.checking": "Ana duba jerin maɓallan Parley…",
+  "encryption.directory.checked": "An duba a jerin maɓallan Parley · {when}",
+  "encryption.directory.unchecked": "Ba a duba a jerin maɓallan Parley ba tukuna",
+  "encryption.directory.how": "Yadda wannan yake aiki",
+  "encryption.directory.failed": "Waɗannan maɓallan ba su yi daidai da jerin maɓallan Parley ba",
+  "encryption.directory.failedBody": "Manhajarku ba ta iya tabbatar da cewa maɓallan da aka ba ta na {name} su ne waɗanda Parley ke lissafawa ga kowa ba. Ku kwatanta lambobin tsaro ido da ido kafin ku raba wani abu na sirri.",
+  "encryption.directory.howTitle": "Jerin maɓallai",
+  "encryption.directory.howHeading": "Kowa yana ganin jerin maɓallai iri ɗaya",
+  "encryption.directory.howIntro": "Manhajarku ta duba cewa maɓallan da take amfani da su wajen ɓoye saƙo ga {name} suna cikin jerin maɓallan Parley.",
+  "encryption.directory.howFailed": "A wannan karon duba ya gaza: maɓallan da aka ba manhajarku na {name} ba su cikin jerin da kowa yake gani, ko kuma jerin ba shi ne wanda manhajarku ta gani a baya ba.",
+  "encryption.directory.howList": "Jerin maɓallai jeri ne na jama'a na kowane maɓalli da Parley ke bayarwa. Ana ƙara maɓallai a ciki ne kawai. Ba za a iya canza wani abu a ciki ko cire shi ba.",
+  "encryption.directory.howSame": "Manhajar kowa tana ganin jerin iri ɗaya. Duk lokacin da taku ta duba, tana tabbatar da cewa jerin ya ƙaru ne kawai tun lokacin ƙarshe.",
+  "encryption.directory.howFool": "Don a saka maɓalli da ba na {name} ba, sai Parley ta nuna wa mutane daban-daban jerin daban-daban. Manhajarku tana duba haka.",
+  "encryption.directory.howOwn": "Manhajar {name} tana sa ido kan jerin don asusunsu, kuma tana gargaɗin su idan wani maɓalli ya bayyana wanda ba na ɗaya daga cikin na'urorinsu ba. Taku tana yi muku haka.",
+  "encryption.directory.howFoot": "Wannan yana faruwa da kansa, a bayan fage. Kwatanta lambobin tsaro ido da ido har yanzu shi ne mafi tabbacin dubawa.",
+  "business.mark": "Kasuwanci",
+  "business.markLabel": "Asusun kasuwanci",
+  "business.hours": "Lokutan buɗewa",
+  "business.openNow": "A buɗe yanzu",
+  "business.closedNow": "A rufe yanzu",
+  "business.awayNow": "Ba ya nan a yanzu",
+  "business.closesAt": "Zai rufe da {time}",
+  "business.opensToday": "Zai buɗe yau da {time}",
+  "business.opensTomorrow": "Zai buɗe gobe da {time}",
+  "business.opensOn": "Zai buɗe {day} da {time}",
+  "business.allDay": "A buɗe awa 24",
+  "business.closedDay": "A rufe",
   "business.dayHours": "{open} – {close}", // en
-  "business.theirTime": "Times are {city} time", // en
-  "business.address": "Address", // en
-  "business.website": "Website", // en
-  "business.email": "Email", // en
-  "business.catalogue": "Catalogue", // en
-  "business.catalogueCount_one": "{count} item", // en
-  "business.catalogueCount_other": "{count} items", // en
-  "business.catalogueEmpty": "Nothing in the catalogue yet.", // en
-  "business.catalogueFailed": "The catalogue didn’t load.", // en
-  "business.publicNote": "A business profile is public. Your chats with a business are end-to-end encrypted, like every chat on Parley.", // en
-  "business.item.ask": "Ask about this", // en
-  "business.item.openLink": "Open link", // en
-  "business.item.noPrice": "Ask for price", // en
-  "business.item.photo": "Photo {n} of {count}", // en
-  "business.item.open": "Open {name}", // en
-  "business.labels": "Labels", // en
-  "business.labelsNone": "None", // en
-  "mediaDownload.title": "Media auto-download", // en
-  "mediaDownload.default": "Default", // en
-  "mediaDownload.always": "Always", // en
-  "mediaDownload.never": "Never", // en
-  "mediaDownload.defaultSub": "As your lists in Settings say for each network", // en
-  "mediaDownload.alwaysSub": "Photos, videos, audio and documents load by themselves on any network", // en
-  "mediaDownload.alwaysGroupSub": "Everything loads by itself on any network, from everyone here, contacts or not", // en
-  "mediaDownload.neverSub": "Everything waits until you tap it", // en
-  "mediaDownload.rowDefault": "Default: as Settings says", // en
-  "mediaDownload.rowAlways": "Always: loads by itself", // en
-  "mediaDownload.rowNever": "Never: waits for a tap", // en
-  "mediaDownload.note": "Your own media always shows. A file over 100 MB always waits for a tap.", // en
-  "mediaDownload.waitingNote": "Until you accept this chat, media from people who aren’t your contacts waits for a tap, whatever you pick here.", // en
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "business.theirTime": "Lokutan na {city} ne",
+  "business.address": "Adireshi",
+  "business.website": "Shafin yanar gizo",
+  "business.email": "Imel",
+  "business.catalogue": "Kundin kaya",
+  "business.catalogueCount_one": "Kaya {count}",
+  "business.catalogueCount_other": "Kaya {count}",
+  "business.catalogueEmpty": "Babu komai a kundin kaya tukuna.",
+  "business.catalogueFailed": "Kundin kaya bai yi lodi ba.",
+  "business.publicNote": "Bayanin kasuwanci na jama'a ne. Hirarrakinku da kasuwanci an ɓoye su daga ƙarshe zuwa ƙarshe, kamar kowace hira a Parley.",
+  "business.item.ask": "Tambaya game da wannan",
+  "business.item.openLink": "Buɗe hanyar haɗi",
+  "business.item.noPrice": "Tambayi farashi",
+  "business.item.photo": "Hoto na {n} cikin {count}",
+  "business.item.open": "Buɗe {name}",
+  "business.labels": "Lakabi",
+  "business.labelsNone": "Babu",
 };

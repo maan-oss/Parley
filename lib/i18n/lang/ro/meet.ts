@@ -128,7 +128,7 @@ export const ro: Translation<typeof en> = {
   "reason.nearbyUnder": "Sub 1 km de dumneavoastră",
   "reason.language": "Vorbește {languages}",
   "reason.interest": "Îi plac {interests}",
-  "reason.mutual_one": "{count} friend in common", // en
+  "reason.mutual_one": "{count} prieten comun",
   "reason.mutual_other": "{count} de prieteni comuni",
   "reason.mutual_few": "{count} prieteni comuni",
   "sayHi.title": "Trimiteți un salut către {name}",
@@ -172,15 +172,15 @@ export const ro: Translation<typeof en> = {
   "translate.same": "Acest mesaj este deja în {language}.",
   "translate.autoTitle": "Traduceți mesajele noi",
   "translate.autoText": "Mesajele de la ceilalți din această conversație apar în {language} pe măsură ce sosesc. Doar dumneavoastră vedeți traducerea.",
-  "translate.labelPhone": "Translated to {language} on this phone", // en
-  "translate.labelDevice": "Translated to {language} on this device", // en
-  "translate.labelServer": "Translated to {language} by Parley’s server", // en
-  "translate.downloading": "Getting {language} ready on this device…", // en
-  "translate.downloadingPercent": "Getting {language} ready on this device… {percent}", // en
-  "translate.downloadingPhone": "Getting {language} ready on this phone…", // en
-  "translate.tapToStart": "Translate to {language} on this device", // en
-  "translate.serverTitle": "Translate with Parley’s server?", // en
-  "translate.serverBody": "The message’s words leave this device for translating, and aren’t kept.", // en
-  "translate.serverBodyPhone": "The message’s words leave your phone for translating, and aren’t kept.", // en
-  "translate.notNow": "Not now", // en
+  "translate.labelPhone": "Tradus în {language} pe acest telefon",
+  "translate.labelDevice": "Tradus în {language} pe acest dispozitiv",
+  "translate.labelServer": "Tradus în {language} de serverul Parley",
+  "translate.downloading": "Se pregătește limba {language} pe acest dispozitiv…",
+  "translate.downloadingPercent": "Se pregătește limba {language} pe acest dispozitiv… {percent}",
+  "translate.downloadingPhone": "Se pregătește limba {language} pe acest telefon…",
+  "translate.tapToStart": "Traduceți în {language} pe acest dispozitiv",
+  "translate.serverTitle": "Traduceți cu serverul Parley?",
+  "translate.serverBody": "Cuvintele mesajului părăsesc acest dispozitiv pentru traducere și nu sunt păstrate.",
+  "translate.serverBodyPhone": "Cuvintele mesajului părăsesc telefonul dumneavoastră pentru traducere și nu sunt păstrate.",
+  "translate.notNow": "Nu acum",
 };

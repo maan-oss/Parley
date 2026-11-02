@@ -76,106 +76,106 @@ export const zu: Translation<typeof en> = {
   "post.copied": "Kukopishiwe",
   "post.views_one": "Kubonwe umlandeli ongu-{count}",
   "post.views_other": "Kubonwe abalandeli abangu-{count}",
-  "pollPreview": "Poll: {question}", // en
-  "feed.adminTag": "You’re an admin", // en
-  "post.comment": "Comment", // en
-  "post.comments_one": "{count} comment", // en
-  "post.comments_other": "{count} comments", // en
-  "composer.add": "Add a picture or a poll", // en
-  "composer.addPoll": "Add a poll", // en
-  "composer.editPoll": "Edit poll", // en
-  "composer.removePoll": "Remove poll", // en
-  "composer.pollOptions_one": "{count} option", // en
-  "composer.pollOptions_other": "{count} options", // en
-  "composer.schedule": "Schedule post", // en
-  "poll.voters_one": "{count} person voted", // en
-  "poll.voters_other": "{count} people voted", // en
-  "poll.voteToSee": "Vote to see the results", // en
-  "poll.totalsOnly": "Results show totals. Nobody sees who voted.", // en
-  "poll.sameOption": "Two options are the same. Change one of them.", // en
-  "poll.endsNote": "Counted from when the post goes out.", // en
-  "poll.privacy": "Votes are anonymous: the owner and admins see how many picked each option, never who. Like the rest of a channel, votes aren’t end-to-end encrypted.", // en
-  "poll.attach": "Add to post", // en
-  "poll.update": "Update poll", // en
-  "comments.title": "Comments", // en
-  "comments.placeholder": "Write a comment", // en
-  "comments.send": "Send comment", // en
-  "comments.you": "You", // en
-  "comments.ownerTag": "Owner", // en
-  "comments.adminTag": "Admin", // en
-  "comments.options": "Comment options", // en
-  "comments.report": "Report comment", // en
-  "comments.emptyTitle": "No comments yet", // en
-  "comments.emptyText": "Be the first to say something about this post.", // en
-  "comments.deleteTitle": "Delete this comment?", // en
-  "comments.deleteOwnText": "It’s removed for everyone who follows this channel.", // en
-  "comments.deleteText": "{name}’s comment is removed for everyone who follows this channel.", // en
-  "comments.deleted": "Comment deleted", // en
-  "comments.reportTitle": "Report this comment?", // en
-  "comments.reportText": "Your report goes to the Parley team to review, with the comment’s words. Its author isn’t told who sent it.", // en
-  "scheduled.title": "Scheduled", // en
-  "scheduled.sheetTitle": "Schedule post", // en
-  "scheduled.editTitle": "Edit scheduled post", // en
-  "scheduled.today": "Today", // en
-  "scheduled.tomorrow": "Tomorrow", // en
-  "scheduled.goesAt": "Posts {when}", // en
-  "scheduled.options": "Scheduled post options", // en
-  "scheduled.edit": "Edit", // en
-  "scheduled.postNow": "Post now", // en
-  "scheduled.cancel": "Cancel post", // en
-  "scheduled.all": "Show all {n}", // en
-  "scheduled.fewer": "Show fewer", // en
-  "scheduled.cancelTitle": "Cancel this scheduled post?", // en
-  "scheduled.cancelText": "It won’t be posted, and a picture attached to it is deleted.", // en
-  "scheduled.cancelConfirm": "Cancel post", // en
-  "scheduled.words": "Words of the post", // en
-  "scheduled.keeps": "Its picture or poll stays as it was scheduled.", // en
-  "scheduled.note": "Parley posts it at the time you choose, even if you’ve closed the app. Followers see it then, not before.", // en
-  "scheduled.saveAt": "Save for {when}", // en
-  "scheduled.booked": "Scheduled for {when}", // en
-  "scheduled.saved": "Scheduled post updated", // en
-  "scheduled.posted": "Posted", // en
-  "scheduled.cancelled": "Scheduled post cancelled", // en
-  "info.title": "Channel info", // en
-  "info.summary": "Channel · {followers}", // en
-  "info.insightsText": "Followers, views and most seen posts", // en
-  "info.comments": "Comments", // en
-  "info.allowComments": "Allow comments", // en
-  "info.commentsNote": "Followers can comment on every post. You and your admins can delete any comment. Turned off, comments are hidden, not deleted.", // en
-  "info.commentsOn": "Comments are on", // en
-  "info.commentsOffDone": "Comments are off", // en
-  "info.admins": "Admins", // en
-  "info.adminsNote": "Admins can post, schedule posts, delete comments and see insights. A channel can have up to {max}.", // en
-  "info.addAdmin": "Add admin", // en
-  "info.removeAdmin": "Remove {name} as admin", // en
-  "info.removeTitle": "Remove {name} as admin?", // en
-  "info.removeText": "They keep following the channel, but can no longer post, delete comments or see insights. Posts they scheduled won’t go out.", // en
-  "info.remove": "Remove", // en
-  "info.adminAdded": "{name} is now an admin", // en
-  "info.adminRemoved": "{name} is no longer an admin", // en
-  "info.searchFollowers": "Search followers", // en
-  "info.noFollowers": "Nobody else follows this channel yet.", // en
-  "info.noFollowerMatch": "No followers match that.", // en
-  "info.privacy": "A channel’s posts, comments and votes are kept on Parley’s servers so its followers can read them. Unlike your chats, they aren’t end-to-end encrypted.", // en
-  "insights.title": "Insights", // en
-  "insights.span": "Time span", // en
-  "insights.week": "7 days", // en
-  "insights.month": "30 days", // en
-  "insights.lastWeek": "Last 7 days", // en
-  "insights.lastMonth": "Last 30 days", // en
-  "insights.followers": "Followers", // en
-  "insights.changeWeek": "{change} in the last 7 days", // en
-  "insights.changeMonth": "{change} in the last 30 days", // en
-  "insights.views": "Views", // en
-  "insights.reactions": "Reactions", // en
-  "insights.comments": "Comments", // en
-  "insights.daily": "Views per day", // en
-  "insights.today": "Today", // en
-  "insights.dayViews_one": "{day}: {count} view", // en
-  "insights.dayViews_other": "{day}: {count} views", // en
-  "insights.spanViews_one": "{count} view", // en
-  "insights.spanViews_other": "{count} views", // en
-  "insights.top": "Most seen posts, last 30 days", // en
-  "insights.noPosts": "Nothing has been posted in the last 30 days.", // en
-  "insights.note": "Views count each follower once per post; your own visits and your admins’ aren’t counted. The numbers start from when Parley began keeping them.", // en
+  "pollPreview": "Inhlolovo: {question}",
+  "feed.adminTag": "Ungumphathi",
+  "post.comment": "Phawula",
+  "post.comments_one": "Izwana elingu-{count}",
+  "post.comments_other": "Amazwana angu-{count}",
+  "composer.add": "Engeza isithombe noma inhlolovo",
+  "composer.addPoll": "Engeza inhlolovo",
+  "composer.editPoll": "Hlela inhlolovo",
+  "composer.removePoll": "Susa inhlolovo",
+  "composer.pollOptions_one": "Inketho engu-{count}",
+  "composer.pollOptions_other": "Izinketho ezingu-{count}",
+  "composer.schedule": "Hlela isikhathi sokushicilela",
+  "poll.voters_one": "Umuntu ongu-{count} uvotile",
+  "poll.voters_other": "Abantu abangu-{count} bavotile",
+  "poll.voteToSee": "Vota ukuze ubone imiphumela",
+  "poll.totalsOnly": "Imiphumela ibonisa izinombolo eziphelele kuphela. Akekho obona ukuthi ngubani ovotile.",
+  "poll.sameOption": "Izinketho ezimbili ziyafana. Shintsha eyodwa yazo.",
+  "poll.endsNote": "Kubalwa kusukela lapho okushicilelwe kuphuma khona.",
+  "poll.privacy": "Amavoti awaziwa ukuthi ngawabani: umnikazi nabaphathi babona ukuthi bangaki abakhethe inketho ngayinye, kodwa ababoni ukuthi ngobani. Njengazo zonke ezinye izingxenye zechaneli, amavoti awabethelwe ukusukela esandleni kuya esandleni.",
+  "poll.attach": "Engeza kokushicilelwe",
+  "poll.update": "Buyekeza inhlolovo",
+  "comments.title": "Amazwana",
+  "comments.placeholder": "Bhala izwana",
+  "comments.send": "Thumela izwana",
+  "comments.you": "Wena",
+  "comments.ownerTag": "Umnikazi",
+  "comments.adminTag": "Umphathi",
+  "comments.options": "Okungakhethwa kwezwana",
+  "comments.report": "Bika izwana",
+  "comments.emptyTitle": "Awekho amazwana okwamanje",
+  "comments.emptyText": "Yiba owokuqala ukusho okuthile ngalokhu okushicilelwe.",
+  "comments.deleteTitle": "Susa leli zwana?",
+  "comments.deleteOwnText": "Lisuswa kubo bonke abalandela leli chaneli.",
+  "comments.deleteText": "Izwana lika-{name} lisuswa kubo bonke abalandela leli chaneli.",
+  "comments.deleted": "Izwana lisusiwe",
+  "comments.reportTitle": "Bika leli zwana?",
+  "comments.reportText": "Umbiko wakho uya ethimbeni le-Parley ukuze lihlole, kanye namagama ezwana. Umbhali walo akatshelwa ukuthi ngubani othumele.",
+  "scheduled.title": "Okuhleliwe",
+  "scheduled.sheetTitle": "Hlela isikhathi sokushicilela",
+  "scheduled.editTitle": "Hlela okushicilelwe okuhleliwe",
+  "scheduled.today": "Namuhla",
+  "scheduled.tomorrow": "Kusasa",
+  "scheduled.goesAt": "Kuzoshicilelwa: {when}",
+  "scheduled.options": "Okungakhethwa kokushicilelwe okuhleliwe",
+  "scheduled.edit": "Hlela",
+  "scheduled.postNow": "Shicilela manje",
+  "scheduled.cancel": "Khansela ukushicilela",
+  "scheduled.all": "Bonisa konke okungu-{n}",
+  "scheduled.fewer": "Bonisa okumbalwa",
+  "scheduled.cancelTitle": "Khansela lokhu okushicilelwe okuhleliwe?",
+  "scheduled.cancelText": "Ngeke kushicilelwe, futhi isithombe esinamathiselwe kuko siyasuswa.",
+  "scheduled.cancelConfirm": "Khansela ukushicilela",
+  "scheduled.words": "Amagama okushicilelwe",
+  "scheduled.keeps": "Isithombe sako noma inhlolovo kuhlala njengoba kwahlelwa.",
+  "scheduled.note": "I-Parley iyakushicilela ngesikhathi osikhethayo, ngisho noma uvale i-app. Abalandeli bayakubona ngaleso sikhathi, hhayi ngaphambilini.",
+  "scheduled.saveAt": "Londoloza: {when}",
+  "scheduled.booked": "Kuhlelelwe: {when}",
+  "scheduled.saved": "Okushicilelwe okuhleliwe kubuyekeziwe",
+  "scheduled.posted": "Kushicilelwe",
+  "scheduled.cancelled": "Okushicilelwe okuhleliwe kukhanselwe",
+  "info.title": "Ulwazi lwechaneli",
+  "info.summary": "Ichaneli · {followers}",
+  "info.insightsText": "Abalandeli, ukubuka nokushicilelwe okubonwe kakhulu",
+  "info.comments": "Amazwana",
+  "info.allowComments": "Vumela amazwana",
+  "info.commentsNote": "Abalandeli bangaphawula kukho konke okushicilelwe. Wena nabaphathi bakho ningasusa noma yiliphi izwana. Uma avaliwe, amazwana afihlwa, awasuswa.",
+  "info.commentsOn": "Amazwana avuliwe",
+  "info.commentsOffDone": "Amazwana avaliwe",
+  "info.admins": "Abaphathi",
+  "info.adminsNote": "Abaphathi bangashicilela, bahlele isikhathi sokushicilela, basuse amazwana futhi babone izibalo. Ichaneli ingaba nabaphathi abafika ku-{max}.",
+  "info.addAdmin": "Engeza umphathi",
+  "info.removeAdmin": "Susa {name} njengomphathi",
+  "info.removeTitle": "Susa {name} njengomphathi?",
+  "info.removeText": "Basaqhubeka nokulandela ichaneli, kodwa abasakwazi ukushicilela, ukususa amazwana noma ukubona izibalo. Okushicilelwe abakuhlelile ngeke kuphume.",
+  "info.remove": "Susa",
+  "info.adminAdded": "{name} manje ungumphathi",
+  "info.adminRemoved": "{name} akasayena umphathi",
+  "info.searchFollowers": "Sesha abalandeli",
+  "info.noFollowers": "Akekho omunye olandela leli chaneli okwamanje.",
+  "info.noFollowerMatch": "Awekho abalandeli abahambisana nalokho.",
+  "info.privacy": "Okushicilelwe, amazwana namavoti echaneli kugcinwa kumaseva e-Parley ukuze abalandeli balo bakwazi ukukufunda. Ngokungafani nezingxoxo zakho, akubethelwe ukusukela esandleni kuya esandleni.",
+  "insights.title": "Izibalo",
+  "insights.span": "Isikhathi",
+  "insights.week": "Izinsuku ezingu-7",
+  "insights.month": "Izinsuku ezingu-30",
+  "insights.lastWeek": "Izinsuku ezingu-7 zokugcina",
+  "insights.lastMonth": "Izinsuku ezingu-30 zokugcina",
+  "insights.followers": "Abalandeli",
+  "insights.changeWeek": "{change} ezinsukwini ezingu-7 zokugcina",
+  "insights.changeMonth": "{change} ezinsukwini ezingu-30 zokugcina",
+  "insights.views": "Ukubuka",
+  "insights.reactions": "Ukuphendula",
+  "insights.comments": "Amazwana",
+  "insights.daily": "Ukubuka ngosuku ngalunye",
+  "insights.today": "Namuhla",
+  "insights.dayViews_one": "{day}: ukubuka okungu-{count}",
+  "insights.dayViews_other": "{day}: ukubuka okungu-{count}",
+  "insights.spanViews_one": "Ukubuka okungu-{count}",
+  "insights.spanViews_other": "Ukubuka okungu-{count}",
+  "insights.top": "Okushicilelwe okubonwe kakhulu, izinsuku ezingu-30 zokugcina",
+  "insights.noPosts": "Akukho okushicilelwe ezinsukwini ezingu-30 zokugcina.",
+  "insights.note": "Ukubuka kubala umlandeli ngamunye kanye kokushicilelwe ngakunye; ukuvakashela kwakho nokwabaphathi bakho akubalwa. Izinombolo ziqala kusukela lapho i-Parley iqala ukuzigcina.",
 };

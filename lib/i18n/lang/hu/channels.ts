@@ -76,106 +76,106 @@ export const hu: Translation<typeof en> = {
   "post.copied": "Másolva",
   "post.views_one": "{count} követő látta",
   "post.views_other": "{count} követő látta",
-  "pollPreview": "Poll: {question}", // en
-  "feed.adminTag": "You’re an admin", // en
-  "post.comment": "Comment", // en
-  "post.comments_one": "{count} comment", // en
-  "post.comments_other": "{count} comments", // en
-  "composer.add": "Add a picture or a poll", // en
-  "composer.addPoll": "Add a poll", // en
-  "composer.editPoll": "Edit poll", // en
-  "composer.removePoll": "Remove poll", // en
-  "composer.pollOptions_one": "{count} option", // en
-  "composer.pollOptions_other": "{count} options", // en
-  "composer.schedule": "Schedule post", // en
-  "poll.voters_one": "{count} person voted", // en
-  "poll.voters_other": "{count} people voted", // en
-  "poll.voteToSee": "Vote to see the results", // en
-  "poll.totalsOnly": "Results show totals. Nobody sees who voted.", // en
-  "poll.sameOption": "Two options are the same. Change one of them.", // en
-  "poll.endsNote": "Counted from when the post goes out.", // en
-  "poll.privacy": "Votes are anonymous: the owner and admins see how many picked each option, never who. Like the rest of a channel, votes aren’t end-to-end encrypted.", // en
-  "poll.attach": "Add to post", // en
-  "poll.update": "Update poll", // en
-  "comments.title": "Comments", // en
-  "comments.placeholder": "Write a comment", // en
-  "comments.send": "Send comment", // en
-  "comments.you": "You", // en
-  "comments.ownerTag": "Owner", // en
-  "comments.adminTag": "Admin", // en
-  "comments.options": "Comment options", // en
-  "comments.report": "Report comment", // en
-  "comments.emptyTitle": "No comments yet", // en
-  "comments.emptyText": "Be the first to say something about this post.", // en
-  "comments.deleteTitle": "Delete this comment?", // en
-  "comments.deleteOwnText": "It’s removed for everyone who follows this channel.", // en
-  "comments.deleteText": "{name}’s comment is removed for everyone who follows this channel.", // en
-  "comments.deleted": "Comment deleted", // en
-  "comments.reportTitle": "Report this comment?", // en
-  "comments.reportText": "Your report goes to the Parley team to review, with the comment’s words. Its author isn’t told who sent it.", // en
-  "scheduled.title": "Scheduled", // en
-  "scheduled.sheetTitle": "Schedule post", // en
-  "scheduled.editTitle": "Edit scheduled post", // en
-  "scheduled.today": "Today", // en
-  "scheduled.tomorrow": "Tomorrow", // en
-  "scheduled.goesAt": "Posts {when}", // en
-  "scheduled.options": "Scheduled post options", // en
-  "scheduled.edit": "Edit", // en
-  "scheduled.postNow": "Post now", // en
-  "scheduled.cancel": "Cancel post", // en
-  "scheduled.all": "Show all {n}", // en
-  "scheduled.fewer": "Show fewer", // en
-  "scheduled.cancelTitle": "Cancel this scheduled post?", // en
-  "scheduled.cancelText": "It won’t be posted, and a picture attached to it is deleted.", // en
-  "scheduled.cancelConfirm": "Cancel post", // en
-  "scheduled.words": "Words of the post", // en
-  "scheduled.keeps": "Its picture or poll stays as it was scheduled.", // en
-  "scheduled.note": "Parley posts it at the time you choose, even if you’ve closed the app. Followers see it then, not before.", // en
-  "scheduled.saveAt": "Save for {when}", // en
-  "scheduled.booked": "Scheduled for {when}", // en
-  "scheduled.saved": "Scheduled post updated", // en
-  "scheduled.posted": "Posted", // en
-  "scheduled.cancelled": "Scheduled post cancelled", // en
-  "info.title": "Channel info", // en
-  "info.summary": "Channel · {followers}", // en
-  "info.insightsText": "Followers, views and most seen posts", // en
-  "info.comments": "Comments", // en
-  "info.allowComments": "Allow comments", // en
-  "info.commentsNote": "Followers can comment on every post. You and your admins can delete any comment. Turned off, comments are hidden, not deleted.", // en
-  "info.commentsOn": "Comments are on", // en
-  "info.commentsOffDone": "Comments are off", // en
-  "info.admins": "Admins", // en
-  "info.adminsNote": "Admins can post, schedule posts, delete comments and see insights. A channel can have up to {max}.", // en
-  "info.addAdmin": "Add admin", // en
-  "info.removeAdmin": "Remove {name} as admin", // en
-  "info.removeTitle": "Remove {name} as admin?", // en
-  "info.removeText": "They keep following the channel, but can no longer post, delete comments or see insights. Posts they scheduled won’t go out.", // en
-  "info.remove": "Remove", // en
-  "info.adminAdded": "{name} is now an admin", // en
-  "info.adminRemoved": "{name} is no longer an admin", // en
-  "info.searchFollowers": "Search followers", // en
-  "info.noFollowers": "Nobody else follows this channel yet.", // en
-  "info.noFollowerMatch": "No followers match that.", // en
-  "info.privacy": "A channel’s posts, comments and votes are kept on Parley’s servers so its followers can read them. Unlike your chats, they aren’t end-to-end encrypted.", // en
-  "insights.title": "Insights", // en
-  "insights.span": "Time span", // en
-  "insights.week": "7 days", // en
-  "insights.month": "30 days", // en
-  "insights.lastWeek": "Last 7 days", // en
-  "insights.lastMonth": "Last 30 days", // en
-  "insights.followers": "Followers", // en
-  "insights.changeWeek": "{change} in the last 7 days", // en
-  "insights.changeMonth": "{change} in the last 30 days", // en
-  "insights.views": "Views", // en
-  "insights.reactions": "Reactions", // en
-  "insights.comments": "Comments", // en
-  "insights.daily": "Views per day", // en
-  "insights.today": "Today", // en
-  "insights.dayViews_one": "{day}: {count} view", // en
-  "insights.dayViews_other": "{day}: {count} views", // en
-  "insights.spanViews_one": "{count} view", // en
-  "insights.spanViews_other": "{count} views", // en
-  "insights.top": "Most seen posts, last 30 days", // en
-  "insights.noPosts": "Nothing has been posted in the last 30 days.", // en
-  "insights.note": "Views count each follower once per post; your own visits and your admins’ aren’t counted. The numbers start from when Parley began keeping them.", // en
+  "pollPreview": "Szavazás: {question}",
+  "feed.adminTag": "Ön adminisztrátor",
+  "post.comment": "Hozzászólás",
+  "post.comments_one": "{count} hozzászólás",
+  "post.comments_other": "{count} hozzászólás",
+  "composer.add": "Kép vagy szavazás hozzáadása",
+  "composer.addPoll": "Szavazás hozzáadása",
+  "composer.editPoll": "Szavazás szerkesztése",
+  "composer.removePoll": "Szavazás eltávolítása",
+  "composer.pollOptions_one": "{count} lehetőség",
+  "composer.pollOptions_other": "{count} lehetőség",
+  "composer.schedule": "Bejegyzés ütemezése",
+  "poll.voters_one": "{count} személy szavazott",
+  "poll.voters_other": "{count} személy szavazott",
+  "poll.voteToSee": "Szavazzon az eredmények megtekintéséhez",
+  "poll.totalsOnly": "Az eredmények csak összesítést mutatnak. Senki nem látja, ki szavazott.",
+  "poll.sameOption": "Két lehetőség egyforma. Módosítsa az egyiket.",
+  "poll.endsNote": "A bejegyzés közzétételétől számítva.",
+  "poll.privacy": "A szavazatok névtelenek: a tulajdonos és az adminisztrátorok látják, hányan választották az egyes lehetőségeket, de azt soha, hogy kik. A csatorna többi tartalmához hasonlóan a szavazatok nincsenek végpontok között titkosítva.",
+  "poll.attach": "Hozzáadás a bejegyzéshez",
+  "poll.update": "Szavazás frissítése",
+  "comments.title": "Hozzászólások",
+  "comments.placeholder": "Írjon egy hozzászólást",
+  "comments.send": "Hozzászólás küldése",
+  "comments.you": "Ön",
+  "comments.ownerTag": "Tulajdonos",
+  "comments.adminTag": "Adminisztrátor",
+  "comments.options": "Hozzászólás beállításai",
+  "comments.report": "Hozzászólás jelentése",
+  "comments.emptyTitle": "Még nincs hozzászólás",
+  "comments.emptyText": "Legyen Ön az első, aki hozzászól ehhez a bejegyzéshez.",
+  "comments.deleteTitle": "Törli ezt a hozzászólást?",
+  "comments.deleteOwnText": "Mindenkinél törlődik, aki követi ezt a csatornát.",
+  "comments.deleteText": "{name} hozzászólása mindenkinél törlődik, aki követi ezt a csatornát.",
+  "comments.deleted": "Hozzászólás törölve",
+  "comments.reportTitle": "Jelenti ezt a hozzászólást?",
+  "comments.reportText": "A jelentése a Parley csapatához kerül ellenőrzésre, a hozzászólás szövegével együtt. A szerzőnek nem mondjuk meg, ki küldte.",
+  "scheduled.title": "Ütemezve",
+  "scheduled.sheetTitle": "Bejegyzés ütemezése",
+  "scheduled.editTitle": "Ütemezett bejegyzés szerkesztése",
+  "scheduled.today": "Ma",
+  "scheduled.tomorrow": "Holnap",
+  "scheduled.goesAt": "Közzététel: {when}",
+  "scheduled.options": "Az ütemezett bejegyzés beállításai",
+  "scheduled.edit": "Szerkesztés",
+  "scheduled.postNow": "Közzététel most",
+  "scheduled.cancel": "Bejegyzés visszavonása",
+  "scheduled.all": "Mind a(z) {n} megjelenítése",
+  "scheduled.fewer": "Kevesebb megjelenítése",
+  "scheduled.cancelTitle": "Visszavonja ezt az ütemezett bejegyzést?",
+  "scheduled.cancelText": "Nem kerül közzétételre, és a hozzá csatolt kép törlődik.",
+  "scheduled.cancelConfirm": "Bejegyzés visszavonása",
+  "scheduled.words": "A bejegyzés szövege",
+  "scheduled.keeps": "A képe vagy szavazása úgy marad, ahogy ütemezve lett.",
+  "scheduled.note": "A Parley a megadott időpontban teszi közzé, akkor is, ha bezárta az alkalmazást. A követők akkor látják meg, korábban nem.",
+  "scheduled.saveAt": "Mentés erre az időpontra: {when}",
+  "scheduled.booked": "Ütemezve: {when}",
+  "scheduled.saved": "Az ütemezett bejegyzés frissítve",
+  "scheduled.posted": "Közzétéve",
+  "scheduled.cancelled": "Az ütemezett bejegyzés visszavonva",
+  "info.title": "A csatorna adatai",
+  "info.summary": "Csatorna · {followers}",
+  "info.insightsText": "Követők, megtekintések és a legnézettebb bejegyzések",
+  "info.comments": "Hozzászólások",
+  "info.allowComments": "Hozzászólások engedélyezése",
+  "info.commentsNote": "A követők minden bejegyzéshez hozzászólhatnak. Ön és az adminisztrátorai bármelyik hozzászólást törölhetik. Kikapcsolva a hozzászólások el vannak rejtve, nem törlődnek.",
+  "info.commentsOn": "A hozzászólások be vannak kapcsolva",
+  "info.commentsOffDone": "A hozzászólások ki vannak kapcsolva",
+  "info.admins": "Adminisztrátorok",
+  "info.adminsNote": "Az adminisztrátorok bejegyzéseket tehetnek közzé és ütemezhetnek, hozzászólásokat törölhetnek, és láthatják az elemzéseket. Egy csatornának legfeljebb {max} adminisztrátora lehet.",
+  "info.addAdmin": "Adminisztrátor hozzáadása",
+  "info.removeAdmin": "{name} eltávolítása adminisztrátorként",
+  "info.removeTitle": "Eltávolítja {name} adminisztrátori jogát?",
+  "info.removeText": "Továbbra is követi a csatornát, de már nem tehet közzé bejegyzést, nem törölhet hozzászólást, és nem láthatja az elemzéseket. Az általa ütemezett bejegyzések nem jelennek meg.",
+  "info.remove": "Eltávolítás",
+  "info.adminAdded": "{name} mostantól adminisztrátor",
+  "info.adminRemoved": "{name} már nem adminisztrátor",
+  "info.searchFollowers": "Követők keresése",
+  "info.noFollowers": "Önön kívül még senki nem követi ezt a csatornát.",
+  "info.noFollowerMatch": "Nincs ilyen követő.",
+  "info.privacy": "A csatorna bejegyzései, hozzászólásai és szavazatai a Parley szerverein vannak tárolva, hogy a követők elolvashassák őket. A csevegéseitől eltérően ezek nincsenek végpontok között titkosítva.",
+  "insights.title": "Elemzések",
+  "insights.span": "Időtartam",
+  "insights.week": "7 nap",
+  "insights.month": "30 nap",
+  "insights.lastWeek": "Elmúlt 7 nap",
+  "insights.lastMonth": "Elmúlt 30 nap",
+  "insights.followers": "Követők",
+  "insights.changeWeek": "{change} az elmúlt 7 napban",
+  "insights.changeMonth": "{change} az elmúlt 30 napban",
+  "insights.views": "Megtekintések",
+  "insights.reactions": "Reakciók",
+  "insights.comments": "Hozzászólások",
+  "insights.daily": "Megtekintések naponta",
+  "insights.today": "Ma",
+  "insights.dayViews_one": "{day}: {count} megtekintés",
+  "insights.dayViews_other": "{day}: {count} megtekintés",
+  "insights.spanViews_one": "{count} megtekintés",
+  "insights.spanViews_other": "{count} megtekintés",
+  "insights.top": "Legnézettebb bejegyzések, elmúlt 30 nap",
+  "insights.noPosts": "Az elmúlt 30 napban nem tettek közzé semmit.",
+  "insights.note": "A megtekintések bejegyzésenként minden követőt egyszer számolnak; az Ön és az adminisztrátorai látogatásai nem számítanak. A számok attól kezdve szerepelnek, hogy a Parley elkezdte gyűjteni őket.",
 };

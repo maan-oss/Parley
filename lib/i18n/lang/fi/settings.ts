@@ -416,6 +416,10 @@ export const fi: Translation<typeof en> = {
   "chats.voiceTranscriptsOn": "Ääniviesteihin lisätään kirjoitettu versio, joka lähetetään niiden mukana.",
   "chats.voiceTranscriptsOff": "Ääniviestit lähetetään ilman kirjoitettua versiota.",
   "chats.voiceTranscriptsNote": "Chrome ja Edge lähettävät äänen omaan puhepalveluunsa. Muut selaimet eivät lähetä tekstiä.",
+  "chats.voiceTranscriptsNoteLocal": "Ääniviestinne litteroidaan tällä laitteella. Tallenne ei poistu sieltä.",
+  "chats.voiceTranscriptsNoteSoon": "Tämä selain voi litteroida kielen {language} tällä laitteella, kun se on ladannut kielen, mikä alkaa seuraavasta ääniviestistänne. Siihen asti sen puhepalvelu kuulee jokaisen tallenteen: Chrome lähettää sen Googlelle ja Edge Microsoftille.",
+  "chats.voiceTranscriptsNoteService": "Ääniviestin litterointia varten tämän selaimen puhepalvelu kuulee tallenteen: Chrome lähettää sen Googlelle ja Edge Microsoftille.",
+  "chats.voiceTranscriptsNoteNone": "Tämä selain ei osaa litteroida ääniviestejä, joten ne lähetetään ilman tekstiä.",
   "chats.linkPreviewsNote": "Parleyn palvelin hakee kunkin linkin kerran luodakseen sen kortin.",
   "chats.history": "Historia",
   "chats.clearAll": "Tyhjennä kaikki keskustelut",
@@ -644,6 +648,30 @@ export const fi: Translation<typeof en> = {
   "autoDownload.documentsSub": "Säilytetään tällä laitteella, joten ne aukeavat heti",
   "autoDownload.note": "Oma medianne näkyy aina. Tietokoneet lasketaan aina Wi-Fi-yhteydeksi.",
   "autoDownload.sheetNote": "Valitut ladataan itsestään tässä verkossa. Muut odottavat napautusta.",
+  "autoDownload.roaming": "Verkkovierailulla",
+  "autoDownload.roamingNote": "Valitut ladataan itsestään, kun puhelimenne on verkkovierailulla. Muut odottavat napautusta.",
+  "autoDownload.roamingUnknown": "Valitut ladataan itsestään, kun puhelimenne on verkkovierailulla. Tämä laite ei tiedä, onko se verkkovierailulla, joten mobiilidatalla se noudattaa mobiilidatan luetteloa. Android-sovellus tietää sen.",
+  "autoDownload.strangers": "Ihmisiltä, jotka eivät ole yhteystietojanne",
+  "autoDownload.strangersOn": "Vain napauttamalla",
+  "autoDownload.strangersOff": "Kuten yllä olevat luettelot määräävät",
+  "autoDownload.strangersSwitch": "Vain napauttamalla, ihmisiltä, jotka eivät ole yhteystietojanne",
+  "cleanup.title": "Poista vanha media tältä laitteelta",
+  "cleanup.off": "Pois",
+  "cleanup.30d": "30 päivän jälkeen",
+  "cleanup.90d": "90 päivän jälkeen",
+  "cleanup.1y": "1 vuoden jälkeen",
+  "cleanup.offSub": "Media pysyy tällä laitteella, kunnes poistatte sen",
+  "cleanup.30dSub": "Puhelimelle, jossa on vähän tilaa",
+  "cleanup.90dSub": "Säilyttää suunnilleen viimeiset kolme kuukautta",
+  "cleanup.1ySub": "Säilyttää suunnilleen viimeisen vuoden",
+  "cleanup.note": "Media, jota tämä laite on säilyttänyt tätä kauemmin, poistetaan, kun Parley avataan, ja kerran päivässä. Tähdellä merkityt viestit, tallentamanne tiedostot ja keskustelun teemakuvat säilyvät. Vain tämän laitteen kopio poistetaan: viesti pysyy, ja sen media latautuu uudelleen, kun avaatte sen.",
+  "cleanup.pending": "Suoritetaan, kun Parley avataan, ja sen jälkeen kerran päivässä.",
+  "cleanup.last_one": "Viimeksi suoritettu {when}: poistettiin {count} tiedosto, vapautui {size}.",
+  "cleanup.last_other": "Viimeksi suoritettu {when}: poistettiin {count} tiedostoa, vapautui {size}.",
+  "cleanup.lastNone": "Viimeksi suoritettu {when}: mikään ei ollut tarpeeksi vanhaa poistettavaksi.",
+  "cleanup.done_one": "Poistettiin {count} vanha tiedosto tältä laitteelta, vapautui {size}",
+  "cleanup.done_other": "Poistettiin {count} vanhaa tiedostoa tältä laitteelta, vapautui {size}",
+  "cleanup.doneNone": "Mikään tällä laitteella ei ole vielä tarpeeksi vanhaa poistettavaksi",
   "quality.title": "Median lähetyslaatu",
   "quality.row": "Kuvat ja videot",
   "quality.standard": "Normaalilaatu",
@@ -688,6 +716,40 @@ export const fi: Translation<typeof en> = {
   "manage.chatEmpty": "Tältä keskustelulta ei ole mitään tällä laitteella",
   "manage.back": "Takaisin kohtaan Hallitse tallennustilaa",
   "manage.file": "Tiedosto",
+  "manage.legendPhotos": "Kuvat",
+  "manage.legendVideos": "Videot",
+  "manage.legendAudio": "Ääni",
+  "manage.legendDocuments": "Asiakirjat",
+  "manage.legendOtherMedia": "Muu media",
+  "manage.kindValue": "{kind} {size}", // en
+  "manage.barKinds": "Tämän selaimen Parleylle antama tallennustila. Media: {kinds}. Muu data: {other}. Vapaana: {free}.",
+  "manage.biggest": "Suurimmat tiedostot",
+  "manage.biggestSub": "Kaikki tällä laitteella, suurin ensin, keskustelun ja päivämäärän kanssa",
+  "manage.rowLabel": "{name}, {place}, {date}, {size}", // en
+  "manage.showMore_one": "Näytä {count} lisää",
+  "manage.showMore_other": "Näytä {count} lisää",
+  "manage.dupes": "Kaksoiskappaleet",
+  "manage.dupesChecking": "Etsitään kopioita…",
+  "manage.dupesCheckingCount_one": "Verrataan {count} tiedostoa…",
+  "manage.dupesCheckingCount_other": "Verrataan {count} tiedostoa…",
+  "manage.dupesNone": "Ei löytynyt",
+  "manage.dupesFound_one": "{count} ylimääräinen kopio · vapautettavaa {size}",
+  "manage.dupesFound_other": "{count} ylimääräistä kopiota · vapautettavaa {size}",
+  "manage.dupesFree": "Vapautettavaa {size}",
+  "manage.dupesSub_one": "{count} ylimääräinen kopio tänne tallennetusta tiedostosta",
+  "manage.dupesSub_other": "{count} ylimääräistä kopiota tänne tallennetuista tiedostoista",
+  "manage.dupesAll": "Säilytä yksi kustakin",
+  "manage.dupesAllBody": "Kustakin tiedostosta yksi kopio jää tälle laitteelle. Muut poistetaan: niiden viestit pysyvät ja latautuvat uudelleen, kun avaatte ne.",
+  "manage.copies_one": "{count} kopio · {size}",
+  "manage.copies_other": "{count} kopiota · {size} kukin",
+  "manage.frees": "Vapauttaa {size}",
+  "manage.keep": "Säilytä",
+  "manage.keepWhich": "Mikä kopio säilytetään",
+  "manage.keepThis": "Säilytä tämä kopio: {name}, {place}, {date}",
+  "manage.keepOne": "Säilytä yksi, poista muut",
+  "manage.dupesEmptyTitle": "Tällä laitteella ei ole kaksoiskappaleita",
+  "manage.dupesEmptyText": "Kun sama tiedosto on tallennettu tänne kahdesti, lähetetty kahteen keskusteluun tai lähetetty uudelleen, se näkyy täällä.",
+  "manage.dupesNote": "Kopiot tunnistetaan sisällön eikä nimen perusteella, ja vain tiedostoista, jotka ovat kokonaan tällä laitteella. Poistamanne kopiot jäävät keskusteluihinsa ja latautuvat uudelleen, kun avaatte ne.",
   "section.payments": "Maksut",
   "home.paymentsSub": "UPI-tunnuksenne maksupyyntöjä varten",
   "payments.yourId": "UPI-tunnuksenne",
@@ -742,17 +804,21 @@ export const fi: Translation<typeof en> = {
   "security.notify": "Turvallisuusilmoitukset",
   "appearance.themeAuto": "Automaattinen",
   "appearance.themeNote": "Automaattinen seuraa puhelimenne vaaleaa tai tummaa asetusta.",
-  "appearance.schedule": "On a schedule", // en
-  "appearance.scheduleSub": "Dark from {from} to {to}", // en
-  "appearance.scheduleOff": "Follows your phone", // en
-  "appearance.darkHours": "Dark between", // en
-  "appearance.darkFrom": "From", // en
+  "appearance.schedule": "Aikataulun mukaan",
+  "appearance.scheduleSub": "Tumma {from}–{to}",
+  "appearance.scheduleOff": "Seuraa puhelintanne",
+  "appearance.darkHours": "Tumma välillä",
+  "appearance.darkFrom": "Alkaen",
   "appearance.darkTo": "To", // en
-  "appearance.black": "Pure black", // en
-  "appearance.blackSub": "True black at night, easier on OLED screens", // en
+  "appearance.black": "Täysmusta",
+  "appearance.blackSub": "Aito musta yöllä, miellyttävämpi OLED-näytöille",
   "security.notifyOn": "Saatte hälytyksen muille laitteillenne, kun tilillenne kirjaudutaan uudessa paikassa.",
   "security.alertTitle": "Uusi kirjautuminen tilillenne",
   "security.alertBody": "{device}. Jos tämä ei ollut te, kirjaa se ulos kohdassa Asetukset → Linkitetyt laitteet.",
+  "security.directoryTitle": "Tilillenne on listattu avain, jota ette tunne",
+  "security.directoryBody": "Parleyn avainluettelossa on tilillenne avain, joka ei ole yksikään laitteistanne. Tarkista kohta Asetukset → Linkitetyt laitteet ja kirjaa ulos kaikki, joita ette tunnista.",
+  "security.directoryCheckTitle": "Tilinne avaimia ei voitu vahvistaa",
+  "security.directoryCheckBody": "Parleyn avainluettelo näytti tälle laitteelle jotakin, mikä ei täsmää. Vertaa turvanumeroita kasvokkain, ennen kuin jaatte mitään yksityistä.",
   "strict.group": "Tiukka tila",
   "strict.title": "Tiukka tila",
   "strict.sub": "The tightest privacy and security, in one switch",
@@ -770,381 +836,315 @@ export const fi: Translation<typeof en> = {
   "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address",
   "strict.lineLinks": "No link previews, so no page is opened for a link",
   "strict.lineAlerts": "Turvallisuusilmoitukset pysyvät päällä",
+  "strict.lineMedia": "Tuntemattomien lähettämä media odottaa, kunnes napautatte sitä",
   "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
   "strict.turnOn": "Ota käyttöön",
   "strict.turnedOn": "Tiukka tila on päällä",
   "strict.turnedOff": "Tiukka tila on pois päältä. Asetuksenne ovat palanneet entiselleen.",
-  "security.directoryTitle": "A key you don’t know is listed for your account", // en
-  "security.directoryBody": "Parley’s key directory lists a key for your account that isn’t one of your devices. Check Settings → Linked devices and sign out any you don’t recognise.", // en
-  "security.directoryCheckTitle": "Your account’s keys couldn’t be confirmed", // en
-  "security.directoryCheckBody": "Parley’s key directory showed this device something that doesn’t add up. Compare safety numbers in person before you share anything private.", // en
-  "section.family": "Family", // en
-  "home.familySub": "Supervise a teen’s account, or join a family", // en
-  "home.familySupervising": "Supervising {name}", // en
-  "home.familySupervisingMany_one": "Supervising {count} account", // en
-  "home.familySupervisingMany_other": "Supervising {count} accounts", // en
-  "home.familySupervisedBy": "Supervised by {name}", // en
-  "home.familyWaiting": "Waiting for {name} to confirm", // en
-  "family.alertTitle": "Family", // en
-  "family.intro.title": "Family supervision", // en
-  "family.intro.text": "A parent or carer can choose who reaches a teen on Parley. Messages stay end-to-end encrypted: nobody in the family can read them, and neither can Parley.", // en
-  "family.start.group": "Get started", // en
-  "family.start.supervise": "Supervise a teen’s account", // en
-  "family.start.superviseSub": "Show a code for your teen to enter on their phone", // en
-  "family.start.join": "Join a family", // en
-  "family.start.joinSub": "Enter the code from your parent or carer", // en
-  "family.sees.title": "What a parent sees", // en
-  "family.sees.groups": "When the teen joins or leaves a group, and how many people are in it", // en
-  "family.sees.size": "When a group the teen is in reaches 30, 100 or 250 people", // en
-  "family.sees.requests": "When the teen gets a message request, but not who it’s from", // en
-  "family.sees.approve": "Who wants to message the teen or add them to a group, if the parent chose to say yes or no to those", // en
-  "family.never.title": "What a parent never sees", // en
-  "family.never.messages": "Messages, photos, voice notes, calls or status updates", // en
-  "family.never.who": "Who the teen talks to", // en
-  "family.never.groups": "Group names, or who is in them", // en
-  "family.never.note": "Parley can’t read messages either: they’re end-to-end encrypted. Every alert the parent gets also shows to the teen, in their chat with each other.", // en
-  "family.code.title": "Supervise a teen’s account", // en
-  "family.code.making": "Making a code…", // en
-  "family.code.label": "Family code {digits}", // en
-  "family.code.qr": "QR code for joining {name}’s family", // en
-  "family.code.orType": "Or type this code on their phone", // en
-  "family.code.until": "Works until {time}", // en
-  "family.code.step1": "On your teen’s phone, open Parley and go to Settings → Family.", // en
-  "family.code.step2": "Tap Join a family, then scan this code or type the six digits.", // en
-  "family.code.step3": "They see your name and exactly what you can see, and say yes. Then you confirm here.", // en
-  "family.code.expiredTitle": "This code has run out", // en
-  "family.code.expiredText": "Codes work for 15 minutes. Make a new one when your teen is ready.", // en
-  "family.code.new": "New code", // en
-  "family.code.failed": "Couldn’t make a code", // en
-  "family.confirm.title": "{name} entered your code", // en
-  "family.confirm.text": "Confirm only if this is your teen’s account. Next you choose who can reach them.", // en
-  "family.confirm.yes": "Confirm", // en
-  "family.confirm.no": "Not my teen", // en
-  "family.confirm.done": "You now supervise {name}’s account", // en
-  "family.confirm.declined": "Done. {name} isn’t linked to you.", // en
-  "family.join.title": "Join a family", // en
-  "family.join.enter": "Enter the six-digit code from your parent or carer.", // en
-  "family.join.codeLabel": "Family code", // en
-  "family.join.continue": "Continue", // en
-  "family.join.scan": "Scan their code", // en
-  "family.join.type": "Type the code instead", // en
-  "family.join.pointCamera": "Point your camera at the code on their phone", // en
-  "family.join.who": "{name} will supervise your account", // en
-  "family.join.can": "{name} will be able to", // en
-  "family.join.canRules": "Choose who can message you and who can add you to groups", // en
-  "family.join.canApps": "Turn channels and Meet people on or off, and set quiet hours", // en
-  "family.join.canAlerts": "Get the alerts below. You’ll see each one too.", // en
-  "family.join.cant": "{name} won’t be able to read your messages or see who you talk to.", // en
-  "family.join.leave": "You can ask to end it at any time. It ends 7 days later, or sooner if {name} agrees.", // en
-  "family.join.yes": "Join", // en
-  "family.join.joining": "Joining…", // en
-  "family.join.sent": "Now {name} confirms on their phone", // en
-  "family.join.back": "Use another code", // en
-  "family.pending.title": "Waiting for {name}", // en
-  "family.pending.text": "{name} confirms on their phone. Nothing changes until they do.", // en
-  "family.pending.cancel": "Cancel", // en
-  "family.pending.cancelled": "Cancelled. You’re not in a family.", // en
-  "family.teen.title": "Your account is supervised by {name}", // en
-  "family.teen.since": "Since {date}", // en
-  "family.teen.setTitle": "What {name} has set", // en
-  "family.teen.messages": "Who can message you", // en
-  "family.teen.groups": "Who can add you to groups", // en
-  "family.teen.channels": "Channels", // en
-  "family.teen.meet": "Meet people", // en
-  "family.teen.profile": "Who sees your status, photo, about and last seen", // en
-  "family.teen.quiet": "Quiet hours", // en
-  "family.teen.media": "Media from people who aren’t your contacts", // en
-  "family.teen.mediaValue": "Waits for you to tap it", // en
-  "family.teen.lockedNote": "These stay as {name} set them while you’re supervised. Ask them if you’d like one changed.", // en
-  "family.teen.messagesContacts": "Your contacts", // en
-  "family.teen.messagesApprove": "Your contacts, and people {name} says yes to", // en
-  "family.teen.groupsContacts": "Your contacts", // en
-  "family.teen.groupsApprove": "Only with {name}’s yes", // en
-  "family.teen.groupsNobody": "Nobody. Invite links still work.", // en
-  "family.teen.profileContacts": "Your contacts", // en
-  "family.teen.profileNobody": "Nobody", // en
-  "family.teen.sees.title": "What {name} sees", // en
-  "family.teen.sees.groups": "When you join or leave a group, and how many people are in it", // en
-  "family.teen.sees.size": "When a group you’re in reaches 30, 100 or 250 people", // en
-  "family.teen.sees.requests": "When you get a message request, but not who it’s from", // en
-  "family.teen.sees.approve": "Who wants to message you or add you to a group, so they can say yes or no", // en
-  "family.teen.never.title": "What {name} never sees", // en
-  "family.teen.never.messages": "Your messages, photos, voice notes, calls or status updates", // en
-  "family.teen.never.who": "Who you talk to", // en
-  "family.teen.never.groups": "Group names, or who is in them", // en
-  "family.teen.never.note": "Parley can’t read your messages either. Every alert {name} gets also shows to you, in your chat with them.", // en
-  "family.teen.askEnd": "Ask to end supervision", // en
-  "family.teen.askEndSub": "{name} is told. It ends after 7 days, or sooner if they agree.", // en
-  "family.teen.askEndTitle": "Ask to end supervision?", // en
-  "family.teen.askEndBody": "{name} will be told. Supervision ends on {date}, or sooner if they agree. You can change your mind until then.", // en
-  "family.teen.askEndAction": "Ask to end", // en
-  "family.teen.asked": "{name} was told", // en
-  "family.teen.ending": "Supervision ends on {date}", // en
-  "family.teen.endingSub": "Or sooner, if {name} agrees.", // en
-  "family.teen.keep": "Keep supervision", // en
-  "family.teen.kept": "Supervision stays on. {name} was told.", // en
+  "section.family": "Perhe",
+  "home.familySub": "Valvo nuoren tiliä tai liity perheeseen",
+  "home.familySupervising": "Valvotaan: {name}",
+  "home.familySupervisingMany_one": "Valvotaan {count} tiliä",
+  "home.familySupervisingMany_other": "Valvotaan {count} tiliä",
+  "home.familySupervisedBy": "Valvoja: {name}",
+  "home.familyWaiting": "Odotetaan, että {name} vahvistaa",
+  "family.alertTitle": "Perhe",
+  "family.intro.title": "Perheen valvonta",
+  "family.intro.text": "Vanhempi tai huoltaja voi valita, kuka voi tavoittaa nuoren Parleyssa. Viestit pysyvät salattuina päästä päähän: kukaan perheessä ei voi lukea niitä, eikä Parleykaan.",
+  "family.start.group": "Aloita",
+  "family.start.supervise": "Valvo nuoren tiliä",
+  "family.start.superviseSub": "Näytä koodi, jonka nuori syöttää puhelimeensa",
+  "family.start.join": "Liity perheeseen",
+  "family.start.joinSub": "Syötä vanhemmaltanne tai huoltajaltanne saatu koodi",
+  "family.sees.title": "Mitä vanhempi näkee",
+  "family.sees.groups": "Kun nuori liittyy ryhmään tai poistuu siitä, ja kuinka monta ihmistä siinä on",
+  "family.sees.size": "Kun ryhmä, jossa nuori on, saavuttaa 30, 100 tai 250 henkilöä",
+  "family.sees.requests": "Kun nuori saa viestipyynnön, mutta ei sitä, keneltä se on",
+  "family.sees.approve": "Kuka haluaa lähettää nuorelle viestin tai lisätä hänet ryhmään, jos vanhempi on valinnut vastata näihin kyllä tai ei",
+  "family.never.title": "Mitä vanhempi ei koskaan näe",
+  "family.never.messages": "Viestejä, kuvia, ääniviestejä, puheluita tai tilapäivityksiä",
+  "family.never.who": "Kenen kanssa nuori keskustelee",
+  "family.never.groups": "Ryhmien nimiä tai sitä, ketkä niissä ovat",
+  "family.never.note": "Parleykaan ei voi lukea viestejä: ne on salattu päästä päähän. Jokainen hälytys, jonka vanhempi saa, näkyy myös nuorelle heidän keskinäisessä keskustelussaan.",
+  "family.code.title": "Valvo nuoren tiliä",
+  "family.code.making": "Luodaan koodia…",
+  "family.code.label": "Perhekoodi {digits}",
+  "family.code.qr": "QR-koodi käyttäjän {name} perheeseen liittymistä varten",
+  "family.code.orType": "Tai kirjoita tämä koodi hänen puhelimeensa",
+  "family.code.until": "Voimassa {time} asti",
+  "family.code.step1": "Avaa Parley nuoren puhelimessa ja siirry kohtaan Asetukset → Perhe.",
+  "family.code.step2": "Napauta Liity perheeseen ja skannaa tämä koodi tai kirjoita kuusi numeroa.",
+  "family.code.step3": "Nuori näkee nimenne ja täsmälleen sen, mitä voitte nähdä, ja vastaa kyllä. Sitten vahvistatte täällä.",
+  "family.code.expiredTitle": "Tämä koodi on vanhentunut",
+  "family.code.expiredText": "Koodit ovat voimassa 15 minuuttia. Luo uusi, kun nuori on valmis.",
+  "family.code.new": "Uusi koodi",
+  "family.code.failed": "Koodia ei voitu luoda",
+  "family.confirm.title": "{name} syötti koodinne",
+  "family.confirm.text": "Vahvista vain, jos tämä on nuorenne tili. Seuraavaksi valitsette, kuka voi tavoittaa hänet.",
+  "family.confirm.yes": "Vahvista",
+  "family.confirm.no": "Ei nuoreni",
+  "family.confirm.done": "Valvotte nyt käyttäjän {name} tiliä",
+  "family.confirm.declined": "Valmis. {name} ei ole linkitetty teihin.",
+  "family.join.title": "Liity perheeseen",
+  "family.join.enter": "Syötä vanhemmaltanne tai huoltajaltanne saatu kuusinumeroinen koodi.",
+  "family.join.codeLabel": "Perhekoodi",
+  "family.join.continue": "Jatka",
+  "family.join.scan": "Skannaa heidän koodinsa",
+  "family.join.type": "Kirjoita koodi sen sijaan",
+  "family.join.pointCamera": "Osoita kameralla koodia heidän puhelimessaan",
+  "family.join.who": "{name} alkaa valvoa tiliänne",
+  "family.join.can": "{name} voi tehdä näin:",
+  "family.join.canRules": "Valitse, kuka voi lähettää teille viestejä ja kuka voi lisätä teidät ryhmiin",
+  "family.join.canApps": "Ota kanavat ja Tapaa ihmisiä käyttöön tai pois käytöstä ja aseta hiljaiset tunnit",
+  "family.join.canAlerts": "Vastaanota alla olevat hälytykset. Näette jokaisen myös te.",
+  "family.join.cant": "{name} ei voi lukea viestejänne eikä nähdä, kenen kanssa keskustelette.",
+  "family.join.leave": "Voitte pyytää sen päättämistä milloin tahansa. Se päättyy 7 päivän kuluttua tai aiemmin, jos {name} suostuu.",
+  "family.join.yes": "Liity",
+  "family.join.joining": "Liitytään…",
+  "family.join.sent": "Nyt {name} vahvistaa puhelimessaan",
+  "family.join.back": "Käytä toista koodia",
+  "family.pending.title": "Odotetaan, että {name} vahvistaa",
+  "family.pending.text": "{name} vahvistaa puhelimessaan. Mikään ei muutu, ennen kuin hän on vahvistanut.",
+  "family.pending.cancel": "Peruuta",
+  "family.pending.cancelled": "Peruttu. Ette ole perheessä.",
+  "family.teen.title": "Tiliänne valvoo {name}",
+  "family.teen.since": "Alkaen {date}",
+  "family.teen.setTitle": "Mitä {name} on asettanut",
+  "family.teen.messages": "Kuka voi lähettää teille viestejä",
+  "family.teen.groups": "Kuka voi lisätä teidät ryhmiin",
+  "family.teen.channels": "Kanavat",
+  "family.teen.meet": "Tapaa ihmisiä",
+  "family.teen.profile": "Ketkä näkevät tilapäivityksenne, profiilikuvanne, tietonne ja viimeksi verkossa -aikanne",
+  "family.teen.quiet": "Hiljaiset tunnit",
+  "family.teen.media": "Media ihmisiltä, jotka eivät ole yhteystietojanne",
+  "family.teen.mediaValue": "Odottaa napautustanne",
+  "family.teen.lockedNote": "Nämä pysyvät sellaisina kuin {name} on ne asettanut, kun tiliänne valvotaan. Kysy häneltä, jos haluatte jonkin muutettavan.",
+  "family.teen.messagesContacts": "Yhteystietonne",
+  "family.teen.messagesApprove": "Yhteystietonne ja ihmiset, joille {name} vastaa kyllä",
+  "family.teen.groupsContacts": "Yhteystietonne",
+  "family.teen.groupsApprove": "Vain jos {name} vastaa kyllä",
+  "family.teen.groupsNobody": "Ei kukaan. Kutsulinkit toimivat silti.",
+  "family.teen.profileContacts": "Yhteystietonne",
+  "family.teen.profileNobody": "Ei kukaan",
+  "family.teen.sees.title": "Mitä {name} näkee",
+  "family.teen.sees.groups": "Kun liitytte ryhmään tai poistutte siitä, ja kuinka monta ihmistä siinä on",
+  "family.teen.sees.size": "Kun ryhmä, jossa olette, saavuttaa 30, 100 tai 250 henkilöä",
+  "family.teen.sees.requests": "Kun saatte viestipyynnön, mutta ei sitä, keneltä se on",
+  "family.teen.sees.approve": "Kuka haluaa lähettää teille viestin tai lisätä teidät ryhmään, jotta hän voi vastata kyllä tai ei",
+  "family.teen.never.title": "Mitä {name} ei koskaan näe",
+  "family.teen.never.messages": "Viestejänne, kuvianne, ääniviestejänne, puheluitanne tai tilapäivityksiänne",
+  "family.teen.never.who": "Kenen kanssa keskustelette",
+  "family.teen.never.groups": "Ryhmien nimiä tai sitä, ketkä niissä ovat",
+  "family.teen.never.note": "Parleykaan ei voi lukea viestejänne. Jokainen hälytys, jonka {name} saa, näkyy myös teille keskustelussanne hänen kanssaan.",
+  "family.teen.askEnd": "Pyydä valvonnan lopettamista",
+  "family.teen.askEndSub": "{name} saa tiedon. Se päättyy 7 päivän kuluttua tai aiemmin, jos hän suostuu.",
+  "family.teen.askEndTitle": "Pyydetäänkö valvonnan lopettamista?",
+  "family.teen.askEndBody": "{name} saa tiedon. Valvonta päättyy {date} tai aiemmin, jos hän suostuu. Voitte muuttaa mielenne siihen asti.",
+  "family.teen.askEndAction": "Pyydä lopettamista",
+  "family.teen.asked": "{name} sai tiedon",
+  "family.teen.ending": "Valvonta päättyy {date}",
+  "family.teen.endingSub": "Tai aiemmin, jos {name} suostuu.",
+  "family.teen.keep": "Jatka valvontaa",
+  "family.teen.kept": "Valvonta jatkuu. {name} sai tiedon.",
   "family.on": "On", // en
-  "family.off": "Off", // en
-  "family.quiet.span": "{from} to {to}", // en
-  "family.setBy": "Set by {name}", // en
-  "family.held": "{name} set this in Family. Ask them if you’d like it changed.", // en
-  "family.quietRow": "Quiet hours", // en
-  "family.quietRowSub": "{span}, set by {name}. Only {name}’s calls ring then.", // en
-  "family.parent.pick": "Whose account", // en
-  "family.parent.since": "Supervised since {date}", // en
-  "family.parent.reach": "Who can reach {name}", // en
-  "family.parent.messages": "Who can message {name}", // en
-  "family.parent.groups": "Who can add {name} to groups", // en
-  "family.parent.messagesContacts": "Contacts only", // en
-  "family.parent.messagesContactsSub": "People {name} doesn’t know can’t start a chat", // en
-  "family.parent.messagesApprove": "Contacts, and people you say yes to", // en
-  "family.parent.messagesApproveSub": "Someone new waits for your yes before {name} sees anything from them", // en
-  "family.parent.groupsContacts": "Contacts only", // en
-  "family.parent.groupsContactsSub": "Only people {name} knows can add them", // en
-  "family.parent.groupsApprove": "Ask me first", // en
-  "family.parent.groupsApproveSub": "Each time someone adds {name} to a group, you say yes or no", // en
-  "family.parent.groupsNobody": "Nobody", // en
-  "family.parent.groupsNobodySub": "{name} can still join with an invite link someone sends them", // en
-  "family.parent.use": "What {name} can use", // en
-  "family.parent.channels": "Channels", // en
-  "family.parent.channelsSub": "Following public channels", // en
-  "family.parent.meet": "Meet people", // en
-  "family.parent.meetSub": "Finding, and being found by, people they don’t know", // en
-  "family.parent.profile": "Who sees their status, photo, about and last seen", // en
-  "family.parent.profileContacts": "Contacts only", // en
-  "family.parent.profileContactsSub": "Anyone else sees only their name", // en
-  "family.parent.profileNobody": "Nobody", // en
-  "family.parent.profileNobodySub": "No one sees their status, photo, about or last seen", // en
-  "family.parent.profileGroup": "Profile", // en
-  "family.parent.quiet": "Quiet hours", // en
-  "family.parent.quietSub": "No alerts on {name}’s phone between these times. Your calls still ring.", // en
-  "family.parent.quietFrom": "From", // en
+  "family.off": "Pois",
+  "family.quiet.span": "{from}–{to}",
+  "family.setBy": "Asettanut {name}",
+  "family.held": "{name} asetti tämän kohdassa Perhe. Kysy häneltä, jos haluatte sen muutettavan.",
+  "family.quietRow": "Hiljaiset tunnit",
+  "family.quietRowSub": "{span}, asettanut {name}. Silloin soivat vain henkilön {name} puhelut.",
+  "family.parent.pick": "Kenen tili",
+  "family.parent.since": "Valvottu alkaen {date}",
+  "family.parent.reach": "Kuka voi tavoittaa käyttäjän {name}",
+  "family.parent.messages": "Kuka voi lähettää viestejä käyttäjälle {name}",
+  "family.parent.groups": "Kuka voi lisätä käyttäjän {name} ryhmiin",
+  "family.parent.messagesContacts": "Vain yhteystiedot",
+  "family.parent.messagesContactsSub": "Ihmiset, joita {name} ei tunne, eivät voi aloittaa keskustelua",
+  "family.parent.messagesApprove": "Yhteystiedot ja ihmiset, joille vastaatte kyllä",
+  "family.parent.messagesApproveSub": "Joku uusi odottaa teidän kyllä-vastaustanne, ennen kuin {name} näkee häneltä mitään",
+  "family.parent.groupsContacts": "Vain yhteystiedot",
+  "family.parent.groupsContactsSub": "Vain ihmiset, jotka {name} tuntee, voivat lisätä hänet",
+  "family.parent.groupsApprove": "Kysy minulta ensin",
+  "family.parent.groupsApproveSub": "Aina kun joku lisää käyttäjän {name} ryhmään, vastaatte kyllä tai ei",
+  "family.parent.groupsNobody": "Ei kukaan",
+  "family.parent.groupsNobodySub": "{name} voi silti liittyä kutsulinkillä, jonka joku lähettää hänelle",
+  "family.parent.use": "Mitä {name} voi käyttää",
+  "family.parent.channels": "Kanavat",
+  "family.parent.channelsSub": "Julkisten kanavien seuraaminen",
+  "family.parent.meet": "Tapaa ihmisiä",
+  "family.parent.meetSub": "Tuntemattomien löytäminen ja heidän löydettävissään oleminen",
+  "family.parent.profile": "Ketkä näkevät hänen tilapäivityksensä, profiilikuvansa, tietonsa ja viimeksi verkossa -aikansa",
+  "family.parent.profileContacts": "Vain yhteystiedot",
+  "family.parent.profileContactsSub": "Kaikki muut näkevät vain hänen nimensä",
+  "family.parent.profileNobody": "Ei kukaan",
+  "family.parent.profileNobodySub": "Kukaan ei näe hänen tilapäivityksiään, profiilikuvaansa, tietojaan eikä viimeksi verkossa -aikaansa",
+  "family.parent.profileGroup": "Profiili",
+  "family.parent.quiet": "Hiljaiset tunnit",
+  "family.parent.quietSub": "Ei ilmoituksia käyttäjän {name} puhelimessa näiden aikojen välillä. Teidän puhelunne soivat silti.",
+  "family.parent.quietFrom": "Alkaen",
   "family.parent.quietTo": "To", // en
-  "family.parent.quietNote": "On {name}’s own clock, wherever they are.", // en
-  "family.parent.media": "Media from people they don’t know", // en
-  "family.parent.mediaSub": "Photos, videos and files from people who aren’t {name}’s contacts wait for a tap. Always on.", // en
-  "family.parent.waiting": "Waiting for you", // en
-  "family.parent.askMessage": "Wants to message {name}", // en
-  "family.parent.askGroup_one": "Wants to add {name} to a group of {count} person", // en
-  "family.parent.askGroup_other": "Wants to add {name} to a group of {count} people", // en
-  "family.parent.askNote": "You see who is asking, so you can decide. You never see what they wrote.", // en
-  "family.parent.allow": "Say yes", // en
-  "family.parent.decline": "Say no", // en
-  "family.parent.allowLabel": "Say yes to {name}", // en
-  "family.parent.declineLabel": "Say no to {name}", // en
-  "family.parent.allowedMessage": "Done. {name} sees it in their message requests.", // en
-  "family.parent.allowedGroup": "Done. {name} is in the group now.", // en
-  "family.parent.declined": "Done. {name} won’t see it.", // en
-  "family.parent.endAsked": "{name} asked to end supervision", // en
-  "family.parent.endAskedSub": "It ends on {date}. You can agree and end it now.", // en
-  "family.parent.agree": "End it now", // en
-  "family.parent.end": "Stop supervising", // en
-  "family.parent.endTitle": "Stop supervising {name}?", // en
-  "family.parent.endBody": "Their settings stay as they are now, and become theirs to change. You’ll both be told.", // en
-  "family.parent.endAction": "Stop supervising", // en
-  "family.parent.ended": "You no longer supervise {name}’s account", // en
-  "family.parent.another": "Supervise another account", // en
-  "family.parent.anotherSub": "Each teen has their own settings", // en
-  "family.channelsOff.title": "Channels are off", // en
-  "family.channelsOff.text": "{name} turned off channels for your account in Family. You can ask them about it.", // en
-  "family.meetOff.title": "Meet people is off", // en
-  "family.meetOff.text": "{name} turned off Meet people for your account, so people you don’t know can’t find you here.", // en
-  "chats.voiceTranscriptsNoteLocal": "Your voice messages are written down on this device. The recording doesn’t leave it.", // en
-  "chats.voiceTranscriptsNoteSoon": "This browser can write {language} down on this device once it has downloaded it, which starts with your next voice message. Until then, its speech service hears each recording: Chrome sends it to Google, and Edge to Microsoft.", // en
-  "chats.voiceTranscriptsNoteService": "To write a voice message down, this browser’s speech service hears the recording: Chrome sends it to Google, and Edge to Microsoft.", // en
-  "chats.voiceTranscriptsNoteNone": "This browser can’t write voice messages down, so they’re sent without words.", // en
-  "section.business": "Business tools", // en
-  "home.businessSub": "Profile, hours, catalogue, labels", // en
-  "home.businessOn": "On · {category}", // en
-  "business.introTitle": "Parley for business", // en
-  "business.introBody": "Everything a small shop needs, free: a business profile, opening hours, greeting and away notes, quick replies, labels and a catalogue. No fees per message, no ads, and your chats stay end-to-end encrypted.", // en
-  "business.account": "Business account", // en
-  "business.accountOn": "Customers see your business profile and the Business mark", // en
-  "business.accountOff": "Turn on to use the tools below", // en
-  "business.turnedOn": "Business tools are on", // en
-  "business.turnedOff": "Business tools are off. Your profile is kept for when you turn them back on.", // en
-  "business.cantLoad": "Business tools didn’t load. Check your connection and try again.", // en
-  "business.profileTitle": "Business profile", // en
-  "business.profileNote": "Your business profile is public: anyone on Parley who can see you can read it, as they can your name and photo.", // en
-  "business.category": "Category", // en
-  "business.description": "Description", // en
-  "business.descriptionHint": "What you sell or do, in a line or two", // en
-  "business.address": "Address", // en
-  "business.addressHint": "Where customers can find you", // en
-  "business.website": "Website", // en
+  "family.parent.quietNote": "Käyttäjän {name} omalla kellolla, missä tahansa hän onkin.",
+  "family.parent.media": "Media tuntemattomilta",
+  "family.parent.mediaSub": "Kuvat, videot ja tiedostot ihmisiltä, jotka eivät ole käyttäjän {name} yhteystietoja, odottavat napautusta. Aina päällä.",
+  "family.parent.waiting": "Odottaa teitä",
+  "family.parent.askMessage": "Haluaa lähettää viestin käyttäjälle {name}",
+  "family.parent.askGroup_one": "Haluaa lisätä käyttäjän {name} {count} henkilön ryhmään",
+  "family.parent.askGroup_other": "Haluaa lisätä käyttäjän {name} {count} henkilön ryhmään",
+  "family.parent.askNote": "Näette, kuka pyytää, jotta voitte päättää. Ette koskaan näe, mitä hän kirjoitti.",
+  "family.parent.allow": "Vastaa kyllä",
+  "family.parent.decline": "Vastaa ei",
+  "family.parent.allowLabel": "Vastaa kyllä: {name}",
+  "family.parent.declineLabel": "Vastaa ei: {name}",
+  "family.parent.allowedMessage": "Valmis. {name} näkee sen viestipyynnöissään.",
+  "family.parent.allowedGroup": "Valmis. {name} on nyt ryhmässä.",
+  "family.parent.declined": "Valmis. {name} ei näe sitä.",
+  "family.parent.endAsked": "{name} pyysi valvonnan lopettamista",
+  "family.parent.endAskedSub": "Se päättyy {date}. Voitte suostua ja lopettaa sen nyt.",
+  "family.parent.agree": "Lopeta nyt",
+  "family.parent.end": "Lopeta valvonta",
+  "family.parent.endTitle": "Lopetetaanko käyttäjän {name} valvonta?",
+  "family.parent.endBody": "Hänen asetuksensa pysyvät nykyisellään, ja hän voi muuttaa niitä itse. Molemmille ilmoitetaan.",
+  "family.parent.endAction": "Lopeta valvonta",
+  "family.parent.ended": "Ette enää valvo käyttäjän {name} tiliä",
+  "family.parent.another": "Valvo toista tiliä",
+  "family.parent.anotherSub": "Jokaisella nuorella on omat asetuksensa",
+  "family.channelsOff.title": "Kanavat ovat pois päältä",
+  "family.channelsOff.text": "{name} kytki kanavat pois tililtänne kohdassa Perhe. Voitte kysyä häneltä asiasta.",
+  "family.meetOff.title": "Tapaa ihmisiä on pois päältä",
+  "family.meetOff.text": "{name} kytki Tapaa ihmisiä -toiminnon pois tililtänne, joten tuntemattomat eivät löydä teitä täältä.",
+  "section.business": "Yritystyökalut",
+  "home.businessSub": "Profiili, aukioloajat, tuoteluettelo, tunnisteet",
+  "home.businessOn": "Päällä · {category}",
+  "business.introTitle": "Parley yrityksille",
+  "business.introBody": "Kaikki, mitä pieni kauppa tarvitsee, ilmaiseksi: yritysprofiili, aukioloajat, tervehdys- ja poissaoloviestit, pikavastaukset, tunnisteet ja tuoteluettelo. Ei viestikohtaisia maksuja, ei mainoksia, ja keskustelunne pysyvät salattuina päästä päähän.",
+  "business.account": "Yritystili",
+  "business.accountOn": "Asiakkaat näkevät yritysprofiilinne ja Yritys-merkin",
+  "business.accountOff": "Kytke päälle, niin alla olevat työkalut tulevat käyttöön",
+  "business.turnedOn": "Yritystyökalut ovat päällä",
+  "business.turnedOff": "Yritystyökalut ovat pois päältä. Profiilinne säilyy, kunnes otatte ne taas käyttöön.",
+  "business.cantLoad": "Yritystyökaluja ei saatu ladattua. Tarkista yhteytenne ja yritä uudelleen.",
+  "business.profileTitle": "Yritysprofiili",
+  "business.profileNote": "Yritysprofiilinne on julkinen: kuka tahansa Parleyn käyttäjä, joka voi nähdä teidät, voi lukea sen, kuten nimenne ja kuvanne.",
+  "business.category": "Luokka",
+  "business.description": "Kuvaus",
+  "business.descriptionHint": "Mitä myytte tai teette, yhdellä tai kahdella rivillä",
+  "business.address": "Osoite",
+  "business.addressHint": "Mistä asiakkaat löytävät teidät",
+  "business.website": "Verkkosivusto",
   "business.websiteHint": "shop.example.com", // en
-  "business.email": "Email", // en
+  "business.email": "Sähköposti",
   "business.emailHint": "orders@example.com", // en
-  "business.notSet": "Not set", // en
-  "business.saved": "Saved", // en
-  "business.hoursTitle": "Opening hours", // en
-  "business.hoursRow": "Hours", // en
-  "business.hoursNone": "Not set, so customers never see you as closed", // en
+  "business.notSet": "Ei asetettu",
+  "business.saved": "Tallennettu",
+  "business.hoursTitle": "Aukioloajat",
+  "business.hoursRow": "Aukioloajat",
+  "business.hoursNone": "Ei asetettu, joten asiakkaat eivät koskaan näe teitä suljettuna",
   "business.hoursSummary": "{state} · {when}", // en
-  "business.hoursSetHint": "While you’re closed, your away note shows by itself.", // en
-  "business.hoursZone": "Time zone", // en
-  "business.hoursZoneHint": "Your hours are kept in this time zone, so customers anywhere see when you’re open.", // en
-  "business.hoursOpen": "Opens", // en
-  "business.hoursClose": "Closes", // en
-  "business.hoursOpenOn": "Opens on {day}", // en
-  "business.hoursCloseOn": "Closes on {day}", // en
-  "business.hoursAllDay": "Open 24 hours", // en
-  "business.hoursClosed": "Closed", // en
-  "business.hoursDay": "Open on {day}", // en
-  "business.hoursPastMidnight": "Closes after midnight", // en
-  "business.hoursSaved": "Opening hours saved", // en
-  "business.hoursCleared": "Opening hours removed", // en
-  "business.hoursRemove": "Remove opening hours", // en
-  "business.hoursNoneOpen": "Open at least one day, or remove your opening hours.", // en
-  "business.notesTitle": "Messages to customers", // en
-  "business.notesNote": "These show in your customers’ own app. Nothing is sent as a message, so your chats stay end-to-end encrypted.", // en
-  "business.greeting": "Greeting", // en
-  "business.greetingSub": "Shows at the top of a new chat with you", // en
-  "business.greetingPlaceholder": "Hi! Thanks for getting in touch. How can we help?", // en
-  "business.away": "Away note", // en
-  "business.awaySub": "Shows above the message box while you’re closed", // en
-  "business.awayPlaceholder": "We’re closed right now. We’ll reply as soon as we open.", // en
-  "business.awayNow": "Away now", // en
-  "business.awayNowSub": "Show your away note now, whatever your hours say", // en
-  "business.awayNowNeedsNote": "Write an away note first, then turn on Away now.", // en
-  "business.toolsTitle": "Tools", // en
-  "business.quickReplies": "Quick replies", // en
-  "business.quickRepliesSub": "Type / in a chat to use one", // en
-  "business.labels": "Labels", // en
-  "business.labelsSub": "Sort your chats: New customer, Paid…", // en
-  "business.catalogue": "Catalogue", // en
-  "business.catalogueSub": "Show what you sell, and send it into any chat", // en
-  "business.preview": "See your profile as customers do", // en
-  "business.previewTitle": "Your business profile", // en
-  "business.free": "Free for every business. No fees per message, no paid badges, no ads.", // en
-  "business.category.shop": "Shop", // en
-  "business.category.food": "Food and drink", // en
-  "business.category.grocery": "Grocery", // en
-  "business.category.clothing": "Clothing and shoes", // en
-  "business.category.beauty": "Beauty, salon and spa", // en
-  "business.category.health": "Health and medical", // en
-  "business.category.education": "Education and tuition", // en
-  "business.category.professional": "Professional services", // en
-  "business.category.home": "Home services and repairs", // en
-  "business.category.auto": "Cars and bikes", // en
-  "business.category.travel": "Travel and hotels", // en
-  "business.category.events": "Events and photography", // en
-  "business.category.tech": "Phones, computers and electronics", // en
-  "business.category.other": "Other business", // en
-  "business.quick.title": "Quick replies", // en
-  "business.quick.empty": "No quick replies yet. Save the answers you give most, then type / in any chat to send one.", // en
-  "business.quick.add": "New quick reply", // en
-  "business.quick.edit": "Edit quick reply", // en
-  "business.quick.shortcut": "Shortcut", // en
-  "business.quick.shortcutHint": "Letters and numbers, no spaces", // en
-  "business.quick.text": "Reply", // en
-  "business.quick.delete": "Delete quick reply", // en
-  "business.quick.taken": "Another quick reply already has this shortcut.", // en
-  "business.quick.limit": "You can save up to {max} quick replies.", // en
-  "business.quick.defaultThanks": "Thank you for your order! We’ll let you know as soon as it’s ready.", // en
-  "business.quick.defaultShortcut": "thanks", // en
-  "business.quick.saved": "Quick reply saved", // en
-  "business.quick.deleted": "Quick reply deleted", // en
-  "business.labels.title": "Labels", // en
-  "business.labels.hint": "Put labels on chats from a chat’s menu or its info, then filter by them in Chats.", // en
-  "business.labels.add": "New label", // en
-  "business.labels.edit": "Edit label", // en
-  "business.labels.name": "Label name", // en
-  "business.labels.color": "Colour", // en
-  "business.labels.colorName": "Colour {n}", // en
-  "business.labels.delete": "Delete label", // en
-  "business.labels.deleteTitle": "Delete this label?", // en
-  "business.labels.deleteBody": "It comes off every chat it’s on. The chats stay as they are.", // en
-  "business.labels.chats_one": "{count} chat", // en
-  "business.labels.chats_other": "{count} chats", // en
-  "business.labels.limit": "You can have up to {max} labels.", // en
-  "business.labels.empty": "No labels yet.", // en
-  "business.labels.default.newCustomer": "New customer", // en
-  "business.labels.default.newOrder": "New order", // en
-  "business.labels.default.pendingPayment": "Pending payment", // en
-  "business.labels.default.paid": "Paid", // en
-  "business.labels.default.orderComplete": "Order complete", // en
-  "business.items.title": "Catalogue", // en
-  "business.items.empty": "Add what you sell: a photo, a name and a price. Customers see it on your profile, and you can send any item into a chat.", // en
-  "business.items.add": "Add item", // en
-  "business.items.edit": "Edit item", // en
-  "business.items.count": "{count} of {max}", // en
-  "business.items.photos": "Photos", // en
-  "business.items.addPhoto": "Add photo", // en
-  "business.items.removePhoto": "Remove photo", // en
-  "business.items.photosHint": "Up to {max} photos. The first one shows in your catalogue.", // en
-  "business.items.name": "Name", // en
-  "business.items.price": "Price", // en
-  "business.items.priceHint": "Leave empty to show no price", // en
-  "business.items.currency": "Currency", // en
-  "business.items.description": "Description", // en
-  "business.items.link": "Link", // en
-  "business.items.linkHint": "A web page for this item, if it has one", // en
-  "business.items.delete": "Remove from catalogue", // en
-  "business.items.deleteTitle": "Remove this item?", // en
-  "business.items.deleteBody": "It goes from your catalogue. Cards you’ve already sent stay in their chats.", // en
-  "business.items.saved": "Item saved", // en
-  "business.items.removed": "Item removed", // en
-  "business.items.uploading": "Adding photo…", // en
-  "business.items.full": "Your catalogue is full ({max} items). Remove one to add another.", // en
-  "business.items.photoFailed": "That photo couldn’t be added. Try another one.", // en
-  "autoDownload.roaming": "When roaming", // en
-  "autoDownload.roamingNote": "What’s ticked downloads by itself while your phone is roaming. Anything else waits for a tap.", // en
-  "autoDownload.roamingUnknown": "What’s ticked downloads by itself while your phone is roaming. This device can’t tell when it’s roaming, so on mobile data it follows the mobile data list. The Android app can tell.", // en
-  "autoDownload.strangers": "From people who aren’t your contacts", // en
-  "autoDownload.strangersOn": "Only when you tap", // en
-  "autoDownload.strangersOff": "As the lists above say", // en
-  "autoDownload.strangersSwitch": "Only when you tap, from people who aren’t your contacts", // en
-  "cleanup.title": "Remove old media from this device", // en
-  "cleanup.off": "Off", // en
-  "cleanup.30d": "After 30 days", // en
-  "cleanup.90d": "After 90 days", // en
-  "cleanup.1y": "After 1 year", // en
-  "cleanup.offSub": "Media stays on this device until you delete it", // en
-  "cleanup.30dSub": "For a phone that’s short on space", // en
-  "cleanup.90dSub": "Keeps about the last three months", // en
-  "cleanup.1ySub": "Keeps about the last year", // en
-  "cleanup.note": "Media this device has kept for longer goes, when Parley opens and once a day. Starred messages, your saved files and chat theme photos keep theirs. Only the copy on this device goes: the message stays, and its media downloads again when you open it.", // en
-  "cleanup.pending": "Runs when Parley opens, and once a day after that.", // en
-  "cleanup.last_one": "Last run {when}: removed {count} file, freeing {size}.", // en
-  "cleanup.last_other": "Last run {when}: removed {count} files, freeing {size}.", // en
-  "cleanup.lastNone": "Last run {when}: nothing was old enough to remove.", // en
-  "cleanup.done_one": "Removed {count} old file from this device, freeing {size}", // en
-  "cleanup.done_other": "Removed {count} old files from this device, freeing {size}", // en
-  "cleanup.doneNone": "Nothing on this device is old enough to remove yet", // en
-  "manage.legendPhotos": "Photos", // en
-  "manage.legendVideos": "Videos", // en
-  "manage.legendAudio": "Audio", // en
-  "manage.legendDocuments": "Documents", // en
-  "manage.legendOtherMedia": "Other media", // en
-  "manage.kindValue": "{kind} {size}", // en
-  "manage.barKinds": "Storage this browser gives Parley. Media: {kinds}. Other data: {other}. Free: {free}.", // en
-  "manage.biggest": "Biggest files", // en
-  "manage.biggestSub": "Everything on this device, largest first, with its chat and date", // en
-  "manage.rowLabel": "{name}, {place}, {date}, {size}", // en
-  "manage.showMore_one": "Show {count} more", // en
-  "manage.showMore_other": "Show {count} more", // en
-  "manage.dupes": "Duplicates", // en
-  "manage.dupesChecking": "Looking for copies…", // en
-  "manage.dupesCheckingCount_one": "Comparing {count} file…", // en
-  "manage.dupesCheckingCount_other": "Comparing {count} files…", // en
-  "manage.dupesNone": "None found", // en
-  "manage.dupesFound_one": "{count} extra copy · {size} to free", // en
-  "manage.dupesFound_other": "{count} extra copies · {size} to free", // en
-  "manage.dupesFree": "{size} to free", // en
-  "manage.dupesSub_one": "{count} extra copy of a file kept here", // en
-  "manage.dupesSub_other": "{count} extra copies of files kept here", // en
-  "manage.dupesAll": "Keep one of each", // en
-  "manage.dupesAllBody": "One copy of each file stays on this device. The others leave it: their messages stay, and download again when you open them.", // en
-  "manage.copies_one": "{count} copy · {size}", // en
-  "manage.copies_other": "{count} copies · {size} each", // en
-  "manage.frees": "Frees {size}", // en
-  "manage.keep": "Keep", // en
-  "manage.keepWhich": "Which copy to keep", // en
-  "manage.keepThis": "Keep this copy: {name}, {place}, {date}", // en
-  "manage.keepOne": "Keep one, delete the rest", // en
-  "manage.dupesEmptyTitle": "No duplicates on this device", // en
-  "manage.dupesEmptyText": "When the same file is kept here twice, sent in two chats or sent again, it shows here.", // en
-  "manage.dupesNote": "Copies are found by what’s in them, not their names, and only among files that are wholly on this device. The copies you delete stay in their chats and download again when you open them.", // en
-  "strict.lineMedia": "Media from strangers waits until you tap it", // en
+  "business.hoursSetHint": "Kun olette suljettu, poissaoloviestinne näkyy itsestään.",
+  "business.hoursZone": "Aikavyöhyke",
+  "business.hoursZoneHint": "Aukioloaikanne tallennetaan tässä aikavyöhykkeessä, joten asiakkaat missä tahansa näkevät, milloin olette auki.",
+  "business.hoursOpen": "Avautuu",
+  "business.hoursClose": "Sulkeutuu",
+  "business.hoursOpenOn": "Avautumisaika, {day}",
+  "business.hoursCloseOn": "Sulkeutumisaika, {day}",
+  "business.hoursAllDay": "Avoinna 24 tuntia",
+  "business.hoursClosed": "Suljettu",
+  "business.hoursDay": "{day} avoinna",
+  "business.hoursPastMidnight": "Sulkeutuu keskiyön jälkeen",
+  "business.hoursSaved": "Aukioloajat tallennettu",
+  "business.hoursCleared": "Aukioloajat poistettu",
+  "business.hoursRemove": "Poista aukioloajat",
+  "business.hoursNoneOpen": "Valitse vähintään yksi avoinna oleva päivä tai poista aukioloajat.",
+  "business.notesTitle": "Viestit asiakkaille",
+  "business.notesNote": "Nämä näkyvät asiakkaidenne omassa sovelluksessa. Mitään ei lähetetä viestinä, joten keskustelunne pysyvät salattuina päästä päähän.",
+  "business.greeting": "Tervehdys",
+  "business.greetingSub": "Näkyy teidän kanssanne käytävän uuden keskustelun yläosassa",
+  "business.greetingPlaceholder": "Hei! Kiitos yhteydenotosta. Miten voimme auttaa?",
+  "business.away": "Poissaoloviesti",
+  "business.awaySub": "Näkyy viestikentän yläpuolella, kun olette suljettu",
+  "business.awayPlaceholder": "Olemme nyt suljettuina. Vastaamme heti, kun avaamme.",
+  "business.awayNow": "Poissa nyt",
+  "business.awayNowSub": "Näytä poissaoloviestinne nyt, aukioloajoista riippumatta",
+  "business.awayNowNeedsNote": "Kirjoita ensin poissaoloviesti ja ota sitten Poissa nyt käyttöön.",
+  "business.toolsTitle": "Työkalut",
+  "business.quickReplies": "Pikavastaukset",
+  "business.quickRepliesSub": "Kirjoita keskusteluun /, niin voit käyttää yhtä",
+  "business.labels": "Tunnisteet",
+  "business.labelsSub": "Lajittele keskustelunne: Uusi asiakas, Maksettu…",
+  "business.catalogue": "Tuoteluettelo",
+  "business.catalogueSub": "Näytä, mitä myytte, ja lähetä se mihin tahansa keskusteluun",
+  "business.preview": "Katso profiilinne asiakkaan näkökulmasta",
+  "business.previewTitle": "Yritysprofiilinne",
+  "business.free": "Ilmainen jokaiselle yritykselle. Ei viestikohtaisia maksuja, ei maksullisia merkkejä, ei mainoksia.",
+  "business.category.shop": "Kauppa",
+  "business.category.food": "Ruoka ja juoma",
+  "business.category.grocery": "Ruokakauppa",
+  "business.category.clothing": "Vaatteet ja kengät",
+  "business.category.beauty": "Kauneus, kampaamo ja kylpylä",
+  "business.category.health": "Terveys ja lääkintä",
+  "business.category.education": "Koulutus ja opetus",
+  "business.category.professional": "Asiantuntijapalvelut",
+  "business.category.home": "Kotipalvelut ja korjaukset",
+  "business.category.auto": "Autot ja pyörät",
+  "business.category.travel": "Matkailu ja hotellit",
+  "business.category.events": "Tapahtumat ja valokuvaus",
+  "business.category.tech": "Puhelimet, tietokoneet ja elektroniikka",
+  "business.category.other": "Muu yritys",
+  "business.quick.title": "Pikavastaukset",
+  "business.quick.empty": "Ei vielä pikavastauksia. Tallenna vastaukset, joita annatte useimmin, ja kirjoita sitten / missä tahansa keskustelussa lähettääksenne yhden.",
+  "business.quick.add": "Uusi pikavastaus",
+  "business.quick.edit": "Muokkaa pikavastausta",
+  "business.quick.shortcut": "Pikakomento",
+  "business.quick.shortcutHint": "Kirjaimia ja numeroita, ei välilyöntejä",
+  "business.quick.text": "Vastaus",
+  "business.quick.delete": "Poista pikavastaus",
+  "business.quick.taken": "Toisella pikavastauksella on jo tämä pikakomento.",
+  "business.quick.limit": "Voitte tallentaa enintään {max} pikavastausta.",
+  "business.quick.defaultThanks": "Kiitos tilauksestanne! Ilmoitamme heti, kun se on valmis.",
+  "business.quick.defaultShortcut": "kiitos",
+  "business.quick.saved": "Pikavastaus tallennettu",
+  "business.quick.deleted": "Pikavastaus poistettu",
+  "business.labels.title": "Tunnisteet",
+  "business.labels.hint": "Lisää tunnisteita keskusteluihin keskustelun valikosta tai tiedoista ja suodata niiden mukaan kohdassa Keskustelut.",
+  "business.labels.add": "Uusi tunniste",
+  "business.labels.edit": "Muokkaa tunnistetta",
+  "business.labels.name": "Tunnisteen nimi",
+  "business.labels.color": "Väri",
+  "business.labels.colorName": "Väri {n}",
+  "business.labels.delete": "Poista tunniste",
+  "business.labels.deleteTitle": "Poistetaanko tämä tunniste?",
+  "business.labels.deleteBody": "Se poistuu kaikista keskusteluista, joissa se on. Keskustelut pysyvät ennallaan.",
+  "business.labels.chats_one": "{count} keskustelu",
+  "business.labels.chats_other": "{count} keskustelua",
+  "business.labels.limit": "Tunnisteita voi olla enintään {max}.",
+  "business.labels.empty": "Ei vielä tunnisteita.",
+  "business.labels.default.newCustomer": "Uusi asiakas",
+  "business.labels.default.newOrder": "Uusi tilaus",
+  "business.labels.default.pendingPayment": "Odottaa maksua",
+  "business.labels.default.paid": "Maksettu",
+  "business.labels.default.orderComplete": "Tilaus valmis",
+  "business.items.title": "Tuoteluettelo",
+  "business.items.empty": "Lisää, mitä myytte: kuva, nimi ja hinta. Asiakkaat näkevät sen profiilissanne, ja voitte lähettää minkä tahansa tuotteen keskusteluun.",
+  "business.items.add": "Lisää tuote",
+  "business.items.edit": "Muokkaa tuotetta",
+  "business.items.count": "{count}/{max}",
+  "business.items.photos": "Kuvat",
+  "business.items.addPhoto": "Lisää kuva",
+  "business.items.removePhoto": "Poista kuva",
+  "business.items.photosHint": "Enintään {max} kuvaa. Ensimmäinen näkyy tuoteluettelossanne.",
+  "business.items.name": "Nimi",
+  "business.items.price": "Hinta",
+  "business.items.priceHint": "Jätä tyhjäksi, jos hintaa ei näytetä",
+  "business.items.currency": "Valuutta",
+  "business.items.description": "Kuvaus",
+  "business.items.link": "Linkki",
+  "business.items.linkHint": "Tuotteen verkkosivu, jos sellainen on",
+  "business.items.delete": "Poista tuoteluettelosta",
+  "business.items.deleteTitle": "Poistetaanko tämä tuote?",
+  "business.items.deleteBody": "Se poistuu tuoteluettelostanne. Jo lähettämänne kortit jäävät keskusteluihinsa.",
+  "business.items.saved": "Tuote tallennettu",
+  "business.items.removed": "Tuote poistettu",
+  "business.items.uploading": "Lisätään kuvaa…",
+  "business.items.full": "Tuoteluettelonne on täynnä ({max} tuotetta). Poista yksi, jotta voitte lisätä uuden.",
+  "business.items.photoFailed": "Kuvaa ei voitu lisätä. Kokeile toista.",
 };

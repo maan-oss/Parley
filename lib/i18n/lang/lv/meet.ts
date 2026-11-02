@@ -128,7 +128,7 @@ export const lv: Translation<typeof en> = {
   "reason.nearbyUnder": "Mazāk par 1 km attālumā no jums",
   "reason.language": "Runā: {languages}",
   "reason.interest": "Patīk: {interests}",
-  "reason.mutual_one": "{count} friend in common", // en
+  "reason.mutual_one": "{count} kopīgs draugs",
   "reason.mutual_other": "{count} kopīgi draugi",
   "reason.mutual_zero": "{count} kopīgu draugu",
   "sayHi.title": "Sveicināt: {name}",
@@ -172,15 +172,15 @@ export const lv: Translation<typeof en> = {
   "translate.same": "Šī ziņa jau ir {language} valodā.",
   "translate.autoTitle": "Tulkot jaunas ziņas",
   "translate.autoText": "Ziņas no citiem šajā tērzēšanā tiks parādītas {language} valodā, tiklīdz tās ienāks. Tulkojumu redzat tikai jūs.",
-  "translate.labelPhone": "Translated to {language} on this phone", // en
-  "translate.labelDevice": "Translated to {language} on this device", // en
-  "translate.labelServer": "Translated to {language} by Parley’s server", // en
-  "translate.downloading": "Getting {language} ready on this device…", // en
-  "translate.downloadingPercent": "Getting {language} ready on this device… {percent}", // en
-  "translate.downloadingPhone": "Getting {language} ready on this phone…", // en
-  "translate.tapToStart": "Translate to {language} on this device", // en
-  "translate.serverTitle": "Translate with Parley’s server?", // en
-  "translate.serverBody": "The message’s words leave this device for translating, and aren’t kept.", // en
-  "translate.serverBodyPhone": "The message’s words leave your phone for translating, and aren’t kept.", // en
-  "translate.notNow": "Not now", // en
+  "translate.labelPhone": "Tulkots {language} valodā šajā tālrunī",
+  "translate.labelDevice": "Tulkots {language} valodā šajā ierīcē",
+  "translate.labelServer": "Tulkots {language} valodā Parley serverī",
+  "translate.downloading": "Sagatavo {language} valodu šajā ierīcē…",
+  "translate.downloadingPercent": "Sagatavo {language} valodu šajā ierīcē… {percent}",
+  "translate.downloadingPhone": "Sagatavo {language} valodu šajā tālrunī…",
+  "translate.tapToStart": "Tulkot {language} valodā šajā ierīcē",
+  "translate.serverTitle": "Tulkot, izmantojot Parley serveri?",
+  "translate.serverBody": "Ziņas vārdi tulkošanai tiek nosūtīti no šīs ierīces un netiek glabāti.",
+  "translate.serverBodyPhone": "Ziņas vārdi tulkošanai tiek nosūtīti no jūsu tālruņa un netiek glabāti.",
+  "translate.notNow": "Ne tagad",
 };

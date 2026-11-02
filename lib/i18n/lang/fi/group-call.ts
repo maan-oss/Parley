@@ -46,10 +46,10 @@ export const fi: Translation<typeof en> = {
   "voiceChat.ended": "Äänikeskustelu päättyi",
   "voiceChat.joined_one": "{count} henkilö liittyi",
   "voiceChat.joined_other": "{count} henkilöä liittyi",
+  "voiceChat.raiseHand": "Nosta käsi",
+  "voiceChat.lowerHand": "Laske käsi",
+  "voiceChat.handUp": "Käsi nostettu",
+  "voiceChat.react": "Reagoi",
+  "voiceChat.reactWith": "Reagoi emojilla {emoji}",
   "voiceChat.noMic": "Parley tarvitsee mikrofonianne, jotta voitte liittyä äänikeskusteluun.",
-  "voiceChat.raiseHand": "Raise hand", // en
-  "voiceChat.lowerHand": "Lower hand", // en
-  "voiceChat.handUp": "Hand raised", // en
-  "voiceChat.react": "React", // en
-  "voiceChat.reactWith": "React with {emoji}", // en
 };

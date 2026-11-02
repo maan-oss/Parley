@@ -159,24 +159,24 @@ export const sw: Translation<typeof en> = {
   "event.remind.formHint": "Kila anayejibu Nitahudhuria atakumbushwa wakati huo. Kila mtu anaweza kubadilisha chake.",
   "event.withGuests_one": "{name} +{count}", // en
   "event.withGuests_other": "{name} +{count}", // en
-  "event.repeat.weekly": "Every week", // en
-  "event.repeat.monthly": "Every month", // en
-  "event.repeat.none": "Doesn’t repeat", // en
-  "event.repeat.label": "Repeats", // en
-  "event.theirTime": "{time} in {place}, {name}’s time", // en
-  "event.yourZoneTime": "{time} in {place}, where you made it", // en
-  "event.guests_one": "Bringing {count} guest", // en
-  "event.guests_other": "Bringing {count} guests", // en
-  "event.guestLess": "One guest fewer", // en
-  "event.guestMore": "One more guest", // en
-  "event.joinCall": "Join call", // en
-  "event.details": "What’s it about? (optional)", // en
-  "event.ends": "Ends", // en
-  "event.endsBefore": "It has to end after it starts.", // en
-  "event.allowGuests": "Guests can bring someone", // en
-  "event.callLink": "Add a call link", // en
-  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
-  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.repeat.weekly": "Kila wiki",
+  "event.repeat.monthly": "Kila mwezi",
+  "event.repeat.none": "Haujirudii",
+  "event.repeat.label": "Hujirudia",
+  "event.theirTime": "{time} huko {place}, saa za {name}",
+  "event.yourZoneTime": "{time} huko {place}, mahali ulipoutengeneza",
+  "event.guests_one": "Analeta mgeni {count}",
+  "event.guests_other": "Analeta wageni {count}",
+  "event.guestLess": "Mgeni mmoja pungufu",
+  "event.guestMore": "Mgeni mmoja zaidi",
+  "event.joinCall": "Jiunge na simu",
+  "event.details": "Inahusu nini? (hiari)",
+  "event.ends": "Inaisha",
+  "event.endsBefore": "Lazima uishe baada ya kuanza.",
+  "event.allowGuests": "Wageni wanaweza kuleta mtu",
+  "event.callLink": "Ongeza kiungo cha simu",
+  "event.callLinkNote": "Watu wanaweza kujiunga na simu ya video ya Parley kwa ajili yake, kutoka kwenye tukio.",
+  "event.callLinkFailed": "Kiungo cha simu hakikuweza kutengenezwa. Tukio halikutumwa.",
   "event.calendar.action": "Ongeza kwenye kalenda",
   "event.calendar.title": "Ongeza kwenye kalenda",
   "event.calendar.google": "Google Calendar", // en
@@ -222,6 +222,21 @@ export const sw: Translation<typeof en> = {
   "voice.pause": "Simamisha ujumbe wa sauti",
   "voice.yours": "Ujumbe wako wa sauti",
   "voice.transcript": "Maandishi ya sauti",
+  "voice.transcribe": "Geuza kuwa maandishi",
+  "voice.transcriptHere": "Maandishi, yaliyoandikwa kwenye kifaa hiki",
+  "voice.transcribing": "Inaandika…",
+  "voice.transcribingPercent": "Inaandika… {percent}",
+  "voice.gettingReady": "Inaandaa {language} kwenye kifaa hiki…",
+  "voice.gettingReadyPhone": "Inaandaa {language} kwenye simu hii…",
+  "voice.readyLater": "{language} inapakuliwa kwenye simu hii. Jaribu tena baada ya muda mfupi.",
+  "voice.cantPhone": "Simu hii bado haiwezi kuandika ujumbe wa sauti kuwa maandishi",
+  "voice.cantBrowser": "Kivinjari hiki bado hakiwezi kuandika ujumbe wa sauti kuwa maandishi",
+  "voice.cantLanguage": "Kifaa hiki bado hakiwezi kuandika {language}",
+  "voice.cantLanguagePhone": "Simu hii bado haiwezi kuandika {language}",
+  "voice.noWords": "Hakuna maneno yaliyosikika kwenye ujumbe huu wa sauti.",
+  "voice.tooLong": "Ujumbe huu wa sauti ni mrefu mno kuandikwa kwenye simu hii.",
+  "voice.needsMicrophone": "Android huiruhusu Parley kuandika ujumbe wa sauti kuwa maandishi tu kwa ruhusa ya maikrofoni.",
+  "voice.transcribeFailed": "Ujumbe huu wa sauti haukuweza kuandikwa. Jaribu tena baada ya muda mfupi.",
   "voice.theirs": "Ujumbe wa sauti",
   "voice.record": "Rekodi ujumbe wa sauti",
   "voice.recording": "Inarekodi…",
@@ -261,6 +276,8 @@ export const sw: Translation<typeof en> = {
   "videoNote.theirs": "Ujumbe wa video",
   "mention.message": "Tuma ujumbe kwa {name}",
   "mention.everyone": "Kila mtu kwenye kikundi hiki",
+  "mention.tag_one": "Taja · mtu {count}",
+  "mention.tag_other": "Taja · watu {count}",
   "mention.list": "Taja mtu",
   "composer.placeholder": "Ujumbe",
   "composer.editPlaceholder": "Hariri ujumbe",
@@ -464,6 +481,8 @@ export const sw: Translation<typeof en> = {
   "forward.manyNote": "Imesambazwa mara nyingi. Ili kupunguza uvumi, inaweza kwenda kwenye mazungumzo moja kwa wakati mmoja.",
   "forward.limitChats": "Unaweza kusambaza hadi mazungumzo {count} kwa wakati mmoja",
   "forward.limitGroups": "Ujumbe uliosambazwa unaweza kwenda kwenye kikundi kimoja kwa wakati mmoja",
+  "forward.viralOff": "Katika kikundi hiki, wasimamizi pekee wanaweza kushiriki ujumbe uliosambazwa mara nyingi",
+  "forward.viralOffShort": "Wasimamizi pekee wanaweza kushiriki ujumbe huu hapa",
   "forward.noMatch": "Hakuna mazungumzo yanayolingana na “{query}”",
   "forward.noChats": "Bado hakuna mazungumzo ya kusambazia",
   "forward.doneChats_one": "Imesambazwa kwenye mazungumzo {count}",
@@ -572,7 +591,7 @@ export const sw: Translation<typeof en> = {
   "pay.form.total": "Jumla",
   "pay.form.amount": "Kiasi",
   "pay.form.limit": "Hadi {max} kwa kila malipo",
-  "pay.form.each_one": "{each} from {count} person", // en
+  "pay.form.each_one": "{each} kutoka kwa mtu {count}",
   "pay.form.each_other": "{each} kila mmoja kutoka kwa watu {count}",
   "pay.form.eachWithYou_one": "{each} kila mmoja, imegawanywa kati ya watu {count}, wewe ukiwemo",
   "pay.form.eachWithYou_other": "{each} kila mmoja, imegawanywa kati ya watu {count}, wewe ukiwemo",
@@ -681,7 +700,7 @@ export const sw: Translation<typeof en> = {
   "wallpaper.moon": "Mwezi",
   "wallpaper.bubble.sticker": "Stika",
   "wallpaper.bubble.pop": "Pop", // en
-  "wallpaper.bubble.neon": "Neon", // en
+  "wallpaper.bubble.neon": "Neoni",
   "wallpaper.bubble.auto": "Lingana na mandhari",
   "wallpaper.cat.basics": "Msingi",
   "wallpaper.cat.colours": "Rangi",
@@ -692,7 +711,7 @@ export const sw: Translation<typeof en> = {
   "wallpaper.custom.brightness": "Mwangaza",
   "wallpaper.custom.swatch": "Rangi {n}",
   "wallpaper.live": "Zinazosogea",
-  "wallpaper.aurora": "Aurora", // en
+  "wallpaper.aurora": "Mwanga wa kaskazini",
   "wallpaper.tide": "Kupwa na kujaa",
   "wallpaper.glow": "Mwanga",
   "wallpaper.select": "Chagua",
@@ -707,7 +726,24 @@ export const sw: Translation<typeof en> = {
   "pdf.share": "Shiriki",
   "pdf.zoomIn": "Kuza",
   "pdf.zoomOut": "Punguza",
+  "pdf.copyText": "Nakili maandishi",
+  "pdf.textCopied": "Maandishi yamenakiliwa",
+  "pdf.copyFailed": "Maandishi hayakuweza kunakiliwa",
   "pdf.label": "{name}, PDF", // en
+  "pdf.find.open": "Tafuta kwenye hati",
+  "pdf.find.label": "Tafuta kwenye hati",
+  "pdf.find.placeholder": "Tafuta kwenye hati",
+  "pdf.find.close": "Funga utafutaji",
+  "pdf.find.next": "Tokeo linalofuata",
+  "pdf.find.previous": "Tokeo lililotangulia",
+  "pdf.find.count": "{n} kati ya {count}",
+  "pdf.find.countMore": "{n} kati ya {count}+",
+  "pdf.find.none": "Hakuna matokeo",
+  "pdf.find.searching": "Inatafuta…",
+  "pdf.pages.show": "Kurasa",
+  "pdf.pages.page": "Ukurasa {n}",
+  "pdf.pages.hits_one": "Ukurasa {n}, tokeo {count}",
+  "pdf.pages.hits_other": "Ukurasa {n}, matokeo {count}",
   "doc.viewerLabel": "{name}", // en
   "doc.noPreview": "Parley haiwezi kuonyesha aina hii ya faili. Ifungue kwenye programu nyingine, au ihifadhi.",
   "doc.openElsewhere": "Fungua kwenye programu nyingine",
@@ -715,8 +751,17 @@ export const sw: Translation<typeof en> = {
   "doc.cutShort": "Inaonyesha mwanzo wa faili ndefu. Lihifadhi ili uone lote.",
   "pinSheet.always": "Hadi nitakapoondoa bandiko",
   "pinned.noEnd": "Hadi mtu aondoe bandiko",
-  "pinNotice": "{name} pinned a message", // en
-  "pinNoticeYou": "You pinned a message", // en
+  "linkCheck.title": "Kagua kiungo hiki kwanza",
+  "linkCheck.lookalike": "Kinatumia jina la {brand}, lakini kinaelekea {host}, ambayo si tovuti ya {brand}. Viungo vya ulaghai mara nyingi hukopa jina la benki au programu.",
+  "linkCheck.letters": "Anwani yake inatumia herufi za alfabeti nyingine zinazofanana na zetu. Ni hila ya kawaida ya kujifanya tovuti unayoijua.",
+  "linkCheck.number": "Kinaelekea nambari tupu badala ya jina la tovuti, jambo ambalo benki na maduka halisi hawalitumii.",
+  "linkCheck.short": "Ni kiungo kilichofupishwa, kwa hivyo huwezi kuona kinakoelekea hadi kifunguke.",
+  "linkCheck.app": "Kinapakua faili la programu. Programu kutoka kwenye ujumbe inaweza kuchukua udhibiti wa simu yako.",
+  "linkCheck.note": "Parley hukagua viungo kwenye simu yako. Hakuna chochote kuhusu kiungo hiki kilichotumwa popote.",
+  "linkCheck.open": "Fungua hata hivyo",
+  "linkCheck.cancel": "Usifungue",
+  "pinNotice": "{name} amebandika ujumbe",
+  "pinNoticeYou": "Umebandika ujumbe",
   "poll.ends": "Kura inafungwa",
   "poll.end.never": "Haifungwi",
   "poll.end.hour": "Baada ya saa 1",
@@ -725,84 +770,39 @@ export const sw: Translation<typeof en> = {
   "poll.end.week": "Baada ya siku 7",
   "poll.endsAt": "{choice} · Inafungwa {when}",
   "poll.closed": "Kura zimefungwa",
-  "poll.closes": "Closes {when}", // en
-  "poll.quiz": "Quiz", // en
-  "poll.hiddenVoters": "Votes are anonymous", // en
-  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
-  "poll.viewResults": "View results", // en
-  "poll.addedBy": "added by {name}", // en
-  "poll.addYours": "Your option", // en
-  "poll.optionExists": "That option is already in the poll", // en
-  "poll.why": "Why:", // en
-  "poll.answerToSee": "Answer to see the results", // en
-  "poll.rightAnswer": "Right answer", // en
-  "poll.quizMode": "Quiz", // en
-  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
-  "poll.pickRight": "Mark {option} as the right answer", // en
-  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
-  "poll.explain": "Why it’s right (optional)", // en
-  "poll.hideVoters": "Hide who voted", // en
-  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
-  "poll.letAdd": "Let people add options", // en
+  "poll.closes": "Inafungwa {when}",
+  "poll.quiz": "Jaribio",
+  "poll.hiddenVoters": "Kura ni za siri",
+  "poll.hiddenNote": "Kura hii haionyeshi nani alipiga kura, hata kwa aliyeiunda.",
+  "poll.viewResults": "Tazama matokeo",
+  "poll.addedBy": "imeongezwa na {name}",
+  "poll.addYours": "Chaguo lako",
+  "poll.optionExists": "Chaguo hilo tayari liko kwenye kura",
+  "poll.why": "Kwa nini:",
+  "poll.answerToSee": "Jibu ili uone matokeo",
+  "poll.rightAnswer": "Jibu sahihi",
+  "poll.quizMode": "Jaribio",
+  "poll.quizModeNote": "Chagua jibu sahihi. Watu wanaliona mara wanapojibu, na hawawezi kubadilisha jibu lao.",
+  "poll.pickRight": "Weka {option} kuwa jibu sahihi",
+  "poll.pickRightFirst": "Gusa duara lililo karibu na jibu sahihi",
+  "poll.explain": "Kwa nini ni sahihi (hiari)",
+  "poll.hideVoters": "Ficha nani alipiga kura",
+  "poll.hideVotersNote": "Kila mtu anaona watu wangapi walipiga kura kwa kila chaguo, lakini si nani.",
+  "poll.letAdd": "Ruhusu watu waongeze machaguo",
   "keyChanged": "Nambari ya usalama ya {name} imebadilika. Gusa ili uikague.",
-  "pdf.copyText": "Copy text", // en
-  "pdf.textCopied": "Text copied", // en
-  "pdf.copyFailed": "Couldn’t copy the text", // en
-  "pdf.find.open": "Find in document", // en
-  "pdf.find.label": "Find in document", // en
-  "pdf.find.placeholder": "Find in document", // en
-  "pdf.find.close": "Close find", // en
-  "pdf.find.next": "Next match", // en
-  "pdf.find.previous": "Previous match", // en
-  "pdf.find.count": "{n} of {count}", // en
-  "pdf.find.countMore": "{n} of {count}+", // en
-  "pdf.find.none": "No matches", // en
-  "pdf.find.searching": "Searching…", // en
-  "pdf.pages.show": "Pages", // en
-  "pdf.pages.page": "Page {n}", // en
-  "pdf.pages.hits_one": "Page {n}, {count} match", // en
-  "pdf.pages.hits_other": "Page {n}, {count} matches", // en
-  "linkCheck.title": "Check this link first", // en
-  "linkCheck.lookalike": "It uses {brand}’s name, but it goes to {host}, which isn’t a {brand} website. Scam links often borrow a bank’s or an app’s name.", // en
-  "linkCheck.letters": "Its address uses letters from another alphabet that look like ours. It’s a common trick to pass for a website you know.", // en
-  "linkCheck.number": "It goes to a bare number instead of a website’s name, which real banks and shops don’t use.", // en
-  "linkCheck.short": "It’s a shortened link, so you can’t see where it goes until it opens.", // en
-  "linkCheck.app": "It downloads an app file. An app from a message can take over your phone.", // en
-  "linkCheck.note": "Parley checks links on your phone. Nothing about this link was sent anywhere.", // en
-  "linkCheck.open": "Open anyway", // en
-  "linkCheck.cancel": "Don’t open", // en
-  "mention.tag_one": "Tag · {count} person", // en
-  "mention.tag_other": "Tag · {count} people", // en
-  "voice.transcribe": "Transcribe", // en
-  "voice.transcriptHere": "Transcript, written down on this device", // en
-  "voice.transcribing": "Writing it down…", // en
-  "voice.transcribingPercent": "Writing it down… {percent}", // en
-  "voice.gettingReady": "Getting {language} ready on this device…", // en
-  "voice.gettingReadyPhone": "Getting {language} ready on this phone…", // en
-  "voice.readyLater": "{language} is downloading to this phone. Try again in a little while.", // en
-  "voice.cantPhone": "This phone can’t write down voice messages yet", // en
-  "voice.cantBrowser": "This browser can’t write down voice messages yet", // en
-  "voice.cantLanguage": "This device can’t write down {language} yet", // en
-  "voice.cantLanguagePhone": "This phone can’t write down {language} yet", // en
-  "voice.noWords": "No words were heard in this voice message.", // en
-  "voice.tooLong": "This voice message is too long to write down on this phone.", // en
-  "voice.needsMicrophone": "Android lets Parley write down voice messages only with the microphone permission.", // en
-  "voice.transcribeFailed": "This voice message couldn’t be written down. Try again in a moment.", // en
-  "forward.viralOff": "In this group, only admins can share messages forwarded many times", // en
-  "forward.viralOffShort": "Only admins can share this here", // en
-  "preview.product": "Item", // en
-  "preview.productNamed": "Item · {name}", // en
+  "preview.product": "Bidhaa",
+  "preview.productNamed": "Bidhaa · {name}",
   "business.headerLine": "{category} · {seen}", // en
-  "business.greetingNote": "From {name}’s business profile, shown by your app. It isn’t a message, so nothing in your chat changes.", // en
-  "business.awayTitle": "{name} is away", // en
-  "business.awayHide": "Hide", // en
-  "business.asking": "Asking about", // en
-  "business.product.view": "View", // en
-  "business.quick.list": "Quick replies", // en
-  "business.quick.manage": "Manage", // en
-  "business.attach": "Catalogue", // en
-  "business.sendTitle": "Send an item", // en
-  "business.sendEmpty": "Your catalogue is empty. Add items in Settings, under Business tools.", // en
-  "business.sendOpen": "Open Business tools", // en
-  "business.sendFailed": "Your catalogue didn’t load. Try again.", // en
+  "business.greetingNote": "Kutoka kwenye wasifu wa biashara wa {name}, unaoonyeshwa na programu yako. Si ujumbe, kwa hivyo hakuna kinachobadilika kwenye mazungumzo yako.",
+  "business.awayTitle": "{name} hayupo",
+  "business.awayHide": "Ficha",
+  "business.asking": "Anauliza kuhusu",
+  "business.product.view": "Tazama",
+  "business.quick.list": "Majibu ya haraka",
+  "business.quick.manage": "Simamia",
+  "business.attach": "Katalogi",
+  "business.sendTitle": "Tuma bidhaa",
+  "business.sendEmpty": "Katalogi yako ni tupu. Ongeza bidhaa kwenye Mipangilio, chini ya Zana za biashara.",
+  "business.sendOpen": "Fungua Zana za biashara",
+  "business.sendFailed": "Katalogi yako haikupakia. Jaribu tena.",
 };

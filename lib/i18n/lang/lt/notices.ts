@@ -51,52 +51,68 @@ export const lt: Translation<typeof en> = {
   "rule.tagsAdmins": "{who} pakeitė šios grupės nustatymus, kad narių žymas galėtų nustatyti tik administratoriai",
   "rule.tagsAdminsYou": "Jūs pakeitėte šios grupės nustatymus, kad narių žymas galėtų nustatyti tik administratoriai",
   "rule.tagsAll": "{who} pakeitė šios grupės nustatymus, kad kiekvienas narys galėtų nustatyti savo žymą",
-  "rule.viralAdmins": "{who} changed this group's settings to allow only admins to share messages forwarded many times", // en
-  "rule.viralAdminsYou": "You changed this group's settings to allow only admins to share messages forwarded many times", // en
-  "rule.viralAll": "{who} changed this group's settings to allow all members to share messages forwarded many times", // en
-  "rule.viralAllYou": "You changed this group's settings to allow all members to share messages forwarded many times", // en
+  "rule.viralAdmins": "{who} pakeitė šios grupės nustatymus, leisdamas daug kartų persiųstas žinutes dalytis tik administratoriams",
+  "rule.viralAdminsYou": "Jūs pakeitėte šios grupės nustatymus, leisdami daug kartų persiųstas žinutes dalytis tik administratoriams",
+  "rule.viralAll": "{who} pakeitė šios grupės nustatymus, leisdamas visiems nariams dalytis daug kartų persiųstomis žinutėmis",
+  "rule.viralAllYou": "Jūs pakeitėte šios grupės nustatymus, leisdami visiems nariams dalytis daug kartų persiųstomis žinutėmis",
   "rule.tagsAllYou": "Jūs pakeitėte šios grupės nustatymus, kad kiekvienas narys galėtų nustatyti savo žymą",
   "historyShared": "{who} pasidalijo naujausiomis žinutėmis su: {names}",
   "historySharedYou": "Jūs pasidalijote naujausiomis žinutėmis su: {names}",
   "historySharedWithYou": "{who} pasidalijo naujausiomis žinutėmis su jumis",
-  "family.started": "You now supervise {teen}’s account. Alerts about it come here. You can’t see their messages.", // en
-  "family.startedTeen": "{parent} now supervises your account. They can’t read your messages or see who you talk to. Settings → Family shows exactly what they can see.", // en
-  "family.changed": "You changed {teen}’s family settings", // en
-  "family.changedTeen": "{parent} changed your family settings. Settings → Family shows them.", // en
-  "family.inGroup_one": "{teen} is now in a group of {count} person", // en
-  "family.inGroup_other": "{teen} is now in a group of {count} people", // en
-  "family.inGroupTeen_one": "{parent} was told you’re now in a group of {count} person", // en
-  "family.inGroupTeen_other": "{parent} was told you’re now in a group of {count} people", // en
-  "family.leftGroup_one": "{teen} left a group of {count} person", // en
-  "family.leftGroup_other": "{teen} left a group of {count} people", // en
-  "family.leftGroupTeen_one": "{parent} was told you left a group of {count} person", // en
-  "family.leftGroupTeen_other": "{parent} was told you left a group of {count} people", // en
-  "family.removedGroup_one": "{teen} was removed from a group of {count} person", // en
-  "family.removedGroup_other": "{teen} was removed from a group of {count} people", // en
-  "family.removedGroupTeen_one": "{parent} was told you were removed from a group of {count} person", // en
-  "family.removedGroupTeen_other": "{parent} was told you were removed from a group of {count} people", // en
-  "family.groupSize": "A group {teen} is in has reached {size} people", // en
-  "family.groupSizeTeen": "{parent} was told a group you’re in has reached {size} people", // en
-  "family.request": "{teen} got a message request", // en
-  "family.requestTeen": "{parent} was told you got a message request", // en
-  "family.askMessage": "Someone new wants to message {teen}. Open Settings → Family to say yes or no.", // en
-  "family.askMessageTeen": "Someone new wants to message you. {parent} was asked to say yes or no first.", // en
-  "family.askGroup_one": "Someone wants to add {teen} to a group of {count} person. Open Settings → Family to say yes or no.", // en
-  "family.askGroup_other": "Someone wants to add {teen} to a group of {count} people. Open Settings → Family to say yes or no.", // en
-  "family.askGroupTeen_one": "Someone wants to add you to a group of {count} person. {parent} was asked to say yes or no first.", // en
-  "family.askGroupTeen_other": "Someone wants to add you to a group of {count} people. {parent} was asked to say yes or no first.", // en
-  "family.allowedMessage": "You said yes to a message request for {teen}. It’s theirs to accept or not.", // en
-  "family.allowedMessageTeen": "{parent} said yes to a message request. It’s in your message requests, for you to accept or not.", // en
-  "family.declinedMessage": "You said no to a message request for {teen}", // en
-  "family.declinedMessageTeen": "{parent} said no to a message request for you", // en
-  "family.allowedGroup": "You said yes to adding {teen} to a group", // en
-  "family.allowedGroupTeen": "{parent} said yes to adding you to a group", // en
-  "family.declinedGroup": "You said no to adding {teen} to a group", // en
-  "family.declinedGroupTeen": "{parent} said no to adding you to a group", // en
-  "family.endAsked": "{teen} asked to end supervision. It ends in 7 days, or now if you agree in Settings → Family.", // en
-  "family.endAskedTeen": "You asked to end supervision, and {parent} was told. It ends in 7 days, or sooner if they agree.", // en
-  "family.endKept": "{teen} chose to keep supervision", // en
-  "family.endKeptTeen": "You chose to keep supervision, and {parent} was told", // en
-  "family.ended": "Supervision of {teen}’s account has ended. Their settings are theirs to change again.", // en
-  "family.endedTeen": "Supervision by {parent} has ended. Your settings are yours to change again.", // en
+  "family.started": "Dabar prižiūrite vartotojo {teen} paskyrą. Pranešimai apie ją ateis čia. Žinučių nematysite.",
+  "family.startedTeen": "{parent} dabar prižiūri jūsų paskyrą. Negalima nei skaityti jūsų žinučių, nei matyti, su kuo bendraujate. Skiltyje Nustatymai → Šeima tiksliai parodoma, ką galima matyti.",
+  "family.changed": "Pakeitėte vartotojo {teen} šeimos nustatymus",
+  "family.changedTeen": "{parent} pakeitė jūsų šeimos nustatymus. Juos rodo Nustatymai → Šeima.",
+  "family.inGroup_one": "{teen} dabar yra grupėje, kurioje yra {count} žmogus",
+  "family.inGroup_other": "{teen} dabar yra grupėje, kurioje yra {count} žmonių",
+  "family.inGroup_few": "{teen} dabar yra grupėje, kurioje yra {count} žmonės",
+  "family.inGroup_many": "{teen} dabar yra grupėje, kurioje yra {count} žmogaus",
+  "family.inGroupTeen_one": "{parent} sužinojo, kad dabar esate grupėje, kurioje yra {count} žmogus",
+  "family.inGroupTeen_other": "{parent} sužinojo, kad dabar esate grupėje, kurioje yra {count} žmonių",
+  "family.inGroupTeen_few": "{parent} sužinojo, kad dabar esate grupėje, kurioje yra {count} žmonės",
+  "family.inGroupTeen_many": "{parent} sužinojo, kad dabar esate grupėje, kurioje yra {count} žmogaus",
+  "family.leftGroup_one": "{teen} išėjo iš grupės, kurioje buvo {count} žmogus",
+  "family.leftGroup_other": "{teen} išėjo iš grupės, kurioje buvo {count} žmonių",
+  "family.leftGroup_few": "{teen} išėjo iš grupės, kurioje buvo {count} žmonės",
+  "family.leftGroup_many": "{teen} išėjo iš grupės, kurioje buvo {count} žmogaus",
+  "family.leftGroupTeen_one": "{parent} sužinojo, kad išėjote iš grupės, kurioje buvo {count} žmogus",
+  "family.leftGroupTeen_other": "{parent} sužinojo, kad išėjote iš grupės, kurioje buvo {count} žmonių",
+  "family.leftGroupTeen_few": "{parent} sužinojo, kad išėjote iš grupės, kurioje buvo {count} žmonės",
+  "family.leftGroupTeen_many": "{parent} sužinojo, kad išėjote iš grupės, kurioje buvo {count} žmogaus",
+  "family.removedGroup_one": "Iš grupės, kurioje buvo {count} žmogus, pašalino {teen}",
+  "family.removedGroup_other": "Iš grupės, kurioje buvo {count} žmonių, pašalino {teen}",
+  "family.removedGroup_few": "Iš grupės, kurioje buvo {count} žmonės, pašalino {teen}",
+  "family.removedGroup_many": "Iš grupės, kurioje buvo {count} žmogaus, pašalino {teen}",
+  "family.removedGroupTeen_one": "{parent} sužinojo, kad jus pašalino iš grupės, kurioje buvo {count} žmogus",
+  "family.removedGroupTeen_other": "{parent} sužinojo, kad jus pašalino iš grupės, kurioje buvo {count} žmonių",
+  "family.removedGroupTeen_few": "{parent} sužinojo, kad jus pašalino iš grupės, kurioje buvo {count} žmonės",
+  "family.removedGroupTeen_many": "{parent} sužinojo, kad jus pašalino iš grupės, kurioje buvo {count} žmogaus",
+  "family.groupSize": "Grupėje, kurioje yra {teen}, dabar yra {size} žmonių",
+  "family.groupSizeTeen": "{parent} sužinojo, kad grupėje, kurioje esate, dabar yra {size} žmonių",
+  "family.request": "{teen} gavo žinutės užklausą",
+  "family.requestTeen": "{parent} sužinojo, kad gavote žinutės užklausą",
+  "family.askMessage": "Kažkas naujas nori parašyti vartotojui {teen}. Atidarykite Nustatymai → Šeima ir atsakykite taip arba ne.",
+  "family.askMessageTeen": "Kažkas naujas nori jums parašyti. Pirmiausia {parent} paprašomas atsakyti taip arba ne.",
+  "family.askGroup_one": "Kažkas nori pridėti vartotoją {teen} prie grupės, kurioje yra {count} žmogus. Atidarykite Nustatymai → Šeima ir atsakykite taip arba ne.",
+  "family.askGroup_other": "Kažkas nori pridėti vartotoją {teen} prie grupės, kurioje yra {count} žmonių. Atidarykite Nustatymai → Šeima ir atsakykite taip arba ne.",
+  "family.askGroup_few": "Kažkas nori pridėti vartotoją {teen} prie grupės, kurioje yra {count} žmonės. Atidarykite Nustatymai → Šeima ir atsakykite taip arba ne.",
+  "family.askGroup_many": "Kažkas nori pridėti vartotoją {teen} prie grupės, kurioje yra {count} žmogaus. Atidarykite Nustatymai → Šeima ir atsakykite taip arba ne.",
+  "family.askGroupTeen_one": "Kažkas nori jus pridėti prie grupės, kurioje yra {count} žmogus. Pirmiausia {parent} paprašomas atsakyti taip arba ne.",
+  "family.askGroupTeen_other": "Kažkas nori jus pridėti prie grupės, kurioje yra {count} žmonių. Pirmiausia {parent} paprašomas atsakyti taip arba ne.",
+  "family.askGroupTeen_few": "Kažkas nori jus pridėti prie grupės, kurioje yra {count} žmonės. Pirmiausia {parent} paprašomas atsakyti taip arba ne.",
+  "family.askGroupTeen_many": "Kažkas nori jus pridėti prie grupės, kurioje yra {count} žmogaus. Pirmiausia {parent} paprašomas atsakyti taip arba ne.",
+  "family.allowedMessage": "Atsakėte taip į žinutės užklausą vartotojui {teen}. Ar ją priimti, nuspręs pats vartotojas.",
+  "family.allowedMessageTeen": "{parent} atsakė taip į žinutės užklausą. Ji yra jūsų žinučių užklausose, o priimti ją ar ne – spręsite jūs.",
+  "family.declinedMessage": "Atsakėte ne į žinutės užklausą vartotojui {teen}",
+  "family.declinedMessageTeen": "{parent} atsakė ne į jums skirtą žinutės užklausą",
+  "family.allowedGroup": "Atsakėte taip į prašymą pridėti {teen} prie grupės",
+  "family.allowedGroupTeen": "{parent} atsakė taip į prašymą pridėti jus prie grupės",
+  "family.declinedGroup": "Atsakėte ne į prašymą pridėti {teen} prie grupės",
+  "family.declinedGroupTeen": "{parent} atsakė ne į prašymą pridėti jus prie grupės",
+  "family.endAsked": "{teen} paprašė nutraukti priežiūrą. Ji baigsis po 7 dienų arba iškart, jei sutiksite skiltyje Nustatymai → Šeima.",
+  "family.endAskedTeen": "Paprašėte nutraukti priežiūrą, ir {parent} apie tai sužinojo. Ji baigsis po 7 dienų arba anksčiau, jei sutiks.",
+  "family.endKept": "{teen} nusprendė palikti priežiūrą",
+  "family.endKeptTeen": "Nusprendėte palikti priežiūrą, ir {parent} apie tai sužinojo",
+  "family.ended": "Vartotojo {teen} paskyros priežiūra baigėsi. Nustatymus vėl gali keisti pats vartotojas.",
+  "family.endedTeen": "Vartotojo {parent} vykdyta priežiūra baigėsi. Nustatymus vėl galite keisti patys.",
 };

@@ -20,6 +20,7 @@ export const ro: Translation<typeof en> = {
   "playVideo": "Redați videoclipul",
   "videoLength": "Videoclip · {length}",
   "tapToLoad": "Atingeți ca să încărcați",
+  "notContact": "Nu se află printre contactele dumneavoastră",
   "loadPhoto": "Încărcați fotografia",
   "loadPhotos_one": "Încărcați {count} fotografie",
   "loadPhotos_other": "Încărcați {count} de fotografii",
@@ -65,8 +66,8 @@ export const ro: Translation<typeof en> = {
   "editor.tool.lasso": "Lasou: selectați și mutați liniile",
   "editor.penSize": "Grosimea creionului",
   "editor.font": "Font", // en
-  "editor.font.sans": "Sans serif", // en
-  "editor.font.serif": "Serif", // en
+  "editor.font.sans": "Fără serife",
+  "editor.font.serif": "Cu serife",
   "editor.font.rounded": "Rotunjit",
   "editor.font.mono": "Monospațiat",
   "editor.font.impact": "Aldin condensat",
@@ -239,7 +240,7 @@ export const ro: Translation<typeof en> = {
   "sticker.name.bubbleTea": "Bubble tea", // en
   "sticker.name.mango": "Mango", // en
   "sticker.name.watermelon": "Pepene roșu",
-  "sticker.name.popcorn": "Popcorn", // en
+  "sticker.name.popcorn": "Floricele de porumb",
   "photo.profile": "Fotografia de profil",
   "photo.group": "Fotografia grupului",
   "photo.channel": "Fotografia canalului",
@@ -334,8 +335,7 @@ export const ro: Translation<typeof en> = {
   "scan.filter.color": "Color",
   "scan.filter.gray": "Tonuri de gri",
   "scan.send": "Trimiteți",
+  "scan.reading": "Se citește textul…",
+  "scan.skipReading": "Omiteți citirea textului",
   "viewer.playMotion": "Redați mișcarea",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

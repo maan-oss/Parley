@@ -159,24 +159,24 @@ export const el: Translation<typeof en> = {
   "event.remind.formHint": "Όλοι όσοι απαντούν «Θα έρθω» λαμβάνουν τότε υπενθύμιση. Ο καθένας μπορεί να αλλάξει τη δική του.",
   "event.withGuests_one": "{name} +{count}", // en
   "event.withGuests_other": "{name} +{count}", // en
-  "event.repeat.weekly": "Every week", // en
-  "event.repeat.monthly": "Every month", // en
-  "event.repeat.none": "Doesn’t repeat", // en
-  "event.repeat.label": "Repeats", // en
-  "event.theirTime": "{time} in {place}, {name}’s time", // en
-  "event.yourZoneTime": "{time} in {place}, where you made it", // en
-  "event.guests_one": "Bringing {count} guest", // en
-  "event.guests_other": "Bringing {count} guests", // en
-  "event.guestLess": "One guest fewer", // en
-  "event.guestMore": "One more guest", // en
-  "event.joinCall": "Join call", // en
-  "event.details": "What’s it about? (optional)", // en
-  "event.ends": "Ends", // en
-  "event.endsBefore": "It has to end after it starts.", // en
-  "event.allowGuests": "Guests can bring someone", // en
-  "event.callLink": "Add a call link", // en
-  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
-  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.repeat.weekly": "Κάθε εβδομάδα",
+  "event.repeat.monthly": "Κάθε μήνα",
+  "event.repeat.none": "Δεν επαναλαμβάνεται",
+  "event.repeat.label": "Επανάληψη",
+  "event.theirTime": "{time} στην ώρα του/της {name} ({place})",
+  "event.yourZoneTime": "{time} ({place}), εκεί όπου τη δημιουργήσατε",
+  "event.guests_one": "Έρχεται με {count} καλεσμένο",
+  "event.guests_other": "Έρχεται με {count} καλεσμένους",
+  "event.guestLess": "Ένας καλεσμένος λιγότερος",
+  "event.guestMore": "Ένας καλεσμένος ακόμη",
+  "event.joinCall": "Συμμετοχή στην κλήση",
+  "event.details": "Τι αφορά; (προαιρετικό)",
+  "event.ends": "Λήξη",
+  "event.endsBefore": "Η λήξη πρέπει να είναι μετά την έναρξη.",
+  "event.allowGuests": "Οι καλεσμένοι μπορούν να φέρουν κάποιον",
+  "event.callLink": "Προσθήκη συνδέσμου κλήσης",
+  "event.callLinkNote": "Οι άλλοι μπορούν να συμμετάσχουν από την ίδια την εκδήλωση σε μια βιντεοκλήση του Parley.",
+  "event.callLinkFailed": "Ο σύνδεσμος κλήσης δεν δημιουργήθηκε. Η εκδήλωση δεν στάλθηκε.",
   "event.calendar.action": "Προσθήκη στο ημερολόγιο",
   "event.calendar.title": "Προσθήκη στο ημερολόγιο",
   "event.calendar.google": "Google Calendar", // en
@@ -222,6 +222,21 @@ export const el: Translation<typeof en> = {
   "voice.pause": "Παύση φωνητικού μηνύματος",
   "voice.yours": "Το φωνητικό σας μήνυμα",
   "voice.transcript": "Μεταγραφή",
+  "voice.transcribe": "Μεταγραφή",
+  "voice.transcriptHere": "Μεταγραφή, γραμμένη σε αυτή τη συσκευή",
+  "voice.transcribing": "Γίνεται μεταγραφή…",
+  "voice.transcribingPercent": "Γίνεται μεταγραφή… {percent}",
+  "voice.gettingReady": "Προετοιμασία των {language} σε αυτή τη συσκευή…",
+  "voice.gettingReadyPhone": "Προετοιμασία των {language} σε αυτό το τηλέφωνο…",
+  "voice.readyLater": "Τα {language} λαμβάνονται στο τηλέφωνο. Δοκιμάστε ξανά σε λίγο.",
+  "voice.cantPhone": "Αυτό το τηλέφωνο δεν μπορεί ακόμη να μεταγράψει φωνητικά μηνύματα",
+  "voice.cantBrowser": "Αυτό το πρόγραμμα περιήγησης δεν μπορεί ακόμη να μεταγράψει φωνητικά μηνύματα",
+  "voice.cantLanguage": "Αυτή η συσκευή δεν μπορεί ακόμη να μεταγράψει τα {language}",
+  "voice.cantLanguagePhone": "Αυτό το τηλέφωνο δεν μπορεί ακόμη να μεταγράψει τα {language}",
+  "voice.noWords": "Δεν ακούστηκαν λόγια σε αυτό το φωνητικό μήνυμα.",
+  "voice.tooLong": "Αυτό το φωνητικό μήνυμα είναι πολύ μεγάλο για να μεταγραφεί σε αυτό το τηλέφωνο.",
+  "voice.needsMicrophone": "Το Android επιτρέπει στο Parley να μεταγράφει φωνητικά μηνύματα μόνο με την άδεια χρήσης του μικροφώνου.",
+  "voice.transcribeFailed": "Το φωνητικό μήνυμα δεν μεταγράφηκε. Δοκιμάστε ξανά σε λίγο.",
   "voice.theirs": "Ένα φωνητικό μήνυμα",
   "voice.record": "Εγγραφή φωνητικού μηνύματος",
   "voice.recording": "Εγγραφή…",
@@ -261,6 +276,8 @@ export const el: Translation<typeof en> = {
   "videoNote.theirs": "Ένα μήνυμα βίντεο",
   "mention.message": "Μήνυμα στον/στην {name}",
   "mention.everyone": "Όλοι στην ομάδα",
+  "mention.tag_one": "Αναφορά · {count} άτομο",
+  "mention.tag_other": "Αναφορά · {count} άτομα",
   "mention.list": "Αναφορά σε κάποιον",
   "composer.placeholder": "Μήνυμα",
   "composer.editPlaceholder": "Επεξεργασία μηνύματος",
@@ -464,6 +481,8 @@ export const el: Translation<typeof en> = {
   "forward.manyNote": "Έχει προωθηθεί πολλές φορές. Για να περιοριστεί η διάδοση φημών, μπορεί να σταλεί σε μία συνομιλία τη φορά.",
   "forward.limitChats": "Μπορείτε να προωθήσετε σε έως {count} συνομιλίες τη φορά",
   "forward.limitGroups": "Ένα προωθημένο μήνυμα μπορεί να σταλεί σε μία ομάδα τη φορά",
+  "forward.viralOff": "Σε αυτή την ομάδα, μόνο οι διαχειριστές μπορούν να κοινοποιούν μηνύματα που έχουν προωθηθεί πολλές φορές",
+  "forward.viralOffShort": "Μόνο οι διαχειριστές μπορούν να το κοινοποιήσουν εδώ",
   "forward.noMatch": "Καμία συνομιλία δεν ταιριάζει με «{query}»",
   "forward.noChats": "Δεν υπάρχουν ακόμη συνομιλίες για προώθηση",
   "forward.doneChats_one": "Προωθήθηκε σε {count} συνομιλία",
@@ -572,7 +591,7 @@ export const el: Translation<typeof en> = {
   "pay.form.total": "Σύνολο",
   "pay.form.amount": "Ποσό",
   "pay.form.limit": "Έως {max} ανά πληρωμή",
-  "pay.form.each_one": "{each} from {count} person", // en
+  "pay.form.each_one": "{each} από τον καθένα, από {count} άτομο",
   "pay.form.each_other": "{each} από τον καθένα, από {count} άτομα",
   "pay.form.eachWithYou_one": "{each} ο καθένας, μοιρασμένο σε {count} μερίδα μαζί σας",
   "pay.form.eachWithYou_other": "{each} ο καθένας, μοιρασμένο σε {count} μερίδες μαζί σας",
@@ -680,7 +699,7 @@ export const el: Translation<typeof en> = {
   "wallpaper.bars": "Ράβδοι",
   "wallpaper.moon": "Φεγγάρι",
   "wallpaper.bubble.sticker": "Αυτοκόλλητο",
-  "wallpaper.bubble.pop": "Pop", // en
+  "wallpaper.bubble.pop": "Ποπ",
   "wallpaper.bubble.neon": "Νέον",
   "wallpaper.bubble.auto": "Ταίριασμα με το θέμα",
   "wallpaper.cat.basics": "Βασικά",
@@ -692,7 +711,7 @@ export const el: Translation<typeof en> = {
   "wallpaper.custom.brightness": "Φωτεινότητα",
   "wallpaper.custom.swatch": "Χρώμα {n}",
   "wallpaper.live": "Κινούμενα",
-  "wallpaper.aurora": "Aurora", // en
+  "wallpaper.aurora": "Σέλας",
   "wallpaper.tide": "Παλίρροια",
   "wallpaper.glow": "Λάμψη",
   "wallpaper.select": "Επιλογή",
@@ -707,7 +726,24 @@ export const el: Translation<typeof en> = {
   "pdf.share": "Κοινοποίηση",
   "pdf.zoomIn": "Μεγέθυνση",
   "pdf.zoomOut": "Σμίκρυνση",
+  "pdf.copyText": "Αντιγραφή κειμένου",
+  "pdf.textCopied": "Το κείμενο αντιγράφηκε",
+  "pdf.copyFailed": "Το κείμενο δεν αντιγράφηκε",
   "pdf.label": "{name}, PDF", // en
+  "pdf.find.open": "Αναζήτηση στο έγγραφο",
+  "pdf.find.label": "Αναζήτηση στο έγγραφο",
+  "pdf.find.placeholder": "Αναζήτηση στο έγγραφο",
+  "pdf.find.close": "Κλείσιμο αναζήτησης",
+  "pdf.find.next": "Επόμενο αποτέλεσμα",
+  "pdf.find.previous": "Προηγούμενο αποτέλεσμα",
+  "pdf.find.count": "{n} από {count}",
+  "pdf.find.countMore": "{n} από {count}+",
+  "pdf.find.none": "Κανένα αποτέλεσμα",
+  "pdf.find.searching": "Αναζήτηση…",
+  "pdf.pages.show": "Σελίδες",
+  "pdf.pages.page": "Σελίδα {n}",
+  "pdf.pages.hits_one": "Σελίδα {n}, {count} αποτέλεσμα",
+  "pdf.pages.hits_other": "Σελίδα {n}, {count} αποτελέσματα",
   "doc.viewerLabel": "{name}", // en
   "doc.noPreview": "Το Parley δεν μπορεί να εμφανίσει αυτό το είδος αρχείου. Ανοίξτε το σε άλλη εφαρμογή ή αποθηκεύστε το.",
   "doc.openElsewhere": "Άνοιγμα σε άλλη εφαρμογή",
@@ -715,8 +751,17 @@ export const el: Translation<typeof en> = {
   "doc.cutShort": "Εμφανίζεται η αρχή ενός μεγάλου αρχείου. Αποθηκεύστε το για να το δείτε ολόκληρο.",
   "pinSheet.always": "Μέχρι να το ξεκαρφιτσώσω",
   "pinned.noEnd": "Μέχρι να το ξεκαρφιτσώσει κάποιος",
-  "pinNotice": "{name} pinned a message", // en
-  "pinNoticeYou": "You pinned a message", // en
+  "linkCheck.title": "Ελέγξτε πρώτα αυτόν τον σύνδεσμο",
+  "linkCheck.lookalike": "Χρησιμοποιεί το όνομα του {brand}, αλλά οδηγεί στο {host}, που δεν είναι ιστότοπος του {brand}. Οι σύνδεσμοι απάτης δανείζονται συχνά το όνομα μιας τράπεζας ή μιας εφαρμογής.",
+  "linkCheck.letters": "Η διεύθυνσή του χρησιμοποιεί γράμματα από άλλο αλφάβητο που μοιάζουν με τα δικά μας. Είναι συνηθισμένο κόλπο για να περάσει για ιστότοπο που γνωρίζετε.",
+  "linkCheck.number": "Οδηγεί σε έναν απλό αριθμό αντί για όνομα ιστότοπου, κάτι που δεν χρησιμοποιούν οι πραγματικές τράπεζες και τα καταστήματα.",
+  "linkCheck.short": "Είναι συντομευμένος σύνδεσμος, οπότε δεν μπορείτε να δείτε πού οδηγεί μέχρι να ανοίξει.",
+  "linkCheck.app": "Κατεβάζει αρχείο εφαρμογής. Μια εφαρμογή από ένα μήνυμα μπορεί να αναλάβει τον έλεγχο του τηλεφώνου σας.",
+  "linkCheck.note": "Το Parley ελέγχει τους συνδέσμους στο τηλέφωνό σας. Τίποτα για αυτόν τον σύνδεσμο δεν στάλθηκε πουθενά.",
+  "linkCheck.open": "Άνοιγμα παρ’ όλα αυτά",
+  "linkCheck.cancel": "Να μην ανοίξει",
+  "pinNotice": "{name} καρφίτσωσε ένα μήνυμα",
+  "pinNoticeYou": "Καρφιτσώσατε ένα μήνυμα",
   "poll.ends": "Λήξη δημοσκόπησης",
   "poll.end.never": "Ποτέ",
   "poll.end.hour": "Σε 1 ώρα",
@@ -725,84 +770,39 @@ export const el: Translation<typeof en> = {
   "poll.end.week": "Σε 7 ημέρες",
   "poll.endsAt": "{choice} · Λήγει {when}",
   "poll.closed": "Η δημοσκόπηση έκλεισε",
-  "poll.closes": "Closes {when}", // en
-  "poll.quiz": "Quiz", // en
-  "poll.hiddenVoters": "Votes are anonymous", // en
-  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
-  "poll.viewResults": "View results", // en
-  "poll.addedBy": "added by {name}", // en
-  "poll.addYours": "Your option", // en
-  "poll.optionExists": "That option is already in the poll", // en
-  "poll.why": "Why:", // en
-  "poll.answerToSee": "Answer to see the results", // en
-  "poll.rightAnswer": "Right answer", // en
-  "poll.quizMode": "Quiz", // en
-  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
-  "poll.pickRight": "Mark {option} as the right answer", // en
-  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
-  "poll.explain": "Why it’s right (optional)", // en
-  "poll.hideVoters": "Hide who voted", // en
-  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
-  "poll.letAdd": "Let people add options", // en
+  "poll.closes": "Λήγει {when}",
+  "poll.quiz": "Κουίζ",
+  "poll.hiddenVoters": "Οι ψήφοι είναι ανώνυμες",
+  "poll.hiddenNote": "Αυτή η δημοσκόπηση δεν δείχνει ποιος ψήφισε, ούτε σε όποιον τη δημιούργησε.",
+  "poll.viewResults": "Προβολή αποτελεσμάτων",
+  "poll.addedBy": "προστέθηκε από τον/την {name}",
+  "poll.addYours": "Η δική σας επιλογή",
+  "poll.optionExists": "Αυτή η επιλογή υπάρχει ήδη στη δημοσκόπηση",
+  "poll.why": "Γιατί:",
+  "poll.answerToSee": "Απαντήστε για να δείτε τα αποτελέσματα",
+  "poll.rightAnswer": "Σωστή απάντηση",
+  "poll.quizMode": "Κουίζ",
+  "poll.quizModeNote": "Επιλέξτε τη σωστή απάντηση. Οι άλλοι τη βλέπουν αφού απαντήσουν και δεν μπορούν να αλλάξουν την απάντησή τους.",
+  "poll.pickRight": "Ορισμός της επιλογής {option} ως σωστής απάντησης",
+  "poll.pickRightFirst": "Πατήστε τον κύκλο δίπλα στη σωστή απάντηση",
+  "poll.explain": "Γιατί είναι σωστή (προαιρετικό)",
+  "poll.hideVoters": "Απόκρυψη όσων ψήφισαν",
+  "poll.hideVotersNote": "Όλοι βλέπουν πόσοι ψήφισαν κάθε επιλογή, αλλά όχι ποιοι.",
+  "poll.letAdd": "Οι άλλοι μπορούν να προσθέτουν επιλογές",
   "keyChanged": "Ο αριθμός ασφαλείας του/της {name} άλλαξε. Πατήστε για έλεγχο.",
-  "pdf.copyText": "Copy text", // en
-  "pdf.textCopied": "Text copied", // en
-  "pdf.copyFailed": "Couldn’t copy the text", // en
-  "pdf.find.open": "Find in document", // en
-  "pdf.find.label": "Find in document", // en
-  "pdf.find.placeholder": "Find in document", // en
-  "pdf.find.close": "Close find", // en
-  "pdf.find.next": "Next match", // en
-  "pdf.find.previous": "Previous match", // en
-  "pdf.find.count": "{n} of {count}", // en
-  "pdf.find.countMore": "{n} of {count}+", // en
-  "pdf.find.none": "No matches", // en
-  "pdf.find.searching": "Searching…", // en
-  "pdf.pages.show": "Pages", // en
-  "pdf.pages.page": "Page {n}", // en
-  "pdf.pages.hits_one": "Page {n}, {count} match", // en
-  "pdf.pages.hits_other": "Page {n}, {count} matches", // en
-  "linkCheck.title": "Check this link first", // en
-  "linkCheck.lookalike": "It uses {brand}’s name, but it goes to {host}, which isn’t a {brand} website. Scam links often borrow a bank’s or an app’s name.", // en
-  "linkCheck.letters": "Its address uses letters from another alphabet that look like ours. It’s a common trick to pass for a website you know.", // en
-  "linkCheck.number": "It goes to a bare number instead of a website’s name, which real banks and shops don’t use.", // en
-  "linkCheck.short": "It’s a shortened link, so you can’t see where it goes until it opens.", // en
-  "linkCheck.app": "It downloads an app file. An app from a message can take over your phone.", // en
-  "linkCheck.note": "Parley checks links on your phone. Nothing about this link was sent anywhere.", // en
-  "linkCheck.open": "Open anyway", // en
-  "linkCheck.cancel": "Don’t open", // en
-  "mention.tag_one": "Tag · {count} person", // en
-  "mention.tag_other": "Tag · {count} people", // en
-  "voice.transcribe": "Transcribe", // en
-  "voice.transcriptHere": "Transcript, written down on this device", // en
-  "voice.transcribing": "Writing it down…", // en
-  "voice.transcribingPercent": "Writing it down… {percent}", // en
-  "voice.gettingReady": "Getting {language} ready on this device…", // en
-  "voice.gettingReadyPhone": "Getting {language} ready on this phone…", // en
-  "voice.readyLater": "{language} is downloading to this phone. Try again in a little while.", // en
-  "voice.cantPhone": "This phone can’t write down voice messages yet", // en
-  "voice.cantBrowser": "This browser can’t write down voice messages yet", // en
-  "voice.cantLanguage": "This device can’t write down {language} yet", // en
-  "voice.cantLanguagePhone": "This phone can’t write down {language} yet", // en
-  "voice.noWords": "No words were heard in this voice message.", // en
-  "voice.tooLong": "This voice message is too long to write down on this phone.", // en
-  "voice.needsMicrophone": "Android lets Parley write down voice messages only with the microphone permission.", // en
-  "voice.transcribeFailed": "This voice message couldn’t be written down. Try again in a moment.", // en
-  "forward.viralOff": "In this group, only admins can share messages forwarded many times", // en
-  "forward.viralOffShort": "Only admins can share this here", // en
-  "preview.product": "Item", // en
-  "preview.productNamed": "Item · {name}", // en
+  "preview.product": "Προϊόν",
+  "preview.productNamed": "Προϊόν · {name}",
   "business.headerLine": "{category} · {seen}", // en
-  "business.greetingNote": "From {name}’s business profile, shown by your app. It isn’t a message, so nothing in your chat changes.", // en
-  "business.awayTitle": "{name} is away", // en
-  "business.awayHide": "Hide", // en
-  "business.asking": "Asking about", // en
-  "business.product.view": "View", // en
-  "business.quick.list": "Quick replies", // en
-  "business.quick.manage": "Manage", // en
-  "business.attach": "Catalogue", // en
-  "business.sendTitle": "Send an item", // en
-  "business.sendEmpty": "Your catalogue is empty. Add items in Settings, under Business tools.", // en
-  "business.sendOpen": "Open Business tools", // en
-  "business.sendFailed": "Your catalogue didn’t load. Try again.", // en
+  "business.greetingNote": "Από το προφίλ επιχείρησης του/της {name}, όπως το εμφανίζει η εφαρμογή σας. Δεν είναι μήνυμα, οπότε τίποτα δεν αλλάζει στη συνομιλία σας.",
+  "business.awayTitle": "Ο/Η {name} απουσιάζει",
+  "business.awayHide": "Απόκρυψη",
+  "business.asking": "Ερώτηση για",
+  "business.product.view": "Προβολή",
+  "business.quick.list": "Γρήγορες απαντήσεις",
+  "business.quick.manage": "Διαχείριση",
+  "business.attach": "Κατάλογος",
+  "business.sendTitle": "Αποστολή προϊόντος",
+  "business.sendEmpty": "Ο κατάλογός σας είναι άδειος. Προσθέστε προϊόντα στις Ρυθμίσεις, στα Εργαλεία επιχείρησης.",
+  "business.sendOpen": "Άνοιγμα Εργαλείων επιχείρησης",
+  "business.sendFailed": "Ο κατάλογός σας δεν φορτώθηκε. Δοκιμάστε ξανά.",
 };

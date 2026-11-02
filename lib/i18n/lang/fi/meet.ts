@@ -127,7 +127,7 @@ export const fi: Translation<typeof en> = {
   "reason.nearbyUnder": "Alle 1 km:n päässä teistä",
   "reason.language": "Puhuu: {languages}",
   "reason.interest": "Pitää: {interests}",
-  "reason.mutual_one": "{count} friend in common", // en
+  "reason.mutual_one": "{count} yhteinen ystävä",
   "reason.mutual_other": "{count} yhteistä tuttua",
   "sayHi.title": "Sano hei: {name}",
   "sayHi.text": "Lisää halutessanne lyhyt viesti. {name} voi hyväksyä tai hylätä pyynnön. Jos vastaus on ei, muille ei kerrota mitään, ja voitte pyytää uudelleen {days} päivän kuluttua.",
@@ -170,15 +170,15 @@ export const fi: Translation<typeof en> = {
   "translate.same": "Tämä viesti on jo kielellä {language}.",
   "translate.autoTitle": "Käännä uudet viestit",
   "translate.autoText": "Muiden viestit tässä keskustelussa näkyvät kielellä {language} heti saapuessaan. Vain te näette käännöksen.",
-  "translate.labelPhone": "Translated to {language} on this phone", // en
-  "translate.labelDevice": "Translated to {language} on this device", // en
-  "translate.labelServer": "Translated to {language} by Parley’s server", // en
-  "translate.downloading": "Getting {language} ready on this device…", // en
-  "translate.downloadingPercent": "Getting {language} ready on this device… {percent}", // en
-  "translate.downloadingPhone": "Getting {language} ready on this phone…", // en
-  "translate.tapToStart": "Translate to {language} on this device", // en
-  "translate.serverTitle": "Translate with Parley’s server?", // en
-  "translate.serverBody": "The message’s words leave this device for translating, and aren’t kept.", // en
-  "translate.serverBodyPhone": "The message’s words leave your phone for translating, and aren’t kept.", // en
-  "translate.notNow": "Not now", // en
+  "translate.labelPhone": "Käännetty: {language}, tällä puhelimella",
+  "translate.labelDevice": "Käännetty: {language}, tällä laitteella",
+  "translate.labelServer": "Käännetty: {language}, Parleyn palvelimella",
+  "translate.downloading": "Valmistellaan kieltä {language} tälle laitteelle…",
+  "translate.downloadingPercent": "Valmistellaan kieltä {language} tälle laitteelle… {percent}",
+  "translate.downloadingPhone": "Valmistellaan kieltä {language} tälle puhelimelle…",
+  "translate.tapToStart": "Käännä kielelle {language} tällä laitteella",
+  "translate.serverTitle": "Käännetäänkö Parleyn palvelimella?",
+  "translate.serverBody": "Viestin sanat lähtevät tältä laitteelta käännettäviksi, eikä niitä säilytetä.",
+  "translate.serverBodyPhone": "Viestin sanat lähtevät puhelimeltanne käännettäviksi, eikä niitä säilytetä.",
+  "translate.notNow": "Ei nyt",
 };

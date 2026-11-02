@@ -62,7 +62,7 @@ export const lt: Translation<typeof en> = {
   "languageName.ka": "Gruzinų",
   "languageName.de": "Vokiečių",
   "languageName.el": "Graikų",
-  "languageName.ha": "Hausa", // en
+  "languageName.ha": "Hausų",
   "languageName.he": "Hebrajų",
   "languageName.hu": "Vengrų",
   "languageName.id": "Indoneziečių",
@@ -80,7 +80,7 @@ export const lt: Translation<typeof en> = {
   "languageName.mk": "Makedonų",
   "languageName.ms": "Malajų",
   "languageName.ml": "Malajalamų",
-  "languageName.mr": "Marathi", // en
+  "languageName.mr": "Maratų",
   "languageName.nb": "Norvegų",
   "languageName.ps": "Pašto",
   "languageName.fa": "Persų",
@@ -96,11 +96,11 @@ export const lt: Translation<typeof en> = {
   "languageName.sw": "Suahili",
   "languageName.sv": "Švedų",
   "languageName.ta": "Tamilų",
-  "languageName.te": "Telugu", // en
+  "languageName.te": "Telugų",
   "languageName.th": "Tailandiečių",
   "languageName.tr": "Turkų",
   "languageName.uk": "Ukrainiečių",
-  "languageName.ur": "Urdu", // en
+  "languageName.ur": "Urdų",
   "languageName.uz": "Uzbekų",
   "languageName.vi": "Vietnamiečių",
   "languageName.zu": "Zulų",

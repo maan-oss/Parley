@@ -19,6 +19,7 @@ export const si: Translation<typeof en> = {
   "playVideo": "වීඩියෝව වාදනය කරන්න",
   "videoLength": "වීඩියෝව · {length}",
   "tapToLoad": "පූරණය කිරීමට තට්ටු කරන්න",
+  "notContact": "ඔබේ සම්බන්ධතා අතර නැත",
   "loadPhoto": "ඡායාරූපය පූරණය කරන්න",
   "loadPhotos_one": "ඡායාරූප {count} පූරණය කරන්න",
   "loadPhotos_other": "ඡායාරූප {count} පූරණය කරන්න",
@@ -328,8 +329,7 @@ export const si: Translation<typeof en> = {
   "scan.filter.color": "වර්ණ",
   "scan.filter.gray": "අළු වර්ණ",
   "scan.send": "යවන්න",
+  "scan.reading": "පෙළ කියවමින්…",
+  "scan.skipReading": "පෙළ කියවීම මඟ හරින්න",
   "viewer.playMotion": "චලනය වාදනය කරන්න",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

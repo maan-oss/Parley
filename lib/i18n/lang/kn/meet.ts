@@ -127,7 +127,7 @@ export const kn: Translation<typeof en> = {
   "reason.nearbyUnder": "ನಿಮ್ಮಿಂದ 1 ಕಿ.ಮೀ. ಕ್ಕಿಂತ ಕಡಿಮೆ",
   "reason.language": "{languages} ಮಾತನಾಡುತ್ತಾರೆ",
   "reason.interest": "{interests} ಇಷ್ಟಪಡುತ್ತಾರೆ",
-  "reason.mutual_one": "{count} friend in common", // en
+  "reason.mutual_one": "{count} ಸಾಮಾನ್ಯ ಸ್ನೇಹಿತ",
   "reason.mutual_other": "{count} ಸಾಮಾನ್ಯ ಸ್ನೇಹಿತರು",
   "sayHi.title": "{name} ಅವರಿಗೆ ಹಾಯ್ ಹೇಳಿ",
   "sayHi.text": "ಬಯಸಿದರೆ ಒಂದು ಸಣ್ಣ ಟಿಪ್ಪಣಿ ಸೇರಿಸಿ. {name} ಒಪ್ಪಬಹುದು ಅಥವಾ ತಿರಸ್ಕರಿಸಬಹುದು. ಅವರು ಬೇಡ ಎಂದರೆ ಬೇರೆ ಯಾರಿಗೂ ತಿಳಿಸಲಾಗುವುದಿಲ್ಲ, ಮತ್ತು {days} ದಿನಗಳ ನಂತರ ನೀವು ಮತ್ತೆ ಕೇಳಬಹುದು.",
@@ -170,15 +170,15 @@ export const kn: Translation<typeof en> = {
   "translate.same": "ಈ ಸಂದೇಶ ಈಗಾಗಲೇ {language} ನಲ್ಲಿದೆ.",
   "translate.autoTitle": "ಹೊಸ ಸಂದೇಶಗಳನ್ನು ಅನುವಾದಿಸಿ",
   "translate.autoText": "ಈ ಚಾಟ್‌ನಲ್ಲಿ ಇತರರ ಸಂದೇಶಗಳು ಬಂದಂತೆ {language} ನಲ್ಲಿ ತೋರಿಸುತ್ತವೆ. ಅನುವಾದವನ್ನು ನೀವು ಮಾತ್ರ ನೋಡುತ್ತೀರಿ.",
-  "translate.labelPhone": "Translated to {language} on this phone", // en
-  "translate.labelDevice": "Translated to {language} on this device", // en
-  "translate.labelServer": "Translated to {language} by Parley’s server", // en
-  "translate.downloading": "Getting {language} ready on this device…", // en
-  "translate.downloadingPercent": "Getting {language} ready on this device… {percent}", // en
-  "translate.downloadingPhone": "Getting {language} ready on this phone…", // en
-  "translate.tapToStart": "Translate to {language} on this device", // en
-  "translate.serverTitle": "Translate with Parley’s server?", // en
-  "translate.serverBody": "The message’s words leave this device for translating, and aren’t kept.", // en
-  "translate.serverBodyPhone": "The message’s words leave your phone for translating, and aren’t kept.", // en
-  "translate.notNow": "Not now", // en
+  "translate.labelPhone": "ಈ ಫೋನ್‌ನಲ್ಲಿ {language} ಗೆ ಅನುವಾದಿಸಲಾಗಿದೆ",
+  "translate.labelDevice": "ಈ ಸಾಧನದಲ್ಲಿ {language} ಗೆ ಅನುವಾದಿಸಲಾಗಿದೆ",
+  "translate.labelServer": "Parley ಸರ್ವರ್‌ನಿಂದ {language} ಗೆ ಅನುವಾದಿಸಲಾಗಿದೆ",
+  "translate.downloading": "ಈ ಸಾಧನದಲ್ಲಿ {language} ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ…",
+  "translate.downloadingPercent": "ಈ ಸಾಧನದಲ್ಲಿ {language} ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ… {percent}",
+  "translate.downloadingPhone": "ಈ ಫೋನ್‌ನಲ್ಲಿ {language} ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ…",
+  "translate.tapToStart": "ಈ ಸಾಧನದಲ್ಲಿ {language} ಗೆ ಅನುವಾದಿಸಿ",
+  "translate.serverTitle": "Parley ಸರ್ವರ್ ಮೂಲಕ ಅನುವಾದಿಸಬೇಕೇ?",
+  "translate.serverBody": "ಅನುವಾದಕ್ಕಾಗಿ ಸಂದೇಶದ ಪದಗಳು ಈ ಸಾಧನದಿಂದ ಹೊರಹೋಗುತ್ತವೆ, ಮತ್ತು ಅವನ್ನು ಉಳಿಸಿಕೊಳ್ಳುವುದಿಲ್ಲ.",
+  "translate.serverBodyPhone": "ಅನುವಾದಕ್ಕಾಗಿ ಸಂದೇಶದ ಪದಗಳು ನಿಮ್ಮ ಫೋನ್‌ನಿಂದ ಹೊರಹೋಗುತ್ತವೆ, ಮತ್ತು ಅವನ್ನು ಉಳಿಸಿಕೊಳ್ಳುವುದಿಲ್ಲ.",
+  "translate.notNow": "ಈಗ ಬೇಡ",
 };

@@ -67,6 +67,8 @@ export const te: Translation<typeof en> = {
   "admin.onlyAdmins": "అడ్మిన్‌లు మాత్రమే",
   "admin.note": "అడ్మిన్‌లు ఇవన్నీ ఎల్లప్పుడూ చేయగలరు. మార్పులు అందరికీ గ్రూప్‌లో కనిపిస్తాయి.",
   "admin.tags": "మెంబర్ ట్యాగ్‌లు సెట్ చేయడం",
+  "admin.viral": "చాలాసార్లు ఫార్వర్డ్ అయిన మెసేజ్‌లను షేర్ చేయడం",
+  "admin.viralText": "చైన్ మెసేజ్‌లు, పుకార్లు తరచుగా “చాలాసార్లు ఫార్వర్డ్ చేయబడింది” అని వస్తాయి. “అడ్మిన్‌లు మాత్రమే” ఎంచుకుంటే, ఇతర సభ్యులు వాటిని ఈ గ్రూప్‌లోకి ఫార్వర్డ్ చేయలేరు.",
   "admin.tagsText": "అందరూ: ప్రతి సభ్యుడు తన ట్యాగ్‌ను తానే సెట్ చేసుకుంటారు, అడ్మిన్‌లు ఎవరిదైనా సెట్ చేయగలరు. అడ్మిన్‌లు మాత్రమే: అడ్మిన్‌లు మాత్రమే ట్యాగ్‌లు సెట్ చేస్తారు.",
   "tags.yours": "మీ మెంబర్ ట్యాగ్",
   "tags.addHint": "ఇక్కడ మీ పేరు పక్కన ఒక చిన్న లేబుల్, “కోశాధికారి” లాగా",
@@ -119,7 +121,7 @@ export const te: Translation<typeof en> = {
   "refused.ok": "సరే",
   "broadcast.recipients_one": "{count} గ్రహీత",
   "broadcast.recipients_other": "{count} మంది గ్రహీతలు",
-  "broadcast.separator": ", ",
+  "broadcast.separator": ", ", // en
   "broadcast.namesMore": "{names} మరియు మరో {count} మంది",
   "broadcast.chosen": "ఎంచుకున్నవి",
   "broadcast.remove": "{name}ని తీసేయండి",
@@ -154,9 +156,9 @@ export const te: Translation<typeof en> = {
   "broadcast.readBy": "చదివినవారు",
   "broadcast.deliveredTo": "చేరినవారు",
   "broadcast.notDelivered": "ఇంకా చేరలేదు",
-  "broadcast.groupCount": "{title} · {count}",
+  "broadcast.groupCount": "{title} · {count}", // en
   "broadcast.sendingToList": "{recipients}కి పంపుతోంది…",
-  "broadcast.at": "{day} · {time}",
+  "broadcast.at": "{day} · {time}", // en
   "broadcast.backToList": "జాబితాకు తిరిగి వెళ్ళండి",
   "broadcast.subtitle": "బ్రాడ్‌కాస్ట్ జాబితా · {recipients}",
   "broadcast.created": "{when}న సృష్టించారు",
@@ -184,6 +186,4 @@ export const te: Translation<typeof en> = {
   "safety.stay": "ఉండండి",
   "safety.quiet": "మీరు నిర్ణయించే వరకు దీని మెసేజ్‌లు దాగి ఉంటాయి, శబ్దం కూడా రాదు.",
   "safety.left": "మీరు గ్రూప్ నుండి నిష్క్రమించారు",
-  "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
 };

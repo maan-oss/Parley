@@ -13,6 +13,13 @@ export const sw: Translation<typeof en> = {
   "memberAdmin": "{name}, msimamizi",
   "members_one": "Mwanachama {count}",
   "members_other": "Wanachama {count}",
+  "membersSeeAll_one": "See all {count}", // en
+  "membersSeeAll_other": "See all {count}", // en
+  "membersSeeAllHint": "Search by name or username", // en
+  "membersSearch": "Search members", // en
+  "membersNoMatch": "No member matches “{query}”", // en
+  "membersFound_one": "{count} member found", // en
+  "membersFound_other": "{count} members found", // en
   "subtitle.group_one": "Kikundi · mwanachama {count}",
   "subtitle.group_other": "Kikundi · wanachama {count}",
   "subtitle.channel_one": "Chaneli · mwanachama {count}",
@@ -203,6 +210,11 @@ export const sw: Translation<typeof en> = {
   "translate.tipOne": "Ili kutafsiri ujumbe mmoja tu, bonyeza kwa muda mrefu, kisha chagua Tafsiri.",
   "translate.tipOriginal": "Chini ya tafsiri, gusa Onyesha asili ili uone maneno jinsi yalivyotumwa.",
   "translate.tipPrivacy": "Huduma ya tafsiri ya Parley ndiyo inayotafsiri. Wewe peke yako ndiye unayeona matokeo, na ujumbe wako mwenyewe unatumwa jinsi ulivyoandika.",
+  "translate.tipDevice": "Kifaa hiki hutafsiri kikiweza, ili maneno yabaki juu yake. Wewe pekee ndiye unayeona matokeo, na ujumbe wako mwenyewe hutumwa kama ulivyouandika.",
+  "translate.server": "Tumia seva ya Parley",
+  "translate.serverOn": "Kifaa hiki kisipoweza, maneno huenda kwenye seva ya Parley, ambayo haihifadhi chochote.",
+  "translate.serverOff": "Kifaa hiki pekee ndicho hutafsiri. Ujumbe ambao hakiwezi kutafsiri hubaki kama ulivyo.",
+  "translate.serverAsk": "Parley itauliza mara ya kwanza kifaa hiki kinaposhindwa kutafsiri ujumbe.",
   "privacy.name": "Faragha ya mazungumzo",
   "privacy.onShort": "Hakuna kuhamisha, kutuma tena au kuhifadhi midia",
   "privacy.offShort": "Zuia kuhamisha, kutuma tena na kuhifadhi midia",
@@ -323,6 +335,19 @@ export const sw: Translation<typeof en> = {
   "notify.vibrateLong": "Mrefu",
   "notify.vibrateNone": "Kifaa hiki hakitetemeki kwa ajili ya Parley. Chaguo hilo bado linatumika kwenye simu yako.",
   "notify.vibrateHint": "Ujumbe kwenye mazungumzo haya unatetemesha hivi wakati Parley imefunguliwa, na arifa zake hufanya hivyo simu inaporuhusu.",
+  "mediaDownload.title": "Upakuaji wa midia kiotomatiki",
+  "mediaDownload.default": "Chaguo-msingi",
+  "mediaDownload.always": "Daima",
+  "mediaDownload.never": "Kamwe",
+  "mediaDownload.defaultSub": "Kama orodha zako kwenye Mipangilio zinavyosema kwa kila mtandao",
+  "mediaDownload.alwaysSub": "Picha, video, sauti na hati hupakiwa zenyewe kwenye mtandao wowote",
+  "mediaDownload.alwaysGroupSub": "Kila kitu hupakiwa chenyewe kwenye mtandao wowote, kutoka kwa kila mtu aliye hapa, awe kwenye anwani zako au la",
+  "mediaDownload.neverSub": "Kila kitu husubiri hadi ukigusa",
+  "mediaDownload.rowDefault": "Chaguo-msingi: kama Mipangilio inavyosema",
+  "mediaDownload.rowAlways": "Daima: hupakiwa chenyewe",
+  "mediaDownload.rowNever": "Kamwe: husubiri ukigusa",
+  "mediaDownload.note": "Midia yako mwenyewe huonekana kila wakati. Faili lenye zaidi ya MB 100 husubiri ukigusa kila wakati.",
+  "mediaDownload.waitingNote": "Hadi ukubali mazungumzo haya, midia kutoka kwa watu ambao si anwani zako husubiri ukigusa, bila kujali unachochagua hapa.",
   "notify.summary": "{tone} · Mtetemo: {vibration}",
   "notify.note": "Kwa mazungumzo haya tu, kwenye vifaa vyako vyote. Arifa Parley ikiwa imefungwa hutumia sauti ya simu yenyewe, na hufika kimya mazungumzo yakiwekwa kuwa Kimya.",
   "common.title_one": "Kikundi {count} mnachoshiriki",
@@ -354,74 +379,49 @@ export const sw: Translation<typeof en> = {
   "encryption.scan.otherBody": "Mwombe {name} afungue nambari ya usalama ya mazungumzo yenu na aonyeshe msimbo.",
   "encryption.scan.noCamera": "Kamera haipatikani",
   "encryption.scan.noCameraBody": "Ruhusu kamera kwa Parley, au linganisha nambari na {name}.",
-  "encryption.directory.checking": "Checking Parley’s key directory…", // en
-  "encryption.directory.checked": "Checked in Parley’s key directory · {when}", // en
-  "encryption.directory.unchecked": "Not checked in Parley’s key directory yet", // en
-  "encryption.directory.how": "How this works", // en
-  "encryption.directory.failed": "These keys don’t match Parley’s key directory", // en
-  "encryption.directory.failedBody": "Your app couldn’t confirm that the keys it was given for {name} are the ones Parley lists for everyone. Compare safety numbers in person before you share anything private.", // en
-  "encryption.directory.howTitle": "Key directory", // en
-  "encryption.directory.howHeading": "Everyone sees the same list of keys", // en
-  "encryption.directory.howIntro": "Your app checked that the keys it uses to encrypt to {name} are in Parley’s key directory.", // en
-  "encryption.directory.howFailed": "This time the check failed: the keys your app was given for {name} weren’t in the list everyone sees, or the list wasn’t the one your app saw before.", // en
-  "encryption.directory.howList": "The key directory is a public list of every key Parley hands out. Keys are only ever added to it. Nothing in it can be changed or taken out.", // en
-  "encryption.directory.howSame": "Everyone’s app sees the same list. Each time yours looks, it checks that the list has only grown since the last time.", // en
-  "encryption.directory.howFool": "To slip in a key that isn’t {name}’s, Parley would have to show different lists to different people. Your app checks for that.", // en
-  "encryption.directory.howOwn": "{name}’s app watches the list for their own account and warns them if a key shows up that isn’t one of their devices. Yours does the same for you.", // en
-  "encryption.directory.howFoot": "This happens on its own, in the background. Comparing safety numbers in person is still the surest check.", // en
-  "translate.tipDevice": "This device does the translating when it can, so the words stay on it. Only you see the result, and your own messages go as you wrote them.", // en
-  "translate.server": "Use Parley’s server", // en
-  "translate.serverOn": "When this device can’t, the words go to Parley’s server, which keeps nothing.", // en
-  "translate.serverOff": "Only this device translates. Messages it can’t do stay as they are.", // en
-  "translate.serverAsk": "Parley asks the first time this device can’t translate a message.", // en
-  "business.mark": "Business", // en
-  "business.markLabel": "Business account", // en
-  "business.hours": "Hours", // en
-  "business.openNow": "Open now", // en
-  "business.closedNow": "Closed now", // en
-  "business.awayNow": "Away right now", // en
-  "business.closesAt": "Closes at {time}", // en
-  "business.opensToday": "Opens today at {time}", // en
-  "business.opensTomorrow": "Opens tomorrow at {time}", // en
-  "business.opensOn": "Opens {day} at {time}", // en
-  "business.allDay": "Open 24 hours", // en
-  "business.closedDay": "Closed", // en
+  "encryption.directory.checking": "Inakagua saraka ya funguo ya Parley…",
+  "encryption.directory.checked": "Imekaguliwa kwenye saraka ya funguo ya Parley · {when}",
+  "encryption.directory.unchecked": "Bado haijakaguliwa kwenye saraka ya funguo ya Parley",
+  "encryption.directory.how": "Jinsi hii inavyofanya kazi",
+  "encryption.directory.failed": "Funguo hizi hazilingani na saraka ya funguo ya Parley",
+  "encryption.directory.failedBody": "Programu yako haikuweza kuthibitisha kuwa funguo ilizopewa za {name} ndizo ambazo Parley inaorodhesha kwa kila mtu. Linganisha nambari za usalama ana kwa ana kabla ya kushiriki chochote cha faragha.",
+  "encryption.directory.howTitle": "Saraka ya funguo",
+  "encryption.directory.howHeading": "Kila mtu anaona orodha ile ile ya funguo",
+  "encryption.directory.howIntro": "Programu yako ilikagua kuwa funguo inazotumia kusimba fiche kwa {name} ziko kwenye saraka ya funguo ya Parley.",
+  "encryption.directory.howFailed": "Safari hii ukaguzi ulishindwa: funguo ambazo programu yako ilipewa za {name} hazikuwa kwenye orodha ambayo kila mtu anaiona, au orodha haikuwa ile ambayo programu yako iliiona awali.",
+  "encryption.directory.howList": "Saraka ya funguo ni orodha ya umma ya kila ufunguo ambao Parley inatoa. Funguo huongezwa tu. Hakuna kinachoweza kubadilishwa wala kuondolewa.",
+  "encryption.directory.howSame": "Programu ya kila mtu inaona orodha ile ile. Kila mara yako inapoangalia, hukagua kuwa orodha imekua tu tangu mara ya mwisho.",
+  "encryption.directory.howFool": "Ili kuingiza ufunguo ambao si wa {name}, Parley ingelazimika kuonyesha orodha tofauti kwa watu tofauti. Programu yako hukagua hilo.",
+  "encryption.directory.howOwn": "Programu ya {name} huangalia orodha kwa akaunti yake mwenyewe na kumwonya ufunguo ukijitokeza ambao si wa kifaa chake chochote. Yako hufanya vivyo hivyo kwa ajili yako.",
+  "encryption.directory.howFoot": "Hii hutokea yenyewe, chinichini. Kulinganisha nambari za usalama ana kwa ana bado ndiyo njia ya uhakika zaidi.",
+  "business.mark": "Biashara",
+  "business.markLabel": "Akaunti ya biashara",
+  "business.hours": "Saa za kufungua",
+  "business.openNow": "Imefunguliwa sasa",
+  "business.closedNow": "Imefungwa sasa",
+  "business.awayNow": "Hayupo kwa sasa",
+  "business.closesAt": "Inafungwa saa {time}",
+  "business.opensToday": "Inafunguliwa leo saa {time}",
+  "business.opensTomorrow": "Inafunguliwa kesho saa {time}",
+  "business.opensOn": "Inafunguliwa {day} saa {time}",
+  "business.allDay": "Wazi saa 24",
+  "business.closedDay": "Imefungwa",
   "business.dayHours": "{open} – {close}", // en
-  "business.theirTime": "Times are {city} time", // en
-  "business.address": "Address", // en
-  "business.website": "Website", // en
-  "business.email": "Email", // en
-  "business.catalogue": "Catalogue", // en
-  "business.catalogueCount_one": "{count} item", // en
-  "business.catalogueCount_other": "{count} items", // en
-  "business.catalogueEmpty": "Nothing in the catalogue yet.", // en
-  "business.catalogueFailed": "The catalogue didn’t load.", // en
-  "business.publicNote": "A business profile is public. Your chats with a business are end-to-end encrypted, like every chat on Parley.", // en
-  "business.item.ask": "Ask about this", // en
-  "business.item.openLink": "Open link", // en
-  "business.item.noPrice": "Ask for price", // en
-  "business.item.photo": "Photo {n} of {count}", // en
-  "business.item.open": "Open {name}", // en
-  "business.labels": "Labels", // en
-  "business.labelsNone": "None", // en
-  "mediaDownload.title": "Media auto-download", // en
-  "mediaDownload.default": "Default", // en
-  "mediaDownload.always": "Always", // en
-  "mediaDownload.never": "Never", // en
-  "mediaDownload.defaultSub": "As your lists in Settings say for each network", // en
-  "mediaDownload.alwaysSub": "Photos, videos, audio and documents load by themselves on any network", // en
-  "mediaDownload.alwaysGroupSub": "Everything loads by itself on any network, from everyone here, contacts or not", // en
-  "mediaDownload.neverSub": "Everything waits until you tap it", // en
-  "mediaDownload.rowDefault": "Default: as Settings says", // en
-  "mediaDownload.rowAlways": "Always: loads by itself", // en
-  "mediaDownload.rowNever": "Never: waits for a tap", // en
-  "mediaDownload.note": "Your own media always shows. A file over 100 MB always waits for a tap.", // en
-  "mediaDownload.waitingNote": "Until you accept this chat, media from people who aren’t your contacts waits for a tap, whatever you pick here.", // en
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "business.theirTime": "Saa ni za {city}",
+  "business.address": "Anwani",
+  "business.website": "Tovuti",
+  "business.email": "Barua pepe",
+  "business.catalogue": "Katalogi",
+  "business.catalogueCount_one": "Bidhaa {count}",
+  "business.catalogueCount_other": "Bidhaa {count}",
+  "business.catalogueEmpty": "Bado hakuna kitu kwenye katalogi.",
+  "business.catalogueFailed": "Katalogi haikupakia.",
+  "business.publicNote": "Wasifu wa biashara ni wa umma. Mazungumzo yako na biashara yamesimbwa fiche kutoka mwanzo hadi mwisho, kama kila mazungumzo kwenye Parley.",
+  "business.item.ask": "Uliza kuhusu hii",
+  "business.item.openLink": "Fungua kiungo",
+  "business.item.noPrice": "Uliza bei",
+  "business.item.photo": "Picha {n} kati ya {count}",
+  "business.item.open": "Fungua {name}",
+  "business.labels": "Lebo",
+  "business.labelsNone": "Hakuna",
 };

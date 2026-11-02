@@ -13,6 +13,13 @@ export const ta: Translation<typeof en> = {
   "memberAdmin": "{name}, நிர்வாகி",
   "members_one": "{count} உறுப்பினர்",
   "members_other": "{count} உறுப்பினர்கள்",
+  "membersSeeAll_one": "See all {count}", // en
+  "membersSeeAll_other": "See all {count}", // en
+  "membersSeeAllHint": "Search by name or username", // en
+  "membersSearch": "Search members", // en
+  "membersNoMatch": "No member matches “{query}”", // en
+  "membersFound_one": "{count} member found", // en
+  "membersFound_other": "{count} members found", // en
   "subtitle.group_one": "குழு · {count} உறுப்பினர்",
   "subtitle.group_other": "குழு · {count} உறுப்பினர்கள்",
   "subtitle.channel_one": "சேனல் · {count} உறுப்பினர்",
@@ -203,6 +210,11 @@ export const ta: Translation<typeof en> = {
   "translate.tipOne": "ஒரு செய்தியை மட்டும் மொழிபெயர்க்க, அதை அழுத்திப் பிடித்து, பிறகு மொழிபெயர் என்பதைத் தேர்ந்தெடுங்கள்.",
   "translate.tipOriginal": "மொழிபெயர்ப்பின் கீழ், அனுப்பப்பட்ட சொற்களை அப்படியே பார்க்க அசலைக் காட்டு என்பதைத் தட்டுங்கள்.",
   "translate.tipPrivacy": "மொழிபெயர்ப்பை Parley-இன் மொழிபெயர்ப்புச் சேவை செய்கிறது. முடிவை நீங்கள் மட்டுமே பார்ப்பீர்கள், உங்கள் சொந்தச் செய்திகள் நீங்கள் எழுதியபடியே அனுப்பப்படும்.",
+  "translate.tipDevice": "முடிந்தபோது இந்தச் சாதனமே மொழிபெயர்க்கும், அதனால் சொற்கள் அதிலேயே இருக்கும். முடிவை நீங்கள் மட்டுமே பார்ப்பீர்கள், உங்கள் சொந்தச் செய்திகள் நீங்கள் எழுதியபடியே செல்லும்.",
+  "translate.server": "Parley சர்வரைப் பயன்படுத்து",
+  "translate.serverOn": "இந்தச் சாதனத்தால் முடியாதபோது, சொற்கள் Parley சர்வருக்குச் செல்லும்; அது எதையும் சேமிப்பதில்லை.",
+  "translate.serverOff": "இந்தச் சாதனம் மட்டுமே மொழிபெயர்க்கும். அதனால் முடியாத செய்திகள் அப்படியே இருக்கும்.",
+  "translate.serverAsk": "இந்தச் சாதனத்தால் ஒரு செய்தியை மொழிபெயர்க்க முடியாத முதல் முறை Parley கேட்கும்.",
   "privacy.name": "உரையாடல் தனியுரிமை",
   "privacy.onShort": "ஏற்றுமதி, பகிர்தல் அல்லது மீடியா சேமிப்பு இல்லை",
   "privacy.offShort": "ஏற்றுமதி, பகிர்தல் மற்றும் மீடியா சேமிப்பை நிறுத்து",
@@ -323,6 +335,19 @@ export const ta: Translation<typeof en> = {
   "notify.vibrateLong": "நீண்டது",
   "notify.vibrateNone": "இந்தச் சாதனம் Parley க்கு அதிர்வதில்லை. உங்கள் தொலைபேசியில் இந்தத் தேர்வு இருந்தும் பொருந்தும்.",
   "notify.vibrateHint": "Parley திறந்திருக்கும்போது இந்த உரையாடலின் செய்தி இப்படி அதிரும், தொலைபேசி அனுமதிக்கும் இடங்களில் அதன் அறிவிப்புகளும் அதிரும்.",
+  "mediaDownload.title": "மீடியா தானியங்கு பதிவிறக்கம்",
+  "mediaDownload.default": "இயல்புநிலை",
+  "mediaDownload.always": "எப்போதும்",
+  "mediaDownload.never": "ஒருபோதும் இல்லை",
+  "mediaDownload.defaultSub": "ஒவ்வொரு நெட்வொர்க்கிற்கும் அமைப்புகளில் உள்ள உங்கள் பட்டியல்கள் சொல்வது போல",
+  "mediaDownload.alwaysSub": "படங்கள், வீடியோக்கள், ஆடியோ, ஆவணங்கள் எந்த நெட்வொர்க்கிலும் தானாகவே ஏற்றப்படும்",
+  "mediaDownload.alwaysGroupSub": "எந்த நெட்வொர்க்கிலும், இங்குள்ள எல்லோரிடமிருந்தும், தொடர்புகளாக இருந்தாலும் இல்லாவிட்டாலும், அனைத்தும் தானாகவே ஏற்றப்படும்",
+  "mediaDownload.neverSub": "நீங்கள் தட்டும் வரை அனைத்தும் காத்திருக்கும்",
+  "mediaDownload.rowDefault": "இயல்புநிலை: அமைப்புகளில் உள்ளபடி",
+  "mediaDownload.rowAlways": "எப்போதும்: தானாகவே ஏற்றப்படும்",
+  "mediaDownload.rowNever": "ஒருபோதும் இல்லை: தட்டும் வரை காத்திருக்கும்",
+  "mediaDownload.note": "உங்கள் சொந்த மீடியா எப்போதும் தெரியும். 100 MB க்கு மேல் உள்ள கோப்பு எப்போதும் தட்டும் வரை காத்திருக்கும்.",
+  "mediaDownload.waitingNote": "நீங்கள் இந்த உரையாடலை ஏற்கும் வரை, உங்கள் தொடர்புகளில் இல்லாதவர்களின் மீடியா, நீங்கள் இங்கே எதைத் தேர்ந்தெடுத்தாலும், தட்டும் வரை காத்திருக்கும்.",
   "notify.summary": "{tone} · {vibration} அதிர்வு",
   "notify.note": "இந்த உரையாடலுக்கு மட்டும், உங்கள் எல்லாச் சாதனங்களிலும். Parley மூடியிருக்கும்போது வரும் அறிவிப்புகள் தொலைபேசியின் சொந்த ஒலியைப் பயன்படுத்தும், உரையாடல் அமைதியில் இருந்தால் அமைதியாக வரும்.",
   "common.title_one": "{count} பொதுக் குழு",
@@ -333,8 +358,8 @@ export const ta: Translation<typeof en> = {
   "common.all_other": "எல்லா {count} ஐயும் பார்",
   "common.less": "குறைவாகக் காட்டு",
   "common.justYou": "நீங்களும் {name} உம்",
-  "common.withMore_one": "{names} +{count}",
-  "common.withMore_other": "{names} +{count}",
+  "common.withMore_one": "{names} +{count}", // en
+  "common.withMore_other": "{names} +{count}", // en
   "encryption.groupReactions": "எதிர்வினைகள்",
   "encryption.groupOpen": "இன்னும் முனையிலிருந்து முனைவரை குறியாக்கம் செய்யப்படாதவை: குழுப் படம், குழுவில் யார் உள்ளனர், நிர்வாகிகள் யார், எந்தச் செய்திகள் பின் செய்யப்பட்டுள்ளன (அவற்றில் என்ன உள்ளது என்பது அல்ல).",
   "encryption.tabCode": "குறியீடு",
@@ -354,74 +379,49 @@ export const ta: Translation<typeof en> = {
   "encryption.scan.otherBody": "உங்கள் உரையாடலின் பாதுகாப்பு எண்ணைத் திறந்து குறியீட்டைக் காட்டுமாறு {name} இடம் கேளுங்கள்.",
   "encryption.scan.noCamera": "கேமரா கிடைக்கவில்லை",
   "encryption.scan.noCameraBody": "Parley க்குக் கேமராவை அனுமதியுங்கள், அல்லது அதற்குப் பதிலாக {name} உடன் எண்களை ஒப்பிடுங்கள்.",
-  "encryption.directory.checking": "Checking Parley’s key directory…", // en
-  "encryption.directory.checked": "Checked in Parley’s key directory · {when}", // en
-  "encryption.directory.unchecked": "Not checked in Parley’s key directory yet", // en
-  "encryption.directory.how": "How this works", // en
-  "encryption.directory.failed": "These keys don’t match Parley’s key directory", // en
-  "encryption.directory.failedBody": "Your app couldn’t confirm that the keys it was given for {name} are the ones Parley lists for everyone. Compare safety numbers in person before you share anything private.", // en
-  "encryption.directory.howTitle": "Key directory", // en
-  "encryption.directory.howHeading": "Everyone sees the same list of keys", // en
-  "encryption.directory.howIntro": "Your app checked that the keys it uses to encrypt to {name} are in Parley’s key directory.", // en
-  "encryption.directory.howFailed": "This time the check failed: the keys your app was given for {name} weren’t in the list everyone sees, or the list wasn’t the one your app saw before.", // en
-  "encryption.directory.howList": "The key directory is a public list of every key Parley hands out. Keys are only ever added to it. Nothing in it can be changed or taken out.", // en
-  "encryption.directory.howSame": "Everyone’s app sees the same list. Each time yours looks, it checks that the list has only grown since the last time.", // en
-  "encryption.directory.howFool": "To slip in a key that isn’t {name}’s, Parley would have to show different lists to different people. Your app checks for that.", // en
-  "encryption.directory.howOwn": "{name}’s app watches the list for their own account and warns them if a key shows up that isn’t one of their devices. Yours does the same for you.", // en
-  "encryption.directory.howFoot": "This happens on its own, in the background. Comparing safety numbers in person is still the surest check.", // en
-  "translate.tipDevice": "This device does the translating when it can, so the words stay on it. Only you see the result, and your own messages go as you wrote them.", // en
-  "translate.server": "Use Parley’s server", // en
-  "translate.serverOn": "When this device can’t, the words go to Parley’s server, which keeps nothing.", // en
-  "translate.serverOff": "Only this device translates. Messages it can’t do stay as they are.", // en
-  "translate.serverAsk": "Parley asks the first time this device can’t translate a message.", // en
-  "business.mark": "Business", // en
-  "business.markLabel": "Business account", // en
-  "business.hours": "Hours", // en
-  "business.openNow": "Open now", // en
-  "business.closedNow": "Closed now", // en
-  "business.awayNow": "Away right now", // en
-  "business.closesAt": "Closes at {time}", // en
-  "business.opensToday": "Opens today at {time}", // en
-  "business.opensTomorrow": "Opens tomorrow at {time}", // en
-  "business.opensOn": "Opens {day} at {time}", // en
-  "business.allDay": "Open 24 hours", // en
-  "business.closedDay": "Closed", // en
+  "encryption.directory.checking": "Parley இன் விசை அடைவைச் சரிபார்க்கிறது…",
+  "encryption.directory.checked": "Parley இன் விசை அடைவில் சரிபார்க்கப்பட்டது · {when}",
+  "encryption.directory.unchecked": "Parley இன் விசை அடைவில் இன்னும் சரிபார்க்கப்படவில்லை",
+  "encryption.directory.how": "இது எப்படி வேலை செய்கிறது",
+  "encryption.directory.failed": "இந்த விசைகள் Parley இன் விசை அடைவுடன் பொருந்தவில்லை",
+  "encryption.directory.failedBody": "{name} க்காக உங்கள் ஆப்புக்கு வழங்கப்பட்ட விசைகள், Parley அனைவருக்கும் பட்டியலிடும் விசைகளே என்பதை உங்கள் ஆப்பால் உறுதிப்படுத்த முடியவில்லை. தனிப்பட்ட எதையும் பகிர்வதற்கு முன் பாதுகாப்பு எண்களை நேரில் ஒப்பிடுங்கள்.",
+  "encryption.directory.howTitle": "விசை அடைவு",
+  "encryption.directory.howHeading": "எல்லோரும் ஒரே விசைப் பட்டியலைப் பார்க்கிறார்கள்",
+  "encryption.directory.howIntro": "{name} க்குக் குறியாக்கம் செய்ய உங்கள் ஆப் பயன்படுத்தும் விசைகள் Parley இன் விசை அடைவில் உள்ளன என்பதை அது சரிபார்த்தது.",
+  "encryption.directory.howFailed": "இந்த முறை சரிபார்ப்பு தோல்வியடைந்தது: {name} க்காக உங்கள் ஆப்புக்கு வழங்கப்பட்ட விசைகள் எல்லோரும் பார்க்கும் பட்டியலில் இல்லை, அல்லது அந்தப் பட்டியல் உங்கள் ஆப் முன்பு பார்த்தது அல்ல.",
+  "encryption.directory.howList": "விசை அடைவு என்பது Parley வழங்கும் ஒவ்வொரு விசையின் பொதுப் பட்டியல். அதில் விசைகள் சேர்க்கப்படுமே தவிர வேறு எதுவும் நடக்காது. அதிலுள்ள எதையும் மாற்றவோ எடுக்கவோ முடியாது.",
+  "encryption.directory.howSame": "எல்லோரின் ஆப்பும் ஒரே பட்டியலைப் பார்க்கிறது. உங்கள் ஆப் பார்க்கும் ஒவ்வொரு முறையும், கடந்த முறையிலிருந்து பட்டியல் வளர்ந்திருக்கிறதே தவிர வேறு மாற்றம் இல்லை என்பதைச் சரிபார்க்கும்.",
+  "encryption.directory.howFool": "{name} உடையது அல்லாத ஒரு விசையை நுழைக்க, Parley வெவ்வேறு நபர்களுக்கு வெவ்வேறு பட்டியல்களைக் காட்ட வேண்டியிருக்கும். உங்கள் ஆப் அதைச் சோதிக்கிறது.",
+  "encryption.directory.howOwn": "{name} இன் ஆப் தங்கள் சொந்தக் கணக்கிற்கான பட்டியலைக் கண்காணித்து, தங்கள் சாதனங்களில் ஒன்றல்லாத விசை தோன்றினால் எச்சரிக்கும். உங்களுடையதும் உங்களுக்காக அதையே செய்கிறது.",
+  "encryption.directory.howFoot": "இது தானாகவே, பின்னணியில் நடக்கிறது. பாதுகாப்பு எண்களை நேரில் ஒப்பிடுவதே இன்னும் மிக உறுதியான சோதனை.",
+  "business.mark": "வணிகம்",
+  "business.markLabel": "வணிகக் கணக்கு",
+  "business.hours": "நேரங்கள்",
+  "business.openNow": "இப்போது திறந்திருக்கிறது",
+  "business.closedNow": "இப்போது மூடப்பட்டுள்ளது",
+  "business.awayNow": "இப்போது வெளியே உள்ளனர்",
+  "business.closesAt": "{time} க்கு மூடப்படும்",
+  "business.opensToday": "இன்று {time} க்குத் திறக்கும்",
+  "business.opensTomorrow": "நாளை {time} க்குத் திறக்கும்",
+  "business.opensOn": "{day} அன்று {time} க்குத் திறக்கும்",
+  "business.allDay": "24 மணி நேரமும் திறந்திருக்கும்",
+  "business.closedDay": "மூடப்பட்டுள்ளது",
   "business.dayHours": "{open} – {close}", // en
-  "business.theirTime": "Times are {city} time", // en
-  "business.address": "Address", // en
-  "business.website": "Website", // en
-  "business.email": "Email", // en
-  "business.catalogue": "Catalogue", // en
-  "business.catalogueCount_one": "{count} item", // en
-  "business.catalogueCount_other": "{count} items", // en
-  "business.catalogueEmpty": "Nothing in the catalogue yet.", // en
-  "business.catalogueFailed": "The catalogue didn’t load.", // en
-  "business.publicNote": "A business profile is public. Your chats with a business are end-to-end encrypted, like every chat on Parley.", // en
-  "business.item.ask": "Ask about this", // en
-  "business.item.openLink": "Open link", // en
-  "business.item.noPrice": "Ask for price", // en
-  "business.item.photo": "Photo {n} of {count}", // en
-  "business.item.open": "Open {name}", // en
-  "business.labels": "Labels", // en
-  "business.labelsNone": "None", // en
-  "mediaDownload.title": "Media auto-download", // en
-  "mediaDownload.default": "Default", // en
-  "mediaDownload.always": "Always", // en
-  "mediaDownload.never": "Never", // en
-  "mediaDownload.defaultSub": "As your lists in Settings say for each network", // en
-  "mediaDownload.alwaysSub": "Photos, videos, audio and documents load by themselves on any network", // en
-  "mediaDownload.alwaysGroupSub": "Everything loads by itself on any network, from everyone here, contacts or not", // en
-  "mediaDownload.neverSub": "Everything waits until you tap it", // en
-  "mediaDownload.rowDefault": "Default: as Settings says", // en
-  "mediaDownload.rowAlways": "Always: loads by itself", // en
-  "mediaDownload.rowNever": "Never: waits for a tap", // en
-  "mediaDownload.note": "Your own media always shows. A file over 100 MB always waits for a tap.", // en
-  "mediaDownload.waitingNote": "Until you accept this chat, media from people who aren’t your contacts waits for a tap, whatever you pick here.", // en
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "business.theirTime": "நேரங்கள் {city} நேரப்படி",
+  "business.address": "முகவரி",
+  "business.website": "இணையதளம்",
+  "business.email": "மின்னஞ்சல்",
+  "business.catalogue": "பொருள் பட்டியல்",
+  "business.catalogueCount_one": "{count} பொருள்",
+  "business.catalogueCount_other": "{count} பொருள்கள்",
+  "business.catalogueEmpty": "பொருள் பட்டியலில் இன்னும் எதுவும் இல்லை.",
+  "business.catalogueFailed": "பொருள் பட்டியல் ஏற்றப்படவில்லை.",
+  "business.publicNote": "வணிகச் சுயவிவரம் பொதுவில் தெரியும். Parley இல் உள்ள ஒவ்வொரு உரையாடலையும் போல, வணிகத்துடனான உங்கள் உரையாடல்கள் முனையிலிருந்து முனைக்கு குறியாக்கம் செய்யப்பட்டவை.",
+  "business.item.ask": "இதைப் பற்றிக் கேள்",
+  "business.item.openLink": "இணைப்பைத் திற",
+  "business.item.noPrice": "விலையைக் கேள்",
+  "business.item.photo": "படம் {n} / {count}",
+  "business.item.open": "{name} ஐத் திற",
+  "business.labels": "லேபிள்கள்",
+  "business.labelsNone": "எதுவுமில்லை",
 };

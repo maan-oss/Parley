@@ -51,52 +51,60 @@ export const ro: Translation<typeof en> = {
   "rule.tagsAdmins": "{who} a schimbat setările grupului astfel încât doar administratorii să poată seta etichetele membrilor",
   "rule.tagsAdminsYou": "Ați schimbat setările grupului astfel încât doar administratorii să poată seta etichetele membrilor",
   "rule.tagsAll": "{who} a schimbat setările grupului astfel încât toți membrii să-și poată seta propria etichetă de membru",
-  "rule.viralAdmins": "{who} changed this group's settings to allow only admins to share messages forwarded many times", // en
-  "rule.viralAdminsYou": "You changed this group's settings to allow only admins to share messages forwarded many times", // en
-  "rule.viralAll": "{who} changed this group's settings to allow all members to share messages forwarded many times", // en
-  "rule.viralAllYou": "You changed this group's settings to allow all members to share messages forwarded many times", // en
+  "rule.viralAdmins": "{who} a schimbat setările grupului astfel încât doar administratorii să poată distribui mesaje redirecționate de multe ori",
+  "rule.viralAdminsYou": "Ați schimbat setările grupului astfel încât doar administratorii să poată distribui mesaje redirecționate de multe ori",
+  "rule.viralAll": "{who} a schimbat setările grupului astfel încât toți membrii să poată distribui mesaje redirecționate de multe ori",
+  "rule.viralAllYou": "Ați schimbat setările grupului astfel încât toți membrii să poată distribui mesaje redirecționate de multe ori",
   "rule.tagsAllYou": "Ați schimbat setările grupului astfel încât toți membrii să-și poată seta propria etichetă de membru",
   "historyShared": "{who} a partajat mesaje recente cu {names}",
   "historySharedYou": "Ați partajat mesaje recente cu {names}",
   "historySharedWithYou": "{who} a partajat mesaje recente cu dumneavoastră",
-  "family.started": "You now supervise {teen}’s account. Alerts about it come here. You can’t see their messages.", // en
-  "family.startedTeen": "{parent} now supervises your account. They can’t read your messages or see who you talk to. Settings → Family shows exactly what they can see.", // en
-  "family.changed": "You changed {teen}’s family settings", // en
-  "family.changedTeen": "{parent} changed your family settings. Settings → Family shows them.", // en
-  "family.inGroup_one": "{teen} is now in a group of {count} person", // en
-  "family.inGroup_other": "{teen} is now in a group of {count} people", // en
-  "family.inGroupTeen_one": "{parent} was told you’re now in a group of {count} person", // en
-  "family.inGroupTeen_other": "{parent} was told you’re now in a group of {count} people", // en
-  "family.leftGroup_one": "{teen} left a group of {count} person", // en
-  "family.leftGroup_other": "{teen} left a group of {count} people", // en
-  "family.leftGroupTeen_one": "{parent} was told you left a group of {count} person", // en
-  "family.leftGroupTeen_other": "{parent} was told you left a group of {count} people", // en
-  "family.removedGroup_one": "{teen} was removed from a group of {count} person", // en
-  "family.removedGroup_other": "{teen} was removed from a group of {count} people", // en
-  "family.removedGroupTeen_one": "{parent} was told you were removed from a group of {count} person", // en
-  "family.removedGroupTeen_other": "{parent} was told you were removed from a group of {count} people", // en
-  "family.groupSize": "A group {teen} is in has reached {size} people", // en
-  "family.groupSizeTeen": "{parent} was told a group you’re in has reached {size} people", // en
-  "family.request": "{teen} got a message request", // en
-  "family.requestTeen": "{parent} was told you got a message request", // en
-  "family.askMessage": "Someone new wants to message {teen}. Open Settings → Family to say yes or no.", // en
-  "family.askMessageTeen": "Someone new wants to message you. {parent} was asked to say yes or no first.", // en
-  "family.askGroup_one": "Someone wants to add {teen} to a group of {count} person. Open Settings → Family to say yes or no.", // en
-  "family.askGroup_other": "Someone wants to add {teen} to a group of {count} people. Open Settings → Family to say yes or no.", // en
-  "family.askGroupTeen_one": "Someone wants to add you to a group of {count} person. {parent} was asked to say yes or no first.", // en
-  "family.askGroupTeen_other": "Someone wants to add you to a group of {count} people. {parent} was asked to say yes or no first.", // en
-  "family.allowedMessage": "You said yes to a message request for {teen}. It’s theirs to accept or not.", // en
-  "family.allowedMessageTeen": "{parent} said yes to a message request. It’s in your message requests, for you to accept or not.", // en
-  "family.declinedMessage": "You said no to a message request for {teen}", // en
-  "family.declinedMessageTeen": "{parent} said no to a message request for you", // en
-  "family.allowedGroup": "You said yes to adding {teen} to a group", // en
-  "family.allowedGroupTeen": "{parent} said yes to adding you to a group", // en
-  "family.declinedGroup": "You said no to adding {teen} to a group", // en
-  "family.declinedGroupTeen": "{parent} said no to adding you to a group", // en
-  "family.endAsked": "{teen} asked to end supervision. It ends in 7 days, or now if you agree in Settings → Family.", // en
-  "family.endAskedTeen": "You asked to end supervision, and {parent} was told. It ends in 7 days, or sooner if they agree.", // en
-  "family.endKept": "{teen} chose to keep supervision", // en
-  "family.endKeptTeen": "You chose to keep supervision, and {parent} was told", // en
-  "family.ended": "Supervision of {teen}’s account has ended. Their settings are theirs to change again.", // en
-  "family.endedTeen": "Supervision by {parent} has ended. Your settings are yours to change again.", // en
+  "family.started": "Acum supravegheați contul lui {teen}. Alertele despre acesta ajung aici. Nu îi puteți vedea mesajele.",
+  "family.startedTeen": "{parent} vă supraveghează acum contul. Nu vă poate citi mesajele și nu poate vedea cu cine vorbiți. Setări → Familie arată exact ce poate vedea.",
+  "family.changed": "Ați schimbat setările de familie ale lui {teen}",
+  "family.changedTeen": "{parent} a schimbat setările dumneavoastră de familie. Le vedeți în Setări → Familie.",
+  "family.inGroup_one": "{teen} se află acum într-un grup de {count} persoană",
+  "family.inGroup_other": "{teen} se află acum într-un grup de {count} de persoane",
+  "family.inGroup_few": "{teen} se află acum într-un grup de {count} persoane",
+  "family.inGroupTeen_one": "{parent} a fost informat că vă aflați acum într-un grup de {count} persoană",
+  "family.inGroupTeen_other": "{parent} a fost informat că vă aflați acum într-un grup de {count} de persoane",
+  "family.inGroupTeen_few": "{parent} a fost informat că vă aflați acum într-un grup de {count} persoane",
+  "family.leftGroup_one": "{teen} a părăsit un grup de {count} persoană",
+  "family.leftGroup_other": "{teen} a părăsit un grup de {count} de persoane",
+  "family.leftGroup_few": "{teen} a părăsit un grup de {count} persoane",
+  "family.leftGroupTeen_one": "{parent} a fost informat că ați părăsit un grup de {count} persoană",
+  "family.leftGroupTeen_other": "{parent} a fost informat că ați părăsit un grup de {count} de persoane",
+  "family.leftGroupTeen_few": "{parent} a fost informat că ați părăsit un grup de {count} persoane",
+  "family.removedGroup_one": "{teen} a fost eliminat dintr-un grup de {count} persoană",
+  "family.removedGroup_other": "{teen} a fost eliminat dintr-un grup de {count} de persoane",
+  "family.removedGroup_few": "{teen} a fost eliminat dintr-un grup de {count} persoane",
+  "family.removedGroupTeen_one": "{parent} a fost informat că ați fost eliminat dintr-un grup de {count} persoană",
+  "family.removedGroupTeen_other": "{parent} a fost informat că ați fost eliminat dintr-un grup de {count} de persoane",
+  "family.removedGroupTeen_few": "{parent} a fost informat că ați fost eliminat dintr-un grup de {count} persoane",
+  "family.groupSize": "Un grup în care se află {teen} a ajuns la {size} de persoane",
+  "family.groupSizeTeen": "{parent} a fost informat că un grup în care vă aflați a ajuns la {size} de persoane",
+  "family.request": "{teen} a primit o cerere de mesaj",
+  "family.requestTeen": "{parent} a fost informat că ați primit o cerere de mesaj",
+  "family.askMessage": "Cineva nou vrea să îi scrie lui {teen}. Deschideți Setări → Familie pentru a răspunde cu da sau nu.",
+  "family.askMessageTeen": "Cineva nou vrea să vă scrie. {parent} a fost rugat să răspundă mai întâi cu da sau nu.",
+  "family.askGroup_one": "Cineva vrea să îl adauge pe {teen} într-un grup de {count} persoană. Deschideți Setări → Familie pentru a răspunde cu da sau nu.",
+  "family.askGroup_other": "Cineva vrea să îl adauge pe {teen} într-un grup de {count} de persoane. Deschideți Setări → Familie pentru a răspunde cu da sau nu.",
+  "family.askGroup_few": "Cineva vrea să îl adauge pe {teen} într-un grup de {count} persoane. Deschideți Setări → Familie pentru a răspunde cu da sau nu.",
+  "family.askGroupTeen_one": "Cineva vrea să vă adauge într-un grup de {count} persoană. {parent} a fost rugat să răspundă mai întâi cu da sau nu.",
+  "family.askGroupTeen_other": "Cineva vrea să vă adauge într-un grup de {count} de persoane. {parent} a fost rugat să răspundă mai întâi cu da sau nu.",
+  "family.askGroupTeen_few": "Cineva vrea să vă adauge într-un grup de {count} persoane. {parent} a fost rugat să răspundă mai întâi cu da sau nu.",
+  "family.allowedMessage": "Ați răspuns cu da la o cerere de mesaj pentru {teen}. Rămâne la alegerea lui dacă o acceptă sau nu.",
+  "family.allowedMessageTeen": "{parent} a răspuns cu da la o cerere de mesaj. Se află în cererile dumneavoastră de mesaje, iar dumneavoastră decideți dacă o acceptați.",
+  "family.declinedMessage": "Ați răspuns cu nu la o cerere de mesaj pentru {teen}",
+  "family.declinedMessageTeen": "{parent} a răspuns cu nu la o cerere de mesaj pentru dumneavoastră",
+  "family.allowedGroup": "Ați răspuns cu da la adăugarea lui {teen} într-un grup",
+  "family.allowedGroupTeen": "{parent} a răspuns cu da la adăugarea dumneavoastră într-un grup",
+  "family.declinedGroup": "Ați răspuns cu nu la adăugarea lui {teen} într-un grup",
+  "family.declinedGroupTeen": "{parent} a răspuns cu nu la adăugarea dumneavoastră într-un grup",
+  "family.endAsked": "{teen} a cerut încheierea supravegherii. Se încheie în 7 zile sau imediat, dacă sunteți de acord din Setări → Familie.",
+  "family.endAskedTeen": "Ați cerut încheierea supravegherii, iar {parent} a fost informat. Se încheie în 7 zile sau mai devreme, dacă este de acord.",
+  "family.endKept": "{teen} a ales să păstreze supravegherea",
+  "family.endKeptTeen": "Ați ales să păstrați supravegherea, iar {parent} a fost informat",
+  "family.ended": "Supravegherea contului lui {teen} s-a încheiat. Setările lui pot fi din nou schimbate de el.",
+  "family.endedTeen": "Supravegherea de către {parent} s-a încheiat. Setările dumneavoastră pot fi din nou schimbate de dumneavoastră.",
 };

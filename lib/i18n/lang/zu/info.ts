@@ -13,6 +13,13 @@ export const zu: Translation<typeof en> = {
   "memberAdmin": "{name}, umphathi",
   "members_one": "Ilungu elingu-{count}",
   "members_other": "Amalungu angu-{count}",
+  "membersSeeAll_one": "See all {count}", // en
+  "membersSeeAll_other": "See all {count}", // en
+  "membersSeeAllHint": "Search by name or username", // en
+  "membersSearch": "Search members", // en
+  "membersNoMatch": "No member matches “{query}”", // en
+  "membersFound_one": "{count} member found", // en
+  "membersFound_other": "{count} members found", // en
   "subtitle.group_one": "Iqembu · ilungu elingu-{count}",
   "subtitle.group_other": "Iqembu · amalungu angu-{count}",
   "subtitle.channel_one": "Ichaneli · ilungu elingu-{count}",
@@ -203,6 +210,11 @@ export const zu: Translation<typeof en> = {
   "translate.tipOne": "Ukuhumusha umlayezo owodwa kuphela, uwubambe, bese ukhetha Humusha.",
   "translate.tipOriginal": "Ngaphansi kokuhunyushwa, thepha Bonisa okwangempela ukuze ubone amagama njengoba athunyelwe.",
   "translate.tipPrivacy": "Inkonzo yokuhumusha ye-Parley yenza ukuhumusha. Ubona wena kuphela umphumela, nemilayezo yakho ihamba njengoba uyibhalile.",
+  "translate.tipDevice": "Le divayisi iyahumusha uma ikwazi, ngakho amagama ahlala kuyo. Wena kuphela obona umphumela, futhi imilayezo yakho ithunyelwa njengoba uyibhalile.",
+  "translate.server": "Sebenzisa iseva ye-Parley",
+  "translate.serverOn": "Uma le divayisi ingakwazi, amagama aya kuseva ye-Parley, engagcini lutho.",
+  "translate.serverOff": "Le divayisi kuphela ehumusha. Imilayezo engakwazi ukuyihumusha ihlala injalo.",
+  "translate.serverAsk": "I-Parley iyabuza ngokokuqala lapho le divayisi ingakwazi ukuhumusha umlayezo.",
   "privacy.name": "Ubumfihlo bengxoxo",
   "privacy.onShort": "Akukho kukhishwa, ukudlulisa noma ukugcina imidiya",
   "privacy.offShort": "Yeka ukukhipha, ukudlulisa nokugcina imidiya",
@@ -323,6 +335,19 @@ export const zu: Translation<typeof en> = {
   "notify.vibrateLong": "Okude",
   "notify.vibrateNone": "Le divayisi ayidlidlizeli i-Parley. Okuthandwayo kusasebenza efonini yakho.",
   "notify.vibrateHint": "Umlayezo kule ngxoxo udlidliza kanje i-Parley ivuliwe, futhi izexwayiso zawo zenza njalo lapho ifoni ivumela.",
+  "mediaDownload.title": "Ukulanda imidiya ngokuzenzakalelayo",
+  "mediaDownload.default": "Okuzenzakalelayo",
+  "mediaDownload.always": "Njalo",
+  "mediaDownload.never": "Ungalokothi",
+  "mediaDownload.defaultSub": "Njengoba uhlu lwakho ezilungiselelweni lusho kunethiwekhi ngayinye",
+  "mediaDownload.alwaysSub": "Izithombe, amavidiyo, umsindo namadokhumenti kuyalandeka ngokwakho kunoma iyiphi inethiwekhi",
+  "mediaDownload.alwaysGroupSub": "Konke kuyalandeka ngokwako kunoma iyiphi inethiwekhi, kubo bonke abakhona lapha, bangoxhumana nabo noma cha",
+  "mediaDownload.neverSub": "Konke kulinda uze ukuthephe",
+  "mediaDownload.rowDefault": "Okuzenzakalelayo: njengoba Izilungiselelo zisho",
+  "mediaDownload.rowAlways": "Njalo: kuyalandeka ngokwako",
+  "mediaDownload.rowNever": "Ungalokothi: kulinda ukuthepha",
+  "mediaDownload.note": "Imidiya yakho ivela njalo. Ifayela elingaphezu kwe-100 MB lihlala lilinde ukuthepha.",
+  "mediaDownload.waitingNote": "Kuze kube yilapho wamukela le ngxoxo, imidiya evela kubantu abangebona oxhumana nabo ilinda ukuthepha, noma ngabe ukhetha ini lapha.",
   "notify.summary": "{tone} · Ukudlidliza: {vibration}",
   "notify.note": "Kule ngxoxo kuphela, kumadivayisi akho wonke. Izexwayiso lapho i-Parley ivaliwe zisebenzisa umsindo wefoni uqobo, futhi zifika ngokuthula uma ingxoxo isethwe ku-Kuthulile.",
   "common.title_one": "Iqembu elingu-{count} elifanayo",
@@ -354,74 +379,49 @@ export const zu: Translation<typeof en> = {
   "encryption.scan.otherBody": "Cela u-{name} avule inombolo yokuphepha yengxoxo yenu abonise ikhodi.",
   "encryption.scan.noCamera": "Ikhamera ayitholakali",
   "encryption.scan.noCameraBody": "Vumela ikhamera ye-Parley, noma uqhathanise izinombolo no-{name}.",
-  "encryption.directory.checking": "Checking Parley’s key directory…", // en
-  "encryption.directory.checked": "Checked in Parley’s key directory · {when}", // en
-  "encryption.directory.unchecked": "Not checked in Parley’s key directory yet", // en
-  "encryption.directory.how": "How this works", // en
-  "encryption.directory.failed": "These keys don’t match Parley’s key directory", // en
-  "encryption.directory.failedBody": "Your app couldn’t confirm that the keys it was given for {name} are the ones Parley lists for everyone. Compare safety numbers in person before you share anything private.", // en
-  "encryption.directory.howTitle": "Key directory", // en
-  "encryption.directory.howHeading": "Everyone sees the same list of keys", // en
-  "encryption.directory.howIntro": "Your app checked that the keys it uses to encrypt to {name} are in Parley’s key directory.", // en
-  "encryption.directory.howFailed": "This time the check failed: the keys your app was given for {name} weren’t in the list everyone sees, or the list wasn’t the one your app saw before.", // en
-  "encryption.directory.howList": "The key directory is a public list of every key Parley hands out. Keys are only ever added to it. Nothing in it can be changed or taken out.", // en
-  "encryption.directory.howSame": "Everyone’s app sees the same list. Each time yours looks, it checks that the list has only grown since the last time.", // en
-  "encryption.directory.howFool": "To slip in a key that isn’t {name}’s, Parley would have to show different lists to different people. Your app checks for that.", // en
-  "encryption.directory.howOwn": "{name}’s app watches the list for their own account and warns them if a key shows up that isn’t one of their devices. Yours does the same for you.", // en
-  "encryption.directory.howFoot": "This happens on its own, in the background. Comparing safety numbers in person is still the surest check.", // en
-  "translate.tipDevice": "This device does the translating when it can, so the words stay on it. Only you see the result, and your own messages go as you wrote them.", // en
-  "translate.server": "Use Parley’s server", // en
-  "translate.serverOn": "When this device can’t, the words go to Parley’s server, which keeps nothing.", // en
-  "translate.serverOff": "Only this device translates. Messages it can’t do stay as they are.", // en
-  "translate.serverAsk": "Parley asks the first time this device can’t translate a message.", // en
-  "business.mark": "Business", // en
-  "business.markLabel": "Business account", // en
-  "business.hours": "Hours", // en
-  "business.openNow": "Open now", // en
-  "business.closedNow": "Closed now", // en
-  "business.awayNow": "Away right now", // en
-  "business.closesAt": "Closes at {time}", // en
-  "business.opensToday": "Opens today at {time}", // en
-  "business.opensTomorrow": "Opens tomorrow at {time}", // en
-  "business.opensOn": "Opens {day} at {time}", // en
-  "business.allDay": "Open 24 hours", // en
-  "business.closedDay": "Closed", // en
+  "encryption.directory.checking": "Kuhlolwa uhlu lwezihluthulelo lwe-Parley…",
+  "encryption.directory.checked": "Kuhloliwe kuhlu lwezihluthulelo lwe-Parley · {when}",
+  "encryption.directory.unchecked": "Kungakahlolwa kuhlu lwezihluthulelo lwe-Parley",
+  "encryption.directory.how": "Indlela lokhu okusebenza ngayo",
+  "encryption.directory.failed": "Lezi zihluthulelo azifani nohlu lwezihluthulelo lwe-Parley",
+  "encryption.directory.failedBody": "I-app yakho ayikwazanga ukuqinisekisa ukuthi izihluthulelo eziyinikeziwe zika-{name} yizona i-Parley eziqukethe kuwo wonke umuntu. Qhathanisa izinombolo zokuphepha ubuso nobuso ngaphambi kokwabelana nganoma yini eyimfihlo.",
+  "encryption.directory.howTitle": "Uhlu lwezihluthulelo",
+  "encryption.directory.howHeading": "Wonke umuntu ubona uhlu olufanayo lwezihluthulelo",
+  "encryption.directory.howIntro": "I-app yakho ihlole ukuthi izihluthulelo eziyisebenzisa ukubethela ku-{name} ziku-uhlu lwezihluthulelo lwe-Parley.",
+  "encryption.directory.howFailed": "Kulokhu ukuhlola kwehlulekile: izihluthulelo ezinikezwe i-app yakho zika-{name} azange zibe kuhlu lapho wonke umuntu ebona khona, noma uhlu bekungeyona leyo i-app yakho ebiyibonile ngaphambili.",
+  "encryption.directory.howList": "Uhlu lwezihluthulelo luyilo uhlu lomphakathi lwazo zonke izihluthulelo i-Parley eziphakamisayo. Izihluthulelo zengezwa kuphela. Ayikho into engashintshwa noma isuswe kulo.",
+  "encryption.directory.howSame": "I-app yawo wonke umuntu ibona uhlu olufanayo. Njalo lapho eyakho ibheka, ihlola ukuthi uhlu lukhule kuphela kusukela ngesikhathi sokugcina.",
+  "encryption.directory.howFool": "Ukuze kufakwe isihluthulelo esingesika-{name}, i-Parley kuzofanele ibonise uhlu oluhlukile kubantu abahlukene. I-app yakho iyakuhlola lokho.",
+  "encryption.directory.howOwn": "I-app ka-{name} ibuka uhlu lwe-akhawunti yakhe, futhi imxwayise uma kuvela isihluthulelo esingesiyo esinye samadivayisi akhe. Eyakho ikwenzela okufanayo.",
+  "encryption.directory.howFoot": "Lokhu kwenzeka kuphela, ngemuva. Ukuqhathanisa izinombolo zokuphepha ubuso nobuso kusalokhu kuyindlela eqinisekile kakhulu yokuhlola.",
+  "business.mark": "Ibhizinisi",
+  "business.markLabel": "I-akhawunti yebhizinisi",
+  "business.hours": "Amahora",
+  "business.openNow": "Kuvuliwe manje",
+  "business.closedNow": "Kuvaliwe manje",
+  "business.awayNow": "Akekho okwamanje",
+  "business.closesAt": "Ivalwa ngo-{time}",
+  "business.opensToday": "Ivulwa namuhla ngo-{time}",
+  "business.opensTomorrow": "Ivulwa kusasa ngo-{time}",
+  "business.opensOn": "Ivulwa {day} ngo-{time}",
+  "business.allDay": "Ivuliwe amahora angu-24",
+  "business.closedDay": "Kuvaliwe",
   "business.dayHours": "{open} – {close}", // en
-  "business.theirTime": "Times are {city} time", // en
-  "business.address": "Address", // en
-  "business.website": "Website", // en
-  "business.email": "Email", // en
-  "business.catalogue": "Catalogue", // en
-  "business.catalogueCount_one": "{count} item", // en
-  "business.catalogueCount_other": "{count} items", // en
-  "business.catalogueEmpty": "Nothing in the catalogue yet.", // en
-  "business.catalogueFailed": "The catalogue didn’t load.", // en
-  "business.publicNote": "A business profile is public. Your chats with a business are end-to-end encrypted, like every chat on Parley.", // en
-  "business.item.ask": "Ask about this", // en
-  "business.item.openLink": "Open link", // en
-  "business.item.noPrice": "Ask for price", // en
-  "business.item.photo": "Photo {n} of {count}", // en
-  "business.item.open": "Open {name}", // en
-  "business.labels": "Labels", // en
-  "business.labelsNone": "None", // en
-  "mediaDownload.title": "Media auto-download", // en
-  "mediaDownload.default": "Default", // en
-  "mediaDownload.always": "Always", // en
-  "mediaDownload.never": "Never", // en
-  "mediaDownload.defaultSub": "As your lists in Settings say for each network", // en
-  "mediaDownload.alwaysSub": "Photos, videos, audio and documents load by themselves on any network", // en
-  "mediaDownload.alwaysGroupSub": "Everything loads by itself on any network, from everyone here, contacts or not", // en
-  "mediaDownload.neverSub": "Everything waits until you tap it", // en
-  "mediaDownload.rowDefault": "Default: as Settings says", // en
-  "mediaDownload.rowAlways": "Always: loads by itself", // en
-  "mediaDownload.rowNever": "Never: waits for a tap", // en
-  "mediaDownload.note": "Your own media always shows. A file over 100 MB always waits for a tap.", // en
-  "mediaDownload.waitingNote": "Until you accept this chat, media from people who aren’t your contacts waits for a tap, whatever you pick here.", // en
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "business.theirTime": "Izikhathi ziyisikhathi sase-{city}",
+  "business.address": "Ikheli",
+  "business.website": "Iwebhusayithi",
+  "business.email": "I-imeyili",
+  "business.catalogue": "Ikhathalogi",
+  "business.catalogueCount_one": "Into engu-{count}",
+  "business.catalogueCount_other": "Izinto ezingu-{count}",
+  "business.catalogueEmpty": "Akukho lutho ekhathalogi okwamanje.",
+  "business.catalogueFailed": "Ikhathalogi ayilayishekanga.",
+  "business.publicNote": "Iphrofayili yebhizinisi iyasesidlangalaleni. Izingxoxo zakho nebhizinisi zibethelwe ukusukela esandleni kuya esandleni, njengayo yonke ingxoxo ku-Parley.",
+  "business.item.ask": "Buza ngalokhu",
+  "business.item.openLink": "Vula isixhumanisi",
+  "business.item.noPrice": "Buza intengo",
+  "business.item.photo": "Isithombe {n} kwezingu-{count}",
+  "business.item.open": "Vula {name}",
+  "business.labels": "Amalebula",
+  "business.labelsNone": "Lutho",
 };

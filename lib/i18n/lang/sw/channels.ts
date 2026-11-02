@@ -76,106 +76,106 @@ export const sw: Translation<typeof en> = {
   "post.copied": "Imenakiliwa",
   "post.views_one": "Limeonekana na mfuasi {count}",
   "post.views_other": "Limeonekana na wafuasi {count}",
-  "pollPreview": "Poll: {question}", // en
-  "feed.adminTag": "You’re an admin", // en
-  "post.comment": "Comment", // en
-  "post.comments_one": "{count} comment", // en
-  "post.comments_other": "{count} comments", // en
-  "composer.add": "Add a picture or a poll", // en
-  "composer.addPoll": "Add a poll", // en
-  "composer.editPoll": "Edit poll", // en
-  "composer.removePoll": "Remove poll", // en
-  "composer.pollOptions_one": "{count} option", // en
-  "composer.pollOptions_other": "{count} options", // en
-  "composer.schedule": "Schedule post", // en
-  "poll.voters_one": "{count} person voted", // en
-  "poll.voters_other": "{count} people voted", // en
-  "poll.voteToSee": "Vote to see the results", // en
-  "poll.totalsOnly": "Results show totals. Nobody sees who voted.", // en
-  "poll.sameOption": "Two options are the same. Change one of them.", // en
-  "poll.endsNote": "Counted from when the post goes out.", // en
-  "poll.privacy": "Votes are anonymous: the owner and admins see how many picked each option, never who. Like the rest of a channel, votes aren’t end-to-end encrypted.", // en
-  "poll.attach": "Add to post", // en
-  "poll.update": "Update poll", // en
-  "comments.title": "Comments", // en
-  "comments.placeholder": "Write a comment", // en
-  "comments.send": "Send comment", // en
-  "comments.you": "You", // en
-  "comments.ownerTag": "Owner", // en
-  "comments.adminTag": "Admin", // en
-  "comments.options": "Comment options", // en
-  "comments.report": "Report comment", // en
-  "comments.emptyTitle": "No comments yet", // en
-  "comments.emptyText": "Be the first to say something about this post.", // en
-  "comments.deleteTitle": "Delete this comment?", // en
-  "comments.deleteOwnText": "It’s removed for everyone who follows this channel.", // en
-  "comments.deleteText": "{name}’s comment is removed for everyone who follows this channel.", // en
-  "comments.deleted": "Comment deleted", // en
-  "comments.reportTitle": "Report this comment?", // en
-  "comments.reportText": "Your report goes to the Parley team to review, with the comment’s words. Its author isn’t told who sent it.", // en
-  "scheduled.title": "Scheduled", // en
-  "scheduled.sheetTitle": "Schedule post", // en
-  "scheduled.editTitle": "Edit scheduled post", // en
-  "scheduled.today": "Today", // en
-  "scheduled.tomorrow": "Tomorrow", // en
-  "scheduled.goesAt": "Posts {when}", // en
-  "scheduled.options": "Scheduled post options", // en
-  "scheduled.edit": "Edit", // en
-  "scheduled.postNow": "Post now", // en
-  "scheduled.cancel": "Cancel post", // en
-  "scheduled.all": "Show all {n}", // en
-  "scheduled.fewer": "Show fewer", // en
-  "scheduled.cancelTitle": "Cancel this scheduled post?", // en
-  "scheduled.cancelText": "It won’t be posted, and a picture attached to it is deleted.", // en
-  "scheduled.cancelConfirm": "Cancel post", // en
-  "scheduled.words": "Words of the post", // en
-  "scheduled.keeps": "Its picture or poll stays as it was scheduled.", // en
-  "scheduled.note": "Parley posts it at the time you choose, even if you’ve closed the app. Followers see it then, not before.", // en
-  "scheduled.saveAt": "Save for {when}", // en
-  "scheduled.booked": "Scheduled for {when}", // en
-  "scheduled.saved": "Scheduled post updated", // en
-  "scheduled.posted": "Posted", // en
-  "scheduled.cancelled": "Scheduled post cancelled", // en
-  "info.title": "Channel info", // en
-  "info.summary": "Channel · {followers}", // en
-  "info.insightsText": "Followers, views and most seen posts", // en
-  "info.comments": "Comments", // en
-  "info.allowComments": "Allow comments", // en
-  "info.commentsNote": "Followers can comment on every post. You and your admins can delete any comment. Turned off, comments are hidden, not deleted.", // en
-  "info.commentsOn": "Comments are on", // en
-  "info.commentsOffDone": "Comments are off", // en
-  "info.admins": "Admins", // en
-  "info.adminsNote": "Admins can post, schedule posts, delete comments and see insights. A channel can have up to {max}.", // en
-  "info.addAdmin": "Add admin", // en
-  "info.removeAdmin": "Remove {name} as admin", // en
-  "info.removeTitle": "Remove {name} as admin?", // en
-  "info.removeText": "They keep following the channel, but can no longer post, delete comments or see insights. Posts they scheduled won’t go out.", // en
-  "info.remove": "Remove", // en
-  "info.adminAdded": "{name} is now an admin", // en
-  "info.adminRemoved": "{name} is no longer an admin", // en
-  "info.searchFollowers": "Search followers", // en
-  "info.noFollowers": "Nobody else follows this channel yet.", // en
-  "info.noFollowerMatch": "No followers match that.", // en
-  "info.privacy": "A channel’s posts, comments and votes are kept on Parley’s servers so its followers can read them. Unlike your chats, they aren’t end-to-end encrypted.", // en
-  "insights.title": "Insights", // en
-  "insights.span": "Time span", // en
-  "insights.week": "7 days", // en
-  "insights.month": "30 days", // en
-  "insights.lastWeek": "Last 7 days", // en
-  "insights.lastMonth": "Last 30 days", // en
-  "insights.followers": "Followers", // en
-  "insights.changeWeek": "{change} in the last 7 days", // en
-  "insights.changeMonth": "{change} in the last 30 days", // en
-  "insights.views": "Views", // en
-  "insights.reactions": "Reactions", // en
-  "insights.comments": "Comments", // en
-  "insights.daily": "Views per day", // en
-  "insights.today": "Today", // en
-  "insights.dayViews_one": "{day}: {count} view", // en
-  "insights.dayViews_other": "{day}: {count} views", // en
-  "insights.spanViews_one": "{count} view", // en
-  "insights.spanViews_other": "{count} views", // en
-  "insights.top": "Most seen posts, last 30 days", // en
-  "insights.noPosts": "Nothing has been posted in the last 30 days.", // en
-  "insights.note": "Views count each follower once per post; your own visits and your admins’ aren’t counted. The numbers start from when Parley began keeping them.", // en
+  "pollPreview": "Kura: {question}",
+  "feed.adminTag": "Wewe ni msimamizi",
+  "post.comment": "Maoni",
+  "post.comments_one": "Maoni {count}",
+  "post.comments_other": "Maoni {count}",
+  "composer.add": "Ongeza picha au kura",
+  "composer.addPoll": "Ongeza kura",
+  "composer.editPoll": "Hariri kura",
+  "composer.removePoll": "Ondoa kura",
+  "composer.pollOptions_one": "Chaguo {count}",
+  "composer.pollOptions_other": "Machaguo {count}",
+  "composer.schedule": "Panga chapisho",
+  "poll.voters_one": "Mtu {count} amepiga kura",
+  "poll.voters_other": "Watu {count} wamepiga kura",
+  "poll.voteToSee": "Piga kura ili uone matokeo",
+  "poll.totalsOnly": "Matokeo yanaonyesha jumla. Hakuna anayeona nani alipiga kura.",
+  "poll.sameOption": "Chaguo mbili ni sawa. Badilisha moja.",
+  "poll.endsNote": "Huhesabiwa kuanzia chapisho linapotoka.",
+  "poll.privacy": "Kura ni za siri: mmiliki na wasimamizi huona ni wangapi walichagua kila chaguo, lakini kamwe si nani. Kama sehemu nyingine za chaneli, kura hazijasimbwa fiche kutoka mwanzo hadi mwisho.",
+  "poll.attach": "Ongeza kwenye chapisho",
+  "poll.update": "Sasisha kura",
+  "comments.title": "Maoni",
+  "comments.placeholder": "Andika maoni",
+  "comments.send": "Tuma maoni",
+  "comments.you": "Wewe",
+  "comments.ownerTag": "Mmiliki",
+  "comments.adminTag": "Msimamizi",
+  "comments.options": "Chaguo za maoni",
+  "comments.report": "Ripoti maoni",
+  "comments.emptyTitle": "Bado hakuna maoni",
+  "comments.emptyText": "Kuwa wa kwanza kusema kitu kuhusu chapisho hili.",
+  "comments.deleteTitle": "Ufute maoni haya?",
+  "comments.deleteOwnText": "Yanaondolewa kwa kila mtu anayefuata chaneli hii.",
+  "comments.deleteText": "Maoni ya {name} yanaondolewa kwa kila mtu anayefuata chaneli hii.",
+  "comments.deleted": "Maoni yamefutwa",
+  "comments.reportTitle": "Uripoti maoni haya?",
+  "comments.reportText": "Ripoti yako inakwenda kwa timu ya Parley kwa ukaguzi, pamoja na maneno ya maoni hayo. Mwandishi wake hajulishwi ni nani aliyeituma.",
+  "scheduled.title": "Zilizopangwa",
+  "scheduled.sheetTitle": "Panga chapisho",
+  "scheduled.editTitle": "Hariri chapisho lililopangwa",
+  "scheduled.today": "Leo",
+  "scheduled.tomorrow": "Kesho",
+  "scheduled.goesAt": "Litachapishwa {when}",
+  "scheduled.options": "Chaguo za chapisho lililopangwa",
+  "scheduled.edit": "Hariri",
+  "scheduled.postNow": "Chapisha sasa",
+  "scheduled.cancel": "Ghairi chapisho",
+  "scheduled.all": "Onyesha yote {n}",
+  "scheduled.fewer": "Onyesha machache",
+  "scheduled.cancelTitle": "Ughairi chapisho hili lililopangwa?",
+  "scheduled.cancelText": "Halitachapishwa, na picha iliyoambatishwa nalo inafutwa.",
+  "scheduled.cancelConfirm": "Ghairi chapisho",
+  "scheduled.words": "Maneno ya chapisho",
+  "scheduled.keeps": "Picha au kura yake hubaki kama ilivyopangwa.",
+  "scheduled.note": "Parley huchapisha kwa wakati unaochagua, hata ukiwa umefunga programu. Wafuasi wanaliona wakati huo, si kabla.",
+  "scheduled.saveAt": "Hifadhi kwa {when}",
+  "scheduled.booked": "Limepangwa kwa {when}",
+  "scheduled.saved": "Chapisho lililopangwa limesasishwa",
+  "scheduled.posted": "Limechapishwa",
+  "scheduled.cancelled": "Chapisho lililopangwa limeghairiwa",
+  "info.title": "Maelezo ya chaneli",
+  "info.summary": "Chaneli · {followers}",
+  "info.insightsText": "Wafuasi, mitazamo na machapisho yaliyotazamwa zaidi",
+  "info.comments": "Maoni",
+  "info.allowComments": "Ruhusu maoni",
+  "info.commentsNote": "Wafuasi wanaweza kutoa maoni kwenye kila chapisho. Wewe na wasimamizi wako mnaweza kufuta maoni yoyote. Yakizimwa, maoni yanafichwa, hayafutwi.",
+  "info.commentsOn": "Maoni yamewashwa",
+  "info.commentsOffDone": "Maoni yamezimwa",
+  "info.admins": "Wasimamizi",
+  "info.adminsNote": "Wasimamizi wanaweza kuchapisha, kupanga machapisho, kufuta maoni na kuona takwimu. Chaneli inaweza kuwa na hadi {max}.",
+  "info.addAdmin": "Ongeza msimamizi",
+  "info.removeAdmin": "Mwondoe {name} kama msimamizi",
+  "info.removeTitle": "Umwondoe {name} kama msimamizi?",
+  "info.removeText": "Wataendelea kufuata chaneli, lakini hawataweza tena kuchapisha, kufuta maoni au kuona takwimu. Machapisho waliyopanga hayatatoka.",
+  "info.remove": "Ondoa",
+  "info.adminAdded": "{name} sasa ni msimamizi",
+  "info.adminRemoved": "{name} si msimamizi tena",
+  "info.searchFollowers": "Tafuta wafuasi",
+  "info.noFollowers": "Hakuna mwingine anayefuata chaneli hii bado.",
+  "info.noFollowerMatch": "Hakuna wafuasi wanaolingana na hilo.",
+  "info.privacy": "Machapisho, maoni na kura za chaneli huhifadhiwa kwenye seva za Parley ili wafuasi wake wayasome. Tofauti na mazungumzo yako, hazijasimbwa fiche kutoka mwanzo hadi mwisho.",
+  "insights.title": "Takwimu",
+  "insights.span": "Kipindi",
+  "insights.week": "Siku 7",
+  "insights.month": "Siku 30",
+  "insights.lastWeek": "Siku 7 zilizopita",
+  "insights.lastMonth": "Siku 30 zilizopita",
+  "insights.followers": "Wafuasi",
+  "insights.changeWeek": "{change} katika siku 7 zilizopita",
+  "insights.changeMonth": "{change} katika siku 30 zilizopita",
+  "insights.views": "Mitazamo",
+  "insights.reactions": "Majibu",
+  "insights.comments": "Maoni",
+  "insights.daily": "Mitazamo kwa siku",
+  "insights.today": "Leo",
+  "insights.dayViews_one": "{day}: mtazamo {count}",
+  "insights.dayViews_other": "{day}: mitazamo {count}",
+  "insights.spanViews_one": "Mtazamo {count}",
+  "insights.spanViews_other": "Mitazamo {count}",
+  "insights.top": "Machapisho yaliyotazamwa zaidi, siku 30 zilizopita",
+  "insights.noPosts": "Hakuna kilichochapishwa katika siku 30 zilizopita.",
+  "insights.note": "Mitazamo huhesabu kila mfuasi mara moja kwa kila chapisho; ziara zako mwenyewe na za wasimamizi wako hazihesabiwi. Nambari zinaanza tangu Parley ilipoanza kuzihifadhi.",
 };

@@ -82,106 +82,121 @@ export const ga: Translation<typeof en> = {
   "post.views_two": "Feicthe ag {count} leantóir",
   "post.views_few": "Feicthe ag {count} leantóir",
   "post.views_many": "Feicthe ag {count} leantóir",
-  "pollPreview": "Poll: {question}", // en
-  "feed.adminTag": "You’re an admin", // en
-  "post.comment": "Comment", // en
-  "post.comments_one": "{count} comment", // en
-  "post.comments_other": "{count} comments", // en
-  "composer.add": "Add a picture or a poll", // en
-  "composer.addPoll": "Add a poll", // en
-  "composer.editPoll": "Edit poll", // en
-  "composer.removePoll": "Remove poll", // en
-  "composer.pollOptions_one": "{count} option", // en
-  "composer.pollOptions_other": "{count} options", // en
-  "composer.schedule": "Schedule post", // en
-  "poll.voters_one": "{count} person voted", // en
-  "poll.voters_other": "{count} people voted", // en
-  "poll.voteToSee": "Vote to see the results", // en
-  "poll.totalsOnly": "Results show totals. Nobody sees who voted.", // en
-  "poll.sameOption": "Two options are the same. Change one of them.", // en
-  "poll.endsNote": "Counted from when the post goes out.", // en
-  "poll.privacy": "Votes are anonymous: the owner and admins see how many picked each option, never who. Like the rest of a channel, votes aren’t end-to-end encrypted.", // en
-  "poll.attach": "Add to post", // en
-  "poll.update": "Update poll", // en
-  "comments.title": "Comments", // en
-  "comments.placeholder": "Write a comment", // en
-  "comments.send": "Send comment", // en
-  "comments.you": "You", // en
-  "comments.ownerTag": "Owner", // en
-  "comments.adminTag": "Admin", // en
-  "comments.options": "Comment options", // en
-  "comments.report": "Report comment", // en
-  "comments.emptyTitle": "No comments yet", // en
-  "comments.emptyText": "Be the first to say something about this post.", // en
-  "comments.deleteTitle": "Delete this comment?", // en
-  "comments.deleteOwnText": "It’s removed for everyone who follows this channel.", // en
-  "comments.deleteText": "{name}’s comment is removed for everyone who follows this channel.", // en
-  "comments.deleted": "Comment deleted", // en
-  "comments.reportTitle": "Report this comment?", // en
-  "comments.reportText": "Your report goes to the Parley team to review, with the comment’s words. Its author isn’t told who sent it.", // en
-  "scheduled.title": "Scheduled", // en
-  "scheduled.sheetTitle": "Schedule post", // en
-  "scheduled.editTitle": "Edit scheduled post", // en
-  "scheduled.today": "Today", // en
-  "scheduled.tomorrow": "Tomorrow", // en
-  "scheduled.goesAt": "Posts {when}", // en
-  "scheduled.options": "Scheduled post options", // en
-  "scheduled.edit": "Edit", // en
-  "scheduled.postNow": "Post now", // en
-  "scheduled.cancel": "Cancel post", // en
-  "scheduled.all": "Show all {n}", // en
-  "scheduled.fewer": "Show fewer", // en
-  "scheduled.cancelTitle": "Cancel this scheduled post?", // en
-  "scheduled.cancelText": "It won’t be posted, and a picture attached to it is deleted.", // en
-  "scheduled.cancelConfirm": "Cancel post", // en
-  "scheduled.words": "Words of the post", // en
-  "scheduled.keeps": "Its picture or poll stays as it was scheduled.", // en
-  "scheduled.note": "Parley posts it at the time you choose, even if you’ve closed the app. Followers see it then, not before.", // en
-  "scheduled.saveAt": "Save for {when}", // en
-  "scheduled.booked": "Scheduled for {when}", // en
-  "scheduled.saved": "Scheduled post updated", // en
-  "scheduled.posted": "Posted", // en
-  "scheduled.cancelled": "Scheduled post cancelled", // en
-  "info.title": "Channel info", // en
-  "info.summary": "Channel · {followers}", // en
-  "info.insightsText": "Followers, views and most seen posts", // en
-  "info.comments": "Comments", // en
-  "info.allowComments": "Allow comments", // en
-  "info.commentsNote": "Followers can comment on every post. You and your admins can delete any comment. Turned off, comments are hidden, not deleted.", // en
-  "info.commentsOn": "Comments are on", // en
-  "info.commentsOffDone": "Comments are off", // en
-  "info.admins": "Admins", // en
-  "info.adminsNote": "Admins can post, schedule posts, delete comments and see insights. A channel can have up to {max}.", // en
-  "info.addAdmin": "Add admin", // en
-  "info.removeAdmin": "Remove {name} as admin", // en
-  "info.removeTitle": "Remove {name} as admin?", // en
-  "info.removeText": "They keep following the channel, but can no longer post, delete comments or see insights. Posts they scheduled won’t go out.", // en
-  "info.remove": "Remove", // en
-  "info.adminAdded": "{name} is now an admin", // en
-  "info.adminRemoved": "{name} is no longer an admin", // en
-  "info.searchFollowers": "Search followers", // en
-  "info.noFollowers": "Nobody else follows this channel yet.", // en
-  "info.noFollowerMatch": "No followers match that.", // en
-  "info.privacy": "A channel’s posts, comments and votes are kept on Parley’s servers so its followers can read them. Unlike your chats, they aren’t end-to-end encrypted.", // en
-  "insights.title": "Insights", // en
-  "insights.span": "Time span", // en
-  "insights.week": "7 days", // en
-  "insights.month": "30 days", // en
-  "insights.lastWeek": "Last 7 days", // en
-  "insights.lastMonth": "Last 30 days", // en
-  "insights.followers": "Followers", // en
-  "insights.changeWeek": "{change} in the last 7 days", // en
-  "insights.changeMonth": "{change} in the last 30 days", // en
-  "insights.views": "Views", // en
-  "insights.reactions": "Reactions", // en
-  "insights.comments": "Comments", // en
-  "insights.daily": "Views per day", // en
-  "insights.today": "Today", // en
-  "insights.dayViews_one": "{day}: {count} view", // en
-  "insights.dayViews_other": "{day}: {count} views", // en
-  "insights.spanViews_one": "{count} view", // en
-  "insights.spanViews_other": "{count} views", // en
-  "insights.top": "Most seen posts, last 30 days", // en
-  "insights.noPosts": "Nothing has been posted in the last 30 days.", // en
-  "insights.note": "Views count each follower once per post; your own visits and your admins’ aren’t counted. The numbers start from when Parley began keeping them.", // en
+  "pollPreview": "Suirbhé: {question}",
+  "feed.adminTag": "Is riarthóir thú",
+  "post.comment": "Trácht",
+  "post.comments_one": "{count} trácht",
+  "post.comments_other": "{count} trácht",
+  "post.comments_two": "{count} thrácht",
+  "post.comments_few": "{count} thrácht",
+  "post.comments_many": "{count} dtrácht",
+  "composer.add": "Cuir pictiúr nó suirbhé leis",
+  "composer.addPoll": "Cuir suirbhé leis",
+  "composer.editPoll": "Cuir an suirbhé in eagar",
+  "composer.removePoll": "Bain an suirbhé",
+  "composer.pollOptions_one": "{count} rogha",
+  "composer.pollOptions_other": "{count} rogha",
+  "composer.pollOptions_two": "{count} rogha",
+  "composer.pollOptions_few": "{count} rogha",
+  "composer.pollOptions_many": "{count} rogha",
+  "composer.schedule": "Sceidealaigh postáil",
+  "poll.voters_one": "Vótáil {count} duine",
+  "poll.voters_other": "Vótáil {count} duine",
+  "poll.voters_two": "Vótáil {count} dhuine",
+  "poll.voters_few": "Vótáil {count} dhuine",
+  "poll.voters_many": "Vótáil {count} nduine",
+  "poll.voteToSee": "Vótáil chun na torthaí a fheiceáil",
+  "poll.totalsOnly": "Taispeánann na torthaí na hiomláin amháin. Ní fheiceann aon duine cé a vótáil.",
+  "poll.sameOption": "Tá dhá rogha díreach mar a chéile. Athraigh ceann acu.",
+  "poll.endsNote": "Comhairtear ón uair a théann an phostáil amach.",
+  "poll.privacy": "Tá na vótaí gan ainm: feiceann an t-úinéir agus na riarthóirí cé mhéad duine a roghnaigh gach rogha, ach ní fheiceann siad cé hiad choíche. Mar atá le gach rud eile i gcainéal, níl na vótaí criptithe ó cheann go ceann.",
+  "poll.attach": "Cuir leis an bpostáil",
+  "poll.update": "Nuashonraigh an suirbhé",
+  "comments.title": "Tráchtanna",
+  "comments.placeholder": "Scríobh trácht",
+  "comments.send": "Seol an trácht",
+  "comments.you": "Tusa",
+  "comments.ownerTag": "Úinéir",
+  "comments.adminTag": "Riarthóir",
+  "comments.options": "Roghanna tráchta",
+  "comments.report": "Tuairiscigh an trácht",
+  "comments.emptyTitle": "Níl aon trácht ann go fóill",
+  "comments.emptyText": "Bí ar an gcéad duine le rud éigin a rá faoin bpostáil seo.",
+  "comments.deleteTitle": "An scriosfaidh tú an trácht seo?",
+  "comments.deleteOwnText": "Bainfear é do gach duine a leanann an cainéal seo.",
+  "comments.deleteText": "Bainfear an trácht ó {name} do gach duine a leanann an cainéal seo.",
+  "comments.deleted": "Scriosadh an trácht",
+  "comments.reportTitle": "An dtuairisceoidh tú an trácht seo?",
+  "comments.reportText": "Téann do thuairisc chuig foireann Parley le hathbhreithniú a dhéanamh uirthi, in éineacht le focail an tráchta. Ní insítear d’údar an tráchta cé a sheol é.",
+  "scheduled.title": "Sceidealaithe",
+  "scheduled.sheetTitle": "Sceidealaigh postáil",
+  "scheduled.editTitle": "Cuir an phostáil shceidealaithe in eagar",
+  "scheduled.today": "Inniu",
+  "scheduled.tomorrow": "Amárach",
+  "scheduled.goesAt": "Postálfar: {when}",
+  "scheduled.options": "Roghanna na postála sceidealaithe",
+  "scheduled.edit": "Cuir in eagar",
+  "scheduled.postNow": "Postáil anois",
+  "scheduled.cancel": "Cealaigh an phostáil",
+  "scheduled.all": "Taispeáin gach ceann ({n})",
+  "scheduled.fewer": "Taispeáin níos lú",
+  "scheduled.cancelTitle": "An gcealóidh tú an phostáil sceidealaithe seo?",
+  "scheduled.cancelText": "Ní phostálfar í, agus scriosfar pictiúr atá ceangailte léi.",
+  "scheduled.cancelConfirm": "Cealaigh an phostáil",
+  "scheduled.words": "Focail na postála",
+  "scheduled.keeps": "Fanann an pictiúr nó an suirbhé atá léi mar a sceidealaíodh iad.",
+  "scheduled.note": "Postálann Parley í ag an am a roghnaíonn tú, fiú má dhúnann tú an aip. Feiceann leantóirí í ansin, ní roimhe sin.",
+  "scheduled.saveAt": "Sábháil do {when}",
+  "scheduled.booked": "Sceidealaithe do {when}",
+  "scheduled.saved": "Nuashonraíodh an phostáil sceidealaithe",
+  "scheduled.posted": "Postáilte",
+  "scheduled.cancelled": "Cealaíodh an phostáil sceidealaithe",
+  "info.title": "Eolas an chainéil",
+  "info.summary": "Cainéal · {followers}",
+  "info.insightsText": "Leantóirí, féachtaí agus na postálacha is mó a chonacthas",
+  "info.comments": "Tráchtanna",
+  "info.allowComments": "Lig tráchtanna",
+  "info.commentsNote": "Is féidir le leantóirí trácht a dhéanamh ar gach postáil. Is féidir leatsa agus le do riarthóirí aon trácht a scriosadh. Nuair a mhúchtar iad, folaítear na tráchtanna, ní scriostar iad.",
+  "info.commentsOn": "Tá tráchtanna ar siúl",
+  "info.commentsOffDone": "Tá tráchtanna múchta",
+  "info.admins": "Riarthóirí",
+  "info.adminsNote": "Is féidir le riarthóirí postáil, postálacha a sceidealú, tráchtanna a scriosadh agus léargais a fheiceáil. Is féidir suas le {max} a bheith ag cainéal.",
+  "info.addAdmin": "Cuir riarthóir leis",
+  "info.removeAdmin": "Bain {name} mar riarthóir",
+  "info.removeTitle": "An mbainfidh tú {name} mar riarthóir?",
+  "info.removeText": "Leanann siad an cainéal, ach ní féidir leo postáil, tráchtanna a scriosadh ná léargais a fheiceáil a thuilleadh. Ní théann na postálacha a sceidealaigh siad amach.",
+  "info.remove": "Bain",
+  "info.adminAdded": "Is riarthóir {name} anois",
+  "info.adminRemoved": "Ní riarthóir {name} a thuilleadh",
+  "info.searchFollowers": "Cuardaigh leantóirí",
+  "info.noFollowers": "Níl aon duine eile ag leanúint an chainéil seo go fóill.",
+  "info.noFollowerMatch": "Níl aon leantóir ag teacht leis sin.",
+  "info.privacy": "Coinnítear postálacha, tráchtanna agus vótaí cainéil ar fhreastalaithe Parley ionas gur féidir lena leantóirí iad a léamh. Murab ionann agus do chomhráite, níl siad criptithe ó cheann go ceann.",
+  "insights.title": "Léargais",
+  "insights.span": "Tréimhse",
+  "insights.week": "7 lá",
+  "insights.month": "30 lá",
+  "insights.lastWeek": "7 lá seo caite",
+  "insights.lastMonth": "30 lá seo caite",
+  "insights.followers": "Leantóirí",
+  "insights.changeWeek": "{change} sna 7 lá seo caite",
+  "insights.changeMonth": "{change} sna 30 lá seo caite",
+  "insights.views": "Féachtaí",
+  "insights.reactions": "Frithghníomhartha",
+  "insights.comments": "Tráchtanna",
+  "insights.daily": "Féachtaí in aghaidh an lae",
+  "insights.today": "Inniu",
+  "insights.dayViews_one": "{day}: {count} féachaint",
+  "insights.dayViews_other": "{day}: {count} féachaint",
+  "insights.dayViews_two": "{day}: {count} fhéachaint",
+  "insights.dayViews_few": "{day}: {count} fhéachaint",
+  "insights.dayViews_many": "{day}: {count} bhféachaint",
+  "insights.spanViews_one": "{count} féachaint",
+  "insights.spanViews_other": "{count} féachaint",
+  "insights.spanViews_two": "{count} fhéachaint",
+  "insights.spanViews_few": "{count} fhéachaint",
+  "insights.spanViews_many": "{count} bhféachaint",
+  "insights.top": "Na postálacha is mó a chonacthas, 30 lá seo caite",
+  "insights.noPosts": "Níor postáladh aon rud le 30 lá anuas.",
+  "insights.note": "Áirítear gach leantóir uair amháin in aghaidh na postála sna féachtaí; ní áirítear do chuairteanna féin ná cuairteanna do riarthóirí. Tosaíonn na huimhreacha ón uair a thosaigh Parley á gcoinneáil.",
 };

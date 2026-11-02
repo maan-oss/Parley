@@ -159,24 +159,24 @@ export const zu: Translation<typeof en> = {
   "event.remind.formHint": "Wonke ophendula ngokuthi Ngiyeza ukhunjuzwa ngaleso sikhathi. Umuntu ngamunye angashintsha okwakhe.",
   "event.withGuests_one": "{name} +{count}", // en
   "event.withGuests_other": "{name} +{count}", // en
-  "event.repeat.weekly": "Every week", // en
-  "event.repeat.monthly": "Every month", // en
-  "event.repeat.none": "Doesn’t repeat", // en
-  "event.repeat.label": "Repeats", // en
-  "event.theirTime": "{time} in {place}, {name}’s time", // en
-  "event.yourZoneTime": "{time} in {place}, where you made it", // en
-  "event.guests_one": "Bringing {count} guest", // en
-  "event.guests_other": "Bringing {count} guests", // en
-  "event.guestLess": "One guest fewer", // en
-  "event.guestMore": "One more guest", // en
-  "event.joinCall": "Join call", // en
-  "event.details": "What’s it about? (optional)", // en
-  "event.ends": "Ends", // en
-  "event.endsBefore": "It has to end after it starts.", // en
-  "event.allowGuests": "Guests can bring someone", // en
-  "event.callLink": "Add a call link", // en
-  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
-  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.repeat.weekly": "Njalo ngesonto",
+  "event.repeat.monthly": "Njalo ngenyanga",
+  "event.repeat.none": "Ayiphindi",
+  "event.repeat.label": "Iyaphinda",
+  "event.theirTime": "{time} ku-{place}, isikhathi sika-{name}",
+  "event.yourZoneTime": "{time} ku-{place}, lapho uwudale khona",
+  "event.guests_one": "Ulethe isivakashi esingu-{count}",
+  "event.guests_other": "Ulethe izivakashi ezingu-{count}",
+  "event.guestLess": "Isivakashi esisodwa ngaphansi",
+  "event.guestMore": "Isivakashi esisodwa esengeziwe",
+  "event.joinCall": "Joyina ikholi",
+  "event.details": "Mayelana nani? (ayidingekile)",
+  "event.ends": "Iyaphela",
+  "event.endsBefore": "Kufanele siphele ngemuva kokuqala.",
+  "event.allowGuests": "Izivakashi zingaletha omunye umuntu",
+  "event.callLink": "Engeza isixhumanisi sekholi",
+  "event.callLinkNote": "Abantu bangajoyina ikholi yevidiyo ye-Parley yalo, besuka esigamekweni.",
+  "event.callLinkFailed": "Isixhumanisi sekholi asikwazanga ukwenziwa. Isigameko asithunyelwanga.",
   "event.calendar.action": "Engeza ekhalendeni",
   "event.calendar.title": "Engeza ekhalendeni",
   "event.calendar.google": "Google Calendar", // en
@@ -222,6 +222,21 @@ export const zu: Translation<typeof en> = {
   "voice.pause": "Misa umlayezo wezwi",
   "voice.yours": "Umlayezo wakho wezwi",
   "voice.transcript": "Umbhalo",
+  "voice.transcribe": "Shintshela embhalweni",
+  "voice.transcriptHere": "Umbhalo, obhalwe phansi kule divayisi",
+  "voice.transcribing": "Iyabhalwa phansi…",
+  "voice.transcribingPercent": "Iyabhalwa phansi… {percent}",
+  "voice.gettingReady": "Ilungiselela ulimi {language} kule divayisi…",
+  "voice.gettingReadyPhone": "Ilungiselela ulimi {language} kule foni…",
+  "voice.readyLater": "Ulimi {language} luyalandwa kule foni. Zama futhi ngemuva kwesikhashana.",
+  "voice.cantPhone": "Le foni ayikwazi okwamanje ukubhala phansi imilayezo yezwi",
+  "voice.cantBrowser": "Lesi siphequluli asikwazi okwamanje ukubhala phansi imilayezo yezwi",
+  "voice.cantLanguage": "Le divayisi ayikwazi okwamanje ukubhala phansi ulimi {language}",
+  "voice.cantLanguagePhone": "Le foni ayikwazi okwamanje ukubhala phansi ulimi {language}",
+  "voice.noWords": "Awekho amagama azwiwe kulo mlayezo wezwi.",
+  "voice.tooLong": "Lo mlayezo wezwi mude kakhulu ukuba ubhalwe phansi kule foni.",
+  "voice.needsMicrophone": "I-Android ivumela i-Parley ukuthi ibhale phansi imilayezo yezwi kuphela ngemvume yemakrofoni.",
+  "voice.transcribeFailed": "Lo mlayezo wezwi awukwazanga ukubhalwa phansi. Zama futhi ngemuva kwesikhashana.",
   "voice.theirs": "Umlayezo wezwi",
   "voice.record": "Qopha umlayezo wezwi",
   "voice.recording": "Iyaqopha…",
@@ -261,6 +276,8 @@ export const zu: Translation<typeof en> = {
   "videoNote.theirs": "Umlayezo wevidiyo",
   "mention.message": "Umlayezo ku-{name}",
   "mention.everyone": "Wonke umuntu eqenjini",
+  "mention.tag_one": "Bhekisela · umuntu o-{count}",
+  "mention.tag_other": "Bhekisela · abantu abangu-{count}",
   "mention.list": "Bhekisela umuntu",
   "composer.placeholder": "Umlayezo",
   "composer.editPlaceholder": "Hlela umlayezo",
@@ -464,6 +481,8 @@ export const zu: Translation<typeof en> = {
   "forward.manyNote": "Kudluliselwe izikhathi eziningi. Ukuze kuncishiswe amahemuhemu, kungaya engxoxweni eyodwa ngesikhathi.",
   "forward.limitChats": "Ungadlulisela ezingxoxweni ezifika ku-{count} ngesikhathi",
   "forward.limitGroups": "Umlayezo odluliselwe ungaya eqenjini linye ngesikhathi",
+  "forward.viralOff": "Kuleli qembu, abaphathi kuphela abangabelana ngemilayezo edluliselwe izikhathi eziningi",
+  "forward.viralOffShort": "Abaphathi kuphela abangabelana ngalokhu lapha",
   "forward.noMatch": "Azikho izingxoxo ezifana no-“{query}”",
   "forward.noChats": "Azikho izingxoxo zokudlulisela kuzo okwamanje",
   "forward.doneChats_one": "Kudluliselwe engxoxweni engu-{count}",
@@ -572,7 +591,7 @@ export const zu: Translation<typeof en> = {
   "pay.form.total": "Isamba",
   "pay.form.amount": "Inani",
   "pay.form.limit": "Kufika ku-{max} ngenkokhelo ngayinye",
-  "pay.form.each_one": "{each} from {count} person", // en
+  "pay.form.each_one": "{each} ngamunye komuntu o-{count}",
   "pay.form.each_other": "{each} ngamunye kubantu aba-{count}",
   "pay.form.eachWithYou_one": "{each} ngamunye, kuhlukaniswe ngendlela engu-{count} nawe",
   "pay.form.eachWithYou_other": "{each} ngamunye, kuhlukaniswe ngezindlela ezingu-{count} nawe",
@@ -681,7 +700,7 @@ export const zu: Translation<typeof en> = {
   "wallpaper.moon": "Inyanga",
   "wallpaper.bubble.sticker": "Isitika",
   "wallpaper.bubble.pop": "Pop", // en
-  "wallpaper.bubble.neon": "Neon", // en
+  "wallpaper.bubble.neon": "I-neon",
   "wallpaper.bubble.auto": "Fanisa itimu",
   "wallpaper.cat.basics": "Okuyisisekelo",
   "wallpaper.cat.colours": "Imibala",
@@ -692,7 +711,7 @@ export const zu: Translation<typeof en> = {
   "wallpaper.custom.brightness": "Ukukhanya",
   "wallpaper.custom.swatch": "Umbala {n}",
   "wallpaper.live": "Iphilayo",
-  "wallpaper.aurora": "Aurora", // en
+  "wallpaper.aurora": "I-aurora",
   "wallpaper.tide": "Ukukhuphuka kolwandle",
   "wallpaper.glow": "Ukukhanya",
   "wallpaper.select": "Khetha",
@@ -707,7 +726,24 @@ export const zu: Translation<typeof en> = {
   "pdf.share": "Yabelana",
   "pdf.zoomIn": "Sondeza",
   "pdf.zoomOut": "Hlehlisa",
+  "pdf.copyText": "Kopisha umbhalo",
+  "pdf.textCopied": "Umbhalo ukopishiwe",
+  "pdf.copyFailed": "Umbhalo awukwazanga ukukopishwa",
   "pdf.label": "{name}, PDF", // en
+  "pdf.find.open": "Sesha kudokhumenti",
+  "pdf.find.label": "Sesha kudokhumenti",
+  "pdf.find.placeholder": "Sesha kudokhumenti",
+  "pdf.find.close": "Vala ukusesha",
+  "pdf.find.next": "Okuhambisanayo okulandelayo",
+  "pdf.find.previous": "Okuhambisanayo okwedlule",
+  "pdf.find.count": "{n} ku-{count}",
+  "pdf.find.countMore": "{n} ku-{count}+",
+  "pdf.find.none": "Akukho okuhambisanayo",
+  "pdf.find.searching": "Iyasesha…",
+  "pdf.pages.show": "Amakhasi",
+  "pdf.pages.page": "Ikhasi {n}",
+  "pdf.pages.hits_one": "Ikhasi {n}, okuhambisanayo okungu-{count}",
+  "pdf.pages.hits_other": "Ikhasi {n}, okuhambisanayo okungu-{count}",
   "doc.viewerLabel": "{name}", // en
   "doc.noPreview": "I-Parley ayikwazi ukubonisa lolu hlobo lwefayela. Livule kwenye i-app, noma ulligcine.",
   "doc.openElsewhere": "Vula kwenye i-app",
@@ -715,8 +751,17 @@ export const zu: Translation<typeof en> = {
   "doc.cutShort": "Kuboniswa isiqalo sefayela elide. Ligcine ukuze ubone lonke.",
   "pinSheet.always": "Kuze ngisuse ukuphina",
   "pinned.noEnd": "Kuze othile asuse ukuphina",
-  "pinNotice": "{name} pinned a message", // en
-  "pinNoticeYou": "You pinned a message", // en
+  "linkCheck.title": "Hlola lesi sixhumanisi kuqala",
+  "linkCheck.lookalike": "Sisebenzisa igama le-{brand}, kodwa siya ku-{host}, okungeyona iwebhusayithi ye-{brand}. Izixhumanisi zokukhohlisa zivame ukuboleka igama lebhange noma le-app.",
+  "linkCheck.letters": "Ikheli laso lisebenzisa izinhlamvu zolunye uhlelo lwezinhlamvu ezibukeka njengezethu. Yindlela evamile yokuzenza iwebhusayithi oyaziyo.",
+  "linkCheck.number": "Siya enombolweni nje esikhundleni segama lewebhusayithi, into okungasetshenziswa amabhange nezitolo zangempela.",
+  "linkCheck.short": "Siyisixhumanisi esifinyeziwe, ngakho awukwazi ukubona lapho siya khona uze usivule.",
+  "linkCheck.app": "Silanda ifayela le-app. I-app evela emlayezweni ingalawula ifoni yakho.",
+  "linkCheck.note": "I-Parley ihlola izixhumanisi efonini yakho. Akukho okuphathelene nalesi sixhumanisi okuthunyelwe ndawo.",
+  "linkCheck.open": "Vula noma kunjalo",
+  "linkCheck.cancel": "Ungavuli",
+  "pinNotice": "{name} uphine umlayezo",
+  "pinNoticeYou": "Uphine umlayezo",
   "poll.ends": "Ukuvota kuyavalwa",
   "poll.end.never": "Ungalokothi",
   "poll.end.hour": "Ngehora elingu-1",
@@ -725,84 +770,39 @@ export const zu: Translation<typeof en> = {
   "poll.end.week": "Ezinsukwini ezingu-7",
   "poll.endsAt": "{choice} · Kuyavalwa {when}",
   "poll.closed": "Ukuvota kuvaliwe",
-  "poll.closes": "Closes {when}", // en
-  "poll.quiz": "Quiz", // en
-  "poll.hiddenVoters": "Votes are anonymous", // en
-  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
-  "poll.viewResults": "View results", // en
-  "poll.addedBy": "added by {name}", // en
-  "poll.addYours": "Your option", // en
-  "poll.optionExists": "That option is already in the poll", // en
-  "poll.why": "Why:", // en
-  "poll.answerToSee": "Answer to see the results", // en
-  "poll.rightAnswer": "Right answer", // en
-  "poll.quizMode": "Quiz", // en
-  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
-  "poll.pickRight": "Mark {option} as the right answer", // en
-  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
-  "poll.explain": "Why it’s right (optional)", // en
-  "poll.hideVoters": "Hide who voted", // en
-  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
-  "poll.letAdd": "Let people add options", // en
+  "poll.closes": "Ivaleka {when}",
+  "poll.quiz": "Ikhwizi",
+  "poll.hiddenVoters": "Amavoti awaziwa ukuthi ngawabani",
+  "poll.hiddenNote": "Le nhlolovo ayibonisi ukuthi ngubani ovotile, ngisho nakulowo owayenze.",
+  "poll.viewResults": "Buka imiphumela",
+  "poll.addedBy": "kwengezwe ngu-{name}",
+  "poll.addYours": "Inketho yakho",
+  "poll.optionExists": "Leyo nketho isivele isenhlolovweni",
+  "poll.why": "Kungani:",
+  "poll.answerToSee": "Phendula ukuze ubone imiphumela",
+  "poll.rightAnswer": "Impendulo efanele",
+  "poll.quizMode": "Ikhwizi",
+  "poll.quizModeNote": "Khetha impendulo efanele. Abantu bayibona uma sebephendulile, futhi abakwazi ukushintsha impendulo yabo.",
+  "poll.pickRight": "Maka {option} njengempendulo efanele",
+  "poll.pickRightFirst": "Thinta indingilizi eduze kwempendulo efanele",
+  "poll.explain": "Kungani ifanele (ayidingekile)",
+  "poll.hideVoters": "Fihla ukuthi ngubani ovotile",
+  "poll.hideVotersNote": "Wonke umuntu ubona ukuthi bangaki abavotele inketho ngayinye, kodwa hhayi ukuthi ngobani.",
+  "poll.letAdd": "Vumela abantu bengeze izinketho",
   "keyChanged": "Inombolo yokuphepha ka-{name} ishintshile. Thepha ukuze uyihlole.",
-  "pdf.copyText": "Copy text", // en
-  "pdf.textCopied": "Text copied", // en
-  "pdf.copyFailed": "Couldn’t copy the text", // en
-  "pdf.find.open": "Find in document", // en
-  "pdf.find.label": "Find in document", // en
-  "pdf.find.placeholder": "Find in document", // en
-  "pdf.find.close": "Close find", // en
-  "pdf.find.next": "Next match", // en
-  "pdf.find.previous": "Previous match", // en
-  "pdf.find.count": "{n} of {count}", // en
-  "pdf.find.countMore": "{n} of {count}+", // en
-  "pdf.find.none": "No matches", // en
-  "pdf.find.searching": "Searching…", // en
-  "pdf.pages.show": "Pages", // en
-  "pdf.pages.page": "Page {n}", // en
-  "pdf.pages.hits_one": "Page {n}, {count} match", // en
-  "pdf.pages.hits_other": "Page {n}, {count} matches", // en
-  "linkCheck.title": "Check this link first", // en
-  "linkCheck.lookalike": "It uses {brand}’s name, but it goes to {host}, which isn’t a {brand} website. Scam links often borrow a bank’s or an app’s name.", // en
-  "linkCheck.letters": "Its address uses letters from another alphabet that look like ours. It’s a common trick to pass for a website you know.", // en
-  "linkCheck.number": "It goes to a bare number instead of a website’s name, which real banks and shops don’t use.", // en
-  "linkCheck.short": "It’s a shortened link, so you can’t see where it goes until it opens.", // en
-  "linkCheck.app": "It downloads an app file. An app from a message can take over your phone.", // en
-  "linkCheck.note": "Parley checks links on your phone. Nothing about this link was sent anywhere.", // en
-  "linkCheck.open": "Open anyway", // en
-  "linkCheck.cancel": "Don’t open", // en
-  "mention.tag_one": "Tag · {count} person", // en
-  "mention.tag_other": "Tag · {count} people", // en
-  "voice.transcribe": "Transcribe", // en
-  "voice.transcriptHere": "Transcript, written down on this device", // en
-  "voice.transcribing": "Writing it down…", // en
-  "voice.transcribingPercent": "Writing it down… {percent}", // en
-  "voice.gettingReady": "Getting {language} ready on this device…", // en
-  "voice.gettingReadyPhone": "Getting {language} ready on this phone…", // en
-  "voice.readyLater": "{language} is downloading to this phone. Try again in a little while.", // en
-  "voice.cantPhone": "This phone can’t write down voice messages yet", // en
-  "voice.cantBrowser": "This browser can’t write down voice messages yet", // en
-  "voice.cantLanguage": "This device can’t write down {language} yet", // en
-  "voice.cantLanguagePhone": "This phone can’t write down {language} yet", // en
-  "voice.noWords": "No words were heard in this voice message.", // en
-  "voice.tooLong": "This voice message is too long to write down on this phone.", // en
-  "voice.needsMicrophone": "Android lets Parley write down voice messages only with the microphone permission.", // en
-  "voice.transcribeFailed": "This voice message couldn’t be written down. Try again in a moment.", // en
-  "forward.viralOff": "In this group, only admins can share messages forwarded many times", // en
-  "forward.viralOffShort": "Only admins can share this here", // en
-  "preview.product": "Item", // en
-  "preview.productNamed": "Item · {name}", // en
+  "preview.product": "Umkhiqizo",
+  "preview.productNamed": "Umkhiqizo · {name}",
   "business.headerLine": "{category} · {seen}", // en
-  "business.greetingNote": "From {name}’s business profile, shown by your app. It isn’t a message, so nothing in your chat changes.", // en
-  "business.awayTitle": "{name} is away", // en
-  "business.awayHide": "Hide", // en
-  "business.asking": "Asking about", // en
-  "business.product.view": "View", // en
-  "business.quick.list": "Quick replies", // en
-  "business.quick.manage": "Manage", // en
-  "business.attach": "Catalogue", // en
-  "business.sendTitle": "Send an item", // en
-  "business.sendEmpty": "Your catalogue is empty. Add items in Settings, under Business tools.", // en
-  "business.sendOpen": "Open Business tools", // en
-  "business.sendFailed": "Your catalogue didn’t load. Try again.", // en
+  "business.greetingNote": "Kusuka kuphrofayela yebhizinisi ka-{name}, ekhonjiswa yi-app yakho. Akuwona umlayezo, ngakho akukho okushintsha engxoxweni yakho.",
+  "business.awayTitle": "{name} akekho",
+  "business.awayHide": "Fihla",
+  "business.asking": "Ubuza mayelana nalokhu",
+  "business.product.view": "Buka",
+  "business.quick.list": "Izimpendulo ezisheshayo",
+  "business.quick.manage": "Phatha",
+  "business.attach": "Ikhathalogi",
+  "business.sendTitle": "Thumela umkhiqizo",
+  "business.sendEmpty": "Ikhathalogi yakho ayinalutho. Engeza imikhiqizo ezilungiselelweni, ngaphansi kwamathuluzi ebhizinisi.",
+  "business.sendOpen": "Vula Amathuluzi ebhizinisi",
+  "business.sendFailed": "Ikhathalogi yakho ayilayishekanga. Zama futhi.",
 };

@@ -67,8 +67,8 @@ export const rw: Translation<typeof en> = {
   "admin.onlyAdmins": "Abayobozi gusa",
   "admin.note": "Abayobozi bashobora gukora ibi byose igihe cyose. Impinduka zigaragara mu itsinda ku bantu bose.",
   "admin.tags": "Shyiraho ibirango by’abanyamuryango",
-  "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
+  "admin.viral": "Sangiza ubutumwa bwoherejwe ukundi inshuro nyinshi",
+  "admin.viralText": "Ubutumwa bw’iminyururu n’ibihuha akenshi buza buranditseho “Byoherejwe ukundi inshuro nyinshi”. Iyo uhisemo Abayobozi gusa, abandi banyamuryango ntibashobora kubwohereza muri iri tsinda.",
   "admin.tagsText": "Bose: buri munyamuryango yishyiriraho ikirango cye, kandi abayobozi bashobora gushyiriraho icya buri wese. Abayobozi gusa: abayobozi gusa ni bo bashyiraho ibirango.",
   "tags.yours": "Ikirango cyawe cy’umunyamuryango",
   "tags.addHint": "Ikirango kigufi iruhande rw’izina ryawe hano, nka “Umubitsi”",

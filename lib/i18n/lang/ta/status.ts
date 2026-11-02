@@ -24,7 +24,7 @@ export const ta: Translation<typeof en> = {
   "newUpdate": "புதிய புதுப்பிப்பு",
   "tile.photo": "படப் புதுப்பிப்பு",
   "tile.video": "வீடியோ புதுப்பிப்பு",
-  "tile.label": "{name}: {what}",
+  "tile.label": "{name}: {what}", // en
   "tile.labelMany_one": "{name}: {what}, {count} புதுப்பிப்பு",
   "tile.labelMany_other": "{name}: {what}, {count} புதுப்பிப்புகள்",
   "tile.more": "{name} க்கான மேலும்",
@@ -72,7 +72,7 @@ export const ta: Translation<typeof en> = {
   "story.views_other": "{count} பார்வைகள்",
   "story.reactions_one": "{count} எதிர்வினை",
   "story.reactions_other": "{count} எதிர்வினைகள்",
-  "story.viewsAndReactions": "{views}, {reactions}",
+  "story.viewsAndReactions": "{views}, {reactions}", // en
   "story.quick": "விரைவு எதிர்வினைகள்",
   "story.reactWith": "{emoji} மூலம் எதிர்வினையளி",
   "story.moreReactions": "மேலும் எதிர்வினைகள்",
@@ -123,7 +123,7 @@ export const ta: Translation<typeof en> = {
   "mine.retryLabel": "என் நிலை: ஒரு புதுப்பிப்பு அனுப்பப்படவில்லை. மீண்டும் முயற்சி செய்",
   "mine.discard": "அனுப்பப்படாத புதுப்பிப்பை நிராகரி",
   "time.justNow": "இப்போதுதான்",
-  "time.dayAt": "{day}, {time}",
+  "time.dayAt": "{day}, {time}", // en
   "compose.close": "பகிராமல் மூடு",
   "compose.emoji": "எமோஜி",
   "compose.font": "எழுத்துரு: {name}",
@@ -246,75 +246,75 @@ export const ta: Translation<typeof en> = {
   "music.part": "பாடலில் ஒலிக்கும் பகுதி",
   "music.dragNote": "ஒலிக்க வேண்டிய 15 வினாடிகளைத் தேர்ந்தெடுக்க பாடலின் மேல் இழுங்கள்.",
   "music.another": "வேறொன்றைத் தேர்ந்தெடு",
-  "close.title": "Close friends", // en
-  "close.empty": "Choose who gets your close friends updates", // en
-  "close.edit": "Edit your close friends", // en
-  "close.editShort": "Edit", // en
-  "close.note": "When you share an update you can send it to your close friends only. They see a green ring on it, and nobody else gets it, whatever your status privacy says.", // en
-  "close.saved": "Close friends: {who}", // en
-  "close.cleared": "Your close friends list is empty", // en
-  "close.none": "No close friends yet", // en
-  "close.count_one": "{count} close friend", // en
-  "close.count_other": "{count} close friends", // en
-  "tile.closeLabel": "{label}, for close friends", // en
-  "share.whoTitle": "Who gets this update", // en
-  "share.rule": "My status privacy", // en
-  "share.note": "A close friends update goes only to the people on your list, even if your status privacy changes later, and shows a green ring.", // en
-  "schedule.button": "Schedule", // en
-  "schedule.set": "Shares {when}. Change the time", // en
+  "close.title": "நெருங்கிய நண்பர்கள்",
+  "close.empty": "உங்கள் நெருங்கிய நண்பர்களுக்கான புதுப்பிப்புகளை யார் பெறுவார்கள் எனத் தேர்ந்தெடுங்கள்",
+  "close.edit": "உங்கள் நெருங்கிய நண்பர்களைத் திருத்து",
+  "close.editShort": "திருத்து",
+  "close.note": "புதுப்பிப்பைப் பகிரும்போது அதை நெருங்கிய நண்பர்களுக்கு மட்டும் அனுப்பலாம். அவர்களுக்கு அதில் பச்சை வளையம் தெரியும்; உங்கள் நிலை தனியுரிமை எதுவாக இருந்தாலும் வேறு யாருக்கும் அது கிடைக்காது.",
+  "close.saved": "நெருங்கிய நண்பர்கள்: {who}",
+  "close.cleared": "உங்கள் நெருங்கிய நண்பர்கள் பட்டியல் காலியாக உள்ளது",
+  "close.none": "இன்னும் நெருங்கிய நண்பர்கள் இல்லை",
+  "close.count_one": "{count} நெருங்கிய நண்பர்",
+  "close.count_other": "{count} நெருங்கிய நண்பர்கள்",
+  "tile.closeLabel": "{label}, நெருங்கிய நண்பர்களுக்கு",
+  "share.whoTitle": "இந்தப் புதுப்பிப்பை யார் பெறுவார்கள்",
+  "share.rule": "என் நிலை தனியுரிமை",
+  "share.note": "நெருங்கிய நண்பர்கள் புதுப்பிப்பு உங்கள் பட்டியலில் உள்ளவர்களுக்கு மட்டுமே செல்லும், பிறகு உங்கள் நிலை தனியுரிமை மாறினாலும் அப்படியே; அதில் பச்சை வளையம் தெரியும்.",
+  "schedule.button": "திட்டமிடு",
+  "schedule.set": "{when} பகிரப்படும். நேரத்தை மாற்று",
   "schedule.shortWhen": "{day} {time}", // en
-  "schedule.clear": "Share now instead", // en
-  "schedule.title": "Schedule update", // en
-  "schedule.note": "The update is sealed on this device now, so Parley holds it without being able to read it. It’s shared at this time and lasts 24 hours from then. You can change or cancel it from My status.", // en
-  "schedule.confirm": "Schedule for {when}", // en
-  "schedule.shareLater": "Schedule update", // en
-  "schedule.booked": "Update scheduled for {when}", // en
-  "scheduled.title": "Scheduled", // en
-  "scheduled.hidden": "Scheduled on another device", // en
-  "scheduled.label": "Scheduled update: {what}, shares {when}", // en
-  "scheduled.closeLine": "Close friends · {what}", // en
-  "scheduled.edit": "Change the scheduled update", // en
-  "scheduled.cancel": "Cancel the scheduled update", // en
-  "scheduled.editTitle": "Scheduled update", // en
-  "scheduled.editNote": "It’s shared at the new time and lasts 24 hours from then.", // en
-  "scheduled.save": "Save for {when}", // en
-  "scheduled.shareNow": "Share now", // en
-  "scheduled.cancelShort": "Cancel it", // en
-  "scheduled.moved": "Update now shares {when}", // en
-  "scheduled.sharedNow": "Update shared", // en
-  "scheduled.cancelTitle": "Cancel this scheduled update?", // en
-  "scheduled.cancelBody": "It won’t be shared. Its photo or video is deleted from Parley’s server, and nobody it mentions gets a note.", // en
-  "scheduled.keep": "Keep it", // en
-  "scheduled.cancelConfirm": "Cancel update", // en
-  "scheduled.cancelled": "Scheduled update cancelled", // en
-  "scheduled.mentionNote": "Mention in your scheduled update", // en
-  "archive.title": "Archive", // en
-  "archive.open_one": "Archive, {count} update kept on this device", // en
-  "archive.open_other": "Archive, {count} updates kept on this device", // en
-  "archive.rowSub_one": "{count} update kept on this device", // en
-  "archive.rowSub_other": "{count} updates kept on this device", // en
-  "archive.onlyHere": "On this device only", // en
-  "archive.settings": "Archive settings", // en
-  "archive.offTitle": "The archive is off on this device", // en
-  "archive.offText": "New updates aren’t kept here. Turn on “Keep my updates in the archive on this device” to keep them.", // en
-  "archive.emptyTitle": "Nothing in your archive yet", // en
-  "archive.emptyText": "Your updates are kept here after they leave your status, on this device only.", // en
-  "archive.count_one": "{count} update", // en
-  "archive.count_other": "{count} updates", // en
+  "schedule.clear": "இதற்குப் பதிலாக இப்போதே பகிர்",
+  "schedule.title": "புதுப்பிப்பைத் திட்டமிடு",
+  "schedule.note": "புதுப்பிப்பு இப்போதே இந்தச் சாதனத்தில் பூட்டப்படுகிறது, அதனால் Parley அதைப் படிக்க முடியாமலேயே வைத்திருக்கும். இந்த நேரத்தில் அது பகிரப்படும், அன்றிலிருந்து 24 மணி நேரம் இருக்கும். என் நிலையிலிருந்து அதை மாற்றலாம் அல்லது ரத்துசெய்யலாம்.",
+  "schedule.confirm": "{when} க்குத் திட்டமிடு",
+  "schedule.shareLater": "புதுப்பிப்பைத் திட்டமிடு",
+  "schedule.booked": "புதுப்பிப்பு {when} க்குத் திட்டமிடப்பட்டது",
+  "scheduled.title": "திட்டமிடப்பட்டவை",
+  "scheduled.hidden": "வேறொரு சாதனத்தில் திட்டமிடப்பட்டது",
+  "scheduled.label": "திட்டமிடப்பட்ட புதுப்பிப்பு: {what}, {when} பகிரப்படும்",
+  "scheduled.closeLine": "நெருங்கிய நண்பர்கள் · {what}",
+  "scheduled.edit": "திட்டமிடப்பட்ட புதுப்பிப்பை மாற்று",
+  "scheduled.cancel": "திட்டமிடப்பட்ட புதுப்பிப்பை ரத்துசெய்",
+  "scheduled.editTitle": "திட்டமிடப்பட்ட புதுப்பிப்பு",
+  "scheduled.editNote": "புதிய நேரத்தில் பகிரப்படும், அன்றிலிருந்து 24 மணி நேரம் இருக்கும்.",
+  "scheduled.save": "{when} க்குச் சேமி",
+  "scheduled.shareNow": "இப்போதே பகிர்",
+  "scheduled.cancelShort": "ரத்துசெய்",
+  "scheduled.moved": "புதுப்பிப்பு இப்போது {when} பகிரப்படும்",
+  "scheduled.sharedNow": "புதுப்பிப்பு பகிரப்பட்டது",
+  "scheduled.cancelTitle": "இந்தத் திட்டமிடப்பட்ட புதுப்பிப்பை ரத்துசெய்யவா?",
+  "scheduled.cancelBody": "அது பகிரப்படாது. அதன் படம் அல்லது வீடியோ Parley சர்வரிலிருந்து நீக்கப்படும், அது குறிப்பிடும் யாருக்கும் தகவல் செல்லாது.",
+  "scheduled.keep": "வைத்திரு",
+  "scheduled.cancelConfirm": "புதுப்பிப்பை ரத்துசெய்",
+  "scheduled.cancelled": "திட்டமிடப்பட்ட புதுப்பிப்பு ரத்துசெய்யப்பட்டது",
+  "scheduled.mentionNote": "திட்டமிடப்பட்ட உங்கள் புதுப்பிப்பில் குறிப்பிடு",
+  "archive.title": "காப்பகம்",
+  "archive.open_one": "காப்பகம், இந்தச் சாதனத்தில் {count} புதுப்பிப்பு வைக்கப்பட்டுள்ளது",
+  "archive.open_other": "காப்பகம், இந்தச் சாதனத்தில் {count} புதுப்பிப்புகள் வைக்கப்பட்டுள்ளன",
+  "archive.rowSub_one": "இந்தச் சாதனத்தில் {count} புதுப்பிப்பு வைக்கப்பட்டுள்ளது",
+  "archive.rowSub_other": "இந்தச் சாதனத்தில் {count} புதுப்பிப்புகள் வைக்கப்பட்டுள்ளன",
+  "archive.onlyHere": "இந்தச் சாதனத்தில் மட்டும்",
+  "archive.settings": "காப்பக அமைப்புகள்",
+  "archive.offTitle": "இந்தச் சாதனத்தில் காப்பகம் நிறுத்தப்பட்டுள்ளது",
+  "archive.offText": "புதிய புதுப்பிப்புகள் இங்கே வைக்கப்படாது. அவற்றை வைத்திருக்க “இந்தச் சாதனத்தில் என் புதுப்பிப்புகளைக் காப்பகத்தில் வை” என்பதை இயக்குங்கள்.",
+  "archive.emptyTitle": "உங்கள் காப்பகத்தில் இன்னும் எதுவும் இல்லை",
+  "archive.emptyText": "உங்கள் புதுப்பிப்புகள் உங்கள் நிலையிலிருந்து நீங்கிய பிறகு இந்தச் சாதனத்தில் மட்டும் இங்கே வைக்கப்படும்.",
+  "archive.count_one": "{count} புதுப்பிப்பு",
+  "archive.count_other": "{count} புதுப்பிப்புகள்",
   "archive.tile": "{what}, {date}", // en
-  "archive.liveLabel": "{label}, still on your status", // en
-  "archive.viewer": "Archived update", // en
-  "archive.shareAgain": "Share again", // en
-  "archive.delete": "Delete from archive", // en
-  "archive.deleteTitle": "Delete from the archive?", // en
-  "archive.deleteBody": "It’s deleted from this device. If it’s still on your status, it stays there until it expires.", // en
-  "archive.gone": "That update isn’t in the archive on this device any more.", // en
-  "archive.setting": "Keep my updates in the archive on this device", // en
-  "archive.settingNote": "Your updates are kept on this device only, never on Parley’s server, so you can see them and share them again after they expire. Up to your latest {max}. Signing out of this browser clears them.", // en
-  "archive.clear": "Clear the archive on this device", // en
-  "archive.clearTitle": "Clear the archive?", // en
-  "archive.clearBody_one": "{count} update kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearBody_other": "{count} updates kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearConfirm": "Clear", // en
-  "archive.cleared": "Archive cleared", // en
+  "archive.liveLabel": "{label}, இன்னும் உங்கள் நிலையில் உள்ளது",
+  "archive.viewer": "காப்பகப்படுத்திய புதுப்பிப்பு",
+  "archive.shareAgain": "மீண்டும் பகிர்",
+  "archive.delete": "காப்பகத்திலிருந்து நீக்கு",
+  "archive.deleteTitle": "காப்பகத்திலிருந்து நீக்கவா?",
+  "archive.deleteBody": "இது இந்தச் சாதனத்திலிருந்து நீக்கப்படும். இது இன்னும் உங்கள் நிலையில் இருந்தால், காலாவதியாகும் வரை அங்கேயே இருக்கும்.",
+  "archive.gone": "அந்தப் புதுப்பிப்பு இந்தச் சாதனத்தின் காப்பகத்தில் இனி இல்லை.",
+  "archive.setting": "இந்தச் சாதனத்தில் என் புதுப்பிப்புகளைக் காப்பகத்தில் வை",
+  "archive.settingNote": "உங்கள் புதுப்பிப்புகள் இந்தச் சாதனத்தில் மட்டுமே வைக்கப்படும், Parley சர்வரில் ஒருபோதும் இல்லை, அதனால் அவை காலாவதியான பிறகும் அவற்றைப் பார்க்கவும் மீண்டும் பகிரவும் முடியும். சமீபத்திய {max} வரை. இந்த உலாவியிலிருந்து வெளியேறினால் அவை அழிந்துவிடும்.",
+  "archive.clear": "இந்தச் சாதனத்தில் காப்பகத்தை அழி",
+  "archive.clearTitle": "காப்பகத்தை அழிக்கவா?",
+  "archive.clearBody_one": "இந்தச் சாதனத்தில் வைக்கப்பட்டுள்ள {count} புதுப்பிப்பு நீக்கப்படும். உங்கள் நிலை மாறாது.",
+  "archive.clearBody_other": "இந்தச் சாதனத்தில் வைக்கப்பட்டுள்ள {count} புதுப்பிப்புகள் நீக்கப்படும். உங்கள் நிலை மாறாது.",
+  "archive.clearConfirm": "அழி",
+  "archive.cleared": "காப்பகம் அழிக்கப்பட்டது",
 };

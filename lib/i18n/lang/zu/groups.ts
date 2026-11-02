@@ -67,8 +67,8 @@ export const zu: Translation<typeof en> = {
   "admin.onlyAdmins": "Abaphathi kuphela",
   "admin.note": "Abaphathi bangakwenza konke lokhu njalo. Izinguquko zibonakala eqenjini kubo bonke.",
   "admin.tags": "Setha amalebula amalungu",
-  "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
+  "admin.viral": "Yabelana ngemilayezo edluliselwe izikhathi eziningi",
+  "admin.viralText": "Imilayezo yamaketanga namahemuhemu ivame ukufika ihlotshiswe ngokuthi “Kudluliselwe izikhathi eziningi”. Uma ukhetha Abaphathi kuphela, amanye amalungu awakwazi ukuyidlulisela kuleli qembu.",
   "admin.tagsText": "Wonke umuntu: ilungu ngalinye lisetha ilebula lalo, futhi abaphathi bangasetha elanoma ubani. Abaphathi kuphela: abaphathi kuphela abasetha amalebula.",
   "tags.yours": "Ilebula lakho lelungu",
   "tags.addHint": "Ilebula elifushane eduze negama lakho lapha, njengokuthi “Umgcini-mali”",

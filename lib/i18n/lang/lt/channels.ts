@@ -80,106 +80,116 @@ export const lt: Translation<typeof en> = {
   "post.views_other": "Matė {count} sekėjų",
   "post.views_few": "Matė {count} sekėjai",
   "post.views_many": "Matė {count} sekėjo",
-  "pollPreview": "Poll: {question}", // en
-  "feed.adminTag": "You’re an admin", // en
-  "post.comment": "Comment", // en
-  "post.comments_one": "{count} comment", // en
-  "post.comments_other": "{count} comments", // en
-  "composer.add": "Add a picture or a poll", // en
-  "composer.addPoll": "Add a poll", // en
-  "composer.editPoll": "Edit poll", // en
-  "composer.removePoll": "Remove poll", // en
-  "composer.pollOptions_one": "{count} option", // en
-  "composer.pollOptions_other": "{count} options", // en
-  "composer.schedule": "Schedule post", // en
-  "poll.voters_one": "{count} person voted", // en
-  "poll.voters_other": "{count} people voted", // en
-  "poll.voteToSee": "Vote to see the results", // en
-  "poll.totalsOnly": "Results show totals. Nobody sees who voted.", // en
-  "poll.sameOption": "Two options are the same. Change one of them.", // en
-  "poll.endsNote": "Counted from when the post goes out.", // en
-  "poll.privacy": "Votes are anonymous: the owner and admins see how many picked each option, never who. Like the rest of a channel, votes aren’t end-to-end encrypted.", // en
-  "poll.attach": "Add to post", // en
-  "poll.update": "Update poll", // en
-  "comments.title": "Comments", // en
-  "comments.placeholder": "Write a comment", // en
-  "comments.send": "Send comment", // en
-  "comments.you": "You", // en
-  "comments.ownerTag": "Owner", // en
-  "comments.adminTag": "Admin", // en
-  "comments.options": "Comment options", // en
-  "comments.report": "Report comment", // en
-  "comments.emptyTitle": "No comments yet", // en
-  "comments.emptyText": "Be the first to say something about this post.", // en
-  "comments.deleteTitle": "Delete this comment?", // en
-  "comments.deleteOwnText": "It’s removed for everyone who follows this channel.", // en
-  "comments.deleteText": "{name}’s comment is removed for everyone who follows this channel.", // en
-  "comments.deleted": "Comment deleted", // en
-  "comments.reportTitle": "Report this comment?", // en
-  "comments.reportText": "Your report goes to the Parley team to review, with the comment’s words. Its author isn’t told who sent it.", // en
-  "scheduled.title": "Scheduled", // en
-  "scheduled.sheetTitle": "Schedule post", // en
-  "scheduled.editTitle": "Edit scheduled post", // en
-  "scheduled.today": "Today", // en
-  "scheduled.tomorrow": "Tomorrow", // en
-  "scheduled.goesAt": "Posts {when}", // en
-  "scheduled.options": "Scheduled post options", // en
-  "scheduled.edit": "Edit", // en
-  "scheduled.postNow": "Post now", // en
-  "scheduled.cancel": "Cancel post", // en
-  "scheduled.all": "Show all {n}", // en
-  "scheduled.fewer": "Show fewer", // en
-  "scheduled.cancelTitle": "Cancel this scheduled post?", // en
-  "scheduled.cancelText": "It won’t be posted, and a picture attached to it is deleted.", // en
-  "scheduled.cancelConfirm": "Cancel post", // en
-  "scheduled.words": "Words of the post", // en
-  "scheduled.keeps": "Its picture or poll stays as it was scheduled.", // en
-  "scheduled.note": "Parley posts it at the time you choose, even if you’ve closed the app. Followers see it then, not before.", // en
-  "scheduled.saveAt": "Save for {when}", // en
-  "scheduled.booked": "Scheduled for {when}", // en
-  "scheduled.saved": "Scheduled post updated", // en
-  "scheduled.posted": "Posted", // en
-  "scheduled.cancelled": "Scheduled post cancelled", // en
-  "info.title": "Channel info", // en
-  "info.summary": "Channel · {followers}", // en
-  "info.insightsText": "Followers, views and most seen posts", // en
-  "info.comments": "Comments", // en
-  "info.allowComments": "Allow comments", // en
-  "info.commentsNote": "Followers can comment on every post. You and your admins can delete any comment. Turned off, comments are hidden, not deleted.", // en
-  "info.commentsOn": "Comments are on", // en
-  "info.commentsOffDone": "Comments are off", // en
-  "info.admins": "Admins", // en
-  "info.adminsNote": "Admins can post, schedule posts, delete comments and see insights. A channel can have up to {max}.", // en
-  "info.addAdmin": "Add admin", // en
-  "info.removeAdmin": "Remove {name} as admin", // en
-  "info.removeTitle": "Remove {name} as admin?", // en
-  "info.removeText": "They keep following the channel, but can no longer post, delete comments or see insights. Posts they scheduled won’t go out.", // en
-  "info.remove": "Remove", // en
-  "info.adminAdded": "{name} is now an admin", // en
-  "info.adminRemoved": "{name} is no longer an admin", // en
-  "info.searchFollowers": "Search followers", // en
-  "info.noFollowers": "Nobody else follows this channel yet.", // en
-  "info.noFollowerMatch": "No followers match that.", // en
-  "info.privacy": "A channel’s posts, comments and votes are kept on Parley’s servers so its followers can read them. Unlike your chats, they aren’t end-to-end encrypted.", // en
-  "insights.title": "Insights", // en
-  "insights.span": "Time span", // en
-  "insights.week": "7 days", // en
-  "insights.month": "30 days", // en
-  "insights.lastWeek": "Last 7 days", // en
-  "insights.lastMonth": "Last 30 days", // en
-  "insights.followers": "Followers", // en
-  "insights.changeWeek": "{change} in the last 7 days", // en
-  "insights.changeMonth": "{change} in the last 30 days", // en
-  "insights.views": "Views", // en
-  "insights.reactions": "Reactions", // en
-  "insights.comments": "Comments", // en
-  "insights.daily": "Views per day", // en
-  "insights.today": "Today", // en
-  "insights.dayViews_one": "{day}: {count} view", // en
-  "insights.dayViews_other": "{day}: {count} views", // en
-  "insights.spanViews_one": "{count} view", // en
-  "insights.spanViews_other": "{count} views", // en
-  "insights.top": "Most seen posts, last 30 days", // en
-  "insights.noPosts": "Nothing has been posted in the last 30 days.", // en
-  "insights.note": "Views count each follower once per post; your own visits and your admins’ aren’t counted. The numbers start from when Parley began keeping them.", // en
+  "pollPreview": "Apklausa: {question}",
+  "feed.adminTag": "Esate administratorius",
+  "post.comment": "Komentuoti",
+  "post.comments_one": "{count} komentaras",
+  "post.comments_other": "{count} komentarų",
+  "post.comments_few": "{count} komentarai",
+  "post.comments_many": "{count} komentaro",
+  "composer.add": "Pridėti paveikslėlį arba apklausą",
+  "composer.addPoll": "Pridėti apklausą",
+  "composer.editPoll": "Redaguoti apklausą",
+  "composer.removePoll": "Pašalinti apklausą",
+  "composer.pollOptions_one": "{count} variantas",
+  "composer.pollOptions_other": "{count} variantų",
+  "composer.pollOptions_few": "{count} variantai",
+  "composer.pollOptions_many": "{count} varianto",
+  "composer.schedule": "Suplanuoti įrašą",
+  "poll.voters_one": "Balsavo {count} žmogus",
+  "poll.voters_other": "Balsavo {count} žmonių",
+  "poll.voters_few": "Balsavo {count} žmonės",
+  "poll.voters_many": "Balsavo {count} žmogaus",
+  "poll.voteToSee": "Balsuokite, kad pamatytumėte rezultatus",
+  "poll.totalsOnly": "Rezultatuose rodomos sumos. Niekas nemato, kas balsavo.",
+  "poll.sameOption": "Du variantai vienodi. Pakeiskite vieną iš jų.",
+  "poll.endsNote": "Skaičiuojama nuo įrašo paskelbimo.",
+  "poll.privacy": "Balsai anoniminiai: savininkas ir administratoriai mato, kiek žmonių pasirinko kiekvieną variantą, bet niekada nemato, kas. Kaip ir kitas kanalo turinys, balsai nėra šifruojami nuo galo iki galo.",
+  "poll.attach": "Pridėti prie įrašo",
+  "poll.update": "Atnaujinti apklausą",
+  "comments.title": "Komentarai",
+  "comments.placeholder": "Parašykite komentarą",
+  "comments.send": "Siųsti komentarą",
+  "comments.you": "Jūs",
+  "comments.ownerTag": "Savininkas",
+  "comments.adminTag": "Administratorius",
+  "comments.options": "Komentaro parinktys",
+  "comments.report": "Pranešti apie komentarą",
+  "comments.emptyTitle": "Komentarų dar nėra",
+  "comments.emptyText": "Būkite pirmas, kuris ką nors pasakys apie šį įrašą.",
+  "comments.deleteTitle": "Ištrinti šį komentarą?",
+  "comments.deleteOwnText": "Jis pašalinamas visiems, kurie seka šį kanalą.",
+  "comments.deleteText": "Vartotojo {name} komentaras pašalinamas visiems, kurie seka šį kanalą.",
+  "comments.deleted": "Komentaras ištrintas",
+  "comments.reportTitle": "Pranešti apie šį komentarą?",
+  "comments.reportText": "Jūsų pranešimas pateikiamas Parley komandai peržiūrėti kartu su komentaro tekstu. Autoriui nesakoma, kas jį išsiuntė.",
+  "scheduled.title": "Suplanuota",
+  "scheduled.sheetTitle": "Suplanuoti įrašą",
+  "scheduled.editTitle": "Redaguoti suplanuotą įrašą",
+  "scheduled.today": "Šiandien",
+  "scheduled.tomorrow": "Rytoj",
+  "scheduled.goesAt": "Bus paskelbta {when}",
+  "scheduled.options": "Suplanuoto įrašo parinktys",
+  "scheduled.edit": "Redaguoti",
+  "scheduled.postNow": "Skelbti dabar",
+  "scheduled.cancel": "Atšaukti įrašą",
+  "scheduled.all": "Rodyti visus ({n})",
+  "scheduled.fewer": "Rodyti mažiau",
+  "scheduled.cancelTitle": "Atšaukti šį suplanuotą įrašą?",
+  "scheduled.cancelText": "Jis nebus paskelbtas, o prie jo pridėtas paveikslėlis bus ištrintas.",
+  "scheduled.cancelConfirm": "Atšaukti įrašą",
+  "scheduled.words": "Įrašo tekstas",
+  "scheduled.keeps": "Jo paveikslėlis ar apklausa išlieka tokia, kokia buvo suplanuota.",
+  "scheduled.note": "Parley paskelbs jį jūsų pasirinktu laiku, net jei uždarysite programėlę. Sekėjai jį pamatys tik tada.",
+  "scheduled.saveAt": "Išsaugoti {when}",
+  "scheduled.booked": "Suplanuota {when}",
+  "scheduled.saved": "Suplanuotas įrašas atnaujintas",
+  "scheduled.posted": "Paskelbta",
+  "scheduled.cancelled": "Suplanuotas įrašas atšauktas",
+  "info.title": "Kanalo informacija",
+  "info.summary": "Kanalas · {followers}",
+  "info.insightsText": "Sekėjai, peržiūros ir daugiausia peržiūrėti įrašai",
+  "info.comments": "Komentarai",
+  "info.allowComments": "Leisti komentarus",
+  "info.commentsNote": "Sekėjai gali komentuoti kiekvieną įrašą. Jūs ir jūsų administratoriai galite ištrinti bet kurį komentarą. Išjungus komentarai paslepiami, bet neištrinami.",
+  "info.commentsOn": "Komentarai įjungti",
+  "info.commentsOffDone": "Komentarai išjungti",
+  "info.admins": "Administratoriai",
+  "info.adminsNote": "Administratoriai gali skelbti, planuoti įrašus, trinti komentarus ir matyti statistiką. Kanalas gali turėti iki {max}.",
+  "info.addAdmin": "Pridėti administratorių",
+  "info.removeAdmin": "Pašalinti {name} iš administratorių",
+  "info.removeTitle": "Pašalinti {name} iš administratorių?",
+  "info.removeText": "Jie ir toliau seks kanalą, bet nebegalės skelbti, trinti komentarų ar matyti statistikos. Jų suplanuoti įrašai nebus paskelbti.",
+  "info.remove": "Pašalinti",
+  "info.adminAdded": "{name} dabar yra administratorius",
+  "info.adminRemoved": "{name} nebėra administratorius",
+  "info.searchFollowers": "Ieškoti sekėjų",
+  "info.noFollowers": "Kol kas šio kanalo niekas daugiau neseka.",
+  "info.noFollowerMatch": "Nė vienas sekėjas neatitinka.",
+  "info.privacy": "Kanalo įrašai, komentarai ir balsai saugomi Parley serveriuose, kad sekėjai galėtų juos skaityti. Skirtingai nei jūsų pokalbiai, jie nėra šifruojami nuo galo iki galo.",
+  "insights.title": "Statistika",
+  "insights.span": "Laikotarpis",
+  "insights.week": "7 dienos",
+  "insights.month": "30 dienų",
+  "insights.lastWeek": "Paskutinės 7 dienos",
+  "insights.lastMonth": "Paskutinės 30 dienų",
+  "insights.followers": "Sekėjai",
+  "insights.changeWeek": "{change} per paskutines 7 dienas",
+  "insights.changeMonth": "{change} per paskutines 30 dienų",
+  "insights.views": "Peržiūros",
+  "insights.reactions": "Reakcijos",
+  "insights.comments": "Komentarai",
+  "insights.daily": "Peržiūros per dieną",
+  "insights.today": "Šiandien",
+  "insights.dayViews_one": "{day}: {count} peržiūra",
+  "insights.dayViews_other": "{day}: {count} peržiūrų",
+  "insights.dayViews_few": "{day}: {count} peržiūros",
+  "insights.dayViews_many": "{day}: {count} peržiūros",
+  "insights.spanViews_one": "{count} peržiūra",
+  "insights.spanViews_other": "{count} peržiūrų",
+  "insights.spanViews_few": "{count} peržiūros",
+  "insights.spanViews_many": "{count} peržiūros",
+  "insights.top": "Daugiausia peržiūrėti įrašai, paskutinės 30 dienų",
+  "insights.noPosts": "Per paskutines 30 dienų nieko nepaskelbta.",
+  "insights.note": "Peržiūros skaičiuojamos po vieną kiekvienam sekėjui kiekvienam įrašui; jūsų ir jūsų administratorių apsilankymai neskaičiuojami. Skaičiai pradedami skaičiuoti nuo to laiko, kai Parley pradėjo juos saugoti.",
 };

@@ -20,6 +20,7 @@ export const lv: Translation<typeof en> = {
   "playVideo": "Atskaņot video",
   "videoLength": "Video · {length}", // en
   "tapToLoad": "Pieskarieties, lai ielādētu",
+  "notContact": "Nav jūsu kontaktos",
   "loadPhoto": "Ielādēt fotoattēlu",
   "loadPhotos_one": "Ielādēt {count} fotoattēlu",
   "loadPhotos_other": "Ielādēt {count} fotoattēlus",
@@ -334,8 +335,7 @@ export const lv: Translation<typeof en> = {
   "scan.filter.color": "Krāsains",
   "scan.filter.gray": "Pelēktoņi",
   "scan.send": "Sūtīt",
+  "scan.reading": "Lasa tekstu…",
+  "scan.skipReading": "Izlaist teksta lasīšanu",
   "viewer.playMotion": "Atskaņot kustību",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

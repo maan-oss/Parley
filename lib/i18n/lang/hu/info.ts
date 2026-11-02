@@ -13,6 +13,13 @@ export const hu: Translation<typeof en> = {
   "memberAdmin": "{name}, adminisztrátor",
   "members_one": "{count} tag",
   "members_other": "{count} tag",
+  "membersSeeAll_one": "See all {count}", // en
+  "membersSeeAll_other": "See all {count}", // en
+  "membersSeeAllHint": "Search by name or username", // en
+  "membersSearch": "Search members", // en
+  "membersNoMatch": "No member matches “{query}”", // en
+  "membersFound_one": "{count} member found", // en
+  "membersFound_other": "{count} members found", // en
   "subtitle.group_one": "Csoport · {count} tag",
   "subtitle.group_other": "Csoport · {count} tag",
   "subtitle.channel_one": "Csatorna · {count} tag",
@@ -203,6 +210,11 @@ export const hu: Translation<typeof en> = {
   "translate.tipOne": "Egyetlen üzenet lefordításához nyomja meg és tartsa lenyomva, majd válassza a Fordítás lehetőséget.",
   "translate.tipOriginal": "A fordítás alatt koppintson az Eredeti megjelenítése gombra, hogy lássa a szavakat úgy, ahogy elküldték.",
   "translate.tipPrivacy": "A Parley fordítási szolgáltatása végzi a fordítást. Az eredményt csak Ön látja, saját üzenetei pedig úgy mennek ki, ahogy megírta.",
+  "translate.tipDevice": "Ha tudja, ezen az eszközön történik a fordítás, így a szöveg nem hagyja el. Az eredményt csak Ön látja, és a saját üzeneteit úgy küldjük el, ahogyan megírta őket.",
+  "translate.server": "A Parley szerverének használata",
+  "translate.serverOn": "Ha ez az eszköz nem tudja, a szöveg a Parley szerverére kerül, amely semmit nem őriz meg.",
+  "translate.serverOff": "Csak ez az eszköz fordít. Amit nem tud lefordítani, az változatlan marad.",
+  "translate.serverAsk": "A Parley megkérdezi, amikor ez az eszköz először nem tud lefordítani egy üzenetet.",
   "privacy.name": "Csevegési adatvédelem",
   "privacy.onShort": "Nincs exportálás, továbbítás vagy médiamentés",
   "privacy.offShort": "Az exportálás, továbbítás és médiamentés megakadályozása",
@@ -323,6 +335,19 @@ export const hu: Translation<typeof en> = {
   "notify.vibrateLong": "Hosszú",
   "notify.vibrateNone": "Ez az eszköz nem rezeg a Parley értesítéseire. A választás a telefonján továbbra is érvényes.",
   "notify.vibrateHint": "Az ebben a csevegésben érkező üzenet így rezeg, amíg a Parley nyitva van, az értesítései pedig ott, ahol a telefon engedi.",
+  "mediaDownload.title": "Média automatikus letöltése",
+  "mediaDownload.default": "Alapértelmezett",
+  "mediaDownload.always": "Mindig",
+  "mediaDownload.never": "Soha",
+  "mediaDownload.defaultSub": "A Beállításokban hálózatonként megadott listák szerint",
+  "mediaDownload.alwaysSub": "A fényképek, videók, hangok és dokumentumok bármely hálózaton maguktól betöltődnek",
+  "mediaDownload.alwaysGroupSub": "Minden maga betöltődik bármely hálózaton, itt mindenkitől, névjegyektől és másoktól is",
+  "mediaDownload.neverSub": "Minden megvárja, hogy rákoppintson",
+  "mediaDownload.rowDefault": "Alapértelmezett: a Beállítások szerint",
+  "mediaDownload.rowAlways": "Mindig: magától betöltődik",
+  "mediaDownload.rowNever": "Soha: koppintásra vár",
+  "mediaDownload.note": "A saját médiája mindig megjelenik. A 100 MB-nál nagyobb fájl mindig megvárja a koppintást.",
+  "mediaDownload.waitingNote": "Amíg el nem fogadja ezt a csevegést, a nem a névjegyei közé tartozó emberektől érkező média koppintásra vár, bármit is választ itt.",
   "notify.summary": "{tone} · rezgés: {vibration}",
   "notify.note": "Csak ehhez a csevegéshez, az összes eszközén. Amikor a Parley be van zárva, az értesítések a telefon saját hangját használják, és csendben érkeznek, ha a csevegés Néma módra van állítva.",
   "common.title_one": "{count} közös csoport",
@@ -354,74 +379,49 @@ export const hu: Translation<typeof en> = {
   "encryption.scan.otherBody": "Kérje meg {name} személyt, hogy nyissa meg a csevegésük biztonsági számát, és mutassa meg a kódot.",
   "encryption.scan.noCamera": "A kamera nem érhető el",
   "encryption.scan.noCameraBody": "Engedélyezze a kamera használatát a Parley számára, vagy inkább hasonlítsa össze a számokat {name} számaival.",
-  "encryption.directory.checking": "Checking Parley’s key directory…", // en
-  "encryption.directory.checked": "Checked in Parley’s key directory · {when}", // en
-  "encryption.directory.unchecked": "Not checked in Parley’s key directory yet", // en
-  "encryption.directory.how": "How this works", // en
-  "encryption.directory.failed": "These keys don’t match Parley’s key directory", // en
-  "encryption.directory.failedBody": "Your app couldn’t confirm that the keys it was given for {name} are the ones Parley lists for everyone. Compare safety numbers in person before you share anything private.", // en
-  "encryption.directory.howTitle": "Key directory", // en
-  "encryption.directory.howHeading": "Everyone sees the same list of keys", // en
-  "encryption.directory.howIntro": "Your app checked that the keys it uses to encrypt to {name} are in Parley’s key directory.", // en
-  "encryption.directory.howFailed": "This time the check failed: the keys your app was given for {name} weren’t in the list everyone sees, or the list wasn’t the one your app saw before.", // en
-  "encryption.directory.howList": "The key directory is a public list of every key Parley hands out. Keys are only ever added to it. Nothing in it can be changed or taken out.", // en
-  "encryption.directory.howSame": "Everyone’s app sees the same list. Each time yours looks, it checks that the list has only grown since the last time.", // en
-  "encryption.directory.howFool": "To slip in a key that isn’t {name}’s, Parley would have to show different lists to different people. Your app checks for that.", // en
-  "encryption.directory.howOwn": "{name}’s app watches the list for their own account and warns them if a key shows up that isn’t one of their devices. Yours does the same for you.", // en
-  "encryption.directory.howFoot": "This happens on its own, in the background. Comparing safety numbers in person is still the surest check.", // en
-  "translate.tipDevice": "This device does the translating when it can, so the words stay on it. Only you see the result, and your own messages go as you wrote them.", // en
-  "translate.server": "Use Parley’s server", // en
-  "translate.serverOn": "When this device can’t, the words go to Parley’s server, which keeps nothing.", // en
-  "translate.serverOff": "Only this device translates. Messages it can’t do stay as they are.", // en
-  "translate.serverAsk": "Parley asks the first time this device can’t translate a message.", // en
-  "business.mark": "Business", // en
-  "business.markLabel": "Business account", // en
-  "business.hours": "Hours", // en
-  "business.openNow": "Open now", // en
-  "business.closedNow": "Closed now", // en
-  "business.awayNow": "Away right now", // en
-  "business.closesAt": "Closes at {time}", // en
-  "business.opensToday": "Opens today at {time}", // en
-  "business.opensTomorrow": "Opens tomorrow at {time}", // en
-  "business.opensOn": "Opens {day} at {time}", // en
-  "business.allDay": "Open 24 hours", // en
-  "business.closedDay": "Closed", // en
+  "encryption.directory.checking": "Ellenőrzés a Parley kulcskönyvtárában…",
+  "encryption.directory.checked": "Ellenőrizve a Parley kulcskönyvtárában · {when}",
+  "encryption.directory.unchecked": "A Parley kulcskönyvtárában még nincs ellenőrizve",
+  "encryption.directory.how": "Hogyan működik",
+  "encryption.directory.failed": "Ezek a kulcsok nem egyeznek a Parley kulcskönyvtárával",
+  "encryption.directory.failedBody": "Az alkalmazás nem tudta megerősíteni, hogy a(z) {name} számára kapott kulcsok azok, amelyeket a Parley mindenki számára közzétesz. Mielőtt bármi bizalmasat megosztana, személyesen vesse össze a biztonsági számokat.",
+  "encryption.directory.howTitle": "Kulcskönyvtár",
+  "encryption.directory.howHeading": "Mindenki ugyanazt a kulcslistát látja",
+  "encryption.directory.howIntro": "Az alkalmazás ellenőrizte, hogy a(z) {name} felé történő titkosításhoz használt kulcsok szerepelnek a Parley kulcskönyvtárában.",
+  "encryption.directory.howFailed": "Ezúttal az ellenőrzés nem sikerült: az alkalmazás által a(z) {name} számára kapott kulcsok nem szerepeltek a mindenki által látott listában, vagy a lista nem az volt, amelyet az alkalmazás korábban látott.",
+  "encryption.directory.howList": "A kulcskönyvtár a Parley által kiadott összes kulcs nyilvános listája. Kulcsokat csak hozzáadni lehet. Semmi nem módosítható vagy törölhető belőle.",
+  "encryption.directory.howSame": "Mindenki alkalmazása ugyanazt a listát látja. Az Önéé minden alkalommal ellenőrzi, hogy a lista az előző alkalom óta csak bővült.",
+  "encryption.directory.howFool": "Ahhoz, hogy egy olyan kulcsot becsempésszenek, amely nem {name} kulcsa, különböző listákat kellene mutatni különböző embereknek. Az Ön alkalmazása ezt ellenőrzi.",
+  "encryption.directory.howOwn": "{name} alkalmazása figyeli a listát a saját fiókjára nézve, és figyelmezteti, ha olyan kulcs jelenik meg, amely nem tartozik egyik eszközéhez sem. Az Öné ugyanezt teszi Önért.",
+  "encryption.directory.howFoot": "Mindez magától, a háttérben történik. A biztonsági számok személyes összevetése továbbra is a legbiztosabb ellenőrzés.",
+  "business.mark": "Üzlet",
+  "business.markLabel": "Üzleti fiók",
+  "business.hours": "Nyitvatartás",
+  "business.openNow": "Most nyitva",
+  "business.closedNow": "Most zárva",
+  "business.awayNow": "Most nincs jelen",
+  "business.closesAt": "Zárás: {time}",
+  "business.opensToday": "Ma nyit: {time}",
+  "business.opensTomorrow": "Holnap nyit: {time}",
+  "business.opensOn": "Nyitás: {day}, {time}",
+  "business.allDay": "Egész nap nyitva",
+  "business.closedDay": "Zárva",
   "business.dayHours": "{open} – {close}", // en
-  "business.theirTime": "Times are {city} time", // en
-  "business.address": "Address", // en
-  "business.website": "Website", // en
-  "business.email": "Email", // en
-  "business.catalogue": "Catalogue", // en
-  "business.catalogueCount_one": "{count} item", // en
-  "business.catalogueCount_other": "{count} items", // en
-  "business.catalogueEmpty": "Nothing in the catalogue yet.", // en
-  "business.catalogueFailed": "The catalogue didn’t load.", // en
-  "business.publicNote": "A business profile is public. Your chats with a business are end-to-end encrypted, like every chat on Parley.", // en
-  "business.item.ask": "Ask about this", // en
-  "business.item.openLink": "Open link", // en
-  "business.item.noPrice": "Ask for price", // en
-  "business.item.photo": "Photo {n} of {count}", // en
-  "business.item.open": "Open {name}", // en
-  "business.labels": "Labels", // en
-  "business.labelsNone": "None", // en
-  "mediaDownload.title": "Media auto-download", // en
-  "mediaDownload.default": "Default", // en
-  "mediaDownload.always": "Always", // en
-  "mediaDownload.never": "Never", // en
-  "mediaDownload.defaultSub": "As your lists in Settings say for each network", // en
-  "mediaDownload.alwaysSub": "Photos, videos, audio and documents load by themselves on any network", // en
-  "mediaDownload.alwaysGroupSub": "Everything loads by itself on any network, from everyone here, contacts or not", // en
-  "mediaDownload.neverSub": "Everything waits until you tap it", // en
-  "mediaDownload.rowDefault": "Default: as Settings says", // en
-  "mediaDownload.rowAlways": "Always: loads by itself", // en
-  "mediaDownload.rowNever": "Never: waits for a tap", // en
-  "mediaDownload.note": "Your own media always shows. A file over 100 MB always waits for a tap.", // en
-  "mediaDownload.waitingNote": "Until you accept this chat, media from people who aren’t your contacts waits for a tap, whatever you pick here.", // en
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "business.theirTime": "Az időpontok {city} szerinti idő",
+  "business.address": "Cím",
+  "business.website": "Weboldal",
+  "business.email": "E-mail",
+  "business.catalogue": "Katalógus",
+  "business.catalogueCount_one": "{count} termék",
+  "business.catalogueCount_other": "{count} termék",
+  "business.catalogueEmpty": "A katalógusban még nincs semmi.",
+  "business.catalogueFailed": "A katalógus nem töltődött be.",
+  "business.publicNote": "Az üzleti profil nyilvános. Az üzletekkel folytatott csevegései végpontok között titkosítottak, mint a Parley minden csevegése.",
+  "business.item.ask": "Kérdés ezzel kapcsolatban",
+  "business.item.openLink": "Hivatkozás megnyitása",
+  "business.item.noPrice": "Kérdezzen az árról",
+  "business.item.photo": "Fénykép: {n} / {count}",
+  "business.item.open": "{name} megnyitása",
+  "business.labels": "Címkék",
+  "business.labelsNone": "Nincs",
 };

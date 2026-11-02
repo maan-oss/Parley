@@ -89,13 +89,13 @@ export const lt: Translation<typeof en> = {
   "favorites.rowTitle": "Mėgstamiausias",
   "favorites.rowHint": "Rodomas skiltyje „Mėgstamiausi“",
   "folders.new": "Naujas aplankas",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
+  "folders.auto": "Pridėti automatiškai",
+  "folders.leaveOut": "Praleisti",
+  "folders.rule.groups": "Visos grupės",
+  "folders.rule.direct": "Visi asmeniniai pokalbiai",
+  "folders.rule.unread": "Visi neperskaityti pokalbiai",
+  "folders.rule.excludeMuted": "Nutildyti pokalbiai",
+  "folders.rule.excludeRead": "Pokalbiai, kuriuos esate perskaitę",
   "folders.edit": "Redaguoti aplanką",
   "folders.name": "Aplanko pavadinimas",
   "folders.chats": "Šiame aplanke esantys pokalbiai",
@@ -358,11 +358,11 @@ export const lt: Translation<typeof en> = {
   "select.unfavourited_few": "Pokalbiai pašalinti iš mėgstamiausių: {count}",
   "select.unfavourited_many": "Pokalbiai pašalinti iš mėgstamiausių: {count}",
   "alert.reacted": "Sureagavo į jūsų žinutę",
-  "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.on": "Etiketės: {names}",
+  "labels.menu": "Pažymėti pokalbį etikete",
+  "labels.sheetTitle": "Pažymėti pokalbį etikete",
+  "labels.sheetHint": "Pažymėkite etiketes, kurias turėtų šis pokalbis.",
+  "labels.none": "Dar neturite etikečių. Sukurkite vieną ir pridėkite prie šio pokalbio.",
+  "labels.new": "Nauja etiketė",
+  "labels.saved": "Etiketės išsaugotos",
 };

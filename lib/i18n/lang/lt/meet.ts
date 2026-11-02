@@ -128,7 +128,7 @@ export const lt: Translation<typeof en> = {
   "reason.nearbyUnder": "Mažiau nei 1 km nuo jūsų",
   "reason.language": "Kalba: {languages}",
   "reason.interest": "Mėgsta: {interests}",
-  "reason.mutual_one": "{count} friend in common", // en
+  "reason.mutual_one": "{count} bendras draugas",
   "reason.mutual_other": "{count} bendrų draugų",
   "reason.mutual_few": "{count} bendri draugai",
   "sayHi.title": "Pasisveikinkite su {name}",
@@ -172,15 +172,15 @@ export const lt: Translation<typeof en> = {
   "translate.same": "Ši žinutė jau yra kalba: {language}.",
   "translate.autoTitle": "Versti naujas žinutes",
   "translate.autoText": "Šiame pokalbyje kitų žmonių žinutės rodomos kalba: {language}, kai tik jos atkeliauja. Vertimą mato tik jūs.",
-  "translate.labelPhone": "Translated to {language} on this phone", // en
-  "translate.labelDevice": "Translated to {language} on this device", // en
-  "translate.labelServer": "Translated to {language} by Parley’s server", // en
-  "translate.downloading": "Getting {language} ready on this device…", // en
-  "translate.downloadingPercent": "Getting {language} ready on this device… {percent}", // en
-  "translate.downloadingPhone": "Getting {language} ready on this phone…", // en
-  "translate.tapToStart": "Translate to {language} on this device", // en
-  "translate.serverTitle": "Translate with Parley’s server?", // en
-  "translate.serverBody": "The message’s words leave this device for translating, and aren’t kept.", // en
-  "translate.serverBodyPhone": "The message’s words leave your phone for translating, and aren’t kept.", // en
-  "translate.notNow": "Not now", // en
+  "translate.labelPhone": "Išversta į: {language} šiame telefone",
+  "translate.labelDevice": "Išversta į: {language} šiame įrenginyje",
+  "translate.labelServer": "Išversta į: {language} Parley serveryje",
+  "translate.downloading": "Ruošiama kalba: {language} šiame įrenginyje…",
+  "translate.downloadingPercent": "Ruošiama kalba: {language} šiame įrenginyje… {percent}",
+  "translate.downloadingPhone": "Ruošiama kalba: {language} šiame telefone…",
+  "translate.tapToStart": "Versti į: {language} šiame įrenginyje",
+  "translate.serverTitle": "Versti Parley serveryje?",
+  "translate.serverBody": "Žinutės žodžiai išsiunčiami iš šio įrenginio vertimui ir nesaugomi.",
+  "translate.serverBodyPhone": "Žinutės žodžiai išsiunčiami iš jūsų telefono vertimui ir nesaugomi.",
+  "translate.notNow": "Ne dabar",
 };

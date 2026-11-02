@@ -85,13 +85,13 @@ export const kn: Translation<typeof en> = {
   "favorites.rowTitle": "ಮೆಚ್ಚಿನ",
   "favorites.rowHint": "ಮೆಚ್ಚಿನವುಗಳಲ್ಲಿ ತೋರಿಸಲಾಗಿದೆ",
   "folders.new": "ಹೊಸ ಫೋಲ್ಡರ್",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
+  "folders.auto": "ತಾನಾಗಿಯೇ ಸೇರಿಸಿ",
+  "folders.leaveOut": "ಹೊರಗಿಡಿ",
+  "folders.rule.groups": "ಎಲ್ಲಾ ಗುಂಪುಗಳು",
+  "folders.rule.direct": "ಎಲ್ಲಾ ವೈಯಕ್ತಿಕ ಚಾಟ್‌ಗಳು",
+  "folders.rule.unread": "ಓದದಿರುವ ಎಲ್ಲಾ ಚಾಟ್‌ಗಳು",
+  "folders.rule.excludeMuted": "ಮ್ಯೂಟ್ ಮಾಡಿದ ಚಾಟ್‌ಗಳು",
+  "folders.rule.excludeRead": "ನೀವು ಓದಿರುವ ಚಾಟ್‌ಗಳು",
   "folders.edit": "ಫೋಲ್ಡರ್ ಸಂಪಾದಿಸಿ",
   "folders.name": "ಫೋಲ್ಡರ್ ಹೆಸರು",
   "folders.chats": "ಈ ಫೋಲ್ಡರ್‌ನಲ್ಲಿರುವ ಚಾಟ್‌ಗಳು",
@@ -334,11 +334,11 @@ export const kn: Translation<typeof en> = {
   "select.unfavourited_one": "{count} ಚಾಟ್ ಅನ್ನು ಮೆಚ್ಚಿನವುಗಳಿಂದ ತೆಗೆಯಲಾಗಿದೆ",
   "select.unfavourited_other": "{count} ಚಾಟ್‌ಗಳನ್ನು ಮೆಚ್ಚಿನವುಗಳಿಂದ ತೆಗೆಯಲಾಗಿದೆ",
   "alert.reacted": "ನಿಮ್ಮ ಸಂದೇಶಕ್ಕೆ ಪ್ರತಿಕ್ರಿಯಿಸಿದ್ದಾರೆ",
-  "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.on": "ಲೇಬಲ್‌ಗಳು: {names}",
+  "labels.menu": "ಚಾಟ್‌ಗೆ ಲೇಬಲ್ ಹಾಕಿ",
+  "labels.sheetTitle": "ಚಾಟ್‌ಗೆ ಲೇಬಲ್ ಹಾಕಿ",
+  "labels.sheetHint": "ಈ ಚಾಟ್‌ಗೆ ಇರಬೇಕಾದ ಲೇಬಲ್‌ಗಳನ್ನು ಟಿಕ್ ಮಾಡಿ.",
+  "labels.none": "ನಿಮಗೆ ಇನ್ನೂ ಲೇಬಲ್‌ಗಳಿಲ್ಲ. ಒಂದನ್ನು ರಚಿಸಿ, ನಂತರ ಈ ಚಾಟ್‌ಗೆ ಹಾಕಿ.",
+  "labels.new": "ಹೊಸ ಲೇಬಲ್",
+  "labels.saved": "ಲೇಬಲ್‌ಗಳನ್ನು ಉಳಿಸಲಾಗಿದೆ",
 };

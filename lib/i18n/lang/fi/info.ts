@@ -13,6 +13,13 @@ export const fi: Translation<typeof en> = {
   "memberAdmin": "{name}, ylläpitäjä",
   "members_one": "{count} jäsen",
   "members_other": "{count} jäsentä",
+  "membersSeeAll_one": "See all {count}", // en
+  "membersSeeAll_other": "See all {count}", // en
+  "membersSeeAllHint": "Search by name or username", // en
+  "membersSearch": "Search members", // en
+  "membersNoMatch": "No member matches “{query}”", // en
+  "membersFound_one": "{count} member found", // en
+  "membersFound_other": "{count} members found", // en
   "subtitle.group_one": "Ryhmä · {count} jäsen",
   "subtitle.group_other": "Ryhmä · {count} jäsentä",
   "subtitle.channel_one": "Kanava · {count} jäsen",
@@ -203,6 +210,11 @@ export const fi: Translation<typeof en> = {
   "translate.tipOne": "Jos haluatte kääntää yhden viestin, paina sitä pitkään ja valitse Käännä.",
   "translate.tipOriginal": "Käännöksen alla napauta Näytä alkuperäinen nähdäksenne sanat sellaisina kuin ne lähetettiin.",
   "translate.tipPrivacy": "Parleyn käännöspalvelu tekee käännöksen. Vain te näette tuloksen, ja omat viestinne lähtevät sellaisina kuin kirjoititte ne.",
+  "translate.tipDevice": "Tämä laite tekee käännöksen aina kun pystyy, joten sanat pysyvät sillä. Tuloksen näette vain te, ja omat viestinne lähtevät sellaisina kuin ne kirjoititte.",
+  "translate.server": "Käytä Parleyn palvelinta",
+  "translate.serverOn": "Kun tämä laite ei pysty kääntämään, sanat lähetetään Parleyn palvelimelle, joka ei säilytä mitään.",
+  "translate.serverOff": "Vain tämä laite kääntää. Viestit, joita se ei pysty kääntämään, jäävät ennalleen.",
+  "translate.serverAsk": "Parley kysyy ensimmäisellä kerralla, kun tämä laite ei pysty kääntämään viestiä.",
   "privacy.name": "Keskustelun tietosuoja",
   "privacy.onShort": "Ei vientiä, edelleenlähetystä eikä median tallentamista",
   "privacy.offShort": "Estä vienti, edelleenlähetys ja median tallentaminen",
@@ -323,6 +335,19 @@ export const fi: Translation<typeof en> = {
   "notify.vibrateLong": "Pitkä",
   "notify.vibrateNone": "Tämä laite ei värise Parleyn hälytyksistä. Valinta pätee silti puhelimessanne.",
   "notify.vibrateHint": "Tämän keskustelun viesti värisee näin Parleyn ollessa auki, ja sen hälytykset värisevät niin, jos puhelin sallii.",
+  "mediaDownload.title": "Median automaattinen lataus",
+  "mediaDownload.default": "Oletus",
+  "mediaDownload.always": "Aina",
+  "mediaDownload.never": "Ei koskaan",
+  "mediaDownload.defaultSub": "Kuten Asetusten luettelot määräävät kullekin verkolle",
+  "mediaDownload.alwaysSub": "Kuvat, videot, äänet ja asiakirjat latautuvat itsestään missä tahansa verkossa",
+  "mediaDownload.alwaysGroupSub": "Kaikki latautuu itsestään missä tahansa verkossa kaikilta täällä, olivatpa he yhteystietojanne tai eivät",
+  "mediaDownload.neverSub": "Kaikki odottaa, kunnes napautatte sitä",
+  "mediaDownload.rowDefault": "Oletus: kuten Asetuksissa",
+  "mediaDownload.rowAlways": "Aina: latautuu itsestään",
+  "mediaDownload.rowNever": "Ei koskaan: odottaa napautusta",
+  "mediaDownload.note": "Oma mediannne näkyy aina. Yli 100 Mt:n tiedosto odottaa aina napautusta.",
+  "mediaDownload.waitingNote": "Kunnes hyväksytte tämän keskustelun, media ihmisiltä, jotka eivät ole yhteystietojanne, odottaa napautusta valitsitte tässä mitä tahansa.",
   "notify.summary": "{tone} · värinä: {vibration}",
   "notify.note": "Vain tälle keskustelulle, kaikilla laitteillanne. Hälytykset Parleyn ollessa suljettuna käyttävät puhelimen omaa ääntä ja saapuvat hiljaa, kun keskustelu on asetettu äänettömäksi.",
   "common.title_one": "{count} yhteinen ryhmä",
@@ -354,74 +379,49 @@ export const fi: Translation<typeof en> = {
   "encryption.scan.otherBody": "Pyydä henkilöä {name} avaamaan keskustelunne turvanumero ja näyttämään koodi.",
   "encryption.scan.noCamera": "Kamera ei ole käytettävissä",
   "encryption.scan.noCameraBody": "Salli kamera Parleylle tai vertaa numeroita henkilön {name} kanssa.",
-  "encryption.directory.checking": "Checking Parley’s key directory…", // en
-  "encryption.directory.checked": "Checked in Parley’s key directory · {when}", // en
-  "encryption.directory.unchecked": "Not checked in Parley’s key directory yet", // en
-  "encryption.directory.how": "How this works", // en
-  "encryption.directory.failed": "These keys don’t match Parley’s key directory", // en
-  "encryption.directory.failedBody": "Your app couldn’t confirm that the keys it was given for {name} are the ones Parley lists for everyone. Compare safety numbers in person before you share anything private.", // en
-  "encryption.directory.howTitle": "Key directory", // en
-  "encryption.directory.howHeading": "Everyone sees the same list of keys", // en
-  "encryption.directory.howIntro": "Your app checked that the keys it uses to encrypt to {name} are in Parley’s key directory.", // en
-  "encryption.directory.howFailed": "This time the check failed: the keys your app was given for {name} weren’t in the list everyone sees, or the list wasn’t the one your app saw before.", // en
-  "encryption.directory.howList": "The key directory is a public list of every key Parley hands out. Keys are only ever added to it. Nothing in it can be changed or taken out.", // en
-  "encryption.directory.howSame": "Everyone’s app sees the same list. Each time yours looks, it checks that the list has only grown since the last time.", // en
-  "encryption.directory.howFool": "To slip in a key that isn’t {name}’s, Parley would have to show different lists to different people. Your app checks for that.", // en
-  "encryption.directory.howOwn": "{name}’s app watches the list for their own account and warns them if a key shows up that isn’t one of their devices. Yours does the same for you.", // en
-  "encryption.directory.howFoot": "This happens on its own, in the background. Comparing safety numbers in person is still the surest check.", // en
-  "translate.tipDevice": "This device does the translating when it can, so the words stay on it. Only you see the result, and your own messages go as you wrote them.", // en
-  "translate.server": "Use Parley’s server", // en
-  "translate.serverOn": "When this device can’t, the words go to Parley’s server, which keeps nothing.", // en
-  "translate.serverOff": "Only this device translates. Messages it can’t do stay as they are.", // en
-  "translate.serverAsk": "Parley asks the first time this device can’t translate a message.", // en
-  "business.mark": "Business", // en
-  "business.markLabel": "Business account", // en
-  "business.hours": "Hours", // en
-  "business.openNow": "Open now", // en
-  "business.closedNow": "Closed now", // en
-  "business.awayNow": "Away right now", // en
-  "business.closesAt": "Closes at {time}", // en
-  "business.opensToday": "Opens today at {time}", // en
-  "business.opensTomorrow": "Opens tomorrow at {time}", // en
-  "business.opensOn": "Opens {day} at {time}", // en
-  "business.allDay": "Open 24 hours", // en
-  "business.closedDay": "Closed", // en
+  "encryption.directory.checking": "Tarkistetaan Parleyn avainluetteloa…",
+  "encryption.directory.checked": "Tarkistettu Parleyn avainluettelosta · {when}",
+  "encryption.directory.unchecked": "Ei vielä tarkistettu Parleyn avainluettelosta",
+  "encryption.directory.how": "Näin tämä toimii",
+  "encryption.directory.failed": "Nämä avaimet eivät vastaa Parleyn avainluetteloa",
+  "encryption.directory.failedBody": "Sovelluksenne ei voinut vahvistaa, että henkilölle {name} annetut avaimet ovat samat, jotka Parley luettelee kaikille. Vertaa turvanumeroita kasvokkain, ennen kuin jaatte mitään yksityistä.",
+  "encryption.directory.howTitle": "Avainluettelo",
+  "encryption.directory.howHeading": "Kaikki näkevät saman avainluettelon",
+  "encryption.directory.howIntro": "Sovelluksenne tarkisti, että avaimet, joilla se salaa viestit henkilölle {name}, ovat Parleyn avainluettelossa.",
+  "encryption.directory.howFailed": "Tällä kertaa tarkistus epäonnistui: henkilölle {name} annetut avaimet eivät olleet kaikille näkyvässä luettelossa, tai luettelo ei ollut se, jonka sovelluksenne oli nähnyt aiemmin.",
+  "encryption.directory.howList": "Avainluettelo on julkinen luettelo kaikista avaimista, joita Parley jakaa. Avaimia vain lisätään siihen. Mitään siinä olevaa ei voi muuttaa eikä poistaa.",
+  "encryption.directory.howSame": "Kaikkien sovellus näkee saman luettelon. Aina kun sovelluksenne katsoo sitä, se tarkistaa, että luettelo on vain kasvanut edellisestä kerrasta.",
+  "encryption.directory.howFool": "Jotta luetteloon saisi livautettua avaimen, joka ei kuulu henkilölle {name}, Parleyn pitäisi näyttää eri ihmisille eri luettelot. Sovelluksenne tarkistaa tämän.",
+  "encryption.directory.howOwn": "Henkilön {name} sovellus tarkkailee luetteloa omaa tiliään varten ja varoittaa häntä, jos luetteloon ilmestyy avain, joka ei ole yksikään hänen laitteistaan. Teidän sovelluksenne tekee saman teille.",
+  "encryption.directory.howFoot": "Tämä tapahtuu itsestään taustalla. Turvanumeroiden vertaaminen kasvokkain on silti varmin tarkistus.",
+  "business.mark": "Yritys",
+  "business.markLabel": "Yritystili",
+  "business.hours": "Aukioloajat",
+  "business.openNow": "Avoinna nyt",
+  "business.closedNow": "Suljettu nyt",
+  "business.awayNow": "Poissa juuri nyt",
+  "business.closesAt": "Sulkeutuu klo {time}",
+  "business.opensToday": "Avautuu tänään klo {time}",
+  "business.opensTomorrow": "Avautuu huomenna klo {time}",
+  "business.opensOn": "Avautuu {day} klo {time}",
+  "business.allDay": "Avoinna 24 tuntia",
+  "business.closedDay": "Suljettu",
   "business.dayHours": "{open} – {close}", // en
-  "business.theirTime": "Times are {city} time", // en
-  "business.address": "Address", // en
-  "business.website": "Website", // en
-  "business.email": "Email", // en
-  "business.catalogue": "Catalogue", // en
-  "business.catalogueCount_one": "{count} item", // en
-  "business.catalogueCount_other": "{count} items", // en
-  "business.catalogueEmpty": "Nothing in the catalogue yet.", // en
-  "business.catalogueFailed": "The catalogue didn’t load.", // en
-  "business.publicNote": "A business profile is public. Your chats with a business are end-to-end encrypted, like every chat on Parley.", // en
-  "business.item.ask": "Ask about this", // en
-  "business.item.openLink": "Open link", // en
-  "business.item.noPrice": "Ask for price", // en
-  "business.item.photo": "Photo {n} of {count}", // en
-  "business.item.open": "Open {name}", // en
-  "business.labels": "Labels", // en
-  "business.labelsNone": "None", // en
-  "mediaDownload.title": "Media auto-download", // en
-  "mediaDownload.default": "Default", // en
-  "mediaDownload.always": "Always", // en
-  "mediaDownload.never": "Never", // en
-  "mediaDownload.defaultSub": "As your lists in Settings say for each network", // en
-  "mediaDownload.alwaysSub": "Photos, videos, audio and documents load by themselves on any network", // en
-  "mediaDownload.alwaysGroupSub": "Everything loads by itself on any network, from everyone here, contacts or not", // en
-  "mediaDownload.neverSub": "Everything waits until you tap it", // en
-  "mediaDownload.rowDefault": "Default: as Settings says", // en
-  "mediaDownload.rowAlways": "Always: loads by itself", // en
-  "mediaDownload.rowNever": "Never: waits for a tap", // en
-  "mediaDownload.note": "Your own media always shows. A file over 100 MB always waits for a tap.", // en
-  "mediaDownload.waitingNote": "Until you accept this chat, media from people who aren’t your contacts waits for a tap, whatever you pick here.", // en
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "business.theirTime": "Ajat ovat kaupungin {city} aikaa",
+  "business.address": "Osoite",
+  "business.website": "Verkkosivusto",
+  "business.email": "Sähköposti",
+  "business.catalogue": "Tuoteluettelo",
+  "business.catalogueCount_one": "{count} tuote",
+  "business.catalogueCount_other": "{count} tuotetta",
+  "business.catalogueEmpty": "Tuoteluettelossa ei ole vielä mitään.",
+  "business.catalogueFailed": "Tuoteluetteloa ei saatu ladattua.",
+  "business.publicNote": "Yritysprofiili on julkinen. Keskustelunne yrityksen kanssa on salattu päästä päähän, kuten kaikki Parleyn keskustelut.",
+  "business.item.ask": "Kysy tästä",
+  "business.item.openLink": "Avaa linkki",
+  "business.item.noPrice": "Kysy hintaa",
+  "business.item.photo": "Kuva {n}/{count}",
+  "business.item.open": "Avaa {name}",
+  "business.labels": "Tunnisteet",
+  "business.labelsNone": "Ei yhtään",
 };

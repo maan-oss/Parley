@@ -19,6 +19,7 @@ export const rw: Translation<typeof en> = {
   "playVideo": "Tangiza video",
   "videoLength": "Amashusho · {length}",
   "tapToLoad": "Kanda kugira ngo upakire",
+  "notContact": "Ntari umwe mu bo muvugana",
   "loadPhoto": "Pakira ifoto",
   "loadPhotos_one": "Pakira ifoto {count}",
   "loadPhotos_other": "Pakira amafoto {count}",
@@ -328,8 +329,7 @@ export const rw: Translation<typeof en> = {
   "scan.filter.color": "Ibara",
   "scan.filter.gray": "Imvi",
   "scan.send": "Ohereza",
+  "scan.reading": "Irimo gusoma inyandiko…",
+  "scan.skipReading": "Simbuka gusoma inyandiko",
   "viewer.playMotion": "Tangiza ibigenda",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

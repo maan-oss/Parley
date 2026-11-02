@@ -46,10 +46,10 @@ export const ha: Translation<typeof en> = {
   "voiceChat.ended": "Hirar murya ta ƙare",
   "voiceChat.joined_one": "Mutum {count} ya shiga",
   "voiceChat.joined_other": "Mutane {count} sun shiga",
+  "voiceChat.raiseHand": "Ɗaga hannu",
+  "voiceChat.lowerHand": "Sauke hannu",
+  "voiceChat.handUp": "An ɗaga hannu",
+  "voiceChat.react": "Mayar da martani",
+  "voiceChat.reactWith": "Mayar da martani da {emoji}",
   "voiceChat.noMic": "Parley na buƙatar makirufonku don shiga hirar murya.",
-  "voiceChat.raiseHand": "Raise hand", // en
-  "voiceChat.lowerHand": "Lower hand", // en
-  "voiceChat.handUp": "Hand raised", // en
-  "voiceChat.react": "React", // en
-  "voiceChat.reactWith": "React with {emoji}", // en
 };

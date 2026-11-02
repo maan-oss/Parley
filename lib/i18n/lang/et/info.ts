@@ -13,6 +13,13 @@ export const et: Translation<typeof en> = {
   "memberAdmin": "{name}, admin", // en
   "members_one": "{count} liige",
   "members_other": "{count} liiget",
+  "membersSeeAll_one": "See all {count}", // en
+  "membersSeeAll_other": "See all {count}", // en
+  "membersSeeAllHint": "Search by name or username", // en
+  "membersSearch": "Search members", // en
+  "membersNoMatch": "No member matches “{query}”", // en
+  "membersFound_one": "{count} member found", // en
+  "membersFound_other": "{count} members found", // en
   "subtitle.group_one": "Grupp · {count} liige",
   "subtitle.group_other": "Grupp · {count} liiget",
   "subtitle.channel_one": "Kanal · {count} liige",
@@ -203,6 +210,11 @@ export const et: Translation<typeof en> = {
   "translate.tipOne": "Ühe sõnumi tõlkimiseks vajutage sellel ja hoidke, seejärel valige Tõlgi.",
   "translate.tipOriginal": "Tõlke all puudutage valikut Näita originaali, et näha sõnu nii, nagu need saadeti.",
   "translate.tipPrivacy": "Parley tõlketeenus teeb tõlkimise. Tulemust näete ainult teie, ja teie enda sõnumid saadetakse nii, nagu te need kirjutasite.",
+  "translate.tipDevice": "See seade teeb tõlke, kui saab, nii et sõnad jäävad sellesse. Tulemust näete ainult teie ja teie enda sõnumid lähevad nii, nagu te need kirjutasite.",
+  "translate.server": "Kasuta Parley serverit",
+  "translate.serverOn": "Kui see seade ei saa, lähevad sõnad Parley serverisse, mis ei hoia midagi alles.",
+  "translate.serverOff": "Tõlgib ainult see seade. Sõnumid, mida see ei suuda tõlkida, jäävad nii, nagu need on.",
+  "translate.serverAsk": "Parley küsib esimesel korral, kui see seade ei saa sõnumit tõlkida.",
   "privacy.name": "Vestluse privaatsus",
   "privacy.onShort": "Eksport, edasisaatmine ja meedia salvestamine on keelatud",
   "privacy.offShort": "Lõpeta eksport, edasisaatmine ja meedia salvestamine",
@@ -323,6 +335,19 @@ export const et: Translation<typeof en> = {
   "notify.vibrateLong": "Pikk",
   "notify.vibrateNone": "See seade ei vibreeri Parley jaoks. Valik kehtib siiski teie telefonis.",
   "notify.vibrateHint": "Selle vestluse sõnum vibreerib nii, kui Parley on avatud, ja selle teavitused teevad seda seal, kus telefon seda lubab.",
+  "mediaDownload.title": "Meedia automaatne allalaadimine",
+  "mediaDownload.default": "Vaikimisi",
+  "mediaDownload.always": "Alati",
+  "mediaDownload.never": "Mitte kunagi",
+  "mediaDownload.defaultSub": "Nagu teie seadetes olevad loendid igale võrgule ütlevad",
+  "mediaDownload.alwaysSub": "Fotod, videod, heli ja dokumendid laaditakse ise alla igas võrgus",
+  "mediaDownload.alwaysGroupSub": "Kõik laaditakse ise alla igas võrgus, kõigilt siin, olgu need kontaktid või mitte",
+  "mediaDownload.neverSub": "Kõik ootab, kuni seda puudutate",
+  "mediaDownload.rowDefault": "Vaikimisi: nagu seadetes",
+  "mediaDownload.rowAlways": "Alati: laaditakse ise",
+  "mediaDownload.rowNever": "Mitte kunagi: ootab puudutust",
+  "mediaDownload.note": "Teie enda meedia on alati nähtav. Üle 100 MB fail ootab alati puudutust.",
+  "mediaDownload.waitingNote": "Kuni te selle vestluse vastu ei võta, ootab meedia inimestelt, kes ei ole teie kontaktid, puudutust, olenemata siinsest valikust.",
   "notify.summary": "{tone} · {vibration} vibreerimine",
   "notify.note": "Ainult selle vestluse jaoks, kõigis teie seadmetes. Teavitused, kui Parley on suletud, kasutavad telefoni enda heli ja saabuvad vaikselt, kui vestlus on seatud hääletuks.",
   "common.title_one": "{count} ühine grupp",
@@ -354,74 +379,49 @@ export const et: Translation<typeof en> = {
   "encryption.scan.otherBody": "Paluge kasutajal {name} avada teie vestluse turvanumber ja näidata koodi.",
   "encryption.scan.noCamera": "Kaamera ei ole saadaval",
   "encryption.scan.noCameraBody": "Lubage Parleyle kaamera või võrrelge selle asemel numbreid kasutajaga {name}.",
-  "encryption.directory.checking": "Checking Parley’s key directory…", // en
-  "encryption.directory.checked": "Checked in Parley’s key directory · {when}", // en
-  "encryption.directory.unchecked": "Not checked in Parley’s key directory yet", // en
-  "encryption.directory.how": "How this works", // en
-  "encryption.directory.failed": "These keys don’t match Parley’s key directory", // en
-  "encryption.directory.failedBody": "Your app couldn’t confirm that the keys it was given for {name} are the ones Parley lists for everyone. Compare safety numbers in person before you share anything private.", // en
-  "encryption.directory.howTitle": "Key directory", // en
-  "encryption.directory.howHeading": "Everyone sees the same list of keys", // en
-  "encryption.directory.howIntro": "Your app checked that the keys it uses to encrypt to {name} are in Parley’s key directory.", // en
-  "encryption.directory.howFailed": "This time the check failed: the keys your app was given for {name} weren’t in the list everyone sees, or the list wasn’t the one your app saw before.", // en
-  "encryption.directory.howList": "The key directory is a public list of every key Parley hands out. Keys are only ever added to it. Nothing in it can be changed or taken out.", // en
-  "encryption.directory.howSame": "Everyone’s app sees the same list. Each time yours looks, it checks that the list has only grown since the last time.", // en
-  "encryption.directory.howFool": "To slip in a key that isn’t {name}’s, Parley would have to show different lists to different people. Your app checks for that.", // en
-  "encryption.directory.howOwn": "{name}’s app watches the list for their own account and warns them if a key shows up that isn’t one of their devices. Yours does the same for you.", // en
-  "encryption.directory.howFoot": "This happens on its own, in the background. Comparing safety numbers in person is still the surest check.", // en
-  "translate.tipDevice": "This device does the translating when it can, so the words stay on it. Only you see the result, and your own messages go as you wrote them.", // en
-  "translate.server": "Use Parley’s server", // en
-  "translate.serverOn": "When this device can’t, the words go to Parley’s server, which keeps nothing.", // en
-  "translate.serverOff": "Only this device translates. Messages it can’t do stay as they are.", // en
-  "translate.serverAsk": "Parley asks the first time this device can’t translate a message.", // en
-  "business.mark": "Business", // en
-  "business.markLabel": "Business account", // en
-  "business.hours": "Hours", // en
-  "business.openNow": "Open now", // en
-  "business.closedNow": "Closed now", // en
-  "business.awayNow": "Away right now", // en
-  "business.closesAt": "Closes at {time}", // en
-  "business.opensToday": "Opens today at {time}", // en
-  "business.opensTomorrow": "Opens tomorrow at {time}", // en
-  "business.opensOn": "Opens {day} at {time}", // en
-  "business.allDay": "Open 24 hours", // en
-  "business.closedDay": "Closed", // en
+  "encryption.directory.checking": "Kontrollin Parley võtmekataloogi…",
+  "encryption.directory.checked": "Kontrollitud Parley võtmekataloogis · {when}",
+  "encryption.directory.unchecked": "Parley võtmekataloogis pole veel kontrollitud",
+  "encryption.directory.how": "Kuidas see töötab",
+  "encryption.directory.failed": "Need võtmed ei ühti Parley võtmekataloogiga",
+  "encryption.directory.failedBody": "Teie rakendus ei saanud kinnitada, et kasutaja {name} jaoks antud võtmed on needsamad, mida Parley kõigile loetleb. Võrrelge turvanumbreid isiklikult, enne kui jagate midagi privaatset.",
+  "encryption.directory.howTitle": "Võtmekataloog",
+  "encryption.directory.howHeading": "Kõik näevad sama võtmete loendit",
+  "encryption.directory.howIntro": "Teie rakendus kontrollis, et võtmed, millega see kasutajale {name} krüpteerib, on Parley võtmekataloogis.",
+  "encryption.directory.howFailed": "Seekord kontroll ebaõnnestus: kasutaja {name} jaoks antud võtmed ei olnud loendis, mida kõik näevad, või loend ei olnud see, mida teie rakendus varem nägi.",
+  "encryption.directory.howList": "Võtmekataloog on avalik loend kõigist võtmetest, mida Parley välja annab. Võtmeid ainult lisatakse. Midagi selles ei saa muuta ega eemaldada.",
+  "encryption.directory.howSame": "Kõigi rakendused näevad sama loendit. Iga kord, kui teie oma vaatab, kontrollib see, et loend on pärast eelmist korda ainult kasvanud.",
+  "encryption.directory.howFool": "Et sisse lipsata võti, mis ei kuulu kasutajale {name}, peaks Parley näitama eri inimestele eri loendeid. Teie rakendus kontrollib seda.",
+  "encryption.directory.howOwn": "Kasutaja {name} rakendus jälgib loendit tema enda konto jaoks ja hoiatab teda, kui ilmub võti, mis ei ole ükski tema seadmetest. Teie oma teeb sama teie eest.",
+  "encryption.directory.howFoot": "See toimub ise, taustal. Turvanumbrite isiklik võrdlemine on siiski kõige kindlam kontroll.",
+  "business.mark": "Äri",
+  "business.markLabel": "Ärikonto",
+  "business.hours": "Lahtiolekuajad",
+  "business.openNow": "Avatud praegu",
+  "business.closedNow": "Suletud praegu",
+  "business.awayNow": "Praegu eemal",
+  "business.closesAt": "Suletakse kell {time}",
+  "business.opensToday": "Avatakse täna kell {time}",
+  "business.opensTomorrow": "Avatakse homme kell {time}",
+  "business.opensOn": "Avatakse {day} kell {time}",
+  "business.allDay": "Avatud 24 tundi",
+  "business.closedDay": "Suletud",
   "business.dayHours": "{open} – {close}", // en
-  "business.theirTime": "Times are {city} time", // en
-  "business.address": "Address", // en
-  "business.website": "Website", // en
-  "business.email": "Email", // en
-  "business.catalogue": "Catalogue", // en
-  "business.catalogueCount_one": "{count} item", // en
-  "business.catalogueCount_other": "{count} items", // en
-  "business.catalogueEmpty": "Nothing in the catalogue yet.", // en
-  "business.catalogueFailed": "The catalogue didn’t load.", // en
-  "business.publicNote": "A business profile is public. Your chats with a business are end-to-end encrypted, like every chat on Parley.", // en
-  "business.item.ask": "Ask about this", // en
-  "business.item.openLink": "Open link", // en
-  "business.item.noPrice": "Ask for price", // en
-  "business.item.photo": "Photo {n} of {count}", // en
-  "business.item.open": "Open {name}", // en
-  "business.labels": "Labels", // en
-  "business.labelsNone": "None", // en
-  "mediaDownload.title": "Media auto-download", // en
-  "mediaDownload.default": "Default", // en
-  "mediaDownload.always": "Always", // en
-  "mediaDownload.never": "Never", // en
-  "mediaDownload.defaultSub": "As your lists in Settings say for each network", // en
-  "mediaDownload.alwaysSub": "Photos, videos, audio and documents load by themselves on any network", // en
-  "mediaDownload.alwaysGroupSub": "Everything loads by itself on any network, from everyone here, contacts or not", // en
-  "mediaDownload.neverSub": "Everything waits until you tap it", // en
-  "mediaDownload.rowDefault": "Default: as Settings says", // en
-  "mediaDownload.rowAlways": "Always: loads by itself", // en
-  "mediaDownload.rowNever": "Never: waits for a tap", // en
-  "mediaDownload.note": "Your own media always shows. A file over 100 MB always waits for a tap.", // en
-  "mediaDownload.waitingNote": "Until you accept this chat, media from people who aren’t your contacts waits for a tap, whatever you pick here.", // en
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "business.theirTime": "Kellaajad on {city} aja järgi",
+  "business.address": "Aadress",
+  "business.website": "Veebisait",
+  "business.email": "E-post",
+  "business.catalogue": "Kataloog",
+  "business.catalogueCount_one": "{count} toode",
+  "business.catalogueCount_other": "{count} toodet",
+  "business.catalogueEmpty": "Kataloogis pole veel midagi.",
+  "business.catalogueFailed": "Kataloogi ei õnnestunud laadida.",
+  "business.publicNote": "Äriprofiil on avalik. Teie vestlused ettevõttega on otsast-lõpuni krüptitud nagu kõik vestlused Parleys.",
+  "business.item.ask": "Küsi selle kohta",
+  "business.item.openLink": "Ava link",
+  "business.item.noPrice": "Küsi hinda",
+  "business.item.photo": "Foto {n} / {count}",
+  "business.item.open": "Ava {name}",
+  "business.labels": "Sildid",
+  "business.labelsNone": "Pole",
 };

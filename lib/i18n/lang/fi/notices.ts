@@ -51,52 +51,52 @@ export const fi: Translation<typeof en> = {
   "rule.tagsAdmins": "{who} muutti ryhmän asetuksia niin, että vain ylläpitäjät voivat asettaa jäsennimikkeitä",
   "rule.tagsAdminsYou": "Muutitte ryhmän asetuksia niin, että vain ylläpitäjät voivat asettaa jäsennimikkeitä",
   "rule.tagsAll": "{who} muutti ryhmän asetuksia niin, että kaikki jäsenet voivat asettaa oman jäsennimikkeensä",
-  "rule.viralAdmins": "{who} changed this group's settings to allow only admins to share messages forwarded many times", // en
-  "rule.viralAdminsYou": "You changed this group's settings to allow only admins to share messages forwarded many times", // en
-  "rule.viralAll": "{who} changed this group's settings to allow all members to share messages forwarded many times", // en
-  "rule.viralAllYou": "You changed this group's settings to allow all members to share messages forwarded many times", // en
+  "rule.viralAdmins": "{who} muutti ryhmän asetuksia niin, että vain ylläpitäjät voivat jakaa monta kertaa edelleen lähetettyjä viestejä",
+  "rule.viralAdminsYou": "Muutitte ryhmän asetuksia niin, että vain ylläpitäjät voivat jakaa monta kertaa edelleen lähetettyjä viestejä",
+  "rule.viralAll": "{who} muutti ryhmän asetuksia niin, että kaikki jäsenet voivat jakaa monta kertaa edelleen lähetettyjä viestejä",
+  "rule.viralAllYou": "Muutitte ryhmän asetuksia niin, että kaikki jäsenet voivat jakaa monta kertaa edelleen lähetettyjä viestejä",
   "rule.tagsAllYou": "Muutitte ryhmän asetuksia niin, että kaikki jäsenet voivat asettaa oman jäsennimikkeensä",
   "historyShared": "{who} jakoi viimeisimpiä viestejä käyttäjille: {names}",
   "historySharedYou": "Jaoitte viimeisimpiä viestejä käyttäjille: {names}",
   "historySharedWithYou": "{who} jakoi viimeisimpiä viestejä teille",
-  "family.started": "You now supervise {teen}’s account. Alerts about it come here. You can’t see their messages.", // en
-  "family.startedTeen": "{parent} now supervises your account. They can’t read your messages or see who you talk to. Settings → Family shows exactly what they can see.", // en
-  "family.changed": "You changed {teen}’s family settings", // en
-  "family.changedTeen": "{parent} changed your family settings. Settings → Family shows them.", // en
-  "family.inGroup_one": "{teen} is now in a group of {count} person", // en
-  "family.inGroup_other": "{teen} is now in a group of {count} people", // en
-  "family.inGroupTeen_one": "{parent} was told you’re now in a group of {count} person", // en
-  "family.inGroupTeen_other": "{parent} was told you’re now in a group of {count} people", // en
-  "family.leftGroup_one": "{teen} left a group of {count} person", // en
-  "family.leftGroup_other": "{teen} left a group of {count} people", // en
-  "family.leftGroupTeen_one": "{parent} was told you left a group of {count} person", // en
-  "family.leftGroupTeen_other": "{parent} was told you left a group of {count} people", // en
-  "family.removedGroup_one": "{teen} was removed from a group of {count} person", // en
-  "family.removedGroup_other": "{teen} was removed from a group of {count} people", // en
-  "family.removedGroupTeen_one": "{parent} was told you were removed from a group of {count} person", // en
-  "family.removedGroupTeen_other": "{parent} was told you were removed from a group of {count} people", // en
-  "family.groupSize": "A group {teen} is in has reached {size} people", // en
-  "family.groupSizeTeen": "{parent} was told a group you’re in has reached {size} people", // en
-  "family.request": "{teen} got a message request", // en
-  "family.requestTeen": "{parent} was told you got a message request", // en
-  "family.askMessage": "Someone new wants to message {teen}. Open Settings → Family to say yes or no.", // en
-  "family.askMessageTeen": "Someone new wants to message you. {parent} was asked to say yes or no first.", // en
-  "family.askGroup_one": "Someone wants to add {teen} to a group of {count} person. Open Settings → Family to say yes or no.", // en
-  "family.askGroup_other": "Someone wants to add {teen} to a group of {count} people. Open Settings → Family to say yes or no.", // en
-  "family.askGroupTeen_one": "Someone wants to add you to a group of {count} person. {parent} was asked to say yes or no first.", // en
-  "family.askGroupTeen_other": "Someone wants to add you to a group of {count} people. {parent} was asked to say yes or no first.", // en
-  "family.allowedMessage": "You said yes to a message request for {teen}. It’s theirs to accept or not.", // en
-  "family.allowedMessageTeen": "{parent} said yes to a message request. It’s in your message requests, for you to accept or not.", // en
-  "family.declinedMessage": "You said no to a message request for {teen}", // en
-  "family.declinedMessageTeen": "{parent} said no to a message request for you", // en
-  "family.allowedGroup": "You said yes to adding {teen} to a group", // en
-  "family.allowedGroupTeen": "{parent} said yes to adding you to a group", // en
-  "family.declinedGroup": "You said no to adding {teen} to a group", // en
-  "family.declinedGroupTeen": "{parent} said no to adding you to a group", // en
-  "family.endAsked": "{teen} asked to end supervision. It ends in 7 days, or now if you agree in Settings → Family.", // en
-  "family.endAskedTeen": "You asked to end supervision, and {parent} was told. It ends in 7 days, or sooner if they agree.", // en
-  "family.endKept": "{teen} chose to keep supervision", // en
-  "family.endKeptTeen": "You chose to keep supervision, and {parent} was told", // en
-  "family.ended": "Supervision of {teen}’s account has ended. Their settings are theirs to change again.", // en
-  "family.endedTeen": "Supervision by {parent} has ended. Your settings are yours to change again.", // en
+  "family.started": "Valvotte nyt käyttäjän {teen} tiliä. Tiliä koskevat hälytykset tulevat tänne. Ette näe hänen viestejään.",
+  "family.startedTeen": "{parent} valvoo nyt tiliänne. Hän ei voi lukea viestejänne eikä nähdä, kenen kanssa keskustelette. Kohdassa Asetukset → Perhe näette tarkasti, mitä hän voi nähdä.",
+  "family.changed": "Muutitte käyttäjän {teen} perheasetuksia",
+  "family.changedTeen": "{parent} muutti perheasetuksianne. Kohdassa Asetukset → Perhe näette ne.",
+  "family.inGroup_one": "{teen} on nyt {count} henkilön ryhmässä",
+  "family.inGroup_other": "{teen} on nyt {count} henkilön ryhmässä",
+  "family.inGroupTeen_one": "{parent} sai tiedon, että olette nyt {count} henkilön ryhmässä",
+  "family.inGroupTeen_other": "{parent} sai tiedon, että olette nyt {count} henkilön ryhmässä",
+  "family.leftGroup_one": "{teen} poistui {count} henkilön ryhmästä",
+  "family.leftGroup_other": "{teen} poistui {count} henkilön ryhmästä",
+  "family.leftGroupTeen_one": "{parent} sai tiedon, että poistuitte {count} henkilön ryhmästä",
+  "family.leftGroupTeen_other": "{parent} sai tiedon, että poistuitte {count} henkilön ryhmästä",
+  "family.removedGroup_one": "{teen} poistettiin {count} henkilön ryhmästä",
+  "family.removedGroup_other": "{teen} poistettiin {count} henkilön ryhmästä",
+  "family.removedGroupTeen_one": "{parent} sai tiedon, että teidät poistettiin {count} henkilön ryhmästä",
+  "family.removedGroupTeen_other": "{parent} sai tiedon, että teidät poistettiin {count} henkilön ryhmästä",
+  "family.groupSize": "Ryhmässä, jossa {teen} on, on nyt {size} henkilöä",
+  "family.groupSizeTeen": "{parent} sai tiedon, että ryhmässä, jossa olette, on nyt {size} henkilöä",
+  "family.request": "{teen} sai viestipyynnön",
+  "family.requestTeen": "{parent} sai tiedon, että saitte viestipyynnön",
+  "family.askMessage": "Joku uusi haluaa lähettää viestin käyttäjälle {teen}. Avaa Asetukset → Perhe ja vastaa kyllä tai ei.",
+  "family.askMessageTeen": "Joku uusi haluaa lähettää teille viestin. {parent} sai pyynnön vastata siihen ensin kyllä tai ei.",
+  "family.askGroup_one": "Joku haluaa lisätä käyttäjän {teen} {count} henkilön ryhmään. Avaa Asetukset → Perhe ja vastaa kyllä tai ei.",
+  "family.askGroup_other": "Joku haluaa lisätä käyttäjän {teen} {count} henkilön ryhmään. Avaa Asetukset → Perhe ja vastaa kyllä tai ei.",
+  "family.askGroupTeen_one": "Joku haluaa lisätä teidät {count} henkilön ryhmään. {parent} sai pyynnön vastata siihen ensin kyllä tai ei.",
+  "family.askGroupTeen_other": "Joku haluaa lisätä teidät {count} henkilön ryhmään. {parent} sai pyynnön vastata siihen ensin kyllä tai ei.",
+  "family.allowedMessage": "Vastasitte kyllä käyttäjän {teen} viestipyyntöön. Hän päättää itse, hyväksyykö sen.",
+  "family.allowedMessageTeen": "{parent} vastasi kyllä viestipyyntöön. Se on viestipyynnöissänne, ja päätätte itse, hyväksyttekö sen.",
+  "family.declinedMessage": "Vastasitte ei käyttäjän {teen} viestipyyntöön",
+  "family.declinedMessageTeen": "{parent} vastasi ei viestipyyntöön, joka tuli teille",
+  "family.allowedGroup": "Vastasitte kyllä käyttäjän {teen} lisäämiseen ryhmään",
+  "family.allowedGroupTeen": "{parent} vastasi kyllä siihen, että teidät lisätään ryhmään",
+  "family.declinedGroup": "Vastasitte ei käyttäjän {teen} lisäämiseen ryhmään",
+  "family.declinedGroupTeen": "{parent} vastasi ei siihen, että teidät lisätään ryhmään",
+  "family.endAsked": "{teen} pyysi valvonnan lopettamista. Se päättyy 7 päivän kuluttua tai heti, jos hyväksytte sen kohdassa Asetukset → Perhe.",
+  "family.endAskedTeen": "Pyysitte valvonnan lopettamista, ja {parent} sai tiedon. Se päättyy 7 päivän kuluttua tai aiemmin, jos hän hyväksyy sen.",
+  "family.endKept": "{teen} päätti jatkaa valvontaa",
+  "family.endKeptTeen": "Päätitte jatkaa valvontaa, ja {parent} sai tiedon",
+  "family.ended": "Käyttäjän {teen} tilin valvonta on päättynyt. Hän voi taas itse muuttaa asetuksiaan.",
+  "family.endedTeen": "{parent} ei enää valvo tiliänne. Voitte taas itse muuttaa asetuksianne.",
 };

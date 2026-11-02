@@ -13,6 +13,13 @@ export const si: Translation<typeof en> = {
   "memberAdmin": "{name}, පරිපාලක",
   "members_one": "සාමාජිකයින් {count}",
   "members_other": "සාමාජිකයින් {count}",
+  "membersSeeAll_one": "See all {count}", // en
+  "membersSeeAll_other": "See all {count}", // en
+  "membersSeeAllHint": "Search by name or username", // en
+  "membersSearch": "Search members", // en
+  "membersNoMatch": "No member matches “{query}”", // en
+  "membersFound_one": "{count} member found", // en
+  "membersFound_other": "{count} members found", // en
   "subtitle.group_one": "ග්‍රූප් · සාමාජිකයින් {count}",
   "subtitle.group_other": "ග්‍රූප් · සාමාජිකයින් {count}",
   "subtitle.channel_one": "නාලිකාව · සාමාජිකයින් {count}",
@@ -203,6 +210,11 @@ export const si: Translation<typeof en> = {
   "translate.tipOne": "එක් පණිවිඩයක් පමණක් පරිවර්තනය කිරීමට, එය අල්ලාගෙන සිටින්න, ඉන්පසු පරිවර්තනය තෝරන්න.",
   "translate.tipOriginal": "පරිවර්තනයක් යටතේ, යවන ලද ආකාරයෙන් වචන බැලීමට මුල් පිටපත පෙන්වන්න තට්ටු කරන්න.",
   "translate.tipPrivacy": "Parley හි පරිවර්තන සේවාව පරිවර්තනය කරයි. ප්‍රතිඵලය ඔබට පමණක් පෙනේ, ඔබේම පණිවිඩ ඔබ ලියූ ආකාරයෙන්ම යයි.",
+  "translate.tipDevice": "හැකි විට මෙම උපාංගයම පරිවර්තනය කරයි, එබැවින් වචන එහිම පවතී. ප්‍රතිඵලය පෙනෙන්නේ ඔබට පමණි, ඔබේම පණිවිඩ යන්නේ ඔබ ලියූ ආකාරයටමයි.",
+  "translate.server": "Parley සේවාදායකය භාවිත කරන්න",
+  "translate.serverOn": "මෙම උපාංගයට නොහැකි වූ විට, වචන Parley සේවාදායකයට යයි; එය කිසිවක් තබා නොගනී.",
+  "translate.serverOff": "පරිවර්තනය කරන්නේ මෙම උපාංගය පමණි. එයට කළ නොහැකි පණිවිඩ පවතින ආකාරයටම පවතී.",
+  "translate.serverAsk": "මෙම උපාංගයට පණිවිඩයක් පරිවර්තනය කළ නොහැකි පළමු වතාවට Parley අසයි.",
   "privacy.name": "චැට් රහස්‍යතාව",
   "privacy.onShort": "අපනයනය, ඉදිරියට යැවීම හෝ මාධ්‍ය සුරැකීම නැත",
   "privacy.offShort": "අපනයනය, ඉදිරියට යැවීම සහ මාධ්‍ය සුරැකීම නවත්වන්න",
@@ -323,6 +335,19 @@ export const si: Translation<typeof en> = {
   "notify.vibrateLong": "දිගු",
   "notify.vibrateNone": "මෙම උපාංගය Parley සඳහා කම්පනය නොවේ. තේරීම ඔබේ දුරකථනයට තවමත් අදාළ වේ.",
   "notify.vibrateHint": "Parley විවෘතව ඇති විට මෙම චැට් එකේ පණිවිඩයක් මෙලෙස කම්පනය වන අතර, දුරකථනය ඉඩ දෙන තැන එහි දැනුම්දීම්ද එසේම වේ.",
+  "mediaDownload.title": "මාධ්‍ය ස්වයංක්‍රීයව බාගැනීම",
+  "mediaDownload.default": "පෙරනිමි",
+  "mediaDownload.always": "සැමවිටම",
+  "mediaDownload.never": "කිසිදා නැත",
+  "mediaDownload.defaultSub": "එක් එක් ජාලය සඳහා සැකසීම්වල ඔබේ ලැයිස්තු පවසන ආකාරයට",
+  "mediaDownload.alwaysSub": "ඡායාරූප, වීඩියෝ, ශ්‍රව්‍ය සහ ලේඛන ඕනෑම ජාලයක ඉබේම පූරණය වේ",
+  "mediaDownload.alwaysGroupSub": "ඕනෑම ජාලයක, සම්බන්ධතා වුවත් නොවුවත් මෙහි සිටින සියල්ලන්ගෙන්ම සියල්ල ඉබේම පූරණය වේ",
+  "mediaDownload.neverSub": "ඔබ තට්ටු කරන තුරු සියල්ල රැඳී සිටී",
+  "mediaDownload.rowDefault": "පෙරනිමි: සැකසීම්වල ඇති ආකාරයට",
+  "mediaDownload.rowAlways": "සැමවිටම: ඉබේම පූරණය වේ",
+  "mediaDownload.rowNever": "කිසිදා නැත: තට්ටුවක් බලා රැඳී සිටී",
+  "mediaDownload.note": "ඔබේම මාධ්‍ය සැමවිටම පෙන්වයි. MB 100 ට වැඩි ගොනුවක් සැමවිටම තට්ටුවක් බලා රැඳී සිටී.",
+  "mediaDownload.waitingNote": "ඔබ මෙම චැට් එක පිළිගන්නා තුරු, ඔබේ සම්බන්ධතා නොවන අයගේ මාධ්‍ය, ඔබ මෙහි කුමක් තෝරා ගත්තත්, තට්ටුවක් බලා රැඳී සිටී.",
   "notify.summary": "{tone} · {vibration} කම්පනය",
   "notify.note": "මෙම චැට් එකට පමණි, ඔබේ සියලු උපාංගවල. Parley වසා ඇති විට දැනුම්දීම් දුරකථනයේම ශබ්දය භාවිත කරන අතර, චැට් එක නිහඬ ලෙස සකසා ඇති විට නිහඬව පැමිණේ.",
   "common.title_one": "පොදු ග්‍රූප් {count}",
@@ -354,74 +379,49 @@ export const si: Translation<typeof en> = {
   "encryption.scan.otherBody": "{name} ට ඔබේ චැට් එකේ ආරක්ෂක අංකය විවෘත කර කේතය පෙන්වන්නැයි කියන්න.",
   "encryption.scan.noCamera": "කැමරාව නොමැත",
   "encryption.scan.noCameraBody": "Parley සඳහා කැමරාවට ඉඩ දෙන්න, නැතහොත් ඒ වෙනුවට {name} සමඟ අංක සසඳන්න.",
-  "encryption.directory.checking": "Checking Parley’s key directory…", // en
-  "encryption.directory.checked": "Checked in Parley’s key directory · {when}", // en
-  "encryption.directory.unchecked": "Not checked in Parley’s key directory yet", // en
-  "encryption.directory.how": "How this works", // en
-  "encryption.directory.failed": "These keys don’t match Parley’s key directory", // en
-  "encryption.directory.failedBody": "Your app couldn’t confirm that the keys it was given for {name} are the ones Parley lists for everyone. Compare safety numbers in person before you share anything private.", // en
-  "encryption.directory.howTitle": "Key directory", // en
-  "encryption.directory.howHeading": "Everyone sees the same list of keys", // en
-  "encryption.directory.howIntro": "Your app checked that the keys it uses to encrypt to {name} are in Parley’s key directory.", // en
-  "encryption.directory.howFailed": "This time the check failed: the keys your app was given for {name} weren’t in the list everyone sees, or the list wasn’t the one your app saw before.", // en
-  "encryption.directory.howList": "The key directory is a public list of every key Parley hands out. Keys are only ever added to it. Nothing in it can be changed or taken out.", // en
-  "encryption.directory.howSame": "Everyone’s app sees the same list. Each time yours looks, it checks that the list has only grown since the last time.", // en
-  "encryption.directory.howFool": "To slip in a key that isn’t {name}’s, Parley would have to show different lists to different people. Your app checks for that.", // en
-  "encryption.directory.howOwn": "{name}’s app watches the list for their own account and warns them if a key shows up that isn’t one of their devices. Yours does the same for you.", // en
-  "encryption.directory.howFoot": "This happens on its own, in the background. Comparing safety numbers in person is still the surest check.", // en
-  "translate.tipDevice": "This device does the translating when it can, so the words stay on it. Only you see the result, and your own messages go as you wrote them.", // en
-  "translate.server": "Use Parley’s server", // en
-  "translate.serverOn": "When this device can’t, the words go to Parley’s server, which keeps nothing.", // en
-  "translate.serverOff": "Only this device translates. Messages it can’t do stay as they are.", // en
-  "translate.serverAsk": "Parley asks the first time this device can’t translate a message.", // en
-  "business.mark": "Business", // en
-  "business.markLabel": "Business account", // en
-  "business.hours": "Hours", // en
-  "business.openNow": "Open now", // en
-  "business.closedNow": "Closed now", // en
-  "business.awayNow": "Away right now", // en
-  "business.closesAt": "Closes at {time}", // en
-  "business.opensToday": "Opens today at {time}", // en
-  "business.opensTomorrow": "Opens tomorrow at {time}", // en
-  "business.opensOn": "Opens {day} at {time}", // en
-  "business.allDay": "Open 24 hours", // en
-  "business.closedDay": "Closed", // en
+  "encryption.directory.checking": "Parley හි යතුරු නාමාවලිය පරීක්ෂා කරමින්…",
+  "encryption.directory.checked": "Parley හි යතුරු නාමාවලියේ පරීක්ෂා කළා · {when}",
+  "encryption.directory.unchecked": "Parley හි යතුරු නාමාවලියේ තවම පරීක්ෂා කර නැත",
+  "encryption.directory.how": "මෙය ක්‍රියා කරන ආකාරය",
+  "encryption.directory.failed": "මෙම යතුරු Parley හි යතුරු නාමාවලිය සමඟ නොගැලපේ",
+  "encryption.directory.failedBody": "{name} සඳහා ඔබේ යෙදුමට ලබා දුන් යතුරු, Parley සැමට ලැයිස්තුගත කර ඇති යතුරුම බව ඔබේ යෙදුමට තහවුරු කළ නොහැකි විය. පෞද්ගලික කිසිවක් බෙදාගැනීමට පෙර ආරක්ෂක අංක මුහුණට මුහුණ සසඳන්න.",
+  "encryption.directory.howTitle": "යතුරු නාමාවලිය",
+  "encryption.directory.howHeading": "සැමට පෙනෙන්නේ එකම යතුරු ලැයිස්තුවයි",
+  "encryption.directory.howIntro": "{name} වෙත සංකේතනය කිරීමට ඔබේ යෙදුම භාවිත කරන යතුරු Parley හි යතුරු නාමාවලියේ ඇති බව එය පරීක්ෂා කළා.",
+  "encryption.directory.howFailed": "මෙවර පරීක්ෂාව අසාර්ථක විය: {name} සඳහා ඔබේ යෙදුමට ලබා දුන් යතුරු සැමට පෙනෙන ලැයිස්තුවේ නොතිබුණි, නැතහොත් එම ලැයිස්තුව ඔබේ යෙදුම කලින් දුටු එක නොවීය.",
+  "encryption.directory.howList": "යතුරු නාමාවලිය යනු Parley ලබා දෙන සෑම යතුරකම පොදු ලැයිස්තුවකි. එයට යතුරු එක් කෙරෙන්නේ පමණි. එහි ඇති කිසිවක් වෙනස් කිරීමට හෝ ඉවත් කිරීමට නොහැක.",
+  "encryption.directory.howSame": "සැමගේ යෙදුමට පෙනෙන්නේ එකම ලැයිස්තුවයි. ඔබේ යෙදුම බලන සෑම වතාවකම, අවසන් වතාවේ සිට ලැයිස්තුව වැඩි වී ඇත්තේ පමණක් බව එය පරීක්ෂා කරයි.",
+  "encryption.directory.howFool": "{name} ට අයත් නොවන යතුරක් රිංගවීමට, Parley විවිධ පුද්ගලයින්ට විවිධ ලැයිස්තු පෙන්විය යුතුය. ඔබේ යෙදුම එය පරීක්ෂා කරයි.",
+  "encryption.directory.howOwn": "{name} ගේ යෙදුම ඔවුන්ගේම ගිණුම සඳහා ලැයිස්තුව නිරීක්ෂණය කර, ඔවුන්ගේ උපාංගවලින් එකක් නොවන යතුරක් පෙනී සිටියොත් ඔවුන්ට අනතුරු අඟවයි. ඔබේ යෙදුමද ඔබ වෙනුවෙන් එයම කරයි.",
+  "encryption.directory.howFoot": "මෙය ඉබේම, පසුබිමේ සිදු වේ. ආරක්ෂක අංක මුහුණට මුහුණ සැසඳීම තවමත් වඩාත්ම විශ්වසනීය පරීක්ෂාවයි.",
+  "business.mark": "ව්‍යාපාර",
+  "business.markLabel": "ව්‍යාපාරික ගිණුම",
+  "business.hours": "වේලාවන්",
+  "business.openNow": "දැන් විවෘතයි",
+  "business.closedNow": "දැන් වසා ඇත",
+  "business.awayNow": "දැන් නොමැත",
+  "business.closesAt": "{time} ට වසයි",
+  "business.opensToday": "අද {time} ට විවෘත වේ",
+  "business.opensTomorrow": "හෙට {time} ට විවෘත වේ",
+  "business.opensOn": "{day} {time} ට විවෘත වේ",
+  "business.allDay": "පැය 24ම විවෘතයි",
+  "business.closedDay": "වසා ඇත",
   "business.dayHours": "{open} – {close}", // en
-  "business.theirTime": "Times are {city} time", // en
-  "business.address": "Address", // en
-  "business.website": "Website", // en
-  "business.email": "Email", // en
-  "business.catalogue": "Catalogue", // en
-  "business.catalogueCount_one": "{count} item", // en
-  "business.catalogueCount_other": "{count} items", // en
-  "business.catalogueEmpty": "Nothing in the catalogue yet.", // en
-  "business.catalogueFailed": "The catalogue didn’t load.", // en
-  "business.publicNote": "A business profile is public. Your chats with a business are end-to-end encrypted, like every chat on Parley.", // en
-  "business.item.ask": "Ask about this", // en
-  "business.item.openLink": "Open link", // en
-  "business.item.noPrice": "Ask for price", // en
-  "business.item.photo": "Photo {n} of {count}", // en
-  "business.item.open": "Open {name}", // en
-  "business.labels": "Labels", // en
-  "business.labelsNone": "None", // en
-  "mediaDownload.title": "Media auto-download", // en
-  "mediaDownload.default": "Default", // en
-  "mediaDownload.always": "Always", // en
-  "mediaDownload.never": "Never", // en
-  "mediaDownload.defaultSub": "As your lists in Settings say for each network", // en
-  "mediaDownload.alwaysSub": "Photos, videos, audio and documents load by themselves on any network", // en
-  "mediaDownload.alwaysGroupSub": "Everything loads by itself on any network, from everyone here, contacts or not", // en
-  "mediaDownload.neverSub": "Everything waits until you tap it", // en
-  "mediaDownload.rowDefault": "Default: as Settings says", // en
-  "mediaDownload.rowAlways": "Always: loads by itself", // en
-  "mediaDownload.rowNever": "Never: waits for a tap", // en
-  "mediaDownload.note": "Your own media always shows. A file over 100 MB always waits for a tap.", // en
-  "mediaDownload.waitingNote": "Until you accept this chat, media from people who aren’t your contacts waits for a tap, whatever you pick here.", // en
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "business.theirTime": "වේලාවන් {city} වේලාවෙනි",
+  "business.address": "ලිපිනය",
+  "business.website": "වෙබ් අඩවිය",
+  "business.email": "ඊමේල්",
+  "business.catalogue": "නාමාවලිය",
+  "business.catalogueCount_one": "භාණ්ඩ {count}",
+  "business.catalogueCount_other": "භාණ්ඩ {count}",
+  "business.catalogueEmpty": "නාමාවලියේ තවම කිසිවක් නැත.",
+  "business.catalogueFailed": "නාමාවලිය පූරණය නොවීය.",
+  "business.publicNote": "ව්‍යාපාරික පැතිකඩ පොදුයි. Parley හි සෑම චැට් එකක් මෙන්ම, ව්‍යාපාරයක් සමඟ ඔබේ චැට් අගින් අගටම සංකේතනය කර ඇත.",
+  "business.item.ask": "මේ ගැන අසන්න",
+  "business.item.openLink": "සබැඳිය විවෘත කරන්න",
+  "business.item.noPrice": "මිල අසන්න",
+  "business.item.photo": "ඡායාරූපය {n} / {count}",
+  "business.item.open": "{name} විවෘත කරන්න",
+  "business.labels": "ලේබල",
+  "business.labelsNone": "කිසිවක් නැත",
 };

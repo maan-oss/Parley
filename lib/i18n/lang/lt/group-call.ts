@@ -50,10 +50,10 @@ export const lt: Translation<typeof en> = {
   "voiceChat.joined_one": "Prisijungė: {count}",
   "voiceChat.joined_other": "Prisijungė: {count}",
   "voiceChat.joined_few": "Prisijungė: {count}",
+  "voiceChat.raiseHand": "Pakelti ranką",
+  "voiceChat.lowerHand": "Nuleisti ranką",
+  "voiceChat.handUp": "Ranka pakelta",
+  "voiceChat.react": "Reaguoti",
+  "voiceChat.reactWith": "Reaguoti: {emoji}",
   "voiceChat.noMic": "Parley reikia jūsų mikrofono, kad prisijungtumėte prie balso pokalbio.",
-  "voiceChat.raiseHand": "Raise hand", // en
-  "voiceChat.lowerHand": "Lower hand", // en
-  "voiceChat.handUp": "Hand raised", // en
-  "voiceChat.react": "React", // en
-  "voiceChat.reactWith": "React with {emoji}", // en
 };

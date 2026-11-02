@@ -85,13 +85,13 @@ export const rw: Translation<typeof en> = {
   "favorites.rowTitle": "Ukunzwe",
   "favorites.rowHint": "Agaragara mu bakunzwe",
   "folders.new": "Ububiko bushya",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
+  "folders.auto": "Ongeramo mu buryo bwikora",
+  "folders.leaveOut": "Reka hanze",
+  "folders.rule.groups": "Amatsinda yose",
+  "folders.rule.direct": "Ibiganiro byose by’umuntu umwe n’undi",
+  "folders.rule.unread": "Ibiganiro byose bitarasomwa",
+  "folders.rule.excludeMuted": "Ibiganiro byafunzwe amajwi",
+  "folders.rule.excludeRead": "Ibiganiro wasomye",
   "folders.edit": "Hindura ububiko",
   "folders.name": "Izina ry’ububiko",
   "folders.chats": "Ibiganiro biri muri uyu bubiko",
@@ -334,11 +334,11 @@ export const rw: Translation<typeof en> = {
   "select.unfavourited_one": "Ikiganiro {count} cyakuwe mu bakunzwe",
   "select.unfavourited_other": "Ibiganiro {count} byakuwe mu bakunzwe",
   "alert.reacted": "Yagize icyiyumvo ku butumwa bwawe",
-  "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.on": "Ibirango: {names}",
+  "labels.menu": "Shyira ikirango ku kiganiro",
+  "labels.sheetTitle": "Shyira ikirango ku kiganiro",
+  "labels.sheetHint": "Tora ibirango iki kiganiro kigomba kugira.",
+  "labels.none": "Nta birango urabona. Kora ikirango, hanyuma ukishyire kuri iki kiganiro.",
+  "labels.new": "Ikirango gishya",
+  "labels.saved": "Ibirango byabitswe",
 };

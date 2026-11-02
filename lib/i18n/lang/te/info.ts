@@ -13,6 +13,13 @@ export const te: Translation<typeof en> = {
   "memberAdmin": "{name}, అడ్మిన్",
   "members_one": "{count} సభ్యుడు",
   "members_other": "{count} మంది సభ్యులు",
+  "membersSeeAll_one": "See all {count}", // en
+  "membersSeeAll_other": "See all {count}", // en
+  "membersSeeAllHint": "Search by name or username", // en
+  "membersSearch": "Search members", // en
+  "membersNoMatch": "No member matches “{query}”", // en
+  "membersFound_one": "{count} member found", // en
+  "membersFound_other": "{count} members found", // en
   "subtitle.group_one": "గ్రూప్ · {count} సభ్యుడు",
   "subtitle.group_other": "గ్రూప్ · {count} మంది సభ్యులు",
   "subtitle.channel_one": "ఛానల్ · {count} సభ్యుడు",
@@ -203,6 +210,11 @@ export const te: Translation<typeof en> = {
   "translate.tipOne": "ఒక్క మెసేజ్‌ను మాత్రమే అనువదించడానికి, దాన్ని నొక్కి పట్టుకుని, అనువదించు ఎంచుకోండి.",
   "translate.tipOriginal": "అనువాదం కింద, పంపినప్పటి పదాలు చూడటానికి అసలైనది చూపించు నొక్కండి.",
   "translate.tipPrivacy": "అనువాదం చేసేది Parley అనువాద సేవ. ఫలితం మీకు మాత్రమే కనిపిస్తుంది, మీ స్వంత మెసేజ్‌లు మీరు రాసినట్టే వెళ్తాయి.",
+  "translate.tipDevice": "మీ పరికరం వీలైనప్పుడు అనువదిస్తుంది, కాబట్టి పదాలు అందులోనే ఉంటాయి. ఫలితం మీకు మాత్రమే కనిపిస్తుంది, మీ సొంత మెసేజ్‌లు మీరు రాసినట్టే వెళ్తాయి.",
+  "translate.server": "Parley సర్వర్‌ను ఉపయోగించండి",
+  "translate.serverOn": "ఈ పరికరం చేయలేనప్పుడు, పదాలు Parley సర్వర్‌కు వెళ్తాయి, అది ఏదీ ఉంచుకోదు.",
+  "translate.serverOff": "ఈ పరికరం మాత్రమే అనువదిస్తుంది. అది చేయలేని మెసేజ్‌లు ఉన్నట్టే ఉంటాయి.",
+  "translate.serverAsk": "ఈ పరికరం ఒక మెసేజ్‌ను అనువదించలేనప్పుడు మొదటిసారి Parley అడుగుతుంది.",
   "privacy.name": "చాట్ గోప్యత",
   "privacy.onShort": "ఎగుమతి, ఫార్వర్డ్ మరియు మీడియా సేవ్ లేవు",
   "privacy.offShort": "ఎగుమతి, ఫార్వర్డ్ మరియు మీడియా సేవ్ ఆపండి",
@@ -323,6 +335,19 @@ export const te: Translation<typeof en> = {
   "notify.vibrateLong": "పొడవైనది",
   "notify.vibrateNone": "ఈ పరికరం Parley కోసం వైబ్రేట్ అవ్వదు. మీ ఫోన్‌లో మాత్రం ఈ ఎంపిక వర్తిస్తుంది.",
   "notify.vibrateHint": "Parley తెరిచి ఉన్నప్పుడు ఈ చాట్‌లోని మెసేజ్ ఇలా వైబ్రేట్ అవుతుంది, ఫోన్ అనుమతించిన చోట దాని అలర్ట్‌లు కూడా.",
+  "mediaDownload.title": "మీడియా ఆటో-డౌన్‌లోడ్",
+  "mediaDownload.default": "డిఫాల్ట్",
+  "mediaDownload.always": "ఎల్లప్పుడూ",
+  "mediaDownload.never": "ఎప్పుడూ కాదు",
+  "mediaDownload.defaultSub": "ప్రతి నెట్‌వర్క్‌కు సెట్టింగ్‌లలో మీ జాబితాలు చెప్పినట్లు",
+  "mediaDownload.alwaysSub": "ఫోటోలు, వీడియోలు, ఆడియో, డాక్యుమెంట్‌లు ఏ నెట్‌వర్క్‌లోనైనా వాటంతట అవే లోడ్ అవుతాయి",
+  "mediaDownload.alwaysGroupSub": "ఏ నెట్‌వర్క్‌లోనైనా ఇక్కడ ఉన్న అందరి నుండి, కాంటాక్ట్‌లు అయినా కాకపోయినా, అన్నీ వాటంతట అవే లోడ్ అవుతాయి",
+  "mediaDownload.neverSub": "మీరు నొక్కే వరకు అన్నీ వేచి ఉంటాయి",
+  "mediaDownload.rowDefault": "డిఫాల్ట్: సెట్టింగ్‌లలో ఉన్నట్లు",
+  "mediaDownload.rowAlways": "ఎల్లప్పుడూ: వాటంతట అవే లోడ్ అవుతాయి",
+  "mediaDownload.rowNever": "ఎప్పుడూ కాదు: నొక్కే వరకు వేచి ఉంటాయి",
+  "mediaDownload.note": "మీ సొంత మీడియా ఎప్పుడూ కనిపిస్తుంది. 100 MB కంటే పెద్ద ఫైల్ ఎప్పుడూ నొక్కే వరకు వేచి ఉంటుంది.",
+  "mediaDownload.waitingNote": "మీరు ఈ చాట్‌ను అంగీకరించే వరకు, మీ కాంటాక్ట్‌లు కాని వ్యక్తుల మీడియా, మీరు ఇక్కడ ఏది ఎంచుకున్నా, నొక్కే వరకు వేచి ఉంటుంది.",
   "notify.summary": "{tone} · {vibration} వైబ్రేషన్",
   "notify.note": "ఈ చాట్‌కు మాత్రమే, మీ అన్ని పరికరాల్లో. Parley మూసి ఉన్నప్పుడు అలర్ట్‌లు ఫోన్ సొంత శబ్దాన్ని వాడతాయి, చాట్ సైలెంట్‌లో ఉంటే నిశ్శబ్దంగా వస్తాయి.",
   "common.title_one": "{count} ఉమ్మడి గ్రూప్",
@@ -333,8 +358,8 @@ export const te: Translation<typeof en> = {
   "common.all_other": "మొత్తం {count} చూడండి",
   "common.less": "తక్కువ చూపించండి",
   "common.justYou": "మీరు, {name}",
-  "common.withMore_one": "{names} +{count}",
-  "common.withMore_other": "{names} +{count}",
+  "common.withMore_one": "{names} +{count}", // en
+  "common.withMore_other": "{names} +{count}", // en
   "encryption.groupReactions": "రియాక్షన్‌లు",
   "encryption.groupOpen": "ఇంకా ఎండ్-టు-ఎండ్ ఎన్‌క్రిప్ట్ కానివి: గ్రూప్ ఫోటో, గ్రూప్‌లో ఎవరు ఉన్నారు, అడ్మిన్‌లు ఎవరు, ఏ మెసేజ్‌లు పిన్ చేయబడ్డాయి (వాటిలో ఏముందో కాదు).",
   "encryption.tabCode": "కోడ్",
@@ -354,74 +379,49 @@ export const te: Translation<typeof en> = {
   "encryption.scan.otherBody": "మీ చాట్ భద్రతా సంఖ్యను తెరిచి కోడ్ చూపించమని {name}ని అడగండి.",
   "encryption.scan.noCamera": "కెమెరా అందుబాటులో లేదు",
   "encryption.scan.noCameraBody": "Parleyకి కెమెరాను అనుమతించండి, లేదా బదులుగా {name}తో సంఖ్యలను సరిపోల్చండి.",
-  "encryption.directory.checking": "Checking Parley’s key directory…", // en
-  "encryption.directory.checked": "Checked in Parley’s key directory · {when}", // en
-  "encryption.directory.unchecked": "Not checked in Parley’s key directory yet", // en
-  "encryption.directory.how": "How this works", // en
-  "encryption.directory.failed": "These keys don’t match Parley’s key directory", // en
-  "encryption.directory.failedBody": "Your app couldn’t confirm that the keys it was given for {name} are the ones Parley lists for everyone. Compare safety numbers in person before you share anything private.", // en
-  "encryption.directory.howTitle": "Key directory", // en
-  "encryption.directory.howHeading": "Everyone sees the same list of keys", // en
-  "encryption.directory.howIntro": "Your app checked that the keys it uses to encrypt to {name} are in Parley’s key directory.", // en
-  "encryption.directory.howFailed": "This time the check failed: the keys your app was given for {name} weren’t in the list everyone sees, or the list wasn’t the one your app saw before.", // en
-  "encryption.directory.howList": "The key directory is a public list of every key Parley hands out. Keys are only ever added to it. Nothing in it can be changed or taken out.", // en
-  "encryption.directory.howSame": "Everyone’s app sees the same list. Each time yours looks, it checks that the list has only grown since the last time.", // en
-  "encryption.directory.howFool": "To slip in a key that isn’t {name}’s, Parley would have to show different lists to different people. Your app checks for that.", // en
-  "encryption.directory.howOwn": "{name}’s app watches the list for their own account and warns them if a key shows up that isn’t one of their devices. Yours does the same for you.", // en
-  "encryption.directory.howFoot": "This happens on its own, in the background. Comparing safety numbers in person is still the surest check.", // en
-  "translate.tipDevice": "This device does the translating when it can, so the words stay on it. Only you see the result, and your own messages go as you wrote them.", // en
-  "translate.server": "Use Parley’s server", // en
-  "translate.serverOn": "When this device can’t, the words go to Parley’s server, which keeps nothing.", // en
-  "translate.serverOff": "Only this device translates. Messages it can’t do stay as they are.", // en
-  "translate.serverAsk": "Parley asks the first time this device can’t translate a message.", // en
-  "business.mark": "Business", // en
-  "business.markLabel": "Business account", // en
-  "business.hours": "Hours", // en
-  "business.openNow": "Open now", // en
-  "business.closedNow": "Closed now", // en
-  "business.awayNow": "Away right now", // en
-  "business.closesAt": "Closes at {time}", // en
-  "business.opensToday": "Opens today at {time}", // en
-  "business.opensTomorrow": "Opens tomorrow at {time}", // en
-  "business.opensOn": "Opens {day} at {time}", // en
-  "business.allDay": "Open 24 hours", // en
-  "business.closedDay": "Closed", // en
+  "encryption.directory.checking": "Parley కీ డైరెక్టరీని తనిఖీ చేస్తోంది…",
+  "encryption.directory.checked": "Parley కీ డైరెక్టరీలో తనిఖీ చేశారు · {when}",
+  "encryption.directory.unchecked": "Parley కీ డైరెక్టరీలో ఇంకా తనిఖీ చేయలేదు",
+  "encryption.directory.how": "ఇది ఎలా పనిచేస్తుంది",
+  "encryption.directory.failed": "ఈ కీలు Parley కీ డైరెక్టరీతో సరిపోలడం లేదు",
+  "encryption.directory.failedBody": "{name} కోసం మీ యాప్‌కు ఇచ్చిన కీలు, అందరి కోసం Parley జాబితా చేసినవే అని మీ యాప్ నిర్ధారించలేకపోయింది. ఏదైనా ప్రైవేట్‌గా షేర్ చేసే ముందు భద్రతా సంఖ్యలను ప్రత్యక్షంగా పోల్చుకోండి.",
+  "encryption.directory.howTitle": "కీ డైరెక్టరీ",
+  "encryption.directory.howHeading": "అందరికీ ఒకే కీల జాబితా కనిపిస్తుంది",
+  "encryption.directory.howIntro": "{name}కు ఎన్‌క్రిప్ట్ చేయడానికి మీ యాప్ ఉపయోగించే కీలు Parley కీ డైరెక్టరీలో ఉన్నాయో లేదో అది తనిఖీ చేసింది.",
+  "encryption.directory.howFailed": "ఈసారి తనిఖీ విఫలమైంది: {name} కోసం మీ యాప్‌కు ఇచ్చిన కీలు అందరికీ కనిపించే జాబితాలో లేవు, లేదా ఆ జాబితా మీ యాప్ ఇంతకుముందు చూసినది కాదు.",
+  "encryption.directory.howList": "కీ డైరెక్టరీ అనేది Parley ఇచ్చే ప్రతి కీ యొక్క బహిరంగ జాబితా. దీనిలో కీలను జోడించడం మాత్రమే జరుగుతుంది. దీనిలోని వాటిని మార్చడం గానీ తీసేయడం గానీ కుదరదు.",
+  "encryption.directory.howSame": "అందరి యాప్‌లకూ ఒకే జాబితా కనిపిస్తుంది. మీ యాప్ చూసిన ప్రతిసారీ, గత సారి నుండి ఆ జాబితా పెరిగిందే తప్ప మారలేదని తనిఖీ చేస్తుంది.",
+  "encryption.directory.howFool": "{name}ది కాని కీని చొప్పించాలంటే, Parley వేర్వేరు వ్యక్తులకు వేర్వేరు జాబితాలు చూపించాల్సి ఉంటుంది. మీ యాప్ దాన్ని తనిఖీ చేస్తుంది.",
+  "encryption.directory.howOwn": "{name} యాప్ వారి సొంత ఖాతా కోసం జాబితాను గమనిస్తూ, వారి పరికరాలలో ఒకటి కాని కీ కనిపిస్తే వారిని హెచ్చరిస్తుంది. మీ యాప్ కూడా మీ కోసం అదే చేస్తుంది.",
+  "encryption.directory.howFoot": "ఇది వెనుక, దానంతట అదే జరుగుతుంది. భద్రతా సంఖ్యలను ప్రత్యక్షంగా పోల్చుకోవడమే ఇప్పటికీ అత్యంత నమ్మదగిన తనిఖీ.",
+  "business.mark": "బిజినెస్",
+  "business.markLabel": "బిజినెస్ ఖాతా",
+  "business.hours": "సమయాలు",
+  "business.openNow": "ఇప్పుడు తెరిచి ఉంది",
+  "business.closedNow": "ఇప్పుడు మూసి ఉంది",
+  "business.awayNow": "ఇప్పుడు అందుబాటులో లేరు",
+  "business.closesAt": "{time}కు మూసివేస్తారు",
+  "business.opensToday": "ఈ రోజు {time}కు తెరుస్తారు",
+  "business.opensTomorrow": "రేపు {time}కు తెరుస్తారు",
+  "business.opensOn": "{day} {time}కు తెరుస్తారు",
+  "business.allDay": "24 గంటలూ తెరిచి ఉంటుంది",
+  "business.closedDay": "మూసి ఉంది",
   "business.dayHours": "{open} – {close}", // en
-  "business.theirTime": "Times are {city} time", // en
-  "business.address": "Address", // en
-  "business.website": "Website", // en
-  "business.email": "Email", // en
-  "business.catalogue": "Catalogue", // en
-  "business.catalogueCount_one": "{count} item", // en
-  "business.catalogueCount_other": "{count} items", // en
-  "business.catalogueEmpty": "Nothing in the catalogue yet.", // en
-  "business.catalogueFailed": "The catalogue didn’t load.", // en
-  "business.publicNote": "A business profile is public. Your chats with a business are end-to-end encrypted, like every chat on Parley.", // en
-  "business.item.ask": "Ask about this", // en
-  "business.item.openLink": "Open link", // en
-  "business.item.noPrice": "Ask for price", // en
-  "business.item.photo": "Photo {n} of {count}", // en
-  "business.item.open": "Open {name}", // en
-  "business.labels": "Labels", // en
-  "business.labelsNone": "None", // en
-  "mediaDownload.title": "Media auto-download", // en
-  "mediaDownload.default": "Default", // en
-  "mediaDownload.always": "Always", // en
-  "mediaDownload.never": "Never", // en
-  "mediaDownload.defaultSub": "As your lists in Settings say for each network", // en
-  "mediaDownload.alwaysSub": "Photos, videos, audio and documents load by themselves on any network", // en
-  "mediaDownload.alwaysGroupSub": "Everything loads by itself on any network, from everyone here, contacts or not", // en
-  "mediaDownload.neverSub": "Everything waits until you tap it", // en
-  "mediaDownload.rowDefault": "Default: as Settings says", // en
-  "mediaDownload.rowAlways": "Always: loads by itself", // en
-  "mediaDownload.rowNever": "Never: waits for a tap", // en
-  "mediaDownload.note": "Your own media always shows. A file over 100 MB always waits for a tap.", // en
-  "mediaDownload.waitingNote": "Until you accept this chat, media from people who aren’t your contacts waits for a tap, whatever you pick here.", // en
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "business.theirTime": "సమయాలు {city} సమయం ప్రకారం",
+  "business.address": "చిరునామా",
+  "business.website": "వెబ్‌సైట్",
+  "business.email": "ఈమెయిల్",
+  "business.catalogue": "కేటలాగ్",
+  "business.catalogueCount_one": "{count} ఐటెమ్",
+  "business.catalogueCount_other": "{count} ఐటెమ్‌లు",
+  "business.catalogueEmpty": "కేటలాగ్‌లో ఇంకా ఏమీ లేదు.",
+  "business.catalogueFailed": "కేటలాగ్ లోడ్ కాలేదు.",
+  "business.publicNote": "బిజినెస్ ప్రొఫైల్ బహిరంగం. Parleyలోని ప్రతి చాట్‌లాగే, బిజినెస్‌తో మీ చాట్‌లు ఎండ్-టు-ఎండ్ ఎన్‌క్రిప్ట్ చేయబడ్డాయి.",
+  "business.item.ask": "దీని గురించి అడగండి",
+  "business.item.openLink": "లింక్ తెరవండి",
+  "business.item.noPrice": "ధర అడగండి",
+  "business.item.photo": "ఫోటో {n} / {count}",
+  "business.item.open": "{name} తెరవండి",
+  "business.labels": "లేబుల్‌లు",
+  "business.labelsNone": "ఏవీ లేవు",
 };

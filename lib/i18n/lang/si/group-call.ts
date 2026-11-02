@@ -46,10 +46,10 @@ export const si: Translation<typeof en> = {
   "voiceChat.ended": "හඬ චැට් එක අවසන් විය",
   "voiceChat.joined_one": "{count} දෙනෙක් එක් වුණා",
   "voiceChat.joined_other": "{count} දෙනෙක් එක් වුණා",
+  "voiceChat.raiseHand": "අත ඔසවන්න",
+  "voiceChat.lowerHand": "අත පහත් කරන්න",
+  "voiceChat.handUp": "අත ඔසවා ඇත",
+  "voiceChat.react": "ප්‍රතික්‍රියා දක්වන්න",
+  "voiceChat.reactWith": "{emoji} සමඟ ප්‍රතික්‍රියා දක්වන්න",
   "voiceChat.noMic": "හඬ චැට් එකට එක්වීමට Parley හට ඔබේ මයික්‍රොෆෝනය අවශ්‍යයි.",
-  "voiceChat.raiseHand": "Raise hand", // en
-  "voiceChat.lowerHand": "Lower hand", // en
-  "voiceChat.handUp": "Hand raised", // en
-  "voiceChat.react": "React", // en
-  "voiceChat.reactWith": "React with {emoji}", // en
 };

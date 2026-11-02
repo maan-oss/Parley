@@ -46,10 +46,10 @@ export const sq: Translation<typeof en> = {
   "voiceChat.ended": "Biseda zanore përfundoi",
   "voiceChat.joined_one": "U bashkua {count} person",
   "voiceChat.joined_other": "U bashkuan {count} persona",
+  "voiceChat.raiseHand": "Ngri dorën",
+  "voiceChat.lowerHand": "Ul dorën",
+  "voiceChat.handUp": "Dora e ngritur",
+  "voiceChat.react": "Reago",
+  "voiceChat.reactWith": "Reago me {emoji}",
   "voiceChat.noMic": "Parley ka nevojë për mikrofonin tuaj që të bashkoheni me bisedën zanore.",
-  "voiceChat.raiseHand": "Raise hand", // en
-  "voiceChat.lowerHand": "Lower hand", // en
-  "voiceChat.handUp": "Hand raised", // en
-  "voiceChat.react": "React", // en
-  "voiceChat.reactWith": "React with {emoji}", // en
 };

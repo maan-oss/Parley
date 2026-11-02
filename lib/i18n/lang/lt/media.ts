@@ -20,6 +20,7 @@ export const lt: Translation<typeof en> = {
   "playVideo": "Leisti vaizdo įrašą",
   "videoLength": "Vaizdo įrašas · {length}",
   "tapToLoad": "Palieskite, kad įkeltumėte",
+  "notContact": "Ne jūsų kontaktas",
   "loadPhoto": "Įkelti nuotrauką",
   "loadPhotos_one": "Įkelti {count} nuotrauką",
   "loadPhotos_other": "Įkelti {count} nuotraukų",
@@ -335,8 +336,7 @@ export const lt: Translation<typeof en> = {
   "scan.filter.color": "Spalvotas",
   "scan.filter.gray": "Pilkos spalvos atspalviai",
   "scan.send": "Siųsti",
+  "scan.reading": "Skaitomas tekstas…",
+  "scan.skipReading": "Praleisti teksto skaitymą",
   "viewer.playMotion": "Paleisti judesį",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

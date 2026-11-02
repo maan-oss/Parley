@@ -246,75 +246,75 @@ export const af: Translation<typeof en> = {
   "music.part": "Die deel van die liedjie wat speel",
   "music.dragNote": "Sleep langs die liedjie om die 15 sekondes te kies wat speel.",
   "music.another": "Kies ’n ander",
-  "close.title": "Close friends", // en
-  "close.empty": "Choose who gets your close friends updates", // en
-  "close.edit": "Edit your close friends", // en
-  "close.editShort": "Edit", // en
-  "close.note": "When you share an update you can send it to your close friends only. They see a green ring on it, and nobody else gets it, whatever your status privacy says.", // en
-  "close.saved": "Close friends: {who}", // en
-  "close.cleared": "Your close friends list is empty", // en
-  "close.none": "No close friends yet", // en
-  "close.count_one": "{count} close friend", // en
-  "close.count_other": "{count} close friends", // en
-  "tile.closeLabel": "{label}, for close friends", // en
-  "share.whoTitle": "Who gets this update", // en
-  "share.rule": "My status privacy", // en
-  "share.note": "A close friends update goes only to the people on your list, even if your status privacy changes later, and shows a green ring.", // en
-  "schedule.button": "Schedule", // en
-  "schedule.set": "Shares {when}. Change the time", // en
+  "close.title": "Beste vriende",
+  "close.empty": "Kies wie u beste vriende-opdaterings kry",
+  "close.edit": "Wysig u beste vriende",
+  "close.editShort": "Wysig",
+  "close.note": "Wanneer u ’n opdatering deel, kan u dit net na u beste vriende stuur. Hulle sien ’n groen ring daarop, en niemand anders kry dit nie, wat ook al u statusprivaatheid sê.",
+  "close.saved": "Beste vriende: {who}",
+  "close.cleared": "U lys beste vriende is leeg",
+  "close.none": "Nog geen beste vriende nie",
+  "close.count_one": "{count} beste vriend",
+  "close.count_other": "{count} beste vriende",
+  "tile.closeLabel": "{label}, vir beste vriende",
+  "share.whoTitle": "Wie hierdie opdatering kry",
+  "share.rule": "My statusprivaatheid",
+  "share.note": "’n Beste vriende-opdatering gaan net na die mense op u lys, selfs al verander u statusprivaatheid later, en wys ’n groen ring.",
+  "schedule.button": "Skeduleer",
+  "schedule.set": "Word {when} gedeel. Verander die tyd",
   "schedule.shortWhen": "{day} {time}", // en
-  "schedule.clear": "Share now instead", // en
-  "schedule.title": "Schedule update", // en
-  "schedule.note": "The update is sealed on this device now, so Parley holds it without being able to read it. It’s shared at this time and lasts 24 hours from then. You can change or cancel it from My status.", // en
-  "schedule.confirm": "Schedule for {when}", // en
-  "schedule.shareLater": "Schedule update", // en
-  "schedule.booked": "Update scheduled for {when}", // en
-  "scheduled.title": "Scheduled", // en
-  "scheduled.hidden": "Scheduled on another device", // en
-  "scheduled.label": "Scheduled update: {what}, shares {when}", // en
-  "scheduled.closeLine": "Close friends · {what}", // en
-  "scheduled.edit": "Change the scheduled update", // en
-  "scheduled.cancel": "Cancel the scheduled update", // en
-  "scheduled.editTitle": "Scheduled update", // en
-  "scheduled.editNote": "It’s shared at the new time and lasts 24 hours from then.", // en
-  "scheduled.save": "Save for {when}", // en
-  "scheduled.shareNow": "Share now", // en
-  "scheduled.cancelShort": "Cancel it", // en
-  "scheduled.moved": "Update now shares {when}", // en
-  "scheduled.sharedNow": "Update shared", // en
-  "scheduled.cancelTitle": "Cancel this scheduled update?", // en
-  "scheduled.cancelBody": "It won’t be shared. Its photo or video is deleted from Parley’s server, and nobody it mentions gets a note.", // en
-  "scheduled.keep": "Keep it", // en
-  "scheduled.cancelConfirm": "Cancel update", // en
-  "scheduled.cancelled": "Scheduled update cancelled", // en
-  "scheduled.mentionNote": "Mention in your scheduled update", // en
-  "archive.title": "Archive", // en
-  "archive.open_one": "Archive, {count} update kept on this device", // en
-  "archive.open_other": "Archive, {count} updates kept on this device", // en
-  "archive.rowSub_one": "{count} update kept on this device", // en
-  "archive.rowSub_other": "{count} updates kept on this device", // en
-  "archive.onlyHere": "On this device only", // en
-  "archive.settings": "Archive settings", // en
-  "archive.offTitle": "The archive is off on this device", // en
-  "archive.offText": "New updates aren’t kept here. Turn on “Keep my updates in the archive on this device” to keep them.", // en
-  "archive.emptyTitle": "Nothing in your archive yet", // en
-  "archive.emptyText": "Your updates are kept here after they leave your status, on this device only.", // en
-  "archive.count_one": "{count} update", // en
-  "archive.count_other": "{count} updates", // en
+  "schedule.clear": "Deel eerder nou",
+  "schedule.title": "Skeduleer opdatering",
+  "schedule.note": "Die opdatering word nou op hierdie toestel geënkripteer, so Parley hou dit sonder om dit te kan lees. Dit word op hierdie tyd gedeel en duur 24 uur vanaf dan. U kan dit verander of kanselleer vanaf My status.",
+  "schedule.confirm": "Skeduleer vir {when}",
+  "schedule.shareLater": "Skeduleer opdatering",
+  "schedule.booked": "Opdatering geskeduleer vir {when}",
+  "scheduled.title": "Geskeduleer",
+  "scheduled.hidden": "Op ’n ander toestel geskeduleer",
+  "scheduled.label": "Geskeduleerde opdatering: {what}, word {when} gedeel",
+  "scheduled.closeLine": "Beste vriende · {what}",
+  "scheduled.edit": "Verander die geskeduleerde opdatering",
+  "scheduled.cancel": "Kanselleer die geskeduleerde opdatering",
+  "scheduled.editTitle": "Geskeduleerde opdatering",
+  "scheduled.editNote": "Dit word op die nuwe tyd gedeel en duur 24 uur vanaf dan.",
+  "scheduled.save": "Stoor vir {when}",
+  "scheduled.shareNow": "Deel nou",
+  "scheduled.cancelShort": "Kanselleer dit",
+  "scheduled.moved": "Opdatering word nou {when} gedeel",
+  "scheduled.sharedNow": "Opdatering gedeel",
+  "scheduled.cancelTitle": "Kanselleer hierdie geskeduleerde opdatering?",
+  "scheduled.cancelBody": "Dit sal nie gedeel word nie. Die foto of video daarvan word van Parley se bediener uitgevee, en niemand wat genoem word, kry ’n kennisgewing nie.",
+  "scheduled.keep": "Behou dit",
+  "scheduled.cancelConfirm": "Kanselleer opdatering",
+  "scheduled.cancelled": "Geskeduleerde opdatering gekanselleer",
+  "scheduled.mentionNote": "Noem in u geskeduleerde opdatering",
+  "archive.title": "Argief",
+  "archive.open_one": "Argief, {count} opdatering op hierdie toestel bewaar",
+  "archive.open_other": "Argief, {count} opdaterings op hierdie toestel bewaar",
+  "archive.rowSub_one": "{count} opdatering op hierdie toestel bewaar",
+  "archive.rowSub_other": "{count} opdaterings op hierdie toestel bewaar",
+  "archive.onlyHere": "Net op hierdie toestel",
+  "archive.settings": "Argiefinstellings",
+  "archive.offTitle": "Die argief is af op hierdie toestel",
+  "archive.offText": "Nuwe opdaterings word nie hier bewaar nie. Skakel “Bewaar my opdaterings in die argief op hierdie toestel” aan om hulle te bewaar.",
+  "archive.emptyTitle": "Nog niks in u argief nie",
+  "archive.emptyText": "U opdaterings word hier bewaar nadat hulle u status verlaat, net op hierdie toestel.",
+  "archive.count_one": "{count} opdatering",
+  "archive.count_other": "{count} opdaterings",
   "archive.tile": "{what}, {date}", // en
-  "archive.liveLabel": "{label}, still on your status", // en
-  "archive.viewer": "Archived update", // en
-  "archive.shareAgain": "Share again", // en
-  "archive.delete": "Delete from archive", // en
-  "archive.deleteTitle": "Delete from the archive?", // en
-  "archive.deleteBody": "It’s deleted from this device. If it’s still on your status, it stays there until it expires.", // en
-  "archive.gone": "That update isn’t in the archive on this device any more.", // en
-  "archive.setting": "Keep my updates in the archive on this device", // en
-  "archive.settingNote": "Your updates are kept on this device only, never on Parley’s server, so you can see them and share them again after they expire. Up to your latest {max}. Signing out of this browser clears them.", // en
-  "archive.clear": "Clear the archive on this device", // en
-  "archive.clearTitle": "Clear the archive?", // en
-  "archive.clearBody_one": "{count} update kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearBody_other": "{count} updates kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearConfirm": "Clear", // en
-  "archive.cleared": "Archive cleared", // en
+  "archive.liveLabel": "{label}, nog op u status",
+  "archive.viewer": "Geargiveerde opdatering",
+  "archive.shareAgain": "Deel weer",
+  "archive.delete": "Vee uit argief uit",
+  "archive.deleteTitle": "Uit die argief uitvee?",
+  "archive.deleteBody": "Dit word van hierdie toestel uitgevee. As dit nog op u status is, bly dit daar totdat dit verstryk.",
+  "archive.gone": "Daardie opdatering is nie meer in die argief op hierdie toestel nie.",
+  "archive.setting": "Bewaar my opdaterings in die argief op hierdie toestel",
+  "archive.settingNote": "U opdaterings word net op hierdie toestel bewaar, nooit op Parley se bediener nie, sodat u hulle kan sien en weer kan deel nadat hulle verstryk het. Tot u nuutste {max}. As u by hierdie blaaier afteken, word hulle uitgevee.",
+  "archive.clear": "Maak die argief op hierdie toestel leeg",
+  "archive.clearTitle": "Maak die argief leeg?",
+  "archive.clearBody_one": "{count} opdatering wat op hierdie toestel bewaar word, sal uitgevee word. U status verander nie.",
+  "archive.clearBody_other": "{count} opdaterings wat op hierdie toestel bewaar word, sal uitgevee word. U status verander nie.",
+  "archive.clearConfirm": "Maak leeg",
+  "archive.cleared": "Argief leeggemaak",
 };

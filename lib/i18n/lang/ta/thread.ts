@@ -157,6 +157,26 @@ export const ta: Translation<typeof en> = {
   "event.remind.open": "நிகழ்வைத் திற",
   "event.remind.form": "வருபவர்களுக்கு நினைவூட்டு",
   "event.remind.formHint": "‘வருகிறேன்’ எனப் பதிலளித்த அனைவருக்கும் அப்போது நினைவூட்டப்படும். ஒவ்வொருவரும் தங்களுடையதை மாற்றிக்கொள்ளலாம்.",
+  "event.withGuests_one": "{name} +{count}", // en
+  "event.withGuests_other": "{name} +{count}", // en
+  "event.repeat.weekly": "ஒவ்வொரு வாரமும்",
+  "event.repeat.monthly": "ஒவ்வொரு மாதமும்",
+  "event.repeat.none": "மீண்டும் நிகழாது",
+  "event.repeat.label": "மீண்டும் நிகழும்",
+  "event.theirTime": "{name} நேரப்படி {place} இல் {time}",
+  "event.yourZoneTime": "நீங்கள் உருவாக்கிய இடமான {place} இல் {time}",
+  "event.guests_one": "{count} விருந்தினருடன் வருகிறேன்",
+  "event.guests_other": "{count} விருந்தினர்களுடன் வருகிறேன்",
+  "event.guestLess": "ஒரு விருந்தினரைக் குறை",
+  "event.guestMore": "இன்னொரு விருந்தினரைச் சேர்",
+  "event.joinCall": "அழைப்பில் சேர்",
+  "event.details": "இது எதைப் பற்றியது? (விருப்பம்)",
+  "event.ends": "முடிவு",
+  "event.endsBefore": "முடிவு, தொடக்கத்துக்குப் பிறகு இருக்க வேண்டும்.",
+  "event.allowGuests": "விருந்தினர்கள் இன்னொருவரை அழைத்து வரலாம்",
+  "event.callLink": "அழைப்பு இணைப்பைச் சேர்",
+  "event.callLinkNote": "நிகழ்விலிருந்தே இதற்கான Parley வீடியோ அழைப்பில் மக்கள் சேரலாம்.",
+  "event.callLinkFailed": "அழைப்பு இணைப்பை உருவாக்க முடியவில்லை. நிகழ்வு அனுப்பப்படவில்லை.",
   "event.calendar.action": "நாட்காட்டியில் சேர்",
   "event.calendar.title": "நாட்காட்டியில் சேர்",
   "event.calendar.google": "Google கேலெண்டர்",
@@ -202,6 +222,21 @@ export const ta: Translation<typeof en> = {
   "voice.pause": "குரல் செய்தியை இடைநிறுத்து",
   "voice.yours": "உங்கள் குரல் செய்தி",
   "voice.transcript": "எழுத்துப் பதிவு",
+  "voice.transcribe": "எழுத்தாக்கு",
+  "voice.transcriptHere": "எழுத்துப் பதிவு, இந்தச் சாதனத்திலேயே எழுதப்பட்டது",
+  "voice.transcribing": "எழுதுகிறது…",
+  "voice.transcribingPercent": "எழுதுகிறது… {percent}",
+  "voice.gettingReady": "இந்தச் சாதனத்தில் {language} ஐத் தயார் செய்கிறது…",
+  "voice.gettingReadyPhone": "இந்தத் தொலைபேசியில் {language} ஐத் தயார் செய்கிறது…",
+  "voice.readyLater": "{language} இந்தத் தொலைபேசியில் பதிவிறக்கமாகிறது. சிறிது நேரம் கழித்து மீண்டும் முயற்சி செய்யுங்கள்.",
+  "voice.cantPhone": "இந்தத் தொலைபேசியால் குரல் செய்திகளை இன்னும் எழுத்தாக்க முடியாது",
+  "voice.cantBrowser": "இந்த உலாவியால் குரல் செய்திகளை இன்னும் எழுத்தாக்க முடியாது",
+  "voice.cantLanguage": "இந்தச் சாதனத்தால் {language} ஐ இன்னும் எழுத்தாக்க முடியாது",
+  "voice.cantLanguagePhone": "இந்தத் தொலைபேசியால் {language} ஐ இன்னும் எழுத்தாக்க முடியாது",
+  "voice.noWords": "இந்தக் குரல் செய்தியில் எந்த வார்த்தையும் கேட்கவில்லை.",
+  "voice.tooLong": "இந்தக் குரல் செய்தி இந்தத் தொலைபேசியில் எழுத்தாக்க முடியாத அளவு நீளமானது.",
+  "voice.needsMicrophone": "மைக்ரோஃபோன் அனுமதி இருந்தால் மட்டுமே குரல் செய்திகளை Parley எழுத்தாக்க Android அனுமதிக்கும்.",
+  "voice.transcribeFailed": "இந்தக் குரல் செய்தியை எழுத்தாக்க முடியவில்லை. சிறிது நேரத்தில் மீண்டும் முயற்சி செய்யுங்கள்.",
   "voice.theirs": "ஒரு குரல் செய்தி",
   "voice.record": "குரல் செய்தியைப் பதிவு செய்",
   "voice.recording": "பதிவு செய்கிறது…",
@@ -241,6 +276,8 @@ export const ta: Translation<typeof en> = {
   "videoNote.theirs": "ஒரு வீடியோ செய்தி",
   "mention.message": "{name} க்குச் செய்தி அனுப்பு",
   "mention.everyone": "இந்தக் குழுவில் உள்ள அனைவரும்",
+  "mention.tag_one": "குறிச்சொல் · {count} நபர்",
+  "mention.tag_other": "குறிச்சொல் · {count} பேர்",
   "mention.list": "ஒருவரைக் குறிப்பிடு",
   "composer.placeholder": "செய்தி",
   "composer.editPlaceholder": "செய்தியைத் திருத்து",
@@ -444,6 +481,8 @@ export const ta: Translation<typeof en> = {
   "forward.manyNote": "பலமுறை அனுப்பப்பட்டது. வதந்திகள் பரவுவதைக் குறைக்க, ஒரு நேரத்தில் ஓர் உரையாடலுக்கு மட்டுமே அனுப்பலாம்.",
   "forward.limitChats": "ஒரு நேரத்தில் {count} உரையாடல்கள் வரை அனுப்பலாம்",
   "forward.limitGroups": "அனுப்பப்பட்ட செய்தியை ஒரு நேரத்தில் ஒரு குழுவுக்கு மட்டுமே அனுப்பலாம்",
+  "forward.viralOff": "இந்தக் குழுவில், பலமுறை அனுப்பப்பட்ட செய்திகளை நிர்வாகிகள் மட்டுமே பகிர முடியும்",
+  "forward.viralOffShort": "இதை இங்கே நிர்வாகிகள் மட்டுமே பகிர முடியும்",
   "forward.noMatch": "“{query}” உடன் பொருந்தும் உரையாடல்கள் இல்லை",
   "forward.noChats": "அனுப்புவதற்கு இன்னும் உரையாடல்கள் இல்லை",
   "forward.doneChats_one": "{count} உரையாடலுக்கு அனுப்பப்பட்டது",
@@ -456,7 +495,7 @@ export const ta: Translation<typeof en> = {
   "preview.paymentRequest": "பேமெண்ட் கோரிக்கை",
   "pay.preview.request": "{amount} கோரிக்கை",
   "pay.preview.send": "{amount} பேமெண்ட்",
-  "pay.preview.withNote": "{line} · {note}",
+  "pay.preview.withNote": "{line} · {note}", // en
   "pay.attach": "பேமெண்ட்",
   "pay.copyId": "UPI ID ஐ நகலெடு",
   "pay.note.unverified": "Parley பணத்தை அனுப்புவதில்லை, பேமெண்ட்களைப் பார்க்கவும் முடியாது. “செலுத்தப்பட்டது”, “கிடைத்தது” என்பவை மக்கள் இங்கே தட்டுபவை மட்டுமே, எனவே அவற்றை நம்பும் முன் உங்கள் UPI ஆப்பையோ வங்கியையோ சரிபாருங்கள்.",
@@ -486,7 +525,7 @@ export const ta: Translation<typeof en> = {
   "pay.qr.label": "{name} க்கு {amount} செலுத்த UPI QR குறியீடு",
   "pay.qr.scan": "எந்த UPI ஆப்பிலும் ஸ்கேன் செய்யுங்கள்",
   "pay.qr.scanShare": "வேறொரு தொலைபேசியிலிருந்து {amount} செலுத்த ஸ்கேன் செய்யுங்கள்",
-  "pay.upiId": "UPI ID",
+  "pay.upiId": "UPI ID", // en
   "pay.strangerSheet.title": "தெரியாத ஒருவருக்குப் பணம் செலுத்தவா?",
   "pay.strangerSheet.body": "{name} உங்கள் தொடர்புகளில் இல்லை. மோசடியாளர்கள் உண்மையானது போலத் தோன்றும் பேமெண்ட் கோரிக்கைகளை அனுப்புவார்கள்: இவர் யார், பணம் எதற்காக என்று தெரிந்தால் மட்டுமே செலுத்துங்கள்.",
   "pay.strangerSheet.tip1": "யாருடைய கணக்குக்குப் பணம் செல்கிறது என்பதை உங்கள் UPI ஆப் காட்டும். PIN ஐ உள்ளிடும் முன் பெயரைச் சரிபாருங்கள்.",
@@ -533,7 +572,7 @@ export const ta: Translation<typeof en> = {
   "pay.confirm.notSaid": "{amount} செலுத்தியதாக {name} இன்னும் சொல்லவில்லை. வேறு வழியில் வந்திருந்தால், கிடைத்ததாகக் குறியுங்கள்.",
   "pay.confirm.check": "முதலில் உங்கள் UPI ஆப்பையோ வங்கியையோ சரிபாருங்கள்: Parley ஆல் பேமெண்ட்களைப் பார்க்க முடியாது.",
   "pay.utr": "பரிவர்த்தனை ID",
-  "pay.utrShort": "UTR {utr}",
+  "pay.utrShort": "UTR {utr}", // en
   "pay.detail.paid": "செலுத்தப்பட்டது · {time}",
   "pay.detail.received": "கிடைத்தது · {time}",
   "pay.detail.missing": "கிடைக்கவில்லை · {time}",
@@ -552,7 +591,7 @@ export const ta: Translation<typeof en> = {
   "pay.form.total": "மொத்தம்",
   "pay.form.amount": "தொகை",
   "pay.form.limit": "ஒரு பேமெண்டுக்கு {max} வரை",
-  "pay.form.each_one": "{each} from {count} person", // en
+  "pay.form.each_one": "{count} நபரிடமிருந்து {each}",
   "pay.form.each_other": "{count} பேரிடமிருந்து தலா {each}",
   "pay.form.eachWithYou_one": "தலா {each}, உங்களையும் சேர்த்து {count} பங்காக",
   "pay.form.eachWithYou_other": "தலா {each}, உங்களையும் சேர்த்து {count} பங்குகளாக",
@@ -681,20 +720,48 @@ export const ta: Translation<typeof en> = {
   "wallpaper.deleteSelected": "நீக்கு ({n})",
   "wallpaper.photosDeleted": "படங்கள் நீக்கப்பட்டன",
   "wallpaper.photoN": "படம் {n}",
-  "wallpaper.summary": "{wall} · {bubble}",
+  "wallpaper.summary": "{wall} · {bubble}", // en
   "pdf.pageOf": "{count} இல் பக்கம் {n}",
   "pdf.cantOpen": "இந்த PDF ஐ இங்கே திறக்க முடியாது.",
   "pdf.share": "பகிர்",
   "pdf.zoomIn": "பெரிதாக்கு",
   "pdf.zoomOut": "சிறிதாக்கு",
-  "pdf.label": "{name}, PDF",
-  "doc.viewerLabel": "{name}",
+  "pdf.copyText": "உரையை நகலெடு",
+  "pdf.textCopied": "உரை நகலெடுக்கப்பட்டது",
+  "pdf.copyFailed": "உரையை நகலெடுக்க முடியவில்லை",
+  "pdf.label": "{name}, PDF", // en
+  "pdf.find.open": "ஆவணத்தில் தேடு",
+  "pdf.find.label": "ஆவணத்தில் தேடு",
+  "pdf.find.placeholder": "ஆவணத்தில் தேடு",
+  "pdf.find.close": "தேடலை மூடு",
+  "pdf.find.next": "அடுத்த பொருத்தம்",
+  "pdf.find.previous": "முந்தைய பொருத்தம்",
+  "pdf.find.count": "{count} இல் {n}",
+  "pdf.find.countMore": "{count}+ இல் {n}",
+  "pdf.find.none": "பொருத்தங்கள் இல்லை",
+  "pdf.find.searching": "தேடுகிறது…",
+  "pdf.pages.show": "பக்கங்கள்",
+  "pdf.pages.page": "பக்கம் {n}",
+  "pdf.pages.hits_one": "பக்கம் {n}, {count} பொருத்தம்",
+  "pdf.pages.hits_other": "பக்கம் {n}, {count} பொருத்தங்கள்",
+  "doc.viewerLabel": "{name}", // en
   "doc.noPreview": "இந்த வகைக் கோப்பை Parley ஆல் காட்ட முடியாது. வேறொரு ஆப்பில் திறங்கள், அல்லது சேமியுங்கள்.",
   "doc.openElsewhere": "வேறொரு ஆப்பில் திற",
   "doc.cantRead": "இந்தக் கோப்பை இங்கே காட்ட முடியாது.",
   "doc.cutShort": "நீண்ட கோப்பின் தொடக்கம் மட்டும் காட்டப்படுகிறது. முழுவதையும் பார்க்க அதைச் சேமியுங்கள்.",
   "pinSheet.always": "நான் பின்னை நீக்கும் வரை",
   "pinned.noEnd": "யாராவது பின்னை நீக்கும் வரை",
+  "linkCheck.title": "இந்த இணைப்பை முதலில் சரிபாருங்கள்",
+  "linkCheck.lookalike": "இது {brand} பெயரைப் பயன்படுத்துகிறது, ஆனால் {host} தளத்துக்குச் செல்கிறது, அது {brand} இணையதளம் அல்ல. மோசடி இணைப்புகள் பெரும்பாலும் வங்கி அல்லது ஆப்பின் பெயரைப் பயன்படுத்திக்கொள்கின்றன.",
+  "linkCheck.letters": "இதன் முகவரி, நம் எழுத்துகளைப் போலத் தோற்றமளிக்கும் வேறொரு எழுத்துமுறையின் எழுத்துகளைப் பயன்படுத்துகிறது. உங்களுக்குத் தெரிந்த இணையதளம் போல நடிக்க இது ஒரு பொதுவான தந்திரம்.",
+  "linkCheck.number": "இது இணையதளப் பெயருக்குப் பதிலாக வெறும் எண்ணுக்குச் செல்கிறது. உண்மையான வங்கிகளும் கடைகளும் இதைப் பயன்படுத்துவதில்லை.",
+  "linkCheck.short": "இது சுருக்கப்பட்ட இணைப்பு, எனவே திறக்கும் வரை அது எங்கே செல்கிறது என்று பார்க்க முடியாது.",
+  "linkCheck.app": "இது ஒரு ஆப் கோப்பைப் பதிவிறக்குகிறது. செய்தியில் வரும் ஆப் உங்கள் தொலைபேசியைக் கைப்பற்றிவிடக்கூடும்.",
+  "linkCheck.note": "Parley இணைப்புகளை உங்கள் தொலைபேசியிலேயே சரிபார்க்கிறது. இந்த இணைப்பைப் பற்றி எதுவும் எங்கும் அனுப்பப்படவில்லை.",
+  "linkCheck.open": "எப்படியும் திற",
+  "linkCheck.cancel": "திறக்க வேண்டாம்",
+  "pinNotice": "{name} ஒரு செய்தியைப் பின் செய்தார்",
+  "pinNoticeYou": "நீங்கள் ஒரு செய்தியைப் பின் செய்தீர்கள்",
   "poll.ends": "வாக்களிப்பு முடியும் நேரம்",
   "poll.end.never": "ஒருபோதும் இல்லை",
   "poll.end.hour": "1 மணி நேரத்தில்",
@@ -703,106 +770,39 @@ export const ta: Translation<typeof en> = {
   "poll.end.week": "7 நாட்களில்",
   "poll.endsAt": "{choice} · {when} வரை வாக்களிக்கலாம்",
   "poll.closed": "வாக்களிப்பு முடிந்தது",
+  "poll.closes": "{when} முடிவடையும்",
+  "poll.quiz": "வினாடி வினா",
+  "poll.hiddenVoters": "வாக்குகள் அநாமதேயமானவை",
+  "poll.hiddenNote": "இந்த வாக்கெடுப்பு யார் வாக்களித்தார்கள் என்பதைக் காட்டாது, இதை உருவாக்கியவருக்கும் கூட.",
+  "poll.viewResults": "முடிவுகளைப் பார்",
+  "poll.addedBy": "{name} சேர்த்தது",
+  "poll.addYours": "உங்கள் விருப்பம்",
+  "poll.optionExists": "அந்த விருப்பம் ஏற்கனவே வாக்கெடுப்பில் உள்ளது",
+  "poll.why": "ஏன்:",
+  "poll.answerToSee": "முடிவுகளைப் பார்க்கப் பதிலளியுங்கள்",
+  "poll.rightAnswer": "சரியான பதில்",
+  "poll.quizMode": "வினாடி வினா",
+  "poll.quizModeNote": "சரியான பதிலைத் தேர்ந்தெடுங்கள். பதிலளித்த பிறகு மக்கள் அதைப் பார்ப்பார்கள், தங்கள் பதிலை மாற்ற முடியாது.",
+  "poll.pickRight": "{option} ஐச் சரியான பதிலாகக் குறி",
+  "poll.pickRightFirst": "சரியான பதிலுக்கு அருகிலுள்ள வட்டத்தைத் தட்டுங்கள்",
+  "poll.explain": "ஏன் சரி (விருப்பம்)",
+  "poll.hideVoters": "யார் வாக்களித்தார்கள் என்பதை மறை",
+  "poll.hideVotersNote": "ஒவ்வொரு விருப்பத்துக்கும் எத்தனை பேர் வாக்களித்தார்கள் என்பதை அனைவரும் பார்ப்பார்கள், யார் என்பதை அல்ல.",
+  "poll.letAdd": "விருப்பங்களைச் சேர்க்க மக்களை அனுமதி",
   "keyChanged": "{name} இன் பாதுகாப்பு எண் மாறிவிட்டது. சரிபார்க்கத் தட்டவும்.",
-  "pinNotice": "{name} pinned a message", // en
-  "pinNoticeYou": "You pinned a message", // en
-  "poll.closes": "Closes {when}", // en
-  "poll.quiz": "Quiz", // en
-  "poll.hiddenVoters": "Votes are anonymous", // en
-  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
-  "poll.viewResults": "View results", // en
-  "poll.addedBy": "added by {name}", // en
-  "poll.addYours": "Your option", // en
-  "poll.optionExists": "That option is already in the poll", // en
-  "poll.why": "Why:", // en
-  "poll.answerToSee": "Answer to see the results", // en
-  "poll.rightAnswer": "Right answer", // en
-  "poll.quizMode": "Quiz", // en
-  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
-  "poll.pickRight": "Mark {option} as the right answer", // en
-  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
-  "poll.explain": "Why it’s right (optional)", // en
-  "poll.hideVoters": "Hide who voted", // en
-  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
-  "poll.letAdd": "Let people add options", // en
-  "event.withGuests_one": "{name} +{count}", // en
-  "event.withGuests_other": "{name} +{count}", // en
-  "event.repeat.weekly": "Every week", // en
-  "event.repeat.monthly": "Every month", // en
-  "event.repeat.none": "Doesn’t repeat", // en
-  "event.repeat.label": "Repeats", // en
-  "event.theirTime": "{time} in {place}, {name}’s time", // en
-  "event.yourZoneTime": "{time} in {place}, where you made it", // en
-  "event.guests_one": "Bringing {count} guest", // en
-  "event.guests_other": "Bringing {count} guests", // en
-  "event.guestLess": "One guest fewer", // en
-  "event.guestMore": "One more guest", // en
-  "event.joinCall": "Join call", // en
-  "event.details": "What’s it about? (optional)", // en
-  "event.ends": "Ends", // en
-  "event.endsBefore": "It has to end after it starts.", // en
-  "event.allowGuests": "Guests can bring someone", // en
-  "event.callLink": "Add a call link", // en
-  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
-  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
-  "pdf.copyText": "Copy text", // en
-  "pdf.textCopied": "Text copied", // en
-  "pdf.copyFailed": "Couldn’t copy the text", // en
-  "pdf.find.open": "Find in document", // en
-  "pdf.find.label": "Find in document", // en
-  "pdf.find.placeholder": "Find in document", // en
-  "pdf.find.close": "Close find", // en
-  "pdf.find.next": "Next match", // en
-  "pdf.find.previous": "Previous match", // en
-  "pdf.find.count": "{n} of {count}", // en
-  "pdf.find.countMore": "{n} of {count}+", // en
-  "pdf.find.none": "No matches", // en
-  "pdf.find.searching": "Searching…", // en
-  "pdf.pages.show": "Pages", // en
-  "pdf.pages.page": "Page {n}", // en
-  "pdf.pages.hits_one": "Page {n}, {count} match", // en
-  "pdf.pages.hits_other": "Page {n}, {count} matches", // en
-  "linkCheck.title": "Check this link first", // en
-  "linkCheck.lookalike": "It uses {brand}’s name, but it goes to {host}, which isn’t a {brand} website. Scam links often borrow a bank’s or an app’s name.", // en
-  "linkCheck.letters": "Its address uses letters from another alphabet that look like ours. It’s a common trick to pass for a website you know.", // en
-  "linkCheck.number": "It goes to a bare number instead of a website’s name, which real banks and shops don’t use.", // en
-  "linkCheck.short": "It’s a shortened link, so you can’t see where it goes until it opens.", // en
-  "linkCheck.app": "It downloads an app file. An app from a message can take over your phone.", // en
-  "linkCheck.note": "Parley checks links on your phone. Nothing about this link was sent anywhere.", // en
-  "linkCheck.open": "Open anyway", // en
-  "linkCheck.cancel": "Don’t open", // en
-  "mention.tag_one": "Tag · {count} person", // en
-  "mention.tag_other": "Tag · {count} people", // en
-  "voice.transcribe": "Transcribe", // en
-  "voice.transcriptHere": "Transcript, written down on this device", // en
-  "voice.transcribing": "Writing it down…", // en
-  "voice.transcribingPercent": "Writing it down… {percent}", // en
-  "voice.gettingReady": "Getting {language} ready on this device…", // en
-  "voice.gettingReadyPhone": "Getting {language} ready on this phone…", // en
-  "voice.readyLater": "{language} is downloading to this phone. Try again in a little while.", // en
-  "voice.cantPhone": "This phone can’t write down voice messages yet", // en
-  "voice.cantBrowser": "This browser can’t write down voice messages yet", // en
-  "voice.cantLanguage": "This device can’t write down {language} yet", // en
-  "voice.cantLanguagePhone": "This phone can’t write down {language} yet", // en
-  "voice.noWords": "No words were heard in this voice message.", // en
-  "voice.tooLong": "This voice message is too long to write down on this phone.", // en
-  "voice.needsMicrophone": "Android lets Parley write down voice messages only with the microphone permission.", // en
-  "voice.transcribeFailed": "This voice message couldn’t be written down. Try again in a moment.", // en
-  "forward.viralOff": "In this group, only admins can share messages forwarded many times", // en
-  "forward.viralOffShort": "Only admins can share this here", // en
-  "preview.product": "Item", // en
-  "preview.productNamed": "Item · {name}", // en
+  "preview.product": "பொருள்",
+  "preview.productNamed": "பொருள் · {name}",
   "business.headerLine": "{category} · {seen}", // en
-  "business.greetingNote": "From {name}’s business profile, shown by your app. It isn’t a message, so nothing in your chat changes.", // en
-  "business.awayTitle": "{name} is away", // en
-  "business.awayHide": "Hide", // en
-  "business.asking": "Asking about", // en
-  "business.product.view": "View", // en
-  "business.quick.list": "Quick replies", // en
-  "business.quick.manage": "Manage", // en
-  "business.attach": "Catalogue", // en
-  "business.sendTitle": "Send an item", // en
-  "business.sendEmpty": "Your catalogue is empty. Add items in Settings, under Business tools.", // en
-  "business.sendOpen": "Open Business tools", // en
-  "business.sendFailed": "Your catalogue didn’t load. Try again.", // en
+  "business.greetingNote": "{name} இன் வணிகச் சுயவிவரத்திலிருந்து, உங்கள் ஆப் காட்டுகிறது. இது செய்தி அல்ல, எனவே உங்கள் உரையாடலில் எதுவும் மாறாது.",
+  "business.awayTitle": "{name} இப்போது இல்லை",
+  "business.awayHide": "மறை",
+  "business.asking": "இதைப் பற்றி விசாரிக்கிறார்",
+  "business.product.view": "பார்",
+  "business.quick.list": "விரைவுப் பதில்கள்",
+  "business.quick.manage": "நிர்வகி",
+  "business.attach": "பொருள் பட்டியல்",
+  "business.sendTitle": "ஒரு பொருளை அனுப்பு",
+  "business.sendEmpty": "உங்கள் பொருள் பட்டியல் காலியாக உள்ளது. அமைப்புகளில் வணிகக் கருவிகள் பகுதியில் பொருட்களைச் சேர்த்திடுங்கள்.",
+  "business.sendOpen": "வணிகக் கருவிகளைத் திற",
+  "business.sendFailed": "உங்கள் பொருள் பட்டியல் ஏற்றப்படவில்லை. மீண்டும் முயற்சி செய்யுங்கள்.",
 };

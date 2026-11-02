@@ -76,106 +76,106 @@ export const fi: Translation<typeof en> = {
   "post.copied": "Kopioitu",
   "post.views_one": "Nähnyt {count} seuraaja",
   "post.views_other": "Nähnyt {count} seuraajaa",
-  "pollPreview": "Poll: {question}", // en
-  "feed.adminTag": "You’re an admin", // en
-  "post.comment": "Comment", // en
-  "post.comments_one": "{count} comment", // en
-  "post.comments_other": "{count} comments", // en
-  "composer.add": "Add a picture or a poll", // en
-  "composer.addPoll": "Add a poll", // en
-  "composer.editPoll": "Edit poll", // en
-  "composer.removePoll": "Remove poll", // en
-  "composer.pollOptions_one": "{count} option", // en
-  "composer.pollOptions_other": "{count} options", // en
-  "composer.schedule": "Schedule post", // en
-  "poll.voters_one": "{count} person voted", // en
-  "poll.voters_other": "{count} people voted", // en
-  "poll.voteToSee": "Vote to see the results", // en
-  "poll.totalsOnly": "Results show totals. Nobody sees who voted.", // en
-  "poll.sameOption": "Two options are the same. Change one of them.", // en
-  "poll.endsNote": "Counted from when the post goes out.", // en
-  "poll.privacy": "Votes are anonymous: the owner and admins see how many picked each option, never who. Like the rest of a channel, votes aren’t end-to-end encrypted.", // en
-  "poll.attach": "Add to post", // en
-  "poll.update": "Update poll", // en
-  "comments.title": "Comments", // en
-  "comments.placeholder": "Write a comment", // en
-  "comments.send": "Send comment", // en
-  "comments.you": "You", // en
-  "comments.ownerTag": "Owner", // en
-  "comments.adminTag": "Admin", // en
-  "comments.options": "Comment options", // en
-  "comments.report": "Report comment", // en
-  "comments.emptyTitle": "No comments yet", // en
-  "comments.emptyText": "Be the first to say something about this post.", // en
-  "comments.deleteTitle": "Delete this comment?", // en
-  "comments.deleteOwnText": "It’s removed for everyone who follows this channel.", // en
-  "comments.deleteText": "{name}’s comment is removed for everyone who follows this channel.", // en
-  "comments.deleted": "Comment deleted", // en
-  "comments.reportTitle": "Report this comment?", // en
-  "comments.reportText": "Your report goes to the Parley team to review, with the comment’s words. Its author isn’t told who sent it.", // en
-  "scheduled.title": "Scheduled", // en
-  "scheduled.sheetTitle": "Schedule post", // en
-  "scheduled.editTitle": "Edit scheduled post", // en
-  "scheduled.today": "Today", // en
-  "scheduled.tomorrow": "Tomorrow", // en
-  "scheduled.goesAt": "Posts {when}", // en
-  "scheduled.options": "Scheduled post options", // en
-  "scheduled.edit": "Edit", // en
-  "scheduled.postNow": "Post now", // en
-  "scheduled.cancel": "Cancel post", // en
-  "scheduled.all": "Show all {n}", // en
-  "scheduled.fewer": "Show fewer", // en
-  "scheduled.cancelTitle": "Cancel this scheduled post?", // en
-  "scheduled.cancelText": "It won’t be posted, and a picture attached to it is deleted.", // en
-  "scheduled.cancelConfirm": "Cancel post", // en
-  "scheduled.words": "Words of the post", // en
-  "scheduled.keeps": "Its picture or poll stays as it was scheduled.", // en
-  "scheduled.note": "Parley posts it at the time you choose, even if you’ve closed the app. Followers see it then, not before.", // en
-  "scheduled.saveAt": "Save for {when}", // en
-  "scheduled.booked": "Scheduled for {when}", // en
-  "scheduled.saved": "Scheduled post updated", // en
-  "scheduled.posted": "Posted", // en
-  "scheduled.cancelled": "Scheduled post cancelled", // en
-  "info.title": "Channel info", // en
-  "info.summary": "Channel · {followers}", // en
-  "info.insightsText": "Followers, views and most seen posts", // en
-  "info.comments": "Comments", // en
-  "info.allowComments": "Allow comments", // en
-  "info.commentsNote": "Followers can comment on every post. You and your admins can delete any comment. Turned off, comments are hidden, not deleted.", // en
-  "info.commentsOn": "Comments are on", // en
-  "info.commentsOffDone": "Comments are off", // en
-  "info.admins": "Admins", // en
-  "info.adminsNote": "Admins can post, schedule posts, delete comments and see insights. A channel can have up to {max}.", // en
-  "info.addAdmin": "Add admin", // en
-  "info.removeAdmin": "Remove {name} as admin", // en
-  "info.removeTitle": "Remove {name} as admin?", // en
-  "info.removeText": "They keep following the channel, but can no longer post, delete comments or see insights. Posts they scheduled won’t go out.", // en
-  "info.remove": "Remove", // en
-  "info.adminAdded": "{name} is now an admin", // en
-  "info.adminRemoved": "{name} is no longer an admin", // en
-  "info.searchFollowers": "Search followers", // en
-  "info.noFollowers": "Nobody else follows this channel yet.", // en
-  "info.noFollowerMatch": "No followers match that.", // en
-  "info.privacy": "A channel’s posts, comments and votes are kept on Parley’s servers so its followers can read them. Unlike your chats, they aren’t end-to-end encrypted.", // en
-  "insights.title": "Insights", // en
-  "insights.span": "Time span", // en
-  "insights.week": "7 days", // en
-  "insights.month": "30 days", // en
-  "insights.lastWeek": "Last 7 days", // en
-  "insights.lastMonth": "Last 30 days", // en
-  "insights.followers": "Followers", // en
-  "insights.changeWeek": "{change} in the last 7 days", // en
-  "insights.changeMonth": "{change} in the last 30 days", // en
-  "insights.views": "Views", // en
-  "insights.reactions": "Reactions", // en
-  "insights.comments": "Comments", // en
-  "insights.daily": "Views per day", // en
-  "insights.today": "Today", // en
-  "insights.dayViews_one": "{day}: {count} view", // en
-  "insights.dayViews_other": "{day}: {count} views", // en
-  "insights.spanViews_one": "{count} view", // en
-  "insights.spanViews_other": "{count} views", // en
-  "insights.top": "Most seen posts, last 30 days", // en
-  "insights.noPosts": "Nothing has been posted in the last 30 days.", // en
-  "insights.note": "Views count each follower once per post; your own visits and your admins’ aren’t counted. The numbers start from when Parley began keeping them.", // en
+  "pollPreview": "Kysely: {question}",
+  "feed.adminTag": "Olette ylläpitäjä",
+  "post.comment": "Kommentti",
+  "post.comments_one": "{count} kommentti",
+  "post.comments_other": "{count} kommenttia",
+  "composer.add": "Lisää kuva tai kysely",
+  "composer.addPoll": "Lisää kysely",
+  "composer.editPoll": "Muokkaa kyselyä",
+  "composer.removePoll": "Poista kysely",
+  "composer.pollOptions_one": "{count} vaihtoehto",
+  "composer.pollOptions_other": "{count} vaihtoehtoa",
+  "composer.schedule": "Ajasta julkaisu",
+  "poll.voters_one": "{count} henkilö äänesti",
+  "poll.voters_other": "{count} henkilöä äänesti",
+  "poll.voteToSee": "Tulokset näkyvät äänestämisen jälkeen",
+  "poll.totalsOnly": "Tulokset näyttävät vain kokonaismäärät. Kukaan ei näe, ketkä äänestivät.",
+  "poll.sameOption": "Kaksi vaihtoehtoa on samat. Muuta toista niistä.",
+  "poll.endsNote": "Lasketaan siitä, kun julkaisu lähtee.",
+  "poll.privacy": "Äänet ovat nimettömiä: omistaja ja ylläpitäjät näkevät, montako ääntä kukin vaihtoehto sai, mutta eivät koskaan sitä, ketkä äänestivät. Kuten muutkin kanavan sisällöt, äänet eivät ole salattuja päästä päähän.",
+  "poll.attach": "Lisää julkaisuun",
+  "poll.update": "Päivitä kysely",
+  "comments.title": "Kommentit",
+  "comments.placeholder": "Kirjoita kommentti",
+  "comments.send": "Lähetä kommentti",
+  "comments.you": "Te",
+  "comments.ownerTag": "Omistaja",
+  "comments.adminTag": "Ylläpitäjä",
+  "comments.options": "Kommentin vaihtoehdot",
+  "comments.report": "Ilmianna kommentti",
+  "comments.emptyTitle": "Ei vielä kommentteja",
+  "comments.emptyText": "Ole ensimmäinen, joka sanoo jotain tästä julkaisusta.",
+  "comments.deleteTitle": "Poistetaanko tämä kommentti?",
+  "comments.deleteOwnText": "Se poistetaan kaikilta, jotka seuraavat tätä kanavaa.",
+  "comments.deleteText": "Henkilön {name} kommentti poistetaan kaikilta, jotka seuraavat tätä kanavaa.",
+  "comments.deleted": "Kommentti poistettu",
+  "comments.reportTitle": "Ilmiannetaanko tämä kommentti?",
+  "comments.reportText": "Ilmoituksenne menee Parleyn tiimille tarkistettavaksi kommentin sanojen kanssa. Kommentin kirjoittajalle ei kerrota, kuka sen lähetti.",
+  "scheduled.title": "Ajastetut",
+  "scheduled.sheetTitle": "Ajasta julkaisu",
+  "scheduled.editTitle": "Muokkaa ajastettua julkaisua",
+  "scheduled.today": "Tänään",
+  "scheduled.tomorrow": "Huomenna",
+  "scheduled.goesAt": "Julkaistaan {when}",
+  "scheduled.options": "Ajastetun julkaisun vaihtoehdot",
+  "scheduled.edit": "Muokkaa",
+  "scheduled.postNow": "Julkaise nyt",
+  "scheduled.cancel": "Peruuta julkaisu",
+  "scheduled.all": "Näytä kaikki {n}",
+  "scheduled.fewer": "Näytä vähemmän",
+  "scheduled.cancelTitle": "Perutaanko tämä ajastettu julkaisu?",
+  "scheduled.cancelText": "Sitä ei julkaista, ja siihen liitetty kuva poistetaan.",
+  "scheduled.cancelConfirm": "Peruuta julkaisu",
+  "scheduled.words": "Julkaisun teksti",
+  "scheduled.keeps": "Sen kuva tai kysely säilyy sellaisena kuin se ajastettiin.",
+  "scheduled.note": "Parley julkaisee sen valitsemananne aikana, vaikka sovellus olisi suljettu. Seuraajat näkevät sen vasta silloin.",
+  "scheduled.saveAt": "Tallenna ajalle {when}",
+  "scheduled.booked": "Ajastettu: {when}",
+  "scheduled.saved": "Ajastettu julkaisu päivitetty",
+  "scheduled.posted": "Julkaistu",
+  "scheduled.cancelled": "Ajastettu julkaisu peruttu",
+  "info.title": "Kanavan tiedot",
+  "info.summary": "Kanava · {followers}",
+  "info.insightsText": "Seuraajat, katselukerrat ja katsotuimmat julkaisut",
+  "info.comments": "Kommentit",
+  "info.allowComments": "Salli kommentit",
+  "info.commentsNote": "Seuraajat voivat kommentoida jokaista julkaisua. Te ja ylläpitäjänne voitte poistaa minkä tahansa kommentin. Kun kommentit on kytketty pois, ne piilotetaan eikä poisteta.",
+  "info.commentsOn": "Kommentit ovat päällä",
+  "info.commentsOffDone": "Kommentit ovat pois päältä",
+  "info.admins": "Ylläpitäjät",
+  "info.adminsNote": "Ylläpitäjät voivat julkaista, ajastaa julkaisuja, poistaa kommentteja ja nähdä tilastot. Kanavalla voi olla enintään {max}.",
+  "info.addAdmin": "Lisää ylläpitäjä",
+  "info.removeAdmin": "Poista käyttäjä {name} ylläpitäjistä",
+  "info.removeTitle": "Poistetaanko käyttäjä {name} ylläpitäjistä?",
+  "info.removeText": "Hän jatkaa kanavan seuraamista, mutta ei voi enää julkaista, poistaa kommentteja eikä nähdä tilastoja. Hänen ajastamansa julkaisut eivät lähde.",
+  "info.remove": "Poista",
+  "info.adminAdded": "{name} on nyt ylläpitäjä",
+  "info.adminRemoved": "{name} ei ole enää ylläpitäjä",
+  "info.searchFollowers": "Hae seuraajia",
+  "info.noFollowers": "Kukaan muu ei vielä seuraa tätä kanavaa.",
+  "info.noFollowerMatch": "Mikään seuraaja ei vastaa hakua.",
+  "info.privacy": "Kanavan julkaisut, kommentit ja äänet tallennetaan Parleyn palvelimille, jotta sen seuraajat voivat lukea ne. Toisin kuin keskusteluja, niitä ei ole salattu päästä päähän.",
+  "insights.title": "Tilastot",
+  "insights.span": "Ajanjakso",
+  "insights.week": "7 päivää",
+  "insights.month": "30 päivää",
+  "insights.lastWeek": "Viimeiset 7 päivää",
+  "insights.lastMonth": "Viimeiset 30 päivää",
+  "insights.followers": "Seuraajat",
+  "insights.changeWeek": "{change} viimeisen 7 päivän aikana",
+  "insights.changeMonth": "{change} viimeisen 30 päivän aikana",
+  "insights.views": "Katselukerrat",
+  "insights.reactions": "Reaktiot",
+  "insights.comments": "Kommentit",
+  "insights.daily": "Katselukerrat päivässä",
+  "insights.today": "Tänään",
+  "insights.dayViews_one": "{day}: {count} katselukerta",
+  "insights.dayViews_other": "{day}: {count} katselukertaa",
+  "insights.spanViews_one": "{count} katselukerta",
+  "insights.spanViews_other": "{count} katselukertaa",
+  "insights.top": "Katsotuimmat julkaisut, viimeiset 30 päivää",
+  "insights.noPosts": "Viimeisten 30 päivän aikana ei ole julkaistu mitään.",
+  "insights.note": "Katselukerrat lasketaan kerran seuraajaa ja julkaisua kohden. Omia ja ylläpitäjienne käyntejä ei lasketa. Luvut alkavat siitä, kun Parley alkoi tallentaa niitä.",
 };

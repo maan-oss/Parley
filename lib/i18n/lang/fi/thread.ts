@@ -159,24 +159,24 @@ export const fi: Translation<typeof en> = {
   "event.remind.formHint": "Kaikille, jotka vastaavat Osallistun, lähetetään silloin muistutus. Jokainen voi muuttaa omaansa.",
   "event.withGuests_one": "{name} +{count}", // en
   "event.withGuests_other": "{name} +{count}", // en
-  "event.repeat.weekly": "Every week", // en
-  "event.repeat.monthly": "Every month", // en
-  "event.repeat.none": "Doesn’t repeat", // en
-  "event.repeat.label": "Repeats", // en
-  "event.theirTime": "{time} in {place}, {name}’s time", // en
-  "event.yourZoneTime": "{time} in {place}, where you made it", // en
-  "event.guests_one": "Bringing {count} guest", // en
-  "event.guests_other": "Bringing {count} guests", // en
-  "event.guestLess": "One guest fewer", // en
-  "event.guestMore": "One more guest", // en
-  "event.joinCall": "Join call", // en
-  "event.details": "What’s it about? (optional)", // en
-  "event.ends": "Ends", // en
-  "event.endsBefore": "It has to end after it starts.", // en
-  "event.allowGuests": "Guests can bring someone", // en
-  "event.callLink": "Add a call link", // en
-  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
-  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.repeat.weekly": "Joka viikko",
+  "event.repeat.monthly": "Joka kuukausi",
+  "event.repeat.none": "Ei toistu",
+  "event.repeat.label": "Toistuu",
+  "event.theirTime": "{time} paikassa {place}, henkilön {name} aikaa",
+  "event.yourZoneTime": "{time} paikassa {place}, jossa loitte tapahtuman",
+  "event.guests_one": "Mukana {count} vieras",
+  "event.guests_other": "Mukana {count} vierasta",
+  "event.guestLess": "Yksi vieras vähemmän",
+  "event.guestMore": "Yksi vieras lisää",
+  "event.joinCall": "Liity puheluun",
+  "event.details": "Mistä on kyse? (valinnainen)",
+  "event.ends": "Päättyy",
+  "event.endsBefore": "Päättymisen on oltava alkamisen jälkeen.",
+  "event.allowGuests": "Vieraat voivat tuoda jonkun mukanaan",
+  "event.callLink": "Lisää puhelulinkki",
+  "event.callLinkNote": "Ihmiset voivat liittyä tapahtumaan Parleyn videopuhelulla suoraan tapahtumasta.",
+  "event.callLinkFailed": "Puhelulinkkiä ei voitu luoda. Tapahtumaa ei lähetetty.",
   "event.calendar.action": "Lisää kalenteriin",
   "event.calendar.title": "Lisää kalenteriin",
   "event.calendar.google": "Google Kalenteri",
@@ -222,6 +222,21 @@ export const fi: Translation<typeof en> = {
   "voice.pause": "Keskeytä ääniviesti",
   "voice.yours": "Oma ääniviestinne",
   "voice.transcript": "Litterointi",
+  "voice.transcribe": "Litteroi",
+  "voice.transcriptHere": "Litterointi, tehty tällä laitteella",
+  "voice.transcribing": "Litteroidaan…",
+  "voice.transcribingPercent": "Litteroidaan… {percent}",
+  "voice.gettingReady": "Valmistellaan kieltä {language} tälle laitteelle…",
+  "voice.gettingReadyPhone": "Valmistellaan kieltä {language} tälle puhelimelle…",
+  "voice.readyLater": "Kieltä {language} ladataan tälle puhelimelle. Yritä hetken kuluttua uudelleen.",
+  "voice.cantPhone": "Tämä puhelin ei vielä osaa litteroida ääniviestejä",
+  "voice.cantBrowser": "Tämä selain ei vielä osaa litteroida ääniviestejä",
+  "voice.cantLanguage": "Tämä laite ei vielä osaa litteroida kieltä {language}",
+  "voice.cantLanguagePhone": "Tämä puhelin ei vielä osaa litteroida kieltä {language}",
+  "voice.noWords": "Tästä ääniviestistä ei kuulunut sanoja.",
+  "voice.tooLong": "Tämä ääniviesti on liian pitkä litteroitavaksi tällä puhelimella.",
+  "voice.needsMicrophone": "Android sallii ääniviestien litteroinnin Parleyssa vain, jos mikrofonin käyttö on sallittu.",
+  "voice.transcribeFailed": "Ääniviestiä ei voitu litteroida. Yritä hetken kuluttua uudelleen.",
   "voice.theirs": "Ääniviesti",
   "voice.record": "Nauhoita ääniviesti",
   "voice.recording": "Nauhoitetaan…",
@@ -261,6 +276,8 @@ export const fi: Translation<typeof en> = {
   "videoNote.theirs": "Videoviesti",
   "mention.message": "Viesti: {name}",
   "mention.everyone": "Kaikki tämän ryhmän jäsenet",
+  "mention.tag_one": "Mainitse · {count} henkilö",
+  "mention.tag_other": "Mainitse · {count} henkilöä",
   "mention.list": "Mainitse joku",
   "composer.placeholder": "Viesti",
   "composer.editPlaceholder": "Muokkaa viestiä",
@@ -464,6 +481,8 @@ export const fi: Translation<typeof en> = {
   "forward.manyNote": "Lähetetty eteenpäin monta kertaa. Huhujen hidastamiseksi sen voi lähettää vain yhteen keskusteluun kerrallaan.",
   "forward.limitChats": "Voitte lähettää eteenpäin enintään {count} keskusteluun kerrallaan",
   "forward.limitGroups": "Edelleen lähetetyn viestin voi lähettää vain yhteen ryhmään kerrallaan",
+  "forward.viralOff": "Tässä ryhmässä vain ylläpitäjät voivat jakaa monta kertaa edelleen lähetettyjä viestejä",
+  "forward.viralOffShort": "Vain ylläpitäjät voivat jakaa tämän täällä",
   "forward.noMatch": "Mikään keskustelu ei vastaa hakua ”{query}”",
   "forward.noChats": "Ei vielä keskusteluja, joihin lähettää eteenpäin",
   "forward.doneChats_one": "Lähetetty eteenpäin: {count} keskustelu",
@@ -572,7 +591,7 @@ export const fi: Translation<typeof en> = {
   "pay.form.total": "Yhteensä",
   "pay.form.amount": "Summa",
   "pay.form.limit": "Enintään {max} maksua kohden",
-  "pay.form.each_one": "{each} from {count} person", // en
+  "pay.form.each_one": "{each} kultakin, {count} henkilöltä",
   "pay.form.each_other": "{each} kultakin, {count} henkilöltä",
   "pay.form.eachWithYou_one": "{each} kultakin, jaettu teidän ja {count} muun henkilön kesken",
   "pay.form.eachWithYou_other": "{each} kultakin, jaettu teidän ja {count} muun henkilön kesken",
@@ -692,7 +711,7 @@ export const fi: Translation<typeof en> = {
   "wallpaper.custom.brightness": "Kirkkaus",
   "wallpaper.custom.swatch": "Väri {n}",
   "wallpaper.live": "Elävä",
-  "wallpaper.aurora": "Aurora", // en
+  "wallpaper.aurora": "Revontuli",
   "wallpaper.tide": "Vuorovesi",
   "wallpaper.glow": "Hehku",
   "wallpaper.select": "Valitse",
@@ -707,7 +726,24 @@ export const fi: Translation<typeof en> = {
   "pdf.share": "Jaa",
   "pdf.zoomIn": "Lähennä",
   "pdf.zoomOut": "Loitonna",
+  "pdf.copyText": "Kopioi teksti",
+  "pdf.textCopied": "Teksti kopioitu",
+  "pdf.copyFailed": "Tekstiä ei voitu kopioida",
   "pdf.label": "{name}, PDF", // en
+  "pdf.find.open": "Etsi asiakirjasta",
+  "pdf.find.label": "Etsi asiakirjasta",
+  "pdf.find.placeholder": "Etsi asiakirjasta",
+  "pdf.find.close": "Sulje haku",
+  "pdf.find.next": "Seuraava osuma",
+  "pdf.find.previous": "Edellinen osuma",
+  "pdf.find.count": "{n}/{count}",
+  "pdf.find.countMore": "{n}/{count}+",
+  "pdf.find.none": "Ei osumia",
+  "pdf.find.searching": "Haetaan…",
+  "pdf.pages.show": "Sivut",
+  "pdf.pages.page": "Sivu {n}",
+  "pdf.pages.hits_one": "Sivu {n}, {count} osuma",
+  "pdf.pages.hits_other": "Sivu {n}, {count} osumaa",
   "doc.viewerLabel": "{name}", // en
   "doc.noPreview": "Parley ei voi näyttää tämän tyyppistä tiedostoa. Avaa se toisessa sovelluksessa tai tallenna se.",
   "doc.openElsewhere": "Avaa toisessa sovelluksessa",
@@ -715,8 +751,17 @@ export const fi: Translation<typeof en> = {
   "doc.cutShort": "Näytetään pitkän tiedoston alku. Tallenna se nähdäksenne kaiken.",
   "pinSheet.always": "Kunnes poistan kiinnityksen",
   "pinned.noEnd": "Kunnes joku poistaa kiinnityksen",
-  "pinNotice": "{name} pinned a message", // en
-  "pinNoticeYou": "You pinned a message", // en
+  "linkCheck.title": "Tarkista tämä linkki ensin",
+  "linkCheck.lookalike": "Se käyttää nimeä {brand}, mutta vie osoitteeseen {host}, joka ei ole {brand}-sivusto. Huijauslinkit lainaavat usein pankin tai sovelluksen nimeä.",
+  "linkCheck.letters": "Sen osoitteessa on toisen kirjaimiston kirjaimia, jotka näyttävät meidän kirjaimiltamme. Sillä yritetään usein esiintyä tutulla sivustolla.",
+  "linkCheck.number": "Se vie pelkkään numerosarjaan sivuston nimen sijaan, eikä oikea pankki tai kauppa käytä sellaista.",
+  "linkCheck.short": "Se on lyhennetty linkki, joten ette näe, minne se vie, ennen kuin se avautuu.",
+  "linkCheck.app": "Se lataa sovellustiedoston. Viestin mukana tullut sovellus voi ottaa puhelimenne haltuunsa.",
+  "linkCheck.note": "Parley tarkistaa linkit puhelimellanne. Mitään tästä linkistä ei lähetetty minnekään.",
+  "linkCheck.open": "Avaa silti",
+  "linkCheck.cancel": "Älä avaa",
+  "pinNotice": "{name} kiinnitti viestin",
+  "pinNoticeYou": "Kiinnititte viestin",
   "poll.ends": "Äänestys päättyy",
   "poll.end.never": "Ei koskaan",
   "poll.end.hour": "1 tunnin kuluttua",
@@ -725,84 +770,39 @@ export const fi: Translation<typeof en> = {
   "poll.end.week": "7 päivän kuluttua",
   "poll.endsAt": "{choice} · Päättyy {when}",
   "poll.closed": "Äänestys päättynyt",
-  "poll.closes": "Closes {when}", // en
-  "poll.quiz": "Quiz", // en
-  "poll.hiddenVoters": "Votes are anonymous", // en
-  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
-  "poll.viewResults": "View results", // en
-  "poll.addedBy": "added by {name}", // en
-  "poll.addYours": "Your option", // en
-  "poll.optionExists": "That option is already in the poll", // en
-  "poll.why": "Why:", // en
-  "poll.answerToSee": "Answer to see the results", // en
-  "poll.rightAnswer": "Right answer", // en
-  "poll.quizMode": "Quiz", // en
-  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
-  "poll.pickRight": "Mark {option} as the right answer", // en
-  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
-  "poll.explain": "Why it’s right (optional)", // en
-  "poll.hideVoters": "Hide who voted", // en
-  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
-  "poll.letAdd": "Let people add options", // en
+  "poll.closes": "Päättyy {when}",
+  "poll.quiz": "Tietovisa",
+  "poll.hiddenVoters": "Äänet ovat nimettömiä",
+  "poll.hiddenNote": "Tämä kysely ei näytä, ketkä äänestivät, ei edes sen tekijälle.",
+  "poll.viewResults": "Näytä tulokset",
+  "poll.addedBy": "lisännyt {name}",
+  "poll.addYours": "Oma vaihtoehto",
+  "poll.optionExists": "Tämä vaihtoehto on jo kyselyssä",
+  "poll.why": "Miksi:",
+  "poll.answerToSee": "Tulokset näkyvät vastaamisen jälkeen",
+  "poll.rightAnswer": "Oikea vastaus",
+  "poll.quizMode": "Tietovisa",
+  "poll.quizModeNote": "Valitse oikea vastaus. Ihmiset näkevät sen vastattuaan, eivätkä voi muuttaa vastaustaan.",
+  "poll.pickRight": "Merkitse oikeaksi vastaukseksi: {option}",
+  "poll.pickRightFirst": "Napauta oikean vastauksen vieressä olevaa ympyrää",
+  "poll.explain": "Miksi se on oikein (valinnainen)",
+  "poll.hideVoters": "Piilota äänestäjät",
+  "poll.hideVotersNote": "Kaikki näkevät, montako ääntä kukin vaihtoehto sai, mutta eivät sitä, ketkä äänestivät.",
+  "poll.letAdd": "Salli vaihtoehtojen lisääminen",
   "keyChanged": "Henkilön {name} turvanumero on vaihtunut. Tarkista se napauttamalla.",
-  "pdf.copyText": "Copy text", // en
-  "pdf.textCopied": "Text copied", // en
-  "pdf.copyFailed": "Couldn’t copy the text", // en
-  "pdf.find.open": "Find in document", // en
-  "pdf.find.label": "Find in document", // en
-  "pdf.find.placeholder": "Find in document", // en
-  "pdf.find.close": "Close find", // en
-  "pdf.find.next": "Next match", // en
-  "pdf.find.previous": "Previous match", // en
-  "pdf.find.count": "{n} of {count}", // en
-  "pdf.find.countMore": "{n} of {count}+", // en
-  "pdf.find.none": "No matches", // en
-  "pdf.find.searching": "Searching…", // en
-  "pdf.pages.show": "Pages", // en
-  "pdf.pages.page": "Page {n}", // en
-  "pdf.pages.hits_one": "Page {n}, {count} match", // en
-  "pdf.pages.hits_other": "Page {n}, {count} matches", // en
-  "linkCheck.title": "Check this link first", // en
-  "linkCheck.lookalike": "It uses {brand}’s name, but it goes to {host}, which isn’t a {brand} website. Scam links often borrow a bank’s or an app’s name.", // en
-  "linkCheck.letters": "Its address uses letters from another alphabet that look like ours. It’s a common trick to pass for a website you know.", // en
-  "linkCheck.number": "It goes to a bare number instead of a website’s name, which real banks and shops don’t use.", // en
-  "linkCheck.short": "It’s a shortened link, so you can’t see where it goes until it opens.", // en
-  "linkCheck.app": "It downloads an app file. An app from a message can take over your phone.", // en
-  "linkCheck.note": "Parley checks links on your phone. Nothing about this link was sent anywhere.", // en
-  "linkCheck.open": "Open anyway", // en
-  "linkCheck.cancel": "Don’t open", // en
-  "mention.tag_one": "Tag · {count} person", // en
-  "mention.tag_other": "Tag · {count} people", // en
-  "voice.transcribe": "Transcribe", // en
-  "voice.transcriptHere": "Transcript, written down on this device", // en
-  "voice.transcribing": "Writing it down…", // en
-  "voice.transcribingPercent": "Writing it down… {percent}", // en
-  "voice.gettingReady": "Getting {language} ready on this device…", // en
-  "voice.gettingReadyPhone": "Getting {language} ready on this phone…", // en
-  "voice.readyLater": "{language} is downloading to this phone. Try again in a little while.", // en
-  "voice.cantPhone": "This phone can’t write down voice messages yet", // en
-  "voice.cantBrowser": "This browser can’t write down voice messages yet", // en
-  "voice.cantLanguage": "This device can’t write down {language} yet", // en
-  "voice.cantLanguagePhone": "This phone can’t write down {language} yet", // en
-  "voice.noWords": "No words were heard in this voice message.", // en
-  "voice.tooLong": "This voice message is too long to write down on this phone.", // en
-  "voice.needsMicrophone": "Android lets Parley write down voice messages only with the microphone permission.", // en
-  "voice.transcribeFailed": "This voice message couldn’t be written down. Try again in a moment.", // en
-  "forward.viralOff": "In this group, only admins can share messages forwarded many times", // en
-  "forward.viralOffShort": "Only admins can share this here", // en
-  "preview.product": "Item", // en
-  "preview.productNamed": "Item · {name}", // en
+  "preview.product": "Tuote",
+  "preview.productNamed": "Tuote · {name}",
   "business.headerLine": "{category} · {seen}", // en
-  "business.greetingNote": "From {name}’s business profile, shown by your app. It isn’t a message, so nothing in your chat changes.", // en
-  "business.awayTitle": "{name} is away", // en
-  "business.awayHide": "Hide", // en
-  "business.asking": "Asking about", // en
-  "business.product.view": "View", // en
-  "business.quick.list": "Quick replies", // en
-  "business.quick.manage": "Manage", // en
-  "business.attach": "Catalogue", // en
-  "business.sendTitle": "Send an item", // en
-  "business.sendEmpty": "Your catalogue is empty. Add items in Settings, under Business tools.", // en
-  "business.sendOpen": "Open Business tools", // en
-  "business.sendFailed": "Your catalogue didn’t load. Try again.", // en
+  "business.greetingNote": "Sovelluksenne näyttää tämän henkilön {name} yritysprofiilista. Se ei ole viesti, joten keskustelunne ei muutu miltään osin.",
+  "business.awayTitle": "{name} ei ole paikalla",
+  "business.awayHide": "Piilota",
+  "business.asking": "Kysyy aiheesta",
+  "business.product.view": "Näytä",
+  "business.quick.list": "Pikavastaukset",
+  "business.quick.manage": "Hallitse",
+  "business.attach": "Tuoteluettelo",
+  "business.sendTitle": "Lähetä tuote",
+  "business.sendEmpty": "Tuoteluettelonne on tyhjä. Lisää tuotteita kohdassa Asetukset → Yritystyökalut.",
+  "business.sendOpen": "Avaa Yritystyökalut",
+  "business.sendFailed": "Tuoteluetteloa ei saatu ladattua. Yritä uudelleen.",
 };

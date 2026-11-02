@@ -85,13 +85,13 @@ export const hu: Translation<typeof en> = {
   "favorites.rowTitle": "Kedvenc",
   "favorites.rowHint": "Megjelenik a Kedvencek között",
   "folders.new": "Új mappa",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
+  "folders.auto": "Automatikus hozzáadás",
+  "folders.leaveOut": "Kihagyás",
+  "folders.rule.groups": "Minden csoport",
+  "folders.rule.direct": "Minden egyéni csevegés",
+  "folders.rule.unread": "Minden olvasatlan csevegés",
+  "folders.rule.excludeMuted": "Némított csevegések",
+  "folders.rule.excludeRead": "Már elolvasott csevegések",
   "folders.edit": "Mappa szerkesztése",
   "folders.name": "Mappa neve",
   "folders.chats": "Csevegések ebben a mappában",
@@ -334,11 +334,11 @@ export const hu: Translation<typeof en> = {
   "select.unfavourited_one": "{count} csevegés eltávolítva a kedvencek közül",
   "select.unfavourited_other": "{count} csevegés eltávolítva a kedvencek közül",
   "alert.reacted": "Reagált az üzenetére",
-  "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.on": "Címkék: {names}",
+  "labels.menu": "Csevegés címkézése",
+  "labels.sheetTitle": "Csevegés címkézése",
+  "labels.sheetHint": "Jelölje be azokat a címkéket, amelyeket ez a csevegés kapjon.",
+  "labels.none": "Még nincsenek címkéi. Készítsen egyet, majd tegye rá erre a csevegésre.",
+  "labels.new": "Új címke",
+  "labels.saved": "Címkék mentve",
 };

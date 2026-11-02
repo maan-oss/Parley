@@ -14,6 +14,13 @@ export const lv: Translation<typeof en> = {
   "members_one": "{count} dalībnieks",
   "members_other": "{count} dalībnieki",
   "members_zero": "{count} dalībnieku",
+  "membersSeeAll_one": "See all {count}", // en
+  "membersSeeAll_other": "See all {count}", // en
+  "membersSeeAllHint": "Search by name or username", // en
+  "membersSearch": "Search members", // en
+  "membersNoMatch": "No member matches “{query}”", // en
+  "membersFound_one": "{count} member found", // en
+  "membersFound_other": "{count} members found", // en
   "subtitle.group_one": "Grupa · {count} dalībnieks",
   "subtitle.group_other": "Grupa · {count} dalībnieki",
   "subtitle.group_zero": "Grupa · {count} dalībnieku",
@@ -208,6 +215,11 @@ export const lv: Translation<typeof en> = {
   "translate.tipOne": "Lai tulkotu tikai vienu ziņu, nospiediet un turiet to, pēc tam izvēlieties „Tulkot”.",
   "translate.tipOriginal": "Zem tulkojuma pieskarieties „Rādīt oriģinālu”, lai redzētu vārdus tādus, kādi tie tika nosūtīti.",
   "translate.tipPrivacy": "Tulkošanu veic Parley tulkošanas pakalpojums. Rezultātu redzat tikai jūs, un jūsu pašu ziņas tiek nosūtītas tādas, kādas tās uzrakstījāt.",
+  "translate.tipDevice": "Šī ierīce tulko, kad vien var, tāpēc vārdi paliek tajā. Rezultātu redzat tikai jūs, un jūsu pašu ziņas tiek nosūtītas tādas, kādas tās uzrakstījāt.",
+  "translate.server": "Izmantot Parley serveri",
+  "translate.serverOn": "Kad šī ierīce nevar, vārdi tiek nosūtīti Parley serverim, kas neko neglabā.",
+  "translate.serverOff": "Tulko tikai šī ierīce. Ziņas, ko tā nevar iztulkot, paliek tādas, kādas ir.",
+  "translate.serverAsk": "Parley pajautā pirmo reizi, kad šī ierīce nevar iztulkot ziņu.",
   "privacy.name": "Tērzēšanas privātums",
   "privacy.onShort": "Nav eksportēšanas, pārsūtīšanas vai multivides saglabāšanas",
   "privacy.offShort": "Pārtraukt eksportēšanu, pārsūtīšanu un multivides saglabāšanu",
@@ -330,6 +342,19 @@ export const lv: Translation<typeof en> = {
   "notify.vibrateLong": "Gara",
   "notify.vibrateNone": "Šī ierīce nevibrē Parley paziņojumiem. Izvēle joprojām attiecas uz jūsu tālruni.",
   "notify.vibrateHint": "Ziņa šajā tērzēšanā vibrē šādi, kamēr Parley ir atvērts, un tās paziņojumi arī, ja to ļauj tālrunis.",
+  "mediaDownload.title": "Automātiska multivides lejupielāde",
+  "mediaDownload.default": "Noklusējums",
+  "mediaDownload.always": "Vienmēr",
+  "mediaDownload.never": "Nekad",
+  "mediaDownload.defaultSub": "Kā norādīts jūsu sarakstos iestatījumos katram tīklam",
+  "mediaDownload.alwaysSub": "Fotoattēli, video, audio un dokumenti ielādējas paši jebkurā tīklā",
+  "mediaDownload.alwaysGroupSub": "Viss ielādējas pats jebkurā tīklā, no visiem šeit, neatkarīgi no tā, vai tie ir kontakti",
+  "mediaDownload.neverSub": "Viss gaida, līdz uz tā pieskaraties",
+  "mediaDownload.rowDefault": "Noklusējums: kā norādīts iestatījumos",
+  "mediaDownload.rowAlways": "Vienmēr: ielādējas pats",
+  "mediaDownload.rowNever": "Nekad: gaida pieskārienu",
+  "mediaDownload.note": "Jūsu pašu multivide tiek rādīta vienmēr. Fails, kas lielāks par 100 MB, vienmēr gaida pieskārienu.",
+  "mediaDownload.waitingNote": "Kamēr nepieņemat šo tērzēšanu, multivide no cilvēkiem, kas nav jūsu kontakti, gaida pieskārienu, lai ko šeit izvēlētos.",
   "notify.summary": "{tone} · vibrācija: {vibration}",
   "notify.note": "Tikai šai tērzēšanai, visās jūsu ierīcēs. Paziņojumi, kamēr Parley ir aizvērts, izmanto paša tālruņa skaņu un ienāk klusi, ja tērzēšana ir iestatīta uz „Bez skaņas“.",
   "common.title_one": "{count} kopīga grupa",
@@ -364,74 +389,50 @@ export const lv: Translation<typeof en> = {
   "encryption.scan.otherBody": "Palūdziet {name} atvērt jūsu tērzēšanas drošības numuru un parādīt kodu.",
   "encryption.scan.noCamera": "Kamera nav pieejama",
   "encryption.scan.noCameraBody": "Atļaujiet Parley izmantot kameru vai tā vietā salīdziniet numurus ar {name}.",
-  "encryption.directory.checking": "Checking Parley’s key directory…", // en
-  "encryption.directory.checked": "Checked in Parley’s key directory · {when}", // en
-  "encryption.directory.unchecked": "Not checked in Parley’s key directory yet", // en
-  "encryption.directory.how": "How this works", // en
-  "encryption.directory.failed": "These keys don’t match Parley’s key directory", // en
-  "encryption.directory.failedBody": "Your app couldn’t confirm that the keys it was given for {name} are the ones Parley lists for everyone. Compare safety numbers in person before you share anything private.", // en
-  "encryption.directory.howTitle": "Key directory", // en
-  "encryption.directory.howHeading": "Everyone sees the same list of keys", // en
-  "encryption.directory.howIntro": "Your app checked that the keys it uses to encrypt to {name} are in Parley’s key directory.", // en
-  "encryption.directory.howFailed": "This time the check failed: the keys your app was given for {name} weren’t in the list everyone sees, or the list wasn’t the one your app saw before.", // en
-  "encryption.directory.howList": "The key directory is a public list of every key Parley hands out. Keys are only ever added to it. Nothing in it can be changed or taken out.", // en
-  "encryption.directory.howSame": "Everyone’s app sees the same list. Each time yours looks, it checks that the list has only grown since the last time.", // en
-  "encryption.directory.howFool": "To slip in a key that isn’t {name}’s, Parley would have to show different lists to different people. Your app checks for that.", // en
-  "encryption.directory.howOwn": "{name}’s app watches the list for their own account and warns them if a key shows up that isn’t one of their devices. Yours does the same for you.", // en
-  "encryption.directory.howFoot": "This happens on its own, in the background. Comparing safety numbers in person is still the surest check.", // en
-  "translate.tipDevice": "This device does the translating when it can, so the words stay on it. Only you see the result, and your own messages go as you wrote them.", // en
-  "translate.server": "Use Parley’s server", // en
-  "translate.serverOn": "When this device can’t, the words go to Parley’s server, which keeps nothing.", // en
-  "translate.serverOff": "Only this device translates. Messages it can’t do stay as they are.", // en
-  "translate.serverAsk": "Parley asks the first time this device can’t translate a message.", // en
-  "business.mark": "Business", // en
-  "business.markLabel": "Business account", // en
-  "business.hours": "Hours", // en
-  "business.openNow": "Open now", // en
-  "business.closedNow": "Closed now", // en
-  "business.awayNow": "Away right now", // en
-  "business.closesAt": "Closes at {time}", // en
-  "business.opensToday": "Opens today at {time}", // en
-  "business.opensTomorrow": "Opens tomorrow at {time}", // en
-  "business.opensOn": "Opens {day} at {time}", // en
-  "business.allDay": "Open 24 hours", // en
-  "business.closedDay": "Closed", // en
+  "encryption.directory.checking": "Pārbauda Parley atslēgu katalogu…",
+  "encryption.directory.checked": "Pārbaudīts Parley atslēgu katalogā · {when}",
+  "encryption.directory.unchecked": "Parley atslēgu katalogā vēl nav pārbaudīts",
+  "encryption.directory.how": "Kā tas darbojas",
+  "encryption.directory.failed": "Šīs atslēgas neatbilst Parley atslēgu katalogam",
+  "encryption.directory.failedBody": "Jūsu lietotne nevarēja apstiprināt, ka atslēgas, kas tai tika dotas personai {name}, ir tās pašas, kuras Parley norāda visiem. Pirms kaut ko privātu kopīgojat, klātienē salīdziniet drošības numurus.",
+  "encryption.directory.howTitle": "Atslēgu katalogs",
+  "encryption.directory.howHeading": "Visi redz vienu un to pašu atslēgu sarakstu",
+  "encryption.directory.howIntro": "Jūsu lietotne pārbaudīja, vai atslēgas, ar kurām šifrē ziņas personai {name}, ir Parley atslēgu katalogā.",
+  "encryption.directory.howFailed": "Šoreiz pārbaude neizdevās: atslēgas, kas jūsu lietotnei tika dotas personai {name}, nebija sarakstā, ko redz visi, vai arī saraksts nebija tas, ko jūsu lietotne redzēja iepriekš.",
+  "encryption.directory.howList": "Atslēgu katalogs ir publisks saraksts ar visām atslēgām, ko izsniedz Parley. Atslēgas tajā tikai pievieno. Neko tajā nevar mainīt vai izņemt.",
+  "encryption.directory.howSame": "Visu lietotnes redz vienu un to pašu sarakstu. Katru reizi, kad jūsu lietotne to pārbauda, tā pārliecinās, ka kopš pēdējās reizes saraksts ir tikai audzis.",
+  "encryption.directory.howFool": "Lai pievienotu atslēgu, kas nepieder personai {name}, Parley būtu jārāda dažādiem cilvēkiem dažādi saraksti. Jūsu lietotne to pārbauda.",
+  "encryption.directory.howOwn": "Personas {name} lietotne uzrauga sarakstu attiecībā uz šīs personas kontu un brīdina, ja parādās atslēga, kas nepieder nevienai no tās ierīcēm. Jūsu lietotne dara to pašu jūsu labā.",
+  "encryption.directory.howFoot": "Tas notiek automātiski, fonā. Drošības numuru salīdzināšana klātienē joprojām ir drošākā pārbaude.",
+  "business.mark": "Bizness",
+  "business.markLabel": "Biznesa konts",
+  "business.hours": "Darba laiks",
+  "business.openNow": "Atvērts tagad",
+  "business.closedNow": "Slēgts tagad",
+  "business.awayNow": "Šobrīd prombūtnē",
+  "business.closesAt": "Slēdzas plkst. {time}",
+  "business.opensToday": "Šodien atvērsies plkst. {time}",
+  "business.opensTomorrow": "Rīt atvērsies plkst. {time}",
+  "business.opensOn": "Atvērsies: {day}, plkst. {time}",
+  "business.allDay": "Atvērts 24 stundas",
+  "business.closedDay": "Slēgts",
   "business.dayHours": "{open} – {close}", // en
-  "business.theirTime": "Times are {city} time", // en
-  "business.address": "Address", // en
-  "business.website": "Website", // en
-  "business.email": "Email", // en
-  "business.catalogue": "Catalogue", // en
-  "business.catalogueCount_one": "{count} item", // en
-  "business.catalogueCount_other": "{count} items", // en
-  "business.catalogueEmpty": "Nothing in the catalogue yet.", // en
-  "business.catalogueFailed": "The catalogue didn’t load.", // en
-  "business.publicNote": "A business profile is public. Your chats with a business are end-to-end encrypted, like every chat on Parley.", // en
-  "business.item.ask": "Ask about this", // en
-  "business.item.openLink": "Open link", // en
-  "business.item.noPrice": "Ask for price", // en
-  "business.item.photo": "Photo {n} of {count}", // en
-  "business.item.open": "Open {name}", // en
-  "business.labels": "Labels", // en
-  "business.labelsNone": "None", // en
-  "mediaDownload.title": "Media auto-download", // en
-  "mediaDownload.default": "Default", // en
-  "mediaDownload.always": "Always", // en
-  "mediaDownload.never": "Never", // en
-  "mediaDownload.defaultSub": "As your lists in Settings say for each network", // en
-  "mediaDownload.alwaysSub": "Photos, videos, audio and documents load by themselves on any network", // en
-  "mediaDownload.alwaysGroupSub": "Everything loads by itself on any network, from everyone here, contacts or not", // en
-  "mediaDownload.neverSub": "Everything waits until you tap it", // en
-  "mediaDownload.rowDefault": "Default: as Settings says", // en
-  "mediaDownload.rowAlways": "Always: loads by itself", // en
-  "mediaDownload.rowNever": "Never: waits for a tap", // en
-  "mediaDownload.note": "Your own media always shows. A file over 100 MB always waits for a tap.", // en
-  "mediaDownload.waitingNote": "Until you accept this chat, media from people who aren’t your contacts waits for a tap, whatever you pick here.", // en
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "business.theirTime": "Laiki norādīti pēc laika: {city}",
+  "business.address": "Adrese",
+  "business.website": "Vietne",
+  "business.email": "E-pasts",
+  "business.catalogue": "Katalogs",
+  "business.catalogueCount_one": "{count} prece",
+  "business.catalogueCount_other": "{count} preces",
+  "business.catalogueCount_zero": "{count} preču",
+  "business.catalogueEmpty": "Katalogā vēl nekā nav.",
+  "business.catalogueFailed": "Katalogs netika ielādēts.",
+  "business.publicNote": "Biznesa profils ir publisks. Jūsu tērzēšanas ar uzņēmumu ir šifrētas no gala līdz galam, tāpat kā katra tērzēšana Parley.",
+  "business.item.ask": "Pajautāt par šo",
+  "business.item.openLink": "Atvērt saiti",
+  "business.item.noPrice": "Pajautāt par cenu",
+  "business.item.photo": "{n}. fotoattēls no {count}",
+  "business.item.open": "Atvērt: {name}",
+  "business.labels": "Etiķetes",
+  "business.labelsNone": "Nav",
 };

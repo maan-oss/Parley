@@ -85,6 +85,13 @@ export const te: Translation<typeof en> = {
   "favorites.rowTitle": "ఇష్టం",
   "favorites.rowHint": "ఇష్టాలలో కనిపిస్తుంది",
   "folders.new": "కొత్త ఫోల్డర్",
+  "folders.auto": "ఆటోమేటిక్‌గా జోడించండి",
+  "folders.leaveOut": "మినహాయించండి",
+  "folders.rule.groups": "అన్ని గ్రూప్‌లు",
+  "folders.rule.direct": "అన్ని వ్యక్తిగత చాట్‌లు",
+  "folders.rule.unread": "చదవని అన్ని చాట్‌లు",
+  "folders.rule.excludeMuted": "మ్యూట్ చేసిన చాట్‌లు",
+  "folders.rule.excludeRead": "మీరు చదివిన చాట్‌లు",
   "folders.edit": "ఫోల్డర్ ఎడిట్ చేయండి",
   "folders.name": "ఫోల్డర్ పేరు",
   "folders.chats": "ఈ ఫోల్డర్‌లోని చాట్‌లు",
@@ -133,11 +140,11 @@ export const te: Translation<typeof en> = {
   "desktop.title": "డెస్క్‌టాప్ కోసం Parley",
   "desktop.hint": "ప్రారంభించడానికి ఒక చాట్ ఎంచుకోండి. ప్రతి చాట్ మరియు మెసేజ్‌ను వెతకడానికి {keys} ఉపయోగించండి.",
   "desktop.signedIn": "{name}గా సైన్ ఇన్ అయ్యారు",
-  "keys.ctrl": "Ctrl",
-  "keys.alt": "Alt",
-  "keys.shift": "Shift",
-  "keys.enter": "Enter",
-  "keys.esc": "Esc",
+  "keys.ctrl": "Ctrl", // en
+  "keys.alt": "Alt", // en
+  "keys.shift": "Shift", // en
+  "keys.enter": "Enter", // en
+  "keys.esc": "Esc", // en
   "keys.space": "స్పేస్",
   "new.search": "పేరు, యూజర్‌నేమ్ లేదా ఫోన్",
   "new.broadcastHint": "ఒకే మెసేజ్‌ను చాలా మందికి పంపండి",
@@ -169,7 +176,7 @@ export const te: Translation<typeof en> = {
   "nav.calls": "కాల్స్",
   "nav.settings": "సెట్టింగ్‌లు",
   "nav.updatesNew": "{label}, కొత్త అప్‌డేట్‌లు",
-  "nav.badgeMax": "{count}+",
+  "nav.badgeMax": "{count}+", // en
   "nav.profile": "మీ ప్రొఫైల్",
   "nav.search": "వెతకండి (Ctrl K)",
   "nav.themeLight": "థీమ్: లైట్",
@@ -188,7 +195,7 @@ export const te: Translation<typeof en> = {
   "palette.fromYou": "మీరు: {text}",
   "palette.contact": "కాంటాక్ట్",
   "palette.group": "గ్రూప్",
-  "palette.messageIn": "{chat} · {sender}",
+  "palette.messageIn": "{chat} · {sender}", // en
   "palette.noMatch": "“{query}”కి ఏదీ సరిపోలలేదు.",
   "palette.move": "కదపండి",
   "palette.open": "తెరవండి",
@@ -196,7 +203,7 @@ export const te: Translation<typeof en> = {
   "alert.locked": "లాక్ చేసిన చాట్‌లో కొత్త మెసేజ్",
   "alert.newMessage": "కొత్త మెసేజ్",
   "alert.mentioned": "{chat}లో {name} మిమ్మల్ని ప్రస్తావించారు",
-  "alert.fromSender": "{name}: {text}",
+  "alert.fromSender": "{name}: {text}", // en
   "refreshed": "తాజాగా ఉంది",
   "search.archived": "ఆర్కైవ్ చేసిన చాట్‌లను వెతకండి",
   "search.messages": "మెసేజ్‌లు",
@@ -276,12 +283,12 @@ export const te: Translation<typeof en> = {
   "reminder.setAt": "{when} నాకు గుర్తు చేయండి",
   "reminder.setFor": "{when}కి రిమైండర్ సెట్ అయింది",
   "reminder.tomorrowAt": "రేపు, {time}",
-  "reminder.dayAt": "{day}, {time}",
+  "reminder.dayAt": "{day}, {time}", // en
   "reminder.remove": "రిమైండర్ తీసేయండి",
   "reminder.removed": "రిమైండర్ తీసేయబడింది",
   "reminder.badTime": "ఇప్పటి నుండి ఒక నిమిషం తర్వాత నుండి ఒక సంవత్సరం లోపు సమయం ఎంచుకోండి.",
   "reminder.note": "ఈ రిమైండర్ మీకు మాత్రమే కనిపిస్తుంది. ఇది దేని గురించో మీ పరికరాల్లోనే భద్రపరచబడుతుంది: ఎప్పుడు గుర్తు చేయాలో మాత్రమే Parley సర్వర్ ఉంచుకుంటుంది.",
-  "reminder.body": "{name}: {text}",
+  "reminder.body": "{name}: {text}", // en
   "reminder.bodyIn": "{chat}లో {name}: {text}",
   "reminder.from": "{name} నుండి ఒక మెసేజ్",
   "reminder.fromIn": "{chat}లో {name} నుండి ఒక మెసేజ్",
@@ -327,18 +334,11 @@ export const te: Translation<typeof en> = {
   "select.unfavourited_one": "{count} చాట్ ఇష్టాల నుండి తీసేయబడింది",
   "select.unfavourited_other": "{count} చాట్‌లు ఇష్టాల నుండి తీసేయబడ్డాయి",
   "alert.reacted": "మీ మెసేజ్‌కి రియాక్ట్ చేశారు",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
-  "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.on": "లేబుల్‌లు: {names}",
+  "labels.menu": "చాట్‌కు లేబుల్ పెట్టండి",
+  "labels.sheetTitle": "చాట్‌కు లేబుల్ పెట్టండి",
+  "labels.sheetHint": "ఈ చాట్‌కు ఉండాల్సిన లేబుల్‌లను టిక్ చేయండి.",
+  "labels.none": "మీకు ఇంకా లేబుల్‌లు లేవు. ఒకటి తయారు చేసి, ఈ చాట్‌కు పెట్టండి.",
+  "labels.new": "కొత్త లేబుల్",
+  "labels.saved": "లేబుల్‌లు సేవ్ అయ్యాయి",
 };

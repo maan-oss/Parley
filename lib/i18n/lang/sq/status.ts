@@ -246,75 +246,75 @@ export const sq: Translation<typeof en> = {
   "music.part": "Pjesa e këngës që luhet",
   "music.dragNote": "Tërhiqeni përgjatë këngës për të zgjedhur 15 sekondat që do të luhen.",
   "music.another": "Zgjidh tjetër",
-  "close.title": "Close friends", // en
-  "close.empty": "Choose who gets your close friends updates", // en
-  "close.edit": "Edit your close friends", // en
-  "close.editShort": "Edit", // en
-  "close.note": "When you share an update you can send it to your close friends only. They see a green ring on it, and nobody else gets it, whatever your status privacy says.", // en
-  "close.saved": "Close friends: {who}", // en
-  "close.cleared": "Your close friends list is empty", // en
-  "close.none": "No close friends yet", // en
-  "close.count_one": "{count} close friend", // en
-  "close.count_other": "{count} close friends", // en
-  "tile.closeLabel": "{label}, for close friends", // en
-  "share.whoTitle": "Who gets this update", // en
-  "share.rule": "My status privacy", // en
-  "share.note": "A close friends update goes only to the people on your list, even if your status privacy changes later, and shows a green ring.", // en
-  "schedule.button": "Schedule", // en
-  "schedule.set": "Shares {when}. Change the time", // en
+  "close.title": "Miqtë e ngushtë",
+  "close.empty": "Zgjidhni kush merr përditësimet tuaja për miqtë e ngushtë",
+  "close.edit": "Redakto miqtë e ngushtë",
+  "close.editShort": "Redakto",
+  "close.note": "Kur ndani një përditësim, mund ta dërgoni vetëm te miqtë tuaj të ngushtë. Ata shohin një unazë të gjelbër mbi të dhe askush tjetër nuk e merr, pavarësisht nga privatësia e statusit tuaj.",
+  "close.saved": "Miqtë e ngushtë: {who}",
+  "close.cleared": "Lista juaj e miqve të ngushtë është bosh",
+  "close.none": "Ende pa miq të ngushtë",
+  "close.count_one": "{count} mik i ngushtë",
+  "close.count_other": "{count} miq të ngushtë",
+  "tile.closeLabel": "{label}, për miqtë e ngushtë",
+  "share.whoTitle": "Kush e merr këtë përditësim",
+  "share.rule": "Privatësia e statusit tim",
+  "share.note": "Një përditësim për miqtë e ngushtë shkon vetëm te personat në listën tuaj, edhe nëse privatësia e statusit tuaj ndryshon më vonë, dhe shfaq një unazë të gjelbër.",
+  "schedule.button": "Planifiko",
+  "schedule.set": "Ndahet {when}. Ndrysho orën",
   "schedule.shortWhen": "{day} {time}", // en
-  "schedule.clear": "Share now instead", // en
-  "schedule.title": "Schedule update", // en
-  "schedule.note": "The update is sealed on this device now, so Parley holds it without being able to read it. It’s shared at this time and lasts 24 hours from then. You can change or cancel it from My status.", // en
-  "schedule.confirm": "Schedule for {when}", // en
-  "schedule.shareLater": "Schedule update", // en
-  "schedule.booked": "Update scheduled for {when}", // en
-  "scheduled.title": "Scheduled", // en
-  "scheduled.hidden": "Scheduled on another device", // en
-  "scheduled.label": "Scheduled update: {what}, shares {when}", // en
-  "scheduled.closeLine": "Close friends · {what}", // en
-  "scheduled.edit": "Change the scheduled update", // en
-  "scheduled.cancel": "Cancel the scheduled update", // en
-  "scheduled.editTitle": "Scheduled update", // en
-  "scheduled.editNote": "It’s shared at the new time and lasts 24 hours from then.", // en
-  "scheduled.save": "Save for {when}", // en
-  "scheduled.shareNow": "Share now", // en
-  "scheduled.cancelShort": "Cancel it", // en
-  "scheduled.moved": "Update now shares {when}", // en
-  "scheduled.sharedNow": "Update shared", // en
-  "scheduled.cancelTitle": "Cancel this scheduled update?", // en
-  "scheduled.cancelBody": "It won’t be shared. Its photo or video is deleted from Parley’s server, and nobody it mentions gets a note.", // en
-  "scheduled.keep": "Keep it", // en
-  "scheduled.cancelConfirm": "Cancel update", // en
-  "scheduled.cancelled": "Scheduled update cancelled", // en
-  "scheduled.mentionNote": "Mention in your scheduled update", // en
-  "archive.title": "Archive", // en
-  "archive.open_one": "Archive, {count} update kept on this device", // en
-  "archive.open_other": "Archive, {count} updates kept on this device", // en
-  "archive.rowSub_one": "{count} update kept on this device", // en
-  "archive.rowSub_other": "{count} updates kept on this device", // en
-  "archive.onlyHere": "On this device only", // en
-  "archive.settings": "Archive settings", // en
-  "archive.offTitle": "The archive is off on this device", // en
-  "archive.offText": "New updates aren’t kept here. Turn on “Keep my updates in the archive on this device” to keep them.", // en
-  "archive.emptyTitle": "Nothing in your archive yet", // en
-  "archive.emptyText": "Your updates are kept here after they leave your status, on this device only.", // en
-  "archive.count_one": "{count} update", // en
-  "archive.count_other": "{count} updates", // en
+  "schedule.clear": "Ndaje tani në vend të kësaj",
+  "schedule.title": "Planifiko përditësimin",
+  "schedule.note": "Përditësimi tani është i mbyllur në këtë pajisje, kështu që Parley e mban pa mundur ta lexojë. Ndahet në këtë orë dhe zgjat 24 orë nga atëherë. Mund ta ndryshoni ose anuloni nga Statusi im.",
+  "schedule.confirm": "Planifiko për {when}",
+  "schedule.shareLater": "Planifiko përditësimin",
+  "schedule.booked": "Përditësimi u planifikua për {when}",
+  "scheduled.title": "Të planifikuara",
+  "scheduled.hidden": "Planifikuar në një pajisje tjetër",
+  "scheduled.label": "Përditësim i planifikuar: {what}, ndahet {when}",
+  "scheduled.closeLine": "Miqtë e ngushtë · {what}",
+  "scheduled.edit": "Ndrysho përditësimin e planifikuar",
+  "scheduled.cancel": "Anulo përditësimin e planifikuar",
+  "scheduled.editTitle": "Përditësim i planifikuar",
+  "scheduled.editNote": "Ndahet në orën e re dhe zgjat 24 orë nga atëherë.",
+  "scheduled.save": "Ruaj për {when}",
+  "scheduled.shareNow": "Ndaje tani",
+  "scheduled.cancelShort": "Anuloje",
+  "scheduled.moved": "Përditësimi tani ndahet {when}",
+  "scheduled.sharedNow": "Përditësimi u nda",
+  "scheduled.cancelTitle": "Ta anulohet ky përditësim i planifikuar?",
+  "scheduled.cancelBody": "Nuk do të ndahet. Fotoja ose videoja e tij fshihet nga serveri i Parley dhe askush që përmendet nuk merr njoftim.",
+  "scheduled.keep": "Mbaje",
+  "scheduled.cancelConfirm": "Anulo përditësimin",
+  "scheduled.cancelled": "Përditësimi i planifikuar u anulua",
+  "scheduled.mentionNote": "Përmendje në përditësimin tuaj të planifikuar",
+  "archive.title": "Arkivi",
+  "archive.open_one": "Arkivi, {count} përditësim i ruajtur në këtë pajisje",
+  "archive.open_other": "Arkivi, {count} përditësime të ruajtura në këtë pajisje",
+  "archive.rowSub_one": "{count} përditësim i ruajtur në këtë pajisje",
+  "archive.rowSub_other": "{count} përditësime të ruajtura në këtë pajisje",
+  "archive.onlyHere": "Vetëm në këtë pajisje",
+  "archive.settings": "Cilësimet e arkivit",
+  "archive.offTitle": "Arkivi është i çaktivizuar në këtë pajisje",
+  "archive.offText": "Përditësimet e reja nuk ruhen këtu. Aktivizoni “Ruaj përditësimet e mia në arkiv në këtë pajisje” që t’i ruani.",
+  "archive.emptyTitle": "Ende asgjë në arkivin tuaj",
+  "archive.emptyText": "Përditësimet tuaja ruhen këtu pasi largohen nga statusi juaj, vetëm në këtë pajisje.",
+  "archive.count_one": "{count} përditësim",
+  "archive.count_other": "{count} përditësime",
   "archive.tile": "{what}, {date}", // en
-  "archive.liveLabel": "{label}, still on your status", // en
-  "archive.viewer": "Archived update", // en
-  "archive.shareAgain": "Share again", // en
-  "archive.delete": "Delete from archive", // en
-  "archive.deleteTitle": "Delete from the archive?", // en
-  "archive.deleteBody": "It’s deleted from this device. If it’s still on your status, it stays there until it expires.", // en
-  "archive.gone": "That update isn’t in the archive on this device any more.", // en
-  "archive.setting": "Keep my updates in the archive on this device", // en
-  "archive.settingNote": "Your updates are kept on this device only, never on Parley’s server, so you can see them and share them again after they expire. Up to your latest {max}. Signing out of this browser clears them.", // en
-  "archive.clear": "Clear the archive on this device", // en
-  "archive.clearTitle": "Clear the archive?", // en
-  "archive.clearBody_one": "{count} update kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearBody_other": "{count} updates kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearConfirm": "Clear", // en
-  "archive.cleared": "Archive cleared", // en
+  "archive.liveLabel": "{label}, ende në statusin tuaj",
+  "archive.viewer": "Përditësim i arkivuar",
+  "archive.shareAgain": "Ndaje përsëri",
+  "archive.delete": "Fshi nga arkivi",
+  "archive.deleteTitle": "Të fshihet nga arkivi?",
+  "archive.deleteBody": "Fshihet nga kjo pajisje. Nëse është ende në statusin tuaj, mbetet aty derisa të skadojë.",
+  "archive.gone": "Ai përditësim nuk është më në arkiv në këtë pajisje.",
+  "archive.setting": "Ruaj përditësimet e mia në arkiv në këtë pajisje",
+  "archive.settingNote": "Përditësimet tuaja ruhen vetëm në këtë pajisje, kurrë në serverin e Parley, që t’i shihni dhe t’i ndani përsëri pasi të skadojnë. Deri në {max} më të fundit. Dalja nga ky shfletues i pastron ato.",
+  "archive.clear": "Pastro arkivin në këtë pajisje",
+  "archive.clearTitle": "Të pastrohet arkivi?",
+  "archive.clearBody_one": "{count} përditësim i ruajtur në këtë pajisje do të fshihet. Statusi juaj nuk ndryshon.",
+  "archive.clearBody_other": "{count} përditësime të ruajtura në këtë pajisje do të fshihen. Statusi juaj nuk ndryshon.",
+  "archive.clearConfirm": "Pastro",
+  "archive.cleared": "Arkivi u pastrua",
 };

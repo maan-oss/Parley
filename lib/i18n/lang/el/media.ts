@@ -19,6 +19,7 @@ export const el: Translation<typeof en> = {
   "playVideo": "Αναπαραγωγή βίντεο",
   "videoLength": "Βίντεο · {length}",
   "tapToLoad": "Πατήστε για φόρτωση",
+  "notContact": "Δεν είναι στις επαφές σας",
   "loadPhoto": "Φόρτωση φωτογραφίας",
   "loadPhotos_one": "Φόρτωση {count} φωτογραφίας",
   "loadPhotos_other": "Φόρτωση {count} φωτογραφιών",
@@ -62,10 +63,10 @@ export const el: Translation<typeof en> = {
   "editor.tool.lasso": "Λάσο: επιλογή και μετακίνηση πινελιών",
   "editor.penSize": "Μέγεθος πένας",
   "editor.font": "Γραμματοσειρά",
-  "editor.font.sans": "Sans serif", // en
-  "editor.font.serif": "Serif", // en
+  "editor.font.sans": "Χωρίς πατούρες",
+  "editor.font.serif": "Με πατούρες",
   "editor.font.rounded": "Στρογγυλεμένη",
-  "editor.font.mono": "Monospace", // en
+  "editor.font.mono": "Σταθερού πλάτους",
   "editor.font.impact": "Συμπυκνωμένα έντονα",
   "editor.font.hand": "Χειρόγραφη",
   "editor.penWidth": "Πάχος πένας {n}",
@@ -328,8 +329,7 @@ export const el: Translation<typeof en> = {
   "scan.filter.color": "Έγχρωμο",
   "scan.filter.gray": "Αποχρώσεις του γκρι",
   "scan.send": "Αποστολή",
+  "scan.reading": "Ανάγνωση του κειμένου…",
+  "scan.skipReading": "Παράλειψη ανάγνωσης κειμένου",
   "viewer.playMotion": "Αναπαραγωγή κίνησης",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

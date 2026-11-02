@@ -146,7 +146,7 @@ export const el: Translation<typeof en> = {
   "compose.tooLongText": "Οι ενημερώσεις με βίντεο μπορούν να διαρκούν έως {max} δευτερόλεπτα. Επιλέξτε ένα μικρότερο απόσπασμα.",
   "compose.chooseAnother": "Επιλέξτε άλλο βίντεο",
   "font.sans": "Καθαρή",
-  "font.serif": "Serif", // en
+  "font.serif": "Με πατούρες",
   "font.hand": "Χειρόγραφη",
   "font.condensed": "Συμπυκνωμένη",
   "font.mono": "Γραφομηχανής",
@@ -246,75 +246,75 @@ export const el: Translation<typeof en> = {
   "music.part": "Το τμήμα του τραγουδιού που παίζει",
   "music.dragNote": "Σύρετε κατά μήκος του τραγουδιού για να επιλέξετε τα 15 δευτερόλεπτα που θα παίξουν.",
   "music.another": "Επιλογή άλλου",
-  "close.title": "Close friends", // en
-  "close.empty": "Choose who gets your close friends updates", // en
-  "close.edit": "Edit your close friends", // en
-  "close.editShort": "Edit", // en
-  "close.note": "When you share an update you can send it to your close friends only. They see a green ring on it, and nobody else gets it, whatever your status privacy says.", // en
-  "close.saved": "Close friends: {who}", // en
-  "close.cleared": "Your close friends list is empty", // en
-  "close.none": "No close friends yet", // en
-  "close.count_one": "{count} close friend", // en
-  "close.count_other": "{count} close friends", // en
-  "tile.closeLabel": "{label}, for close friends", // en
-  "share.whoTitle": "Who gets this update", // en
-  "share.rule": "My status privacy", // en
-  "share.note": "A close friends update goes only to the people on your list, even if your status privacy changes later, and shows a green ring.", // en
-  "schedule.button": "Schedule", // en
-  "schedule.set": "Shares {when}. Change the time", // en
+  "close.title": "Στενοί φίλοι",
+  "close.empty": "Επιλέξτε ποιοι θα λαμβάνουν τις ενημερώσεις σας για στενούς φίλους",
+  "close.edit": "Επεξεργασία των στενών φίλων σας",
+  "close.editShort": "Επεξεργασία",
+  "close.note": "Όταν κοινοποιείτε μια ενημέρωση, μπορείτε να τη στείλετε μόνο στους στενούς φίλους σας. Βλέπουν πάνω της έναν πράσινο δακτύλιο και κανείς άλλος δεν τη λαμβάνει, ανεξάρτητα από το απόρρητο της κατάστασής σας.",
+  "close.saved": "Στενοί φίλοι: {who}",
+  "close.cleared": "Η λίστα στενών φίλων σας είναι άδεια",
+  "close.none": "Κανένας στενός φίλος ακόμη",
+  "close.count_one": "{count} στενός φίλος",
+  "close.count_other": "{count} στενοί φίλοι",
+  "tile.closeLabel": "{label}, για στενούς φίλους",
+  "share.whoTitle": "Ποιοι λαμβάνουν αυτή την ενημέρωση",
+  "share.rule": "Το απόρρητο της κατάστασής μου",
+  "share.note": "Μια ενημέρωση για στενούς φίλους πηγαίνει μόνο στα άτομα της λίστας σας, ακόμη και αν το απόρρητο της κατάστασής σας αλλάξει αργότερα, και εμφανίζει πράσινο δακτύλιο.",
+  "schedule.button": "Προγραμματισμός",
+  "schedule.set": "Κοινοποιείται {when}. Αλλαγή ώρας",
   "schedule.shortWhen": "{day} {time}", // en
-  "schedule.clear": "Share now instead", // en
-  "schedule.title": "Schedule update", // en
-  "schedule.note": "The update is sealed on this device now, so Parley holds it without being able to read it. It’s shared at this time and lasts 24 hours from then. You can change or cancel it from My status.", // en
-  "schedule.confirm": "Schedule for {when}", // en
-  "schedule.shareLater": "Schedule update", // en
-  "schedule.booked": "Update scheduled for {when}", // en
-  "scheduled.title": "Scheduled", // en
-  "scheduled.hidden": "Scheduled on another device", // en
-  "scheduled.label": "Scheduled update: {what}, shares {when}", // en
-  "scheduled.closeLine": "Close friends · {what}", // en
-  "scheduled.edit": "Change the scheduled update", // en
-  "scheduled.cancel": "Cancel the scheduled update", // en
-  "scheduled.editTitle": "Scheduled update", // en
-  "scheduled.editNote": "It’s shared at the new time and lasts 24 hours from then.", // en
-  "scheduled.save": "Save for {when}", // en
-  "scheduled.shareNow": "Share now", // en
-  "scheduled.cancelShort": "Cancel it", // en
-  "scheduled.moved": "Update now shares {when}", // en
-  "scheduled.sharedNow": "Update shared", // en
-  "scheduled.cancelTitle": "Cancel this scheduled update?", // en
-  "scheduled.cancelBody": "It won’t be shared. Its photo or video is deleted from Parley’s server, and nobody it mentions gets a note.", // en
-  "scheduled.keep": "Keep it", // en
-  "scheduled.cancelConfirm": "Cancel update", // en
-  "scheduled.cancelled": "Scheduled update cancelled", // en
-  "scheduled.mentionNote": "Mention in your scheduled update", // en
-  "archive.title": "Archive", // en
-  "archive.open_one": "Archive, {count} update kept on this device", // en
-  "archive.open_other": "Archive, {count} updates kept on this device", // en
-  "archive.rowSub_one": "{count} update kept on this device", // en
-  "archive.rowSub_other": "{count} updates kept on this device", // en
-  "archive.onlyHere": "On this device only", // en
-  "archive.settings": "Archive settings", // en
-  "archive.offTitle": "The archive is off on this device", // en
-  "archive.offText": "New updates aren’t kept here. Turn on “Keep my updates in the archive on this device” to keep them.", // en
-  "archive.emptyTitle": "Nothing in your archive yet", // en
-  "archive.emptyText": "Your updates are kept here after they leave your status, on this device only.", // en
-  "archive.count_one": "{count} update", // en
-  "archive.count_other": "{count} updates", // en
+  "schedule.clear": "Κοινοποίηση τώρα",
+  "schedule.title": "Προγραμματισμός ενημέρωσης",
+  "schedule.note": "Η ενημέρωση κρυπτογραφείται τώρα σε αυτή τη συσκευή, ώστε το Parley να τη φυλάσσει χωρίς να μπορεί να τη διαβάσει. Κοινοποιείται τη στιγμή που ορίζετε και διαρκεί 24 ώρες από τότε. Μπορείτε να την αλλάξετε ή να την ακυρώσετε από την ενότητα «Η ενημέρωσή μου».",
+  "schedule.confirm": "Προγραμματισμός για {when}",
+  "schedule.shareLater": "Προγραμματισμός ενημέρωσης",
+  "schedule.booked": "Η ενημέρωση προγραμματίστηκε για {when}",
+  "scheduled.title": "Προγραμματισμένες",
+  "scheduled.hidden": "Προγραμματισμένη σε άλλη συσκευή",
+  "scheduled.label": "Προγραμματισμένη ενημέρωση: {what}, κοινοποιείται {when}",
+  "scheduled.closeLine": "Στενοί φίλοι · {what}",
+  "scheduled.edit": "Αλλαγή της προγραμματισμένης ενημέρωσης",
+  "scheduled.cancel": "Ακύρωση της προγραμματισμένης ενημέρωσης",
+  "scheduled.editTitle": "Προγραμματισμένη ενημέρωση",
+  "scheduled.editNote": "Κοινοποιείται τη νέα ώρα και διαρκεί 24 ώρες από τότε.",
+  "scheduled.save": "Αποθήκευση για {when}",
+  "scheduled.shareNow": "Κοινοποίηση τώρα",
+  "scheduled.cancelShort": "Ακύρωσή της",
+  "scheduled.moved": "Η ενημέρωση κοινοποιείται πλέον {when}",
+  "scheduled.sharedNow": "Η ενημέρωση κοινοποιήθηκε",
+  "scheduled.cancelTitle": "Ακύρωση αυτής της προγραμματισμένης ενημέρωσης;",
+  "scheduled.cancelBody": "Δεν θα κοινοποιηθεί. Η φωτογραφία ή το βίντεό της διαγράφεται από τον διακομιστή του Parley και κανείς από όσους αναφέρει δεν λαμβάνει ειδοποίηση.",
+  "scheduled.keep": "Να μείνει",
+  "scheduled.cancelConfirm": "Ακύρωση ενημέρωσης",
+  "scheduled.cancelled": "Η προγραμματισμένη ενημέρωση ακυρώθηκε",
+  "scheduled.mentionNote": "Αναφορά στην προγραμματισμένη ενημέρωσή σας",
+  "archive.title": "Αρχείο",
+  "archive.open_one": "Αρχείο, {count} ενημέρωση φυλάσσεται σε αυτή τη συσκευή",
+  "archive.open_other": "Αρχείο, {count} ενημερώσεις φυλάσσονται σε αυτή τη συσκευή",
+  "archive.rowSub_one": "{count} ενημέρωση φυλάσσεται σε αυτή τη συσκευή",
+  "archive.rowSub_other": "{count} ενημερώσεις φυλάσσονται σε αυτή τη συσκευή",
+  "archive.onlyHere": "Μόνο σε αυτή τη συσκευή",
+  "archive.settings": "Ρυθμίσεις αρχείου",
+  "archive.offTitle": "Το αρχείο είναι ανενεργό σε αυτή τη συσκευή",
+  "archive.offText": "Οι νέες ενημερώσεις δεν φυλάσσονται εδώ. Ενεργοποιήστε την επιλογή «Διατήρηση των ενημερώσεών μου στο αρχείο αυτής της συσκευής» για να φυλάσσονται.",
+  "archive.emptyTitle": "Το αρχείο σας είναι ακόμη άδειο",
+  "archive.emptyText": "Οι ενημερώσεις σας φυλάσσονται εδώ αφού φύγουν από την κατάστασή σας, μόνο σε αυτή τη συσκευή.",
+  "archive.count_one": "{count} ενημέρωση",
+  "archive.count_other": "{count} ενημερώσεις",
   "archive.tile": "{what}, {date}", // en
-  "archive.liveLabel": "{label}, still on your status", // en
-  "archive.viewer": "Archived update", // en
-  "archive.shareAgain": "Share again", // en
-  "archive.delete": "Delete from archive", // en
-  "archive.deleteTitle": "Delete from the archive?", // en
-  "archive.deleteBody": "It’s deleted from this device. If it’s still on your status, it stays there until it expires.", // en
-  "archive.gone": "That update isn’t in the archive on this device any more.", // en
-  "archive.setting": "Keep my updates in the archive on this device", // en
-  "archive.settingNote": "Your updates are kept on this device only, never on Parley’s server, so you can see them and share them again after they expire. Up to your latest {max}. Signing out of this browser clears them.", // en
-  "archive.clear": "Clear the archive on this device", // en
-  "archive.clearTitle": "Clear the archive?", // en
-  "archive.clearBody_one": "{count} update kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearBody_other": "{count} updates kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearConfirm": "Clear", // en
-  "archive.cleared": "Archive cleared", // en
+  "archive.liveLabel": "{label}, ακόμη στην κατάστασή σας",
+  "archive.viewer": "Ενημέρωση από το αρχείο",
+  "archive.shareAgain": "Νέα κοινοποίηση",
+  "archive.delete": "Διαγραφή από το αρχείο",
+  "archive.deleteTitle": "Διαγραφή από το αρχείο;",
+  "archive.deleteBody": "Διαγράφεται από αυτή τη συσκευή. Αν είναι ακόμη στην κατάστασή σας, παραμένει εκεί μέχρι να λήξει.",
+  "archive.gone": "Αυτή η ενημέρωση δεν υπάρχει πια στο αρχείο αυτής της συσκευής.",
+  "archive.setting": "Διατήρηση των ενημερώσεών μου στο αρχείο αυτής της συσκευής",
+  "archive.settingNote": "Οι ενημερώσεις σας φυλάσσονται μόνο σε αυτή τη συσκευή, ποτέ στον διακομιστή του Parley, ώστε να μπορείτε να τις βλέπετε και να τις κοινοποιείτε ξανά αφού λήξουν. Έως τις τελευταίες {max}. Η αποσύνδεση από αυτό το πρόγραμμα περιήγησης τις διαγράφει.",
+  "archive.clear": "Εκκαθάριση του αρχείου σε αυτή τη συσκευή",
+  "archive.clearTitle": "Εκκαθάριση του αρχείου;",
+  "archive.clearBody_one": "Θα διαγραφεί {count} ενημέρωση που φυλάσσεται σε αυτή τη συσκευή. Η κατάστασή σας δεν αλλάζει.",
+  "archive.clearBody_other": "Θα διαγραφούν {count} ενημερώσεις που φυλάσσονται σε αυτή τη συσκευή. Η κατάστασή σας δεν αλλάζει.",
+  "archive.clearConfirm": "Εκκαθάριση",
+  "archive.cleared": "Το αρχείο εκκαθαρίστηκε",
 };

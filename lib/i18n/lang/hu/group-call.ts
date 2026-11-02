@@ -46,10 +46,10 @@ export const hu: Translation<typeof en> = {
   "voiceChat.ended": "A hangcsevegés véget ért",
   "voiceChat.joined_one": "{count} személy csatlakozott",
   "voiceChat.joined_other": "{count} személy csatlakozott",
+  "voiceChat.raiseHand": "Kézfeltartás",
+  "voiceChat.lowerHand": "Kéz leengedése",
+  "voiceChat.handUp": "Kéz feltartva",
+  "voiceChat.react": "Reagálás",
+  "voiceChat.reactWith": "Reagálás: {emoji}",
   "voiceChat.noMic": "A hangcsevegéshez való csatlakozáshoz a Parleynak szüksége van a mikrofonjára.",
-  "voiceChat.raiseHand": "Raise hand", // en
-  "voiceChat.lowerHand": "Lower hand", // en
-  "voiceChat.handUp": "Hand raised", // en
-  "voiceChat.react": "React", // en
-  "voiceChat.reactWith": "React with {emoji}", // en
 };

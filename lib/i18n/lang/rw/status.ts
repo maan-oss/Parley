@@ -246,75 +246,75 @@ export const rw: Translation<typeof en> = {
   "music.part": "Igice cy’indirimbo gicurangwa",
   "music.dragNote": "Kurura ku ndirimbo kugira ngo uhitemo amasegonda 15 acurangwa.",
   "music.another": "Hitamo indi",
-  "close.title": "Close friends", // en
-  "close.empty": "Choose who gets your close friends updates", // en
-  "close.edit": "Edit your close friends", // en
-  "close.editShort": "Edit", // en
-  "close.note": "When you share an update you can send it to your close friends only. They see a green ring on it, and nobody else gets it, whatever your status privacy says.", // en
-  "close.saved": "Close friends: {who}", // en
-  "close.cleared": "Your close friends list is empty", // en
-  "close.none": "No close friends yet", // en
-  "close.count_one": "{count} close friend", // en
-  "close.count_other": "{count} close friends", // en
-  "tile.closeLabel": "{label}, for close friends", // en
-  "share.whoTitle": "Who gets this update", // en
-  "share.rule": "My status privacy", // en
-  "share.note": "A close friends update goes only to the people on your list, even if your status privacy changes later, and shows a green ring.", // en
-  "schedule.button": "Schedule", // en
-  "schedule.set": "Shares {when}. Change the time", // en
+  "close.title": "Inshuti za hafi",
+  "close.empty": "Hitamo abazabona amakuru yawe y’inshuti za hafi",
+  "close.edit": "Hindura inshuti zawe za hafi",
+  "close.editShort": "Hindura",
+  "close.note": "Iyo usangije amakuru ushobora kuyoherereza inshuti zawe za hafi gusa. Zibona uruziga rw’icyatsi kuriyo, kandi nta wundi uyabona, uko ibanga rya status yawe ryaba riteye kose.",
+  "close.saved": "Inshuti za hafi: {who}",
+  "close.cleared": "Urutonde rw’inshuti zawe za hafi ruri ubusa",
+  "close.none": "Nta nshuti za hafi urabona",
+  "close.count_one": "Inshuti ya hafi {count}",
+  "close.count_other": "Inshuti za hafi {count}",
+  "tile.closeLabel": "{label}, ku nshuti za hafi",
+  "share.whoTitle": "Abazabona aya makuru",
+  "share.rule": "Ibanga rya status yanjye",
+  "share.note": "Amakuru y’inshuti za hafi agera gusa ku bari ku rutonde rwawe, nubwo ibanga rya status yawe ryahinduka nyuma, kandi agaragaza uruziga rw’icyatsi.",
+  "schedule.button": "Teganya",
+  "schedule.set": "Azasangizwa {when}. Hindura igihe",
   "schedule.shortWhen": "{day} {time}", // en
-  "schedule.clear": "Share now instead", // en
-  "schedule.title": "Schedule update", // en
-  "schedule.note": "The update is sealed on this device now, so Parley holds it without being able to read it. It’s shared at this time and lasts 24 hours from then. You can change or cancel it from My status.", // en
-  "schedule.confirm": "Schedule for {when}", // en
-  "schedule.shareLater": "Schedule update", // en
-  "schedule.booked": "Update scheduled for {when}", // en
-  "scheduled.title": "Scheduled", // en
-  "scheduled.hidden": "Scheduled on another device", // en
-  "scheduled.label": "Scheduled update: {what}, shares {when}", // en
-  "scheduled.closeLine": "Close friends · {what}", // en
-  "scheduled.edit": "Change the scheduled update", // en
-  "scheduled.cancel": "Cancel the scheduled update", // en
-  "scheduled.editTitle": "Scheduled update", // en
-  "scheduled.editNote": "It’s shared at the new time and lasts 24 hours from then.", // en
-  "scheduled.save": "Save for {when}", // en
-  "scheduled.shareNow": "Share now", // en
-  "scheduled.cancelShort": "Cancel it", // en
-  "scheduled.moved": "Update now shares {when}", // en
-  "scheduled.sharedNow": "Update shared", // en
-  "scheduled.cancelTitle": "Cancel this scheduled update?", // en
-  "scheduled.cancelBody": "It won’t be shared. Its photo or video is deleted from Parley’s server, and nobody it mentions gets a note.", // en
-  "scheduled.keep": "Keep it", // en
-  "scheduled.cancelConfirm": "Cancel update", // en
-  "scheduled.cancelled": "Scheduled update cancelled", // en
-  "scheduled.mentionNote": "Mention in your scheduled update", // en
-  "archive.title": "Archive", // en
-  "archive.open_one": "Archive, {count} update kept on this device", // en
-  "archive.open_other": "Archive, {count} updates kept on this device", // en
-  "archive.rowSub_one": "{count} update kept on this device", // en
-  "archive.rowSub_other": "{count} updates kept on this device", // en
-  "archive.onlyHere": "On this device only", // en
-  "archive.settings": "Archive settings", // en
-  "archive.offTitle": "The archive is off on this device", // en
-  "archive.offText": "New updates aren’t kept here. Turn on “Keep my updates in the archive on this device” to keep them.", // en
-  "archive.emptyTitle": "Nothing in your archive yet", // en
-  "archive.emptyText": "Your updates are kept here after they leave your status, on this device only.", // en
-  "archive.count_one": "{count} update", // en
-  "archive.count_other": "{count} updates", // en
+  "schedule.clear": "Sangiza ubu aho gutegereza",
+  "schedule.title": "Teganya amakuru",
+  "schedule.note": "Amakuru ubu arinzwe kuri iki gikoresho, bityo Parley iyabika itayasoma. Azasangizwa muri iki gihe kandi azamara amasaha 24 uhereye ubwo. Ushobora kuyahindura cyangwa kuyahagarika uhereye kuri Status yanjye.",
+  "schedule.confirm": "Teganya kuri {when}",
+  "schedule.shareLater": "Teganya amakuru",
+  "schedule.booked": "Amakuru ateganyijwe kuri {when}",
+  "scheduled.title": "Byateganyijwe",
+  "scheduled.hidden": "Byateganyijwe ku kindi gikoresho",
+  "scheduled.label": "Amakuru ateganyijwe: {what}, azasangizwa {when}",
+  "scheduled.closeLine": "Inshuti za hafi · {what}",
+  "scheduled.edit": "Hindura amakuru ateganyijwe",
+  "scheduled.cancel": "Hagarika amakuru ateganyijwe",
+  "scheduled.editTitle": "Amakuru ateganyijwe",
+  "scheduled.editNote": "Azasangizwa mu gihe gishya kandi azamara amasaha 24 uhereye ubwo.",
+  "scheduled.save": "Bika kuri {when}",
+  "scheduled.shareNow": "Sangiza ubu",
+  "scheduled.cancelShort": "Yahagarike",
+  "scheduled.moved": "Amakuru ubu azasangizwa {when}",
+  "scheduled.sharedNow": "Amakuru yasangijwe",
+  "scheduled.cancelTitle": "Guhagarika aya makuru ateganyijwe?",
+  "scheduled.cancelBody": "Ntazasangizwa. Ifoto cyangwa video byayo bizasibwa kuri seriveri ya Parley, kandi nta wavuzwemo uzabimenyeshwa.",
+  "scheduled.keep": "Yigumane",
+  "scheduled.cancelConfirm": "Hagarika amakuru",
+  "scheduled.cancelled": "Amakuru ateganyijwe yahagaritswe",
+  "scheduled.mentionNote": "Kuvuga umuntu mu makuru yawe ateganyijwe",
+  "archive.title": "Ububiko",
+  "archive.open_one": "Ububiko, amakuru {count} abitswe kuri iki gikoresho",
+  "archive.open_other": "Ububiko, amakuru {count} abitswe kuri iki gikoresho",
+  "archive.rowSub_one": "Amakuru {count} abitswe kuri iki gikoresho",
+  "archive.rowSub_other": "Amakuru {count} abitswe kuri iki gikoresho",
+  "archive.onlyHere": "Kuri iki gikoresho gusa",
+  "archive.settings": "Igenamiterere ry’ububiko",
+  "archive.offTitle": "Ububiko bwazimijwe kuri iki gikoresho",
+  "archive.offText": "Amakuru mashya ntabikwa hano. Fungura “Bika amakuru yanjye mu bubiko kuri iki gikoresho” kugira ngo abikwe.",
+  "archive.emptyTitle": "Nta kintu kiri mu bubiko bwawe",
+  "archive.emptyText": "Amakuru yawe abikwa hano nyuma yo kuva kuri status yawe, kuri iki gikoresho gusa.",
+  "archive.count_one": "Amakuru {count}",
+  "archive.count_other": "Amakuru {count}",
   "archive.tile": "{what}, {date}", // en
-  "archive.liveLabel": "{label}, still on your status", // en
-  "archive.viewer": "Archived update", // en
-  "archive.shareAgain": "Share again", // en
-  "archive.delete": "Delete from archive", // en
-  "archive.deleteTitle": "Delete from the archive?", // en
-  "archive.deleteBody": "It’s deleted from this device. If it’s still on your status, it stays there until it expires.", // en
-  "archive.gone": "That update isn’t in the archive on this device any more.", // en
-  "archive.setting": "Keep my updates in the archive on this device", // en
-  "archive.settingNote": "Your updates are kept on this device only, never on Parley’s server, so you can see them and share them again after they expire. Up to your latest {max}. Signing out of this browser clears them.", // en
-  "archive.clear": "Clear the archive on this device", // en
-  "archive.clearTitle": "Clear the archive?", // en
-  "archive.clearBody_one": "{count} update kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearBody_other": "{count} updates kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearConfirm": "Clear", // en
-  "archive.cleared": "Archive cleared", // en
+  "archive.liveLabel": "{label}, aracyari kuri status yawe",
+  "archive.viewer": "Amakuru ari mu bubiko",
+  "archive.shareAgain": "Ongera usangize",
+  "archive.delete": "Siba mu bubiko",
+  "archive.deleteTitle": "Gusiba mu bubiko?",
+  "archive.deleteBody": "Arasibwa kuri iki gikoresho. Niba akiri kuri status yawe, azahaguma kugeza arangiye.",
+  "archive.gone": "Ayo makuru ntakiri mu bubiko kuri iki gikoresho.",
+  "archive.setting": "Bika amakuru yanjye mu bubiko kuri iki gikoresho",
+  "archive.settingNote": "Amakuru yawe abikwa kuri iki gikoresho gusa, ntabwo abikwa kuri seriveri ya Parley, kugira ngo uyabone kandi uyasangize nyuma y’uko arangira. Agera ku {max} aheruka. Gusohoka kuri iyi browser birayasiba.",
+  "archive.clear": "Siba ububiko kuri iki gikoresho",
+  "archive.clearTitle": "Gusiba ububiko?",
+  "archive.clearBody_one": "Amakuru {count} abitswe kuri iki gikoresho azasibwa. Status yawe ntihinduka.",
+  "archive.clearBody_other": "Amakuru {count} abitswe kuri iki gikoresho azasibwa. Status yawe ntihinduka.",
+  "archive.clearConfirm": "Siba",
+  "archive.cleared": "Ububiko bwasibwe",
 };

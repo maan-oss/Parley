@@ -19,6 +19,7 @@ export const ml: Translation<typeof en> = {
   "playVideo": "വീഡിയോ പ്ലേ ചെയ്യുക",
   "videoLength": "വീഡിയോ · {length}",
   "tapToLoad": "ലോഡ് ചെയ്യാൻ ടാപ്പ് ചെയ്യുക",
+  "notContact": "നിങ്ങളുടെ കോൺടാക്റ്റുകളിൽ ഇല്ല",
   "loadPhoto": "ഫോട്ടോ ലോഡ് ചെയ്യുക",
   "loadPhotos_one": "{count} ഫോട്ടോ ലോഡ് ചെയ്യുക",
   "loadPhotos_other": "{count} ഫോട്ടോകൾ ലോഡ് ചെയ്യുക",
@@ -328,8 +329,7 @@ export const ml: Translation<typeof en> = {
   "scan.filter.color": "നിറം",
   "scan.filter.gray": "ഗ്രേസ്കെയിൽ",
   "scan.send": "അയയ്ക്കുക",
+  "scan.reading": "ടെക്സ്റ്റ് വായിക്കുന്നു…",
+  "scan.skipReading": "ടെക്സ്റ്റ് വായിക്കുന്നത് ഒഴിവാക്കുക",
   "viewer.playMotion": "മോഷൻ പ്ലേ ചെയ്യുക",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

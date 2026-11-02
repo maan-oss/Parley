@@ -51,52 +51,52 @@ export const zu: Translation<typeof en> = {
   "rule.tagsAdmins": "{who} ushintshe izilungiselelo zeqembu ukuze abaphathi kuphela bakwazi ukusetha amalebula amalungu",
   "rule.tagsAdminsYou": "Ushintshe izilungiselelo zeqembu ukuze abaphathi kuphela bakwazi ukusetha amalebula amalungu",
   "rule.tagsAll": "{who} ushintshe izilungiselelo zeqembu ukuze onke amalungu asethe ilebula lawo",
-  "rule.viralAdmins": "{who} changed this group's settings to allow only admins to share messages forwarded many times", // en
-  "rule.viralAdminsYou": "You changed this group's settings to allow only admins to share messages forwarded many times", // en
-  "rule.viralAll": "{who} changed this group's settings to allow all members to share messages forwarded many times", // en
-  "rule.viralAllYou": "You changed this group's settings to allow all members to share messages forwarded many times", // en
+  "rule.viralAdmins": "{who} ushintshe izilungiselelo zeqembu ukuze abaphathi kuphela bakwazi ukwabelana ngemilayezo edluliselwe izikhathi eziningi",
+  "rule.viralAdminsYou": "Ushintshe izilungiselelo zeqembu ukuze abaphathi kuphela bakwazi ukwabelana ngemilayezo edluliselwe izikhathi eziningi",
+  "rule.viralAll": "{who} ushintshe izilungiselelo zeqembu ukuze wonke amalungu akwazi ukwabelana ngemilayezo edluliselwe izikhathi eziningi",
+  "rule.viralAllYou": "Ushintshe izilungiselelo zeqembu ukuze wonke amalungu akwazi ukwabelana ngemilayezo edluliselwe izikhathi eziningi",
   "rule.tagsAllYou": "Ushintshe izilungiselelo zeqembu ukuze onke amalungu asethe ilebula lawo",
   "historyShared": "{who} ubelane ngemilayezo yakamuva no-{names}",
   "historySharedYou": "Ubelane ngemilayezo yakamuva no-{names}",
   "historySharedWithYou": "{who} ubelane nawe ngemilayezo yakamuva",
-  "family.started": "You now supervise {teen}’s account. Alerts about it come here. You can’t see their messages.", // en
-  "family.startedTeen": "{parent} now supervises your account. They can’t read your messages or see who you talk to. Settings → Family shows exactly what they can see.", // en
-  "family.changed": "You changed {teen}’s family settings", // en
-  "family.changedTeen": "{parent} changed your family settings. Settings → Family shows them.", // en
-  "family.inGroup_one": "{teen} is now in a group of {count} person", // en
-  "family.inGroup_other": "{teen} is now in a group of {count} people", // en
-  "family.inGroupTeen_one": "{parent} was told you’re now in a group of {count} person", // en
-  "family.inGroupTeen_other": "{parent} was told you’re now in a group of {count} people", // en
-  "family.leftGroup_one": "{teen} left a group of {count} person", // en
-  "family.leftGroup_other": "{teen} left a group of {count} people", // en
-  "family.leftGroupTeen_one": "{parent} was told you left a group of {count} person", // en
-  "family.leftGroupTeen_other": "{parent} was told you left a group of {count} people", // en
-  "family.removedGroup_one": "{teen} was removed from a group of {count} person", // en
-  "family.removedGroup_other": "{teen} was removed from a group of {count} people", // en
-  "family.removedGroupTeen_one": "{parent} was told you were removed from a group of {count} person", // en
-  "family.removedGroupTeen_other": "{parent} was told you were removed from a group of {count} people", // en
-  "family.groupSize": "A group {teen} is in has reached {size} people", // en
-  "family.groupSizeTeen": "{parent} was told a group you’re in has reached {size} people", // en
-  "family.request": "{teen} got a message request", // en
-  "family.requestTeen": "{parent} was told you got a message request", // en
-  "family.askMessage": "Someone new wants to message {teen}. Open Settings → Family to say yes or no.", // en
-  "family.askMessageTeen": "Someone new wants to message you. {parent} was asked to say yes or no first.", // en
-  "family.askGroup_one": "Someone wants to add {teen} to a group of {count} person. Open Settings → Family to say yes or no.", // en
-  "family.askGroup_other": "Someone wants to add {teen} to a group of {count} people. Open Settings → Family to say yes or no.", // en
-  "family.askGroupTeen_one": "Someone wants to add you to a group of {count} person. {parent} was asked to say yes or no first.", // en
-  "family.askGroupTeen_other": "Someone wants to add you to a group of {count} people. {parent} was asked to say yes or no first.", // en
-  "family.allowedMessage": "You said yes to a message request for {teen}. It’s theirs to accept or not.", // en
-  "family.allowedMessageTeen": "{parent} said yes to a message request. It’s in your message requests, for you to accept or not.", // en
-  "family.declinedMessage": "You said no to a message request for {teen}", // en
-  "family.declinedMessageTeen": "{parent} said no to a message request for you", // en
-  "family.allowedGroup": "You said yes to adding {teen} to a group", // en
-  "family.allowedGroupTeen": "{parent} said yes to adding you to a group", // en
-  "family.declinedGroup": "You said no to adding {teen} to a group", // en
-  "family.declinedGroupTeen": "{parent} said no to adding you to a group", // en
-  "family.endAsked": "{teen} asked to end supervision. It ends in 7 days, or now if you agree in Settings → Family.", // en
-  "family.endAskedTeen": "You asked to end supervision, and {parent} was told. It ends in 7 days, or sooner if they agree.", // en
-  "family.endKept": "{teen} chose to keep supervision", // en
-  "family.endKeptTeen": "You chose to keep supervision, and {parent} was told", // en
-  "family.ended": "Supervision of {teen}’s account has ended. Their settings are theirs to change again.", // en
-  "family.endedTeen": "Supervision by {parent} has ended. Your settings are yours to change again.", // en
+  "family.started": "Manje wengamela i-akhawunti ka-{teen}. Izexwayiso ngayo zifika lapha. Awukwazi ukubona imilayezo yabo.",
+  "family.startedTeen": "{parent} manje uyengamela i-akhawunti yakho. Akakwazi ukufunda imilayezo yakho noma ukubona ukuthi ukhuluma nobani. Izilungiselelo → Umndeni zikubonisa ngqo lokho angakubona.",
+  "family.changed": "Ushintshe izilungiselelo zomndeni ka-{teen}",
+  "family.changedTeen": "{parent} ushintshe izilungiselelo zakho zomndeni. Izilungiselelo → Umndeni ziyazibonisa.",
+  "family.inGroup_one": "{teen} manje useqenjini elinomuntu o-{count}",
+  "family.inGroup_other": "{teen} manje useqenjini elinabantu abangu-{count}",
+  "family.inGroupTeen_one": "{parent} utshelwe ukuthi manje useqenjini elinomuntu o-{count}",
+  "family.inGroupTeen_other": "{parent} utshelwe ukuthi manje useqenjini elinabantu abangu-{count}",
+  "family.leftGroup_one": "{teen} ushiye iqembu elinomuntu o-{count}",
+  "family.leftGroup_other": "{teen} ushiye iqembu elinabantu abangu-{count}",
+  "family.leftGroupTeen_one": "{parent} utshelwe ukuthi ushiye iqembu elinomuntu o-{count}",
+  "family.leftGroupTeen_other": "{parent} utshelwe ukuthi ushiye iqembu elinabantu abangu-{count}",
+  "family.removedGroup_one": "{teen} ukhishwe eqenjini elinomuntu o-{count}",
+  "family.removedGroup_other": "{teen} ukhishwe eqenjini elinabantu abangu-{count}",
+  "family.removedGroupTeen_one": "{parent} utshelwe ukuthi ukhishwe eqenjini elinomuntu o-{count}",
+  "family.removedGroupTeen_other": "{parent} utshelwe ukuthi ukhishwe eqenjini elinabantu abangu-{count}",
+  "family.groupSize": "{teen} useqenjini elifinyelele kubantu abangu-{size}",
+  "family.groupSizeTeen": "{parent} utshelwe ukuthi iqembu ophakathi kwalo selifinyelele kubantu abangu-{size}",
+  "family.request": "{teen} utholile isicelo somlayezo",
+  "family.requestTeen": "{parent} utshelwe ukuthi utholile isicelo somlayezo",
+  "family.askMessage": "Umuntu omusha ufuna ukuthumela umlayezo ku-{teen}. Vula Izilungiselelo → Umndeni ukuze uvume noma wenqabe.",
+  "family.askMessageTeen": "Umuntu omusha ufuna ukukuthumelela umlayezo. {parent} ucelwe ukuthi avume noma enqabe kuqala.",
+  "family.askGroup_one": "Umuntu ufuna ukungeza u-{teen} eqenjini elinomuntu o-{count}. Vula Izilungiselelo → Umndeni ukuze uvume noma wenqabe.",
+  "family.askGroup_other": "Umuntu ufuna ukungeza u-{teen} eqenjini elinabantu abangu-{count}. Vula Izilungiselelo → Umndeni ukuze uvume noma wenqabe.",
+  "family.askGroupTeen_one": "Umuntu ufuna ukukungeza eqenjini elinomuntu o-{count}. {parent} ucelwe ukuthi avume noma enqabe kuqala.",
+  "family.askGroupTeen_other": "Umuntu ufuna ukukungeza eqenjini elinabantu abangu-{count}. {parent} ucelwe ukuthi avume noma enqabe kuqala.",
+  "family.allowedMessage": "Uvumile isicelo somlayezo sika-{teen}. Kusenguye ozosamukela noma cha.",
+  "family.allowedMessageTeen": "{parent} uvumile isicelo somlayezo. Sisezicelweni zakho zemilayezo, ukuze usamukele noma cha.",
+  "family.declinedMessage": "Unqabile isicelo somlayezo sika-{teen}",
+  "family.declinedMessageTeen": "{parent} unqabile isicelo somlayezo kuwe",
+  "family.allowedGroup": "Uvumile ukuthi u-{teen} angezwe eqenjini",
+  "family.allowedGroupTeen": "{parent} uvumile ukuthi wengezwe eqenjini",
+  "family.declinedGroup": "Unqabile ukuthi u-{teen} angezwe eqenjini",
+  "family.declinedGroupTeen": "{parent} unqabile ukuthi wengezwe eqenjini",
+  "family.endAsked": "{teen} ucele ukuqeda ukwengamela. Kuphela ezinsukwini eziyi-7, noma manje uma uvuma Izilungiselelo → Umndeni.",
+  "family.endAskedTeen": "Ucele ukuqeda ukwengamela, futhi {parent} utshelwe. Kuphela ezinsukwini eziyi-7, noma ngaphambili uma evuma.",
+  "family.endKept": "{teen} ukhethe ukugcina ukwengamela",
+  "family.endKeptTeen": "Ukhethe ukugcina ukwengamela, futhi {parent} utshelwe",
+  "family.ended": "Ukwengamela i-akhawunti ka-{teen} kuphelile. Izilungiselelo zakhe ziphinde ziba ngezakhe ukuzishintsha.",
+  "family.endedTeen": "Ukwengamela kuka-{parent} kuphelile. Izilungiselelo zakho ziphinde ziba ngezakho ukuzishintsha.",
 };

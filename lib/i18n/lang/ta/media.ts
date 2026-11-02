@@ -19,6 +19,7 @@ export const ta: Translation<typeof en> = {
   "playVideo": "வீடியோவை இயக்கு",
   "videoLength": "வீடியோ · {length}",
   "tapToLoad": "ஏற்ற தட்டவும்",
+  "notContact": "உங்கள் தொடர்புகளில் இல்லை",
   "loadPhoto": "படத்தை ஏற்று",
   "loadPhotos_one": "{count} படத்தை ஏற்று",
   "loadPhotos_other": "{count} படங்களை ஏற்று",
@@ -102,7 +103,7 @@ export const ta: Translation<typeof en> = {
   "viewer.closeOnceVideo": "ஒருமுறை பார்க்கும் வீடியோவை மூடு",
   "viewer.oncePhoto": "இந்தப் படத்தை ஒருமுறை மட்டுமே பார்க்க முடியும்",
   "viewer.onceVideo": "இந்த வீடியோவை ஒருமுறை மட்டுமே பார்க்க முடியும்",
-  "viewer.sentAt": "{day}, {time}",
+  "viewer.sentAt": "{day}, {time}", // en
   "viewer.video": "வீடியோ",
   "viewer.saveVideo": "வீடியோவைச் சேமி",
   "viewer.fullscreen": "முழுத் திரை",
@@ -328,8 +329,7 @@ export const ta: Translation<typeof en> = {
   "scan.filter.color": "வண்ணம்",
   "scan.filter.gray": "சாம்பல் நிறம்",
   "scan.send": "அனுப்பு",
+  "scan.reading": "உரையைப் படிக்கிறது…",
+  "scan.skipReading": "உரையைப் படிப்பதைத் தவிர்",
   "viewer.playMotion": "அசைவை இயக்கு",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

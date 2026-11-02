@@ -13,6 +13,13 @@ export const ml: Translation<typeof en> = {
   "memberAdmin": "{name}, അഡ്മിൻ",
   "members_one": "{count} അംഗം",
   "members_other": "{count} അംഗങ്ങൾ",
+  "membersSeeAll_one": "See all {count}", // en
+  "membersSeeAll_other": "See all {count}", // en
+  "membersSeeAllHint": "Search by name or username", // en
+  "membersSearch": "Search members", // en
+  "membersNoMatch": "No member matches “{query}”", // en
+  "membersFound_one": "{count} member found", // en
+  "membersFound_other": "{count} members found", // en
   "subtitle.group_one": "ഗ്രൂപ്പ് · {count} അംഗം",
   "subtitle.group_other": "ഗ്രൂപ്പ് · {count} അംഗങ്ങൾ",
   "subtitle.channel_one": "ചാനൽ · {count} അംഗം",
@@ -203,6 +210,11 @@ export const ml: Translation<typeof en> = {
   "translate.tipOne": "ഒരു സന്ദേശം മാത്രം പരിഭാഷപ്പെടുത്താൻ, അതിൽ അമർത്തിപ്പിടിച്ച് പരിഭാഷപ്പെടുത്തുക തിരഞ്ഞെടുക്കുക.",
   "translate.tipOriginal": "ഒരു പരിഭാഷയ്ക്ക് താഴെ, അയച്ച വാക്കുകൾ കാണാൻ യഥാർത്ഥം കാണിക്കുക ടാപ്പ് ചെയ്യുക.",
   "translate.tipPrivacy": "പരിഭാഷ ചെയ്യുന്നത് Parley-യുടെ പരിഭാഷാ സേവനമാണ്. ഫലം നിങ്ങൾക്ക് മാത്രമേ കാണാനാകൂ, നിങ്ങളുടെ സ്വന്തം സന്ദേശങ്ങൾ നിങ്ങൾ എഴുതിയതുപോലെ തന്നെ പോകും.",
+  "translate.tipDevice": "സാധ്യമാകുമ്പോൾ ഈ ഉപകരണം തന്നെ പരിഭാഷപ്പെടുത്തും, അതിനാൽ വാക്കുകൾ അതിൽ തന്നെ തുടരും. ഫലം നിങ്ങൾക്ക് മാത്രമേ കാണാനാകൂ, നിങ്ങളുടെ സ്വന്തം സന്ദേശങ്ങൾ നിങ്ങൾ എഴുതിയതുപോലെ തന്നെ പോകും.",
+  "translate.server": "Parley-യുടെ സെർവർ ഉപയോഗിക്കുക",
+  "translate.serverOn": "ഈ ഉപകരണത്തിന് കഴിയാത്തപ്പോൾ, വാക്കുകൾ Parley-യുടെ സെർവറിലേക്ക് പോകും, അത് ഒന്നും സൂക്ഷിക്കില്ല.",
+  "translate.serverOff": "ഈ ഉപകരണം മാത്രം പരിഭാഷപ്പെടുത്തും. അതിന് കഴിയാത്ത സന്ദേശങ്ങൾ ഉള്ളതുപോലെ തന്നെ തുടരും.",
+  "translate.serverAsk": "ഈ ഉപകരണത്തിന് ഒരു സന്ദേശം പരിഭാഷപ്പെടുത്താനാകാത്ത ആദ്യത്തെ തവണ Parley ചോദിക്കും.",
   "privacy.name": "ചാറ്റ് സ്വകാര്യത",
   "privacy.onShort": "എക്സ്പോർട്ട്, ഫോർവേഡിംഗ്, മീഡിയ സേവ് ചെയ്യൽ എന്നിവ ഇല്ല",
   "privacy.offShort": "എക്സ്പോർട്ട്, ഫോർവേഡിംഗ്, മീഡിയ സേവ് ചെയ്യൽ എന്നിവ നിർത്തുക",
@@ -323,6 +335,19 @@ export const ml: Translation<typeof en> = {
   "notify.vibrateLong": "നീണ്ടത്",
   "notify.vibrateNone": "ഈ ഉപകരണം Parley-ക്കായി വൈബ്രേറ്റ് ചെയ്യില്ല. നിങ്ങളുടെ ഫോണിൽ ഈ തിരഞ്ഞെടുപ്പ് ബാധകമാകും.",
   "notify.vibrateHint": "Parley തുറന്നിരിക്കുമ്പോൾ ഈ ചാറ്റിലെ സന്ദേശം ഇങ്ങനെ വൈബ്രേറ്റ് ചെയ്യും, ഫോൺ അനുവദിക്കുന്നിടത്ത് അതിന്റെ അലേർട്ടുകളും.",
+  "mediaDownload.title": "മീഡിയ ഓട്ടോ-ഡൗൺലോഡ്",
+  "mediaDownload.default": "സ്ഥിരസ്ഥിതി",
+  "mediaDownload.always": "എപ്പോഴും",
+  "mediaDownload.never": "ഒരിക്കലുമില്ല",
+  "mediaDownload.defaultSub": "ഓരോ നെറ്റ്‌വർക്കിനും സെറ്റിംഗ്സിലെ നിങ്ങളുടെ പട്ടികകൾ പറയുന്നതുപോലെ",
+  "mediaDownload.alwaysSub": "ഫോട്ടോകൾ, വീഡിയോകൾ, ഓഡിയോ, ഡോക്യുമെന്റുകൾ എന്നിവ ഏത് നെറ്റ്‌വർക്കിലും തനിയെ ലോഡ് ആകും",
+  "mediaDownload.alwaysGroupSub": "ഏത് നെറ്റ്‌വർക്കിലും, ഇവിടെയുള്ള എല്ലാവരിൽ നിന്നും, കോൺടാക്റ്റുകളായാലും അല്ലെങ്കിലും, എല്ലാം തനിയെ ലോഡ് ആകും",
+  "mediaDownload.neverSub": "നിങ്ങൾ ടാപ്പ് ചെയ്യുന്നത് വരെ എല്ലാം കാത്തിരിക്കും",
+  "mediaDownload.rowDefault": "സ്ഥിരസ്ഥിതി: സെറ്റിംഗ്സിൽ പറയുന്നതുപോലെ",
+  "mediaDownload.rowAlways": "എപ്പോഴും: തനിയെ ലോഡ് ആകും",
+  "mediaDownload.rowNever": "ഒരിക്കലുമില്ല: ടാപ്പിനായി കാത്തിരിക്കും",
+  "mediaDownload.note": "നിങ്ങളുടെ സ്വന്തം മീഡിയ എപ്പോഴും കാണിക്കും. 100 MB-യിൽ കൂടുതലുള്ള ഫയൽ എപ്പോഴും ടാപ്പിനായി കാത്തിരിക്കും.",
+  "mediaDownload.waitingNote": "നിങ്ങൾ ഈ ചാറ്റ് സ്വീകരിക്കുന്നത് വരെ, കോൺടാക്റ്റുകൾ അല്ലാത്തവരുടെ മീഡിയ, നിങ്ങൾ ഇവിടെ എന്ത് തിരഞ്ഞെടുത്താലും, ടാപ്പിനായി കാത്തിരിക്കും.",
   "notify.summary": "{tone} · വൈബ്രേഷൻ: {vibration}",
   "notify.note": "ഈ ചാറ്റിന് മാത്രം, നിങ്ങളുടെ എല്ലാ ഉപകരണങ്ങളിലും. Parley അടച്ചിരിക്കുമ്പോഴുള്ള അലേർട്ടുകൾ ഫോണിന്റെ സ്വന്തം ശബ്ദം ഉപയോഗിക്കും, ചാറ്റ് നിശ്ശബ്ദമാക്കിയിട്ടുണ്ടെങ്കിൽ അവ നിശ്ശബ്ദമായി എത്തും.",
   "common.title_one": "{count} പൊതു ഗ്രൂപ്പ്",
@@ -354,74 +379,49 @@ export const ml: Translation<typeof en> = {
   "encryption.scan.otherBody": "നിങ്ങളുടെ ചാറ്റിന്റെ സുരക്ഷാ നമ്പർ തുറന്ന് കോഡ് കാണിക്കാൻ {name} നോട് ആവശ്യപ്പെടുക.",
   "encryption.scan.noCamera": "ക്യാമറ ലഭ്യമല്ല",
   "encryption.scan.noCameraBody": "Parley-ക്ക് ക്യാമറ അനുവദിക്കുക, അല്ലെങ്കിൽ പകരം {name} യുമായി നമ്പറുകൾ താരതമ്യം ചെയ്യുക.",
-  "encryption.directory.checking": "Checking Parley’s key directory…", // en
-  "encryption.directory.checked": "Checked in Parley’s key directory · {when}", // en
-  "encryption.directory.unchecked": "Not checked in Parley’s key directory yet", // en
-  "encryption.directory.how": "How this works", // en
-  "encryption.directory.failed": "These keys don’t match Parley’s key directory", // en
-  "encryption.directory.failedBody": "Your app couldn’t confirm that the keys it was given for {name} are the ones Parley lists for everyone. Compare safety numbers in person before you share anything private.", // en
-  "encryption.directory.howTitle": "Key directory", // en
-  "encryption.directory.howHeading": "Everyone sees the same list of keys", // en
-  "encryption.directory.howIntro": "Your app checked that the keys it uses to encrypt to {name} are in Parley’s key directory.", // en
-  "encryption.directory.howFailed": "This time the check failed: the keys your app was given for {name} weren’t in the list everyone sees, or the list wasn’t the one your app saw before.", // en
-  "encryption.directory.howList": "The key directory is a public list of every key Parley hands out. Keys are only ever added to it. Nothing in it can be changed or taken out.", // en
-  "encryption.directory.howSame": "Everyone’s app sees the same list. Each time yours looks, it checks that the list has only grown since the last time.", // en
-  "encryption.directory.howFool": "To slip in a key that isn’t {name}’s, Parley would have to show different lists to different people. Your app checks for that.", // en
-  "encryption.directory.howOwn": "{name}’s app watches the list for their own account and warns them if a key shows up that isn’t one of their devices. Yours does the same for you.", // en
-  "encryption.directory.howFoot": "This happens on its own, in the background. Comparing safety numbers in person is still the surest check.", // en
-  "translate.tipDevice": "This device does the translating when it can, so the words stay on it. Only you see the result, and your own messages go as you wrote them.", // en
-  "translate.server": "Use Parley’s server", // en
-  "translate.serverOn": "When this device can’t, the words go to Parley’s server, which keeps nothing.", // en
-  "translate.serverOff": "Only this device translates. Messages it can’t do stay as they are.", // en
-  "translate.serverAsk": "Parley asks the first time this device can’t translate a message.", // en
-  "business.mark": "Business", // en
-  "business.markLabel": "Business account", // en
-  "business.hours": "Hours", // en
-  "business.openNow": "Open now", // en
-  "business.closedNow": "Closed now", // en
-  "business.awayNow": "Away right now", // en
-  "business.closesAt": "Closes at {time}", // en
-  "business.opensToday": "Opens today at {time}", // en
-  "business.opensTomorrow": "Opens tomorrow at {time}", // en
-  "business.opensOn": "Opens {day} at {time}", // en
-  "business.allDay": "Open 24 hours", // en
-  "business.closedDay": "Closed", // en
+  "encryption.directory.checking": "Parley-യുടെ കീ ഡയറക്ടറി പരിശോധിക്കുന്നു…",
+  "encryption.directory.checked": "Parley-യുടെ കീ ഡയറക്ടറിയിൽ പരിശോധിച്ചു · {when}",
+  "encryption.directory.unchecked": "Parley-യുടെ കീ ഡയറക്ടറിയിൽ ഇതുവരെ പരിശോധിച്ചിട്ടില്ല",
+  "encryption.directory.how": "ഇത് എങ്ങനെ പ്രവർത്തിക്കുന്നു",
+  "encryption.directory.failed": "ഈ കീകൾ Parley-യുടെ കീ ഡയറക്ടറിയുമായി പൊരുത്തപ്പെടുന്നില്ല",
+  "encryption.directory.failedBody": "{name} നായി നിങ്ങളുടെ ആപ്പിന് നൽകിയ കീകൾ എല്ലാവർക്കുമായി Parley പട്ടികപ്പെടുത്തിയവ തന്നെയാണെന്ന് നിങ്ങളുടെ ആപ്പിന് സ്ഥിരീകരിക്കാനായില്ല. സ്വകാര്യമായ എന്തെങ്കിലും പങ്കിടുന്നതിന് മുമ്പ് സുരക്ഷാ നമ്പറുകൾ നേരിട്ട് താരതമ്യം ചെയ്യുക.",
+  "encryption.directory.howTitle": "കീ ഡയറക്ടറി",
+  "encryption.directory.howHeading": "എല്ലാവരും ഒരേ കീ പട്ടികയാണ് കാണുന്നത്",
+  "encryption.directory.howIntro": "{name} ന് എൻക്രിപ്റ്റ് ചെയ്യാൻ നിങ്ങളുടെ ആപ്പ് ഉപയോഗിക്കുന്ന കീകൾ Parley-യുടെ കീ ഡയറക്ടറിയിലുണ്ടെന്ന് അത് പരിശോധിച്ചു.",
+  "encryption.directory.howFailed": "ഇത്തവണ പരിശോധന പരാജയപ്പെട്ടു: {name} നായി നിങ്ങളുടെ ആപ്പിന് നൽകിയ കീകൾ എല്ലാവരും കാണുന്ന പട്ടികയിൽ ഉണ്ടായിരുന്നില്ല, അല്ലെങ്കിൽ ആ പട്ടിക നിങ്ങളുടെ ആപ്പ് മുമ്പ് കണ്ടതായിരുന്നില്ല.",
+  "encryption.directory.howList": "കീ ഡയറക്ടറി എന്നത് Parley നൽകുന്ന എല്ലാ കീകളുടെയും ഒരു പൊതു പട്ടികയാണ്. ഇതിൽ കീകൾ ചേർക്കപ്പെടുക മാത്രമേ ചെയ്യൂ. ഇതിലുള്ള ഒന്നും മാറ്റാനോ നീക്കം ചെയ്യാനോ കഴിയില്ല.",
+  "encryption.directory.howSame": "എല്ലാവരുടെയും ആപ്പ് ഒരേ പട്ടിക തന്നെയാണ് കാണുന്നത്. നിങ്ങളുടെ ആപ്പ് നോക്കുമ്പോഴെല്ലാം, കഴിഞ്ഞ തവണ മുതൽ ആ പട്ടിക വളർന്നിട്ടേയുള്ളൂ എന്ന് അത് പരിശോധിക്കുന്നു.",
+  "encryption.directory.howFool": "{name} ന്റേതല്ലാത്ത ഒരു കീ കടത്തിവിടാൻ, Parley വ്യത്യസ്ത ആളുകൾക്ക് വ്യത്യസ്ത പട്ടികകൾ കാണിക്കേണ്ടിവരും. നിങ്ങളുടെ ആപ്പ് അത് പരിശോധിക്കുന്നു.",
+  "encryption.directory.howOwn": "{name} ന്റെ ആപ്പ് അവരുടെ സ്വന്തം അക്കൗണ്ടിനായി പട്ടിക നിരീക്ഷിക്കുകയും, അവരുടെ ഉപകരണങ്ങളിൽ ഒന്നല്ലാത്ത ഒരു കീ വന്നാൽ അവർക്ക് മുന്നറിയിപ്പ് നൽകുകയും ചെയ്യുന്നു. നിങ്ങളുടേതും നിങ്ങൾക്കായി അതുതന്നെ ചെയ്യുന്നു.",
+  "encryption.directory.howFoot": "ഇത് തനിയെ, പശ്ചാത്തലത്തിൽ നടക്കുന്നു. സുരക്ഷാ നമ്പറുകൾ നേരിട്ട് താരതമ്യം ചെയ്യുന്നതാണ് ഇപ്പോഴും ഏറ്റവും ഉറപ്പുള്ള പരിശോധന.",
+  "business.mark": "ബിസിനസ്",
+  "business.markLabel": "ബിസിനസ് അക്കൗണ്ട്",
+  "business.hours": "സമയം",
+  "business.openNow": "ഇപ്പോൾ തുറന്നിരിക്കുന്നു",
+  "business.closedNow": "ഇപ്പോൾ അടച്ചിരിക്കുന്നു",
+  "business.awayNow": "ഇപ്പോൾ ലഭ്യമല്ല",
+  "business.closesAt": "{time} ന് അടയ്ക്കും",
+  "business.opensToday": "ഇന്ന് {time} ന് തുറക്കും",
+  "business.opensTomorrow": "നാളെ {time} ന് തുറക്കും",
+  "business.opensOn": "{day} {time} ന് തുറക്കും",
+  "business.allDay": "24 മണിക്കൂറും തുറന്നിരിക്കും",
+  "business.closedDay": "അടച്ചിരിക്കുന്നു",
   "business.dayHours": "{open} – {close}", // en
-  "business.theirTime": "Times are {city} time", // en
-  "business.address": "Address", // en
-  "business.website": "Website", // en
-  "business.email": "Email", // en
-  "business.catalogue": "Catalogue", // en
-  "business.catalogueCount_one": "{count} item", // en
-  "business.catalogueCount_other": "{count} items", // en
-  "business.catalogueEmpty": "Nothing in the catalogue yet.", // en
-  "business.catalogueFailed": "The catalogue didn’t load.", // en
-  "business.publicNote": "A business profile is public. Your chats with a business are end-to-end encrypted, like every chat on Parley.", // en
-  "business.item.ask": "Ask about this", // en
-  "business.item.openLink": "Open link", // en
-  "business.item.noPrice": "Ask for price", // en
-  "business.item.photo": "Photo {n} of {count}", // en
-  "business.item.open": "Open {name}", // en
-  "business.labels": "Labels", // en
-  "business.labelsNone": "None", // en
-  "mediaDownload.title": "Media auto-download", // en
-  "mediaDownload.default": "Default", // en
-  "mediaDownload.always": "Always", // en
-  "mediaDownload.never": "Never", // en
-  "mediaDownload.defaultSub": "As your lists in Settings say for each network", // en
-  "mediaDownload.alwaysSub": "Photos, videos, audio and documents load by themselves on any network", // en
-  "mediaDownload.alwaysGroupSub": "Everything loads by itself on any network, from everyone here, contacts or not", // en
-  "mediaDownload.neverSub": "Everything waits until you tap it", // en
-  "mediaDownload.rowDefault": "Default: as Settings says", // en
-  "mediaDownload.rowAlways": "Always: loads by itself", // en
-  "mediaDownload.rowNever": "Never: waits for a tap", // en
-  "mediaDownload.note": "Your own media always shows. A file over 100 MB always waits for a tap.", // en
-  "mediaDownload.waitingNote": "Until you accept this chat, media from people who aren’t your contacts waits for a tap, whatever you pick here.", // en
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "business.theirTime": "സമയങ്ങൾ {city} സമയമാണ്",
+  "business.address": "വിലാസം",
+  "business.website": "വെബ്‌സൈറ്റ്",
+  "business.email": "ഇമെയിൽ",
+  "business.catalogue": "കാറ്റലോഗ്",
+  "business.catalogueCount_one": "{count} ഇനം",
+  "business.catalogueCount_other": "{count} ഇനങ്ങൾ",
+  "business.catalogueEmpty": "കാറ്റലോഗിൽ ഇതുവരെ ഒന്നുമില്ല.",
+  "business.catalogueFailed": "കാറ്റലോഗ് ലോഡ് ആയില്ല.",
+  "business.publicNote": "ബിസിനസ് പ്രൊഫൈൽ പൊതുവായി കാണാവുന്നതാണ്. Parley-യിലെ എല്ലാ ചാറ്റുകളെയും പോലെ, ഒരു ബിസിനസുമായുള്ള നിങ്ങളുടെ ചാറ്റുകൾ എൻഡ്-ടു-എൻഡ് എൻക്രിപ്റ്റ് ചെയ്തവയാണ്.",
+  "business.item.ask": "ഇതിനെക്കുറിച്ച് ചോദിക്കുക",
+  "business.item.openLink": "ലിങ്ക് തുറക്കുക",
+  "business.item.noPrice": "വില ചോദിക്കുക",
+  "business.item.photo": "ഫോട്ടോ {n} / {count}",
+  "business.item.open": "{name} തുറക്കുക",
+  "business.labels": "ലേബലുകൾ",
+  "business.labelsNone": "ഒന്നുമില്ല",
 };

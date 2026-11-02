@@ -127,7 +127,7 @@ export const sq: Translation<typeof en> = {
   "reason.nearbyUnder": "Nën 1 km nga ju",
   "reason.language": "Flet {languages}",
   "reason.interest": "Pëlqen {interests}",
-  "reason.mutual_one": "{count} friend in common", // en
+  "reason.mutual_one": "{count} mik i përbashkët",
   "reason.mutual_other": "{count} miq të përbashkët",
   "sayHi.title": "Thuaj përshëndetje {name}",
   "sayHi.text": "Shtoni një shënim të shkurtër nëse dëshironi. {name} mund ta pranojë ose refuzojë. Nëse thotë jo, askush tjetër nuk njoftohet, dhe mund të pyesni përsëri pas {days} ditësh.",
@@ -170,15 +170,15 @@ export const sq: Translation<typeof en> = {
   "translate.same": "Ky mesazh është tashmë në {language}.",
   "translate.autoTitle": "Përkthe mesazhet e reja",
   "translate.autoText": "Mesazhet e të tjerëve në këtë bisedë shfaqen në {language} kur vijnë. Vetëm ju e shihni përkthimin.",
-  "translate.labelPhone": "Translated to {language} on this phone", // en
-  "translate.labelDevice": "Translated to {language} on this device", // en
-  "translate.labelServer": "Translated to {language} by Parley’s server", // en
-  "translate.downloading": "Getting {language} ready on this device…", // en
-  "translate.downloadingPercent": "Getting {language} ready on this device… {percent}", // en
-  "translate.downloadingPhone": "Getting {language} ready on this phone…", // en
-  "translate.tapToStart": "Translate to {language} on this device", // en
-  "translate.serverTitle": "Translate with Parley’s server?", // en
-  "translate.serverBody": "The message’s words leave this device for translating, and aren’t kept.", // en
-  "translate.serverBodyPhone": "The message’s words leave your phone for translating, and aren’t kept.", // en
-  "translate.notNow": "Not now", // en
+  "translate.labelPhone": "Përkthyer në {language} në këtë telefon",
+  "translate.labelDevice": "Përkthyer në {language} në këtë pajisje",
+  "translate.labelServer": "Përkthyer në {language} nga serveri i Parley",
+  "translate.downloading": "Po përgatitet {language} në këtë pajisje…",
+  "translate.downloadingPercent": "Po përgatitet {language} në këtë pajisje… {percent}",
+  "translate.downloadingPhone": "Po përgatitet {language} në këtë telefon…",
+  "translate.tapToStart": "Përkthe në {language} në këtë pajisje",
+  "translate.serverTitle": "Të përkthehet me serverin e Parley?",
+  "translate.serverBody": "Fjalët e mesazhit largohen nga kjo pajisje për t’u përkthyer dhe nuk ruhen.",
+  "translate.serverBodyPhone": "Fjalët e mesazhit largohen nga telefoni juaj për t’u përkthyer dhe nuk ruhen.",
+  "translate.notNow": "Jo tani",
 };

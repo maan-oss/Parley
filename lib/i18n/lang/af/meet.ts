@@ -127,7 +127,7 @@ export const af: Translation<typeof en> = {
   "reason.nearbyUnder": "Minder as 1 km van u af",
   "reason.language": "Praat {languages}",
   "reason.interest": "Hou van {interests}",
-  "reason.mutual_one": "{count} friend in common", // en
+  "reason.mutual_one": "{count} vriend in gemeen",
   "reason.mutual_other": "{count} vriende in gemeen",
   "sayHi.title": "Sê haai vir {name}",
   "sayHi.text": "Voeg ’n kort boodskap by as u wil. {name} kan aanvaar of weier. As hulle nee sê, word niemand anders ingelig nie, en u kan weer vra na {days} dae.",
@@ -170,15 +170,15 @@ export const af: Translation<typeof en> = {
   "translate.same": "Hierdie boodskap is reeds in {language}.",
   "translate.autoTitle": "Vertaal nuwe boodskappe",
   "translate.autoText": "Boodskappe van ander in hierdie klets verskyn in {language} soos hulle aankom. Net u sien die vertaling.",
-  "translate.labelPhone": "Translated to {language} on this phone", // en
-  "translate.labelDevice": "Translated to {language} on this device", // en
-  "translate.labelServer": "Translated to {language} by Parley’s server", // en
-  "translate.downloading": "Getting {language} ready on this device…", // en
-  "translate.downloadingPercent": "Getting {language} ready on this device… {percent}", // en
-  "translate.downloadingPhone": "Getting {language} ready on this phone…", // en
-  "translate.tapToStart": "Translate to {language} on this device", // en
-  "translate.serverTitle": "Translate with Parley’s server?", // en
-  "translate.serverBody": "The message’s words leave this device for translating, and aren’t kept.", // en
-  "translate.serverBodyPhone": "The message’s words leave your phone for translating, and aren’t kept.", // en
-  "translate.notNow": "Not now", // en
+  "translate.labelPhone": "Vertaal na {language} op hierdie foon",
+  "translate.labelDevice": "Vertaal na {language} op hierdie toestel",
+  "translate.labelServer": "Vertaal na {language} deur Parley se bediener",
+  "translate.downloading": "Berei tans {language} op hierdie toestel voor…",
+  "translate.downloadingPercent": "Berei tans {language} op hierdie toestel voor… {percent}",
+  "translate.downloadingPhone": "Berei tans {language} op hierdie foon voor…",
+  "translate.tapToStart": "Vertaal na {language} op hierdie toestel",
+  "translate.serverTitle": "Vertaal met Parley se bediener?",
+  "translate.serverBody": "Die boodskap se woorde verlaat hierdie toestel om vertaal te word, en word nie bewaar nie.",
+  "translate.serverBodyPhone": "Die boodskap se woorde verlaat u foon om vertaal te word, en word nie bewaar nie.",
+  "translate.notNow": "Nie nou nie",
 };

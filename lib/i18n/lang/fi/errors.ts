@@ -49,6 +49,8 @@ export const fi: Translation<typeof en> = {
   "meet.translateOff": "Käännös ei ole käytössä tällä Parley-palvelimella.",
   "meet.translateLimit": "Käännöksiä on pyydetty liian monta kerralla. Odota minuutti ja yritä uudelleen.",
   "meet.translateTooLong": "Tämä viesti on liian pitkä käännettäväksi.",
+  "meet.translateUnknown": "Parley ei pystynyt päättelemään, millä kielellä tämä viesti on kirjoitettu.",
+  "meet.translateNotHere": "Tämä laite ei vielä osaa kääntää tämän viestin kieltä.",
   "network": "Jotain meni pieleen. Tarkista yhteytenne ja yritä uudelleen.",
   "auth.nameMissing": "Lisää nimenne.",
   "auth.handleInvalid": "Käyttäjätunnuksessa voi olla 3–24 kirjainta, numeroa, pistettä tai alaviivaa.",
@@ -64,6 +66,18 @@ export const fi: Translation<typeof en> = {
   "auth.recoveryMismatch": "Tämä palautuskoodi ei kuulu tähän käyttäjätunnukseen.",
   "auth.botCheck": "Emme voineet varmistaa, että olette ihminen. Suorita tarkistus ja yritä uudelleen.",
   "settings.languageUnavailable": "Tuo kieli ei ole käytettävissä.",
+  "settings.setByParent": "Vanhempanne tai huoltajanne on määrittänyt tämän kohdassa Perhe, joten sitä ei voi muuttaa täällä.",
+  "family.meetOff": "Tapaa ihmisiä on kytketty pois tililtänne kohdassa Perhe.",
+  "family.channelsOff": "Kanavat on kytketty pois tililtänne kohdassa Perhe.",
+  "family.teenCantSupervise": "Valvottu tili ei voi valvoa toista tiliä.",
+  "family.codeWrong": "Koodi ei ole oikea, tai se on vanhentunut. Pyydä uusi.",
+  "family.ownCode": "Tämä on oma koodinne. Syöttäkää se nuorenne puhelimeen.",
+  "family.alreadySupervised": "Tilinne kuuluu jo perheeseen.",
+  "family.parentCantJoin": "Valvotte tiliä, joten omaa tiliänne ei voi valvoa.",
+  "family.tooManyTries": "Liian monta yritystä. Odota 15 minuuttia ja yritä uudelleen.",
+  "family.gone": "Tämä perhelinkki on muuttunut. Avaa Perhe uudelleen, niin näet tilanteen.",
+  "family.rulesUnavailable": "Asetuksia ei voitu tallentaa. Yritä uudelleen.",
+  "family.askGone": "Tähän pyyntöön on jo vastattu, tai ryhmä tai pyytäjä on poistunut.",
   "chats.shortcutsFull": "Pikakuvakkeita on jo enimmäismäärä. Poista ensin yksi (enintään {max}).",
   "pin.digits": "Käytä 4–6 numeroa.",
   "pin.mismatch": "PIN-koodit eivät täsmää. Valitse PIN-koodi uudelleen.",
@@ -168,6 +182,9 @@ export const fi: Translation<typeof en> = {
   "schedule.badTime": "Valitse aika, joka on vähintään minuutin päästä ja enintään vuoden sisällä.",
   "schedule.tooMany": "Teillä on liian monta ajastettua viestiä. Lähetä tai peru ensin joitakin.",
   "schedule.gone": "Tämä ajastettu viesti on jo lähetetty tai peruttu.",
+  "schedule.statusBadTime": "Valitse aika, joka on vähintään minuutin päässä ja enintään 30 päivän päässä.",
+  "schedule.statusTooMany": "Teillä on liian monta ajastettua päivitystä. Jaa tai peruuta joitakin ensin.",
+  "schedule.statusGone": "Tämä ajastettu päivitys on jo jaettu tai peruttu.",
   "chats.notMember": "Ette ole tässä keskustelussa.",
   "chats.blocked": "Ette voi lähettää viestejä tälle yhteystiedolle.",
   "chats.notInList": "Tämä keskustelu ei ole listallanne.",
@@ -373,64 +390,47 @@ export const fi: Translation<typeof en> = {
   "channels.postNotFound": "Tätä julkaisua ei ole enää olemassa.",
   "e2e.directDevices": "Tällä henkilöllä on uusi laite, joten viestiä ei lähetetty. Yritä lähettää se uudelleen.",
   "channels.editWindowClosed": "Julkaisua voi muokata 30 päivän ajan sen julkaisemisesta.",
-  "channels.cannotPost": "Only the owner and admins can post in this channel.", // en
-  "channels.ownerOnly": "Only the channel’s owner can do that.", // en
-  "channels.adminOnly": "Only the channel’s owner and admins can do that.", // en
-  "channels.notYourPost": "Admins can only change or delete their own posts.", // en
-  "channels.adminNotFollower": "Only people who follow the channel can be made admins.", // en
-  "channels.adminsFull": "A channel can have at most {max} admins.", // en
-  "channels.pollInvalid": "That poll couldn’t be read. Make it again.", // en
-  "channels.pollQuestionRequired": "Ask a question for the poll.", // en
-  "channels.pollQuestionTooLong": "A poll question can be at most {max} characters.", // en
-  "channels.pollOptionTooLong": "A poll option can be at most {max} characters.", // en
-  "channels.pollOptions": "A poll needs {min} to {max} different options.", // en
-  "channels.notPoll": "That post doesn’t have a poll.", // en
-  "channels.pollClosed": "Voting on this poll has closed.", // en
-  "channels.voteInvalid": "Pick one of the poll’s options.", // en
-  "channels.commentsOff": "Comments are turned off in this channel.", // en
-  "channels.commentRequired": "Write a comment first.", // en
-  "channels.commentTooLong": "A comment can be at most {max} characters.", // en
-  "channels.commentNotFound": "That comment isn’t here any more.", // en
-  "channels.notYourComment": "You can only delete your own comments.", // en
-  "channels.reportOwn": "You can’t report your own comment.", // en
-  "channels.scheduleBadTime": "Pick a time at least a minute from now, and within a year.", // en
-  "channels.scheduleTooMany": "This channel already has {max} scheduled posts. Post or cancel some first.", // en
-  "channels.scheduleGone": "That post has already gone out or been cancelled.", // en
-  "channels.authorCannotPost": "It wasn’t posted: whoever scheduled it is no longer an admin of this channel.", // en
-  "channels.scheduleFailed": "It couldn’t be posted. Change its time or post it now to try again.", // en
-  "settings.setByParent": "Your parent or carer set this in Family, so it can’t be changed here.", // en
-  "family.meetOff": "Meet people is turned off for your account in Family.", // en
-  "family.channelsOff": "Channels are turned off for your account in Family.", // en
-  "family.teenCantSupervise": "A supervised account can’t supervise another one.", // en
-  "family.codeWrong": "That code isn’t right, or it has run out. Ask for a new one.", // en
-  "family.ownCode": "That’s your own code. Enter it on your teen’s phone.", // en
-  "family.alreadySupervised": "Your account is already in a family.", // en
-  "family.parentCantJoin": "You supervise an account, so yours can’t be supervised as well.", // en
-  "family.tooManyTries": "Too many tries. Wait 15 minutes, then try again.", // en
-  "family.gone": "This family link has changed. Open Family again to see where it stands.", // en
-  "family.rulesUnavailable": "Those settings couldn’t be saved. Try again.", // en
-  "family.askGone": "This request was already answered, or the group or the person who asked is gone.", // en
-  "meet.translateUnknown": "Parley couldn’t tell which language this message is in.", // en
-  "meet.translateNotHere": "This device can’t translate this message’s language yet.", // en
-  "business.off": "Turn on Business tools first, in Settings.", // en
-  "business.categoryUnavailable": "Pick one of the categories in the list.", // en
-  "business.textTooLong": "That’s longer than this field allows ({max} characters).", // en
-  "business.websiteInvalid": "That web address doesn’t look right. Write it like shop.example.com.", // en
-  "business.emailInvalid": "That email address doesn’t look right.", // en
-  "business.hoursInvalid": "Those opening hours couldn’t be saved. Check each day’s times.", // en
-  "business.itemName": "Give the item a name.", // en
-  "business.itemsFull": "A catalogue can hold {max} items. Remove one to add another.", // en
-  "business.priceInvalid": "Write the price as a number, like 250 or 99.50.", // en
-  "business.currencyUnavailable": "Pick one of the currencies in the list.", // en
-  "business.photosTooMany": "An item can have up to {max} photos.", // en
-  "business.photoMissing": "A photo didn’t finish uploading. Add it again.", // en
-  "business.linkInvalid": "That link doesn’t look right. Write it like shop.example.com/item.", // en
-  "business.itemGone": "That item isn’t in the catalogue any more.", // en
-  "business.notBusiness": "This account doesn’t have a business profile.", // en
-  "business.labelsTooMany": "You can have up to {max} labels.", // en
-  "business.labelUnavailable": "That label couldn’t be saved. Check its name.", // en
-  "business.quickRepliesInvalid": "Those quick replies couldn’t be saved. Each needs a shortcut of its own and some words.", // en
-  "schedule.statusBadTime": "Pick a time at least a minute from now, and within 30 days.", // en
-  "schedule.statusTooMany": "You have too many scheduled updates. Share or cancel some first.", // en
-  "schedule.statusGone": "That scheduled update has already been shared or cancelled.", // en
+  "channels.cannotPost": "Vain omistaja ja ylläpitäjät voivat julkaista tällä kanavalla.",
+  "channels.ownerOnly": "Vain kanavan omistaja voi tehdä sen.",
+  "channels.adminOnly": "Vain kanavan omistaja ja ylläpitäjät voivat tehdä sen.",
+  "channels.notYourPost": "Ylläpitäjät voivat muuttaa tai poistaa vain omia julkaisujaan.",
+  "channels.adminNotFollower": "Ylläpitäjäksi voi tehdä vain kanavan seuraajia.",
+  "channels.adminsFull": "Kanavalla voi olla enintään {max} ylläpitäjää.",
+  "channels.pollInvalid": "Kyselyä ei voitu lukea. Tee se uudelleen.",
+  "channels.pollQuestionRequired": "Kirjoita kyselylle kysymys.",
+  "channels.pollQuestionTooLong": "Kyselyn kysymys voi olla enintään {max} merkkiä pitkä.",
+  "channels.pollOptionTooLong": "Kyselyn vaihtoehto voi olla enintään {max} merkkiä pitkä.",
+  "channels.pollOptions": "Kyselyssä on oltava {min}–{max} eri vaihtoehtoa.",
+  "channels.notPoll": "Tässä julkaisussa ei ole kyselyä.",
+  "channels.pollClosed": "Tämän kyselyn äänestys on päättynyt.",
+  "channels.voteInvalid": "Valitse jokin kyselyn vaihtoehdoista.",
+  "channels.commentsOff": "Kommentit on kytketty pois tällä kanavalla.",
+  "channels.commentRequired": "Kirjoita ensin kommentti.",
+  "channels.commentTooLong": "Kommentti voi olla enintään {max} merkkiä pitkä.",
+  "channels.commentNotFound": "Tätä kommenttia ei enää ole.",
+  "channels.notYourComment": "Voitte poistaa vain omia kommenttejanne.",
+  "channels.reportOwn": "Ette voi ilmiantaa omaa kommenttianne.",
+  "channels.scheduleBadTime": "Valitse aika, joka on vähintään minuutin päässä ja enintään vuoden päässä.",
+  "channels.scheduleTooMany": "Tällä kanavalla on jo {max} ajastettua julkaisua. Julkaise tai peruuta joitakin ensin.",
+  "channels.scheduleGone": "Tämä julkaisu on jo lähtenyt tai peruttu.",
+  "channels.authorCannotPost": "Sitä ei julkaistu: sen ajastanut henkilö ei ole enää tämän kanavan ylläpitäjä.",
+  "channels.scheduleFailed": "Sitä ei voitu julkaista. Muuta sen aikaa tai julkaise se heti.",
+  "business.off": "Ota Yritystyökalut käyttöön ensin kohdassa Asetukset.",
+  "business.categoryUnavailable": "Valitse jokin luettelon luokista.",
+  "business.textTooLong": "Teksti on pidempi kuin tähän kenttään sopii ({max} merkkiä).",
+  "business.websiteInvalid": "Verkko-osoite ei näytä oikealta. Kirjoita se muodossa shop.example.com.",
+  "business.emailInvalid": "Sähköpostiosoite ei näytä oikealta.",
+  "business.hoursInvalid": "Aukioloaikoja ei voitu tallentaa. Tarkista jokaisen päivän ajat.",
+  "business.itemName": "Anna tuotteelle nimi.",
+  "business.itemsFull": "Tuoteluettelossa voi olla {max} tuotetta. Poista yksi, jotta voit lisätä uuden.",
+  "business.priceInvalid": "Kirjoita hinta lukuna, esimerkiksi 250 tai 99,50.",
+  "business.currencyUnavailable": "Valitse jokin luettelon valuutoista.",
+  "business.photosTooMany": "Tuotteella voi olla enintään {max} kuvaa.",
+  "business.photoMissing": "Yhden kuvan lataus ei valmistunut. Lisää se uudelleen.",
+  "business.linkInvalid": "Linkki ei näytä oikealta. Kirjoita se muodossa shop.example.com/item.",
+  "business.itemGone": "Tuote ei ole enää tuoteluettelossa.",
+  "business.notBusiness": "Tällä tilillä ei ole yritysprofiilia.",
+  "business.labelsTooMany": "Tunnisteita voi olla enintään {max}.",
+  "business.labelUnavailable": "Tunnistetta ei voitu tallentaa. Tarkista sen nimi.",
+  "business.quickRepliesInvalid": "Pikavastauksia ei voitu tallentaa. Jokaisella on oltava oma pikakomento ja jotain tekstiä.",
 };

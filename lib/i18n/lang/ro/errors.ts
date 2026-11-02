@@ -49,6 +49,8 @@ export const ro: Translation<typeof en> = {
   "meet.translateOff": "Traducerea nu este configurată pe acest server Parley.",
   "meet.translateLimit": "Prea multe traduceri deodată. Așteptați un minut și încercați din nou.",
   "meet.translateTooLong": "Acest mesaj este prea lung pentru a fi tradus.",
+  "meet.translateUnknown": "Parley nu a putut stabili în ce limbă este acest mesaj.",
+  "meet.translateNotHere": "Acest dispozitiv nu poate traduce încă limba acestui mesaj.",
   "network": "A apărut o problemă. Verificați conexiunea la internet și încercați din nou.",
   "auth.nameMissing": "Adăugați numele dumneavoastră.",
   "auth.handleInvalid": "Numele de utilizator poate avea între 3 și 24 de litere, cifre, puncte sau liniuțe de subliniere.",
@@ -65,6 +67,18 @@ export const ro: Translation<typeof en> = {
   "auth.recoveryMismatch": "Acest cod de recuperare nu corespunde acestui nume de utilizator.",
   "auth.botCheck": "Nu am putut confirma că sunteți o persoană. Finalizați verificarea și încercați din nou.",
   "settings.languageUnavailable": "Această limbă nu este disponibilă.",
+  "settings.setByParent": "Acest lucru a fost setat de părintele sau tutorele dumneavoastră în Familie, așa că nu poate fi schimbat aici.",
+  "family.meetOff": "Cunoașteți persoane este dezactivat pentru contul dumneavoastră în Familie.",
+  "family.channelsOff": "Canalele sunt dezactivate pentru contul dumneavoastră în Familie.",
+  "family.teenCantSupervise": "Un cont supravegheat nu poate supraveghea alt cont.",
+  "family.codeWrong": "Codul nu este corect sau a expirat. Cereți unul nou.",
+  "family.ownCode": "Acesta este propriul dumneavoastră cod. Introduceți-l pe telefonul adolescentului.",
+  "family.alreadySupervised": "Contul dumneavoastră face deja parte dintr-o familie.",
+  "family.parentCantJoin": "Supravegheați un cont, așa că al dumneavoastră nu poate fi supravegheat în același timp.",
+  "family.tooManyTries": "Prea multe încercări. Așteptați 15 minute, apoi încercați din nou.",
+  "family.gone": "Acest link de familie s-a schimbat. Deschideți din nou Familie pentru a vedea situația actuală.",
+  "family.rulesUnavailable": "Setările nu au putut fi salvate. Încercați din nou.",
+  "family.askGone": "La această cerere s-a răspuns deja sau grupul ori persoana care a făcut-o nu mai există.",
   "chats.shortcutsFull": "Comenzile rapide sunt pline. Eliminați mai întâi una (maximum {max}).",
   "pin.digits": "Folosiți între 4 și 6 cifre.",
   "pin.mismatch": "PIN-urile nu coincid. Alegeți din nou PIN-ul.",
@@ -172,6 +186,9 @@ export const ro: Translation<typeof en> = {
   "schedule.badTime": "Alegeți o oră de cel puțin un minut de acum și de cel mult un an.",
   "schedule.tooMany": "Aveți prea multe mesaje programate. Trimiteți sau anulați mai întâi câteva.",
   "schedule.gone": "Acest mesaj programat a fost deja trimis sau anulat.",
+  "schedule.statusBadTime": "Alegeți o oră de cel puțin un minut de acum și de cel mult 30 de zile.",
+  "schedule.statusTooMany": "Aveți prea multe actualizări programate. Distribuiți sau anulați mai întâi câteva.",
+  "schedule.statusGone": "Această actualizare programată a fost deja distribuită sau anulată.",
   "chats.notMember": "Nu sunteți în această conversație.",
   "chats.blocked": "Nu puteți trimite mesaje acestui contact.",
   "chats.notInList": "Această conversație nu se află în lista dumneavoastră.",
@@ -382,64 +399,47 @@ export const ro: Translation<typeof en> = {
   "channels.postNotFound": "Postarea respectivă nu mai există.",
   "e2e.directDevices": "Această persoană are un dispozitiv nou, așa că mesajul nu a fost trimis. Încercați să-l trimiteți din nou.",
   "channels.editWindowClosed": "O postare poate fi editată timp de 30 de zile după ce a fost postată.",
-  "channels.cannotPost": "Only the owner and admins can post in this channel.", // en
-  "channels.ownerOnly": "Only the channel’s owner can do that.", // en
-  "channels.adminOnly": "Only the channel’s owner and admins can do that.", // en
-  "channels.notYourPost": "Admins can only change or delete their own posts.", // en
-  "channels.adminNotFollower": "Only people who follow the channel can be made admins.", // en
-  "channels.adminsFull": "A channel can have at most {max} admins.", // en
-  "channels.pollInvalid": "That poll couldn’t be read. Make it again.", // en
-  "channels.pollQuestionRequired": "Ask a question for the poll.", // en
-  "channels.pollQuestionTooLong": "A poll question can be at most {max} characters.", // en
-  "channels.pollOptionTooLong": "A poll option can be at most {max} characters.", // en
-  "channels.pollOptions": "A poll needs {min} to {max} different options.", // en
-  "channels.notPoll": "That post doesn’t have a poll.", // en
-  "channels.pollClosed": "Voting on this poll has closed.", // en
-  "channels.voteInvalid": "Pick one of the poll’s options.", // en
-  "channels.commentsOff": "Comments are turned off in this channel.", // en
-  "channels.commentRequired": "Write a comment first.", // en
-  "channels.commentTooLong": "A comment can be at most {max} characters.", // en
-  "channels.commentNotFound": "That comment isn’t here any more.", // en
-  "channels.notYourComment": "You can only delete your own comments.", // en
-  "channels.reportOwn": "You can’t report your own comment.", // en
-  "channels.scheduleBadTime": "Pick a time at least a minute from now, and within a year.", // en
-  "channels.scheduleTooMany": "This channel already has {max} scheduled posts. Post or cancel some first.", // en
-  "channels.scheduleGone": "That post has already gone out or been cancelled.", // en
-  "channels.authorCannotPost": "It wasn’t posted: whoever scheduled it is no longer an admin of this channel.", // en
-  "channels.scheduleFailed": "It couldn’t be posted. Change its time or post it now to try again.", // en
-  "settings.setByParent": "Your parent or carer set this in Family, so it can’t be changed here.", // en
-  "family.meetOff": "Meet people is turned off for your account in Family.", // en
-  "family.channelsOff": "Channels are turned off for your account in Family.", // en
-  "family.teenCantSupervise": "A supervised account can’t supervise another one.", // en
-  "family.codeWrong": "That code isn’t right, or it has run out. Ask for a new one.", // en
-  "family.ownCode": "That’s your own code. Enter it on your teen’s phone.", // en
-  "family.alreadySupervised": "Your account is already in a family.", // en
-  "family.parentCantJoin": "You supervise an account, so yours can’t be supervised as well.", // en
-  "family.tooManyTries": "Too many tries. Wait 15 minutes, then try again.", // en
-  "family.gone": "This family link has changed. Open Family again to see where it stands.", // en
-  "family.rulesUnavailable": "Those settings couldn’t be saved. Try again.", // en
-  "family.askGone": "This request was already answered, or the group or the person who asked is gone.", // en
-  "meet.translateUnknown": "Parley couldn’t tell which language this message is in.", // en
-  "meet.translateNotHere": "This device can’t translate this message’s language yet.", // en
-  "business.off": "Turn on Business tools first, in Settings.", // en
-  "business.categoryUnavailable": "Pick one of the categories in the list.", // en
-  "business.textTooLong": "That’s longer than this field allows ({max} characters).", // en
-  "business.websiteInvalid": "That web address doesn’t look right. Write it like shop.example.com.", // en
-  "business.emailInvalid": "That email address doesn’t look right.", // en
-  "business.hoursInvalid": "Those opening hours couldn’t be saved. Check each day’s times.", // en
-  "business.itemName": "Give the item a name.", // en
-  "business.itemsFull": "A catalogue can hold {max} items. Remove one to add another.", // en
-  "business.priceInvalid": "Write the price as a number, like 250 or 99.50.", // en
-  "business.currencyUnavailable": "Pick one of the currencies in the list.", // en
-  "business.photosTooMany": "An item can have up to {max} photos.", // en
-  "business.photoMissing": "A photo didn’t finish uploading. Add it again.", // en
-  "business.linkInvalid": "That link doesn’t look right. Write it like shop.example.com/item.", // en
-  "business.itemGone": "That item isn’t in the catalogue any more.", // en
-  "business.notBusiness": "This account doesn’t have a business profile.", // en
-  "business.labelsTooMany": "You can have up to {max} labels.", // en
-  "business.labelUnavailable": "That label couldn’t be saved. Check its name.", // en
-  "business.quickRepliesInvalid": "Those quick replies couldn’t be saved. Each needs a shortcut of its own and some words.", // en
-  "schedule.statusBadTime": "Pick a time at least a minute from now, and within 30 days.", // en
-  "schedule.statusTooMany": "You have too many scheduled updates. Share or cancel some first.", // en
-  "schedule.statusGone": "That scheduled update has already been shared or cancelled.", // en
+  "channels.cannotPost": "Doar proprietarul și administratorii pot publica pe acest canal.",
+  "channels.ownerOnly": "Doar proprietarul canalului poate face acest lucru.",
+  "channels.adminOnly": "Doar proprietarul și administratorii canalului pot face acest lucru.",
+  "channels.notYourPost": "Administratorii pot modifica sau șterge doar propriile postări.",
+  "channels.adminNotFollower": "Doar persoanele care urmăresc canalul pot fi numite administratori.",
+  "channels.adminsFull": "Un canal poate avea cel mult {max} administratori.",
+  "channels.pollInvalid": "Sondajul nu a putut fi citit. Creați-l din nou.",
+  "channels.pollQuestionRequired": "Puneți o întrebare pentru sondaj.",
+  "channels.pollQuestionTooLong": "Întrebarea unui sondaj poate avea cel mult {max} de caractere.",
+  "channels.pollOptionTooLong": "O opțiune de sondaj poate avea cel mult {max} de caractere.",
+  "channels.pollOptions": "Un sondaj are nevoie de {min} până la {max} opțiuni diferite.",
+  "channels.notPoll": "Această postare nu are un sondaj.",
+  "channels.pollClosed": "Votarea la acest sondaj s-a încheiat.",
+  "channels.voteInvalid": "Alegeți una dintre opțiunile sondajului.",
+  "channels.commentsOff": "Comentariile sunt dezactivate pe acest canal.",
+  "channels.commentRequired": "Scrieți mai întâi un comentariu.",
+  "channels.commentTooLong": "Un comentariu poate avea cel mult {max} de caractere.",
+  "channels.commentNotFound": "Acest comentariu nu mai există.",
+  "channels.notYourComment": "Puteți șterge doar propriile comentarii.",
+  "channels.reportOwn": "Nu vă puteți raporta propriul comentariu.",
+  "channels.scheduleBadTime": "Alegeți o oră de cel puțin un minut de acum și de cel mult un an.",
+  "channels.scheduleTooMany": "Acest canal are deja {max} postări programate. Publicați sau anulați mai întâi câteva.",
+  "channels.scheduleGone": "Această postare a fost deja publicată sau anulată.",
+  "channels.authorCannotPost": "Nu a fost publicată: persoana care a programat-o nu mai este administrator al acestui canal.",
+  "channels.scheduleFailed": "Nu a putut fi publicată. Schimbați-i ora sau publicați-o acum pentru a încerca din nou.",
+  "business.off": "Activați mai întâi Instrumentele pentru afaceri, în Setări.",
+  "business.categoryUnavailable": "Alegeți una dintre categoriile din listă.",
+  "business.textTooLong": "Este mai lung decât permite acest câmp ({max} de caractere).",
+  "business.websiteInvalid": "Această adresă web nu pare corectă. Scrieți-o astfel: shop.example.com.",
+  "business.emailInvalid": "Această adresă de e-mail nu pare corectă.",
+  "business.hoursInvalid": "Programul nu a putut fi salvat. Verificați orele fiecărei zile.",
+  "business.itemName": "Dați produsului un nume.",
+  "business.itemsFull": "Un catalog poate conține {max} de produse. Eliminați unul pentru a adăuga altul.",
+  "business.priceInvalid": "Scrieți prețul ca număr, de exemplu 250 sau 99.50.",
+  "business.currencyUnavailable": "Alegeți una dintre monedele din listă.",
+  "business.photosTooMany": "Un produs poate avea cel mult {max} fotografii.",
+  "business.photoMissing": "O fotografie nu s-a încărcat complet. Adăugați-o din nou.",
+  "business.linkInvalid": "Acest link nu pare corect. Scrieți-l astfel: shop.example.com/item.",
+  "business.itemGone": "Acest produs nu mai este în catalog.",
+  "business.notBusiness": "Acest cont nu are un profil de afacere.",
+  "business.labelsTooMany": "Puteți avea cel mult {max} etichete.",
+  "business.labelUnavailable": "Eticheta nu a putut fi salvată. Verificați numele ei.",
+  "business.quickRepliesInvalid": "Răspunsurile rapide nu au putut fi salvate. Fiecare are nevoie de o comandă rapidă proprie și de ceva text.",
 };

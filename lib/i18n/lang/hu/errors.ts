@@ -49,6 +49,8 @@ export const hu: Translation<typeof en> = {
   "meet.translateOff": "A fordítás nincs beállítva ezen a Parley-szerveren.",
   "meet.translateLimit": "Túl sok fordítás egyszerre. Várjon egy percet, és próbálja újra.",
   "meet.translateTooLong": "Ez az üzenet túl hosszú a fordításhoz.",
+  "meet.translateUnknown": "A Parley nem tudta megállapítani, milyen nyelven van ez az üzenet.",
+  "meet.translateNotHere": "Ez az eszköz még nem tudja lefordítani ennek az üzenetnek a nyelvét.",
   "network": "Valami hiba történt. Ellenőrizze a kapcsolatot, és próbálja újra.",
   "auth.nameMissing": "Adja meg a nevét.",
   "auth.handleInvalid": "A felhasználónév 3–24 betűből, számból, pontból vagy aláhúzásjelből állhat.",
@@ -64,6 +66,18 @@ export const hu: Translation<typeof en> = {
   "auth.recoveryMismatch": "Ez a helyreállítási kód nem tartozik ehhez a felhasználónévhez.",
   "auth.botCheck": "Nem tudtuk megerősíteni, hogy Ön valódi személy. Végezze el az ellenőrzést, majd próbálja újra.",
   "settings.languageUnavailable": "Ez a nyelv nem érhető el.",
+  "settings.setByParent": "Ezt a szülője vagy gondviselője állította be a Család részben, ezért itt nem módosítható.",
+  "family.meetOff": "Az Emberek keresése ki van kapcsolva az Ön fiókjában a Család részben.",
+  "family.channelsOff": "A csatornák ki vannak kapcsolva az Ön fiókjában a Család részben.",
+  "family.teenCantSupervise": "Egy felügyelt fiók nem felügyelhet másik fiókot.",
+  "family.codeWrong": "Ez a kód nem helyes, vagy lejárt. Kérjen újat.",
+  "family.ownCode": "Ez az Ön saját kódja. Adja meg a tinédzser telefonján.",
+  "family.alreadySupervised": "Az Ön fiókja már egy családban van.",
+  "family.parentCantJoin": "Ön már felügyel egy fiókot, ezért az Öné nem lehet egyben felügyelt is.",
+  "family.tooManyTries": "Túl sok próbálkozás. Várjon 15 percet, majd próbálja újra.",
+  "family.gone": "Ez a családi hivatkozás megváltozott. Nyissa meg újra a Család részt, hogy lássa a jelenlegi állapotot.",
+  "family.rulesUnavailable": "A beállítások mentése nem sikerült. Próbálja újra.",
+  "family.askGone": "Erre a kérésre már válaszoltak, vagy a csoport, illetve a kérelmező már nincs meg.",
   "chats.shortcutsFull": "A gyorsparancsok megteltek. Előbb távolítson el egyet (legfeljebb {max}).",
   "pin.digits": "Használjon 4–6 számjegyet.",
   "pin.mismatch": "Ezek a PIN-kódok nem egyeznek. Adja meg újra a PIN-kódját.",
@@ -168,6 +182,9 @@ export const hu: Translation<typeof en> = {
   "schedule.badTime": "Válasszon olyan időpontot, amely legalább egy perccel a jelenlegi idő után van, és legfeljebb egy éven belül.",
   "schedule.tooMany": "Túl sok ütemezett üzenete van. Előbb küldjön el vagy mondjon le néhányat.",
   "schedule.gone": "Ez az ütemezett üzenet már el lett küldve, vagy le lett mondva.",
+  "schedule.statusBadTime": "Válasszon olyan időpontot, amely legalább egy perccel a jelenlegi idő után van, és legfeljebb 30 napon belül.",
+  "schedule.statusTooMany": "Túl sok ütemezett állapota van. Előbb ossza meg vagy vonja vissza néhányat.",
+  "schedule.statusGone": "Ezt az ütemezett állapotot már megosztották vagy visszavonták.",
   "chats.notMember": "Nem tagja ennek a csevegésnek.",
   "chats.blocked": "Ezt a névjegyet nem üzenheti meg.",
   "chats.notInList": "Ez a csevegés nincs a listáján.",
@@ -373,64 +390,47 @@ export const hu: Translation<typeof en> = {
   "channels.postNotFound": "Ez a bejegyzés már nincs itt.",
   "e2e.directDevices": "Ennek a személynek új eszköze van, ezért az üzenet nem lett elküldve. Próbálja újra elküldeni.",
   "channels.editWindowClosed": "A bejegyzés a közzététel után 30 napig szerkeszthető.",
-  "channels.cannotPost": "Only the owner and admins can post in this channel.", // en
-  "channels.ownerOnly": "Only the channel’s owner can do that.", // en
-  "channels.adminOnly": "Only the channel’s owner and admins can do that.", // en
-  "channels.notYourPost": "Admins can only change or delete their own posts.", // en
-  "channels.adminNotFollower": "Only people who follow the channel can be made admins.", // en
-  "channels.adminsFull": "A channel can have at most {max} admins.", // en
-  "channels.pollInvalid": "That poll couldn’t be read. Make it again.", // en
-  "channels.pollQuestionRequired": "Ask a question for the poll.", // en
-  "channels.pollQuestionTooLong": "A poll question can be at most {max} characters.", // en
-  "channels.pollOptionTooLong": "A poll option can be at most {max} characters.", // en
-  "channels.pollOptions": "A poll needs {min} to {max} different options.", // en
-  "channels.notPoll": "That post doesn’t have a poll.", // en
-  "channels.pollClosed": "Voting on this poll has closed.", // en
-  "channels.voteInvalid": "Pick one of the poll’s options.", // en
-  "channels.commentsOff": "Comments are turned off in this channel.", // en
-  "channels.commentRequired": "Write a comment first.", // en
-  "channels.commentTooLong": "A comment can be at most {max} characters.", // en
-  "channels.commentNotFound": "That comment isn’t here any more.", // en
-  "channels.notYourComment": "You can only delete your own comments.", // en
-  "channels.reportOwn": "You can’t report your own comment.", // en
-  "channels.scheduleBadTime": "Pick a time at least a minute from now, and within a year.", // en
-  "channels.scheduleTooMany": "This channel already has {max} scheduled posts. Post or cancel some first.", // en
-  "channels.scheduleGone": "That post has already gone out or been cancelled.", // en
-  "channels.authorCannotPost": "It wasn’t posted: whoever scheduled it is no longer an admin of this channel.", // en
-  "channels.scheduleFailed": "It couldn’t be posted. Change its time or post it now to try again.", // en
-  "settings.setByParent": "Your parent or carer set this in Family, so it can’t be changed here.", // en
-  "family.meetOff": "Meet people is turned off for your account in Family.", // en
-  "family.channelsOff": "Channels are turned off for your account in Family.", // en
-  "family.teenCantSupervise": "A supervised account can’t supervise another one.", // en
-  "family.codeWrong": "That code isn’t right, or it has run out. Ask for a new one.", // en
-  "family.ownCode": "That’s your own code. Enter it on your teen’s phone.", // en
-  "family.alreadySupervised": "Your account is already in a family.", // en
-  "family.parentCantJoin": "You supervise an account, so yours can’t be supervised as well.", // en
-  "family.tooManyTries": "Too many tries. Wait 15 minutes, then try again.", // en
-  "family.gone": "This family link has changed. Open Family again to see where it stands.", // en
-  "family.rulesUnavailable": "Those settings couldn’t be saved. Try again.", // en
-  "family.askGone": "This request was already answered, or the group or the person who asked is gone.", // en
-  "meet.translateUnknown": "Parley couldn’t tell which language this message is in.", // en
-  "meet.translateNotHere": "This device can’t translate this message’s language yet.", // en
-  "business.off": "Turn on Business tools first, in Settings.", // en
-  "business.categoryUnavailable": "Pick one of the categories in the list.", // en
-  "business.textTooLong": "That’s longer than this field allows ({max} characters).", // en
-  "business.websiteInvalid": "That web address doesn’t look right. Write it like shop.example.com.", // en
-  "business.emailInvalid": "That email address doesn’t look right.", // en
-  "business.hoursInvalid": "Those opening hours couldn’t be saved. Check each day’s times.", // en
-  "business.itemName": "Give the item a name.", // en
-  "business.itemsFull": "A catalogue can hold {max} items. Remove one to add another.", // en
-  "business.priceInvalid": "Write the price as a number, like 250 or 99.50.", // en
-  "business.currencyUnavailable": "Pick one of the currencies in the list.", // en
-  "business.photosTooMany": "An item can have up to {max} photos.", // en
-  "business.photoMissing": "A photo didn’t finish uploading. Add it again.", // en
-  "business.linkInvalid": "That link doesn’t look right. Write it like shop.example.com/item.", // en
-  "business.itemGone": "That item isn’t in the catalogue any more.", // en
-  "business.notBusiness": "This account doesn’t have a business profile.", // en
-  "business.labelsTooMany": "You can have up to {max} labels.", // en
-  "business.labelUnavailable": "That label couldn’t be saved. Check its name.", // en
-  "business.quickRepliesInvalid": "Those quick replies couldn’t be saved. Each needs a shortcut of its own and some words.", // en
-  "schedule.statusBadTime": "Pick a time at least a minute from now, and within 30 days.", // en
-  "schedule.statusTooMany": "You have too many scheduled updates. Share or cancel some first.", // en
-  "schedule.statusGone": "That scheduled update has already been shared or cancelled.", // en
+  "channels.cannotPost": "Ebben a csatornában csak a tulajdonos és az adminisztrátorok tehetnek közzé bejegyzést.",
+  "channels.ownerOnly": "Ezt csak a csatorna tulajdonosa teheti meg.",
+  "channels.adminOnly": "Ezt csak a csatorna tulajdonosa és az adminisztrátorok tehetik meg.",
+  "channels.notYourPost": "Az adminisztrátorok csak a saját bejegyzéseiket módosíthatják vagy törölhetik.",
+  "channels.adminNotFollower": "Csak a csatornát követők lehetnek adminisztrátorok.",
+  "channels.adminsFull": "Egy csatornának legfeljebb {max} adminisztrátora lehet.",
+  "channels.pollInvalid": "A szavazás nem olvasható. Készítse el újra.",
+  "channels.pollQuestionRequired": "Tegyen fel egy kérdést a szavazáshoz.",
+  "channels.pollQuestionTooLong": "A szavazás kérdése legfeljebb {max} karakter lehet.",
+  "channels.pollOptionTooLong": "A szavazás egy lehetősége legfeljebb {max} karakter lehet.",
+  "channels.pollOptions": "A szavazáshoz {min}–{max} különböző lehetőség kell.",
+  "channels.notPoll": "Ebben a bejegyzésben nincs szavazás.",
+  "channels.pollClosed": "Ez a szavazás lezárult, már nem lehet szavazni.",
+  "channels.voteInvalid": "Válasszon a szavazás lehetőségei közül.",
+  "channels.commentsOff": "Ebben a csatornában ki vannak kapcsolva a hozzászólások.",
+  "channels.commentRequired": "Előbb írjon egy hozzászólást.",
+  "channels.commentTooLong": "Egy hozzászólás legfeljebb {max} karakter lehet.",
+  "channels.commentNotFound": "Ez a hozzászólás már nincs itt.",
+  "channels.notYourComment": "Csak a saját hozzászólásait törölheti.",
+  "channels.reportOwn": "A saját hozzászólását nem jelentheti.",
+  "channels.scheduleBadTime": "Válasszon olyan időpontot, amely legalább egy perccel a jelenlegi idő után van, és legfeljebb egy éven belül.",
+  "channels.scheduleTooMany": "Ebben a csatornában már {max} ütemezett bejegyzés van. Előbb tegyen közzé vagy vonjon vissza néhányat.",
+  "channels.scheduleGone": "Ez a bejegyzés már megjelent, vagy vissza lett vonva.",
+  "channels.authorCannotPost": "Nem lett közzétéve: aki ütemezte, már nem adminisztrátora ennek a csatornának.",
+  "channels.scheduleFailed": "A közzététel nem sikerült. Módosítsa az időpontját, vagy tegye közzé most, hogy újra próbálkozzon.",
+  "business.off": "Előbb kapcsolja be az Üzleti eszközöket a Beállításokban.",
+  "business.categoryUnavailable": "Válasszon a listában szereplő kategóriák közül.",
+  "business.textTooLong": "Ez hosszabb, mint amennyit ez a mező megenged ({max} karakter).",
+  "business.websiteInvalid": "Ez a webcím nem tűnik helyesnek. Így írja: shop.example.com.",
+  "business.emailInvalid": "Ez az e-mail-cím nem tűnik helyesnek.",
+  "business.hoursInvalid": "A nyitvatartás mentése nem sikerült. Ellenőrizze az egyes napok időpontjait.",
+  "business.itemName": "Adjon nevet a terméknek.",
+  "business.itemsFull": "A katalógus legfeljebb {max} terméket tartalmazhat. Egy másik hozzáadásához távolítson el egyet.",
+  "business.priceInvalid": "Az árat számként írja, például 250 vagy 99.50.",
+  "business.currencyUnavailable": "Válasszon a listában szereplő pénznemek közül.",
+  "business.photosTooMany": "Egy terméknek legfeljebb {max} fényképe lehet.",
+  "business.photoMissing": "Egy fénykép feltöltése nem fejeződött be. Adja hozzá újra.",
+  "business.linkInvalid": "Ez a hivatkozás nem tűnik helyesnek. Így írja: shop.example.com/item.",
+  "business.itemGone": "Ez a termék már nincs a katalógusban.",
+  "business.notBusiness": "Ennek a fióknak nincs üzleti profilja.",
+  "business.labelsTooMany": "Legfeljebb {max} címkéje lehet.",
+  "business.labelUnavailable": "A címke mentése nem sikerült. Ellenőrizze a nevét.",
+  "business.quickRepliesInvalid": "A gyors válaszok mentése nem sikerült. Mindegyiknek külön rövidítés és némi szöveg kell.",
 };

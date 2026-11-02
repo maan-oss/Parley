@@ -19,6 +19,7 @@ export const et: Translation<typeof en> = {
   "playVideo": "Esita video",
   "videoLength": "Video · {length}", // en
   "tapToLoad": "Laadimiseks puudutage",
+  "notContact": "Pole teie kontaktide hulgas",
   "loadPhoto": "Laadi foto",
   "loadPhotos_one": "Laadi {count} foto",
   "loadPhotos_other": "Laadi {count} fotot",
@@ -61,7 +62,7 @@ export const et: Translation<typeof en> = {
   "editor.tool.eraser": "Kustutuskumm",
   "editor.tool.lasso": "Lasso: vali ja liiguta jooni",
   "editor.penSize": "Pliiatsi suurus",
-  "editor.font": "Font", // en
+  "editor.font": "Kirjatüüp",
   "editor.font.sans": "Seriifideta",
   "editor.font.serif": "Seriifidega",
   "editor.font.rounded": "Ümar",
@@ -328,8 +329,7 @@ export const et: Translation<typeof en> = {
   "scan.filter.color": "Värviline",
   "scan.filter.gray": "Hallskaala",
   "scan.send": "Saada",
+  "scan.reading": "Loen teksti…",
+  "scan.skipReading": "Jäta teksti lugemine vahele",
   "viewer.playMotion": "Esita liikumine",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

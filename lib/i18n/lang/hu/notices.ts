@@ -51,52 +51,52 @@ export const hu: Translation<typeof en> = {
   "rule.tagsAdmins": "{who} úgy módosította a csoport beállításait, hogy csak az adminisztrátorok állíthassanak be tagcímkéket",
   "rule.tagsAdminsYou": "Ön úgy módosította a csoport beállításait, hogy csak az adminisztrátorok állíthassanak be tagcímkéket",
   "rule.tagsAll": "{who} úgy módosította a csoport beállításait, hogy minden tag beállíthassa a saját tagcímkéjét",
-  "rule.viralAdmins": "{who} changed this group's settings to allow only admins to share messages forwarded many times", // en
-  "rule.viralAdminsYou": "You changed this group's settings to allow only admins to share messages forwarded many times", // en
-  "rule.viralAll": "{who} changed this group's settings to allow all members to share messages forwarded many times", // en
-  "rule.viralAllYou": "You changed this group's settings to allow all members to share messages forwarded many times", // en
+  "rule.viralAdmins": "{who} úgy módosította a csoport beállításait, hogy csak az adminisztrátorok oszthassanak meg sokszor továbbított üzeneteket",
+  "rule.viralAdminsYou": "Ön úgy módosította a csoport beállításait, hogy csak az adminisztrátorok oszthassanak meg sokszor továbbított üzeneteket",
+  "rule.viralAll": "{who} úgy módosította a csoport beállításait, hogy minden tag megoszthasson sokszor továbbított üzeneteket",
+  "rule.viralAllYou": "Ön úgy módosította a csoport beállításait, hogy minden tag megoszthasson sokszor továbbított üzeneteket",
   "rule.tagsAllYou": "Ön úgy módosította a csoport beállításait, hogy minden tag beállíthassa a saját tagcímkéjét",
   "historyShared": "{who} megosztotta a legutóbbi üzeneteket a következőkkel: {names}",
   "historySharedYou": "Ön megosztotta a legutóbbi üzeneteket a következőkkel: {names}",
   "historySharedWithYou": "{who} megosztotta Önnel a legutóbbi üzeneteket",
-  "family.started": "You now supervise {teen}’s account. Alerts about it come here. You can’t see their messages.", // en
-  "family.startedTeen": "{parent} now supervises your account. They can’t read your messages or see who you talk to. Settings → Family shows exactly what they can see.", // en
-  "family.changed": "You changed {teen}’s family settings", // en
-  "family.changedTeen": "{parent} changed your family settings. Settings → Family shows them.", // en
-  "family.inGroup_one": "{teen} is now in a group of {count} person", // en
-  "family.inGroup_other": "{teen} is now in a group of {count} people", // en
-  "family.inGroupTeen_one": "{parent} was told you’re now in a group of {count} person", // en
-  "family.inGroupTeen_other": "{parent} was told you’re now in a group of {count} people", // en
-  "family.leftGroup_one": "{teen} left a group of {count} person", // en
-  "family.leftGroup_other": "{teen} left a group of {count} people", // en
-  "family.leftGroupTeen_one": "{parent} was told you left a group of {count} person", // en
-  "family.leftGroupTeen_other": "{parent} was told you left a group of {count} people", // en
-  "family.removedGroup_one": "{teen} was removed from a group of {count} person", // en
-  "family.removedGroup_other": "{teen} was removed from a group of {count} people", // en
-  "family.removedGroupTeen_one": "{parent} was told you were removed from a group of {count} person", // en
-  "family.removedGroupTeen_other": "{parent} was told you were removed from a group of {count} people", // en
-  "family.groupSize": "A group {teen} is in has reached {size} people", // en
-  "family.groupSizeTeen": "{parent} was told a group you’re in has reached {size} people", // en
-  "family.request": "{teen} got a message request", // en
-  "family.requestTeen": "{parent} was told you got a message request", // en
-  "family.askMessage": "Someone new wants to message {teen}. Open Settings → Family to say yes or no.", // en
-  "family.askMessageTeen": "Someone new wants to message you. {parent} was asked to say yes or no first.", // en
-  "family.askGroup_one": "Someone wants to add {teen} to a group of {count} person. Open Settings → Family to say yes or no.", // en
-  "family.askGroup_other": "Someone wants to add {teen} to a group of {count} people. Open Settings → Family to say yes or no.", // en
-  "family.askGroupTeen_one": "Someone wants to add you to a group of {count} person. {parent} was asked to say yes or no first.", // en
-  "family.askGroupTeen_other": "Someone wants to add you to a group of {count} people. {parent} was asked to say yes or no first.", // en
-  "family.allowedMessage": "You said yes to a message request for {teen}. It’s theirs to accept or not.", // en
-  "family.allowedMessageTeen": "{parent} said yes to a message request. It’s in your message requests, for you to accept or not.", // en
-  "family.declinedMessage": "You said no to a message request for {teen}", // en
-  "family.declinedMessageTeen": "{parent} said no to a message request for you", // en
-  "family.allowedGroup": "You said yes to adding {teen} to a group", // en
-  "family.allowedGroupTeen": "{parent} said yes to adding you to a group", // en
-  "family.declinedGroup": "You said no to adding {teen} to a group", // en
-  "family.declinedGroupTeen": "{parent} said no to adding you to a group", // en
-  "family.endAsked": "{teen} asked to end supervision. It ends in 7 days, or now if you agree in Settings → Family.", // en
-  "family.endAskedTeen": "You asked to end supervision, and {parent} was told. It ends in 7 days, or sooner if they agree.", // en
-  "family.endKept": "{teen} chose to keep supervision", // en
-  "family.endKeptTeen": "You chose to keep supervision, and {parent} was told", // en
-  "family.ended": "Supervision of {teen}’s account has ended. Their settings are theirs to change again.", // en
-  "family.endedTeen": "Supervision by {parent} has ended. Your settings are yours to change again.", // en
+  "family.started": "Mostantól Ön felügyeli {teen} fiókját. A fiókkal kapcsolatos értesítések ide érkeznek. Az üzeneteit nem látja.",
+  "family.startedTeen": "{parent} mostantól felügyeli a fiókját. Nem olvashatja az üzeneteit, és nem láthatja, kivel beszélget. A Beállítások → Család részben pontosan látja, mit láthat.",
+  "family.changed": "Módosította {teen} családi beállításait",
+  "family.changedTeen": "{parent} módosította a családi beállításait. A Beállítások → Család részben láthatja őket.",
+  "family.inGroup_one": "{teen} mostantól egy {count} fős csoport tagja",
+  "family.inGroup_other": "{teen} mostantól egy {count} fős csoport tagja",
+  "family.inGroupTeen_one": "{parent} értesült arról, hogy Ön mostantól egy {count} fős csoport tagja",
+  "family.inGroupTeen_other": "{parent} értesült arról, hogy Ön mostantól egy {count} fős csoport tagja",
+  "family.leftGroup_one": "{teen} kilépett egy {count} fős csoportból",
+  "family.leftGroup_other": "{teen} kilépett egy {count} fős csoportból",
+  "family.leftGroupTeen_one": "{parent} értesült arról, hogy kilépett egy {count} fős csoportból",
+  "family.leftGroupTeen_other": "{parent} értesült arról, hogy kilépett egy {count} fős csoportból",
+  "family.removedGroup_one": "{teen} el lett távolítva egy {count} fős csoportból",
+  "family.removedGroup_other": "{teen} el lett távolítva egy {count} fős csoportból",
+  "family.removedGroupTeen_one": "{parent} értesült arról, hogy eltávolították egy {count} fős csoportból",
+  "family.removedGroupTeen_other": "{parent} értesült arról, hogy eltávolították egy {count} fős csoportból",
+  "family.groupSize": "Egy csoport, amelynek {teen} tagja, elérte a {size} főt",
+  "family.groupSizeTeen": "{parent} értesült arról, hogy egy csoport, amelynek Ön tagja, elérte a {size} főt",
+  "family.request": "{teen} üzenetkérést kapott",
+  "family.requestTeen": "{parent} értesült arról, hogy üzenetkérést kapott",
+  "family.askMessage": "Valaki új üzenni szeretne {teen} számára. A Beállítások → Család részben válaszolhat igennel vagy nemmel.",
+  "family.askMessageTeen": "Valaki új üzenni szeretne Önnek. {parent} megkérést kapott, hogy előbb igennel vagy nemmel válaszoljon.",
+  "family.askGroup_one": "Valaki hozzá szeretné adni {teen} fiókját egy {count} fős csoporthoz. A Beállítások → Család részben válaszolhat igennel vagy nemmel.",
+  "family.askGroup_other": "Valaki hozzá szeretné adni {teen} fiókját egy {count} fős csoporthoz. A Beállítások → Család részben válaszolhat igennel vagy nemmel.",
+  "family.askGroupTeen_one": "Valaki hozzá szeretné adni Önt egy {count} fős csoporthoz. {parent} megkérést kapott, hogy előbb igennel vagy nemmel válaszoljon.",
+  "family.askGroupTeen_other": "Valaki hozzá szeretné adni Önt egy {count} fős csoporthoz. {parent} megkérést kapott, hogy előbb igennel vagy nemmel válaszoljon.",
+  "family.allowedMessage": "Igennel válaszolt egy {teen} számára érkezett üzenetkérésre. Hogy elfogadja-e, az már az ő döntése.",
+  "family.allowedMessageTeen": "{parent} igennel válaszolt egy üzenetkérésre. Az üzenetkérései között van, Ön dönti el, hogy elfogadja-e.",
+  "family.declinedMessage": "Nemmel válaszolt egy {teen} számára érkezett üzenetkérésre",
+  "family.declinedMessageTeen": "{parent} nemmel válaszolt egy Önnek szóló üzenetkérésre",
+  "family.allowedGroup": "Igennel válaszolt arra, hogy {teen} egy csoportba kerüljön",
+  "family.allowedGroupTeen": "{parent} igennel válaszolt arra, hogy Ön egy csoportba kerüljön",
+  "family.declinedGroup": "Nemmel válaszolt arra, hogy {teen} egy csoportba kerüljön",
+  "family.declinedGroupTeen": "{parent} nemmel válaszolt arra, hogy Ön egy csoportba kerüljön",
+  "family.endAsked": "{teen} kérte a felügyelet befejezését. 7 nap múlva ér véget, vagy azonnal, ha a Beállítások → Család részben beleegyezik.",
+  "family.endAskedTeen": "Kérte a felügyelet befejezését, és {parent} értesült róla. 7 nap múlva ér véget, vagy hamarabb, ha beleegyezik.",
+  "family.endKept": "{teen} a felügyelet megtartása mellett döntött",
+  "family.endKeptTeen": "A felügyelet megtartása mellett döntött, és {parent} értesült róla",
+  "family.ended": "{teen} fiókjának felügyelete véget ért. A beállításait újra ő maga módosíthatja.",
+  "family.endedTeen": "{parent} felügyelete véget ért. A beállításait újra Ön módosíthatja.",
 };

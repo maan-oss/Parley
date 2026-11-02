@@ -51,52 +51,76 @@ export const ga: Translation<typeof en> = {
   "rule.tagsAdmins": "D’athraigh {who} socruithe an ghrúpa, ionas nach féidir ach le riarthóirí clibeanna baill a shocrú",
   "rule.tagsAdminsYou": "D’athraigh tú socruithe an ghrúpa, ionas nach féidir ach le riarthóirí clibeanna baill a shocrú",
   "rule.tagsAll": "D’athraigh {who} socruithe an ghrúpa, ionas gur féidir le gach ball a chlib baill féin a shocrú",
-  "rule.viralAdmins": "{who} changed this group's settings to allow only admins to share messages forwarded many times", // en
-  "rule.viralAdminsYou": "You changed this group's settings to allow only admins to share messages forwarded many times", // en
-  "rule.viralAll": "{who} changed this group's settings to allow all members to share messages forwarded many times", // en
-  "rule.viralAllYou": "You changed this group's settings to allow all members to share messages forwarded many times", // en
+  "rule.viralAdmins": "D’athraigh {who} socruithe an ghrúpa, ionas nach féidir ach le riarthóirí teachtaireachtaí a seoladh ar aghaidh go minic a roinnt",
+  "rule.viralAdminsYou": "D’athraigh tú socruithe an ghrúpa, ionas nach féidir ach le riarthóirí teachtaireachtaí a seoladh ar aghaidh go minic a roinnt",
+  "rule.viralAll": "D’athraigh {who} socruithe an ghrúpa, ionas gur féidir le gach ball teachtaireachtaí a seoladh ar aghaidh go minic a roinnt",
+  "rule.viralAllYou": "D’athraigh tú socruithe an ghrúpa, ionas gur féidir le gach ball teachtaireachtaí a seoladh ar aghaidh go minic a roinnt",
   "rule.tagsAllYou": "D’athraigh tú socruithe an ghrúpa, ionas gur féidir le gach ball a chlib baill féin a shocrú",
   "historyShared": "Roinn {who} teachtaireachtaí le déanaí le {names}",
   "historySharedYou": "Roinn tú teachtaireachtaí le déanaí le {names}",
   "historySharedWithYou": "Roinn {who} teachtaireachtaí le déanaí leat",
-  "family.started": "You now supervise {teen}’s account. Alerts about it come here. You can’t see their messages.", // en
-  "family.startedTeen": "{parent} now supervises your account. They can’t read your messages or see who you talk to. Settings → Family shows exactly what they can see.", // en
-  "family.changed": "You changed {teen}’s family settings", // en
-  "family.changedTeen": "{parent} changed your family settings. Settings → Family shows them.", // en
-  "family.inGroup_one": "{teen} is now in a group of {count} person", // en
-  "family.inGroup_other": "{teen} is now in a group of {count} people", // en
-  "family.inGroupTeen_one": "{parent} was told you’re now in a group of {count} person", // en
-  "family.inGroupTeen_other": "{parent} was told you’re now in a group of {count} people", // en
-  "family.leftGroup_one": "{teen} left a group of {count} person", // en
-  "family.leftGroup_other": "{teen} left a group of {count} people", // en
-  "family.leftGroupTeen_one": "{parent} was told you left a group of {count} person", // en
-  "family.leftGroupTeen_other": "{parent} was told you left a group of {count} people", // en
-  "family.removedGroup_one": "{teen} was removed from a group of {count} person", // en
-  "family.removedGroup_other": "{teen} was removed from a group of {count} people", // en
-  "family.removedGroupTeen_one": "{parent} was told you were removed from a group of {count} person", // en
-  "family.removedGroupTeen_other": "{parent} was told you were removed from a group of {count} people", // en
-  "family.groupSize": "A group {teen} is in has reached {size} people", // en
-  "family.groupSizeTeen": "{parent} was told a group you’re in has reached {size} people", // en
-  "family.request": "{teen} got a message request", // en
-  "family.requestTeen": "{parent} was told you got a message request", // en
-  "family.askMessage": "Someone new wants to message {teen}. Open Settings → Family to say yes or no.", // en
-  "family.askMessageTeen": "Someone new wants to message you. {parent} was asked to say yes or no first.", // en
-  "family.askGroup_one": "Someone wants to add {teen} to a group of {count} person. Open Settings → Family to say yes or no.", // en
-  "family.askGroup_other": "Someone wants to add {teen} to a group of {count} people. Open Settings → Family to say yes or no.", // en
-  "family.askGroupTeen_one": "Someone wants to add you to a group of {count} person. {parent} was asked to say yes or no first.", // en
-  "family.askGroupTeen_other": "Someone wants to add you to a group of {count} people. {parent} was asked to say yes or no first.", // en
-  "family.allowedMessage": "You said yes to a message request for {teen}. It’s theirs to accept or not.", // en
-  "family.allowedMessageTeen": "{parent} said yes to a message request. It’s in your message requests, for you to accept or not.", // en
-  "family.declinedMessage": "You said no to a message request for {teen}", // en
-  "family.declinedMessageTeen": "{parent} said no to a message request for you", // en
-  "family.allowedGroup": "You said yes to adding {teen} to a group", // en
-  "family.allowedGroupTeen": "{parent} said yes to adding you to a group", // en
-  "family.declinedGroup": "You said no to adding {teen} to a group", // en
-  "family.declinedGroupTeen": "{parent} said no to adding you to a group", // en
-  "family.endAsked": "{teen} asked to end supervision. It ends in 7 days, or now if you agree in Settings → Family.", // en
-  "family.endAskedTeen": "You asked to end supervision, and {parent} was told. It ends in 7 days, or sooner if they agree.", // en
-  "family.endKept": "{teen} chose to keep supervision", // en
-  "family.endKeptTeen": "You chose to keep supervision, and {parent} was told", // en
-  "family.ended": "Supervision of {teen}’s account has ended. Their settings are theirs to change again.", // en
-  "family.endedTeen": "Supervision by {parent} has ended. Your settings are yours to change again.", // en
+  "family.started": "Tá tú ag déanamh maoirseachta ar chuntas {teen} anois. Tagann rabhaidh faoi anseo. Ní féidir leat a gcuid teachtaireachtaí a fheiceáil.",
+  "family.startedTeen": "Tá {parent} ag déanamh maoirseachta ar do chuntas anois. Ní féidir leo do theachtaireachtaí a léamh ná a fheiceáil cé leis a bhfuil tú ag caint. Taispeánann Socruithe → Teaghlach go díreach cad is féidir leo a fheiceáil.",
+  "family.changed": "D’athraigh tú socruithe teaghlaigh {teen}",
+  "family.changedTeen": "D’athraigh {parent} do shocruithe teaghlaigh. Taispeánann Socruithe → Teaghlach iad.",
+  "family.inGroup_one": "Tá {teen} i ngrúpa de {count} duine anois",
+  "family.inGroup_other": "Tá {teen} i ngrúpa de {count} duine anois",
+  "family.inGroup_two": "Tá {teen} i ngrúpa de {count} dhuine anois",
+  "family.inGroup_few": "Tá {teen} i ngrúpa de {count} dhuine anois",
+  "family.inGroup_many": "Tá {teen} i ngrúpa de {count} nduine anois",
+  "family.inGroupTeen_one": "Cuireadh in iúl do {parent} go bhfuil tú i ngrúpa de {count} duine anois",
+  "family.inGroupTeen_other": "Cuireadh in iúl do {parent} go bhfuil tú i ngrúpa de {count} duine anois",
+  "family.inGroupTeen_two": "Cuireadh in iúl do {parent} go bhfuil tú i ngrúpa de {count} dhuine anois",
+  "family.inGroupTeen_few": "Cuireadh in iúl do {parent} go bhfuil tú i ngrúpa de {count} dhuine anois",
+  "family.inGroupTeen_many": "Cuireadh in iúl do {parent} go bhfuil tú i ngrúpa de {count} nduine anois",
+  "family.leftGroup_one": "D’fhág {teen} grúpa de {count} duine",
+  "family.leftGroup_other": "D’fhág {teen} grúpa de {count} duine",
+  "family.leftGroup_two": "D’fhág {teen} grúpa de {count} dhuine",
+  "family.leftGroup_few": "D’fhág {teen} grúpa de {count} dhuine",
+  "family.leftGroup_many": "D’fhág {teen} grúpa de {count} nduine",
+  "family.leftGroupTeen_one": "Cuireadh in iúl do {parent} gur fhág tú grúpa de {count} duine",
+  "family.leftGroupTeen_other": "Cuireadh in iúl do {parent} gur fhág tú grúpa de {count} duine",
+  "family.leftGroupTeen_two": "Cuireadh in iúl do {parent} gur fhág tú grúpa de {count} dhuine",
+  "family.leftGroupTeen_few": "Cuireadh in iúl do {parent} gur fhág tú grúpa de {count} dhuine",
+  "family.leftGroupTeen_many": "Cuireadh in iúl do {parent} gur fhág tú grúpa de {count} nduine",
+  "family.removedGroup_one": "Baineadh {teen} de ghrúpa de {count} duine",
+  "family.removedGroup_other": "Baineadh {teen} de ghrúpa de {count} duine",
+  "family.removedGroup_two": "Baineadh {teen} de ghrúpa de {count} dhuine",
+  "family.removedGroup_few": "Baineadh {teen} de ghrúpa de {count} dhuine",
+  "family.removedGroup_many": "Baineadh {teen} de ghrúpa de {count} nduine",
+  "family.removedGroupTeen_one": "Cuireadh in iúl do {parent} gur baineadh tú de ghrúpa de {count} duine",
+  "family.removedGroupTeen_other": "Cuireadh in iúl do {parent} gur baineadh tú de ghrúpa de {count} duine",
+  "family.removedGroupTeen_two": "Cuireadh in iúl do {parent} gur baineadh tú de ghrúpa de {count} dhuine",
+  "family.removedGroupTeen_few": "Cuireadh in iúl do {parent} gur baineadh tú de ghrúpa de {count} dhuine",
+  "family.removedGroupTeen_many": "Cuireadh in iúl do {parent} gur baineadh tú de ghrúpa de {count} nduine",
+  "family.groupSize": "Tá {size} duine sa ghrúpa a bhfuil {teen} ann anois",
+  "family.groupSizeTeen": "Cuireadh in iúl do {parent} go bhfuil {size} duine sa ghrúpa a bhfuil tú ann anois",
+  "family.request": "Fuair {teen} iarratas teachtaireachta",
+  "family.requestTeen": "Cuireadh in iúl do {parent} gur fhuair tú iarratas teachtaireachta",
+  "family.askMessage": "Tá duine nua ag iarraidh teachtaireacht a chur chuig {teen}. Oscail Socruithe → Teaghlach chun tá nó níl a rá.",
+  "family.askMessageTeen": "Tá duine nua ag iarraidh teachtaireacht a chur chugat. Iarradh ar {parent} tá nó níl a rá ar dtús.",
+  "family.askGroup_one": "Tá duine éigin ag iarraidh {teen} a chur le grúpa de {count} duine. Oscail Socruithe → Teaghlach chun tá nó níl a rá.",
+  "family.askGroup_other": "Tá duine éigin ag iarraidh {teen} a chur le grúpa de {count} duine. Oscail Socruithe → Teaghlach chun tá nó níl a rá.",
+  "family.askGroup_two": "Tá duine éigin ag iarraidh {teen} a chur le grúpa de {count} dhuine. Oscail Socruithe → Teaghlach chun tá nó níl a rá.",
+  "family.askGroup_few": "Tá duine éigin ag iarraidh {teen} a chur le grúpa de {count} dhuine. Oscail Socruithe → Teaghlach chun tá nó níl a rá.",
+  "family.askGroup_many": "Tá duine éigin ag iarraidh {teen} a chur le grúpa de {count} nduine. Oscail Socruithe → Teaghlach chun tá nó níl a rá.",
+  "family.askGroupTeen_one": "Tá duine éigin ag iarraidh tú a chur le grúpa de {count} duine. Iarradh ar {parent} tá nó níl a rá ar dtús.",
+  "family.askGroupTeen_other": "Tá duine éigin ag iarraidh tú a chur le grúpa de {count} duine. Iarradh ar {parent} tá nó níl a rá ar dtús.",
+  "family.askGroupTeen_two": "Tá duine éigin ag iarraidh tú a chur le grúpa de {count} dhuine. Iarradh ar {parent} tá nó níl a rá ar dtús.",
+  "family.askGroupTeen_few": "Tá duine éigin ag iarraidh tú a chur le grúpa de {count} dhuine. Iarradh ar {parent} tá nó níl a rá ar dtús.",
+  "family.askGroupTeen_many": "Tá duine éigin ag iarraidh tú a chur le grúpa de {count} nduine. Iarradh ar {parent} tá nó níl a rá ar dtús.",
+  "family.allowedMessage": "Dúirt tú tá le hiarratas teachtaireachta do {teen}. Is faoi féin atá sé glacadh leis nó gan glacadh leis.",
+  "family.allowedMessageTeen": "Dúirt {parent} tá le hiarratas teachtaireachta. Tá sé i do chuid iarratas teachtaireachta, agus is leatsa glacadh leis nó gan glacadh leis.",
+  "family.declinedMessage": "Dúirt tú níl le hiarratas teachtaireachta do {teen}",
+  "family.declinedMessageTeen": "Dúirt {parent} níl le hiarratas teachtaireachta duit",
+  "family.allowedGroup": "Dúirt tú tá le {teen} a chur le grúpa",
+  "family.allowedGroupTeen": "Dúirt {parent} tá le tú a chur le grúpa",
+  "family.declinedGroup": "Dúirt tú níl le {teen} a chur le grúpa",
+  "family.declinedGroupTeen": "Dúirt {parent} níl le tú a chur le grúpa",
+  "family.endAsked": "D’iarr {teen} deireadh a chur leis an maoirseacht. Críochnaíonn sé i gceann 7 lá, nó anois má aontaíonn tú i Socruithe → Teaghlach.",
+  "family.endAskedTeen": "D’iarr tú deireadh a chur leis an maoirseacht, agus cuireadh in iúl do {parent}. Críochnaíonn sé i gceann 7 lá, nó níos luaithe má aontaíonn siad.",
+  "family.endKept": "Roghnaigh {teen} an mhaoirseacht a choinneáil",
+  "family.endKeptTeen": "Roghnaigh tú an mhaoirseacht a choinneáil, agus cuireadh in iúl do {parent}",
+  "family.ended": "Tá deireadh leis an maoirseacht ar chuntas {teen}. Is faoin duine féin a socruithe a athrú arís.",
+  "family.endedTeen": "Tá deireadh leis an maoirseacht ag {parent}. Is fút féin do shocruithe a athrú arís.",
 };

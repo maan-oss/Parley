@@ -51,52 +51,52 @@ export const sw: Translation<typeof en> = {
   "rule.tagsAdmins": "{who} amebadilisha mipangilio ya kikundi hiki ili wasimamizi pekee waweke lebo za wanachama",
   "rule.tagsAdminsYou": "Umebadilisha mipangilio ya kikundi hiki ili wasimamizi pekee waweke lebo za wanachama",
   "rule.tagsAll": "{who} amebadilisha mipangilio ya kikundi hiki ili wanachama wote waweke lebo zao wenyewe",
-  "rule.viralAdmins": "{who} changed this group's settings to allow only admins to share messages forwarded many times", // en
-  "rule.viralAdminsYou": "You changed this group's settings to allow only admins to share messages forwarded many times", // en
-  "rule.viralAll": "{who} changed this group's settings to allow all members to share messages forwarded many times", // en
-  "rule.viralAllYou": "You changed this group's settings to allow all members to share messages forwarded many times", // en
+  "rule.viralAdmins": "{who} amebadilisha mipangilio ya kikundi hiki ili wasimamizi pekee waweze kushiriki ujumbe uliosambazwa mara nyingi",
+  "rule.viralAdminsYou": "Umebadilisha mipangilio ya kikundi hiki ili wasimamizi pekee waweze kushiriki ujumbe uliosambazwa mara nyingi",
+  "rule.viralAll": "{who} amebadilisha mipangilio ya kikundi hiki ili wanachama wote waweze kushiriki ujumbe uliosambazwa mara nyingi",
+  "rule.viralAllYou": "Umebadilisha mipangilio ya kikundi hiki ili wanachama wote waweze kushiriki ujumbe uliosambazwa mara nyingi",
   "rule.tagsAllYou": "Umebadilisha mipangilio ya kikundi hiki ili wanachama wote waweke lebo zao wenyewe",
   "historyShared": "{who} ameshiriki ujumbe wa hivi karibuni na {names}",
   "historySharedYou": "Umeshiriki ujumbe wa hivi karibuni na {names}",
   "historySharedWithYou": "{who} ameshiriki nawe ujumbe wa hivi karibuni",
-  "family.started": "You now supervise {teen}’s account. Alerts about it come here. You can’t see their messages.", // en
-  "family.startedTeen": "{parent} now supervises your account. They can’t read your messages or see who you talk to. Settings → Family shows exactly what they can see.", // en
-  "family.changed": "You changed {teen}’s family settings", // en
-  "family.changedTeen": "{parent} changed your family settings. Settings → Family shows them.", // en
-  "family.inGroup_one": "{teen} is now in a group of {count} person", // en
-  "family.inGroup_other": "{teen} is now in a group of {count} people", // en
-  "family.inGroupTeen_one": "{parent} was told you’re now in a group of {count} person", // en
-  "family.inGroupTeen_other": "{parent} was told you’re now in a group of {count} people", // en
-  "family.leftGroup_one": "{teen} left a group of {count} person", // en
-  "family.leftGroup_other": "{teen} left a group of {count} people", // en
-  "family.leftGroupTeen_one": "{parent} was told you left a group of {count} person", // en
-  "family.leftGroupTeen_other": "{parent} was told you left a group of {count} people", // en
-  "family.removedGroup_one": "{teen} was removed from a group of {count} person", // en
-  "family.removedGroup_other": "{teen} was removed from a group of {count} people", // en
-  "family.removedGroupTeen_one": "{parent} was told you were removed from a group of {count} person", // en
-  "family.removedGroupTeen_other": "{parent} was told you were removed from a group of {count} people", // en
-  "family.groupSize": "A group {teen} is in has reached {size} people", // en
-  "family.groupSizeTeen": "{parent} was told a group you’re in has reached {size} people", // en
-  "family.request": "{teen} got a message request", // en
-  "family.requestTeen": "{parent} was told you got a message request", // en
-  "family.askMessage": "Someone new wants to message {teen}. Open Settings → Family to say yes or no.", // en
-  "family.askMessageTeen": "Someone new wants to message you. {parent} was asked to say yes or no first.", // en
-  "family.askGroup_one": "Someone wants to add {teen} to a group of {count} person. Open Settings → Family to say yes or no.", // en
-  "family.askGroup_other": "Someone wants to add {teen} to a group of {count} people. Open Settings → Family to say yes or no.", // en
-  "family.askGroupTeen_one": "Someone wants to add you to a group of {count} person. {parent} was asked to say yes or no first.", // en
-  "family.askGroupTeen_other": "Someone wants to add you to a group of {count} people. {parent} was asked to say yes or no first.", // en
-  "family.allowedMessage": "You said yes to a message request for {teen}. It’s theirs to accept or not.", // en
-  "family.allowedMessageTeen": "{parent} said yes to a message request. It’s in your message requests, for you to accept or not.", // en
-  "family.declinedMessage": "You said no to a message request for {teen}", // en
-  "family.declinedMessageTeen": "{parent} said no to a message request for you", // en
-  "family.allowedGroup": "You said yes to adding {teen} to a group", // en
-  "family.allowedGroupTeen": "{parent} said yes to adding you to a group", // en
-  "family.declinedGroup": "You said no to adding {teen} to a group", // en
-  "family.declinedGroupTeen": "{parent} said no to adding you to a group", // en
-  "family.endAsked": "{teen} asked to end supervision. It ends in 7 days, or now if you agree in Settings → Family.", // en
-  "family.endAskedTeen": "You asked to end supervision, and {parent} was told. It ends in 7 days, or sooner if they agree.", // en
-  "family.endKept": "{teen} chose to keep supervision", // en
-  "family.endKeptTeen": "You chose to keep supervision, and {parent} was told", // en
-  "family.ended": "Supervision of {teen}’s account has ended. Their settings are theirs to change again.", // en
-  "family.endedTeen": "Supervision by {parent} has ended. Your settings are yours to change again.", // en
+  "family.started": "Sasa unasimamia akaunti ya {teen}. Arifa kuihusu zinakuja hapa. Huwezi kuona ujumbe wake.",
+  "family.startedTeen": "{parent} sasa anasimamia akaunti yako. Hawezi kusoma ujumbe wako wala kuona unayezungumza naye. Mipangilio → Familia inaonyesha hasa anachoweza kuona.",
+  "family.changed": "Umebadilisha mipangilio ya familia ya {teen}",
+  "family.changedTeen": "{parent} amebadilisha mipangilio yako ya familia. Mipangilio → Familia inaionyesha.",
+  "family.inGroup_one": "{teen} sasa yuko kwenye kikundi chenye mtu {count}",
+  "family.inGroup_other": "{teen} sasa yuko kwenye kikundi chenye watu {count}",
+  "family.inGroupTeen_one": "{parent} ameambiwa kuwa sasa uko kwenye kikundi chenye mtu {count}",
+  "family.inGroupTeen_other": "{parent} ameambiwa kuwa sasa uko kwenye kikundi chenye watu {count}",
+  "family.leftGroup_one": "{teen} ameondoka kwenye kikundi chenye mtu {count}",
+  "family.leftGroup_other": "{teen} ameondoka kwenye kikundi chenye watu {count}",
+  "family.leftGroupTeen_one": "{parent} ameambiwa kuwa umeondoka kwenye kikundi chenye mtu {count}",
+  "family.leftGroupTeen_other": "{parent} ameambiwa kuwa umeondoka kwenye kikundi chenye watu {count}",
+  "family.removedGroup_one": "{teen} ameondolewa kwenye kikundi chenye mtu {count}",
+  "family.removedGroup_other": "{teen} ameondolewa kwenye kikundi chenye watu {count}",
+  "family.removedGroupTeen_one": "{parent} ameambiwa kuwa umeondolewa kwenye kikundi chenye mtu {count}",
+  "family.removedGroupTeen_other": "{parent} ameambiwa kuwa umeondolewa kwenye kikundi chenye watu {count}",
+  "family.groupSize": "Kikundi alichomo {teen} kimefikia watu {size}",
+  "family.groupSizeTeen": "{parent} ameambiwa kuwa kikundi ulichomo kimefikia watu {size}",
+  "family.request": "{teen} amepata ombi la ujumbe",
+  "family.requestTeen": "{parent} ameambiwa kuwa umepata ombi la ujumbe",
+  "family.askMessage": "Mtu mpya anataka kumtumia {teen} ujumbe. Fungua Mipangilio → Familia ili ukubali au ukatae.",
+  "family.askMessageTeen": "Mtu mpya anataka kukutumia ujumbe. {parent} ameombwa akubali au akatae kwanza.",
+  "family.askGroup_one": "Mtu anataka kumwongeza {teen} kwenye kikundi chenye mtu {count}. Fungua Mipangilio → Familia ili ukubali au ukatae.",
+  "family.askGroup_other": "Mtu anataka kumwongeza {teen} kwenye kikundi chenye watu {count}. Fungua Mipangilio → Familia ili ukubali au ukatae.",
+  "family.askGroupTeen_one": "Mtu anataka kukuongeza kwenye kikundi chenye mtu {count}. {parent} ameombwa akubali au akatae kwanza.",
+  "family.askGroupTeen_other": "Mtu anataka kukuongeza kwenye kikundi chenye watu {count}. {parent} ameombwa akubali au akatae kwanza.",
+  "family.allowedMessage": "Umekubali ombi la ujumbe kwa {teen}. Ni juu yake kulikubali au kutolikubali.",
+  "family.allowedMessageTeen": "{parent} amekubali ombi la ujumbe. Liko kwenye maombi yako ya ujumbe, ni juu yako kulikubali au kutolikubali.",
+  "family.declinedMessage": "Umekataa ombi la ujumbe kwa {teen}",
+  "family.declinedMessageTeen": "{parent} amekataa ombi la ujumbe kwako",
+  "family.allowedGroup": "Umekubali {teen} aongezwe kwenye kikundi",
+  "family.allowedGroupTeen": "{parent} amekubali uongezwe kwenye kikundi",
+  "family.declinedGroup": "Umekataa {teen} aongezwe kwenye kikundi",
+  "family.declinedGroupTeen": "{parent} amekataa uongezwe kwenye kikundi",
+  "family.endAsked": "{teen} ameomba kukomesha usimamizi. Unaisha baada ya siku 7, au sasa ukikubali kwenye Mipangilio → Familia.",
+  "family.endAskedTeen": "Umeomba kukomesha usimamizi, na {parent} ameambiwa. Unaisha baada ya siku 7, au mapema akikubali.",
+  "family.endKept": "{teen} amechagua kuendelea na usimamizi",
+  "family.endKeptTeen": "Umechagua kuendelea na usimamizi, na {parent} ameambiwa",
+  "family.ended": "Usimamizi wa akaunti ya {teen} umeisha. Mipangilio yake ni yake kubadilisha tena.",
+  "family.endedTeen": "Usimamizi wa {parent} umeisha. Mipangilio yako ni yako kubadilisha tena.",
 };

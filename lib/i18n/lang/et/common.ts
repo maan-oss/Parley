@@ -71,7 +71,7 @@ export const et: Translation<typeof en> = {
   "languageName.ja": "Jaapani",
   "languageName.kn": "Kannada", // en
   "languageName.kk": "Kasahhi",
-  "languageName.rw": "Kinyarwanda", // en
+  "languageName.rw": "Ruanda",
   "languageName.ko": "Korea",
   "languageName.ky": "Kirgiisi",
   "languageName.lo": "Laosi",

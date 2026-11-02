@@ -49,6 +49,8 @@ export const rw: Translation<typeof en> = {
   "meet.translateOff": "Guhindura ubutumwa ntibiratangira kuri iyi seriveri ya Parley.",
   "meet.translateLimit": "Wasabye guhindura inshuro nyinshi icyarimwe. Tegereza umunota umwe hanyuma ongere ugerageze.",
   "meet.translateTooLong": "Ubu butumwa ni burebure cyane ku buryo butahindurwa.",
+  "meet.translateUnknown": "Parley ntiyashoboye kumenya ururimi ubu butumwa buriho.",
+  "meet.translateNotHere": "Iki gikoresho ntikiragira ubushobozi bwo guhindura ururimi rw’ubu butumwa.",
   "network": "Habaye ikibazo. Reba interineti yawe, hanyuma ongere ugerageze.",
   "auth.nameMissing": "Ongeramo izina ryawe.",
   "auth.handleInvalid": "Amazina y’abakoresha agizwe n’inyuguti 3–24, imibare, utudomo cyangwa _.",
@@ -64,6 +66,18 @@ export const rw: Translation<typeof en> = {
   "auth.recoveryMismatch": "Iyo kode yo kugarura ntihuye n’iri zina ry’ukoresha.",
   "auth.botCheck": "Ntitwashoboye kwemeza ko uri umuntu. Kora isuzuma hanyuma ongere ugerageze.",
   "settings.languageUnavailable": "Ururimi rwo ntiruboneka.",
+  "settings.setByParent": "Umubyeyi wawe cyangwa umurezi wawe ni we wabishyizeho mu Muryango, ntibishobora guhindurwa hano.",
+  "family.meetOff": "Hura n’abantu byazimijwe kuri konti yawe mu Muryango.",
+  "family.channelsOff": "Imiyoboro yazimijwe kuri konti yawe mu Muryango.",
+  "family.teenCantSupervise": "Konti igenzurwa ntishobora kugenzura indi.",
+  "family.codeWrong": "Iyo kode si yo, cyangwa igihe cyayo kirarangiye. Saba indi nshya.",
+  "family.ownCode": "Iyo ni kode yawe bwite. Yishyire kuri telefoni y’umwangavu wawe.",
+  "family.alreadySupervised": "Konti yawe isanzwe iri mu muryango.",
+  "family.parentCantJoin": "Ugenzura konti, bityo iyawe ntishobora kugenzurwa.",
+  "family.tooManyTries": "Wagerageje inshuro nyinshi cyane. Tegereza iminota 15, hanyuma ugerageze.",
+  "family.gone": "Uyu murongo w’umuryango warahindutse. Ongera ufungure Umuryango urebe uko bimeze.",
+  "family.rulesUnavailable": "Ayo igenamiterere ntiyabashije kubikwa. Ongera ugerageze.",
+  "family.askGone": "Ubu busabe bwamaze gusubizwa, cyangwa itsinda cyangwa uwabusabye ntakiriho.",
   "chats.shortcutsFull": "Inzira z’ihuse zuzuye. Banza ukure imwe (ntarengwa {max}).",
   "pin.digits": "Koresha imibare 4 kugeza kuri 6.",
   "pin.mismatch": "PIN zombi ntizihuye. Ongera uhitemo PIN yawe.",
@@ -168,6 +182,9 @@ export const rw: Translation<typeof en> = {
   "schedule.badTime": "Hitamo igihe nibura cy’umunota umwe uturutse none, kandi kitarenze umwaka umwe.",
   "schedule.tooMany": "Ufite ubutumwa bwinshi bwateganyijwe. Banza wohereze cyangwa uhagarike bumwe.",
   "schedule.gone": "Ubwo butumwa bwateganyijwe bwamaze koherezwa cyangwa buhagarikwa.",
+  "schedule.statusBadTime": "Hitamo igihe kitari munsi y’umunota umwe uhereye ubu, kandi kitarenze iminsi 30.",
+  "schedule.statusTooMany": "Ufite amakuru menshi cyane ateganyijwe. Banza usangize cyangwa uhagarike amwe.",
+  "schedule.statusGone": "Ayo makuru ateganyijwe yamaze gusangizwa cyangwa guhagarikwa.",
   "chats.notMember": "Ntuli muri iki kiganiro.",
   "chats.blocked": "Ntushobora kohereza ubutumwa uyu muntu.",
   "chats.notInList": "Icyo kiganiro ntikiri ku rutonde rwawe.",
@@ -373,64 +390,47 @@ export const rw: Translation<typeof en> = {
   "channels.postNotFound": "Icyo cyashyizweho ntikikiri hano.",
   "e2e.directDevices": "Uyu muntu afite igikoresho gishya, bityo ubutumwa ntibwoherejwe. Gerageza kongera kububohereza.",
   "channels.editWindowClosed": "Icyashyizweho gishobora guhindurwa mu minsi 30 nyuma yo gushyirwaho.",
-  "channels.cannotPost": "Only the owner and admins can post in this channel.", // en
-  "channels.ownerOnly": "Only the channel’s owner can do that.", // en
-  "channels.adminOnly": "Only the channel’s owner and admins can do that.", // en
-  "channels.notYourPost": "Admins can only change or delete their own posts.", // en
-  "channels.adminNotFollower": "Only people who follow the channel can be made admins.", // en
-  "channels.adminsFull": "A channel can have at most {max} admins.", // en
-  "channels.pollInvalid": "That poll couldn’t be read. Make it again.", // en
-  "channels.pollQuestionRequired": "Ask a question for the poll.", // en
-  "channels.pollQuestionTooLong": "A poll question can be at most {max} characters.", // en
-  "channels.pollOptionTooLong": "A poll option can be at most {max} characters.", // en
-  "channels.pollOptions": "A poll needs {min} to {max} different options.", // en
-  "channels.notPoll": "That post doesn’t have a poll.", // en
-  "channels.pollClosed": "Voting on this poll has closed.", // en
-  "channels.voteInvalid": "Pick one of the poll’s options.", // en
-  "channels.commentsOff": "Comments are turned off in this channel.", // en
-  "channels.commentRequired": "Write a comment first.", // en
-  "channels.commentTooLong": "A comment can be at most {max} characters.", // en
-  "channels.commentNotFound": "That comment isn’t here any more.", // en
-  "channels.notYourComment": "You can only delete your own comments.", // en
-  "channels.reportOwn": "You can’t report your own comment.", // en
-  "channels.scheduleBadTime": "Pick a time at least a minute from now, and within a year.", // en
-  "channels.scheduleTooMany": "This channel already has {max} scheduled posts. Post or cancel some first.", // en
-  "channels.scheduleGone": "That post has already gone out or been cancelled.", // en
-  "channels.authorCannotPost": "It wasn’t posted: whoever scheduled it is no longer an admin of this channel.", // en
-  "channels.scheduleFailed": "It couldn’t be posted. Change its time or post it now to try again.", // en
-  "settings.setByParent": "Your parent or carer set this in Family, so it can’t be changed here.", // en
-  "family.meetOff": "Meet people is turned off for your account in Family.", // en
-  "family.channelsOff": "Channels are turned off for your account in Family.", // en
-  "family.teenCantSupervise": "A supervised account can’t supervise another one.", // en
-  "family.codeWrong": "That code isn’t right, or it has run out. Ask for a new one.", // en
-  "family.ownCode": "That’s your own code. Enter it on your teen’s phone.", // en
-  "family.alreadySupervised": "Your account is already in a family.", // en
-  "family.parentCantJoin": "You supervise an account, so yours can’t be supervised as well.", // en
-  "family.tooManyTries": "Too many tries. Wait 15 minutes, then try again.", // en
-  "family.gone": "This family link has changed. Open Family again to see where it stands.", // en
-  "family.rulesUnavailable": "Those settings couldn’t be saved. Try again.", // en
-  "family.askGone": "This request was already answered, or the group or the person who asked is gone.", // en
-  "meet.translateUnknown": "Parley couldn’t tell which language this message is in.", // en
-  "meet.translateNotHere": "This device can’t translate this message’s language yet.", // en
-  "business.off": "Turn on Business tools first, in Settings.", // en
-  "business.categoryUnavailable": "Pick one of the categories in the list.", // en
-  "business.textTooLong": "That’s longer than this field allows ({max} characters).", // en
-  "business.websiteInvalid": "That web address doesn’t look right. Write it like shop.example.com.", // en
-  "business.emailInvalid": "That email address doesn’t look right.", // en
-  "business.hoursInvalid": "Those opening hours couldn’t be saved. Check each day’s times.", // en
-  "business.itemName": "Give the item a name.", // en
-  "business.itemsFull": "A catalogue can hold {max} items. Remove one to add another.", // en
-  "business.priceInvalid": "Write the price as a number, like 250 or 99.50.", // en
-  "business.currencyUnavailable": "Pick one of the currencies in the list.", // en
-  "business.photosTooMany": "An item can have up to {max} photos.", // en
-  "business.photoMissing": "A photo didn’t finish uploading. Add it again.", // en
-  "business.linkInvalid": "That link doesn’t look right. Write it like shop.example.com/item.", // en
-  "business.itemGone": "That item isn’t in the catalogue any more.", // en
-  "business.notBusiness": "This account doesn’t have a business profile.", // en
-  "business.labelsTooMany": "You can have up to {max} labels.", // en
-  "business.labelUnavailable": "That label couldn’t be saved. Check its name.", // en
-  "business.quickRepliesInvalid": "Those quick replies couldn’t be saved. Each needs a shortcut of its own and some words.", // en
-  "schedule.statusBadTime": "Pick a time at least a minute from now, and within 30 days.", // en
-  "schedule.statusTooMany": "You have too many scheduled updates. Share or cancel some first.", // en
-  "schedule.statusGone": "That scheduled update has already been shared or cancelled.", // en
+  "channels.cannotPost": "Nyir’umuyoboro n’abayobozi gusa ni bo bashobora gushyiraho ibishya kuri uyu muyoboro.",
+  "channels.ownerOnly": "Nyir’umuyoboro wenyine ni we ubishobora.",
+  "channels.adminOnly": "Nyir’umuyoboro n’abayobozi gusa ni bo babishobora.",
+  "channels.notYourPost": "Abayobozi bashobora guhindura cyangwa gusiba ibyo bishyizeho gusa.",
+  "channels.adminNotFollower": "Abakurikira umuyoboro gusa ni bo bashobora kugirwa abayobozi.",
+  "channels.adminsFull": "Umuyoboro ushobora kugira abayobozi batarenze {max}.",
+  "channels.pollInvalid": "Ubwo bushakashatsi ntibwashoboye gusomwa. Ongera ubukore.",
+  "channels.pollQuestionRequired": "Andika ikibazo cy’ubushakashatsi.",
+  "channels.pollQuestionTooLong": "Ikibazo cy’ubushakashatsi gishobora kugira inyuguti zitarenze {max}.",
+  "channels.pollOptionTooLong": "Amahitamo y’ubushakashatsi ashobora kugira inyuguti zitarenze {max}.",
+  "channels.pollOptions": "Ubushakashatsi busaba amahitamo atandukanye uhereye kuri {min} kugeza kuri {max}.",
+  "channels.notPoll": "Icyo cyashyizweho nta bushakashatsi gifite.",
+  "channels.pollClosed": "Itora kuri ubu bushakashatsi ryarafunzwe.",
+  "channels.voteInvalid": "Hitamo rimwe mu mahitamo y’ubushakashatsi.",
+  "channels.commentsOff": "Ibitekerezo byazimijwe kuri uyu muyoboro.",
+  "channels.commentRequired": "Banza wandike igitekerezo.",
+  "channels.commentTooLong": "Igitekerezo gishobora kugira inyuguti zitarenze {max}.",
+  "channels.commentNotFound": "Icyo gitekerezo ntikiri hano ukundi.",
+  "channels.notYourComment": "Ushobora gusiba ibitekerezo byawe gusa.",
+  "channels.reportOwn": "Ntushobora gutanga raporo ku gitekerezo cyawe bwite.",
+  "channels.scheduleBadTime": "Hitamo igihe kitari munsi y’umunota umwe uhereye ubu, kandi kitarenze umwaka.",
+  "channels.scheduleTooMany": "Uyu muyoboro usanzwe ufite ibyashyizweho {max} biteganyijwe. Banza ushyireho cyangwa uhagarike bimwe.",
+  "channels.scheduleGone": "Icyo cyashyizweho cyamaze gusohoka cyangwa guhagarikwa.",
+  "channels.authorCannotPost": "Ntikyashyizweho: uwakiteganyije ntakiri umuyobozi w’uyu muyoboro.",
+  "channels.scheduleFailed": "Ntikyashobotse gushyirwaho. Hindura igihe cyacyo cyangwa ugishyireho ubu kugira ngo ugerageze.",
+  "business.off": "Banza ufungure Ibikoresho by’ubucuruzi muri Igenamiterere.",
+  "business.categoryUnavailable": "Hitamo rimwe mu byiciro biri ku rutonde.",
+  "business.textTooLong": "Ibyo birenze uburebure iki gice cyemera (inyuguti {max}).",
+  "business.websiteInvalid": "Iyo aderesi ya interineti ntisa neza. Yandike nka shop.example.com.",
+  "business.emailInvalid": "Iyo aderesi ya imeri ntisa neza.",
+  "business.hoursInvalid": "Ayo masaha yo gufungura ntiyabashije kubikwa. Reba amasaha ya buri munsi.",
+  "business.itemName": "Tanga izina ry’icyo gicuruzwa.",
+  "business.itemsFull": "Urutonde rw’ibicuruzwa rushobora kwakira ibicuruzwa {max}. Kuraho kimwe kugira ngo wongereho ikindi.",
+  "business.priceInvalid": "Andika igiciro nk’umubare, nka 250 cyangwa 99.50.",
+  "business.currencyUnavailable": "Hitamo rimwe mu mafaranga ari ku rutonde.",
+  "business.photosTooMany": "Igicuruzwa gishobora kugira amafoto agera kuri {max}.",
+  "business.photoMissing": "Ifoto imwe ntiyarangije kujyaho. Yongere.",
+  "business.linkInvalid": "Uwo murongo ntusa neza. Wandike nka shop.example.com/item.",
+  "business.itemGone": "Icyo gicuruzwa ntikiri ku rutonde ukundi.",
+  "business.notBusiness": "Iyi konti nta mwirondoro w’ubucuruzi ifite.",
+  "business.labelsTooMany": "Ushobora kugira ibirango bigera kuri {max}.",
+  "business.labelUnavailable": "Icyo kirango ntikibashije kubikwa. Reba izina ryacyo.",
+  "business.quickRepliesInvalid": "Ibyo bisubizo byihuse ntibyabashije kubikwa. Buri kimwe gikeneye inzira y’ihuse yacyo n’amagambo amwe.",
 };

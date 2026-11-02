@@ -416,6 +416,10 @@ export const af: Translation<typeof en> = {
   "chats.voiceTranscriptsOn": "Stemboodskappe kry ’n geskrewe weergawe, saam met hulle gestuur.",
   "chats.voiceTranscriptsOff": "Stemboodskappe word sonder ’n geskrewe weergawe gestuur.",
   "chats.voiceTranscriptsNote": "Chrome en Edge stuur die klank na hul spraakdiens. Ander blaaiers stuur geen teks nie.",
+  "chats.voiceTranscriptsNoteLocal": "U stemboodskappe word op hierdie toestel neergeskryf. Die opname verlaat dit nie.",
+  "chats.voiceTranscriptsNoteSoon": "Hierdie blaaier kan {language} op hierdie toestel neerskryf sodra dit dit afgelaai het, wat met u volgende stemboodskap begin. Tot dan hoor sy spraakdiens elke opname: Chrome stuur dit na Google, en Edge na Microsoft.",
+  "chats.voiceTranscriptsNoteService": "Om ’n stemboodskap neer te skryf, hoor hierdie blaaier se spraakdiens die opname: Chrome stuur dit na Google, en Edge na Microsoft.",
+  "chats.voiceTranscriptsNoteNone": "Hierdie blaaier kan nie stemboodskappe neerskryf nie, so hulle word sonder woorde gestuur.",
   "chats.linkPreviewsNote": "Parley se bediener haal elke skakel een keer om sy kaartjie te maak.",
   "chats.history": "Geskiedenis",
   "chats.clearAll": "Maak alle kletse leeg",
@@ -644,6 +648,30 @@ export const af: Translation<typeof en> = {
   "autoDownload.documentsSub": "Op hierdie toestel gehou, so hulle maak dadelik oop",
   "autoDownload.note": "U eie media word altyd gewys. Rekenaars tel altyd as Wi-Fi.",
   "autoDownload.sheetNote": "Wat gemerk is, word vanself op hierdie netwerk afgelaai. Alles anders wag vir ’n tik.",
+  "autoDownload.roaming": "Tydens swerf",
+  "autoDownload.roamingNote": "Wat aangevink is, word vanself afgelaai terwyl u foon swerf. Alles anders wag vir ’n tik.",
+  "autoDownload.roamingUnknown": "Wat aangevink is, word vanself afgelaai terwyl u foon swerf. Hierdie toestel kan nie sê wanneer dit swerf nie, so op mobiele data volg dit die mobiele-data-lys. Die Android-app kan dit sê.",
+  "autoDownload.strangers": "Van mense wat nie u kontakte is nie",
+  "autoDownload.strangersOn": "Net wanneer u tik",
+  "autoDownload.strangersOff": "Soos die lyste hierbo sê",
+  "autoDownload.strangersSwitch": "Net wanneer u tik, van mense wat nie u kontakte is nie",
+  "cleanup.title": "Verwyder ou media van hierdie toestel",
+  "cleanup.off": "Af",
+  "cleanup.30d": "Na 30 dae",
+  "cleanup.90d": "Na 90 dae",
+  "cleanup.1y": "Na 1 jaar",
+  "cleanup.offSub": "Media bly op hierdie toestel totdat u dit uitvee",
+  "cleanup.30dSub": "Vir ’n foon met min spasie",
+  "cleanup.90dSub": "Hou ongeveer die laaste drie maande",
+  "cleanup.1ySub": "Hou ongeveer die laaste jaar",
+  "cleanup.note": "Media wat hierdie toestel langer gehou het, word verwyder wanneer Parley oopmaak en een keer per dag. Gesterde boodskappe, u gestoorde lêers en kletstema-foto’s behou hulle s’n. Slegs die kopie op hierdie toestel word verwyder: die boodskap bly, en sy media word weer afgelaai wanneer u dit oopmaak.",
+  "cleanup.pending": "Loop wanneer Parley oopmaak, en daarna een keer per dag.",
+  "cleanup.last_one": "Laas gehardloop {when}: {count} lêer verwyder, {size} vrygemaak.",
+  "cleanup.last_other": "Laas gehardloop {when}: {count} lêers verwyder, {size} vrygemaak.",
+  "cleanup.lastNone": "Laas gehardloop {when}: niks was oud genoeg om te verwyder nie.",
+  "cleanup.done_one": "{count} ou lêer van hierdie toestel verwyder, {size} vrygemaak",
+  "cleanup.done_other": "{count} ou lêers van hierdie toestel verwyder, {size} vrygemaak",
+  "cleanup.doneNone": "Niks op hierdie toestel is nog oud genoeg om te verwyder nie",
   "quality.title": "Media-oplaaigehalte",
   "quality.row": "Foto’s en video’s",
   "quality.standard": "Standaardgehalte",
@@ -688,6 +716,40 @@ export const af: Translation<typeof en> = {
   "manage.chatEmpty": "Niks uit hierdie klets is op hierdie toestel nie",
   "manage.back": "Terug na Bestuur berging",
   "manage.file": "Lêer",
+  "manage.legendPhotos": "Foto’s",
+  "manage.legendVideos": "Video’s",
+  "manage.legendAudio": "Oudio",
+  "manage.legendDocuments": "Dokumente",
+  "manage.legendOtherMedia": "Ander media",
+  "manage.kindValue": "{kind} {size}", // en
+  "manage.barKinds": "Berging wat hierdie blaaier aan Parley gee. Media: {kinds}. Ander data: {other}. Vry: {free}.",
+  "manage.biggest": "Grootste lêers",
+  "manage.biggestSub": "Alles op hierdie toestel, grootste eerste, met sy klets en datum",
+  "manage.rowLabel": "{name}, {place}, {date}, {size}", // en
+  "manage.showMore_one": "Wys {count} meer",
+  "manage.showMore_other": "Wys {count} meer",
+  "manage.dupes": "Duplikate",
+  "manage.dupesChecking": "Soek na kopieë…",
+  "manage.dupesCheckingCount_one": "Vergelyk tans {count} lêer…",
+  "manage.dupesCheckingCount_other": "Vergelyk tans {count} lêers…",
+  "manage.dupesNone": "Geen gevind nie",
+  "manage.dupesFound_one": "{count} ekstra kopie · {size} om vry te maak",
+  "manage.dupesFound_other": "{count} ekstra kopieë · {size} om vry te maak",
+  "manage.dupesFree": "{size} om vry te maak",
+  "manage.dupesSub_one": "{count} ekstra kopie van ’n lêer wat hier gehou word",
+  "manage.dupesSub_other": "{count} ekstra kopieë van lêers wat hier gehou word",
+  "manage.dupesAll": "Hou een van elk",
+  "manage.dupesAllBody": "Een kopie van elke lêer bly op hierdie toestel. Die ander verdwyn: hul boodskappe bly, en word weer afgelaai wanneer u dit oopmaak.",
+  "manage.copies_one": "{count} kopie · {size}",
+  "manage.copies_other": "{count} kopieë · {size} elk",
+  "manage.frees": "Maak {size} vry",
+  "manage.keep": "Hou",
+  "manage.keepWhich": "Watter kopie om te hou",
+  "manage.keepThis": "Hou hierdie kopie: {name}, {place}, {date}",
+  "manage.keepOne": "Hou een, vee die res uit",
+  "manage.dupesEmptyTitle": "Geen duplikate op hierdie toestel nie",
+  "manage.dupesEmptyText": "Wanneer dieselfde lêer twee keer hier gehou word, in twee kletse gestuur is of weer gestuur is, verskyn dit hier.",
+  "manage.dupesNote": "Kopieë word gevind volgens wat daarin is, nie hul name nie, en slegs onder lêers wat geheel en al op hierdie toestel is. Die kopieë wat u uitvee, bly in hul kletse en word weer afgelaai wanneer u dit oopmaak.",
   "section.payments": "Betalings",
   "home.paymentsSub": "U UPI-ID vir betaalversoeke",
   "payments.yourId": "U UPI-ID",
@@ -742,17 +804,21 @@ export const af: Translation<typeof en> = {
   "security.notify": "Sekuriteitskennisgewings",
   "appearance.themeAuto": "Outomaties",
   "appearance.themeNote": "Outomaties volg u foon se lig- of donkerinstelling.",
-  "appearance.schedule": "On a schedule", // en
-  "appearance.scheduleSub": "Dark from {from} to {to}", // en
-  "appearance.scheduleOff": "Follows your phone", // en
-  "appearance.darkHours": "Dark between", // en
-  "appearance.darkFrom": "From", // en
+  "appearance.schedule": "Volgens skedule",
+  "appearance.scheduleSub": "Donker van {from} tot {to}",
+  "appearance.scheduleOff": "Volg u foon",
+  "appearance.darkHours": "Donker tussen",
+  "appearance.darkFrom": "Van",
   "appearance.darkTo": "To", // en
-  "appearance.black": "Pure black", // en
-  "appearance.blackSub": "True black at night, easier on OLED screens", // en
+  "appearance.black": "Suiwer swart",
+  "appearance.blackSub": "Ware swart snags, sagter op OLED-skerms",
   "security.notifyOn": "Kry ’n waarskuwing op u ander toestelle wanneer u rekening êrens nuut aanmeld.",
   "security.alertTitle": "Nuwe aanmelding by u rekening",
   "security.alertBody": "{device}. As dit nie u was nie, meld dit af in Instellings → Gekoppelde toestelle.",
+  "security.directoryTitle": "’n Sleutel wat u nie ken nie is vir u rekening gelys",
+  "security.directoryBody": "Parley se sleutelgids lys ’n sleutel vir u rekening wat nie een van u toestelle is nie. Gaan na Instellings → Gekoppelde toestelle en meld af by enige wat u nie herken nie.",
+  "security.directoryCheckTitle": "U rekening se sleutels kon nie bevestig word nie",
+  "security.directoryCheckBody": "Parley se sleutelgids het iets aan hierdie toestel gewys wat nie klop nie. Vergelyk veiligheidsnommers persoonlik voordat u iets privaats deel.",
   "strict.group": "Streng modus",
   "strict.title": "Streng modus",
   "strict.sub": "The tightest privacy and security, in one switch",
@@ -770,381 +836,315 @@ export const af: Translation<typeof en> = {
   "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address",
   "strict.lineLinks": "No link previews, so no page is opened for a link",
   "strict.lineAlerts": "Sekuriteitskennisgewings bly aan",
+  "strict.lineMedia": "Media van vreemdelinge wag totdat u dit tik",
   "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
   "strict.turnOn": "Skakel aan",
   "strict.turnedOn": "Streng modus is aan",
   "strict.turnedOff": "Streng modus is af. U instellings is terug soos hulle was.",
-  "security.directoryTitle": "A key you don’t know is listed for your account", // en
-  "security.directoryBody": "Parley’s key directory lists a key for your account that isn’t one of your devices. Check Settings → Linked devices and sign out any you don’t recognise.", // en
-  "security.directoryCheckTitle": "Your account’s keys couldn’t be confirmed", // en
-  "security.directoryCheckBody": "Parley’s key directory showed this device something that doesn’t add up. Compare safety numbers in person before you share anything private.", // en
-  "section.family": "Family", // en
-  "home.familySub": "Supervise a teen’s account, or join a family", // en
-  "home.familySupervising": "Supervising {name}", // en
-  "home.familySupervisingMany_one": "Supervising {count} account", // en
-  "home.familySupervisingMany_other": "Supervising {count} accounts", // en
-  "home.familySupervisedBy": "Supervised by {name}", // en
-  "home.familyWaiting": "Waiting for {name} to confirm", // en
-  "family.alertTitle": "Family", // en
-  "family.intro.title": "Family supervision", // en
-  "family.intro.text": "A parent or carer can choose who reaches a teen on Parley. Messages stay end-to-end encrypted: nobody in the family can read them, and neither can Parley.", // en
-  "family.start.group": "Get started", // en
-  "family.start.supervise": "Supervise a teen’s account", // en
-  "family.start.superviseSub": "Show a code for your teen to enter on their phone", // en
-  "family.start.join": "Join a family", // en
-  "family.start.joinSub": "Enter the code from your parent or carer", // en
-  "family.sees.title": "What a parent sees", // en
-  "family.sees.groups": "When the teen joins or leaves a group, and how many people are in it", // en
-  "family.sees.size": "When a group the teen is in reaches 30, 100 or 250 people", // en
-  "family.sees.requests": "When the teen gets a message request, but not who it’s from", // en
-  "family.sees.approve": "Who wants to message the teen or add them to a group, if the parent chose to say yes or no to those", // en
-  "family.never.title": "What a parent never sees", // en
-  "family.never.messages": "Messages, photos, voice notes, calls or status updates", // en
-  "family.never.who": "Who the teen talks to", // en
-  "family.never.groups": "Group names, or who is in them", // en
-  "family.never.note": "Parley can’t read messages either: they’re end-to-end encrypted. Every alert the parent gets also shows to the teen, in their chat with each other.", // en
-  "family.code.title": "Supervise a teen’s account", // en
-  "family.code.making": "Making a code…", // en
-  "family.code.label": "Family code {digits}", // en
-  "family.code.qr": "QR code for joining {name}’s family", // en
-  "family.code.orType": "Or type this code on their phone", // en
-  "family.code.until": "Works until {time}", // en
-  "family.code.step1": "On your teen’s phone, open Parley and go to Settings → Family.", // en
-  "family.code.step2": "Tap Join a family, then scan this code or type the six digits.", // en
-  "family.code.step3": "They see your name and exactly what you can see, and say yes. Then you confirm here.", // en
-  "family.code.expiredTitle": "This code has run out", // en
-  "family.code.expiredText": "Codes work for 15 minutes. Make a new one when your teen is ready.", // en
-  "family.code.new": "New code", // en
-  "family.code.failed": "Couldn’t make a code", // en
-  "family.confirm.title": "{name} entered your code", // en
-  "family.confirm.text": "Confirm only if this is your teen’s account. Next you choose who can reach them.", // en
-  "family.confirm.yes": "Confirm", // en
-  "family.confirm.no": "Not my teen", // en
-  "family.confirm.done": "You now supervise {name}’s account", // en
-  "family.confirm.declined": "Done. {name} isn’t linked to you.", // en
-  "family.join.title": "Join a family", // en
-  "family.join.enter": "Enter the six-digit code from your parent or carer.", // en
-  "family.join.codeLabel": "Family code", // en
-  "family.join.continue": "Continue", // en
-  "family.join.scan": "Scan their code", // en
-  "family.join.type": "Type the code instead", // en
-  "family.join.pointCamera": "Point your camera at the code on their phone", // en
-  "family.join.who": "{name} will supervise your account", // en
-  "family.join.can": "{name} will be able to", // en
-  "family.join.canRules": "Choose who can message you and who can add you to groups", // en
-  "family.join.canApps": "Turn channels and Meet people on or off, and set quiet hours", // en
-  "family.join.canAlerts": "Get the alerts below. You’ll see each one too.", // en
-  "family.join.cant": "{name} won’t be able to read your messages or see who you talk to.", // en
-  "family.join.leave": "You can ask to end it at any time. It ends 7 days later, or sooner if {name} agrees.", // en
-  "family.join.yes": "Join", // en
-  "family.join.joining": "Joining…", // en
-  "family.join.sent": "Now {name} confirms on their phone", // en
-  "family.join.back": "Use another code", // en
-  "family.pending.title": "Waiting for {name}", // en
-  "family.pending.text": "{name} confirms on their phone. Nothing changes until they do.", // en
-  "family.pending.cancel": "Cancel", // en
-  "family.pending.cancelled": "Cancelled. You’re not in a family.", // en
-  "family.teen.title": "Your account is supervised by {name}", // en
-  "family.teen.since": "Since {date}", // en
-  "family.teen.setTitle": "What {name} has set", // en
-  "family.teen.messages": "Who can message you", // en
-  "family.teen.groups": "Who can add you to groups", // en
-  "family.teen.channels": "Channels", // en
-  "family.teen.meet": "Meet people", // en
-  "family.teen.profile": "Who sees your status, photo, about and last seen", // en
-  "family.teen.quiet": "Quiet hours", // en
-  "family.teen.media": "Media from people who aren’t your contacts", // en
-  "family.teen.mediaValue": "Waits for you to tap it", // en
-  "family.teen.lockedNote": "These stay as {name} set them while you’re supervised. Ask them if you’d like one changed.", // en
-  "family.teen.messagesContacts": "Your contacts", // en
-  "family.teen.messagesApprove": "Your contacts, and people {name} says yes to", // en
-  "family.teen.groupsContacts": "Your contacts", // en
-  "family.teen.groupsApprove": "Only with {name}’s yes", // en
-  "family.teen.groupsNobody": "Nobody. Invite links still work.", // en
-  "family.teen.profileContacts": "Your contacts", // en
-  "family.teen.profileNobody": "Nobody", // en
-  "family.teen.sees.title": "What {name} sees", // en
-  "family.teen.sees.groups": "When you join or leave a group, and how many people are in it", // en
-  "family.teen.sees.size": "When a group you’re in reaches 30, 100 or 250 people", // en
-  "family.teen.sees.requests": "When you get a message request, but not who it’s from", // en
-  "family.teen.sees.approve": "Who wants to message you or add you to a group, so they can say yes or no", // en
-  "family.teen.never.title": "What {name} never sees", // en
-  "family.teen.never.messages": "Your messages, photos, voice notes, calls or status updates", // en
-  "family.teen.never.who": "Who you talk to", // en
-  "family.teen.never.groups": "Group names, or who is in them", // en
-  "family.teen.never.note": "Parley can’t read your messages either. Every alert {name} gets also shows to you, in your chat with them.", // en
-  "family.teen.askEnd": "Ask to end supervision", // en
-  "family.teen.askEndSub": "{name} is told. It ends after 7 days, or sooner if they agree.", // en
-  "family.teen.askEndTitle": "Ask to end supervision?", // en
-  "family.teen.askEndBody": "{name} will be told. Supervision ends on {date}, or sooner if they agree. You can change your mind until then.", // en
-  "family.teen.askEndAction": "Ask to end", // en
-  "family.teen.asked": "{name} was told", // en
-  "family.teen.ending": "Supervision ends on {date}", // en
-  "family.teen.endingSub": "Or sooner, if {name} agrees.", // en
-  "family.teen.keep": "Keep supervision", // en
-  "family.teen.kept": "Supervision stays on. {name} was told.", // en
+  "section.family": "Gesin",
+  "home.familySub": "Hou toesig oor ’n tiener se rekening, of sluit by ’n gesin aan",
+  "home.familySupervising": "Hou toesig oor {name}",
+  "home.familySupervisingMany_one": "Hou toesig oor {count} rekening",
+  "home.familySupervisingMany_other": "Hou toesig oor {count} rekeninge",
+  "home.familySupervisedBy": "Onder toesig van {name}",
+  "home.familyWaiting": "Wag vir {name} om te bevestig",
+  "family.alertTitle": "Gesin",
+  "family.intro.title": "Gesinstoesig",
+  "family.intro.text": "’n Ouer of versorger kan kies wie ’n tiener op Parley kan bereik. Boodskappe bly end-tot-end geënkripteer: niemand in die gesin kan dit lees nie, en Parley ook nie.",
+  "family.start.group": "Begin",
+  "family.start.supervise": "Hou toesig oor ’n tiener se rekening",
+  "family.start.superviseSub": "Wys ’n kode vir u tiener om op hul foon in te voer",
+  "family.start.join": "Sluit by ’n gesin aan",
+  "family.start.joinSub": "Voer die kode van u ouer of versorger in",
+  "family.sees.title": "Wat ’n ouer sien",
+  "family.sees.groups": "Wanneer die tiener by ’n groep aansluit of dit verlaat, en hoeveel mense daarin is",
+  "family.sees.size": "Wanneer ’n groep waarin die tiener is 30, 100 of 250 mense bereik",
+  "family.sees.requests": "Wanneer die tiener ’n boodskapversoek kry, maar nie van wie nie",
+  "family.sees.approve": "Wie die tiener wil boodskap of by ’n groep wil voeg, as die ouer gekies het om ja of nee daarop te sê",
+  "family.never.title": "Wat ’n ouer nooit sien nie",
+  "family.never.messages": "Boodskappe, foto’s, stemboodskappe, oproepe of statusopdaterings",
+  "family.never.who": "Met wie die tiener gesels",
+  "family.never.groups": "Groepname, of wie daarin is",
+  "family.never.note": "Parley kan ook nie boodskappe lees nie: hulle is end-tot-end geënkripteer. Elke waarskuwing wat die ouer kry, word ook aan die tiener gewys, in hul klets met mekaar.",
+  "family.code.title": "Hou toesig oor ’n tiener se rekening",
+  "family.code.making": "Maak tans ’n kode…",
+  "family.code.label": "Gesinskode {digits}",
+  "family.code.qr": "QR-kode om by {name} se gesin aan te sluit",
+  "family.code.orType": "Of tik hierdie kode op hul foon",
+  "family.code.until": "Werk tot {time}",
+  "family.code.step1": "Maak Parley op u tiener se foon oop en gaan na Instellings → Gesin.",
+  "family.code.step2": "Tik op Sluit by ’n gesin aan, skandeer dan hierdie kode of tik die ses syfers.",
+  "family.code.step3": "Hulle sien u naam en presies wat u kan sien, en sê ja. Dan bevestig u hier.",
+  "family.code.expiredTitle": "Hierdie kode het verval",
+  "family.code.expiredText": "Kodes werk 15 minute. Maak ’n nuwe een wanneer u tiener gereed is.",
+  "family.code.new": "Nuwe kode",
+  "family.code.failed": "Kon nie ’n kode maak nie",
+  "family.confirm.title": "{name} het u kode ingevoer",
+  "family.confirm.text": "Bevestig net as dit u tiener se rekening is. Daarna kies u wie hulle kan bereik.",
+  "family.confirm.yes": "Bevestig",
+  "family.confirm.no": "Nie my tiener nie",
+  "family.confirm.done": "U hou nou toesig oor {name} se rekening",
+  "family.confirm.declined": "Klaar. {name} is nie aan u gekoppel nie.",
+  "family.join.title": "Sluit by ’n gesin aan",
+  "family.join.enter": "Voer die sesyferkode van u ouer of versorger in.",
+  "family.join.codeLabel": "Gesinskode",
+  "family.join.continue": "Gaan voort",
+  "family.join.scan": "Skandeer hul kode",
+  "family.join.type": "Tik eerder die kode",
+  "family.join.pointCamera": "Rig u kamera op die kode op hul foon",
+  "family.join.who": "{name} sal toesig oor u rekening hou",
+  "family.join.can": "{name} sal kan",
+  "family.join.canRules": "Kies wie u kan boodskap en wie u by groepe kan voeg",
+  "family.join.canApps": "Skakel kanale en Ontmoet mense aan of af, en stel stil ure",
+  "family.join.canAlerts": "Kry die waarskuwings hieronder. U sien elkeen ook.",
+  "family.join.cant": "{name} sal nie u boodskappe kan lees of sien met wie u gesels nie.",
+  "family.join.leave": "U kan enige tyd vra dat dit eindig. Dit eindig 7 dae later, of vroeër as {name} instem.",
+  "family.join.yes": "Sluit aan",
+  "family.join.joining": "Sluit tans aan…",
+  "family.join.sent": "Nou bevestig {name} op hul foon",
+  "family.join.back": "Gebruik ’n ander kode",
+  "family.pending.title": "Wag vir {name}",
+  "family.pending.text": "{name} bevestig op hul foon. Niks verander totdat hulle dit doen nie.",
+  "family.pending.cancel": "Kanselleer",
+  "family.pending.cancelled": "Gekanselleer. U is nie in ’n gesin nie.",
+  "family.teen.title": "U rekening is onder toesig van {name}",
+  "family.teen.since": "Sedert {date}",
+  "family.teen.setTitle": "Wat {name} gestel het",
+  "family.teen.messages": "Wie u kan boodskap",
+  "family.teen.groups": "Wie u by groepe kan voeg",
+  "family.teen.channels": "Kanale",
+  "family.teen.meet": "Ontmoet mense",
+  "family.teen.profile": "Wie u status, foto, inligting en laas gesien sien",
+  "family.teen.quiet": "Stil ure",
+  "family.teen.media": "Media van mense wat nie u kontakte is nie",
+  "family.teen.mediaValue": "Wag totdat u dit tik",
+  "family.teen.lockedNote": "Dit bly soos {name} dit gestel het terwyl u onder toesig is. Vra hulle as u een veranderd wil hê.",
+  "family.teen.messagesContacts": "U kontakte",
+  "family.teen.messagesApprove": "U kontakte, en mense vir wie {name} ja sê",
+  "family.teen.groupsContacts": "U kontakte",
+  "family.teen.groupsApprove": "Net met {name} se ja",
+  "family.teen.groupsNobody": "Niemand nie. Uitnodigingskakels werk steeds.",
+  "family.teen.profileContacts": "U kontakte",
+  "family.teen.profileNobody": "Niemand",
+  "family.teen.sees.title": "Wat {name} sien",
+  "family.teen.sees.groups": "Wanneer u by ’n groep aansluit of dit verlaat, en hoeveel mense daarin is",
+  "family.teen.sees.size": "Wanneer ’n groep waarin u is 30, 100 of 250 mense bereik",
+  "family.teen.sees.requests": "Wanneer u ’n boodskapversoek kry, maar nie van wie nie",
+  "family.teen.sees.approve": "Wie u wil boodskap of by ’n groep wil voeg, sodat hulle ja of nee kan sê",
+  "family.teen.never.title": "Wat {name} nooit sien nie",
+  "family.teen.never.messages": "U boodskappe, foto’s, stemboodskappe, oproepe of statusopdaterings",
+  "family.teen.never.who": "Met wie u gesels",
+  "family.teen.never.groups": "Groepname, of wie daarin is",
+  "family.teen.never.note": "Parley kan ook nie u boodskappe lees nie. Elke waarskuwing wat {name} kry, word ook aan u gewys, in u klets met hulle.",
+  "family.teen.askEnd": "Vra dat toesig eindig",
+  "family.teen.askEndSub": "{name} word meegedeel. Dit eindig ná 7 dae, of vroeër as hulle instem.",
+  "family.teen.askEndTitle": "Vra dat toesig eindig?",
+  "family.teen.askEndBody": "{name} sal meegedeel word. Toesig eindig op {date}, of vroeër as hulle instem. U kan tot dan van gedagte verander.",
+  "family.teen.askEndAction": "Vra om te eindig",
+  "family.teen.asked": "{name} is meegedeel",
+  "family.teen.ending": "Toesig eindig op {date}",
+  "family.teen.endingSub": "Of vroeër, as {name} instem.",
+  "family.teen.keep": "Behou toesig",
+  "family.teen.kept": "Toesig bly aan. {name} is meegedeel.",
   "family.on": "On", // en
-  "family.off": "Off", // en
-  "family.quiet.span": "{from} to {to}", // en
-  "family.setBy": "Set by {name}", // en
-  "family.held": "{name} set this in Family. Ask them if you’d like it changed.", // en
-  "family.quietRow": "Quiet hours", // en
-  "family.quietRowSub": "{span}, set by {name}. Only {name}’s calls ring then.", // en
-  "family.parent.pick": "Whose account", // en
-  "family.parent.since": "Supervised since {date}", // en
-  "family.parent.reach": "Who can reach {name}", // en
-  "family.parent.messages": "Who can message {name}", // en
-  "family.parent.groups": "Who can add {name} to groups", // en
-  "family.parent.messagesContacts": "Contacts only", // en
-  "family.parent.messagesContactsSub": "People {name} doesn’t know can’t start a chat", // en
-  "family.parent.messagesApprove": "Contacts, and people you say yes to", // en
-  "family.parent.messagesApproveSub": "Someone new waits for your yes before {name} sees anything from them", // en
-  "family.parent.groupsContacts": "Contacts only", // en
-  "family.parent.groupsContactsSub": "Only people {name} knows can add them", // en
-  "family.parent.groupsApprove": "Ask me first", // en
-  "family.parent.groupsApproveSub": "Each time someone adds {name} to a group, you say yes or no", // en
-  "family.parent.groupsNobody": "Nobody", // en
-  "family.parent.groupsNobodySub": "{name} can still join with an invite link someone sends them", // en
-  "family.parent.use": "What {name} can use", // en
-  "family.parent.channels": "Channels", // en
-  "family.parent.channelsSub": "Following public channels", // en
-  "family.parent.meet": "Meet people", // en
-  "family.parent.meetSub": "Finding, and being found by, people they don’t know", // en
-  "family.parent.profile": "Who sees their status, photo, about and last seen", // en
-  "family.parent.profileContacts": "Contacts only", // en
-  "family.parent.profileContactsSub": "Anyone else sees only their name", // en
-  "family.parent.profileNobody": "Nobody", // en
-  "family.parent.profileNobodySub": "No one sees their status, photo, about or last seen", // en
-  "family.parent.profileGroup": "Profile", // en
-  "family.parent.quiet": "Quiet hours", // en
-  "family.parent.quietSub": "No alerts on {name}’s phone between these times. Your calls still ring.", // en
-  "family.parent.quietFrom": "From", // en
+  "family.off": "Af",
+  "family.quiet.span": "{from} tot {to}",
+  "family.setBy": "Gestel deur {name}",
+  "family.held": "{name} het dit in Gesin gestel. Vra hulle as u dit veranderd wil hê.",
+  "family.quietRow": "Stil ure",
+  "family.quietRowSub": "{span}, gestel deur {name}. Net {name} se oproepe lui dan.",
+  "family.parent.pick": "Wie se rekening",
+  "family.parent.since": "Onder toesig sedert {date}",
+  "family.parent.reach": "Wie {name} kan bereik",
+  "family.parent.messages": "Wie {name} kan boodskap",
+  "family.parent.groups": "Wie {name} by groepe kan voeg",
+  "family.parent.messagesContacts": "Net kontakte",
+  "family.parent.messagesContactsSub": "Mense wat {name} nie ken nie, kan nie ’n klets begin nie",
+  "family.parent.messagesApprove": "Kontakte, en mense vir wie u ja sê",
+  "family.parent.messagesApproveSub": "Iemand nuuts wag vir u ja voordat {name} enigiets van hulle sien",
+  "family.parent.groupsContacts": "Net kontakte",
+  "family.parent.groupsContactsSub": "Net mense wat {name} ken, kan hulle byvoeg",
+  "family.parent.groupsApprove": "Vra my eers",
+  "family.parent.groupsApproveSub": "Elke keer as iemand {name} by ’n groep voeg, sê u ja of nee",
+  "family.parent.groupsNobody": "Niemand",
+  "family.parent.groupsNobodySub": "{name} kan steeds aansluit met ’n uitnodigingskakel wat iemand vir hulle stuur",
+  "family.parent.use": "Wat {name} kan gebruik",
+  "family.parent.channels": "Kanale",
+  "family.parent.channelsSub": "Openbare kanale volg",
+  "family.parent.meet": "Ontmoet mense",
+  "family.parent.meetSub": "Mense wat hulle nie ken nie, vind en deur hulle gevind word",
+  "family.parent.profile": "Wie hul status, foto, inligting en laas gesien sien",
+  "family.parent.profileContacts": "Net kontakte",
+  "family.parent.profileContactsSub": "Almal anders sien net hul naam",
+  "family.parent.profileNobody": "Niemand",
+  "family.parent.profileNobodySub": "Niemand sien hul status, foto, inligting of laas gesien nie",
+  "family.parent.profileGroup": "Profiel",
+  "family.parent.quiet": "Stil ure",
+  "family.parent.quietSub": "Geen kennisgewings op {name} se foon tussen hierdie tye nie. U oproepe lui steeds.",
+  "family.parent.quietFrom": "Van",
   "family.parent.quietTo": "To", // en
-  "family.parent.quietNote": "On {name}’s own clock, wherever they are.", // en
-  "family.parent.media": "Media from people they don’t know", // en
-  "family.parent.mediaSub": "Photos, videos and files from people who aren’t {name}’s contacts wait for a tap. Always on.", // en
-  "family.parent.waiting": "Waiting for you", // en
-  "family.parent.askMessage": "Wants to message {name}", // en
-  "family.parent.askGroup_one": "Wants to add {name} to a group of {count} person", // en
-  "family.parent.askGroup_other": "Wants to add {name} to a group of {count} people", // en
-  "family.parent.askNote": "You see who is asking, so you can decide. You never see what they wrote.", // en
-  "family.parent.allow": "Say yes", // en
-  "family.parent.decline": "Say no", // en
-  "family.parent.allowLabel": "Say yes to {name}", // en
-  "family.parent.declineLabel": "Say no to {name}", // en
-  "family.parent.allowedMessage": "Done. {name} sees it in their message requests.", // en
-  "family.parent.allowedGroup": "Done. {name} is in the group now.", // en
-  "family.parent.declined": "Done. {name} won’t see it.", // en
-  "family.parent.endAsked": "{name} asked to end supervision", // en
-  "family.parent.endAskedSub": "It ends on {date}. You can agree and end it now.", // en
-  "family.parent.agree": "End it now", // en
-  "family.parent.end": "Stop supervising", // en
-  "family.parent.endTitle": "Stop supervising {name}?", // en
-  "family.parent.endBody": "Their settings stay as they are now, and become theirs to change. You’ll both be told.", // en
-  "family.parent.endAction": "Stop supervising", // en
-  "family.parent.ended": "You no longer supervise {name}’s account", // en
-  "family.parent.another": "Supervise another account", // en
-  "family.parent.anotherSub": "Each teen has their own settings", // en
-  "family.channelsOff.title": "Channels are off", // en
-  "family.channelsOff.text": "{name} turned off channels for your account in Family. You can ask them about it.", // en
-  "family.meetOff.title": "Meet people is off", // en
-  "family.meetOff.text": "{name} turned off Meet people for your account, so people you don’t know can’t find you here.", // en
-  "chats.voiceTranscriptsNoteLocal": "Your voice messages are written down on this device. The recording doesn’t leave it.", // en
-  "chats.voiceTranscriptsNoteSoon": "This browser can write {language} down on this device once it has downloaded it, which starts with your next voice message. Until then, its speech service hears each recording: Chrome sends it to Google, and Edge to Microsoft.", // en
-  "chats.voiceTranscriptsNoteService": "To write a voice message down, this browser’s speech service hears the recording: Chrome sends it to Google, and Edge to Microsoft.", // en
-  "chats.voiceTranscriptsNoteNone": "This browser can’t write voice messages down, so they’re sent without words.", // en
-  "section.business": "Business tools", // en
-  "home.businessSub": "Profile, hours, catalogue, labels", // en
-  "home.businessOn": "On · {category}", // en
-  "business.introTitle": "Parley for business", // en
-  "business.introBody": "Everything a small shop needs, free: a business profile, opening hours, greeting and away notes, quick replies, labels and a catalogue. No fees per message, no ads, and your chats stay end-to-end encrypted.", // en
-  "business.account": "Business account", // en
-  "business.accountOn": "Customers see your business profile and the Business mark", // en
-  "business.accountOff": "Turn on to use the tools below", // en
-  "business.turnedOn": "Business tools are on", // en
-  "business.turnedOff": "Business tools are off. Your profile is kept for when you turn them back on.", // en
-  "business.cantLoad": "Business tools didn’t load. Check your connection and try again.", // en
-  "business.profileTitle": "Business profile", // en
-  "business.profileNote": "Your business profile is public: anyone on Parley who can see you can read it, as they can your name and photo.", // en
-  "business.category": "Category", // en
-  "business.description": "Description", // en
-  "business.descriptionHint": "What you sell or do, in a line or two", // en
-  "business.address": "Address", // en
-  "business.addressHint": "Where customers can find you", // en
-  "business.website": "Website", // en
+  "family.parent.quietNote": "Op {name} se eie horlosie, waar hulle ook al is.",
+  "family.parent.media": "Media van mense wat hulle nie ken nie",
+  "family.parent.mediaSub": "Foto’s, video’s en lêers van mense wat nie {name} se kontakte is nie, wag vir ’n tik. Altyd aan.",
+  "family.parent.waiting": "Wag vir u",
+  "family.parent.askMessage": "Wil {name} boodskap",
+  "family.parent.askGroup_one": "Wil {name} by ’n groep van {count} persoon voeg",
+  "family.parent.askGroup_other": "Wil {name} by ’n groep van {count} mense voeg",
+  "family.parent.askNote": "U sien wie vra, sodat u kan besluit. U sien nooit wat hulle geskryf het nie.",
+  "family.parent.allow": "Sê ja",
+  "family.parent.decline": "Sê nee",
+  "family.parent.allowLabel": "Sê ja vir {name}",
+  "family.parent.declineLabel": "Sê nee vir {name}",
+  "family.parent.allowedMessage": "Klaar. {name} sien dit in hul boodskapversoeke.",
+  "family.parent.allowedGroup": "Klaar. {name} is nou in die groep.",
+  "family.parent.declined": "Klaar. {name} sal dit nie sien nie.",
+  "family.parent.endAsked": "{name} het gevra dat toesig eindig",
+  "family.parent.endAskedSub": "Dit eindig op {date}. U kan instem en dit nou beëindig.",
+  "family.parent.agree": "Beëindig dit nou",
+  "family.parent.end": "Hou op toesig hou",
+  "family.parent.endTitle": "Hou op toesig hou oor {name}?",
+  "family.parent.endBody": "Hul instellings bly soos hulle nou is, en word hulle s’n om te verander. U albei sal meegedeel word.",
+  "family.parent.endAction": "Hou op toesig hou",
+  "family.parent.ended": "U hou nie meer toesig oor {name} se rekening nie",
+  "family.parent.another": "Hou toesig oor nog ’n rekening",
+  "family.parent.anotherSub": "Elke tiener het sy eie instellings",
+  "family.channelsOff.title": "Kanale is af",
+  "family.channelsOff.text": "{name} het kanale vir u rekening in Gesin afgeskakel. U kan hulle daaroor vra.",
+  "family.meetOff.title": "Ontmoet mense is af",
+  "family.meetOff.text": "{name} het Ontmoet mense vir u rekening afgeskakel, so mense wat u nie ken nie kan u nie hier vind nie.",
+  "section.business": "Besigheidshulpmiddels",
+  "home.businessSub": "Profiel, ure, katalogus, etikette",
+  "home.businessOn": "Aan · {category}",
+  "business.introTitle": "Parley vir besigheid",
+  "business.introBody": "Als wat ’n klein winkel nodig het, gratis: ’n besigheidsprofiel, openingstye, groet- en afwesigheidsnotas, vinnige antwoorde, etikette en ’n katalogus. Geen fooie per boodskap nie, geen advertensies nie, en u kletse bly end-tot-end geënkripteer.",
+  "business.account": "Besigheidsrekening",
+  "business.accountOn": "Kliënte sien u besigheidsprofiel en die Besigheid-kenteken",
+  "business.accountOff": "Skakel aan om die hulpmiddels hieronder te gebruik",
+  "business.turnedOn": "Besigheidshulpmiddels is aan",
+  "business.turnedOff": "Besigheidshulpmiddels is af. U profiel word bewaar vir wanneer u hulle weer aanskakel.",
+  "business.cantLoad": "Besigheidshulpmiddels het nie gelaai nie. Gaan u verbinding na en probeer weer.",
+  "business.profileTitle": "Besigheidsprofiel",
+  "business.profileNote": "U besigheidsprofiel is openbaar: enigiemand op Parley wat u kan sien, kan dit lees, soos u naam en foto.",
+  "business.category": "Kategorie",
+  "business.description": "Beskrywing",
+  "business.descriptionHint": "Wat u verkoop of doen, in een of twee reëls",
+  "business.address": "Adres",
+  "business.addressHint": "Waar kliënte u kan vind",
+  "business.website": "Webwerf",
   "business.websiteHint": "shop.example.com", // en
-  "business.email": "Email", // en
+  "business.email": "E-pos",
   "business.emailHint": "orders@example.com", // en
-  "business.notSet": "Not set", // en
-  "business.saved": "Saved", // en
-  "business.hoursTitle": "Opening hours", // en
-  "business.hoursRow": "Hours", // en
-  "business.hoursNone": "Not set, so customers never see you as closed", // en
+  "business.notSet": "Nie gestel nie",
+  "business.saved": "Gestoor",
+  "business.hoursTitle": "Openingstye",
+  "business.hoursRow": "Ure",
+  "business.hoursNone": "Nie gestel nie, so kliënte sien u nooit as gesluit nie",
   "business.hoursSummary": "{state} · {when}", // en
-  "business.hoursSetHint": "While you’re closed, your away note shows by itself.", // en
-  "business.hoursZone": "Time zone", // en
-  "business.hoursZoneHint": "Your hours are kept in this time zone, so customers anywhere see when you’re open.", // en
-  "business.hoursOpen": "Opens", // en
-  "business.hoursClose": "Closes", // en
-  "business.hoursOpenOn": "Opens on {day}", // en
-  "business.hoursCloseOn": "Closes on {day}", // en
-  "business.hoursAllDay": "Open 24 hours", // en
-  "business.hoursClosed": "Closed", // en
-  "business.hoursDay": "Open on {day}", // en
-  "business.hoursPastMidnight": "Closes after midnight", // en
-  "business.hoursSaved": "Opening hours saved", // en
-  "business.hoursCleared": "Opening hours removed", // en
-  "business.hoursRemove": "Remove opening hours", // en
-  "business.hoursNoneOpen": "Open at least one day, or remove your opening hours.", // en
-  "business.notesTitle": "Messages to customers", // en
-  "business.notesNote": "These show in your customers’ own app. Nothing is sent as a message, so your chats stay end-to-end encrypted.", // en
-  "business.greeting": "Greeting", // en
-  "business.greetingSub": "Shows at the top of a new chat with you", // en
-  "business.greetingPlaceholder": "Hi! Thanks for getting in touch. How can we help?", // en
-  "business.away": "Away note", // en
-  "business.awaySub": "Shows above the message box while you’re closed", // en
-  "business.awayPlaceholder": "We’re closed right now. We’ll reply as soon as we open.", // en
-  "business.awayNow": "Away now", // en
-  "business.awayNowSub": "Show your away note now, whatever your hours say", // en
-  "business.awayNowNeedsNote": "Write an away note first, then turn on Away now.", // en
-  "business.toolsTitle": "Tools", // en
-  "business.quickReplies": "Quick replies", // en
-  "business.quickRepliesSub": "Type / in a chat to use one", // en
-  "business.labels": "Labels", // en
-  "business.labelsSub": "Sort your chats: New customer, Paid…", // en
-  "business.catalogue": "Catalogue", // en
-  "business.catalogueSub": "Show what you sell, and send it into any chat", // en
-  "business.preview": "See your profile as customers do", // en
-  "business.previewTitle": "Your business profile", // en
-  "business.free": "Free for every business. No fees per message, no paid badges, no ads.", // en
-  "business.category.shop": "Shop", // en
-  "business.category.food": "Food and drink", // en
-  "business.category.grocery": "Grocery", // en
-  "business.category.clothing": "Clothing and shoes", // en
-  "business.category.beauty": "Beauty, salon and spa", // en
-  "business.category.health": "Health and medical", // en
-  "business.category.education": "Education and tuition", // en
-  "business.category.professional": "Professional services", // en
-  "business.category.home": "Home services and repairs", // en
-  "business.category.auto": "Cars and bikes", // en
-  "business.category.travel": "Travel and hotels", // en
-  "business.category.events": "Events and photography", // en
-  "business.category.tech": "Phones, computers and electronics", // en
-  "business.category.other": "Other business", // en
-  "business.quick.title": "Quick replies", // en
-  "business.quick.empty": "No quick replies yet. Save the answers you give most, then type / in any chat to send one.", // en
-  "business.quick.add": "New quick reply", // en
-  "business.quick.edit": "Edit quick reply", // en
-  "business.quick.shortcut": "Shortcut", // en
-  "business.quick.shortcutHint": "Letters and numbers, no spaces", // en
-  "business.quick.text": "Reply", // en
-  "business.quick.delete": "Delete quick reply", // en
-  "business.quick.taken": "Another quick reply already has this shortcut.", // en
-  "business.quick.limit": "You can save up to {max} quick replies.", // en
-  "business.quick.defaultThanks": "Thank you for your order! We’ll let you know as soon as it’s ready.", // en
-  "business.quick.defaultShortcut": "thanks", // en
-  "business.quick.saved": "Quick reply saved", // en
-  "business.quick.deleted": "Quick reply deleted", // en
-  "business.labels.title": "Labels", // en
-  "business.labels.hint": "Put labels on chats from a chat’s menu or its info, then filter by them in Chats.", // en
-  "business.labels.add": "New label", // en
-  "business.labels.edit": "Edit label", // en
-  "business.labels.name": "Label name", // en
-  "business.labels.color": "Colour", // en
-  "business.labels.colorName": "Colour {n}", // en
-  "business.labels.delete": "Delete label", // en
-  "business.labels.deleteTitle": "Delete this label?", // en
-  "business.labels.deleteBody": "It comes off every chat it’s on. The chats stay as they are.", // en
-  "business.labels.chats_one": "{count} chat", // en
-  "business.labels.chats_other": "{count} chats", // en
-  "business.labels.limit": "You can have up to {max} labels.", // en
-  "business.labels.empty": "No labels yet.", // en
-  "business.labels.default.newCustomer": "New customer", // en
-  "business.labels.default.newOrder": "New order", // en
-  "business.labels.default.pendingPayment": "Pending payment", // en
-  "business.labels.default.paid": "Paid", // en
-  "business.labels.default.orderComplete": "Order complete", // en
-  "business.items.title": "Catalogue", // en
-  "business.items.empty": "Add what you sell: a photo, a name and a price. Customers see it on your profile, and you can send any item into a chat.", // en
-  "business.items.add": "Add item", // en
-  "business.items.edit": "Edit item", // en
-  "business.items.count": "{count} of {max}", // en
-  "business.items.photos": "Photos", // en
-  "business.items.addPhoto": "Add photo", // en
-  "business.items.removePhoto": "Remove photo", // en
-  "business.items.photosHint": "Up to {max} photos. The first one shows in your catalogue.", // en
-  "business.items.name": "Name", // en
-  "business.items.price": "Price", // en
-  "business.items.priceHint": "Leave empty to show no price", // en
-  "business.items.currency": "Currency", // en
-  "business.items.description": "Description", // en
-  "business.items.link": "Link", // en
-  "business.items.linkHint": "A web page for this item, if it has one", // en
-  "business.items.delete": "Remove from catalogue", // en
-  "business.items.deleteTitle": "Remove this item?", // en
-  "business.items.deleteBody": "It goes from your catalogue. Cards you’ve already sent stay in their chats.", // en
-  "business.items.saved": "Item saved", // en
-  "business.items.removed": "Item removed", // en
-  "business.items.uploading": "Adding photo…", // en
-  "business.items.full": "Your catalogue is full ({max} items). Remove one to add another.", // en
-  "business.items.photoFailed": "That photo couldn’t be added. Try another one.", // en
-  "autoDownload.roaming": "When roaming", // en
-  "autoDownload.roamingNote": "What’s ticked downloads by itself while your phone is roaming. Anything else waits for a tap.", // en
-  "autoDownload.roamingUnknown": "What’s ticked downloads by itself while your phone is roaming. This device can’t tell when it’s roaming, so on mobile data it follows the mobile data list. The Android app can tell.", // en
-  "autoDownload.strangers": "From people who aren’t your contacts", // en
-  "autoDownload.strangersOn": "Only when you tap", // en
-  "autoDownload.strangersOff": "As the lists above say", // en
-  "autoDownload.strangersSwitch": "Only when you tap, from people who aren’t your contacts", // en
-  "cleanup.title": "Remove old media from this device", // en
-  "cleanup.off": "Off", // en
-  "cleanup.30d": "After 30 days", // en
-  "cleanup.90d": "After 90 days", // en
-  "cleanup.1y": "After 1 year", // en
-  "cleanup.offSub": "Media stays on this device until you delete it", // en
-  "cleanup.30dSub": "For a phone that’s short on space", // en
-  "cleanup.90dSub": "Keeps about the last three months", // en
-  "cleanup.1ySub": "Keeps about the last year", // en
-  "cleanup.note": "Media this device has kept for longer goes, when Parley opens and once a day. Starred messages, your saved files and chat theme photos keep theirs. Only the copy on this device goes: the message stays, and its media downloads again when you open it.", // en
-  "cleanup.pending": "Runs when Parley opens, and once a day after that.", // en
-  "cleanup.last_one": "Last run {when}: removed {count} file, freeing {size}.", // en
-  "cleanup.last_other": "Last run {when}: removed {count} files, freeing {size}.", // en
-  "cleanup.lastNone": "Last run {when}: nothing was old enough to remove.", // en
-  "cleanup.done_one": "Removed {count} old file from this device, freeing {size}", // en
-  "cleanup.done_other": "Removed {count} old files from this device, freeing {size}", // en
-  "cleanup.doneNone": "Nothing on this device is old enough to remove yet", // en
-  "manage.legendPhotos": "Photos", // en
-  "manage.legendVideos": "Videos", // en
-  "manage.legendAudio": "Audio", // en
-  "manage.legendDocuments": "Documents", // en
-  "manage.legendOtherMedia": "Other media", // en
-  "manage.kindValue": "{kind} {size}", // en
-  "manage.barKinds": "Storage this browser gives Parley. Media: {kinds}. Other data: {other}. Free: {free}.", // en
-  "manage.biggest": "Biggest files", // en
-  "manage.biggestSub": "Everything on this device, largest first, with its chat and date", // en
-  "manage.rowLabel": "{name}, {place}, {date}, {size}", // en
-  "manage.showMore_one": "Show {count} more", // en
-  "manage.showMore_other": "Show {count} more", // en
-  "manage.dupes": "Duplicates", // en
-  "manage.dupesChecking": "Looking for copies…", // en
-  "manage.dupesCheckingCount_one": "Comparing {count} file…", // en
-  "manage.dupesCheckingCount_other": "Comparing {count} files…", // en
-  "manage.dupesNone": "None found", // en
-  "manage.dupesFound_one": "{count} extra copy · {size} to free", // en
-  "manage.dupesFound_other": "{count} extra copies · {size} to free", // en
-  "manage.dupesFree": "{size} to free", // en
-  "manage.dupesSub_one": "{count} extra copy of a file kept here", // en
-  "manage.dupesSub_other": "{count} extra copies of files kept here", // en
-  "manage.dupesAll": "Keep one of each", // en
-  "manage.dupesAllBody": "One copy of each file stays on this device. The others leave it: their messages stay, and download again when you open them.", // en
-  "manage.copies_one": "{count} copy · {size}", // en
-  "manage.copies_other": "{count} copies · {size} each", // en
-  "manage.frees": "Frees {size}", // en
-  "manage.keep": "Keep", // en
-  "manage.keepWhich": "Which copy to keep", // en
-  "manage.keepThis": "Keep this copy: {name}, {place}, {date}", // en
-  "manage.keepOne": "Keep one, delete the rest", // en
-  "manage.dupesEmptyTitle": "No duplicates on this device", // en
-  "manage.dupesEmptyText": "When the same file is kept here twice, sent in two chats or sent again, it shows here.", // en
-  "manage.dupesNote": "Copies are found by what’s in them, not their names, and only among files that are wholly on this device. The copies you delete stay in their chats and download again when you open them.", // en
-  "strict.lineMedia": "Media from strangers waits until you tap it", // en
+  "business.hoursSetHint": "Terwyl u gesluit is, wys u afwesigheidsnota vanself.",
+  "business.hoursZone": "Tydsone",
+  "business.hoursZoneHint": "U ure word in hierdie tydsone gehou, so kliënte oral sien wanneer u oop is.",
+  "business.hoursOpen": "Maak oop",
+  "business.hoursClose": "Sluit",
+  "business.hoursOpenOn": "Maak oop op {day}",
+  "business.hoursCloseOn": "Sluit op {day}",
+  "business.hoursAllDay": "24 uur oop",
+  "business.hoursClosed": "Gesluit",
+  "business.hoursDay": "Oop op {day}",
+  "business.hoursPastMidnight": "Sluit ná middernag",
+  "business.hoursSaved": "Openingstye gestoor",
+  "business.hoursCleared": "Openingstye verwyder",
+  "business.hoursRemove": "Verwyder openingstye",
+  "business.hoursNoneOpen": "Maak minstens een dag oop, of verwyder u openingstye.",
+  "business.notesTitle": "Boodskappe aan kliënte",
+  "business.notesNote": "Dit wys in u kliënte se eie app. Niks word as ’n boodskap gestuur nie, so u kletse bly end-tot-end geënkripteer.",
+  "business.greeting": "Groet",
+  "business.greetingSub": "Wys bo-aan ’n nuwe klets met u",
+  "business.greetingPlaceholder": "Hallo! Dankie dat u kontak gemaak het. Hoe kan ons help?",
+  "business.away": "Afwesigheidsnota",
+  "business.awaySub": "Wys bo die boodskapvak terwyl u gesluit is",
+  "business.awayPlaceholder": "Ons is nou gesluit. Ons antwoord sodra ons oopmaak.",
+  "business.awayNow": "Nou afwesig",
+  "business.awayNowSub": "Wys u afwesigheidsnota nou, wat u ure ook al sê",
+  "business.awayNowNeedsNote": "Skryf eers ’n afwesigheidsnota, skakel dan Nou afwesig aan.",
+  "business.toolsTitle": "Hulpmiddels",
+  "business.quickReplies": "Vinnige antwoorde",
+  "business.quickRepliesSub": "Tik / in ’n klets om een te gebruik",
+  "business.labels": "Etikette",
+  "business.labelsSub": "Sorteer u kletse: Nuwe kliënt, Betaal…",
+  "business.catalogue": "Katalogus",
+  "business.catalogueSub": "Wys wat u verkoop, en stuur dit in enige klets",
+  "business.preview": "Sien u profiel soos kliënte dit sien",
+  "business.previewTitle": "U besigheidsprofiel",
+  "business.free": "Gratis vir elke besigheid. Geen fooie per boodskap nie, geen betaalde kentekens nie, geen advertensies nie.",
+  "business.category.shop": "Winkel",
+  "business.category.food": "Kos en drank",
+  "business.category.grocery": "Kruideniersware",
+  "business.category.clothing": "Klere en skoene",
+  "business.category.beauty": "Skoonheid, haarsalon en spa",
+  "business.category.health": "Gesondheid en medies",
+  "business.category.education": "Onderwys en klasgeld",
+  "business.category.professional": "Professionele dienste",
+  "business.category.home": "Huisdienste en herstelwerk",
+  "business.category.auto": "Motors en fietse",
+  "business.category.travel": "Reis en hotelle",
+  "business.category.events": "Geleenthede en fotografie",
+  "business.category.tech": "Foons, rekenaars en elektronika",
+  "business.category.other": "Ander besigheid",
+  "business.quick.title": "Vinnige antwoorde",
+  "business.quick.empty": "Nog geen vinnige antwoorde nie. Stoor die antwoorde wat u die meeste gee, en tik dan / in enige klets om een te stuur.",
+  "business.quick.add": "Nuwe vinnige antwoord",
+  "business.quick.edit": "Wysig vinnige antwoord",
+  "business.quick.shortcut": "Kortpad",
+  "business.quick.shortcutHint": "Letters en syfers, geen spasies nie",
+  "business.quick.text": "Antwoord",
+  "business.quick.delete": "Vee vinnige antwoord uit",
+  "business.quick.taken": "’n Ander vinnige antwoord het reeds hierdie kortpad.",
+  "business.quick.limit": "U kan tot {max} vinnige antwoorde stoor.",
+  "business.quick.defaultThanks": "Dankie vir u bestelling! Ons sal u laat weet sodra dit gereed is.",
+  "business.quick.defaultShortcut": "dankie",
+  "business.quick.saved": "Vinnige antwoord gestoor",
+  "business.quick.deleted": "Vinnige antwoord uitgevee",
+  "business.labels.title": "Etikette",
+  "business.labels.hint": "Sit etikette op kletse vanaf ’n klets se kieslys of inligting, en filtreer dan daarvolgens in Kletse.",
+  "business.labels.add": "Nuwe etiket",
+  "business.labels.edit": "Wysig etiket",
+  "business.labels.name": "Etiketnaam",
+  "business.labels.color": "Kleur",
+  "business.labels.colorName": "Kleur {n}",
+  "business.labels.delete": "Vee etiket uit",
+  "business.labels.deleteTitle": "Vee hierdie etiket uit?",
+  "business.labels.deleteBody": "Dit kom van elke klets af waarop dit is. Die kletse bly soos hulle is.",
+  "business.labels.chats_one": "{count} klets",
+  "business.labels.chats_other": "{count} kletse",
+  "business.labels.limit": "U kan tot {max} etikette hê.",
+  "business.labels.empty": "Nog geen etikette nie.",
+  "business.labels.default.newCustomer": "Nuwe kliënt",
+  "business.labels.default.newOrder": "Nuwe bestelling",
+  "business.labels.default.pendingPayment": "Betaling hangende",
+  "business.labels.default.paid": "Betaal",
+  "business.labels.default.orderComplete": "Bestelling voltooi",
+  "business.items.title": "Katalogus",
+  "business.items.empty": "Voeg by wat u verkoop: ’n foto, ’n naam en ’n prys. Kliënte sien dit op u profiel, en u kan enige item in ’n klets stuur.",
+  "business.items.add": "Voeg item by",
+  "business.items.edit": "Wysig item",
+  "business.items.count": "{count} van {max}",
+  "business.items.photos": "Foto’s",
+  "business.items.addPhoto": "Voeg foto by",
+  "business.items.removePhoto": "Verwyder foto",
+  "business.items.photosHint": "Tot {max} foto’s. Die eerste een wys in u katalogus.",
+  "business.items.name": "Naam",
+  "business.items.price": "Prys",
+  "business.items.priceHint": "Los leeg om geen prys te wys nie",
+  "business.items.currency": "Geldeenheid",
+  "business.items.description": "Beskrywing",
+  "business.items.link": "Skakel",
+  "business.items.linkHint": "’n Webblad vir hierdie item, as dit een het",
+  "business.items.delete": "Verwyder uit katalogus",
+  "business.items.deleteTitle": "Verwyder hierdie item?",
+  "business.items.deleteBody": "Dit verdwyn uit u katalogus. Kaarte wat u reeds gestuur het, bly in hul kletse.",
+  "business.items.saved": "Item gestoor",
+  "business.items.removed": "Item verwyder",
+  "business.items.uploading": "Voeg tans foto by…",
+  "business.items.full": "U katalogus is vol ({max} items). Verwyder een om nog een by te voeg.",
+  "business.items.photoFailed": "Daardie foto kon nie bygevoeg word nie. Probeer ’n ander een.",
 };

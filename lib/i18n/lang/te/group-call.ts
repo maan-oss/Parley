@@ -46,10 +46,10 @@ export const te: Translation<typeof en> = {
   "voiceChat.ended": "వాయిస్ చాట్ ముగిసింది",
   "voiceChat.joined_one": "{count} వ్యక్తి చేరారు",
   "voiceChat.joined_other": "{count} మంది చేరారు",
+  "voiceChat.raiseHand": "చేయి ఎత్తండి",
+  "voiceChat.lowerHand": "చేయి దించండి",
+  "voiceChat.handUp": "చేయి ఎత్తారు",
+  "voiceChat.react": "ప్రతిస్పందించండి",
+  "voiceChat.reactWith": "{emoji}తో ప్రతిస్పందించండి",
   "voiceChat.noMic": "వాయిస్ చాట్‌లో చేరడానికి Parleyకి మీ మైక్రోఫోన్ అవసరం.",
-  "voiceChat.raiseHand": "Raise hand", // en
-  "voiceChat.lowerHand": "Lower hand", // en
-  "voiceChat.handUp": "Hand raised", // en
-  "voiceChat.react": "React", // en
-  "voiceChat.reactWith": "React with {emoji}", // en
 };

@@ -37,7 +37,7 @@ export const sq: Translation<typeof en> = {
   "size.megabytes": "{n} MB", // en
   "size.gigabytes": "{n} GB", // en
   "languageName.en": "Anglisht",
-  "languageName.hi": "Hindi", // en
+  "languageName.hi": "Hindisht",
   "languageName.es": "Spanjisht",
   "languageName.fr": "Frëngjisht",
   "languageName.pt": "Portugalisht (Brazil)",
@@ -62,14 +62,14 @@ export const sq: Translation<typeof en> = {
   "languageName.ka": "Gjeorgjisht",
   "languageName.de": "Gjermanisht",
   "languageName.el": "Greqisht",
-  "languageName.ha": "Hausa", // en
+  "languageName.ha": "Hausisht",
   "languageName.he": "Hebraisht",
   "languageName.hu": "Hungarisht",
   "languageName.id": "Indonezisht",
   "languageName.ga": "Irlandisht",
   "languageName.it": "Italisht",
   "languageName.ja": "Japonisht",
-  "languageName.kn": "Kannada", // en
+  "languageName.kn": "Kannadisht",
   "languageName.kk": "Kazakisht",
   "languageName.rw": "Kinjaruandisht",
   "languageName.ko": "Koreanisht",
@@ -96,14 +96,14 @@ export const sq: Translation<typeof en> = {
   "languageName.sw": "Suahilisht",
   "languageName.sv": "Suedisht",
   "languageName.ta": "Tamilisht",
-  "languageName.te": "Telugu", // en
+  "languageName.te": "Teluguisht",
   "languageName.th": "Tajlandisht",
   "languageName.tr": "Turqisht",
   "languageName.uk": "Ukrainisht",
-  "languageName.ur": "Urdu", // en
+  "languageName.ur": "Urduisht",
   "languageName.uz": "Uzbekisht",
   "languageName.vi": "Vietnamisht",
-  "languageName.zu": "Zulu", // en
+  "languageName.zu": "Zuluisht",
   "languageSearch": "Kërko gjuhët",
   "languageSuggested": "Të sugjeruara",
   "languageAll": "Të gjitha gjuhët",

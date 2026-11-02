@@ -159,24 +159,24 @@ export const ml: Translation<typeof en> = {
   "event.remind.formHint": "“പോകുന്നു” എന്ന് ഉത്തരം നൽകിയ എല്ലാവരെയും അപ്പോൾ ഓർമ്മപ്പെടുത്തും. ഓരോരുത്തർക്കും സ്വന്തം ഓർമ്മപ്പെടുത്തൽ മാറ്റാം.",
   "event.withGuests_one": "{name} +{count}", // en
   "event.withGuests_other": "{name} +{count}", // en
-  "event.repeat.weekly": "Every week", // en
-  "event.repeat.monthly": "Every month", // en
-  "event.repeat.none": "Doesn’t repeat", // en
-  "event.repeat.label": "Repeats", // en
-  "event.theirTime": "{time} in {place}, {name}’s time", // en
-  "event.yourZoneTime": "{time} in {place}, where you made it", // en
-  "event.guests_one": "Bringing {count} guest", // en
-  "event.guests_other": "Bringing {count} guests", // en
-  "event.guestLess": "One guest fewer", // en
-  "event.guestMore": "One more guest", // en
-  "event.joinCall": "Join call", // en
-  "event.details": "What’s it about? (optional)", // en
-  "event.ends": "Ends", // en
-  "event.endsBefore": "It has to end after it starts.", // en
-  "event.allowGuests": "Guests can bring someone", // en
-  "event.callLink": "Add a call link", // en
-  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
-  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.repeat.weekly": "എല്ലാ ആഴ്ചയും",
+  "event.repeat.monthly": "എല്ലാ മാസവും",
+  "event.repeat.none": "ആവർത്തിക്കില്ല",
+  "event.repeat.label": "ആവർത്തനം",
+  "event.theirTime": "{place}-ൽ {time}, {name} ന്റെ സമയം",
+  "event.yourZoneTime": "{place}-ൽ {time}, നിങ്ങൾ ഇത് ഉണ്ടാക്കിയ സ്ഥലത്തെ സമയം",
+  "event.guests_one": "{count} അതിഥിയോടൊപ്പം വരുന്നു",
+  "event.guests_other": "{count} അതിഥികളോടൊപ്പം വരുന്നു",
+  "event.guestLess": "ഒരു അതിഥിയെ കുറയ്ക്കുക",
+  "event.guestMore": "ഒരു അതിഥിയെ കൂടി ചേർക്കുക",
+  "event.joinCall": "കോളിൽ ചേരുക",
+  "event.details": "ഇത് എന്തിനെക്കുറിച്ചാണ്? (ഓപ്ഷണൽ)",
+  "event.ends": "അവസാനം",
+  "event.endsBefore": "അവസാനം തുടക്കത്തിന് ശേഷമായിരിക്കണം.",
+  "event.allowGuests": "അതിഥികൾക്ക് മറ്റൊരാളെ കൊണ്ടുവരാം",
+  "event.callLink": "കോൾ ലിങ്ക് ചേർക്കുക",
+  "event.callLinkNote": "ഇവന്റിൽ നിന്നുതന്നെ ഇതിനുള്ള Parley വീഡിയോ കോളിൽ ആളുകൾക്ക് ചേരാം.",
+  "event.callLinkFailed": "കോൾ ലിങ്ക് ഉണ്ടാക്കാനായില്ല. ഇവന്റ് അയച്ചില്ല.",
   "event.calendar.action": "കലണ്ടറിലേക്ക് ചേർക്കുക",
   "event.calendar.title": "കലണ്ടറിലേക്ക് ചേർക്കുക",
   "event.calendar.google": "Google കലണ്ടർ",
@@ -222,6 +222,21 @@ export const ml: Translation<typeof en> = {
   "voice.pause": "വോയ്സ് സന്ദേശം താൽക്കാലികമായി നിർത്തുക",
   "voice.yours": "നിങ്ങളുടെ വോയ്സ് സന്ദേശം",
   "voice.transcript": "ട്രാൻസ്ക്രിപ്റ്റ്",
+  "voice.transcribe": "ടെക്സ്റ്റാക്കി മാറ്റുക",
+  "voice.transcriptHere": "ട്രാൻസ്ക്രിപ്റ്റ്, ഈ ഉപകരണത്തിൽ തന്നെ ടെക്സ്റ്റാക്കി മാറ്റിയത്",
+  "voice.transcribing": "ടെക്സ്റ്റാക്കി മാറ്റുന്നു…",
+  "voice.transcribingPercent": "ടെക്സ്റ്റാക്കി മാറ്റുന്നു… {percent}",
+  "voice.gettingReady": "ഈ ഉപകരണത്തിൽ {language} തയ്യാറാക്കുന്നു…",
+  "voice.gettingReadyPhone": "ഈ ഫോണിൽ {language} തയ്യാറാക്കുന്നു…",
+  "voice.readyLater": "{language} ഈ ഫോണിലേക്ക് ഡൗൺലോഡ് ആകുന്നു. കുറച്ച് കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക.",
+  "voice.cantPhone": "ഈ ഫോണിന് ഇതുവരെ വോയ്സ് സന്ദേശങ്ങൾ ടെക്സ്റ്റാക്കി മാറ്റാനാകില്ല",
+  "voice.cantBrowser": "ഈ ബ്രൗസറിന് ഇതുവരെ വോയ്സ് സന്ദേശങ്ങൾ ടെക്സ്റ്റാക്കി മാറ്റാനാകില്ല",
+  "voice.cantLanguage": "ഈ ഉപകരണത്തിന് ഇതുവരെ {language} ടെക്സ്റ്റാക്കി മാറ്റാനാകില്ല",
+  "voice.cantLanguagePhone": "ഈ ഫോണിന് ഇതുവരെ {language} ടെക്സ്റ്റാക്കി മാറ്റാനാകില്ല",
+  "voice.noWords": "ഈ വോയ്സ് സന്ദേശത്തിൽ വാക്കുകളൊന്നും കേട്ടില്ല.",
+  "voice.tooLong": "ഈ വോയ്സ് സന്ദേശം ഈ ഫോണിൽ ടെക്സ്റ്റാക്കി മാറ്റാൻ കഴിയാത്തത്ര നീളമുള്ളതാണ്.",
+  "voice.needsMicrophone": "മൈക്രോഫോൺ അനുമതി ഉണ്ടെങ്കിൽ മാത്രമേ വോയ്സ് സന്ദേശങ്ങൾ ടെക്സ്റ്റാക്കി മാറ്റാൻ Android, Parley-യെ അനുവദിക്കൂ.",
+  "voice.transcribeFailed": "ഈ വോയ്സ് സന്ദേശം ടെക്സ്റ്റാക്കി മാറ്റാനായില്ല. അൽപ്പസമയം കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക.",
   "voice.theirs": "ഒരു വോയ്സ് സന്ദേശം",
   "voice.record": "വോയ്സ് സന്ദേശം റെക്കോർഡ് ചെയ്യുക",
   "voice.recording": "റെക്കോർഡ് ചെയ്യുന്നു…",
@@ -261,6 +276,8 @@ export const ml: Translation<typeof en> = {
   "videoNote.theirs": "ഒരു വീഡിയോ സന്ദേശം",
   "mention.message": "{name} ന് സന്ദേശം",
   "mention.everyone": "ഈ ഗ്രൂപ്പിലെ എല്ലാവരും",
+  "mention.tag_one": "ടാഗ് · {count} വ്യക്തി",
+  "mention.tag_other": "ടാഗ് · {count} പേർ",
   "mention.list": "ആരെയെങ്കിലും സൂചിപ്പിക്കുക",
   "composer.placeholder": "സന്ദേശം",
   "composer.editPlaceholder": "സന്ദേശം എഡിറ്റ് ചെയ്യുക",
@@ -464,6 +481,8 @@ export const ml: Translation<typeof en> = {
   "forward.manyNote": "ഒരുപാട് തവണ ഫോർവേഡ് ചെയ്തത്. കിംവദന്തികൾ പതുക്കെയാക്കാൻ, ഇത് ഒരു സമയം ഒരു ചാറ്റിലേക്ക് മാത്രമേ പോകൂ.",
   "forward.limitChats": "ഒരു സമയം പരമാവധി {count} ചാറ്റുകളിലേക്ക് ഫോർവേഡ് ചെയ്യാം",
   "forward.limitGroups": "ഫോർവേഡ് ചെയ്ത സന്ദേശം ഒരു സമയം ഒരു ഗ്രൂപ്പിലേക്ക് മാത്രമേ പോകൂ",
+  "forward.viralOff": "ഈ ഗ്രൂപ്പിൽ, പലതവണ ഫോർവേഡ് ചെയ്ത സന്ദേശങ്ങൾ അഡ്മിൻമാർക്ക് മാത്രമേ പങ്കിടാനാകൂ",
+  "forward.viralOffShort": "ഇത് ഇവിടെ അഡ്മിൻമാർക്ക് മാത്രമേ പങ്കിടാനാകൂ",
   "forward.noMatch": "“{query}” എന്നതുമായി ഒരു ചാറ്റും പൊരുത്തപ്പെടുന്നില്ല",
   "forward.noChats": "ഫോർവേഡ് ചെയ്യാൻ ഇതുവരെ ചാറ്റുകളൊന്നുമില്ല",
   "forward.doneChats_one": "{count} ചാറ്റിലേക്ക് ഫോർവേഡ് ചെയ്തു",
@@ -572,7 +591,7 @@ export const ml: Translation<typeof en> = {
   "pay.form.total": "ആകെ",
   "pay.form.amount": "തുക",
   "pay.form.limit": "ഓരോ പേയ്‌മെന്റിനും പരമാവധി {max}",
-  "pay.form.each_one": "{each} from {count} person", // en
+  "pay.form.each_one": "{count} വ്യക്തിയിൽ നിന്ന് {each}",
   "pay.form.each_other": "{count} പേരിൽ നിന്ന് ഓരോരുത്തരും {each}",
   "pay.form.eachWithYou_one": "ഓരോരുത്തരും {each}, നിങ്ങളോടൊപ്പം {count} ഭാഗമായി വിഭജിച്ചു",
   "pay.form.eachWithYou_other": "ഓരോരുത്തരും {each}, നിങ്ങളോടൊപ്പം {count} ഭാഗങ്ങളായി വിഭജിച്ചു",
@@ -707,7 +726,24 @@ export const ml: Translation<typeof en> = {
   "pdf.share": "പങ്കിടുക",
   "pdf.zoomIn": "സൂം ഇൻ",
   "pdf.zoomOut": "സൂം ഔട്ട്",
+  "pdf.copyText": "ടെക്സ്റ്റ് കോപ്പി ചെയ്യുക",
+  "pdf.textCopied": "ടെക്സ്റ്റ് കോപ്പി ചെയ്തു",
+  "pdf.copyFailed": "ടെക്സ്റ്റ് കോപ്പി ചെയ്യാനായില്ല",
   "pdf.label": "{name}, PDF", // en
+  "pdf.find.open": "ഡോക്യുമെന്റിൽ തിരയുക",
+  "pdf.find.label": "ഡോക്യുമെന്റിൽ തിരയുക",
+  "pdf.find.placeholder": "ഡോക്യുമെന്റിൽ തിരയുക",
+  "pdf.find.close": "തിരയൽ അടയ്ക്കുക",
+  "pdf.find.next": "അടുത്ത പൊരുത്തം",
+  "pdf.find.previous": "മുമ്പത്തെ പൊരുത്തം",
+  "pdf.find.count": "{n} / {count}",
+  "pdf.find.countMore": "{n} / {count}+",
+  "pdf.find.none": "പൊരുത്തങ്ങൾ ഇല്ല",
+  "pdf.find.searching": "തിരയുന്നു…",
+  "pdf.pages.show": "പേജുകൾ",
+  "pdf.pages.page": "പേജ് {n}",
+  "pdf.pages.hits_one": "പേജ് {n}, {count} പൊരുത്തം",
+  "pdf.pages.hits_other": "പേജ് {n}, {count} പൊരുത്തങ്ങൾ",
   "doc.viewerLabel": "{name}", // en
   "doc.noPreview": "ഇത്തരം ഫയൽ Parley-ക്ക് കാണിക്കാനാകില്ല. മറ്റൊരു ആപ്പിൽ തുറക്കുക, അല്ലെങ്കിൽ സേവ് ചെയ്യുക.",
   "doc.openElsewhere": "മറ്റൊരു ആപ്പിൽ തുറക്കുക",
@@ -715,8 +751,17 @@ export const ml: Translation<typeof en> = {
   "doc.cutShort": "നീളമുള്ള ഫയലിന്റെ തുടക്കം കാണിക്കുന്നു. മുഴുവൻ കാണാൻ സേവ് ചെയ്യുക.",
   "pinSheet.always": "ഞാൻ അൺപിൻ ചെയ്യുന്നതുവരെ",
   "pinned.noEnd": "ആരെങ്കിലും അൺപിൻ ചെയ്യുന്നതുവരെ",
-  "pinNotice": "{name} pinned a message", // en
-  "pinNoticeYou": "You pinned a message", // en
+  "linkCheck.title": "ആദ്യം ഈ ലിങ്ക് പരിശോധിക്കുക",
+  "linkCheck.lookalike": "ഇത് {brand} എന്ന പേര് ഉപയോഗിക്കുന്നു, പക്ഷേ {host}-ലേക്കാണ് പോകുന്നത്, അത് {brand} വെബ്സൈറ്റ് അല്ല. തട്ടിപ്പ് ലിങ്കുകൾ പലപ്പോഴും ബാങ്കിന്റെയോ ആപ്പിന്റെയോ പേര് കടമെടുക്കും.",
+  "linkCheck.letters": "ഇതിന്റെ വിലാസം നമ്മുടേതുപോലെ തോന്നിക്കുന്ന മറ്റൊരു ലിപിയിലെ അക്ഷരങ്ങൾ ഉപയോഗിക്കുന്നു. നിങ്ങൾക്ക് പരിചയമുള്ള വെബ്സൈറ്റാണെന്ന് തോന്നിപ്പിക്കാൻ ഉപയോഗിക്കുന്ന സാധാരണ തന്ത്രമാണിത്.",
+  "linkCheck.number": "ഇത് വെബ്സൈറ്റിന്റെ പേരിനു പകരം വെറുമൊരു നമ്പറിലേക്കാണ് പോകുന്നത്; യഥാർഥ ബാങ്കുകളും കടകളും ഇങ്ങനെ ചെയ്യാറില്ല.",
+  "linkCheck.short": "ഇത് ചുരുക്കിയ ലിങ്കാണ്, അതിനാൽ തുറക്കുന്നതുവരെ ഇത് എവിടേക്കാണ് പോകുന്നതെന്ന് കാണാനാകില്ല.",
+  "linkCheck.app": "ഇത് ഒരു ആപ്പ് ഫയൽ ഡൗൺലോഡ് ചെയ്യുന്നു. സന്ദേശത്തിൽ നിന്നുള്ള ഒരു ആപ്പിന് നിങ്ങളുടെ ഫോണിന്റെ നിയന്ത്രണം ഏറ്റെടുക്കാനാകും.",
+  "linkCheck.note": "Parley ലിങ്കുകൾ നിങ്ങളുടെ ഫോണിൽ തന്നെ പരിശോധിക്കുന്നു. ഈ ലിങ്കിനെക്കുറിച്ച് ഒന്നും എവിടേക്കും അയച്ചിട്ടില്ല.",
+  "linkCheck.open": "എന്തായാലും തുറക്കുക",
+  "linkCheck.cancel": "തുറക്കരുത്",
+  "pinNotice": "{name} ഒരു സന്ദേശം പിൻ ചെയ്തു",
+  "pinNoticeYou": "നിങ്ങൾ ഒരു സന്ദേശം പിൻ ചെയ്തു",
   "poll.ends": "വോട്ടിംഗ് അവസാനിക്കുന്നത്",
   "poll.end.never": "ഒരിക്കലുമില്ല",
   "poll.end.hour": "1 മണിക്കൂറിൽ",
@@ -725,84 +770,39 @@ export const ml: Translation<typeof en> = {
   "poll.end.week": "7 ദിവസത്തിൽ",
   "poll.endsAt": "{choice} · {when} അവസാനിക്കും",
   "poll.closed": "വോട്ടിംഗ് അവസാനിച്ചു",
-  "poll.closes": "Closes {when}", // en
-  "poll.quiz": "Quiz", // en
-  "poll.hiddenVoters": "Votes are anonymous", // en
-  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
-  "poll.viewResults": "View results", // en
-  "poll.addedBy": "added by {name}", // en
-  "poll.addYours": "Your option", // en
-  "poll.optionExists": "That option is already in the poll", // en
-  "poll.why": "Why:", // en
-  "poll.answerToSee": "Answer to see the results", // en
-  "poll.rightAnswer": "Right answer", // en
-  "poll.quizMode": "Quiz", // en
-  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
-  "poll.pickRight": "Mark {option} as the right answer", // en
-  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
-  "poll.explain": "Why it’s right (optional)", // en
-  "poll.hideVoters": "Hide who voted", // en
-  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
-  "poll.letAdd": "Let people add options", // en
+  "poll.closes": "{when} അവസാനിക്കും",
+  "poll.quiz": "ക്വിസ്",
+  "poll.hiddenVoters": "വോട്ടുകൾ അജ്ഞാതമാണ്",
+  "poll.hiddenNote": "ആരൊക്കെ വോട്ട് ചെയ്തെന്ന് ഈ പോൾ കാണിക്കില്ല, ഇത് ഉണ്ടാക്കിയ ആൾക്ക് പോലും.",
+  "poll.viewResults": "ഫലങ്ങൾ കാണുക",
+  "poll.addedBy": "{name} ചേർത്തത്",
+  "poll.addYours": "നിങ്ങളുടെ ഓപ്ഷൻ",
+  "poll.optionExists": "ആ ഓപ്ഷൻ ഇതിനകം പോളിൽ ഉണ്ട്",
+  "poll.why": "എന്തുകൊണ്ട്:",
+  "poll.answerToSee": "ഫലങ്ങൾ കാണാൻ ഉത്തരം നൽകുക",
+  "poll.rightAnswer": "ശരിയായ ഉത്തരം",
+  "poll.quizMode": "ക്വിസ്",
+  "poll.quizModeNote": "ശരിയായ ഉത്തരം തിരഞ്ഞെടുക്കുക. ഉത്തരം നൽകിയ ശേഷം ആളുകൾക്ക് അത് കാണാം, അവർക്ക് ഉത്തരം മാറ്റാനാകില്ല.",
+  "poll.pickRight": "{option} ശരിയായ ഉത്തരമായി അടയാളപ്പെടുത്തുക",
+  "poll.pickRightFirst": "ശരിയായ ഉത്തരത്തിന് അടുത്തുള്ള വൃത്തത്തിൽ ടാപ്പ് ചെയ്യുക",
+  "poll.explain": "എന്തുകൊണ്ട് ശരിയാണ് (ഓപ്ഷണൽ)",
+  "poll.hideVoters": "ആരൊക്കെ വോട്ട് ചെയ്തെന്ന് മറയ്ക്കുക",
+  "poll.hideVotersNote": "ഓരോ ഓപ്ഷനും എത്ര പേർ വോട്ട് ചെയ്തെന്ന് എല്ലാവർക്കും കാണാം, പക്ഷേ ആരൊക്കെയെന്ന് കാണില്ല.",
+  "poll.letAdd": "ഓപ്ഷനുകൾ ചേർക്കാൻ ആളുകളെ അനുവദിക്കുക",
   "keyChanged": "{name} ന്റെ സുരക്ഷാ നമ്പർ മാറി. പരിശോധിക്കാൻ ടാപ്പ് ചെയ്യുക.",
-  "pdf.copyText": "Copy text", // en
-  "pdf.textCopied": "Text copied", // en
-  "pdf.copyFailed": "Couldn’t copy the text", // en
-  "pdf.find.open": "Find in document", // en
-  "pdf.find.label": "Find in document", // en
-  "pdf.find.placeholder": "Find in document", // en
-  "pdf.find.close": "Close find", // en
-  "pdf.find.next": "Next match", // en
-  "pdf.find.previous": "Previous match", // en
-  "pdf.find.count": "{n} of {count}", // en
-  "pdf.find.countMore": "{n} of {count}+", // en
-  "pdf.find.none": "No matches", // en
-  "pdf.find.searching": "Searching…", // en
-  "pdf.pages.show": "Pages", // en
-  "pdf.pages.page": "Page {n}", // en
-  "pdf.pages.hits_one": "Page {n}, {count} match", // en
-  "pdf.pages.hits_other": "Page {n}, {count} matches", // en
-  "linkCheck.title": "Check this link first", // en
-  "linkCheck.lookalike": "It uses {brand}’s name, but it goes to {host}, which isn’t a {brand} website. Scam links often borrow a bank’s or an app’s name.", // en
-  "linkCheck.letters": "Its address uses letters from another alphabet that look like ours. It’s a common trick to pass for a website you know.", // en
-  "linkCheck.number": "It goes to a bare number instead of a website’s name, which real banks and shops don’t use.", // en
-  "linkCheck.short": "It’s a shortened link, so you can’t see where it goes until it opens.", // en
-  "linkCheck.app": "It downloads an app file. An app from a message can take over your phone.", // en
-  "linkCheck.note": "Parley checks links on your phone. Nothing about this link was sent anywhere.", // en
-  "linkCheck.open": "Open anyway", // en
-  "linkCheck.cancel": "Don’t open", // en
-  "mention.tag_one": "Tag · {count} person", // en
-  "mention.tag_other": "Tag · {count} people", // en
-  "voice.transcribe": "Transcribe", // en
-  "voice.transcriptHere": "Transcript, written down on this device", // en
-  "voice.transcribing": "Writing it down…", // en
-  "voice.transcribingPercent": "Writing it down… {percent}", // en
-  "voice.gettingReady": "Getting {language} ready on this device…", // en
-  "voice.gettingReadyPhone": "Getting {language} ready on this phone…", // en
-  "voice.readyLater": "{language} is downloading to this phone. Try again in a little while.", // en
-  "voice.cantPhone": "This phone can’t write down voice messages yet", // en
-  "voice.cantBrowser": "This browser can’t write down voice messages yet", // en
-  "voice.cantLanguage": "This device can’t write down {language} yet", // en
-  "voice.cantLanguagePhone": "This phone can’t write down {language} yet", // en
-  "voice.noWords": "No words were heard in this voice message.", // en
-  "voice.tooLong": "This voice message is too long to write down on this phone.", // en
-  "voice.needsMicrophone": "Android lets Parley write down voice messages only with the microphone permission.", // en
-  "voice.transcribeFailed": "This voice message couldn’t be written down. Try again in a moment.", // en
-  "forward.viralOff": "In this group, only admins can share messages forwarded many times", // en
-  "forward.viralOffShort": "Only admins can share this here", // en
-  "preview.product": "Item", // en
-  "preview.productNamed": "Item · {name}", // en
+  "preview.product": "ഇനം",
+  "preview.productNamed": "ഇനം · {name}",
   "business.headerLine": "{category} · {seen}", // en
-  "business.greetingNote": "From {name}’s business profile, shown by your app. It isn’t a message, so nothing in your chat changes.", // en
-  "business.awayTitle": "{name} is away", // en
-  "business.awayHide": "Hide", // en
-  "business.asking": "Asking about", // en
-  "business.product.view": "View", // en
-  "business.quick.list": "Quick replies", // en
-  "business.quick.manage": "Manage", // en
-  "business.attach": "Catalogue", // en
-  "business.sendTitle": "Send an item", // en
-  "business.sendEmpty": "Your catalogue is empty. Add items in Settings, under Business tools.", // en
-  "business.sendOpen": "Open Business tools", // en
-  "business.sendFailed": "Your catalogue didn’t load. Try again.", // en
+  "business.greetingNote": "{name} ന്റെ ബിസിനസ് പ്രൊഫൈലിൽ നിന്ന്, നിങ്ങളുടെ ആപ്പ് കാണിക്കുന്നത്. ഇത് സന്ദേശമല്ല, അതിനാൽ നിങ്ങളുടെ ചാറ്റിൽ ഒന്നും മാറില്ല.",
+  "business.awayTitle": "{name} ഇപ്പോൾ ലഭ്യമല്ല",
+  "business.awayHide": "മറയ്ക്കുക",
+  "business.asking": "ഇതിനെക്കുറിച്ച് ചോദിക്കുന്നു",
+  "business.product.view": "കാണുക",
+  "business.quick.list": "ക്വിക്ക് റിപ്ലൈകൾ",
+  "business.quick.manage": "മാനേജ് ചെയ്യുക",
+  "business.attach": "കാറ്റലോഗ്",
+  "business.sendTitle": "ഒരു ഇനം അയയ്ക്കുക",
+  "business.sendEmpty": "നിങ്ങളുടെ കാറ്റലോഗ് ശൂന്യമാണ്. സെറ്റിംഗ്സിൽ ബിസിനസ് ടൂളുകൾക്ക് കീഴിൽ ഇനങ്ങൾ ചേർക്കുക.",
+  "business.sendOpen": "ബിസിനസ് ടൂളുകൾ തുറക്കുക",
+  "business.sendFailed": "നിങ്ങളുടെ കാറ്റലോഗ് ലോഡ് ആയില്ല. വീണ്ടും ശ്രമിക്കുക.",
 };

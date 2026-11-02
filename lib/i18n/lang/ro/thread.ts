@@ -170,24 +170,26 @@ export const ro: Translation<typeof en> = {
   "event.remind.formHint": "Toți cei care răspund „Particip” primesc un memento atunci. Fiecare persoană îl poate modifica pe al său.",
   "event.withGuests_one": "{name} +{count}", // en
   "event.withGuests_other": "{name} +{count}", // en
-  "event.repeat.weekly": "Every week", // en
-  "event.repeat.monthly": "Every month", // en
-  "event.repeat.none": "Doesn’t repeat", // en
-  "event.repeat.label": "Repeats", // en
-  "event.theirTime": "{time} in {place}, {name}’s time", // en
-  "event.yourZoneTime": "{time} in {place}, where you made it", // en
-  "event.guests_one": "Bringing {count} guest", // en
-  "event.guests_other": "Bringing {count} guests", // en
-  "event.guestLess": "One guest fewer", // en
-  "event.guestMore": "One more guest", // en
-  "event.joinCall": "Join call", // en
-  "event.details": "What’s it about? (optional)", // en
-  "event.ends": "Ends", // en
-  "event.endsBefore": "It has to end after it starts.", // en
-  "event.allowGuests": "Guests can bring someone", // en
-  "event.callLink": "Add a call link", // en
-  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
-  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.withGuests_few": "{name} +{count}",
+  "event.repeat.weekly": "În fiecare săptămână",
+  "event.repeat.monthly": "În fiecare lună",
+  "event.repeat.none": "Nu se repetă",
+  "event.repeat.label": "Se repetă",
+  "event.theirTime": "{time} ({place}), ora lui {name}",
+  "event.yourZoneTime": "{time} ({place}), unde l-ați creat",
+  "event.guests_one": "Aduce {count} invitat",
+  "event.guests_other": "Aduce {count} de invitați",
+  "event.guests_few": "Aduce {count} invitați",
+  "event.guestLess": "Cu un invitat mai puțin",
+  "event.guestMore": "Încă un invitat",
+  "event.joinCall": "Alăturați-vă apelului",
+  "event.details": "Despre ce este vorba? (opțional)",
+  "event.ends": "Se termină",
+  "event.endsBefore": "Trebuie să se termine după ce începe.",
+  "event.allowGuests": "Invitații pot aduce pe cineva",
+  "event.callLink": "Adăugați un link de apel",
+  "event.callLinkNote": "Persoanele se pot alătura unui apel video Parley pentru acest eveniment, direct din eveniment.",
+  "event.callLinkFailed": "Linkul de apel nu a putut fi creat. Evenimentul nu a fost trimis.",
   "event.calendar.action": "Adăugați în calendar",
   "event.calendar.title": "Adăugați în calendar",
   "event.calendar.google": "Google Calendar", // en
@@ -235,6 +237,21 @@ export const ro: Translation<typeof en> = {
   "voice.pause": "Întrerupeți mesajul vocal",
   "voice.yours": "Mesajul dumneavoastră vocal",
   "voice.transcript": "Transcriere",
+  "voice.transcribe": "Transcrieți",
+  "voice.transcriptHere": "Transcriere, scrisă pe acest dispozitiv",
+  "voice.transcribing": "Se transcrie…",
+  "voice.transcribingPercent": "Se transcrie… {percent}",
+  "voice.gettingReady": "Se pregătește limba {language} pe acest dispozitiv…",
+  "voice.gettingReadyPhone": "Se pregătește limba {language} pe acest telefon…",
+  "voice.readyLater": "Limba {language} se descarcă pe acest telefon. Încercați din nou peste puțin timp.",
+  "voice.cantPhone": "Acest telefon nu poate transcrie încă mesaje vocale",
+  "voice.cantBrowser": "Acest browser nu poate transcrie încă mesaje vocale",
+  "voice.cantLanguage": "Acest dispozitiv nu poate transcrie încă limba {language}",
+  "voice.cantLanguagePhone": "Acest telefon nu poate transcrie încă limba {language}",
+  "voice.noWords": "Nu s-au auzit cuvinte în acest mesaj vocal.",
+  "voice.tooLong": "Acest mesaj vocal este prea lung pentru a fi transcris pe acest telefon.",
+  "voice.needsMicrophone": "Android permite Parley să transcrie mesaje vocale doar cu permisiunea pentru microfon.",
+  "voice.transcribeFailed": "Mesajul vocal nu a putut fi transcris. Încercați din nou peste o clipă.",
   "voice.theirs": "Un mesaj vocal",
   "voice.record": "Înregistrați un mesaj vocal",
   "voice.recording": "Se înregistrează…",
@@ -274,6 +291,9 @@ export const ro: Translation<typeof en> = {
   "videoNote.theirs": "Un mesaj video",
   "mention.message": "Mesaj către {name}",
   "mention.everyone": "Toți din acest grup",
+  "mention.tag_one": "Menționare · {count} persoană",
+  "mention.tag_other": "Menționare · {count} de persoane",
+  "mention.tag_few": "Menționare · {count} persoane",
   "mention.list": "Menționați pe cineva",
   "composer.placeholder": "Mesaj",
   "composer.editPlaceholder": "Editați mesajul",
@@ -482,6 +502,8 @@ export const ro: Translation<typeof en> = {
   "forward.manyNote": "Redirecționat de multe ori. Pentru a încetini răspândirea zvonurilor, poate fi trimis doar către o conversație o dată.",
   "forward.limitChats": "Puteți redirecționa către cel mult {count} conversații o dată",
   "forward.limitGroups": "Un mesaj redirecționat poate fi trimis doar către un grup o dată",
+  "forward.viralOff": "În acest grup, doar administratorii pot distribui mesaje redirecționate de multe ori",
+  "forward.viralOffShort": "Doar administratorii pot distribui aceasta aici",
   "forward.noMatch": "Nicio conversație nu corespunde „{query}”",
   "forward.noChats": "Încă nu există conversații către care să redirecționați",
   "forward.doneChats_one": "Redirecționat către {count} conversație",
@@ -592,7 +614,7 @@ export const ro: Translation<typeof en> = {
   "pay.form.total": "Total", // en
   "pay.form.amount": "Sumă",
   "pay.form.limit": "Până la {max} per plată",
-  "pay.form.each_one": "{each} from {count} person", // en
+  "pay.form.each_one": "{each} de la {count} persoană",
   "pay.form.each_other": "{each} de la fiecare dintre cele {count} de persoane",
   "pay.form.each_few": "{each} de la fiecare dintre cele {count} persoane",
   "pay.form.eachWithYou_one": "{each} fiecare, împărțit în {count} parte cu dumneavoastră",
@@ -729,7 +751,25 @@ export const ro: Translation<typeof en> = {
   "pdf.share": "Distribuiți",
   "pdf.zoomIn": "Măriți",
   "pdf.zoomOut": "Micșorați",
+  "pdf.copyText": "Copiați textul",
+  "pdf.textCopied": "Text copiat",
+  "pdf.copyFailed": "Textul nu a putut fi copiat",
   "pdf.label": "{name}, PDF", // en
+  "pdf.find.open": "Căutați în document",
+  "pdf.find.label": "Căutare în document",
+  "pdf.find.placeholder": "Căutați în document",
+  "pdf.find.close": "Închideți căutarea",
+  "pdf.find.next": "Rezultatul următor",
+  "pdf.find.previous": "Rezultatul anterior",
+  "pdf.find.count": "{n} din {count}",
+  "pdf.find.countMore": "{n} din {count}+",
+  "pdf.find.none": "Niciun rezultat",
+  "pdf.find.searching": "Se caută…",
+  "pdf.pages.show": "Pagini",
+  "pdf.pages.page": "Pagina {n}",
+  "pdf.pages.hits_one": "Pagina {n}, {count} rezultat",
+  "pdf.pages.hits_other": "Pagina {n}, {count} de rezultate",
+  "pdf.pages.hits_few": "Pagina {n}, {count} rezultate",
   "doc.viewerLabel": "{name}", // en
   "doc.noPreview": "Parley nu poate afișa acest tip de fișier. Deschideți-l în altă aplicație sau salvați-l.",
   "doc.openElsewhere": "Deschideți în altă aplicație",
@@ -737,8 +777,17 @@ export const ro: Translation<typeof en> = {
   "doc.cutShort": "Se afișează începutul unui fișier lung. Salvați-l pentru a-l vedea în întregime.",
   "pinSheet.always": "Până anulez fixarea",
   "pinned.noEnd": "Până când cineva anulează fixarea",
-  "pinNotice": "{name} pinned a message", // en
-  "pinNoticeYou": "You pinned a message", // en
+  "linkCheck.title": "Verificați mai întâi acest link",
+  "linkCheck.lookalike": "Folosește numele {brand}, dar duce la {host}, care nu este un site {brand}. Linkurile înșelătoare folosesc adesea numele unei bănci sau al unei aplicații.",
+  "linkCheck.letters": "Adresa lui folosește litere dintr-un alt alfabet, care seamănă cu ale noastre. Este un truc obișnuit pentru a părea un site pe care îl cunoașteți.",
+  "linkCheck.number": "Duce la un simplu număr în loc de numele unui site, ceea ce băncile și magazinele reale nu folosesc.",
+  "linkCheck.short": "Este un link scurtat, așa că nu puteți vedea unde duce până nu se deschide.",
+  "linkCheck.app": "Descarcă un fișier de aplicație. O aplicație primită într-un mesaj poate prelua controlul telefonului dumneavoastră.",
+  "linkCheck.note": "Parley verifică linkurile pe telefonul dumneavoastră. Nimic despre acest link nu a fost trimis nicăieri.",
+  "linkCheck.open": "Deschideți oricum",
+  "linkCheck.cancel": "Nu deschideți",
+  "pinNotice": "{name} a fixat un mesaj",
+  "pinNoticeYou": "Ați fixat un mesaj",
   "poll.ends": "Închiderea votului",
   "poll.end.never": "Niciodată",
   "poll.end.hour": "Peste 1 oră",
@@ -747,84 +796,39 @@ export const ro: Translation<typeof en> = {
   "poll.end.week": "Peste 7 zile",
   "poll.endsAt": "{choice} · Se închide {when}",
   "poll.closed": "Votare încheiată",
-  "poll.closes": "Closes {when}", // en
-  "poll.quiz": "Quiz", // en
-  "poll.hiddenVoters": "Votes are anonymous", // en
-  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
-  "poll.viewResults": "View results", // en
-  "poll.addedBy": "added by {name}", // en
-  "poll.addYours": "Your option", // en
-  "poll.optionExists": "That option is already in the poll", // en
-  "poll.why": "Why:", // en
-  "poll.answerToSee": "Answer to see the results", // en
-  "poll.rightAnswer": "Right answer", // en
-  "poll.quizMode": "Quiz", // en
-  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
-  "poll.pickRight": "Mark {option} as the right answer", // en
-  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
-  "poll.explain": "Why it’s right (optional)", // en
-  "poll.hideVoters": "Hide who voted", // en
-  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
-  "poll.letAdd": "Let people add options", // en
+  "poll.closes": "Se închide {when}",
+  "poll.quiz": "Chestionar",
+  "poll.hiddenVoters": "Voturile sunt anonime",
+  "poll.hiddenNote": "Acest sondaj nu arată cine a votat, nici măcar persoanei care l-a creat.",
+  "poll.viewResults": "Vedeți rezultatele",
+  "poll.addedBy": "adăugat de {name}",
+  "poll.addYours": "Opțiunea dumneavoastră",
+  "poll.optionExists": "Această opțiune există deja în sondaj",
+  "poll.why": "De ce:",
+  "poll.answerToSee": "Răspundeți pentru a vedea rezultatele",
+  "poll.rightAnswer": "Răspuns corect",
+  "poll.quizMode": "Chestionar",
+  "poll.quizModeNote": "Alegeți răspunsul corect. Persoanele îl văd după ce răspund și nu își pot schimba răspunsul.",
+  "poll.pickRight": "Marcați {option} drept răspuns corect",
+  "poll.pickRightFirst": "Atingeți cercul de lângă răspunsul corect",
+  "poll.explain": "De ce este corect (opțional)",
+  "poll.hideVoters": "Ascundeți cine a votat",
+  "poll.hideVotersNote": "Toată lumea vede câte voturi are fiecare opțiune, dar nu și cine a votat.",
+  "poll.letAdd": "Permiteți altora să adauge opțiuni",
   "keyChanged": "Numărul de siguranță al lui {name} s-a schimbat. Atingeți pentru a-l verifica.",
-  "pdf.copyText": "Copy text", // en
-  "pdf.textCopied": "Text copied", // en
-  "pdf.copyFailed": "Couldn’t copy the text", // en
-  "pdf.find.open": "Find in document", // en
-  "pdf.find.label": "Find in document", // en
-  "pdf.find.placeholder": "Find in document", // en
-  "pdf.find.close": "Close find", // en
-  "pdf.find.next": "Next match", // en
-  "pdf.find.previous": "Previous match", // en
-  "pdf.find.count": "{n} of {count}", // en
-  "pdf.find.countMore": "{n} of {count}+", // en
-  "pdf.find.none": "No matches", // en
-  "pdf.find.searching": "Searching…", // en
-  "pdf.pages.show": "Pages", // en
-  "pdf.pages.page": "Page {n}", // en
-  "pdf.pages.hits_one": "Page {n}, {count} match", // en
-  "pdf.pages.hits_other": "Page {n}, {count} matches", // en
-  "linkCheck.title": "Check this link first", // en
-  "linkCheck.lookalike": "It uses {brand}’s name, but it goes to {host}, which isn’t a {brand} website. Scam links often borrow a bank’s or an app’s name.", // en
-  "linkCheck.letters": "Its address uses letters from another alphabet that look like ours. It’s a common trick to pass for a website you know.", // en
-  "linkCheck.number": "It goes to a bare number instead of a website’s name, which real banks and shops don’t use.", // en
-  "linkCheck.short": "It’s a shortened link, so you can’t see where it goes until it opens.", // en
-  "linkCheck.app": "It downloads an app file. An app from a message can take over your phone.", // en
-  "linkCheck.note": "Parley checks links on your phone. Nothing about this link was sent anywhere.", // en
-  "linkCheck.open": "Open anyway", // en
-  "linkCheck.cancel": "Don’t open", // en
-  "mention.tag_one": "Tag · {count} person", // en
-  "mention.tag_other": "Tag · {count} people", // en
-  "voice.transcribe": "Transcribe", // en
-  "voice.transcriptHere": "Transcript, written down on this device", // en
-  "voice.transcribing": "Writing it down…", // en
-  "voice.transcribingPercent": "Writing it down… {percent}", // en
-  "voice.gettingReady": "Getting {language} ready on this device…", // en
-  "voice.gettingReadyPhone": "Getting {language} ready on this phone…", // en
-  "voice.readyLater": "{language} is downloading to this phone. Try again in a little while.", // en
-  "voice.cantPhone": "This phone can’t write down voice messages yet", // en
-  "voice.cantBrowser": "This browser can’t write down voice messages yet", // en
-  "voice.cantLanguage": "This device can’t write down {language} yet", // en
-  "voice.cantLanguagePhone": "This phone can’t write down {language} yet", // en
-  "voice.noWords": "No words were heard in this voice message.", // en
-  "voice.tooLong": "This voice message is too long to write down on this phone.", // en
-  "voice.needsMicrophone": "Android lets Parley write down voice messages only with the microphone permission.", // en
-  "voice.transcribeFailed": "This voice message couldn’t be written down. Try again in a moment.", // en
-  "forward.viralOff": "In this group, only admins can share messages forwarded many times", // en
-  "forward.viralOffShort": "Only admins can share this here", // en
-  "preview.product": "Item", // en
-  "preview.productNamed": "Item · {name}", // en
+  "preview.product": "Produs",
+  "preview.productNamed": "Produs · {name}",
   "business.headerLine": "{category} · {seen}", // en
-  "business.greetingNote": "From {name}’s business profile, shown by your app. It isn’t a message, so nothing in your chat changes.", // en
-  "business.awayTitle": "{name} is away", // en
-  "business.awayHide": "Hide", // en
-  "business.asking": "Asking about", // en
-  "business.product.view": "View", // en
-  "business.quick.list": "Quick replies", // en
-  "business.quick.manage": "Manage", // en
-  "business.attach": "Catalogue", // en
-  "business.sendTitle": "Send an item", // en
-  "business.sendEmpty": "Your catalogue is empty. Add items in Settings, under Business tools.", // en
-  "business.sendOpen": "Open Business tools", // en
-  "business.sendFailed": "Your catalogue didn’t load. Try again.", // en
+  "business.greetingNote": "Din profilul de afacere al lui {name}, afișat de aplicația dumneavoastră. Nu este un mesaj, așa că nimic nu se schimbă în conversație.",
+  "business.awayTitle": "{name} este indisponibil",
+  "business.awayHide": "Ascundeți",
+  "business.asking": "Întreabă despre",
+  "business.product.view": "Vedeți",
+  "business.quick.list": "Răspunsuri rapide",
+  "business.quick.manage": "Gestionați",
+  "business.attach": "Catalog",
+  "business.sendTitle": "Trimiteți un produs",
+  "business.sendEmpty": "Catalogul dumneavoastră este gol. Adăugați produse în Setări, la Instrumente pentru afaceri.",
+  "business.sendOpen": "Deschideți Instrumentele pentru afaceri",
+  "business.sendFailed": "Catalogul dumneavoastră nu s-a încărcat. Încercați din nou.",
 };

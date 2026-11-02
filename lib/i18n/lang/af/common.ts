@@ -96,7 +96,7 @@ export const af: Translation<typeof en> = {
   "languageName.sw": "Swahili", // en
   "languageName.sv": "Sweeds",
   "languageName.ta": "Tamil", // en
-  "languageName.te": "Telugu", // en
+  "languageName.te": "Teloegoe",
   "languageName.th": "Thai", // en
   "languageName.tr": "Turks",
   "languageName.uk": "Oekraïens",

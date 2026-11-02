@@ -67,8 +67,8 @@ export const ha: Translation<typeof en> = {
   "admin.onlyAdmins": "Masu gudanarwa kawai",
   "admin.note": "Masu gudanarwa koyaushe za su iya yin duka waɗannan. Canje-canje suna bayyana a rukuni ga kowa.",
   "admin.tags": "Saita lakabin mambobi",
-  "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
+  "admin.viral": "Raba saƙonnin da aka tura sau da yawa",
+  "admin.viralText": "Saƙonnin sarƙa da jita-jita sukan zo da alamar “An tura sau da yawa”. Idan kuka zaɓi Masu gudanarwa kawai, sauran mambobi ba za su iya tura su cikin wannan rukuni ba.",
   "admin.tagsText": "Kowa: kowane mamba yana saita lakabinsa, masu gudanarwa kuma za su iya saita na kowa. Masu gudanarwa kawai: masu gudanarwa ne kaɗai ke saita lakabi.",
   "tags.yours": "Lakabinku na mamba",
   "tags.addHint": "Gajeren lakabi kusa da sunanku a nan, kamar “Ma'aji”",

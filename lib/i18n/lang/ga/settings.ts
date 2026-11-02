@@ -428,6 +428,10 @@ export const ga: Translation<typeof en> = {
   "chats.voiceTranscriptsOn": "Faigheann teachtaireachtaí gutha leagan scríofa, seolta leo.",
   "chats.voiceTranscriptsOff": "Seoltar teachtaireachtaí gutha gan leagan scríofa.",
   "chats.voiceTranscriptsNote": "Seolann Chrome agus Edge an fhuaim chuig a seirbhís cainte. Ní sheolann brabhsálaithe eile aon téacs.",
+  "chats.voiceTranscriptsNoteLocal": "Scríobhtar do theachtaireachtaí gutha síos ar an ngléas seo. Ní fhágann an taifeadadh é.",
+  "chats.voiceTranscriptsNoteSoon": "Is féidir leis an mbrabhsálaí seo {language} a scríobh síos ar an ngléas seo nuair a bheidh sé íoslódáilte aige, rud a thosaíonn le do chéad teachtaireacht ghutha eile. Go dtí sin, cloiseann a sheirbhís cainte gach taifeadadh: seolann Chrome chuig Google é, agus Edge chuig Microsoft.",
+  "chats.voiceTranscriptsNoteService": "Chun teachtaireacht ghutha a scríobh síos, cloiseann seirbhís cainte an bhrabhsálaí seo an taifeadadh: seolann Chrome chuig Google é, agus Edge chuig Microsoft.",
+  "chats.voiceTranscriptsNoteNone": "Ní féidir leis an mbrabhsálaí seo teachtaireachtaí gutha a scríobh síos, mar sin seoltar iad gan focail.",
   "chats.linkPreviewsNote": "Faigheann freastalaí Parley gach nasc uair amháin chun a chárta a dhéanamh.",
   "chats.history": "Stair",
   "chats.clearAll": "Glan na comhráite go léir",
@@ -659,6 +663,36 @@ export const ga: Translation<typeof en> = {
   "autoDownload.documentsSub": "Stóráilte ar an ngléas seo, mar sin osclaítear láithreach iad",
   "autoDownload.note": "Taispeántar do mheáin féin i gcónaí. Áirítear ríomhairí mar Wi-Fi i gcónaí.",
   "autoDownload.sheetNote": "Íoslódálann an méid a bhfuil tic leis go huathoibríoch ar an líonra seo. Fanann gach rud eile le tapáil.",
+  "autoDownload.roaming": "Agus tú ag fánaíocht",
+  "autoDownload.roamingNote": "Íoslódálann an méid a bhfuil tic leis go huathoibríoch agus do ghuthán ag fánaíocht. Fanann gach rud eile le tapáil.",
+  "autoDownload.roamingUnknown": "Íoslódálann an méid a bhfuil tic leis go huathoibríoch agus do ghuthán ag fánaíocht. Ní féidir leis an ngléas seo a rá cathain a bhíonn sé ag fánaíocht, mar sin leanann sé liosta na sonraí soghluaiste ar shonraí soghluaiste. Is féidir leis an aip Android é a rá.",
+  "autoDownload.strangers": "Ó dhaoine nach teagmhálacha leat iad",
+  "autoDownload.strangersOn": "Nuair a thapálann tú amháin",
+  "autoDownload.strangersOff": "Mar a deir na liostaí thuas",
+  "autoDownload.strangersSwitch": "Nuair a thapálann tú amháin, ó dhaoine nach teagmhálacha leat iad",
+  "cleanup.title": "Bain seanmheáin den ghléas seo",
+  "cleanup.off": "As",
+  "cleanup.30d": "Tar éis 30 lá",
+  "cleanup.90d": "Tar éis 90 lá",
+  "cleanup.1y": "Tar éis 1 bhliain",
+  "cleanup.offSub": "Fanann meáin ar an ngléas seo go dtí go scriosann tú iad",
+  "cleanup.30dSub": "Do ghuthán a bhfuil spás gann air",
+  "cleanup.90dSub": "Coinníonn sé thart ar na trí mhí dheireanacha",
+  "cleanup.1ySub": "Coinníonn sé thart ar an mbliain dheireanach",
+  "cleanup.note": "Bainfear meáin a choinnigh an gléas seo níos faide, nuair a osclaíonn Parley agus uair sa lá. Coinnítear meáin teachtaireachtaí réaltaithe, do chomhaid shábháilte agus grianghraif théama an chomhrá. Ní bhaintear ach an chóip ar an ngléas seo: fanann an teachtaireacht, agus íoslódálann a meáin arís nuair a osclaíonn tú í.",
+  "cleanup.pending": "Ritheann sé nuair a osclaíonn Parley, agus uair sa lá ina dhiaidh sin.",
+  "cleanup.last_one": "Rith deireanach {when}: baineadh {count} comhad, ag saoradh {size}.",
+  "cleanup.last_other": "Rith deireanach {when}: baineadh {count} comhad, ag saoradh {size}.",
+  "cleanup.last_two": "Rith deireanach {when}: baineadh {count} chomhad, ag saoradh {size}.",
+  "cleanup.last_few": "Rith deireanach {when}: baineadh {count} chomhad, ag saoradh {size}.",
+  "cleanup.last_many": "Rith deireanach {when}: baineadh {count} gcomhad, ag saoradh {size}.",
+  "cleanup.lastNone": "Rith deireanach {when}: ní raibh aon rud sách sean le baint.",
+  "cleanup.done_one": "Baineadh {count} seanchomhad den ghléas seo, ag saoradh {size}",
+  "cleanup.done_other": "Baineadh {count} seanchomhad den ghléas seo, ag saoradh {size}",
+  "cleanup.done_two": "Baineadh {count} sheanchomhad den ghléas seo, ag saoradh {size}",
+  "cleanup.done_few": "Baineadh {count} sheanchomhad den ghléas seo, ag saoradh {size}",
+  "cleanup.done_many": "Baineadh {count} seanchomhad den ghléas seo, ag saoradh {size}",
+  "cleanup.doneNone": "Níl aon rud ar an ngléas seo sách sean le baint go fóill",
   "quality.title": "Cáilíocht uaslódála meáin",
   "quality.row": "Grianghraif agus físeáin",
   "quality.standard": "Cáilíocht chaighdeánach",
@@ -715,11 +749,60 @@ export const ga: Translation<typeof en> = {
   "manage.chatEmpty": "Níl aon rud ón gcomhrá seo ar an ngléas seo",
   "manage.back": "Ar ais chuig Bainistigh an stóras",
   "manage.file": "Comhad",
+  "manage.legendPhotos": "Grianghraif",
+  "manage.legendVideos": "Físeáin",
+  "manage.legendAudio": "Fuaim",
+  "manage.legendDocuments": "Cáipéisí",
+  "manage.legendOtherMedia": "Meáin eile",
+  "manage.kindValue": "{kind} {size}", // en
+  "manage.barKinds": "Stóras a thugann an brabhsálaí seo do Parley. Meáin: {kinds}. Sonraí eile: {other}. Saor: {free}.",
+  "manage.biggest": "Na comhaid is mó",
+  "manage.biggestSub": "Gach rud ar an ngléas seo, an ceann is mó ar dtús, lena chomhrá agus a dháta",
+  "manage.rowLabel": "{name}, {place}, {date}, {size}", // en
+  "manage.showMore_one": "Taispeáin {count} eile",
+  "manage.showMore_other": "Taispeáin {count} eile",
+  "manage.showMore_two": "Taispeáin {count} eile",
+  "manage.showMore_few": "Taispeáin {count} eile",
+  "manage.showMore_many": "Taispeáin {count} eile",
+  "manage.dupes": "Dúbailtí",
+  "manage.dupesChecking": "Ag lorg cóipeanna…",
+  "manage.dupesCheckingCount_one": "Ag seiceáil {count} comhad…",
+  "manage.dupesCheckingCount_other": "Ag seiceáil {count} comhad…",
+  "manage.dupesCheckingCount_two": "Ag seiceáil {count} chomhad…",
+  "manage.dupesCheckingCount_few": "Ag seiceáil {count} chomhad…",
+  "manage.dupesCheckingCount_many": "Ag seiceáil {count} gcomhad…",
+  "manage.dupesNone": "Níor aimsíodh aon cheann",
+  "manage.dupesFound_one": "{count} cóip bhreise · {size} le saoradh",
+  "manage.dupesFound_other": "{count} cóip bhreise · {size} le saoradh",
+  "manage.dupesFound_two": "{count} chóip bhreise · {size} le saoradh",
+  "manage.dupesFound_few": "{count} chóip bhreise · {size} le saoradh",
+  "manage.dupesFound_many": "{count} gcóip bhreise · {size} le saoradh",
+  "manage.dupesFree": "{size} le saoradh",
+  "manage.dupesSub_one": "{count} cóip bhreise de chomhad a choinnítear anseo",
+  "manage.dupesSub_other": "{count} cóip bhreise de chomhaid a choinnítear anseo",
+  "manage.dupesSub_two": "{count} chóip bhreise de chomhaid a choinnítear anseo",
+  "manage.dupesSub_few": "{count} chóip bhreise de chomhaid a choinnítear anseo",
+  "manage.dupesSub_many": "{count} gcóip bhreise de chomhaid a choinnítear anseo",
+  "manage.dupesAll": "Coinnigh ceann amháin de gach ceann",
+  "manage.dupesAllBody": "Fanann cóip amháin de gach comhad ar an ngléas seo. Fágann na cinn eile é: fanann a dteachtaireachtaí, agus íoslódálann siad arís nuair a osclaíonn tú iad.",
+  "manage.copies_one": "{count} cóip · {size}",
+  "manage.copies_other": "{count} cóip · {size} an ceann",
+  "manage.copies_two": "{count} chóip · {size} an ceann",
+  "manage.copies_few": "{count} chóip · {size} an ceann",
+  "manage.copies_many": "{count} gcóip · {size} an ceann",
+  "manage.frees": "Saorann sé {size}",
+  "manage.keep": "Coinnigh",
+  "manage.keepWhich": "Cén chóip a choinneáil",
+  "manage.keepThis": "Coinnigh an chóip seo: {name}, {place}, {date}",
+  "manage.keepOne": "Coinnigh ceann amháin, scrios an chuid eile",
+  "manage.dupesEmptyTitle": "Níl aon dúbailtí ar an ngléas seo",
+  "manage.dupesEmptyText": "Nuair a choinnítear an comhad céanna anseo faoi dhó, nuair a sheoltar i dhá chomhrá é nó nuair a sheoltar arís é, taispeánfar anseo é.",
+  "manage.dupesNote": "Aimsítear cóipeanna de réir an ábhair atá iontu, ní de réir a n-ainmneacha, agus i measc comhad atá go hiomlán ar an ngléas seo amháin. Fanann na cóipeanna a scriosann tú ina gcomhráite agus íoslódálann siad arís nuair a osclaíonn tú iad.",
   "section.payments": "Íocaíochtaí",
   "home.paymentsSub": "Do ID UPI le haghaidh iarratais íocaíochta",
   "payments.yourId": "Do ID UPI",
   "payments.idLabel": "ID UPI",
-  "payments.idPlaceholder": "yourname@bank", // en
+  "payments.idPlaceholder": "doainm@banc",
   "payments.idInvalid": "Cuir isteach ID UPI cosúil le name@bank.",
   "payments.nameLabel": "An t-ainm a thaispeántar d’íocóirí",
   "payments.sealedNote": "Criptithe do do ghléasanna féin. Ní fheiceann daoine eile é ach ar chártaí íocaíochta a sheolann tú chucu.",
@@ -769,17 +852,21 @@ export const ga: Translation<typeof en> = {
   "security.notify": "Fógraí slándála",
   "appearance.themeAuto": "Uathoibríoch",
   "appearance.themeNote": "Leanann Uathoibríoch socrú éadrom nó dorcha do ghutháin.",
-  "appearance.schedule": "On a schedule", // en
-  "appearance.scheduleSub": "Dark from {from} to {to}", // en
-  "appearance.scheduleOff": "Follows your phone", // en
-  "appearance.darkHours": "Dark between", // en
-  "appearance.darkFrom": "From", // en
+  "appearance.schedule": "De réir sceidil",
+  "appearance.scheduleSub": "Dorcha ó {from} go {to}",
+  "appearance.scheduleOff": "Leanann sé do ghuthán",
+  "appearance.darkHours": "Dorcha idir",
+  "appearance.darkFrom": "Ó",
   "appearance.darkTo": "To", // en
-  "appearance.black": "Pure black", // en
-  "appearance.blackSub": "True black at night, easier on OLED screens", // en
+  "appearance.black": "Dubh glan",
+  "appearance.blackSub": "Dubh fíor san oíche, níos éasca ar scáileáin OLED",
   "security.notifyOn": "Faigh fógra ar do ghléasanna eile nuair a logálann do chuntas isteach in áit nua.",
   "security.alertTitle": "Logáil isteach nua i do chuntas",
   "security.alertBody": "{device}. Mura tusa a bhí ann, logáil amach é i Socruithe → Gléasanna nasctha.",
+  "security.directoryTitle": "Tá eochair nach n-aithníonn tú liostaithe do do chuntas",
+  "security.directoryBody": "Liostaíonn eolaire eochracha Parley eochair do do chuntas nach ceann de do ghléasanna í. Seiceáil Socruithe → Gléasanna nasctha agus logáil amach as aon cheann nach n-aithníonn tú.",
+  "security.directoryCheckTitle": "Níorbh fhéidir eochracha do chuntais a dheimhniú",
+  "security.directoryCheckBody": "Léirigh eolaire eochracha Parley rud don ghléas seo nach bhfuil ag teacht le chéile. Déan comparáid idir uimhreacha sábháilteachta duine le duine sula roinneann tú aon rud príobháideach.",
   "strict.group": "Mód dian",
   "strict.title": "Mód dian",
   "strict.sub": "The tightest privacy and security, in one switch",
@@ -797,381 +884,324 @@ export const ga: Translation<typeof en> = {
   "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address",
   "strict.lineLinks": "No link previews, so no page is opened for a link",
   "strict.lineAlerts": "Fanann fógraí slándála ar siúl",
+  "strict.lineMedia": "Fanann meáin ó dhaoine nach bhfuil aithne agat orthu go dtapálann tú iad",
   "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
   "strict.turnOn": "Cuir ar siúl",
   "strict.turnedOn": "Tá an mód dian ar siúl",
   "strict.turnedOff": "Tá an mód dian as. Tá do shocruithe ar ais mar a bhí siad.",
-  "security.directoryTitle": "A key you don’t know is listed for your account", // en
-  "security.directoryBody": "Parley’s key directory lists a key for your account that isn’t one of your devices. Check Settings → Linked devices and sign out any you don’t recognise.", // en
-  "security.directoryCheckTitle": "Your account’s keys couldn’t be confirmed", // en
-  "security.directoryCheckBody": "Parley’s key directory showed this device something that doesn’t add up. Compare safety numbers in person before you share anything private.", // en
-  "section.family": "Family", // en
-  "home.familySub": "Supervise a teen’s account, or join a family", // en
-  "home.familySupervising": "Supervising {name}", // en
-  "home.familySupervisingMany_one": "Supervising {count} account", // en
-  "home.familySupervisingMany_other": "Supervising {count} accounts", // en
-  "home.familySupervisedBy": "Supervised by {name}", // en
-  "home.familyWaiting": "Waiting for {name} to confirm", // en
-  "family.alertTitle": "Family", // en
-  "family.intro.title": "Family supervision", // en
-  "family.intro.text": "A parent or carer can choose who reaches a teen on Parley. Messages stay end-to-end encrypted: nobody in the family can read them, and neither can Parley.", // en
-  "family.start.group": "Get started", // en
-  "family.start.supervise": "Supervise a teen’s account", // en
-  "family.start.superviseSub": "Show a code for your teen to enter on their phone", // en
-  "family.start.join": "Join a family", // en
-  "family.start.joinSub": "Enter the code from your parent or carer", // en
-  "family.sees.title": "What a parent sees", // en
-  "family.sees.groups": "When the teen joins or leaves a group, and how many people are in it", // en
-  "family.sees.size": "When a group the teen is in reaches 30, 100 or 250 people", // en
-  "family.sees.requests": "When the teen gets a message request, but not who it’s from", // en
-  "family.sees.approve": "Who wants to message the teen or add them to a group, if the parent chose to say yes or no to those", // en
-  "family.never.title": "What a parent never sees", // en
-  "family.never.messages": "Messages, photos, voice notes, calls or status updates", // en
-  "family.never.who": "Who the teen talks to", // en
-  "family.never.groups": "Group names, or who is in them", // en
-  "family.never.note": "Parley can’t read messages either: they’re end-to-end encrypted. Every alert the parent gets also shows to the teen, in their chat with each other.", // en
-  "family.code.title": "Supervise a teen’s account", // en
-  "family.code.making": "Making a code…", // en
-  "family.code.label": "Family code {digits}", // en
-  "family.code.qr": "QR code for joining {name}’s family", // en
-  "family.code.orType": "Or type this code on their phone", // en
-  "family.code.until": "Works until {time}", // en
-  "family.code.step1": "On your teen’s phone, open Parley and go to Settings → Family.", // en
-  "family.code.step2": "Tap Join a family, then scan this code or type the six digits.", // en
-  "family.code.step3": "They see your name and exactly what you can see, and say yes. Then you confirm here.", // en
-  "family.code.expiredTitle": "This code has run out", // en
-  "family.code.expiredText": "Codes work for 15 minutes. Make a new one when your teen is ready.", // en
-  "family.code.new": "New code", // en
-  "family.code.failed": "Couldn’t make a code", // en
-  "family.confirm.title": "{name} entered your code", // en
-  "family.confirm.text": "Confirm only if this is your teen’s account. Next you choose who can reach them.", // en
-  "family.confirm.yes": "Confirm", // en
-  "family.confirm.no": "Not my teen", // en
-  "family.confirm.done": "You now supervise {name}’s account", // en
-  "family.confirm.declined": "Done. {name} isn’t linked to you.", // en
-  "family.join.title": "Join a family", // en
-  "family.join.enter": "Enter the six-digit code from your parent or carer.", // en
-  "family.join.codeLabel": "Family code", // en
-  "family.join.continue": "Continue", // en
-  "family.join.scan": "Scan their code", // en
-  "family.join.type": "Type the code instead", // en
-  "family.join.pointCamera": "Point your camera at the code on their phone", // en
-  "family.join.who": "{name} will supervise your account", // en
-  "family.join.can": "{name} will be able to", // en
-  "family.join.canRules": "Choose who can message you and who can add you to groups", // en
-  "family.join.canApps": "Turn channels and Meet people on or off, and set quiet hours", // en
-  "family.join.canAlerts": "Get the alerts below. You’ll see each one too.", // en
-  "family.join.cant": "{name} won’t be able to read your messages or see who you talk to.", // en
-  "family.join.leave": "You can ask to end it at any time. It ends 7 days later, or sooner if {name} agrees.", // en
-  "family.join.yes": "Join", // en
-  "family.join.joining": "Joining…", // en
-  "family.join.sent": "Now {name} confirms on their phone", // en
-  "family.join.back": "Use another code", // en
-  "family.pending.title": "Waiting for {name}", // en
-  "family.pending.text": "{name} confirms on their phone. Nothing changes until they do.", // en
-  "family.pending.cancel": "Cancel", // en
-  "family.pending.cancelled": "Cancelled. You’re not in a family.", // en
-  "family.teen.title": "Your account is supervised by {name}", // en
-  "family.teen.since": "Since {date}", // en
-  "family.teen.setTitle": "What {name} has set", // en
-  "family.teen.messages": "Who can message you", // en
-  "family.teen.groups": "Who can add you to groups", // en
-  "family.teen.channels": "Channels", // en
-  "family.teen.meet": "Meet people", // en
-  "family.teen.profile": "Who sees your status, photo, about and last seen", // en
-  "family.teen.quiet": "Quiet hours", // en
-  "family.teen.media": "Media from people who aren’t your contacts", // en
-  "family.teen.mediaValue": "Waits for you to tap it", // en
-  "family.teen.lockedNote": "These stay as {name} set them while you’re supervised. Ask them if you’d like one changed.", // en
-  "family.teen.messagesContacts": "Your contacts", // en
-  "family.teen.messagesApprove": "Your contacts, and people {name} says yes to", // en
-  "family.teen.groupsContacts": "Your contacts", // en
-  "family.teen.groupsApprove": "Only with {name}’s yes", // en
-  "family.teen.groupsNobody": "Nobody. Invite links still work.", // en
-  "family.teen.profileContacts": "Your contacts", // en
-  "family.teen.profileNobody": "Nobody", // en
-  "family.teen.sees.title": "What {name} sees", // en
-  "family.teen.sees.groups": "When you join or leave a group, and how many people are in it", // en
-  "family.teen.sees.size": "When a group you’re in reaches 30, 100 or 250 people", // en
-  "family.teen.sees.requests": "When you get a message request, but not who it’s from", // en
-  "family.teen.sees.approve": "Who wants to message you or add you to a group, so they can say yes or no", // en
-  "family.teen.never.title": "What {name} never sees", // en
-  "family.teen.never.messages": "Your messages, photos, voice notes, calls or status updates", // en
-  "family.teen.never.who": "Who you talk to", // en
-  "family.teen.never.groups": "Group names, or who is in them", // en
-  "family.teen.never.note": "Parley can’t read your messages either. Every alert {name} gets also shows to you, in your chat with them.", // en
-  "family.teen.askEnd": "Ask to end supervision", // en
-  "family.teen.askEndSub": "{name} is told. It ends after 7 days, or sooner if they agree.", // en
-  "family.teen.askEndTitle": "Ask to end supervision?", // en
-  "family.teen.askEndBody": "{name} will be told. Supervision ends on {date}, or sooner if they agree. You can change your mind until then.", // en
-  "family.teen.askEndAction": "Ask to end", // en
-  "family.teen.asked": "{name} was told", // en
-  "family.teen.ending": "Supervision ends on {date}", // en
-  "family.teen.endingSub": "Or sooner, if {name} agrees.", // en
-  "family.teen.keep": "Keep supervision", // en
-  "family.teen.kept": "Supervision stays on. {name} was told.", // en
+  "section.family": "Teaghlach",
+  "home.familySub": "Déan maoirseacht ar chuntas déagóra, nó téigh isteach i dteaghlach",
+  "home.familySupervising": "Ag déanamh maoirseachta ar {name}",
+  "home.familySupervisingMany_one": "Ag déanamh maoirseachta ar {count} cuntas",
+  "home.familySupervisingMany_other": "Ag déanamh maoirseachta ar {count} cuntas",
+  "home.familySupervisingMany_two": "Ag déanamh maoirseachta ar {count} chuntas",
+  "home.familySupervisingMany_few": "Ag déanamh maoirseachta ar {count} chuntas",
+  "home.familySupervisingMany_many": "Ag déanamh maoirseachta ar {count} gcuntas",
+  "home.familySupervisedBy": "Faoi mhaoirseacht {name}",
+  "home.familyWaiting": "Ag fanacht le {name} chun dearbhú",
+  "family.alertTitle": "Teaghlach",
+  "family.intro.title": "Maoirseacht teaghlaigh",
+  "family.intro.text": "Is féidir le tuismitheoir nó cúramóir a roghnú cé a bhaineann amach déagóir ar Parley. Fanann teachtaireachtaí criptithe ó cheann go ceann: ní féidir le aon duine sa teaghlach iad a léamh, agus ní féidir le Parley iad a léamh ach an oiread.",
+  "family.start.group": "Tosaigh",
+  "family.start.supervise": "Déan maoirseacht ar chuntas déagóra",
+  "family.start.superviseSub": "Taispeáin cód do do dhéagóir le cur isteach ar a nguthán",
+  "family.start.join": "Téigh isteach i dteaghlach",
+  "family.start.joinSub": "Cuir isteach an cód ó do thuismitheoir nó ó do chúramóir",
+  "family.sees.title": "Cad a fheiceann tuismitheoir",
+  "family.sees.groups": "Nuair a théann an déagóir isteach i ngrúpa nó a fhágann grúpa, agus cé mhéad duine atá ann",
+  "family.sees.size": "Nuair a shroicheann grúpa a bhfuil an déagóir ann 30, 100 nó 250 duine",
+  "family.sees.requests": "Nuair a fhaigheann an déagóir iarratas teachtaireachta, ach ní cé uaidh a thagann sé",
+  "family.sees.approve": "Cé atá ag iarraidh teachtaireacht a chur chuig an déagóir nó é a chur le grúpa, má roghnaigh an tuismitheoir tá nó níl a rá leo sin",
+  "family.never.title": "Cad nach bhfeiceann tuismitheoir riamh",
+  "family.never.messages": "Teachtaireachtaí, grianghraif, nótaí gutha, glaonna nó nuashonruithe stádais",
+  "family.never.who": "Cé leis a labhraíonn an déagóir",
+  "family.never.groups": "Ainmneacha grúpaí, nó cé atá iontu",
+  "family.never.note": "Ní féidir le Parley teachtaireachtaí a léamh ach an oiread: tá siad criptithe ó cheann go ceann. Taispeántar gach rabhadh a fhaigheann an tuismitheoir don déagóir freisin, ina gcomhrá lena chéile.",
+  "family.code.title": "Déan maoirseacht ar chuntas déagóra",
+  "family.code.making": "Cód á dhéanamh…",
+  "family.code.label": "Cód teaghlaigh {digits}",
+  "family.code.qr": "Cód QR chun dul isteach i dteaghlach {name}",
+  "family.code.orType": "Nó scríobh an cód seo ar a nguthán",
+  "family.code.until": "Oibríonn sé go dtí {time}",
+  "family.code.step1": "Ar ghuthán do dhéagóra, oscail Parley agus téigh go Socruithe → Teaghlach.",
+  "family.code.step2": "Tapáil Téigh isteach i dteaghlach, ansin scan an cód seo nó scríobh na sé dhigit.",
+  "family.code.step3": "Feiceann siad d’ainm agus go díreach cad is féidir leat a fheiceáil, agus deir siad tá. Ansin dearbhaíonn tú anseo.",
+  "family.code.expiredTitle": "Tá an cód seo imithe in éag",
+  "family.code.expiredText": "Oibríonn cóid ar feadh 15 nóiméad. Déan ceann nua nuair a bhíonn do dhéagóir réidh.",
+  "family.code.new": "Cód nua",
+  "family.code.failed": "Níorbh fhéidir cód a dhéanamh",
+  "family.confirm.title": "Chuir {name} do chód isteach",
+  "family.confirm.text": "Ná dearbhaigh ach más cuntas do dhéagóra é seo. Ina dhiaidh sin roghnaíonn tú cé atá in ann teagmháil a dhéanamh leo.",
+  "family.confirm.yes": "Dearbhaigh",
+  "family.confirm.no": "Ní mo dhéagóir é",
+  "family.confirm.done": "Tá tú ag déanamh maoirseachta ar chuntas {name} anois",
+  "family.confirm.declined": "Déanta. Níl {name} nasctha leat.",
+  "family.join.title": "Téigh isteach i dteaghlach",
+  "family.join.enter": "Cuir isteach an cód sé dhigit ó do thuismitheoir nó ó do chúramóir.",
+  "family.join.codeLabel": "Cód teaghlaigh",
+  "family.join.continue": "Lean ar aghaidh",
+  "family.join.scan": "Scan a gcód",
+  "family.join.type": "Scríobh an cód ina ionad",
+  "family.join.pointCamera": "Díríomh do cheamara ar an gcód ar a nguthán",
+  "family.join.who": "Déanfaidh {name} maoirseacht ar do chuntas",
+  "family.join.can": "Beidh {name} in ann",
+  "family.join.canRules": "Roghnaigh cé a fhéadfaidh teachtaireacht a chur chugat agus cé a fhéadfaidh tú a chur le grúpaí",
+  "family.join.canApps": "Cuir cainéil agus Buail le daoine ar siúl nó as, agus socraigh uaireanta ciúnais",
+  "family.join.canAlerts": "Faigh na rabhaidh thíos. Feicfidh tú gach ceann acu freisin.",
+  "family.join.cant": "Ní bheidh {name} in ann do theachtaireachtaí a léamh ná a fheiceáil cé leis a labhraíonn tú.",
+  "family.join.leave": "Is féidir leat iarraidh deireadh a chur leis am ar bith. Tagann deireadh leis 7 lá ina dhiaidh sin, nó níos luaithe má aontaíonn {name}.",
+  "family.join.yes": "Téigh isteach",
+  "family.join.joining": "Ag dul isteach…",
+  "family.join.sent": "Anois dearbhaíonn {name} ar a nguthán",
+  "family.join.back": "Úsáid cód eile",
+  "family.pending.title": "Ag fanacht le {name}",
+  "family.pending.text": "Dearbhaíonn {name} ar a nguthán. Ní athraíonn aon rud go dtí sin.",
+  "family.pending.cancel": "Cealaigh",
+  "family.pending.cancelled": "Cealaithe. Níl tú i dteaghlach.",
+  "family.teen.title": "Tá do chuntas faoi mhaoirseacht {name}",
+  "family.teen.since": "Ó {date}",
+  "family.teen.setTitle": "An méid a shocraigh {name}",
+  "family.teen.messages": "Cé a fhéadfaidh teachtaireacht a chur chugat",
+  "family.teen.groups": "Cé a fhéadfaidh tú a chur le grúpaí",
+  "family.teen.channels": "Cainéil",
+  "family.teen.meet": "Buail le daoine",
+  "family.teen.profile": "Cé a fheiceann do stádas, do ghrianghraf, Faoi agus Feicthe ar deireadh ar líne",
+  "family.teen.quiet": "Uaireanta ciúnais",
+  "family.teen.media": "Meáin ó dhaoine nach teagmhálacha leat iad",
+  "family.teen.mediaValue": "Fanann sé go dtapálann tú é",
+  "family.teen.lockedNote": "Fanann siad mar a shocraigh {name} iad agus tú faoi mhaoirseacht. Má theastaíonn uait ceann acu a athrú, iarr orthu é.",
+  "family.teen.messagesContacts": "Do theagmhálacha",
+  "family.teen.messagesApprove": "Do theagmhálacha, agus daoine a ndeir {name} tá leo",
+  "family.teen.groupsContacts": "Do theagmhálacha",
+  "family.teen.groupsApprove": "Le tá {name} amháin",
+  "family.teen.groupsNobody": "Gan duine. Oibríonn naisc chuiridh fós.",
+  "family.teen.profileContacts": "Do theagmhálacha",
+  "family.teen.profileNobody": "Gan duine",
+  "family.teen.sees.title": "Cad a fheiceann {name}",
+  "family.teen.sees.groups": "Nuair a théann tú isteach i ngrúpa nó a fhágann tú grúpa, agus cé mhéad duine atá ann",
+  "family.teen.sees.size": "Nuair a shroicheann grúpa a bhfuil tú ann 30, 100 nó 250 duine",
+  "family.teen.sees.requests": "Nuair a fhaigheann tú iarratas teachtaireachta, ach ní cé uaidh a thagann sé",
+  "family.teen.sees.approve": "Cé atá ag iarraidh teachtaireacht a chur chugat nó tú a chur le grúpa, ionas gur féidir leo tá nó níl a rá",
+  "family.teen.never.title": "Cad nach bhfeiceann {name} riamh",
+  "family.teen.never.messages": "Do theachtaireachtaí, grianghraif, nótaí gutha, glaonna nó nuashonruithe stádais",
+  "family.teen.never.who": "Cé leis a labhraíonn tú",
+  "family.teen.never.groups": "Ainmneacha grúpaí, nó cé atá iontu",
+  "family.teen.never.note": "Ní féidir le Parley do theachtaireachtaí a léamh ach an oiread. Taispeántar gach rabhadh a fhaigheann {name} duit freisin, i do chomhrá leo.",
+  "family.teen.askEnd": "Iarr deireadh a chur leis an maoirseacht",
+  "family.teen.askEndSub": "Cuirtear in iúl do {name}. Tagann deireadh leis tar éis 7 lá, nó níos luaithe má aontaíonn siad.",
+  "family.teen.askEndTitle": "Iarr deireadh a chur leis an maoirseacht?",
+  "family.teen.askEndBody": "Cuirfear in iúl do {name}. Tagann deireadh leis an maoirseacht ar {date}, nó níos luaithe má aontaíonn siad. Is féidir leat d’intinn a athrú go dtí sin.",
+  "family.teen.askEndAction": "Iarr deireadh",
+  "family.teen.asked": "Cuireadh in iúl do {name}",
+  "family.teen.ending": "Tagann deireadh leis an maoirseacht ar {date}",
+  "family.teen.endingSub": "Nó níos luaithe, má aontaíonn {name}.",
+  "family.teen.keep": "Coinnigh an mhaoirseacht",
+  "family.teen.kept": "Fanann an mhaoirseacht ar siúl. Cuireadh in iúl do {name}.",
   "family.on": "On", // en
-  "family.off": "Off", // en
-  "family.quiet.span": "{from} to {to}", // en
-  "family.setBy": "Set by {name}", // en
-  "family.held": "{name} set this in Family. Ask them if you’d like it changed.", // en
-  "family.quietRow": "Quiet hours", // en
-  "family.quietRowSub": "{span}, set by {name}. Only {name}’s calls ring then.", // en
-  "family.parent.pick": "Whose account", // en
-  "family.parent.since": "Supervised since {date}", // en
-  "family.parent.reach": "Who can reach {name}", // en
-  "family.parent.messages": "Who can message {name}", // en
-  "family.parent.groups": "Who can add {name} to groups", // en
-  "family.parent.messagesContacts": "Contacts only", // en
-  "family.parent.messagesContactsSub": "People {name} doesn’t know can’t start a chat", // en
-  "family.parent.messagesApprove": "Contacts, and people you say yes to", // en
-  "family.parent.messagesApproveSub": "Someone new waits for your yes before {name} sees anything from them", // en
-  "family.parent.groupsContacts": "Contacts only", // en
-  "family.parent.groupsContactsSub": "Only people {name} knows can add them", // en
-  "family.parent.groupsApprove": "Ask me first", // en
-  "family.parent.groupsApproveSub": "Each time someone adds {name} to a group, you say yes or no", // en
-  "family.parent.groupsNobody": "Nobody", // en
-  "family.parent.groupsNobodySub": "{name} can still join with an invite link someone sends them", // en
-  "family.parent.use": "What {name} can use", // en
-  "family.parent.channels": "Channels", // en
-  "family.parent.channelsSub": "Following public channels", // en
-  "family.parent.meet": "Meet people", // en
-  "family.parent.meetSub": "Finding, and being found by, people they don’t know", // en
-  "family.parent.profile": "Who sees their status, photo, about and last seen", // en
-  "family.parent.profileContacts": "Contacts only", // en
-  "family.parent.profileContactsSub": "Anyone else sees only their name", // en
-  "family.parent.profileNobody": "Nobody", // en
-  "family.parent.profileNobodySub": "No one sees their status, photo, about or last seen", // en
-  "family.parent.profileGroup": "Profile", // en
-  "family.parent.quiet": "Quiet hours", // en
-  "family.parent.quietSub": "No alerts on {name}’s phone between these times. Your calls still ring.", // en
-  "family.parent.quietFrom": "From", // en
+  "family.off": "As",
+  "family.quiet.span": "{from} go {to}",
+  "family.setBy": "Socraithe ag {name}",
+  "family.held": "Shocraigh {name} é seo sa Teaghlach. Má theastaíonn uait é a athrú, iarr orthu é.",
+  "family.quietRow": "Uaireanta ciúnais",
+  "family.quietRowSub": "{span}, socraithe ag {name}. Ní bhuaileann ach glaonna {name} ansin.",
+  "family.parent.pick": "Cén cuntas",
+  "family.parent.since": "Faoi mhaoirseacht ó {date}",
+  "family.parent.reach": "Cé atá in ann teagmháil a dhéanamh le {name}",
+  "family.parent.messages": "Cé a fhéadfaidh teachtaireacht a chur chuig {name}",
+  "family.parent.groups": "Cé a fhéadfaidh {name} a chur le grúpaí",
+  "family.parent.messagesContacts": "Teagmhálacha amháin",
+  "family.parent.messagesContactsSub": "Ní féidir le daoine nach bhfuil aithne ag {name} orthu comhrá a thosú",
+  "family.parent.messagesApprove": "Teagmhálacha, agus daoine a ndeir tú tá leo",
+  "family.parent.messagesApproveSub": "Fanann duine nua le do tá sula bhfeiceann {name} aon rud uathu",
+  "family.parent.groupsContacts": "Teagmhálacha amháin",
+  "family.parent.groupsContactsSub": "Ní féidir ach le daoine a bhfuil aithne ag {name} orthu iad a chur le grúpa",
+  "family.parent.groupsApprove": "Fiafraigh díom ar dtús",
+  "family.parent.groupsApproveSub": "Gach uair a chuireann duine éigin {name} le grúpa, deir tú tá nó níl",
+  "family.parent.groupsNobody": "Gan duine",
+  "family.parent.groupsNobodySub": "Is féidir le {name} dul isteach fós le nasc cuiridh a sheolann duine éigin chucu",
+  "family.parent.use": "Cad is féidir le {name} a úsáid",
+  "family.parent.channels": "Cainéil",
+  "family.parent.channelsSub": "Cainéil phoiblí a leanúint",
+  "family.parent.meet": "Buail le daoine",
+  "family.parent.meetSub": "Daoine nach bhfuil aithne acu orthu a aimsiú, agus a bheith le fáil acu",
+  "family.parent.profile": "Cé a fheiceann a stádas, a ngrianghraf, Faoi agus Feicthe ar deireadh ar líne",
+  "family.parent.profileContacts": "Teagmhálacha amháin",
+  "family.parent.profileContactsSub": "Ní fheiceann aon duine eile ach a n-ainm",
+  "family.parent.profileNobody": "Gan duine",
+  "family.parent.profileNobodySub": "Ní fheiceann aon duine a stádas, a ngrianghraf, Faoi ná Feicthe ar deireadh ar líne",
+  "family.parent.profileGroup": "Próifíl",
+  "family.parent.quiet": "Uaireanta ciúnais",
+  "family.parent.quietSub": "Gan fógraí ar ghuthán {name} idir na hamanna seo. Buaileann do ghlaonna fós.",
+  "family.parent.quietFrom": "Ó",
   "family.parent.quietTo": "To", // en
-  "family.parent.quietNote": "On {name}’s own clock, wherever they are.", // en
-  "family.parent.media": "Media from people they don’t know", // en
-  "family.parent.mediaSub": "Photos, videos and files from people who aren’t {name}’s contacts wait for a tap. Always on.", // en
-  "family.parent.waiting": "Waiting for you", // en
-  "family.parent.askMessage": "Wants to message {name}", // en
-  "family.parent.askGroup_one": "Wants to add {name} to a group of {count} person", // en
-  "family.parent.askGroup_other": "Wants to add {name} to a group of {count} people", // en
-  "family.parent.askNote": "You see who is asking, so you can decide. You never see what they wrote.", // en
-  "family.parent.allow": "Say yes", // en
-  "family.parent.decline": "Say no", // en
-  "family.parent.allowLabel": "Say yes to {name}", // en
-  "family.parent.declineLabel": "Say no to {name}", // en
-  "family.parent.allowedMessage": "Done. {name} sees it in their message requests.", // en
-  "family.parent.allowedGroup": "Done. {name} is in the group now.", // en
-  "family.parent.declined": "Done. {name} won’t see it.", // en
-  "family.parent.endAsked": "{name} asked to end supervision", // en
-  "family.parent.endAskedSub": "It ends on {date}. You can agree and end it now.", // en
-  "family.parent.agree": "End it now", // en
-  "family.parent.end": "Stop supervising", // en
-  "family.parent.endTitle": "Stop supervising {name}?", // en
-  "family.parent.endBody": "Their settings stay as they are now, and become theirs to change. You’ll both be told.", // en
-  "family.parent.endAction": "Stop supervising", // en
-  "family.parent.ended": "You no longer supervise {name}’s account", // en
-  "family.parent.another": "Supervise another account", // en
-  "family.parent.anotherSub": "Each teen has their own settings", // en
-  "family.channelsOff.title": "Channels are off", // en
-  "family.channelsOff.text": "{name} turned off channels for your account in Family. You can ask them about it.", // en
-  "family.meetOff.title": "Meet people is off", // en
-  "family.meetOff.text": "{name} turned off Meet people for your account, so people you don’t know can’t find you here.", // en
-  "chats.voiceTranscriptsNoteLocal": "Your voice messages are written down on this device. The recording doesn’t leave it.", // en
-  "chats.voiceTranscriptsNoteSoon": "This browser can write {language} down on this device once it has downloaded it, which starts with your next voice message. Until then, its speech service hears each recording: Chrome sends it to Google, and Edge to Microsoft.", // en
-  "chats.voiceTranscriptsNoteService": "To write a voice message down, this browser’s speech service hears the recording: Chrome sends it to Google, and Edge to Microsoft.", // en
-  "chats.voiceTranscriptsNoteNone": "This browser can’t write voice messages down, so they’re sent without words.", // en
-  "section.business": "Business tools", // en
-  "home.businessSub": "Profile, hours, catalogue, labels", // en
-  "home.businessOn": "On · {category}", // en
-  "business.introTitle": "Parley for business", // en
-  "business.introBody": "Everything a small shop needs, free: a business profile, opening hours, greeting and away notes, quick replies, labels and a catalogue. No fees per message, no ads, and your chats stay end-to-end encrypted.", // en
-  "business.account": "Business account", // en
-  "business.accountOn": "Customers see your business profile and the Business mark", // en
-  "business.accountOff": "Turn on to use the tools below", // en
-  "business.turnedOn": "Business tools are on", // en
-  "business.turnedOff": "Business tools are off. Your profile is kept for when you turn them back on.", // en
-  "business.cantLoad": "Business tools didn’t load. Check your connection and try again.", // en
-  "business.profileTitle": "Business profile", // en
-  "business.profileNote": "Your business profile is public: anyone on Parley who can see you can read it, as they can your name and photo.", // en
-  "business.category": "Category", // en
-  "business.description": "Description", // en
-  "business.descriptionHint": "What you sell or do, in a line or two", // en
-  "business.address": "Address", // en
-  "business.addressHint": "Where customers can find you", // en
-  "business.website": "Website", // en
+  "family.parent.quietNote": "Ar chlog {name} féin, cibé áit a bhfuil siad.",
+  "family.parent.media": "Meáin ó dhaoine nach bhfuil aithne acu orthu",
+  "family.parent.mediaSub": "Fanann grianghraif, físeáin agus comhaid ó dhaoine nach teagmhálacha le {name} iad le tapáil. I gcónaí ar siúl.",
+  "family.parent.waiting": "Ag fanacht leat",
+  "family.parent.askMessage": "Ag iarraidh teachtaireacht a chur chuig {name}",
+  "family.parent.askGroup_one": "Ag iarraidh {name} a chur le grúpa de {count} duine",
+  "family.parent.askGroup_other": "Ag iarraidh {name} a chur le grúpa de {count} duine",
+  "family.parent.askGroup_two": "Ag iarraidh {name} a chur le grúpa de {count} dhuine",
+  "family.parent.askGroup_few": "Ag iarraidh {name} a chur le grúpa de {count} dhuine",
+  "family.parent.askGroup_many": "Ag iarraidh {name} a chur le grúpa de {count} nduine",
+  "family.parent.askNote": "Feiceann tú cé atá ag iarraidh, ionas gur féidir leat cinneadh a dhéanamh. Ní fheiceann tú riamh an méid a scríobh siad.",
+  "family.parent.allow": "Abair tá",
+  "family.parent.decline": "Abair níl",
+  "family.parent.allowLabel": "Abair tá le {name}",
+  "family.parent.declineLabel": "Abair níl le {name}",
+  "family.parent.allowedMessage": "Déanta. Feiceann {name} é ina n-iarratais teachtaireachta.",
+  "family.parent.allowedGroup": "Déanta. Tá {name} sa ghrúpa anois.",
+  "family.parent.declined": "Déanta. Ní fheicfidh {name} é.",
+  "family.parent.endAsked": "D’iarr {name} deireadh a chur leis an maoirseacht",
+  "family.parent.endAskedSub": "Tagann deireadh leis ar {date}. Is féidir leat aontú agus deireadh a chur leis anois.",
+  "family.parent.agree": "Cuir deireadh leis anois",
+  "family.parent.end": "Stop den mhaoirseacht",
+  "family.parent.endTitle": "Stop de mhaoirseacht a dhéanamh ar {name}?",
+  "family.parent.endBody": "Fanann a socruithe mar atá siad anois, agus is leo féin iad le hathrú. Cuirfear in iúl don bheirt agaibh.",
+  "family.parent.endAction": "Stop den mhaoirseacht",
+  "family.parent.ended": "Níl tú ag déanamh maoirseachta ar chuntas {name} a thuilleadh",
+  "family.parent.another": "Déan maoirseacht ar chuntas eile",
+  "family.parent.anotherSub": "Tá socruithe ar leith ag gach déagóir",
+  "family.channelsOff.title": "Tá cainéil múchta",
+  "family.channelsOff.text": "Mhúch {name} cainéil do do chuntas sa Teaghlach. Is féidir leat fiafraí díobh faoi.",
+  "family.meetOff.title": "Tá Buail le daoine múchta",
+  "family.meetOff.text": "Mhúch {name} Buail le daoine do do chuntas, mar sin ní féidir le daoine nach bhfuil aithne agat orthu thú a aimsiú anseo.",
+  "section.business": "Uirlisí gnó",
+  "home.businessSub": "Próifíl, uaireanta, catalóg, lipéid",
+  "home.businessOn": "Ar siúl · {category}",
+  "business.introTitle": "Parley do ghnó",
+  "business.introBody": "Gach rud a theastaíonn ó shiopa beag, saor in aisce: próifíl ghnó, uaireanta oscailte, nótaí beannachta agus as láthair, freagraí tapa, lipéid agus catalóg. Gan táillí in aghaidh na teachtaireachta, gan fógraí, agus fanann do chomhráite criptithe ó cheann go ceann.",
+  "business.account": "Cuntas gnó",
+  "business.accountOn": "Feiceann custaiméirí do phróifíl ghnó agus an marc Gnó",
+  "business.accountOff": "Cuir ar siúl chun na huirlisí thíos a úsáid",
+  "business.turnedOn": "Tá uirlisí gnó ar siúl",
+  "business.turnedOff": "Tá uirlisí gnó as. Coinnítear do phróifíl go dtí go gcuireann tú ar siúl arís iad.",
+  "business.cantLoad": "Níor lódáladh uirlisí gnó. Seiceáil do cheangal agus bain triail eile as.",
+  "business.profileTitle": "Próifíl ghnó",
+  "business.profileNote": "Tá do phróifíl ghnó poiblí: is féidir le duine ar bith ar Parley atá in ann tú a fheiceáil í a léamh, mar a fheiceann siad d’ainm agus do ghrianghraf.",
+  "business.category": "Catagóir",
+  "business.description": "Cur síos",
+  "business.descriptionHint": "An rud a dhíolann tú nó a dhéanann tú, i líne nó dhó",
+  "business.address": "Seoladh",
+  "business.addressHint": "An áit ar féidir le custaiméirí tú a aimsiú",
+  "business.website": "Suíomh gréasáin",
   "business.websiteHint": "shop.example.com", // en
-  "business.email": "Email", // en
+  "business.email": "Ríomhphost",
   "business.emailHint": "orders@example.com", // en
-  "business.notSet": "Not set", // en
-  "business.saved": "Saved", // en
-  "business.hoursTitle": "Opening hours", // en
-  "business.hoursRow": "Hours", // en
-  "business.hoursNone": "Not set, so customers never see you as closed", // en
+  "business.notSet": "Gan socrú",
+  "business.saved": "Sábháilte",
+  "business.hoursTitle": "Uaireanta oscailte",
+  "business.hoursRow": "Uaireanta",
+  "business.hoursNone": "Gan socrú, mar sin ní fheiceann custaiméirí go bhfuil tú dúnta riamh",
   "business.hoursSummary": "{state} · {when}", // en
-  "business.hoursSetHint": "While you’re closed, your away note shows by itself.", // en
-  "business.hoursZone": "Time zone", // en
-  "business.hoursZoneHint": "Your hours are kept in this time zone, so customers anywhere see when you’re open.", // en
-  "business.hoursOpen": "Opens", // en
-  "business.hoursClose": "Closes", // en
-  "business.hoursOpenOn": "Opens on {day}", // en
-  "business.hoursCloseOn": "Closes on {day}", // en
-  "business.hoursAllDay": "Open 24 hours", // en
-  "business.hoursClosed": "Closed", // en
-  "business.hoursDay": "Open on {day}", // en
-  "business.hoursPastMidnight": "Closes after midnight", // en
-  "business.hoursSaved": "Opening hours saved", // en
-  "business.hoursCleared": "Opening hours removed", // en
-  "business.hoursRemove": "Remove opening hours", // en
-  "business.hoursNoneOpen": "Open at least one day, or remove your opening hours.", // en
-  "business.notesTitle": "Messages to customers", // en
-  "business.notesNote": "These show in your customers’ own app. Nothing is sent as a message, so your chats stay end-to-end encrypted.", // en
-  "business.greeting": "Greeting", // en
-  "business.greetingSub": "Shows at the top of a new chat with you", // en
-  "business.greetingPlaceholder": "Hi! Thanks for getting in touch. How can we help?", // en
-  "business.away": "Away note", // en
-  "business.awaySub": "Shows above the message box while you’re closed", // en
-  "business.awayPlaceholder": "We’re closed right now. We’ll reply as soon as we open.", // en
-  "business.awayNow": "Away now", // en
-  "business.awayNowSub": "Show your away note now, whatever your hours say", // en
-  "business.awayNowNeedsNote": "Write an away note first, then turn on Away now.", // en
-  "business.toolsTitle": "Tools", // en
-  "business.quickReplies": "Quick replies", // en
-  "business.quickRepliesSub": "Type / in a chat to use one", // en
-  "business.labels": "Labels", // en
-  "business.labelsSub": "Sort your chats: New customer, Paid…", // en
-  "business.catalogue": "Catalogue", // en
-  "business.catalogueSub": "Show what you sell, and send it into any chat", // en
-  "business.preview": "See your profile as customers do", // en
-  "business.previewTitle": "Your business profile", // en
-  "business.free": "Free for every business. No fees per message, no paid badges, no ads.", // en
-  "business.category.shop": "Shop", // en
-  "business.category.food": "Food and drink", // en
-  "business.category.grocery": "Grocery", // en
-  "business.category.clothing": "Clothing and shoes", // en
-  "business.category.beauty": "Beauty, salon and spa", // en
-  "business.category.health": "Health and medical", // en
-  "business.category.education": "Education and tuition", // en
-  "business.category.professional": "Professional services", // en
-  "business.category.home": "Home services and repairs", // en
-  "business.category.auto": "Cars and bikes", // en
-  "business.category.travel": "Travel and hotels", // en
-  "business.category.events": "Events and photography", // en
-  "business.category.tech": "Phones, computers and electronics", // en
-  "business.category.other": "Other business", // en
-  "business.quick.title": "Quick replies", // en
-  "business.quick.empty": "No quick replies yet. Save the answers you give most, then type / in any chat to send one.", // en
-  "business.quick.add": "New quick reply", // en
-  "business.quick.edit": "Edit quick reply", // en
-  "business.quick.shortcut": "Shortcut", // en
-  "business.quick.shortcutHint": "Letters and numbers, no spaces", // en
-  "business.quick.text": "Reply", // en
-  "business.quick.delete": "Delete quick reply", // en
-  "business.quick.taken": "Another quick reply already has this shortcut.", // en
-  "business.quick.limit": "You can save up to {max} quick replies.", // en
-  "business.quick.defaultThanks": "Thank you for your order! We’ll let you know as soon as it’s ready.", // en
-  "business.quick.defaultShortcut": "thanks", // en
-  "business.quick.saved": "Quick reply saved", // en
-  "business.quick.deleted": "Quick reply deleted", // en
-  "business.labels.title": "Labels", // en
-  "business.labels.hint": "Put labels on chats from a chat’s menu or its info, then filter by them in Chats.", // en
-  "business.labels.add": "New label", // en
-  "business.labels.edit": "Edit label", // en
-  "business.labels.name": "Label name", // en
-  "business.labels.color": "Colour", // en
-  "business.labels.colorName": "Colour {n}", // en
-  "business.labels.delete": "Delete label", // en
-  "business.labels.deleteTitle": "Delete this label?", // en
-  "business.labels.deleteBody": "It comes off every chat it’s on. The chats stay as they are.", // en
-  "business.labels.chats_one": "{count} chat", // en
-  "business.labels.chats_other": "{count} chats", // en
-  "business.labels.limit": "You can have up to {max} labels.", // en
-  "business.labels.empty": "No labels yet.", // en
-  "business.labels.default.newCustomer": "New customer", // en
-  "business.labels.default.newOrder": "New order", // en
-  "business.labels.default.pendingPayment": "Pending payment", // en
-  "business.labels.default.paid": "Paid", // en
-  "business.labels.default.orderComplete": "Order complete", // en
-  "business.items.title": "Catalogue", // en
-  "business.items.empty": "Add what you sell: a photo, a name and a price. Customers see it on your profile, and you can send any item into a chat.", // en
-  "business.items.add": "Add item", // en
-  "business.items.edit": "Edit item", // en
-  "business.items.count": "{count} of {max}", // en
-  "business.items.photos": "Photos", // en
-  "business.items.addPhoto": "Add photo", // en
-  "business.items.removePhoto": "Remove photo", // en
-  "business.items.photosHint": "Up to {max} photos. The first one shows in your catalogue.", // en
-  "business.items.name": "Name", // en
-  "business.items.price": "Price", // en
-  "business.items.priceHint": "Leave empty to show no price", // en
-  "business.items.currency": "Currency", // en
-  "business.items.description": "Description", // en
-  "business.items.link": "Link", // en
-  "business.items.linkHint": "A web page for this item, if it has one", // en
-  "business.items.delete": "Remove from catalogue", // en
-  "business.items.deleteTitle": "Remove this item?", // en
-  "business.items.deleteBody": "It goes from your catalogue. Cards you’ve already sent stay in their chats.", // en
-  "business.items.saved": "Item saved", // en
-  "business.items.removed": "Item removed", // en
-  "business.items.uploading": "Adding photo…", // en
-  "business.items.full": "Your catalogue is full ({max} items). Remove one to add another.", // en
-  "business.items.photoFailed": "That photo couldn’t be added. Try another one.", // en
-  "autoDownload.roaming": "When roaming", // en
-  "autoDownload.roamingNote": "What’s ticked downloads by itself while your phone is roaming. Anything else waits for a tap.", // en
-  "autoDownload.roamingUnknown": "What’s ticked downloads by itself while your phone is roaming. This device can’t tell when it’s roaming, so on mobile data it follows the mobile data list. The Android app can tell.", // en
-  "autoDownload.strangers": "From people who aren’t your contacts", // en
-  "autoDownload.strangersOn": "Only when you tap", // en
-  "autoDownload.strangersOff": "As the lists above say", // en
-  "autoDownload.strangersSwitch": "Only when you tap, from people who aren’t your contacts", // en
-  "cleanup.title": "Remove old media from this device", // en
-  "cleanup.off": "Off", // en
-  "cleanup.30d": "After 30 days", // en
-  "cleanup.90d": "After 90 days", // en
-  "cleanup.1y": "After 1 year", // en
-  "cleanup.offSub": "Media stays on this device until you delete it", // en
-  "cleanup.30dSub": "For a phone that’s short on space", // en
-  "cleanup.90dSub": "Keeps about the last three months", // en
-  "cleanup.1ySub": "Keeps about the last year", // en
-  "cleanup.note": "Media this device has kept for longer goes, when Parley opens and once a day. Starred messages, your saved files and chat theme photos keep theirs. Only the copy on this device goes: the message stays, and its media downloads again when you open it.", // en
-  "cleanup.pending": "Runs when Parley opens, and once a day after that.", // en
-  "cleanup.last_one": "Last run {when}: removed {count} file, freeing {size}.", // en
-  "cleanup.last_other": "Last run {when}: removed {count} files, freeing {size}.", // en
-  "cleanup.lastNone": "Last run {when}: nothing was old enough to remove.", // en
-  "cleanup.done_one": "Removed {count} old file from this device, freeing {size}", // en
-  "cleanup.done_other": "Removed {count} old files from this device, freeing {size}", // en
-  "cleanup.doneNone": "Nothing on this device is old enough to remove yet", // en
-  "manage.legendPhotos": "Photos", // en
-  "manage.legendVideos": "Videos", // en
-  "manage.legendAudio": "Audio", // en
-  "manage.legendDocuments": "Documents", // en
-  "manage.legendOtherMedia": "Other media", // en
-  "manage.kindValue": "{kind} {size}", // en
-  "manage.barKinds": "Storage this browser gives Parley. Media: {kinds}. Other data: {other}. Free: {free}.", // en
-  "manage.biggest": "Biggest files", // en
-  "manage.biggestSub": "Everything on this device, largest first, with its chat and date", // en
-  "manage.rowLabel": "{name}, {place}, {date}, {size}", // en
-  "manage.showMore_one": "Show {count} more", // en
-  "manage.showMore_other": "Show {count} more", // en
-  "manage.dupes": "Duplicates", // en
-  "manage.dupesChecking": "Looking for copies…", // en
-  "manage.dupesCheckingCount_one": "Comparing {count} file…", // en
-  "manage.dupesCheckingCount_other": "Comparing {count} files…", // en
-  "manage.dupesNone": "None found", // en
-  "manage.dupesFound_one": "{count} extra copy · {size} to free", // en
-  "manage.dupesFound_other": "{count} extra copies · {size} to free", // en
-  "manage.dupesFree": "{size} to free", // en
-  "manage.dupesSub_one": "{count} extra copy of a file kept here", // en
-  "manage.dupesSub_other": "{count} extra copies of files kept here", // en
-  "manage.dupesAll": "Keep one of each", // en
-  "manage.dupesAllBody": "One copy of each file stays on this device. The others leave it: their messages stay, and download again when you open them.", // en
-  "manage.copies_one": "{count} copy · {size}", // en
-  "manage.copies_other": "{count} copies · {size} each", // en
-  "manage.frees": "Frees {size}", // en
-  "manage.keep": "Keep", // en
-  "manage.keepWhich": "Which copy to keep", // en
-  "manage.keepThis": "Keep this copy: {name}, {place}, {date}", // en
-  "manage.keepOne": "Keep one, delete the rest", // en
-  "manage.dupesEmptyTitle": "No duplicates on this device", // en
-  "manage.dupesEmptyText": "When the same file is kept here twice, sent in two chats or sent again, it shows here.", // en
-  "manage.dupesNote": "Copies are found by what’s in them, not their names, and only among files that are wholly on this device. The copies you delete stay in their chats and download again when you open them.", // en
-  "strict.lineMedia": "Media from strangers waits until you tap it", // en
+  "business.hoursSetHint": "Nuair a bhíonn tú dúnta, taispeánann do nóta as láthair é féin.",
+  "business.hoursZone": "Crios ama",
+  "business.hoursZoneHint": "Coinnítear d’uaireanta sa chrios ama seo, mar sin feiceann custaiméirí in áit ar bith cathain a bhíonn tú oscailte.",
+  "business.hoursOpen": "Osclaíonn",
+  "business.hoursClose": "Dúnann",
+  "business.hoursOpenOn": "Osclaíonn ar {day}",
+  "business.hoursCloseOn": "Dúnann ar {day}",
+  "business.hoursAllDay": "Oscailte 24 uair an chloig",
+  "business.hoursClosed": "Dúnta",
+  "business.hoursDay": "Oscailte ar {day}",
+  "business.hoursPastMidnight": "Dúnann tar éis meán oíche",
+  "business.hoursSaved": "Sábháladh na huaireanta oscailte",
+  "business.hoursCleared": "Baineadh na huaireanta oscailte",
+  "business.hoursRemove": "Bain na huaireanta oscailte",
+  "business.hoursNoneOpen": "Bí oscailte ar a laghad lá amháin, nó bain d’uaireanta oscailte.",
+  "business.notesTitle": "Teachtaireachtaí do chustaiméirí",
+  "business.notesNote": "Taispeántar iad in aip do chustaiméirí féin. Ní sheoltar aon rud mar theachtaireacht, mar sin fanann do chomhráite criptithe ó cheann go ceann.",
+  "business.greeting": "Beannacht",
+  "business.greetingSub": "Taispeántar é ag barr comhrá nua leat",
+  "business.greetingPlaceholder": "Dia duit! Go raibh maith agat as dul i dteagmháil. Conas is féidir linn cabhrú leat?",
+  "business.away": "Nóta as láthair",
+  "business.awaySub": "Taispeántar é os cionn an bhosca teachtaireachta nuair a bhíonn tú dúnta",
+  "business.awayPlaceholder": "Táimid dúnta faoi láthair. Freagróimid a luaithe a osclaímid.",
+  "business.awayNow": "As láthair anois",
+  "business.awayNowSub": "Taispeáin do nóta as láthair anois, cibé a deir d’uaireanta",
+  "business.awayNowNeedsNote": "Scríobh nóta as láthair ar dtús, ansin cuir As láthair anois ar siúl.",
+  "business.toolsTitle": "Uirlisí",
+  "business.quickReplies": "Freagraí tapa",
+  "business.quickRepliesSub": "Scríobh / i gcomhrá chun ceann a úsáid",
+  "business.labels": "Lipéid",
+  "business.labelsSub": "Sórtáil do chomhráite: Custaiméir nua, Íoctha…",
+  "business.catalogue": "Catalóg",
+  "business.catalogueSub": "Taispeáin an rud a dhíolann tú, agus seol isteach in aon chomhrá é",
+  "business.preview": "Féach ar do phróifíl mar a fheiceann custaiméirí í",
+  "business.previewTitle": "Do phróifíl ghnó",
+  "business.free": "Saor in aisce do gach gnó. Gan táillí in aghaidh na teachtaireachta, gan suaitheantais íoctha, gan fógraí.",
+  "business.category.shop": "Siopa",
+  "business.category.food": "Bia agus deoch",
+  "business.category.grocery": "Grósaeireacht",
+  "business.category.clothing": "Éadaí agus bróga",
+  "business.category.beauty": "Áilleacht, salón agus spá",
+  "business.category.health": "Sláinte agus míochaine",
+  "business.category.education": "Oideachas agus teagasc",
+  "business.category.professional": "Seirbhísí gairmiúla",
+  "business.category.home": "Seirbhísí baile agus deisiúcháin",
+  "business.category.auto": "Carranna agus rothair",
+  "business.category.travel": "Taisteal agus óstáin",
+  "business.category.events": "Imeachtaí agus grianghrafadóireacht",
+  "business.category.tech": "Gutháin, ríomhairí agus leictreonaic",
+  "business.category.other": "Gnó eile",
+  "business.quick.title": "Freagraí tapa",
+  "business.quick.empty": "Níl aon fhreagra tapa ann go fóill. Sábháil na freagraí a thugann tú is minice, ansin scríobh / in aon chomhrá chun ceann a sheoladh.",
+  "business.quick.add": "Freagra tapa nua",
+  "business.quick.edit": "Cuir an freagra tapa in eagar",
+  "business.quick.shortcut": "Aicearra",
+  "business.quick.shortcutHint": "Litreacha agus uimhreacha, gan spásanna",
+  "business.quick.text": "Freagra",
+  "business.quick.delete": "Scrios an freagra tapa",
+  "business.quick.taken": "Tá an t-aicearra seo ag freagra tapa eile cheana féin.",
+  "business.quick.limit": "Is féidir suas le {max} freagra tapa a shábháil.",
+  "business.quick.defaultThanks": "Go raibh maith agat as d’ordú! Cuirfimid in iúl duit a luaithe a bheidh sé réidh.",
+  "business.quick.defaultShortcut": "buíochas",
+  "business.quick.saved": "Sábháladh an freagra tapa",
+  "business.quick.deleted": "Scriosadh an freagra tapa",
+  "business.labels.title": "Lipéid",
+  "business.labels.hint": "Cuir lipéid ar chomhráite ó roghchlár an chomhrá nó ón eolas faoi, ansin scag de réir lipéad iad i gComhráite.",
+  "business.labels.add": "Lipéad nua",
+  "business.labels.edit": "Cuir an lipéad in eagar",
+  "business.labels.name": "Ainm an lipéid",
+  "business.labels.color": "Dath",
+  "business.labels.colorName": "Dath {n}",
+  "business.labels.delete": "Scrios an lipéad",
+  "business.labels.deleteTitle": "Scrios an lipéad seo?",
+  "business.labels.deleteBody": "Baintear de gach comhrá a bhfuil sé air é. Fanann na comhráite mar atá siad.",
+  "business.labels.chats_one": "{count} comhrá",
+  "business.labels.chats_other": "{count} comhrá",
+  "business.labels.chats_two": "{count} chomhrá",
+  "business.labels.chats_few": "{count} chomhrá",
+  "business.labels.chats_many": "{count} gcomhrá",
+  "business.labels.limit": "Is féidir suas le {max} lipéad a bheith agat.",
+  "business.labels.empty": "Níl aon lipéad ann go fóill.",
+  "business.labels.default.newCustomer": "Custaiméir nua",
+  "business.labels.default.newOrder": "Ordú nua",
+  "business.labels.default.pendingPayment": "Íocaíocht ar feitheamh",
+  "business.labels.default.paid": "Íoctha",
+  "business.labels.default.orderComplete": "Ordú críochnaithe",
+  "business.items.title": "Catalóg",
+  "business.items.empty": "Cuir leis an rud a dhíolann tú: grianghraf, ainm agus praghas. Feiceann custaiméirí é ar do phróifíl, agus is féidir leat aon mhír a sheoladh isteach i gcomhrá.",
+  "business.items.add": "Cuir mír leis",
+  "business.items.edit": "Cuir an mhír in eagar",
+  "business.items.count": "{count} as {max}",
+  "business.items.photos": "Grianghraif",
+  "business.items.addPhoto": "Cuir grianghraf leis",
+  "business.items.removePhoto": "Bain an grianghraf",
+  "business.items.photosHint": "Suas le {max} grianghraf. Taispeántar an chéad cheann i do chatalóg.",
+  "business.items.name": "Ainm",
+  "business.items.price": "Praghas",
+  "business.items.priceHint": "Fág folamh gan praghas a thaispeáint",
+  "business.items.currency": "Airgeadra",
+  "business.items.description": "Cur síos",
+  "business.items.link": "Nasc",
+  "business.items.linkHint": "Leathanach gréasáin don mhír seo, má tá ceann aici",
+  "business.items.delete": "Bain ón gcatalóg",
+  "business.items.deleteTitle": "Bain an mhír seo?",
+  "business.items.deleteBody": "Baintear ó do chatalóg í. Fanann cártaí a sheol tú cheana ina gcomhráite.",
+  "business.items.saved": "Sábháladh an mhír",
+  "business.items.removed": "Baineadh an mhír",
+  "business.items.uploading": "Grianghraf á chur leis…",
+  "business.items.full": "Tá do chatalóg lán ({max} mír). Bain ceann amach chun ceann eile a chur leis.",
+  "business.items.photoFailed": "Níorbh fhéidir an grianghraf sin a chur leis. Bain triail as ceann eile.",
 };

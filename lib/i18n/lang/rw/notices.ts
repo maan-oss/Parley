@@ -51,52 +51,52 @@ export const rw: Translation<typeof en> = {
   "rule.tagsAdmins": "{who} yahinduye igenamiterere ry’iri tsinda, ituma abayobozi gusa bashyiraho ibirango by’abanyamuryango",
   "rule.tagsAdminsYou": "Wahinduye igenamiterere ry’iri tsinda, ituma abayobozi gusa bashyiraho ibirango by’abanyamuryango",
   "rule.tagsAll": "{who} yahinduye igenamiterere ry’iri tsinda, ituma buri munyamuryango yishyiriraho ikirango cye",
-  "rule.viralAdmins": "{who} changed this group's settings to allow only admins to share messages forwarded many times", // en
-  "rule.viralAdminsYou": "You changed this group's settings to allow only admins to share messages forwarded many times", // en
-  "rule.viralAll": "{who} changed this group's settings to allow all members to share messages forwarded many times", // en
-  "rule.viralAllYou": "You changed this group's settings to allow all members to share messages forwarded many times", // en
+  "rule.viralAdmins": "{who} yahinduye igenamiterere ry’iri tsinda, ituma abayobozi gusa ari bo basangiza ubutumwa bwoherejwe ukundi inshuro nyinshi",
+  "rule.viralAdminsYou": "Wahinduye igenamiterere ry’iri tsinda, ituma abayobozi gusa ari bo basangiza ubutumwa bwoherejwe ukundi inshuro nyinshi",
+  "rule.viralAll": "{who} yahinduye igenamiterere ry’iri tsinda, ituma abanyamuryango bose bashobora gusangiza ubutumwa bwoherejwe ukundi inshuro nyinshi",
+  "rule.viralAllYou": "Wahinduye igenamiterere ry’iri tsinda, ituma abanyamuryango bose bashobora gusangiza ubutumwa bwoherejwe ukundi inshuro nyinshi",
   "rule.tagsAllYou": "Wahinduye igenamiterere ry’iri tsinda, ituma buri munyamuryango yishyiriraho ikirango cye",
   "historyShared": "{who} yasangije {names} ubutumwa bwa vuba",
   "historySharedYou": "Wasangije {names} ubutumwa bwa vuba",
   "historySharedWithYou": "{who} yagusangije ubutumwa bwa vuba",
-  "family.started": "You now supervise {teen}’s account. Alerts about it come here. You can’t see their messages.", // en
-  "family.startedTeen": "{parent} now supervises your account. They can’t read your messages or see who you talk to. Settings → Family shows exactly what they can see.", // en
-  "family.changed": "You changed {teen}’s family settings", // en
-  "family.changedTeen": "{parent} changed your family settings. Settings → Family shows them.", // en
-  "family.inGroup_one": "{teen} is now in a group of {count} person", // en
-  "family.inGroup_other": "{teen} is now in a group of {count} people", // en
-  "family.inGroupTeen_one": "{parent} was told you’re now in a group of {count} person", // en
-  "family.inGroupTeen_other": "{parent} was told you’re now in a group of {count} people", // en
-  "family.leftGroup_one": "{teen} left a group of {count} person", // en
-  "family.leftGroup_other": "{teen} left a group of {count} people", // en
-  "family.leftGroupTeen_one": "{parent} was told you left a group of {count} person", // en
-  "family.leftGroupTeen_other": "{parent} was told you left a group of {count} people", // en
-  "family.removedGroup_one": "{teen} was removed from a group of {count} person", // en
-  "family.removedGroup_other": "{teen} was removed from a group of {count} people", // en
-  "family.removedGroupTeen_one": "{parent} was told you were removed from a group of {count} person", // en
-  "family.removedGroupTeen_other": "{parent} was told you were removed from a group of {count} people", // en
-  "family.groupSize": "A group {teen} is in has reached {size} people", // en
-  "family.groupSizeTeen": "{parent} was told a group you’re in has reached {size} people", // en
-  "family.request": "{teen} got a message request", // en
-  "family.requestTeen": "{parent} was told you got a message request", // en
-  "family.askMessage": "Someone new wants to message {teen}. Open Settings → Family to say yes or no.", // en
-  "family.askMessageTeen": "Someone new wants to message you. {parent} was asked to say yes or no first.", // en
-  "family.askGroup_one": "Someone wants to add {teen} to a group of {count} person. Open Settings → Family to say yes or no.", // en
-  "family.askGroup_other": "Someone wants to add {teen} to a group of {count} people. Open Settings → Family to say yes or no.", // en
-  "family.askGroupTeen_one": "Someone wants to add you to a group of {count} person. {parent} was asked to say yes or no first.", // en
-  "family.askGroupTeen_other": "Someone wants to add you to a group of {count} people. {parent} was asked to say yes or no first.", // en
-  "family.allowedMessage": "You said yes to a message request for {teen}. It’s theirs to accept or not.", // en
-  "family.allowedMessageTeen": "{parent} said yes to a message request. It’s in your message requests, for you to accept or not.", // en
-  "family.declinedMessage": "You said no to a message request for {teen}", // en
-  "family.declinedMessageTeen": "{parent} said no to a message request for you", // en
-  "family.allowedGroup": "You said yes to adding {teen} to a group", // en
-  "family.allowedGroupTeen": "{parent} said yes to adding you to a group", // en
-  "family.declinedGroup": "You said no to adding {teen} to a group", // en
-  "family.declinedGroupTeen": "{parent} said no to adding you to a group", // en
-  "family.endAsked": "{teen} asked to end supervision. It ends in 7 days, or now if you agree in Settings → Family.", // en
-  "family.endAskedTeen": "You asked to end supervision, and {parent} was told. It ends in 7 days, or sooner if they agree.", // en
-  "family.endKept": "{teen} chose to keep supervision", // en
-  "family.endKeptTeen": "You chose to keep supervision, and {parent} was told", // en
-  "family.ended": "Supervision of {teen}’s account has ended. Their settings are theirs to change again.", // en
-  "family.endedTeen": "Supervision by {parent} has ended. Your settings are yours to change again.", // en
+  "family.started": "Ubu ugenzura konti ya {teen}. Imenyesha ryayo rizajya rije hano. Ntushobora kubona ubutumwa bwabo.",
+  "family.startedTeen": "{parent} ubu agenzura konti yawe. Ntashobora gusoma ubutumwa bwawe cyangwa kubona abo muvugana. Igenamiterere → Umuryango hakwereka neza ibyo ashobora kubona.",
+  "family.changed": "Wahinduye igenamiterere ry’umuryango rya {teen}",
+  "family.changedTeen": "{parent} yahinduye igenamiterere ry’umuryango wawe. Igenamiterere → Umuryango hakwereka ibyahindutse.",
+  "family.inGroup_one": "{teen} ubu ari mu itsinda ririmo umuntu {count}",
+  "family.inGroup_other": "{teen} ubu ari mu itsinda ririmo abantu {count}",
+  "family.inGroupTeen_one": "{parent} yabwiwe ko ubu uri mu itsinda ririmo umuntu {count}",
+  "family.inGroupTeen_other": "{parent} yabwiwe ko ubu uri mu itsinda ririmo abantu {count}",
+  "family.leftGroup_one": "{teen} yavuye mu itsinda ririmo umuntu {count}",
+  "family.leftGroup_other": "{teen} yavuye mu itsinda ririmo abantu {count}",
+  "family.leftGroupTeen_one": "{parent} yabwiwe ko wavuye mu itsinda ririmo umuntu {count}",
+  "family.leftGroupTeen_other": "{parent} yabwiwe ko wavuye mu itsinda ririmo abantu {count}",
+  "family.removedGroup_one": "{teen} yakuwe mu itsinda ririmo umuntu {count}",
+  "family.removedGroup_other": "{teen} yakuwe mu itsinda ririmo abantu {count}",
+  "family.removedGroupTeen_one": "{parent} yabwiwe ko wakuwe mu itsinda ririmo umuntu {count}",
+  "family.removedGroupTeen_other": "{parent} yabwiwe ko wakuwe mu itsinda ririmo abantu {count}",
+  "family.groupSize": "Itsinda {teen} arimo ryagejeje ku bantu {size}",
+  "family.groupSizeTeen": "{parent} yabwiwe ko itsinda urimo ryagejeje ku bantu {size}",
+  "family.request": "{teen} yabonye ubusabe bw’ubutumwa",
+  "family.requestTeen": "{parent} yabwiwe ko wabonye ubusabe bw’ubutumwa",
+  "family.askMessage": "Umuntu mushya arashaka kohereza ubutumwa kuri {teen}. Fungura Igenamiterere → Umuryango kugira ngo wemere cyangwa wange.",
+  "family.askMessageTeen": "Umuntu mushya arashaka kukohereza ubutumwa. {parent} yasabwe kubanza kwemera cyangwa kwanga.",
+  "family.askGroup_one": "Hari ushaka kongeramo {teen} mu itsinda ririmo umuntu {count}. Fungura Igenamiterere → Umuryango kugira ngo wemere cyangwa wange.",
+  "family.askGroup_other": "Hari ushaka kongeramo {teen} mu itsinda ririmo abantu {count}. Fungura Igenamiterere → Umuryango kugira ngo wemere cyangwa wange.",
+  "family.askGroupTeen_one": "Hari ushaka kukongeramo mu itsinda ririmo umuntu {count}. {parent} yasabwe kubanza kwemera cyangwa kwanga.",
+  "family.askGroupTeen_other": "Hari ushaka kukongeramo mu itsinda ririmo abantu {count}. {parent} yasabwe kubanza kwemera cyangwa kwanga.",
+  "family.allowedMessage": "Wemeye ubusabe bw’ubutumwa kuri {teen}. Ni we uzahitamo kubwemera cyangwa kutabwemera.",
+  "family.allowedMessageTeen": "{parent} yemeye ubusabe bw’ubutumwa. Buri mu busabe bwawe bw’ubutumwa, ni wowe uzahitamo kubwemera cyangwa kutabwemera.",
+  "family.declinedMessage": "Wanze ubusabe bw’ubutumwa kuri {teen}",
+  "family.declinedMessageTeen": "{parent} yanze ubusabe bw’ubutumwa kuri wowe",
+  "family.allowedGroup": "Wemeye ko {teen} yongerwa mu itsinda",
+  "family.allowedGroupTeen": "{parent} yemeye ko wongerwa mu itsinda",
+  "family.declinedGroup": "Wanze ko {teen} yongerwa mu itsinda",
+  "family.declinedGroupTeen": "{parent} yanze ko wongerwa mu itsinda",
+  "family.endAsked": "{teen} yasabye ko ubugenzuzi burangira. Buzarangira nyuma y’iminsi 7, cyangwa ubu nubyemera muri Igenamiterere → Umuryango.",
+  "family.endAskedTeen": "Wasabye ko ubugenzuzi burangira, kandi {parent} yabimenyeshejwe. Buzarangira nyuma y’iminsi 7, cyangwa vuba nabyemera.",
+  "family.endKept": "{teen} yahisemo gukomeza ubugenzuzi",
+  "family.endKeptTeen": "Wahisemo gukomeza ubugenzuzi, kandi {parent} yabimenyeshejwe",
+  "family.ended": "Ubugenzuzi kuri konti ya {teen} bwararangiye. Igenamiterere ryabo ni ryo bongera guhindura.",
+  "family.endedTeen": "Ubugenzuzi bwa {parent} bwararangiye. Igenamiterere ryawe ni ryo wongera guhindura.",
 };

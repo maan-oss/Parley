@@ -19,6 +19,7 @@ export const sw: Translation<typeof en> = {
   "playVideo": "Cheza video",
   "videoLength": "{length} · Video",
   "tapToLoad": "Gusa ili upakie",
+  "notContact": "Si mmoja wa anwani zako",
   "loadPhoto": "Pakia picha",
   "loadPhotos_one": "Pakia picha {count}",
   "loadPhotos_other": "Pakia picha {count}",
@@ -328,8 +329,7 @@ export const sw: Translation<typeof en> = {
   "scan.filter.color": "Rangi",
   "scan.filter.gray": "Kijivu",
   "scan.send": "Tuma",
+  "scan.reading": "Inasoma maandishi…",
+  "scan.skipReading": "Ruka kusoma maandishi",
   "viewer.playMotion": "Cheza mwendo",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

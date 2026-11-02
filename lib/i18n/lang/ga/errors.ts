@@ -49,6 +49,8 @@ export const ga: Translation<typeof en> = {
   "meet.translateOff": "Níl aistriúchán socraithe ar fhreastalaí Parley seo.",
   "meet.translateLimit": "An iomarca aistriúchán ag an am céanna. Fan nóiméad agus bain triail eile as.",
   "meet.translateTooLong": "Tá an teachtaireacht seo ró-fhada le haistriú.",
+  "meet.translateUnknown": "Níorbh fhéidir le Parley a insint cén teanga ina bhfuil an teachtaireacht seo.",
+  "meet.translateNotHere": "Ní féidir leis an ngléas seo teanga na teachtaireachta seo a aistriú go fóill.",
   "network": "Tharla rud éigin mícheart. Seiceáil do nasc agus bain triail eile as.",
   "auth.nameMissing": "Cuir d’ainm leis.",
   "auth.handleInvalid": "Úsáideann ainmneacha úsáideora 3–24 litir, uimhir, poncanna nó íoslínte.",
@@ -64,6 +66,18 @@ export const ga: Translation<typeof en> = {
   "auth.recoveryMismatch": "Ní mheaitseálann an cód athshlánaithe sin an t-ainm úsáideora seo.",
   "auth.botCheck": "Níorbh fhéidir linn a dhearbhú gur duine thú. Críochnaigh an seiceáil agus bain triail eile as.",
   "settings.languageUnavailable": "Níl an teanga sin ar fáil.",
+  "settings.setByParent": "Shocraigh do thuismitheoir nó do chúramóir é seo sa Teaghlach, mar sin ní féidir é a athrú anseo.",
+  "family.meetOff": "Tá Buail le daoine múchta do do chuntas sa Teaghlach.",
+  "family.channelsOff": "Tá cainéil múchta do do chuntas sa Teaghlach.",
+  "family.teenCantSupervise": "Ní féidir le cuntas faoi mhaoirseacht maoirseacht a dhéanamh ar chuntas eile.",
+  "family.codeWrong": "Níl an cód sin ceart, nó tá sé imithe in éag. Iarr cód nua.",
+  "family.ownCode": "Sin do chód féin. Cuir isteach ar fhón do dhéagóra é.",
+  "family.alreadySupervised": "Tá do chuntas i dteaghlach cheana féin.",
+  "family.parentCantJoin": "Déanann tú maoirseacht ar chuntas, mar sin ní féidir maoirseacht a dhéanamh ar do chuntas féin freisin.",
+  "family.tooManyTries": "An iomarca iarrachtaí. Fan 15 nóiméad, ansin bain triail eile as.",
+  "family.gone": "Tá an nasc teaghlaigh seo athraithe. Oscail an Teaghlach arís le feiceáil cá seasann sé.",
+  "family.rulesUnavailable": "Níorbh fhéidir na socruithe sin a shábháil. Bain triail eile as.",
+  "family.askGone": "Tugadh freagra ar an iarratas seo cheana, nó tá an grúpa nó an duine a d’iarr imithe.",
   "chats.shortcutsFull": "Tá na haicearraí lán. Bain ceann ar dtús (ar a mhéad {max}).",
   "pin.digits": "Úsáid 4 go 6 digit.",
   "pin.mismatch": "Ní mheaitseálann na PIN-anna sin. Roghnaigh do PIN arís.",
@@ -171,6 +185,9 @@ export const ga: Translation<typeof en> = {
   "schedule.badTime": "Roghnaigh am nach lú ná nóiméad uait agus laistigh de bhliain.",
   "schedule.tooMany": "Tá an iomarca teachtaireachtaí sceidealaithe agat. Seol nó cealaigh cuid acu ar dtús.",
   "schedule.gone": "Tá an teachtaireacht sceidealaithe sin seolta nó cealaithe cheana.",
+  "schedule.statusBadTime": "Roghnaigh am nach lú ná nóiméad ó anois, agus laistigh de 30 lá.",
+  "schedule.statusTooMany": "Tá an iomarca nuashonruithe sceidealaithe agat. Roinn nó cealaigh cuid acu ar dtús.",
+  "schedule.statusGone": "Roinneadh nó cealaíodh an nuashonrú sceidealaithe sin cheana.",
   "chats.notMember": "Níl tú sa chomhrá seo.",
   "chats.blocked": "Ní féidir leat teachtaireacht a sheoladh chuig an teagmháil seo.",
   "chats.notInList": "Níl an comhrá sin i do liosta.",
@@ -388,64 +405,47 @@ export const ga: Translation<typeof en> = {
   "channels.postNotFound": "Níl an phostáil sin anseo a thuilleadh.",
   "e2e.directDevices": "Tá gléas nua ag an duine seo, mar sin níor seoladh an teachtaireacht. Bain triail eile as í a sheoladh.",
   "channels.editWindowClosed": "Is féidir postáil a chur in eagar ar feadh 30 lá tar éis í a phostáil.",
-  "channels.cannotPost": "Only the owner and admins can post in this channel.", // en
-  "channels.ownerOnly": "Only the channel’s owner can do that.", // en
-  "channels.adminOnly": "Only the channel’s owner and admins can do that.", // en
-  "channels.notYourPost": "Admins can only change or delete their own posts.", // en
-  "channels.adminNotFollower": "Only people who follow the channel can be made admins.", // en
-  "channels.adminsFull": "A channel can have at most {max} admins.", // en
-  "channels.pollInvalid": "That poll couldn’t be read. Make it again.", // en
-  "channels.pollQuestionRequired": "Ask a question for the poll.", // en
-  "channels.pollQuestionTooLong": "A poll question can be at most {max} characters.", // en
-  "channels.pollOptionTooLong": "A poll option can be at most {max} characters.", // en
-  "channels.pollOptions": "A poll needs {min} to {max} different options.", // en
-  "channels.notPoll": "That post doesn’t have a poll.", // en
-  "channels.pollClosed": "Voting on this poll has closed.", // en
-  "channels.voteInvalid": "Pick one of the poll’s options.", // en
-  "channels.commentsOff": "Comments are turned off in this channel.", // en
-  "channels.commentRequired": "Write a comment first.", // en
-  "channels.commentTooLong": "A comment can be at most {max} characters.", // en
-  "channels.commentNotFound": "That comment isn’t here any more.", // en
-  "channels.notYourComment": "You can only delete your own comments.", // en
-  "channels.reportOwn": "You can’t report your own comment.", // en
-  "channels.scheduleBadTime": "Pick a time at least a minute from now, and within a year.", // en
-  "channels.scheduleTooMany": "This channel already has {max} scheduled posts. Post or cancel some first.", // en
-  "channels.scheduleGone": "That post has already gone out or been cancelled.", // en
-  "channels.authorCannotPost": "It wasn’t posted: whoever scheduled it is no longer an admin of this channel.", // en
-  "channels.scheduleFailed": "It couldn’t be posted. Change its time or post it now to try again.", // en
-  "settings.setByParent": "Your parent or carer set this in Family, so it can’t be changed here.", // en
-  "family.meetOff": "Meet people is turned off for your account in Family.", // en
-  "family.channelsOff": "Channels are turned off for your account in Family.", // en
-  "family.teenCantSupervise": "A supervised account can’t supervise another one.", // en
-  "family.codeWrong": "That code isn’t right, or it has run out. Ask for a new one.", // en
-  "family.ownCode": "That’s your own code. Enter it on your teen’s phone.", // en
-  "family.alreadySupervised": "Your account is already in a family.", // en
-  "family.parentCantJoin": "You supervise an account, so yours can’t be supervised as well.", // en
-  "family.tooManyTries": "Too many tries. Wait 15 minutes, then try again.", // en
-  "family.gone": "This family link has changed. Open Family again to see where it stands.", // en
-  "family.rulesUnavailable": "Those settings couldn’t be saved. Try again.", // en
-  "family.askGone": "This request was already answered, or the group or the person who asked is gone.", // en
-  "meet.translateUnknown": "Parley couldn’t tell which language this message is in.", // en
-  "meet.translateNotHere": "This device can’t translate this message’s language yet.", // en
-  "business.off": "Turn on Business tools first, in Settings.", // en
-  "business.categoryUnavailable": "Pick one of the categories in the list.", // en
-  "business.textTooLong": "That’s longer than this field allows ({max} characters).", // en
-  "business.websiteInvalid": "That web address doesn’t look right. Write it like shop.example.com.", // en
-  "business.emailInvalid": "That email address doesn’t look right.", // en
-  "business.hoursInvalid": "Those opening hours couldn’t be saved. Check each day’s times.", // en
-  "business.itemName": "Give the item a name.", // en
-  "business.itemsFull": "A catalogue can hold {max} items. Remove one to add another.", // en
-  "business.priceInvalid": "Write the price as a number, like 250 or 99.50.", // en
-  "business.currencyUnavailable": "Pick one of the currencies in the list.", // en
-  "business.photosTooMany": "An item can have up to {max} photos.", // en
-  "business.photoMissing": "A photo didn’t finish uploading. Add it again.", // en
-  "business.linkInvalid": "That link doesn’t look right. Write it like shop.example.com/item.", // en
-  "business.itemGone": "That item isn’t in the catalogue any more.", // en
-  "business.notBusiness": "This account doesn’t have a business profile.", // en
-  "business.labelsTooMany": "You can have up to {max} labels.", // en
-  "business.labelUnavailable": "That label couldn’t be saved. Check its name.", // en
-  "business.quickRepliesInvalid": "Those quick replies couldn’t be saved. Each needs a shortcut of its own and some words.", // en
-  "schedule.statusBadTime": "Pick a time at least a minute from now, and within 30 days.", // en
-  "schedule.statusTooMany": "You have too many scheduled updates. Share or cancel some first.", // en
-  "schedule.statusGone": "That scheduled update has already been shared or cancelled.", // en
+  "channels.cannotPost": "Is é an t-úinéir agus na riarthóirí amháin a fhéadfaidh postáil sa chainéal seo.",
+  "channels.ownerOnly": "Is é úinéir an chainéil amháin a fhéadfaidh é sin a dhéanamh.",
+  "channels.adminOnly": "Is iad úinéir an chainéil agus na riarthóirí amháin a fhéadfaidh é sin a dhéanamh.",
+  "channels.notYourPost": "Ní féidir le riarthóirí ach a bpostálacha féin a athrú nó a scriosadh.",
+  "channels.adminNotFollower": "Ní féidir ach daoine a leanann an cainéal a dhéanamh ina riarthóirí.",
+  "channels.adminsFull": "Is féidir suas le {max} riarthóir a bheith ar chainéal.",
+  "channels.pollInvalid": "Níorbh fhéidir an suirbhé sin a léamh. Déan arís é.",
+  "channels.pollQuestionRequired": "Cuir ceist ar an suirbhé.",
+  "channels.pollQuestionTooLong": "Is féidir suas le {max} carachtar a bheith i gceist suirbhé.",
+  "channels.pollOptionTooLong": "Is féidir suas le {max} carachtar a bheith i rogha suirbhé.",
+  "channels.pollOptions": "Teastaíonn {min} go {max} rogha éagsúla ó shuirbhé.",
+  "channels.notPoll": "Níl aon suirbhé sa phostáil sin.",
+  "channels.pollClosed": "Tá an vótáil ar an suirbhé seo dúnta.",
+  "channels.voteInvalid": "Roghnaigh ceann de roghanna an tsuirbhé.",
+  "channels.commentsOff": "Tá tráchtanna múchta sa chainéal seo.",
+  "channels.commentRequired": "Scríobh trácht ar dtús.",
+  "channels.commentTooLong": "Is féidir suas le {max} carachtar a bheith i dtrácht.",
+  "channels.commentNotFound": "Níl an trácht sin anseo a thuilleadh.",
+  "channels.notYourComment": "Ní féidir leat ach do thráchtanna féin a scriosadh.",
+  "channels.reportOwn": "Ní féidir leat tuairisc a dhéanamh ar do thrácht féin.",
+  "channels.scheduleBadTime": "Roghnaigh am nach lú ná nóiméad ó anois, agus laistigh de bhliain.",
+  "channels.scheduleTooMany": "Tá {max} postáil sceidealaithe ar an gcainéal seo cheana. Postáil nó cealaigh cuid acu ar dtús.",
+  "channels.scheduleGone": "Postáladh nó cealaíodh an phostáil sin cheana.",
+  "channels.authorCannotPost": "Níor postáladh í: níl an té a sceidealaigh í ina riarthóir ar an gcainéal seo a thuilleadh.",
+  "channels.scheduleFailed": "Níorbh fhéidir í a phostáil. Athraigh a hamm nó postáil anois í le triail eile a bhaint as.",
+  "business.off": "Cuir Uirlisí gnó ar siúl ar dtús, sna Socruithe.",
+  "business.categoryUnavailable": "Roghnaigh ceann de na catagóirí sa liosta.",
+  "business.textTooLong": "Tá sé sin níos faide ná mar a cheadaíonn an réimse seo ({max} carachtar).",
+  "business.websiteInvalid": "Ní cosúil go bhfuil an seoladh gréasáin sin ceart. Scríobh é mar shop.example.com.",
+  "business.emailInvalid": "Ní cosúil go bhfuil an seoladh ríomhphoist sin ceart.",
+  "business.hoursInvalid": "Níorbh fhéidir na huaireanta oscailte sin a shábháil. Seiceáil amanna gach lae.",
+  "business.itemName": "Tabhair ainm don mhír.",
+  "business.itemsFull": "Is féidir {max} mír a choinneáil i gcatalóg. Bain ceann amach chun ceann eile a chur leis.",
+  "business.priceInvalid": "Scríobh an praghas mar uimhir, mar 250 nó 99.50.",
+  "business.currencyUnavailable": "Roghnaigh ceann de na hairgeadraí sa liosta.",
+  "business.photosTooMany": "Is féidir suas le {max} grianghraf a bheith ar mhír.",
+  "business.photoMissing": "Níor chríochnaigh grianghraf amháin ag uaslódáil. Cuir arís é.",
+  "business.linkInvalid": "Ní cosúil go bhfuil an nasc sin ceart. Scríobh é mar shop.example.com/item.",
+  "business.itemGone": "Níl an mhír sin sa chatalóg a thuilleadh.",
+  "business.notBusiness": "Níl próifíl ghnó ag an gcuntas seo.",
+  "business.labelsTooMany": "Is féidir suas le {max} lipéad a bheith agat.",
+  "business.labelUnavailable": "Níorbh fhéidir an lipéad sin a shábháil. Seiceáil a ainm.",
+  "business.quickRepliesInvalid": "Níorbh fhéidir na tapfhreagraí sin a shábháil. Teastaíonn aicearra uathúil agus roinnt focal ó gach ceann acu.",
 };

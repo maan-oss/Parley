@@ -46,10 +46,10 @@ export const ta: Translation<typeof en> = {
   "voiceChat.ended": "குரல் அரட்டை முடிந்தது",
   "voiceChat.joined_one": "{count} நபர் சேர்ந்தார்",
   "voiceChat.joined_other": "{count} பேர் சேர்ந்தனர்",
+  "voiceChat.raiseHand": "கை உயர்த்து",
+  "voiceChat.lowerHand": "கையைக் கீழே இறக்கு",
+  "voiceChat.handUp": "கை உயர்த்தப்பட்டுள்ளது",
+  "voiceChat.react": "எதிர்வினையாற்று",
+  "voiceChat.reactWith": "{emoji} மூலம் எதிர்வினையாற்று",
   "voiceChat.noMic": "குரல் அரட்டையில் சேர Parley-க்கு உங்கள் மைக்ரோஃபோன் தேவை.",
-  "voiceChat.raiseHand": "Raise hand", // en
-  "voiceChat.lowerHand": "Lower hand", // en
-  "voiceChat.handUp": "Hand raised", // en
-  "voiceChat.react": "React", // en
-  "voiceChat.reactWith": "React with {emoji}", // en
 };

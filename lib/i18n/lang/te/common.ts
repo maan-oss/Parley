@@ -32,10 +32,10 @@ export const te: Translation<typeof en> = {
   "presence.lastSeenToday": "చివరిసారిగా ఈ రోజు {time}కి చూశారు",
   "presence.lastSeenYesterday": "చివరిసారిగా నిన్న {time}కి చూశారు",
   "presence.lastSeenOn": "చివరిసారిగా {date}న చూశారు",
-  "size.bytes": "{n} B",
-  "size.kilobytes": "{n} KB",
-  "size.megabytes": "{n} MB",
-  "size.gigabytes": "{n} GB",
+  "size.bytes": "{n} B", // en
+  "size.kilobytes": "{n} KB", // en
+  "size.megabytes": "{n} MB", // en
+  "size.gigabytes": "{n} GB", // en
   "languageName.en": "ఇంగ్లీష్",
   "languageName.hi": "హిందీ",
   "languageName.es": "స్పానిష్",
@@ -109,8 +109,8 @@ export const te: Translation<typeof en> = {
   "languageAll": "అన్ని భాషలు",
   "languageNone": "\"{query}\"కి సరిపోయే భాష ఏదీ లేదు",
   "languageButton": "భాష: {name}",
-  "title.page": "{page} · Parley",
-  "title.unread": "({count}) {title}",
+  "title.page": "{page} · Parley", // en
+  "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "పేజీ కనబడలేదు",
   "notFound.title": "ఈ పేజీ ఇక్కడ లేదు",
   "notFound.text": "లింక్ తప్పుగా ఉండవచ్చు, లేదా పేజీ వేరే చోటికి మారి ఉండవచ్చు. మీ చాట్‌లు మీరు వదిలిన చోటే ఉన్నాయి.",

@@ -49,6 +49,8 @@ export const ha: Translation<typeof en> = {
   "meet.translateOff": "Ba a saita fassara a wannan sabar ta Parley ba.",
   "meet.translateLimit": "Fassara da yawa a lokaci ɗaya. Ku jira minti ɗaya, sannan ku sake gwadawa.",
   "meet.translateTooLong": "Wannan saƙon ya yi tsayi da yawa don a fassara shi.",
+  "meet.translateUnknown": "Parley ba ta iya gane yaren da wannan saƙon yake ciki ba.",
+  "meet.translateNotHere": "Wannan na'urar ba za ta iya fassara yaren wannan saƙon ba tukuna.",
   "network": "An sami matsala. Ku duba haɗin intanet ɗinku, sannan ku sake gwadawa.",
   "auth.nameMissing": "Ku ƙara sunanku.",
   "auth.handleInvalid": "Sunayen masu amfani suna amfani da haruffa 3–24, lambobi, digo ko alamar ƙasa.",
@@ -64,6 +66,18 @@ export const ha: Translation<typeof en> = {
   "auth.recoveryMismatch": "Wannan lambar dawo da asusu ba ta dace da wannan sunan mai amfani ba.",
   "auth.botCheck": "Ba mu iya tabbatar cewa mutum ne kuke ba. Ku kammala tantancewar, sannan ku sake gwadawa.",
   "settings.languageUnavailable": "Wannan harshen ba ya samuwa.",
+  "settings.setByParent": "Iyayenku ko mai kula da ku ne suka saita wannan a cikin Iyali, don haka ba za a iya canza shi a nan ba.",
+  "family.meetOff": "An kashe Haɗu da mutane don asusunku a cikin Iyali.",
+  "family.channelsOff": "An kashe tashoshi don asusunku a cikin Iyali.",
+  "family.teenCantSupervise": "Asusun da ake sa wa ido ba zai iya sa wa wani asusu ido ba.",
+  "family.codeWrong": "Lambar ba daidai ba ce, ko kuma lokacinta ya ƙare. Ku nemi sabuwa.",
+  "family.ownCode": "Wannan lambarku ce. Ku shigar da ita a wayar matashinku.",
+  "family.alreadySupervised": "Asusunku yana cikin iyali tuni.",
+  "family.parentCantJoin": "Kuna sa wa wani asusu ido, don haka ba za a iya sa wa naku ido ba.",
+  "family.tooManyTries": "An yi ƙoƙari sau da yawa. Ku jira mintuna 15, sannan ku sake gwadawa.",
+  "family.gone": "Hanyar haɗin iyalin nan ta canza. Ku sake buɗe Iyali don ganin yadda abubuwa suke.",
+  "family.rulesUnavailable": "Ba a iya adana waɗannan saitunan ba. Ku sake gwadawa.",
+  "family.askGone": "An riga an amsa wannan buƙata, ko kuma rukunin ko mutumin da ya yi ta ba ya nan kuma.",
   "chats.shortcutsFull": "Gajerun hanyoyi sun cika. Ku cire ɗaya tukuna (matsakaicin {max}).",
   "pin.digits": "Yi amfani da lambobi 4 zuwa 6.",
   "pin.mismatch": "Waɗannan PIN ɗin ba su dace ba. Ku sake zaɓar PIN ɗinku.",
@@ -168,6 +182,9 @@ export const ha: Translation<typeof en> = {
   "schedule.badTime": "Zaɓi lokacin da ya kai aƙalla minti ɗaya daga yanzu, kuma cikin shekara guda.",
   "schedule.tooMany": "Kuna da saƙonnin da aka tsara da yawa. Ku aika ko ku soke wasu tukuna.",
   "schedule.gone": "An riga an aika ko an soke wannan saƙon da aka tsara.",
+  "schedule.statusBadTime": "Ku zaɓi lokacin da bai gaza minti ɗaya daga yanzu ba, kuma cikin kwanaki 30.",
+  "schedule.statusTooMany": "Kuna da sabuntawa da aka tsara da yawa. Ku raba ko ku soke wasu da farko.",
+  "schedule.statusGone": "An riga an raba ko an soke wannan sabuntawar da aka tsara.",
   "chats.notMember": "Ba ku cikin wannan hira.",
   "chats.blocked": "Ba za ku iya aika saƙo ga wannan abokin hulɗan ba.",
   "chats.notInList": "Wannan hira ba ta cikin jerinku.",
@@ -373,64 +390,47 @@ export const ha: Translation<typeof en> = {
   "channels.postNotFound": "Wannan wallafar ba ta nan.",
   "e2e.directDevices": "Wannan mutumin yana da sabuwar na'ura, don haka ba a aika saƙon ba. Ku sake gwada aikawa.",
   "channels.editWindowClosed": "Ana iya gyara wallafa cikin kwanaki 30 bayan an wallafa ta.",
-  "channels.cannotPost": "Only the owner and admins can post in this channel.", // en
-  "channels.ownerOnly": "Only the channel’s owner can do that.", // en
-  "channels.adminOnly": "Only the channel’s owner and admins can do that.", // en
-  "channels.notYourPost": "Admins can only change or delete their own posts.", // en
-  "channels.adminNotFollower": "Only people who follow the channel can be made admins.", // en
-  "channels.adminsFull": "A channel can have at most {max} admins.", // en
-  "channels.pollInvalid": "That poll couldn’t be read. Make it again.", // en
-  "channels.pollQuestionRequired": "Ask a question for the poll.", // en
-  "channels.pollQuestionTooLong": "A poll question can be at most {max} characters.", // en
-  "channels.pollOptionTooLong": "A poll option can be at most {max} characters.", // en
-  "channels.pollOptions": "A poll needs {min} to {max} different options.", // en
-  "channels.notPoll": "That post doesn’t have a poll.", // en
-  "channels.pollClosed": "Voting on this poll has closed.", // en
-  "channels.voteInvalid": "Pick one of the poll’s options.", // en
-  "channels.commentsOff": "Comments are turned off in this channel.", // en
-  "channels.commentRequired": "Write a comment first.", // en
-  "channels.commentTooLong": "A comment can be at most {max} characters.", // en
-  "channels.commentNotFound": "That comment isn’t here any more.", // en
-  "channels.notYourComment": "You can only delete your own comments.", // en
-  "channels.reportOwn": "You can’t report your own comment.", // en
-  "channels.scheduleBadTime": "Pick a time at least a minute from now, and within a year.", // en
-  "channels.scheduleTooMany": "This channel already has {max} scheduled posts. Post or cancel some first.", // en
-  "channels.scheduleGone": "That post has already gone out or been cancelled.", // en
-  "channels.authorCannotPost": "It wasn’t posted: whoever scheduled it is no longer an admin of this channel.", // en
-  "channels.scheduleFailed": "It couldn’t be posted. Change its time or post it now to try again.", // en
-  "settings.setByParent": "Your parent or carer set this in Family, so it can’t be changed here.", // en
-  "family.meetOff": "Meet people is turned off for your account in Family.", // en
-  "family.channelsOff": "Channels are turned off for your account in Family.", // en
-  "family.teenCantSupervise": "A supervised account can’t supervise another one.", // en
-  "family.codeWrong": "That code isn’t right, or it has run out. Ask for a new one.", // en
-  "family.ownCode": "That’s your own code. Enter it on your teen’s phone.", // en
-  "family.alreadySupervised": "Your account is already in a family.", // en
-  "family.parentCantJoin": "You supervise an account, so yours can’t be supervised as well.", // en
-  "family.tooManyTries": "Too many tries. Wait 15 minutes, then try again.", // en
-  "family.gone": "This family link has changed. Open Family again to see where it stands.", // en
-  "family.rulesUnavailable": "Those settings couldn’t be saved. Try again.", // en
-  "family.askGone": "This request was already answered, or the group or the person who asked is gone.", // en
-  "meet.translateUnknown": "Parley couldn’t tell which language this message is in.", // en
-  "meet.translateNotHere": "This device can’t translate this message’s language yet.", // en
-  "business.off": "Turn on Business tools first, in Settings.", // en
-  "business.categoryUnavailable": "Pick one of the categories in the list.", // en
-  "business.textTooLong": "That’s longer than this field allows ({max} characters).", // en
-  "business.websiteInvalid": "That web address doesn’t look right. Write it like shop.example.com.", // en
-  "business.emailInvalid": "That email address doesn’t look right.", // en
-  "business.hoursInvalid": "Those opening hours couldn’t be saved. Check each day’s times.", // en
-  "business.itemName": "Give the item a name.", // en
-  "business.itemsFull": "A catalogue can hold {max} items. Remove one to add another.", // en
-  "business.priceInvalid": "Write the price as a number, like 250 or 99.50.", // en
-  "business.currencyUnavailable": "Pick one of the currencies in the list.", // en
-  "business.photosTooMany": "An item can have up to {max} photos.", // en
-  "business.photoMissing": "A photo didn’t finish uploading. Add it again.", // en
-  "business.linkInvalid": "That link doesn’t look right. Write it like shop.example.com/item.", // en
-  "business.itemGone": "That item isn’t in the catalogue any more.", // en
-  "business.notBusiness": "This account doesn’t have a business profile.", // en
-  "business.labelsTooMany": "You can have up to {max} labels.", // en
-  "business.labelUnavailable": "That label couldn’t be saved. Check its name.", // en
-  "business.quickRepliesInvalid": "Those quick replies couldn’t be saved. Each needs a shortcut of its own and some words.", // en
-  "schedule.statusBadTime": "Pick a time at least a minute from now, and within 30 days.", // en
-  "schedule.statusTooMany": "You have too many scheduled updates. Share or cancel some first.", // en
-  "schedule.statusGone": "That scheduled update has already been shared or cancelled.", // en
+  "channels.cannotPost": "Mai tasha da masu gudanarwa ne kawai za su iya wallafa a wannan tasha.",
+  "channels.ownerOnly": "Mai tasha ne kawai zai iya yin haka.",
+  "channels.adminOnly": "Mai tasha da masu gudanarwa ne kawai za su iya yin haka.",
+  "channels.notYourPost": "Masu gudanarwa za su iya canza ko share wallafe-wallafensu kawai.",
+  "channels.adminNotFollower": "Mutanen da suke bin tashar ne kawai za a iya naɗa su masu gudanarwa.",
+  "channels.adminsFull": "Tasha za ta iya samun masu gudanarwa har {max} a mafi yawa.",
+  "channels.pollInvalid": "Ba a iya karanta wannan zaɓen ba. Ku sake yin shi.",
+  "channels.pollQuestionRequired": "Ku rubuta tambaya don zaɓen.",
+  "channels.pollQuestionTooLong": "Tambayar zaɓe za ta iya kai haruffa {max} a mafi yawa.",
+  "channels.pollOptionTooLong": "Zaɓin zaɓe zai iya kai haruffa {max} a mafi yawa.",
+  "channels.pollOptions": "Zaɓe yana buƙatar zaɓuɓɓuka daban-daban daga {min} zuwa {max}.",
+  "channels.notPoll": "Wannan wallafar ba ta da zaɓe.",
+  "channels.pollClosed": "An rufe kaɗa ƙuri'a a wannan zaɓen.",
+  "channels.voteInvalid": "Ku zaɓi ɗaya daga cikin zaɓuɓɓukan zaɓen.",
+  "channels.commentsOff": "An kashe sharhi a wannan tasha.",
+  "channels.commentRequired": "Ku rubuta sharhi tukuna.",
+  "channels.commentTooLong": "Sharhi zai iya kai haruffa {max} a mafi yawa.",
+  "channels.commentNotFound": "Wannan sharhin ba ya nan kuma.",
+  "channels.notYourComment": "Za ku iya share sharhinku kawai.",
+  "channels.reportOwn": "Ba za ku iya kai rahoton sharhinku ba.",
+  "channels.scheduleBadTime": "Ku zaɓi lokacin da bai gaza minti ɗaya daga yanzu ba, kuma cikin shekara ɗaya.",
+  "channels.scheduleTooMany": "Wannan tasha tana da wallafe-wallafe {max} da aka tsara tuni. Ku wallafa ko ku soke wasu da farko.",
+  "channels.scheduleGone": "An riga an wallafa ko an soke wannan wallafar.",
+  "channels.authorCannotPost": "Ba a wallafa ta ba: wanda ya tsara ta ba admin na wannan tasha ba ne kuma.",
+  "channels.scheduleFailed": "Ba a iya wallafa ta ba. Ku canza lokacinta ko ku wallafa ta yanzu don sake gwadawa.",
+  "business.off": "Ku kunna Kayan aikin kasuwanci tukuna, a Saituna.",
+  "business.categoryUnavailable": "Ku zaɓi ɗaya daga cikin nau'o'in da ke cikin jerin.",
+  "business.textTooLong": "Wannan ya fi tsawon abin da wannan fili ya yarda ({max} haruffa).",
+  "business.websiteInvalid": "Wannan adireshin yanar gizo bai yi daidai ba. Ku rubuta shi kamar shop.example.com.",
+  "business.emailInvalid": "Wannan adireshin imel bai yi daidai ba.",
+  "business.hoursInvalid": "Ba a iya adana waɗannan lokutan buɗe shago ba. Ku duba lokutan kowace rana.",
+  "business.itemName": "Ku ba kayan suna.",
+  "business.itemsFull": "Kundin kaya zai iya ɗaukar kaya {max}. Ku cire ɗaya don ƙara wani.",
+  "business.priceInvalid": "Ku rubuta farashin a matsayin lamba, kamar 250 ko 99.50.",
+  "business.currencyUnavailable": "Ku zaɓi ɗaya daga cikin kuɗaɗen da ke cikin jerin.",
+  "business.photosTooMany": "Kaya ɗaya zai iya samun hotuna har {max}.",
+  "business.photoMissing": "Wani hoto bai gama lodawa ba. Ku sake ƙara shi.",
+  "business.linkInvalid": "Wannan hanyar haɗin ba ta yi daidai ba. Ku rubuta ta kamar shop.example.com/item.",
+  "business.itemGone": "Wannan kayan ba ya cikin kundin kaya kuma.",
+  "business.notBusiness": "Wannan asusun ba shi da bayanin kasuwanci.",
+  "business.labelsTooMany": "Za ku iya samun lakabi har {max}.",
+  "business.labelUnavailable": "Ba a iya adana wannan lakabin ba. Ku duba sunansa.",
+  "business.quickRepliesInvalid": "Ba a iya adana waɗannan amsoshin gaggawa ba. Kowanne yana buƙatar gajeriyar hanya tasa da wasu kalmomi.",
 };

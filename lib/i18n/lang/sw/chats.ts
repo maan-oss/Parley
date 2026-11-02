@@ -85,13 +85,13 @@ export const sw: Translation<typeof en> = {
   "favorites.rowTitle": "Kipendwa",
   "favorites.rowHint": "Kinaonyeshwa kwenye Vipendwa",
   "folders.new": "Folda mpya",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
+  "folders.auto": "Ongeza kiotomatiki",
+  "folders.leaveOut": "Usijumuishe",
+  "folders.rule.groups": "Vikundi vyote",
+  "folders.rule.direct": "Mazungumzo yote ya watu wawili",
+  "folders.rule.unread": "Mazungumzo yote ambayo hayajasomwa",
+  "folders.rule.excludeMuted": "Mazungumzo yaliyonyamazishwa",
+  "folders.rule.excludeRead": "Mazungumzo uliyosoma",
   "folders.edit": "Hariri folda",
   "folders.name": "Jina la folda",
   "folders.chats": "Mazungumzo kwenye folda hii",
@@ -334,11 +334,11 @@ export const sw: Translation<typeof en> = {
   "select.unfavourited_one": "Mazungumzo {count} yameondolewa kwenye vipendwa",
   "select.unfavourited_other": "Mazungumzo {count} yameondolewa kwenye vipendwa",
   "alert.reacted": "Amejibu ujumbe wako",
-  "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.on": "Lebo: {names}",
+  "labels.menu": "Weka lebo kwenye mazungumzo",
+  "labels.sheetTitle": "Weka lebo kwenye mazungumzo",
+  "labels.sheetHint": "Weka alama kwenye lebo ambazo mazungumzo haya yanapaswa kuwa nazo.",
+  "labels.none": "Bado huna lebo yoyote. Tengeneza moja, kisha uiweke kwenye mazungumzo haya.",
+  "labels.new": "Lebo mpya",
+  "labels.saved": "Lebo zimehifadhiwa",
 };

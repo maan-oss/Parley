@@ -172,7 +172,7 @@ export const ta: Translation<typeof en> = {
   "ongoing.join": "சேர்",
   "ongoing.joinName": "{name} இன் அழைப்பில் சேர்",
   "footer.encrypted": "உங்கள் தனிப்பட்ட அழைப்புகள் முனையிலிருந்து முனைக்கு குறியாக்கம் செய்யப்பட்டவை",
-  "log.repeat": "({count})",
+  "log.repeat": "({count})", // en
   "lobby.askToJoin": "சேரக் கேள்",
   "lobby.needsApproval": "நீங்கள் சேரக் கேட்டதும் {name} உங்களை உள்ளே அனுமதிப்பார்.",
   "waitRoom.waiting": "{name} உங்களை உள்ளே அனுமதிக்கக் காத்திருக்கிறது",
@@ -329,7 +329,7 @@ export const ta: Translation<typeof en> = {
   "link.detailInCall_other": "இப்போது அழைப்பில் {count} பேர்",
   "link.detailWorks": "{time} வரை வேலை செய்யும்",
   "link.detailWorksTomorrow": "நாளை {time} வரை வேலை செய்யும்",
-  "link.entryMine": "{kind} · {detail}",
+  "link.entryMine": "{kind} · {detail}", // en
   "link.entryFrom": "{detail} · {name} இடமிருந்து",
   "link.labelMine": "அழைப்பு இணைப்பு, {detail}",
   "link.labelFrom": "{name} இடமிருந்து அழைப்பு இணைப்பு, {detail}",
@@ -517,7 +517,7 @@ export const ta: Translation<typeof en> = {
   "callback.setFor": "நினைவூட்டல் அமைக்கப்பட்டது: {when}",
   "callback.bubble": "நினைவூட்டல் · {when}",
   "callback.tomorrowAt": "நாளை, {time}",
-  "callback.dayAt": "{day}, {time}",
+  "callback.dayAt": "{day}, {time}", // en
   "callback.badTime": "இப்போதிலிருந்து ஒரு நிமிடம் முதல் 30 நாட்களுக்குள் ஒரு நேரத்தைத் தேர்ந்தெடுங்கள்.",
   "callback.remove": "நினைவூட்டலை நீக்கு",
   "callback.removed": "நினைவூட்டல் நீக்கப்பட்டது",

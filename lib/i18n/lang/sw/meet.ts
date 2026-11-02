@@ -127,7 +127,7 @@ export const sw: Translation<typeof en> = {
   "reason.nearbyUnder": "Chini ya kilomita 1 kutoka kwako",
   "reason.language": "Anazungumza {languages}",
   "reason.interest": "Anapenda {interests}",
-  "reason.mutual_one": "{count} friend in common", // en
+  "reason.mutual_one": "Rafiki {count} wa pamoja",
   "reason.mutual_other": "Marafiki {count} wa pamoja",
   "sayHi.title": "Msalimie {name}",
   "sayHi.text": "Ongeza ujumbe mfupi kama unapenda. {name} anaweza kukubali au kukataa. Akikataa, hakuna mwingine atakayeambiwa, na unaweza kuomba tena baada ya siku {days}.",
@@ -170,15 +170,15 @@ export const sw: Translation<typeof en> = {
   "translate.same": "Ujumbe huu tayari uko kwenye {language}.",
   "translate.autoTitle": "Tafsiri ujumbe mpya",
   "translate.autoText": "Ujumbe kutoka kwa wengine kwenye mazungumzo haya unaonekana kwenye {language} unapofika. Wewe peke yako ndiye unayeona tafsiri.",
-  "translate.labelPhone": "Translated to {language} on this phone", // en
-  "translate.labelDevice": "Translated to {language} on this device", // en
-  "translate.labelServer": "Translated to {language} by Parley’s server", // en
-  "translate.downloading": "Getting {language} ready on this device…", // en
-  "translate.downloadingPercent": "Getting {language} ready on this device… {percent}", // en
-  "translate.downloadingPhone": "Getting {language} ready on this phone…", // en
-  "translate.tapToStart": "Translate to {language} on this device", // en
-  "translate.serverTitle": "Translate with Parley’s server?", // en
-  "translate.serverBody": "The message’s words leave this device for translating, and aren’t kept.", // en
-  "translate.serverBodyPhone": "The message’s words leave your phone for translating, and aren’t kept.", // en
-  "translate.notNow": "Not now", // en
+  "translate.labelPhone": "Imetafsiriwa kwenda {language} kwenye simu hii",
+  "translate.labelDevice": "Imetafsiriwa kwenda {language} kwenye kifaa hiki",
+  "translate.labelServer": "Imetafsiriwa kwenda {language} na seva ya Parley",
+  "translate.downloading": "Inaandaa {language} kwenye kifaa hiki…",
+  "translate.downloadingPercent": "Inaandaa {language} kwenye kifaa hiki… {percent}",
+  "translate.downloadingPhone": "Inaandaa {language} kwenye simu hii…",
+  "translate.tapToStart": "Tafsiri kwenda {language} kwenye kifaa hiki",
+  "translate.serverTitle": "Utafsiri kwa seva ya Parley?",
+  "translate.serverBody": "Maneno ya ujumbe huondoka kwenye kifaa hiki ili yatafsiriwe, na hayahifadhiwi.",
+  "translate.serverBodyPhone": "Maneno ya ujumbe huondoka kwenye simu yako ili yatafsiriwe, na hayahifadhiwi.",
+  "translate.notNow": "Si sasa",
 };

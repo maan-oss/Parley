@@ -166,24 +166,28 @@ export const lt: Translation<typeof en> = {
   "event.remind.formHint": "Visiems, kurie atsako „Dalyvausiu“, tada primenama. Kiekvienas gali pakeisti savo priminimą.",
   "event.withGuests_one": "{name} +{count}", // en
   "event.withGuests_other": "{name} +{count}", // en
-  "event.repeat.weekly": "Every week", // en
-  "event.repeat.monthly": "Every month", // en
-  "event.repeat.none": "Doesn’t repeat", // en
-  "event.repeat.label": "Repeats", // en
-  "event.theirTime": "{time} in {place}, {name}’s time", // en
-  "event.yourZoneTime": "{time} in {place}, where you made it", // en
-  "event.guests_one": "Bringing {count} guest", // en
-  "event.guests_other": "Bringing {count} guests", // en
-  "event.guestLess": "One guest fewer", // en
-  "event.guestMore": "One more guest", // en
-  "event.joinCall": "Join call", // en
-  "event.details": "What’s it about? (optional)", // en
-  "event.ends": "Ends", // en
-  "event.endsBefore": "It has to end after it starts.", // en
-  "event.allowGuests": "Guests can bring someone", // en
-  "event.callLink": "Add a call link", // en
-  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
-  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.withGuests_few": "{name} +{count}",
+  "event.withGuests_many": "{name} +{count}",
+  "event.repeat.weekly": "Kas savaitę",
+  "event.repeat.monthly": "Kas mėnesį",
+  "event.repeat.none": "Nesikartoja",
+  "event.repeat.label": "Kartojasi",
+  "event.theirTime": "{time} vietoje {place}, laiko juosta: {name}",
+  "event.yourZoneTime": "{time} vietoje {place}, kur jį sukūrėte",
+  "event.guests_one": "Atsives {count} svečią",
+  "event.guests_other": "Atsives {count} svečių",
+  "event.guests_few": "Atsives {count} svečius",
+  "event.guests_many": "Atsives {count} svečio",
+  "event.guestLess": "Vienu svečiu mažiau",
+  "event.guestMore": "Vienu svečiu daugiau",
+  "event.joinCall": "Prisijungti prie skambučio",
+  "event.details": "Apie ką tai? (neprivaloma)",
+  "event.ends": "Baigiasi",
+  "event.endsBefore": "Jis turi baigtis vėliau, nei prasideda.",
+  "event.allowGuests": "Svečiai gali atsivesti dar ką nors",
+  "event.callLink": "Pridėti skambučio nuorodą",
+  "event.callLinkNote": "Žmonės galės prisijungti prie Parley vaizdo skambučio tiesiai iš įvykio.",
+  "event.callLinkFailed": "Nepavyko sukurti skambučio nuorodos. Įvykis neišsiųstas.",
   "event.calendar.action": "Pridėti į kalendorių",
   "event.calendar.title": "Pridėti į kalendorių",
   "event.calendar.google": "Google Calendar", // en
@@ -231,6 +235,21 @@ export const lt: Translation<typeof en> = {
   "voice.pause": "Pristabdyti balso žinutę",
   "voice.yours": "Jūsų balso žinutė",
   "voice.transcript": "Transkripcija",
+  "voice.transcribe": "Transkribuoti",
+  "voice.transcriptHere": "Transkripcija, sukurta šiame įrenginyje",
+  "voice.transcribing": "Užrašoma…",
+  "voice.transcribingPercent": "Užrašoma… {percent}",
+  "voice.gettingReady": "Ruošiama kalba: {language} šiame įrenginyje…",
+  "voice.gettingReadyPhone": "Ruošiama kalba: {language} šiame telefone…",
+  "voice.readyLater": "Kalba: {language} atsisiunčiama į šį telefoną. Pabandykite dar kartą po kurio laiko.",
+  "voice.cantPhone": "Šis telefonas dar negali užrašyti balso žinučių tekstu",
+  "voice.cantBrowser": "Ši naršyklė dar negali užrašyti balso žinučių tekstu",
+  "voice.cantLanguage": "Šis įrenginys dar negali užrašyti kalbos: {language}",
+  "voice.cantLanguagePhone": "Šis telefonas dar negali užrašyti kalbos: {language}",
+  "voice.noWords": "Šioje balso žinutėje nepavyko išgirsti žodžių.",
+  "voice.tooLong": "Ši balso žinutė per ilga, kad ją būtų galima užrašyti šiame telefone.",
+  "voice.needsMicrophone": "Android leidžia Parley užrašyti balso žinutes tik su mikrofono leidimu.",
+  "voice.transcribeFailed": "Nepavyko užrašyti šios balso žinutės. Šiek tiek palaukite ir bandykite dar kartą.",
   "voice.theirs": "Balso žinutė",
   "voice.record": "Įrašyti balso žinutę",
   "voice.recording": "Įrašoma…",
@@ -270,6 +289,10 @@ export const lt: Translation<typeof en> = {
   "videoNote.theirs": "Vaizdo žinutė",
   "mention.message": "Rašyti {name}",
   "mention.everyone": "Visi šioje grupėje",
+  "mention.tag_one": "Paminėti · {count} žmogus",
+  "mention.tag_other": "Paminėti · {count} žmonių",
+  "mention.tag_few": "Paminėti · {count} žmonės",
+  "mention.tag_many": "Paminėti · {count} žmogaus",
   "mention.list": "Paminėti ką nors",
   "composer.placeholder": "Žinutė",
   "composer.editPlaceholder": "Redaguoti žinutę",
@@ -478,6 +501,8 @@ export const lt: Translation<typeof en> = {
   "forward.manyNote": "Persiųsta daug kartų. Siekiant sulėtinti gandų plitimą, ją galima siųsti tik į vieną pokalbį vienu metu.",
   "forward.limitChats": "Vienu metu galima persiųsti ne daugiau kaip į {count} pokalbių",
   "forward.limitGroups": "Persiųstą žinutę galima siųsti tik į vieną grupę vienu metu",
+  "forward.viralOff": "Šioje grupėje daug kartų persiųstas žinutes gali dalytis tik administratoriai",
+  "forward.viralOffShort": "Čia tai gali dalytis tik administratoriai",
   "forward.noMatch": "Nė vienas pokalbis neatitinka „{query}“",
   "forward.noChats": "Dar nėra pokalbių, į kuriuos būtų galima persiųsti",
   "forward.doneChats_one": "Persiųsta į {count} pokalbį",
@@ -590,7 +615,7 @@ export const lt: Translation<typeof en> = {
   "pay.form.total": "Iš viso",
   "pay.form.amount": "Suma",
   "pay.form.limit": "Iki {max} už mokėjimą",
-  "pay.form.each_one": "{each} from {count} person", // en
+  "pay.form.each_one": "{each} iš kiekvieno iš {count} žmogaus",
   "pay.form.each_other": "{each} iš kiekvieno iš {count} žmonių",
   "pay.form.each_few": "{each} iš kiekvieno iš {count} žmonių",
   "pay.form.each_many": "{each} iš kiekvieno iš {count} žmonių",
@@ -714,7 +739,7 @@ export const lt: Translation<typeof en> = {
   "wallpaper.custom.brightness": "Ryškumas",
   "wallpaper.custom.swatch": "{n} spalva",
   "wallpaper.live": "Gyvas",
-  "wallpaper.aurora": "Aurora", // en
+  "wallpaper.aurora": "Pašvaistė",
   "wallpaper.tide": "Potvynis",
   "wallpaper.glow": "Švytėjimas",
   "wallpaper.select": "Pasirinkti",
@@ -729,7 +754,26 @@ export const lt: Translation<typeof en> = {
   "pdf.share": "Bendrinti",
   "pdf.zoomIn": "Padidinti",
   "pdf.zoomOut": "Sumažinti",
+  "pdf.copyText": "Kopijuoti tekstą",
+  "pdf.textCopied": "Tekstas nukopijuotas",
+  "pdf.copyFailed": "Nepavyko nukopijuoti teksto",
   "pdf.label": "{name}, PDF", // en
+  "pdf.find.open": "Ieškoti dokumente",
+  "pdf.find.label": "Ieškoti dokumente",
+  "pdf.find.placeholder": "Ieškoti dokumente",
+  "pdf.find.close": "Uždaryti paiešką",
+  "pdf.find.next": "Kita atitiktis",
+  "pdf.find.previous": "Ankstesnė atitiktis",
+  "pdf.find.count": "{n} iš {count}",
+  "pdf.find.countMore": "{n} iš {count}+",
+  "pdf.find.none": "Atitikmenų nėra",
+  "pdf.find.searching": "Ieškoma…",
+  "pdf.pages.show": "Puslapiai",
+  "pdf.pages.page": "{n} puslapis",
+  "pdf.pages.hits_one": "{n} puslapis, {count} atitikmuo",
+  "pdf.pages.hits_other": "{n} puslapis, {count} atitikmenų",
+  "pdf.pages.hits_few": "{n} puslapis, {count} atitikmenys",
+  "pdf.pages.hits_many": "{n} puslapis, {count} atitikmens",
   "doc.viewerLabel": "{name}", // en
   "doc.noPreview": "Parley negali parodyti šio tipo failo. Atidarykite jį kitoje programėlėje arba išsaugokite.",
   "doc.openElsewhere": "Atidaryti kitoje programėlėje",
@@ -737,8 +781,17 @@ export const lt: Translation<typeof en> = {
   "doc.cutShort": "Rodoma ilgo failo pradžia. Išsaugokite jį, kad matytumėte viską.",
   "pinSheet.always": "Kol atsegsiu",
   "pinned.noEnd": "Kol kas nors atsegs",
-  "pinNotice": "{name} pinned a message", // en
-  "pinNoticeYou": "You pinned a message", // en
+  "linkCheck.title": "Pirmiausia patikrinkite šią nuorodą",
+  "linkCheck.lookalike": "Ji naudoja pavadinimą {brand}, bet veda į {host}, kuri nėra {brand} svetainė. Sukčių nuorodos dažnai pasiskolina banko ar programėlės pavadinimą.",
+  "linkCheck.letters": "Jos adrese yra kito alfabeto raidžių, kurios atrodo kaip mūsiškės. Tai dažnas triukas, kad apsimestų jums pažįstama svetaine.",
+  "linkCheck.number": "Ji veda į skaičių, o ne į svetainės pavadinimą, o tikri bankai ir parduotuvės taip nedaro.",
+  "linkCheck.short": "Tai sutrumpinta nuoroda, todėl nematysite, kur ji veda, kol neatsidarys.",
+  "linkCheck.app": "Ji atsisiunčia programėlės failą. Programėlė iš žinutės gali perimti jūsų telefoną.",
+  "linkCheck.note": "Parley tikrina nuorodas jūsų telefone. Jokia informacija apie šią nuorodą niekur nebuvo išsiųsta.",
+  "linkCheck.open": "Vis tiek atidaryti",
+  "linkCheck.cancel": "Neatidaryti",
+  "pinNotice": "{name} prisegė žinutę",
+  "pinNoticeYou": "Jūs prisegėte žinutę",
   "poll.ends": "Balsavimas baigiasi",
   "poll.end.never": "Niekada",
   "poll.end.hour": "Po 1 valandos",
@@ -747,84 +800,39 @@ export const lt: Translation<typeof en> = {
   "poll.end.week": "Po 7 dienų",
   "poll.endsAt": "{choice} · Baigiasi {when}",
   "poll.closed": "Balsavimas baigtas",
-  "poll.closes": "Closes {when}", // en
-  "poll.quiz": "Quiz", // en
-  "poll.hiddenVoters": "Votes are anonymous", // en
-  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
-  "poll.viewResults": "View results", // en
-  "poll.addedBy": "added by {name}", // en
-  "poll.addYours": "Your option", // en
-  "poll.optionExists": "That option is already in the poll", // en
-  "poll.why": "Why:", // en
-  "poll.answerToSee": "Answer to see the results", // en
-  "poll.rightAnswer": "Right answer", // en
-  "poll.quizMode": "Quiz", // en
-  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
-  "poll.pickRight": "Mark {option} as the right answer", // en
-  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
-  "poll.explain": "Why it’s right (optional)", // en
-  "poll.hideVoters": "Hide who voted", // en
-  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
-  "poll.letAdd": "Let people add options", // en
+  "poll.closes": "Baigiasi {when}",
+  "poll.quiz": "Viktorina",
+  "poll.hiddenVoters": "Balsai anoniminiai",
+  "poll.hiddenNote": "Ši apklausa nerodo, kas balsavo, net ir ją sukūrusiam asmeniui.",
+  "poll.viewResults": "Peržiūrėti rezultatus",
+  "poll.addedBy": "pridėjo {name}",
+  "poll.addYours": "Jūsų variantas",
+  "poll.optionExists": "Toks variantas apklausoje jau yra",
+  "poll.why": "Kodėl:",
+  "poll.answerToSee": "Atsakykite, kad pamatytumėte rezultatus",
+  "poll.rightAnswer": "Teisingas atsakymas",
+  "poll.quizMode": "Viktorina",
+  "poll.quizModeNote": "Pasirinkite teisingą atsakymą. Žmonės jį pamato atsakę ir negali pakeisti savo atsakymo.",
+  "poll.pickRight": "Pažymėti kaip teisingą atsakymą: {option}",
+  "poll.pickRightFirst": "Bakstelėkite apskritimą šalia teisingo atsakymo",
+  "poll.explain": "Kodėl tai teisinga (neprivaloma)",
+  "poll.hideVoters": "Slėpti, kas balsavo",
+  "poll.hideVotersNote": "Visi mato, kiek balsų gavo kiekvienas variantas, bet ne kas balsavo.",
+  "poll.letAdd": "Leisti žmonėms pridėti variantų",
   "keyChanged": "{name} saugos numeris pasikeitė. Bakstelėkite, kad jį patikrintumėte.",
-  "pdf.copyText": "Copy text", // en
-  "pdf.textCopied": "Text copied", // en
-  "pdf.copyFailed": "Couldn’t copy the text", // en
-  "pdf.find.open": "Find in document", // en
-  "pdf.find.label": "Find in document", // en
-  "pdf.find.placeholder": "Find in document", // en
-  "pdf.find.close": "Close find", // en
-  "pdf.find.next": "Next match", // en
-  "pdf.find.previous": "Previous match", // en
-  "pdf.find.count": "{n} of {count}", // en
-  "pdf.find.countMore": "{n} of {count}+", // en
-  "pdf.find.none": "No matches", // en
-  "pdf.find.searching": "Searching…", // en
-  "pdf.pages.show": "Pages", // en
-  "pdf.pages.page": "Page {n}", // en
-  "pdf.pages.hits_one": "Page {n}, {count} match", // en
-  "pdf.pages.hits_other": "Page {n}, {count} matches", // en
-  "linkCheck.title": "Check this link first", // en
-  "linkCheck.lookalike": "It uses {brand}’s name, but it goes to {host}, which isn’t a {brand} website. Scam links often borrow a bank’s or an app’s name.", // en
-  "linkCheck.letters": "Its address uses letters from another alphabet that look like ours. It’s a common trick to pass for a website you know.", // en
-  "linkCheck.number": "It goes to a bare number instead of a website’s name, which real banks and shops don’t use.", // en
-  "linkCheck.short": "It’s a shortened link, so you can’t see where it goes until it opens.", // en
-  "linkCheck.app": "It downloads an app file. An app from a message can take over your phone.", // en
-  "linkCheck.note": "Parley checks links on your phone. Nothing about this link was sent anywhere.", // en
-  "linkCheck.open": "Open anyway", // en
-  "linkCheck.cancel": "Don’t open", // en
-  "mention.tag_one": "Tag · {count} person", // en
-  "mention.tag_other": "Tag · {count} people", // en
-  "voice.transcribe": "Transcribe", // en
-  "voice.transcriptHere": "Transcript, written down on this device", // en
-  "voice.transcribing": "Writing it down…", // en
-  "voice.transcribingPercent": "Writing it down… {percent}", // en
-  "voice.gettingReady": "Getting {language} ready on this device…", // en
-  "voice.gettingReadyPhone": "Getting {language} ready on this phone…", // en
-  "voice.readyLater": "{language} is downloading to this phone. Try again in a little while.", // en
-  "voice.cantPhone": "This phone can’t write down voice messages yet", // en
-  "voice.cantBrowser": "This browser can’t write down voice messages yet", // en
-  "voice.cantLanguage": "This device can’t write down {language} yet", // en
-  "voice.cantLanguagePhone": "This phone can’t write down {language} yet", // en
-  "voice.noWords": "No words were heard in this voice message.", // en
-  "voice.tooLong": "This voice message is too long to write down on this phone.", // en
-  "voice.needsMicrophone": "Android lets Parley write down voice messages only with the microphone permission.", // en
-  "voice.transcribeFailed": "This voice message couldn’t be written down. Try again in a moment.", // en
-  "forward.viralOff": "In this group, only admins can share messages forwarded many times", // en
-  "forward.viralOffShort": "Only admins can share this here", // en
-  "preview.product": "Item", // en
-  "preview.productNamed": "Item · {name}", // en
+  "preview.product": "Prekė",
+  "preview.productNamed": "Prekė · {name}",
   "business.headerLine": "{category} · {seen}", // en
-  "business.greetingNote": "From {name}’s business profile, shown by your app. It isn’t a message, so nothing in your chat changes.", // en
-  "business.awayTitle": "{name} is away", // en
-  "business.awayHide": "Hide", // en
-  "business.asking": "Asking about", // en
-  "business.product.view": "View", // en
-  "business.quick.list": "Quick replies", // en
-  "business.quick.manage": "Manage", // en
-  "business.attach": "Catalogue", // en
-  "business.sendTitle": "Send an item", // en
-  "business.sendEmpty": "Your catalogue is empty. Add items in Settings, under Business tools.", // en
-  "business.sendOpen": "Open Business tools", // en
-  "business.sendFailed": "Your catalogue didn’t load. Try again.", // en
+  "business.greetingNote": "Iš verslo profilio ({name}), kurį rodo jūsų programėlė. Tai ne žinutė, todėl jūsų pokalbyje niekas nesikeičia.",
+  "business.awayTitle": "{name} šiuo metu nedirba",
+  "business.awayHide": "Slėpti",
+  "business.asking": "Klausia apie",
+  "business.product.view": "Peržiūrėti",
+  "business.quick.list": "Greiti atsakymai",
+  "business.quick.manage": "Tvarkyti",
+  "business.attach": "Katalogas",
+  "business.sendTitle": "Siųsti prekę",
+  "business.sendEmpty": "Jūsų katalogas tuščias. Pridėkite prekių skiltyje Nustatymai, po Verslo įrankiais.",
+  "business.sendOpen": "Atidaryti verslo įrankius",
+  "business.sendFailed": "Jūsų katalogo nepavyko įkelti. Bandykite dar kartą.",
 };

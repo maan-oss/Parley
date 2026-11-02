@@ -67,8 +67,8 @@ export const kn: Translation<typeof en> = {
   "admin.onlyAdmins": "ನಿರ್ವಾಹಕರು ಮಾತ್ರ",
   "admin.note": "ನಿರ್ವಾಹಕರು ಇವೆಲ್ಲವನ್ನೂ ಯಾವಾಗಲೂ ಮಾಡಬಹುದು. ಬದಲಾವಣೆಗಳು ಎಲ್ಲರಿಗೂ ಗುಂಪಿನಲ್ಲಿ ತೋರಿಸುತ್ತವೆ.",
   "admin.tags": "ಸದಸ್ಯ ಟ್ಯಾಗ್‌ಗಳನ್ನು ಹೊಂದಿಸಿ",
-  "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
+  "admin.viral": "ಹಲವು ಬಾರಿ ಫಾರ್ವರ್ಡ್ ಮಾಡಿದ ಸಂದೇಶಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳುವುದು",
+  "admin.viralText": "ಚೈನ್ ಸಂದೇಶಗಳು ಮತ್ತು ವದಂತಿಗಳು ಹೆಚ್ಚಾಗಿ “ಹಲವು ಬಾರಿ ಫಾರ್ವರ್ಡ್ ಮಾಡಲಾಗಿದೆ” ಎಂದು ಬರುತ್ತವೆ. “ನಿರ್ವಾಹಕರು ಮಾತ್ರ” ಆರಿಸಿದರೆ, ಇತರ ಸದಸ್ಯರು ಅವನ್ನು ಈ ಗುಂಪಿಗೆ ಫಾರ್ವರ್ಡ್ ಮಾಡಲಾಗದು.",
   "admin.tagsText": "ಎಲ್ಲರೂ: ಪ್ರತಿ ಸದಸ್ಯರೂ ತಮ್ಮದೇ ಟ್ಯಾಗ್ ಹೊಂದಿಸುತ್ತಾರೆ, ನಿರ್ವಾಹಕರು ಯಾರದ್ದನ್ನಾದರೂ ಹೊಂದಿಸಬಹುದು. ನಿರ್ವಾಹಕರು ಮಾತ್ರ: ನಿರ್ವಾಹಕರು ಮಾತ್ರ ಟ್ಯಾಗ್‌ಗಳನ್ನು ಹೊಂದಿಸುತ್ತಾರೆ.",
   "tags.yours": "ನಿಮ್ಮ ಸದಸ್ಯ ಟ್ಯಾಗ್",
   "tags.addHint": "ಇಲ್ಲಿ ನಿಮ್ಮ ಹೆಸರಿನ ಪಕ್ಕದಲ್ಲಿ ಕಾಣುವ ಒಂದು ಸಣ್ಣ ಲೇಬಲ್, ಉದಾಹರಣೆಗೆ “ಖಜಾಂಚಿ”",

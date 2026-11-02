@@ -76,106 +76,106 @@ export const ha: Translation<typeof en> = {
   "post.copied": "An kwafa",
   "post.views_one": "Mai bi {count} ya gani",
   "post.views_other": "Masu bi {count} sun gani",
-  "pollPreview": "Poll: {question}", // en
-  "feed.adminTag": "You’re an admin", // en
-  "post.comment": "Comment", // en
-  "post.comments_one": "{count} comment", // en
-  "post.comments_other": "{count} comments", // en
-  "composer.add": "Add a picture or a poll", // en
-  "composer.addPoll": "Add a poll", // en
-  "composer.editPoll": "Edit poll", // en
-  "composer.removePoll": "Remove poll", // en
-  "composer.pollOptions_one": "{count} option", // en
-  "composer.pollOptions_other": "{count} options", // en
-  "composer.schedule": "Schedule post", // en
-  "poll.voters_one": "{count} person voted", // en
-  "poll.voters_other": "{count} people voted", // en
-  "poll.voteToSee": "Vote to see the results", // en
-  "poll.totalsOnly": "Results show totals. Nobody sees who voted.", // en
-  "poll.sameOption": "Two options are the same. Change one of them.", // en
-  "poll.endsNote": "Counted from when the post goes out.", // en
-  "poll.privacy": "Votes are anonymous: the owner and admins see how many picked each option, never who. Like the rest of a channel, votes aren’t end-to-end encrypted.", // en
-  "poll.attach": "Add to post", // en
-  "poll.update": "Update poll", // en
-  "comments.title": "Comments", // en
-  "comments.placeholder": "Write a comment", // en
-  "comments.send": "Send comment", // en
-  "comments.you": "You", // en
-  "comments.ownerTag": "Owner", // en
+  "pollPreview": "Zaɓe: {question}",
+  "feed.adminTag": "Ku admin ne",
+  "post.comment": "Sharhi",
+  "post.comments_one": "Sharhi {count}",
+  "post.comments_other": "Sharhi {count}",
+  "composer.add": "Ƙara hoto ko zaɓe",
+  "composer.addPoll": "Ƙara zaɓe",
+  "composer.editPoll": "Gyara zaɓe",
+  "composer.removePoll": "Cire zaɓe",
+  "composer.pollOptions_one": "Zaɓi {count}",
+  "composer.pollOptions_other": "Zaɓuɓɓuka {count}",
+  "composer.schedule": "Tsara wallafa",
+  "poll.voters_one": "Mutum {count} ya kaɗa ƙuri'a",
+  "poll.voters_other": "Mutane {count} sun kaɗa ƙuri'a",
+  "poll.voteToSee": "Ku kaɗa ƙuri'a don ganin sakamako",
+  "poll.totalsOnly": "Sakamako yana nuna jimillar kawai. Babu wanda ke ganin wanda ya kaɗa ƙuri'a.",
+  "poll.sameOption": "Zaɓuɓɓuka biyu iri ɗaya ne. Ku canza ɗaya.",
+  "poll.endsNote": "Ana ƙirgawa daga lokacin da aka wallafa.",
+  "poll.privacy": "Ƙuri'u ba a bayyana masu yinsu ba: mai tasha da masu gudanarwa suna ganin yawan masu zaɓar kowane zaɓi, ba waɗanda suka zaɓa ba. Kamar sauran tasha, ƙuri'u ba a ɓoye su daga ƙarshe zuwa ƙarshe ba.",
+  "poll.attach": "Ƙara a wallafa",
+  "poll.update": "Sabunta zaɓe",
+  "comments.title": "Sharhi",
+  "comments.placeholder": "Rubuta sharhi",
+  "comments.send": "Aika sharhi",
+  "comments.you": "Ku",
+  "comments.ownerTag": "Mai tasha",
   "comments.adminTag": "Admin", // en
-  "comments.options": "Comment options", // en
-  "comments.report": "Report comment", // en
-  "comments.emptyTitle": "No comments yet", // en
-  "comments.emptyText": "Be the first to say something about this post.", // en
-  "comments.deleteTitle": "Delete this comment?", // en
-  "comments.deleteOwnText": "It’s removed for everyone who follows this channel.", // en
-  "comments.deleteText": "{name}’s comment is removed for everyone who follows this channel.", // en
-  "comments.deleted": "Comment deleted", // en
-  "comments.reportTitle": "Report this comment?", // en
-  "comments.reportText": "Your report goes to the Parley team to review, with the comment’s words. Its author isn’t told who sent it.", // en
-  "scheduled.title": "Scheduled", // en
-  "scheduled.sheetTitle": "Schedule post", // en
-  "scheduled.editTitle": "Edit scheduled post", // en
-  "scheduled.today": "Today", // en
-  "scheduled.tomorrow": "Tomorrow", // en
-  "scheduled.goesAt": "Posts {when}", // en
-  "scheduled.options": "Scheduled post options", // en
-  "scheduled.edit": "Edit", // en
-  "scheduled.postNow": "Post now", // en
-  "scheduled.cancel": "Cancel post", // en
-  "scheduled.all": "Show all {n}", // en
-  "scheduled.fewer": "Show fewer", // en
-  "scheduled.cancelTitle": "Cancel this scheduled post?", // en
-  "scheduled.cancelText": "It won’t be posted, and a picture attached to it is deleted.", // en
-  "scheduled.cancelConfirm": "Cancel post", // en
-  "scheduled.words": "Words of the post", // en
-  "scheduled.keeps": "Its picture or poll stays as it was scheduled.", // en
-  "scheduled.note": "Parley posts it at the time you choose, even if you’ve closed the app. Followers see it then, not before.", // en
-  "scheduled.saveAt": "Save for {when}", // en
-  "scheduled.booked": "Scheduled for {when}", // en
-  "scheduled.saved": "Scheduled post updated", // en
-  "scheduled.posted": "Posted", // en
-  "scheduled.cancelled": "Scheduled post cancelled", // en
-  "info.title": "Channel info", // en
-  "info.summary": "Channel · {followers}", // en
-  "info.insightsText": "Followers, views and most seen posts", // en
-  "info.comments": "Comments", // en
-  "info.allowComments": "Allow comments", // en
-  "info.commentsNote": "Followers can comment on every post. You and your admins can delete any comment. Turned off, comments are hidden, not deleted.", // en
-  "info.commentsOn": "Comments are on", // en
-  "info.commentsOffDone": "Comments are off", // en
-  "info.admins": "Admins", // en
-  "info.adminsNote": "Admins can post, schedule posts, delete comments and see insights. A channel can have up to {max}.", // en
-  "info.addAdmin": "Add admin", // en
-  "info.removeAdmin": "Remove {name} as admin", // en
-  "info.removeTitle": "Remove {name} as admin?", // en
-  "info.removeText": "They keep following the channel, but can no longer post, delete comments or see insights. Posts they scheduled won’t go out.", // en
-  "info.remove": "Remove", // en
-  "info.adminAdded": "{name} is now an admin", // en
-  "info.adminRemoved": "{name} is no longer an admin", // en
-  "info.searchFollowers": "Search followers", // en
-  "info.noFollowers": "Nobody else follows this channel yet.", // en
-  "info.noFollowerMatch": "No followers match that.", // en
-  "info.privacy": "A channel’s posts, comments and votes are kept on Parley’s servers so its followers can read them. Unlike your chats, they aren’t end-to-end encrypted.", // en
-  "insights.title": "Insights", // en
-  "insights.span": "Time span", // en
-  "insights.week": "7 days", // en
-  "insights.month": "30 days", // en
-  "insights.lastWeek": "Last 7 days", // en
-  "insights.lastMonth": "Last 30 days", // en
-  "insights.followers": "Followers", // en
-  "insights.changeWeek": "{change} in the last 7 days", // en
-  "insights.changeMonth": "{change} in the last 30 days", // en
-  "insights.views": "Views", // en
-  "insights.reactions": "Reactions", // en
-  "insights.comments": "Comments", // en
-  "insights.daily": "Views per day", // en
-  "insights.today": "Today", // en
-  "insights.dayViews_one": "{day}: {count} view", // en
-  "insights.dayViews_other": "{day}: {count} views", // en
-  "insights.spanViews_one": "{count} view", // en
-  "insights.spanViews_other": "{count} views", // en
-  "insights.top": "Most seen posts, last 30 days", // en
-  "insights.noPosts": "Nothing has been posted in the last 30 days.", // en
-  "insights.note": "Views count each follower once per post; your own visits and your admins’ aren’t counted. The numbers start from when Parley began keeping them.", // en
+  "comments.options": "Zaɓuɓɓukan sharhi",
+  "comments.report": "Kai rahoton sharhi",
+  "comments.emptyTitle": "Babu sharhi tukuna",
+  "comments.emptyText": "Ku zama na farko da za ku faɗi wani abu game da wannan wallafa.",
+  "comments.deleteTitle": "A goge wannan sharhin?",
+  "comments.deleteOwnText": "Za a cire shi ga duk wanda ke bin wannan tasha.",
+  "comments.deleteText": "Za a cire sharhin {name} ga duk wanda ke bin wannan tasha.",
+  "comments.deleted": "An goge sharhi",
+  "comments.reportTitle": "A kai rahoton wannan sharhin?",
+  "comments.reportText": "Rahotonku yana zuwa ga ƙungiyar Parley don dubawa, tare da kalmomin sharhin. Ba a gaya wa marubucinsa wanda ya aika ba.",
+  "scheduled.title": "An tsara",
+  "scheduled.sheetTitle": "Tsara wallafa",
+  "scheduled.editTitle": "Gyara wallafar da aka tsara",
+  "scheduled.today": "Yau",
+  "scheduled.tomorrow": "Gobe",
+  "scheduled.goesAt": "Za a wallafa {when}",
+  "scheduled.options": "Zaɓuɓɓukan wallafar da aka tsara",
+  "scheduled.edit": "Gyara",
+  "scheduled.postNow": "Wallafa yanzu",
+  "scheduled.cancel": "Soke wallafa",
+  "scheduled.all": "Nuna duka {n}",
+  "scheduled.fewer": "Nuna kaɗan",
+  "scheduled.cancelTitle": "A soke wannan wallafar da aka tsara?",
+  "scheduled.cancelText": "Ba za a wallafa ta ba, kuma za a goge hoton da aka haɗa da ita.",
+  "scheduled.cancelConfirm": "Soke wallafa",
+  "scheduled.words": "Kalmomin wallafar",
+  "scheduled.keeps": "Hotonta ko zaɓenta suna nan yadda aka tsara.",
+  "scheduled.note": "Parley tana wallafa ta a lokacin da kuka zaɓa, ko da kun rufe manhajar. Masu bi suna ganin ta a lokacin, ba kafin ba.",
+  "scheduled.saveAt": "Ajiye don {when}",
+  "scheduled.booked": "An tsara don {when}",
+  "scheduled.saved": "An sabunta wallafar da aka tsara",
+  "scheduled.posted": "An wallafa",
+  "scheduled.cancelled": "An soke wallafar da aka tsara",
+  "info.title": "Bayanin tasha",
+  "info.summary": "Tasha · {followers}",
+  "info.insightsText": "Masu bi, kallo da wallafe-wallafen da aka fi gani",
+  "info.comments": "Sharhi",
+  "info.allowComments": "Ba da izinin sharhi",
+  "info.commentsNote": "Masu bi za su iya yin sharhi a kowace wallafa. Ku da masu gudanarwarku kuna iya goge kowane sharhi. Idan an kashe, ana ɓoye sharhi ne, ba a goge shi ba.",
+  "info.commentsOn": "An kunna sharhi",
+  "info.commentsOffDone": "An kashe sharhi",
+  "info.admins": "Masu gudanarwa",
+  "info.adminsNote": "Masu gudanarwa suna iya wallafa, tsara wallafe-wallafe, goge sharhi da ganin ƙididdiga. Tasha za ta iya samun har {max}.",
+  "info.addAdmin": "Ƙara admin",
+  "info.removeAdmin": "Cire {name} daga admin",
+  "info.removeTitle": "A cire {name} daga admin?",
+  "info.removeText": "Za su ci gaba da bin tashar, amma ba za su iya wallafa, goge sharhi ko ganin ƙididdiga ba. Wallafe-wallafen da suka tsara ba za su fita ba.",
+  "info.remove": "Cire",
+  "info.adminAdded": "{name} yanzu admin ne",
+  "info.adminRemoved": "{name} ba admin ba ne kuma",
+  "info.searchFollowers": "Nemo masu bi",
+  "info.noFollowers": "Babu wani da ke bin wannan tasha tukuna.",
+  "info.noFollowerMatch": "Babu mai bi da ya yi daidai da haka.",
+  "info.privacy": "Ana ajiye wallafe-wallafen tasha, sharhi da ƙuri'u a sabar Parley don masu bin ta su iya karanta su. Ba kamar hirarrakinku ba, ba a ɓoye su daga ƙarshe zuwa ƙarshe ba.",
+  "insights.title": "Ƙididdiga",
+  "insights.span": "Tsawon lokaci",
+  "insights.week": "Kwanaki 7",
+  "insights.month": "Kwanaki 30",
+  "insights.lastWeek": "Kwanaki 7 da suka wuce",
+  "insights.lastMonth": "Kwanaki 30 da suka wuce",
+  "insights.followers": "Masu bi",
+  "insights.changeWeek": "{change} cikin kwanaki 7 da suka wuce",
+  "insights.changeMonth": "{change} cikin kwanaki 30 da suka wuce",
+  "insights.views": "Kallo",
+  "insights.reactions": "Martani",
+  "insights.comments": "Sharhi",
+  "insights.daily": "Kallo a kowace rana",
+  "insights.today": "Yau",
+  "insights.dayViews_one": "{day}: kallo {count}",
+  "insights.dayViews_other": "{day}: kallo {count}",
+  "insights.spanViews_one": "Kallo {count}",
+  "insights.spanViews_other": "Kallo {count}",
+  "insights.top": "Wallafe-wallafen da aka fi gani, kwanaki 30 da suka wuce",
+  "insights.noPosts": "Ba a wallafa komai ba cikin kwanaki 30 da suka wuce.",
+  "insights.note": "Kallo yana ƙirga kowane mai bi sau ɗaya a kowace wallafa; ziyarar ku da ta masu gudanarwarku ba a ƙirga ta. Lambobin sun fara ne daga lokacin da Parley ta fara ajiye su.",
 };

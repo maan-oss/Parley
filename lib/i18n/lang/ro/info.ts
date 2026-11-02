@@ -14,6 +14,13 @@ export const ro: Translation<typeof en> = {
   "members_one": "{count} membru",
   "members_other": "{count} de membri",
   "members_few": "{count} membri",
+  "membersSeeAll_one": "See all {count}", // en
+  "membersSeeAll_other": "See all {count}", // en
+  "membersSeeAllHint": "Search by name or username", // en
+  "membersSearch": "Search members", // en
+  "membersNoMatch": "No member matches “{query}”", // en
+  "membersFound_one": "{count} member found", // en
+  "membersFound_other": "{count} members found", // en
   "subtitle.group_one": "Grup · {count} membru",
   "subtitle.group_other": "Grup · {count} de membri",
   "subtitle.group_few": "Grup · {count} membri",
@@ -208,6 +215,11 @@ export const ro: Translation<typeof en> = {
   "translate.tipOne": "Pentru a traduce un singur mesaj, apăsați lung pe el, apoi alegeți Traduceți.",
   "translate.tipOriginal": "Sub o traducere, atingeți Arată originalul ca să vedeți cuvintele așa cum au fost trimise.",
   "translate.tipPrivacy": "Traducerea o face serviciul de traducere al Parley. Doar dumneavoastră vedeți rezultatul, iar mesajele dumneavoastră sunt trimise așa cum le-ați scris.",
+  "translate.tipDevice": "Acest dispozitiv face traducerea atunci când poate, astfel încât cuvintele rămân pe el. Numai dumneavoastră vedeți rezultatul, iar propriile mesaje pleacă așa cum le-ați scris.",
+  "translate.server": "Folosiți serverul Parley",
+  "translate.serverOn": "Când acest dispozitiv nu poate, cuvintele ajung la serverul Parley, care nu păstrează nimic.",
+  "translate.serverOff": "Traduce doar acest dispozitiv. Mesajele pe care nu le poate traduce rămân neschimbate.",
+  "translate.serverAsk": "Parley vă întreabă prima dată când acest dispozitiv nu poate traduce un mesaj.",
   "privacy.name": "Confidențialitatea conversației",
   "privacy.onShort": "Fără export, redirecționare sau salvare de fișiere media",
   "privacy.offShort": "Opriți exportul, redirecționarea și salvarea fișierelor media",
@@ -330,6 +342,19 @@ export const ro: Translation<typeof en> = {
   "notify.vibrateLong": "Lungă",
   "notify.vibrateNone": "Acest dispozitiv nu vibrează pentru Parley. Alegerea se aplică în continuare pe telefonul dumneavoastră.",
   "notify.vibrateHint": "Un mesaj din această conversație vibrează astfel cât timp Parley este deschis, iar alertele sale fac la fel acolo unde telefonul permite.",
+  "mediaDownload.title": "Descărcare automată a fișierelor media",
+  "mediaDownload.default": "Implicită",
+  "mediaDownload.always": "Mereu",
+  "mediaDownload.never": "Niciodată",
+  "mediaDownload.defaultSub": "Conform listelor din Setări pentru fiecare rețea",
+  "mediaDownload.alwaysSub": "Fotografiile, videoclipurile, fișierele audio și documentele se încarcă singure, pe orice rețea",
+  "mediaDownload.alwaysGroupSub": "Tot conținutul se încarcă singur, pe orice rețea, de la toți cei de aici, contacte sau nu",
+  "mediaDownload.neverSub": "Totul așteaptă până când atingeți",
+  "mediaDownload.rowDefault": "Implicită: conform Setărilor",
+  "mediaDownload.rowAlways": "Mereu: se încarcă singur",
+  "mediaDownload.rowNever": "Niciodată: așteaptă o atingere",
+  "mediaDownload.note": "Fișierele media proprii se afișează întotdeauna. Un fișier de peste 100 MB așteaptă întotdeauna o atingere.",
+  "mediaDownload.waitingNote": "Până când acceptați această conversație, fișierele media de la persoane care nu sunt contacte așteaptă o atingere, indiferent ce alegeți aici.",
   "notify.summary": "{tone} · vibrație {vibration}",
   "notify.note": "Doar pentru această conversație, pe toate dispozitivele dumneavoastră. Alertele primite când Parley este închis folosesc sunetul propriu al telefonului și sosesc discret când conversația este setată pe Silențios.",
   "common.title_one": "{count} grup în comun",
@@ -364,74 +389,50 @@ export const ro: Translation<typeof en> = {
   "encryption.scan.otherBody": "Cereți-i lui {name} să deschidă numărul de siguranță al conversației și să arate codul.",
   "encryption.scan.noCamera": "Camera nu este disponibilă",
   "encryption.scan.noCameraBody": "Permiteți accesul camerei pentru Parley sau comparați în schimb numerele cu {name}.",
-  "encryption.directory.checking": "Checking Parley’s key directory…", // en
-  "encryption.directory.checked": "Checked in Parley’s key directory · {when}", // en
-  "encryption.directory.unchecked": "Not checked in Parley’s key directory yet", // en
-  "encryption.directory.how": "How this works", // en
-  "encryption.directory.failed": "These keys don’t match Parley’s key directory", // en
-  "encryption.directory.failedBody": "Your app couldn’t confirm that the keys it was given for {name} are the ones Parley lists for everyone. Compare safety numbers in person before you share anything private.", // en
-  "encryption.directory.howTitle": "Key directory", // en
-  "encryption.directory.howHeading": "Everyone sees the same list of keys", // en
-  "encryption.directory.howIntro": "Your app checked that the keys it uses to encrypt to {name} are in Parley’s key directory.", // en
-  "encryption.directory.howFailed": "This time the check failed: the keys your app was given for {name} weren’t in the list everyone sees, or the list wasn’t the one your app saw before.", // en
-  "encryption.directory.howList": "The key directory is a public list of every key Parley hands out. Keys are only ever added to it. Nothing in it can be changed or taken out.", // en
-  "encryption.directory.howSame": "Everyone’s app sees the same list. Each time yours looks, it checks that the list has only grown since the last time.", // en
-  "encryption.directory.howFool": "To slip in a key that isn’t {name}’s, Parley would have to show different lists to different people. Your app checks for that.", // en
-  "encryption.directory.howOwn": "{name}’s app watches the list for their own account and warns them if a key shows up that isn’t one of their devices. Yours does the same for you.", // en
-  "encryption.directory.howFoot": "This happens on its own, in the background. Comparing safety numbers in person is still the surest check.", // en
-  "translate.tipDevice": "This device does the translating when it can, so the words stay on it. Only you see the result, and your own messages go as you wrote them.", // en
-  "translate.server": "Use Parley’s server", // en
-  "translate.serverOn": "When this device can’t, the words go to Parley’s server, which keeps nothing.", // en
-  "translate.serverOff": "Only this device translates. Messages it can’t do stay as they are.", // en
-  "translate.serverAsk": "Parley asks the first time this device can’t translate a message.", // en
-  "business.mark": "Business", // en
-  "business.markLabel": "Business account", // en
-  "business.hours": "Hours", // en
-  "business.openNow": "Open now", // en
-  "business.closedNow": "Closed now", // en
-  "business.awayNow": "Away right now", // en
-  "business.closesAt": "Closes at {time}", // en
-  "business.opensToday": "Opens today at {time}", // en
-  "business.opensTomorrow": "Opens tomorrow at {time}", // en
-  "business.opensOn": "Opens {day} at {time}", // en
-  "business.allDay": "Open 24 hours", // en
-  "business.closedDay": "Closed", // en
+  "encryption.directory.checking": "Se verifică în directorul de chei Parley…",
+  "encryption.directory.checked": "Verificat în directorul de chei Parley · {when}",
+  "encryption.directory.unchecked": "Încă nu a fost verificat în directorul de chei Parley",
+  "encryption.directory.how": "Cum funcționează",
+  "encryption.directory.failed": "Aceste chei nu se potrivesc cu directorul de chei Parley",
+  "encryption.directory.failedBody": "Aplicația dumneavoastră nu a putut confirma că cheile primite pentru {name} sunt cele pe care Parley le listează pentru toată lumea. Comparați numerele de siguranță în persoană înainte de a partaja ceva privat.",
+  "encryption.directory.howTitle": "Director de chei",
+  "encryption.directory.howHeading": "Toată lumea vede aceeași listă de chei",
+  "encryption.directory.howIntro": "Aplicația dumneavoastră a verificat că cheile pe care le folosește pentru a cripta mesajele către {name} se află în directorul de chei Parley.",
+  "encryption.directory.howFailed": "De data aceasta verificarea a eșuat: cheile primite de aplicația dumneavoastră pentru {name} nu erau în lista pe care o vede toată lumea sau lista nu era cea văzută anterior de aplicația dumneavoastră.",
+  "encryption.directory.howList": "Directorul de chei este o listă publică a fiecărei chei pe care o oferă Parley. Cheile se pot doar adăuga. Nimic din ea nu poate fi schimbat sau scos.",
+  "encryption.directory.howSame": "Aplicația fiecăruia vede aceeași listă. De fiecare dată când se uită a dumneavoastră, verifică dacă lista a crescut doar față de data trecută.",
+  "encryption.directory.howFool": "Ca să strecoare o cheie care nu este a lui {name}, Parley ar trebui să arate liste diferite unor persoane diferite. Aplicația dumneavoastră verifică acest lucru.",
+  "encryption.directory.howOwn": "Aplicația lui {name} urmărește lista pentru propriul cont și îl avertizează dacă apare o cheie care nu aparține vreunuia dintre dispozitivele lui. A dumneavoastră face același lucru pentru dumneavoastră.",
+  "encryption.directory.howFoot": "Acest lucru se întâmplă singur, în fundal. Compararea numerelor de siguranță în persoană rămâne cea mai sigură verificare.",
+  "business.mark": "Afaceri",
+  "business.markLabel": "Cont de afaceri",
+  "business.hours": "Program",
+  "business.openNow": "Deschis acum",
+  "business.closedNow": "Închis acum",
+  "business.awayNow": "Indisponibil în acest moment",
+  "business.closesAt": "Se închide la {time}",
+  "business.opensToday": "Se deschide azi la {time}",
+  "business.opensTomorrow": "Se deschide mâine la {time}",
+  "business.opensOn": "Se deschide {day} la {time}",
+  "business.allDay": "Deschis 24 de ore",
+  "business.closedDay": "Închis",
   "business.dayHours": "{open} – {close}", // en
-  "business.theirTime": "Times are {city} time", // en
-  "business.address": "Address", // en
-  "business.website": "Website", // en
-  "business.email": "Email", // en
-  "business.catalogue": "Catalogue", // en
-  "business.catalogueCount_one": "{count} item", // en
-  "business.catalogueCount_other": "{count} items", // en
-  "business.catalogueEmpty": "Nothing in the catalogue yet.", // en
-  "business.catalogueFailed": "The catalogue didn’t load.", // en
-  "business.publicNote": "A business profile is public. Your chats with a business are end-to-end encrypted, like every chat on Parley.", // en
-  "business.item.ask": "Ask about this", // en
-  "business.item.openLink": "Open link", // en
-  "business.item.noPrice": "Ask for price", // en
-  "business.item.photo": "Photo {n} of {count}", // en
-  "business.item.open": "Open {name}", // en
-  "business.labels": "Labels", // en
-  "business.labelsNone": "None", // en
-  "mediaDownload.title": "Media auto-download", // en
-  "mediaDownload.default": "Default", // en
-  "mediaDownload.always": "Always", // en
-  "mediaDownload.never": "Never", // en
-  "mediaDownload.defaultSub": "As your lists in Settings say for each network", // en
-  "mediaDownload.alwaysSub": "Photos, videos, audio and documents load by themselves on any network", // en
-  "mediaDownload.alwaysGroupSub": "Everything loads by itself on any network, from everyone here, contacts or not", // en
-  "mediaDownload.neverSub": "Everything waits until you tap it", // en
-  "mediaDownload.rowDefault": "Default: as Settings says", // en
-  "mediaDownload.rowAlways": "Always: loads by itself", // en
-  "mediaDownload.rowNever": "Never: waits for a tap", // en
-  "mediaDownload.note": "Your own media always shows. A file over 100 MB always waits for a tap.", // en
-  "mediaDownload.waitingNote": "Until you accept this chat, media from people who aren’t your contacts waits for a tap, whatever you pick here.", // en
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "business.theirTime": "Orele sunt în ora din {city}",
+  "business.address": "Adresă",
+  "business.website": "Site web",
+  "business.email": "E-mail",
+  "business.catalogue": "Catalog",
+  "business.catalogueCount_one": "{count} produs",
+  "business.catalogueCount_other": "{count} de produse",
+  "business.catalogueCount_few": "{count} produse",
+  "business.catalogueEmpty": "Încă nu este nimic în catalog.",
+  "business.catalogueFailed": "Catalogul nu s-a încărcat.",
+  "business.publicNote": "Un profil de afacere este public. Conversațiile dumneavoastră cu o afacere sunt criptate cap-coadă, ca orice conversație din Parley.",
+  "business.item.ask": "Întrebați despre acesta",
+  "business.item.openLink": "Deschideți linkul",
+  "business.item.noPrice": "Cereți prețul",
+  "business.item.photo": "Fotografia {n} din {count}",
+  "business.item.open": "Deschideți {name}",
+  "business.labels": "Etichete",
+  "business.labelsNone": "Niciuna",
 };

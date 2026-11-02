@@ -49,6 +49,8 @@ export const sq: Translation<typeof en> = {
   "meet.translateOff": "Përkthimi nuk është vendosur në këtë server të Parley.",
   "meet.translateLimit": "Shumë përkthime njëherësh. Prisni një minutë dhe provoni përsëri.",
   "meet.translateTooLong": "Ky mesazh është shumë i gjatë për t’u përkthyer.",
+  "meet.translateUnknown": "Parley nuk mundi të dallonte në çfarë gjuhe është ky mesazh.",
+  "meet.translateNotHere": "Kjo pajisje nuk mund ta përkthejë ende gjuhën e këtij mesazhi.",
   "network": "Diçka shkoi keq. Kontrolloni lidhjen tuaj dhe provoni përsëri.",
   "auth.nameMissing": "Shkruani emrin tuaj.",
   "auth.handleInvalid": "Emrat e përdoruesit përdorin 3–24 shkronja, numra, pika ose nënvija.",
@@ -64,6 +66,18 @@ export const sq: Translation<typeof en> = {
   "auth.recoveryMismatch": "Ky kod rikuperimi nuk përputhet me këtë emër përdoruesi.",
   "auth.botCheck": "Nuk arritëm të konfirmojmë që jeni njeri. Plotësoni verifikimin dhe provoni përsëri.",
   "settings.languageUnavailable": "Kjo gjuhë nuk është e disponueshme.",
+  "settings.setByParent": "Prindi ose kujdestari juaj e ka vendosur këtë te Familja, prandaj nuk mund të ndryshohet këtu.",
+  "family.meetOff": "Takoni persona është çaktivizuar për llogarinë tuaj te Familja.",
+  "family.channelsOff": "Kanalet janë çaktivizuar për llogarinë tuaj te Familja.",
+  "family.teenCantSupervise": "Një llogari e mbikëqyrur nuk mund të mbikëqyrë një tjetër.",
+  "family.codeWrong": "Ai kod nuk është i saktë, ose ka skaduar. Kërkoni një të ri.",
+  "family.ownCode": "Ky është kodi juaj. Shkruajeni në telefonin e adoleshentit tuaj.",
+  "family.alreadySupervised": "Llogaria juaj është tashmë në një familje.",
+  "family.parentCantJoin": "Ju mbikëqyrni një llogari, prandaj e juaja nuk mund të mbikëqyret gjithashtu.",
+  "family.tooManyTries": "Shumë përpjekje. Prisni 15 minuta, pastaj provoni përsëri.",
+  "family.gone": "Kjo lidhje familjare ka ndryshuar. Hapni përsëri Familjen për të parë ku ndodhet.",
+  "family.rulesUnavailable": "Ato cilësime nuk u ruajtën. Provoni përsëri.",
+  "family.askGone": "Kjo kërkesë është përgjigjur tashmë, ose grupi apo personi që e bëri nuk është më.",
   "chats.shortcutsFull": "Shkurtoret janë plot. Hiqni një së pari (maks. {max}).",
   "pin.digits": "Përdorni 4 deri në 6 shifra.",
   "pin.mismatch": "Këto PIN nuk përputhen. Zgjidhni përsëri PIN-in tuaj.",
@@ -168,6 +182,9 @@ export const sq: Translation<typeof en> = {
   "schedule.badTime": "Zgjidhni një kohë të paktën një minutë nga tani dhe brenda një viti.",
   "schedule.tooMany": "Keni shumë mesazhe të planifikuara. Dërgoni ose anuloni disa së pari.",
   "schedule.gone": "Ky mesazh i planifikuar është dërguar ose anuluar tashmë.",
+  "schedule.statusBadTime": "Zgjidhni një orë të paktën një minutë nga tani dhe brenda 30 ditëve.",
+  "schedule.statusTooMany": "Keni shumë përditësime të planifikuara. Ndajini ose anulojini disa së pari.",
+  "schedule.statusGone": "Ai përditësim i planifikuar është ndarë ose anuluar tashmë.",
   "chats.notMember": "Ju nuk jeni në këtë bisedë.",
   "chats.blocked": "Ju nuk mund t’i shkruani këtij kontakti.",
   "chats.notInList": "Kjo bisedë nuk është në listën tuaj.",
@@ -373,64 +390,47 @@ export const sq: Translation<typeof en> = {
   "channels.postNotFound": "Ai postim nuk është më këtu.",
   "e2e.directDevices": "Ky person ka një pajisje të re, ndaj mesazhi nuk u dërgua. Provoni ta dërgoni përsëri.",
   "channels.editWindowClosed": "Një postim mund të redaktohet për 30 ditë pasi të postohet.",
-  "channels.cannotPost": "Only the owner and admins can post in this channel.", // en
-  "channels.ownerOnly": "Only the channel’s owner can do that.", // en
-  "channels.adminOnly": "Only the channel’s owner and admins can do that.", // en
-  "channels.notYourPost": "Admins can only change or delete their own posts.", // en
-  "channels.adminNotFollower": "Only people who follow the channel can be made admins.", // en
-  "channels.adminsFull": "A channel can have at most {max} admins.", // en
-  "channels.pollInvalid": "That poll couldn’t be read. Make it again.", // en
-  "channels.pollQuestionRequired": "Ask a question for the poll.", // en
-  "channels.pollQuestionTooLong": "A poll question can be at most {max} characters.", // en
-  "channels.pollOptionTooLong": "A poll option can be at most {max} characters.", // en
-  "channels.pollOptions": "A poll needs {min} to {max} different options.", // en
-  "channels.notPoll": "That post doesn’t have a poll.", // en
-  "channels.pollClosed": "Voting on this poll has closed.", // en
-  "channels.voteInvalid": "Pick one of the poll’s options.", // en
-  "channels.commentsOff": "Comments are turned off in this channel.", // en
-  "channels.commentRequired": "Write a comment first.", // en
-  "channels.commentTooLong": "A comment can be at most {max} characters.", // en
-  "channels.commentNotFound": "That comment isn’t here any more.", // en
-  "channels.notYourComment": "You can only delete your own comments.", // en
-  "channels.reportOwn": "You can’t report your own comment.", // en
-  "channels.scheduleBadTime": "Pick a time at least a minute from now, and within a year.", // en
-  "channels.scheduleTooMany": "This channel already has {max} scheduled posts. Post or cancel some first.", // en
-  "channels.scheduleGone": "That post has already gone out or been cancelled.", // en
-  "channels.authorCannotPost": "It wasn’t posted: whoever scheduled it is no longer an admin of this channel.", // en
-  "channels.scheduleFailed": "It couldn’t be posted. Change its time or post it now to try again.", // en
-  "settings.setByParent": "Your parent or carer set this in Family, so it can’t be changed here.", // en
-  "family.meetOff": "Meet people is turned off for your account in Family.", // en
-  "family.channelsOff": "Channels are turned off for your account in Family.", // en
-  "family.teenCantSupervise": "A supervised account can’t supervise another one.", // en
-  "family.codeWrong": "That code isn’t right, or it has run out. Ask for a new one.", // en
-  "family.ownCode": "That’s your own code. Enter it on your teen’s phone.", // en
-  "family.alreadySupervised": "Your account is already in a family.", // en
-  "family.parentCantJoin": "You supervise an account, so yours can’t be supervised as well.", // en
-  "family.tooManyTries": "Too many tries. Wait 15 minutes, then try again.", // en
-  "family.gone": "This family link has changed. Open Family again to see where it stands.", // en
-  "family.rulesUnavailable": "Those settings couldn’t be saved. Try again.", // en
-  "family.askGone": "This request was already answered, or the group or the person who asked is gone.", // en
-  "meet.translateUnknown": "Parley couldn’t tell which language this message is in.", // en
-  "meet.translateNotHere": "This device can’t translate this message’s language yet.", // en
-  "business.off": "Turn on Business tools first, in Settings.", // en
-  "business.categoryUnavailable": "Pick one of the categories in the list.", // en
-  "business.textTooLong": "That’s longer than this field allows ({max} characters).", // en
-  "business.websiteInvalid": "That web address doesn’t look right. Write it like shop.example.com.", // en
-  "business.emailInvalid": "That email address doesn’t look right.", // en
-  "business.hoursInvalid": "Those opening hours couldn’t be saved. Check each day’s times.", // en
-  "business.itemName": "Give the item a name.", // en
-  "business.itemsFull": "A catalogue can hold {max} items. Remove one to add another.", // en
-  "business.priceInvalid": "Write the price as a number, like 250 or 99.50.", // en
-  "business.currencyUnavailable": "Pick one of the currencies in the list.", // en
-  "business.photosTooMany": "An item can have up to {max} photos.", // en
-  "business.photoMissing": "A photo didn’t finish uploading. Add it again.", // en
-  "business.linkInvalid": "That link doesn’t look right. Write it like shop.example.com/item.", // en
-  "business.itemGone": "That item isn’t in the catalogue any more.", // en
-  "business.notBusiness": "This account doesn’t have a business profile.", // en
-  "business.labelsTooMany": "You can have up to {max} labels.", // en
-  "business.labelUnavailable": "That label couldn’t be saved. Check its name.", // en
-  "business.quickRepliesInvalid": "Those quick replies couldn’t be saved. Each needs a shortcut of its own and some words.", // en
-  "schedule.statusBadTime": "Pick a time at least a minute from now, and within 30 days.", // en
-  "schedule.statusTooMany": "You have too many scheduled updates. Share or cancel some first.", // en
-  "schedule.statusGone": "That scheduled update has already been shared or cancelled.", // en
+  "channels.cannotPost": "Vetëm pronari dhe administratorët mund të postojnë në këtë kanal.",
+  "channels.ownerOnly": "Vetëm pronari i kanalit mund ta bëjë këtë.",
+  "channels.adminOnly": "Vetëm pronari dhe administratorët e kanalit mund ta bëjnë këtë.",
+  "channels.notYourPost": "Administratorët mund të ndryshojnë ose të fshijnë vetëm postimet e tyre.",
+  "channels.adminNotFollower": "Vetëm personat që e ndjekin kanalin mund të bëhen administratorë.",
+  "channels.adminsFull": "Një kanal mund të ketë më së shumti {max} administratorë.",
+  "channels.pollInvalid": "Ajo anketë nuk u lexua dot. Bëjeni përsëri.",
+  "channels.pollQuestionRequired": "Shkruani një pyetje për anketën.",
+  "channels.pollQuestionTooLong": "Pyetja e anketës mund të ketë më së shumti {max} karaktere.",
+  "channels.pollOptionTooLong": "Një opsion i anketës mund të ketë më së shumti {max} karaktere.",
+  "channels.pollOptions": "Një anketë ka nevojë për {min} deri në {max} opsione të ndryshme.",
+  "channels.notPoll": "Ai postim nuk ka anketë.",
+  "channels.pollClosed": "Votimi në këtë anketë ka mbaruar.",
+  "channels.voteInvalid": "Zgjidhni një nga opsionet e anketës.",
+  "channels.commentsOff": "Komentet janë çaktivizuar në këtë kanal.",
+  "channels.commentRequired": "Shkruani fillimisht një koment.",
+  "channels.commentTooLong": "Një koment mund të ketë më së shumti {max} karaktere.",
+  "channels.commentNotFound": "Ai koment nuk është më këtu.",
+  "channels.notYourComment": "Mund të fshini vetëm komentet tuaja.",
+  "channels.reportOwn": "Nuk mund ta raportoni komentin tuaj.",
+  "channels.scheduleBadTime": "Zgjidhni një orë të paktën një minutë nga tani dhe brenda një viti.",
+  "channels.scheduleTooMany": "Ky kanal ka tashmë {max} postime të planifikuara. Postojini ose anulojini disa së pari.",
+  "channels.scheduleGone": "Ai postim është postuar ose anuluar tashmë.",
+  "channels.authorCannotPost": "Nuk u postua: ai që e planifikoi nuk është më administrator i këtij kanali.",
+  "channels.scheduleFailed": "Nuk u postua dot. Ndryshoni orën ose postojeni tani për të provuar përsëri.",
+  "business.off": "Aktivizoni fillimisht Mjetet e biznesit, te Cilësimet.",
+  "business.categoryUnavailable": "Zgjidhni një nga kategoritë në listë.",
+  "business.textTooLong": "Kjo është më e gjatë nga sa lejon kjo fushë ({max} karaktere).",
+  "business.websiteInvalid": "Ajo adresë uebi nuk duket e saktë. Shkruajeni si shop.example.com.",
+  "business.emailInvalid": "Ajo adresë emaili nuk duket e saktë.",
+  "business.hoursInvalid": "Ato orare të hapjes nuk u ruajtën. Kontrolloni orët e çdo dite.",
+  "business.itemName": "Jepini artikullit një emër.",
+  "business.itemsFull": "Një katalog mund të mbajë {max} artikuj. Hiqni një për të shtuar një tjetër.",
+  "business.priceInvalid": "Shkruajeni çmimin si numër, si 250 ose 99.50.",
+  "business.currencyUnavailable": "Zgjidhni një nga monedhat në listë.",
+  "business.photosTooMany": "Një artikull mund të ketë deri në {max} foto.",
+  "business.photoMissing": "Një foto nuk përfundoi së ngarkuari. Shtojeni përsëri.",
+  "business.linkInvalid": "Ajo lidhje nuk duket e saktë. Shkruajeni si shop.example.com/item.",
+  "business.itemGone": "Ai artikull nuk është më në katalog.",
+  "business.notBusiness": "Kjo llogari nuk ka profil biznesi.",
+  "business.labelsTooMany": "Mund të keni deri në {max} etiketa.",
+  "business.labelUnavailable": "Ajo etiketë nuk u ruajt dot. Kontrolloni emrin e saj.",
+  "business.quickRepliesInvalid": "Ato përgjigje të shpejta nuk u ruajtën. Secila ka nevojë për një shkurtore të vetën dhe disa fjalë.",
 };

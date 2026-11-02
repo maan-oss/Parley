@@ -67,8 +67,8 @@ export const hu: Translation<typeof en> = {
   "admin.onlyAdmins": "Csak az adminisztrátorok",
   "admin.note": "Az adminisztrátorok mindezt mindig megtehetik. A módosítások mindenki számára megjelennek a csoportban.",
   "admin.tags": "Tagcímkék beállítása",
-  "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
+  "admin.viral": "Sokszor továbbított üzenetek megosztása",
+  "admin.viralText": "A láncüzenetek és a pletykák gyakran „Többször továbbítva” felirattal érkeznek. A „Csak az adminisztrátorok” beállításnál a többi tag nem továbbíthatja őket ebbe a csoportba.",
   "admin.tagsText": "Mindenki: minden tag beállíthatja a saját címkéjét, az adminisztrátorok pedig bárkiét. Csak az adminisztrátorok: csak az adminisztrátorok állíthatnak be címkéket.",
   "tags.yours": "Az Ön tagcímkéje",
   "tags.addHint": "Rövid címke a neve mellett itt, például „Pénztáros”",

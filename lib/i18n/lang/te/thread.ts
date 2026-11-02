@@ -157,6 +157,26 @@ export const te: Translation<typeof en> = {
   "event.remind.open": "ఈవెంట్ తెరవండి",
   "event.remind.form": "వస్తున్నవారికి గుర్తు చేయండి",
   "event.remind.formHint": "‘వస్తున్నాను’ అని జవాబిచ్చిన అందరికీ అప్పుడు గుర్తు చేస్తాం. ప్రతి ఒక్కరూ తమది మార్చుకోవచ్చు.",
+  "event.withGuests_one": "{name} +{count}", // en
+  "event.withGuests_other": "{name} +{count}", // en
+  "event.repeat.weekly": "ప్రతి వారం",
+  "event.repeat.monthly": "ప్రతి నెల",
+  "event.repeat.none": "మళ్ళీ జరగదు",
+  "event.repeat.label": "పునరావృతం",
+  "event.theirTime": "{name} సమయం ప్రకారం {place}లో {time}",
+  "event.yourZoneTime": "మీరు దీన్ని సృష్టించిన {place}లో {time}",
+  "event.guests_one": "{count} అతిథితో వస్తున్నాను",
+  "event.guests_other": "{count} అతిథులతో వస్తున్నాను",
+  "event.guestLess": "ఒక అతిథిని తగ్గించండి",
+  "event.guestMore": "మరో అతిథిని జోడించండి",
+  "event.joinCall": "కాల్‌లో చేరండి",
+  "event.details": "ఇది దేని గురించి? (ఐచ్ఛికం)",
+  "event.ends": "ముగింపు",
+  "event.endsBefore": "ముగింపు, ప్రారంభం తర్వాత ఉండాలి.",
+  "event.allowGuests": "అతిథులు మరొకరిని తీసుకురావచ్చు",
+  "event.callLink": "కాల్ లింక్ జోడించండి",
+  "event.callLinkNote": "ఈవెంట్ నుండే అందరూ దీని Parley వీడియో కాల్‌లో చేరవచ్చు.",
+  "event.callLinkFailed": "కాల్ లింక్‌ను తయారుచేయలేకపోయాం. ఈవెంట్ పంపబడలేదు.",
   "event.calendar.action": "క్యాలెండర్‌కు జోడించండి",
   "event.calendar.title": "క్యాలెండర్‌కు జోడించండి",
   "event.calendar.google": "Google క్యాలెండర్",
@@ -202,6 +222,21 @@ export const te: Translation<typeof en> = {
   "voice.pause": "వాయిస్ మెసేజ్ పాజ్ చేయండి",
   "voice.yours": "మీ వాయిస్ మెసేజ్",
   "voice.transcript": "ట్రాన్స్‌క్రిప్ట్",
+  "voice.transcribe": "టెక్స్ట్‌గా మార్చండి",
+  "voice.transcriptHere": "ట్రాన్స్‌క్రిప్ట్, ఈ పరికరంలోనే టెక్స్ట్‌గా మార్చబడింది",
+  "voice.transcribing": "టెక్స్ట్‌గా మారుస్తోంది…",
+  "voice.transcribingPercent": "టెక్స్ట్‌గా మారుస్తోంది… {percent}",
+  "voice.gettingReady": "ఈ పరికరంలో {language}ను సిద్ధం చేస్తోంది…",
+  "voice.gettingReadyPhone": "ఈ ఫోన్‌లో {language}ను సిద్ధం చేస్తోంది…",
+  "voice.readyLater": "{language} ఈ ఫోన్‌కు డౌన్‌లోడ్ అవుతోంది. కాసేపటి తర్వాత మళ్ళీ ప్రయత్నించండి.",
+  "voice.cantPhone": "ఈ ఫోన్ ఇంకా వాయిస్ మెసేజ్‌లను టెక్స్ట్‌గా మార్చలేదు",
+  "voice.cantBrowser": "ఈ బ్రౌజర్ ఇంకా వాయిస్ మెసేజ్‌లను టెక్స్ట్‌గా మార్చలేదు",
+  "voice.cantLanguage": "ఈ పరికరం ఇంకా {language}ను టెక్స్ట్‌గా మార్చలేదు",
+  "voice.cantLanguagePhone": "ఈ ఫోన్ ఇంకా {language}ను టెక్స్ట్‌గా మార్చలేదు",
+  "voice.noWords": "ఈ వాయిస్ మెసేజ్‌లో ఏ మాటలూ వినిపించలేదు.",
+  "voice.tooLong": "ఈ వాయిస్ మెసేజ్ ఈ ఫోన్‌లో టెక్స్ట్‌గా మార్చడానికి చాలా పెద్దది.",
+  "voice.needsMicrophone": "మైక్రోఫోన్ అనుమతి ఉంటేనే వాయిస్ మెసేజ్‌లను Parley టెక్స్ట్‌గా మార్చేందుకు Android అనుమతిస్తుంది.",
+  "voice.transcribeFailed": "ఈ వాయిస్ మెసేజ్‌ను టెక్స్ట్‌గా మార్చలేకపోయాం. కాసేపట్లో మళ్ళీ ప్రయత్నించండి.",
   "voice.theirs": "ఒక వాయిస్ మెసేజ్",
   "voice.record": "వాయిస్ మెసేజ్ రికార్డ్ చేయండి",
   "voice.recording": "రికార్డ్ అవుతోంది…",
@@ -241,6 +276,8 @@ export const te: Translation<typeof en> = {
   "videoNote.theirs": "ఒక వీడియో మెసేజ్",
   "mention.message": "{name}కి మెసేజ్",
   "mention.everyone": "ఈ గ్రూప్‌లో అందరూ",
+  "mention.tag_one": "ట్యాగ్ · {count} వ్యక్తి",
+  "mention.tag_other": "ట్యాగ్ · {count} మంది",
   "mention.list": "ఎవరినైనా ప్రస్తావించండి",
   "composer.placeholder": "మెసేజ్",
   "composer.editPlaceholder": "మెసేజ్ ఎడిట్ చేయండి",
@@ -444,6 +481,8 @@ export const te: Translation<typeof en> = {
   "forward.manyNote": "చాలాసార్లు ఫార్వర్డ్ చేయబడింది. పుకార్లు వ్యాపించడం తగ్గించడానికి, ఒకసారికి ఒక చాట్‌కు మాత్రమే పంపవచ్చు.",
   "forward.limitChats": "ఒకసారికి గరిష్ఠంగా {count} చాట్‌లకు ఫార్వర్డ్ చేయవచ్చు",
   "forward.limitGroups": "ఫార్వర్డ్ చేసిన మెసేజ్‌ను ఒకసారికి ఒక గ్రూప్‌కు మాత్రమే పంపవచ్చు",
+  "forward.viralOff": "ఈ గ్రూప్‌లో, చాలాసార్లు ఫార్వర్డ్ అయిన మెసేజ్‌లను అడ్మిన్‌లు మాత్రమే షేర్ చేయగలరు",
+  "forward.viralOffShort": "దీన్ని ఇక్కడ అడ్మిన్‌లు మాత్రమే షేర్ చేయగలరు",
   "forward.noMatch": "“{query}”కు సరిపోలే చాట్‌లు లేవు",
   "forward.noChats": "ఫార్వర్డ్ చేయడానికి ఇంకా చాట్‌లు లేవు",
   "forward.doneChats_one": "{count} చాట్‌కు ఫార్వర్డ్ చేయబడింది",
@@ -456,7 +495,7 @@ export const te: Translation<typeof en> = {
   "preview.paymentRequest": "పేమెంట్ అభ్యర్థన",
   "pay.preview.request": "{amount} అభ్యర్థన",
   "pay.preview.send": "{amount} పేమెంట్",
-  "pay.preview.withNote": "{line} · {note}",
+  "pay.preview.withNote": "{line} · {note}", // en
   "pay.attach": "పేమెంట్",
   "pay.copyId": "UPI ID కాపీ చేయండి",
   "pay.note.unverified": "Parley డబ్బు పంపదు, పేమెంట్‌లను చూడలేదు. “చెల్లించారు”, “అందింది” అనేవి జనం ఇక్కడ ట్యాప్ చేసేవి మాత్రమే, కాబట్టి వాటిని నమ్మే ముందు మీ UPI యాప్ లేదా బ్యాంక్ చూసుకోండి.",
@@ -486,7 +525,7 @@ export const te: Translation<typeof en> = {
   "pay.qr.label": "{name}కి {amount} చెల్లించడానికి UPI QR కోడ్",
   "pay.qr.scan": "ఏదైనా UPI యాప్‌తో స్కాన్ చేయండి",
   "pay.qr.scanShare": "వేరే ఫోన్ నుండి {amount} చెల్లించడానికి స్కాన్ చేయండి",
-  "pay.upiId": "UPI ID",
+  "pay.upiId": "UPI ID", // en
   "pay.strangerSheet.title": "మీకు తెలియని వారికి చెల్లించాలా?",
   "pay.strangerSheet.body": "{name} మీ కాంటాక్ట్‌లలో లేరు. మోసగాళ్లు నిజమైనవిలా కనిపించే పేమెంట్ అభ్యర్థనలు పంపుతారు: వీరు ఎవరో, డబ్బు దేనికో తెలిస్తేనే చెల్లించండి.",
   "pay.strangerSheet.tip1": "మీరు ఎవరి ఖాతాకు చెల్లిస్తున్నారో మీ UPI యాప్ చూపిస్తుంది. PIN ఎంటర్ చేసే ముందు పేరు సరిచూసుకోండి.",
@@ -533,7 +572,7 @@ export const te: Translation<typeof en> = {
   "pay.confirm.notSaid": "{amount} చెల్లించామని {name} ఇంకా చెప్పలేదు. వేరే విధంగా మీకు అందితే, అందినట్టు గుర్తించండి.",
   "pay.confirm.check": "ముందు మీ UPI యాప్ లేదా బ్యాంక్ చూసుకోండి: Parley పేమెంట్‌లను చూడలేదు.",
   "pay.utr": "లావాదేవీ ID",
-  "pay.utrShort": "UTR {utr}",
+  "pay.utrShort": "UTR {utr}", // en
   "pay.detail.paid": "చెల్లించారు · {time}",
   "pay.detail.received": "అందింది · {time}",
   "pay.detail.missing": "అందలేదు · {time}",
@@ -552,7 +591,7 @@ export const te: Translation<typeof en> = {
   "pay.form.total": "మొత్తం కలిపి",
   "pay.form.amount": "మొత్తం",
   "pay.form.limit": "ఒక్కో పేమెంట్‌కు గరిష్ఠంగా {max}",
-  "pay.form.each_one": "{each} from {count} person", // en
+  "pay.form.each_one": "{count} వ్యక్తి నుండి {each}",
   "pay.form.each_other": "{count} మంది నుండి ఒక్కొక్కరికి {each}",
   "pay.form.eachWithYou_one": "ఒక్కొక్కరికి {each}, మీతో కలిపి {count} భాగంగా",
   "pay.form.eachWithYou_other": "ఒక్కొక్కరికి {each}, మీతో కలిపి {count} భాగాలుగా",
@@ -681,20 +720,48 @@ export const te: Translation<typeof en> = {
   "wallpaper.deleteSelected": "తొలగించండి ({n})",
   "wallpaper.photosDeleted": "ఫోటోలు తొలగించబడ్డాయి",
   "wallpaper.photoN": "ఫోటో {n}",
-  "wallpaper.summary": "{wall} · {bubble}",
+  "wallpaper.summary": "{wall} · {bubble}", // en
   "pdf.pageOf": "{count}లో పేజీ {n}",
   "pdf.cantOpen": "ఈ PDFని ఇక్కడ తెరవలేము.",
   "pdf.share": "షేర్ చేయండి",
   "pdf.zoomIn": "జూమ్ ఇన్",
   "pdf.zoomOut": "జూమ్ అవుట్",
-  "pdf.label": "{name}, PDF",
-  "doc.viewerLabel": "{name}",
+  "pdf.copyText": "టెక్స్ట్ కాపీ చేయండి",
+  "pdf.textCopied": "టెక్స్ట్ కాపీ అయింది",
+  "pdf.copyFailed": "టెక్స్ట్‌ను కాపీ చేయలేకపోయాం",
+  "pdf.label": "{name}, PDF", // en
+  "pdf.find.open": "డాక్యుమెంట్‌లో వెతకండి",
+  "pdf.find.label": "డాక్యుమెంట్‌లో వెతకండి",
+  "pdf.find.placeholder": "డాక్యుమెంట్‌లో వెతకండి",
+  "pdf.find.close": "వెతకడం మూసివేయండి",
+  "pdf.find.next": "తదుపరి మ్యాచ్",
+  "pdf.find.previous": "మునుపటి మ్యాచ్",
+  "pdf.find.count": "{count}లో {n}",
+  "pdf.find.countMore": "{count}+లో {n}",
+  "pdf.find.none": "మ్యాచ్‌లు లేవు",
+  "pdf.find.searching": "వెతుకుతోంది…",
+  "pdf.pages.show": "పేజీలు",
+  "pdf.pages.page": "పేజీ {n}",
+  "pdf.pages.hits_one": "పేజీ {n}, {count} మ్యాచ్",
+  "pdf.pages.hits_other": "పేజీ {n}, {count} మ్యాచ్‌లు",
+  "doc.viewerLabel": "{name}", // en
   "doc.noPreview": "Parley ఈ రకమైన ఫైల్‌ను చూపించలేదు. వేరే యాప్‌లో తెరవండి, లేదా సేవ్ చేయండి.",
   "doc.openElsewhere": "వేరే యాప్‌లో తెరవండి",
   "doc.cantRead": "ఈ ఫైల్‌ను ఇక్కడ చూపించలేము.",
   "doc.cutShort": "పెద్ద ఫైల్ మొదటి భాగం మాత్రమే చూపిస్తున్నాం. మొత్తం చూడటానికి దాన్ని సేవ్ చేయండి.",
   "pinSheet.always": "నేను అన్‌పిన్ చేసే వరకు",
   "pinned.noEnd": "ఎవరైనా అన్‌పిన్ చేసే వరకు",
+  "linkCheck.title": "ముందు ఈ లింక్‌ను చెక్ చేయండి",
+  "linkCheck.lookalike": "ఇది {brand} పేరును వాడుతోంది, కానీ {host}కి వెళ్తుంది, అది {brand} వెబ్‌సైట్ కాదు. స్కామ్ లింక్‌లు తరచుగా బ్యాంక్ లేదా యాప్ పేరును అరువు తీసుకుంటాయి.",
+  "linkCheck.letters": "దీని అడ్రస్ మన అక్షరాల్లా కనిపించే వేరే లిపిలోని అక్షరాలను వాడుతోంది. మీకు తెలిసిన వెబ్‌సైట్‌లా నమ్మించడానికి ఇది సాధారణంగా వాడే ఎత్తుగడ.",
+  "linkCheck.number": "ఇది వెబ్‌సైట్ పేరుకు బదులు ఒట్టి నంబర్‌కు వెళ్తుంది, నిజమైన బ్యాంకులు, షాపులు అలా చేయవు.",
+  "linkCheck.short": "ఇది కుదించిన లింక్, కాబట్టి తెరిచే వరకు ఇది ఎక్కడికి వెళ్తుందో చూడలేరు.",
+  "linkCheck.app": "ఇది ఒక యాప్ ఫైల్‌ను డౌన్‌లోడ్ చేస్తుంది. మెసేజ్ ద్వారా వచ్చిన యాప్ మీ ఫోన్‌ను తన ఆధీనంలోకి తీసుకోవచ్చు.",
+  "linkCheck.note": "Parley లింక్‌లను మీ ఫోన్‌లోనే చెక్ చేస్తుంది. ఈ లింక్ గురించి ఏదీ ఎక్కడికీ పంపబడలేదు.",
+  "linkCheck.open": "అయినా తెరవండి",
+  "linkCheck.cancel": "తెరవవద్దు",
+  "pinNotice": "{name} ఒక మెసేజ్‌ను పిన్ చేశారు",
+  "pinNoticeYou": "మీరు ఒక మెసేజ్‌ను పిన్ చేశారు",
   "poll.ends": "ఓటింగ్ ముగింపు",
   "poll.end.never": "ఎప్పటికీ కాదు",
   "poll.end.hour": "1 గంటలో",
@@ -703,106 +770,39 @@ export const te: Translation<typeof en> = {
   "poll.end.week": "7 రోజుల్లో",
   "poll.endsAt": "{choice} · {when} వరకు ఓటు వేయవచ్చు",
   "poll.closed": "ఓటింగ్ ముగిసింది",
+  "poll.closes": "{when} ముగుస్తుంది",
+  "poll.quiz": "క్విజ్",
+  "poll.hiddenVoters": "ఓట్లు అజ్ఞాతంగా ఉంటాయి",
+  "poll.hiddenNote": "ఈ పోల్ ఎవరు ఓటు వేశారో చూపించదు, దీన్ని రూపొందించిన వారికి కూడా.",
+  "poll.viewResults": "ఫలితాలు చూడండి",
+  "poll.addedBy": "{name} జోడించారు",
+  "poll.addYours": "మీ ఎంపిక",
+  "poll.optionExists": "ఆ ఎంపిక ఇప్పటికే పోల్‌లో ఉంది",
+  "poll.why": "ఎందుకు:",
+  "poll.answerToSee": "ఫలితాలు చూడటానికి జవాబివ్వండి",
+  "poll.rightAnswer": "సరైన జవాబు",
+  "poll.quizMode": "క్విజ్",
+  "poll.quizModeNote": "సరైన జవాబును ఎంచుకోండి. జవాబిచ్చిన తర్వాత అందరికీ అది కనిపిస్తుంది, వారు తమ జవాబును మార్చలేరు.",
+  "poll.pickRight": "{option}ను సరైన జవాబుగా గుర్తించండి",
+  "poll.pickRightFirst": "సరైన జవాబు పక్కన ఉన్న సర్కిల్‌ను ట్యాప్ చేయండి",
+  "poll.explain": "ఇది ఎందుకు సరైనది (ఐచ్ఛికం)",
+  "poll.hideVoters": "ఎవరు ఓటు వేశారో దాచండి",
+  "poll.hideVotersNote": "ప్రతి ఎంపికకు ఎంతమంది ఓటు వేశారో అందరికీ కనిపిస్తుంది, కానీ ఎవరో కనిపించరు.",
+  "poll.letAdd": "ఎంపికలు జోడించడానికి అందరినీ అనుమతించండి",
   "keyChanged": "{name} భద్రతా సంఖ్య మారింది. చెక్ చేయడానికి నొక్కండి.",
-  "pinNotice": "{name} pinned a message", // en
-  "pinNoticeYou": "You pinned a message", // en
-  "poll.closes": "Closes {when}", // en
-  "poll.quiz": "Quiz", // en
-  "poll.hiddenVoters": "Votes are anonymous", // en
-  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
-  "poll.viewResults": "View results", // en
-  "poll.addedBy": "added by {name}", // en
-  "poll.addYours": "Your option", // en
-  "poll.optionExists": "That option is already in the poll", // en
-  "poll.why": "Why:", // en
-  "poll.answerToSee": "Answer to see the results", // en
-  "poll.rightAnswer": "Right answer", // en
-  "poll.quizMode": "Quiz", // en
-  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
-  "poll.pickRight": "Mark {option} as the right answer", // en
-  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
-  "poll.explain": "Why it’s right (optional)", // en
-  "poll.hideVoters": "Hide who voted", // en
-  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
-  "poll.letAdd": "Let people add options", // en
-  "event.withGuests_one": "{name} +{count}", // en
-  "event.withGuests_other": "{name} +{count}", // en
-  "event.repeat.weekly": "Every week", // en
-  "event.repeat.monthly": "Every month", // en
-  "event.repeat.none": "Doesn’t repeat", // en
-  "event.repeat.label": "Repeats", // en
-  "event.theirTime": "{time} in {place}, {name}’s time", // en
-  "event.yourZoneTime": "{time} in {place}, where you made it", // en
-  "event.guests_one": "Bringing {count} guest", // en
-  "event.guests_other": "Bringing {count} guests", // en
-  "event.guestLess": "One guest fewer", // en
-  "event.guestMore": "One more guest", // en
-  "event.joinCall": "Join call", // en
-  "event.details": "What’s it about? (optional)", // en
-  "event.ends": "Ends", // en
-  "event.endsBefore": "It has to end after it starts.", // en
-  "event.allowGuests": "Guests can bring someone", // en
-  "event.callLink": "Add a call link", // en
-  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
-  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
-  "pdf.copyText": "Copy text", // en
-  "pdf.textCopied": "Text copied", // en
-  "pdf.copyFailed": "Couldn’t copy the text", // en
-  "pdf.find.open": "Find in document", // en
-  "pdf.find.label": "Find in document", // en
-  "pdf.find.placeholder": "Find in document", // en
-  "pdf.find.close": "Close find", // en
-  "pdf.find.next": "Next match", // en
-  "pdf.find.previous": "Previous match", // en
-  "pdf.find.count": "{n} of {count}", // en
-  "pdf.find.countMore": "{n} of {count}+", // en
-  "pdf.find.none": "No matches", // en
-  "pdf.find.searching": "Searching…", // en
-  "pdf.pages.show": "Pages", // en
-  "pdf.pages.page": "Page {n}", // en
-  "pdf.pages.hits_one": "Page {n}, {count} match", // en
-  "pdf.pages.hits_other": "Page {n}, {count} matches", // en
-  "linkCheck.title": "Check this link first", // en
-  "linkCheck.lookalike": "It uses {brand}’s name, but it goes to {host}, which isn’t a {brand} website. Scam links often borrow a bank’s or an app’s name.", // en
-  "linkCheck.letters": "Its address uses letters from another alphabet that look like ours. It’s a common trick to pass for a website you know.", // en
-  "linkCheck.number": "It goes to a bare number instead of a website’s name, which real banks and shops don’t use.", // en
-  "linkCheck.short": "It’s a shortened link, so you can’t see where it goes until it opens.", // en
-  "linkCheck.app": "It downloads an app file. An app from a message can take over your phone.", // en
-  "linkCheck.note": "Parley checks links on your phone. Nothing about this link was sent anywhere.", // en
-  "linkCheck.open": "Open anyway", // en
-  "linkCheck.cancel": "Don’t open", // en
-  "mention.tag_one": "Tag · {count} person", // en
-  "mention.tag_other": "Tag · {count} people", // en
-  "voice.transcribe": "Transcribe", // en
-  "voice.transcriptHere": "Transcript, written down on this device", // en
-  "voice.transcribing": "Writing it down…", // en
-  "voice.transcribingPercent": "Writing it down… {percent}", // en
-  "voice.gettingReady": "Getting {language} ready on this device…", // en
-  "voice.gettingReadyPhone": "Getting {language} ready on this phone…", // en
-  "voice.readyLater": "{language} is downloading to this phone. Try again in a little while.", // en
-  "voice.cantPhone": "This phone can’t write down voice messages yet", // en
-  "voice.cantBrowser": "This browser can’t write down voice messages yet", // en
-  "voice.cantLanguage": "This device can’t write down {language} yet", // en
-  "voice.cantLanguagePhone": "This phone can’t write down {language} yet", // en
-  "voice.noWords": "No words were heard in this voice message.", // en
-  "voice.tooLong": "This voice message is too long to write down on this phone.", // en
-  "voice.needsMicrophone": "Android lets Parley write down voice messages only with the microphone permission.", // en
-  "voice.transcribeFailed": "This voice message couldn’t be written down. Try again in a moment.", // en
-  "forward.viralOff": "In this group, only admins can share messages forwarded many times", // en
-  "forward.viralOffShort": "Only admins can share this here", // en
-  "preview.product": "Item", // en
-  "preview.productNamed": "Item · {name}", // en
+  "preview.product": "ఐటెమ్",
+  "preview.productNamed": "ఐటెమ్ · {name}",
   "business.headerLine": "{category} · {seen}", // en
-  "business.greetingNote": "From {name}’s business profile, shown by your app. It isn’t a message, so nothing in your chat changes.", // en
-  "business.awayTitle": "{name} is away", // en
-  "business.awayHide": "Hide", // en
-  "business.asking": "Asking about", // en
-  "business.product.view": "View", // en
-  "business.quick.list": "Quick replies", // en
-  "business.quick.manage": "Manage", // en
-  "business.attach": "Catalogue", // en
-  "business.sendTitle": "Send an item", // en
-  "business.sendEmpty": "Your catalogue is empty. Add items in Settings, under Business tools.", // en
-  "business.sendOpen": "Open Business tools", // en
-  "business.sendFailed": "Your catalogue didn’t load. Try again.", // en
+  "business.greetingNote": "{name} వ్యాపార ప్రొఫైల్ నుండి, మీ యాప్ చూపిస్తోంది. ఇది మెసేజ్ కాదు, కాబట్టి మీ చాట్‌లో ఏదీ మారదు.",
+  "business.awayTitle": "{name} ప్రస్తుతం అందుబాటులో లేరు",
+  "business.awayHide": "దాచండి",
+  "business.asking": "దీని గురించి అడుగుతున్నారు",
+  "business.product.view": "చూడండి",
+  "business.quick.list": "క్విక్ రిప్లైలు",
+  "business.quick.manage": "నిర్వహించండి",
+  "business.attach": "కేటలాగ్",
+  "business.sendTitle": "ఒక ఐటెమ్ పంపండి",
+  "business.sendEmpty": "మీ కేటలాగ్ ఖాళీగా ఉంది. సెట్టింగ్‌లలో వ్యాపార సాధనాల కింద ఐటెమ్‌లను జోడించండి.",
+  "business.sendOpen": "వ్యాపార సాధనాలను తెరవండి",
+  "business.sendFailed": "మీ కేటలాగ్ లోడ్ కాలేదు. మళ్ళీ ప్రయత్నించండి.",
 };

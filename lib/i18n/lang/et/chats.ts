@@ -85,13 +85,13 @@ export const et: Translation<typeof en> = {
   "favorites.rowTitle": "Lemmik",
   "favorites.rowHint": "Kuvatakse lemmikute all",
   "folders.new": "Uus kaust",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
+  "folders.auto": "Lisa automaatselt",
+  "folders.leaveOut": "Jäta välja",
+  "folders.rule.groups": "Kõik grupid",
+  "folders.rule.direct": "Kõik isiklikud vestlused",
+  "folders.rule.unread": "Kõik lugemata vestlused",
+  "folders.rule.excludeMuted": "Vaigistatud vestlused",
+  "folders.rule.excludeRead": "Vestlused, mille olete läbi lugenud",
   "folders.edit": "Muuda kausta",
   "folders.name": "Kausta nimi",
   "folders.chats": "Selles kaustas olevad vestlused",
@@ -334,11 +334,11 @@ export const et: Translation<typeof en> = {
   "select.unfavourited_one": "{count} vestlus eemaldati lemmikutest",
   "select.unfavourited_other": "{count} vestlust eemaldati lemmikutest",
   "alert.reacted": "Reageeris teie sõnumile",
-  "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.on": "Sildid: {names}",
+  "labels.menu": "Lisa vestlusele silt",
+  "labels.sheetTitle": "Lisa vestlusele silt",
+  "labels.sheetHint": "Märkige sildid, mis sellel vestlusel peaksid olema.",
+  "labels.none": "Teil pole veel ühtegi silti. Looge üks ja lisage see sellele vestlusele.",
+  "labels.new": "Uus silt",
+  "labels.saved": "Sildid salvestatud",
 };

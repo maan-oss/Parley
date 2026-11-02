@@ -127,7 +127,7 @@ export const te: Translation<typeof en> = {
   "reason.nearbyUnder": "మీ నుండి 1 కి.మీ. కంటే తక్కువ",
   "reason.language": "{languages} మాట్లాడతారు",
   "reason.interest": "{interests} ఇష్టపడతారు",
-  "reason.mutual_one": "{count} friend in common", // en
+  "reason.mutual_one": "{count} ఉమ్మడి స్నేహితుడు",
   "reason.mutual_other": "{count} ఉమ్మడి స్నేహితులు",
   "sayHi.title": "{name}కి హాయ్ చెప్పండి",
   "sayHi.text": "మీకు ఇష్టమైతే చిన్న నోట్ జోడించండి. {name} అంగీకరించవచ్చు లేదా తిరస్కరించవచ్చు. వారు వద్దంటే ఎవరికీ తెలియదు, మీరు {days} రోజుల తర్వాత మళ్ళీ అడగవచ్చు.",
@@ -170,15 +170,15 @@ export const te: Translation<typeof en> = {
   "translate.same": "ఈ మెసేజ్ ఇప్పటికే {language}లో ఉంది.",
   "translate.autoTitle": "కొత్త మెసేజ్‌లను అనువదించు",
   "translate.autoText": "ఈ చాట్‌లో ఇతరుల మెసేజ్‌లు వచ్చినప్పుడు {language}లో కనిపిస్తాయి. అనువాదం మీకు మాత్రమే కనిపిస్తుంది.",
-  "translate.labelPhone": "Translated to {language} on this phone", // en
-  "translate.labelDevice": "Translated to {language} on this device", // en
-  "translate.labelServer": "Translated to {language} by Parley’s server", // en
-  "translate.downloading": "Getting {language} ready on this device…", // en
-  "translate.downloadingPercent": "Getting {language} ready on this device… {percent}", // en
-  "translate.downloadingPhone": "Getting {language} ready on this phone…", // en
-  "translate.tapToStart": "Translate to {language} on this device", // en
-  "translate.serverTitle": "Translate with Parley’s server?", // en
-  "translate.serverBody": "The message’s words leave this device for translating, and aren’t kept.", // en
-  "translate.serverBodyPhone": "The message’s words leave your phone for translating, and aren’t kept.", // en
-  "translate.notNow": "Not now", // en
+  "translate.labelPhone": "ఈ ఫోన్‌లో {language}లోకి అనువదించబడింది",
+  "translate.labelDevice": "ఈ పరికరంలో {language}లోకి అనువదించబడింది",
+  "translate.labelServer": "Parley సర్వర్ ద్వారా {language}లోకి అనువదించబడింది",
+  "translate.downloading": "ఈ పరికరంలో {language}ను సిద్ధం చేస్తోంది…",
+  "translate.downloadingPercent": "ఈ పరికరంలో {language}ను సిద్ధం చేస్తోంది… {percent}",
+  "translate.downloadingPhone": "ఈ ఫోన్‌లో {language}ను సిద్ధం చేస్తోంది…",
+  "translate.tapToStart": "ఈ పరికరంలో {language}లోకి అనువదించండి",
+  "translate.serverTitle": "Parley సర్వర్‌తో అనువదించాలా?",
+  "translate.serverBody": "అనువదించడానికి మెసేజ్‌లోని పదాలు ఈ పరికరం నుండి బయటకు వెళ్తాయి, వాటిని భద్రపరచరు.",
+  "translate.serverBodyPhone": "అనువదించడానికి మెసేజ్‌లోని పదాలు మీ ఫోన్ నుండి బయటకు వెళ్తాయి, వాటిని భద్రపరచరు.",
+  "translate.notNow": "ఇప్పుడు వద్దు",
 };

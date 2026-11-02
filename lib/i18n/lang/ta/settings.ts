@@ -78,7 +78,7 @@ export const ta: Translation<typeof en> = {
   "chatBackup.noneYet": "முதல் காப்புப் பிரதி இன்னும் முடியவில்லை.",
   "chatBackup.lastBackup": "கடைசி காப்புப் பிரதி",
   "chatBackup.size": "அளவு",
-  "chatBackup.when": "{day}, {time}",
+  "chatBackup.when": "{day}, {time}", // en
   "chatBackup.madeHere": "இந்தச் சாதனத்தில் உருவாக்கப்பட்டது",
   "chatBackup.madeOn": "{device} இல் உருவாக்கப்பட்டது",
   "chatBackup.otherDevice": "{device} உங்கள் காப்புப் பிரதிகளை உருவாக்குகிறது. அவற்றை இந்தச் சாதனத்தில் உருவாக்க, இப்போதே காப்புப் பிரதி எடுங்கள்.",
@@ -416,6 +416,10 @@ export const ta: Translation<typeof en> = {
   "chats.voiceTranscriptsOn": "குரல் செய்திகளுக்கு எழுத்து வடிவம் கிடைக்கும், அவற்றுடன் அனுப்பப்படும்.",
   "chats.voiceTranscriptsOff": "குரல் செய்திகள் எழுத்து வடிவம் இல்லாமல் அனுப்பப்படும்.",
   "chats.voiceTranscriptsNote": "Chrome, Edge ஆகியவை ஆடியோவைத் தங்கள் பேச்சுச் சேவைக்கு அனுப்பும். மற்ற உலாவிகள் உரை எதையும் தராது.",
+  "chats.voiceTranscriptsNoteLocal": "உங்கள் குரல் செய்திகள் இந்தச் சாதனத்திலேயே எழுத்தாக மாற்றப்படுகின்றன. பதிவு சாதனத்தை விட்டு வெளியேறாது.",
+  "chats.voiceTranscriptsNoteSoon": "{language} மொழியை இந்த உலாவி பதிவிறக்கியதும் இந்தச் சாதனத்திலேயே எழுத்தாக மாற்றும்; அது உங்கள் அடுத்த குரல் செய்தியிலிருந்து தொடங்கும். அதுவரை அதன் பேச்சுச் சேவை ஒவ்வொரு பதிவையும் கேட்கும்: Chrome அதை Google க்கும், Edge அதை Microsoft க்கும் அனுப்பும்.",
+  "chats.voiceTranscriptsNoteService": "குரல் செய்தியை எழுத்தாக மாற்ற, இந்த உலாவியின் பேச்சுச் சேவை பதிவைக் கேட்கும்: Chrome அதை Google க்கும், Edge அதை Microsoft க்கும் அனுப்பும்.",
+  "chats.voiceTranscriptsNoteNone": "இந்த உலாவியால் குரல் செய்திகளை எழுத்தாக மாற்ற முடியாது, அதனால் அவை சொற்கள் இல்லாமல் அனுப்பப்படும்.",
   "chats.linkPreviewsNote": "அட்டையை உருவாக்க, Parley சர்வர் ஒவ்வொரு இணைப்பையும் ஒருமுறை எடுக்கும்.",
   "chats.history": "வரலாறு",
   "chats.clearAll": "எல்லா உரையாடல்களையும் அழி",
@@ -544,7 +548,7 @@ export const ta: Translation<typeof en> = {
   "storage.media": "படங்கள், குரல் குறிப்புகள் மற்றும் ஸ்டிக்கர்கள்",
   "storage.documents": "ஆவணங்கள்",
   "storage.none": "எதுவுமில்லை",
-  "storage.documentsValue": "{count} · {size}",
+  "storage.documentsValue": "{count} · {size}", // en
   "storage.statuses": "நிலைகள்",
   "storage.statusesValue": "{mine} உங்களுடையவை · {others} மற்றவர்களிடமிருந்து",
   "storage.calls": "அழைப்புப் பதிவு உள்ளீடுகள்",
@@ -562,7 +566,7 @@ export const ta: Translation<typeof en> = {
   "storage.resetUsage": "புள்ளிவிவரங்களை மீட்டமை",
   "storage.power": "மின் சேமிப்பு",
   "storage.powerOff": "முடக்கம்",
-  "storage.powerOn": "On",
+  "storage.powerOn": "On", // en
   "storage.powerAuto": "தானியங்கு",
   "storage.powerNote": "Parley குறைவான பேட்டரியைப் பயன்படுத்த, பெரும்பாலான அசைவுகளையும் படங்களையும் நிறுத்தும்.",
   "storage.powerAutoNote": "பேட்டரி {percent} க்குக் கீழ் இருந்து, சார்ஜ் ஆகாதபோது தானாக இயங்கும்.",
@@ -593,7 +597,7 @@ export const ta: Translation<typeof en> = {
   "help.a5": "குழுவில் உள்ள அழைப்புப் பொத்தானைத் தட்டுங்கள். குரல் அல்லது வீடியோ அழைப்பு குழுவில் ஓய்வாக உள்ள அனைவருக்கும் ஒலிக்கும்; குரல் அரட்டை யாருக்கும் ஒலிக்காது, மற்றவர்கள் விரும்பும்போது சேர்வார்கள். நடந்துகொண்டிருக்கும் அழைப்பில் குழுவில் உள்ள எவரும் உரையாடலின் மேலே உள்ள பேனரிலிருந்து சேரலாம். அதிகபட்சம் 64 பேர்.",
   "help.q6": "ஓர் உரையாடலை எப்படி மறைப்பது?",
   "help.a6": "அதன் தகவல் திரையைத் திறந்து உரையாடல் பூட்டை இயக்குங்கள். அது உரையாடல்களின் மேலே உள்ள பூட்டிய உரையாடல்களுக்குப் போகும், அது உங்கள் PIN உடன் திறக்கும்.",
-  "help.version": "Parley {version}",
+  "help.version": "Parley {version}", // en
   "home.pick": "அதன் அமைப்புகளைப் பார்க்கவும் மாற்றவும் ஒரு பகுதியைத் தேர்ந்தெடுங்கள்.",
   "chats.theme": "உரையாடல் தீம்",
   "wallpaper.plain": "சாதாரணம்",
@@ -644,6 +648,30 @@ export const ta: Translation<typeof en> = {
   "autoDownload.documentsSub": "இந்தச் சாதனத்திலேயே வைக்கப்படும், அதனால் உடனே திறக்கும்",
   "autoDownload.note": "உங்கள் சொந்த மீடியா எப்போதும் காட்டப்படும். கணினிகள் எப்போதும் Wi-Fi ஆகவே கணக்கிடப்படும்.",
   "autoDownload.sheetNote": "தேர்வுசெய்தவை இந்த நெட்வொர்க்கில் தானாகப் பதிவிறங்கும். மற்றவை ஒரு தட்டலுக்காகக் காத்திருக்கும்.",
+  "autoDownload.roaming": "ரோமிங்கில் இருக்கும்போது",
+  "autoDownload.roamingNote": "உங்கள் தொலைபேசி ரோமிங்கில் இருக்கும்போது, தேர்வுசெய்தவை தானாகப் பதிவிறங்கும். மற்றவை ஒரு தட்டலுக்காகக் காத்திருக்கும்.",
+  "autoDownload.roamingUnknown": "உங்கள் தொலைபேசி ரோமிங்கில் இருக்கும்போது, தேர்வுசெய்தவை தானாகப் பதிவிறங்கும். ரோமிங்கில் இருக்கிறதா என்பதை இந்தச் சாதனத்தால் அறிய முடியாது, அதனால் மொபைல் டேட்டாவில் இருக்கும்போது மொபைல் டேட்டா பட்டியலைப் பின்பற்றும். Android ஆப்பால் அதை அறிய முடியும்.",
+  "autoDownload.strangers": "உங்கள் தொடர்புகளில் இல்லாதவர்களிடமிருந்து",
+  "autoDownload.strangersOn": "நீங்கள் தட்டும்போது மட்டும்",
+  "autoDownload.strangersOff": "மேலே உள்ள பட்டியல்களின்படி",
+  "autoDownload.strangersSwitch": "உங்கள் தொடர்புகளில் இல்லாதவர்களிடமிருந்து வருவது, நீங்கள் தட்டும்போது மட்டும்",
+  "cleanup.title": "இந்தச் சாதனத்திலிருந்து பழைய மீடியாவை அகற்று",
+  "cleanup.off": "முடக்கம்",
+  "cleanup.30d": "30 நாட்களுக்குப் பிறகு",
+  "cleanup.90d": "90 நாட்களுக்குப் பிறகு",
+  "cleanup.1y": "1 ஆண்டுக்குப் பிறகு",
+  "cleanup.offSub": "நீங்கள் நீக்கும் வரை மீடியா இந்தச் சாதனத்திலேயே இருக்கும்",
+  "cleanup.30dSub": "இடம் குறைவாக உள்ள தொலைபேசிக்கு",
+  "cleanup.90dSub": "சுமார் கடந்த மூன்று மாதங்களை வைத்திருக்கும்",
+  "cleanup.1ySub": "சுமார் கடந்த ஓர் ஆண்டை வைத்திருக்கும்",
+  "cleanup.note": "அதற்கு மேலும் இந்தச் சாதனத்தில் இருக்கும் மீடியா, Parley திறக்கும்போதும் நாளுக்கு ஒருமுறையும் நீக்கப்படும். நட்சத்திரமிட்ட செய்திகள், நீங்கள் சேமித்த கோப்புகள், உரையாடல் தீம் படங்கள் ஆகியவை தங்கள் இடத்திலேயே இருக்கும். இந்தச் சாதனத்தில் உள்ள நகல் மட்டுமே நீங்கும்: செய்தி அப்படியே இருக்கும், அதன் மீடியா நீங்கள் திறக்கும்போது மீண்டும் பதிவிறங்கும்.",
+  "cleanup.pending": "Parley திறக்கும்போது இயங்கும், அதன்பிறகு நாளுக்கு ஒருமுறை.",
+  "cleanup.last_one": "கடைசியாக {when} இயங்கியது: {count} கோப்பு நீக்கப்பட்டது, {size} இடம் விடுவிக்கப்பட்டது.",
+  "cleanup.last_other": "கடைசியாக {when} இயங்கியது: {count} கோப்புகள் நீக்கப்பட்டன, {size} இடம் விடுவிக்கப்பட்டது.",
+  "cleanup.lastNone": "கடைசியாக {when} இயங்கியது: நீக்கும் அளவுக்குப் பழையது எதுவும் இல்லை.",
+  "cleanup.done_one": "இந்தச் சாதனத்திலிருந்து {count} பழைய கோப்பு நீக்கப்பட்டது, {size} இடம் விடுவிக்கப்பட்டது",
+  "cleanup.done_other": "இந்தச் சாதனத்திலிருந்து {count} பழைய கோப்புகள் நீக்கப்பட்டன, {size} இடம் விடுவிக்கப்பட்டது",
+  "cleanup.doneNone": "இந்தச் சாதனத்தில் நீக்கும் அளவுக்குப் பழையது இன்னும் எதுவும் இல்லை",
   "quality.title": "மீடியா பதிவேற்றத் தரம்",
   "quality.row": "படங்களும் வீடியோக்களும்",
   "quality.standard": "நிலையான தரம்",
@@ -688,11 +716,45 @@ export const ta: Translation<typeof en> = {
   "manage.chatEmpty": "இந்த உரையாடலிலிருந்து எதுவும் இந்தச் சாதனத்தில் இல்லை",
   "manage.back": "‘சேமிப்பகத்தை நிர்வகி’ க்குத் திரும்பு",
   "manage.file": "கோப்பு",
+  "manage.legendPhotos": "படங்கள்",
+  "manage.legendVideos": "வீடியோக்கள்",
+  "manage.legendAudio": "ஆடியோ",
+  "manage.legendDocuments": "ஆவணங்கள்",
+  "manage.legendOtherMedia": "பிற மீடியா",
+  "manage.kindValue": "{kind} {size}", // en
+  "manage.barKinds": "இந்த உலாவி Parley க்குக் கொடுக்கும் சேமிப்பகம். மீடியா: {kinds}. பிற தரவு: {other}. காலி: {free}.",
+  "manage.biggest": "மிகப் பெரிய கோப்புகள்",
+  "manage.biggestSub": "இந்தச் சாதனத்தில் உள்ள அனைத்தும், பெரியவை முதலில், அவற்றின் உரையாடலும் தேதியும் உடன்",
+  "manage.rowLabel": "{name}, {place}, {date}, {size}", // en
+  "manage.showMore_one": "மேலும் {count} காட்டு",
+  "manage.showMore_other": "மேலும் {count} காட்டு",
+  "manage.dupes": "நகல்கள்",
+  "manage.dupesChecking": "நகல்களைத் தேடுகிறது…",
+  "manage.dupesCheckingCount_one": "{count} கோப்பை ஒப்பிடுகிறது…",
+  "manage.dupesCheckingCount_other": "{count} கோப்புகளை ஒப்பிடுகிறது…",
+  "manage.dupesNone": "எதுவும் கிடைக்கவில்லை",
+  "manage.dupesFound_one": "{count} கூடுதல் நகல் · {size} விடுவிக்கலாம்",
+  "manage.dupesFound_other": "{count} கூடுதல் நகல்கள் · {size} விடுவிக்கலாம்",
+  "manage.dupesFree": "{size} விடுவிக்கலாம்",
+  "manage.dupesSub_one": "இங்கே வைக்கப்பட்டுள்ள ஒரு கோப்பின் {count} கூடுதல் நகல்",
+  "manage.dupesSub_other": "இங்கே வைக்கப்பட்டுள்ள கோப்புகளின் {count} கூடுதல் நகல்கள்",
+  "manage.dupesAll": "ஒவ்வொன்றிலும் ஒன்றை வைத்திரு",
+  "manage.dupesAllBody": "ஒவ்வொரு கோப்பின் ஒரு நகல் இந்தச் சாதனத்தில் இருக்கும். மற்றவை நீங்கிவிடும்: அவற்றின் செய்திகள் அப்படியே இருக்கும், நீங்கள் திறக்கும்போது அவை மீண்டும் பதிவிறங்கும்.",
+  "manage.copies_one": "{count} நகல் · {size}",
+  "manage.copies_other": "{count} நகல்கள் · தலா {size}",
+  "manage.frees": "{size} விடுவிக்கும்",
+  "manage.keep": "வைத்திரு",
+  "manage.keepWhich": "எந்த நகலை வைத்திருப்பது",
+  "manage.keepThis": "இந்த நகலை வைத்திரு: {name}, {place}, {date}",
+  "manage.keepOne": "ஒன்றை வைத்து, மற்றவற்றை நீக்கு",
+  "manage.dupesEmptyTitle": "இந்தச் சாதனத்தில் நகல்கள் இல்லை",
+  "manage.dupesEmptyText": "ஒரே கோப்பு இங்கே இரண்டு முறை வைக்கப்பட்டாலோ, இரண்டு உரையாடல்களில் அனுப்பப்பட்டாலோ, மீண்டும் அனுப்பப்பட்டாலோ, அது இங்கே காட்டப்படும்.",
+  "manage.dupesNote": "நகல்கள் கோப்புகளின் பெயர்களால் அல்ல, உள்ளடக்கத்தால் கண்டறியப்படுகின்றன; அதுவும் இந்தச் சாதனத்தில் முழுமையாக இருக்கும் கோப்புகளில் மட்டுமே. நீங்கள் நீக்கும் நகல்கள் அவற்றின் உரையாடல்களில் அப்படியே இருக்கும், நீங்கள் திறக்கும்போது மீண்டும் பதிவிறங்கும்.",
   "section.payments": "பேமெண்ட்கள்",
   "home.paymentsSub": "பேமெண்ட் கோரிக்கைகளுக்கான உங்கள் UPI ID",
   "payments.yourId": "உங்கள் UPI ID",
-  "payments.idLabel": "UPI ID",
-  "payments.idPlaceholder": "yourname@bank",
+  "payments.idLabel": "UPI ID", // en
+  "payments.idPlaceholder": "yourname@bank", // en
   "payments.idInvalid": "name@bank போன்ற UPI ID ஐ உள்ளிடுங்கள்.",
   "payments.nameLabel": "பணம் செலுத்துபவர்களுக்குக் காட்டப்படும் பெயர்",
   "payments.sealedNote": "உங்கள் சொந்தச் சாதனங்களுக்காகப் பூட்டப்பட்டுள்ளது. நீங்கள் அனுப்பும் பேமெண்ட் அட்டைகளில் மட்டுமே மற்றவர்கள் இதைப் பார்ப்பார்கள்.",
@@ -742,9 +804,21 @@ export const ta: Translation<typeof en> = {
   "security.notify": "பாதுகாப்பு அறிவிப்புகள்",
   "appearance.themeAuto": "தானியங்கு",
   "appearance.themeNote": "‘தானியங்கு’ உங்கள் தொலைபேசியின் ஒளி அல்லது இருள் அமைப்பைப் பின்பற்றும்.",
+  "appearance.schedule": "அட்டவணைப்படி",
+  "appearance.scheduleSub": "{from} முதல் {to} வரை இருள்",
+  "appearance.scheduleOff": "உங்கள் தொலைபேசியைப் பின்பற்றும்",
+  "appearance.darkHours": "இருள் இருக்கும் நேரம்",
+  "appearance.darkFrom": "தொடக்கம்",
+  "appearance.darkTo": "To", // en
+  "appearance.black": "தூய கருப்பு",
+  "appearance.blackSub": "இரவில் உண்மையான கருப்பு, OLED திரைகளுக்கு இதமானது",
   "security.notifyOn": "உங்கள் கணக்கு புதிய இடத்தில் உள்நுழையும்போது உங்கள் மற்ற சாதனங்களில் எச்சரிக்கையைப் பெறுங்கள்.",
   "security.alertTitle": "உங்கள் கணக்கில் புதிய உள்நுழைவு",
   "security.alertBody": "{device}. இது நீங்கள் இல்லையென்றால், அமைப்புகள் → இணைக்கப்பட்ட சாதனங்கள் என்பதில் அதை வெளியேற்றுங்கள்.",
+  "security.directoryTitle": "உங்கள் கணக்கிற்குத் தெரியாத ஒரு விசை பட்டியலிடப்பட்டுள்ளது",
+  "security.directoryBody": "Parley இன் விசை அடைவு, உங்கள் சாதனங்களில் ஒன்று அல்லாத ஒரு விசையை உங்கள் கணக்கிற்குப் பட்டியலிடுகிறது. அமைப்புகள் → இணைக்கப்பட்ட சாதனங்களைப் பார்த்து, உங்களுக்குத் தெரியாதவற்றை வெளியேற்றுங்கள்.",
+  "security.directoryCheckTitle": "உங்கள் கணக்கின் விசைகளை உறுதிப்படுத்த முடியவில்லை",
+  "security.directoryCheckBody": "Parley இன் விசை அடைவு இந்தச் சாதனத்திற்குப் பொருந்தாத ஒன்றைக் காட்டியது. தனிப்பட்ட எதையும் பகிர்வதற்கு முன் பாதுகாப்பு எண்களை நேரில் ஒப்பிடுங்கள்.",
   "strict.group": "கடுமையான பயன்முறை",
   "strict.title": "கடுமையான பயன்முறை",
   "strict.sub": "மிகக் கடுமையான தனியுரிமை, பாதுகாப்பு",
@@ -762,389 +836,315 @@ export const ta: Translation<typeof en> = {
   "strict.lineIp": "அழைப்புகள் Parley ரிலே வழியாகச் செல்லும், உங்கள் IP மறைக்கப்படும்",
   "strict.lineLinks": "இணைப்பு முன்னோட்டம் இல்லை",
   "strict.lineAlerts": "பாதுகாப்பு அறிவிப்புகள் இயக்கத்தில் இருக்கும்",
+  "strict.lineMedia": "அந்நியர்களின் மீடியா நீங்கள் தட்டும் வரை காத்திருக்கும்",
   "strict.askNote": "எப்போது வேண்டுமானாலும் அணைத்து எல்லாவற்றையும் முன்பு போல் ஆக்கலாம்.",
   "strict.turnOn": "இயக்கு",
   "strict.turnedOn": "கடுமையான பயன்முறை இயக்கத்தில் உள்ளது",
   "strict.turnedOff": "கடுமையான பயன்முறை முடக்கப்பட்டது. உங்கள் அமைப்புகள் முன்பு இருந்தபடியே திரும்பிவிட்டன.",
-  "appearance.schedule": "On a schedule", // en
-  "appearance.scheduleSub": "Dark from {from} to {to}", // en
-  "appearance.scheduleOff": "Follows your phone", // en
-  "appearance.darkHours": "Dark between", // en
-  "appearance.darkFrom": "From", // en
-  "appearance.darkTo": "To", // en
-  "appearance.black": "Pure black", // en
-  "appearance.blackSub": "True black at night, easier on OLED screens", // en
-  "security.directoryTitle": "A key you don’t know is listed for your account", // en
-  "security.directoryBody": "Parley’s key directory lists a key for your account that isn’t one of your devices. Check Settings → Linked devices and sign out any you don’t recognise.", // en
-  "security.directoryCheckTitle": "Your account’s keys couldn’t be confirmed", // en
-  "security.directoryCheckBody": "Parley’s key directory showed this device something that doesn’t add up. Compare safety numbers in person before you share anything private.", // en
-  "section.family": "Family", // en
-  "home.familySub": "Supervise a teen’s account, or join a family", // en
-  "home.familySupervising": "Supervising {name}", // en
-  "home.familySupervisingMany_one": "Supervising {count} account", // en
-  "home.familySupervisingMany_other": "Supervising {count} accounts", // en
-  "home.familySupervisedBy": "Supervised by {name}", // en
-  "home.familyWaiting": "Waiting for {name} to confirm", // en
-  "family.alertTitle": "Family", // en
-  "family.intro.title": "Family supervision", // en
-  "family.intro.text": "A parent or carer can choose who reaches a teen on Parley. Messages stay end-to-end encrypted: nobody in the family can read them, and neither can Parley.", // en
-  "family.start.group": "Get started", // en
-  "family.start.supervise": "Supervise a teen’s account", // en
-  "family.start.superviseSub": "Show a code for your teen to enter on their phone", // en
-  "family.start.join": "Join a family", // en
-  "family.start.joinSub": "Enter the code from your parent or carer", // en
-  "family.sees.title": "What a parent sees", // en
-  "family.sees.groups": "When the teen joins or leaves a group, and how many people are in it", // en
-  "family.sees.size": "When a group the teen is in reaches 30, 100 or 250 people", // en
-  "family.sees.requests": "When the teen gets a message request, but not who it’s from", // en
-  "family.sees.approve": "Who wants to message the teen or add them to a group, if the parent chose to say yes or no to those", // en
-  "family.never.title": "What a parent never sees", // en
-  "family.never.messages": "Messages, photos, voice notes, calls or status updates", // en
-  "family.never.who": "Who the teen talks to", // en
-  "family.never.groups": "Group names, or who is in them", // en
-  "family.never.note": "Parley can’t read messages either: they’re end-to-end encrypted. Every alert the parent gets also shows to the teen, in their chat with each other.", // en
-  "family.code.title": "Supervise a teen’s account", // en
-  "family.code.making": "Making a code…", // en
-  "family.code.label": "Family code {digits}", // en
-  "family.code.qr": "QR code for joining {name}’s family", // en
-  "family.code.orType": "Or type this code on their phone", // en
-  "family.code.until": "Works until {time}", // en
-  "family.code.step1": "On your teen’s phone, open Parley and go to Settings → Family.", // en
-  "family.code.step2": "Tap Join a family, then scan this code or type the six digits.", // en
-  "family.code.step3": "They see your name and exactly what you can see, and say yes. Then you confirm here.", // en
-  "family.code.expiredTitle": "This code has run out", // en
-  "family.code.expiredText": "Codes work for 15 minutes. Make a new one when your teen is ready.", // en
-  "family.code.new": "New code", // en
-  "family.code.failed": "Couldn’t make a code", // en
-  "family.confirm.title": "{name} entered your code", // en
-  "family.confirm.text": "Confirm only if this is your teen’s account. Next you choose who can reach them.", // en
-  "family.confirm.yes": "Confirm", // en
-  "family.confirm.no": "Not my teen", // en
-  "family.confirm.done": "You now supervise {name}’s account", // en
-  "family.confirm.declined": "Done. {name} isn’t linked to you.", // en
-  "family.join.title": "Join a family", // en
-  "family.join.enter": "Enter the six-digit code from your parent or carer.", // en
-  "family.join.codeLabel": "Family code", // en
-  "family.join.continue": "Continue", // en
-  "family.join.scan": "Scan their code", // en
-  "family.join.type": "Type the code instead", // en
-  "family.join.pointCamera": "Point your camera at the code on their phone", // en
-  "family.join.who": "{name} will supervise your account", // en
-  "family.join.can": "{name} will be able to", // en
-  "family.join.canRules": "Choose who can message you and who can add you to groups", // en
-  "family.join.canApps": "Turn channels and Meet people on or off, and set quiet hours", // en
-  "family.join.canAlerts": "Get the alerts below. You’ll see each one too.", // en
-  "family.join.cant": "{name} won’t be able to read your messages or see who you talk to.", // en
-  "family.join.leave": "You can ask to end it at any time. It ends 7 days later, or sooner if {name} agrees.", // en
-  "family.join.yes": "Join", // en
-  "family.join.joining": "Joining…", // en
-  "family.join.sent": "Now {name} confirms on their phone", // en
-  "family.join.back": "Use another code", // en
-  "family.pending.title": "Waiting for {name}", // en
-  "family.pending.text": "{name} confirms on their phone. Nothing changes until they do.", // en
-  "family.pending.cancel": "Cancel", // en
-  "family.pending.cancelled": "Cancelled. You’re not in a family.", // en
-  "family.teen.title": "Your account is supervised by {name}", // en
-  "family.teen.since": "Since {date}", // en
-  "family.teen.setTitle": "What {name} has set", // en
-  "family.teen.messages": "Who can message you", // en
-  "family.teen.groups": "Who can add you to groups", // en
-  "family.teen.channels": "Channels", // en
-  "family.teen.meet": "Meet people", // en
-  "family.teen.profile": "Who sees your status, photo, about and last seen", // en
-  "family.teen.quiet": "Quiet hours", // en
-  "family.teen.media": "Media from people who aren’t your contacts", // en
-  "family.teen.mediaValue": "Waits for you to tap it", // en
-  "family.teen.lockedNote": "These stay as {name} set them while you’re supervised. Ask them if you’d like one changed.", // en
-  "family.teen.messagesContacts": "Your contacts", // en
-  "family.teen.messagesApprove": "Your contacts, and people {name} says yes to", // en
-  "family.teen.groupsContacts": "Your contacts", // en
-  "family.teen.groupsApprove": "Only with {name}’s yes", // en
-  "family.teen.groupsNobody": "Nobody. Invite links still work.", // en
-  "family.teen.profileContacts": "Your contacts", // en
-  "family.teen.profileNobody": "Nobody", // en
-  "family.teen.sees.title": "What {name} sees", // en
-  "family.teen.sees.groups": "When you join or leave a group, and how many people are in it", // en
-  "family.teen.sees.size": "When a group you’re in reaches 30, 100 or 250 people", // en
-  "family.teen.sees.requests": "When you get a message request, but not who it’s from", // en
-  "family.teen.sees.approve": "Who wants to message you or add you to a group, so they can say yes or no", // en
-  "family.teen.never.title": "What {name} never sees", // en
-  "family.teen.never.messages": "Your messages, photos, voice notes, calls or status updates", // en
-  "family.teen.never.who": "Who you talk to", // en
-  "family.teen.never.groups": "Group names, or who is in them", // en
-  "family.teen.never.note": "Parley can’t read your messages either. Every alert {name} gets also shows to you, in your chat with them.", // en
-  "family.teen.askEnd": "Ask to end supervision", // en
-  "family.teen.askEndSub": "{name} is told. It ends after 7 days, or sooner if they agree.", // en
-  "family.teen.askEndTitle": "Ask to end supervision?", // en
-  "family.teen.askEndBody": "{name} will be told. Supervision ends on {date}, or sooner if they agree. You can change your mind until then.", // en
-  "family.teen.askEndAction": "Ask to end", // en
-  "family.teen.asked": "{name} was told", // en
-  "family.teen.ending": "Supervision ends on {date}", // en
-  "family.teen.endingSub": "Or sooner, if {name} agrees.", // en
-  "family.teen.keep": "Keep supervision", // en
-  "family.teen.kept": "Supervision stays on. {name} was told.", // en
+  "section.family": "குடும்பம்",
+  "home.familySub": "ஒரு பதின்வயதினரின் கணக்கை மேற்பார்வையிடுங்கள், அல்லது ஒரு குடும்பத்தில் சேருங்கள்",
+  "home.familySupervising": "{name} ஐ மேற்பார்வையிடுகிறீர்கள்",
+  "home.familySupervisingMany_one": "{count} கணக்கை மேற்பார்வையிடுகிறீர்கள்",
+  "home.familySupervisingMany_other": "{count} கணக்குகளை மேற்பார்வையிடுகிறீர்கள்",
+  "home.familySupervisedBy": "{name} மேற்பார்வையிடுகிறார்",
+  "home.familyWaiting": "{name} உறுதிப்படுத்துவதற்காகக் காத்திருக்கிறது",
+  "family.alertTitle": "குடும்பம்",
+  "family.intro.title": "குடும்ப மேற்பார்வை",
+  "family.intro.text": "Parley இல் ஒரு பதின்வயதினரை யார் தொடர்புகொள்ளலாம் என்பதை பெற்றோர் அல்லது பாதுகாவலர் தேர்வு செய்யலாம். செய்திகள் முனையிலிருந்து முனைக்கு குறியாக்கம் செய்யப்பட்டே இருக்கும்: குடும்பத்தில் யாரும் அவற்றைப் படிக்க முடியாது, Parley யும் படிக்க முடியாது.",
+  "family.start.group": "தொடங்குங்கள்",
+  "family.start.supervise": "பதின்வயதினரின் கணக்கை மேற்பார்வையிடுங்கள்",
+  "family.start.superviseSub": "உங்கள் பதின்வயதினர் தங்கள் தொலைபேசியில் உள்ளிட ஒரு குறியீட்டைக் காட்டுங்கள்",
+  "family.start.join": "குடும்பத்தில் சேருங்கள்",
+  "family.start.joinSub": "உங்கள் பெற்றோர் அல்லது பாதுகாவலரிடமிருந்து பெற்ற குறியீட்டை உள்ளிடுங்கள்",
+  "family.sees.title": "பெற்றோர் பார்ப்பவை",
+  "family.sees.groups": "பதின்வயதினர் ஒரு குழுவில் சேரும்போது அல்லது வெளியேறும்போது, அதில் எத்தனை பேர் உள்ளனர் என்பது",
+  "family.sees.size": "பதின்வயதினர் உள்ள குழு 30, 100 அல்லது 250 பேரை எட்டும்போது",
+  "family.sees.requests": "பதின்வயதினருக்குச் செய்திக் கோரிக்கை வரும்போது, ஆனால் யாரிடமிருந்து என்பது அல்ல",
+  "family.sees.approve": "பெற்றோர் அவற்றுக்கு ஆம் அல்லது இல்லை என்று சொல்ல முடிவு செய்திருந்தால், பதின்வயதினருக்குச் செய்தி அனுப்ப அல்லது அவர்களை ஒரு குழுவில் சேர்க்க விரும்புவது யார் என்பது",
+  "family.never.title": "பெற்றோர் ஒருபோதும் பார்க்காதவை",
+  "family.never.messages": "செய்திகள், படங்கள், குரல் குறிப்புகள், அழைப்புகள் அல்லது நிலைப் புதுப்பிப்புகள்",
+  "family.never.who": "பதின்வயதினர் யாருடன் பேசுகிறார் என்பது",
+  "family.never.groups": "குழுப் பெயர்கள், அல்லது அவற்றில் யார் இருக்கிறார்கள் என்பது",
+  "family.never.note": "Parley யும் செய்திகளைப் படிக்க முடியாது: அவை முனையிலிருந்து முனைக்கு குறியாக்கம் செய்யப்பட்டவை. பெற்றோருக்கு வரும் ஒவ்வொரு அறிவிப்பும், அவர்கள் இருவரின் உரையாடலில் பதின்வயதினருக்கும் காட்டப்படும்.",
+  "family.code.title": "பதின்வயதினரின் கணக்கை மேற்பார்வையிடுங்கள்",
+  "family.code.making": "குறியீட்டை உருவாக்குகிறது…",
+  "family.code.label": "குடும்பக் குறியீடு {digits}",
+  "family.code.qr": "{name} இன் குடும்பத்தில் சேர QR குறியீடு",
+  "family.code.orType": "அல்லது இந்தக் குறியீட்டை அவர்களின் தொலைபேசியில் தட்டச்சு செய்யுங்கள்",
+  "family.code.until": "{time} வரை செயல்படும்",
+  "family.code.step1": "உங்கள் பதின்வயதினரின் தொலைபேசியில் Parley ஐத் திறந்து, அமைப்புகள் → குடும்பம் என்பதற்குச் செல்லுங்கள்.",
+  "family.code.step2": "குடும்பத்தில் சேருங்கள் என்பதைத் தட்டி, பிறகு இந்தக் குறியீட்டை ஸ்கேன் செய்யுங்கள் அல்லது ஆறு இலக்கங்களைத் தட்டச்சு செய்யுங்கள்.",
+  "family.code.step3": "அவர்கள் உங்கள் பெயரையும், நீங்கள் எதையெல்லாம் பார்க்கலாம் என்பதையும் சரியாகப் பார்த்து, சம்மதிப்பார்கள். பிறகு நீங்கள் இங்கே உறுதிப்படுத்துவீர்கள்.",
+  "family.code.expiredTitle": "இந்தக் குறியீட்டின் காலம் முடிந்துவிட்டது",
+  "family.code.expiredText": "குறியீடுகள் 15 நிமிடங்களுக்கு மட்டுமே செயல்படும். உங்கள் பதின்வயதினர் தயாரானதும் புதியதை உருவாக்குங்கள்.",
+  "family.code.new": "புதிய குறியீடு",
+  "family.code.failed": "குறியீட்டை உருவாக்க முடியவில்லை",
+  "family.confirm.title": "{name} உங்கள் குறியீட்டை உள்ளிட்டார்",
+  "family.confirm.text": "இது உங்கள் பதின்வயதினரின் கணக்கு என்றால் மட்டுமே உறுதிப்படுத்துங்கள். அடுத்து அவர்களை யார் தொடர்புகொள்ளலாம் என்பதை நீங்கள் தேர்வு செய்வீர்கள்.",
+  "family.confirm.yes": "உறுதிப்படுத்து",
+  "family.confirm.no": "என் பதின்வயதினர் அல்ல",
+  "family.confirm.done": "இப்போது {name} இன் கணக்கை மேற்பார்வையிடுகிறீர்கள்",
+  "family.confirm.declined": "முடிந்தது. {name} உங்களுடன் இணைக்கப்படவில்லை.",
+  "family.join.title": "குடும்பத்தில் சேருங்கள்",
+  "family.join.enter": "உங்கள் பெற்றோர் அல்லது பாதுகாவலரிடமிருந்து பெற்ற ஆறு இலக்கக் குறியீட்டை உள்ளிடுங்கள்.",
+  "family.join.codeLabel": "குடும்பக் குறியீடு",
+  "family.join.continue": "தொடர்",
+  "family.join.scan": "அவர்களின் குறியீட்டை ஸ்கேன் செய்",
+  "family.join.type": "அதற்குப் பதிலாகக் குறியீட்டைத் தட்டச்சு செய்",
+  "family.join.pointCamera": "உங்கள் கேமராவை அவர்களின் தொலைபேசியில் உள்ள குறியீட்டை நோக்கிப் பிடியுங்கள்",
+  "family.join.who": "{name} உங்கள் கணக்கை மேற்பார்வையிடுவார்",
+  "family.join.can": "{name} இவற்றைச் செய்ய முடியும்",
+  "family.join.canRules": "உங்களுக்கு யார் செய்தி அனுப்பலாம், உங்களை யார் குழுக்களில் சேர்க்கலாம் என்பதைத் தேர்வு செய்வது",
+  "family.join.canApps": "சேனல்களையும் நபர்களைச் சந்தி என்பதையும் இயக்குவது அல்லது முடக்குவது, அமைதி நேரத்தை அமைப்பது",
+  "family.join.canAlerts": "கீழே உள்ள அறிவிப்புகளைப் பெறுவது. ஒவ்வொன்றையும் நீங்களும் பார்ப்பீர்கள்.",
+  "family.join.cant": "{name} உங்கள் செய்திகளைப் படிக்கவோ, நீங்கள் யாருடன் பேசுகிறீர்கள் என்பதைப் பார்க்கவோ முடியாது.",
+  "family.join.leave": "இதை எப்போது வேண்டுமானாலும் முடிக்கக் கேட்கலாம். அது 7 நாட்களுக்குப் பிறகு முடியும்; {name} ஒப்புக்கொண்டால் அதற்கு முன்பே முடியும்.",
+  "family.join.yes": "சேர்",
+  "family.join.joining": "சேர்கிறது…",
+  "family.join.sent": "இப்போது {name} தங்கள் தொலைபேசியில் உறுதிப்படுத்துவார்",
+  "family.join.back": "வேறொரு குறியீட்டைப் பயன்படுத்து",
+  "family.pending.title": "{name} க்காகக் காத்திருக்கிறது",
+  "family.pending.text": "{name} தங்கள் தொலைபேசியில் உறுதிப்படுத்துவார். அவர்கள் உறுதிப்படுத்தும் வரை எதுவும் மாறாது.",
+  "family.pending.cancel": "ரத்துசெய்",
+  "family.pending.cancelled": "ரத்துசெய்யப்பட்டது. நீங்கள் எந்தக் குடும்பத்திலும் இல்லை.",
+  "family.teen.title": "உங்கள் கணக்கை {name} மேற்பார்வையிடுகிறார்",
+  "family.teen.since": "{date} முதல்",
+  "family.teen.setTitle": "{name} அமைத்தவை",
+  "family.teen.messages": "உங்களுக்கு யார் செய்தி அனுப்பலாம்",
+  "family.teen.groups": "உங்களை யார் குழுக்களில் சேர்க்கலாம்",
+  "family.teen.channels": "சேனல்கள்",
+  "family.teen.meet": "நபர்களைச் சந்தி",
+  "family.teen.profile": "உங்கள் நிலை, படம், பற்றி, கடைசியாகப் பார்த்தது ஆகியவற்றை யார் பார்க்கலாம்",
+  "family.teen.quiet": "அமைதி நேரம்",
+  "family.teen.media": "உங்கள் தொடர்புகளில் இல்லாதவர்களின் மீடியா",
+  "family.teen.mediaValue": "நீங்கள் தட்டும் வரை காத்திருக்கும்",
+  "family.teen.lockedNote": "நீங்கள் மேற்பார்வையில் இருக்கும் வரை, இவை {name} அமைத்தபடியே இருக்கும். ஒன்றை மாற்ற விரும்பினால் அவர்களிடம் கேளுங்கள்.",
+  "family.teen.messagesContacts": "உங்கள் தொடர்புகள்",
+  "family.teen.messagesApprove": "உங்கள் தொடர்புகள், மற்றும் {name} சம்மதிக்கும் நபர்கள்",
+  "family.teen.groupsContacts": "உங்கள் தொடர்புகள்",
+  "family.teen.groupsApprove": "{name} சம்மதித்தால் மட்டும்",
+  "family.teen.groupsNobody": "யாரும் இல்லை. அழைப்பு இணைப்புகள் இன்னும் செயல்படும்.",
+  "family.teen.profileContacts": "உங்கள் தொடர்புகள்",
+  "family.teen.profileNobody": "யாரும் இல்லை",
+  "family.teen.sees.title": "{name} பார்ப்பவை",
+  "family.teen.sees.groups": "நீங்கள் ஒரு குழுவில் சேரும்போது அல்லது வெளியேறும்போது, அதில் எத்தனை பேர் உள்ளனர் என்பது",
+  "family.teen.sees.size": "நீங்கள் உள்ள குழு 30, 100 அல்லது 250 பேரை எட்டும்போது",
+  "family.teen.sees.requests": "உங்களுக்குச் செய்திக் கோரிக்கை வரும்போது, ஆனால் யாரிடமிருந்து என்பது அல்ல",
+  "family.teen.sees.approve": "உங்களுக்குச் செய்தி அனுப்ப அல்லது உங்களை ஒரு குழுவில் சேர்க்க விரும்புவது யார் என்பது, அதனால் அவர்கள் ஆம் அல்லது இல்லை என்று சொல்லலாம்",
+  "family.teen.never.title": "{name} ஒருபோதும் பார்க்காதவை",
+  "family.teen.never.messages": "உங்கள் செய்திகள், படங்கள், குரல் குறிப்புகள், அழைப்புகள் அல்லது நிலைப் புதுப்பிப்புகள்",
+  "family.teen.never.who": "நீங்கள் யாருடன் பேசுகிறீர்கள் என்பது",
+  "family.teen.never.groups": "குழுப் பெயர்கள், அல்லது அவற்றில் யார் இருக்கிறார்கள் என்பது",
+  "family.teen.never.note": "Parley யும் உங்கள் செய்திகளைப் படிக்க முடியாது. {name} க்கு வரும் ஒவ்வொரு அறிவிப்பும், அவர்களுடனான உங்கள் உரையாடலில் உங்களுக்கும் காட்டப்படும்.",
+  "family.teen.askEnd": "மேற்பார்வையை முடிக்கக் கேள்",
+  "family.teen.askEndSub": "{name} க்குத் தெரிவிக்கப்படும். அது 7 நாட்களுக்குப் பிறகு முடியும்; அவர்கள் ஒப்புக்கொண்டால் அதற்கு முன்பே முடியும்.",
+  "family.teen.askEndTitle": "மேற்பார்வையை முடிக்கக் கேட்கவா?",
+  "family.teen.askEndBody": "{name} க்குத் தெரிவிக்கப்படும். மேற்பார்வை {date} அன்று முடியும்; அவர்கள் ஒப்புக்கொண்டால் அதற்கு முன்பே முடியும். அதுவரை உங்கள் முடிவை மாற்றிக்கொள்ளலாம்.",
+  "family.teen.askEndAction": "முடிக்கக் கேள்",
+  "family.teen.asked": "{name} க்குத் தெரிவிக்கப்பட்டது",
+  "family.teen.ending": "மேற்பார்வை {date} அன்று முடிகிறது",
+  "family.teen.endingSub": "அல்லது {name} ஒப்புக்கொண்டால் அதற்கு முன்பே.",
+  "family.teen.keep": "மேற்பார்வையைத் தொடர்",
+  "family.teen.kept": "மேற்பார்வை தொடர்கிறது. {name} க்குத் தெரிவிக்கப்பட்டது.",
   "family.on": "On", // en
-  "family.off": "Off", // en
-  "family.quiet.span": "{from} to {to}", // en
-  "family.setBy": "Set by {name}", // en
-  "family.held": "{name} set this in Family. Ask them if you’d like it changed.", // en
-  "family.quietRow": "Quiet hours", // en
-  "family.quietRowSub": "{span}, set by {name}. Only {name}’s calls ring then.", // en
-  "family.parent.pick": "Whose account", // en
-  "family.parent.since": "Supervised since {date}", // en
-  "family.parent.reach": "Who can reach {name}", // en
-  "family.parent.messages": "Who can message {name}", // en
-  "family.parent.groups": "Who can add {name} to groups", // en
-  "family.parent.messagesContacts": "Contacts only", // en
-  "family.parent.messagesContactsSub": "People {name} doesn’t know can’t start a chat", // en
-  "family.parent.messagesApprove": "Contacts, and people you say yes to", // en
-  "family.parent.messagesApproveSub": "Someone new waits for your yes before {name} sees anything from them", // en
-  "family.parent.groupsContacts": "Contacts only", // en
-  "family.parent.groupsContactsSub": "Only people {name} knows can add them", // en
-  "family.parent.groupsApprove": "Ask me first", // en
-  "family.parent.groupsApproveSub": "Each time someone adds {name} to a group, you say yes or no", // en
-  "family.parent.groupsNobody": "Nobody", // en
-  "family.parent.groupsNobodySub": "{name} can still join with an invite link someone sends them", // en
-  "family.parent.use": "What {name} can use", // en
-  "family.parent.channels": "Channels", // en
-  "family.parent.channelsSub": "Following public channels", // en
-  "family.parent.meet": "Meet people", // en
-  "family.parent.meetSub": "Finding, and being found by, people they don’t know", // en
-  "family.parent.profile": "Who sees their status, photo, about and last seen", // en
-  "family.parent.profileContacts": "Contacts only", // en
-  "family.parent.profileContactsSub": "Anyone else sees only their name", // en
-  "family.parent.profileNobody": "Nobody", // en
-  "family.parent.profileNobodySub": "No one sees their status, photo, about or last seen", // en
-  "family.parent.profileGroup": "Profile", // en
-  "family.parent.quiet": "Quiet hours", // en
-  "family.parent.quietSub": "No alerts on {name}’s phone between these times. Your calls still ring.", // en
-  "family.parent.quietFrom": "From", // en
+  "family.off": "முடக்கம்",
+  "family.quiet.span": "{from} முதல் {to} வரை",
+  "family.setBy": "{name} அமைத்தது",
+  "family.held": "இதை {name} குடும்பம் பகுதியில் அமைத்துள்ளார். மாற்ற விரும்பினால் அவர்களிடம் கேளுங்கள்.",
+  "family.quietRow": "அமைதி நேரம்",
+  "family.quietRowSub": "{span}, {name} அமைத்தது. அப்போது {name} இன் அழைப்புகள் மட்டுமே ஒலிக்கும்.",
+  "family.parent.pick": "யாருடைய கணக்கு",
+  "family.parent.since": "{date} முதல் மேற்பார்வையில் உள்ளது",
+  "family.parent.reach": "{name} ஐ யார் தொடர்புகொள்ளலாம்",
+  "family.parent.messages": "{name} க்கு யார் செய்தி அனுப்பலாம்",
+  "family.parent.groups": "{name} ஐ யார் குழுக்களில் சேர்க்கலாம்",
+  "family.parent.messagesContacts": "தொடர்புகள் மட்டும்",
+  "family.parent.messagesContactsSub": "{name} க்குத் தெரியாதவர்கள் உரையாடலைத் தொடங்க முடியாது",
+  "family.parent.messagesApprove": "தொடர்புகள், மற்றும் நீங்கள் சம்மதிக்கும் நபர்கள்",
+  "family.parent.messagesApproveSub": "புதிய ஒருவரிடமிருந்து வருவதை {name} பார்ப்பதற்கு முன், அது உங்கள் சம்மதத்துக்காகக் காத்திருக்கும்",
+  "family.parent.groupsContacts": "தொடர்புகள் மட்டும்",
+  "family.parent.groupsContactsSub": "{name} க்குத் தெரிந்தவர்கள் மட்டுமே அவர்களைச் சேர்க்க முடியும்",
+  "family.parent.groupsApprove": "முதலில் என்னிடம் கேள்",
+  "family.parent.groupsApproveSub": "ஒவ்வொரு முறையும் யாராவது {name} ஐ ஒரு குழுவில் சேர்க்கும்போது, நீங்கள் ஆம் அல்லது இல்லை என்று சொல்வீர்கள்",
+  "family.parent.groupsNobody": "யாரும் இல்லை",
+  "family.parent.groupsNobodySub": "யாராவது அனுப்பும் அழைப்பு இணைப்பு மூலம் {name} இன்னும் சேரலாம்",
+  "family.parent.use": "{name} பயன்படுத்தக்கூடியவை",
+  "family.parent.channels": "சேனல்கள்",
+  "family.parent.channelsSub": "பொது சேனல்களைப் பின்தொடர்வது",
+  "family.parent.meet": "நபர்களைச் சந்தி",
+  "family.parent.meetSub": "தெரியாதவர்களைக் கண்டறிவதும், அவர்களால் கண்டறியப்படுவதும்",
+  "family.parent.profile": "அவர்களின் நிலை, படம், பற்றி, கடைசியாகப் பார்த்தது ஆகியவற்றை யார் பார்க்கலாம்",
+  "family.parent.profileContacts": "தொடர்புகள் மட்டும்",
+  "family.parent.profileContactsSub": "மற்ற அனைவரும் அவர்களின் பெயரை மட்டுமே பார்ப்பார்கள்",
+  "family.parent.profileNobody": "யாரும் இல்லை",
+  "family.parent.profileNobodySub": "அவர்களின் நிலை, படம், பற்றி அல்லது கடைசியாகப் பார்த்ததை யாரும் பார்க்க மாட்டார்கள்",
+  "family.parent.profileGroup": "சுயவிவரம்",
+  "family.parent.quiet": "அமைதி நேரம்",
+  "family.parent.quietSub": "இந்த நேரங்களுக்கு இடையே {name} இன் தொலைபேசியில் அறிவிப்புகள் வராது. உங்கள் அழைப்புகள் இன்னும் ஒலிக்கும்.",
+  "family.parent.quietFrom": "தொடக்கம்",
   "family.parent.quietTo": "To", // en
-  "family.parent.quietNote": "On {name}’s own clock, wherever they are.", // en
-  "family.parent.media": "Media from people they don’t know", // en
-  "family.parent.mediaSub": "Photos, videos and files from people who aren’t {name}’s contacts wait for a tap. Always on.", // en
-  "family.parent.waiting": "Waiting for you", // en
-  "family.parent.askMessage": "Wants to message {name}", // en
-  "family.parent.askGroup_one": "Wants to add {name} to a group of {count} person", // en
-  "family.parent.askGroup_other": "Wants to add {name} to a group of {count} people", // en
-  "family.parent.askNote": "You see who is asking, so you can decide. You never see what they wrote.", // en
-  "family.parent.allow": "Say yes", // en
-  "family.parent.decline": "Say no", // en
-  "family.parent.allowLabel": "Say yes to {name}", // en
-  "family.parent.declineLabel": "Say no to {name}", // en
-  "family.parent.allowedMessage": "Done. {name} sees it in their message requests.", // en
-  "family.parent.allowedGroup": "Done. {name} is in the group now.", // en
-  "family.parent.declined": "Done. {name} won’t see it.", // en
-  "family.parent.endAsked": "{name} asked to end supervision", // en
-  "family.parent.endAskedSub": "It ends on {date}. You can agree and end it now.", // en
-  "family.parent.agree": "End it now", // en
-  "family.parent.end": "Stop supervising", // en
-  "family.parent.endTitle": "Stop supervising {name}?", // en
-  "family.parent.endBody": "Their settings stay as they are now, and become theirs to change. You’ll both be told.", // en
-  "family.parent.endAction": "Stop supervising", // en
-  "family.parent.ended": "You no longer supervise {name}’s account", // en
-  "family.parent.another": "Supervise another account", // en
-  "family.parent.anotherSub": "Each teen has their own settings", // en
-  "family.channelsOff.title": "Channels are off", // en
-  "family.channelsOff.text": "{name} turned off channels for your account in Family. You can ask them about it.", // en
-  "family.meetOff.title": "Meet people is off", // en
-  "family.meetOff.text": "{name} turned off Meet people for your account, so people you don’t know can’t find you here.", // en
-  "chats.voiceTranscriptsNoteLocal": "Your voice messages are written down on this device. The recording doesn’t leave it.", // en
-  "chats.voiceTranscriptsNoteSoon": "This browser can write {language} down on this device once it has downloaded it, which starts with your next voice message. Until then, its speech service hears each recording: Chrome sends it to Google, and Edge to Microsoft.", // en
-  "chats.voiceTranscriptsNoteService": "To write a voice message down, this browser’s speech service hears the recording: Chrome sends it to Google, and Edge to Microsoft.", // en
-  "chats.voiceTranscriptsNoteNone": "This browser can’t write voice messages down, so they’re sent without words.", // en
-  "section.business": "Business tools", // en
-  "home.businessSub": "Profile, hours, catalogue, labels", // en
-  "home.businessOn": "On · {category}", // en
-  "business.introTitle": "Parley for business", // en
-  "business.introBody": "Everything a small shop needs, free: a business profile, opening hours, greeting and away notes, quick replies, labels and a catalogue. No fees per message, no ads, and your chats stay end-to-end encrypted.", // en
-  "business.account": "Business account", // en
-  "business.accountOn": "Customers see your business profile and the Business mark", // en
-  "business.accountOff": "Turn on to use the tools below", // en
-  "business.turnedOn": "Business tools are on", // en
-  "business.turnedOff": "Business tools are off. Your profile is kept for when you turn them back on.", // en
-  "business.cantLoad": "Business tools didn’t load. Check your connection and try again.", // en
-  "business.profileTitle": "Business profile", // en
-  "business.profileNote": "Your business profile is public: anyone on Parley who can see you can read it, as they can your name and photo.", // en
-  "business.category": "Category", // en
-  "business.description": "Description", // en
-  "business.descriptionHint": "What you sell or do, in a line or two", // en
-  "business.address": "Address", // en
-  "business.addressHint": "Where customers can find you", // en
-  "business.website": "Website", // en
+  "family.parent.quietNote": "{name} இன் சொந்த நேரப்படி, அவர்கள் எங்கிருந்தாலும்.",
+  "family.parent.media": "அவர்களுக்குத் தெரியாதவர்களிடமிருந்து வரும் மீடியா",
+  "family.parent.mediaSub": "{name} இன் தொடர்புகளில் இல்லாதவர்களிடமிருந்து வரும் படங்கள், வீடியோக்கள், கோப்புகள் ஒரு தட்டலுக்காகக் காத்திருக்கும். எப்போதும் இயக்கத்தில்.",
+  "family.parent.waiting": "உங்களுக்காகக் காத்திருப்பவை",
+  "family.parent.askMessage": "{name} க்குச் செய்தி அனுப்ப விரும்புகிறார்",
+  "family.parent.askGroup_one": "{name} ஐ {count} நபர் உள்ள குழுவில் சேர்க்க விரும்புகிறார்",
+  "family.parent.askGroup_other": "{name} ஐ {count} பேர் உள்ள குழுவில் சேர்க்க விரும்புகிறார்",
+  "family.parent.askNote": "யார் கேட்கிறார்கள் என்பதை நீங்கள் பார்க்கிறீர்கள், அதனால் முடிவு செய்யலாம். அவர்கள் எழுதியதை ஒருபோதும் பார்க்க மாட்டீர்கள்.",
+  "family.parent.allow": "ஆம் என்று சொல்",
+  "family.parent.decline": "இல்லை என்று சொல்",
+  "family.parent.allowLabel": "{name} க்கு ஆம் என்று சொல்",
+  "family.parent.declineLabel": "{name} க்கு இல்லை என்று சொல்",
+  "family.parent.allowedMessage": "முடிந்தது. {name} அதைத் தங்கள் செய்திக் கோரிக்கைகளில் பார்ப்பார்.",
+  "family.parent.allowedGroup": "முடிந்தது. {name} இப்போது குழுவில் இருக்கிறார்.",
+  "family.parent.declined": "முடிந்தது. {name} அதைப் பார்க்க மாட்டார்.",
+  "family.parent.endAsked": "மேற்பார்வையை முடிக்க {name} கேட்டுள்ளார்",
+  "family.parent.endAskedSub": "அது {date} அன்று முடியும். நீங்கள் ஒப்புக்கொண்டு இப்போதே முடிக்கலாம்.",
+  "family.parent.agree": "இப்போதே முடி",
+  "family.parent.end": "மேற்பார்வையை நிறுத்து",
+  "family.parent.endTitle": "{name} ஐ மேற்பார்வையிடுவதை நிறுத்தவா?",
+  "family.parent.endBody": "அவர்களின் அமைப்புகள் இப்போது இருப்பது போலவே இருக்கும், அவற்றை அவர்களே மாற்றிக்கொள்ளலாம். உங்கள் இருவருக்கும் தெரிவிக்கப்படும்.",
+  "family.parent.endAction": "மேற்பார்வையை நிறுத்து",
+  "family.parent.ended": "இனி {name} இன் கணக்கை நீங்கள் மேற்பார்வையிடுவதில்லை",
+  "family.parent.another": "மற்றொரு கணக்கை மேற்பார்வையிடு",
+  "family.parent.anotherSub": "ஒவ்வொரு பதின்வயதினருக்கும் தங்களுக்கே உரிய அமைப்புகள் உள்ளன",
+  "family.channelsOff.title": "சேனல்கள் முடக்கப்பட்டுள்ளன",
+  "family.channelsOff.text": "உங்கள் கணக்குக்கான சேனல்களை {name} குடும்பம் பகுதியில் முடக்கியுள்ளார். அதுபற்றி அவர்களிடம் கேட்கலாம்.",
+  "family.meetOff.title": "நபர்களைச் சந்தி முடக்கப்பட்டுள்ளது",
+  "family.meetOff.text": "உங்கள் கணக்குக்கான நபர்களைச் சந்தி என்பதை {name} முடக்கியுள்ளார், அதனால் உங்களுக்குத் தெரியாதவர்கள் உங்களை இங்கே கண்டறிய முடியாது.",
+  "section.business": "வணிகக் கருவிகள்",
+  "home.businessSub": "சுயவிவரம், நேரம், பொருள் பட்டியல், லேபல்கள்",
+  "home.businessOn": "இயக்கத்தில் · {category}",
+  "business.introTitle": "வணிகத்துக்கான Parley",
+  "business.introBody": "ஒரு சிறிய கடைக்குத் தேவையான அனைத்தும், இலவசமாக: வணிகச் சுயவிவரம், திறந்திருக்கும் நேரம், வாழ்த்துச் செய்தி, இல்லாத நேரக் குறிப்புகள், விரைவுப் பதில்கள், லேபல்கள், பொருள் பட்டியல். ஒவ்வொரு செய்திக்கும் கட்டணம் இல்லை, விளம்பரங்கள் இல்லை, உங்கள் உரையாடல்கள் முனையிலிருந்து முனைக்கு குறியாக்கம் செய்யப்பட்டே இருக்கும்.",
+  "business.account": "வணிகக் கணக்கு",
+  "business.accountOn": "வாடிக்கையாளர்கள் உங்கள் வணிகச் சுயவிவரத்தையும் வணிகக் குறியையும் பார்ப்பார்கள்",
+  "business.accountOff": "கீழே உள்ள கருவிகளைப் பயன்படுத்த இயக்குங்கள்",
+  "business.turnedOn": "வணிகக் கருவிகள் இயக்கப்பட்டுள்ளன",
+  "business.turnedOff": "வணிகக் கருவிகள் முடக்கப்பட்டுள்ளன. நீங்கள் மீண்டும் இயக்கும் வரை உங்கள் சுயவிவரம் அப்படியே வைக்கப்படும்.",
+  "business.cantLoad": "வணிகக் கருவிகள் ஏற்றப்படவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சி செய்யுங்கள்.",
+  "business.profileTitle": "வணிகச் சுயவிவரம்",
+  "business.profileNote": "உங்கள் வணிகச் சுயவிவரம் பொதுவானது: உங்களைப் பார்க்கக்கூடிய Parley இல் உள்ள எவரும், உங்கள் பெயர், படத்தைப் போலவே, அதைப் படிக்கலாம்.",
+  "business.category": "வகை",
+  "business.description": "விளக்கம்",
+  "business.descriptionHint": "நீங்கள் எதை விற்கிறீர்கள் அல்லது என்ன செய்கிறீர்கள் என்பதை ஓரிரு வரிகளில்",
+  "business.address": "முகவரி",
+  "business.addressHint": "வாடிக்கையாளர்கள் உங்களை எங்கே காணலாம்",
+  "business.website": "இணையதளம்",
   "business.websiteHint": "shop.example.com", // en
-  "business.email": "Email", // en
+  "business.email": "மின்னஞ்சல்",
   "business.emailHint": "orders@example.com", // en
-  "business.notSet": "Not set", // en
-  "business.saved": "Saved", // en
-  "business.hoursTitle": "Opening hours", // en
-  "business.hoursRow": "Hours", // en
-  "business.hoursNone": "Not set, so customers never see you as closed", // en
+  "business.notSet": "அமைக்கப்படவில்லை",
+  "business.saved": "சேமிக்கப்பட்டது",
+  "business.hoursTitle": "திறந்திருக்கும் நேரம்",
+  "business.hoursRow": "நேரம்",
+  "business.hoursNone": "அமைக்கப்படவில்லை, அதனால் வாடிக்கையாளர்கள் உங்களை ஒருபோதும் மூடியிருப்பவராகப் பார்க்க மாட்டார்கள்",
   "business.hoursSummary": "{state} · {when}", // en
-  "business.hoursSetHint": "While you’re closed, your away note shows by itself.", // en
-  "business.hoursZone": "Time zone", // en
-  "business.hoursZoneHint": "Your hours are kept in this time zone, so customers anywhere see when you’re open.", // en
-  "business.hoursOpen": "Opens", // en
-  "business.hoursClose": "Closes", // en
-  "business.hoursOpenOn": "Opens on {day}", // en
-  "business.hoursCloseOn": "Closes on {day}", // en
-  "business.hoursAllDay": "Open 24 hours", // en
-  "business.hoursClosed": "Closed", // en
-  "business.hoursDay": "Open on {day}", // en
-  "business.hoursPastMidnight": "Closes after midnight", // en
-  "business.hoursSaved": "Opening hours saved", // en
-  "business.hoursCleared": "Opening hours removed", // en
-  "business.hoursRemove": "Remove opening hours", // en
-  "business.hoursNoneOpen": "Open at least one day, or remove your opening hours.", // en
-  "business.notesTitle": "Messages to customers", // en
-  "business.notesNote": "These show in your customers’ own app. Nothing is sent as a message, so your chats stay end-to-end encrypted.", // en
-  "business.greeting": "Greeting", // en
-  "business.greetingSub": "Shows at the top of a new chat with you", // en
-  "business.greetingPlaceholder": "Hi! Thanks for getting in touch. How can we help?", // en
-  "business.away": "Away note", // en
-  "business.awaySub": "Shows above the message box while you’re closed", // en
-  "business.awayPlaceholder": "We’re closed right now. We’ll reply as soon as we open.", // en
-  "business.awayNow": "Away now", // en
-  "business.awayNowSub": "Show your away note now, whatever your hours say", // en
-  "business.awayNowNeedsNote": "Write an away note first, then turn on Away now.", // en
-  "business.toolsTitle": "Tools", // en
-  "business.quickReplies": "Quick replies", // en
-  "business.quickRepliesSub": "Type / in a chat to use one", // en
-  "business.labels": "Labels", // en
-  "business.labelsSub": "Sort your chats: New customer, Paid…", // en
-  "business.catalogue": "Catalogue", // en
-  "business.catalogueSub": "Show what you sell, and send it into any chat", // en
-  "business.preview": "See your profile as customers do", // en
-  "business.previewTitle": "Your business profile", // en
-  "business.free": "Free for every business. No fees per message, no paid badges, no ads.", // en
-  "business.category.shop": "Shop", // en
-  "business.category.food": "Food and drink", // en
-  "business.category.grocery": "Grocery", // en
-  "business.category.clothing": "Clothing and shoes", // en
-  "business.category.beauty": "Beauty, salon and spa", // en
-  "business.category.health": "Health and medical", // en
-  "business.category.education": "Education and tuition", // en
-  "business.category.professional": "Professional services", // en
-  "business.category.home": "Home services and repairs", // en
-  "business.category.auto": "Cars and bikes", // en
-  "business.category.travel": "Travel and hotels", // en
-  "business.category.events": "Events and photography", // en
-  "business.category.tech": "Phones, computers and electronics", // en
-  "business.category.other": "Other business", // en
-  "business.quick.title": "Quick replies", // en
-  "business.quick.empty": "No quick replies yet. Save the answers you give most, then type / in any chat to send one.", // en
-  "business.quick.add": "New quick reply", // en
-  "business.quick.edit": "Edit quick reply", // en
-  "business.quick.shortcut": "Shortcut", // en
-  "business.quick.shortcutHint": "Letters and numbers, no spaces", // en
-  "business.quick.text": "Reply", // en
-  "business.quick.delete": "Delete quick reply", // en
-  "business.quick.taken": "Another quick reply already has this shortcut.", // en
-  "business.quick.limit": "You can save up to {max} quick replies.", // en
-  "business.quick.defaultThanks": "Thank you for your order! We’ll let you know as soon as it’s ready.", // en
-  "business.quick.defaultShortcut": "thanks", // en
-  "business.quick.saved": "Quick reply saved", // en
-  "business.quick.deleted": "Quick reply deleted", // en
-  "business.labels.title": "Labels", // en
-  "business.labels.hint": "Put labels on chats from a chat’s menu or its info, then filter by them in Chats.", // en
-  "business.labels.add": "New label", // en
-  "business.labels.edit": "Edit label", // en
-  "business.labels.name": "Label name", // en
-  "business.labels.color": "Colour", // en
-  "business.labels.colorName": "Colour {n}", // en
-  "business.labels.delete": "Delete label", // en
-  "business.labels.deleteTitle": "Delete this label?", // en
-  "business.labels.deleteBody": "It comes off every chat it’s on. The chats stay as they are.", // en
-  "business.labels.chats_one": "{count} chat", // en
-  "business.labels.chats_other": "{count} chats", // en
-  "business.labels.limit": "You can have up to {max} labels.", // en
-  "business.labels.empty": "No labels yet.", // en
-  "business.labels.default.newCustomer": "New customer", // en
-  "business.labels.default.newOrder": "New order", // en
-  "business.labels.default.pendingPayment": "Pending payment", // en
-  "business.labels.default.paid": "Paid", // en
-  "business.labels.default.orderComplete": "Order complete", // en
-  "business.items.title": "Catalogue", // en
-  "business.items.empty": "Add what you sell: a photo, a name and a price. Customers see it on your profile, and you can send any item into a chat.", // en
-  "business.items.add": "Add item", // en
-  "business.items.edit": "Edit item", // en
-  "business.items.count": "{count} of {max}", // en
-  "business.items.photos": "Photos", // en
-  "business.items.addPhoto": "Add photo", // en
-  "business.items.removePhoto": "Remove photo", // en
-  "business.items.photosHint": "Up to {max} photos. The first one shows in your catalogue.", // en
-  "business.items.name": "Name", // en
-  "business.items.price": "Price", // en
-  "business.items.priceHint": "Leave empty to show no price", // en
-  "business.items.currency": "Currency", // en
-  "business.items.description": "Description", // en
-  "business.items.link": "Link", // en
-  "business.items.linkHint": "A web page for this item, if it has one", // en
-  "business.items.delete": "Remove from catalogue", // en
-  "business.items.deleteTitle": "Remove this item?", // en
-  "business.items.deleteBody": "It goes from your catalogue. Cards you’ve already sent stay in their chats.", // en
-  "business.items.saved": "Item saved", // en
-  "business.items.removed": "Item removed", // en
-  "business.items.uploading": "Adding photo…", // en
-  "business.items.full": "Your catalogue is full ({max} items). Remove one to add another.", // en
-  "business.items.photoFailed": "That photo couldn’t be added. Try another one.", // en
-  "autoDownload.roaming": "When roaming", // en
-  "autoDownload.roamingNote": "What’s ticked downloads by itself while your phone is roaming. Anything else waits for a tap.", // en
-  "autoDownload.roamingUnknown": "What’s ticked downloads by itself while your phone is roaming. This device can’t tell when it’s roaming, so on mobile data it follows the mobile data list. The Android app can tell.", // en
-  "autoDownload.strangers": "From people who aren’t your contacts", // en
-  "autoDownload.strangersOn": "Only when you tap", // en
-  "autoDownload.strangersOff": "As the lists above say", // en
-  "autoDownload.strangersSwitch": "Only when you tap, from people who aren’t your contacts", // en
-  "cleanup.title": "Remove old media from this device", // en
-  "cleanup.off": "Off", // en
-  "cleanup.30d": "After 30 days", // en
-  "cleanup.90d": "After 90 days", // en
-  "cleanup.1y": "After 1 year", // en
-  "cleanup.offSub": "Media stays on this device until you delete it", // en
-  "cleanup.30dSub": "For a phone that’s short on space", // en
-  "cleanup.90dSub": "Keeps about the last three months", // en
-  "cleanup.1ySub": "Keeps about the last year", // en
-  "cleanup.note": "Media this device has kept for longer goes, when Parley opens and once a day. Starred messages, your saved files and chat theme photos keep theirs. Only the copy on this device goes: the message stays, and its media downloads again when you open it.", // en
-  "cleanup.pending": "Runs when Parley opens, and once a day after that.", // en
-  "cleanup.last_one": "Last run {when}: removed {count} file, freeing {size}.", // en
-  "cleanup.last_other": "Last run {when}: removed {count} files, freeing {size}.", // en
-  "cleanup.lastNone": "Last run {when}: nothing was old enough to remove.", // en
-  "cleanup.done_one": "Removed {count} old file from this device, freeing {size}", // en
-  "cleanup.done_other": "Removed {count} old files from this device, freeing {size}", // en
-  "cleanup.doneNone": "Nothing on this device is old enough to remove yet", // en
-  "manage.legendPhotos": "Photos", // en
-  "manage.legendVideos": "Videos", // en
-  "manage.legendAudio": "Audio", // en
-  "manage.legendDocuments": "Documents", // en
-  "manage.legendOtherMedia": "Other media", // en
-  "manage.kindValue": "{kind} {size}", // en
-  "manage.barKinds": "Storage this browser gives Parley. Media: {kinds}. Other data: {other}. Free: {free}.", // en
-  "manage.biggest": "Biggest files", // en
-  "manage.biggestSub": "Everything on this device, largest first, with its chat and date", // en
-  "manage.rowLabel": "{name}, {place}, {date}, {size}", // en
-  "manage.showMore_one": "Show {count} more", // en
-  "manage.showMore_other": "Show {count} more", // en
-  "manage.dupes": "Duplicates", // en
-  "manage.dupesChecking": "Looking for copies…", // en
-  "manage.dupesCheckingCount_one": "Comparing {count} file…", // en
-  "manage.dupesCheckingCount_other": "Comparing {count} files…", // en
-  "manage.dupesNone": "None found", // en
-  "manage.dupesFound_one": "{count} extra copy · {size} to free", // en
-  "manage.dupesFound_other": "{count} extra copies · {size} to free", // en
-  "manage.dupesFree": "{size} to free", // en
-  "manage.dupesSub_one": "{count} extra copy of a file kept here", // en
-  "manage.dupesSub_other": "{count} extra copies of files kept here", // en
-  "manage.dupesAll": "Keep one of each", // en
-  "manage.dupesAllBody": "One copy of each file stays on this device. The others leave it: their messages stay, and download again when you open them.", // en
-  "manage.copies_one": "{count} copy · {size}", // en
-  "manage.copies_other": "{count} copies · {size} each", // en
-  "manage.frees": "Frees {size}", // en
-  "manage.keep": "Keep", // en
-  "manage.keepWhich": "Which copy to keep", // en
-  "manage.keepThis": "Keep this copy: {name}, {place}, {date}", // en
-  "manage.keepOne": "Keep one, delete the rest", // en
-  "manage.dupesEmptyTitle": "No duplicates on this device", // en
-  "manage.dupesEmptyText": "When the same file is kept here twice, sent in two chats or sent again, it shows here.", // en
-  "manage.dupesNote": "Copies are found by what’s in them, not their names, and only among files that are wholly on this device. The copies you delete stay in their chats and download again when you open them.", // en
-  "strict.lineMedia": "Media from strangers waits until you tap it", // en
+  "business.hoursSetHint": "நீங்கள் மூடியிருக்கும்போது, உங்கள் இல்லாத நேரக் குறிப்பு தானாகவே காட்டப்படும்.",
+  "business.hoursZone": "நேர மண்டலம்",
+  "business.hoursZoneHint": "உங்கள் நேரங்கள் இந்த நேர மண்டலத்தில் வைக்கப்படுகின்றன, அதனால் எங்குள்ள வாடிக்கையாளர்களும் நீங்கள் எப்போது திறந்திருப்பீர்கள் என்பதைப் பார்க்கலாம்.",
+  "business.hoursOpen": "திறக்கும் நேரம்",
+  "business.hoursClose": "மூடும் நேரம்",
+  "business.hoursOpenOn": "{day} அன்று திறக்கும்",
+  "business.hoursCloseOn": "{day} அன்று மூடும்",
+  "business.hoursAllDay": "24 மணிநேரமும் திறந்திருக்கும்",
+  "business.hoursClosed": "மூடப்பட்டுள்ளது",
+  "business.hoursDay": "{day} அன்று திறந்திருக்கும்",
+  "business.hoursPastMidnight": "நள்ளிரவுக்குப் பிறகு மூடும்",
+  "business.hoursSaved": "திறந்திருக்கும் நேரம் சேமிக்கப்பட்டது",
+  "business.hoursCleared": "திறந்திருக்கும் நேரம் நீக்கப்பட்டது",
+  "business.hoursRemove": "திறந்திருக்கும் நேரத்தை நீக்கு",
+  "business.hoursNoneOpen": "குறைந்தது ஒரு நாளாவது திறந்திருங்கள், அல்லது உங்கள் திறந்திருக்கும் நேரத்தை நீக்குங்கள்.",
+  "business.notesTitle": "வாடிக்கையாளர்களுக்கான செய்திகள்",
+  "business.notesNote": "இவை உங்கள் வாடிக்கையாளர்களின் சொந்த ஆப்பில் காட்டப்படும். எதுவும் செய்தியாக அனுப்பப்படாது, அதனால் உங்கள் உரையாடல்கள் முனையிலிருந்து முனைக்கு குறியாக்கம் செய்யப்பட்டே இருக்கும்.",
+  "business.greeting": "வாழ்த்துச் செய்தி",
+  "business.greetingSub": "உங்களுடனான புதிய உரையாடலின் மேலே காட்டப்படும்",
+  "business.greetingPlaceholder": "வணக்கம்! தொடர்புகொண்டதற்கு நன்றி. நாங்கள் எப்படி உதவலாம்?",
+  "business.away": "இல்லாத நேரக் குறிப்பு",
+  "business.awaySub": "நீங்கள் மூடியிருக்கும்போது செய்திப் பெட்டிக்கு மேலே காட்டப்படும்",
+  "business.awayPlaceholder": "நாங்கள் இப்போது மூடியிருக்கிறோம். திறந்ததும் உடனே பதிலளிப்போம்.",
+  "business.awayNow": "இப்போது இல்லை",
+  "business.awayNowSub": "உங்கள் நேரம் எதைச் சொன்னாலும், இல்லாத நேரக் குறிப்பை இப்போதே காட்டு",
+  "business.awayNowNeedsNote": "முதலில் இல்லாத நேரக் குறிப்பை எழுதுங்கள், பிறகு ‘இப்போது இல்லை’ என்பதை இயக்குங்கள்.",
+  "business.toolsTitle": "கருவிகள்",
+  "business.quickReplies": "விரைவுப் பதில்கள்",
+  "business.quickRepliesSub": "ஒன்றைப் பயன்படுத்த உரையாடலில் / என தட்டச்சு செய்யுங்கள்",
+  "business.labels": "லேபல்கள்",
+  "business.labelsSub": "உங்கள் உரையாடல்களை வகைப்படுத்துங்கள்: புதிய வாடிக்கையாளர், பணம் செலுத்தியவர்…",
+  "business.catalogue": "பொருள் பட்டியல்",
+  "business.catalogueSub": "நீங்கள் விற்பதைக் காட்டுங்கள், எந்த உரையாடலிலும் அனுப்புங்கள்",
+  "business.preview": "வாடிக்கையாளர்கள் பார்ப்பது போல உங்கள் சுயவிவரத்தைப் பாருங்கள்",
+  "business.previewTitle": "உங்கள் வணிகச் சுயவிவரம்",
+  "business.free": "ஒவ்வொரு வணிகத்துக்கும் இலவசம். ஒவ்வொரு செய்திக்கும் கட்டணம் இல்லை, கட்டண பேட்ஜ்கள் இல்லை, விளம்பரங்கள் இல்லை.",
+  "business.category.shop": "கடை",
+  "business.category.food": "உணவும் பானமும்",
+  "business.category.grocery": "மளிகை",
+  "business.category.clothing": "ஆடைகளும் காலணிகளும்",
+  "business.category.beauty": "அழகு, சலூன் மற்றும் ஸ்பா",
+  "business.category.health": "ஆரோக்கியம் மற்றும் மருத்துவம்",
+  "business.category.education": "கல்வி மற்றும் டியூஷன்",
+  "business.category.professional": "தொழில்முறை சேவைகள்",
+  "business.category.home": "வீட்டுச் சேவைகள் மற்றும் பழுதுபார்ப்பு",
+  "business.category.auto": "கார்கள் மற்றும் பைக்குகள்",
+  "business.category.travel": "பயணமும் ஹோட்டல்களும்",
+  "business.category.events": "நிகழ்வுகளும் புகைப்படக் கலையும்",
+  "business.category.tech": "தொலைபேசிகள், கணினிகள் மற்றும் மின்னணுப் பொருட்கள்",
+  "business.category.other": "பிற வணிகம்",
+  "business.quick.title": "விரைவுப் பதில்கள்",
+  "business.quick.empty": "இன்னும் விரைவுப் பதில்கள் இல்லை. நீங்கள் அடிக்கடி கொடுக்கும் பதில்களைச் சேமியுங்கள், பிறகு எந்த உரையாடலிலும் / என தட்டச்சு செய்து ஒன்றை அனுப்புங்கள்.",
+  "business.quick.add": "புதிய விரைவுப் பதில்",
+  "business.quick.edit": "விரைவுப் பதிலைத் திருத்து",
+  "business.quick.shortcut": "குறுக்குவழி",
+  "business.quick.shortcutHint": "எழுத்துகளும் எண்களும், இடைவெளி இல்லாமல்",
+  "business.quick.text": "பதில்",
+  "business.quick.delete": "விரைவுப் பதிலை நீக்கு",
+  "business.quick.taken": "இந்தக் குறுக்குவழி ஏற்கனவே மற்றொரு விரைவுப் பதிலில் உள்ளது.",
+  "business.quick.limit": "அதிகபட்சம் {max} விரைவுப் பதில்களைச் சேமிக்கலாம்.",
+  "business.quick.defaultThanks": "உங்கள் ஆர்டருக்கு நன்றி! தயாரானதும் உடனே தெரிவிக்கிறோம்.",
+  "business.quick.defaultShortcut": "நன்றி",
+  "business.quick.saved": "விரைவுப் பதில் சேமிக்கப்பட்டது",
+  "business.quick.deleted": "விரைவுப் பதில் நீக்கப்பட்டது",
+  "business.labels.title": "லேபல்கள்",
+  "business.labels.hint": "உரையாடலின் மெனு அல்லது அதன் தகவலிலிருந்து உரையாடல்களில் லேபல்களைச் சேர்த்து, பிறகு உரையாடல்கள் பகுதியில் அவற்றால் வடிகட்டுங்கள்.",
+  "business.labels.add": "புதிய லேபல்",
+  "business.labels.edit": "லேபலைத் திருத்து",
+  "business.labels.name": "லேபல் பெயர்",
+  "business.labels.color": "நிறம்",
+  "business.labels.colorName": "நிறம் {n}",
+  "business.labels.delete": "லேபலை நீக்கு",
+  "business.labels.deleteTitle": "இந்த லேபலை நீக்கவா?",
+  "business.labels.deleteBody": "அது உள்ள ஒவ்வொரு உரையாடலிலிருந்தும் நீங்கும். உரையாடல்கள் அப்படியே இருக்கும்.",
+  "business.labels.chats_one": "{count} உரையாடல்",
+  "business.labels.chats_other": "{count} உரையாடல்கள்",
+  "business.labels.limit": "அதிகபட்சம் {max} லேபல்கள் வைத்திருக்கலாம்.",
+  "business.labels.empty": "இன்னும் லேபல்கள் இல்லை.",
+  "business.labels.default.newCustomer": "புதிய வாடிக்கையாளர்",
+  "business.labels.default.newOrder": "புதிய ஆர்டர்",
+  "business.labels.default.pendingPayment": "நிலுவையில் உள்ள கட்டணம்",
+  "business.labels.default.paid": "செலுத்தப்பட்டது",
+  "business.labels.default.orderComplete": "ஆர்டர் முடிந்தது",
+  "business.items.title": "பொருள் பட்டியல்",
+  "business.items.empty": "நீங்கள் விற்பவற்றைச் சேர்த்திடுங்கள்: ஒரு படம், ஒரு பெயர், ஒரு விலை. வாடிக்கையாளர்கள் அதை உங்கள் சுயவிவரத்தில் பார்ப்பார்கள், எந்தப் பொருளையும் உரையாடலில் அனுப்பலாம்.",
+  "business.items.add": "பொருளைச் சேர்",
+  "business.items.edit": "பொருளைத் திருத்து",
+  "business.items.count": "{count} / {max}",
+  "business.items.photos": "படங்கள்",
+  "business.items.addPhoto": "படத்தைச் சேர்",
+  "business.items.removePhoto": "படத்தை நீக்கு",
+  "business.items.photosHint": "அதிகபட்சம் {max} படங்கள். முதல் படம் உங்கள் பொருள் பட்டியலில் காட்டப்படும்.",
+  "business.items.name": "பெயர்",
+  "business.items.price": "விலை",
+  "business.items.priceHint": "விலையைக் காட்ட வேண்டாம் என்றால் காலியாக விடுங்கள்",
+  "business.items.currency": "நாணயம்",
+  "business.items.description": "விளக்கம்",
+  "business.items.link": "இணைப்பு",
+  "business.items.linkHint": "இந்தப் பொருளுக்கான வலைப்பக்கம், இருந்தால்",
+  "business.items.delete": "பொருள் பட்டியலிலிருந்து நீக்கு",
+  "business.items.deleteTitle": "இந்தப் பொருளை நீக்கவா?",
+  "business.items.deleteBody": "அது உங்கள் பொருள் பட்டியலிலிருந்து நீங்கும். ஏற்கனவே அனுப்பிய கார்டுகள் அவற்றின் உரையாடல்களில் அப்படியே இருக்கும்.",
+  "business.items.saved": "பொருள் சேமிக்கப்பட்டது",
+  "business.items.removed": "பொருள் நீக்கப்பட்டது",
+  "business.items.uploading": "படத்தைச் சேர்க்கிறது…",
+  "business.items.full": "உங்கள் பொருள் பட்டியல் நிரம்பிவிட்டது ({max} பொருட்கள்). இன்னொன்றைச் சேர்க்க ஒன்றை நீக்குங்கள்.",
+  "business.items.photoFailed": "அந்தப் படத்தைச் சேர்க்க முடியவில்லை. வேறொன்றை முயற்சி செய்யுங்கள்.",
 };

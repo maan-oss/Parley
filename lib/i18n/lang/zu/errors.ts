@@ -49,6 +49,8 @@ export const zu: Translation<typeof en> = {
   "meet.translateOff": "Ukuhumusha akusethwanga kule seva ye-Parley.",
   "meet.translateLimit": "Kuhunyushwa okuningi ngesikhathi esisodwa. Linda umzuzu bese uzama futhi.",
   "meet.translateTooLong": "Lo mlayezo mude kakhulu ukuhunyushwa.",
+  "meet.translateUnknown": "I-Parley ayikwazanga ukubona ukuthi lo mlayezo ulimi luni.",
+  "meet.translateNotHere": "Le divayisi ayikwazi ukuhumusha ulimi lwalo mlayezo okwamanje.",
   "network": "Kukhona okungahambanga kahle. Hlola uxhumo lwakho bese uzama futhi.",
   "auth.nameMissing": "Engeza igama lakho.",
   "auth.handleInvalid": "Amagama omsebenzisi asebenzisa izinhlamvu ezingu-3–24, izinombolo, amachashazi noma amabha aphansi.",
@@ -64,6 +66,18 @@ export const zu: Translation<typeof en> = {
   "auth.recoveryMismatch": "Le khodi yokubuyisa ayihambisani nalelo gama lomsebenzisi.",
   "auth.botCheck": "Asikwazanga ukuqinisekisa ukuthi ungumuntu. Qedela ukuhlola bese uzama futhi.",
   "settings.languageUnavailable": "Lolo limi alutholakali.",
+  "settings.setByParent": "Umzali wakho noma umnakekeli uyibeke kuyingxenye ethi Umndeni, ngakho ayikwazi ukushintshwa lapha.",
+  "family.meetOff": "Hlangana nabantu kuvaliwe ku-akhawunti yakho kuyingxenye ethi Umndeni.",
+  "family.channelsOff": "Amachaneli avaliwe ku-akhawunti yakho kuyingxenye ethi Umndeni.",
+  "family.teenCantSupervise": "I-akhawunti engamelwayo ayikwazi ukwengamela enye.",
+  "family.codeWrong": "Leyo khodi ayilungile, noma isiphelelwe yisikhathi. Cela entsha.",
+  "family.ownCode": "Leyo yikhodi yakho. Yifake efonini yengane yakho.",
+  "family.alreadySupervised": "I-akhawunti yakho isemndenini kakade.",
+  "family.parentCantJoin": "Wengamela i-akhawunti, ngakho eyakho ayikwazi ukwengamelwa nayo.",
+  "family.tooManyTries": "Imizamo eminingi kakhulu. Linda imizuzu eyi-15, bese uzama futhi.",
+  "family.gone": "Lesi sixhumanisi somndeni sishintshile. Vula kuyingxenye ethi Umndeni futhi ukuze ubone ukuthi simi kanjani.",
+  "family.rulesUnavailable": "Lezo zilungiselelo azikwazanga ukugcinwa. Zama futhi.",
+  "family.askGone": "Lesi sicelo sesiphenduliwe kakade, noma iqembu noma umuntu owacelile akasekho.",
   "chats.shortcutsFull": "Izinqamuleli zigcwele. Susa eyodwa kuqala (ubuningi obungu-{max}).",
   "pin.digits": "Sebenzisa amadijithi angu-4 kuya kwangu-6.",
   "pin.mismatch": "Lezi PIN azifani. Khetha i-PIN yakho futhi.",
@@ -168,6 +182,9 @@ export const zu: Translation<typeof en> = {
   "schedule.badTime": "Khetha isikhathi okungenani kumzuzu kusukela manje, nangaphakathi konyaka.",
   "schedule.tooMany": "Unemilayezo ehleliwe eminingi kakhulu. Thumela noma khansela ezinye kuqala.",
   "schedule.gone": "Lowo mlayezo ohleliwe usuthunyelwe noma usukhanseliwe.",
+  "schedule.statusBadTime": "Khetha isikhathi okungenani umzuzu owodwa kusukela manje, futhi phakathi kwezinsuku ezingu-30.",
+  "schedule.statusTooMany": "Unezibuyekezo eziningi kakhulu ezihleliwe. Yabelana noma ukhansele ezinye kuqala.",
+  "schedule.statusGone": "Leso sibuyekezo esihleliwe sesabelaniwe noma sesikhanseliwe.",
   "chats.notMember": "Awusengxoxweni le.",
   "chats.blocked": "Awukwazi ukuthumelela loxhumana naye imilayezo.",
   "chats.notInList": "Leyo ngxoxo ayisohlwini lwakho.",
@@ -373,64 +390,47 @@ export const zu: Translation<typeof en> = {
   "channels.postNotFound": "Lokho okushicilelwe akusekho.",
   "e2e.directDevices": "Lo muntu unedivayisi entsha, ngakho umlayezo awuthunyelwanga. Zama ukuwuthumela futhi.",
   "channels.editWindowClosed": "Okushicilelwe kungahlelwa izinsuku ezingu-30 ngemva kokushicilelwa.",
-  "channels.cannotPost": "Only the owner and admins can post in this channel.", // en
-  "channels.ownerOnly": "Only the channel’s owner can do that.", // en
-  "channels.adminOnly": "Only the channel’s owner and admins can do that.", // en
-  "channels.notYourPost": "Admins can only change or delete their own posts.", // en
-  "channels.adminNotFollower": "Only people who follow the channel can be made admins.", // en
-  "channels.adminsFull": "A channel can have at most {max} admins.", // en
-  "channels.pollInvalid": "That poll couldn’t be read. Make it again.", // en
-  "channels.pollQuestionRequired": "Ask a question for the poll.", // en
-  "channels.pollQuestionTooLong": "A poll question can be at most {max} characters.", // en
-  "channels.pollOptionTooLong": "A poll option can be at most {max} characters.", // en
-  "channels.pollOptions": "A poll needs {min} to {max} different options.", // en
-  "channels.notPoll": "That post doesn’t have a poll.", // en
-  "channels.pollClosed": "Voting on this poll has closed.", // en
-  "channels.voteInvalid": "Pick one of the poll’s options.", // en
-  "channels.commentsOff": "Comments are turned off in this channel.", // en
-  "channels.commentRequired": "Write a comment first.", // en
-  "channels.commentTooLong": "A comment can be at most {max} characters.", // en
-  "channels.commentNotFound": "That comment isn’t here any more.", // en
-  "channels.notYourComment": "You can only delete your own comments.", // en
-  "channels.reportOwn": "You can’t report your own comment.", // en
-  "channels.scheduleBadTime": "Pick a time at least a minute from now, and within a year.", // en
-  "channels.scheduleTooMany": "This channel already has {max} scheduled posts. Post or cancel some first.", // en
-  "channels.scheduleGone": "That post has already gone out or been cancelled.", // en
-  "channels.authorCannotPost": "It wasn’t posted: whoever scheduled it is no longer an admin of this channel.", // en
-  "channels.scheduleFailed": "It couldn’t be posted. Change its time or post it now to try again.", // en
-  "settings.setByParent": "Your parent or carer set this in Family, so it can’t be changed here.", // en
-  "family.meetOff": "Meet people is turned off for your account in Family.", // en
-  "family.channelsOff": "Channels are turned off for your account in Family.", // en
-  "family.teenCantSupervise": "A supervised account can’t supervise another one.", // en
-  "family.codeWrong": "That code isn’t right, or it has run out. Ask for a new one.", // en
-  "family.ownCode": "That’s your own code. Enter it on your teen’s phone.", // en
-  "family.alreadySupervised": "Your account is already in a family.", // en
-  "family.parentCantJoin": "You supervise an account, so yours can’t be supervised as well.", // en
-  "family.tooManyTries": "Too many tries. Wait 15 minutes, then try again.", // en
-  "family.gone": "This family link has changed. Open Family again to see where it stands.", // en
-  "family.rulesUnavailable": "Those settings couldn’t be saved. Try again.", // en
-  "family.askGone": "This request was already answered, or the group or the person who asked is gone.", // en
-  "meet.translateUnknown": "Parley couldn’t tell which language this message is in.", // en
-  "meet.translateNotHere": "This device can’t translate this message’s language yet.", // en
-  "business.off": "Turn on Business tools first, in Settings.", // en
-  "business.categoryUnavailable": "Pick one of the categories in the list.", // en
-  "business.textTooLong": "That’s longer than this field allows ({max} characters).", // en
-  "business.websiteInvalid": "That web address doesn’t look right. Write it like shop.example.com.", // en
-  "business.emailInvalid": "That email address doesn’t look right.", // en
-  "business.hoursInvalid": "Those opening hours couldn’t be saved. Check each day’s times.", // en
-  "business.itemName": "Give the item a name.", // en
-  "business.itemsFull": "A catalogue can hold {max} items. Remove one to add another.", // en
-  "business.priceInvalid": "Write the price as a number, like 250 or 99.50.", // en
-  "business.currencyUnavailable": "Pick one of the currencies in the list.", // en
-  "business.photosTooMany": "An item can have up to {max} photos.", // en
-  "business.photoMissing": "A photo didn’t finish uploading. Add it again.", // en
-  "business.linkInvalid": "That link doesn’t look right. Write it like shop.example.com/item.", // en
-  "business.itemGone": "That item isn’t in the catalogue any more.", // en
-  "business.notBusiness": "This account doesn’t have a business profile.", // en
-  "business.labelsTooMany": "You can have up to {max} labels.", // en
-  "business.labelUnavailable": "That label couldn’t be saved. Check its name.", // en
-  "business.quickRepliesInvalid": "Those quick replies couldn’t be saved. Each needs a shortcut of its own and some words.", // en
-  "schedule.statusBadTime": "Pick a time at least a minute from now, and within 30 days.", // en
-  "schedule.statusTooMany": "You have too many scheduled updates. Share or cancel some first.", // en
-  "schedule.statusGone": "That scheduled update has already been shared or cancelled.", // en
+  "channels.cannotPost": "Umnikazi nabaphathi kuphela abangashicilela kule chaneli.",
+  "channels.ownerOnly": "Umnikazi wechaneli kuphela ongakwenza lokho.",
+  "channels.adminOnly": "Umnikazi nabaphathi bechaneli kuphela abangakwenza lokho.",
+  "channels.notYourPost": "Abaphathi bangashintsha noma bacishe okushicilelwe yibo kuphela.",
+  "channels.adminNotFollower": "Abantu abalandela ichaneli kuphela abangenziwa abaphathi.",
+  "channels.adminsFull": "Ichaneli ingaba nabaphathi abangafika ku-{max}.",
+  "channels.pollInvalid": "Leyo nhlolovo ayikwazanga ukufundwa. Yenze futhi.",
+  "channels.pollQuestionRequired": "Buza umbuzo wenhlolovo.",
+  "channels.pollQuestionTooLong": "Umbuzo wenhlolovo ungaba nezinhlamvu ezingafika ku-{max}.",
+  "channels.pollOptionTooLong": "Inketho yenhlolovo ingaba nezinhlamvu ezingafika ku-{max}.",
+  "channels.pollOptions": "Inhlolovo idinga izinketho ezehlukene ezingu-{min} kuya ku-{max}.",
+  "channels.notPoll": "Lokho okushicilelwe akunayo inhlolovo.",
+  "channels.pollClosed": "Ukuvota kule nhlolovo kuvaliwe.",
+  "channels.voteInvalid": "Khetha eyodwa yezinketho zenhlolovo.",
+  "channels.commentsOff": "Ukuphawula kuvaliwe kule chaneli.",
+  "channels.commentRequired": "Bhala okuphawulayo kuqala.",
+  "channels.commentTooLong": "Okuphawulayo kungaba nezinhlamvu ezingafika ku-{max}.",
+  "channels.commentNotFound": "Lokho okuphawulwe akusekho lapha.",
+  "channels.notYourComment": "Ungacisha kuphela okuphawule wena.",
+  "channels.reportOwn": "Awukwazi ukubika okuphawule wena.",
+  "channels.scheduleBadTime": "Khetha isikhathi okungenani umzuzu owodwa kusukela manje, futhi phakathi konyaka owodwa.",
+  "channels.scheduleTooMany": "Le chaneli isinokushicilelwa okuhleliwe okungu-{max}. Shicilela noma ukhansele ezinye kuqala.",
+  "channels.scheduleGone": "Lokho okushicilelwe sekushicilelwe noma sekukhanseliwe.",
+  "channels.authorCannotPost": "Akushicilelwanga: owakuhlela akasayena umphathi wale chaneli.",
+  "channels.scheduleFailed": "Akukwazanga ukushicilelwa. Shintsha isikhathi sako noma ukushicilele manje ukuze uzame futhi.",
+  "business.off": "Vula Amathuluzi ebhizinisi kuqala, ezilungiselelweni.",
+  "business.categoryUnavailable": "Khetha eyodwa yezigaba ezisohlwini.",
+  "business.textTooLong": "Lokho kude kakhulu kunalokho lesi sizinda esikuvumelayo (izinhlamvu ezingu-{max}).",
+  "business.websiteInvalid": "Leyo dilesi yewebhu ibonakala ingalungile. Yibhale ngokuthi shop.example.com.",
+  "business.emailInvalid": "Leyo dilesi ye-imeyili ibonakala ingalungile.",
+  "business.hoursInvalid": "Lawo mahora okuvula awakwazanga ukugcinwa. Hlola izikhathi zosuku ngalunye.",
+  "business.itemName": "Nikeza into igama.",
+  "business.itemsFull": "Ikhathalogi ingabamba izinto ezingu-{max}. Susa eyodwa ukuze ungeze enye.",
+  "business.priceInvalid": "Bhala intengo njengenombolo, njengo-250 noma 99.50.",
+  "business.currencyUnavailable": "Khetha eyodwa yezinhlobo zemali ezisohlwini.",
+  "business.photosTooMany": "Into ingaba nezithombe ezifika ku-{max}.",
+  "business.photoMissing": "Isithombe esisodwa asiqedanga ukulayishwa. Sengeze futhi.",
+  "business.linkInvalid": "Leso sixhumanisi sibonakala singalungile. Sibhale ngokuthi shop.example.com/item.",
+  "business.itemGone": "Leyo nto ayisekho ekhathalogi.",
+  "business.notBusiness": "Le akhawunti ayinayo iphrofayili yebhizinisi.",
+  "business.labelsTooMany": "Ungaba namalebula afika ku-{max}.",
+  "business.labelUnavailable": "Leyo lebula ayikwazanga ukugcinwa. Hlola igama layo.",
+  "business.quickRepliesInvalid": "Lezo zimpendulo ezisheshayo azikwazanga ukugcinwa. Ngayinye idinga isinqamuleli sayo namagama athile.",
 };

@@ -85,13 +85,13 @@ export const si: Translation<typeof en> = {
   "favorites.rowTitle": "ප්‍රියතම",
   "favorites.rowHint": "ප්‍රියතම තුළ පෙන්වයි",
   "folders.new": "නව ෆෝල්ඩරය",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
+  "folders.auto": "ස්වයංක්‍රීයව එකතු කරන්න",
+  "folders.leaveOut": "බැහැර කරන්න",
+  "folders.rule.groups": "සියලු ග්‍රූප්",
+  "folders.rule.direct": "සියලු තනි චැට්",
+  "folders.rule.unread": "නොකියවූ සියලු චැට්",
+  "folders.rule.excludeMuted": "නිහඬ කළ චැට්",
+  "folders.rule.excludeRead": "ඔබ කියවූ චැට්",
   "folders.edit": "ෆෝල්ඩරය සංස්කරණය කරන්න",
   "folders.name": "ෆෝල්ඩර නම",
   "folders.chats": "මෙම ෆෝල්ඩරයේ චැට්",
@@ -334,11 +334,11 @@ export const si: Translation<typeof en> = {
   "select.unfavourited_one": "චැට් {count} ක් ප්‍රියතම වලින් ඉවත් කළා",
   "select.unfavourited_other": "චැට් {count} ක් ප්‍රියතම වලින් ඉවත් කළා",
   "alert.reacted": "ඔබේ පණිවිඩයට ප්‍රතික්‍රියා කළා",
-  "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.on": "ලේබල: {names}",
+  "labels.menu": "චැට් එකට ලේබලයක් යොදන්න",
+  "labels.sheetTitle": "චැට් එකට ලේබලයක් යොදන්න",
+  "labels.sheetHint": "මෙම චැට් එකට තිබිය යුතු ලේබල සලකුණු කරන්න.",
+  "labels.none": "ඔබට තවම ලේබල නැත. එකක් සාදා, මෙම චැට් එකට යොදන්න.",
+  "labels.new": "නව ලේබලය",
+  "labels.saved": "ලේබල සුරැකිණි",
 };

@@ -19,6 +19,7 @@ export const zu: Translation<typeof en> = {
   "playVideo": "Dlala ividiyo",
   "videoLength": "Ividiyo · {length}",
   "tapToLoad": "Thepha ukulayisha",
+  "notContact": "Akayena oxhumana naye",
   "loadPhoto": "Layisha isithombe",
   "loadPhotos_one": "Layisha isithombe esingu-{count}",
   "loadPhotos_other": "Layisha izithombe ezingu-{count}",
@@ -328,8 +329,7 @@ export const zu: Translation<typeof en> = {
   "scan.filter.color": "Umbala",
   "scan.filter.gray": "Okumpunga",
   "scan.send": "Thumela",
+  "scan.reading": "Ifunda umbhalo…",
+  "scan.skipReading": "Yeqa ukufunda umbhalo",
   "viewer.playMotion": "Dlala ukunyakaza",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

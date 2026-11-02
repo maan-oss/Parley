@@ -19,6 +19,7 @@ export const af: Translation<typeof en> = {
   "playVideo": "Speel video",
   "videoLength": "Video · {length}", // en
   "tapToLoad": "Tik om te laai",
+  "notContact": "Nie een van u kontakte nie",
   "loadPhoto": "Laai foto",
   "loadPhotos_one": "Laai {count} foto",
   "loadPhotos_other": "Laai {count} foto’s",
@@ -132,7 +133,7 @@ export const af: Translation<typeof en> = {
   "sticker.name.eyeRoll": "Rol oë",
   "sticker.name.awkward": "Ongemaklik",
   "sticker.name.peeking": "Loer",
-  "sticker.name.cool": "Cool", // en
+  "sticker.name.cool": "Koel",
   "sticker.name.fire": "Vuur",
   "sticker.name.hundred": "Honderd",
   "sticker.name.eyes": "Oë",
@@ -201,7 +202,7 @@ export const af: Translation<typeof en> = {
   "sticker.name.goodMorning": "Goeiemôre",
   "sticker.name.goodNight": "Goeienag",
   "sticker.name.coffee": "Koffie",
-  "sticker.name.chai": "Chai", // en
+  "sticker.name.chai": "Chai-tee",
   "sticker.name.callMe": "Bel my",
   "sticker.name.peace": "Vrede",
   "sticker.name.fingersCrossed": "Vingers gekruis",
@@ -328,8 +329,7 @@ export const af: Translation<typeof en> = {
   "scan.filter.color": "Kleur",
   "scan.filter.gray": "Grysskaal",
   "scan.send": "Stuur",
+  "scan.reading": "Lees tans die teks…",
+  "scan.skipReading": "Slaan die lees van die teks oor",
   "viewer.playMotion": "Speel beweging",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

@@ -159,24 +159,24 @@ export const si: Translation<typeof en> = {
   "event.remind.formHint": "“යනවා” යැයි පිළිතුරු දෙන සැමට එවිට මතක් කරනු ලැබේ. සෑම කෙනෙකුටම තමන්ගේ මතක් කිරීම වෙනස් කළ හැක.",
   "event.withGuests_one": "{name} +{count}", // en
   "event.withGuests_other": "{name} +{count}", // en
-  "event.repeat.weekly": "Every week", // en
-  "event.repeat.monthly": "Every month", // en
-  "event.repeat.none": "Doesn’t repeat", // en
-  "event.repeat.label": "Repeats", // en
-  "event.theirTime": "{time} in {place}, {name}’s time", // en
-  "event.yourZoneTime": "{time} in {place}, where you made it", // en
-  "event.guests_one": "Bringing {count} guest", // en
-  "event.guests_other": "Bringing {count} guests", // en
-  "event.guestLess": "One guest fewer", // en
-  "event.guestMore": "One more guest", // en
-  "event.joinCall": "Join call", // en
-  "event.details": "What’s it about? (optional)", // en
-  "event.ends": "Ends", // en
-  "event.endsBefore": "It has to end after it starts.", // en
-  "event.allowGuests": "Guests can bring someone", // en
-  "event.callLink": "Add a call link", // en
-  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
-  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.repeat.weekly": "සෑම සතියකම",
+  "event.repeat.monthly": "සෑම මාසයකම",
+  "event.repeat.none": "නැවත සිදු නොවේ",
+  "event.repeat.label": "පුනරාවර්තනය",
+  "event.theirTime": "{place} හි {time}, {name} ගේ වේලාව",
+  "event.yourZoneTime": "{place} හි {time}, ඔබ මෙය සෑදූ තැනේ වේලාව",
+  "event.guests_one": "අමුත්තන් {count} දෙනෙකු සමඟ එනවා",
+  "event.guests_other": "අමුත්තන් {count} දෙනෙකු සමඟ එනවා",
+  "event.guestLess": "අමුත්තෙකු අඩු කරන්න",
+  "event.guestMore": "තවත් අමුත්තෙකු එක් කරන්න",
+  "event.joinCall": "ඇමතුමට එක් වන්න",
+  "event.details": "මෙය කුමක් ගැනද? (අනිවාර්ය නොවේ)",
+  "event.ends": "අවසානය",
+  "event.endsBefore": "අවසානය ආරම්භයට පසුව විය යුතුය.",
+  "event.allowGuests": "අමුත්තන්ට තවත් කෙනෙකු රැගෙන ඒමට හැක",
+  "event.callLink": "ඇමතුම් සබැඳියක් එක් කරන්න",
+  "event.callLinkNote": "සිදුවීමෙන්ම ඒ සඳහා Parley වීඩියෝ ඇමතුමකට සෑම කෙනෙකුටම එක් විය හැක.",
+  "event.callLinkFailed": "ඇමතුම් සබැඳිය සෑදිය නොහැකි විය. සිදුවීම යවා නැත.",
   "event.calendar.action": "දින දර්ශනයට එක් කරන්න",
   "event.calendar.title": "දින දර්ශනයට එක් කරන්න",
   "event.calendar.google": "Google Calendar", // en
@@ -222,6 +222,21 @@ export const si: Translation<typeof en> = {
   "voice.pause": "හඬ පණිවිඩය විරාම කරන්න",
   "voice.yours": "ඔබේ හඬ පණිවිඩය",
   "voice.transcript": "පිටපත",
+  "voice.transcribe": "පෙළට හරවන්න",
+  "voice.transcriptHere": "පිටපත, මෙම උපාංගයේම පෙළට හරවා ඇත",
+  "voice.transcribing": "පෙළට හරවමින්…",
+  "voice.transcribingPercent": "පෙළට හරවමින්… {percent}",
+  "voice.gettingReady": "මෙම උපාංගයේ {language} සූදානම් කරමින්…",
+  "voice.gettingReadyPhone": "මෙම දුරකථනයේ {language} සූදානම් කරමින්…",
+  "voice.readyLater": "{language} මෙම දුරකථනයට බාගැනෙමින් පවතී. ටික වේලාවකින් නැවත උත්සාහ කරන්න.",
+  "voice.cantPhone": "මෙම දුරකථනයට තවම හඬ පණිවිඩ පෙළට හැරවිය නොහැක",
+  "voice.cantBrowser": "මෙම බ්‍රව්සරයට තවම හඬ පණිවිඩ පෙළට හැරවිය නොහැක",
+  "voice.cantLanguage": "මෙම උපාංගයට තවම {language} පෙළට හැරවිය නොහැක",
+  "voice.cantLanguagePhone": "මෙම දුරකථනයට තවම {language} පෙළට හැරවිය නොහැක",
+  "voice.noWords": "මෙම හඬ පණිවිඩයෙන් වචන කිසිවක් ඇසුණේ නැත.",
+  "voice.tooLong": "මෙම හඬ පණිවිඩය මෙම දුරකථනයේ පෙළට හැරවීමට නොහැකි තරම් දිගයි.",
+  "voice.needsMicrophone": "මයික්‍රොෆෝන අවසරය ඇති විට පමණක් හඬ පණිවිඩ පෙළට හැරවීමට Parley හට Android ඉඩ දෙයි.",
+  "voice.transcribeFailed": "මෙම හඬ පණිවිඩය පෙළට හැරවිය නොහැකි විය. ටික වේලාවකින් නැවත උත්සාහ කරන්න.",
   "voice.theirs": "හඬ පණිවිඩයක්",
   "voice.record": "හඬ පණිවිඩයක් පටිගත කරන්න",
   "voice.recording": "පටිගත කරමින්…",
@@ -261,6 +276,8 @@ export const si: Translation<typeof en> = {
   "videoNote.theirs": "වීඩියෝ පණිවිඩයක්",
   "mention.message": "{name} ට පණිවිඩය",
   "mention.everyone": "මෙම ග්‍රූප් එකේ සියලු දෙනා",
+  "mention.tag_one": "ටැගය · පුද්ගලයින් {count}",
+  "mention.tag_other": "ටැගය · පුද්ගලයින් {count}",
   "mention.list": "යමෙකු සඳහන් කරන්න",
   "composer.placeholder": "පණිවිඩය",
   "composer.editPlaceholder": "පණිවිඩය සංස්කරණය කරන්න",
@@ -464,6 +481,8 @@ export const si: Translation<typeof en> = {
   "forward.manyNote": "කිහිප වතාවක් ඉදිරියට යවා ඇත. ආරංචි පැතිරීම මන්දගාමී කිරීමට, එක් වරකට එක් චැට් එකකට පමණක් යැවිය හැක.",
   "forward.limitChats": "ඔබට එක් වරකට චැට් {count} ක් දක්වා ඉදිරියට යැවිය හැක",
   "forward.limitGroups": "ඉදිරියට යවන ලද පණිවිඩයක් එක් වරකට එක් ග්‍රූප් එකකට පමණක් යැවිය හැක",
+  "forward.viralOff": "මෙම ග්‍රූප් එකේ, බොහෝ වාර ගණනක් ඉදිරියට යැවූ පණිවිඩ බෙදාගත හැක්කේ පරිපාලකයින්ට පමණි",
+  "forward.viralOffShort": "මෙය මෙහි බෙදාගත හැක්කේ පරිපාලකයින්ට පමණි",
   "forward.noMatch": "“{query}” ට ගැළපෙන චැට් නැත",
   "forward.noChats": "ඉදිරියට යැවීමට තවම චැට් නැත",
   "forward.doneChats_one": "චැට් {count} කට ඉදිරියට යැව්වා",
@@ -572,7 +591,7 @@ export const si: Translation<typeof en> = {
   "pay.form.total": "මුළු මුදල",
   "pay.form.amount": "මුදල",
   "pay.form.limit": "එක් ගෙවීමකට {max} දක්වා",
-  "pay.form.each_one": "{each} from {count} person", // en
+  "pay.form.each_one": "පුද්ගලයින් {count} දෙනාගෙන් {each}",
   "pay.form.each_other": "පුද්ගලයින් {count} දෙනාගෙන් එක් අයෙකුට {each} බැගින්",
   "pay.form.eachWithYou_one": "ඔබ සමඟ {count} කට බෙදා, එක් අයෙකුට {each} බැගින්",
   "pay.form.eachWithYou_other": "ඔබ සමඟ {count} කට බෙදා, එක් අයෙකුට {each} බැගින්",
@@ -707,7 +726,24 @@ export const si: Translation<typeof en> = {
   "pdf.share": "බෙදාගන්න",
   "pdf.zoomIn": "විශාල කරන්න",
   "pdf.zoomOut": "කුඩා කරන්න",
+  "pdf.copyText": "පෙළ පිටපත් කරන්න",
+  "pdf.textCopied": "පෙළ පිටපත් කළා",
+  "pdf.copyFailed": "පෙළ පිටපත් කළ නොහැකි විය",
   "pdf.label": "{name}, PDF", // en
+  "pdf.find.open": "ලේඛනයේ සොයන්න",
+  "pdf.find.label": "ලේඛනයේ සොයන්න",
+  "pdf.find.placeholder": "ලේඛනයේ සොයන්න",
+  "pdf.find.close": "සෙවීම වසන්න",
+  "pdf.find.next": "ඊළඟ ගැළපීම",
+  "pdf.find.previous": "කලින් ගැළපීම",
+  "pdf.find.count": "{n} / {count}",
+  "pdf.find.countMore": "{n} / {count}+",
+  "pdf.find.none": "ගැළපීම් නැත",
+  "pdf.find.searching": "සොයමින්…",
+  "pdf.pages.show": "පිටු",
+  "pdf.pages.page": "පිටුව {n}",
+  "pdf.pages.hits_one": "පිටුව {n}, ගැළපීම් {count}",
+  "pdf.pages.hits_other": "පිටුව {n}, ගැළපීම් {count}",
   "doc.viewerLabel": "{name}", // en
   "doc.noPreview": "Parley ට මෙවැනි ගොනුවක් පෙන්විය නොහැක. එය වෙනත් යෙදුමක විවෘත කරන්න, නැතහොත් සුරකින්න.",
   "doc.openElsewhere": "වෙනත් යෙදුමක විවෘත කරන්න",
@@ -715,8 +751,17 @@ export const si: Translation<typeof en> = {
   "doc.cutShort": "දිගු ගොනුවක ආරම්භය පෙන්වයි. සම්පූර්ණයම බැලීමට එය සුරකින්න.",
   "pinSheet.always": "මම ඉවත් කරන තුරු",
   "pinned.noEnd": "කවුරුන් හෝ ඉවත් කරන තුරු",
-  "pinNotice": "{name} pinned a message", // en
-  "pinNoticeYou": "You pinned a message", // en
+  "linkCheck.title": "මුලින් මෙම සබැඳිය පරීක්ෂා කරන්න",
+  "linkCheck.lookalike": "එය {brand} හි නම භාවිත කරයි, නමුත් යන්නේ {host} වෙතට, එය {brand} වෙබ් අඩවියක් නොවේ. වංචනික සබැඳි බොහෝවිට බැංකුවක හෝ යෙදුමක නම ඉල්ලා ගනී.",
+  "linkCheck.letters": "එහි ලිපිනය අපේ අකුරුවලට සමාන පෙනුමැති වෙනත් අක්ෂර මාලාවක අකුරු භාවිත කරයි. ඔබ දන්නා වෙබ් අඩවියක් ලෙස පෙනී සිටීමට මෙය සුලභ උපායකි.",
+  "linkCheck.number": "එය වෙබ් අඩවියක නමක් වෙනුවට හුදෙක් අංකයකට යයි; සැබෑ බැංකු සහ සාප්පු මෙය භාවිත නොකරයි.",
+  "linkCheck.short": "මෙය කෙටි කළ සබැඳියකි, එබැවින් එය විවෘත වන තෙක් යන්නේ කොතැනටදැයි නොපෙනේ.",
+  "linkCheck.app": "මෙය යෙදුම් ගොනුවක් බාගනී. පණිවිඩයකින් ලැබෙන යෙදුමකට ඔබේ දුරකථනය අල්ලා ගත හැක.",
+  "linkCheck.note": "Parley සබැඳි පරීක්ෂා කරන්නේ ඔබේ දුරකථනයේමයි. මෙම සබැඳිය ගැන කිසිවක් කොතැනකටවත් යවා නැත.",
+  "linkCheck.open": "කෙසේ වුවත් විවෘත කරන්න",
+  "linkCheck.cancel": "විවෘත නොකරන්න",
+  "pinNotice": "{name} පණිවිඩයක් ඉහළින් තැබුවා",
+  "pinNoticeYou": "ඔබ පණිවිඩයක් ඉහළින් තැබුවා",
   "poll.ends": "ඡන්දය දීම අවසන් වන්නේ",
   "poll.end.never": "කිසිදා නැත",
   "poll.end.hour": "පැය 1 කින්",
@@ -725,84 +770,39 @@ export const si: Translation<typeof en> = {
   "poll.end.week": "දින 7 කින්",
   "poll.endsAt": "{choice} · {when} වසා දමයි",
   "poll.closed": "ඡන්දය දීම අවසන් විය",
-  "poll.closes": "Closes {when}", // en
-  "poll.quiz": "Quiz", // en
-  "poll.hiddenVoters": "Votes are anonymous", // en
-  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
-  "poll.viewResults": "View results", // en
-  "poll.addedBy": "added by {name}", // en
-  "poll.addYours": "Your option", // en
-  "poll.optionExists": "That option is already in the poll", // en
-  "poll.why": "Why:", // en
-  "poll.answerToSee": "Answer to see the results", // en
-  "poll.rightAnswer": "Right answer", // en
-  "poll.quizMode": "Quiz", // en
-  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
-  "poll.pickRight": "Mark {option} as the right answer", // en
-  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
-  "poll.explain": "Why it’s right (optional)", // en
-  "poll.hideVoters": "Hide who voted", // en
-  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
-  "poll.letAdd": "Let people add options", // en
+  "poll.closes": "{when} වසයි",
+  "poll.quiz": "ප්‍රශ්නාවලිය",
+  "poll.hiddenVoters": "ඡන්ද නිර්නාමිකයි",
+  "poll.hiddenNote": "මෙම ඡන්ද විමසීම ඡන්දය දුන්නේ කවුදැයි නොපෙන්වයි, එය සෑදූ අයටවත් නොවේ.",
+  "poll.viewResults": "ප්‍රතිඵල බලන්න",
+  "poll.addedBy": "{name} එක් කළා",
+  "poll.addYours": "ඔබේ විකල්පය",
+  "poll.optionExists": "එම විකල්පය දැනටමත් ඡන්ද විමසීමේ ඇත",
+  "poll.why": "ඇයි:",
+  "poll.answerToSee": "ප්‍රතිඵල බැලීමට පිළිතුරු දෙන්න",
+  "poll.rightAnswer": "නිවැරදි පිළිතුර",
+  "poll.quizMode": "ප්‍රශ්නාවලිය",
+  "poll.quizModeNote": "නිවැරදි පිළිතුර තෝරන්න. පිළිතුරු දුන් පසු අයට එය පෙනේ, තම පිළිතුර වෙනස් කළ නොහැක.",
+  "poll.pickRight": "{option} නිවැරදි පිළිතුර ලෙස සලකුණු කරන්න",
+  "poll.pickRightFirst": "නිවැරදි පිළිතුර අසල ඇති කවය තට්ටු කරන්න",
+  "poll.explain": "එය නිවැරදි ඇයි (අනිවාර්ය නොවේ)",
+  "poll.hideVoters": "ඡන්දය දුන්නේ කවුදැයි සඟවන්න",
+  "poll.hideVotersNote": "සෑම විකල්පයකටම ඡන්දය දුන් ගණන සැමට පෙනේ, නමුත් කවුදැයි නොපෙනේ.",
+  "poll.letAdd": "විකල්ප එක් කිරීමට අයට ඉඩ දෙන්න",
   "keyChanged": "{name} ගේ ආරක්ෂක අංකය වෙනස් වී ඇත. පරීක්ෂා කිරීමට තට්ටු කරන්න.",
-  "pdf.copyText": "Copy text", // en
-  "pdf.textCopied": "Text copied", // en
-  "pdf.copyFailed": "Couldn’t copy the text", // en
-  "pdf.find.open": "Find in document", // en
-  "pdf.find.label": "Find in document", // en
-  "pdf.find.placeholder": "Find in document", // en
-  "pdf.find.close": "Close find", // en
-  "pdf.find.next": "Next match", // en
-  "pdf.find.previous": "Previous match", // en
-  "pdf.find.count": "{n} of {count}", // en
-  "pdf.find.countMore": "{n} of {count}+", // en
-  "pdf.find.none": "No matches", // en
-  "pdf.find.searching": "Searching…", // en
-  "pdf.pages.show": "Pages", // en
-  "pdf.pages.page": "Page {n}", // en
-  "pdf.pages.hits_one": "Page {n}, {count} match", // en
-  "pdf.pages.hits_other": "Page {n}, {count} matches", // en
-  "linkCheck.title": "Check this link first", // en
-  "linkCheck.lookalike": "It uses {brand}’s name, but it goes to {host}, which isn’t a {brand} website. Scam links often borrow a bank’s or an app’s name.", // en
-  "linkCheck.letters": "Its address uses letters from another alphabet that look like ours. It’s a common trick to pass for a website you know.", // en
-  "linkCheck.number": "It goes to a bare number instead of a website’s name, which real banks and shops don’t use.", // en
-  "linkCheck.short": "It’s a shortened link, so you can’t see where it goes until it opens.", // en
-  "linkCheck.app": "It downloads an app file. An app from a message can take over your phone.", // en
-  "linkCheck.note": "Parley checks links on your phone. Nothing about this link was sent anywhere.", // en
-  "linkCheck.open": "Open anyway", // en
-  "linkCheck.cancel": "Don’t open", // en
-  "mention.tag_one": "Tag · {count} person", // en
-  "mention.tag_other": "Tag · {count} people", // en
-  "voice.transcribe": "Transcribe", // en
-  "voice.transcriptHere": "Transcript, written down on this device", // en
-  "voice.transcribing": "Writing it down…", // en
-  "voice.transcribingPercent": "Writing it down… {percent}", // en
-  "voice.gettingReady": "Getting {language} ready on this device…", // en
-  "voice.gettingReadyPhone": "Getting {language} ready on this phone…", // en
-  "voice.readyLater": "{language} is downloading to this phone. Try again in a little while.", // en
-  "voice.cantPhone": "This phone can’t write down voice messages yet", // en
-  "voice.cantBrowser": "This browser can’t write down voice messages yet", // en
-  "voice.cantLanguage": "This device can’t write down {language} yet", // en
-  "voice.cantLanguagePhone": "This phone can’t write down {language} yet", // en
-  "voice.noWords": "No words were heard in this voice message.", // en
-  "voice.tooLong": "This voice message is too long to write down on this phone.", // en
-  "voice.needsMicrophone": "Android lets Parley write down voice messages only with the microphone permission.", // en
-  "voice.transcribeFailed": "This voice message couldn’t be written down. Try again in a moment.", // en
-  "forward.viralOff": "In this group, only admins can share messages forwarded many times", // en
-  "forward.viralOffShort": "Only admins can share this here", // en
-  "preview.product": "Item", // en
-  "preview.productNamed": "Item · {name}", // en
+  "preview.product": "භාණ්ඩය",
+  "preview.productNamed": "භාණ්ඩය · {name}",
   "business.headerLine": "{category} · {seen}", // en
-  "business.greetingNote": "From {name}’s business profile, shown by your app. It isn’t a message, so nothing in your chat changes.", // en
-  "business.awayTitle": "{name} is away", // en
-  "business.awayHide": "Hide", // en
-  "business.asking": "Asking about", // en
-  "business.product.view": "View", // en
-  "business.quick.list": "Quick replies", // en
-  "business.quick.manage": "Manage", // en
-  "business.attach": "Catalogue", // en
-  "business.sendTitle": "Send an item", // en
-  "business.sendEmpty": "Your catalogue is empty. Add items in Settings, under Business tools.", // en
-  "business.sendOpen": "Open Business tools", // en
-  "business.sendFailed": "Your catalogue didn’t load. Try again.", // en
+  "business.greetingNote": "{name} ගේ ව්‍යාපාරික පැතිකඩෙන්, ඔබේ යෙදුම පෙන්වයි. එය පණිවිඩයක් නොවේ, එබැවින් ඔබේ චැට් එකේ කිසිවක් වෙනස් නොවේ.",
+  "business.awayTitle": "{name} දැන් නොමැත",
+  "business.awayHide": "සඟවන්න",
+  "business.asking": "මේ ගැන විමසයි",
+  "business.product.view": "බලන්න",
+  "business.quick.list": "ඉක්මන් පිළිතුරු",
+  "business.quick.manage": "කළමනාකරණය කරන්න",
+  "business.attach": "නිෂ්පාදන නාමාවලිය",
+  "business.sendTitle": "භාණ්ඩයක් යවන්න",
+  "business.sendEmpty": "ඔබේ නිෂ්පාදන නාමාවලිය හිස්ය. සැකසීම් තුළ ව්‍යාපාරික මෙවලම් යටතේ භාණ්ඩ එක් කරන්න.",
+  "business.sendOpen": "ව්‍යාපාරික මෙවලම් විවෘත කරන්න",
+  "business.sendFailed": "ඔබේ නිෂ්පාදන නාමාවලිය පූරණය නොවීය. නැවත උත්සාහ කරන්න.",
 };

@@ -127,7 +127,7 @@ export const ta: Translation<typeof en> = {
   "reason.nearbyUnder": "உங்களிடமிருந்து 1 கி.மீ.க்குக் குறைவு",
   "reason.language": "{languages} பேசுகிறார்",
   "reason.interest": "{interests} விரும்புகிறார்",
-  "reason.mutual_one": "{count} friend in common", // en
+  "reason.mutual_one": "{count} பொதுவான நண்பர்",
   "reason.mutual_other": "{count} பொதுவான நண்பர்கள்",
   "sayHi.title": "{name} க்கு வணக்கம் சொல்",
   "sayHi.text": "விரும்பினால் ஒரு சிறிய குறிப்பைச் சேருங்கள். {name} ஏற்கலாம் அல்லது மறுக்கலாம். மறுத்தால் வேறு யாருக்கும் தெரிவிக்கப்படாது, {days} நாட்களுக்குப் பிறகு மீண்டும் கேட்கலாம்.",
@@ -170,15 +170,15 @@ export const ta: Translation<typeof en> = {
   "translate.same": "இந்தச் செய்தி ஏற்கனவே {language} இல் உள்ளது.",
   "translate.autoTitle": "புதிய செய்திகளை மொழிபெயர்",
   "translate.autoText": "இந்த உரையாடலில் பிறரின் செய்திகள் வரும்போதே {language} இல் தோன்றும். மொழிபெயர்ப்பை நீங்கள் மட்டுமே பார்ப்பீர்கள்.",
-  "translate.labelPhone": "Translated to {language} on this phone", // en
-  "translate.labelDevice": "Translated to {language} on this device", // en
-  "translate.labelServer": "Translated to {language} by Parley’s server", // en
-  "translate.downloading": "Getting {language} ready on this device…", // en
-  "translate.downloadingPercent": "Getting {language} ready on this device… {percent}", // en
-  "translate.downloadingPhone": "Getting {language} ready on this phone…", // en
-  "translate.tapToStart": "Translate to {language} on this device", // en
-  "translate.serverTitle": "Translate with Parley’s server?", // en
-  "translate.serverBody": "The message’s words leave this device for translating, and aren’t kept.", // en
-  "translate.serverBodyPhone": "The message’s words leave your phone for translating, and aren’t kept.", // en
-  "translate.notNow": "Not now", // en
+  "translate.labelPhone": "{language} க்கு இந்தத் தொலைபேசியில் மொழிபெயர்க்கப்பட்டது",
+  "translate.labelDevice": "{language} க்கு இந்தச் சாதனத்தில் மொழிபெயர்க்கப்பட்டது",
+  "translate.labelServer": "{language} க்கு Parley சர்வரால் மொழிபெயர்க்கப்பட்டது",
+  "translate.downloading": "இந்தச் சாதனத்தில் {language} தயாராகிறது…",
+  "translate.downloadingPercent": "இந்தச் சாதனத்தில் {language} தயாராகிறது… {percent}",
+  "translate.downloadingPhone": "இந்தத் தொலைபேசியில் {language} தயாராகிறது…",
+  "translate.tapToStart": "இந்தச் சாதனத்தில் {language} க்கு மொழிபெயர்",
+  "translate.serverTitle": "Parley சர்வர் மூலம் மொழிபெயர்க்கவா?",
+  "translate.serverBody": "மொழிபெயர்ப்புக்காகச் செய்தியின் சொற்கள் இந்தச் சாதனத்திலிருந்து வெளியே செல்கின்றன; அவை சேமிக்கப்படுவதில்லை.",
+  "translate.serverBodyPhone": "மொழிபெயர்ப்புக்காகச் செய்தியின் சொற்கள் உங்கள் தொலைபேசியிலிருந்து வெளியே செல்கின்றன; அவை சேமிக்கப்படுவதில்லை.",
+  "translate.notNow": "இப்போது வேண்டாம்",
 };

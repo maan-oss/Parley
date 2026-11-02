@@ -159,24 +159,24 @@ export const hu: Translation<typeof en> = {
   "event.remind.formHint": "Mindenki, aki a Részt veszek lehetőséget választja, ekkor kap emlékeztetőt. Mindenki módosíthatja a sajátját.",
   "event.withGuests_one": "{name} +{count}", // en
   "event.withGuests_other": "{name} +{count}", // en
-  "event.repeat.weekly": "Every week", // en
-  "event.repeat.monthly": "Every month", // en
-  "event.repeat.none": "Doesn’t repeat", // en
-  "event.repeat.label": "Repeats", // en
-  "event.theirTime": "{time} in {place}, {name}’s time", // en
-  "event.yourZoneTime": "{time} in {place}, where you made it", // en
-  "event.guests_one": "Bringing {count} guest", // en
-  "event.guests_other": "Bringing {count} guests", // en
-  "event.guestLess": "One guest fewer", // en
-  "event.guestMore": "One more guest", // en
-  "event.joinCall": "Join call", // en
-  "event.details": "What’s it about? (optional)", // en
-  "event.ends": "Ends", // en
-  "event.endsBefore": "It has to end after it starts.", // en
-  "event.allowGuests": "Guests can bring someone", // en
-  "event.callLink": "Add a call link", // en
-  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
-  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.repeat.weekly": "Minden héten",
+  "event.repeat.monthly": "Minden hónapban",
+  "event.repeat.none": "Nem ismétlődik",
+  "event.repeat.label": "Ismétlődés",
+  "event.theirTime": "{time} ({place}), {name} ideje szerint",
+  "event.yourZoneTime": "{time} ({place}), ahol létrehozta",
+  "event.guests_one": "{count} vendéget hoz magával",
+  "event.guests_other": "{count} vendéget hoz magával",
+  "event.guestLess": "Eggyel kevesebb vendég",
+  "event.guestMore": "Még egy vendég",
+  "event.joinCall": "Csatlakozás a híváshoz",
+  "event.details": "Miről szól? (nem kötelező)",
+  "event.ends": "Vége",
+  "event.endsBefore": "A befejezésnek a kezdés után kell lennie.",
+  "event.allowGuests": "A vendégek hozhatnak magukkal másokat",
+  "event.callLink": "Hívási hivatkozás hozzáadása",
+  "event.callLinkNote": "Az emberek az eseményből csatlakozhatnak egy Parley-videóhíváshoz.",
+  "event.callLinkFailed": "A hívási hivatkozás nem készíthető el. Az eseményt nem küldtük el.",
   "event.calendar.action": "Hozzáadás a naptárhoz",
   "event.calendar.title": "Hozzáadás a naptárhoz",
   "event.calendar.google": "Google Calendar", // en
@@ -222,6 +222,21 @@ export const hu: Translation<typeof en> = {
   "voice.pause": "Hangüzenet szüneteltetése",
   "voice.yours": "Az Ön hangüzenete",
   "voice.transcript": "Átirat",
+  "voice.transcribe": "Átírás",
+  "voice.transcriptHere": "Átirat, ezen az eszközön leírva",
+  "voice.transcribing": "Átírás…",
+  "voice.transcribingPercent": "Átírás… {percent}",
+  "voice.gettingReady": "{language} előkészítése ezen az eszközön…",
+  "voice.gettingReadyPhone": "{language} előkészítése ezen a telefonon…",
+  "voice.readyLater": "A(z) {language} nyelv letöltődik erre a telefonra. Próbálja újra kicsit később.",
+  "voice.cantPhone": "Ez a telefon még nem tud hangüzeneteket átírni",
+  "voice.cantBrowser": "Ez a böngésző még nem tud hangüzeneteket átírni",
+  "voice.cantLanguage": "Ez az eszköz még nem tud átírni ezen a nyelven: {language}",
+  "voice.cantLanguagePhone": "Ez a telefon még nem tud átírni ezen a nyelven: {language}",
+  "voice.noWords": "Ebben a hangüzenetben nem hallatszott beszéd.",
+  "voice.tooLong": "Ez a hangüzenet túl hosszú ahhoz, hogy ezen a telefonon átírható legyen.",
+  "voice.needsMicrophone": "Az Android csak mikrofonengedéllyel engedi, hogy a Parley hangüzeneteket írjon át.",
+  "voice.transcribeFailed": "A hangüzenet átírása nem sikerült. Próbálja újra egy pillanat múlva.",
   "voice.theirs": "Egy hangüzenet",
   "voice.record": "Hangüzenet rögzítése",
   "voice.recording": "Rögzítés…",
@@ -261,6 +276,8 @@ export const hu: Translation<typeof en> = {
   "videoNote.theirs": "Egy videóüzenet",
   "mention.message": "Üzenetküldés: {name}",
   "mention.everyone": "Mindenki ebben a csoportban",
+  "mention.tag_one": "Megjelölés · {count} személy",
+  "mention.tag_other": "Megjelölés · {count} személy",
   "mention.list": "Említsen meg valakit",
   "composer.placeholder": "Üzenet",
   "composer.editPlaceholder": "Üzenet szerkesztése",
@@ -464,6 +481,8 @@ export const hu: Translation<typeof en> = {
   "forward.manyNote": "Sokszor továbbították. A pletykák terjedésének lassítása érdekében egyszerre csak egy csevegésbe küldhető el.",
   "forward.limitChats": "Egyszerre legfeljebb {count} csevegésbe továbbíthat",
   "forward.limitGroups": "A továbbított üzenet egyszerre csak egy csoportnak küldhető",
+  "forward.viralOff": "Ebben a csoportban csak az adminisztrátorok oszthatnak meg sokszor továbbított üzeneteket",
+  "forward.viralOffShort": "Itt ezt csak az adminisztrátorok oszthatják meg",
   "forward.noMatch": "Egyetlen csevegés sem egyezik a következővel: „{query}”",
   "forward.noChats": "Még nincs csevegés, amelybe továbbíthatna",
   "forward.doneChats_one": "Továbbítva {count} csevegésbe",
@@ -572,7 +591,7 @@ export const hu: Translation<typeof en> = {
   "pay.form.total": "Összesen",
   "pay.form.amount": "Összeg",
   "pay.form.limit": "Fizetésenként legfeljebb {max}",
-  "pay.form.each_one": "{each} from {count} person", // en
+  "pay.form.each_one": "{each} személyenként, {count} személytől",
   "pay.form.each_other": "{each} személyenként, {count} személytől",
   "pay.form.eachWithYou_one": "{each} fejenként, {count} részre osztva Önnel együtt",
   "pay.form.eachWithYou_other": "{each} fejenként, {count} részre osztva Önnel együtt",
@@ -692,7 +711,7 @@ export const hu: Translation<typeof en> = {
   "wallpaper.custom.brightness": "Fényerő",
   "wallpaper.custom.swatch": "{n}. szín",
   "wallpaper.live": "Élő",
-  "wallpaper.aurora": "Aurora", // en
+  "wallpaper.aurora": "Sarki fény",
   "wallpaper.tide": "Dagály",
   "wallpaper.glow": "Izzás",
   "wallpaper.select": "Kiválasztás",
@@ -707,7 +726,24 @@ export const hu: Translation<typeof en> = {
   "pdf.share": "Megosztás",
   "pdf.zoomIn": "Nagyítás",
   "pdf.zoomOut": "Kicsinyítés",
+  "pdf.copyText": "Szöveg másolása",
+  "pdf.textCopied": "Szöveg másolva",
+  "pdf.copyFailed": "A szöveg másolása nem sikerült",
   "pdf.label": "{name}, PDF", // en
+  "pdf.find.open": "Keresés a dokumentumban",
+  "pdf.find.label": "Keresés a dokumentumban",
+  "pdf.find.placeholder": "Keresés a dokumentumban",
+  "pdf.find.close": "Keresés bezárása",
+  "pdf.find.next": "Következő találat",
+  "pdf.find.previous": "Előző találat",
+  "pdf.find.count": "{n} / {count}",
+  "pdf.find.countMore": "{n} / {count}+",
+  "pdf.find.none": "Nincs találat",
+  "pdf.find.searching": "Keresés…",
+  "pdf.pages.show": "Oldalak",
+  "pdf.pages.page": "{n}. oldal",
+  "pdf.pages.hits_one": "{n}. oldal, {count} találat",
+  "pdf.pages.hits_other": "{n}. oldal, {count} találat",
   "doc.viewerLabel": "{name}", // en
   "doc.noPreview": "A Parley nem tudja megjeleníteni ezt a fájltípust. Nyissa meg másik alkalmazásban, vagy mentse el.",
   "doc.openElsewhere": "Megnyitás másik alkalmazásban",
@@ -715,8 +751,17 @@ export const hu: Translation<typeof en> = {
   "doc.cutShort": "Egy hosszú fájl elejét látja. Mentse el, hogy az egészet megnézhesse.",
   "pinSheet.always": "Amíg fel nem oldom a rögzítést",
   "pinned.noEnd": "Amíg valaki fel nem oldja a rögzítést",
-  "pinNotice": "{name} pinned a message", // en
-  "pinNoticeYou": "You pinned a message", // en
+  "linkCheck.title": "Előbb ellenőrizze ezt a hivatkozást",
+  "linkCheck.lookalike": "A(z) {brand} nevét használja, de a(z) {host} címre mutat, ami nem a(z) {brand} webhelye. A csalárd hivatkozások gyakran egy bank vagy egy alkalmazás nevét kölcsönzik.",
+  "linkCheck.letters": "A címe más ábécé olyan betűit használja, amelyek hasonlítanak a mieinkre. Gyakori trükk, hogy egy ismert webhelynek adja ki magát.",
+  "linkCheck.number": "Webhelynév helyett puszta számra mutat, amit a valódi bankok és boltok nem használnak.",
+  "linkCheck.short": "Rövidített hivatkozás, ezért nem látható, hová vezet, amíg meg nem nyílik.",
+  "linkCheck.app": "Alkalmazásfájlt tölt le. Egy üzenetből érkező alkalmazás átveheti az uralmat a telefonja felett.",
+  "linkCheck.note": "A Parley a telefonján ellenőrzi a hivatkozásokat. A hivatkozásról semmit nem küldtünk el sehová.",
+  "linkCheck.open": "Megnyitás mégis",
+  "linkCheck.cancel": "Nem nyitom meg",
+  "pinNotice": "{name} rögzített egy üzenetet",
+  "pinNoticeYou": "Ön rögzített egy üzenetet",
   "poll.ends": "A szavazás lezárul",
   "poll.end.never": "Soha",
   "poll.end.hour": "1 óra múlva",
@@ -725,84 +770,39 @@ export const hu: Translation<typeof en> = {
   "poll.end.week": "7 nap múlva",
   "poll.endsAt": "{choice} · Lezárul: {when}",
   "poll.closed": "A szavazás lezárult",
-  "poll.closes": "Closes {when}", // en
-  "poll.quiz": "Quiz", // en
-  "poll.hiddenVoters": "Votes are anonymous", // en
-  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
-  "poll.viewResults": "View results", // en
-  "poll.addedBy": "added by {name}", // en
-  "poll.addYours": "Your option", // en
-  "poll.optionExists": "That option is already in the poll", // en
-  "poll.why": "Why:", // en
-  "poll.answerToSee": "Answer to see the results", // en
-  "poll.rightAnswer": "Right answer", // en
-  "poll.quizMode": "Quiz", // en
-  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
-  "poll.pickRight": "Mark {option} as the right answer", // en
-  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
-  "poll.explain": "Why it’s right (optional)", // en
-  "poll.hideVoters": "Hide who voted", // en
-  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
-  "poll.letAdd": "Let people add options", // en
+  "poll.closes": "Lezárul: {when}",
+  "poll.quiz": "Kvíz",
+  "poll.hiddenVoters": "A szavazatok névtelenek",
+  "poll.hiddenNote": "Ez a szavazás nem mutatja, ki szavazott, még a létrehozójának sem.",
+  "poll.viewResults": "Eredmények megtekintése",
+  "poll.addedBy": "hozzáadta: {name}",
+  "poll.addYours": "Az Ön lehetősége",
+  "poll.optionExists": "Ez a lehetőség már szerepel a szavazásban",
+  "poll.why": "Miért:",
+  "poll.answerToSee": "Válaszoljon az eredmények megtekintéséhez",
+  "poll.rightAnswer": "Helyes válasz",
+  "poll.quizMode": "Kvíz",
+  "poll.quizModeNote": "Jelölje meg a helyes választ. Az emberek a válaszadás után látják, és nem módosíthatják a válaszukat.",
+  "poll.pickRight": "{option} megjelölése helyes válaszként",
+  "poll.pickRightFirst": "Koppintson a helyes válasz melletti körre",
+  "poll.explain": "Miért helyes (nem kötelező)",
+  "poll.hideVoters": "A szavazók elrejtése",
+  "poll.hideVotersNote": "Mindenki látja, hányan szavaztak az egyes lehetőségekre, de azt nem, hogy kik.",
+  "poll.letAdd": "Mások is hozzáadhatnak lehetőségeket",
   "keyChanged": "{name} biztonsági száma megváltozott. Koppintson az ellenőrzéshez.",
-  "pdf.copyText": "Copy text", // en
-  "pdf.textCopied": "Text copied", // en
-  "pdf.copyFailed": "Couldn’t copy the text", // en
-  "pdf.find.open": "Find in document", // en
-  "pdf.find.label": "Find in document", // en
-  "pdf.find.placeholder": "Find in document", // en
-  "pdf.find.close": "Close find", // en
-  "pdf.find.next": "Next match", // en
-  "pdf.find.previous": "Previous match", // en
-  "pdf.find.count": "{n} of {count}", // en
-  "pdf.find.countMore": "{n} of {count}+", // en
-  "pdf.find.none": "No matches", // en
-  "pdf.find.searching": "Searching…", // en
-  "pdf.pages.show": "Pages", // en
-  "pdf.pages.page": "Page {n}", // en
-  "pdf.pages.hits_one": "Page {n}, {count} match", // en
-  "pdf.pages.hits_other": "Page {n}, {count} matches", // en
-  "linkCheck.title": "Check this link first", // en
-  "linkCheck.lookalike": "It uses {brand}’s name, but it goes to {host}, which isn’t a {brand} website. Scam links often borrow a bank’s or an app’s name.", // en
-  "linkCheck.letters": "Its address uses letters from another alphabet that look like ours. It’s a common trick to pass for a website you know.", // en
-  "linkCheck.number": "It goes to a bare number instead of a website’s name, which real banks and shops don’t use.", // en
-  "linkCheck.short": "It’s a shortened link, so you can’t see where it goes until it opens.", // en
-  "linkCheck.app": "It downloads an app file. An app from a message can take over your phone.", // en
-  "linkCheck.note": "Parley checks links on your phone. Nothing about this link was sent anywhere.", // en
-  "linkCheck.open": "Open anyway", // en
-  "linkCheck.cancel": "Don’t open", // en
-  "mention.tag_one": "Tag · {count} person", // en
-  "mention.tag_other": "Tag · {count} people", // en
-  "voice.transcribe": "Transcribe", // en
-  "voice.transcriptHere": "Transcript, written down on this device", // en
-  "voice.transcribing": "Writing it down…", // en
-  "voice.transcribingPercent": "Writing it down… {percent}", // en
-  "voice.gettingReady": "Getting {language} ready on this device…", // en
-  "voice.gettingReadyPhone": "Getting {language} ready on this phone…", // en
-  "voice.readyLater": "{language} is downloading to this phone. Try again in a little while.", // en
-  "voice.cantPhone": "This phone can’t write down voice messages yet", // en
-  "voice.cantBrowser": "This browser can’t write down voice messages yet", // en
-  "voice.cantLanguage": "This device can’t write down {language} yet", // en
-  "voice.cantLanguagePhone": "This phone can’t write down {language} yet", // en
-  "voice.noWords": "No words were heard in this voice message.", // en
-  "voice.tooLong": "This voice message is too long to write down on this phone.", // en
-  "voice.needsMicrophone": "Android lets Parley write down voice messages only with the microphone permission.", // en
-  "voice.transcribeFailed": "This voice message couldn’t be written down. Try again in a moment.", // en
-  "forward.viralOff": "In this group, only admins can share messages forwarded many times", // en
-  "forward.viralOffShort": "Only admins can share this here", // en
-  "preview.product": "Item", // en
-  "preview.productNamed": "Item · {name}", // en
+  "preview.product": "Termék",
+  "preview.productNamed": "Termék · {name}",
   "business.headerLine": "{category} · {seen}", // en
-  "business.greetingNote": "From {name}’s business profile, shown by your app. It isn’t a message, so nothing in your chat changes.", // en
-  "business.awayTitle": "{name} is away", // en
-  "business.awayHide": "Hide", // en
-  "business.asking": "Asking about", // en
-  "business.product.view": "View", // en
-  "business.quick.list": "Quick replies", // en
-  "business.quick.manage": "Manage", // en
-  "business.attach": "Catalogue", // en
-  "business.sendTitle": "Send an item", // en
-  "business.sendEmpty": "Your catalogue is empty. Add items in Settings, under Business tools.", // en
-  "business.sendOpen": "Open Business tools", // en
-  "business.sendFailed": "Your catalogue didn’t load. Try again.", // en
+  "business.greetingNote": "{name} üzleti profiljából, az Ön alkalmazása jeleníti meg. Nem üzenet, ezért a csevegésben semmi nem változik.",
+  "business.awayTitle": "{name} most nincs jelen",
+  "business.awayHide": "Elrejtés",
+  "business.asking": "Ezzel kapcsolatban kérdez",
+  "business.product.view": "Megtekintés",
+  "business.quick.list": "Gyors válaszok",
+  "business.quick.manage": "Kezelés",
+  "business.attach": "Katalógus",
+  "business.sendTitle": "Termék küldése",
+  "business.sendEmpty": "A katalógusa üres. Termékeket a Beállítások → Üzleti eszközök részen adhat hozzá.",
+  "business.sendOpen": "Üzleti eszközök megnyitása",
+  "business.sendFailed": "A katalógus nem töltődött be. Próbálja újra.",
 };

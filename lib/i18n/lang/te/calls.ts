@@ -172,7 +172,7 @@ export const te: Translation<typeof en> = {
   "ongoing.join": "చేరండి",
   "ongoing.joinName": "{name} కాల్‌లో చేరండి",
   "footer.encrypted": "మీ వ్యక్తిగత కాల్స్ ఎండ్-టు-ఎండ్ ఎన్‌క్రిప్ట్ చేయబడ్డాయి",
-  "log.repeat": "({count})",
+  "log.repeat": "({count})", // en
   "lobby.askToJoin": "చేరడానికి అడగండి",
   "lobby.needsApproval": "మీరు చేరడానికి అడిగిన తర్వాత {name} మిమ్మల్ని లోపలికి అనుమతిస్తారు.",
   "waitRoom.waiting": "{name} మిమ్మల్ని లోపలికి అనుమతించడం కోసం వేచి ఉంది",
@@ -329,7 +329,7 @@ export const te: Translation<typeof en> = {
   "link.detailInCall_other": "ఇప్పుడు కాల్‌లో {count} మంది",
   "link.detailWorks": "{time} వరకు పనిచేస్తుంది",
   "link.detailWorksTomorrow": "రేపటి వరకు పనిచేస్తుంది, {time}",
-  "link.entryMine": "{kind} · {detail}",
+  "link.entryMine": "{kind} · {detail}", // en
   "link.entryFrom": "{detail} · {name} నుండి",
   "link.labelMine": "కాల్ లింక్, {detail}",
   "link.labelFrom": "{name} నుండి కాల్ లింక్, {detail}",
@@ -517,7 +517,7 @@ export const te: Translation<typeof en> = {
   "callback.setFor": "{when}కి రిమైండర్ సెట్ అయింది",
   "callback.bubble": "రిమైండర్ · {when}",
   "callback.tomorrowAt": "రేపు, {time}",
-  "callback.dayAt": "{day}, {time}",
+  "callback.dayAt": "{day}, {time}", // en
   "callback.badTime": "ఇప్పటి నుండి ఒక నిమిషం నుండి 30 రోజుల లోపు సమయం ఎంచుకోండి.",
   "callback.remove": "రిమైండర్‌ను తీసేయండి",
   "callback.removed": "రిమైండర్ తీసేయబడింది",

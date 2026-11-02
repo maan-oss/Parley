@@ -159,24 +159,24 @@ export const kn: Translation<typeof en> = {
   "event.remind.formHint": "“ಹೋಗುತ್ತಿದ್ದೇನೆ” ಎಂದು ಉತ್ತರಿಸಿದ ಎಲ್ಲರಿಗೂ ಆಗ ನೆನಪಿಸಲಾಗುತ್ತದೆ. ಪ್ರತಿಯೊಬ್ಬರೂ ತಮ್ಮದನ್ನು ಬದಲಿಸಬಹುದು.",
   "event.withGuests_one": "{name} +{count}", // en
   "event.withGuests_other": "{name} +{count}", // en
-  "event.repeat.weekly": "Every week", // en
-  "event.repeat.monthly": "Every month", // en
-  "event.repeat.none": "Doesn’t repeat", // en
-  "event.repeat.label": "Repeats", // en
-  "event.theirTime": "{time} in {place}, {name}’s time", // en
-  "event.yourZoneTime": "{time} in {place}, where you made it", // en
-  "event.guests_one": "Bringing {count} guest", // en
-  "event.guests_other": "Bringing {count} guests", // en
-  "event.guestLess": "One guest fewer", // en
-  "event.guestMore": "One more guest", // en
-  "event.joinCall": "Join call", // en
-  "event.details": "What’s it about? (optional)", // en
-  "event.ends": "Ends", // en
-  "event.endsBefore": "It has to end after it starts.", // en
-  "event.allowGuests": "Guests can bring someone", // en
-  "event.callLink": "Add a call link", // en
-  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
-  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.repeat.weekly": "ಪ್ರತಿ ವಾರ",
+  "event.repeat.monthly": "ಪ್ರತಿ ತಿಂಗಳು",
+  "event.repeat.none": "ಪುನರಾವರ್ತನೆ ಇಲ್ಲ",
+  "event.repeat.label": "ಪುನರಾವರ್ತನೆ",
+  "event.theirTime": "{place} ನಲ್ಲಿ {time}, {name} ಅವರ ಸಮಯ",
+  "event.yourZoneTime": "{place} ನಲ್ಲಿ {time}, ನೀವು ಇದನ್ನು ರಚಿಸಿದ ಸ್ಥಳದ ಸಮಯ",
+  "event.guests_one": "{count} ಅತಿಥಿಯೊಂದಿಗೆ ಬರುತ್ತಿದ್ದೇನೆ",
+  "event.guests_other": "{count} ಅತಿಥಿಗಳೊಂದಿಗೆ ಬರುತ್ತಿದ್ದೇನೆ",
+  "event.guestLess": "ಒಬ್ಬ ಅತಿಥಿಯನ್ನು ಕಡಿಮೆ ಮಾಡಿ",
+  "event.guestMore": "ಇನ್ನೊಬ್ಬ ಅತಿಥಿಯನ್ನು ಸೇರಿಸಿ",
+  "event.joinCall": "ಕರೆಗೆ ಸೇರಿ",
+  "event.details": "ಇದು ಯಾವುದರ ಬಗ್ಗೆ? (ಐಚ್ಛಿಕ)",
+  "event.ends": "ಮುಕ್ತಾಯ",
+  "event.endsBefore": "ಮುಕ್ತಾಯವು ಪ್ರಾರಂಭದ ನಂತರ ಇರಬೇಕು.",
+  "event.allowGuests": "ಅತಿಥಿಗಳು ಇನ್ನೊಬ್ಬರನ್ನು ಕರೆತರಬಹುದು",
+  "event.callLink": "ಕರೆ ಲಿಂಕ್ ಸೇರಿಸಿ",
+  "event.callLinkNote": "ಕಾರ್ಯಕ್ರಮದಿಂದಲೇ ಅದಕ್ಕಾಗಿ Parley ವೀಡಿಯೊ ಕರೆಗೆ ಜನರು ಸೇರಬಹುದು.",
+  "event.callLinkFailed": "ಕರೆ ಲಿಂಕ್ ರಚಿಸಲಾಗಲಿಲ್ಲ. ಕಾರ್ಯಕ್ರಮ ಕಳುಹಿಸಲಾಗಿಲ್ಲ.",
   "event.calendar.action": "ಕ್ಯಾಲೆಂಡರ್‌ಗೆ ಸೇರಿಸಿ",
   "event.calendar.title": "ಕ್ಯಾಲೆಂಡರ್‌ಗೆ ಸೇರಿಸಿ",
   "event.calendar.google": "Google ಕ್ಯಾಲೆಂಡರ್",
@@ -222,6 +222,21 @@ export const kn: Translation<typeof en> = {
   "voice.pause": "ಧ್ವನಿ ಸಂದೇಶ ವಿರಾಮಗೊಳಿಸಿ",
   "voice.yours": "ನಿಮ್ಮ ಧ್ವನಿ ಸಂದೇಶ",
   "voice.transcript": "ಪ್ರತಿಲೇಖನ",
+  "voice.transcribe": "ಪಠ್ಯಕ್ಕೆ ಬದಲಿಸಿ",
+  "voice.transcriptHere": "ಪ್ರತಿಲೇಖನ, ಈ ಸಾಧನದಲ್ಲೇ ಪಠ್ಯವಾಗಿ ಬದಲಿಸಲಾಗಿದೆ",
+  "voice.transcribing": "ಪಠ್ಯವಾಗಿ ಬದಲಿಸಲಾಗುತ್ತಿದೆ…",
+  "voice.transcribingPercent": "ಪಠ್ಯವಾಗಿ ಬದಲಿಸಲಾಗುತ್ತಿದೆ… {percent}",
+  "voice.gettingReady": "ಈ ಸಾಧನದಲ್ಲಿ {language} ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ…",
+  "voice.gettingReadyPhone": "ಈ ಫೋನ್‌ನಲ್ಲಿ {language} ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ…",
+  "voice.readyLater": "{language} ಈ ಫೋನ್‌ಗೆ ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ. ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+  "voice.cantPhone": "ಈ ಫೋನ್‌ಗೆ ಇನ್ನೂ ಧ್ವನಿ ಸಂದೇಶಗಳನ್ನು ಪಠ್ಯವಾಗಿ ಬದಲಿಸಲು ಆಗುವುದಿಲ್ಲ",
+  "voice.cantBrowser": "ಈ ಬ್ರೌಸರ್‌ಗೆ ಇನ್ನೂ ಧ್ವನಿ ಸಂದೇಶಗಳನ್ನು ಪಠ್ಯವಾಗಿ ಬದಲಿಸಲು ಆಗುವುದಿಲ್ಲ",
+  "voice.cantLanguage": "ಈ ಸಾಧನಕ್ಕೆ ಇನ್ನೂ {language} ಅನ್ನು ಪಠ್ಯವಾಗಿ ಬದಲಿಸಲು ಆಗುವುದಿಲ್ಲ",
+  "voice.cantLanguagePhone": "ಈ ಫೋನ್‌ಗೆ ಇನ್ನೂ {language} ಅನ್ನು ಪಠ್ಯವಾಗಿ ಬದಲಿಸಲು ಆಗುವುದಿಲ್ಲ",
+  "voice.noWords": "ಈ ಧ್ವನಿ ಸಂದೇಶದಲ್ಲಿ ಯಾವುದೇ ಮಾತು ಕೇಳಿಸಲಿಲ್ಲ.",
+  "voice.tooLong": "ಈ ಧ್ವನಿ ಸಂದೇಶ ಈ ಫೋನ್‌ನಲ್ಲಿ ಪಠ್ಯವಾಗಿ ಬದಲಿಸಲು ತುಂಬಾ ಉದ್ದವಾಗಿದೆ.",
+  "voice.needsMicrophone": "ಮೈಕ್ರೋಫೋನ್ ಅನುಮತಿ ಇದ್ದರೆ ಮಾತ್ರ Parley ಧ್ವನಿ ಸಂದೇಶಗಳನ್ನು ಪಠ್ಯವಾಗಿ ಬದಲಿಸಲು Android ಅನುಮತಿಸುತ್ತದೆ.",
+  "voice.transcribeFailed": "ಈ ಧ್ವನಿ ಸಂದೇಶವನ್ನು ಪಠ್ಯವಾಗಿ ಬದಲಿಸಲಾಗಲಿಲ್ಲ. ಸ್ವಲ್ಪ ಹೊತ್ತಿನಲ್ಲಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
   "voice.theirs": "ಒಂದು ಧ್ವನಿ ಸಂದೇಶ",
   "voice.record": "ಧ್ವನಿ ಸಂದೇಶ ರೆಕಾರ್ಡ್ ಮಾಡಿ",
   "voice.recording": "ರೆಕಾರ್ಡ್ ಆಗುತ್ತಿದೆ…",
@@ -261,6 +276,8 @@ export const kn: Translation<typeof en> = {
   "videoNote.theirs": "ಒಂದು ವೀಡಿಯೊ ಸಂದೇಶ",
   "mention.message": "ಸಂದೇಶ {name}",
   "mention.everyone": "ಈ ಗುಂಪಿನಲ್ಲಿರುವ ಪ್ರತಿಯೊಬ್ಬರು",
+  "mention.tag_one": "ಟ್ಯಾಗ್ · {count} ವ್ಯಕ್ತಿ",
+  "mention.tag_other": "ಟ್ಯಾಗ್ · {count} ಜನ",
   "mention.list": "ಒಬ್ಬರನ್ನು ಉಲ್ಲೇಖಿಸಿ",
   "composer.placeholder": "ಸಂದೇಶ",
   "composer.editPlaceholder": "ಸಂದೇಶ ಸಂಪಾದಿಸಿ",
@@ -464,6 +481,8 @@ export const kn: Translation<typeof en> = {
   "forward.manyNote": "ಹಲವು ಬಾರಿ ಫಾರ್ವರ್ಡ್ ಮಾಡಲಾಗಿದೆ. ವದಂತಿಗಳನ್ನು ನಿಧಾನಗೊಳಿಸಲು, ಇದನ್ನು ಒಮ್ಮೆಗೆ ಒಂದು ಚಾಟ್‌ಗೆ ಮಾತ್ರ ಕಳುಹಿಸಬಹುದು.",
   "forward.limitChats": "ಒಮ್ಮೆಗೆ ಗರಿಷ್ಠ {count} ಚಾಟ್‌ಗಳಿಗೆ ಫಾರ್ವರ್ಡ್ ಮಾಡಬಹುದು",
   "forward.limitGroups": "ಫಾರ್ವರ್ಡ್ ಮಾಡಿದ ಸಂದೇಶವನ್ನು ಒಮ್ಮೆಗೆ ಒಂದು ಗುಂಪಿಗೆ ಮಾತ್ರ ಕಳುಹಿಸಬಹುದು",
+  "forward.viralOff": "ಈ ಗುಂಪಿನಲ್ಲಿ, ಹಲವು ಬಾರಿ ಫಾರ್ವರ್ಡ್ ಮಾಡಿದ ಸಂದೇಶಗಳನ್ನು ನಿರ್ವಾಹಕರು ಮಾತ್ರ ಹಂಚಿಕೊಳ್ಳಬಹುದು",
+  "forward.viralOffShort": "ಇದನ್ನು ಇಲ್ಲಿ ನಿರ್ವಾಹಕರು ಮಾತ್ರ ಹಂಚಿಕೊಳ್ಳಬಹುದು",
   "forward.noMatch": "“{query}” ಗೆ ಯಾವುದೇ ಚಾಟ್ ಹೊಂದುತ್ತಿಲ್ಲ",
   "forward.noChats": "ಫಾರ್ವರ್ಡ್ ಮಾಡಲು ಇನ್ನೂ ಯಾವುದೇ ಚಾಟ್‌ಗಳಿಲ್ಲ",
   "forward.doneChats_one": "{count} ಚಾಟ್‌ಗೆ ಫಾರ್ವರ್ಡ್ ಮಾಡಲಾಗಿದೆ",
@@ -572,7 +591,7 @@ export const kn: Translation<typeof en> = {
   "pay.form.total": "ಒಟ್ಟು",
   "pay.form.amount": "ಮೊತ್ತ",
   "pay.form.limit": "ಪ್ರತಿ ಪಾವತಿಗೆ ಗರಿಷ್ಠ {max}",
-  "pay.form.each_one": "{each} from {count} person", // en
+  "pay.form.each_one": "{count} ವ್ಯಕ್ತಿಯಿಂದ {each}",
   "pay.form.each_other": "{count} ಜನರಿಂದ ತಲಾ {each}",
   "pay.form.eachWithYou_one": "ತಲಾ {each}, ನಿಮ್ಮೊಂದಿಗೆ {count} ಭಾಗವಾಗಿ ಹಂಚಲಾಗಿದೆ",
   "pay.form.eachWithYou_other": "ತಲಾ {each}, ನಿಮ್ಮೊಂದಿಗೆ {count} ಭಾಗಗಳಾಗಿ ಹಂಚಲಾಗಿದೆ",
@@ -707,7 +726,24 @@ export const kn: Translation<typeof en> = {
   "pdf.share": "ಹಂಚಿಕೊಳ್ಳಿ",
   "pdf.zoomIn": "ಹತ್ತಿರ ಮಾಡಿ",
   "pdf.zoomOut": "ದೂರ ಮಾಡಿ",
+  "pdf.copyText": "ಪಠ್ಯ ನಕಲಿಸಿ",
+  "pdf.textCopied": "ಪಠ್ಯ ನಕಲಿಸಲಾಗಿದೆ",
+  "pdf.copyFailed": "ಪಠ್ಯವನ್ನು ನಕಲಿಸಲಾಗಲಿಲ್ಲ",
   "pdf.label": "{name}, PDF", // en
+  "pdf.find.open": "ದಾಖಲೆಯಲ್ಲಿ ಹುಡುಕಿ",
+  "pdf.find.label": "ದಾಖಲೆಯಲ್ಲಿ ಹುಡುಕಿ",
+  "pdf.find.placeholder": "ದಾಖಲೆಯಲ್ಲಿ ಹುಡುಕಿ",
+  "pdf.find.close": "ಹುಡುಕಾಟ ಮುಚ್ಚಿ",
+  "pdf.find.next": "ಮುಂದಿನ ಹೊಂದಾಣಿಕೆ",
+  "pdf.find.previous": "ಹಿಂದಿನ ಹೊಂದಾಣಿಕೆ",
+  "pdf.find.count": "{n} / {count}",
+  "pdf.find.countMore": "{n} / {count}+",
+  "pdf.find.none": "ಯಾವುದೇ ಹೊಂದಾಣಿಕೆ ಇಲ್ಲ",
+  "pdf.find.searching": "ಹುಡುಕಲಾಗುತ್ತಿದೆ…",
+  "pdf.pages.show": "ಪುಟಗಳು",
+  "pdf.pages.page": "ಪುಟ {n}",
+  "pdf.pages.hits_one": "ಪುಟ {n}, {count} ಹೊಂದಾಣಿಕೆ",
+  "pdf.pages.hits_other": "ಪುಟ {n}, {count} ಹೊಂದಾಣಿಕೆಗಳು",
   "doc.viewerLabel": "{name}", // en
   "doc.noPreview": "ಈ ರೀತಿಯ ಫೈಲ್ ಅನ್ನು Parley ತೋರಿಸಲಾಗದು. ಬೇರೆ ಆ್ಯಪ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ, ಅಥವಾ ಉಳಿಸಿ.",
   "doc.openElsewhere": "ಬೇರೆ ಆ್ಯಪ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ",
@@ -715,8 +751,17 @@ export const kn: Translation<typeof en> = {
   "doc.cutShort": "ಉದ್ದದ ಫೈಲ್‌ನ ಆರಂಭವನ್ನು ತೋರಿಸಲಾಗುತ್ತಿದೆ. ಎಲ್ಲವನ್ನೂ ನೋಡಲು ಉಳಿಸಿ.",
   "pinSheet.always": "ನಾನು ಅನ್‌ಪಿನ್ ಮಾಡುವವರೆಗೆ",
   "pinned.noEnd": "ಯಾರಾದರೂ ಅನ್‌ಪಿನ್ ಮಾಡುವವರೆಗೆ",
-  "pinNotice": "{name} pinned a message", // en
-  "pinNoticeYou": "You pinned a message", // en
+  "linkCheck.title": "ಮೊದಲು ಈ ಲಿಂಕ್ ಪರಿಶೀಲಿಸಿ",
+  "linkCheck.lookalike": "ಇದು {brand} ಹೆಸರನ್ನು ಬಳಸುತ್ತದೆ, ಆದರೆ {host} ಗೆ ಹೋಗುತ್ತದೆ, ಅದು {brand} ವೆಬ್‌ಸೈಟ್ ಅಲ್ಲ. ವಂಚನೆಯ ಲಿಂಕ್‌ಗಳು ಹೆಚ್ಚಾಗಿ ಬ್ಯಾಂಕ್ ಅಥವಾ ಆ್ಯಪ್‌ನ ಹೆಸರನ್ನು ಎರವಲು ಪಡೆಯುತ್ತವೆ.",
+  "linkCheck.letters": "ಇದರ ವಿಳಾಸ ನಮ್ಮ ಅಕ್ಷರಗಳಂತೆಯೇ ಕಾಣುವ ಬೇರೆ ಲಿಪಿಯ ಅಕ್ಷರಗಳನ್ನು ಬಳಸುತ್ತದೆ. ನಿಮಗೆ ಗೊತ್ತಿರುವ ವೆಬ್‌ಸೈಟ್‌ನಂತೆ ನಂಬಿಸಲು ಇದು ಸಾಮಾನ್ಯ ತಂತ್ರ.",
+  "linkCheck.number": "ಇದು ವೆಬ್‌ಸೈಟ್‌ನ ಹೆಸರಿನ ಬದಲು ಬರೀ ಸಂಖ್ಯೆಗೆ ಹೋಗುತ್ತದೆ; ನಿಜವಾದ ಬ್ಯಾಂಕ್‌ಗಳು ಮತ್ತು ಅಂಗಡಿಗಳು ಹೀಗೆ ಮಾಡುವುದಿಲ್ಲ.",
+  "linkCheck.short": "ಇದು ಸಂಕ್ಷಿಪ್ತಗೊಳಿಸಿದ ಲಿಂಕ್, ಆದ್ದರಿಂದ ತೆರೆಯುವವರೆಗೆ ಅದು ಎಲ್ಲಿಗೆ ಹೋಗುತ್ತದೆ ಎಂದು ನೋಡಲಾಗದು.",
+  "linkCheck.app": "ಇದು ಆ್ಯಪ್ ಫೈಲ್ ಅನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡುತ್ತದೆ. ಸಂದೇಶದಿಂದ ಬಂದ ಆ್ಯಪ್ ನಿಮ್ಮ ಫೋನ್ ಅನ್ನು ವಶಪಡಿಸಿಕೊಳ್ಳಬಹುದು.",
+  "linkCheck.note": "Parley ಲಿಂಕ್‌ಗಳನ್ನು ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲೇ ಪರಿಶೀಲಿಸುತ್ತದೆ. ಈ ಲಿಂಕ್ ಬಗ್ಗೆ ಏನನ್ನೂ ಎಲ್ಲಿಗೂ ಕಳುಹಿಸಲಾಗಿಲ್ಲ.",
+  "linkCheck.open": "ಹೇಗಾದರೂ ತೆರೆಯಿರಿ",
+  "linkCheck.cancel": "ತೆರೆಯಬೇಡಿ",
+  "pinNotice": "{name} ಒಂದು ಸಂದೇಶವನ್ನು ಪಿನ್ ಮಾಡಿದ್ದಾರೆ",
+  "pinNoticeYou": "ನೀವು ಒಂದು ಸಂದೇಶವನ್ನು ಪಿನ್ ಮಾಡಿದ್ದೀರಿ",
   "poll.ends": "ಮತದಾನ ಮುಚ್ಚುವುದು",
   "poll.end.never": "ಎಂದಿಗೂ ಇಲ್ಲ",
   "poll.end.hour": "1 ಗಂಟೆಯಲ್ಲಿ",
@@ -725,84 +770,39 @@ export const kn: Translation<typeof en> = {
   "poll.end.week": "7 ದಿನಗಳಲ್ಲಿ",
   "poll.endsAt": "{choice} · {when} ಮುಚ್ಚುತ್ತದೆ",
   "poll.closed": "ಮತದಾನ ಮುಗಿದಿದೆ",
-  "poll.closes": "Closes {when}", // en
-  "poll.quiz": "Quiz", // en
-  "poll.hiddenVoters": "Votes are anonymous", // en
-  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
-  "poll.viewResults": "View results", // en
-  "poll.addedBy": "added by {name}", // en
-  "poll.addYours": "Your option", // en
-  "poll.optionExists": "That option is already in the poll", // en
-  "poll.why": "Why:", // en
-  "poll.answerToSee": "Answer to see the results", // en
-  "poll.rightAnswer": "Right answer", // en
-  "poll.quizMode": "Quiz", // en
-  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
-  "poll.pickRight": "Mark {option} as the right answer", // en
-  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
-  "poll.explain": "Why it’s right (optional)", // en
-  "poll.hideVoters": "Hide who voted", // en
-  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
-  "poll.letAdd": "Let people add options", // en
+  "poll.closes": "{when} ಮುಚ್ಚುತ್ತದೆ",
+  "poll.quiz": "ರಸಪ್ರಶ್ನೆ",
+  "poll.hiddenVoters": "ಮತಗಳು ಅನಾಮಧೇಯ",
+  "poll.hiddenNote": "ಈ ಪೋಲ್ ಯಾರು ಮತ ಹಾಕಿದರು ಎಂದು ತೋರಿಸುವುದಿಲ್ಲ, ಇದನ್ನು ರಚಿಸಿದವರಿಗೂ ಸಹ.",
+  "poll.viewResults": "ಫಲಿತಾಂಶ ನೋಡಿ",
+  "poll.addedBy": "{name} ಸೇರಿಸಿದ್ದಾರೆ",
+  "poll.addYours": "ನಿಮ್ಮ ಆಯ್ಕೆ",
+  "poll.optionExists": "ಆ ಆಯ್ಕೆ ಈಗಾಗಲೇ ಪೋಲ್‌ನಲ್ಲಿದೆ",
+  "poll.why": "ಏಕೆ:",
+  "poll.answerToSee": "ಫಲಿತಾಂಶ ನೋಡಲು ಉತ್ತರಿಸಿ",
+  "poll.rightAnswer": "ಸರಿಯಾದ ಉತ್ತರ",
+  "poll.quizMode": "ರಸಪ್ರಶ್ನೆ",
+  "poll.quizModeNote": "ಸರಿಯಾದ ಉತ್ತರವನ್ನು ಆರಿಸಿ. ಉತ್ತರಿಸಿದ ನಂತರ ಜನರಿಗೆ ಅದು ಕಾಣಿಸುತ್ತದೆ, ಅವರು ತಮ್ಮ ಉತ್ತರ ಬದಲಿಸಲಾಗದು.",
+  "poll.pickRight": "{option} ಅನ್ನು ಸರಿಯಾದ ಉತ್ತರ ಎಂದು ಗುರುತಿಸಿ",
+  "poll.pickRightFirst": "ಸರಿಯಾದ ಉತ್ತರದ ಪಕ್ಕದ ವೃತ್ತವನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ",
+  "poll.explain": "ಇದು ಏಕೆ ಸರಿ (ಐಚ್ಛಿಕ)",
+  "poll.hideVoters": "ಯಾರು ಮತ ಹಾಕಿದರು ಎಂಬುದನ್ನು ಮರೆಮಾಡಿ",
+  "poll.hideVotersNote": "ಪ್ರತಿ ಆಯ್ಕೆಗೆ ಎಷ್ಟು ಜನ ಮತ ಹಾಕಿದರು ಎಂದು ಎಲ್ಲರಿಗೂ ಕಾಣಿಸುತ್ತದೆ, ಆದರೆ ಯಾರು ಎಂದು ಕಾಣಿಸುವುದಿಲ್ಲ.",
+  "poll.letAdd": "ಆಯ್ಕೆಗಳನ್ನು ಸೇರಿಸಲು ಜನರಿಗೆ ಅವಕಾಶ ನೀಡಿ",
   "keyChanged": "{name} ಅವರ ಸುರಕ್ಷತಾ ಸಂಖ್ಯೆ ಬದಲಾಗಿದೆ. ಪರಿಶೀಲಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ.",
-  "pdf.copyText": "Copy text", // en
-  "pdf.textCopied": "Text copied", // en
-  "pdf.copyFailed": "Couldn’t copy the text", // en
-  "pdf.find.open": "Find in document", // en
-  "pdf.find.label": "Find in document", // en
-  "pdf.find.placeholder": "Find in document", // en
-  "pdf.find.close": "Close find", // en
-  "pdf.find.next": "Next match", // en
-  "pdf.find.previous": "Previous match", // en
-  "pdf.find.count": "{n} of {count}", // en
-  "pdf.find.countMore": "{n} of {count}+", // en
-  "pdf.find.none": "No matches", // en
-  "pdf.find.searching": "Searching…", // en
-  "pdf.pages.show": "Pages", // en
-  "pdf.pages.page": "Page {n}", // en
-  "pdf.pages.hits_one": "Page {n}, {count} match", // en
-  "pdf.pages.hits_other": "Page {n}, {count} matches", // en
-  "linkCheck.title": "Check this link first", // en
-  "linkCheck.lookalike": "It uses {brand}’s name, but it goes to {host}, which isn’t a {brand} website. Scam links often borrow a bank’s or an app’s name.", // en
-  "linkCheck.letters": "Its address uses letters from another alphabet that look like ours. It’s a common trick to pass for a website you know.", // en
-  "linkCheck.number": "It goes to a bare number instead of a website’s name, which real banks and shops don’t use.", // en
-  "linkCheck.short": "It’s a shortened link, so you can’t see where it goes until it opens.", // en
-  "linkCheck.app": "It downloads an app file. An app from a message can take over your phone.", // en
-  "linkCheck.note": "Parley checks links on your phone. Nothing about this link was sent anywhere.", // en
-  "linkCheck.open": "Open anyway", // en
-  "linkCheck.cancel": "Don’t open", // en
-  "mention.tag_one": "Tag · {count} person", // en
-  "mention.tag_other": "Tag · {count} people", // en
-  "voice.transcribe": "Transcribe", // en
-  "voice.transcriptHere": "Transcript, written down on this device", // en
-  "voice.transcribing": "Writing it down…", // en
-  "voice.transcribingPercent": "Writing it down… {percent}", // en
-  "voice.gettingReady": "Getting {language} ready on this device…", // en
-  "voice.gettingReadyPhone": "Getting {language} ready on this phone…", // en
-  "voice.readyLater": "{language} is downloading to this phone. Try again in a little while.", // en
-  "voice.cantPhone": "This phone can’t write down voice messages yet", // en
-  "voice.cantBrowser": "This browser can’t write down voice messages yet", // en
-  "voice.cantLanguage": "This device can’t write down {language} yet", // en
-  "voice.cantLanguagePhone": "This phone can’t write down {language} yet", // en
-  "voice.noWords": "No words were heard in this voice message.", // en
-  "voice.tooLong": "This voice message is too long to write down on this phone.", // en
-  "voice.needsMicrophone": "Android lets Parley write down voice messages only with the microphone permission.", // en
-  "voice.transcribeFailed": "This voice message couldn’t be written down. Try again in a moment.", // en
-  "forward.viralOff": "In this group, only admins can share messages forwarded many times", // en
-  "forward.viralOffShort": "Only admins can share this here", // en
-  "preview.product": "Item", // en
-  "preview.productNamed": "Item · {name}", // en
+  "preview.product": "ಐಟಂ",
+  "preview.productNamed": "ಐಟಂ · {name}",
   "business.headerLine": "{category} · {seen}", // en
-  "business.greetingNote": "From {name}’s business profile, shown by your app. It isn’t a message, so nothing in your chat changes.", // en
-  "business.awayTitle": "{name} is away", // en
-  "business.awayHide": "Hide", // en
-  "business.asking": "Asking about", // en
-  "business.product.view": "View", // en
-  "business.quick.list": "Quick replies", // en
-  "business.quick.manage": "Manage", // en
-  "business.attach": "Catalogue", // en
-  "business.sendTitle": "Send an item", // en
-  "business.sendEmpty": "Your catalogue is empty. Add items in Settings, under Business tools.", // en
-  "business.sendOpen": "Open Business tools", // en
-  "business.sendFailed": "Your catalogue didn’t load. Try again.", // en
+  "business.greetingNote": "{name} ಅವರ ವ್ಯಾಪಾರ ಪ್ರೊಫೈಲ್‌ನಿಂದ, ನಿಮ್ಮ ಆ್ಯಪ್ ತೋರಿಸುತ್ತಿದೆ. ಇದು ಸಂದೇಶವಲ್ಲ, ಆದ್ದರಿಂದ ನಿಮ್ಮ ಚಾಟ್‌ನಲ್ಲಿ ಏನೂ ಬದಲಾಗುವುದಿಲ್ಲ.",
+  "business.awayTitle": "{name} ಈಗ ಲಭ್ಯವಿಲ್ಲ",
+  "business.awayHide": "ಮರೆಮಾಡಿ",
+  "business.asking": "ಇದರ ಬಗ್ಗೆ ಕೇಳುತ್ತಿದ್ದಾರೆ",
+  "business.product.view": "ವೀಕ್ಷಿಸಿ",
+  "business.quick.list": "ತ್ವರಿತ ಪ್ರತ್ಯುತ್ತರಗಳು",
+  "business.quick.manage": "ನಿರ್ವಹಿಸಿ",
+  "business.attach": "ಕ್ಯಾಟಲಾಗ್",
+  "business.sendTitle": "ಒಂದು ಐಟಂ ಕಳುಹಿಸಿ",
+  "business.sendEmpty": "ನಿಮ್ಮ ಕ್ಯಾಟಲಾಗ್ ಖಾಲಿಯಾಗಿದೆ. ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ವ್ಯಾಪಾರ ಸಾಧನಗಳ ಅಡಿಯಲ್ಲಿ ಐಟಂಗಳನ್ನು ಸೇರಿಸಿ.",
+  "business.sendOpen": "ವ್ಯಾಪಾರ ಸಾಧನಗಳನ್ನು ತೆರೆಯಿರಿ",
+  "business.sendFailed": "ನಿಮ್ಮ ಕ್ಯಾಟಲಾಗ್ ಲೋಡ್ ಆಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
 };

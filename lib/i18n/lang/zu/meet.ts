@@ -127,7 +127,7 @@ export const zu: Translation<typeof en> = {
   "reason.nearbyUnder": "Ngaphansi kwe-1 km kusuka kuwe",
   "reason.language": "Ukhuluma {languages}",
   "reason.interest": "Uthanda {interests}",
-  "reason.mutual_one": "{count} friend in common", // en
+  "reason.mutual_one": "Umngane o-{count} ofanayo",
   "reason.mutual_other": "Abangane aba-{count} abafanayo",
   "sayHi.title": "Sawubona no-{name}",
   "sayHi.text": "Engeza inothi elifushane uma uthanda. U-{name} angavuma noma enqabe. Uma ethi cha, akekho omunye oyoxwayiswa, futhi ungacela futhi ngemva kwezinsuku ezingu-{days}.",
@@ -170,15 +170,15 @@ export const zu: Translation<typeof en> = {
   "translate.same": "Lo mlayezo usuvele ungolimi {language}.",
   "translate.autoTitle": "Humusha imilayezo emisha",
   "translate.autoText": "Imilayezo evela kwabanye kule ngxoxo ivela ngolimi {language} njengoba iza. Ubona wena kuphela ukuhunyushwa.",
-  "translate.labelPhone": "Translated to {language} on this phone", // en
-  "translate.labelDevice": "Translated to {language} on this device", // en
-  "translate.labelServer": "Translated to {language} by Parley’s server", // en
-  "translate.downloading": "Getting {language} ready on this device…", // en
-  "translate.downloadingPercent": "Getting {language} ready on this device… {percent}", // en
-  "translate.downloadingPhone": "Getting {language} ready on this phone…", // en
-  "translate.tapToStart": "Translate to {language} on this device", // en
-  "translate.serverTitle": "Translate with Parley’s server?", // en
-  "translate.serverBody": "The message’s words leave this device for translating, and aren’t kept.", // en
-  "translate.serverBodyPhone": "The message’s words leave your phone for translating, and aren’t kept.", // en
-  "translate.notNow": "Not now", // en
+  "translate.labelPhone": "Kuhunyushwe kulimi {language} kule foni",
+  "translate.labelDevice": "Kuhunyushwe kulimi {language} kule divayisi",
+  "translate.labelServer": "Kuhunyushwe kulimi {language} yiseva ye-Parley",
+  "translate.downloading": "Kulungiselelwa ulimi {language} kule divayisi…",
+  "translate.downloadingPercent": "Kulungiselelwa ulimi {language} kule divayisi… {percent}",
+  "translate.downloadingPhone": "Kulungiselelwa ulimi {language} kule foni…",
+  "translate.tapToStart": "Humushela kulimi {language} kule divayisi",
+  "translate.serverTitle": "Humusha ngeseva ye-Parley?",
+  "translate.serverBody": "Amagama omlayezo ayasuka kule divayisi ukuze ahunyushwe, futhi awagcinwa.",
+  "translate.serverBodyPhone": "Amagama omlayezo ayasuka efonini yakho ukuze ahunyushwe, futhi awagcinwa.",
+  "translate.notNow": "Hhayi manje",
 };

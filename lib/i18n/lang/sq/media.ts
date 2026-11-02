@@ -19,6 +19,7 @@ export const sq: Translation<typeof en> = {
   "playVideo": "Luaj videon",
   "videoLength": "Video · {length}", // en
   "tapToLoad": "Prek për ngarkim",
+  "notContact": "Nuk është një nga kontaktet tuaja",
   "loadPhoto": "Ngarko foton",
   "loadPhotos_one": "Ngarko {count} foto",
   "loadPhotos_other": "Ngarko {count} foto",
@@ -55,7 +56,7 @@ export const sq: Translation<typeof en> = {
   "editor.draw": "Vizato",
   "editor.tools": "Mjetet e vizatimit",
   "editor.tool.pen": "Laps",
-  "editor.tool.marker": "Marker", // en
+  "editor.tool.marker": "Markues",
   "editor.tool.highlighter": "Theksues",
   "editor.tool.ruler": "Vizore (vijë e drejtë)",
   "editor.tool.eraser": "Gomë",
@@ -328,8 +329,7 @@ export const sq: Translation<typeof en> = {
   "scan.filter.color": "Me ngjyra",
   "scan.filter.gray": "Gri",
   "scan.send": "Dërgo",
+  "scan.reading": "Duke lexuar tekstin…",
+  "scan.skipReading": "Kapërce leximin e tekstit",
   "viewer.playMotion": "Luaj lëvizjen",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

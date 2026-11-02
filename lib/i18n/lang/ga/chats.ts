@@ -94,13 +94,13 @@ export const ga: Translation<typeof en> = {
   "favorites.rowTitle": "Ceanán",
   "favorites.rowHint": "Taispeántar i measc na gceanán",
   "folders.new": "Fillteán nua",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
+  "folders.auto": "Cuir leis go huathoibríoch",
+  "folders.leaveOut": "Fág ar lár",
+  "folders.rule.groups": "Gach grúpa",
+  "folders.rule.direct": "Gach comhrá duine le duine",
+  "folders.rule.unread": "Gach comhrá gan léamh",
+  "folders.rule.excludeMuted": "Comhráite ciúnaithe",
+  "folders.rule.excludeRead": "Comhráite atá léite agat",
   "folders.edit": "Cuir an fillteán in eagar",
   "folders.name": "Ainm an fhillteáin",
   "folders.chats": "Comhráite sa fhillteán seo",
@@ -373,11 +373,11 @@ export const ga: Translation<typeof en> = {
   "select.unfavourited_few": "Baineadh {count} chomhrá de na ceanáin",
   "select.unfavourited_many": "Baineadh {count} gcomhrá de na ceanáin",
   "alert.reacted": "Rinne frithghníomh ar do theachtaireacht",
-  "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.on": "Lipéid: {names}",
+  "labels.menu": "Lipéadaigh an comhrá",
+  "labels.sheetTitle": "Lipéadaigh an comhrá",
+  "labels.sheetHint": "Cuir tic leis na lipéid ar chóir a bheith ar an gcomhrá seo.",
+  "labels.none": "Níl aon lipéad agat go fóill. Cruthaigh ceann agus cuir ar an gcomhrá seo é.",
+  "labels.new": "Lipéad nua",
+  "labels.saved": "Lipéid sábháilte",
 };

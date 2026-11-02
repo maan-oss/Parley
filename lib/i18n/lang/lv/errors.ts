@@ -49,6 +49,8 @@ export const lv: Translation<typeof en> = {
   "meet.translateOff": "Šajā Parley serverī tulkošana nav iestatīta.",
   "meet.translateLimit": "Vienlaikus veikti pārāk daudzi tulkojumi. Uzgaidiet minūti un mēģiniet vēlreiz.",
   "meet.translateTooLong": "Šī ziņa ir pārāk gara, lai to tulkotu.",
+  "meet.translateUnknown": "Parley nevarēja noteikt, kādā valodā ir šī ziņa.",
+  "meet.translateNotHere": "Šī ierīce vēl nevar tulkot šīs ziņas valodu.",
   "network": "Radās kļūda. Pārbaudiet interneta savienojumu un mēģiniet vēlreiz.",
   "auth.nameMissing": "Ievadiet savu vārdu.",
   "auth.handleInvalid": "Lietotājvārdos izmantojami 3–24 burti, cipari, punkti vai pasvītras.",
@@ -65,6 +67,18 @@ export const lv: Translation<typeof en> = {
   "auth.recoveryMismatch": "Šis atkopšanas kods nesakrīt ar šo lietotājvārdu.",
   "auth.botCheck": "Nevarējām apstiprināt, ka esat cilvēks. Pabeidziet pārbaudi un mēģiniet vēlreiz.",
   "settings.languageUnavailable": "Šī valoda nav pieejama.",
+  "settings.setByParent": "Jūsu vecāks vai aizbildnis to iestatīja sadaļā „Ģimene“, tāpēc to šeit nevar mainīt.",
+  "family.meetOff": "Sadaļa „Satikt cilvēkus“ jūsu kontam ir izslēgta sadaļā „Ģimene“.",
+  "family.channelsOff": "Kanāli jūsu kontam ir izslēgti sadaļā „Ģimene“.",
+  "family.teenCantSupervise": "Uzraudzīts konts nevar uzraudzīt citu kontu.",
+  "family.codeWrong": "Šis kods nav pareizs, vai arī tā derīguma termiņš ir beidzies. Palūdziet jaunu.",
+  "family.ownCode": "Tas ir jūsu pašu kods. Ievadiet to sava pusaudža tālrunī.",
+  "family.alreadySupervised": "Jūsu konts jau ir ģimenē.",
+  "family.parentCantJoin": "Jūs uzraugāt kontu, tāpēc jūsu kontu nevar uzraudzīt.",
+  "family.tooManyTries": "Pārāk daudz mēģinājumu. Uzgaidiet 15 minūtes un mēģiniet vēlreiz.",
+  "family.gone": "Šī ģimenes saite ir mainījusies. Atveriet sadaļu „Ģimene“ vēlreiz, lai redzētu, kā tas tagad ir.",
+  "family.rulesUnavailable": "Šos iestatījumus neizdevās saglabāt. Mēģiniet vēlreiz.",
+  "family.askGone": "Uz šo pieprasījumu jau ir atbildēts, vai arī grupa vai persona, kas to iesniedza, vairs nav.",
   "chats.shortcutsFull": "Saīsnes ir pilnas. Vispirms noņemiet vienu (maks. {max}).",
   "pin.digits": "Izmantojiet 4 līdz 6 ciparus.",
   "pin.mismatch": "PIN kodi nesakrīt. Izvēlieties PIN kodu vēlreiz.",
@@ -171,6 +185,9 @@ export const lv: Translation<typeof en> = {
   "schedule.badTime": "Izvēlieties laiku, kas ir vismaz minūti no tagad un ne vairāk kā gada laikā.",
   "schedule.tooMany": "Jums ir pārāk daudz ieplānotu ziņu. Vispirms nosūtiet vai atceliet dažas.",
   "schedule.gone": "Šī ieplānotā ziņa jau ir nosūtīta vai atcelta.",
+  "schedule.statusBadTime": "Izvēlieties laiku, kas ir vismaz minūti no šī brīža un ne vēlāk kā pēc 30 dienām.",
+  "schedule.statusTooMany": "Jums ir pārāk daudz ieplānotu atjauninājumu. Vispirms kopīgojiet vai atceliet dažus.",
+  "schedule.statusGone": "Šis ieplānotais atjauninājums jau ir kopīgots vai atcelts.",
   "chats.notMember": "Jūs neesat šajā tērzēšanā.",
   "chats.blocked": "Jūs nevarat rakstīt šim kontaktam.",
   "chats.notInList": "Šī tērzēšana nav jūsu sarakstā.",
@@ -381,64 +398,47 @@ export const lv: Translation<typeof en> = {
   "channels.postNotFound": "Šī ieraksta vairs nav.",
   "e2e.directDevices": "Šim cilvēkam ir jauna ierīce, tāpēc ziņa netika nosūtīta. Mēģiniet to nosūtīt vēlreiz.",
   "channels.editWindowClosed": "Ierakstu var rediģēt 30 dienas pēc tā publicēšanas.",
-  "channels.cannotPost": "Only the owner and admins can post in this channel.", // en
-  "channels.ownerOnly": "Only the channel’s owner can do that.", // en
-  "channels.adminOnly": "Only the channel’s owner and admins can do that.", // en
-  "channels.notYourPost": "Admins can only change or delete their own posts.", // en
-  "channels.adminNotFollower": "Only people who follow the channel can be made admins.", // en
-  "channels.adminsFull": "A channel can have at most {max} admins.", // en
-  "channels.pollInvalid": "That poll couldn’t be read. Make it again.", // en
-  "channels.pollQuestionRequired": "Ask a question for the poll.", // en
-  "channels.pollQuestionTooLong": "A poll question can be at most {max} characters.", // en
-  "channels.pollOptionTooLong": "A poll option can be at most {max} characters.", // en
-  "channels.pollOptions": "A poll needs {min} to {max} different options.", // en
-  "channels.notPoll": "That post doesn’t have a poll.", // en
-  "channels.pollClosed": "Voting on this poll has closed.", // en
-  "channels.voteInvalid": "Pick one of the poll’s options.", // en
-  "channels.commentsOff": "Comments are turned off in this channel.", // en
-  "channels.commentRequired": "Write a comment first.", // en
-  "channels.commentTooLong": "A comment can be at most {max} characters.", // en
-  "channels.commentNotFound": "That comment isn’t here any more.", // en
-  "channels.notYourComment": "You can only delete your own comments.", // en
-  "channels.reportOwn": "You can’t report your own comment.", // en
-  "channels.scheduleBadTime": "Pick a time at least a minute from now, and within a year.", // en
-  "channels.scheduleTooMany": "This channel already has {max} scheduled posts. Post or cancel some first.", // en
-  "channels.scheduleGone": "That post has already gone out or been cancelled.", // en
-  "channels.authorCannotPost": "It wasn’t posted: whoever scheduled it is no longer an admin of this channel.", // en
-  "channels.scheduleFailed": "It couldn’t be posted. Change its time or post it now to try again.", // en
-  "settings.setByParent": "Your parent or carer set this in Family, so it can’t be changed here.", // en
-  "family.meetOff": "Meet people is turned off for your account in Family.", // en
-  "family.channelsOff": "Channels are turned off for your account in Family.", // en
-  "family.teenCantSupervise": "A supervised account can’t supervise another one.", // en
-  "family.codeWrong": "That code isn’t right, or it has run out. Ask for a new one.", // en
-  "family.ownCode": "That’s your own code. Enter it on your teen’s phone.", // en
-  "family.alreadySupervised": "Your account is already in a family.", // en
-  "family.parentCantJoin": "You supervise an account, so yours can’t be supervised as well.", // en
-  "family.tooManyTries": "Too many tries. Wait 15 minutes, then try again.", // en
-  "family.gone": "This family link has changed. Open Family again to see where it stands.", // en
-  "family.rulesUnavailable": "Those settings couldn’t be saved. Try again.", // en
-  "family.askGone": "This request was already answered, or the group or the person who asked is gone.", // en
-  "meet.translateUnknown": "Parley couldn’t tell which language this message is in.", // en
-  "meet.translateNotHere": "This device can’t translate this message’s language yet.", // en
-  "business.off": "Turn on Business tools first, in Settings.", // en
-  "business.categoryUnavailable": "Pick one of the categories in the list.", // en
-  "business.textTooLong": "That’s longer than this field allows ({max} characters).", // en
-  "business.websiteInvalid": "That web address doesn’t look right. Write it like shop.example.com.", // en
-  "business.emailInvalid": "That email address doesn’t look right.", // en
-  "business.hoursInvalid": "Those opening hours couldn’t be saved. Check each day’s times.", // en
-  "business.itemName": "Give the item a name.", // en
-  "business.itemsFull": "A catalogue can hold {max} items. Remove one to add another.", // en
-  "business.priceInvalid": "Write the price as a number, like 250 or 99.50.", // en
-  "business.currencyUnavailable": "Pick one of the currencies in the list.", // en
-  "business.photosTooMany": "An item can have up to {max} photos.", // en
-  "business.photoMissing": "A photo didn’t finish uploading. Add it again.", // en
-  "business.linkInvalid": "That link doesn’t look right. Write it like shop.example.com/item.", // en
-  "business.itemGone": "That item isn’t in the catalogue any more.", // en
-  "business.notBusiness": "This account doesn’t have a business profile.", // en
-  "business.labelsTooMany": "You can have up to {max} labels.", // en
-  "business.labelUnavailable": "That label couldn’t be saved. Check its name.", // en
-  "business.quickRepliesInvalid": "Those quick replies couldn’t be saved. Each needs a shortcut of its own and some words.", // en
-  "schedule.statusBadTime": "Pick a time at least a minute from now, and within 30 days.", // en
-  "schedule.statusTooMany": "You have too many scheduled updates. Share or cancel some first.", // en
-  "schedule.statusGone": "That scheduled update has already been shared or cancelled.", // en
+  "channels.cannotPost": "Šajā kanālā publicēt var tikai īpašnieks un administratori.",
+  "channels.ownerOnly": "To var izdarīt tikai kanāla īpašnieks.",
+  "channels.adminOnly": "To var izdarīt tikai kanāla īpašnieks un administratori.",
+  "channels.notYourPost": "Administratori var mainīt vai dzēst tikai savus ierakstus.",
+  "channels.adminNotFollower": "Par administratoriem var kļūt tikai cilvēki, kas seko kanālam.",
+  "channels.adminsFull": "Maksimālais administratoru skaits kanālā: {max}.",
+  "channels.pollInvalid": "Šo aptauju nevarēja nolasīt. Izveidojiet to vēlreiz.",
+  "channels.pollQuestionRequired": "Uzdodiet aptaujas jautājumu.",
+  "channels.pollQuestionTooLong": "Maksimālais rakstzīmju skaits aptaujas jautājumā: {max}.",
+  "channels.pollOptionTooLong": "Maksimālais rakstzīmju skaits aptaujas variantā: {max}.",
+  "channels.pollOptions": "Aptaujā jābūt no {min} līdz {max} dažādiem variantiem.",
+  "channels.notPoll": "Šajā ierakstā nav aptaujas.",
+  "channels.pollClosed": "Balsošana šajā aptaujā ir beigusies.",
+  "channels.voteInvalid": "Izvēlieties vienu no aptaujas variantiem.",
+  "channels.commentsOff": "Šajā kanālā komentāri ir izslēgti.",
+  "channels.commentRequired": "Vispirms uzrakstiet komentāru.",
+  "channels.commentTooLong": "Maksimālais rakstzīmju skaits komentārā: {max}.",
+  "channels.commentNotFound": "Šī komentāra vairs nav.",
+  "channels.notYourComment": "Jūs varat dzēst tikai savus komentārus.",
+  "channels.reportOwn": "Jūs nevarat ziņot par savu komentāru.",
+  "channels.scheduleBadTime": "Izvēlieties laiku, kas ir vismaz minūti no šī brīža un ne vēlāk kā pēc gada.",
+  "channels.scheduleTooMany": "Šajā kanālā jau ir sasniegts ieplānoto ierakstu maksimums ({max}). Vispirms publicējiet vai atceliet dažus.",
+  "channels.scheduleGone": "Šis ieraksts jau ir publicēts vai atcelts.",
+  "channels.authorCannotPost": "Tas netika publicēts: persona, kas to ieplānoja, vairs nav šī kanāla administrators.",
+  "channels.scheduleFailed": "To neizdevās publicēt. Nomainiet laiku vai publicējiet to tagad, lai mēģinātu vēlreiz.",
+  "business.off": "Vispirms iestatījumos ieslēdziet biznesa rīkus.",
+  "business.categoryUnavailable": "Izvēlieties vienu no kategorijām sarakstā.",
+  "business.textTooLong": "Tas ir garāks, nekā šis lauks pieļauj (maksimums: {max}).",
+  "business.websiteInvalid": "Šī tīmekļa adrese neizskatās pareiza. Rakstiet to šādi: shop.example.com.",
+  "business.emailInvalid": "Šī e-pasta adrese neizskatās pareiza.",
+  "business.hoursInvalid": "Šo darba laiku neizdevās saglabāt. Pārbaudiet katras dienas laikus.",
+  "business.itemName": "Nosauciet preci.",
+  "business.itemsFull": "Katalogs ir pilns (maksimums: {max}). Noņemiet vienu preci, lai pievienotu citu.",
+  "business.priceInvalid": "Rakstiet cenu kā skaitli, piemēram, 250 vai 99,50.",
+  "business.currencyUnavailable": "Izvēlieties vienu no valūtām sarakstā.",
+  "business.photosTooMany": "Maksimālais fotoattēlu skaits precei: {max}.",
+  "business.photoMissing": "Fotoattēla augšupielāde netika pabeigta. Pievienojiet to vēlreiz.",
+  "business.linkInvalid": "Šī saite neizskatās pareiza. Rakstiet to šādi: shop.example.com/item.",
+  "business.itemGone": "Šīs preces katalogā vairs nav.",
+  "business.notBusiness": "Šim kontam nav biznesa profila.",
+  "business.labelsTooMany": "Maksimālais etiķešu skaits: {max}.",
+  "business.labelUnavailable": "Šo etiķeti neizdevās saglabāt. Pārbaudiet tās nosaukumu.",
+  "business.quickRepliesInvalid": "Šīs ātrās atbildes neizdevās saglabāt. Katrai vajadzīga sava saīsne un teksts.",
 };

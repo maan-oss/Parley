@@ -67,8 +67,8 @@ export const el: Translation<typeof en> = {
   "admin.onlyAdmins": "Μόνο διαχειριστές",
   "admin.note": "Οι διαχειριστές μπορούν πάντα να κάνουν όλα αυτά. Οι αλλαγές εμφανίζονται στην ομάδα για όλους.",
   "admin.tags": "Ορισμός ετικετών μελών",
-  "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
+  "admin.viral": "Κοινοποίηση μηνυμάτων που έχουν προωθηθεί πολλές φορές",
+  "admin.viralText": "Τα αλυσιδωτά μηνύματα και οι φήμες φτάνουν συχνά ως «Προωθήθηκε πολλές φορές». Με την επιλογή «Μόνο διαχειριστές», τα υπόλοιπα μέλη δεν μπορούν να τα προωθούν σε αυτή την ομάδα.",
   "admin.tagsText": "Όλοι: κάθε μέλος ορίζει τη δική του ετικέτα και οι διαχειριστές μπορούν να ορίζουν την ετικέτα οποιουδήποτε. Μόνο διαχειριστές: μόνο οι διαχειριστές ορίζουν ετικέτες.",
   "tags.yours": "Η ετικέτα μέλους σας",
   "tags.addHint": "Μια σύντομη ετικέτα δίπλα στο όνομά σας εδώ, όπως «Ταμίας»",

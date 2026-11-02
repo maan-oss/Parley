@@ -27,7 +27,7 @@ export const ga: Translation<typeof en> = {
   "interest.gardening": "Garraíodóireacht",
   "interest.pets": "Peataí",
   "interest.volunteering": "Obair dheonach",
-  "interest.yoga": "Yoga", // en
+  "interest.yoga": "Ióga",
   "interest.hiking": "Siúl sléibhe",
   "interest.cycling": "Rothaíocht",
   "interest.badminton": "Badmantan",
@@ -130,7 +130,7 @@ export const ga: Translation<typeof en> = {
   "reason.nearbyUnder": "Faoi 1 km uait",
   "reason.language": "Labhraíonn {languages}",
   "reason.interest": "Is maith leo {interests}",
-  "reason.mutual_one": "{count} friend in common", // en
+  "reason.mutual_one": "{count} chara coiteann",
   "reason.mutual_other": "{count} cara coiteann",
   "reason.mutual_two": "{count} chara coiteann",
   "reason.mutual_few": "{count} chara coiteann",
@@ -176,15 +176,15 @@ export const ga: Translation<typeof en> = {
   "translate.same": "Tá an teachtaireacht seo i {language} cheana.",
   "translate.autoTitle": "Aistrigh teachtaireachtaí nua",
   "translate.autoText": "Taispeántar teachtaireachtaí ó dhaoine eile sa chomhrá seo i {language} de réir mar a thagann siad isteach. Ní fheiceann ach tusa an t-aistriúchán.",
-  "translate.labelPhone": "Translated to {language} on this phone", // en
-  "translate.labelDevice": "Translated to {language} on this device", // en
-  "translate.labelServer": "Translated to {language} by Parley’s server", // en
-  "translate.downloading": "Getting {language} ready on this device…", // en
-  "translate.downloadingPercent": "Getting {language} ready on this device… {percent}", // en
-  "translate.downloadingPhone": "Getting {language} ready on this phone…", // en
-  "translate.tapToStart": "Translate to {language} on this device", // en
-  "translate.serverTitle": "Translate with Parley’s server?", // en
-  "translate.serverBody": "The message’s words leave this device for translating, and aren’t kept.", // en
-  "translate.serverBodyPhone": "The message’s words leave your phone for translating, and aren’t kept.", // en
-  "translate.notNow": "Not now", // en
+  "translate.labelPhone": "Aistrithe go {language} ar an bhfón seo",
+  "translate.labelDevice": "Aistrithe go {language} ar an ngléas seo",
+  "translate.labelServer": "Aistrithe go {language} ag freastalaí Parley",
+  "translate.downloading": "{language} á ullmhú ar an ngléas seo…",
+  "translate.downloadingPercent": "{language} á ullmhú ar an ngléas seo… {percent}",
+  "translate.downloadingPhone": "{language} á ullmhú ar an bhfón seo…",
+  "translate.tapToStart": "Aistrigh go {language} ar an ngléas seo",
+  "translate.serverTitle": "Aistrigh le freastalaí Parley?",
+  "translate.serverBody": "Fágann focail na teachtaireachta an gléas seo le haistriú, agus ní choimeádtar iad.",
+  "translate.serverBodyPhone": "Fágann focail na teachtaireachta do fhón le haistriú, agus ní choimeádtar iad.",
+  "translate.notNow": "Ní anois",
 };

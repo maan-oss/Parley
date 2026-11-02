@@ -425,6 +425,10 @@ export const lt: Translation<typeof en> = {
   "chats.voiceTranscriptsOn": "Balso žinutės gauna rašytinę versiją, siunčiamą kartu su jomis.",
   "chats.voiceTranscriptsOff": "Balso žinutės siunčiamos be rašytinės versijos.",
   "chats.voiceTranscriptsNote": "Chrome ir Edge siunčia garsą savo kalbos paslaugai. Kitos naršyklės teksto neteikia.",
+  "chats.voiceTranscriptsNoteLocal": "Jūsų balso žinutės užrašomos šiame įrenginyje. Įrašas jo nepalieka.",
+  "chats.voiceTranscriptsNoteSoon": "Ši naršyklė gali užrašyti kalbą: {language} šiame įrenginyje, kai ją atsisiųs, o tai prasideda nuo kitos jūsų balso žinutės. Iki tol kiekvieną įrašą girdi jos kalbos paslauga: Chrome siunčia jį Google, o Edge – Microsoft.",
+  "chats.voiceTranscriptsNoteService": "Kad užrašytų balso žinutę, šios naršyklės kalbos paslauga girdi įrašą: Chrome siunčia jį Google, o Edge – Microsoft.",
+  "chats.voiceTranscriptsNoteNone": "Ši naršyklė negali užrašyti balso žinučių, todėl jos siunčiamos be žodžių.",
   "chats.linkPreviewsNote": "Parley serveris kiekvieną nuorodą įkelia vieną kartą, kad sukurtų jos kortelę.",
   "chats.history": "Istorija",
   "chats.clearAll": "Išvalyti visus pokalbius",
@@ -654,6 +658,34 @@ export const lt: Translation<typeof en> = {
   "autoDownload.documentsSub": "Laikomi šiame įrenginyje, todėl atsidaro iš karto",
   "autoDownload.note": "Jūsų pačių medija rodoma visada. Kompiuteriai visada laikomi Wi-Fi.",
   "autoDownload.sheetNote": "Tai, kas pažymėta, šiame tinkle atsisiunčiama automatiškai. Kita laukia palietimo.",
+  "autoDownload.roaming": "Tarptinklinio ryšio metu",
+  "autoDownload.roamingNote": "Tai, kas pažymėta, atsisiunčiama pati, kai jūsų telefonas veikia tarptinkliniu ryšiu. Visa kita laukia bakstelėjimo.",
+  "autoDownload.roamingUnknown": "Tai, kas pažymėta, atsisiunčiama pati, kai jūsų telefonas veikia tarptinkliniu ryšiu. Šis įrenginys negali nustatyti, ar veikia tarptinkliniu ryšiu, todėl mobiliuoju internetu jis laikosi mobiliojo interneto sąrašo. Android programėlė tai gali nustatyti.",
+  "autoDownload.strangers": "Iš žmonių, kurie nėra jūsų kontaktai",
+  "autoDownload.strangersOn": "Tik bakstelėjus",
+  "autoDownload.strangersOff": "Kaip nurodyta aukščiau esančiuose sąrašuose",
+  "autoDownload.strangersSwitch": "Tik bakstelėjus, iš žmonių, kurie nėra jūsų kontaktai",
+  "cleanup.title": "Šalinti seną mediją iš šio įrenginio",
+  "cleanup.off": "Išjungta",
+  "cleanup.30d": "Po 30 dienų",
+  "cleanup.90d": "Po 90 dienų",
+  "cleanup.1y": "Po 1 metų",
+  "cleanup.offSub": "Medija šiame įrenginyje lieka, kol ją ištrinsite",
+  "cleanup.30dSub": "Telefonui, kuriame trūksta vietos",
+  "cleanup.90dSub": "Palieka maždaug paskutinius tris mėnesius",
+  "cleanup.1ySub": "Palieka maždaug paskutinius metus",
+  "cleanup.note": "Medija, kurią šis įrenginys saugojo ilgiau, pašalinama atidarius Parley ir kartą per dieną. Pažymėtos žvaigždute žinutės, jūsų išsaugoti failai ir pokalbio temos nuotraukos lieka. Pašalinama tik šio įrenginio kopija: žinutė lieka, o jos medija atsisiunčiama iš naujo, kai ją atidarote.",
+  "cleanup.pending": "Vykdoma atidarius Parley, o paskui kartą per dieną.",
+  "cleanup.last_one": "Paskutinį kartą vykdyta {when}: pašalintas {count} failas, atlaisvinta {size}.",
+  "cleanup.last_other": "Paskutinį kartą vykdyta {when}: pašalinta {count} failų, atlaisvinta {size}.",
+  "cleanup.last_few": "Paskutinį kartą vykdyta {when}: pašalinti {count} failai, atlaisvinta {size}.",
+  "cleanup.last_many": "Paskutinį kartą vykdyta {when}: pašalinta {count} failo, atlaisvinta {size}.",
+  "cleanup.lastNone": "Paskutinį kartą vykdyta {when}: nieko nebuvo pakankamai seno, kad būtų pašalinta.",
+  "cleanup.done_one": "Iš šio įrenginio pašalintas {count} senas failas, atlaisvinta {size}",
+  "cleanup.done_other": "Iš šio įrenginio pašalinta {count} senų failų, atlaisvinta {size}",
+  "cleanup.done_few": "Iš šio įrenginio pašalinti {count} seni failai, atlaisvinta {size}",
+  "cleanup.done_many": "Iš šio įrenginio pašalinta {count} seno failo, atlaisvinta {size}",
+  "cleanup.doneNone": "Šiame įrenginyje dar nėra nieko pakankamai seno, kad būtų pašalinta",
   "quality.title": "Medijos įkėlimo kokybė",
   "quality.row": "Nuotraukos ir vaizdo įrašai",
   "quality.standard": "Standartinė kokybė",
@@ -706,11 +738,55 @@ export const lt: Translation<typeof en> = {
   "manage.chatEmpty": "Iš šio pokalbio šiame įrenginyje nieko nėra",
   "manage.back": "Atgal į Tvarkyti saugyklą",
   "manage.file": "Failas",
+  "manage.legendPhotos": "Nuotraukos",
+  "manage.legendVideos": "Vaizdo įrašai",
+  "manage.legendAudio": "Garso įrašai",
+  "manage.legendDocuments": "Dokumentai",
+  "manage.legendOtherMedia": "Kita medija",
+  "manage.kindValue": "{kind} {size}", // en
+  "manage.barKinds": "Saugykla, kurią ši naršyklė suteikia Parley. Medija: {kinds}. Kiti duomenys: {other}. Laisva: {free}.",
+  "manage.biggest": "Didžiausi failai",
+  "manage.biggestSub": "Viskas šiame įrenginyje, didžiausi pirmiausia, su pokalbiu ir data",
+  "manage.rowLabel": "{name}, {place}, {date}, {size}", // en
+  "manage.showMore_one": "Rodyti dar {count}",
+  "manage.showMore_other": "Rodyti dar {count}",
+  "manage.showMore_few": "Rodyti dar {count}",
+  "manage.showMore_many": "Rodyti dar {count}",
+  "manage.dupes": "Dublikatai",
+  "manage.dupesChecking": "Ieškoma kopijų…",
+  "manage.dupesCheckingCount_one": "Lyginamas {count} failas…",
+  "manage.dupesCheckingCount_other": "Lyginama {count} failų…",
+  "manage.dupesCheckingCount_few": "Lyginami {count} failai…",
+  "manage.dupesCheckingCount_many": "Lyginama {count} failo…",
+  "manage.dupesNone": "Nerasta",
+  "manage.dupesFound_one": "{count} papildoma kopija · atlaisvinti {size}",
+  "manage.dupesFound_other": "{count} papildomų kopijų · atlaisvinti {size}",
+  "manage.dupesFound_few": "{count} papildomos kopijos · atlaisvinti {size}",
+  "manage.dupesFound_many": "{count} papildomos kopijos · atlaisvinti {size}",
+  "manage.dupesFree": "Atlaisvinti {size}",
+  "manage.dupesSub_one": "Papildomų kopijų: {count}",
+  "manage.dupesSub_other": "Papildomų kopijų: {count}",
+  "manage.dupesSub_few": "Papildomų kopijų: {count}",
+  "manage.dupesSub_many": "Papildomų kopijų: {count}",
+  "manage.dupesAll": "Palikti po vieną",
+  "manage.dupesAllBody": "Šiame įrenginyje lieka po vieną kiekvieno failo kopiją. Kitos pašalinamos: jų žinutės lieka ir atsisiunčiamos iš naujo, kai jas atidarote.",
+  "manage.copies_one": "{count} kopija · {size}",
+  "manage.copies_other": "{count} kopijų · po {size}",
+  "manage.copies_few": "{count} kopijos · po {size}",
+  "manage.copies_many": "{count} kopijos · po {size}",
+  "manage.frees": "Atlaisvina {size}",
+  "manage.keep": "Palikti",
+  "manage.keepWhich": "Kurią kopiją palikti",
+  "manage.keepThis": "Palikti šią kopiją: {name}, {place}, {date}",
+  "manage.keepOne": "Palikti vieną, ištrinti likusias",
+  "manage.dupesEmptyTitle": "Šiame įrenginyje dublikatų nėra",
+  "manage.dupesEmptyText": "Kai tas pats failas čia saugomas du kartus, išsiųstas dviejuose pokalbiuose arba išsiųstas dar kartą, jis rodomas čia.",
+  "manage.dupesNote": "Kopijos randamos pagal turinį, o ne pagal pavadinimą, ir tik tarp failų, kurie yra visiškai šiame įrenginyje. Ištrintos kopijos lieka savo pokalbiuose ir atsisiunčiamos iš naujo, kai jas atidarote.",
   "section.payments": "Mokėjimai",
   "home.paymentsSub": "Jūsų UPI ID mokėjimo užklausoms",
   "payments.yourId": "Jūsų UPI ID",
   "payments.idLabel": "UPI ID", // en
-  "payments.idPlaceholder": "yourname@bank", // en
+  "payments.idPlaceholder": "jusu.vardas@bankas",
   "payments.idInvalid": "Įveskite UPI ID, pavyzdžiui, name@bank.",
   "payments.nameLabel": "Mokėtojams rodomas vardas",
   "payments.sealedNote": "Užšifruota tik jūsų pačių įrenginiams. Kiti jį mato tik jūsų siunčiamose mokėjimo kortelėse.",
@@ -760,17 +836,21 @@ export const lt: Translation<typeof en> = {
   "security.notify": "Saugos pranešimai",
   "appearance.themeAuto": "Automatinė",
   "appearance.themeNote": "Automatinė seka jūsų telefono šviesaus ar tamsaus režimo nustatymą.",
-  "appearance.schedule": "On a schedule", // en
-  "appearance.scheduleSub": "Dark from {from} to {to}", // en
-  "appearance.scheduleOff": "Follows your phone", // en
-  "appearance.darkHours": "Dark between", // en
-  "appearance.darkFrom": "From", // en
+  "appearance.schedule": "Pagal tvarkaraštį",
+  "appearance.scheduleSub": "Tamsi nuo {from} iki {to}",
+  "appearance.scheduleOff": "Seka jūsų telefoną",
+  "appearance.darkHours": "Tamsi tarp",
+  "appearance.darkFrom": "Nuo",
   "appearance.darkTo": "To", // en
-  "appearance.black": "Pure black", // en
-  "appearance.blackSub": "True black at night, easier on OLED screens", // en
+  "appearance.black": "Grynai juoda",
+  "appearance.blackSub": "Tikra juoda naktį, malonesnė OLED ekranams",
   "security.notifyOn": "Gaukite pranešimą kituose savo įrenginiuose, kai kas nors prisijungia prie jūsų paskyros naujoje vietoje.",
   "security.alertTitle": "Naujas prisijungimas prie jūsų paskyros",
   "security.alertBody": "{device}. Jei tai nebuvote jūs, atjunkite jį skiltyje Nustatymai → Susieti įrenginiai.",
+  "security.directoryTitle": "Jūsų paskyrai išvardytas raktas, kurio nepažįstate",
+  "security.directoryBody": "Parley raktų kataloge jūsų paskyrai nurodytas raktas, kuris nėra vienas iš jūsų įrenginių. Patikrinkite Nustatymai → Susieti įrenginiai ir atsijunkite nuo visų, kurių neatpažįstate.",
+  "security.directoryCheckTitle": "Nepavyko patvirtinti jūsų paskyros raktų",
+  "security.directoryCheckBody": "Parley raktų katalogas parodė šiam įrenginiui kažką, kas nesutampa. Prieš dalindamiesi kuo nors privačiu, palyginkite saugos numerius gyvai.",
   "strict.group": "Griežtasis režimas",
   "strict.title": "Griežtasis režimas",
   "strict.sub": "The tightest privacy and security, in one switch",
@@ -788,381 +868,321 @@ export const lt: Translation<typeof en> = {
   "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address",
   "strict.lineLinks": "No link previews, so no page is opened for a link",
   "strict.lineAlerts": "Saugos pranešimai lieka įjungti",
+  "strict.lineMedia": "Nepažįstamų žmonių medija laukia, kol ją bakstelėsite",
   "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
   "strict.turnOn": "Įjungti",
   "strict.turnedOn": "Griežtasis režimas įjungtas",
   "strict.turnedOff": "Griežtasis režimas išjungtas. Jūsų nustatymai grįžo į ankstesnę būseną.",
-  "security.directoryTitle": "A key you don’t know is listed for your account", // en
-  "security.directoryBody": "Parley’s key directory lists a key for your account that isn’t one of your devices. Check Settings → Linked devices and sign out any you don’t recognise.", // en
-  "security.directoryCheckTitle": "Your account’s keys couldn’t be confirmed", // en
-  "security.directoryCheckBody": "Parley’s key directory showed this device something that doesn’t add up. Compare safety numbers in person before you share anything private.", // en
-  "section.family": "Family", // en
-  "home.familySub": "Supervise a teen’s account, or join a family", // en
-  "home.familySupervising": "Supervising {name}", // en
-  "home.familySupervisingMany_one": "Supervising {count} account", // en
-  "home.familySupervisingMany_other": "Supervising {count} accounts", // en
-  "home.familySupervisedBy": "Supervised by {name}", // en
-  "home.familyWaiting": "Waiting for {name} to confirm", // en
-  "family.alertTitle": "Family", // en
-  "family.intro.title": "Family supervision", // en
-  "family.intro.text": "A parent or carer can choose who reaches a teen on Parley. Messages stay end-to-end encrypted: nobody in the family can read them, and neither can Parley.", // en
-  "family.start.group": "Get started", // en
-  "family.start.supervise": "Supervise a teen’s account", // en
-  "family.start.superviseSub": "Show a code for your teen to enter on their phone", // en
-  "family.start.join": "Join a family", // en
-  "family.start.joinSub": "Enter the code from your parent or carer", // en
-  "family.sees.title": "What a parent sees", // en
-  "family.sees.groups": "When the teen joins or leaves a group, and how many people are in it", // en
-  "family.sees.size": "When a group the teen is in reaches 30, 100 or 250 people", // en
-  "family.sees.requests": "When the teen gets a message request, but not who it’s from", // en
-  "family.sees.approve": "Who wants to message the teen or add them to a group, if the parent chose to say yes or no to those", // en
-  "family.never.title": "What a parent never sees", // en
-  "family.never.messages": "Messages, photos, voice notes, calls or status updates", // en
-  "family.never.who": "Who the teen talks to", // en
-  "family.never.groups": "Group names, or who is in them", // en
-  "family.never.note": "Parley can’t read messages either: they’re end-to-end encrypted. Every alert the parent gets also shows to the teen, in their chat with each other.", // en
-  "family.code.title": "Supervise a teen’s account", // en
-  "family.code.making": "Making a code…", // en
-  "family.code.label": "Family code {digits}", // en
-  "family.code.qr": "QR code for joining {name}’s family", // en
-  "family.code.orType": "Or type this code on their phone", // en
-  "family.code.until": "Works until {time}", // en
-  "family.code.step1": "On your teen’s phone, open Parley and go to Settings → Family.", // en
-  "family.code.step2": "Tap Join a family, then scan this code or type the six digits.", // en
-  "family.code.step3": "They see your name and exactly what you can see, and say yes. Then you confirm here.", // en
-  "family.code.expiredTitle": "This code has run out", // en
-  "family.code.expiredText": "Codes work for 15 minutes. Make a new one when your teen is ready.", // en
-  "family.code.new": "New code", // en
-  "family.code.failed": "Couldn’t make a code", // en
-  "family.confirm.title": "{name} entered your code", // en
-  "family.confirm.text": "Confirm only if this is your teen’s account. Next you choose who can reach them.", // en
-  "family.confirm.yes": "Confirm", // en
-  "family.confirm.no": "Not my teen", // en
-  "family.confirm.done": "You now supervise {name}’s account", // en
-  "family.confirm.declined": "Done. {name} isn’t linked to you.", // en
-  "family.join.title": "Join a family", // en
-  "family.join.enter": "Enter the six-digit code from your parent or carer.", // en
-  "family.join.codeLabel": "Family code", // en
-  "family.join.continue": "Continue", // en
-  "family.join.scan": "Scan their code", // en
-  "family.join.type": "Type the code instead", // en
-  "family.join.pointCamera": "Point your camera at the code on their phone", // en
-  "family.join.who": "{name} will supervise your account", // en
-  "family.join.can": "{name} will be able to", // en
-  "family.join.canRules": "Choose who can message you and who can add you to groups", // en
-  "family.join.canApps": "Turn channels and Meet people on or off, and set quiet hours", // en
-  "family.join.canAlerts": "Get the alerts below. You’ll see each one too.", // en
-  "family.join.cant": "{name} won’t be able to read your messages or see who you talk to.", // en
-  "family.join.leave": "You can ask to end it at any time. It ends 7 days later, or sooner if {name} agrees.", // en
-  "family.join.yes": "Join", // en
-  "family.join.joining": "Joining…", // en
-  "family.join.sent": "Now {name} confirms on their phone", // en
-  "family.join.back": "Use another code", // en
-  "family.pending.title": "Waiting for {name}", // en
-  "family.pending.text": "{name} confirms on their phone. Nothing changes until they do.", // en
-  "family.pending.cancel": "Cancel", // en
-  "family.pending.cancelled": "Cancelled. You’re not in a family.", // en
-  "family.teen.title": "Your account is supervised by {name}", // en
-  "family.teen.since": "Since {date}", // en
-  "family.teen.setTitle": "What {name} has set", // en
-  "family.teen.messages": "Who can message you", // en
-  "family.teen.groups": "Who can add you to groups", // en
-  "family.teen.channels": "Channels", // en
-  "family.teen.meet": "Meet people", // en
-  "family.teen.profile": "Who sees your status, photo, about and last seen", // en
-  "family.teen.quiet": "Quiet hours", // en
-  "family.teen.media": "Media from people who aren’t your contacts", // en
-  "family.teen.mediaValue": "Waits for you to tap it", // en
-  "family.teen.lockedNote": "These stay as {name} set them while you’re supervised. Ask them if you’d like one changed.", // en
-  "family.teen.messagesContacts": "Your contacts", // en
-  "family.teen.messagesApprove": "Your contacts, and people {name} says yes to", // en
-  "family.teen.groupsContacts": "Your contacts", // en
-  "family.teen.groupsApprove": "Only with {name}’s yes", // en
-  "family.teen.groupsNobody": "Nobody. Invite links still work.", // en
-  "family.teen.profileContacts": "Your contacts", // en
-  "family.teen.profileNobody": "Nobody", // en
-  "family.teen.sees.title": "What {name} sees", // en
-  "family.teen.sees.groups": "When you join or leave a group, and how many people are in it", // en
-  "family.teen.sees.size": "When a group you’re in reaches 30, 100 or 250 people", // en
-  "family.teen.sees.requests": "When you get a message request, but not who it’s from", // en
-  "family.teen.sees.approve": "Who wants to message you or add you to a group, so they can say yes or no", // en
-  "family.teen.never.title": "What {name} never sees", // en
-  "family.teen.never.messages": "Your messages, photos, voice notes, calls or status updates", // en
-  "family.teen.never.who": "Who you talk to", // en
-  "family.teen.never.groups": "Group names, or who is in them", // en
-  "family.teen.never.note": "Parley can’t read your messages either. Every alert {name} gets also shows to you, in your chat with them.", // en
-  "family.teen.askEnd": "Ask to end supervision", // en
-  "family.teen.askEndSub": "{name} is told. It ends after 7 days, or sooner if they agree.", // en
-  "family.teen.askEndTitle": "Ask to end supervision?", // en
-  "family.teen.askEndBody": "{name} will be told. Supervision ends on {date}, or sooner if they agree. You can change your mind until then.", // en
-  "family.teen.askEndAction": "Ask to end", // en
-  "family.teen.asked": "{name} was told", // en
-  "family.teen.ending": "Supervision ends on {date}", // en
-  "family.teen.endingSub": "Or sooner, if {name} agrees.", // en
-  "family.teen.keep": "Keep supervision", // en
-  "family.teen.kept": "Supervision stays on. {name} was told.", // en
+  "section.family": "Šeima",
+  "home.familySub": "Prižiūrėkite paauglio paskyrą arba prisijunkite prie šeimos",
+  "home.familySupervising": "Prižiūrima: {name}",
+  "home.familySupervisingMany_one": "Prižiūrima {count} paskyra",
+  "home.familySupervisingMany_other": "Prižiūrima {count} paskyrų",
+  "home.familySupervisingMany_few": "Prižiūrimos {count} paskyros",
+  "home.familySupervisingMany_many": "Prižiūrima {count} paskyros",
+  "home.familySupervisedBy": "Prižiūri: {name}",
+  "home.familyWaiting": "Laukiama, kol {name} patvirtins",
+  "family.alertTitle": "Šeima",
+  "family.intro.title": "Šeimos priežiūra",
+  "family.intro.text": "Tėvas ar globėjas gali pasirinkti, kas gali susisiekti su paaugliu Parley. Žinutės lieka šifruojamos nuo galo iki galo: niekas šeimoje negali jų perskaityti, ir Parley taip pat.",
+  "family.start.group": "Pradėti",
+  "family.start.supervise": "Prižiūrėti paauglio paskyrą",
+  "family.start.superviseSub": "Parodykite kodą, kurį paauglys įves savo telefone",
+  "family.start.join": "Prisijungti prie šeimos",
+  "family.start.joinSub": "Įveskite kodą, gautą iš tėvo ar globėjo",
+  "family.sees.title": "Ką mato tėvas ar globėjas",
+  "family.sees.groups": "Kada paauglys prisijungia prie grupės ar ją palieka ir kiek joje žmonių",
+  "family.sees.size": "Kai grupė, kurioje yra paauglys, pasiekia 30, 100 ar 250 žmonių",
+  "family.sees.requests": "Kai paauglys gauna žinutės užklausą, bet ne nuo ko ji",
+  "family.sees.approve": "Kas nori parašyti paaugliui ar pridėti jį prie grupės, jei tėvas ar globėjas pasirinko į tai atsakyti taip arba ne",
+  "family.never.title": "Ko tėvas ar globėjas niekada nemato",
+  "family.never.messages": "Žinučių, nuotraukų, balso žinučių, skambučių ar būsenos atnaujinimų",
+  "family.never.who": "Su kuo bendrauja paauglys",
+  "family.never.groups": "Grupių pavadinimų ar to, kas jose yra",
+  "family.never.note": "Parley taip pat negali skaityti žinučių: jos šifruojamos nuo galo iki galo. Kiekvienas pranešimas, kurį gauna tėvas ar globėjas, rodomas ir paaugliui jų tarpusavio pokalbyje.",
+  "family.code.title": "Prižiūrėti paauglio paskyrą",
+  "family.code.making": "Kuriamas kodas…",
+  "family.code.label": "Šeimos kodas {digits}",
+  "family.code.qr": "QR kodas prisijungimui prie vartotojo {name} šeimos",
+  "family.code.orType": "Arba įveskite šį kodą jų telefone",
+  "family.code.until": "Galioja iki {time}",
+  "family.code.step1": "Paauglio telefone atidarykite Parley ir eikite į Nustatymai → Šeima.",
+  "family.code.step2": "Bakstelėkite Prisijungti prie šeimos, tada nuskaitykite šį kodą arba įveskite šešis skaitmenis.",
+  "family.code.step3": "Jie mato jūsų vardą ir tiksliai tai, ką matote jūs, ir atsako taip. Tada čia patvirtinate.",
+  "family.code.expiredTitle": "Šis kodas nebegalioja",
+  "family.code.expiredText": "Kodai galioja 15 minučių. Sukurkite naują, kai paauglys bus pasiruošęs.",
+  "family.code.new": "Naujas kodas",
+  "family.code.failed": "Nepavyko sukurti kodo",
+  "family.confirm.title": "{name} įvedė jūsų kodą",
+  "family.confirm.text": "Patvirtinkite tik tuo atveju, jei tai jūsų paauglio paskyra. Toliau pasirinksite, kas gali su juo susisiekti.",
+  "family.confirm.yes": "Patvirtinti",
+  "family.confirm.no": "Ne mano paauglys",
+  "family.confirm.done": "Dabar prižiūrite vartotojo {name} paskyrą",
+  "family.confirm.declined": "Atlikta. Paskyra {name} nėra susieta su jumis.",
+  "family.join.title": "Prisijungti prie šeimos",
+  "family.join.enter": "Įveskite šešių skaitmenų kodą, gautą iš tėvo ar globėjo.",
+  "family.join.codeLabel": "Šeimos kodas",
+  "family.join.continue": "Tęsti",
+  "family.join.scan": "Nuskaityti jų kodą",
+  "family.join.type": "Vietoj to įvesti kodą",
+  "family.join.pointCamera": "Nukreipkite kamerą į kodą jų telefone",
+  "family.join.who": "{name} prižiūrės jūsų paskyrą",
+  "family.join.can": "{name} galės",
+  "family.join.canRules": "Pasirinkti, kas gali jums rašyti ir kas gali jus pridėti prie grupių",
+  "family.join.canApps": "Įjungti ar išjungti kanalus ir Susipažinti su žmonėmis bei nustatyti ramybės valandas",
+  "family.join.canAlerts": "Gauti toliau nurodytus pranešimus. Matysite kiekvieną ir jūs.",
+  "family.join.cant": "{name} negalės skaityti jūsų žinučių ar matyti, su kuo bendraujate.",
+  "family.join.leave": "Bet kada galite paprašyti tai nutraukti. Tai baigsis po 7 dienų arba anksčiau, jei {name} sutiks.",
+  "family.join.yes": "Prisijungti",
+  "family.join.joining": "Jungiamasi…",
+  "family.join.sent": "Dabar {name} patvirtina savo telefone",
+  "family.join.back": "Naudoti kitą kodą",
+  "family.pending.title": "Laukiama: {name}",
+  "family.pending.text": "{name} patvirtina savo telefone. Nieko nepasikeis, kol to nepadarys.",
+  "family.pending.cancel": "Atšaukti",
+  "family.pending.cancelled": "Atšaukta. Nesate šeimoje.",
+  "family.teen.title": "Jūsų paskyrą prižiūri {name}",
+  "family.teen.since": "Nuo {date}",
+  "family.teen.setTitle": "Ką nustatė {name}",
+  "family.teen.messages": "Kas gali jums rašyti",
+  "family.teen.groups": "Kas gali jus pridėti prie grupių",
+  "family.teen.channels": "Kanalai",
+  "family.teen.meet": "Susipažinti su žmonėmis",
+  "family.teen.profile": "Kas mato jūsų būseną, nuotrauką, skiltį Apie ir paskutinį apsilankymą internete",
+  "family.teen.quiet": "Ramybės valandos",
+  "family.teen.media": "Medija iš žmonių, kurie nėra jūsų kontaktai",
+  "family.teen.mediaValue": "Laukia, kol bakstelėsite",
+  "family.teen.lockedNote": "Šie nustatymai lieka tokie, kokius nustatė {name}, kol esate prižiūrimi. Paklauskite, jei norėtumėte ką nors pakeisti.",
+  "family.teen.messagesContacts": "Jūsų kontaktai",
+  "family.teen.messagesApprove": "Jūsų kontaktai ir žmonės, kuriems {name} atsako taip",
+  "family.teen.groupsContacts": "Jūsų kontaktai",
+  "family.teen.groupsApprove": "Tik jei {name} atsakys taip",
+  "family.teen.groupsNobody": "Niekas. Kvietimo nuorodos vis tiek veikia.",
+  "family.teen.profileContacts": "Jūsų kontaktai",
+  "family.teen.profileNobody": "Niekas",
+  "family.teen.sees.title": "Ką mato {name}",
+  "family.teen.sees.groups": "Kada prisijungiate prie grupės ar ją paliekate ir kiek joje žmonių",
+  "family.teen.sees.size": "Kai grupė, kurioje esate, pasiekia 30, 100 ar 250 žmonių",
+  "family.teen.sees.requests": "Kai gaunate žinutės užklausą, bet ne nuo ko ji",
+  "family.teen.sees.approve": "Kas nori jums parašyti ar jus pridėti prie grupės, kad galėtų atsakyti taip arba ne",
+  "family.teen.never.title": "Ko {name} niekada nemato",
+  "family.teen.never.messages": "Jūsų žinučių, nuotraukų, balso žinučių, skambučių ar būsenos atnaujinimų",
+  "family.teen.never.who": "Su kuo bendraujate",
+  "family.teen.never.groups": "Grupių pavadinimų ar to, kas jose yra",
+  "family.teen.never.note": "Parley taip pat negali skaityti jūsų žinučių. Kiekvienas pranešimas, kurį gauna {name}, rodomas ir jums, jūsų tarpusavio pokalbyje.",
+  "family.teen.askEnd": "Prašyti nutraukti priežiūrą",
+  "family.teen.askEndSub": "{name} gauna pranešimą. Priežiūra baigsis po 7 dienų arba anksčiau, jei sutiks.",
+  "family.teen.askEndTitle": "Prašyti nutraukti priežiūrą?",
+  "family.teen.askEndBody": "{name} gaus pranešimą. Priežiūra baigsis {date} arba anksčiau, jei sutiks. Iki tol galite persigalvoti.",
+  "family.teen.askEndAction": "Prašyti nutraukti",
+  "family.teen.asked": "{name} gavo pranešimą",
+  "family.teen.ending": "Priežiūra baigsis {date}",
+  "family.teen.endingSub": "Arba anksčiau, jei {name} sutiks.",
+  "family.teen.keep": "Palikti priežiūrą",
+  "family.teen.kept": "Priežiūra lieka. {name} gavo pranešimą.",
   "family.on": "On", // en
-  "family.off": "Off", // en
-  "family.quiet.span": "{from} to {to}", // en
-  "family.setBy": "Set by {name}", // en
-  "family.held": "{name} set this in Family. Ask them if you’d like it changed.", // en
-  "family.quietRow": "Quiet hours", // en
-  "family.quietRowSub": "{span}, set by {name}. Only {name}’s calls ring then.", // en
-  "family.parent.pick": "Whose account", // en
-  "family.parent.since": "Supervised since {date}", // en
-  "family.parent.reach": "Who can reach {name}", // en
-  "family.parent.messages": "Who can message {name}", // en
-  "family.parent.groups": "Who can add {name} to groups", // en
-  "family.parent.messagesContacts": "Contacts only", // en
-  "family.parent.messagesContactsSub": "People {name} doesn’t know can’t start a chat", // en
-  "family.parent.messagesApprove": "Contacts, and people you say yes to", // en
-  "family.parent.messagesApproveSub": "Someone new waits for your yes before {name} sees anything from them", // en
-  "family.parent.groupsContacts": "Contacts only", // en
-  "family.parent.groupsContactsSub": "Only people {name} knows can add them", // en
-  "family.parent.groupsApprove": "Ask me first", // en
-  "family.parent.groupsApproveSub": "Each time someone adds {name} to a group, you say yes or no", // en
-  "family.parent.groupsNobody": "Nobody", // en
-  "family.parent.groupsNobodySub": "{name} can still join with an invite link someone sends them", // en
-  "family.parent.use": "What {name} can use", // en
-  "family.parent.channels": "Channels", // en
-  "family.parent.channelsSub": "Following public channels", // en
-  "family.parent.meet": "Meet people", // en
-  "family.parent.meetSub": "Finding, and being found by, people they don’t know", // en
-  "family.parent.profile": "Who sees their status, photo, about and last seen", // en
-  "family.parent.profileContacts": "Contacts only", // en
-  "family.parent.profileContactsSub": "Anyone else sees only their name", // en
-  "family.parent.profileNobody": "Nobody", // en
-  "family.parent.profileNobodySub": "No one sees their status, photo, about or last seen", // en
-  "family.parent.profileGroup": "Profile", // en
-  "family.parent.quiet": "Quiet hours", // en
-  "family.parent.quietSub": "No alerts on {name}’s phone between these times. Your calls still ring.", // en
-  "family.parent.quietFrom": "From", // en
+  "family.off": "Išjungta",
+  "family.quiet.span": "{from}–{to}",
+  "family.setBy": "Nustatė {name}",
+  "family.held": "{name} tai nustatė skiltyje Šeima. Paklauskite, jei norėtumėte tai pakeisti.",
+  "family.quietRow": "Ramybės valandos",
+  "family.quietRowSub": "{span}, nustatė {name}. Tuo metu skamba tik vartotojo {name} skambučiai.",
+  "family.parent.pick": "Kieno paskyra",
+  "family.parent.since": "Prižiūrima nuo {date}",
+  "family.parent.reach": "Kas gali susisiekti su vartotoju {name}",
+  "family.parent.messages": "Kas gali rašyti vartotojui {name}",
+  "family.parent.groups": "Kas gali pridėti vartotoją {name} prie grupių",
+  "family.parent.messagesContacts": "Tik kontaktai",
+  "family.parent.messagesContactsSub": "Žmonės, kurių {name} nepažįsta, negali pradėti pokalbio",
+  "family.parent.messagesApprove": "Kontaktai ir žmonės, kuriems atsakote taip",
+  "family.parent.messagesApproveSub": "Kol nepasakysite „taip“, {name} nematys nieko iš naujų žmonių",
+  "family.parent.groupsContacts": "Tik kontaktai",
+  "family.parent.groupsContactsSub": "Tik žmonės, kuriuos {name} pažįsta, gali pridėti prie grupių",
+  "family.parent.groupsApprove": "Pirmiausia paklauskite manęs",
+  "family.parent.groupsApproveSub": "Kaskart, kai kas nors prideda vartotoją {name} prie grupės, atsakote taip arba ne",
+  "family.parent.groupsNobody": "Niekas",
+  "family.parent.groupsNobodySub": "Prisijungti vis tiek galima per kvietimo nuorodą, kurią {name} gauna iš kito žmogaus",
+  "family.parent.use": "Ką gali naudoti {name}",
+  "family.parent.channels": "Kanalai",
+  "family.parent.channelsSub": "Viešų kanalų sekimas",
+  "family.parent.meet": "Susipažinti su žmonėmis",
+  "family.parent.meetSub": "Nepažįstamų žmonių paieška ir buvimas jų randamam",
+  "family.parent.profile": "Kas mato jų būseną, nuotrauką, skiltį Apie ir paskutinį apsilankymą",
+  "family.parent.profileContacts": "Tik kontaktai",
+  "family.parent.profileContactsSub": "Visi kiti mato tik vardą",
+  "family.parent.profileNobody": "Niekas",
+  "family.parent.profileNobodySub": "Niekas nemato būsenos, nuotraukos, skilties Apie ar paskutinio apsilankymo",
+  "family.parent.profileGroup": "Profilis",
+  "family.parent.quiet": "Ramybės valandos",
+  "family.parent.quietSub": "Vartotojo {name} telefone tarp šių laikų pranešimų nėra. Jūsų skambučiai vis tiek skamba.",
+  "family.parent.quietFrom": "Nuo",
   "family.parent.quietTo": "To", // en
-  "family.parent.quietNote": "On {name}’s own clock, wherever they are.", // en
-  "family.parent.media": "Media from people they don’t know", // en
-  "family.parent.mediaSub": "Photos, videos and files from people who aren’t {name}’s contacts wait for a tap. Always on.", // en
-  "family.parent.waiting": "Waiting for you", // en
-  "family.parent.askMessage": "Wants to message {name}", // en
-  "family.parent.askGroup_one": "Wants to add {name} to a group of {count} person", // en
-  "family.parent.askGroup_other": "Wants to add {name} to a group of {count} people", // en
-  "family.parent.askNote": "You see who is asking, so you can decide. You never see what they wrote.", // en
-  "family.parent.allow": "Say yes", // en
-  "family.parent.decline": "Say no", // en
-  "family.parent.allowLabel": "Say yes to {name}", // en
-  "family.parent.declineLabel": "Say no to {name}", // en
-  "family.parent.allowedMessage": "Done. {name} sees it in their message requests.", // en
-  "family.parent.allowedGroup": "Done. {name} is in the group now.", // en
-  "family.parent.declined": "Done. {name} won’t see it.", // en
-  "family.parent.endAsked": "{name} asked to end supervision", // en
-  "family.parent.endAskedSub": "It ends on {date}. You can agree and end it now.", // en
-  "family.parent.agree": "End it now", // en
-  "family.parent.end": "Stop supervising", // en
-  "family.parent.endTitle": "Stop supervising {name}?", // en
-  "family.parent.endBody": "Their settings stay as they are now, and become theirs to change. You’ll both be told.", // en
-  "family.parent.endAction": "Stop supervising", // en
-  "family.parent.ended": "You no longer supervise {name}’s account", // en
-  "family.parent.another": "Supervise another account", // en
-  "family.parent.anotherSub": "Each teen has their own settings", // en
-  "family.channelsOff.title": "Channels are off", // en
-  "family.channelsOff.text": "{name} turned off channels for your account in Family. You can ask them about it.", // en
-  "family.meetOff.title": "Meet people is off", // en
-  "family.meetOff.text": "{name} turned off Meet people for your account, so people you don’t know can’t find you here.", // en
-  "chats.voiceTranscriptsNoteLocal": "Your voice messages are written down on this device. The recording doesn’t leave it.", // en
-  "chats.voiceTranscriptsNoteSoon": "This browser can write {language} down on this device once it has downloaded it, which starts with your next voice message. Until then, its speech service hears each recording: Chrome sends it to Google, and Edge to Microsoft.", // en
-  "chats.voiceTranscriptsNoteService": "To write a voice message down, this browser’s speech service hears the recording: Chrome sends it to Google, and Edge to Microsoft.", // en
-  "chats.voiceTranscriptsNoteNone": "This browser can’t write voice messages down, so they’re sent without words.", // en
-  "section.business": "Business tools", // en
-  "home.businessSub": "Profile, hours, catalogue, labels", // en
-  "home.businessOn": "On · {category}", // en
-  "business.introTitle": "Parley for business", // en
-  "business.introBody": "Everything a small shop needs, free: a business profile, opening hours, greeting and away notes, quick replies, labels and a catalogue. No fees per message, no ads, and your chats stay end-to-end encrypted.", // en
-  "business.account": "Business account", // en
-  "business.accountOn": "Customers see your business profile and the Business mark", // en
-  "business.accountOff": "Turn on to use the tools below", // en
-  "business.turnedOn": "Business tools are on", // en
-  "business.turnedOff": "Business tools are off. Your profile is kept for when you turn them back on.", // en
-  "business.cantLoad": "Business tools didn’t load. Check your connection and try again.", // en
-  "business.profileTitle": "Business profile", // en
-  "business.profileNote": "Your business profile is public: anyone on Parley who can see you can read it, as they can your name and photo.", // en
-  "business.category": "Category", // en
-  "business.description": "Description", // en
-  "business.descriptionHint": "What you sell or do, in a line or two", // en
-  "business.address": "Address", // en
-  "business.addressHint": "Where customers can find you", // en
-  "business.website": "Website", // en
+  "family.parent.quietNote": "Pagal paties vartotojo {name} laikrodį, kad ir kur būtų.",
+  "family.parent.media": "Medija iš nepažįstamų žmonių",
+  "family.parent.mediaSub": "Nuotraukos, vaizdo įrašai ir failai iš žmonių, kurie nėra vartotojo {name} kontaktai, laukia bakstelėjimo. Visada įjungta.",
+  "family.parent.waiting": "Laukia jūsų",
+  "family.parent.askMessage": "Nori parašyti vartotojui {name}",
+  "family.parent.askGroup_one": "Nori pridėti vartotoją {name} prie grupės, kurioje yra {count} žmogus",
+  "family.parent.askGroup_other": "Nori pridėti vartotoją {name} prie grupės, kurioje yra {count} žmonių",
+  "family.parent.askGroup_few": "Nori pridėti vartotoją {name} prie grupės, kurioje yra {count} žmonės",
+  "family.parent.askGroup_many": "Nori pridėti vartotoją {name} prie grupės, kurioje yra {count} žmogaus",
+  "family.parent.askNote": "Matote, kas prašo, kad galėtumėte nuspręsti. Niekada nematote, ką parašė.",
+  "family.parent.allow": "Atsakyti taip",
+  "family.parent.decline": "Atsakyti ne",
+  "family.parent.allowLabel": "Atsakyti taip: {name}",
+  "family.parent.declineLabel": "Atsakyti ne: {name}",
+  "family.parent.allowedMessage": "Atlikta. Vartotojas {name} mato tai savo žinučių užklausose.",
+  "family.parent.allowedGroup": "Atlikta. Vartotojas {name} dabar yra grupėje.",
+  "family.parent.declined": "Atlikta. Vartotojas {name} to nematys.",
+  "family.parent.endAsked": "{name} paprašė nutraukti priežiūrą",
+  "family.parent.endAskedSub": "Ji baigsis {date}. Galite sutikti ir nutraukti ją dabar.",
+  "family.parent.agree": "Nutraukti dabar",
+  "family.parent.end": "Nustoti prižiūrėti",
+  "family.parent.endTitle": "Nustoti prižiūrėti vartotoją {name}?",
+  "family.parent.endBody": "Nustatymai lieka tokie, kokie yra dabar, ir juos galės keisti pats vartotojas. Abu gausite pranešimą.",
+  "family.parent.endAction": "Nustoti prižiūrėti",
+  "family.parent.ended": "Nebeprižiūrite vartotojo {name} paskyros",
+  "family.parent.another": "Prižiūrėti kitą paskyrą",
+  "family.parent.anotherSub": "Kiekvienas paauglys turi savo nustatymus",
+  "family.channelsOff.title": "Kanalai išjungti",
+  "family.channelsOff.text": "{name} išjungė kanalus jūsų paskyroje skiltyje Šeima. Galite paklausti apie tai.",
+  "family.meetOff.title": "Susipažinti su žmonėmis išjungta",
+  "family.meetOff.text": "{name} išjungė Susipažinti su žmonėmis jūsų paskyroje, todėl nepažįstami žmonės čia jūsų rasti negali.",
+  "section.business": "Verslo įrankiai",
+  "home.businessSub": "Profilis, darbo laikas, katalogas, etiketės",
+  "home.businessOn": "Įjungta · {category}",
+  "business.introTitle": "Parley verslui",
+  "business.introBody": "Viskas, ko reikia mažai parduotuvei, nemokamai: verslo profilis, darbo laikas, pasisveikinimo ir nebuvimo žinutės, greiti atsakymai, etiketės ir katalogas. Jokių mokesčių už žinutes, jokių reklamų, o jūsų pokalbiai lieka šifruojami nuo galo iki galo.",
+  "business.account": "Verslo paskyra",
+  "business.accountOn": "Klientai mato jūsų verslo profilį ir ženklą Verslas",
+  "business.accountOff": "Įjunkite, kad galėtumėte naudoti toliau pateiktus įrankius",
+  "business.turnedOn": "Verslo įrankiai įjungti",
+  "business.turnedOff": "Verslo įrankiai išjungti. Jūsų profilis išsaugomas, kol vėl juos įjungsite.",
+  "business.cantLoad": "Verslo įrankių nepavyko įkelti. Patikrinkite ryšį ir bandykite dar kartą.",
+  "business.profileTitle": "Verslo profilis",
+  "business.profileNote": "Jūsų verslo profilis yra viešas: bet kas Parley, kas jus mato, gali jį skaityti, kaip ir jūsų vardą bei nuotrauką.",
+  "business.category": "Kategorija",
+  "business.description": "Aprašymas",
+  "business.descriptionHint": "Ką parduodate ar darote, vienoje ar dviejose eilutėse",
+  "business.address": "Adresas",
+  "business.addressHint": "Kur klientai gali jus rasti",
+  "business.website": "Svetainė",
   "business.websiteHint": "shop.example.com", // en
-  "business.email": "Email", // en
+  "business.email": "El. paštas",
   "business.emailHint": "orders@example.com", // en
-  "business.notSet": "Not set", // en
-  "business.saved": "Saved", // en
-  "business.hoursTitle": "Opening hours", // en
-  "business.hoursRow": "Hours", // en
-  "business.hoursNone": "Not set, so customers never see you as closed", // en
+  "business.notSet": "Nenustatyta",
+  "business.saved": "Išsaugota",
+  "business.hoursTitle": "Darbo laikas",
+  "business.hoursRow": "Darbo laikas",
+  "business.hoursNone": "Nenustatyta, todėl klientai niekada nemato jūsų kaip uždarytų",
   "business.hoursSummary": "{state} · {when}", // en
-  "business.hoursSetHint": "While you’re closed, your away note shows by itself.", // en
-  "business.hoursZone": "Time zone", // en
-  "business.hoursZoneHint": "Your hours are kept in this time zone, so customers anywhere see when you’re open.", // en
-  "business.hoursOpen": "Opens", // en
-  "business.hoursClose": "Closes", // en
-  "business.hoursOpenOn": "Opens on {day}", // en
-  "business.hoursCloseOn": "Closes on {day}", // en
-  "business.hoursAllDay": "Open 24 hours", // en
-  "business.hoursClosed": "Closed", // en
-  "business.hoursDay": "Open on {day}", // en
-  "business.hoursPastMidnight": "Closes after midnight", // en
-  "business.hoursSaved": "Opening hours saved", // en
-  "business.hoursCleared": "Opening hours removed", // en
-  "business.hoursRemove": "Remove opening hours", // en
-  "business.hoursNoneOpen": "Open at least one day, or remove your opening hours.", // en
-  "business.notesTitle": "Messages to customers", // en
-  "business.notesNote": "These show in your customers’ own app. Nothing is sent as a message, so your chats stay end-to-end encrypted.", // en
-  "business.greeting": "Greeting", // en
-  "business.greetingSub": "Shows at the top of a new chat with you", // en
-  "business.greetingPlaceholder": "Hi! Thanks for getting in touch. How can we help?", // en
-  "business.away": "Away note", // en
-  "business.awaySub": "Shows above the message box while you’re closed", // en
-  "business.awayPlaceholder": "We’re closed right now. We’ll reply as soon as we open.", // en
-  "business.awayNow": "Away now", // en
-  "business.awayNowSub": "Show your away note now, whatever your hours say", // en
-  "business.awayNowNeedsNote": "Write an away note first, then turn on Away now.", // en
-  "business.toolsTitle": "Tools", // en
-  "business.quickReplies": "Quick replies", // en
-  "business.quickRepliesSub": "Type / in a chat to use one", // en
-  "business.labels": "Labels", // en
-  "business.labelsSub": "Sort your chats: New customer, Paid…", // en
-  "business.catalogue": "Catalogue", // en
-  "business.catalogueSub": "Show what you sell, and send it into any chat", // en
-  "business.preview": "See your profile as customers do", // en
-  "business.previewTitle": "Your business profile", // en
-  "business.free": "Free for every business. No fees per message, no paid badges, no ads.", // en
-  "business.category.shop": "Shop", // en
-  "business.category.food": "Food and drink", // en
-  "business.category.grocery": "Grocery", // en
-  "business.category.clothing": "Clothing and shoes", // en
-  "business.category.beauty": "Beauty, salon and spa", // en
-  "business.category.health": "Health and medical", // en
-  "business.category.education": "Education and tuition", // en
-  "business.category.professional": "Professional services", // en
-  "business.category.home": "Home services and repairs", // en
-  "business.category.auto": "Cars and bikes", // en
-  "business.category.travel": "Travel and hotels", // en
-  "business.category.events": "Events and photography", // en
-  "business.category.tech": "Phones, computers and electronics", // en
-  "business.category.other": "Other business", // en
-  "business.quick.title": "Quick replies", // en
-  "business.quick.empty": "No quick replies yet. Save the answers you give most, then type / in any chat to send one.", // en
-  "business.quick.add": "New quick reply", // en
-  "business.quick.edit": "Edit quick reply", // en
-  "business.quick.shortcut": "Shortcut", // en
-  "business.quick.shortcutHint": "Letters and numbers, no spaces", // en
-  "business.quick.text": "Reply", // en
-  "business.quick.delete": "Delete quick reply", // en
-  "business.quick.taken": "Another quick reply already has this shortcut.", // en
-  "business.quick.limit": "You can save up to {max} quick replies.", // en
-  "business.quick.defaultThanks": "Thank you for your order! We’ll let you know as soon as it’s ready.", // en
-  "business.quick.defaultShortcut": "thanks", // en
-  "business.quick.saved": "Quick reply saved", // en
-  "business.quick.deleted": "Quick reply deleted", // en
-  "business.labels.title": "Labels", // en
-  "business.labels.hint": "Put labels on chats from a chat’s menu or its info, then filter by them in Chats.", // en
-  "business.labels.add": "New label", // en
-  "business.labels.edit": "Edit label", // en
-  "business.labels.name": "Label name", // en
-  "business.labels.color": "Colour", // en
-  "business.labels.colorName": "Colour {n}", // en
-  "business.labels.delete": "Delete label", // en
-  "business.labels.deleteTitle": "Delete this label?", // en
-  "business.labels.deleteBody": "It comes off every chat it’s on. The chats stay as they are.", // en
-  "business.labels.chats_one": "{count} chat", // en
-  "business.labels.chats_other": "{count} chats", // en
-  "business.labels.limit": "You can have up to {max} labels.", // en
-  "business.labels.empty": "No labels yet.", // en
-  "business.labels.default.newCustomer": "New customer", // en
-  "business.labels.default.newOrder": "New order", // en
-  "business.labels.default.pendingPayment": "Pending payment", // en
-  "business.labels.default.paid": "Paid", // en
-  "business.labels.default.orderComplete": "Order complete", // en
-  "business.items.title": "Catalogue", // en
-  "business.items.empty": "Add what you sell: a photo, a name and a price. Customers see it on your profile, and you can send any item into a chat.", // en
-  "business.items.add": "Add item", // en
-  "business.items.edit": "Edit item", // en
-  "business.items.count": "{count} of {max}", // en
-  "business.items.photos": "Photos", // en
-  "business.items.addPhoto": "Add photo", // en
-  "business.items.removePhoto": "Remove photo", // en
-  "business.items.photosHint": "Up to {max} photos. The first one shows in your catalogue.", // en
-  "business.items.name": "Name", // en
-  "business.items.price": "Price", // en
-  "business.items.priceHint": "Leave empty to show no price", // en
-  "business.items.currency": "Currency", // en
-  "business.items.description": "Description", // en
-  "business.items.link": "Link", // en
-  "business.items.linkHint": "A web page for this item, if it has one", // en
-  "business.items.delete": "Remove from catalogue", // en
-  "business.items.deleteTitle": "Remove this item?", // en
-  "business.items.deleteBody": "It goes from your catalogue. Cards you’ve already sent stay in their chats.", // en
-  "business.items.saved": "Item saved", // en
-  "business.items.removed": "Item removed", // en
-  "business.items.uploading": "Adding photo…", // en
-  "business.items.full": "Your catalogue is full ({max} items). Remove one to add another.", // en
-  "business.items.photoFailed": "That photo couldn’t be added. Try another one.", // en
-  "autoDownload.roaming": "When roaming", // en
-  "autoDownload.roamingNote": "What’s ticked downloads by itself while your phone is roaming. Anything else waits for a tap.", // en
-  "autoDownload.roamingUnknown": "What’s ticked downloads by itself while your phone is roaming. This device can’t tell when it’s roaming, so on mobile data it follows the mobile data list. The Android app can tell.", // en
-  "autoDownload.strangers": "From people who aren’t your contacts", // en
-  "autoDownload.strangersOn": "Only when you tap", // en
-  "autoDownload.strangersOff": "As the lists above say", // en
-  "autoDownload.strangersSwitch": "Only when you tap, from people who aren’t your contacts", // en
-  "cleanup.title": "Remove old media from this device", // en
-  "cleanup.off": "Off", // en
-  "cleanup.30d": "After 30 days", // en
-  "cleanup.90d": "After 90 days", // en
-  "cleanup.1y": "After 1 year", // en
-  "cleanup.offSub": "Media stays on this device until you delete it", // en
-  "cleanup.30dSub": "For a phone that’s short on space", // en
-  "cleanup.90dSub": "Keeps about the last three months", // en
-  "cleanup.1ySub": "Keeps about the last year", // en
-  "cleanup.note": "Media this device has kept for longer goes, when Parley opens and once a day. Starred messages, your saved files and chat theme photos keep theirs. Only the copy on this device goes: the message stays, and its media downloads again when you open it.", // en
-  "cleanup.pending": "Runs when Parley opens, and once a day after that.", // en
-  "cleanup.last_one": "Last run {when}: removed {count} file, freeing {size}.", // en
-  "cleanup.last_other": "Last run {when}: removed {count} files, freeing {size}.", // en
-  "cleanup.lastNone": "Last run {when}: nothing was old enough to remove.", // en
-  "cleanup.done_one": "Removed {count} old file from this device, freeing {size}", // en
-  "cleanup.done_other": "Removed {count} old files from this device, freeing {size}", // en
-  "cleanup.doneNone": "Nothing on this device is old enough to remove yet", // en
-  "manage.legendPhotos": "Photos", // en
-  "manage.legendVideos": "Videos", // en
-  "manage.legendAudio": "Audio", // en
-  "manage.legendDocuments": "Documents", // en
-  "manage.legendOtherMedia": "Other media", // en
-  "manage.kindValue": "{kind} {size}", // en
-  "manage.barKinds": "Storage this browser gives Parley. Media: {kinds}. Other data: {other}. Free: {free}.", // en
-  "manage.biggest": "Biggest files", // en
-  "manage.biggestSub": "Everything on this device, largest first, with its chat and date", // en
-  "manage.rowLabel": "{name}, {place}, {date}, {size}", // en
-  "manage.showMore_one": "Show {count} more", // en
-  "manage.showMore_other": "Show {count} more", // en
-  "manage.dupes": "Duplicates", // en
-  "manage.dupesChecking": "Looking for copies…", // en
-  "manage.dupesCheckingCount_one": "Comparing {count} file…", // en
-  "manage.dupesCheckingCount_other": "Comparing {count} files…", // en
-  "manage.dupesNone": "None found", // en
-  "manage.dupesFound_one": "{count} extra copy · {size} to free", // en
-  "manage.dupesFound_other": "{count} extra copies · {size} to free", // en
-  "manage.dupesFree": "{size} to free", // en
-  "manage.dupesSub_one": "{count} extra copy of a file kept here", // en
-  "manage.dupesSub_other": "{count} extra copies of files kept here", // en
-  "manage.dupesAll": "Keep one of each", // en
-  "manage.dupesAllBody": "One copy of each file stays on this device. The others leave it: their messages stay, and download again when you open them.", // en
-  "manage.copies_one": "{count} copy · {size}", // en
-  "manage.copies_other": "{count} copies · {size} each", // en
-  "manage.frees": "Frees {size}", // en
-  "manage.keep": "Keep", // en
-  "manage.keepWhich": "Which copy to keep", // en
-  "manage.keepThis": "Keep this copy: {name}, {place}, {date}", // en
-  "manage.keepOne": "Keep one, delete the rest", // en
-  "manage.dupesEmptyTitle": "No duplicates on this device", // en
-  "manage.dupesEmptyText": "When the same file is kept here twice, sent in two chats or sent again, it shows here.", // en
-  "manage.dupesNote": "Copies are found by what’s in them, not their names, and only among files that are wholly on this device. The copies you delete stay in their chats and download again when you open them.", // en
-  "strict.lineMedia": "Media from strangers waits until you tap it", // en
+  "business.hoursSetHint": "Kol esate uždaryti, jūsų nebuvimo žinutė rodoma automatiškai.",
+  "business.hoursZone": "Laiko juosta",
+  "business.hoursZoneHint": "Jūsų darbo laikas saugomas šioje laiko juostoje, todėl klientai bet kur mato, kada dirbate.",
+  "business.hoursOpen": "Atsidaro",
+  "business.hoursClose": "Užsidaro",
+  "business.hoursOpenOn": "Atsidarymo laikas, {day}",
+  "business.hoursCloseOn": "Užsidarymo laikas, {day}",
+  "business.hoursAllDay": "Dirba visą parą",
+  "business.hoursClosed": "Uždaryta",
+  "business.hoursDay": "{day}: dirbama",
+  "business.hoursPastMidnight": "Užsidaro po vidurnakčio",
+  "business.hoursSaved": "Darbo laikas išsaugotas",
+  "business.hoursCleared": "Darbo laikas pašalintas",
+  "business.hoursRemove": "Pašalinti darbo laiką",
+  "business.hoursNoneOpen": "Pasirinkite bent vieną darbo dieną arba pašalinkite darbo laiką.",
+  "business.notesTitle": "Žinutės klientams",
+  "business.notesNote": "Jos rodomos jūsų klientų programėlėje. Niekas nesiunčiama kaip žinutė, todėl jūsų pokalbiai lieka šifruojami nuo galo iki galo.",
+  "business.greeting": "Pasisveikinimas",
+  "business.greetingSub": "Rodomas naujo pokalbio su jumis viršuje",
+  "business.greetingPlaceholder": "Sveiki! Ačiū, kad susisiekėte. Kuo galime padėti?",
+  "business.away": "Nebuvimo žinutė",
+  "business.awaySub": "Rodoma virš žinutės laukelio, kol esate uždaryti",
+  "business.awayPlaceholder": "Šiuo metu esame uždaryti. Atsakysime, kai tik atsidarysime.",
+  "business.awayNow": "Dabar nedirbama",
+  "business.awayNowSub": "Rodyti nebuvimo žinutę dabar, kad ir ką sakytų jūsų darbo laikas",
+  "business.awayNowNeedsNote": "Pirmiausia parašykite nebuvimo žinutę, tada įjunkite Dabar nedirbama.",
+  "business.toolsTitle": "Įrankiai",
+  "business.quickReplies": "Greiti atsakymai",
+  "business.quickRepliesSub": "Pokalbyje įveskite /, kad pasinaudotumėte vienu",
+  "business.labels": "Etiketės",
+  "business.labelsSub": "Rūšiuokite pokalbius: Naujas klientas, Apmokėta…",
+  "business.catalogue": "Katalogas",
+  "business.catalogueSub": "Parodykite, ką parduodate, ir siųskite tai į bet kurį pokalbį",
+  "business.preview": "Pamatykite savo profilį taip, kaip jį mato klientai",
+  "business.previewTitle": "Jūsų verslo profilis",
+  "business.free": "Nemokama kiekvienam verslui. Jokių mokesčių už žinutes, jokių mokamų ženklelių, jokių reklamų.",
+  "business.category.shop": "Parduotuvė",
+  "business.category.food": "Maistas ir gėrimai",
+  "business.category.grocery": "Maisto prekės",
+  "business.category.clothing": "Drabužiai ir avalynė",
+  "business.category.beauty": "Grožis, salonas ir SPA",
+  "business.category.health": "Sveikata ir medicina",
+  "business.category.education": "Švietimas ir korepetitoriai",
+  "business.category.professional": "Profesinės paslaugos",
+  "business.category.home": "Namų paslaugos ir remontas",
+  "business.category.auto": "Automobiliai ir dviračiai",
+  "business.category.travel": "Kelionės ir viešbučiai",
+  "business.category.events": "Renginiai ir fotografija",
+  "business.category.tech": "Telefonai, kompiuteriai ir elektronika",
+  "business.category.other": "Kitas verslas",
+  "business.quick.title": "Greiti atsakymai",
+  "business.quick.empty": "Greitų atsakymų dar nėra. Išsaugokite atsakymus, kuriuos teikiate dažniausiai, tada bet kuriame pokalbyje įveskite /, kad vieną išsiųstumėte.",
+  "business.quick.add": "Naujas greitas atsakymas",
+  "business.quick.edit": "Redaguoti greitą atsakymą",
+  "business.quick.shortcut": "Trumpinys",
+  "business.quick.shortcutHint": "Raidės ir skaičiai, be tarpų",
+  "business.quick.text": "Atsakymas",
+  "business.quick.delete": "Ištrinti greitą atsakymą",
+  "business.quick.taken": "Kitas greitas atsakymas jau turi šį trumpinį.",
+  "business.quick.limit": "Galite išsaugoti iki {max} greitų atsakymų.",
+  "business.quick.defaultThanks": "Ačiū už užsakymą! Pranešime, kai tik jis bus paruoštas.",
+  "business.quick.defaultShortcut": "aciu",
+  "business.quick.saved": "Greitas atsakymas išsaugotas",
+  "business.quick.deleted": "Greitas atsakymas ištrintas",
+  "business.labels.title": "Etiketės",
+  "business.labels.hint": "Pridėkite etiketes pokalbiams pokalbio meniu arba informacijoje, tada filtruokite pagal jas skiltyje Pokalbiai.",
+  "business.labels.add": "Nauja etiketė",
+  "business.labels.edit": "Redaguoti etiketę",
+  "business.labels.name": "Etiketės pavadinimas",
+  "business.labels.color": "Spalva",
+  "business.labels.colorName": "Spalva {n}",
+  "business.labels.delete": "Ištrinti etiketę",
+  "business.labels.deleteTitle": "Ištrinti šią etiketę?",
+  "business.labels.deleteBody": "Ji pašalinama iš visų pokalbių, kuriuose yra. Pokalbiai lieka tokie, kokie buvo.",
+  "business.labels.chats_one": "{count} pokalbis",
+  "business.labels.chats_other": "{count} pokalbių",
+  "business.labels.chats_few": "{count} pokalbiai",
+  "business.labels.chats_many": "{count} pokalbio",
+  "business.labels.limit": "Galite turėti iki {max} etikečių.",
+  "business.labels.empty": "Etikečių dar nėra.",
+  "business.labels.default.newCustomer": "Naujas klientas",
+  "business.labels.default.newOrder": "Naujas užsakymas",
+  "business.labels.default.pendingPayment": "Laukiama apmokėjimo",
+  "business.labels.default.paid": "Apmokėta",
+  "business.labels.default.orderComplete": "Užsakymas įvykdytas",
+  "business.items.title": "Katalogas",
+  "business.items.empty": "Pridėkite tai, ką parduodate: nuotrauką, pavadinimą ir kainą. Klientai mato tai jūsų profilyje, o bet kurią prekę galite išsiųsti į pokalbį.",
+  "business.items.add": "Pridėti prekę",
+  "business.items.edit": "Redaguoti prekę",
+  "business.items.count": "{count} iš {max}",
+  "business.items.photos": "Nuotraukos",
+  "business.items.addPhoto": "Pridėti nuotrauką",
+  "business.items.removePhoto": "Pašalinti nuotrauką",
+  "business.items.photosHint": "Iki {max} nuotraukų. Pirmoji rodoma jūsų kataloge.",
+  "business.items.name": "Pavadinimas",
+  "business.items.price": "Kaina",
+  "business.items.priceHint": "Palikite tuščią, kad kaina nebūtų rodoma",
+  "business.items.currency": "Valiuta",
+  "business.items.description": "Aprašymas",
+  "business.items.link": "Nuoroda",
+  "business.items.linkHint": "Šios prekės tinklalapis, jei jis yra",
+  "business.items.delete": "Pašalinti iš katalogo",
+  "business.items.deleteTitle": "Pašalinti šią prekę?",
+  "business.items.deleteBody": "Ji pašalinama iš jūsų katalogo. Jau išsiųstos kortelės lieka savo pokalbiuose.",
+  "business.items.saved": "Prekė išsaugota",
+  "business.items.removed": "Prekė pašalinta",
+  "business.items.uploading": "Pridedama nuotrauka…",
+  "business.items.full": "Jūsų katalogas pilnas ({max} prekių). Pašalinkite vieną, kad pridėtumėte kitą.",
+  "business.items.photoFailed": "Šios nuotraukos nepavyko pridėti. Išbandykite kitą.",
 };

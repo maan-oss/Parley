@@ -19,6 +19,7 @@ export const te: Translation<typeof en> = {
   "playVideo": "వీడియో ప్లే చేయండి",
   "videoLength": "వీడియో · {length}",
   "tapToLoad": "లోడ్ చేయడానికి నొక్కండి",
+  "notContact": "మీ కాంటాక్ట్‌లలో లేరు",
   "loadPhoto": "ఫోటో లోడ్ చేయండి",
   "loadPhotos_one": "{count} ఫోటో లోడ్ చేయండి",
   "loadPhotos_other": "{count} ఫోటోలు లోడ్ చేయండి",
@@ -102,7 +103,7 @@ export const te: Translation<typeof en> = {
   "viewer.closeOnceVideo": "ఒకసారి చూసే వీడియో మూసివేయండి",
   "viewer.oncePhoto": "ఈ ఫోటోను ఒకసారి మాత్రమే చూడగలరు",
   "viewer.onceVideo": "ఈ వీడియోను ఒకసారి మాత్రమే చూడగలరు",
-  "viewer.sentAt": "{day}, {time}",
+  "viewer.sentAt": "{day}, {time}", // en
   "viewer.video": "వీడియో",
   "viewer.saveVideo": "వీడియో సేవ్ చేయండి",
   "viewer.fullscreen": "ఫుల్ స్క్రీన్",
@@ -328,8 +329,7 @@ export const te: Translation<typeof en> = {
   "scan.filter.color": "రంగు",
   "scan.filter.gray": "గ్రేస్కేల్",
   "scan.send": "పంపండి",
+  "scan.reading": "టెక్స్ట్‌ను చదువుతోంది…",
+  "scan.skipReading": "టెక్స్ట్ చదవడాన్ని దాటవేయండి",
   "viewer.playMotion": "మోషన్ ప్లే చేయండి",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

@@ -51,52 +51,52 @@ export const te: Translation<typeof en> = {
   "rule.tagsAdmins": "{who} ఈ గ్రూప్ సెట్టింగ్‌లను మార్చారు: మెంబర్ ట్యాగ్‌లను అడ్మిన్‌లు మాత్రమే సెట్ చేయగలరు",
   "rule.tagsAdminsYou": "మీరు ఈ గ్రూప్ సెట్టింగ్‌లను మార్చారు: మెంబర్ ట్యాగ్‌లను అడ్మిన్‌లు మాత్రమే సెట్ చేయగలరు",
   "rule.tagsAll": "{who} ఈ గ్రూప్ సెట్టింగ్‌లను మార్చారు: సభ్యులందరూ తమ మెంబర్ ట్యాగ్‌ను తామే సెట్ చేసుకోవచ్చు",
+  "rule.viralAdmins": "{who} ఈ గ్రూప్ సెట్టింగ్‌లను మార్చారు: చాలాసార్లు ఫార్వర్డ్ అయిన మెసేజ్‌లను అడ్మిన్‌లు మాత్రమే షేర్ చేయగలరు",
+  "rule.viralAdminsYou": "మీరు ఈ గ్రూప్ సెట్టింగ్‌లను మార్చారు: చాలాసార్లు ఫార్వర్డ్ అయిన మెసేజ్‌లను అడ్మిన్‌లు మాత్రమే షేర్ చేయగలరు",
+  "rule.viralAll": "{who} ఈ గ్రూప్ సెట్టింగ్‌లను మార్చారు: చాలాసార్లు ఫార్వర్డ్ అయిన మెసేజ్‌లను సభ్యులందరూ షేర్ చేయవచ్చు",
+  "rule.viralAllYou": "మీరు ఈ గ్రూప్ సెట్టింగ్‌లను మార్చారు: చాలాసార్లు ఫార్వర్డ్ అయిన మెసేజ్‌లను సభ్యులందరూ షేర్ చేయవచ్చు",
   "rule.tagsAllYou": "మీరు ఈ గ్రూప్ సెట్టింగ్‌లను మార్చారు: సభ్యులందరూ తమ మెంబర్ ట్యాగ్‌ను తామే సెట్ చేసుకోవచ్చు",
   "historyShared": "{who} ఇటీవలి మెసేజ్‌లను {names}తో షేర్ చేశారు",
   "historySharedYou": "మీరు ఇటీవలి మెసేజ్‌లను {names}తో షేర్ చేశారు",
   "historySharedWithYou": "{who} ఇటీవలి మెసేజ్‌లను మీతో షేర్ చేశారు",
-  "rule.viralAdmins": "{who} changed this group's settings to allow only admins to share messages forwarded many times", // en
-  "rule.viralAdminsYou": "You changed this group's settings to allow only admins to share messages forwarded many times", // en
-  "rule.viralAll": "{who} changed this group's settings to allow all members to share messages forwarded many times", // en
-  "rule.viralAllYou": "You changed this group's settings to allow all members to share messages forwarded many times", // en
-  "family.started": "You now supervise {teen}’s account. Alerts about it come here. You can’t see their messages.", // en
-  "family.startedTeen": "{parent} now supervises your account. They can’t read your messages or see who you talk to. Settings → Family shows exactly what they can see.", // en
-  "family.changed": "You changed {teen}’s family settings", // en
-  "family.changedTeen": "{parent} changed your family settings. Settings → Family shows them.", // en
-  "family.inGroup_one": "{teen} is now in a group of {count} person", // en
-  "family.inGroup_other": "{teen} is now in a group of {count} people", // en
-  "family.inGroupTeen_one": "{parent} was told you’re now in a group of {count} person", // en
-  "family.inGroupTeen_other": "{parent} was told you’re now in a group of {count} people", // en
-  "family.leftGroup_one": "{teen} left a group of {count} person", // en
-  "family.leftGroup_other": "{teen} left a group of {count} people", // en
-  "family.leftGroupTeen_one": "{parent} was told you left a group of {count} person", // en
-  "family.leftGroupTeen_other": "{parent} was told you left a group of {count} people", // en
-  "family.removedGroup_one": "{teen} was removed from a group of {count} person", // en
-  "family.removedGroup_other": "{teen} was removed from a group of {count} people", // en
-  "family.removedGroupTeen_one": "{parent} was told you were removed from a group of {count} person", // en
-  "family.removedGroupTeen_other": "{parent} was told you were removed from a group of {count} people", // en
-  "family.groupSize": "A group {teen} is in has reached {size} people", // en
-  "family.groupSizeTeen": "{parent} was told a group you’re in has reached {size} people", // en
-  "family.request": "{teen} got a message request", // en
-  "family.requestTeen": "{parent} was told you got a message request", // en
-  "family.askMessage": "Someone new wants to message {teen}. Open Settings → Family to say yes or no.", // en
-  "family.askMessageTeen": "Someone new wants to message you. {parent} was asked to say yes or no first.", // en
-  "family.askGroup_one": "Someone wants to add {teen} to a group of {count} person. Open Settings → Family to say yes or no.", // en
-  "family.askGroup_other": "Someone wants to add {teen} to a group of {count} people. Open Settings → Family to say yes or no.", // en
-  "family.askGroupTeen_one": "Someone wants to add you to a group of {count} person. {parent} was asked to say yes or no first.", // en
-  "family.askGroupTeen_other": "Someone wants to add you to a group of {count} people. {parent} was asked to say yes or no first.", // en
-  "family.allowedMessage": "You said yes to a message request for {teen}. It’s theirs to accept or not.", // en
-  "family.allowedMessageTeen": "{parent} said yes to a message request. It’s in your message requests, for you to accept or not.", // en
-  "family.declinedMessage": "You said no to a message request for {teen}", // en
-  "family.declinedMessageTeen": "{parent} said no to a message request for you", // en
-  "family.allowedGroup": "You said yes to adding {teen} to a group", // en
-  "family.allowedGroupTeen": "{parent} said yes to adding you to a group", // en
-  "family.declinedGroup": "You said no to adding {teen} to a group", // en
-  "family.declinedGroupTeen": "{parent} said no to adding you to a group", // en
-  "family.endAsked": "{teen} asked to end supervision. It ends in 7 days, or now if you agree in Settings → Family.", // en
-  "family.endAskedTeen": "You asked to end supervision, and {parent} was told. It ends in 7 days, or sooner if they agree.", // en
-  "family.endKept": "{teen} chose to keep supervision", // en
-  "family.endKeptTeen": "You chose to keep supervision, and {parent} was told", // en
-  "family.ended": "Supervision of {teen}’s account has ended. Their settings are theirs to change again.", // en
-  "family.endedTeen": "Supervision by {parent} has ended. Your settings are yours to change again.", // en
+  "family.started": "ఇప్పుడు మీరు {teen} ఖాతాను పర్యవేక్షిస్తున్నారు. దాని గురించిన అలర్ట్‌లు ఇక్కడికి వస్తాయి. వారి మెసేజ్‌లను మీరు చూడలేరు.",
+  "family.startedTeen": "{parent} ఇప్పుడు మీ ఖాతాను పర్యవేక్షిస్తున్నారు. వారు మీ మెసేజ్‌లను చదవలేరు, మీరు ఎవరితో మాట్లాడుతున్నారో చూడలేరు. వారు ఏం చూడగలరో సెట్టింగ్‌లు → కుటుంబంలో కచ్చితంగా ఉంటుంది.",
+  "family.changed": "మీరు {teen} కుటుంబ సెట్టింగ్‌లను మార్చారు",
+  "family.changedTeen": "{parent} మీ కుటుంబ సెట్టింగ్‌లను మార్చారు. వాటిని సెట్టింగ్‌లు → కుటుంబంలో చూడవచ్చు.",
+  "family.inGroup_one": "{teen} ఇప్పుడు {count} వ్యక్తి ఉన్న గ్రూప్‌లో ఉన్నారు",
+  "family.inGroup_other": "{teen} ఇప్పుడు {count} మంది ఉన్న గ్రూప్‌లో ఉన్నారు",
+  "family.inGroupTeen_one": "మీరు ఇప్పుడు {count} వ్యక్తి ఉన్న గ్రూప్‌లో ఉన్నారని {parent}కు తెలియజేశాం",
+  "family.inGroupTeen_other": "మీరు ఇప్పుడు {count} మంది ఉన్న గ్రూప్‌లో ఉన్నారని {parent}కు తెలియజేశాం",
+  "family.leftGroup_one": "{teen} {count} వ్యక్తి ఉన్న గ్రూప్ నుండి వెళ్ళిపోయారు",
+  "family.leftGroup_other": "{teen} {count} మంది ఉన్న గ్రూప్ నుండి వెళ్ళిపోయారు",
+  "family.leftGroupTeen_one": "మీరు {count} వ్యక్తి ఉన్న గ్రూప్ నుండి వెళ్ళిపోయారని {parent}కు తెలియజేశాం",
+  "family.leftGroupTeen_other": "మీరు {count} మంది ఉన్న గ్రూప్ నుండి వెళ్ళిపోయారని {parent}కు తెలియజేశాం",
+  "family.removedGroup_one": "{teen}ను {count} వ్యక్తి ఉన్న గ్రూప్ నుండి తీసేశారు",
+  "family.removedGroup_other": "{teen}ను {count} మంది ఉన్న గ్రూప్ నుండి తీసేశారు",
+  "family.removedGroupTeen_one": "మిమ్మల్ని {count} వ్యక్తి ఉన్న గ్రూప్ నుండి తీసేశారని {parent}కు తెలియజేశాం",
+  "family.removedGroupTeen_other": "మిమ్మల్ని {count} మంది ఉన్న గ్రూప్ నుండి తీసేశారని {parent}కు తెలియజేశాం",
+  "family.groupSize": "{teen} ఉన్న ఒక గ్రూప్‌లో {size} మంది అయ్యారు",
+  "family.groupSizeTeen": "మీరు ఉన్న ఒక గ్రూప్‌లో {size} మంది అయ్యారని {parent}కు తెలియజేశాం",
+  "family.request": "{teen}కు ఒక మెసేజ్ అభ్యర్థన వచ్చింది",
+  "family.requestTeen": "మీకు ఒక మెసేజ్ అభ్యర్థన వచ్చిందని {parent}కు తెలియజేశాం",
+  "family.askMessage": "కొత్త వ్యక్తి ఒకరు {teen}కు మెసేజ్ చేయాలనుకుంటున్నారు. అవునో కాదో చెప్పడానికి సెట్టింగ్‌లు → కుటుంబం తెరవండి.",
+  "family.askMessageTeen": "కొత్త వ్యక్తి ఒకరు మీకు మెసేజ్ చేయాలనుకుంటున్నారు. ముందుగా అవునో కాదో చెప్పమని {parent}ను అడిగాం.",
+  "family.askGroup_one": "ఎవరో {teen}ను {count} వ్యక్తి ఉన్న గ్రూప్‌కు జోడించాలనుకుంటున్నారు. అవునో కాదో చెప్పడానికి సెట్టింగ్‌లు → కుటుంబం తెరవండి.",
+  "family.askGroup_other": "ఎవరో {teen}ను {count} మంది ఉన్న గ్రూప్‌కు జోడించాలనుకుంటున్నారు. అవునో కాదో చెప్పడానికి సెట్టింగ్‌లు → కుటుంబం తెరవండి.",
+  "family.askGroupTeen_one": "ఎవరో మిమ్మల్ని {count} వ్యక్తి ఉన్న గ్రూప్‌కు జోడించాలనుకుంటున్నారు. ముందుగా అవునో కాదో చెప్పమని {parent}ను అడిగాం.",
+  "family.askGroupTeen_other": "ఎవరో మిమ్మల్ని {count} మంది ఉన్న గ్రూప్‌కు జోడించాలనుకుంటున్నారు. ముందుగా అవునో కాదో చెప్పమని {parent}ను అడిగాం.",
+  "family.allowedMessage": "{teen} కోసం వచ్చిన మెసేజ్ అభ్యర్థనకు మీరు అవును అన్నారు. దాన్ని అంగీకరించాలో లేదో వారే నిర్ణయించుకుంటారు.",
+  "family.allowedMessageTeen": "ఒక మెసేజ్ అభ్యర్థనకు {parent} అవును అన్నారు. అది మీ మెసేజ్ అభ్యర్థనలలో ఉంది, అంగీకరించాలో లేదో మీరే నిర్ణయించుకోండి.",
+  "family.declinedMessage": "{teen} కోసం వచ్చిన మెసేజ్ అభ్యర్థనకు మీరు కాదు అన్నారు",
+  "family.declinedMessageTeen": "మీ కోసం వచ్చిన మెసేజ్ అభ్యర్థనకు {parent} కాదు అన్నారు",
+  "family.allowedGroup": "{teen}ను ఒక గ్రూప్‌కు జోడించడానికి మీరు అవును అన్నారు",
+  "family.allowedGroupTeen": "మిమ్మల్ని ఒక గ్రూప్‌కు జోడించడానికి {parent} అవును అన్నారు",
+  "family.declinedGroup": "{teen}ను ఒక గ్రూప్‌కు జోడించడానికి మీరు కాదు అన్నారు",
+  "family.declinedGroupTeen": "మిమ్మల్ని ఒక గ్రూప్‌కు జోడించడానికి {parent} కాదు అన్నారు",
+  "family.endAsked": "పర్యవేక్షణ ముగించమని {teen} అడిగారు. ఇది 7 రోజుల్లో ముగుస్తుంది, లేదా సెట్టింగ్‌లు → కుటుంబంలో మీరు అంగీకరిస్తే ఇప్పుడే ముగుస్తుంది.",
+  "family.endAskedTeen": "పర్యవేక్షణ ముగించమని మీరు అడిగారు, ఆ విషయం {parent}కు తెలియజేశాం. ఇది 7 రోజుల్లో ముగుస్తుంది, వారు అంగీకరిస్తే ముందే ముగుస్తుంది.",
+  "family.endKept": "పర్యవేక్షణను కొనసాగించాలని {teen} నిర్ణయించుకున్నారు",
+  "family.endKeptTeen": "పర్యవేక్షణను కొనసాగించాలని మీరు నిర్ణయించుకున్నారు, ఆ విషయం {parent}కు తెలియజేశాం",
+  "family.ended": "{teen} ఖాతా పర్యవేక్షణ ముగిసింది. వారి సెట్టింగ్‌లను మళ్ళీ వారే మార్చుకోవచ్చు.",
+  "family.endedTeen": "{parent} పర్యవేక్షణ ముగిసింది. మీ సెట్టింగ్‌లను మళ్ళీ మీరే మార్చుకోవచ్చు.",
 };

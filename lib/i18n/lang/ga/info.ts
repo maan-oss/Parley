@@ -16,6 +16,13 @@ export const ga: Translation<typeof en> = {
   "members_two": "{count} bhall",
   "members_few": "{count} bhall",
   "members_many": "{count} mball",
+  "membersSeeAll_one": "See all {count}", // en
+  "membersSeeAll_other": "See all {count}", // en
+  "membersSeeAllHint": "Search by name or username", // en
+  "membersSearch": "Search members", // en
+  "membersNoMatch": "No member matches “{query}”", // en
+  "membersFound_one": "{count} member found", // en
+  "membersFound_other": "{count} members found", // en
   "subtitle.group_one": "Grúpa · {count} ball",
   "subtitle.group_other": "Grúpa · {count} ball",
   "subtitle.group_two": "Grúpa · {count} bhall",
@@ -218,6 +225,11 @@ export const ga: Translation<typeof en> = {
   "translate.tipOne": "Chun teachtaireacht amháin a aistriú, brúigh agus coinnigh í, ansin roghnaigh Aistrigh.",
   "translate.tipOriginal": "Faoi aistriúchán, tapáil Taispeáin an bunleagan chun na focail mar a seoladh iad a fheiceáil.",
   "translate.tipPrivacy": "Déanann seirbhís aistriúcháin Parley an t-aistriú. Ní fheiceann ach tusa an toradh, agus téann do theachtaireachtaí féin mar a scríobh tú iad.",
+  "translate.tipDevice": "Déanann an gléas seo an t-aistriú nuair is féidir leis, ionas go bhfanann na focail air. Ní fheiceann ach tusa an toradh, agus téann do theachtaireachtaí féin mar a scríobh tú iad.",
+  "translate.server": "Úsáid freastalaí Parley",
+  "translate.serverOn": "Nuair nach féidir leis an ngléas seo, téann na focail chuig freastalaí Parley, nach gcoinníonn faic.",
+  "translate.serverOff": "Ní aistríonn ach an gléas seo. Fanann teachtaireachtaí nach féidir leis a aistriú mar atá siad.",
+  "translate.serverAsk": "Fiafraíonn Parley an chéad uair nach féidir leis an ngléas seo teachtaireacht a aistriú.",
   "privacy.name": "Príobháideacht comhrá",
   "privacy.onShort": "Gan easpórtáil, seoladh ar aghaidh nó sábháil meán",
   "privacy.offShort": "Stop easpórtáil, seoladh ar aghaidh agus sábháil meán",
@@ -341,6 +353,19 @@ export const ga: Translation<typeof en> = {
   "notify.vibrateLong": "Fada",
   "notify.vibrateNone": "Ní chreathann an gléas seo do Parley. Baineann an rogha fós le do ghuthán.",
   "notify.vibrateHint": "Creathann teachtaireacht sa chomhrá seo mar seo agus Parley ar oscailt, agus déanann a fógraí amhlaidh nuair a cheadaíonn an guthán é.",
+  "mediaDownload.title": "Uathíoslódáil meáin",
+  "mediaDownload.default": "Réamhshocrú",
+  "mediaDownload.always": "I gcónaí",
+  "mediaDownload.never": "Choíche",
+  "mediaDownload.defaultSub": "Mar a deir do liostaí i Socruithe do gach líonra",
+  "mediaDownload.alwaysSub": "Luchtaíonn grianghraif, físeáin, fuaim agus cáipéisí iad féin ar aon líonra",
+  "mediaDownload.alwaysGroupSub": "Luchtaíonn gach rud é féin ar aon líonra, ó gach duine anseo, teagmhálacha nó nach ea",
+  "mediaDownload.neverSub": "Fanann gach rud go dtapálfaidh tú é",
+  "mediaDownload.rowDefault": "Réamhshocrú: mar a deir Socruithe",
+  "mediaDownload.rowAlways": "I gcónaí: luchtaíonn sé é féin",
+  "mediaDownload.rowNever": "Choíche: fanann sé le tapáil",
+  "mediaDownload.note": "Taispeántar do mheáin féin i gcónaí. Fanann comhad os cionn 100 MB le tapáil i gcónaí.",
+  "mediaDownload.waitingNote": "Go dtí go nglacfaidh tú leis an gcomhrá seo, fanann meáin ó dhaoine nach teagmhálacha leat iad le tapáil, is cuma cad a roghnaíonn tú anseo.",
   "notify.summary": "{tone} · Creathadh: {vibration}",
   "notify.note": "Don chomhrá seo amháin, ar do ghléasanna go léir. Úsáideann fógraí agus Parley dúnta fuaim féin an ghutháin, agus tagann siad go ciúin nuair atá an comhrá socraithe ar Ciúin.",
   "common.title_one": "{count} grúpa i gcoiteann",
@@ -381,74 +406,52 @@ export const ga: Translation<typeof en> = {
   "encryption.scan.otherBody": "Iarr ar {name} uimhir shábháilteachta do chomhrá a oscailt agus an cód a thaispeáint.",
   "encryption.scan.noCamera": "Níl an ceamara ar fáil",
   "encryption.scan.noCameraBody": "Ceadaigh an ceamara do Parley, nó déan comparáid idir na huimhreacha le {name} ina áit.",
-  "encryption.directory.checking": "Checking Parley’s key directory…", // en
-  "encryption.directory.checked": "Checked in Parley’s key directory · {when}", // en
-  "encryption.directory.unchecked": "Not checked in Parley’s key directory yet", // en
-  "encryption.directory.how": "How this works", // en
-  "encryption.directory.failed": "These keys don’t match Parley’s key directory", // en
-  "encryption.directory.failedBody": "Your app couldn’t confirm that the keys it was given for {name} are the ones Parley lists for everyone. Compare safety numbers in person before you share anything private.", // en
-  "encryption.directory.howTitle": "Key directory", // en
-  "encryption.directory.howHeading": "Everyone sees the same list of keys", // en
-  "encryption.directory.howIntro": "Your app checked that the keys it uses to encrypt to {name} are in Parley’s key directory.", // en
-  "encryption.directory.howFailed": "This time the check failed: the keys your app was given for {name} weren’t in the list everyone sees, or the list wasn’t the one your app saw before.", // en
-  "encryption.directory.howList": "The key directory is a public list of every key Parley hands out. Keys are only ever added to it. Nothing in it can be changed or taken out.", // en
-  "encryption.directory.howSame": "Everyone’s app sees the same list. Each time yours looks, it checks that the list has only grown since the last time.", // en
-  "encryption.directory.howFool": "To slip in a key that isn’t {name}’s, Parley would have to show different lists to different people. Your app checks for that.", // en
-  "encryption.directory.howOwn": "{name}’s app watches the list for their own account and warns them if a key shows up that isn’t one of their devices. Yours does the same for you.", // en
-  "encryption.directory.howFoot": "This happens on its own, in the background. Comparing safety numbers in person is still the surest check.", // en
-  "translate.tipDevice": "This device does the translating when it can, so the words stay on it. Only you see the result, and your own messages go as you wrote them.", // en
-  "translate.server": "Use Parley’s server", // en
-  "translate.serverOn": "When this device can’t, the words go to Parley’s server, which keeps nothing.", // en
-  "translate.serverOff": "Only this device translates. Messages it can’t do stay as they are.", // en
-  "translate.serverAsk": "Parley asks the first time this device can’t translate a message.", // en
-  "business.mark": "Business", // en
-  "business.markLabel": "Business account", // en
-  "business.hours": "Hours", // en
-  "business.openNow": "Open now", // en
-  "business.closedNow": "Closed now", // en
-  "business.awayNow": "Away right now", // en
-  "business.closesAt": "Closes at {time}", // en
-  "business.opensToday": "Opens today at {time}", // en
-  "business.opensTomorrow": "Opens tomorrow at {time}", // en
-  "business.opensOn": "Opens {day} at {time}", // en
-  "business.allDay": "Open 24 hours", // en
-  "business.closedDay": "Closed", // en
+  "encryption.directory.checking": "Eolaire eochracha Parley á sheiceáil…",
+  "encryption.directory.checked": "Seiceáilte in eolaire eochracha Parley · {when}",
+  "encryption.directory.unchecked": "Níl seiceáil déanta in eolaire eochracha Parley go fóill",
+  "encryption.directory.how": "Conas a oibríonn sé seo",
+  "encryption.directory.failed": "Ní mheaitseálann na heochracha seo le heolaire eochracha Parley",
+  "encryption.directory.failedBody": "Níorbh fhéidir le d’aip a dheimhniú gurb iad na heochracha a tugadh di do {name} na cinn a liostaíonn Parley do gach duine. Déan comparáid idir uimhreacha sábháilteachta duine le duine sula roinneann tú aon rud príobháideach.",
+  "encryption.directory.howTitle": "Eolaire eochracha",
+  "encryption.directory.howHeading": "Feiceann gach duine an liosta céanna eochracha",
+  "encryption.directory.howIntro": "Sheiceáil d’aip go bhfuil na heochracha a úsáideann sí chun criptiú chuig {name} in eolaire eochracha Parley.",
+  "encryption.directory.howFailed": "An uair seo theip ar an seiceáil: ní raibh na heochracha a tugadh do d’aip do {name} sa liosta a fheiceann gach duine, nó ní hé an liosta a chonaic d’aip roimhe seo é.",
+  "encryption.directory.howList": "Is liosta poiblí é an t-eolaire eochracha de gach eochair a thugann Parley amach. Ní chuirtear ach eochracha leis. Ní féidir aon rud ann a athrú ná a bhaint.",
+  "encryption.directory.howSame": "Feiceann aip gach duine an liosta céanna. Gach uair a fhéachann d’aip féin air, seiceálann sí nach bhfuil an liosta ach tar éis fás ón uair dheireanach.",
+  "encryption.directory.howFool": "Chun eochair nach le {name} í a shleamhnú isteach, bheadh ar Parley liostaí éagsúla a thaispeáint do dhaoine éagsúla. Seiceálann d’aip é sin.",
+  "encryption.directory.howOwn": "Féachann aip {name} ar an liosta do a gcuntas féin agus tugann sí rabhadh dóibh má thagann eochair chun solais nach ceann dá ngléasanna í. Déanann d’aip féin an rud céanna duitse.",
+  "encryption.directory.howFoot": "Tarlaíonn sé seo as féin, sa chúlra. Is é comparáid a dhéanamh idir uimhreacha sábháilteachta duine le duine an seiceáil is cinnte fós.",
+  "business.mark": "Gnó",
+  "business.markLabel": "Cuntas gnó",
+  "business.hours": "Uaireanta",
+  "business.openNow": "Oscailte anois",
+  "business.closedNow": "Dúnta anois",
+  "business.awayNow": "Ar shiúl faoi láthair",
+  "business.closesAt": "Dúnann ag {time}",
+  "business.opensToday": "Osclaíonn inniu ag {time}",
+  "business.opensTomorrow": "Osclaíonn amárach ag {time}",
+  "business.opensOn": "Osclaíonn {day} ag {time}",
+  "business.allDay": "Oscailte 24 uair an chloig",
+  "business.closedDay": "Dúnta",
   "business.dayHours": "{open} – {close}", // en
-  "business.theirTime": "Times are {city} time", // en
-  "business.address": "Address", // en
-  "business.website": "Website", // en
-  "business.email": "Email", // en
-  "business.catalogue": "Catalogue", // en
-  "business.catalogueCount_one": "{count} item", // en
-  "business.catalogueCount_other": "{count} items", // en
-  "business.catalogueEmpty": "Nothing in the catalogue yet.", // en
-  "business.catalogueFailed": "The catalogue didn’t load.", // en
-  "business.publicNote": "A business profile is public. Your chats with a business are end-to-end encrypted, like every chat on Parley.", // en
-  "business.item.ask": "Ask about this", // en
-  "business.item.openLink": "Open link", // en
-  "business.item.noPrice": "Ask for price", // en
-  "business.item.photo": "Photo {n} of {count}", // en
-  "business.item.open": "Open {name}", // en
-  "business.labels": "Labels", // en
-  "business.labelsNone": "None", // en
-  "mediaDownload.title": "Media auto-download", // en
-  "mediaDownload.default": "Default", // en
-  "mediaDownload.always": "Always", // en
-  "mediaDownload.never": "Never", // en
-  "mediaDownload.defaultSub": "As your lists in Settings say for each network", // en
-  "mediaDownload.alwaysSub": "Photos, videos, audio and documents load by themselves on any network", // en
-  "mediaDownload.alwaysGroupSub": "Everything loads by itself on any network, from everyone here, contacts or not", // en
-  "mediaDownload.neverSub": "Everything waits until you tap it", // en
-  "mediaDownload.rowDefault": "Default: as Settings says", // en
-  "mediaDownload.rowAlways": "Always: loads by itself", // en
-  "mediaDownload.rowNever": "Never: waits for a tap", // en
-  "mediaDownload.note": "Your own media always shows. A file over 100 MB always waits for a tap.", // en
-  "mediaDownload.waitingNote": "Until you accept this chat, media from people who aren’t your contacts waits for a tap, whatever you pick here.", // en
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "business.theirTime": "Is am {city} é an t-am",
+  "business.address": "Seoladh",
+  "business.website": "Suíomh gréasáin",
+  "business.email": "Ríomhphost",
+  "business.catalogue": "Catalóg",
+  "business.catalogueCount_one": "{count} mhír",
+  "business.catalogueCount_other": "{count} mír",
+  "business.catalogueCount_two": "{count} mhír",
+  "business.catalogueCount_few": "{count} mhír",
+  "business.catalogueCount_many": "{count} mbír",
+  "business.catalogueEmpty": "Níl aon rud sa chatalóg go fóill.",
+  "business.catalogueFailed": "Níor luchtaíodh an chatalóg.",
+  "business.publicNote": "Tá próifíl ghnó poiblí. Tá do chomhráite le gnó criptithe ó cheann go ceann, cosúil le gach comhrá ar Parley.",
+  "business.item.ask": "Fiafraigh faoi seo",
+  "business.item.openLink": "Oscail an nasc",
+  "business.item.noPrice": "Fiafraigh faoin bpraghas",
+  "business.item.photo": "Grianghraf {n} as {count}",
+  "business.item.open": "Oscail {name}",
+  "business.labels": "Lipéid",
+  "business.labelsNone": "Ceann ar bith",
 };

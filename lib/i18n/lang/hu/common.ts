@@ -74,7 +74,7 @@ export const hu: Translation<typeof en> = {
   "languageName.rw": "Kinyarvanda",
   "languageName.ko": "Koreai",
   "languageName.ky": "Kirgiz",
-  "languageName.lo": "Lao", // en
+  "languageName.lo": "Laoszi",
   "languageName.lv": "Lett",
   "languageName.lt": "Litván",
   "languageName.mk": "Macedón",

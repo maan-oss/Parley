@@ -49,6 +49,8 @@ export const el: Translation<typeof en> = {
   "meet.translateOff": "Η μετάφραση δεν έχει ρυθμιστεί σε αυτόν τον διακομιστή του Parley.",
   "meet.translateLimit": "Πάρα πολλές μεταφράσεις ταυτόχρονα. Περιμένετε ένα λεπτό και δοκιμάστε ξανά.",
   "meet.translateTooLong": "Αυτό το μήνυμα είναι πολύ μεγάλο για μετάφραση.",
+  "meet.translateUnknown": "Το Parley δεν μπόρεσε να εντοπίσει σε ποια γλώσσα είναι αυτό το μήνυμα.",
+  "meet.translateNotHere": "Αυτή η συσκευή δεν μπορεί ακόμη να μεταφράσει τη γλώσσα αυτού του μηνύματος.",
   "network": "Παρουσιάστηκε πρόβλημα. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.",
   "auth.nameMissing": "Προσθέστε το όνομά σας.",
   "auth.handleInvalid": "Τα ονόματα χρήστη περιέχουν 3–24 γράμματα, αριθμούς, τελείες ή κάτω παύλες.",
@@ -64,6 +66,18 @@ export const el: Translation<typeof en> = {
   "auth.recoveryMismatch": "Αυτός ο κωδικός ανάκτησης δεν αντιστοιχεί σε αυτό το όνομα χρήστη.",
   "auth.botCheck": "Δεν μπορέσαμε να επιβεβαιώσουμε ότι είστε άνθρωπος. Ολοκληρώστε τον έλεγχο και δοκιμάστε ξανά.",
   "settings.languageUnavailable": "Αυτή η γλώσσα δεν είναι διαθέσιμη.",
+  "settings.setByParent": "Αυτό ορίστηκε από τον γονέα ή κηδεμόνα σας στην Οικογένεια, οπότε δεν μπορεί να αλλάξει εδώ.",
+  "family.meetOff": "Η λειτουργία «Γνωρίστε ανθρώπους» είναι απενεργοποιημένη για τον λογαριασμό σας στην Οικογένεια.",
+  "family.channelsOff": "Τα κανάλια είναι απενεργοποιημένα για τον λογαριασμό σας στην Οικογένεια.",
+  "family.teenCantSupervise": "Ένας λογαριασμός υπό επίβλεψη δεν μπορεί να επιβλέπει άλλον.",
+  "family.codeWrong": "Ο κωδικός δεν είναι σωστός ή έχει λήξει. Ζητήστε νέο.",
+  "family.ownCode": "Αυτός είναι ο δικός σας κωδικός. Εισαγάγετέ τον στο τηλέφωνο του εφήβου.",
+  "family.alreadySupervised": "Ο λογαριασμός σας ανήκει ήδη σε μια οικογένεια.",
+  "family.parentCantJoin": "Επιβλέπετε έναν λογαριασμό, οπότε ο δικός σας δεν μπορεί να τεθεί και αυτός υπό επίβλεψη.",
+  "family.tooManyTries": "Πάρα πολλές προσπάθειες. Περιμένετε 15 λεπτά και δοκιμάστε ξανά.",
+  "family.gone": "Αυτός ο σύνδεσμος οικογένειας άλλαξε. Ανοίξτε ξανά την Οικογένεια για να δείτε την τρέχουσα κατάσταση.",
+  "family.rulesUnavailable": "Οι ρυθμίσεις δεν αποθηκεύτηκαν. Δοκιμάστε ξανά.",
+  "family.askGone": "Αυτό το αίτημα έχει ήδη απαντηθεί ή η ομάδα ή το άτομο που το έκανε δεν υπάρχει πια.",
   "chats.shortcutsFull": "Οι συντομεύσεις είναι γεμάτες. Αφαιρέστε πρώτα μία (έως {max}).",
   "pin.digits": "Χρησιμοποιήστε 4 έως 6 ψηφία.",
   "pin.mismatch": "Τα PIN δεν ταιριάζουν. Επιλέξτε ξανά το PIN σας.",
@@ -168,6 +182,9 @@ export const el: Translation<typeof en> = {
   "schedule.badTime": "Επιλέξτε ώρα τουλάχιστον ένα λεπτό από τώρα και εντός ενός έτους.",
   "schedule.tooMany": "Έχετε πάρα πολλά προγραμματισμένα μηνύματα. Στείλτε ή ακυρώστε μερικά πρώτα.",
   "schedule.gone": "Αυτό το προγραμματισμένο μήνυμα έχει ήδη σταλεί ή ακυρωθεί.",
+  "schedule.statusBadTime": "Επιλέξτε ώρα τουλάχιστον ένα λεπτό από τώρα και εντός 30 ημερών.",
+  "schedule.statusTooMany": "Έχετε πάρα πολλές προγραμματισμένες ενημερώσεις. Κοινοποιήστε ή ακυρώστε μερικές πρώτα.",
+  "schedule.statusGone": "Αυτή η προγραμματισμένη ενημέρωση έχει ήδη κοινοποιηθεί ή ακυρωθεί.",
   "chats.notMember": "Δεν είστε μέλος αυτής της συνομιλίας.",
   "chats.blocked": "Δεν μπορείτε να στείλετε μήνυμα σε αυτή την επαφή.",
   "chats.notInList": "Αυτή η συνομιλία δεν είναι στη λίστα σας.",
@@ -373,64 +390,47 @@ export const el: Translation<typeof en> = {
   "channels.postNotFound": "Αυτή η ανάρτηση δεν υπάρχει πια.",
   "e2e.directDevices": "Αυτό το άτομο έχει νέα συσκευή, γι’ αυτό το μήνυμα δεν στάλθηκε. Δοκιμάστε να το στείλετε ξανά.",
   "channels.editWindowClosed": "Μια ανάρτηση μπορεί να επεξεργαστεί για 30 ημέρες μετά τη δημοσίευσή της.",
-  "channels.cannotPost": "Only the owner and admins can post in this channel.", // en
-  "channels.ownerOnly": "Only the channel’s owner can do that.", // en
-  "channels.adminOnly": "Only the channel’s owner and admins can do that.", // en
-  "channels.notYourPost": "Admins can only change or delete their own posts.", // en
-  "channels.adminNotFollower": "Only people who follow the channel can be made admins.", // en
-  "channels.adminsFull": "A channel can have at most {max} admins.", // en
-  "channels.pollInvalid": "That poll couldn’t be read. Make it again.", // en
-  "channels.pollQuestionRequired": "Ask a question for the poll.", // en
-  "channels.pollQuestionTooLong": "A poll question can be at most {max} characters.", // en
-  "channels.pollOptionTooLong": "A poll option can be at most {max} characters.", // en
-  "channels.pollOptions": "A poll needs {min} to {max} different options.", // en
-  "channels.notPoll": "That post doesn’t have a poll.", // en
-  "channels.pollClosed": "Voting on this poll has closed.", // en
-  "channels.voteInvalid": "Pick one of the poll’s options.", // en
-  "channels.commentsOff": "Comments are turned off in this channel.", // en
-  "channels.commentRequired": "Write a comment first.", // en
-  "channels.commentTooLong": "A comment can be at most {max} characters.", // en
-  "channels.commentNotFound": "That comment isn’t here any more.", // en
-  "channels.notYourComment": "You can only delete your own comments.", // en
-  "channels.reportOwn": "You can’t report your own comment.", // en
-  "channels.scheduleBadTime": "Pick a time at least a minute from now, and within a year.", // en
-  "channels.scheduleTooMany": "This channel already has {max} scheduled posts. Post or cancel some first.", // en
-  "channels.scheduleGone": "That post has already gone out or been cancelled.", // en
-  "channels.authorCannotPost": "It wasn’t posted: whoever scheduled it is no longer an admin of this channel.", // en
-  "channels.scheduleFailed": "It couldn’t be posted. Change its time or post it now to try again.", // en
-  "settings.setByParent": "Your parent or carer set this in Family, so it can’t be changed here.", // en
-  "family.meetOff": "Meet people is turned off for your account in Family.", // en
-  "family.channelsOff": "Channels are turned off for your account in Family.", // en
-  "family.teenCantSupervise": "A supervised account can’t supervise another one.", // en
-  "family.codeWrong": "That code isn’t right, or it has run out. Ask for a new one.", // en
-  "family.ownCode": "That’s your own code. Enter it on your teen’s phone.", // en
-  "family.alreadySupervised": "Your account is already in a family.", // en
-  "family.parentCantJoin": "You supervise an account, so yours can’t be supervised as well.", // en
-  "family.tooManyTries": "Too many tries. Wait 15 minutes, then try again.", // en
-  "family.gone": "This family link has changed. Open Family again to see where it stands.", // en
-  "family.rulesUnavailable": "Those settings couldn’t be saved. Try again.", // en
-  "family.askGone": "This request was already answered, or the group or the person who asked is gone.", // en
-  "meet.translateUnknown": "Parley couldn’t tell which language this message is in.", // en
-  "meet.translateNotHere": "This device can’t translate this message’s language yet.", // en
-  "business.off": "Turn on Business tools first, in Settings.", // en
-  "business.categoryUnavailable": "Pick one of the categories in the list.", // en
-  "business.textTooLong": "That’s longer than this field allows ({max} characters).", // en
-  "business.websiteInvalid": "That web address doesn’t look right. Write it like shop.example.com.", // en
-  "business.emailInvalid": "That email address doesn’t look right.", // en
-  "business.hoursInvalid": "Those opening hours couldn’t be saved. Check each day’s times.", // en
-  "business.itemName": "Give the item a name.", // en
-  "business.itemsFull": "A catalogue can hold {max} items. Remove one to add another.", // en
-  "business.priceInvalid": "Write the price as a number, like 250 or 99.50.", // en
-  "business.currencyUnavailable": "Pick one of the currencies in the list.", // en
-  "business.photosTooMany": "An item can have up to {max} photos.", // en
-  "business.photoMissing": "A photo didn’t finish uploading. Add it again.", // en
-  "business.linkInvalid": "That link doesn’t look right. Write it like shop.example.com/item.", // en
-  "business.itemGone": "That item isn’t in the catalogue any more.", // en
-  "business.notBusiness": "This account doesn’t have a business profile.", // en
-  "business.labelsTooMany": "You can have up to {max} labels.", // en
-  "business.labelUnavailable": "That label couldn’t be saved. Check its name.", // en
-  "business.quickRepliesInvalid": "Those quick replies couldn’t be saved. Each needs a shortcut of its own and some words.", // en
-  "schedule.statusBadTime": "Pick a time at least a minute from now, and within 30 days.", // en
-  "schedule.statusTooMany": "You have too many scheduled updates. Share or cancel some first.", // en
-  "schedule.statusGone": "That scheduled update has already been shared or cancelled.", // en
+  "channels.cannotPost": "Μόνο ο ιδιοκτήτης και οι διαχειριστές μπορούν να δημοσιεύουν σε αυτό το κανάλι.",
+  "channels.ownerOnly": "Μόνο ο ιδιοκτήτης του καναλιού μπορεί να το κάνει αυτό.",
+  "channels.adminOnly": "Μόνο ο ιδιοκτήτης και οι διαχειριστές του καναλιού μπορούν να το κάνουν αυτό.",
+  "channels.notYourPost": "Οι διαχειριστές μπορούν να αλλάζουν ή να διαγράφουν μόνο τις δικές τους αναρτήσεις.",
+  "channels.adminNotFollower": "Μόνο όσοι ακολουθούν το κανάλι μπορούν να γίνουν διαχειριστές.",
+  "channels.adminsFull": "Ένα κανάλι μπορεί να έχει το πολύ {max} διαχειριστές.",
+  "channels.pollInvalid": "Η δημοσκόπηση δεν μπόρεσε να διαβαστεί. Δημιουργήστε την ξανά.",
+  "channels.pollQuestionRequired": "Γράψτε μια ερώτηση για τη δημοσκόπηση.",
+  "channels.pollQuestionTooLong": "Η ερώτηση μιας δημοσκόπησης μπορεί να έχει το πολύ {max} χαρακτήρες.",
+  "channels.pollOptionTooLong": "Μια επιλογή δημοσκόπησης μπορεί να έχει το πολύ {max} χαρακτήρες.",
+  "channels.pollOptions": "Μια δημοσκόπηση χρειάζεται από {min} έως {max} διαφορετικές επιλογές.",
+  "channels.notPoll": "Αυτή η ανάρτηση δεν έχει δημοσκόπηση.",
+  "channels.pollClosed": "Η ψηφοφορία σε αυτή τη δημοσκόπηση έχει κλείσει.",
+  "channels.voteInvalid": "Επιλέξτε μία από τις επιλογές της δημοσκόπησης.",
+  "channels.commentsOff": "Τα σχόλια είναι απενεργοποιημένα σε αυτό το κανάλι.",
+  "channels.commentRequired": "Γράψτε πρώτα ένα σχόλιο.",
+  "channels.commentTooLong": "Ένα σχόλιο μπορεί να έχει το πολύ {max} χαρακτήρες.",
+  "channels.commentNotFound": "Αυτό το σχόλιο δεν υπάρχει πια.",
+  "channels.notYourComment": "Μπορείτε να διαγράψετε μόνο τα δικά σας σχόλια.",
+  "channels.reportOwn": "Δεν μπορείτε να αναφέρετε το δικό σας σχόλιο.",
+  "channels.scheduleBadTime": "Επιλέξτε ώρα τουλάχιστον ένα λεπτό από τώρα και εντός ενός έτους.",
+  "channels.scheduleTooMany": "Αυτό το κανάλι έχει ήδη {max} προγραμματισμένες αναρτήσεις. Δημοσιεύστε ή ακυρώστε μερικές πρώτα.",
+  "channels.scheduleGone": "Αυτή η ανάρτηση έχει ήδη δημοσιευτεί ή ακυρωθεί.",
+  "channels.authorCannotPost": "Δεν δημοσιεύτηκε: όποιος την προγραμμάτισε δεν είναι πια διαχειριστής αυτού του καναλιού.",
+  "channels.scheduleFailed": "Δεν μπόρεσε να δημοσιευτεί. Αλλάξτε την ώρα της ή δημοσιεύστε την τώρα για να δοκιμάσετε ξανά.",
+  "business.off": "Ενεργοποιήστε πρώτα τα Εργαλεία επιχείρησης, στις Ρυθμίσεις.",
+  "business.categoryUnavailable": "Επιλέξτε μία από τις κατηγορίες της λίστας.",
+  "business.textTooLong": "Είναι μεγαλύτερο από όσο επιτρέπει αυτό το πεδίο ({max} χαρακτήρες).",
+  "business.websiteInvalid": "Αυτή η διεύθυνση ιστού δεν φαίνεται σωστή. Γράψτε την όπως shop.example.com.",
+  "business.emailInvalid": "Αυτή η διεύθυνση email δεν φαίνεται σωστή.",
+  "business.hoursInvalid": "Το ωράριο δεν αποθηκεύτηκε. Ελέγξτε τις ώρες κάθε ημέρας.",
+  "business.itemName": "Δώστε ένα όνομα στο προϊόν.",
+  "business.itemsFull": "Ένας κατάλογος χωράει έως {max} προϊόντα. Αφαιρέστε ένα για να προσθέσετε άλλο.",
+  "business.priceInvalid": "Γράψτε την τιμή ως αριθμό, π.χ. 250 ή 99.50.",
+  "business.currencyUnavailable": "Επιλέξτε ένα από τα νομίσματα της λίστας.",
+  "business.photosTooMany": "Ένα προϊόν μπορεί να έχει έως {max} φωτογραφίες.",
+  "business.photoMissing": "Μια φωτογραφία δεν ολοκλήρωσε τη μεταφόρτωση. Προσθέστε την ξανά.",
+  "business.linkInvalid": "Αυτός ο σύνδεσμος δεν φαίνεται σωστός. Γράψτε τον όπως shop.example.com/item.",
+  "business.itemGone": "Αυτό το προϊόν δεν υπάρχει πια στον κατάλογο.",
+  "business.notBusiness": "Αυτός ο λογαριασμός δεν έχει προφίλ επιχείρησης.",
+  "business.labelsTooMany": "Μπορείτε να έχετε έως {max} ετικέτες.",
+  "business.labelUnavailable": "Η ετικέτα δεν αποθηκεύτηκε. Ελέγξτε το όνομά της.",
+  "business.quickRepliesInvalid": "Οι γρήγορες απαντήσεις δεν αποθηκεύτηκαν. Κάθε μία χρειάζεται δική της συντόμευση και κάποιο κείμενο.",
 };

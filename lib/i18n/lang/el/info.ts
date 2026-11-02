@@ -13,6 +13,13 @@ export const el: Translation<typeof en> = {
   "memberAdmin": "{name}, διαχειριστής",
   "members_one": "{count} μέλος",
   "members_other": "{count} μέλη",
+  "membersSeeAll_one": "See all {count}", // en
+  "membersSeeAll_other": "See all {count}", // en
+  "membersSeeAllHint": "Search by name or username", // en
+  "membersSearch": "Search members", // en
+  "membersNoMatch": "No member matches “{query}”", // en
+  "membersFound_one": "{count} member found", // en
+  "membersFound_other": "{count} members found", // en
   "subtitle.group_one": "Ομάδα · {count} μέλος",
   "subtitle.group_other": "Ομάδα · {count} μέλη",
   "subtitle.channel_one": "Κανάλι · {count} μέλος",
@@ -203,6 +210,11 @@ export const el: Translation<typeof en> = {
   "translate.tipOne": "Για να μεταφράσετε ένα μόνο μήνυμα, πατήστε παρατεταμένα πάνω του και επιλέξτε Μετάφραση.",
   "translate.tipOriginal": "Κάτω από μια μετάφραση, πατήστε Εμφάνιση πρωτοτύπου για να δείτε τα λόγια όπως στάλθηκαν.",
   "translate.tipPrivacy": "Η υπηρεσία μετάφρασης του Parley κάνει τη μετάφραση. Μόνο εσείς βλέπετε το αποτέλεσμα, και τα δικά σας μηνύματα στέλνονται όπως τα γράψατε.",
+  "translate.tipDevice": "Αυτή η συσκευή κάνει τη μετάφραση όταν μπορεί, ώστε τα λόγια να μένουν σε αυτήν. Μόνο εσείς βλέπετε το αποτέλεσμα και τα δικά σας μηνύματα στέλνονται όπως τα γράψατε.",
+  "translate.server": "Χρήση του διακομιστή του Parley",
+  "translate.serverOn": "Όταν η συσκευή δεν μπορεί, τα λόγια πηγαίνουν στον διακομιστή του Parley, που δεν κρατά τίποτα.",
+  "translate.serverOff": "Μεταφράζει μόνο αυτή η συσκευή. Τα μηνύματα που δεν μπορεί να μεταφράσει μένουν όπως είναι.",
+  "translate.serverAsk": "Το Parley ρωτά την πρώτη φορά που αυτή η συσκευή δεν μπορεί να μεταφράσει ένα μήνυμα.",
   "privacy.name": "Απόρρητο συνομιλίας",
   "privacy.onShort": "Χωρίς εξαγωγή, προώθηση ή αποθήκευση πολυμέσων",
   "privacy.offShort": "Διακοπή εξαγωγής, προώθησης και αποθήκευσης πολυμέσων",
@@ -323,6 +335,19 @@ export const el: Translation<typeof en> = {
   "notify.vibrateLong": "Μεγάλη",
   "notify.vibrateNone": "Αυτή η συσκευή δεν δονείται για το Parley. Η επιλογή εξακολουθεί να ισχύει στο τηλέφωνό σας.",
   "notify.vibrateHint": "Ένα μήνυμα σε αυτή τη συνομιλία δονείται έτσι όσο το Parley είναι ανοιχτό, και το ίδιο κάνουν οι ειδοποιήσεις του όπου το επιτρέπει το τηλέφωνο.",
+  "mediaDownload.title": "Αυτόματη λήψη πολυμέσων",
+  "mediaDownload.default": "Προεπιλογή",
+  "mediaDownload.always": "Πάντα",
+  "mediaDownload.never": "Ποτέ",
+  "mediaDownload.defaultSub": "Όπως ορίζουν οι λίστες σας στις Ρυθμίσεις για κάθε δίκτυο",
+  "mediaDownload.alwaysSub": "Φωτογραφίες, βίντεο, ήχοι και έγγραφα φορτώνονται μόνα τους σε οποιοδήποτε δίκτυο",
+  "mediaDownload.alwaysGroupSub": "Όλα φορτώνονται μόνα τους σε οποιοδήποτε δίκτυο, από όλους εδώ, επαφές ή μη",
+  "mediaDownload.neverSub": "Όλα περιμένουν μέχρι να τα πατήσετε",
+  "mediaDownload.rowDefault": "Προεπιλογή: όπως ορίζουν οι Ρυθμίσεις",
+  "mediaDownload.rowAlways": "Πάντα: φορτώνονται μόνα τους",
+  "mediaDownload.rowNever": "Ποτέ: περιμένουν πάτημα",
+  "mediaDownload.note": "Τα δικά σας πολυμέσα εμφανίζονται πάντα. Ένα αρχείο άνω των 100 MB περιμένει πάντα πάτημα.",
+  "mediaDownload.waitingNote": "Μέχρι να αποδεχτείτε αυτή τη συνομιλία, τα πολυμέσα από άτομα που δεν είναι στις επαφές σας περιμένουν πάτημα, ό,τι και αν επιλέξετε εδώ.",
   "notify.summary": "{tone} · δόνηση: {vibration}",
   "notify.note": "Μόνο για αυτή τη συνομιλία, σε όλες τις συσκευές σας. Όταν το Parley είναι κλειστό, οι ειδοποιήσεις χρησιμοποιούν τον ήχο του ίδιου του τηλεφώνου και φτάνουν αθόρυβα όταν η συνομιλία έχει οριστεί σε Αθόρυβο.",
   "common.title_one": "{count} κοινή ομάδα",
@@ -354,74 +379,49 @@ export const el: Translation<typeof en> = {
   "encryption.scan.otherBody": "Ζητήστε από τον/την {name} να ανοίξει τον αριθμό ασφαλείας της συνομιλίας σας και να δείξει τον κωδικό.",
   "encryption.scan.noCamera": "Η κάμερα δεν είναι διαθέσιμη",
   "encryption.scan.noCameraBody": "Επιτρέψτε την κάμερα στο Parley ή συγκρίνετε τους αριθμούς με τον/την {name}.",
-  "encryption.directory.checking": "Checking Parley’s key directory…", // en
-  "encryption.directory.checked": "Checked in Parley’s key directory · {when}", // en
-  "encryption.directory.unchecked": "Not checked in Parley’s key directory yet", // en
-  "encryption.directory.how": "How this works", // en
-  "encryption.directory.failed": "These keys don’t match Parley’s key directory", // en
-  "encryption.directory.failedBody": "Your app couldn’t confirm that the keys it was given for {name} are the ones Parley lists for everyone. Compare safety numbers in person before you share anything private.", // en
-  "encryption.directory.howTitle": "Key directory", // en
-  "encryption.directory.howHeading": "Everyone sees the same list of keys", // en
-  "encryption.directory.howIntro": "Your app checked that the keys it uses to encrypt to {name} are in Parley’s key directory.", // en
-  "encryption.directory.howFailed": "This time the check failed: the keys your app was given for {name} weren’t in the list everyone sees, or the list wasn’t the one your app saw before.", // en
-  "encryption.directory.howList": "The key directory is a public list of every key Parley hands out. Keys are only ever added to it. Nothing in it can be changed or taken out.", // en
-  "encryption.directory.howSame": "Everyone’s app sees the same list. Each time yours looks, it checks that the list has only grown since the last time.", // en
-  "encryption.directory.howFool": "To slip in a key that isn’t {name}’s, Parley would have to show different lists to different people. Your app checks for that.", // en
-  "encryption.directory.howOwn": "{name}’s app watches the list for their own account and warns them if a key shows up that isn’t one of their devices. Yours does the same for you.", // en
-  "encryption.directory.howFoot": "This happens on its own, in the background. Comparing safety numbers in person is still the surest check.", // en
-  "translate.tipDevice": "This device does the translating when it can, so the words stay on it. Only you see the result, and your own messages go as you wrote them.", // en
-  "translate.server": "Use Parley’s server", // en
-  "translate.serverOn": "When this device can’t, the words go to Parley’s server, which keeps nothing.", // en
-  "translate.serverOff": "Only this device translates. Messages it can’t do stay as they are.", // en
-  "translate.serverAsk": "Parley asks the first time this device can’t translate a message.", // en
-  "business.mark": "Business", // en
-  "business.markLabel": "Business account", // en
-  "business.hours": "Hours", // en
-  "business.openNow": "Open now", // en
-  "business.closedNow": "Closed now", // en
-  "business.awayNow": "Away right now", // en
-  "business.closesAt": "Closes at {time}", // en
-  "business.opensToday": "Opens today at {time}", // en
-  "business.opensTomorrow": "Opens tomorrow at {time}", // en
-  "business.opensOn": "Opens {day} at {time}", // en
-  "business.allDay": "Open 24 hours", // en
-  "business.closedDay": "Closed", // en
+  "encryption.directory.checking": "Έλεγχος στον κατάλογο κλειδιών του Parley…",
+  "encryption.directory.checked": "Ελέγχθηκε στον κατάλογο κλειδιών του Parley · {when}",
+  "encryption.directory.unchecked": "Δεν έχει ελεγχθεί ακόμη στον κατάλογο κλειδιών του Parley",
+  "encryption.directory.how": "Πώς λειτουργεί",
+  "encryption.directory.failed": "Αυτά τα κλειδιά δεν ταιριάζουν με τον κατάλογο κλειδιών του Parley",
+  "encryption.directory.failedBody": "Η εφαρμογή σας δεν μπόρεσε να επιβεβαιώσει ότι τα κλειδιά που έλαβε για τον/την {name} είναι αυτά που καταχωρίζει το Parley για όλους. Συγκρίνετε αριθμούς ασφαλείας αυτοπροσώπως προτού μοιραστείτε οτιδήποτε ιδιωτικό.",
+  "encryption.directory.howTitle": "Κατάλογος κλειδιών",
+  "encryption.directory.howHeading": "Όλοι βλέπουν την ίδια λίστα κλειδιών",
+  "encryption.directory.howIntro": "Η εφαρμογή σας έλεγξε ότι τα κλειδιά που χρησιμοποιεί για να κρυπτογραφεί προς τον/την {name} υπάρχουν στον κατάλογο κλειδιών του Parley.",
+  "encryption.directory.howFailed": "Αυτή τη φορά ο έλεγχος απέτυχε: τα κλειδιά που έλαβε η εφαρμογή σας για τον/την {name} δεν ήταν στη λίστα που βλέπουν όλοι ή η λίστα δεν ήταν αυτή που είχε δει η εφαρμογή σας πριν.",
+  "encryption.directory.howList": "Ο κατάλογος κλειδιών είναι μια δημόσια λίστα με κάθε κλειδί που διανέμει το Parley. Τα κλειδιά μόνο προστίθενται σε αυτήν. Τίποτα δεν μπορεί να αλλάξει ή να αφαιρεθεί.",
+  "encryption.directory.howSame": "Η εφαρμογή του καθενός βλέπει την ίδια λίστα. Κάθε φορά που κοιτάζει η δική σας, ελέγχει ότι η λίστα έχει μόνο μεγαλώσει από την προηγούμενη φορά.",
+  "encryption.directory.howFool": "Για να παρεισφρήσει ένα κλειδί που δεν ανήκει στον/στην {name}, το Parley θα έπρεπε να δείχνει διαφορετικές λίστες σε διαφορετικά άτομα. Η εφαρμογή σας το ελέγχει αυτό.",
+  "encryption.directory.howOwn": "Η εφαρμογή του/της {name} παρακολουθεί τη λίστα για τον δικό του/της λογαριασμό και τον/την προειδοποιεί αν εμφανιστεί κλειδί που δεν ανήκει σε καμία από τις συσκευές του/της. Η δική σας κάνει το ίδιο για εσάς.",
+  "encryption.directory.howFoot": "Αυτό γίνεται αυτόματα, στο παρασκήνιο. Η σύγκριση αριθμών ασφαλείας αυτοπροσώπως παραμένει ο πιο σίγουρος έλεγχος.",
+  "business.mark": "Επιχείρηση",
+  "business.markLabel": "Λογαριασμός επιχείρησης",
+  "business.hours": "Ωράριο",
+  "business.openNow": "Ανοιχτά τώρα",
+  "business.closedNow": "Κλειστά τώρα",
+  "business.awayNow": "Απουσιάζει αυτή τη στιγμή",
+  "business.closesAt": "Κλείνει στις {time}",
+  "business.opensToday": "Ανοίγει σήμερα στις {time}",
+  "business.opensTomorrow": "Ανοίγει αύριο στις {time}",
+  "business.opensOn": "Ανοίγει {day} στις {time}",
+  "business.allDay": "Ανοιχτά όλο το 24ωρο",
+  "business.closedDay": "Κλειστά",
   "business.dayHours": "{open} – {close}", // en
-  "business.theirTime": "Times are {city} time", // en
-  "business.address": "Address", // en
-  "business.website": "Website", // en
+  "business.theirTime": "Οι ώρες είναι σε ώρα {city}",
+  "business.address": "Διεύθυνση",
+  "business.website": "Ιστότοπος",
   "business.email": "Email", // en
-  "business.catalogue": "Catalogue", // en
-  "business.catalogueCount_one": "{count} item", // en
-  "business.catalogueCount_other": "{count} items", // en
-  "business.catalogueEmpty": "Nothing in the catalogue yet.", // en
-  "business.catalogueFailed": "The catalogue didn’t load.", // en
-  "business.publicNote": "A business profile is public. Your chats with a business are end-to-end encrypted, like every chat on Parley.", // en
-  "business.item.ask": "Ask about this", // en
-  "business.item.openLink": "Open link", // en
-  "business.item.noPrice": "Ask for price", // en
-  "business.item.photo": "Photo {n} of {count}", // en
-  "business.item.open": "Open {name}", // en
-  "business.labels": "Labels", // en
-  "business.labelsNone": "None", // en
-  "mediaDownload.title": "Media auto-download", // en
-  "mediaDownload.default": "Default", // en
-  "mediaDownload.always": "Always", // en
-  "mediaDownload.never": "Never", // en
-  "mediaDownload.defaultSub": "As your lists in Settings say for each network", // en
-  "mediaDownload.alwaysSub": "Photos, videos, audio and documents load by themselves on any network", // en
-  "mediaDownload.alwaysGroupSub": "Everything loads by itself on any network, from everyone here, contacts or not", // en
-  "mediaDownload.neverSub": "Everything waits until you tap it", // en
-  "mediaDownload.rowDefault": "Default: as Settings says", // en
-  "mediaDownload.rowAlways": "Always: loads by itself", // en
-  "mediaDownload.rowNever": "Never: waits for a tap", // en
-  "mediaDownload.note": "Your own media always shows. A file over 100 MB always waits for a tap.", // en
-  "mediaDownload.waitingNote": "Until you accept this chat, media from people who aren’t your contacts waits for a tap, whatever you pick here.", // en
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "business.catalogue": "Κατάλογος",
+  "business.catalogueCount_one": "{count} προϊόν",
+  "business.catalogueCount_other": "{count} προϊόντα",
+  "business.catalogueEmpty": "Δεν υπάρχει τίποτα στον κατάλογο ακόμη.",
+  "business.catalogueFailed": "Ο κατάλογος δεν φορτώθηκε.",
+  "business.publicNote": "Το προφίλ επιχείρησης είναι δημόσιο. Οι συνομιλίες σας με μια επιχείρηση είναι κρυπτογραφημένες από άκρο σε άκρο, όπως κάθε συνομιλία στο Parley.",
+  "business.item.ask": "Ρωτήστε για αυτό",
+  "business.item.openLink": "Άνοιγμα συνδέσμου",
+  "business.item.noPrice": "Ρωτήστε για την τιμή",
+  "business.item.photo": "Φωτογραφία {n} από {count}",
+  "business.item.open": "Άνοιγμα: {name}",
+  "business.labels": "Ετικέτες",
+  "business.labelsNone": "Καμία",
 };

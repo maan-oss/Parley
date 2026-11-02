@@ -159,24 +159,24 @@ export const sq: Translation<typeof en> = {
   "event.remind.formHint": "Të gjithë ata që përgjigjen “Do të vij” kujtohen atëherë. Secili mund ta ndryshojë të vetën.",
   "event.withGuests_one": "{name} +{count}", // en
   "event.withGuests_other": "{name} +{count}", // en
-  "event.repeat.weekly": "Every week", // en
-  "event.repeat.monthly": "Every month", // en
-  "event.repeat.none": "Doesn’t repeat", // en
-  "event.repeat.label": "Repeats", // en
-  "event.theirTime": "{time} in {place}, {name}’s time", // en
-  "event.yourZoneTime": "{time} in {place}, where you made it", // en
-  "event.guests_one": "Bringing {count} guest", // en
-  "event.guests_other": "Bringing {count} guests", // en
-  "event.guestLess": "One guest fewer", // en
-  "event.guestMore": "One more guest", // en
-  "event.joinCall": "Join call", // en
-  "event.details": "What’s it about? (optional)", // en
-  "event.ends": "Ends", // en
-  "event.endsBefore": "It has to end after it starts.", // en
-  "event.allowGuests": "Guests can bring someone", // en
-  "event.callLink": "Add a call link", // en
-  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
-  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.repeat.weekly": "Çdo javë",
+  "event.repeat.monthly": "Çdo muaj",
+  "event.repeat.none": "Nuk përsëritet",
+  "event.repeat.label": "Përsëritet",
+  "event.theirTime": "{time} në {place}, koha e {name}",
+  "event.yourZoneTime": "{time} në {place}, ku e krijuat",
+  "event.guests_one": "Sjell {count} të ftuar",
+  "event.guests_other": "Sjell {count} të ftuar",
+  "event.guestLess": "Një i ftuar më pak",
+  "event.guestMore": "Edhe një i ftuar",
+  "event.joinCall": "Bashkohu te telefonata",
+  "event.details": "Për çfarë bëhet fjalë? (opsional)",
+  "event.ends": "Mbaron",
+  "event.endsBefore": "Duhet të mbarojë pasi të fillojë.",
+  "event.allowGuests": "Të ftuarit mund të sjellin dikë",
+  "event.callLink": "Shto link telefonate",
+  "event.callLinkNote": "Njerëzit mund të bashkohen në një telefonatë video Parley për të, nga ngjarja.",
+  "event.callLinkFailed": "Linku i telefonatës nuk u krijua dot. Ngjarja nuk u dërgua.",
   "event.calendar.action": "Shto në kalendar",
   "event.calendar.title": "Shto në kalendar",
   "event.calendar.google": "Google Calendar", // en
@@ -222,6 +222,21 @@ export const sq: Translation<typeof en> = {
   "voice.pause": "Pauzo mesazhin zanor",
   "voice.yours": "Mesazhi juaj zanor",
   "voice.transcript": "Transkripti",
+  "voice.transcribe": "Transkribo",
+  "voice.transcriptHere": "Transkript, i shkruar në këtë pajisje",
+  "voice.transcribing": "Po shkruhet…",
+  "voice.transcribingPercent": "Po shkruhet… {percent}",
+  "voice.gettingReady": "Po përgatitet {language} në këtë pajisje…",
+  "voice.gettingReadyPhone": "Po përgatitet {language} në këtë telefon…",
+  "voice.readyLater": "{language} po shkarkohet në këtë telefon. Provoni përsëri pas pak.",
+  "voice.cantPhone": "Ky telefon ende nuk mund t’i shkruajë mesazhet zanore",
+  "voice.cantBrowser": "Ky shfletues ende nuk mund t’i shkruajë mesazhet zanore",
+  "voice.cantLanguage": "Kjo pajisje ende nuk mund ta shkruajë {language}",
+  "voice.cantLanguagePhone": "Ky telefon ende nuk mund ta shkruajë {language}",
+  "voice.noWords": "Në këtë mesazh zanor nuk u dëgjua asnjë fjalë.",
+  "voice.tooLong": "Ky mesazh zanor është shumë i gjatë për t’u shkruar në këtë telefon.",
+  "voice.needsMicrophone": "Android e lejon Parley të shkruajë mesazhet zanore vetëm me lejen e mikrofonit.",
+  "voice.transcribeFailed": "Ky mesazh zanor nuk u shkrua dot. Provoni përsëri pas pak.",
   "voice.theirs": "Një mesazh zanor",
   "voice.record": "Regjistro një mesazh zanor",
   "voice.recording": "Po regjistrohet…",
@@ -261,6 +276,8 @@ export const sq: Translation<typeof en> = {
   "videoNote.theirs": "Një mesazh video",
   "mention.message": "Shkruaj {name}",
   "mention.everyone": "Të gjithë në këtë grup",
+  "mention.tag_one": "Përmend · {count} person",
+  "mention.tag_other": "Përmend · {count} persona",
   "mention.list": "Përmend dikë",
   "composer.placeholder": "Mesazh",
   "composer.editPlaceholder": "Redakto mesazhin",
@@ -464,6 +481,8 @@ export const sq: Translation<typeof en> = {
   "forward.manyNote": "Përcjellë shumë herë. Për të ngadalësuar përhapjen e thashethemeve, mund të shkojë vetëm te një bisedë në të njëjtën kohë.",
   "forward.limitChats": "Mund të përcillni deri në {count} biseda në të njëjtën kohë",
   "forward.limitGroups": "Një mesazh i përcjellë mund të shkojë vetëm te një grup në të njëjtën kohë",
+  "forward.viralOff": "Në këtë grup, vetëm administratorët mund të ndajnë mesazhe të përcjella shumë herë",
+  "forward.viralOffShort": "Vetëm administratorët mund ta ndajnë këtë këtu",
   "forward.noMatch": "Asnjë bisedë nuk përputhet me “{query}”",
   "forward.noChats": "Ende nuk ka biseda ku të përcillni",
   "forward.doneChats_one": "U përcoll te {count} bisedë",
@@ -572,7 +591,7 @@ export const sq: Translation<typeof en> = {
   "pay.form.total": "Gjithsej",
   "pay.form.amount": "Shuma",
   "pay.form.limit": "Deri në {max} për pagesë",
-  "pay.form.each_one": "{each} from {count} person", // en
+  "pay.form.each_one": "{each} secili, nga {count} person",
   "pay.form.each_other": "{each} secili, nga {count} persona",
   "pay.form.eachWithYou_one": "{each} secili, i ndarë në {count} pjesë me ju",
   "pay.form.eachWithYou_other": "{each} secili, i ndarë në {count} pjesë me ju",
@@ -707,7 +726,24 @@ export const sq: Translation<typeof en> = {
   "pdf.share": "Ndaj",
   "pdf.zoomIn": "Zmadho",
   "pdf.zoomOut": "Zvogëlo",
+  "pdf.copyText": "Kopjo tekstin",
+  "pdf.textCopied": "Teksti u kopjua",
+  "pdf.copyFailed": "Teksti nuk u kopjua dot",
   "pdf.label": "{name}, PDF", // en
+  "pdf.find.open": "Kërko në dokument",
+  "pdf.find.label": "Kërko në dokument",
+  "pdf.find.placeholder": "Kërko në dokument",
+  "pdf.find.close": "Mbyll kërkimin",
+  "pdf.find.next": "Rezultati tjetër",
+  "pdf.find.previous": "Rezultati i mëparshëm",
+  "pdf.find.count": "{n} nga {count}",
+  "pdf.find.countMore": "{n} nga {count}+",
+  "pdf.find.none": "Asnjë rezultat",
+  "pdf.find.searching": "Duke kërkuar…",
+  "pdf.pages.show": "Faqet",
+  "pdf.pages.page": "Faqja {n}",
+  "pdf.pages.hits_one": "Faqja {n}, {count} rezultat",
+  "pdf.pages.hits_other": "Faqja {n}, {count} rezultate",
   "doc.viewerLabel": "{name}", // en
   "doc.noPreview": "Parley nuk mund ta shfaqë këtë lloj skedari. Hapeni në një aplikacion tjetër, ose ruajeni.",
   "doc.openElsewhere": "Hape në një aplikacion tjetër",
@@ -715,8 +751,17 @@ export const sq: Translation<typeof en> = {
   "doc.cutShort": "Po shfaqet fillimi i një skedari të gjatë. Ruajeni për ta parë të plotë.",
   "pinSheet.always": "Deri sa ta heq fiksimin",
   "pinned.noEnd": "Deri sa dikush ta heqë fiksimin",
-  "pinNotice": "{name} pinned a message", // en
-  "pinNoticeYou": "You pinned a message", // en
+  "linkCheck.title": "Kontrolloni këtë link së pari",
+  "linkCheck.lookalike": "Përdor emrin e {brand}, por shkon te {host}, që nuk është faqe interneti e {brand}. Linket mashtruese shpesh huazojnë emrin e një banke ose të një aplikacioni.",
+  "linkCheck.letters": "Adresa e tij përdor shkronja nga një alfabet tjetër që duken si tonat. Është një truk i zakonshëm për t’u dukur si një faqe që e njihni.",
+  "linkCheck.number": "Shkon te një numër i zhveshur në vend të emrit të një faqeje, gjë që bankat dhe dyqanet e vërteta nuk e përdorin.",
+  "linkCheck.short": "Është një link i shkurtuar, prandaj nuk mund ta shihni ku shkon derisa të hapet.",
+  "linkCheck.app": "Shkarkon një skedar aplikacioni. Një aplikacion nga një mesazh mund ta kontrollojë telefonin tuaj.",
+  "linkCheck.note": "Parley i kontrollon linket në telefonin tuaj. Asgjë rreth këtij linku nuk u dërgua askund.",
+  "linkCheck.open": "Hape gjithsesi",
+  "linkCheck.cancel": "Mos e hap",
+  "pinNotice": "{name} fiksoi një mesazh",
+  "pinNoticeYou": "Fiksuat një mesazh",
   "poll.ends": "Anketa mbyllet",
   "poll.end.never": "Kurrë",
   "poll.end.hour": "Pas 1 ore",
@@ -725,84 +770,39 @@ export const sq: Translation<typeof en> = {
   "poll.end.week": "Pas 7 ditësh",
   "poll.endsAt": "{choice} · Mbyllet {when}",
   "poll.closed": "Anketa u mbyll",
-  "poll.closes": "Closes {when}", // en
-  "poll.quiz": "Quiz", // en
-  "poll.hiddenVoters": "Votes are anonymous", // en
-  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
-  "poll.viewResults": "View results", // en
-  "poll.addedBy": "added by {name}", // en
-  "poll.addYours": "Your option", // en
-  "poll.optionExists": "That option is already in the poll", // en
-  "poll.why": "Why:", // en
-  "poll.answerToSee": "Answer to see the results", // en
-  "poll.rightAnswer": "Right answer", // en
-  "poll.quizMode": "Quiz", // en
-  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
-  "poll.pickRight": "Mark {option} as the right answer", // en
-  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
-  "poll.explain": "Why it’s right (optional)", // en
-  "poll.hideVoters": "Hide who voted", // en
-  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
-  "poll.letAdd": "Let people add options", // en
+  "poll.closes": "Mbyllet {when}",
+  "poll.quiz": "Kuiz",
+  "poll.hiddenVoters": "Votat janë anonime",
+  "poll.hiddenNote": "Kjo anketë nuk tregon kush ka votuar, as për personin që e ka krijuar.",
+  "poll.viewResults": "Shiko rezultatet",
+  "poll.addedBy": "shtuar nga {name}",
+  "poll.addYours": "Opsioni juaj",
+  "poll.optionExists": "Ky opsion është tashmë në anketë",
+  "poll.why": "Pse:",
+  "poll.answerToSee": "Përgjigjuni për të parë rezultatet",
+  "poll.rightAnswer": "Përgjigjja e saktë",
+  "poll.quizMode": "Kuiz",
+  "poll.quizModeNote": "Zgjidhni përgjigjen e saktë. Njerëzit e shohin sapo të përgjigjen, dhe nuk mund ta ndryshojnë përgjigjen e tyre.",
+  "poll.pickRight": "Shëno {option} si përgjigjen e saktë",
+  "poll.pickRightFirst": "Prekni rrethin pranë përgjigjes së saktë",
+  "poll.explain": "Pse është e saktë (opsionale)",
+  "poll.hideVoters": "Fshih kush ka votuar",
+  "poll.hideVotersNote": "Të gjithë shohin sa veta votuan për secilin opsion, por jo kush.",
+  "poll.letAdd": "Lejo njerëzit të shtojnë opsione",
   "keyChanged": "Numri i sigurisë i {name} ndryshoi. Prekni për ta kontrolluar.",
-  "pdf.copyText": "Copy text", // en
-  "pdf.textCopied": "Text copied", // en
-  "pdf.copyFailed": "Couldn’t copy the text", // en
-  "pdf.find.open": "Find in document", // en
-  "pdf.find.label": "Find in document", // en
-  "pdf.find.placeholder": "Find in document", // en
-  "pdf.find.close": "Close find", // en
-  "pdf.find.next": "Next match", // en
-  "pdf.find.previous": "Previous match", // en
-  "pdf.find.count": "{n} of {count}", // en
-  "pdf.find.countMore": "{n} of {count}+", // en
-  "pdf.find.none": "No matches", // en
-  "pdf.find.searching": "Searching…", // en
-  "pdf.pages.show": "Pages", // en
-  "pdf.pages.page": "Page {n}", // en
-  "pdf.pages.hits_one": "Page {n}, {count} match", // en
-  "pdf.pages.hits_other": "Page {n}, {count} matches", // en
-  "linkCheck.title": "Check this link first", // en
-  "linkCheck.lookalike": "It uses {brand}’s name, but it goes to {host}, which isn’t a {brand} website. Scam links often borrow a bank’s or an app’s name.", // en
-  "linkCheck.letters": "Its address uses letters from another alphabet that look like ours. It’s a common trick to pass for a website you know.", // en
-  "linkCheck.number": "It goes to a bare number instead of a website’s name, which real banks and shops don’t use.", // en
-  "linkCheck.short": "It’s a shortened link, so you can’t see where it goes until it opens.", // en
-  "linkCheck.app": "It downloads an app file. An app from a message can take over your phone.", // en
-  "linkCheck.note": "Parley checks links on your phone. Nothing about this link was sent anywhere.", // en
-  "linkCheck.open": "Open anyway", // en
-  "linkCheck.cancel": "Don’t open", // en
-  "mention.tag_one": "Tag · {count} person", // en
-  "mention.tag_other": "Tag · {count} people", // en
-  "voice.transcribe": "Transcribe", // en
-  "voice.transcriptHere": "Transcript, written down on this device", // en
-  "voice.transcribing": "Writing it down…", // en
-  "voice.transcribingPercent": "Writing it down… {percent}", // en
-  "voice.gettingReady": "Getting {language} ready on this device…", // en
-  "voice.gettingReadyPhone": "Getting {language} ready on this phone…", // en
-  "voice.readyLater": "{language} is downloading to this phone. Try again in a little while.", // en
-  "voice.cantPhone": "This phone can’t write down voice messages yet", // en
-  "voice.cantBrowser": "This browser can’t write down voice messages yet", // en
-  "voice.cantLanguage": "This device can’t write down {language} yet", // en
-  "voice.cantLanguagePhone": "This phone can’t write down {language} yet", // en
-  "voice.noWords": "No words were heard in this voice message.", // en
-  "voice.tooLong": "This voice message is too long to write down on this phone.", // en
-  "voice.needsMicrophone": "Android lets Parley write down voice messages only with the microphone permission.", // en
-  "voice.transcribeFailed": "This voice message couldn’t be written down. Try again in a moment.", // en
-  "forward.viralOff": "In this group, only admins can share messages forwarded many times", // en
-  "forward.viralOffShort": "Only admins can share this here", // en
-  "preview.product": "Item", // en
-  "preview.productNamed": "Item · {name}", // en
+  "preview.product": "Artikull",
+  "preview.productNamed": "Artikull · {name}",
   "business.headerLine": "{category} · {seen}", // en
-  "business.greetingNote": "From {name}’s business profile, shown by your app. It isn’t a message, so nothing in your chat changes.", // en
-  "business.awayTitle": "{name} is away", // en
-  "business.awayHide": "Hide", // en
-  "business.asking": "Asking about", // en
-  "business.product.view": "View", // en
-  "business.quick.list": "Quick replies", // en
-  "business.quick.manage": "Manage", // en
-  "business.attach": "Catalogue", // en
-  "business.sendTitle": "Send an item", // en
-  "business.sendEmpty": "Your catalogue is empty. Add items in Settings, under Business tools.", // en
-  "business.sendOpen": "Open Business tools", // en
-  "business.sendFailed": "Your catalogue didn’t load. Try again.", // en
+  "business.greetingNote": "Nga profili i biznesit të {name}, shfaqur nga aplikacioni juaj. Nuk është mesazh, ndaj asgjë nuk ndryshon në bisedën tuaj.",
+  "business.awayTitle": "{name} është larg",
+  "business.awayHide": "Fshih",
+  "business.asking": "Po pyet për",
+  "business.product.view": "Shiko",
+  "business.quick.list": "Përgjigje të shpejta",
+  "business.quick.manage": "Menaxho",
+  "business.attach": "Katalogu",
+  "business.sendTitle": "Dërgo një artikull",
+  "business.sendEmpty": "Katalogu juaj është bosh. Shtoni artikuj te Cilësimet, nën Mjetet e biznesit.",
+  "business.sendOpen": "Hap Mjetet e biznesit",
+  "business.sendFailed": "Katalogu juaj nuk u ngarkua. Provoni përsëri.",
 };

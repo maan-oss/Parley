@@ -85,13 +85,13 @@ export const el: Translation<typeof en> = {
   "favorites.rowTitle": "Αγαπημένο",
   "favorites.rowHint": "Εμφανίζεται στα Αγαπημένα",
   "folders.new": "Νέος φάκελος",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
+  "folders.auto": "Αυτόματη προσθήκη",
+  "folders.leaveOut": "Εξαίρεση",
+  "folders.rule.groups": "Όλες οι ομάδες",
+  "folders.rule.direct": "Όλες οι ατομικές συνομιλίες",
+  "folders.rule.unread": "Όλες οι μη αναγνωσμένες συνομιλίες",
+  "folders.rule.excludeMuted": "Συνομιλίες σε σίγαση",
+  "folders.rule.excludeRead": "Συνομιλίες που έχετε διαβάσει",
   "folders.edit": "Επεξεργασία φακέλου",
   "folders.name": "Όνομα φακέλου",
   "folders.chats": "Συνομιλίες σε αυτόν τον φάκελο",
@@ -334,11 +334,11 @@ export const el: Translation<typeof en> = {
   "select.unfavourited_one": "{count} συνομιλία αφαιρέθηκε από τα αγαπημένα",
   "select.unfavourited_other": "{count} συνομιλίες αφαιρέθηκαν από τα αγαπημένα",
   "alert.reacted": "Αντέδρασε στο μήνυμά σας",
-  "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.on": "Ετικέτες: {names}",
+  "labels.menu": "Ετικέτα συνομιλίας",
+  "labels.sheetTitle": "Ετικέτα συνομιλίας",
+  "labels.sheetHint": "Επιλέξτε τις ετικέτες που θα έχει αυτή η συνομιλία.",
+  "labels.none": "Δεν έχετε ακόμη ετικέτες. Φτιάξτε μία και βάλτε την σε αυτή τη συνομιλία.",
+  "labels.new": "Νέα ετικέτα",
+  "labels.saved": "Οι ετικέτες αποθηκεύτηκαν",
 };

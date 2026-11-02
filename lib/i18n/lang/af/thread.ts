@@ -159,24 +159,24 @@ export const af: Translation<typeof en> = {
   "event.remind.formHint": "Almal wat Gaan antwoord, word dan herinner. Elkeen kan sy eie verander.",
   "event.withGuests_one": "{name} +{count}", // en
   "event.withGuests_other": "{name} +{count}", // en
-  "event.repeat.weekly": "Every week", // en
-  "event.repeat.monthly": "Every month", // en
-  "event.repeat.none": "Doesn’t repeat", // en
-  "event.repeat.label": "Repeats", // en
-  "event.theirTime": "{time} in {place}, {name}’s time", // en
-  "event.yourZoneTime": "{time} in {place}, where you made it", // en
-  "event.guests_one": "Bringing {count} guest", // en
-  "event.guests_other": "Bringing {count} guests", // en
-  "event.guestLess": "One guest fewer", // en
-  "event.guestMore": "One more guest", // en
-  "event.joinCall": "Join call", // en
-  "event.details": "What’s it about? (optional)", // en
-  "event.ends": "Ends", // en
-  "event.endsBefore": "It has to end after it starts.", // en
-  "event.allowGuests": "Guests can bring someone", // en
-  "event.callLink": "Add a call link", // en
-  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
-  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.repeat.weekly": "Elke week",
+  "event.repeat.monthly": "Elke maand",
+  "event.repeat.none": "Herhaal nie",
+  "event.repeat.label": "Herhaal",
+  "event.theirTime": "{time} in {place}, {name} se tyd",
+  "event.yourZoneTime": "{time} in {place}, waar u dit geskep het",
+  "event.guests_one": "Bring {count} gas saam",
+  "event.guests_other": "Bring {count} gaste saam",
+  "event.guestLess": "Een gas minder",
+  "event.guestMore": "Nog een gas",
+  "event.joinCall": "Sluit by oproep aan",
+  "event.details": "Waaroor gaan dit? (opsioneel)",
+  "event.ends": "Eindig",
+  "event.endsBefore": "Dit moet eindig nadat dit begin.",
+  "event.allowGuests": "Gaste kan iemand saambring",
+  "event.callLink": "Voeg ’n oproepskakel by",
+  "event.callLinkNote": "Mense kan by ’n Parley-video-oproep daarvoor aansluit, vanuit die geleentheid.",
+  "event.callLinkFailed": "Die oproepskakel kon nie gemaak word nie. Die geleentheid is nie gestuur nie.",
   "event.calendar.action": "Voeg by kalender",
   "event.calendar.title": "Voeg by kalender",
   "event.calendar.google": "Google Kalender",
@@ -222,6 +222,21 @@ export const af: Translation<typeof en> = {
   "voice.pause": "Pouseer stemboodskap",
   "voice.yours": "U stemboodskap",
   "voice.transcript": "Transkripsie",
+  "voice.transcribe": "Transkribeer",
+  "voice.transcriptHere": "Transkripsie, neergeskryf op hierdie toestel",
+  "voice.transcribing": "Skryf dit neer…",
+  "voice.transcribingPercent": "Skryf dit neer… {percent}",
+  "voice.gettingReady": "Berei tans {language} op hierdie toestel voor…",
+  "voice.gettingReadyPhone": "Berei tans {language} op hierdie foon voor…",
+  "voice.readyLater": "{language} word na hierdie foon afgelaai. Probeer weer oor ’n rukkie.",
+  "voice.cantPhone": "Hierdie foon kan nog nie stemboodskappe neerskryf nie",
+  "voice.cantBrowser": "Hierdie blaaier kan nog nie stemboodskappe neerskryf nie",
+  "voice.cantLanguage": "Hierdie toestel kan nog nie {language} neerskryf nie",
+  "voice.cantLanguagePhone": "Hierdie foon kan nog nie {language} neerskryf nie",
+  "voice.noWords": "Geen woorde is in hierdie stemboodskap gehoor nie.",
+  "voice.tooLong": "Hierdie stemboodskap is te lank om op hierdie foon neer te skryf.",
+  "voice.needsMicrophone": "Android laat Parley net stemboodskappe neerskryf met die mikrofoontoestemming.",
+  "voice.transcribeFailed": "Hierdie stemboodskap kon nie neergeskryf word nie. Probeer weer oor ’n oomblik.",
   "voice.theirs": "’n Stemboodskap",
   "voice.record": "Neem ’n stemboodskap op",
   "voice.recording": "Neem op…",
@@ -261,6 +276,8 @@ export const af: Translation<typeof en> = {
   "videoNote.theirs": "’n Videoboodskap",
   "mention.message": "Stuur boodskap aan {name}",
   "mention.everyone": "Almal in hierdie groep",
+  "mention.tag_one": "Noem · {count} persoon",
+  "mention.tag_other": "Noem · {count} mense",
   "mention.list": "Noem iemand",
   "composer.placeholder": "Boodskap",
   "composer.editPlaceholder": "Wysig boodskap",
@@ -464,6 +481,8 @@ export const af: Translation<typeof en> = {
   "forward.manyNote": "Baie keer aangestuur. Om gerugte te vertraag, kan dit na een klets op ’n slag gaan.",
   "forward.limitChats": "U kan na tot {count} kletse op ’n slag aanstuur",
   "forward.limitGroups": "’n Aangestuurde boodskap kan na een groep op ’n slag gaan",
+  "forward.viralOff": "In hierdie groep kan net admins boodskappe deel wat baie keer aangestuur is",
+  "forward.viralOffShort": "Net admins kan dit hier deel",
   "forward.noMatch": "Geen kletse pas by “{query}” nie",
   "forward.noChats": "Nog geen kletse om na aan te stuur nie",
   "forward.doneChats_one": "Aangestuur na {count} klets",
@@ -572,7 +591,7 @@ export const af: Translation<typeof en> = {
   "pay.form.total": "Totaal",
   "pay.form.amount": "Bedrag",
   "pay.form.limit": "Tot {max} per betaling",
-  "pay.form.each_one": "{each} from {count} person", // en
+  "pay.form.each_one": "{each} elk van {count} persoon",
   "pay.form.each_other": "{each} elk van {count} mense",
   "pay.form.eachWithYou_one": "{each} elk, verdeel met u in {count} deel",
   "pay.form.eachWithYou_other": "{each} elk, verdeel met u in {count} dele",
@@ -692,7 +711,7 @@ export const af: Translation<typeof en> = {
   "wallpaper.custom.brightness": "Helderheid",
   "wallpaper.custom.swatch": "Kleur {n}",
   "wallpaper.live": "Lewendig",
-  "wallpaper.aurora": "Aurora", // en
+  "wallpaper.aurora": "Noorderlig",
   "wallpaper.tide": "Gety",
   "wallpaper.glow": "Gloed",
   "wallpaper.select": "Kies",
@@ -707,7 +726,24 @@ export const af: Translation<typeof en> = {
   "pdf.share": "Deel",
   "pdf.zoomIn": "Zoem in",
   "pdf.zoomOut": "Zoem uit",
+  "pdf.copyText": "Kopieer teks",
+  "pdf.textCopied": "Teks gekopieer",
+  "pdf.copyFailed": "Kon nie die teks kopieer nie",
   "pdf.label": "{name}, PDF", // en
+  "pdf.find.open": "Soek in dokument",
+  "pdf.find.label": "Soek in dokument",
+  "pdf.find.placeholder": "Soek in dokument",
+  "pdf.find.close": "Maak soek toe",
+  "pdf.find.next": "Volgende treffer",
+  "pdf.find.previous": "Vorige treffer",
+  "pdf.find.count": "{n} van {count}",
+  "pdf.find.countMore": "{n} van {count}+",
+  "pdf.find.none": "Geen treffers nie",
+  "pdf.find.searching": "Soek…",
+  "pdf.pages.show": "Bladsye",
+  "pdf.pages.page": "Bladsy {n}",
+  "pdf.pages.hits_one": "Bladsy {n}, {count} treffer",
+  "pdf.pages.hits_other": "Bladsy {n}, {count} treffers",
   "doc.viewerLabel": "{name}", // en
   "doc.noPreview": "Parley kan nie hierdie soort lêer wys nie. Maak dit in ’n ander program oop, of stoor dit.",
   "doc.openElsewhere": "Maak in ’n ander program oop",
@@ -715,8 +751,17 @@ export const af: Translation<typeof en> = {
   "doc.cutShort": "Wys die begin van ’n lang lêer. Stoor dit om alles te sien.",
   "pinSheet.always": "Totdat ek dit losmaak",
   "pinned.noEnd": "Totdat iemand dit losmaak",
-  "pinNotice": "{name} pinned a message", // en
-  "pinNoticeYou": "You pinned a message", // en
+  "linkCheck.title": "Gaan hierdie skakel eers na",
+  "linkCheck.lookalike": "Dit gebruik {brand} se naam, maar gaan na {host}, wat nie ’n {brand}-webwerf is nie. Bedrogskakels leen dikwels ’n bank of app se naam.",
+  "linkCheck.letters": "Die adres gebruik letters uit ’n ander alfabet wat soos ons s’n lyk. Dit is ’n algemene truuk om as ’n webwerf voor te gee wat u ken.",
+  "linkCheck.number": "Dit gaan na ’n kaal nommer in plaas van ’n webwerf se naam, wat egte banke en winkels nie gebruik nie.",
+  "linkCheck.short": "Dit is ’n verkorte skakel, so u kan nie sien waarheen dit gaan voordat dit oopmaak nie.",
+  "linkCheck.app": "Dit laai ’n app-lêer af. ’n App uit ’n boodskap kan u foon oorneem.",
+  "linkCheck.note": "Parley gaan skakels op u foon na. Niks oor hierdie skakel is êrens heen gestuur nie.",
+  "linkCheck.open": "Maak tog oop",
+  "linkCheck.cancel": "Moenie oopmaak nie",
+  "pinNotice": "{name} het ’n boodskap vasgemaak",
+  "pinNoticeYou": "U het ’n boodskap vasgemaak",
   "poll.ends": "Stemming sluit",
   "poll.end.never": "Nooit",
   "poll.end.hour": "Oor 1 uur",
@@ -725,84 +770,39 @@ export const af: Translation<typeof en> = {
   "poll.end.week": "Oor 7 dae",
   "poll.endsAt": "{choice} · Sluit {when}",
   "poll.closed": "Stemming gesluit",
-  "poll.closes": "Closes {when}", // en
-  "poll.quiz": "Quiz", // en
-  "poll.hiddenVoters": "Votes are anonymous", // en
-  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
-  "poll.viewResults": "View results", // en
-  "poll.addedBy": "added by {name}", // en
-  "poll.addYours": "Your option", // en
-  "poll.optionExists": "That option is already in the poll", // en
-  "poll.why": "Why:", // en
-  "poll.answerToSee": "Answer to see the results", // en
-  "poll.rightAnswer": "Right answer", // en
-  "poll.quizMode": "Quiz", // en
-  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
-  "poll.pickRight": "Mark {option} as the right answer", // en
-  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
-  "poll.explain": "Why it’s right (optional)", // en
-  "poll.hideVoters": "Hide who voted", // en
-  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
-  "poll.letAdd": "Let people add options", // en
+  "poll.closes": "Sluit {when}",
+  "poll.quiz": "Vasvra",
+  "poll.hiddenVoters": "Stemme is anoniem",
+  "poll.hiddenNote": "Hierdie peiling wys nie wie gestem het nie, nie eens vir die persoon wat dit gemaak het nie.",
+  "poll.viewResults": "Bekyk uitslae",
+  "poll.addedBy": "bygevoeg deur {name}",
+  "poll.addYours": "U opsie",
+  "poll.optionExists": "Daardie opsie is reeds in die peiling",
+  "poll.why": "Hoekom:",
+  "poll.answerToSee": "Antwoord om die uitslae te sien",
+  "poll.rightAnswer": "Regte antwoord",
+  "poll.quizMode": "Vasvra",
+  "poll.quizModeNote": "Kies die regte antwoord. Mense sien dit sodra hulle geantwoord het, en kan hul antwoord nie verander nie.",
+  "poll.pickRight": "Merk {option} as die regte antwoord",
+  "poll.pickRightFirst": "Tik op die sirkel langs die regte antwoord",
+  "poll.explain": "Hoekom dit reg is (opsioneel)",
+  "poll.hideVoters": "Versteek wie gestem het",
+  "poll.hideVotersNote": "Almal sien hoeveel mense vir elke opsie gestem het, maar nie wie nie.",
+  "poll.letAdd": "Laat mense opsies byvoeg",
   "keyChanged": "{name} se veiligheidsnommer het verander. Tik om dit na te gaan.",
-  "pdf.copyText": "Copy text", // en
-  "pdf.textCopied": "Text copied", // en
-  "pdf.copyFailed": "Couldn’t copy the text", // en
-  "pdf.find.open": "Find in document", // en
-  "pdf.find.label": "Find in document", // en
-  "pdf.find.placeholder": "Find in document", // en
-  "pdf.find.close": "Close find", // en
-  "pdf.find.next": "Next match", // en
-  "pdf.find.previous": "Previous match", // en
-  "pdf.find.count": "{n} of {count}", // en
-  "pdf.find.countMore": "{n} of {count}+", // en
-  "pdf.find.none": "No matches", // en
-  "pdf.find.searching": "Searching…", // en
-  "pdf.pages.show": "Pages", // en
-  "pdf.pages.page": "Page {n}", // en
-  "pdf.pages.hits_one": "Page {n}, {count} match", // en
-  "pdf.pages.hits_other": "Page {n}, {count} matches", // en
-  "linkCheck.title": "Check this link first", // en
-  "linkCheck.lookalike": "It uses {brand}’s name, but it goes to {host}, which isn’t a {brand} website. Scam links often borrow a bank’s or an app’s name.", // en
-  "linkCheck.letters": "Its address uses letters from another alphabet that look like ours. It’s a common trick to pass for a website you know.", // en
-  "linkCheck.number": "It goes to a bare number instead of a website’s name, which real banks and shops don’t use.", // en
-  "linkCheck.short": "It’s a shortened link, so you can’t see where it goes until it opens.", // en
-  "linkCheck.app": "It downloads an app file. An app from a message can take over your phone.", // en
-  "linkCheck.note": "Parley checks links on your phone. Nothing about this link was sent anywhere.", // en
-  "linkCheck.open": "Open anyway", // en
-  "linkCheck.cancel": "Don’t open", // en
-  "mention.tag_one": "Tag · {count} person", // en
-  "mention.tag_other": "Tag · {count} people", // en
-  "voice.transcribe": "Transcribe", // en
-  "voice.transcriptHere": "Transcript, written down on this device", // en
-  "voice.transcribing": "Writing it down…", // en
-  "voice.transcribingPercent": "Writing it down… {percent}", // en
-  "voice.gettingReady": "Getting {language} ready on this device…", // en
-  "voice.gettingReadyPhone": "Getting {language} ready on this phone…", // en
-  "voice.readyLater": "{language} is downloading to this phone. Try again in a little while.", // en
-  "voice.cantPhone": "This phone can’t write down voice messages yet", // en
-  "voice.cantBrowser": "This browser can’t write down voice messages yet", // en
-  "voice.cantLanguage": "This device can’t write down {language} yet", // en
-  "voice.cantLanguagePhone": "This phone can’t write down {language} yet", // en
-  "voice.noWords": "No words were heard in this voice message.", // en
-  "voice.tooLong": "This voice message is too long to write down on this phone.", // en
-  "voice.needsMicrophone": "Android lets Parley write down voice messages only with the microphone permission.", // en
-  "voice.transcribeFailed": "This voice message couldn’t be written down. Try again in a moment.", // en
-  "forward.viralOff": "In this group, only admins can share messages forwarded many times", // en
-  "forward.viralOffShort": "Only admins can share this here", // en
   "preview.product": "Item", // en
   "preview.productNamed": "Item · {name}", // en
   "business.headerLine": "{category} · {seen}", // en
-  "business.greetingNote": "From {name}’s business profile, shown by your app. It isn’t a message, so nothing in your chat changes.", // en
-  "business.awayTitle": "{name} is away", // en
-  "business.awayHide": "Hide", // en
-  "business.asking": "Asking about", // en
-  "business.product.view": "View", // en
-  "business.quick.list": "Quick replies", // en
-  "business.quick.manage": "Manage", // en
-  "business.attach": "Catalogue", // en
-  "business.sendTitle": "Send an item", // en
-  "business.sendEmpty": "Your catalogue is empty. Add items in Settings, under Business tools.", // en
-  "business.sendOpen": "Open Business tools", // en
-  "business.sendFailed": "Your catalogue didn’t load. Try again.", // en
+  "business.greetingNote": "Van {name} se besigheidsprofiel, deur u app gewys. Dit is nie ’n boodskap nie, so niks in u klets verander nie.",
+  "business.awayTitle": "{name} is weg",
+  "business.awayHide": "Versteek",
+  "business.asking": "Vra oor",
+  "business.product.view": "Bekyk",
+  "business.quick.list": "Vinnige antwoorde",
+  "business.quick.manage": "Bestuur",
+  "business.attach": "Katalogus",
+  "business.sendTitle": "Stuur ’n item",
+  "business.sendEmpty": "U katalogus is leeg. Voeg items by in Instellings, onder Besigheidshulpmiddels.",
+  "business.sendOpen": "Maak Besigheidshulpmiddels oop",
+  "business.sendFailed": "U katalogus het nie gelaai nie. Probeer weer.",
 };

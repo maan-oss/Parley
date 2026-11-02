@@ -67,8 +67,8 @@ export const sq: Translation<typeof en> = {
   "admin.onlyAdmins": "Vetëm administratorët",
   "admin.note": "Administratorët mund t’i bëjnë gjithmonë të gjitha këto. Ndryshimet shfaqen në grup për të gjithë.",
   "admin.tags": "Vendos etiketat e anëtarëve",
-  "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
+  "admin.viral": "Ndaj mesazhe të përcjellë shumë herë",
+  "admin.viralText": "Mesazhet zinxhir dhe thashethemet shpesh vijnë si “Përcjellë shumë herë”. Me Vetëm administratorët, anëtarët e tjerë nuk mund t’i përcjellin në këtë grup.",
   "admin.tagsText": "Të gjithë: çdo anëtar vendos etiketën e vet, dhe administratorët mund të vendosin etiketën e kujtdo. Vetëm administratorët: vetëm administratorët vendosin etiketa.",
   "tags.yours": "Etiketa juaj e anëtarit",
   "tags.addHint": "Një etiketë e shkurtër pranë emrit tuaj këtu, si “Arkëtar”",

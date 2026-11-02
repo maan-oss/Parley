@@ -177,24 +177,30 @@ export const ga: Translation<typeof en> = {
   "event.remind.formHint": "Meabhrófar do gach duine a fhreagraíonn Ag dul ansin. Is féidir le gach duine a mheabhrúchán féin a athrú.",
   "event.withGuests_one": "{name} +{count}", // en
   "event.withGuests_other": "{name} +{count}", // en
-  "event.repeat.weekly": "Every week", // en
-  "event.repeat.monthly": "Every month", // en
-  "event.repeat.none": "Doesn’t repeat", // en
-  "event.repeat.label": "Repeats", // en
-  "event.theirTime": "{time} in {place}, {name}’s time", // en
-  "event.yourZoneTime": "{time} in {place}, where you made it", // en
-  "event.guests_one": "Bringing {count} guest", // en
-  "event.guests_other": "Bringing {count} guests", // en
-  "event.guestLess": "One guest fewer", // en
-  "event.guestMore": "One more guest", // en
-  "event.joinCall": "Join call", // en
-  "event.details": "What’s it about? (optional)", // en
-  "event.ends": "Ends", // en
-  "event.endsBefore": "It has to end after it starts.", // en
-  "event.allowGuests": "Guests can bring someone", // en
-  "event.callLink": "Add a call link", // en
-  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
-  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.withGuests_two": "{name} +{count}",
+  "event.withGuests_few": "{name} +{count}",
+  "event.withGuests_many": "{name} +{count}",
+  "event.repeat.weekly": "Gach seachtain",
+  "event.repeat.monthly": "Gach mí",
+  "event.repeat.none": "Gan athrá",
+  "event.repeat.label": "Athrá",
+  "event.theirTime": "{time} · {place}, an t-am atá ag {name}",
+  "event.yourZoneTime": "{time} · {place}, san áit inar chruthaigh tú é",
+  "event.guests_one": "Ag tabhairt {count} aoi",
+  "event.guests_other": "Ag tabhairt {count} aoi",
+  "event.guests_two": "Ag tabhairt {count} aoi",
+  "event.guests_few": "Ag tabhairt {count} aoi",
+  "event.guests_many": "Ag tabhairt {count} n-aoi",
+  "event.guestLess": "Aoi amháin níos lú",
+  "event.guestMore": "Aoi amháin eile",
+  "event.joinCall": "Téigh isteach sa ghlao",
+  "event.details": "Cad faoi? (roghnach)",
+  "event.ends": "Críochnaíonn",
+  "event.endsBefore": "Caithfidh sé críochnú tar éis dó tosú.",
+  "event.allowGuests": "Is féidir le haíonna duine eile a thabhairt leo",
+  "event.callLink": "Cuir nasc glao leis",
+  "event.callLinkNote": "Is féidir le daoine páirt a ghlacadh i nglao físe Parley dó, ón imeacht.",
+  "event.callLinkFailed": "Níorbh fhéidir an nasc glao a dhéanamh. Níor seoladh an t-imeacht.",
   "event.calendar.action": "Cuir leis an bhféilire",
   "event.calendar.title": "Cuir leis an bhféilire",
   "event.calendar.google": "Google Calendar", // en
@@ -243,6 +249,21 @@ export const ga: Translation<typeof en> = {
   "voice.pause": "Cuir an nóta gutha ar sos",
   "voice.yours": "Do nóta gutha",
   "voice.transcript": "Tras-scríbhinn",
+  "voice.transcribe": "Tras-scríobh",
+  "voice.transcriptHere": "Tras-scríbhinn, scríofa síos ar an ngléas seo",
+  "voice.transcribing": "Á scríobh síos…",
+  "voice.transcribingPercent": "Á scríobh síos… {percent}",
+  "voice.gettingReady": "Ag ullmhú {language} ar an ngléas seo…",
+  "voice.gettingReadyPhone": "Ag ullmhú {language} ar an bhfón seo…",
+  "voice.readyLater": "Tá {language} á íoslódáil go dtí an fón seo. Bain triail eile as i gceann tamaill.",
+  "voice.cantPhone": "Ní féidir leis an bhfón seo nótaí gutha a scríobh síos fós",
+  "voice.cantBrowser": "Ní féidir leis an mbrabhsálaí seo nótaí gutha a scríobh síos fós",
+  "voice.cantLanguage": "Ní féidir leis an ngléas seo {language} a scríobh síos fós",
+  "voice.cantLanguagePhone": "Ní féidir leis an bhfón seo {language} a scríobh síos fós",
+  "voice.noWords": "Níor cloiseadh aon fhocal sa nóta gutha seo.",
+  "voice.tooLong": "Tá an nóta gutha seo rófhada le scríobh síos ar an bhfón seo.",
+  "voice.needsMicrophone": "Ní ligeann Android do Parley nótaí gutha a scríobh síos ach le cead an mhicreafóin.",
+  "voice.transcribeFailed": "Níorbh fhéidir an nóta gutha seo a scríobh síos. Bain triail eile as i gceann nóiméid.",
   "voice.theirs": "Nóta gutha",
   "voice.record": "Taifead nóta gutha",
   "voice.recording": "Ag taifeadadh…",
@@ -282,6 +303,11 @@ export const ga: Translation<typeof en> = {
   "videoNote.theirs": "Nóta físe",
   "mention.message": "Teachtaireacht {name}",
   "mention.everyone": "Gach duine sa ghrúpa seo",
+  "mention.tag_one": "Luaigh · {count} duine",
+  "mention.tag_other": "Luaigh · {count} duine",
+  "mention.tag_two": "Luaigh · {count} dhuine",
+  "mention.tag_few": "Luaigh · {count} dhuine",
+  "mention.tag_many": "Luaigh · {count} nduine",
   "mention.list": "Luaigh duine",
   "composer.placeholder": "Teachtaireacht",
   "composer.editPlaceholder": "Cuir an teachtaireacht in eagar",
@@ -500,6 +526,8 @@ export const ga: Translation<typeof en> = {
   "forward.manyNote": "Seoladh ar aghaidh go minic. Chun ráflaí a mhoilliú, ní féidir é a sheoladh ach chuig comhrá amháin ag an am.",
   "forward.limitChats": "Is féidir leat seoladh ar aghaidh chuig suas le {count} comhrá ag an am",
   "forward.limitGroups": "Ní féidir teachtaireacht atá seolta ar aghaidh a sheoladh ach chuig grúpa amháin ag an am",
+  "forward.viralOff": "Sa ghrúpa seo, ní féidir ach le riarthóirí teachtaireachtaí a seoladh ar aghaidh go minic a roinnt",
+  "forward.viralOffShort": "Ní féidir ach le riarthóirí é seo a roinnt anseo",
   "forward.noMatch": "Níl aon chomhrá ag teacht le “{query}”",
   "forward.noChats": "Níl aon chomhrá ann le seoladh ar aghaidh chuige go fóill",
   "forward.doneChats_one": "Seoladh ar aghaidh chuig {count} comhrá",
@@ -614,7 +642,7 @@ export const ga: Translation<typeof en> = {
   "pay.form.total": "Iomlán",
   "pay.form.amount": "Méid",
   "pay.form.limit": "Suas le {max} in aghaidh na híocaíochta",
-  "pay.form.each_one": "{each} from {count} person", // en
+  "pay.form.each_one": "{each} an duine ó {count} duine",
   "pay.form.each_other": "{each} an duine ó {count} duine",
   "pay.form.each_two": "{each} an duine ó {count} dhuine",
   "pay.form.each_few": "{each} an duine ó {count} dhuine",
@@ -755,7 +783,27 @@ export const ga: Translation<typeof en> = {
   "pdf.share": "Roinn",
   "pdf.zoomIn": "Zúmáil isteach",
   "pdf.zoomOut": "Zúmáil amach",
+  "pdf.copyText": "Cóipeáil an téacs",
+  "pdf.textCopied": "Cóipeáladh an téacs",
+  "pdf.copyFailed": "Níorbh fhéidir an téacs a chóipeáil",
   "pdf.label": "{name}, PDF", // en
+  "pdf.find.open": "Cuardaigh sa doiciméad",
+  "pdf.find.label": "Cuardaigh sa doiciméad",
+  "pdf.find.placeholder": "Cuardaigh sa doiciméad",
+  "pdf.find.close": "Dún an cuardach",
+  "pdf.find.next": "An chéad toradh eile",
+  "pdf.find.previous": "An toradh roimhe seo",
+  "pdf.find.count": "{n} as {count}",
+  "pdf.find.countMore": "{n} as {count}+",
+  "pdf.find.none": "Níl aon toradh ann",
+  "pdf.find.searching": "Ag cuardach…",
+  "pdf.pages.show": "Leathanaigh",
+  "pdf.pages.page": "Leathanach {n}",
+  "pdf.pages.hits_one": "Leathanach {n}, {count} toradh",
+  "pdf.pages.hits_other": "Leathanach {n}, {count} toradh",
+  "pdf.pages.hits_two": "Leathanach {n}, {count} thoradh",
+  "pdf.pages.hits_few": "Leathanach {n}, {count} thoradh",
+  "pdf.pages.hits_many": "Leathanach {n}, {count} dtoradh",
   "doc.viewerLabel": "{name}", // en
   "doc.noPreview": "Ní féidir le Parley an cineál comhaid seo a thaispeáint. Oscail in aip eile é, nó sábháil é.",
   "doc.openElsewhere": "Oscail in aip eile",
@@ -763,8 +811,17 @@ export const ga: Translation<typeof en> = {
   "doc.cutShort": "Ag taispeáint thús comhaid fhada. Sábháil é chun é ar fad a fheiceáil.",
   "pinSheet.always": "Go dtí go ndíghreamóidh mé é",
   "pinned.noEnd": "Go dtí go ndíghreamóidh duine éigin é",
-  "pinNotice": "{name} pinned a message", // en
-  "pinNoticeYou": "You pinned a message", // en
+  "linkCheck.title": "Seiceáil an nasc seo ar dtús",
+  "linkCheck.lookalike": "Úsáideann sé ainm {brand}, ach téann sé chuig {host}, nach suíomh gréasáin {brand} é. Is minic a bhíonn naisc chalaoise ag fáil ainm bainc nó aipe ar iasacht.",
+  "linkCheck.letters": "Úsáideann a sheoladh litreacha as aibítir eile atá cosúil lenár gcuid litreacha. Is cleas coitianta é le ligean ort gur suíomh gréasáin atá ar eolas agat é.",
+  "linkCheck.number": "Téann sé chuig uimhir lom in ionad ainm suímh gréasáin, rud nach n-úsáideann fíorbhainc ná fíorshiopaí.",
+  "linkCheck.short": "Is nasc giorraithe é, mar sin ní féidir leat a fheiceáil cá dtéann sé go dtí go n-osclaítear é.",
+  "linkCheck.app": "Íoslódálann sé comhad aipe. Is féidir le haip ó theachtaireacht smacht a ghlacadh ar do fhón.",
+  "linkCheck.note": "Seiceálann Parley naisc ar do fhón. Níor seoladh aon rud faoin nasc seo áit ar bith.",
+  "linkCheck.open": "Oscail ar aon nós",
+  "linkCheck.cancel": "Ná hoscail",
+  "pinNotice": "Ghreamaigh {name} teachtaireacht",
+  "pinNoticeYou": "Ghreamaigh tú teachtaireacht",
   "poll.ends": "Dúnann an vótáil",
   "poll.end.never": "Choíche",
   "poll.end.hour": "I gceann 1 uair",
@@ -773,84 +830,39 @@ export const ga: Translation<typeof en> = {
   "poll.end.week": "I gceann 7 lá",
   "poll.endsAt": "{choice} · Dúnann {when}",
   "poll.closed": "Dúnadh an vótáil",
-  "poll.closes": "Closes {when}", // en
-  "poll.quiz": "Quiz", // en
-  "poll.hiddenVoters": "Votes are anonymous", // en
-  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
-  "poll.viewResults": "View results", // en
-  "poll.addedBy": "added by {name}", // en
-  "poll.addYours": "Your option", // en
-  "poll.optionExists": "That option is already in the poll", // en
-  "poll.why": "Why:", // en
-  "poll.answerToSee": "Answer to see the results", // en
-  "poll.rightAnswer": "Right answer", // en
-  "poll.quizMode": "Quiz", // en
-  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
-  "poll.pickRight": "Mark {option} as the right answer", // en
-  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
-  "poll.explain": "Why it’s right (optional)", // en
-  "poll.hideVoters": "Hide who voted", // en
-  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
-  "poll.letAdd": "Let people add options", // en
+  "poll.closes": "Dúnann sé: {when}",
+  "poll.quiz": "Tráth na gceist",
+  "poll.hiddenVoters": "Tá na vótaí gan ainm",
+  "poll.hiddenNote": "Ní thaispeánann an suirbhé seo cé a vótáil, fiú don duine a rinne é.",
+  "poll.viewResults": "Féach ar na torthaí",
+  "poll.addedBy": "curtha leis ag {name}",
+  "poll.addYours": "Do rogha",
+  "poll.optionExists": "Tá an rogha sin sa suirbhé cheana féin",
+  "poll.why": "Cén fáth:",
+  "poll.answerToSee": "Freagair chun na torthaí a fheiceáil",
+  "poll.rightAnswer": "An freagra ceart",
+  "poll.quizMode": "Tráth na gceist",
+  "poll.quizModeNote": "Roghnaigh an freagra ceart. Feiceann daoine é nuair a bheidh freagra tugtha acu, agus ní féidir leo a bhfreagra a athrú.",
+  "poll.pickRight": "Marcáil {option} mar an freagra ceart",
+  "poll.pickRightFirst": "Tapáil an ciorcal in aice leis an bhfreagra ceart",
+  "poll.explain": "Cén fáth go bhfuil sé ceart (roghnach)",
+  "poll.hideVoters": "Folaigh cé a vótáil",
+  "poll.hideVotersNote": "Feiceann gach duine cé mhéad a vótáil do gach rogha, ach ní fheiceann siad cé hiad.",
+  "poll.letAdd": "Lig do dhaoine roghanna a chur leis",
   "keyChanged": "Athraíodh uimhir shábháilteachta {name}. Tapáil chun é a sheiceáil.",
-  "pdf.copyText": "Copy text", // en
-  "pdf.textCopied": "Text copied", // en
-  "pdf.copyFailed": "Couldn’t copy the text", // en
-  "pdf.find.open": "Find in document", // en
-  "pdf.find.label": "Find in document", // en
-  "pdf.find.placeholder": "Find in document", // en
-  "pdf.find.close": "Close find", // en
-  "pdf.find.next": "Next match", // en
-  "pdf.find.previous": "Previous match", // en
-  "pdf.find.count": "{n} of {count}", // en
-  "pdf.find.countMore": "{n} of {count}+", // en
-  "pdf.find.none": "No matches", // en
-  "pdf.find.searching": "Searching…", // en
-  "pdf.pages.show": "Pages", // en
-  "pdf.pages.page": "Page {n}", // en
-  "pdf.pages.hits_one": "Page {n}, {count} match", // en
-  "pdf.pages.hits_other": "Page {n}, {count} matches", // en
-  "linkCheck.title": "Check this link first", // en
-  "linkCheck.lookalike": "It uses {brand}’s name, but it goes to {host}, which isn’t a {brand} website. Scam links often borrow a bank’s or an app’s name.", // en
-  "linkCheck.letters": "Its address uses letters from another alphabet that look like ours. It’s a common trick to pass for a website you know.", // en
-  "linkCheck.number": "It goes to a bare number instead of a website’s name, which real banks and shops don’t use.", // en
-  "linkCheck.short": "It’s a shortened link, so you can’t see where it goes until it opens.", // en
-  "linkCheck.app": "It downloads an app file. An app from a message can take over your phone.", // en
-  "linkCheck.note": "Parley checks links on your phone. Nothing about this link was sent anywhere.", // en
-  "linkCheck.open": "Open anyway", // en
-  "linkCheck.cancel": "Don’t open", // en
-  "mention.tag_one": "Tag · {count} person", // en
-  "mention.tag_other": "Tag · {count} people", // en
-  "voice.transcribe": "Transcribe", // en
-  "voice.transcriptHere": "Transcript, written down on this device", // en
-  "voice.transcribing": "Writing it down…", // en
-  "voice.transcribingPercent": "Writing it down… {percent}", // en
-  "voice.gettingReady": "Getting {language} ready on this device…", // en
-  "voice.gettingReadyPhone": "Getting {language} ready on this phone…", // en
-  "voice.readyLater": "{language} is downloading to this phone. Try again in a little while.", // en
-  "voice.cantPhone": "This phone can’t write down voice messages yet", // en
-  "voice.cantBrowser": "This browser can’t write down voice messages yet", // en
-  "voice.cantLanguage": "This device can’t write down {language} yet", // en
-  "voice.cantLanguagePhone": "This phone can’t write down {language} yet", // en
-  "voice.noWords": "No words were heard in this voice message.", // en
-  "voice.tooLong": "This voice message is too long to write down on this phone.", // en
-  "voice.needsMicrophone": "Android lets Parley write down voice messages only with the microphone permission.", // en
-  "voice.transcribeFailed": "This voice message couldn’t be written down. Try again in a moment.", // en
-  "forward.viralOff": "In this group, only admins can share messages forwarded many times", // en
-  "forward.viralOffShort": "Only admins can share this here", // en
-  "preview.product": "Item", // en
-  "preview.productNamed": "Item · {name}", // en
+  "preview.product": "Earra",
+  "preview.productNamed": "Earra · {name}",
   "business.headerLine": "{category} · {seen}", // en
-  "business.greetingNote": "From {name}’s business profile, shown by your app. It isn’t a message, so nothing in your chat changes.", // en
-  "business.awayTitle": "{name} is away", // en
-  "business.awayHide": "Hide", // en
-  "business.asking": "Asking about", // en
-  "business.product.view": "View", // en
-  "business.quick.list": "Quick replies", // en
-  "business.quick.manage": "Manage", // en
-  "business.attach": "Catalogue", // en
-  "business.sendTitle": "Send an item", // en
-  "business.sendEmpty": "Your catalogue is empty. Add items in Settings, under Business tools.", // en
-  "business.sendOpen": "Open Business tools", // en
-  "business.sendFailed": "Your catalogue didn’t load. Try again.", // en
+  "business.greetingNote": "Ó phróifíl ghnó {name}, á taispeáint ag d’aip. Ní teachtaireacht í, mar sin ní athraíonn aon ní i do chomhrá.",
+  "business.awayTitle": "Tá {name} as láthair",
+  "business.awayHide": "Folaigh",
+  "business.asking": "Ag fiafraí faoi",
+  "business.product.view": "Féach",
+  "business.quick.list": "Freagraí tapa",
+  "business.quick.manage": "Bainistigh",
+  "business.attach": "Catalóg",
+  "business.sendTitle": "Seol earra",
+  "business.sendEmpty": "Tá do chatalóg folamh. Cuir earraí leis sna Socruithe, faoi Uirlisí gnó.",
+  "business.sendOpen": "Oscail Uirlisí gnó",
+  "business.sendFailed": "Níor lódáil do chatalóg. Bain triail eile as.",
 };

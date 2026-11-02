@@ -58,10 +58,10 @@ export const ga: Translation<typeof en> = {
   "voiceChat.joined_two": "Tháinig beirt isteach",
   "voiceChat.joined_few": "Tháinig {count} dhuine isteach",
   "voiceChat.joined_many": "Tháinig {count} nduine isteach",
+  "voiceChat.raiseHand": "Ardaigh lámh",
+  "voiceChat.lowerHand": "Ísligh lámh",
+  "voiceChat.handUp": "Lámh ardaithe",
+  "voiceChat.react": "Freagair",
+  "voiceChat.reactWith": "Freagair le {emoji}",
   "voiceChat.noMic": "Teastaíonn do mhicreafón ó Parley chun dul isteach sa chomhrá gutha.",
-  "voiceChat.raiseHand": "Raise hand", // en
-  "voiceChat.lowerHand": "Lower hand", // en
-  "voiceChat.handUp": "Hand raised", // en
-  "voiceChat.react": "React", // en
-  "voiceChat.reactWith": "React with {emoji}", // en
 };

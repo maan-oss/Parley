@@ -416,6 +416,10 @@ export const hu: Translation<typeof en> = {
   "chats.voiceTranscriptsOn": "A hangüzenetekhez írott változat is készül, és együtt küldjük el.",
   "chats.voiceTranscriptsOff": "A hangüzeneteket írott változat nélkül küldjük.",
   "chats.voiceTranscriptsNote": "A Chrome és az Edge elküldi a hangot a saját beszédszolgáltatásának. Más böngészők nem küldenek szöveget.",
+  "chats.voiceTranscriptsNoteLocal": "A hangüzenetei átírása ezen az eszközön történik. A felvétel nem hagyja el.",
+  "chats.voiceTranscriptsNoteSoon": "Ez a böngésző le tudja írni a(z) {language} nyelvű beszédet ezen az eszközön, amint letöltötte, ami a következő hangüzenetével kezdődik. Addig a beszédfelismerő szolgáltatása hallja az egyes felvételeket: a Chrome a Google-nek, az Edge a Microsoftnak küldi.",
+  "chats.voiceTranscriptsNoteService": "Egy hangüzenet átírásához ennek a böngészőnek a beszédfelismerő szolgáltatása hallja a felvételt: a Chrome a Google-nek, az Edge a Microsoftnak küldi.",
+  "chats.voiceTranscriptsNoteNone": "Ez a böngésző nem tud hangüzeneteket átírni, ezért azok szöveg nélkül kerülnek elküldésre.",
   "chats.linkPreviewsNote": "A Parley szervere minden hivatkozást egyszer tölt le, hogy elkészítse a kártyáját.",
   "chats.history": "Előzmények",
   "chats.clearAll": "Összes csevegés ürítése",
@@ -644,6 +648,30 @@ export const hu: Translation<typeof en> = {
   "autoDownload.documentsSub": "Ezen az eszközön tárolva, így azonnal megnyílnak",
   "autoDownload.note": "A saját médiája mindig megjelenik. A számítógépek mindig Wi-Fi-nek számítanak.",
   "autoDownload.sheetNote": "Ami be van jelölve, magától letöltődik ezen a hálózaton. A többi koppintásra vár.",
+  "autoDownload.roaming": "Barangolás közben",
+  "autoDownload.roamingNote": "A kijelölt elemek maguktól letöltődnek, amíg a telefonja barangol. Minden más koppintásra vár.",
+  "autoDownload.roamingUnknown": "A kijelölt elemek maguktól letöltődnek, amíg a telefonja barangol. Ez az eszköz nem tudja megállapítani, hogy barangol-e, ezért mobilinternet esetén a mobiladat-listát követi. Az Android-alkalmazás ezt tudja.",
+  "autoDownload.strangers": "Nem a névjegyei közé tartozó emberektől",
+  "autoDownload.strangersOn": "Csak koppintásra",
+  "autoDownload.strangersOff": "A fenti listák szerint",
+  "autoDownload.strangersSwitch": "Csak koppintásra, a nem a névjegyei közé tartozó emberektől",
+  "cleanup.title": "Régi média eltávolítása erről az eszközről",
+  "cleanup.off": "Ki",
+  "cleanup.30d": "30 nap után",
+  "cleanup.90d": "90 nap után",
+  "cleanup.1y": "1 év után",
+  "cleanup.offSub": "A média ezen az eszközön marad, amíg nem törli",
+  "cleanup.30dSub": "Kevés tárhellyel rendelkező telefonhoz",
+  "cleanup.90dSub": "Nagyjából az elmúlt három hónapot őrzi meg",
+  "cleanup.1ySub": "Nagyjából az elmúlt egy évet őrzi meg",
+  "cleanup.note": "Az ennél régebben tárolt média a Parley megnyitásakor és naponta egyszer törlődik erről az eszközről. A csillagozott üzenetek, a mentett fájljai és a csevegési téma fényképei megmaradnak. Csak az eszközön lévő példány törlődik: az üzenet megmarad, a médiája pedig újra letöltődik, ha megnyitja.",
+  "cleanup.pending": "A Parley megnyitásakor fut le, azután naponta egyszer.",
+  "cleanup.last_one": "Utolsó futás: {when}: {count} fájl eltávolítva, {size} felszabadítva.",
+  "cleanup.last_other": "Utolsó futás: {when}: {count} fájl eltávolítva, {size} felszabadítva.",
+  "cleanup.lastNone": "Utolsó futás: {when}: nem volt elég régi eltávolítandó elem.",
+  "cleanup.done_one": "{count} régi fájl eltávolítva erről az eszközről, {size} felszabadítva",
+  "cleanup.done_other": "{count} régi fájl eltávolítva erről az eszközről, {size} felszabadítva",
+  "cleanup.doneNone": "Ezen az eszközön még nincs elég régi eltávolítandó elem",
   "quality.title": "Médiafeltöltés minősége",
   "quality.row": "Fényképek és videók",
   "quality.standard": "Normál minőség",
@@ -688,11 +716,45 @@ export const hu: Translation<typeof en> = {
   "manage.chatEmpty": "Ebből a csevegésből nincs semmi ezen az eszközön",
   "manage.back": "Vissza a Tárhely kezeléséhez",
   "manage.file": "Fájl",
+  "manage.legendPhotos": "Fényképek",
+  "manage.legendVideos": "Videók",
+  "manage.legendAudio": "Hang",
+  "manage.legendDocuments": "Dokumentumok",
+  "manage.legendOtherMedia": "Egyéb média",
+  "manage.kindValue": "{kind} {size}", // en
+  "manage.barKinds": "A böngésző által a Parley számára adott tárhely. Média: {kinds}. Egyéb adat: {other}. Szabad: {free}.",
+  "manage.biggest": "Legnagyobb fájlok",
+  "manage.biggestSub": "Minden ezen az eszközön, a legnagyobbtól kezdve, a csevegéssel és a dátummal",
+  "manage.rowLabel": "{name}, {place}, {date}, {size}", // en
+  "manage.showMore_one": "Még {count} megjelenítése",
+  "manage.showMore_other": "Még {count} megjelenítése",
+  "manage.dupes": "Duplikátumok",
+  "manage.dupesChecking": "Másolatok keresése…",
+  "manage.dupesCheckingCount_one": "{count} fájl összehasonlítása…",
+  "manage.dupesCheckingCount_other": "{count} fájl összehasonlítása…",
+  "manage.dupesNone": "Nem található",
+  "manage.dupesFound_one": "{count} további másolat · {size} felszabadítható",
+  "manage.dupesFound_other": "{count} további másolat · {size} felszabadítható",
+  "manage.dupesFree": "{size} felszabadítható",
+  "manage.dupesSub_one": "{count} további másolat az itt tárolt fájlokból",
+  "manage.dupesSub_other": "{count} további másolat az itt tárolt fájlokból",
+  "manage.dupesAll": "Mindegyikből egy marad",
+  "manage.dupesAllBody": "Minden fájlból egy példány marad ezen az eszközön. A többi törlődik: az üzeneteik megmaradnak, és újra letöltődnek, ha megnyitja őket.",
+  "manage.copies_one": "{count} példány · {size}",
+  "manage.copies_other": "{count} példány · {size} példányonként",
+  "manage.frees": "{size} szabadul fel",
+  "manage.keep": "Megtartás",
+  "manage.keepWhich": "Melyik példány maradjon",
+  "manage.keepThis": "Ezt a példányt tartja meg: {name}, {place}, {date}",
+  "manage.keepOne": "Egy marad, a többi törlődik",
+  "manage.dupesEmptyTitle": "Nincsenek duplikátumok ezen az eszközön",
+  "manage.dupesEmptyText": "Ha ugyanaz a fájl kétszer van itt tárolva, mert két csevegésben vagy újra elküldték, itt jelenik meg.",
+  "manage.dupesNote": "A másolatokat a tartalmuk alapján találjuk meg, nem a nevük alapján, és csak a teljesen ezen az eszközön lévő fájlok között. A törölt másolatok megmaradnak a csevegéseikben, és újra letöltődnek, ha megnyitja őket.",
   "section.payments": "Fizetések",
   "home.paymentsSub": "Az Ön UPI-azonosítója a fizetési kérésekhez",
   "payments.yourId": "Az Ön UPI-azonosítója",
   "payments.idLabel": "UPI-azonosító",
-  "payments.idPlaceholder": "yourname@bank", // en
+  "payments.idPlaceholder": "neve@bank",
   "payments.idInvalid": "Adjon meg egy UPI-azonosítót, például nev@bank.",
   "payments.nameLabel": "A fizetőknek megjelenített név",
   "payments.sealedNote": "Csak az Ön eszközeihez van lezárva. Mások csak a nekik küldött fizetési kártyákon látják.",
@@ -742,17 +804,21 @@ export const hu: Translation<typeof en> = {
   "security.notify": "Biztonsági értesítések",
   "appearance.themeAuto": "Automatikus",
   "appearance.themeNote": "Az Automatikus a telefon világos vagy sötét beállítását követi.",
-  "appearance.schedule": "On a schedule", // en
-  "appearance.scheduleSub": "Dark from {from} to {to}", // en
-  "appearance.scheduleOff": "Follows your phone", // en
-  "appearance.darkHours": "Dark between", // en
-  "appearance.darkFrom": "From", // en
+  "appearance.schedule": "Ütemezés szerint",
+  "appearance.scheduleSub": "Sötét {from} és {to} között",
+  "appearance.scheduleOff": "A telefon beállítását követi",
+  "appearance.darkHours": "Sötét ebben az időszakban",
+  "appearance.darkFrom": "Kezdete",
   "appearance.darkTo": "To", // en
-  "appearance.black": "Pure black", // en
-  "appearance.blackSub": "True black at night, easier on OLED screens", // en
+  "appearance.black": "Tiszta fekete",
+  "appearance.blackSub": "Valódi fekete éjszaka, kíméletesebb az OLED-képernyőknek",
   "security.notifyOn": "Értesítést kap a többi eszközén, ha a fiókjába valahol új helyről bejelentkeznek.",
   "security.alertTitle": "Új bejelentkezés a fiókjába",
   "security.alertBody": "{device}. Ha nem Ön volt, jelentkeztesse ki a Beállítások → Összekapcsolt eszközök menüpontban.",
+  "security.directoryTitle": "Az Ön fiókjához egy Ön számára ismeretlen kulcs tartozik",
+  "security.directoryBody": "A Parley kulcskönyvtára az Ön fiókjához olyan kulcsot sorol fel, amely nem tartozik egyik eszközéhez sem. Ellenőrizze a Beállítások → Összekapcsolt eszközök részt, és jelentkeztesse ki azokat, amelyeket nem ismer fel.",
+  "security.directoryCheckTitle": "A fiókja kulcsait nem sikerült megerősíteni",
+  "security.directoryCheckBody": "A Parley kulcskönyvtára olyasmit mutatott ennek az eszköznek, ami nem áll össze. Mielőtt bármi bizalmasat megosztana, személyesen vesse össze a biztonsági számokat.",
   "strict.group": "Szigorú mód",
   "strict.title": "Szigorú mód",
   "strict.sub": "The tightest privacy and security, in one switch",
@@ -770,381 +836,315 @@ export const hu: Translation<typeof en> = {
   "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address",
   "strict.lineLinks": "No link previews, so no page is opened for a link",
   "strict.lineAlerts": "A biztonsági értesítések bekapcsolva maradnak",
+  "strict.lineMedia": "Az idegenektől érkező média megvárja a koppintást",
   "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
   "strict.turnOn": "Bekapcsolás",
   "strict.turnedOn": "A szigorú mód be van kapcsolva",
   "strict.turnedOff": "A szigorú mód ki van kapcsolva. A beállításai visszaálltak az eredeti állapotba.",
-  "security.directoryTitle": "A key you don’t know is listed for your account", // en
-  "security.directoryBody": "Parley’s key directory lists a key for your account that isn’t one of your devices. Check Settings → Linked devices and sign out any you don’t recognise.", // en
-  "security.directoryCheckTitle": "Your account’s keys couldn’t be confirmed", // en
-  "security.directoryCheckBody": "Parley’s key directory showed this device something that doesn’t add up. Compare safety numbers in person before you share anything private.", // en
-  "section.family": "Family", // en
-  "home.familySub": "Supervise a teen’s account, or join a family", // en
-  "home.familySupervising": "Supervising {name}", // en
-  "home.familySupervisingMany_one": "Supervising {count} account", // en
-  "home.familySupervisingMany_other": "Supervising {count} accounts", // en
-  "home.familySupervisedBy": "Supervised by {name}", // en
-  "home.familyWaiting": "Waiting for {name} to confirm", // en
-  "family.alertTitle": "Family", // en
-  "family.intro.title": "Family supervision", // en
-  "family.intro.text": "A parent or carer can choose who reaches a teen on Parley. Messages stay end-to-end encrypted: nobody in the family can read them, and neither can Parley.", // en
-  "family.start.group": "Get started", // en
-  "family.start.supervise": "Supervise a teen’s account", // en
-  "family.start.superviseSub": "Show a code for your teen to enter on their phone", // en
-  "family.start.join": "Join a family", // en
-  "family.start.joinSub": "Enter the code from your parent or carer", // en
-  "family.sees.title": "What a parent sees", // en
-  "family.sees.groups": "When the teen joins or leaves a group, and how many people are in it", // en
-  "family.sees.size": "When a group the teen is in reaches 30, 100 or 250 people", // en
-  "family.sees.requests": "When the teen gets a message request, but not who it’s from", // en
-  "family.sees.approve": "Who wants to message the teen or add them to a group, if the parent chose to say yes or no to those", // en
-  "family.never.title": "What a parent never sees", // en
-  "family.never.messages": "Messages, photos, voice notes, calls or status updates", // en
-  "family.never.who": "Who the teen talks to", // en
-  "family.never.groups": "Group names, or who is in them", // en
-  "family.never.note": "Parley can’t read messages either: they’re end-to-end encrypted. Every alert the parent gets also shows to the teen, in their chat with each other.", // en
-  "family.code.title": "Supervise a teen’s account", // en
-  "family.code.making": "Making a code…", // en
-  "family.code.label": "Family code {digits}", // en
-  "family.code.qr": "QR code for joining {name}’s family", // en
-  "family.code.orType": "Or type this code on their phone", // en
-  "family.code.until": "Works until {time}", // en
-  "family.code.step1": "On your teen’s phone, open Parley and go to Settings → Family.", // en
-  "family.code.step2": "Tap Join a family, then scan this code or type the six digits.", // en
-  "family.code.step3": "They see your name and exactly what you can see, and say yes. Then you confirm here.", // en
-  "family.code.expiredTitle": "This code has run out", // en
-  "family.code.expiredText": "Codes work for 15 minutes. Make a new one when your teen is ready.", // en
-  "family.code.new": "New code", // en
-  "family.code.failed": "Couldn’t make a code", // en
-  "family.confirm.title": "{name} entered your code", // en
-  "family.confirm.text": "Confirm only if this is your teen’s account. Next you choose who can reach them.", // en
-  "family.confirm.yes": "Confirm", // en
-  "family.confirm.no": "Not my teen", // en
-  "family.confirm.done": "You now supervise {name}’s account", // en
-  "family.confirm.declined": "Done. {name} isn’t linked to you.", // en
-  "family.join.title": "Join a family", // en
-  "family.join.enter": "Enter the six-digit code from your parent or carer.", // en
-  "family.join.codeLabel": "Family code", // en
-  "family.join.continue": "Continue", // en
-  "family.join.scan": "Scan their code", // en
-  "family.join.type": "Type the code instead", // en
-  "family.join.pointCamera": "Point your camera at the code on their phone", // en
-  "family.join.who": "{name} will supervise your account", // en
-  "family.join.can": "{name} will be able to", // en
-  "family.join.canRules": "Choose who can message you and who can add you to groups", // en
-  "family.join.canApps": "Turn channels and Meet people on or off, and set quiet hours", // en
-  "family.join.canAlerts": "Get the alerts below. You’ll see each one too.", // en
-  "family.join.cant": "{name} won’t be able to read your messages or see who you talk to.", // en
-  "family.join.leave": "You can ask to end it at any time. It ends 7 days later, or sooner if {name} agrees.", // en
-  "family.join.yes": "Join", // en
-  "family.join.joining": "Joining…", // en
-  "family.join.sent": "Now {name} confirms on their phone", // en
-  "family.join.back": "Use another code", // en
-  "family.pending.title": "Waiting for {name}", // en
-  "family.pending.text": "{name} confirms on their phone. Nothing changes until they do.", // en
-  "family.pending.cancel": "Cancel", // en
-  "family.pending.cancelled": "Cancelled. You’re not in a family.", // en
-  "family.teen.title": "Your account is supervised by {name}", // en
-  "family.teen.since": "Since {date}", // en
-  "family.teen.setTitle": "What {name} has set", // en
-  "family.teen.messages": "Who can message you", // en
-  "family.teen.groups": "Who can add you to groups", // en
-  "family.teen.channels": "Channels", // en
-  "family.teen.meet": "Meet people", // en
-  "family.teen.profile": "Who sees your status, photo, about and last seen", // en
-  "family.teen.quiet": "Quiet hours", // en
-  "family.teen.media": "Media from people who aren’t your contacts", // en
-  "family.teen.mediaValue": "Waits for you to tap it", // en
-  "family.teen.lockedNote": "These stay as {name} set them while you’re supervised. Ask them if you’d like one changed.", // en
-  "family.teen.messagesContacts": "Your contacts", // en
-  "family.teen.messagesApprove": "Your contacts, and people {name} says yes to", // en
-  "family.teen.groupsContacts": "Your contacts", // en
-  "family.teen.groupsApprove": "Only with {name}’s yes", // en
-  "family.teen.groupsNobody": "Nobody. Invite links still work.", // en
-  "family.teen.profileContacts": "Your contacts", // en
-  "family.teen.profileNobody": "Nobody", // en
-  "family.teen.sees.title": "What {name} sees", // en
-  "family.teen.sees.groups": "When you join or leave a group, and how many people are in it", // en
-  "family.teen.sees.size": "When a group you’re in reaches 30, 100 or 250 people", // en
-  "family.teen.sees.requests": "When you get a message request, but not who it’s from", // en
-  "family.teen.sees.approve": "Who wants to message you or add you to a group, so they can say yes or no", // en
-  "family.teen.never.title": "What {name} never sees", // en
-  "family.teen.never.messages": "Your messages, photos, voice notes, calls or status updates", // en
-  "family.teen.never.who": "Who you talk to", // en
-  "family.teen.never.groups": "Group names, or who is in them", // en
-  "family.teen.never.note": "Parley can’t read your messages either. Every alert {name} gets also shows to you, in your chat with them.", // en
-  "family.teen.askEnd": "Ask to end supervision", // en
-  "family.teen.askEndSub": "{name} is told. It ends after 7 days, or sooner if they agree.", // en
-  "family.teen.askEndTitle": "Ask to end supervision?", // en
-  "family.teen.askEndBody": "{name} will be told. Supervision ends on {date}, or sooner if they agree. You can change your mind until then.", // en
-  "family.teen.askEndAction": "Ask to end", // en
-  "family.teen.asked": "{name} was told", // en
-  "family.teen.ending": "Supervision ends on {date}", // en
-  "family.teen.endingSub": "Or sooner, if {name} agrees.", // en
-  "family.teen.keep": "Keep supervision", // en
-  "family.teen.kept": "Supervision stays on. {name} was told.", // en
+  "section.family": "Család",
+  "home.familySub": "Tinédzser fiókjának felügyelete, vagy csatlakozás egy családhoz",
+  "home.familySupervising": "Felügyeli: {name}",
+  "home.familySupervisingMany_one": "{count} fiókot felügyel",
+  "home.familySupervisingMany_other": "{count} fiókot felügyel",
+  "home.familySupervisedBy": "Felügyeli: {name}",
+  "home.familyWaiting": "Várakozás {name} megerősítésére",
+  "family.alertTitle": "Család",
+  "family.intro.title": "Családi felügyelet",
+  "family.intro.text": "A szülő vagy gondviselő megválaszthatja, kik érhetnek el egy tinédzsert a Parleyn. Az üzenetek végpontok között titkosítottak maradnak: a családban senki nem olvashatja őket, a Parley sem.",
+  "family.start.group": "Első lépések",
+  "family.start.supervise": "Tinédzser fiókjának felügyelete",
+  "family.start.superviseSub": "Mutasson egy kódot, amelyet a tinédzser megad a telefonján",
+  "family.start.join": "Csatlakozás egy családhoz",
+  "family.start.joinSub": "Adja meg a szülőjétől vagy gondviselőjétől kapott kódot",
+  "family.sees.title": "Mit lát a szülő",
+  "family.sees.groups": "Ha a tinédzser csoporthoz csatlakozik vagy kilép belőle, és hányan vannak benne",
+  "family.sees.size": "Ha egy csoport, amelynek a tinédzser tagja, eléri a 30, 100 vagy 250 főt",
+  "family.sees.requests": "Ha a tinédzser üzenetkérést kap, de azt nem, hogy kitől",
+  "family.sees.approve": "Ki szeretne üzenni a tinédzsernek, vagy hozzáadni egy csoporthoz, ha a szülő úgy döntött, hogy igennel vagy nemmel válaszol ezekre",
+  "family.never.title": "Mit nem lát soha a szülő",
+  "family.never.messages": "Üzeneteket, fényképeket, hangüzeneteket, hívásokat vagy állapotokat",
+  "family.never.who": "Kivel beszélget a tinédzser",
+  "family.never.groups": "A csoportok neveit, vagy hogy kik vannak bennük",
+  "family.never.note": "A Parley sem tudja elolvasni az üzeneteket: végpontok között titkosítottak. A szülő minden értesítése a tinédzsernek is megjelenik, a kettejük közötti csevegésben.",
+  "family.code.title": "Tinédzser fiókjának felügyelete",
+  "family.code.making": "Kód készítése…",
+  "family.code.label": "Családi kód: {digits}",
+  "family.code.qr": "QR-kód {name} családjához való csatlakozáshoz",
+  "family.code.orType": "Vagy írja be ezt a kódot a telefonján",
+  "family.code.until": "Érvényes eddig: {time}",
+  "family.code.step1": "A tinédzser telefonján nyissa meg a Parleyt, és lépjen a Beállítások → Család részre.",
+  "family.code.step2": "Koppintson a Csatlakozás egy családhoz elemre, majd olvassa be ezt a kódot, vagy írja be a hat számjegyet.",
+  "family.code.step3": "A tinédzser látja az Ön nevét és azt, hogy pontosan mit láthat, majd igent mond. Ezután itt megerősíti.",
+  "family.code.expiredTitle": "Ez a kód lejárt",
+  "family.code.expiredText": "A kódok 15 percig érvényesek. Készítsen újat, amikor a tinédzser készen áll.",
+  "family.code.new": "Új kód",
+  "family.code.failed": "A kód nem készíthető el",
+  "family.confirm.title": "{name} megadta az Ön kódját",
+  "family.confirm.text": "Csak akkor erősítse meg, ha ez a tinédzser fiókja. Ezután kiválaszthatja, kik érhetik el.",
+  "family.confirm.yes": "Megerősítés",
+  "family.confirm.no": "Nem a tinédzserem",
+  "family.confirm.done": "Mostantól Ön felügyeli {name} fiókját",
+  "family.confirm.declined": "Kész. {name} nincs hozzákapcsolva az Ön fiókjához.",
+  "family.join.title": "Csatlakozás egy családhoz",
+  "family.join.enter": "Adja meg a szülőjétől vagy gondviselőjétől kapott hatjegyű kódot.",
+  "family.join.codeLabel": "Családi kód",
+  "family.join.continue": "Tovább",
+  "family.join.scan": "A kód beolvasása",
+  "family.join.type": "Inkább beírom a kódot",
+  "family.join.pointCamera": "Irányítsa a kamerát a másik telefonon lévő kódra",
+  "family.join.who": "{name} felügyelni fogja az Ön fiókját",
+  "family.join.can": "{name} a következőket teheti majd",
+  "family.join.canRules": "Kiválaszthatja, ki üzenhet Önnek, és ki adhatja Önt csoportokhoz",
+  "family.join.canApps": "Be- vagy kikapcsolhatja a csatornákat és az Emberek keresése funkciót, és beállíthat csendes órákat",
+  "family.join.canAlerts": "Megkapja az alábbi értesítéseket. Ön is látni fogja mindegyiket.",
+  "family.join.cant": "{name} nem olvashatja az üzeneteit, és nem láthatja, kivel beszélget.",
+  "family.join.leave": "Bármikor kérheti a megszüntetését. 7 nap múlva szűnik meg, vagy hamarabb, ha {name} beleegyezik.",
+  "family.join.yes": "Csatlakozás",
+  "family.join.joining": "Csatlakozás…",
+  "family.join.sent": "Most {name} megerősíti a telefonján",
+  "family.join.back": "Másik kód használata",
+  "family.pending.title": "Várakozás {name} megerősítésére",
+  "family.pending.text": "{name} a telefonján erősíti meg. Addig semmi nem változik.",
+  "family.pending.cancel": "Mégse",
+  "family.pending.cancelled": "Visszavonva. Nem tartozik családhoz.",
+  "family.teen.title": "Az Ön fiókját {name} felügyeli",
+  "family.teen.since": "Eddig: {date}",
+  "family.teen.setTitle": "Amit {name} beállított",
+  "family.teen.messages": "Ki üzenhet Önnek",
+  "family.teen.groups": "Ki adhatja hozzá csoportokhoz",
+  "family.teen.channels": "Csatornák",
+  "family.teen.meet": "Emberek keresése",
+  "family.teen.profile": "Ki látja az állapotát, fényképét, bemutatkozását és utolsó megjelenését",
+  "family.teen.quiet": "Csendes órák",
+  "family.teen.media": "Nem a névjegyei közé tartozó emberektől érkező média",
+  "family.teen.mediaValue": "Megvárja a koppintást",
+  "family.teen.lockedNote": "Ezek úgy maradnak, ahogyan {name} beállította, amíg felügyelet alatt áll. Kérdezze meg, ha módosítani szeretne valamit.",
+  "family.teen.messagesContacts": "Az Ön névjegyei",
+  "family.teen.messagesApprove": "Az Ön névjegyei és akiknek {name} igent mond",
+  "family.teen.groupsContacts": "Az Ön névjegyei",
+  "family.teen.groupsApprove": "Csak {name} jóváhagyásával",
+  "family.teen.groupsNobody": "Senki. A meghívó hivatkozások továbbra is működnek.",
+  "family.teen.profileContacts": "Az Ön névjegyei",
+  "family.teen.profileNobody": "Senki",
+  "family.teen.sees.title": "Amit {name} lát",
+  "family.teen.sees.groups": "Ha csoporthoz csatlakozik vagy kilép belőle, és hányan vannak benne",
+  "family.teen.sees.size": "Ha egy csoport, amelynek tagja, eléri a 30, 100 vagy 250 főt",
+  "family.teen.sees.requests": "Ha üzenetkérést kap, de azt nem, hogy kitől",
+  "family.teen.sees.approve": "Ki szeretne üzenni Önnek vagy hozzáadni egy csoporthoz, hogy igennel vagy nemmel válaszolhasson",
+  "family.teen.never.title": "Amit {name} soha nem lát",
+  "family.teen.never.messages": "Az üzeneteit, fényképeit, hangüzeneteit, hívásait vagy állapotait",
+  "family.teen.never.who": "Kivel beszélget",
+  "family.teen.never.groups": "A csoportok neveit, vagy hogy kik vannak bennük",
+  "family.teen.never.note": "A Parley sem tudja elolvasni az üzeneteit. {name} minden értesítése Önnek is megjelenik, a vele folytatott csevegésben.",
+  "family.teen.askEnd": "A felügyelet megszüntetésének kérése",
+  "family.teen.askEndSub": "{name} értesül róla. 7 nap után szűnik meg, vagy hamarabb, ha beleegyezik.",
+  "family.teen.askEndTitle": "Kéri a felügyelet megszüntetését?",
+  "family.teen.askEndBody": "{name} értesülni fog róla. A felügyelet ekkor szűnik meg: {date}, vagy hamarabb, ha beleegyezik. Addig meggondolhatja magát.",
+  "family.teen.askEndAction": "Megszüntetés kérése",
+  "family.teen.asked": "{name} értesült róla",
+  "family.teen.ending": "A felügyelet ekkor szűnik meg: {date}",
+  "family.teen.endingSub": "Vagy hamarabb, ha {name} beleegyezik.",
+  "family.teen.keep": "Felügyelet megtartása",
+  "family.teen.kept": "A felügyelet marad. {name} értesült róla.",
   "family.on": "On", // en
-  "family.off": "Off", // en
-  "family.quiet.span": "{from} to {to}", // en
-  "family.setBy": "Set by {name}", // en
-  "family.held": "{name} set this in Family. Ask them if you’d like it changed.", // en
-  "family.quietRow": "Quiet hours", // en
-  "family.quietRowSub": "{span}, set by {name}. Only {name}’s calls ring then.", // en
-  "family.parent.pick": "Whose account", // en
-  "family.parent.since": "Supervised since {date}", // en
-  "family.parent.reach": "Who can reach {name}", // en
-  "family.parent.messages": "Who can message {name}", // en
-  "family.parent.groups": "Who can add {name} to groups", // en
-  "family.parent.messagesContacts": "Contacts only", // en
-  "family.parent.messagesContactsSub": "People {name} doesn’t know can’t start a chat", // en
-  "family.parent.messagesApprove": "Contacts, and people you say yes to", // en
-  "family.parent.messagesApproveSub": "Someone new waits for your yes before {name} sees anything from them", // en
-  "family.parent.groupsContacts": "Contacts only", // en
-  "family.parent.groupsContactsSub": "Only people {name} knows can add them", // en
-  "family.parent.groupsApprove": "Ask me first", // en
-  "family.parent.groupsApproveSub": "Each time someone adds {name} to a group, you say yes or no", // en
-  "family.parent.groupsNobody": "Nobody", // en
-  "family.parent.groupsNobodySub": "{name} can still join with an invite link someone sends them", // en
-  "family.parent.use": "What {name} can use", // en
-  "family.parent.channels": "Channels", // en
-  "family.parent.channelsSub": "Following public channels", // en
-  "family.parent.meet": "Meet people", // en
-  "family.parent.meetSub": "Finding, and being found by, people they don’t know", // en
-  "family.parent.profile": "Who sees their status, photo, about and last seen", // en
-  "family.parent.profileContacts": "Contacts only", // en
-  "family.parent.profileContactsSub": "Anyone else sees only their name", // en
-  "family.parent.profileNobody": "Nobody", // en
-  "family.parent.profileNobodySub": "No one sees their status, photo, about or last seen", // en
-  "family.parent.profileGroup": "Profile", // en
-  "family.parent.quiet": "Quiet hours", // en
-  "family.parent.quietSub": "No alerts on {name}’s phone between these times. Your calls still ring.", // en
-  "family.parent.quietFrom": "From", // en
+  "family.off": "Ki",
+  "family.quiet.span": "{from} – {to}",
+  "family.setBy": "Beállította: {name}",
+  "family.held": "{name} ezt a Család részben állította be. Kérdezze meg, ha módosítani szeretné.",
+  "family.quietRow": "Csendes órák",
+  "family.quietRowSub": "{span}, beállította: {name}. Ilyenkor csak {name} hívásai csörögnek.",
+  "family.parent.pick": "Melyik fiók",
+  "family.parent.since": "Felügyelet kezdete: {date}",
+  "family.parent.reach": "Kik érhetik el: {name}",
+  "family.parent.messages": "Kik üzenhetnek neki: {name}",
+  "family.parent.groups": "Kik adhatják hozzá csoportokhoz: {name}",
+  "family.parent.messagesContacts": "Csak a névjegyek",
+  "family.parent.messagesContactsSub": "Akiket {name} nem ismer, nem indíthatnak csevegést",
+  "family.parent.messagesApprove": "Névjegyek és akiknek Ön igent mond",
+  "family.parent.messagesApproveSub": "Egy új személy megvárja az Ön igenjét, mielőtt {name} bármit látna tőle",
+  "family.parent.groupsContacts": "Csak a névjegyek",
+  "family.parent.groupsContactsSub": "Csak azok adhatják hozzá, akiket {name} ismer",
+  "family.parent.groupsApprove": "Előbb kérdezzen engem",
+  "family.parent.groupsApproveSub": "Valahányszor valaki csoporthoz adja {name} fiókját, Ön igennel vagy nemmel válaszol",
+  "family.parent.groupsNobody": "Senki",
+  "family.parent.groupsNobodySub": "{name} továbbra is csatlakozhat egy neki küldött meghívó hivatkozással",
+  "family.parent.use": "Amit {name} használhat",
+  "family.parent.channels": "Csatornák",
+  "family.parent.channelsSub": "Nyilvános csatornák követése",
+  "family.parent.meet": "Emberek keresése",
+  "family.parent.meetSub": "Ismeretlen emberek megtalálása, és hogy ők megtalálják",
+  "family.parent.profile": "Ki látja az állapotát, fényképét, bemutatkozását és utolsó megjelenését",
+  "family.parent.profileContacts": "Csak a névjegyek",
+  "family.parent.profileContactsSub": "Mindenki más csak a nevét látja",
+  "family.parent.profileNobody": "Senki",
+  "family.parent.profileNobodySub": "Senki nem látja az állapotát, fényképét, bemutatkozását vagy utolsó megjelenését",
+  "family.parent.profileGroup": "Profil",
+  "family.parent.quiet": "Csendes órák",
+  "family.parent.quietSub": "Ezen időpontok között nincs értesítés {name} telefonján. Az Ön hívásai továbbra is csörögnek.",
+  "family.parent.quietFrom": "Kezdete",
   "family.parent.quietTo": "To", // en
-  "family.parent.quietNote": "On {name}’s own clock, wherever they are.", // en
-  "family.parent.media": "Media from people they don’t know", // en
-  "family.parent.mediaSub": "Photos, videos and files from people who aren’t {name}’s contacts wait for a tap. Always on.", // en
-  "family.parent.waiting": "Waiting for you", // en
-  "family.parent.askMessage": "Wants to message {name}", // en
-  "family.parent.askGroup_one": "Wants to add {name} to a group of {count} person", // en
-  "family.parent.askGroup_other": "Wants to add {name} to a group of {count} people", // en
-  "family.parent.askNote": "You see who is asking, so you can decide. You never see what they wrote.", // en
-  "family.parent.allow": "Say yes", // en
-  "family.parent.decline": "Say no", // en
-  "family.parent.allowLabel": "Say yes to {name}", // en
-  "family.parent.declineLabel": "Say no to {name}", // en
-  "family.parent.allowedMessage": "Done. {name} sees it in their message requests.", // en
-  "family.parent.allowedGroup": "Done. {name} is in the group now.", // en
-  "family.parent.declined": "Done. {name} won’t see it.", // en
-  "family.parent.endAsked": "{name} asked to end supervision", // en
-  "family.parent.endAskedSub": "It ends on {date}. You can agree and end it now.", // en
-  "family.parent.agree": "End it now", // en
-  "family.parent.end": "Stop supervising", // en
-  "family.parent.endTitle": "Stop supervising {name}?", // en
-  "family.parent.endBody": "Their settings stay as they are now, and become theirs to change. You’ll both be told.", // en
-  "family.parent.endAction": "Stop supervising", // en
-  "family.parent.ended": "You no longer supervise {name}’s account", // en
-  "family.parent.another": "Supervise another account", // en
-  "family.parent.anotherSub": "Each teen has their own settings", // en
-  "family.channelsOff.title": "Channels are off", // en
-  "family.channelsOff.text": "{name} turned off channels for your account in Family. You can ask them about it.", // en
-  "family.meetOff.title": "Meet people is off", // en
-  "family.meetOff.text": "{name} turned off Meet people for your account, so people you don’t know can’t find you here.", // en
-  "chats.voiceTranscriptsNoteLocal": "Your voice messages are written down on this device. The recording doesn’t leave it.", // en
-  "chats.voiceTranscriptsNoteSoon": "This browser can write {language} down on this device once it has downloaded it, which starts with your next voice message. Until then, its speech service hears each recording: Chrome sends it to Google, and Edge to Microsoft.", // en
-  "chats.voiceTranscriptsNoteService": "To write a voice message down, this browser’s speech service hears the recording: Chrome sends it to Google, and Edge to Microsoft.", // en
-  "chats.voiceTranscriptsNoteNone": "This browser can’t write voice messages down, so they’re sent without words.", // en
-  "section.business": "Business tools", // en
-  "home.businessSub": "Profile, hours, catalogue, labels", // en
-  "home.businessOn": "On · {category}", // en
-  "business.introTitle": "Parley for business", // en
-  "business.introBody": "Everything a small shop needs, free: a business profile, opening hours, greeting and away notes, quick replies, labels and a catalogue. No fees per message, no ads, and your chats stay end-to-end encrypted.", // en
-  "business.account": "Business account", // en
-  "business.accountOn": "Customers see your business profile and the Business mark", // en
-  "business.accountOff": "Turn on to use the tools below", // en
-  "business.turnedOn": "Business tools are on", // en
-  "business.turnedOff": "Business tools are off. Your profile is kept for when you turn them back on.", // en
-  "business.cantLoad": "Business tools didn’t load. Check your connection and try again.", // en
-  "business.profileTitle": "Business profile", // en
-  "business.profileNote": "Your business profile is public: anyone on Parley who can see you can read it, as they can your name and photo.", // en
-  "business.category": "Category", // en
-  "business.description": "Description", // en
-  "business.descriptionHint": "What you sell or do, in a line or two", // en
-  "business.address": "Address", // en
-  "business.addressHint": "Where customers can find you", // en
-  "business.website": "Website", // en
+  "family.parent.quietNote": "{name} saját órája szerint, bárhol is tartózkodik.",
+  "family.parent.media": "Ismeretlen emberektől érkező média",
+  "family.parent.mediaSub": "A nem {name} névjegyei közé tartozó emberek fényképei, videói és fájljai koppintásra várnak. Mindig bekapcsolva.",
+  "family.parent.waiting": "Az Ön válaszára vár",
+  "family.parent.askMessage": "Üzenni szeretne {name} számára",
+  "family.parent.askGroup_one": "Hozzá szeretné adni {name} fiókját egy {count} fős csoporthoz",
+  "family.parent.askGroup_other": "Hozzá szeretné adni {name} fiókját egy {count} fős csoporthoz",
+  "family.parent.askNote": "Látja, ki kéri, így dönthet. Azt soha nem látja, mit írt.",
+  "family.parent.allow": "Igen",
+  "family.parent.decline": "Nem",
+  "family.parent.allowLabel": "Igen {name} számára",
+  "family.parent.declineLabel": "Nem {name} számára",
+  "family.parent.allowedMessage": "Kész. {name} látja az üzenetkérései között.",
+  "family.parent.allowedGroup": "Kész. {name} most már a csoportban van.",
+  "family.parent.declined": "Kész. {name} nem fogja látni.",
+  "family.parent.endAsked": "{name} kérte a felügyelet megszüntetését",
+  "family.parent.endAskedSub": "Ekkor szűnik meg: {date}. Beleegyezhet, és azonnal megszüntetheti.",
+  "family.parent.agree": "Megszüntetés most",
+  "family.parent.end": "Felügyelet megszüntetése",
+  "family.parent.endTitle": "Megszünteti {name} felügyeletét?",
+  "family.parent.endBody": "A beállításai úgy maradnak, ahogyan most vannak, és innentől ő módosíthatja őket. Mindketten értesítést kapnak.",
+  "family.parent.endAction": "Felügyelet megszüntetése",
+  "family.parent.ended": "Már nem Ön felügyeli {name} fiókját",
+  "family.parent.another": "Másik fiók felügyelete",
+  "family.parent.anotherSub": "Minden tinédzsernek saját beállításai vannak",
+  "family.channelsOff.title": "A csatornák ki vannak kapcsolva",
+  "family.channelsOff.text": "{name} kikapcsolta a csatornákat az Ön fiókjában a Család részben. Megkérdezheti erről.",
+  "family.meetOff.title": "Az Emberek keresése ki van kapcsolva",
+  "family.meetOff.text": "{name} kikapcsolta az Emberek keresése funkciót az Ön fiókjában, így az ismeretlen emberek itt nem találhatják meg.",
+  "section.business": "Üzleti eszközök",
+  "home.businessSub": "Profil, nyitvatartás, katalógus, címkék",
+  "home.businessOn": "Be · {category}",
+  "business.introTitle": "A Parley üzleteknek",
+  "business.introBody": "Minden, amire egy kisvállalkozásnak szüksége van, ingyen: üzleti profil, nyitvatartás, üdvözlő és távolléti üzenetek, gyors válaszok, címkék és katalógus. Üzenetenkénti díjak és hirdetések nélkül, és a csevegései végpontok között titkosítottak maradnak.",
+  "business.account": "Üzleti fiók",
+  "business.accountOn": "Az ügyfelek látják az üzleti profilját és az Üzlet jelvényt",
+  "business.accountOff": "Kapcsolja be az alábbi eszközök használatához",
+  "business.turnedOn": "Az Üzleti eszközök be vannak kapcsolva",
+  "business.turnedOff": "Az Üzleti eszközök ki vannak kapcsolva. A profilja megmarad arra az időre, amíg újra be nem kapcsolja őket.",
+  "business.cantLoad": "Az Üzleti eszközök nem töltődtek be. Ellenőrizze a kapcsolatot, és próbálja újra.",
+  "business.profileTitle": "Üzleti profil",
+  "business.profileNote": "Az üzleti profilja nyilvános: a Parleyn mindenki elolvashatja, aki látja Önt, ahogyan a nevét és a fényképét is.",
+  "business.category": "Kategória",
+  "business.description": "Leírás",
+  "business.descriptionHint": "Mit árul vagy mit csinál, egy-két sorban",
+  "business.address": "Cím",
+  "business.addressHint": "Hol találhatják meg az ügyfelek",
+  "business.website": "Weboldal",
   "business.websiteHint": "shop.example.com", // en
-  "business.email": "Email", // en
+  "business.email": "E-mail",
   "business.emailHint": "orders@example.com", // en
-  "business.notSet": "Not set", // en
-  "business.saved": "Saved", // en
-  "business.hoursTitle": "Opening hours", // en
-  "business.hoursRow": "Hours", // en
-  "business.hoursNone": "Not set, so customers never see you as closed", // en
+  "business.notSet": "Nincs beállítva",
+  "business.saved": "Mentve",
+  "business.hoursTitle": "Nyitvatartás",
+  "business.hoursRow": "Nyitvatartás",
+  "business.hoursNone": "Nincs megadva, ezért az ügyfelek sosem látják zárva",
   "business.hoursSummary": "{state} · {when}", // en
-  "business.hoursSetHint": "While you’re closed, your away note shows by itself.", // en
-  "business.hoursZone": "Time zone", // en
-  "business.hoursZoneHint": "Your hours are kept in this time zone, so customers anywhere see when you’re open.", // en
-  "business.hoursOpen": "Opens", // en
-  "business.hoursClose": "Closes", // en
-  "business.hoursOpenOn": "Opens on {day}", // en
-  "business.hoursCloseOn": "Closes on {day}", // en
-  "business.hoursAllDay": "Open 24 hours", // en
-  "business.hoursClosed": "Closed", // en
-  "business.hoursDay": "Open on {day}", // en
-  "business.hoursPastMidnight": "Closes after midnight", // en
-  "business.hoursSaved": "Opening hours saved", // en
-  "business.hoursCleared": "Opening hours removed", // en
-  "business.hoursRemove": "Remove opening hours", // en
-  "business.hoursNoneOpen": "Open at least one day, or remove your opening hours.", // en
-  "business.notesTitle": "Messages to customers", // en
-  "business.notesNote": "These show in your customers’ own app. Nothing is sent as a message, so your chats stay end-to-end encrypted.", // en
-  "business.greeting": "Greeting", // en
-  "business.greetingSub": "Shows at the top of a new chat with you", // en
-  "business.greetingPlaceholder": "Hi! Thanks for getting in touch. How can we help?", // en
-  "business.away": "Away note", // en
-  "business.awaySub": "Shows above the message box while you’re closed", // en
-  "business.awayPlaceholder": "We’re closed right now. We’ll reply as soon as we open.", // en
-  "business.awayNow": "Away now", // en
-  "business.awayNowSub": "Show your away note now, whatever your hours say", // en
-  "business.awayNowNeedsNote": "Write an away note first, then turn on Away now.", // en
-  "business.toolsTitle": "Tools", // en
-  "business.quickReplies": "Quick replies", // en
-  "business.quickRepliesSub": "Type / in a chat to use one", // en
-  "business.labels": "Labels", // en
-  "business.labelsSub": "Sort your chats: New customer, Paid…", // en
-  "business.catalogue": "Catalogue", // en
-  "business.catalogueSub": "Show what you sell, and send it into any chat", // en
-  "business.preview": "See your profile as customers do", // en
-  "business.previewTitle": "Your business profile", // en
-  "business.free": "Free for every business. No fees per message, no paid badges, no ads.", // en
-  "business.category.shop": "Shop", // en
-  "business.category.food": "Food and drink", // en
-  "business.category.grocery": "Grocery", // en
-  "business.category.clothing": "Clothing and shoes", // en
-  "business.category.beauty": "Beauty, salon and spa", // en
-  "business.category.health": "Health and medical", // en
-  "business.category.education": "Education and tuition", // en
-  "business.category.professional": "Professional services", // en
-  "business.category.home": "Home services and repairs", // en
-  "business.category.auto": "Cars and bikes", // en
-  "business.category.travel": "Travel and hotels", // en
-  "business.category.events": "Events and photography", // en
-  "business.category.tech": "Phones, computers and electronics", // en
-  "business.category.other": "Other business", // en
-  "business.quick.title": "Quick replies", // en
-  "business.quick.empty": "No quick replies yet. Save the answers you give most, then type / in any chat to send one.", // en
-  "business.quick.add": "New quick reply", // en
-  "business.quick.edit": "Edit quick reply", // en
-  "business.quick.shortcut": "Shortcut", // en
-  "business.quick.shortcutHint": "Letters and numbers, no spaces", // en
-  "business.quick.text": "Reply", // en
-  "business.quick.delete": "Delete quick reply", // en
-  "business.quick.taken": "Another quick reply already has this shortcut.", // en
-  "business.quick.limit": "You can save up to {max} quick replies.", // en
-  "business.quick.defaultThanks": "Thank you for your order! We’ll let you know as soon as it’s ready.", // en
-  "business.quick.defaultShortcut": "thanks", // en
-  "business.quick.saved": "Quick reply saved", // en
-  "business.quick.deleted": "Quick reply deleted", // en
-  "business.labels.title": "Labels", // en
-  "business.labels.hint": "Put labels on chats from a chat’s menu or its info, then filter by them in Chats.", // en
-  "business.labels.add": "New label", // en
-  "business.labels.edit": "Edit label", // en
-  "business.labels.name": "Label name", // en
-  "business.labels.color": "Colour", // en
-  "business.labels.colorName": "Colour {n}", // en
-  "business.labels.delete": "Delete label", // en
-  "business.labels.deleteTitle": "Delete this label?", // en
-  "business.labels.deleteBody": "It comes off every chat it’s on. The chats stay as they are.", // en
-  "business.labels.chats_one": "{count} chat", // en
-  "business.labels.chats_other": "{count} chats", // en
-  "business.labels.limit": "You can have up to {max} labels.", // en
-  "business.labels.empty": "No labels yet.", // en
-  "business.labels.default.newCustomer": "New customer", // en
-  "business.labels.default.newOrder": "New order", // en
-  "business.labels.default.pendingPayment": "Pending payment", // en
-  "business.labels.default.paid": "Paid", // en
-  "business.labels.default.orderComplete": "Order complete", // en
-  "business.items.title": "Catalogue", // en
-  "business.items.empty": "Add what you sell: a photo, a name and a price. Customers see it on your profile, and you can send any item into a chat.", // en
-  "business.items.add": "Add item", // en
-  "business.items.edit": "Edit item", // en
-  "business.items.count": "{count} of {max}", // en
-  "business.items.photos": "Photos", // en
-  "business.items.addPhoto": "Add photo", // en
-  "business.items.removePhoto": "Remove photo", // en
-  "business.items.photosHint": "Up to {max} photos. The first one shows in your catalogue.", // en
-  "business.items.name": "Name", // en
-  "business.items.price": "Price", // en
-  "business.items.priceHint": "Leave empty to show no price", // en
-  "business.items.currency": "Currency", // en
-  "business.items.description": "Description", // en
-  "business.items.link": "Link", // en
-  "business.items.linkHint": "A web page for this item, if it has one", // en
-  "business.items.delete": "Remove from catalogue", // en
-  "business.items.deleteTitle": "Remove this item?", // en
-  "business.items.deleteBody": "It goes from your catalogue. Cards you’ve already sent stay in their chats.", // en
-  "business.items.saved": "Item saved", // en
-  "business.items.removed": "Item removed", // en
-  "business.items.uploading": "Adding photo…", // en
-  "business.items.full": "Your catalogue is full ({max} items). Remove one to add another.", // en
-  "business.items.photoFailed": "That photo couldn’t be added. Try another one.", // en
-  "autoDownload.roaming": "When roaming", // en
-  "autoDownload.roamingNote": "What’s ticked downloads by itself while your phone is roaming. Anything else waits for a tap.", // en
-  "autoDownload.roamingUnknown": "What’s ticked downloads by itself while your phone is roaming. This device can’t tell when it’s roaming, so on mobile data it follows the mobile data list. The Android app can tell.", // en
-  "autoDownload.strangers": "From people who aren’t your contacts", // en
-  "autoDownload.strangersOn": "Only when you tap", // en
-  "autoDownload.strangersOff": "As the lists above say", // en
-  "autoDownload.strangersSwitch": "Only when you tap, from people who aren’t your contacts", // en
-  "cleanup.title": "Remove old media from this device", // en
-  "cleanup.off": "Off", // en
-  "cleanup.30d": "After 30 days", // en
-  "cleanup.90d": "After 90 days", // en
-  "cleanup.1y": "After 1 year", // en
-  "cleanup.offSub": "Media stays on this device until you delete it", // en
-  "cleanup.30dSub": "For a phone that’s short on space", // en
-  "cleanup.90dSub": "Keeps about the last three months", // en
-  "cleanup.1ySub": "Keeps about the last year", // en
-  "cleanup.note": "Media this device has kept for longer goes, when Parley opens and once a day. Starred messages, your saved files and chat theme photos keep theirs. Only the copy on this device goes: the message stays, and its media downloads again when you open it.", // en
-  "cleanup.pending": "Runs when Parley opens, and once a day after that.", // en
-  "cleanup.last_one": "Last run {when}: removed {count} file, freeing {size}.", // en
-  "cleanup.last_other": "Last run {when}: removed {count} files, freeing {size}.", // en
-  "cleanup.lastNone": "Last run {when}: nothing was old enough to remove.", // en
-  "cleanup.done_one": "Removed {count} old file from this device, freeing {size}", // en
-  "cleanup.done_other": "Removed {count} old files from this device, freeing {size}", // en
-  "cleanup.doneNone": "Nothing on this device is old enough to remove yet", // en
-  "manage.legendPhotos": "Photos", // en
-  "manage.legendVideos": "Videos", // en
-  "manage.legendAudio": "Audio", // en
-  "manage.legendDocuments": "Documents", // en
-  "manage.legendOtherMedia": "Other media", // en
-  "manage.kindValue": "{kind} {size}", // en
-  "manage.barKinds": "Storage this browser gives Parley. Media: {kinds}. Other data: {other}. Free: {free}.", // en
-  "manage.biggest": "Biggest files", // en
-  "manage.biggestSub": "Everything on this device, largest first, with its chat and date", // en
-  "manage.rowLabel": "{name}, {place}, {date}, {size}", // en
-  "manage.showMore_one": "Show {count} more", // en
-  "manage.showMore_other": "Show {count} more", // en
-  "manage.dupes": "Duplicates", // en
-  "manage.dupesChecking": "Looking for copies…", // en
-  "manage.dupesCheckingCount_one": "Comparing {count} file…", // en
-  "manage.dupesCheckingCount_other": "Comparing {count} files…", // en
-  "manage.dupesNone": "None found", // en
-  "manage.dupesFound_one": "{count} extra copy · {size} to free", // en
-  "manage.dupesFound_other": "{count} extra copies · {size} to free", // en
-  "manage.dupesFree": "{size} to free", // en
-  "manage.dupesSub_one": "{count} extra copy of a file kept here", // en
-  "manage.dupesSub_other": "{count} extra copies of files kept here", // en
-  "manage.dupesAll": "Keep one of each", // en
-  "manage.dupesAllBody": "One copy of each file stays on this device. The others leave it: their messages stay, and download again when you open them.", // en
-  "manage.copies_one": "{count} copy · {size}", // en
-  "manage.copies_other": "{count} copies · {size} each", // en
-  "manage.frees": "Frees {size}", // en
-  "manage.keep": "Keep", // en
-  "manage.keepWhich": "Which copy to keep", // en
-  "manage.keepThis": "Keep this copy: {name}, {place}, {date}", // en
-  "manage.keepOne": "Keep one, delete the rest", // en
-  "manage.dupesEmptyTitle": "No duplicates on this device", // en
-  "manage.dupesEmptyText": "When the same file is kept here twice, sent in two chats or sent again, it shows here.", // en
-  "manage.dupesNote": "Copies are found by what’s in them, not their names, and only among files that are wholly on this device. The copies you delete stay in their chats and download again when you open them.", // en
-  "strict.lineMedia": "Media from strangers waits until you tap it", // en
+  "business.hoursSetHint": "Amíg zárva van, a távolléti üzenet magától megjelenik.",
+  "business.hoursZone": "Időzóna",
+  "business.hoursZoneHint": "A nyitvatartása ebben az időzónában van tárolva, így az ügyfelek bárhol láthatják, mikor van nyitva.",
+  "business.hoursOpen": "Nyitás",
+  "business.hoursClose": "Zárás",
+  "business.hoursOpenOn": "Nyitás: {day}",
+  "business.hoursCloseOn": "Zárás: {day}",
+  "business.hoursAllDay": "Egész nap nyitva",
+  "business.hoursClosed": "Zárva",
+  "business.hoursDay": "Nyitva: {day}",
+  "business.hoursPastMidnight": "Éjfél után zár",
+  "business.hoursSaved": "Nyitvatartás mentve",
+  "business.hoursCleared": "Nyitvatartás eltávolítva",
+  "business.hoursRemove": "Nyitvatartás eltávolítása",
+  "business.hoursNoneOpen": "Legalább egy napon legyen nyitva, vagy távolítsa el a nyitvatartást.",
+  "business.notesTitle": "Üzenetek az ügyfeleknek",
+  "business.notesNote": "Ezek az ügyfelei saját alkalmazásában jelennek meg. Üzenetként semmi nem kerül elküldésre, így a csevegései végpontok között titkosítottak maradnak.",
+  "business.greeting": "Üdvözlő üzenet",
+  "business.greetingSub": "Egy Önnel indított új csevegés tetején jelenik meg",
+  "business.greetingPlaceholder": "Üdv! Köszönjük, hogy felvette velünk a kapcsolatot. Miben segíthetünk?",
+  "business.away": "Távolléti üzenet",
+  "business.awaySub": "A beírómező felett jelenik meg, amíg zárva van",
+  "business.awayPlaceholder": "Jelenleg zárva vagyunk. Amint kinyitunk, válaszolunk.",
+  "business.awayNow": "Most távol vagyok",
+  "business.awayNowSub": "A távolléti üzenet megjelenítése most, a nyitvatartástól függetlenül",
+  "business.awayNowNeedsNote": "Előbb írjon egy távolléti üzenetet, majd kapcsolja be a Most távol vagyok beállítást.",
+  "business.toolsTitle": "Eszközök",
+  "business.quickReplies": "Gyors válaszok",
+  "business.quickRepliesSub": "Csevegésben írjon be egy / jelet a használatukhoz",
+  "business.labels": "Címkék",
+  "business.labelsSub": "Rendezze a csevegéseit: Új ügyfél, Kifizetve…",
+  "business.catalogue": "Katalógus",
+  "business.catalogueSub": "Mutassa meg, mit árul, és küldje el bármelyik csevegésbe",
+  "business.preview": "A profilja úgy, ahogyan az ügyfelek látják",
+  "business.previewTitle": "Az Ön üzleti profilja",
+  "business.free": "Minden üzletnek ingyenes. Nincs üzenetenkénti díj, nincsenek fizetős jelvények, nincsenek hirdetések.",
+  "business.category.shop": "Bolt",
+  "business.category.food": "Étel és ital",
+  "business.category.grocery": "Élelmiszer",
+  "business.category.clothing": "Ruházat és cipő",
+  "business.category.beauty": "Szépségápolás, fodrászat és szpa",
+  "business.category.health": "Egészség és orvosi szolgáltatások",
+  "business.category.education": "Oktatás és korrepetálás",
+  "business.category.professional": "Szakmai szolgáltatások",
+  "business.category.home": "Otthoni szolgáltatások és javítások",
+  "business.category.auto": "Autók és motorok",
+  "business.category.travel": "Utazás és szállás",
+  "business.category.events": "Rendezvények és fényképezés",
+  "business.category.tech": "Telefonok, számítógépek és elektronika",
+  "business.category.other": "Egyéb üzlet",
+  "business.quick.title": "Gyors válaszok",
+  "business.quick.empty": "Még nincsenek gyors válaszok. Mentse el a leggyakoribb válaszait, majd bármelyik csevegésben írjon be egy / jelet az elküldésükhöz.",
+  "business.quick.add": "Új gyors válasz",
+  "business.quick.edit": "Gyors válasz szerkesztése",
+  "business.quick.shortcut": "Rövidítés",
+  "business.quick.shortcutHint": "Betűk és számok, szóköz nélkül",
+  "business.quick.text": "Válasz",
+  "business.quick.delete": "Gyors válasz törlése",
+  "business.quick.taken": "Egy másik gyors válasz már ezt a rövidítést használja.",
+  "business.quick.limit": "Legfeljebb {max} gyors választ menthet el.",
+  "business.quick.defaultThanks": "Köszönjük a rendelését! Amint elkészül, értesítjük.",
+  "business.quick.defaultShortcut": "koszi",
+  "business.quick.saved": "Gyors válasz mentve",
+  "business.quick.deleted": "Gyors válasz törölve",
+  "business.labels.title": "Címkék",
+  "business.labels.hint": "A csevegések címkéit egy csevegés menüjéből vagy adatai közül adhatja meg, majd a Csevegések között szűrhet rájuk.",
+  "business.labels.add": "Új címke",
+  "business.labels.edit": "Címke szerkesztése",
+  "business.labels.name": "Címke neve",
+  "business.labels.color": "Szín",
+  "business.labels.colorName": "{n}. szín",
+  "business.labels.delete": "Címke törlése",
+  "business.labels.deleteTitle": "Törli ezt a címkét?",
+  "business.labels.deleteBody": "Minden csevegésről eltűnik, amelyen rajta van. A csevegések változatlanok maradnak.",
+  "business.labels.chats_one": "{count} csevegés",
+  "business.labels.chats_other": "{count} csevegés",
+  "business.labels.limit": "Legfeljebb {max} címkéje lehet.",
+  "business.labels.empty": "Még nincsenek címkék.",
+  "business.labels.default.newCustomer": "Új ügyfél",
+  "business.labels.default.newOrder": "Új rendelés",
+  "business.labels.default.pendingPayment": "Függőben lévő fizetés",
+  "business.labels.default.paid": "Kifizetve",
+  "business.labels.default.orderComplete": "Rendelés teljesítve",
+  "business.items.title": "Katalógus",
+  "business.items.empty": "Adja hozzá, amit árul: egy fényképet, egy nevet és egy árat. Az ügyfelek látják a profilján, és bármelyik terméket elküldheti egy csevegésbe.",
+  "business.items.add": "Termék hozzáadása",
+  "business.items.edit": "Termék szerkesztése",
+  "business.items.count": "{count} / {max}",
+  "business.items.photos": "Fényképek",
+  "business.items.addPhoto": "Fénykép hozzáadása",
+  "business.items.removePhoto": "Fénykép eltávolítása",
+  "business.items.photosHint": "Legfeljebb {max} fénykép. Az első jelenik meg a katalógusban.",
+  "business.items.name": "Név",
+  "business.items.price": "Ár",
+  "business.items.priceHint": "Hagyja üresen, ha nem akar árat megjeleníteni",
+  "business.items.currency": "Pénznem",
+  "business.items.description": "Leírás",
+  "business.items.link": "Hivatkozás",
+  "business.items.linkHint": "A termék weboldala, ha van",
+  "business.items.delete": "Eltávolítás a katalógusból",
+  "business.items.deleteTitle": "Eltávolítja ezt a terméket?",
+  "business.items.deleteBody": "Eltűnik a katalógusból. A már elküldött kártyák megmaradnak a csevegéseikben.",
+  "business.items.saved": "Termék mentve",
+  "business.items.removed": "Termék eltávolítva",
+  "business.items.uploading": "Fénykép hozzáadása…",
+  "business.items.full": "A katalógus megtelt ({max} termék). Egy másik hozzáadásához távolítson el egyet.",
+  "business.items.photoFailed": "A fénykép hozzáadása nem sikerült. Próbáljon másikat.",
 };

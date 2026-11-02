@@ -230,7 +230,7 @@ export const ha: Translation<typeof en> = {
   "effects.bg.library": "Ɗakin karatu",
   "effects.bg.cafe": "Gidan shayi",
   "effects.bg.garden": "Lambu",
-  "effects.bg.loft": "Loft", // en
+  "effects.bg.loft": "Ɗakin soro",
   "guest.label": "{name} (Baƙo)",
   "guest.nameLabel": "Sunanku",
   "guest.namePlaceholder": "Rubuta sunanku",

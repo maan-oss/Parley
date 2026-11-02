@@ -85,6 +85,13 @@ export const ta: Translation<typeof en> = {
   "favorites.rowTitle": "பிடித்தது",
   "favorites.rowHint": "பிடித்தவையில் காட்டப்படுகிறது",
   "folders.new": "புதிய கோப்புறை",
+  "folders.auto": "தானாகச் சேர்",
+  "folders.leaveOut": "விலக்கு",
+  "folders.rule.groups": "அனைத்துக் குழுக்கள்",
+  "folders.rule.direct": "அனைத்துத் தனிப்பட்ட உரையாடல்கள்",
+  "folders.rule.unread": "படிக்கப்படாத அனைத்து உரையாடல்கள்",
+  "folders.rule.excludeMuted": "ஒலியடக்கிய உரையாடல்கள்",
+  "folders.rule.excludeRead": "நீங்கள் படித்த உரையாடல்கள்",
   "folders.edit": "கோப்புறையைத் திருத்து",
   "folders.name": "கோப்புறையின் பெயர்",
   "folders.chats": "இந்தக் கோப்புறையில் உள்ள உரையாடல்கள்",
@@ -133,11 +140,11 @@ export const ta: Translation<typeof en> = {
   "desktop.title": "டெஸ்க்டாப்புக்கான Parley",
   "desktop.hint": "தொடங்க ஓர் உரையாடலைத் தேர்ந்தெடுங்கள். எல்லா உரையாடல்களிலும் செய்திகளிலும் தேட {keys} ஐப் பயன்படுத்துங்கள்.",
   "desktop.signedIn": "{name} ஆக உள்நுழைந்துள்ளீர்கள்",
-  "keys.ctrl": "Ctrl",
-  "keys.alt": "Alt",
-  "keys.shift": "Shift",
-  "keys.enter": "Enter",
-  "keys.esc": "Esc",
+  "keys.ctrl": "Ctrl", // en
+  "keys.alt": "Alt", // en
+  "keys.shift": "Shift", // en
+  "keys.enter": "Enter", // en
+  "keys.esc": "Esc", // en
   "keys.space": "ஸ்பேஸ்",
   "new.search": "பெயர், பயனர் பெயர் அல்லது தொலைபேசி எண்",
   "new.broadcastHint": "ஒரு செய்தியைப் பலருக்கு அனுப்புங்கள்",
@@ -169,7 +176,7 @@ export const ta: Translation<typeof en> = {
   "nav.calls": "அழைப்புகள்",
   "nav.settings": "அமைப்புகள்",
   "nav.updatesNew": "{label}, புதிய புதுப்பிப்புகள்",
-  "nav.badgeMax": "{count}+",
+  "nav.badgeMax": "{count}+", // en
   "nav.profile": "உங்கள் சுயவிவரம்",
   "nav.search": "தேடு (Ctrl K)",
   "nav.themeLight": "தீம்: ஒளி",
@@ -188,7 +195,7 @@ export const ta: Translation<typeof en> = {
   "palette.fromYou": "நீங்கள்: {text}",
   "palette.contact": "தொடர்பு",
   "palette.group": "குழு",
-  "palette.messageIn": "{chat} · {sender}",
+  "palette.messageIn": "{chat} · {sender}", // en
   "palette.noMatch": "“{query}” உடன் எதுவும் பொருந்தவில்லை.",
   "palette.move": "நகர்த்து",
   "palette.open": "திற",
@@ -196,7 +203,7 @@ export const ta: Translation<typeof en> = {
   "alert.locked": "பூட்டிய உரையாடலில் புதிய செய்தி",
   "alert.newMessage": "புதிய செய்தி",
   "alert.mentioned": "{chat} இல் {name} உங்களைக் குறிப்பிட்டார்",
-  "alert.fromSender": "{name}: {text}",
+  "alert.fromSender": "{name}: {text}", // en
   "refreshed": "புதுப்பிக்கப்பட்டது",
   "search.archived": "காப்பகப்படுத்திய உரையாடல்களில் தேடு",
   "search.messages": "செய்திகள்",
@@ -276,12 +283,12 @@ export const ta: Translation<typeof en> = {
   "reminder.setAt": "{when} எனக்கு நினைவூட்டு",
   "reminder.setFor": "{when} க்கு நினைவூட்டல் அமைக்கப்பட்டது",
   "reminder.tomorrowAt": "நாளை, {time}",
-  "reminder.dayAt": "{day}, {time}",
+  "reminder.dayAt": "{day}, {time}", // en
   "reminder.remove": "நினைவூட்டலை நீக்கு",
   "reminder.removed": "நினைவூட்டல் நீக்கப்பட்டது",
   "reminder.badTime": "இப்போதிலிருந்து ஒரு நிமிடம் முதல் ஓர் ஆண்டு வரையிலான நேரத்தைத் தேர்ந்தெடுங்கள்.",
   "reminder.note": "இந்த நினைவூட்டல் உங்களுக்கு மட்டுமே தெரியும். அது எதைப் பற்றியது என்பது உங்கள் சாதனங்களில் பூட்டப்பட்டுள்ளது: எப்போது நினைவூட்ட வேண்டும் என்பதை மட்டுமே Parley சர்வர் வைத்திருக்கும்.",
-  "reminder.body": "{name}: {text}",
+  "reminder.body": "{name}: {text}", // en
   "reminder.bodyIn": "{chat} இல் {name}: {text}",
   "reminder.from": "{name} இடமிருந்து ஒரு செய்தி",
   "reminder.fromIn": "{chat} இல் {name} இடமிருந்து ஒரு செய்தி",
@@ -327,18 +334,11 @@ export const ta: Translation<typeof en> = {
   "select.unfavourited_one": "{count} உரையாடல் பிடித்தவையிலிருந்து நீக்கப்பட்டது",
   "select.unfavourited_other": "{count} உரையாடல்கள் பிடித்தவையிலிருந்து நீக்கப்பட்டன",
   "alert.reacted": "உங்கள் செய்திக்கு எதிர்வினையளித்தார்",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
-  "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.on": "லேபிள்கள்: {names}",
+  "labels.menu": "உரையாடலுக்கு லேபிள் இடு",
+  "labels.sheetTitle": "உரையாடலுக்கு லேபிள் இடு",
+  "labels.sheetHint": "இந்த உரையாடலுக்கு இருக்க வேண்டிய லேபிள்களைத் தேர்வுசெய்யுங்கள்.",
+  "labels.none": "உங்களிடம் இன்னும் லேபிள்கள் இல்லை. ஒன்றை உருவாக்கி, இந்த உரையாடலில் இடுங்கள்.",
+  "labels.new": "புதிய லேபிள்",
+  "labels.saved": "லேபிள்கள் சேமிக்கப்பட்டன",
 };

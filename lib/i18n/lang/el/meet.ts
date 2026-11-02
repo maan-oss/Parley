@@ -127,7 +127,7 @@ export const el: Translation<typeof en> = {
   "reason.nearbyUnder": "Λιγότερο από 1 km από εσάς",
   "reason.language": "Μιλάει {languages}",
   "reason.interest": "Ενδιαφέρεται για {interests}",
-  "reason.mutual_one": "{count} friend in common", // en
+  "reason.mutual_one": "{count} κοινός φίλος",
   "reason.mutual_other": "{count} κοινοί φίλοι",
   "sayHi.title": "Πείτε γεια στον/στην {name}",
   "sayHi.text": "Προσθέστε μια σύντομη σημείωση, αν θέλετε. {name} μπορεί να δεχτεί ή να απορρίψει. Αν πει όχι, κανείς άλλος δεν ενημερώνεται, και μπορείτε να ξαναρωτήσετε μετά από {days} ημέρες.",
@@ -170,15 +170,15 @@ export const el: Translation<typeof en> = {
   "translate.same": "Αυτό το μήνυμα είναι ήδη στη γλώσσα {language}.",
   "translate.autoTitle": "Μετάφραση νέων μηνυμάτων",
   "translate.autoText": "Τα μηνύματα των άλλων σε αυτή τη συνομιλία εμφανίζονται στη γλώσσα {language} καθώς φτάνουν. Μόνο εσείς βλέπετε τη μετάφραση.",
-  "translate.labelPhone": "Translated to {language} on this phone", // en
-  "translate.labelDevice": "Translated to {language} on this device", // en
-  "translate.labelServer": "Translated to {language} by Parley’s server", // en
-  "translate.downloading": "Getting {language} ready on this device…", // en
-  "translate.downloadingPercent": "Getting {language} ready on this device… {percent}", // en
-  "translate.downloadingPhone": "Getting {language} ready on this phone…", // en
-  "translate.tapToStart": "Translate to {language} on this device", // en
-  "translate.serverTitle": "Translate with Parley’s server?", // en
-  "translate.serverBody": "The message’s words leave this device for translating, and aren’t kept.", // en
-  "translate.serverBodyPhone": "The message’s words leave your phone for translating, and aren’t kept.", // en
-  "translate.notNow": "Not now", // en
+  "translate.labelPhone": "Μεταφράστηκε στα {language} σε αυτό το τηλέφωνο",
+  "translate.labelDevice": "Μεταφράστηκε στα {language} σε αυτή τη συσκευή",
+  "translate.labelServer": "Μεταφράστηκε στα {language} από τον διακομιστή του Parley",
+  "translate.downloading": "Προετοιμασία των {language} σε αυτή τη συσκευή…",
+  "translate.downloadingPercent": "Προετοιμασία των {language} σε αυτή τη συσκευή… {percent}",
+  "translate.downloadingPhone": "Προετοιμασία των {language} σε αυτό το τηλέφωνο…",
+  "translate.tapToStart": "Μετάφραση στα {language} σε αυτή τη συσκευή",
+  "translate.serverTitle": "Μετάφραση με τον διακομιστή του Parley;",
+  "translate.serverBody": "Τα λόγια του μηνύματος φεύγουν από αυτή τη συσκευή για μετάφραση και δεν διατηρούνται.",
+  "translate.serverBodyPhone": "Τα λόγια του μηνύματος φεύγουν από το τηλέφωνό σας για μετάφραση και δεν διατηρούνται.",
+  "translate.notNow": "Όχι τώρα",
 };

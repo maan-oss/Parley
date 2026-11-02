@@ -13,6 +13,13 @@ export const rw: Translation<typeof en> = {
   "memberAdmin": "{name}, umuyobozi",
   "members_one": "Umunyamuryango {count}",
   "members_other": "Abanyamuryango {count}",
+  "membersSeeAll_one": "See all {count}", // en
+  "membersSeeAll_other": "See all {count}", // en
+  "membersSeeAllHint": "Search by name or username", // en
+  "membersSearch": "Search members", // en
+  "membersNoMatch": "No member matches “{query}”", // en
+  "membersFound_one": "{count} member found", // en
+  "membersFound_other": "{count} members found", // en
   "subtitle.group_one": "Itsinda · umunyamuryango {count}",
   "subtitle.group_other": "Itsinda · abanyamuryango {count}",
   "subtitle.channel_one": "Umuyoboro · umunyamuryango {count}",
@@ -203,6 +210,11 @@ export const rw: Translation<typeof en> = {
   "translate.tipOne": "Kugira ngo uhindure ubutumwa bumwe gusa, bukande igihe kirekire, hanyuma uhitemo Hindura ururimi.",
   "translate.tipOriginal": "Munsi y’ubusobanuro, kanda Erekana umwimerere kugira ngo urebe amagambo uko yoherejwe.",
   "translate.tipPrivacy": "Serivisi yo guhindura ya Parley ni yo ihindura. Ubusobanuro ni wowe wenyine ubona, kandi ubutumwa bwawe bujya uko wabwanditse.",
+  "translate.tipDevice": "Iki gikoresho gihindura igihe gishoboye, bityo amagambo agumaho. Ni wowe wenyine ubona igisubizo, kandi ubutumwa bwawe bwoherezwa uko wabwanditse.",
+  "translate.server": "Koresha seriveri ya Parley",
+  "translate.serverOn": "Iyo iki gikoresho kidashoboye, amagambo ajya kuri seriveri ya Parley, itabika na kimwe.",
+  "translate.serverOff": "Iki gikoresho cyonyine ni cyo gihindura. Ubutumwa kidashobora guhindura buguma uko buri.",
+  "translate.serverAsk": "Parley irabaza ubwa mbere iki gikoresho kidashoboye guhindura ubutumwa.",
   "privacy.name": "Ibanga ry’ikiganiro",
   "privacy.onShort": "Nta kohereza hanze, gusangiza cyangwa kubika amafoto na video",
   "privacy.offShort": "Hagarika kohereza hanze, gusangiza no kubika amafoto na video",
@@ -323,6 +335,19 @@ export const rw: Translation<typeof en> = {
   "notify.vibrateLong": "Ndende",
   "notify.vibrateNone": "Iki gikoresho ntikinyeganyega kuri Parley. Ihitamo ryawe riracyakora kuri telefoni yawe.",
   "notify.vibrateHint": "Ubutumwa bwo muri iki kiganiro bunyeganyega gutya mu gihe Parley ifunguye, kandi n’imenyesha ryabwo ritera ibi aho telefoni ibyemera.",
+  "mediaDownload.title": "Gukuramo media byikora",
+  "mediaDownload.default": "Isanzwe",
+  "mediaDownload.always": "Buri gihe",
+  "mediaDownload.never": "Nta na rimwe",
+  "mediaDownload.defaultSub": "Nk’uko urutonde rwawe muri igenamiterere rubivuga kuri buri buryo bwo guhuza na interineti",
+  "mediaDownload.alwaysSub": "Amafoto, video, amajwi n’inyandiko bikururwa byonyine ku buryo ubwo ari bwo bwose bwo guhuza na interineti",
+  "mediaDownload.alwaysGroupSub": "Byose bikururwa byonyine ku buryo ubwo ari bwo bwose, biturutse kuri bose bari hano, baba abo muvugana cyangwa abatari bo",
+  "mediaDownload.neverSub": "Byose bitegereza ukabikandaho",
+  "mediaDownload.rowDefault": "Isanzwe: nk’uko Igenamiterere ribivuga",
+  "mediaDownload.rowAlways": "Buri gihe: bikururwa byonyine",
+  "mediaDownload.rowNever": "Nta na rimwe: bitegereza ukandaho",
+  "mediaDownload.note": "Media yawe bwite ihora igaragara. Dosiye irenze MB 100 ihora itegereza ukandaho.",
+  "mediaDownload.waitingNote": "Kugeza wemeye iki kiganiro, media ziva ku bantu batari mu bo muvugana zitegereza ukandaho, utitaye ku cyo uhisemo hano.",
   "notify.summary": "{tone} · kunyeganyega: {vibration}",
   "notify.note": "Ni iki kiganiro gusa, ku bikoresho byawe byose. Imenyesha rigera igihe Parley ifunze rikoresha ijwi rya telefoni ubwayo, kandi rigera bucece iyo ikiganiro cyashyizwe ku “Bucece”.",
   "common.title_one": "Itsinda {count} musangiye",
@@ -354,74 +379,49 @@ export const rw: Translation<typeof en> = {
   "encryption.scan.otherBody": "Saba {name} gufungura umubare w’umutekano w’ikiganiro cyanyu akakwereka kode.",
   "encryption.scan.noCamera": "Kamera ntiboneka",
   "encryption.scan.noCameraBody": "Emerera Parley gukoresha kamera, cyangwa ugereranye imibare na {name}.",
-  "encryption.directory.checking": "Checking Parley’s key directory…", // en
-  "encryption.directory.checked": "Checked in Parley’s key directory · {when}", // en
-  "encryption.directory.unchecked": "Not checked in Parley’s key directory yet", // en
-  "encryption.directory.how": "How this works", // en
-  "encryption.directory.failed": "These keys don’t match Parley’s key directory", // en
-  "encryption.directory.failedBody": "Your app couldn’t confirm that the keys it was given for {name} are the ones Parley lists for everyone. Compare safety numbers in person before you share anything private.", // en
-  "encryption.directory.howTitle": "Key directory", // en
-  "encryption.directory.howHeading": "Everyone sees the same list of keys", // en
-  "encryption.directory.howIntro": "Your app checked that the keys it uses to encrypt to {name} are in Parley’s key directory.", // en
-  "encryption.directory.howFailed": "This time the check failed: the keys your app was given for {name} weren’t in the list everyone sees, or the list wasn’t the one your app saw before.", // en
-  "encryption.directory.howList": "The key directory is a public list of every key Parley hands out. Keys are only ever added to it. Nothing in it can be changed or taken out.", // en
-  "encryption.directory.howSame": "Everyone’s app sees the same list. Each time yours looks, it checks that the list has only grown since the last time.", // en
-  "encryption.directory.howFool": "To slip in a key that isn’t {name}’s, Parley would have to show different lists to different people. Your app checks for that.", // en
-  "encryption.directory.howOwn": "{name}’s app watches the list for their own account and warns them if a key shows up that isn’t one of their devices. Yours does the same for you.", // en
-  "encryption.directory.howFoot": "This happens on its own, in the background. Comparing safety numbers in person is still the surest check.", // en
-  "translate.tipDevice": "This device does the translating when it can, so the words stay on it. Only you see the result, and your own messages go as you wrote them.", // en
-  "translate.server": "Use Parley’s server", // en
-  "translate.serverOn": "When this device can’t, the words go to Parley’s server, which keeps nothing.", // en
-  "translate.serverOff": "Only this device translates. Messages it can’t do stay as they are.", // en
-  "translate.serverAsk": "Parley asks the first time this device can’t translate a message.", // en
-  "business.mark": "Business", // en
-  "business.markLabel": "Business account", // en
-  "business.hours": "Hours", // en
-  "business.openNow": "Open now", // en
-  "business.closedNow": "Closed now", // en
-  "business.awayNow": "Away right now", // en
-  "business.closesAt": "Closes at {time}", // en
-  "business.opensToday": "Opens today at {time}", // en
-  "business.opensTomorrow": "Opens tomorrow at {time}", // en
-  "business.opensOn": "Opens {day} at {time}", // en
-  "business.allDay": "Open 24 hours", // en
-  "business.closedDay": "Closed", // en
+  "encryption.directory.checking": "Birimo kugenzura urutonde rw’imfunguzo rwa Parley…",
+  "encryption.directory.checked": "Byagenzuwe mu rutonde rw’imfunguzo rwa Parley · {when}",
+  "encryption.directory.unchecked": "Ntibiragenzurwa mu rutonde rw’imfunguzo rwa Parley",
+  "encryption.directory.how": "Uko bikora",
+  "encryption.directory.failed": "Izi mfunguzo ntizihuye n’urutonde rw’imfunguzo rwa Parley",
+  "encryption.directory.failedBody": "Porogaramu yawe ntiyashoboye kwemeza ko imfunguzo yahawe za {name} ari zo Parley yandika kuri buri wese. Gereranya imibare y’umutekano imbonankubone mbere yo gusangiza ikintu cy’ibanga.",
+  "encryption.directory.howTitle": "Urutonde rw’imfunguzo",
+  "encryption.directory.howHeading": "Buri wese abona urutonde rumwe rw’imfunguzo",
+  "encryption.directory.howIntro": "Porogaramu yawe yagenzuye ko imfunguzo ikoresha mu kurinda ubutumwa bwoherezwa kuri {name} ziri mu rutonde rw’imfunguzo rwa Parley.",
+  "encryption.directory.howFailed": "Iki gihe igenzura ryananiranye: imfunguzo porogaramu yawe yahawe za {name} ntizari ku rutonde buri wese abona, cyangwa urutonde si rwa rundi porogaramu yawe yabonye mbere.",
+  "encryption.directory.howList": "Urutonde rw’imfunguzo ni urutonde rusange rw’imfunguzo zose Parley itanga. Imfunguzo zongerwaho gusa. Nta kintu cyahindurwa cyangwa gukurwamo.",
+  "encryption.directory.howSame": "Porogaramu ya buri wese ibona urutonde rumwe. Buri uko iyawe irurebye, igenzura ko urutonde rwiyongereye gusa kuva ubushize.",
+  "encryption.directory.howFool": "Kugira ngo hinjizwemo imfunguzo itari iya {name}, Parley yagombye kwereka abantu batandukanye urutonde rutandukanye. Porogaramu yawe irabigenzura.",
+  "encryption.directory.howOwn": "Porogaramu ya {name} ireba urutonde rwa konti ye bwite, ikamuburira niba hagaragaye imfunguzo itari iy’igikoresho cye. Iyawe igukorera nk’ibyo.",
+  "encryption.directory.howFoot": "Ibi bikorwa byonyine, inyuma y’amaso. Kugereranya imibare y’umutekano imbonankubone ni cyo kimenyetso cyizewe kurusha ibindi.",
+  "business.mark": "Ubucuruzi",
+  "business.markLabel": "Konti y’ubucuruzi",
+  "business.hours": "Amasaha",
+  "business.openNow": "Irafunguye ubu",
+  "business.closedNow": "Irafunze ubu",
+  "business.awayNow": "Ntari hano ubu",
+  "business.closesAt": "Ifunga saa {time}",
+  "business.opensToday": "Ifungura uyu munsi saa {time}",
+  "business.opensTomorrow": "Ifungura ejo saa {time}",
+  "business.opensOn": "Ifungura {day} saa {time}",
+  "business.allDay": "Ifunguye amasaha 24",
+  "business.closedDay": "Irafunze",
   "business.dayHours": "{open} – {close}", // en
-  "business.theirTime": "Times are {city} time", // en
-  "business.address": "Address", // en
-  "business.website": "Website", // en
-  "business.email": "Email", // en
-  "business.catalogue": "Catalogue", // en
-  "business.catalogueCount_one": "{count} item", // en
-  "business.catalogueCount_other": "{count} items", // en
-  "business.catalogueEmpty": "Nothing in the catalogue yet.", // en
-  "business.catalogueFailed": "The catalogue didn’t load.", // en
-  "business.publicNote": "A business profile is public. Your chats with a business are end-to-end encrypted, like every chat on Parley.", // en
-  "business.item.ask": "Ask about this", // en
-  "business.item.openLink": "Open link", // en
-  "business.item.noPrice": "Ask for price", // en
-  "business.item.photo": "Photo {n} of {count}", // en
-  "business.item.open": "Open {name}", // en
-  "business.labels": "Labels", // en
-  "business.labelsNone": "None", // en
-  "mediaDownload.title": "Media auto-download", // en
-  "mediaDownload.default": "Default", // en
-  "mediaDownload.always": "Always", // en
-  "mediaDownload.never": "Never", // en
-  "mediaDownload.defaultSub": "As your lists in Settings say for each network", // en
-  "mediaDownload.alwaysSub": "Photos, videos, audio and documents load by themselves on any network", // en
-  "mediaDownload.alwaysGroupSub": "Everything loads by itself on any network, from everyone here, contacts or not", // en
-  "mediaDownload.neverSub": "Everything waits until you tap it", // en
-  "mediaDownload.rowDefault": "Default: as Settings says", // en
-  "mediaDownload.rowAlways": "Always: loads by itself", // en
-  "mediaDownload.rowNever": "Never: waits for a tap", // en
-  "mediaDownload.note": "Your own media always shows. A file over 100 MB always waits for a tap.", // en
-  "mediaDownload.waitingNote": "Until you accept this chat, media from people who aren’t your contacts waits for a tap, whatever you pick here.", // en
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "business.theirTime": "Amasaha ni ay’i {city}",
+  "business.address": "Aderesi",
+  "business.website": "Urubuga",
+  "business.email": "Imeri",
+  "business.catalogue": "Urutonde rw’ibicuruzwa",
+  "business.catalogueCount_one": "Igicuruzwa {count}",
+  "business.catalogueCount_other": "Ibicuruzwa {count}",
+  "business.catalogueEmpty": "Nta kintu kiri ku rutonde rw’ibicuruzwa.",
+  "business.catalogueFailed": "Urutonde rw’ibicuruzwa ntirwashoboye gufunguka.",
+  "business.publicNote": "Umwirondoro w’ubucuruzi ni rusange. Ibiganiro byawe n’ubucuruzi birindwa kuva ku ruhande rumwe kugeza ku rundi, nk’ikiganiro cyose kuri Parley.",
+  "business.item.ask": "Baza kuri iki",
+  "business.item.openLink": "Fungura umurongo",
+  "business.item.noPrice": "Baza igiciro",
+  "business.item.photo": "Ifoto {n} muri {count}",
+  "business.item.open": "Fungura {name}",
+  "business.labels": "Ibirango",
+  "business.labelsNone": "Nta na kimwe",
 };

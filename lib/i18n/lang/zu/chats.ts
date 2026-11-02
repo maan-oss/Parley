@@ -85,13 +85,13 @@ export const zu: Translation<typeof en> = {
   "favorites.rowTitle": "Intandokazi",
   "favorites.rowHint": "Ibonakala ezintandokazini",
   "folders.new": "Ifolda entsha",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
+  "folders.auto": "Engeza ngokuzenzakalelayo",
+  "folders.leaveOut": "Shiya ngaphandle",
+  "folders.rule.groups": "Wonke amaqembu",
+  "folders.rule.direct": "Zonke izingxoxo zabantu ababili",
+  "folders.rule.unread": "Zonke izingxoxo ezingakafundwa",
+  "folders.rule.excludeMuted": "Izingxoxo ezithuliswe",
+  "folders.rule.excludeRead": "Izingxoxo ozifundile",
   "folders.edit": "Hlela ifolda",
   "folders.name": "Igama lefolda",
   "folders.chats": "Izingxoxo kule folda",
@@ -334,11 +334,11 @@ export const zu: Translation<typeof en> = {
   "select.unfavourited_one": "Ingxoxo engu-{count} isusiwe ezintandokazini",
   "select.unfavourited_other": "Izingxoxo ezingu-{count} zisusiwe ezintandokazini",
   "alert.reacted": "Uphendule umlayezo wakho",
-  "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.on": "Amalebula: {names}",
+  "labels.menu": "Faka ilebula engxoxweni",
+  "labels.sheetTitle": "Faka ilebula engxoxweni",
+  "labels.sheetHint": "Phawula amalebula okufanele ingxoxo le ibe nawo.",
+  "labels.none": "Awukabi nawo amalebula. Yenza ilebula, bese uyifaka kule ngxoxo.",
+  "labels.new": "Ilebula entsha",
+  "labels.saved": "Amalebula agciniwe",
 };

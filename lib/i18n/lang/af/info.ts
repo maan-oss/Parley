@@ -13,6 +13,13 @@ export const af: Translation<typeof en> = {
   "memberAdmin": "{name}, admin", // en
   "members_one": "{count} lid",
   "members_other": "{count} lede",
+  "membersSeeAll_one": "See all {count}", // en
+  "membersSeeAll_other": "See all {count}", // en
+  "membersSeeAllHint": "Search by name or username", // en
+  "membersSearch": "Search members", // en
+  "membersNoMatch": "No member matches “{query}”", // en
+  "membersFound_one": "{count} member found", // en
+  "membersFound_other": "{count} members found", // en
   "subtitle.group_one": "Groep · {count} lid",
   "subtitle.group_other": "Groep · {count} lede",
   "subtitle.channel_one": "Kanaal · {count} lid",
@@ -203,6 +210,11 @@ export const af: Translation<typeof en> = {
   "translate.tipOne": "Om net een boodskap te vertaal, druk en hou dit, kies dan Vertaal.",
   "translate.tipOriginal": "Onder ’n vertaling, tik Wys oorspronklik om die woorde te sien soos dit gestuur is.",
   "translate.tipPrivacy": "Parley se vertaaldiens doen die vertaling. Net u sien die resultaat, en u eie boodskappe gaan soos u dit geskryf het.",
+  "translate.tipDevice": "Hierdie toestel doen die vertaling wanneer dit kan, sodat die woorde daarop bly. Net u sien die resultaat, en u eie boodskappe gaan soos u dit geskryf het.",
+  "translate.server": "Gebruik Parley se bediener",
+  "translate.serverOn": "Wanneer hierdie toestel nie kan nie, gaan die woorde na Parley se bediener, wat niks bewaar nie.",
+  "translate.serverOff": "Net hierdie toestel vertaal. Boodskappe wat dit nie kan doen nie, bly soos hulle is.",
+  "translate.serverAsk": "Parley vra die eerste keer wanneer hierdie toestel nie ’n boodskap kan vertaal nie.",
   "privacy.name": "Kletsprivaatheid",
   "privacy.onShort": "Geen uitvoer, aanstuur of stoor van media nie",
   "privacy.offShort": "Hou op om media uit te voer, aan te stuur en te stoor",
@@ -323,6 +335,19 @@ export const af: Translation<typeof en> = {
   "notify.vibrateLong": "Lank",
   "notify.vibrateNone": "Hierdie toestel vibreer nie vir Parley nie. Die keuse geld steeds op u foon.",
   "notify.vibrateHint": "’n Boodskap in hierdie klets vibreer so terwyl Parley oop is, en die waarskuwings daarvan doen dit waar die foon dit toelaat.",
+  "mediaDownload.title": "Outomatiese media-aflaai",
+  "mediaDownload.default": "Verstek",
+  "mediaDownload.always": "Altyd",
+  "mediaDownload.never": "Nooit",
+  "mediaDownload.defaultSub": "Soos u lyste in Instellings sê vir elke netwerk",
+  "mediaDownload.alwaysSub": "Foto’s, video’s, oudio en dokumente laai self op enige netwerk",
+  "mediaDownload.alwaysGroupSub": "Alles laai self op enige netwerk, van almal hier, kontakte of nie",
+  "mediaDownload.neverSub": "Alles wag totdat u daarop tik",
+  "mediaDownload.rowDefault": "Verstek: soos Instellings sê",
+  "mediaDownload.rowAlways": "Altyd: laai self",
+  "mediaDownload.rowNever": "Nooit: wag vir ’n tik",
+  "mediaDownload.note": "U eie media wys altyd. ’n Lêer groter as 100 MB wag altyd vir ’n tik.",
+  "mediaDownload.waitingNote": "Totdat u hierdie klets aanvaar, wag media van mense wat nie u kontakte is nie vir ’n tik, wat ook al u hier kies.",
   "notify.summary": "{tone} · vibrasie: {vibration}",
   "notify.note": "Net vir hierdie klets, op al u toestelle. Waarskuwings terwyl Parley toe is, gebruik die foon se eie klank, en kom stil aan wanneer die klets op Stil gestel is.",
   "common.title_one": "{count} groep gemeen",
@@ -354,74 +379,49 @@ export const af: Translation<typeof en> = {
   "encryption.scan.otherBody": "Vra {name} om die veiligheidsnommer van u klets oop te maak en die kode te wys.",
   "encryption.scan.noCamera": "Die kamera is nie beskikbaar nie",
   "encryption.scan.noCameraBody": "Gee Parley toegang tot die kamera, of vergelyk eerder die nommers met {name}.",
-  "encryption.directory.checking": "Checking Parley’s key directory…", // en
-  "encryption.directory.checked": "Checked in Parley’s key directory · {when}", // en
-  "encryption.directory.unchecked": "Not checked in Parley’s key directory yet", // en
-  "encryption.directory.how": "How this works", // en
-  "encryption.directory.failed": "These keys don’t match Parley’s key directory", // en
-  "encryption.directory.failedBody": "Your app couldn’t confirm that the keys it was given for {name} are the ones Parley lists for everyone. Compare safety numbers in person before you share anything private.", // en
-  "encryption.directory.howTitle": "Key directory", // en
-  "encryption.directory.howHeading": "Everyone sees the same list of keys", // en
-  "encryption.directory.howIntro": "Your app checked that the keys it uses to encrypt to {name} are in Parley’s key directory.", // en
-  "encryption.directory.howFailed": "This time the check failed: the keys your app was given for {name} weren’t in the list everyone sees, or the list wasn’t the one your app saw before.", // en
-  "encryption.directory.howList": "The key directory is a public list of every key Parley hands out. Keys are only ever added to it. Nothing in it can be changed or taken out.", // en
-  "encryption.directory.howSame": "Everyone’s app sees the same list. Each time yours looks, it checks that the list has only grown since the last time.", // en
-  "encryption.directory.howFool": "To slip in a key that isn’t {name}’s, Parley would have to show different lists to different people. Your app checks for that.", // en
-  "encryption.directory.howOwn": "{name}’s app watches the list for their own account and warns them if a key shows up that isn’t one of their devices. Yours does the same for you.", // en
-  "encryption.directory.howFoot": "This happens on its own, in the background. Comparing safety numbers in person is still the surest check.", // en
-  "translate.tipDevice": "This device does the translating when it can, so the words stay on it. Only you see the result, and your own messages go as you wrote them.", // en
-  "translate.server": "Use Parley’s server", // en
-  "translate.serverOn": "When this device can’t, the words go to Parley’s server, which keeps nothing.", // en
-  "translate.serverOff": "Only this device translates. Messages it can’t do stay as they are.", // en
-  "translate.serverAsk": "Parley asks the first time this device can’t translate a message.", // en
-  "business.mark": "Business", // en
-  "business.markLabel": "Business account", // en
-  "business.hours": "Hours", // en
-  "business.openNow": "Open now", // en
-  "business.closedNow": "Closed now", // en
-  "business.awayNow": "Away right now", // en
-  "business.closesAt": "Closes at {time}", // en
-  "business.opensToday": "Opens today at {time}", // en
-  "business.opensTomorrow": "Opens tomorrow at {time}", // en
-  "business.opensOn": "Opens {day} at {time}", // en
-  "business.allDay": "Open 24 hours", // en
-  "business.closedDay": "Closed", // en
+  "encryption.directory.checking": "Gaan tans Parley se sleutelgids na…",
+  "encryption.directory.checked": "Nagegaan in Parley se sleutelgids · {when}",
+  "encryption.directory.unchecked": "Nog nie in Parley se sleutelgids nagegaan nie",
+  "encryption.directory.how": "Hoe dit werk",
+  "encryption.directory.failed": "Hierdie sleutels stem nie met Parley se sleutelgids ooreen nie",
+  "encryption.directory.failedBody": "U app kon nie bevestig dat die sleutels wat dit vir {name} gekry het, dié is wat Parley vir almal lys nie. Vergelyk veiligheidsnommers persoonlik voordat u iets privaats deel.",
+  "encryption.directory.howTitle": "Sleutelgids",
+  "encryption.directory.howHeading": "Almal sien dieselfde lys sleutels",
+  "encryption.directory.howIntro": "U app het nagegaan dat die sleutels wat dit gebruik om na {name} te enkripteer, in Parley se sleutelgids is.",
+  "encryption.directory.howFailed": "Hierdie keer het die toets misluk: die sleutels wat u app vir {name} gekry het, was nie in die lys wat almal sien nie, of die lys was nie dié wat u app voorheen gesien het nie.",
+  "encryption.directory.howList": "Die sleutelgids is ’n openbare lys van elke sleutel wat Parley uitgee. Sleutels word net daarby gevoeg. Niks daarin kan verander of verwyder word nie.",
+  "encryption.directory.howSame": "Almal se app sien dieselfde lys. Elke keer as u app kyk, gaan dit na dat die lys net gegroei het sedert die vorige keer.",
+  "encryption.directory.howFool": "Om ’n sleutel in te smokkel wat nie {name} s’n is nie, sal Parley verskillende lyste aan verskillende mense moet wys. U app toets daarvoor.",
+  "encryption.directory.howOwn": "{name} se app hou die lys dop vir hul eie rekening en waarsku hulle as ’n sleutel verskyn wat nie een van hul toestelle is nie. U app doen dieselfde vir u.",
+  "encryption.directory.howFoot": "Dit gebeur vanself, op die agtergrond. Om veiligheidsnommers persoonlik te vergelyk, bly die veiligste toets.",
+  "business.mark": "Besigheid",
+  "business.markLabel": "Besigheidsrekening",
+  "business.hours": "Ure",
+  "business.openNow": "Nou oop",
+  "business.closedNow": "Nou toe",
+  "business.awayNow": "Nou weg",
+  "business.closesAt": "Maak om {time} toe",
+  "business.opensToday": "Maak vandag om {time} oop",
+  "business.opensTomorrow": "Maak môre om {time} oop",
+  "business.opensOn": "Maak {day} om {time} oop",
+  "business.allDay": "24 uur oop",
+  "business.closedDay": "Toe",
   "business.dayHours": "{open} – {close}", // en
-  "business.theirTime": "Times are {city} time", // en
-  "business.address": "Address", // en
-  "business.website": "Website", // en
-  "business.email": "Email", // en
-  "business.catalogue": "Catalogue", // en
+  "business.theirTime": "Tye is {city}-tyd",
+  "business.address": "Adres",
+  "business.website": "Webwerf",
+  "business.email": "E-pos",
+  "business.catalogue": "Katalogus",
   "business.catalogueCount_one": "{count} item", // en
   "business.catalogueCount_other": "{count} items", // en
-  "business.catalogueEmpty": "Nothing in the catalogue yet.", // en
-  "business.catalogueFailed": "The catalogue didn’t load.", // en
-  "business.publicNote": "A business profile is public. Your chats with a business are end-to-end encrypted, like every chat on Parley.", // en
-  "business.item.ask": "Ask about this", // en
-  "business.item.openLink": "Open link", // en
-  "business.item.noPrice": "Ask for price", // en
-  "business.item.photo": "Photo {n} of {count}", // en
-  "business.item.open": "Open {name}", // en
-  "business.labels": "Labels", // en
-  "business.labelsNone": "None", // en
-  "mediaDownload.title": "Media auto-download", // en
-  "mediaDownload.default": "Default", // en
-  "mediaDownload.always": "Always", // en
-  "mediaDownload.never": "Never", // en
-  "mediaDownload.defaultSub": "As your lists in Settings say for each network", // en
-  "mediaDownload.alwaysSub": "Photos, videos, audio and documents load by themselves on any network", // en
-  "mediaDownload.alwaysGroupSub": "Everything loads by itself on any network, from everyone here, contacts or not", // en
-  "mediaDownload.neverSub": "Everything waits until you tap it", // en
-  "mediaDownload.rowDefault": "Default: as Settings says", // en
-  "mediaDownload.rowAlways": "Always: loads by itself", // en
-  "mediaDownload.rowNever": "Never: waits for a tap", // en
-  "mediaDownload.note": "Your own media always shows. A file over 100 MB always waits for a tap.", // en
-  "mediaDownload.waitingNote": "Until you accept this chat, media from people who aren’t your contacts waits for a tap, whatever you pick here.", // en
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "business.catalogueEmpty": "Nog niks in die katalogus nie.",
+  "business.catalogueFailed": "Die katalogus het nie gelaai nie.",
+  "business.publicNote": "’n Besigheidsprofiel is openbaar. U kletse met ’n besigheid is end-tot-end geënkripteer, soos elke klets op Parley.",
+  "business.item.ask": "Vra hieroor",
+  "business.item.openLink": "Maak skakel oop",
+  "business.item.noPrice": "Vra vir prys",
+  "business.item.photo": "Foto {n} van {count}",
+  "business.item.open": "Maak {name} oop",
+  "business.labels": "Etikette",
+  "business.labelsNone": "Geen",
 };

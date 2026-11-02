@@ -85,13 +85,13 @@ export const ml: Translation<typeof en> = {
   "favorites.rowTitle": "പ്രിയപ്പെട്ടത്",
   "favorites.rowHint": "പ്രിയപ്പെട്ടവയിൽ കാണിക്കുന്നു",
   "folders.new": "പുതിയ ഫോൾഡർ",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
+  "folders.auto": "സ്വയം ചേർക്കുക",
+  "folders.leaveOut": "ഒഴിവാക്കുക",
+  "folders.rule.groups": "എല്ലാ ഗ്രൂപ്പുകളും",
+  "folders.rule.direct": "ഒരാളുമായുള്ള എല്ലാ ചാറ്റുകളും",
+  "folders.rule.unread": "വായിക്കാത്ത എല്ലാ ചാറ്റുകളും",
+  "folders.rule.excludeMuted": "മ്യൂട്ട് ചെയ്ത ചാറ്റുകൾ",
+  "folders.rule.excludeRead": "നിങ്ങൾ വായിച്ച ചാറ്റുകൾ",
   "folders.edit": "ഫോൾഡർ എഡിറ്റ് ചെയ്യുക",
   "folders.name": "ഫോൾഡറിന്റെ പേര്",
   "folders.chats": "ഈ ഫോൾഡറിലെ ചാറ്റുകൾ",
@@ -334,11 +334,11 @@ export const ml: Translation<typeof en> = {
   "select.unfavourited_one": "{count} ചാറ്റ് പ്രിയപ്പെട്ടവയിൽ നിന്ന് നീക്കി",
   "select.unfavourited_other": "{count} ചാറ്റുകൾ പ്രിയപ്പെട്ടവയിൽ നിന്ന് നീക്കി",
   "alert.reacted": "നിങ്ങളുടെ സന്ദേശത്തോട് പ്രതികരിച്ചു",
-  "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.on": "ലേബലുകൾ: {names}",
+  "labels.menu": "ചാറ്റിന് ലേബൽ ഇടുക",
+  "labels.sheetTitle": "ചാറ്റിന് ലേബൽ ഇടുക",
+  "labels.sheetHint": "ഈ ചാറ്റിന് ഉണ്ടാകേണ്ട ലേബലുകൾ ടിക്ക് ചെയ്യുക.",
+  "labels.none": "നിങ്ങൾക്ക് ഇതുവരെ ലേബലുകളൊന്നുമില്ല. ഒന്ന് ഉണ്ടാക്കിയ ശേഷം ഈ ചാറ്റിൽ ഇടുക.",
+  "labels.new": "പുതിയ ലേബൽ",
+  "labels.saved": "ലേബലുകൾ സേവ് ചെയ്തു",
 };

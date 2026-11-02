@@ -89,13 +89,13 @@ export const lv: Translation<typeof en> = {
   "favorites.rowTitle": "Izlase",
   "favorites.rowHint": "Rādīts sadaļā „Izlase“",
   "folders.new": "Jauna mape",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
+  "folders.auto": "Pievienot automātiski",
+  "folders.leaveOut": "Neiekļaut",
+  "folders.rule.groups": "Visas grupas",
+  "folders.rule.direct": "Visas divpersonu tērzēšanas",
+  "folders.rule.unread": "Visas nelasītās tērzēšanas",
+  "folders.rule.excludeMuted": "Tērzēšanas ar izslēgtiem paziņojumiem",
+  "folders.rule.excludeRead": "Izlasītās tērzēšanas",
   "folders.edit": "Rediģēt mapi",
   "folders.name": "Mapes nosaukums",
   "folders.chats": "Šajā mapē esošās tērzēšanas",
@@ -349,11 +349,11 @@ export const lv: Translation<typeof en> = {
   "select.unfavourited_other": "Tērzēšanas noņemtas no izlases: {count}",
   "select.unfavourited_zero": "Tērzēšanas noņemtas no izlases: {count}",
   "alert.reacted": "Reaģēja uz jūsu ziņu",
-  "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.on": "Etiķetes: {names}",
+  "labels.menu": "Pievienot etiķeti",
+  "labels.sheetTitle": "Tērzēšanas etiķetes",
+  "labels.sheetHint": "Atzīmējiet etiķetes, kas jāpiešķir šai tērzēšanai.",
+  "labels.none": "Jums vēl nav etiķešu. Izveidojiet vienu un piešķiriet to šai tērzēšanai.",
+  "labels.new": "Jauna etiķete",
+  "labels.saved": "Etiķetes saglabātas",
 };

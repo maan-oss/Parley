@@ -127,7 +127,7 @@ export const ml: Translation<typeof en> = {
   "reason.nearbyUnder": "നിങ്ങളിൽ നിന്ന് 1 കിലോമീറ്ററിൽ താഴെ",
   "reason.language": "{languages} സംസാരിക്കുന്നു",
   "reason.interest": "{interests} ഇഷ്ടപ്പെടുന്നു",
-  "reason.mutual_one": "{count} friend in common", // en
+  "reason.mutual_one": "{count} പൊതു സുഹൃത്ത്",
   "reason.mutual_other": "{count} പൊതു സുഹൃത്തുക്കൾ",
   "sayHi.title": "{name} നോട് ഹായ് പറയുക",
   "sayHi.text": "വേണമെങ്കിൽ ഒരു ചെറിയ കുറിപ്പ് ചേർക്കുക. {name} ന് സ്വീകരിക്കാം അല്ലെങ്കിൽ നിരസിക്കാം. വേണ്ടെന്ന് പറഞ്ഞാൽ മറ്റാരെയും അറിയിക്കില്ല, {days} ദിവസം കഴിഞ്ഞ് നിങ്ങൾക്ക് വീണ്ടും ചോദിക്കാം.",
@@ -170,15 +170,15 @@ export const ml: Translation<typeof en> = {
   "translate.same": "ഈ സന്ദേശം ഇതിനകം {language} ൽ ആണ്.",
   "translate.autoTitle": "പുതിയ സന്ദേശങ്ങൾ പരിഭാഷപ്പെടുത്തുക",
   "translate.autoText": "ഈ ചാറ്റിലെ മറ്റുള്ളവരുടെ സന്ദേശങ്ങൾ വരുമ്പോൾ തന്നെ {language} ൽ കാണിക്കും. പരിഭാഷ നിങ്ങൾക്ക് മാത്രമേ കാണാനാകൂ.",
-  "translate.labelPhone": "Translated to {language} on this phone", // en
-  "translate.labelDevice": "Translated to {language} on this device", // en
-  "translate.labelServer": "Translated to {language} by Parley’s server", // en
-  "translate.downloading": "Getting {language} ready on this device…", // en
-  "translate.downloadingPercent": "Getting {language} ready on this device… {percent}", // en
-  "translate.downloadingPhone": "Getting {language} ready on this phone…", // en
-  "translate.tapToStart": "Translate to {language} on this device", // en
-  "translate.serverTitle": "Translate with Parley’s server?", // en
-  "translate.serverBody": "The message’s words leave this device for translating, and aren’t kept.", // en
-  "translate.serverBodyPhone": "The message’s words leave your phone for translating, and aren’t kept.", // en
-  "translate.notNow": "Not now", // en
+  "translate.labelPhone": "ഈ ഫോണിൽ {language} ലേക്ക് പരിഭാഷപ്പെടുത്തി",
+  "translate.labelDevice": "ഈ ഉപകരണത്തിൽ {language} ലേക്ക് പരിഭാഷപ്പെടുത്തി",
+  "translate.labelServer": "Parley-യുടെ സെർവർ {language} ലേക്ക് പരിഭാഷപ്പെടുത്തി",
+  "translate.downloading": "ഈ ഉപകരണത്തിൽ {language} തയ്യാറാക്കുന്നു…",
+  "translate.downloadingPercent": "ഈ ഉപകരണത്തിൽ {language} തയ്യാറാക്കുന്നു… {percent}",
+  "translate.downloadingPhone": "ഈ ഫോണിൽ {language} തയ്യാറാക്കുന്നു…",
+  "translate.tapToStart": "ഈ ഉപകരണത്തിൽ {language} ലേക്ക് പരിഭാഷപ്പെടുത്തുക",
+  "translate.serverTitle": "Parley-യുടെ സെർവർ ഉപയോഗിച്ച് പരിഭാഷപ്പെടുത്തണോ?",
+  "translate.serverBody": "പരിഭാഷപ്പെടുത്താൻ സന്ദേശത്തിലെ വാക്കുകൾ ഈ ഉപകരണത്തിൽ നിന്ന് പുറത്തുപോകും, അവ സൂക്ഷിക്കില്ല.",
+  "translate.serverBodyPhone": "പരിഭാഷപ്പെടുത്താൻ സന്ദേശത്തിലെ വാക്കുകൾ നിങ്ങളുടെ ഫോണിൽ നിന്ന് പുറത്തുപോകും, അവ സൂക്ഷിക്കില്ല.",
+  "translate.notNow": "ഇപ്പോൾ വേണ്ട",
 };

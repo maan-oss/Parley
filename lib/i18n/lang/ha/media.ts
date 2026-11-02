@@ -5,7 +5,7 @@ export const ha: Translation<typeof en> = {
   "attach.photos": "Hotuna",
   "attach.camera": "Kamara",
   "attach.audio": "Sauti",
-  "attach.gallery": "Gallery", // en
+  "attach.gallery": "Tarin hotuna",
   "attach.event": "Taro",
   "sending.photo": "Ana aika hoto",
   "sending.photos_one": "Ana aika hoto {count}",
@@ -19,6 +19,7 @@ export const ha: Translation<typeof en> = {
   "playVideo": "Kunna bidiyo",
   "videoLength": "Bidiyo · {length}",
   "tapToLoad": "Danna don lodawa",
+  "notContact": "Ba ɗaya daga cikin abokan hulɗarku ba",
   "loadPhoto": "Loda hoto",
   "loadPhotos_one": "Loda hoto {count}",
   "loadPhotos_other": "Loda hotuna {count}",
@@ -228,7 +229,7 @@ export const ha: Translation<typeof en> = {
   "sticker.name.penguin": "Fengwin",
   "sticker.name.unicorn": "Dokin ƙaho",
   "sticker.name.butterfly": "Malam buɗe littafi",
-  "sticker.name.sloth": "Sloth", // en
+  "sticker.name.sloth": "Dabbar kasala",
   "sticker.name.pizza": "Pizza", // en
   "sticker.name.burger": "Baga",
   "sticker.name.doughnut": "Donat",
@@ -328,8 +329,7 @@ export const ha: Translation<typeof en> = {
   "scan.filter.color": "Launi",
   "scan.filter.gray": "Launin toka",
   "scan.send": "Aika",
+  "scan.reading": "Ana karanta rubutun…",
+  "scan.skipReading": "Tsallake karanta rubutun",
   "viewer.playMotion": "Kunna motsi",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

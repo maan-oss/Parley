@@ -62,7 +62,7 @@ export const ga: Translation<typeof en> = {
   "languageName.ka": "Seoirsis",
   "languageName.de": "Gearmáinis",
   "languageName.el": "Gréigis",
-  "languageName.ha": "Hausa", // en
+  "languageName.ha": "Haúsais",
   "languageName.he": "Eabhrais",
   "languageName.hu": "Ungáiris",
   "languageName.id": "Indinéisis",
@@ -71,7 +71,7 @@ export const ga: Translation<typeof en> = {
   "languageName.ja": "Seapáinis",
   "languageName.kn": "Cannadais",
   "languageName.kk": "Casacais",
-  "languageName.rw": "Kinyarwanda", // en
+  "languageName.rw": "Ciniaruaindis",
   "languageName.ko": "Cóiréis",
   "languageName.ky": "Cirgeisis",
   "languageName.lo": "Laosais",
@@ -90,7 +90,7 @@ export const ga: Translation<typeof en> = {
   "languageName.ro": "Rómáinis",
   "languageName.ru": "Rúisis",
   "languageName.sr": "Seirbis",
-  "languageName.si": "Sinhala", // en
+  "languageName.si": "Sinhailis",
   "languageName.sk": "Slóvaicis",
   "languageName.sl": "Slóivéinis",
   "languageName.sw": "Svahailis",

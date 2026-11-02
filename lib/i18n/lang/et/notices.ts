@@ -51,52 +51,52 @@ export const et: Translation<typeof en> = {
   "rule.tagsAdmins": "{who} muutis grupi seadeid nii, et liikmesilte saavad määrata ainult haldajad",
   "rule.tagsAdminsYou": "Teie muutsite grupi seadeid nii, et liikmesilte saavad määrata ainult haldajad",
   "rule.tagsAll": "{who} muutis grupi seadeid nii, et kõik liikmed saavad määrata endale ise liikmesildi",
-  "rule.viralAdmins": "{who} changed this group's settings to allow only admins to share messages forwarded many times", // en
-  "rule.viralAdminsYou": "You changed this group's settings to allow only admins to share messages forwarded many times", // en
-  "rule.viralAll": "{who} changed this group's settings to allow all members to share messages forwarded many times", // en
-  "rule.viralAllYou": "You changed this group's settings to allow all members to share messages forwarded many times", // en
+  "rule.viralAdmins": "{who} muutis grupi seadeid nii, et mitu korda edastatud sõnumeid saavad jagada ainult haldajad",
+  "rule.viralAdminsYou": "Teie muutsite grupi seadeid nii, et mitu korda edastatud sõnumeid saavad jagada ainult haldajad",
+  "rule.viralAll": "{who} muutis grupi seadeid nii, et mitu korda edastatud sõnumeid saavad jagada kõik liikmed",
+  "rule.viralAllYou": "Teie muutsite grupi seadeid nii, et mitu korda edastatud sõnumeid saavad jagada kõik liikmed",
   "rule.tagsAllYou": "Teie muutsite grupi seadeid nii, et kõik liikmed saavad määrata endale ise liikmesildi",
   "historyShared": "{who} jagas hiljutisi sõnumeid: {names}",
   "historySharedYou": "Teie jagasite hiljutisi sõnumeid: {names}",
   "historySharedWithYou": "{who} jagas teiega hiljutisi sõnumeid",
-  "family.started": "You now supervise {teen}’s account. Alerts about it come here. You can’t see their messages.", // en
-  "family.startedTeen": "{parent} now supervises your account. They can’t read your messages or see who you talk to. Settings → Family shows exactly what they can see.", // en
-  "family.changed": "You changed {teen}’s family settings", // en
-  "family.changedTeen": "{parent} changed your family settings. Settings → Family shows them.", // en
-  "family.inGroup_one": "{teen} is now in a group of {count} person", // en
-  "family.inGroup_other": "{teen} is now in a group of {count} people", // en
-  "family.inGroupTeen_one": "{parent} was told you’re now in a group of {count} person", // en
-  "family.inGroupTeen_other": "{parent} was told you’re now in a group of {count} people", // en
-  "family.leftGroup_one": "{teen} left a group of {count} person", // en
-  "family.leftGroup_other": "{teen} left a group of {count} people", // en
-  "family.leftGroupTeen_one": "{parent} was told you left a group of {count} person", // en
-  "family.leftGroupTeen_other": "{parent} was told you left a group of {count} people", // en
-  "family.removedGroup_one": "{teen} was removed from a group of {count} person", // en
-  "family.removedGroup_other": "{teen} was removed from a group of {count} people", // en
-  "family.removedGroupTeen_one": "{parent} was told you were removed from a group of {count} person", // en
-  "family.removedGroupTeen_other": "{parent} was told you were removed from a group of {count} people", // en
-  "family.groupSize": "A group {teen} is in has reached {size} people", // en
-  "family.groupSizeTeen": "{parent} was told a group you’re in has reached {size} people", // en
-  "family.request": "{teen} got a message request", // en
-  "family.requestTeen": "{parent} was told you got a message request", // en
-  "family.askMessage": "Someone new wants to message {teen}. Open Settings → Family to say yes or no.", // en
-  "family.askMessageTeen": "Someone new wants to message you. {parent} was asked to say yes or no first.", // en
-  "family.askGroup_one": "Someone wants to add {teen} to a group of {count} person. Open Settings → Family to say yes or no.", // en
-  "family.askGroup_other": "Someone wants to add {teen} to a group of {count} people. Open Settings → Family to say yes or no.", // en
-  "family.askGroupTeen_one": "Someone wants to add you to a group of {count} person. {parent} was asked to say yes or no first.", // en
-  "family.askGroupTeen_other": "Someone wants to add you to a group of {count} people. {parent} was asked to say yes or no first.", // en
-  "family.allowedMessage": "You said yes to a message request for {teen}. It’s theirs to accept or not.", // en
-  "family.allowedMessageTeen": "{parent} said yes to a message request. It’s in your message requests, for you to accept or not.", // en
-  "family.declinedMessage": "You said no to a message request for {teen}", // en
-  "family.declinedMessageTeen": "{parent} said no to a message request for you", // en
-  "family.allowedGroup": "You said yes to adding {teen} to a group", // en
-  "family.allowedGroupTeen": "{parent} said yes to adding you to a group", // en
-  "family.declinedGroup": "You said no to adding {teen} to a group", // en
-  "family.declinedGroupTeen": "{parent} said no to adding you to a group", // en
-  "family.endAsked": "{teen} asked to end supervision. It ends in 7 days, or now if you agree in Settings → Family.", // en
-  "family.endAskedTeen": "You asked to end supervision, and {parent} was told. It ends in 7 days, or sooner if they agree.", // en
-  "family.endKept": "{teen} chose to keep supervision", // en
-  "family.endKeptTeen": "You chose to keep supervision, and {parent} was told", // en
-  "family.ended": "Supervision of {teen}’s account has ended. Their settings are theirs to change again.", // en
-  "family.endedTeen": "Supervision by {parent} has ended. Your settings are yours to change again.", // en
+  "family.started": "Nüüd teete järelevalvet kasutaja {teen} konto üle. Selle konto teated tulevad siia. Te ei näe tema sõnumeid.",
+  "family.startedTeen": "{parent} teeb nüüd teie konto üle järelevalvet. Ta ei saa lugeda teie sõnumeid ega näha, kellega räägite. Jaotis Seaded → Pere näitab täpselt, mida ta näha saab.",
+  "family.changed": "Muutsite kasutaja {teen} pereseadeid",
+  "family.changedTeen": "{parent} muutis teie pereseadeid. Jaotis Seaded → Pere näitab neid.",
+  "family.inGroup_one": "{teen} on nüüd {count} inimese grupis",
+  "family.inGroup_other": "{teen} on nüüd {count} inimese grupis",
+  "family.inGroupTeen_one": "{parent} sai teada, et olete nüüd {count} inimese grupis",
+  "family.inGroupTeen_other": "{parent} sai teada, et olete nüüd {count} inimese grupis",
+  "family.leftGroup_one": "{teen} lahkus {count} inimese grupist",
+  "family.leftGroup_other": "{teen} lahkus {count} inimese grupist",
+  "family.leftGroupTeen_one": "{parent} sai teada, et lahkusite {count} inimese grupist",
+  "family.leftGroupTeen_other": "{parent} sai teada, et lahkusite {count} inimese grupist",
+  "family.removedGroup_one": "{teen} eemaldati {count} inimese grupist",
+  "family.removedGroup_other": "{teen} eemaldati {count} inimese grupist",
+  "family.removedGroupTeen_one": "{parent} sai teada, et teid eemaldati {count} inimese grupist",
+  "family.removedGroupTeen_other": "{parent} sai teada, et teid eemaldati {count} inimese grupist",
+  "family.groupSize": "Grupp, kus {teen} on, on jõudnud {size} inimeseni",
+  "family.groupSizeTeen": "{parent} sai teada, et grupp, kus olete, on jõudnud {size} inimeseni",
+  "family.request": "{teen} sai sõnumitaotluse",
+  "family.requestTeen": "{parent} sai teada, et saite sõnumitaotluse",
+  "family.askMessage": "Keegi uus soovib kasutajale {teen} sõnumit saata. Vastamiseks jah või ei avage Seaded → Pere.",
+  "family.askMessageTeen": "Keegi uus soovib teile sõnumit saata. Kasutajal {parent} palutakse esmalt vastata jah või ei.",
+  "family.askGroup_one": "Keegi soovib kasutaja {teen} lisada {count} inimese gruppi. Vastamiseks jah või ei avage Seaded → Pere.",
+  "family.askGroup_other": "Keegi soovib kasutaja {teen} lisada {count} inimese gruppi. Vastamiseks jah või ei avage Seaded → Pere.",
+  "family.askGroupTeen_one": "Keegi soovib teid lisada {count} inimese gruppi. Kasutajal {parent} palutakse esmalt vastata jah või ei.",
+  "family.askGroupTeen_other": "Keegi soovib teid lisada {count} inimese gruppi. Kasutajal {parent} palutakse esmalt vastata jah või ei.",
+  "family.allowedMessage": "Vastasite kasutaja {teen} sõnumitaotlusele jah. Tema otsustada, kas ta selle vastu võtab.",
+  "family.allowedMessageTeen": "{parent} vastas sõnumitaotlusele jah. See on teie sõnumitaotluste hulgas ja teie otsustada, kas selle vastu võtate.",
+  "family.declinedMessage": "Vastasite kasutaja {teen} sõnumitaotlusele ei",
+  "family.declinedMessageTeen": "{parent} vastas teie sõnumitaotlusele ei",
+  "family.allowedGroup": "Vastasite kasutaja {teen} gruppi lisamisele jah",
+  "family.allowedGroupTeen": "{parent} vastas teie gruppi lisamisele jah",
+  "family.declinedGroup": "Vastasite kasutaja {teen} gruppi lisamisele ei",
+  "family.declinedGroupTeen": "{parent} vastas teie gruppi lisamisele ei",
+  "family.endAsked": "{teen} palus järelevalve lõpetada. See lõpeb 7 päeva pärast või kohe, kui nõustute jaotises Seaded → Pere.",
+  "family.endAskedTeen": "Palusite järelevalve lõpetada ja {parent} sai sellest teada. See lõpeb 7 päeva pärast või varem, kui ta nõustub.",
+  "family.endKept": "{teen} otsustas järelevalve alles jätta",
+  "family.endKeptTeen": "Otsustasite järelevalve alles jätta ja {parent} sai sellest teada",
+  "family.ended": "Kasutaja {teen} konto järelevalve on lõppenud. Tema seaded on taas tema enda muuta.",
+  "family.endedTeen": "Kasutaja {parent} järelevalve on lõppenud. Teie seaded on taas teie enda muuta.",
 };

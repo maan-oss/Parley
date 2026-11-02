@@ -246,75 +246,75 @@ export const si: Translation<typeof en> = {
   "music.part": "වාදනය වන ගීතයේ කොටස",
   "music.dragNote": "වාදනය වන තත්පර 15 තෝරා ගැනීමට ගීතය දිගේ අදින්න.",
   "music.another": "වෙනත් එකක් තෝරන්න",
-  "close.title": "Close friends", // en
-  "close.empty": "Choose who gets your close friends updates", // en
-  "close.edit": "Edit your close friends", // en
-  "close.editShort": "Edit", // en
-  "close.note": "When you share an update you can send it to your close friends only. They see a green ring on it, and nobody else gets it, whatever your status privacy says.", // en
-  "close.saved": "Close friends: {who}", // en
-  "close.cleared": "Your close friends list is empty", // en
-  "close.none": "No close friends yet", // en
-  "close.count_one": "{count} close friend", // en
-  "close.count_other": "{count} close friends", // en
-  "tile.closeLabel": "{label}, for close friends", // en
-  "share.whoTitle": "Who gets this update", // en
-  "share.rule": "My status privacy", // en
-  "share.note": "A close friends update goes only to the people on your list, even if your status privacy changes later, and shows a green ring.", // en
-  "schedule.button": "Schedule", // en
-  "schedule.set": "Shares {when}. Change the time", // en
+  "close.title": "සමීප මිතුරන්",
+  "close.empty": "ඔබේ සමීප මිතුරන්ගේ යාවත්කාලීන ලැබිය යුත්තේ කවුරුන්දැයි තෝරන්න",
+  "close.edit": "ඔබේ සමීප මිතුරන් සංස්කරණය කරන්න",
+  "close.editShort": "සංස්කරණය",
+  "close.note": "යාවත්කාලීනයක් බෙදාගන්නා විට එය ඔබේ සමීප මිතුරන්ට පමණක් යැවිය හැක. ඔවුන්ට එහි කොළ වළල්ලක් පෙනේ, ඔබේ තත්ත්ව රහස්‍යතාව කුමක් වුවත් වෙන කිසිවෙකුට එය නොලැබේ.",
+  "close.saved": "සමීප මිතුරන්: {who}",
+  "close.cleared": "ඔබේ සමීප මිතුරන් ලැයිස්තුව හිස්ය",
+  "close.none": "තවම සමීප මිතුරන් නැත",
+  "close.count_one": "සමීප මිතුරන් {count}",
+  "close.count_other": "සමීප මිතුරන් {count}",
+  "tile.closeLabel": "{label}, සමීප මිතුරන් සඳහා",
+  "share.whoTitle": "මෙම යාවත්කාලීනය ලැබෙන්නේ කාටද",
+  "share.rule": "මගේ තත්ත්ව රහස්‍යතාව",
+  "share.note": "සමීප මිතුරන්ගේ යාවත්කාලීනය යන්නේ ඔබේ ලැයිස්තුවේ සිටින අයට පමණි, පසුව ඔබේ තත්ත්ව රහස්‍යතාව වෙනස් වුවත්, එහි කොළ වළල්ලක් පෙනේ.",
+  "schedule.button": "කාලසටහන් කරන්න",
+  "schedule.set": "{when} බෙදාගැනේ. වේලාව වෙනස් කරන්න",
   "schedule.shortWhen": "{day} {time}", // en
-  "schedule.clear": "Share now instead", // en
-  "schedule.title": "Schedule update", // en
-  "schedule.note": "The update is sealed on this device now, so Parley holds it without being able to read it. It’s shared at this time and lasts 24 hours from then. You can change or cancel it from My status.", // en
-  "schedule.confirm": "Schedule for {when}", // en
-  "schedule.shareLater": "Schedule update", // en
-  "schedule.booked": "Update scheduled for {when}", // en
-  "scheduled.title": "Scheduled", // en
-  "scheduled.hidden": "Scheduled on another device", // en
-  "scheduled.label": "Scheduled update: {what}, shares {when}", // en
-  "scheduled.closeLine": "Close friends · {what}", // en
-  "scheduled.edit": "Change the scheduled update", // en
-  "scheduled.cancel": "Cancel the scheduled update", // en
-  "scheduled.editTitle": "Scheduled update", // en
-  "scheduled.editNote": "It’s shared at the new time and lasts 24 hours from then.", // en
-  "scheduled.save": "Save for {when}", // en
-  "scheduled.shareNow": "Share now", // en
-  "scheduled.cancelShort": "Cancel it", // en
-  "scheduled.moved": "Update now shares {when}", // en
-  "scheduled.sharedNow": "Update shared", // en
-  "scheduled.cancelTitle": "Cancel this scheduled update?", // en
-  "scheduled.cancelBody": "It won’t be shared. Its photo or video is deleted from Parley’s server, and nobody it mentions gets a note.", // en
-  "scheduled.keep": "Keep it", // en
-  "scheduled.cancelConfirm": "Cancel update", // en
-  "scheduled.cancelled": "Scheduled update cancelled", // en
-  "scheduled.mentionNote": "Mention in your scheduled update", // en
-  "archive.title": "Archive", // en
-  "archive.open_one": "Archive, {count} update kept on this device", // en
-  "archive.open_other": "Archive, {count} updates kept on this device", // en
-  "archive.rowSub_one": "{count} update kept on this device", // en
-  "archive.rowSub_other": "{count} updates kept on this device", // en
-  "archive.onlyHere": "On this device only", // en
-  "archive.settings": "Archive settings", // en
-  "archive.offTitle": "The archive is off on this device", // en
-  "archive.offText": "New updates aren’t kept here. Turn on “Keep my updates in the archive on this device” to keep them.", // en
-  "archive.emptyTitle": "Nothing in your archive yet", // en
-  "archive.emptyText": "Your updates are kept here after they leave your status, on this device only.", // en
-  "archive.count_one": "{count} update", // en
-  "archive.count_other": "{count} updates", // en
+  "schedule.clear": "ඒ වෙනුවට දැන්ම බෙදාගන්න",
+  "schedule.title": "යාවත්කාලීනය කාලසටහන් කරන්න",
+  "schedule.note": "යාවත්කාලීනය දැන්ම මෙම උපාංගයේ සංකේතනය කරන බැවින්, Parley එය කියවිය නොහැකිව තබා ගනී. එය මෙම වේලාවට බෙදාගැනේ, එතැන් සිට පැය 24ක් පවතී. එය මගේ තත්ත්වයෙන් වෙනස් කළ හැක, නැතහොත් අවලංගු කළ හැක.",
+  "schedule.confirm": "{when} සඳහා කාලසටහන් කරන්න",
+  "schedule.shareLater": "යාවත්කාලීනය කාලසටහන් කරන්න",
+  "schedule.booked": "යාවත්කාලීනය {when} සඳහා කාලසටහන් කළා",
+  "scheduled.title": "කාලසටහන්ගත",
+  "scheduled.hidden": "වෙනත් උපාංගයක කාලසටහන් කළා",
+  "scheduled.label": "කාලසටහන්ගත යාවත්කාලීනය: {what}, {when} බෙදාගැනේ",
+  "scheduled.closeLine": "සමීප මිතුරන් · {what}",
+  "scheduled.edit": "කාලසටහන්ගත යාවත්කාලීනය වෙනස් කරන්න",
+  "scheduled.cancel": "කාලසටහන්ගත යාවත්කාලීනය අවලංගු කරන්න",
+  "scheduled.editTitle": "කාලසටහන්ගත යාවත්කාලීනය",
+  "scheduled.editNote": "එය නව වේලාවට බෙදාගැනේ, එතැන් සිට පැය 24ක් පවතී.",
+  "scheduled.save": "{when} සඳහා සුරකින්න",
+  "scheduled.shareNow": "දැන්ම බෙදාගන්න",
+  "scheduled.cancelShort": "අවලංගු කරන්න",
+  "scheduled.moved": "යාවත්කාලීනය දැන් {when} බෙදාගැනේ",
+  "scheduled.sharedNow": "යාවත්කාලීනය බෙදාගත්තා",
+  "scheduled.cancelTitle": "මෙම කාලසටහන්ගත යාවත්කාලීනය අවලංගු කරන්නද?",
+  "scheduled.cancelBody": "එය බෙදා නොගැනේ. එහි ඡායාරූපය හෝ වීඩියෝව Parley සේවාදායකයෙන් මැකේ, එහි සඳහන් කළ කිසිවෙකුට දැනුම් දීමක් නොයයි.",
+  "scheduled.keep": "තබා ගන්න",
+  "scheduled.cancelConfirm": "යාවත්කාලීනය අවලංගු කරන්න",
+  "scheduled.cancelled": "කාලසටහන්ගත යාවත්කාලීනය අවලංගු කළා",
+  "scheduled.mentionNote": "ඔබේ කාලසටහන්ගත යාවත්කාලීනයේ සඳහන් කරන්න",
+  "archive.title": "සංරක්ෂණය",
+  "archive.open_one": "සංරක්ෂණය, මෙම උපාංගයේ යාවත්කාලීන {count}ක් තබා ඇත",
+  "archive.open_other": "සංරක්ෂණය, මෙම උපාංගයේ යාවත්කාලීන {count}ක් තබා ඇත",
+  "archive.rowSub_one": "මෙම උපාංගයේ යාවත්කාලීන {count}ක් තබා ඇත",
+  "archive.rowSub_other": "මෙම උපාංගයේ යාවත්කාලීන {count}ක් තබා ඇත",
+  "archive.onlyHere": "මෙම උපාංගයේ පමණි",
+  "archive.settings": "සංරක්ෂණ සැකසීම්",
+  "archive.offTitle": "මෙම උපාංගයේ සංරක්ෂණය අක්‍රියයි",
+  "archive.offText": "නව යාවත්කාලීන මෙහි තබා නොගනී. ඒවා තබා ගැනීමට “මගේ යාවත්කාලීන මෙම උපාංගයේ සංරක්ෂණයේ තබා ගන්න” සක්‍රිය කරන්න.",
+  "archive.emptyTitle": "ඔබේ සංරක්ෂණයේ තවම කිසිවක් නැත",
+  "archive.emptyText": "ඔබේ යාවත්කාලීන ඔබේ තත්ත්වයෙන් ඉවත් වූ පසු මෙහි තබා ගන්නේ මෙම උපාංගයේ පමණි.",
+  "archive.count_one": "යාවත්කාලීන {count}",
+  "archive.count_other": "යාවත්කාලීන {count}",
   "archive.tile": "{what}, {date}", // en
-  "archive.liveLabel": "{label}, still on your status", // en
-  "archive.viewer": "Archived update", // en
-  "archive.shareAgain": "Share again", // en
-  "archive.delete": "Delete from archive", // en
-  "archive.deleteTitle": "Delete from the archive?", // en
-  "archive.deleteBody": "It’s deleted from this device. If it’s still on your status, it stays there until it expires.", // en
-  "archive.gone": "That update isn’t in the archive on this device any more.", // en
-  "archive.setting": "Keep my updates in the archive on this device", // en
-  "archive.settingNote": "Your updates are kept on this device only, never on Parley’s server, so you can see them and share them again after they expire. Up to your latest {max}. Signing out of this browser clears them.", // en
-  "archive.clear": "Clear the archive on this device", // en
-  "archive.clearTitle": "Clear the archive?", // en
-  "archive.clearBody_one": "{count} update kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearBody_other": "{count} updates kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearConfirm": "Clear", // en
-  "archive.cleared": "Archive cleared", // en
+  "archive.liveLabel": "{label}, තවමත් ඔබේ තත්ත්වයේ ඇත",
+  "archive.viewer": "සංරක්ෂිත යාවත්කාලීනය",
+  "archive.shareAgain": "නැවත බෙදාගන්න",
+  "archive.delete": "සංරක්ෂණයෙන් මකන්න",
+  "archive.deleteTitle": "සංරක්ෂණයෙන් මකන්නද?",
+  "archive.deleteBody": "එය මෙම උපාංගයෙන් මැකේ. එය තවමත් ඔබේ තත්ත්වයේ තිබේ නම්, කල් ඉකුත් වන තුරු එහිම පවතී.",
+  "archive.gone": "එම යාවත්කාලීනය මෙම උපාංගයේ සංරක්ෂණයේ තවදුරටත් නැත.",
+  "archive.setting": "මගේ යාවත්කාලීන මෙම උපාංගයේ සංරක්ෂණයේ තබා ගන්න",
+  "archive.settingNote": "ඔබේ යාවත්කාලීන තබා ගන්නේ මෙම උපාංගයේ පමණි, Parley සේවාදායකයේ කිසිවිටෙකත් නොවේ, එබැවින් ඒවායේ කාලය ඉකුත් වූ පසුවත් ඔබට ඒවා බලා නැවත බෙදාගත හැක. ඔබේ නවතම {max} දක්වා. මෙම බ්‍රවුසරයෙන් ඉවත් වීමෙන් ඒවා මැකේ.",
+  "archive.clear": "මෙම උපාංගයේ සංරක්ෂණය හිස් කරන්න",
+  "archive.clearTitle": "සංරක්ෂණය හිස් කරන්නද?",
+  "archive.clearBody_one": "මෙම උපාංගයේ තබා ඇති යාවත්කාලීන {count}ක් මැකේ. ඔබේ තත්ත්වය වෙනස් නොවේ.",
+  "archive.clearBody_other": "මෙම උපාංගයේ තබා ඇති යාවත්කාලීන {count}ක් මැකේ. ඔබේ තත්ත්වය වෙනස් නොවේ.",
+  "archive.clearConfirm": "හිස් කරන්න",
+  "archive.cleared": "සංරක්ෂණය හිස් කළා",
 };

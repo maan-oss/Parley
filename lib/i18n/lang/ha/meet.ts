@@ -127,7 +127,7 @@ export const ha: Translation<typeof en> = {
   "reason.nearbyUnder": "Ƙasa da km 1 daga gare ku",
   "reason.language": "Yana magana da {languages}",
   "reason.interest": "Yana son {interests}",
-  "reason.mutual_one": "{count} friend in common", // en
+  "reason.mutual_one": "Aboki {count} na gama-gari",
   "reason.mutual_other": "Abokai {count} na gama-gari",
   "sayHi.title": "Ce sannu ga {name}",
   "sayHi.text": "Ƙara ɗan gajeren bayani idan kuna so. {name} na iya karɓa ko ƙi. Idan sun ƙi, babu wanda aka faɗa wa, kuma za ku iya sake tambaya bayan kwanaki {days}.",
@@ -170,15 +170,15 @@ export const ha: Translation<typeof en> = {
   "translate.same": "Wannan saƙon yana cikin {language} tuni.",
   "translate.autoTitle": "Fassara sababbin saƙonni",
   "translate.autoText": "Saƙonnin wasu a cikin wannan hira suna bayyana cikin {language} yayin da suka zo. Ku kaɗai ne kuke ganin fassarar.",
-  "translate.labelPhone": "Translated to {language} on this phone", // en
-  "translate.labelDevice": "Translated to {language} on this device", // en
-  "translate.labelServer": "Translated to {language} by Parley’s server", // en
-  "translate.downloading": "Getting {language} ready on this device…", // en
-  "translate.downloadingPercent": "Getting {language} ready on this device… {percent}", // en
-  "translate.downloadingPhone": "Getting {language} ready on this phone…", // en
-  "translate.tapToStart": "Translate to {language} on this device", // en
-  "translate.serverTitle": "Translate with Parley’s server?", // en
-  "translate.serverBody": "The message’s words leave this device for translating, and aren’t kept.", // en
-  "translate.serverBodyPhone": "The message’s words leave your phone for translating, and aren’t kept.", // en
-  "translate.notNow": "Not now", // en
+  "translate.labelPhone": "An fassara zuwa {language} a wannan wayar",
+  "translate.labelDevice": "An fassara zuwa {language} a wannan na'urar",
+  "translate.labelServer": "Sabar Parley ta fassara zuwa {language}",
+  "translate.downloading": "Ana shirya {language} a wannan na'urar…",
+  "translate.downloadingPercent": "Ana shirya {language} a wannan na'urar… {percent}",
+  "translate.downloadingPhone": "Ana shirya {language} a wannan wayar…",
+  "translate.tapToStart": "Fassara zuwa {language} a wannan na'urar",
+  "translate.serverTitle": "A fassara da sabar Parley?",
+  "translate.serverBody": "Kalmomin saƙon suna barin wannan na'urar don a fassara su, kuma ba a adana su.",
+  "translate.serverBodyPhone": "Kalmomin saƙon suna barin wayarku don a fassara su, kuma ba a adana su.",
+  "translate.notNow": "Ba yanzu ba",
 };

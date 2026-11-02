@@ -260,75 +260,80 @@ export const ro: Translation<typeof en> = {
   "music.part": "Fragmentul din melodie care se redă",
   "music.dragNote": "Trageți de-a lungul melodiei pentru a alege cele 15 secunde care se redau.",
   "music.another": "Alegeți alta",
-  "close.title": "Close friends", // en
-  "close.empty": "Choose who gets your close friends updates", // en
-  "close.edit": "Edit your close friends", // en
-  "close.editShort": "Edit", // en
-  "close.note": "When you share an update you can send it to your close friends only. They see a green ring on it, and nobody else gets it, whatever your status privacy says.", // en
-  "close.saved": "Close friends: {who}", // en
-  "close.cleared": "Your close friends list is empty", // en
-  "close.none": "No close friends yet", // en
-  "close.count_one": "{count} close friend", // en
-  "close.count_other": "{count} close friends", // en
-  "tile.closeLabel": "{label}, for close friends", // en
-  "share.whoTitle": "Who gets this update", // en
-  "share.rule": "My status privacy", // en
-  "share.note": "A close friends update goes only to the people on your list, even if your status privacy changes later, and shows a green ring.", // en
-  "schedule.button": "Schedule", // en
-  "schedule.set": "Shares {when}. Change the time", // en
+  "close.title": "Prieteni apropiați",
+  "close.empty": "Alegeți cine primește actualizările pentru prieteni apropiați",
+  "close.edit": "Editați lista de prieteni apropiați",
+  "close.editShort": "Editați",
+  "close.note": "Când distribuiți o actualizare, o puteți trimite doar prietenilor apropiați. Ei văd pe ea un inel verde, iar nimeni altcineva nu o primește, indiferent de confidențialitatea stării dumneavoastră.",
+  "close.saved": "Prieteni apropiați: {who}",
+  "close.cleared": "Lista de prieteni apropiați este goală",
+  "close.none": "Încă nu aveți prieteni apropiați",
+  "close.count_one": "{count} prieten apropiat",
+  "close.count_other": "{count} de prieteni apropiați",
+  "close.count_few": "{count} prieteni apropiați",
+  "tile.closeLabel": "{label}, pentru prieteni apropiați",
+  "share.whoTitle": "Cine primește această actualizare",
+  "share.rule": "Confidențialitatea stării mele",
+  "share.note": "O actualizare pentru prieteni apropiați merge doar la persoanele din lista dumneavoastră, chiar dacă ulterior se schimbă confidențialitatea stării, și are un inel verde.",
+  "schedule.button": "Programați",
+  "schedule.set": "Se distribuie {when}. Schimbați ora",
   "schedule.shortWhen": "{day} {time}", // en
-  "schedule.clear": "Share now instead", // en
-  "schedule.title": "Schedule update", // en
-  "schedule.note": "The update is sealed on this device now, so Parley holds it without being able to read it. It’s shared at this time and lasts 24 hours from then. You can change or cancel it from My status.", // en
-  "schedule.confirm": "Schedule for {when}", // en
-  "schedule.shareLater": "Schedule update", // en
-  "schedule.booked": "Update scheduled for {when}", // en
-  "scheduled.title": "Scheduled", // en
-  "scheduled.hidden": "Scheduled on another device", // en
-  "scheduled.label": "Scheduled update: {what}, shares {when}", // en
-  "scheduled.closeLine": "Close friends · {what}", // en
-  "scheduled.edit": "Change the scheduled update", // en
-  "scheduled.cancel": "Cancel the scheduled update", // en
-  "scheduled.editTitle": "Scheduled update", // en
-  "scheduled.editNote": "It’s shared at the new time and lasts 24 hours from then.", // en
-  "scheduled.save": "Save for {when}", // en
-  "scheduled.shareNow": "Share now", // en
-  "scheduled.cancelShort": "Cancel it", // en
-  "scheduled.moved": "Update now shares {when}", // en
-  "scheduled.sharedNow": "Update shared", // en
-  "scheduled.cancelTitle": "Cancel this scheduled update?", // en
-  "scheduled.cancelBody": "It won’t be shared. Its photo or video is deleted from Parley’s server, and nobody it mentions gets a note.", // en
-  "scheduled.keep": "Keep it", // en
-  "scheduled.cancelConfirm": "Cancel update", // en
-  "scheduled.cancelled": "Scheduled update cancelled", // en
-  "scheduled.mentionNote": "Mention in your scheduled update", // en
-  "archive.title": "Archive", // en
-  "archive.open_one": "Archive, {count} update kept on this device", // en
-  "archive.open_other": "Archive, {count} updates kept on this device", // en
-  "archive.rowSub_one": "{count} update kept on this device", // en
-  "archive.rowSub_other": "{count} updates kept on this device", // en
-  "archive.onlyHere": "On this device only", // en
-  "archive.settings": "Archive settings", // en
-  "archive.offTitle": "The archive is off on this device", // en
-  "archive.offText": "New updates aren’t kept here. Turn on “Keep my updates in the archive on this device” to keep them.", // en
-  "archive.emptyTitle": "Nothing in your archive yet", // en
-  "archive.emptyText": "Your updates are kept here after they leave your status, on this device only.", // en
-  "archive.count_one": "{count} update", // en
-  "archive.count_other": "{count} updates", // en
+  "schedule.clear": "Distribuiți acum",
+  "schedule.title": "Programați actualizarea",
+  "schedule.note": "Actualizarea este criptată acum pe acest dispozitiv, astfel încât Parley o păstrează fără să o poată citi. Este distribuită la ora aleasă și rămâne 24 de ore din acel moment. O puteți schimba sau anula din Starea mea.",
+  "schedule.confirm": "Programați pentru {when}",
+  "schedule.shareLater": "Programați actualizarea",
+  "schedule.booked": "Actualizare programată pentru {when}",
+  "scheduled.title": "Programate",
+  "scheduled.hidden": "Programată pe alt dispozitiv",
+  "scheduled.label": "Actualizare programată: {what}, se distribuie {when}",
+  "scheduled.closeLine": "Prieteni apropiați · {what}",
+  "scheduled.edit": "Schimbați actualizarea programată",
+  "scheduled.cancel": "Anulați actualizarea programată",
+  "scheduled.editTitle": "Actualizare programată",
+  "scheduled.editNote": "Este distribuită la noua oră și rămâne 24 de ore din acel moment.",
+  "scheduled.save": "Salvați pentru {when}",
+  "scheduled.shareNow": "Distribuiți acum",
+  "scheduled.cancelShort": "Anulați-o",
+  "scheduled.moved": "Actualizarea se distribuie acum {when}",
+  "scheduled.sharedNow": "Actualizare distribuită",
+  "scheduled.cancelTitle": "Anulați această actualizare programată?",
+  "scheduled.cancelBody": "Nu va fi distribuită. Fotografia sau videoclipul ei este șters de pe serverul Parley, iar nimeni dintre cei menționați nu primește vreo notificare.",
+  "scheduled.keep": "Păstrați-o",
+  "scheduled.cancelConfirm": "Anulați actualizarea",
+  "scheduled.cancelled": "Actualizarea programată a fost anulată",
+  "scheduled.mentionNote": "Mențiune în actualizarea dumneavoastră programată",
+  "archive.title": "Arhivă",
+  "archive.open_one": "Arhivă, {count} actualizare păstrată pe acest dispozitiv",
+  "archive.open_other": "Arhivă, {count} de actualizări păstrate pe acest dispozitiv",
+  "archive.open_few": "Arhivă, {count} actualizări păstrate pe acest dispozitiv",
+  "archive.rowSub_one": "{count} actualizare păstrată pe acest dispozitiv",
+  "archive.rowSub_other": "{count} de actualizări păstrate pe acest dispozitiv",
+  "archive.rowSub_few": "{count} actualizări păstrate pe acest dispozitiv",
+  "archive.onlyHere": "Doar pe acest dispozitiv",
+  "archive.settings": "Setările arhivei",
+  "archive.offTitle": "Arhiva este dezactivată pe acest dispozitiv",
+  "archive.offText": "Actualizările noi nu sunt păstrate aici. Activați „Păstrați actualizările mele în arhiva de pe acest dispozitiv” ca să fie păstrate.",
+  "archive.emptyTitle": "Încă nu este nimic în arhivă",
+  "archive.emptyText": "Actualizările dumneavoastră sunt păstrate aici după ce dispar din stare, doar pe acest dispozitiv.",
+  "archive.count_one": "{count} actualizare",
+  "archive.count_other": "{count} de actualizări",
+  "archive.count_few": "{count} actualizări",
   "archive.tile": "{what}, {date}", // en
-  "archive.liveLabel": "{label}, still on your status", // en
-  "archive.viewer": "Archived update", // en
-  "archive.shareAgain": "Share again", // en
-  "archive.delete": "Delete from archive", // en
-  "archive.deleteTitle": "Delete from the archive?", // en
-  "archive.deleteBody": "It’s deleted from this device. If it’s still on your status, it stays there until it expires.", // en
-  "archive.gone": "That update isn’t in the archive on this device any more.", // en
-  "archive.setting": "Keep my updates in the archive on this device", // en
-  "archive.settingNote": "Your updates are kept on this device only, never on Parley’s server, so you can see them and share them again after they expire. Up to your latest {max}. Signing out of this browser clears them.", // en
-  "archive.clear": "Clear the archive on this device", // en
-  "archive.clearTitle": "Clear the archive?", // en
-  "archive.clearBody_one": "{count} update kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearBody_other": "{count} updates kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearConfirm": "Clear", // en
-  "archive.cleared": "Archive cleared", // en
+  "archive.liveLabel": "{label}, încă în starea dumneavoastră",
+  "archive.viewer": "Actualizare arhivată",
+  "archive.shareAgain": "Distribuiți din nou",
+  "archive.delete": "Ștergeți din arhivă",
+  "archive.deleteTitle": "Ștergeți din arhivă?",
+  "archive.deleteBody": "Este ștearsă de pe acest dispozitiv. Dacă este încă în starea dumneavoastră, rămâne acolo până expiră.",
+  "archive.gone": "Această actualizare nu mai este în arhiva de pe acest dispozitiv.",
+  "archive.setting": "Păstrați actualizările mele în arhiva de pe acest dispozitiv",
+  "archive.settingNote": "Actualizările dumneavoastră sunt păstrate doar pe acest dispozitiv, niciodată pe serverul Parley, ca să le puteți vedea și distribui din nou după ce expiră. Cel mult ultimele {max}. Deconectarea din acest browser le șterge.",
+  "archive.clear": "Goliți arhiva de pe acest dispozitiv",
+  "archive.clearTitle": "Goliți arhiva?",
+  "archive.clearBody_one": "{count} actualizare păstrată pe acest dispozitiv va fi ștearsă. Starea dumneavoastră nu se schimbă.",
+  "archive.clearBody_other": "{count} de actualizări păstrate pe acest dispozitiv vor fi șterse. Starea dumneavoastră nu se schimbă.",
+  "archive.clearBody_few": "{count} actualizări păstrate pe acest dispozitiv vor fi șterse. Starea dumneavoastră nu se schimbă.",
+  "archive.clearConfirm": "Goliți",
+  "archive.cleared": "Arhiva a fost golită",
 };

@@ -19,6 +19,7 @@ export const kn: Translation<typeof en> = {
   "playVideo": "ವೀಡಿಯೊ ಪ್ಲೇ ಮಾಡಿ",
   "videoLength": "ವೀಡಿಯೊ · {length}",
   "tapToLoad": "ಲೋಡ್ ಮಾಡಲು ಟ್ಯಾಪ್ ಮಾಡಿ",
+  "notContact": "ನಿಮ್ಮ ಸಂಪರ್ಕಗಳಲ್ಲಿ ಇಲ್ಲ",
   "loadPhoto": "ಫೋಟೋ ಲೋಡ್ ಮಾಡಿ",
   "loadPhotos_one": "{count} ಫೋಟೋ ಲೋಡ್ ಮಾಡಿ",
   "loadPhotos_other": "{count} ಫೋಟೋಗಳನ್ನು ಲೋಡ್ ಮಾಡಿ",
@@ -328,8 +329,7 @@ export const kn: Translation<typeof en> = {
   "scan.filter.color": "ಬಣ್ಣ",
   "scan.filter.gray": "ಬೂದು ಛಾಯೆ",
   "scan.send": "ಕಳುಹಿಸಿ",
+  "scan.reading": "ಪಠ್ಯವನ್ನು ಓದಲಾಗುತ್ತಿದೆ…",
+  "scan.skipReading": "ಪಠ್ಯ ಓದುವುದನ್ನು ಬಿಟ್ಟುಬಿಡಿ",
   "viewer.playMotion": "ಚಲನೆ ಪ್ಲೇ ಮಾಡಿ",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

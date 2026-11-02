@@ -46,10 +46,10 @@ export const zu: Translation<typeof en> = {
   "voiceChat.ended": "Ingxoxo yezwi iphelile",
   "voiceChat.joined_one": "{count} umuntu ujoyinile",
   "voiceChat.joined_other": "Abantu aba-{count} bajoyinile",
+  "voiceChat.raiseHand": "Phakamisa isandla",
+  "voiceChat.lowerHand": "Yehlisa isandla",
+  "voiceChat.handUp": "Isandla siphakanyisiwe",
+  "voiceChat.react": "Phendula",
+  "voiceChat.reactWith": "Phendula nge-{emoji}",
   "voiceChat.noMic": "I-Parley idinga imakrofoni yakho ukuze ujoyine ingxoxo yezwi.",
-  "voiceChat.raiseHand": "Raise hand", // en
-  "voiceChat.lowerHand": "Lower hand", // en
-  "voiceChat.handUp": "Hand raised", // en
-  "voiceChat.react": "React", // en
-  "voiceChat.reactWith": "React with {emoji}", // en
 };

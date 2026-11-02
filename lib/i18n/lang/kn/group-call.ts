@@ -46,10 +46,10 @@ export const kn: Translation<typeof en> = {
   "voiceChat.ended": "ಧ್ವನಿ ಚಾಟ್ ಮುಗಿಯಿತು",
   "voiceChat.joined_one": "{count} ವ್ಯಕ್ತಿ ಸೇರಿದ್ದಾರೆ",
   "voiceChat.joined_other": "{count} ಜನ ಸೇರಿದ್ದಾರೆ",
+  "voiceChat.raiseHand": "ಕೈ ಎತ್ತಿ",
+  "voiceChat.lowerHand": "ಕೈ ಇಳಿಸಿ",
+  "voiceChat.handUp": "ಕೈ ಎತ್ತಲಾಗಿದೆ",
+  "voiceChat.react": "ಪ್ರತಿಕ್ರಿಯಿಸಿ",
+  "voiceChat.reactWith": "{emoji} ಮೂಲಕ ಪ್ರತಿಕ್ರಿಯಿಸಿ",
   "voiceChat.noMic": "ಧ್ವನಿ ಚಾಟ್‌ಗೆ ಸೇರಲು Parley ಗೆ ನಿಮ್ಮ ಮೈಕ್ರೋಫೋನ್ ಬೇಕು.",
-  "voiceChat.raiseHand": "Raise hand", // en
-  "voiceChat.lowerHand": "Lower hand", // en
-  "voiceChat.handUp": "Hand raised", // en
-  "voiceChat.react": "React", // en
-  "voiceChat.reactWith": "React with {emoji}", // en
 };

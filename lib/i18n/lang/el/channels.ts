@@ -76,106 +76,106 @@ export const el: Translation<typeof en> = {
   "post.copied": "Αντιγράφηκε",
   "post.views_one": "Το είδε {count} ακόλουθος",
   "post.views_other": "Το είδαν {count} ακόλουθοι",
-  "pollPreview": "Poll: {question}", // en
-  "feed.adminTag": "You’re an admin", // en
-  "post.comment": "Comment", // en
-  "post.comments_one": "{count} comment", // en
-  "post.comments_other": "{count} comments", // en
-  "composer.add": "Add a picture or a poll", // en
-  "composer.addPoll": "Add a poll", // en
-  "composer.editPoll": "Edit poll", // en
-  "composer.removePoll": "Remove poll", // en
-  "composer.pollOptions_one": "{count} option", // en
-  "composer.pollOptions_other": "{count} options", // en
-  "composer.schedule": "Schedule post", // en
-  "poll.voters_one": "{count} person voted", // en
-  "poll.voters_other": "{count} people voted", // en
-  "poll.voteToSee": "Vote to see the results", // en
-  "poll.totalsOnly": "Results show totals. Nobody sees who voted.", // en
-  "poll.sameOption": "Two options are the same. Change one of them.", // en
-  "poll.endsNote": "Counted from when the post goes out.", // en
-  "poll.privacy": "Votes are anonymous: the owner and admins see how many picked each option, never who. Like the rest of a channel, votes aren’t end-to-end encrypted.", // en
-  "poll.attach": "Add to post", // en
-  "poll.update": "Update poll", // en
-  "comments.title": "Comments", // en
-  "comments.placeholder": "Write a comment", // en
-  "comments.send": "Send comment", // en
-  "comments.you": "You", // en
-  "comments.ownerTag": "Owner", // en
-  "comments.adminTag": "Admin", // en
-  "comments.options": "Comment options", // en
-  "comments.report": "Report comment", // en
-  "comments.emptyTitle": "No comments yet", // en
-  "comments.emptyText": "Be the first to say something about this post.", // en
-  "comments.deleteTitle": "Delete this comment?", // en
-  "comments.deleteOwnText": "It’s removed for everyone who follows this channel.", // en
-  "comments.deleteText": "{name}’s comment is removed for everyone who follows this channel.", // en
-  "comments.deleted": "Comment deleted", // en
-  "comments.reportTitle": "Report this comment?", // en
-  "comments.reportText": "Your report goes to the Parley team to review, with the comment’s words. Its author isn’t told who sent it.", // en
-  "scheduled.title": "Scheduled", // en
-  "scheduled.sheetTitle": "Schedule post", // en
-  "scheduled.editTitle": "Edit scheduled post", // en
-  "scheduled.today": "Today", // en
-  "scheduled.tomorrow": "Tomorrow", // en
-  "scheduled.goesAt": "Posts {when}", // en
-  "scheduled.options": "Scheduled post options", // en
-  "scheduled.edit": "Edit", // en
-  "scheduled.postNow": "Post now", // en
-  "scheduled.cancel": "Cancel post", // en
-  "scheduled.all": "Show all {n}", // en
-  "scheduled.fewer": "Show fewer", // en
-  "scheduled.cancelTitle": "Cancel this scheduled post?", // en
-  "scheduled.cancelText": "It won’t be posted, and a picture attached to it is deleted.", // en
-  "scheduled.cancelConfirm": "Cancel post", // en
-  "scheduled.words": "Words of the post", // en
-  "scheduled.keeps": "Its picture or poll stays as it was scheduled.", // en
-  "scheduled.note": "Parley posts it at the time you choose, even if you’ve closed the app. Followers see it then, not before.", // en
-  "scheduled.saveAt": "Save for {when}", // en
-  "scheduled.booked": "Scheduled for {when}", // en
-  "scheduled.saved": "Scheduled post updated", // en
-  "scheduled.posted": "Posted", // en
-  "scheduled.cancelled": "Scheduled post cancelled", // en
-  "info.title": "Channel info", // en
-  "info.summary": "Channel · {followers}", // en
-  "info.insightsText": "Followers, views and most seen posts", // en
-  "info.comments": "Comments", // en
-  "info.allowComments": "Allow comments", // en
-  "info.commentsNote": "Followers can comment on every post. You and your admins can delete any comment. Turned off, comments are hidden, not deleted.", // en
-  "info.commentsOn": "Comments are on", // en
-  "info.commentsOffDone": "Comments are off", // en
-  "info.admins": "Admins", // en
-  "info.adminsNote": "Admins can post, schedule posts, delete comments and see insights. A channel can have up to {max}.", // en
-  "info.addAdmin": "Add admin", // en
-  "info.removeAdmin": "Remove {name} as admin", // en
-  "info.removeTitle": "Remove {name} as admin?", // en
-  "info.removeText": "They keep following the channel, but can no longer post, delete comments or see insights. Posts they scheduled won’t go out.", // en
-  "info.remove": "Remove", // en
-  "info.adminAdded": "{name} is now an admin", // en
-  "info.adminRemoved": "{name} is no longer an admin", // en
-  "info.searchFollowers": "Search followers", // en
-  "info.noFollowers": "Nobody else follows this channel yet.", // en
-  "info.noFollowerMatch": "No followers match that.", // en
-  "info.privacy": "A channel’s posts, comments and votes are kept on Parley’s servers so its followers can read them. Unlike your chats, they aren’t end-to-end encrypted.", // en
-  "insights.title": "Insights", // en
-  "insights.span": "Time span", // en
-  "insights.week": "7 days", // en
-  "insights.month": "30 days", // en
-  "insights.lastWeek": "Last 7 days", // en
-  "insights.lastMonth": "Last 30 days", // en
-  "insights.followers": "Followers", // en
-  "insights.changeWeek": "{change} in the last 7 days", // en
-  "insights.changeMonth": "{change} in the last 30 days", // en
-  "insights.views": "Views", // en
-  "insights.reactions": "Reactions", // en
-  "insights.comments": "Comments", // en
-  "insights.daily": "Views per day", // en
-  "insights.today": "Today", // en
-  "insights.dayViews_one": "{day}: {count} view", // en
-  "insights.dayViews_other": "{day}: {count} views", // en
-  "insights.spanViews_one": "{count} view", // en
-  "insights.spanViews_other": "{count} views", // en
-  "insights.top": "Most seen posts, last 30 days", // en
-  "insights.noPosts": "Nothing has been posted in the last 30 days.", // en
-  "insights.note": "Views count each follower once per post; your own visits and your admins’ aren’t counted. The numbers start from when Parley began keeping them.", // en
+  "pollPreview": "Δημοσκόπηση: {question}",
+  "feed.adminTag": "Είστε διαχειριστής",
+  "post.comment": "Σχόλιο",
+  "post.comments_one": "{count} σχόλιο",
+  "post.comments_other": "{count} σχόλια",
+  "composer.add": "Προσθήκη εικόνας ή δημοσκόπησης",
+  "composer.addPoll": "Προσθήκη δημοσκόπησης",
+  "composer.editPoll": "Επεξεργασία δημοσκόπησης",
+  "composer.removePoll": "Αφαίρεση δημοσκόπησης",
+  "composer.pollOptions_one": "{count} επιλογή",
+  "composer.pollOptions_other": "{count} επιλογές",
+  "composer.schedule": "Προγραμματισμός ανάρτησης",
+  "poll.voters_one": "Ψήφισε {count} άτομο",
+  "poll.voters_other": "Ψήφισαν {count} άτομα",
+  "poll.voteToSee": "Ψηφίστε για να δείτε τα αποτελέσματα",
+  "poll.totalsOnly": "Τα αποτελέσματα δείχνουν μόνο σύνολα. Κανείς δεν βλέπει ποιος ψήφισε.",
+  "poll.sameOption": "Δύο επιλογές είναι ίδιες. Αλλάξτε τη μία από αυτές.",
+  "poll.endsNote": "Μετράει από τη στιγμή που δημοσιεύεται η ανάρτηση.",
+  "poll.privacy": "Οι ψήφοι είναι ανώνυμες: ο ιδιοκτήτης και οι διαχειριστές βλέπουν πόσοι επέλεξαν κάθε επιλογή, ποτέ ποιοι. Όπως και τα υπόλοιπα σε ένα κανάλι, οι ψήφοι δεν είναι κρυπτογραφημένες από άκρο σε άκρο.",
+  "poll.attach": "Προσθήκη στην ανάρτηση",
+  "poll.update": "Ενημέρωση δημοσκόπησης",
+  "comments.title": "Σχόλια",
+  "comments.placeholder": "Γράψτε ένα σχόλιο",
+  "comments.send": "Αποστολή σχολίου",
+  "comments.you": "Εσείς",
+  "comments.ownerTag": "Ιδιοκτήτης",
+  "comments.adminTag": "Διαχειριστής",
+  "comments.options": "Επιλογές σχολίου",
+  "comments.report": "Αναφορά σχολίου",
+  "comments.emptyTitle": "Δεν υπάρχουν σχόλια ακόμη",
+  "comments.emptyText": "Γίνετε ο πρώτος που θα πει κάτι για αυτή την ανάρτηση.",
+  "comments.deleteTitle": "Διαγραφή αυτού του σχολίου;",
+  "comments.deleteOwnText": "Αφαιρείται για όλους όσους ακολουθούν αυτό το κανάλι.",
+  "comments.deleteText": "Το σχόλιο του/της {name} αφαιρείται για όλους όσους ακολουθούν αυτό το κανάλι.",
+  "comments.deleted": "Το σχόλιο διαγράφηκε",
+  "comments.reportTitle": "Αναφορά αυτού του σχολίου;",
+  "comments.reportText": "Η αναφορά σας πηγαίνει στην ομάδα του Parley για έλεγχο, μαζί με το κείμενο του σχολίου. Ο συντάκτης του δεν ενημερώνεται για το ποιος την έστειλε.",
+  "scheduled.title": "Προγραμματισμένες",
+  "scheduled.sheetTitle": "Προγραμματισμός ανάρτησης",
+  "scheduled.editTitle": "Επεξεργασία προγραμματισμένης ανάρτησης",
+  "scheduled.today": "Σήμερα",
+  "scheduled.tomorrow": "Αύριο",
+  "scheduled.goesAt": "Δημοσιεύεται {when}",
+  "scheduled.options": "Επιλογές προγραμματισμένης ανάρτησης",
+  "scheduled.edit": "Επεξεργασία",
+  "scheduled.postNow": "Δημοσίευση τώρα",
+  "scheduled.cancel": "Ακύρωση ανάρτησης",
+  "scheduled.all": "Εμφάνιση και των {n}",
+  "scheduled.fewer": "Εμφάνιση λιγότερων",
+  "scheduled.cancelTitle": "Ακύρωση αυτής της προγραμματισμένης ανάρτησης;",
+  "scheduled.cancelText": "Δεν θα δημοσιευτεί και η εικόνα που έχει επισυναφθεί σε αυτή διαγράφεται.",
+  "scheduled.cancelConfirm": "Ακύρωση ανάρτησης",
+  "scheduled.words": "Κείμενο της ανάρτησης",
+  "scheduled.keeps": "Η εικόνα ή η δημοσκόπησή της μένει όπως προγραμματίστηκε.",
+  "scheduled.note": "Το Parley τη δημοσιεύει τη στιγμή που επιλέγετε, ακόμη και αν έχετε κλείσει την εφαρμογή. Οι ακόλουθοι τη βλέπουν τότε, όχι νωρίτερα.",
+  "scheduled.saveAt": "Αποθήκευση για {when}",
+  "scheduled.booked": "Προγραμματίστηκε για {when}",
+  "scheduled.saved": "Η προγραμματισμένη ανάρτηση ενημερώθηκε",
+  "scheduled.posted": "Δημοσιεύτηκε",
+  "scheduled.cancelled": "Η προγραμματισμένη ανάρτηση ακυρώθηκε",
+  "info.title": "Πληροφορίες καναλιού",
+  "info.summary": "Κανάλι · {followers}",
+  "info.insightsText": "Ακόλουθοι, προβολές και οι πιο δημοφιλείς αναρτήσεις",
+  "info.comments": "Σχόλια",
+  "info.allowComments": "Να επιτρέπονται τα σχόλια",
+  "info.commentsNote": "Οι ακόλουθοι μπορούν να σχολιάζουν κάθε ανάρτηση. Εσείς και οι διαχειριστές σας μπορείτε να διαγράψετε οποιοδήποτε σχόλιο. Όταν απενεργοποιηθούν, τα σχόλια κρύβονται, δεν διαγράφονται.",
+  "info.commentsOn": "Τα σχόλια είναι ενεργά",
+  "info.commentsOffDone": "Τα σχόλια είναι ανενεργά",
+  "info.admins": "Διαχειριστές",
+  "info.adminsNote": "Οι διαχειριστές μπορούν να δημοσιεύουν, να προγραμματίζουν αναρτήσεις, να διαγράφουν σχόλια και να βλέπουν στατιστικά. Ένα κανάλι μπορεί να έχει έως {max}.",
+  "info.addAdmin": "Προσθήκη διαχειριστή",
+  "info.removeAdmin": "Αφαίρεση του/της {name} από διαχειριστή",
+  "info.removeTitle": "Αφαίρεση του/της {name} από διαχειριστή;",
+  "info.removeText": "Συνεχίζει να ακολουθεί το κανάλι, αλλά δεν μπορεί πια να δημοσιεύει, να διαγράφει σχόλια ή να βλέπει στατιστικά. Οι αναρτήσεις που είχε προγραμματίσει δεν θα δημοσιευτούν.",
+  "info.remove": "Αφαίρεση",
+  "info.adminAdded": "Ο/Η {name} είναι τώρα διαχειριστής",
+  "info.adminRemoved": "Ο/Η {name} δεν είναι πια διαχειριστής",
+  "info.searchFollowers": "Αναζήτηση ακολούθων",
+  "info.noFollowers": "Κανείς άλλος δεν ακολουθεί ακόμη αυτό το κανάλι.",
+  "info.noFollowerMatch": "Κανένας ακόλουθος δεν ταιριάζει.",
+  "info.privacy": "Οι αναρτήσεις, τα σχόλια και οι ψήφοι ενός καναλιού φυλάσσονται στους διακομιστές του Parley, ώστε να τα διαβάζουν οι ακόλουθοί του. Σε αντίθεση με τις συνομιλίες σας, δεν είναι κρυπτογραφημένα από άκρο σε άκρο.",
+  "insights.title": "Στατιστικά",
+  "insights.span": "Χρονικό διάστημα",
+  "insights.week": "7 ημέρες",
+  "insights.month": "30 ημέρες",
+  "insights.lastWeek": "Τελευταίες 7 ημέρες",
+  "insights.lastMonth": "Τελευταίες 30 ημέρες",
+  "insights.followers": "Ακόλουθοι",
+  "insights.changeWeek": "{change} τις τελευταίες 7 ημέρες",
+  "insights.changeMonth": "{change} τις τελευταίες 30 ημέρες",
+  "insights.views": "Προβολές",
+  "insights.reactions": "Αντιδράσεις",
+  "insights.comments": "Σχόλια",
+  "insights.daily": "Προβολές ανά ημέρα",
+  "insights.today": "Σήμερα",
+  "insights.dayViews_one": "{day}: {count} προβολή",
+  "insights.dayViews_other": "{day}: {count} προβολές",
+  "insights.spanViews_one": "{count} προβολή",
+  "insights.spanViews_other": "{count} προβολές",
+  "insights.top": "Οι πιο δημοφιλείς αναρτήσεις, τελευταίες 30 ημέρες",
+  "insights.noPosts": "Δεν έχει δημοσιευτεί τίποτα τις τελευταίες 30 ημέρες.",
+  "insights.note": "Οι προβολές μετρούν κάθε ακόλουθο μία φορά ανά ανάρτηση· οι δικές σας επισκέψεις και των διαχειριστών σας δεν μετρούν. Οι αριθμοί ξεκινούν από τη στιγμή που το Parley άρχισε να τους καταγράφει.",
 };

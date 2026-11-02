@@ -159,24 +159,24 @@ export const et: Translation<typeof en> = {
   "event.remind.formHint": "Kõigile, kes vastavad „Tulen“, tuletatakse siis meelde. Igaüks saab enda oma muuta.",
   "event.withGuests_one": "{name} +{count}", // en
   "event.withGuests_other": "{name} +{count}", // en
-  "event.repeat.weekly": "Every week", // en
-  "event.repeat.monthly": "Every month", // en
-  "event.repeat.none": "Doesn’t repeat", // en
-  "event.repeat.label": "Repeats", // en
-  "event.theirTime": "{time} in {place}, {name}’s time", // en
-  "event.yourZoneTime": "{time} in {place}, where you made it", // en
-  "event.guests_one": "Bringing {count} guest", // en
-  "event.guests_other": "Bringing {count} guests", // en
-  "event.guestLess": "One guest fewer", // en
-  "event.guestMore": "One more guest", // en
-  "event.joinCall": "Join call", // en
-  "event.details": "What’s it about? (optional)", // en
-  "event.ends": "Ends", // en
-  "event.endsBefore": "It has to end after it starts.", // en
-  "event.allowGuests": "Guests can bring someone", // en
-  "event.callLink": "Add a call link", // en
-  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
-  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.repeat.weekly": "Igal nädalal",
+  "event.repeat.monthly": "Igal kuul",
+  "event.repeat.none": "Ei kordu",
+  "event.repeat.label": "Kordub",
+  "event.theirTime": "{time} asukohas {place}, kasutaja {name} aja järgi",
+  "event.yourZoneTime": "{time} asukohas {place}, kus te sündmuse lõite",
+  "event.guests_one": "Kaasa tuleb {count} külaline",
+  "event.guests_other": "Kaasa tuleb {count} külalist",
+  "event.guestLess": "Üks külaline vähem",
+  "event.guestMore": "Üks külaline rohkem",
+  "event.joinCall": "Liitu kõnega",
+  "event.details": "Mille kohta see on? (valikuline)",
+  "event.ends": "Lõpeb",
+  "event.endsBefore": "See peab lõppema pärast algust.",
+  "event.allowGuests": "Külalised võivad kellegi kaasa tuua",
+  "event.callLink": "Lisa kõnelink",
+  "event.callLinkNote": "Inimesed saavad sündmuse juurest liituda Parley videokõnega.",
+  "event.callLinkFailed": "Kõnelinki ei õnnestunud luua. Sündmust ei saadetud.",
   "event.calendar.action": "Lisa kalendrisse",
   "event.calendar.title": "Lisa kalendrisse",
   "event.calendar.google": "Google Calendar", // en
@@ -222,6 +222,21 @@ export const et: Translation<typeof en> = {
   "voice.pause": "Peata häälsõnum",
   "voice.yours": "Teie häälsõnum",
   "voice.transcript": "Tekstiversioon",
+  "voice.transcribe": "Muuda tekstiks",
+  "voice.transcriptHere": "Tekstiversioon, kirjutatud selles seadmes",
+  "voice.transcribing": "Kirjutan tekstiks…",
+  "voice.transcribingPercent": "Kirjutan tekstiks… {percent}",
+  "voice.gettingReady": "{language} keele ettevalmistamine selles seadmes…",
+  "voice.gettingReadyPhone": "{language} keele ettevalmistamine selles telefonis…",
+  "voice.readyLater": "{language} keel laaditakse sellesse telefoni. Proovige hetke pärast uuesti.",
+  "voice.cantPhone": "See telefon ei oska häälsõnumeid veel tekstiks muuta",
+  "voice.cantBrowser": "See brauser ei oska häälsõnumeid veel tekstiks muuta",
+  "voice.cantLanguage": "See seade ei oska {language} keelt veel tekstiks muuta",
+  "voice.cantLanguagePhone": "See telefon ei oska {language} keelt veel tekstiks muuta",
+  "voice.noWords": "Selles häälsõnumis ei kuulnud ühtegi sõna.",
+  "voice.tooLong": "See häälsõnum on selles telefonis tekstiks muutmiseks liiga pikk.",
+  "voice.needsMicrophone": "Android lubab Parleyl häälsõnumeid tekstiks muuta ainult mikrofoniloaga.",
+  "voice.transcribeFailed": "Seda häälsõnumit ei õnnestunud tekstiks muuta. Proovige hetke pärast uuesti.",
   "voice.theirs": "Häälsõnum",
   "voice.record": "Salvesta häälsõnum",
   "voice.recording": "Salvestan…",
@@ -261,6 +276,8 @@ export const et: Translation<typeof en> = {
   "videoNote.theirs": "Videosõnum",
   "mention.message": "Saada sõnum: {name}",
   "mention.everyone": "Kõik selles grupis",
+  "mention.tag_one": "Maini · {count} inimene",
+  "mention.tag_other": "Maini · {count} inimest",
   "mention.list": "Maini kedagi",
   "composer.placeholder": "Sõnum",
   "composer.editPlaceholder": "Muuda sõnumit",
@@ -464,6 +481,8 @@ export const et: Translation<typeof en> = {
   "forward.manyNote": "Edastatud mitu korda. Kuulujuttude aeglustamiseks saab selle saata ühte vestlusse korraga.",
   "forward.limitChats": "Korraga saab edastada kuni {count} vestlusse",
   "forward.limitGroups": "Edastatud sõnumi saab saata ühte gruppi korraga",
+  "forward.viralOff": "Selles grupis saavad mitu korda edastatud sõnumeid jagada ainult adminid",
+  "forward.viralOffShort": "Seda saavad siin jagada ainult adminid",
   "forward.noMatch": "Ükski vestlus ei vasta päringule „{query}“",
   "forward.noChats": "Edastamiseks pole veel vestlusi",
   "forward.doneChats_one": "Edastatud {count} vestlusse",
@@ -572,7 +591,7 @@ export const et: Translation<typeof en> = {
   "pay.form.total": "Kokku",
   "pay.form.amount": "Summa",
   "pay.form.limit": "Kuni {max} makse kohta",
-  "pay.form.each_one": "{each} from {count} person", // en
+  "pay.form.each_one": "{each} igalt {count} inimeselt",
   "pay.form.each_other": "{each} igalt {count} inimeselt",
   "pay.form.eachWithYou_one": "{each} inimese kohta, jagatud {count} inimese vahel koos teiega",
   "pay.form.eachWithYou_other": "{each} inimese kohta, jagatud {count} inimese vahel koos teiega",
@@ -692,7 +711,7 @@ export const et: Translation<typeof en> = {
   "wallpaper.custom.brightness": "Heledus",
   "wallpaper.custom.swatch": "Värv {n}",
   "wallpaper.live": "Elav",
-  "wallpaper.aurora": "Aurora", // en
+  "wallpaper.aurora": "Virmalised",
   "wallpaper.tide": "Looded",
   "wallpaper.glow": "Hõõgus",
   "wallpaper.select": "Vali",
@@ -707,7 +726,24 @@ export const et: Translation<typeof en> = {
   "pdf.share": "Jaga",
   "pdf.zoomIn": "Suumi sisse",
   "pdf.zoomOut": "Suumi välja",
+  "pdf.copyText": "Kopeeri tekst",
+  "pdf.textCopied": "Tekst kopeeritud",
+  "pdf.copyFailed": "Teksti ei õnnestunud kopeerida",
   "pdf.label": "{name}, PDF", // en
+  "pdf.find.open": "Otsi dokumendist",
+  "pdf.find.label": "Otsi dokumendist",
+  "pdf.find.placeholder": "Otsi dokumendist",
+  "pdf.find.close": "Sulge otsing",
+  "pdf.find.next": "Järgmine vaste",
+  "pdf.find.previous": "Eelmine vaste",
+  "pdf.find.count": "{n} / {count}",
+  "pdf.find.countMore": "{n} / {count}+",
+  "pdf.find.none": "Vasteid pole",
+  "pdf.find.searching": "Otsin…",
+  "pdf.pages.show": "Leheküljed",
+  "pdf.pages.page": "Leht {n}",
+  "pdf.pages.hits_one": "Leht {n}, {count} vaste",
+  "pdf.pages.hits_other": "Leht {n}, {count} vastet",
   "doc.viewerLabel": "{name}", // en
   "doc.noPreview": "Parley ei saa seda tüüpi faili näidata. Avage see mõnes teises rakenduses või salvestage.",
   "doc.openElsewhere": "Ava teises rakenduses",
@@ -715,8 +751,17 @@ export const et: Translation<typeof en> = {
   "doc.cutShort": "Kuvatakse pika faili algust. Salvestage see, et näha kõike.",
   "pinSheet.always": "Kuni ma kinnituse eemaldan",
   "pinned.noEnd": "Kuni keegi kinnituse eemaldab",
-  "pinNotice": "{name} pinned a message", // en
-  "pinNoticeYou": "You pinned a message", // en
+  "linkCheck.title": "Kontrollige seda linki enne",
+  "linkCheck.lookalike": "See kasutab nime {brand}, kuid viib aadressile {host}, mis ei ole {brand} veebisait. Petulingid laenavad sageli panga või rakenduse nime.",
+  "linkCheck.letters": "Selle aadressis on teise tähestiku tähti, mis näevad välja nagu meie omad. See on levinud trikk, et esineda tuttava veebisaidina.",
+  "linkCheck.number": "See viib puhta numbri, mitte veebisaidi nime juurde, mida päris pangad ja poed ei kasuta.",
+  "linkCheck.short": "See on lühendatud link, nii et te ei näe, kuhu see viib, enne kui see avaneb.",
+  "linkCheck.app": "See laadib alla rakendusefaili. Sõnumist saadud rakendus võib teie telefoni üle võtta.",
+  "linkCheck.note": "Parley kontrollib linke teie telefonis. Selle lingi kohta ei saadetud kuhugi midagi.",
+  "linkCheck.open": "Ava ikkagi",
+  "linkCheck.cancel": "Ära ava",
+  "pinNotice": "{name} kinnitas sõnumi",
+  "pinNoticeYou": "Kinnitasite sõnumi",
   "poll.ends": "Hääletus sulgub",
   "poll.end.never": "Mitte kunagi",
   "poll.end.hour": "1 tunni pärast",
@@ -725,84 +770,39 @@ export const et: Translation<typeof en> = {
   "poll.end.week": "7 päeva pärast",
   "poll.endsAt": "{choice} · Sulgub {when}",
   "poll.closed": "Hääletus suletud",
-  "poll.closes": "Closes {when}", // en
-  "poll.quiz": "Quiz", // en
-  "poll.hiddenVoters": "Votes are anonymous", // en
-  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
-  "poll.viewResults": "View results", // en
-  "poll.addedBy": "added by {name}", // en
-  "poll.addYours": "Your option", // en
-  "poll.optionExists": "That option is already in the poll", // en
-  "poll.why": "Why:", // en
-  "poll.answerToSee": "Answer to see the results", // en
-  "poll.rightAnswer": "Right answer", // en
-  "poll.quizMode": "Quiz", // en
-  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
-  "poll.pickRight": "Mark {option} as the right answer", // en
-  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
-  "poll.explain": "Why it’s right (optional)", // en
-  "poll.hideVoters": "Hide who voted", // en
-  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
-  "poll.letAdd": "Let people add options", // en
+  "poll.closes": "Sulgub {when}",
+  "poll.quiz": "Viktoriin",
+  "poll.hiddenVoters": "Hääled on anonüümsed",
+  "poll.hiddenNote": "See küsitlus ei näita, kes hääletas, isegi mitte selle koostajale.",
+  "poll.viewResults": "Vaata tulemusi",
+  "poll.addedBy": "lisas {name}",
+  "poll.addYours": "Teie valik",
+  "poll.optionExists": "See valik on küsitluses juba olemas",
+  "poll.why": "Miks:",
+  "poll.answerToSee": "Tulemused näete pärast vastamist",
+  "poll.rightAnswer": "Õige vastus",
+  "poll.quizMode": "Viktoriin",
+  "poll.quizModeNote": "Valige õige vastus. Inimesed näevad seda pärast vastamist ega saa oma vastust muuta.",
+  "poll.pickRight": "Märgi õigeks vastuseks: {option}",
+  "poll.pickRightFirst": "Puudutage õige vastuse kõrval olevat ringi",
+  "poll.explain": "Miks see on õige (valikuline)",
+  "poll.hideVoters": "Peida hääletajad",
+  "poll.hideVotersNote": "Kõik näevad, kui mitu häält iga valik sai, kuid mitte seda, kes hääletas.",
+  "poll.letAdd": "Luba inimestel valikuid lisada",
   "keyChanged": "Kasutaja {name} turvanumber muutus. Puudutage selle kontrollimiseks.",
-  "pdf.copyText": "Copy text", // en
-  "pdf.textCopied": "Text copied", // en
-  "pdf.copyFailed": "Couldn’t copy the text", // en
-  "pdf.find.open": "Find in document", // en
-  "pdf.find.label": "Find in document", // en
-  "pdf.find.placeholder": "Find in document", // en
-  "pdf.find.close": "Close find", // en
-  "pdf.find.next": "Next match", // en
-  "pdf.find.previous": "Previous match", // en
-  "pdf.find.count": "{n} of {count}", // en
-  "pdf.find.countMore": "{n} of {count}+", // en
-  "pdf.find.none": "No matches", // en
-  "pdf.find.searching": "Searching…", // en
-  "pdf.pages.show": "Pages", // en
-  "pdf.pages.page": "Page {n}", // en
-  "pdf.pages.hits_one": "Page {n}, {count} match", // en
-  "pdf.pages.hits_other": "Page {n}, {count} matches", // en
-  "linkCheck.title": "Check this link first", // en
-  "linkCheck.lookalike": "It uses {brand}’s name, but it goes to {host}, which isn’t a {brand} website. Scam links often borrow a bank’s or an app’s name.", // en
-  "linkCheck.letters": "Its address uses letters from another alphabet that look like ours. It’s a common trick to pass for a website you know.", // en
-  "linkCheck.number": "It goes to a bare number instead of a website’s name, which real banks and shops don’t use.", // en
-  "linkCheck.short": "It’s a shortened link, so you can’t see where it goes until it opens.", // en
-  "linkCheck.app": "It downloads an app file. An app from a message can take over your phone.", // en
-  "linkCheck.note": "Parley checks links on your phone. Nothing about this link was sent anywhere.", // en
-  "linkCheck.open": "Open anyway", // en
-  "linkCheck.cancel": "Don’t open", // en
-  "mention.tag_one": "Tag · {count} person", // en
-  "mention.tag_other": "Tag · {count} people", // en
-  "voice.transcribe": "Transcribe", // en
-  "voice.transcriptHere": "Transcript, written down on this device", // en
-  "voice.transcribing": "Writing it down…", // en
-  "voice.transcribingPercent": "Writing it down… {percent}", // en
-  "voice.gettingReady": "Getting {language} ready on this device…", // en
-  "voice.gettingReadyPhone": "Getting {language} ready on this phone…", // en
-  "voice.readyLater": "{language} is downloading to this phone. Try again in a little while.", // en
-  "voice.cantPhone": "This phone can’t write down voice messages yet", // en
-  "voice.cantBrowser": "This browser can’t write down voice messages yet", // en
-  "voice.cantLanguage": "This device can’t write down {language} yet", // en
-  "voice.cantLanguagePhone": "This phone can’t write down {language} yet", // en
-  "voice.noWords": "No words were heard in this voice message.", // en
-  "voice.tooLong": "This voice message is too long to write down on this phone.", // en
-  "voice.needsMicrophone": "Android lets Parley write down voice messages only with the microphone permission.", // en
-  "voice.transcribeFailed": "This voice message couldn’t be written down. Try again in a moment.", // en
-  "forward.viralOff": "In this group, only admins can share messages forwarded many times", // en
-  "forward.viralOffShort": "Only admins can share this here", // en
-  "preview.product": "Item", // en
-  "preview.productNamed": "Item · {name}", // en
+  "preview.product": "Toode",
+  "preview.productNamed": "Toode · {name}",
   "business.headerLine": "{category} · {seen}", // en
-  "business.greetingNote": "From {name}’s business profile, shown by your app. It isn’t a message, so nothing in your chat changes.", // en
-  "business.awayTitle": "{name} is away", // en
-  "business.awayHide": "Hide", // en
-  "business.asking": "Asking about", // en
-  "business.product.view": "View", // en
-  "business.quick.list": "Quick replies", // en
-  "business.quick.manage": "Manage", // en
-  "business.attach": "Catalogue", // en
-  "business.sendTitle": "Send an item", // en
-  "business.sendEmpty": "Your catalogue is empty. Add items in Settings, under Business tools.", // en
-  "business.sendOpen": "Open Business tools", // en
-  "business.sendFailed": "Your catalogue didn’t load. Try again.", // en
+  "business.greetingNote": "Kasutaja {name} äriprofiilist, mida teie rakendus kuvab. See ei ole sõnum, seega teie vestluses ei muutu midagi.",
+  "business.awayTitle": "{name} ei ole praegu kohal",
+  "business.awayHide": "Peida",
+  "business.asking": "Küsib selle kohta",
+  "business.product.view": "Vaata",
+  "business.quick.list": "Kiirvastused",
+  "business.quick.manage": "Halda",
+  "business.attach": "Kataloog",
+  "business.sendTitle": "Saada toode",
+  "business.sendEmpty": "Teie kataloog on tühi. Lisage tooteid jaotises Seaded, ärivahendite all.",
+  "business.sendOpen": "Ava ärivahendid",
+  "business.sendFailed": "Teie kataloogi ei õnnestunud laadida. Proovige uuesti.",
 };

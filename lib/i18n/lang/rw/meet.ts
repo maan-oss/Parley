@@ -127,7 +127,7 @@ export const rw: Translation<typeof en> = {
   "reason.nearbyUnder": "Munsi ya km 1 uvuye aho uri",
   "reason.language": "Avuga {languages}",
   "reason.interest": "Akunda {interests}",
-  "reason.mutual_one": "{count} friend in common", // en
+  "reason.mutual_one": "Inshuti {count} muhuriyeho",
   "reason.mutual_other": "Inshuti {count} muhuriyeho",
   "sayHi.title": "Vuga muraho {name}",
   "sayHi.text": "Ongeraho ubutumwa buto niba ubishaka. {name} ashobora kwemera cyangwa kwanga. Niba avuze oya, ntawundi umenya, kandi ushobora kongera gusaba nyuma y’iminsi {days}.",
@@ -170,15 +170,15 @@ export const rw: Translation<typeof en> = {
   "translate.same": "Ubu butumwa busanzwe buri mu {language}.",
   "translate.autoTitle": "Hindura ubutumwa bushya",
   "translate.autoText": "Ubutumwa bw’abandi muri iki kiganiro bugaragara mu {language} uko bugeze. Ubusobanuro ni wowe wenyine ubona.",
-  "translate.labelPhone": "Translated to {language} on this phone", // en
-  "translate.labelDevice": "Translated to {language} on this device", // en
-  "translate.labelServer": "Translated to {language} by Parley’s server", // en
-  "translate.downloading": "Getting {language} ready on this device…", // en
-  "translate.downloadingPercent": "Getting {language} ready on this device… {percent}", // en
-  "translate.downloadingPhone": "Getting {language} ready on this phone…", // en
-  "translate.tapToStart": "Translate to {language} on this device", // en
-  "translate.serverTitle": "Translate with Parley’s server?", // en
-  "translate.serverBody": "The message’s words leave this device for translating, and aren’t kept.", // en
-  "translate.serverBodyPhone": "The message’s words leave your phone for translating, and aren’t kept.", // en
-  "translate.notNow": "Not now", // en
+  "translate.labelPhone": "Byahinduwe mu {language} kuri iyi telefoni",
+  "translate.labelDevice": "Byahinduwe mu {language} kuri iki gikoresho",
+  "translate.labelServer": "Byahinduwe mu {language} na seriveri ya Parley",
+  "translate.downloading": "Hategurwa {language} kuri iki gikoresho…",
+  "translate.downloadingPercent": "Hategurwa {language} kuri iki gikoresho… {percent}",
+  "translate.downloadingPhone": "Hategurwa {language} kuri iyi telefoni…",
+  "translate.tapToStart": "Hindura mu {language} kuri iki gikoresho",
+  "translate.serverTitle": "Guhindura ukoresheje seriveri ya Parley?",
+  "translate.serverBody": "Amagambo y’ubutumwa avanwa kuri iki gikoresho kugira ngo ahindurwe, kandi ntabikwa.",
+  "translate.serverBodyPhone": "Amagambo y’ubutumwa avanwa kuri telefoni yawe kugira ngo ahindurwe, kandi ntabikwa.",
+  "translate.notNow": "Si ubu",
 };

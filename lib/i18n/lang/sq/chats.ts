@@ -85,13 +85,13 @@ export const sq: Translation<typeof en> = {
   "favorites.rowTitle": "E preferuar",
   "favorites.rowHint": "Shfaqet te Të preferuarat",
   "folders.new": "Dosje e re",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
+  "folders.auto": "Shto automatikisht",
+  "folders.leaveOut": "Lëri jashtë",
+  "folders.rule.groups": "Të gjitha grupet",
+  "folders.rule.direct": "Të gjitha bisedat me dy persona",
+  "folders.rule.unread": "Të gjitha bisedat e palexuara",
+  "folders.rule.excludeMuted": "Bisedat e heshtura",
+  "folders.rule.excludeRead": "Bisedat që i keni lexuar",
   "folders.edit": "Redakto dosjen",
   "folders.name": "Emri i dosjes",
   "folders.chats": "Bisedat në këtë dosje",
@@ -334,11 +334,11 @@ export const sq: Translation<typeof en> = {
   "select.unfavourited_one": "{count} bisedë u hoq nga të preferuarat",
   "select.unfavourited_other": "{count} biseda u hoqën nga të preferuarat",
   "alert.reacted": "Reagoi ndaj mesazhit tuaj",
-  "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.on": "Etiketat: {names}",
+  "labels.menu": "Vendos etiketë te biseda",
+  "labels.sheetTitle": "Vendos etiketë te biseda",
+  "labels.sheetHint": "Shënoni etiketat që duhet të ketë kjo bisedë.",
+  "labels.none": "Nuk keni ende asnjë etiketë. Krijoni një dhe vendoseni te kjo bisedë.",
+  "labels.new": "Etiketë e re",
+  "labels.saved": "Etiketat u ruajtën",
 };

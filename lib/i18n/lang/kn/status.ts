@@ -246,75 +246,75 @@ export const kn: Translation<typeof en> = {
   "music.part": "ಪ್ಲೇ ಆಗುವ ಹಾಡಿನ ಭಾಗ",
   "music.dragNote": "ಪ್ಲೇ ಆಗುವ 15 ಸೆಕೆಂಡ್‌ಗಳನ್ನು ಆರಿಸಲು ಹಾಡಿನ ಮೇಲೆ ಎಳೆಯಿರಿ.",
   "music.another": "ಬೇರೆಯದನ್ನು ಆರಿಸಿ",
-  "close.title": "Close friends", // en
-  "close.empty": "Choose who gets your close friends updates", // en
-  "close.edit": "Edit your close friends", // en
-  "close.editShort": "Edit", // en
-  "close.note": "When you share an update you can send it to your close friends only. They see a green ring on it, and nobody else gets it, whatever your status privacy says.", // en
-  "close.saved": "Close friends: {who}", // en
-  "close.cleared": "Your close friends list is empty", // en
-  "close.none": "No close friends yet", // en
-  "close.count_one": "{count} close friend", // en
-  "close.count_other": "{count} close friends", // en
-  "tile.closeLabel": "{label}, for close friends", // en
-  "share.whoTitle": "Who gets this update", // en
-  "share.rule": "My status privacy", // en
-  "share.note": "A close friends update goes only to the people on your list, even if your status privacy changes later, and shows a green ring.", // en
-  "schedule.button": "Schedule", // en
-  "schedule.set": "Shares {when}. Change the time", // en
+  "close.title": "ಆಪ್ತ ಸ್ನೇಹಿತರು",
+  "close.empty": "ನಿಮ್ಮ ಆಪ್ತ ಸ್ನೇಹಿತರ ಅಪ್‌ಡೇಟ್‌ಗಳು ಯಾರಿಗೆ ಹೋಗಬೇಕು ಎಂದು ಆರಿಸಿ",
+  "close.edit": "ನಿಮ್ಮ ಆಪ್ತ ಸ್ನೇಹಿತರನ್ನು ಸಂಪಾದಿಸಿ",
+  "close.editShort": "ಸಂಪಾದಿಸಿ",
+  "close.note": "ಅಪ್‌ಡೇಟ್ ಹಂಚಿಕೊಳ್ಳುವಾಗ ಅದನ್ನು ನಿಮ್ಮ ಆಪ್ತ ಸ್ನೇಹಿತರಿಗೆ ಮಾತ್ರ ಕಳುಹಿಸಬಹುದು. ಅವರಿಗೆ ಅದರ ಮೇಲೆ ಹಸಿರು ಉಂಗುರ ಕಾಣಿಸುತ್ತದೆ, ನಿಮ್ಮ ಸ್ಟೇಟಸ್ ಗೌಪ್ಯತೆ ಏನೇ ಇದ್ದರೂ ಬೇರೆ ಯಾರಿಗೂ ಅದು ಸಿಗುವುದಿಲ್ಲ.",
+  "close.saved": "ಆಪ್ತ ಸ್ನೇಹಿತರು: {who}",
+  "close.cleared": "ನಿಮ್ಮ ಆಪ್ತ ಸ್ನೇಹಿತರ ಪಟ್ಟಿ ಖಾಲಿಯಾಗಿದೆ",
+  "close.none": "ಇನ್ನೂ ಆಪ್ತ ಸ್ನೇಹಿತರಿಲ್ಲ",
+  "close.count_one": "{count} ಆಪ್ತ ಸ್ನೇಹಿತ",
+  "close.count_other": "{count} ಆಪ್ತ ಸ್ನೇಹಿತರು",
+  "tile.closeLabel": "{label}, ಆಪ್ತ ಸ್ನೇಹಿತರಿಗಾಗಿ",
+  "share.whoTitle": "ಈ ಅಪ್‌ಡೇಟ್ ಯಾರಿಗೆ ಹೋಗುತ್ತದೆ",
+  "share.rule": "ನನ್ನ ಸ್ಟೇಟಸ್ ಗೌಪ್ಯತೆ",
+  "share.note": "ಆಪ್ತ ಸ್ನೇಹಿತರ ಅಪ್‌ಡೇಟ್ ನಿಮ್ಮ ಪಟ್ಟಿಯಲ್ಲಿರುವವರಿಗೆ ಮಾತ್ರ ಹೋಗುತ್ತದೆ, ನಂತರ ನಿಮ್ಮ ಸ್ಟೇಟಸ್ ಗೌಪ್ಯತೆ ಬದಲಾದರೂ ಸಹ, ಮತ್ತು ಅದರ ಮೇಲೆ ಹಸಿರು ಉಂಗುರ ಕಾಣಿಸುತ್ತದೆ.",
+  "schedule.button": "ನಿಗದಿಪಡಿಸಿ",
+  "schedule.set": "{when} ಹಂಚಿಕೆಯಾಗುತ್ತದೆ. ಸಮಯ ಬದಲಾಯಿಸಿ",
   "schedule.shortWhen": "{day} {time}", // en
-  "schedule.clear": "Share now instead", // en
-  "schedule.title": "Schedule update", // en
-  "schedule.note": "The update is sealed on this device now, so Parley holds it without being able to read it. It’s shared at this time and lasts 24 hours from then. You can change or cancel it from My status.", // en
-  "schedule.confirm": "Schedule for {when}", // en
-  "schedule.shareLater": "Schedule update", // en
-  "schedule.booked": "Update scheduled for {when}", // en
-  "scheduled.title": "Scheduled", // en
-  "scheduled.hidden": "Scheduled on another device", // en
-  "scheduled.label": "Scheduled update: {what}, shares {when}", // en
-  "scheduled.closeLine": "Close friends · {what}", // en
-  "scheduled.edit": "Change the scheduled update", // en
-  "scheduled.cancel": "Cancel the scheduled update", // en
-  "scheduled.editTitle": "Scheduled update", // en
-  "scheduled.editNote": "It’s shared at the new time and lasts 24 hours from then.", // en
-  "scheduled.save": "Save for {when}", // en
-  "scheduled.shareNow": "Share now", // en
-  "scheduled.cancelShort": "Cancel it", // en
-  "scheduled.moved": "Update now shares {when}", // en
-  "scheduled.sharedNow": "Update shared", // en
-  "scheduled.cancelTitle": "Cancel this scheduled update?", // en
-  "scheduled.cancelBody": "It won’t be shared. Its photo or video is deleted from Parley’s server, and nobody it mentions gets a note.", // en
-  "scheduled.keep": "Keep it", // en
-  "scheduled.cancelConfirm": "Cancel update", // en
-  "scheduled.cancelled": "Scheduled update cancelled", // en
-  "scheduled.mentionNote": "Mention in your scheduled update", // en
-  "archive.title": "Archive", // en
-  "archive.open_one": "Archive, {count} update kept on this device", // en
-  "archive.open_other": "Archive, {count} updates kept on this device", // en
-  "archive.rowSub_one": "{count} update kept on this device", // en
-  "archive.rowSub_other": "{count} updates kept on this device", // en
-  "archive.onlyHere": "On this device only", // en
-  "archive.settings": "Archive settings", // en
-  "archive.offTitle": "The archive is off on this device", // en
-  "archive.offText": "New updates aren’t kept here. Turn on “Keep my updates in the archive on this device” to keep them.", // en
-  "archive.emptyTitle": "Nothing in your archive yet", // en
-  "archive.emptyText": "Your updates are kept here after they leave your status, on this device only.", // en
-  "archive.count_one": "{count} update", // en
-  "archive.count_other": "{count} updates", // en
+  "schedule.clear": "ಬದಲಿಗೆ ಈಗಲೇ ಹಂಚಿಕೊಳ್ಳಿ",
+  "schedule.title": "ಅಪ್‌ಡೇಟ್ ನಿಗದಿಪಡಿಸಿ",
+  "schedule.note": "ಅಪ್‌ಡೇಟ್ ಈಗಲೇ ಈ ಸಾಧನದಲ್ಲಿ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗುತ್ತದೆ, ಹಾಗಾಗಿ Parley ಅದನ್ನು ಓದಲಾಗದೆ ಇಟ್ಟುಕೊಳ್ಳುತ್ತದೆ. ಈ ಸಮಯಕ್ಕೆ ಅದು ಹಂಚಿಕೆಯಾಗುತ್ತದೆ, ಅಲ್ಲಿಂದ 24 ಗಂಟೆಗಳ ಕಾಲ ಇರುತ್ತದೆ. ನನ್ನ ಸ್ಟೇಟಸ್‌ನಿಂದ ಅದನ್ನು ಬದಲಾಯಿಸಬಹುದು ಅಥವಾ ರದ್ದುಮಾಡಬಹುದು.",
+  "schedule.confirm": "{when} ಕ್ಕೆ ನಿಗದಿಪಡಿಸಿ",
+  "schedule.shareLater": "ಅಪ್‌ಡೇಟ್ ನಿಗದಿಪಡಿಸಿ",
+  "schedule.booked": "ಅಪ್‌ಡೇಟ್ ಅನ್ನು {when} ಕ್ಕೆ ನಿಗದಿಪಡಿಸಲಾಗಿದೆ",
+  "scheduled.title": "ನಿಗದಿತ",
+  "scheduled.hidden": "ಬೇರೆ ಸಾಧನದಲ್ಲಿ ನಿಗದಿಪಡಿಸಲಾಗಿದೆ",
+  "scheduled.label": "ನಿಗದಿತ ಅಪ್‌ಡೇಟ್: {what}, {when} ಹಂಚಿಕೆಯಾಗುತ್ತದೆ",
+  "scheduled.closeLine": "ಆಪ್ತ ಸ್ನೇಹಿತರು · {what}",
+  "scheduled.edit": "ನಿಗದಿತ ಅಪ್‌ಡೇಟ್ ಬದಲಾಯಿಸಿ",
+  "scheduled.cancel": "ನಿಗದಿತ ಅಪ್‌ಡೇಟ್ ರದ್ದುಮಾಡಿ",
+  "scheduled.editTitle": "ನಿಗದಿತ ಅಪ್‌ಡೇಟ್",
+  "scheduled.editNote": "ಇದು ಹೊಸ ಸಮಯಕ್ಕೆ ಹಂಚಿಕೆಯಾಗುತ್ತದೆ, ಅಲ್ಲಿಂದ 24 ಗಂಟೆಗಳ ಕಾಲ ಇರುತ್ತದೆ.",
+  "scheduled.save": "{when} ಕ್ಕೆ ಉಳಿಸಿ",
+  "scheduled.shareNow": "ಈಗಲೇ ಹಂಚಿಕೊಳ್ಳಿ",
+  "scheduled.cancelShort": "ರದ್ದುಮಾಡಿ",
+  "scheduled.moved": "ಅಪ್‌ಡೇಟ್ ಈಗ {when} ಹಂಚಿಕೆಯಾಗುತ್ತದೆ",
+  "scheduled.sharedNow": "ಅಪ್‌ಡೇಟ್ ಹಂಚಿಕೊಳ್ಳಲಾಗಿದೆ",
+  "scheduled.cancelTitle": "ಈ ನಿಗದಿತ ಅಪ್‌ಡೇಟ್ ರದ್ದುಮಾಡಬೇಕೇ?",
+  "scheduled.cancelBody": "ಅದು ಹಂಚಿಕೆಯಾಗುವುದಿಲ್ಲ. ಅದರ ಫೋಟೋ ಅಥವಾ ವೀಡಿಯೊವನ್ನು Parley ಸರ್ವರ್‌ನಿಂದ ಅಳಿಸಲಾಗುತ್ತದೆ, ಮತ್ತು ಅದರಲ್ಲಿ ಉಲ್ಲೇಖಿಸಿದ ಯಾರಿಗೂ ಸೂಚನೆ ಹೋಗುವುದಿಲ್ಲ.",
+  "scheduled.keep": "ಇರಿಸಿಕೊಳ್ಳಿ",
+  "scheduled.cancelConfirm": "ಅಪ್‌ಡೇಟ್ ರದ್ದುಮಾಡಿ",
+  "scheduled.cancelled": "ನಿಗದಿತ ಅಪ್‌ಡೇಟ್ ರದ್ದಾಗಿದೆ",
+  "scheduled.mentionNote": "ನಿಮ್ಮ ನಿಗದಿತ ಅಪ್‌ಡೇಟ್‌ನಲ್ಲಿ ಉಲ್ಲೇಖಿಸಿ",
+  "archive.title": "ಆರ್ಕೈವ್",
+  "archive.open_one": "ಆರ್ಕೈವ್, ಈ ಸಾಧನದಲ್ಲಿ {count} ಅಪ್‌ಡೇಟ್ ಇರಿಸಲಾಗಿದೆ",
+  "archive.open_other": "ಆರ್ಕೈವ್, ಈ ಸಾಧನದಲ್ಲಿ {count} ಅಪ್‌ಡೇಟ್‌ಗಳನ್ನು ಇರಿಸಲಾಗಿದೆ",
+  "archive.rowSub_one": "ಈ ಸಾಧನದಲ್ಲಿ {count} ಅಪ್‌ಡೇಟ್ ಇರಿಸಲಾಗಿದೆ",
+  "archive.rowSub_other": "ಈ ಸಾಧನದಲ್ಲಿ {count} ಅಪ್‌ಡೇಟ್‌ಗಳನ್ನು ಇರಿಸಲಾಗಿದೆ",
+  "archive.onlyHere": "ಈ ಸಾಧನದಲ್ಲಿ ಮಾತ್ರ",
+  "archive.settings": "ಆರ್ಕೈವ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
+  "archive.offTitle": "ಈ ಸಾಧನದಲ್ಲಿ ಆರ್ಕೈವ್ ಆಫ್ ಆಗಿದೆ",
+  "archive.offText": "ಹೊಸ ಅಪ್‌ಡೇಟ್‌ಗಳನ್ನು ಇಲ್ಲಿ ಇರಿಸುವುದಿಲ್ಲ. ಅವುಗಳನ್ನು ಇರಿಸಲು “ನನ್ನ ಅಪ್‌ಡೇಟ್‌ಗಳನ್ನು ಈ ಸಾಧನದ ಆರ್ಕೈವ್‌ನಲ್ಲಿ ಇರಿಸಿ” ಆನ್ ಮಾಡಿ.",
+  "archive.emptyTitle": "ನಿಮ್ಮ ಆರ್ಕೈವ್‌ನಲ್ಲಿ ಇನ್ನೂ ಏನೂ ಇಲ್ಲ",
+  "archive.emptyText": "ನಿಮ್ಮ ಅಪ್‌ಡೇಟ್‌ಗಳು ನಿಮ್ಮ ಸ್ಟೇಟಸ್‌ನಿಂದ ಹೋದ ನಂತರ ಈ ಸಾಧನದಲ್ಲಿ ಮಾತ್ರ ಇಲ್ಲಿ ಇರುತ್ತವೆ.",
+  "archive.count_one": "{count} ಅಪ್‌ಡೇಟ್",
+  "archive.count_other": "{count} ಅಪ್‌ಡೇಟ್‌ಗಳು",
   "archive.tile": "{what}, {date}", // en
-  "archive.liveLabel": "{label}, still on your status", // en
-  "archive.viewer": "Archived update", // en
-  "archive.shareAgain": "Share again", // en
-  "archive.delete": "Delete from archive", // en
-  "archive.deleteTitle": "Delete from the archive?", // en
-  "archive.deleteBody": "It’s deleted from this device. If it’s still on your status, it stays there until it expires.", // en
-  "archive.gone": "That update isn’t in the archive on this device any more.", // en
-  "archive.setting": "Keep my updates in the archive on this device", // en
-  "archive.settingNote": "Your updates are kept on this device only, never on Parley’s server, so you can see them and share them again after they expire. Up to your latest {max}. Signing out of this browser clears them.", // en
-  "archive.clear": "Clear the archive on this device", // en
-  "archive.clearTitle": "Clear the archive?", // en
-  "archive.clearBody_one": "{count} update kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearBody_other": "{count} updates kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearConfirm": "Clear", // en
-  "archive.cleared": "Archive cleared", // en
+  "archive.liveLabel": "{label}, ಇನ್ನೂ ನಿಮ್ಮ ಸ್ಟೇಟಸ್‌ನಲ್ಲಿದೆ",
+  "archive.viewer": "ಆರ್ಕೈವ್ ಮಾಡಿದ ಅಪ್‌ಡೇಟ್",
+  "archive.shareAgain": "ಮತ್ತೆ ಹಂಚಿಕೊಳ್ಳಿ",
+  "archive.delete": "ಆರ್ಕೈವ್‌ನಿಂದ ಅಳಿಸಿ",
+  "archive.deleteTitle": "ಆರ್ಕೈವ್‌ನಿಂದ ಅಳಿಸಬೇಕೇ?",
+  "archive.deleteBody": "ಇದನ್ನು ಈ ಸಾಧನದಿಂದ ಅಳಿಸಲಾಗುತ್ತದೆ. ಇದು ಇನ್ನೂ ನಿಮ್ಮ ಸ್ಟೇಟಸ್‌ನಲ್ಲಿದ್ದರೆ, ಅವಧಿ ಮುಗಿಯುವವರೆಗೆ ಅಲ್ಲೇ ಇರುತ್ತದೆ.",
+  "archive.gone": "ಆ ಅಪ್‌ಡೇಟ್ ಈ ಸಾಧನದ ಆರ್ಕೈವ್‌ನಲ್ಲಿ ಇನ್ನು ಇಲ್ಲ.",
+  "archive.setting": "ನನ್ನ ಅಪ್‌ಡೇಟ್‌ಗಳನ್ನು ಈ ಸಾಧನದ ಆರ್ಕೈವ್‌ನಲ್ಲಿ ಇರಿಸಿ",
+  "archive.settingNote": "ನಿಮ್ಮ ಅಪ್‌ಡೇಟ್‌ಗಳನ್ನು ಈ ಸಾಧನದಲ್ಲಿ ಮಾತ್ರ ಇರಿಸಲಾಗುತ್ತದೆ, Parley ಸರ್ವರ್‌ನಲ್ಲಿ ಎಂದಿಗೂ ಇಲ್ಲ, ಹಾಗಾಗಿ ಅವುಗಳ ಅವಧಿ ಮುಗಿದ ನಂತರವೂ ನೀವು ಅವನ್ನು ನೋಡಬಹುದು ಮತ್ತು ಮತ್ತೆ ಹಂಚಿಕೊಳ್ಳಬಹುದು. ನಿಮ್ಮ ಇತ್ತೀಚಿನ {max} ವರೆಗೆ. ಈ ಬ್ರೌಸರ್‌ನಿಂದ ಸೈನ್ ಔಟ್ ಆದರೆ ಅವು ಅಳಿಸಿಹೋಗುತ್ತವೆ.",
+  "archive.clear": "ಈ ಸಾಧನದಲ್ಲಿರುವ ಆರ್ಕೈವ್ ತೆರವುಗೊಳಿಸಿ",
+  "archive.clearTitle": "ಆರ್ಕೈವ್ ತೆರವುಗೊಳಿಸಬೇಕೇ?",
+  "archive.clearBody_one": "ಈ ಸಾಧನದಲ್ಲಿ ಇರಿಸಿರುವ {count} ಅಪ್‌ಡೇಟ್ ಅಳಿಸಲಾಗುತ್ತದೆ. ನಿಮ್ಮ ಸ್ಟೇಟಸ್ ಬದಲಾಗುವುದಿಲ್ಲ.",
+  "archive.clearBody_other": "ಈ ಸಾಧನದಲ್ಲಿ ಇರಿಸಿರುವ {count} ಅಪ್‌ಡೇಟ್‌ಗಳನ್ನು ಅಳಿಸಲಾಗುತ್ತದೆ. ನಿಮ್ಮ ಸ್ಟೇಟಸ್ ಬದಲಾಗುವುದಿಲ್ಲ.",
+  "archive.clearConfirm": "ತೆರವುಗೊಳಿಸಿ",
+  "archive.cleared": "ಆರ್ಕೈವ್ ತೆರವುಗೊಳಿಸಲಾಗಿದೆ",
 };

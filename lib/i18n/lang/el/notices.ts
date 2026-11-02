@@ -51,52 +51,52 @@ export const el: Translation<typeof en> = {
   "rule.tagsAdmins": "{who} άλλαξε τις ρυθμίσεις της ομάδας ώστε μόνο οι διαχειριστές να ορίζουν ετικέτες μελών",
   "rule.tagsAdminsYou": "Αλλάξατε τις ρυθμίσεις της ομάδας ώστε μόνο οι διαχειριστές να ορίζουν ετικέτες μελών",
   "rule.tagsAll": "{who} άλλαξε τις ρυθμίσεις της ομάδας ώστε όλα τα μέλη να ορίζουν τη δική τους ετικέτα μέλους",
-  "rule.viralAdmins": "{who} changed this group's settings to allow only admins to share messages forwarded many times", // en
-  "rule.viralAdminsYou": "You changed this group's settings to allow only admins to share messages forwarded many times", // en
-  "rule.viralAll": "{who} changed this group's settings to allow all members to share messages forwarded many times", // en
-  "rule.viralAllYou": "You changed this group's settings to allow all members to share messages forwarded many times", // en
+  "rule.viralAdmins": "{who} άλλαξε τις ρυθμίσεις της ομάδας ώστε μόνο οι διαχειριστές να κοινοποιούν μηνύματα που έχουν προωθηθεί πολλές φορές",
+  "rule.viralAdminsYou": "Αλλάξατε τις ρυθμίσεις της ομάδας ώστε μόνο οι διαχειριστές να κοινοποιούν μηνύματα που έχουν προωθηθεί πολλές φορές",
+  "rule.viralAll": "{who} άλλαξε τις ρυθμίσεις της ομάδας ώστε όλα τα μέλη να κοινοποιούν μηνύματα που έχουν προωθηθεί πολλές φορές",
+  "rule.viralAllYou": "Αλλάξατε τις ρυθμίσεις της ομάδας ώστε όλα τα μέλη να κοινοποιούν μηνύματα που έχουν προωθηθεί πολλές φορές",
   "rule.tagsAllYou": "Αλλάξατε τις ρυθμίσεις της ομάδας ώστε όλα τα μέλη να ορίζουν τη δική τους ετικέτα μέλους",
   "historyShared": "{who} μοιράστηκε πρόσφατα μηνύματα με {names}",
   "historySharedYou": "Μοιραστήκατε πρόσφατα μηνύματα με {names}",
   "historySharedWithYou": "{who} μοιράστηκε πρόσφατα μηνύματα μαζί σας",
-  "family.started": "You now supervise {teen}’s account. Alerts about it come here. You can’t see their messages.", // en
-  "family.startedTeen": "{parent} now supervises your account. They can’t read your messages or see who you talk to. Settings → Family shows exactly what they can see.", // en
-  "family.changed": "You changed {teen}’s family settings", // en
-  "family.changedTeen": "{parent} changed your family settings. Settings → Family shows them.", // en
-  "family.inGroup_one": "{teen} is now in a group of {count} person", // en
-  "family.inGroup_other": "{teen} is now in a group of {count} people", // en
-  "family.inGroupTeen_one": "{parent} was told you’re now in a group of {count} person", // en
-  "family.inGroupTeen_other": "{parent} was told you’re now in a group of {count} people", // en
-  "family.leftGroup_one": "{teen} left a group of {count} person", // en
-  "family.leftGroup_other": "{teen} left a group of {count} people", // en
-  "family.leftGroupTeen_one": "{parent} was told you left a group of {count} person", // en
-  "family.leftGroupTeen_other": "{parent} was told you left a group of {count} people", // en
-  "family.removedGroup_one": "{teen} was removed from a group of {count} person", // en
-  "family.removedGroup_other": "{teen} was removed from a group of {count} people", // en
-  "family.removedGroupTeen_one": "{parent} was told you were removed from a group of {count} person", // en
-  "family.removedGroupTeen_other": "{parent} was told you were removed from a group of {count} people", // en
-  "family.groupSize": "A group {teen} is in has reached {size} people", // en
-  "family.groupSizeTeen": "{parent} was told a group you’re in has reached {size} people", // en
-  "family.request": "{teen} got a message request", // en
-  "family.requestTeen": "{parent} was told you got a message request", // en
-  "family.askMessage": "Someone new wants to message {teen}. Open Settings → Family to say yes or no.", // en
-  "family.askMessageTeen": "Someone new wants to message you. {parent} was asked to say yes or no first.", // en
-  "family.askGroup_one": "Someone wants to add {teen} to a group of {count} person. Open Settings → Family to say yes or no.", // en
-  "family.askGroup_other": "Someone wants to add {teen} to a group of {count} people. Open Settings → Family to say yes or no.", // en
-  "family.askGroupTeen_one": "Someone wants to add you to a group of {count} person. {parent} was asked to say yes or no first.", // en
-  "family.askGroupTeen_other": "Someone wants to add you to a group of {count} people. {parent} was asked to say yes or no first.", // en
-  "family.allowedMessage": "You said yes to a message request for {teen}. It’s theirs to accept or not.", // en
-  "family.allowedMessageTeen": "{parent} said yes to a message request. It’s in your message requests, for you to accept or not.", // en
-  "family.declinedMessage": "You said no to a message request for {teen}", // en
-  "family.declinedMessageTeen": "{parent} said no to a message request for you", // en
-  "family.allowedGroup": "You said yes to adding {teen} to a group", // en
-  "family.allowedGroupTeen": "{parent} said yes to adding you to a group", // en
-  "family.declinedGroup": "You said no to adding {teen} to a group", // en
-  "family.declinedGroupTeen": "{parent} said no to adding you to a group", // en
-  "family.endAsked": "{teen} asked to end supervision. It ends in 7 days, or now if you agree in Settings → Family.", // en
-  "family.endAskedTeen": "You asked to end supervision, and {parent} was told. It ends in 7 days, or sooner if they agree.", // en
-  "family.endKept": "{teen} chose to keep supervision", // en
-  "family.endKeptTeen": "You chose to keep supervision, and {parent} was told", // en
-  "family.ended": "Supervision of {teen}’s account has ended. Their settings are theirs to change again.", // en
-  "family.endedTeen": "Supervision by {parent} has ended. Your settings are yours to change again.", // en
+  "family.started": "Επιβλέπετε πλέον τον λογαριασμό του/της {teen}. Οι ειδοποιήσεις για αυτόν έρχονται εδώ. Δεν μπορείτε να δείτε τα μηνύματά του/της.",
+  "family.startedTeen": "Ο/Η {parent} επιβλέπει πλέον τον λογαριασμό σας. Δεν μπορεί να διαβάσει τα μηνύματά σας ούτε να δει με ποιους μιλάτε. Στις Ρυθμίσεις → Οικογένεια βλέπετε ακριβώς τι μπορεί να δει.",
+  "family.changed": "Αλλάξατε τις ρυθμίσεις οικογένειας του/της {teen}",
+  "family.changedTeen": "Ο/Η {parent} άλλαξε τις ρυθμίσεις οικογένειάς σας. Θα τις δείτε στις Ρυθμίσεις → Οικογένεια.",
+  "family.inGroup_one": "Ο/Η {teen} είναι τώρα σε μια ομάδα με {count} άτομο",
+  "family.inGroup_other": "Ο/Η {teen} είναι τώρα σε μια ομάδα με {count} άτομα",
+  "family.inGroupTeen_one": "Ο/Η {parent} ενημερώθηκε ότι είστε τώρα σε μια ομάδα με {count} άτομο",
+  "family.inGroupTeen_other": "Ο/Η {parent} ενημερώθηκε ότι είστε τώρα σε μια ομάδα με {count} άτομα",
+  "family.leftGroup_one": "Ο/Η {teen} αποχώρησε από μια ομάδα με {count} άτομο",
+  "family.leftGroup_other": "Ο/Η {teen} αποχώρησε από μια ομάδα με {count} άτομα",
+  "family.leftGroupTeen_one": "Ο/Η {parent} ενημερώθηκε ότι αποχωρήσατε από μια ομάδα με {count} άτομο",
+  "family.leftGroupTeen_other": "Ο/Η {parent} ενημερώθηκε ότι αποχωρήσατε από μια ομάδα με {count} άτομα",
+  "family.removedGroup_one": "Ο/Η {teen} αφαιρέθηκε από μια ομάδα με {count} άτομο",
+  "family.removedGroup_other": "Ο/Η {teen} αφαιρέθηκε από μια ομάδα με {count} άτομα",
+  "family.removedGroupTeen_one": "Ο/Η {parent} ενημερώθηκε ότι αφαιρεθήκατε από μια ομάδα με {count} άτομο",
+  "family.removedGroupTeen_other": "Ο/Η {parent} ενημερώθηκε ότι αφαιρεθήκατε από μια ομάδα με {count} άτομα",
+  "family.groupSize": "Μια ομάδα στην οποία συμμετέχει ο/η {teen} έφτασε τα {size} άτομα",
+  "family.groupSizeTeen": "Ο/Η {parent} ενημερώθηκε ότι μια ομάδα στην οποία συμμετέχετε έφτασε τα {size} άτομα",
+  "family.request": "Ο/Η {teen} έλαβε αίτημα μηνύματος",
+  "family.requestTeen": "Ο/Η {parent} ενημερώθηκε ότι λάβατε αίτημα μηνύματος",
+  "family.askMessage": "Κάποιος νέος θέλει να στείλει μήνυμα στον/στην {teen}. Ανοίξτε Ρυθμίσεις → Οικογένεια για να απαντήσετε ναι ή όχι.",
+  "family.askMessageTeen": "Κάποιος νέος θέλει να σας στείλει μήνυμα. Ο/Η {parent} καλείται πρώτα να απαντήσει ναι ή όχι.",
+  "family.askGroup_one": "Κάποιος θέλει να προσθέσει τον/την {teen} σε μια ομάδα με {count} άτομο. Ανοίξτε Ρυθμίσεις → Οικογένεια για να απαντήσετε ναι ή όχι.",
+  "family.askGroup_other": "Κάποιος θέλει να προσθέσει τον/την {teen} σε μια ομάδα με {count} άτομα. Ανοίξτε Ρυθμίσεις → Οικογένεια για να απαντήσετε ναι ή όχι.",
+  "family.askGroupTeen_one": "Κάποιος θέλει να σας προσθέσει σε μια ομάδα με {count} άτομο. Ο/Η {parent} καλείται πρώτα να απαντήσει ναι ή όχι.",
+  "family.askGroupTeen_other": "Κάποιος θέλει να σας προσθέσει σε μια ομάδα με {count} άτομα. Ο/Η {parent} καλείται πρώτα να απαντήσει ναι ή όχι.",
+  "family.allowedMessage": "Απαντήσατε ναι σε ένα αίτημα μηνύματος για τον/την {teen}. Εκείνος/η αποφασίζει αν θα το αποδεχτεί.",
+  "family.allowedMessageTeen": "Ο/Η {parent} απάντησε ναι σε ένα αίτημα μηνύματος. Βρίσκεται στα αιτήματα μηνυμάτων σας και εσείς αποφασίζετε αν θα το αποδεχτείτε.",
+  "family.declinedMessage": "Απαντήσατε όχι σε ένα αίτημα μηνύματος για τον/την {teen}",
+  "family.declinedMessageTeen": "Ο/Η {parent} απάντησε όχι σε ένα αίτημα μηνύματος για εσάς",
+  "family.allowedGroup": "Απαντήσατε ναι στην προσθήκη του/της {teen} σε μια ομάδα",
+  "family.allowedGroupTeen": "Ο/Η {parent} απάντησε ναι στην προσθήκη σας σε μια ομάδα",
+  "family.declinedGroup": "Απαντήσατε όχι στην προσθήκη του/της {teen} σε μια ομάδα",
+  "family.declinedGroupTeen": "Ο/Η {parent} απάντησε όχι στην προσθήκη σας σε μια ομάδα",
+  "family.endAsked": "Ο/Η {teen} ζήτησε να τερματιστεί η επίβλεψη. Τερματίζεται σε 7 ημέρες ή αμέσως, αν συμφωνήσετε από τις Ρυθμίσεις → Οικογένεια.",
+  "family.endAskedTeen": "Ζητήσατε να τερματιστεί η επίβλεψη και ο/η {parent} ενημερώθηκε. Τερματίζεται σε 7 ημέρες ή νωρίτερα, αν συμφωνήσει.",
+  "family.endKept": "Ο/Η {teen} επέλεξε να διατηρηθεί η επίβλεψη",
+  "family.endKeptTeen": "Επιλέξατε να διατηρηθεί η επίβλεψη και ο/η {parent} ενημερώθηκε",
+  "family.ended": "Η επίβλεψη του λογαριασμού του/της {teen} τερματίστηκε. Οι ρυθμίσεις του/της είναι πάλι δικές του/της να τις αλλάζει.",
+  "family.endedTeen": "Η επίβλεψη από τον/την {parent} τερματίστηκε. Οι ρυθμίσεις σας είναι πάλι δικές σας να τις αλλάζετε.",
 };

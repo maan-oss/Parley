@@ -159,24 +159,24 @@ export const ha: Translation<typeof en> = {
   "event.remind.formHint": "Duk wanda ya amsa Zan je za a tunatar da shi a lokacin. Kowa zai iya canja nasa.",
   "event.withGuests_one": "{name} +{count}", // en
   "event.withGuests_other": "{name} +{count}", // en
-  "event.repeat.weekly": "Every week", // en
-  "event.repeat.monthly": "Every month", // en
-  "event.repeat.none": "Doesn’t repeat", // en
-  "event.repeat.label": "Repeats", // en
-  "event.theirTime": "{time} in {place}, {name}’s time", // en
-  "event.yourZoneTime": "{time} in {place}, where you made it", // en
-  "event.guests_one": "Bringing {count} guest", // en
-  "event.guests_other": "Bringing {count} guests", // en
-  "event.guestLess": "One guest fewer", // en
-  "event.guestMore": "One more guest", // en
-  "event.joinCall": "Join call", // en
-  "event.details": "What’s it about? (optional)", // en
-  "event.ends": "Ends", // en
-  "event.endsBefore": "It has to end after it starts.", // en
-  "event.allowGuests": "Guests can bring someone", // en
-  "event.callLink": "Add a call link", // en
-  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
-  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.repeat.weekly": "Kowane mako",
+  "event.repeat.monthly": "Kowane wata",
+  "event.repeat.none": "Ba ya maimaituwa",
+  "event.repeat.label": "Yana maimaituwa",
+  "event.theirTime": "{time} a {place}, lokacin {name}",
+  "event.yourZoneTime": "{time} a {place}, inda kuka ƙirƙira shi",
+  "event.guests_one": "Yana zuwa da baƙo {count}",
+  "event.guests_other": "Yana zuwa da baƙi {count}",
+  "event.guestLess": "Baƙo ɗaya ƙasa",
+  "event.guestMore": "Ƙarin baƙo ɗaya",
+  "event.joinCall": "Shiga kira",
+  "event.details": "Menene game da shi? (ba dole ba ne)",
+  "event.ends": "Ƙarewa",
+  "event.endsBefore": "Dole ne ya ƙare bayan ya fara.",
+  "event.allowGuests": "Baƙi za su iya zuwa da wani",
+  "event.callLink": "Ƙara hanyar haɗin kira",
+  "event.callLinkNote": "Mutane za su iya shiga kiran bidiyo na Parley don taron, daga cikin taron.",
+  "event.callLinkFailed": "Ba a iya ƙirƙirar hanyar haɗin kiran ba. Ba a aika taron ba.",
   "event.calendar.action": "Ƙara a kalanda",
   "event.calendar.title": "Ƙara a kalanda",
   "event.calendar.google": "Google Calendar", // en
@@ -222,6 +222,21 @@ export const ha: Translation<typeof en> = {
   "voice.pause": "Dakatar da saƙon murya",
   "voice.yours": "Saƙon muryarku",
   "voice.transcript": "Rubutu",
+  "voice.transcribe": "Juya zuwa rubutu",
+  "voice.transcriptHere": "Rubutu, da aka rubuta a wannan na'ura",
+  "voice.transcribing": "Ana rubutawa…",
+  "voice.transcribingPercent": "Ana rubutawa… {percent}",
+  "voice.gettingReady": "Ana shirya {language} a wannan na'ura…",
+  "voice.gettingReadyPhone": "Ana shirya {language} a wannan wayar…",
+  "voice.readyLater": "Ana sauke {language} a wannan wayar. Ku sake gwadawa nan da ɗan lokaci.",
+  "voice.cantPhone": "Wannan wayar ba za ta iya rubuta saƙonnin murya ba tukuna",
+  "voice.cantBrowser": "Wannan burauzar ba za ta iya rubuta saƙonnin murya ba tukuna",
+  "voice.cantLanguage": "Wannan na'ura ba za ta iya rubuta {language} ba tukuna",
+  "voice.cantLanguagePhone": "Wannan wayar ba za ta iya rubuta {language} ba tukuna",
+  "voice.noWords": "Ba a ji kalmomi a cikin wannan saƙon muryar ba.",
+  "voice.tooLong": "Wannan saƙon muryar ya yi tsayi da yawa don a rubuta shi a wannan wayar.",
+  "voice.needsMicrophone": "Android tana barin Parley ta rubuta saƙonnin murya ne kawai da izinin makirifo.",
+  "voice.transcribeFailed": "Ba a iya rubuta wannan saƙon muryar ba. Ku sake gwadawa nan da ɗan lokaci.",
   "voice.theirs": "Saƙon murya",
   "voice.record": "Yi rikodin saƙon murya",
   "voice.recording": "Ana rikodi…",
@@ -261,6 +276,8 @@ export const ha: Translation<typeof en> = {
   "videoNote.theirs": "Saƙon bidiyo",
   "mention.message": "Aika saƙo ga {name}",
   "mention.everyone": "Kowa a wannan rukuni",
+  "mention.tag_one": "Ambaci · mutum {count}",
+  "mention.tag_other": "Ambaci · mutane {count}",
   "mention.list": "Ambaci wani",
   "composer.placeholder": "Saƙo",
   "composer.editPlaceholder": "Gyara saƙo",
@@ -464,6 +481,8 @@ export const ha: Translation<typeof en> = {
   "forward.manyNote": "An tura sau da yawa. Don rage jita-jita, ana iya tura shi zuwa hira ɗaya a lokaci guda.",
   "forward.limitChats": "Kuna iya tura har zuwa hirarraki {count} a lokaci guda",
   "forward.limitGroups": "Ana iya tura saƙon da aka tura zuwa rukuni ɗaya a lokaci guda",
+  "forward.viralOff": "A cikin wannan rukuni, masu gudanarwa ne kawai za su iya raba saƙonnin da aka tura sau da yawa",
+  "forward.viralOffShort": "Masu gudanarwa ne kawai za su iya raba wannan a nan",
   "forward.noMatch": "Babu hirar da ta dace da “{query}”",
   "forward.noChats": "Babu hirarrakin da za a tura zuwa gare su tukuna",
   "forward.doneChats_one": "An tura zuwa hira {count}",
@@ -572,7 +591,7 @@ export const ha: Translation<typeof en> = {
   "pay.form.total": "Jimla",
   "pay.form.amount": "Adadi",
   "pay.form.limit": "Har {max} a kowane biyan kuɗi",
-  "pay.form.each_one": "{each} from {count} person", // en
+  "pay.form.each_one": "{each} kowannensu daga mutum {count}",
   "pay.form.each_other": "{each} kowannensu daga mutane {count}",
   "pay.form.eachWithYou_one": "{each} kowannensu, an raba tsakanin mutane {count} har da ku",
   "pay.form.eachWithYou_other": "{each} kowannensu, an raba tsakanin mutane {count} har da ku",
@@ -629,7 +648,7 @@ export const ha: Translation<typeof en> = {
   "wallpaper.reeds": "Ciyawar ruwa",
   "wallpaper.wheat": "Alkama",
   "wallpaper.dots": "Dige-dige",
-  "wallpaper.grid": "Grid", // en
+  "wallpaper.grid": "Murabba'ai",
   "wallpaper.waves": "Raƙuman ruwa",
   "wallpaper.rings": "Zobba",
   "wallpaper.circles": "Da'ira",
@@ -649,7 +668,7 @@ export const ha: Translation<typeof en> = {
   "wallpaper.arches": "Baka",
   "wallpaper.bands": "Ratsi",
   "wallpaper.blocks": "Tubali",
-  "wallpaper.orbit": "Orbit", // en
+  "wallpaper.orbit": "Zagaye",
   "wallpaper.cat.art": "Zane-zane",
   "wallpaper.leaves": "Ganye",
   "wallpaper.sleepyOtter": "Otter mai bacci",
@@ -692,7 +711,7 @@ export const ha: Translation<typeof en> = {
   "wallpaper.custom.brightness": "Haske",
   "wallpaper.custom.swatch": "Launi {n}",
   "wallpaper.live": "Masu motsi",
-  "wallpaper.aurora": "Aurora", // en
+  "wallpaper.aurora": "Hasken Arewa",
   "wallpaper.tide": "Kwararar ruwa",
   "wallpaper.glow": "Sheƙi",
   "wallpaper.select": "Zaɓa",
@@ -707,7 +726,24 @@ export const ha: Translation<typeof en> = {
   "pdf.share": "Raba",
   "pdf.zoomIn": "Kusantar da",
   "pdf.zoomOut": "Nesantar da",
+  "pdf.copyText": "Kwafi rubutu",
+  "pdf.textCopied": "An kwafa rubutun",
+  "pdf.copyFailed": "Ba a iya kwafar rubutun ba",
   "pdf.label": "{name}, PDF", // en
+  "pdf.find.open": "Bincika a cikin takarda",
+  "pdf.find.label": "Bincika a cikin takarda",
+  "pdf.find.placeholder": "Bincika a cikin takarda",
+  "pdf.find.close": "Rufe bincike",
+  "pdf.find.next": "Sakamako na gaba",
+  "pdf.find.previous": "Sakamakon da ya gabata",
+  "pdf.find.count": "{n} daga {count}",
+  "pdf.find.countMore": "{n} daga {count}+",
+  "pdf.find.none": "Babu sakamako",
+  "pdf.find.searching": "Ana bincike…",
+  "pdf.pages.show": "Shafuka",
+  "pdf.pages.page": "Shafi {n}",
+  "pdf.pages.hits_one": "Shafi {n}, sakamako {count}",
+  "pdf.pages.hits_other": "Shafi {n}, sakamako {count}",
   "doc.viewerLabel": "{name}", // en
   "doc.noPreview": "Parley ba za ta iya nuna irin wannan fayil ɗin ba. Ku buɗe shi a wata manhaja, ko ku ajiye shi.",
   "doc.openElsewhere": "Buɗe a wata manhaja",
@@ -715,8 +751,17 @@ export const ha: Translation<typeof en> = {
   "doc.cutShort": "Ana nuna farkon doguwar fayil. Ku ajiye shi don ganin duka.",
   "pinSheet.always": "Har sai na cire manne",
   "pinned.noEnd": "Har sai wani ya cire manne",
-  "pinNotice": "{name} pinned a message", // en
-  "pinNoticeYou": "You pinned a message", // en
+  "linkCheck.title": "Ku duba wannan hanyar haɗi tukuna",
+  "linkCheck.lookalike": "Tana amfani da sunan {brand}, amma tana zuwa {host}, wanda ba shafin yanar gizo na {brand} ba ne. Hanyoyin haɗi na zamba sukan aro sunan banki ko na manhaja.",
+  "linkCheck.letters": "Adireshinta yana amfani da haruffa daga wani harafi daban waɗanda suke kama da namu. Dabara ce ta gama gari don a yi kama da shafin da kuka sani.",
+  "linkCheck.number": "Tana zuwa lamba kawai maimakon sunan shafi, abin da bankuna da shaguna na gaske ba sa amfani da shi.",
+  "linkCheck.short": "Hanyar haɗi ce da aka taƙaita, don haka ba za ku iya ganin inda take zuwa ba sai ta buɗe.",
+  "linkCheck.app": "Tana sauke fayil ɗin manhaja. Manhajar da ta zo daga saƙo na iya mamaye wayarku.",
+  "linkCheck.note": "Parley tana duba hanyoyin haɗi a wayarku. Babu wani abu game da wannan hanyar haɗin da aka aika wani wuri.",
+  "linkCheck.open": "Buɗe duk da haka",
+  "linkCheck.cancel": "Kada a buɗe",
+  "pinNotice": "{name} ya manna saƙo",
+  "pinNoticeYou": "Kun manna saƙo",
   "poll.ends": "Zaɓe zai rufe",
   "poll.end.never": "Ba zai rufe ba",
   "poll.end.hour": "Cikin awa 1",
@@ -725,84 +770,39 @@ export const ha: Translation<typeof en> = {
   "poll.end.week": "Cikin kwanaki 7",
   "poll.endsAt": "{choice} · Yana rufewa {when}",
   "poll.closed": "An rufe zaɓe",
-  "poll.closes": "Closes {when}", // en
-  "poll.quiz": "Quiz", // en
-  "poll.hiddenVoters": "Votes are anonymous", // en
-  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
-  "poll.viewResults": "View results", // en
-  "poll.addedBy": "added by {name}", // en
-  "poll.addYours": "Your option", // en
-  "poll.optionExists": "That option is already in the poll", // en
-  "poll.why": "Why:", // en
-  "poll.answerToSee": "Answer to see the results", // en
-  "poll.rightAnswer": "Right answer", // en
-  "poll.quizMode": "Quiz", // en
-  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
-  "poll.pickRight": "Mark {option} as the right answer", // en
-  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
-  "poll.explain": "Why it’s right (optional)", // en
-  "poll.hideVoters": "Hide who voted", // en
-  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
-  "poll.letAdd": "Let people add options", // en
+  "poll.closes": "Zai rufe {when}",
+  "poll.quiz": "Gwaji",
+  "poll.hiddenVoters": "Ƙuri'u ba a bayyana masu yinsu ba",
+  "poll.hiddenNote": "Wannan zaɓen ba ya nuna wanda ya kaɗa ƙuri'a, ko da ga wanda ya ƙirƙire shi.",
+  "poll.viewResults": "Duba sakamako",
+  "poll.addedBy": "{name} ne ya ƙara",
+  "poll.addYours": "Zaɓinku",
+  "poll.optionExists": "Wannan zaɓin yana nan a cikin zaɓen tuni",
+  "poll.why": "Dalili:",
+  "poll.answerToSee": "Amsa don ganin sakamako",
+  "poll.rightAnswer": "Amsar da ta dace",
+  "poll.quizMode": "Gwaji",
+  "poll.quizModeNote": "Ku zaɓi amsar da ta dace. Mutane suna ganinta da zarar sun amsa, kuma ba za su iya canza amsarsu ba.",
+  "poll.pickRight": "Yi alamar {option} a matsayin amsar da ta dace",
+  "poll.pickRightFirst": "Taɓa da'irar da ke kusa da amsar da ta dace",
+  "poll.explain": "Dalilin da ya sa ta dace (ba dole ba ne)",
+  "poll.hideVoters": "Ɓoye wanda ya kaɗa ƙuri'a",
+  "poll.hideVotersNote": "Kowa yana ganin mutane nawa ne suka zaɓi kowane zaɓi, amma ba su wane ba.",
+  "poll.letAdd": "Bari mutane su ƙara zaɓuɓɓuka",
   "keyChanged": "Lambar tsaron {name} ta canja. Taɓa don duba ta.",
-  "pdf.copyText": "Copy text", // en
-  "pdf.textCopied": "Text copied", // en
-  "pdf.copyFailed": "Couldn’t copy the text", // en
-  "pdf.find.open": "Find in document", // en
-  "pdf.find.label": "Find in document", // en
-  "pdf.find.placeholder": "Find in document", // en
-  "pdf.find.close": "Close find", // en
-  "pdf.find.next": "Next match", // en
-  "pdf.find.previous": "Previous match", // en
-  "pdf.find.count": "{n} of {count}", // en
-  "pdf.find.countMore": "{n} of {count}+", // en
-  "pdf.find.none": "No matches", // en
-  "pdf.find.searching": "Searching…", // en
-  "pdf.pages.show": "Pages", // en
-  "pdf.pages.page": "Page {n}", // en
-  "pdf.pages.hits_one": "Page {n}, {count} match", // en
-  "pdf.pages.hits_other": "Page {n}, {count} matches", // en
-  "linkCheck.title": "Check this link first", // en
-  "linkCheck.lookalike": "It uses {brand}’s name, but it goes to {host}, which isn’t a {brand} website. Scam links often borrow a bank’s or an app’s name.", // en
-  "linkCheck.letters": "Its address uses letters from another alphabet that look like ours. It’s a common trick to pass for a website you know.", // en
-  "linkCheck.number": "It goes to a bare number instead of a website’s name, which real banks and shops don’t use.", // en
-  "linkCheck.short": "It’s a shortened link, so you can’t see where it goes until it opens.", // en
-  "linkCheck.app": "It downloads an app file. An app from a message can take over your phone.", // en
-  "linkCheck.note": "Parley checks links on your phone. Nothing about this link was sent anywhere.", // en
-  "linkCheck.open": "Open anyway", // en
-  "linkCheck.cancel": "Don’t open", // en
-  "mention.tag_one": "Tag · {count} person", // en
-  "mention.tag_other": "Tag · {count} people", // en
-  "voice.transcribe": "Transcribe", // en
-  "voice.transcriptHere": "Transcript, written down on this device", // en
-  "voice.transcribing": "Writing it down…", // en
-  "voice.transcribingPercent": "Writing it down… {percent}", // en
-  "voice.gettingReady": "Getting {language} ready on this device…", // en
-  "voice.gettingReadyPhone": "Getting {language} ready on this phone…", // en
-  "voice.readyLater": "{language} is downloading to this phone. Try again in a little while.", // en
-  "voice.cantPhone": "This phone can’t write down voice messages yet", // en
-  "voice.cantBrowser": "This browser can’t write down voice messages yet", // en
-  "voice.cantLanguage": "This device can’t write down {language} yet", // en
-  "voice.cantLanguagePhone": "This phone can’t write down {language} yet", // en
-  "voice.noWords": "No words were heard in this voice message.", // en
-  "voice.tooLong": "This voice message is too long to write down on this phone.", // en
-  "voice.needsMicrophone": "Android lets Parley write down voice messages only with the microphone permission.", // en
-  "voice.transcribeFailed": "This voice message couldn’t be written down. Try again in a moment.", // en
-  "forward.viralOff": "In this group, only admins can share messages forwarded many times", // en
-  "forward.viralOffShort": "Only admins can share this here", // en
-  "preview.product": "Item", // en
-  "preview.productNamed": "Item · {name}", // en
+  "preview.product": "Kaya",
+  "preview.productNamed": "Kaya · {name}",
   "business.headerLine": "{category} · {seen}", // en
-  "business.greetingNote": "From {name}’s business profile, shown by your app. It isn’t a message, so nothing in your chat changes.", // en
-  "business.awayTitle": "{name} is away", // en
-  "business.awayHide": "Hide", // en
-  "business.asking": "Asking about", // en
-  "business.product.view": "View", // en
-  "business.quick.list": "Quick replies", // en
-  "business.quick.manage": "Manage", // en
-  "business.attach": "Catalogue", // en
-  "business.sendTitle": "Send an item", // en
-  "business.sendEmpty": "Your catalogue is empty. Add items in Settings, under Business tools.", // en
-  "business.sendOpen": "Open Business tools", // en
-  "business.sendFailed": "Your catalogue didn’t load. Try again.", // en
+  "business.greetingNote": "Daga bayanin kasuwancin {name}, wanda manhajarku ke nunawa. Ba saƙo ba ne, don haka babu abin da ya canza a hirarku.",
+  "business.awayTitle": "{name} ba ya nan",
+  "business.awayHide": "Ɓoye",
+  "business.asking": "Yana tambaya game da",
+  "business.product.view": "Duba",
+  "business.quick.list": "Amsoshi masu sauri",
+  "business.quick.manage": "Sarrafa",
+  "business.attach": "Kataloji",
+  "business.sendTitle": "Aika kaya",
+  "business.sendEmpty": "Kataloji ɗinku fanko ne. Ku ƙara kaya a Saituna, ƙarƙashin Kayan aikin kasuwanci.",
+  "business.sendOpen": "Buɗe Kayan aikin kasuwanci",
+  "business.sendFailed": "Ba a loda kataloji ɗinku ba. Ku sake gwadawa.",
 };

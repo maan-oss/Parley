@@ -46,10 +46,10 @@ export const af: Translation<typeof en> = {
   "voiceChat.ended": "Stemklets het geëindig",
   "voiceChat.joined_one": "{count} het aangesluit",
   "voiceChat.joined_other": "{count} het aangesluit",
+  "voiceChat.raiseHand": "Steek hand op",
+  "voiceChat.lowerHand": "Laat hand sak",
+  "voiceChat.handUp": "Hand opgesteek",
+  "voiceChat.react": "Reageer",
+  "voiceChat.reactWith": "Reageer met {emoji}",
   "voiceChat.noMic": "Parley het u mikrofoon nodig om by die stemklets aan te sluit.",
-  "voiceChat.raiseHand": "Raise hand", // en
-  "voiceChat.lowerHand": "Lower hand", // en
-  "voiceChat.handUp": "Hand raised", // en
-  "voiceChat.react": "React", // en
-  "voiceChat.reactWith": "React with {emoji}", // en
 };

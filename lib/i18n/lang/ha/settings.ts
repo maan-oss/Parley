@@ -133,7 +133,7 @@ export const ha: Translation<typeof en> = {
   "chatBackup.turnedOff": "Ajiyar hirarraki a kashe take. An goge ajiyarku.",
   "chatBackup.protectTitle": "Kare ajiyarku",
   "chatBackup.protectBody": "Ku zaɓi abin da zai buɗe ajiyarku. Parley ba za ta iya buɗe ta ba, ko ta sake saita muku shi.",
-  "chatBackup.passkeyOption": "Passkey", // en
+  "chatBackup.passkeyOption": "Maɓallin shiga",
   "chatBackup.passkeyOptionSub": "Yatsanku, fuskarku ko makullin allo. Ya fi dacewa lokacin da passkey ɗinku ke bin ku zuwa sabuwar waya.",
   "chatBackup.passkeyNo": "Wannan burauza ba ta iya kulle ajiya da passkey ba.",
   "chatBackup.keyOption": "Makullin dawowa mai lambobi 64",
@@ -416,6 +416,10 @@ export const ha: Translation<typeof en> = {
   "chats.voiceTranscriptsOn": "Saƙonnin murya suna samun sigar rubutu, wadda ake aikawa tare da su.",
   "chats.voiceTranscriptsOff": "Ana aika saƙonnin murya ba tare da sigar rubutu ba.",
   "chats.voiceTranscriptsNote": "Chrome da Edge suna aika sautin zuwa sabis ɗinsu na magana. Sauran burauzoci ba sa aika rubutu.",
+  "chats.voiceTranscriptsNoteLocal": "Ana rubuta saƙonnin muryarku a wannan na'ura. Rikodin ba ya barinta.",
+  "chats.voiceTranscriptsNoteSoon": "Wannan burauzar tana iya rubuta {language} a wannan na'ura bayan ta sauke shi, wanda zai fara da saƙon muryarku na gaba. Har sai lokacin, sabis ɗin maganarta yana jin kowane rikodi: Chrome yana aika shi zuwa Google, Edge kuma zuwa Microsoft.",
+  "chats.voiceTranscriptsNoteService": "Don rubuta saƙon murya, sabis ɗin maganar wannan burauzar yana jin rikodin: Chrome yana aika shi zuwa Google, Edge kuma zuwa Microsoft.",
+  "chats.voiceTranscriptsNoteNone": "Wannan burauzar ba za ta iya rubuta saƙonnin murya ba, don haka ana aika su ba tare da kalmomi ba.",
   "chats.linkPreviewsNote": "Sabar Parley tana ɗauko kowace hanyar haɗi sau ɗaya don yin katinta.",
   "chats.history": "Tarihi",
   "chats.clearAll": "Share dukkan hirarraki",
@@ -644,6 +648,30 @@ export const ha: Translation<typeof en> = {
   "autoDownload.documentsSub": "Ana ajiye su a wannan na'urar, don haka suna buɗewa nan take",
   "autoDownload.note": "Kafofin watsa labarai naku suna nunawa kullum. Kwamfutoci kullum ana ƙidaya su a matsayin Wi-Fi.",
   "autoDownload.sheetNote": "Abin da aka yi wa alama yana saukewa da kansa a wannan hanyar sadarwa. Duk sauran suna jiran taɓawa.",
+  "autoDownload.roaming": "Lokacin roaming",
+  "autoDownload.roamingNote": "Abin da aka yi wa alama yana sauka da kansa yayin da wayarku ke roaming. Duk wani abu daban yana jira a taɓa shi.",
+  "autoDownload.roamingUnknown": "Abin da aka yi wa alama yana sauka da kansa yayin da wayarku ke roaming. Wannan na'ura ba za ta iya sanin lokacin da take roaming ba, don haka a kan data ta waya tana bin jerin data ta waya. Manhajar Android za ta iya sani.",
+  "autoDownload.strangers": "Daga mutanen da ba abokan hulɗarku ba",
+  "autoDownload.strangersOn": "Sai lokacin da kuka taɓa kawai",
+  "autoDownload.strangersOff": "Kamar yadda jerin da ke sama suka faɗa",
+  "autoDownload.strangersSwitch": "Sai lokacin da kuka taɓa kawai, daga mutanen da ba abokan hulɗarku ba",
+  "cleanup.title": "Cire tsofaffin kafofin watsa labarai daga wannan na'ura",
+  "cleanup.off": "A kashe",
+  "cleanup.30d": "Bayan kwanaki 30",
+  "cleanup.90d": "Bayan kwanaki 90",
+  "cleanup.1y": "Bayan shekara 1",
+  "cleanup.offSub": "Kafofin watsa labarai suna nan a wannan na'ura har sai kun goge su",
+  "cleanup.30dSub": "Ga waya da ba ta da isasshen wuri",
+  "cleanup.90dSub": "Yana ajiye kusan watanni uku na ƙarshe",
+  "cleanup.1ySub": "Yana ajiye kusan shekarar da ta gabata",
+  "cleanup.note": "Kafofin watsa labarai da wannan na'ura ta ajiye fiye da haka ana cire su idan Parley ta buɗe da kuma sau ɗaya a rana. Saƙonnin da aka yi wa tauraro, fayilolinku da aka ajiye da hotunan jigon hira suna nan. Kwafin da ke wannan na'ura kawai ake cirewa: saƙon yana nan, kuma kafar tana sake sauka idan kun buɗe shi.",
+  "cleanup.pending": "Yana gudana idan Parley ta buɗe, sannan sau ɗaya a rana.",
+  "cleanup.last_one": "Gudanarwa ta ƙarshe {when}: an cire fayil {count}, an sami sarari {size}.",
+  "cleanup.last_other": "Gudanarwa ta ƙarshe {when}: an cire fayiloli {count}, an sami sarari {size}.",
+  "cleanup.lastNone": "Gudanarwa ta ƙarshe {when}: babu abin da ya isa tsufa a cire.",
+  "cleanup.done_one": "An cire tsohon fayil {count} daga wannan na'ura, an sami sarari {size}",
+  "cleanup.done_other": "An cire tsofaffin fayiloli {count} daga wannan na'ura, an sami sarari {size}",
+  "cleanup.doneNone": "Babu abin da ke wannan na'ura da ya isa tsufa a cire tukuna",
   "quality.title": "Ingancin lodin kafofin watsa labarai",
   "quality.row": "Hotuna da bidiyo",
   "quality.standard": "Ingancin yau da kullum",
@@ -688,11 +716,45 @@ export const ha: Translation<typeof en> = {
   "manage.chatEmpty": "Babu wani abu daga wannan hira a wannan na'urar",
   "manage.back": "Koma zuwa Sarrafa wurin ajiya",
   "manage.file": "Fayil",
+  "manage.legendPhotos": "Hotuna",
+  "manage.legendVideos": "Bidiyo",
+  "manage.legendAudio": "Sauti",
+  "manage.legendDocuments": "Takardu",
+  "manage.legendOtherMedia": "Sauran kafofin watsa labarai",
+  "manage.kindValue": "{kind} {size}", // en
+  "manage.barKinds": "Wurin ajiya da wannan burauzar ke ba Parley. Kafofin watsa labarai: {kinds}. Sauran bayanai: {other}. Sauran wuri: {free}.",
+  "manage.biggest": "Manyan fayiloli",
+  "manage.biggestSub": "Duk abin da ke wannan na'ura, mafi girma da farko, tare da hirarsa da ranarsa",
+  "manage.rowLabel": "{name}, {place}, {date}, {size}", // en
+  "manage.showMore_one": "Nuna ƙarin {count}",
+  "manage.showMore_other": "Nuna ƙarin {count}",
+  "manage.dupes": "Kwafi iri ɗaya",
+  "manage.dupesChecking": "Ana neman kwafi…",
+  "manage.dupesCheckingCount_one": "Ana kwatanta fayil {count}…",
+  "manage.dupesCheckingCount_other": "Ana kwatanta fayiloli {count}…",
+  "manage.dupesNone": "Ba a sami ko ɗaya ba",
+  "manage.dupesFound_one": "Ƙarin kwafi {count} · za a sami {size}",
+  "manage.dupesFound_other": "Ƙarin kwafi {count} · za a sami {size}",
+  "manage.dupesFree": "Za a sami {size}",
+  "manage.dupesSub_one": "Ƙarin kwafi {count} na fayil da aka ajiye a nan",
+  "manage.dupesSub_other": "Ƙarin kwafi {count} na fayiloli da aka ajiye a nan",
+  "manage.dupesAll": "Ajiye ɗaya na kowanne",
+  "manage.dupesAllBody": "Kwafi ɗaya na kowane fayil yana nan a wannan na'ura. Sauran suna tafiya: saƙonninsu suna nan, kuma suna sake sauka idan kun buɗe su.",
+  "manage.copies_one": "Kwafi {count} · {size}",
+  "manage.copies_other": "Kwafi {count} · {size} kowanne",
+  "manage.frees": "Yana samar da {size}",
+  "manage.keep": "Ajiye",
+  "manage.keepWhich": "Wane kwafi za a ajiye",
+  "manage.keepThis": "Ajiye wannan kwafin: {name}, {place}, {date}",
+  "manage.keepOne": "Ajiye ɗaya, goge sauran",
+  "manage.dupesEmptyTitle": "Babu kwafi iri ɗaya a wannan na'ura",
+  "manage.dupesEmptyText": "Idan an ajiye fayil ɗaya a nan sau biyu, an aika shi a hirarraki biyu ko an sake aika shi, yana bayyana a nan.",
+  "manage.dupesNote": "Ana gano kwafi ta abin da ke cikinsu, ba sunayensu ba, kuma tsakanin fayilolin da ke gaba ɗaya a wannan na'ura kawai. Kwafin da kuka goge yana nan a hirarrakinsu kuma yana sake sauka idan kun buɗe su.",
   "section.payments": "Biyan kuɗi",
   "home.paymentsSub": "UPI ID ɗinku don buƙatun biyan kuɗi",
   "payments.yourId": "UPI ID ɗinku",
   "payments.idLabel": "UPI ID", // en
-  "payments.idPlaceholder": "yourname@bank", // en
+  "payments.idPlaceholder": "sunanku@banki",
   "payments.idInvalid": "Ku shigar da UPI ID kamar name@bank.",
   "payments.nameLabel": "Sunan da ake nunawa masu biya",
   "payments.sealedNote": "An ɓoye shi ga na'urorinku kawai. Wasu suna ganinsa ne kawai a katunan biyan kuɗi da kuka aika musu.",
@@ -742,17 +804,21 @@ export const ha: Translation<typeof en> = {
   "security.notify": "Sanarwar tsaro",
   "appearance.themeAuto": "Ta atomatik",
   "appearance.themeNote": "Ta atomatik tana bin saitin haske ko duhu na wayarku.",
-  "appearance.schedule": "On a schedule", // en
-  "appearance.scheduleSub": "Dark from {from} to {to}", // en
-  "appearance.scheduleOff": "Follows your phone", // en
-  "appearance.darkHours": "Dark between", // en
-  "appearance.darkFrom": "From", // en
+  "appearance.schedule": "Bisa jadawali",
+  "appearance.scheduleSub": "Duhu daga {from} zuwa {to}",
+  "appearance.scheduleOff": "Yana bin wayarku",
+  "appearance.darkHours": "Duhu tsakanin",
+  "appearance.darkFrom": "Daga",
   "appearance.darkTo": "To", // en
-  "appearance.black": "Pure black", // en
-  "appearance.blackSub": "True black at night, easier on OLED screens", // en
+  "appearance.black": "Baƙi sosai",
+  "appearance.blackSub": "Baƙi na gaske da dare, ya fi sauƙi ga allon OLED",
   "security.notifyOn": "Ku sami sanarwa a sauran na'urorinku lokacin da aka shiga asusunku a wani sabon wuri.",
   "security.alertTitle": "Sabon shiga cikin asusunku",
   "security.alertBody": "{device}. Idan ba ku ba ne, ku fitar da shi a Saituna → Na'urorin da aka haɗa.",
+  "security.directoryTitle": "An lissafa maɓalli da ba ku sani ba a asusunku",
+  "security.directoryBody": "Kundin maɓallan Parley ya lissafa maɓalli na asusunku wanda ba ɗaya daga cikin na'urorinku ba. Ku duba Saituna → Na'urorin da aka haɗa kuma ku fita daga duk wanda ba ku gane ba.",
+  "security.directoryCheckTitle": "Ba a iya tabbatar da maɓallan asusunku ba",
+  "security.directoryCheckBody": "Kundin maɓallan Parley ya nuna wa wannan na'ura wani abu da bai dace ba. Ku kwatanta lambobin tsaro ido da ido kafin ku raba wani abu na sirri.",
   "strict.group": "Yanayin tsauri",
   "strict.title": "Yanayin tsauri",
   "strict.sub": "The tightest privacy and security, in one switch",
@@ -770,381 +836,315 @@ export const ha: Translation<typeof en> = {
   "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address",
   "strict.lineLinks": "No link previews, so no page is opened for a link",
   "strict.lineAlerts": "Sanarwar tsaro tana nan a kunne",
+  "strict.lineMedia": "Kafofin watsa labarai daga baƙi suna jira sai kun taɓa su",
   "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
   "strict.turnOn": "Kunna",
   "strict.turnedOn": "Yanayin tsauri yana kunne",
   "strict.turnedOff": "Yanayin tsauri a kashe yake. Saitunanku sun dawo yadda suke.",
-  "security.directoryTitle": "A key you don’t know is listed for your account", // en
-  "security.directoryBody": "Parley’s key directory lists a key for your account that isn’t one of your devices. Check Settings → Linked devices and sign out any you don’t recognise.", // en
-  "security.directoryCheckTitle": "Your account’s keys couldn’t be confirmed", // en
-  "security.directoryCheckBody": "Parley’s key directory showed this device something that doesn’t add up. Compare safety numbers in person before you share anything private.", // en
-  "section.family": "Family", // en
-  "home.familySub": "Supervise a teen’s account, or join a family", // en
-  "home.familySupervising": "Supervising {name}", // en
-  "home.familySupervisingMany_one": "Supervising {count} account", // en
-  "home.familySupervisingMany_other": "Supervising {count} accounts", // en
-  "home.familySupervisedBy": "Supervised by {name}", // en
-  "home.familyWaiting": "Waiting for {name} to confirm", // en
-  "family.alertTitle": "Family", // en
-  "family.intro.title": "Family supervision", // en
-  "family.intro.text": "A parent or carer can choose who reaches a teen on Parley. Messages stay end-to-end encrypted: nobody in the family can read them, and neither can Parley.", // en
-  "family.start.group": "Get started", // en
-  "family.start.supervise": "Supervise a teen’s account", // en
-  "family.start.superviseSub": "Show a code for your teen to enter on their phone", // en
-  "family.start.join": "Join a family", // en
-  "family.start.joinSub": "Enter the code from your parent or carer", // en
-  "family.sees.title": "What a parent sees", // en
-  "family.sees.groups": "When the teen joins or leaves a group, and how many people are in it", // en
-  "family.sees.size": "When a group the teen is in reaches 30, 100 or 250 people", // en
-  "family.sees.requests": "When the teen gets a message request, but not who it’s from", // en
-  "family.sees.approve": "Who wants to message the teen or add them to a group, if the parent chose to say yes or no to those", // en
-  "family.never.title": "What a parent never sees", // en
-  "family.never.messages": "Messages, photos, voice notes, calls or status updates", // en
-  "family.never.who": "Who the teen talks to", // en
-  "family.never.groups": "Group names, or who is in them", // en
-  "family.never.note": "Parley can’t read messages either: they’re end-to-end encrypted. Every alert the parent gets also shows to the teen, in their chat with each other.", // en
-  "family.code.title": "Supervise a teen’s account", // en
-  "family.code.making": "Making a code…", // en
-  "family.code.label": "Family code {digits}", // en
-  "family.code.qr": "QR code for joining {name}’s family", // en
-  "family.code.orType": "Or type this code on their phone", // en
-  "family.code.until": "Works until {time}", // en
-  "family.code.step1": "On your teen’s phone, open Parley and go to Settings → Family.", // en
-  "family.code.step2": "Tap Join a family, then scan this code or type the six digits.", // en
-  "family.code.step3": "They see your name and exactly what you can see, and say yes. Then you confirm here.", // en
-  "family.code.expiredTitle": "This code has run out", // en
-  "family.code.expiredText": "Codes work for 15 minutes. Make a new one when your teen is ready.", // en
-  "family.code.new": "New code", // en
-  "family.code.failed": "Couldn’t make a code", // en
-  "family.confirm.title": "{name} entered your code", // en
-  "family.confirm.text": "Confirm only if this is your teen’s account. Next you choose who can reach them.", // en
-  "family.confirm.yes": "Confirm", // en
-  "family.confirm.no": "Not my teen", // en
-  "family.confirm.done": "You now supervise {name}’s account", // en
-  "family.confirm.declined": "Done. {name} isn’t linked to you.", // en
-  "family.join.title": "Join a family", // en
-  "family.join.enter": "Enter the six-digit code from your parent or carer.", // en
-  "family.join.codeLabel": "Family code", // en
-  "family.join.continue": "Continue", // en
-  "family.join.scan": "Scan their code", // en
-  "family.join.type": "Type the code instead", // en
-  "family.join.pointCamera": "Point your camera at the code on their phone", // en
-  "family.join.who": "{name} will supervise your account", // en
-  "family.join.can": "{name} will be able to", // en
-  "family.join.canRules": "Choose who can message you and who can add you to groups", // en
-  "family.join.canApps": "Turn channels and Meet people on or off, and set quiet hours", // en
-  "family.join.canAlerts": "Get the alerts below. You’ll see each one too.", // en
-  "family.join.cant": "{name} won’t be able to read your messages or see who you talk to.", // en
-  "family.join.leave": "You can ask to end it at any time. It ends 7 days later, or sooner if {name} agrees.", // en
-  "family.join.yes": "Join", // en
-  "family.join.joining": "Joining…", // en
-  "family.join.sent": "Now {name} confirms on their phone", // en
-  "family.join.back": "Use another code", // en
-  "family.pending.title": "Waiting for {name}", // en
-  "family.pending.text": "{name} confirms on their phone. Nothing changes until they do.", // en
-  "family.pending.cancel": "Cancel", // en
-  "family.pending.cancelled": "Cancelled. You’re not in a family.", // en
-  "family.teen.title": "Your account is supervised by {name}", // en
-  "family.teen.since": "Since {date}", // en
-  "family.teen.setTitle": "What {name} has set", // en
-  "family.teen.messages": "Who can message you", // en
-  "family.teen.groups": "Who can add you to groups", // en
-  "family.teen.channels": "Channels", // en
-  "family.teen.meet": "Meet people", // en
-  "family.teen.profile": "Who sees your status, photo, about and last seen", // en
-  "family.teen.quiet": "Quiet hours", // en
-  "family.teen.media": "Media from people who aren’t your contacts", // en
-  "family.teen.mediaValue": "Waits for you to tap it", // en
-  "family.teen.lockedNote": "These stay as {name} set them while you’re supervised. Ask them if you’d like one changed.", // en
-  "family.teen.messagesContacts": "Your contacts", // en
-  "family.teen.messagesApprove": "Your contacts, and people {name} says yes to", // en
-  "family.teen.groupsContacts": "Your contacts", // en
-  "family.teen.groupsApprove": "Only with {name}’s yes", // en
-  "family.teen.groupsNobody": "Nobody. Invite links still work.", // en
-  "family.teen.profileContacts": "Your contacts", // en
-  "family.teen.profileNobody": "Nobody", // en
-  "family.teen.sees.title": "What {name} sees", // en
-  "family.teen.sees.groups": "When you join or leave a group, and how many people are in it", // en
-  "family.teen.sees.size": "When a group you’re in reaches 30, 100 or 250 people", // en
-  "family.teen.sees.requests": "When you get a message request, but not who it’s from", // en
-  "family.teen.sees.approve": "Who wants to message you or add you to a group, so they can say yes or no", // en
-  "family.teen.never.title": "What {name} never sees", // en
-  "family.teen.never.messages": "Your messages, photos, voice notes, calls or status updates", // en
-  "family.teen.never.who": "Who you talk to", // en
-  "family.teen.never.groups": "Group names, or who is in them", // en
-  "family.teen.never.note": "Parley can’t read your messages either. Every alert {name} gets also shows to you, in your chat with them.", // en
-  "family.teen.askEnd": "Ask to end supervision", // en
-  "family.teen.askEndSub": "{name} is told. It ends after 7 days, or sooner if they agree.", // en
-  "family.teen.askEndTitle": "Ask to end supervision?", // en
-  "family.teen.askEndBody": "{name} will be told. Supervision ends on {date}, or sooner if they agree. You can change your mind until then.", // en
-  "family.teen.askEndAction": "Ask to end", // en
-  "family.teen.asked": "{name} was told", // en
-  "family.teen.ending": "Supervision ends on {date}", // en
-  "family.teen.endingSub": "Or sooner, if {name} agrees.", // en
-  "family.teen.keep": "Keep supervision", // en
-  "family.teen.kept": "Supervision stays on. {name} was told.", // en
+  "section.family": "Iyali",
+  "home.familySub": "Sa ido kan asusun matashi, ko shiga iyali",
+  "home.familySupervising": "Ana sa ido kan {name}",
+  "home.familySupervisingMany_one": "Ana sa ido kan asusu {count}",
+  "home.familySupervisingMany_other": "Ana sa ido kan asusu {count}",
+  "home.familySupervisedBy": "{name} ne ke sa ido",
+  "home.familyWaiting": "Ana jiran {name} ya tabbatar",
+  "family.alertTitle": "Iyali",
+  "family.intro.title": "Sa ido na iyali",
+  "family.intro.text": "Iyaye ko mai kula na iya zaɓar wanda zai iya kai wa matashi saƙo a Parley. Saƙonni suna nan a ɓoye daga ƙarshe zuwa ƙarshe: babu wani a cikin iyali da zai iya karanta su, haka ma Parley.",
+  "family.start.group": "Fara",
+  "family.start.supervise": "Sa ido kan asusun matashi",
+  "family.start.superviseSub": "Nuna lamba don matashinku ya shigar a wayarsa",
+  "family.start.join": "Shiga iyali",
+  "family.start.joinSub": "Shigar da lambar daga iyayenku ko mai kula da ku",
+  "family.sees.title": "Abin da iyaye ke gani",
+  "family.sees.groups": "Idan matashi ya shiga ko ya bar rukuni, da yawan mutanen da ke ciki",
+  "family.sees.size": "Idan rukunin da matashi ke ciki ya kai mutum 30, 100 ko 250",
+  "family.sees.requests": "Idan matashi ya sami buƙatar saƙo, amma ba daga wa ba",
+  "family.sees.approve": "Wanda ke so ya aika wa matashi saƙo ko ya ƙara shi a rukuni, idan iyaye sun zaɓi su ce eh ko a'a ga waɗannan",
+  "family.never.title": "Abin da iyaye ba sa gani",
+  "family.never.messages": "Saƙonni, hotuna, saƙonnin murya, kira ko sabunta matsayi",
+  "family.never.who": "Wanda matashi ke magana da shi",
+  "family.never.groups": "Sunayen rukuni, ko waɗanda ke ciki",
+  "family.never.note": "Parley ba za ta iya karanta saƙonni ba ita ma: an ɓoye su daga ƙarshe zuwa ƙarshe. Kowace sanarwa da iyaye ke samu tana bayyana wa matashi ma, a hirarsu da juna.",
+  "family.code.title": "Sa ido kan asusun matashi",
+  "family.code.making": "Ana yin lamba…",
+  "family.code.label": "Lambar iyali {digits}",
+  "family.code.qr": "Lambar QR don shiga iyalin {name}",
+  "family.code.orType": "Ko ku rubuta wannan lambar a wayarsa",
+  "family.code.until": "Tana aiki har {time}",
+  "family.code.step1": "A wayar matashinku, ku buɗe Parley ku je Saituna → Iyali.",
+  "family.code.step2": "Ku taɓa Shiga iyali, sannan ku duba wannan lambar ko ku rubuta lambobi shida.",
+  "family.code.step3": "Suna ganin sunanku da ainihin abin da za ku iya gani, su ce eh. Sannan ku tabbatar a nan.",
+  "family.code.expiredTitle": "Wannan lambar ta ƙare",
+  "family.code.expiredText": "Lambobi suna aiki na mintuna 15. Ku yi sabuwa idan matashinku ya shirya.",
+  "family.code.new": "Sabuwar lamba",
+  "family.code.failed": "Ba a iya yin lamba ba",
+  "family.confirm.title": "{name} ya shigar da lambarku",
+  "family.confirm.text": "Ku tabbatar kawai idan wannan asusun matashinku ne. Daga nan ku zaɓi wanda zai iya kai masa saƙo.",
+  "family.confirm.yes": "Tabbatar",
+  "family.confirm.no": "Ba matashina ba ne",
+  "family.confirm.done": "Yanzu kuna sa ido kan asusun {name}",
+  "family.confirm.declined": "An gama. {name} ba a haɗa shi da ku ba.",
+  "family.join.title": "Shiga iyali",
+  "family.join.enter": "Shigar da lambar mai lambobi shida daga iyayenku ko mai kula da ku.",
+  "family.join.codeLabel": "Lambar iyali",
+  "family.join.continue": "Ci gaba",
+  "family.join.scan": "Duba lambarsu",
+  "family.join.type": "Rubuta lambar maimakon haka",
+  "family.join.pointCamera": "Nuna kyamararku ga lambar da ke wayarsu",
+  "family.join.who": "{name} zai sa ido kan asusunku",
+  "family.join.can": "{name} zai iya",
+  "family.join.canRules": "Zaɓi wanda zai iya yi muku saƙo da wanda zai iya ƙara ku a rukuni",
+  "family.join.canApps": "Kunna ko kashe tashoshi da Haɗu da mutane, sannan ku saita lokutan shiru",
+  "family.join.canAlerts": "Ku sami sanarwar da ke ƙasa. Za ku ga kowacce ita ma.",
+  "family.join.cant": "{name} ba zai iya karanta saƙonninku ko ganin wanda kuke magana da shi ba.",
+  "family.join.leave": "Kuna iya neman a kawo ƙarshensa a kowane lokaci. Yana ƙarewa bayan kwanaki 7, ko da wuri idan {name} ya amince.",
+  "family.join.yes": "Shiga",
+  "family.join.joining": "Ana shiga…",
+  "family.join.sent": "Yanzu {name} yana tabbatarwa a wayarsa",
+  "family.join.back": "Yi amfani da wata lamba",
+  "family.pending.title": "Ana jiran {name}",
+  "family.pending.text": "{name} yana tabbatarwa a wayarsa. Babu abin da ke canzawa har sai ya yi.",
+  "family.pending.cancel": "Soke",
+  "family.pending.cancelled": "An soke. Ba ku cikin iyali.",
+  "family.teen.title": "{name} ne ke sa ido kan asusunku",
+  "family.teen.since": "Tun {date}",
+  "family.teen.setTitle": "Abin da {name} ya saita",
+  "family.teen.messages": "Wanda zai iya yi muku saƙo",
+  "family.teen.groups": "Wanda zai iya ƙara ku a rukuni",
+  "family.teen.channels": "Tashoshi",
+  "family.teen.meet": "Haɗu da mutane",
+  "family.teen.profile": "Wanda ke ganin matsayinku, hotonku, bayananku da lokacin ƙarshe da aka ganku",
+  "family.teen.quiet": "Lokutan shiru",
+  "family.teen.media": "Kafofin watsa labarai daga mutanen da ba abokan hulɗarku ba",
+  "family.teen.mediaValue": "Yana jira a taɓa shi",
+  "family.teen.lockedNote": "Waɗannan suna nan yadda {name} ya saita su yayin da ake sa ido kanku. Ku tambaye shi idan kuna son a canza ɗaya.",
+  "family.teen.messagesContacts": "Abokan hulɗarku",
+  "family.teen.messagesApprove": "Abokan hulɗarku, da mutanen da {name} ya ce eh a kansu",
+  "family.teen.groupsContacts": "Abokan hulɗarku",
+  "family.teen.groupsApprove": "Sai da eh na {name} kawai",
+  "family.teen.groupsNobody": "Babu kowa. Hanyoyin haɗin gayyata har yanzu suna aiki.",
+  "family.teen.profileContacts": "Abokan hulɗarku",
+  "family.teen.profileNobody": "Babu kowa",
+  "family.teen.sees.title": "Abin da {name} ke gani",
+  "family.teen.sees.groups": "Idan kun shiga ko kun bar rukuni, da yawan mutanen da ke ciki",
+  "family.teen.sees.size": "Idan rukunin da kuke ciki ya kai mutum 30, 100 ko 250",
+  "family.teen.sees.requests": "Idan kun sami buƙatar saƙo, amma ba daga wa ba",
+  "family.teen.sees.approve": "Wanda ke so ya aika muku saƙo ko ya ƙara ku a rukuni, don ya ce eh ko a'a",
+  "family.teen.never.title": "Abin da {name} ba ya gani",
+  "family.teen.never.messages": "Saƙonninku, hotunanku, saƙonnin murya, kiranku ko sabunta matsayinku",
+  "family.teen.never.who": "Wanda kuke magana da shi",
+  "family.teen.never.groups": "Sunayen rukuni, ko waɗanda ke ciki",
+  "family.teen.never.note": "Parley ba za ta iya karanta saƙonninku ba ita ma. Kowace sanarwa da {name} ke samu tana bayyana muku ku ma, a hirarku da shi.",
+  "family.teen.askEnd": "Nemi a kawo ƙarshen sa ido",
+  "family.teen.askEndSub": "Ana gaya wa {name}. Yana ƙarewa bayan kwanaki 7, ko da wuri idan ya amince.",
+  "family.teen.askEndTitle": "A nemi a kawo ƙarshen sa ido?",
+  "family.teen.askEndBody": "Za a gaya wa {name}. Sa ido yana ƙarewa ranar {date}, ko da wuri idan ya amince. Kuna iya sauya shawara har zuwa lokacin.",
+  "family.teen.askEndAction": "Nemi a kawo ƙarshe",
+  "family.teen.asked": "An gaya wa {name}",
+  "family.teen.ending": "Sa ido yana ƙarewa ranar {date}",
+  "family.teen.endingSub": "Ko da wuri, idan {name} ya amince.",
+  "family.teen.keep": "Ci gaba da sa ido",
+  "family.teen.kept": "Sa ido yana nan. An gaya wa {name}.",
   "family.on": "On", // en
-  "family.off": "Off", // en
-  "family.quiet.span": "{from} to {to}", // en
-  "family.setBy": "Set by {name}", // en
-  "family.held": "{name} set this in Family. Ask them if you’d like it changed.", // en
-  "family.quietRow": "Quiet hours", // en
-  "family.quietRowSub": "{span}, set by {name}. Only {name}’s calls ring then.", // en
-  "family.parent.pick": "Whose account", // en
-  "family.parent.since": "Supervised since {date}", // en
-  "family.parent.reach": "Who can reach {name}", // en
-  "family.parent.messages": "Who can message {name}", // en
-  "family.parent.groups": "Who can add {name} to groups", // en
-  "family.parent.messagesContacts": "Contacts only", // en
-  "family.parent.messagesContactsSub": "People {name} doesn’t know can’t start a chat", // en
-  "family.parent.messagesApprove": "Contacts, and people you say yes to", // en
-  "family.parent.messagesApproveSub": "Someone new waits for your yes before {name} sees anything from them", // en
-  "family.parent.groupsContacts": "Contacts only", // en
-  "family.parent.groupsContactsSub": "Only people {name} knows can add them", // en
-  "family.parent.groupsApprove": "Ask me first", // en
-  "family.parent.groupsApproveSub": "Each time someone adds {name} to a group, you say yes or no", // en
-  "family.parent.groupsNobody": "Nobody", // en
-  "family.parent.groupsNobodySub": "{name} can still join with an invite link someone sends them", // en
-  "family.parent.use": "What {name} can use", // en
-  "family.parent.channels": "Channels", // en
-  "family.parent.channelsSub": "Following public channels", // en
-  "family.parent.meet": "Meet people", // en
-  "family.parent.meetSub": "Finding, and being found by, people they don’t know", // en
-  "family.parent.profile": "Who sees their status, photo, about and last seen", // en
-  "family.parent.profileContacts": "Contacts only", // en
-  "family.parent.profileContactsSub": "Anyone else sees only their name", // en
-  "family.parent.profileNobody": "Nobody", // en
-  "family.parent.profileNobodySub": "No one sees their status, photo, about or last seen", // en
-  "family.parent.profileGroup": "Profile", // en
-  "family.parent.quiet": "Quiet hours", // en
-  "family.parent.quietSub": "No alerts on {name}’s phone between these times. Your calls still ring.", // en
-  "family.parent.quietFrom": "From", // en
+  "family.off": "A kashe",
+  "family.quiet.span": "{from} zuwa {to}",
+  "family.setBy": "{name} ne ya saita",
+  "family.held": "{name} ya saita wannan a Iyali. Ku tambaye shi idan kuna son a canza shi.",
+  "family.quietRow": "Lokutan shiru",
+  "family.quietRowSub": "{span}, {name} ne ya saita. Kiran {name} ne kawai ke ƙara a lokacin.",
+  "family.parent.pick": "Asusun wa",
+  "family.parent.since": "Ana sa ido tun {date}",
+  "family.parent.reach": "Wanda zai iya isa ga {name}",
+  "family.parent.messages": "Wanda zai iya yi wa {name} saƙo",
+  "family.parent.groups": "Wanda zai iya ƙara {name} a rukuni",
+  "family.parent.messagesContacts": "Abokan hulɗa kawai",
+  "family.parent.messagesContactsSub": "Mutanen da {name} bai sani ba ba za su iya fara hira ba",
+  "family.parent.messagesApprove": "Abokan hulɗa, da mutanen da kuka ce eh a kansu",
+  "family.parent.messagesApproveSub": "Sabon mutum yana jiran eh ɗinku kafin {name} ya ga wani abu daga gare shi",
+  "family.parent.groupsContacts": "Abokan hulɗa kawai",
+  "family.parent.groupsContactsSub": "Mutanen da {name} ya sani ne kawai za su iya ƙara shi",
+  "family.parent.groupsApprove": "Ku tambaye ni da farko",
+  "family.parent.groupsApproveSub": "Duk lokacin da wani ya ƙara {name} a rukuni, kuna cewa eh ko a'a",
+  "family.parent.groupsNobody": "Babu kowa",
+  "family.parent.groupsNobodySub": "{name} zai iya shiga da hanyar haɗin gayyata da wani ya aika masa",
+  "family.parent.use": "Abin da {name} zai iya amfani da shi",
+  "family.parent.channels": "Tashoshi",
+  "family.parent.channelsSub": "Bin tashoshi na jama'a",
+  "family.parent.meet": "Haɗu da mutane",
+  "family.parent.meetSub": "Nemo, da kuma a same shi daga, mutanen da bai sani ba",
+  "family.parent.profile": "Wanda ke ganin matsayinsa, hotonsa, bayanansa da lokacin ƙarshe da aka gan shi",
+  "family.parent.profileContacts": "Abokan hulɗa kawai",
+  "family.parent.profileContactsSub": "Sauran mutane suna ganin sunansa kawai",
+  "family.parent.profileNobody": "Babu kowa",
+  "family.parent.profileNobodySub": "Babu wanda ke ganin matsayinsa, hotonsa, bayanansa ko lokacin ƙarshe da aka gan shi",
+  "family.parent.profileGroup": "Bayanin martaba",
+  "family.parent.quiet": "Lokutan shiru",
+  "family.parent.quietSub": "Babu sanarwa a wayar {name} tsakanin waɗannan lokuta. Kiranku har yanzu yana ƙara.",
+  "family.parent.quietFrom": "Daga",
   "family.parent.quietTo": "To", // en
-  "family.parent.quietNote": "On {name}’s own clock, wherever they are.", // en
-  "family.parent.media": "Media from people they don’t know", // en
-  "family.parent.mediaSub": "Photos, videos and files from people who aren’t {name}’s contacts wait for a tap. Always on.", // en
-  "family.parent.waiting": "Waiting for you", // en
-  "family.parent.askMessage": "Wants to message {name}", // en
-  "family.parent.askGroup_one": "Wants to add {name} to a group of {count} person", // en
-  "family.parent.askGroup_other": "Wants to add {name} to a group of {count} people", // en
-  "family.parent.askNote": "You see who is asking, so you can decide. You never see what they wrote.", // en
-  "family.parent.allow": "Say yes", // en
-  "family.parent.decline": "Say no", // en
-  "family.parent.allowLabel": "Say yes to {name}", // en
-  "family.parent.declineLabel": "Say no to {name}", // en
-  "family.parent.allowedMessage": "Done. {name} sees it in their message requests.", // en
-  "family.parent.allowedGroup": "Done. {name} is in the group now.", // en
-  "family.parent.declined": "Done. {name} won’t see it.", // en
-  "family.parent.endAsked": "{name} asked to end supervision", // en
-  "family.parent.endAskedSub": "It ends on {date}. You can agree and end it now.", // en
-  "family.parent.agree": "End it now", // en
-  "family.parent.end": "Stop supervising", // en
-  "family.parent.endTitle": "Stop supervising {name}?", // en
-  "family.parent.endBody": "Their settings stay as they are now, and become theirs to change. You’ll both be told.", // en
-  "family.parent.endAction": "Stop supervising", // en
-  "family.parent.ended": "You no longer supervise {name}’s account", // en
-  "family.parent.another": "Supervise another account", // en
-  "family.parent.anotherSub": "Each teen has their own settings", // en
-  "family.channelsOff.title": "Channels are off", // en
-  "family.channelsOff.text": "{name} turned off channels for your account in Family. You can ask them about it.", // en
-  "family.meetOff.title": "Meet people is off", // en
-  "family.meetOff.text": "{name} turned off Meet people for your account, so people you don’t know can’t find you here.", // en
-  "chats.voiceTranscriptsNoteLocal": "Your voice messages are written down on this device. The recording doesn’t leave it.", // en
-  "chats.voiceTranscriptsNoteSoon": "This browser can write {language} down on this device once it has downloaded it, which starts with your next voice message. Until then, its speech service hears each recording: Chrome sends it to Google, and Edge to Microsoft.", // en
-  "chats.voiceTranscriptsNoteService": "To write a voice message down, this browser’s speech service hears the recording: Chrome sends it to Google, and Edge to Microsoft.", // en
-  "chats.voiceTranscriptsNoteNone": "This browser can’t write voice messages down, so they’re sent without words.", // en
-  "section.business": "Business tools", // en
-  "home.businessSub": "Profile, hours, catalogue, labels", // en
-  "home.businessOn": "On · {category}", // en
-  "business.introTitle": "Parley for business", // en
-  "business.introBody": "Everything a small shop needs, free: a business profile, opening hours, greeting and away notes, quick replies, labels and a catalogue. No fees per message, no ads, and your chats stay end-to-end encrypted.", // en
-  "business.account": "Business account", // en
-  "business.accountOn": "Customers see your business profile and the Business mark", // en
-  "business.accountOff": "Turn on to use the tools below", // en
-  "business.turnedOn": "Business tools are on", // en
-  "business.turnedOff": "Business tools are off. Your profile is kept for when you turn them back on.", // en
-  "business.cantLoad": "Business tools didn’t load. Check your connection and try again.", // en
-  "business.profileTitle": "Business profile", // en
-  "business.profileNote": "Your business profile is public: anyone on Parley who can see you can read it, as they can your name and photo.", // en
-  "business.category": "Category", // en
-  "business.description": "Description", // en
-  "business.descriptionHint": "What you sell or do, in a line or two", // en
-  "business.address": "Address", // en
-  "business.addressHint": "Where customers can find you", // en
-  "business.website": "Website", // en
+  "family.parent.quietNote": "Bisa agogon {name} da kansa, duk inda yake.",
+  "family.parent.media": "Kafofin watsa labarai daga mutanen da bai sani ba",
+  "family.parent.mediaSub": "Hotuna, bidiyo da fayiloli daga mutanen da ba abokan hulɗar {name} ba suna jiran taɓawa. Koyaushe a kunne.",
+  "family.parent.waiting": "Suna jiran ku",
+  "family.parent.askMessage": "Yana so ya yi wa {name} saƙo",
+  "family.parent.askGroup_one": "Yana so ya ƙara {name} a rukuni mai mutum {count}",
+  "family.parent.askGroup_other": "Yana so ya ƙara {name} a rukuni mai mutane {count}",
+  "family.parent.askNote": "Kuna ganin wanda ke tambaya, don ku yanke shawara. Ba za ku taɓa ganin abin da ya rubuta ba.",
+  "family.parent.allow": "Ce eh",
+  "family.parent.decline": "Ce a'a",
+  "family.parent.allowLabel": "Ce eh ga {name}",
+  "family.parent.declineLabel": "Ce a'a ga {name}",
+  "family.parent.allowedMessage": "An gama. {name} yana ganinsa a buƙatun saƙonsa.",
+  "family.parent.allowedGroup": "An gama. {name} yana cikin rukunin yanzu.",
+  "family.parent.declined": "An gama. {name} ba zai gan shi ba.",
+  "family.parent.endAsked": "{name} ya nemi a kawo ƙarshen sa ido",
+  "family.parent.endAskedSub": "Yana ƙarewa ranar {date}. Kuna iya amincewa ku kawo ƙarshensa yanzu.",
+  "family.parent.agree": "Ƙare shi yanzu",
+  "family.parent.end": "Daina sa ido",
+  "family.parent.endTitle": "A daina sa ido kan {name}?",
+  "family.parent.endBody": "Saitunansa suna nan yadda suke yanzu, kuma su zama nasa ya canza. Za a gaya muku duka.",
+  "family.parent.endAction": "Daina sa ido",
+  "family.parent.ended": "Ba ku sa ido kan asusun {name} kuma",
+  "family.parent.another": "Sa ido kan wani asusu",
+  "family.parent.anotherSub": "Kowane matashi yana da saitunansa",
+  "family.channelsOff.title": "An kashe tashoshi",
+  "family.channelsOff.text": "{name} ya kashe tashoshi a asusunku a Iyali. Kuna iya tambayarsa game da hakan.",
+  "family.meetOff.title": "An kashe Haɗu da mutane",
+  "family.meetOff.text": "{name} ya kashe Haɗu da mutane a asusunku, don haka mutanen da ba ku sani ba ba za su iya samunku a nan ba.",
+  "section.business": "Kayan aikin kasuwanci",
+  "home.businessSub": "Bayanin martaba, lokuta, kataloji, lakabi",
+  "home.businessOn": "A kunne · {category}",
+  "business.introTitle": "Parley don kasuwanci",
+  "business.introBody": "Duk abin da ƙaramin shago ke buƙata, kyauta: bayanin kasuwanci, lokutan buɗewa, saƙonnin maraba da na rashin nan, amsoshi masu sauri, lakabi da kataloji. Babu kuɗi a kowane saƙo, babu tallace-tallace, kuma hirarrakinku suna nan a ɓoye daga ƙarshe zuwa ƙarshe.",
+  "business.account": "Asusun kasuwanci",
+  "business.accountOn": "Abokan ciniki suna ganin bayanin kasuwancinku da alamar Kasuwanci",
+  "business.accountOff": "Kunna don amfani da kayan aikin da ke ƙasa",
+  "business.turnedOn": "An kunna Kayan aikin kasuwanci",
+  "business.turnedOff": "An kashe Kayan aikin kasuwanci. Ana adana bayanin martabarku har sai kun sake kunna su.",
+  "business.cantLoad": "Ba a loda Kayan aikin kasuwanci ba. Ku duba haɗinku ku sake gwadawa.",
+  "business.profileTitle": "Bayanin kasuwanci",
+  "business.profileNote": "Bayanin kasuwancinku na jama'a ne: kowa a Parley da zai iya ganinku zai iya karanta shi, kamar sunanku da hotonku.",
+  "business.category": "Nau'i",
+  "business.description": "Bayani",
+  "business.descriptionHint": "Abin da kuke sayarwa ko yi, a layi ɗaya ko biyu",
+  "business.address": "Adireshi",
+  "business.addressHint": "Inda abokan ciniki za su same ku",
+  "business.website": "Shafin yanar gizo",
   "business.websiteHint": "shop.example.com", // en
-  "business.email": "Email", // en
+  "business.email": "Imel",
   "business.emailHint": "orders@example.com", // en
-  "business.notSet": "Not set", // en
-  "business.saved": "Saved", // en
-  "business.hoursTitle": "Opening hours", // en
-  "business.hoursRow": "Hours", // en
-  "business.hoursNone": "Not set, so customers never see you as closed", // en
+  "business.notSet": "Ba a saita ba",
+  "business.saved": "An ajiye",
+  "business.hoursTitle": "Lokutan buɗewa",
+  "business.hoursRow": "Lokuta",
+  "business.hoursNone": "Ba a saita ba, don haka abokan ciniki ba sa ganinku a rufe",
   "business.hoursSummary": "{state} · {when}", // en
-  "business.hoursSetHint": "While you’re closed, your away note shows by itself.", // en
-  "business.hoursZone": "Time zone", // en
-  "business.hoursZoneHint": "Your hours are kept in this time zone, so customers anywhere see when you’re open.", // en
-  "business.hoursOpen": "Opens", // en
-  "business.hoursClose": "Closes", // en
-  "business.hoursOpenOn": "Opens on {day}", // en
-  "business.hoursCloseOn": "Closes on {day}", // en
-  "business.hoursAllDay": "Open 24 hours", // en
-  "business.hoursClosed": "Closed", // en
-  "business.hoursDay": "Open on {day}", // en
-  "business.hoursPastMidnight": "Closes after midnight", // en
-  "business.hoursSaved": "Opening hours saved", // en
-  "business.hoursCleared": "Opening hours removed", // en
-  "business.hoursRemove": "Remove opening hours", // en
-  "business.hoursNoneOpen": "Open at least one day, or remove your opening hours.", // en
-  "business.notesTitle": "Messages to customers", // en
-  "business.notesNote": "These show in your customers’ own app. Nothing is sent as a message, so your chats stay end-to-end encrypted.", // en
-  "business.greeting": "Greeting", // en
-  "business.greetingSub": "Shows at the top of a new chat with you", // en
-  "business.greetingPlaceholder": "Hi! Thanks for getting in touch. How can we help?", // en
-  "business.away": "Away note", // en
-  "business.awaySub": "Shows above the message box while you’re closed", // en
-  "business.awayPlaceholder": "We’re closed right now. We’ll reply as soon as we open.", // en
-  "business.awayNow": "Away now", // en
-  "business.awayNowSub": "Show your away note now, whatever your hours say", // en
-  "business.awayNowNeedsNote": "Write an away note first, then turn on Away now.", // en
-  "business.toolsTitle": "Tools", // en
-  "business.quickReplies": "Quick replies", // en
-  "business.quickRepliesSub": "Type / in a chat to use one", // en
-  "business.labels": "Labels", // en
-  "business.labelsSub": "Sort your chats: New customer, Paid…", // en
-  "business.catalogue": "Catalogue", // en
-  "business.catalogueSub": "Show what you sell, and send it into any chat", // en
-  "business.preview": "See your profile as customers do", // en
-  "business.previewTitle": "Your business profile", // en
-  "business.free": "Free for every business. No fees per message, no paid badges, no ads.", // en
-  "business.category.shop": "Shop", // en
-  "business.category.food": "Food and drink", // en
-  "business.category.grocery": "Grocery", // en
-  "business.category.clothing": "Clothing and shoes", // en
-  "business.category.beauty": "Beauty, salon and spa", // en
-  "business.category.health": "Health and medical", // en
-  "business.category.education": "Education and tuition", // en
-  "business.category.professional": "Professional services", // en
-  "business.category.home": "Home services and repairs", // en
-  "business.category.auto": "Cars and bikes", // en
-  "business.category.travel": "Travel and hotels", // en
-  "business.category.events": "Events and photography", // en
-  "business.category.tech": "Phones, computers and electronics", // en
-  "business.category.other": "Other business", // en
-  "business.quick.title": "Quick replies", // en
-  "business.quick.empty": "No quick replies yet. Save the answers you give most, then type / in any chat to send one.", // en
-  "business.quick.add": "New quick reply", // en
-  "business.quick.edit": "Edit quick reply", // en
-  "business.quick.shortcut": "Shortcut", // en
-  "business.quick.shortcutHint": "Letters and numbers, no spaces", // en
-  "business.quick.text": "Reply", // en
-  "business.quick.delete": "Delete quick reply", // en
-  "business.quick.taken": "Another quick reply already has this shortcut.", // en
-  "business.quick.limit": "You can save up to {max} quick replies.", // en
-  "business.quick.defaultThanks": "Thank you for your order! We’ll let you know as soon as it’s ready.", // en
-  "business.quick.defaultShortcut": "thanks", // en
-  "business.quick.saved": "Quick reply saved", // en
-  "business.quick.deleted": "Quick reply deleted", // en
-  "business.labels.title": "Labels", // en
-  "business.labels.hint": "Put labels on chats from a chat’s menu or its info, then filter by them in Chats.", // en
-  "business.labels.add": "New label", // en
-  "business.labels.edit": "Edit label", // en
-  "business.labels.name": "Label name", // en
-  "business.labels.color": "Colour", // en
-  "business.labels.colorName": "Colour {n}", // en
-  "business.labels.delete": "Delete label", // en
-  "business.labels.deleteTitle": "Delete this label?", // en
-  "business.labels.deleteBody": "It comes off every chat it’s on. The chats stay as they are.", // en
-  "business.labels.chats_one": "{count} chat", // en
-  "business.labels.chats_other": "{count} chats", // en
-  "business.labels.limit": "You can have up to {max} labels.", // en
-  "business.labels.empty": "No labels yet.", // en
-  "business.labels.default.newCustomer": "New customer", // en
-  "business.labels.default.newOrder": "New order", // en
-  "business.labels.default.pendingPayment": "Pending payment", // en
-  "business.labels.default.paid": "Paid", // en
-  "business.labels.default.orderComplete": "Order complete", // en
-  "business.items.title": "Catalogue", // en
-  "business.items.empty": "Add what you sell: a photo, a name and a price. Customers see it on your profile, and you can send any item into a chat.", // en
-  "business.items.add": "Add item", // en
-  "business.items.edit": "Edit item", // en
-  "business.items.count": "{count} of {max}", // en
-  "business.items.photos": "Photos", // en
-  "business.items.addPhoto": "Add photo", // en
-  "business.items.removePhoto": "Remove photo", // en
-  "business.items.photosHint": "Up to {max} photos. The first one shows in your catalogue.", // en
-  "business.items.name": "Name", // en
-  "business.items.price": "Price", // en
-  "business.items.priceHint": "Leave empty to show no price", // en
-  "business.items.currency": "Currency", // en
-  "business.items.description": "Description", // en
-  "business.items.link": "Link", // en
-  "business.items.linkHint": "A web page for this item, if it has one", // en
-  "business.items.delete": "Remove from catalogue", // en
-  "business.items.deleteTitle": "Remove this item?", // en
-  "business.items.deleteBody": "It goes from your catalogue. Cards you’ve already sent stay in their chats.", // en
-  "business.items.saved": "Item saved", // en
-  "business.items.removed": "Item removed", // en
-  "business.items.uploading": "Adding photo…", // en
-  "business.items.full": "Your catalogue is full ({max} items). Remove one to add another.", // en
-  "business.items.photoFailed": "That photo couldn’t be added. Try another one.", // en
-  "autoDownload.roaming": "When roaming", // en
-  "autoDownload.roamingNote": "What’s ticked downloads by itself while your phone is roaming. Anything else waits for a tap.", // en
-  "autoDownload.roamingUnknown": "What’s ticked downloads by itself while your phone is roaming. This device can’t tell when it’s roaming, so on mobile data it follows the mobile data list. The Android app can tell.", // en
-  "autoDownload.strangers": "From people who aren’t your contacts", // en
-  "autoDownload.strangersOn": "Only when you tap", // en
-  "autoDownload.strangersOff": "As the lists above say", // en
-  "autoDownload.strangersSwitch": "Only when you tap, from people who aren’t your contacts", // en
-  "cleanup.title": "Remove old media from this device", // en
-  "cleanup.off": "Off", // en
-  "cleanup.30d": "After 30 days", // en
-  "cleanup.90d": "After 90 days", // en
-  "cleanup.1y": "After 1 year", // en
-  "cleanup.offSub": "Media stays on this device until you delete it", // en
-  "cleanup.30dSub": "For a phone that’s short on space", // en
-  "cleanup.90dSub": "Keeps about the last three months", // en
-  "cleanup.1ySub": "Keeps about the last year", // en
-  "cleanup.note": "Media this device has kept for longer goes, when Parley opens and once a day. Starred messages, your saved files and chat theme photos keep theirs. Only the copy on this device goes: the message stays, and its media downloads again when you open it.", // en
-  "cleanup.pending": "Runs when Parley opens, and once a day after that.", // en
-  "cleanup.last_one": "Last run {when}: removed {count} file, freeing {size}.", // en
-  "cleanup.last_other": "Last run {when}: removed {count} files, freeing {size}.", // en
-  "cleanup.lastNone": "Last run {when}: nothing was old enough to remove.", // en
-  "cleanup.done_one": "Removed {count} old file from this device, freeing {size}", // en
-  "cleanup.done_other": "Removed {count} old files from this device, freeing {size}", // en
-  "cleanup.doneNone": "Nothing on this device is old enough to remove yet", // en
-  "manage.legendPhotos": "Photos", // en
-  "manage.legendVideos": "Videos", // en
-  "manage.legendAudio": "Audio", // en
-  "manage.legendDocuments": "Documents", // en
-  "manage.legendOtherMedia": "Other media", // en
-  "manage.kindValue": "{kind} {size}", // en
-  "manage.barKinds": "Storage this browser gives Parley. Media: {kinds}. Other data: {other}. Free: {free}.", // en
-  "manage.biggest": "Biggest files", // en
-  "manage.biggestSub": "Everything on this device, largest first, with its chat and date", // en
-  "manage.rowLabel": "{name}, {place}, {date}, {size}", // en
-  "manage.showMore_one": "Show {count} more", // en
-  "manage.showMore_other": "Show {count} more", // en
-  "manage.dupes": "Duplicates", // en
-  "manage.dupesChecking": "Looking for copies…", // en
-  "manage.dupesCheckingCount_one": "Comparing {count} file…", // en
-  "manage.dupesCheckingCount_other": "Comparing {count} files…", // en
-  "manage.dupesNone": "None found", // en
-  "manage.dupesFound_one": "{count} extra copy · {size} to free", // en
-  "manage.dupesFound_other": "{count} extra copies · {size} to free", // en
-  "manage.dupesFree": "{size} to free", // en
-  "manage.dupesSub_one": "{count} extra copy of a file kept here", // en
-  "manage.dupesSub_other": "{count} extra copies of files kept here", // en
-  "manage.dupesAll": "Keep one of each", // en
-  "manage.dupesAllBody": "One copy of each file stays on this device. The others leave it: their messages stay, and download again when you open them.", // en
-  "manage.copies_one": "{count} copy · {size}", // en
-  "manage.copies_other": "{count} copies · {size} each", // en
-  "manage.frees": "Frees {size}", // en
-  "manage.keep": "Keep", // en
-  "manage.keepWhich": "Which copy to keep", // en
-  "manage.keepThis": "Keep this copy: {name}, {place}, {date}", // en
-  "manage.keepOne": "Keep one, delete the rest", // en
-  "manage.dupesEmptyTitle": "No duplicates on this device", // en
-  "manage.dupesEmptyText": "When the same file is kept here twice, sent in two chats or sent again, it shows here.", // en
-  "manage.dupesNote": "Copies are found by what’s in them, not their names, and only among files that are wholly on this device. The copies you delete stay in their chats and download again when you open them.", // en
-  "strict.lineMedia": "Media from strangers waits until you tap it", // en
+  "business.hoursSetHint": "Yayin da kuka rufe, saƙonku na rashin nan yana bayyana da kansa.",
+  "business.hoursZone": "Yankin lokaci",
+  "business.hoursZoneHint": "Ana adana lokutanku a wannan yankin lokaci, don haka abokan ciniki a ko'ina suna ganin lokacin da kuke buɗe.",
+  "business.hoursOpen": "Yana buɗewa",
+  "business.hoursClose": "Yana rufewa",
+  "business.hoursOpenOn": "Yana buɗewa ranar {day}",
+  "business.hoursCloseOn": "Yana rufewa ranar {day}",
+  "business.hoursAllDay": "A buɗe awa 24",
+  "business.hoursClosed": "A rufe",
+  "business.hoursDay": "A buɗe ranar {day}",
+  "business.hoursPastMidnight": "Yana rufewa bayan tsakar dare",
+  "business.hoursSaved": "An ajiye lokutan buɗewa",
+  "business.hoursCleared": "An cire lokutan buɗewa",
+  "business.hoursRemove": "Cire lokutan buɗewa",
+  "business.hoursNoneOpen": "Ku buɗe aƙalla rana ɗaya, ko ku cire lokutan buɗewarku.",
+  "business.notesTitle": "Saƙonni ga abokan ciniki",
+  "business.notesNote": "Waɗannan suna bayyana a manhajar abokan cinikinku da kansu. Ba a aika komai a matsayin saƙo ba, don haka hirarrakinku suna nan a ɓoye daga ƙarshe zuwa ƙarshe.",
+  "business.greeting": "Gaisuwa",
+  "business.greetingSub": "Tana bayyana a saman sabuwar hira da ku",
+  "business.greetingPlaceholder": "Sannu! Na gode da tuntuɓar mu. Yaya za mu taimaka?",
+  "business.away": "Saƙon rashin nan",
+  "business.awaySub": "Yana bayyana sama da akwatin saƙo yayin da kuka rufe",
+  "business.awayPlaceholder": "Mun rufe a yanzu. Za mu amsa da zarar mun buɗe.",
+  "business.awayNow": "Ba a nan yanzu",
+  "business.awayNowSub": "Nuna saƙonku na rashin nan yanzu, ko menene lokutanku",
+  "business.awayNowNeedsNote": "Ku fara rubuta saƙon rashin nan, sannan ku kunna Ba a nan yanzu.",
+  "business.toolsTitle": "Kayan aiki",
+  "business.quickReplies": "Amsoshi masu sauri",
+  "business.quickRepliesSub": "Rubuta / a hira don amfani da ɗaya",
+  "business.labels": "Lakabi",
+  "business.labelsSub": "Tsara hirarrakinku: Sabon abokin ciniki, An biya…",
+  "business.catalogue": "Kataloji",
+  "business.catalogueSub": "Nuna abin da kuke sayarwa, ku aika shi cikin kowace hira",
+  "business.preview": "Duba bayanin martabarku kamar yadda abokan ciniki suke gani",
+  "business.previewTitle": "Bayanin kasuwancinku",
+  "business.free": "Kyauta ga kowace kasuwanci. Babu kuɗi a kowane saƙo, babu alamomin biya, babu tallace-tallace.",
+  "business.category.shop": "Shago",
+  "business.category.food": "Abinci da abin sha",
+  "business.category.grocery": "Kayan abinci",
+  "business.category.clothing": "Tufafi da takalma",
+  "business.category.beauty": "Kwalliya, gyaran gashi da spa",
+  "business.category.health": "Lafiya da magani",
+  "business.category.education": "Ilimi da koyarwa",
+  "business.category.professional": "Ayyukan ƙwararru",
+  "business.category.home": "Ayyukan gida da gyara",
+  "business.category.auto": "Motoci da babura",
+  "business.category.travel": "Tafiye-tafiye da otal",
+  "business.category.events": "Taruka da ɗaukar hoto",
+  "business.category.tech": "Waya, kwamfuta da na'urorin lantarki",
+  "business.category.other": "Wata kasuwanci",
+  "business.quick.title": "Amsoshi masu sauri",
+  "business.quick.empty": "Babu amsoshi masu sauri tukuna. Ajiye amsoshin da kuke bayarwa mafi yawa, sannan ku rubuta / a kowace hira don aika ɗaya.",
+  "business.quick.add": "Sabuwar amsa mai sauri",
+  "business.quick.edit": "Gyara amsa mai sauri",
+  "business.quick.shortcut": "Gajeriyar hanya",
+  "business.quick.shortcutHint": "Haruffa da lambobi, babu sarari",
+  "business.quick.text": "Amsa",
+  "business.quick.delete": "Goge amsa mai sauri",
+  "business.quick.taken": "Wata amsa mai sauri tana da wannan gajeriyar hanya riga.",
+  "business.quick.limit": "Kuna iya ajiye har amsoshi masu sauri {max}.",
+  "business.quick.defaultThanks": "Na gode da odarku! Za mu sanar da ku da zarar ta shirya.",
+  "business.quick.defaultShortcut": "nagode",
+  "business.quick.saved": "An ajiye amsa mai sauri",
+  "business.quick.deleted": "An goge amsa mai sauri",
+  "business.labels.title": "Lakabi",
+  "business.labels.hint": "Sanya lakabi a hirarraki daga menu na hira ko bayananta, sannan ku tace da su a Hirarraki.",
+  "business.labels.add": "Sabon lakabi",
+  "business.labels.edit": "Gyara lakabi",
+  "business.labels.name": "Sunan lakabi",
+  "business.labels.color": "Launi",
+  "business.labels.colorName": "Launi {n}",
+  "business.labels.delete": "Goge lakabi",
+  "business.labels.deleteTitle": "A goge wannan lakabin?",
+  "business.labels.deleteBody": "Yana fita daga kowace hira da yake kanta. Hirarrakin suna nan yadda suke.",
+  "business.labels.chats_one": "Hira {count}",
+  "business.labels.chats_other": "Hirarraki {count}",
+  "business.labels.limit": "Kuna iya samun har lakabi {max}.",
+  "business.labels.empty": "Babu lakabi tukuna.",
+  "business.labels.default.newCustomer": "Sabon abokin ciniki",
+  "business.labels.default.newOrder": "Sabon oda",
+  "business.labels.default.pendingPayment": "Ana jiran biyan kuɗi",
+  "business.labels.default.paid": "An biya",
+  "business.labels.default.orderComplete": "An kammala oda",
+  "business.items.title": "Kataloji",
+  "business.items.empty": "Ƙara abin da kuke sayarwa: hoto, suna da farashi. Abokan ciniki suna ganinsa a bayanin martabarku, kuma kuna iya aika kowane abu cikin hira.",
+  "business.items.add": "Ƙara kaya",
+  "business.items.edit": "Gyara kaya",
+  "business.items.count": "{count} daga {max}",
+  "business.items.photos": "Hotuna",
+  "business.items.addPhoto": "Ƙara hoto",
+  "business.items.removePhoto": "Cire hoto",
+  "business.items.photosHint": "Har hotuna {max}. Na farko yana bayyana a katalojinku.",
+  "business.items.name": "Suna",
+  "business.items.price": "Farashi",
+  "business.items.priceHint": "A bar shi fanko don kada a nuna farashi",
+  "business.items.currency": "Nau'in kuɗi",
+  "business.items.description": "Bayani",
+  "business.items.link": "Hanyar haɗi",
+  "business.items.linkHint": "Shafin yanar gizo na wannan kaya, idan yana da shi",
+  "business.items.delete": "Cire daga kataloji",
+  "business.items.deleteTitle": "A cire wannan kaya?",
+  "business.items.deleteBody": "Yana fita daga katalojinku. Katunan da kuka riga kuka aika suna nan a hirarrakinsu.",
+  "business.items.saved": "An ajiye kaya",
+  "business.items.removed": "An cire kaya",
+  "business.items.uploading": "Ana ƙara hoto…",
+  "business.items.full": "Katalojinku ya cika (kaya {max}). Ku cire ɗaya don ƙara wani.",
+  "business.items.photoFailed": "Ba a iya ƙara wannan hoton ba. Ku gwada wani.",
 };

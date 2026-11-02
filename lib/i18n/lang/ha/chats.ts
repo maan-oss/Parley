@@ -85,13 +85,13 @@ export const ha: Translation<typeof en> = {
   "favorites.rowTitle": "Wanda aka fi so",
   "favorites.rowHint": "Ana nuna shi a Waɗanda aka fi so",
   "folders.new": "Sabuwar folda",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
+  "folders.auto": "Ƙara ta atomatik",
+  "folders.leaveOut": "Bar waje",
+  "folders.rule.groups": "Duk rukunoni",
+  "folders.rule.direct": "Duk hirarrakin mutum biyu",
+  "folders.rule.unread": "Duk hirarrakin da ba a karanta ba",
+  "folders.rule.excludeMuted": "Hirarrakin da aka kashe sauti",
+  "folders.rule.excludeRead": "Hirarrakin da kuka karanta",
   "folders.edit": "Gyara folda",
   "folders.name": "Sunan folda",
   "folders.chats": "Hirorin da ke cikin wannan folda",
@@ -334,11 +334,11 @@ export const ha: Translation<typeof en> = {
   "select.unfavourited_one": "An cire hira {count} daga waɗanda aka fi so",
   "select.unfavourited_other": "An cire hirarraki {count} daga waɗanda aka fi so",
   "alert.reacted": "Ya mayar da martani ga saƙonku",
-  "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.on": "Lakabi: {names}",
+  "labels.menu": "Sanya lakabi a hira",
+  "labels.sheetTitle": "Sanya lakabi a hira",
+  "labels.sheetHint": "Ku yi alama a lakabin da ya kamata wannan hira ta kasance da su.",
+  "labels.none": "Ba ku da wani lakabi tukuna. Ku ƙirƙiri ɗaya, sannan ku sanya shi a wannan hira.",
+  "labels.new": "Sabon lakabi",
+  "labels.saved": "An adana lakabi",
 };

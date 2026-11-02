@@ -32,10 +32,10 @@ export const ta: Translation<typeof en> = {
   "presence.lastSeenToday": "இன்று {time} மணிக்குக் கடைசியாகப் பார்க்கப்பட்டது",
   "presence.lastSeenYesterday": "நேற்று {time} மணிக்குக் கடைசியாகப் பார்க்கப்பட்டது",
   "presence.lastSeenOn": "{date} அன்று கடைசியாகப் பார்க்கப்பட்டது",
-  "size.bytes": "{n} B",
-  "size.kilobytes": "{n} KB",
-  "size.megabytes": "{n} MB",
-  "size.gigabytes": "{n} GB",
+  "size.bytes": "{n} B", // en
+  "size.kilobytes": "{n} KB", // en
+  "size.megabytes": "{n} MB", // en
+  "size.gigabytes": "{n} GB", // en
   "languageName.en": "ஆங்கிலம்",
   "languageName.hi": "இந்தி",
   "languageName.es": "ஸ்பானிஷ்",
@@ -109,8 +109,8 @@ export const ta: Translation<typeof en> = {
   "languageAll": "எல்லா மொழிகளும்",
   "languageNone": "\"{query}\" உடன் பொருந்தும் மொழி இல்லை",
   "languageButton": "மொழி: {name}",
-  "title.page": "{page} · Parley",
-  "title.unread": "({count}) {title}",
+  "title.page": "{page} · Parley", // en
+  "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "பக்கம் கிடைக்கவில்லை",
   "notFound.title": "இந்தப் பக்கம் இங்கு இல்லை",
   "notFound.text": "இணைப்பு உடைந்திருக்கலாம், அல்லது பக்கம் வேறு இடத்திற்கு நகர்ந்திருக்கலாம். உங்கள் உரையாடல்கள் நீங்கள் விட்ட இடத்திலேயே உள்ளன.",

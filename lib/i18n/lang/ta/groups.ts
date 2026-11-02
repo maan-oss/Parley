@@ -67,6 +67,8 @@ export const ta: Translation<typeof en> = {
   "admin.onlyAdmins": "நிர்வாகிகள் மட்டும்",
   "admin.note": "நிர்வாகிகள் எப்போதும் இவை அனைத்தையும் செய்யலாம். மாற்றங்கள் அனைவருக்கும் குழுவில் தெரியும்.",
   "admin.tags": "உறுப்பினர் குறிச்சொற்களை அமைத்தல்",
+  "admin.viral": "பலமுறை அனுப்பப்பட்ட செய்திகளைப் பகிர்தல்",
+  "admin.viralText": "சங்கிலிச் செய்திகளும் வதந்திகளும் பெரும்பாலும் “பலமுறை அனுப்பப்பட்டது” என்று வரும். “நிர்வாகிகள் மட்டும்” என்பதைத் தேர்ந்தெடுத்தால், மற்ற உறுப்பினர்கள் அவற்றை இந்தக் குழுவுக்கு அனுப்ப முடியாது.",
   "admin.tagsText": "அனைவரும்: ஒவ்வொரு உறுப்பினரும் தம் குறிச்சொல்லை அமைக்கலாம், நிர்வாகிகள் யாருடையதையும் அமைக்கலாம். நிர்வாகிகள் மட்டும்: நிர்வாகிகள் மட்டுமே குறிச்சொற்களை அமைப்பார்கள்.",
   "tags.yours": "உங்கள் உறுப்பினர் குறிச்சொல்",
   "tags.addHint": "இங்கே உங்கள் பெயருக்கு அருகில் ஒரு சிறு அடையாளம், “பொருளாளர்” போல",
@@ -119,7 +121,7 @@ export const ta: Translation<typeof en> = {
   "refused.ok": "சரி",
   "broadcast.recipients_one": "{count} பெறுநர்",
   "broadcast.recipients_other": "{count} பெறுநர்கள்",
-  "broadcast.separator": ", ",
+  "broadcast.separator": ", ", // en
   "broadcast.namesMore": "{names} மற்றும் மேலும் {count}",
   "broadcast.chosen": "தேர்ந்தவை",
   "broadcast.remove": "{name} ஐ நீக்கு",
@@ -154,9 +156,9 @@ export const ta: Translation<typeof en> = {
   "broadcast.readBy": "படித்தவர்கள்",
   "broadcast.deliveredTo": "சென்றடைந்தது",
   "broadcast.notDelivered": "இன்னும் சென்றடையவில்லை",
-  "broadcast.groupCount": "{title} · {count}",
+  "broadcast.groupCount": "{title} · {count}", // en
   "broadcast.sendingToList": "{recipients} க்கு அனுப்புகிறது…",
-  "broadcast.at": "{day} · {time}",
+  "broadcast.at": "{day} · {time}", // en
   "broadcast.backToList": "பட்டியலுக்குத் திரும்பு",
   "broadcast.subtitle": "ஒளிபரப்புப் பட்டியல் · {recipients}",
   "broadcast.created": "{when} அன்று உருவாக்கப்பட்டது",
@@ -184,6 +186,4 @@ export const ta: Translation<typeof en> = {
   "safety.stay": "இருக்கட்டும்",
   "safety.quiet": "நீங்கள் முடிவு செய்யும் வரை இதன் செய்திகள் மறைந்திருக்கும், ஒலியும் எழுப்பாது.",
   "safety.left": "நீங்கள் குழுவிலிருந்து வெளியேறினீர்கள்",
-  "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
 };

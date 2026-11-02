@@ -85,13 +85,13 @@ export const fi: Translation<typeof en> = {
   "favorites.rowTitle": "Suosikki",
   "favorites.rowHint": "Näkyy Suosikit-kohdassa",
   "folders.new": "Uusi kansio",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
+  "folders.auto": "Lisää automaattisesti",
+  "folders.leaveOut": "Jätä pois",
+  "folders.rule.groups": "Kaikki ryhmät",
+  "folders.rule.direct": "Kaikki kahdenkeskiset keskustelut",
+  "folders.rule.unread": "Kaikki lukemattomat keskustelut",
+  "folders.rule.excludeMuted": "Mykistetyt keskustelut",
+  "folders.rule.excludeRead": "Keskustelut, jotka olette lukeneet",
   "folders.edit": "Muokkaa kansiota",
   "folders.name": "Kansion nimi",
   "folders.chats": "Tämän kansion keskustelut",
@@ -334,11 +334,11 @@ export const fi: Translation<typeof en> = {
   "select.unfavourited_one": "{count} keskustelu poistettu suosikeista",
   "select.unfavourited_other": "{count} keskustelua poistettu suosikeista",
   "alert.reacted": "Reagoi viestiinne",
-  "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.on": "Tunnisteet: {names}",
+  "labels.menu": "Lisää keskustelulle tunniste",
+  "labels.sheetTitle": "Lisää keskustelulle tunniste",
+  "labels.sheetHint": "Valitse tunnisteet, jotka tällä keskustelulla on.",
+  "labels.none": "Teillä ei ole vielä yhtään tunnistetta. Luo yksi ja lisää se tälle keskustelulle.",
+  "labels.new": "Uusi tunniste",
+  "labels.saved": "Tunnisteet tallennettu",
 };
