@@ -34,6 +34,11 @@ import {
   createDirect,
   createGroup,
   communityGroups,
+  communityInfo,
+  editCommunity,
+  addGroupToCommunity,
+  removeGroupFromCommunity,
+  addableGroups,
   listCommunities,
   setCommunityMembership,
   contactsOf,
@@ -68,6 +73,8 @@ import {
   answerJoinRequest as answerRequestServer,
   cancelJoinRequest as cancelRequestServer,
   setLinkApproval as setApprovalServer,
+  admitAll as admitAllServer,
+  lockCallRoom as lockRoomServer,
   removeFromCall as removeFromCallServer,
   openCallLink as openLink,
   revokeCallLink as revokeLink,
@@ -934,6 +941,39 @@ export async function groupsInCommunity(communityId: string) {
   return await communityGroups(userId, communityId);
 }
 
+// A community's page: how many are in it, and its groups with their counts.
+export async function communityDetails(communityId: string) {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return await communityInfo(userId, typeof communityId === "string" ? communityId : "");
+}
+
+// A community's admins change its name and description, and add or take out groups.
+export async function updateCommunity(communityId: string, patch: { name?: string; description?: string }): Promise<Result> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return await editCommunity(userId, communityId, patch ?? {});
+}
+
+export async function addCommunityGroup(communityId: string, chatId: string): Promise<Result> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return await addGroupToCommunity(userId, communityId, chatId);
+}
+
+export async function removeCommunityGroup(communityId: string, chatId: string): Promise<Result> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return await removeGroupFromCommunity(userId, communityId, chatId);
+}
+
+// The groups this person could add to the community: ones they are an admin of that are in no community yet.
+export async function groupsToAdd(communityId: string): Promise<string[]> {
+  const userId = await requireUser();
+  if (!userId) return [];
+  return await addableGroups(userId, communityId);
+}
+
 // The card of someone the Calls screen can call, as this account sees it. Calling them makes them a contact (startCall).
 export async function callableUser(otherId: string): Promise<Result<{ user: User }>> {
   const userId = await requireUser();
@@ -1220,10 +1260,17 @@ export async function groupSignal(callId: string, to: string, cipher: string): P
 
 // `approval`: "Require approval to join", so people who open the link wait until this person lets them in.
 // `until`: a link for an event lasts until a few hours after it ends instead of a day.
-export async function newCallLink(media: CallMedia, approval = false, until?: number): Promise<Result<{ linkId: string; token: string; expiresAt: number; media: CallMedia }>> {
+// `plan`: how long it works when picked (`expiresAt`: a week from now, or a date), and the time of its call (`startsAt`).
+export async function newCallLink(
+  media: CallMedia,
+  approval = false,
+  until?: number,
+  plan?: { expiresAt?: number; startsAt?: number },
+): Promise<Result<{ linkId: string; token: string; expiresAt: number; media: CallMedia; startsAt?: number }>> {
   const userId = await requireUser();
   if (!userId) return failure("session.signInAgain");
-  return await createLink(userId, media, approval === true, typeof until === "number" ? until : undefined);
+  const picked = plan && typeof plan === "object" ? { expiresAt: plan.expiresAt, startsAt: plan.startsAt } : undefined;
+  return await createLink(userId, media, approval === true, typeof until === "number" ? until : undefined, picked);
 }
 
 // The page behind a link, before joining.
@@ -1306,6 +1353,20 @@ export async function setLinkApproval(linkId: string, on: boolean): Promise<Resu
   const userId = await requireUser();
   if (!userId) return failure("session.signInAgain");
   return await setApprovalServer(userId, typeof linkId === "string" ? linkId : "", on === true);
+}
+
+// The link's maker lets everyone waiting in at once.
+export async function admitAllWaiting(linkId: string): Promise<Result<{ admitted: number }>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return await admitAllServer(userId, typeof linkId === "string" ? linkId : "");
+}
+
+// The link's maker locks its room (nobody new comes in) or unlocks it.
+export async function lockCallRoom(linkId: string, on: boolean): Promise<Result> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return await lockRoomServer(userId, typeof linkId === "string" ? linkId : "", on === true);
 }
 
 // The link's maker takes someone out of its call (and with `block`, blocks them too).

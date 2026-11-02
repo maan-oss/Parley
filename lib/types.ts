@@ -336,7 +336,10 @@ export interface Chat {
   // A group's photo, or for a one-to-one chat the other person's photo as this viewer may see it. "" for none.
   photo: string;
   description: string;
+  // Everyone in it. In a community's announcements, someone who isn't one of its admins has only the admins and themselves
+  // here, as WhatsApp keeps the members of an announcement group from each other, and `memberCount` says how many are in it.
   memberIds: Id[];
+  memberCount?: number;
   // Who can post in an announcement channel, and who manages a group. Set when the chat is created.
   admins: Id[];
   communityId: Id | null;
@@ -562,6 +565,8 @@ export interface CallLinkInfo {
   endedAt?: number;
   // "Require approval to join" is on: people who open it wait until its maker lets them in.
   approval?: boolean;
+  // A link made for a call at a set time: when it starts.
+  startsAt?: number;
 }
 
 export interface ScheduledCall {
@@ -600,6 +605,8 @@ export interface Community {
   hue: number;
   announcementChatId: Id;
   joined: boolean;
+  // This person is one of its admins (an admin of its announcements): they edit it and add or remove its groups.
+  admin?: boolean;
 }
 
 export interface Settings {

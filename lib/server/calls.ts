@@ -10,7 +10,7 @@ import { acceptRequestFrom, chatRow, commitOp, isBlocked, isMember, labelFor, ma
 import { one, tx } from "./pg";
 import { docPrivacy, readDoc } from "./docs";
 import { pushToUser } from "./push";
-import { addGuest, audience, endLink, hasAccess, insertLink, linkById, linkByToken, linkState, logEntry, setApproval, type CallLinkRow, type LinkState } from "./call-links";
+import { addGuest, audience, checkedStart, endLink, hasAccess, insertLink, linkById, linkByToken, linkState, logEntry, setApproval, type CallLinkRow, type LinkState } from "./call-links";
 import { isGuestId } from "./guests";
 import type { CallLog, CallMedia, CallResult, User } from "../types";
 import { MAX_SIGNAL_CHARS, type CallEvent, type CallMode, type GroupEvent, type SealedSignal } from "../protocol";
@@ -450,6 +450,9 @@ interface LiveGroup {
   // A group's voice chat, as WhatsApp's: it rings nobody (the group sees it's on, and joins from the chat), it's voice
   // only, and it goes on until everyone has left, or until someone has been alone in it for VOICE_CHAT_ALONE_MS.
   voiceChat: boolean;
+  // A call link's room its maker locked: nobody new joins or asks to (the people waiting can still be let in). It lasts as
+  // long as this call does.
+  locked: boolean;
 }
 
 // How long a voice chat waits with one person in it (nobody joined yet, or everyone else left) before it ends.
@@ -620,6 +623,7 @@ async function startGroupCall$impl(caller: string, chatId: string, media: CallMe
     removed: new Set(),
     guestsOnly: null,
     voiceChat,
+    locked: false,
   };
   groupsByChat.set(chatId, grp);
 
@@ -689,6 +693,8 @@ async function enterRoom(grp: LiveGroup, userId: string, plain: boolean, tab?: s
     // join it. Someone its maker took out of this call can't come back into it.
     if (grp.link) {
       if (grp.removed.has(userId)) return failure("calls.removedFromCall");
+      // A locked room takes nobody new: only its maker, and whoever the maker let in from the waiting room.
+      if (grp.locked && userId !== grp.link.creator_id && !grp.admitted.has(userId) && !lobbies.get(grp.link.id)?.has(userId)) return failure("calls.roomLocked");
       for (const m of new Set([grp.link.creator_id, ...grp.members.keys()])) {
         if (m === userId) continue;
         if ((await isBlocked(m, userId)) || (await isBlocked(userId, m))) return failure("calls.cantJoin");
@@ -740,8 +746,9 @@ async function enterRoom(grp: LiveGroup, userId: string, plain: boolean, tab?: s
   voiceChatAlone(grp);
   for (const [id] of others) groupEvent(id, { kind: "joined", callId, userId, video: false, screen: false, muted: false });
   await tellRoom(grp, liveEvent(grp));
-  // The link's maker, coming into the call, sees who is waiting to be let in.
+  // The link's maker, coming into the call, sees who is waiting to be let in. Anyone let into a locked room sees it's locked.
   if (grp.link && userId === grp.link.creator_id) tellLobby(grp.link);
+  if (grp.link && grp.locked) groupEvent(userId, { kind: "lock", linkId: grp.link.id, locked: true });
   if (!isGuestId(userId) && grp.guestsOnly) {
     clearTimeout(grp.guestsOnly);
     grp.guestsOnly = null;
@@ -904,6 +911,34 @@ async function setLinkApproval$impl(actor: string, linkId: string, on: boolean):
   return { ok: true };
 }
 
+// The link's maker lets everyone waiting in at once (Admit all). One request however many are waiting, so a full waiting room
+// comes in together rather than one by one.
+async function admitAll$impl(actor: string, linkId: string): Promise<LinkResult<{ admitted: number }>> {
+  const grp = groupsByChat.get(linkId);
+  if (!grp?.link || grp.link.creator_id !== actor) return failure("calls.onlyCreatorApproves");
+  if (!grp.members.has(actor)) return failure("calls.ended");
+  const lobby = lobbies.get(linkId);
+  const ids = [...(lobby?.keys() ?? [])];
+  for (const id of ids) {
+    lobby?.delete(id);
+    grp.admitted.add(id);
+    groupEvent(id, { kind: "admission", linkId, state: "admitted" });
+  }
+  tellLobby(grp.link);
+  return { ok: true, admitted: ids.length };
+}
+
+// The link's maker locks the room, or unlocks it. Locked, nobody new can join or ask to join: the link's page says the call
+// is locked. Whoever is in it stays, and the people already waiting can still be let in. Everyone in the call sees the lock.
+async function lockCallRoom$impl(actor: string, linkId: string, on: boolean): Promise<LinkResult> {
+  const grp = groupsByChat.get(linkId);
+  if (!grp?.link || grp.link.creator_id !== actor) return failure("calls.onlyCreatorLocks");
+  if (!grp.members.has(actor)) return failure("calls.ended");
+  grp.locked = on === true;
+  for (const id of grp.members.keys()) groupEvent(id, { kind: "lock", linkId, locked: grp.locked });
+  return { ok: true };
+}
+
 // The link's maker takes someone out of its call, as WhatsApp's Remove does, and with Remove & block blocks them too. They
 // see who removed them, and can't come back into this call.
 async function removeFromCall$impl(actor: string, callId: string, userId: string, block: boolean): Promise<LinkResult> {
@@ -939,7 +974,21 @@ async function callLinkPreviewForGuest$impl(token: string): Promise<CallLinkPrev
     const p = await publicPerson(id);
     if (p) inCall.push(p);
   }
-  return { state, linkId: row.id, media: row.media, creator, mine: false, expiresAt: row.expires_at, inCall, full: inCall.length >= callMax(), max: callMax(), approval: true, guest: true };
+  return {
+    state,
+    linkId: row.id,
+    media: row.media,
+    creator,
+    mine: false,
+    expiresAt: row.expires_at,
+    inCall,
+    full: inCall.length >= callMax(),
+    max: callMax(),
+    approval: true,
+    guest: true,
+    ...(row.starts_at ? { startsAt: row.starts_at } : {}),
+    ...(grp?.locked ? { locked: true } : {}),
+  };
 }
 
 // A person as anyone may see them: the name and colour, and the photo only when its owner shows it to everyone.
@@ -958,6 +1007,8 @@ async function linkForGuest$impl(token: string): Promise<LinkResult<{ link: Call
   if (refused) return failure(refused);
   const grp = groupsByChat.get(row.id);
   if (grp && grp.members.size >= callMax()) return failure("calls.full", { count: callMax() });
+  // A locked room makes no new guest account: there would be nothing for it to join.
+  if (grp?.locked) return failure("calls.roomLocked");
   return { ok: true, link: row };
 }
 
@@ -1264,15 +1315,25 @@ async function logLinkCall(grp: LiveGroup) {
   for (const id of grp.attended) await upsertLinkLog(row, id, { at: grp.startedAt, duration });
 }
 
-function createCallLink$impl(userId: string, media: CallMedia, approval?: boolean, until?: number): Promise<LinkResult<{ linkId: string; token: string; expiresAt: number; media: CallMedia }>> {
+// `plan`: how long the link works (`expiresAt`, a week or a date its maker picked) and the time of its call (`startsAt`), for a
+// link made with those choices (lib/server/call-links.ts linkExpiry). Without it, the link works for a day.
+type MadeLink = LinkResult<{ linkId: string; token: string; expiresAt: number; media: CallMedia; startsAt?: number }>;
+function createCallLink$impl(userId: string, media: CallMedia, approval?: boolean, until?: number, plan?: unknown): Promise<MadeLink> {
   if (media !== "voice" && media !== "video") return Promise.resolve(failure("calls.pickMedia"));
+  const p = plan && typeof plan === "object" ? (plan as Record<string, unknown>) : {};
+  const expiresAt = typeof p.expiresAt === "number" && Number.isFinite(p.expiresAt) ? p.expiresAt : undefined;
+  const now = Date.now();
+  // A start that isn't a time Parley can keep is refused, rather than made into a link with no time.
+  const startsAt = p.startsAt === undefined ? undefined : (checkedStart(now, p.startsAt) ?? null);
+  if (startsAt === null) return Promise.resolve(failure("calls.badStart"));
+  if (expiresAt !== undefined && expiresAt < now) return Promise.resolve(failure("calls.badExpiry"));
   // The count of recent links, the insert and the log entry are one write, so the limit holds under concurrency.
-  return tx(async (): Promise<LinkResult<{ linkId: string; token: string; expiresAt: number; media: CallMedia }>> => {
+  return tx(async (): Promise<MadeLink> => {
     const recent = await one<{ n: number }>("SELECT COUNT(*) AS n FROM call_links WHERE creator_id = ? AND created_at > ?", [userId, Date.now() - 3_600_000]);
     if ((recent?.n ?? 0) >= 30) return failure("calls.tooManyLinks");
-    const { row, token } = await insertLink(userId, media, approval === true, until);
+    const { row, token } = await insertLink(userId, media, approval === true, typeof until === "number" ? until : undefined, { expiresAt, startsAt });
     await upsertLinkLog(row, userId);
-    return { ok: true, linkId: row.id, token, expiresAt: row.expires_at, media };
+    return { ok: true, linkId: row.id, token, expiresAt: row.expires_at, media, ...(row.starts_at ? { startsAt: row.starts_at } : {}) };
   });
 }
 
@@ -1283,8 +1344,23 @@ export interface LinkPerson {
   photo: string;
 }
 
+// `startsAt`: the link was made for a call at that time. `locked`: its maker locked the room, so nobody new can come in now.
 export type CallLinkPreview =
-  | { state: "open"; linkId: string; media: CallMedia; creator: LinkPerson; mine: boolean; expiresAt: number; inCall: LinkPerson[]; full: boolean; max: number; approval: boolean; guest?: boolean }
+  | {
+      state: "open";
+      linkId: string;
+      media: CallMedia;
+      creator: LinkPerson;
+      mine: boolean;
+      expiresAt: number;
+      inCall: LinkPerson[];
+      full: boolean;
+      max: number;
+      approval: boolean;
+      guest?: boolean;
+      startsAt?: number;
+      locked?: boolean;
+    }
   | { state: "expired" | "ended" | "invalid"; creatorName: string };
 
 const person = (u: User): LinkPerson => ({ id: u.id, name: u.name, hue: u.hue, photo: u.photo });
@@ -1315,6 +1391,8 @@ async function callLinkPreview$impl(viewerId: string, token: string): Promise<Ca
     full: inCall.length >= callMax() && !inCall.some((p) => p.id === viewerId),
     max: callMax(),
     approval: row.approval,
+    ...(row.starts_at ? { startsAt: row.starts_at } : {}),
+    ...(grp?.locked && row.creator_id !== viewerId ? { locked: true } : {}),
   };
 }
 
@@ -1336,7 +1414,7 @@ async function openCallLink$impl(userId: string, token: string): Promise<LinkRes
 }
 
 export type CallLinkRoomInfo =
-  | { ok: true; linkId: string; media: CallMedia; creator: LinkPerson; mine: boolean; expiresAt: number; approval: boolean }
+  | { ok: true; linkId: string; media: CallMedia; creator: LinkPerson; mine: boolean; expiresAt: number; approval: boolean; startsAt?: number; locked?: boolean }
   | Failure;
 
 // What the room screen needs before it joins, or why this person can't be in it.
@@ -1347,7 +1425,17 @@ async function callLinkRoomInfo$impl(userId: string, linkId: string): Promise<Ca
   if (refused) return failure(refused);
   const creator = await userFor(userId, row.creator_id);
   if (!creator) return failure("calls.linkGone");
-  return { ok: true, linkId: row.id, media: row.media, creator: person(creator), mine: row.creator_id === userId, expiresAt: row.expires_at, approval: row.approval };
+  return {
+    ok: true,
+    linkId: row.id,
+    media: row.media,
+    creator: person(creator),
+    mine: row.creator_id === userId,
+    expiresAt: row.expires_at,
+    approval: row.approval,
+    ...(row.starts_at ? { startsAt: row.starts_at } : {}),
+    ...(groupsByChat.get(row.id)?.locked ? { locked: true } : {}),
+  };
 }
 
 // Joins the link's room, opening it if nobody is in it yet. Refused without the link, or once it has stopped working.
@@ -1396,10 +1484,26 @@ function openLinkRoom(row: CallLinkRow, startedBy: string): LiveGroup {
     removed: new Set(),
     guestsOnly: null,
     voiceChat: false,
+    locked: false,
   };
-  room.expiry = setTimeout(() => void finishGroup(room, "expired"), Math.max(0, row.expires_at - Date.now()));
+  closeAtExpiry(room, row.expires_at);
   groupsByChat.set(row.id, room);
   return room;
+}
+
+// The room closes when its link stops working. A timer can wait at most about 24 days (a longer one fires at once), and a link
+// can work for up to two years, so a far end is waited for in steps.
+const TIMER_MAX_MS = 2_000_000_000;
+function closeAtExpiry(room: LiveGroup, at: number) {
+  const left = at - Date.now();
+  room.expiry = setTimeout(
+    () => {
+      if (groupsByChat.get(room.chatId) !== room) return;
+      if (left > TIMER_MAX_MS) closeAtExpiry(room, at);
+      else void finishGroup(room, "expired");
+    },
+    Math.max(0, Math.min(left, TIMER_MAX_MS)),
+  );
 }
 
 // Adds people to a one-to-one call, as WhatsApp's add-people button does. The call moves to a room of its own (a call
@@ -1509,6 +1613,8 @@ export const addToCall = liveFn("calls.addToCall", addToCall$impl);
 export const answerJoinRequest = liveFn("calls.answerJoinRequest", answerJoinRequest$impl);
 export const cancelJoinRequest = liveFn("calls.cancelJoinRequest", cancelJoinRequest$impl);
 export const setLinkApproval = liveFn("calls.setLinkApproval", setLinkApproval$impl);
+export const admitAll = liveFn("calls.admitAll", admitAll$impl);
+export const lockCallRoom = liveFn("calls.lockCallRoom", lockCallRoom$impl);
 export const removeFromCall = liveFn("calls.removeFromCall", removeFromCall$impl);
 export const callLinkPreviewForGuest = liveFn("calls.callLinkPreviewForGuest", callLinkPreviewForGuest$impl);
 export const linkForGuest = liveFn("calls.linkForGuest", linkForGuest$impl);

@@ -6,7 +6,7 @@ import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { AlarmClock, CalendarDays, X } from "lucide-react";
+import { AlarmClock, CalendarDays, Link2, Phone, X } from "lucide-react";
 import { messagePreview } from "@/lib/preview";
 import { openWith } from "@/lib/e2e/secret";
 import type { Id, Reminder } from "@/lib/types";
@@ -91,7 +91,8 @@ export function DueReminders() {
     if (!r) return;
     window.history.replaceState(window.history.state, "", window.location.pathname);
     act({ type: "unremind", id: r.id });
-    openAt(router, r.content.chatId, r.content.messageId);
+    if (r.content.kind === "link") router.push(r.content.url);
+    else openAt(router, r.content.chatId, r.content.messageId);
   }, [all, act, router]);
   if (!now) return null;
   const due = all.filter((r) => r.at <= now && r.at > now - DAY).slice(-2);
@@ -99,16 +100,20 @@ export function DueReminders() {
     <div className="pointer-events-none fixed inset-x-3 top-[calc(env(safe-area-inset-top)+10px)] z-[65] mx-auto flex max-w-[400px] flex-col gap-2 md:inset-x-auto md:end-6 md:top-6 md:w-[360px]">
       <AnimatePresence initial={false}>
         {due.map((r) => {
-          const chat = state.chats.find((c) => c.id === r.content.chatId);
-          const m = (state.messages[r.content.chatId] ?? []).find((x) => x.id === r.content.messageId && !x.deleted);
+          // A call link's call set for this time: its card leads to the call.
+          const link = r.content.kind === "link";
+          const chat = link ? undefined : state.chats.find((c) => c.id === r.content.chatId);
+          const m = link ? undefined : (state.messages[r.content.chatId] ?? []).find((x) => x.id === r.content.messageId && !x.deleted);
           const event = r.content.kind === "event";
           const sender = m ? state.users[m.senderId] : undefined;
-          const title = event ? (m?.meta.title ?? r.content.title) : t("chats.reminder.alertTitle");
-          const line = !m
-            ? r.content.body || t("chats.reminder.gone")
-            : event
-              ? `${format.date(m.meta.startsAt ?? 0)} · ${format.clock(m.meta.startsAt ?? 0)}`
-              : `${m.senderId === state.me.id ? t("common.you") : (sender?.name.split(" ")[0] ?? t("common.unknown"))}: ${messagePreview(m, lang)}`;
+          const title = link ? r.content.title : event ? (m?.meta.title ?? r.content.title) : t("chats.reminder.alertTitle");
+          const line = link
+            ? r.content.body
+            : !m
+              ? r.content.body || t("chats.reminder.gone")
+              : event
+                ? `${format.date(m.meta.startsAt ?? 0)} · ${format.clock(m.meta.startsAt ?? 0)}`
+                : `${m.senderId === state.me.id ? t("common.you") : (sender?.name.split(" ")[0] ?? t("common.unknown"))}: ${messagePreview(m, lang)}`;
           const done = () => act({ type: "unremind", id: r.id });
           return (
             <motion.div
@@ -125,7 +130,11 @@ export function DueReminders() {
             >
               <div className="flex items-center gap-3">
                 <span className="relative shrink-0">
-                  {event || !chat ? (
+                  {link ? (
+                    <span className="metal grid size-11 place-items-center rounded-full">
+                      <Link2 size={19} aria-hidden />
+                    </span>
+                  ) : event || !chat ? (
                     <span className="metal grid size-11 place-items-center rounded-full">
                       <CalendarDays size={19} aria-hidden />
                     </span>
@@ -147,6 +156,17 @@ export function DueReminders() {
                   <X size={18} aria-hidden />
                 </button>
               </div>
+              {link && (
+                <Button
+                  className="mt-3 w-full"
+                  onClick={() => {
+                    done();
+                    router.push(r.content.url);
+                  }}
+                >
+                  <Phone size={17} /> {t("calls.link.joinCall")}
+                </Button>
+              )}
               {chat && (
                 <Button
                   className="mt-3 w-full"

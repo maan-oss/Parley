@@ -11,7 +11,7 @@ import { accountKey } from "@/lib/import/vault";
 import { sealWith } from "@/lib/e2e/secret";
 import type { Translate } from "@/lib/i18n";
 import type { Formatters } from "@/lib/i18n/format";
-import type { Chat, Id, Message, State } from "@/lib/types";
+import type { CallMedia, Chat, Id, Message, State } from "@/lib/types";
 import { useI18n } from "./i18n";
 import { PickerSheet } from "./pickers";
 import { DateTimeCard } from "./schedule";
@@ -230,6 +230,27 @@ export function useEventReminder() {
     if (at < Date.now() + 30_000) return "past";
     const alert = eventAlert(m, before, state, t, format);
     const done = await setReminder(act, current?.id ?? uid(), at, { v: 1, kind: "event", chatId: m.chatId, messageId: m.id, before, auto, ...alert, url: `/chats/${m.chatId}#m-${m.id}` });
+    return done ? "set" : "locked";
+  };
+}
+
+// ----- A call link's call set for a time (call-link.tsx) -----
+
+// Sets (or moves) this person's reminder for a link's call, `before` minutes before it starts. The alert names the kind of call
+// and whose it is, and opens the link's room. Answers as useEventReminder does.
+export function useLinkReminder() {
+  const { state, act } = useApp();
+  const { t, format } = useI18n();
+  return async (link: { id: Id; startsAt: number; media: CallMedia; creatorId: Id }, before: number, current?: OpenedReminder): Promise<"set" | "past" | "locked"> => {
+    const at = link.startsAt - before * MIN;
+    if (at < Date.now() + 30_000) return "past";
+    const mine = link.creatorId === state.me.id;
+    const name = state.users[link.creatorId]?.name.split(" ")[0] ?? t("common.someone");
+    const video = link.media === "video";
+    const title = mine ? t(video ? "calls.link.remindMineVideo" : "calls.link.remindMineVoice") : t(video ? "calls.link.remindVideo" : "calls.link.remindVoice", { name });
+    const time = format.clock(link.startsAt);
+    const body = before === 0 ? t("thread.event.remind.startsNow", { time }) : before >= 1440 ? t("thread.event.remind.startsTomorrow", { time }) : t("thread.event.remind.startsAt", { time });
+    const done = await setReminder(act, current?.id ?? uid(), at, { v: 1, kind: "link", chatId: link.id, messageId: link.id, before, title, body, url: `/call-room/${link.id}` });
     return done ? "set" : "locked";
   };
 }

@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { useCallback, useEffect, useEffectEvent, useRef, useState, type CSSProperties, type RefObject } from "react";
-import { Check, Hand, LayoutGrid, Lock, MessageSquareText, MicOff, MonitorOff, MonitorUp, Phone, Pin, PinOff, Rows2, SwitchCamera, UserMinus, UserPlus, Users, Volume2, X } from "lucide-react";
+import { Check, Hand, LayoutGrid, Lock, MessageSquareText, Mic, MicOff, MonitorOff, MonitorUp, Phone, Pin, PinOff, Rows2, ShieldAlert, SwitchCamera, UserMinus, UserPlus, Users, Volume2, X } from "lucide-react";
 // The camera of a video call, drawn to match the chat header's call keys (call-glyphs.tsx).
 import { VideoGlyph as Video } from "./call-glyphs";
 import { cn } from "@/lib/cn";
@@ -16,7 +16,8 @@ import { useCallSpeaker, useDeviceChoice } from "./call-devices";
 import { useEffectsSupported } from "./camera-effects";
 import { EffectsIcon, EffectsTray } from "./call-effects";
 import { problemDevice } from "./call-media";
-import { canMuteNow, GROUP_END_KEY, MUTE_LIMIT, type GroupView } from "./group-call-controller";
+import { canMuteNow, GROUP_END_KEY, handQueue, MUTE_LIMIT, type GroupView } from "./group-call-controller";
+import { lookalikeOf, mixedScripts } from "@/lib/guest-name";
 import { useI18n } from "./i18n";
 import { useApp, useGroupView } from "./provider";
 import { Band } from "./banner";
@@ -371,6 +372,8 @@ const RING_SHOWN_MS = 40_000;
 // ring; and the notice over the call that says who joined, left or raised a hand. `others` are the people in the group who
 // aren't in the call (none for a call link's room). `host` is for the person who made a call link, in its room: they let
 // people in from its waiting room, can turn "Require approval to join" on and off, and can remove people from the call.
+// `admin`: this person is an admin of the group whose voice chat this is: they invite people to speak, put hands down, and
+// mute without the limits everyone else has. A call link's maker can also lock the room (`host.locked`).
 export function GroupStage({
   tiles,
   others,
@@ -378,13 +381,15 @@ export function GroupStage({
   onPeople,
   layout,
   host,
+  admin = false,
 }: {
   tiles: Tile[];
   others: Id[];
   people: boolean;
   onPeople: (open: boolean) => void;
   layout: CallLayout;
-  host?: { approval: boolean; onApproval: (on: boolean) => void };
+  host?: { approval: boolean; onApproval: (on: boolean) => void; locked: boolean; onLock: (on: boolean) => void };
+  admin?: boolean;
 }) {
   const { state, groupController: controller, toast } = useApp();
   const group = useGroupView();
@@ -397,6 +402,8 @@ export function GroupStage({
   const [rung, setRung] = useState<Record<Id, number>>({});
   // The person the link's maker is about to remove, while "Remove {name}?" is up.
   const [removing, setRemoving] = useState<Tile | null>(null);
+  // The guest whose name the link's maker is checking before letting them in.
+  const [checking, setChecking] = useState<Id | null>(null);
   // Whoever spoke last, for the speaker view and the spotlight.
   const [speaker, setSpeaker] = useState<string | null>(null);
   const onSpeaking = useCallback((key: string) => setSpeaker(key), []);
@@ -415,8 +422,25 @@ export function GroupStage({
     const u = person(n.userId);
     const name = firstName(n.userId);
     const text =
-      n.kind === "joined" ? t("calls.notice.joined", { name }) : n.kind === "left" ? t("calls.notice.left", { name }) : n.kind === "hand" ? t("calls.notice.hand", { name }) : t("calls.notice.mutedYou", { name });
-    const line = n.kind === "joined" ? t("calls.notice.joinedLine") : n.kind === "left" ? t("calls.notice.leftLine") : n.kind === "hand" ? t("calls.notice.handLine") : t("calls.notice.mutedYouLine");
+      n.kind === "joined"
+        ? t("calls.notice.joined", { name })
+        : n.kind === "left"
+          ? t("calls.notice.left", { name })
+          : n.kind === "hand"
+            ? t("calls.notice.hand", { name })
+            : n.kind === "loweredYou"
+              ? t("calls.notice.loweredYou", { name })
+              : t("calls.notice.mutedYou", { name });
+    const line =
+      n.kind === "joined"
+        ? t("calls.notice.joinedLine")
+        : n.kind === "left"
+          ? t("calls.notice.leftLine")
+          : n.kind === "hand"
+            ? t("calls.notice.handLine")
+            : n.kind === "loweredYou"
+              ? t("calls.notice.loweredYouLine")
+              : t("calls.notice.mutedYouLine");
     return { id: n.id, name: fullName(n.userId), hue: u?.hue ?? 200, photo: u?.photo, line, text };
   });
   const message = async (userId: Id) => {
@@ -437,9 +461,21 @@ export function GroupStage({
     }
   };
   // Why "Mute {name}" can't be used right now, when it can't (WhatsApp's limits on muting someone else).
-  const muteBlock = currentPeer && !currentPeer.muted && now && !canMuteNow(group, currentPeer, now) ? ((group.muteCounts[currentPeer.id] ?? 0) >= MUTE_LIMIT ? t("calls.mute.limit", { name: current!.name }) : t("calls.mute.wait", { name: current!.name })) : null;
-  // You first, then everyone else in the call, as the list in WhatsApp's call does.
-  const listed = [...tiles.filter((x) => x.mine), ...tiles.filter((x) => !x.mine)];
+  const muteBlock =
+    currentPeer && !currentPeer.muted && now && !canMuteNow(group, currentPeer, now, admin && group.voiceChat)
+      ? (group.muteCounts[currentPeer.id] ?? 0) >= MUTE_LIMIT
+        ? t("calls.mute.limit", { name: current!.name })
+        : t("calls.mute.wait", { name: current!.name })
+      : null;
+  // The raised hands in the order they went up: the first is next to speak.
+  const queue = handQueue(group.peers).map((p) => p.id);
+  const placeOf = (key: string) => queue.indexOf(key) + 1;
+  // You first, then the raised hands in their order, then everyone else in the call, as the list in WhatsApp's call does.
+  const listed = [
+    ...tiles.filter((x) => x.mine),
+    ...tiles.filter((x) => !x.mine && x.hand).sort((a, b) => placeOf(a.key) - placeOf(b.key)),
+    ...tiles.filter((x) => !x.mine && !x.hand),
+  ];
   const addable = others.map((id) => ({ id, name: person(id)?.name ?? t("common.someone"), hue: person(id)?.hue ?? 200, photo: person(id)?.photo }));
   const spotlit = !!pin || layout === "speaker" || tiles.some((x) => x.screen && x.stream);
   // The waiting room, for the link's maker: who asked to join, oldest first.
@@ -455,6 +491,15 @@ export function GroupStage({
   };
   const asking = waiting[0];
   const askingName = asking ? fullName(asking) : "";
+  const askingGuest = !!asking && person(asking)?.guest === true;
+  const admitAll = async () => {
+    const count = waiting.length;
+    const r = await controller.answerAll(true);
+    toast(r.ok ? t("calls.request.admitted", { count }) : errorText(r));
+  };
+  // A guest's name, for the check: what they typed, and anyone you know on Parley it looks like (lib/guest-name.ts).
+  const checkingName = checking ? (person(checking)?.name ?? "") : "";
+  const lookalike = checking ? lookalikeOf(checkingName, Object.values(state.users).filter((u) => !u.guest && u.id !== state.me.id && u.id !== checking)) : null;
   return (
     <>
       <CallGrid tiles={tiles} pinned={pin} layout={layout} speaker={speaker} reactions={group.reactions} onPress={(x) => setSheet(x)} onSpeaking={onSpeaking} />
@@ -466,6 +511,31 @@ export function GroupStage({
           // Someone asking to join, as WhatsApp's waiting room shows it over the call: who, with Deny and Approve. Anyone
           // else waiting is counted under it, and the list of people has them all.
           <AnimatePresence initial={false}>
+            {/* A voice chat's admin asked this person to speak: they choose, their microphone is never opened for them. */}
+            {group.speakAsk && (
+              <motion.div
+                key="speak-ask"
+                role="alertdialog"
+                aria-label={t("group-call.voiceChat.askTitle", { name: firstName(group.speakAsk) })}
+                data-speak-ask
+                initial={{ opacity: 0, y: 10, scale: 0.97 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 6, scale: 0.98 }}
+                transition={{ duration: 0.2 }}
+                className="pointer-events-auto mb-2 flex w-full max-w-[380px] items-center gap-3 rounded-[20px] bg-(--call-card)/95 p-2.5 ps-3 text-(--call-ink) shadow-[0_14px_36px_-14px_rgb(0_0_0/0.85)] ring-1 ring-white/[0.07] backdrop-blur-md"
+              >
+                <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#f5b400] text-[#1f1d1a]" aria-hidden>
+                  <Mic size={17} strokeWidth={2.2} />
+                </span>
+                <p className="min-w-0 flex-1 text-[14px] leading-snug font-medium">{t("group-call.voiceChat.askTitle", { name: firstName(group.speakAsk) })}</p>
+                <button type="button" onClick={() => controller.answerSpeak(false)} className="h-9 shrink-0 rounded-full px-3 text-[14px] font-semibold text-(--call-dim) transition-colors hover:bg-white/[0.06] hover:text-white focus-light">
+                  {t("group-call.voiceChat.askNotNow")}
+                </button>
+                <button type="button" onClick={() => controller.answerSpeak(true)} className="h-9 shrink-0 rounded-full bg-white px-3.5 text-[14px] font-semibold text-(--call-stage) transition-transform active:scale-[0.96] focus-light">
+                  {t("group-call.voiceChat.askUnmute")}
+                </button>
+              </motion.div>
+            )}
             {asking && (
               <motion.div
                 key={`ask-${asking}`}
@@ -482,9 +552,25 @@ export function GroupStage({
                 </p>
                 <div className="flex items-center gap-3 ps-0.5">
                   <Avatar name={askingName} hue={person(asking)?.hue ?? 200} photo={person(asking)?.photo} size={36} />
-                  <span className="min-w-0 flex-1" aria-hidden>
-                    <span className="block truncate text-[14.5px] leading-tight font-semibold">{askingName}</span>
-                    <span className="block truncate text-[13px] text-(--call-dim)">{t("calls.request.line")}</span>
+                  <span className="min-w-0 flex-1">
+                    <span aria-hidden className="block truncate text-[14.5px] leading-tight font-semibold">
+                      {askingName}
+                    </span>
+                    {askingGuest ? (
+                      // A guest's name is only what they typed: a tap checks it before they're let in.
+                      <button
+                        type="button"
+                        onClick={() => setChecking(asking)}
+                        aria-label={t("calls.guestCheck.openName", { name: askingName })}
+                        className="-ms-1 inline-flex items-center gap-1 rounded-full px-1 text-[13px] font-medium text-(--call-dim) underline decoration-white/30 underline-offset-2 transition-colors hover:text-white"
+                      >
+                        <ShieldAlert size={13} aria-hidden /> {t("calls.guestCheck.open")}
+                      </button>
+                    ) : (
+                      <span aria-hidden className="block truncate text-[13px] text-(--call-dim)">
+                        {t("calls.request.line")}
+                      </span>
+                    )}
                   </span>
                   <button
                     type="button"
@@ -504,9 +590,18 @@ export function GroupStage({
                   </button>
                 </div>
                 {waiting.length > 1 && (
-                  <button type="button" onClick={() => onPeople(true)} className="mt-1.5 w-full rounded-full py-1 text-center text-[13px] text-(--call-dim) transition-colors hover:bg-white/[0.06] hover:text-white">
-                    {t("calls.request.more", { count: waiting.length - 1 })}
-                  </button>
+                  <div className="mt-2 flex items-center gap-2 border-t border-white/[0.07] pt-2">
+                    <button type="button" onClick={() => onPeople(true)} className="h-9 min-w-0 flex-1 truncate rounded-full px-3 text-start text-[13px] text-(--call-dim) transition-colors hover:bg-white/[0.06] hover:text-white">
+                      {t("calls.request.more", { count: waiting.length - 1 })}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void admitAll()}
+                      className="h-9 shrink-0 rounded-full bg-(--call-accept) px-3.5 text-[13.5px] font-semibold text-white transition-[transform,background-color] hover:bg-(--call-accept-hover) active:scale-[0.96] focus-light"
+                    >
+                      {t("calls.request.admitAll", { count: waiting.length })}
+                    </button>
+                  </div>
                 )}
               </motion.div>
             )}
@@ -540,6 +635,19 @@ export function GroupStage({
               />
             ) : (
               <>
+                {/* A voice chat's admins ask someone muted to speak: they're asked, their microphone stays theirs. */}
+                {admin && group.voiceChat && current.muted && (
+                  <SheetAction
+                    icon={Mic}
+                    label={t("group-call.voiceChat.inviteName", { name: current.name })}
+                    note={t("group-call.voiceChat.inviteSub")}
+                    onClick={() => {
+                      controller.inviteToSpeak(current.key);
+                      toast(t("group-call.voiceChat.invited", { name: current.name }));
+                      setSheet(null);
+                    }}
+                  />
+                )}
                 {!current.muted && (
                   <SheetAction
                     icon={MicOff}
@@ -547,7 +655,17 @@ export function GroupStage({
                     note={muteBlock ?? undefined}
                     disabled={!!muteBlock}
                     onClick={() => {
-                      controller.muteOther(current.key);
+                      controller.muteOther(current.key, admin && group.voiceChat);
+                      setSheet(null);
+                    }}
+                  />
+                )}
+                {admin && group.voiceChat && current.hand && (
+                  <SheetAction
+                    icon={Hand}
+                    label={t("group-call.voiceChat.lowerName", { name: current.name })}
+                    onClick={() => {
+                      controller.lowerHandOf(current.key);
                       setSheet(null);
                     }}
                   />
@@ -586,13 +704,29 @@ export function GroupStage({
             <CallSwitch on={host.approval} />
           </button>
         )}
+        {/* Locking the room: nobody new joins or asks to, for the rest of this call. */}
+        {host && (
+          <button
+            type="button"
+            role="switch"
+            aria-checked={host.locked}
+            onClick={() => host.onLock(!host.locked)}
+            className="flex w-full items-center gap-3 px-5 py-2.5 text-start transition-colors hover:bg-white/[0.05] focus-visible:bg-white/[0.08] focus-visible:outline-none"
+          >
+            <span className="min-w-0 flex-1">
+              <span className="block text-[15.5px]">{t("calls.lock.title")}</span>
+              <span className="block text-[13px] leading-snug text-(--call-dim)">{t("calls.lock.sub")}</span>
+            </span>
+            <CallSwitch on={host.locked} />
+          </button>
+        )}
         {waiting.length > 0 && (
           <>
             <div className="flex items-center justify-between gap-3 px-5 pt-3 pb-1">
               <h3 className="text-[13px] font-medium text-(--call-dim)">{t("calls.participants.waiting")}</h3>
               {waiting.length > 1 && (
-                <button type="button" onClick={() => void controller.answerAll(true)} className="rounded-full px-2 py-1 text-[13.5px] font-semibold text-(--call-accept) transition-colors hover:bg-white/[0.06]">
-                  {t("calls.request.approveAll")}
+                <button type="button" onClick={() => void admitAll()} className="h-9 rounded-full px-2.5 text-[13.5px] font-semibold text-(--call-accept) transition-colors hover:bg-white/[0.06]">
+                  {t("calls.request.admitAll", { count: waiting.length })}
                 </button>
               )}
             </div>
@@ -603,7 +737,14 @@ export function GroupStage({
                 return (
                   <li key={id} className="flex items-center gap-3 px-5 py-2">
                     <Avatar name={name} hue={u?.hue ?? 200} photo={u?.photo} size={40} />
-                    <span className="min-w-0 flex-1 truncate text-[15.5px]">{name}</span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-[15.5px]">{name}</span>
+                      {u?.guest && (
+                        <button type="button" onClick={() => setChecking(id)} aria-label={t("calls.guestCheck.openName", { name })} className="inline-flex items-center gap-1 text-[12.5px] text-(--call-dim) underline decoration-white/30 underline-offset-2 hover:text-white">
+                          <ShieldAlert size={12} aria-hidden /> {t("calls.guestCheck.open")}
+                        </button>
+                      )}
+                    </span>
                     <button
                       type="button"
                       onClick={() => void answer(id, false)}
@@ -657,8 +798,12 @@ export function GroupStage({
                 <Avatar name={x.full} hue={x.hue} photo={x.photo} size={40} />
                 <span className="min-w-0 flex-1 truncate text-[15.5px]">{x.mine ? t("common.you") : x.full}</span>
                 {x.hand && (
-                  <span role="img" aria-label={t("calls.hand.raised")} className="text-[18px] leading-none">
-                    ✋
+                  <span
+                    role="img"
+                    aria-label={!x.mine && placeOf(x.key) > 0 ? t("group-call.voiceChat.handPlace", { count: placeOf(x.key) }) : t("calls.hand.raised")}
+                    className="inline-flex items-center gap-1 text-[18px] leading-none"
+                  >
+                    ✋{!x.mine && placeOf(x.key) > 0 && <span className="text-[13px] font-semibold text-(--call-dim) tabular-nums">{placeOf(x.key)}</span>}
                   </span>
                 )}
                 {x.muted && <MicOff size={17} className="shrink-0 text-(--call-dim)" role="img" aria-label={t("calls.tile.muted")} />}
@@ -721,6 +866,54 @@ export function GroupStage({
               )}
               <button type="button" onClick={() => setRemoving(null)} className="h-12 rounded-full text-[15.5px] font-semibold text-(--call-dim) transition-colors hover:bg-white/[0.06] hover:text-white focus-light">
                 {t("common.cancel")}
+              </button>
+            </div>
+          </div>
+        )}
+      </CallSheet>
+
+      {/* Checking a guest before letting them in: the name exactly as they typed it, that nobody has checked it, and anyone
+          you know on Parley it looks like (someone with an account would join with it, not as a guest). */}
+      <CallSheet open={!!checking && waiting.includes(checking)} onClose={() => setChecking(null)} label={checking ? t("calls.guestCheck.title", { name: fullName(checking) }) : ""}>
+        {checking && (
+          <div className="px-5 pt-1" data-guest-check>
+            <div className="flex items-center gap-3">
+              <Avatar name={checkingName} hue={person(checking)?.hue ?? 200} size={44} />
+              <h2 className="min-w-0 text-[17px] leading-snug font-semibold">{t("calls.guestCheck.title", { name: fullName(checking) })}</h2>
+            </div>
+            <div className="mt-3 rounded-[16px] bg-white/[0.06] px-4 py-3">
+              <p className="text-[12.5px] font-medium text-(--call-dim)">{t("calls.guestCheck.typed")}</p>
+              <p className="mt-0.5 text-[17px] leading-snug font-semibold break-words" dir="auto">
+                <bdi>{checkingName}</bdi>
+              </p>
+            </div>
+            <p className="mt-2.5 text-[13.5px] leading-relaxed text-(--call-dim)">{t("calls.guestCheck.none")}</p>
+            {(lookalike || mixedScripts(checkingName)) && (
+              <div role="alert" className="mt-3 flex gap-2.5 rounded-[16px] bg-[#f5b400]/[0.16] px-3.5 py-3 text-[13.5px] leading-relaxed text-[#ffd666]">
+                <ShieldAlert size={18} className="mt-0.5 shrink-0" aria-hidden />
+                <span>{lookalike ? t("calls.guestCheck.lookalike", { contact: lookalike.name }) : t("calls.guestCheck.mixed")}</span>
+              </div>
+            )}
+            <div className="mt-4 grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setChecking(null);
+                  void answer(checking, false);
+                }}
+                className="h-12 rounded-full bg-white/[0.1] text-[15.5px] font-semibold text-white transition-[transform,background-color] hover:bg-(--call-end) active:scale-[0.98] focus-light"
+              >
+                {t("calls.request.deny")}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setChecking(null);
+                  void answer(checking, true);
+                }}
+                className="h-12 rounded-full bg-(--call-accept) text-[15.5px] font-semibold text-white transition-[transform,background-color] hover:bg-(--call-accept-hover) active:scale-[0.98] focus-light"
+              >
+                {t("calls.request.approve")}
               </button>
             </div>
           </div>
@@ -925,6 +1118,11 @@ export function GroupCallScreen({ chatId, media, dir, cameraOff = false, ring }:
   useEffect(() => {
     startOrJoin();
   }, [dir, media, callChatId, phase, liveHere, attempt]);
+  // The group's admins, whose asks to speak and lowered hands a voice chat takes.
+  const adminList = chat?.admins.join(",") ?? "";
+  useEffect(() => {
+    controller.setAdmins(adminList ? adminList.split(",") : []);
+  }, [controller, adminList]);
 
   if (!chat) {
     return (
@@ -1014,7 +1212,7 @@ export function GroupCallScreen({ chatId, media, dir, cameraOff = false, ring }:
       )}
       {inCall && group.quality === "poor" && !group.reconnecting && <PoorConnection className="absolute inset-x-0 top-[calc(max(10px,env(safe-area-inset-top))+60px)] z-20" />}
 
-      {inCall && <GroupStage tiles={tiles} others={outside} people={people} onPeople={setPeople} layout={layout} />}
+      {inCall && <GroupStage tiles={tiles} others={outside} people={people} onPeople={setPeople} layout={layout} admin={chat.admins.includes(state.me.id)} />}
 
       {!inCall && (
         <div className="relative z-10 flex min-h-0 flex-1 flex-col items-center px-6 pt-[calc(max(8px,env(safe-area-inset-top))+64px)] text-center">

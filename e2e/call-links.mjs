@@ -1,8 +1,9 @@
 // Call links across three browsers (one a phone). Ada makes a video call link from Calls and copies it.
 // Ben opens it while signed out, signs up, lands back on the link, joins, and the two see each other.
 // Ben minimises and comes back. Ada revokes the link mid-call: the call ends for both, and Cy (and Ben
-// again) are refused with a clear message. A second link past its 24 hours is refused as expired (this
-// part edits the test server's database: set DATABASE_URL). Screenshots go to OUT.
+// again) are refused with a clear message. A second link past its time is refused as expired (this
+// part edits the test server's database: set DATABASE_URL). Then a link made to work for a week, and one
+// made for a call at a set time, with its reminder, Add to calendar and the page Cy sees. Screenshots go to OUT.
 import { chromium } from "playwright-core";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
@@ -215,7 +216,77 @@ try {
     console.log("SKIP expiry check: set DATABASE_URL to the test server's database");
   }
 
-  // 8. A made-up link is refused too.
+  // 8. How long a link works is Ada's to choose: a week here, named by its date.
+  try {
+    await A.goto(`${BASE}/calls`);
+    await A.getByRole("button", { name: /New call link/ }).click();
+    const sheet3 = A.getByRole("dialog", { name: "New call link" });
+    await sheet3.getByRole("radio", { name: "1 week", exact: true }).click();
+    const picked = await sheet3.getByRole("radio", { name: "1 week", exact: true }).getAttribute("aria-checked");
+    await A.waitForTimeout(300);
+    await A.screenshot({ path: path.join(OUT, "14-new-link-week.png") });
+    await sheet3.getByRole("button", { name: "Create link", exact: true }).click();
+    await A.locator("[data-call-link]").waitFor({ timeout: T });
+    const status = await A.getByRole("dialog", { name: "Video call link" }).getByRole("status").first().innerText();
+    const weekDay = String(new Date(Date.now() + 7 * 86_400_000).getDate());
+    log(picked === "true" && /^Works until /.test(status) && !/tomorrow/.test(status) && new RegExp(`\\b${weekDay}\\b`).test(status), "a link made to work for a week says it works until the date a week away", status);
+    if (DB_URL) {
+      const url3 = await A.locator("[data-call-link]").getAttribute("data-call-link");
+      const row = await withDb((db) => db.one("SELECT expires_at, created_at FROM call_links WHERE token_hash = ?", createHash("sha256").update(url3.split("/call-link/")[1]).digest("hex")));
+      const days = (Number(row.expires_at) - Number(row.created_at)) / 86_400_000;
+      log(Math.abs(days - 7) < 0.05, "the server keeps the week-long link working for seven days", `${days.toFixed(2)} days`);
+    }
+    await A.keyboard.press("Escape");
+  } catch (err) {
+    log(false, "a week-long link", err.message.split("\n")[0]);
+  }
+
+  // 9. A link made for a call at a set time: Ada schedules it with a reminder; its details say when it starts and add it to a
+  // calendar (a .ics file with the time, the link and an alarm, made on the device); Cy's page for it says when it starts.
+  try {
+    await A.goto(`${BASE}/calls`);
+    await A.getByRole("button", { name: /New call link/ }).click();
+    const sheet4 = A.getByRole("dialog", { name: "New call link" });
+    await sheet4.getByRole("switch", { name: "Schedule the call", exact: true }).click();
+    await sheet4.getByRole("radio", { name: "15 minutes before", exact: true }).waitFor({ timeout: T });
+    log((await sheet4.getByRole("radio", { name: "15 minutes before", exact: true }).getAttribute("aria-checked")) === "true", "scheduling offers a reminder, a quarter of an hour before by default");
+    await A.waitForTimeout(400);
+    await A.screenshot({ path: path.join(OUT, "15-new-link-scheduled.png") });
+    await sheet4.getByRole("button", { name: "Create scheduled link", exact: true }).click();
+    const details = A.getByRole("dialog", { name: "Video call link" });
+    const card = details.locator("[data-link-scheduled]");
+    await card.getByText("Call starts", { exact: true }).waitFor({ timeout: T });
+    const reminderOn = await card.getByRole("radio", { name: "15 minutes before", exact: true }).getAttribute("aria-checked");
+    log(reminderOn === "true", "the scheduled link's details show when it starts, with Ada's reminder set");
+    const url4 = await A.locator("[data-call-link]").getAttribute("data-call-link");
+    const google = await card.locator("[data-calendar-google]").getAttribute("href");
+    log(/^https:\/\/calendar\.google\.com\/calendar\/render\?/.test(google ?? "") && /dates=\d{8}T\d{6}Z/.test(google ?? ""), "Google Calendar's page gets the call's time", google ?? "");
+    const [download] = await Promise.all([A.waitForEvent("download", { timeout: T }), card.locator("[data-calendar-file]").click()]);
+    // Long lines are folded (RFC 5545): unfolded first, so the link reads whole.
+    const ics = fs.readFileSync(await download.path(), "utf8").replace(/\r\n /g, "");
+    log(/BEGIN:VEVENT/.test(ics) && /DTSTART:\d{8}T\d{6}Z/.test(ics) && ics.includes(`URL:${url4}`) && /TRIGGER:-PT15M/.test(ics), "the calendar file has the time, the link and the 15-minute alarm");
+    await A.waitForTimeout(300);
+    await A.screenshot({ path: path.join(OUT, "16-scheduled-details.png") });
+    await A.keyboard.press("Escape");
+    await A.getByRole("button", { name: /^Call link, starts / }).first().waitFor({ timeout: T });
+    log(true, "the Calls log says when the scheduled link's call starts");
+    if (DB_URL) {
+      const row = await withDb((db) => db.one("SELECT starts_at, expires_at FROM call_links WHERE token_hash = ?", createHash("sha256").update(url4.split("/call-link/")[1]).digest("hex")));
+      log(Number(row.starts_at) > Date.now() && Number(row.expires_at) >= Number(row.starts_at) + 6 * 3_600_000 - 1000, "the server keeps the start, and the link works until hours after it");
+    }
+    await C.goto(url4);
+    const lobby = C.locator("[data-lobby-scheduled]");
+    await lobby.getByText("Call starts", { exact: true }).waitFor({ timeout: T });
+    await lobby.locator("[data-calendar-file]").waitFor({ timeout: T });
+    await C.getByRole("button", { name: "Join now", exact: true }).waitFor({ timeout: T });
+    log(true, "Cy's page for the scheduled link says when it starts, with Add to calendar and Join now");
+    await C.waitForTimeout(300);
+    await C.screenshot({ path: path.join(OUT, "17-cy-scheduled-lobby-phone.png") });
+  } catch (err) {
+    log(false, "a scheduled link", err.message.split("\n")[0]);
+  }
+
+  // 10. A made-up link is refused too.
   await C.goto(`${BASE}/call-link/${"x".repeat(43)}`);
   await C.getByText("This call link isn’t valid", { exact: true }).waitFor({ timeout: T });
   log(true, "a link that doesn't exist is refused as not valid");

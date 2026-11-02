@@ -3,13 +3,16 @@
 import Link from "next/link";
 import { useEffect, useEffectEvent, useRef, useState, type FormEvent, type ReactNode } from "react";
 import * as motion from "motion/react-m";
-import { ArrowLeft, Megaphone, Users, LogOut, Plus, Hash } from "lucide-react";
+import { ArrowLeft, CalendarDays, Megaphone, Users, LogOut, Plus, Hash, Layers, Pencil } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
-import { discoverCommunities, groupsInCommunity, joinCommunity, newCommunity } from "@/app/actions";
+import { addCommunityGroup, communityDetails, discoverCommunities, groupsToAdd, joinCommunity, newCommunity, removeCommunityGroup, updateCommunity } from "@/app/actions";
 import { hueFor, hueGradient } from "@/lib/hues";
-import type { Community } from "@/lib/types";
+import { sameDay } from "@/lib/format";
+import { eventPast, eventStart } from "@/lib/events";
+import type { Community, Id } from "@/lib/types";
 import { useApp, useCalmMotion } from "./provider";
-import { Button, Empty, IconButton, Row, Sheet, spring, Group as UiGroup, stagger, useFirstShow, Loading, ConfirmSheet, useIsSplit, usePrefersReducedMotion } from "./ui";
+import { Avatar, Button, Empty, IconButton, Row, Sheet, SHEET_CARD, spring, Group as UiGroup, stagger, useFirstShow, Loading, ConfirmSheet, useIsSplit, useNow, usePrefersReducedMotion } from "./ui";
+import { openAt } from "./reminder-cards";
 import { Column, ScrollPage } from "./shell";
 import { PUSHED, PullEdge, usePush } from "./screen-push";
 import { cn } from "@/lib/cn";
@@ -156,7 +159,7 @@ export function CommunitiesScreen() {
             return (
               <motion.div key={c.id} initial={firstShow ? { opacity: 0, y: 10 } : false} animate={{ opacity: 1, y: 0 }} transition={{ ...spring, delay: stagger(i, 0.05) }}>
                 <Link href={`/communities/${c.id}`} className="group block rounded-[26px] p-1.5 transition-colors hover:bg-foreground/[0.03] active:bg-foreground/[0.05]">
-                  <Cover hue={c.hue} name={c.name} count={announcement?.memberIds.length ?? 0} />
+                  <Cover hue={c.hue} name={c.name} count={announcement ? (announcement.memberCount ?? announcement.memberIds.length) : 0} />
                   <p className="line-clamp-2 px-3 pt-2.5 pb-1 text-[14px] leading-snug text-muted-foreground">{c.description || t("groups.community.groups", { count: groupCount })}</p>
                 </Link>
               </motion.div>
@@ -211,29 +214,41 @@ export function CommunitiesScreen() {
   );
 }
 
+type CommunityGroupRow = { id: string; name: string; members: number; joined: boolean; hue: number; encrypted: boolean };
+
 export function CommunityDetail({ id }: { id: string }) {
   const { state, act, sync, toast } = useApp();
   const { t, errorText } = useI18n();
   const router = useRouter();
   const community = state.communities.find((c) => c.id === id);
-  const [open, setOpen] = useState<{ id: string; name: string; members: number; joined: boolean; hue: number; encrypted: boolean }[] | null>(null);
+  // The server's count of who is in it and its groups with theirs (communityInfo in lib/server/engine.ts): a member's copy of the
+  // announcements lists only its admins, as WhatsApp's announcement groups do.
+  const [info, setInfo] = useState<{ members: number; groups: CommunityGroupRow[] } | null>(null);
   const [confirmLeave, setConfirmLeave] = useState(false);
+  const [editing, setEditing] = useState(false);
+  const [managing, setManaging] = useState(false);
+  const [reload, setReload] = useState(0);
 
+  // Groups added or taken out change the chats this person has, or their community: either reads the page again.
+  const communityGroupCount = state.chats.filter((c) => c.communityId === id).length;
   useEffect(() => {
     let alive = true;
-    void groupsInCommunity(id).then((list) => alive && setOpen(list));
+    void communityDetails(id).then((res) => {
+      if (alive && res.ok) setInfo({ members: res.members, groups: res.groups });
+    });
     return () => {
       alive = false;
     };
-  }, [id, state.chats.length]);
+  }, [id, state.chats.length, communityGroupCount, reload]);
 
   if (!community) {
     return <div className="p-8 text-muted-foreground">{t("groups.community.notFound")}</div>;
   }
   const announcement = state.chats.find((c) => c.id === community.announcementChatId);
   const groups = state.chats.filter((c) => c.communityId === community.id && c.kind === "group" && !c.exited);
-  const joinable = (open ?? []).filter((g) => !g.joined);
-  const members = announcement?.memberIds.length ?? 0;
+  const joinable = (info?.groups ?? []).filter((g) => !g.joined);
+  const members = info?.members ?? (announcement ? (announcement.memberCount ?? announcement.memberIds.length) : 0);
+  const admin = community.admin === true || (!!announcement && announcement.admins.includes(state.me.id));
 
   // An encrypted group's name is not known to someone outside it, so it is shown as the placeholder (lib/server/engine.ts communityGroups).
   const nameOf = (g: { name: string; encrypted: boolean }) => (g.encrypted ? t("chats.palette.group") : g.name);
@@ -255,18 +270,21 @@ export function CommunityDetail({ id }: { id: string }) {
       <header className="flex items-center gap-1 ps-1.5 pe-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:gap-2 md:px-6 md:pt-6">
         <IconButton label={t("common.back")} icon={ArrowLeft} mirror tone="ghost" onClick={() => router.push("/communities")} />
         <h1 className="flex-1 text-[20px] font-bold tracking-[-0.01em]">{t("groups.community.heading")}</h1>
+        {admin && <IconButton label={t("groups.community.edit")} icon={Pencil} tone="glass" size="sm" onClick={() => setEditing(true)} />}
       </header>
       <div className="px-4 md:px-6">
         <div className="relative h-[200px] overflow-hidden rounded-[30px]" style={{ background: hueGradient(community.hue) }}>
           <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-black/5 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 p-6 text-white">
             <h2 className="text-[28px] leading-tight font-bold tracking-[-0.02em]" dir="auto">{community.name}</h2>
-            <p className="mt-1 text-[13.5px] text-white/85">
-              {t("groups.community.members", { count: members })} · {t("groups.community.groups", { count: groups.length + (announcement ? 1 : 0) })}
+            <p className="mt-1 text-[13.5px] text-white/85" data-community-count>
+              {t("groups.community.members", { count: members })} · {t("groups.community.groups", { count: (info ? info.groups.length : groups.length) + (announcement ? 1 : 0) })}
             </p>
           </div>
         </div>
         {community.description && <p className="px-2 pt-4 text-[15px] leading-relaxed text-muted-foreground" dir="auto">{community.description}</p>}
+
+        <CommunityEvents community={community} />
 
         <UiGroup title={t("groups.community.groupsTitle")} className="mt-6">
           {announcement && <Row icon={Megaphone} title={announcement.name} subtitle={t("groups.community.announcements")} href={`/chats/${announcement.id}`} />}
@@ -276,8 +294,9 @@ export function CommunityDetail({ id }: { id: string }) {
           {joinable.map((g) => (
             <Row key={g.id} icon={Plus} title={nameOf(g)} subtitle={t("groups.community.tapToJoin", { count: g.members })} chevron={false} onClick={() => join(g)} />
           ))}
-          {!announcement && groups.length === 0 && joinable.length === 0 && (open === null ? <Loading className="py-5" /> : <p className="px-4 py-5 text-[14px] text-muted-foreground">{t("groups.community.noGroups")}</p>)}
-          <Row icon={Plus} title={t("groups.community.newGroup")} href={`/new/group?community=${community.id}`} />
+          {!announcement && groups.length === 0 && joinable.length === 0 && (info === null ? <Loading className="py-5" /> : <p className="px-4 py-5 text-[14px] text-muted-foreground">{t("groups.community.noGroups")}</p>)}
+          {community.joined && <Row icon={Plus} title={t("groups.community.newGroup")} href={`/new/group?community=${community.id}`} />}
+          {admin && <Row icon={Layers} title={t("groups.community.manage")} subtitle={t("groups.community.manageSub")} onClick={() => setManaging(true)} />}
         </UiGroup>
 
         {community.joined ? (
@@ -298,6 +317,189 @@ export function CommunityDetail({ id }: { id: string }) {
         }
         onClose={() => setConfirmLeave(false)}
       />
+      {admin && <EditCommunity open={editing} onClose={() => setEditing(false)} community={community} />}
+      {admin && <ManageGroups open={managing} onClose={() => setManaging(false)} community={community} inIt={info?.groups ?? []} onChanged={() => setReload((n) => n + 1)} />}
     </ScrollPage>
+  );
+}
+
+// The community's name and description, for its admins. Everyone in it sees the change.
+function EditCommunity({ open, onClose, community }: { open: boolean; onClose: () => void; community: Community }) {
+  const { toast } = useApp();
+  const { t, errorText } = useI18n();
+  const [name, setName] = useState(community.name);
+  const [description, setDescription] = useState(community.description);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<Pick<Failure, "error" | "code" | "vars"> | null>(null);
+  // Each opening starts from the community as it is now.
+  const [wasOpen, setWasOpen] = useState(open);
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open) {
+      setName(community.name);
+      setDescription(community.description);
+      setError(null);
+    }
+  }
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    setBusy(true);
+    setError(null);
+    const res = await answered(() => updateCommunity(community.id, { name, description }));
+    setBusy(false);
+    if (!res.ok) return setError(res);
+    toast(t("groups.community.saved"));
+    onClose();
+  };
+  return (
+    <Sheet open={open} onClose={onClose} title={t("groups.community.edit")}>
+      <form onSubmit={submit} className="flex flex-col gap-3 px-5 pt-1 pb-6">
+        <input required value={name} onChange={(e) => setName(e.target.value)} maxLength={60} placeholder={t("groups.community.name")} aria-label={t("groups.community.name")} dir="auto" className="field h-14 rounded-2xl px-4 text-[16px] outline-none placeholder:text-muted-foreground" />
+        <textarea value={description} onChange={(e) => setDescription(e.target.value)} maxLength={300} rows={3} placeholder={t("groups.community.about")} aria-label={t("groups.community.description")} dir="auto" className="field resize-none rounded-2xl px-4 py-3 text-[15px] outline-none placeholder:text-muted-foreground" />
+        {error && <p role="alert" className="px-1 text-[13.5px] text-(--danger)">{errorText(error)}</p>}
+        <Button type="submit" className="mt-1 w-full" disabled={!name.trim() || busy}>
+          {busy ? t("groups.community.saving") : t("common.save")}
+        </Button>
+      </form>
+    </Sheet>
+  );
+}
+
+// For the community's admins: its groups, each with Remove, and the groups they're an admin of that are in no community, each
+// with Add. As WhatsApp's community admins add existing groups; the group's members see a line saying so.
+function ManageGroups({ open, onClose, community, inIt, onChanged }: { open: boolean; onClose: () => void; community: Community; inIt: CommunityGroupRow[]; onChanged: () => void }) {
+  const { state, toast } = useApp();
+  const { t, errorText } = useI18n();
+  const [addable, setAddable] = useState<Id[] | null>(null);
+  const [busy, setBusy] = useState<Id | null>(null);
+  useEffect(() => {
+    if (!open) return;
+    let alive = true;
+    void groupsToAdd(community.id).then((ids) => alive && setAddable(ids));
+    return () => {
+      alive = false;
+    };
+  }, [open, community.id, inIt.length]);
+  // This person's own copy names the groups, encrypted ones included; a group they're not in shows the server's name, or "Group".
+  const nameOf = (g: { id: Id; name?: string; encrypted?: boolean }) => state.chats.find((c) => c.id === g.id)?.name ?? (g.encrypted || !g.name ? t("chats.palette.group") : g.name);
+  const run = async (id: Id, add: boolean) => {
+    setBusy(id);
+    const res = add ? await addCommunityGroup(community.id, id) : await removeCommunityGroup(community.id, id);
+    setBusy(null);
+    if (!res.ok) return toast(errorText(res));
+    toast(add ? t("groups.community.added", { name: nameOf({ id }) }) : t("groups.community.removed", { name: nameOf({ id }) }));
+    setAddable((list) => (list ? (add ? list.filter((x) => x !== id) : [id, ...list]) : list));
+    onChanged();
+  };
+  const candidates = (addable ?? []).filter((id) => state.chats.some((c) => c.id === id && !c.exited) && !inIt.some((g) => g.id === id));
+  const button = (add: boolean) =>
+    cn(
+      "h-9 shrink-0 rounded-full px-3.5 text-[13.5px] font-semibold transition-[transform,background-color,opacity] active:scale-[0.96] disabled:opacity-50",
+      add ? "metal" : "bg-foreground/[0.07] text-(--danger) hover:bg-foreground/[0.1]",
+    );
+  const item = (g: { id: Id; name?: string; encrypted?: boolean; members?: number }, add: boolean) => {
+    const chat = state.chats.find((c) => c.id === g.id);
+    const name = nameOf(g);
+    return (
+      <li key={g.id} className="flex min-h-[60px] items-center gap-3 px-4 py-2.5">
+        <Avatar name={name} hue={chat?.hue ?? 200} photo={chat?.photo} size={40} />
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-[15.5px] font-medium" dir="auto">
+            {name}
+          </span>
+          <span className="block text-[13px] text-muted-foreground">{t("groups.community.members", { count: g.members ?? chat?.memberIds.length ?? 0 })}</span>
+        </span>
+        <button type="button" disabled={busy !== null} onClick={() => void run(g.id, add)} aria-label={add ? t("groups.community.addName", { name }) : t("groups.community.removeName", { name })} className={button(add)}>
+          {add ? t("groups.community.add") : t("groups.community.remove")}
+        </button>
+      </li>
+    );
+  };
+  return (
+    <Sheet open={open} onClose={onClose} title={t("groups.community.manage")}>
+      <div className="flex flex-col gap-5 px-5 pt-1 pb-6">
+        <section>
+          <h3 className="px-1 pb-2 text-[12.5px] font-semibold text-muted-foreground">{t("groups.community.inThis", { count: inIt.length })}</h3>
+          {inIt.length ? <ul className={cn(SHEET_CARD, "divide-y divide-foreground/[0.07]")}>{inIt.map((g) => item(g, false))}</ul> : <p className="px-1 text-[14px] text-muted-foreground">{t("groups.community.noGroups")}</p>}
+        </section>
+        <section>
+          <h3 className="px-1 pb-2 text-[12.5px] font-semibold text-muted-foreground">{t("groups.community.yourGroups")}</h3>
+          {addable === null ? (
+            <Loading className="py-5" />
+          ) : candidates.length ? (
+            <ul className={cn(SHEET_CARD, "divide-y divide-foreground/[0.07]")}>{candidates.map((id) => item({ id }, true))}</ul>
+          ) : (
+            <p className="px-1 text-[14px] leading-relaxed text-muted-foreground">{t("groups.community.noneToAdd")}</p>
+          )}
+        </section>
+        <p className="px-1 text-[12.5px] leading-snug text-muted-foreground">{t("groups.community.manageNote")}</p>
+      </div>
+    </Sheet>
+  );
+}
+
+// What's coming up across the community: the events in its announcements and in the groups this person is in, soonest first.
+// Each event is sealed in its own chat, so this is gathered here from what this device has opened; the server never sees it.
+// WhatsApp shows a community's events in its announcements only.
+function CommunityEvents({ community }: { community: Community }) {
+  const { state } = useApp();
+  const { t, format, locale } = useI18n();
+  const router = useRouter();
+  const now = useNow(60_000);
+  const firstShow = useFirstShow(`community-events-${community.id}`);
+  if (!now) return null;
+  // "7:00 pm" today, "Tomorrow, 9:00 am", then the date.
+  const when = (at: number) =>
+    sameDay(at, now) ? format.clock(at) : sameDay(at, now + 86_400_000) ? t("chats.reminder.tomorrowAt", { time: format.clock(at) }) : t("chats.reminder.dayAt", { day: format.date(at), time: format.clock(at) });
+  const dayOf = new Intl.DateTimeFormat(locale, { day: "numeric" });
+  const monthOf = new Intl.DateTimeFormat(locale, { month: "short" });
+  const chats = state.chats.filter((c) => !c.exited && (c.id === community.announcementChatId || (c.communityId === community.id && c.kind === "group")));
+  const upcoming = chats
+    .flatMap((c) =>
+      (state.messages[c.id] ?? [])
+        .filter((m) => m.kind === "event" && !m.deleted && m.meta.startsAt !== undefined && !eventPast(m.meta, now))
+        .map((m) => ({ m, chat: c, at: eventStart(m.meta, now) })),
+    )
+    .sort((a, b) => a.at - b.at)
+    .slice(0, 6);
+  if (upcoming.length === 0) return null;
+  return (
+    <section className="mt-6" aria-labelledby={`events-${community.id}`} data-community-events>
+      <h3 id={`events-${community.id}`} className="px-4 pb-2 text-[12.5px] font-semibold text-muted-foreground">
+        {t("groups.community.upcoming")}
+      </h3>
+      <ul className="glass overflow-hidden rounded-[22px]">
+        {upcoming.map(({ m, chat, at }, i) => {
+          const day = dayOf.format(at);
+          const month = monthOf.format(at);
+          const where = chat.kind === "announcement" ? t("groups.community.announcementsShort") : chat.name;
+          return (
+            <motion.li key={m.id} initial={firstShow ? { opacity: 0, y: 8 } : false} animate={{ opacity: 1, y: 0 }} transition={{ ...spring, delay: stagger(i, 0.04) }} className="group/row">
+              <button
+                type="button"
+                onClick={() => openAt(router, chat.id, m.id)}
+                className="focus-inset flex min-h-[64px] w-full items-center gap-3.5 ps-3.5 text-start transition-colors hover:bg-foreground/[0.04] active:bg-foreground/[0.07]"
+              >
+                <span className="metal grid size-11 shrink-0 place-items-center rounded-[14px] leading-none" aria-hidden suppressHydrationWarning>
+                  <span className="text-[16px] font-bold tabular-nums">{day}</span>
+                  <span className="-mt-1.5 text-[10px] font-semibold uppercase">{month}</span>
+                </span>
+                <span className="flex min-w-0 flex-1 items-center gap-3 border-t border-foreground/[0.07] py-3 pe-3.5 group-first/row:border-t-0">
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-[15.5px] leading-snug font-semibold" dir="auto">
+                      {m.meta.title ?? t("thread.preview.event")}
+                    </span>
+                    <span className="block truncate text-[13px] text-muted-foreground" suppressHydrationWarning>
+                      {when(at)} · <bdi>{where}</bdi>
+                    </span>
+                  </span>
+                  <CalendarDays size={17} aria-hidden className="shrink-0 text-muted-foreground/70" />
+                </span>
+              </button>
+            </motion.li>
+          );
+        })}
+      </ul>
+    </section>
   );
 }

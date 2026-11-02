@@ -3,10 +3,11 @@
 import * as motion from "motion/react-m";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Link2Off, Lock, Phone } from "lucide-react";
+import { CalendarClock, CalendarDays, Download, Link2Off, Lock, LockKeyhole, Phone } from "lucide-react";
 // The camera of a video call, drawn to match the chat header's call keys (call-glyphs.tsx).
 import { VideoGlyph as Video } from "./call-glyphs";
 import { sameDay } from "@/lib/format";
+import { EVENT_LENGTH_MS, googleCalendarUrl, icsFor, icsName, type CalendarEvent } from "@/lib/events";
 import type { Translate } from "@/lib/i18n";
 import type { Failure } from "@/lib/i18n/errors";
 import { botCheckSiteKey, joinAsGuest, openCallLink, peekCallLink } from "@/app/actions";
@@ -26,6 +27,49 @@ function whoIsIn(t: Translate, people: LinkPerson[]) {
   if (names.length === 1) return t("calls.lobby.one", { name: names[0] });
   if (names.length === 2) return t("calls.lobby.two", { first: names[0], second: names[1] });
   return t("calls.lobby.more", { first: names[0], second: names[1], count: names.length - 2 });
+}
+
+// A link's call set for a time, on its page: when it starts, and Add to calendar for whoever opened it. Both calendar choices are
+// made here (lib/events.ts), with the link and an alarm a quarter of an hour before, so the calendar reminds them.
+function LobbySchedule({ startsAt, now, media, creator, mine, url }: { startsAt: number; now: number; media: "voice" | "video"; creator: string; mine: boolean; url: string }) {
+  const { t, format } = useI18n();
+  const video = media === "video";
+  const title = mine ? t(video ? "calls.link.calendarVideoMine" : "calls.link.calendarVoiceMine") : t(video ? "calls.link.calendarVideo" : "calls.link.calendarVoice", { name: first(creator) });
+  const event: CalendarEvent = { id: `call-${startsAt}`, title, startsAt, endsAt: startsAt + EVENT_LENGTH_MS, callUrl: url, note: t("calls.link.calendarNote"), before: 15 };
+  const when = sameDay(startsAt, now) ? format.clock(startsAt) : `${format.date(startsAt)} · ${format.clock(startsAt)}`;
+  const download = () => {
+    const href = URL.createObjectURL(new Blob([icsFor(event)], { type: "text/calendar;charset=utf-8" }));
+    const a = document.createElement("a");
+    a.href = href;
+    a.download = icsName(title);
+    a.click();
+    window.setTimeout(() => URL.revokeObjectURL(href), 1000);
+  };
+  const chip = "inline-flex h-11 flex-1 items-center justify-center gap-1.5 rounded-full bg-foreground/[0.06] px-3 text-[13.5px] font-semibold transition-colors hover:bg-foreground/[0.1] sm:h-9";
+  return (
+    <div data-lobby-scheduled className="mt-4 w-full rounded-[20px] bg-foreground/[0.045] p-3.5 text-start">
+      <div className="flex items-center gap-3">
+        <span className="metal grid size-10 shrink-0 place-items-center rounded-[13px]" aria-hidden>
+          <CalendarClock size={18} strokeWidth={1.8} />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-[12.5px] font-medium text-muted-foreground">{t("calls.lobby.startsTitle")}</span>
+          <span className="block truncate text-[15.5px] font-semibold" suppressHydrationWarning>
+            {when}
+          </span>
+        </span>
+      </div>
+      {startsAt > now && <p className="mt-2 text-[12.5px] leading-snug text-muted-foreground">{t("calls.lobby.startsSoon")}</p>}
+      <div className="mt-3 flex gap-2">
+        <a href={googleCalendarUrl(event)} target="_blank" rel="noopener noreferrer" className={chip} data-calendar-google>
+          <CalendarDays size={15} aria-hidden /> {t("thread.event.calendar.google")}
+        </a>
+        <button type="button" onClick={download} className={chip} data-calendar-file>
+          <Download size={15} aria-hidden /> {t("thread.event.calendar.file")}
+        </button>
+      </div>
+    </div>
+  );
 }
 
 // Where a guest's browser keeps the link they came in through, so "Rejoin" can bring them back to it after they leave.
@@ -101,7 +145,7 @@ export function CallLinkLobby({ token, preview, signedOut = false }: { token: st
     const who = view.creatorName ? first(view.creatorName) : null;
     const copy =
       view.state === "expired"
-        ? { title: t("calls.lobby.expiredTitle"), text: who ? t("calls.lobby.expiredText", { name: who }) : t("calls.lobby.expiredTextAnon") }
+        ? { title: t("calls.lobby.expiredTitle"), text: who ? t("calls.lobby.expiredAny", { name: who }) : t("calls.lobby.expiredAnyAnon") }
         : view.state === "ended"
           ? { title: t("calls.lobby.revokedTitle"), text: who ? t("calls.lobby.revokedText", { name: who }) : t("calls.lobby.revokedTextAnon") }
           : { title: t("calls.lobby.invalidTitle"), text: t("calls.lobby.invalidText") };
@@ -115,6 +159,9 @@ export function CallLinkLobby({ token, preview, signedOut = false }: { token: st
   }
 
   const video = view.media === "video";
+  // A call set for a time: shown until a little after it starts.
+  const scheduled = !!view.startsAt && !!now && view.startsAt > now - 30 * 60_000;
+  const early = !!view.startsAt && !!now && view.startsAt > now;
   const join = async () => {
     setBusy(true);
     setError(null);
@@ -182,20 +229,31 @@ export function CallLinkLobby({ token, preview, signedOut = false }: { token: st
             )}
             <span>{view.full ? t("calls.lobby.full", { count: view.max }) : whoIsIn(t, view.inCall)}</span>
           </div>
+          {/* A call set for later: when it starts, and a way to put it in a calendar (made on this device, lib/events.ts). */}
+          {scheduled && now && <LobbySchedule startsAt={view.startsAt!} now={now} media={view.media} creator={view.creator.name} mine={view.mine} url={linkUrl(token)} />}
+
           <p className="mt-4 text-[13px] leading-relaxed text-muted-foreground" suppressHydrationWarning>
-            {t(
-              now && !sameDay(view.expiresAt, now)
-                ? video
-                  ? "calls.lobby.noteVideoTomorrow"
-                  : "calls.lobby.noteVoiceTomorrow"
-                : video
-                  ? "calls.lobby.noteVideo"
-                  : "calls.lobby.noteVoice",
-              { time: now ? format.clock(view.expiresAt) : "…" },
-            )}
+            {now && !sameDay(view.expiresAt, now) && !sameDay(view.expiresAt, now + 86_400_000)
+              ? t(video ? "calls.lobby.noteVideoOn" : "calls.lobby.noteVoiceOn", { date: format.date(view.expiresAt), time: format.clock(view.expiresAt) })
+              : t(
+                  now && !sameDay(view.expiresAt, now)
+                    ? video
+                      ? "calls.lobby.noteVideoTomorrow"
+                      : "calls.lobby.noteVoiceTomorrow"
+                    : video
+                      ? "calls.lobby.noteVideo"
+                      : "calls.lobby.noteVoice",
+                  { time: now ? format.clock(view.expiresAt) : "…" },
+                )}
           </p>
 
-          {view.approval && !view.mine && <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">{t("calls.lobby.needsApproval", { name: first(view.creator.name) })}</p>}
+          {view.approval && !view.mine && !view.locked && <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">{t("calls.lobby.needsApproval", { name: first(view.creator.name) })}</p>}
+          {view.locked && (
+            <p role="status" data-lobby-locked className="mt-3 flex items-start gap-2 rounded-2xl bg-foreground/[0.05] px-3.5 py-2.5 text-start text-[13.5px] leading-relaxed">
+              <LockKeyhole size={15} strokeWidth={2.2} className="mt-[3px] shrink-0" aria-hidden />
+              {t("calls.lobby.locked", { name: first(view.creator.name) })}
+            </p>
+          )}
 
           {/* Without an account: a name to join with, as WhatsApp's guests type one. */}
           {guest && (
@@ -233,8 +291,9 @@ export function CallLinkLobby({ token, preview, signedOut = false }: { token: st
             </p>
           )}
 
-          <Button className="mt-6 w-full" disabled={busy || view.full || (guest && !name.trim())} onClick={() => void join()}>
-            {video ? <Video size={17} /> : <Phone size={17} />} {busy ? t("calls.lobby.joining") : (view.approval && !view.mine) || guest ? t("calls.lobby.askToJoin") : t("calls.link.joinCall")}
+          <Button className="mt-6 w-full" disabled={busy || view.full || (guest && !name.trim()) || (!!view.locked && !view.mine)} onClick={() => void join()}>
+            {video ? <Video size={17} /> : <Phone size={17} />}{" "}
+            {busy ? t("calls.lobby.joining") : (view.approval && !view.mine) || guest ? t("calls.lobby.askToJoin") : early ? t("calls.lobby.joinNow") : t("calls.link.joinCall")}
           </Button>
           {guest ? (
             // A full load: the welcome page starts fresh, without this page kept behind it.

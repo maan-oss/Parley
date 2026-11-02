@@ -388,6 +388,8 @@ export const SCHEMA = `
   CREATE INDEX IF NOT EXISTS call_links_creator ON call_links(creator_id);
   -- "Require approval to join": people who open the link wait until its maker lets them in.
   ALTER TABLE call_links ADD COLUMN IF NOT EXISTS approval BOOLEAN NOT NULL DEFAULT FALSE;
+  -- A call link made for a call at a set time (Schedule): when the call starts. Null for a link to use any time it works.
+  ALTER TABLE call_links ADD COLUMN IF NOT EXISTS starts_at BIGINT;
 
   CREATE TABLE IF NOT EXISTS call_link_guests (
     link_id TEXT NOT NULL REFERENCES call_links(id) ON DELETE CASCADE,

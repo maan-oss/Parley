@@ -23,6 +23,7 @@ export const en = {
   "subtitle.channel_one": "Channel · {count} member",
   "subtitle.channel_other": "Channel · {count} members",
   partOf: "Part of {name}",
+  channelMembersHidden: "In a community’s announcements, members see only its admins, and only the admins see who else is in it.",
   editName: "Edit group name",
   editDescription: "Edit group description",
   "description.add": "Add group description",

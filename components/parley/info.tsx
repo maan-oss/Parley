@@ -402,7 +402,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
         <p className="text-[14.5px] text-muted-foreground">
           {isGroup
             ? chat.kind === "announcement"
-              ? t("info.subtitle.channel", { count: members.length })
+              ? t("info.subtitle.channel", { count: chat.memberCount ?? members.length })
               : t("info.subtitle.group", { count: members.length })
             : shareUser
               ? <bdi dir="ltr">@{shareUser.handle}</bdi>
@@ -612,7 +612,12 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
         )}
 
         {isGroup && (
-          <Group title={t("info.members", { count: members.length })} className="mb-0">
+          <Group
+            title={t("info.members", { count: chat.kind === "announcement" ? (chat.memberCount ?? members.length) : members.length })}
+            // A member of a community's announcements sees its admins only, as in WhatsApp (chatOps in lib/server/engine.ts).
+            note={chat.kind === "announcement" && (chat.memberCount ?? 0) > members.length ? t("info.channelMembersHidden") : undefined}
+            className="mb-0"
+          >
             {/* Your own member tag: a short label beside your name in this group, sealed with the group's key. */}
             {canTagSelf && (
               <Row
