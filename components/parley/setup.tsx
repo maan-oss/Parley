@@ -355,6 +355,7 @@ function NameStep({ focus, name, nameMissing, tries, onName, onEnter }: { focus:
               name={name.trim() || state.me.name}
               hue={state.me.hue}
               banner={state.me.banner}
+              seal={!!state.me.sealed}
               onSave={(src) => {
                 act({ type: "banner", src });
                 toast(src ? t("settings.profile.bannerUpdated") : t("settings.profile.bannerRemoved"));
@@ -369,6 +370,7 @@ function NameStep({ focus, name, nameMissing, tries, onName, onEnter }: { focus:
               size={96}
               canEdit
               subject="profile"
+              seal={!!state.me.sealed}
               onSave={(src) => {
                 act({ type: "photo", src });
                 toast(src ? t("settings.account.photoUpdated") : t("settings.account.photoRemoved"));

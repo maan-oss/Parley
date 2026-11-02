@@ -2,7 +2,7 @@
 // @matrix-org/olm). A message is encrypted once for each device that should read it. Each device keeps the text it
 // has read in its own store (lib/e2e/store.ts), because an Olm message key is used up once it has been read.
 // Private keys never leave the browser. The server only holds public keys and one-time keys (lib/server/e2e.ts).
-import { noteDeviceKeys } from "./key-notices";
+import { isHeld, noteDeviceKeys } from "./key-notices";
 import { KEPT_THROUGH_SIGN_OUT } from "../key-directory";
 import { MAX_SIGNAL_CHARS } from "@/lib/protocol";
 import { e2eAddKeys, e2eClaim, e2eDevices, e2eRegisterDevice, e2eUnclaimed, statusAudienceDevices } from "@/app/actions";
@@ -280,6 +280,8 @@ async function topUpUnlocked(account: Account, pickleKey: string, unclaimed: num
 
 // The devices of some people, cached for a minute. `fresh` asks the server again.
 const deviceCache = new Map<string, { at: number; list: Device[] }>();
+// The safety number changes being noted from lists just read, by person.
+const noting = new Map<string, Promise<void>>();
 
 async function devicesUnlocked(userIds: string[], fresh = false, maxAge = DEVICE_CACHE_MS): Promise<Device[]> {
   const now = Date.now();
@@ -290,8 +292,14 @@ async function devicesUnlocked(userIds: string[], fresh = false, maxAge = DEVICE
     for (const id of missing) {
       const list = res.devices.filter((d) => d.userId === id);
       deviceCache.set(id, { at: now, list });
-      // A change in someone's devices is a change in the safety number with them (lib/e2e/key-notices.ts).
-      void noteDeviceKeys(id, list).catch(() => undefined);
+      // A change in someone's devices is a change in the safety number with them (lib/e2e/key-notices.ts). Kept while it is
+      // noted, so a message about to be sealed to a verified contact's new keys can wait for it and be held (sealUnlocked,
+      // `guard`); nothing else waits.
+      const note = noteDeviceKeys(id, list).catch(() => undefined);
+      noting.set(id, note);
+      void note.then(() => {
+        if (noting.get(id) === note) noting.delete(id);
+      });
     }
     directoryCheck(res.devices);
   }
@@ -325,8 +333,10 @@ export function sealFor(payload: Payload, userIds: string[], noOthers = false): 
 // missing (e2e.directDevices), and the message is sealed again with the list asked afresh (refresh). That saves a round
 // trip on almost every message, and a new device still never misses one.
 const DIRECT_DEVICES_MS = 30 * 60_000;
-export function sealForDirect(payload: Payload, userIds: string[], noOthers = false, refresh = false): Promise<string> {
-  return sealText(JSON.stringify(payload), userIds, undefined, false, noOthers, undefined, null, refresh ? 0 : DIRECT_DEVICES_MS);
+// `guard`: the other person, when messages to a verified contact wait while their safety number is new (Settings → Account →
+// Security, lib/e2e/key-notices.ts). Sealing then stops with e2e.keyHeld instead of sealing to keys not checked yet.
+export function sealForDirect(payload: Payload, userIds: string[], noOthers = false, refresh = false, guard?: string): Promise<string> {
+  return sealText(JSON.stringify(payload), userIds, undefined, false, noOthers, undefined, null, refresh ? 0 : DIRECT_DEVICES_MS, guard);
 }
 
 // The sessions held with one device, most recently used first. A device can hold more than one. When two people send
@@ -348,20 +358,25 @@ function saveSessions(deviceId: string, pickles: string[]): Promise<void> {
 // Messages go through sealFor; a batch of earlier messages goes to one device (sealHistoryBatch).
 // noOthers: the chat is the sender's own (message yourself). With no other device of theirs, an envelope with no entries is
 // made, and the sender's own copy stands on this device.
-function sealText(text: string, userIds: string[], onlyDevice?: string, fresh = false, noOthers = false, known?: Device[], group: { chatId: string | null } | null = null, listAge = 0): Promise<string> {
-  return exclusive(() => sealUnlocked(text, userIds, onlyDevice, fresh, noOthers, known, group, listAge));
+function sealText(text: string, userIds: string[], onlyDevice?: string, fresh = false, noOthers = false, known?: Device[], group: { chatId: string | null } | null = null, listAge = 0, guard?: string): Promise<string> {
+  return exclusive(() => sealUnlocked(text, userIds, onlyDevice, fresh, noOthers, known, group, listAge, guard));
 }
 
 // sealText's work. Unlocked: call only from inside exclusive(). The sessions held with every device are read in one go and the
 // updated ones written in one go, so sealing to hundreds of devices (a group session's key, lib/e2e/sender-keys.ts) costs two
 // store transactions, not two per device.
-async function sealUnlocked(text: string, userIds: string[], onlyDevice?: string, fresh = false, noOthers = false, known?: Device[], group: { chatId: string | null } | null = null, listAge = 0): Promise<string> {
+async function sealUnlocked(text: string, userIds: string[], onlyDevice?: string, fresh = false, noOthers = false, known?: Device[], group: { chatId: string | null } | null = null, listAge = 0, guard?: string): Promise<string> {
   const Olm = await loadOlm();
   const self = await identityUnlocked();
   // Asked of the server each time: a device that signed out or was replaced must not be sealed for, and a new one must be.
   // `known` is the device list already asked for (a status update's audience), used instead of the people's devices. A
   // one-to-one message may use a list up to `listAge` old, since the server checks it (sealForDirect).
   const listed = known ?? (await devicesUnlocked(userIds, listAge <= 0, listAge));
+  // Once the list just read has noted any new safety number (devicesUnlocked), a hold it started stops this message here.
+  if (guard) {
+    await noting.get(guard);
+    if (await isHeld(guard)) throw new E2EError("e2e.keyHeld");
+  }
   // A list handed in (a group's key, a status update's audience) came from the server too, so its keys are checked the same way.
   if (known) directoryCheck(known);
   const targets = listed.filter((d) => d.deviceId !== self.deviceId && (onlyDevice === undefined || d.deviceId === onlyDevice));
@@ -453,6 +468,12 @@ export async function sealForAudience(payload: Payload, own?: { payload: Payload
   const a = JSON.parse(await sealText(JSON.stringify(payload), [], undefined, false, true, others)) as Envelope;
   const b = JSON.parse(await sealText(JSON.stringify(own.payload), [], undefined, false, true, mine)) as Envelope;
   return JSON.stringify({ v: a.v, sd: a.sd, c: { ...a.c, ...b.c } });
+}
+
+// Seals a payload for the devices the server listed for it (a person's profile key, lib/e2e/profile.ts): an entry for each but
+// this browser's own. The server checked who they belong to before listing them.
+export function sealToDevices(payload: Payload, devices: Device[]): Promise<string> {
+  return sealText(JSON.stringify(payload), [], undefined, false, true, devices);
 }
 
 // Seals a status update's key for one person's devices, for a person added after the update was posted (lib/e2e/status-grant.ts).

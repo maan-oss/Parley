@@ -5,10 +5,11 @@ import { SINGLE_KEYS, SYNC_VERSION, type SyncDelta, type SyncHave, type SyncRequ
 import { AGAIN, callHash, chatHash, presenceHash, singleHash, statusHash, userHash } from "./sync-hash";
 import type { OpenedDelta } from "./sync-merge";
 import { t } from "./i18n";
-import { openEdited, openStatus } from "./e2e/flow";
-import { openChatText } from "./e2e/group";
+import { openCallNote, openEdited, openStatus } from "./e2e/flow";
+import { communityWaiting, openChatText, openCommunity } from "./e2e/group";
+import { openUser, openUsers } from "./e2e/profile";
 import { openDraft } from "./e2e/client";
-import type { Chat, State, Status } from "./types";
+import type { Chat, Community, ScheduledCall, State, Status, User } from "./types";
 
 // What this device holds, as the server compares it. An encrypted group whose name this browser couldn't open yet, and a
 // status update it couldn't open, are asked for again.
@@ -16,6 +17,8 @@ export function haveOf(state: State): SyncHave {
   const placeholder = t(state.settings.language, "chats.palette.group");
   const one: SyncHave["one"] = {};
   for (const key of SINGLE_KEYS) one[key] = singleHash(key, state[key]);
+  // A sealed community whose name this browser couldn't open yet is asked for again, as a group's is.
+  if (state.communities.some((c) => communityWaiting(c, state.settings.language))) one.communities = AGAIN;
   const users: Record<string, string> = {};
   for (const u of Object.values(state.users)) users[u.id] = userHash(u);
   return {
@@ -67,8 +70,8 @@ async function openChat(chat: Chat, me: string, lang: State["settings"]["languag
 }
 
 // Everything sealed in a delta, opened. A message edited while this device was away has a new envelope, which openEdited
-// opens afresh.
-export async function openDelta(delta: SyncDelta, me: string, lang: State["settings"]["language"]): Promise<OpenedDelta> {
+// opens afresh. `chatsHere`: a chat as this device holds it, for a sealed community whose channel didn't change.
+export async function openDelta(delta: SyncDelta, me: string, lang: State["settings"]["language"], chatsHere?: (chatId: string) => Chat | undefined): Promise<OpenedDelta> {
   const out: OpenedDelta = { delta, messages: [] };
   if (delta.chats) {
     const set: Chat[] = [];
@@ -81,5 +84,29 @@ export async function openDelta(delta: SyncDelta, me: string, lang: State["setti
     out.statuses = { ...delta.statuses, set };
   }
   for (const m of delta.messages ?? []) out.messages.push(await openEdited(m));
+  // Sealed profiles (lib/e2e/profile.ts) and sealed communities (lib/e2e/group.ts), opened as the full load opens them.
+  const one = { ...delta.one };
+  let changed = false;
+  if (delta.users?.set.some((u) => u.sealed)) out.delta = { ...out.delta, users: { ...delta.users, set: await openUsers(delta.users.set, me) } };
+  const meUser = one.me as User | undefined;
+  if (meUser?.sealed) {
+    one.me = { ...(await openUser(meUser, me)), isMe: true };
+    changed = true;
+  }
+  const communities = one.communities as Community[] | undefined;
+  if (communities?.some((c) => c.nameCipher !== undefined)) {
+    const opened: Community[] = [];
+    for (const c of communities) opened.push(await openCommunity(c, out.chats?.set.find((x) => x.id === c.announcementChatId) ?? chatsHere?.(c.announcementChatId), lang));
+    one.communities = opened;
+    changed = true;
+  }
+  const scheduled = one.scheduled as ScheduledCall[] | undefined;
+  if (scheduled?.some((c) => c.noteCipher)) {
+    const opened: ScheduledCall[] = [];
+    for (const c of scheduled) opened.push(await openCallNote(c));
+    one.scheduled = opened;
+    changed = true;
+  }
+  if (changed) out.delta = { ...out.delta, one };
   return out;
 }

@@ -27,7 +27,7 @@ import { cn } from "@/lib/cn";
 import { copyToClipboard } from "@/lib/clipboard";
 import { isMuted, muteSummary } from "@/lib/mute";
 import { addGroupMembers, chatLockStatus, lockChat, openDirect, unlockChat } from "@/app/actions";
-import { inviteLinkOf, inviteText, keyEnvelopeForPeople } from "@/lib/e2e/group";
+import { inviteLinkOf, inviteText, isEncryptedGroup, keyEnvelopeForPeople } from "@/lib/e2e/group";
 import { GROUP_DESCRIPTION_MAX, GROUP_NAME_MAX, mayInGroup } from "@/lib/groups";
 import type { Chat, Id, Message, State, User } from "@/lib/types";
 import { useApp } from "./provider";
@@ -437,6 +437,8 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
             online={!!partner?.online}
             canEdit={canEditPhoto}
             subject={chat.kind === "announcement" ? "channel" : isGroup ? "group" : "profile"}
+            // An encrypted group's photo goes up encrypted, its reference sealed under the group's key (lib/e2e/group.ts).
+            seal={isEncryptedGroup(chat)}
             onSave={(src) => {
               act({ type: "chatPhoto", chatId: chat.id, src, message: null });
               toast(src ? t("info.photo.updated") : t("info.photo.removed"));

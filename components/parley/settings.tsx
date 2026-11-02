@@ -11,7 +11,7 @@ import { Fragment, useEffect, useLayoutEffect, useRef, useState, useSyncExternal
 import {
   ArrowLeft, Bell, Check, ChevronRight, CircleHelp, Contrast, Copy, Database, Download, FileUp, Laptop, Lock, Compass, LogOut, MessageCircle, Palette, PhoneOff, Smartphone, ShieldCheck, WandSparkles,
   Trash2, Type, User, Wallpaper, Zap, KeyRound, ListChecks, Timer, History, Image as ImageIcon, Archive, Link2, LockOpen, Eye, Play, Keyboard, QrCode, SmilePlus,
-  Settings as SettingsIcon, Store, Mic, EyeOff, Clock3, MoonStar, ShieldHouse, UserRoundX, ImageOff, Globe, Link2Off, Ban, BellRing, CircleDashed, CircleUserRound, Clock, Info, Phone, Users, Volume2, UserPlus, MessageSquare, FileText, RotateCcw, HardDrive, Signal, Wifi, Headphones, ImageUp, type LucideIcon,
+  Settings as SettingsIcon, Store, Mic, EyeOff, Clock3, MoonStar, ShieldHouse, UserRoundX, ImageOff, Globe, Link2Off, Ban, BellRing, CircleDashed, CircleUserRound, Clock, Info, Phone, Users, Volume2, UserPlus, MessageSquare, FileText, RotateCcw, HardDrive, Signal, Wifi, Headphones, ImageUp, BadgeCheck, type LucideIcon,
 } from "lucide-react";
 import { Send, StrictShield } from "./glyphs";
 import { VideoGlyph as Video } from "./call-glyphs";
@@ -423,13 +423,21 @@ function SecurityNotices() {
   const { s, set } = useSettings();
   const t = useT();
   return (
-    <Group title={t("settings.security.title")}>
+    <Group title={t("settings.security.title")} note={t("settings.security.holdNote")}>
       <Row
         icon={ShieldCheck}
         title={t("settings.security.notify")}
         subtitle={t("settings.security.notifyOn")}
         chevron={false}
         trailing={<Switch checked={s.securityAlerts} disabled={s.strictMode === true} onChange={(v) => set({ securityAlerts: v })} label={t("settings.security.notify")} />}
+      />
+      {/* Messages to a verified contact wait when their safety number changes (lib/e2e/key-notices.ts). Strict mode holds it on. */}
+      <Row
+        icon={BadgeCheck}
+        title={t("settings.security.hold")}
+        subtitle={s.strictMode ? t("settings.strict.heldShortOn") : t("settings.security.holdSub")}
+        chevron={false}
+        trailing={<Switch checked={s.verifiedHold === true} disabled={s.strictMode === true} onChange={(v) => set({ verifiedHold: v })} label={t("settings.security.hold")} />}
       />
     </Group>
   );
@@ -450,7 +458,10 @@ function AccountSection() {
       <Group title={t("settings.password.title")}>
         <PasswordForm />
       </Group>
-      <TwoStepPanel />
+      {/* Strict mode's Set up opens this page here (settings.tsx, TwoStepLine). */}
+      <div id="two-step" className="scroll-mt-4">
+        <TwoStepPanel />
+      </div>
       <PasskeysPanel />
       <RecoveryPanel />
       <SecurityNotices />
@@ -1013,10 +1024,54 @@ function subscribeHash(cb: () => void) {
 }
 const readHash = () => window.location.hash;
 
+// Whether two-step verification is on, asked of the server when a strict mode screen needs it. Until it answers, the hint the
+// account screens keep (lib/viewport.ts) stands in.
+function useTwoStep(ask: boolean): boolean {
+  const { rows } = useServerHint();
+  const [on, setOn] = useState<boolean | null>(null);
+  useEffect(() => {
+    if (!ask) return;
+    let alive = true;
+    void securityStatus().then(
+      (r) => {
+        if (!alive) return;
+        setOn(r.twoStep);
+        rememberAccountRows({ twoStep: r.twoStep });
+      },
+      () => undefined,
+    );
+    return () => {
+      alive = false;
+    };
+  }, [ask]);
+  return on ?? rows.twoStep;
+}
+
+// Two-step verification, as strict mode shows it: WhatsApp's strict mode turns it on; here it needs an authenticator app, so it
+// can't be turned on for you. A tick when it is on, and Set up (which opens it in Settings → Account) when it isn't.
+function TwoStepLine({ on, onSetUp }: { on: boolean; onSetUp: () => void }) {
+  const t = useT();
+  return (
+    <li className="flex min-h-[44px] items-center gap-3 px-4 py-2 text-[14.5px] leading-snug" data-strict-two-step={on ? "on" : "off"}>
+      <KeyRound aria-hidden size={18} strokeWidth={1.8} className="shrink-0 text-foreground/70" />
+      <span className="min-w-0 flex-1">{on ? t("settings.strict.lineTwoStepOn") : t("settings.strict.lineTwoStepOff")}</span>
+      {on ? (
+        <Check aria-hidden size={17} strokeWidth={2.4} className="shrink-0 text-foreground/70" />
+      ) : (
+        <Button size="sm" variant="glass" className="h-8 shrink-0 px-3 text-[13px]" onClick={onSetUp}>
+          {t("settings.strict.setUpTwoStep")}
+        </Button>
+      )}
+    </li>
+  );
+}
+
 // What turning on strict mode changes, said before it happens, as one short list to agree to: each change on one line
 // with its own icon, sized so the whole sheet fits a phone screen without scrolling.
 function StrictSheet({ open, relay, onClose, onTurnOn }: { open: boolean; relay: boolean; onClose: () => void; onTurnOn: () => void }) {
   const t = useT();
+  const router = useRouter();
+  const twoStep = useTwoStep(open);
   const lines: { icon: LucideIcon; text: string }[] = [
     { icon: MessageCircle, text: t("settings.strict.lineMessages") },
     { icon: EyeOff, text: t("settings.strict.lineProfile") },
@@ -1026,6 +1081,7 @@ function StrictSheet({ open, relay, onClose, onTurnOn }: { open: boolean; relay:
     { icon: Link2Off, text: t("settings.strict.lineLinks") },
     { icon: ImageOff, text: t("settings.strict.lineMedia") },
     { icon: BellRing, text: t("settings.strict.lineAlerts") },
+    { icon: BadgeCheck, text: t("settings.strict.lineVerified") },
   ];
   return (
     <PickerSheet open={open} onClose={onClose} title={t("settings.strict.askTitle")}>
@@ -1043,6 +1099,13 @@ function StrictSheet({ open, relay, onClose, onTurnOn }: { open: boolean; relay:
               <span className="min-w-0">{text}</span>
             </li>
           ))}
+          <TwoStepLine
+            on={twoStep}
+            onSetUp={() => {
+              onClose();
+              router.push("/settings/account#two-step");
+            }}
+          />
         </ul>
         <p className="px-1 text-[12.5px] leading-[1.45] text-muted-foreground">{t("settings.strict.askNote")}</p>
         <div className="grid grid-cols-2 gap-2.5">
@@ -1056,19 +1119,33 @@ function StrictSheet({ open, relay, onClose, onTurnOn }: { open: boolean; relay:
 
 // Strict mode's own card at the top of Privacy: its shield, its name and one line, and the switch. The words start
 // close to the edge, so the line fits on one line on a phone.
-function StrictCard({ on, onChange }: { on: boolean; onChange: (v: boolean) => void }) {
+// While it is on and two-step verification isn't, the card says so under its line, with Set up: the one strict setting that
+// can't be switched on for you.
+function StrictCard({ on, onChange, twoStep }: { on: boolean; onChange: (v: boolean) => void; twoStep: boolean }) {
   const t = useT();
+  const router = useRouter();
   return (
     <section className="mb-6">
-      <div className="glass flex min-h-[64px] items-center gap-2.5 rounded-[22px] ps-2.5 pe-3.5 py-3">
-        <span aria-hidden className={cn("grid size-[38px] shrink-0 place-items-center rounded-[12px] transition-colors duration-200", on ? "metal" : "bg-foreground/[0.06] text-foreground")}>
-          <StrictShield size={20} strokeWidth={1.9} />
-        </span>
-        <span className="min-w-0 flex-1">
-          <span className="block text-[15.5px] leading-snug font-medium">{t("settings.strict.title")}</span>
-          <span className="mt-0.5 block text-[13px] leading-snug text-muted-foreground">{on ? t("settings.strict.onSub") : t("settings.strict.sub")}</span>
-        </span>
-        <Switch checked={on} onChange={onChange} label={t("settings.strict.title")} />
+      <div className="glass overflow-hidden rounded-[22px]">
+        <div className="flex min-h-[64px] items-center gap-2.5 ps-2.5 pe-3.5 py-3">
+          <span aria-hidden className={cn("grid size-[38px] shrink-0 place-items-center rounded-[12px] transition-colors duration-200", on ? "metal" : "bg-foreground/[0.06] text-foreground")}>
+            <StrictShield size={20} strokeWidth={1.9} />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-[15.5px] leading-snug font-medium">{t("settings.strict.title")}</span>
+            <span className="mt-0.5 block text-[13px] leading-snug text-muted-foreground">{on ? t("settings.strict.onSub") : t("settings.strict.sub")}</span>
+          </span>
+          <Switch checked={on} onChange={onChange} label={t("settings.strict.title")} />
+        </div>
+        {on && !twoStep && (
+          <div data-strict-nudge className="flex min-h-[52px] items-center gap-3 border-t border-foreground/[0.07] ps-[17px] pe-3 py-2">
+            <KeyRound aria-hidden size={17} strokeWidth={1.9} className="shrink-0 text-foreground/70" />
+            <span className="min-w-0 flex-1 text-[13.5px] leading-snug text-muted-foreground">{t("settings.strict.twoStepMissing")}</span>
+            <Button size="sm" variant="glass" className="h-8 shrink-0 px-3 text-[13px]" onClick={() => router.push("/settings/account#two-step")}>
+              {t("settings.strict.setUpTwoStep")}
+            </Button>
+          </div>
+        )}
       </div>
     </section>
   );
@@ -1117,6 +1194,7 @@ function PrivacySection() {
   // Strict mode holds the settings it changed: a tap on one of them says so, instead of opening its choices.
   const strict = s.strictMode === true;
   const [strictAsk, setStrictAsk] = useState(false);
+  const twoStep = useTwoStep(strict);
   const held = (go: () => void) => () => (strict ? toast(t("settings.strict.held")) : go());
   // A supervised teen's parent holds who sees their profile and who can reach them (lib/family.ts): the server refuses a
   // change from here, so each of those rows says who set it, and a tap says how to get it changed.
@@ -1136,6 +1214,7 @@ function PrivacySection() {
     <Pad>
       <StrictCard
         on={strict}
+        twoStep={twoStep}
         onChange={(v) => {
           if (v) return setStrictAsk(true);
           set(strictPatch(strictOff(s)));

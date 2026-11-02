@@ -323,6 +323,7 @@ export const en = {
   "community.joinFirst": "Join the community first.",
   "community.nameMissing": "Give the community a name.",
   "community.gone": "That community no longer exists.",
+  "community.private": "This community is private. Ask one of its admins to add you.",
   "broadcast.cantSave": "That broadcast list can't be saved.",
   "broadcast.nameMissing": "Give the broadcast list a name.",
   "broadcast.pickSomeone": "Pick at least one person.",
@@ -445,4 +446,8 @@ export const en = {
   "business.labelsTooMany": "You can have up to {max} labels.",
   "business.labelUnavailable": "That label couldn’t be saved. Check its name.",
   "business.quickRepliesInvalid": "Those quick replies couldn’t be saved. Each needs a shortcut of its own and some words.",
+  // Sealed profiles (lib/e2e/profile.ts) and the hold on a new safety number (lib/e2e/key-notices.ts).
+  "profile.keyChanged": "Your profile changed on another device just now. Try again.",
+  "profile.locked": "This device can’t open your profile yet. Open Parley on one of your other devices, then try again.",
+  "e2e.keyHeld": "Waiting: their safety number changed. Check it, or choose Send anyway.",
 } satisfies Messages;

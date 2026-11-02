@@ -326,7 +326,7 @@ export function IncomingCall() {
   useWaitingTone(!!waiting || duringGroup);
 
   if (waiting) {
-    const from = waiting.from;
+    const from = waiting.from.photo ? waiting.from : { ...waiting.from, photo: state.users[waiting.from.id]?.photo ?? "" };
     return (
       <AnimatePresence>
         <WaitingCard
@@ -350,7 +350,8 @@ export function IncomingCall() {
     );
   }
   if (!ringing || !call.other) return null;
-  const other = call.other;
+  // A sealed profile's photo comes with the call as "" (the server can't read it): the one this browser opened stands in.
+  const other = call.other.photo ? call.other : { ...call.other, photo: state.users[call.other.id]?.photo ?? "" };
   const video = call.media === "video";
 
   const accept = async (options: { camera?: boolean } = {}) => {

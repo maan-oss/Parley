@@ -61,24 +61,32 @@ export type Op =
   | { type: "block"; userId: Id; value: boolean }
   | { type: "report"; chatId: Id; at: number }
   | { type: "settings"; patch: SettingsPatch }
-  | { type: "profile"; name: string; about: string }
+  // Your name and about line. A sealed profile (lib/e2e/profile.ts) carries the about line sealed (aboutCipher, "" for none) and
+  // "" for `about` on the wire; the browser opens it back into `about`.
+  | { type: "profile"; name: string; about: string; aboutCipher?: string }
   // Meet people: languages, interests, area, and who can find you. The server checks it and sends back the whole profile.
   | { type: "meet"; patch: Partial<MeetProfile> }
   // This account's side of family supervision, as the server now keeps it (lib/server/family.ts). Sent by the server only: a
   // browser that sends one is refused.
   | { type: "family"; family: FamilyView | null }
-  // Your own profile photo: a /media/ path, or "" to remove it.
-  | { type: "photo"; src: string }
-  // Your profile banner: a /media/ path, or "" to remove it.
-  | { type: "banner"; src: string }
-  // A group's photo, set by one of its admins. The server adds the "changed the group photo" line.
-  | { type: "chatPhoto"; chatId: Id; src: string; message: Message | null }
+  // Your own profile photo: a /media/ path, or "" to remove it. A sealed profile's photo also carries its reference sealed under
+  // the profile key (cipher, "" for none); the server sends "" for `src` to everyone else.
+  | { type: "photo"; src: string; cipher?: string }
+  // Your profile banner: a /media/ path, or "" to remove it. Sealed the same way as the photo.
+  | { type: "banner"; src: string; cipher?: string }
+  // A group's photo, set by one of its admins. The server adds the "changed the group photo" line. An encrypted group's photo is
+  // an encrypted file whose reference and key go sealed under the group's key (cipher, "" for none); the server then sends ""
+  // for `src`, and each member's browser opens the cipher into it (lib/e2e/group.ts).
+  | { type: "chatPhoto"; chatId: Id; src: string; message: Message | null; cipher?: string }
   // A group's name or description, and its rules. The server checks who may, and adds the line saying who did it.
   // A group's name or description. An encrypted group carries them sealed (nameCipher, descriptionCipher; "" for no description),
   // and the server never sees them in clear; a legacy group carries them plain.
   | { type: "groupInfo"; chatId: Id; patch: { name?: string; description?: string; nameCipher?: string; descriptionCipher?: string }; message: Message | null }
   // Sent to a group's members when someone in it has no key yet. A member whose browser has the key sends it (lib/e2e/group.ts).
   | { type: "keyNeeded"; chatId: Id; userId: Id }
+  // Sent to a person's own tabs when their profile key may need sending or replacing (lib/server/profile-keys.ts). The browser
+  // checks with the server (lib/e2e/profile.ts); a saved copy has nothing to change.
+  | { type: "profileKeys" }
   // A member's tag in an encrypted group, sealed under the group's key, or "" to clear it. The server checks who may
   // (lib/groups.ts, mayTag) and never reads the tag.
   | { type: "memberTag"; chatId: Id; userId: Id; cipher: string }
@@ -391,8 +399,12 @@ export function reduce(state: State, op: Op): State {
 
     case "newChat": {
       const existing = state.chats.find((c) => c.id === op.chat.id);
+      // A one-to-one chat shows the other person's photo as this browser has it: a sealed one (lib/e2e/profile.ts) is opened
+      // into the people list, and the server's copy of the chat has none.
+      const partner = op.chat.kind === "direct" ? state.users[op.chat.memberIds.find((id) => id !== state.me.id) ?? ""] : undefined;
+      const fresh = partner?.sealed && !op.chat.photo ? { ...op.chat, photo: partner.photo } : op.chat;
       if (!existing) {
-        return { ...state, chats: [op.chat, ...state.chats], messages: { ...state.messages, [op.chat.id]: op.messages } };
+        return { ...state, chats: [fresh, ...state.chats], messages: { ...state.messages, [op.chat.id]: op.messages } };
       }
       // Already known: refresh the shared details and keep this person's own settings and history.
       const known = new Set((state.messages[op.chat.id] ?? []).map((m) => m.id));
@@ -401,7 +413,7 @@ export function reduce(state: State, op: Op): State {
         ...state,
         chats: state.chats.map((c) =>
           // The server's copy of the chat says whether it is still a request or on its safety card, so that is taken as it is.
-          c.id === op.chat.id ? { ...c, ...op.chat, pinned: c.pinned, archived: c.archived, mutedUntil: c.mutedUntil, locked: c.locked, draft: c.draft, wallpaper: c.wallpaper, bubble: c.bubble, disappearing: c.disappearing, unread: c.unread, exited: false, screen: op.chat.screen } : c,
+          c.id === op.chat.id ? { ...c, ...fresh, pinned: c.pinned, archived: c.archived, mutedUntil: c.mutedUntil, locked: c.locked, draft: c.draft, wallpaper: c.wallpaper, bubble: c.bubble, disappearing: c.disappearing, unread: c.unread, exited: false, screen: op.chat.screen } : c,
         ),
         messages: extra.length ? { ...state.messages, [op.chat.id]: [...(state.messages[op.chat.id] ?? []), ...extra] } : state.messages,
       };
@@ -410,7 +422,7 @@ export function reduce(state: State, op: Op): State {
     case "exit": {
       const chats = state.chats.map((c) =>
         // Someone who has left no longer gets the group's photo, so the chat falls back to its initials.
-        c.id === op.chatId ? { ...c, exited: true, memberIds: c.memberIds.filter((u) => u !== op.userId), admins: c.admins.filter((u) => u !== op.userId), pinned: false, mutedUntil: "always" as const, photo: "" } : c,
+        c.id === op.chatId ? { ...c, exited: true, memberIds: c.memberIds.filter((u) => u !== op.userId), admins: c.admins.filter((u) => u !== op.userId), pinned: false, mutedUntil: "always" as const, photo: "", photoCipher: undefined } : c,
       );
       const messages = op.message ? { ...state.messages, [op.chatId]: [...(state.messages[op.chatId] ?? []), op.message] } : state.messages;
       return { ...state, chats, messages };
@@ -477,22 +489,33 @@ export function reduce(state: State, op: Op): State {
       return { ...state, family: op.family };
 
     case "profile": {
-      const me = { ...state.me, name: op.name, about: op.about };
+      const me = withSealed({ ...state.me, name: op.name, about: op.about }, "about", op.aboutCipher);
       return { ...state, me, users: { ...state.users, [me.id]: { ...me, isMe: true } } };
     }
 
     case "photo": {
-      const me = { ...state.me, photo: op.src };
-      return { ...state, me, users: { ...state.users, [me.id]: { ...(state.users[me.id] ?? me), photo: op.src, isMe: true } } };
+      const me = withSealed({ ...state.me, photo: op.src }, "photo", op.cipher);
+      return { ...state, me, users: { ...state.users, [me.id]: withSealed({ ...(state.users[me.id] ?? me), photo: op.src, isMe: true }, "photo", op.cipher) } };
     }
 
     case "banner": {
-      const me = { ...state.me, banner: op.src };
-      return { ...state, me, users: { ...state.users, [me.id]: { ...(state.users[me.id] ?? me), banner: op.src, isMe: true } } };
+      const me = withSealed({ ...state.me, banner: op.src }, "banner", op.cipher);
+      return { ...state, me, users: { ...state.users, [me.id]: withSealed({ ...(state.users[me.id] ?? me), banner: op.src, isMe: true }, "banner", op.cipher) } };
     }
 
+    // Handled by the browser (lib/e2e/profile.ts); a saved copy has nothing to change.
+    case "profileKeys":
+      return state;
+
     case "chatPhoto": {
-      const chats = state.chats.map((c) => (c.id === op.chatId ? { ...c, photo: op.src } : c));
+      const chats = state.chats.map((c) => {
+        if (c.id !== op.chatId) return c;
+        // photoCipher is there only while a sealed photo is (removing one sends "").
+        const next: Chat = { ...c, photo: op.src };
+        if (op.cipher) next.photoCipher = op.cipher;
+        else delete next.photoCipher;
+        return next;
+      });
       const list = state.messages[op.chatId] ?? [];
       const line = op.message;
       // The same line can arrive twice (the optimistic copy carries none, the server's does); keep one.
@@ -770,6 +793,16 @@ export function reduce(state: State, op: Op): State {
     case "onboarded":
       return { ...state, onboarding: "done" };
   }
+}
+
+// A person's sealed profile with one field's sealed copy put in, as a change of their own carries it ("" for none). The copy
+// here then matches the server's at the next sync (lib/sync-hash.ts). A change without one (a plain profile) leaves it as it is.
+function withSealed(u: User, field: "about" | "photo" | "banner", cipher: string | undefined): User {
+  if (cipher === undefined || !u.sealed) return u;
+  const sealed = { ...u.sealed };
+  if (cipher) sealed[field] = cipher;
+  else delete sealed[field];
+  return { ...u, sealed };
 }
 
 // Keeps only the member tags of people still in the group.

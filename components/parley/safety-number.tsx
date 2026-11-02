@@ -351,7 +351,15 @@ const NONE: number[] = [];
 // as the README's End-to-end encryption section has it. A group has no single safety number to compare.
 export function GroupEncryptionSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { t } = useI18n();
-  const sealed = [t("info.encryption.groupMessages"), t("info.encryption.groupReactions"), t("info.encryption.groupPolls"), t("info.encryption.groupCalls"), t("info.encryption.groupName")];
+  const sealed = [
+    t("info.encryption.groupMessages"),
+    t("info.encryption.groupReactions"),
+    t("info.encryption.groupPolls"),
+    t("info.encryption.groupCalls"),
+    t("info.encryption.groupName"),
+    t("info.encryption.groupPhoto"),
+    t("info.encryption.groupPins"),
+  ];
   return (
     <Sheet open={open} onClose={onClose} title={t("info.encryption.title")}>
       <div className="flex flex-col gap-5 px-5 pb-6">
@@ -372,7 +380,7 @@ export function GroupEncryptionSheet({ open, onClose }: { open: boolean; onClose
             </li>
           ))}
         </ul>
-        <p className="text-[12.5px] leading-[1.5] text-muted-foreground">{t("info.encryption.groupOpen")}</p>
+        <p className="text-[12.5px] leading-[1.5] text-muted-foreground">{t("info.encryption.groupStillOpen")}</p>
       </div>
     </Sheet>
   );

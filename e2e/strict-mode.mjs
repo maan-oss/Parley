@@ -78,13 +78,16 @@ try {
     const ask = A.getByRole("dialog", { name: "Turn on strict mode?", exact: true });
     await ask.waitFor({ timeout: T });
     await ask.getByText("Only contacts can message you", { exact: true }).waitFor({ timeout: T });
+    // Beyond WhatsApp's list: the hold on a verified contact's new safety number, and two-step verification's state.
+    await ask.getByText("Messages to a verified contact wait if their safety number changes", { exact: true }).waitFor({ timeout: T });
+    await ask.locator("[data-strict-two-step]").waitFor({ timeout: T });
     await shot(A, "strict-ask.png");
     await ask.getByRole("button", { name: "Turn on", exact: true }).click();
     await ask.waitFor({ state: "hidden", timeout: T });
   })());
   await check("the server keeps the strict settings and what they were before", until(async () => {
     const s = await settingsOf(ADA);
-    const ok = s.strictMode === true && s.messagesFrom === "contacts" && s.groupsAdd === "contacts" && s.lastSeen === "contacts" && s.linkPreviews === false && s.silenceUnknownCalls === true && s.callScreening === "silence" && s.strictBefore?.lastSeen === "everyone";
+    const ok = s.strictMode === true && s.messagesFrom === "contacts" && s.groupsAdd === "contacts" && s.lastSeen === "contacts" && s.linkPreviews === false && s.silenceUnknownCalls === true && s.callScreening === "silence" && s.verifiedHold === true && s.strictBefore?.lastSeen === "everyone";
     return ok || s;
   }, "settings"));
   await check("a setting it holds can't be changed on its own while it's on", (async () => {
@@ -97,7 +100,7 @@ try {
     await strictSwitch().click();
     await until(async () => {
       const s = await settingsOf(ADA);
-      return (s.strictMode === false && s.messagesFrom === "everyone" && s.lastSeen === "everyone" && s.linkPreviews === true && s.silenceUnknownCalls === false) || s;
+      return (s.strictMode === false && s.messagesFrom === "everyone" && s.lastSeen === "everyone" && s.linkPreviews === true && s.silenceUnknownCalls === false && s.verifiedHold === false) || s;
     }, "settings");
   })());
   log(errors.length === 0, "no uncaught errors on the page", errors.slice(0, 3).join(" | "));
