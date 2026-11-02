@@ -2,16 +2,28 @@ import { all, one, run, tx } from "./pg";
 import { failure, type Failure } from "../i18n/errors";
 import { MAX_FILE_BYTES, SEALED_PART_BYTES, SINGLE_FILE_BYTES, partCount, sealedPartBytes } from "../e2e/chunks";
 import { blobKey, createBlob, deleteBlob, putBlob, readBlob } from "./blobs";
+import { limitFromEnv } from "./security";
 
 // Uploaded files: photos, videos, voice notes and documents. The browser sends the bytes as they are, never as text.
 // There are two ways in, and both keep their bytes in files (lib/server/blobs.ts), with the metadata in the database:
 // - One request, PUT /media/<id>: one blob of up to 12 MB. View once files use it (they are served whole, once), and so
 //   do the photos of profiles and statuses, which aren't encrypted.
-// - Parts, PUT /media/<id>/parts/<n>: any other file up to 2 GB, sent in encrypted parts of 4 MiB (lib/e2e/chunks.ts).
+// - Parts, PUT /media/<id>/parts/<n>: any other file up to 4 GB, sent in encrypted parts of 4 MiB (lib/e2e/chunks.ts).
 //   It starts with startChunked (a server action) and is finished with finishChunked; a message can use it once it is.
+//   Until then its owner can ask which parts are in (GET /media/<id>/parts), so a send that stopped carries on from the
+//   next missing part, or cancel it (DELETE /media/<id>/parts), which clears its parts at once.
 // The browser makes each id; a stored file belongs to the person who sent it, and nobody can replace it.
 export const SINGLE_UPLOAD_BYTES = SINGLE_FILE_BYTES;
 const MAX_UPLOAD_BYTES = MAX_FILE_BYTES;
+
+// What one account may have on its way at once, and start in a day, as files in parts. A file is up to 4 GB, so the first
+// leaves room for three full-size files going up together (or paused), and the second for a long day of large files, while
+// no one account can fill the server's disk. A finished file stops counting as on its way. One that is cancelled, or
+// cleared as stale, stops counting for the day as well, since its parts are gone.
+const GB = 1024 * 1024 * 1024;
+const DAY_MS = 24 * 60 * 60_000;
+const PENDING_GB = limitFromEnv("PARLEY_UPLOAD_PENDING_GB", 12);
+const DAILY_GB = limitFromEnv("PARLEY_UPLOAD_DAILY_GB", 64);
 
 // Browsers add parameters to some types (audio/webm;codecs=opus), so only the base type is checked and kept.
 // application/octet-stream is an encrypted file (lib/e2e/media.ts): the server stores its bytes without looking.
@@ -42,7 +54,8 @@ export function fromOwnPage(request: Request): boolean {
 }
 
 export function tooBig(limit: number): Failure {
-  return failure("media.uploadTooBig", { mb: limit / 1024 / 1024 });
+  // In GB from a gigabyte up ("Files up to 4 GB."), in MB under it ("That file is over 12 MB.").
+  return limit >= GB ? failure("media.fileOverLimit", { gb: limit / GB }) : failure("media.uploadTooBig", { mb: limit / 1024 / 1024 });
 }
 
 // Reads a request body up to the limit. Stops reading, and says so, as soon as it runs over.
@@ -131,6 +144,10 @@ export async function removeMedia(id: string): Promise<void> {
 
 // ----- Files in parts (lib/e2e/chunks.ts) -----
 
+// An upload whose parts have gone quiet for this long is abandoned, and its parts are cleared. A browser that comes back
+// starts the file again (startChunked keeps nothing that is gone) and sends its parts once more.
+const STALE_UPLOAD_MS = Number(process.env.PARLEY_STALE_UPLOAD_MS) || DAY_MS;
+
 export interface ChunkedFile {
   owner_id: string;
   size: number;
@@ -157,18 +174,36 @@ export async function startChunked(owner: string, id: string, size: number): Pro
     if (existing) return existing.owner_id === owner && existing.size === size ? { ok: true, parts } : failure("media.fileType");
     if (await one("SELECT 1 FROM media WHERE id = ?", [id])) return failure("media.fileType");
     const now = Date.now();
+    // The SUM of a BIGINT is a NUMERIC, which the driver hands back as text, so it is cast back to read as a number.
+    const sum = async (where: string, args: unknown[]) => (await one<{ n: number }>(`SELECT CAST(COALESCE(SUM(size), 0) AS BIGINT) AS n FROM media_chunks WHERE ${where}`, args))?.n ?? 0;
+    if ((await sum("owner_id = ? AND complete = 0", [owner])) + size > PENDING_GB * GB) return failure("media.uploadsPending", { gb: PENDING_GB });
+    if ((await sum("owner_id = ? AND created_at > ?", [owner, now - DAY_MS])) + size > DAILY_GB * GB) return failure("media.uploadDailyLimit", { gb: DAILY_GB });
     await run("INSERT INTO media (id, owner_id, mime, size, created_at) VALUES (?, ?, 'application/octet-stream', 0, ?)", [id, owner, now]);
     await run("INSERT INTO media_chunks (media_id, owner_id, format, size, parts, complete, created_at, touched_at) VALUES (?, ?, 2, ?, ?, 0, ?, ?)", [id, owner, size, parts, now, now]);
     return { ok: true, parts };
   });
 }
 
-// The parts a file has received so far, and how many it takes. Only its owner may ask.
-export async function listParts(owner: string, id: string): Promise<Outcome<{ parts: number; have: number[] }>> {
-  const file = await chunkedFile(id);
+// The parts a file has received so far, and how many it takes. Only its owner may ask. An unfinished file also says until
+// when the server keeps what it has (a day after its last part, STALE_UPLOAD_MS); a finished one says it is finished.
+export async function listParts(owner: string, id: string): Promise<Outcome<{ parts: number; have: number[]; complete: boolean; keptUntil: number | null }>> {
+  const file = await one<ChunkedFile & { touched_at: number }>("SELECT owner_id, size, parts, complete, touched_at FROM media_chunks WHERE media_id = ?", [id]);
   if (!file || file.owner_id !== owner) return failure("media.fileType");
   const rows = await all<{ idx: number }>("SELECT idx FROM media_parts WHERE media_id = ? ORDER BY idx", [id]);
-  return { ok: true, parts: file.parts, have: rows.map((r) => r.idx) };
+  const complete = !!file.complete;
+  return { ok: true, parts: file.parts, have: rows.map((r) => r.idx), complete, keptUntil: complete ? null : file.touched_at + STALE_UPLOAD_MS };
+}
+
+// Cancels a file that hasn't finished: it goes with its parts at once, rather than after a day. A finished file is left
+// alone, since a message may already carry it. A file that isn't there any more (cleared as stale, or cancelled before) is
+// fine: there is nothing left to clear.
+export async function cancelChunked(owner: string, id: string): Promise<Outcome> {
+  const file = await chunkedFile(id);
+  if (!file) return { ok: true };
+  if (file.owner_id !== owner) return failure("media.fileType");
+  if (file.complete) return failure("media.uploadFinished");
+  await removeMedia(id);
+  return { ok: true };
 }
 
 // The stored length a part must have, checked before its bytes are read.
@@ -195,9 +230,6 @@ export async function storePart(owner: string, id: string, idx: number, data: Ui
   });
 }
 
-// An upload whose parts have gone quiet for this long is abandoned, and its parts are cleared. A browser that comes back
-// starts the file again (startChunked keeps nothing that is gone) and sends its parts once more.
-const STALE_UPLOAD_MS = Number(process.env.PARLEY_STALE_UPLOAD_MS) || 24 * 60 * 60_000;
 
 // Clears the abandoned uploads (the media row goes, and its parts and chunk record with it). Only unfinished files are
 // touched. Returns how many were cleared.

@@ -73,14 +73,20 @@ export async function pendingSettings(): Promise<PendingSetting[]> {
 
 // ----- Messages whose files wait on this device -----
 
-// The message as it will go (its meta points at its files, /media/<id>), and the files of it that wait here.
+// The message as it will go (its meta points at its files, /media/<id>), and the files of it that wait here. `paused`: Pause
+// on its ring; it stays paused after a reload until Resume, as a large send does (lib/outgoing-files.ts).
 export interface PendingUpload {
   message: Message;
   files: string[];
+  paused?: boolean;
 }
 
 export function keepPendingUpload(p: PendingUpload): Promise<void> {
   return change<PendingUpload>(UPLOADS_KEY, (list) => [...list.filter((x) => x.message.id !== p.message.id), p]);
+}
+
+export function markPendingUploadPaused(id: string, paused: boolean): Promise<void> {
+  return change<PendingUpload>(UPLOADS_KEY, (list) => list.map((x) => (x.message.id === id && !!x.paused !== paused ? { ...x, paused } : x)));
 }
 
 export function forgetPendingUpload(id: string): Promise<void> {
