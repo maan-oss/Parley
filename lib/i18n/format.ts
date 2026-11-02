@@ -25,6 +25,9 @@ export interface Formatters {
   number(n: number): string;
   // "in 5 minutes", "2 hours ago", "tomorrow".
   relative(value: number, unit: Intl.RelativeTimeFormatUnit): string;
+  // A straight-line distance as people say it: "40 m", "350 m", "1.2 km", "18 km". Close by to the nearest 10 m, then
+  // 50 m, then kilometres with one decimal under 10 km.
+  distance(meters: number): string;
 }
 
 // Times are drawn in the person's own time zone (the browser's). The server draws the first paint in the zone the
@@ -62,6 +65,9 @@ function build(lang: Lang, timeZone?: string): Formatters {
   const whole = new Intl.NumberFormat(locale, { useGrouping: false, maximumFractionDigits: 0 });
   const tenths = new Intl.NumberFormat(locale, { useGrouping: false, minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const twoDigits = new Intl.NumberFormat(locale, { useGrouping: false, minimumIntegerDigits: 2 });
+  const metres = new Intl.NumberFormat(locale, { style: "unit", unit: "meter", unitDisplay: "short", maximumFractionDigits: 0 });
+  const nearKm = new Intl.NumberFormat(locale, { style: "unit", unit: "kilometer", unitDisplay: "short", maximumFractionDigits: 1 });
+  const farKm = new Intl.NumberFormat(locale, { style: "unit", unit: "kilometer", unitDisplay: "short", maximumFractionDigits: 0 });
 
   // "today" and "yesterday" as labels start with a capital where the script has one.
   const label = (s: string) => s.charAt(0).toLocaleUpperCase(locale) + s.slice(1);
@@ -109,6 +115,13 @@ function build(lang: Lang, timeZone?: string): Formatters {
     date: (ts) => fullDate.format(ts),
     number: (n) => count.format(n),
     relative: (value, unit) => relative.format(value, unit),
+    distance(meters) {
+      const m = Math.max(0, meters);
+      const step = m < 200 ? 10 : 50;
+      const near = Math.max(step, Math.round(m / step) * step);
+      if (near < 1000) return metres.format(near);
+      return m >= 9_950 ? farKm.format(m / 1000) : nearKm.format(m / 1000);
+    },
   };
 }
 

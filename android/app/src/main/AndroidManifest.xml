@@ -85,6 +85,17 @@
             android:name=".CallActionReceiver"
             android:exported="false" />
 
+        <!-- A live location shared while Parley is in the background or the screen is off (ParleyLocationService.java): a
+             foreground service of the location type, with the "Sharing live location in ..." notification. Its Stop comes
+             back through LocationActionReceiver. -->
+        <service
+            android:name=".ParleyLocationService"
+            android:exported="false"
+            android:foregroundServiceType="location" />
+        <receiver
+            android:name=".LocationActionReceiver"
+            android:exported="false" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
@@ -140,6 +151,12 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
     <uses-permission android:name="android.permission.MANAGE_OWN_CALLS" />
+    <!-- Live location keeps going in the background (ParleyLocationService.java): the location type of foreground service,
+         and location all the time, which the app asks for only before a long share (8 hours, or until arriving), after
+         saying why. Without it a share still runs in the background; it only can't pick up again by itself if Android
+         closes Parley. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
 </manifest>

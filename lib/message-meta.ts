@@ -21,6 +21,29 @@ export const LIVE_DURATIONS = [
 // How often a sharing device sends a new position, at most.
 export const LIVE_EVERY_MS = 15_000;
 
+// "Until I arrive": a share with a destination stops by itself once the sharer is this close to it. It still runs no
+// longer than the longest length, so a share whose destination is never reached ends like any other.
+export const ARRIVE_WITHIN_M = 150;
+export const UNTIL_ARRIVAL_MS = LIVE_DURATIONS[LIVE_DURATIONS.length - 1].ms;
+// A position this rough (Wi-Fi on a computer can be off by a kilometre) can't say someone has arrived, so it isn't counted.
+export const ARRIVE_ACCURACY_M = 250;
+
+// The distance between two points along the Earth's surface, in metres (haversine, on a sphere of the Earth's mean radius).
+// Close enough for "1.2 km to go" and for the arrival check, which are straight-line distances anyway.
+export function metersBetween(a: { lat: number; lng: number }, b: { lat: number; lng: number }): number {
+  const rad = Math.PI / 180;
+  const dLat = (b.lat - a.lat) * rad;
+  const dLng = (b.lng - a.lng) * rad;
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLng / 2) ** 2;
+  return 2 * 6_371_008.8 * Math.asin(Math.min(1, Math.sqrt(h)));
+}
+
+// Whether a point is a real place on the Earth.
+export function isPoint(p: unknown): p is { lat: number; lng: number } {
+  const v = p as { lat?: unknown; lng?: unknown } | null;
+  return !!v && typeof v.lat === "number" && typeof v.lng === "number" && Number.isFinite(v.lat) && Number.isFinite(v.lng) && Math.abs(v.lat) <= 90 && Math.abs(v.lng) <= 180;
+}
+
 // "live" while it runs, "ended" once it ran out or was stopped, null for a plain pin.
 export function liveState(meta: Meta, now: number): "live" | "ended" | null {
   const live = meta.live;

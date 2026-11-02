@@ -116,6 +116,7 @@ export function previewOf(m: Message | undefined, state: Pick<State, "me" | "use
       return { icon: ShoppingBag, text: m.meta.product?.name ?? t("thread.preview.product") };
     case "location":
       if (m.meta.live) return { icon: MapPin, text: now !== null && liveState(m.meta, now) === "ended" ? t("thread.preview.liveEnded") : t("thread.preview.live") };
+      if (m.meta.arrived) return { icon: MapPin, text: m.meta.place ? t("thread.preview.arrivedAt", { place: m.meta.place }) : t("thread.preview.arrived") };
       return { icon: MapPin, text: placeLabel(m.meta.place, t) };
     case "sticker":
       return { icon: Sticker, text: t("thread.preview.sticker") };

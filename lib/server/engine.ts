@@ -463,6 +463,10 @@ function cleanMeta(meta: Message["meta"]): Message["meta"] {
   delete out.openedBy;
   delete out.live;
   delete out.copies;
+  // Where a live share is going, and the arrival note it leaves, travel sealed in the payload only. A copy sent in the clear
+  // (by a share started before encryption) is dropped, so the server never keeps a destination it could read.
+  delete out.dest;
+  delete out.arrived;
   // Who is going to an event is recorded by rsvp, never taken from the message. Votes are recorded by vote the same way.
   delete out.rsvps;
   delete out.answers;

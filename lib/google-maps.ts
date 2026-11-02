@@ -20,10 +20,26 @@ export interface GMap {
   setCenter(p: LatLng): void;
   getCenter(): { lat(): number; lng(): number } | null | undefined;
   addListener(event: string, handler: () => void): unknown;
+  panTo(p: LatLng): void;
+  setZoom(zoom: number): void;
+  getZoom(): number | undefined;
+  fitBounds(bounds: { north: number; south: number; east: number; west: number }, padding?: number): void;
 }
 export interface GMarker {
   position: LatLng | null;
   map: GMap | null;
+  content?: HTMLElement | null;
+  zIndex?: number | null;
+}
+
+// A box around some points, for fitBounds: a little wider than the points themselves, so two close together aren't
+// zoomed in on to street level.
+export function boundsOf(points: LatLng[], minDegrees = 0.004): { north: number; south: number; east: number; west: number } {
+  const lats = points.map((p) => p.lat);
+  const lngs = points.map((p) => p.lng);
+  const mid = (a: number[]) => (Math.min(...a) + Math.max(...a)) / 2;
+  const half = (a: number[]) => Math.max(minDegrees, Math.max(...a) - Math.min(...a)) / 2;
+  return { north: mid(lats) + half(lats), south: mid(lats) - half(lats), east: mid(lngs) + half(lngs), west: mid(lngs) - half(lngs) };
 }
 interface GeocodeResult {
   formatted_address: string;

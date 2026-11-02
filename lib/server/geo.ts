@@ -94,3 +94,33 @@ export async function placeAt(lat: number, lng: number, lang: string): Promise<P
   remember(key, [place]);
   return place;
 }
+
+// Places for a live share's destination ("Until I arrive", components/parley/location-sheet.tsx): up to five, with their
+// points to about a metre, since the share stops within 150 m of the one picked. The browser seals the point it picks in the
+// share, so it is never kept here: only the typed text goes to the lookup service, as for Meet people, and the answers are
+// cached by that text like the rest. `near` (rounded by the browser to 0.1 degrees, about 10 km) puts nearby places first.
+export async function searchDestinations(query: string, lang: string, near: { lat: number; lng: number } | null): Promise<(Place & { detail: string })[]> {
+  const q = query.trim().slice(0, 120);
+  const box = near ? [near.lng - 0.5, near.lat + 0.5, near.lng + 0.5, near.lat - 0.5].map((n) => n.toFixed(1)).join(",") : "";
+  const key = `d|${lang}|${box}|${q.toLowerCase()}`;
+  const hit = cache.get(key);
+  if (hit && Date.now() - hit.at < TTL_MS) return hit.value as (Place & { detail: string })[];
+  const rows = (await call("/search", { q, limit: "5", ...(box ? { viewbox: box, bounded: "0" } : {}) }, lang)) as {
+    lat: string;
+    lon: string;
+    name?: string;
+    display_name: string;
+    address?: Record<string, string>;
+  }[];
+  const exact = (n: number) => Math.round(n * 100_000) / 100_000;
+  const places = rows
+    .map((r) => {
+      const parts = r.display_name.split(",").map((p) => p.trim()).filter(Boolean);
+      const label = (r.name?.trim() || parts[0] || labelFrom(r.address, r.display_name)).slice(0, 80);
+      return { label, detail: parts.filter((p) => p !== label).slice(0, 3).join(", ").slice(0, 120), lat: exact(Number(r.lat)), lng: exact(Number(r.lon)) };
+    })
+    .filter((p) => Number.isFinite(p.lat) && Number.isFinite(p.lng) && Math.abs(p.lat) <= 90 && Math.abs(p.lng) <= 180);
+  const unique = places.filter((p, i) => places.findIndex((o) => o.label === p.label && o.lat === p.lat && o.lng === p.lng) === i);
+  remember(key, unique);
+  return unique;
+}

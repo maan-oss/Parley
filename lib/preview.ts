@@ -28,6 +28,8 @@ export function messagePreview(m: Message, lang: Lang = DEFAULT_LANG): string {
     case "document":
       return t(lang, "thread.preview.document");
     case "location":
+      // An arrival note is sealed: an open tab says "Arrived", and the server's push says "Location".
+      if (m.meta.arrived) return m.meta.place ? t(lang, "thread.preview.arrivedAt", { place: m.meta.place }) : t(lang, "thread.preview.arrived");
       return m.meta.live ? t(lang, "thread.preview.live") : t(lang, "thread.preview.location");
     case "contact":
       return t(lang, "thread.preview.contact");
