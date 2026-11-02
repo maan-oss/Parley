@@ -46,10 +46,10 @@ export const fil: Translation<typeof en> = {
   "voiceChat.ended": "Natapos ang voice chat",
   "voiceChat.joined_one": "{count} ang sumali",
   "voiceChat.joined_other": "{count} ang sumali",
+  "voiceChat.raiseHand": "Itaas ang kamay",
+  "voiceChat.lowerHand": "Ibaba ang kamay",
+  "voiceChat.handUp": "Nakataas ang kamay",
+  "voiceChat.react": "Mag-react",
+  "voiceChat.reactWith": "Mag-react ng {emoji}",
   "voiceChat.noMic": "Kailangan ng Parley ang iyong mikropono para makasali sa voice chat.",
-  "voiceChat.raiseHand": "Raise hand", // en
-  "voiceChat.lowerHand": "Lower hand", // en
-  "voiceChat.handUp": "Hand raised", // en
-  "voiceChat.react": "React", // en
-  "voiceChat.reactWith": "React with {emoji}", // en
 };

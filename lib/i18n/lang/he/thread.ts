@@ -159,24 +159,26 @@ export const he: Translation<typeof en> = {
   "event.remind.formHint": "כל מי שענה “מגיע” יקבל תזכורת בזמן הזה. כל אחד יכול לשנות את שלו.",
   "event.withGuests_one": "{name} +{count}", // en
   "event.withGuests_other": "{name} +{count}", // en
-  "event.repeat.weekly": "Every week", // en
-  "event.repeat.monthly": "Every month", // en
-  "event.repeat.none": "Doesn’t repeat", // en
-  "event.repeat.label": "Repeats", // en
-  "event.theirTime": "{time} in {place}, {name}’s time", // en
-  "event.yourZoneTime": "{time} in {place}, where you made it", // en
-  "event.guests_one": "Bringing {count} guest", // en
-  "event.guests_other": "Bringing {count} guests", // en
-  "event.guestLess": "One guest fewer", // en
-  "event.guestMore": "One more guest", // en
-  "event.joinCall": "Join call", // en
-  "event.details": "What’s it about? (optional)", // en
-  "event.ends": "Ends", // en
-  "event.endsBefore": "It has to end after it starts.", // en
-  "event.allowGuests": "Guests can bring someone", // en
-  "event.callLink": "Add a call link", // en
-  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
-  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.withGuests_two": "{name} +{count}",
+  "event.repeat.weekly": "כל שבוע",
+  "event.repeat.monthly": "כל חודש",
+  "event.repeat.none": "לא חוזר",
+  "event.repeat.label": "חזרה",
+  "event.theirTime": "{time} ב{place}, הזמן של {name}",
+  "event.yourZoneTime": "{time} ב{place}, איפה שיצרת אותו",
+  "event.guests_one": "מביא/ה {count} אורח",
+  "event.guests_other": "מביא/ה {count} אורחים",
+  "event.guests_two": "מביא/ה {count} אורחים",
+  "event.guestLess": "אורח אחד פחות",
+  "event.guestMore": "אורח אחד נוסף",
+  "event.joinCall": "הצטרף לשיחה",
+  "event.details": "על מה זה? (אופציונלי)",
+  "event.ends": "מסתיים",
+  "event.endsBefore": "הוא חייב להסתיים אחרי שהוא מתחיל.",
+  "event.allowGuests": "אורחים יכולים להביא מישהו",
+  "event.callLink": "הוסף קישור לשיחה",
+  "event.callLinkNote": "אנשים יכולים להצטרף לשיחת וידאו של Parley עבורו, מתוך האירוע.",
+  "event.callLinkFailed": "אי אפשר היה ליצור את הקישור לשיחה. האירוע לא נשלח.",
   "event.calendar.action": "הוסף ליומן",
   "event.calendar.title": "הוספה ליומן",
   "event.calendar.google": "Google Calendar", // en
@@ -222,6 +224,21 @@ export const he: Translation<typeof en> = {
   "voice.pause": "השהה הודעה קולית",
   "voice.yours": "ההודעה הקולית שלך",
   "voice.transcript": "תמלול",
+  "voice.transcribe": "תמלל",
+  "voice.transcriptHere": "תמלול, נכתב במכשיר הזה",
+  "voice.transcribing": "מתמלל…",
+  "voice.transcribingPercent": "מתמלל… {percent}",
+  "voice.gettingReady": "מכין את {language} במכשיר הזה…",
+  "voice.gettingReadyPhone": "מכין את {language} בטלפון הזה…",
+  "voice.readyLater": "מתבצעת הורדה של {language} לטלפון הזה. נסה שוב בעוד זמן קצר.",
+  "voice.cantPhone": "הטלפון הזה עדיין לא יכול לתמלל הודעות קוליות",
+  "voice.cantBrowser": "הדפדפן הזה עדיין לא יכול לתמלל הודעות קוליות",
+  "voice.cantLanguage": "המכשיר הזה עדיין לא יכול לתמלל {language}",
+  "voice.cantLanguagePhone": "הטלפון הזה עדיין לא יכול לתמלל {language}",
+  "voice.noWords": "לא נשמעו מילים בהודעה הקולית הזו.",
+  "voice.tooLong": "ההודעה הקולית הזו ארוכה מדי לתמלול בטלפון הזה.",
+  "voice.needsMicrophone": "Android מאפשר ל-Parley לתמלל הודעות קוליות רק עם הרשאת מיקרופון.",
+  "voice.transcribeFailed": "אי אפשר היה לתמלל את ההודעה הקולית הזו. נסה שוב עוד רגע.",
   "voice.theirs": "הודעה קולית",
   "voice.record": "הקלט הודעה קולית",
   "voice.recording": "מקליט…",
@@ -261,6 +278,9 @@ export const he: Translation<typeof en> = {
   "videoNote.theirs": "הודעת וידאו",
   "mention.message": "שלח הודעה ל-{name}",
   "mention.everyone": "כל מי שבקבוצה הזו",
+  "mention.tag_one": "תיוג · {count} אדם",
+  "mention.tag_other": "תיוג · {count} אנשים",
+  "mention.tag_two": "תיוג · {count} אנשים",
   "mention.list": "תייג מישהו",
   "composer.placeholder": "הודעה",
   "composer.editPlaceholder": "ערוך הודעה",
@@ -464,6 +484,8 @@ export const he: Translation<typeof en> = {
   "forward.manyNote": "הועברה פעמים רבות. כדי להאט שמועות, אפשר להעביר אותה לצ'אט אחד בכל פעם.",
   "forward.limitChats": "אפשר להעביר לעד {count} צ'אטים בכל פעם",
   "forward.limitGroups": "הודעה שהועברה אפשר להעביר לקבוצה אחת בכל פעם",
+  "forward.viralOff": "בקבוצה הזו, רק מנהלים יכולים לשתף הודעות שהועברו פעמים רבות",
+  "forward.viralOffShort": "רק מנהלים יכולים לשתף את זה כאן",
   "forward.noMatch": "אין צ'אטים שתואמים ל-“{query}”",
   "forward.noChats": "עדיין אין צ'אטים להעברה",
   "forward.doneChats_one": "הועברה ל-{count} צ'אט",
@@ -574,7 +596,7 @@ export const he: Translation<typeof en> = {
   "pay.form.total": "סך הכול",
   "pay.form.amount": "סכום",
   "pay.form.limit": "עד {max} לתשלום",
-  "pay.form.each_one": "{each} from {count} person", // en
+  "pay.form.each_one": "{each} מ-{count} אדם",
   "pay.form.each_other": "{each} מכל אחד מ-{count} אנשים",
   "pay.form.each_two": "{each} מכל אחד מ-{count} אנשים",
   "pay.form.eachWithYou_one": "{each} לכל אחד, חלוקה ל-{count} כולל אותך",
@@ -711,7 +733,25 @@ export const he: Translation<typeof en> = {
   "pdf.share": "שתף",
   "pdf.zoomIn": "הגדל",
   "pdf.zoomOut": "הקטן",
+  "pdf.copyText": "העתק טקסט",
+  "pdf.textCopied": "הטקסט הועתק",
+  "pdf.copyFailed": "אי אפשר היה להעתיק את הטקסט",
   "pdf.label": "{name}, PDF", // en
+  "pdf.find.open": "חפש במסמך",
+  "pdf.find.label": "חפש במסמך",
+  "pdf.find.placeholder": "חפש במסמך",
+  "pdf.find.close": "סגור חיפוש",
+  "pdf.find.next": "ההתאמה הבאה",
+  "pdf.find.previous": "ההתאמה הקודמת",
+  "pdf.find.count": "{n} מתוך {count}",
+  "pdf.find.countMore": "{n} מתוך {count}+",
+  "pdf.find.none": "אין התאמות",
+  "pdf.find.searching": "מחפש…",
+  "pdf.pages.show": "עמודים",
+  "pdf.pages.page": "עמוד {n}",
+  "pdf.pages.hits_one": "עמוד {n}, {count} התאמה",
+  "pdf.pages.hits_other": "עמוד {n}, {count} התאמות",
+  "pdf.pages.hits_two": "עמוד {n}, {count} התאמות",
   "doc.viewerLabel": "{name}", // en
   "doc.noPreview": "Parley לא יכול להציג סוג קובץ כזה. פתח אותו באפליקציה אחרת, או שמור אותו.",
   "doc.openElsewhere": "פתח באפליקציה אחרת",
@@ -719,8 +759,17 @@ export const he: Translation<typeof en> = {
   "doc.cutShort": "מוצג תחילת קובץ ארוך. שמור אותו כדי לראות את כולו.",
   "pinSheet.always": "עד שאבטל את ההצמדה",
   "pinned.noEnd": "עד שמישהו יבטל את ההצמדה",
-  "pinNotice": "{name} pinned a message", // en
-  "pinNoticeYou": "You pinned a message", // en
+  "linkCheck.title": "בדוק את הקישור הזה קודם",
+  "linkCheck.lookalike": "הוא משתמש בשם של {brand}, אבל מוביל אל {host}, שאינו אתר של {brand}. קישורי הונאה לרוב שואלים את השם של בנק או של אפליקציה.",
+  "linkCheck.letters": "הכתובת שלו משתמשת באותיות מאלפבית אחר שנראות כמו שלנו. זה תרגיל נפוץ כדי להיראות כמו אתר שאתה מכיר.",
+  "linkCheck.number": "הוא מוביל למספר חשוף במקום לשם של אתר, ובנקים וחנויות אמיתיים לא משתמשים בזה.",
+  "linkCheck.short": "זה קישור מקוצר, ולכן אי אפשר לראות לאן הוא מוביל עד שהוא נפתח.",
+  "linkCheck.app": "הוא מוריד קובץ של אפליקציה. אפליקציה שהגיעה מהודעה יכולה להשתלט על הטלפון שלך.",
+  "linkCheck.note": "Parley בודק קישורים בטלפון שלך. שום דבר על הקישור הזה לא נשלח לשום מקום.",
+  "linkCheck.open": "פתח בכל זאת",
+  "linkCheck.cancel": "אל תפתח",
+  "pinNotice": "{name} נעץ/ה הודעה",
+  "pinNoticeYou": "נעצת הודעה",
   "poll.ends": "ההצבעה נסגרת",
   "poll.end.never": "אף פעם",
   "poll.end.hour": "בעוד שעה",
@@ -729,84 +778,39 @@ export const he: Translation<typeof en> = {
   "poll.end.week": "בעוד 7 ימים",
   "poll.endsAt": "{choice} · נסגרת {when}",
   "poll.closed": "ההצבעה נסגרה",
-  "poll.closes": "Closes {when}", // en
-  "poll.quiz": "Quiz", // en
-  "poll.hiddenVoters": "Votes are anonymous", // en
-  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
-  "poll.viewResults": "View results", // en
-  "poll.addedBy": "added by {name}", // en
-  "poll.addYours": "Your option", // en
-  "poll.optionExists": "That option is already in the poll", // en
-  "poll.why": "Why:", // en
-  "poll.answerToSee": "Answer to see the results", // en
-  "poll.rightAnswer": "Right answer", // en
-  "poll.quizMode": "Quiz", // en
-  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
-  "poll.pickRight": "Mark {option} as the right answer", // en
-  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
-  "poll.explain": "Why it’s right (optional)", // en
-  "poll.hideVoters": "Hide who voted", // en
-  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
-  "poll.letAdd": "Let people add options", // en
+  "poll.closes": "נסגר {when}",
+  "poll.quiz": "חידון",
+  "poll.hiddenVoters": "ההצבעות אנונימיות",
+  "poll.hiddenNote": "הסקר הזה לא מציג מי הצביע, גם לא למי שיצר אותו.",
+  "poll.viewResults": "הצג תוצאות",
+  "poll.addedBy": "נוסף על ידי {name}",
+  "poll.addYours": "האפשרות שלך",
+  "poll.optionExists": "האפשרות הזו כבר בסקר",
+  "poll.why": "למה:",
+  "poll.answerToSee": "ענה כדי לראות את התוצאות",
+  "poll.rightAnswer": "התשובה הנכונה",
+  "poll.quizMode": "חידון",
+  "poll.quizModeNote": "בחר את התשובה הנכונה. אנשים רואים אותה אחרי שענו, ולא יכולים לשנות את התשובה.",
+  "poll.pickRight": "סמן את {option} כתשובה הנכונה",
+  "poll.pickRightFirst": "הקש על העיגול ליד התשובה הנכונה",
+  "poll.explain": "למה היא נכונה (אופציונלי)",
+  "poll.hideVoters": "הסתר מי הצביע",
+  "poll.hideVotersNote": "כולם רואים כמה הצביעו לכל אפשרות, אבל לא מי.",
+  "poll.letAdd": "אפשר לאנשים להוסיף אפשרויות",
   "keyChanged": "מספר הבטיחות של {name} השתנה. הקש כדי לבדוק.",
-  "pdf.copyText": "Copy text", // en
-  "pdf.textCopied": "Text copied", // en
-  "pdf.copyFailed": "Couldn’t copy the text", // en
-  "pdf.find.open": "Find in document", // en
-  "pdf.find.label": "Find in document", // en
-  "pdf.find.placeholder": "Find in document", // en
-  "pdf.find.close": "Close find", // en
-  "pdf.find.next": "Next match", // en
-  "pdf.find.previous": "Previous match", // en
-  "pdf.find.count": "{n} of {count}", // en
-  "pdf.find.countMore": "{n} of {count}+", // en
-  "pdf.find.none": "No matches", // en
-  "pdf.find.searching": "Searching…", // en
-  "pdf.pages.show": "Pages", // en
-  "pdf.pages.page": "Page {n}", // en
-  "pdf.pages.hits_one": "Page {n}, {count} match", // en
-  "pdf.pages.hits_other": "Page {n}, {count} matches", // en
-  "linkCheck.title": "Check this link first", // en
-  "linkCheck.lookalike": "It uses {brand}’s name, but it goes to {host}, which isn’t a {brand} website. Scam links often borrow a bank’s or an app’s name.", // en
-  "linkCheck.letters": "Its address uses letters from another alphabet that look like ours. It’s a common trick to pass for a website you know.", // en
-  "linkCheck.number": "It goes to a bare number instead of a website’s name, which real banks and shops don’t use.", // en
-  "linkCheck.short": "It’s a shortened link, so you can’t see where it goes until it opens.", // en
-  "linkCheck.app": "It downloads an app file. An app from a message can take over your phone.", // en
-  "linkCheck.note": "Parley checks links on your phone. Nothing about this link was sent anywhere.", // en
-  "linkCheck.open": "Open anyway", // en
-  "linkCheck.cancel": "Don’t open", // en
-  "mention.tag_one": "Tag · {count} person", // en
-  "mention.tag_other": "Tag · {count} people", // en
-  "voice.transcribe": "Transcribe", // en
-  "voice.transcriptHere": "Transcript, written down on this device", // en
-  "voice.transcribing": "Writing it down…", // en
-  "voice.transcribingPercent": "Writing it down… {percent}", // en
-  "voice.gettingReady": "Getting {language} ready on this device…", // en
-  "voice.gettingReadyPhone": "Getting {language} ready on this phone…", // en
-  "voice.readyLater": "{language} is downloading to this phone. Try again in a little while.", // en
-  "voice.cantPhone": "This phone can’t write down voice messages yet", // en
-  "voice.cantBrowser": "This browser can’t write down voice messages yet", // en
-  "voice.cantLanguage": "This device can’t write down {language} yet", // en
-  "voice.cantLanguagePhone": "This phone can’t write down {language} yet", // en
-  "voice.noWords": "No words were heard in this voice message.", // en
-  "voice.tooLong": "This voice message is too long to write down on this phone.", // en
-  "voice.needsMicrophone": "Android lets Parley write down voice messages only with the microphone permission.", // en
-  "voice.transcribeFailed": "This voice message couldn’t be written down. Try again in a moment.", // en
-  "forward.viralOff": "In this group, only admins can share messages forwarded many times", // en
-  "forward.viralOffShort": "Only admins can share this here", // en
-  "preview.product": "Item", // en
-  "preview.productNamed": "Item · {name}", // en
+  "preview.product": "פריט",
+  "preview.productNamed": "פריט · {name}",
   "business.headerLine": "{category} · {seen}", // en
-  "business.greetingNote": "From {name}’s business profile, shown by your app. It isn’t a message, so nothing in your chat changes.", // en
-  "business.awayTitle": "{name} is away", // en
-  "business.awayHide": "Hide", // en
-  "business.asking": "Asking about", // en
-  "business.product.view": "View", // en
-  "business.quick.list": "Quick replies", // en
-  "business.quick.manage": "Manage", // en
-  "business.attach": "Catalogue", // en
-  "business.sendTitle": "Send an item", // en
-  "business.sendEmpty": "Your catalogue is empty. Add items in Settings, under Business tools.", // en
-  "business.sendOpen": "Open Business tools", // en
-  "business.sendFailed": "Your catalogue didn’t load. Try again.", // en
+  "business.greetingNote": "מתוך הפרופיל העסקי של {name}, מוצג על ידי האפליקציה שלך. זו לא הודעה, ולכן שום דבר בצ'אט שלך לא משתנה.",
+  "business.awayTitle": "{name} לא זמין/ה",
+  "business.awayHide": "הסתר",
+  "business.asking": "שואל/ת על",
+  "business.product.view": "הצג",
+  "business.quick.list": "תשובות מהירות",
+  "business.quick.manage": "ניהול",
+  "business.attach": "קטלוג",
+  "business.sendTitle": "שלח פריט",
+  "business.sendEmpty": "הקטלוג שלך ריק. הוסף פריטים בהגדרות, תחת כלי עסקים.",
+  "business.sendOpen": "פתח כלי עסקים",
+  "business.sendFailed": "הקטלוג שלך לא נטען. נסה שוב.",
 };

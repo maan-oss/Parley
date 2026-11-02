@@ -246,75 +246,75 @@ export const ky: Translation<typeof en> = {
   "music.part": "Ойногон ырдын бөлүгү",
   "music.dragNote": "Ойногон 15 секундду тандоо үчүн ыр боюнча сүйрөңүз.",
   "music.another": "Башкасын тандоо",
-  "close.title": "Close friends", // en
-  "close.empty": "Choose who gets your close friends updates", // en
-  "close.edit": "Edit your close friends", // en
-  "close.editShort": "Edit", // en
-  "close.note": "When you share an update you can send it to your close friends only. They see a green ring on it, and nobody else gets it, whatever your status privacy says.", // en
-  "close.saved": "Close friends: {who}", // en
-  "close.cleared": "Your close friends list is empty", // en
-  "close.none": "No close friends yet", // en
-  "close.count_one": "{count} close friend", // en
-  "close.count_other": "{count} close friends", // en
-  "tile.closeLabel": "{label}, for close friends", // en
-  "share.whoTitle": "Who gets this update", // en
-  "share.rule": "My status privacy", // en
-  "share.note": "A close friends update goes only to the people on your list, even if your status privacy changes later, and shows a green ring.", // en
-  "schedule.button": "Schedule", // en
-  "schedule.set": "Shares {when}. Change the time", // en
+  "close.title": "Жакын достор",
+  "close.empty": "Жакын достор үчүн жаңылыктарды ким алаарын тандаңыз",
+  "close.edit": "Жакын досторуңузду түзөтүү",
+  "close.editShort": "Түзөтүү",
+  "close.note": "Жаңылык бөлүшкөндө аны жакын досторуңузга гана жөнөтө аласыз. Алар аны жашыл шакек менен көрөт, ал эми статус купуялыгыңыз кандай болбосун, башка эч ким албайт.",
+  "close.saved": "Жакын достор: {who}",
+  "close.cleared": "Жакын достор тизмеси бош",
+  "close.none": "Азырынча жакын достор жок",
+  "close.count_one": "{count} жакын дос",
+  "close.count_other": "{count} жакын дос",
+  "tile.closeLabel": "{label}, жакын достор үчүн",
+  "share.whoTitle": "Бул жаңылыкты ким алат",
+  "share.rule": "Менин статус купуялыгым",
+  "share.note": "Жакын достор жаңылыгы, статус купуялыгыңыз кийин өзгөрсө да, тизмеңиздеги адамдарга гана барат жана жашыл шакек менен көрүнөт.",
+  "schedule.button": "Пландоо",
+  "schedule.set": "{when} бөлүшүлөт. Убакытты өзгөртүү",
   "schedule.shortWhen": "{day} {time}", // en
-  "schedule.clear": "Share now instead", // en
-  "schedule.title": "Schedule update", // en
-  "schedule.note": "The update is sealed on this device now, so Parley holds it without being able to read it. It’s shared at this time and lasts 24 hours from then. You can change or cancel it from My status.", // en
-  "schedule.confirm": "Schedule for {when}", // en
-  "schedule.shareLater": "Schedule update", // en
-  "schedule.booked": "Update scheduled for {when}", // en
-  "scheduled.title": "Scheduled", // en
-  "scheduled.hidden": "Scheduled on another device", // en
-  "scheduled.label": "Scheduled update: {what}, shares {when}", // en
-  "scheduled.closeLine": "Close friends · {what}", // en
-  "scheduled.edit": "Change the scheduled update", // en
-  "scheduled.cancel": "Cancel the scheduled update", // en
-  "scheduled.editTitle": "Scheduled update", // en
-  "scheduled.editNote": "It’s shared at the new time and lasts 24 hours from then.", // en
-  "scheduled.save": "Save for {when}", // en
-  "scheduled.shareNow": "Share now", // en
-  "scheduled.cancelShort": "Cancel it", // en
-  "scheduled.moved": "Update now shares {when}", // en
-  "scheduled.sharedNow": "Update shared", // en
-  "scheduled.cancelTitle": "Cancel this scheduled update?", // en
-  "scheduled.cancelBody": "It won’t be shared. Its photo or video is deleted from Parley’s server, and nobody it mentions gets a note.", // en
-  "scheduled.keep": "Keep it", // en
-  "scheduled.cancelConfirm": "Cancel update", // en
-  "scheduled.cancelled": "Scheduled update cancelled", // en
-  "scheduled.mentionNote": "Mention in your scheduled update", // en
-  "archive.title": "Archive", // en
-  "archive.open_one": "Archive, {count} update kept on this device", // en
-  "archive.open_other": "Archive, {count} updates kept on this device", // en
-  "archive.rowSub_one": "{count} update kept on this device", // en
-  "archive.rowSub_other": "{count} updates kept on this device", // en
-  "archive.onlyHere": "On this device only", // en
-  "archive.settings": "Archive settings", // en
-  "archive.offTitle": "The archive is off on this device", // en
-  "archive.offText": "New updates aren’t kept here. Turn on “Keep my updates in the archive on this device” to keep them.", // en
-  "archive.emptyTitle": "Nothing in your archive yet", // en
-  "archive.emptyText": "Your updates are kept here after they leave your status, on this device only.", // en
-  "archive.count_one": "{count} update", // en
-  "archive.count_other": "{count} updates", // en
+  "schedule.clear": "Анын ордуна азыр бөлүшүү",
+  "schedule.title": "Жаңылыкты пландоо",
+  "schedule.note": "Жаңылык азыр ушул түзмөктө шифрленет, ошондуктан Parley аны окуй албай сактайт. Ал ушул убакта бөлүшүлөт жана ошол учурдан тартып 24 саат турат. Аны Менин статусумдан өзгөртүп же жокко чыгарсаңыз болот.",
+  "schedule.confirm": "{when} убактысына пландоо",
+  "schedule.shareLater": "Жаңылыкты пландоо",
+  "schedule.booked": "Жаңылык {when} убактысына пландалды",
+  "scheduled.title": "Пландалгандар",
+  "scheduled.hidden": "Башка түзмөктө пландалган",
+  "scheduled.label": "Пландалган жаңылык: {what}, {when} бөлүшүлөт",
+  "scheduled.closeLine": "Жакын достор · {what}",
+  "scheduled.edit": "Пландалган жаңылыкты өзгөртүү",
+  "scheduled.cancel": "Пландалган жаңылыкты жокко чыгаруу",
+  "scheduled.editTitle": "Пландалган жаңылык",
+  "scheduled.editNote": "Ал жаңы убакта бөлүшүлөт жана ошол учурдан тартып 24 саат турат.",
+  "scheduled.save": "{when} убактысына сактоо",
+  "scheduled.shareNow": "Азыр бөлүшүү",
+  "scheduled.cancelShort": "Жокко чыгаруу",
+  "scheduled.moved": "Жаңылык эми {when} бөлүшүлөт",
+  "scheduled.sharedNow": "Жаңылык бөлүшүлдү",
+  "scheduled.cancelTitle": "Бул пландалган жаңылык жокко чыгарылсынбы?",
+  "scheduled.cancelBody": "Ал бөлүшүлбөйт. Анын сүрөтү же видеосу Parley серверинен өчүрүлөт, аталган адамдарга билдирме жөнөтүлбөйт.",
+  "scheduled.keep": "Калтыруу",
+  "scheduled.cancelConfirm": "Жаңылыкты жокко чыгаруу",
+  "scheduled.cancelled": "Пландалган жаңылык жокко чыгарылды",
+  "scheduled.mentionNote": "Пландалган жаңылыгыңыздагы атоо",
+  "archive.title": "Архив",
+  "archive.open_one": "Архив, ушул түзмөктө сакталган {count} жаңылык",
+  "archive.open_other": "Архив, ушул түзмөктө сакталган {count} жаңылык",
+  "archive.rowSub_one": "Ушул түзмөктө сакталган {count} жаңылык",
+  "archive.rowSub_other": "Ушул түзмөктө сакталган {count} жаңылык",
+  "archive.onlyHere": "Ушул түзмөктө гана",
+  "archive.settings": "Архив жөндөөлөрү",
+  "archive.offTitle": "Архив ушул түзмөктө өчүк",
+  "archive.offText": "Жаңы жаңылыктар бул жерде сакталбайт. Сактоо үчүн «Жаңылыктарымды ушул түзмөктөгү архивде сактоо» опциясын күйгүзүңүз.",
+  "archive.emptyTitle": "Архивиңизде азырынча эч нерсе жок",
+  "archive.emptyText": "Жаңылыктарыңыз статусуңуздан кеткенден кийин, ушул түзмөктө гана ушул жерде сакталат.",
+  "archive.count_one": "{count} жаңылык",
+  "archive.count_other": "{count} жаңылык",
   "archive.tile": "{what}, {date}", // en
-  "archive.liveLabel": "{label}, still on your status", // en
-  "archive.viewer": "Archived update", // en
-  "archive.shareAgain": "Share again", // en
-  "archive.delete": "Delete from archive", // en
-  "archive.deleteTitle": "Delete from the archive?", // en
-  "archive.deleteBody": "It’s deleted from this device. If it’s still on your status, it stays there until it expires.", // en
-  "archive.gone": "That update isn’t in the archive on this device any more.", // en
-  "archive.setting": "Keep my updates in the archive on this device", // en
-  "archive.settingNote": "Your updates are kept on this device only, never on Parley’s server, so you can see them and share them again after they expire. Up to your latest {max}. Signing out of this browser clears them.", // en
-  "archive.clear": "Clear the archive on this device", // en
-  "archive.clearTitle": "Clear the archive?", // en
-  "archive.clearBody_one": "{count} update kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearBody_other": "{count} updates kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearConfirm": "Clear", // en
-  "archive.cleared": "Archive cleared", // en
+  "archive.liveLabel": "{label}, дагы деле статусуңузда",
+  "archive.viewer": "Архивделген жаңылык",
+  "archive.shareAgain": "Кайра бөлүшүү",
+  "archive.delete": "Архивден өчүрүү",
+  "archive.deleteTitle": "Архивден өчүрүлсүнбү?",
+  "archive.deleteBody": "Ал ушул түзмөктөн өчүрүлөт. Эгер ал дагы деле статусуңузда болсо, мөөнөтү бүткөнчө ошол жерде калат.",
+  "archive.gone": "Бул жаңылык ушул түзмөктөгү архивде мындан ары жок.",
+  "archive.setting": "Жаңылыктарымды ушул түзмөктөгү архивде сактоо",
+  "archive.settingNote": "Жаңылыктарыңыз ушул түзмөктө гана сакталат, Parley серверинде эч качан сакталбайт, ошондуктан мөөнөтү бүткөндөн кийин аларды көрүп, кайра бөлүшө аласыз. Эң акыркы {max} жаңылыкка чейин. Бул браузерден чыгуу аларды тазалайт.",
+  "archive.clear": "Ушул түзмөктөгү архивди тазалоо",
+  "archive.clearTitle": "Архив тазалансынбы?",
+  "archive.clearBody_one": "Ушул түзмөктө сакталган {count} жаңылык өчүрүлөт. Статусуңуз өзгөрбөйт.",
+  "archive.clearBody_other": "Ушул түзмөктө сакталган {count} жаңылык өчүрүлөт. Статусуңуз өзгөрбөйт.",
+  "archive.clearConfirm": "Тазалоо",
+  "archive.cleared": "Архив тазаланды",
 };

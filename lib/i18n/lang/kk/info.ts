@@ -13,6 +13,13 @@ export const kk: Translation<typeof en> = {
   "memberAdmin": "{name}, әкімші",
   "members_one": "{count} мүше",
   "members_other": "{count} мүше",
+  "membersSeeAll_one": "See all {count}", // en
+  "membersSeeAll_other": "See all {count}", // en
+  "membersSeeAllHint": "Search by name or username", // en
+  "membersSearch": "Search members", // en
+  "membersNoMatch": "No member matches “{query}”", // en
+  "membersFound_one": "{count} member found", // en
+  "membersFound_other": "{count} members found", // en
   "subtitle.group_one": "Топ · {count} мүше",
   "subtitle.group_other": "Топ · {count} мүше",
   "subtitle.channel_one": "Арна · {count} мүше",
@@ -203,6 +210,11 @@ export const kk: Translation<typeof en> = {
   "translate.tipOne": "Бір ғана хабарды аудару үшін оны басып тұрып, Аудару таңдаңыз.",
   "translate.tipOriginal": "Аудармасының астында, жіберілген сөздерді көру үшін Түпнұсқаны көрсету түймесін басыңыз.",
   "translate.tipPrivacy": "Parley-дің аударма қызметі аударады. Нәтижені тек сіз көресіз, ал сіздің өз хабарларыңыз жазылғандай жіберіледі.",
+  "translate.tipDevice": "Аударманы мүмкін болса осы құрылғы жасайды, сондықтан сөздер одан шықпайды. Нәтижені тек сіз көресіз, ал өз хабарларыңыз жазғаныңыздай жіберіледі.",
+  "translate.server": "Parley серверін пайдалану",
+  "translate.serverOn": "Осы құрылғы аудара алмағанда, сөздер ештеңе сақтамайтын Parley серверіне жіберіледі.",
+  "translate.serverOff": "Тек осы құрылғы аударады. Ол аудара алмайтын хабарлар сол күйінде қалады.",
+  "translate.serverAsk": "Осы құрылғы хабарды бірінші рет аудара алмағанда, Parley сізден сұрайды.",
   "privacy.name": "Чат құпиялылығы",
   "privacy.onShort": "Экспорттау, жөнелту және медиа сақтау жоқ",
   "privacy.offShort": "Экспорттауды, жөнелтуді және медиа сақтауды тоқтату",
@@ -323,6 +335,19 @@ export const kk: Translation<typeof en> = {
   "notify.vibrateLong": "Ұзақ",
   "notify.vibrateNone": "Бұл құрылғы Parley үшін дірілдемейді. Таңдау телефоныңызда бәрібір қолданылады.",
   "notify.vibrateHint": "Parley ашық кезінде осы чаттағы хабар осылай дірілдейді, ал хабарландырулар телефон рұқсат берген жерде солай дірілдейді.",
+  "mediaDownload.title": "Медианы автоматты жүктеу",
+  "mediaDownload.default": "Әдепкі",
+  "mediaDownload.always": "Әрдайым",
+  "mediaDownload.never": "Ешқашан",
+  "mediaDownload.defaultSub": "Баптауларда әр желі үшін тізімдеріңізде көрсетілгендей",
+  "mediaDownload.alwaysSub": "Фото, бейне, аудио және құжаттар кез келген желіде өздігінен жүктеледі",
+  "mediaDownload.alwaysGroupSub": "Мұндағы барлық адамнан, контакт болсын, болмасын, бәрі кез келген желіде өздігінен жүктеледі",
+  "mediaDownload.neverSub": "Бәрі сіз түрткенше күтеді",
+  "mediaDownload.rowDefault": "Әдепкі: Баптаулардағыдай",
+  "mediaDownload.rowAlways": "Әрдайым: өздігінен жүктеледі",
+  "mediaDownload.rowNever": "Ешқашан: түртуді күтеді",
+  "mediaDownload.note": "Өз медиаңыз әрқашан көрсетіледі. 100 МБ-тан үлкен файл әрдайым түртуді күтеді.",
+  "mediaDownload.waitingNote": "Бұл чатты қабылдағанша, контактілеріңізде жоқ адамдардың медиасы, мұнда не таңдасаңыз да, түртуді күтеді.",
   "notify.summary": "{tone} · діріл: {vibration}",
   "notify.note": "Тек осы чат үшін, барлық құрылғыларыңызда. Parley жабық кезде хабарландырулар телефонның өз дыбысымен келеді, ал чат “Дыбыссыз” болса, үнсіз келеді.",
   "common.title_one": "{count} ортақ топ",
@@ -354,74 +379,49 @@ export const kk: Translation<typeof en> = {
   "encryption.scan.otherBody": "{name} адамнан чатыңыздың қауіпсіздік нөмірін ашып, кодты көрсетуін сұраңыз.",
   "encryption.scan.noCamera": "Камера қолжетімсіз",
   "encryption.scan.noCameraBody": "Parley үшін камераға рұқсат беріңіз немесе нөмірлерді {name} адамымен салыстырыңыз.",
-  "encryption.directory.checking": "Checking Parley’s key directory…", // en
-  "encryption.directory.checked": "Checked in Parley’s key directory · {when}", // en
-  "encryption.directory.unchecked": "Not checked in Parley’s key directory yet", // en
-  "encryption.directory.how": "How this works", // en
-  "encryption.directory.failed": "These keys don’t match Parley’s key directory", // en
-  "encryption.directory.failedBody": "Your app couldn’t confirm that the keys it was given for {name} are the ones Parley lists for everyone. Compare safety numbers in person before you share anything private.", // en
-  "encryption.directory.howTitle": "Key directory", // en
-  "encryption.directory.howHeading": "Everyone sees the same list of keys", // en
-  "encryption.directory.howIntro": "Your app checked that the keys it uses to encrypt to {name} are in Parley’s key directory.", // en
-  "encryption.directory.howFailed": "This time the check failed: the keys your app was given for {name} weren’t in the list everyone sees, or the list wasn’t the one your app saw before.", // en
-  "encryption.directory.howList": "The key directory is a public list of every key Parley hands out. Keys are only ever added to it. Nothing in it can be changed or taken out.", // en
-  "encryption.directory.howSame": "Everyone’s app sees the same list. Each time yours looks, it checks that the list has only grown since the last time.", // en
-  "encryption.directory.howFool": "To slip in a key that isn’t {name}’s, Parley would have to show different lists to different people. Your app checks for that.", // en
-  "encryption.directory.howOwn": "{name}’s app watches the list for their own account and warns them if a key shows up that isn’t one of their devices. Yours does the same for you.", // en
-  "encryption.directory.howFoot": "This happens on its own, in the background. Comparing safety numbers in person is still the surest check.", // en
-  "translate.tipDevice": "This device does the translating when it can, so the words stay on it. Only you see the result, and your own messages go as you wrote them.", // en
-  "translate.server": "Use Parley’s server", // en
-  "translate.serverOn": "When this device can’t, the words go to Parley’s server, which keeps nothing.", // en
-  "translate.serverOff": "Only this device translates. Messages it can’t do stay as they are.", // en
-  "translate.serverAsk": "Parley asks the first time this device can’t translate a message.", // en
-  "business.mark": "Business", // en
-  "business.markLabel": "Business account", // en
-  "business.hours": "Hours", // en
-  "business.openNow": "Open now", // en
-  "business.closedNow": "Closed now", // en
-  "business.awayNow": "Away right now", // en
-  "business.closesAt": "Closes at {time}", // en
-  "business.opensToday": "Opens today at {time}", // en
-  "business.opensTomorrow": "Opens tomorrow at {time}", // en
-  "business.opensOn": "Opens {day} at {time}", // en
-  "business.allDay": "Open 24 hours", // en
-  "business.closedDay": "Closed", // en
+  "encryption.directory.checking": "Parley кілт каталогы тексерілуде…",
+  "encryption.directory.checked": "Parley кілт каталогынан тексерілді · {when}",
+  "encryption.directory.unchecked": "Parley кілт каталогынан әлі тексерілмеген",
+  "encryption.directory.how": "Бұл қалай жұмыс істейді",
+  "encryption.directory.failed": "Бұл кілттер Parley кілт каталогына сәйкес келмейді",
+  "encryption.directory.failedBody": "Қолданбаңыз {name} үшін берілген кілттердің Parley барлығына көрсететін кілттер екенін растай алмады. Жеке нәрсемен бөлісер алдында қауіпсіздік нөмірлерін бетпе-бет салыстырыңыз.",
+  "encryption.directory.howTitle": "Кілт каталогы",
+  "encryption.directory.howHeading": "Барлығы кілттердің бір тізімін көреді",
+  "encryption.directory.howIntro": "Қолданбаңыз {name} қолданушысына шифрлау үшін қолданатын кілттердің Parley кілт каталогында бар екенін тексерді.",
+  "encryption.directory.howFailed": "Бұл жолы тексеру сәтсіз болды: қолданбаңызға {name} үшін берілген кілттер барлығы көретін тізімде болмады немесе тізім қолданбаңыз бұрын көрген тізім емес еді.",
+  "encryption.directory.howList": "Кілт каталогы — Parley беретін әр кілттің жалпыға ортақ тізімі. Оған кілттер тек қосылады. Ондағы ештеңені өзгертуге немесе алып тастауға болмайды.",
+  "encryption.directory.howSame": "Барлығының қолданбасы бір тізімді көреді. Сіздікі әр қарағанда тізімнің соңғы реттен бері тек ұлғайғанын тексереді.",
+  "encryption.directory.howFool": "{name} қолданушысына тиесілі емес кілтті кіргізу үшін Parley әртүрлі адамдарға әртүрлі тізімдерді көрсетуі керек еді. Қолданбаңыз мұны тексереді.",
+  "encryption.directory.howOwn": "{name} қолданушысының қолданбасы өз аккаунты үшін тізімді бақылайды және құрылғыларының бірі емес кілт пайда болса, оны ескертеді. Сіздікі де сіз үшін дәл солай жасайды.",
+  "encryption.directory.howFoot": "Бұл өздігінен, фондық режимде болады. Қауіпсіздік нөмірлерін бетпе-бет салыстыру әлі де ең сенімді тексеру.",
+  "business.mark": "Бизнес",
+  "business.markLabel": "Бизнес аккаунты",
+  "business.hours": "Жұмыс уақыты",
+  "business.openNow": "Қазір ашық",
+  "business.closedNow": "Қазір жабық",
+  "business.awayNow": "Қазір жоқ",
+  "business.closesAt": "Жабылу уақыты: {time}",
+  "business.opensToday": "Бүгін {time} ашылады",
+  "business.opensTomorrow": "Ертең {time} ашылады",
+  "business.opensOn": "{day} {time} ашылады",
+  "business.allDay": "Тәулік бойы ашық",
+  "business.closedDay": "Жабық",
   "business.dayHours": "{open} – {close}", // en
-  "business.theirTime": "Times are {city} time", // en
-  "business.address": "Address", // en
-  "business.website": "Website", // en
-  "business.email": "Email", // en
-  "business.catalogue": "Catalogue", // en
-  "business.catalogueCount_one": "{count} item", // en
-  "business.catalogueCount_other": "{count} items", // en
-  "business.catalogueEmpty": "Nothing in the catalogue yet.", // en
-  "business.catalogueFailed": "The catalogue didn’t load.", // en
-  "business.publicNote": "A business profile is public. Your chats with a business are end-to-end encrypted, like every chat on Parley.", // en
-  "business.item.ask": "Ask about this", // en
-  "business.item.openLink": "Open link", // en
-  "business.item.noPrice": "Ask for price", // en
-  "business.item.photo": "Photo {n} of {count}", // en
-  "business.item.open": "Open {name}", // en
-  "business.labels": "Labels", // en
-  "business.labelsNone": "None", // en
-  "mediaDownload.title": "Media auto-download", // en
-  "mediaDownload.default": "Default", // en
-  "mediaDownload.always": "Always", // en
-  "mediaDownload.never": "Never", // en
-  "mediaDownload.defaultSub": "As your lists in Settings say for each network", // en
-  "mediaDownload.alwaysSub": "Photos, videos, audio and documents load by themselves on any network", // en
-  "mediaDownload.alwaysGroupSub": "Everything loads by itself on any network, from everyone here, contacts or not", // en
-  "mediaDownload.neverSub": "Everything waits until you tap it", // en
-  "mediaDownload.rowDefault": "Default: as Settings says", // en
-  "mediaDownload.rowAlways": "Always: loads by itself", // en
-  "mediaDownload.rowNever": "Never: waits for a tap", // en
-  "mediaDownload.note": "Your own media always shows. A file over 100 MB always waits for a tap.", // en
-  "mediaDownload.waitingNote": "Until you accept this chat, media from people who aren’t your contacts waits for a tap, whatever you pick here.", // en
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "business.theirTime": "Уақыт {city} уақытымен берілген",
+  "business.address": "Мекенжай",
+  "business.website": "Веб-сайт",
+  "business.email": "Электрондық пошта",
+  "business.catalogue": "Каталог",
+  "business.catalogueCount_one": "{count} тауар",
+  "business.catalogueCount_other": "{count} тауар",
+  "business.catalogueEmpty": "Каталогта әзірге ештеңе жоқ.",
+  "business.catalogueFailed": "Каталог жүктелмеді.",
+  "business.publicNote": "Бизнес профилі жалпыға ортақ. Бизнеспен чаттарыңыз Parley-дегі әр чат сияқты соңынан соңына дейін шифрланған.",
+  "business.item.ask": "Осы туралы сұрау",
+  "business.item.openLink": "Сілтемені ашу",
+  "business.item.noPrice": "Бағасын сұраңыз",
+  "business.item.photo": "{n} / {count} фото",
+  "business.item.open": "{name} тауарын ашу",
+  "business.labels": "Жапсырмалар",
+  "business.labelsNone": "Жоқ",
 };

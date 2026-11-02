@@ -15,7 +15,7 @@ export const it: Translation<typeof en> = {
   "picture": "Immagine",
   "unread": "Nuovi post",
   "muted": "Silenziato",
-  "followers_one": "{count} follower",
+  "followers_one": "{count} follower", // en
   "followers_other": "{count} follower",
   "follow": "Segui",
   "emptyTitle": "Nessun canale aperto",
@@ -76,106 +76,111 @@ export const it: Translation<typeof en> = {
   "post.copied": "Copiato",
   "post.views_one": "Visto da {count} follower",
   "post.views_other": "Visto da {count} follower",
-  "pollPreview": "Poll: {question}", // en
-  "feed.adminTag": "You’re an admin", // en
-  "post.comment": "Comment", // en
-  "post.comments_one": "{count} comment", // en
-  "post.comments_other": "{count} comments", // en
-  "composer.add": "Add a picture or a poll", // en
-  "composer.addPoll": "Add a poll", // en
-  "composer.editPoll": "Edit poll", // en
-  "composer.removePoll": "Remove poll", // en
-  "composer.pollOptions_one": "{count} option", // en
-  "composer.pollOptions_other": "{count} options", // en
-  "composer.schedule": "Schedule post", // en
-  "poll.voters_one": "{count} person voted", // en
-  "poll.voters_other": "{count} people voted", // en
-  "poll.voteToSee": "Vote to see the results", // en
-  "poll.totalsOnly": "Results show totals. Nobody sees who voted.", // en
-  "poll.sameOption": "Two options are the same. Change one of them.", // en
-  "poll.endsNote": "Counted from when the post goes out.", // en
-  "poll.privacy": "Votes are anonymous: the owner and admins see how many picked each option, never who. Like the rest of a channel, votes aren’t end-to-end encrypted.", // en
-  "poll.attach": "Add to post", // en
-  "poll.update": "Update poll", // en
-  "comments.title": "Comments", // en
-  "comments.placeholder": "Write a comment", // en
-  "comments.send": "Send comment", // en
-  "comments.you": "You", // en
-  "comments.ownerTag": "Owner", // en
-  "comments.adminTag": "Admin", // en
-  "comments.options": "Comment options", // en
-  "comments.report": "Report comment", // en
-  "comments.emptyTitle": "No comments yet", // en
-  "comments.emptyText": "Be the first to say something about this post.", // en
-  "comments.deleteTitle": "Delete this comment?", // en
-  "comments.deleteOwnText": "It’s removed for everyone who follows this channel.", // en
-  "comments.deleteText": "{name}’s comment is removed for everyone who follows this channel.", // en
-  "comments.deleted": "Comment deleted", // en
-  "comments.reportTitle": "Report this comment?", // en
-  "comments.reportText": "Your report goes to the Parley team to review, with the comment’s words. Its author isn’t told who sent it.", // en
-  "scheduled.title": "Scheduled", // en
-  "scheduled.sheetTitle": "Schedule post", // en
-  "scheduled.editTitle": "Edit scheduled post", // en
-  "scheduled.today": "Today", // en
-  "scheduled.tomorrow": "Tomorrow", // en
-  "scheduled.goesAt": "Posts {when}", // en
-  "scheduled.options": "Scheduled post options", // en
-  "scheduled.edit": "Edit", // en
-  "scheduled.postNow": "Post now", // en
-  "scheduled.cancel": "Cancel post", // en
-  "scheduled.all": "Show all {n}", // en
-  "scheduled.fewer": "Show fewer", // en
-  "scheduled.cancelTitle": "Cancel this scheduled post?", // en
-  "scheduled.cancelText": "It won’t be posted, and a picture attached to it is deleted.", // en
-  "scheduled.cancelConfirm": "Cancel post", // en
-  "scheduled.words": "Words of the post", // en
-  "scheduled.keeps": "Its picture or poll stays as it was scheduled.", // en
-  "scheduled.note": "Parley posts it at the time you choose, even if you’ve closed the app. Followers see it then, not before.", // en
-  "scheduled.saveAt": "Save for {when}", // en
-  "scheduled.booked": "Scheduled for {when}", // en
-  "scheduled.saved": "Scheduled post updated", // en
-  "scheduled.posted": "Posted", // en
-  "scheduled.cancelled": "Scheduled post cancelled", // en
-  "info.title": "Channel info", // en
-  "info.summary": "Channel · {followers}", // en
-  "info.insightsText": "Followers, views and most seen posts", // en
-  "info.comments": "Comments", // en
-  "info.allowComments": "Allow comments", // en
-  "info.commentsNote": "Followers can comment on every post. You and your admins can delete any comment. Turned off, comments are hidden, not deleted.", // en
-  "info.commentsOn": "Comments are on", // en
-  "info.commentsOffDone": "Comments are off", // en
-  "info.admins": "Admins", // en
-  "info.adminsNote": "Admins can post, schedule posts, delete comments and see insights. A channel can have up to {max}.", // en
-  "info.addAdmin": "Add admin", // en
-  "info.removeAdmin": "Remove {name} as admin", // en
-  "info.removeTitle": "Remove {name} as admin?", // en
-  "info.removeText": "They keep following the channel, but can no longer post, delete comments or see insights. Posts they scheduled won’t go out.", // en
-  "info.remove": "Remove", // en
-  "info.adminAdded": "{name} is now an admin", // en
-  "info.adminRemoved": "{name} is no longer an admin", // en
-  "info.searchFollowers": "Search followers", // en
-  "info.noFollowers": "Nobody else follows this channel yet.", // en
-  "info.noFollowerMatch": "No followers match that.", // en
-  "info.privacy": "A channel’s posts, comments and votes are kept on Parley’s servers so its followers can read them. Unlike your chats, they aren’t end-to-end encrypted.", // en
-  "insights.title": "Insights", // en
-  "insights.span": "Time span", // en
-  "insights.week": "7 days", // en
-  "insights.month": "30 days", // en
-  "insights.lastWeek": "Last 7 days", // en
-  "insights.lastMonth": "Last 30 days", // en
-  "insights.followers": "Followers", // en
-  "insights.changeWeek": "{change} in the last 7 days", // en
-  "insights.changeMonth": "{change} in the last 30 days", // en
-  "insights.views": "Views", // en
-  "insights.reactions": "Reactions", // en
-  "insights.comments": "Comments", // en
-  "insights.daily": "Views per day", // en
-  "insights.today": "Today", // en
-  "insights.dayViews_one": "{day}: {count} view", // en
-  "insights.dayViews_other": "{day}: {count} views", // en
-  "insights.spanViews_one": "{count} view", // en
-  "insights.spanViews_other": "{count} views", // en
-  "insights.top": "Most seen posts, last 30 days", // en
-  "insights.noPosts": "Nothing has been posted in the last 30 days.", // en
-  "insights.note": "Views count each follower once per post; your own visits and your admins’ aren’t counted. The numbers start from when Parley began keeping them.", // en
+  "pollPreview": "Sondaggio: {question}",
+  "feed.adminTag": "Amministra questo canale",
+  "post.comment": "Commenta",
+  "post.comments_one": "{count} commento",
+  "post.comments_other": "{count} commenti",
+  "post.comments_many": "{count} commenti",
+  "composer.add": "Aggiungi un’immagine o un sondaggio",
+  "composer.addPoll": "Aggiungi un sondaggio",
+  "composer.editPoll": "Modifica sondaggio",
+  "composer.removePoll": "Rimuovi sondaggio",
+  "composer.pollOptions_one": "{count} opzione",
+  "composer.pollOptions_other": "{count} opzioni",
+  "composer.pollOptions_many": "{count} opzioni",
+  "composer.schedule": "Programma post",
+  "poll.voters_one": "{count} persona ha votato",
+  "poll.voters_other": "{count} persone hanno votato",
+  "poll.voters_many": "{count} persone hanno votato",
+  "poll.voteToSee": "Voti per vedere i risultati",
+  "poll.totalsOnly": "I risultati mostrano i totali. Nessuno vede chi ha votato.",
+  "poll.sameOption": "Due opzioni sono uguali. Ne cambi una.",
+  "poll.endsNote": "Conteggiato dal momento in cui il post viene pubblicato.",
+  "poll.privacy": "I voti sono anonimi: il proprietario e gli amministratori vedono quante persone hanno scelto ogni opzione, mai chi. Come il resto di un canale, i voti non sono protetti dalla crittografia end-to-end.",
+  "poll.attach": "Aggiungi al post",
+  "poll.update": "Aggiorna sondaggio",
+  "comments.title": "Commenti",
+  "comments.placeholder": "Scriva un commento",
+  "comments.send": "Invia commento",
+  "comments.you": "Lei",
+  "comments.ownerTag": "Proprietario",
+  "comments.adminTag": "Amministratore",
+  "comments.options": "Opzioni del commento",
+  "comments.report": "Segnala commento",
+  "comments.emptyTitle": "Ancora nessun commento",
+  "comments.emptyText": "Sia il primo a dire qualcosa su questo post.",
+  "comments.deleteTitle": "Eliminare questo commento?",
+  "comments.deleteOwnText": "Verrà rimosso per tutti quelli che seguono questo canale.",
+  "comments.deleteText": "Il commento di {name} verrà rimosso per tutti quelli che seguono questo canale.",
+  "comments.deleted": "Commento eliminato",
+  "comments.reportTitle": "Segnalare questo commento?",
+  "comments.reportText": "La Sua segnalazione arriva al team di Parley per l’esame, insieme al testo del commento. L’autore non viene informato di chi l’ha inviata.",
+  "scheduled.title": "Programmati",
+  "scheduled.sheetTitle": "Programma post",
+  "scheduled.editTitle": "Modifica post programmato",
+  "scheduled.today": "Oggi",
+  "scheduled.tomorrow": "Domani",
+  "scheduled.goesAt": "Verrà pubblicato {when}",
+  "scheduled.options": "Opzioni del post programmato",
+  "scheduled.edit": "Modifica",
+  "scheduled.postNow": "Pubblica ora",
+  "scheduled.cancel": "Annulla post",
+  "scheduled.all": "Mostra tutti ({n})",
+  "scheduled.fewer": "Mostra meno",
+  "scheduled.cancelTitle": "Annullare questo post programmato?",
+  "scheduled.cancelText": "Non verrà pubblicato e l’immagine allegata viene eliminata.",
+  "scheduled.cancelConfirm": "Annulla post",
+  "scheduled.words": "Testo del post",
+  "scheduled.keeps": "L’immagine o il sondaggio restano come programmati.",
+  "scheduled.note": "Parley lo pubblica all’ora che sceglie, anche se ha chiuso l’app. I follower lo vedono allora, non prima.",
+  "scheduled.saveAt": "Salva per {when}",
+  "scheduled.booked": "Programmato per {when}",
+  "scheduled.saved": "Post programmato aggiornato",
+  "scheduled.posted": "Pubblicato",
+  "scheduled.cancelled": "Post programmato annullato",
+  "info.title": "Info sul canale",
+  "info.summary": "Canale · {followers}",
+  "info.insightsText": "Follower, visualizzazioni e post più visti",
+  "info.comments": "Commenti",
+  "info.allowComments": "Consenti commenti",
+  "info.commentsNote": "I follower possono commentare ogni post. Lei e i Suoi amministratori possono eliminare qualsiasi commento. Se disattivati, i commenti vengono nascosti, non eliminati.",
+  "info.commentsOn": "I commenti sono attivi",
+  "info.commentsOffDone": "I commenti sono disattivati",
+  "info.admins": "Amministratori",
+  "info.adminsNote": "Gli amministratori possono pubblicare, programmare post, eliminare commenti e vedere le statistiche. Un canale può averne fino a {max}.",
+  "info.addAdmin": "Aggiungi amministratore",
+  "info.removeAdmin": "Rimuovi {name} come amministratore",
+  "info.removeTitle": "Rimuovere {name} come amministratore?",
+  "info.removeText": "Continua a seguire il canale, ma non può più pubblicare, eliminare commenti o vedere le statistiche. I post che ha programmato non verranno pubblicati.",
+  "info.remove": "Rimuovi",
+  "info.adminAdded": "{name} è ora amministratore",
+  "info.adminRemoved": "{name} non è più amministratore",
+  "info.searchFollowers": "Cerca follower",
+  "info.noFollowers": "Nessun altro segue ancora questo canale.",
+  "info.noFollowerMatch": "Nessun follower corrisponde.",
+  "info.privacy": "I post, i commenti e i voti di un canale sono conservati sui server di Parley perché i suoi follower possano leggerli. A differenza delle Sue chat, non sono protetti dalla crittografia end-to-end.",
+  "insights.title": "Statistiche",
+  "insights.span": "Periodo",
+  "insights.week": "7 giorni",
+  "insights.month": "30 giorni",
+  "insights.lastWeek": "Ultimi 7 giorni",
+  "insights.lastMonth": "Ultimi 30 giorni",
+  "insights.followers": "Follower",
+  "insights.changeWeek": "{change} negli ultimi 7 giorni",
+  "insights.changeMonth": "{change} negli ultimi 30 giorni",
+  "insights.views": "Visualizzazioni",
+  "insights.reactions": "Reazioni",
+  "insights.comments": "Commenti",
+  "insights.daily": "Visualizzazioni al giorno",
+  "insights.today": "Oggi",
+  "insights.dayViews_one": "{day}: {count} visualizzazione",
+  "insights.dayViews_other": "{day}: {count} visualizzazioni",
+  "insights.dayViews_many": "{day}: {count} visualizzazioni",
+  "insights.spanViews_one": "{count} visualizzazione",
+  "insights.spanViews_other": "{count} visualizzazioni",
+  "insights.spanViews_many": "{count} visualizzazioni",
+  "insights.top": "Post più visti, ultimi 30 giorni",
+  "insights.noPosts": "Negli ultimi 30 giorni non è stato pubblicato nulla.",
+  "insights.note": "Le visualizzazioni contano ogni follower una volta per post; le Sue visite e quelle dei Suoi amministratori non vengono conteggiate. I numeri partono da quando Parley ha iniziato a conservarli.",
 };

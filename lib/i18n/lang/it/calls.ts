@@ -6,7 +6,7 @@ export const it: Translation<typeof en> = {
   "voiceCall": "Chiamata vocale",
   "videoCall": "Videochiamata",
   "voice": "Vocale",
-  "video": "Video",
+  "video": "Video", // en
   "callType": "Tipo di chiamata",
   "callName": "Chiama {name}",
   "backToCalls": "Torna alle chiamate",
@@ -155,7 +155,7 @@ export const it: Translation<typeof en> = {
   "bubble.tapToCallBack": "Tocchi per richiamare",
   "bubble.clickToCallBack": "Clicchi per richiamare",
   "bubble.sec": "{count} s",
-  "bubble.min": "{count} min",
+  "bubble.min": "{count} min", // en
   "bubble.hr": "{count} h",
   "bubble.hrMin": "{hours} h {minutes} min",
   "bubble.groupVoice": "Chiamata vocale di gruppo",
@@ -172,7 +172,7 @@ export const it: Translation<typeof en> = {
   "ongoing.join": "Partecipa",
   "ongoing.joinName": "Partecipa alla chiamata di {name}",
   "footer.encrypted": "Le Sue chiamate personali sono protette dalla crittografia end-to-end",
-  "log.repeat": "({count})",
+  "log.repeat": "({count})", // en
   "lobby.askToJoin": "Chiedi di partecipare",
   "lobby.needsApproval": "{name} La farà entrare dopo che avrà chiesto di partecipare.",
   "waitRoom.waiting": "In attesa che {name} La faccia entrare",
@@ -230,7 +230,7 @@ export const it: Translation<typeof en> = {
   "effects.bg.library": "Biblioteca",
   "effects.bg.cafe": "Caffè",
   "effects.bg.garden": "Giardino",
-  "effects.bg.loft": "Loft",
+  "effects.bg.loft": "Loft", // en
   "guest.label": "{name} (ospite)",
   "guest.nameLabel": "Il Suo nome",
   "guest.namePlaceholder": "Scriva il Suo nome",
@@ -259,7 +259,7 @@ export const it: Translation<typeof en> = {
   "control.cameraOff": "Disattiva fotocamera",
   "control.speakerOn": "Attiva altoparlante",
   "control.speakerOff": "Disattiva altoparlante",
-  "control.pip": "Picture in picture",
+  "control.pip": "Picture in picture", // en
   "control.shareScreen": "Condividi schermo",
   "control.stopSharing": "Interrompi condivisione",
   "control.cancel": "Annulla chiamata",
@@ -307,7 +307,7 @@ export const it: Translation<typeof en> = {
   "link.statusWorks_other": "Valido fino alle {time}, massimo {count} persone",
   "link.statusWorksTomorrow_one": "Valido fino a domani alle {time}, massimo {count} persona",
   "link.statusWorksTomorrow_other": "Valido fino a domani alle {time}, massimo {count} persone",
-  "link.field": "Link",
+  "link.field": "Link", // en
   "link.madeElsewhere": "Questo link è stato creato su un altro dispositivo. Parley conserva solo un’impronta del link, quindi lo condivida da quel dispositivo oppure ne crei uno nuovo qui.",
   "link.askAgain": "Parley conserva solo un’impronta del link, quindi chieda a chi glielo ha inviato di condividerlo di nuovo.",
   "link.sendInChat": "Invia in una chat",
@@ -329,7 +329,7 @@ export const it: Translation<typeof en> = {
   "link.detailInCall_other": "{count} persone in chiamata ora",
   "link.detailWorks": "valido fino alle {time}",
   "link.detailWorksTomorrow": "valido fino a domani alle {time}",
-  "link.entryMine": "{kind} · {detail}",
+  "link.entryMine": "{kind} · {detail}", // en
   "link.entryFrom": "{detail} · da {name}",
   "link.labelMine": "Link di chiamata, {detail}",
   "link.labelFrom": "Link di chiamata da {name}, {detail}",

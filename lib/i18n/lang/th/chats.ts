@@ -85,13 +85,13 @@ export const th: Translation<typeof en> = {
   "favorites.rowTitle": "รายการโปรด",
   "favorites.rowHint": "แสดงในรายการโปรด",
   "folders.new": "โฟลเดอร์ใหม่",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
+  "folders.auto": "เพิ่มอัตโนมัติ",
+  "folders.leaveOut": "ไม่รวม",
+  "folders.rule.groups": "ทุกกลุ่ม",
+  "folders.rule.direct": "แชทส่วนตัวทั้งหมด",
+  "folders.rule.unread": "แชทที่ยังไม่ได้อ่านทั้งหมด",
+  "folders.rule.excludeMuted": "แชทที่ปิดเสียง",
+  "folders.rule.excludeRead": "แชทที่คุณอ่านแล้ว",
   "folders.edit": "แก้ไขโฟลเดอร์",
   "folders.name": "ชื่อโฟลเดอร์",
   "folders.chats": "แชทในโฟลเดอร์นี้",
@@ -334,11 +334,11 @@ export const th: Translation<typeof en> = {
   "select.unfavourited_one": "นำ {count} แชทออกจากรายการโปรดแล้ว",
   "select.unfavourited_other": "นำ {count} แชทออกจากรายการโปรดแล้ว",
   "alert.reacted": "แสดงปฏิกิริยาต่อข้อความของคุณ",
-  "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.on": "ป้ายกำกับ: {names}",
+  "labels.menu": "ติดป้ายกำกับแชท",
+  "labels.sheetTitle": "ติดป้ายกำกับแชท",
+  "labels.sheetHint": "ติ๊กป้ายกำกับที่ต้องการให้แชทนี้มี",
+  "labels.none": "คุณยังไม่มีป้ายกำกับ สร้างสักอัน แล้วติดกับแชทนี้",
+  "labels.new": "ป้ายกำกับใหม่",
+  "labels.saved": "บันทึกป้ายกำกับแล้ว",
 };

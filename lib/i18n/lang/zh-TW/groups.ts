@@ -67,8 +67,8 @@ export const zhTW: Translation<typeof en> = {
   "admin.onlyAdmins": "只有管理員",
   "admin.note": "管理員一律可以執行以上所有操作。變更會對所有成員顯示在群組中。",
   "admin.tags": "設定成員標籤",
-  "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
+  "admin.viral": "分享被多次轉寄的訊息",
+  "admin.viralText": "連鎖訊息和謠言常以「已多次轉寄」的形式出現。設為「只有管理員」後，其他成員就無法將這類訊息轉寄到此群組。",
   "admin.tagsText": "所有人：每位成員可設定自己的標籤，管理員可設定任何人的標籤。僅管理員：只有管理員可設定標籤。",
   "tags.yours": "你的成員標籤",
   "tags.addHint": "顯示在你名稱旁的簡短標籤，例如「財務長」",

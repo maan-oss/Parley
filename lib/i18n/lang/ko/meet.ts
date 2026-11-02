@@ -127,7 +127,7 @@ export const ko: Translation<typeof en> = {
   "reason.nearbyUnder": "나와 1km 미만 거리",
   "reason.language": "{languages} 사용",
   "reason.interest": "{interests} 좋아함",
-  "reason.mutual_one": "{count} friend in common", // en
+  "reason.mutual_one": "공통 친구 {count}명",
   "reason.mutual_other": "공통 친구 {count}명",
   "sayHi.title": "{name}님에게 인사하기",
   "sayHi.text": "원하면 짧은 메모를 남겨 주세요. {name}님이 수락하거나 거절할 수 있어요. 거절하면 다른 사람에게는 알려지지 않고, {days}일 뒤에 다시 요청할 수 있어요.",
@@ -170,15 +170,15 @@ export const ko: Translation<typeof en> = {
   "translate.same": "이 메시지는 이미 {language} 메시지예요.",
   "translate.autoTitle": "새 메시지 자동 번역",
   "translate.autoText": "이 채팅의 다른 사람 메시지는 도착하는 대로 {language} 번역으로 보여요. 번역은 회원님만 볼 수 있어요.",
-  "translate.labelPhone": "Translated to {language} on this phone", // en
-  "translate.labelDevice": "Translated to {language} on this device", // en
-  "translate.labelServer": "Translated to {language} by Parley’s server", // en
-  "translate.downloading": "Getting {language} ready on this device…", // en
-  "translate.downloadingPercent": "Getting {language} ready on this device… {percent}", // en
-  "translate.downloadingPhone": "Getting {language} ready on this phone…", // en
-  "translate.tapToStart": "Translate to {language} on this device", // en
-  "translate.serverTitle": "Translate with Parley’s server?", // en
-  "translate.serverBody": "The message’s words leave this device for translating, and aren’t kept.", // en
-  "translate.serverBodyPhone": "The message’s words leave your phone for translating, and aren’t kept.", // en
-  "translate.notNow": "Not now", // en
+  "translate.labelPhone": "이 휴대폰에서 번역됨 · {language}",
+  "translate.labelDevice": "이 기기에서 번역됨 · {language}",
+  "translate.labelServer": "Parley 서버에서 번역됨 · {language}",
+  "translate.downloading": "이 기기에서 {language} 준비 중…",
+  "translate.downloadingPercent": "이 기기에서 {language} 준비 중… {percent}",
+  "translate.downloadingPhone": "이 휴대폰에서 {language} 준비 중…",
+  "translate.tapToStart": "이 기기에서 {language} 번역하기",
+  "translate.serverTitle": "Parley 서버로 번역할까요?",
+  "translate.serverBody": "번역을 위해 메시지의 단어가 이 기기 밖으로 전송돼요. 저장되지는 않아요.",
+  "translate.serverBodyPhone": "번역을 위해 메시지의 단어가 휴대폰 밖으로 전송돼요. 저장되지는 않아요.",
+  "translate.notNow": "나중에",
 };

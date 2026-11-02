@@ -46,10 +46,10 @@ export const ja: Translation<typeof en> = {
   "voiceChat.ended": "ボイスチャットが終了しました",
   "voiceChat.joined_one": "{count}人が参加しました",
   "voiceChat.joined_other": "{count}人が参加しました",
+  "voiceChat.raiseHand": "手を挙げる",
+  "voiceChat.lowerHand": "手を下げる",
+  "voiceChat.handUp": "挙手中",
+  "voiceChat.react": "リアクション",
+  "voiceChat.reactWith": "{emoji} でリアクション",
   "voiceChat.noMic": "ボイスチャットに参加するには、Parley にマイクの使用を許可してください。",
-  "voiceChat.raiseHand": "Raise hand", // en
-  "voiceChat.lowerHand": "Lower hand", // en
-  "voiceChat.handUp": "Hand raised", // en
-  "voiceChat.react": "React", // en
-  "voiceChat.reactWith": "React with {emoji}", // en
 };

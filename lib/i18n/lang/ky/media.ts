@@ -19,6 +19,7 @@ export const ky: Translation<typeof en> = {
   "playVideo": "Видеону ойнотуу",
   "videoLength": "Видео · {length}",
   "tapToLoad": "Жүктөө үчүн басыңыз",
+  "notContact": "Байланыштарыңыздын бири эмес",
   "loadPhoto": "Сүрөттү жүктөө",
   "loadPhotos_one": "{count} сүрөттү жүктөө",
   "loadPhotos_other": "{count} сүрөттү жүктөө",
@@ -328,8 +329,7 @@ export const ky: Translation<typeof en> = {
   "scan.filter.color": "Түстүү",
   "scan.filter.gray": "Боз түс",
   "scan.send": "Жөнөтүү",
+  "scan.reading": "Текст окулууда…",
+  "scan.skipReading": "Текстти окууну өткөрүп жиберүү",
   "viewer.playMotion": "Кыймылды ойнотуу",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

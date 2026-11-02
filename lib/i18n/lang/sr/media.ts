@@ -20,6 +20,7 @@ export const sr: Translation<typeof en> = {
   "playVideo": "Pustite video",
   "videoLength": "Video-snimak · {length}",
   "tapToLoad": "Dodirnite da učitate",
+  "notContact": "Nije među vašim kontaktima",
   "loadPhoto": "Učitajte fotografiju",
   "loadPhotos_one": "Učitajte {count} fotografiju",
   "loadPhotos_other": "Učitajte {count} fotografija",
@@ -65,8 +66,8 @@ export const sr: Translation<typeof en> = {
   "editor.tool.lasso": "Laso: izaberi i pomeraj poteze",
   "editor.penSize": "Debljina olovke",
   "editor.font": "Font", // en
-  "editor.font.sans": "Sans serif", // en
-  "editor.font.serif": "Serif", // en
+  "editor.font.sans": "Bez serifa",
+  "editor.font.serif": "Sa serifima",
   "editor.font.rounded": "Zaobljeno",
   "editor.font.mono": "Monospace", // en
   "editor.font.impact": "Uski podebljani",
@@ -334,8 +335,7 @@ export const sr: Translation<typeof en> = {
   "scan.filter.color": "U boji",
   "scan.filter.gray": "Sivi tonovi",
   "scan.send": "Pošalji",
+  "scan.reading": "Čitanje teksta…",
+  "scan.skipReading": "Preskoči čitanje teksta",
   "viewer.playMotion": "Pusti pokret",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

@@ -13,6 +13,13 @@ export const zhCN: Translation<typeof en> = {
   "memberAdmin": "{name}，管理员",
   "members_one": "{count} 位成员",
   "members_other": "{count} 位成员",
+  "membersSeeAll_one": "See all {count}", // en
+  "membersSeeAll_other": "See all {count}", // en
+  "membersSeeAllHint": "Search by name or username", // en
+  "membersSearch": "Search members", // en
+  "membersNoMatch": "No member matches “{query}”", // en
+  "membersFound_one": "{count} member found", // en
+  "membersFound_other": "{count} members found", // en
   "subtitle.group_one": "群组 · {count} 位成员",
   "subtitle.group_other": "群组 · {count} 位成员",
   "subtitle.channel_one": "频道 · {count} 位成员",
@@ -203,6 +210,11 @@ export const zhCN: Translation<typeof en> = {
   "translate.tipOne": "要翻译单条消息，请长按该消息，然后选择“翻译”。",
   "translate.tipOriginal": "在译文下方点按“显示原文”，即可查看发送时的原始文字。",
   "translate.tipPrivacy": "翻译由 Parley 的翻译服务完成。只有你能看到结果，你自己的消息会按你输入的原文发送。",
+  "translate.tipDevice": "只要此设备能翻译，就由它来翻译，文字不会离开设备。只有你能看到译文，你自己发送的消息会保持原样发出。",
+  "translate.server": "使用 Parley 服务器",
+  "translate.serverOn": "当此设备无法翻译时，文字会发送到 Parley 服务器，服务器不会保存任何内容。",
+  "translate.serverOff": "仅由此设备翻译。无法翻译的消息会保持原样。",
+  "translate.serverAsk": "当此设备第一次无法翻译某条消息时，Parley 会先询问你。",
   "privacy.name": "聊天隐私",
   "privacy.onShort": "已禁止导出、转发和保存媒体",
   "privacy.offShort": "开启后将禁止导出、转发和保存媒体",
@@ -323,6 +335,19 @@ export const zhCN: Translation<typeof en> = {
   "notify.vibrateLong": "长",
   "notify.vibrateNone": "此设备不支持 Parley 振动。此设置在你的手机上仍然有效。",
   "notify.vibrateHint": "Parley 打开时，此聊天中的消息会以这种方式振动；在手机允许的情况下，提醒也会如此。",
+  "mediaDownload.title": "媒体自动下载",
+  "mediaDownload.default": "默认",
+  "mediaDownload.always": "始终",
+  "mediaDownload.never": "从不",
+  "mediaDownload.defaultSub": "按“设置”中各网络的列表执行",
+  "mediaDownload.alwaysSub": "在任何网络下，照片、视频、音频和文档都会自动加载",
+  "mediaDownload.alwaysGroupSub": "在任何网络下，这里所有人（无论是否为联系人）发的内容都会自动加载",
+  "mediaDownload.neverSub": "所有内容都要点击后才会加载",
+  "mediaDownload.rowDefault": "默认：按设置",
+  "mediaDownload.rowAlways": "始终：自动加载",
+  "mediaDownload.rowNever": "从不：点击后加载",
+  "mediaDownload.note": "你自己的媒体始终会显示。超过 100 MB 的文件始终需要点击后才会加载。",
+  "mediaDownload.waitingNote": "在你接受此聊天之前，非联系人发来的媒体无论你在这里如何设置，都需要点击后才会加载。",
   "notify.summary": "{tone} · 振动：{vibration}",
   "notify.note": "仅适用于此聊天，并同步到你的所有设备。Parley 关闭时的提醒会使用手机自带的提示音；若此聊天设为静音，提醒将静默送达。",
   "common.title_one": "{count} 个共同群组",
@@ -333,8 +358,8 @@ export const zhCN: Translation<typeof en> = {
   "common.all_other": "查看全部 {count} 个",
   "common.less": "收起",
   "common.justYou": "你和 {name}",
-  "common.withMore_one": "{names} +{count}",
-  "common.withMore_other": "{names} +{count}",
+  "common.withMore_one": "{names} +{count}", // en
+  "common.withMore_other": "{names} +{count}", // en
   "encryption.groupReactions": "表情回应",
   "encryption.groupOpen": "暂未端到端加密：群组头像、群组成员和管理员，以及哪些消息被置顶（不包括消息内容）。",
   "encryption.tabCode": "安全码",
@@ -354,74 +379,49 @@ export const zhCN: Translation<typeof en> = {
   "encryption.scan.otherBody": "请 {name} 打开你们聊天的安全码并出示二维码。",
   "encryption.scan.noCamera": "摄像头不可用",
   "encryption.scan.noCameraBody": "请允许 Parley 使用摄像头，或改为与 {name} 比对数字。",
-  "encryption.directory.checking": "Checking Parley’s key directory…", // en
-  "encryption.directory.checked": "Checked in Parley’s key directory · {when}", // en
-  "encryption.directory.unchecked": "Not checked in Parley’s key directory yet", // en
-  "encryption.directory.how": "How this works", // en
-  "encryption.directory.failed": "These keys don’t match Parley’s key directory", // en
-  "encryption.directory.failedBody": "Your app couldn’t confirm that the keys it was given for {name} are the ones Parley lists for everyone. Compare safety numbers in person before you share anything private.", // en
-  "encryption.directory.howTitle": "Key directory", // en
-  "encryption.directory.howHeading": "Everyone sees the same list of keys", // en
-  "encryption.directory.howIntro": "Your app checked that the keys it uses to encrypt to {name} are in Parley’s key directory.", // en
-  "encryption.directory.howFailed": "This time the check failed: the keys your app was given for {name} weren’t in the list everyone sees, or the list wasn’t the one your app saw before.", // en
-  "encryption.directory.howList": "The key directory is a public list of every key Parley hands out. Keys are only ever added to it. Nothing in it can be changed or taken out.", // en
-  "encryption.directory.howSame": "Everyone’s app sees the same list. Each time yours looks, it checks that the list has only grown since the last time.", // en
-  "encryption.directory.howFool": "To slip in a key that isn’t {name}’s, Parley would have to show different lists to different people. Your app checks for that.", // en
-  "encryption.directory.howOwn": "{name}’s app watches the list for their own account and warns them if a key shows up that isn’t one of their devices. Yours does the same for you.", // en
-  "encryption.directory.howFoot": "This happens on its own, in the background. Comparing safety numbers in person is still the surest check.", // en
-  "translate.tipDevice": "This device does the translating when it can, so the words stay on it. Only you see the result, and your own messages go as you wrote them.", // en
-  "translate.server": "Use Parley’s server", // en
-  "translate.serverOn": "When this device can’t, the words go to Parley’s server, which keeps nothing.", // en
-  "translate.serverOff": "Only this device translates. Messages it can’t do stay as they are.", // en
-  "translate.serverAsk": "Parley asks the first time this device can’t translate a message.", // en
-  "business.mark": "Business", // en
-  "business.markLabel": "Business account", // en
-  "business.hours": "Hours", // en
-  "business.openNow": "Open now", // en
-  "business.closedNow": "Closed now", // en
-  "business.awayNow": "Away right now", // en
-  "business.closesAt": "Closes at {time}", // en
-  "business.opensToday": "Opens today at {time}", // en
-  "business.opensTomorrow": "Opens tomorrow at {time}", // en
-  "business.opensOn": "Opens {day} at {time}", // en
-  "business.allDay": "Open 24 hours", // en
-  "business.closedDay": "Closed", // en
+  "encryption.directory.checking": "正在检查 Parley 密钥目录…",
+  "encryption.directory.checked": "已在 Parley 密钥目录中核对 · {when}",
+  "encryption.directory.unchecked": "尚未在 Parley 密钥目录中核对",
+  "encryption.directory.how": "工作原理",
+  "encryption.directory.failed": "这些密钥与 Parley 密钥目录不一致",
+  "encryption.directory.failedBody": "你的应用无法确认，为 {name} 提供的密钥是否就是 Parley 向所有人列出的密钥。在分享任何私密内容之前，请当面核对安全码。",
+  "encryption.directory.howTitle": "密钥目录",
+  "encryption.directory.howHeading": "每个人看到的是同一份密钥列表",
+  "encryption.directory.howIntro": "你的应用已核实，用来向 {name} 加密的密钥在 Parley 密钥目录中。",
+  "encryption.directory.howFailed": "这次核对失败了：你的应用拿到的 {name} 的密钥不在大家看到的列表中，或者该列表与你的应用之前看到的不一致。",
+  "encryption.directory.howList": "密钥目录是 Parley 发出的所有密钥的公开列表。密钥只会被添加进去，其中的内容无法被修改或删除。",
+  "encryption.directory.howSame": "每个人的应用看到的是同一份列表。你的应用每次查看时，都会检查列表自上次以来只增不减。",
+  "encryption.directory.howFool": "要混入一个不属于 {name} 的密钥，Parley 就必须向不同的人展示不同的列表。你的应用会检查是否有这种情况。",
+  "encryption.directory.howOwn": "{name} 的应用会监视与其账号有关的列表，一旦出现不属于其设备的密钥就会警告对方。你的应用也会为你这样做。",
+  "encryption.directory.howFoot": "这一切在后台自动进行。当面核对安全码仍是最可靠的验证方式。",
+  "business.mark": "商家",
+  "business.markLabel": "商家账号",
+  "business.hours": "营业时间",
+  "business.openNow": "营业中",
+  "business.closedNow": "已打烊",
+  "business.awayNow": "目前不在",
+  "business.closesAt": "营业至 {time}",
+  "business.opensToday": "今天 {time} 开始营业",
+  "business.opensTomorrow": "明天 {time} 开始营业",
+  "business.opensOn": "{day} {time} 开始营业",
+  "business.allDay": "24 小时营业",
+  "business.closedDay": "休息",
   "business.dayHours": "{open} – {close}", // en
-  "business.theirTime": "Times are {city} time", // en
-  "business.address": "Address", // en
-  "business.website": "Website", // en
-  "business.email": "Email", // en
-  "business.catalogue": "Catalogue", // en
-  "business.catalogueCount_one": "{count} item", // en
-  "business.catalogueCount_other": "{count} items", // en
-  "business.catalogueEmpty": "Nothing in the catalogue yet.", // en
-  "business.catalogueFailed": "The catalogue didn’t load.", // en
-  "business.publicNote": "A business profile is public. Your chats with a business are end-to-end encrypted, like every chat on Parley.", // en
-  "business.item.ask": "Ask about this", // en
-  "business.item.openLink": "Open link", // en
-  "business.item.noPrice": "Ask for price", // en
-  "business.item.photo": "Photo {n} of {count}", // en
-  "business.item.open": "Open {name}", // en
-  "business.labels": "Labels", // en
-  "business.labelsNone": "None", // en
-  "mediaDownload.title": "Media auto-download", // en
-  "mediaDownload.default": "Default", // en
-  "mediaDownload.always": "Always", // en
-  "mediaDownload.never": "Never", // en
-  "mediaDownload.defaultSub": "As your lists in Settings say for each network", // en
-  "mediaDownload.alwaysSub": "Photos, videos, audio and documents load by themselves on any network", // en
-  "mediaDownload.alwaysGroupSub": "Everything loads by itself on any network, from everyone here, contacts or not", // en
-  "mediaDownload.neverSub": "Everything waits until you tap it", // en
-  "mediaDownload.rowDefault": "Default: as Settings says", // en
-  "mediaDownload.rowAlways": "Always: loads by itself", // en
-  "mediaDownload.rowNever": "Never: waits for a tap", // en
-  "mediaDownload.note": "Your own media always shows. A file over 100 MB always waits for a tap.", // en
-  "mediaDownload.waitingNote": "Until you accept this chat, media from people who aren’t your contacts waits for a tap, whatever you pick here.", // en
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "business.theirTime": "时间为{city}时间",
+  "business.address": "地址",
+  "business.website": "网站",
+  "business.email": "邮箱",
+  "business.catalogue": "商品目录",
+  "business.catalogueCount_one": "{count} 件商品",
+  "business.catalogueCount_other": "{count} 件商品",
+  "business.catalogueEmpty": "商品目录里还没有内容。",
+  "business.catalogueFailed": "商品目录未能加载。",
+  "business.publicNote": "商家资料是公开的。与商家的聊天和 Parley 上的所有聊天一样，经过端到端加密。",
+  "business.item.ask": "咨询此商品",
+  "business.item.openLink": "打开链接",
+  "business.item.noPrice": "询问价格",
+  "business.item.photo": "第 {n} 张照片，共 {count} 张",
+  "business.item.open": "打开 {name}",
+  "business.labels": "标签",
+  "business.labelsNone": "无",
 };

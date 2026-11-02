@@ -67,8 +67,8 @@ export const da: Translation<typeof en> = {
   "admin.onlyAdmins": "Kun admins",
   "admin.note": "Admins kan altid gøre alt dette. Ændringer vises i gruppen for alle.",
   "admin.tags": "Angiv medlemsetiketter",
-  "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
+  "admin.viral": "Del beskeder, der er videresendt mange gange",
+  "admin.viralText": "Kædebreve og rygter dukker ofte op som „Videresendt mange gange“. Med Kun admins kan andre medlemmer ikke videresende dem til denne gruppe.",
   "admin.tagsText": "Alle: hvert medlem angiver sin egen etiket, og admins kan angive alles. Kun admins: kun admins angiver etiketter.",
   "tags.yours": "Din medlemsetiket",
   "tags.addHint": "En kort etiket ved siden af dit navn her, f.eks. „Kasserer“",

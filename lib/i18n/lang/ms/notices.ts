@@ -51,52 +51,52 @@ export const ms: Translation<typeof en> = {
   "rule.tagsAdmins": "{who} menukar tetapan kumpulan ini untuk membenarkan hanya admin menetapkan tag ahli",
   "rule.tagsAdminsYou": "Anda menukar tetapan kumpulan ini untuk membenarkan hanya admin menetapkan tag ahli",
   "rule.tagsAll": "{who} menukar tetapan kumpulan ini untuk membenarkan semua ahli menetapkan tag ahli mereka sendiri",
-  "rule.viralAdmins": "{who} changed this group's settings to allow only admins to share messages forwarded many times", // en
-  "rule.viralAdminsYou": "You changed this group's settings to allow only admins to share messages forwarded many times", // en
-  "rule.viralAll": "{who} changed this group's settings to allow all members to share messages forwarded many times", // en
-  "rule.viralAllYou": "You changed this group's settings to allow all members to share messages forwarded many times", // en
+  "rule.viralAdmins": "{who} menukar tetapan kumpulan ini supaya hanya admin boleh berkongsi mesej yang dimajukan berkali-kali",
+  "rule.viralAdminsYou": "Anda menukar tetapan kumpulan ini supaya hanya admin boleh berkongsi mesej yang dimajukan berkali-kali",
+  "rule.viralAll": "{who} menukar tetapan kumpulan ini supaya semua ahli boleh berkongsi mesej yang dimajukan berkali-kali",
+  "rule.viralAllYou": "Anda menukar tetapan kumpulan ini supaya semua ahli boleh berkongsi mesej yang dimajukan berkali-kali",
   "rule.tagsAllYou": "Anda menukar tetapan kumpulan ini untuk membenarkan semua ahli menetapkan tag ahli mereka sendiri",
   "historyShared": "{who} berkongsi mesej terkini dengan {names}",
   "historySharedYou": "Anda berkongsi mesej terkini dengan {names}",
   "historySharedWithYou": "{who} berkongsi mesej terkini dengan anda",
-  "family.started": "You now supervise {teen}’s account. Alerts about it come here. You can’t see their messages.", // en
-  "family.startedTeen": "{parent} now supervises your account. They can’t read your messages or see who you talk to. Settings → Family shows exactly what they can see.", // en
-  "family.changed": "You changed {teen}’s family settings", // en
-  "family.changedTeen": "{parent} changed your family settings. Settings → Family shows them.", // en
-  "family.inGroup_one": "{teen} is now in a group of {count} person", // en
-  "family.inGroup_other": "{teen} is now in a group of {count} people", // en
-  "family.inGroupTeen_one": "{parent} was told you’re now in a group of {count} person", // en
-  "family.inGroupTeen_other": "{parent} was told you’re now in a group of {count} people", // en
-  "family.leftGroup_one": "{teen} left a group of {count} person", // en
-  "family.leftGroup_other": "{teen} left a group of {count} people", // en
-  "family.leftGroupTeen_one": "{parent} was told you left a group of {count} person", // en
-  "family.leftGroupTeen_other": "{parent} was told you left a group of {count} people", // en
-  "family.removedGroup_one": "{teen} was removed from a group of {count} person", // en
-  "family.removedGroup_other": "{teen} was removed from a group of {count} people", // en
-  "family.removedGroupTeen_one": "{parent} was told you were removed from a group of {count} person", // en
-  "family.removedGroupTeen_other": "{parent} was told you were removed from a group of {count} people", // en
-  "family.groupSize": "A group {teen} is in has reached {size} people", // en
-  "family.groupSizeTeen": "{parent} was told a group you’re in has reached {size} people", // en
-  "family.request": "{teen} got a message request", // en
-  "family.requestTeen": "{parent} was told you got a message request", // en
-  "family.askMessage": "Someone new wants to message {teen}. Open Settings → Family to say yes or no.", // en
-  "family.askMessageTeen": "Someone new wants to message you. {parent} was asked to say yes or no first.", // en
-  "family.askGroup_one": "Someone wants to add {teen} to a group of {count} person. Open Settings → Family to say yes or no.", // en
-  "family.askGroup_other": "Someone wants to add {teen} to a group of {count} people. Open Settings → Family to say yes or no.", // en
-  "family.askGroupTeen_one": "Someone wants to add you to a group of {count} person. {parent} was asked to say yes or no first.", // en
-  "family.askGroupTeen_other": "Someone wants to add you to a group of {count} people. {parent} was asked to say yes or no first.", // en
-  "family.allowedMessage": "You said yes to a message request for {teen}. It’s theirs to accept or not.", // en
-  "family.allowedMessageTeen": "{parent} said yes to a message request. It’s in your message requests, for you to accept or not.", // en
-  "family.declinedMessage": "You said no to a message request for {teen}", // en
-  "family.declinedMessageTeen": "{parent} said no to a message request for you", // en
-  "family.allowedGroup": "You said yes to adding {teen} to a group", // en
-  "family.allowedGroupTeen": "{parent} said yes to adding you to a group", // en
-  "family.declinedGroup": "You said no to adding {teen} to a group", // en
-  "family.declinedGroupTeen": "{parent} said no to adding you to a group", // en
-  "family.endAsked": "{teen} asked to end supervision. It ends in 7 days, or now if you agree in Settings → Family.", // en
-  "family.endAskedTeen": "You asked to end supervision, and {parent} was told. It ends in 7 days, or sooner if they agree.", // en
-  "family.endKept": "{teen} chose to keep supervision", // en
-  "family.endKeptTeen": "You chose to keep supervision, and {parent} was told", // en
-  "family.ended": "Supervision of {teen}’s account has ended. Their settings are theirs to change again.", // en
-  "family.endedTeen": "Supervision by {parent} has ended. Your settings are yours to change again.", // en
+  "family.started": "Anda kini menyelia akaun {teen}. Makluman tentangnya masuk ke sini. Anda tidak dapat melihat mesej mereka.",
+  "family.startedTeen": "{parent} kini menyelia akaun anda. Mereka tidak dapat membaca mesej anda atau melihat dengan siapa anda berbual. Tetapan → Keluarga menunjukkan dengan tepat apa yang boleh mereka lihat.",
+  "family.changed": "Anda menukar tetapan keluarga {teen}",
+  "family.changedTeen": "{parent} menukar tetapan keluarga anda. Lihat dalam Tetapan → Keluarga.",
+  "family.inGroup_one": "{teen} kini berada dalam kumpulan seramai {count} orang",
+  "family.inGroup_other": "{teen} kini berada dalam kumpulan seramai {count} orang",
+  "family.inGroupTeen_one": "{parent} dimaklumkan bahawa anda kini berada dalam kumpulan seramai {count} orang",
+  "family.inGroupTeen_other": "{parent} dimaklumkan bahawa anda kini berada dalam kumpulan seramai {count} orang",
+  "family.leftGroup_one": "{teen} keluar daripada kumpulan seramai {count} orang",
+  "family.leftGroup_other": "{teen} keluar daripada kumpulan seramai {count} orang",
+  "family.leftGroupTeen_one": "{parent} dimaklumkan bahawa anda keluar daripada kumpulan seramai {count} orang",
+  "family.leftGroupTeen_other": "{parent} dimaklumkan bahawa anda keluar daripada kumpulan seramai {count} orang",
+  "family.removedGroup_one": "{teen} dikeluarkan daripada kumpulan seramai {count} orang",
+  "family.removedGroup_other": "{teen} dikeluarkan daripada kumpulan seramai {count} orang",
+  "family.removedGroupTeen_one": "{parent} dimaklumkan bahawa anda dikeluarkan daripada kumpulan seramai {count} orang",
+  "family.removedGroupTeen_other": "{parent} dimaklumkan bahawa anda dikeluarkan daripada kumpulan seramai {count} orang",
+  "family.groupSize": "Kumpulan yang disertai {teen} telah mencapai {size} orang",
+  "family.groupSizeTeen": "{parent} dimaklumkan bahawa kumpulan yang anda sertai telah mencapai {size} orang",
+  "family.request": "{teen} menerima permintaan mesej",
+  "family.requestTeen": "{parent} dimaklumkan bahawa anda menerima permintaan mesej",
+  "family.askMessage": "Seseorang yang baharu mahu menghantar mesej kepada {teen}. Buka Tetapan → Keluarga untuk bersetuju atau menolak.",
+  "family.askMessageTeen": "Seseorang yang baharu mahu menghantar mesej kepada anda. {parent} diminta bersetuju atau menolak dahulu.",
+  "family.askGroup_one": "Seseorang mahu menambah {teen} ke dalam kumpulan seramai {count} orang. Buka Tetapan → Keluarga untuk bersetuju atau menolak.",
+  "family.askGroup_other": "Seseorang mahu menambah {teen} ke dalam kumpulan seramai {count} orang. Buka Tetapan → Keluarga untuk bersetuju atau menolak.",
+  "family.askGroupTeen_one": "Seseorang mahu menambah anda ke dalam kumpulan seramai {count} orang. {parent} diminta bersetuju atau menolak dahulu.",
+  "family.askGroupTeen_other": "Seseorang mahu menambah anda ke dalam kumpulan seramai {count} orang. {parent} diminta bersetuju atau menolak dahulu.",
+  "family.allowedMessage": "Anda bersetuju dengan permintaan mesej untuk {teen}. Terpulang kepada mereka untuk menerimanya atau tidak.",
+  "family.allowedMessageTeen": "{parent} bersetuju dengan satu permintaan mesej. Ia berada dalam Permintaan mesej anda, terpulang kepada anda untuk menerimanya atau tidak.",
+  "family.declinedMessage": "Anda menolak permintaan mesej untuk {teen}",
+  "family.declinedMessageTeen": "{parent} menolak permintaan mesej untuk anda",
+  "family.allowedGroup": "Anda bersetuju untuk menambah {teen} ke dalam sebuah kumpulan",
+  "family.allowedGroupTeen": "{parent} bersetuju untuk menambah anda ke dalam sebuah kumpulan",
+  "family.declinedGroup": "Anda menolak untuk menambah {teen} ke dalam sebuah kumpulan",
+  "family.declinedGroupTeen": "{parent} menolak untuk menambah anda ke dalam sebuah kumpulan",
+  "family.endAsked": "{teen} meminta untuk menamatkan penyeliaan. Ia tamat dalam 7 hari, atau sekarang jika anda bersetuju dalam Tetapan → Keluarga.",
+  "family.endAskedTeen": "Anda meminta untuk menamatkan penyeliaan, dan {parent} telah dimaklumkan. Ia tamat dalam 7 hari, atau lebih awal jika mereka bersetuju.",
+  "family.endKept": "{teen} memilih untuk mengekalkan penyeliaan",
+  "family.endKeptTeen": "Anda memilih untuk mengekalkan penyeliaan, dan {parent} telah dimaklumkan",
+  "family.ended": "Penyeliaan akaun {teen} telah tamat. Tetapan mereka boleh diubah sendiri semula.",
+  "family.endedTeen": "Penyeliaan oleh {parent} telah tamat. Tetapan anda boleh anda ubah sendiri semula.",
 };

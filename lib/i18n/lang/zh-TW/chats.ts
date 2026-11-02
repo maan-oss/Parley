@@ -85,13 +85,13 @@ export const zhTW: Translation<typeof en> = {
   "favorites.rowTitle": "我的最愛",
   "favorites.rowHint": "顯示在我的最愛中",
   "folders.new": "新增資料夾",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
+  "folders.auto": "自動加入",
+  "folders.leaveOut": "排除",
+  "folders.rule.groups": "所有群組",
+  "folders.rule.direct": "所有一對一聊天",
+  "folders.rule.unread": "所有未讀聊天",
+  "folders.rule.excludeMuted": "已靜音的聊天",
+  "folders.rule.excludeRead": "你已讀過的聊天",
   "folders.edit": "編輯資料夾",
   "folders.name": "資料夾名稱",
   "folders.chats": "此資料夾中的聊天",
@@ -334,11 +334,11 @@ export const zhTW: Translation<typeof en> = {
   "select.unfavourited_one": "已將 {count} 個聊天移出我的最愛",
   "select.unfavourited_other": "已將 {count} 個聊天移出我的最愛",
   "alert.reacted": "回應了你的訊息",
-  "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.on": "標籤：{names}",
+  "labels.menu": "為聊天加上標籤",
+  "labels.sheetTitle": "為聊天加上標籤",
+  "labels.sheetHint": "勾選要套用到此聊天的標籤。",
+  "labels.none": "你還沒有任何標籤。先建立一個，再套用到此聊天。",
+  "labels.new": "新增標籤",
+  "labels.saved": "已儲存標籤",
 };

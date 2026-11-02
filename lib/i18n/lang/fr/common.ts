@@ -14,7 +14,7 @@ export const fr: Translation<typeof en> = {
   "search": "Rechercher",
   "loading": "Chargement…",
   "error": "Erreur",
-  "menu": "Menu",
+  "menu": "Menu", // en
   "copy": "Copier",
   "copied": "Copié",
   "copyFailed": "Impossible de copier. Sélectionnez le texte et copiez-le.",
@@ -37,19 +37,19 @@ export const fr: Translation<typeof en> = {
   "size.megabytes": "{n} Mo",
   "size.gigabytes": "{n} Go",
   "languageName.en": "Anglais",
-  "languageName.hi": "Hindi",
+  "languageName.hi": "Hindi", // en
   "languageName.es": "Espagnol",
   "languageName.fr": "Français",
   "languageName.pt": "Portugais (Brésil)",
   "languageName.ar": "Arabe",
-  "languageName.gu": "Gujarati",
-  "languageName.af": "Afrikaans",
+  "languageName.gu": "Goudjarati",
+  "languageName.af": "Afrikaans", // en
   "languageName.sq": "Albanais",
   "languageName.az": "Azerbaïdjanais",
   "languageName.be": "Biélorusse",
-  "languageName.bn": "Bengali",
+  "languageName.bn": "Bengali", // en
   "languageName.bg": "Bulgare",
-  "languageName.ca": "Catalan",
+  "languageName.ca": "Catalan", // en
   "languageName.zh-CN": "Chinois (simplifié)",
   "languageName.zh-TW": "Chinois (traditionnel)",
   "languageName.hr": "Croate",
@@ -57,7 +57,7 @@ export const fr: Translation<typeof en> = {
   "languageName.da": "Danois",
   "languageName.nl": "Néerlandais",
   "languageName.et": "Estonien",
-  "languageName.fil": "Filipino",
+  "languageName.fil": "Filipino", // en
   "languageName.fi": "Finnois",
   "languageName.ka": "Géorgien",
   "languageName.de": "Allemand",
@@ -69,18 +69,18 @@ export const fr: Translation<typeof en> = {
   "languageName.ga": "Irlandais",
   "languageName.it": "Italien",
   "languageName.ja": "Japonais",
-  "languageName.kn": "Kannada",
-  "languageName.kk": "Kazakh",
-  "languageName.rw": "Kinyarwanda",
+  "languageName.kn": "Kannada", // en
+  "languageName.kk": "Kazakh", // en
+  "languageName.rw": "Kinyarwanda", // en
   "languageName.ko": "Coréen",
   "languageName.ky": "Kirghize",
-  "languageName.lo": "Lao",
+  "languageName.lo": "Lao", // en
   "languageName.lv": "Letton",
   "languageName.lt": "Lituanien",
   "languageName.mk": "Macédonien",
   "languageName.ms": "Malais",
-  "languageName.ml": "Malayalam",
-  "languageName.mr": "Marathi",
+  "languageName.ml": "Malayalam", // en
+  "languageName.mr": "Marathi", // en
   "languageName.nb": "Norvégien (bokmål)",
   "languageName.ps": "Pachto",
   "languageName.fa": "Persan",
@@ -93,7 +93,7 @@ export const fr: Translation<typeof en> = {
   "languageName.si": "Cingalais",
   "languageName.sk": "Slovaque",
   "languageName.sl": "Slovène",
-  "languageName.sw": "Swahili",
+  "languageName.sw": "Swahili", // en
   "languageName.sv": "Suédois",
   "languageName.ta": "Tamoul",
   "languageName.te": "Télougou",
@@ -109,8 +109,8 @@ export const fr: Translation<typeof en> = {
   "languageAll": "Toutes les langues",
   "languageNone": "Aucune langue ne correspond à « {query} »",
   "languageButton": "Langue : {name}",
-  "title.page": "{page} · Parley",
-  "title.unread": "({count}) {title}",
+  "title.page": "{page} · Parley", // en
+  "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "Page introuvable",
   "notFound.title": "Cette page n’est pas ici",
   "notFound.text": "Le lien est peut-être cassé, ou la page a été déplacée. Vos discussions sont là où vous les avez laissées.",

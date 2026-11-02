@@ -172,7 +172,7 @@ export const tr: Translation<typeof en> = {
   "ongoing.join": "Katıl",
   "ongoing.joinName": "{name} aramasına katıl",
   "footer.encrypted": "Kişisel aramalarınız uçtan uca şifrelidir",
-  "log.repeat": "({count})",
+  "log.repeat": "({count})", // en
   "lobby.askToJoin": "Katılma isteği gönder",
   "lobby.needsApproval": "Katılma isteği gönderdiğinizde {name} sizi içeri alacak.",
   "waitRoom.waiting": "{name} adlı kişinin sizi içeri alması bekleniyor",
@@ -329,7 +329,7 @@ export const tr: Translation<typeof en> = {
   "link.detailInCall_other": "Şu an aramada {count} kişi",
   "link.detailWorks": "{time} saatine kadar geçerli",
   "link.detailWorksTomorrow": "yarın {time} saatine kadar geçerli",
-  "link.entryMine": "{kind} · {detail}",
+  "link.entryMine": "{kind} · {detail}", // en
   "link.entryFrom": "{detail} · gönderen: {name}",
   "link.labelMine": "Arama bağlantısı, {detail}",
   "link.labelFrom": "{name} tarafından arama bağlantısı, {detail}",
@@ -517,7 +517,7 @@ export const tr: Translation<typeof en> = {
   "callback.setFor": "Hatırlatıcı kuruldu: {when}",
   "callback.bubble": "Hatırlatıcı · {when}",
   "callback.tomorrowAt": "Yarın {time}",
-  "callback.dayAt": "{day}, {time}",
+  "callback.dayAt": "{day}, {time}", // en
   "callback.badTime": "Şu andan itibaren bir dakika ile 30 gün arasında bir zaman seçin.",
   "callback.remove": "Hatırlatıcıyı kaldır",
   "callback.removed": "Hatırlatıcı kaldırıldı",

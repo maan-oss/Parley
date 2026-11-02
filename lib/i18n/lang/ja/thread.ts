@@ -157,6 +157,26 @@ export const ja: Translation<typeof en> = {
   "event.remind.open": "イベントを開く",
   "event.remind.form": "参加する人にリマインド",
   "event.remind.formHint": "「参加」と回答した全員に、そのタイミングでリマインドが届きます。各自で変更できます。",
+  "event.withGuests_one": "{name} +{count}", // en
+  "event.withGuests_other": "{name} +{count}", // en
+  "event.repeat.weekly": "毎週",
+  "event.repeat.monthly": "毎月",
+  "event.repeat.none": "繰り返さない",
+  "event.repeat.label": "繰り返し",
+  "event.theirTime": "{name}の現地時間（{place}）で{time}",
+  "event.yourZoneTime": "作成した場所（{place}）の時間で{time}",
+  "event.guests_one": "ゲスト {count} 人を同伴",
+  "event.guests_other": "ゲスト {count} 人を同伴",
+  "event.guestLess": "ゲストを 1 人減らす",
+  "event.guestMore": "ゲストを 1 人増やす",
+  "event.joinCall": "通話に参加",
+  "event.details": "内容（任意）",
+  "event.ends": "終了",
+  "event.endsBefore": "終了時刻は、開始時刻より後にしてください。",
+  "event.allowGuests": "ゲストの同伴を許可",
+  "event.callLink": "通話リンクを追加",
+  "event.callLinkNote": "参加者は、イベントから Parley のビデオ通話に参加できます。",
+  "event.callLinkFailed": "通話リンクを作成できませんでした。イベントは送信されていません。",
   "event.calendar.action": "カレンダーに追加",
   "event.calendar.title": "カレンダーに追加",
   "event.calendar.google": "Google カレンダー",
@@ -202,6 +222,21 @@ export const ja: Translation<typeof en> = {
   "voice.pause": "ボイスメッセージを一時停止",
   "voice.yours": "あなたのボイスメッセージ",
   "voice.transcript": "文字起こし",
+  "voice.transcribe": "文字起こし",
+  "voice.transcriptHere": "この端末で文字に起こしました",
+  "voice.transcribing": "文字に起こしています…",
+  "voice.transcribingPercent": "文字に起こしています… {percent}",
+  "voice.gettingReady": "この端末で{language}を準備しています…",
+  "voice.gettingReadyPhone": "このスマートフォンで{language}を準備しています…",
+  "voice.readyLater": "{language}をこのスマートフォンにダウンロードしています。しばらくしてから、もう一度お試しください。",
+  "voice.cantPhone": "このスマートフォンでは、まだボイスメッセージを文字に起こせません",
+  "voice.cantBrowser": "このブラウザーでは、まだボイスメッセージを文字に起こせません",
+  "voice.cantLanguage": "この端末では、まだ{language}を文字に起こせません",
+  "voice.cantLanguagePhone": "このスマートフォンでは、まだ{language}を文字に起こせません",
+  "voice.noWords": "このボイスメッセージから、言葉は聞き取れませんでした。",
+  "voice.tooLong": "このボイスメッセージは長すぎて、このスマートフォンでは文字に起こせません。",
+  "voice.needsMicrophone": "Android では、マイクの許可がある場合にのみ、Parley でボイスメッセージを文字に起こせます。",
+  "voice.transcribeFailed": "このボイスメッセージを文字に起こせませんでした。少し待ってから、もう一度お試しください。",
   "voice.theirs": "ボイスメッセージ",
   "voice.record": "ボイスメッセージを録音",
   "voice.recording": "録音中…",
@@ -241,6 +276,8 @@ export const ja: Translation<typeof en> = {
   "videoNote.theirs": "ビデオメッセージ",
   "mention.message": "{name} にメッセージ",
   "mention.everyone": "このグループの全員",
+  "mention.tag_one": "タグ付け · {count} 人",
+  "mention.tag_other": "タグ付け · {count} 人",
   "mention.list": "メンションする人を選ぶ",
   "composer.placeholder": "メッセージ",
   "composer.editPlaceholder": "メッセージを編集",
@@ -444,6 +481,8 @@ export const ja: Translation<typeof en> = {
   "forward.manyNote": "何度も転送されています。デマの拡散を防ぐため、一度に1つのチャットにしか送れません。",
   "forward.limitChats": "一度に転送できるのは最大{count}件のチャットです",
   "forward.limitGroups": "転送されたメッセージは、一度に1つのグループにしか送れません",
+  "forward.viralOff": "このグループでは、何度も転送されたメッセージを共有できるのは管理者だけです",
+  "forward.viralOffShort": "ここで共有できるのは管理者だけです",
   "forward.noMatch": "「{query}」に一致するチャットはありません",
   "forward.noChats": "転送できるチャットはまだありません",
   "forward.doneChats_one": "{count}件のチャットに転送しました",
@@ -456,7 +495,7 @@ export const ja: Translation<typeof en> = {
   "preview.paymentRequest": "支払いリクエスト",
   "pay.preview.request": "{amount}のリクエスト",
   "pay.preview.send": "{amount}の支払い",
-  "pay.preview.withNote": "{line} · {note}",
+  "pay.preview.withNote": "{line} · {note}", // en
   "pay.attach": "支払い",
   "pay.copyId": "UPI ID をコピー",
   "pay.note.unverified": "Parley はお金を動かさず、支払いを確認することもできません。「支払い済み」と「受け取りました」はここで相手がタップしたものです。当てにする前に、UPI アプリや銀行で確認してください。",
@@ -486,7 +525,7 @@ export const ja: Translation<typeof en> = {
   "pay.qr.label": "{name}に{amount}を支払うための UPI QR コード",
   "pay.qr.scan": "UPI アプリでスキャン",
   "pay.qr.scanShare": "別のスマートフォンでスキャンして{amount}を支払う",
-  "pay.upiId": "UPI ID",
+  "pay.upiId": "UPI ID", // en
   "pay.strangerSheet.title": "知らない人に支払いますか？",
   "pay.strangerSheet.body": "{name}は連絡先に登録されていません。詐欺師は本物そっくりの支払いリクエストを送ってきます。相手が誰で、何のための支払いかわかっている場合にのみ支払ってください。",
   "pay.strangerSheet.tip1": "UPI アプリには、支払い先の口座名義が表示されます。PIN を入力する前に名前を確認してください。",
@@ -533,7 +572,7 @@ export const ja: Translation<typeof en> = {
   "pay.confirm.notSaid": "{name}はまだ{amount}を支払ったと伝えていません。ほかの方法で受け取った場合は、受け取り済みにしてください。",
   "pay.confirm.check": "まず UPI アプリか銀行で確認してください。Parley は支払いを確認できません。",
   "pay.utr": "取引 ID",
-  "pay.utrShort": "UTR {utr}",
+  "pay.utrShort": "UTR {utr}", // en
   "pay.detail.paid": "支払い済み · {time}",
   "pay.detail.received": "受け取り済み · {time}",
   "pay.detail.missing": "未受領 · {time}",
@@ -552,7 +591,7 @@ export const ja: Translation<typeof en> = {
   "pay.form.total": "合計",
   "pay.form.amount": "金額",
   "pay.form.limit": "1回の支払いにつき最大{max}",
-  "pay.form.each_one": "{each} from {count} person", // en
+  "pay.form.each_one": "{count}人からそれぞれ{each}",
   "pay.form.each_other": "{count}人からそれぞれ{each}",
   "pay.form.eachWithYou_one": "1人あたり{each}（あなたを含め{count}人で割り勘）",
   "pay.form.eachWithYou_other": "1人あたり{each}（あなたを含め{count}人で割り勘）",
@@ -681,20 +720,48 @@ export const ja: Translation<typeof en> = {
   "wallpaper.deleteSelected": "削除（{n}）",
   "wallpaper.photosDeleted": "写真を削除しました",
   "wallpaper.photoN": "写真{n}",
-  "wallpaper.summary": "{wall} · {bubble}",
+  "wallpaper.summary": "{wall} · {bubble}", // en
   "pdf.pageOf": "{count}ページ中{n}ページ",
   "pdf.cantOpen": "この PDF はここでは開けません。",
   "pdf.share": "共有",
   "pdf.zoomIn": "拡大",
   "pdf.zoomOut": "縮小",
+  "pdf.copyText": "テキストをコピー",
+  "pdf.textCopied": "テキストをコピーしました",
+  "pdf.copyFailed": "テキストをコピーできませんでした",
   "pdf.label": "{name}、PDF",
-  "doc.viewerLabel": "{name}",
+  "pdf.find.open": "ドキュメント内を検索",
+  "pdf.find.label": "ドキュメント内を検索",
+  "pdf.find.placeholder": "ドキュメント内を検索",
+  "pdf.find.close": "検索を閉じる",
+  "pdf.find.next": "次の検索結果",
+  "pdf.find.previous": "前の検索結果",
+  "pdf.find.count": "{n} / {count}",
+  "pdf.find.countMore": "{n} / {count}+",
+  "pdf.find.none": "一致する項目はありません",
+  "pdf.find.searching": "検索しています…",
+  "pdf.pages.show": "ページ",
+  "pdf.pages.page": "{n} ページ",
+  "pdf.pages.hits_one": "{n} ページ、{count} 件一致",
+  "pdf.pages.hits_other": "{n} ページ、{count} 件一致",
+  "doc.viewerLabel": "{name}", // en
   "doc.noPreview": "Parley ではこの種類のファイルを表示できません。ほかのアプリで開くか、保存してください。",
   "doc.openElsewhere": "ほかのアプリで開く",
   "doc.cantRead": "このファイルはここでは表示できません。",
   "doc.cutShort": "長いファイルの冒頭を表示しています。すべて見るには保存してください。",
   "pinSheet.always": "固定を解除するまで",
   "pinned.noEnd": "誰かが固定を解除するまで",
+  "linkCheck.title": "先にこのリンクを確認してください",
+  "linkCheck.lookalike": "{brand}の名前が使われていますが、実際の移動先は {host} で、{brand}のウェブサイトではありません。詐欺のリンクは、銀行やアプリの名前を借りていることがよくあります。",
+  "linkCheck.letters": "アドレスに、見た目がよく似た別の文字体系の文字が使われています。よく知るウェブサイトになりすますための、よくある手口です。",
+  "linkCheck.number": "ウェブサイトの名前ではなく、数字だけのアドレスに移動します。本物の銀行や店は、このようなアドレスを使いません。",
+  "linkCheck.short": "短縮リンクのため、開くまで移動先がわかりません。",
+  "linkCheck.app": "アプリのファイルをダウンロードします。メッセージで届いたアプリは、スマートフォンを乗っ取られる原因になることがあります。",
+  "linkCheck.note": "リンクの確認は、お使いのスマートフォン上で行われます。このリンクに関する情報は、どこにも送信されていません。",
+  "linkCheck.open": "このまま開く",
+  "linkCheck.cancel": "開かない",
+  "pinNotice": "{name}がメッセージを固定しました",
+  "pinNoticeYou": "メッセージを固定しました",
   "poll.ends": "投票の締め切り",
   "poll.end.never": "なし",
   "poll.end.hour": "1 時間後",
@@ -703,106 +770,39 @@ export const ja: Translation<typeof en> = {
   "poll.end.week": "7 日後",
   "poll.endsAt": "{choice} · {when} に締め切り",
   "poll.closed": "投票は締め切られました",
+  "poll.closes": "{when} に締め切り",
+  "poll.quiz": "クイズ",
+  "poll.hiddenVoters": "投票は匿名です",
+  "poll.hiddenNote": "この投票では、誰が投票したかは、作成した人にも表示されません。",
+  "poll.viewResults": "結果を見る",
+  "poll.addedBy": "{name}が追加",
+  "poll.addYours": "あなたの選択肢",
+  "poll.optionExists": "その選択肢は、すでにこの投票にあります",
+  "poll.why": "理由：",
+  "poll.answerToSee": "回答すると結果を見られます",
+  "poll.rightAnswer": "正解",
+  "poll.quizMode": "クイズ",
+  "poll.quizModeNote": "正解を選んでください。回答した人には正解が表示され、回答は変更できません。",
+  "poll.pickRight": "{option}を正解にする",
+  "poll.pickRightFirst": "正解の隣にある丸をタップしてください",
+  "poll.explain": "正解の理由（任意）",
+  "poll.hideVoters": "投票者を非表示にする",
+  "poll.hideVotersNote": "各選択肢の得票数は全員に表示されますが、誰が投票したかは表示されません。",
+  "poll.letAdd": "選択肢の追加を許可",
   "keyChanged": "{name} の安全番号が変わりました。タップして確認してください。",
-  "pinNotice": "{name} pinned a message", // en
-  "pinNoticeYou": "You pinned a message", // en
-  "poll.closes": "Closes {when}", // en
-  "poll.quiz": "Quiz", // en
-  "poll.hiddenVoters": "Votes are anonymous", // en
-  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
-  "poll.viewResults": "View results", // en
-  "poll.addedBy": "added by {name}", // en
-  "poll.addYours": "Your option", // en
-  "poll.optionExists": "That option is already in the poll", // en
-  "poll.why": "Why:", // en
-  "poll.answerToSee": "Answer to see the results", // en
-  "poll.rightAnswer": "Right answer", // en
-  "poll.quizMode": "Quiz", // en
-  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
-  "poll.pickRight": "Mark {option} as the right answer", // en
-  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
-  "poll.explain": "Why it’s right (optional)", // en
-  "poll.hideVoters": "Hide who voted", // en
-  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
-  "poll.letAdd": "Let people add options", // en
-  "event.withGuests_one": "{name} +{count}", // en
-  "event.withGuests_other": "{name} +{count}", // en
-  "event.repeat.weekly": "Every week", // en
-  "event.repeat.monthly": "Every month", // en
-  "event.repeat.none": "Doesn’t repeat", // en
-  "event.repeat.label": "Repeats", // en
-  "event.theirTime": "{time} in {place}, {name}’s time", // en
-  "event.yourZoneTime": "{time} in {place}, where you made it", // en
-  "event.guests_one": "Bringing {count} guest", // en
-  "event.guests_other": "Bringing {count} guests", // en
-  "event.guestLess": "One guest fewer", // en
-  "event.guestMore": "One more guest", // en
-  "event.joinCall": "Join call", // en
-  "event.details": "What’s it about? (optional)", // en
-  "event.ends": "Ends", // en
-  "event.endsBefore": "It has to end after it starts.", // en
-  "event.allowGuests": "Guests can bring someone", // en
-  "event.callLink": "Add a call link", // en
-  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
-  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
-  "pdf.copyText": "Copy text", // en
-  "pdf.textCopied": "Text copied", // en
-  "pdf.copyFailed": "Couldn’t copy the text", // en
-  "pdf.find.open": "Find in document", // en
-  "pdf.find.label": "Find in document", // en
-  "pdf.find.placeholder": "Find in document", // en
-  "pdf.find.close": "Close find", // en
-  "pdf.find.next": "Next match", // en
-  "pdf.find.previous": "Previous match", // en
-  "pdf.find.count": "{n} of {count}", // en
-  "pdf.find.countMore": "{n} of {count}+", // en
-  "pdf.find.none": "No matches", // en
-  "pdf.find.searching": "Searching…", // en
-  "pdf.pages.show": "Pages", // en
-  "pdf.pages.page": "Page {n}", // en
-  "pdf.pages.hits_one": "Page {n}, {count} match", // en
-  "pdf.pages.hits_other": "Page {n}, {count} matches", // en
-  "linkCheck.title": "Check this link first", // en
-  "linkCheck.lookalike": "It uses {brand}’s name, but it goes to {host}, which isn’t a {brand} website. Scam links often borrow a bank’s or an app’s name.", // en
-  "linkCheck.letters": "Its address uses letters from another alphabet that look like ours. It’s a common trick to pass for a website you know.", // en
-  "linkCheck.number": "It goes to a bare number instead of a website’s name, which real banks and shops don’t use.", // en
-  "linkCheck.short": "It’s a shortened link, so you can’t see where it goes until it opens.", // en
-  "linkCheck.app": "It downloads an app file. An app from a message can take over your phone.", // en
-  "linkCheck.note": "Parley checks links on your phone. Nothing about this link was sent anywhere.", // en
-  "linkCheck.open": "Open anyway", // en
-  "linkCheck.cancel": "Don’t open", // en
-  "mention.tag_one": "Tag · {count} person", // en
-  "mention.tag_other": "Tag · {count} people", // en
-  "voice.transcribe": "Transcribe", // en
-  "voice.transcriptHere": "Transcript, written down on this device", // en
-  "voice.transcribing": "Writing it down…", // en
-  "voice.transcribingPercent": "Writing it down… {percent}", // en
-  "voice.gettingReady": "Getting {language} ready on this device…", // en
-  "voice.gettingReadyPhone": "Getting {language} ready on this phone…", // en
-  "voice.readyLater": "{language} is downloading to this phone. Try again in a little while.", // en
-  "voice.cantPhone": "This phone can’t write down voice messages yet", // en
-  "voice.cantBrowser": "This browser can’t write down voice messages yet", // en
-  "voice.cantLanguage": "This device can’t write down {language} yet", // en
-  "voice.cantLanguagePhone": "This phone can’t write down {language} yet", // en
-  "voice.noWords": "No words were heard in this voice message.", // en
-  "voice.tooLong": "This voice message is too long to write down on this phone.", // en
-  "voice.needsMicrophone": "Android lets Parley write down voice messages only with the microphone permission.", // en
-  "voice.transcribeFailed": "This voice message couldn’t be written down. Try again in a moment.", // en
-  "forward.viralOff": "In this group, only admins can share messages forwarded many times", // en
-  "forward.viralOffShort": "Only admins can share this here", // en
-  "preview.product": "Item", // en
-  "preview.productNamed": "Item · {name}", // en
+  "preview.product": "商品",
+  "preview.productNamed": "商品 · {name}",
   "business.headerLine": "{category} · {seen}", // en
-  "business.greetingNote": "From {name}’s business profile, shown by your app. It isn’t a message, so nothing in your chat changes.", // en
-  "business.awayTitle": "{name} is away", // en
-  "business.awayHide": "Hide", // en
-  "business.asking": "Asking about", // en
-  "business.product.view": "View", // en
-  "business.quick.list": "Quick replies", // en
-  "business.quick.manage": "Manage", // en
-  "business.attach": "Catalogue", // en
-  "business.sendTitle": "Send an item", // en
-  "business.sendEmpty": "Your catalogue is empty. Add items in Settings, under Business tools.", // en
-  "business.sendOpen": "Open Business tools", // en
-  "business.sendFailed": "Your catalogue didn’t load. Try again.", // en
+  "business.greetingNote": "{name}のビジネスプロフィールにあるあいさつを、アプリが表示しています。メッセージではないため、チャットの内容は変わりません。",
+  "business.awayTitle": "{name}は不在です",
+  "business.awayHide": "非表示",
+  "business.asking": "お問い合わせの商品",
+  "business.product.view": "表示",
+  "business.quick.list": "クイック返信",
+  "business.quick.manage": "管理",
+  "business.attach": "カタログ",
+  "business.sendTitle": "商品を送る",
+  "business.sendEmpty": "カタログが空です。「設定」の「ビジネスツール」で商品を追加してください。",
+  "business.sendOpen": "ビジネスツールを開く",
+  "business.sendFailed": "カタログを読み込めませんでした。もう一度お試しください。",
 };

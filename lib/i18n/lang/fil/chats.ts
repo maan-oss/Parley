@@ -23,7 +23,7 @@ export const fil: Translation<typeof en> = {
   "new.checkContacts_other": "Suriin ang {count} na contact",
   "new.noNumbers": "Walang numero ang alinman sa iyong mga contact.",
   "new.contactsDenied": "Kailangan ng Parley ng access sa iyong mga contact. Payagan ito sa settings ng telepono mo.",
-  "title": "Chats", // en
+  "title": "Mga chat",
   "backToChats": "Bumalik sa mga chat",
   "archived": "Naka-archive",
   "locked": "Mga naka-lock na chat",
@@ -85,13 +85,13 @@ export const fil: Translation<typeof en> = {
   "favorites.rowTitle": "Paborito",
   "favorites.rowHint": "Ipinapakita sa Mga paborito",
   "folders.new": "Bagong folder",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
+  "folders.auto": "Awtomatikong idagdag",
+  "folders.leaveOut": "Huwag isama",
+  "folders.rule.groups": "Lahat ng grupo",
+  "folders.rule.direct": "Lahat ng one-on-one na chat",
+  "folders.rule.unread": "Lahat ng hindi pa nababasang chat",
+  "folders.rule.excludeMuted": "Mga naka-mute na chat",
+  "folders.rule.excludeRead": "Mga chat na nabasa mo na",
   "folders.edit": "I-edit ang folder",
   "folders.name": "Pangalan ng folder",
   "folders.chats": "Mga chat sa folder na ito",
@@ -169,7 +169,7 @@ export const fil: Translation<typeof en> = {
   "starredEmpty.text": "Pindutin nang matagal ang isang mensahe, saka piliin ang Star. Lalabas ito rito.",
   "starredUnstar": "Alisin ang star sa mensahe",
   "nav.label": "Pangunahin",
-  "nav.chats": "Chats", // en
+  "nav.chats": "Mga chat",
   "nav.people": "Mga tao",
   "nav.updates": "Mga update",
   "nav.groups": "Mga grupo",
@@ -334,11 +334,11 @@ export const fil: Translation<typeof en> = {
   "select.unfavourited_one": "Naalis sa mga paborito ang {count} chat",
   "select.unfavourited_other": "Naalis sa mga paborito ang {count} chat",
   "alert.reacted": "Nag-react sa mensahe mo",
-  "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.on": "Mga label: {names}",
+  "labels.menu": "Lagyan ng label ang chat",
+  "labels.sheetTitle": "Lagyan ng label ang chat",
+  "labels.sheetHint": "Lagyan ng tsek ang mga label na dapat nasa chat na ito.",
+  "labels.none": "Wala ka pang label. Gumawa ng isa, saka ilagay sa chat na ito.",
+  "labels.new": "Bagong label",
+  "labels.saved": "Na-save ang mga label",
 };

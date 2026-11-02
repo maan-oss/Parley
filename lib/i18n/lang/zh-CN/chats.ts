@@ -85,6 +85,13 @@ export const zhCN: Translation<typeof en> = {
   "favorites.rowTitle": "收藏",
   "favorites.rowHint": "显示在“收藏”中",
   "folders.new": "新建文件夹",
+  "folders.auto": "自动添加",
+  "folders.leaveOut": "排除",
+  "folders.rule.groups": "所有群组",
+  "folders.rule.direct": "所有一对一聊天",
+  "folders.rule.unread": "所有未读聊天",
+  "folders.rule.excludeMuted": "已静音的聊天",
+  "folders.rule.excludeRead": "你已读过的聊天",
   "folders.edit": "编辑文件夹",
   "folders.name": "文件夹名称",
   "folders.chats": "此文件夹中的聊天",
@@ -133,11 +140,11 @@ export const zhCN: Translation<typeof en> = {
   "desktop.title": "Parley 桌面版",
   "desktop.hint": "选择一个聊天开始。使用 {keys} 可搜索所有聊天和消息。",
   "desktop.signedIn": "已登录为 {name}",
-  "keys.ctrl": "Ctrl",
-  "keys.alt": "Alt",
-  "keys.shift": "Shift",
-  "keys.enter": "Enter",
-  "keys.esc": "Esc",
+  "keys.ctrl": "Ctrl", // en
+  "keys.alt": "Alt", // en
+  "keys.shift": "Shift", // en
+  "keys.enter": "Enter", // en
+  "keys.esc": "Esc", // en
   "keys.space": "空格",
   "new.search": "名字、用户名或电话号码",
   "new.broadcastHint": "一条消息发给多人",
@@ -169,7 +176,7 @@ export const zhCN: Translation<typeof en> = {
   "nav.calls": "通话",
   "nav.settings": "设置",
   "nav.updatesNew": "{label}，有新动态",
-  "nav.badgeMax": "{count}+",
+  "nav.badgeMax": "{count}+", // en
   "nav.profile": "你的个人资料",
   "nav.search": "搜索（Ctrl K）",
   "nav.themeLight": "主题：浅色",
@@ -188,7 +195,7 @@ export const zhCN: Translation<typeof en> = {
   "palette.fromYou": "你：{text}",
   "palette.contact": "联系人",
   "palette.group": "群组",
-  "palette.messageIn": "{chat} · {sender}",
+  "palette.messageIn": "{chat} · {sender}", // en
   "palette.noMatch": "没有与“{query}”匹配的内容。",
   "palette.move": "移动",
   "palette.open": "打开",
@@ -327,18 +334,11 @@ export const zhCN: Translation<typeof en> = {
   "select.unfavourited_one": "已将 {count} 个聊天移出收藏",
   "select.unfavourited_other": "已将 {count} 个聊天移出收藏",
   "alert.reacted": "回应了你的消息",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
-  "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.on": "标签：{names}",
+  "labels.menu": "为聊天添加标签",
+  "labels.sheetTitle": "为聊天添加标签",
+  "labels.sheetHint": "勾选此聊天要使用的标签。",
+  "labels.none": "你还没有任何标签。先创建一个，再添加到此聊天。",
+  "labels.new": "新建标签",
+  "labels.saved": "标签已保存",
 };

@@ -416,6 +416,10 @@ export const zhTW: Translation<typeof en> = {
   "chats.voiceTranscriptsOn": "語音訊息會附上文字版本一併傳送。",
   "chats.voiceTranscriptsOff": "語音訊息會在沒有文字版本的情況下傳送。",
   "chats.voiceTranscriptsNote": "Chrome 和 Edge 會將音訊傳送到其語音服務。其他瀏覽器不會傳送任何文字。",
+  "chats.voiceTranscriptsNoteLocal": "你的語音訊息會在這台裝置上轉成文字，錄音不會離開裝置。",
+  "chats.voiceTranscriptsNoteSoon": "此瀏覽器下載{language}後，就能在這台裝置上將其轉成文字，下載會從你的下一則語音訊息開始。在此之前，會由瀏覽器的語音服務來聆聽每段錄音：Chrome 會將錄音傳送給 Google，Edge 則傳送給 Microsoft。",
+  "chats.voiceTranscriptsNoteService": "為了將語音訊息轉成文字，此瀏覽器的語音服務會聆聽錄音：Chrome 會將錄音傳送給 Google，Edge 則傳送給 Microsoft。",
+  "chats.voiceTranscriptsNoteNone": "此瀏覽器無法將語音訊息轉成文字，因此語音訊息會不含文字傳送。",
   "chats.linkPreviewsNote": "Parley 的伺服器會對每個連結擷取一次，以製作其預覽卡片。",
   "chats.history": "紀錄",
   "chats.clearAll": "清除所有聊天",
@@ -644,6 +648,30 @@ export const zhTW: Translation<typeof en> = {
   "autoDownload.documentsSub": "保留在這台裝置上，因此可立即開啟",
   "autoDownload.note": "你自己的媒體一律會顯示。電腦一律視為 Wi-Fi。",
   "autoDownload.sheetNote": "已勾選的項目會在此網路下自動下載，其他項目需點選才會下載。",
+  "autoDownload.roaming": "漫遊時",
+  "autoDownload.roamingNote": "已勾選的項目會在手機漫遊時自動下載，其他項目需點選後才會下載。",
+  "autoDownload.roamingUnknown": "已勾選的項目會在手機漫遊時自動下載。這台裝置無法判斷自己是否正在漫遊，因此使用行動數據時會依行動數據清單處理。Android 應用程式可以判斷。",
+  "autoDownload.strangers": "來自不在聯絡人中的人",
+  "autoDownload.strangersOn": "僅在點選時下載",
+  "autoDownload.strangersOff": "依上方清單處理",
+  "autoDownload.strangersSwitch": "來自不在聯絡人中的人，僅在點選時下載",
+  "cleanup.title": "從這台裝置移除舊媒體",
+  "cleanup.off": "關閉",
+  "cleanup.30d": "30 天後",
+  "cleanup.90d": "90 天後",
+  "cleanup.1y": "1 年後",
+  "cleanup.offSub": "媒體會一直留在這台裝置上，直到你刪除",
+  "cleanup.30dSub": "適合儲存空間不足的手機",
+  "cleanup.90dSub": "大約保留最近三個月的內容",
+  "cleanup.1ySub": "大約保留最近一年的內容",
+  "cleanup.note": "這台裝置保存時間較久的媒體，會在 Parley 開啟時移除，之後每天一次。加星號的訊息、你儲存的檔案和聊天主題照片不受影響。只會移除這台裝置上的副本：訊息仍在，開啟時媒體會重新下載。",
+  "cleanup.pending": "會在 Parley 開啟時執行，之後每天執行一次。",
+  "cleanup.last_one": "上次執行：{when}。已移除 {count} 個檔案，釋出 {size}。",
+  "cleanup.last_other": "上次執行：{when}。已移除 {count} 個檔案，釋出 {size}。",
+  "cleanup.lastNone": "上次執行：{when}。沒有舊到需要移除的內容。",
+  "cleanup.done_one": "已從這台裝置移除 {count} 個舊檔案，釋出 {size}",
+  "cleanup.done_other": "已從這台裝置移除 {count} 個舊檔案，釋出 {size}",
+  "cleanup.doneNone": "這台裝置上還沒有舊到需要移除的內容",
   "quality.title": "媒體上傳品質",
   "quality.row": "照片和影片",
   "quality.standard": "標準畫質",
@@ -688,6 +716,40 @@ export const zhTW: Translation<typeof en> = {
   "manage.chatEmpty": "這台裝置上沒有此聊天的任何內容",
   "manage.back": "返回管理儲存空間",
   "manage.file": "檔案",
+  "manage.legendPhotos": "照片",
+  "manage.legendVideos": "影片",
+  "manage.legendAudio": "音訊",
+  "manage.legendDocuments": "文件",
+  "manage.legendOtherMedia": "其他媒體",
+  "manage.kindValue": "{kind} {size}", // en
+  "manage.barKinds": "此瀏覽器分配給 Parley 的儲存空間。媒體：{kinds}。其他資料：{other}。可用：{free}。",
+  "manage.biggest": "最大的檔案",
+  "manage.biggestSub": "這台裝置上的所有內容，依大小由大到小排列，並顯示所在聊天和日期",
+  "manage.rowLabel": "{name}，{place}，{date}，{size}",
+  "manage.showMore_one": "再顯示 {count} 項",
+  "manage.showMore_other": "再顯示 {count} 項",
+  "manage.dupes": "重複檔案",
+  "manage.dupesChecking": "正在尋找副本…",
+  "manage.dupesCheckingCount_one": "正在比較 {count} 個檔案…",
+  "manage.dupesCheckingCount_other": "正在比較 {count} 個檔案…",
+  "manage.dupesNone": "沒有找到",
+  "manage.dupesFound_one": "{count} 個多餘副本 · 可釋出 {size}",
+  "manage.dupesFound_other": "{count} 個多餘副本 · 可釋出 {size}",
+  "manage.dupesFree": "可釋出 {size}",
+  "manage.dupesSub_one": "這台裝置上保存的檔案有 {count} 個多餘副本",
+  "manage.dupesSub_other": "這台裝置上保存的檔案有 {count} 個多餘副本",
+  "manage.dupesAll": "每個檔案只保留一份",
+  "manage.dupesAllBody": "每個檔案會在這台裝置上保留一份，其餘的會被移除：對應的訊息仍在，開啟時會重新下載。",
+  "manage.copies_one": "{count} 個副本 · {size}",
+  "manage.copies_other": "{count} 個副本 · 每個 {size}",
+  "manage.frees": "可釋出 {size}",
+  "manage.keep": "保留",
+  "manage.keepWhich": "要保留哪個副本",
+  "manage.keepThis": "保留此副本：{name}，{place}，{date}",
+  "manage.keepOne": "保留一個，刪除其餘",
+  "manage.dupesEmptyTitle": "這台裝置上沒有重複檔案",
+  "manage.dupesEmptyText": "同一個檔案在這裡被保存了兩次（例如在兩個聊天中收到，或被再次傳送）時，會顯示在這裡。",
+  "manage.dupesNote": "副本是依內容而不是檔名來辨識的，而且只比較完整保存在這台裝置上的檔案。你刪除的副本仍留在原聊天中，開啟時會重新下載。",
   "section.payments": "付款",
   "home.paymentsSub": "用於付款請求的 UPI ID",
   "payments.yourId": "你的 UPI ID",
@@ -742,17 +804,21 @@ export const zhTW: Translation<typeof en> = {
   "security.notify": "安全通知",
   "appearance.themeAuto": "自動",
   "appearance.themeNote": "「自動」會跟隨手機的淺色或深色設定。",
-  "appearance.schedule": "On a schedule", // en
-  "appearance.scheduleSub": "Dark from {from} to {to}", // en
-  "appearance.scheduleOff": "Follows your phone", // en
-  "appearance.darkHours": "Dark between", // en
-  "appearance.darkFrom": "From", // en
+  "appearance.schedule": "依排程",
+  "appearance.scheduleSub": "{from} 至 {to} 使用深色",
+  "appearance.scheduleOff": "跟隨手機",
+  "appearance.darkHours": "深色時段",
+  "appearance.darkFrom": "開始",
   "appearance.darkTo": "To", // en
-  "appearance.black": "Pure black", // en
-  "appearance.blackSub": "True black at night, easier on OLED screens", // en
+  "appearance.black": "純黑",
+  "appearance.blackSub": "夜間使用純黑，對 OLED 螢幕更友善",
   "security.notifyOn": "當你的帳號在新的地方登入時，在你的其他裝置上收到通知。",
   "security.alertTitle": "你的帳號有新的登入",
   "security.alertBody": "{device}。如果不是你本人，請在「設定 → 已連結的裝置」中將其登出。",
+  "security.directoryTitle": "你的帳號下列有一把你不認識的金鑰",
+  "security.directoryBody": "Parley 的金鑰目錄中，你的帳號下列有一把不屬於你任何裝置的金鑰。請檢查「設定」→「已連結的裝置」，並登出你不認得的裝置。",
+  "security.directoryCheckTitle": "無法確認你帳號的金鑰",
+  "security.directoryCheckBody": "Parley 的金鑰目錄向這台裝置顯示了對不上的內容。在分享任何私密內容之前，請當面核對安全號碼。",
   "strict.group": "嚴格模式",
   "strict.title": "嚴格模式",
   "strict.sub": "The tightest privacy and security, in one switch",
@@ -770,381 +836,315 @@ export const zhTW: Translation<typeof en> = {
   "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address",
   "strict.lineLinks": "No link previews, so no page is opened for a link",
   "strict.lineAlerts": "安全通知會保持開啟",
+  "strict.lineMedia": "陌生人傳來的媒體需點選後才會載入",
   "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
   "strict.turnOn": "開啟",
   "strict.turnedOn": "嚴格模式已開啟",
   "strict.turnedOff": "嚴格模式已關閉。你的設定已恢復原狀。",
-  "security.directoryTitle": "A key you don’t know is listed for your account", // en
-  "security.directoryBody": "Parley’s key directory lists a key for your account that isn’t one of your devices. Check Settings → Linked devices and sign out any you don’t recognise.", // en
-  "security.directoryCheckTitle": "Your account’s keys couldn’t be confirmed", // en
-  "security.directoryCheckBody": "Parley’s key directory showed this device something that doesn’t add up. Compare safety numbers in person before you share anything private.", // en
-  "section.family": "Family", // en
-  "home.familySub": "Supervise a teen’s account, or join a family", // en
-  "home.familySupervising": "Supervising {name}", // en
-  "home.familySupervisingMany_one": "Supervising {count} account", // en
-  "home.familySupervisingMany_other": "Supervising {count} accounts", // en
-  "home.familySupervisedBy": "Supervised by {name}", // en
-  "home.familyWaiting": "Waiting for {name} to confirm", // en
-  "family.alertTitle": "Family", // en
-  "family.intro.title": "Family supervision", // en
-  "family.intro.text": "A parent or carer can choose who reaches a teen on Parley. Messages stay end-to-end encrypted: nobody in the family can read them, and neither can Parley.", // en
-  "family.start.group": "Get started", // en
-  "family.start.supervise": "Supervise a teen’s account", // en
-  "family.start.superviseSub": "Show a code for your teen to enter on their phone", // en
-  "family.start.join": "Join a family", // en
-  "family.start.joinSub": "Enter the code from your parent or carer", // en
-  "family.sees.title": "What a parent sees", // en
-  "family.sees.groups": "When the teen joins or leaves a group, and how many people are in it", // en
-  "family.sees.size": "When a group the teen is in reaches 30, 100 or 250 people", // en
-  "family.sees.requests": "When the teen gets a message request, but not who it’s from", // en
-  "family.sees.approve": "Who wants to message the teen or add them to a group, if the parent chose to say yes or no to those", // en
-  "family.never.title": "What a parent never sees", // en
-  "family.never.messages": "Messages, photos, voice notes, calls or status updates", // en
-  "family.never.who": "Who the teen talks to", // en
-  "family.never.groups": "Group names, or who is in them", // en
-  "family.never.note": "Parley can’t read messages either: they’re end-to-end encrypted. Every alert the parent gets also shows to the teen, in their chat with each other.", // en
-  "family.code.title": "Supervise a teen’s account", // en
-  "family.code.making": "Making a code…", // en
-  "family.code.label": "Family code {digits}", // en
-  "family.code.qr": "QR code for joining {name}’s family", // en
-  "family.code.orType": "Or type this code on their phone", // en
-  "family.code.until": "Works until {time}", // en
-  "family.code.step1": "On your teen’s phone, open Parley and go to Settings → Family.", // en
-  "family.code.step2": "Tap Join a family, then scan this code or type the six digits.", // en
-  "family.code.step3": "They see your name and exactly what you can see, and say yes. Then you confirm here.", // en
-  "family.code.expiredTitle": "This code has run out", // en
-  "family.code.expiredText": "Codes work for 15 minutes. Make a new one when your teen is ready.", // en
-  "family.code.new": "New code", // en
-  "family.code.failed": "Couldn’t make a code", // en
-  "family.confirm.title": "{name} entered your code", // en
-  "family.confirm.text": "Confirm only if this is your teen’s account. Next you choose who can reach them.", // en
-  "family.confirm.yes": "Confirm", // en
-  "family.confirm.no": "Not my teen", // en
-  "family.confirm.done": "You now supervise {name}’s account", // en
-  "family.confirm.declined": "Done. {name} isn’t linked to you.", // en
-  "family.join.title": "Join a family", // en
-  "family.join.enter": "Enter the six-digit code from your parent or carer.", // en
-  "family.join.codeLabel": "Family code", // en
-  "family.join.continue": "Continue", // en
-  "family.join.scan": "Scan their code", // en
-  "family.join.type": "Type the code instead", // en
-  "family.join.pointCamera": "Point your camera at the code on their phone", // en
-  "family.join.who": "{name} will supervise your account", // en
-  "family.join.can": "{name} will be able to", // en
-  "family.join.canRules": "Choose who can message you and who can add you to groups", // en
-  "family.join.canApps": "Turn channels and Meet people on or off, and set quiet hours", // en
-  "family.join.canAlerts": "Get the alerts below. You’ll see each one too.", // en
-  "family.join.cant": "{name} won’t be able to read your messages or see who you talk to.", // en
-  "family.join.leave": "You can ask to end it at any time. It ends 7 days later, or sooner if {name} agrees.", // en
-  "family.join.yes": "Join", // en
-  "family.join.joining": "Joining…", // en
-  "family.join.sent": "Now {name} confirms on their phone", // en
-  "family.join.back": "Use another code", // en
-  "family.pending.title": "Waiting for {name}", // en
-  "family.pending.text": "{name} confirms on their phone. Nothing changes until they do.", // en
-  "family.pending.cancel": "Cancel", // en
-  "family.pending.cancelled": "Cancelled. You’re not in a family.", // en
-  "family.teen.title": "Your account is supervised by {name}", // en
-  "family.teen.since": "Since {date}", // en
-  "family.teen.setTitle": "What {name} has set", // en
-  "family.teen.messages": "Who can message you", // en
-  "family.teen.groups": "Who can add you to groups", // en
-  "family.teen.channels": "Channels", // en
-  "family.teen.meet": "Meet people", // en
-  "family.teen.profile": "Who sees your status, photo, about and last seen", // en
-  "family.teen.quiet": "Quiet hours", // en
-  "family.teen.media": "Media from people who aren’t your contacts", // en
-  "family.teen.mediaValue": "Waits for you to tap it", // en
-  "family.teen.lockedNote": "These stay as {name} set them while you’re supervised. Ask them if you’d like one changed.", // en
-  "family.teen.messagesContacts": "Your contacts", // en
-  "family.teen.messagesApprove": "Your contacts, and people {name} says yes to", // en
-  "family.teen.groupsContacts": "Your contacts", // en
-  "family.teen.groupsApprove": "Only with {name}’s yes", // en
-  "family.teen.groupsNobody": "Nobody. Invite links still work.", // en
-  "family.teen.profileContacts": "Your contacts", // en
-  "family.teen.profileNobody": "Nobody", // en
-  "family.teen.sees.title": "What {name} sees", // en
-  "family.teen.sees.groups": "When you join or leave a group, and how many people are in it", // en
-  "family.teen.sees.size": "When a group you’re in reaches 30, 100 or 250 people", // en
-  "family.teen.sees.requests": "When you get a message request, but not who it’s from", // en
-  "family.teen.sees.approve": "Who wants to message you or add you to a group, so they can say yes or no", // en
-  "family.teen.never.title": "What {name} never sees", // en
-  "family.teen.never.messages": "Your messages, photos, voice notes, calls or status updates", // en
-  "family.teen.never.who": "Who you talk to", // en
-  "family.teen.never.groups": "Group names, or who is in them", // en
-  "family.teen.never.note": "Parley can’t read your messages either. Every alert {name} gets also shows to you, in your chat with them.", // en
-  "family.teen.askEnd": "Ask to end supervision", // en
-  "family.teen.askEndSub": "{name} is told. It ends after 7 days, or sooner if they agree.", // en
-  "family.teen.askEndTitle": "Ask to end supervision?", // en
-  "family.teen.askEndBody": "{name} will be told. Supervision ends on {date}, or sooner if they agree. You can change your mind until then.", // en
-  "family.teen.askEndAction": "Ask to end", // en
-  "family.teen.asked": "{name} was told", // en
-  "family.teen.ending": "Supervision ends on {date}", // en
-  "family.teen.endingSub": "Or sooner, if {name} agrees.", // en
-  "family.teen.keep": "Keep supervision", // en
-  "family.teen.kept": "Supervision stays on. {name} was told.", // en
+  "section.family": "家庭",
+  "home.familySub": "監護青少年的帳號，或加入一個家庭",
+  "home.familySupervising": "正在監護{name}",
+  "home.familySupervisingMany_one": "正在監護 {count} 個帳號",
+  "home.familySupervisingMany_other": "正在監護 {count} 個帳號",
+  "home.familySupervisedBy": "由{name}監護",
+  "home.familyWaiting": "等待{name}確認",
+  "family.alertTitle": "家庭",
+  "family.intro.title": "家庭監護",
+  "family.intro.text": "家長或監護人可以決定誰能在 Parley 上聯絡青少年。訊息仍然採用端對端加密：家庭中的任何人都無法閱讀，Parley 也無法閱讀。",
+  "family.start.group": "開始使用",
+  "family.start.supervise": "監護青少年的帳號",
+  "family.start.superviseSub": "顯示一組代碼，讓孩子在自己的手機上輸入",
+  "family.start.join": "加入家庭",
+  "family.start.joinSub": "輸入家長或監護人給你的代碼",
+  "family.sees.title": "家長看得到什麼",
+  "family.sees.groups": "孩子加入或離開群組，以及群組有多少人",
+  "family.sees.size": "孩子所在的群組達到 30、100 或 250 人",
+  "family.sees.requests": "孩子收到訊息請求，但看不到是誰傳的",
+  "family.sees.approve": "誰想傳訊息給孩子或將孩子加入群組（如果家長選擇由自己同意或拒絕的話）",
+  "family.never.title": "家長永遠看不到什麼",
+  "family.never.messages": "訊息、照片、語音訊息、通話或動態",
+  "family.never.who": "孩子和誰聊天",
+  "family.never.groups": "群組名稱，或群組裡有誰",
+  "family.never.note": "Parley 也無法閱讀訊息：它們採用端對端加密。家長收到的每則通知，也會在兩人的聊天中顯示給孩子。",
+  "family.code.title": "監護青少年的帳號",
+  "family.code.making": "正在產生代碼…",
+  "family.code.label": "家庭代碼 {digits}",
+  "family.code.qr": "加入{name}家庭的 QR code",
+  "family.code.orType": "或在孩子的手機上輸入這組代碼",
+  "family.code.until": "有效期限至 {time}",
+  "family.code.step1": "在孩子的手機上開啟 Parley，前往「設定」→「家庭」。",
+  "family.code.step2": "點選「加入家庭」，然後掃描這組代碼或輸入六位數字。",
+  "family.code.step3": "孩子會看到你的名稱以及你能看到的內容，並表示同意。接著你再到這裡確認。",
+  "family.code.expiredTitle": "這組代碼已失效",
+  "family.code.expiredText": "代碼的有效期限為 15 分鐘。等孩子準備好後，再產生新的一組。",
+  "family.code.new": "新代碼",
+  "family.code.failed": "無法產生代碼",
+  "family.confirm.title": "{name}輸入了你的代碼",
+  "family.confirm.text": "只有確定這是你孩子的帳號時才確認。接下來你可以選擇誰能聯絡孩子。",
+  "family.confirm.yes": "確認",
+  "family.confirm.no": "不是我的孩子",
+  "family.confirm.done": "你現在監護{name}的帳號",
+  "family.confirm.declined": "已完成。{name}未與你連結。",
+  "family.join.title": "加入家庭",
+  "family.join.enter": "輸入家長或監護人給你的六位數代碼。",
+  "family.join.codeLabel": "家庭代碼",
+  "family.join.continue": "繼續",
+  "family.join.scan": "掃描對方的代碼",
+  "family.join.type": "改為輸入代碼",
+  "family.join.pointCamera": "將相機對準對方手機上的代碼",
+  "family.join.who": "{name}將監護你的帳號",
+  "family.join.can": "{name}將可以",
+  "family.join.canRules": "選擇誰能傳訊息給你、誰能將你加入群組",
+  "family.join.canApps": "開啟或關閉頻道和「認識新朋友」，並設定安靜時段",
+  "family.join.canAlerts": "接收下列通知。你也會看到每一則。",
+  "family.join.cant": "{name}無法閱讀你的訊息，也看不到你和誰聊天。",
+  "family.join.leave": "你可以隨時申請結束監護。監護會在 7 天後結束；如果{name}同意，會更早結束。",
+  "family.join.yes": "加入",
+  "family.join.joining": "正在加入…",
+  "family.join.sent": "接下來由{name}在手機上確認",
+  "family.join.back": "使用其他代碼",
+  "family.pending.title": "等待{name}",
+  "family.pending.text": "{name}會在手機上確認。在對方確認之前，一切都不會改變。",
+  "family.pending.cancel": "取消",
+  "family.pending.cancelled": "已取消。你未加入任何家庭。",
+  "family.teen.title": "你的帳號由{name}監護",
+  "family.teen.since": "自 {date} 起",
+  "family.teen.setTitle": "{name}的設定",
+  "family.teen.messages": "誰能傳訊息給你",
+  "family.teen.groups": "誰能將你加入群組",
+  "family.teen.channels": "頻道",
+  "family.teen.meet": "認識新朋友",
+  "family.teen.profile": "誰能看到你的動態、大頭貼照、簡介和上次上線時間",
+  "family.teen.quiet": "安靜時段",
+  "family.teen.media": "不在你聯絡人中的人傳來的媒體",
+  "family.teen.mediaValue": "點選後才載入",
+  "family.teen.lockedNote": "在你受監護期間，這些設定會維持{name}設定的樣子。如需變更，請與對方商量。",
+  "family.teen.messagesContacts": "你的聯絡人",
+  "family.teen.messagesApprove": "你的聯絡人，以及{name}同意的人",
+  "family.teen.groupsContacts": "你的聯絡人",
+  "family.teen.groupsApprove": "須經{name}同意",
+  "family.teen.groupsNobody": "沒有人。邀請連結仍然有效。",
+  "family.teen.profileContacts": "你的聯絡人",
+  "family.teen.profileNobody": "沒有人",
+  "family.teen.sees.title": "{name}看得到什麼",
+  "family.teen.sees.groups": "你加入或離開群組，以及群組有多少人",
+  "family.teen.sees.size": "你所在的群組達到 30、100 或 250 人",
+  "family.teen.sees.requests": "你收到訊息請求，但看不到是誰傳的",
+  "family.teen.sees.approve": "誰想傳訊息給你或將你加入群組，好讓對方決定同意或拒絕",
+  "family.teen.never.title": "{name}永遠看不到什麼",
+  "family.teen.never.messages": "你的訊息、照片、語音訊息、通話或動態",
+  "family.teen.never.who": "你和誰聊天",
+  "family.teen.never.groups": "群組名稱，或群組裡有誰",
+  "family.teen.never.note": "Parley 也無法閱讀你的訊息。{name}收到的每則通知，也會在你們的聊天中顯示給你。",
+  "family.teen.askEnd": "申請結束監護",
+  "family.teen.askEndSub": "會通知{name}。監護會在 7 天後結束；如果對方同意，會更早結束。",
+  "family.teen.askEndTitle": "要申請結束監護嗎？",
+  "family.teen.askEndBody": "會通知{name}。監護將在 {date} 結束；如果對方同意，會更早結束。在此之前你可以改變心意。",
+  "family.teen.askEndAction": "申請結束",
+  "family.teen.asked": "已通知{name}",
+  "family.teen.ending": "監護將於 {date} 結束",
+  "family.teen.endingSub": "如果{name}同意，會更早結束。",
+  "family.teen.keep": "繼續接受監護",
+  "family.teen.kept": "監護將繼續。已通知{name}。",
   "family.on": "On", // en
-  "family.off": "Off", // en
-  "family.quiet.span": "{from} to {to}", // en
-  "family.setBy": "Set by {name}", // en
-  "family.held": "{name} set this in Family. Ask them if you’d like it changed.", // en
-  "family.quietRow": "Quiet hours", // en
-  "family.quietRowSub": "{span}, set by {name}. Only {name}’s calls ring then.", // en
-  "family.parent.pick": "Whose account", // en
-  "family.parent.since": "Supervised since {date}", // en
-  "family.parent.reach": "Who can reach {name}", // en
-  "family.parent.messages": "Who can message {name}", // en
-  "family.parent.groups": "Who can add {name} to groups", // en
-  "family.parent.messagesContacts": "Contacts only", // en
-  "family.parent.messagesContactsSub": "People {name} doesn’t know can’t start a chat", // en
-  "family.parent.messagesApprove": "Contacts, and people you say yes to", // en
-  "family.parent.messagesApproveSub": "Someone new waits for your yes before {name} sees anything from them", // en
-  "family.parent.groupsContacts": "Contacts only", // en
-  "family.parent.groupsContactsSub": "Only people {name} knows can add them", // en
-  "family.parent.groupsApprove": "Ask me first", // en
-  "family.parent.groupsApproveSub": "Each time someone adds {name} to a group, you say yes or no", // en
-  "family.parent.groupsNobody": "Nobody", // en
-  "family.parent.groupsNobodySub": "{name} can still join with an invite link someone sends them", // en
-  "family.parent.use": "What {name} can use", // en
-  "family.parent.channels": "Channels", // en
-  "family.parent.channelsSub": "Following public channels", // en
-  "family.parent.meet": "Meet people", // en
-  "family.parent.meetSub": "Finding, and being found by, people they don’t know", // en
-  "family.parent.profile": "Who sees their status, photo, about and last seen", // en
-  "family.parent.profileContacts": "Contacts only", // en
-  "family.parent.profileContactsSub": "Anyone else sees only their name", // en
-  "family.parent.profileNobody": "Nobody", // en
-  "family.parent.profileNobodySub": "No one sees their status, photo, about or last seen", // en
-  "family.parent.profileGroup": "Profile", // en
-  "family.parent.quiet": "Quiet hours", // en
-  "family.parent.quietSub": "No alerts on {name}’s phone between these times. Your calls still ring.", // en
-  "family.parent.quietFrom": "From", // en
+  "family.off": "關閉",
+  "family.quiet.span": "{from} 至 {to}",
+  "family.setBy": "由{name}設定",
+  "family.held": "{name}在「家庭」中設定了這一項。如需變更，請與對方商量。",
+  "family.quietRow": "安靜時段",
+  "family.quietRowSub": "{span}，由{name}設定。此期間只有{name}的來電會響鈴。",
+  "family.parent.pick": "選擇帳號",
+  "family.parent.since": "自 {date} 起受監護",
+  "family.parent.reach": "誰能聯絡{name}",
+  "family.parent.messages": "誰能傳訊息給{name}",
+  "family.parent.groups": "誰能將{name}加入群組",
+  "family.parent.messagesContacts": "僅限聯絡人",
+  "family.parent.messagesContactsSub": "{name}不認識的人無法發起聊天",
+  "family.parent.messagesApprove": "聯絡人，以及你同意的人",
+  "family.parent.messagesApproveSub": "陌生人需要先得到你的同意，{name}才會看到對方的任何內容",
+  "family.parent.groupsContacts": "僅限聯絡人",
+  "family.parent.groupsContactsSub": "只有{name}認識的人才能將對方加入群組",
+  "family.parent.groupsApprove": "先問我",
+  "family.parent.groupsApproveSub": "每次有人想將{name}加入群組，由你決定同意或拒絕",
+  "family.parent.groupsNobody": "沒有人",
+  "family.parent.groupsNobodySub": "{name}仍可透過別人傳給對方的邀請連結加入",
+  "family.parent.use": "{name}可以使用什麼",
+  "family.parent.channels": "頻道",
+  "family.parent.channelsSub": "追蹤公開頻道",
+  "family.parent.meet": "認識新朋友",
+  "family.parent.meetSub": "尋找不認識的人，也被不認識的人找到",
+  "family.parent.profile": "誰能看到對方的動態、大頭貼照、簡介和上次上線時間",
+  "family.parent.profileContacts": "僅限聯絡人",
+  "family.parent.profileContactsSub": "其他人只能看到對方的名稱",
+  "family.parent.profileNobody": "沒有人",
+  "family.parent.profileNobodySub": "沒有人能看到對方的動態、大頭貼照、簡介或上次上線時間",
+  "family.parent.profileGroup": "檔案",
+  "family.parent.quiet": "安靜時段",
+  "family.parent.quietSub": "在這段時間內，{name}的手機不會收到通知。你的來電仍會響鈴。",
+  "family.parent.quietFrom": "開始時間",
   "family.parent.quietTo": "To", // en
-  "family.parent.quietNote": "On {name}’s own clock, wherever they are.", // en
-  "family.parent.media": "Media from people they don’t know", // en
-  "family.parent.mediaSub": "Photos, videos and files from people who aren’t {name}’s contacts wait for a tap. Always on.", // en
-  "family.parent.waiting": "Waiting for you", // en
-  "family.parent.askMessage": "Wants to message {name}", // en
-  "family.parent.askGroup_one": "Wants to add {name} to a group of {count} person", // en
-  "family.parent.askGroup_other": "Wants to add {name} to a group of {count} people", // en
-  "family.parent.askNote": "You see who is asking, so you can decide. You never see what they wrote.", // en
-  "family.parent.allow": "Say yes", // en
-  "family.parent.decline": "Say no", // en
-  "family.parent.allowLabel": "Say yes to {name}", // en
-  "family.parent.declineLabel": "Say no to {name}", // en
-  "family.parent.allowedMessage": "Done. {name} sees it in their message requests.", // en
-  "family.parent.allowedGroup": "Done. {name} is in the group now.", // en
-  "family.parent.declined": "Done. {name} won’t see it.", // en
-  "family.parent.endAsked": "{name} asked to end supervision", // en
-  "family.parent.endAskedSub": "It ends on {date}. You can agree and end it now.", // en
-  "family.parent.agree": "End it now", // en
-  "family.parent.end": "Stop supervising", // en
-  "family.parent.endTitle": "Stop supervising {name}?", // en
-  "family.parent.endBody": "Their settings stay as they are now, and become theirs to change. You’ll both be told.", // en
-  "family.parent.endAction": "Stop supervising", // en
-  "family.parent.ended": "You no longer supervise {name}’s account", // en
-  "family.parent.another": "Supervise another account", // en
-  "family.parent.anotherSub": "Each teen has their own settings", // en
-  "family.channelsOff.title": "Channels are off", // en
-  "family.channelsOff.text": "{name} turned off channels for your account in Family. You can ask them about it.", // en
-  "family.meetOff.title": "Meet people is off", // en
-  "family.meetOff.text": "{name} turned off Meet people for your account, so people you don’t know can’t find you here.", // en
-  "chats.voiceTranscriptsNoteLocal": "Your voice messages are written down on this device. The recording doesn’t leave it.", // en
-  "chats.voiceTranscriptsNoteSoon": "This browser can write {language} down on this device once it has downloaded it, which starts with your next voice message. Until then, its speech service hears each recording: Chrome sends it to Google, and Edge to Microsoft.", // en
-  "chats.voiceTranscriptsNoteService": "To write a voice message down, this browser’s speech service hears the recording: Chrome sends it to Google, and Edge to Microsoft.", // en
-  "chats.voiceTranscriptsNoteNone": "This browser can’t write voice messages down, so they’re sent without words.", // en
-  "section.business": "Business tools", // en
-  "home.businessSub": "Profile, hours, catalogue, labels", // en
-  "home.businessOn": "On · {category}", // en
-  "business.introTitle": "Parley for business", // en
-  "business.introBody": "Everything a small shop needs, free: a business profile, opening hours, greeting and away notes, quick replies, labels and a catalogue. No fees per message, no ads, and your chats stay end-to-end encrypted.", // en
-  "business.account": "Business account", // en
-  "business.accountOn": "Customers see your business profile and the Business mark", // en
-  "business.accountOff": "Turn on to use the tools below", // en
-  "business.turnedOn": "Business tools are on", // en
-  "business.turnedOff": "Business tools are off. Your profile is kept for when you turn them back on.", // en
-  "business.cantLoad": "Business tools didn’t load. Check your connection and try again.", // en
-  "business.profileTitle": "Business profile", // en
-  "business.profileNote": "Your business profile is public: anyone on Parley who can see you can read it, as they can your name and photo.", // en
-  "business.category": "Category", // en
-  "business.description": "Description", // en
-  "business.descriptionHint": "What you sell or do, in a line or two", // en
-  "business.address": "Address", // en
-  "business.addressHint": "Where customers can find you", // en
-  "business.website": "Website", // en
+  "family.parent.quietNote": "以{name}自己的時鐘為準，無論對方身在何處。",
+  "family.parent.media": "不認識的人傳來的媒體",
+  "family.parent.mediaSub": "不在{name}聯絡人中的人傳來的照片、影片和檔案，需要點選後才會載入。一律開啟。",
+  "family.parent.waiting": "等你處理",
+  "family.parent.askMessage": "想傳訊息給{name}",
+  "family.parent.askGroup_one": "想將{name}加入一個 {count} 人的群組",
+  "family.parent.askGroup_other": "想將{name}加入一個 {count} 人的群組",
+  "family.parent.askNote": "你看得到是誰提出請求，好讓你做出決定，但永遠看不到對方寫了什麼。",
+  "family.parent.allow": "同意",
+  "family.parent.decline": "拒絕",
+  "family.parent.allowLabel": "同意{name}的請求",
+  "family.parent.declineLabel": "拒絕{name}的請求",
+  "family.parent.allowedMessage": "已完成。{name}會在訊息請求中看到它。",
+  "family.parent.allowedGroup": "已完成。{name}現在已在群組中。",
+  "family.parent.declined": "已完成。{name}不會看到。",
+  "family.parent.endAsked": "{name}申請結束監護",
+  "family.parent.endAskedSub": "將於 {date} 結束。你可以同意並立即結束。",
+  "family.parent.agree": "立即結束",
+  "family.parent.end": "停止監護",
+  "family.parent.endTitle": "要停止監護{name}嗎？",
+  "family.parent.endBody": "對方的設定會維持現狀，之後由對方自行變更。你們雙方都會收到通知。",
+  "family.parent.endAction": "停止監護",
+  "family.parent.ended": "你不再監護{name}的帳號",
+  "family.parent.another": "監護另一個帳號",
+  "family.parent.anotherSub": "每個孩子都有各自的設定",
+  "family.channelsOff.title": "頻道已關閉",
+  "family.channelsOff.text": "{name}在「家庭」中為你的帳號關閉了頻道。你可以向對方詢問原因。",
+  "family.meetOff.title": "「認識新朋友」已關閉",
+  "family.meetOff.text": "{name}已為你的帳號關閉「認識新朋友」，因此不認識的人無法在這裡找到你。",
+  "section.business": "商家工具",
+  "home.businessSub": "檔案、營業時間、商品目錄、標籤",
+  "home.businessOn": "已開啟 · {category}",
+  "business.introTitle": "專為商家打造的 Parley",
+  "business.introBody": "小店需要的一切，全部免費：商家檔案、營業時間、問候語和離開提示、快速回覆、標籤和商品目錄。不按則收費，沒有廣告，你的聊天仍然採用端對端加密。",
+  "business.account": "商家帳號",
+  "business.accountOn": "顧客會看到你的商家檔案和商家標示",
+  "business.accountOff": "開啟後即可使用下方的工具",
+  "business.turnedOn": "商家工具已開啟",
+  "business.turnedOff": "商家工具已關閉。你的檔案會保留，等你重新開啟時繼續使用。",
+  "business.cantLoad": "商家工具未能載入。請檢查網路連線後再試一次。",
+  "business.profileTitle": "商家檔案",
+  "business.profileNote": "你的商家檔案是公開的：看得到你的 Parley 使用者都可以閱讀，就像你的名稱和大頭貼照一樣。",
+  "business.category": "類別",
+  "business.description": "簡介",
+  "business.descriptionHint": "用一兩句話說明你賣什麼或做什麼",
+  "business.address": "地址",
+  "business.addressHint": "顧客可以在哪裡找到你",
+  "business.website": "網站",
   "business.websiteHint": "shop.example.com", // en
-  "business.email": "Email", // en
+  "business.email": "電子郵件",
   "business.emailHint": "orders@example.com", // en
-  "business.notSet": "Not set", // en
-  "business.saved": "Saved", // en
-  "business.hoursTitle": "Opening hours", // en
-  "business.hoursRow": "Hours", // en
-  "business.hoursNone": "Not set, so customers never see you as closed", // en
+  "business.notSet": "未設定",
+  "business.saved": "已儲存",
+  "business.hoursTitle": "營業時間",
+  "business.hoursRow": "營業時間",
+  "business.hoursNone": "未設定，因此顧客不會看到你處於休息狀態",
   "business.hoursSummary": "{state} · {when}", // en
-  "business.hoursSetHint": "While you’re closed, your away note shows by itself.", // en
-  "business.hoursZone": "Time zone", // en
-  "business.hoursZoneHint": "Your hours are kept in this time zone, so customers anywhere see when you’re open.", // en
-  "business.hoursOpen": "Opens", // en
-  "business.hoursClose": "Closes", // en
-  "business.hoursOpenOn": "Opens on {day}", // en
-  "business.hoursCloseOn": "Closes on {day}", // en
-  "business.hoursAllDay": "Open 24 hours", // en
-  "business.hoursClosed": "Closed", // en
-  "business.hoursDay": "Open on {day}", // en
-  "business.hoursPastMidnight": "Closes after midnight", // en
-  "business.hoursSaved": "Opening hours saved", // en
-  "business.hoursCleared": "Opening hours removed", // en
-  "business.hoursRemove": "Remove opening hours", // en
-  "business.hoursNoneOpen": "Open at least one day, or remove your opening hours.", // en
-  "business.notesTitle": "Messages to customers", // en
-  "business.notesNote": "These show in your customers’ own app. Nothing is sent as a message, so your chats stay end-to-end encrypted.", // en
-  "business.greeting": "Greeting", // en
-  "business.greetingSub": "Shows at the top of a new chat with you", // en
-  "business.greetingPlaceholder": "Hi! Thanks for getting in touch. How can we help?", // en
-  "business.away": "Away note", // en
-  "business.awaySub": "Shows above the message box while you’re closed", // en
-  "business.awayPlaceholder": "We’re closed right now. We’ll reply as soon as we open.", // en
-  "business.awayNow": "Away now", // en
-  "business.awayNowSub": "Show your away note now, whatever your hours say", // en
-  "business.awayNowNeedsNote": "Write an away note first, then turn on Away now.", // en
-  "business.toolsTitle": "Tools", // en
-  "business.quickReplies": "Quick replies", // en
-  "business.quickRepliesSub": "Type / in a chat to use one", // en
-  "business.labels": "Labels", // en
-  "business.labelsSub": "Sort your chats: New customer, Paid…", // en
-  "business.catalogue": "Catalogue", // en
-  "business.catalogueSub": "Show what you sell, and send it into any chat", // en
-  "business.preview": "See your profile as customers do", // en
-  "business.previewTitle": "Your business profile", // en
-  "business.free": "Free for every business. No fees per message, no paid badges, no ads.", // en
-  "business.category.shop": "Shop", // en
-  "business.category.food": "Food and drink", // en
-  "business.category.grocery": "Grocery", // en
-  "business.category.clothing": "Clothing and shoes", // en
-  "business.category.beauty": "Beauty, salon and spa", // en
-  "business.category.health": "Health and medical", // en
-  "business.category.education": "Education and tuition", // en
-  "business.category.professional": "Professional services", // en
-  "business.category.home": "Home services and repairs", // en
-  "business.category.auto": "Cars and bikes", // en
-  "business.category.travel": "Travel and hotels", // en
-  "business.category.events": "Events and photography", // en
-  "business.category.tech": "Phones, computers and electronics", // en
-  "business.category.other": "Other business", // en
-  "business.quick.title": "Quick replies", // en
-  "business.quick.empty": "No quick replies yet. Save the answers you give most, then type / in any chat to send one.", // en
-  "business.quick.add": "New quick reply", // en
-  "business.quick.edit": "Edit quick reply", // en
-  "business.quick.shortcut": "Shortcut", // en
-  "business.quick.shortcutHint": "Letters and numbers, no spaces", // en
-  "business.quick.text": "Reply", // en
-  "business.quick.delete": "Delete quick reply", // en
-  "business.quick.taken": "Another quick reply already has this shortcut.", // en
-  "business.quick.limit": "You can save up to {max} quick replies.", // en
-  "business.quick.defaultThanks": "Thank you for your order! We’ll let you know as soon as it’s ready.", // en
-  "business.quick.defaultShortcut": "thanks", // en
-  "business.quick.saved": "Quick reply saved", // en
-  "business.quick.deleted": "Quick reply deleted", // en
-  "business.labels.title": "Labels", // en
-  "business.labels.hint": "Put labels on chats from a chat’s menu or its info, then filter by them in Chats.", // en
-  "business.labels.add": "New label", // en
-  "business.labels.edit": "Edit label", // en
-  "business.labels.name": "Label name", // en
-  "business.labels.color": "Colour", // en
-  "business.labels.colorName": "Colour {n}", // en
-  "business.labels.delete": "Delete label", // en
-  "business.labels.deleteTitle": "Delete this label?", // en
-  "business.labels.deleteBody": "It comes off every chat it’s on. The chats stay as they are.", // en
-  "business.labels.chats_one": "{count} chat", // en
-  "business.labels.chats_other": "{count} chats", // en
-  "business.labels.limit": "You can have up to {max} labels.", // en
-  "business.labels.empty": "No labels yet.", // en
-  "business.labels.default.newCustomer": "New customer", // en
-  "business.labels.default.newOrder": "New order", // en
-  "business.labels.default.pendingPayment": "Pending payment", // en
-  "business.labels.default.paid": "Paid", // en
-  "business.labels.default.orderComplete": "Order complete", // en
-  "business.items.title": "Catalogue", // en
-  "business.items.empty": "Add what you sell: a photo, a name and a price. Customers see it on your profile, and you can send any item into a chat.", // en
-  "business.items.add": "Add item", // en
-  "business.items.edit": "Edit item", // en
-  "business.items.count": "{count} of {max}", // en
-  "business.items.photos": "Photos", // en
-  "business.items.addPhoto": "Add photo", // en
-  "business.items.removePhoto": "Remove photo", // en
-  "business.items.photosHint": "Up to {max} photos. The first one shows in your catalogue.", // en
-  "business.items.name": "Name", // en
-  "business.items.price": "Price", // en
-  "business.items.priceHint": "Leave empty to show no price", // en
-  "business.items.currency": "Currency", // en
-  "business.items.description": "Description", // en
-  "business.items.link": "Link", // en
-  "business.items.linkHint": "A web page for this item, if it has one", // en
-  "business.items.delete": "Remove from catalogue", // en
-  "business.items.deleteTitle": "Remove this item?", // en
-  "business.items.deleteBody": "It goes from your catalogue. Cards you’ve already sent stay in their chats.", // en
-  "business.items.saved": "Item saved", // en
-  "business.items.removed": "Item removed", // en
-  "business.items.uploading": "Adding photo…", // en
-  "business.items.full": "Your catalogue is full ({max} items). Remove one to add another.", // en
-  "business.items.photoFailed": "That photo couldn’t be added. Try another one.", // en
-  "autoDownload.roaming": "When roaming", // en
-  "autoDownload.roamingNote": "What’s ticked downloads by itself while your phone is roaming. Anything else waits for a tap.", // en
-  "autoDownload.roamingUnknown": "What’s ticked downloads by itself while your phone is roaming. This device can’t tell when it’s roaming, so on mobile data it follows the mobile data list. The Android app can tell.", // en
-  "autoDownload.strangers": "From people who aren’t your contacts", // en
-  "autoDownload.strangersOn": "Only when you tap", // en
-  "autoDownload.strangersOff": "As the lists above say", // en
-  "autoDownload.strangersSwitch": "Only when you tap, from people who aren’t your contacts", // en
-  "cleanup.title": "Remove old media from this device", // en
-  "cleanup.off": "Off", // en
-  "cleanup.30d": "After 30 days", // en
-  "cleanup.90d": "After 90 days", // en
-  "cleanup.1y": "After 1 year", // en
-  "cleanup.offSub": "Media stays on this device until you delete it", // en
-  "cleanup.30dSub": "For a phone that’s short on space", // en
-  "cleanup.90dSub": "Keeps about the last three months", // en
-  "cleanup.1ySub": "Keeps about the last year", // en
-  "cleanup.note": "Media this device has kept for longer goes, when Parley opens and once a day. Starred messages, your saved files and chat theme photos keep theirs. Only the copy on this device goes: the message stays, and its media downloads again when you open it.", // en
-  "cleanup.pending": "Runs when Parley opens, and once a day after that.", // en
-  "cleanup.last_one": "Last run {when}: removed {count} file, freeing {size}.", // en
-  "cleanup.last_other": "Last run {when}: removed {count} files, freeing {size}.", // en
-  "cleanup.lastNone": "Last run {when}: nothing was old enough to remove.", // en
-  "cleanup.done_one": "Removed {count} old file from this device, freeing {size}", // en
-  "cleanup.done_other": "Removed {count} old files from this device, freeing {size}", // en
-  "cleanup.doneNone": "Nothing on this device is old enough to remove yet", // en
-  "manage.legendPhotos": "Photos", // en
-  "manage.legendVideos": "Videos", // en
-  "manage.legendAudio": "Audio", // en
-  "manage.legendDocuments": "Documents", // en
-  "manage.legendOtherMedia": "Other media", // en
-  "manage.kindValue": "{kind} {size}", // en
-  "manage.barKinds": "Storage this browser gives Parley. Media: {kinds}. Other data: {other}. Free: {free}.", // en
-  "manage.biggest": "Biggest files", // en
-  "manage.biggestSub": "Everything on this device, largest first, with its chat and date", // en
-  "manage.rowLabel": "{name}, {place}, {date}, {size}", // en
-  "manage.showMore_one": "Show {count} more", // en
-  "manage.showMore_other": "Show {count} more", // en
-  "manage.dupes": "Duplicates", // en
-  "manage.dupesChecking": "Looking for copies…", // en
-  "manage.dupesCheckingCount_one": "Comparing {count} file…", // en
-  "manage.dupesCheckingCount_other": "Comparing {count} files…", // en
-  "manage.dupesNone": "None found", // en
-  "manage.dupesFound_one": "{count} extra copy · {size} to free", // en
-  "manage.dupesFound_other": "{count} extra copies · {size} to free", // en
-  "manage.dupesFree": "{size} to free", // en
-  "manage.dupesSub_one": "{count} extra copy of a file kept here", // en
-  "manage.dupesSub_other": "{count} extra copies of files kept here", // en
-  "manage.dupesAll": "Keep one of each", // en
-  "manage.dupesAllBody": "One copy of each file stays on this device. The others leave it: their messages stay, and download again when you open them.", // en
-  "manage.copies_one": "{count} copy · {size}", // en
-  "manage.copies_other": "{count} copies · {size} each", // en
-  "manage.frees": "Frees {size}", // en
-  "manage.keep": "Keep", // en
-  "manage.keepWhich": "Which copy to keep", // en
-  "manage.keepThis": "Keep this copy: {name}, {place}, {date}", // en
-  "manage.keepOne": "Keep one, delete the rest", // en
-  "manage.dupesEmptyTitle": "No duplicates on this device", // en
-  "manage.dupesEmptyText": "When the same file is kept here twice, sent in two chats or sent again, it shows here.", // en
-  "manage.dupesNote": "Copies are found by what’s in them, not their names, and only among files that are wholly on this device. The copies you delete stay in their chats and download again when you open them.", // en
-  "strict.lineMedia": "Media from strangers waits until you tap it", // en
+  "business.hoursSetHint": "休息期間，會自動顯示你的離開提示。",
+  "business.hoursZone": "時區",
+  "business.hoursZoneHint": "你的營業時間以此時區儲存，因此各地的顧客都能看到你何時營業。",
+  "business.hoursOpen": "開門",
+  "business.hoursClose": "關門",
+  "business.hoursOpenOn": "{day}開門時間",
+  "business.hoursCloseOn": "{day}關門時間",
+  "business.hoursAllDay": "24 小時營業",
+  "business.hoursClosed": "休息",
+  "business.hoursDay": "{day}營業",
+  "business.hoursPastMidnight": "午夜後關門",
+  "business.hoursSaved": "已儲存營業時間",
+  "business.hoursCleared": "已移除營業時間",
+  "business.hoursRemove": "移除營業時間",
+  "business.hoursNoneOpen": "請至少設定一天營業，或移除營業時間。",
+  "business.notesTitle": "給顧客的訊息",
+  "business.notesNote": "這些內容會顯示在顧客自己的應用程式中，不會當作訊息傳送，因此你的聊天仍然採用端對端加密。",
+  "business.greeting": "問候語",
+  "business.greetingSub": "顯示在與你的新聊天頂端",
+  "business.greetingPlaceholder": "您好！感謝您與我們聯絡。有什麼可以為您服務的嗎？",
+  "business.away": "離開提示",
+  "business.awaySub": "休息期間顯示在訊息輸入框上方",
+  "business.awayPlaceholder": "我們目前休息中，開門後會盡快回覆您。",
+  "business.awayNow": "立即顯示離開狀態",
+  "business.awayNowSub": "不論營業時間如何設定，現在就顯示你的離開提示",
+  "business.awayNowNeedsNote": "請先寫好離開提示，再開啟「立即顯示離開狀態」。",
+  "business.toolsTitle": "工具",
+  "business.quickReplies": "快速回覆",
+  "business.quickRepliesSub": "在聊天中輸入 / 即可使用",
+  "business.labels": "標籤",
+  "business.labelsSub": "為聊天分類：新顧客、已付款……",
+  "business.catalogue": "商品目錄",
+  "business.catalogueSub": "展示你販售的商品，並可傳送到任何聊天",
+  "business.preview": "以顧客的角度查看你的檔案",
+  "business.previewTitle": "你的商家檔案",
+  "business.free": "對所有商家免費。不按則收費，沒有付費徽章，沒有廣告。",
+  "business.category.shop": "商店",
+  "business.category.food": "餐飲",
+  "business.category.grocery": "雜貨",
+  "business.category.clothing": "服飾與鞋類",
+  "business.category.beauty": "美容、美髮與水療",
+  "business.category.health": "健康與醫療",
+  "business.category.education": "教育與補習",
+  "business.category.professional": "專業服務",
+  "business.category.home": "居家服務與維修",
+  "business.category.auto": "汽車與機車",
+  "business.category.travel": "旅遊與飯店",
+  "business.category.events": "活動與攝影",
+  "business.category.tech": "手機、電腦與電子產品",
+  "business.category.other": "其他商家",
+  "business.quick.title": "快速回覆",
+  "business.quick.empty": "還沒有快速回覆。把你最常用的回答儲存起來，之後在任何聊天中輸入 / 就能傳送。",
+  "business.quick.add": "新增快速回覆",
+  "business.quick.edit": "編輯快速回覆",
+  "business.quick.shortcut": "捷徑",
+  "business.quick.shortcutHint": "僅限文字和數字，不含空格",
+  "business.quick.text": "回覆內容",
+  "business.quick.delete": "刪除快速回覆",
+  "business.quick.taken": "已有另一則快速回覆使用了這個捷徑。",
+  "business.quick.limit": "你最多可以儲存 {max} 則快速回覆。",
+  "business.quick.defaultThanks": "感謝您的訂購！準備好後我們會立刻通知您。",
+  "business.quick.defaultShortcut": "謝謝",
+  "business.quick.saved": "已儲存快速回覆",
+  "business.quick.deleted": "已刪除快速回覆",
+  "business.labels.title": "標籤",
+  "business.labels.hint": "可從聊天選單或聊天資訊為聊天加上標籤，然後在「聊天」中依標籤篩選。",
+  "business.labels.add": "新增標籤",
+  "business.labels.edit": "編輯標籤",
+  "business.labels.name": "標籤名稱",
+  "business.labels.color": "顏色",
+  "business.labels.colorName": "顏色 {n}",
+  "business.labels.delete": "刪除標籤",
+  "business.labels.deleteTitle": "要刪除這個標籤嗎？",
+  "business.labels.deleteBody": "它會從所有帶有此標籤的聊天中移除，聊天本身不受影響。",
+  "business.labels.chats_one": "{count} 個聊天",
+  "business.labels.chats_other": "{count} 個聊天",
+  "business.labels.limit": "你最多可以建立 {max} 個標籤。",
+  "business.labels.empty": "還沒有標籤。",
+  "business.labels.default.newCustomer": "新顧客",
+  "business.labels.default.newOrder": "新訂單",
+  "business.labels.default.pendingPayment": "待付款",
+  "business.labels.default.paid": "已付款",
+  "business.labels.default.orderComplete": "訂單完成",
+  "business.items.title": "商品目錄",
+  "business.items.empty": "新增你販售的商品：一張照片、一個名稱和一個價格。顧客會在你的檔案中看到它們，你也可以把任何商品傳送到聊天中。",
+  "business.items.add": "新增商品",
+  "business.items.edit": "編輯商品",
+  "business.items.count": "{count}/{max}",
+  "business.items.photos": "照片",
+  "business.items.addPhoto": "新增照片",
+  "business.items.removePhoto": "移除照片",
+  "business.items.photosHint": "最多 {max} 張照片。第一張會顯示在你的商品目錄中。",
+  "business.items.name": "名稱",
+  "business.items.price": "價格",
+  "business.items.priceHint": "留空則不顯示價格",
+  "business.items.currency": "貨幣",
+  "business.items.description": "簡介",
+  "business.items.link": "連結",
+  "business.items.linkHint": "此商品的網頁（如果有的話）",
+  "business.items.delete": "從商品目錄移除",
+  "business.items.deleteTitle": "要移除這件商品嗎？",
+  "business.items.deleteBody": "它會從你的商品目錄中消失。你已傳送的卡片仍留在各自的聊天中。",
+  "business.items.saved": "已儲存商品",
+  "business.items.removed": "已移除商品",
+  "business.items.uploading": "正在新增照片…",
+  "business.items.full": "你的商品目錄已滿（{max} 件）。請先移除一件，再新增其他商品。",
+  "business.items.photoFailed": "未能新增這張照片。請換一張試試。",
 };

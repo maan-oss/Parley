@@ -92,13 +92,13 @@ export const sk: Translation<typeof en> = {
   "favorites.rowTitle": "Obľúbené",
   "favorites.rowHint": "Zobrazuje sa v Obľúbených",
   "folders.new": "Nový priečinok",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
+  "folders.auto": "Pridávať automaticky",
+  "folders.leaveOut": "Vynechať",
+  "folders.rule.groups": "Všetky skupiny",
+  "folders.rule.direct": "Všetky súkromné chaty",
+  "folders.rule.unread": "Všetky neprečítané chaty",
+  "folders.rule.excludeMuted": "Stlmené chaty",
+  "folders.rule.excludeRead": "Prečítané chaty",
   "folders.edit": "Upraviť priečinok",
   "folders.name": "Názov priečinka",
   "folders.chats": "Chaty v tomto priečinku",
@@ -361,11 +361,11 @@ export const sk: Translation<typeof en> = {
   "select.unfavourited_few": "{count} chaty odstránené z obľúbených",
   "select.unfavourited_many": "{count} chatu odstránené z obľúbených",
   "alert.reacted": "Reakcia na vašu správu",
-  "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.on": "Štítky: {names}",
+  "labels.menu": "Pridať štítok k chatu",
+  "labels.sheetTitle": "Štítky chatu",
+  "labels.sheetHint": "Zaškrtnite štítky, ktoré má tento chat mať.",
+  "labels.none": "Zatiaľ nemáte žiadne štítky. Vytvorte jeden a pridajte ho k tomuto chatu.",
+  "labels.new": "Nový štítok",
+  "labels.saved": "Štítky uložené",
 };

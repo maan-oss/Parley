@@ -129,7 +129,7 @@ export const sl: Translation<typeof en> = {
   "reason.nearbyUnder": "Manj kot 1 km od vas",
   "reason.language": "Govori {languages}",
   "reason.interest": "Zanimanja: {interests}",
-  "reason.mutual_one": "{count} friend in common", // en
+  "reason.mutual_one": "{count} skupni prijatelj",
   "reason.mutual_other": "{count} skupnih prijateljev",
   "reason.mutual_two": "2 skupna prijatelja",
   "reason.mutual_few": "{count} skupni prijatelji",
@@ -174,15 +174,15 @@ export const sl: Translation<typeof en> = {
   "translate.same": "To sporočilo je že v {language}.",
   "translate.autoTitle": "Prevajaj nova sporočila",
   "translate.autoText": "Sporočila drugih v tem klepetu se prikažejo v {language}, ko prispejo. Prevod vidite samo vi.",
-  "translate.labelPhone": "Translated to {language} on this phone", // en
-  "translate.labelDevice": "Translated to {language} on this device", // en
-  "translate.labelServer": "Translated to {language} by Parley’s server", // en
-  "translate.downloading": "Getting {language} ready on this device…", // en
-  "translate.downloadingPercent": "Getting {language} ready on this device… {percent}", // en
-  "translate.downloadingPhone": "Getting {language} ready on this phone…", // en
-  "translate.tapToStart": "Translate to {language} on this device", // en
-  "translate.serverTitle": "Translate with Parley’s server?", // en
-  "translate.serverBody": "The message’s words leave this device for translating, and aren’t kept.", // en
-  "translate.serverBodyPhone": "The message’s words leave your phone for translating, and aren’t kept.", // en
-  "translate.notNow": "Not now", // en
+  "translate.labelPhone": "Prevedeno v: {language} (v tem telefonu)",
+  "translate.labelDevice": "Prevedeno v: {language} (v tej napravi)",
+  "translate.labelServer": "Prevedeno v: {language} (strežnik Parleyja)",
+  "translate.downloading": "Pripravljam jezik {language} v tej napravi…",
+  "translate.downloadingPercent": "Pripravljam jezik {language} v tej napravi… {percent}",
+  "translate.downloadingPhone": "Pripravljam jezik {language} v tem telefonu…",
+  "translate.tapToStart": "Prevedi v: {language} v tej napravi",
+  "translate.serverTitle": "Prevedem s strežnikom Parleyja?",
+  "translate.serverBody": "Besede iz sporočila zapustijo to napravo zaradi prevajanja in se ne shranijo.",
+  "translate.serverBodyPhone": "Besede iz sporočila zapustijo vaš telefon zaradi prevajanja in se ne shranijo.",
+  "translate.notNow": "Ne zdaj",
 };

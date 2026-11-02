@@ -85,6 +85,13 @@ export const ko: Translation<typeof en> = {
   "favorites.rowTitle": "즐겨찾기",
   "favorites.rowHint": "즐겨찾기에 표시됨",
   "folders.new": "새 폴더",
+  "folders.auto": "자동으로 추가",
+  "folders.leaveOut": "제외",
+  "folders.rule.groups": "모든 그룹",
+  "folders.rule.direct": "모든 1:1 채팅",
+  "folders.rule.unread": "읽지 않은 모든 채팅",
+  "folders.rule.excludeMuted": "음소거한 채팅",
+  "folders.rule.excludeRead": "이미 읽은 채팅",
   "folders.edit": "폴더 편집",
   "folders.name": "폴더 이름",
   "folders.chats": "이 폴더의 채팅",
@@ -133,11 +140,11 @@ export const ko: Translation<typeof en> = {
   "desktop.title": "데스크톱용 Parley",
   "desktop.hint": "채팅을 골라 시작하세요. {keys} 키를 누르면 모든 채팅과 메시지를 검색할 수 있어요.",
   "desktop.signedIn": "{name} 계정으로 로그인했어요",
-  "keys.ctrl": "Ctrl",
-  "keys.alt": "Alt",
-  "keys.shift": "Shift",
-  "keys.enter": "Enter",
-  "keys.esc": "Esc",
+  "keys.ctrl": "Ctrl", // en
+  "keys.alt": "Alt", // en
+  "keys.shift": "Shift", // en
+  "keys.enter": "Enter", // en
+  "keys.esc": "Esc", // en
   "keys.space": "스페이스바",
   "new.search": "이름, 사용자 이름 또는 전화번호",
   "new.broadcastHint": "메시지 하나를 여러 사람에게 보내기",
@@ -169,7 +176,7 @@ export const ko: Translation<typeof en> = {
   "nav.calls": "통화",
   "nav.settings": "설정",
   "nav.updatesNew": "{label}, 새 업데이트",
-  "nav.badgeMax": "{count}+",
+  "nav.badgeMax": "{count}+", // en
   "nav.profile": "내 프로필",
   "nav.search": "검색 (Ctrl K)",
   "nav.themeLight": "테마: 밝게",
@@ -188,7 +195,7 @@ export const ko: Translation<typeof en> = {
   "palette.fromYou": "나: {text}",
   "palette.contact": "연락처",
   "palette.group": "그룹",
-  "palette.messageIn": "{chat} · {sender}",
+  "palette.messageIn": "{chat} · {sender}", // en
   "palette.noMatch": "“{query}”에 맞는 항목이 없어요.",
   "palette.move": "이동",
   "palette.open": "열기",
@@ -196,7 +203,7 @@ export const ko: Translation<typeof en> = {
   "alert.locked": "잠긴 채팅에 새 메시지",
   "alert.newMessage": "새 메시지",
   "alert.mentioned": "{name}님이 {chat}에서 회원님을 멘션했어요",
-  "alert.fromSender": "{name}: {text}",
+  "alert.fromSender": "{name}: {text}", // en
   "refreshed": "최신 상태예요",
   "search.archived": "보관된 채팅 검색",
   "search.messages": "메시지",
@@ -281,7 +288,7 @@ export const ko: Translation<typeof en> = {
   "reminder.removed": "알림을 삭제했어요",
   "reminder.badTime": "지금부터 1분 후에서 1년 후 사이의 시간을 선택하세요.",
   "reminder.note": "이 알림은 나만 볼 수 있어요. 내용은 내 기기에서 암호화되며, Parley 서버에는 알림 시간만 저장돼요.",
-  "reminder.body": "{name}: {text}",
+  "reminder.body": "{name}: {text}", // en
   "reminder.bodyIn": "{chat}의 {name}: {text}",
   "reminder.from": "{name}님이 보낸 메시지",
   "reminder.fromIn": "{chat}에서 {name}님이 보낸 메시지",
@@ -327,18 +334,11 @@ export const ko: Translation<typeof en> = {
   "select.unfavourited_one": "채팅 {count}개를 즐겨찾기에서 뺐어요",
   "select.unfavourited_other": "채팅 {count}개를 즐겨찾기에서 뺐어요",
   "alert.reacted": "회원님의 메시지에 반응했어요",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
-  "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.on": "라벨: {names}",
+  "labels.menu": "채팅에 라벨 달기",
+  "labels.sheetTitle": "채팅에 라벨 달기",
+  "labels.sheetHint": "이 채팅에 달 라벨을 선택하세요.",
+  "labels.none": "아직 라벨이 없어요. 라벨을 만들어 이 채팅에 달아 보세요.",
+  "labels.new": "새 라벨",
+  "labels.saved": "라벨을 저장했어요",
 };

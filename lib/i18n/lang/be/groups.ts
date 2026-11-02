@@ -80,8 +80,8 @@ export const be: Translation<typeof en> = {
   "admin.onlyAdmins": "Толькі адміністратары",
   "admin.note": "Адміністратары заўсёды могуць рабіць усё гэта. Змены бачаць усе ўдзельнікі групы.",
   "admin.tags": "Задаваць меткі ўдзельнікаў",
-  "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
+  "admin.viral": "Перасылка паведамленняў «Перасылалася шмат разоў»",
+  "admin.viralText": "Ланцужкі паведамленняў і чуткі часта прыходзяць з пазнакай «Перасылалася шмат разоў». Калі выбрана «Толькі адміністратары», астатнія ўдзельнікі не змогуць перасылаць іх у гэту групу.",
   "admin.tagsText": "Усе: кожны ўдзельнік задае сваю метку, а адміністратары могуць задаваць метку любому. Толькі адміністратары: меткі задаюць толькі адміністратары.",
   "tags.yours": "Ваша метка ўдзельніка",
   "tags.addHint": "Кароткая метка побач з вашым імем тут, напрыклад «Скарбнік»",

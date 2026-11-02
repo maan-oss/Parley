@@ -49,6 +49,8 @@ export const ko: Translation<typeof en> = {
   "meet.translateOff": "이 Parley 서버에서는 번역을 사용할 수 없어요.",
   "meet.translateLimit": "번역을 한꺼번에 너무 많이 했어요. 1분 뒤에 다시 시도하세요.",
   "meet.translateTooLong": "이 메시지는 너무 길어서 번역할 수 없어요.",
+  "meet.translateUnknown": "이 메시지가 어떤 언어인지 Parley가 알아내지 못했어요.",
+  "meet.translateNotHere": "이 기기에서는 아직 이 메시지의 언어를 번역할 수 없어요.",
   "network": "문제가 생겼어요. 연결을 확인하고 다시 시도하세요.",
   "auth.nameMissing": "이름을 입력하세요.",
   "auth.handleInvalid": "사용자 이름은 영문자, 숫자, 점(.), 밑줄(_)을 사용해 3~24자로 입력하세요.",
@@ -64,6 +66,18 @@ export const ko: Translation<typeof en> = {
   "auth.recoveryMismatch": "이 복구 코드는 이 사용자 이름과 맞지 않아요.",
   "auth.botCheck": "사람이 맞는지 확인하지 못했어요. 확인 절차를 마친 뒤 다시 시도하세요.",
   "settings.languageUnavailable": "그 언어는 사용할 수 없어요.",
+  "settings.setByParent": "보호자가 ‘가족’에서 설정한 항목이라 여기서는 바꿀 수 없어요.",
+  "family.meetOff": "‘가족’에서 내 계정의 사람 찾기가 꺼져 있어요.",
+  "family.channelsOff": "‘가족’에서 내 계정의 채널이 꺼져 있어요.",
+  "family.teenCantSupervise": "감독을 받는 계정은 다른 계정을 감독할 수 없어요.",
+  "family.codeWrong": "코드가 맞지 않거나 만료됐어요. 새 코드를 요청하세요.",
+  "family.ownCode": "내 코드예요. 청소년의 휴대폰에서 입력하세요.",
+  "family.alreadySupervised": "내 계정은 이미 가족에 속해 있어요.",
+  "family.parentCantJoin": "다른 계정을 감독하고 있어서 내 계정은 감독받을 수 없어요.",
+  "family.tooManyTries": "시도 횟수가 너무 많아요. 15분 뒤에 다시 시도하세요.",
+  "family.gone": "이 가족 연결이 바뀌었어요. ‘가족’을 다시 열어 현재 상태를 확인하세요.",
+  "family.rulesUnavailable": "설정을 저장하지 못했어요. 다시 시도하세요.",
+  "family.askGone": "이미 응답한 요청이거나, 그룹 또는 요청한 사람이 더는 없어요.",
   "chats.shortcutsFull": "바로가기가 가득 찼어요. 먼저 하나를 삭제하세요. (최대 {max}개)",
   "pin.digits": "4~6자리 숫자를 사용하세요.",
   "pin.mismatch": "PIN이 일치하지 않아요. PIN을 다시 선택하세요.",
@@ -168,6 +182,9 @@ export const ko: Translation<typeof en> = {
   "schedule.badTime": "지금부터 1분 이후, 1년 이내의 시간을 선택하세요.",
   "schedule.tooMany": "예약된 메시지가 너무 많아요. 먼저 일부를 보내거나 취소하세요.",
   "schedule.gone": "그 예약 메시지는 이미 보냈거나 취소됐어요.",
+  "schedule.statusBadTime": "지금부터 1분 이후, 30일 이내의 시간을 선택하세요.",
+  "schedule.statusTooMany": "예약한 업데이트가 너무 많아요. 몇 개를 먼저 공유하거나 취소하세요.",
+  "schedule.statusGone": "그 예약 업데이트는 이미 공유됐거나 취소됐어요.",
   "chats.notMember": "이 채팅의 멤버가 아니에요.",
   "chats.blocked": "이 사람에게는 메시지를 보낼 수 없어요.",
   "chats.notInList": "그 채팅은 내 목록에 없어요.",
@@ -373,64 +390,47 @@ export const ko: Translation<typeof en> = {
   "channels.postNotFound": "이 게시물은 더 이상 없어요.",
   "e2e.directDevices": "상대방이 새 기기를 사용하고 있어서 메시지가 전송되지 않았어요. 다시 보내 보세요.",
   "channels.editWindowClosed": "게시물은 올린 후 30일 동안 수정할 수 있습니다.",
-  "channels.cannotPost": "Only the owner and admins can post in this channel.", // en
-  "channels.ownerOnly": "Only the channel’s owner can do that.", // en
-  "channels.adminOnly": "Only the channel’s owner and admins can do that.", // en
-  "channels.notYourPost": "Admins can only change or delete their own posts.", // en
-  "channels.adminNotFollower": "Only people who follow the channel can be made admins.", // en
-  "channels.adminsFull": "A channel can have at most {max} admins.", // en
-  "channels.pollInvalid": "That poll couldn’t be read. Make it again.", // en
-  "channels.pollQuestionRequired": "Ask a question for the poll.", // en
-  "channels.pollQuestionTooLong": "A poll question can be at most {max} characters.", // en
-  "channels.pollOptionTooLong": "A poll option can be at most {max} characters.", // en
-  "channels.pollOptions": "A poll needs {min} to {max} different options.", // en
-  "channels.notPoll": "That post doesn’t have a poll.", // en
-  "channels.pollClosed": "Voting on this poll has closed.", // en
-  "channels.voteInvalid": "Pick one of the poll’s options.", // en
-  "channels.commentsOff": "Comments are turned off in this channel.", // en
-  "channels.commentRequired": "Write a comment first.", // en
-  "channels.commentTooLong": "A comment can be at most {max} characters.", // en
-  "channels.commentNotFound": "That comment isn’t here any more.", // en
-  "channels.notYourComment": "You can only delete your own comments.", // en
-  "channels.reportOwn": "You can’t report your own comment.", // en
-  "channels.scheduleBadTime": "Pick a time at least a minute from now, and within a year.", // en
-  "channels.scheduleTooMany": "This channel already has {max} scheduled posts. Post or cancel some first.", // en
-  "channels.scheduleGone": "That post has already gone out or been cancelled.", // en
-  "channels.authorCannotPost": "It wasn’t posted: whoever scheduled it is no longer an admin of this channel.", // en
-  "channels.scheduleFailed": "It couldn’t be posted. Change its time or post it now to try again.", // en
-  "settings.setByParent": "Your parent or carer set this in Family, so it can’t be changed here.", // en
-  "family.meetOff": "Meet people is turned off for your account in Family.", // en
-  "family.channelsOff": "Channels are turned off for your account in Family.", // en
-  "family.teenCantSupervise": "A supervised account can’t supervise another one.", // en
-  "family.codeWrong": "That code isn’t right, or it has run out. Ask for a new one.", // en
-  "family.ownCode": "That’s your own code. Enter it on your teen’s phone.", // en
-  "family.alreadySupervised": "Your account is already in a family.", // en
-  "family.parentCantJoin": "You supervise an account, so yours can’t be supervised as well.", // en
-  "family.tooManyTries": "Too many tries. Wait 15 minutes, then try again.", // en
-  "family.gone": "This family link has changed. Open Family again to see where it stands.", // en
-  "family.rulesUnavailable": "Those settings couldn’t be saved. Try again.", // en
-  "family.askGone": "This request was already answered, or the group or the person who asked is gone.", // en
-  "meet.translateUnknown": "Parley couldn’t tell which language this message is in.", // en
-  "meet.translateNotHere": "This device can’t translate this message’s language yet.", // en
-  "business.off": "Turn on Business tools first, in Settings.", // en
-  "business.categoryUnavailable": "Pick one of the categories in the list.", // en
-  "business.textTooLong": "That’s longer than this field allows ({max} characters).", // en
-  "business.websiteInvalid": "That web address doesn’t look right. Write it like shop.example.com.", // en
-  "business.emailInvalid": "That email address doesn’t look right.", // en
-  "business.hoursInvalid": "Those opening hours couldn’t be saved. Check each day’s times.", // en
-  "business.itemName": "Give the item a name.", // en
-  "business.itemsFull": "A catalogue can hold {max} items. Remove one to add another.", // en
-  "business.priceInvalid": "Write the price as a number, like 250 or 99.50.", // en
-  "business.currencyUnavailable": "Pick one of the currencies in the list.", // en
-  "business.photosTooMany": "An item can have up to {max} photos.", // en
-  "business.photoMissing": "A photo didn’t finish uploading. Add it again.", // en
-  "business.linkInvalid": "That link doesn’t look right. Write it like shop.example.com/item.", // en
-  "business.itemGone": "That item isn’t in the catalogue any more.", // en
-  "business.notBusiness": "This account doesn’t have a business profile.", // en
-  "business.labelsTooMany": "You can have up to {max} labels.", // en
-  "business.labelUnavailable": "That label couldn’t be saved. Check its name.", // en
-  "business.quickRepliesInvalid": "Those quick replies couldn’t be saved. Each needs a shortcut of its own and some words.", // en
-  "schedule.statusBadTime": "Pick a time at least a minute from now, and within 30 days.", // en
-  "schedule.statusTooMany": "You have too many scheduled updates. Share or cancel some first.", // en
-  "schedule.statusGone": "That scheduled update has already been shared or cancelled.", // en
+  "channels.cannotPost": "소유자와 관리자만 이 채널에 글을 올릴 수 있어요.",
+  "channels.ownerOnly": "채널 소유자만 할 수 있어요.",
+  "channels.adminOnly": "채널 소유자와 관리자만 할 수 있어요.",
+  "channels.notYourPost": "관리자는 자신의 게시물만 수정하거나 삭제할 수 있어요.",
+  "channels.adminNotFollower": "채널을 팔로우하는 사람만 관리자로 지정할 수 있어요.",
+  "channels.adminsFull": "채널 관리자는 최대 {max}명까지 둘 수 있어요.",
+  "channels.pollInvalid": "투표를 읽을 수 없어요. 다시 만들어 주세요.",
+  "channels.pollQuestionRequired": "투표 질문을 입력하세요.",
+  "channels.pollQuestionTooLong": "투표 질문은 최대 {max}자까지 쓸 수 있어요.",
+  "channels.pollOptionTooLong": "투표 선택지는 최대 {max}자까지 쓸 수 있어요.",
+  "channels.pollOptions": "투표에는 서로 다른 선택지가 {min}개에서 {max}개까지 필요해요.",
+  "channels.notPoll": "그 게시물에는 투표가 없어요.",
+  "channels.pollClosed": "이 투표는 마감됐어요.",
+  "channels.voteInvalid": "투표의 선택지 중에서 골라 주세요.",
+  "channels.commentsOff": "이 채널은 댓글이 꺼져 있어요.",
+  "channels.commentRequired": "먼저 댓글을 입력하세요.",
+  "channels.commentTooLong": "댓글은 최대 {max}자까지 쓸 수 있어요.",
+  "channels.commentNotFound": "그 댓글은 더 이상 없어요.",
+  "channels.notYourComment": "내 댓글만 삭제할 수 있어요.",
+  "channels.reportOwn": "내 댓글은 신고할 수 없어요.",
+  "channels.scheduleBadTime": "지금부터 1분 이후, 1년 이내의 시간을 선택하세요.",
+  "channels.scheduleTooMany": "이 채널에는 이미 예약 게시물이 {max}개 있어요. 먼저 게시하거나 취소하세요.",
+  "channels.scheduleGone": "그 게시물은 이미 게시됐거나 취소됐어요.",
+  "channels.authorCannotPost": "게시되지 않았어요. 예약한 사람이 더 이상 이 채널의 관리자가 아니에요.",
+  "channels.scheduleFailed": "게시하지 못했어요. 시간을 바꾸거나 지금 게시해서 다시 시도하세요.",
+  "business.off": "먼저 설정에서 비즈니스 도구를 켜세요.",
+  "business.categoryUnavailable": "목록에 있는 카테고리 중에서 골라 주세요.",
+  "business.textTooLong": "이 항목에 쓸 수 있는 길이({max}자)를 넘었어요.",
+  "business.websiteInvalid": "웹 주소가 올바르지 않은 것 같아요. shop.example.com처럼 입력하세요.",
+  "business.emailInvalid": "이메일 주소가 올바르지 않은 것 같아요.",
+  "business.hoursInvalid": "영업시간을 저장하지 못했어요. 요일별 시간을 확인하세요.",
+  "business.itemName": "상품 이름을 입력하세요.",
+  "business.itemsFull": "카탈로그에는 상품을 {max}개까지 담을 수 있어요. 하나를 삭제한 뒤 추가하세요.",
+  "business.priceInvalid": "가격은 250이나 99.50처럼 숫자로 입력하세요.",
+  "business.currencyUnavailable": "목록에 있는 통화 중에서 골라 주세요.",
+  "business.photosTooMany": "상품당 사진은 최대 {max}장까지 넣을 수 있어요.",
+  "business.photoMissing": "사진 업로드가 끝나지 않았어요. 다시 추가하세요.",
+  "business.linkInvalid": "링크가 올바르지 않은 것 같아요. shop.example.com/item처럼 입력하세요.",
+  "business.itemGone": "그 상품은 더 이상 카탈로그에 없어요.",
+  "business.notBusiness": "이 계정에는 비즈니스 프로필이 없어요.",
+  "business.labelsTooMany": "라벨은 최대 {max}개까지 만들 수 있어요.",
+  "business.labelUnavailable": "그 라벨을 저장하지 못했어요. 이름을 확인하세요.",
+  "business.quickRepliesInvalid": "빠른 답장을 저장하지 못했어요. 각 답장에는 다른 것과 겹치지 않는 단축키와 내용이 필요해요.",
 };

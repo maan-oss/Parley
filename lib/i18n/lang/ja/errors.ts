@@ -49,6 +49,8 @@ export const ja: Translation<typeof en> = {
   "meet.translateOff": "この Parley サーバーでは翻訳が設定されていません。",
   "meet.translateLimit": "一度に翻訳が多すぎます。1 分ほど待ってから、もう一度お試しください。",
   "meet.translateTooLong": "このメッセージは長すぎて翻訳できません。",
+  "meet.translateUnknown": "このメッセージの言語を Parley が判別できませんでした。",
+  "meet.translateNotHere": "この端末では、このメッセージの言語はまだ翻訳できません。",
   "network": "問題が起きました。接続を確認して、もう一度お試しください。",
   "auth.nameMissing": "名前を入力してください。",
   "auth.handleInvalid": "ユーザー名には、3〜24 文字の英字、数字、ピリオド、アンダースコアを使ってください。",
@@ -64,6 +66,18 @@ export const ja: Translation<typeof en> = {
   "auth.recoveryMismatch": "その回復コードは、このユーザー名のものではありません。",
   "auth.botCheck": "人間であることを確認できませんでした。チェックを完了して、もう一度お試しください。",
   "settings.languageUnavailable": "その言語は利用できません。",
+  "settings.setByParent": "これは保護者が「ファミリー」で設定したため、ここでは変更できません。",
+  "family.meetOff": "お使いのアカウントでは、「ファミリー」で「人を探す」がオフになっています。",
+  "family.channelsOff": "お使いのアカウントでは、「ファミリー」でチャンネルがオフになっています。",
+  "family.teenCantSupervise": "見守り対象のアカウントは、ほかのアカウントを見守ることはできません。",
+  "family.codeWrong": "コードが正しくないか、有効期限が切れています。新しいコードをもらってください。",
+  "family.ownCode": "それはあなた自身のコードです。お子さまのスマートフォンで入力してください。",
+  "family.alreadySupervised": "あなたのアカウントは、すでにファミリーに参加しています。",
+  "family.parentCantJoin": "あなたはほかのアカウントを見守っているため、あなたのアカウントを見守りの対象にすることはできません。",
+  "family.tooManyTries": "試行回数が多すぎます。15 分待ってから、もう一度お試しください。",
+  "family.gone": "このファミリーのリンクが変更されました。「ファミリー」を開き直して、最新の状況を確認してください。",
+  "family.rulesUnavailable": "設定を保存できませんでした。もう一度お試しください。",
+  "family.askGone": "このリクエストにはすでに返答済みか、グループまたはリクエストした人がいなくなっています。",
   "chats.shortcutsFull": "ショートカットがいっぱいです。先に 1 つ削除してください（最大 {max}）。",
   "pin.digits": "4〜6 桁の数字を使ってください。",
   "pin.mismatch": "PIN が一致しません。もう一度 PIN を入力してください。",
@@ -168,6 +182,9 @@ export const ja: Translation<typeof en> = {
   "schedule.badTime": "1 分以上先で、1 年以内の時刻を選んでください。",
   "schedule.tooMany": "予約済みのメッセージが多すぎます。先にいくつか送信するか、キャンセルしてください。",
   "schedule.gone": "その予約メッセージは、すでに送信されたかキャンセルされています。",
+  "schedule.statusBadTime": "今から 1 分以上先で、30 日以内の時刻を選んでください。",
+  "schedule.statusTooMany": "予約中のアップデートが多すぎます。いくつか共有するか、キャンセルしてください。",
+  "schedule.statusGone": "その予約済みのアップデートは、すでに共有されたか、キャンセルされています。",
   "chats.notMember": "あなたはこのチャットのメンバーではありません。",
   "chats.blocked": "この連絡先にメッセージを送ることはできません。",
   "chats.notInList": "そのチャットは、あなたの一覧にありません。",
@@ -373,64 +390,47 @@ export const ja: Translation<typeof en> = {
   "channels.postNotFound": "その投稿はもうありません。",
   "e2e.directDevices": "相手が新しい端末を使い始めたため、メッセージは送信されませんでした。もう一度送信してください。",
   "channels.editWindowClosed": "投稿は投稿後30日間編集できます。",
-  "channels.cannotPost": "Only the owner and admins can post in this channel.", // en
-  "channels.ownerOnly": "Only the channel’s owner can do that.", // en
-  "channels.adminOnly": "Only the channel’s owner and admins can do that.", // en
-  "channels.notYourPost": "Admins can only change or delete their own posts.", // en
-  "channels.adminNotFollower": "Only people who follow the channel can be made admins.", // en
-  "channels.adminsFull": "A channel can have at most {max} admins.", // en
-  "channels.pollInvalid": "That poll couldn’t be read. Make it again.", // en
-  "channels.pollQuestionRequired": "Ask a question for the poll.", // en
-  "channels.pollQuestionTooLong": "A poll question can be at most {max} characters.", // en
-  "channels.pollOptionTooLong": "A poll option can be at most {max} characters.", // en
-  "channels.pollOptions": "A poll needs {min} to {max} different options.", // en
-  "channels.notPoll": "That post doesn’t have a poll.", // en
-  "channels.pollClosed": "Voting on this poll has closed.", // en
-  "channels.voteInvalid": "Pick one of the poll’s options.", // en
-  "channels.commentsOff": "Comments are turned off in this channel.", // en
-  "channels.commentRequired": "Write a comment first.", // en
-  "channels.commentTooLong": "A comment can be at most {max} characters.", // en
-  "channels.commentNotFound": "That comment isn’t here any more.", // en
-  "channels.notYourComment": "You can only delete your own comments.", // en
-  "channels.reportOwn": "You can’t report your own comment.", // en
-  "channels.scheduleBadTime": "Pick a time at least a minute from now, and within a year.", // en
-  "channels.scheduleTooMany": "This channel already has {max} scheduled posts. Post or cancel some first.", // en
-  "channels.scheduleGone": "That post has already gone out or been cancelled.", // en
-  "channels.authorCannotPost": "It wasn’t posted: whoever scheduled it is no longer an admin of this channel.", // en
-  "channels.scheduleFailed": "It couldn’t be posted. Change its time or post it now to try again.", // en
-  "settings.setByParent": "Your parent or carer set this in Family, so it can’t be changed here.", // en
-  "family.meetOff": "Meet people is turned off for your account in Family.", // en
-  "family.channelsOff": "Channels are turned off for your account in Family.", // en
-  "family.teenCantSupervise": "A supervised account can’t supervise another one.", // en
-  "family.codeWrong": "That code isn’t right, or it has run out. Ask for a new one.", // en
-  "family.ownCode": "That’s your own code. Enter it on your teen’s phone.", // en
-  "family.alreadySupervised": "Your account is already in a family.", // en
-  "family.parentCantJoin": "You supervise an account, so yours can’t be supervised as well.", // en
-  "family.tooManyTries": "Too many tries. Wait 15 minutes, then try again.", // en
-  "family.gone": "This family link has changed. Open Family again to see where it stands.", // en
-  "family.rulesUnavailable": "Those settings couldn’t be saved. Try again.", // en
-  "family.askGone": "This request was already answered, or the group or the person who asked is gone.", // en
-  "meet.translateUnknown": "Parley couldn’t tell which language this message is in.", // en
-  "meet.translateNotHere": "This device can’t translate this message’s language yet.", // en
-  "business.off": "Turn on Business tools first, in Settings.", // en
-  "business.categoryUnavailable": "Pick one of the categories in the list.", // en
-  "business.textTooLong": "That’s longer than this field allows ({max} characters).", // en
-  "business.websiteInvalid": "That web address doesn’t look right. Write it like shop.example.com.", // en
-  "business.emailInvalid": "That email address doesn’t look right.", // en
-  "business.hoursInvalid": "Those opening hours couldn’t be saved. Check each day’s times.", // en
-  "business.itemName": "Give the item a name.", // en
-  "business.itemsFull": "A catalogue can hold {max} items. Remove one to add another.", // en
-  "business.priceInvalid": "Write the price as a number, like 250 or 99.50.", // en
-  "business.currencyUnavailable": "Pick one of the currencies in the list.", // en
-  "business.photosTooMany": "An item can have up to {max} photos.", // en
-  "business.photoMissing": "A photo didn’t finish uploading. Add it again.", // en
-  "business.linkInvalid": "That link doesn’t look right. Write it like shop.example.com/item.", // en
-  "business.itemGone": "That item isn’t in the catalogue any more.", // en
-  "business.notBusiness": "This account doesn’t have a business profile.", // en
-  "business.labelsTooMany": "You can have up to {max} labels.", // en
-  "business.labelUnavailable": "That label couldn’t be saved. Check its name.", // en
-  "business.quickRepliesInvalid": "Those quick replies couldn’t be saved. Each needs a shortcut of its own and some words.", // en
-  "schedule.statusBadTime": "Pick a time at least a minute from now, and within 30 days.", // en
-  "schedule.statusTooMany": "You have too many scheduled updates. Share or cancel some first.", // en
-  "schedule.statusGone": "That scheduled update has already been shared or cancelled.", // en
+  "channels.cannotPost": "このチャンネルに投稿できるのは、所有者と管理者だけです。",
+  "channels.ownerOnly": "それができるのは、チャンネルの所有者だけです。",
+  "channels.adminOnly": "それができるのは、チャンネルの所有者と管理者だけです。",
+  "channels.notYourPost": "管理者が編集・削除できるのは、自分の投稿だけです。",
+  "channels.adminNotFollower": "管理者にできるのは、チャンネルをフォローしている人だけです。",
+  "channels.adminsFull": "チャンネルの管理者は最大 {max} 人までです。",
+  "channels.pollInvalid": "この投票を読み込めませんでした。もう一度作成してください。",
+  "channels.pollQuestionRequired": "投票の質問を入力してください。",
+  "channels.pollQuestionTooLong": "投票の質問は {max} 文字までです。",
+  "channels.pollOptionTooLong": "投票の選択肢は {max} 文字までです。",
+  "channels.pollOptions": "投票には、異なる選択肢が {min} 個から {max} 個必要です。",
+  "channels.notPoll": "その投稿には投票がありません。",
+  "channels.pollClosed": "この投票の受付は終了しました。",
+  "channels.voteInvalid": "投票の選択肢から選んでください。",
+  "channels.commentsOff": "このチャンネルではコメントがオフになっています。",
+  "channels.commentRequired": "先にコメントを入力してください。",
+  "channels.commentTooLong": "コメントは {max} 文字までです。",
+  "channels.commentNotFound": "そのコメントは、もうありません。",
+  "channels.notYourComment": "削除できるのは、自分のコメントだけです。",
+  "channels.reportOwn": "自分のコメントは報告できません。",
+  "channels.scheduleBadTime": "今から 1 分以上先で、1 年以内の時刻を選んでください。",
+  "channels.scheduleTooMany": "このチャンネルには、すでに予約投稿が {max} 件あります。先に投稿するか、キャンセルしてください。",
+  "channels.scheduleGone": "その投稿は、すでに公開されたか、キャンセルされています。",
+  "channels.authorCannotPost": "投稿されませんでした。予約した人が、もうこのチャンネルの管理者ではありません。",
+  "channels.scheduleFailed": "投稿できませんでした。時刻を変更するか、今すぐ投稿して、もう一度お試しください。",
+  "business.off": "先に設定で「ビジネスツール」をオンにしてください。",
+  "business.categoryUnavailable": "リストにあるカテゴリから選んでください。",
+  "business.textTooLong": "この項目の上限（{max} 文字）を超えています。",
+  "business.websiteInvalid": "ウェブアドレスが正しくないようです。shop.example.com のように入力してください。",
+  "business.emailInvalid": "メールアドレスが正しくないようです。",
+  "business.hoursInvalid": "営業時間を保存できませんでした。各曜日の時刻を確認してください。",
+  "business.itemName": "商品に名前を付けてください。",
+  "business.itemsFull": "カタログに登録できるのは {max} 点までです。追加するには、どれか 1 点を削除してください。",
+  "business.priceInvalid": "価格は 250 や 99.50 のように、数字で入力してください。",
+  "business.currencyUnavailable": "リストにある通貨から選んでください。",
+  "business.photosTooMany": "1 つの商品に登録できる写真は {max} 枚までです。",
+  "business.photoMissing": "写真のアップロードが完了しませんでした。もう一度追加してください。",
+  "business.linkInvalid": "リンクが正しくないようです。shop.example.com/item のように入力してください。",
+  "business.itemGone": "その商品は、もうカタログにありません。",
+  "business.notBusiness": "このアカウントにはビジネスプロフィールがありません。",
+  "business.labelsTooMany": "ラベルは最大 {max} 個まで作成できます。",
+  "business.labelUnavailable": "そのラベルを保存できませんでした。名前を確認してください。",
+  "business.quickRepliesInvalid": "クイック返信を保存できませんでした。それぞれに、ほかと重複しないショートカットと本文が必要です。",
 };

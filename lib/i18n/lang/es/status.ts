@@ -24,7 +24,7 @@ export const es: Translation<typeof en> = {
   "newUpdate": "Nuevo estado",
   "tile.photo": "estado con foto",
   "tile.video": "estado con video",
-  "tile.label": "{name}: {what}",
+  "tile.label": "{name}: {what}", // en
   "tile.labelMany_one": "{name}: {what}, {count} estado",
   "tile.labelMany_other": "{name}: {what}, {count} estados",
   "tile.more": "Más opciones para {name}",
@@ -72,7 +72,7 @@ export const es: Translation<typeof en> = {
   "story.views_other": "{count} vistas",
   "story.reactions_one": "{count} reacción",
   "story.reactions_other": "{count} reacciones",
-  "story.viewsAndReactions": "{views}, {reactions}",
+  "story.viewsAndReactions": "{views}, {reactions}", // en
   "story.quick": "Reacciones rápidas",
   "story.reactWith": "Reaccionar con {emoji}",
   "story.moreReactions": "Más reacciones",
@@ -123,9 +123,9 @@ export const es: Translation<typeof en> = {
   "mine.retryLabel": "Mi estado: un estado no se envió. Reintentar",
   "mine.discard": "Descartar el estado que no se envió",
   "time.justNow": "Ahora mismo",
-  "time.dayAt": "{day}, {time}",
+  "time.dayAt": "{day}, {time}", // en
   "compose.close": "Cerrar sin compartir",
-  "compose.emoji": "Emoji",
+  "compose.emoji": "Emoji", // en
   "compose.font": "Fuente: {name}",
   "compose.backgrounds": "Fondos",
   "bg.teal": "Verde azulado",
@@ -133,9 +133,9 @@ export const es: Translation<typeof en> = {
   "bg.blue": "Azul",
   "bg.indigo": "Índigo",
   "bg.violet": "Violeta",
-  "bg.magenta": "Magenta",
+  "bg.magenta": "Magenta", // en
   "bg.rose": "Rosa",
-  "bg.coral": "Coral",
+  "bg.coral": "Coral", // en
   "bg.orange": "Naranja",
   "bg.amber": "Ámbar",
   "bg.slate": "Pizarra",
@@ -146,7 +146,7 @@ export const es: Translation<typeof en> = {
   "compose.tooLongText": "Los estados de video pueden durar hasta {max} segundos. Elige un clip más corto.",
   "compose.chooseAnother": "Elegir otro video",
   "font.sans": "Limpia",
-  "font.serif": "Serif",
+  "font.serif": "Serif", // en
   "font.hand": "Manuscrita",
   "font.condensed": "Condensada",
   "font.mono": "Máquina de escribir",
@@ -171,7 +171,7 @@ export const es: Translation<typeof en> = {
   "sticker.title": "Añadir un sticker",
   "sticker.editTitle": "Cambiar el sticker",
   "sticker.remove": "Quitar el sticker",
-  "sticker.kind": "Sticker",
+  "sticker.kind": "Sticker", // en
   "sticker.question": "Pregunta",
   "sticker.poll": "Encuesta",
   "sticker.questionDefault": "Pregúntame lo que quieras",
@@ -246,75 +246,80 @@ export const es: Translation<typeof en> = {
   "music.part": "La parte de la canción que suena",
   "music.dragNote": "Desliza por la canción para elegir los 15 segundos que suenan.",
   "music.another": "Elegir otra",
-  "close.title": "Close friends", // en
-  "close.empty": "Choose who gets your close friends updates", // en
-  "close.edit": "Edit your close friends", // en
-  "close.editShort": "Edit", // en
-  "close.note": "When you share an update you can send it to your close friends only. They see a green ring on it, and nobody else gets it, whatever your status privacy says.", // en
-  "close.saved": "Close friends: {who}", // en
-  "close.cleared": "Your close friends list is empty", // en
-  "close.none": "No close friends yet", // en
-  "close.count_one": "{count} close friend", // en
-  "close.count_other": "{count} close friends", // en
-  "tile.closeLabel": "{label}, for close friends", // en
-  "share.whoTitle": "Who gets this update", // en
-  "share.rule": "My status privacy", // en
-  "share.note": "A close friends update goes only to the people on your list, even if your status privacy changes later, and shows a green ring.", // en
-  "schedule.button": "Schedule", // en
-  "schedule.set": "Shares {when}. Change the time", // en
+  "close.title": "Amigos cercanos",
+  "close.empty": "Elige quién recibe tus estados para amigos cercanos",
+  "close.edit": "Editar tus amigos cercanos",
+  "close.editShort": "Editar",
+  "close.note": "Cuando compartes un estado, puedes enviarlo solo a tus amigos cercanos. Ellos ven un aro verde en él y nadie más lo recibe, diga lo que diga la privacidad de tus estados.",
+  "close.saved": "Amigos cercanos: {who}",
+  "close.cleared": "Tu lista de amigos cercanos está vacía",
+  "close.none": "Aún no tienes amigos cercanos",
+  "close.count_one": "{count} amigo cercano",
+  "close.count_other": "{count} amigos cercanos",
+  "close.count_many": "{count} amigos cercanos",
+  "tile.closeLabel": "{label}, para amigos cercanos",
+  "share.whoTitle": "Quién recibe este estado",
+  "share.rule": "La privacidad de mi estado",
+  "share.note": "Un estado para amigos cercanos solo llega a las personas de tu lista, aunque la privacidad de tus estados cambie después, y muestra un aro verde.",
+  "schedule.button": "Programar",
+  "schedule.set": "Se comparte {when}. Cambiar la hora",
   "schedule.shortWhen": "{day} {time}", // en
-  "schedule.clear": "Share now instead", // en
-  "schedule.title": "Schedule update", // en
-  "schedule.note": "The update is sealed on this device now, so Parley holds it without being able to read it. It’s shared at this time and lasts 24 hours from then. You can change or cancel it from My status.", // en
-  "schedule.confirm": "Schedule for {when}", // en
-  "schedule.shareLater": "Schedule update", // en
-  "schedule.booked": "Update scheduled for {when}", // en
-  "scheduled.title": "Scheduled", // en
-  "scheduled.hidden": "Scheduled on another device", // en
-  "scheduled.label": "Scheduled update: {what}, shares {when}", // en
-  "scheduled.closeLine": "Close friends · {what}", // en
-  "scheduled.edit": "Change the scheduled update", // en
-  "scheduled.cancel": "Cancel the scheduled update", // en
-  "scheduled.editTitle": "Scheduled update", // en
-  "scheduled.editNote": "It’s shared at the new time and lasts 24 hours from then.", // en
-  "scheduled.save": "Save for {when}", // en
-  "scheduled.shareNow": "Share now", // en
-  "scheduled.cancelShort": "Cancel it", // en
-  "scheduled.moved": "Update now shares {when}", // en
-  "scheduled.sharedNow": "Update shared", // en
-  "scheduled.cancelTitle": "Cancel this scheduled update?", // en
-  "scheduled.cancelBody": "It won’t be shared. Its photo or video is deleted from Parley’s server, and nobody it mentions gets a note.", // en
-  "scheduled.keep": "Keep it", // en
-  "scheduled.cancelConfirm": "Cancel update", // en
-  "scheduled.cancelled": "Scheduled update cancelled", // en
-  "scheduled.mentionNote": "Mention in your scheduled update", // en
-  "archive.title": "Archive", // en
-  "archive.open_one": "Archive, {count} update kept on this device", // en
-  "archive.open_other": "Archive, {count} updates kept on this device", // en
-  "archive.rowSub_one": "{count} update kept on this device", // en
-  "archive.rowSub_other": "{count} updates kept on this device", // en
-  "archive.onlyHere": "On this device only", // en
-  "archive.settings": "Archive settings", // en
-  "archive.offTitle": "The archive is off on this device", // en
-  "archive.offText": "New updates aren’t kept here. Turn on “Keep my updates in the archive on this device” to keep them.", // en
-  "archive.emptyTitle": "Nothing in your archive yet", // en
-  "archive.emptyText": "Your updates are kept here after they leave your status, on this device only.", // en
-  "archive.count_one": "{count} update", // en
-  "archive.count_other": "{count} updates", // en
+  "schedule.clear": "Compartir ahora en su lugar",
+  "schedule.title": "Programar estado",
+  "schedule.note": "El estado se cifra ahora en este dispositivo, así que Parley lo guarda sin poder leerlo. Se comparte a la hora elegida y dura 24 horas desde entonces. Puedes cambiarlo o cancelarlo desde Mi estado.",
+  "schedule.confirm": "Programar para {when}",
+  "schedule.shareLater": "Programar estado",
+  "schedule.booked": "Estado programado para {when}",
+  "scheduled.title": "Programados",
+  "scheduled.hidden": "Programado en otro dispositivo",
+  "scheduled.label": "Estado programado: {what}, se comparte {when}",
+  "scheduled.closeLine": "Amigos cercanos · {what}",
+  "scheduled.edit": "Cambiar el estado programado",
+  "scheduled.cancel": "Cancelar el estado programado",
+  "scheduled.editTitle": "Estado programado",
+  "scheduled.editNote": "Se comparte a la nueva hora y dura 24 horas desde entonces.",
+  "scheduled.save": "Guardar para {when}",
+  "scheduled.shareNow": "Compartir ahora",
+  "scheduled.cancelShort": "Cancelarlo",
+  "scheduled.moved": "El estado ahora se comparte {when}",
+  "scheduled.sharedNow": "Estado compartido",
+  "scheduled.cancelTitle": "¿Cancelar este estado programado?",
+  "scheduled.cancelBody": "No se compartirá. Su foto o video se elimina del servidor de Parley, y nadie de los que menciona recibe aviso.",
+  "scheduled.keep": "Conservarlo",
+  "scheduled.cancelConfirm": "Cancelar estado",
+  "scheduled.cancelled": "Estado programado cancelado",
+  "scheduled.mentionNote": "Mención en tu estado programado",
+  "archive.title": "Archivo",
+  "archive.open_one": "Archivo, {count} estado guardado en este dispositivo",
+  "archive.open_other": "Archivo, {count} estados guardados en este dispositivo",
+  "archive.open_many": "Archivo, {count} estados guardados en este dispositivo",
+  "archive.rowSub_one": "{count} estado guardado en este dispositivo",
+  "archive.rowSub_other": "{count} estados guardados en este dispositivo",
+  "archive.rowSub_many": "{count} estados guardados en este dispositivo",
+  "archive.onlyHere": "Solo en este dispositivo",
+  "archive.settings": "Ajustes del archivo",
+  "archive.offTitle": "El archivo está desactivado en este dispositivo",
+  "archive.offText": "Los estados nuevos no se guardan aquí. Activa «Guardar mis estados en el archivo de este dispositivo» para conservarlos.",
+  "archive.emptyTitle": "Aún no hay nada en tu archivo",
+  "archive.emptyText": "Tus estados se guardan aquí cuando salen de tu estado, solo en este dispositivo.",
+  "archive.count_one": "{count} estado",
+  "archive.count_other": "{count} estados",
+  "archive.count_many": "{count} estados",
   "archive.tile": "{what}, {date}", // en
-  "archive.liveLabel": "{label}, still on your status", // en
-  "archive.viewer": "Archived update", // en
-  "archive.shareAgain": "Share again", // en
-  "archive.delete": "Delete from archive", // en
-  "archive.deleteTitle": "Delete from the archive?", // en
-  "archive.deleteBody": "It’s deleted from this device. If it’s still on your status, it stays there until it expires.", // en
-  "archive.gone": "That update isn’t in the archive on this device any more.", // en
-  "archive.setting": "Keep my updates in the archive on this device", // en
-  "archive.settingNote": "Your updates are kept on this device only, never on Parley’s server, so you can see them and share them again after they expire. Up to your latest {max}. Signing out of this browser clears them.", // en
-  "archive.clear": "Clear the archive on this device", // en
-  "archive.clearTitle": "Clear the archive?", // en
-  "archive.clearBody_one": "{count} update kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearBody_other": "{count} updates kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearConfirm": "Clear", // en
-  "archive.cleared": "Archive cleared", // en
+  "archive.liveLabel": "{label}, aún en tu estado",
+  "archive.viewer": "Estado archivado",
+  "archive.shareAgain": "Compartir de nuevo",
+  "archive.delete": "Eliminar del archivo",
+  "archive.deleteTitle": "¿Eliminar del archivo?",
+  "archive.deleteBody": "Se elimina de este dispositivo. Si sigue en tu estado, permanece ahí hasta que caduque.",
+  "archive.gone": "Ese estado ya no está en el archivo de este dispositivo.",
+  "archive.setting": "Guardar mis estados en el archivo de este dispositivo",
+  "archive.settingNote": "Tus estados se guardan solo en este dispositivo, nunca en el servidor de Parley, para que puedas verlos y compartirlos de nuevo cuando caduquen. Hasta tus últimos {max}. Al cerrar sesión en este navegador se borran.",
+  "archive.clear": "Vaciar el archivo de este dispositivo",
+  "archive.clearTitle": "¿Vaciar el archivo?",
+  "archive.clearBody_one": "Se eliminará {count} estado guardado en este dispositivo. Tu estado no cambia.",
+  "archive.clearBody_other": "Se eliminarán {count} estados guardados en este dispositivo. Tu estado no cambia.",
+  "archive.clearBody_many": "Se eliminarán {count} estados guardados en este dispositivo. Tu estado no cambia.",
+  "archive.clearConfirm": "Vaciar",
+  "archive.cleared": "Archivo vaciado",
 };

@@ -67,8 +67,8 @@ export const lo: Translation<typeof en> = {
   "admin.onlyAdmins": "ສະເພາະຜູ້ດູແລ",
   "admin.note": "ຜູ້ດູແລສາມາດເຮັດທັງໝົດນີ້ໄດ້ສະເໝີ. ການປ່ຽນແປງຈະສະແດງໃນກຸ່ມສຳລັບທຸກຄົນ.",
   "admin.tags": "ຕັ້ງແທັກສະມາຊິກ",
-  "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
+  "admin.viral": "ແບ່ງປັນຂໍ້ຄວາມທີ່ສົ່ງຕໍ່ຫຼາຍຄັ້ງ",
+  "admin.viralText": "ຂໍ້ຄວາມລູກໂສ້ ແລະ ຂ່າວລືມັກມາໃນຮູບແບບ “ສົ່ງຕໍ່ຫຼາຍຄັ້ງ”. ເມື່ອເລືອກສະເພາະຜູ້ດູແລ, ສະມາຊິກຄົນອື່ນຈະສົ່ງຕໍ່ຂໍ້ຄວາມເຫຼົ່ານີ້ເຂົ້າກຸ່ມນີ້ບໍ່ໄດ້.",
   "admin.tagsText": "ທຸກຄົນ: ສະມາຊິກແຕ່ລະຄົນຕັ້ງແທັກຂອງຕົນເອງ, ແລະ ຜູ້ດູແລຕັ້ງແທັກໃຫ້ໃຜກໍໄດ້. ສະເພາະຜູ້ດູແລ: ມີແຕ່ຜູ້ດູແລທີ່ຕັ້ງແທັກໄດ້.",
   "tags.yours": "ແທັກສະມາຊິກຂອງທ່ານ",
   "tags.addHint": "ປ້າຍສັ້ນໆຂ້າງຊື່ຂອງທ່ານໃນກຸ່ມນີ້, ເຊັ່ນ “ຜູ້ເກັບເງິນ”",

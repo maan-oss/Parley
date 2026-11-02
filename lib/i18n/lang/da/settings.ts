@@ -416,6 +416,10 @@ export const da: Translation<typeof en> = {
   "chats.voiceTranscriptsOn": "Talebeskeder får en skriftlig version, sendt sammen med dem.",
   "chats.voiceTranscriptsOff": "Talebeskeder sendes uden en skriftlig version.",
   "chats.voiceTranscriptsNote": "Chrome og Edge sender lyden til deres taletjeneste. Andre browsere sender ingen tekst.",
+  "chats.voiceTranscriptsNoteLocal": "Dine talebeskeder transskriberes på denne enhed. Optagelsen forlader den ikke.",
+  "chats.voiceTranscriptsNoteSoon": "Denne browser kan transskribere {language} på denne enhed, så snart den har downloadet det. Det begynder med din næste talebesked. Indtil da hører browserens taletjeneste hver optagelse: Chrome sender den til Google og Edge til Microsoft.",
+  "chats.voiceTranscriptsNoteService": "For at transskribere en talebesked hører denne browsers taletjeneste optagelsen: Chrome sender den til Google og Edge til Microsoft.",
+  "chats.voiceTranscriptsNoteNone": "Denne browser kan ikke transskribere talebeskeder, så de sendes uden tekst.",
   "chats.linkPreviewsNote": "Parleys server henter hvert link én gang for at lave kortet.",
   "chats.history": "Historik",
   "chats.clearAll": "Ryd alle chats",
@@ -644,6 +648,30 @@ export const da: Translation<typeof en> = {
   "autoDownload.documentsSub": "Gemmes på denne enhed, så de åbner med det samme",
   "autoDownload.note": "Dine egne medier vises altid. Computere tæller altid som wifi.",
   "autoDownload.sheetNote": "Det, der er markeret, hentes automatisk på dette netværk. Alt andet venter på et tryk.",
+  "autoDownload.roaming": "Ved roaming",
+  "autoDownload.roamingNote": "Det, der er markeret, hentes automatisk, mens din telefon er i roaming. Alt andet venter på et tryk.",
+  "autoDownload.roamingUnknown": "Det, der er markeret, hentes automatisk, mens din telefon er i roaming. Denne enhed kan ikke se, hvornår den er i roaming, så ved mobildata følger den listen for mobildata. Android-appen kan se det.",
+  "autoDownload.strangers": "Fra folk, der ikke er dine kontakter",
+  "autoDownload.strangersOn": "Kun når du trykker",
+  "autoDownload.strangersOff": "Som listerne ovenfor siger",
+  "autoDownload.strangersSwitch": "Kun når du trykker, fra folk, der ikke er dine kontakter",
+  "cleanup.title": "Fjern gamle medier fra denne enhed",
+  "cleanup.off": "Fra",
+  "cleanup.30d": "Efter 30 dage",
+  "cleanup.90d": "Efter 90 dage",
+  "cleanup.1y": "Efter 1 år",
+  "cleanup.offSub": "Medier bliver på denne enhed, til du sletter dem",
+  "cleanup.30dSub": "Til en telefon med lidt plads",
+  "cleanup.90dSub": "Beholder cirka de seneste tre måneder",
+  "cleanup.1ySub": "Beholder cirka det seneste år",
+  "cleanup.note": "Medier, som denne enhed har gemt længere, fjernes, når Parley åbner, og én gang om dagen. Stjernemarkerede beskeder, dine gemte filer og fotos fra chattemaer beholder deres. Kun kopien på denne enhed fjernes: Beskeden bliver, og dens medier hentes igen, når du åbner den.",
+  "cleanup.pending": "Kører, når Parley åbner, og derefter én gang om dagen.",
+  "cleanup.last_one": "Sidste kørsel {when}: {count} fil fjernet, {size} frigjort.",
+  "cleanup.last_other": "Sidste kørsel {when}: {count} filer fjernet, {size} frigjort.",
+  "cleanup.lastNone": "Sidste kørsel {when}: Intet var gammelt nok til at blive fjernet.",
+  "cleanup.done_one": "{count} gammel fil fjernet fra denne enhed, {size} frigjort",
+  "cleanup.done_other": "{count} gamle filer fjernet fra denne enhed, {size} frigjort",
+  "cleanup.doneNone": "Intet på denne enhed er gammelt nok til at blive fjernet endnu",
   "quality.title": "Uploadkvalitet for medier",
   "quality.row": "Fotos og videoer",
   "quality.standard": "Standardkvalitet",
@@ -688,6 +716,40 @@ export const da: Translation<typeof en> = {
   "manage.chatEmpty": "Intet fra denne chat er på denne enhed",
   "manage.back": "Tilbage til Administrer lagerplads",
   "manage.file": "Fil",
+  "manage.legendPhotos": "Fotos",
+  "manage.legendVideos": "Videoer",
+  "manage.legendAudio": "Lyd",
+  "manage.legendDocuments": "Dokumenter",
+  "manage.legendOtherMedia": "Andre medier",
+  "manage.kindValue": "{kind} {size}", // en
+  "manage.barKinds": "Lagerplads, som denne browser giver Parley. Medier: {kinds}. Andre data: {other}. Ledig: {free}.",
+  "manage.biggest": "Største filer",
+  "manage.biggestSub": "Alt på denne enhed, de største først, med chat og dato",
+  "manage.rowLabel": "{name}, {place}, {date}, {size}", // en
+  "manage.showMore_one": "Vis {count} mere",
+  "manage.showMore_other": "Vis {count} flere",
+  "manage.dupes": "Dubletter",
+  "manage.dupesChecking": "Leder efter kopier…",
+  "manage.dupesCheckingCount_one": "Sammenligner {count} fil…",
+  "manage.dupesCheckingCount_other": "Sammenligner {count} filer…",
+  "manage.dupesNone": "Ingen fundet",
+  "manage.dupesFound_one": "{count} ekstra kopi · {size} kan frigøres",
+  "manage.dupesFound_other": "{count} ekstra kopier · {size} kan frigøres",
+  "manage.dupesFree": "{size} kan frigøres",
+  "manage.dupesSub_one": "{count} ekstra kopi af en fil, der er gemt her",
+  "manage.dupesSub_other": "{count} ekstra kopier af filer, der er gemt her",
+  "manage.dupesAll": "Behold én af hver",
+  "manage.dupesAllBody": "Én kopi af hver fil bliver på denne enhed. De andre fjernes: Deres beskeder bliver, og de hentes igen, når du åbner dem.",
+  "manage.copies_one": "{count} kopi · {size}",
+  "manage.copies_other": "{count} kopier · {size} hver",
+  "manage.frees": "Frigør {size}",
+  "manage.keep": "Behold",
+  "manage.keepWhich": "Hvilken kopi skal beholdes",
+  "manage.keepThis": "Behold denne kopi: {name}, {place}, {date}",
+  "manage.keepOne": "Behold én, slet resten",
+  "manage.dupesEmptyTitle": "Ingen dubletter på denne enhed",
+  "manage.dupesEmptyText": "Når den samme fil er gemt her to gange, fordi den er sendt i to chats eller sendt igen, vises den her.",
+  "manage.dupesNote": "Kopier findes ud fra indholdet, ikke navnene, og kun blandt filer, der helt og holdent ligger på denne enhed. De kopier, du sletter, bliver i deres chats og hentes igen, når du åbner dem.",
   "section.payments": "Betalinger",
   "home.paymentsSub": "Dit UPI-ID til betalingsanmodninger",
   "payments.yourId": "Dit UPI-ID",
@@ -742,17 +804,21 @@ export const da: Translation<typeof en> = {
   "security.notify": "Sikkerhedsnotifikationer",
   "appearance.themeAuto": "Automatisk",
   "appearance.themeNote": "Automatisk følger din telefons lyse eller mørke indstilling.",
-  "appearance.schedule": "On a schedule", // en
-  "appearance.scheduleSub": "Dark from {from} to {to}", // en
-  "appearance.scheduleOff": "Follows your phone", // en
-  "appearance.darkHours": "Dark between", // en
-  "appearance.darkFrom": "From", // en
+  "appearance.schedule": "Efter tidsplan",
+  "appearance.scheduleSub": "Mørk fra {from} til {to}",
+  "appearance.scheduleOff": "Følger din telefon",
+  "appearance.darkHours": "Mørk mellem",
+  "appearance.darkFrom": "Fra",
   "appearance.darkTo": "To", // en
-  "appearance.black": "Pure black", // en
-  "appearance.blackSub": "True black at night, easier on OLED screens", // en
+  "appearance.black": "Ren sort",
+  "appearance.blackSub": "Ægte sort om natten, skånsomt for OLED-skærme",
   "security.notifyOn": "Få en notifikation på dine andre enheder, når din konto logger ind et nyt sted.",
   "security.alertTitle": "Ny login på din konto",
   "security.alertBody": "{device}. Hvis det ikke var dig, så log den ud under Indstillinger → Tilknyttede enheder.",
+  "security.directoryTitle": "En nøgle, du ikke kender, er opført for din konto",
+  "security.directoryBody": "Parleys nøgleregister opfører en nøgle for din konto, som ikke hører til en af dine enheder. Tjek Indstillinger → Tilknyttede enheder, og log ud på dem, du ikke genkender.",
+  "security.directoryCheckTitle": "Din kontos nøgler kunne ikke bekræftes",
+  "security.directoryCheckBody": "Parleys nøgleregister viste denne enhed noget, der ikke stemmer. Sammenlign sikkerhedsnumre personligt, før du deler noget privat.",
   "strict.group": "Streng tilstand",
   "strict.title": "Streng tilstand",
   "strict.sub": "The tightest privacy and security, in one switch",
@@ -770,381 +836,315 @@ export const da: Translation<typeof en> = {
   "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address",
   "strict.lineLinks": "No link previews, so no page is opened for a link",
   "strict.lineAlerts": "Sikkerhedsnotifikationer forbliver slået til",
+  "strict.lineMedia": "Medier fra fremmede venter, til du trykker på dem",
   "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
   "strict.turnOn": "Slå til",
   "strict.turnedOn": "Streng tilstand er slået til",
   "strict.turnedOff": "Streng tilstand er slået fra. Dine indstillinger er tilbage, som de var.",
-  "security.directoryTitle": "A key you don’t know is listed for your account", // en
-  "security.directoryBody": "Parley’s key directory lists a key for your account that isn’t one of your devices. Check Settings → Linked devices and sign out any you don’t recognise.", // en
-  "security.directoryCheckTitle": "Your account’s keys couldn’t be confirmed", // en
-  "security.directoryCheckBody": "Parley’s key directory showed this device something that doesn’t add up. Compare safety numbers in person before you share anything private.", // en
-  "section.family": "Family", // en
-  "home.familySub": "Supervise a teen’s account, or join a family", // en
-  "home.familySupervising": "Supervising {name}", // en
-  "home.familySupervisingMany_one": "Supervising {count} account", // en
-  "home.familySupervisingMany_other": "Supervising {count} accounts", // en
-  "home.familySupervisedBy": "Supervised by {name}", // en
-  "home.familyWaiting": "Waiting for {name} to confirm", // en
-  "family.alertTitle": "Family", // en
-  "family.intro.title": "Family supervision", // en
-  "family.intro.text": "A parent or carer can choose who reaches a teen on Parley. Messages stay end-to-end encrypted: nobody in the family can read them, and neither can Parley.", // en
-  "family.start.group": "Get started", // en
-  "family.start.supervise": "Supervise a teen’s account", // en
-  "family.start.superviseSub": "Show a code for your teen to enter on their phone", // en
-  "family.start.join": "Join a family", // en
-  "family.start.joinSub": "Enter the code from your parent or carer", // en
-  "family.sees.title": "What a parent sees", // en
-  "family.sees.groups": "When the teen joins or leaves a group, and how many people are in it", // en
-  "family.sees.size": "When a group the teen is in reaches 30, 100 or 250 people", // en
-  "family.sees.requests": "When the teen gets a message request, but not who it’s from", // en
-  "family.sees.approve": "Who wants to message the teen or add them to a group, if the parent chose to say yes or no to those", // en
-  "family.never.title": "What a parent never sees", // en
-  "family.never.messages": "Messages, photos, voice notes, calls or status updates", // en
-  "family.never.who": "Who the teen talks to", // en
-  "family.never.groups": "Group names, or who is in them", // en
-  "family.never.note": "Parley can’t read messages either: they’re end-to-end encrypted. Every alert the parent gets also shows to the teen, in their chat with each other.", // en
-  "family.code.title": "Supervise a teen’s account", // en
-  "family.code.making": "Making a code…", // en
-  "family.code.label": "Family code {digits}", // en
-  "family.code.qr": "QR code for joining {name}’s family", // en
-  "family.code.orType": "Or type this code on their phone", // en
-  "family.code.until": "Works until {time}", // en
-  "family.code.step1": "On your teen’s phone, open Parley and go to Settings → Family.", // en
-  "family.code.step2": "Tap Join a family, then scan this code or type the six digits.", // en
-  "family.code.step3": "They see your name and exactly what you can see, and say yes. Then you confirm here.", // en
-  "family.code.expiredTitle": "This code has run out", // en
-  "family.code.expiredText": "Codes work for 15 minutes. Make a new one when your teen is ready.", // en
-  "family.code.new": "New code", // en
-  "family.code.failed": "Couldn’t make a code", // en
-  "family.confirm.title": "{name} entered your code", // en
-  "family.confirm.text": "Confirm only if this is your teen’s account. Next you choose who can reach them.", // en
-  "family.confirm.yes": "Confirm", // en
-  "family.confirm.no": "Not my teen", // en
-  "family.confirm.done": "You now supervise {name}’s account", // en
-  "family.confirm.declined": "Done. {name} isn’t linked to you.", // en
-  "family.join.title": "Join a family", // en
-  "family.join.enter": "Enter the six-digit code from your parent or carer.", // en
-  "family.join.codeLabel": "Family code", // en
-  "family.join.continue": "Continue", // en
-  "family.join.scan": "Scan their code", // en
-  "family.join.type": "Type the code instead", // en
-  "family.join.pointCamera": "Point your camera at the code on their phone", // en
-  "family.join.who": "{name} will supervise your account", // en
-  "family.join.can": "{name} will be able to", // en
-  "family.join.canRules": "Choose who can message you and who can add you to groups", // en
-  "family.join.canApps": "Turn channels and Meet people on or off, and set quiet hours", // en
-  "family.join.canAlerts": "Get the alerts below. You’ll see each one too.", // en
-  "family.join.cant": "{name} won’t be able to read your messages or see who you talk to.", // en
-  "family.join.leave": "You can ask to end it at any time. It ends 7 days later, or sooner if {name} agrees.", // en
-  "family.join.yes": "Join", // en
-  "family.join.joining": "Joining…", // en
-  "family.join.sent": "Now {name} confirms on their phone", // en
-  "family.join.back": "Use another code", // en
-  "family.pending.title": "Waiting for {name}", // en
-  "family.pending.text": "{name} confirms on their phone. Nothing changes until they do.", // en
-  "family.pending.cancel": "Cancel", // en
-  "family.pending.cancelled": "Cancelled. You’re not in a family.", // en
-  "family.teen.title": "Your account is supervised by {name}", // en
-  "family.teen.since": "Since {date}", // en
-  "family.teen.setTitle": "What {name} has set", // en
-  "family.teen.messages": "Who can message you", // en
-  "family.teen.groups": "Who can add you to groups", // en
-  "family.teen.channels": "Channels", // en
-  "family.teen.meet": "Meet people", // en
-  "family.teen.profile": "Who sees your status, photo, about and last seen", // en
-  "family.teen.quiet": "Quiet hours", // en
-  "family.teen.media": "Media from people who aren’t your contacts", // en
-  "family.teen.mediaValue": "Waits for you to tap it", // en
-  "family.teen.lockedNote": "These stay as {name} set them while you’re supervised. Ask them if you’d like one changed.", // en
-  "family.teen.messagesContacts": "Your contacts", // en
-  "family.teen.messagesApprove": "Your contacts, and people {name} says yes to", // en
-  "family.teen.groupsContacts": "Your contacts", // en
-  "family.teen.groupsApprove": "Only with {name}’s yes", // en
-  "family.teen.groupsNobody": "Nobody. Invite links still work.", // en
-  "family.teen.profileContacts": "Your contacts", // en
-  "family.teen.profileNobody": "Nobody", // en
-  "family.teen.sees.title": "What {name} sees", // en
-  "family.teen.sees.groups": "When you join or leave a group, and how many people are in it", // en
-  "family.teen.sees.size": "When a group you’re in reaches 30, 100 or 250 people", // en
-  "family.teen.sees.requests": "When you get a message request, but not who it’s from", // en
-  "family.teen.sees.approve": "Who wants to message you or add you to a group, so they can say yes or no", // en
-  "family.teen.never.title": "What {name} never sees", // en
-  "family.teen.never.messages": "Your messages, photos, voice notes, calls or status updates", // en
-  "family.teen.never.who": "Who you talk to", // en
-  "family.teen.never.groups": "Group names, or who is in them", // en
-  "family.teen.never.note": "Parley can’t read your messages either. Every alert {name} gets also shows to you, in your chat with them.", // en
-  "family.teen.askEnd": "Ask to end supervision", // en
-  "family.teen.askEndSub": "{name} is told. It ends after 7 days, or sooner if they agree.", // en
-  "family.teen.askEndTitle": "Ask to end supervision?", // en
-  "family.teen.askEndBody": "{name} will be told. Supervision ends on {date}, or sooner if they agree. You can change your mind until then.", // en
-  "family.teen.askEndAction": "Ask to end", // en
-  "family.teen.asked": "{name} was told", // en
-  "family.teen.ending": "Supervision ends on {date}", // en
-  "family.teen.endingSub": "Or sooner, if {name} agrees.", // en
-  "family.teen.keep": "Keep supervision", // en
-  "family.teen.kept": "Supervision stays on. {name} was told.", // en
+  "section.family": "Familie",
+  "home.familySub": "Før tilsyn med en teenagers konto, eller bliv en del af en familie",
+  "home.familySupervising": "Fører tilsyn med {name}",
+  "home.familySupervisingMany_one": "Fører tilsyn med {count} konto",
+  "home.familySupervisingMany_other": "Fører tilsyn med {count} konti",
+  "home.familySupervisedBy": "Under tilsyn af {name}",
+  "home.familyWaiting": "Venter på, at {name} bekræfter",
+  "family.alertTitle": "Familie",
+  "family.intro.title": "Familietilsyn",
+  "family.intro.text": "En forælder eller værge kan bestemme, hvem der kan kontakte en teenager på Parley. Beskeder forbliver end-to-end-krypterede: Ingen i familien kan læse dem, og det kan Parley heller ikke.",
+  "family.start.group": "Kom i gang",
+  "family.start.supervise": "Før tilsyn med en teenagers konto",
+  "family.start.superviseSub": "Vis en kode, som din teenager indtaster på sin telefon",
+  "family.start.join": "Bliv en del af en familie",
+  "family.start.joinSub": "Indtast koden fra din forælder eller værge",
+  "family.sees.title": "Hvad en forælder ser",
+  "family.sees.groups": "Når teenageren kommer med i en gruppe eller forlader den, og hvor mange der er i den",
+  "family.sees.size": "Når en gruppe, teenageren er med i, når 30, 100 eller 250 personer",
+  "family.sees.requests": "Når teenageren får en beskedanmodning, men ikke fra hvem",
+  "family.sees.approve": "Hvem der vil skrive til teenageren eller tilføje vedkommende til en gruppe, hvis forælderen har valgt at sige ja eller nej til det",
+  "family.never.title": "Hvad en forælder aldrig ser",
+  "family.never.messages": "Beskeder, fotos, talebeskeder, opkald eller statusopdateringer",
+  "family.never.who": "Hvem teenageren taler med",
+  "family.never.groups": "Gruppenavne, eller hvem der er i dem",
+  "family.never.note": "Parley kan heller ikke læse beskeder: De er end-to-end-krypterede. Hver notifikation, forælderen får, vises også for teenageren i deres fælles chat.",
+  "family.code.title": "Før tilsyn med en teenagers konto",
+  "family.code.making": "Opretter en kode…",
+  "family.code.label": "Familiekode {digits}",
+  "family.code.qr": "QR-kode til at blive en del af {name}s familie",
+  "family.code.orType": "Eller indtast denne kode på teenagerens telefon",
+  "family.code.until": "Gælder til {time}",
+  "family.code.step1": "Åbn Parley på din teenagers telefon, og gå til Indstillinger → Familie.",
+  "family.code.step2": "Tryk på Bliv en del af en familie, og scan derefter denne kode, eller indtast de seks cifre.",
+  "family.code.step3": "Din teenager ser dit navn og præcis, hvad du kan se, og siger ja. Derefter bekræfter du her.",
+  "family.code.expiredTitle": "Denne kode er udløbet",
+  "family.code.expiredText": "Koder gælder i 15 minutter. Opret en ny, når din teenager er klar.",
+  "family.code.new": "Ny kode",
+  "family.code.failed": "Koden kunne ikke oprettes",
+  "family.confirm.title": "{name} indtastede din kode",
+  "family.confirm.text": "Bekræft kun, hvis dette er din teenagers konto. Derefter vælger du, hvem der kan kontakte vedkommende.",
+  "family.confirm.yes": "Bekræft",
+  "family.confirm.no": "Ikke min teenager",
+  "family.confirm.done": "Du fører nu tilsyn med {name}s konto",
+  "family.confirm.declined": "Færdig. {name} er ikke knyttet til dig.",
+  "family.join.title": "Bliv en del af en familie",
+  "family.join.enter": "Indtast den sekscifrede kode fra din forælder eller værge.",
+  "family.join.codeLabel": "Familiekode",
+  "family.join.continue": "Fortsæt",
+  "family.join.scan": "Scan koden",
+  "family.join.type": "Indtast koden i stedet",
+  "family.join.pointCamera": "Ret dit kamera mod koden på den anden telefon",
+  "family.join.who": "{name} vil føre tilsyn med din konto",
+  "family.join.can": "{name} kan",
+  "family.join.canRules": "Vælge, hvem der kan skrive til dig, og hvem der kan tilføje dig til grupper",
+  "family.join.canApps": "Slå kanaler og Mød mennesker til eller fra og indstille stille timer",
+  "family.join.canAlerts": "Få notifikationerne nedenfor. Du ser også hver enkelt selv.",
+  "family.join.cant": "{name} kan ikke læse dine beskeder eller se, hvem du taler med.",
+  "family.join.leave": "Du kan når som helst bede om at afslutte tilsynet. Det slutter 7 dage senere, eller før, hvis {name} er enig.",
+  "family.join.yes": "Tilslut",
+  "family.join.joining": "Tilslutter…",
+  "family.join.sent": "Nu bekræfter {name} på sin telefon",
+  "family.join.back": "Brug en anden kode",
+  "family.pending.title": "Venter på {name}",
+  "family.pending.text": "{name} bekræfter på sin telefon. Intet ændres, før det sker.",
+  "family.pending.cancel": "Annuller",
+  "family.pending.cancelled": "Annulleret. Du er ikke med i en familie.",
+  "family.teen.title": "Din konto er under tilsyn af {name}",
+  "family.teen.since": "Siden {date}",
+  "family.teen.setTitle": "Hvad {name} har indstillet",
+  "family.teen.messages": "Hvem der kan skrive til dig",
+  "family.teen.groups": "Hvem der kan tilføje dig til grupper",
+  "family.teen.channels": "Kanaler",
+  "family.teen.meet": "Mød mennesker",
+  "family.teen.profile": "Hvem der ser din status, dit foto, din info og sidst set",
+  "family.teen.quiet": "Stille timer",
+  "family.teen.media": "Medier fra folk, der ikke er dine kontakter",
+  "family.teen.mediaValue": "Venter på, at du trykker på dem",
+  "family.teen.lockedNote": "Disse forbliver, som {name} har indstillet dem, mens du er under tilsyn. Spørg, hvis du vil have en ændret.",
+  "family.teen.messagesContacts": "Dine kontakter",
+  "family.teen.messagesApprove": "Dine kontakter og folk, som {name} siger ja til",
+  "family.teen.groupsContacts": "Dine kontakter",
+  "family.teen.groupsApprove": "Kun med et ja fra {name}",
+  "family.teen.groupsNobody": "Ingen. Invitationslinks virker stadig.",
+  "family.teen.profileContacts": "Dine kontakter",
+  "family.teen.profileNobody": "Ingen",
+  "family.teen.sees.title": "Hvad {name} ser",
+  "family.teen.sees.groups": "Når du kommer med i en gruppe eller forlader den, og hvor mange der er i den",
+  "family.teen.sees.size": "Når en gruppe, du er med i, når 30, 100 eller 250 personer",
+  "family.teen.sees.requests": "Når du får en beskedanmodning, men ikke fra hvem",
+  "family.teen.sees.approve": "Hvem der vil skrive til dig eller tilføje dig til en gruppe, så der kan siges ja eller nej",
+  "family.teen.never.title": "Hvad {name} aldrig ser",
+  "family.teen.never.messages": "Dine beskeder, fotos, talebeskeder, opkald eller statusopdateringer",
+  "family.teen.never.who": "Hvem du taler med",
+  "family.teen.never.groups": "Gruppenavne, eller hvem der er i dem",
+  "family.teen.never.note": "Parley kan heller ikke læse dine beskeder. Hver notifikation, {name} får, vises også for dig i jeres fælles chat.",
+  "family.teen.askEnd": "Bed om at afslutte tilsynet",
+  "family.teen.askEndSub": "{name} får besked. Det slutter efter 7 dage, eller før, hvis der er enighed om det.",
+  "family.teen.askEndTitle": "Bed om at afslutte tilsynet?",
+  "family.teen.askEndBody": "{name} får besked. Tilsynet slutter den {date}, eller før, hvis der er enighed om det. Indtil da kan du ombestemme dig.",
+  "family.teen.askEndAction": "Send anmodning",
+  "family.teen.asked": "{name} fik besked",
+  "family.teen.ending": "Tilsynet slutter den {date}",
+  "family.teen.endingSub": "Eller før, hvis {name} er enig.",
+  "family.teen.keep": "Behold tilsynet",
+  "family.teen.kept": "Tilsynet fortsætter. {name} fik besked.",
   "family.on": "On", // en
-  "family.off": "Off", // en
-  "family.quiet.span": "{from} to {to}", // en
-  "family.setBy": "Set by {name}", // en
-  "family.held": "{name} set this in Family. Ask them if you’d like it changed.", // en
-  "family.quietRow": "Quiet hours", // en
-  "family.quietRowSub": "{span}, set by {name}. Only {name}’s calls ring then.", // en
-  "family.parent.pick": "Whose account", // en
-  "family.parent.since": "Supervised since {date}", // en
-  "family.parent.reach": "Who can reach {name}", // en
-  "family.parent.messages": "Who can message {name}", // en
-  "family.parent.groups": "Who can add {name} to groups", // en
-  "family.parent.messagesContacts": "Contacts only", // en
-  "family.parent.messagesContactsSub": "People {name} doesn’t know can’t start a chat", // en
-  "family.parent.messagesApprove": "Contacts, and people you say yes to", // en
-  "family.parent.messagesApproveSub": "Someone new waits for your yes before {name} sees anything from them", // en
-  "family.parent.groupsContacts": "Contacts only", // en
-  "family.parent.groupsContactsSub": "Only people {name} knows can add them", // en
-  "family.parent.groupsApprove": "Ask me first", // en
-  "family.parent.groupsApproveSub": "Each time someone adds {name} to a group, you say yes or no", // en
-  "family.parent.groupsNobody": "Nobody", // en
-  "family.parent.groupsNobodySub": "{name} can still join with an invite link someone sends them", // en
-  "family.parent.use": "What {name} can use", // en
-  "family.parent.channels": "Channels", // en
-  "family.parent.channelsSub": "Following public channels", // en
-  "family.parent.meet": "Meet people", // en
-  "family.parent.meetSub": "Finding, and being found by, people they don’t know", // en
-  "family.parent.profile": "Who sees their status, photo, about and last seen", // en
-  "family.parent.profileContacts": "Contacts only", // en
-  "family.parent.profileContactsSub": "Anyone else sees only their name", // en
-  "family.parent.profileNobody": "Nobody", // en
-  "family.parent.profileNobodySub": "No one sees their status, photo, about or last seen", // en
-  "family.parent.profileGroup": "Profile", // en
-  "family.parent.quiet": "Quiet hours", // en
-  "family.parent.quietSub": "No alerts on {name}’s phone between these times. Your calls still ring.", // en
-  "family.parent.quietFrom": "From", // en
+  "family.off": "Fra",
+  "family.quiet.span": "{from} til {to}",
+  "family.setBy": "Indstillet af {name}",
+  "family.held": "{name} indstillede dette under Familie. Spørg, hvis du vil have det ændret.",
+  "family.quietRow": "Stille timer",
+  "family.quietRowSub": "{span}, indstillet af {name}. Kun opkald fra {name} ringer da.",
+  "family.parent.pick": "Hvilken konto",
+  "family.parent.since": "Under tilsyn siden {date}",
+  "family.parent.reach": "Hvem der kan kontakte {name}",
+  "family.parent.messages": "Hvem der kan skrive til {name}",
+  "family.parent.groups": "Hvem der kan tilføje {name} til grupper",
+  "family.parent.messagesContacts": "Kun kontakter",
+  "family.parent.messagesContactsSub": "Folk, som {name} ikke kender, kan ikke starte en chat",
+  "family.parent.messagesApprove": "Kontakter og folk, du siger ja til",
+  "family.parent.messagesApproveSub": "En ny person venter på dit ja, før {name} ser noget fra vedkommende",
+  "family.parent.groupsContacts": "Kun kontakter",
+  "family.parent.groupsContactsSub": "Kun folk, som {name} kender, kan tilføje",
+  "family.parent.groupsApprove": "Spørg mig først",
+  "family.parent.groupsApproveSub": "Hver gang nogen tilføjer {name} til en gruppe, siger du ja eller nej",
+  "family.parent.groupsNobody": "Ingen",
+  "family.parent.groupsNobodySub": "{name} kan stadig komme med via et invitationslink, som nogen sender",
+  "family.parent.use": "Hvad {name} kan bruge",
+  "family.parent.channels": "Kanaler",
+  "family.parent.channelsSub": "Følge offentlige kanaler",
+  "family.parent.meet": "Mød mennesker",
+  "family.parent.meetSub": "Finde folk, de ikke kender, og blive fundet af dem",
+  "family.parent.profile": "Hvem der ser status, foto, info og sidst set",
+  "family.parent.profileContacts": "Kun kontakter",
+  "family.parent.profileContactsSub": "Alle andre ser kun navnet",
+  "family.parent.profileNobody": "Ingen",
+  "family.parent.profileNobodySub": "Ingen ser status, foto, info eller sidst set",
+  "family.parent.profileGroup": "Profil",
+  "family.parent.quiet": "Stille timer",
+  "family.parent.quietSub": "Ingen notifikationer på {name}s telefon mellem disse tidspunkter. Dine opkald ringer stadig.",
+  "family.parent.quietFrom": "Fra",
   "family.parent.quietTo": "To", // en
-  "family.parent.quietNote": "On {name}’s own clock, wherever they are.", // en
-  "family.parent.media": "Media from people they don’t know", // en
-  "family.parent.mediaSub": "Photos, videos and files from people who aren’t {name}’s contacts wait for a tap. Always on.", // en
-  "family.parent.waiting": "Waiting for you", // en
-  "family.parent.askMessage": "Wants to message {name}", // en
-  "family.parent.askGroup_one": "Wants to add {name} to a group of {count} person", // en
-  "family.parent.askGroup_other": "Wants to add {name} to a group of {count} people", // en
-  "family.parent.askNote": "You see who is asking, so you can decide. You never see what they wrote.", // en
-  "family.parent.allow": "Say yes", // en
-  "family.parent.decline": "Say no", // en
-  "family.parent.allowLabel": "Say yes to {name}", // en
-  "family.parent.declineLabel": "Say no to {name}", // en
-  "family.parent.allowedMessage": "Done. {name} sees it in their message requests.", // en
-  "family.parent.allowedGroup": "Done. {name} is in the group now.", // en
-  "family.parent.declined": "Done. {name} won’t see it.", // en
-  "family.parent.endAsked": "{name} asked to end supervision", // en
-  "family.parent.endAskedSub": "It ends on {date}. You can agree and end it now.", // en
-  "family.parent.agree": "End it now", // en
-  "family.parent.end": "Stop supervising", // en
-  "family.parent.endTitle": "Stop supervising {name}?", // en
-  "family.parent.endBody": "Their settings stay as they are now, and become theirs to change. You’ll both be told.", // en
-  "family.parent.endAction": "Stop supervising", // en
-  "family.parent.ended": "You no longer supervise {name}’s account", // en
-  "family.parent.another": "Supervise another account", // en
-  "family.parent.anotherSub": "Each teen has their own settings", // en
-  "family.channelsOff.title": "Channels are off", // en
-  "family.channelsOff.text": "{name} turned off channels for your account in Family. You can ask them about it.", // en
-  "family.meetOff.title": "Meet people is off", // en
-  "family.meetOff.text": "{name} turned off Meet people for your account, so people you don’t know can’t find you here.", // en
-  "chats.voiceTranscriptsNoteLocal": "Your voice messages are written down on this device. The recording doesn’t leave it.", // en
-  "chats.voiceTranscriptsNoteSoon": "This browser can write {language} down on this device once it has downloaded it, which starts with your next voice message. Until then, its speech service hears each recording: Chrome sends it to Google, and Edge to Microsoft.", // en
-  "chats.voiceTranscriptsNoteService": "To write a voice message down, this browser’s speech service hears the recording: Chrome sends it to Google, and Edge to Microsoft.", // en
-  "chats.voiceTranscriptsNoteNone": "This browser can’t write voice messages down, so they’re sent without words.", // en
-  "section.business": "Business tools", // en
-  "home.businessSub": "Profile, hours, catalogue, labels", // en
-  "home.businessOn": "On · {category}", // en
-  "business.introTitle": "Parley for business", // en
-  "business.introBody": "Everything a small shop needs, free: a business profile, opening hours, greeting and away notes, quick replies, labels and a catalogue. No fees per message, no ads, and your chats stay end-to-end encrypted.", // en
-  "business.account": "Business account", // en
-  "business.accountOn": "Customers see your business profile and the Business mark", // en
-  "business.accountOff": "Turn on to use the tools below", // en
-  "business.turnedOn": "Business tools are on", // en
-  "business.turnedOff": "Business tools are off. Your profile is kept for when you turn them back on.", // en
-  "business.cantLoad": "Business tools didn’t load. Check your connection and try again.", // en
-  "business.profileTitle": "Business profile", // en
-  "business.profileNote": "Your business profile is public: anyone on Parley who can see you can read it, as they can your name and photo.", // en
-  "business.category": "Category", // en
-  "business.description": "Description", // en
-  "business.descriptionHint": "What you sell or do, in a line or two", // en
-  "business.address": "Address", // en
-  "business.addressHint": "Where customers can find you", // en
+  "family.parent.quietNote": "Efter {name}s eget ur, uanset hvor vedkommende er.",
+  "family.parent.media": "Medier fra folk, de ikke kender",
+  "family.parent.mediaSub": "Fotos, videoer og filer fra folk, der ikke er {name}s kontakter, venter på et tryk. Altid slået til.",
+  "family.parent.waiting": "Venter på dig",
+  "family.parent.askMessage": "Vil skrive til {name}",
+  "family.parent.askGroup_one": "Vil tilføje {name} til en gruppe med {count} person",
+  "family.parent.askGroup_other": "Vil tilføje {name} til en gruppe med {count} personer",
+  "family.parent.askNote": "Du ser, hvem der spørger, så du kan beslutte. Du ser aldrig, hvad de har skrevet.",
+  "family.parent.allow": "Sig ja",
+  "family.parent.decline": "Sig nej",
+  "family.parent.allowLabel": "Sig ja til {name}",
+  "family.parent.declineLabel": "Sig nej til {name}",
+  "family.parent.allowedMessage": "Færdig. {name} ser den under sine beskedanmodninger.",
+  "family.parent.allowedGroup": "Færdig. {name} er nu med i gruppen.",
+  "family.parent.declined": "Færdig. {name} ser den ikke.",
+  "family.parent.endAsked": "{name} bad om at afslutte tilsynet",
+  "family.parent.endAskedSub": "Det slutter den {date}. Du kan give dit samtykke og afslutte det nu.",
+  "family.parent.agree": "Afslut nu",
+  "family.parent.end": "Stop tilsynet",
+  "family.parent.endTitle": "Stop tilsyn med {name}?",
+  "family.parent.endBody": "Indstillingerne forbliver, som de er nu, og kan derefter ændres af personen selv. I får begge besked.",
+  "family.parent.endAction": "Stop tilsynet",
+  "family.parent.ended": "Du fører ikke længere tilsyn med {name}s konto",
+  "family.parent.another": "Før tilsyn med en anden konto",
+  "family.parent.anotherSub": "Hver teenager har sine egne indstillinger",
+  "family.channelsOff.title": "Kanaler er slået fra",
+  "family.channelsOff.text": "{name} har slået kanaler fra for din konto under Familie. Du kan spørge vedkommende om det.",
+  "family.meetOff.title": "Mød mennesker er slået fra",
+  "family.meetOff.text": "{name} har slået Mød mennesker fra for din konto, så folk, du ikke kender, kan ikke finde dig her.",
+  "section.business": "Forretningsværktøjer",
+  "home.businessSub": "Profil, åbningstider, katalog, labels",
+  "home.businessOn": "Til · {category}",
+  "business.introTitle": "Parley til virksomheder",
+  "business.introBody": "Alt, hvad en lille butik har brug for, gratis: en forretningsprofil, åbningstider, hilsner og fraværsbeskeder, hurtige svar, labels og et katalog. Ingen gebyrer pr. besked, ingen reklamer, og dine chats forbliver end-to-end-krypterede.",
+  "business.account": "Businesskonto",
+  "business.accountOn": "Kunder ser din forretningsprofil og Business-mærket",
+  "business.accountOff": "Slå til for at bruge værktøjerne nedenfor",
+  "business.turnedOn": "Forretningsværktøjer er slået til",
+  "business.turnedOff": "Forretningsværktøjer er slået fra. Din profil bevares, til du slår dem til igen.",
+  "business.cantLoad": "Forretningsværktøjerne kunne ikke indlæses. Tjek din forbindelse, og prøv igen.",
+  "business.profileTitle": "Forretningsprofil",
+  "business.profileNote": "Din forretningsprofil er offentlig: Alle på Parley, der kan se dig, kan læse den, ligesom dit navn og dit foto.",
+  "business.category": "Kategori",
+  "business.description": "Beskrivelse",
+  "business.descriptionHint": "Hvad du sælger eller gør, på en linje eller to",
+  "business.address": "Adresse",
+  "business.addressHint": "Hvor kunder kan finde dig",
   "business.website": "Website", // en
   "business.websiteHint": "shop.example.com", // en
-  "business.email": "Email", // en
+  "business.email": "E-mail",
   "business.emailHint": "orders@example.com", // en
-  "business.notSet": "Not set", // en
-  "business.saved": "Saved", // en
-  "business.hoursTitle": "Opening hours", // en
-  "business.hoursRow": "Hours", // en
-  "business.hoursNone": "Not set, so customers never see you as closed", // en
+  "business.notSet": "Ikke angivet",
+  "business.saved": "Gemt",
+  "business.hoursTitle": "Åbningstider",
+  "business.hoursRow": "Åbningstider",
+  "business.hoursNone": "Ikke angivet, så kunder ser dig aldrig som lukket",
   "business.hoursSummary": "{state} · {when}", // en
-  "business.hoursSetHint": "While you’re closed, your away note shows by itself.", // en
-  "business.hoursZone": "Time zone", // en
-  "business.hoursZoneHint": "Your hours are kept in this time zone, so customers anywhere see when you’re open.", // en
-  "business.hoursOpen": "Opens", // en
-  "business.hoursClose": "Closes", // en
-  "business.hoursOpenOn": "Opens on {day}", // en
-  "business.hoursCloseOn": "Closes on {day}", // en
-  "business.hoursAllDay": "Open 24 hours", // en
-  "business.hoursClosed": "Closed", // en
-  "business.hoursDay": "Open on {day}", // en
-  "business.hoursPastMidnight": "Closes after midnight", // en
-  "business.hoursSaved": "Opening hours saved", // en
-  "business.hoursCleared": "Opening hours removed", // en
-  "business.hoursRemove": "Remove opening hours", // en
-  "business.hoursNoneOpen": "Open at least one day, or remove your opening hours.", // en
-  "business.notesTitle": "Messages to customers", // en
-  "business.notesNote": "These show in your customers’ own app. Nothing is sent as a message, so your chats stay end-to-end encrypted.", // en
-  "business.greeting": "Greeting", // en
-  "business.greetingSub": "Shows at the top of a new chat with you", // en
-  "business.greetingPlaceholder": "Hi! Thanks for getting in touch. How can we help?", // en
-  "business.away": "Away note", // en
-  "business.awaySub": "Shows above the message box while you’re closed", // en
-  "business.awayPlaceholder": "We’re closed right now. We’ll reply as soon as we open.", // en
-  "business.awayNow": "Away now", // en
-  "business.awayNowSub": "Show your away note now, whatever your hours say", // en
-  "business.awayNowNeedsNote": "Write an away note first, then turn on Away now.", // en
-  "business.toolsTitle": "Tools", // en
-  "business.quickReplies": "Quick replies", // en
-  "business.quickRepliesSub": "Type / in a chat to use one", // en
+  "business.hoursSetHint": "Når du har lukket, vises din fraværsbesked af sig selv.",
+  "business.hoursZone": "Tidszone",
+  "business.hoursZoneHint": "Dine åbningstider gemmes i denne tidszone, så kunder overalt kan se, hvornår du har åbent.",
+  "business.hoursOpen": "Åbner",
+  "business.hoursClose": "Lukker",
+  "business.hoursOpenOn": "Åbner {day}",
+  "business.hoursCloseOn": "Lukker {day}",
+  "business.hoursAllDay": "Åbent hele døgnet",
+  "business.hoursClosed": "Lukket",
+  "business.hoursDay": "Åbent {day}",
+  "business.hoursPastMidnight": "Lukker efter midnat",
+  "business.hoursSaved": "Åbningstider gemt",
+  "business.hoursCleared": "Åbningstider fjernet",
+  "business.hoursRemove": "Fjern åbningstider",
+  "business.hoursNoneOpen": "Hav åbent mindst én dag, eller fjern dine åbningstider.",
+  "business.notesTitle": "Beskeder til kunder",
+  "business.notesNote": "Disse vises i dine kunders egen app. Intet sendes som besked, så dine chats forbliver end-to-end-krypterede.",
+  "business.greeting": "Hilsen",
+  "business.greetingSub": "Vises øverst i en ny chat med dig",
+  "business.greetingPlaceholder": "Hej! Tak, fordi du skrev. Hvad kan vi hjælpe med?",
+  "business.away": "Fraværsbesked",
+  "business.awaySub": "Vises over beskedfeltet, mens du har lukket",
+  "business.awayPlaceholder": "Vi har lukket lige nu. Vi svarer, så snart vi åbner.",
+  "business.awayNow": "Fraværende nu",
+  "business.awayNowSub": "Vis din fraværsbesked nu, uanset hvad dine åbningstider siger",
+  "business.awayNowNeedsNote": "Skriv først en fraværsbesked, og slå derefter Fraværende nu til.",
+  "business.toolsTitle": "Værktøjer",
+  "business.quickReplies": "Hurtige svar",
+  "business.quickRepliesSub": "Skriv / i en chat for at bruge et",
   "business.labels": "Labels", // en
-  "business.labelsSub": "Sort your chats: New customer, Paid…", // en
-  "business.catalogue": "Catalogue", // en
-  "business.catalogueSub": "Show what you sell, and send it into any chat", // en
-  "business.preview": "See your profile as customers do", // en
-  "business.previewTitle": "Your business profile", // en
-  "business.free": "Free for every business. No fees per message, no paid badges, no ads.", // en
-  "business.category.shop": "Shop", // en
-  "business.category.food": "Food and drink", // en
-  "business.category.grocery": "Grocery", // en
-  "business.category.clothing": "Clothing and shoes", // en
-  "business.category.beauty": "Beauty, salon and spa", // en
-  "business.category.health": "Health and medical", // en
-  "business.category.education": "Education and tuition", // en
-  "business.category.professional": "Professional services", // en
-  "business.category.home": "Home services and repairs", // en
-  "business.category.auto": "Cars and bikes", // en
-  "business.category.travel": "Travel and hotels", // en
-  "business.category.events": "Events and photography", // en
-  "business.category.tech": "Phones, computers and electronics", // en
-  "business.category.other": "Other business", // en
-  "business.quick.title": "Quick replies", // en
-  "business.quick.empty": "No quick replies yet. Save the answers you give most, then type / in any chat to send one.", // en
-  "business.quick.add": "New quick reply", // en
-  "business.quick.edit": "Edit quick reply", // en
-  "business.quick.shortcut": "Shortcut", // en
-  "business.quick.shortcutHint": "Letters and numbers, no spaces", // en
-  "business.quick.text": "Reply", // en
-  "business.quick.delete": "Delete quick reply", // en
-  "business.quick.taken": "Another quick reply already has this shortcut.", // en
-  "business.quick.limit": "You can save up to {max} quick replies.", // en
-  "business.quick.defaultThanks": "Thank you for your order! We’ll let you know as soon as it’s ready.", // en
-  "business.quick.defaultShortcut": "thanks", // en
-  "business.quick.saved": "Quick reply saved", // en
-  "business.quick.deleted": "Quick reply deleted", // en
+  "business.labelsSub": "Sortér dine chats: Ny kunde, Betalt…",
+  "business.catalogue": "Katalog",
+  "business.catalogueSub": "Vis, hvad du sælger, og send det ind i en chat",
+  "business.preview": "Se din profil, som kunder ser den",
+  "business.previewTitle": "Din forretningsprofil",
+  "business.free": "Gratis for alle virksomheder. Ingen gebyrer pr. besked, ingen betalte badges, ingen reklamer.",
+  "business.category.shop": "Butik",
+  "business.category.food": "Mad og drikke",
+  "business.category.grocery": "Dagligvarer",
+  "business.category.clothing": "Tøj og sko",
+  "business.category.beauty": "Skønhed, salon og spa",
+  "business.category.health": "Sundhed og medicin",
+  "business.category.education": "Uddannelse og undervisning",
+  "business.category.professional": "Professionelle tjenester",
+  "business.category.home": "Hjemmeservice og reparationer",
+  "business.category.auto": "Biler og motorcykler",
+  "business.category.travel": "Rejser og hoteller",
+  "business.category.events": "Events og fotografering",
+  "business.category.tech": "Telefoner, computere og elektronik",
+  "business.category.other": "Anden virksomhed",
+  "business.quick.title": "Hurtige svar",
+  "business.quick.empty": "Ingen hurtige svar endnu. Gem de svar, du giver oftest, og skriv så / i en chat for at sende et.",
+  "business.quick.add": "Nyt hurtigt svar",
+  "business.quick.edit": "Rediger hurtigt svar",
+  "business.quick.shortcut": "Genvej",
+  "business.quick.shortcutHint": "Bogstaver og tal, ingen mellemrum",
+  "business.quick.text": "Svar",
+  "business.quick.delete": "Slet hurtigt svar",
+  "business.quick.taken": "Et andet hurtigt svar har allerede denne genvej.",
+  "business.quick.limit": "Du kan gemme op til {max} hurtige svar.",
+  "business.quick.defaultThanks": "Tak for din bestilling! Vi giver dig besked, så snart den er klar.",
+  "business.quick.defaultShortcut": "tak",
+  "business.quick.saved": "Hurtigt svar gemt",
+  "business.quick.deleted": "Hurtigt svar slettet",
   "business.labels.title": "Labels", // en
-  "business.labels.hint": "Put labels on chats from a chat’s menu or its info, then filter by them in Chats.", // en
-  "business.labels.add": "New label", // en
-  "business.labels.edit": "Edit label", // en
-  "business.labels.name": "Label name", // en
-  "business.labels.color": "Colour", // en
-  "business.labels.colorName": "Colour {n}", // en
-  "business.labels.delete": "Delete label", // en
-  "business.labels.deleteTitle": "Delete this label?", // en
-  "business.labels.deleteBody": "It comes off every chat it’s on. The chats stay as they are.", // en
+  "business.labels.hint": "Sæt labels på chats fra en chats menu eller info, og filtrer derefter på dem under Chats.",
+  "business.labels.add": "Ny label",
+  "business.labels.edit": "Rediger label",
+  "business.labels.name": "Labelnavn",
+  "business.labels.color": "Farve",
+  "business.labels.colorName": "Farve {n}",
+  "business.labels.delete": "Slet label",
+  "business.labels.deleteTitle": "Slet denne label?",
+  "business.labels.deleteBody": "Den fjernes fra alle chats, den sidder på. Chatsene forbliver, som de er.",
   "business.labels.chats_one": "{count} chat", // en
   "business.labels.chats_other": "{count} chats", // en
-  "business.labels.limit": "You can have up to {max} labels.", // en
-  "business.labels.empty": "No labels yet.", // en
-  "business.labels.default.newCustomer": "New customer", // en
-  "business.labels.default.newOrder": "New order", // en
-  "business.labels.default.pendingPayment": "Pending payment", // en
-  "business.labels.default.paid": "Paid", // en
-  "business.labels.default.orderComplete": "Order complete", // en
-  "business.items.title": "Catalogue", // en
-  "business.items.empty": "Add what you sell: a photo, a name and a price. Customers see it on your profile, and you can send any item into a chat.", // en
-  "business.items.add": "Add item", // en
-  "business.items.edit": "Edit item", // en
-  "business.items.count": "{count} of {max}", // en
-  "business.items.photos": "Photos", // en
-  "business.items.addPhoto": "Add photo", // en
-  "business.items.removePhoto": "Remove photo", // en
-  "business.items.photosHint": "Up to {max} photos. The first one shows in your catalogue.", // en
-  "business.items.name": "Name", // en
-  "business.items.price": "Price", // en
-  "business.items.priceHint": "Leave empty to show no price", // en
-  "business.items.currency": "Currency", // en
-  "business.items.description": "Description", // en
+  "business.labels.limit": "Du kan have op til {max} labels.",
+  "business.labels.empty": "Ingen labels endnu.",
+  "business.labels.default.newCustomer": "Ny kunde",
+  "business.labels.default.newOrder": "Ny bestilling",
+  "business.labels.default.pendingPayment": "Afventer betaling",
+  "business.labels.default.paid": "Betalt",
+  "business.labels.default.orderComplete": "Bestilling gennemført",
+  "business.items.title": "Katalog",
+  "business.items.empty": "Tilføj det, du sælger: et foto, et navn og en pris. Kunder ser det på din profil, og du kan sende enhver vare ind i en chat.",
+  "business.items.add": "Tilføj vare",
+  "business.items.edit": "Rediger vare",
+  "business.items.count": "{count} af {max}",
+  "business.items.photos": "Fotos",
+  "business.items.addPhoto": "Tilføj foto",
+  "business.items.removePhoto": "Fjern foto",
+  "business.items.photosHint": "Op til {max} fotos. Det første vises i dit katalog.",
+  "business.items.name": "Navn",
+  "business.items.price": "Pris",
+  "business.items.priceHint": "Lad feltet stå tomt for ikke at vise en pris",
+  "business.items.currency": "Valuta",
+  "business.items.description": "Beskrivelse",
   "business.items.link": "Link", // en
-  "business.items.linkHint": "A web page for this item, if it has one", // en
-  "business.items.delete": "Remove from catalogue", // en
-  "business.items.deleteTitle": "Remove this item?", // en
-  "business.items.deleteBody": "It goes from your catalogue. Cards you’ve already sent stay in their chats.", // en
-  "business.items.saved": "Item saved", // en
-  "business.items.removed": "Item removed", // en
-  "business.items.uploading": "Adding photo…", // en
-  "business.items.full": "Your catalogue is full ({max} items). Remove one to add another.", // en
-  "business.items.photoFailed": "That photo couldn’t be added. Try another one.", // en
-  "autoDownload.roaming": "When roaming", // en
-  "autoDownload.roamingNote": "What’s ticked downloads by itself while your phone is roaming. Anything else waits for a tap.", // en
-  "autoDownload.roamingUnknown": "What’s ticked downloads by itself while your phone is roaming. This device can’t tell when it’s roaming, so on mobile data it follows the mobile data list. The Android app can tell.", // en
-  "autoDownload.strangers": "From people who aren’t your contacts", // en
-  "autoDownload.strangersOn": "Only when you tap", // en
-  "autoDownload.strangersOff": "As the lists above say", // en
-  "autoDownload.strangersSwitch": "Only when you tap, from people who aren’t your contacts", // en
-  "cleanup.title": "Remove old media from this device", // en
-  "cleanup.off": "Off", // en
-  "cleanup.30d": "After 30 days", // en
-  "cleanup.90d": "After 90 days", // en
-  "cleanup.1y": "After 1 year", // en
-  "cleanup.offSub": "Media stays on this device until you delete it", // en
-  "cleanup.30dSub": "For a phone that’s short on space", // en
-  "cleanup.90dSub": "Keeps about the last three months", // en
-  "cleanup.1ySub": "Keeps about the last year", // en
-  "cleanup.note": "Media this device has kept for longer goes, when Parley opens and once a day. Starred messages, your saved files and chat theme photos keep theirs. Only the copy on this device goes: the message stays, and its media downloads again when you open it.", // en
-  "cleanup.pending": "Runs when Parley opens, and once a day after that.", // en
-  "cleanup.last_one": "Last run {when}: removed {count} file, freeing {size}.", // en
-  "cleanup.last_other": "Last run {when}: removed {count} files, freeing {size}.", // en
-  "cleanup.lastNone": "Last run {when}: nothing was old enough to remove.", // en
-  "cleanup.done_one": "Removed {count} old file from this device, freeing {size}", // en
-  "cleanup.done_other": "Removed {count} old files from this device, freeing {size}", // en
-  "cleanup.doneNone": "Nothing on this device is old enough to remove yet", // en
-  "manage.legendPhotos": "Photos", // en
-  "manage.legendVideos": "Videos", // en
-  "manage.legendAudio": "Audio", // en
-  "manage.legendDocuments": "Documents", // en
-  "manage.legendOtherMedia": "Other media", // en
-  "manage.kindValue": "{kind} {size}", // en
-  "manage.barKinds": "Storage this browser gives Parley. Media: {kinds}. Other data: {other}. Free: {free}.", // en
-  "manage.biggest": "Biggest files", // en
-  "manage.biggestSub": "Everything on this device, largest first, with its chat and date", // en
-  "manage.rowLabel": "{name}, {place}, {date}, {size}", // en
-  "manage.showMore_one": "Show {count} more", // en
-  "manage.showMore_other": "Show {count} more", // en
-  "manage.dupes": "Duplicates", // en
-  "manage.dupesChecking": "Looking for copies…", // en
-  "manage.dupesCheckingCount_one": "Comparing {count} file…", // en
-  "manage.dupesCheckingCount_other": "Comparing {count} files…", // en
-  "manage.dupesNone": "None found", // en
-  "manage.dupesFound_one": "{count} extra copy · {size} to free", // en
-  "manage.dupesFound_other": "{count} extra copies · {size} to free", // en
-  "manage.dupesFree": "{size} to free", // en
-  "manage.dupesSub_one": "{count} extra copy of a file kept here", // en
-  "manage.dupesSub_other": "{count} extra copies of files kept here", // en
-  "manage.dupesAll": "Keep one of each", // en
-  "manage.dupesAllBody": "One copy of each file stays on this device. The others leave it: their messages stay, and download again when you open them.", // en
-  "manage.copies_one": "{count} copy · {size}", // en
-  "manage.copies_other": "{count} copies · {size} each", // en
-  "manage.frees": "Frees {size}", // en
-  "manage.keep": "Keep", // en
-  "manage.keepWhich": "Which copy to keep", // en
-  "manage.keepThis": "Keep this copy: {name}, {place}, {date}", // en
-  "manage.keepOne": "Keep one, delete the rest", // en
-  "manage.dupesEmptyTitle": "No duplicates on this device", // en
-  "manage.dupesEmptyText": "When the same file is kept here twice, sent in two chats or sent again, it shows here.", // en
-  "manage.dupesNote": "Copies are found by what’s in them, not their names, and only among files that are wholly on this device. The copies you delete stay in their chats and download again when you open them.", // en
-  "strict.lineMedia": "Media from strangers waits until you tap it", // en
+  "business.items.linkHint": "En webside for denne vare, hvis den har en",
+  "business.items.delete": "Fjern fra katalog",
+  "business.items.deleteTitle": "Fjern denne vare?",
+  "business.items.deleteBody": "Den forsvinder fra dit katalog. Kort, du allerede har sendt, bliver i deres chats.",
+  "business.items.saved": "Vare gemt",
+  "business.items.removed": "Vare fjernet",
+  "business.items.uploading": "Tilføjer foto…",
+  "business.items.full": "Dit katalog er fyldt op ({max} varer). Fjern en for at tilføje en anden.",
+  "business.items.photoFailed": "Det foto kunne ikke tilføjes. Prøv et andet.",
 };

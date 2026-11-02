@@ -13,6 +13,13 @@ export const ko: Translation<typeof en> = {
   "memberAdmin": "{name}, 관리자",
   "members_one": "멤버 {count}명",
   "members_other": "멤버 {count}명",
+  "membersSeeAll_one": "See all {count}", // en
+  "membersSeeAll_other": "See all {count}", // en
+  "membersSeeAllHint": "Search by name or username", // en
+  "membersSearch": "Search members", // en
+  "membersNoMatch": "No member matches “{query}”", // en
+  "membersFound_one": "{count} member found", // en
+  "membersFound_other": "{count} members found", // en
   "subtitle.group_one": "그룹 · 멤버 {count}명",
   "subtitle.group_other": "그룹 · 멤버 {count}명",
   "subtitle.channel_one": "채널 · 멤버 {count}명",
@@ -203,6 +210,11 @@ export const ko: Translation<typeof en> = {
   "translate.tipOne": "메시지 하나만 번역하려면 길게 누른 뒤 “번역”을 선택하세요.",
   "translate.tipOriginal": "번역문 아래의 “원문 보기”를 누르면 보낸 그대로의 내용을 볼 수 있어요.",
   "translate.tipPrivacy": "번역은 Parley의 번역 서비스가 처리해요. 결과는 나에게만 보이고, 내가 보낸 메시지는 쓴 그대로 전송돼요.",
+  "translate.tipDevice": "가능하면 이 기기에서 번역하므로 메시지 내용이 기기 밖으로 나가지 않아요. 번역은 나에게만 보이고, 내가 보낸 메시지는 쓴 그대로 전송돼요.",
+  "translate.server": "Parley 서버 사용",
+  "translate.serverOn": "이 기기에서 번역할 수 없을 때는 메시지 내용이 Parley 서버로 전송되며, 서버에는 아무것도 저장되지 않아요.",
+  "translate.serverOff": "이 기기에서만 번역해요. 번역할 수 없는 메시지는 원문 그대로 표시돼요.",
+  "translate.serverAsk": "이 기기에서 메시지를 번역할 수 없는 첫 번째 경우에 Parley가 물어봐요.",
   "privacy.name": "채팅 개인정보 보호",
   "privacy.onShort": "내보내기, 전달, 미디어 저장 금지",
   "privacy.offShort": "내보내기, 전달, 미디어 저장 막기",
@@ -323,6 +335,19 @@ export const ko: Translation<typeof en> = {
   "notify.vibrateLong": "길게",
   "notify.vibrateNone": "이 기기에서는 Parley 진동이 지원되지 않아요. 휴대폰에서는 이 설정이 그대로 적용돼요.",
   "notify.vibrateHint": "Parley가 열려 있을 때 이 채팅의 메시지는 이렇게 진동하고, 휴대폰이 허용하면 알림도 같은 방식으로 진동해요.",
+  "mediaDownload.title": "미디어 자동 다운로드",
+  "mediaDownload.default": "기본값",
+  "mediaDownload.always": "항상",
+  "mediaDownload.never": "안 함",
+  "mediaDownload.defaultSub": "설정에서 네트워크별로 정한 목록을 따라요",
+  "mediaDownload.alwaysSub": "어떤 네트워크에서든 사진, 동영상, 오디오, 문서가 자동으로 로드돼요",
+  "mediaDownload.alwaysGroupSub": "어떤 네트워크에서든 여기 있는 모든 사람(연락처 여부와 관계없이)의 파일이 자동으로 로드돼요",
+  "mediaDownload.neverSub": "모두 직접 누를 때까지 기다려요",
+  "mediaDownload.rowDefault": "기본값: 설정에 따름",
+  "mediaDownload.rowAlways": "항상: 자동으로 로드",
+  "mediaDownload.rowNever": "안 함: 눌러야 로드",
+  "mediaDownload.note": "내가 보낸 미디어는 항상 표시돼요. 100MB가 넘는 파일은 항상 눌러야 로드돼요.",
+  "mediaDownload.waitingNote": "이 채팅을 수락하기 전까지는 연락처에 없는 사람이 보낸 미디어를, 여기서 어떻게 설정하든 눌러야 로드해요.",
   "notify.summary": "{tone} · 진동 {vibration}",
   "notify.note": "이 채팅에만, 모든 기기에 적용돼요. Parley가 닫혀 있을 때 오는 알림은 휴대폰 자체 알림음을 사용하며, 채팅이 무음으로 설정되어 있으면 조용히 와요.",
   "common.title_one": "공통 그룹 {count}개",
@@ -354,74 +379,49 @@ export const ko: Translation<typeof en> = {
   "encryption.scan.otherBody": "{name}님에게 두 사람 채팅의 보안 번호를 열어 코드를 보여 달라고 요청하세요.",
   "encryption.scan.noCamera": "카메라를 사용할 수 없어요",
   "encryption.scan.noCameraBody": "Parley에 카메라 권한을 허용하거나, 대신 {name}님과 번호를 비교하세요.",
-  "encryption.directory.checking": "Checking Parley’s key directory…", // en
-  "encryption.directory.checked": "Checked in Parley’s key directory · {when}", // en
-  "encryption.directory.unchecked": "Not checked in Parley’s key directory yet", // en
-  "encryption.directory.how": "How this works", // en
-  "encryption.directory.failed": "These keys don’t match Parley’s key directory", // en
-  "encryption.directory.failedBody": "Your app couldn’t confirm that the keys it was given for {name} are the ones Parley lists for everyone. Compare safety numbers in person before you share anything private.", // en
-  "encryption.directory.howTitle": "Key directory", // en
-  "encryption.directory.howHeading": "Everyone sees the same list of keys", // en
-  "encryption.directory.howIntro": "Your app checked that the keys it uses to encrypt to {name} are in Parley’s key directory.", // en
-  "encryption.directory.howFailed": "This time the check failed: the keys your app was given for {name} weren’t in the list everyone sees, or the list wasn’t the one your app saw before.", // en
-  "encryption.directory.howList": "The key directory is a public list of every key Parley hands out. Keys are only ever added to it. Nothing in it can be changed or taken out.", // en
-  "encryption.directory.howSame": "Everyone’s app sees the same list. Each time yours looks, it checks that the list has only grown since the last time.", // en
-  "encryption.directory.howFool": "To slip in a key that isn’t {name}’s, Parley would have to show different lists to different people. Your app checks for that.", // en
-  "encryption.directory.howOwn": "{name}’s app watches the list for their own account and warns them if a key shows up that isn’t one of their devices. Yours does the same for you.", // en
-  "encryption.directory.howFoot": "This happens on its own, in the background. Comparing safety numbers in person is still the surest check.", // en
-  "translate.tipDevice": "This device does the translating when it can, so the words stay on it. Only you see the result, and your own messages go as you wrote them.", // en
-  "translate.server": "Use Parley’s server", // en
-  "translate.serverOn": "When this device can’t, the words go to Parley’s server, which keeps nothing.", // en
-  "translate.serverOff": "Only this device translates. Messages it can’t do stay as they are.", // en
-  "translate.serverAsk": "Parley asks the first time this device can’t translate a message.", // en
-  "business.mark": "Business", // en
-  "business.markLabel": "Business account", // en
-  "business.hours": "Hours", // en
-  "business.openNow": "Open now", // en
-  "business.closedNow": "Closed now", // en
-  "business.awayNow": "Away right now", // en
-  "business.closesAt": "Closes at {time}", // en
-  "business.opensToday": "Opens today at {time}", // en
-  "business.opensTomorrow": "Opens tomorrow at {time}", // en
-  "business.opensOn": "Opens {day} at {time}", // en
-  "business.allDay": "Open 24 hours", // en
-  "business.closedDay": "Closed", // en
+  "encryption.directory.checking": "Parley 키 디렉터리를 확인하는 중…",
+  "encryption.directory.checked": "Parley 키 디렉터리에서 확인됨 · {when}",
+  "encryption.directory.unchecked": "Parley 키 디렉터리에서 아직 확인되지 않았어요",
+  "encryption.directory.how": "작동 방식",
+  "encryption.directory.failed": "이 키가 Parley 키 디렉터리와 일치하지 않아요",
+  "encryption.directory.failedBody": "앱이 받은 {name}님의 키가 Parley가 모두에게 공개한 키와 같은지 확인하지 못했어요. 비공개 내용을 공유하기 전에 직접 만나 보안 번호를 비교하세요.",
+  "encryption.directory.howTitle": "키 디렉터리",
+  "encryption.directory.howHeading": "모두가 같은 키 목록을 봐요",
+  "encryption.directory.howIntro": "앱이 {name}님에게 암호화할 때 쓰는 키가 Parley 키 디렉터리에 있는지 확인했어요.",
+  "encryption.directory.howFailed": "이번에는 확인에 실패했어요. 앱이 받은 {name}님의 키가 모두가 보는 목록에 없거나, 앱이 이전에 본 목록과 달랐어요.",
+  "encryption.directory.howList": "키 디렉터리는 Parley가 발급하는 모든 키의 공개 목록이에요. 키는 추가만 되고, 목록의 내용은 바꾸거나 삭제할 수 없어요.",
+  "encryption.directory.howSame": "모든 사람의 앱이 같은 목록을 봐요. 앱은 확인할 때마다 지난번보다 목록이 늘어나기만 했는지 검사해요.",
+  "encryption.directory.howFool": "{name}님의 것이 아닌 키를 끼워 넣으려면 Parley가 사람마다 다른 목록을 보여줘야 해요. 앱은 이런 일이 없는지 확인해요.",
+  "encryption.directory.howOwn": "{name}님의 앱은 본인 계정의 목록을 지켜보다가, 본인 기기의 것이 아닌 키가 나타나면 경고해요. 내 앱도 나를 위해 똑같이 해요.",
+  "encryption.directory.howFoot": "이 과정은 백그라운드에서 저절로 이뤄져요. 직접 만나 보안 번호를 비교하는 것이 여전히 가장 확실한 확인 방법이에요.",
+  "business.mark": "비즈니스",
+  "business.markLabel": "비즈니스 계정",
+  "business.hours": "영업시간",
+  "business.openNow": "영업 중",
+  "business.closedNow": "영업 종료",
+  "business.awayNow": "지금은 부재중",
+  "business.closesAt": "{time}에 영업 종료",
+  "business.opensToday": "오늘 {time}에 영업 시작",
+  "business.opensTomorrow": "내일 {time}에 영업 시작",
+  "business.opensOn": "{day} {time}에 영업 시작",
+  "business.allDay": "24시간 영업",
+  "business.closedDay": "휴무",
   "business.dayHours": "{open} – {close}", // en
-  "business.theirTime": "Times are {city} time", // en
-  "business.address": "Address", // en
-  "business.website": "Website", // en
-  "business.email": "Email", // en
-  "business.catalogue": "Catalogue", // en
-  "business.catalogueCount_one": "{count} item", // en
-  "business.catalogueCount_other": "{count} items", // en
-  "business.catalogueEmpty": "Nothing in the catalogue yet.", // en
-  "business.catalogueFailed": "The catalogue didn’t load.", // en
-  "business.publicNote": "A business profile is public. Your chats with a business are end-to-end encrypted, like every chat on Parley.", // en
-  "business.item.ask": "Ask about this", // en
-  "business.item.openLink": "Open link", // en
-  "business.item.noPrice": "Ask for price", // en
-  "business.item.photo": "Photo {n} of {count}", // en
-  "business.item.open": "Open {name}", // en
-  "business.labels": "Labels", // en
-  "business.labelsNone": "None", // en
-  "mediaDownload.title": "Media auto-download", // en
-  "mediaDownload.default": "Default", // en
-  "mediaDownload.always": "Always", // en
-  "mediaDownload.never": "Never", // en
-  "mediaDownload.defaultSub": "As your lists in Settings say for each network", // en
-  "mediaDownload.alwaysSub": "Photos, videos, audio and documents load by themselves on any network", // en
-  "mediaDownload.alwaysGroupSub": "Everything loads by itself on any network, from everyone here, contacts or not", // en
-  "mediaDownload.neverSub": "Everything waits until you tap it", // en
-  "mediaDownload.rowDefault": "Default: as Settings says", // en
-  "mediaDownload.rowAlways": "Always: loads by itself", // en
-  "mediaDownload.rowNever": "Never: waits for a tap", // en
-  "mediaDownload.note": "Your own media always shows. A file over 100 MB always waits for a tap.", // en
-  "mediaDownload.waitingNote": "Until you accept this chat, media from people who aren’t your contacts waits for a tap, whatever you pick here.", // en
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "business.theirTime": "시간은 {city} 기준이에요",
+  "business.address": "주소",
+  "business.website": "웹사이트",
+  "business.email": "이메일",
+  "business.catalogue": "카탈로그",
+  "business.catalogueCount_one": "상품 {count}개",
+  "business.catalogueCount_other": "상품 {count}개",
+  "business.catalogueEmpty": "카탈로그에 아직 아무것도 없어요.",
+  "business.catalogueFailed": "카탈로그를 불러오지 못했어요.",
+  "business.publicNote": "비즈니스 프로필은 공개돼요. 비즈니스와의 채팅은 Parley의 모든 채팅처럼 종단간 암호화돼요.",
+  "business.item.ask": "이 상품에 대해 문의",
+  "business.item.openLink": "링크 열기",
+  "business.item.noPrice": "가격 문의",
+  "business.item.photo": "사진 {n}/{count}",
+  "business.item.open": "{name} 열기",
+  "business.labels": "라벨",
+  "business.labelsNone": "없음",
 };

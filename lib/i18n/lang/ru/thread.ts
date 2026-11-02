@@ -179,6 +179,30 @@ export const ru: Translation<typeof en> = {
   "event.remind.open": "Открыть событие",
   "event.remind.form": "Напомнить тем, кто придёт",
   "event.remind.formHint": "Все, кто ответит «Иду», получат напоминание в это время. Каждый может изменить это для себя.",
+  "event.withGuests_one": "{name} +{count}", // en
+  "event.withGuests_other": "{name} +{count}", // en
+  "event.withGuests_few": "{name} +{count}",
+  "event.withGuests_many": "{name} +{count}",
+  "event.repeat.weekly": "Каждую неделю",
+  "event.repeat.monthly": "Каждый месяц",
+  "event.repeat.none": "Не повторяется",
+  "event.repeat.label": "Повтор",
+  "event.theirTime": "{time} в {place}, время пользователя {name}",
+  "event.yourZoneTime": "{time} в {place}, где вы создали событие",
+  "event.guests_one": "Гостей с собой: {count}",
+  "event.guests_other": "Гостей с собой: {count}",
+  "event.guests_few": "Гостей с собой: {count}",
+  "event.guests_many": "Гостей с собой: {count}",
+  "event.guestLess": "Убрать гостя",
+  "event.guestMore": "Добавить гостя",
+  "event.joinCall": "Присоединиться к звонку",
+  "event.details": "О чём событие? (необязательно)",
+  "event.ends": "Окончание",
+  "event.endsBefore": "Событие должно закончиться после начала.",
+  "event.allowGuests": "Гости могут прийти с кем-то",
+  "event.callLink": "Добавить ссылку на звонок",
+  "event.callLinkNote": "Люди смогут присоединиться к видеозвонку в Parley прямо из события.",
+  "event.callLinkFailed": "Не удалось создать ссылку на звонок. Событие не отправлено.",
   "event.calendar.action": "Добавить в календарь",
   "event.calendar.title": "Добавить в календарь",
   "event.calendar.google": "Google Календарь",
@@ -228,6 +252,21 @@ export const ru: Translation<typeof en> = {
   "voice.pause": "Пауза",
   "voice.yours": "Ваше голосовое сообщение",
   "voice.transcript": "Расшифровка",
+  "voice.transcribe": "Расшифровать",
+  "voice.transcriptHere": "Расшифровка, сделана на этом устройстве",
+  "voice.transcribing": "Расшифровываем…",
+  "voice.transcribingPercent": "Расшифровываем… {percent}",
+  "voice.gettingReady": "Подготовка языка «{language}» на этом устройстве…",
+  "voice.gettingReadyPhone": "Подготовка языка «{language}» на этом телефоне…",
+  "voice.readyLater": "Язык «{language}» загружается на этот телефон. Повторите попытку чуть позже.",
+  "voice.cantPhone": "Этот телефон пока не умеет расшифровывать голосовые сообщения",
+  "voice.cantBrowser": "Этот браузер пока не умеет расшифровывать голосовые сообщения",
+  "voice.cantLanguage": "Это устройство пока не умеет расшифровывать язык «{language}»",
+  "voice.cantLanguagePhone": "Этот телефон пока не умеет расшифровывать язык «{language}»",
+  "voice.noWords": "В этом голосовом сообщении не удалось разобрать слов.",
+  "voice.tooLong": "Это голосовое сообщение слишком длинное, чтобы расшифровать его на этом телефоне.",
+  "voice.needsMicrophone": "Android позволяет Parley расшифровывать голосовые сообщения только при наличии разрешения на микрофон.",
+  "voice.transcribeFailed": "Не удалось расшифровать это голосовое сообщение. Повторите попытку через минуту.",
   "voice.theirs": "Голосовое сообщение",
   "voice.record": "Записать голосовое сообщение",
   "voice.recording": "Запись…",
@@ -267,6 +306,10 @@ export const ru: Translation<typeof en> = {
   "videoNote.theirs": "Видеосообщение",
   "mention.message": "Написать {name}",
   "mention.everyone": "Все участники группы",
+  "mention.tag_one": "Метка · {count} человек",
+  "mention.tag_other": "Метка · {count} человека",
+  "mention.tag_few": "Метка · {count} человека",
+  "mention.tag_many": "Метка · {count} человек",
   "mention.list": "Упомянуть кого-нибудь",
   "composer.placeholder": "Сообщение",
   "composer.editPlaceholder": "Изменить сообщение",
@@ -480,6 +523,8 @@ export const ru: Translation<typeof en> = {
   "forward.manyNote": "Сообщение пересылали много раз. Чтобы замедлить распространение слухов, его можно отправить только в один чат за раз.",
   "forward.limitChats": "Пересылать можно не более чем в {count} чатов за раз",
   "forward.limitGroups": "Пересланное сообщение можно отправить только в одну группу за раз",
+  "forward.viralOff": "В этой группе только администраторы могут пересылать сообщения, которые уже много раз пересылались",
+  "forward.viralOffShort": "Здесь это могут пересылать только администраторы",
   "forward.noMatch": "Нет чатов по запросу «{query}»",
   "forward.noChats": "Пока нет чатов для пересылки",
   "forward.doneChats_one": "Переслано в {count} чат",
@@ -494,7 +539,7 @@ export const ru: Translation<typeof en> = {
   "preview.paymentRequest": "Запрос на оплату",
   "pay.preview.request": "Запрос на {amount}",
   "pay.preview.send": "Платёж на {amount}",
-  "pay.preview.withNote": "{line} · {note}",
+  "pay.preview.withNote": "{line} · {note}", // en
   "pay.attach": "Платёж",
   "pay.copyId": "Копировать UPI ID",
   "pay.note.unverified": "Parley не переводит деньги и не видит платежи. «Оплачено» и «Получено» — это лишь отметки, которые ставят люди, поэтому проверьте UPI-приложение или банк, прежде чем на них полагаться.",
@@ -526,7 +571,7 @@ export const ru: Translation<typeof en> = {
   "pay.qr.label": "UPI QR-код для оплаты {amount}, получатель: {name}",
   "pay.qr.scan": "Отсканируйте любым UPI-приложением",
   "pay.qr.scanShare": "Отсканируйте, чтобы оплатить {amount} с другого телефона",
-  "pay.upiId": "UPI ID",
+  "pay.upiId": "UPI ID", // en
   "pay.strangerSheet.title": "Заплатить незнакомому человеку?",
   "pay.strangerSheet.body": "{name} нет в ваших контактах. Мошенники присылают запросы на оплату, которые выглядят настоящими: платите, только если знаете, кто это и за что вы платите.",
   "pay.strangerSheet.tip1": "UPI-приложение показывает, на чей счёт вы платите. Проверьте имя, прежде чем вводить PIN-код.",
@@ -573,7 +618,7 @@ export const ru: Translation<typeof en> = {
   "pay.confirm.notSaid": "{name} пока не сообщил(а), что заплатил(а) {amount}. Отметьте как полученное, если деньги пришли другим способом.",
   "pay.confirm.check": "Сначала проверьте UPI-приложение или банк: Parley не видит платежи.",
   "pay.utr": "ID транзакции",
-  "pay.utrShort": "UTR {utr}",
+  "pay.utrShort": "UTR {utr}", // en
   "pay.detail.paid": "Оплачено · {time}",
   "pay.detail.received": "Получено · {time}",
   "pay.detail.missing": "Не получено · {time}",
@@ -592,7 +637,7 @@ export const ru: Translation<typeof en> = {
   "pay.form.total": "Итого",
   "pay.form.amount": "Сумма",
   "pay.form.limit": "До {max} за один платёж",
-  "pay.form.each_one": "{each} from {count} person", // en
+  "pay.form.each_one": "{each} с {count} человека",
   "pay.form.each_other": "По {each} с {count} человек",
   "pay.form.each_few": "По {each} с {count} человек",
   "pay.form.each_many": "По {each} с {count} человек",
@@ -725,20 +770,50 @@ export const ru: Translation<typeof en> = {
   "wallpaper.deleteSelected": "Удалить ({n})",
   "wallpaper.photosDeleted": "Фото удалены",
   "wallpaper.photoN": "Фото {n}",
-  "wallpaper.summary": "{wall} · {bubble}",
+  "wallpaper.summary": "{wall} · {bubble}", // en
   "pdf.pageOf": "Страница {n} из {count}",
   "pdf.cantOpen": "Этот PDF нельзя открыть здесь.",
   "pdf.share": "Поделиться",
   "pdf.zoomIn": "Увеличить",
   "pdf.zoomOut": "Уменьшить",
-  "pdf.label": "{name}, PDF",
-  "doc.viewerLabel": "{name}",
+  "pdf.copyText": "Копировать текст",
+  "pdf.textCopied": "Текст скопирован",
+  "pdf.copyFailed": "Не удалось скопировать текст",
+  "pdf.label": "{name}, PDF", // en
+  "pdf.find.open": "Поиск в документе",
+  "pdf.find.label": "Поиск в документе",
+  "pdf.find.placeholder": "Поиск в документе",
+  "pdf.find.close": "Закрыть поиск",
+  "pdf.find.next": "Следующее совпадение",
+  "pdf.find.previous": "Предыдущее совпадение",
+  "pdf.find.count": "{n} из {count}",
+  "pdf.find.countMore": "{n} из {count}+",
+  "pdf.find.none": "Совпадений нет",
+  "pdf.find.searching": "Поиск…",
+  "pdf.pages.show": "Страницы",
+  "pdf.pages.page": "Страница {n}",
+  "pdf.pages.hits_one": "Страница {n}, {count} совпадение",
+  "pdf.pages.hits_other": "Страница {n}, {count} совпадения",
+  "pdf.pages.hits_few": "Страница {n}, {count} совпадения",
+  "pdf.pages.hits_many": "Страница {n}, {count} совпадений",
+  "doc.viewerLabel": "{name}", // en
   "doc.noPreview": "Parley не может показать файл такого типа. Откройте его в другом приложении или сохраните.",
   "doc.openElsewhere": "Открыть в другом приложении",
   "doc.cantRead": "Этот файл нельзя показать здесь.",
   "doc.cutShort": "Показано начало длинного файла. Сохраните его, чтобы увидеть целиком.",
   "pinSheet.always": "Пока я не откреплю",
   "pinned.noEnd": "Пока кто-нибудь не открепит",
+  "linkCheck.title": "Сначала проверьте эту ссылку",
+  "linkCheck.lookalike": "В ней использовано название {brand}, но она ведёт на {host}, а это не сайт {brand}. Мошеннические ссылки часто прикрываются названием банка или приложения.",
+  "linkCheck.letters": "В адресе использованы буквы другого алфавита, похожие на наши. Это распространённый приём: так выдают себя за знакомый вам сайт.",
+  "linkCheck.number": "Она ведёт на набор цифр вместо названия сайта. Настоящие банки и магазины так не делают.",
+  "linkCheck.short": "Это сокращённая ссылка: куда она ведёт, видно только после открытия.",
+  "linkCheck.app": "Она скачивает файл приложения. Приложение из сообщения может получить контроль над вашим телефоном.",
+  "linkCheck.note": "Parley проверяет ссылки на вашем телефоне. Данные об этой ссылке никуда не отправлялись.",
+  "linkCheck.open": "Всё равно открыть",
+  "linkCheck.cancel": "Не открывать",
+  "pinNotice": "{name} закрепил(а) сообщение",
+  "pinNoticeYou": "Вы закрепили сообщение",
   "poll.ends": "Окончание голосования",
   "poll.end.never": "Никогда",
   "poll.end.hour": "Через 1 час",
@@ -747,106 +822,39 @@ export const ru: Translation<typeof en> = {
   "poll.end.week": "Через 7 дней",
   "poll.endsAt": "{choice} · Голосование до {when}",
   "poll.closed": "Голосование завершено",
+  "poll.closes": "Закроется: {when}",
+  "poll.quiz": "Викторина",
+  "poll.hiddenVoters": "Голосование анонимное",
+  "poll.hiddenNote": "В этом опросе не видно, кто голосовал, даже его автору.",
+  "poll.viewResults": "Посмотреть результаты",
+  "poll.addedBy": "добавил(а) {name}",
+  "poll.addYours": "Ваш вариант",
+  "poll.optionExists": "Такой вариант уже есть в опросе",
+  "poll.why": "Почему:",
+  "poll.answerToSee": "Ответьте, чтобы увидеть результаты",
+  "poll.rightAnswer": "Правильный ответ",
+  "poll.quizMode": "Викторина",
+  "poll.quizModeNote": "Выберите правильный ответ. Люди увидят его, когда ответят, и не смогут изменить свой ответ.",
+  "poll.pickRight": "Отметить «{option}» как правильный ответ",
+  "poll.pickRightFirst": "Нажмите на кружок рядом с правильным ответом",
+  "poll.explain": "Почему это верно (необязательно)",
+  "poll.hideVoters": "Скрыть, кто голосовал",
+  "poll.hideVotersNote": "Все видят, сколько человек проголосовало за каждый вариант, но не видят, кто именно.",
+  "poll.letAdd": "Разрешить добавлять варианты",
   "keyChanged": "Код безопасности {name} изменился. Нажмите, чтобы проверить.",
-  "pinNotice": "{name} pinned a message", // en
-  "pinNoticeYou": "You pinned a message", // en
-  "poll.closes": "Closes {when}", // en
-  "poll.quiz": "Quiz", // en
-  "poll.hiddenVoters": "Votes are anonymous", // en
-  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
-  "poll.viewResults": "View results", // en
-  "poll.addedBy": "added by {name}", // en
-  "poll.addYours": "Your option", // en
-  "poll.optionExists": "That option is already in the poll", // en
-  "poll.why": "Why:", // en
-  "poll.answerToSee": "Answer to see the results", // en
-  "poll.rightAnswer": "Right answer", // en
-  "poll.quizMode": "Quiz", // en
-  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
-  "poll.pickRight": "Mark {option} as the right answer", // en
-  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
-  "poll.explain": "Why it’s right (optional)", // en
-  "poll.hideVoters": "Hide who voted", // en
-  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
-  "poll.letAdd": "Let people add options", // en
-  "event.withGuests_one": "{name} +{count}", // en
-  "event.withGuests_other": "{name} +{count}", // en
-  "event.repeat.weekly": "Every week", // en
-  "event.repeat.monthly": "Every month", // en
-  "event.repeat.none": "Doesn’t repeat", // en
-  "event.repeat.label": "Repeats", // en
-  "event.theirTime": "{time} in {place}, {name}’s time", // en
-  "event.yourZoneTime": "{time} in {place}, where you made it", // en
-  "event.guests_one": "Bringing {count} guest", // en
-  "event.guests_other": "Bringing {count} guests", // en
-  "event.guestLess": "One guest fewer", // en
-  "event.guestMore": "One more guest", // en
-  "event.joinCall": "Join call", // en
-  "event.details": "What’s it about? (optional)", // en
-  "event.ends": "Ends", // en
-  "event.endsBefore": "It has to end after it starts.", // en
-  "event.allowGuests": "Guests can bring someone", // en
-  "event.callLink": "Add a call link", // en
-  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
-  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
-  "pdf.copyText": "Copy text", // en
-  "pdf.textCopied": "Text copied", // en
-  "pdf.copyFailed": "Couldn’t copy the text", // en
-  "pdf.find.open": "Find in document", // en
-  "pdf.find.label": "Find in document", // en
-  "pdf.find.placeholder": "Find in document", // en
-  "pdf.find.close": "Close find", // en
-  "pdf.find.next": "Next match", // en
-  "pdf.find.previous": "Previous match", // en
-  "pdf.find.count": "{n} of {count}", // en
-  "pdf.find.countMore": "{n} of {count}+", // en
-  "pdf.find.none": "No matches", // en
-  "pdf.find.searching": "Searching…", // en
-  "pdf.pages.show": "Pages", // en
-  "pdf.pages.page": "Page {n}", // en
-  "pdf.pages.hits_one": "Page {n}, {count} match", // en
-  "pdf.pages.hits_other": "Page {n}, {count} matches", // en
-  "linkCheck.title": "Check this link first", // en
-  "linkCheck.lookalike": "It uses {brand}’s name, but it goes to {host}, which isn’t a {brand} website. Scam links often borrow a bank’s or an app’s name.", // en
-  "linkCheck.letters": "Its address uses letters from another alphabet that look like ours. It’s a common trick to pass for a website you know.", // en
-  "linkCheck.number": "It goes to a bare number instead of a website’s name, which real banks and shops don’t use.", // en
-  "linkCheck.short": "It’s a shortened link, so you can’t see where it goes until it opens.", // en
-  "linkCheck.app": "It downloads an app file. An app from a message can take over your phone.", // en
-  "linkCheck.note": "Parley checks links on your phone. Nothing about this link was sent anywhere.", // en
-  "linkCheck.open": "Open anyway", // en
-  "linkCheck.cancel": "Don’t open", // en
-  "mention.tag_one": "Tag · {count} person", // en
-  "mention.tag_other": "Tag · {count} people", // en
-  "voice.transcribe": "Transcribe", // en
-  "voice.transcriptHere": "Transcript, written down on this device", // en
-  "voice.transcribing": "Writing it down…", // en
-  "voice.transcribingPercent": "Writing it down… {percent}", // en
-  "voice.gettingReady": "Getting {language} ready on this device…", // en
-  "voice.gettingReadyPhone": "Getting {language} ready on this phone…", // en
-  "voice.readyLater": "{language} is downloading to this phone. Try again in a little while.", // en
-  "voice.cantPhone": "This phone can’t write down voice messages yet", // en
-  "voice.cantBrowser": "This browser can’t write down voice messages yet", // en
-  "voice.cantLanguage": "This device can’t write down {language} yet", // en
-  "voice.cantLanguagePhone": "This phone can’t write down {language} yet", // en
-  "voice.noWords": "No words were heard in this voice message.", // en
-  "voice.tooLong": "This voice message is too long to write down on this phone.", // en
-  "voice.needsMicrophone": "Android lets Parley write down voice messages only with the microphone permission.", // en
-  "voice.transcribeFailed": "This voice message couldn’t be written down. Try again in a moment.", // en
-  "forward.viralOff": "In this group, only admins can share messages forwarded many times", // en
-  "forward.viralOffShort": "Only admins can share this here", // en
-  "preview.product": "Item", // en
-  "preview.productNamed": "Item · {name}", // en
+  "preview.product": "Товар",
+  "preview.productNamed": "Товар · {name}",
   "business.headerLine": "{category} · {seen}", // en
-  "business.greetingNote": "From {name}’s business profile, shown by your app. It isn’t a message, so nothing in your chat changes.", // en
-  "business.awayTitle": "{name} is away", // en
-  "business.awayHide": "Hide", // en
-  "business.asking": "Asking about", // en
-  "business.product.view": "View", // en
-  "business.quick.list": "Quick replies", // en
-  "business.quick.manage": "Manage", // en
-  "business.attach": "Catalogue", // en
-  "business.sendTitle": "Send an item", // en
-  "business.sendEmpty": "Your catalogue is empty. Add items in Settings, under Business tools.", // en
-  "business.sendOpen": "Open Business tools", // en
-  "business.sendFailed": "Your catalogue didn’t load. Try again.", // en
+  "business.greetingNote": "Из бизнес-профиля {name}, показано вашим приложением. Это не сообщение, поэтому в вашем чате ничего не меняется.",
+  "business.awayTitle": "{name} сейчас не на связи",
+  "business.awayHide": "Скрыть",
+  "business.asking": "Интересуется",
+  "business.product.view": "Посмотреть",
+  "business.quick.list": "Быстрые ответы",
+  "business.quick.manage": "Управлять",
+  "business.attach": "Каталог",
+  "business.sendTitle": "Отправить товар",
+  "business.sendEmpty": "Ваш каталог пуст. Добавьте товары в настройках, в разделе «Инструменты для бизнеса».",
+  "business.sendOpen": "Открыть инструменты для бизнеса",
+  "business.sendFailed": "Не удалось загрузить каталог. Повторите попытку.",
 };

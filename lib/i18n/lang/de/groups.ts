@@ -42,7 +42,7 @@ export const de: Translation<typeof en> = {
   "community.joined": "{name} beigetreten",
   "community.empty": "Noch keine Communities. Starten Sie eine für mehrere Gruppen, mit einem Ankündigungskanal.",
   "community.notFound": "Community nicht gefunden.",
-  "community.heading": "Community",
+  "community.heading": "Community", // en
   "community.groups_one": "{count} Gruppe",
   "community.groups_other": "{count} Gruppen",
   "community.groupsTitle": "Gruppen",
@@ -67,6 +67,8 @@ export const de: Translation<typeof en> = {
   "admin.onlyAdmins": "Nur Admins",
   "admin.note": "Admins dürfen das immer. Änderungen erscheinen für alle in der Gruppe.",
   "admin.tags": "Mitgliedslabels festlegen",
+  "admin.viral": "Oft weitergeleitete Nachrichten teilen",
+  "admin.viralText": "Kettennachrichten und Gerüchte kommen oft als „Oft weitergeleitet“ an. Bei „Nur Administratoren“ können andere Mitglieder sie nicht in diese Gruppe weiterleiten.",
   "admin.tagsText": "Alle: Jedes Mitglied legt sein eigenes Label fest, und Administratoren können das Label aller festlegen. Nur Administratoren: Nur Administratoren legen Labels fest.",
   "tags.yours": "Ihr Mitgliedslabel",
   "tags.addHint": "Ein kurzes Label neben Ihrem Namen in dieser Gruppe, z. B. „Kassenwart“",
@@ -116,10 +118,10 @@ export const de: Translation<typeof en> = {
   "refused.sent": "Einladungslink gesendet",
   "refused.sentTo_one": "Einladungslink an {count} Person gesendet",
   "refused.sentTo_other": "Einladungslink an {count} Personen gesendet",
-  "refused.ok": "OK",
+  "refused.ok": "OK", // en
   "broadcast.recipients_one": "{count} Empfänger",
   "broadcast.recipients_other": "{count} Empfänger",
-  "broadcast.separator": ", ",
+  "broadcast.separator": ", ", // en
   "broadcast.namesMore": "{names} und {count} weitere",
   "broadcast.chosen": "Ausgewählt",
   "broadcast.remove": "{name} entfernen",
@@ -154,9 +156,9 @@ export const de: Translation<typeof en> = {
   "broadcast.readBy": "Gelesen von",
   "broadcast.deliveredTo": "Zugestellt an",
   "broadcast.notDelivered": "Noch nicht zugestellt",
-  "broadcast.groupCount": "{title} · {count}",
+  "broadcast.groupCount": "{title} · {count}", // en
   "broadcast.sendingToList": "Wird an {recipients} gesendet…",
-  "broadcast.at": "{day} · {time}",
+  "broadcast.at": "{day} · {time}", // en
   "broadcast.backToList": "Zurück zur Liste",
   "broadcast.subtitle": "Rundsendeliste · {recipients}",
   "broadcast.created": "Erstellt {when}",
@@ -184,6 +186,4 @@ export const de: Translation<typeof en> = {
   "safety.stay": "Bleiben",
   "safety.quiet": "Ihre Nachrichten bleiben verborgen, und sie macht keinen Ton, bis Sie sich entscheiden.",
   "safety.left": "Sie haben die Gruppe verlassen",
-  "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
 };

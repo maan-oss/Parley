@@ -85,13 +85,13 @@ export const ps: Translation<typeof en> = {
   "favorites.rowTitle": "خوښه",
   "favorites.rowHint": "په خوښو کې ښکاري",
   "folders.new": "نوی فولډر",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
+  "folders.auto": "پخپله اضافه کړئ",
+  "folders.leaveOut": "وباسئ",
+  "folders.rule.groups": "ټولې ډلې",
+  "folders.rule.direct": "ټول یو په یو چټونه",
+  "folders.rule.unread": "ټول نه لوستل شوي چټونه",
+  "folders.rule.excludeMuted": "بې غږه چټونه",
+  "folders.rule.excludeRead": "هغه چټونه چې تاسو لوستي دي",
   "folders.edit": "فولډر سم کړئ",
   "folders.name": "د فولډر نوم",
   "folders.chats": "پدې فولډر کې چټونه",
@@ -334,11 +334,11 @@ export const ps: Translation<typeof en> = {
   "select.unfavourited_one": "{count} چټ له خوښو لرې شو",
   "select.unfavourited_other": "{count} چټونه له خوښو لرې شول",
   "alert.reacted": "ستاسو پیغام ته عکس‌العمل وښود",
-  "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.on": "لیبلونه: {names}",
+  "labels.menu": "په چټ لیبل ولګوئ",
+  "labels.sheetTitle": "په چټ لیبل ولګوئ",
+  "labels.sheetHint": "هغه لیبلونه نښه کړئ چې دا چټ یې باید ولري.",
+  "labels.none": "تاسو تر اوسه هیڅ لیبل نه لرئ. یو جوړ کړئ، بیا یې پدې چټ ولګوئ.",
+  "labels.new": "نوی لیبل",
+  "labels.saved": "لیبلونه خوندي شول",
 };

@@ -172,7 +172,7 @@ export const de: Translation<typeof en> = {
   "ongoing.join": "Beitreten",
   "ongoing.joinName": "Dem Anruf von {name} beitreten",
   "footer.encrypted": "Ihre privaten Anrufe sind Ende-zu-Ende-verschlüsselt",
-  "log.repeat": "({count})",
+  "log.repeat": "({count})", // en
   "lobby.askToJoin": "Beitritt anfragen",
   "lobby.needsApproval": "{name} lässt Sie herein, sobald Sie den Beitritt anfragen.",
   "waitRoom.waiting": "Warten, bis {name} Sie hereinlässt",
@@ -208,7 +208,7 @@ export const de: Translation<typeof en> = {
   "effects.studioLight": "Studiolicht",
   "effects.lowLight": "Wenig Licht",
   "effects.framing": "Mich zentrieren",
-  "effects.filter.warm": "Warm",
+  "effects.filter.warm": "Warm", // en
   "effects.filter.cool": "Kühl",
   "effects.filter.bright": "Hell",
   "effects.filter.soft": "Weich",
@@ -224,13 +224,13 @@ export const de: Translation<typeof en> = {
   "effects.bg.bookshelf": "Bücherregal",
   "effects.bg.plants": "Pflanzen",
   "effects.bg.plainWall": "Schlichte Wand",
-  "effects.bg.studio": "Studio",
+  "effects.bg.studio": "Studio", // en
   "effects.bg.homeOffice": "Homeoffice",
   "effects.bg.office": "Büro",
   "effects.bg.library": "Bibliothek",
-  "effects.bg.cafe": "Café",
+  "effects.bg.cafe": "Café", // en
   "effects.bg.garden": "Garten",
-  "effects.bg.loft": "Loft",
+  "effects.bg.loft": "Loft", // en
   "guest.label": "{name} (Gast)",
   "guest.nameLabel": "Ihr Name",
   "guest.namePlaceholder": "Namen eingeben",
@@ -307,7 +307,7 @@ export const de: Translation<typeof en> = {
   "link.statusWorks_other": "Gültig bis {time}, bis zu {count} Personen",
   "link.statusWorksTomorrow_one": "Gültig bis morgen, {time}, bis zu {count} Person",
   "link.statusWorksTomorrow_other": "Gültig bis morgen, {time}, bis zu {count} Personen",
-  "link.field": "Link",
+  "link.field": "Link", // en
   "link.madeElsewhere": "Dieser Link wurde auf einem anderen Gerät erstellt. Parley speichert nur einen Fingerabdruck davon. Teilen Sie ihn deshalb von diesem Gerät aus oder erstellen Sie hier einen neuen.",
   "link.askAgain": "Parley speichert nur einen Fingerabdruck des Links. Bitten Sie die Person, die ihn geschickt hat, ihn erneut zu teilen.",
   "link.sendInChat": "In einem Chat senden",
@@ -329,7 +329,7 @@ export const de: Translation<typeof en> = {
   "link.detailInCall_other": "{count} gerade im Anruf",
   "link.detailWorks": "gültig bis {time}",
   "link.detailWorksTomorrow": "gültig bis morgen, {time}",
-  "link.entryMine": "{kind} · {detail}",
+  "link.entryMine": "{kind} · {detail}", // en
   "link.entryFrom": "{detail} · von {name}",
   "link.labelMine": "Anruf-Link, {detail}",
   "link.labelFrom": "Anruf-Link von {name}, {detail}",
@@ -517,7 +517,7 @@ export const de: Translation<typeof en> = {
   "callback.setFor": "Erinnerung für {when} eingestellt",
   "callback.bubble": "Erinnerung · {when}",
   "callback.tomorrowAt": "Morgen, {time}",
-  "callback.dayAt": "{day}, {time}",
+  "callback.dayAt": "{day}, {time}", // en
   "callback.badTime": "Wählen Sie eine Uhrzeit zwischen einer Minute und 30 Tagen ab jetzt.",
   "callback.remove": "Erinnerung entfernen",
   "callback.removed": "Erinnerung entfernt",

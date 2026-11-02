@@ -85,13 +85,13 @@ export const he: Translation<typeof en> = {
   "favorites.rowTitle": "מועדף",
   "favorites.rowHint": "מוצג במועדפים",
   "folders.new": "תיקייה חדשה",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
+  "folders.auto": "הוסף אוטומטית",
+  "folders.leaveOut": "החרג",
+  "folders.rule.groups": "כל הקבוצות",
+  "folders.rule.direct": "כל הצ'אטים האישיים",
+  "folders.rule.unread": "כל הצ'אטים שלא נקראו",
+  "folders.rule.excludeMuted": "צ'אטים מושתקים",
+  "folders.rule.excludeRead": "צ'אטים שקראת",
   "folders.edit": "ערוך תיקייה",
   "folders.name": "שם התיקייה",
   "folders.chats": "צ'אטים בתיקייה הזו",
@@ -343,11 +343,11 @@ export const he: Translation<typeof en> = {
   "select.unfavourited_other": "{count} צ'אטים הוסרו מהמועדפים",
   "select.unfavourited_two": "{count} צ'אטים הוסרו מהמועדפים",
   "alert.reacted": "הגיב/ה להודעה שלך",
-  "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.on": "תוויות: {names}",
+  "labels.menu": "הוסף תווית לצ'אט",
+  "labels.sheetTitle": "הוסף תווית לצ'אט",
+  "labels.sheetHint": "סמן את התוויות שהצ'אט הזה צריך לקבל.",
+  "labels.none": "עדיין אין לך תוויות. צור תווית ואז הוסף אותה לצ'אט הזה.",
+  "labels.new": "תווית חדשה",
+  "labels.saved": "התוויות נשמרו",
 };

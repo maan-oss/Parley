@@ -127,7 +127,7 @@ export const ka: Translation<typeof en> = {
   "reason.nearbyUnder": "1 კმ-ზე ნაკლებ მანძილზე თქვენგან",
   "reason.language": "ლაპარაკობს: {languages}",
   "reason.interest": "უყვარს: {interests}",
-  "reason.mutual_one": "{count} friend in common", // en
+  "reason.mutual_one": "{count} საერთო მეგობარი",
   "reason.mutual_other": "{count} საერთო მეგობარი",
   "sayHi.title": "მისალმება: {name}",
   "sayHi.text": "საჭიროების შემთხვევაში დაამატეთ მოკლე შენიშვნა. {name} შეძლებს მიიღოს ან უარი თქვას. თუ უარს იტყვის, სხვას არავის ეტყვიან, და {days} დღის შემდეგ ისევ შეძლებთ მოთხოვნის გაგზავნას.",
@@ -170,15 +170,15 @@ export const ka: Translation<typeof en> = {
   "translate.same": "ეს შეტყობინება უკვე ენაზე არის: {language}.",
   "translate.autoTitle": "ახალი შეტყობინებების თარგმნა",
   "translate.autoText": "ამ ჩატში სხვების შეტყობინებები ჩამოსვლისთანავე ჩანს ენაზე: {language}. თარგმანს მხოლოდ თქვენ ხედავთ.",
-  "translate.labelPhone": "Translated to {language} on this phone", // en
-  "translate.labelDevice": "Translated to {language} on this device", // en
-  "translate.labelServer": "Translated to {language} by Parley’s server", // en
-  "translate.downloading": "Getting {language} ready on this device…", // en
-  "translate.downloadingPercent": "Getting {language} ready on this device… {percent}", // en
-  "translate.downloadingPhone": "Getting {language} ready on this phone…", // en
-  "translate.tapToStart": "Translate to {language} on this device", // en
-  "translate.serverTitle": "Translate with Parley’s server?", // en
-  "translate.serverBody": "The message’s words leave this device for translating, and aren’t kept.", // en
-  "translate.serverBodyPhone": "The message’s words leave your phone for translating, and aren’t kept.", // en
-  "translate.notNow": "Not now", // en
+  "translate.labelPhone": "ნათარგმნია {language} ენაზე ამ ტელეფონზე",
+  "translate.labelDevice": "ნათარგმნია {language} ენაზე ამ მოწყობილობაზე",
+  "translate.labelServer": "ნათარგმნია {language} ენაზე Parley-ის სერვერის მიერ",
+  "translate.downloading": "{language} ემზადება ამ მოწყობილობაზე…",
+  "translate.downloadingPercent": "{language} ემზადება ამ მოწყობილობაზე… {percent}",
+  "translate.downloadingPhone": "{language} ემზადება ამ ტელეფონზე…",
+  "translate.tapToStart": "თარგმნა {language} ენაზე ამ მოწყობილობაზე",
+  "translate.serverTitle": "ითარგმნოს Parley-ის სერვერით?",
+  "translate.serverBody": "შეტყობინების სიტყვები თარგმნისთვის ტოვებს ამ მოწყობილობას და არ ინახება.",
+  "translate.serverBodyPhone": "შეტყობინების სიტყვები თარგმნისთვის ტოვებს თქვენს ტელეფონს და არ ინახება.",
+  "translate.notNow": "ახლა არა",
 };

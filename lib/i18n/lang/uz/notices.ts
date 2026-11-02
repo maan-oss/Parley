@@ -51,52 +51,52 @@ export const uz: Translation<typeof en> = {
   "rule.tagsAdmins": "{who} bu guruh sozlamalarini o‘zgartirib, a’zo yorliqlarini belgilashni faqat administratorlarga ruxsat etdi",
   "rule.tagsAdminsYou": "Siz bu guruh sozlamalarini o‘zgartirib, a’zo yorliqlarini belgilashni faqat administratorlarga ruxsat etdingiz",
   "rule.tagsAll": "{who} bu guruh sozlamalarini o‘zgartirib, har bir a’zoga o‘z yorlig‘ini belgilashga ruxsat etdi",
-  "rule.viralAdmins": "{who} changed this group's settings to allow only admins to share messages forwarded many times", // en
-  "rule.viralAdminsYou": "You changed this group's settings to allow only admins to share messages forwarded many times", // en
-  "rule.viralAll": "{who} changed this group's settings to allow all members to share messages forwarded many times", // en
-  "rule.viralAllYou": "You changed this group's settings to allow all members to share messages forwarded many times", // en
+  "rule.viralAdmins": "{who} guruh sozlamalarini o‘zgartirdi: ko‘p marta yo‘naltirilgan xabarlarni faqat administratorlar ulasha oladi",
+  "rule.viralAdminsYou": "Siz guruh sozlamalarini o‘zgartirdingiz: ko‘p marta yo‘naltirilgan xabarlarni faqat administratorlar ulasha oladi",
+  "rule.viralAll": "{who} guruh sozlamalarini o‘zgartirdi: barcha a’zolar ko‘p marta yo‘naltirilgan xabarlarni ulasha oladi",
+  "rule.viralAllYou": "Siz guruh sozlamalarini o‘zgartirdingiz: barcha a’zolar ko‘p marta yo‘naltirilgan xabarlarni ulasha oladi",
   "rule.tagsAllYou": "Siz bu guruh sozlamalarini o‘zgartirib, har bir a’zoga o‘z yorlig‘ini belgilashga ruxsat etdingiz",
   "historyShared": "{who} yaqinda yuborilgan xabarlarni {names} bilan ulashdi",
   "historySharedYou": "Siz yaqinda yuborilgan xabarlarni {names} bilan ulashdingiz",
   "historySharedWithYou": "{who} yaqinda yuborilgan xabarlarni siz bilan ulashdi",
-  "family.started": "You now supervise {teen}’s account. Alerts about it come here. You can’t see their messages.", // en
-  "family.startedTeen": "{parent} now supervises your account. They can’t read your messages or see who you talk to. Settings → Family shows exactly what they can see.", // en
-  "family.changed": "You changed {teen}’s family settings", // en
-  "family.changedTeen": "{parent} changed your family settings. Settings → Family shows them.", // en
-  "family.inGroup_one": "{teen} is now in a group of {count} person", // en
-  "family.inGroup_other": "{teen} is now in a group of {count} people", // en
-  "family.inGroupTeen_one": "{parent} was told you’re now in a group of {count} person", // en
-  "family.inGroupTeen_other": "{parent} was told you’re now in a group of {count} people", // en
-  "family.leftGroup_one": "{teen} left a group of {count} person", // en
-  "family.leftGroup_other": "{teen} left a group of {count} people", // en
-  "family.leftGroupTeen_one": "{parent} was told you left a group of {count} person", // en
-  "family.leftGroupTeen_other": "{parent} was told you left a group of {count} people", // en
-  "family.removedGroup_one": "{teen} was removed from a group of {count} person", // en
-  "family.removedGroup_other": "{teen} was removed from a group of {count} people", // en
-  "family.removedGroupTeen_one": "{parent} was told you were removed from a group of {count} person", // en
-  "family.removedGroupTeen_other": "{parent} was told you were removed from a group of {count} people", // en
-  "family.groupSize": "A group {teen} is in has reached {size} people", // en
-  "family.groupSizeTeen": "{parent} was told a group you’re in has reached {size} people", // en
-  "family.request": "{teen} got a message request", // en
-  "family.requestTeen": "{parent} was told you got a message request", // en
-  "family.askMessage": "Someone new wants to message {teen}. Open Settings → Family to say yes or no.", // en
-  "family.askMessageTeen": "Someone new wants to message you. {parent} was asked to say yes or no first.", // en
-  "family.askGroup_one": "Someone wants to add {teen} to a group of {count} person. Open Settings → Family to say yes or no.", // en
-  "family.askGroup_other": "Someone wants to add {teen} to a group of {count} people. Open Settings → Family to say yes or no.", // en
-  "family.askGroupTeen_one": "Someone wants to add you to a group of {count} person. {parent} was asked to say yes or no first.", // en
-  "family.askGroupTeen_other": "Someone wants to add you to a group of {count} people. {parent} was asked to say yes or no first.", // en
-  "family.allowedMessage": "You said yes to a message request for {teen}. It’s theirs to accept or not.", // en
-  "family.allowedMessageTeen": "{parent} said yes to a message request. It’s in your message requests, for you to accept or not.", // en
-  "family.declinedMessage": "You said no to a message request for {teen}", // en
-  "family.declinedMessageTeen": "{parent} said no to a message request for you", // en
-  "family.allowedGroup": "You said yes to adding {teen} to a group", // en
-  "family.allowedGroupTeen": "{parent} said yes to adding you to a group", // en
-  "family.declinedGroup": "You said no to adding {teen} to a group", // en
-  "family.declinedGroupTeen": "{parent} said no to adding you to a group", // en
-  "family.endAsked": "{teen} asked to end supervision. It ends in 7 days, or now if you agree in Settings → Family.", // en
-  "family.endAskedTeen": "You asked to end supervision, and {parent} was told. It ends in 7 days, or sooner if they agree.", // en
-  "family.endKept": "{teen} chose to keep supervision", // en
-  "family.endKeptTeen": "You chose to keep supervision, and {parent} was told", // en
-  "family.ended": "Supervision of {teen}’s account has ended. Their settings are theirs to change again.", // en
-  "family.endedTeen": "Supervision by {parent} has ended. Your settings are yours to change again.", // en
+  "family.started": "Endi siz {teen} ning hisobini nazorat qilasiz. U haqidagi ogohlantirishlar shu yerga keladi. Uning xabarlarini ko‘ra olmaysiz.",
+  "family.startedTeen": "{parent} endi hisobingizni nazorat qiladi. U xabarlaringizni o‘qiy olmaydi va kim bilan gaplashishingizni ko‘ra olmaydi. Sozlamalar → Oila bo‘limida u nimalarni ko‘ra olishi aniq ko‘rsatilgan.",
+  "family.changed": "Siz {teen} ning oila sozlamalarini o‘zgartirdingiz",
+  "family.changedTeen": "{parent} oila sozlamalaringizni o‘zgartirdi. Ularni Sozlamalar → Oila bo‘limida ko‘rasiz.",
+  "family.inGroup_one": "{teen} endi {count} kishilik guruhda",
+  "family.inGroup_other": "{teen} endi {count} kishilik guruhda",
+  "family.inGroupTeen_one": "{parent} ga endi {count} kishilik guruhda ekaningiz haqida xabar berildi",
+  "family.inGroupTeen_other": "{parent} ga endi {count} kishilik guruhda ekaningiz haqida xabar berildi",
+  "family.leftGroup_one": "{teen} {count} kishilik guruhdan chiqdi",
+  "family.leftGroup_other": "{teen} {count} kishilik guruhdan chiqdi",
+  "family.leftGroupTeen_one": "{parent} ga {count} kishilik guruhdan chiqqaningiz haqida xabar berildi",
+  "family.leftGroupTeen_other": "{parent} ga {count} kishilik guruhdan chiqqaningiz haqida xabar berildi",
+  "family.removedGroup_one": "{teen} {count} kishilik guruhdan chiqarildi",
+  "family.removedGroup_other": "{teen} {count} kishilik guruhdan chiqarildi",
+  "family.removedGroupTeen_one": "{parent} ga {count} kishilik guruhdan chiqarilganingiz haqida xabar berildi",
+  "family.removedGroupTeen_other": "{parent} ga {count} kishilik guruhdan chiqarilganingiz haqida xabar berildi",
+  "family.groupSize": "{teen} a’zo bo‘lgan guruhda {size} kishi bo‘ldi",
+  "family.groupSizeTeen": "{parent} ga siz a’zo bo‘lgan guruhda {size} kishi bo‘lgani haqida xabar berildi",
+  "family.request": "{teen} ga xabar so‘rovi keldi",
+  "family.requestTeen": "{parent} ga sizga xabar so‘rovi kelgani haqida xabar berildi",
+  "family.askMessage": "Yangi kimdir {teen} ga xabar yozmoqchi. Ha yoki yo‘q deyish uchun Sozlamalar → Oila bo‘limini oching.",
+  "family.askMessageTeen": "Yangi kimdir sizga xabar yozmoqchi. Avval {parent} dan ha yoki yo‘q deyishi so‘raldi.",
+  "family.askGroup_one": "Kimdir {teen} ni {count} kishilik guruhga qo‘shmoqchi. Ha yoki yo‘q deyish uchun Sozlamalar → Oila bo‘limini oching.",
+  "family.askGroup_other": "Kimdir {teen} ni {count} kishilik guruhga qo‘shmoqchi. Ha yoki yo‘q deyish uchun Sozlamalar → Oila bo‘limini oching.",
+  "family.askGroupTeen_one": "Kimdir sizni {count} kishilik guruhga qo‘shmoqchi. Avval {parent} dan ha yoki yo‘q deyishi so‘raldi.",
+  "family.askGroupTeen_other": "Kimdir sizni {count} kishilik guruhga qo‘shmoqchi. Avval {parent} dan ha yoki yo‘q deyishi so‘raldi.",
+  "family.allowedMessage": "Siz {teen} ga kelgan xabar so‘roviga ha dedingiz. Uni qabul qilish yoki qilmaslik uning o‘ziga bog‘liq.",
+  "family.allowedMessageTeen": "{parent} xabar so‘roviga ha dedi. U xabar so‘rovlaringizda turibdi, qabul qilish yoki qilmaslik o‘zingizga bog‘liq.",
+  "family.declinedMessage": "Siz {teen} ga kelgan xabar so‘roviga yo‘q dedingiz",
+  "family.declinedMessageTeen": "{parent} sizga kelgan xabar so‘roviga yo‘q dedi",
+  "family.allowedGroup": "Siz {teen} ni guruhga qo‘shishga ha dedingiz",
+  "family.allowedGroupTeen": "{parent} sizni guruhga qo‘shishga ha dedi",
+  "family.declinedGroup": "Siz {teen} ni guruhga qo‘shishga yo‘q dedingiz",
+  "family.declinedGroupTeen": "{parent} sizni guruhga qo‘shishga yo‘q dedi",
+  "family.endAsked": "{teen} nazoratni tugatishni so‘radi. U 7 kundan keyin tugaydi, Sozlamalar → Oila bo‘limida rozi bo‘lsangiz esa hozir tugaydi.",
+  "family.endAskedTeen": "Siz nazoratni tugatishni so‘radingiz va {parent} ga xabar berildi. U 7 kundan keyin tugaydi, u rozi bo‘lsa, ertaroq.",
+  "family.endKept": "{teen} nazoratni saqlab qolishni tanladi",
+  "family.endKeptTeen": "Siz nazoratni saqlab qolishni tanladingiz va {parent} ga xabar berildi",
+  "family.ended": "{teen} hisobini nazorat qilish tugadi. Uning sozlamalarini endi o‘zi o‘zgartira oladi.",
+  "family.endedTeen": "{parent} tomonidan nazorat tugadi. Sozlamalaringizni endi o‘zingiz o‘zgartira olasiz.",
 };

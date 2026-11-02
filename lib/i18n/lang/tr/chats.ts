@@ -85,6 +85,13 @@ export const tr: Translation<typeof en> = {
   "favorites.rowTitle": "Sık kullanılan",
   "favorites.rowHint": "Sık kullanılanlarda gösterilir",
   "folders.new": "Yeni klasör",
+  "folders.auto": "Kendiliğinden ekle",
+  "folders.leaveOut": "Dışarıda bırak",
+  "folders.rule.groups": "Tüm gruplar",
+  "folders.rule.direct": "Tüm bire bir sohbetler",
+  "folders.rule.unread": "Tüm okunmamış sohbetler",
+  "folders.rule.excludeMuted": "Sessize alınan sohbetler",
+  "folders.rule.excludeRead": "Okuduğunuz sohbetler",
   "folders.edit": "Klasörü düzenle",
   "folders.name": "Klasör adı",
   "folders.chats": "Bu klasördeki sohbetler",
@@ -133,11 +140,11 @@ export const tr: Translation<typeof en> = {
   "desktop.title": "Parley masaüstü",
   "desktop.hint": "Başlamak için bir sohbet seçin. Tüm sohbet ve mesajlarda arama yapmak için {keys} kullanın.",
   "desktop.signedIn": "{name} olarak giriş yapıldı",
-  "keys.ctrl": "Ctrl",
-  "keys.alt": "Alt",
-  "keys.shift": "Shift",
-  "keys.enter": "Enter",
-  "keys.esc": "Esc",
+  "keys.ctrl": "Ctrl", // en
+  "keys.alt": "Alt", // en
+  "keys.shift": "Shift", // en
+  "keys.enter": "Enter", // en
+  "keys.esc": "Esc", // en
   "keys.space": "Boşluk",
   "new.search": "Ad, kullanıcı adı veya telefon",
   "new.broadcastHint": "Tek mesajı birçok kişiye gönderin",
@@ -169,7 +176,7 @@ export const tr: Translation<typeof en> = {
   "nav.calls": "Aramalar",
   "nav.settings": "Ayarlar",
   "nav.updatesNew": "{label}, yeni güncellemeler",
-  "nav.badgeMax": "{count}+",
+  "nav.badgeMax": "{count}+", // en
   "nav.profile": "Profiliniz",
   "nav.search": "Ara (Ctrl K)",
   "nav.themeLight": "Tema: açık",
@@ -188,7 +195,7 @@ export const tr: Translation<typeof en> = {
   "palette.fromYou": "Siz: {text}",
   "palette.contact": "Kişi",
   "palette.group": "Grup",
-  "palette.messageIn": "{chat} · {sender}",
+  "palette.messageIn": "{chat} · {sender}", // en
   "palette.noMatch": "“{query}” ile eşleşen bir şey yok.",
   "palette.move": "taşı",
   "palette.open": "aç",
@@ -196,7 +203,7 @@ export const tr: Translation<typeof en> = {
   "alert.locked": "Kilitli bir sohbette yeni mesaj",
   "alert.newMessage": "Yeni mesaj",
   "alert.mentioned": "{name}, {chat} sohbetinde sizden bahsetti",
-  "alert.fromSender": "{name}: {text}",
+  "alert.fromSender": "{name}: {text}", // en
   "refreshed": "Güncel",
   "search.archived": "Arşivlenmiş sohbetlerde ara",
   "search.messages": "Mesajlar",
@@ -276,12 +283,12 @@ export const tr: Translation<typeof en> = {
   "reminder.setAt": "Hatırlat: {when}",
   "reminder.setFor": "Hatırlatıcı kuruldu: {when}",
   "reminder.tomorrowAt": "Yarın {time}",
-  "reminder.dayAt": "{day}, {time}",
+  "reminder.dayAt": "{day}, {time}", // en
   "reminder.remove": "Hatırlatıcıyı kaldır",
   "reminder.removed": "Hatırlatıcı kaldırıldı",
   "reminder.badTime": "Bir dakika sonrası ile bir yıl sonrası arasında bir zaman seçin.",
   "reminder.note": "Bu hatırlatıcıyı yalnızca siz görürsünüz. Neyle ilgili olduğu cihazlarınızda şifreli kalır: Parley’in sunucusu yalnızca size ne zaman hatırlatacağını bilir.",
-  "reminder.body": "{name}: {text}",
+  "reminder.body": "{name}: {text}", // en
   "reminder.bodyIn": "{chat} · {name}: {text}",
   "reminder.from": "{name} adlı kişiden bir mesaj",
   "reminder.fromIn": "{chat} içinde {name} adlı kişiden bir mesaj",
@@ -327,18 +334,11 @@ export const tr: Translation<typeof en> = {
   "select.unfavourited_one": "{count} sohbet sık kullanılanlardan çıkarıldı",
   "select.unfavourited_other": "{count} sohbet sık kullanılanlardan çıkarıldı",
   "alert.reacted": "Mesajınıza tepki verdi",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
-  "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.on": "Etiketler: {names}",
+  "labels.menu": "Sohbeti etiketle",
+  "labels.sheetTitle": "Sohbeti etiketle",
+  "labels.sheetHint": "Bu sohbette olmasını istediğiniz etiketleri işaretleyin.",
+  "labels.none": "Henüz etiketiniz yok. Bir etiket oluşturup bu sohbete ekleyin.",
+  "labels.new": "Yeni etiket",
+  "labels.saved": "Etiketler kaydedildi",
 };

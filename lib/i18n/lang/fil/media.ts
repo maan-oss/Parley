@@ -19,6 +19,7 @@ export const fil: Translation<typeof en> = {
   "playVideo": "I-play ang video",
   "videoLength": "Klip ng video · {length}",
   "tapToLoad": "Pindutin para i-load",
+  "notContact": "Hindi mo contact",
   "loadPhoto": "I-load ang larawan",
   "loadPhotos_one": "I-load ang {count} larawan",
   "loadPhotos_other": "I-load ang {count} larawan",
@@ -328,8 +329,7 @@ export const fil: Translation<typeof en> = {
   "scan.filter.color": "Kulay",
   "scan.filter.gray": "Grayscale",
   "scan.send": "Ipadala",
+  "scan.reading": "Binabasa ang text…",
+  "scan.skipReading": "Laktawan ang pagbasa ng text",
   "viewer.playMotion": "I-play ang galaw",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

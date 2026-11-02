@@ -14,6 +14,13 @@ export const sk: Translation<typeof en> = {
   "members_one": "{count} člen",
   "members_other": "{count} členov",
   "members_few": "{count} členovia",
+  "membersSeeAll_one": "See all {count}", // en
+  "membersSeeAll_other": "See all {count}", // en
+  "membersSeeAllHint": "Search by name or username", // en
+  "membersSearch": "Search members", // en
+  "membersNoMatch": "No member matches “{query}”", // en
+  "membersFound_one": "{count} member found", // en
+  "membersFound_other": "{count} members found", // en
   "subtitle.group_one": "Skupina · {count} člen",
   "subtitle.group_other": "Skupina · {count} členov",
   "subtitle.group_few": "Skupina · {count} členovia",
@@ -208,6 +215,11 @@ export const sk: Translation<typeof en> = {
   "translate.tipOne": "Ak chcete preložiť len jednu správu, podržte ju a potom vyberte Preložiť.",
   "translate.tipOriginal": "Pod prekladom ťuknite na Zobraziť originál a uvidíte slová tak, ako boli odoslané.",
   "translate.tipPrivacy": "Preklad robí prekladová služba Parley. Výsledok vidíte len vy a vaše vlastné správy sa posielajú tak, ako ste ich napísali.",
+  "translate.tipDevice": "Ak je to možné, prekladá toto zariadenie, takže slová zostávajú na ňom. Výsledok vidíte iba vy a vaše vlastné správy sa odosielajú tak, ako ste ich napísali.",
+  "translate.server": "Použiť server Parley",
+  "translate.serverOn": "Keď to toto zariadenie nezvládne, slová sa odošlú na server Parley, ktorý nič neuchováva.",
+  "translate.serverOff": "Prekladá iba toto zariadenie. Správy, ktoré nezvládne, zostanú bez zmeny.",
+  "translate.serverAsk": "Parley sa opýta, keď toto zariadenie prvýkrát nedokáže správu preložiť.",
   "privacy.name": "Súkromie konverzácie",
   "privacy.onShort": "Bez exportovania, preposielania a ukladania médií",
   "privacy.offShort": "Zastaviť exportovanie, preposielanie a ukladanie médií",
@@ -330,6 +342,19 @@ export const sk: Translation<typeof en> = {
   "notify.vibrateLong": "Dlhé",
   "notify.vibrateNone": "Toto zariadenie pre Parley nevibruje. Voľba sa napriek tomu uplatní na vašom telefóne.",
   "notify.vibrateHint": "Správa v tomto chate takto zavibruje, keď je Parley otvorený, a upozornenia tiež, kde to telefón umožňuje.",
+  "mediaDownload.title": "Automatické sťahovanie médií",
+  "mediaDownload.default": "Predvolené",
+  "mediaDownload.always": "Vždy",
+  "mediaDownload.never": "Nikdy",
+  "mediaDownload.defaultSub": "Podľa zoznamov v Nastaveniach pre každú sieť",
+  "mediaDownload.alwaysSub": "Fotky, videá, zvuky a dokumenty sa načítavajú samy v akejkoľvek sieti",
+  "mediaDownload.alwaysGroupSub": "Všetko sa načítava samo v akejkoľvek sieti, od všetkých tu, či sú vo vašich kontaktoch, alebo nie",
+  "mediaDownload.neverSub": "Všetko čaká, kým naň neklepnete",
+  "mediaDownload.rowDefault": "Predvolené: podľa Nastavení",
+  "mediaDownload.rowAlways": "Vždy: načíta sa samo",
+  "mediaDownload.rowNever": "Nikdy: čaká na klepnutie",
+  "mediaDownload.note": "Vaše vlastné médiá sa zobrazujú vždy. Súbor väčší ako 100 MB vždy čaká na klepnutie.",
+  "mediaDownload.waitingNote": "Kým tento chat neprijmete, médiá od ľudí, ktorí nie sú vašimi kontaktmi, čakajú na klepnutie, nech zvolíte čokoľvek.",
   "notify.summary": "{tone} · vibrácie: {vibration}",
   "notify.note": "Platí iba pre tento chat na všetkých vašich zariadeniach. Upozornenia pri zatvorenom Parley používajú vlastný zvuk telefónu a pri nastavení Tichý prichádzajú potichu.",
   "common.title_one": "{count} spoločná skupina",
@@ -367,74 +392,51 @@ export const sk: Translation<typeof en> = {
   "encryption.scan.otherBody": "Požiadajte používateľa {name}, aby otvoril bezpečnostné číslo vašej konverzácie a ukázal kód.",
   "encryption.scan.noCamera": "Kamera nie je k dispozícii",
   "encryption.scan.noCameraBody": "Povoľte Parley prístup ku kamere alebo namiesto toho porovnajte čísla s používateľom {name}.",
-  "encryption.directory.checking": "Checking Parley’s key directory…", // en
-  "encryption.directory.checked": "Checked in Parley’s key directory · {when}", // en
-  "encryption.directory.unchecked": "Not checked in Parley’s key directory yet", // en
-  "encryption.directory.how": "How this works", // en
-  "encryption.directory.failed": "These keys don’t match Parley’s key directory", // en
-  "encryption.directory.failedBody": "Your app couldn’t confirm that the keys it was given for {name} are the ones Parley lists for everyone. Compare safety numbers in person before you share anything private.", // en
-  "encryption.directory.howTitle": "Key directory", // en
-  "encryption.directory.howHeading": "Everyone sees the same list of keys", // en
-  "encryption.directory.howIntro": "Your app checked that the keys it uses to encrypt to {name} are in Parley’s key directory.", // en
-  "encryption.directory.howFailed": "This time the check failed: the keys your app was given for {name} weren’t in the list everyone sees, or the list wasn’t the one your app saw before.", // en
-  "encryption.directory.howList": "The key directory is a public list of every key Parley hands out. Keys are only ever added to it. Nothing in it can be changed or taken out.", // en
-  "encryption.directory.howSame": "Everyone’s app sees the same list. Each time yours looks, it checks that the list has only grown since the last time.", // en
-  "encryption.directory.howFool": "To slip in a key that isn’t {name}’s, Parley would have to show different lists to different people. Your app checks for that.", // en
-  "encryption.directory.howOwn": "{name}’s app watches the list for their own account and warns them if a key shows up that isn’t one of their devices. Yours does the same for you.", // en
-  "encryption.directory.howFoot": "This happens on its own, in the background. Comparing safety numbers in person is still the surest check.", // en
-  "translate.tipDevice": "This device does the translating when it can, so the words stay on it. Only you see the result, and your own messages go as you wrote them.", // en
-  "translate.server": "Use Parley’s server", // en
-  "translate.serverOn": "When this device can’t, the words go to Parley’s server, which keeps nothing.", // en
-  "translate.serverOff": "Only this device translates. Messages it can’t do stay as they are.", // en
-  "translate.serverAsk": "Parley asks the first time this device can’t translate a message.", // en
-  "business.mark": "Business", // en
-  "business.markLabel": "Business account", // en
-  "business.hours": "Hours", // en
-  "business.openNow": "Open now", // en
-  "business.closedNow": "Closed now", // en
-  "business.awayNow": "Away right now", // en
-  "business.closesAt": "Closes at {time}", // en
-  "business.opensToday": "Opens today at {time}", // en
-  "business.opensTomorrow": "Opens tomorrow at {time}", // en
-  "business.opensOn": "Opens {day} at {time}", // en
-  "business.allDay": "Open 24 hours", // en
-  "business.closedDay": "Closed", // en
+  "encryption.directory.checking": "Kontroluje sa adresár kľúčov Parley…",
+  "encryption.directory.checked": "Skontrolované v adresári kľúčov Parley · {when}",
+  "encryption.directory.unchecked": "Zatiaľ neskontrolované v adresári kľúčov Parley",
+  "encryption.directory.how": "Ako to funguje",
+  "encryption.directory.failed": "Tieto kľúče nezodpovedajú adresáru kľúčov Parley",
+  "encryption.directory.failedBody": "Vaša aplikácia nemohla potvrdiť, že kľúče, ktoré dostala pre používateľa {name}, sú tie, ktoré Parley uvádza pre všetkých. Než zdieľate niečo súkromné, porovnajte bezpečnostné čísla osobne.",
+  "encryption.directory.howTitle": "Adresár kľúčov",
+  "encryption.directory.howHeading": "Všetci vidia rovnaký zoznam kľúčov",
+  "encryption.directory.howIntro": "Vaša aplikácia overila, že kľúče, ktorými šifruje správy pre používateľa {name}, sú v adresári kľúčov Parley.",
+  "encryption.directory.howFailed": "Tentoraz kontrola zlyhala: kľúče, ktoré vaša aplikácia dostala pre používateľa {name}, neboli v zozname, ktorý vidia všetci, alebo zoznam nebol tým, ktorý vaša aplikácia videla predtým.",
+  "encryption.directory.howList": "Adresár kľúčov je verejný zoznam všetkých kľúčov, ktoré Parley vydáva. Kľúče sa do neho iba pridávajú. Nič v ňom nemožno zmeniť ani odstrániť.",
+  "encryption.directory.howSame": "Aplikácia každého vidí rovnaký zoznam. Tá vaša pri každom nahliadnutí kontroluje, že zoznam od minule iba pribudol.",
+  "encryption.directory.howFool": "Aby bolo možné podsunúť kľúč, ktorý nepatrí používateľovi {name}, muselo by sa rôznym ľuďom ukazovať rôzne zoznamy. Vaša aplikácia to kontroluje.",
+  "encryption.directory.howOwn": "Aplikácia používateľa {name} sleduje zoznam kvôli jeho vlastnému účtu a upozorní ho, ak sa objaví kľúč, ktorý nepatrí žiadnemu z jeho zariadení. Tá vaša robí to isté pre vás.",
+  "encryption.directory.howFoot": "Deje sa to samo, na pozadí. Osobné porovnanie bezpečnostných čísel je stále najistejšia kontrola.",
+  "business.mark": "Firma",
+  "business.markLabel": "Firemný účet",
+  "business.hours": "Otváracie hodiny",
+  "business.openNow": "Práve otvorené",
+  "business.closedNow": "Práve zatvorené",
+  "business.awayNow": "Práve neprítomní",
+  "business.closesAt": "Zatvára o {time}",
+  "business.opensToday": "Dnes otvára o {time}",
+  "business.opensTomorrow": "Zajtra otvára o {time}",
+  "business.opensOn": "Otvára {day} o {time}",
+  "business.allDay": "Otvorené nonstop",
+  "business.closedDay": "Zatvorené",
   "business.dayHours": "{open} – {close}", // en
-  "business.theirTime": "Times are {city} time", // en
-  "business.address": "Address", // en
-  "business.website": "Website", // en
-  "business.email": "Email", // en
-  "business.catalogue": "Catalogue", // en
-  "business.catalogueCount_one": "{count} item", // en
-  "business.catalogueCount_other": "{count} items", // en
-  "business.catalogueEmpty": "Nothing in the catalogue yet.", // en
-  "business.catalogueFailed": "The catalogue didn’t load.", // en
-  "business.publicNote": "A business profile is public. Your chats with a business are end-to-end encrypted, like every chat on Parley.", // en
-  "business.item.ask": "Ask about this", // en
-  "business.item.openLink": "Open link", // en
-  "business.item.noPrice": "Ask for price", // en
-  "business.item.photo": "Photo {n} of {count}", // en
-  "business.item.open": "Open {name}", // en
-  "business.labels": "Labels", // en
-  "business.labelsNone": "None", // en
-  "mediaDownload.title": "Media auto-download", // en
-  "mediaDownload.default": "Default", // en
-  "mediaDownload.always": "Always", // en
-  "mediaDownload.never": "Never", // en
-  "mediaDownload.defaultSub": "As your lists in Settings say for each network", // en
-  "mediaDownload.alwaysSub": "Photos, videos, audio and documents load by themselves on any network", // en
-  "mediaDownload.alwaysGroupSub": "Everything loads by itself on any network, from everyone here, contacts or not", // en
-  "mediaDownload.neverSub": "Everything waits until you tap it", // en
-  "mediaDownload.rowDefault": "Default: as Settings says", // en
-  "mediaDownload.rowAlways": "Always: loads by itself", // en
-  "mediaDownload.rowNever": "Never: waits for a tap", // en
-  "mediaDownload.note": "Your own media always shows. A file over 100 MB always waits for a tap.", // en
-  "mediaDownload.waitingNote": "Until you accept this chat, media from people who aren’t your contacts waits for a tap, whatever you pick here.", // en
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "business.theirTime": "Časy podľa miestneho času: {city}",
+  "business.address": "Adresa",
+  "business.website": "Web",
+  "business.email": "E-mail",
+  "business.catalogue": "Katalóg",
+  "business.catalogueCount_one": "{count} položka",
+  "business.catalogueCount_other": "{count} položiek",
+  "business.catalogueCount_few": "{count} položky",
+  "business.catalogueCount_many": "{count} položky",
+  "business.catalogueEmpty": "V katalógu zatiaľ nič nie je.",
+  "business.catalogueFailed": "Katalóg sa nenačítal.",
+  "business.publicNote": "Firemný profil je verejný. Vaše chaty s firmou sú šifrované end-to-end ako každý chat v Parley.",
+  "business.item.ask": "Opýtať sa na to",
+  "business.item.openLink": "Otvoriť odkaz",
+  "business.item.noPrice": "Opýtajte sa na cenu",
+  "business.item.photo": "Fotka {n} z {count}",
+  "business.item.open": "Otvoriť: {name}",
+  "business.labels": "Štítky",
+  "business.labelsNone": "Žiadne",
 };

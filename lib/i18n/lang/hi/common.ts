@@ -32,10 +32,10 @@ export const hi: Translation<typeof en> = {
   "presence.lastSeenToday": "आख़िरी बार आज {time} पर देखा गया",
   "presence.lastSeenYesterday": "आख़िरी बार कल {time} पर देखा गया",
   "presence.lastSeenOn": "आख़िरी बार {date} को देखा गया",
-  "size.bytes": "{n} B",
-  "size.kilobytes": "{n} KB",
-  "size.megabytes": "{n} MB",
-  "size.gigabytes": "{n} GB",
+  "size.bytes": "{n} B", // en
+  "size.kilobytes": "{n} KB", // en
+  "size.megabytes": "{n} MB", // en
+  "size.gigabytes": "{n} GB", // en
   "languageName.en": "अंग्रेज़ी",
   "languageName.hi": "हिन्दी",
   "languageName.es": "स्पेनिश",
@@ -109,8 +109,8 @@ export const hi: Translation<typeof en> = {
   "languageAll": "सभी भाषाएँ",
   "languageNone": "\"{query}\" से मेल खाती कोई भाषा नहीं मिली",
   "languageButton": "भाषा: {name}",
-  "title.page": "{page} · Parley",
-  "title.unread": "({count}) {title}",
+  "title.page": "{page} · Parley", // en
+  "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "पेज नहीं मिला",
   "notFound.title": "यह पेज यहाँ नहीं है",
   "notFound.text": "हो सकता है लिंक टूटा हुआ हो या पेज कहीं और चला गया हो। आपकी चैट वहीं हैं जहाँ आपने छोड़ी थीं।",

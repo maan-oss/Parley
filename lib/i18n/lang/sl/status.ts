@@ -168,7 +168,7 @@ export const sl: Translation<typeof en> = {
   "compose.tooLongText": "Videoposnetki v posodobitvah so lahko dolgi do {max} sekund. Izberite krajši posnetek.",
   "compose.chooseAnother": "Izberite drug videoposnetek",
   "font.sans": "Čista",
-  "font.serif": "Serif", // en
+  "font.serif": "Klasična",
   "font.hand": "Pisava na roke",
   "font.condensed": "Ozka",
   "font.mono": "Pisalni stroj",
@@ -274,75 +274,85 @@ export const sl: Translation<typeof en> = {
   "music.part": "Del skladbe, ki se predvaja",
   "music.dragNote": "Povlecite po skladbi, da izberete 15 sekund, ki se predvajajo.",
   "music.another": "Izberi drugo",
-  "close.title": "Close friends", // en
-  "close.empty": "Choose who gets your close friends updates", // en
-  "close.edit": "Edit your close friends", // en
-  "close.editShort": "Edit", // en
-  "close.note": "When you share an update you can send it to your close friends only. They see a green ring on it, and nobody else gets it, whatever your status privacy says.", // en
-  "close.saved": "Close friends: {who}", // en
-  "close.cleared": "Your close friends list is empty", // en
-  "close.none": "No close friends yet", // en
-  "close.count_one": "{count} close friend", // en
-  "close.count_other": "{count} close friends", // en
-  "tile.closeLabel": "{label}, for close friends", // en
-  "share.whoTitle": "Who gets this update", // en
-  "share.rule": "My status privacy", // en
-  "share.note": "A close friends update goes only to the people on your list, even if your status privacy changes later, and shows a green ring.", // en
-  "schedule.button": "Schedule", // en
-  "schedule.set": "Shares {when}. Change the time", // en
+  "close.title": "Ožji prijatelji",
+  "close.empty": "Izberite, kdo dobiva posodobitve za ožje prijatelje",
+  "close.edit": "Uredi ožje prijatelje",
+  "close.editShort": "Uredi",
+  "close.note": "Ko delite posodobitev, jo lahko pošljete samo ožjim prijateljem. Na njej vidijo zeleni obroč, nihče drug je ne dobi, ne glede na zasebnost vašega stanja.",
+  "close.saved": "Ožji prijatelji: {who}",
+  "close.cleared": "Vaš seznam ožjih prijateljev je prazen",
+  "close.none": "Še ni ožjih prijateljev",
+  "close.count_one": "{count} ožji prijatelj",
+  "close.count_other": "{count} ožjih prijateljev",
+  "close.count_two": "{count} ožja prijatelja",
+  "close.count_few": "{count} ožji prijatelji",
+  "tile.closeLabel": "{label}, za ožje prijatelje",
+  "share.whoTitle": "Kdo dobi to posodobitev",
+  "share.rule": "Zasebnost mojega stanja",
+  "share.note": "Posodobitev za ožje prijatelje gre samo osebam na vašem seznamu, tudi če se zasebnost stanja pozneje spremeni, in ima zeleni obroč.",
+  "schedule.button": "Načrtuj",
+  "schedule.set": "Deli se: {when}. Spremenite čas",
   "schedule.shortWhen": "{day} {time}", // en
-  "schedule.clear": "Share now instead", // en
-  "schedule.title": "Schedule update", // en
-  "schedule.note": "The update is sealed on this device now, so Parley holds it without being able to read it. It’s shared at this time and lasts 24 hours from then. You can change or cancel it from My status.", // en
-  "schedule.confirm": "Schedule for {when}", // en
-  "schedule.shareLater": "Schedule update", // en
-  "schedule.booked": "Update scheduled for {when}", // en
-  "scheduled.title": "Scheduled", // en
-  "scheduled.hidden": "Scheduled on another device", // en
-  "scheduled.label": "Scheduled update: {what}, shares {when}", // en
-  "scheduled.closeLine": "Close friends · {what}", // en
-  "scheduled.edit": "Change the scheduled update", // en
-  "scheduled.cancel": "Cancel the scheduled update", // en
-  "scheduled.editTitle": "Scheduled update", // en
-  "scheduled.editNote": "It’s shared at the new time and lasts 24 hours from then.", // en
-  "scheduled.save": "Save for {when}", // en
-  "scheduled.shareNow": "Share now", // en
-  "scheduled.cancelShort": "Cancel it", // en
-  "scheduled.moved": "Update now shares {when}", // en
-  "scheduled.sharedNow": "Update shared", // en
-  "scheduled.cancelTitle": "Cancel this scheduled update?", // en
-  "scheduled.cancelBody": "It won’t be shared. Its photo or video is deleted from Parley’s server, and nobody it mentions gets a note.", // en
-  "scheduled.keep": "Keep it", // en
-  "scheduled.cancelConfirm": "Cancel update", // en
-  "scheduled.cancelled": "Scheduled update cancelled", // en
-  "scheduled.mentionNote": "Mention in your scheduled update", // en
-  "archive.title": "Archive", // en
-  "archive.open_one": "Archive, {count} update kept on this device", // en
-  "archive.open_other": "Archive, {count} updates kept on this device", // en
-  "archive.rowSub_one": "{count} update kept on this device", // en
-  "archive.rowSub_other": "{count} updates kept on this device", // en
-  "archive.onlyHere": "On this device only", // en
-  "archive.settings": "Archive settings", // en
-  "archive.offTitle": "The archive is off on this device", // en
-  "archive.offText": "New updates aren’t kept here. Turn on “Keep my updates in the archive on this device” to keep them.", // en
-  "archive.emptyTitle": "Nothing in your archive yet", // en
-  "archive.emptyText": "Your updates are kept here after they leave your status, on this device only.", // en
-  "archive.count_one": "{count} update", // en
-  "archive.count_other": "{count} updates", // en
+  "schedule.clear": "Deli zdaj",
+  "schedule.title": "Načrtuj posodobitev",
+  "schedule.note": "Posodobitev se zdaj šifrira v tej napravi, zato jo Parley hrani, ne da bi jo lahko prebral. Deli se ob tem času in traja 24 ur od takrat. Spremenite ali prekličete jo lahko v razdelku Moje stanje.",
+  "schedule.confirm": "Načrtuj za: {when}",
+  "schedule.shareLater": "Načrtuj posodobitev",
+  "schedule.booked": "Posodobitev načrtovana za: {when}",
+  "scheduled.title": "Načrtovano",
+  "scheduled.hidden": "Načrtovano v drugi napravi",
+  "scheduled.label": "Načrtovana posodobitev: {what}, deli se {when}",
+  "scheduled.closeLine": "Ožji prijatelji · {what}",
+  "scheduled.edit": "Spremeni načrtovano posodobitev",
+  "scheduled.cancel": "Prekliči načrtovano posodobitev",
+  "scheduled.editTitle": "Načrtovana posodobitev",
+  "scheduled.editNote": "Deli se ob novem času in traja 24 ur od takrat.",
+  "scheduled.save": "Shrani za: {when}",
+  "scheduled.shareNow": "Deli zdaj",
+  "scheduled.cancelShort": "Prekliči",
+  "scheduled.moved": "Posodobitev se bo delila: {when}",
+  "scheduled.sharedNow": "Posodobitev deljena",
+  "scheduled.cancelTitle": "Prekličem to načrtovano posodobitev?",
+  "scheduled.cancelBody": "Ne bo deljena. Njena fotografija ali video bosta izbrisana s strežnika Parleyja, nihče, ki je v njej omenjen, pa ne dobi obvestila.",
+  "scheduled.keep": "Obdrži",
+  "scheduled.cancelConfirm": "Prekliči posodobitev",
+  "scheduled.cancelled": "Načrtovana posodobitev preklicana",
+  "scheduled.mentionNote": "Omemba v načrtovani posodobitvi",
+  "archive.title": "Arhiv",
+  "archive.open_one": "Arhiv, posodobitve, shranjene v tej napravi: {count}",
+  "archive.open_other": "Arhiv, posodobitve, shranjene v tej napravi: {count}",
+  "archive.open_two": "Arhiv, posodobitve, shranjene v tej napravi: {count}",
+  "archive.open_few": "Arhiv, posodobitve, shranjene v tej napravi: {count}",
+  "archive.rowSub_one": "Posodobitve, shranjene v tej napravi: {count}",
+  "archive.rowSub_other": "Posodobitve, shranjene v tej napravi: {count}",
+  "archive.rowSub_two": "Posodobitve, shranjene v tej napravi: {count}",
+  "archive.rowSub_few": "Posodobitve, shranjene v tej napravi: {count}",
+  "archive.onlyHere": "Samo v tej napravi",
+  "archive.settings": "Nastavitve arhiva",
+  "archive.offTitle": "Arhiv je v tej napravi izklopljen",
+  "archive.offText": "Nove posodobitve se tu ne shranjujejo. Vklopite »Shranjuj moje posodobitve v arhiv v tej napravi«, da se bodo shranjevale.",
+  "archive.emptyTitle": "Vaš arhiv je še prazen",
+  "archive.emptyText": "Vaše posodobitve se tu shranijo, ko izginejo iz vašega stanja, samo v tej napravi.",
+  "archive.count_one": "{count} posodobitev",
+  "archive.count_other": "{count} posodobitev",
+  "archive.count_two": "{count} posodobitvi",
+  "archive.count_few": "{count} posodobitve",
   "archive.tile": "{what}, {date}", // en
-  "archive.liveLabel": "{label}, still on your status", // en
-  "archive.viewer": "Archived update", // en
-  "archive.shareAgain": "Share again", // en
-  "archive.delete": "Delete from archive", // en
-  "archive.deleteTitle": "Delete from the archive?", // en
-  "archive.deleteBody": "It’s deleted from this device. If it’s still on your status, it stays there until it expires.", // en
-  "archive.gone": "That update isn’t in the archive on this device any more.", // en
-  "archive.setting": "Keep my updates in the archive on this device", // en
-  "archive.settingNote": "Your updates are kept on this device only, never on Parley’s server, so you can see them and share them again after they expire. Up to your latest {max}. Signing out of this browser clears them.", // en
-  "archive.clear": "Clear the archive on this device", // en
-  "archive.clearTitle": "Clear the archive?", // en
-  "archive.clearBody_one": "{count} update kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearBody_other": "{count} updates kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearConfirm": "Clear", // en
-  "archive.cleared": "Archive cleared", // en
+  "archive.liveLabel": "{label}, še v vašem stanju",
+  "archive.viewer": "Arhivirana posodobitev",
+  "archive.shareAgain": "Deli znova",
+  "archive.delete": "Izbriši iz arhiva",
+  "archive.deleteTitle": "Izbrišem iz arhiva?",
+  "archive.deleteBody": "Izbrisana bo iz te naprave. Če je še v vašem stanju, tam ostane, dokler ne poteče.",
+  "archive.gone": "Te posodobitve ni več v arhivu v tej napravi.",
+  "archive.setting": "Shranjuj moje posodobitve v arhiv v tej napravi",
+  "archive.settingNote": "Vaše posodobitve se hranijo samo v tej napravi, nikoli na strežniku Parleyja, zato jih po izteku lahko vidite in delite znova. Do zadnjih {max}. Odjava iz tega brskalnika jih izbriše.",
+  "archive.clear": "Počisti arhiv v tej napravi",
+  "archive.clearTitle": "Počistim arhiv?",
+  "archive.clearBody_one": "Posodobitve, shranjene v tej napravi, bodo izbrisane: {count}. Vaše stanje se ne spremeni.",
+  "archive.clearBody_other": "Posodobitve, shranjene v tej napravi, bodo izbrisane: {count}. Vaše stanje se ne spremeni.",
+  "archive.clearBody_two": "Posodobitve, shranjene v tej napravi, bodo izbrisane: {count}. Vaše stanje se ne spremeni.",
+  "archive.clearBody_few": "Posodobitve, shranjene v tej napravi, bodo izbrisane: {count}. Vaše stanje se ne spremeni.",
+  "archive.clearConfirm": "Počisti",
+  "archive.cleared": "Arhiv počiščen",
 };

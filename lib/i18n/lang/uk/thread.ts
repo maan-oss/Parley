@@ -181,24 +181,28 @@ export const uk: Translation<typeof en> = {
   "event.remind.formHint": "Усім, хто відповів «Прийду», нагадають у цей час. Кожен може змінити своє нагадування.",
   "event.withGuests_one": "{name} +{count}", // en
   "event.withGuests_other": "{name} +{count}", // en
-  "event.repeat.weekly": "Every week", // en
-  "event.repeat.monthly": "Every month", // en
-  "event.repeat.none": "Doesn’t repeat", // en
-  "event.repeat.label": "Repeats", // en
-  "event.theirTime": "{time} in {place}, {name}’s time", // en
-  "event.yourZoneTime": "{time} in {place}, where you made it", // en
-  "event.guests_one": "Bringing {count} guest", // en
-  "event.guests_other": "Bringing {count} guests", // en
-  "event.guestLess": "One guest fewer", // en
-  "event.guestMore": "One more guest", // en
-  "event.joinCall": "Join call", // en
-  "event.details": "What’s it about? (optional)", // en
-  "event.ends": "Ends", // en
-  "event.endsBefore": "It has to end after it starts.", // en
-  "event.allowGuests": "Guests can bring someone", // en
-  "event.callLink": "Add a call link", // en
-  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
-  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.withGuests_few": "{name} +{count}",
+  "event.withGuests_many": "{name} +{count}",
+  "event.repeat.weekly": "Щотижня",
+  "event.repeat.monthly": "Щомісяця",
+  "event.repeat.none": "Не повторюється",
+  "event.repeat.label": "Повтор",
+  "event.theirTime": "{time} у {place}, час користувача {name}",
+  "event.yourZoneTime": "{time} у {place}, де ви створили подію",
+  "event.guests_one": "Гостей із собою: {count}",
+  "event.guests_other": "Гостей із собою: {count}",
+  "event.guests_few": "Гостей із собою: {count}",
+  "event.guests_many": "Гостей із собою: {count}",
+  "event.guestLess": "Прибрати гостя",
+  "event.guestMore": "Додати гостя",
+  "event.joinCall": "Приєднатися до дзвінка",
+  "event.details": "Про що подія? (необов’язково)",
+  "event.ends": "Завершення",
+  "event.endsBefore": "Подія має закінчитися після початку.",
+  "event.allowGuests": "Гості можуть привести когось",
+  "event.callLink": "Додати посилання на дзвінок",
+  "event.callLinkNote": "Люди зможуть приєднатися до відеодзвінка в Parley просто з події.",
+  "event.callLinkFailed": "Не вдалося створити посилання на дзвінок. Подію не надіслано.",
   "event.calendar.action": "Додати в календар",
   "event.calendar.title": "Додати в календар",
   "event.calendar.google": "Google Calendar", // en
@@ -248,6 +252,21 @@ export const uk: Translation<typeof en> = {
   "voice.pause": "Призупинити голосове повідомлення",
   "voice.yours": "Ваше голосове повідомлення",
   "voice.transcript": "Транскрипція",
+  "voice.transcribe": "Транскрибувати",
+  "voice.transcriptHere": "Транскрипція, створена на цьому пристрої",
+  "voice.transcribing": "Транскрибуємо…",
+  "voice.transcribingPercent": "Транскрибуємо… {percent}",
+  "voice.gettingReady": "Готуємо мову «{language}» на цьому пристрої…",
+  "voice.gettingReadyPhone": "Готуємо мову «{language}» на цьому телефоні…",
+  "voice.readyLater": "Мова «{language}» завантажується на цей телефон. Спробуйте ще раз трохи пізніше.",
+  "voice.cantPhone": "Цей телефон поки не вміє транскрибувати голосові повідомлення",
+  "voice.cantBrowser": "Цей браузер поки не вміє транскрибувати голосові повідомлення",
+  "voice.cantLanguage": "Цей пристрій поки не вміє транскрибувати мову «{language}»",
+  "voice.cantLanguagePhone": "Цей телефон поки не вміє транскрибувати мову «{language}»",
+  "voice.noWords": "У цьому голосовому повідомленні не вдалося розібрати слів.",
+  "voice.tooLong": "Це голосове повідомлення надто довге, щоб транскрибувати його на цьому телефоні.",
+  "voice.needsMicrophone": "Android дозволяє Parley транскрибувати голосові повідомлення лише з дозволом на мікрофон.",
+  "voice.transcribeFailed": "Не вдалося транскрибувати це голосове повідомлення. Спробуйте ще раз за хвилину.",
   "voice.theirs": "Голосове повідомлення",
   "voice.record": "Записати голосове повідомлення",
   "voice.recording": "Запис…",
@@ -287,6 +306,10 @@ export const uk: Translation<typeof en> = {
   "videoNote.theirs": "Відеоповідомлення",
   "mention.message": "Написати: {name}",
   "mention.everyone": "Усі в цій групі",
+  "mention.tag_one": "Мітка · {count} особа",
+  "mention.tag_other": "Мітка · {count} особи",
+  "mention.tag_few": "Мітка · {count} особи",
+  "mention.tag_many": "Мітка · {count} осіб",
   "mention.list": "Згадати когось",
   "composer.placeholder": "Повідомлення",
   "composer.editPlaceholder": "Редагувати повідомлення",
@@ -500,6 +523,8 @@ export const uk: Translation<typeof en> = {
   "forward.manyNote": "Переслано багато разів. Щоб сповільнити поширення чуток, його можна надсилати лише в один чат за раз.",
   "forward.limitChats": "Можна переслати щонайбільше в {count} чатів за раз",
   "forward.limitGroups": "Переслане повідомлення можна надіслати лише в одну групу за раз",
+  "forward.viralOff": "У цій групі лише адміністратори можуть пересилати повідомлення, які вже багато разів пересилали",
+  "forward.viralOffShort": "Тут це можуть пересилати лише адміністратори",
   "forward.noMatch": "Жоден чат не відповідає запиту «{query}»",
   "forward.noChats": "Поки немає чатів, куди можна переслати",
   "forward.doneChats_one": "Переслано в {count} чат",
@@ -612,7 +637,7 @@ export const uk: Translation<typeof en> = {
   "pay.form.total": "Усього",
   "pay.form.amount": "Сума",
   "pay.form.limit": "До {max} за один платіж",
-  "pay.form.each_one": "{each} from {count} person", // en
+  "pay.form.each_one": "{each} з {count} особи",
   "pay.form.each_other": "{each} з кожного, {count} особи",
   "pay.form.each_few": "{each} з кожного, {count} особи",
   "pay.form.each_many": "{each} з кожного, {count} осіб",
@@ -751,7 +776,26 @@ export const uk: Translation<typeof en> = {
   "pdf.share": "Поділитися",
   "pdf.zoomIn": "Збільшити",
   "pdf.zoomOut": "Зменшити",
+  "pdf.copyText": "Копіювати текст",
+  "pdf.textCopied": "Текст скопійовано",
+  "pdf.copyFailed": "Не вдалося скопіювати текст",
   "pdf.label": "{name}, PDF", // en
+  "pdf.find.open": "Пошук у документі",
+  "pdf.find.label": "Пошук у документі",
+  "pdf.find.placeholder": "Пошук у документі",
+  "pdf.find.close": "Закрити пошук",
+  "pdf.find.next": "Наступний збіг",
+  "pdf.find.previous": "Попередній збіг",
+  "pdf.find.count": "{n} з {count}",
+  "pdf.find.countMore": "{n} з {count}+",
+  "pdf.find.none": "Збігів немає",
+  "pdf.find.searching": "Пошук…",
+  "pdf.pages.show": "Сторінки",
+  "pdf.pages.page": "Сторінка {n}",
+  "pdf.pages.hits_one": "Сторінка {n}, {count} збіг",
+  "pdf.pages.hits_other": "Сторінка {n}, {count} збігу",
+  "pdf.pages.hits_few": "Сторінка {n}, {count} збіги",
+  "pdf.pages.hits_many": "Сторінка {n}, {count} збігів",
   "doc.viewerLabel": "{name}", // en
   "doc.noPreview": "Parley не може показати файл такого типу. Відкрийте його в іншому застосунку або збережіть.",
   "doc.openElsewhere": "Відкрити в іншому застосунку",
@@ -759,8 +803,17 @@ export const uk: Translation<typeof en> = {
   "doc.cutShort": "Показано початок довгого файлу. Збережіть його, щоб побачити все.",
   "pinSheet.always": "Доки я не відкріплю",
   "pinned.noEnd": "Доки хтось не відкріпить",
-  "pinNotice": "{name} pinned a message", // en
-  "pinNoticeYou": "You pinned a message", // en
+  "linkCheck.title": "Спершу перевірте це посилання",
+  "linkCheck.lookalike": "Воно використовує назву {brand}, але веде на {host}, а це не сайт {brand}. Шахрайські посилання часто прикриваються назвою банку чи застосунку.",
+  "linkCheck.letters": "В адресі використано літери іншого алфавіту, схожі на наші. Це поширений трюк, щоб видати себе за знайомий вам сайт.",
+  "linkCheck.number": "Воно веде на набір цифр замість назви сайту. Справжні банки й магазини так не роблять.",
+  "linkCheck.short": "Це скорочене посилання: куди воно веде, видно лише після відкриття.",
+  "linkCheck.app": "Воно завантажує файл застосунку. Застосунок із повідомлення може перейняти керування вашим телефоном.",
+  "linkCheck.note": "Parley перевіряє посилання на вашому телефоні. Жодних даних про це посилання нікуди не надсилалося.",
+  "linkCheck.open": "Усе одно відкрити",
+  "linkCheck.cancel": "Не відкривати",
+  "pinNotice": "{name} закріпив(ла) повідомлення",
+  "pinNoticeYou": "Ви закріпили повідомлення",
   "poll.ends": "Голосування завершується",
   "poll.end.never": "Ніколи",
   "poll.end.hour": "Через 1 годину",
@@ -769,84 +822,39 @@ export const uk: Translation<typeof en> = {
   "poll.end.week": "Через 7 днів",
   "poll.endsAt": "{choice} · Закривається {when}",
   "poll.closed": "Голосування завершено",
-  "poll.closes": "Closes {when}", // en
-  "poll.quiz": "Quiz", // en
-  "poll.hiddenVoters": "Votes are anonymous", // en
-  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
-  "poll.viewResults": "View results", // en
-  "poll.addedBy": "added by {name}", // en
-  "poll.addYours": "Your option", // en
-  "poll.optionExists": "That option is already in the poll", // en
-  "poll.why": "Why:", // en
-  "poll.answerToSee": "Answer to see the results", // en
-  "poll.rightAnswer": "Right answer", // en
-  "poll.quizMode": "Quiz", // en
-  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
-  "poll.pickRight": "Mark {option} as the right answer", // en
-  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
-  "poll.explain": "Why it’s right (optional)", // en
-  "poll.hideVoters": "Hide who voted", // en
-  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
-  "poll.letAdd": "Let people add options", // en
+  "poll.closes": "Закривається: {when}",
+  "poll.quiz": "Вікторина",
+  "poll.hiddenVoters": "Голосування анонімне",
+  "poll.hiddenNote": "Це опитування не показує, хто голосував, навіть тому, хто його створив.",
+  "poll.viewResults": "Переглянути результати",
+  "poll.addedBy": "додав(ла) {name}",
+  "poll.addYours": "Ваш варіант",
+  "poll.optionExists": "Такий варіант уже є в опитуванні",
+  "poll.why": "Чому:",
+  "poll.answerToSee": "Дайте відповідь, щоб побачити результати",
+  "poll.rightAnswer": "Правильна відповідь",
+  "poll.quizMode": "Вікторина",
+  "poll.quizModeNote": "Виберіть правильну відповідь. Люди побачать її, коли дадуть відповідь, і не зможуть змінити свою відповідь.",
+  "poll.pickRight": "Позначити «{option}» як правильну відповідь",
+  "poll.pickRightFirst": "Торкніться кружечка біля правильної відповіді",
+  "poll.explain": "Чому це правильно (необов’язково)",
+  "poll.hideVoters": "Приховати, хто голосував",
+  "poll.hideVotersNote": "Усі бачать, скільки людей проголосувало за кожен варіант, але не бачать, хто саме.",
+  "poll.letAdd": "Дозволити додавати варіанти",
   "keyChanged": "Код безпеки {name} змінився. Торкніться, щоб перевірити.",
-  "pdf.copyText": "Copy text", // en
-  "pdf.textCopied": "Text copied", // en
-  "pdf.copyFailed": "Couldn’t copy the text", // en
-  "pdf.find.open": "Find in document", // en
-  "pdf.find.label": "Find in document", // en
-  "pdf.find.placeholder": "Find in document", // en
-  "pdf.find.close": "Close find", // en
-  "pdf.find.next": "Next match", // en
-  "pdf.find.previous": "Previous match", // en
-  "pdf.find.count": "{n} of {count}", // en
-  "pdf.find.countMore": "{n} of {count}+", // en
-  "pdf.find.none": "No matches", // en
-  "pdf.find.searching": "Searching…", // en
-  "pdf.pages.show": "Pages", // en
-  "pdf.pages.page": "Page {n}", // en
-  "pdf.pages.hits_one": "Page {n}, {count} match", // en
-  "pdf.pages.hits_other": "Page {n}, {count} matches", // en
-  "linkCheck.title": "Check this link first", // en
-  "linkCheck.lookalike": "It uses {brand}’s name, but it goes to {host}, which isn’t a {brand} website. Scam links often borrow a bank’s or an app’s name.", // en
-  "linkCheck.letters": "Its address uses letters from another alphabet that look like ours. It’s a common trick to pass for a website you know.", // en
-  "linkCheck.number": "It goes to a bare number instead of a website’s name, which real banks and shops don’t use.", // en
-  "linkCheck.short": "It’s a shortened link, so you can’t see where it goes until it opens.", // en
-  "linkCheck.app": "It downloads an app file. An app from a message can take over your phone.", // en
-  "linkCheck.note": "Parley checks links on your phone. Nothing about this link was sent anywhere.", // en
-  "linkCheck.open": "Open anyway", // en
-  "linkCheck.cancel": "Don’t open", // en
-  "mention.tag_one": "Tag · {count} person", // en
-  "mention.tag_other": "Tag · {count} people", // en
-  "voice.transcribe": "Transcribe", // en
-  "voice.transcriptHere": "Transcript, written down on this device", // en
-  "voice.transcribing": "Writing it down…", // en
-  "voice.transcribingPercent": "Writing it down… {percent}", // en
-  "voice.gettingReady": "Getting {language} ready on this device…", // en
-  "voice.gettingReadyPhone": "Getting {language} ready on this phone…", // en
-  "voice.readyLater": "{language} is downloading to this phone. Try again in a little while.", // en
-  "voice.cantPhone": "This phone can’t write down voice messages yet", // en
-  "voice.cantBrowser": "This browser can’t write down voice messages yet", // en
-  "voice.cantLanguage": "This device can’t write down {language} yet", // en
-  "voice.cantLanguagePhone": "This phone can’t write down {language} yet", // en
-  "voice.noWords": "No words were heard in this voice message.", // en
-  "voice.tooLong": "This voice message is too long to write down on this phone.", // en
-  "voice.needsMicrophone": "Android lets Parley write down voice messages only with the microphone permission.", // en
-  "voice.transcribeFailed": "This voice message couldn’t be written down. Try again in a moment.", // en
-  "forward.viralOff": "In this group, only admins can share messages forwarded many times", // en
-  "forward.viralOffShort": "Only admins can share this here", // en
-  "preview.product": "Item", // en
-  "preview.productNamed": "Item · {name}", // en
+  "preview.product": "Товар",
+  "preview.productNamed": "Товар · {name}",
   "business.headerLine": "{category} · {seen}", // en
-  "business.greetingNote": "From {name}’s business profile, shown by your app. It isn’t a message, so nothing in your chat changes.", // en
-  "business.awayTitle": "{name} is away", // en
-  "business.awayHide": "Hide", // en
-  "business.asking": "Asking about", // en
-  "business.product.view": "View", // en
-  "business.quick.list": "Quick replies", // en
-  "business.quick.manage": "Manage", // en
-  "business.attach": "Catalogue", // en
-  "business.sendTitle": "Send an item", // en
-  "business.sendEmpty": "Your catalogue is empty. Add items in Settings, under Business tools.", // en
-  "business.sendOpen": "Open Business tools", // en
-  "business.sendFailed": "Your catalogue didn’t load. Try again.", // en
+  "business.greetingNote": "З бізнес-профілю {name}, показано вашим застосунком. Це не повідомлення, тож у вашому чаті нічого не змінюється.",
+  "business.awayTitle": "{name} зараз не на зв’язку",
+  "business.awayHide": "Приховати",
+  "business.asking": "Цікавиться",
+  "business.product.view": "Переглянути",
+  "business.quick.list": "Швидкі відповіді",
+  "business.quick.manage": "Керувати",
+  "business.attach": "Каталог",
+  "business.sendTitle": "Надіслати товар",
+  "business.sendEmpty": "Ваш каталог порожній. Додайте товари в налаштуваннях, у розділі «Інструменти для бізнесу».",
+  "business.sendOpen": "Відкрити інструменти для бізнесу",
+  "business.sendFailed": "Не вдалося завантажити каталог. Спробуйте ще раз.",
 };

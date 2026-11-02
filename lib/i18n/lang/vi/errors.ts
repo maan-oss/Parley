@@ -49,6 +49,8 @@ export const vi: Translation<typeof en> = {
   "meet.translateOff": "Tính năng dịch chưa được thiết lập trên máy chủ Parley này.",
   "meet.translateLimit": "Có quá nhiều lượt dịch cùng lúc. Hãy đợi một phút rồi thử lại.",
   "meet.translateTooLong": "Tin nhắn này quá dài để dịch.",
+  "meet.translateUnknown": "Parley không xác định được tin nhắn này bằng ngôn ngữ nào.",
+  "meet.translateNotHere": "Thiết bị này chưa dịch được ngôn ngữ của tin nhắn này.",
   "network": "Đã xảy ra lỗi. Hãy kiểm tra kết nối và thử lại.",
   "auth.nameMissing": "Hãy thêm tên của bạn.",
   "auth.handleInvalid": "Tên người dùng dùng 3–24 chữ cái, số, dấu chấm hoặc dấu gạch dưới.",
@@ -64,6 +66,18 @@ export const vi: Translation<typeof en> = {
   "auth.recoveryMismatch": "Mã khôi phục này không khớp với tên người dùng này.",
   "auth.botCheck": "Chúng tôi không thể xác nhận bạn là người thật. Hãy hoàn thành bước kiểm tra rồi thử lại.",
   "settings.languageUnavailable": "Ngôn ngữ đó hiện chưa có.",
+  "settings.setByParent": "Cha mẹ hoặc người giám hộ của bạn đã đặt mục này trong Gia đình, nên không thể đổi ở đây.",
+  "family.meetOff": "Kết nối với mọi người đã bị tắt cho tài khoản của bạn trong Gia đình.",
+  "family.channelsOff": "Kênh đã bị tắt cho tài khoản của bạn trong Gia đình.",
+  "family.teenCantSupervise": "Tài khoản đang được giám sát không thể giám sát tài khoản khác.",
+  "family.codeWrong": "Mã không đúng hoặc đã hết hạn. Hãy yêu cầu mã mới.",
+  "family.ownCode": "Đây là mã của chính bạn. Hãy nhập mã vào điện thoại của con bạn.",
+  "family.alreadySupervised": "Tài khoản của bạn đã thuộc một gia đình.",
+  "family.parentCantJoin": "Bạn đang giám sát một tài khoản, nên tài khoản của bạn không thể bị giám sát.",
+  "family.tooManyTries": "Quá nhiều lần thử. Hãy chờ 15 phút rồi thử lại.",
+  "family.gone": "Liên kết gia đình này đã thay đổi. Hãy mở lại Gia đình để xem tình trạng hiện tại.",
+  "family.rulesUnavailable": "Không thể lưu các cài đặt đó. Hãy thử lại.",
+  "family.askGone": "Yêu cầu này đã được trả lời, hoặc nhóm hay người đã yêu cầu không còn nữa.",
   "chats.shortcutsFull": "Đã đầy lối tắt. Hãy xóa bớt một lối tắt trước (tối đa {max}).",
   "pin.digits": "Hãy dùng từ 4 đến 6 chữ số.",
   "pin.mismatch": "Các mã PIN này không khớp. Hãy chọn lại mã PIN của bạn.",
@@ -168,6 +182,9 @@ export const vi: Translation<typeof en> = {
   "schedule.badTime": "Hãy chọn thời điểm ít nhất một phút nữa và trong vòng một năm.",
   "schedule.tooMany": "Bạn có quá nhiều tin nhắn đã lên lịch. Hãy gửi hoặc hủy bớt một số trước.",
   "schedule.gone": "Tin nhắn đã lên lịch đó đã được gửi hoặc đã bị hủy.",
+  "schedule.statusBadTime": "Hãy chọn thời điểm ít nhất một phút nữa và trong vòng 30 ngày.",
+  "schedule.statusTooMany": "Bạn có quá nhiều cập nhật trạng thái đã lên lịch. Hãy chia sẻ hoặc hủy bớt trước.",
+  "schedule.statusGone": "Cập nhật trạng thái đã lên lịch đó đã được chia sẻ hoặc đã bị hủy.",
   "chats.notMember": "Bạn không ở trong trò chuyện này.",
   "chats.blocked": "Bạn không thể nhắn tin cho liên hệ này.",
   "chats.notInList": "Trò chuyện đó không có trong danh sách của bạn.",
@@ -373,64 +390,47 @@ export const vi: Translation<typeof en> = {
   "channels.postNotFound": "Bài đăng này không còn nữa.",
   "e2e.directDevices": "Người này dùng thiết bị mới nên tin nhắn chưa được gửi. Hãy thử gửi lại.",
   "channels.editWindowClosed": "Bài đăng có thể được sửa trong 30 ngày sau khi đăng.",
-  "channels.cannotPost": "Only the owner and admins can post in this channel.", // en
-  "channels.ownerOnly": "Only the channel’s owner can do that.", // en
-  "channels.adminOnly": "Only the channel’s owner and admins can do that.", // en
-  "channels.notYourPost": "Admins can only change or delete their own posts.", // en
-  "channels.adminNotFollower": "Only people who follow the channel can be made admins.", // en
-  "channels.adminsFull": "A channel can have at most {max} admins.", // en
-  "channels.pollInvalid": "That poll couldn’t be read. Make it again.", // en
-  "channels.pollQuestionRequired": "Ask a question for the poll.", // en
-  "channels.pollQuestionTooLong": "A poll question can be at most {max} characters.", // en
-  "channels.pollOptionTooLong": "A poll option can be at most {max} characters.", // en
-  "channels.pollOptions": "A poll needs {min} to {max} different options.", // en
-  "channels.notPoll": "That post doesn’t have a poll.", // en
-  "channels.pollClosed": "Voting on this poll has closed.", // en
-  "channels.voteInvalid": "Pick one of the poll’s options.", // en
-  "channels.commentsOff": "Comments are turned off in this channel.", // en
-  "channels.commentRequired": "Write a comment first.", // en
-  "channels.commentTooLong": "A comment can be at most {max} characters.", // en
-  "channels.commentNotFound": "That comment isn’t here any more.", // en
-  "channels.notYourComment": "You can only delete your own comments.", // en
-  "channels.reportOwn": "You can’t report your own comment.", // en
-  "channels.scheduleBadTime": "Pick a time at least a minute from now, and within a year.", // en
-  "channels.scheduleTooMany": "This channel already has {max} scheduled posts. Post or cancel some first.", // en
-  "channels.scheduleGone": "That post has already gone out or been cancelled.", // en
-  "channels.authorCannotPost": "It wasn’t posted: whoever scheduled it is no longer an admin of this channel.", // en
-  "channels.scheduleFailed": "It couldn’t be posted. Change its time or post it now to try again.", // en
-  "settings.setByParent": "Your parent or carer set this in Family, so it can’t be changed here.", // en
-  "family.meetOff": "Meet people is turned off for your account in Family.", // en
-  "family.channelsOff": "Channels are turned off for your account in Family.", // en
-  "family.teenCantSupervise": "A supervised account can’t supervise another one.", // en
-  "family.codeWrong": "That code isn’t right, or it has run out. Ask for a new one.", // en
-  "family.ownCode": "That’s your own code. Enter it on your teen’s phone.", // en
-  "family.alreadySupervised": "Your account is already in a family.", // en
-  "family.parentCantJoin": "You supervise an account, so yours can’t be supervised as well.", // en
-  "family.tooManyTries": "Too many tries. Wait 15 minutes, then try again.", // en
-  "family.gone": "This family link has changed. Open Family again to see where it stands.", // en
-  "family.rulesUnavailable": "Those settings couldn’t be saved. Try again.", // en
-  "family.askGone": "This request was already answered, or the group or the person who asked is gone.", // en
-  "meet.translateUnknown": "Parley couldn’t tell which language this message is in.", // en
-  "meet.translateNotHere": "This device can’t translate this message’s language yet.", // en
-  "business.off": "Turn on Business tools first, in Settings.", // en
-  "business.categoryUnavailable": "Pick one of the categories in the list.", // en
-  "business.textTooLong": "That’s longer than this field allows ({max} characters).", // en
-  "business.websiteInvalid": "That web address doesn’t look right. Write it like shop.example.com.", // en
-  "business.emailInvalid": "That email address doesn’t look right.", // en
-  "business.hoursInvalid": "Those opening hours couldn’t be saved. Check each day’s times.", // en
-  "business.itemName": "Give the item a name.", // en
-  "business.itemsFull": "A catalogue can hold {max} items. Remove one to add another.", // en
-  "business.priceInvalid": "Write the price as a number, like 250 or 99.50.", // en
-  "business.currencyUnavailable": "Pick one of the currencies in the list.", // en
-  "business.photosTooMany": "An item can have up to {max} photos.", // en
-  "business.photoMissing": "A photo didn’t finish uploading. Add it again.", // en
-  "business.linkInvalid": "That link doesn’t look right. Write it like shop.example.com/item.", // en
-  "business.itemGone": "That item isn’t in the catalogue any more.", // en
-  "business.notBusiness": "This account doesn’t have a business profile.", // en
-  "business.labelsTooMany": "You can have up to {max} labels.", // en
-  "business.labelUnavailable": "That label couldn’t be saved. Check its name.", // en
-  "business.quickRepliesInvalid": "Those quick replies couldn’t be saved. Each needs a shortcut of its own and some words.", // en
-  "schedule.statusBadTime": "Pick a time at least a minute from now, and within 30 days.", // en
-  "schedule.statusTooMany": "You have too many scheduled updates. Share or cancel some first.", // en
-  "schedule.statusGone": "That scheduled update has already been shared or cancelled.", // en
+  "channels.cannotPost": "Chỉ chủ kênh và quản trị viên mới có thể đăng trong kênh này.",
+  "channels.ownerOnly": "Chỉ chủ kênh mới có thể làm việc đó.",
+  "channels.adminOnly": "Chỉ chủ kênh và quản trị viên mới có thể làm việc đó.",
+  "channels.notYourPost": "Quản trị viên chỉ có thể sửa hoặc xóa bài đăng của chính mình.",
+  "channels.adminNotFollower": "Chỉ những người theo dõi kênh mới có thể trở thành quản trị viên.",
+  "channels.adminsFull": "Một kênh có tối đa {max} quản trị viên.",
+  "channels.pollInvalid": "Không đọc được cuộc bình chọn đó. Hãy tạo lại.",
+  "channels.pollQuestionRequired": "Hãy đặt câu hỏi cho cuộc bình chọn.",
+  "channels.pollQuestionTooLong": "Câu hỏi bình chọn dài tối đa {max} ký tự.",
+  "channels.pollOptionTooLong": "Lựa chọn bình chọn dài tối đa {max} ký tự.",
+  "channels.pollOptions": "Cuộc bình chọn cần từ {min} đến {max} lựa chọn khác nhau.",
+  "channels.notPoll": "Bài đăng đó không có cuộc bình chọn.",
+  "channels.pollClosed": "Cuộc bình chọn này đã đóng.",
+  "channels.voteInvalid": "Hãy chọn một trong các lựa chọn của cuộc bình chọn.",
+  "channels.commentsOff": "Bình luận đã bị tắt trong kênh này.",
+  "channels.commentRequired": "Hãy viết bình luận trước.",
+  "channels.commentTooLong": "Bình luận dài tối đa {max} ký tự.",
+  "channels.commentNotFound": "Bình luận đó không còn ở đây nữa.",
+  "channels.notYourComment": "Bạn chỉ có thể xóa bình luận của chính mình.",
+  "channels.reportOwn": "Bạn không thể báo cáo bình luận của chính mình.",
+  "channels.scheduleBadTime": "Hãy chọn thời điểm ít nhất một phút nữa và trong vòng một năm.",
+  "channels.scheduleTooMany": "Kênh này đã có {max} bài đăng được lên lịch. Hãy đăng hoặc hủy bớt trước.",
+  "channels.scheduleGone": "Bài đăng đó đã được đăng hoặc đã bị hủy.",
+  "channels.authorCannotPost": "Bài chưa được đăng: người đã lên lịch không còn là quản trị viên của kênh này.",
+  "channels.scheduleFailed": "Không thể đăng bài. Hãy đổi thời gian hoặc đăng ngay để thử lại.",
+  "business.off": "Hãy bật Công cụ doanh nghiệp trước, trong Cài đặt.",
+  "business.categoryUnavailable": "Hãy chọn một trong các ngành nghề trong danh sách.",
+  "business.textTooLong": "Nội dung này dài hơn mức trường này cho phép ({max} ký tự).",
+  "business.websiteInvalid": "Địa chỉ web đó có vẻ chưa đúng. Hãy viết như shop.example.com.",
+  "business.emailInvalid": "Địa chỉ email đó có vẻ chưa đúng.",
+  "business.hoursInvalid": "Không thể lưu giờ mở cửa đó. Hãy kiểm tra giờ của từng ngày.",
+  "business.itemName": "Hãy đặt tên cho mặt hàng.",
+  "business.itemsFull": "Danh mục sản phẩm chứa được {max} mặt hàng. Hãy xóa một mặt hàng để thêm mặt hàng khác.",
+  "business.priceInvalid": "Hãy viết giá bằng số, như 250 hoặc 99.50.",
+  "business.currencyUnavailable": "Hãy chọn một trong các loại tiền tệ trong danh sách.",
+  "business.photosTooMany": "Mỗi mặt hàng có tối đa {max} ảnh.",
+  "business.photoMissing": "Có một ảnh chưa tải lên xong. Hãy thêm lại.",
+  "business.linkInvalid": "Liên kết đó có vẻ chưa đúng. Hãy viết như shop.example.com/item.",
+  "business.itemGone": "Mặt hàng đó không còn trong danh mục sản phẩm.",
+  "business.notBusiness": "Tài khoản này không có hồ sơ doanh nghiệp.",
+  "business.labelsTooMany": "Bạn có thể có tối đa {max} nhãn.",
+  "business.labelUnavailable": "Không thể lưu nhãn đó. Hãy kiểm tra tên nhãn.",
+  "business.quickRepliesInvalid": "Không thể lưu các tin nhắn trả lời nhanh đó. Mỗi tin cần có lối tắt riêng và một vài từ.",
 };

@@ -46,10 +46,10 @@ export const vi: Translation<typeof en> = {
   "voiceChat.ended": "Trò chuyện thoại đã kết thúc",
   "voiceChat.joined_one": "{count} người đã tham gia",
   "voiceChat.joined_other": "{count} người đã tham gia",
+  "voiceChat.raiseHand": "Giơ tay",
+  "voiceChat.lowerHand": "Hạ tay",
+  "voiceChat.handUp": "Đang giơ tay",
+  "voiceChat.react": "Thả cảm xúc",
+  "voiceChat.reactWith": "Thả cảm xúc {emoji}",
   "voiceChat.noMic": "Parley cần micro của bạn để tham gia trò chuyện thoại.",
-  "voiceChat.raiseHand": "Raise hand", // en
-  "voiceChat.lowerHand": "Lower hand", // en
-  "voiceChat.handUp": "Hand raised", // en
-  "voiceChat.react": "React", // en
-  "voiceChat.reactWith": "React with {emoji}", // en
 };

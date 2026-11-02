@@ -24,7 +24,7 @@ export const id: Translation<typeof en> = {
   "newUpdate": "Status baru",
   "tile.photo": "status foto",
   "tile.video": "status video",
-  "tile.label": "{name}: {what}",
+  "tile.label": "{name}: {what}", // en
   "tile.labelMany_one": "{name}: {what}, {count} pembaruan",
   "tile.labelMany_other": "{name}: {what}, {count} pembaruan",
   "tile.more": "Lainnya dari {name}",
@@ -72,7 +72,7 @@ export const id: Translation<typeof en> = {
   "story.views_other": "{count} kali dilihat",
   "story.reactions_one": "{count} reaksi",
   "story.reactions_other": "{count} reaksi",
-  "story.viewsAndReactions": "{views}, {reactions}",
+  "story.viewsAndReactions": "{views}, {reactions}", // en
   "story.quick": "Reaksi cepat",
   "story.reactWith": "Beri reaksi {emoji}",
   "story.moreReactions": "Reaksi lainnya",
@@ -90,7 +90,7 @@ export const id: Translation<typeof en> = {
   "viewers.reactions": "Reaksi",
   "viewers.none": "Belum ada yang melihat status ini.",
   "viewers.reacted": "Bereaksi {emoji}",
-  "privacy.title": "Status",
+  "privacy.title": "Status", // en
   "privacy.question": "Siapa yang bisa melihat status saya",
   "privacy.contactsSub": "Semua orang yang pernah Anda chat atau telepon",
   "privacy.except": "Kontak saya kecuali…",
@@ -123,17 +123,17 @@ export const id: Translation<typeof en> = {
   "mine.retryLabel": "Status saya: ada status yang tidak terkirim. Coba lagi",
   "mine.discard": "Buang status yang tidak terkirim",
   "time.justNow": "Baru saja",
-  "time.dayAt": "{day}, {time}",
+  "time.dayAt": "{day}, {time}", // en
   "compose.close": "Tutup tanpa membagikan",
-  "compose.emoji": "Emoji",
-  "compose.font": "Font: {name}",
+  "compose.emoji": "Emoji", // en
+  "compose.font": "Font: {name}", // en
   "compose.backgrounds": "Latar belakang",
   "bg.teal": "Hijau toska",
   "bg.green": "Hijau",
   "bg.blue": "Biru",
   "bg.indigo": "Nila",
-  "bg.violet": "Violet",
-  "bg.magenta": "Magenta",
+  "bg.violet": "Ungu",
+  "bg.magenta": "Magenta", // en
   "bg.rose": "Merah mawar",
   "bg.coral": "Koral",
   "bg.orange": "Oranye",
@@ -146,7 +146,7 @@ export const id: Translation<typeof en> = {
   "compose.tooLongText": "Status video bisa berdurasi hingga {max} detik. Pilih klip yang lebih pendek.",
   "compose.chooseAnother": "Pilih video lain",
   "font.sans": "Bersih",
-  "font.serif": "Serif",
+  "font.serif": "Serif", // en
   "font.hand": "Tulisan tangan",
   "font.condensed": "Sempit",
   "font.mono": "Mesin tik",
@@ -246,75 +246,75 @@ export const id: Translation<typeof en> = {
   "music.part": "Bagian lagu yang diputar",
   "music.dragNote": "Geser di sepanjang lagu untuk memilih 15 detik yang diputar.",
   "music.another": "Pilih yang lain",
-  "close.title": "Close friends", // en
-  "close.empty": "Choose who gets your close friends updates", // en
-  "close.edit": "Edit your close friends", // en
+  "close.title": "Teman dekat",
+  "close.empty": "Pilih siapa yang menerima pembaruan teman dekat Anda",
+  "close.edit": "Edit teman dekat Anda",
   "close.editShort": "Edit", // en
-  "close.note": "When you share an update you can send it to your close friends only. They see a green ring on it, and nobody else gets it, whatever your status privacy says.", // en
-  "close.saved": "Close friends: {who}", // en
-  "close.cleared": "Your close friends list is empty", // en
-  "close.none": "No close friends yet", // en
-  "close.count_one": "{count} close friend", // en
-  "close.count_other": "{count} close friends", // en
-  "tile.closeLabel": "{label}, for close friends", // en
-  "share.whoTitle": "Who gets this update", // en
-  "share.rule": "My status privacy", // en
-  "share.note": "A close friends update goes only to the people on your list, even if your status privacy changes later, and shows a green ring.", // en
-  "schedule.button": "Schedule", // en
-  "schedule.set": "Shares {when}. Change the time", // en
+  "close.note": "Saat membagikan pembaruan, Anda bisa mengirimnya hanya ke teman dekat. Mereka melihat cincin hijau di sekelilingnya, dan tidak ada orang lain yang menerimanya, apa pun pengaturan privasi status Anda.",
+  "close.saved": "Teman dekat: {who}",
+  "close.cleared": "Daftar teman dekat Anda kosong",
+  "close.none": "Belum ada teman dekat",
+  "close.count_one": "{count} teman dekat",
+  "close.count_other": "{count} teman dekat",
+  "tile.closeLabel": "{label}, untuk teman dekat",
+  "share.whoTitle": "Siapa yang menerima pembaruan ini",
+  "share.rule": "Privasi status saya",
+  "share.note": "Pembaruan untuk teman dekat hanya dikirim ke orang di daftar Anda, bahkan jika privasi status Anda berubah nanti, dan tampil dengan cincin hijau.",
+  "schedule.button": "Jadwalkan",
+  "schedule.set": "Dibagikan {when}. Ubah waktu",
   "schedule.shortWhen": "{day} {time}", // en
-  "schedule.clear": "Share now instead", // en
-  "schedule.title": "Schedule update", // en
-  "schedule.note": "The update is sealed on this device now, so Parley holds it without being able to read it. It’s shared at this time and lasts 24 hours from then. You can change or cancel it from My status.", // en
-  "schedule.confirm": "Schedule for {when}", // en
-  "schedule.shareLater": "Schedule update", // en
-  "schedule.booked": "Update scheduled for {when}", // en
-  "scheduled.title": "Scheduled", // en
-  "scheduled.hidden": "Scheduled on another device", // en
-  "scheduled.label": "Scheduled update: {what}, shares {when}", // en
-  "scheduled.closeLine": "Close friends · {what}", // en
-  "scheduled.edit": "Change the scheduled update", // en
-  "scheduled.cancel": "Cancel the scheduled update", // en
-  "scheduled.editTitle": "Scheduled update", // en
-  "scheduled.editNote": "It’s shared at the new time and lasts 24 hours from then.", // en
-  "scheduled.save": "Save for {when}", // en
-  "scheduled.shareNow": "Share now", // en
-  "scheduled.cancelShort": "Cancel it", // en
-  "scheduled.moved": "Update now shares {when}", // en
-  "scheduled.sharedNow": "Update shared", // en
-  "scheduled.cancelTitle": "Cancel this scheduled update?", // en
-  "scheduled.cancelBody": "It won’t be shared. Its photo or video is deleted from Parley’s server, and nobody it mentions gets a note.", // en
-  "scheduled.keep": "Keep it", // en
-  "scheduled.cancelConfirm": "Cancel update", // en
-  "scheduled.cancelled": "Scheduled update cancelled", // en
-  "scheduled.mentionNote": "Mention in your scheduled update", // en
-  "archive.title": "Archive", // en
-  "archive.open_one": "Archive, {count} update kept on this device", // en
-  "archive.open_other": "Archive, {count} updates kept on this device", // en
-  "archive.rowSub_one": "{count} update kept on this device", // en
-  "archive.rowSub_other": "{count} updates kept on this device", // en
-  "archive.onlyHere": "On this device only", // en
-  "archive.settings": "Archive settings", // en
-  "archive.offTitle": "The archive is off on this device", // en
-  "archive.offText": "New updates aren’t kept here. Turn on “Keep my updates in the archive on this device” to keep them.", // en
-  "archive.emptyTitle": "Nothing in your archive yet", // en
-  "archive.emptyText": "Your updates are kept here after they leave your status, on this device only.", // en
-  "archive.count_one": "{count} update", // en
-  "archive.count_other": "{count} updates", // en
+  "schedule.clear": "Bagikan sekarang saja",
+  "schedule.title": "Jadwalkan pembaruan",
+  "schedule.note": "Pembaruan disegel di perangkat ini sekarang, jadi Parley menyimpannya tanpa bisa membacanya. Pembaruan dibagikan pada waktu ini dan bertahan 24 jam sejak saat itu. Anda bisa mengubah atau membatalkannya dari Status saya.",
+  "schedule.confirm": "Jadwalkan untuk {when}",
+  "schedule.shareLater": "Jadwalkan pembaruan",
+  "schedule.booked": "Pembaruan dijadwalkan untuk {when}",
+  "scheduled.title": "Terjadwal",
+  "scheduled.hidden": "Dijadwalkan di perangkat lain",
+  "scheduled.label": "Pembaruan terjadwal: {what}, dibagikan {when}",
+  "scheduled.closeLine": "Teman dekat · {what}",
+  "scheduled.edit": "Ubah pembaruan terjadwal",
+  "scheduled.cancel": "Batalkan pembaruan terjadwal",
+  "scheduled.editTitle": "Pembaruan terjadwal",
+  "scheduled.editNote": "Pembaruan dibagikan pada waktu yang baru dan bertahan 24 jam sejak saat itu.",
+  "scheduled.save": "Simpan untuk {when}",
+  "scheduled.shareNow": "Bagikan sekarang",
+  "scheduled.cancelShort": "Batalkan",
+  "scheduled.moved": "Pembaruan kini dibagikan {when}",
+  "scheduled.sharedNow": "Pembaruan dibagikan",
+  "scheduled.cancelTitle": "Batalkan pembaruan terjadwal ini?",
+  "scheduled.cancelBody": "Pembaruan tidak akan dibagikan. Foto atau videonya dihapus dari server Parley, dan tidak ada orang yang disebutkan akan mendapat pemberitahuan.",
+  "scheduled.keep": "Pertahankan",
+  "scheduled.cancelConfirm": "Batalkan pembaruan",
+  "scheduled.cancelled": "Pembaruan terjadwal dibatalkan",
+  "scheduled.mentionNote": "Sebutan di pembaruan terjadwal Anda",
+  "archive.title": "Arsip",
+  "archive.open_one": "Arsip, {count} pembaruan disimpan di perangkat ini",
+  "archive.open_other": "Arsip, {count} pembaruan disimpan di perangkat ini",
+  "archive.rowSub_one": "{count} pembaruan disimpan di perangkat ini",
+  "archive.rowSub_other": "{count} pembaruan disimpan di perangkat ini",
+  "archive.onlyHere": "Hanya di perangkat ini",
+  "archive.settings": "Pengaturan arsip",
+  "archive.offTitle": "Arsip nonaktif di perangkat ini",
+  "archive.offText": "Pembaruan baru tidak disimpan di sini. Aktifkan “Simpan pembaruan saya di arsip di perangkat ini” untuk menyimpannya.",
+  "archive.emptyTitle": "Belum ada apa pun di arsip Anda",
+  "archive.emptyText": "Pembaruan Anda disimpan di sini setelah tidak lagi tampil di status Anda, hanya di perangkat ini.",
+  "archive.count_one": "{count} pembaruan",
+  "archive.count_other": "{count} pembaruan",
   "archive.tile": "{what}, {date}", // en
-  "archive.liveLabel": "{label}, still on your status", // en
-  "archive.viewer": "Archived update", // en
-  "archive.shareAgain": "Share again", // en
-  "archive.delete": "Delete from archive", // en
-  "archive.deleteTitle": "Delete from the archive?", // en
-  "archive.deleteBody": "It’s deleted from this device. If it’s still on your status, it stays there until it expires.", // en
-  "archive.gone": "That update isn’t in the archive on this device any more.", // en
-  "archive.setting": "Keep my updates in the archive on this device", // en
-  "archive.settingNote": "Your updates are kept on this device only, never on Parley’s server, so you can see them and share them again after they expire. Up to your latest {max}. Signing out of this browser clears them.", // en
-  "archive.clear": "Clear the archive on this device", // en
-  "archive.clearTitle": "Clear the archive?", // en
-  "archive.clearBody_one": "{count} update kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearBody_other": "{count} updates kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearConfirm": "Clear", // en
-  "archive.cleared": "Archive cleared", // en
+  "archive.liveLabel": "{label}, masih ada di status Anda",
+  "archive.viewer": "Pembaruan yang diarsipkan",
+  "archive.shareAgain": "Bagikan lagi",
+  "archive.delete": "Hapus dari arsip",
+  "archive.deleteTitle": "Hapus dari arsip?",
+  "archive.deleteBody": "Pembaruan dihapus dari perangkat ini. Jika masih ada di status Anda, pembaruan tetap di sana sampai kedaluwarsa.",
+  "archive.gone": "Pembaruan itu sudah tidak ada di arsip di perangkat ini.",
+  "archive.setting": "Simpan pembaruan saya di arsip di perangkat ini",
+  "archive.settingNote": "Pembaruan Anda disimpan hanya di perangkat ini, tidak pernah di server Parley, sehingga Anda bisa melihat dan membagikannya lagi setelah kedaluwarsa. Hingga {max} pembaruan terbaru Anda. Keluar dari browser ini akan menghapusnya.",
+  "archive.clear": "Kosongkan arsip di perangkat ini",
+  "archive.clearTitle": "Kosongkan arsip?",
+  "archive.clearBody_one": "{count} pembaruan yang disimpan di perangkat ini akan dihapus. Status Anda tidak berubah.",
+  "archive.clearBody_other": "{count} pembaruan yang disimpan di perangkat ini akan dihapus. Status Anda tidak berubah.",
+  "archive.clearConfirm": "Kosongkan",
+  "archive.cleared": "Arsip dikosongkan",
 };

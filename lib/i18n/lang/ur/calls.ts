@@ -172,7 +172,7 @@ export const ur: Translation<typeof en> = {
   "ongoing.join": "شامل ہوں",
   "ongoing.joinName": "{name} کی کال میں شامل ہوں",
   "footer.encrypted": "آپ کی ذاتی کالز اینڈ ٹو اینڈ انکرپٹڈ ہیں",
-  "log.repeat": "({count})",
+  "log.repeat": "({count})", // en
   "lobby.askToJoin": "شامل ہونے کی درخواست کریں",
   "lobby.needsApproval": "شامل ہونے کی درخواست کرتے ہی {name} آپ کو اندر آنے دیں گے۔",
   "waitRoom.waiting": "{name} کی جانب سے اندر آنے کی اجازت کا انتظار ہے",
@@ -329,7 +329,7 @@ export const ur: Translation<typeof en> = {
   "link.detailInCall_other": "ابھی کال میں {count}",
   "link.detailWorks": "{time} تک کام کرتا ہے",
   "link.detailWorksTomorrow": "کل {time} تک کام کرتا ہے",
-  "link.entryMine": "{kind} · {detail}",
+  "link.entryMine": "{kind} · {detail}", // en
   "link.entryFrom": "{detail} · {name} کی طرف سے",
   "link.labelMine": "کال لنک، {detail}",
   "link.labelFrom": "{name} کی طرف سے کال لنک، {detail}",

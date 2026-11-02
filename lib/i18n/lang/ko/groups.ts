@@ -67,6 +67,8 @@ export const ko: Translation<typeof en> = {
   "admin.onlyAdmins": "관리자만",
   "admin.note": "관리자는 언제나 이 모든 작업을 할 수 있어요. 변경 사항은 모든 멤버에게 그룹에 표시돼요.",
   "admin.tags": "멤버 태그 설정",
+  "admin.viral": "여러 번 전달된 메시지 공유",
+  "admin.viralText": "연쇄 메시지나 소문은 흔히 “여러 번 전달됨”으로 도착해요. “관리자만”으로 설정하면 다른 멤버는 이런 메시지를 이 그룹으로 전달할 수 없어요.",
   "admin.tagsText": "모두: 각 멤버가 자신의 태그를 설정하고, 관리자는 누구의 태그든 설정할 수 있어요. 관리자만: 관리자만 태그를 설정해요.",
   "tags.yours": "내 멤버 태그",
   "tags.addHint": "이 그룹에서 이름 옆에 표시되는 짧은 라벨(예: ‘총무’)",
@@ -116,10 +118,10 @@ export const ko: Translation<typeof en> = {
   "refused.sent": "초대 링크를 보냈어요",
   "refused.sentTo_one": "{count}명에게 초대 링크를 보냈어요",
   "refused.sentTo_other": "{count}명에게 초대 링크를 보냈어요",
-  "refused.ok": "OK",
+  "refused.ok": "OK", // en
   "broadcast.recipients_one": "받는 사람 {count}명",
   "broadcast.recipients_other": "받는 사람 {count}명",
-  "broadcast.separator": ", ",
+  "broadcast.separator": ", ", // en
   "broadcast.namesMore": "{names} 외 {count}명",
   "broadcast.chosen": "선택됨",
   "broadcast.remove": "{name} 제거",
@@ -154,9 +156,9 @@ export const ko: Translation<typeof en> = {
   "broadcast.readBy": "읽은 사람",
   "broadcast.deliveredTo": "전달된 사람",
   "broadcast.notDelivered": "아직 전달되지 않았어요",
-  "broadcast.groupCount": "{title} · {count}",
+  "broadcast.groupCount": "{title} · {count}", // en
   "broadcast.sendingToList": "{recipients}에게 보내는 중…",
-  "broadcast.at": "{day} · {time}",
+  "broadcast.at": "{day} · {time}", // en
   "broadcast.backToList": "목록으로 돌아가기",
   "broadcast.subtitle": "브로드캐스트 목록 · {recipients}",
   "broadcast.created": "{when} 만들어짐",
@@ -184,6 +186,4 @@ export const ko: Translation<typeof en> = {
   "safety.stay": "남기",
   "safety.quiet": "내가 선택하기 전까지 메시지는 숨겨지고 알림음도 울리지 않아요.",
   "safety.left": "그룹에서 나갔어요",
-  "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
 };

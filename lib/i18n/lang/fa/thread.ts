@@ -159,24 +159,24 @@ export const fa: Translation<typeof en> = {
   "event.remind.formHint": "به همه کسانی که «می‌آیم» پاسخ می‌دهند همان موقع یادآوری می‌شود. هر نفر می‌تواند مال خودش را تغییر دهد.",
   "event.withGuests_one": "{name} +{count}", // en
   "event.withGuests_other": "{name} +{count}", // en
-  "event.repeat.weekly": "Every week", // en
-  "event.repeat.monthly": "Every month", // en
-  "event.repeat.none": "Doesn’t repeat", // en
-  "event.repeat.label": "Repeats", // en
-  "event.theirTime": "{time} in {place}, {name}’s time", // en
-  "event.yourZoneTime": "{time} in {place}, where you made it", // en
-  "event.guests_one": "Bringing {count} guest", // en
-  "event.guests_other": "Bringing {count} guests", // en
-  "event.guestLess": "One guest fewer", // en
-  "event.guestMore": "One more guest", // en
-  "event.joinCall": "Join call", // en
-  "event.details": "What’s it about? (optional)", // en
-  "event.ends": "Ends", // en
-  "event.endsBefore": "It has to end after it starts.", // en
-  "event.allowGuests": "Guests can bring someone", // en
-  "event.callLink": "Add a call link", // en
-  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
-  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.repeat.weekly": "هر هفته",
+  "event.repeat.monthly": "هر ماه",
+  "event.repeat.none": "تکرار نمی‌شود",
+  "event.repeat.label": "تکرار",
+  "event.theirTime": "{time} در {place}، به وقت {name}",
+  "event.yourZoneTime": "{time} در {place}، جایی که آن را ساختید",
+  "event.guests_one": "با {count} مهمان",
+  "event.guests_other": "با {count} مهمان",
+  "event.guestLess": "یک مهمان کمتر",
+  "event.guestMore": "یک مهمان بیشتر",
+  "event.joinCall": "پیوستن به تماس",
+  "event.details": "درباره چیست؟ (اختیاری)",
+  "event.ends": "پایان",
+  "event.endsBefore": "باید بعد از شروع تمام شود.",
+  "event.allowGuests": "مهمان‌ها می‌توانند کسی را همراه بیاورند",
+  "event.callLink": "افزودن پیوند تماس",
+  "event.callLinkNote": "افراد می‌توانند از همین رویداد به یک تماس تصویری Parley برای آن بپیوندند.",
+  "event.callLinkFailed": "پیوند تماس ساخته نشد. رویداد ارسال نشد.",
   "event.calendar.action": "افزودن به تقویم",
   "event.calendar.title": "افزودن به تقویم",
   "event.calendar.google": "Google Calendar", // en
@@ -222,6 +222,21 @@ export const fa: Translation<typeof en> = {
   "voice.pause": "مکث پیام صوتی",
   "voice.yours": "پیام صوتی شما",
   "voice.transcript": "متن",
+  "voice.transcribe": "تبدیل به متن",
+  "voice.transcriptHere": "متن، نوشته‌شده روی این دستگاه",
+  "voice.transcribing": "در حال نوشتن…",
+  "voice.transcribingPercent": "در حال نوشتن… {percent}",
+  "voice.gettingReady": "در حال آماده‌سازی {language} روی این دستگاه…",
+  "voice.gettingReadyPhone": "در حال آماده‌سازی {language} روی این گوشی…",
+  "voice.readyLater": "{language} در حال دانلود روی این گوشی است. کمی بعد دوباره امتحان کنید.",
+  "voice.cantPhone": "این گوشی هنوز نمی‌تواند پیام‌های صوتی را به متن تبدیل کند",
+  "voice.cantBrowser": "این مرورگر هنوز نمی‌تواند پیام‌های صوتی را به متن تبدیل کند",
+  "voice.cantLanguage": "این دستگاه هنوز نمی‌تواند {language} را به متن تبدیل کند",
+  "voice.cantLanguagePhone": "این گوشی هنوز نمی‌تواند {language} را به متن تبدیل کند",
+  "voice.noWords": "در این پیام صوتی کلمه‌ای شنیده نشد.",
+  "voice.tooLong": "این پیام صوتی برای تبدیل به متن روی این گوشی زیادی طولانی است.",
+  "voice.needsMicrophone": "Android فقط با مجوز میکروفون به Parley اجازه می‌دهد پیام‌های صوتی را به متن تبدیل کند.",
+  "voice.transcribeFailed": "این پیام صوتی به متن تبدیل نشد. کمی بعد دوباره امتحان کنید.",
   "voice.theirs": "یک پیام صوتی",
   "voice.record": "ضبط پیام صوتی",
   "voice.recording": "در حال ضبط…",
@@ -261,6 +276,8 @@ export const fa: Translation<typeof en> = {
   "videoNote.theirs": "یک پیام ویدیویی",
   "mention.message": "پیام به {name}",
   "mention.everyone": "همه اعضای این گروه",
+  "mention.tag_one": "منشن · {count} نفر",
+  "mention.tag_other": "منشن · {count} نفر",
   "mention.list": "منشن کردن کسی",
   "composer.placeholder": "پیام",
   "composer.editPlaceholder": "ویرایش پیام",
@@ -464,6 +481,8 @@ export const fa: Translation<typeof en> = {
   "forward.manyNote": "بارها هدایت شده. برای کند کردن شایعه‌ها، هر بار فقط به یک گفتگو می‌تواند برود.",
   "forward.limitChats": "هر بار تا {count} گفتگو می‌توانید هدایت کنید",
   "forward.limitGroups": "پیام هدایت‌شده هر بار فقط به یک گروه می‌تواند برود",
+  "forward.viralOff": "در این گروه فقط مدیران می‌توانند پیام‌های بارها هدایت‌شده را به اشتراک بگذارند",
+  "forward.viralOffShort": "فقط مدیران می‌توانند این را اینجا به اشتراک بگذارند",
   "forward.noMatch": "هیچ گفتگویی با «{query}» مطابقت ندارد",
   "forward.noChats": "هنوز گفتگویی برای هدایت نیست",
   "forward.doneChats_one": "به {count} گفتگو هدایت شد",
@@ -572,7 +591,7 @@ export const fa: Translation<typeof en> = {
   "pay.form.total": "مجموع",
   "pay.form.amount": "مبلغ",
   "pay.form.limit": "تا {max} برای هر پرداخت",
-  "pay.form.each_one": "{each} from {count} person", // en
+  "pay.form.each_one": "{each} از {count} نفر",
   "pay.form.each_other": "{each} از هر یک از {count} نفر",
   "pay.form.eachWithYou_one": "{each} برای هر نفر، تقسیم {count} نفره با شما",
   "pay.form.eachWithYou_other": "{each} برای هر نفر، تقسیم {count} نفره با شما",
@@ -707,7 +726,24 @@ export const fa: Translation<typeof en> = {
   "pdf.share": "اشتراک‌گذاری",
   "pdf.zoomIn": "بزرگ‌نمایی",
   "pdf.zoomOut": "کوچک‌نمایی",
+  "pdf.copyText": "کپی متن",
+  "pdf.textCopied": "متن کپی شد",
+  "pdf.copyFailed": "متن کپی نشد",
   "pdf.label": "{name}، PDF",
+  "pdf.find.open": "جستجو در سند",
+  "pdf.find.label": "جستجو در سند",
+  "pdf.find.placeholder": "جستجو در سند",
+  "pdf.find.close": "بستن جستجو",
+  "pdf.find.next": "نتیجه بعدی",
+  "pdf.find.previous": "نتیجه قبلی",
+  "pdf.find.count": "{n} از {count}",
+  "pdf.find.countMore": "{n} از {count}+",
+  "pdf.find.none": "نتیجه‌ای نیست",
+  "pdf.find.searching": "در حال جستجو…",
+  "pdf.pages.show": "صفحه‌ها",
+  "pdf.pages.page": "صفحه {n}",
+  "pdf.pages.hits_one": "صفحه {n}، {count} نتیجه",
+  "pdf.pages.hits_other": "صفحه {n}، {count} نتیجه",
   "doc.viewerLabel": "{name}", // en
   "doc.noPreview": "Parley نمی‌تواند این نوع فایل را نشان دهد. آن را در برنامه دیگری باز کنید یا ذخیره کنید.",
   "doc.openElsewhere": "باز کردن در برنامه دیگر",
@@ -715,8 +751,17 @@ export const fa: Translation<typeof en> = {
   "doc.cutShort": "ابتدای یک فایل طولانی نمایش داده می‌شود. برای دیدن همه آن، ذخیره‌اش کنید.",
   "pinSheet.always": "تا وقتی خودم سنجاق را بردارم",
   "pinned.noEnd": "تا وقتی کسی سنجاق را بردارد",
-  "pinNotice": "{name} pinned a message", // en
-  "pinNoticeYou": "You pinned a message", // en
+  "linkCheck.title": "اول این پیوند را بررسی کنید",
+  "linkCheck.lookalike": "از نام {brand} استفاده می‌کند، اما به {host} می‌رود که وب‌سایت {brand} نیست. پیوندهای کلاهبرداری اغلب نام یک بانک یا برنامه را قرض می‌گیرند.",
+  "linkCheck.letters": "نشانی آن از حروف الفبای دیگری استفاده می‌کند که شبیه حروف ما هستند. این ترفندی رایج است تا به جای وب‌سایتی که می‌شناسید جا بزند.",
+  "linkCheck.number": "به جای نام یک وب‌سایت به یک عدد خالی می‌رود، که بانک‌ها و فروشگاه‌های واقعی از آن استفاده نمی‌کنند.",
+  "linkCheck.short": "این یک پیوند کوتاه‌شده است، پس تا وقتی باز نشود نمی‌توانید ببینید به کجا می‌رود.",
+  "linkCheck.app": "یک فایل برنامه دانلود می‌کند. برنامه‌ای که از یک پیام می‌آید می‌تواند گوشی شما را در اختیار بگیرد.",
+  "linkCheck.note": "Parley پیوندها را روی گوشی شما بررسی می‌کند. هیچ چیزی درباره این پیوند به جایی فرستاده نشد.",
+  "linkCheck.open": "به هر حال باز کنید",
+  "linkCheck.cancel": "باز نکنید",
+  "pinNotice": "{name} یک پیام را سنجاق کرد",
+  "pinNoticeYou": "شما یک پیام را سنجاق کردید",
   "poll.ends": "پایان رأی‌گیری",
   "poll.end.never": "هرگز",
   "poll.end.hour": "۱ ساعت دیگر",
@@ -725,84 +770,39 @@ export const fa: Translation<typeof en> = {
   "poll.end.week": "۷ روز دیگر",
   "poll.endsAt": "{choice} · پایان {when}",
   "poll.closed": "رأی‌گیری بسته شد",
-  "poll.closes": "Closes {when}", // en
-  "poll.quiz": "Quiz", // en
-  "poll.hiddenVoters": "Votes are anonymous", // en
-  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
-  "poll.viewResults": "View results", // en
-  "poll.addedBy": "added by {name}", // en
-  "poll.addYours": "Your option", // en
-  "poll.optionExists": "That option is already in the poll", // en
-  "poll.why": "Why:", // en
-  "poll.answerToSee": "Answer to see the results", // en
-  "poll.rightAnswer": "Right answer", // en
-  "poll.quizMode": "Quiz", // en
-  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
-  "poll.pickRight": "Mark {option} as the right answer", // en
-  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
-  "poll.explain": "Why it’s right (optional)", // en
-  "poll.hideVoters": "Hide who voted", // en
-  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
-  "poll.letAdd": "Let people add options", // en
+  "poll.closes": "{when} بسته می‌شود",
+  "poll.quiz": "آزمون",
+  "poll.hiddenVoters": "رأی‌ها ناشناس هستند",
+  "poll.hiddenNote": "این نظرسنجی نشان نمی‌دهد چه کسی رأی داده است، حتی به کسی که آن را ساخته.",
+  "poll.viewResults": "مشاهده نتایج",
+  "poll.addedBy": "افزوده‌شده توسط {name}",
+  "poll.addYours": "گزینه شما",
+  "poll.optionExists": "این گزینه از قبل در نظرسنجی هست",
+  "poll.why": "چرا:",
+  "poll.answerToSee": "برای دیدن نتایج پاسخ بدهید",
+  "poll.rightAnswer": "پاسخ درست",
+  "poll.quizMode": "آزمون",
+  "poll.quizModeNote": "پاسخ درست را انتخاب کنید. افراد بعد از پاسخ دادن آن را می‌بینند و نمی‌توانند پاسخشان را تغییر دهند.",
+  "poll.pickRight": "علامت زدن {option} به‌عنوان پاسخ درست",
+  "poll.pickRightFirst": "روی دایره کنار پاسخ درست ضربه بزنید",
+  "poll.explain": "چرا درست است (اختیاری)",
+  "poll.hideVoters": "پنهان کردن رأی‌دهندگان",
+  "poll.hideVotersNote": "همه می‌بینند چند نفر به هر گزینه رأی داده‌اند، اما نه اینکه چه کسی.",
+  "poll.letAdd": "اجازه دادن به افزودن گزینه توسط دیگران",
   "keyChanged": "شماره امنیتی {name} تغییر کرد. برای بررسی ضربه بزنید.",
-  "pdf.copyText": "Copy text", // en
-  "pdf.textCopied": "Text copied", // en
-  "pdf.copyFailed": "Couldn’t copy the text", // en
-  "pdf.find.open": "Find in document", // en
-  "pdf.find.label": "Find in document", // en
-  "pdf.find.placeholder": "Find in document", // en
-  "pdf.find.close": "Close find", // en
-  "pdf.find.next": "Next match", // en
-  "pdf.find.previous": "Previous match", // en
-  "pdf.find.count": "{n} of {count}", // en
-  "pdf.find.countMore": "{n} of {count}+", // en
-  "pdf.find.none": "No matches", // en
-  "pdf.find.searching": "Searching…", // en
-  "pdf.pages.show": "Pages", // en
-  "pdf.pages.page": "Page {n}", // en
-  "pdf.pages.hits_one": "Page {n}, {count} match", // en
-  "pdf.pages.hits_other": "Page {n}, {count} matches", // en
-  "linkCheck.title": "Check this link first", // en
-  "linkCheck.lookalike": "It uses {brand}’s name, but it goes to {host}, which isn’t a {brand} website. Scam links often borrow a bank’s or an app’s name.", // en
-  "linkCheck.letters": "Its address uses letters from another alphabet that look like ours. It’s a common trick to pass for a website you know.", // en
-  "linkCheck.number": "It goes to a bare number instead of a website’s name, which real banks and shops don’t use.", // en
-  "linkCheck.short": "It’s a shortened link, so you can’t see where it goes until it opens.", // en
-  "linkCheck.app": "It downloads an app file. An app from a message can take over your phone.", // en
-  "linkCheck.note": "Parley checks links on your phone. Nothing about this link was sent anywhere.", // en
-  "linkCheck.open": "Open anyway", // en
-  "linkCheck.cancel": "Don’t open", // en
-  "mention.tag_one": "Tag · {count} person", // en
-  "mention.tag_other": "Tag · {count} people", // en
-  "voice.transcribe": "Transcribe", // en
-  "voice.transcriptHere": "Transcript, written down on this device", // en
-  "voice.transcribing": "Writing it down…", // en
-  "voice.transcribingPercent": "Writing it down… {percent}", // en
-  "voice.gettingReady": "Getting {language} ready on this device…", // en
-  "voice.gettingReadyPhone": "Getting {language} ready on this phone…", // en
-  "voice.readyLater": "{language} is downloading to this phone. Try again in a little while.", // en
-  "voice.cantPhone": "This phone can’t write down voice messages yet", // en
-  "voice.cantBrowser": "This browser can’t write down voice messages yet", // en
-  "voice.cantLanguage": "This device can’t write down {language} yet", // en
-  "voice.cantLanguagePhone": "This phone can’t write down {language} yet", // en
-  "voice.noWords": "No words were heard in this voice message.", // en
-  "voice.tooLong": "This voice message is too long to write down on this phone.", // en
-  "voice.needsMicrophone": "Android lets Parley write down voice messages only with the microphone permission.", // en
-  "voice.transcribeFailed": "This voice message couldn’t be written down. Try again in a moment.", // en
-  "forward.viralOff": "In this group, only admins can share messages forwarded many times", // en
-  "forward.viralOffShort": "Only admins can share this here", // en
-  "preview.product": "Item", // en
-  "preview.productNamed": "Item · {name}", // en
+  "preview.product": "محصول",
+  "preview.productNamed": "محصول · {name}",
   "business.headerLine": "{category} · {seen}", // en
-  "business.greetingNote": "From {name}’s business profile, shown by your app. It isn’t a message, so nothing in your chat changes.", // en
-  "business.awayTitle": "{name} is away", // en
-  "business.awayHide": "Hide", // en
-  "business.asking": "Asking about", // en
-  "business.product.view": "View", // en
-  "business.quick.list": "Quick replies", // en
-  "business.quick.manage": "Manage", // en
-  "business.attach": "Catalogue", // en
-  "business.sendTitle": "Send an item", // en
-  "business.sendEmpty": "Your catalogue is empty. Add items in Settings, under Business tools.", // en
-  "business.sendOpen": "Open Business tools", // en
-  "business.sendFailed": "Your catalogue didn’t load. Try again.", // en
+  "business.greetingNote": "از نمایه کسب‌وکار {name}، که برنامه شما نشان می‌دهد. این یک پیام نیست، پس چیزی در گفتگوی شما تغییر نمی‌کند.",
+  "business.awayTitle": "{name} در دسترس نیست",
+  "business.awayHide": "پنهان کردن",
+  "business.asking": "پرسش درباره",
+  "business.product.view": "مشاهده",
+  "business.quick.list": "پاسخ‌های سریع",
+  "business.quick.manage": "مدیریت",
+  "business.attach": "کاتالوگ",
+  "business.sendTitle": "ارسال یک محصول",
+  "business.sendEmpty": "کاتالوگ شما خالی است. در تنظیمات، زیر «ابزارهای کسب‌وکار»، محصول اضافه کنید.",
+  "business.sendOpen": "باز کردن «ابزارهای کسب‌وکار»",
+  "business.sendFailed": "کاتالوگ شما بارگذاری نشد. دوباره امتحان کنید.",
 };

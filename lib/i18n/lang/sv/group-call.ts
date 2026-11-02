@@ -46,10 +46,10 @@ export const sv: Translation<typeof en> = {
   "voiceChat.ended": "Röstchatten avslutades",
   "voiceChat.joined_one": "{count} gick med",
   "voiceChat.joined_other": "{count} gick med",
+  "voiceChat.raiseHand": "Räck upp handen",
+  "voiceChat.lowerHand": "Sänk handen",
+  "voiceChat.handUp": "Handen är uppsträckt",
+  "voiceChat.react": "Reagera",
+  "voiceChat.reactWith": "Reagera med {emoji}",
   "voiceChat.noMic": "Parley behöver er mikrofon för att ni ska kunna gå med i röstchatten.",
-  "voiceChat.raiseHand": "Raise hand", // en
-  "voiceChat.lowerHand": "Lower hand", // en
-  "voiceChat.handUp": "Hand raised", // en
-  "voiceChat.react": "React", // en
-  "voiceChat.reactWith": "React with {emoji}", // en
 };

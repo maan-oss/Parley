@@ -85,13 +85,13 @@ export const bg: Translation<typeof en> = {
   "favorites.rowTitle": "Любим",
   "favorites.rowHint": "Показва се в любими",
   "folders.new": "Нова папка",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
+  "folders.auto": "Добавяй автоматично",
+  "folders.leaveOut": "Изключи",
+  "folders.rule.groups": "Всички групи",
+  "folders.rule.direct": "Всички лични чатове",
+  "folders.rule.unread": "Всички непрочетени чатове",
+  "folders.rule.excludeMuted": "Заглушени чатове",
+  "folders.rule.excludeRead": "Прочетени чатове",
   "folders.edit": "Редактиране на папка",
   "folders.name": "Име на папката",
   "folders.chats": "Чатове в тази папка",
@@ -334,11 +334,11 @@ export const bg: Translation<typeof en> = {
   "select.unfavourited_one": "{count} чат е премахнат от любими",
   "select.unfavourited_other": "{count} чата са премахнати от любими",
   "alert.reacted": "Реагира на съобщението ви",
-  "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.on": "Етикети: {names}",
+  "labels.menu": "Добави етикет",
+  "labels.sheetTitle": "Етикети на чата",
+  "labels.sheetHint": "Отметнете етикетите, които да има този чат.",
+  "labels.none": "Все още нямате етикети. Създайте един и го добавете към този чат.",
+  "labels.new": "Нов етикет",
+  "labels.saved": "Етикетите са запазени",
 };

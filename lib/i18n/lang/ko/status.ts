@@ -24,7 +24,7 @@ export const ko: Translation<typeof en> = {
   "newUpdate": "새 업데이트",
   "tile.photo": "사진 업데이트",
   "tile.video": "동영상 업데이트",
-  "tile.label": "{name}: {what}",
+  "tile.label": "{name}: {what}", // en
   "tile.labelMany_one": "{name}: {what}, 업데이트 {count}개",
   "tile.labelMany_other": "{name}: {what}, 업데이트 {count}개",
   "tile.more": "{name}님의 업데이트 더 보기",
@@ -72,7 +72,7 @@ export const ko: Translation<typeof en> = {
   "story.views_other": "조회 {count}회",
   "story.reactions_one": "반응 {count}개",
   "story.reactions_other": "반응 {count}개",
-  "story.viewsAndReactions": "{views}, {reactions}",
+  "story.viewsAndReactions": "{views}, {reactions}", // en
   "story.quick": "빠른 반응",
   "story.reactWith": "{emoji} 반응하기",
   "story.moreReactions": "더 많은 반응",
@@ -246,75 +246,75 @@ export const ko: Translation<typeof en> = {
   "music.part": "재생되는 노래 구간",
   "music.dragNote": "노래를 따라 드래그해서 재생할 15초를 고르세요.",
   "music.another": "다른 노래 선택",
-  "close.title": "Close friends", // en
-  "close.empty": "Choose who gets your close friends updates", // en
-  "close.edit": "Edit your close friends", // en
-  "close.editShort": "Edit", // en
-  "close.note": "When you share an update you can send it to your close friends only. They see a green ring on it, and nobody else gets it, whatever your status privacy says.", // en
-  "close.saved": "Close friends: {who}", // en
-  "close.cleared": "Your close friends list is empty", // en
-  "close.none": "No close friends yet", // en
-  "close.count_one": "{count} close friend", // en
-  "close.count_other": "{count} close friends", // en
-  "tile.closeLabel": "{label}, for close friends", // en
-  "share.whoTitle": "Who gets this update", // en
-  "share.rule": "My status privacy", // en
-  "share.note": "A close friends update goes only to the people on your list, even if your status privacy changes later, and shows a green ring.", // en
-  "schedule.button": "Schedule", // en
-  "schedule.set": "Shares {when}. Change the time", // en
+  "close.title": "친한 친구",
+  "close.empty": "친한 친구 업데이트를 받을 사람을 선택하세요",
+  "close.edit": "친한 친구 편집",
+  "close.editShort": "편집",
+  "close.note": "업데이트를 공유할 때 친한 친구에게만 보낼 수 있어요. 이런 업데이트에는 초록색 링이 표시되며, 상태 공개 범위가 어떻든 다른 사람에게는 전달되지 않아요.",
+  "close.saved": "친한 친구: {who}",
+  "close.cleared": "친한 친구 목록이 비어 있어요",
+  "close.none": "아직 친한 친구가 없어요",
+  "close.count_one": "친한 친구 {count}명",
+  "close.count_other": "친한 친구 {count}명",
+  "tile.closeLabel": "{label}, 친한 친구용",
+  "share.whoTitle": "이 업데이트를 받을 사람",
+  "share.rule": "내 상태 공개 범위",
+  "share.note": "친한 친구 업데이트는 나중에 상태 공개 범위를 바꾸더라도 목록에 있는 사람에게만 전달되고, 초록색 링이 표시돼요.",
+  "schedule.button": "예약",
+  "schedule.set": "{when}에 공유돼요. 시간 바꾸기",
   "schedule.shortWhen": "{day} {time}", // en
-  "schedule.clear": "Share now instead", // en
-  "schedule.title": "Schedule update", // en
-  "schedule.note": "The update is sealed on this device now, so Parley holds it without being able to read it. It’s shared at this time and lasts 24 hours from then. You can change or cancel it from My status.", // en
-  "schedule.confirm": "Schedule for {when}", // en
-  "schedule.shareLater": "Schedule update", // en
-  "schedule.booked": "Update scheduled for {when}", // en
-  "scheduled.title": "Scheduled", // en
-  "scheduled.hidden": "Scheduled on another device", // en
-  "scheduled.label": "Scheduled update: {what}, shares {when}", // en
-  "scheduled.closeLine": "Close friends · {what}", // en
-  "scheduled.edit": "Change the scheduled update", // en
-  "scheduled.cancel": "Cancel the scheduled update", // en
-  "scheduled.editTitle": "Scheduled update", // en
-  "scheduled.editNote": "It’s shared at the new time and lasts 24 hours from then.", // en
-  "scheduled.save": "Save for {when}", // en
-  "scheduled.shareNow": "Share now", // en
-  "scheduled.cancelShort": "Cancel it", // en
-  "scheduled.moved": "Update now shares {when}", // en
-  "scheduled.sharedNow": "Update shared", // en
-  "scheduled.cancelTitle": "Cancel this scheduled update?", // en
-  "scheduled.cancelBody": "It won’t be shared. Its photo or video is deleted from Parley’s server, and nobody it mentions gets a note.", // en
-  "scheduled.keep": "Keep it", // en
-  "scheduled.cancelConfirm": "Cancel update", // en
-  "scheduled.cancelled": "Scheduled update cancelled", // en
-  "scheduled.mentionNote": "Mention in your scheduled update", // en
-  "archive.title": "Archive", // en
-  "archive.open_one": "Archive, {count} update kept on this device", // en
-  "archive.open_other": "Archive, {count} updates kept on this device", // en
-  "archive.rowSub_one": "{count} update kept on this device", // en
-  "archive.rowSub_other": "{count} updates kept on this device", // en
-  "archive.onlyHere": "On this device only", // en
-  "archive.settings": "Archive settings", // en
-  "archive.offTitle": "The archive is off on this device", // en
-  "archive.offText": "New updates aren’t kept here. Turn on “Keep my updates in the archive on this device” to keep them.", // en
-  "archive.emptyTitle": "Nothing in your archive yet", // en
-  "archive.emptyText": "Your updates are kept here after they leave your status, on this device only.", // en
-  "archive.count_one": "{count} update", // en
-  "archive.count_other": "{count} updates", // en
+  "schedule.clear": "대신 지금 공유",
+  "schedule.title": "업데이트 예약",
+  "schedule.note": "업데이트는 지금 이 기기에서 암호화되므로 Parley는 내용을 읽지 못한 채 보관해요. 정한 시간에 공유되고, 그때부터 24시간 동안 유지돼요. 내 상태에서 바꾸거나 취소할 수 있어요.",
+  "schedule.confirm": "{when}에 공유 예약",
+  "schedule.shareLater": "업데이트 예약",
+  "schedule.booked": "{when}에 업데이트를 예약했어요",
+  "scheduled.title": "예약됨",
+  "scheduled.hidden": "다른 기기에서 예약됨",
+  "scheduled.label": "예약된 업데이트: {what}, {when}에 공유",
+  "scheduled.closeLine": "친한 친구 · {what}",
+  "scheduled.edit": "예약된 업데이트 변경",
+  "scheduled.cancel": "예약된 업데이트 취소",
+  "scheduled.editTitle": "예약된 업데이트",
+  "scheduled.editNote": "새로 정한 시간에 공유되고, 그때부터 24시간 동안 유지돼요.",
+  "scheduled.save": "{when}에 맞춰 저장",
+  "scheduled.shareNow": "지금 공유",
+  "scheduled.cancelShort": "취소",
+  "scheduled.moved": "이제 {when}에 업데이트가 공유돼요",
+  "scheduled.sharedNow": "업데이트를 공유했어요",
+  "scheduled.cancelTitle": "예약된 업데이트를 취소할까요?",
+  "scheduled.cancelBody": "공유되지 않아요. 사진이나 동영상은 Parley 서버에서 삭제되고, 멘션된 사람에게는 알림이 가지 않아요.",
+  "scheduled.keep": "유지",
+  "scheduled.cancelConfirm": "업데이트 취소",
+  "scheduled.cancelled": "예약된 업데이트를 취소했어요",
+  "scheduled.mentionNote": "예약된 업데이트에서 멘션",
+  "archive.title": "보관함",
+  "archive.open_one": "보관함, 이 기기에 저장된 업데이트 {count}개",
+  "archive.open_other": "보관함, 이 기기에 저장된 업데이트 {count}개",
+  "archive.rowSub_one": "이 기기에 저장된 업데이트 {count}개",
+  "archive.rowSub_other": "이 기기에 저장된 업데이트 {count}개",
+  "archive.onlyHere": "이 기기에만",
+  "archive.settings": "보관함 설정",
+  "archive.offTitle": "이 기기에서는 보관함이 꺼져 있어요",
+  "archive.offText": "새 업데이트는 여기에 저장되지 않아요. 저장하려면 ‘이 기기의 보관함에 내 업데이트 보관’을 켜세요.",
+  "archive.emptyTitle": "보관함이 아직 비어 있어요",
+  "archive.emptyText": "내 상태에서 사라진 업데이트가 이 기기에만 저장돼요.",
+  "archive.count_one": "업데이트 {count}개",
+  "archive.count_other": "업데이트 {count}개",
   "archive.tile": "{what}, {date}", // en
-  "archive.liveLabel": "{label}, still on your status", // en
-  "archive.viewer": "Archived update", // en
-  "archive.shareAgain": "Share again", // en
-  "archive.delete": "Delete from archive", // en
-  "archive.deleteTitle": "Delete from the archive?", // en
-  "archive.deleteBody": "It’s deleted from this device. If it’s still on your status, it stays there until it expires.", // en
-  "archive.gone": "That update isn’t in the archive on this device any more.", // en
-  "archive.setting": "Keep my updates in the archive on this device", // en
-  "archive.settingNote": "Your updates are kept on this device only, never on Parley’s server, so you can see them and share them again after they expire. Up to your latest {max}. Signing out of this browser clears them.", // en
-  "archive.clear": "Clear the archive on this device", // en
-  "archive.clearTitle": "Clear the archive?", // en
-  "archive.clearBody_one": "{count} update kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearBody_other": "{count} updates kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearConfirm": "Clear", // en
-  "archive.cleared": "Archive cleared", // en
+  "archive.liveLabel": "{label}, 내 상태에 표시 중",
+  "archive.viewer": "보관된 업데이트",
+  "archive.shareAgain": "다시 공유",
+  "archive.delete": "보관함에서 삭제",
+  "archive.deleteTitle": "보관함에서 삭제할까요?",
+  "archive.deleteBody": "이 기기에서 삭제돼요. 아직 내 상태에 있다면 만료될 때까지 그대로 남아요.",
+  "archive.gone": "그 업데이트는 이 기기의 보관함에 더 이상 없어요.",
+  "archive.setting": "이 기기의 보관함에 내 업데이트 보관",
+  "archive.settingNote": "업데이트는 이 기기에만 저장되고 Parley 서버에는 저장되지 않아서, 만료된 뒤에도 다시 보거나 공유할 수 있어요. 최근 {max}개까지 보관해요. 이 브라우저에서 로그아웃하면 지워져요.",
+  "archive.clear": "이 기기의 보관함 비우기",
+  "archive.clearTitle": "보관함을 비울까요?",
+  "archive.clearBody_one": "이 기기에 저장된 업데이트 {count}개가 삭제돼요. 내 상태는 바뀌지 않아요.",
+  "archive.clearBody_other": "이 기기에 저장된 업데이트 {count}개가 삭제돼요. 내 상태는 바뀌지 않아요.",
+  "archive.clearConfirm": "비우기",
+  "archive.cleared": "보관함을 비웠어요",
 };

@@ -67,6 +67,8 @@ export const es: Translation<typeof en> = {
   "admin.onlyAdmins": "Solo admins",
   "admin.note": "Los admins siempre pueden hacer todo esto. Los cambios aparecen en el grupo para todos.",
   "admin.tags": "Poner etiquetas de miembro",
+  "admin.viral": "Compartir mensajes reenviados muchas veces",
+  "admin.viralText": "Los mensajes en cadena y los rumores suelen llegar como «Reenviado muchas veces». Con «Solo admins», los demás miembros no pueden reenviarlos a este grupo.",
   "admin.tagsText": "Todos: cada miembro pone su propia etiqueta y los admins pueden poner la de cualquiera. Solo admins: solo los admins ponen etiquetas.",
   "tags.yours": "Tu etiqueta de miembro",
   "tags.addHint": "Una etiqueta corta junto a tu nombre en este grupo, como «Tesorero»",
@@ -119,7 +121,7 @@ export const es: Translation<typeof en> = {
   "refused.ok": "Aceptar",
   "broadcast.recipients_one": "{count} destinatario",
   "broadcast.recipients_other": "{count} destinatarios",
-  "broadcast.separator": ", ",
+  "broadcast.separator": ", ", // en
   "broadcast.namesMore": "{names} y {count} más",
   "broadcast.chosen": "Elegidos",
   "broadcast.remove": "Quitar a {name}",
@@ -154,9 +156,9 @@ export const es: Translation<typeof en> = {
   "broadcast.readBy": "Leído por",
   "broadcast.deliveredTo": "Entregado a",
   "broadcast.notDelivered": "Aún sin entregar",
-  "broadcast.groupCount": "{title} · {count}",
+  "broadcast.groupCount": "{title} · {count}", // en
   "broadcast.sendingToList": "Enviando a {recipients}…",
-  "broadcast.at": "{day} · {time}",
+  "broadcast.at": "{day} · {time}", // en
   "broadcast.backToList": "Volver a la lista",
   "broadcast.subtitle": "Lista de difusión · {recipients}",
   "broadcast.created": "Creada: {when}",
@@ -184,6 +186,4 @@ export const es: Translation<typeof en> = {
   "safety.stay": "Quedarme",
   "safety.quiet": "Sus mensajes siguen ocultos y no suena hasta que decidas.",
   "safety.left": "Saliste del grupo",
-  "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
 };

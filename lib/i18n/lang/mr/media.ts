@@ -19,6 +19,7 @@ export const mr: Translation<typeof en> = {
   "playVideo": "व्हिडिओ प्ले करा",
   "videoLength": "व्हिडिओ · {length}",
   "tapToLoad": "लोड करण्यासाठी टॅप करा",
+  "notContact": "तुमच्या संपर्कांपैकी नाही",
   "loadPhoto": "फोटो लोड करा",
   "loadPhotos_one": "{count} फोटो लोड करा",
   "loadPhotos_other": "{count} फोटो लोड करा",
@@ -102,7 +103,7 @@ export const mr: Translation<typeof en> = {
   "viewer.closeOnceVideo": "एकदाच पाहता येणारा व्हिडिओ बंद करा",
   "viewer.oncePhoto": "हा फोटो फक्त एकदाच पाहता येतो",
   "viewer.onceVideo": "हा व्हिडिओ फक्त एकदाच पाहता येतो",
-  "viewer.sentAt": "{day}, {time}",
+  "viewer.sentAt": "{day}, {time}", // en
   "viewer.video": "व्हिडिओ",
   "viewer.saveVideo": "व्हिडिओ सेव्ह करा",
   "viewer.fullscreen": "पूर्ण स्क्रीन",
@@ -328,8 +329,7 @@ export const mr: Translation<typeof en> = {
   "scan.filter.color": "रंगीत",
   "scan.filter.gray": "ग्रेस्केल",
   "scan.send": "पाठवा",
+  "scan.reading": "मजकूर वाचत आहे…",
+  "scan.skipReading": "मजकूर वाचणे वगळा",
   "viewer.playMotion": "मोशन प्ले करा",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

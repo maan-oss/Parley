@@ -76,106 +76,106 @@ export const ur: Translation<typeof en> = {
   "post.copied": "کاپی ہو گیا",
   "post.views_one": "{count} فالوور نے دیکھا",
   "post.views_other": "{count} فالوورز نے دیکھا",
-  "pollPreview": "Poll: {question}", // en
-  "feed.adminTag": "You’re an admin", // en
-  "post.comment": "Comment", // en
-  "post.comments_one": "{count} comment", // en
-  "post.comments_other": "{count} comments", // en
-  "composer.add": "Add a picture or a poll", // en
-  "composer.addPoll": "Add a poll", // en
-  "composer.editPoll": "Edit poll", // en
-  "composer.removePoll": "Remove poll", // en
-  "composer.pollOptions_one": "{count} option", // en
-  "composer.pollOptions_other": "{count} options", // en
-  "composer.schedule": "Schedule post", // en
-  "poll.voters_one": "{count} person voted", // en
-  "poll.voters_other": "{count} people voted", // en
-  "poll.voteToSee": "Vote to see the results", // en
-  "poll.totalsOnly": "Results show totals. Nobody sees who voted.", // en
-  "poll.sameOption": "Two options are the same. Change one of them.", // en
-  "poll.endsNote": "Counted from when the post goes out.", // en
-  "poll.privacy": "Votes are anonymous: the owner and admins see how many picked each option, never who. Like the rest of a channel, votes aren’t end-to-end encrypted.", // en
-  "poll.attach": "Add to post", // en
-  "poll.update": "Update poll", // en
-  "comments.title": "Comments", // en
-  "comments.placeholder": "Write a comment", // en
-  "comments.send": "Send comment", // en
-  "comments.you": "You", // en
-  "comments.ownerTag": "Owner", // en
-  "comments.adminTag": "Admin", // en
-  "comments.options": "Comment options", // en
-  "comments.report": "Report comment", // en
-  "comments.emptyTitle": "No comments yet", // en
-  "comments.emptyText": "Be the first to say something about this post.", // en
-  "comments.deleteTitle": "Delete this comment?", // en
-  "comments.deleteOwnText": "It’s removed for everyone who follows this channel.", // en
-  "comments.deleteText": "{name}’s comment is removed for everyone who follows this channel.", // en
-  "comments.deleted": "Comment deleted", // en
-  "comments.reportTitle": "Report this comment?", // en
-  "comments.reportText": "Your report goes to the Parley team to review, with the comment’s words. Its author isn’t told who sent it.", // en
-  "scheduled.title": "Scheduled", // en
-  "scheduled.sheetTitle": "Schedule post", // en
-  "scheduled.editTitle": "Edit scheduled post", // en
-  "scheduled.today": "Today", // en
-  "scheduled.tomorrow": "Tomorrow", // en
-  "scheduled.goesAt": "Posts {when}", // en
-  "scheduled.options": "Scheduled post options", // en
-  "scheduled.edit": "Edit", // en
-  "scheduled.postNow": "Post now", // en
-  "scheduled.cancel": "Cancel post", // en
-  "scheduled.all": "Show all {n}", // en
-  "scheduled.fewer": "Show fewer", // en
-  "scheduled.cancelTitle": "Cancel this scheduled post?", // en
-  "scheduled.cancelText": "It won’t be posted, and a picture attached to it is deleted.", // en
-  "scheduled.cancelConfirm": "Cancel post", // en
-  "scheduled.words": "Words of the post", // en
-  "scheduled.keeps": "Its picture or poll stays as it was scheduled.", // en
-  "scheduled.note": "Parley posts it at the time you choose, even if you’ve closed the app. Followers see it then, not before.", // en
-  "scheduled.saveAt": "Save for {when}", // en
-  "scheduled.booked": "Scheduled for {when}", // en
-  "scheduled.saved": "Scheduled post updated", // en
-  "scheduled.posted": "Posted", // en
-  "scheduled.cancelled": "Scheduled post cancelled", // en
-  "info.title": "Channel info", // en
-  "info.summary": "Channel · {followers}", // en
-  "info.insightsText": "Followers, views and most seen posts", // en
-  "info.comments": "Comments", // en
-  "info.allowComments": "Allow comments", // en
-  "info.commentsNote": "Followers can comment on every post. You and your admins can delete any comment. Turned off, comments are hidden, not deleted.", // en
-  "info.commentsOn": "Comments are on", // en
-  "info.commentsOffDone": "Comments are off", // en
-  "info.admins": "Admins", // en
-  "info.adminsNote": "Admins can post, schedule posts, delete comments and see insights. A channel can have up to {max}.", // en
-  "info.addAdmin": "Add admin", // en
-  "info.removeAdmin": "Remove {name} as admin", // en
-  "info.removeTitle": "Remove {name} as admin?", // en
-  "info.removeText": "They keep following the channel, but can no longer post, delete comments or see insights. Posts they scheduled won’t go out.", // en
-  "info.remove": "Remove", // en
-  "info.adminAdded": "{name} is now an admin", // en
-  "info.adminRemoved": "{name} is no longer an admin", // en
-  "info.searchFollowers": "Search followers", // en
-  "info.noFollowers": "Nobody else follows this channel yet.", // en
-  "info.noFollowerMatch": "No followers match that.", // en
-  "info.privacy": "A channel’s posts, comments and votes are kept on Parley’s servers so its followers can read them. Unlike your chats, they aren’t end-to-end encrypted.", // en
-  "insights.title": "Insights", // en
-  "insights.span": "Time span", // en
-  "insights.week": "7 days", // en
-  "insights.month": "30 days", // en
-  "insights.lastWeek": "Last 7 days", // en
-  "insights.lastMonth": "Last 30 days", // en
-  "insights.followers": "Followers", // en
-  "insights.changeWeek": "{change} in the last 7 days", // en
-  "insights.changeMonth": "{change} in the last 30 days", // en
-  "insights.views": "Views", // en
-  "insights.reactions": "Reactions", // en
-  "insights.comments": "Comments", // en
-  "insights.daily": "Views per day", // en
-  "insights.today": "Today", // en
-  "insights.dayViews_one": "{day}: {count} view", // en
-  "insights.dayViews_other": "{day}: {count} views", // en
-  "insights.spanViews_one": "{count} view", // en
-  "insights.spanViews_other": "{count} views", // en
-  "insights.top": "Most seen posts, last 30 days", // en
-  "insights.noPosts": "Nothing has been posted in the last 30 days.", // en
-  "insights.note": "Views count each follower once per post; your own visits and your admins’ aren’t counted. The numbers start from when Parley began keeping them.", // en
+  "pollPreview": "پول: {question}",
+  "feed.adminTag": "آپ ایڈمن ہیں",
+  "post.comment": "تبصرہ",
+  "post.comments_one": "{count} تبصرہ",
+  "post.comments_other": "{count} تبصرے",
+  "composer.add": "تصویر یا پول شامل کریں",
+  "composer.addPoll": "پول شامل کریں",
+  "composer.editPoll": "پول میں ترمیم کریں",
+  "composer.removePoll": "پول ہٹائیں",
+  "composer.pollOptions_one": "{count} آپشن",
+  "composer.pollOptions_other": "{count} آپشنز",
+  "composer.schedule": "پوسٹ شیڈول کریں",
+  "poll.voters_one": "{count} شخص نے ووٹ دیا",
+  "poll.voters_other": "{count} لوگوں نے ووٹ دیا",
+  "poll.voteToSee": "نتائج دیکھنے کے لیے ووٹ دیں",
+  "poll.totalsOnly": "نتائج میں صرف مجموعے دکھائے جاتے ہیں۔ کوئی نہیں دیکھ سکتا کہ کس نے ووٹ دیا۔",
+  "poll.sameOption": "دو آپشنز ایک جیسے ہیں۔ ان میں سے ایک بدلیں۔",
+  "poll.endsNote": "پوسٹ جاری ہونے کے وقت سے گنا جاتا ہے۔",
+  "poll.privacy": "ووٹ گمنام ہیں: مالک اور ایڈمنز دیکھتے ہیں کہ ہر آپشن کو کتنے ووٹ ملے، یہ کبھی نہیں کہ کس نے دیا۔ چینل کی باقی چیزوں کی طرح ووٹ اینڈ ٹو اینڈ انکرپٹڈ نہیں ہوتے۔",
+  "poll.attach": "پوسٹ میں شامل کریں",
+  "poll.update": "پول اپ ڈیٹ کریں",
+  "comments.title": "تبصرے",
+  "comments.placeholder": "تبصرہ لکھیں",
+  "comments.send": "تبصرہ بھیجیں",
+  "comments.you": "آپ",
+  "comments.ownerTag": "مالک",
+  "comments.adminTag": "ایڈمن",
+  "comments.options": "تبصرے کے اختیارات",
+  "comments.report": "تبصرے کی رپورٹ کریں",
+  "comments.emptyTitle": "ابھی کوئی تبصرہ نہیں",
+  "comments.emptyText": "اس پوسٹ کے بارے میں سب سے پہلے آپ کچھ کہیں۔",
+  "comments.deleteTitle": "یہ تبصرہ حذف کریں؟",
+  "comments.deleteOwnText": "یہ اس چینل کو فالو کرنے والے سب کے لیے ہٹ جاتا ہے۔",
+  "comments.deleteText": "{name} کا تبصرہ اس چینل کو فالو کرنے والے سب کے لیے ہٹ جاتا ہے۔",
+  "comments.deleted": "تبصرہ حذف ہو گیا",
+  "comments.reportTitle": "اس تبصرے کی رپورٹ کریں؟",
+  "comments.reportText": "آپ کی رپورٹ تبصرے کے الفاظ سمیت جائزے کے لیے Parley ٹیم کو جاتی ہے۔ تبصرہ کرنے والے کو نہیں بتایا جاتا کہ رپورٹ کس نے بھیجی۔",
+  "scheduled.title": "شیڈول شدہ",
+  "scheduled.sheetTitle": "پوسٹ شیڈول کریں",
+  "scheduled.editTitle": "شیڈول شدہ پوسٹ میں ترمیم کریں",
+  "scheduled.today": "آج",
+  "scheduled.tomorrow": "کل",
+  "scheduled.goesAt": "{when} پوسٹ ہو گی",
+  "scheduled.options": "شیڈول شدہ پوسٹ کے اختیارات",
+  "scheduled.edit": "ترمیم کریں",
+  "scheduled.postNow": "ابھی پوسٹ کریں",
+  "scheduled.cancel": "پوسٹ منسوخ کریں",
+  "scheduled.all": "سب {n} دکھائیں",
+  "scheduled.fewer": "کم دکھائیں",
+  "scheduled.cancelTitle": "یہ شیڈول شدہ پوسٹ منسوخ کریں؟",
+  "scheduled.cancelText": "یہ پوسٹ نہیں ہو گی، اور اس کے ساتھ لگی تصویر حذف ہو جاتی ہے۔",
+  "scheduled.cancelConfirm": "پوسٹ منسوخ کریں",
+  "scheduled.words": "پوسٹ کے الفاظ",
+  "scheduled.keeps": "اس کی تصویر یا پول ویسا ہی رہتا ہے جیسا شیڈول کیا گیا تھا۔",
+  "scheduled.note": "Parley اسے آپ کے چنے ہوئے وقت پر پوسٹ کرتا ہے، چاہے آپ نے ایپ بند کر دی ہو۔ فالوورز اسے اسی وقت دیکھتے ہیں، پہلے نہیں۔",
+  "scheduled.saveAt": "{when} کے لیے محفوظ کریں",
+  "scheduled.booked": "{when} کے لیے شیڈول ہو گئی",
+  "scheduled.saved": "شیڈول شدہ پوسٹ اپ ڈیٹ ہو گئی",
+  "scheduled.posted": "پوسٹ ہو گئی",
+  "scheduled.cancelled": "شیڈول شدہ پوسٹ منسوخ ہو گئی",
+  "info.title": "چینل کی معلومات",
+  "info.summary": "چینل · {followers}",
+  "info.insightsText": "فالوورز، ویوز اور سب سے زیادہ دیکھی گئی پوسٹس",
+  "info.comments": "تبصرے",
+  "info.allowComments": "تبصروں کی اجازت دیں",
+  "info.commentsNote": "فالوورز ہر پوسٹ پر تبصرہ کر سکتے ہیں۔ آپ اور آپ کے ایڈمنز کوئی بھی تبصرہ حذف کر سکتے ہیں۔ بند کرنے پر تبصرے چھپ جاتے ہیں، حذف نہیں ہوتے۔",
+  "info.commentsOn": "تبصرے آن ہیں",
+  "info.commentsOffDone": "تبصرے بند ہیں",
+  "info.admins": "ایڈمنز",
+  "info.adminsNote": "ایڈمنز پوسٹ کر سکتے ہیں، پوسٹس شیڈول کر سکتے ہیں، تبصرے حذف کر سکتے ہیں اور انسائٹس دیکھ سکتے ہیں۔ ایک چینل میں زیادہ سے زیادہ {max} ہو سکتے ہیں۔",
+  "info.addAdmin": "ایڈمن شامل کریں",
+  "info.removeAdmin": "{name} کو ایڈمن سے ہٹائیں",
+  "info.removeTitle": "{name} کو ایڈمن سے ہٹائیں؟",
+  "info.removeText": "وہ چینل کو فالو کرتے رہتے ہیں، لیکن پوسٹ نہیں کر سکتے، تبصرے حذف نہیں کر سکتے اور انسائٹس نہیں دیکھ سکتے۔ ان کی شیڈول کی ہوئی پوسٹس نہیں جائیں گی۔",
+  "info.remove": "ہٹائیں",
+  "info.adminAdded": "{name} اب ایڈمن ہیں",
+  "info.adminRemoved": "{name} اب ایڈمن نہیں رہے",
+  "info.searchFollowers": "فالوورز تلاش کریں",
+  "info.noFollowers": "ابھی کوئی اور اس چینل کو فالو نہیں کرتا۔",
+  "info.noFollowerMatch": "اس سے کوئی فالوور میل نہیں کھاتا۔",
+  "info.privacy": "چینل کی پوسٹس، تبصرے اور ووٹ Parley کے سرورز پر رکھے جاتے ہیں تاکہ اس کے فالوورز انہیں پڑھ سکیں۔ آپ کی چیٹس کے برعکس، یہ اینڈ ٹو اینڈ انکرپٹڈ نہیں ہوتے۔",
+  "insights.title": "انسائٹس",
+  "insights.span": "مدت",
+  "insights.week": "7 دن",
+  "insights.month": "30 دن",
+  "insights.lastWeek": "پچھلے 7 دن",
+  "insights.lastMonth": "پچھلے 30 دن",
+  "insights.followers": "فالوورز",
+  "insights.changeWeek": "پچھلے 7 دن میں {change}",
+  "insights.changeMonth": "پچھلے 30 دن میں {change}",
+  "insights.views": "ویوز",
+  "insights.reactions": "ردعمل",
+  "insights.comments": "تبصرے",
+  "insights.daily": "روزانہ ویوز",
+  "insights.today": "آج",
+  "insights.dayViews_one": "{day}: {count} ویو",
+  "insights.dayViews_other": "{day}: {count} ویوز",
+  "insights.spanViews_one": "{count} ویو",
+  "insights.spanViews_other": "{count} ویوز",
+  "insights.top": "سب سے زیادہ دیکھی گئی پوسٹس، پچھلے 30 دن",
+  "insights.noPosts": "پچھلے 30 دن میں کوئی پوسٹ نہیں کی گئی۔",
+  "insights.note": "ویوز ہر فالوور کو فی پوسٹ ایک بار گنتے ہیں؛ آپ کے اور آپ کے ایڈمنز کے اپنے وزٹ شامل نہیں ہوتے۔ اعداد و شمار اس وقت سے شروع ہوتے ہیں جب Parley نے انہیں رکھنا شروع کیا۔",
 };

@@ -46,10 +46,10 @@ export const mr: Translation<typeof en> = {
   "voiceChat.ended": "व्हॉइस चॅट संपले",
   "voiceChat.joined_one": "{count} व्यक्ती सामील झाली",
   "voiceChat.joined_other": "{count} जण सामील झाले",
+  "voiceChat.raiseHand": "हात वर करा",
+  "voiceChat.lowerHand": "हात खाली करा",
+  "voiceChat.handUp": "हात वर आहे",
+  "voiceChat.react": "प्रतिक्रिया द्या",
+  "voiceChat.reactWith": "{emoji} ने प्रतिक्रिया द्या",
   "voiceChat.noMic": "व्हॉइस चॅटमध्ये सामील होण्यासाठी Parley ला तुमचा मायक्रोफोन हवा आहे.",
-  "voiceChat.raiseHand": "Raise hand", // en
-  "voiceChat.lowerHand": "Lower hand", // en
-  "voiceChat.handUp": "Hand raised", // en
-  "voiceChat.react": "React", // en
-  "voiceChat.reactWith": "React with {emoji}", // en
 };

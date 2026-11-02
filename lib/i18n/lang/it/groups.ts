@@ -72,6 +72,8 @@ export const it: Translation<typeof en> = {
   "admin.onlyAdmins": "Solo amministratori",
   "admin.note": "Gli amministratori possono sempre fare tutto questo. Le modifiche sono visibili a tutti nel gruppo.",
   "admin.tags": "Imposta etichette dei membri",
+  "admin.viral": "Condividi messaggi inoltrati più volte",
+  "admin.viralText": "I messaggi a catena e le voci infondate arrivano spesso come “Inoltrato più volte”. Con Solo amministratori, gli altri membri non possono inoltrarli in questo gruppo.",
   "admin.tagsText": "Tutti: ogni membro imposta la propria etichetta e gli amministratori possono impostare quella di chiunque. Solo amministratori: solo gli amministratori impostano le etichette.",
   "tags.yours": "La Sua etichetta di membro",
   "tags.addHint": "Una breve etichetta accanto al Suo nome in questo gruppo, ad esempio “Tesoriere”",
@@ -121,10 +123,10 @@ export const it: Translation<typeof en> = {
   "refused.sent": "Link di invito inviato",
   "refused.sentTo_one": "Link di invito inviato a {count} persona",
   "refused.sentTo_other": "Link di invito inviato a {count} persone",
-  "refused.ok": "OK",
+  "refused.ok": "OK", // en
   "broadcast.recipients_one": "{count} destinatario",
   "broadcast.recipients_other": "{count} destinatari",
-  "broadcast.separator": ", ",
+  "broadcast.separator": ", ", // en
   "broadcast.namesMore": "{names} e altri {count}",
   "broadcast.chosen": "Scelti",
   "broadcast.remove": "Rimuovi {name}",
@@ -159,9 +161,9 @@ export const it: Translation<typeof en> = {
   "broadcast.readBy": "Letto da",
   "broadcast.deliveredTo": "Consegnato a",
   "broadcast.notDelivered": "Non ancora consegnato",
-  "broadcast.groupCount": "{title} · {count}",
+  "broadcast.groupCount": "{title} · {count}", // en
   "broadcast.sendingToList": "Invio a {recipients}…",
-  "broadcast.at": "{day} · {time}",
+  "broadcast.at": "{day} · {time}", // en
   "broadcast.backToList": "Torna alla lista",
   "broadcast.subtitle": "Lista broadcast · {recipients}",
   "broadcast.created": "Creata {when}",
@@ -189,6 +191,4 @@ export const it: Translation<typeof en> = {
   "safety.stay": "Resta",
   "safety.quiet": "I messaggi restano nascosti e il gruppo non emette suoni finché non decide.",
   "safety.left": "Ha lasciato il gruppo",
-  "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
 };

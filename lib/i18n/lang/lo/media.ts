@@ -19,6 +19,7 @@ export const lo: Translation<typeof en> = {
   "playVideo": "ຫຼິ້ນວິດີໂອ",
   "videoLength": "ວິດີໂອ · {length}",
   "tapToLoad": "ແຕະເພື່ອໂຫຼດ",
+  "notContact": "ບໍ່ແມ່ນລາຍຊື່ຜູ້ຕິດຕໍ່ຂອງທ່ານ",
   "loadPhoto": "ໂຫຼດຮູບ",
   "loadPhotos_one": "ໂຫຼດ {count} ຮູບ",
   "loadPhotos_other": "ໂຫຼດ {count} ຮູບ",
@@ -328,8 +329,7 @@ export const lo: Translation<typeof en> = {
   "scan.filter.color": "ສີ",
   "scan.filter.gray": "ໂທນສີເທົາ",
   "scan.send": "ສົ່ງ",
+  "scan.reading": "ກຳລັງອ່ານຂໍ້ຄວາມ…",
+  "scan.skipReading": "ຂ້າມການອ່ານຂໍ້ຄວາມ",
   "viewer.playMotion": "ຫຼິ້ນພາບເຄື່ອນໄຫວ",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

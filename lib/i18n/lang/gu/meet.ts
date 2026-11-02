@@ -127,7 +127,7 @@ export const gu: Translation<typeof en> = {
   "reason.nearbyUnder": "તમારાથી 1 કિમીથી ઓછું",
   "reason.language": "{languages} બોલે છે",
   "reason.interest": "{interests} ગમે છે",
-  "reason.mutual_one": "{count} friend in common", // en
+  "reason.mutual_one": "{count} સામાન્ય મિત્ર",
   "reason.mutual_other": "{count} સામાન્ય મિત્રો",
   "sayHi.title": "{name}ને હાય કહો",
   "sayHi.text": "ઇચ્છો તો એક ટૂંકી નોટ ઉમેરો. {name} સ્વીકારી કે નકારી શકે છે. જો તેઓ ના કહે, તો બીજા કોઈને જાણ થતી નથી, અને {days} દિવસ પછી તમે ફરી પૂછી શકો છો.",
@@ -170,15 +170,15 @@ export const gu: Translation<typeof en> = {
   "translate.same": "આ મેસેજ પહેલેથી {language}માં છે.",
   "translate.autoTitle": "નવા મેસેજનો અનુવાદ કરો",
   "translate.autoText": "આ ચૅટમાં બીજાના મેસેજ આવતાની સાથે {language}માં દેખાય છે. અનુવાદ ફક્ત તમે જ જુઓ છો.",
-  "translate.labelPhone": "Translated to {language} on this phone", // en
-  "translate.labelDevice": "Translated to {language} on this device", // en
-  "translate.labelServer": "Translated to {language} by Parley’s server", // en
-  "translate.downloading": "Getting {language} ready on this device…", // en
-  "translate.downloadingPercent": "Getting {language} ready on this device… {percent}", // en
-  "translate.downloadingPhone": "Getting {language} ready on this phone…", // en
-  "translate.tapToStart": "Translate to {language} on this device", // en
-  "translate.serverTitle": "Translate with Parley’s server?", // en
-  "translate.serverBody": "The message’s words leave this device for translating, and aren’t kept.", // en
-  "translate.serverBodyPhone": "The message’s words leave your phone for translating, and aren’t kept.", // en
-  "translate.notNow": "Not now", // en
+  "translate.labelPhone": "આ ફોન પર {language}માં અનુવાદિત",
+  "translate.labelDevice": "આ ડિવાઇસ પર {language}માં અનુવાદિત",
+  "translate.labelServer": "Parleyના સર્વરે {language}માં અનુવાદ કર્યો",
+  "translate.downloading": "આ ડિવાઇસ પર {language} તૈયાર કરી રહ્યા છીએ…",
+  "translate.downloadingPercent": "આ ડિવાઇસ પર {language} તૈયાર કરી રહ્યા છીએ… {percent}",
+  "translate.downloadingPhone": "આ ફોન પર {language} તૈયાર કરી રહ્યા છીએ…",
+  "translate.tapToStart": "આ ડિવાઇસ પર {language}માં અનુવાદ કરો",
+  "translate.serverTitle": "Parleyના સર્વરથી અનુવાદ કરવો?",
+  "translate.serverBody": "અનુવાદ માટે મેસેજના શબ્દો આ ડિવાઇસની બહાર જાય છે, અને સાચવવામાં આવતા નથી.",
+  "translate.serverBodyPhone": "અનુવાદ માટે મેસેજના શબ્દો તમારા ફોનની બહાર જાય છે, અને સાચવવામાં આવતા નથી.",
+  "translate.notNow": "અત્યારે નહીં",
 };

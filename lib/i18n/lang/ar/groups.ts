@@ -79,6 +79,8 @@ export const ar: Translation<typeof en> = {
   "admin.onlyAdmins": "المشرفون فقط",
   "admin.note": "يستطيع المشرفون دائمًا فعل كل ذلك. تظهر التغييرات في المجموعة للجميع.",
   "admin.tags": "تحديد ألقاب الأعضاء",
+  "admin.viral": "مشاركة الرسائل التي أُعيد توجيهها عدة مرات",
+  "admin.viralText": "كثيرًا ما تصل الرسائل المتسلسلة والإشاعات بعبارة «أُعيد توجيهها عدة مرات». عند اختيار «المشرفون فقط»، لا يستطيع بقية الأعضاء إعادة توجيهها إلى هذه المجموعة.",
   "admin.tagsText": "الجميع: يحدّد كل عضو لقبه، ويستطيع المشرفون تحديد لقب أي عضو. المشرفون فقط: لا يحدّد الألقاب إلا المشرفون.",
   "tags.yours": "لقبك في المجموعة",
   "tags.addHint": "لقب قصير يظهر بجوار اسمك هنا، مثل «أمين الصندوق»",
@@ -175,9 +177,9 @@ export const ar: Translation<typeof en> = {
   "broadcast.readBy": "قرأها",
   "broadcast.deliveredTo": "وصلت إلى",
   "broadcast.notDelivered": "لم تصل بعد",
-  "broadcast.groupCount": "{title} · {count}",
+  "broadcast.groupCount": "{title} · {count}", // en
   "broadcast.sendingToList": "جارٍ الإرسال إلى {recipients}…",
-  "broadcast.at": "{day} · {time}",
+  "broadcast.at": "{day} · {time}", // en
   "broadcast.backToList": "العودة إلى القائمة",
   "broadcast.subtitle": "قائمة بث · {recipients}",
   "broadcast.created": "أُنشئت {when}",
@@ -205,6 +207,4 @@ export const ar: Translation<typeof en> = {
   "safety.stay": "البقاء",
   "safety.quiet": "تبقى رسائلها مخفية ولا تُصدر أي صوت حتى تختار غير ذلك.",
   "safety.left": "غادرت المجموعة",
-  "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
 };

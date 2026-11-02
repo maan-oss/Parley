@@ -19,6 +19,7 @@ export const ca: Translation<typeof en> = {
   "playVideo": "Reproduir el vídeo",
   "videoLength": "Vídeo · {length}",
   "tapToLoad": "Toqui per carregar",
+  "notContact": "No és un dels seus contactes",
   "loadPhoto": "Carregar la foto",
   "loadPhotos_one": "Carregar {count} foto",
   "loadPhotos_other": "Carregar {count} fotos",
@@ -330,8 +331,7 @@ export const ca: Translation<typeof en> = {
   "scan.filter.color": "Color",
   "scan.filter.gray": "Escala de grisos",
   "scan.send": "Enviar",
+  "scan.reading": "Llegint el text…",
+  "scan.skipReading": "Omet la lectura del text",
   "viewer.playMotion": "Reproduir el moviment",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

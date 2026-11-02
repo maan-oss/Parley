@@ -85,13 +85,13 @@ export const ka: Translation<typeof en> = {
   "favorites.rowTitle": "რჩეული",
   "favorites.rowHint": "ჩანს რჩეულებში",
   "folders.new": "ახალი საქაღალდე",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
+  "folders.auto": "თავისით დამატება",
+  "folders.leaveOut": "გამოტოვება",
+  "folders.rule.groups": "ყველა ჯგუფი",
+  "folders.rule.direct": "ყველა პირადი ჩატი",
+  "folders.rule.unread": "ყველა წაუკითხავი ჩატი",
+  "folders.rule.excludeMuted": "დადუმებული ჩატები",
+  "folders.rule.excludeRead": "თქვენ მიერ წაკითხული ჩატები",
   "folders.edit": "საქაღალდის რედაქტირება",
   "folders.name": "საქაღალდის სახელი",
   "folders.chats": "ამ საქაღალდის ჩატები",
@@ -334,11 +334,11 @@ export const ka: Translation<typeof en> = {
   "select.unfavourited_one": "{count} ჩატი ამოღებულია რჩეულებიდან",
   "select.unfavourited_other": "{count} ჩატი ამოღებულია რჩეულებიდან",
   "alert.reacted": "რეაგირება მოახდინა თქვენს შეტყობინებაზე",
-  "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.on": "ლეიბლები: {names}",
+  "labels.menu": "ჩატზე ლეიბლის დადება",
+  "labels.sheetTitle": "ჩატზე ლეიბლის დადება",
+  "labels.sheetHint": "მონიშნეთ ლეიბლები, რომლებიც ამ ჩატს უნდა ჰქონდეს.",
+  "labels.none": "ლეიბლები ჯერ არ გაქვთ. შექმენით ლეიბლი და დაადეთ ამ ჩატს.",
+  "labels.new": "ახალი ლეიბლი",
+  "labels.saved": "ლეიბლები შენახულია",
 };

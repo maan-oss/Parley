@@ -172,7 +172,7 @@ export const ar: Translation<typeof en> = {
   "ongoing.join": "انضمام",
   "ongoing.joinName": "الانضمام إلى مكالمة {name}",
   "footer.encrypted": "مكالماتك الشخصية مشفّرة من الطرف إلى الطرف",
-  "log.repeat": "({count})",
+  "log.repeat": "({count})", // en
   "lobby.askToJoin": "طلب الانضمام",
   "lobby.needsApproval": "سيسمح لك {name} بالدخول بعد أن تطلب الانضمام.",
   "waitRoom.waiting": "في انتظار أن يسمح لك {name} بالدخول",
@@ -344,7 +344,7 @@ export const ar: Translation<typeof en> = {
   "link.detailInCall_many": "{count} شخصًا في المكالمة الآن",
   "link.detailWorks": "يعمل حتى {time}",
   "link.detailWorksTomorrow": "يعمل حتى الغد عند {time}",
-  "link.entryMine": "{kind} · {detail}",
+  "link.entryMine": "{kind} · {detail}", // en
   "link.entryFrom": "{detail} · من {name}",
   "link.labelMine": "رابط مكالمة، {detail}",
   "link.labelFrom": "رابط مكالمة من {name}، {detail}",

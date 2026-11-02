@@ -19,6 +19,7 @@ export const sv: Translation<typeof en> = {
   "playVideo": "Spela upp video",
   "videoLength": "Video · {length}", // en
   "tapToLoad": "Tryck för att läsa in",
+  "notContact": "Inte en av era kontakter",
   "loadPhoto": "Läs in foto",
   "loadPhotos_one": "Läs in {count} foto",
   "loadPhotos_other": "Läs in {count} foton",
@@ -328,8 +329,7 @@ export const sv: Translation<typeof en> = {
   "scan.filter.color": "Färg",
   "scan.filter.gray": "Gråskala",
   "scan.send": "Skicka",
+  "scan.reading": "Läser texten…",
+  "scan.skipReading": "Hoppa över textläsning",
   "viewer.playMotion": "Spela upp rörelse",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

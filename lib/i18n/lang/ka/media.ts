@@ -19,6 +19,7 @@ export const ka: Translation<typeof en> = {
   "playVideo": "ვიდეოს დაკვრა",
   "videoLength": "ვიდეო · {length}",
   "tapToLoad": "შეეხეთ ჩასატვირთად",
+  "notContact": "არ არის თქვენს კონტაქტებში",
   "loadPhoto": "ფოტოს ჩატვირთვა",
   "loadPhotos_one": "ჩატვირთვა: {count} ფოტო",
   "loadPhotos_other": "ჩატვირთვა: {count} ფოტო",
@@ -328,8 +329,7 @@ export const ka: Translation<typeof en> = {
   "scan.filter.color": "ფერადი",
   "scan.filter.gray": "ნაცრისფერი",
   "scan.send": "გაგზავნა",
+  "scan.reading": "ტექსტი იკითხება…",
+  "scan.skipReading": "ტექსტის წაკითხვის გამოტოვება",
   "viewer.playMotion": "მოძრაობის დაკვრა",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

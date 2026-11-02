@@ -21,6 +21,7 @@ export const sl: Translation<typeof en> = {
   "playVideo": "Predvajaj videoposnetek",
   "videoLength": "Videoposnetek · {length}",
   "tapToLoad": "Dotaknite se za nalaganje",
+  "notContact": "Ni med vašimi stiki",
   "loadPhoto": "Naloži fotografijo",
   "loadPhotos_one": "Naloži {count} fotografijo",
   "loadPhotos_other": "Naloži {count} fotografij",
@@ -68,10 +69,10 @@ export const sl: Translation<typeof en> = {
   "editor.tool.lasso": "Laso: izberi in premikaj poteze",
   "editor.penSize": "Debelina peresa",
   "editor.font": "Pisava",
-  "editor.font.sans": "Sans serif", // en
-  "editor.font.serif": "Serif", // en
+  "editor.font.sans": "Brez serifov",
+  "editor.font.serif": "S serifi",
   "editor.font.rounded": "Zaobljeno",
-  "editor.font.mono": "Monospace", // en
+  "editor.font.mono": "Enakoširinska",
   "editor.font.impact": "Ozko krepko",
   "editor.font.hand": "Rokopis",
   "editor.penWidth": "Debelina pisala {n}",
@@ -340,8 +341,7 @@ export const sl: Translation<typeof en> = {
   "scan.filter.color": "Barvno",
   "scan.filter.gray": "Sivine",
   "scan.send": "Pošlji",
+  "scan.reading": "Berem besedilo…",
+  "scan.skipReading": "Preskoči branje besedila",
   "viewer.playMotion": "Predvajaj gibanje",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

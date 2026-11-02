@@ -13,6 +13,13 @@ export const fil: Translation<typeof en> = {
   "memberAdmin": "{name}, admin", // en
   "members_one": "{count} miyembro",
   "members_other": "{count} miyembro",
+  "membersSeeAll_one": "See all {count}", // en
+  "membersSeeAll_other": "See all {count}", // en
+  "membersSeeAllHint": "Search by name or username", // en
+  "membersSearch": "Search members", // en
+  "membersNoMatch": "No member matches “{query}”", // en
+  "membersFound_one": "{count} member found", // en
+  "membersFound_other": "{count} members found", // en
   "subtitle.group_one": "Grupo · {count} miyembro",
   "subtitle.group_other": "Grupo · {count} miyembro",
   "subtitle.channel_one": "Channel · {count} miyembro",
@@ -203,6 +210,11 @@ export const fil: Translation<typeof en> = {
   "translate.tipOne": "Para isalin ang isang mensahe lang, pindutin nang matagal ito, saka piliin ang Isalin.",
   "translate.tipOriginal": "Sa ilalim ng salin, i-tap ang Ipakita ang orihinal para makita ang mga salitang ipinadala.",
   "translate.tipPrivacy": "Ang serbisyo ng pagsasalin ng Parley ang nagsasalin. Ikaw lang ang nakakakita ng resulta, at ang sarili ninyong mga mensahe ay ipinapadala gaya ng isinulat ninyo.",
+  "translate.tipDevice": "Ang device na ito ang nagsasalin kapag kaya nito, kaya nananatili rito ang mga salita. Ikaw lang ang makakakita ng resulta, at ipinapadala ang sarili mong mga mensahe ayon sa isinulat mo.",
+  "translate.server": "Gamitin ang server ng Parley",
+  "translate.serverOn": "Kapag hindi kaya ng device na ito, mapupunta ang mga salita sa server ng Parley, na walang itinatago.",
+  "translate.serverOff": "Ang device na ito lang ang nagsasalin. Mananatiling ganoon ang mga mensaheng hindi nito kayang isalin.",
+  "translate.serverAsk": "Magtatanong ang Parley sa unang pagkakataong hindi maisalin ng device na ito ang isang mensahe.",
   "privacy.name": "Privacy ng chat",
   "privacy.onShort": "Walang pag-export, pag-forward o pag-save ng media",
   "privacy.offShort": "Ihinto ang pag-export, pag-forward at pag-save ng media",
@@ -323,6 +335,19 @@ export const fil: Translation<typeof en> = {
   "notify.vibrateLong": "Mahaba",
   "notify.vibrateNone": "Hindi nagvi-vibrate ang device na ito para sa Parley. Nalalapat pa rin ang pinili mo sa telepono mo.",
   "notify.vibrateHint": "Ganito mag-vibrate ang mensahe sa chat na ito habang bukas ang Parley, at ganoon din ang mga alerto nito kung pinapayagan ng telepono.",
+  "mediaDownload.title": "Awtomatikong pag-download ng media",
+  "mediaDownload.default": "Default", // en
+  "mediaDownload.always": "Palagi",
+  "mediaDownload.never": "Hindi kailanman",
+  "mediaDownload.defaultSub": "Ayon sa mga listahan mo sa Mga setting para sa bawat network",
+  "mediaDownload.alwaysSub": "Kusang nilo-load ang mga larawan, video, audio at dokumento sa anumang network",
+  "mediaDownload.alwaysGroupSub": "Kusang nilo-load ang lahat sa anumang network, mula sa lahat dito, contact man o hindi",
+  "mediaDownload.neverSub": "Naghihintay ang lahat hanggang i-tap mo",
+  "mediaDownload.rowDefault": "Default: ayon sa Mga setting",
+  "mediaDownload.rowAlways": "Palagi: kusang nilo-load",
+  "mediaDownload.rowNever": "Hindi kailanman: naghihintay ng tap",
+  "mediaDownload.note": "Palaging lumalabas ang sarili mong media. Palaging naghihintay ng tap ang file na lampas sa 100 MB.",
+  "mediaDownload.waitingNote": "Hangga't hindi mo tinatanggap ang chat na ito, maghihintay ng tap ang media mula sa mga taong hindi mo contact, anuman ang piliin mo rito.",
   "notify.summary": "{tone} · Vibration: {vibration}",
   "notify.note": "Para lang sa chat na ito, sa lahat ng device mo. Ang mga alerto habang sarado ang Parley ay gumagamit ng sariling tunog ng telepono, at tahimik na dumarating kapag naka-Tahimik ang chat.",
   "common.title_one": "{count} grupong magkasama kayo",
@@ -354,74 +379,49 @@ export const fil: Translation<typeof en> = {
   "encryption.scan.otherBody": "Hilingin kay {name} na buksan ang safety number ng chat ninyo at ipakita ang code.",
   "encryption.scan.noCamera": "Hindi available ang camera",
   "encryption.scan.noCameraBody": "Payagan ang camera para sa Parley, o ihambing na lang ang mga numero kasama si {name}.",
-  "encryption.directory.checking": "Checking Parley’s key directory…", // en
-  "encryption.directory.checked": "Checked in Parley’s key directory · {when}", // en
-  "encryption.directory.unchecked": "Not checked in Parley’s key directory yet", // en
-  "encryption.directory.how": "How this works", // en
-  "encryption.directory.failed": "These keys don’t match Parley’s key directory", // en
-  "encryption.directory.failedBody": "Your app couldn’t confirm that the keys it was given for {name} are the ones Parley lists for everyone. Compare safety numbers in person before you share anything private.", // en
+  "encryption.directory.checking": "Sinusuri ang key directory ng Parley…",
+  "encryption.directory.checked": "Nasuri sa key directory ng Parley · {when}",
+  "encryption.directory.unchecked": "Hindi pa nasusuri sa key directory ng Parley",
+  "encryption.directory.how": "Paano ito gumagana",
+  "encryption.directory.failed": "Hindi tugma ang mga key na ito sa key directory ng Parley",
+  "encryption.directory.failedBody": "Hindi makumpirma ng app mo na ang mga key na ibinigay para kay {name} ay ang mga key na nakalista ng Parley para sa lahat. Ihambing nang personal ang mga safety number bago ka magbahagi ng anumang pribado.",
   "encryption.directory.howTitle": "Key directory", // en
-  "encryption.directory.howHeading": "Everyone sees the same list of keys", // en
-  "encryption.directory.howIntro": "Your app checked that the keys it uses to encrypt to {name} are in Parley’s key directory.", // en
-  "encryption.directory.howFailed": "This time the check failed: the keys your app was given for {name} weren’t in the list everyone sees, or the list wasn’t the one your app saw before.", // en
-  "encryption.directory.howList": "The key directory is a public list of every key Parley hands out. Keys are only ever added to it. Nothing in it can be changed or taken out.", // en
-  "encryption.directory.howSame": "Everyone’s app sees the same list. Each time yours looks, it checks that the list has only grown since the last time.", // en
-  "encryption.directory.howFool": "To slip in a key that isn’t {name}’s, Parley would have to show different lists to different people. Your app checks for that.", // en
-  "encryption.directory.howOwn": "{name}’s app watches the list for their own account and warns them if a key shows up that isn’t one of their devices. Yours does the same for you.", // en
-  "encryption.directory.howFoot": "This happens on its own, in the background. Comparing safety numbers in person is still the surest check.", // en
-  "translate.tipDevice": "This device does the translating when it can, so the words stay on it. Only you see the result, and your own messages go as you wrote them.", // en
-  "translate.server": "Use Parley’s server", // en
-  "translate.serverOn": "When this device can’t, the words go to Parley’s server, which keeps nothing.", // en
-  "translate.serverOff": "Only this device translates. Messages it can’t do stay as they are.", // en
-  "translate.serverAsk": "Parley asks the first time this device can’t translate a message.", // en
-  "business.mark": "Business", // en
+  "encryption.directory.howHeading": "Iisang listahan ng mga key ang nakikita ng lahat",
+  "encryption.directory.howIntro": "Sinuri ng app mo na ang mga key na ginagamit nito para i-encrypt ang mga mensahe kay {name} ay nasa key directory ng Parley.",
+  "encryption.directory.howFailed": "Sa pagkakataong ito, nabigo ang pagsusuri: wala sa listahang nakikita ng lahat ang mga key na ibinigay sa app mo para kay {name}, o hindi ito ang listahang nakita ng app mo noon.",
+  "encryption.directory.howList": "Ang key directory ay pampublikong listahan ng bawat key na ibinibigay ng Parley. Nadadagdagan lang ito ng mga key. Walang anumang nasa loob nito ang maaaring baguhin o alisin.",
+  "encryption.directory.howSame": "Iisang listahan ang nakikita ng app ng lahat. Tuwing titingnan ito ng app mo, sinusuri nito na lumaki lang ang listahan mula noong huli.",
+  "encryption.directory.howFool": "Para makapagpasok ng key na hindi kay {name}, kailangang magpakita ang Parley ng magkakaibang listahan sa magkakaibang tao. Sinusuri iyon ng app mo.",
+  "encryption.directory.howOwn": "Binabantayan ng app ni {name} ang listahan para sa sarili niyang account at binabalaan siya kung may lumabas na key na hindi galing sa alinman sa mga device niya. Ganoon din ang ginagawa ng app mo para sa iyo.",
+  "encryption.directory.howFoot": "Kusa itong nangyayari sa background. Ang personal na paghahambing ng mga safety number pa rin ang pinakasigurado.",
+  "business.mark": "Negosyo",
   "business.markLabel": "Business account", // en
-  "business.hours": "Hours", // en
-  "business.openNow": "Open now", // en
-  "business.closedNow": "Closed now", // en
-  "business.awayNow": "Away right now", // en
-  "business.closesAt": "Closes at {time}", // en
-  "business.opensToday": "Opens today at {time}", // en
-  "business.opensTomorrow": "Opens tomorrow at {time}", // en
-  "business.opensOn": "Opens {day} at {time}", // en
-  "business.allDay": "Open 24 hours", // en
-  "business.closedDay": "Closed", // en
+  "business.hours": "Oras",
+  "business.openNow": "Bukas ngayon",
+  "business.closedNow": "Sarado ngayon",
+  "business.awayNow": "Wala sa ngayon",
+  "business.closesAt": "Magsasara ng {time}",
+  "business.opensToday": "Magbubukas ngayong araw ng {time}",
+  "business.opensTomorrow": "Magbubukas bukas ng {time}",
+  "business.opensOn": "Magbubukas sa {day} ng {time}",
+  "business.allDay": "Bukas 24 oras",
+  "business.closedDay": "Sarado",
   "business.dayHours": "{open} – {close}", // en
-  "business.theirTime": "Times are {city} time", // en
+  "business.theirTime": "Oras sa {city} ang mga oras",
   "business.address": "Address", // en
   "business.website": "Website", // en
   "business.email": "Email", // en
   "business.catalogue": "Catalogue", // en
   "business.catalogueCount_one": "{count} item", // en
-  "business.catalogueCount_other": "{count} items", // en
-  "business.catalogueEmpty": "Nothing in the catalogue yet.", // en
-  "business.catalogueFailed": "The catalogue didn’t load.", // en
-  "business.publicNote": "A business profile is public. Your chats with a business are end-to-end encrypted, like every chat on Parley.", // en
-  "business.item.ask": "Ask about this", // en
-  "business.item.openLink": "Open link", // en
-  "business.item.noPrice": "Ask for price", // en
-  "business.item.photo": "Photo {n} of {count}", // en
-  "business.item.open": "Open {name}", // en
-  "business.labels": "Labels", // en
-  "business.labelsNone": "None", // en
-  "mediaDownload.title": "Media auto-download", // en
-  "mediaDownload.default": "Default", // en
-  "mediaDownload.always": "Always", // en
-  "mediaDownload.never": "Never", // en
-  "mediaDownload.defaultSub": "As your lists in Settings say for each network", // en
-  "mediaDownload.alwaysSub": "Photos, videos, audio and documents load by themselves on any network", // en
-  "mediaDownload.alwaysGroupSub": "Everything loads by itself on any network, from everyone here, contacts or not", // en
-  "mediaDownload.neverSub": "Everything waits until you tap it", // en
-  "mediaDownload.rowDefault": "Default: as Settings says", // en
-  "mediaDownload.rowAlways": "Always: loads by itself", // en
-  "mediaDownload.rowNever": "Never: waits for a tap", // en
-  "mediaDownload.note": "Your own media always shows. A file over 100 MB always waits for a tap.", // en
-  "mediaDownload.waitingNote": "Until you accept this chat, media from people who aren’t your contacts waits for a tap, whatever you pick here.", // en
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "business.catalogueCount_other": "{count} item",
+  "business.catalogueEmpty": "Wala pang laman ang catalogue.",
+  "business.catalogueFailed": "Hindi na-load ang catalogue.",
+  "business.publicNote": "Pampubliko ang business profile. Naka-end-to-end encrypt ang mga chat mo sa isang negosyo, tulad ng bawat chat sa Parley.",
+  "business.item.ask": "Magtanong tungkol dito",
+  "business.item.openLink": "Buksan ang link",
+  "business.item.noPrice": "Magtanong ng presyo",
+  "business.item.photo": "Larawan {n} sa {count}",
+  "business.item.open": "Buksan ang {name}",
+  "business.labels": "Mga label",
+  "business.labelsNone": "Wala",
 };

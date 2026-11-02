@@ -47,7 +47,7 @@ export const ms: Translation<typeof en> = {
   "languageName.sq": "Albania",
   "languageName.az": "Azerbaijan",
   "languageName.be": "Belarus",
-  "languageName.bn": "Bengali", // en
+  "languageName.bn": "Benggali",
   "languageName.bg": "Bulgaria",
   "languageName.ca": "Catalan", // en
   "languageName.zh-CN": "Cina (Ringkas)",
@@ -57,7 +57,7 @@ export const ms: Translation<typeof en> = {
   "languageName.da": "Denmark",
   "languageName.nl": "Belanda",
   "languageName.et": "Estonia",
-  "languageName.fil": "Filipino", // en
+  "languageName.fil": "Filipina",
   "languageName.fi": "Finland",
   "languageName.ka": "Georgia",
   "languageName.de": "Jerman",

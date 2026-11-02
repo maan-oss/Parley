@@ -49,6 +49,8 @@ export const ms: Translation<typeof en> = {
   "meet.translateOff": "Terjemahan tidak disediakan pada pelayan Parley ini.",
   "meet.translateLimit": "Terlalu banyak terjemahan serentak. Tunggu seminit dan cuba lagi.",
   "meet.translateTooLong": "Mesej ini terlalu panjang untuk diterjemahkan.",
+  "meet.translateUnknown": "Parley tidak dapat mengenal pasti bahasa mesej ini.",
+  "meet.translateNotHere": "Peranti ini belum dapat menterjemah bahasa mesej ini.",
   "network": "Ada yang tidak kena. Semak sambungan anda dan cuba lagi.",
   "auth.nameMissing": "Tambah nama anda.",
   "auth.handleInvalid": "Nama pengguna menggunakan 3–24 huruf, nombor, titik atau garis bawah.",
@@ -64,6 +66,18 @@ export const ms: Translation<typeof en> = {
   "auth.recoveryMismatch": "Kod pemulihan itu tidak sepadan dengan nama pengguna ini.",
   "auth.botCheck": "Kami tidak dapat mengesahkan bahawa anda seorang manusia. Lengkapkan semakan dan cuba lagi.",
   "settings.languageUnavailable": "Bahasa itu tidak tersedia.",
+  "settings.setByParent": "Ibu bapa atau penjaga anda menetapkan ini dalam Keluarga, jadi ia tidak boleh diubah di sini.",
+  "family.meetOff": "Temui orang dimatikan untuk akaun anda dalam Keluarga.",
+  "family.channelsOff": "Saluran dimatikan untuk akaun anda dalam Keluarga.",
+  "family.teenCantSupervise": "Akaun yang diselia tidak boleh menyelia akaun lain.",
+  "family.codeWrong": "Kod itu tidak betul, atau sudah tamat tempoh. Minta kod baharu.",
+  "family.ownCode": "Itu kod anda sendiri. Masukkannya pada telefon remaja anda.",
+  "family.alreadySupervised": "Akaun anda sudah berada dalam sebuah keluarga.",
+  "family.parentCantJoin": "Anda menyelia sebuah akaun, jadi akaun anda tidak boleh diselia juga.",
+  "family.tooManyTries": "Terlalu banyak percubaan. Tunggu 15 minit, kemudian cuba lagi.",
+  "family.gone": "Pautan keluarga ini telah berubah. Buka Keluarga semula untuk melihat keadaannya.",
+  "family.rulesUnavailable": "Tetapan itu tidak dapat disimpan. Cuba lagi.",
+  "family.askGone": "Permintaan ini sudah dijawab, atau kumpulan atau orang yang meminta sudah tiada.",
   "chats.shortcutsFull": "Pintasan sudah penuh. Alih keluar satu dahulu (maks {max}).",
   "pin.digits": "Gunakan 4 hingga 6 digit.",
   "pin.mismatch": "PIN tersebut tidak sepadan. Pilih PIN anda semula.",
@@ -168,6 +182,9 @@ export const ms: Translation<typeof en> = {
   "schedule.badTime": "Pilih masa sekurang-kurangnya seminit dari sekarang, dan dalam tempoh setahun.",
   "schedule.tooMany": "Anda mempunyai terlalu banyak mesej yang dijadualkan. Hantar atau batalkan sebahagiannya dahulu.",
   "schedule.gone": "Mesej yang dijadualkan itu telah dihantar atau dibatalkan.",
+  "schedule.statusBadTime": "Pilih masa sekurang-kurangnya seminit dari sekarang, dan dalam tempoh 30 hari.",
+  "schedule.statusTooMany": "Anda mempunyai terlalu banyak kemas kini status yang dijadualkan. Kongsi atau batalkan beberapa dahulu.",
+  "schedule.statusGone": "Kemas kini status yang dijadualkan itu sudah dikongsi atau dibatalkan.",
   "chats.notMember": "Anda tidak berada dalam sembang ini.",
   "chats.blocked": "Anda tidak boleh menghantar mesej kepada kenalan ini.",
   "chats.notInList": "Sembang itu tiada dalam senarai anda.",
@@ -373,64 +390,47 @@ export const ms: Translation<typeof en> = {
   "channels.postNotFound": "Hantaran itu tidak lagi ada di sini.",
   "e2e.directDevices": "Orang ini mempunyai peranti baharu, jadi mesej tidak dihantar. Cuba hantar lagi.",
   "channels.editWindowClosed": "Hantaran boleh diedit selama 30 hari selepas dihantar.",
-  "channels.cannotPost": "Only the owner and admins can post in this channel.", // en
-  "channels.ownerOnly": "Only the channel’s owner can do that.", // en
-  "channels.adminOnly": "Only the channel’s owner and admins can do that.", // en
-  "channels.notYourPost": "Admins can only change or delete their own posts.", // en
-  "channels.adminNotFollower": "Only people who follow the channel can be made admins.", // en
-  "channels.adminsFull": "A channel can have at most {max} admins.", // en
-  "channels.pollInvalid": "That poll couldn’t be read. Make it again.", // en
-  "channels.pollQuestionRequired": "Ask a question for the poll.", // en
-  "channels.pollQuestionTooLong": "A poll question can be at most {max} characters.", // en
-  "channels.pollOptionTooLong": "A poll option can be at most {max} characters.", // en
-  "channels.pollOptions": "A poll needs {min} to {max} different options.", // en
-  "channels.notPoll": "That post doesn’t have a poll.", // en
-  "channels.pollClosed": "Voting on this poll has closed.", // en
-  "channels.voteInvalid": "Pick one of the poll’s options.", // en
-  "channels.commentsOff": "Comments are turned off in this channel.", // en
-  "channels.commentRequired": "Write a comment first.", // en
-  "channels.commentTooLong": "A comment can be at most {max} characters.", // en
-  "channels.commentNotFound": "That comment isn’t here any more.", // en
-  "channels.notYourComment": "You can only delete your own comments.", // en
-  "channels.reportOwn": "You can’t report your own comment.", // en
-  "channels.scheduleBadTime": "Pick a time at least a minute from now, and within a year.", // en
-  "channels.scheduleTooMany": "This channel already has {max} scheduled posts. Post or cancel some first.", // en
-  "channels.scheduleGone": "That post has already gone out or been cancelled.", // en
-  "channels.authorCannotPost": "It wasn’t posted: whoever scheduled it is no longer an admin of this channel.", // en
-  "channels.scheduleFailed": "It couldn’t be posted. Change its time or post it now to try again.", // en
-  "settings.setByParent": "Your parent or carer set this in Family, so it can’t be changed here.", // en
-  "family.meetOff": "Meet people is turned off for your account in Family.", // en
-  "family.channelsOff": "Channels are turned off for your account in Family.", // en
-  "family.teenCantSupervise": "A supervised account can’t supervise another one.", // en
-  "family.codeWrong": "That code isn’t right, or it has run out. Ask for a new one.", // en
-  "family.ownCode": "That’s your own code. Enter it on your teen’s phone.", // en
-  "family.alreadySupervised": "Your account is already in a family.", // en
-  "family.parentCantJoin": "You supervise an account, so yours can’t be supervised as well.", // en
-  "family.tooManyTries": "Too many tries. Wait 15 minutes, then try again.", // en
-  "family.gone": "This family link has changed. Open Family again to see where it stands.", // en
-  "family.rulesUnavailable": "Those settings couldn’t be saved. Try again.", // en
-  "family.askGone": "This request was already answered, or the group or the person who asked is gone.", // en
-  "meet.translateUnknown": "Parley couldn’t tell which language this message is in.", // en
-  "meet.translateNotHere": "This device can’t translate this message’s language yet.", // en
-  "business.off": "Turn on Business tools first, in Settings.", // en
-  "business.categoryUnavailable": "Pick one of the categories in the list.", // en
-  "business.textTooLong": "That’s longer than this field allows ({max} characters).", // en
-  "business.websiteInvalid": "That web address doesn’t look right. Write it like shop.example.com.", // en
-  "business.emailInvalid": "That email address doesn’t look right.", // en
-  "business.hoursInvalid": "Those opening hours couldn’t be saved. Check each day’s times.", // en
-  "business.itemName": "Give the item a name.", // en
-  "business.itemsFull": "A catalogue can hold {max} items. Remove one to add another.", // en
-  "business.priceInvalid": "Write the price as a number, like 250 or 99.50.", // en
-  "business.currencyUnavailable": "Pick one of the currencies in the list.", // en
-  "business.photosTooMany": "An item can have up to {max} photos.", // en
-  "business.photoMissing": "A photo didn’t finish uploading. Add it again.", // en
-  "business.linkInvalid": "That link doesn’t look right. Write it like shop.example.com/item.", // en
-  "business.itemGone": "That item isn’t in the catalogue any more.", // en
-  "business.notBusiness": "This account doesn’t have a business profile.", // en
-  "business.labelsTooMany": "You can have up to {max} labels.", // en
-  "business.labelUnavailable": "That label couldn’t be saved. Check its name.", // en
-  "business.quickRepliesInvalid": "Those quick replies couldn’t be saved. Each needs a shortcut of its own and some words.", // en
-  "schedule.statusBadTime": "Pick a time at least a minute from now, and within 30 days.", // en
-  "schedule.statusTooMany": "You have too many scheduled updates. Share or cancel some first.", // en
-  "schedule.statusGone": "That scheduled update has already been shared or cancelled.", // en
+  "channels.cannotPost": "Hanya pemilik dan admin boleh membuat hantaran dalam saluran ini.",
+  "channels.ownerOnly": "Hanya pemilik saluran boleh berbuat demikian.",
+  "channels.adminOnly": "Hanya pemilik dan admin saluran boleh berbuat demikian.",
+  "channels.notYourPost": "Admin hanya boleh mengubah atau memadam hantaran mereka sendiri.",
+  "channels.adminNotFollower": "Hanya orang yang mengikuti saluran boleh dijadikan admin.",
+  "channels.adminsFull": "Sebuah saluran boleh mempunyai paling banyak {max} admin.",
+  "channels.pollInvalid": "Undian itu tidak dapat dibaca. Buat semula.",
+  "channels.pollQuestionRequired": "Tulis soalan untuk undian.",
+  "channels.pollQuestionTooLong": "Soalan undian boleh mempunyai paling banyak {max} aksara.",
+  "channels.pollOptionTooLong": "Pilihan undian boleh mempunyai paling banyak {max} aksara.",
+  "channels.pollOptions": "Undian memerlukan {min} hingga {max} pilihan yang berbeza.",
+  "channels.notPoll": "Hantaran itu tidak mempunyai undian.",
+  "channels.pollClosed": "Pengundian untuk undian ini telah ditutup.",
+  "channels.voteInvalid": "Pilih salah satu pilihan undian.",
+  "channels.commentsOff": "Komen dimatikan dalam saluran ini.",
+  "channels.commentRequired": "Tulis komen dahulu.",
+  "channels.commentTooLong": "Komen boleh mempunyai paling banyak {max} aksara.",
+  "channels.commentNotFound": "Komen itu sudah tiada.",
+  "channels.notYourComment": "Anda hanya boleh memadam komen anda sendiri.",
+  "channels.reportOwn": "Anda tidak boleh melaporkan komen anda sendiri.",
+  "channels.scheduleBadTime": "Pilih masa sekurang-kurangnya seminit dari sekarang, dan dalam tempoh setahun.",
+  "channels.scheduleTooMany": "Saluran ini sudah mempunyai {max} hantaran yang dijadualkan. Siarkan atau batalkan beberapa dahulu.",
+  "channels.scheduleGone": "Hantaran itu sudah disiarkan atau dibatalkan.",
+  "channels.authorCannotPost": "Ia tidak disiarkan: orang yang menjadualkannya bukan lagi admin saluran ini.",
+  "channels.scheduleFailed": "Ia tidak dapat disiarkan. Tukar masanya atau siarkan sekarang untuk mencuba lagi.",
+  "business.off": "Hidupkan Alat perniagaan dahulu dalam Tetapan.",
+  "business.categoryUnavailable": "Pilih salah satu kategori dalam senarai.",
+  "business.textTooLong": "Itu lebih panjang daripada yang dibenarkan oleh medan ini ({max} aksara).",
+  "business.websiteInvalid": "Alamat web itu kelihatan tidak betul. Tulis seperti shop.example.com.",
+  "business.emailInvalid": "Alamat e-mel itu kelihatan tidak betul.",
+  "business.hoursInvalid": "Waktu operasi itu tidak dapat disimpan. Semak masa setiap hari.",
+  "business.itemName": "Berikan nama kepada item.",
+  "business.itemsFull": "Katalog boleh memuatkan {max} item. Alih keluar satu untuk menambah yang lain.",
+  "business.priceInvalid": "Tulis harga sebagai nombor, seperti 250 atau 99.50.",
+  "business.currencyUnavailable": "Pilih salah satu mata wang dalam senarai.",
+  "business.photosTooMany": "Sesuatu item boleh mempunyai sehingga {max} foto.",
+  "business.photoMissing": "Satu foto tidak selesai dimuat naik. Tambahkannya semula.",
+  "business.linkInvalid": "Pautan itu kelihatan tidak betul. Tulis seperti shop.example.com/item.",
+  "business.itemGone": "Item itu tiada lagi dalam katalog.",
+  "business.notBusiness": "Akaun ini tidak mempunyai profil perniagaan.",
+  "business.labelsTooMany": "Anda boleh mempunyai sehingga {max} label.",
+  "business.labelUnavailable": "Label itu tidak dapat disimpan. Semak namanya.",
+  "business.quickRepliesInvalid": "Balasan pantas itu tidak dapat disimpan. Setiap satu memerlukan pintasan sendiri dan beberapa perkataan.",
 };

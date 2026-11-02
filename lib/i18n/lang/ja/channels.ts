@@ -76,106 +76,106 @@ export const ja: Translation<typeof en> = {
   "post.copied": "コピーしました",
   "post.views_one": "フォロワー {count}人が既読",
   "post.views_other": "フォロワー {count}人が既読",
-  "pollPreview": "Poll: {question}", // en
-  "feed.adminTag": "You’re an admin", // en
-  "post.comment": "Comment", // en
-  "post.comments_one": "{count} comment", // en
-  "post.comments_other": "{count} comments", // en
-  "composer.add": "Add a picture or a poll", // en
-  "composer.addPoll": "Add a poll", // en
-  "composer.editPoll": "Edit poll", // en
-  "composer.removePoll": "Remove poll", // en
-  "composer.pollOptions_one": "{count} option", // en
-  "composer.pollOptions_other": "{count} options", // en
-  "composer.schedule": "Schedule post", // en
-  "poll.voters_one": "{count} person voted", // en
-  "poll.voters_other": "{count} people voted", // en
-  "poll.voteToSee": "Vote to see the results", // en
-  "poll.totalsOnly": "Results show totals. Nobody sees who voted.", // en
-  "poll.sameOption": "Two options are the same. Change one of them.", // en
-  "poll.endsNote": "Counted from when the post goes out.", // en
-  "poll.privacy": "Votes are anonymous: the owner and admins see how many picked each option, never who. Like the rest of a channel, votes aren’t end-to-end encrypted.", // en
-  "poll.attach": "Add to post", // en
-  "poll.update": "Update poll", // en
-  "comments.title": "Comments", // en
-  "comments.placeholder": "Write a comment", // en
-  "comments.send": "Send comment", // en
-  "comments.you": "You", // en
-  "comments.ownerTag": "Owner", // en
-  "comments.adminTag": "Admin", // en
-  "comments.options": "Comment options", // en
-  "comments.report": "Report comment", // en
-  "comments.emptyTitle": "No comments yet", // en
-  "comments.emptyText": "Be the first to say something about this post.", // en
-  "comments.deleteTitle": "Delete this comment?", // en
-  "comments.deleteOwnText": "It’s removed for everyone who follows this channel.", // en
-  "comments.deleteText": "{name}’s comment is removed for everyone who follows this channel.", // en
-  "comments.deleted": "Comment deleted", // en
-  "comments.reportTitle": "Report this comment?", // en
-  "comments.reportText": "Your report goes to the Parley team to review, with the comment’s words. Its author isn’t told who sent it.", // en
-  "scheduled.title": "Scheduled", // en
-  "scheduled.sheetTitle": "Schedule post", // en
-  "scheduled.editTitle": "Edit scheduled post", // en
-  "scheduled.today": "Today", // en
-  "scheduled.tomorrow": "Tomorrow", // en
-  "scheduled.goesAt": "Posts {when}", // en
-  "scheduled.options": "Scheduled post options", // en
-  "scheduled.edit": "Edit", // en
-  "scheduled.postNow": "Post now", // en
-  "scheduled.cancel": "Cancel post", // en
-  "scheduled.all": "Show all {n}", // en
-  "scheduled.fewer": "Show fewer", // en
-  "scheduled.cancelTitle": "Cancel this scheduled post?", // en
-  "scheduled.cancelText": "It won’t be posted, and a picture attached to it is deleted.", // en
-  "scheduled.cancelConfirm": "Cancel post", // en
-  "scheduled.words": "Words of the post", // en
-  "scheduled.keeps": "Its picture or poll stays as it was scheduled.", // en
-  "scheduled.note": "Parley posts it at the time you choose, even if you’ve closed the app. Followers see it then, not before.", // en
-  "scheduled.saveAt": "Save for {when}", // en
-  "scheduled.booked": "Scheduled for {when}", // en
-  "scheduled.saved": "Scheduled post updated", // en
-  "scheduled.posted": "Posted", // en
-  "scheduled.cancelled": "Scheduled post cancelled", // en
-  "info.title": "Channel info", // en
-  "info.summary": "Channel · {followers}", // en
-  "info.insightsText": "Followers, views and most seen posts", // en
-  "info.comments": "Comments", // en
-  "info.allowComments": "Allow comments", // en
-  "info.commentsNote": "Followers can comment on every post. You and your admins can delete any comment. Turned off, comments are hidden, not deleted.", // en
-  "info.commentsOn": "Comments are on", // en
-  "info.commentsOffDone": "Comments are off", // en
-  "info.admins": "Admins", // en
-  "info.adminsNote": "Admins can post, schedule posts, delete comments and see insights. A channel can have up to {max}.", // en
-  "info.addAdmin": "Add admin", // en
-  "info.removeAdmin": "Remove {name} as admin", // en
-  "info.removeTitle": "Remove {name} as admin?", // en
-  "info.removeText": "They keep following the channel, but can no longer post, delete comments or see insights. Posts they scheduled won’t go out.", // en
-  "info.remove": "Remove", // en
-  "info.adminAdded": "{name} is now an admin", // en
-  "info.adminRemoved": "{name} is no longer an admin", // en
-  "info.searchFollowers": "Search followers", // en
-  "info.noFollowers": "Nobody else follows this channel yet.", // en
-  "info.noFollowerMatch": "No followers match that.", // en
-  "info.privacy": "A channel’s posts, comments and votes are kept on Parley’s servers so its followers can read them. Unlike your chats, they aren’t end-to-end encrypted.", // en
-  "insights.title": "Insights", // en
-  "insights.span": "Time span", // en
-  "insights.week": "7 days", // en
-  "insights.month": "30 days", // en
-  "insights.lastWeek": "Last 7 days", // en
-  "insights.lastMonth": "Last 30 days", // en
-  "insights.followers": "Followers", // en
-  "insights.changeWeek": "{change} in the last 7 days", // en
-  "insights.changeMonth": "{change} in the last 30 days", // en
-  "insights.views": "Views", // en
-  "insights.reactions": "Reactions", // en
-  "insights.comments": "Comments", // en
-  "insights.daily": "Views per day", // en
-  "insights.today": "Today", // en
-  "insights.dayViews_one": "{day}: {count} view", // en
-  "insights.dayViews_other": "{day}: {count} views", // en
-  "insights.spanViews_one": "{count} view", // en
-  "insights.spanViews_other": "{count} views", // en
-  "insights.top": "Most seen posts, last 30 days", // en
-  "insights.noPosts": "Nothing has been posted in the last 30 days.", // en
-  "insights.note": "Views count each follower once per post; your own visits and your admins’ aren’t counted. The numbers start from when Parley began keeping them.", // en
+  "pollPreview": "投票：{question}",
+  "feed.adminTag": "あなたは管理者です",
+  "post.comment": "コメント",
+  "post.comments_one": "コメント {count} 件",
+  "post.comments_other": "コメント {count} 件",
+  "composer.add": "画像または投票を追加",
+  "composer.addPoll": "投票を追加",
+  "composer.editPoll": "投票を編集",
+  "composer.removePoll": "投票を削除",
+  "composer.pollOptions_one": "選択肢 {count} 個",
+  "composer.pollOptions_other": "選択肢 {count} 個",
+  "composer.schedule": "投稿を予約",
+  "poll.voters_one": "{count} 人が投票",
+  "poll.voters_other": "{count} 人が投票",
+  "poll.voteToSee": "投票すると結果を見られます",
+  "poll.totalsOnly": "結果には合計のみが表示されます。誰が投票したかは、誰にも見えません。",
+  "poll.sameOption": "同じ選択肢があります。どちらかを変更してください。",
+  "poll.endsNote": "投稿が公開された時点から数えます。",
+  "poll.privacy": "投票は匿名です。所有者と管理者には各選択肢の得票数が表示されますが、誰が選んだかは表示されません。チャンネルのほかの部分と同様に、投票はエンドツーエンドで暗号化されません。",
+  "poll.attach": "投稿に追加",
+  "poll.update": "投票を更新",
+  "comments.title": "コメント",
+  "comments.placeholder": "コメントを入力",
+  "comments.send": "コメントを送信",
+  "comments.you": "あなた",
+  "comments.ownerTag": "所有者",
+  "comments.adminTag": "管理者",
+  "comments.options": "コメントのオプション",
+  "comments.report": "コメントを報告",
+  "comments.emptyTitle": "コメントはまだありません",
+  "comments.emptyText": "この投稿について、最初にコメントしてみましょう。",
+  "comments.deleteTitle": "このコメントを削除しますか？",
+  "comments.deleteOwnText": "このチャンネルをフォローしている全員から削除されます。",
+  "comments.deleteText": "{name}のコメントが、このチャンネルをフォローしている全員から削除されます。",
+  "comments.deleted": "コメントを削除しました",
+  "comments.reportTitle": "このコメントを報告しますか？",
+  "comments.reportText": "報告は、コメントの内容とともに Parley チームに送られ、確認されます。報告した人は、投稿者には知らされません。",
+  "scheduled.title": "予約済み",
+  "scheduled.sheetTitle": "投稿を予約",
+  "scheduled.editTitle": "予約投稿を編集",
+  "scheduled.today": "今日",
+  "scheduled.tomorrow": "明日",
+  "scheduled.goesAt": "{when}に投稿",
+  "scheduled.options": "予約投稿のオプション",
+  "scheduled.edit": "編集",
+  "scheduled.postNow": "今すぐ投稿",
+  "scheduled.cancel": "投稿をキャンセル",
+  "scheduled.all": "{n} 件すべて表示",
+  "scheduled.fewer": "表示を減らす",
+  "scheduled.cancelTitle": "この予約投稿をキャンセルしますか？",
+  "scheduled.cancelText": "投稿されなくなり、添付された画像は削除されます。",
+  "scheduled.cancelConfirm": "投稿をキャンセル",
+  "scheduled.words": "投稿の文章",
+  "scheduled.keeps": "画像や投票は、予約したときのまま残ります。",
+  "scheduled.note": "アプリを閉じていても、選んだ時刻に Parley が投稿します。フォロワーには、その時刻になるまで表示されません。",
+  "scheduled.saveAt": "{when}で保存",
+  "scheduled.booked": "{when}に予約しました",
+  "scheduled.saved": "予約投稿を更新しました",
+  "scheduled.posted": "投稿しました",
+  "scheduled.cancelled": "予約投稿をキャンセルしました",
+  "info.title": "チャンネル情報",
+  "info.summary": "チャンネル · {followers}",
+  "info.insightsText": "フォロワー、閲覧数、よく見られた投稿",
+  "info.comments": "コメント",
+  "info.allowComments": "コメントを許可",
+  "info.commentsNote": "フォロワーは、すべての投稿にコメントできます。あなたと管理者は、どのコメントも削除できます。オフにするとコメントは非表示になりますが、削除はされません。",
+  "info.commentsOn": "コメントはオンです",
+  "info.commentsOffDone": "コメントをオフにしました",
+  "info.admins": "管理者",
+  "info.adminsNote": "管理者は、投稿、予約投稿、コメントの削除、インサイトの閲覧ができます。1 つのチャンネルに設定できるのは、最大 {max} 人です。",
+  "info.addAdmin": "管理者を追加",
+  "info.removeAdmin": "{name}を管理者から外す",
+  "info.removeTitle": "{name}を管理者から外しますか？",
+  "info.removeText": "チャンネルのフォローは続きますが、投稿、コメントの削除、インサイトの閲覧はできなくなります。予約していた投稿は投稿されません。",
+  "info.remove": "外す",
+  "info.adminAdded": "{name}を管理者にしました",
+  "info.adminRemoved": "{name}は管理者ではなくなりました",
+  "info.searchFollowers": "フォロワーを検索",
+  "info.noFollowers": "このチャンネルをフォローしている人は、まだほかにいません。",
+  "info.noFollowerMatch": "一致するフォロワーはいません。",
+  "info.privacy": "チャンネルの投稿、コメント、投票は、フォロワーが読めるように Parley のサーバーに保存されます。チャットとは異なり、エンドツーエンドで暗号化されません。",
+  "insights.title": "インサイト",
+  "insights.span": "期間",
+  "insights.week": "7 日間",
+  "insights.month": "30 日間",
+  "insights.lastWeek": "過去 7 日間",
+  "insights.lastMonth": "過去 30 日間",
+  "insights.followers": "フォロワー",
+  "insights.changeWeek": "過去 7 日間で{change}",
+  "insights.changeMonth": "過去 30 日間で{change}",
+  "insights.views": "閲覧数",
+  "insights.reactions": "リアクション",
+  "insights.comments": "コメント",
+  "insights.daily": "1 日あたりの閲覧数",
+  "insights.today": "今日",
+  "insights.dayViews_one": "{day}：閲覧 {count} 回",
+  "insights.dayViews_other": "{day}：閲覧 {count} 回",
+  "insights.spanViews_one": "閲覧 {count} 回",
+  "insights.spanViews_other": "閲覧 {count} 回",
+  "insights.top": "よく見られた投稿（過去 30 日間）",
+  "insights.noPosts": "過去 30 日間に投稿はありません。",
+  "insights.note": "閲覧数は、フォロワー 1 人につき 1 投稿あたり 1 回として数えます。あなたと管理者自身の閲覧は数えません。数値は、Parley が記録を始めた時点からのものです。",
 };

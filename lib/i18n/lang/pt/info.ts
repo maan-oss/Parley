@@ -9,10 +9,17 @@ export const pt: Translation<typeof en> = {
   "channelInfo": "Dados do canal",
   "backToChat": "Voltar para a conversa",
   "them": "essa pessoa",
-  "admin": "Admin",
-  "memberAdmin": "{name}, admin",
+  "admin": "Admin", // en
+  "memberAdmin": "{name}, admin", // en
   "members_one": "{count} membro",
   "members_other": "{count} membros",
+  "membersSeeAll_one": "See all {count}", // en
+  "membersSeeAll_other": "See all {count}", // en
+  "membersSeeAllHint": "Search by name or username", // en
+  "membersSearch": "Search members", // en
+  "membersNoMatch": "No member matches “{query}”", // en
+  "membersFound_one": "{count} member found", // en
+  "membersFound_other": "{count} members found", // en
   "subtitle.group_one": "Grupo · {count} membro",
   "subtitle.group_other": "Grupo · {count} membros",
   "subtitle.channel_one": "Canal · {count} membro",
@@ -178,7 +185,7 @@ export const pt: Translation<typeof en> = {
   "media.tabAudio": "Áudio",
   "media.emptyAudio": "Nenhuma mensagem de voz ainda",
   "media.emptyAudioText": "As mensagens de voz compartilhadas nesta conversa aparecem aqui.",
-  "media.tabLinks": "Links",
+  "media.tabLinks": "Links", // en
   "media.emptyMedia": "Nenhuma foto ainda",
   "media.emptyMediaText": "As fotos compartilhadas nesta conversa aparecem aqui.",
   "media.emptyDocs": "Nenhum documento ainda",
@@ -203,6 +210,11 @@ export const pt: Translation<typeof en> = {
   "translate.tipOne": "Para traduzir só uma mensagem, toque nela e segure, depois escolha Traduzir.",
   "translate.tipOriginal": "Embaixo de uma tradução, toque em Ver original para ler as palavras como foram enviadas.",
   "translate.tipPrivacy": "O serviço de tradução do Parley faz a tradução. Só você vê o resultado, e suas próprias mensagens vão do jeito que você escreveu.",
+  "translate.tipDevice": "Este dispositivo faz a tradução quando pode, para que as palavras fiquem nele. Só você vê o resultado, e suas próprias mensagens são enviadas como você as escreveu.",
+  "translate.server": "Usar o servidor do Parley",
+  "translate.serverOn": "Quando este dispositivo não consegue, as palavras vão para o servidor do Parley, que não guarda nada.",
+  "translate.serverOff": "Só este dispositivo traduz. As mensagens que ele não consegue traduzir ficam como estão.",
+  "translate.serverAsk": "O Parley pergunta na primeira vez que este dispositivo não conseguir traduzir uma mensagem.",
   "privacy.name": "Privacidade da conversa",
   "privacy.onShort": "Sem exportar, encaminhar ou salvar mídia",
   "privacy.offShort": "Impede exportar, encaminhar e salvar mídia",
@@ -243,7 +255,7 @@ export const pt: Translation<typeof en> = {
   "report.introContact": "Qual é o problema? Escolha o motivo mais próximo. {name} não fica sabendo da denúncia.",
   "report.introGroup": "Qual é o problema? Escolha o motivo mais próximo. O grupo não fica sabendo da denúncia.",
   "report.reasonLabel": "Motivo",
-  "report.reason.spam": "Spam",
+  "report.reason.spam": "Spam", // en
   "report.reason.spamText": "Anúncios indesejados, links ou a mesma mensagem várias vezes",
   "report.reason.scam": "Golpe ou fraude",
   "report.reason.scamText": "Pede dinheiro, códigos ou senhas, ou finge ser outra pessoa",
@@ -323,6 +335,19 @@ export const pt: Translation<typeof en> = {
   "notify.vibrateLong": "Longa",
   "notify.vibrateNone": "Este dispositivo não vibra para o Parley. A escolha continua valendo no seu celular.",
   "notify.vibrateHint": "Uma mensagem nesta conversa vibra assim enquanto o Parley está aberto, e os alertas também, quando o celular permite.",
+  "mediaDownload.title": "Download automático de mídia",
+  "mediaDownload.default": "Padrão",
+  "mediaDownload.always": "Sempre",
+  "mediaDownload.never": "Nunca",
+  "mediaDownload.defaultSub": "Conforme suas listas em Configurações para cada rede",
+  "mediaDownload.alwaysSub": "Fotos, vídeos, áudios e documentos são carregados sozinhos em qualquer rede",
+  "mediaDownload.alwaysGroupSub": "Tudo é carregado sozinho em qualquer rede, de todos aqui, sejam contatos ou não",
+  "mediaDownload.neverSub": "Tudo espera até você tocar",
+  "mediaDownload.rowDefault": "Padrão: conforme as Configurações",
+  "mediaDownload.rowAlways": "Sempre: carrega sozinho",
+  "mediaDownload.rowNever": "Nunca: espera um toque",
+  "mediaDownload.note": "Sua própria mídia sempre aparece. Um arquivo com mais de 100 MB sempre espera um toque.",
+  "mediaDownload.waitingNote": "Até você aceitar esta conversa, a mídia de pessoas que não são seus contatos espera um toque, seja qual for a sua escolha aqui.",
   "notify.summary": "{tone} · Vibração: {vibration}",
   "notify.note": "Só para esta conversa, em todos os seus dispositivos. Com o Parley fechado, os alertas usam o som do próprio celular e chegam em silêncio quando a conversa está em Silencioso.",
   "common.title_one": "{count} grupo em comum",
@@ -333,8 +358,9 @@ export const pt: Translation<typeof en> = {
   "common.all_other": "Ver todos os {count}",
   "common.less": "Mostrar menos",
   "common.justYou": "Você e {name}",
-  "common.withMore_one": "{names} +{count}",
-  "common.withMore_other": "{names} +{count}",
+  "common.withMore_one": "{names} +{count}", // en
+  "common.withMore_other": "{names} +{count}", // en
+  "common.withMore_many": "{names} +{count}",
   "encryption.groupReactions": "Reações",
   "encryption.groupOpen": "Ainda sem criptografia de ponta a ponta: a foto do grupo, quem está no grupo e quem são os admins, e quais mensagens estão fixadas (não o que elas dizem).",
   "encryption.tabCode": "Código",
@@ -354,74 +380,50 @@ export const pt: Translation<typeof en> = {
   "encryption.scan.otherBody": "Peça para {name} abrir o número de segurança da conversa de vocês e mostrar o código.",
   "encryption.scan.noCamera": "A câmera não está disponível",
   "encryption.scan.noCameraBody": "Permita que o Parley use a câmera ou compare os números com {name}.",
-  "encryption.directory.checking": "Checking Parley’s key directory…", // en
-  "encryption.directory.checked": "Checked in Parley’s key directory · {when}", // en
-  "encryption.directory.unchecked": "Not checked in Parley’s key directory yet", // en
-  "encryption.directory.how": "How this works", // en
-  "encryption.directory.failed": "These keys don’t match Parley’s key directory", // en
-  "encryption.directory.failedBody": "Your app couldn’t confirm that the keys it was given for {name} are the ones Parley lists for everyone. Compare safety numbers in person before you share anything private.", // en
-  "encryption.directory.howTitle": "Key directory", // en
-  "encryption.directory.howHeading": "Everyone sees the same list of keys", // en
-  "encryption.directory.howIntro": "Your app checked that the keys it uses to encrypt to {name} are in Parley’s key directory.", // en
-  "encryption.directory.howFailed": "This time the check failed: the keys your app was given for {name} weren’t in the list everyone sees, or the list wasn’t the one your app saw before.", // en
-  "encryption.directory.howList": "The key directory is a public list of every key Parley hands out. Keys are only ever added to it. Nothing in it can be changed or taken out.", // en
-  "encryption.directory.howSame": "Everyone’s app sees the same list. Each time yours looks, it checks that the list has only grown since the last time.", // en
-  "encryption.directory.howFool": "To slip in a key that isn’t {name}’s, Parley would have to show different lists to different people. Your app checks for that.", // en
-  "encryption.directory.howOwn": "{name}’s app watches the list for their own account and warns them if a key shows up that isn’t one of their devices. Yours does the same for you.", // en
-  "encryption.directory.howFoot": "This happens on its own, in the background. Comparing safety numbers in person is still the surest check.", // en
-  "translate.tipDevice": "This device does the translating when it can, so the words stay on it. Only you see the result, and your own messages go as you wrote them.", // en
-  "translate.server": "Use Parley’s server", // en
-  "translate.serverOn": "When this device can’t, the words go to Parley’s server, which keeps nothing.", // en
-  "translate.serverOff": "Only this device translates. Messages it can’t do stay as they are.", // en
-  "translate.serverAsk": "Parley asks the first time this device can’t translate a message.", // en
-  "business.mark": "Business", // en
-  "business.markLabel": "Business account", // en
-  "business.hours": "Hours", // en
-  "business.openNow": "Open now", // en
-  "business.closedNow": "Closed now", // en
-  "business.awayNow": "Away right now", // en
-  "business.closesAt": "Closes at {time}", // en
-  "business.opensToday": "Opens today at {time}", // en
-  "business.opensTomorrow": "Opens tomorrow at {time}", // en
-  "business.opensOn": "Opens {day} at {time}", // en
-  "business.allDay": "Open 24 hours", // en
-  "business.closedDay": "Closed", // en
+  "encryption.directory.checking": "Verificando o diretório de chaves do Parley…",
+  "encryption.directory.checked": "Verificado no diretório de chaves do Parley · {when}",
+  "encryption.directory.unchecked": "Ainda não verificado no diretório de chaves do Parley",
+  "encryption.directory.how": "Como isto funciona",
+  "encryption.directory.failed": "Estas chaves não correspondem ao diretório de chaves do Parley",
+  "encryption.directory.failedBody": "Seu app não conseguiu confirmar que as chaves recebidas para {name} são as que o Parley lista para todos. Compare os números de segurança pessoalmente antes de compartilhar algo privado.",
+  "encryption.directory.howTitle": "Diretório de chaves",
+  "encryption.directory.howHeading": "Todos veem a mesma lista de chaves",
+  "encryption.directory.howIntro": "Seu app verificou que as chaves que ele usa para criptografar mensagens para {name} estão no diretório de chaves do Parley.",
+  "encryption.directory.howFailed": "Desta vez a verificação falhou: as chaves que seu app recebeu para {name} não estavam na lista que todos veem, ou a lista não era a que seu app tinha visto antes.",
+  "encryption.directory.howList": "O diretório de chaves é uma lista pública de todas as chaves que o Parley distribui. Só é possível adicionar chaves a ele. Nada nele pode ser alterado nem removido.",
+  "encryption.directory.howSame": "O app de cada pessoa vê a mesma lista. Cada vez que o seu consulta, ele confere se a lista só cresceu desde a última vez.",
+  "encryption.directory.howFool": "Para colocar uma chave que não é de {name}, o Parley teria que mostrar listas diferentes para pessoas diferentes. Seu app confere isso.",
+  "encryption.directory.howOwn": "O app de {name} vigia a lista da própria conta e avisa se aparecer uma chave que não seja de um dos dispositivos. O seu faz o mesmo por você.",
+  "encryption.directory.howFoot": "Isso acontece sozinho, em segundo plano. Comparar os números de segurança pessoalmente continua sendo a verificação mais segura.",
+  "business.mark": "Empresa",
+  "business.markLabel": "Conta comercial",
+  "business.hours": "Horário",
+  "business.openNow": "Aberto agora",
+  "business.closedNow": "Fechado agora",
+  "business.awayNow": "Ausente no momento",
+  "business.closesAt": "Fecha às {time}",
+  "business.opensToday": "Abre hoje às {time}",
+  "business.opensTomorrow": "Abre amanhã às {time}",
+  "business.opensOn": "Abre {day} às {time}",
+  "business.allDay": "Aberto 24 horas",
+  "business.closedDay": "Fechado",
   "business.dayHours": "{open} – {close}", // en
-  "business.theirTime": "Times are {city} time", // en
-  "business.address": "Address", // en
-  "business.website": "Website", // en
-  "business.email": "Email", // en
-  "business.catalogue": "Catalogue", // en
+  "business.theirTime": "Horários no fuso de {city}",
+  "business.address": "Endereço",
+  "business.website": "Site",
+  "business.email": "E-mail",
+  "business.catalogue": "Catálogo",
   "business.catalogueCount_one": "{count} item", // en
-  "business.catalogueCount_other": "{count} items", // en
-  "business.catalogueEmpty": "Nothing in the catalogue yet.", // en
-  "business.catalogueFailed": "The catalogue didn’t load.", // en
-  "business.publicNote": "A business profile is public. Your chats with a business are end-to-end encrypted, like every chat on Parley.", // en
-  "business.item.ask": "Ask about this", // en
-  "business.item.openLink": "Open link", // en
-  "business.item.noPrice": "Ask for price", // en
-  "business.item.photo": "Photo {n} of {count}", // en
-  "business.item.open": "Open {name}", // en
-  "business.labels": "Labels", // en
-  "business.labelsNone": "None", // en
-  "mediaDownload.title": "Media auto-download", // en
-  "mediaDownload.default": "Default", // en
-  "mediaDownload.always": "Always", // en
-  "mediaDownload.never": "Never", // en
-  "mediaDownload.defaultSub": "As your lists in Settings say for each network", // en
-  "mediaDownload.alwaysSub": "Photos, videos, audio and documents load by themselves on any network", // en
-  "mediaDownload.alwaysGroupSub": "Everything loads by itself on any network, from everyone here, contacts or not", // en
-  "mediaDownload.neverSub": "Everything waits until you tap it", // en
-  "mediaDownload.rowDefault": "Default: as Settings says", // en
-  "mediaDownload.rowAlways": "Always: loads by itself", // en
-  "mediaDownload.rowNever": "Never: waits for a tap", // en
-  "mediaDownload.note": "Your own media always shows. A file over 100 MB always waits for a tap.", // en
-  "mediaDownload.waitingNote": "Until you accept this chat, media from people who aren’t your contacts waits for a tap, whatever you pick here.", // en
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "business.catalogueCount_other": "{count} itens",
+  "business.catalogueCount_many": "{count} itens",
+  "business.catalogueEmpty": "Ainda não há nada no catálogo.",
+  "business.catalogueFailed": "O catálogo não carregou.",
+  "business.publicNote": "Um perfil comercial é público. Suas conversas com uma empresa são criptografadas de ponta a ponta, como todas as conversas no Parley.",
+  "business.item.ask": "Perguntar sobre isto",
+  "business.item.openLink": "Abrir link",
+  "business.item.noPrice": "Perguntar o preço",
+  "business.item.photo": "Foto {n} de {count}",
+  "business.item.open": "Abrir {name}",
+  "business.labels": "Etiquetas",
+  "business.labelsNone": "Nenhuma",
 };

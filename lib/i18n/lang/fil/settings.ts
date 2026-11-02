@@ -416,6 +416,10 @@ export const fil: Translation<typeof en> = {
   "chats.voiceTranscriptsOn": "Makakakuha ng nakasulat na bersyon ang mga voice message, kasama nila itong ipapadala.",
   "chats.voiceTranscriptsOff": "Ipinapadala ang mga voice message nang walang nakasulat na bersyon.",
   "chats.voiceTranscriptsNote": "Ipinapadala ng Chrome at Edge ang audio sa kanilang speech service. Walang ipinapadalang teksto ang ibang browser.",
+  "chats.voiceTranscriptsNoteLocal": "Ang mga voice message mo ay tina-transcribe sa device na ito. Hindi lumalabas dito ang recording.",
+  "chats.voiceTranscriptsNoteSoon": "Kayang i-transcribe ng browser na ito ang {language} sa device na ito kapag na-download na ito, na magsisimula sa susunod mong voice message. Hanggang noon, pinakikinggan ng speech service nito ang bawat recording: ipinapadala ito ng Chrome sa Google, at ng Edge sa Microsoft.",
+  "chats.voiceTranscriptsNoteService": "Para ma-transcribe ang voice message, pinakikinggan ng speech service ng browser na ito ang recording: ipinapadala ito ng Chrome sa Google, at ng Edge sa Microsoft.",
+  "chats.voiceTranscriptsNoteNone": "Hindi kayang i-transcribe ng browser na ito ang mga voice message, kaya ipinapadala ang mga ito nang walang teksto.",
   "chats.linkPreviewsNote": "Kinukuha ng server ng Parley ang bawat link nang isang beses para gawin ang card nito.",
   "chats.history": "Kasaysayan",
   "chats.clearAll": "Burahin ang lahat ng chat",
@@ -534,7 +538,7 @@ export const fil: Translation<typeof en> = {
   "tone.popHint": "Mabilis na tumataas na tunog",
   "tone.chime": "Chime", // en
   "tone.chimeHint": "Tatlong tumataas na nota",
-  "tone.drop": "Drop", // en
+  "tone.drop": "Patak",
   "tone.dropHint": "Bumababang patak ng tubig",
   "tone.silent": "Tahimik",
   "tone.silentHint": "Walang tunog",
@@ -644,6 +648,30 @@ export const fil: Translation<typeof en> = {
   "autoDownload.documentsSub": "Nakaimbak sa device na ito, kaya agad na nabubuksan",
   "autoDownload.note": "Laging ipinapakita ang sarili mong media. Laging itinuturing na Wi-Fi ang mga computer.",
   "autoDownload.sheetNote": "Kusang dina-download sa network na ito ang may tsek. Naghihintay ng tap ang iba.",
+  "autoDownload.roaming": "Kapag naka-roaming",
+  "autoDownload.roamingNote": "Kusang nada-download ang mga may tsek habang naka-roaming ang telepono mo. Ang iba pa ay naghihintay ng tap.",
+  "autoDownload.roamingUnknown": "Kusang nada-download ang mga may tsek habang naka-roaming ang telepono mo. Hindi matukoy ng device na ito kung kailan ito naka-roaming, kaya sa mobile data ay sinusunod nito ang listahan ng mobile data. Matutukoy ito ng Android app.",
+  "autoDownload.strangers": "Mula sa mga taong hindi mo contact",
+  "autoDownload.strangersOn": "Kapag na-tap mo lang",
+  "autoDownload.strangersOff": "Ayon sa mga listahan sa itaas",
+  "autoDownload.strangersSwitch": "Kapag na-tap mo lang, mula sa mga taong hindi mo contact",
+  "cleanup.title": "Alisin ang lumang media sa device na ito",
+  "cleanup.off": "Naka-off",
+  "cleanup.30d": "Pagkatapos ng 30 araw",
+  "cleanup.90d": "Pagkatapos ng 90 araw",
+  "cleanup.1y": "Pagkatapos ng 1 taon",
+  "cleanup.offSub": "Mananatili ang media sa device na ito hanggang burahin mo",
+  "cleanup.30dSub": "Para sa telepono na kulang na sa espasyo",
+  "cleanup.90dSub": "Pinapanatili ang halos huling tatlong buwan",
+  "cleanup.1ySub": "Pinapanatili ang halos huling isang taon",
+  "cleanup.note": "Inaalis ang media na mas matagal nang nakatago sa device na ito kapag binuksan ang Parley at isang beses kada araw. Mananatili ang mga may star na mensahe, ang mga na-save mong file at ang mga larawan ng tema ng chat. Ang kopya lang sa device na ito ang mawawala: mananatili ang mensahe, at dina-download ulit ang media nito kapag binuksan mo.",
+  "cleanup.pending": "Tumatakbo kapag binuksan ang Parley, at isang beses kada araw pagkatapos.",
+  "cleanup.last_one": "Huling takbo {when}: nag-alis ng {count} file, nakabakante ng {size}.",
+  "cleanup.last_other": "Huling takbo {when}: nag-alis ng {count} file, nakabakante ng {size}.",
+  "cleanup.lastNone": "Huling takbo {when}: walang sapat na tagal para alisin.",
+  "cleanup.done_one": "Inalis ang {count} lumang file sa device na ito, nakabakante ng {size}",
+  "cleanup.done_other": "Inalis ang {count} lumang file sa device na ito, nakabakante ng {size}",
+  "cleanup.doneNone": "Wala pang sapat na tagal sa device na ito para alisin",
   "quality.title": "Kalidad ng pag-upload ng media",
   "quality.row": "Mga larawan at video",
   "quality.standard": "Karaniwang kalidad",
@@ -688,11 +716,45 @@ export const fil: Translation<typeof en> = {
   "manage.chatEmpty": "Walang mula sa chat na ito sa device na ito",
   "manage.back": "Bumalik sa Pamahalaan ang storage",
   "manage.file": "File", // en
+  "manage.legendPhotos": "Mga larawan",
+  "manage.legendVideos": "Mga video",
+  "manage.legendAudio": "Audio", // en
+  "manage.legendDocuments": "Mga dokumento",
+  "manage.legendOtherMedia": "Iba pang media",
+  "manage.kindValue": "{kind} {size}", // en
+  "manage.barKinds": "Storage na ibinibigay ng browser na ito sa Parley. Media: {kinds}. Iba pang data: {other}. Bakante: {free}.",
+  "manage.biggest": "Pinakamalalaking file",
+  "manage.biggestSub": "Lahat ng nasa device na ito, pinakamalaki muna, kasama ang chat at petsa",
+  "manage.rowLabel": "{name}, {place}, {date}, {size}", // en
+  "manage.showMore_one": "Magpakita ng {count} pa",
+  "manage.showMore_other": "Magpakita ng {count} pa",
+  "manage.dupes": "Mga duplicate",
+  "manage.dupesChecking": "Naghahanap ng mga kopya…",
+  "manage.dupesCheckingCount_one": "Inihahambing ang {count} file…",
+  "manage.dupesCheckingCount_other": "Inihahambing ang {count} file…",
+  "manage.dupesNone": "Walang nakita",
+  "manage.dupesFound_one": "{count} dagdag na kopya · {size} ang puwedeng mabakante",
+  "manage.dupesFound_other": "{count} dagdag na kopya · {size} ang puwedeng mabakante",
+  "manage.dupesFree": "{size} ang puwedeng mabakante",
+  "manage.dupesSub_one": "{count} dagdag na kopya ng file na nakatago rito",
+  "manage.dupesSub_other": "{count} dagdag na kopya ng file na nakatago rito",
+  "manage.dupesAll": "Mag-iwan ng isa sa bawat isa",
+  "manage.dupesAllBody": "Isang kopya ng bawat file ang mananatili sa device na ito. Aalis ang iba: mananatili ang mga mensahe nila, at dina-download ulit kapag binuksan mo.",
+  "manage.copies_one": "{count} kopya · {size}",
+  "manage.copies_other": "{count} kopya · {size} bawat isa",
+  "manage.frees": "Magbabakante ng {size}",
+  "manage.keep": "Itago",
+  "manage.keepWhich": "Aling kopya ang itatago",
+  "manage.keepThis": "Itago ang kopyang ito: {name}, {place}, {date}",
+  "manage.keepOne": "Mag-iwan ng isa, burahin ang iba",
+  "manage.dupesEmptyTitle": "Walang duplicate sa device na ito",
+  "manage.dupesEmptyText": "Kapag dalawang beses na nakatago rito ang parehong file, ipinadala sa dalawang chat o ipinadala ulit, lalabas ito rito.",
+  "manage.dupesNote": "Nahahanap ang mga kopya ayon sa laman nito, hindi sa pangalan, at sa mga file lang na buo na sa device na ito. Mananatili sa mga chat nila ang mga kopyang buburahin mo at dina-download ulit kapag binuksan mo.",
   "section.payments": "Mga bayad",
   "home.paymentsSub": "Ang UPI ID mo para sa mga hiling ng bayad",
   "payments.yourId": "Ang UPI ID mo",
   "payments.idLabel": "UPI ID", // en
-  "payments.idPlaceholder": "yourname@bank", // en
+  "payments.idPlaceholder": "pangalanmo@bank",
   "payments.idInvalid": "Maglagay ng UPI ID gaya ng name@bank.",
   "payments.nameLabel": "Pangalang ipinapakita sa mga magbabayad",
   "payments.sealedNote": "Nakasara para sa sarili mong mga device. Makikita lang ito ng iba sa mga payment card na ipinapadala mo sa kanila.",
@@ -742,17 +804,21 @@ export const fil: Translation<typeof en> = {
   "security.notify": "Mga notification sa seguridad",
   "appearance.themeAuto": "Awtomatiko",
   "appearance.themeNote": "Sinusunod ng Awtomatiko ang light o dark na setting ng telepono mo.",
-  "appearance.schedule": "On a schedule", // en
-  "appearance.scheduleSub": "Dark from {from} to {to}", // en
-  "appearance.scheduleOff": "Follows your phone", // en
-  "appearance.darkHours": "Dark between", // en
-  "appearance.darkFrom": "From", // en
+  "appearance.schedule": "Ayon sa iskedyul",
+  "appearance.scheduleSub": "Madilim mula {from} hanggang {to}",
+  "appearance.scheduleOff": "Sinusunod ang telepono mo",
+  "appearance.darkHours": "Madilim sa pagitan ng",
+  "appearance.darkFrom": "Mula",
   "appearance.darkTo": "To", // en
-  "appearance.black": "Pure black", // en
-  "appearance.blackSub": "True black at night, easier on OLED screens", // en
+  "appearance.black": "Purong itim",
+  "appearance.blackSub": "Totoong itim sa gabi, mas banayad sa mga OLED screen",
   "security.notifyOn": "Makatanggap ng alerto sa iba mong device kapag nag-sign in ang account mo sa bagong lugar.",
   "security.alertTitle": "Bagong pag-sign in sa account mo",
   "security.alertBody": "{device}. Kung hindi ikaw ito, i-sign out ito sa Mga setting → Mga naka-link na device.",
+  "security.directoryTitle": "May nakalistang key na hindi mo kilala para sa account mo",
+  "security.directoryBody": "Naglilista ang key directory ng Parley ng key para sa account mo na hindi isa sa mga device mo. Tingnan ang Mga setting → Mga naka-link na device at i-sign out ang anumang hindi mo kilala.",
+  "security.directoryCheckTitle": "Hindi makumpirma ang mga key ng account mo",
+  "security.directoryCheckBody": "May ipinakita ang key directory ng Parley sa device na ito na hindi tugma. Paghambingin nang personal ang mga safety number bago ka magbahagi ng anumang pribado.",
   "strict.group": "Mahigpit na mode",
   "strict.title": "Mahigpit na mode",
   "strict.sub": "The tightest privacy and security, in one switch",
@@ -770,381 +836,315 @@ export const fil: Translation<typeof en> = {
   "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address",
   "strict.lineLinks": "No link previews, so no page is opened for a link",
   "strict.lineAlerts": "Mananatiling naka-on ang mga notification sa seguridad",
+  "strict.lineMedia": "Naghihintay ng tap mo ang media mula sa mga estranghero",
   "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
   "strict.turnOn": "I-on",
   "strict.turnedOn": "Naka-on ang mahigpit na mode",
   "strict.turnedOff": "Naka-off ang mahigpit na mode. Naibalik ang mga setting mo sa dati.",
-  "security.directoryTitle": "A key you don’t know is listed for your account", // en
-  "security.directoryBody": "Parley’s key directory lists a key for your account that isn’t one of your devices. Check Settings → Linked devices and sign out any you don’t recognise.", // en
-  "security.directoryCheckTitle": "Your account’s keys couldn’t be confirmed", // en
-  "security.directoryCheckBody": "Parley’s key directory showed this device something that doesn’t add up. Compare safety numbers in person before you share anything private.", // en
-  "section.family": "Family", // en
-  "home.familySub": "Supervise a teen’s account, or join a family", // en
-  "home.familySupervising": "Supervising {name}", // en
-  "home.familySupervisingMany_one": "Supervising {count} account", // en
-  "home.familySupervisingMany_other": "Supervising {count} accounts", // en
-  "home.familySupervisedBy": "Supervised by {name}", // en
-  "home.familyWaiting": "Waiting for {name} to confirm", // en
-  "family.alertTitle": "Family", // en
-  "family.intro.title": "Family supervision", // en
-  "family.intro.text": "A parent or carer can choose who reaches a teen on Parley. Messages stay end-to-end encrypted: nobody in the family can read them, and neither can Parley.", // en
-  "family.start.group": "Get started", // en
-  "family.start.supervise": "Supervise a teen’s account", // en
-  "family.start.superviseSub": "Show a code for your teen to enter on their phone", // en
-  "family.start.join": "Join a family", // en
-  "family.start.joinSub": "Enter the code from your parent or carer", // en
-  "family.sees.title": "What a parent sees", // en
-  "family.sees.groups": "When the teen joins or leaves a group, and how many people are in it", // en
-  "family.sees.size": "When a group the teen is in reaches 30, 100 or 250 people", // en
-  "family.sees.requests": "When the teen gets a message request, but not who it’s from", // en
-  "family.sees.approve": "Who wants to message the teen or add them to a group, if the parent chose to say yes or no to those", // en
-  "family.never.title": "What a parent never sees", // en
-  "family.never.messages": "Messages, photos, voice notes, calls or status updates", // en
-  "family.never.who": "Who the teen talks to", // en
-  "family.never.groups": "Group names, or who is in them", // en
-  "family.never.note": "Parley can’t read messages either: they’re end-to-end encrypted. Every alert the parent gets also shows to the teen, in their chat with each other.", // en
-  "family.code.title": "Supervise a teen’s account", // en
-  "family.code.making": "Making a code…", // en
-  "family.code.label": "Family code {digits}", // en
-  "family.code.qr": "QR code for joining {name}’s family", // en
-  "family.code.orType": "Or type this code on their phone", // en
-  "family.code.until": "Works until {time}", // en
-  "family.code.step1": "On your teen’s phone, open Parley and go to Settings → Family.", // en
-  "family.code.step2": "Tap Join a family, then scan this code or type the six digits.", // en
-  "family.code.step3": "They see your name and exactly what you can see, and say yes. Then you confirm here.", // en
-  "family.code.expiredTitle": "This code has run out", // en
-  "family.code.expiredText": "Codes work for 15 minutes. Make a new one when your teen is ready.", // en
-  "family.code.new": "New code", // en
-  "family.code.failed": "Couldn’t make a code", // en
-  "family.confirm.title": "{name} entered your code", // en
-  "family.confirm.text": "Confirm only if this is your teen’s account. Next you choose who can reach them.", // en
-  "family.confirm.yes": "Confirm", // en
-  "family.confirm.no": "Not my teen", // en
-  "family.confirm.done": "You now supervise {name}’s account", // en
-  "family.confirm.declined": "Done. {name} isn’t linked to you.", // en
-  "family.join.title": "Join a family", // en
-  "family.join.enter": "Enter the six-digit code from your parent or carer.", // en
-  "family.join.codeLabel": "Family code", // en
-  "family.join.continue": "Continue", // en
-  "family.join.scan": "Scan their code", // en
-  "family.join.type": "Type the code instead", // en
-  "family.join.pointCamera": "Point your camera at the code on their phone", // en
-  "family.join.who": "{name} will supervise your account", // en
-  "family.join.can": "{name} will be able to", // en
-  "family.join.canRules": "Choose who can message you and who can add you to groups", // en
-  "family.join.canApps": "Turn channels and Meet people on or off, and set quiet hours", // en
-  "family.join.canAlerts": "Get the alerts below. You’ll see each one too.", // en
-  "family.join.cant": "{name} won’t be able to read your messages or see who you talk to.", // en
-  "family.join.leave": "You can ask to end it at any time. It ends 7 days later, or sooner if {name} agrees.", // en
-  "family.join.yes": "Join", // en
-  "family.join.joining": "Joining…", // en
-  "family.join.sent": "Now {name} confirms on their phone", // en
-  "family.join.back": "Use another code", // en
-  "family.pending.title": "Waiting for {name}", // en
-  "family.pending.text": "{name} confirms on their phone. Nothing changes until they do.", // en
-  "family.pending.cancel": "Cancel", // en
-  "family.pending.cancelled": "Cancelled. You’re not in a family.", // en
-  "family.teen.title": "Your account is supervised by {name}", // en
-  "family.teen.since": "Since {date}", // en
-  "family.teen.setTitle": "What {name} has set", // en
-  "family.teen.messages": "Who can message you", // en
-  "family.teen.groups": "Who can add you to groups", // en
-  "family.teen.channels": "Channels", // en
-  "family.teen.meet": "Meet people", // en
-  "family.teen.profile": "Who sees your status, photo, about and last seen", // en
-  "family.teen.quiet": "Quiet hours", // en
-  "family.teen.media": "Media from people who aren’t your contacts", // en
-  "family.teen.mediaValue": "Waits for you to tap it", // en
-  "family.teen.lockedNote": "These stay as {name} set them while you’re supervised. Ask them if you’d like one changed.", // en
-  "family.teen.messagesContacts": "Your contacts", // en
-  "family.teen.messagesApprove": "Your contacts, and people {name} says yes to", // en
-  "family.teen.groupsContacts": "Your contacts", // en
-  "family.teen.groupsApprove": "Only with {name}’s yes", // en
-  "family.teen.groupsNobody": "Nobody. Invite links still work.", // en
-  "family.teen.profileContacts": "Your contacts", // en
-  "family.teen.profileNobody": "Nobody", // en
-  "family.teen.sees.title": "What {name} sees", // en
-  "family.teen.sees.groups": "When you join or leave a group, and how many people are in it", // en
-  "family.teen.sees.size": "When a group you’re in reaches 30, 100 or 250 people", // en
-  "family.teen.sees.requests": "When you get a message request, but not who it’s from", // en
-  "family.teen.sees.approve": "Who wants to message you or add you to a group, so they can say yes or no", // en
-  "family.teen.never.title": "What {name} never sees", // en
-  "family.teen.never.messages": "Your messages, photos, voice notes, calls or status updates", // en
-  "family.teen.never.who": "Who you talk to", // en
-  "family.teen.never.groups": "Group names, or who is in them", // en
-  "family.teen.never.note": "Parley can’t read your messages either. Every alert {name} gets also shows to you, in your chat with them.", // en
-  "family.teen.askEnd": "Ask to end supervision", // en
-  "family.teen.askEndSub": "{name} is told. It ends after 7 days, or sooner if they agree.", // en
-  "family.teen.askEndTitle": "Ask to end supervision?", // en
-  "family.teen.askEndBody": "{name} will be told. Supervision ends on {date}, or sooner if they agree. You can change your mind until then.", // en
-  "family.teen.askEndAction": "Ask to end", // en
-  "family.teen.asked": "{name} was told", // en
-  "family.teen.ending": "Supervision ends on {date}", // en
-  "family.teen.endingSub": "Or sooner, if {name} agrees.", // en
-  "family.teen.keep": "Keep supervision", // en
-  "family.teen.kept": "Supervision stays on. {name} was told.", // en
+  "section.family": "Pamilya",
+  "home.familySub": "Pangasiwaan ang account ng isang teen, o sumali sa isang pamilya",
+  "home.familySupervising": "Nangangasiwa kay {name}",
+  "home.familySupervisingMany_one": "Nangangasiwa ng {count} account",
+  "home.familySupervisingMany_other": "Nangangasiwa ng {count} account",
+  "home.familySupervisedBy": "Pinangangasiwaan ni {name}",
+  "home.familyWaiting": "Hinihintay ang kumpirmasyon ni {name}",
+  "family.alertTitle": "Pamilya",
+  "family.intro.title": "Pangangasiwa ng pamilya",
+  "family.intro.text": "Maaaring piliin ng magulang o tagapag-alaga kung sino ang makakaabot sa isang teen sa Parley. Nananatiling end-to-end encrypted ang mga mensahe: walang sinuman sa pamilya ang makakabasa nito, at hindi rin ang Parley.",
+  "family.start.group": "Magsimula",
+  "family.start.supervise": "Pangasiwaan ang account ng isang teen",
+  "family.start.superviseSub": "Magpakita ng code na ilalagay ng teen mo sa kanyang telepono",
+  "family.start.join": "Sumali sa pamilya",
+  "family.start.joinSub": "Ilagay ang code mula sa magulang o tagapag-alaga mo",
+  "family.sees.title": "Ang nakikita ng magulang",
+  "family.sees.groups": "Kapag sumali o umalis ang teen sa isang grupo, at kung ilang tao ang nasa grupo",
+  "family.sees.size": "Kapag umabot sa 30, 100 o 250 tao ang grupong kinabibilangan ng teen",
+  "family.sees.requests": "Kapag may natanggap na hiling na mensahe ang teen, pero hindi kung kanino galing",
+  "family.sees.approve": "Kung sino ang gustong magmensahe sa teen o magdagdag sa kanya sa grupo, kung pinili ng magulang na mag-oo o humindi sa mga iyon",
+  "family.never.title": "Ang hindi kailanman nakikita ng magulang",
+  "family.never.messages": "Mga mensahe, larawan, voice note, tawag o update sa status",
+  "family.never.who": "Kung sino ang kausap ng teen",
+  "family.never.groups": "Mga pangalan ng grupo, o kung sino ang nasa mga ito",
+  "family.never.note": "Hindi rin mababasa ng Parley ang mga mensahe: end-to-end encrypted ang mga ito. Lahat ng alertong natatanggap ng magulang ay ipinapakita rin sa teen, sa chat nilang dalawa.",
+  "family.code.title": "Pangasiwaan ang account ng isang teen",
+  "family.code.making": "Gumagawa ng code…",
+  "family.code.label": "Code ng pamilya {digits}",
+  "family.code.qr": "QR code para sumali sa pamilya ni {name}",
+  "family.code.orType": "O i-type ang code na ito sa telepono niya",
+  "family.code.until": "Gumagana hanggang {time}",
+  "family.code.step1": "Sa telepono ng teen mo, buksan ang Parley at pumunta sa Mga setting → Pamilya.",
+  "family.code.step2": "I-tap ang Sumali sa pamilya, saka i-scan ang code na ito o i-type ang anim na digit.",
+  "family.code.step3": "Makikita nila ang pangalan mo at kung ano mismo ang makikita mo, at mag-o-oo sila. Pagkatapos, kukumpirmahin mo rito.",
+  "family.code.expiredTitle": "Nag-expire na ang code na ito",
+  "family.code.expiredText": "15 minuto lang gumagana ang mga code. Gumawa ng bago kapag handa na ang teen mo.",
+  "family.code.new": "Bagong code",
+  "family.code.failed": "Hindi nakagawa ng code",
+  "family.confirm.title": "Inilagay ni {name} ang code mo",
+  "family.confirm.text": "Kumpirmahin lang kung account ito ng teen mo. Susunod, pipiliin mo kung sino ang makakaabot sa kanya.",
+  "family.confirm.yes": "Kumpirmahin",
+  "family.confirm.no": "Hindi ko teen",
+  "family.confirm.done": "Pinangangasiwaan mo na ang account ni {name}",
+  "family.confirm.declined": "Tapos na. Hindi naka-link sa iyo si {name}.",
+  "family.join.title": "Sumali sa pamilya",
+  "family.join.enter": "Ilagay ang anim-na-digit na code mula sa magulang o tagapag-alaga mo.",
+  "family.join.codeLabel": "Code ng pamilya",
+  "family.join.continue": "Magpatuloy",
+  "family.join.scan": "I-scan ang code nila",
+  "family.join.type": "I-type na lang ang code",
+  "family.join.pointCamera": "Itutok ang camera mo sa code sa telepono nila",
+  "family.join.who": "Pangangasiwaan ni {name} ang account mo",
+  "family.join.can": "Magagawa ni {name} na",
+  "family.join.canRules": "Pumili kung sino ang puwedeng magmensahe sa iyo at magdagdag sa iyo sa mga grupo",
+  "family.join.canApps": "I-on o i-off ang mga channel at Makipagkilala sa mga tao, at magtakda ng tahimik na oras",
+  "family.join.canAlerts": "Makatanggap ng mga alertong nasa ibaba. Makikita mo rin ang bawat isa.",
+  "family.join.cant": "Hindi mababasa ni {name} ang mga mensahe mo o makikita kung sino ang kausap mo.",
+  "family.join.leave": "Puwede kang humiling na tapusin ito anumang oras. Matatapos ito pagkalipas ng 7 araw, o mas maaga kung pumayag si {name}.",
+  "family.join.yes": "Sumali",
+  "family.join.joining": "Sumasali…",
+  "family.join.sent": "Ngayon ay kukumpirmahin ni {name} sa telepono niya",
+  "family.join.back": "Gumamit ng ibang code",
+  "family.pending.title": "Hinihintay si {name}",
+  "family.pending.text": "Kukumpirmahin ni {name} sa telepono niya. Walang magbabago hangga't hindi niya ito ginagawa.",
+  "family.pending.cancel": "Kanselahin",
+  "family.pending.cancelled": "Nakansela. Wala ka sa isang pamilya.",
+  "family.teen.title": "Pinangangasiwaan ni {name} ang account mo",
+  "family.teen.since": "Mula {date}",
+  "family.teen.setTitle": "Ang itinakda ni {name}",
+  "family.teen.messages": "Sino ang puwedeng magmensahe sa iyo",
+  "family.teen.groups": "Sino ang puwedeng magdagdag sa iyo sa mga grupo",
+  "family.teen.channels": "Mga channel",
+  "family.teen.meet": "Makipagkilala sa mga tao",
+  "family.teen.profile": "Sino ang nakakakita ng status, larawan, tungkol at huling online mo",
+  "family.teen.quiet": "Tahimik na oras",
+  "family.teen.media": "Media mula sa mga taong hindi mo contact",
+  "family.teen.mediaValue": "Naghihintay ng tap mo",
+  "family.teen.lockedNote": "Mananatili ang mga ito ayon sa itinakda ni {name} habang pinangangasiwaan ka. Tanungin siya kung gusto mong baguhin ang isa.",
+  "family.teen.messagesContacts": "Mga contact mo",
+  "family.teen.messagesApprove": "Mga contact mo, at mga taong pinayagan ni {name}",
+  "family.teen.groupsContacts": "Mga contact mo",
+  "family.teen.groupsApprove": "Kung pumayag lang si {name}",
+  "family.teen.groupsNobody": "Walang sinuman. Gumagana pa rin ang mga invite link.",
+  "family.teen.profileContacts": "Mga contact mo",
+  "family.teen.profileNobody": "Walang sinuman",
+  "family.teen.sees.title": "Ang nakikita ni {name}",
+  "family.teen.sees.groups": "Kapag sumali o umalis ka sa isang grupo, at kung ilang tao ang nasa grupo",
+  "family.teen.sees.size": "Kapag umabot sa 30, 100 o 250 tao ang grupong kinabibilangan mo",
+  "family.teen.sees.requests": "Kapag may natanggap kang hiling na mensahe, pero hindi kung kanino galing",
+  "family.teen.sees.approve": "Kung sino ang gustong magmensahe sa iyo o magdagdag sa iyo sa grupo, para makapag-oo o humindi sila",
+  "family.teen.never.title": "Ang hindi kailanman nakikita ni {name}",
+  "family.teen.never.messages": "Mga mensahe, larawan, voice note, tawag o update sa status mo",
+  "family.teen.never.who": "Kung sino ang kausap mo",
+  "family.teen.never.groups": "Mga pangalan ng grupo, o kung sino ang nasa mga ito",
+  "family.teen.never.note": "Hindi rin mababasa ng Parley ang mga mensahe mo. Lahat ng alertong natatanggap ni {name} ay ipinapakita rin sa iyo, sa chat ninyo.",
+  "family.teen.askEnd": "Humiling na tapusin ang pangangasiwa",
+  "family.teen.askEndSub": "Sasabihan si {name}. Matatapos ito pagkalipas ng 7 araw, o mas maaga kung pumayag siya.",
+  "family.teen.askEndTitle": "Hihiling bang tapusin ang pangangasiwa?",
+  "family.teen.askEndBody": "Sasabihan si {name}. Matatapos ang pangangasiwa sa {date}, o mas maaga kung pumayag siya. Puwede kang magbago ng isip hanggang noon.",
+  "family.teen.askEndAction": "Humiling na tapusin",
+  "family.teen.asked": "Nasabihan si {name}",
+  "family.teen.ending": "Matatapos ang pangangasiwa sa {date}",
+  "family.teen.endingSub": "O mas maaga, kung papayag si {name}.",
+  "family.teen.keep": "Ituloy ang pangangasiwa",
+  "family.teen.kept": "Mananatiling naka-on ang pangangasiwa. Nasabihan si {name}.",
   "family.on": "On", // en
-  "family.off": "Off", // en
-  "family.quiet.span": "{from} to {to}", // en
-  "family.setBy": "Set by {name}", // en
-  "family.held": "{name} set this in Family. Ask them if you’d like it changed.", // en
-  "family.quietRow": "Quiet hours", // en
-  "family.quietRowSub": "{span}, set by {name}. Only {name}’s calls ring then.", // en
-  "family.parent.pick": "Whose account", // en
-  "family.parent.since": "Supervised since {date}", // en
-  "family.parent.reach": "Who can reach {name}", // en
-  "family.parent.messages": "Who can message {name}", // en
-  "family.parent.groups": "Who can add {name} to groups", // en
-  "family.parent.messagesContacts": "Contacts only", // en
-  "family.parent.messagesContactsSub": "People {name} doesn’t know can’t start a chat", // en
-  "family.parent.messagesApprove": "Contacts, and people you say yes to", // en
-  "family.parent.messagesApproveSub": "Someone new waits for your yes before {name} sees anything from them", // en
-  "family.parent.groupsContacts": "Contacts only", // en
-  "family.parent.groupsContactsSub": "Only people {name} knows can add them", // en
-  "family.parent.groupsApprove": "Ask me first", // en
-  "family.parent.groupsApproveSub": "Each time someone adds {name} to a group, you say yes or no", // en
-  "family.parent.groupsNobody": "Nobody", // en
-  "family.parent.groupsNobodySub": "{name} can still join with an invite link someone sends them", // en
-  "family.parent.use": "What {name} can use", // en
-  "family.parent.channels": "Channels", // en
-  "family.parent.channelsSub": "Following public channels", // en
-  "family.parent.meet": "Meet people", // en
-  "family.parent.meetSub": "Finding, and being found by, people they don’t know", // en
-  "family.parent.profile": "Who sees their status, photo, about and last seen", // en
-  "family.parent.profileContacts": "Contacts only", // en
-  "family.parent.profileContactsSub": "Anyone else sees only their name", // en
-  "family.parent.profileNobody": "Nobody", // en
-  "family.parent.profileNobodySub": "No one sees their status, photo, about or last seen", // en
+  "family.off": "Naka-off",
+  "family.quiet.span": "{from} hanggang {to}",
+  "family.setBy": "Itinakda ni {name}",
+  "family.held": "Itinakda ito ni {name} sa Pamilya. Tanungin siya kung gusto mong baguhin ito.",
+  "family.quietRow": "Tahimik na oras",
+  "family.quietRowSub": "{span}, itinakda ni {name}. Tawag lang ni {name} ang tutunog sa oras na iyon.",
+  "family.parent.pick": "Kaninong account",
+  "family.parent.since": "Pinangangasiwaan mula {date}",
+  "family.parent.reach": "Sino ang makakaabot kay {name}",
+  "family.parent.messages": "Sino ang puwedeng magmensahe kay {name}",
+  "family.parent.groups": "Sino ang puwedeng magdagdag kay {name} sa mga grupo",
+  "family.parent.messagesContacts": "Mga contact lang",
+  "family.parent.messagesContactsSub": "Hindi makakapagsimula ng chat ang mga taong hindi kilala ni {name}",
+  "family.parent.messagesApprove": "Mga contact, at mga taong pinapayagan mo",
+  "family.parent.messagesApproveSub": "Naghihintay ng oo mo ang bagong tao bago makita ni {name} ang anumang galing sa kanila",
+  "family.parent.groupsContacts": "Mga contact lang",
+  "family.parent.groupsContactsSub": "Mga taong kilala lang ni {name} ang puwedeng magdagdag sa kanya",
+  "family.parent.groupsApprove": "Tanungin muna ako",
+  "family.parent.groupsApproveSub": "Tuwing may magdadagdag kay {name} sa isang grupo, mag-o-oo o hihindi ka",
+  "family.parent.groupsNobody": "Walang sinuman",
+  "family.parent.groupsNobodySub": "Makakasali pa rin si {name} gamit ang invite link na ipinadala ng iba",
+  "family.parent.use": "Ang magagamit ni {name}",
+  "family.parent.channels": "Mga channel",
+  "family.parent.channelsSub": "Pagsubaybay sa mga pampublikong channel",
+  "family.parent.meet": "Makipagkilala sa mga tao",
+  "family.parent.meetSub": "Makakita at makita ng mga taong hindi nila kilala",
+  "family.parent.profile": "Sino ang nakakakita ng status, larawan, tungkol at huling online nila",
+  "family.parent.profileContacts": "Mga contact lang",
+  "family.parent.profileContactsSub": "Pangalan lang nila ang makikita ng iba",
+  "family.parent.profileNobody": "Walang sinuman",
+  "family.parent.profileNobodySub": "Walang makakakita ng status, larawan, tungkol o huling online nila",
   "family.parent.profileGroup": "Profile", // en
-  "family.parent.quiet": "Quiet hours", // en
-  "family.parent.quietSub": "No alerts on {name}’s phone between these times. Your calls still ring.", // en
-  "family.parent.quietFrom": "From", // en
+  "family.parent.quiet": "Tahimik na oras",
+  "family.parent.quietSub": "Walang alerto sa telepono ni {name} sa pagitan ng mga oras na ito. Tumutunog pa rin ang mga tawag mo.",
+  "family.parent.quietFrom": "Mula",
   "family.parent.quietTo": "To", // en
-  "family.parent.quietNote": "On {name}’s own clock, wherever they are.", // en
-  "family.parent.media": "Media from people they don’t know", // en
-  "family.parent.mediaSub": "Photos, videos and files from people who aren’t {name}’s contacts wait for a tap. Always on.", // en
-  "family.parent.waiting": "Waiting for you", // en
-  "family.parent.askMessage": "Wants to message {name}", // en
-  "family.parent.askGroup_one": "Wants to add {name} to a group of {count} person", // en
-  "family.parent.askGroup_other": "Wants to add {name} to a group of {count} people", // en
-  "family.parent.askNote": "You see who is asking, so you can decide. You never see what they wrote.", // en
-  "family.parent.allow": "Say yes", // en
-  "family.parent.decline": "Say no", // en
-  "family.parent.allowLabel": "Say yes to {name}", // en
-  "family.parent.declineLabel": "Say no to {name}", // en
-  "family.parent.allowedMessage": "Done. {name} sees it in their message requests.", // en
-  "family.parent.allowedGroup": "Done. {name} is in the group now.", // en
-  "family.parent.declined": "Done. {name} won’t see it.", // en
-  "family.parent.endAsked": "{name} asked to end supervision", // en
-  "family.parent.endAskedSub": "It ends on {date}. You can agree and end it now.", // en
-  "family.parent.agree": "End it now", // en
-  "family.parent.end": "Stop supervising", // en
-  "family.parent.endTitle": "Stop supervising {name}?", // en
-  "family.parent.endBody": "Their settings stay as they are now, and become theirs to change. You’ll both be told.", // en
-  "family.parent.endAction": "Stop supervising", // en
-  "family.parent.ended": "You no longer supervise {name}’s account", // en
-  "family.parent.another": "Supervise another account", // en
-  "family.parent.anotherSub": "Each teen has their own settings", // en
-  "family.channelsOff.title": "Channels are off", // en
-  "family.channelsOff.text": "{name} turned off channels for your account in Family. You can ask them about it.", // en
-  "family.meetOff.title": "Meet people is off", // en
-  "family.meetOff.text": "{name} turned off Meet people for your account, so people you don’t know can’t find you here.", // en
-  "chats.voiceTranscriptsNoteLocal": "Your voice messages are written down on this device. The recording doesn’t leave it.", // en
-  "chats.voiceTranscriptsNoteSoon": "This browser can write {language} down on this device once it has downloaded it, which starts with your next voice message. Until then, its speech service hears each recording: Chrome sends it to Google, and Edge to Microsoft.", // en
-  "chats.voiceTranscriptsNoteService": "To write a voice message down, this browser’s speech service hears the recording: Chrome sends it to Google, and Edge to Microsoft.", // en
-  "chats.voiceTranscriptsNoteNone": "This browser can’t write voice messages down, so they’re sent without words.", // en
-  "section.business": "Business tools", // en
-  "home.businessSub": "Profile, hours, catalogue, labels", // en
-  "home.businessOn": "On · {category}", // en
-  "business.introTitle": "Parley for business", // en
-  "business.introBody": "Everything a small shop needs, free: a business profile, opening hours, greeting and away notes, quick replies, labels and a catalogue. No fees per message, no ads, and your chats stay end-to-end encrypted.", // en
+  "family.parent.quietNote": "Ayon sa sariling oras ni {name}, saan man siya naroroon.",
+  "family.parent.media": "Media mula sa mga taong hindi nila kilala",
+  "family.parent.mediaSub": "Naghihintay ng tap ang mga larawan, video at file mula sa mga taong hindi contact ni {name}. Laging naka-on.",
+  "family.parent.waiting": "Naghihintay sa iyo",
+  "family.parent.askMessage": "Gustong magmensahe kay {name}",
+  "family.parent.askGroup_one": "Gustong idagdag si {name} sa grupong may {count} tao",
+  "family.parent.askGroup_other": "Gustong idagdag si {name} sa grupong may {count} tao",
+  "family.parent.askNote": "Makikita mo kung sino ang humihiling para makapagpasya ka. Hindi mo kailanman makikita ang isinulat nila.",
+  "family.parent.allow": "Pumayag",
+  "family.parent.decline": "Tumanggi",
+  "family.parent.allowLabel": "Pumayag kay {name}",
+  "family.parent.declineLabel": "Tumanggi kay {name}",
+  "family.parent.allowedMessage": "Tapos na. Makikita ito ni {name} sa mga hiling na mensahe niya.",
+  "family.parent.allowedGroup": "Tapos na. Nasa grupo na si {name}.",
+  "family.parent.declined": "Tapos na. Hindi ito makikita ni {name}.",
+  "family.parent.endAsked": "Humiling si {name} na tapusin ang pangangasiwa",
+  "family.parent.endAskedSub": "Matatapos ito sa {date}. Puwede kang pumayag at tapusin ito ngayon.",
+  "family.parent.agree": "Tapusin na ngayon",
+  "family.parent.end": "Itigil ang pangangasiwa",
+  "family.parent.endTitle": "Ititigil ang pangangasiwa kay {name}?",
+  "family.parent.endBody": "Mananatili ang mga setting nila ayon sa kasalukuyan, at sila na ang makakapagbago nito. Sasabihan kayong dalawa.",
+  "family.parent.endAction": "Itigil ang pangangasiwa",
+  "family.parent.ended": "Hindi mo na pinangangasiwaan ang account ni {name}",
+  "family.parent.another": "Mangasiwa ng isa pang account",
+  "family.parent.anotherSub": "May sariling mga setting ang bawat teen",
+  "family.channelsOff.title": "Naka-off ang mga channel",
+  "family.channelsOff.text": "Ni-off ni {name} ang mga channel para sa account mo sa Pamilya. Puwede mo siyang tanungin tungkol dito.",
+  "family.meetOff.title": "Naka-off ang Makipagkilala sa mga tao",
+  "family.meetOff.text": "Ni-off ni {name} ang Makipagkilala sa mga tao para sa account mo, kaya hindi ka mahahanap rito ng mga taong hindi mo kilala.",
+  "section.business": "Mga business tool",
+  "home.businessSub": "Profile, oras, catalogue, mga label",
+  "home.businessOn": "Naka-on · {category}",
+  "business.introTitle": "Parley para sa negosyo",
+  "business.introBody": "Lahat ng kailangan ng maliit na tindahan, libre: business profile, oras ng pagbubukas, pagbati at mensahe kapag wala, mga quick reply, mga label at catalogue. Walang bayad kada mensahe, walang ad, at nananatiling end-to-end encrypted ang mga chat mo.",
   "business.account": "Business account", // en
-  "business.accountOn": "Customers see your business profile and the Business mark", // en
-  "business.accountOff": "Turn on to use the tools below", // en
-  "business.turnedOn": "Business tools are on", // en
-  "business.turnedOff": "Business tools are off. Your profile is kept for when you turn them back on.", // en
-  "business.cantLoad": "Business tools didn’t load. Check your connection and try again.", // en
+  "business.accountOn": "Nakikita ng mga customer ang business profile mo at ang marka ng Negosyo",
+  "business.accountOff": "I-on para magamit ang mga tool sa ibaba",
+  "business.turnedOn": "Naka-on ang mga business tool",
+  "business.turnedOff": "Naka-off ang mga business tool. Itatago ang profile mo para sa muling pag-on mo.",
+  "business.cantLoad": "Hindi na-load ang mga business tool. Tingnan ang koneksyon mo at subukan ulit.",
   "business.profileTitle": "Business profile", // en
-  "business.profileNote": "Your business profile is public: anyone on Parley who can see you can read it, as they can your name and photo.", // en
-  "business.category": "Category", // en
-  "business.description": "Description", // en
-  "business.descriptionHint": "What you sell or do, in a line or two", // en
+  "business.profileNote": "Pampubliko ang business profile mo: mababasa ito ng sinumang nasa Parley na nakakakita sa iyo, gaya ng pangalan at larawan mo.",
+  "business.category": "Kategorya",
+  "business.description": "Paglalarawan",
+  "business.descriptionHint": "Ang ibinebenta o ginagawa mo, sa isa o dalawang linya",
   "business.address": "Address", // en
-  "business.addressHint": "Where customers can find you", // en
+  "business.addressHint": "Kung saan ka mahahanap ng mga customer",
   "business.website": "Website", // en
   "business.websiteHint": "shop.example.com", // en
   "business.email": "Email", // en
   "business.emailHint": "orders@example.com", // en
-  "business.notSet": "Not set", // en
-  "business.saved": "Saved", // en
-  "business.hoursTitle": "Opening hours", // en
-  "business.hoursRow": "Hours", // en
-  "business.hoursNone": "Not set, so customers never see you as closed", // en
+  "business.notSet": "Hindi pa naitatakda",
+  "business.saved": "Na-save",
+  "business.hoursTitle": "Oras ng pagbubukas",
+  "business.hoursRow": "Oras",
+  "business.hoursNone": "Hindi pa naitatakda, kaya hindi ka makikitang sarado ng mga customer",
   "business.hoursSummary": "{state} · {when}", // en
-  "business.hoursSetHint": "While you’re closed, your away note shows by itself.", // en
+  "business.hoursSetHint": "Habang sarado ka, kusang lalabas ang mensahe mo kapag wala.",
   "business.hoursZone": "Time zone", // en
-  "business.hoursZoneHint": "Your hours are kept in this time zone, so customers anywhere see when you’re open.", // en
-  "business.hoursOpen": "Opens", // en
-  "business.hoursClose": "Closes", // en
-  "business.hoursOpenOn": "Opens on {day}", // en
-  "business.hoursCloseOn": "Closes on {day}", // en
-  "business.hoursAllDay": "Open 24 hours", // en
-  "business.hoursClosed": "Closed", // en
-  "business.hoursDay": "Open on {day}", // en
-  "business.hoursPastMidnight": "Closes after midnight", // en
-  "business.hoursSaved": "Opening hours saved", // en
-  "business.hoursCleared": "Opening hours removed", // en
-  "business.hoursRemove": "Remove opening hours", // en
-  "business.hoursNoneOpen": "Open at least one day, or remove your opening hours.", // en
-  "business.notesTitle": "Messages to customers", // en
-  "business.notesNote": "These show in your customers’ own app. Nothing is sent as a message, so your chats stay end-to-end encrypted.", // en
-  "business.greeting": "Greeting", // en
-  "business.greetingSub": "Shows at the top of a new chat with you", // en
-  "business.greetingPlaceholder": "Hi! Thanks for getting in touch. How can we help?", // en
-  "business.away": "Away note", // en
-  "business.awaySub": "Shows above the message box while you’re closed", // en
-  "business.awayPlaceholder": "We’re closed right now. We’ll reply as soon as we open.", // en
-  "business.awayNow": "Away now", // en
-  "business.awayNowSub": "Show your away note now, whatever your hours say", // en
-  "business.awayNowNeedsNote": "Write an away note first, then turn on Away now.", // en
-  "business.toolsTitle": "Tools", // en
-  "business.quickReplies": "Quick replies", // en
-  "business.quickRepliesSub": "Type / in a chat to use one", // en
-  "business.labels": "Labels", // en
-  "business.labelsSub": "Sort your chats: New customer, Paid…", // en
+  "business.hoursZoneHint": "Nakatago ang oras mo sa time zone na ito, kaya makikita ng mga customer saanman kung kailan ka bukas.",
+  "business.hoursOpen": "Magbubukas",
+  "business.hoursClose": "Magsasara",
+  "business.hoursOpenOn": "Magbubukas sa {day}",
+  "business.hoursCloseOn": "Magsasara sa {day}",
+  "business.hoursAllDay": "Bukas nang 24 oras",
+  "business.hoursClosed": "Sarado",
+  "business.hoursDay": "Bukas sa {day}",
+  "business.hoursPastMidnight": "Magsasara pagkatapos ng hatinggabi",
+  "business.hoursSaved": "Na-save ang oras ng pagbubukas",
+  "business.hoursCleared": "Inalis ang oras ng pagbubukas",
+  "business.hoursRemove": "Alisin ang oras ng pagbubukas",
+  "business.hoursNoneOpen": "Magbukas ng kahit isang araw, o alisin ang oras ng pagbubukas mo.",
+  "business.notesTitle": "Mga mensahe sa mga customer",
+  "business.notesNote": "Ipinapakita ang mga ito sa sariling app ng mga customer mo. Walang ipinapadalang mensahe, kaya nananatiling end-to-end encrypted ang mga chat mo.",
+  "business.greeting": "Pagbati",
+  "business.greetingSub": "Lumalabas sa itaas ng bagong chat sa iyo",
+  "business.greetingPlaceholder": "Hi! Salamat sa pagkontak sa amin. Paano ka namin matutulungan?",
+  "business.away": "Mensahe kapag wala",
+  "business.awaySub": "Lumalabas sa itaas ng message box habang sarado ka",
+  "business.awayPlaceholder": "Sarado kami ngayon. Sasagot kami pagbukas namin.",
+  "business.awayNow": "Wala ngayon",
+  "business.awayNowSub": "Ipakita ngayon ang mensahe mo kapag wala, anuman ang sabihin ng oras mo",
+  "business.awayNowNeedsNote": "Magsulat muna ng mensahe kapag wala, saka i-on ang Wala ngayon.",
+  "business.toolsTitle": "Mga tool",
+  "business.quickReplies": "Mga quick reply",
+  "business.quickRepliesSub": "I-type ang / sa chat para gamitin ang isa",
+  "business.labels": "Mga label",
+  "business.labelsSub": "Ayusin ang mga chat mo: Bagong customer, Bayad na…",
   "business.catalogue": "Catalogue", // en
-  "business.catalogueSub": "Show what you sell, and send it into any chat", // en
-  "business.preview": "See your profile as customers do", // en
-  "business.previewTitle": "Your business profile", // en
-  "business.free": "Free for every business. No fees per message, no paid badges, no ads.", // en
-  "business.category.shop": "Shop", // en
-  "business.category.food": "Food and drink", // en
+  "business.catalogueSub": "Ipakita ang ibinebenta mo, at ipadala sa anumang chat",
+  "business.preview": "Tingnan ang profile mo gaya ng nakikita ng mga customer",
+  "business.previewTitle": "Ang business profile mo",
+  "business.free": "Libre para sa bawat negosyo. Walang bayad kada mensahe, walang bayad na badge, walang ad.",
+  "business.category.shop": "Tindahan",
+  "business.category.food": "Pagkain at inumin",
   "business.category.grocery": "Grocery", // en
-  "business.category.clothing": "Clothing and shoes", // en
-  "business.category.beauty": "Beauty, salon and spa", // en
-  "business.category.health": "Health and medical", // en
-  "business.category.education": "Education and tuition", // en
-  "business.category.professional": "Professional services", // en
-  "business.category.home": "Home services and repairs", // en
-  "business.category.auto": "Cars and bikes", // en
-  "business.category.travel": "Travel and hotels", // en
-  "business.category.events": "Events and photography", // en
-  "business.category.tech": "Phones, computers and electronics", // en
-  "business.category.other": "Other business", // en
-  "business.quick.title": "Quick replies", // en
-  "business.quick.empty": "No quick replies yet. Save the answers you give most, then type / in any chat to send one.", // en
-  "business.quick.add": "New quick reply", // en
-  "business.quick.edit": "Edit quick reply", // en
+  "business.category.clothing": "Damit at sapatos",
+  "business.category.beauty": "Beauty, salon at spa",
+  "business.category.health": "Kalusugan at medikal",
+  "business.category.education": "Edukasyon at tutorial",
+  "business.category.professional": "Mga propesyonal na serbisyo",
+  "business.category.home": "Serbisyo sa bahay at pagkukumpuni",
+  "business.category.auto": "Mga kotse at motor",
+  "business.category.travel": "Paglalakbay at mga hotel",
+  "business.category.events": "Mga event at photography",
+  "business.category.tech": "Mga telepono, computer at electronics",
+  "business.category.other": "Iba pang negosyo",
+  "business.quick.title": "Mga quick reply",
+  "business.quick.empty": "Wala pang quick reply. I-save ang mga sagot na madalas mong ibigay, saka i-type ang / sa anumang chat para ipadala ang isa.",
+  "business.quick.add": "Bagong quick reply",
+  "business.quick.edit": "I-edit ang quick reply",
   "business.quick.shortcut": "Shortcut", // en
-  "business.quick.shortcutHint": "Letters and numbers, no spaces", // en
-  "business.quick.text": "Reply", // en
-  "business.quick.delete": "Delete quick reply", // en
-  "business.quick.taken": "Another quick reply already has this shortcut.", // en
-  "business.quick.limit": "You can save up to {max} quick replies.", // en
-  "business.quick.defaultThanks": "Thank you for your order! We’ll let you know as soon as it’s ready.", // en
-  "business.quick.defaultShortcut": "thanks", // en
-  "business.quick.saved": "Quick reply saved", // en
-  "business.quick.deleted": "Quick reply deleted", // en
-  "business.labels.title": "Labels", // en
-  "business.labels.hint": "Put labels on chats from a chat’s menu or its info, then filter by them in Chats.", // en
-  "business.labels.add": "New label", // en
-  "business.labels.edit": "Edit label", // en
-  "business.labels.name": "Label name", // en
-  "business.labels.color": "Colour", // en
-  "business.labels.colorName": "Colour {n}", // en
-  "business.labels.delete": "Delete label", // en
-  "business.labels.deleteTitle": "Delete this label?", // en
-  "business.labels.deleteBody": "It comes off every chat it’s on. The chats stay as they are.", // en
+  "business.quick.shortcutHint": "Mga letra at numero, walang espasyo",
+  "business.quick.text": "Sagot",
+  "business.quick.delete": "Burahin ang quick reply",
+  "business.quick.taken": "May ibang quick reply nang gumagamit ng shortcut na ito.",
+  "business.quick.limit": "Hanggang {max} quick reply ang puwede mong i-save.",
+  "business.quick.defaultThanks": "Salamat sa order mo! Sasabihan ka namin pagkahanda nito.",
+  "business.quick.defaultShortcut": "salamat",
+  "business.quick.saved": "Na-save ang quick reply",
+  "business.quick.deleted": "Nabura ang quick reply",
+  "business.labels.title": "Mga label",
+  "business.labels.hint": "Maglagay ng mga label sa chat mula sa menu o info ng chat, saka i-filter ang mga ito sa Mga chat.",
+  "business.labels.add": "Bagong label",
+  "business.labels.edit": "I-edit ang label",
+  "business.labels.name": "Pangalan ng label",
+  "business.labels.color": "Kulay",
+  "business.labels.colorName": "Kulay {n}",
+  "business.labels.delete": "Burahin ang label",
+  "business.labels.deleteTitle": "Buburahin ang label na ito?",
+  "business.labels.deleteBody": "Aalisin ito sa bawat chat na may ganitong label. Mananatili ang mga chat.",
   "business.labels.chats_one": "{count} chat", // en
-  "business.labels.chats_other": "{count} chats", // en
-  "business.labels.limit": "You can have up to {max} labels.", // en
-  "business.labels.empty": "No labels yet.", // en
-  "business.labels.default.newCustomer": "New customer", // en
-  "business.labels.default.newOrder": "New order", // en
-  "business.labels.default.pendingPayment": "Pending payment", // en
-  "business.labels.default.paid": "Paid", // en
-  "business.labels.default.orderComplete": "Order complete", // en
+  "business.labels.chats_other": "{count} chat",
+  "business.labels.limit": "Hanggang {max} label ang puwede mo.",
+  "business.labels.empty": "Wala pang label.",
+  "business.labels.default.newCustomer": "Bagong customer",
+  "business.labels.default.newOrder": "Bagong order",
+  "business.labels.default.pendingPayment": "Nakabinbing bayad",
+  "business.labels.default.paid": "Bayad na",
+  "business.labels.default.orderComplete": "Kumpleto na ang order",
   "business.items.title": "Catalogue", // en
-  "business.items.empty": "Add what you sell: a photo, a name and a price. Customers see it on your profile, and you can send any item into a chat.", // en
-  "business.items.add": "Add item", // en
-  "business.items.edit": "Edit item", // en
-  "business.items.count": "{count} of {max}", // en
-  "business.items.photos": "Photos", // en
-  "business.items.addPhoto": "Add photo", // en
-  "business.items.removePhoto": "Remove photo", // en
-  "business.items.photosHint": "Up to {max} photos. The first one shows in your catalogue.", // en
-  "business.items.name": "Name", // en
-  "business.items.price": "Price", // en
-  "business.items.priceHint": "Leave empty to show no price", // en
+  "business.items.empty": "Idagdag ang ibinebenta mo: larawan, pangalan at presyo. Makikita ito ng mga customer sa profile mo, at puwede mong ipadala ang anumang item sa chat.",
+  "business.items.add": "Magdagdag ng item",
+  "business.items.edit": "I-edit ang item",
+  "business.items.count": "{count} sa {max}",
+  "business.items.photos": "Mga larawan",
+  "business.items.addPhoto": "Magdagdag ng larawan",
+  "business.items.removePhoto": "Alisin ang larawan",
+  "business.items.photosHint": "Hanggang {max} larawan. Ang una ang lalabas sa catalogue mo.",
+  "business.items.name": "Pangalan",
+  "business.items.price": "Presyo",
+  "business.items.priceHint": "Iwanang walang laman para walang presyong ipakita",
   "business.items.currency": "Currency", // en
-  "business.items.description": "Description", // en
+  "business.items.description": "Paglalarawan",
   "business.items.link": "Link", // en
-  "business.items.linkHint": "A web page for this item, if it has one", // en
-  "business.items.delete": "Remove from catalogue", // en
-  "business.items.deleteTitle": "Remove this item?", // en
-  "business.items.deleteBody": "It goes from your catalogue. Cards you’ve already sent stay in their chats.", // en
-  "business.items.saved": "Item saved", // en
-  "business.items.removed": "Item removed", // en
-  "business.items.uploading": "Adding photo…", // en
-  "business.items.full": "Your catalogue is full ({max} items). Remove one to add another.", // en
-  "business.items.photoFailed": "That photo couldn’t be added. Try another one.", // en
-  "autoDownload.roaming": "When roaming", // en
-  "autoDownload.roamingNote": "What’s ticked downloads by itself while your phone is roaming. Anything else waits for a tap.", // en
-  "autoDownload.roamingUnknown": "What’s ticked downloads by itself while your phone is roaming. This device can’t tell when it’s roaming, so on mobile data it follows the mobile data list. The Android app can tell.", // en
-  "autoDownload.strangers": "From people who aren’t your contacts", // en
-  "autoDownload.strangersOn": "Only when you tap", // en
-  "autoDownload.strangersOff": "As the lists above say", // en
-  "autoDownload.strangersSwitch": "Only when you tap, from people who aren’t your contacts", // en
-  "cleanup.title": "Remove old media from this device", // en
-  "cleanup.off": "Off", // en
-  "cleanup.30d": "After 30 days", // en
-  "cleanup.90d": "After 90 days", // en
-  "cleanup.1y": "After 1 year", // en
-  "cleanup.offSub": "Media stays on this device until you delete it", // en
-  "cleanup.30dSub": "For a phone that’s short on space", // en
-  "cleanup.90dSub": "Keeps about the last three months", // en
-  "cleanup.1ySub": "Keeps about the last year", // en
-  "cleanup.note": "Media this device has kept for longer goes, when Parley opens and once a day. Starred messages, your saved files and chat theme photos keep theirs. Only the copy on this device goes: the message stays, and its media downloads again when you open it.", // en
-  "cleanup.pending": "Runs when Parley opens, and once a day after that.", // en
-  "cleanup.last_one": "Last run {when}: removed {count} file, freeing {size}.", // en
-  "cleanup.last_other": "Last run {when}: removed {count} files, freeing {size}.", // en
-  "cleanup.lastNone": "Last run {when}: nothing was old enough to remove.", // en
-  "cleanup.done_one": "Removed {count} old file from this device, freeing {size}", // en
-  "cleanup.done_other": "Removed {count} old files from this device, freeing {size}", // en
-  "cleanup.doneNone": "Nothing on this device is old enough to remove yet", // en
-  "manage.legendPhotos": "Photos", // en
-  "manage.legendVideos": "Videos", // en
-  "manage.legendAudio": "Audio", // en
-  "manage.legendDocuments": "Documents", // en
-  "manage.legendOtherMedia": "Other media", // en
-  "manage.kindValue": "{kind} {size}", // en
-  "manage.barKinds": "Storage this browser gives Parley. Media: {kinds}. Other data: {other}. Free: {free}.", // en
-  "manage.biggest": "Biggest files", // en
-  "manage.biggestSub": "Everything on this device, largest first, with its chat and date", // en
-  "manage.rowLabel": "{name}, {place}, {date}, {size}", // en
-  "manage.showMore_one": "Show {count} more", // en
-  "manage.showMore_other": "Show {count} more", // en
-  "manage.dupes": "Duplicates", // en
-  "manage.dupesChecking": "Looking for copies…", // en
-  "manage.dupesCheckingCount_one": "Comparing {count} file…", // en
-  "manage.dupesCheckingCount_other": "Comparing {count} files…", // en
-  "manage.dupesNone": "None found", // en
-  "manage.dupesFound_one": "{count} extra copy · {size} to free", // en
-  "manage.dupesFound_other": "{count} extra copies · {size} to free", // en
-  "manage.dupesFree": "{size} to free", // en
-  "manage.dupesSub_one": "{count} extra copy of a file kept here", // en
-  "manage.dupesSub_other": "{count} extra copies of files kept here", // en
-  "manage.dupesAll": "Keep one of each", // en
-  "manage.dupesAllBody": "One copy of each file stays on this device. The others leave it: their messages stay, and download again when you open them.", // en
-  "manage.copies_one": "{count} copy · {size}", // en
-  "manage.copies_other": "{count} copies · {size} each", // en
-  "manage.frees": "Frees {size}", // en
-  "manage.keep": "Keep", // en
-  "manage.keepWhich": "Which copy to keep", // en
-  "manage.keepThis": "Keep this copy: {name}, {place}, {date}", // en
-  "manage.keepOne": "Keep one, delete the rest", // en
-  "manage.dupesEmptyTitle": "No duplicates on this device", // en
-  "manage.dupesEmptyText": "When the same file is kept here twice, sent in two chats or sent again, it shows here.", // en
-  "manage.dupesNote": "Copies are found by what’s in them, not their names, and only among files that are wholly on this device. The copies you delete stay in their chats and download again when you open them.", // en
-  "strict.lineMedia": "Media from strangers waits until you tap it", // en
+  "business.items.linkHint": "Isang web page para sa item na ito, kung mayroon",
+  "business.items.delete": "Alisin sa catalogue",
+  "business.items.deleteTitle": "Aalisin ang item na ito?",
+  "business.items.deleteBody": "Aalis ito sa catalogue mo. Mananatili sa mga chat ang mga card na naipadala mo na.",
+  "business.items.saved": "Na-save ang item",
+  "business.items.removed": "Inalis ang item",
+  "business.items.uploading": "Nagdaragdag ng larawan…",
+  "business.items.full": "Puno na ang catalogue mo ({max} item). Mag-alis ng isa para makapagdagdag ng iba.",
+  "business.items.photoFailed": "Hindi naidagdag ang larawang iyon. Subukan ang iba.",
 };

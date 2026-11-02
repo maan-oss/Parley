@@ -24,7 +24,7 @@ export const ur: Translation<typeof en> = {
   "newUpdate": "نئی اپ ڈیٹ",
   "tile.photo": "تصویر کی اپ ڈیٹ",
   "tile.video": "ویڈیو کی اپ ڈیٹ",
-  "tile.label": "{name}: {what}",
+  "tile.label": "{name}: {what}", // en
   "tile.labelMany_one": "{name}: {what}، {count} اپ ڈیٹ",
   "tile.labelMany_other": "{name}: {what}، {count} اپ ڈیٹس",
   "tile.more": "{name} کی مزید اپ ڈیٹس",
@@ -246,75 +246,75 @@ export const ur: Translation<typeof en> = {
   "music.part": "گانے کا وہ حصہ جو چلے گا",
   "music.dragNote": "چلنے والے 15 سیکنڈ منتخب کرنے کے لیے گانے پر کھینچیں۔",
   "music.another": "کوئی اور منتخب کریں",
-  "close.title": "Close friends", // en
-  "close.empty": "Choose who gets your close friends updates", // en
-  "close.edit": "Edit your close friends", // en
-  "close.editShort": "Edit", // en
-  "close.note": "When you share an update you can send it to your close friends only. They see a green ring on it, and nobody else gets it, whatever your status privacy says.", // en
-  "close.saved": "Close friends: {who}", // en
-  "close.cleared": "Your close friends list is empty", // en
-  "close.none": "No close friends yet", // en
-  "close.count_one": "{count} close friend", // en
-  "close.count_other": "{count} close friends", // en
-  "tile.closeLabel": "{label}, for close friends", // en
-  "share.whoTitle": "Who gets this update", // en
-  "share.rule": "My status privacy", // en
-  "share.note": "A close friends update goes only to the people on your list, even if your status privacy changes later, and shows a green ring.", // en
-  "schedule.button": "Schedule", // en
-  "schedule.set": "Shares {when}. Change the time", // en
+  "close.title": "قریبی دوست",
+  "close.empty": "منتخب کریں کہ آپ کی قریبی دوستوں کی اپ ڈیٹس کون حاصل کرے",
+  "close.edit": "اپنے قریبی دوستوں میں ترمیم کریں",
+  "close.editShort": "ترمیم",
+  "close.note": "اپ ڈیٹ شیئر کرتے وقت آپ اسے صرف اپنے قریبی دوستوں کو بھیج سکتے ہیں۔ انہیں اس پر سبز حلقہ نظر آتا ہے، اور آپ کی اسٹیٹس پرائیویسی جو بھی ہو، کسی اور کو یہ نہیں ملتی۔",
+  "close.saved": "قریبی دوست: {who}",
+  "close.cleared": "آپ کے قریبی دوستوں کی فہرست خالی ہے",
+  "close.none": "ابھی کوئی قریبی دوست نہیں",
+  "close.count_one": "{count} قریبی دوست",
+  "close.count_other": "{count} قریبی دوست",
+  "tile.closeLabel": "{label}، قریبی دوستوں کے لیے",
+  "share.whoTitle": "یہ اپ ڈیٹ کسے ملے",
+  "share.rule": "میری اسٹیٹس پرائیویسی",
+  "share.note": "قریبی دوستوں کی اپ ڈیٹ صرف آپ کی فہرست کے لوگوں کو جاتی ہے، چاہے بعد میں آپ کی اسٹیٹس پرائیویسی بدل جائے، اور اس پر سبز حلقہ نظر آتا ہے۔",
+  "schedule.button": "شیڈول کریں",
+  "schedule.set": "{when} شیئر ہو گی۔ وقت بدلیں",
   "schedule.shortWhen": "{day} {time}", // en
-  "schedule.clear": "Share now instead", // en
-  "schedule.title": "Schedule update", // en
-  "schedule.note": "The update is sealed on this device now, so Parley holds it without being able to read it. It’s shared at this time and lasts 24 hours from then. You can change or cancel it from My status.", // en
-  "schedule.confirm": "Schedule for {when}", // en
-  "schedule.shareLater": "Schedule update", // en
-  "schedule.booked": "Update scheduled for {when}", // en
-  "scheduled.title": "Scheduled", // en
-  "scheduled.hidden": "Scheduled on another device", // en
-  "scheduled.label": "Scheduled update: {what}, shares {when}", // en
-  "scheduled.closeLine": "Close friends · {what}", // en
-  "scheduled.edit": "Change the scheduled update", // en
-  "scheduled.cancel": "Cancel the scheduled update", // en
-  "scheduled.editTitle": "Scheduled update", // en
-  "scheduled.editNote": "It’s shared at the new time and lasts 24 hours from then.", // en
-  "scheduled.save": "Save for {when}", // en
-  "scheduled.shareNow": "Share now", // en
-  "scheduled.cancelShort": "Cancel it", // en
-  "scheduled.moved": "Update now shares {when}", // en
-  "scheduled.sharedNow": "Update shared", // en
-  "scheduled.cancelTitle": "Cancel this scheduled update?", // en
-  "scheduled.cancelBody": "It won’t be shared. Its photo or video is deleted from Parley’s server, and nobody it mentions gets a note.", // en
-  "scheduled.keep": "Keep it", // en
-  "scheduled.cancelConfirm": "Cancel update", // en
-  "scheduled.cancelled": "Scheduled update cancelled", // en
-  "scheduled.mentionNote": "Mention in your scheduled update", // en
-  "archive.title": "Archive", // en
-  "archive.open_one": "Archive, {count} update kept on this device", // en
-  "archive.open_other": "Archive, {count} updates kept on this device", // en
-  "archive.rowSub_one": "{count} update kept on this device", // en
-  "archive.rowSub_other": "{count} updates kept on this device", // en
-  "archive.onlyHere": "On this device only", // en
-  "archive.settings": "Archive settings", // en
-  "archive.offTitle": "The archive is off on this device", // en
-  "archive.offText": "New updates aren’t kept here. Turn on “Keep my updates in the archive on this device” to keep them.", // en
-  "archive.emptyTitle": "Nothing in your archive yet", // en
-  "archive.emptyText": "Your updates are kept here after they leave your status, on this device only.", // en
-  "archive.count_one": "{count} update", // en
-  "archive.count_other": "{count} updates", // en
-  "archive.tile": "{what}, {date}", // en
-  "archive.liveLabel": "{label}, still on your status", // en
-  "archive.viewer": "Archived update", // en
-  "archive.shareAgain": "Share again", // en
-  "archive.delete": "Delete from archive", // en
-  "archive.deleteTitle": "Delete from the archive?", // en
-  "archive.deleteBody": "It’s deleted from this device. If it’s still on your status, it stays there until it expires.", // en
-  "archive.gone": "That update isn’t in the archive on this device any more.", // en
-  "archive.setting": "Keep my updates in the archive on this device", // en
-  "archive.settingNote": "Your updates are kept on this device only, never on Parley’s server, so you can see them and share them again after they expire. Up to your latest {max}. Signing out of this browser clears them.", // en
-  "archive.clear": "Clear the archive on this device", // en
-  "archive.clearTitle": "Clear the archive?", // en
-  "archive.clearBody_one": "{count} update kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearBody_other": "{count} updates kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearConfirm": "Clear", // en
-  "archive.cleared": "Archive cleared", // en
+  "schedule.clear": "اس کی جگہ ابھی شیئر کریں",
+  "schedule.title": "اپ ڈیٹ شیڈول کریں",
+  "schedule.note": "اپ ڈیٹ ابھی اس ڈیوائس پر انکرپٹ ہو جاتی ہے، اس لیے Parley اسے رکھتا تو ہے مگر پڑھ نہیں سکتا۔ یہ اسی وقت شیئر ہوتی ہے اور اس کے بعد 24 گھنٹے رہتی ہے۔ آپ اسے میرا اسٹیٹس سے بدل یا منسوخ کر سکتے ہیں۔",
+  "schedule.confirm": "{when} کے لیے شیڈول کریں",
+  "schedule.shareLater": "اپ ڈیٹ شیڈول کریں",
+  "schedule.booked": "اپ ڈیٹ {when} کے لیے شیڈول ہو گئی",
+  "scheduled.title": "شیڈول شدہ",
+  "scheduled.hidden": "کسی اور ڈیوائس پر شیڈول کی گئی",
+  "scheduled.label": "شیڈول شدہ اپ ڈیٹ: {what}، {when} شیئر ہو گی",
+  "scheduled.closeLine": "قریبی دوست · {what}",
+  "scheduled.edit": "شیڈول شدہ اپ ڈیٹ بدلیں",
+  "scheduled.cancel": "شیڈول شدہ اپ ڈیٹ منسوخ کریں",
+  "scheduled.editTitle": "شیڈول شدہ اپ ڈیٹ",
+  "scheduled.editNote": "یہ نئے وقت پر شیئر ہوتی ہے اور اس کے بعد 24 گھنٹے رہتی ہے۔",
+  "scheduled.save": "{when} کے لیے محفوظ کریں",
+  "scheduled.shareNow": "ابھی شیئر کریں",
+  "scheduled.cancelShort": "اسے منسوخ کریں",
+  "scheduled.moved": "اپ ڈیٹ اب {when} شیئر ہو گی",
+  "scheduled.sharedNow": "اپ ڈیٹ شیئر ہو گئی",
+  "scheduled.cancelTitle": "یہ شیڈول شدہ اپ ڈیٹ منسوخ کریں؟",
+  "scheduled.cancelBody": "یہ شیئر نہیں ہو گی۔ اس کی تصویر یا ویڈیو Parley کے سرور سے حذف ہو جاتی ہے، اور جن کا اس میں ذکر ہے انہیں کوئی اطلاع نہیں ملتی۔",
+  "scheduled.keep": "اسے رکھیں",
+  "scheduled.cancelConfirm": "اپ ڈیٹ منسوخ کریں",
+  "scheduled.cancelled": "شیڈول شدہ اپ ڈیٹ منسوخ ہو گئی",
+  "scheduled.mentionNote": "آپ کی شیڈول شدہ اپ ڈیٹ میں ذکر",
+  "archive.title": "آرکائیو",
+  "archive.open_one": "آرکائیو، اس ڈیوائس پر محفوظ {count} اپ ڈیٹ",
+  "archive.open_other": "آرکائیو، اس ڈیوائس پر محفوظ {count} اپ ڈیٹس",
+  "archive.rowSub_one": "اس ڈیوائس پر محفوظ {count} اپ ڈیٹ",
+  "archive.rowSub_other": "اس ڈیوائس پر محفوظ {count} اپ ڈیٹس",
+  "archive.onlyHere": "صرف اس ڈیوائس پر",
+  "archive.settings": "آرکائیو کی ترتیبات",
+  "archive.offTitle": "اس ڈیوائس پر آرکائیو بند ہے",
+  "archive.offText": "نئی اپ ڈیٹس یہاں محفوظ نہیں ہوتیں۔ انہیں محفوظ رکھنے کے لیے “میری اپ ڈیٹس اس ڈیوائس کے آرکائیو میں رکھیں” آن کریں۔",
+  "archive.emptyTitle": "آپ کے آرکائیو میں ابھی کچھ نہیں",
+  "archive.emptyText": "آپ کی اپ ڈیٹس آپ کے اسٹیٹس سے ہٹنے کے بعد یہاں محفوظ رہتی ہیں، صرف اس ڈیوائس پر۔",
+  "archive.count_one": "{count} اپ ڈیٹ",
+  "archive.count_other": "{count} اپ ڈیٹس",
+  "archive.tile": "{what}، {date}",
+  "archive.liveLabel": "{label}، ابھی آپ کے اسٹیٹس پر",
+  "archive.viewer": "آرکائیو شدہ اپ ڈیٹ",
+  "archive.shareAgain": "دوبارہ شیئر کریں",
+  "archive.delete": "آرکائیو سے حذف کریں",
+  "archive.deleteTitle": "آرکائیو سے حذف کریں؟",
+  "archive.deleteBody": "یہ اس ڈیوائس سے حذف ہو جاتی ہے۔ اگر یہ ابھی آپ کے اسٹیٹس پر ہے تو ختم ہونے تک وہیں رہتی ہے۔",
+  "archive.gone": "وہ اپ ڈیٹ اب اس ڈیوائس کے آرکائیو میں نہیں ہے۔",
+  "archive.setting": "میری اپ ڈیٹس اس ڈیوائس کے آرکائیو میں رکھیں",
+  "archive.settingNote": "آپ کی اپ ڈیٹس صرف اس ڈیوائس پر محفوظ رہتی ہیں، Parley کے سرور پر کبھی نہیں، اس لیے آپ انہیں ختم ہونے کے بعد دیکھ اور دوبارہ شیئر کر سکتے ہیں۔ آپ کی تازہ ترین {max} تک۔ اس براؤزر سے سائن آؤٹ کرنے پر وہ صاف ہو جاتی ہیں۔",
+  "archive.clear": "اس ڈیوائس کا آرکائیو صاف کریں",
+  "archive.clearTitle": "آرکائیو صاف کریں؟",
+  "archive.clearBody_one": "اس ڈیوائس پر محفوظ {count} اپ ڈیٹ حذف ہو جائے گی۔ آپ کا اسٹیٹس نہیں بدلتا۔",
+  "archive.clearBody_other": "اس ڈیوائس پر محفوظ {count} اپ ڈیٹس حذف ہو جائیں گی۔ آپ کا اسٹیٹس نہیں بدلتا۔",
+  "archive.clearConfirm": "صاف کریں",
+  "archive.cleared": "آرکائیو صاف ہو گیا",
 };

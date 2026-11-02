@@ -127,7 +127,7 @@ export const sv: Translation<typeof en> = {
   "reason.nearbyUnder": "Under 1 km från er",
   "reason.language": "Talar {languages}",
   "reason.interest": "Gillar {interests}",
-  "reason.mutual_one": "{count} friend in common", // en
+  "reason.mutual_one": "{count} gemensam vän",
   "reason.mutual_other": "{count} gemensamma vänner",
   "sayHi.title": "Säg hej till {name}",
   "sayHi.text": "Lägg gärna till en kort hälsning. {name} kan acceptera eller tacka nej. Om svaret är nej får ingen annan veta det, och ni kan fråga igen efter {days} dagar.",
@@ -170,15 +170,15 @@ export const sv: Translation<typeof en> = {
   "translate.same": "Meddelandet är redan på {language}.",
   "translate.autoTitle": "Översätt nya meddelanden",
   "translate.autoText": "Meddelanden från andra i den här chatten visas på {language} när de kommer. Bara ni ser översättningen.",
-  "translate.labelPhone": "Translated to {language} on this phone", // en
-  "translate.labelDevice": "Translated to {language} on this device", // en
-  "translate.labelServer": "Translated to {language} by Parley’s server", // en
-  "translate.downloading": "Getting {language} ready on this device…", // en
-  "translate.downloadingPercent": "Getting {language} ready on this device… {percent}", // en
-  "translate.downloadingPhone": "Getting {language} ready on this phone…", // en
-  "translate.tapToStart": "Translate to {language} on this device", // en
-  "translate.serverTitle": "Translate with Parley’s server?", // en
-  "translate.serverBody": "The message’s words leave this device for translating, and aren’t kept.", // en
-  "translate.serverBodyPhone": "The message’s words leave your phone for translating, and aren’t kept.", // en
-  "translate.notNow": "Not now", // en
+  "translate.labelPhone": "Översatt till {language} på den här telefonen",
+  "translate.labelDevice": "Översatt till {language} på den här enheten",
+  "translate.labelServer": "Översatt till {language} av Parleys server",
+  "translate.downloading": "Gör {language} redo på den här enheten…",
+  "translate.downloadingPercent": "Gör {language} redo på den här enheten… {percent}",
+  "translate.downloadingPhone": "Gör {language} redo på den här telefonen…",
+  "translate.tapToStart": "Översätt till {language} på den här enheten",
+  "translate.serverTitle": "Översätta med Parleys server?",
+  "translate.serverBody": "Meddelandets ord lämnar den här enheten för att översättas och sparas inte.",
+  "translate.serverBodyPhone": "Meddelandets ord lämnar er telefon för att översättas och sparas inte.",
+  "translate.notNow": "Inte nu",
 };

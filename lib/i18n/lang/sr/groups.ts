@@ -71,8 +71,8 @@ export const sr: Translation<typeof en> = {
   "admin.onlyAdmins": "Samo administratori",
   "admin.note": "Administratori uvek mogu sve ovo da rade. Promene se za sve prikazuju u grupi.",
   "admin.tags": "Postavljanje oznaka članova",
-  "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
+  "admin.viral": "Deljenje poruka prosleđenih više puta",
+  "admin.viralText": "Lančane poruke i glasine često stižu kao „Prosleđeno više puta“. Kada je izabrano „Samo administratori“, ostali članovi ih ne mogu prosleđivati u ovu grupu.",
   "admin.tagsText": "Svi: svaki član postavlja sopstvenu oznaku, a administratori mogu da postave oznaku bilo kome. Samo administratori: oznake postavljaju samo administratori.",
   "tags.yours": "Vaša oznaka člana",
   "tags.addHint": "Kratka oznaka pored vašeg imena u ovoj grupi, na primer „Blagajnik“",

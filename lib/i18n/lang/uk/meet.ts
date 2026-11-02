@@ -129,7 +129,7 @@ export const uk: Translation<typeof en> = {
   "reason.nearbyUnder": "Менше 1 км від вас",
   "reason.language": "Говорить: {languages}",
   "reason.interest": "Любить: {interests}",
-  "reason.mutual_one": "{count} friend in common", // en
+  "reason.mutual_one": "{count} спільний друг",
   "reason.mutual_other": "{count} спільного друга",
   "reason.mutual_few": "{count} спільні друзі",
   "reason.mutual_many": "{count} спільних друзів",
@@ -174,15 +174,15 @@ export const uk: Translation<typeof en> = {
   "translate.same": "Це повідомлення вже написано мовою: {language}.",
   "translate.autoTitle": "Перекладати нові повідомлення",
   "translate.autoText": "Повідомлення від інших у цьому чаті з’являтимуться мовою: {language}, щойно надходитимуть. Переклад бачите лише ви.",
-  "translate.labelPhone": "Translated to {language} on this phone", // en
-  "translate.labelDevice": "Translated to {language} on this device", // en
-  "translate.labelServer": "Translated to {language} by Parley’s server", // en
-  "translate.downloading": "Getting {language} ready on this device…", // en
-  "translate.downloadingPercent": "Getting {language} ready on this device… {percent}", // en
-  "translate.downloadingPhone": "Getting {language} ready on this phone…", // en
-  "translate.tapToStart": "Translate to {language} on this device", // en
-  "translate.serverTitle": "Translate with Parley’s server?", // en
-  "translate.serverBody": "The message’s words leave this device for translating, and aren’t kept.", // en
-  "translate.serverBodyPhone": "The message’s words leave your phone for translating, and aren’t kept.", // en
-  "translate.notNow": "Not now", // en
+  "translate.labelPhone": "Перекладено на цьому телефоні мовою: {language}",
+  "translate.labelDevice": "Перекладено на цьому пристрої мовою: {language}",
+  "translate.labelServer": "Перекладено сервером Parley мовою: {language}",
+  "translate.downloading": "Готуємо мову «{language}» на цьому пристрої…",
+  "translate.downloadingPercent": "Готуємо мову «{language}» на цьому пристрої… {percent}",
+  "translate.downloadingPhone": "Готуємо мову «{language}» на цьому телефоні…",
+  "translate.tapToStart": "Перекласти на цьому пристрої мовою: {language}",
+  "translate.serverTitle": "Перекласти за допомогою сервера Parley?",
+  "translate.serverBody": "Слова з повідомлення залишають цей пристрій для перекладу й не зберігаються.",
+  "translate.serverBodyPhone": "Слова з повідомлення залишають ваш телефон для перекладу й не зберігаються.",
+  "translate.notNow": "Не зараз",
 };

@@ -32,10 +32,10 @@ export const mr: Translation<typeof en> = {
   "presence.lastSeenToday": "आज {time} वाजता शेवटचे पाहिले",
   "presence.lastSeenYesterday": "काल {time} वाजता शेवटचे पाहिले",
   "presence.lastSeenOn": "{date} रोजी शेवटचे पाहिले",
-  "size.bytes": "{n} B",
-  "size.kilobytes": "{n} KB",
-  "size.megabytes": "{n} MB",
-  "size.gigabytes": "{n} GB",
+  "size.bytes": "{n} B", // en
+  "size.kilobytes": "{n} KB", // en
+  "size.megabytes": "{n} MB", // en
+  "size.gigabytes": "{n} GB", // en
   "languageName.en": "इंग्रजी",
   "languageName.hi": "हिंदी",
   "languageName.es": "स्पॅनिश",
@@ -109,8 +109,8 @@ export const mr: Translation<typeof en> = {
   "languageAll": "सर्व भाषा",
   "languageNone": "\"{query}\" शी जुळणारी भाषा नाही",
   "languageButton": "भाषा: {name}",
-  "title.page": "{page} · Parley",
-  "title.unread": "({count}) {title}",
+  "title.page": "{page} · Parley", // en
+  "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "पान सापडले नाही",
   "notFound.title": "हे पान इथे नाही",
   "notFound.text": "लिंक तुटलेली असू शकते, किंवा पान हलवले गेले असेल. तुमच्या चॅट जिथे सोडल्या होत्या तिथेच आहेत.",

@@ -78,7 +78,7 @@ export const vi: Translation<typeof en> = {
   "chatBackup.noneYet": "Bản sao lưu đầu tiên chưa xong.",
   "chatBackup.lastBackup": "Lần sao lưu gần nhất",
   "chatBackup.size": "Dung lượng",
-  "chatBackup.when": "{day}, {time}",
+  "chatBackup.when": "{day}, {time}", // en
   "chatBackup.madeHere": "Được tạo trên thiết bị này",
   "chatBackup.madeOn": "Được tạo trên {device}",
   "chatBackup.otherDevice": "{device} đang tạo các bản sao lưu của bạn. Hãy sao lưu ngay để chuyển sang tạo trên thiết bị này.",
@@ -416,6 +416,10 @@ export const vi: Translation<typeof en> = {
   "chats.voiceTranscriptsOn": "Tin nhắn thoại sẽ đi kèm một bản văn bản.",
   "chats.voiceTranscriptsOff": "Tin nhắn thoại được gửi mà không có bản văn bản.",
   "chats.voiceTranscriptsNote": "Chrome và Edge gửi âm thanh đến dịch vụ nhận dạng giọng nói của họ. Các trình duyệt khác không tạo văn bản.",
+  "chats.voiceTranscriptsNoteLocal": "Tin nhắn thoại của bạn được chép lời ngay trên thiết bị này. Bản ghi âm không rời khỏi thiết bị.",
+  "chats.voiceTranscriptsNoteSoon": "Trình duyệt này có thể chép lời {language} ngay trên thiết bị sau khi tải xuống xong, bắt đầu từ tin nhắn thoại tiếp theo của bạn. Cho đến lúc đó, dịch vụ giọng nói của trình duyệt sẽ nghe từng bản ghi âm: Chrome gửi cho Google, còn Edge gửi cho Microsoft.",
+  "chats.voiceTranscriptsNoteService": "Để chép lời tin nhắn thoại, dịch vụ giọng nói của trình duyệt này sẽ nghe bản ghi âm: Chrome gửi cho Google, còn Edge gửi cho Microsoft.",
+  "chats.voiceTranscriptsNoteNone": "Trình duyệt này không thể chép lời tin nhắn thoại, nên tin nhắn được gửi đi mà không có văn bản.",
   "chats.linkPreviewsNote": "Máy chủ Parley tải mỗi liên kết một lần để tạo thẻ xem trước.",
   "chats.history": "Lịch sử",
   "chats.clearAll": "Xóa tất cả trò chuyện",
@@ -530,7 +534,7 @@ export const vi: Translation<typeof en> = {
   "notify.footer": "Thông báo trên máy tính hiện khi Parley đang mở ở thẻ nền. Thông báo khi Parley đã đóng được thiết lập riêng cho từng trình duyệt. Trên iPhone và iPad, hãy thêm Parley vào Màn hình chính trước, rồi bật thông báo ở đó.",
   "tone.glass": "Kính",
   "tone.glassHint": "Hai tiếng gõ thanh",
-  "tone.pop": "Pop",
+  "tone.pop": "Pop", // en
   "tone.popHint": "Một tiếng bật nhanh đi lên",
   "tone.chime": "Chuông",
   "tone.chimeHint": "Ba nốt đi lên",
@@ -544,7 +548,7 @@ export const vi: Translation<typeof en> = {
   "storage.media": "Ảnh, tin nhắn thoại và nhãn dán",
   "storage.documents": "Tài liệu",
   "storage.none": "Không có",
-  "storage.documentsValue": "{count} · {size}",
+  "storage.documentsValue": "{count} · {size}", // en
   "storage.statuses": "Trạng thái",
   "storage.statusesValue": "{mine} của bạn · {others} từ người khác",
   "storage.calls": "Mục nhật ký cuộc gọi",
@@ -562,7 +566,7 @@ export const vi: Translation<typeof en> = {
   "storage.resetUsage": "Đặt lại thống kê",
   "storage.power": "Tiết kiệm pin",
   "storage.powerOff": "Tắt",
-  "storage.powerOn": "On",
+  "storage.powerOn": "On", // en
   "storage.powerAuto": "Tự động",
   "storage.powerNote": "Dừng hầu hết chuyển động và hình ảnh để Parley tốn ít pin hơn.",
   "storage.powerAutoNote": "Tự bật khi pin dưới {percent} và không sạc.",
@@ -593,7 +597,7 @@ export const vi: Translation<typeof en> = {
   "help.a5": "Chạm vào nút gọi trong một nhóm. Cuộc gọi thoại hoặc video sẽ đổ chuông cho mọi người đang rảnh trong nhóm; trò chuyện thoại không đổ chuông cho ai và mọi người tham gia khi muốn. Bất kỳ ai trong nhóm đều có thể tham gia cuộc gọi đang diễn ra từ biểu ngữ ở đầu trò chuyện. Tối đa 64 người.",
   "help.q6": "Làm sao để ẩn một trò chuyện?",
   "help.a6": "Mở màn hình thông tin của trò chuyện và bật Khóa trò chuyện. Trò chuyện sẽ chuyển đến mục Trò chuyện đã khóa ở đầu Trò chuyện, và mở bằng mã PIN của bạn.",
-  "help.version": "Parley {version}",
+  "help.version": "Parley {version}", // en
   "home.pick": "Chọn một mục để xem và thay đổi cài đặt của mục đó.",
   "chats.theme": "Chủ đề trò chuyện",
   "wallpaper.plain": "Trơn",
@@ -644,6 +648,30 @@ export const vi: Translation<typeof en> = {
   "autoDownload.documentsSub": "Lưu trên thiết bị này để mở được ngay",
   "autoDownload.note": "Phương tiện của chính bạn luôn hiển thị. Máy tính luôn được tính là dùng Wi-Fi.",
   "autoDownload.sheetNote": "Những mục được đánh dấu sẽ tự tải xuống trên mạng này. Các mục khác chờ bạn chạm.",
+  "autoDownload.roaming": "Khi chuyển vùng",
+  "autoDownload.roamingNote": "Mục được chọn sẽ tự tải xuống khi điện thoại của bạn đang chuyển vùng. Các mục còn lại chờ bạn chạm.",
+  "autoDownload.roamingUnknown": "Mục được chọn sẽ tự tải xuống khi điện thoại của bạn đang chuyển vùng. Thiết bị này không biết khi nào đang chuyển vùng, nên khi dùng dữ liệu di động, nó theo danh sách dữ liệu di động. Ứng dụng Android thì biết được.",
+  "autoDownload.strangers": "Từ người không có trong danh bạ của bạn",
+  "autoDownload.strangersOn": "Chỉ khi bạn chạm",
+  "autoDownload.strangersOff": "Theo các danh sách ở trên",
+  "autoDownload.strangersSwitch": "Chỉ khi bạn chạm, đối với người không có trong danh bạ của bạn",
+  "cleanup.title": "Xóa phương tiện cũ khỏi thiết bị này",
+  "cleanup.off": "Tắt",
+  "cleanup.30d": "Sau 30 ngày",
+  "cleanup.90d": "Sau 90 ngày",
+  "cleanup.1y": "Sau 1 năm",
+  "cleanup.offSub": "Phương tiện được giữ trên thiết bị này cho đến khi bạn xóa",
+  "cleanup.30dSub": "Dành cho điện thoại sắp hết dung lượng",
+  "cleanup.90dSub": "Giữ lại khoảng ba tháng gần nhất",
+  "cleanup.1ySub": "Giữ lại khoảng một năm gần nhất",
+  "cleanup.note": "Phương tiện mà thiết bị này đã giữ lâu hơn mức đó sẽ bị xóa khi Parley mở và mỗi ngày một lần. Tin nhắn gắn dấu sao, tệp bạn đã lưu và ảnh chủ đề trò chuyện được giữ nguyên. Chỉ bản sao trên thiết bị này bị xóa: tin nhắn vẫn còn và phương tiện của nó sẽ được tải xuống lại khi bạn mở.",
+  "cleanup.pending": "Chạy khi Parley mở, rồi mỗi ngày một lần sau đó.",
+  "cleanup.last_one": "Lần chạy gần nhất {when}: đã xóa {count} tệp, giải phóng {size}.",
+  "cleanup.last_other": "Lần chạy gần nhất {when}: đã xóa {count} tệp, giải phóng {size}.",
+  "cleanup.lastNone": "Lần chạy gần nhất {when}: không có gì đủ cũ để xóa.",
+  "cleanup.done_one": "Đã xóa {count} tệp cũ khỏi thiết bị này, giải phóng {size}",
+  "cleanup.done_other": "Đã xóa {count} tệp cũ khỏi thiết bị này, giải phóng {size}",
+  "cleanup.doneNone": "Chưa có gì trên thiết bị này đủ cũ để xóa",
   "quality.title": "Chất lượng tải lên phương tiện",
   "quality.row": "Ảnh và video",
   "quality.standard": "Chất lượng tiêu chuẩn",
@@ -688,6 +716,40 @@ export const vi: Translation<typeof en> = {
   "manage.chatEmpty": "Không có gì của trò chuyện này trên thiết bị",
   "manage.back": "Quay lại Quản lý bộ nhớ",
   "manage.file": "Tệp",
+  "manage.legendPhotos": "Ảnh",
+  "manage.legendVideos": "Video",
+  "manage.legendAudio": "Âm thanh",
+  "manage.legendDocuments": "Tài liệu",
+  "manage.legendOtherMedia": "Phương tiện khác",
+  "manage.kindValue": "{kind} {size}", // en
+  "manage.barKinds": "Dung lượng trình duyệt này cấp cho Parley. Phương tiện: {kinds}. Dữ liệu khác: {other}. Còn trống: {free}.",
+  "manage.biggest": "Tệp lớn nhất",
+  "manage.biggestSub": "Mọi thứ trên thiết bị này, lớn nhất trước, kèm trò chuyện và ngày",
+  "manage.rowLabel": "{name}, {place}, {date}, {size}", // en
+  "manage.showMore_one": "Hiện thêm {count}",
+  "manage.showMore_other": "Hiện thêm {count}",
+  "manage.dupes": "Tệp trùng lặp",
+  "manage.dupesChecking": "Đang tìm các bản sao…",
+  "manage.dupesCheckingCount_one": "Đang so sánh {count} tệp…",
+  "manage.dupesCheckingCount_other": "Đang so sánh {count} tệp…",
+  "manage.dupesNone": "Không tìm thấy",
+  "manage.dupesFound_one": "{count} bản sao dư · giải phóng được {size}",
+  "manage.dupesFound_other": "{count} bản sao dư · giải phóng được {size}",
+  "manage.dupesFree": "Giải phóng được {size}",
+  "manage.dupesSub_one": "{count} bản sao dư của các tệp được lưu ở đây",
+  "manage.dupesSub_other": "{count} bản sao dư của các tệp được lưu ở đây",
+  "manage.dupesAll": "Giữ một bản mỗi tệp",
+  "manage.dupesAllBody": "Mỗi tệp giữ lại một bản sao trên thiết bị này. Các bản còn lại sẽ bị xóa: tin nhắn của chúng vẫn còn và được tải xuống lại khi bạn mở.",
+  "manage.copies_one": "{count} bản sao · {size}",
+  "manage.copies_other": "{count} bản sao · mỗi bản {size}",
+  "manage.frees": "Giải phóng {size}",
+  "manage.keep": "Giữ lại",
+  "manage.keepWhich": "Giữ bản sao nào",
+  "manage.keepThis": "Giữ bản sao này: {name}, {place}, {date}",
+  "manage.keepOne": "Giữ một bản, xóa các bản còn lại",
+  "manage.dupesEmptyTitle": "Không có tệp trùng lặp trên thiết bị này",
+  "manage.dupesEmptyText": "Khi cùng một tệp được lưu hai lần ở đây, được gửi trong hai cuộc trò chuyện hoặc được gửi lại, tệp đó sẽ hiện ở đây.",
+  "manage.dupesNote": "Bản sao được tìm theo nội dung chứ không theo tên, và chỉ trong các tệp đã có đầy đủ trên thiết bị này. Các bản sao bạn xóa vẫn còn trong trò chuyện của chúng và được tải xuống lại khi bạn mở.",
   "section.payments": "Thanh toán",
   "home.paymentsSub": "ID UPI của bạn cho yêu cầu thanh toán",
   "payments.yourId": "ID UPI của bạn",
@@ -742,9 +804,21 @@ export const vi: Translation<typeof en> = {
   "security.notify": "Thông báo bảo mật",
   "appearance.themeAuto": "Tự động",
   "appearance.themeNote": "Tự động theo chế độ sáng hoặc tối của điện thoại.",
+  "appearance.schedule": "Theo lịch",
+  "appearance.scheduleSub": "Tối từ {from} đến {to}",
+  "appearance.scheduleOff": "Theo điện thoại của bạn",
+  "appearance.darkHours": "Tối trong khoảng",
+  "appearance.darkFrom": "Từ",
+  "appearance.darkTo": "To", // en
+  "appearance.black": "Đen tuyền",
+  "appearance.blackSub": "Màu đen thực sự vào ban đêm, dịu hơn cho màn hình OLED",
   "security.notifyOn": "Nhận cảnh báo trên các thiết bị khác khi tài khoản của bạn được đăng nhập ở nơi mới.",
   "security.alertTitle": "Có lượt đăng nhập mới vào tài khoản của bạn",
   "security.alertBody": "{device}. Nếu đó không phải bạn, hãy đăng xuất thiết bị đó trong Cài đặt → Thiết bị đã liên kết.",
+  "security.directoryTitle": "Có một khóa bạn không biết được liệt kê cho tài khoản của bạn",
+  "security.directoryBody": "Thư mục khóa của Parley liệt kê một khóa cho tài khoản của bạn không thuộc thiết bị nào của bạn. Hãy kiểm tra Cài đặt → Thiết bị đã liên kết và đăng xuất những thiết bị bạn không nhận ra.",
+  "security.directoryCheckTitle": "Không thể xác nhận các khóa của tài khoản bạn",
+  "security.directoryCheckBody": "Thư mục khóa của Parley cho thiết bị này thấy một điều không khớp. Hãy so sánh mã an toàn trực tiếp với nhau trước khi bạn chia sẻ bất cứ điều gì riêng tư.",
   "strict.group": "Chế độ nghiêm ngặt",
   "strict.title": "Chế độ nghiêm ngặt",
   "strict.sub": "Riêng tư và bảo mật chặt nhất",
@@ -762,389 +836,315 @@ export const vi: Translation<typeof en> = {
   "strict.lineIp": "Cuộc gọi đi qua máy chuyển tiếp của Parley, ẩn IP của bạn",
   "strict.lineLinks": "Không xem trước liên kết",
   "strict.lineAlerts": "Thông báo bảo mật vẫn bật",
+  "strict.lineMedia": "Phương tiện từ người lạ chờ đến khi bạn chạm",
   "strict.askNote": "Tắt bất cứ lúc nào để trả mọi thứ về như cũ.",
   "strict.turnOn": "Bật",
   "strict.turnedOn": "Đã bật chế độ nghiêm ngặt",
   "strict.turnedOff": "Đã tắt chế độ nghiêm ngặt. Cài đặt của bạn đã trở lại như cũ.",
-  "appearance.schedule": "On a schedule", // en
-  "appearance.scheduleSub": "Dark from {from} to {to}", // en
-  "appearance.scheduleOff": "Follows your phone", // en
-  "appearance.darkHours": "Dark between", // en
-  "appearance.darkFrom": "From", // en
-  "appearance.darkTo": "To", // en
-  "appearance.black": "Pure black", // en
-  "appearance.blackSub": "True black at night, easier on OLED screens", // en
-  "security.directoryTitle": "A key you don’t know is listed for your account", // en
-  "security.directoryBody": "Parley’s key directory lists a key for your account that isn’t one of your devices. Check Settings → Linked devices and sign out any you don’t recognise.", // en
-  "security.directoryCheckTitle": "Your account’s keys couldn’t be confirmed", // en
-  "security.directoryCheckBody": "Parley’s key directory showed this device something that doesn’t add up. Compare safety numbers in person before you share anything private.", // en
-  "section.family": "Family", // en
-  "home.familySub": "Supervise a teen’s account, or join a family", // en
-  "home.familySupervising": "Supervising {name}", // en
-  "home.familySupervisingMany_one": "Supervising {count} account", // en
-  "home.familySupervisingMany_other": "Supervising {count} accounts", // en
-  "home.familySupervisedBy": "Supervised by {name}", // en
-  "home.familyWaiting": "Waiting for {name} to confirm", // en
-  "family.alertTitle": "Family", // en
-  "family.intro.title": "Family supervision", // en
-  "family.intro.text": "A parent or carer can choose who reaches a teen on Parley. Messages stay end-to-end encrypted: nobody in the family can read them, and neither can Parley.", // en
-  "family.start.group": "Get started", // en
-  "family.start.supervise": "Supervise a teen’s account", // en
-  "family.start.superviseSub": "Show a code for your teen to enter on their phone", // en
-  "family.start.join": "Join a family", // en
-  "family.start.joinSub": "Enter the code from your parent or carer", // en
-  "family.sees.title": "What a parent sees", // en
-  "family.sees.groups": "When the teen joins or leaves a group, and how many people are in it", // en
-  "family.sees.size": "When a group the teen is in reaches 30, 100 or 250 people", // en
-  "family.sees.requests": "When the teen gets a message request, but not who it’s from", // en
-  "family.sees.approve": "Who wants to message the teen or add them to a group, if the parent chose to say yes or no to those", // en
-  "family.never.title": "What a parent never sees", // en
-  "family.never.messages": "Messages, photos, voice notes, calls or status updates", // en
-  "family.never.who": "Who the teen talks to", // en
-  "family.never.groups": "Group names, or who is in them", // en
-  "family.never.note": "Parley can’t read messages either: they’re end-to-end encrypted. Every alert the parent gets also shows to the teen, in their chat with each other.", // en
-  "family.code.title": "Supervise a teen’s account", // en
-  "family.code.making": "Making a code…", // en
-  "family.code.label": "Family code {digits}", // en
-  "family.code.qr": "QR code for joining {name}’s family", // en
-  "family.code.orType": "Or type this code on their phone", // en
-  "family.code.until": "Works until {time}", // en
-  "family.code.step1": "On your teen’s phone, open Parley and go to Settings → Family.", // en
-  "family.code.step2": "Tap Join a family, then scan this code or type the six digits.", // en
-  "family.code.step3": "They see your name and exactly what you can see, and say yes. Then you confirm here.", // en
-  "family.code.expiredTitle": "This code has run out", // en
-  "family.code.expiredText": "Codes work for 15 minutes. Make a new one when your teen is ready.", // en
-  "family.code.new": "New code", // en
-  "family.code.failed": "Couldn’t make a code", // en
-  "family.confirm.title": "{name} entered your code", // en
-  "family.confirm.text": "Confirm only if this is your teen’s account. Next you choose who can reach them.", // en
-  "family.confirm.yes": "Confirm", // en
-  "family.confirm.no": "Not my teen", // en
-  "family.confirm.done": "You now supervise {name}’s account", // en
-  "family.confirm.declined": "Done. {name} isn’t linked to you.", // en
-  "family.join.title": "Join a family", // en
-  "family.join.enter": "Enter the six-digit code from your parent or carer.", // en
-  "family.join.codeLabel": "Family code", // en
-  "family.join.continue": "Continue", // en
-  "family.join.scan": "Scan their code", // en
-  "family.join.type": "Type the code instead", // en
-  "family.join.pointCamera": "Point your camera at the code on their phone", // en
-  "family.join.who": "{name} will supervise your account", // en
-  "family.join.can": "{name} will be able to", // en
-  "family.join.canRules": "Choose who can message you and who can add you to groups", // en
-  "family.join.canApps": "Turn channels and Meet people on or off, and set quiet hours", // en
-  "family.join.canAlerts": "Get the alerts below. You’ll see each one too.", // en
-  "family.join.cant": "{name} won’t be able to read your messages or see who you talk to.", // en
-  "family.join.leave": "You can ask to end it at any time. It ends 7 days later, or sooner if {name} agrees.", // en
-  "family.join.yes": "Join", // en
-  "family.join.joining": "Joining…", // en
-  "family.join.sent": "Now {name} confirms on their phone", // en
-  "family.join.back": "Use another code", // en
-  "family.pending.title": "Waiting for {name}", // en
-  "family.pending.text": "{name} confirms on their phone. Nothing changes until they do.", // en
-  "family.pending.cancel": "Cancel", // en
-  "family.pending.cancelled": "Cancelled. You’re not in a family.", // en
-  "family.teen.title": "Your account is supervised by {name}", // en
-  "family.teen.since": "Since {date}", // en
-  "family.teen.setTitle": "What {name} has set", // en
-  "family.teen.messages": "Who can message you", // en
-  "family.teen.groups": "Who can add you to groups", // en
-  "family.teen.channels": "Channels", // en
-  "family.teen.meet": "Meet people", // en
-  "family.teen.profile": "Who sees your status, photo, about and last seen", // en
-  "family.teen.quiet": "Quiet hours", // en
-  "family.teen.media": "Media from people who aren’t your contacts", // en
-  "family.teen.mediaValue": "Waits for you to tap it", // en
-  "family.teen.lockedNote": "These stay as {name} set them while you’re supervised. Ask them if you’d like one changed.", // en
-  "family.teen.messagesContacts": "Your contacts", // en
-  "family.teen.messagesApprove": "Your contacts, and people {name} says yes to", // en
-  "family.teen.groupsContacts": "Your contacts", // en
-  "family.teen.groupsApprove": "Only with {name}’s yes", // en
-  "family.teen.groupsNobody": "Nobody. Invite links still work.", // en
-  "family.teen.profileContacts": "Your contacts", // en
-  "family.teen.profileNobody": "Nobody", // en
-  "family.teen.sees.title": "What {name} sees", // en
-  "family.teen.sees.groups": "When you join or leave a group, and how many people are in it", // en
-  "family.teen.sees.size": "When a group you’re in reaches 30, 100 or 250 people", // en
-  "family.teen.sees.requests": "When you get a message request, but not who it’s from", // en
-  "family.teen.sees.approve": "Who wants to message you or add you to a group, so they can say yes or no", // en
-  "family.teen.never.title": "What {name} never sees", // en
-  "family.teen.never.messages": "Your messages, photos, voice notes, calls or status updates", // en
-  "family.teen.never.who": "Who you talk to", // en
-  "family.teen.never.groups": "Group names, or who is in them", // en
-  "family.teen.never.note": "Parley can’t read your messages either. Every alert {name} gets also shows to you, in your chat with them.", // en
-  "family.teen.askEnd": "Ask to end supervision", // en
-  "family.teen.askEndSub": "{name} is told. It ends after 7 days, or sooner if they agree.", // en
-  "family.teen.askEndTitle": "Ask to end supervision?", // en
-  "family.teen.askEndBody": "{name} will be told. Supervision ends on {date}, or sooner if they agree. You can change your mind until then.", // en
-  "family.teen.askEndAction": "Ask to end", // en
-  "family.teen.asked": "{name} was told", // en
-  "family.teen.ending": "Supervision ends on {date}", // en
-  "family.teen.endingSub": "Or sooner, if {name} agrees.", // en
-  "family.teen.keep": "Keep supervision", // en
-  "family.teen.kept": "Supervision stays on. {name} was told.", // en
+  "section.family": "Gia đình",
+  "home.familySub": "Giám sát tài khoản của thiếu niên, hoặc tham gia một gia đình",
+  "home.familySupervising": "Đang giám sát {name}",
+  "home.familySupervisingMany_one": "Đang giám sát {count} tài khoản",
+  "home.familySupervisingMany_other": "Đang giám sát {count} tài khoản",
+  "home.familySupervisedBy": "Được {name} giám sát",
+  "home.familyWaiting": "Đang chờ {name} xác nhận",
+  "family.alertTitle": "Gia đình",
+  "family.intro.title": "Giám sát gia đình",
+  "family.intro.text": "Phụ huynh hoặc người giám hộ có thể chọn ai được liên lạc với thiếu niên trên Parley. Tin nhắn vẫn được mã hóa đầu cuối: không ai trong gia đình đọc được, và Parley cũng vậy.",
+  "family.start.group": "Bắt đầu",
+  "family.start.supervise": "Giám sát tài khoản của thiếu niên",
+  "family.start.superviseSub": "Hiện một mã để thiếu niên nhập trên điện thoại của mình",
+  "family.start.join": "Tham gia một gia đình",
+  "family.start.joinSub": "Nhập mã từ phụ huynh hoặc người giám hộ của bạn",
+  "family.sees.title": "Những gì phụ huynh nhìn thấy",
+  "family.sees.groups": "Khi thiếu niên tham gia hoặc rời một nhóm, và nhóm có bao nhiêu người",
+  "family.sees.size": "Khi một nhóm mà thiếu niên tham gia đạt 30, 100 hoặc 250 người",
+  "family.sees.requests": "Khi thiếu niên nhận được yêu cầu nhắn tin, nhưng không biết từ ai",
+  "family.sees.approve": "Ai muốn nhắn tin cho thiếu niên hoặc thêm thiếu niên vào nhóm, nếu phụ huynh chọn đồng ý hoặc từ chối những việc đó",
+  "family.never.title": "Những gì phụ huynh không bao giờ thấy",
+  "family.never.messages": "Tin nhắn, ảnh, tin nhắn thoại, cuộc gọi hoặc cập nhật trạng thái",
+  "family.never.who": "Thiếu niên trò chuyện với ai",
+  "family.never.groups": "Tên nhóm, hoặc ai ở trong nhóm",
+  "family.never.note": "Parley cũng không đọc được tin nhắn: chúng được mã hóa đầu cuối. Mọi thông báo mà phụ huynh nhận được cũng hiện cho thiếu niên, trong cuộc trò chuyện giữa hai người.",
+  "family.code.title": "Giám sát tài khoản của thiếu niên",
+  "family.code.making": "Đang tạo mã…",
+  "family.code.label": "Mã gia đình {digits}",
+  "family.code.qr": "Mã QR để tham gia gia đình của {name}",
+  "family.code.orType": "Hoặc nhập mã này trên điện thoại của thiếu niên",
+  "family.code.until": "Dùng được đến {time}",
+  "family.code.step1": "Trên điện thoại của thiếu niên, mở Parley và vào Cài đặt → Gia đình.",
+  "family.code.step2": "Chạm vào Tham gia một gia đình, rồi quét mã này hoặc nhập sáu chữ số.",
+  "family.code.step3": "Họ thấy tên bạn và chính xác những gì bạn có thể thấy, rồi đồng ý. Sau đó bạn xác nhận tại đây.",
+  "family.code.expiredTitle": "Mã này đã hết hạn",
+  "family.code.expiredText": "Mã có hiệu lực trong 15 phút. Hãy tạo mã mới khi thiếu niên đã sẵn sàng.",
+  "family.code.new": "Mã mới",
+  "family.code.failed": "Không tạo được mã",
+  "family.confirm.title": "{name} đã nhập mã của bạn",
+  "family.confirm.text": "Chỉ xác nhận nếu đây là tài khoản của thiếu niên. Tiếp theo, bạn chọn ai được liên lạc với tài khoản đó.",
+  "family.confirm.yes": "Xác nhận",
+  "family.confirm.no": "Không phải thiếu niên của tôi",
+  "family.confirm.done": "Bây giờ bạn đang giám sát tài khoản của {name}",
+  "family.confirm.declined": "Xong. {name} không được liên kết với bạn.",
+  "family.join.title": "Tham gia một gia đình",
+  "family.join.enter": "Nhập mã sáu chữ số từ phụ huynh hoặc người giám hộ của bạn.",
+  "family.join.codeLabel": "Mã gia đình",
+  "family.join.continue": "Tiếp tục",
+  "family.join.scan": "Quét mã của họ",
+  "family.join.type": "Nhập mã thay thế",
+  "family.join.pointCamera": "Hướng camera vào mã trên điện thoại của họ",
+  "family.join.who": "{name} sẽ giám sát tài khoản của bạn",
+  "family.join.can": "{name} sẽ có thể",
+  "family.join.canRules": "Chọn ai có thể nhắn tin cho bạn và ai có thể thêm bạn vào nhóm",
+  "family.join.canApps": "Bật hoặc tắt kênh và Kết nối với mọi người, và đặt giờ yên tĩnh",
+  "family.join.canAlerts": "Nhận các thông báo bên dưới. Bạn cũng sẽ thấy từng thông báo.",
+  "family.join.cant": "{name} sẽ không thể đọc tin nhắn hoặc biết bạn trò chuyện với ai.",
+  "family.join.leave": "Bạn có thể yêu cầu kết thúc bất cứ lúc nào. Việc này kết thúc sau 7 ngày, hoặc sớm hơn nếu {name} đồng ý.",
+  "family.join.yes": "Tham gia",
+  "family.join.joining": "Đang tham gia…",
+  "family.join.sent": "Giờ {name} xác nhận trên điện thoại của mình",
+  "family.join.back": "Dùng mã khác",
+  "family.pending.title": "Đang chờ {name}",
+  "family.pending.text": "{name} xác nhận trên điện thoại của mình. Sẽ không có gì thay đổi cho đến khi họ xác nhận.",
+  "family.pending.cancel": "Hủy",
+  "family.pending.cancelled": "Đã hủy. Bạn không thuộc gia đình nào.",
+  "family.teen.title": "Tài khoản của bạn được {name} giám sát",
+  "family.teen.since": "Từ {date}",
+  "family.teen.setTitle": "Những gì {name} đã đặt",
+  "family.teen.messages": "Ai có thể nhắn tin cho bạn",
+  "family.teen.groups": "Ai có thể thêm bạn vào nhóm",
+  "family.teen.channels": "Kênh",
+  "family.teen.meet": "Kết nối với mọi người",
+  "family.teen.profile": "Ai thấy trạng thái, ảnh, giới thiệu và lần truy cập gần nhất của bạn",
+  "family.teen.quiet": "Giờ yên tĩnh",
+  "family.teen.media": "Phương tiện từ người không có trong danh bạ của bạn",
+  "family.teen.mediaValue": "Chờ bạn chạm vào",
+  "family.teen.lockedNote": "Những mục này giữ nguyên như {name} đã đặt trong lúc bạn được giám sát. Hãy hỏi họ nếu bạn muốn đổi một mục.",
+  "family.teen.messagesContacts": "Danh bạ của bạn",
+  "family.teen.messagesApprove": "Danh bạ của bạn và những người {name} đồng ý",
+  "family.teen.groupsContacts": "Danh bạ của bạn",
+  "family.teen.groupsApprove": "Chỉ khi {name} đồng ý",
+  "family.teen.groupsNobody": "Không ai. Liên kết mời vẫn dùng được.",
+  "family.teen.profileContacts": "Danh bạ của bạn",
+  "family.teen.profileNobody": "Không ai",
+  "family.teen.sees.title": "Những gì {name} nhìn thấy",
+  "family.teen.sees.groups": "Khi bạn tham gia hoặc rời một nhóm, và nhóm có bao nhiêu người",
+  "family.teen.sees.size": "Khi một nhóm bạn tham gia đạt 30, 100 hoặc 250 người",
+  "family.teen.sees.requests": "Khi bạn nhận được yêu cầu nhắn tin, nhưng không biết từ ai",
+  "family.teen.sees.approve": "Ai muốn nhắn tin cho bạn hoặc thêm bạn vào nhóm, để họ có thể đồng ý hoặc từ chối",
+  "family.teen.never.title": "Những gì {name} không bao giờ thấy",
+  "family.teen.never.messages": "Tin nhắn, ảnh, tin nhắn thoại, cuộc gọi hoặc cập nhật trạng thái của bạn",
+  "family.teen.never.who": "Bạn trò chuyện với ai",
+  "family.teen.never.groups": "Tên nhóm, hoặc ai ở trong nhóm",
+  "family.teen.never.note": "Parley cũng không đọc được tin nhắn của bạn. Mọi thông báo mà {name} nhận được cũng hiện cho bạn, trong cuộc trò chuyện của bạn với họ.",
+  "family.teen.askEnd": "Yêu cầu kết thúc giám sát",
+  "family.teen.askEndSub": "{name} sẽ được thông báo. Việc giám sát kết thúc sau 7 ngày, hoặc sớm hơn nếu họ đồng ý.",
+  "family.teen.askEndTitle": "Yêu cầu kết thúc giám sát?",
+  "family.teen.askEndBody": "{name} sẽ được thông báo. Việc giám sát kết thúc vào {date}, hoặc sớm hơn nếu họ đồng ý. Bạn có thể đổi ý cho đến lúc đó.",
+  "family.teen.askEndAction": "Yêu cầu kết thúc",
+  "family.teen.asked": "{name} đã được thông báo",
+  "family.teen.ending": "Giám sát kết thúc vào {date}",
+  "family.teen.endingSub": "Hoặc sớm hơn, nếu {name} đồng ý.",
+  "family.teen.keep": "Giữ giám sát",
+  "family.teen.kept": "Giám sát vẫn bật. {name} đã được thông báo.",
   "family.on": "On", // en
-  "family.off": "Off", // en
-  "family.quiet.span": "{from} to {to}", // en
-  "family.setBy": "Set by {name}", // en
-  "family.held": "{name} set this in Family. Ask them if you’d like it changed.", // en
-  "family.quietRow": "Quiet hours", // en
-  "family.quietRowSub": "{span}, set by {name}. Only {name}’s calls ring then.", // en
-  "family.parent.pick": "Whose account", // en
-  "family.parent.since": "Supervised since {date}", // en
-  "family.parent.reach": "Who can reach {name}", // en
-  "family.parent.messages": "Who can message {name}", // en
-  "family.parent.groups": "Who can add {name} to groups", // en
-  "family.parent.messagesContacts": "Contacts only", // en
-  "family.parent.messagesContactsSub": "People {name} doesn’t know can’t start a chat", // en
-  "family.parent.messagesApprove": "Contacts, and people you say yes to", // en
-  "family.parent.messagesApproveSub": "Someone new waits for your yes before {name} sees anything from them", // en
-  "family.parent.groupsContacts": "Contacts only", // en
-  "family.parent.groupsContactsSub": "Only people {name} knows can add them", // en
-  "family.parent.groupsApprove": "Ask me first", // en
-  "family.parent.groupsApproveSub": "Each time someone adds {name} to a group, you say yes or no", // en
-  "family.parent.groupsNobody": "Nobody", // en
-  "family.parent.groupsNobodySub": "{name} can still join with an invite link someone sends them", // en
-  "family.parent.use": "What {name} can use", // en
-  "family.parent.channels": "Channels", // en
-  "family.parent.channelsSub": "Following public channels", // en
-  "family.parent.meet": "Meet people", // en
-  "family.parent.meetSub": "Finding, and being found by, people they don’t know", // en
-  "family.parent.profile": "Who sees their status, photo, about and last seen", // en
-  "family.parent.profileContacts": "Contacts only", // en
-  "family.parent.profileContactsSub": "Anyone else sees only their name", // en
-  "family.parent.profileNobody": "Nobody", // en
-  "family.parent.profileNobodySub": "No one sees their status, photo, about or last seen", // en
-  "family.parent.profileGroup": "Profile", // en
-  "family.parent.quiet": "Quiet hours", // en
-  "family.parent.quietSub": "No alerts on {name}’s phone between these times. Your calls still ring.", // en
-  "family.parent.quietFrom": "From", // en
+  "family.off": "Tắt",
+  "family.quiet.span": "{from} đến {to}",
+  "family.setBy": "Do {name} đặt",
+  "family.held": "{name} đặt mục này trong Gia đình. Hãy hỏi họ nếu bạn muốn đổi.",
+  "family.quietRow": "Giờ yên tĩnh",
+  "family.quietRowSub": "{span}, do {name} đặt. Lúc đó chỉ cuộc gọi của {name} mới đổ chuông.",
+  "family.parent.pick": "Tài khoản của ai",
+  "family.parent.since": "Được giám sát từ {date}",
+  "family.parent.reach": "Ai có thể liên lạc với {name}",
+  "family.parent.messages": "Ai có thể nhắn tin cho {name}",
+  "family.parent.groups": "Ai có thể thêm {name} vào nhóm",
+  "family.parent.messagesContacts": "Chỉ danh bạ",
+  "family.parent.messagesContactsSub": "Người {name} không quen không thể bắt đầu trò chuyện",
+  "family.parent.messagesApprove": "Danh bạ, và những người bạn đồng ý",
+  "family.parent.messagesApproveSub": "Người mới phải chờ bạn đồng ý trước khi {name} thấy bất cứ điều gì từ họ",
+  "family.parent.groupsContacts": "Chỉ danh bạ",
+  "family.parent.groupsContactsSub": "Chỉ người {name} quen mới có thể thêm",
+  "family.parent.groupsApprove": "Hỏi tôi trước",
+  "family.parent.groupsApproveSub": "Mỗi lần có người thêm {name} vào nhóm, bạn đồng ý hoặc từ chối",
+  "family.parent.groupsNobody": "Không ai",
+  "family.parent.groupsNobodySub": "{name} vẫn có thể tham gia bằng liên kết mời mà ai đó gửi",
+  "family.parent.use": "Những gì {name} có thể dùng",
+  "family.parent.channels": "Kênh",
+  "family.parent.channelsSub": "Theo dõi các kênh công khai",
+  "family.parent.meet": "Kết nối với mọi người",
+  "family.parent.meetSub": "Tìm và được tìm thấy bởi những người họ không quen",
+  "family.parent.profile": "Ai thấy trạng thái, ảnh, giới thiệu và lần truy cập gần nhất của họ",
+  "family.parent.profileContacts": "Chỉ danh bạ",
+  "family.parent.profileContactsSub": "Những người khác chỉ thấy tên của họ",
+  "family.parent.profileNobody": "Không ai",
+  "family.parent.profileNobodySub": "Không ai thấy trạng thái, ảnh, giới thiệu hoặc lần truy cập gần nhất của họ",
+  "family.parent.profileGroup": "Hồ sơ",
+  "family.parent.quiet": "Giờ yên tĩnh",
+  "family.parent.quietSub": "Không có thông báo trên điện thoại của {name} trong khoảng thời gian này. Cuộc gọi của bạn vẫn đổ chuông.",
+  "family.parent.quietFrom": "Từ",
   "family.parent.quietTo": "To", // en
-  "family.parent.quietNote": "On {name}’s own clock, wherever they are.", // en
-  "family.parent.media": "Media from people they don’t know", // en
-  "family.parent.mediaSub": "Photos, videos and files from people who aren’t {name}’s contacts wait for a tap. Always on.", // en
-  "family.parent.waiting": "Waiting for you", // en
-  "family.parent.askMessage": "Wants to message {name}", // en
-  "family.parent.askGroup_one": "Wants to add {name} to a group of {count} person", // en
-  "family.parent.askGroup_other": "Wants to add {name} to a group of {count} people", // en
-  "family.parent.askNote": "You see who is asking, so you can decide. You never see what they wrote.", // en
-  "family.parent.allow": "Say yes", // en
-  "family.parent.decline": "Say no", // en
-  "family.parent.allowLabel": "Say yes to {name}", // en
-  "family.parent.declineLabel": "Say no to {name}", // en
-  "family.parent.allowedMessage": "Done. {name} sees it in their message requests.", // en
-  "family.parent.allowedGroup": "Done. {name} is in the group now.", // en
-  "family.parent.declined": "Done. {name} won’t see it.", // en
-  "family.parent.endAsked": "{name} asked to end supervision", // en
-  "family.parent.endAskedSub": "It ends on {date}. You can agree and end it now.", // en
-  "family.parent.agree": "End it now", // en
-  "family.parent.end": "Stop supervising", // en
-  "family.parent.endTitle": "Stop supervising {name}?", // en
-  "family.parent.endBody": "Their settings stay as they are now, and become theirs to change. You’ll both be told.", // en
-  "family.parent.endAction": "Stop supervising", // en
-  "family.parent.ended": "You no longer supervise {name}’s account", // en
-  "family.parent.another": "Supervise another account", // en
-  "family.parent.anotherSub": "Each teen has their own settings", // en
-  "family.channelsOff.title": "Channels are off", // en
-  "family.channelsOff.text": "{name} turned off channels for your account in Family. You can ask them about it.", // en
-  "family.meetOff.title": "Meet people is off", // en
-  "family.meetOff.text": "{name} turned off Meet people for your account, so people you don’t know can’t find you here.", // en
-  "chats.voiceTranscriptsNoteLocal": "Your voice messages are written down on this device. The recording doesn’t leave it.", // en
-  "chats.voiceTranscriptsNoteSoon": "This browser can write {language} down on this device once it has downloaded it, which starts with your next voice message. Until then, its speech service hears each recording: Chrome sends it to Google, and Edge to Microsoft.", // en
-  "chats.voiceTranscriptsNoteService": "To write a voice message down, this browser’s speech service hears the recording: Chrome sends it to Google, and Edge to Microsoft.", // en
-  "chats.voiceTranscriptsNoteNone": "This browser can’t write voice messages down, so they’re sent without words.", // en
-  "section.business": "Business tools", // en
-  "home.businessSub": "Profile, hours, catalogue, labels", // en
-  "home.businessOn": "On · {category}", // en
-  "business.introTitle": "Parley for business", // en
-  "business.introBody": "Everything a small shop needs, free: a business profile, opening hours, greeting and away notes, quick replies, labels and a catalogue. No fees per message, no ads, and your chats stay end-to-end encrypted.", // en
-  "business.account": "Business account", // en
-  "business.accountOn": "Customers see your business profile and the Business mark", // en
-  "business.accountOff": "Turn on to use the tools below", // en
-  "business.turnedOn": "Business tools are on", // en
-  "business.turnedOff": "Business tools are off. Your profile is kept for when you turn them back on.", // en
-  "business.cantLoad": "Business tools didn’t load. Check your connection and try again.", // en
-  "business.profileTitle": "Business profile", // en
-  "business.profileNote": "Your business profile is public: anyone on Parley who can see you can read it, as they can your name and photo.", // en
-  "business.category": "Category", // en
-  "business.description": "Description", // en
-  "business.descriptionHint": "What you sell or do, in a line or two", // en
-  "business.address": "Address", // en
-  "business.addressHint": "Where customers can find you", // en
-  "business.website": "Website", // en
+  "family.parent.quietNote": "Theo đồng hồ của riêng {name}, dù họ ở đâu.",
+  "family.parent.media": "Phương tiện từ người họ không quen",
+  "family.parent.mediaSub": "Ảnh, video và tệp từ những người không có trong danh bạ của {name} sẽ chờ một lần chạm. Luôn bật.",
+  "family.parent.waiting": "Đang chờ bạn",
+  "family.parent.askMessage": "Muốn nhắn tin cho {name}",
+  "family.parent.askGroup_one": "Muốn thêm {name} vào nhóm có {count} người",
+  "family.parent.askGroup_other": "Muốn thêm {name} vào nhóm có {count} người",
+  "family.parent.askNote": "Bạn thấy ai đang yêu cầu để có thể quyết định. Bạn không bao giờ thấy nội dung họ viết.",
+  "family.parent.allow": "Đồng ý",
+  "family.parent.decline": "Từ chối",
+  "family.parent.allowLabel": "Đồng ý với {name}",
+  "family.parent.declineLabel": "Từ chối {name}",
+  "family.parent.allowedMessage": "Xong. {name} sẽ thấy tin này trong mục yêu cầu nhắn tin của mình.",
+  "family.parent.allowedGroup": "Xong. {name} đã ở trong nhóm.",
+  "family.parent.declined": "Xong. {name} sẽ không thấy nó.",
+  "family.parent.endAsked": "{name} đã yêu cầu kết thúc giám sát",
+  "family.parent.endAskedSub": "Việc này kết thúc vào {date}. Bạn có thể đồng ý và kết thúc ngay bây giờ.",
+  "family.parent.agree": "Kết thúc ngay",
+  "family.parent.end": "Ngừng giám sát",
+  "family.parent.endTitle": "Ngừng giám sát {name}?",
+  "family.parent.endBody": "Cài đặt của họ giữ nguyên như hiện tại và họ có quyền tự thay đổi. Cả hai sẽ được thông báo.",
+  "family.parent.endAction": "Ngừng giám sát",
+  "family.parent.ended": "Bạn không còn giám sát tài khoản của {name}",
+  "family.parent.another": "Giám sát tài khoản khác",
+  "family.parent.anotherSub": "Mỗi thiếu niên có cài đặt riêng",
+  "family.channelsOff.title": "Kênh đang tắt",
+  "family.channelsOff.text": "{name} đã tắt kênh cho tài khoản của bạn trong Gia đình. Bạn có thể hỏi họ về việc này.",
+  "family.meetOff.title": "Kết nối với mọi người đang tắt",
+  "family.meetOff.text": "{name} đã tắt Kết nối với mọi người cho tài khoản của bạn, nên người bạn không quen không thể tìm thấy bạn ở đây.",
+  "section.business": "Công cụ doanh nghiệp",
+  "home.businessSub": "Hồ sơ, giờ mở cửa, danh mục sản phẩm, nhãn",
+  "home.businessOn": "Bật · {category}",
+  "business.introTitle": "Parley dành cho doanh nghiệp",
+  "business.introBody": "Mọi thứ một cửa hàng nhỏ cần, miễn phí: hồ sơ doanh nghiệp, giờ mở cửa, lời chào và tin nhắn vắng mặt, trả lời nhanh, nhãn và danh mục sản phẩm. Không tính phí theo tin nhắn, không quảng cáo, và các cuộc trò chuyện của bạn vẫn được mã hóa đầu cuối.",
+  "business.account": "Tài khoản doanh nghiệp",
+  "business.accountOn": "Khách hàng thấy hồ sơ doanh nghiệp và dấu Doanh nghiệp của bạn",
+  "business.accountOff": "Bật để dùng các công cụ bên dưới",
+  "business.turnedOn": "Đã bật Công cụ doanh nghiệp",
+  "business.turnedOff": "Công cụ doanh nghiệp đã tắt. Hồ sơ của bạn được giữ lại để dùng khi bạn bật lại.",
+  "business.cantLoad": "Không tải được Công cụ doanh nghiệp. Hãy kiểm tra kết nối và thử lại.",
+  "business.profileTitle": "Hồ sơ doanh nghiệp",
+  "business.profileNote": "Hồ sơ doanh nghiệp của bạn là công khai: bất kỳ ai trên Parley nhìn thấy bạn đều đọc được, giống như tên và ảnh của bạn.",
+  "business.category": "Ngành nghề",
+  "business.description": "Mô tả",
+  "business.descriptionHint": "Bạn bán gì hoặc làm gì, trong một hai dòng",
+  "business.address": "Địa chỉ",
+  "business.addressHint": "Nơi khách hàng có thể tìm thấy bạn",
+  "business.website": "Trang web",
   "business.websiteHint": "shop.example.com", // en
   "business.email": "Email", // en
   "business.emailHint": "orders@example.com", // en
-  "business.notSet": "Not set", // en
-  "business.saved": "Saved", // en
-  "business.hoursTitle": "Opening hours", // en
-  "business.hoursRow": "Hours", // en
-  "business.hoursNone": "Not set, so customers never see you as closed", // en
+  "business.notSet": "Chưa đặt",
+  "business.saved": "Đã lưu",
+  "business.hoursTitle": "Giờ mở cửa",
+  "business.hoursRow": "Giờ",
+  "business.hoursNone": "Chưa đặt, nên khách hàng không bao giờ thấy bạn đóng cửa",
   "business.hoursSummary": "{state} · {when}", // en
-  "business.hoursSetHint": "While you’re closed, your away note shows by itself.", // en
-  "business.hoursZone": "Time zone", // en
-  "business.hoursZoneHint": "Your hours are kept in this time zone, so customers anywhere see when you’re open.", // en
-  "business.hoursOpen": "Opens", // en
-  "business.hoursClose": "Closes", // en
-  "business.hoursOpenOn": "Opens on {day}", // en
-  "business.hoursCloseOn": "Closes on {day}", // en
-  "business.hoursAllDay": "Open 24 hours", // en
-  "business.hoursClosed": "Closed", // en
-  "business.hoursDay": "Open on {day}", // en
-  "business.hoursPastMidnight": "Closes after midnight", // en
-  "business.hoursSaved": "Opening hours saved", // en
-  "business.hoursCleared": "Opening hours removed", // en
-  "business.hoursRemove": "Remove opening hours", // en
-  "business.hoursNoneOpen": "Open at least one day, or remove your opening hours.", // en
-  "business.notesTitle": "Messages to customers", // en
-  "business.notesNote": "These show in your customers’ own app. Nothing is sent as a message, so your chats stay end-to-end encrypted.", // en
-  "business.greeting": "Greeting", // en
-  "business.greetingSub": "Shows at the top of a new chat with you", // en
-  "business.greetingPlaceholder": "Hi! Thanks for getting in touch. How can we help?", // en
-  "business.away": "Away note", // en
-  "business.awaySub": "Shows above the message box while you’re closed", // en
-  "business.awayPlaceholder": "We’re closed right now. We’ll reply as soon as we open.", // en
-  "business.awayNow": "Away now", // en
-  "business.awayNowSub": "Show your away note now, whatever your hours say", // en
-  "business.awayNowNeedsNote": "Write an away note first, then turn on Away now.", // en
-  "business.toolsTitle": "Tools", // en
-  "business.quickReplies": "Quick replies", // en
-  "business.quickRepliesSub": "Type / in a chat to use one", // en
-  "business.labels": "Labels", // en
-  "business.labelsSub": "Sort your chats: New customer, Paid…", // en
-  "business.catalogue": "Catalogue", // en
-  "business.catalogueSub": "Show what you sell, and send it into any chat", // en
-  "business.preview": "See your profile as customers do", // en
-  "business.previewTitle": "Your business profile", // en
-  "business.free": "Free for every business. No fees per message, no paid badges, no ads.", // en
-  "business.category.shop": "Shop", // en
-  "business.category.food": "Food and drink", // en
-  "business.category.grocery": "Grocery", // en
-  "business.category.clothing": "Clothing and shoes", // en
-  "business.category.beauty": "Beauty, salon and spa", // en
-  "business.category.health": "Health and medical", // en
-  "business.category.education": "Education and tuition", // en
-  "business.category.professional": "Professional services", // en
-  "business.category.home": "Home services and repairs", // en
-  "business.category.auto": "Cars and bikes", // en
-  "business.category.travel": "Travel and hotels", // en
-  "business.category.events": "Events and photography", // en
-  "business.category.tech": "Phones, computers and electronics", // en
-  "business.category.other": "Other business", // en
-  "business.quick.title": "Quick replies", // en
-  "business.quick.empty": "No quick replies yet. Save the answers you give most, then type / in any chat to send one.", // en
-  "business.quick.add": "New quick reply", // en
-  "business.quick.edit": "Edit quick reply", // en
-  "business.quick.shortcut": "Shortcut", // en
-  "business.quick.shortcutHint": "Letters and numbers, no spaces", // en
-  "business.quick.text": "Reply", // en
-  "business.quick.delete": "Delete quick reply", // en
-  "business.quick.taken": "Another quick reply already has this shortcut.", // en
-  "business.quick.limit": "You can save up to {max} quick replies.", // en
-  "business.quick.defaultThanks": "Thank you for your order! We’ll let you know as soon as it’s ready.", // en
-  "business.quick.defaultShortcut": "thanks", // en
-  "business.quick.saved": "Quick reply saved", // en
-  "business.quick.deleted": "Quick reply deleted", // en
-  "business.labels.title": "Labels", // en
-  "business.labels.hint": "Put labels on chats from a chat’s menu or its info, then filter by them in Chats.", // en
-  "business.labels.add": "New label", // en
-  "business.labels.edit": "Edit label", // en
-  "business.labels.name": "Label name", // en
-  "business.labels.color": "Colour", // en
-  "business.labels.colorName": "Colour {n}", // en
-  "business.labels.delete": "Delete label", // en
-  "business.labels.deleteTitle": "Delete this label?", // en
-  "business.labels.deleteBody": "It comes off every chat it’s on. The chats stay as they are.", // en
-  "business.labels.chats_one": "{count} chat", // en
-  "business.labels.chats_other": "{count} chats", // en
-  "business.labels.limit": "You can have up to {max} labels.", // en
-  "business.labels.empty": "No labels yet.", // en
-  "business.labels.default.newCustomer": "New customer", // en
-  "business.labels.default.newOrder": "New order", // en
-  "business.labels.default.pendingPayment": "Pending payment", // en
-  "business.labels.default.paid": "Paid", // en
-  "business.labels.default.orderComplete": "Order complete", // en
-  "business.items.title": "Catalogue", // en
-  "business.items.empty": "Add what you sell: a photo, a name and a price. Customers see it on your profile, and you can send any item into a chat.", // en
-  "business.items.add": "Add item", // en
-  "business.items.edit": "Edit item", // en
-  "business.items.count": "{count} of {max}", // en
-  "business.items.photos": "Photos", // en
-  "business.items.addPhoto": "Add photo", // en
-  "business.items.removePhoto": "Remove photo", // en
-  "business.items.photosHint": "Up to {max} photos. The first one shows in your catalogue.", // en
-  "business.items.name": "Name", // en
-  "business.items.price": "Price", // en
-  "business.items.priceHint": "Leave empty to show no price", // en
-  "business.items.currency": "Currency", // en
-  "business.items.description": "Description", // en
-  "business.items.link": "Link", // en
-  "business.items.linkHint": "A web page for this item, if it has one", // en
-  "business.items.delete": "Remove from catalogue", // en
-  "business.items.deleteTitle": "Remove this item?", // en
-  "business.items.deleteBody": "It goes from your catalogue. Cards you’ve already sent stay in their chats.", // en
-  "business.items.saved": "Item saved", // en
-  "business.items.removed": "Item removed", // en
-  "business.items.uploading": "Adding photo…", // en
-  "business.items.full": "Your catalogue is full ({max} items). Remove one to add another.", // en
-  "business.items.photoFailed": "That photo couldn’t be added. Try another one.", // en
-  "autoDownload.roaming": "When roaming", // en
-  "autoDownload.roamingNote": "What’s ticked downloads by itself while your phone is roaming. Anything else waits for a tap.", // en
-  "autoDownload.roamingUnknown": "What’s ticked downloads by itself while your phone is roaming. This device can’t tell when it’s roaming, so on mobile data it follows the mobile data list. The Android app can tell.", // en
-  "autoDownload.strangers": "From people who aren’t your contacts", // en
-  "autoDownload.strangersOn": "Only when you tap", // en
-  "autoDownload.strangersOff": "As the lists above say", // en
-  "autoDownload.strangersSwitch": "Only when you tap, from people who aren’t your contacts", // en
-  "cleanup.title": "Remove old media from this device", // en
-  "cleanup.off": "Off", // en
-  "cleanup.30d": "After 30 days", // en
-  "cleanup.90d": "After 90 days", // en
-  "cleanup.1y": "After 1 year", // en
-  "cleanup.offSub": "Media stays on this device until you delete it", // en
-  "cleanup.30dSub": "For a phone that’s short on space", // en
-  "cleanup.90dSub": "Keeps about the last three months", // en
-  "cleanup.1ySub": "Keeps about the last year", // en
-  "cleanup.note": "Media this device has kept for longer goes, when Parley opens and once a day. Starred messages, your saved files and chat theme photos keep theirs. Only the copy on this device goes: the message stays, and its media downloads again when you open it.", // en
-  "cleanup.pending": "Runs when Parley opens, and once a day after that.", // en
-  "cleanup.last_one": "Last run {when}: removed {count} file, freeing {size}.", // en
-  "cleanup.last_other": "Last run {when}: removed {count} files, freeing {size}.", // en
-  "cleanup.lastNone": "Last run {when}: nothing was old enough to remove.", // en
-  "cleanup.done_one": "Removed {count} old file from this device, freeing {size}", // en
-  "cleanup.done_other": "Removed {count} old files from this device, freeing {size}", // en
-  "cleanup.doneNone": "Nothing on this device is old enough to remove yet", // en
-  "manage.legendPhotos": "Photos", // en
-  "manage.legendVideos": "Videos", // en
-  "manage.legendAudio": "Audio", // en
-  "manage.legendDocuments": "Documents", // en
-  "manage.legendOtherMedia": "Other media", // en
-  "manage.kindValue": "{kind} {size}", // en
-  "manage.barKinds": "Storage this browser gives Parley. Media: {kinds}. Other data: {other}. Free: {free}.", // en
-  "manage.biggest": "Biggest files", // en
-  "manage.biggestSub": "Everything on this device, largest first, with its chat and date", // en
-  "manage.rowLabel": "{name}, {place}, {date}, {size}", // en
-  "manage.showMore_one": "Show {count} more", // en
-  "manage.showMore_other": "Show {count} more", // en
-  "manage.dupes": "Duplicates", // en
-  "manage.dupesChecking": "Looking for copies…", // en
-  "manage.dupesCheckingCount_one": "Comparing {count} file…", // en
-  "manage.dupesCheckingCount_other": "Comparing {count} files…", // en
-  "manage.dupesNone": "None found", // en
-  "manage.dupesFound_one": "{count} extra copy · {size} to free", // en
-  "manage.dupesFound_other": "{count} extra copies · {size} to free", // en
-  "manage.dupesFree": "{size} to free", // en
-  "manage.dupesSub_one": "{count} extra copy of a file kept here", // en
-  "manage.dupesSub_other": "{count} extra copies of files kept here", // en
-  "manage.dupesAll": "Keep one of each", // en
-  "manage.dupesAllBody": "One copy of each file stays on this device. The others leave it: their messages stay, and download again when you open them.", // en
-  "manage.copies_one": "{count} copy · {size}", // en
-  "manage.copies_other": "{count} copies · {size} each", // en
-  "manage.frees": "Frees {size}", // en
-  "manage.keep": "Keep", // en
-  "manage.keepWhich": "Which copy to keep", // en
-  "manage.keepThis": "Keep this copy: {name}, {place}, {date}", // en
-  "manage.keepOne": "Keep one, delete the rest", // en
-  "manage.dupesEmptyTitle": "No duplicates on this device", // en
-  "manage.dupesEmptyText": "When the same file is kept here twice, sent in two chats or sent again, it shows here.", // en
-  "manage.dupesNote": "Copies are found by what’s in them, not their names, and only among files that are wholly on this device. The copies you delete stay in their chats and download again when you open them.", // en
-  "strict.lineMedia": "Media from strangers waits until you tap it", // en
+  "business.hoursSetHint": "Khi bạn đóng cửa, tin nhắn vắng mặt sẽ tự hiện ra.",
+  "business.hoursZone": "Múi giờ",
+  "business.hoursZoneHint": "Giờ mở cửa của bạn được lưu theo múi giờ này, nên khách hàng ở bất cứ đâu đều thấy khi nào bạn mở cửa.",
+  "business.hoursOpen": "Mở cửa",
+  "business.hoursClose": "Đóng cửa",
+  "business.hoursOpenOn": "Mở cửa vào {day}",
+  "business.hoursCloseOn": "Đóng cửa vào {day}",
+  "business.hoursAllDay": "Mở cửa 24 giờ",
+  "business.hoursClosed": "Đóng cửa",
+  "business.hoursDay": "Mở cửa vào {day}",
+  "business.hoursPastMidnight": "Đóng cửa sau nửa đêm",
+  "business.hoursSaved": "Đã lưu giờ mở cửa",
+  "business.hoursCleared": "Đã xóa giờ mở cửa",
+  "business.hoursRemove": "Xóa giờ mở cửa",
+  "business.hoursNoneOpen": "Hãy mở cửa ít nhất một ngày, hoặc xóa giờ mở cửa của bạn.",
+  "business.notesTitle": "Tin nhắn cho khách hàng",
+  "business.notesNote": "Những nội dung này hiện trong ứng dụng của khách hàng. Không có gì được gửi đi dưới dạng tin nhắn, nên các cuộc trò chuyện của bạn vẫn được mã hóa đầu cuối.",
+  "business.greeting": "Lời chào",
+  "business.greetingSub": "Hiện ở đầu cuộc trò chuyện mới với bạn",
+  "business.greetingPlaceholder": "Xin chào! Cảm ơn bạn đã liên hệ. Chúng tôi có thể giúp gì cho bạn?",
+  "business.away": "Tin nhắn vắng mặt",
+  "business.awaySub": "Hiện phía trên ô nhập tin nhắn khi bạn đóng cửa",
+  "business.awayPlaceholder": "Hiện chúng tôi đang đóng cửa. Chúng tôi sẽ trả lời ngay khi mở cửa.",
+  "business.awayNow": "Đang vắng mặt",
+  "business.awayNowSub": "Hiện tin nhắn vắng mặt ngay, bất kể giờ mở cửa của bạn",
+  "business.awayNowNeedsNote": "Hãy viết tin nhắn vắng mặt trước, rồi bật Đang vắng mặt.",
+  "business.toolsTitle": "Công cụ",
+  "business.quickReplies": "Trả lời nhanh",
+  "business.quickRepliesSub": "Gõ / trong cuộc trò chuyện để dùng",
+  "business.labels": "Nhãn",
+  "business.labelsSub": "Sắp xếp các cuộc trò chuyện: Khách hàng mới, Đã thanh toán…",
+  "business.catalogue": "Danh mục sản phẩm",
+  "business.catalogueSub": "Giới thiệu những gì bạn bán và gửi vào bất kỳ cuộc trò chuyện nào",
+  "business.preview": "Xem hồ sơ của bạn như khách hàng thấy",
+  "business.previewTitle": "Hồ sơ doanh nghiệp của bạn",
+  "business.free": "Miễn phí cho mọi doanh nghiệp. Không tính phí theo tin nhắn, không huy hiệu trả phí, không quảng cáo.",
+  "business.category.shop": "Cửa hàng",
+  "business.category.food": "Đồ ăn và thức uống",
+  "business.category.grocery": "Tạp hóa",
+  "business.category.clothing": "Quần áo và giày dép",
+  "business.category.beauty": "Làm đẹp, salon và spa",
+  "business.category.health": "Sức khỏe và y tế",
+  "business.category.education": "Giáo dục và dạy kèm",
+  "business.category.professional": "Dịch vụ chuyên nghiệp",
+  "business.category.home": "Dịch vụ gia đình và sửa chữa",
+  "business.category.auto": "Ô tô và xe máy",
+  "business.category.travel": "Du lịch và khách sạn",
+  "business.category.events": "Sự kiện và nhiếp ảnh",
+  "business.category.tech": "Điện thoại, máy tính và đồ điện tử",
+  "business.category.other": "Doanh nghiệp khác",
+  "business.quick.title": "Trả lời nhanh",
+  "business.quick.empty": "Chưa có trả lời nhanh nào. Hãy lưu những câu bạn trả lời nhiều nhất, rồi gõ / trong bất kỳ cuộc trò chuyện nào để gửi.",
+  "business.quick.add": "Trả lời nhanh mới",
+  "business.quick.edit": "Sửa trả lời nhanh",
+  "business.quick.shortcut": "Lối tắt",
+  "business.quick.shortcutHint": "Chữ cái và số, không có khoảng trắng",
+  "business.quick.text": "Câu trả lời",
+  "business.quick.delete": "Xóa trả lời nhanh",
+  "business.quick.taken": "Một trả lời nhanh khác đã dùng lối tắt này.",
+  "business.quick.limit": "Bạn có thể lưu tối đa {max} trả lời nhanh.",
+  "business.quick.defaultThanks": "Cảm ơn bạn đã đặt hàng! Chúng tôi sẽ báo ngay khi đơn hàng sẵn sàng.",
+  "business.quick.defaultShortcut": "camon",
+  "business.quick.saved": "Đã lưu trả lời nhanh",
+  "business.quick.deleted": "Đã xóa trả lời nhanh",
+  "business.labels.title": "Nhãn",
+  "business.labels.hint": "Gắn nhãn cho trò chuyện từ menu hoặc thông tin của cuộc trò chuyện, rồi lọc theo nhãn trong mục Trò chuyện.",
+  "business.labels.add": "Nhãn mới",
+  "business.labels.edit": "Sửa nhãn",
+  "business.labels.name": "Tên nhãn",
+  "business.labels.color": "Màu",
+  "business.labels.colorName": "Màu {n}",
+  "business.labels.delete": "Xóa nhãn",
+  "business.labels.deleteTitle": "Xóa nhãn này?",
+  "business.labels.deleteBody": "Nhãn sẽ được gỡ khỏi mọi cuộc trò chuyện đang có nhãn. Các cuộc trò chuyện vẫn giữ nguyên.",
+  "business.labels.chats_one": "{count} cuộc trò chuyện",
+  "business.labels.chats_other": "{count} cuộc trò chuyện",
+  "business.labels.limit": "Bạn có thể có tối đa {max} nhãn.",
+  "business.labels.empty": "Chưa có nhãn nào.",
+  "business.labels.default.newCustomer": "Khách hàng mới",
+  "business.labels.default.newOrder": "Đơn hàng mới",
+  "business.labels.default.pendingPayment": "Chờ thanh toán",
+  "business.labels.default.paid": "Đã thanh toán",
+  "business.labels.default.orderComplete": "Đơn hàng hoàn tất",
+  "business.items.title": "Danh mục sản phẩm",
+  "business.items.empty": "Thêm những gì bạn bán: ảnh, tên và giá. Khách hàng thấy chúng trên hồ sơ của bạn, và bạn có thể gửi bất kỳ mặt hàng nào vào cuộc trò chuyện.",
+  "business.items.add": "Thêm mặt hàng",
+  "business.items.edit": "Sửa mặt hàng",
+  "business.items.count": "{count}/{max}",
+  "business.items.photos": "Ảnh",
+  "business.items.addPhoto": "Thêm ảnh",
+  "business.items.removePhoto": "Xóa ảnh",
+  "business.items.photosHint": "Tối đa {max} ảnh. Ảnh đầu tiên hiện trong danh mục sản phẩm của bạn.",
+  "business.items.name": "Tên",
+  "business.items.price": "Giá",
+  "business.items.priceHint": "Để trống nếu không muốn hiện giá",
+  "business.items.currency": "Tiền tệ",
+  "business.items.description": "Mô tả",
+  "business.items.link": "Liên kết",
+  "business.items.linkHint": "Trang web của mặt hàng này, nếu có",
+  "business.items.delete": "Xóa khỏi danh mục sản phẩm",
+  "business.items.deleteTitle": "Xóa mặt hàng này?",
+  "business.items.deleteBody": "Mặt hàng sẽ bị xóa khỏi danh mục sản phẩm. Các thẻ bạn đã gửi vẫn còn trong cuộc trò chuyện.",
+  "business.items.saved": "Đã lưu mặt hàng",
+  "business.items.removed": "Đã xóa mặt hàng",
+  "business.items.uploading": "Đang thêm ảnh…",
+  "business.items.full": "Danh mục sản phẩm của bạn đã đầy ({max} mặt hàng). Hãy xóa một mặt hàng để thêm mặt hàng khác.",
+  "business.items.photoFailed": "Không thêm được ảnh đó. Hãy thử ảnh khác.",
 };

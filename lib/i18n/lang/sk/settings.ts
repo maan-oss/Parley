@@ -425,6 +425,10 @@ export const sk: Translation<typeof en> = {
   "chats.voiceTranscriptsOn": "Hlasové správy dostanú písomnú verziu, odoslanú spolu s nimi.",
   "chats.voiceTranscriptsOff": "Hlasové správy sa odosielajú bez písomnej verzie.",
   "chats.voiceTranscriptsNote": "Chrome a Edge posielajú zvuk svojej službe na rozpoznávanie reči. Ostatné prehliadače žiadny text neposielajú.",
+  "chats.voiceTranscriptsNoteLocal": "Vaše hlasové správy sa prepisujú v tomto zariadení. Nahrávka ho neopúšťa.",
+  "chats.voiceTranscriptsNoteSoon": "Tento prehliadač vie prepísať jazyk {language} v tomto zariadení, hneď ako si ho stiahne, čo sa začne vašou ďalšou hlasovou správou. Dovtedy každú nahrávku počuje jeho služba rozpoznávania reči: Chrome ju posiela Googlu a Edge Microsoftu.",
+  "chats.voiceTranscriptsNoteService": "Aby sa hlasová správa prepísala, počuje nahrávku služba rozpoznávania reči tohto prehliadača: Chrome ju posiela Googlu a Edge Microsoftu.",
+  "chats.voiceTranscriptsNoteNone": "Tento prehliadač nevie prepisovať hlasové správy, takže sa odosielajú bez textu.",
   "chats.linkPreviewsNote": "Server Parley načíta každý odkaz raz, aby z neho vytvoril kartu.",
   "chats.history": "História",
   "chats.clearAll": "Vymazať všetky konverzácie",
@@ -654,6 +658,34 @@ export const sk: Translation<typeof en> = {
   "autoDownload.documentsSub": "Uchovávajú sa v tomto zariadení, takže sa otvoria hneď",
   "autoDownload.note": "Vaše vlastné médiá sa zobrazia vždy. Počítače sa vždy počítajú ako Wi-Fi.",
   "autoDownload.sheetNote": "Čo je zaškrtnuté, sa v tejto sieti stiahne samo. Všetko ostatné čaká na ťuknutie.",
+  "autoDownload.roaming": "V roamingu",
+  "autoDownload.roamingNote": "Zaškrtnuté položky sa sťahujú samy, keď je váš telefón v roamingu. Všetko ostatné čaká na klepnutie.",
+  "autoDownload.roamingUnknown": "Zaškrtnuté položky sa sťahujú samy, keď je váš telefón v roamingu. Toto zariadenie nepozná, kedy je v roamingu, takže v mobilných dátach sa riadi zoznamom pre mobilné dáta. Aplikácia pre Android to pozná.",
+  "autoDownload.strangers": "Od ľudí, ktorí nie sú vašimi kontaktmi",
+  "autoDownload.strangersOn": "Iba po klepnutí",
+  "autoDownload.strangersOff": "Podľa zoznamov vyššie",
+  "autoDownload.strangersSwitch": "Iba po klepnutí, od ľudí, ktorí nie sú vašimi kontaktmi",
+  "cleanup.title": "Odstraňovať staré médiá z tohto zariadenia",
+  "cleanup.off": "Vypnuté",
+  "cleanup.30d": "Po 30 dňoch",
+  "cleanup.90d": "Po 90 dňoch",
+  "cleanup.1y": "Po 1 roku",
+  "cleanup.offSub": "Médiá zostávajú v tomto zariadení, kým ich nezmažete",
+  "cleanup.30dSub": "Pre telefón s malým miestom",
+  "cleanup.90dSub": "Ponechá približne posledné tri mesiace",
+  "cleanup.1ySub": "Ponechá približne posledný rok",
+  "cleanup.note": "Médiá, ktoré toto zariadenie drží dlhšie, sa odstránia pri otvorení Parley a raz denne. Správy s hviezdičkou, vaše uložené súbory a fotky tém chatov zostanú. Odstráni sa iba kópia v tomto zariadení: správa zostane a jej médiá sa po otvorení stiahnu znova.",
+  "cleanup.pending": "Spustí sa pri otvorení Parley a potom raz denne.",
+  "cleanup.last_one": "Posledné spustenie {when}: odstránený {count} súbor, uvoľnených {size}.",
+  "cleanup.last_other": "Posledné spustenie {when}: odstránených {count} súborov, uvoľnených {size}.",
+  "cleanup.last_few": "Posledné spustenie {when}: odstránené {count} súbory, uvoľnených {size}.",
+  "cleanup.last_many": "Posledné spustenie {when}: odstránených {count} súboru, uvoľnených {size}.",
+  "cleanup.lastNone": "Posledné spustenie {when}: nič nebolo dosť staré na odstránenie.",
+  "cleanup.done_one": "Odstránený {count} starý súbor z tohto zariadenia, uvoľnených {size}",
+  "cleanup.done_other": "Odstránených {count} starých súborov z tohto zariadenia, uvoľnených {size}",
+  "cleanup.done_few": "Odstránené {count} staré súbory z tohto zariadenia, uvoľnených {size}",
+  "cleanup.done_many": "Odstránených {count} starého súboru z tohto zariadenia, uvoľnených {size}",
+  "cleanup.doneNone": "V tomto zariadení zatiaľ nič nie je dosť staré na odstránenie",
   "quality.title": "Kvalita nahrávaných médií",
   "quality.row": "Fotografie a videá",
   "quality.standard": "Štandardná kvalita",
@@ -706,6 +738,50 @@ export const sk: Translation<typeof en> = {
   "manage.chatEmpty": "Z tejto konverzácie nie je v tomto zariadení nič",
   "manage.back": "Späť na Správu úložiska",
   "manage.file": "Súbor",
+  "manage.legendPhotos": "Fotky",
+  "manage.legendVideos": "Videá",
+  "manage.legendAudio": "Zvuk",
+  "manage.legendDocuments": "Dokumenty",
+  "manage.legendOtherMedia": "Ostatné médiá",
+  "manage.kindValue": "{kind} {size}", // en
+  "manage.barKinds": "Úložisko, ktoré tento prehliadač poskytuje Parley. Médiá: {kinds}. Ostatné dáta: {other}. Voľné: {free}.",
+  "manage.biggest": "Najväčšie súbory",
+  "manage.biggestSub": "Všetko v tomto zariadení od najväčších, s chatom a dátumom",
+  "manage.rowLabel": "{name}, {place}, {date}, {size}", // en
+  "manage.showMore_one": "Zobraziť ďalších: {count}",
+  "manage.showMore_other": "Zobraziť ďalších: {count}",
+  "manage.showMore_few": "Zobraziť ďalších: {count}",
+  "manage.showMore_many": "Zobraziť ďalších: {count}",
+  "manage.dupes": "Duplicity",
+  "manage.dupesChecking": "Hľadajú sa kópie…",
+  "manage.dupesCheckingCount_one": "Porovnávanie súborov: {count}…",
+  "manage.dupesCheckingCount_other": "Porovnávanie súborov: {count}…",
+  "manage.dupesCheckingCount_few": "Porovnávanie súborov: {count}…",
+  "manage.dupesCheckingCount_many": "Porovnávanie súborov: {count}…",
+  "manage.dupesNone": "Nič sa nenašlo",
+  "manage.dupesFound_one": "{count} kópia navyše · na uvoľnenie {size}",
+  "manage.dupesFound_other": "{count} kópií navyše · na uvoľnenie {size}",
+  "manage.dupesFound_few": "{count} kópie navyše · na uvoľnenie {size}",
+  "manage.dupesFound_many": "{count} kópie navyše · na uvoľnenie {size}",
+  "manage.dupesFree": "Na uvoľnenie: {size}",
+  "manage.dupesSub_one": "Kópie navyše súborov uložených tu: {count}",
+  "manage.dupesSub_other": "Kópie navyše súborov uložených tu: {count}",
+  "manage.dupesSub_few": "Kópie navyše súborov uložených tu: {count}",
+  "manage.dupesSub_many": "Kópie navyše súborov uložených tu: {count}",
+  "manage.dupesAll": "Ponechať po jednej",
+  "manage.dupesAllBody": "V tomto zariadení zostane po jednej kópii každého súboru. Ostatné z neho zmiznú: ich správy zostanú a po otvorení sa stiahnu znova.",
+  "manage.copies_one": "{count} kópia · {size}",
+  "manage.copies_other": "{count} kópií · {size} každá",
+  "manage.copies_few": "{count} kópie · {size} každá",
+  "manage.copies_many": "{count} kópie · {size} každá",
+  "manage.frees": "Uvoľní {size}",
+  "manage.keep": "Ponechať",
+  "manage.keepWhich": "Ktorú kópiu ponechať",
+  "manage.keepThis": "Ponechať túto kópiu: {name}, {place}, {date}",
+  "manage.keepOne": "Ponechať jednu, ostatné zmazať",
+  "manage.dupesEmptyTitle": "V tomto zariadení nie sú žiadne duplicity",
+  "manage.dupesEmptyText": "Keď je tu ten istý súbor dvakrát, pretože bol odoslaný v dvoch chatoch alebo odoslaný znova, zobrazí sa tu.",
+  "manage.dupesNote": "Kópie sa spoznajú podľa obsahu, nie podľa názvov, a iba medzi súbormi, ktoré sú celé v tomto zariadení. Zmazané kópie zostanú vo svojich chatoch a po otvorení sa stiahnu znova.",
   "section.payments": "Platby",
   "home.paymentsSub": "Vaše UPI ID pre žiadosti o platbu",
   "payments.yourId": "Vaše UPI ID",
@@ -760,17 +836,21 @@ export const sk: Translation<typeof en> = {
   "security.notify": "Bezpečnostné upozornenia",
   "appearance.themeAuto": "Automaticky",
   "appearance.themeNote": "Automaticky sa riadi svetlým alebo tmavým nastavením vášho telefónu.",
-  "appearance.schedule": "On a schedule", // en
-  "appearance.scheduleSub": "Dark from {from} to {to}", // en
-  "appearance.scheduleOff": "Follows your phone", // en
-  "appearance.darkHours": "Dark between", // en
-  "appearance.darkFrom": "From", // en
+  "appearance.schedule": "Podľa plánu",
+  "appearance.scheduleSub": "Tmavá od {from} do {to}",
+  "appearance.scheduleOff": "Podľa vášho telefónu",
+  "appearance.darkHours": "Tmavá medzi",
+  "appearance.darkFrom": "Od",
   "appearance.darkTo": "To", // en
-  "appearance.black": "Pure black", // en
-  "appearance.blackSub": "True black at night, easier on OLED screens", // en
+  "appearance.black": "Čisto čierna",
+  "appearance.blackSub": "Skutočná čerň v noci, šetrnejšia k OLED displejom",
   "security.notifyOn": "Keď sa váš účet prihlási na novom mieste, dostanete upozornenie na svojich ďalších zariadeniach.",
   "security.alertTitle": "Nové prihlásenie do vášho účtu",
   "security.alertBody": "{device}. Ak ste to neboli vy, odhláste toto zariadenie v Nastavenia → Prepojené zariadenia.",
+  "security.directoryTitle": "Pri vašom účte je uvedený neznámy kľúč",
+  "security.directoryBody": "Adresár kľúčov Parley uvádza pri vašom účte kľúč, ktorý nepatrí žiadnemu z vašich zariadení. Skontrolujte Nastavenia → Prepojené zariadenia a odhláste tie, ktoré nepoznáte.",
+  "security.directoryCheckTitle": "Kľúče vášho účtu sa nepodarilo potvrdiť",
+  "security.directoryCheckBody": "Adresár kľúčov Parley ukázal tomuto zariadeniu niečo, čo nesedí. Než zdieľate niečo súkromné, porovnajte bezpečnostné čísla osobne.",
   "strict.group": "Prísny režim",
   "strict.title": "Prísny režim",
   "strict.sub": "The tightest privacy and security, in one switch",
@@ -788,381 +868,321 @@ export const sk: Translation<typeof en> = {
   "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address",
   "strict.lineLinks": "No link previews, so no page is opened for a link",
   "strict.lineAlerts": "Bezpečnostné upozornenia zostanú zapnuté",
+  "strict.lineMedia": "Médiá od cudzích ľudí čakajú, kým na ne neklepnete",
   "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
   "strict.turnOn": "Zapnúť",
   "strict.turnedOn": "Prísny režim je zapnutý",
   "strict.turnedOff": "Prísny režim je vypnutý. Vaše nastavenia sú späť tak, ako boli.",
-  "security.directoryTitle": "A key you don’t know is listed for your account", // en
-  "security.directoryBody": "Parley’s key directory lists a key for your account that isn’t one of your devices. Check Settings → Linked devices and sign out any you don’t recognise.", // en
-  "security.directoryCheckTitle": "Your account’s keys couldn’t be confirmed", // en
-  "security.directoryCheckBody": "Parley’s key directory showed this device something that doesn’t add up. Compare safety numbers in person before you share anything private.", // en
-  "section.family": "Family", // en
-  "home.familySub": "Supervise a teen’s account, or join a family", // en
-  "home.familySupervising": "Supervising {name}", // en
-  "home.familySupervisingMany_one": "Supervising {count} account", // en
-  "home.familySupervisingMany_other": "Supervising {count} accounts", // en
-  "home.familySupervisedBy": "Supervised by {name}", // en
-  "home.familyWaiting": "Waiting for {name} to confirm", // en
-  "family.alertTitle": "Family", // en
-  "family.intro.title": "Family supervision", // en
-  "family.intro.text": "A parent or carer can choose who reaches a teen on Parley. Messages stay end-to-end encrypted: nobody in the family can read them, and neither can Parley.", // en
-  "family.start.group": "Get started", // en
-  "family.start.supervise": "Supervise a teen’s account", // en
-  "family.start.superviseSub": "Show a code for your teen to enter on their phone", // en
-  "family.start.join": "Join a family", // en
-  "family.start.joinSub": "Enter the code from your parent or carer", // en
-  "family.sees.title": "What a parent sees", // en
-  "family.sees.groups": "When the teen joins or leaves a group, and how many people are in it", // en
-  "family.sees.size": "When a group the teen is in reaches 30, 100 or 250 people", // en
-  "family.sees.requests": "When the teen gets a message request, but not who it’s from", // en
-  "family.sees.approve": "Who wants to message the teen or add them to a group, if the parent chose to say yes or no to those", // en
-  "family.never.title": "What a parent never sees", // en
-  "family.never.messages": "Messages, photos, voice notes, calls or status updates", // en
-  "family.never.who": "Who the teen talks to", // en
-  "family.never.groups": "Group names, or who is in them", // en
-  "family.never.note": "Parley can’t read messages either: they’re end-to-end encrypted. Every alert the parent gets also shows to the teen, in their chat with each other.", // en
-  "family.code.title": "Supervise a teen’s account", // en
-  "family.code.making": "Making a code…", // en
-  "family.code.label": "Family code {digits}", // en
-  "family.code.qr": "QR code for joining {name}’s family", // en
-  "family.code.orType": "Or type this code on their phone", // en
-  "family.code.until": "Works until {time}", // en
-  "family.code.step1": "On your teen’s phone, open Parley and go to Settings → Family.", // en
-  "family.code.step2": "Tap Join a family, then scan this code or type the six digits.", // en
-  "family.code.step3": "They see your name and exactly what you can see, and say yes. Then you confirm here.", // en
-  "family.code.expiredTitle": "This code has run out", // en
-  "family.code.expiredText": "Codes work for 15 minutes. Make a new one when your teen is ready.", // en
-  "family.code.new": "New code", // en
-  "family.code.failed": "Couldn’t make a code", // en
-  "family.confirm.title": "{name} entered your code", // en
-  "family.confirm.text": "Confirm only if this is your teen’s account. Next you choose who can reach them.", // en
-  "family.confirm.yes": "Confirm", // en
-  "family.confirm.no": "Not my teen", // en
-  "family.confirm.done": "You now supervise {name}’s account", // en
-  "family.confirm.declined": "Done. {name} isn’t linked to you.", // en
-  "family.join.title": "Join a family", // en
-  "family.join.enter": "Enter the six-digit code from your parent or carer.", // en
-  "family.join.codeLabel": "Family code", // en
-  "family.join.continue": "Continue", // en
-  "family.join.scan": "Scan their code", // en
-  "family.join.type": "Type the code instead", // en
-  "family.join.pointCamera": "Point your camera at the code on their phone", // en
-  "family.join.who": "{name} will supervise your account", // en
-  "family.join.can": "{name} will be able to", // en
-  "family.join.canRules": "Choose who can message you and who can add you to groups", // en
-  "family.join.canApps": "Turn channels and Meet people on or off, and set quiet hours", // en
-  "family.join.canAlerts": "Get the alerts below. You’ll see each one too.", // en
-  "family.join.cant": "{name} won’t be able to read your messages or see who you talk to.", // en
-  "family.join.leave": "You can ask to end it at any time. It ends 7 days later, or sooner if {name} agrees.", // en
-  "family.join.yes": "Join", // en
-  "family.join.joining": "Joining…", // en
-  "family.join.sent": "Now {name} confirms on their phone", // en
-  "family.join.back": "Use another code", // en
-  "family.pending.title": "Waiting for {name}", // en
-  "family.pending.text": "{name} confirms on their phone. Nothing changes until they do.", // en
-  "family.pending.cancel": "Cancel", // en
-  "family.pending.cancelled": "Cancelled. You’re not in a family.", // en
-  "family.teen.title": "Your account is supervised by {name}", // en
-  "family.teen.since": "Since {date}", // en
-  "family.teen.setTitle": "What {name} has set", // en
-  "family.teen.messages": "Who can message you", // en
-  "family.teen.groups": "Who can add you to groups", // en
-  "family.teen.channels": "Channels", // en
-  "family.teen.meet": "Meet people", // en
-  "family.teen.profile": "Who sees your status, photo, about and last seen", // en
-  "family.teen.quiet": "Quiet hours", // en
-  "family.teen.media": "Media from people who aren’t your contacts", // en
-  "family.teen.mediaValue": "Waits for you to tap it", // en
-  "family.teen.lockedNote": "These stay as {name} set them while you’re supervised. Ask them if you’d like one changed.", // en
-  "family.teen.messagesContacts": "Your contacts", // en
-  "family.teen.messagesApprove": "Your contacts, and people {name} says yes to", // en
-  "family.teen.groupsContacts": "Your contacts", // en
-  "family.teen.groupsApprove": "Only with {name}’s yes", // en
-  "family.teen.groupsNobody": "Nobody. Invite links still work.", // en
-  "family.teen.profileContacts": "Your contacts", // en
-  "family.teen.profileNobody": "Nobody", // en
-  "family.teen.sees.title": "What {name} sees", // en
-  "family.teen.sees.groups": "When you join or leave a group, and how many people are in it", // en
-  "family.teen.sees.size": "When a group you’re in reaches 30, 100 or 250 people", // en
-  "family.teen.sees.requests": "When you get a message request, but not who it’s from", // en
-  "family.teen.sees.approve": "Who wants to message you or add you to a group, so they can say yes or no", // en
-  "family.teen.never.title": "What {name} never sees", // en
-  "family.teen.never.messages": "Your messages, photos, voice notes, calls or status updates", // en
-  "family.teen.never.who": "Who you talk to", // en
-  "family.teen.never.groups": "Group names, or who is in them", // en
-  "family.teen.never.note": "Parley can’t read your messages either. Every alert {name} gets also shows to you, in your chat with them.", // en
-  "family.teen.askEnd": "Ask to end supervision", // en
-  "family.teen.askEndSub": "{name} is told. It ends after 7 days, or sooner if they agree.", // en
-  "family.teen.askEndTitle": "Ask to end supervision?", // en
-  "family.teen.askEndBody": "{name} will be told. Supervision ends on {date}, or sooner if they agree. You can change your mind until then.", // en
-  "family.teen.askEndAction": "Ask to end", // en
-  "family.teen.asked": "{name} was told", // en
-  "family.teen.ending": "Supervision ends on {date}", // en
-  "family.teen.endingSub": "Or sooner, if {name} agrees.", // en
-  "family.teen.keep": "Keep supervision", // en
-  "family.teen.kept": "Supervision stays on. {name} was told.", // en
+  "section.family": "Rodina",
+  "home.familySub": "Dohliadajte na účet teenagera, alebo sa pripojte k rodine",
+  "home.familySupervising": "Dohliadate na: {name}",
+  "home.familySupervisingMany_one": "Účty pod dohľadom: {count}",
+  "home.familySupervisingMany_other": "Účty pod dohľadom: {count}",
+  "home.familySupervisingMany_few": "Účty pod dohľadom: {count}",
+  "home.familySupervisingMany_many": "Účty pod dohľadom: {count}",
+  "home.familySupervisedBy": "Pod dohľadom: {name}",
+  "home.familyWaiting": "Čaká sa na potvrdenie od: {name}",
+  "family.alertTitle": "Rodina",
+  "family.intro.title": "Rodinný dohľad",
+  "family.intro.text": "Rodič alebo zákonný zástupca môže určiť, kto sa môže teenagerovi v Parley ozvať. Správy zostávajú šifrované end-to-end: nikto v rodine ich nemôže čítať, ani Parley.",
+  "family.start.group": "Začíname",
+  "family.start.supervise": "Dohliadať na účet teenagera",
+  "family.start.superviseSub": "Ukážte kód, ktorý teenager zadá vo svojom telefóne",
+  "family.start.join": "Pripojiť sa k rodine",
+  "family.start.joinSub": "Zadajte kód od rodiča alebo zákonného zástupcu",
+  "family.sees.title": "Čo rodič vidí",
+  "family.sees.groups": "Kedy sa teenager do skupiny pripojí alebo ju opustí a koľko v nej je ľudí",
+  "family.sees.size": "Kedy skupina, v ktorej teenager je, dosiahne 30, 100 alebo 250 ľudí",
+  "family.sees.requests": "Kedy teenager dostane žiadosť o správu, ale nie od koho",
+  "family.sees.approve": "Kto chce teenagerovi napísať alebo ho pridať do skupiny, ak sa rodič rozhodol o tom sám hovoriť áno alebo nie",
+  "family.never.title": "Čo rodič nikdy nevidí",
+  "family.never.messages": "Správy, fotky, hlasové správy, hovory ani aktualizácie stavu",
+  "family.never.who": "S kým teenager hovorí",
+  "family.never.groups": "Názvy skupín ani kto v nich je",
+  "family.never.note": "Ani Parley nemôže správy čítať: sú šifrované end-to-end. Každé upozornenie, ktoré rodič dostane, sa zobrazí aj teenagerovi, v ich spoločnom chate.",
+  "family.code.title": "Dohliadať na účet teenagera",
+  "family.code.making": "Vytvára sa kód…",
+  "family.code.label": "Rodinný kód {digits}",
+  "family.code.qr": "QR kód na pripojenie k rodine používateľa {name}",
+  "family.code.orType": "Alebo tento kód zadajte v telefóne teenagera",
+  "family.code.until": "Platí do {time}",
+  "family.code.step1": "V telefóne teenagera otvorte Parley a prejdite do Nastavení → Rodina.",
+  "family.code.step2": "Klepnite na Pripojiť sa k rodine, potom naskenujte tento kód alebo zadajte šesť číslic.",
+  "family.code.step3": "Teenager uvidí vaše meno a presne to, čo môžete vidieť, a súhlasí. Potom potvrdíte tu.",
+  "family.code.expiredTitle": "Platnosť tohto kódu vypršala",
+  "family.code.expiredText": "Kódy platia 15 minút. Vytvorte nový, keď bude teenager pripravený.",
+  "family.code.new": "Nový kód",
+  "family.code.failed": "Kód sa nepodarilo vytvoriť",
+  "family.confirm.title": "{name} zadal(a) váš kód",
+  "family.confirm.text": "Potvrďte iba vtedy, ak ide o účet vášho teenagera. Ďalej vyberiete, kto sa mu môže ozvať.",
+  "family.confirm.yes": "Potvrdiť",
+  "family.confirm.no": "Nie je to môj teenager",
+  "family.confirm.done": "Odteraz dohliadate na účet používateľa {name}",
+  "family.confirm.declined": "Hotovo. Používateľ {name} nie je s vami prepojený.",
+  "family.join.title": "Pripojiť sa k rodine",
+  "family.join.enter": "Zadajte šesťmiestny kód od rodiča alebo zákonného zástupcu.",
+  "family.join.codeLabel": "Rodinný kód",
+  "family.join.continue": "Pokračovať",
+  "family.join.scan": "Naskenovať kód",
+  "family.join.type": "Namiesto toho zadať kód",
+  "family.join.pointCamera": "Namierte kameru na kód v telefóne rodiča",
+  "family.join.who": "{name} bude dohliadať na váš účet",
+  "family.join.can": "{name} bude môcť:",
+  "family.join.canRules": "Vyberať, kto vám môže písať a kto vás môže pridávať do skupín",
+  "family.join.canApps": "Zapínať a vypínať kanály a Spoznávanie ľudí a nastavovať tiché hodiny",
+  "family.join.canAlerts": "Dostávať nižšie uvedené upozornenia. Každé uvidíte aj vy.",
+  "family.join.cant": "{name} nebude môcť čítať vaše správy ani vidieť, s kým si píšete.",
+  "family.join.leave": "O ukončenie môžete požiadať kedykoľvek. Skončí sa o 7 dní, alebo skôr, ak {name} súhlasí.",
+  "family.join.yes": "Pripojiť sa",
+  "family.join.joining": "Pripája sa…",
+  "family.join.sent": "Teraz to potvrdí {name} vo svojom telefóne",
+  "family.join.back": "Použiť iný kód",
+  "family.pending.title": "Čaká sa na: {name}",
+  "family.pending.text": "{name} potvrdzuje vo svojom telefóne. Kým to neurobí, nič sa nezmení.",
+  "family.pending.cancel": "Zrušiť",
+  "family.pending.cancelled": "Zrušené. Nie ste v rodine.",
+  "family.teen.title": "Váš účet je pod dohľadom: {name}",
+  "family.teen.since": "Od {date}",
+  "family.teen.setTitle": "Nastavenia od: {name}",
+  "family.teen.messages": "Kto vám môže písať",
+  "family.teen.groups": "Kto vás môže pridávať do skupín",
+  "family.teen.channels": "Kanály",
+  "family.teen.meet": "Spoznávanie ľudí",
+  "family.teen.profile": "Kto vidí váš stav, fotku, popis a posledné prihlásenie",
+  "family.teen.quiet": "Tiché hodiny",
+  "family.teen.media": "Médiá od ľudí, ktorí nie sú vašimi kontaktmi",
+  "family.teen.mediaValue": "Čakajú, kým na ne neklepnete",
+  "family.teen.lockedNote": "Tieto nastavenia zostávajú tak, ako ich nastavil(a) {name}, kým ste pod dohľadom. Ak chcete niečo zmeniť, požiadajte dotyčného.",
+  "family.teen.messagesContacts": "Vaše kontakty",
+  "family.teen.messagesApprove": "Vaše kontakty a ľudia, ktorým {name} dá súhlas",
+  "family.teen.groupsContacts": "Vaše kontakty",
+  "family.teen.groupsApprove": "Iba so súhlasom: {name}",
+  "family.teen.groupsNobody": "Nikto. Pozvánkové odkazy stále fungujú.",
+  "family.teen.profileContacts": "Vaše kontakty",
+  "family.teen.profileNobody": "Nikto",
+  "family.teen.sees.title": "Čo vidí {name}",
+  "family.teen.sees.groups": "Kedy sa do skupiny pripojíte alebo ju opustíte a koľko v nej je ľudí",
+  "family.teen.sees.size": "Kedy skupina, v ktorej ste, dosiahne 30, 100 alebo 250 ľudí",
+  "family.teen.sees.requests": "Kedy dostanete žiadosť o správu, ale nie od koho",
+  "family.teen.sees.approve": "Kto vám chce napísať alebo vás pridať do skupiny, aby bolo možné povedať áno alebo nie",
+  "family.teen.never.title": "Čo {name} nikdy nevidí",
+  "family.teen.never.messages": "Vaše správy, fotky, hlasové správy, hovory ani aktualizácie stavu",
+  "family.teen.never.who": "S kým hovoríte",
+  "family.teen.never.groups": "Názvy skupín ani kto v nich je",
+  "family.teen.never.note": "Ani Parley nemôže čítať vaše správy. Každé upozornenie, ktoré {name} dostane, uvidíte aj vy, vo svojom chate s ním.",
+  "family.teen.askEnd": "Požiadať o ukončenie dohľadu",
+  "family.teen.askEndSub": "{name} dostane oznámenie. Dohľad sa skončí o 7 dní, alebo skôr, ak bude súhlasiť.",
+  "family.teen.askEndTitle": "Požiadať o ukončenie dohľadu?",
+  "family.teen.askEndBody": "{name} dostane oznámenie. Dohľad sa skončí {date}, alebo skôr, ak bude dotyčný súhlasiť. Dovtedy si to môžete rozmyslieť.",
+  "family.teen.askEndAction": "Požiadať o ukončenie",
+  "family.teen.asked": "Oznámenie bolo odoslané: {name}",
+  "family.teen.ending": "Dohľad sa skončí {date}",
+  "family.teen.endingSub": "Alebo skôr, ak bude súhlasiť {name}.",
+  "family.teen.keep": "Ponechať dohľad",
+  "family.teen.kept": "Dohľad zostáva zapnutý. Oznámenie bolo odoslané: {name}.",
   "family.on": "On", // en
-  "family.off": "Off", // en
-  "family.quiet.span": "{from} to {to}", // en
-  "family.setBy": "Set by {name}", // en
-  "family.held": "{name} set this in Family. Ask them if you’d like it changed.", // en
-  "family.quietRow": "Quiet hours", // en
-  "family.quietRowSub": "{span}, set by {name}. Only {name}’s calls ring then.", // en
-  "family.parent.pick": "Whose account", // en
-  "family.parent.since": "Supervised since {date}", // en
-  "family.parent.reach": "Who can reach {name}", // en
-  "family.parent.messages": "Who can message {name}", // en
-  "family.parent.groups": "Who can add {name} to groups", // en
-  "family.parent.messagesContacts": "Contacts only", // en
-  "family.parent.messagesContactsSub": "People {name} doesn’t know can’t start a chat", // en
-  "family.parent.messagesApprove": "Contacts, and people you say yes to", // en
-  "family.parent.messagesApproveSub": "Someone new waits for your yes before {name} sees anything from them", // en
-  "family.parent.groupsContacts": "Contacts only", // en
-  "family.parent.groupsContactsSub": "Only people {name} knows can add them", // en
-  "family.parent.groupsApprove": "Ask me first", // en
-  "family.parent.groupsApproveSub": "Each time someone adds {name} to a group, you say yes or no", // en
-  "family.parent.groupsNobody": "Nobody", // en
-  "family.parent.groupsNobodySub": "{name} can still join with an invite link someone sends them", // en
-  "family.parent.use": "What {name} can use", // en
-  "family.parent.channels": "Channels", // en
-  "family.parent.channelsSub": "Following public channels", // en
-  "family.parent.meet": "Meet people", // en
-  "family.parent.meetSub": "Finding, and being found by, people they don’t know", // en
-  "family.parent.profile": "Who sees their status, photo, about and last seen", // en
-  "family.parent.profileContacts": "Contacts only", // en
-  "family.parent.profileContactsSub": "Anyone else sees only their name", // en
-  "family.parent.profileNobody": "Nobody", // en
-  "family.parent.profileNobodySub": "No one sees their status, photo, about or last seen", // en
-  "family.parent.profileGroup": "Profile", // en
-  "family.parent.quiet": "Quiet hours", // en
-  "family.parent.quietSub": "No alerts on {name}’s phone between these times. Your calls still ring.", // en
-  "family.parent.quietFrom": "From", // en
+  "family.off": "Vypnuté",
+  "family.quiet.span": "od {from} do {to}",
+  "family.setBy": "Nastavenie od: {name}",
+  "family.held": "Toto nastavenie pochádza od: {name} (sekcia Rodina). Ak chcete niečo zmeniť, požiadajte dotyčného.",
+  "family.quietRow": "Tiché hodiny",
+  "family.quietRowSub": "{span}, nastavil(a) {name}. V tomto čase zvonia iba hovory od používateľa {name}.",
+  "family.parent.pick": "Ktorý účet",
+  "family.parent.since": "Pod dohľadom od {date}",
+  "family.parent.reach": "Kto sa môže ozvať používateľovi {name}",
+  "family.parent.messages": "Kto môže písať používateľovi {name}",
+  "family.parent.groups": "Kto môže pridávať používateľa {name} do skupín",
+  "family.parent.messagesContacts": "Iba kontakty",
+  "family.parent.messagesContactsSub": "Ľudia, ktorých {name} nepozná, nemôžu začať chat",
+  "family.parent.messagesApprove": "Kontakty a ľudia, ktorým dáte súhlas",
+  "family.parent.messagesApproveSub": "Niekto nový čaká na váš súhlas, kým od neho {name} niečo uvidí",
+  "family.parent.groupsContacts": "Iba kontakty",
+  "family.parent.groupsContactsSub": "Pridávať môžu iba ľudia, ktorých {name} pozná",
+  "family.parent.groupsApprove": "Najprv sa opýtať mňa",
+  "family.parent.groupsApproveSub": "Zakaždým, keď niekto pridá používateľa {name} do skupiny, poviete áno alebo nie",
+  "family.parent.groupsNobody": "Nikto",
+  "family.parent.groupsNobodySub": "{name} sa môže stále pripojiť cez pozvánkový odkaz, ktorý mu niekto pošle",
+  "family.parent.use": "Čo môže používať {name}",
+  "family.parent.channels": "Kanály",
+  "family.parent.channelsSub": "Sledovanie verejných kanálov",
+  "family.parent.meet": "Spoznávanie ľudí",
+  "family.parent.meetSub": "Hľadanie ľudí, ktorých nepozná, a možnosť, aby našli ich",
+  "family.parent.profile": "Kto vidí stav, fotku, popis a posledné prihlásenie",
+  "family.parent.profileContacts": "Iba kontakty",
+  "family.parent.profileContactsSub": "Ostatní vidia iba meno",
+  "family.parent.profileNobody": "Nikto",
+  "family.parent.profileNobodySub": "Nikto nevidí stav, fotku, popis ani posledné prihlásenie",
+  "family.parent.profileGroup": "Profil",
+  "family.parent.quiet": "Tiché hodiny",
+  "family.parent.quietSub": "V týchto hodinách žiadne upozornenia v telefóne používateľa {name}. Vaše hovory naďalej zvonia.",
+  "family.parent.quietFrom": "Od",
   "family.parent.quietTo": "To", // en
-  "family.parent.quietNote": "On {name}’s own clock, wherever they are.", // en
-  "family.parent.media": "Media from people they don’t know", // en
-  "family.parent.mediaSub": "Photos, videos and files from people who aren’t {name}’s contacts wait for a tap. Always on.", // en
-  "family.parent.waiting": "Waiting for you", // en
-  "family.parent.askMessage": "Wants to message {name}", // en
-  "family.parent.askGroup_one": "Wants to add {name} to a group of {count} person", // en
-  "family.parent.askGroup_other": "Wants to add {name} to a group of {count} people", // en
-  "family.parent.askNote": "You see who is asking, so you can decide. You never see what they wrote.", // en
-  "family.parent.allow": "Say yes", // en
-  "family.parent.decline": "Say no", // en
-  "family.parent.allowLabel": "Say yes to {name}", // en
-  "family.parent.declineLabel": "Say no to {name}", // en
-  "family.parent.allowedMessage": "Done. {name} sees it in their message requests.", // en
-  "family.parent.allowedGroup": "Done. {name} is in the group now.", // en
-  "family.parent.declined": "Done. {name} won’t see it.", // en
-  "family.parent.endAsked": "{name} asked to end supervision", // en
-  "family.parent.endAskedSub": "It ends on {date}. You can agree and end it now.", // en
-  "family.parent.agree": "End it now", // en
-  "family.parent.end": "Stop supervising", // en
-  "family.parent.endTitle": "Stop supervising {name}?", // en
-  "family.parent.endBody": "Their settings stay as they are now, and become theirs to change. You’ll both be told.", // en
-  "family.parent.endAction": "Stop supervising", // en
-  "family.parent.ended": "You no longer supervise {name}’s account", // en
-  "family.parent.another": "Supervise another account", // en
-  "family.parent.anotherSub": "Each teen has their own settings", // en
-  "family.channelsOff.title": "Channels are off", // en
-  "family.channelsOff.text": "{name} turned off channels for your account in Family. You can ask them about it.", // en
-  "family.meetOff.title": "Meet people is off", // en
-  "family.meetOff.text": "{name} turned off Meet people for your account, so people you don’t know can’t find you here.", // en
-  "chats.voiceTranscriptsNoteLocal": "Your voice messages are written down on this device. The recording doesn’t leave it.", // en
-  "chats.voiceTranscriptsNoteSoon": "This browser can write {language} down on this device once it has downloaded it, which starts with your next voice message. Until then, its speech service hears each recording: Chrome sends it to Google, and Edge to Microsoft.", // en
-  "chats.voiceTranscriptsNoteService": "To write a voice message down, this browser’s speech service hears the recording: Chrome sends it to Google, and Edge to Microsoft.", // en
-  "chats.voiceTranscriptsNoteNone": "This browser can’t write voice messages down, so they’re sent without words.", // en
-  "section.business": "Business tools", // en
-  "home.businessSub": "Profile, hours, catalogue, labels", // en
-  "home.businessOn": "On · {category}", // en
-  "business.introTitle": "Parley for business", // en
-  "business.introBody": "Everything a small shop needs, free: a business profile, opening hours, greeting and away notes, quick replies, labels and a catalogue. No fees per message, no ads, and your chats stay end-to-end encrypted.", // en
-  "business.account": "Business account", // en
-  "business.accountOn": "Customers see your business profile and the Business mark", // en
-  "business.accountOff": "Turn on to use the tools below", // en
-  "business.turnedOn": "Business tools are on", // en
-  "business.turnedOff": "Business tools are off. Your profile is kept for when you turn them back on.", // en
-  "business.cantLoad": "Business tools didn’t load. Check your connection and try again.", // en
-  "business.profileTitle": "Business profile", // en
-  "business.profileNote": "Your business profile is public: anyone on Parley who can see you can read it, as they can your name and photo.", // en
-  "business.category": "Category", // en
-  "business.description": "Description", // en
-  "business.descriptionHint": "What you sell or do, in a line or two", // en
-  "business.address": "Address", // en
-  "business.addressHint": "Where customers can find you", // en
-  "business.website": "Website", // en
+  "family.parent.quietNote": "Podľa hodín používateľa {name}, nech je kdekoľvek.",
+  "family.parent.media": "Médiá od ľudí, ktorých nepozná",
+  "family.parent.mediaSub": "Fotky, videá a súbory od ľudí, ktorí nie sú v kontaktoch používateľa {name}, čakajú na klepnutie. Vždy zapnuté.",
+  "family.parent.waiting": "Čaká na vás",
+  "family.parent.askMessage": "Chce napísať používateľovi {name}",
+  "family.parent.askGroup_one": "Chce pridať používateľa {name} do skupiny s {count} osobou",
+  "family.parent.askGroup_other": "Chce pridať používateľa {name} do skupiny s {count} osobami",
+  "family.parent.askGroup_few": "Chce pridať používateľa {name} do skupiny s {count} osobami",
+  "family.parent.askGroup_many": "Chce pridať používateľa {name} do skupiny s {count} osoby",
+  "family.parent.askNote": "Vidíte, kto sa pýta, takže sa môžete rozhodnúť. Nikdy nevidíte, čo napísal(a).",
+  "family.parent.allow": "Povedať áno",
+  "family.parent.decline": "Povedať nie",
+  "family.parent.allowLabel": "Povedať áno: {name}",
+  "family.parent.declineLabel": "Povedať nie: {name}",
+  "family.parent.allowedMessage": "Hotovo. {name} to uvidí vo svojich žiadostiach o správy.",
+  "family.parent.allowedGroup": "Hotovo. {name} je teraz v skupine.",
+  "family.parent.declined": "Hotovo. {name} to neuvidí.",
+  "family.parent.endAsked": "{name} požiadal(a) o ukončenie dohľadu",
+  "family.parent.endAskedSub": "Skončí sa {date}. Môžete súhlasiť a ukončiť ho hneď.",
+  "family.parent.agree": "Ukončiť hneď",
+  "family.parent.end": "Prestať dohliadať",
+  "family.parent.endTitle": "Prestať dohliadať na používateľa {name}?",
+  "family.parent.endBody": "Nastavenia zostanú tak, ako sú teraz, a bude sa dať meniť samostatne. Obaja dostanete oznámenie.",
+  "family.parent.endAction": "Prestať dohliadať",
+  "family.parent.ended": "Už nedohliadate na účet používateľa {name}",
+  "family.parent.another": "Dohliadať na ďalší účet",
+  "family.parent.anotherSub": "Každý teenager má vlastné nastavenia",
+  "family.channelsOff.title": "Kanály sú vypnuté",
+  "family.channelsOff.text": "{name} vypol(a) kanály pre váš účet v sekcii Rodina. Môžete sa na to opýtať.",
+  "family.meetOff.title": "Spoznávanie ľudí je vypnuté",
+  "family.meetOff.text": "{name} vypol(a) Spoznávanie ľudí pre váš účet, takže vás tu cudzí ľudia nemôžu nájsť.",
+  "section.business": "Firemné nástroje",
+  "home.businessSub": "Profil, otváracie hodiny, katalóg, štítky",
+  "home.businessOn": "Zapnuté · {category}",
+  "business.introTitle": "Parley pre firmy",
+  "business.introBody": "Všetko, čo malý obchod potrebuje, zadarmo: firemný profil, otváracie hodiny, uvítanie a správy o neprítomnosti, rýchle odpovede, štítky a katalóg. Žiadne poplatky za správy, žiadne reklamy a vaše chaty zostávajú šifrované end-to-end.",
+  "business.account": "Firemný účet",
+  "business.accountOn": "Zákazníci vidia váš firemný profil a označenie Firma",
+  "business.accountOff": "Zapnite, aby ste mohli používať nižšie uvedené nástroje",
+  "business.turnedOn": "Firemné nástroje sú zapnuté",
+  "business.turnedOff": "Firemné nástroje sú vypnuté. Váš profil zostane zachovaný, kým ich znova nezapnete.",
+  "business.cantLoad": "Firemné nástroje sa nenačítali. Skontrolujte pripojenie a skúste to znova.",
+  "business.profileTitle": "Firemný profil",
+  "business.profileNote": "Váš firemný profil je verejný: môže si ho prečítať ktokoľvek v Parley, kto vás vidí, rovnako ako vaše meno a fotku.",
+  "business.category": "Kategória",
+  "business.description": "Popis",
+  "business.descriptionHint": "Čo predávate alebo robíte, v jednej či dvoch vetách",
+  "business.address": "Adresa",
+  "business.addressHint": "Kde vás zákazníci nájdu",
+  "business.website": "Web",
   "business.websiteHint": "shop.example.com", // en
-  "business.email": "Email", // en
+  "business.email": "E-mail",
   "business.emailHint": "orders@example.com", // en
-  "business.notSet": "Not set", // en
-  "business.saved": "Saved", // en
-  "business.hoursTitle": "Opening hours", // en
-  "business.hoursRow": "Hours", // en
-  "business.hoursNone": "Not set, so customers never see you as closed", // en
+  "business.notSet": "Nenastavené",
+  "business.saved": "Uložené",
+  "business.hoursTitle": "Otváracie hodiny",
+  "business.hoursRow": "Otváracie hodiny",
+  "business.hoursNone": "Nenastavené, takže zákazníci nikdy neuvidia, že máte zatvorené",
   "business.hoursSummary": "{state} · {when}", // en
-  "business.hoursSetHint": "While you’re closed, your away note shows by itself.", // en
-  "business.hoursZone": "Time zone", // en
-  "business.hoursZoneHint": "Your hours are kept in this time zone, so customers anywhere see when you’re open.", // en
-  "business.hoursOpen": "Opens", // en
-  "business.hoursClose": "Closes", // en
-  "business.hoursOpenOn": "Opens on {day}", // en
-  "business.hoursCloseOn": "Closes on {day}", // en
-  "business.hoursAllDay": "Open 24 hours", // en
-  "business.hoursClosed": "Closed", // en
-  "business.hoursDay": "Open on {day}", // en
-  "business.hoursPastMidnight": "Closes after midnight", // en
-  "business.hoursSaved": "Opening hours saved", // en
-  "business.hoursCleared": "Opening hours removed", // en
-  "business.hoursRemove": "Remove opening hours", // en
-  "business.hoursNoneOpen": "Open at least one day, or remove your opening hours.", // en
-  "business.notesTitle": "Messages to customers", // en
-  "business.notesNote": "These show in your customers’ own app. Nothing is sent as a message, so your chats stay end-to-end encrypted.", // en
-  "business.greeting": "Greeting", // en
-  "business.greetingSub": "Shows at the top of a new chat with you", // en
-  "business.greetingPlaceholder": "Hi! Thanks for getting in touch. How can we help?", // en
-  "business.away": "Away note", // en
-  "business.awaySub": "Shows above the message box while you’re closed", // en
-  "business.awayPlaceholder": "We’re closed right now. We’ll reply as soon as we open.", // en
-  "business.awayNow": "Away now", // en
-  "business.awayNowSub": "Show your away note now, whatever your hours say", // en
-  "business.awayNowNeedsNote": "Write an away note first, then turn on Away now.", // en
-  "business.toolsTitle": "Tools", // en
-  "business.quickReplies": "Quick replies", // en
-  "business.quickRepliesSub": "Type / in a chat to use one", // en
-  "business.labels": "Labels", // en
-  "business.labelsSub": "Sort your chats: New customer, Paid…", // en
-  "business.catalogue": "Catalogue", // en
-  "business.catalogueSub": "Show what you sell, and send it into any chat", // en
-  "business.preview": "See your profile as customers do", // en
-  "business.previewTitle": "Your business profile", // en
-  "business.free": "Free for every business. No fees per message, no paid badges, no ads.", // en
-  "business.category.shop": "Shop", // en
-  "business.category.food": "Food and drink", // en
-  "business.category.grocery": "Grocery", // en
-  "business.category.clothing": "Clothing and shoes", // en
-  "business.category.beauty": "Beauty, salon and spa", // en
-  "business.category.health": "Health and medical", // en
-  "business.category.education": "Education and tuition", // en
-  "business.category.professional": "Professional services", // en
-  "business.category.home": "Home services and repairs", // en
-  "business.category.auto": "Cars and bikes", // en
-  "business.category.travel": "Travel and hotels", // en
-  "business.category.events": "Events and photography", // en
-  "business.category.tech": "Phones, computers and electronics", // en
-  "business.category.other": "Other business", // en
-  "business.quick.title": "Quick replies", // en
-  "business.quick.empty": "No quick replies yet. Save the answers you give most, then type / in any chat to send one.", // en
-  "business.quick.add": "New quick reply", // en
-  "business.quick.edit": "Edit quick reply", // en
-  "business.quick.shortcut": "Shortcut", // en
-  "business.quick.shortcutHint": "Letters and numbers, no spaces", // en
-  "business.quick.text": "Reply", // en
-  "business.quick.delete": "Delete quick reply", // en
-  "business.quick.taken": "Another quick reply already has this shortcut.", // en
-  "business.quick.limit": "You can save up to {max} quick replies.", // en
-  "business.quick.defaultThanks": "Thank you for your order! We’ll let you know as soon as it’s ready.", // en
-  "business.quick.defaultShortcut": "thanks", // en
-  "business.quick.saved": "Quick reply saved", // en
-  "business.quick.deleted": "Quick reply deleted", // en
-  "business.labels.title": "Labels", // en
-  "business.labels.hint": "Put labels on chats from a chat’s menu or its info, then filter by them in Chats.", // en
-  "business.labels.add": "New label", // en
-  "business.labels.edit": "Edit label", // en
-  "business.labels.name": "Label name", // en
-  "business.labels.color": "Colour", // en
-  "business.labels.colorName": "Colour {n}", // en
-  "business.labels.delete": "Delete label", // en
-  "business.labels.deleteTitle": "Delete this label?", // en
-  "business.labels.deleteBody": "It comes off every chat it’s on. The chats stay as they are.", // en
+  "business.hoursSetHint": "Keď máte zatvorené, automaticky sa zobrazí vaša správa o neprítomnosti.",
+  "business.hoursZone": "Časové pásmo",
+  "business.hoursZoneHint": "Vaše otváracie hodiny sa uchovávajú v tomto časovom pásme, takže zákazníci kdekoľvek vidia, kedy máte otvorené.",
+  "business.hoursOpen": "Otvára",
+  "business.hoursClose": "Zatvára",
+  "business.hoursOpenOn": "Otvára: {day}",
+  "business.hoursCloseOn": "Zatvára: {day}",
+  "business.hoursAllDay": "Otvorené nonstop",
+  "business.hoursClosed": "Zatvorené",
+  "business.hoursDay": "Otvorené: {day}",
+  "business.hoursPastMidnight": "Zatvára po polnoci",
+  "business.hoursSaved": "Otváracie hodiny uložené",
+  "business.hoursCleared": "Otváracie hodiny odstránené",
+  "business.hoursRemove": "Odstrániť otváracie hodiny",
+  "business.hoursNoneOpen": "Nastavte otvorené aspoň jeden deň, alebo otváracie hodiny odstráňte.",
+  "business.notesTitle": "Správy pre zákazníkov",
+  "business.notesNote": "Zobrazujú sa vo vlastnej aplikácii vašich zákazníkov. Nič sa neodosiela ako správa, takže vaše chaty zostávajú šifrované end-to-end.",
+  "business.greeting": "Uvítanie",
+  "business.greetingSub": "Zobrazí sa hore v novom chate s vami",
+  "business.greetingPlaceholder": "Dobrý deň! Ďakujeme za kontakt. Ako vám môžeme pomôcť?",
+  "business.away": "Správa o neprítomnosti",
+  "business.awaySub": "Zobrazí sa nad poľom na správu, keď máte zatvorené",
+  "business.awayPlaceholder": "Teraz máme zatvorené. Odpovieme, hneď ako otvoríme.",
+  "business.awayNow": "Neprítomnosť teraz",
+  "business.awayNowSub": "Zobraziť správu o neprítomnosti hneď, nech hovoria otváracie hodiny čokoľvek",
+  "business.awayNowNeedsNote": "Najprv napíšte správu o neprítomnosti a potom zapnite Neprítomnosť teraz.",
+  "business.toolsTitle": "Nástroje",
+  "business.quickReplies": "Rýchle odpovede",
+  "business.quickRepliesSub": "V chate napíšte / a použite jednu",
+  "business.labels": "Štítky",
+  "business.labelsSub": "Triedte chaty: Nový zákazník, Zaplatené…",
+  "business.catalogue": "Katalóg",
+  "business.catalogueSub": "Ukážte, čo predávate, a posielajte to do akéhokoľvek chatu",
+  "business.preview": "Pozrite si svoj profil očami zákazníkov",
+  "business.previewTitle": "Váš firemný profil",
+  "business.free": "Zadarmo pre každú firmu. Žiadne poplatky za správy, žiadne platené odznaky, žiadne reklamy.",
+  "business.category.shop": "Obchod",
+  "business.category.food": "Jedlo a nápoje",
+  "business.category.grocery": "Potraviny",
+  "business.category.clothing": "Oblečenie a obuv",
+  "business.category.beauty": "Krása, salón a spa",
+  "business.category.health": "Zdravie a lekárska starostlivosť",
+  "business.category.education": "Vzdelávanie a doučovanie",
+  "business.category.professional": "Odborné služby",
+  "business.category.home": "Domáce služby a opravy",
+  "business.category.auto": "Autá a motorky",
+  "business.category.travel": "Cestovanie a hotely",
+  "business.category.events": "Akcie a fotografovanie",
+  "business.category.tech": "Telefóny, počítače a elektronika",
+  "business.category.other": "Iná firma",
+  "business.quick.title": "Rýchle odpovede",
+  "business.quick.empty": "Zatiaľ žiadne rýchle odpovede. Uložte si odpovede, ktoré dávate najčastejšie, a potom v ľubovoľnom chate napíšte / a pošlite jednu.",
+  "business.quick.add": "Nová rýchla odpoveď",
+  "business.quick.edit": "Upraviť rýchlu odpoveď",
+  "business.quick.shortcut": "Skratka",
+  "business.quick.shortcutHint": "Písmená a číslice, bez medzier",
+  "business.quick.text": "Odpoveď",
+  "business.quick.delete": "Zmazať rýchlu odpoveď",
+  "business.quick.taken": "Inú rýchlu odpoveď už s touto skratkou máte.",
+  "business.quick.limit": "Môžete uložiť najviac {max} rýchlych odpovedí.",
+  "business.quick.defaultThanks": "Ďakujeme za objednávku! Dáme vám vedieť, hneď ako bude hotová.",
+  "business.quick.defaultShortcut": "dakujem",
+  "business.quick.saved": "Rýchla odpoveď uložená",
+  "business.quick.deleted": "Rýchla odpoveď zmazaná",
+  "business.labels.title": "Štítky",
+  "business.labels.hint": "Štítky dávajte chatom z ponuky chatu alebo z jeho informácií a potom podľa nich filtrujte v Chatoch.",
+  "business.labels.add": "Nový štítok",
+  "business.labels.edit": "Upraviť štítok",
+  "business.labels.name": "Názov štítka",
+  "business.labels.color": "Farba",
+  "business.labels.colorName": "Farba {n}",
+  "business.labels.delete": "Zmazať štítok",
+  "business.labels.deleteTitle": "Zmazať tento štítok?",
+  "business.labels.deleteBody": "Odstráni sa zo všetkých chatov, na ktorých je. Samotné chaty sa nezmenia.",
   "business.labels.chats_one": "{count} chat", // en
-  "business.labels.chats_other": "{count} chats", // en
-  "business.labels.limit": "You can have up to {max} labels.", // en
-  "business.labels.empty": "No labels yet.", // en
-  "business.labels.default.newCustomer": "New customer", // en
-  "business.labels.default.newOrder": "New order", // en
-  "business.labels.default.pendingPayment": "Pending payment", // en
-  "business.labels.default.paid": "Paid", // en
-  "business.labels.default.orderComplete": "Order complete", // en
-  "business.items.title": "Catalogue", // en
-  "business.items.empty": "Add what you sell: a photo, a name and a price. Customers see it on your profile, and you can send any item into a chat.", // en
-  "business.items.add": "Add item", // en
-  "business.items.edit": "Edit item", // en
-  "business.items.count": "{count} of {max}", // en
-  "business.items.photos": "Photos", // en
-  "business.items.addPhoto": "Add photo", // en
-  "business.items.removePhoto": "Remove photo", // en
-  "business.items.photosHint": "Up to {max} photos. The first one shows in your catalogue.", // en
-  "business.items.name": "Name", // en
-  "business.items.price": "Price", // en
-  "business.items.priceHint": "Leave empty to show no price", // en
-  "business.items.currency": "Currency", // en
-  "business.items.description": "Description", // en
-  "business.items.link": "Link", // en
-  "business.items.linkHint": "A web page for this item, if it has one", // en
-  "business.items.delete": "Remove from catalogue", // en
-  "business.items.deleteTitle": "Remove this item?", // en
-  "business.items.deleteBody": "It goes from your catalogue. Cards you’ve already sent stay in their chats.", // en
-  "business.items.saved": "Item saved", // en
-  "business.items.removed": "Item removed", // en
-  "business.items.uploading": "Adding photo…", // en
-  "business.items.full": "Your catalogue is full ({max} items). Remove one to add another.", // en
-  "business.items.photoFailed": "That photo couldn’t be added. Try another one.", // en
-  "autoDownload.roaming": "When roaming", // en
-  "autoDownload.roamingNote": "What’s ticked downloads by itself while your phone is roaming. Anything else waits for a tap.", // en
-  "autoDownload.roamingUnknown": "What’s ticked downloads by itself while your phone is roaming. This device can’t tell when it’s roaming, so on mobile data it follows the mobile data list. The Android app can tell.", // en
-  "autoDownload.strangers": "From people who aren’t your contacts", // en
-  "autoDownload.strangersOn": "Only when you tap", // en
-  "autoDownload.strangersOff": "As the lists above say", // en
-  "autoDownload.strangersSwitch": "Only when you tap, from people who aren’t your contacts", // en
-  "cleanup.title": "Remove old media from this device", // en
-  "cleanup.off": "Off", // en
-  "cleanup.30d": "After 30 days", // en
-  "cleanup.90d": "After 90 days", // en
-  "cleanup.1y": "After 1 year", // en
-  "cleanup.offSub": "Media stays on this device until you delete it", // en
-  "cleanup.30dSub": "For a phone that’s short on space", // en
-  "cleanup.90dSub": "Keeps about the last three months", // en
-  "cleanup.1ySub": "Keeps about the last year", // en
-  "cleanup.note": "Media this device has kept for longer goes, when Parley opens and once a day. Starred messages, your saved files and chat theme photos keep theirs. Only the copy on this device goes: the message stays, and its media downloads again when you open it.", // en
-  "cleanup.pending": "Runs when Parley opens, and once a day after that.", // en
-  "cleanup.last_one": "Last run {when}: removed {count} file, freeing {size}.", // en
-  "cleanup.last_other": "Last run {when}: removed {count} files, freeing {size}.", // en
-  "cleanup.lastNone": "Last run {when}: nothing was old enough to remove.", // en
-  "cleanup.done_one": "Removed {count} old file from this device, freeing {size}", // en
-  "cleanup.done_other": "Removed {count} old files from this device, freeing {size}", // en
-  "cleanup.doneNone": "Nothing on this device is old enough to remove yet", // en
-  "manage.legendPhotos": "Photos", // en
-  "manage.legendVideos": "Videos", // en
-  "manage.legendAudio": "Audio", // en
-  "manage.legendDocuments": "Documents", // en
-  "manage.legendOtherMedia": "Other media", // en
-  "manage.kindValue": "{kind} {size}", // en
-  "manage.barKinds": "Storage this browser gives Parley. Media: {kinds}. Other data: {other}. Free: {free}.", // en
-  "manage.biggest": "Biggest files", // en
-  "manage.biggestSub": "Everything on this device, largest first, with its chat and date", // en
-  "manage.rowLabel": "{name}, {place}, {date}, {size}", // en
-  "manage.showMore_one": "Show {count} more", // en
-  "manage.showMore_other": "Show {count} more", // en
-  "manage.dupes": "Duplicates", // en
-  "manage.dupesChecking": "Looking for copies…", // en
-  "manage.dupesCheckingCount_one": "Comparing {count} file…", // en
-  "manage.dupesCheckingCount_other": "Comparing {count} files…", // en
-  "manage.dupesNone": "None found", // en
-  "manage.dupesFound_one": "{count} extra copy · {size} to free", // en
-  "manage.dupesFound_other": "{count} extra copies · {size} to free", // en
-  "manage.dupesFree": "{size} to free", // en
-  "manage.dupesSub_one": "{count} extra copy of a file kept here", // en
-  "manage.dupesSub_other": "{count} extra copies of files kept here", // en
-  "manage.dupesAll": "Keep one of each", // en
-  "manage.dupesAllBody": "One copy of each file stays on this device. The others leave it: their messages stay, and download again when you open them.", // en
-  "manage.copies_one": "{count} copy · {size}", // en
-  "manage.copies_other": "{count} copies · {size} each", // en
-  "manage.frees": "Frees {size}", // en
-  "manage.keep": "Keep", // en
-  "manage.keepWhich": "Which copy to keep", // en
-  "manage.keepThis": "Keep this copy: {name}, {place}, {date}", // en
-  "manage.keepOne": "Keep one, delete the rest", // en
-  "manage.dupesEmptyTitle": "No duplicates on this device", // en
-  "manage.dupesEmptyText": "When the same file is kept here twice, sent in two chats or sent again, it shows here.", // en
-  "manage.dupesNote": "Copies are found by what’s in them, not their names, and only among files that are wholly on this device. The copies you delete stay in their chats and download again when you open them.", // en
-  "strict.lineMedia": "Media from strangers waits until you tap it", // en
+  "business.labels.chats_other": "{count} chatov",
+  "business.labels.chats_few": "{count} chaty",
+  "business.labels.chats_many": "{count} chatu",
+  "business.labels.limit": "Môžete mať najviac {max} štítkov.",
+  "business.labels.empty": "Zatiaľ žiadne štítky.",
+  "business.labels.default.newCustomer": "Nový zákazník",
+  "business.labels.default.newOrder": "Nová objednávka",
+  "business.labels.default.pendingPayment": "Čaká na platbu",
+  "business.labels.default.paid": "Zaplatené",
+  "business.labels.default.orderComplete": "Objednávka dokončená",
+  "business.items.title": "Katalóg",
+  "business.items.empty": "Pridajte, čo predávate: fotku, názov a cenu. Zákazníci to uvidia vo vašom profile a každú položku môžete poslať do chatu.",
+  "business.items.add": "Pridať položku",
+  "business.items.edit": "Upraviť položku",
+  "business.items.count": "{count} z {max}",
+  "business.items.photos": "Fotky",
+  "business.items.addPhoto": "Pridať fotku",
+  "business.items.removePhoto": "Odstrániť fotku",
+  "business.items.photosHint": "Najviac {max} fotiek. Prvá sa zobrazí v katalógu.",
+  "business.items.name": "Názov",
+  "business.items.price": "Cena",
+  "business.items.priceHint": "Nechajte prázdne, ak cenu nechcete zobraziť",
+  "business.items.currency": "Mena",
+  "business.items.description": "Popis",
+  "business.items.link": "Odkaz",
+  "business.items.linkHint": "Webová stránka tejto položky, ak nejakú má",
+  "business.items.delete": "Odstrániť z katalógu",
+  "business.items.deleteTitle": "Odstrániť túto položku?",
+  "business.items.deleteBody": "Zmizne z katalógu. Karty, ktoré ste už poslali, zostanú vo svojich chatoch.",
+  "business.items.saved": "Položka uložená",
+  "business.items.removed": "Položka odstránená",
+  "business.items.uploading": "Pridáva sa fotka…",
+  "business.items.full": "Váš katalóg je plný (najviac {max} položiek). Odstráňte jednu a pridajte ďalšiu.",
+  "business.items.photoFailed": "Túto fotku sa nepodarilo pridať. Skúste inú.",
 };

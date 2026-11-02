@@ -19,6 +19,7 @@ export const fa: Translation<typeof en> = {
   "playVideo": "پخش ویدیو",
   "videoLength": "ویدیو · {length}",
   "tapToLoad": "برای بارگذاری ضربه بزنید",
+  "notContact": "از مخاطبان شما نیست",
   "loadPhoto": "بارگذاری عکس",
   "loadPhotos_one": "بارگذاری {count} عکس",
   "loadPhotos_other": "بارگذاری {count} عکس",
@@ -328,8 +329,7 @@ export const fa: Translation<typeof en> = {
   "scan.filter.color": "رنگی",
   "scan.filter.gray": "خاکستری",
   "scan.send": "ارسال",
+  "scan.reading": "در حال خواندن متن…",
+  "scan.skipReading": "رد کردن خواندن متن",
   "viewer.playMotion": "پخش حرکت",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

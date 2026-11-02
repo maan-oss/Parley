@@ -159,24 +159,24 @@ export const sv: Translation<typeof en> = {
   "event.remind.formHint": "Alla som svarar Kommer får en påminnelse då. Var och en kan ändra sin egen.",
   "event.withGuests_one": "{name} +{count}", // en
   "event.withGuests_other": "{name} +{count}", // en
-  "event.repeat.weekly": "Every week", // en
-  "event.repeat.monthly": "Every month", // en
-  "event.repeat.none": "Doesn’t repeat", // en
-  "event.repeat.label": "Repeats", // en
-  "event.theirTime": "{time} in {place}, {name}’s time", // en
-  "event.yourZoneTime": "{time} in {place}, where you made it", // en
-  "event.guests_one": "Bringing {count} guest", // en
-  "event.guests_other": "Bringing {count} guests", // en
-  "event.guestLess": "One guest fewer", // en
-  "event.guestMore": "One more guest", // en
-  "event.joinCall": "Join call", // en
-  "event.details": "What’s it about? (optional)", // en
-  "event.ends": "Ends", // en
-  "event.endsBefore": "It has to end after it starts.", // en
-  "event.allowGuests": "Guests can bring someone", // en
-  "event.callLink": "Add a call link", // en
-  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
-  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.repeat.weekly": "Varje vecka",
+  "event.repeat.monthly": "Varje månad",
+  "event.repeat.none": "Upprepas inte",
+  "event.repeat.label": "Upprepas",
+  "event.theirTime": "{time} i {place}, tid för {name}",
+  "event.yourZoneTime": "{time} i {place}, där ni skapade det",
+  "event.guests_one": "Tar med {count} gäst",
+  "event.guests_other": "Tar med {count} gäster",
+  "event.guestLess": "En gäst färre",
+  "event.guestMore": "En gäst till",
+  "event.joinCall": "Gå med i samtalet",
+  "event.details": "Vad handlar det om? (valfritt)",
+  "event.ends": "Slutar",
+  "event.endsBefore": "Det måste sluta efter att det har börjat.",
+  "event.allowGuests": "Gäster får ta med någon",
+  "event.callLink": "Lägg till en samtalslänk",
+  "event.callLinkNote": "Personer kan gå med i ett Parley-videosamtal för det från evenemanget.",
+  "event.callLinkFailed": "Samtalslänken kunde inte skapas. Evenemanget skickades inte.",
   "event.calendar.action": "Lägg till i kalender",
   "event.calendar.title": "Lägg till i kalender",
   "event.calendar.google": "Google Kalender",
@@ -222,6 +222,21 @@ export const sv: Translation<typeof en> = {
   "voice.pause": "Pausa röstmeddelandet",
   "voice.yours": "Ert röstmeddelande",
   "voice.transcript": "Utskrift",
+  "voice.transcribe": "Transkribera",
+  "voice.transcriptHere": "Utskrift, gjord på den här enheten",
+  "voice.transcribing": "Transkriberar…",
+  "voice.transcribingPercent": "Transkriberar… {percent}",
+  "voice.gettingReady": "Gör {language} redo på den här enheten…",
+  "voice.gettingReadyPhone": "Gör {language} redo på den här telefonen…",
+  "voice.readyLater": "{language} laddas ned till den här telefonen. Försök igen om en stund.",
+  "voice.cantPhone": "Den här telefonen kan ännu inte transkribera röstmeddelanden",
+  "voice.cantBrowser": "Den här webbläsaren kan ännu inte transkribera röstmeddelanden",
+  "voice.cantLanguage": "Den här enheten kan ännu inte transkribera {language}",
+  "voice.cantLanguagePhone": "Den här telefonen kan ännu inte transkribera {language}",
+  "voice.noWords": "Inga ord hördes i det här röstmeddelandet.",
+  "voice.tooLong": "Det här röstmeddelandet är för långt för att transkriberas på den här telefonen.",
+  "voice.needsMicrophone": "Android låter bara Parley transkribera röstmeddelanden med behörighet till mikrofonen.",
+  "voice.transcribeFailed": "Det gick inte att transkribera det här röstmeddelandet. Försök igen om en stund.",
   "voice.theirs": "Ett röstmeddelande",
   "voice.record": "Spela in ett röstmeddelande",
   "voice.recording": "Spelar in…",
@@ -261,6 +276,8 @@ export const sv: Translation<typeof en> = {
   "videoNote.theirs": "Ett videomeddelande",
   "mention.message": "Meddelande {name}",
   "mention.everyone": "Alla i gruppen",
+  "mention.tag_one": "Nämn · {count} person",
+  "mention.tag_other": "Nämn · {count} personer",
   "mention.list": "Nämn någon",
   "composer.placeholder": "Meddelande",
   "composer.editPlaceholder": "Redigera meddelandet",
@@ -464,6 +481,8 @@ export const sv: Translation<typeof en> = {
   "forward.manyNote": "Vidarebefordrat många gånger. För att bromsa rykten kan det skickas till en chatt i taget.",
   "forward.limitChats": "Ni kan vidarebefordra till upp till {count} chattar åt gången",
   "forward.limitGroups": "Ett vidarebefordrat meddelande kan skickas till en grupp i taget",
+  "forward.viralOff": "I den här gruppen kan bara admins dela ofta vidarebefordrade meddelanden",
+  "forward.viralOffShort": "Bara admins kan dela det här i gruppen",
   "forward.noMatch": "Inga chattar matchar ”{query}”",
   "forward.noChats": "Inga chattar att vidarebefordra till än",
   "forward.doneChats_one": "Vidarebefordrat till {count} chatt",
@@ -572,7 +591,7 @@ export const sv: Translation<typeof en> = {
   "pay.form.total": "Totalt",
   "pay.form.amount": "Belopp",
   "pay.form.limit": "Upp till {max} per betalning",
-  "pay.form.each_one": "{each} from {count} person", // en
+  "pay.form.each_one": "{each} från {count} person",
   "pay.form.each_other": "{each} vardera från {count} personer",
   "pay.form.eachWithYou_one": "{each} vardera, delat mellan er och {count} annan",
   "pay.form.eachWithYou_other": "{each} vardera, delat mellan er och {count} andra",
@@ -707,7 +726,24 @@ export const sv: Translation<typeof en> = {
   "pdf.share": "Dela",
   "pdf.zoomIn": "Zooma in",
   "pdf.zoomOut": "Zooma ut",
+  "pdf.copyText": "Kopiera text",
+  "pdf.textCopied": "Texten har kopierats",
+  "pdf.copyFailed": "Texten kunde inte kopieras",
   "pdf.label": "{name}, PDF", // en
+  "pdf.find.open": "Sök i dokumentet",
+  "pdf.find.label": "Sök i dokumentet",
+  "pdf.find.placeholder": "Sök i dokumentet",
+  "pdf.find.close": "Stäng sökningen",
+  "pdf.find.next": "Nästa träff",
+  "pdf.find.previous": "Föregående träff",
+  "pdf.find.count": "{n} av {count}",
+  "pdf.find.countMore": "{n} av {count}+",
+  "pdf.find.none": "Inga träffar",
+  "pdf.find.searching": "Söker…",
+  "pdf.pages.show": "Sidor",
+  "pdf.pages.page": "Sida {n}",
+  "pdf.pages.hits_one": "Sida {n}, {count} träff",
+  "pdf.pages.hits_other": "Sida {n}, {count} träffar",
   "doc.viewerLabel": "{name}", // en
   "doc.noPreview": "Parley kan inte visa den här typen av fil. Öppna den i en annan app eller spara den.",
   "doc.openElsewhere": "Öppna i en annan app",
@@ -715,8 +751,17 @@ export const sv: Translation<typeof en> = {
   "doc.cutShort": "Visar början av en lång fil. Spara den för att se hela.",
   "pinSheet.always": "Tills jag lossar det",
   "pinned.noEnd": "Tills någon lossar det",
-  "pinNotice": "{name} pinned a message", // en
-  "pinNoticeYou": "You pinned a message", // en
+  "linkCheck.title": "Kontrollera länken först",
+  "linkCheck.lookalike": "Den använder namnet {brand}, men leder till {host}, som inte är en webbplats från {brand}. Bedrägerilänkar lånar ofta namnet på en bank eller en app.",
+  "linkCheck.letters": "Adressen använder bokstäver från ett annat alfabet som liknar våra. Det är ett vanligt knep för att se ut som en webbplats ni känner till.",
+  "linkCheck.number": "Den leder till ett rent nummer i stället för en webbplats namn, vilket riktiga banker och butiker inte använder.",
+  "linkCheck.short": "Det är en förkortad länk, så ni ser inte vart den leder förrän den öppnas.",
+  "linkCheck.app": "Den laddar ned en appfil. En app från ett meddelande kan ta över er telefon.",
+  "linkCheck.note": "Parley kontrollerar länkar på er telefon. Ingenting om den här länken skickades någonstans.",
+  "linkCheck.open": "Öppna ändå",
+  "linkCheck.cancel": "Öppna inte",
+  "pinNotice": "{name} fäste ett meddelande",
+  "pinNoticeYou": "Ni fäste ett meddelande",
   "poll.ends": "Omröstningen stänger",
   "poll.end.never": "Aldrig",
   "poll.end.hour": "Om 1 timme",
@@ -725,84 +770,39 @@ export const sv: Translation<typeof en> = {
   "poll.end.week": "Om 7 dagar",
   "poll.endsAt": "{choice} · Stänger {when}",
   "poll.closed": "Omröstningen är stängd",
-  "poll.closes": "Closes {when}", // en
-  "poll.quiz": "Quiz", // en
-  "poll.hiddenVoters": "Votes are anonymous", // en
-  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
-  "poll.viewResults": "View results", // en
-  "poll.addedBy": "added by {name}", // en
-  "poll.addYours": "Your option", // en
-  "poll.optionExists": "That option is already in the poll", // en
-  "poll.why": "Why:", // en
-  "poll.answerToSee": "Answer to see the results", // en
-  "poll.rightAnswer": "Right answer", // en
-  "poll.quizMode": "Quiz", // en
-  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
-  "poll.pickRight": "Mark {option} as the right answer", // en
-  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
-  "poll.explain": "Why it’s right (optional)", // en
-  "poll.hideVoters": "Hide who voted", // en
-  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
-  "poll.letAdd": "Let people add options", // en
+  "poll.closes": "Stänger {when}",
+  "poll.quiz": "Frågesport",
+  "poll.hiddenVoters": "Röster är anonyma",
+  "poll.hiddenNote": "Den här omröstningen visar inte vem som har röstat, inte ens för den som skapade den.",
+  "poll.viewResults": "Visa resultat",
+  "poll.addedBy": "tillagt av {name}",
+  "poll.addYours": "Ert alternativ",
+  "poll.optionExists": "Det alternativet finns redan i omröstningen",
+  "poll.why": "Varför:",
+  "poll.answerToSee": "Svara för att se resultatet",
+  "poll.rightAnswer": "Rätt svar",
+  "poll.quizMode": "Frågesport",
+  "poll.quizModeNote": "Välj rätt svar. Personer ser det när de har svarat och kan inte ändra sitt svar.",
+  "poll.pickRight": "Markera {option} som rätt svar",
+  "poll.pickRightFirst": "Tryck på cirkeln bredvid rätt svar",
+  "poll.explain": "Varför det är rätt (valfritt)",
+  "poll.hideVoters": "Dölj vem som har röstat",
+  "poll.hideVotersNote": "Alla ser hur många som har röstat på varje alternativ, men inte vem.",
+  "poll.letAdd": "Låt personer lägga till alternativ",
   "keyChanged": "Säkerhetsnumret för {name} har ändrats. Tryck för att kontrollera det.",
-  "pdf.copyText": "Copy text", // en
-  "pdf.textCopied": "Text copied", // en
-  "pdf.copyFailed": "Couldn’t copy the text", // en
-  "pdf.find.open": "Find in document", // en
-  "pdf.find.label": "Find in document", // en
-  "pdf.find.placeholder": "Find in document", // en
-  "pdf.find.close": "Close find", // en
-  "pdf.find.next": "Next match", // en
-  "pdf.find.previous": "Previous match", // en
-  "pdf.find.count": "{n} of {count}", // en
-  "pdf.find.countMore": "{n} of {count}+", // en
-  "pdf.find.none": "No matches", // en
-  "pdf.find.searching": "Searching…", // en
-  "pdf.pages.show": "Pages", // en
-  "pdf.pages.page": "Page {n}", // en
-  "pdf.pages.hits_one": "Page {n}, {count} match", // en
-  "pdf.pages.hits_other": "Page {n}, {count} matches", // en
-  "linkCheck.title": "Check this link first", // en
-  "linkCheck.lookalike": "It uses {brand}’s name, but it goes to {host}, which isn’t a {brand} website. Scam links often borrow a bank’s or an app’s name.", // en
-  "linkCheck.letters": "Its address uses letters from another alphabet that look like ours. It’s a common trick to pass for a website you know.", // en
-  "linkCheck.number": "It goes to a bare number instead of a website’s name, which real banks and shops don’t use.", // en
-  "linkCheck.short": "It’s a shortened link, so you can’t see where it goes until it opens.", // en
-  "linkCheck.app": "It downloads an app file. An app from a message can take over your phone.", // en
-  "linkCheck.note": "Parley checks links on your phone. Nothing about this link was sent anywhere.", // en
-  "linkCheck.open": "Open anyway", // en
-  "linkCheck.cancel": "Don’t open", // en
-  "mention.tag_one": "Tag · {count} person", // en
-  "mention.tag_other": "Tag · {count} people", // en
-  "voice.transcribe": "Transcribe", // en
-  "voice.transcriptHere": "Transcript, written down on this device", // en
-  "voice.transcribing": "Writing it down…", // en
-  "voice.transcribingPercent": "Writing it down… {percent}", // en
-  "voice.gettingReady": "Getting {language} ready on this device…", // en
-  "voice.gettingReadyPhone": "Getting {language} ready on this phone…", // en
-  "voice.readyLater": "{language} is downloading to this phone. Try again in a little while.", // en
-  "voice.cantPhone": "This phone can’t write down voice messages yet", // en
-  "voice.cantBrowser": "This browser can’t write down voice messages yet", // en
-  "voice.cantLanguage": "This device can’t write down {language} yet", // en
-  "voice.cantLanguagePhone": "This phone can’t write down {language} yet", // en
-  "voice.noWords": "No words were heard in this voice message.", // en
-  "voice.tooLong": "This voice message is too long to write down on this phone.", // en
-  "voice.needsMicrophone": "Android lets Parley write down voice messages only with the microphone permission.", // en
-  "voice.transcribeFailed": "This voice message couldn’t be written down. Try again in a moment.", // en
-  "forward.viralOff": "In this group, only admins can share messages forwarded many times", // en
-  "forward.viralOffShort": "Only admins can share this here", // en
-  "preview.product": "Item", // en
-  "preview.productNamed": "Item · {name}", // en
+  "preview.product": "Vara",
+  "preview.productNamed": "Vara · {name}",
   "business.headerLine": "{category} · {seen}", // en
-  "business.greetingNote": "From {name}’s business profile, shown by your app. It isn’t a message, so nothing in your chat changes.", // en
-  "business.awayTitle": "{name} is away", // en
-  "business.awayHide": "Hide", // en
-  "business.asking": "Asking about", // en
-  "business.product.view": "View", // en
-  "business.quick.list": "Quick replies", // en
-  "business.quick.manage": "Manage", // en
-  "business.attach": "Catalogue", // en
-  "business.sendTitle": "Send an item", // en
-  "business.sendEmpty": "Your catalogue is empty. Add items in Settings, under Business tools.", // en
-  "business.sendOpen": "Open Business tools", // en
-  "business.sendFailed": "Your catalogue didn’t load. Try again.", // en
+  "business.greetingNote": "Från företagsprofilen för {name}, visad av er app. Det är inte ett meddelande, så ingenting ändras i er chatt.",
+  "business.awayTitle": "{name} är borta",
+  "business.awayHide": "Dölj",
+  "business.asking": "Frågar om",
+  "business.product.view": "Visa",
+  "business.quick.list": "Snabbsvar",
+  "business.quick.manage": "Hantera",
+  "business.attach": "Katalog",
+  "business.sendTitle": "Skicka en vara",
+  "business.sendEmpty": "Er katalog är tom. Lägg till varor i Inställningar, under Företagsverktyg.",
+  "business.sendOpen": "Öppna Företagsverktyg",
+  "business.sendFailed": "Er katalog kunde inte laddas. Försök igen.",
 };

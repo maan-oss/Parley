@@ -13,6 +13,13 @@ export const sv: Translation<typeof en> = {
   "memberAdmin": "{name}, admin", // en
   "members_one": "{count} medlem",
   "members_other": "{count} medlemmar",
+  "membersSeeAll_one": "See all {count}", // en
+  "membersSeeAll_other": "See all {count}", // en
+  "membersSeeAllHint": "Search by name or username", // en
+  "membersSearch": "Search members", // en
+  "membersNoMatch": "No member matches “{query}”", // en
+  "membersFound_one": "{count} member found", // en
+  "membersFound_other": "{count} members found", // en
   "subtitle.group_one": "Grupp · {count} medlem",
   "subtitle.group_other": "Grupp · {count} medlemmar",
   "subtitle.channel_one": "Kanal · {count} medlem",
@@ -203,6 +210,11 @@ export const sv: Translation<typeof en> = {
   "translate.tipOne": "Om ni vill översätta ett enda meddelande trycker ni och håller kvar på det, och väljer sedan Översätt.",
   "translate.tipOriginal": "Under en översättning trycker ni på Visa original för att se orden som de skickades.",
   "translate.tipPrivacy": "Parleys översättningstjänst gör översättningen. Bara ni ser resultatet, och era egna meddelanden skickas precis som ni skrev dem.",
+  "translate.tipDevice": "Den här enheten översätter själv när den kan, så att orden stannar på den. Bara ni ser resultatet, och era egna meddelanden skickas precis som ni skrev dem.",
+  "translate.server": "Använd Parleys server",
+  "translate.serverOn": "När den här enheten inte kan skickas orden till Parleys server, som inte sparar något.",
+  "translate.serverOff": "Bara den här enheten översätter. Meddelanden som den inte kan översätta förblir som de är.",
+  "translate.serverAsk": "Parley frågar första gången den här enheten inte kan översätta ett meddelande.",
   "privacy.name": "Chattintegritet",
   "privacy.onShort": "Ingen export, vidarebefordran eller sparande av media",
   "privacy.offShort": "Stoppa export, vidarebefordran och sparande av media",
@@ -323,6 +335,19 @@ export const sv: Translation<typeof en> = {
   "notify.vibrateLong": "Lång",
   "notify.vibrateNone": "Den här enheten vibrerar inte för Parley. Valet gäller ändå på er telefon.",
   "notify.vibrateHint": "Ett meddelande i den här chatten vibrerar så här medan Parley är öppet, och dess aviseringar gör det där telefonen tillåter det.",
+  "mediaDownload.title": "Automatisk nedladdning av media",
+  "mediaDownload.default": "Standard",
+  "mediaDownload.always": "Alltid",
+  "mediaDownload.never": "Aldrig",
+  "mediaDownload.defaultSub": "Som era listor i Inställningar anger för varje nätverk",
+  "mediaDownload.alwaysSub": "Foton, videor, ljud och dokument laddas ned av sig själva på alla nätverk",
+  "mediaDownload.alwaysGroupSub": "Allt laddas ned av sig självt på alla nätverk, från alla här, oavsett om de är kontakter",
+  "mediaDownload.neverSub": "Allt väntar tills ni trycker på det",
+  "mediaDownload.rowDefault": "Standard: som Inställningar säger",
+  "mediaDownload.rowAlways": "Alltid: laddas ned av sig självt",
+  "mediaDownload.rowNever": "Aldrig: väntar på ett tryck",
+  "mediaDownload.note": "Era egna media visas alltid. En fil på över 100 MB väntar alltid på ett tryck.",
+  "mediaDownload.waitingNote": "Tills ni accepterar den här chatten väntar media från personer som inte är era kontakter på ett tryck, oavsett vad ni väljer här.",
   "notify.summary": "{tone} · {vibration} vibrering",
   "notify.note": "Gäller bara den här chatten, på alla era enheter. Aviseringar medan Parley är stängt använder telefonens egna ljud och kommer tyst när chatten är inställd på ljudlös.",
   "common.title_one": "{count} gemensam grupp",
@@ -354,74 +379,49 @@ export const sv: Translation<typeof en> = {
   "encryption.scan.otherBody": "Be {name} öppna säkerhetsnumret för er chatt och visa koden.",
   "encryption.scan.noCamera": "Kameran är inte tillgänglig",
   "encryption.scan.noCameraBody": "Tillåt kameran för Parley, eller jämför siffrorna med {name} i stället.",
-  "encryption.directory.checking": "Checking Parley’s key directory…", // en
-  "encryption.directory.checked": "Checked in Parley’s key directory · {when}", // en
-  "encryption.directory.unchecked": "Not checked in Parley’s key directory yet", // en
-  "encryption.directory.how": "How this works", // en
-  "encryption.directory.failed": "These keys don’t match Parley’s key directory", // en
-  "encryption.directory.failedBody": "Your app couldn’t confirm that the keys it was given for {name} are the ones Parley lists for everyone. Compare safety numbers in person before you share anything private.", // en
-  "encryption.directory.howTitle": "Key directory", // en
-  "encryption.directory.howHeading": "Everyone sees the same list of keys", // en
-  "encryption.directory.howIntro": "Your app checked that the keys it uses to encrypt to {name} are in Parley’s key directory.", // en
-  "encryption.directory.howFailed": "This time the check failed: the keys your app was given for {name} weren’t in the list everyone sees, or the list wasn’t the one your app saw before.", // en
-  "encryption.directory.howList": "The key directory is a public list of every key Parley hands out. Keys are only ever added to it. Nothing in it can be changed or taken out.", // en
-  "encryption.directory.howSame": "Everyone’s app sees the same list. Each time yours looks, it checks that the list has only grown since the last time.", // en
-  "encryption.directory.howFool": "To slip in a key that isn’t {name}’s, Parley would have to show different lists to different people. Your app checks for that.", // en
-  "encryption.directory.howOwn": "{name}’s app watches the list for their own account and warns them if a key shows up that isn’t one of their devices. Yours does the same for you.", // en
-  "encryption.directory.howFoot": "This happens on its own, in the background. Comparing safety numbers in person is still the surest check.", // en
-  "translate.tipDevice": "This device does the translating when it can, so the words stay on it. Only you see the result, and your own messages go as you wrote them.", // en
-  "translate.server": "Use Parley’s server", // en
-  "translate.serverOn": "When this device can’t, the words go to Parley’s server, which keeps nothing.", // en
-  "translate.serverOff": "Only this device translates. Messages it can’t do stay as they are.", // en
-  "translate.serverAsk": "Parley asks the first time this device can’t translate a message.", // en
-  "business.mark": "Business", // en
-  "business.markLabel": "Business account", // en
-  "business.hours": "Hours", // en
-  "business.openNow": "Open now", // en
-  "business.closedNow": "Closed now", // en
-  "business.awayNow": "Away right now", // en
-  "business.closesAt": "Closes at {time}", // en
-  "business.opensToday": "Opens today at {time}", // en
-  "business.opensTomorrow": "Opens tomorrow at {time}", // en
-  "business.opensOn": "Opens {day} at {time}", // en
-  "business.allDay": "Open 24 hours", // en
-  "business.closedDay": "Closed", // en
+  "encryption.directory.checking": "Kontrollerar Parleys nyckelregister…",
+  "encryption.directory.checked": "Kontrollerat i Parleys nyckelregister · {when}",
+  "encryption.directory.unchecked": "Inte kontrollerat i Parleys nyckelregister än",
+  "encryption.directory.how": "Så fungerar det",
+  "encryption.directory.failed": "De här nycklarna stämmer inte med Parleys nyckelregister",
+  "encryption.directory.failedBody": "Er app kunde inte bekräfta att nycklarna som den fick för {name} är de som Parley listar för alla. Jämför säkerhetsnummer i person innan ni delar något privat.",
+  "encryption.directory.howTitle": "Nyckelregister",
+  "encryption.directory.howHeading": "Alla ser samma lista över nycklar",
+  "encryption.directory.howIntro": "Er app kontrollerade att nycklarna som den använder för att kryptera till {name} finns i Parleys nyckelregister.",
+  "encryption.directory.howFailed": "Den här gången misslyckades kontrollen: nycklarna som er app fick för {name} fanns inte i listan som alla ser, eller så var listan inte den som er app har sett tidigare.",
+  "encryption.directory.howList": "Nyckelregistret är en offentlig lista över alla nycklar som Parley delar ut. Nycklar läggs bara till. Inget i det kan ändras eller tas bort.",
+  "encryption.directory.howSame": "Allas appar ser samma lista. Varje gång er app tittar kontrollerar den att listan bara har vuxit sedan sist.",
+  "encryption.directory.howFool": "För att smuggla in en nyckel som inte tillhör {name} skulle Parley behöva visa olika listor för olika personer. Er app kontrollerar just det.",
+  "encryption.directory.howOwn": "Appen hos {name} bevakar listan för det egna kontot och varnar om en nyckel dyker upp som inte hör till någon av de egna enheterna. Er app gör samma sak åt er.",
+  "encryption.directory.howFoot": "Det här sker av sig självt i bakgrunden. Att jämföra säkerhetsnummer i person är fortfarande den säkraste kontrollen.",
+  "business.mark": "Företag",
+  "business.markLabel": "Företagskonto",
+  "business.hours": "Öppettider",
+  "business.openNow": "Öppet nu",
+  "business.closedNow": "Stängt nu",
+  "business.awayNow": "Borta just nu",
+  "business.closesAt": "Stänger kl. {time}",
+  "business.opensToday": "Öppnar idag kl. {time}",
+  "business.opensTomorrow": "Öppnar i morgon kl. {time}",
+  "business.opensOn": "Öppnar {day} kl. {time}",
+  "business.allDay": "Öppet dygnet runt",
+  "business.closedDay": "Stängt",
   "business.dayHours": "{open} – {close}", // en
-  "business.theirTime": "Times are {city} time", // en
-  "business.address": "Address", // en
-  "business.website": "Website", // en
-  "business.email": "Email", // en
-  "business.catalogue": "Catalogue", // en
-  "business.catalogueCount_one": "{count} item", // en
-  "business.catalogueCount_other": "{count} items", // en
-  "business.catalogueEmpty": "Nothing in the catalogue yet.", // en
-  "business.catalogueFailed": "The catalogue didn’t load.", // en
-  "business.publicNote": "A business profile is public. Your chats with a business are end-to-end encrypted, like every chat on Parley.", // en
-  "business.item.ask": "Ask about this", // en
-  "business.item.openLink": "Open link", // en
-  "business.item.noPrice": "Ask for price", // en
-  "business.item.photo": "Photo {n} of {count}", // en
-  "business.item.open": "Open {name}", // en
-  "business.labels": "Labels", // en
-  "business.labelsNone": "None", // en
-  "mediaDownload.title": "Media auto-download", // en
-  "mediaDownload.default": "Default", // en
-  "mediaDownload.always": "Always", // en
-  "mediaDownload.never": "Never", // en
-  "mediaDownload.defaultSub": "As your lists in Settings say for each network", // en
-  "mediaDownload.alwaysSub": "Photos, videos, audio and documents load by themselves on any network", // en
-  "mediaDownload.alwaysGroupSub": "Everything loads by itself on any network, from everyone here, contacts or not", // en
-  "mediaDownload.neverSub": "Everything waits until you tap it", // en
-  "mediaDownload.rowDefault": "Default: as Settings says", // en
-  "mediaDownload.rowAlways": "Always: loads by itself", // en
-  "mediaDownload.rowNever": "Never: waits for a tap", // en
-  "mediaDownload.note": "Your own media always shows. A file over 100 MB always waits for a tap.", // en
-  "mediaDownload.waitingNote": "Until you accept this chat, media from people who aren’t your contacts waits for a tap, whatever you pick here.", // en
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "business.theirTime": "Tiderna anges i tid för {city}",
+  "business.address": "Adress",
+  "business.website": "Webbplats",
+  "business.email": "E-post",
+  "business.catalogue": "Katalog",
+  "business.catalogueCount_one": "{count} vara",
+  "business.catalogueCount_other": "{count} varor",
+  "business.catalogueEmpty": "Inget i katalogen än.",
+  "business.catalogueFailed": "Katalogen kunde inte laddas.",
+  "business.publicNote": "En företagsprofil är offentlig. Era chattar med ett företag är krypterade från början till slut, precis som alla chattar på Parley.",
+  "business.item.ask": "Fråga om den här",
+  "business.item.openLink": "Öppna länk",
+  "business.item.noPrice": "Fråga om pris",
+  "business.item.photo": "Foto {n} av {count}",
+  "business.item.open": "Öppna {name}",
+  "business.labels": "Etiketter",
+  "business.labelsNone": "Inga",
 };

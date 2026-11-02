@@ -85,13 +85,13 @@ export const uz: Translation<typeof en> = {
   "favorites.rowTitle": "Sevimli",
   "favorites.rowHint": "Sevimlilarda ko‘rsatiladi",
   "folders.new": "Yangi jild",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
+  "folders.auto": "O‘zi qo‘shsin",
+  "folders.leaveOut": "Qo‘shilmasin",
+  "folders.rule.groups": "Barcha guruhlar",
+  "folders.rule.direct": "Barcha shaxsiy suhbatlar",
+  "folders.rule.unread": "Barcha o‘qilmagan suhbatlar",
+  "folders.rule.excludeMuted": "Ovozsiz suhbatlar",
+  "folders.rule.excludeRead": "O‘qilgan suhbatlar",
   "folders.edit": "Jildni tahrirlash",
   "folders.name": "Jild nomi",
   "folders.chats": "Bu jildagi suhbatlar",
@@ -334,11 +334,11 @@ export const uz: Translation<typeof en> = {
   "select.unfavourited_one": "{count} ta suhbat sevimlilardan olib tashlandi",
   "select.unfavourited_other": "{count} ta suhbat sevimlilardan olib tashlandi",
   "alert.reacted": "Xabaringizga reaksiya bildirdi",
-  "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.on": "Yorliqlar: {names}",
+  "labels.menu": "Suhbatga yorliq qo‘yish",
+  "labels.sheetTitle": "Suhbatga yorliq qo‘yish",
+  "labels.sheetHint": "Bu suhbatda bo‘lishi kerak yorliqlarni belgilang.",
+  "labels.none": "Hali yorliqlaringiz yo‘q. Yorliq yarating, so‘ng uni shu suhbatga qo‘ying.",
+  "labels.new": "Yangi yorliq",
+  "labels.saved": "Yorliqlar saqlandi",
 };

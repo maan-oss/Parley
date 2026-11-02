@@ -46,10 +46,10 @@ export const es: Translation<typeof en> = {
   "voiceChat.ended": "Chat de voz finalizado",
   "voiceChat.joined_one": "Se unió {count} persona",
   "voiceChat.joined_other": "Se unieron {count} personas",
+  "voiceChat.raiseHand": "Levantar la mano",
+  "voiceChat.lowerHand": "Bajar la mano",
+  "voiceChat.handUp": "Mano levantada",
+  "voiceChat.react": "Reaccionar",
+  "voiceChat.reactWith": "Reaccionar con {emoji}",
   "voiceChat.noMic": "Parley necesita tu micrófono para unirte al chat de voz.",
-  "voiceChat.raiseHand": "Raise hand", // en
-  "voiceChat.lowerHand": "Lower hand", // en
-  "voiceChat.handUp": "Hand raised", // en
-  "voiceChat.react": "React", // en
-  "voiceChat.reactWith": "React with {emoji}", // en
 };

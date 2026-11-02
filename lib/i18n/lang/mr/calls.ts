@@ -172,7 +172,7 @@ export const mr: Translation<typeof en> = {
   "ongoing.join": "सामील व्हा",
   "ongoing.joinName": "{name} च्या कॉलमध्ये सामील व्हा",
   "footer.encrypted": "तुमचे वैयक्तिक कॉल एंड-टू-एंड एन्क्रिप्टेड आहेत",
-  "log.repeat": "({count})",
+  "log.repeat": "({count})", // en
   "lobby.askToJoin": "सामील होण्याची विनंती करा",
   "lobby.needsApproval": "तुम्ही सामील होण्याची विनंती केल्यावर {name} तुम्हाला आत घेतील.",
   "waitRoom.waiting": "{name} तुम्हाला आत घेईपर्यंत वाट पाहत आहे",
@@ -329,7 +329,7 @@ export const mr: Translation<typeof en> = {
   "link.detailInCall_other": "आता कॉलमध्ये {count} व्यक्ती",
   "link.detailWorks": "{time} पर्यंत चालेल",
   "link.detailWorksTomorrow": "उद्या {time} पर्यंत चालेल",
-  "link.entryMine": "{kind} · {detail}",
+  "link.entryMine": "{kind} · {detail}", // en
   "link.entryFrom": "{detail} · {name} कडून",
   "link.labelMine": "कॉल लिंक, {detail}",
   "link.labelFrom": "{name} कडून कॉल लिंक, {detail}",

@@ -67,6 +67,8 @@ export const hi: Translation<typeof en> = {
   "admin.onlyAdmins": "सिर्फ़ एडमिन",
   "admin.note": "एडमिन ये सब हमेशा कर सकते हैं। बदलाव ग्रुप में सबको दिखते हैं।",
   "admin.tags": "सदस्यों के टैग सेट करें",
+  "admin.viral": "कई बार फ़ॉरवर्ड किए गए मैसेज शेयर करना",
+  "admin.viralText": "चेन मैसेज और अफ़वाहें अक्सर “कई बार फ़ॉरवर्ड किया गया” के रूप में आती हैं। “सिर्फ़ एडमिन” चुनने पर बाकी सदस्य उन्हें इस ग्रुप में फ़ॉरवर्ड नहीं कर सकते।",
   "admin.tagsText": "सभी: हर सदस्य अपना टैग खुद सेट करता है, और एडमिन किसी का भी सेट कर सकते हैं। सिर्फ़ एडमिन: टैग सिर्फ़ एडमिन सेट करते हैं।",
   "tags.yours": "आपका सदस्य टैग",
   "tags.addHint": "यहाँ आपके नाम के साथ दिखने वाला छोटा लेबल, जैसे “ख़ज़ांची”",
@@ -119,7 +121,7 @@ export const hi: Translation<typeof en> = {
   "refused.ok": "ठीक है",
   "broadcast.recipients_one": "{count} प्राप्तकर्ता",
   "broadcast.recipients_other": "{count} प्राप्तकर्ता",
-  "broadcast.separator": ", ",
+  "broadcast.separator": ", ", // en
   "broadcast.namesMore": "{names} और {count} अन्य",
   "broadcast.chosen": "चुने गए",
   "broadcast.remove": "{name} को हटाएँ",
@@ -154,9 +156,9 @@ export const hi: Translation<typeof en> = {
   "broadcast.readBy": "किसने पढ़ा",
   "broadcast.deliveredTo": "किसे मिला",
   "broadcast.notDelivered": "अभी नहीं मिला",
-  "broadcast.groupCount": "{title} · {count}",
+  "broadcast.groupCount": "{title} · {count}", // en
   "broadcast.sendingToList": "{recipients} को भेजा जा रहा है…",
-  "broadcast.at": "{day} · {time}",
+  "broadcast.at": "{day} · {time}", // en
   "broadcast.backToList": "लिस्ट पर वापस जाएँ",
   "broadcast.subtitle": "ब्रॉडकास्ट लिस्ट · {recipients}",
   "broadcast.created": "{when} को बनाई गई",
@@ -184,6 +186,4 @@ export const hi: Translation<typeof en> = {
   "safety.stay": "रुकें",
   "safety.quiet": "आप चुनने तक इसके मैसेज छिपे रहते हैं और इससे कोई आवाज़ नहीं आती।",
   "safety.left": "आपने ग्रुप छोड़ दिया",
-  "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
 };

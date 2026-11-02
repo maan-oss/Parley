@@ -127,7 +127,7 @@ export const da: Translation<typeof en> = {
   "reason.nearbyUnder": "Under 1 km fra dig",
   "reason.language": "Taler {languages}",
   "reason.interest": "Kan lide {interests}",
-  "reason.mutual_one": "{count} friend in common", // en
+  "reason.mutual_one": "{count} fælles ven",
   "reason.mutual_other": "{count} fælles venner",
   "sayHi.title": "Sig hej til {name}",
   "sayHi.text": "Tilføj gerne en kort note. {name} kan acceptere eller afslå. Hvis de siger nej, får ingen andre besked, og du kan spørge igen efter {days} dage.",
@@ -170,15 +170,15 @@ export const da: Translation<typeof en> = {
   "translate.same": "Denne besked er allerede på {language}.",
   "translate.autoTitle": "Oversæt nye beskeder",
   "translate.autoText": "Beskeder fra andre i denne chat vises på {language}, når de kommer. Kun du ser oversættelsen.",
-  "translate.labelPhone": "Translated to {language} on this phone", // en
-  "translate.labelDevice": "Translated to {language} on this device", // en
-  "translate.labelServer": "Translated to {language} by Parley’s server", // en
-  "translate.downloading": "Getting {language} ready on this device…", // en
-  "translate.downloadingPercent": "Getting {language} ready on this device… {percent}", // en
-  "translate.downloadingPhone": "Getting {language} ready on this phone…", // en
-  "translate.tapToStart": "Translate to {language} on this device", // en
-  "translate.serverTitle": "Translate with Parley’s server?", // en
-  "translate.serverBody": "The message’s words leave this device for translating, and aren’t kept.", // en
-  "translate.serverBodyPhone": "The message’s words leave your phone for translating, and aren’t kept.", // en
-  "translate.notNow": "Not now", // en
+  "translate.labelPhone": "Oversat til {language} på denne telefon",
+  "translate.labelDevice": "Oversat til {language} på denne enhed",
+  "translate.labelServer": "Oversat til {language} af Parleys server",
+  "translate.downloading": "Gør {language} klar på denne enhed…",
+  "translate.downloadingPercent": "Gør {language} klar på denne enhed… {percent}",
+  "translate.downloadingPhone": "Gør {language} klar på denne telefon…",
+  "translate.tapToStart": "Oversæt til {language} på denne enhed",
+  "translate.serverTitle": "Oversæt med Parleys server?",
+  "translate.serverBody": "Beskedens ord forlader denne enhed for at blive oversat og bliver ikke gemt.",
+  "translate.serverBodyPhone": "Beskedens ord forlader din telefon for at blive oversat og bliver ikke gemt.",
+  "translate.notNow": "Ikke nu",
 };

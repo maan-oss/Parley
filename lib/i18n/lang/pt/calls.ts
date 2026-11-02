@@ -155,7 +155,7 @@ export const pt: Translation<typeof en> = {
   "bubble.tapToCallBack": "Toque para ligar de volta",
   "bubble.clickToCallBack": "Clique para ligar de volta",
   "bubble.sec": "{count} s",
-  "bubble.min": "{count} min",
+  "bubble.min": "{count} min", // en
   "bubble.hr": "{count} h",
   "bubble.hrMin": "{hours} h {minutes} min",
   "bubble.groupVoice": "Ligação de voz em grupo",
@@ -172,7 +172,7 @@ export const pt: Translation<typeof en> = {
   "ongoing.join": "Entrar",
   "ongoing.joinName": "Entrar na ligação de {name}",
   "footer.encrypted": "Suas ligações pessoais são criptografadas de ponta a ponta",
-  "log.repeat": "({count})",
+  "log.repeat": "({count})", // en
   "lobby.askToJoin": "Pedir para entrar",
   "lobby.needsApproval": "{name} vai deixar você entrar depois que você pedir.",
   "waitRoom.waiting": "Esperando {name} deixar você entrar",
@@ -225,12 +225,12 @@ export const pt: Translation<typeof en> = {
   "effects.bg.plants": "Plantas",
   "effects.bg.plainWall": "Parede lisa",
   "effects.bg.studio": "Estúdio",
-  "effects.bg.homeOffice": "Home office",
+  "effects.bg.homeOffice": "Home office", // en
   "effects.bg.office": "Escritório",
   "effects.bg.library": "Biblioteca",
   "effects.bg.cafe": "Cafeteria",
   "effects.bg.garden": "Jardim",
-  "effects.bg.loft": "Loft",
+  "effects.bg.loft": "Loft", // en
   "guest.label": "{name} (convidado)",
   "guest.nameLabel": "Seu nome",
   "guest.namePlaceholder": "Digite seu nome",
@@ -307,7 +307,7 @@ export const pt: Translation<typeof en> = {
   "link.statusWorks_other": "Funciona até {time}, para até {count} pessoas",
   "link.statusWorksTomorrow_one": "Funciona até amanhã às {time}, para até {count} pessoa",
   "link.statusWorksTomorrow_other": "Funciona até amanhã às {time}, para até {count} pessoas",
-  "link.field": "Link",
+  "link.field": "Link", // en
   "link.madeElsewhere": "Este link foi criado em outro aparelho. O Parley guarda só uma impressão digital dele, então compartilhe-o daquele aparelho ou crie um novo aqui.",
   "link.askAgain": "O Parley guarda só uma impressão digital do link, então peça para quem enviou compartilhá-lo de novo.",
   "link.sendInChat": "Enviar em uma conversa",
@@ -329,7 +329,7 @@ export const pt: Translation<typeof en> = {
   "link.detailInCall_other": "{count} na ligação agora",
   "link.detailWorks": "funciona até {time}",
   "link.detailWorksTomorrow": "funciona até amanhã às {time}",
-  "link.entryMine": "{kind} · {detail}",
+  "link.entryMine": "{kind} · {detail}", // en
   "link.entryFrom": "{detail} · de {name}",
   "link.labelMine": "Link de ligação, {detail}",
   "link.labelFrom": "Link de ligação de {name}, {detail}",
@@ -517,7 +517,7 @@ export const pt: Translation<typeof en> = {
   "callback.setFor": "Lembrete definido para {when}",
   "callback.bubble": "Lembrete · {when}",
   "callback.tomorrowAt": "Amanhã, {time}",
-  "callback.dayAt": "{day}, {time}",
+  "callback.dayAt": "{day}, {time}", // en
   "callback.badTime": "Escolha um horário entre um minuto e 30 dias a partir de agora.",
   "callback.remove": "Remover lembrete",
   "callback.removed": "Lembrete removido",

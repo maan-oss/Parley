@@ -54,10 +54,10 @@ export const ru: Translation<typeof en> = {
   "voiceChat.joined_other": "Присоединились: {count}",
   "voiceChat.joined_few": "Присоединились: {count}",
   "voiceChat.joined_many": "Присоединились: {count}",
+  "voiceChat.raiseHand": "Поднять руку",
+  "voiceChat.lowerHand": "Опустить руку",
+  "voiceChat.handUp": "Рука поднята",
+  "voiceChat.react": "Реакция",
+  "voiceChat.reactWith": "Отреагировать: {emoji}",
   "voiceChat.noMic": "Parley нужен доступ к микрофону, чтобы присоединиться к голосовому чату.",
-  "voiceChat.raiseHand": "Raise hand", // en
-  "voiceChat.lowerHand": "Lower hand", // en
-  "voiceChat.handUp": "Hand raised", // en
-  "voiceChat.react": "React", // en
-  "voiceChat.reactWith": "React with {emoji}", // en
 };

@@ -6,7 +6,7 @@ export const vi: Translation<typeof en> = {
   "voiceCall": "Cuộc gọi thoại",
   "videoCall": "Cuộc gọi video",
   "voice": "Thoại",
-  "video": "Video",
+  "video": "Video", // en
   "callType": "Loại cuộc gọi",
   "callName": "Gọi {name}",
   "backToCalls": "Quay lại cuộc gọi",
@@ -107,10 +107,10 @@ export const vi: Translation<typeof en> = {
   "more.message": "Gửi tin nhắn",
   "react.open": "Gửi bày tỏ cảm xúc",
   "devices.mic": "Micro",
-  "devices.camera": "Camera",
+  "devices.camera": "Camera", // en
   "devices.speaker": "Loa",
   "devices.micN": "Micro {n}",
-  "devices.cameraN": "Camera {n}",
+  "devices.cameraN": "Camera {n}", // en
   "devices.speakerN": "Loa {n}",
   "devices.pickMic": "Chọn micro và loa",
   "devices.pickCamera": "Chọn camera",
@@ -172,7 +172,7 @@ export const vi: Translation<typeof en> = {
   "ongoing.join": "Tham gia",
   "ongoing.joinName": "Tham gia cuộc gọi của {name}",
   "footer.encrypted": "Các cuộc gọi cá nhân của bạn được mã hóa đầu cuối",
-  "log.repeat": "({count})",
+  "log.repeat": "({count})", // en
   "lobby.askToJoin": "Yêu cầu tham gia",
   "lobby.needsApproval": "{name} sẽ cho bạn vào sau khi bạn yêu cầu tham gia.",
   "waitRoom.waiting": "Đang chờ {name} cho bạn vào",
@@ -224,7 +224,7 @@ export const vi: Translation<typeof en> = {
   "effects.bg.bookshelf": "Giá sách",
   "effects.bg.plants": "Cây xanh",
   "effects.bg.plainWall": "Tường trơn",
-  "effects.bg.studio": "Studio",
+  "effects.bg.studio": "Studio", // en
   "effects.bg.homeOffice": "Phòng làm việc",
   "effects.bg.office": "Văn phòng",
   "effects.bg.library": "Thư viện",
@@ -329,7 +329,7 @@ export const vi: Translation<typeof en> = {
   "link.detailInCall_other": "{count} người đang trong cuộc gọi",
   "link.detailWorks": "hoạt động đến {time}",
   "link.detailWorksTomorrow": "hoạt động đến ngày mai, {time}",
-  "link.entryMine": "{kind} · {detail}",
+  "link.entryMine": "{kind} · {detail}", // en
   "link.entryFrom": "{detail} · từ {name}",
   "link.labelMine": "Liên kết cuộc gọi, {detail}",
   "link.labelFrom": "Liên kết cuộc gọi từ {name}, {detail}",

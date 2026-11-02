@@ -128,7 +128,7 @@ export const sk: Translation<typeof en> = {
   "reason.nearbyUnder": "Menej ako 1 km od vás",
   "reason.language": "Hovorí: {languages}",
   "reason.interest": "Má rád: {interests}",
-  "reason.mutual_one": "{count} friend in common", // en
+  "reason.mutual_one": "{count} spoločný priateľ",
   "reason.mutual_other": "{count} spoločných priateľov",
   "reason.mutual_few": "{count} spoloční priatelia",
   "sayHi.title": "Pozdraviť {name}",
@@ -172,15 +172,15 @@ export const sk: Translation<typeof en> = {
   "translate.same": "Táto správa je už v jazyku {language}.",
   "translate.autoTitle": "Prekladať nové správy",
   "translate.autoText": "Správy od ostatných v tomto chate sa budú prekladať do jazyka {language} hneď, ako prídu. Preklad vidíte iba vy.",
-  "translate.labelPhone": "Translated to {language} on this phone", // en
-  "translate.labelDevice": "Translated to {language} on this device", // en
-  "translate.labelServer": "Translated to {language} by Parley’s server", // en
-  "translate.downloading": "Getting {language} ready on this device…", // en
-  "translate.downloadingPercent": "Getting {language} ready on this device… {percent}", // en
-  "translate.downloadingPhone": "Getting {language} ready on this phone…", // en
-  "translate.tapToStart": "Translate to {language} on this device", // en
-  "translate.serverTitle": "Translate with Parley’s server?", // en
-  "translate.serverBody": "The message’s words leave this device for translating, and aren’t kept.", // en
-  "translate.serverBodyPhone": "The message’s words leave your phone for translating, and aren’t kept.", // en
-  "translate.notNow": "Not now", // en
+  "translate.labelPhone": "Preložené do jazyka: {language} (v tomto telefóne)",
+  "translate.labelDevice": "Preložené do jazyka: {language} (v tomto zariadení)",
+  "translate.labelServer": "Preložené do jazyka: {language} (serverom Parley)",
+  "translate.downloading": "Pripravuje sa jazyk {language} v tomto zariadení…",
+  "translate.downloadingPercent": "Pripravuje sa jazyk {language} v tomto zariadení… {percent}",
+  "translate.downloadingPhone": "Pripravuje sa jazyk {language} v tomto telefóne…",
+  "translate.tapToStart": "Preložiť do jazyka: {language} v tomto zariadení",
+  "translate.serverTitle": "Preložiť pomocou servera Parley?",
+  "translate.serverBody": "Slová zo správy opustia toto zariadenie kvôli prekladu a neuchovávajú sa.",
+  "translate.serverBodyPhone": "Slová zo správy opustia váš telefón kvôli prekladu a neuchovávajú sa.",
+  "translate.notNow": "Teraz nie",
 };

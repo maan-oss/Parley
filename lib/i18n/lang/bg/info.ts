@@ -13,6 +13,13 @@ export const bg: Translation<typeof en> = {
   "memberAdmin": "{name}, администратор",
   "members_one": "{count} участник",
   "members_other": "{count} участника",
+  "membersSeeAll_one": "See all {count}", // en
+  "membersSeeAll_other": "See all {count}", // en
+  "membersSeeAllHint": "Search by name or username", // en
+  "membersSearch": "Search members", // en
+  "membersNoMatch": "No member matches “{query}”", // en
+  "membersFound_one": "{count} member found", // en
+  "membersFound_other": "{count} members found", // en
   "subtitle.group_one": "Група · {count} участник",
   "subtitle.group_other": "Група · {count} участника",
   "subtitle.channel_one": "Канал · {count} участник",
@@ -203,6 +210,11 @@ export const bg: Translation<typeof en> = {
   "translate.tipOne": "За да преведете само едно съобщение, натиснете и задръжте, после изберете Преведи.",
   "translate.tipOriginal": "Под превода докоснете Покажи оригинала, за да видите думите такива, каквито са били изпратени.",
   "translate.tipPrivacy": "Преводът се извършва от услугата за превод на Parley. Резултатът се вижда само от вас, а вашите съобщения се изпращат така, както сте ги написали.",
+  "translate.tipDevice": "Когато може, превеждането се извършва от това устройство, така че думите остават на него. Резултатът се вижда само от вас, а вашите съобщения се изпращат така, както сте ги написали.",
+  "translate.server": "Използване на сървъра на Parley",
+  "translate.serverOn": "Когато това устройство не може, думите отиват към сървъра на Parley, който не запазва нищо.",
+  "translate.serverOff": "Превежда само това устройство. Съобщенията, които не може да преведе, остават каквито са.",
+  "translate.serverAsk": "Parley ще ви попита първия път, когато това устройство не може да преведе съобщение.",
   "privacy.name": "Поверителност на чата",
   "privacy.onShort": "Без експортиране, препращане или запазване на медия",
   "privacy.offShort": "Спиране на експортирането, препращането и запазването на медия",
@@ -323,6 +335,19 @@ export const bg: Translation<typeof en> = {
   "notify.vibrateLong": "Дълга",
   "notify.vibrateNone": "Това устройство не вибрира за Parley. Изборът все пак важи на телефона ви.",
   "notify.vibrateHint": "Съобщение в този чат вибрира така, докато Parley е отворен, а известията му — където телефонът позволява.",
+  "mediaDownload.title": "Автоматично изтегляне на медия",
+  "mediaDownload.default": "По подразбиране",
+  "mediaDownload.always": "Винаги",
+  "mediaDownload.never": "Никога",
+  "mediaDownload.defaultSub": "Както е указано в списъците ви в Настройки за всяка мрежа",
+  "mediaDownload.alwaysSub": "Снимките, видеата, аудиото и документите се зареждат сами във всяка мрежа",
+  "mediaDownload.alwaysGroupSub": "Всичко се зарежда само във всяка мрежа, от всички тук, независимо дали са ви в контактите",
+  "mediaDownload.neverSub": "Всичко чака, докато го докоснете",
+  "mediaDownload.rowDefault": "По подразбиране: според Настройки",
+  "mediaDownload.rowAlways": "Винаги: зарежда се само",
+  "mediaDownload.rowNever": "Никога: чака докосване",
+  "mediaDownload.note": "Вашата собствена медия винаги се показва. Файл над 100 MB винаги чака докосване.",
+  "mediaDownload.waitingNote": "Докато не приемете този чат, медията от хора, които не са ви в контактите, чака докосване, какъвто и избор да направите тук.",
   "notify.summary": "{tone} · вибрация: {vibration}",
   "notify.note": "Само за този чат, на всичките ви устройства. Когато Parley е затворен, известията използват звука на телефона и пристигат тихо, ако чатът е зададен на „Безшумно“.",
   "common.title_one": "{count} обща група",
@@ -354,74 +379,49 @@ export const bg: Translation<typeof en> = {
   "encryption.scan.otherBody": "Помолете {name} да отвори номера за сигурност на чата ви и да покаже кода.",
   "encryption.scan.noCamera": "Камерата не е достъпна",
   "encryption.scan.noCameraBody": "Разрешете камерата за Parley или сравнете числата с {name}.",
-  "encryption.directory.checking": "Checking Parley’s key directory…", // en
-  "encryption.directory.checked": "Checked in Parley’s key directory · {when}", // en
-  "encryption.directory.unchecked": "Not checked in Parley’s key directory yet", // en
-  "encryption.directory.how": "How this works", // en
-  "encryption.directory.failed": "These keys don’t match Parley’s key directory", // en
-  "encryption.directory.failedBody": "Your app couldn’t confirm that the keys it was given for {name} are the ones Parley lists for everyone. Compare safety numbers in person before you share anything private.", // en
-  "encryption.directory.howTitle": "Key directory", // en
-  "encryption.directory.howHeading": "Everyone sees the same list of keys", // en
-  "encryption.directory.howIntro": "Your app checked that the keys it uses to encrypt to {name} are in Parley’s key directory.", // en
-  "encryption.directory.howFailed": "This time the check failed: the keys your app was given for {name} weren’t in the list everyone sees, or the list wasn’t the one your app saw before.", // en
-  "encryption.directory.howList": "The key directory is a public list of every key Parley hands out. Keys are only ever added to it. Nothing in it can be changed or taken out.", // en
-  "encryption.directory.howSame": "Everyone’s app sees the same list. Each time yours looks, it checks that the list has only grown since the last time.", // en
-  "encryption.directory.howFool": "To slip in a key that isn’t {name}’s, Parley would have to show different lists to different people. Your app checks for that.", // en
-  "encryption.directory.howOwn": "{name}’s app watches the list for their own account and warns them if a key shows up that isn’t one of their devices. Yours does the same for you.", // en
-  "encryption.directory.howFoot": "This happens on its own, in the background. Comparing safety numbers in person is still the surest check.", // en
-  "translate.tipDevice": "This device does the translating when it can, so the words stay on it. Only you see the result, and your own messages go as you wrote them.", // en
-  "translate.server": "Use Parley’s server", // en
-  "translate.serverOn": "When this device can’t, the words go to Parley’s server, which keeps nothing.", // en
-  "translate.serverOff": "Only this device translates. Messages it can’t do stay as they are.", // en
-  "translate.serverAsk": "Parley asks the first time this device can’t translate a message.", // en
-  "business.mark": "Business", // en
-  "business.markLabel": "Business account", // en
-  "business.hours": "Hours", // en
-  "business.openNow": "Open now", // en
-  "business.closedNow": "Closed now", // en
-  "business.awayNow": "Away right now", // en
-  "business.closesAt": "Closes at {time}", // en
-  "business.opensToday": "Opens today at {time}", // en
-  "business.opensTomorrow": "Opens tomorrow at {time}", // en
-  "business.opensOn": "Opens {day} at {time}", // en
-  "business.allDay": "Open 24 hours", // en
-  "business.closedDay": "Closed", // en
+  "encryption.directory.checking": "Проверяваме регистъра на ключовете на Parley…",
+  "encryption.directory.checked": "Проверено в регистъра на ключовете на Parley · {when}",
+  "encryption.directory.unchecked": "Още не е проверено в регистъра на ключовете на Parley",
+  "encryption.directory.how": "Как работи",
+  "encryption.directory.failed": "Тези ключове не съвпадат с регистъра на ключовете на Parley",
+  "encryption.directory.failedBody": "Приложението ви не успя да потвърди, че получените за {name} ключове са тези, които Parley показва на всички. Сверете номерата за сигурност на живо, преди да споделяте нещо лично.",
+  "encryption.directory.howTitle": "Регистър на ключовете",
+  "encryption.directory.howHeading": "Всички виждат един и същ списък с ключове",
+  "encryption.directory.howIntro": "Приложението ви провери, че ключовете, с които шифрова съобщенията за {name}, са в регистъра на ключовете на Parley.",
+  "encryption.directory.howFailed": "Този път проверката не мина: ключовете, които приложението ви получи за {name}, не са в списъка, който виждат всички, или това не е списъкът, който приложението е виждало преди.",
+  "encryption.directory.howList": "Регистърът на ключовете е публичен списък на всички ключове, които Parley издава. В него ключове само се добавят. Нищо в него не може да се променя или изтрива.",
+  "encryption.directory.howSame": "Приложенията на всички виждат същия списък. Всеки път, когато вашето го отвори, то проверява дали от предишния път списъкът само е нараснал.",
+  "encryption.directory.howFool": "За да ви подхвърли ключ, който не е на {name}, Parley би трябвало да показва различни списъци на различни хора. Приложението ви проверява това.",
+  "encryption.directory.howOwn": "Приложението на {name} следи списъка за своя акаунт и предупреждава, ако се появи ключ, който не принадлежи на нито едно от устройствата на този човек. Вашето прави същото за вас.",
+  "encryption.directory.howFoot": "Всичко това става само, на заден план. Най-сигурната проверка си остава сверяването на номерата за сигурност на живо.",
+  "business.mark": "Бизнес",
+  "business.markLabel": "Бизнес акаунт",
+  "business.hours": "Работно време",
+  "business.openNow": "Отворено сега",
+  "business.closedNow": "Затворено сега",
+  "business.awayNow": "В момента отсъства",
+  "business.closesAt": "Затваря в {time}",
+  "business.opensToday": "Днес отваря в {time}",
+  "business.opensTomorrow": "Утре отваря в {time}",
+  "business.opensOn": "Отваря: {day}, {time}",
+  "business.allDay": "Отворено денонощно",
+  "business.closedDay": "Затворено",
   "business.dayHours": "{open} – {close}", // en
-  "business.theirTime": "Times are {city} time", // en
-  "business.address": "Address", // en
-  "business.website": "Website", // en
-  "business.email": "Email", // en
-  "business.catalogue": "Catalogue", // en
-  "business.catalogueCount_one": "{count} item", // en
-  "business.catalogueCount_other": "{count} items", // en
-  "business.catalogueEmpty": "Nothing in the catalogue yet.", // en
-  "business.catalogueFailed": "The catalogue didn’t load.", // en
-  "business.publicNote": "A business profile is public. Your chats with a business are end-to-end encrypted, like every chat on Parley.", // en
-  "business.item.ask": "Ask about this", // en
-  "business.item.openLink": "Open link", // en
-  "business.item.noPrice": "Ask for price", // en
-  "business.item.photo": "Photo {n} of {count}", // en
-  "business.item.open": "Open {name}", // en
-  "business.labels": "Labels", // en
-  "business.labelsNone": "None", // en
-  "mediaDownload.title": "Media auto-download", // en
-  "mediaDownload.default": "Default", // en
-  "mediaDownload.always": "Always", // en
-  "mediaDownload.never": "Never", // en
-  "mediaDownload.defaultSub": "As your lists in Settings say for each network", // en
-  "mediaDownload.alwaysSub": "Photos, videos, audio and documents load by themselves on any network", // en
-  "mediaDownload.alwaysGroupSub": "Everything loads by itself on any network, from everyone here, contacts or not", // en
-  "mediaDownload.neverSub": "Everything waits until you tap it", // en
-  "mediaDownload.rowDefault": "Default: as Settings says", // en
-  "mediaDownload.rowAlways": "Always: loads by itself", // en
-  "mediaDownload.rowNever": "Never: waits for a tap", // en
-  "mediaDownload.note": "Your own media always shows. A file over 100 MB always waits for a tap.", // en
-  "mediaDownload.waitingNote": "Until you accept this chat, media from people who aren’t your contacts waits for a tap, whatever you pick here.", // en
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "business.theirTime": "Часовете са по времето в {city}",
+  "business.address": "Адрес",
+  "business.website": "Уебсайт",
+  "business.email": "Имейл",
+  "business.catalogue": "Каталог",
+  "business.catalogueCount_one": "{count} артикул",
+  "business.catalogueCount_other": "{count} артикула",
+  "business.catalogueEmpty": "В каталога още няма нищо.",
+  "business.catalogueFailed": "Каталогът не се зареди.",
+  "business.publicNote": "Бизнес профилът е публичен. Чатовете ви с бизнес са шифровани от край до край, както всеки чат в Parley.",
+  "business.item.ask": "Попитайте за това",
+  "business.item.openLink": "Отваряне на връзката",
+  "business.item.noPrice": "Питайте за цена",
+  "business.item.photo": "Снимка {n} от {count}",
+  "business.item.open": "Отваряне на {name}",
+  "business.labels": "Етикети",
+  "business.labelsNone": "Няма",
 };

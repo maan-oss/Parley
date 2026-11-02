@@ -49,10 +49,10 @@ export const he: Translation<typeof en> = {
   "voiceChat.joined_one": "{count} הצטרף/ה",
   "voiceChat.joined_other": "{count} הצטרפו",
   "voiceChat.joined_two": "{count} הצטרפו",
+  "voiceChat.raiseHand": "הרם יד",
+  "voiceChat.lowerHand": "הורד יד",
+  "voiceChat.handUp": "היד מורמת",
+  "voiceChat.react": "הגב",
+  "voiceChat.reactWith": "הגב עם {emoji}",
   "voiceChat.noMic": "ל-Parley נדרשת גישה למיקרופון שלך כדי להצטרף לצ'אט הקולי.",
-  "voiceChat.raiseHand": "Raise hand", // en
-  "voiceChat.lowerHand": "Lower hand", // en
-  "voiceChat.handUp": "Hand raised", // en
-  "voiceChat.react": "React", // en
-  "voiceChat.reactWith": "React with {emoji}", // en
 };

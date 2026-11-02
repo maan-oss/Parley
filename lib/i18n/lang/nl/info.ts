@@ -13,6 +13,13 @@ export const nl: Translation<typeof en> = {
   "memberAdmin": "{name}, beheerder",
   "members_one": "{count} lid",
   "members_other": "{count} leden",
+  "membersSeeAll_one": "See all {count}", // en
+  "membersSeeAll_other": "See all {count}", // en
+  "membersSeeAllHint": "Search by name or username", // en
+  "membersSearch": "Search members", // en
+  "membersNoMatch": "No member matches “{query}”", // en
+  "membersFound_one": "{count} member found", // en
+  "membersFound_other": "{count} members found", // en
   "subtitle.group_one": "Groep · {count} lid",
   "subtitle.group_other": "Groep · {count} leden",
   "subtitle.channel_one": "Kanaal · {count} lid",
@@ -203,6 +210,11 @@ export const nl: Translation<typeof en> = {
   "translate.tipOne": "Om maar één bericht te vertalen, houdt u het ingedrukt en kiest u daarna “Vertalen”.",
   "translate.tipOriginal": "Tik onder een vertaling op “Origineel tonen” om de woorden te zien zoals ze verstuurd zijn.",
   "translate.tipPrivacy": "De vertaaldienst van Parley doet het vertalen. Alleen u ziet het resultaat, en uw eigen berichten gaan zoals u ze schreef.",
+  "translate.tipDevice": "Dit apparaat vertaalt zelf wanneer het kan, zodat de woorden erop blijven. Alleen u ziet het resultaat, en uw eigen berichten gaan zoals u ze heeft geschreven.",
+  "translate.server": "De server van Parley gebruiken",
+  "translate.serverOn": "Als dit apparaat het niet kan, gaan de woorden naar de server van Parley, die niets bewaart.",
+  "translate.serverOff": "Alleen dit apparaat vertaalt. Berichten die het niet kan vertalen, blijven zoals ze zijn.",
+  "translate.serverAsk": "Parley vraagt het de eerste keer dat dit apparaat een bericht niet kan vertalen.",
   "privacy.name": "Chatprivacy",
   "privacy.onShort": "Geen exporteren, doorsturen of opslaan van media",
   "privacy.offShort": "Stop met exporteren, doorsturen en opslaan van media",
@@ -323,6 +335,19 @@ export const nl: Translation<typeof en> = {
   "notify.vibrateLong": "Lang",
   "notify.vibrateNone": "Dit apparaat trilt niet voor Parley. De keuze geldt nog wel op uw telefoon.",
   "notify.vibrateHint": "Een bericht in deze chat trilt zo terwijl Parley open is, en de meldingen ervan doen dat waar de telefoon dit toestaat.",
+  "mediaDownload.title": "Media automatisch downloaden",
+  "mediaDownload.default": "Standaard",
+  "mediaDownload.always": "Altijd",
+  "mediaDownload.never": "Nooit",
+  "mediaDownload.defaultSub": "Zoals uw lijsten in Instellingen per netwerk aangeven",
+  "mediaDownload.alwaysSub": "Foto’s, video’s, audio en documenten worden op elk netwerk vanzelf geladen",
+  "mediaDownload.alwaysGroupSub": "Alles wordt op elk netwerk vanzelf geladen, van iedereen hier, contact of niet",
+  "mediaDownload.neverSub": "Alles wacht tot u erop tikt",
+  "mediaDownload.rowDefault": "Standaard: zoals in Instellingen",
+  "mediaDownload.rowAlways": "Altijd: wordt vanzelf geladen",
+  "mediaDownload.rowNever": "Nooit: wacht op een tik",
+  "mediaDownload.note": "Uw eigen media worden altijd getoond. Een bestand van meer dan 100 MB wacht altijd op een tik.",
+  "mediaDownload.waitingNote": "Totdat u deze chat accepteert, wachten media van mensen die geen contact van u zijn op een tik, wat u hier ook kiest.",
   "notify.summary": "{tone} · trillen: {vibration}",
   "notify.note": "Alleen voor deze chat, op al uw apparaten. Meldingen terwijl Parley gesloten is, gebruiken het eigen geluid van de telefoon en komen stil binnen als de chat op Stil staat.",
   "common.title_one": "{count} gemeenschappelijke groep",
@@ -354,74 +379,49 @@ export const nl: Translation<typeof en> = {
   "encryption.scan.otherBody": "Vraag {name} om het veiligheidsnummer van jullie chat te openen en de code te tonen.",
   "encryption.scan.noCamera": "De camera is niet beschikbaar",
   "encryption.scan.noCameraBody": "Geef Parley toegang tot de camera of vergelijk de nummers in plaats daarvan met {name}.",
-  "encryption.directory.checking": "Checking Parley’s key directory…", // en
-  "encryption.directory.checked": "Checked in Parley’s key directory · {when}", // en
-  "encryption.directory.unchecked": "Not checked in Parley’s key directory yet", // en
-  "encryption.directory.how": "How this works", // en
-  "encryption.directory.failed": "These keys don’t match Parley’s key directory", // en
-  "encryption.directory.failedBody": "Your app couldn’t confirm that the keys it was given for {name} are the ones Parley lists for everyone. Compare safety numbers in person before you share anything private.", // en
-  "encryption.directory.howTitle": "Key directory", // en
-  "encryption.directory.howHeading": "Everyone sees the same list of keys", // en
-  "encryption.directory.howIntro": "Your app checked that the keys it uses to encrypt to {name} are in Parley’s key directory.", // en
-  "encryption.directory.howFailed": "This time the check failed: the keys your app was given for {name} weren’t in the list everyone sees, or the list wasn’t the one your app saw before.", // en
-  "encryption.directory.howList": "The key directory is a public list of every key Parley hands out. Keys are only ever added to it. Nothing in it can be changed or taken out.", // en
-  "encryption.directory.howSame": "Everyone’s app sees the same list. Each time yours looks, it checks that the list has only grown since the last time.", // en
-  "encryption.directory.howFool": "To slip in a key that isn’t {name}’s, Parley would have to show different lists to different people. Your app checks for that.", // en
-  "encryption.directory.howOwn": "{name}’s app watches the list for their own account and warns them if a key shows up that isn’t one of their devices. Yours does the same for you.", // en
-  "encryption.directory.howFoot": "This happens on its own, in the background. Comparing safety numbers in person is still the surest check.", // en
-  "translate.tipDevice": "This device does the translating when it can, so the words stay on it. Only you see the result, and your own messages go as you wrote them.", // en
-  "translate.server": "Use Parley’s server", // en
-  "translate.serverOn": "When this device can’t, the words go to Parley’s server, which keeps nothing.", // en
-  "translate.serverOff": "Only this device translates. Messages it can’t do stay as they are.", // en
-  "translate.serverAsk": "Parley asks the first time this device can’t translate a message.", // en
-  "business.mark": "Business", // en
-  "business.markLabel": "Business account", // en
-  "business.hours": "Hours", // en
-  "business.openNow": "Open now", // en
-  "business.closedNow": "Closed now", // en
-  "business.awayNow": "Away right now", // en
-  "business.closesAt": "Closes at {time}", // en
-  "business.opensToday": "Opens today at {time}", // en
-  "business.opensTomorrow": "Opens tomorrow at {time}", // en
-  "business.opensOn": "Opens {day} at {time}", // en
-  "business.allDay": "Open 24 hours", // en
-  "business.closedDay": "Closed", // en
+  "encryption.directory.checking": "Sleutelregister van Parley controleren…",
+  "encryption.directory.checked": "Gecontroleerd in het sleutelregister van Parley · {when}",
+  "encryption.directory.unchecked": "Nog niet gecontroleerd in het sleutelregister van Parley",
+  "encryption.directory.how": "Hoe dit werkt",
+  "encryption.directory.failed": "Deze sleutels komen niet overeen met het sleutelregister van Parley",
+  "encryption.directory.failedBody": "Uw app kon niet bevestigen dat de sleutels die ze voor {name} kreeg, dezelfde zijn die Parley voor iedereen vermeldt. Vergelijk veiligheidsnummers persoonlijk voordat u iets privés deelt.",
+  "encryption.directory.howTitle": "Sleutelregister",
+  "encryption.directory.howHeading": "Iedereen ziet dezelfde lijst met sleutels",
+  "encryption.directory.howIntro": "Uw app heeft gecontroleerd of de sleutels waarmee ze berichten aan {name} versleutelt, in het sleutelregister van Parley staan.",
+  "encryption.directory.howFailed": "Deze keer is de controle mislukt: de sleutels die uw app voor {name} kreeg, stonden niet in de lijst die iedereen ziet, of de lijst was niet dezelfde als die uw app eerder zag.",
+  "encryption.directory.howList": "Het sleutelregister is een openbare lijst van alle sleutels die Parley uitgeeft. Er worden alleen sleutels aan toegevoegd. Er kan niets in worden gewijzigd of verwijderd.",
+  "encryption.directory.howSame": "De apps van iedereen zien dezelfde lijst. Elke keer dat uw app kijkt, controleert ze of de lijst sinds de vorige keer alleen is gegroeid.",
+  "encryption.directory.howFool": "Om een sleutel binnen te smokkelen die niet van {name} is, zou Parley verschillende lijsten aan verschillende mensen moeten laten zien. Uw app controleert dat.",
+  "encryption.directory.howOwn": "De app van {name} houdt de lijst in de gaten voor het eigen account en waarschuwt als er een sleutel opduikt die bij geen van de eigen apparaten hoort. Uw app doet hetzelfde voor u.",
+  "encryption.directory.howFoot": "Dit gebeurt vanzelf, op de achtergrond. Veiligheidsnummers persoonlijk vergelijken blijft de zekerste controle.",
+  "business.mark": "Zakelijk",
+  "business.markLabel": "Zakelijk account",
+  "business.hours": "Openingstijden",
+  "business.openNow": "Nu open",
+  "business.closedNow": "Nu gesloten",
+  "business.awayNow": "Momenteel afwezig",
+  "business.closesAt": "Sluit om {time}",
+  "business.opensToday": "Opent vandaag om {time}",
+  "business.opensTomorrow": "Opent morgen om {time}",
+  "business.opensOn": "Opent {day} om {time}",
+  "business.allDay": "24 uur open",
+  "business.closedDay": "Gesloten",
   "business.dayHours": "{open} – {close}", // en
-  "business.theirTime": "Times are {city} time", // en
-  "business.address": "Address", // en
+  "business.theirTime": "Tijden zijn in de tijd van {city}",
+  "business.address": "Adres",
   "business.website": "Website", // en
-  "business.email": "Email", // en
-  "business.catalogue": "Catalogue", // en
-  "business.catalogueCount_one": "{count} item", // en
-  "business.catalogueCount_other": "{count} items", // en
-  "business.catalogueEmpty": "Nothing in the catalogue yet.", // en
-  "business.catalogueFailed": "The catalogue didn’t load.", // en
-  "business.publicNote": "A business profile is public. Your chats with a business are end-to-end encrypted, like every chat on Parley.", // en
-  "business.item.ask": "Ask about this", // en
-  "business.item.openLink": "Open link", // en
-  "business.item.noPrice": "Ask for price", // en
-  "business.item.photo": "Photo {n} of {count}", // en
-  "business.item.open": "Open {name}", // en
+  "business.email": "E-mail",
+  "business.catalogue": "Catalogus",
+  "business.catalogueCount_one": "{count} artikel",
+  "business.catalogueCount_other": "{count} artikelen",
+  "business.catalogueEmpty": "Nog niets in de catalogus.",
+  "business.catalogueFailed": "De catalogus kon niet worden geladen.",
+  "business.publicNote": "Een zakelijk profiel is openbaar. Uw chats met een bedrijf zijn eind-tot-eind versleuteld, zoals elke chat op Parley.",
+  "business.item.ask": "Hier een vraag over stellen",
+  "business.item.openLink": "Link openen",
+  "business.item.noPrice": "Prijs opvragen",
+  "business.item.photo": "Foto {n} van {count}",
+  "business.item.open": "{name} openen",
   "business.labels": "Labels", // en
-  "business.labelsNone": "None", // en
-  "mediaDownload.title": "Media auto-download", // en
-  "mediaDownload.default": "Default", // en
-  "mediaDownload.always": "Always", // en
-  "mediaDownload.never": "Never", // en
-  "mediaDownload.defaultSub": "As your lists in Settings say for each network", // en
-  "mediaDownload.alwaysSub": "Photos, videos, audio and documents load by themselves on any network", // en
-  "mediaDownload.alwaysGroupSub": "Everything loads by itself on any network, from everyone here, contacts or not", // en
-  "mediaDownload.neverSub": "Everything waits until you tap it", // en
-  "mediaDownload.rowDefault": "Default: as Settings says", // en
-  "mediaDownload.rowAlways": "Always: loads by itself", // en
-  "mediaDownload.rowNever": "Never: waits for a tap", // en
-  "mediaDownload.note": "Your own media always shows. A file over 100 MB always waits for a tap.", // en
-  "mediaDownload.waitingNote": "Until you accept this chat, media from people who aren’t your contacts waits for a tap, whatever you pick here.", // en
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "business.labelsNone": "Geen",
 };

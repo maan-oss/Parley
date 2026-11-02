@@ -19,6 +19,7 @@ export const ja: Translation<typeof en> = {
   "playVideo": "動画を再生",
   "videoLength": "動画 · {length}",
   "tapToLoad": "タップして読み込む",
+  "notContact": "連絡先に登録されていません",
   "loadPhoto": "写真を読み込む",
   "loadPhotos_one": "写真 {count}枚を読み込む",
   "loadPhotos_other": "写真 {count}枚を読み込む",
@@ -137,7 +138,7 @@ export const ja: Translation<typeof en> = {
   "sticker.name.hundred": "100点",
   "sticker.name.eyes": "目",
   "sticker.name.hooray": "バンザイ",
-  "sticker.name.ok": "OK",
+  "sticker.name.ok": "OK", // en
   "sticker.name.salute": "敬礼",
   "sticker.name.deal": "交渉成立",
   "sticker.name.thumbsDown": "よくないね",
@@ -328,8 +329,7 @@ export const ja: Translation<typeof en> = {
   "scan.filter.color": "カラー",
   "scan.filter.gray": "グレースケール",
   "scan.send": "送信",
+  "scan.reading": "文字を読み取っています…",
+  "scan.skipReading": "文字の読み取りをスキップ",
   "viewer.playMotion": "モーションを再生",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

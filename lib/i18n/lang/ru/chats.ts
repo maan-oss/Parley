@@ -91,6 +91,13 @@ export const ru: Translation<typeof en> = {
   "favorites.rowTitle": "Избранное",
   "favorites.rowHint": "Показывается в избранном",
   "folders.new": "Новая папка",
+  "folders.auto": "Добавлять автоматически",
+  "folders.leaveOut": "Исключить",
+  "folders.rule.groups": "Все группы",
+  "folders.rule.direct": "Все личные чаты",
+  "folders.rule.unread": "Все непрочитанные чаты",
+  "folders.rule.excludeMuted": "Чаты без звука",
+  "folders.rule.excludeRead": "Прочитанные чаты",
   "folders.edit": "Изменить папку",
   "folders.name": "Название папки",
   "folders.chats": "Чаты в этой папке",
@@ -139,11 +146,11 @@ export const ru: Translation<typeof en> = {
   "desktop.title": "Parley для компьютера",
   "desktop.hint": "Выберите чат, чтобы начать. Нажмите {keys}, чтобы искать по всем чатам и сообщениям.",
   "desktop.signedIn": "Вы вошли как {name}",
-  "keys.ctrl": "Ctrl",
-  "keys.alt": "Alt",
-  "keys.shift": "Shift",
-  "keys.enter": "Enter",
-  "keys.esc": "Esc",
+  "keys.ctrl": "Ctrl", // en
+  "keys.alt": "Alt", // en
+  "keys.shift": "Shift", // en
+  "keys.enter": "Enter", // en
+  "keys.esc": "Esc", // en
   "keys.space": "Пробел",
   "new.search": "Имя, имя пользователя или телефон",
   "new.broadcastHint": "Одно сообщение многим людям",
@@ -175,7 +182,7 @@ export const ru: Translation<typeof en> = {
   "nav.calls": "Звонки",
   "nav.settings": "Настройки",
   "nav.updatesNew": "{label}, новые обновления",
-  "nav.badgeMax": "{count}+",
+  "nav.badgeMax": "{count}+", // en
   "nav.profile": "Ваш профиль",
   "nav.search": "Поиск (Ctrl K)",
   "nav.themeLight": "Тема: светлая",
@@ -196,7 +203,7 @@ export const ru: Translation<typeof en> = {
   "palette.fromYou": "Вы: {text}",
   "palette.contact": "Контакт",
   "palette.group": "Группа",
-  "palette.messageIn": "{chat} · {sender}",
+  "palette.messageIn": "{chat} · {sender}", // en
   "palette.noMatch": "Ничего не найдено по запросу «{query}».",
   "palette.move": "перемещение",
   "palette.open": "открыть",
@@ -204,7 +211,7 @@ export const ru: Translation<typeof en> = {
   "alert.locked": "Новое сообщение в закрытом чате",
   "alert.newMessage": "Новое сообщение",
   "alert.mentioned": "{name} упомянул(а) вас в чате «{chat}»",
-  "alert.fromSender": "{name}: {text}",
+  "alert.fromSender": "{name}: {text}", // en
   "refreshed": "Всё актуально",
   "search.archived": "Поиск в архиве",
   "search.messages": "Сообщения",
@@ -288,12 +295,12 @@ export const ru: Translation<typeof en> = {
   "reminder.setAt": "Напомнить {when}",
   "reminder.setFor": "Напоминание установлено: {when}",
   "reminder.tomorrowAt": "Завтра, {time}",
-  "reminder.dayAt": "{day}, {time}",
+  "reminder.dayAt": "{day}, {time}", // en
   "reminder.remove": "Удалить напоминание",
   "reminder.removed": "Напоминание удалено",
   "reminder.badTime": "Выберите время не раньше чем через минуту и не позже чем через год.",
   "reminder.note": "Это напоминание видите только вы. Его содержание зашифровано на ваших устройствах: сервер Parley знает только, когда вам напомнить.",
-  "reminder.body": "{name}: {text}",
+  "reminder.body": "{name}: {text}", // en
   "reminder.bodyIn": "{name} в «{chat}»: {text}",
   "reminder.from": "Сообщение от {name}",
   "reminder.fromIn": "Сообщение от {name} в «{chat}»",
@@ -353,18 +360,11 @@ export const ru: Translation<typeof en> = {
   "select.unfavourited_few": "{count} чата убраны из избранного",
   "select.unfavourited_many": "{count} чатов убрано из избранного",
   "alert.reacted": "Новая реакция на ваше сообщение",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
-  "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.on": "Ярлыки: {names}",
+  "labels.menu": "Добавить ярлык",
+  "labels.sheetTitle": "Ярлыки чата",
+  "labels.sheetHint": "Отметьте ярлыки, которые нужны этому чату.",
+  "labels.none": "У вас пока нет ярлыков. Создайте ярлык и добавьте его к этому чату.",
+  "labels.new": "Новый ярлык",
+  "labels.saved": "Ярлыки сохранены",
 };

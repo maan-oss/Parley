@@ -246,75 +246,75 @@ export const nb: Translation<typeof en> = {
   "music.part": "Delen av sangen som spilles av",
   "music.dragNote": "Dra langs sangen for å velge de 15 sekundene som spilles av.",
   "music.another": "Velg en annen",
-  "close.title": "Close friends", // en
-  "close.empty": "Choose who gets your close friends updates", // en
-  "close.edit": "Edit your close friends", // en
-  "close.editShort": "Edit", // en
-  "close.note": "When you share an update you can send it to your close friends only. They see a green ring on it, and nobody else gets it, whatever your status privacy says.", // en
-  "close.saved": "Close friends: {who}", // en
-  "close.cleared": "Your close friends list is empty", // en
-  "close.none": "No close friends yet", // en
-  "close.count_one": "{count} close friend", // en
-  "close.count_other": "{count} close friends", // en
-  "tile.closeLabel": "{label}, for close friends", // en
-  "share.whoTitle": "Who gets this update", // en
-  "share.rule": "My status privacy", // en
-  "share.note": "A close friends update goes only to the people on your list, even if your status privacy changes later, and shows a green ring.", // en
-  "schedule.button": "Schedule", // en
-  "schedule.set": "Shares {when}. Change the time", // en
+  "close.title": "Nære venner",
+  "close.empty": "Velg hvem som får oppdateringene til nære venner",
+  "close.edit": "Rediger nære venner",
+  "close.editShort": "Rediger",
+  "close.note": "Når du deler en oppdatering, kan du sende den bare til nære venner. De ser en grønn ring på den, og ingen andre får den, uansett hva personverninnstillingene for status sier.",
+  "close.saved": "Nære venner: {who}",
+  "close.cleared": "Listen over nære venner er tom",
+  "close.none": "Ingen nære venner ennå",
+  "close.count_one": "{count} nær venn",
+  "close.count_other": "{count} nære venner",
+  "tile.closeLabel": "{label}, for nære venner",
+  "share.whoTitle": "Hvem som får denne oppdateringen",
+  "share.rule": "Personvern for statusen min",
+  "share.note": "En oppdatering til nære venner går bare til personene på listen din, selv om personverninnstillingene for status endres senere, og vises med en grønn ring.",
+  "schedule.button": "Planlegg",
+  "schedule.set": "Deles {when}. Endre tidspunktet",
   "schedule.shortWhen": "{day} {time}", // en
-  "schedule.clear": "Share now instead", // en
-  "schedule.title": "Schedule update", // en
-  "schedule.note": "The update is sealed on this device now, so Parley holds it without being able to read it. It’s shared at this time and lasts 24 hours from then. You can change or cancel it from My status.", // en
-  "schedule.confirm": "Schedule for {when}", // en
-  "schedule.shareLater": "Schedule update", // en
-  "schedule.booked": "Update scheduled for {when}", // en
-  "scheduled.title": "Scheduled", // en
-  "scheduled.hidden": "Scheduled on another device", // en
-  "scheduled.label": "Scheduled update: {what}, shares {when}", // en
-  "scheduled.closeLine": "Close friends · {what}", // en
-  "scheduled.edit": "Change the scheduled update", // en
-  "scheduled.cancel": "Cancel the scheduled update", // en
-  "scheduled.editTitle": "Scheduled update", // en
-  "scheduled.editNote": "It’s shared at the new time and lasts 24 hours from then.", // en
-  "scheduled.save": "Save for {when}", // en
-  "scheduled.shareNow": "Share now", // en
-  "scheduled.cancelShort": "Cancel it", // en
-  "scheduled.moved": "Update now shares {when}", // en
-  "scheduled.sharedNow": "Update shared", // en
-  "scheduled.cancelTitle": "Cancel this scheduled update?", // en
-  "scheduled.cancelBody": "It won’t be shared. Its photo or video is deleted from Parley’s server, and nobody it mentions gets a note.", // en
-  "scheduled.keep": "Keep it", // en
-  "scheduled.cancelConfirm": "Cancel update", // en
-  "scheduled.cancelled": "Scheduled update cancelled", // en
-  "scheduled.mentionNote": "Mention in your scheduled update", // en
-  "archive.title": "Archive", // en
-  "archive.open_one": "Archive, {count} update kept on this device", // en
-  "archive.open_other": "Archive, {count} updates kept on this device", // en
-  "archive.rowSub_one": "{count} update kept on this device", // en
-  "archive.rowSub_other": "{count} updates kept on this device", // en
-  "archive.onlyHere": "On this device only", // en
-  "archive.settings": "Archive settings", // en
-  "archive.offTitle": "The archive is off on this device", // en
-  "archive.offText": "New updates aren’t kept here. Turn on “Keep my updates in the archive on this device” to keep them.", // en
-  "archive.emptyTitle": "Nothing in your archive yet", // en
-  "archive.emptyText": "Your updates are kept here after they leave your status, on this device only.", // en
-  "archive.count_one": "{count} update", // en
-  "archive.count_other": "{count} updates", // en
+  "schedule.clear": "Del nå i stedet",
+  "schedule.title": "Planlegg oppdatering",
+  "schedule.note": "Oppdateringen krypteres på denne enheten nå, så Parley oppbevarer den uten å kunne lese den. Den deles på dette tidspunktet og varer i 24 timer fra da. Du kan endre eller avbryte den under Min status.",
+  "schedule.confirm": "Planlegg til {when}",
+  "schedule.shareLater": "Planlegg oppdatering",
+  "schedule.booked": "Oppdateringen er planlagt til {when}",
+  "scheduled.title": "Planlagt",
+  "scheduled.hidden": "Planlagt på en annen enhet",
+  "scheduled.label": "Planlagt oppdatering: {what}, deles {when}",
+  "scheduled.closeLine": "Nære venner · {what}",
+  "scheduled.edit": "Endre den planlagte oppdateringen",
+  "scheduled.cancel": "Avbryt den planlagte oppdateringen",
+  "scheduled.editTitle": "Planlagt oppdatering",
+  "scheduled.editNote": "Den deles på det nye tidspunktet og varer i 24 timer fra da.",
+  "scheduled.save": "Lagre til {when}",
+  "scheduled.shareNow": "Del nå",
+  "scheduled.cancelShort": "Avbryt den",
+  "scheduled.moved": "Oppdateringen deles nå {when}",
+  "scheduled.sharedNow": "Oppdateringen er delt",
+  "scheduled.cancelTitle": "Avbryte denne planlagte oppdateringen?",
+  "scheduled.cancelBody": "Den deles ikke. Bildet eller videoen slettes fra Parleys server, og ingen som er nevnt, får beskjed.",
+  "scheduled.keep": "Behold den",
+  "scheduled.cancelConfirm": "Avbryt oppdateringen",
+  "scheduled.cancelled": "Den planlagte oppdateringen er avbrutt",
+  "scheduled.mentionNote": "Omtale i den planlagte oppdateringen",
+  "archive.title": "Arkiv",
+  "archive.open_one": "Arkiv, {count} oppdatering lagret på denne enheten",
+  "archive.open_other": "Arkiv, {count} oppdateringer lagret på denne enheten",
+  "archive.rowSub_one": "{count} oppdatering lagret på denne enheten",
+  "archive.rowSub_other": "{count} oppdateringer lagret på denne enheten",
+  "archive.onlyHere": "Bare på denne enheten",
+  "archive.settings": "Arkivinnstillinger",
+  "archive.offTitle": "Arkivet er av på denne enheten",
+  "archive.offText": "Nye oppdateringer lagres ikke her. Slå på «Behold oppdateringene mine i arkivet på denne enheten» for å beholde dem.",
+  "archive.emptyTitle": "Ingenting i arkivet ennå",
+  "archive.emptyText": "Oppdateringene dine lagres her etter at de forlater statusen din, bare på denne enheten.",
+  "archive.count_one": "{count} oppdatering",
+  "archive.count_other": "{count} oppdateringer",
   "archive.tile": "{what}, {date}", // en
-  "archive.liveLabel": "{label}, still on your status", // en
-  "archive.viewer": "Archived update", // en
-  "archive.shareAgain": "Share again", // en
-  "archive.delete": "Delete from archive", // en
-  "archive.deleteTitle": "Delete from the archive?", // en
-  "archive.deleteBody": "It’s deleted from this device. If it’s still on your status, it stays there until it expires.", // en
-  "archive.gone": "That update isn’t in the archive on this device any more.", // en
-  "archive.setting": "Keep my updates in the archive on this device", // en
-  "archive.settingNote": "Your updates are kept on this device only, never on Parley’s server, so you can see them and share them again after they expire. Up to your latest {max}. Signing out of this browser clears them.", // en
-  "archive.clear": "Clear the archive on this device", // en
-  "archive.clearTitle": "Clear the archive?", // en
-  "archive.clearBody_one": "{count} update kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearBody_other": "{count} updates kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearConfirm": "Clear", // en
-  "archive.cleared": "Archive cleared", // en
+  "archive.liveLabel": "{label}, fortsatt på statusen din",
+  "archive.viewer": "Arkivert oppdatering",
+  "archive.shareAgain": "Del igjen",
+  "archive.delete": "Slett fra arkivet",
+  "archive.deleteTitle": "Slette fra arkivet?",
+  "archive.deleteBody": "Den slettes fra denne enheten. Hvis den fortsatt ligger på statusen din, blir den der til den utløper.",
+  "archive.gone": "Den oppdateringen finnes ikke lenger i arkivet på denne enheten.",
+  "archive.setting": "Behold oppdateringene mine i arkivet på denne enheten",
+  "archive.settingNote": "Oppdateringene dine lagres bare på denne enheten, aldri på Parleys server, så du kan se dem og dele dem igjen etter at de har utløpt. Opptil de siste {max}. Hvis du logger ut av denne nettleseren, tømmes de.",
+  "archive.clear": "Tøm arkivet på denne enheten",
+  "archive.clearTitle": "Tømme arkivet?",
+  "archive.clearBody_one": "{count} oppdatering som er lagret på denne enheten, slettes. Statusen din endres ikke.",
+  "archive.clearBody_other": "{count} oppdateringer som er lagret på denne enheten, slettes. Statusen din endres ikke.",
+  "archive.clearConfirm": "Tøm",
+  "archive.cleared": "Arkivet er tømt",
 };

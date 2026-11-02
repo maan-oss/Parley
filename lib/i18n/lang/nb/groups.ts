@@ -67,8 +67,8 @@ export const nb: Translation<typeof en> = {
   "admin.onlyAdmins": "Bare administratorer",
   "admin.note": "Administratorer kan alltid gjøre alt dette. Endringer vises i gruppen for alle.",
   "admin.tags": "Angi medlemsmerker",
-  "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
+  "admin.viral": "Del meldinger som er videresendt mange ganger",
+  "admin.viralText": "Kjedemeldinger og rykter kommer ofte som «Videresendt mange ganger». Med Bare administratorer kan ikke andre medlemmer videresende dem inn i denne gruppen.",
   "admin.tagsText": "Alle: hvert medlem angir sitt eget merke, og administratorer kan angi alles. Bare administratorer: bare administratorer angir merker.",
   "tags.yours": "Ditt medlemsmerke",
   "tags.addHint": "En kort etikett ved siden av navnet ditt her, for eksempel «Kasserer»",

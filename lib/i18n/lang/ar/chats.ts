@@ -105,6 +105,13 @@ export const ar: Translation<typeof en> = {
   "favorites.rowTitle": "مفضلة",
   "favorites.rowHint": "يظهر تحت المفضلة في الدردشات",
   "folders.new": "مجلد جديد",
+  "folders.auto": "إضافة تلقائية",
+  "folders.leaveOut": "استبعاد",
+  "folders.rule.groups": "كل المجموعات",
+  "folders.rule.direct": "كل الدردشات الفردية",
+  "folders.rule.unread": "كل الدردشات غير المقروءة",
+  "folders.rule.excludeMuted": "الدردشات المكتومة",
+  "folders.rule.excludeRead": "الدردشات التي قرأتها",
   "folders.edit": "تعديل المجلد",
   "folders.name": "اسم المجلد",
   "folders.chats": "المحادثات في هذا المجلد",
@@ -153,11 +160,11 @@ export const ar: Translation<typeof en> = {
   "desktop.title": "Parley لسطح المكتب",
   "desktop.hint": "اختر دردشة لتبدأ. استخدم {keys} للبحث في كل الدردشات والرسائل.",
   "desktop.signedIn": "تم تسجيل الدخول باسم {name}",
-  "keys.ctrl": "Ctrl",
-  "keys.alt": "Alt",
-  "keys.shift": "Shift",
-  "keys.enter": "Enter",
-  "keys.esc": "Esc",
+  "keys.ctrl": "Ctrl", // en
+  "keys.alt": "Alt", // en
+  "keys.shift": "Shift", // en
+  "keys.enter": "Enter", // en
+  "keys.esc": "Esc", // en
   "keys.space": "المسافة",
   "new.search": "الاسم أو اسم المستخدم أو الهاتف",
   "new.broadcastHint": "أرسل رسالة واحدة إلى عدة أشخاص",
@@ -189,7 +196,7 @@ export const ar: Translation<typeof en> = {
   "nav.calls": "المكالمات",
   "nav.settings": "الإعدادات",
   "nav.updatesNew": "{label}، توجد تحديثات جديدة",
-  "nav.badgeMax": "{count}+",
+  "nav.badgeMax": "{count}+", // en
   "nav.profile": "ملفك الشخصي",
   "nav.search": "بحث (Ctrl K)",
   "nav.themeLight": "السمة: فاتحة",
@@ -212,7 +219,7 @@ export const ar: Translation<typeof en> = {
   "palette.fromYou": "أنت: {text}",
   "palette.contact": "جهة اتصال",
   "palette.group": "مجموعة",
-  "palette.messageIn": "{chat} · {sender}",
+  "palette.messageIn": "{chat} · {sender}", // en
   "palette.noMatch": "لا شيء يطابق «{query}».",
   "palette.move": "للتنقّل",
   "palette.open": "للفتح",
@@ -220,7 +227,7 @@ export const ar: Translation<typeof en> = {
   "alert.locked": "رسالة جديدة في دردشة مقفلة",
   "alert.newMessage": "رسالة جديدة",
   "alert.mentioned": "أشار إليك {name} في {chat}",
-  "alert.fromSender": "{name}: {text}",
+  "alert.fromSender": "{name}: {text}", // en
   "refreshed": "كل شيء محدّث",
   "search.archived": "ابحث في الدردشات المؤرشفة",
   "search.messages": "الرسائل",
@@ -305,7 +312,7 @@ export const ar: Translation<typeof en> = {
   "reminder.removed": "تمت إزالة التذكير",
   "reminder.badTime": "اختر وقتًا من دقيقة من الآن حتى سنة قادمة.",
   "reminder.note": "أنت وحدك ترى هذا التذكير. موضوعه محفوظ على أجهزتك فقط: خادم Parley يحتفظ فقط بوقت التذكير.",
-  "reminder.body": "{name}: {text}",
+  "reminder.body": "{name}: {text}", // en
   "reminder.bodyIn": "{name} في {chat}: {text}",
   "reminder.from": "رسالة من {name}",
   "reminder.fromIn": "رسالة من {name} في {chat}",
@@ -351,18 +358,11 @@ export const ar: Translation<typeof en> = {
   "select.unfavourited_one": "تمت إزالة محادثة واحدة من المفضلة",
   "select.unfavourited_other": "تمت إزالة {count} محادثات من المفضلة",
   "alert.reacted": "تفاعل مع رسالتك",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
-  "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.on": "التصنيفات: {names}",
+  "labels.menu": "تصنيف الدردشة",
+  "labels.sheetTitle": "تصنيف الدردشة",
+  "labels.sheetHint": "حدد التصنيفات التي يجب أن تحملها هذه الدردشة.",
+  "labels.none": "ليس لديك أي تصنيفات بعد. أنشئ تصنيفًا ثم ضعه على هذه الدردشة.",
+  "labels.new": "تصنيف جديد",
+  "labels.saved": "تم حفظ التصنيفات",
 };

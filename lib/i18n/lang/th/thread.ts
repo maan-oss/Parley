@@ -159,24 +159,24 @@ export const th: Translation<typeof en> = {
   "event.remind.formHint": "ทุกคนที่ตอบว่าจะไปจะได้รับการเตือนตามเวลานั้น แต่ละคนเปลี่ยนของตัวเองได้",
   "event.withGuests_one": "{name} +{count}", // en
   "event.withGuests_other": "{name} +{count}", // en
-  "event.repeat.weekly": "Every week", // en
-  "event.repeat.monthly": "Every month", // en
-  "event.repeat.none": "Doesn’t repeat", // en
-  "event.repeat.label": "Repeats", // en
-  "event.theirTime": "{time} in {place}, {name}’s time", // en
-  "event.yourZoneTime": "{time} in {place}, where you made it", // en
-  "event.guests_one": "Bringing {count} guest", // en
-  "event.guests_other": "Bringing {count} guests", // en
-  "event.guestLess": "One guest fewer", // en
-  "event.guestMore": "One more guest", // en
-  "event.joinCall": "Join call", // en
-  "event.details": "What’s it about? (optional)", // en
-  "event.ends": "Ends", // en
-  "event.endsBefore": "It has to end after it starts.", // en
-  "event.allowGuests": "Guests can bring someone", // en
-  "event.callLink": "Add a call link", // en
-  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
-  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.repeat.weekly": "ทุกสัปดาห์",
+  "event.repeat.monthly": "ทุกเดือน",
+  "event.repeat.none": "ไม่ทำซ้ำ",
+  "event.repeat.label": "ทำซ้ำ",
+  "event.theirTime": "{time} ที่ {place} ตามเวลาของ {name}",
+  "event.yourZoneTime": "{time} ที่ {place} ซึ่งเป็นที่ที่คุณสร้างกิจกรรมนี้",
+  "event.guests_one": "พาแขกมา {count} คน",
+  "event.guests_other": "พาแขกมา {count} คน",
+  "event.guestLess": "ลดแขกลงหนึ่งคน",
+  "event.guestMore": "เพิ่มแขกอีกหนึ่งคน",
+  "event.joinCall": "เข้าร่วมการโทร",
+  "event.details": "เกี่ยวกับอะไร (ไม่บังคับ)",
+  "event.ends": "สิ้นสุด",
+  "event.endsBefore": "เวลาสิ้นสุดต้องอยู่หลังเวลาเริ่ม",
+  "event.allowGuests": "แขกพาคนอื่นมาด้วยได้",
+  "event.callLink": "เพิ่มลิงก์การโทร",
+  "event.callLinkNote": "ทุกคนเข้าร่วมการโทรวิดีโอของ Parley สำหรับกิจกรรมนี้ได้จากตัวกิจกรรมเลย",
+  "event.callLinkFailed": "สร้างลิงก์การโทรไม่สำเร็จ ยังไม่ได้ส่งกิจกรรม",
   "event.calendar.action": "เพิ่มลงในปฏิทิน",
   "event.calendar.title": "เพิ่มลงในปฏิทิน",
   "event.calendar.google": "Google Calendar", // en
@@ -222,6 +222,21 @@ export const th: Translation<typeof en> = {
   "voice.pause": "หยุดข้อความเสียงชั่วคราว",
   "voice.yours": "ข้อความเสียงของคุณ",
   "voice.transcript": "ข้อความที่ถอดแล้ว",
+  "voice.transcribe": "ถอดข้อความ",
+  "voice.transcriptHere": "ข้อความที่ถอดแล้ว ถอดบนอุปกรณ์นี้",
+  "voice.transcribing": "กำลังถอดข้อความ…",
+  "voice.transcribingPercent": "กำลังถอดข้อความ… {percent}",
+  "voice.gettingReady": "กำลังเตรียม {language} บนอุปกรณ์นี้…",
+  "voice.gettingReadyPhone": "กำลังเตรียม {language} บนโทรศัพท์เครื่องนี้…",
+  "voice.readyLater": "กำลังดาวน์โหลด {language} ลงโทรศัพท์เครื่องนี้ ลองอีกครั้งในอีกสักครู่",
+  "voice.cantPhone": "โทรศัพท์เครื่องนี้ยังถอดข้อความจากข้อความเสียงไม่ได้",
+  "voice.cantBrowser": "เบราว์เซอร์นี้ยังถอดข้อความจากข้อความเสียงไม่ได้",
+  "voice.cantLanguage": "อุปกรณ์นี้ยังถอดข้อความ {language} ไม่ได้",
+  "voice.cantLanguagePhone": "โทรศัพท์เครื่องนี้ยังถอดข้อความ {language} ไม่ได้",
+  "voice.noWords": "ไม่ได้ยินคำพูดในข้อความเสียงนี้",
+  "voice.tooLong": "ข้อความเสียงนี้ยาวเกินกว่าจะถอดข้อความบนโทรศัพท์เครื่องนี้ได้",
+  "voice.needsMicrophone": "Android อนุญาตให้ Parley ถอดข้อความจากข้อความเสียงได้เมื่อมีสิทธิ์ใช้ไมโครโฟนเท่านั้น",
+  "voice.transcribeFailed": "ถอดข้อความจากข้อความเสียงนี้ไม่สำเร็จ ลองอีกครั้งในอีกสักครู่",
   "voice.theirs": "ข้อความเสียง",
   "voice.record": "บันทึกข้อความเสียง",
   "voice.recording": "กำลังบันทึก…",
@@ -261,6 +276,8 @@ export const th: Translation<typeof en> = {
   "videoNote.theirs": "ข้อความวิดีโอ",
   "mention.message": "ส่งข้อความถึง {name}",
   "mention.everyone": "ทุกคนในกลุ่มนี้",
+  "mention.tag_one": "แท็ก · {count} คน",
+  "mention.tag_other": "แท็ก · {count} คน",
   "mention.list": "แท็กใครสักคน",
   "composer.placeholder": "ข้อความ",
   "composer.editPlaceholder": "แก้ไขข้อความ",
@@ -464,6 +481,8 @@ export const th: Translation<typeof en> = {
   "forward.manyNote": "ส่งต่อมาหลายครั้งแล้ว เพื่อชะลอข่าวลือ จึงส่งต่อได้ครั้งละหนึ่งแชท",
   "forward.limitChats": "คุณส่งต่อได้สูงสุด {count} แชทต่อครั้ง",
   "forward.limitGroups": "ข้อความที่ส่งต่อมาส่งต่อได้ครั้งละหนึ่งกลุ่ม",
+  "forward.viralOff": "ในกลุ่มนี้ มีเพียงผู้ดูแลที่แชร์ข้อความที่ถูกส่งต่อหลายครั้งได้",
+  "forward.viralOffShort": "ที่นี่มีเพียงผู้ดูแลที่แชร์ข้อความนี้ได้",
   "forward.noMatch": "ไม่มีแชทที่ตรงกับ “{query}”",
   "forward.noChats": "ยังไม่มีแชทให้ส่งต่อ",
   "forward.doneChats_one": "ส่งต่อไปยัง {count} แชทแล้ว",
@@ -572,7 +591,7 @@ export const th: Translation<typeof en> = {
   "pay.form.total": "ยอดรวม",
   "pay.form.amount": "จำนวนเงิน",
   "pay.form.limit": "สูงสุด {max} ต่อการชำระเงินหนึ่งครั้ง",
-  "pay.form.each_one": "{each} from {count} person", // en
+  "pay.form.each_one": "{each} จาก {count} คน",
   "pay.form.each_other": "{each} ต่อคน จาก {count} คน",
   "pay.form.eachWithYou_one": "{each} ต่อคน หาร {count} ส่วนรวมคุณ",
   "pay.form.eachWithYou_other": "{each} ต่อคน หาร {count} ส่วนรวมคุณ",
@@ -707,7 +726,24 @@ export const th: Translation<typeof en> = {
   "pdf.share": "แชร์",
   "pdf.zoomIn": "ซูมเข้า",
   "pdf.zoomOut": "ซูมออก",
+  "pdf.copyText": "คัดลอกข้อความ",
+  "pdf.textCopied": "คัดลอกข้อความแล้ว",
+  "pdf.copyFailed": "คัดลอกข้อความไม่สำเร็จ",
   "pdf.label": "{name}, PDF", // en
+  "pdf.find.open": "ค้นหาในเอกสาร",
+  "pdf.find.label": "ค้นหาในเอกสาร",
+  "pdf.find.placeholder": "ค้นหาในเอกสาร",
+  "pdf.find.close": "ปิดการค้นหา",
+  "pdf.find.next": "รายการที่ตรงถัดไป",
+  "pdf.find.previous": "รายการที่ตรงก่อนหน้า",
+  "pdf.find.count": "{n} จาก {count}",
+  "pdf.find.countMore": "{n} จาก {count}+",
+  "pdf.find.none": "ไม่พบรายการที่ตรง",
+  "pdf.find.searching": "กำลังค้นหา…",
+  "pdf.pages.show": "หน้า",
+  "pdf.pages.page": "หน้า {n}",
+  "pdf.pages.hits_one": "หน้า {n} ตรง {count} รายการ",
+  "pdf.pages.hits_other": "หน้า {n} ตรง {count} รายการ",
   "doc.viewerLabel": "{name}", // en
   "doc.noPreview": "Parley แสดงไฟล์ประเภทนี้ไม่ได้ เปิดในแอปอื่นหรือบันทึกไว้",
   "doc.openElsewhere": "เปิดในแอปอื่น",
@@ -715,8 +751,17 @@ export const th: Translation<typeof en> = {
   "doc.cutShort": "แสดงส่วนต้นของไฟล์ยาว บันทึกไฟล์เพื่อดูทั้งหมด",
   "pinSheet.always": "จนกว่าฉันจะเลิกปักหมุด",
   "pinned.noEnd": "จนกว่าจะมีคนเลิกปักหมุด",
-  "pinNotice": "{name} pinned a message", // en
-  "pinNoticeYou": "You pinned a message", // en
+  "linkCheck.title": "ตรวจสอบลิงก์นี้ก่อน",
+  "linkCheck.lookalike": "ลิงก์นี้ใช้ชื่อของ {brand} แต่พาไปที่ {host} ซึ่งไม่ใช่เว็บไซต์ของ {brand} ลิงก์หลอกลวงมักยืมชื่อธนาคารหรือแอปมาใช้",
+  "linkCheck.letters": "ที่อยู่ของลิงก์ใช้ตัวอักษรจากอักษรอื่นที่หน้าตาคล้ายกับอักษรที่เราใช้ เป็นกลเม็ดที่พบบ่อยเพื่อปลอมเป็นเว็บไซต์ที่คุณรู้จัก",
+  "linkCheck.number": "ลิงก์นี้พาไปที่ตัวเลขล้วนแทนที่จะเป็นชื่อเว็บไซต์ ซึ่งธนาคารและร้านค้าจริงไม่ใช้กัน",
+  "linkCheck.short": "นี่เป็นลิงก์แบบย่อ คุณจึงมองไม่เห็นว่าจะพาไปที่ไหนจนกว่าจะเปิด",
+  "linkCheck.app": "ลิงก์นี้ดาวน์โหลดไฟล์แอป แอปที่มาจากข้อความอาจเข้ายึดโทรศัพท์ของคุณได้",
+  "linkCheck.note": "Parley ตรวจสอบลิงก์บนโทรศัพท์ของคุณ ไม่มีข้อมูลใดเกี่ยวกับลิงก์นี้ถูกส่งไปที่ไหน",
+  "linkCheck.open": "เปิดอยู่ดี",
+  "linkCheck.cancel": "ไม่เปิด",
+  "pinNotice": "{name} ปักหมุดข้อความ",
+  "pinNoticeYou": "คุณปักหมุดข้อความ",
   "poll.ends": "ปิดโหวต",
   "poll.end.never": "ไม่ปิด",
   "poll.end.hour": "ใน 1 ชั่วโมง",
@@ -725,84 +770,39 @@ export const th: Translation<typeof en> = {
   "poll.end.week": "ใน 7 วัน",
   "poll.endsAt": "{choice} · ปิดโหวต {when}",
   "poll.closed": "ปิดโหวตแล้ว",
-  "poll.closes": "Closes {when}", // en
-  "poll.quiz": "Quiz", // en
-  "poll.hiddenVoters": "Votes are anonymous", // en
-  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
-  "poll.viewResults": "View results", // en
-  "poll.addedBy": "added by {name}", // en
-  "poll.addYours": "Your option", // en
-  "poll.optionExists": "That option is already in the poll", // en
-  "poll.why": "Why:", // en
-  "poll.answerToSee": "Answer to see the results", // en
-  "poll.rightAnswer": "Right answer", // en
-  "poll.quizMode": "Quiz", // en
-  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
-  "poll.pickRight": "Mark {option} as the right answer", // en
-  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
-  "poll.explain": "Why it’s right (optional)", // en
-  "poll.hideVoters": "Hide who voted", // en
-  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
-  "poll.letAdd": "Let people add options", // en
+  "poll.closes": "ปิดโหวต {when}",
+  "poll.quiz": "ควิซ",
+  "poll.hiddenVoters": "การโหวตไม่ระบุตัวตน",
+  "poll.hiddenNote": "โพลนี้ไม่แสดงว่าใครโหวต แม้แต่กับผู้สร้างโพล",
+  "poll.viewResults": "ดูผลลัพธ์",
+  "poll.addedBy": "เพิ่มโดย {name}",
+  "poll.addYours": "ตัวเลือกของคุณ",
+  "poll.optionExists": "มีตัวเลือกนี้ในโพลแล้ว",
+  "poll.why": "เหตุผล:",
+  "poll.answerToSee": "ตอบเพื่อดูผลลัพธ์",
+  "poll.rightAnswer": "คำตอบที่ถูก",
+  "poll.quizMode": "ควิซ",
+  "poll.quizModeNote": "เลือกคำตอบที่ถูก ผู้คนจะเห็นคำตอบนี้หลังจากตอบแล้ว และเปลี่ยนคำตอบไม่ได้",
+  "poll.pickRight": "ตั้ง {option} เป็นคำตอบที่ถูก",
+  "poll.pickRightFirst": "แตะวงกลมข้างคำตอบที่ถูก",
+  "poll.explain": "ทำไมจึงถูก (ไม่บังคับ)",
+  "poll.hideVoters": "ซ่อนว่าใครโหวต",
+  "poll.hideVotersNote": "ทุกคนเห็นว่ามีกี่คนโหวตให้แต่ละตัวเลือก แต่ไม่เห็นว่าเป็นใคร",
+  "poll.letAdd": "ให้ผู้คนเพิ่มตัวเลือกได้",
   "keyChanged": "หมายเลขความปลอดภัยของ {name} เปลี่ยนแล้ว แตะเพื่อตรวจสอบ",
-  "pdf.copyText": "Copy text", // en
-  "pdf.textCopied": "Text copied", // en
-  "pdf.copyFailed": "Couldn’t copy the text", // en
-  "pdf.find.open": "Find in document", // en
-  "pdf.find.label": "Find in document", // en
-  "pdf.find.placeholder": "Find in document", // en
-  "pdf.find.close": "Close find", // en
-  "pdf.find.next": "Next match", // en
-  "pdf.find.previous": "Previous match", // en
-  "pdf.find.count": "{n} of {count}", // en
-  "pdf.find.countMore": "{n} of {count}+", // en
-  "pdf.find.none": "No matches", // en
-  "pdf.find.searching": "Searching…", // en
-  "pdf.pages.show": "Pages", // en
-  "pdf.pages.page": "Page {n}", // en
-  "pdf.pages.hits_one": "Page {n}, {count} match", // en
-  "pdf.pages.hits_other": "Page {n}, {count} matches", // en
-  "linkCheck.title": "Check this link first", // en
-  "linkCheck.lookalike": "It uses {brand}’s name, but it goes to {host}, which isn’t a {brand} website. Scam links often borrow a bank’s or an app’s name.", // en
-  "linkCheck.letters": "Its address uses letters from another alphabet that look like ours. It’s a common trick to pass for a website you know.", // en
-  "linkCheck.number": "It goes to a bare number instead of a website’s name, which real banks and shops don’t use.", // en
-  "linkCheck.short": "It’s a shortened link, so you can’t see where it goes until it opens.", // en
-  "linkCheck.app": "It downloads an app file. An app from a message can take over your phone.", // en
-  "linkCheck.note": "Parley checks links on your phone. Nothing about this link was sent anywhere.", // en
-  "linkCheck.open": "Open anyway", // en
-  "linkCheck.cancel": "Don’t open", // en
-  "mention.tag_one": "Tag · {count} person", // en
-  "mention.tag_other": "Tag · {count} people", // en
-  "voice.transcribe": "Transcribe", // en
-  "voice.transcriptHere": "Transcript, written down on this device", // en
-  "voice.transcribing": "Writing it down…", // en
-  "voice.transcribingPercent": "Writing it down… {percent}", // en
-  "voice.gettingReady": "Getting {language} ready on this device…", // en
-  "voice.gettingReadyPhone": "Getting {language} ready on this phone…", // en
-  "voice.readyLater": "{language} is downloading to this phone. Try again in a little while.", // en
-  "voice.cantPhone": "This phone can’t write down voice messages yet", // en
-  "voice.cantBrowser": "This browser can’t write down voice messages yet", // en
-  "voice.cantLanguage": "This device can’t write down {language} yet", // en
-  "voice.cantLanguagePhone": "This phone can’t write down {language} yet", // en
-  "voice.noWords": "No words were heard in this voice message.", // en
-  "voice.tooLong": "This voice message is too long to write down on this phone.", // en
-  "voice.needsMicrophone": "Android lets Parley write down voice messages only with the microphone permission.", // en
-  "voice.transcribeFailed": "This voice message couldn’t be written down. Try again in a moment.", // en
-  "forward.viralOff": "In this group, only admins can share messages forwarded many times", // en
-  "forward.viralOffShort": "Only admins can share this here", // en
-  "preview.product": "Item", // en
-  "preview.productNamed": "Item · {name}", // en
+  "preview.product": "สินค้า",
+  "preview.productNamed": "สินค้า · {name}",
   "business.headerLine": "{category} · {seen}", // en
-  "business.greetingNote": "From {name}’s business profile, shown by your app. It isn’t a message, so nothing in your chat changes.", // en
-  "business.awayTitle": "{name} is away", // en
-  "business.awayHide": "Hide", // en
-  "business.asking": "Asking about", // en
-  "business.product.view": "View", // en
-  "business.quick.list": "Quick replies", // en
-  "business.quick.manage": "Manage", // en
-  "business.attach": "Catalogue", // en
-  "business.sendTitle": "Send an item", // en
-  "business.sendEmpty": "Your catalogue is empty. Add items in Settings, under Business tools.", // en
-  "business.sendOpen": "Open Business tools", // en
-  "business.sendFailed": "Your catalogue didn’t load. Try again.", // en
+  "business.greetingNote": "จากโปรไฟล์ธุรกิจของ {name} แสดงโดยแอปของคุณ ไม่ใช่ข้อความ จึงไม่มีอะไรในแชทของคุณเปลี่ยนไป",
+  "business.awayTitle": "{name} ไม่อยู่",
+  "business.awayHide": "ซ่อน",
+  "business.asking": "สอบถามเกี่ยวกับ",
+  "business.product.view": "ดู",
+  "business.quick.list": "ตอบกลับด่วน",
+  "business.quick.manage": "จัดการ",
+  "business.attach": "แคตตาล็อก",
+  "business.sendTitle": "ส่งสินค้า",
+  "business.sendEmpty": "แคตตาล็อกของคุณว่างเปล่า เพิ่มสินค้าในการตั้งค่า ในส่วนเครื่องมือธุรกิจ",
+  "business.sendOpen": "เปิดเครื่องมือธุรกิจ",
+  "business.sendFailed": "โหลดแคตตาล็อกของคุณไม่สำเร็จ ลองอีกครั้ง",
 };

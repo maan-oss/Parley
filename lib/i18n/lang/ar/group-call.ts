@@ -58,10 +58,10 @@ export const ar: Translation<typeof en> = {
   "voiceChat.joined_two": "انضم شخصان",
   "voiceChat.joined_few": "انضم {count} أشخاص",
   "voiceChat.joined_many": "انضم {count} شخصًا",
+  "voiceChat.raiseHand": "رفع اليد",
+  "voiceChat.lowerHand": "خفض اليد",
+  "voiceChat.handUp": "اليد مرفوعة",
+  "voiceChat.react": "تفاعل",
+  "voiceChat.reactWith": "التفاعل بـ {emoji}",
   "voiceChat.noMic": "يحتاج Parley إلى الميكروفون للانضمام إلى الدردشة الصوتية.",
-  "voiceChat.raiseHand": "Raise hand", // en
-  "voiceChat.lowerHand": "Lower hand", // en
-  "voiceChat.handUp": "Hand raised", // en
-  "voiceChat.react": "React", // en
-  "voiceChat.reactWith": "React with {emoji}", // en
 };

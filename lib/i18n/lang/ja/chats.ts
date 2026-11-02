@@ -85,6 +85,13 @@ export const ja: Translation<typeof en> = {
   "favorites.rowTitle": "お気に入り",
   "favorites.rowHint": "お気に入りに表示中",
   "folders.new": "新規フォルダ",
+  "folders.auto": "自動で追加",
+  "folders.leaveOut": "除外する",
+  "folders.rule.groups": "すべてのグループ",
+  "folders.rule.direct": "すべての 1 対 1 のチャット",
+  "folders.rule.unread": "すべての未読チャット",
+  "folders.rule.excludeMuted": "ミュート中のチャット",
+  "folders.rule.excludeRead": "既読のチャット",
   "folders.edit": "フォルダを編集",
   "folders.name": "フォルダ名",
   "folders.chats": "このフォルダのチャット",
@@ -133,11 +140,11 @@ export const ja: Translation<typeof en> = {
   "desktop.title": "デスクトップ版 Parley",
   "desktop.hint": "チャットを選んで始めてください。{keys}を使うと、すべてのチャットとメッセージを検索できます。",
   "desktop.signedIn": "{name}としてサインイン中",
-  "keys.ctrl": "Ctrl",
-  "keys.alt": "Alt",
-  "keys.shift": "Shift",
-  "keys.enter": "Enter",
-  "keys.esc": "Esc",
+  "keys.ctrl": "Ctrl", // en
+  "keys.alt": "Alt", // en
+  "keys.shift": "Shift", // en
+  "keys.enter": "Enter", // en
+  "keys.esc": "Esc", // en
   "keys.space": "スペース",
   "new.search": "名前、ユーザー名、電話番号",
   "new.broadcastHint": "1つのメッセージを複数の人に送信",
@@ -169,7 +176,7 @@ export const ja: Translation<typeof en> = {
   "nav.calls": "通話",
   "nav.settings": "設定",
   "nav.updatesNew": "{label}、新しいアップデートあり",
-  "nav.badgeMax": "{count}+",
+  "nav.badgeMax": "{count}+", // en
   "nav.profile": "プロフィール",
   "nav.search": "検索（Ctrl K）",
   "nav.themeLight": "テーマ：ライト",
@@ -188,7 +195,7 @@ export const ja: Translation<typeof en> = {
   "palette.fromYou": "あなた：{text}",
   "palette.contact": "連絡先",
   "palette.group": "グループ",
-  "palette.messageIn": "{chat} · {sender}",
+  "palette.messageIn": "{chat} · {sender}", // en
   "palette.noMatch": "「{query}」に一致するものはありません。",
   "palette.move": "移動",
   "palette.open": "開く",
@@ -327,18 +334,11 @@ export const ja: Translation<typeof en> = {
   "select.unfavourited_one": "{count}件のチャットをお気に入りから外しました",
   "select.unfavourited_other": "{count}件のチャットをお気に入りから外しました",
   "alert.reacted": "あなたのメッセージにリアクションしました",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
-  "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.on": "ラベル：{names}",
+  "labels.menu": "チャットにラベルを付ける",
+  "labels.sheetTitle": "チャットにラベルを付ける",
+  "labels.sheetHint": "このチャットに付けるラベルにチェックを入れてください。",
+  "labels.none": "ラベルはまだありません。ラベルを作成して、このチャットに付けましょう。",
+  "labels.new": "新しいラベル",
+  "labels.saved": "ラベルを保存しました",
 };

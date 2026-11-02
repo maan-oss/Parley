@@ -13,6 +13,13 @@ export const ur: Translation<typeof en> = {
   "memberAdmin": "{name}، ایڈمن",
   "members_one": "{count} رکن",
   "members_other": "{count} ارکان",
+  "membersSeeAll_one": "See all {count}", // en
+  "membersSeeAll_other": "See all {count}", // en
+  "membersSeeAllHint": "Search by name or username", // en
+  "membersSearch": "Search members", // en
+  "membersNoMatch": "No member matches “{query}”", // en
+  "membersFound_one": "{count} member found", // en
+  "membersFound_other": "{count} members found", // en
   "subtitle.group_one": "گروپ · {count} رکن",
   "subtitle.group_other": "گروپ · {count} ارکان",
   "subtitle.channel_one": "چینل · {count} رکن",
@@ -203,6 +210,11 @@ export const ur: Translation<typeof en> = {
   "translate.tipOne": "صرف ایک پیغام کا ترجمہ کرنے کے لیے، اسے دبا کر رکھیں، پھر ترجمہ منتخب کریں۔",
   "translate.tipOriginal": "ترجمے کے نیچے، الفاظ کو بھیجے جانے کی صورت میں دیکھنے کے لیے اصل دکھائیں پر ٹیپ کریں۔",
   "translate.tipPrivacy": "ترجمہ Parley کی ترجمہ سروس کرتی ہے۔ نتیجہ صرف آپ دیکھتے ہیں، اور آپ کے اپنے پیغامات وہ جاتے ہیں جیسے آپ نے لکھے تھے۔",
+  "translate.tipDevice": "یہ ڈیوائس جب کر سکتی ہے خود ترجمہ کرتی ہے، اس لیے الفاظ اسی پر رہتے ہیں۔ نتیجہ صرف آپ دیکھتے ہیں، اور آپ کے اپنے پیغامات ویسے ہی جاتے ہیں جیسے آپ نے لکھے۔",
+  "translate.server": "Parley کا سرور استعمال کریں",
+  "translate.serverOn": "جب یہ ڈیوائس نہ کر سکے تو الفاظ Parley کے سرور پر جاتے ہیں، جو کچھ محفوظ نہیں رکھتا۔",
+  "translate.serverOff": "صرف یہ ڈیوائس ترجمہ کرتی ہے۔ جو پیغامات یہ نہ کر سکے وہ جوں کے توں رہتے ہیں۔",
+  "translate.serverAsk": "جب پہلی بار یہ ڈیوائس کسی پیغام کا ترجمہ نہ کر سکے تو Parley آپ سے پوچھتا ہے۔",
   "privacy.name": "چیٹ کی پرائیویسی",
   "privacy.onShort": "ایکسپورٹ، فارورڈنگ اور میڈیا محفوظ کرنا بند",
   "privacy.offShort": "ایکسپورٹ، فارورڈنگ اور میڈیا محفوظ کرنا بند کریں",
@@ -323,6 +335,19 @@ export const ur: Translation<typeof en> = {
   "notify.vibrateLong": "لمبی",
   "notify.vibrateNone": "یہ ڈیوائس Parley کے لیے وائبریٹ نہیں کرتی۔ آپ کے فون پر یہ انتخاب پھر بھی لاگو ہوتا ہے۔",
   "notify.vibrateHint": "جب Parley کھلا ہو تو اس چیٹ کا پیغام اس طرح وائبریٹ کرتا ہے، اور جہاں فون اجازت دے وہاں اس کے الرٹس بھی۔",
+  "mediaDownload.title": "میڈیا کا خودکار ڈاؤن لوڈ",
+  "mediaDownload.default": "ڈیفالٹ",
+  "mediaDownload.always": "ہمیشہ",
+  "mediaDownload.never": "کبھی نہیں",
+  "mediaDownload.defaultSub": "جیسا ترتیبات میں ہر نیٹ ورک کے لیے آپ کی فہرستیں کہتی ہیں",
+  "mediaDownload.alwaysSub": "کسی بھی نیٹ ورک پر تصاویر، ویڈیوز، آڈیو اور دستاویزات خود لوڈ ہوتی ہیں",
+  "mediaDownload.alwaysGroupSub": "کسی بھی نیٹ ورک پر سب کچھ خود لوڈ ہوتا ہے، یہاں سب سے، رابطے ہوں یا نہ ہوں",
+  "mediaDownload.neverSub": "سب کچھ آپ کے ٹیپ کرنے تک رکا رہتا ہے",
+  "mediaDownload.rowDefault": "ڈیفالٹ: جیسا ترتیبات کہتی ہیں",
+  "mediaDownload.rowAlways": "ہمیشہ: خود لوڈ ہوتا ہے",
+  "mediaDownload.rowNever": "کبھی نہیں: ٹیپ کا انتظار کرتا ہے",
+  "mediaDownload.note": "آپ کا اپنا میڈیا ہمیشہ دکھائی دیتا ہے۔ 100 MB سے بڑی فائل ہمیشہ ٹیپ کا انتظار کرتی ہے۔",
+  "mediaDownload.waitingNote": "جب تک آپ یہ چیٹ قبول نہیں کرتے، آپ کے رابطوں میں شامل نہ ہونے والوں کا میڈیا ٹیپ کا انتظار کرتا ہے، چاہے آپ یہاں کچھ بھی چنیں۔",
   "notify.summary": "{tone} · وائبریشن: {vibration}",
   "notify.note": "صرف اس چیٹ کے لیے، آپ کی تمام ڈیوائسز پر۔ Parley بند ہونے پر الرٹس فون کی اپنی آواز استعمال کرتے ہیں، اور جب چیٹ خاموش پر سیٹ ہو تو خاموشی سے آتے ہیں۔",
   "common.title_one": "{count} مشترکہ گروپ",
@@ -333,8 +358,8 @@ export const ur: Translation<typeof en> = {
   "common.all_other": "تمام {count} دیکھیں",
   "common.less": "کم دکھائیں",
   "common.justYou": "آپ اور {name}",
-  "common.withMore_one": "{names} +{count}",
-  "common.withMore_other": "{names} +{count}",
+  "common.withMore_one": "{names} +{count}", // en
+  "common.withMore_other": "{names} +{count}", // en
   "encryption.groupReactions": "ردعمل",
   "encryption.groupOpen": "ابھی اینڈ ٹو اینڈ انکرپٹڈ نہیں: گروپ کی تصویر، گروپ میں کون ہے اور اس کے ایڈمنز کون ہیں، اور کون سے پیغامات پن ہیں (ان میں کیا لکھا ہے، وہ نہیں)۔",
   "encryption.tabCode": "کوڈ",
@@ -354,74 +379,49 @@ export const ur: Translation<typeof en> = {
   "encryption.scan.otherBody": "{name} سے کہیں کہ آپ کی چیٹ کا سیفٹی نمبر کھول کر کوڈ دکھائیں۔",
   "encryption.scan.noCamera": "کیمرا دستیاب نہیں ہے",
   "encryption.scan.noCameraBody": "Parley کو کیمرے کی اجازت دیں، یا اس کے بجائے {name} کے ساتھ نمبرز ملائیں۔",
-  "encryption.directory.checking": "Checking Parley’s key directory…", // en
-  "encryption.directory.checked": "Checked in Parley’s key directory · {when}", // en
-  "encryption.directory.unchecked": "Not checked in Parley’s key directory yet", // en
-  "encryption.directory.how": "How this works", // en
-  "encryption.directory.failed": "These keys don’t match Parley’s key directory", // en
-  "encryption.directory.failedBody": "Your app couldn’t confirm that the keys it was given for {name} are the ones Parley lists for everyone. Compare safety numbers in person before you share anything private.", // en
-  "encryption.directory.howTitle": "Key directory", // en
-  "encryption.directory.howHeading": "Everyone sees the same list of keys", // en
-  "encryption.directory.howIntro": "Your app checked that the keys it uses to encrypt to {name} are in Parley’s key directory.", // en
-  "encryption.directory.howFailed": "This time the check failed: the keys your app was given for {name} weren’t in the list everyone sees, or the list wasn’t the one your app saw before.", // en
-  "encryption.directory.howList": "The key directory is a public list of every key Parley hands out. Keys are only ever added to it. Nothing in it can be changed or taken out.", // en
-  "encryption.directory.howSame": "Everyone’s app sees the same list. Each time yours looks, it checks that the list has only grown since the last time.", // en
-  "encryption.directory.howFool": "To slip in a key that isn’t {name}’s, Parley would have to show different lists to different people. Your app checks for that.", // en
-  "encryption.directory.howOwn": "{name}’s app watches the list for their own account and warns them if a key shows up that isn’t one of their devices. Yours does the same for you.", // en
-  "encryption.directory.howFoot": "This happens on its own, in the background. Comparing safety numbers in person is still the surest check.", // en
-  "translate.tipDevice": "This device does the translating when it can, so the words stay on it. Only you see the result, and your own messages go as you wrote them.", // en
-  "translate.server": "Use Parley’s server", // en
-  "translate.serverOn": "When this device can’t, the words go to Parley’s server, which keeps nothing.", // en
-  "translate.serverOff": "Only this device translates. Messages it can’t do stay as they are.", // en
-  "translate.serverAsk": "Parley asks the first time this device can’t translate a message.", // en
-  "business.mark": "Business", // en
-  "business.markLabel": "Business account", // en
-  "business.hours": "Hours", // en
-  "business.openNow": "Open now", // en
-  "business.closedNow": "Closed now", // en
-  "business.awayNow": "Away right now", // en
-  "business.closesAt": "Closes at {time}", // en
-  "business.opensToday": "Opens today at {time}", // en
-  "business.opensTomorrow": "Opens tomorrow at {time}", // en
-  "business.opensOn": "Opens {day} at {time}", // en
-  "business.allDay": "Open 24 hours", // en
-  "business.closedDay": "Closed", // en
+  "encryption.directory.checking": "Parley کی کیز ڈائریکٹری چیک کی جا رہی ہے…",
+  "encryption.directory.checked": "Parley کی کیز ڈائریکٹری میں چیک کیا گیا · {when}",
+  "encryption.directory.unchecked": "Parley کی کیز ڈائریکٹری میں ابھی چیک نہیں کیا گیا",
+  "encryption.directory.how": "یہ کیسے کام کرتا ہے",
+  "encryption.directory.failed": "یہ کیز Parley کی کیز ڈائریکٹری سے میل نہیں کھاتیں",
+  "encryption.directory.failedBody": "آپ کی ایپ تصدیق نہیں کر سکی کہ {name} کے لیے اسے دی گئی کیز وہی ہیں جو Parley سب کے لیے درج کرتا ہے۔ کوئی بھی نجی چیز شیئر کرنے سے پہلے سیفٹی نمبرز آمنے سامنے ملا کر دیکھیں۔",
+  "encryption.directory.howTitle": "کیز ڈائریکٹری",
+  "encryption.directory.howHeading": "سب کو کیز کی ایک ہی فہرست نظر آتی ہے",
+  "encryption.directory.howIntro": "آپ کی ایپ نے چیک کیا کہ {name} کو انکرپٹ کرنے کے لیے جو کیز یہ استعمال کرتی ہے وہ Parley کی کیز ڈائریکٹری میں ہیں۔",
+  "encryption.directory.howFailed": "اس بار چیک ناکام رہا: {name} کے لیے آپ کی ایپ کو دی گئی کیز اس فہرست میں نہیں تھیں جو سب دیکھتے ہیں، یا فہرست وہ نہیں تھی جو آپ کی ایپ نے پہلے دیکھی تھی۔",
+  "encryption.directory.howList": "کیز ڈائریکٹری ان تمام کیز کی عوامی فہرست ہے جو Parley دیتا ہے۔ اس میں کیز صرف شامل ہوتی ہیں۔ اس میں کچھ بدلا یا نکالا نہیں جا سکتا۔",
+  "encryption.directory.howSame": "سب کی ایپ کو وہی فہرست نظر آتی ہے۔ ہر بار جب آپ کی ایپ دیکھتی ہے تو چیک کرتی ہے کہ پچھلی بار کے بعد فہرست صرف بڑھی ہے۔",
+  "encryption.directory.howFool": "کوئی ایسی کی داخل کرنے کے لیے جو {name} کی نہیں، Parley کو مختلف لوگوں کو مختلف فہرستیں دکھانی پڑیں گی۔ آپ کی ایپ اس کی جانچ کرتی ہے۔",
+  "encryption.directory.howOwn": "{name} کی ایپ اپنے اکاؤنٹ کے لیے فہرست پر نظر رکھتی ہے اور اگر کوئی ایسی کی نظر آئے جو ان کی ڈیوائسز میں سے نہیں تو انہیں خبردار کرتی ہے۔ آپ کی ایپ آپ کے لیے یہی کرتی ہے۔",
+  "encryption.directory.howFoot": "یہ پس منظر میں خود بخود ہوتا ہے۔ سیفٹی نمبرز کو آمنے سامنے ملانا اب بھی سب سے پکی جانچ ہے۔",
+  "business.mark": "کاروبار",
+  "business.markLabel": "کاروباری اکاؤنٹ",
+  "business.hours": "اوقات",
+  "business.openNow": "اب کھلا ہے",
+  "business.closedNow": "اب بند ہے",
+  "business.awayNow": "اس وقت دستیاب نہیں",
+  "business.closesAt": "{time} پر بند ہو گا",
+  "business.opensToday": "آج {time} پر کھلے گا",
+  "business.opensTomorrow": "کل {time} پر کھلے گا",
+  "business.opensOn": "{day} کو {time} پر کھلے گا",
+  "business.allDay": "24 گھنٹے کھلا",
+  "business.closedDay": "بند",
   "business.dayHours": "{open} – {close}", // en
-  "business.theirTime": "Times are {city} time", // en
-  "business.address": "Address", // en
-  "business.website": "Website", // en
-  "business.email": "Email", // en
-  "business.catalogue": "Catalogue", // en
-  "business.catalogueCount_one": "{count} item", // en
-  "business.catalogueCount_other": "{count} items", // en
-  "business.catalogueEmpty": "Nothing in the catalogue yet.", // en
-  "business.catalogueFailed": "The catalogue didn’t load.", // en
-  "business.publicNote": "A business profile is public. Your chats with a business are end-to-end encrypted, like every chat on Parley.", // en
-  "business.item.ask": "Ask about this", // en
-  "business.item.openLink": "Open link", // en
-  "business.item.noPrice": "Ask for price", // en
-  "business.item.photo": "Photo {n} of {count}", // en
-  "business.item.open": "Open {name}", // en
-  "business.labels": "Labels", // en
-  "business.labelsNone": "None", // en
-  "mediaDownload.title": "Media auto-download", // en
-  "mediaDownload.default": "Default", // en
-  "mediaDownload.always": "Always", // en
-  "mediaDownload.never": "Never", // en
-  "mediaDownload.defaultSub": "As your lists in Settings say for each network", // en
-  "mediaDownload.alwaysSub": "Photos, videos, audio and documents load by themselves on any network", // en
-  "mediaDownload.alwaysGroupSub": "Everything loads by itself on any network, from everyone here, contacts or not", // en
-  "mediaDownload.neverSub": "Everything waits until you tap it", // en
-  "mediaDownload.rowDefault": "Default: as Settings says", // en
-  "mediaDownload.rowAlways": "Always: loads by itself", // en
-  "mediaDownload.rowNever": "Never: waits for a tap", // en
-  "mediaDownload.note": "Your own media always shows. A file over 100 MB always waits for a tap.", // en
-  "mediaDownload.waitingNote": "Until you accept this chat, media from people who aren’t your contacts waits for a tap, whatever you pick here.", // en
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "business.theirTime": "اوقات {city} کے وقت کے مطابق ہیں",
+  "business.address": "پتہ",
+  "business.website": "ویب سائٹ",
+  "business.email": "ای میل",
+  "business.catalogue": "کیٹلاگ",
+  "business.catalogueCount_one": "{count} آئٹم",
+  "business.catalogueCount_other": "{count} آئٹمز",
+  "business.catalogueEmpty": "کیٹلاگ میں ابھی کچھ نہیں۔",
+  "business.catalogueFailed": "کیٹلاگ لوڈ نہیں ہوا۔",
+  "business.publicNote": "کاروباری پروفائل عوامی ہوتی ہے۔ کسی کاروبار کے ساتھ آپ کی چیٹس Parley کی ہر چیٹ کی طرح اینڈ ٹو اینڈ انکرپٹڈ ہیں۔",
+  "business.item.ask": "اس کے بارے میں پوچھیں",
+  "business.item.openLink": "لنک کھولیں",
+  "business.item.noPrice": "قیمت پوچھیں",
+  "business.item.photo": "تصویر {n} از {count}",
+  "business.item.open": "{name} کھولیں",
+  "business.labels": "لیبلز",
+  "business.labelsNone": "کوئی نہیں",
 };

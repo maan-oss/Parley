@@ -172,7 +172,7 @@ export const gu: Translation<typeof en> = {
   "ongoing.join": "જોડાઓ",
   "ongoing.joinName": "{name} ના કૉલમાં જોડાઓ",
   "footer.encrypted": "તમારા વ્યક્તિગત કૉલ એન્ડ-ટુ-એન્ડ એન્ક્રિપ્ટેડ છે",
-  "log.repeat": "({count})",
+  "log.repeat": "({count})", // en
   "lobby.askToJoin": "જોડાવાની વિનંતી કરો",
   "lobby.needsApproval": "તમે જોડાવાની વિનંતી કરશો પછી {name} તમને અંદર આવવા દેશે.",
   "waitRoom.waiting": "{name} તમને અંદર આવવા દે તેની રાહ જોવાઈ રહી છે",
@@ -329,7 +329,7 @@ export const gu: Translation<typeof en> = {
   "link.detailInCall_other": "અત્યારે કૉલમાં {count} લોકો",
   "link.detailWorks": "{time} સુધી કામ કરે છે",
   "link.detailWorksTomorrow": "આવતીકાલે {time} સુધી કામ કરે છે",
-  "link.entryMine": "{kind} · {detail}",
+  "link.entryMine": "{kind} · {detail}", // en
   "link.entryFrom": "{detail} · {name} તરફથી",
   "link.labelMine": "કૉલ લિંક, {detail}",
   "link.labelFrom": "{name} તરફથી કૉલ લિંક, {detail}",

@@ -20,6 +20,7 @@ export const cs: Translation<typeof en> = {
   "playVideo": "Přehrát video",
   "videoLength": "Video · {length}", // en
   "tapToLoad": "Klepněte pro načtení",
+  "notContact": "Není mezi vašimi kontakty",
   "loadPhoto": "Načíst fotografii",
   "loadPhotos_one": "Načíst {count} fotografii",
   "loadPhotos_other": "Načíst {count} fotografií",
@@ -336,8 +337,7 @@ export const cs: Translation<typeof en> = {
   "scan.filter.color": "Barevně",
   "scan.filter.gray": "Odstíny šedi",
   "scan.send": "Odeslat",
+  "scan.reading": "Čtení textu…",
+  "scan.skipReading": "Přeskočit čtení textu",
   "viewer.playMotion": "Přehrát pohyb",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

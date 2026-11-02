@@ -28,22 +28,22 @@ export const de: Translation<typeof en> = {
   "unknown": "Unbekannt",
   "you": "Sie",
   "someone": "Jemand",
-  "presence.online": "online",
+  "presence.online": "online", // en
   "presence.lastSeenToday": "zuletzt heute um {time}",
   "presence.lastSeenYesterday": "zuletzt gestern um {time}",
   "presence.lastSeenOn": "zuletzt am {date}",
-  "size.bytes": "{n} B",
-  "size.kilobytes": "{n} KB",
-  "size.megabytes": "{n} MB",
-  "size.gigabytes": "{n} GB",
+  "size.bytes": "{n} B", // en
+  "size.kilobytes": "{n} KB", // en
+  "size.megabytes": "{n} MB", // en
+  "size.gigabytes": "{n} GB", // en
   "languageName.en": "Englisch",
-  "languageName.hi": "Hindi",
+  "languageName.hi": "Hindi", // en
   "languageName.es": "Spanisch",
   "languageName.fr": "Französisch",
   "languageName.pt": "Portugiesisch (Brasilien)",
   "languageName.ar": "Arabisch",
-  "languageName.gu": "Gujarati",
-  "languageName.af": "Afrikaans",
+  "languageName.gu": "Gujarati", // en
+  "languageName.af": "Afrikaans", // en
   "languageName.sq": "Albanisch",
   "languageName.az": "Aserbaidschanisch",
   "languageName.be": "Belarussisch",
@@ -57,21 +57,21 @@ export const de: Translation<typeof en> = {
   "languageName.da": "Dänisch",
   "languageName.nl": "Niederländisch",
   "languageName.et": "Estnisch",
-  "languageName.fil": "Filipino",
+  "languageName.fil": "Filipino", // en
   "languageName.fi": "Finnisch",
   "languageName.ka": "Georgisch",
   "languageName.de": "Deutsch",
   "languageName.el": "Griechisch",
-  "languageName.ha": "Hausa",
+  "languageName.ha": "Hausa", // en
   "languageName.he": "Hebräisch",
   "languageName.hu": "Ungarisch",
   "languageName.id": "Indonesisch",
   "languageName.ga": "Irisch",
   "languageName.it": "Italienisch",
   "languageName.ja": "Japanisch",
-  "languageName.kn": "Kannada",
+  "languageName.kn": "Kannada", // en
   "languageName.kk": "Kasachisch",
-  "languageName.rw": "Kinyarwanda",
+  "languageName.rw": "Kinyarwanda", // en
   "languageName.ko": "Koreanisch",
   "languageName.ky": "Kirgisisch",
   "languageName.lo": "Laotisch",
@@ -79,8 +79,8 @@ export const de: Translation<typeof en> = {
   "languageName.lt": "Litauisch",
   "languageName.mk": "Mazedonisch",
   "languageName.ms": "Malaiisch",
-  "languageName.ml": "Malayalam",
-  "languageName.mr": "Marathi",
+  "languageName.ml": "Malayalam", // en
+  "languageName.mr": "Marathi", // en
   "languageName.nb": "Norwegisch",
   "languageName.ps": "Paschtu",
   "languageName.fa": "Persisch",
@@ -95,22 +95,22 @@ export const de: Translation<typeof en> = {
   "languageName.sl": "Slowenisch",
   "languageName.sw": "Suaheli",
   "languageName.sv": "Schwedisch",
-  "languageName.ta": "Tamil",
-  "languageName.te": "Telugu",
+  "languageName.ta": "Tamil", // en
+  "languageName.te": "Telugu", // en
   "languageName.th": "Thailändisch",
   "languageName.tr": "Türkisch",
   "languageName.uk": "Ukrainisch",
-  "languageName.ur": "Urdu",
+  "languageName.ur": "Urdu", // en
   "languageName.uz": "Usbekisch",
   "languageName.vi": "Vietnamesisch",
-  "languageName.zu": "Zulu",
+  "languageName.zu": "Zulu", // en
   "languageSearch": "Sprachen suchen",
   "languageSuggested": "Vorschläge",
   "languageAll": "Alle Sprachen",
   "languageNone": "Keine Sprache passt zu „{query}“",
   "languageButton": "Sprache: {name}",
-  "title.page": "{page} · Parley",
-  "title.unread": "({count}) {title}",
+  "title.page": "{page} · Parley", // en
+  "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "Seite nicht gefunden",
   "notFound.title": "Diese Seite gibt es hier nicht",
   "notFound.text": "Der Link ist vielleicht defekt, oder die Seite wurde verschoben. Ihre Chats sind noch da, wo Sie sie verlassen haben.",

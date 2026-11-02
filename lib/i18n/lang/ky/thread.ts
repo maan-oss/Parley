@@ -159,24 +159,24 @@ export const ky: Translation<typeof en> = {
   "event.remind.formHint": "«Барам» деп жооп бергендердин баарына ошол убакта эскертилет. Ар бир адам өзүнүкүн өзгөртө алат.",
   "event.withGuests_one": "{name} +{count}", // en
   "event.withGuests_other": "{name} +{count}", // en
-  "event.repeat.weekly": "Every week", // en
-  "event.repeat.monthly": "Every month", // en
-  "event.repeat.none": "Doesn’t repeat", // en
-  "event.repeat.label": "Repeats", // en
-  "event.theirTime": "{time} in {place}, {name}’s time", // en
-  "event.yourZoneTime": "{time} in {place}, where you made it", // en
-  "event.guests_one": "Bringing {count} guest", // en
-  "event.guests_other": "Bringing {count} guests", // en
-  "event.guestLess": "One guest fewer", // en
-  "event.guestMore": "One more guest", // en
-  "event.joinCall": "Join call", // en
-  "event.details": "What’s it about? (optional)", // en
-  "event.ends": "Ends", // en
-  "event.endsBefore": "It has to end after it starts.", // en
-  "event.allowGuests": "Guests can bring someone", // en
-  "event.callLink": "Add a call link", // en
-  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
-  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.repeat.weekly": "Ар жума",
+  "event.repeat.monthly": "Ар ай",
+  "event.repeat.none": "Кайталанбайт",
+  "event.repeat.label": "Кайталоо",
+  "event.theirTime": "{place} убактысы менен {time}, {name} үчүн",
+  "event.yourZoneTime": "{place} убактысы менен {time}, сиз иш-чараны түзгөн жер",
+  "event.guests_one": "{count} коноктуу келет",
+  "event.guests_other": "{count} коноктуу келет",
+  "event.guestLess": "Бир конок аз",
+  "event.guestMore": "Бир конок көп",
+  "event.joinCall": "Чалууга кошулуу",
+  "event.details": "Бул эмне жөнүндө? (милдеттүү эмес)",
+  "event.ends": "Аяктоо убактысы",
+  "event.endsBefore": "Иш-чара башталгандан кийин аякташы керек.",
+  "event.allowGuests": "Катышуучулар конок ала алат",
+  "event.callLink": "Чалуу шилтемесин кошуу",
+  "event.callLinkNote": "Адамдар иш-чарадан Parley видео чалуусуна кошула алат.",
+  "event.callLinkFailed": "Чалуу шилтемесин түзүү мүмкүн болгон жок. Иш-чара жөнөтүлгөн жок.",
   "event.calendar.action": "Жылнаамага кошуу",
   "event.calendar.title": "Жылнаамага кошуу",
   "event.calendar.google": "Google Calendar", // en
@@ -222,6 +222,21 @@ export const ky: Translation<typeof en> = {
   "voice.pause": "Үн билдирүүсүн тындыруу",
   "voice.yours": "Сиздин үн билдирүүңүз",
   "voice.transcript": "Транскрипция",
+  "voice.transcribe": "Текстке айландыруу",
+  "voice.transcriptHere": "Транскрипция ушул түзмөктө жазылды",
+  "voice.transcribing": "Жазылууда…",
+  "voice.transcribingPercent": "Жазылууда… {percent}",
+  "voice.gettingReady": "{language} ушул түзмөктө даярдалууда…",
+  "voice.gettingReadyPhone": "{language} ушул телефондо даярдалууда…",
+  "voice.readyLater": "{language} ушул телефонго жүктөлүүдө. Бир аздан кийин кайра аракет кылыңыз.",
+  "voice.cantPhone": "Бул телефон үн билдирүүлөрүн азырынча текстке айландыра албайт",
+  "voice.cantBrowser": "Бул браузер үн билдирүүлөрүн азырынча текстке айландыра албайт",
+  "voice.cantLanguage": "Бул түзмөк {language} тилин азырынча текстке айландыра албайт",
+  "voice.cantLanguagePhone": "Бул телефон {language} тилин азырынча текстке айландыра албайт",
+  "voice.noWords": "Бул үн билдирүүсүндө сөз угулган жок.",
+  "voice.tooLong": "Бул үн билдирүүсү ушул телефондо текстке айландыруу үчүн өтө узун.",
+  "voice.needsMicrophone": "Android Parley’ге үн билдирүүлөрүн микрофонго уруксат болгондо гана текстке айландырууга мүмкүнчүлүк берет.",
+  "voice.transcribeFailed": "Бул үн билдирүүсүн текстке айландыруу мүмкүн болгон жок. Бир аздан кийин кайра аракет кылыңыз.",
   "voice.theirs": "Үн билдирүүсү",
   "voice.record": "Үн билдирүүсүн жаздыруу",
   "voice.recording": "Жазылууда…",
@@ -261,6 +276,8 @@ export const ky: Translation<typeof en> = {
   "videoNote.theirs": "Видео билдирүүсү",
   "mention.message": "Жазуу: {name}",
   "mention.everyone": "Бул топтогу баары",
+  "mention.tag_one": "Атоо · {count} адам",
+  "mention.tag_other": "Атоо · {count} адам",
   "mention.list": "Бирөөнү белгилөө",
   "composer.placeholder": "Билдирүү",
   "composer.editPlaceholder": "Билдирүүнү түзөтүү",
@@ -464,6 +481,8 @@ export const ky: Translation<typeof en> = {
   "forward.manyNote": "Көп жолу кайра жөнөтүлгөн. Ушак таркалышын басаңдатуу үчүн бир эле учурда бир чатка гана жөнөтсө болот.",
   "forward.limitChats": "Бир эле учурда эң көбү {count} чатка жөнөтсө болот",
   "forward.limitGroups": "Кайра жөнөтүлгөн билдирүүнү бир эле учурда бир топко гана жөнөтсө болот",
+  "forward.viralOff": "Бул топто көп жолу кайра жөнөтүлгөн билдирүүлөрдү админдер гана бөлүшө алат",
+  "forward.viralOffShort": "Муну бул жерде админдер гана бөлүшө алат",
   "forward.noMatch": "«{query}» боюнча чаттар табылган жок",
   "forward.noChats": "Азырынча жөнөтө турган чат жок",
   "forward.doneChats_one": "{count} чатка жөнөтүлдү",
@@ -572,7 +591,7 @@ export const ky: Translation<typeof en> = {
   "pay.form.total": "Бардыгы",
   "pay.form.amount": "Сумма",
   "pay.form.limit": "Бир төлөмгө {max} чейин",
-  "pay.form.each_one": "{each} from {count} person", // en
+  "pay.form.each_one": "{count} адамдын ар биринен {each}",
   "pay.form.each_other": "{count} адамдын ар биринен {each}",
   "pay.form.eachWithYou_one": "ар бирине {each}, сиз менен кошо {count} бөлүккө бөлүнгөн",
   "pay.form.eachWithYou_other": "ар бирине {each}, сиз менен кошо {count} бөлүккө бөлүнгөн",
@@ -707,7 +726,24 @@ export const ky: Translation<typeof en> = {
   "pdf.share": "Бөлүшүү",
   "pdf.zoomIn": "Чоңойтуу",
   "pdf.zoomOut": "Кичирейтүү",
+  "pdf.copyText": "Текстти көчүрүү",
+  "pdf.textCopied": "Текст көчүрүлдү",
+  "pdf.copyFailed": "Текстти көчүрүү мүмкүн болгон жок",
   "pdf.label": "{name}, PDF", // en
+  "pdf.find.open": "Документтен издөө",
+  "pdf.find.label": "Документтен издөө",
+  "pdf.find.placeholder": "Документтен издөө",
+  "pdf.find.close": "Издөөнү жабуу",
+  "pdf.find.next": "Кийинки дал келүү",
+  "pdf.find.previous": "Мурунку дал келүү",
+  "pdf.find.count": "{n} / {count}",
+  "pdf.find.countMore": "{n} / {count}+",
+  "pdf.find.none": "Дал келүү жок",
+  "pdf.find.searching": "Изделүүдө…",
+  "pdf.pages.show": "Беттер",
+  "pdf.pages.page": "{n}-бет",
+  "pdf.pages.hits_one": "{n}-бет, {count} дал келүү",
+  "pdf.pages.hits_other": "{n}-бет, {count} дал келүү",
   "doc.viewerLabel": "{name}", // en
   "doc.noPreview": "Parley мындай файлды көрсөтө албайт. Аны башка колдонмодо ачыңыз же сактап алыңыз.",
   "doc.openElsewhere": "Башка колдонмодо ачуу",
@@ -715,8 +751,17 @@ export const ky: Translation<typeof en> = {
   "doc.cutShort": "Узун файлдын башы көрсөтүлдү. Баарын көрүү үчүн сактап алыңыз.",
   "pinSheet.always": "Мен кадоону алып салгыча",
   "pinned.noEnd": "Кимдир бирөө кадоону алып салгыча",
-  "pinNotice": "{name} pinned a message", // en
-  "pinNoticeYou": "You pinned a message", // en
+  "linkCheck.title": "Адегенде бул шилтемени текшериңиз",
+  "linkCheck.lookalike": "Ал {brand} атын колдонот, бирок {host} дарегине алып барат, ал болсо {brand} сайты эмес. Алдамчылык шилтемелери көбүнчө банктын же колдонмонун атын колдонот.",
+  "linkCheck.letters": "Анын дарегинде биздин тамгаларга окшош башка алфавиттин тамгалары бар. Бул өзүңүз билген сайт сыяктуу көрүнүү үчүн көп колдонулган амал.",
+  "linkCheck.number": "Ал сайттын атына эмес, жөн гана санга алып барат. Чыныгы банктар менен дүкөндөр андай кылбайт.",
+  "linkCheck.short": "Бул кыскартылган шилтеме, ошондуктан ал ачылмайынча кайда алып баргандыгын көрө албайсыз.",
+  "linkCheck.app": "Ал колдонмо файлын жүктөйт. Билдирүүдөн келген колдонмо телефонуңузду ээлеп алышы мүмкүн.",
+  "linkCheck.note": "Parley шилтемелерди телефонуңузда текшерет. Бул шилтеме жөнүндө эч нерсе эч жакка жөнөтүлгөн жок.",
+  "linkCheck.open": "Баары бир ачуу",
+  "linkCheck.cancel": "Ачпоо",
+  "pinNotice": "{name} билдирүүнү кадады",
+  "pinNoticeYou": "Сиз билдирүүнү кададыңыз",
   "poll.ends": "Добуш берүү аяктайт",
   "poll.end.never": "Эч качан",
   "poll.end.hour": "1 сааттан кийин",
@@ -725,84 +770,39 @@ export const ky: Translation<typeof en> = {
   "poll.end.week": "7 күндөн кийин",
   "poll.endsAt": "{choice} · Аяктайт: {when}",
   "poll.closed": "Добуш берүү аяктады",
-  "poll.closes": "Closes {when}", // en
-  "poll.quiz": "Quiz", // en
-  "poll.hiddenVoters": "Votes are anonymous", // en
-  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
-  "poll.viewResults": "View results", // en
-  "poll.addedBy": "added by {name}", // en
-  "poll.addYours": "Your option", // en
-  "poll.optionExists": "That option is already in the poll", // en
-  "poll.why": "Why:", // en
-  "poll.answerToSee": "Answer to see the results", // en
-  "poll.rightAnswer": "Right answer", // en
-  "poll.quizMode": "Quiz", // en
-  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
-  "poll.pickRight": "Mark {option} as the right answer", // en
-  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
-  "poll.explain": "Why it’s right (optional)", // en
-  "poll.hideVoters": "Hide who voted", // en
-  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
-  "poll.letAdd": "Let people add options", // en
+  "poll.closes": "Аяктайт: {when}",
+  "poll.quiz": "Викторина",
+  "poll.hiddenVoters": "Добуштар жашыруун",
+  "poll.hiddenNote": "Бул сурамжылоо ким добуш бергенин көрсөтпөйт, аны түзгөн адамга да.",
+  "poll.viewResults": "Жыйынтыкты көрүү",
+  "poll.addedBy": "кошкон: {name}",
+  "poll.addYours": "Сиздин вариантыңыз",
+  "poll.optionExists": "Бул вариант сурамжылоодо бар",
+  "poll.why": "Эмне үчүн:",
+  "poll.answerToSee": "Жыйынтыкты көрүү үчүн жооп бериңиз",
+  "poll.rightAnswer": "Туура жооп",
+  "poll.quizMode": "Викторина",
+  "poll.quizModeNote": "Туура жоопту тандаңыз. Адамдар жооп бергенден кийин аны көрөт жана жообун өзгөртө албайт.",
+  "poll.pickRight": "{option} вариантын туура жооп катары белгилөө",
+  "poll.pickRightFirst": "Туура жооптун жанындагы тегеректи басыңыз",
+  "poll.explain": "Эмне үчүн туура (милдеттүү эмес)",
+  "poll.hideVoters": "Ким добуш бергенин жашыруу",
+  "poll.hideVotersNote": "Баары ар бир вариантка канча адам добуш бергенин көрөт, бирок кимдер бергенин көрбөйт.",
+  "poll.letAdd": "Адамдар вариант кошо алсын",
   "keyChanged": "{name} коопсуздук номери өзгөрдү. Текшерүү үчүн басыңыз.",
-  "pdf.copyText": "Copy text", // en
-  "pdf.textCopied": "Text copied", // en
-  "pdf.copyFailed": "Couldn’t copy the text", // en
-  "pdf.find.open": "Find in document", // en
-  "pdf.find.label": "Find in document", // en
-  "pdf.find.placeholder": "Find in document", // en
-  "pdf.find.close": "Close find", // en
-  "pdf.find.next": "Next match", // en
-  "pdf.find.previous": "Previous match", // en
-  "pdf.find.count": "{n} of {count}", // en
-  "pdf.find.countMore": "{n} of {count}+", // en
-  "pdf.find.none": "No matches", // en
-  "pdf.find.searching": "Searching…", // en
-  "pdf.pages.show": "Pages", // en
-  "pdf.pages.page": "Page {n}", // en
-  "pdf.pages.hits_one": "Page {n}, {count} match", // en
-  "pdf.pages.hits_other": "Page {n}, {count} matches", // en
-  "linkCheck.title": "Check this link first", // en
-  "linkCheck.lookalike": "It uses {brand}’s name, but it goes to {host}, which isn’t a {brand} website. Scam links often borrow a bank’s or an app’s name.", // en
-  "linkCheck.letters": "Its address uses letters from another alphabet that look like ours. It’s a common trick to pass for a website you know.", // en
-  "linkCheck.number": "It goes to a bare number instead of a website’s name, which real banks and shops don’t use.", // en
-  "linkCheck.short": "It’s a shortened link, so you can’t see where it goes until it opens.", // en
-  "linkCheck.app": "It downloads an app file. An app from a message can take over your phone.", // en
-  "linkCheck.note": "Parley checks links on your phone. Nothing about this link was sent anywhere.", // en
-  "linkCheck.open": "Open anyway", // en
-  "linkCheck.cancel": "Don’t open", // en
-  "mention.tag_one": "Tag · {count} person", // en
-  "mention.tag_other": "Tag · {count} people", // en
-  "voice.transcribe": "Transcribe", // en
-  "voice.transcriptHere": "Transcript, written down on this device", // en
-  "voice.transcribing": "Writing it down…", // en
-  "voice.transcribingPercent": "Writing it down… {percent}", // en
-  "voice.gettingReady": "Getting {language} ready on this device…", // en
-  "voice.gettingReadyPhone": "Getting {language} ready on this phone…", // en
-  "voice.readyLater": "{language} is downloading to this phone. Try again in a little while.", // en
-  "voice.cantPhone": "This phone can’t write down voice messages yet", // en
-  "voice.cantBrowser": "This browser can’t write down voice messages yet", // en
-  "voice.cantLanguage": "This device can’t write down {language} yet", // en
-  "voice.cantLanguagePhone": "This phone can’t write down {language} yet", // en
-  "voice.noWords": "No words were heard in this voice message.", // en
-  "voice.tooLong": "This voice message is too long to write down on this phone.", // en
-  "voice.needsMicrophone": "Android lets Parley write down voice messages only with the microphone permission.", // en
-  "voice.transcribeFailed": "This voice message couldn’t be written down. Try again in a moment.", // en
-  "forward.viralOff": "In this group, only admins can share messages forwarded many times", // en
-  "forward.viralOffShort": "Only admins can share this here", // en
-  "preview.product": "Item", // en
-  "preview.productNamed": "Item · {name}", // en
+  "preview.product": "Товар",
+  "preview.productNamed": "Товар · {name}",
   "business.headerLine": "{category} · {seen}", // en
-  "business.greetingNote": "From {name}’s business profile, shown by your app. It isn’t a message, so nothing in your chat changes.", // en
-  "business.awayTitle": "{name} is away", // en
-  "business.awayHide": "Hide", // en
-  "business.asking": "Asking about", // en
-  "business.product.view": "View", // en
-  "business.quick.list": "Quick replies", // en
-  "business.quick.manage": "Manage", // en
-  "business.attach": "Catalogue", // en
-  "business.sendTitle": "Send an item", // en
-  "business.sendEmpty": "Your catalogue is empty. Add items in Settings, under Business tools.", // en
-  "business.sendOpen": "Open Business tools", // en
-  "business.sendFailed": "Your catalogue didn’t load. Try again.", // en
+  "business.greetingNote": "{name} адамынын бизнес профилинен, колдонмоңуз көрсөтөт. Бул билдирүү эмес, ошондуктан чатыңызда эч нерсе өзгөрбөйт.",
+  "business.awayTitle": "{name} азыр жок",
+  "business.awayHide": "Жашыруу",
+  "business.asking": "Суранып жатат",
+  "business.product.view": "Көрүү",
+  "business.quick.list": "Тез жооптор",
+  "business.quick.manage": "Башкаруу",
+  "business.attach": "Каталог",
+  "business.sendTitle": "Товар жөнөтүү",
+  "business.sendEmpty": "Каталогуңуз бош. Товарларды Жөндөөлөрдөгү Бизнес куралдары бөлүмүнөн кошуңуз.",
+  "business.sendOpen": "Бизнес куралдарын ачуу",
+  "business.sendFailed": "Каталогуңуз жүктөлгөн жок. Кайра аракет кылыңыз.",
 };

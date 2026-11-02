@@ -76,106 +76,106 @@ export const ms: Translation<typeof en> = {
   "post.copied": "Disalin",
   "post.views_one": "Dilihat oleh {count} pengikut",
   "post.views_other": "Dilihat oleh {count} pengikut",
-  "pollPreview": "Poll: {question}", // en
-  "feed.adminTag": "You’re an admin", // en
-  "post.comment": "Comment", // en
-  "post.comments_one": "{count} comment", // en
-  "post.comments_other": "{count} comments", // en
-  "composer.add": "Add a picture or a poll", // en
-  "composer.addPoll": "Add a poll", // en
-  "composer.editPoll": "Edit poll", // en
-  "composer.removePoll": "Remove poll", // en
-  "composer.pollOptions_one": "{count} option", // en
-  "composer.pollOptions_other": "{count} options", // en
-  "composer.schedule": "Schedule post", // en
-  "poll.voters_one": "{count} person voted", // en
-  "poll.voters_other": "{count} people voted", // en
-  "poll.voteToSee": "Vote to see the results", // en
-  "poll.totalsOnly": "Results show totals. Nobody sees who voted.", // en
-  "poll.sameOption": "Two options are the same. Change one of them.", // en
-  "poll.endsNote": "Counted from when the post goes out.", // en
-  "poll.privacy": "Votes are anonymous: the owner and admins see how many picked each option, never who. Like the rest of a channel, votes aren’t end-to-end encrypted.", // en
-  "poll.attach": "Add to post", // en
-  "poll.update": "Update poll", // en
-  "comments.title": "Comments", // en
-  "comments.placeholder": "Write a comment", // en
-  "comments.send": "Send comment", // en
-  "comments.you": "You", // en
-  "comments.ownerTag": "Owner", // en
+  "pollPreview": "Undian: {question}",
+  "feed.adminTag": "Anda ialah admin",
+  "post.comment": "Komen",
+  "post.comments_one": "{count} komen",
+  "post.comments_other": "{count} komen",
+  "composer.add": "Tambah foto atau undian",
+  "composer.addPoll": "Tambah undian",
+  "composer.editPoll": "Edit undian",
+  "composer.removePoll": "Alih keluar undian",
+  "composer.pollOptions_one": "{count} pilihan",
+  "composer.pollOptions_other": "{count} pilihan",
+  "composer.schedule": "Jadualkan hantaran",
+  "poll.voters_one": "{count} orang telah mengundi",
+  "poll.voters_other": "{count} orang telah mengundi",
+  "poll.voteToSee": "Undi untuk melihat keputusan",
+  "poll.totalsOnly": "Keputusan menunjukkan jumlah. Tiada sesiapa melihat siapa yang mengundi.",
+  "poll.sameOption": "Dua pilihan adalah sama. Ubah salah satu daripadanya.",
+  "poll.endsNote": "Dikira dari saat hantaran disiarkan.",
+  "poll.privacy": "Undi adalah tanpa nama: pemilik dan admin melihat berapa ramai yang memilih setiap pilihan, tetapi tidak pernah siapa. Seperti bahagian lain dalam saluran, undi tidak disulitkan hujung ke hujung.",
+  "poll.attach": "Tambah pada hantaran",
+  "poll.update": "Kemas kini undian",
+  "comments.title": "Komen",
+  "comments.placeholder": "Tulis komen",
+  "comments.send": "Hantar komen",
+  "comments.you": "Anda",
+  "comments.ownerTag": "Pemilik",
   "comments.adminTag": "Admin", // en
-  "comments.options": "Comment options", // en
-  "comments.report": "Report comment", // en
-  "comments.emptyTitle": "No comments yet", // en
-  "comments.emptyText": "Be the first to say something about this post.", // en
-  "comments.deleteTitle": "Delete this comment?", // en
-  "comments.deleteOwnText": "It’s removed for everyone who follows this channel.", // en
-  "comments.deleteText": "{name}’s comment is removed for everyone who follows this channel.", // en
-  "comments.deleted": "Comment deleted", // en
-  "comments.reportTitle": "Report this comment?", // en
-  "comments.reportText": "Your report goes to the Parley team to review, with the comment’s words. Its author isn’t told who sent it.", // en
-  "scheduled.title": "Scheduled", // en
-  "scheduled.sheetTitle": "Schedule post", // en
-  "scheduled.editTitle": "Edit scheduled post", // en
-  "scheduled.today": "Today", // en
-  "scheduled.tomorrow": "Tomorrow", // en
-  "scheduled.goesAt": "Posts {when}", // en
-  "scheduled.options": "Scheduled post options", // en
+  "comments.options": "Pilihan komen",
+  "comments.report": "Laporkan komen",
+  "comments.emptyTitle": "Belum ada komen",
+  "comments.emptyText": "Jadilah orang pertama yang berkata sesuatu tentang hantaran ini.",
+  "comments.deleteTitle": "Padam komen ini?",
+  "comments.deleteOwnText": "Ia dialih keluar untuk semua orang yang mengikuti saluran ini.",
+  "comments.deleteText": "Komen {name} dialih keluar untuk semua orang yang mengikuti saluran ini.",
+  "comments.deleted": "Komen dipadam",
+  "comments.reportTitle": "Laporkan komen ini?",
+  "comments.reportText": "Laporan anda dihantar kepada pasukan Parley untuk disemak, bersama kandungan komen. Penulisnya tidak diberitahu siapa yang menghantarnya.",
+  "scheduled.title": "Dijadualkan",
+  "scheduled.sheetTitle": "Jadualkan hantaran",
+  "scheduled.editTitle": "Edit hantaran yang dijadualkan",
+  "scheduled.today": "Hari ini",
+  "scheduled.tomorrow": "Esok",
+  "scheduled.goesAt": "Disiarkan {when}",
+  "scheduled.options": "Pilihan hantaran yang dijadualkan",
   "scheduled.edit": "Edit", // en
-  "scheduled.postNow": "Post now", // en
-  "scheduled.cancel": "Cancel post", // en
-  "scheduled.all": "Show all {n}", // en
-  "scheduled.fewer": "Show fewer", // en
-  "scheduled.cancelTitle": "Cancel this scheduled post?", // en
-  "scheduled.cancelText": "It won’t be posted, and a picture attached to it is deleted.", // en
-  "scheduled.cancelConfirm": "Cancel post", // en
-  "scheduled.words": "Words of the post", // en
-  "scheduled.keeps": "Its picture or poll stays as it was scheduled.", // en
-  "scheduled.note": "Parley posts it at the time you choose, even if you’ve closed the app. Followers see it then, not before.", // en
-  "scheduled.saveAt": "Save for {when}", // en
-  "scheduled.booked": "Scheduled for {when}", // en
-  "scheduled.saved": "Scheduled post updated", // en
-  "scheduled.posted": "Posted", // en
-  "scheduled.cancelled": "Scheduled post cancelled", // en
-  "info.title": "Channel info", // en
-  "info.summary": "Channel · {followers}", // en
-  "info.insightsText": "Followers, views and most seen posts", // en
-  "info.comments": "Comments", // en
-  "info.allowComments": "Allow comments", // en
-  "info.commentsNote": "Followers can comment on every post. You and your admins can delete any comment. Turned off, comments are hidden, not deleted.", // en
-  "info.commentsOn": "Comments are on", // en
-  "info.commentsOffDone": "Comments are off", // en
-  "info.admins": "Admins", // en
-  "info.adminsNote": "Admins can post, schedule posts, delete comments and see insights. A channel can have up to {max}.", // en
-  "info.addAdmin": "Add admin", // en
-  "info.removeAdmin": "Remove {name} as admin", // en
-  "info.removeTitle": "Remove {name} as admin?", // en
-  "info.removeText": "They keep following the channel, but can no longer post, delete comments or see insights. Posts they scheduled won’t go out.", // en
-  "info.remove": "Remove", // en
-  "info.adminAdded": "{name} is now an admin", // en
-  "info.adminRemoved": "{name} is no longer an admin", // en
-  "info.searchFollowers": "Search followers", // en
-  "info.noFollowers": "Nobody else follows this channel yet.", // en
-  "info.noFollowerMatch": "No followers match that.", // en
-  "info.privacy": "A channel’s posts, comments and votes are kept on Parley’s servers so its followers can read them. Unlike your chats, they aren’t end-to-end encrypted.", // en
-  "insights.title": "Insights", // en
-  "insights.span": "Time span", // en
-  "insights.week": "7 days", // en
-  "insights.month": "30 days", // en
-  "insights.lastWeek": "Last 7 days", // en
-  "insights.lastMonth": "Last 30 days", // en
-  "insights.followers": "Followers", // en
-  "insights.changeWeek": "{change} in the last 7 days", // en
-  "insights.changeMonth": "{change} in the last 30 days", // en
-  "insights.views": "Views", // en
-  "insights.reactions": "Reactions", // en
-  "insights.comments": "Comments", // en
-  "insights.daily": "Views per day", // en
-  "insights.today": "Today", // en
-  "insights.dayViews_one": "{day}: {count} view", // en
-  "insights.dayViews_other": "{day}: {count} views", // en
-  "insights.spanViews_one": "{count} view", // en
-  "insights.spanViews_other": "{count} views", // en
-  "insights.top": "Most seen posts, last 30 days", // en
-  "insights.noPosts": "Nothing has been posted in the last 30 days.", // en
-  "insights.note": "Views count each follower once per post; your own visits and your admins’ aren’t counted. The numbers start from when Parley began keeping them.", // en
+  "scheduled.postNow": "Siarkan sekarang",
+  "scheduled.cancel": "Batalkan hantaran",
+  "scheduled.all": "Tunjukkan semua {n}",
+  "scheduled.fewer": "Tunjukkan lebih sedikit",
+  "scheduled.cancelTitle": "Batalkan hantaran yang dijadualkan ini?",
+  "scheduled.cancelText": "Ia tidak akan disiarkan, dan gambar yang dilampirkan padanya akan dipadam.",
+  "scheduled.cancelConfirm": "Batalkan hantaran",
+  "scheduled.words": "Teks hantaran",
+  "scheduled.keeps": "Gambar atau undiannya kekal seperti ketika dijadualkan.",
+  "scheduled.note": "Parley menyiarkannya pada masa yang anda pilih, walaupun anda telah menutup aplikasi. Pengikut melihatnya pada waktu itu, bukan sebelumnya.",
+  "scheduled.saveAt": "Simpan untuk {when}",
+  "scheduled.booked": "Dijadualkan pada {when}",
+  "scheduled.saved": "Hantaran yang dijadualkan dikemas kini",
+  "scheduled.posted": "Disiarkan",
+  "scheduled.cancelled": "Hantaran yang dijadualkan dibatalkan",
+  "info.title": "Maklumat saluran",
+  "info.summary": "Saluran · {followers}",
+  "info.insightsText": "Pengikut, paparan dan hantaran yang paling banyak dilihat",
+  "info.comments": "Komen",
+  "info.allowComments": "Benarkan komen",
+  "info.commentsNote": "Pengikut boleh memberi komen pada setiap hantaran. Anda dan admin anda boleh memadam sebarang komen. Apabila dimatikan, komen disembunyikan, bukan dipadam.",
+  "info.commentsOn": "Komen dihidupkan",
+  "info.commentsOffDone": "Komen dimatikan",
+  "info.admins": "Admin",
+  "info.adminsNote": "Admin boleh membuat hantaran, menjadualkan hantaran, memadam komen dan melihat cerapan. Sesebuah saluran boleh mempunyai sehingga {max}.",
+  "info.addAdmin": "Tambah admin",
+  "info.removeAdmin": "Alih keluar {name} sebagai admin",
+  "info.removeTitle": "Alih keluar {name} sebagai admin?",
+  "info.removeText": "Mereka terus mengikuti saluran, tetapi tidak lagi dapat membuat hantaran, memadam komen atau melihat cerapan. Hantaran yang mereka jadualkan tidak akan disiarkan.",
+  "info.remove": "Alih keluar",
+  "info.adminAdded": "{name} kini ialah admin",
+  "info.adminRemoved": "{name} bukan lagi admin",
+  "info.searchFollowers": "Cari pengikut",
+  "info.noFollowers": "Belum ada orang lain yang mengikuti saluran ini.",
+  "info.noFollowerMatch": "Tiada pengikut yang sepadan.",
+  "info.privacy": "Hantaran, komen dan undi dalam sesebuah saluran disimpan pada pelayan Parley supaya pengikutnya boleh membacanya. Tidak seperti sembang anda, ia tidak disulitkan hujung ke hujung.",
+  "insights.title": "Cerapan",
+  "insights.span": "Tempoh masa",
+  "insights.week": "7 hari",
+  "insights.month": "30 hari",
+  "insights.lastWeek": "7 hari lepas",
+  "insights.lastMonth": "30 hari lepas",
+  "insights.followers": "Pengikut",
+  "insights.changeWeek": "{change} dalam 7 hari lepas",
+  "insights.changeMonth": "{change} dalam 30 hari lepas",
+  "insights.views": "Paparan",
+  "insights.reactions": "Reaksi",
+  "insights.comments": "Komen",
+  "insights.daily": "Paparan setiap hari",
+  "insights.today": "Hari ini",
+  "insights.dayViews_one": "{day}: {count} paparan",
+  "insights.dayViews_other": "{day}: {count} paparan",
+  "insights.spanViews_one": "{count} paparan",
+  "insights.spanViews_other": "{count} paparan",
+  "insights.top": "Hantaran paling banyak dilihat, 30 hari lepas",
+  "insights.noPosts": "Tiada hantaran dibuat dalam 30 hari lepas.",
+  "insights.note": "Paparan mengira setiap pengikut sekali bagi setiap hantaran; lawatan anda sendiri dan admin anda tidak dikira. Angka bermula daripada ketika Parley mula merekodkannya.",
 };

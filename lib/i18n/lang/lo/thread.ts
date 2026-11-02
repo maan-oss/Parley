@@ -159,24 +159,24 @@ export const lo: Translation<typeof en> = {
   "event.remind.formHint": "ທຸກຄົນທີ່ຕອບວ່າຈະໄປຈະໄດ້ຮັບການເຕືອນຕາມເວລານັ້ນ. ແຕ່ລະຄົນປ່ຽນຂອງຕົນເອງໄດ້.",
   "event.withGuests_one": "{name} +{count}", // en
   "event.withGuests_other": "{name} +{count}", // en
-  "event.repeat.weekly": "Every week", // en
-  "event.repeat.monthly": "Every month", // en
-  "event.repeat.none": "Doesn’t repeat", // en
-  "event.repeat.label": "Repeats", // en
-  "event.theirTime": "{time} in {place}, {name}’s time", // en
-  "event.yourZoneTime": "{time} in {place}, where you made it", // en
-  "event.guests_one": "Bringing {count} guest", // en
-  "event.guests_other": "Bringing {count} guests", // en
-  "event.guestLess": "One guest fewer", // en
-  "event.guestMore": "One more guest", // en
-  "event.joinCall": "Join call", // en
-  "event.details": "What’s it about? (optional)", // en
-  "event.ends": "Ends", // en
-  "event.endsBefore": "It has to end after it starts.", // en
-  "event.allowGuests": "Guests can bring someone", // en
-  "event.callLink": "Add a call link", // en
-  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
-  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.repeat.weekly": "ທຸກອາທິດ",
+  "event.repeat.monthly": "ທຸກເດືອນ",
+  "event.repeat.none": "ບໍ່ເຮັດຊ້ຳ",
+  "event.repeat.label": "ເຮັດຊ້ຳ",
+  "event.theirTime": "{time} ໃນ {place}, ຕາມເວລາຂອງ {name}",
+  "event.yourZoneTime": "{time} ໃນ {place}, ບ່ອນທີ່ທ່ານສ້າງກິດຈະກຳນີ້",
+  "event.guests_one": "ພາແຂກມາ {count} ຄົນ",
+  "event.guests_other": "ພາແຂກມາ {count} ຄົນ",
+  "event.guestLess": "ຫຼຸດແຂກລົງໜຶ່ງຄົນ",
+  "event.guestMore": "ເພີ່ມແຂກອີກໜຶ່ງຄົນ",
+  "event.joinCall": "ເຂົ້າຮ່ວມການໂທ",
+  "event.details": "ກ່ຽວກັບຫຍັງ? (ບໍ່ບັງຄັບ)",
+  "event.ends": "ສິ້ນສຸດ",
+  "event.endsBefore": "ເວລາສິ້ນສຸດຕ້ອງຢູ່ຫຼັງເວລາເລີ່ມ.",
+  "event.allowGuests": "ແຂກພາຄົນອື່ນມາດ້ວຍໄດ້",
+  "event.callLink": "ເພີ່ມລິ້ງການໂທ",
+  "event.callLinkNote": "ທຸກຄົນສາມາດເຂົ້າຮ່ວມການໂທວິດີໂອ Parley ສຳລັບກິດຈະກຳນີ້ໄດ້ຈາກຕົວກິດຈະກຳເລີຍ.",
+  "event.callLinkFailed": "ສ້າງລິ້ງການໂທບໍ່ສຳເລັດ. ກິດຈະກຳບໍ່ໄດ້ຖືກສົ່ງ.",
   "event.calendar.action": "ເພີ່ມໃສ່ປະຕິທິນ",
   "event.calendar.title": "ເພີ່ມໃສ່ປະຕິທິນ",
   "event.calendar.google": "Google Calendar", // en
@@ -222,6 +222,21 @@ export const lo: Translation<typeof en> = {
   "voice.pause": "ຢຸດຂໍ້ຄວາມສຽງຊົ່ວຄາວ",
   "voice.yours": "ຂໍ້ຄວາມສຽງຂອງທ່ານ",
   "voice.transcript": "ຂໍ້ຄວາມທີ່ຖອດອອກມາ",
+  "voice.transcribe": "ຖອດຂໍ້ຄວາມ",
+  "voice.transcriptHere": "ຂໍ້ຄວາມທີ່ຖອດແລ້ວ, ຖອດໃນອຸປະກອນນີ້",
+  "voice.transcribing": "ກຳລັງຖອດຂໍ້ຄວາມ…",
+  "voice.transcribingPercent": "ກຳລັງຖອດຂໍ້ຄວາມ… {percent}",
+  "voice.gettingReady": "ກຳລັງກະກຽມ {language} ໃນອຸປະກອນນີ້…",
+  "voice.gettingReadyPhone": "ກຳລັງກະກຽມ {language} ໃນໂທລະສັບເຄື່ອງນີ້…",
+  "voice.readyLater": "ກຳລັງດາວໂຫຼດ {language} ໃສ່ໂທລະສັບເຄື່ອງນີ້. ລອງອີກຄັ້ງໃນອີກຈັກໜ້ອຍ.",
+  "voice.cantPhone": "ໂທລະສັບເຄື່ອງນີ້ຍັງຖອດຂໍ້ຄວາມຈາກຂໍ້ຄວາມສຽງບໍ່ໄດ້",
+  "voice.cantBrowser": "ໂປຣແກຣມທ່ອງເວັບນີ້ຍັງຖອດຂໍ້ຄວາມຈາກຂໍ້ຄວາມສຽງບໍ່ໄດ້",
+  "voice.cantLanguage": "ອຸປະກອນນີ້ຍັງຖອດຂໍ້ຄວາມ {language} ບໍ່ໄດ້",
+  "voice.cantLanguagePhone": "ໂທລະສັບເຄື່ອງນີ້ຍັງຖອດຂໍ້ຄວາມ {language} ບໍ່ໄດ້",
+  "voice.noWords": "ບໍ່ໄດ້ຍິນຄຳເວົ້າໃນຂໍ້ຄວາມສຽງນີ້.",
+  "voice.tooLong": "ຂໍ້ຄວາມສຽງນີ້ຍາວເກີນໄປທີ່ຈະຖອດຂໍ້ຄວາມໃນໂທລະສັບເຄື່ອງນີ້.",
+  "voice.needsMicrophone": "Android ອະນຸຍາດໃຫ້ Parley ຖອດຂໍ້ຄວາມຈາກຂໍ້ຄວາມສຽງໄດ້ກໍຕໍ່ເມື່ອມີສິດໃຊ້ໄມໂຄຣໂຟນເທົ່ານັ້ນ.",
+  "voice.transcribeFailed": "ຖອດຂໍ້ຄວາມຈາກຂໍ້ຄວາມສຽງນີ້ບໍ່ສຳເລັດ. ລອງອີກຄັ້ງໃນອີກຈັກໜ້ອຍ.",
   "voice.theirs": "ຂໍ້ຄວາມສຽງ",
   "voice.record": "ບັນທຶກຂໍ້ຄວາມສຽງ",
   "voice.recording": "ກຳລັງບັນທຶກ…",
@@ -261,6 +276,8 @@ export const lo: Translation<typeof en> = {
   "videoNote.theirs": "ຂໍ້ຄວາມວິດີໂອ",
   "mention.message": "ຂໍ້ຄວາມຫາ {name}",
   "mention.everyone": "ທຸກຄົນໃນກຸ່ມນີ້",
+  "mention.tag_one": "ກ່າວເຖິງ · {count} ຄົນ",
+  "mention.tag_other": "ກ່າວເຖິງ · {count} ຄົນ",
   "mention.list": "ກ່າວເຖິງຄົນ",
   "composer.placeholder": "ຂໍ້ຄວາມ",
   "composer.editPlaceholder": "ແກ້ໄຂຂໍ້ຄວາມ",
@@ -464,6 +481,8 @@ export const lo: Translation<typeof en> = {
   "forward.manyNote": "ສົ່ງຕໍ່ມາຫຼາຍຄັ້ງແລ້ວ. ເພື່ອຊະລໍຂ່າວລື, ສົ່ງຕໍ່ໄດ້ເທື່ອລະໜຶ່ງແຊັດ.",
   "forward.limitChats": "ທ່ານສົ່ງຕໍ່ໄດ້ສູງສຸດ {count} ແຊັດຕໍ່ຄັ້ງ",
   "forward.limitGroups": "ຂໍ້ຄວາມທີ່ສົ່ງຕໍ່ມາສົ່ງຕໍ່ໄດ້ເທື່ອລະໜຶ່ງກຸ່ມ",
+  "forward.viralOff": "ໃນກຸ່ມນີ້, ມີແຕ່ຜູ້ດູແລທີ່ແບ່ງປັນຂໍ້ຄວາມທີ່ຖືກສົ່ງຕໍ່ຫຼາຍຄັ້ງໄດ້",
+  "forward.viralOffShort": "ມີແຕ່ຜູ້ດູແລທີ່ແບ່ງປັນອັນນີ້ຢູ່ທີ່ນີ້ໄດ້",
   "forward.noMatch": "ບໍ່ມີແຊັດທີ່ກົງກັບ “{query}”",
   "forward.noChats": "ຍັງບໍ່ມີແຊັດໃຫ້ສົ່ງຕໍ່",
   "forward.doneChats_one": "ສົ່ງຕໍ່ໄປ {count} ແຊັດແລ້ວ",
@@ -572,7 +591,7 @@ export const lo: Translation<typeof en> = {
   "pay.form.total": "ຍອດລວມ",
   "pay.form.amount": "ຈຳນວນເງິນ",
   "pay.form.limit": "ສູງສຸດ {max} ຕໍ່ການຊຳລະເງິນໜຶ່ງຄັ້ງ",
-  "pay.form.each_one": "{each} from {count} person", // en
+  "pay.form.each_one": "{each} ຈາກ {count} ຄົນ",
   "pay.form.each_other": "{each} ຕໍ່ຄົນ ຈາກ {count} ຄົນ",
   "pay.form.eachWithYou_one": "{each} ຕໍ່ຄົນ, ແບ່ງ {count} ສ່ວນລວມທ່ານ",
   "pay.form.eachWithYou_other": "{each} ຕໍ່ຄົນ, ແບ່ງ {count} ສ່ວນລວມທ່ານ",
@@ -707,7 +726,24 @@ export const lo: Translation<typeof en> = {
   "pdf.share": "ແບ່ງປັນ",
   "pdf.zoomIn": "ຊູມເຂົ້າ",
   "pdf.zoomOut": "ຊູມອອກ",
+  "pdf.copyText": "ຄັດລອກຂໍ້ຄວາມ",
+  "pdf.textCopied": "ຄັດລອກຂໍ້ຄວາມແລ້ວ",
+  "pdf.copyFailed": "ຄັດລອກຂໍ້ຄວາມບໍ່ສຳເລັດ",
   "pdf.label": "{name}, PDF", // en
+  "pdf.find.open": "ຊອກຫາໃນເອກະສານ",
+  "pdf.find.label": "ຊອກຫາໃນເອກະສານ",
+  "pdf.find.placeholder": "ຊອກຫາໃນເອກະສານ",
+  "pdf.find.close": "ປິດການຊອກຫາ",
+  "pdf.find.next": "ຜົນທີ່ກົງກັນຖັດໄປ",
+  "pdf.find.previous": "ຜົນທີ່ກົງກັນກ່ອນໜ້າ",
+  "pdf.find.count": "{n} ຈາກ {count}",
+  "pdf.find.countMore": "{n} ຈາກ {count}+",
+  "pdf.find.none": "ບໍ່ມີຜົນທີ່ກົງກັນ",
+  "pdf.find.searching": "ກຳລັງຄົ້ນຫາ…",
+  "pdf.pages.show": "ໜ້າ",
+  "pdf.pages.page": "ໜ້າ {n}",
+  "pdf.pages.hits_one": "ໜ້າ {n}, ກົງກັນ {count} ຜົນ",
+  "pdf.pages.hits_other": "ໜ້າ {n}, ກົງກັນ {count} ຜົນ",
   "doc.viewerLabel": "{name}", // en
   "doc.noPreview": "Parley ສະແດງໄຟລ໌ປະເພດນີ້ບໍ່ໄດ້. ເປີດໃນແອບອື່ນ ຫຼື ບັນທຶກໄວ້.",
   "doc.openElsewhere": "ເປີດໃນແອບອື່ນ",
@@ -715,8 +751,17 @@ export const lo: Translation<typeof en> = {
   "doc.cutShort": "ສະແດງສ່ວນຕົ້ນຂອງໄຟລ໌ຍາວ. ບັນທຶກໄຟລ໌ເພື່ອເບິ່ງທັງໝົດ.",
   "pinSheet.always": "ຈົນກວ່າຂ້ອຍຈະຍົກເລີກການປັກໝຸດ",
   "pinned.noEnd": "ຈົນກວ່າຈະມີຄົນຍົກເລີກການປັກໝຸດ",
-  "pinNotice": "{name} pinned a message", // en
-  "pinNoticeYou": "You pinned a message", // en
+  "linkCheck.title": "ກວດລິ້ງນີ້ກ່ອນ",
+  "linkCheck.lookalike": "ລິ້ງນີ້ໃຊ້ຊື່ຂອງ {brand} ແຕ່ໄປທີ່ {host} ເຊິ່ງບໍ່ແມ່ນເວັບໄຊຂອງ {brand}. ລິ້ງຫຼອກລວງມັກຢືມຊື່ຂອງທະນາຄານ ຫຼື ແອບມາໃຊ້.",
+  "linkCheck.letters": "ທີ່ຢູ່ຂອງມັນໃຊ້ຕົວອັກສອນຈາກຕົວໜັງສືອື່ນທີ່ເບິ່ງຄ້າຍກັບຕົວອັກສອນຂອງພວກເຮົາ. ນີ້ເປັນອຸບາຍທົ່ວໄປເພື່ອປອມເປັນເວັບໄຊທີ່ທ່ານຮູ້ຈັກ.",
+  "linkCheck.number": "ມັນໄປທີ່ຕົວເລກລ້ວນແທນທີ່ຈະເປັນຊື່ເວັບໄຊ ເຊິ່ງທະນາຄານ ແລະ ຮ້ານຄ້າຈິງບໍ່ໃຊ້.",
+  "linkCheck.short": "ນີ້ເປັນລິ້ງແບບຍໍ່, ທ່ານຈຶ່ງເບິ່ງບໍ່ເຫັນວ່າມັນໄປໃສຈົນກວ່າຈະເປີດ.",
+  "linkCheck.app": "ມັນດາວໂຫຼດໄຟລ໌ແອບ. ແອບຈາກຂໍ້ຄວາມອາດຈະຍຶດໂທລະສັບຂອງທ່ານໄດ້.",
+  "linkCheck.note": "Parley ກວດລິ້ງໃນໂທລະສັບຂອງທ່ານ. ບໍ່ມີຂໍ້ມູນໃດກ່ຽວກັບລິ້ງນີ້ຖືກສົ່ງໄປບ່ອນໃດ.",
+  "linkCheck.open": "ເປີດຢູ່ດີ",
+  "linkCheck.cancel": "ບໍ່ເປີດ",
+  "pinNotice": "{name} ປັກໝຸດຂໍ້ຄວາມ",
+  "pinNoticeYou": "ທ່ານປັກໝຸດຂໍ້ຄວາມ",
   "poll.ends": "ປິດການໂຫວດ",
   "poll.end.never": "ບໍ່ປິດ",
   "poll.end.hour": "ໃນ 1 ຊົ່ວໂມງ",
@@ -725,84 +770,39 @@ export const lo: Translation<typeof en> = {
   "poll.end.week": "ໃນ 7 ມື້",
   "poll.endsAt": "{choice} · ປິດ {when}",
   "poll.closed": "ປິດການໂຫວດແລ້ວ",
-  "poll.closes": "Closes {when}", // en
-  "poll.quiz": "Quiz", // en
-  "poll.hiddenVoters": "Votes are anonymous", // en
-  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
-  "poll.viewResults": "View results", // en
-  "poll.addedBy": "added by {name}", // en
-  "poll.addYours": "Your option", // en
-  "poll.optionExists": "That option is already in the poll", // en
-  "poll.why": "Why:", // en
-  "poll.answerToSee": "Answer to see the results", // en
-  "poll.rightAnswer": "Right answer", // en
-  "poll.quizMode": "Quiz", // en
-  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
-  "poll.pickRight": "Mark {option} as the right answer", // en
-  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
-  "poll.explain": "Why it’s right (optional)", // en
-  "poll.hideVoters": "Hide who voted", // en
-  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
-  "poll.letAdd": "Let people add options", // en
+  "poll.closes": "ປິດ {when}",
+  "poll.quiz": "ຄວິສ",
+  "poll.hiddenVoters": "ການໂຫວດແບບບໍ່ລະບຸຕົວຕົນ",
+  "poll.hiddenNote": "ແບບສຳຫຼວດນີ້ບໍ່ສະແດງວ່າໃຜໂຫວດ, ແມ່ນແຕ່ກັບຄົນທີ່ສ້າງມັນ.",
+  "poll.viewResults": "ເບິ່ງຜົນລັບ",
+  "poll.addedBy": "ເພີ່ມໂດຍ {name}",
+  "poll.addYours": "ຕົວເລືອກຂອງທ່ານ",
+  "poll.optionExists": "ມີຕົວເລືອກນັ້ນໃນແບບສຳຫຼວດແລ້ວ",
+  "poll.why": "ເຫດຜົນ:",
+  "poll.answerToSee": "ຕອບເພື່ອເບິ່ງຜົນລັບ",
+  "poll.rightAnswer": "ຄຳຕອບທີ່ຖືກ",
+  "poll.quizMode": "ຄວິສ",
+  "poll.quizModeNote": "ເລືອກຄຳຕອບທີ່ຖືກ. ຄົນຈະເຫັນມັນຫຼັງຈາກຕອບແລ້ວ ແລະ ປ່ຽນຄຳຕອບບໍ່ໄດ້.",
+  "poll.pickRight": "ຕັ້ງ {option} ເປັນຄຳຕອບທີ່ຖືກ",
+  "poll.pickRightFirst": "ແຕະວົງມົນຂ້າງຄຳຕອບທີ່ຖືກ",
+  "poll.explain": "ເປັນຫຍັງຈຶ່ງຖືກ (ບໍ່ບັງຄັບ)",
+  "poll.hideVoters": "ເຊື່ອງວ່າໃຜໂຫວດ",
+  "poll.hideVotersNote": "ທຸກຄົນເຫັນວ່າມີຈັກຄົນໂຫວດໃຫ້ແຕ່ລະຕົວເລືອກ, ແຕ່ບໍ່ເຫັນວ່າແມ່ນໃຜ.",
+  "poll.letAdd": "ໃຫ້ຄົນເພີ່ມຕົວເລືອກໄດ້",
   "keyChanged": "ເລກຄວາມປອດໄພຂອງ {name} ປ່ຽນແລ້ວ. ແຕະເພື່ອກວດສອບ.",
-  "pdf.copyText": "Copy text", // en
-  "pdf.textCopied": "Text copied", // en
-  "pdf.copyFailed": "Couldn’t copy the text", // en
-  "pdf.find.open": "Find in document", // en
-  "pdf.find.label": "Find in document", // en
-  "pdf.find.placeholder": "Find in document", // en
-  "pdf.find.close": "Close find", // en
-  "pdf.find.next": "Next match", // en
-  "pdf.find.previous": "Previous match", // en
-  "pdf.find.count": "{n} of {count}", // en
-  "pdf.find.countMore": "{n} of {count}+", // en
-  "pdf.find.none": "No matches", // en
-  "pdf.find.searching": "Searching…", // en
-  "pdf.pages.show": "Pages", // en
-  "pdf.pages.page": "Page {n}", // en
-  "pdf.pages.hits_one": "Page {n}, {count} match", // en
-  "pdf.pages.hits_other": "Page {n}, {count} matches", // en
-  "linkCheck.title": "Check this link first", // en
-  "linkCheck.lookalike": "It uses {brand}’s name, but it goes to {host}, which isn’t a {brand} website. Scam links often borrow a bank’s or an app’s name.", // en
-  "linkCheck.letters": "Its address uses letters from another alphabet that look like ours. It’s a common trick to pass for a website you know.", // en
-  "linkCheck.number": "It goes to a bare number instead of a website’s name, which real banks and shops don’t use.", // en
-  "linkCheck.short": "It’s a shortened link, so you can’t see where it goes until it opens.", // en
-  "linkCheck.app": "It downloads an app file. An app from a message can take over your phone.", // en
-  "linkCheck.note": "Parley checks links on your phone. Nothing about this link was sent anywhere.", // en
-  "linkCheck.open": "Open anyway", // en
-  "linkCheck.cancel": "Don’t open", // en
-  "mention.tag_one": "Tag · {count} person", // en
-  "mention.tag_other": "Tag · {count} people", // en
-  "voice.transcribe": "Transcribe", // en
-  "voice.transcriptHere": "Transcript, written down on this device", // en
-  "voice.transcribing": "Writing it down…", // en
-  "voice.transcribingPercent": "Writing it down… {percent}", // en
-  "voice.gettingReady": "Getting {language} ready on this device…", // en
-  "voice.gettingReadyPhone": "Getting {language} ready on this phone…", // en
-  "voice.readyLater": "{language} is downloading to this phone. Try again in a little while.", // en
-  "voice.cantPhone": "This phone can’t write down voice messages yet", // en
-  "voice.cantBrowser": "This browser can’t write down voice messages yet", // en
-  "voice.cantLanguage": "This device can’t write down {language} yet", // en
-  "voice.cantLanguagePhone": "This phone can’t write down {language} yet", // en
-  "voice.noWords": "No words were heard in this voice message.", // en
-  "voice.tooLong": "This voice message is too long to write down on this phone.", // en
-  "voice.needsMicrophone": "Android lets Parley write down voice messages only with the microphone permission.", // en
-  "voice.transcribeFailed": "This voice message couldn’t be written down. Try again in a moment.", // en
-  "forward.viralOff": "In this group, only admins can share messages forwarded many times", // en
-  "forward.viralOffShort": "Only admins can share this here", // en
-  "preview.product": "Item", // en
-  "preview.productNamed": "Item · {name}", // en
+  "preview.product": "ລາຍການສິນຄ້າ",
+  "preview.productNamed": "ລາຍການສິນຄ້າ · {name}",
   "business.headerLine": "{category} · {seen}", // en
-  "business.greetingNote": "From {name}’s business profile, shown by your app. It isn’t a message, so nothing in your chat changes.", // en
-  "business.awayTitle": "{name} is away", // en
-  "business.awayHide": "Hide", // en
-  "business.asking": "Asking about", // en
-  "business.product.view": "View", // en
-  "business.quick.list": "Quick replies", // en
-  "business.quick.manage": "Manage", // en
-  "business.attach": "Catalogue", // en
-  "business.sendTitle": "Send an item", // en
-  "business.sendEmpty": "Your catalogue is empty. Add items in Settings, under Business tools.", // en
-  "business.sendOpen": "Open Business tools", // en
-  "business.sendFailed": "Your catalogue didn’t load. Try again.", // en
+  "business.greetingNote": "ຈາກໂປຣໄຟລ໌ທຸລະກິດຂອງ {name}, ສະແດງໂດຍແອບຂອງທ່ານ. ມັນບໍ່ແມ່ນຂໍ້ຄວາມ, ສະນັ້ນບໍ່ມີຫຍັງໃນແຊັດຂອງທ່ານປ່ຽນແປງ.",
+  "business.awayTitle": "{name} ບໍ່ຢູ່",
+  "business.awayHide": "ເຊື່ອງ",
+  "business.asking": "ກຳລັງສອບຖາມກ່ຽວກັບ",
+  "business.product.view": "ເບິ່ງ",
+  "business.quick.list": "ຄຳຕອບດ່ວນ",
+  "business.quick.manage": "ຈັດການ",
+  "business.attach": "ແຄັດຕາລັອກ",
+  "business.sendTitle": "ສົ່ງລາຍການສິນຄ້າ",
+  "business.sendEmpty": "ແຄັດຕາລັອກຂອງທ່ານຍັງວ່າງເປົ່າ. ເພີ່ມລາຍການສິນຄ້າໃນການຕັ້ງຄ່າ, ໃນສ່ວນເຄື່ອງມືທຸລະກິດ.",
+  "business.sendOpen": "ເປີດເຄື່ອງມືທຸລະກິດ",
+  "business.sendFailed": "ໂຫຼດແຄັດຕາລັອກຂອງທ່ານບໍ່ສຳເລັດ. ລອງອີກຄັ້ງ.",
 };

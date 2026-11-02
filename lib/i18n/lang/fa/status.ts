@@ -246,75 +246,75 @@ export const fa: Translation<typeof en> = {
   "music.part": "بخشی از آهنگ که پخش می‌شود",
   "music.dragNote": "برای انتخاب ۱۵ ثانیه‌ای که پخش می‌شود، روی آهنگ بکشید.",
   "music.another": "انتخاب آهنگ دیگر",
-  "close.title": "Close friends", // en
-  "close.empty": "Choose who gets your close friends updates", // en
-  "close.edit": "Edit your close friends", // en
-  "close.editShort": "Edit", // en
-  "close.note": "When you share an update you can send it to your close friends only. They see a green ring on it, and nobody else gets it, whatever your status privacy says.", // en
-  "close.saved": "Close friends: {who}", // en
-  "close.cleared": "Your close friends list is empty", // en
-  "close.none": "No close friends yet", // en
-  "close.count_one": "{count} close friend", // en
-  "close.count_other": "{count} close friends", // en
-  "tile.closeLabel": "{label}, for close friends", // en
-  "share.whoTitle": "Who gets this update", // en
-  "share.rule": "My status privacy", // en
-  "share.note": "A close friends update goes only to the people on your list, even if your status privacy changes later, and shows a green ring.", // en
-  "schedule.button": "Schedule", // en
-  "schedule.set": "Shares {when}. Change the time", // en
+  "close.title": "دوستان نزدیک",
+  "close.empty": "انتخاب کنید چه کسانی به‌روزرسانی‌های دوستان نزدیک را دریافت کنند",
+  "close.edit": "ویرایش دوستان نزدیک",
+  "close.editShort": "ویرایش",
+  "close.note": "وقتی به‌روزرسانی‌ای به اشتراک می‌گذارید، می‌توانید آن را فقط برای دوستان نزدیک بفرستید. آن‌ها دور آن یک حلقه سبز می‌بینند و هیچ‌کس دیگری آن را دریافت نمی‌کند، هر چه حریم خصوصی وضعیت شما باشد.",
+  "close.saved": "دوستان نزدیک: {who}",
+  "close.cleared": "فهرست دوستان نزدیک شما خالی است",
+  "close.none": "هنوز دوست نزدیکی ندارید",
+  "close.count_one": "{count} دوست نزدیک",
+  "close.count_other": "{count} دوست نزدیک",
+  "tile.closeLabel": "{label}، برای دوستان نزدیک",
+  "share.whoTitle": "چه کسانی این به‌روزرسانی را دریافت می‌کنند",
+  "share.rule": "حریم خصوصی وضعیت من",
+  "share.note": "به‌روزرسانی دوستان نزدیک فقط برای افراد فهرست شما می‌رود، حتی اگر حریم خصوصی وضعیت شما بعداً تغییر کند، و با حلقه سبز نشان داده می‌شود.",
+  "schedule.button": "زمان‌بندی",
+  "schedule.set": "{when} به اشتراک گذاشته می‌شود. تغییر زمان",
   "schedule.shortWhen": "{day} {time}", // en
-  "schedule.clear": "Share now instead", // en
-  "schedule.title": "Schedule update", // en
-  "schedule.note": "The update is sealed on this device now, so Parley holds it without being able to read it. It’s shared at this time and lasts 24 hours from then. You can change or cancel it from My status.", // en
-  "schedule.confirm": "Schedule for {when}", // en
-  "schedule.shareLater": "Schedule update", // en
-  "schedule.booked": "Update scheduled for {when}", // en
-  "scheduled.title": "Scheduled", // en
-  "scheduled.hidden": "Scheduled on another device", // en
-  "scheduled.label": "Scheduled update: {what}, shares {when}", // en
-  "scheduled.closeLine": "Close friends · {what}", // en
-  "scheduled.edit": "Change the scheduled update", // en
-  "scheduled.cancel": "Cancel the scheduled update", // en
-  "scheduled.editTitle": "Scheduled update", // en
-  "scheduled.editNote": "It’s shared at the new time and lasts 24 hours from then.", // en
-  "scheduled.save": "Save for {when}", // en
-  "scheduled.shareNow": "Share now", // en
-  "scheduled.cancelShort": "Cancel it", // en
-  "scheduled.moved": "Update now shares {when}", // en
-  "scheduled.sharedNow": "Update shared", // en
-  "scheduled.cancelTitle": "Cancel this scheduled update?", // en
-  "scheduled.cancelBody": "It won’t be shared. Its photo or video is deleted from Parley’s server, and nobody it mentions gets a note.", // en
-  "scheduled.keep": "Keep it", // en
-  "scheduled.cancelConfirm": "Cancel update", // en
-  "scheduled.cancelled": "Scheduled update cancelled", // en
-  "scheduled.mentionNote": "Mention in your scheduled update", // en
-  "archive.title": "Archive", // en
-  "archive.open_one": "Archive, {count} update kept on this device", // en
-  "archive.open_other": "Archive, {count} updates kept on this device", // en
-  "archive.rowSub_one": "{count} update kept on this device", // en
-  "archive.rowSub_other": "{count} updates kept on this device", // en
-  "archive.onlyHere": "On this device only", // en
-  "archive.settings": "Archive settings", // en
-  "archive.offTitle": "The archive is off on this device", // en
-  "archive.offText": "New updates aren’t kept here. Turn on “Keep my updates in the archive on this device” to keep them.", // en
-  "archive.emptyTitle": "Nothing in your archive yet", // en
-  "archive.emptyText": "Your updates are kept here after they leave your status, on this device only.", // en
-  "archive.count_one": "{count} update", // en
-  "archive.count_other": "{count} updates", // en
-  "archive.tile": "{what}, {date}", // en
-  "archive.liveLabel": "{label}, still on your status", // en
-  "archive.viewer": "Archived update", // en
-  "archive.shareAgain": "Share again", // en
-  "archive.delete": "Delete from archive", // en
-  "archive.deleteTitle": "Delete from the archive?", // en
-  "archive.deleteBody": "It’s deleted from this device. If it’s still on your status, it stays there until it expires.", // en
-  "archive.gone": "That update isn’t in the archive on this device any more.", // en
-  "archive.setting": "Keep my updates in the archive on this device", // en
-  "archive.settingNote": "Your updates are kept on this device only, never on Parley’s server, so you can see them and share them again after they expire. Up to your latest {max}. Signing out of this browser clears them.", // en
-  "archive.clear": "Clear the archive on this device", // en
-  "archive.clearTitle": "Clear the archive?", // en
-  "archive.clearBody_one": "{count} update kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearBody_other": "{count} updates kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearConfirm": "Clear", // en
-  "archive.cleared": "Archive cleared", // en
+  "schedule.clear": "همین حالا به اشتراک بگذارید",
+  "schedule.title": "زمان‌بندی به‌روزرسانی",
+  "schedule.note": "به‌روزرسانی همین حالا روی این دستگاه رمزگذاری می‌شود، پس Parley آن را نگه می‌دارد بی‌آنکه بتواند بخواندش. در این زمان به اشتراک گذاشته می‌شود و از آن لحظه ۲۴ ساعت می‌ماند. می‌توانید آن را از «وضعیت من» تغییر دهید یا لغو کنید.",
+  "schedule.confirm": "زمان‌بندی برای {when}",
+  "schedule.shareLater": "زمان‌بندی به‌روزرسانی",
+  "schedule.booked": "به‌روزرسانی برای {when} زمان‌بندی شد",
+  "scheduled.title": "زمان‌بندی‌شده",
+  "scheduled.hidden": "در دستگاه دیگری زمان‌بندی شده",
+  "scheduled.label": "به‌روزرسانی زمان‌بندی‌شده: {what}، {when} به اشتراک گذاشته می‌شود",
+  "scheduled.closeLine": "دوستان نزدیک · {what}",
+  "scheduled.edit": "تغییر به‌روزرسانی زمان‌بندی‌شده",
+  "scheduled.cancel": "لغو به‌روزرسانی زمان‌بندی‌شده",
+  "scheduled.editTitle": "به‌روزرسانی زمان‌بندی‌شده",
+  "scheduled.editNote": "در زمان جدید به اشتراک گذاشته می‌شود و از آن لحظه ۲۴ ساعت می‌ماند.",
+  "scheduled.save": "ذخیره برای {when}",
+  "scheduled.shareNow": "همین حالا به اشتراک بگذارید",
+  "scheduled.cancelShort": "لغو آن",
+  "scheduled.moved": "اکنون به‌روزرسانی {when} به اشتراک گذاشته می‌شود",
+  "scheduled.sharedNow": "به‌روزرسانی به اشتراک گذاشته شد",
+  "scheduled.cancelTitle": "این به‌روزرسانی زمان‌بندی‌شده لغو شود؟",
+  "scheduled.cancelBody": "به اشتراک گذاشته نمی‌شود. عکس یا ویدیوی آن از سرور Parley حذف می‌شود و به کسانی که در آن منشن شده‌اند چیزی اطلاع داده نمی‌شود.",
+  "scheduled.keep": "نگه داشتن آن",
+  "scheduled.cancelConfirm": "لغو به‌روزرسانی",
+  "scheduled.cancelled": "به‌روزرسانی زمان‌بندی‌شده لغو شد",
+  "scheduled.mentionNote": "منشن در به‌روزرسانی زمان‌بندی‌شده شما",
+  "archive.title": "بایگانی",
+  "archive.open_one": "بایگانی، {count} به‌روزرسانی نگه‌داشته‌شده در این دستگاه",
+  "archive.open_other": "بایگانی، {count} به‌روزرسانی نگه‌داشته‌شده در این دستگاه",
+  "archive.rowSub_one": "{count} به‌روزرسانی نگه‌داشته‌شده در این دستگاه",
+  "archive.rowSub_other": "{count} به‌روزرسانی نگه‌داشته‌شده در این دستگاه",
+  "archive.onlyHere": "فقط در این دستگاه",
+  "archive.settings": "تنظیمات بایگانی",
+  "archive.offTitle": "بایگانی در این دستگاه خاموش است",
+  "archive.offText": "به‌روزرسانی‌های جدید اینجا نگه داشته نمی‌شوند. برای نگه داشتن آن‌ها «نگه داشتن به‌روزرسانی‌هایم در بایگانی این دستگاه» را روشن کنید.",
+  "archive.emptyTitle": "هنوز چیزی در بایگانی شما نیست",
+  "archive.emptyText": "به‌روزرسانی‌های شما پس از خروج از وضعیت، فقط روی این دستگاه اینجا نگه داشته می‌شوند.",
+  "archive.count_one": "{count} به‌روزرسانی",
+  "archive.count_other": "{count} به‌روزرسانی",
+  "archive.tile": "{what}، {date}",
+  "archive.liveLabel": "{label}، هنوز در وضعیت شما",
+  "archive.viewer": "به‌روزرسانی بایگانی‌شده",
+  "archive.shareAgain": "اشتراک‌گذاری دوباره",
+  "archive.delete": "حذف از بایگانی",
+  "archive.deleteTitle": "از بایگانی حذف شود؟",
+  "archive.deleteBody": "از این دستگاه حذف می‌شود. اگر هنوز در وضعیت شما باشد، تا زمان انقضا همان‌جا می‌ماند.",
+  "archive.gone": "آن به‌روزرسانی دیگر در بایگانی این دستگاه نیست.",
+  "archive.setting": "نگه داشتن به‌روزرسانی‌هایم در بایگانی این دستگاه",
+  "archive.settingNote": "به‌روزرسانی‌های شما فقط روی این دستگاه نگه داشته می‌شوند و هرگز روی سرور Parley نیستند، پس می‌توانید بعد از انقضا آن‌ها را ببینید و دوباره به اشتراک بگذارید. تا {max} مورد آخر شما نگه داشته می‌شود. خروج از این مرورگر آن‌ها را پاک می‌کند.",
+  "archive.clear": "پاک کردن بایگانی این دستگاه",
+  "archive.clearTitle": "بایگانی پاک شود؟",
+  "archive.clearBody_one": "{count} به‌روزرسانی نگه‌داشته‌شده در این دستگاه حذف می‌شود. وضعیت شما تغییر نمی‌کند.",
+  "archive.clearBody_other": "{count} به‌روزرسانی نگه‌داشته‌شده در این دستگاه حذف می‌شود. وضعیت شما تغییر نمی‌کند.",
+  "archive.clearConfirm": "پاک کردن",
+  "archive.cleared": "بایگانی پاک شد",
 };

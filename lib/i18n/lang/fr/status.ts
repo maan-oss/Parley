@@ -57,7 +57,7 @@ export const fr: Translation<typeof en> = {
   "story.replySent": "Réponse envoyée à {name}",
   "story.paused": "En pause",
   "story.play": "Lire",
-  "story.pause": "Pause",
+  "story.pause": "Pause", // en
   "story.mute": "Couper le son",
   "story.unmute": "Rétablir le son",
   "story.delete": "Supprimer le statut",
@@ -72,7 +72,7 @@ export const fr: Translation<typeof en> = {
   "story.views_other": "{count} vues",
   "story.reactions_one": "{count} réaction",
   "story.reactions_other": "{count} réactions",
-  "story.viewsAndReactions": "{views}, {reactions}",
+  "story.viewsAndReactions": "{views}, {reactions}", // en
   "story.quick": "Réactions rapides",
   "story.reactWith": "Réagir avec {emoji}",
   "story.moreReactions": "Plus de réactions",
@@ -123,20 +123,20 @@ export const fr: Translation<typeof en> = {
   "mine.retryLabel": "Mon statut : un statut n’a pas été envoyé. Réessayer",
   "mine.discard": "Supprimer le statut non envoyé",
   "time.justNow": "À l’instant",
-  "time.dayAt": "{day}, {time}",
+  "time.dayAt": "{day}, {time}", // en
   "compose.close": "Fermer sans partager",
-  "compose.emoji": "Emoji",
+  "compose.emoji": "Emoji", // en
   "compose.font": "Police : {name}",
   "compose.backgrounds": "Fonds",
   "bg.teal": "Bleu canard",
   "bg.green": "Vert",
   "bg.blue": "Bleu",
-  "bg.indigo": "Indigo",
-  "bg.violet": "Violet",
-  "bg.magenta": "Magenta",
-  "bg.rose": "Rose",
+  "bg.indigo": "Indigo", // en
+  "bg.violet": "Violet", // en
+  "bg.magenta": "Magenta", // en
+  "bg.rose": "Rose", // en
   "bg.coral": "Corail",
-  "bg.orange": "Orange",
+  "bg.orange": "Orange", // en
   "bg.amber": "Ambre",
   "bg.slate": "Ardoise",
   "bg.midnight": "Bleu nuit",
@@ -146,7 +146,7 @@ export const fr: Translation<typeof en> = {
   "compose.tooLongText": "Les statuts vidéo peuvent durer jusqu’à {max} secondes. Choisissez un extrait plus court.",
   "compose.chooseAnother": "Choisir une autre vidéo",
   "font.sans": "Épurée",
-  "font.serif": "Serif",
+  "font.serif": "Serif", // en
   "font.hand": "Manuscrite",
   "font.condensed": "Condensée",
   "font.mono": "Machine à écrire",
@@ -172,7 +172,7 @@ export const fr: Translation<typeof en> = {
   "sticker.editTitle": "Modifier l’autocollant",
   "sticker.remove": "Retirer l’autocollant",
   "sticker.kind": "Autocollant",
-  "sticker.question": "Question",
+  "sticker.question": "Question", // en
   "sticker.poll": "Sondage",
   "sticker.questionDefault": "Posez-moi une question",
   "sticker.questionLabel": "Votre question",
@@ -184,10 +184,12 @@ export const fr: Translation<typeof en> = {
   "sticker.answerSend": "Envoyer la réponse",
   "sticker.answerSent": "Envoyé à {name}",
   "sticker.answersToChats": "Les réponses arrivent dans vos discussions",
-  "sticker.votes_one": "{count} vote",
-  "sticker.votes_other": "{count} votes",
-  "sticker.votesFor_one": "{count} vote",
-  "sticker.votesFor_other": "{count} votes",
+  "sticker.votes_one": "{count} vote", // en
+  "sticker.votes_other": "{count} votes", // en
+  "sticker.votes_many": "{count} votes",
+  "sticker.votesFor_one": "{count} vote", // en
+  "sticker.votesFor_other": "{count} votes", // en
+  "sticker.votesFor_many": "{count} votes",
   "sticker.noVotes": "Pas encore de votes",
   "sticker.onlyOwner": "Les résultats ne sont visibles que par {name}",
   "sticker.onlyYou": "Vous seul verrez les résultats",
@@ -204,7 +206,7 @@ export const fr: Translation<typeof en> = {
   "voice.ready": "Réécoutez, puis partagez",
   "voice.again": "Réenregistrer",
   "voice.play": "Lire",
-  "voice.pause": "Pause",
+  "voice.pause": "Pause", // en
   "voice.share": "Partager le statut vocal",
   "collage.open": "Créer un collage",
   "collage.title": "Nouveau collage",
@@ -246,75 +248,80 @@ export const fr: Translation<typeof en> = {
   "music.part": "Le passage du morceau qui sera joué",
   "music.dragNote": "Faites glisser le long du morceau pour choisir les 15 secondes jouées.",
   "music.another": "En choisir un autre",
-  "close.title": "Close friends", // en
-  "close.empty": "Choose who gets your close friends updates", // en
-  "close.edit": "Edit your close friends", // en
-  "close.editShort": "Edit", // en
-  "close.note": "When you share an update you can send it to your close friends only. They see a green ring on it, and nobody else gets it, whatever your status privacy says.", // en
-  "close.saved": "Close friends: {who}", // en
-  "close.cleared": "Your close friends list is empty", // en
-  "close.none": "No close friends yet", // en
-  "close.count_one": "{count} close friend", // en
-  "close.count_other": "{count} close friends", // en
-  "tile.closeLabel": "{label}, for close friends", // en
-  "share.whoTitle": "Who gets this update", // en
-  "share.rule": "My status privacy", // en
-  "share.note": "A close friends update goes only to the people on your list, even if your status privacy changes later, and shows a green ring.", // en
-  "schedule.button": "Schedule", // en
-  "schedule.set": "Shares {when}. Change the time", // en
+  "close.title": "Amis proches",
+  "close.empty": "Choisissez qui reçoit vos statuts réservés aux amis proches",
+  "close.edit": "Modifier vos amis proches",
+  "close.editShort": "Modifier",
+  "close.note": "Quand vous partagez un statut, vous pouvez l’envoyer uniquement à vos amis proches. Ils voient un cercle vert dessus, et personne d’autre ne le reçoit, quelle que soit la confidentialité de votre statut.",
+  "close.saved": "Amis proches : {who}",
+  "close.cleared": "Votre liste d’amis proches est vide",
+  "close.none": "Aucun ami proche pour l’instant",
+  "close.count_one": "{count} ami proche",
+  "close.count_other": "{count} amis proches",
+  "close.count_many": "{count} amis proches",
+  "tile.closeLabel": "{label}, pour les amis proches",
+  "share.whoTitle": "Qui reçoit ce statut",
+  "share.rule": "Ma confidentialité du statut",
+  "share.note": "Un statut pour amis proches n’est envoyé qu’aux personnes de votre liste, même si la confidentialité de votre statut change plus tard, et il affiche un cercle vert.",
+  "schedule.button": "Programmer",
+  "schedule.set": "Partage prévu {when}. Modifier l’heure",
   "schedule.shortWhen": "{day} {time}", // en
-  "schedule.clear": "Share now instead", // en
-  "schedule.title": "Schedule update", // en
-  "schedule.note": "The update is sealed on this device now, so Parley holds it without being able to read it. It’s shared at this time and lasts 24 hours from then. You can change or cancel it from My status.", // en
-  "schedule.confirm": "Schedule for {when}", // en
-  "schedule.shareLater": "Schedule update", // en
-  "schedule.booked": "Update scheduled for {when}", // en
-  "scheduled.title": "Scheduled", // en
-  "scheduled.hidden": "Scheduled on another device", // en
-  "scheduled.label": "Scheduled update: {what}, shares {when}", // en
-  "scheduled.closeLine": "Close friends · {what}", // en
-  "scheduled.edit": "Change the scheduled update", // en
-  "scheduled.cancel": "Cancel the scheduled update", // en
-  "scheduled.editTitle": "Scheduled update", // en
-  "scheduled.editNote": "It’s shared at the new time and lasts 24 hours from then.", // en
-  "scheduled.save": "Save for {when}", // en
-  "scheduled.shareNow": "Share now", // en
-  "scheduled.cancelShort": "Cancel it", // en
-  "scheduled.moved": "Update now shares {when}", // en
-  "scheduled.sharedNow": "Update shared", // en
-  "scheduled.cancelTitle": "Cancel this scheduled update?", // en
-  "scheduled.cancelBody": "It won’t be shared. Its photo or video is deleted from Parley’s server, and nobody it mentions gets a note.", // en
-  "scheduled.keep": "Keep it", // en
-  "scheduled.cancelConfirm": "Cancel update", // en
-  "scheduled.cancelled": "Scheduled update cancelled", // en
-  "scheduled.mentionNote": "Mention in your scheduled update", // en
+  "schedule.clear": "Partager maintenant à la place",
+  "schedule.title": "Programmer le statut",
+  "schedule.note": "Le statut est chiffré dès maintenant sur cet appareil : Parley le conserve sans pouvoir le lire. Il est partagé à l’heure choisie et reste visible 24 heures à partir de ce moment. Vous pouvez le modifier ou l’annuler depuis Mon statut.",
+  "schedule.confirm": "Programmer pour {when}",
+  "schedule.shareLater": "Programmer le statut",
+  "schedule.booked": "Statut programmé pour {when}",
+  "scheduled.title": "Programmés",
+  "scheduled.hidden": "Programmé sur un autre appareil",
+  "scheduled.label": "Statut programmé : {what}, partagé {when}",
+  "scheduled.closeLine": "Amis proches · {what}",
+  "scheduled.edit": "Modifier le statut programmé",
+  "scheduled.cancel": "Annuler le statut programmé",
+  "scheduled.editTitle": "Statut programmé",
+  "scheduled.editNote": "Il est partagé à la nouvelle heure et reste visible 24 heures à partir de ce moment.",
+  "scheduled.save": "Enregistrer pour {when}",
+  "scheduled.shareNow": "Partager maintenant",
+  "scheduled.cancelShort": "L’annuler",
+  "scheduled.moved": "Le statut sera partagé {when}",
+  "scheduled.sharedNow": "Statut partagé",
+  "scheduled.cancelTitle": "Annuler ce statut programmé ?",
+  "scheduled.cancelBody": "Il ne sera pas partagé. Sa photo ou sa vidéo est supprimée du serveur de Parley, et aucune des personnes qu’il mentionne ne reçoit de notification.",
+  "scheduled.keep": "Le garder",
+  "scheduled.cancelConfirm": "Annuler le statut",
+  "scheduled.cancelled": "Statut programmé annulé",
+  "scheduled.mentionNote": "Mention dans votre statut programmé",
   "archive.title": "Archive", // en
-  "archive.open_one": "Archive, {count} update kept on this device", // en
-  "archive.open_other": "Archive, {count} updates kept on this device", // en
-  "archive.rowSub_one": "{count} update kept on this device", // en
-  "archive.rowSub_other": "{count} updates kept on this device", // en
-  "archive.onlyHere": "On this device only", // en
-  "archive.settings": "Archive settings", // en
-  "archive.offTitle": "The archive is off on this device", // en
-  "archive.offText": "New updates aren’t kept here. Turn on “Keep my updates in the archive on this device” to keep them.", // en
-  "archive.emptyTitle": "Nothing in your archive yet", // en
-  "archive.emptyText": "Your updates are kept here after they leave your status, on this device only.", // en
-  "archive.count_one": "{count} update", // en
-  "archive.count_other": "{count} updates", // en
+  "archive.open_one": "Archive, {count} statut conservé sur cet appareil",
+  "archive.open_other": "Archive, {count} statuts conservés sur cet appareil",
+  "archive.open_many": "Archive, {count} statuts conservés sur cet appareil",
+  "archive.rowSub_one": "{count} statut conservé sur cet appareil",
+  "archive.rowSub_other": "{count} statuts conservés sur cet appareil",
+  "archive.rowSub_many": "{count} statuts conservés sur cet appareil",
+  "archive.onlyHere": "Sur cet appareil uniquement",
+  "archive.settings": "Paramètres de l’archive",
+  "archive.offTitle": "L’archive est désactivée sur cet appareil",
+  "archive.offText": "Les nouveaux statuts n’y sont pas conservés. Activez « Conserver mes statuts dans l’archive de cet appareil » pour les garder.",
+  "archive.emptyTitle": "Rien dans votre archive pour l’instant",
+  "archive.emptyText": "Vos statuts sont conservés ici une fois qu’ils ne sont plus visibles, sur cet appareil uniquement.",
+  "archive.count_one": "{count} statut",
+  "archive.count_other": "{count} statuts",
+  "archive.count_many": "{count} statuts",
   "archive.tile": "{what}, {date}", // en
-  "archive.liveLabel": "{label}, still on your status", // en
-  "archive.viewer": "Archived update", // en
-  "archive.shareAgain": "Share again", // en
-  "archive.delete": "Delete from archive", // en
-  "archive.deleteTitle": "Delete from the archive?", // en
-  "archive.deleteBody": "It’s deleted from this device. If it’s still on your status, it stays there until it expires.", // en
-  "archive.gone": "That update isn’t in the archive on this device any more.", // en
-  "archive.setting": "Keep my updates in the archive on this device", // en
-  "archive.settingNote": "Your updates are kept on this device only, never on Parley’s server, so you can see them and share them again after they expire. Up to your latest {max}. Signing out of this browser clears them.", // en
-  "archive.clear": "Clear the archive on this device", // en
-  "archive.clearTitle": "Clear the archive?", // en
-  "archive.clearBody_one": "{count} update kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearBody_other": "{count} updates kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearConfirm": "Clear", // en
-  "archive.cleared": "Archive cleared", // en
+  "archive.liveLabel": "{label}, toujours dans votre statut",
+  "archive.viewer": "Statut archivé",
+  "archive.shareAgain": "Partager à nouveau",
+  "archive.delete": "Supprimer de l’archive",
+  "archive.deleteTitle": "Supprimer de l’archive ?",
+  "archive.deleteBody": "Il est supprimé de cet appareil. S’il est encore dans votre statut, il y reste jusqu’à son expiration.",
+  "archive.gone": "Ce statut n’est plus dans l’archive de cet appareil.",
+  "archive.setting": "Conserver mes statuts dans l’archive de cet appareil",
+  "archive.settingNote": "Vos statuts sont conservés uniquement sur cet appareil, jamais sur le serveur de Parley, pour que vous puissiez les revoir et les partager à nouveau après leur expiration. Jusqu’à vos {max} derniers. Se déconnecter de ce navigateur les efface.",
+  "archive.clear": "Vider l’archive de cet appareil",
+  "archive.clearTitle": "Vider l’archive ?",
+  "archive.clearBody_one": "{count} statut conservé sur cet appareil sera supprimé. Votre statut ne change pas.",
+  "archive.clearBody_other": "{count} statuts conservés sur cet appareil seront supprimés. Votre statut ne change pas.",
+  "archive.clearBody_many": "{count} statuts conservés sur cet appareil seront supprimés. Votre statut ne change pas.",
+  "archive.clearConfirm": "Vider",
+  "archive.cleared": "Archive vidée",
 };

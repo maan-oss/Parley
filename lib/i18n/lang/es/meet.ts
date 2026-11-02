@@ -20,18 +20,18 @@ export const es: Translation<typeof en> = {
   "interest.faith": "Fe",
   "interest.parenting": "Crianza",
   "interest.food": "Comida",
-  "interest.fitness": "Fitness",
+  "interest.fitness": "Fitness", // en
   "interest.gardening": "Jardinería",
   "interest.pets": "Mascotas",
   "interest.volunteering": "Voluntariado",
-  "interest.yoga": "Yoga",
+  "interest.yoga": "Yoga", // en
   "interest.hiking": "Senderismo",
   "interest.cycling": "Ciclismo",
   "interest.badminton": "Bádminton",
   "interest.dance": "Baile",
   "interest.singing": "Cantar",
   "interest.tv": "Series",
-  "interest.anime": "Anime",
+  "interest.anime": "Anime", // en
   "interest.writing": "Escribir",
   "interest.fashion": "Moda",
   "interest.science": "Ciencia",
@@ -47,7 +47,7 @@ export const es: Translation<typeof en> = {
   "interestGroup.world": "Viajes y comunidad",
   "within": "A menos de {km} km",
   "kmUnder": "Menos de 1 km",
-  "range.km": "{km} km",
+  "range.km": "{km} km", // en
   "range.2": "Tu barrio",
   "range.10": "Tu zona de la ciudad",
   "range.25": "Tu ciudad",
@@ -127,7 +127,7 @@ export const es: Translation<typeof en> = {
   "reason.nearbyUnder": "A menos de 1 km de ti",
   "reason.language": "Habla {languages}",
   "reason.interest": "Le gusta {interests}",
-  "reason.mutual_one": "{count} friend in common", // en
+  "reason.mutual_one": "{count} amigo en común",
   "reason.mutual_other": "{count} amigos en común",
   "sayHi.title": "Saluda a {name}",
   "sayHi.text": "Añade una nota corta si quieres. {name} puede aceptar o rechazar. Si dice que no, nadie más se entera, y puedes volver a pedirlo dentro de {days} días.",
@@ -170,15 +170,15 @@ export const es: Translation<typeof en> = {
   "translate.same": "Este mensaje ya está en {language}.",
   "translate.autoTitle": "Traducir mensajes nuevos",
   "translate.autoText": "Los mensajes de otras personas en este chat aparecen en {language} al llegar. Solo tú ves la traducción.",
-  "translate.labelPhone": "Translated to {language} on this phone", // en
-  "translate.labelDevice": "Translated to {language} on this device", // en
-  "translate.labelServer": "Translated to {language} by Parley’s server", // en
-  "translate.downloading": "Getting {language} ready on this device…", // en
-  "translate.downloadingPercent": "Getting {language} ready on this device… {percent}", // en
-  "translate.downloadingPhone": "Getting {language} ready on this phone…", // en
-  "translate.tapToStart": "Translate to {language} on this device", // en
-  "translate.serverTitle": "Translate with Parley’s server?", // en
-  "translate.serverBody": "The message’s words leave this device for translating, and aren’t kept.", // en
-  "translate.serverBodyPhone": "The message’s words leave your phone for translating, and aren’t kept.", // en
-  "translate.notNow": "Not now", // en
+  "translate.labelPhone": "Traducido al {language} en este teléfono",
+  "translate.labelDevice": "Traducido al {language} en este dispositivo",
+  "translate.labelServer": "Traducido al {language} por el servidor de Parley",
+  "translate.downloading": "Preparando {language} en este dispositivo…",
+  "translate.downloadingPercent": "Preparando {language} en este dispositivo… {percent}",
+  "translate.downloadingPhone": "Preparando {language} en este teléfono…",
+  "translate.tapToStart": "Traducir al {language} en este dispositivo",
+  "translate.serverTitle": "¿Traducir con el servidor de Parley?",
+  "translate.serverBody": "Las palabras del mensaje salen de este dispositivo para traducirse y no se guardan.",
+  "translate.serverBodyPhone": "Las palabras del mensaje salen de tu teléfono para traducirse y no se guardan.",
+  "translate.notNow": "Ahora no",
 };

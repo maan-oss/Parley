@@ -172,7 +172,7 @@ export const bn: Translation<typeof en> = {
   "ongoing.join": "যোগ দিন",
   "ongoing.joinName": "{name}-এর কলে যোগ দিন",
   "footer.encrypted": "আপনার ব্যক্তিগত কল এন্ড-টু-এন্ড এনক্রিপ্টেড",
-  "log.repeat": "({count})",
+  "log.repeat": "({count})", // en
   "lobby.askToJoin": "যোগ দেওয়ার অনুরোধ করুন",
   "lobby.needsApproval": "আপনি যোগ দেওয়ার অনুরোধ করলে {name} আপনাকে ভেতরে আসতে দেবেন।",
   "waitRoom.waiting": "{name}-এর অনুমতির অপেক্ষায়",
@@ -329,7 +329,7 @@ export const bn: Translation<typeof en> = {
   "link.detailInCall_other": "এখন কলে {count} জন",
   "link.detailWorks": "{time} পর্যন্ত চলবে",
   "link.detailWorksTomorrow": "আগামীকাল {time} পর্যন্ত চলবে",
-  "link.entryMine": "{kind} · {detail}",
+  "link.entryMine": "{kind} · {detail}", // en
   "link.entryFrom": "{detail} · {name} থেকে",
   "link.labelMine": "কল লিংক, {detail}",
   "link.labelFrom": "{name} থেকে কল লিংক, {detail}",
@@ -517,7 +517,7 @@ export const bn: Translation<typeof en> = {
   "callback.setFor": "রিমাইন্ডার সেট করা হয়েছে: {when}",
   "callback.bubble": "রিমাইন্ডার · {when}",
   "callback.tomorrowAt": "আগামীকাল, {time}",
-  "callback.dayAt": "{day}, {time}",
+  "callback.dayAt": "{day}, {time}", // en
   "callback.badTime": "এখন থেকে এক মিনিট থেকে 30 দিনের মধ্যে একটি সময় বেছে নিন।",
   "callback.remove": "রিমাইন্ডার সরান",
   "callback.removed": "রিমাইন্ডার সরানো হয়েছে",

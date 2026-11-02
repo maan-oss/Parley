@@ -5,7 +5,7 @@ export const fil: Translation<typeof en> = {
   "title": "Mga Tawag",
   "voiceCall": "Voice call", // en
   "videoCall": "Video call", // en
-  "voice": "Voice", // en
+  "voice": "Boses",
   "video": "Video", // en
   "callType": "Uri ng tawag",
   "callName": "Tawagan si {name}",

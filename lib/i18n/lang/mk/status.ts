@@ -246,75 +246,75 @@ export const mk: Translation<typeof en> = {
   "music.part": "Делот од песната што се пушта",
   "music.dragNote": "Повлекувајте по песната за да ги изберете 15-те секунди што ќе се пуштаат.",
   "music.another": "Избери друга",
-  "close.title": "Close friends", // en
-  "close.empty": "Choose who gets your close friends updates", // en
-  "close.edit": "Edit your close friends", // en
-  "close.editShort": "Edit", // en
-  "close.note": "When you share an update you can send it to your close friends only. They see a green ring on it, and nobody else gets it, whatever your status privacy says.", // en
-  "close.saved": "Close friends: {who}", // en
-  "close.cleared": "Your close friends list is empty", // en
-  "close.none": "No close friends yet", // en
-  "close.count_one": "{count} close friend", // en
-  "close.count_other": "{count} close friends", // en
-  "tile.closeLabel": "{label}, for close friends", // en
-  "share.whoTitle": "Who gets this update", // en
-  "share.rule": "My status privacy", // en
-  "share.note": "A close friends update goes only to the people on your list, even if your status privacy changes later, and shows a green ring.", // en
-  "schedule.button": "Schedule", // en
-  "schedule.set": "Shares {when}. Change the time", // en
+  "close.title": "Блиски пријатели",
+  "close.empty": "Изберете кој ги добива новостите за блиски пријатели",
+  "close.edit": "Уреди ги блиските пријатели",
+  "close.editShort": "Уреди",
+  "close.note": "Кога споделувате новост, можете да ја испратите само на блиските пријатели. Тие гледаат зелен прстен на неа, а никој друг не ја добива, што и да велат поставките за приватност на вашите новости.",
+  "close.saved": "Блиски пријатели: {who}",
+  "close.cleared": "Вашиот список на блиски пријатели е празен",
+  "close.none": "Сè уште нема блиски пријатели",
+  "close.count_one": "{count} близок пријател",
+  "close.count_other": "{count} блиски пријатели",
+  "tile.closeLabel": "{label}, за блиски пријатели",
+  "share.whoTitle": "Кој ја добива оваа новост",
+  "share.rule": "Приватност на моите новости",
+  "share.note": "Новост за блиски пријатели оди само до луѓето од вашиот список, дури и ако приватноста на новостите подоцна се промени, и се прикажува со зелен прстен.",
+  "schedule.button": "Закажи",
+  "schedule.set": "Ќе се сподели {when}. Промени го времето",
   "schedule.shortWhen": "{day} {time}", // en
-  "schedule.clear": "Share now instead", // en
-  "schedule.title": "Schedule update", // en
-  "schedule.note": "The update is sealed on this device now, so Parley holds it without being able to read it. It’s shared at this time and lasts 24 hours from then. You can change or cancel it from My status.", // en
-  "schedule.confirm": "Schedule for {when}", // en
-  "schedule.shareLater": "Schedule update", // en
-  "schedule.booked": "Update scheduled for {when}", // en
-  "scheduled.title": "Scheduled", // en
-  "scheduled.hidden": "Scheduled on another device", // en
-  "scheduled.label": "Scheduled update: {what}, shares {when}", // en
-  "scheduled.closeLine": "Close friends · {what}", // en
-  "scheduled.edit": "Change the scheduled update", // en
-  "scheduled.cancel": "Cancel the scheduled update", // en
-  "scheduled.editTitle": "Scheduled update", // en
-  "scheduled.editNote": "It’s shared at the new time and lasts 24 hours from then.", // en
-  "scheduled.save": "Save for {when}", // en
-  "scheduled.shareNow": "Share now", // en
-  "scheduled.cancelShort": "Cancel it", // en
-  "scheduled.moved": "Update now shares {when}", // en
-  "scheduled.sharedNow": "Update shared", // en
-  "scheduled.cancelTitle": "Cancel this scheduled update?", // en
-  "scheduled.cancelBody": "It won’t be shared. Its photo or video is deleted from Parley’s server, and nobody it mentions gets a note.", // en
-  "scheduled.keep": "Keep it", // en
-  "scheduled.cancelConfirm": "Cancel update", // en
-  "scheduled.cancelled": "Scheduled update cancelled", // en
-  "scheduled.mentionNote": "Mention in your scheduled update", // en
-  "archive.title": "Archive", // en
-  "archive.open_one": "Archive, {count} update kept on this device", // en
-  "archive.open_other": "Archive, {count} updates kept on this device", // en
-  "archive.rowSub_one": "{count} update kept on this device", // en
-  "archive.rowSub_other": "{count} updates kept on this device", // en
-  "archive.onlyHere": "On this device only", // en
-  "archive.settings": "Archive settings", // en
-  "archive.offTitle": "The archive is off on this device", // en
-  "archive.offText": "New updates aren’t kept here. Turn on “Keep my updates in the archive on this device” to keep them.", // en
-  "archive.emptyTitle": "Nothing in your archive yet", // en
-  "archive.emptyText": "Your updates are kept here after they leave your status, on this device only.", // en
-  "archive.count_one": "{count} update", // en
-  "archive.count_other": "{count} updates", // en
+  "schedule.clear": "Сподели сега",
+  "schedule.title": "Закажи новост",
+  "schedule.note": "Новоста се запечатува на овој уред веднаш, па Parley ја чува без да може да ја прочита. Се споделува во тоа време и трае 24 часа од тогаш. Можете да ја промените или откажете од „Мојата новост“.",
+  "schedule.confirm": "Закажи за {when}",
+  "schedule.shareLater": "Закажи новост",
+  "schedule.booked": "Новоста е закажана за {when}",
+  "scheduled.title": "Закажани",
+  "scheduled.hidden": "Закажано на друг уред",
+  "scheduled.label": "Закажана новост: {what}, се споделува {when}",
+  "scheduled.closeLine": "Блиски пријатели · {what}",
+  "scheduled.edit": "Промени ја закажаната новост",
+  "scheduled.cancel": "Откажи ја закажаната новост",
+  "scheduled.editTitle": "Закажана новост",
+  "scheduled.editNote": "Се споделува во новото време и трае 24 часа од тогаш.",
+  "scheduled.save": "Зачувај за {when}",
+  "scheduled.shareNow": "Сподели сега",
+  "scheduled.cancelShort": "Откажи ја",
+  "scheduled.moved": "Новоста сега се споделува {when}",
+  "scheduled.sharedNow": "Новоста е споделена",
+  "scheduled.cancelTitle": "Да се откаже ли оваа закажана новост?",
+  "scheduled.cancelBody": "Нема да биде споделена. Нејзината фотографија или видео се бришат од серверот на Parley, а луѓето споменати во неа не добиваат известување.",
+  "scheduled.keep": "Задржи ја",
+  "scheduled.cancelConfirm": "Откажи ја новоста",
+  "scheduled.cancelled": "Закажаната новост е откажана",
+  "scheduled.mentionNote": "Спомнување во вашата закажана новост",
+  "archive.title": "Архива",
+  "archive.open_one": "Архива, {count} новост се чува на овој уред",
+  "archive.open_other": "Архива, {count} новости се чуваат на овој уред",
+  "archive.rowSub_one": "{count} новост се чува на овој уред",
+  "archive.rowSub_other": "{count} новости се чуваат на овој уред",
+  "archive.onlyHere": "Само на овој уред",
+  "archive.settings": "Поставки за архивата",
+  "archive.offTitle": "Архивата е исклучена на овој уред",
+  "archive.offText": "Тука не се чуваат нови новости. Вклучете „Чувај ги моите новости во архивата на овој уред“ за да се чуваат.",
+  "archive.emptyTitle": "Сè уште нема ништо во вашата архива",
+  "archive.emptyText": "Вашите новости се чуваат тука откако ќе го напуштат вашиот статус, само на овој уред.",
+  "archive.count_one": "{count} новост",
+  "archive.count_other": "{count} новости",
   "archive.tile": "{what}, {date}", // en
-  "archive.liveLabel": "{label}, still on your status", // en
-  "archive.viewer": "Archived update", // en
-  "archive.shareAgain": "Share again", // en
-  "archive.delete": "Delete from archive", // en
-  "archive.deleteTitle": "Delete from the archive?", // en
-  "archive.deleteBody": "It’s deleted from this device. If it’s still on your status, it stays there until it expires.", // en
-  "archive.gone": "That update isn’t in the archive on this device any more.", // en
-  "archive.setting": "Keep my updates in the archive on this device", // en
-  "archive.settingNote": "Your updates are kept on this device only, never on Parley’s server, so you can see them and share them again after they expire. Up to your latest {max}. Signing out of this browser clears them.", // en
-  "archive.clear": "Clear the archive on this device", // en
-  "archive.clearTitle": "Clear the archive?", // en
-  "archive.clearBody_one": "{count} update kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearBody_other": "{count} updates kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearConfirm": "Clear", // en
-  "archive.cleared": "Archive cleared", // en
+  "archive.liveLabel": "{label}, сè уште во вашиот статус",
+  "archive.viewer": "Архивирана новост",
+  "archive.shareAgain": "Сподели повторно",
+  "archive.delete": "Избриши од архивата",
+  "archive.deleteTitle": "Да се избрише ли од архивата?",
+  "archive.deleteBody": "Се брише од овој уред. Ако сè уште е во вашиот статус, останува таму додека не истече.",
+  "archive.gone": "Таа новост повеќе ја нема во архивата на овој уред.",
+  "archive.setting": "Чувај ги моите новости во архивата на овој уред",
+  "archive.settingNote": "Вашите новости се чуваат само на овој уред, никогаш на серверот на Parley, па можете да ги гледате и повторно да ги споделувате откако ќе истечат. Се чуваат најмногу последните {max}. Одјавувањето од овој прелистувач ги чисти.",
+  "archive.clear": "Исчисти ја архивата на овој уред",
+  "archive.clearTitle": "Да се исчисти ли архивата?",
+  "archive.clearBody_one": "{count} новост што се чува на овој уред ќе биде избришана. Вашиот статус не се менува.",
+  "archive.clearBody_other": "{count} новости што се чуваат на овој уред ќе бидат избришани. Вашиот статус не се менува.",
+  "archive.clearConfirm": "Исчисти",
+  "archive.cleared": "Архивата е исчистена",
 };

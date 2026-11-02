@@ -13,6 +13,13 @@ export const ja: Translation<typeof en> = {
   "memberAdmin": "{name}、管理者",
   "members_one": "メンバー {count} 人",
   "members_other": "メンバー {count} 人",
+  "membersSeeAll_one": "See all {count}", // en
+  "membersSeeAll_other": "See all {count}", // en
+  "membersSeeAllHint": "Search by name or username", // en
+  "membersSearch": "Search members", // en
+  "membersNoMatch": "No member matches “{query}”", // en
+  "membersFound_one": "{count} member found", // en
+  "membersFound_other": "{count} members found", // en
   "subtitle.group_one": "グループ · メンバー {count} 人",
   "subtitle.group_other": "グループ · メンバー {count} 人",
   "subtitle.channel_one": "チャンネル · メンバー {count} 人",
@@ -203,6 +210,11 @@ export const ja: Translation<typeof en> = {
   "translate.tipOne": "1 件のメッセージだけを翻訳するには、長押しして「翻訳」を選んでください。",
   "translate.tipOriginal": "翻訳の下の「原文を表示」をタップすると、送信されたときの文章が見られます。",
   "translate.tipPrivacy": "翻訳は Parley の翻訳サービスが行います。結果が見えるのはあなただけで、あなたが送ったメッセージは入力したとおりに送られます。",
+  "translate.tipDevice": "可能な場合は、この端末が翻訳するため、文章は端末の外に出ません。翻訳が見えるのはあなただけで、あなた自身のメッセージは入力したとおりに送信されます。",
+  "translate.server": "Parley のサーバーを使う",
+  "translate.serverOn": "この端末で翻訳できない場合、文章は Parley のサーバーに送られますが、サーバーには何も保存されません。",
+  "translate.serverOff": "翻訳はこの端末だけで行います。翻訳できないメッセージは、そのまま表示されます。",
+  "translate.serverAsk": "この端末でメッセージを翻訳できなかった最初の 1 回に、Parley が確認します。",
   "privacy.name": "チャットのプライバシー",
   "privacy.onShort": "書き出し、転送、メディアの保存はできません",
   "privacy.offShort": "書き出し、転送、メディアの保存を止めます",
@@ -323,6 +335,19 @@ export const ja: Translation<typeof en> = {
   "notify.vibrateLong": "長い",
   "notify.vibrateNone": "この端末は Parley のバイブレーションに対応していません。設定はスマートフォンでは引き続き適用されます。",
   "notify.vibrateHint": "Parley を開いている間、このチャットのメッセージはこのパターンで振動します。スマートフォンが許可していれば、通知も同様に振動します。",
+  "mediaDownload.title": "メディアの自動ダウンロード",
+  "mediaDownload.default": "デフォルト",
+  "mediaDownload.always": "常にする",
+  "mediaDownload.never": "しない",
+  "mediaDownload.defaultSub": "設定にあるネットワークごとのリストに従います",
+  "mediaDownload.alwaysSub": "どのネットワークでも、写真、動画、音声、ドキュメントが自動で読み込まれます",
+  "mediaDownload.alwaysGroupSub": "どのネットワークでも、ここにいる全員（連絡先かどうかを問わず）のすべてが自動で読み込まれます",
+  "mediaDownload.neverSub": "すべて、タップするまで読み込まれません",
+  "mediaDownload.rowDefault": "デフォルト：設定に従う",
+  "mediaDownload.rowAlways": "常にする：自動で読み込む",
+  "mediaDownload.rowNever": "しない：タップするまで待つ",
+  "mediaDownload.note": "自分のメディアは常に表示されます。100 MB を超えるファイルは、常にタップするまで読み込まれません。",
+  "mediaDownload.waitingNote": "このチャットを承認するまで、連絡先にいない人からのメディアは、ここでの設定にかかわらず、タップするまで読み込まれません。",
   "notify.summary": "{tone} · バイブレーション：{vibration}",
   "notify.note": "このチャットだけに、すべての端末で適用されます。Parley を閉じているときの通知はスマートフォン本体の通知音を使い、チャットがサイレントに設定されている場合は静かに届きます。",
   "common.title_one": "共通のグループ {count}件",
@@ -354,74 +379,49 @@ export const ja: Translation<typeof en> = {
   "encryption.scan.otherBody": "あなたとのチャットの安全番号を開いてコードを表示するよう、{name} に頼んでください。",
   "encryption.scan.noCamera": "カメラを使用できません",
   "encryption.scan.noCameraBody": "Parley にカメラへのアクセスを許可するか、代わりに {name} と番号を比べてください。",
-  "encryption.directory.checking": "Checking Parley’s key directory…", // en
-  "encryption.directory.checked": "Checked in Parley’s key directory · {when}", // en
-  "encryption.directory.unchecked": "Not checked in Parley’s key directory yet", // en
-  "encryption.directory.how": "How this works", // en
-  "encryption.directory.failed": "These keys don’t match Parley’s key directory", // en
-  "encryption.directory.failedBody": "Your app couldn’t confirm that the keys it was given for {name} are the ones Parley lists for everyone. Compare safety numbers in person before you share anything private.", // en
-  "encryption.directory.howTitle": "Key directory", // en
-  "encryption.directory.howHeading": "Everyone sees the same list of keys", // en
-  "encryption.directory.howIntro": "Your app checked that the keys it uses to encrypt to {name} are in Parley’s key directory.", // en
-  "encryption.directory.howFailed": "This time the check failed: the keys your app was given for {name} weren’t in the list everyone sees, or the list wasn’t the one your app saw before.", // en
-  "encryption.directory.howList": "The key directory is a public list of every key Parley hands out. Keys are only ever added to it. Nothing in it can be changed or taken out.", // en
-  "encryption.directory.howSame": "Everyone’s app sees the same list. Each time yours looks, it checks that the list has only grown since the last time.", // en
-  "encryption.directory.howFool": "To slip in a key that isn’t {name}’s, Parley would have to show different lists to different people. Your app checks for that.", // en
-  "encryption.directory.howOwn": "{name}’s app watches the list for their own account and warns them if a key shows up that isn’t one of their devices. Yours does the same for you.", // en
-  "encryption.directory.howFoot": "This happens on its own, in the background. Comparing safety numbers in person is still the surest check.", // en
-  "translate.tipDevice": "This device does the translating when it can, so the words stay on it. Only you see the result, and your own messages go as you wrote them.", // en
-  "translate.server": "Use Parley’s server", // en
-  "translate.serverOn": "When this device can’t, the words go to Parley’s server, which keeps nothing.", // en
-  "translate.serverOff": "Only this device translates. Messages it can’t do stay as they are.", // en
-  "translate.serverAsk": "Parley asks the first time this device can’t translate a message.", // en
-  "business.mark": "Business", // en
-  "business.markLabel": "Business account", // en
-  "business.hours": "Hours", // en
-  "business.openNow": "Open now", // en
-  "business.closedNow": "Closed now", // en
-  "business.awayNow": "Away right now", // en
-  "business.closesAt": "Closes at {time}", // en
-  "business.opensToday": "Opens today at {time}", // en
-  "business.opensTomorrow": "Opens tomorrow at {time}", // en
-  "business.opensOn": "Opens {day} at {time}", // en
-  "business.allDay": "Open 24 hours", // en
-  "business.closedDay": "Closed", // en
+  "encryption.directory.checking": "Parley のキーディレクトリを確認しています…",
+  "encryption.directory.checked": "Parley のキーディレクトリで確認済み · {when}",
+  "encryption.directory.unchecked": "Parley のキーディレクトリでは、まだ確認されていません",
+  "encryption.directory.how": "仕組み",
+  "encryption.directory.failed": "これらのキーは Parley のキーディレクトリと一致しません",
+  "encryption.directory.failedBody": "{name}用として渡されたキーが、Parley が全員に公開しているものと同じであることを、アプリで確認できませんでした。大切な内容を共有する前に、直接会って安全番号を比べてください。",
+  "encryption.directory.howTitle": "キーディレクトリ",
+  "encryption.directory.howHeading": "全員に同じキーのリストが表示されます",
+  "encryption.directory.howIntro": "{name}宛ての暗号化に使うキーが Parley のキーディレクトリに載っていることを、アプリが確認しました。",
+  "encryption.directory.howFailed": "今回は確認に失敗しました。{name}用としてアプリに渡されたキーが、全員に表示されるリストになかったか、アプリが以前に見たリストと一致しませんでした。",
+  "encryption.directory.howList": "キーディレクトリは、Parley が配布するすべてのキーの公開リストです。キーは追加されるだけで、リスト内のものを変更したり削除したりすることはできません。",
+  "encryption.directory.howSame": "全員のアプリが同じリストを見ています。アプリは確認のたびに、前回からリストが増えただけであることをチェックします。",
+  "encryption.directory.howFool": "{name}のものではないキーを紛れ込ませるには、Parley が人によって違うリストを見せる必要があります。アプリは、それが起きていないかを確認しています。",
+  "encryption.directory.howOwn": "{name}のアプリは、自分のアカウントに関するリストを監視し、自分の端末のものではないキーが現れたら警告します。あなたのアプリも、あなたのために同じことをしています。",
+  "encryption.directory.howFoot": "この確認は、バックグラウンドで自動的に行われます。直接会って安全番号を比べることは、今でも最も確実な確認方法です。",
+  "business.mark": "ビジネス",
+  "business.markLabel": "ビジネスアカウント",
+  "business.hours": "営業時間",
+  "business.openNow": "営業中",
+  "business.closedNow": "営業時間外",
+  "business.awayNow": "現在、不在です",
+  "business.closesAt": "{time}まで営業",
+  "business.opensToday": "本日 {time}から営業",
+  "business.opensTomorrow": "明日 {time}から営業",
+  "business.opensOn": "{day} {time}から営業",
+  "business.allDay": "24 時間営業",
+  "business.closedDay": "定休日",
   "business.dayHours": "{open} – {close}", // en
-  "business.theirTime": "Times are {city} time", // en
-  "business.address": "Address", // en
-  "business.website": "Website", // en
-  "business.email": "Email", // en
-  "business.catalogue": "Catalogue", // en
-  "business.catalogueCount_one": "{count} item", // en
-  "business.catalogueCount_other": "{count} items", // en
-  "business.catalogueEmpty": "Nothing in the catalogue yet.", // en
-  "business.catalogueFailed": "The catalogue didn’t load.", // en
-  "business.publicNote": "A business profile is public. Your chats with a business are end-to-end encrypted, like every chat on Parley.", // en
-  "business.item.ask": "Ask about this", // en
-  "business.item.openLink": "Open link", // en
-  "business.item.noPrice": "Ask for price", // en
-  "business.item.photo": "Photo {n} of {count}", // en
-  "business.item.open": "Open {name}", // en
-  "business.labels": "Labels", // en
-  "business.labelsNone": "None", // en
-  "mediaDownload.title": "Media auto-download", // en
-  "mediaDownload.default": "Default", // en
-  "mediaDownload.always": "Always", // en
-  "mediaDownload.never": "Never", // en
-  "mediaDownload.defaultSub": "As your lists in Settings say for each network", // en
-  "mediaDownload.alwaysSub": "Photos, videos, audio and documents load by themselves on any network", // en
-  "mediaDownload.alwaysGroupSub": "Everything loads by itself on any network, from everyone here, contacts or not", // en
-  "mediaDownload.neverSub": "Everything waits until you tap it", // en
-  "mediaDownload.rowDefault": "Default: as Settings says", // en
-  "mediaDownload.rowAlways": "Always: loads by itself", // en
-  "mediaDownload.rowNever": "Never: waits for a tap", // en
-  "mediaDownload.note": "Your own media always shows. A file over 100 MB always waits for a tap.", // en
-  "mediaDownload.waitingNote": "Until you accept this chat, media from people who aren’t your contacts waits for a tap, whatever you pick here.", // en
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "business.theirTime": "時刻は{city}の時間です",
+  "business.address": "住所",
+  "business.website": "ウェブサイト",
+  "business.email": "メール",
+  "business.catalogue": "カタログ",
+  "business.catalogueCount_one": "{count} 点",
+  "business.catalogueCount_other": "{count} 点",
+  "business.catalogueEmpty": "カタログにはまだ何もありません。",
+  "business.catalogueFailed": "カタログを読み込めませんでした。",
+  "business.publicNote": "ビジネスプロフィールは公開されます。ビジネスとのチャットは、Parley のすべてのチャットと同じく、エンドツーエンドで暗号化されます。",
+  "business.item.ask": "この商品について質問",
+  "business.item.openLink": "リンクを開く",
+  "business.item.noPrice": "価格を問い合わせ",
+  "business.item.photo": "写真 {n} / {count}",
+  "business.item.open": "{name}を開く",
+  "business.labels": "ラベル",
+  "business.labelsNone": "なし",
 };

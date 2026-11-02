@@ -19,6 +19,7 @@ export const nl: Translation<typeof en> = {
   "playVideo": "Video afspelen",
   "videoLength": "Video · {length}", // en
   "tapToLoad": "Tik om te laden",
+  "notContact": "Niet een van uw contacten",
   "loadPhoto": "Foto laden",
   "loadPhotos_one": "{count} foto laden",
   "loadPhotos_other": "{count} foto's laden",
@@ -328,8 +329,7 @@ export const nl: Translation<typeof en> = {
   "scan.filter.color": "Kleur",
   "scan.filter.gray": "Grijstinten",
   "scan.send": "Versturen",
+  "scan.reading": "Tekst wordt gelezen…",
+  "scan.skipReading": "Tekst niet lezen",
   "viewer.playMotion": "Beweging afspelen",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

@@ -91,6 +91,13 @@ export const it: Translation<typeof en> = {
   "favorites.rowTitle": "Preferito",
   "favorites.rowHint": "Mostrato in Preferiti",
   "folders.new": "Nuova cartella",
+  "folders.auto": "Aggiungi in automatico",
+  "folders.leaveOut": "Escludi",
+  "folders.rule.groups": "Tutti i gruppi",
+  "folders.rule.direct": "Tutte le chat individuali",
+  "folders.rule.unread": "Tutte le chat non lette",
+  "folders.rule.excludeMuted": "Chat silenziate",
+  "folders.rule.excludeRead": "Chat che ha già letto",
   "folders.edit": "Modifica cartella",
   "folders.name": "Nome della cartella",
   "folders.chats": "Chat in questa cartella",
@@ -139,11 +146,11 @@ export const it: Translation<typeof en> = {
   "desktop.title": "Parley per desktop",
   "desktop.hint": "Scelga una chat per iniziare. Usi {keys} per cercare in tutte le chat e i messaggi.",
   "desktop.signedIn": "Accesso effettuato come {name}",
-  "keys.ctrl": "Ctrl",
-  "keys.alt": "Alt",
+  "keys.ctrl": "Ctrl", // en
+  "keys.alt": "Alt", // en
   "keys.shift": "Maiusc",
   "keys.enter": "Invio",
-  "keys.esc": "Esc",
+  "keys.esc": "Esc", // en
   "keys.space": "Spazio",
   "new.search": "Nome, nome utente o telefono",
   "new.broadcastHint": "Un messaggio a più persone",
@@ -175,7 +182,7 @@ export const it: Translation<typeof en> = {
   "nav.calls": "Chiamate",
   "nav.settings": "Impostazioni",
   "nav.updatesNew": "{label}, nuovi aggiornamenti",
-  "nav.badgeMax": "{count}+",
+  "nav.badgeMax": "{count}+", // en
   "nav.profile": "Il suo profilo",
   "nav.search": "Cerca (Ctrl K)",
   "nav.themeLight": "Tema: chiaro",
@@ -194,7 +201,7 @@ export const it: Translation<typeof en> = {
   "palette.fromYou": "Lei: {text}",
   "palette.contact": "Contatto",
   "palette.group": "Gruppo",
-  "palette.messageIn": "{chat} · {sender}",
+  "palette.messageIn": "{chat} · {sender}", // en
   "palette.noMatch": "Nulla corrisponde a “{query}”.",
   "palette.move": "sposta",
   "palette.open": "apri",
@@ -202,7 +209,7 @@ export const it: Translation<typeof en> = {
   "alert.locked": "Nuovo messaggio in una chat bloccata",
   "alert.newMessage": "Nuovo messaggio",
   "alert.mentioned": "{name} ha menzionato Lei in {chat}",
-  "alert.fromSender": "{name}: {text}",
+  "alert.fromSender": "{name}: {text}", // en
   "refreshed": "Tutto aggiornato",
   "search.archived": "Cerca nelle chat archiviate",
   "search.messages": "Messaggi",
@@ -237,7 +244,7 @@ export const it: Translation<typeof en> = {
   "feedback.cat.looks": "Aspetto errato",
   "feedback.cat.slow": "Lento o bloccato",
   "feedback.cat.other": "Altro",
-  "nav.feedback": "Feedback",
+  "nav.feedback": "Feedback", // en
   "nav.themeCurrent": "Attuale",
   "menu.archive": "Chat archiviate",
   "menu.allReadDone": "Tutte le chat sono state segnate come lette",
@@ -282,13 +289,13 @@ export const it: Translation<typeof en> = {
   "reminder.setAt": "Ricordamelo {when}",
   "reminder.setFor": "Promemoria impostato per {when}",
   "reminder.tomorrowAt": "Domani, {time}",
-  "reminder.dayAt": "{day}, {time}",
+  "reminder.dayAt": "{day}, {time}", // en
   "reminder.remove": "Rimuovi promemoria",
   "reminder.removed": "Promemoria rimosso",
   "reminder.badTime": "Scelga un orario compreso tra un minuto da adesso e un anno.",
   "reminder.note": "Solo Lei vede questo promemoria. Il contenuto è protetto sui Suoi dispositivi: il server di Parley conserva solo quando avvisarLa.",
-  "reminder.body": "{name}: {text}",
-  "reminder.bodyIn": "{name} in {chat}: {text}",
+  "reminder.body": "{name}: {text}", // en
+  "reminder.bodyIn": "{name} in {chat}: {text}", // en
   "reminder.from": "Un messaggio di {name}",
   "reminder.fromIn": "Un messaggio di {name} in {chat}",
   "reminder.yours": "Il Suo messaggio",
@@ -333,18 +340,11 @@ export const it: Translation<typeof en> = {
   "select.unfavourited_one": "{count} chat rimossa dai preferiti",
   "select.unfavourited_other": "{count} chat rimosse dai preferiti",
   "alert.reacted": "Ha reagito al Suo messaggio",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
-  "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.on": "Etichette: {names}",
+  "labels.menu": "Etichetta chat",
+  "labels.sheetTitle": "Etichetta chat",
+  "labels.sheetHint": "Selezioni le etichette da applicare a questa chat.",
+  "labels.none": "Non ha ancora nessuna etichetta. Ne crei una e poi la applichi a questa chat.",
+  "labels.new": "Nuova etichetta",
+  "labels.saved": "Etichette salvate",
 };

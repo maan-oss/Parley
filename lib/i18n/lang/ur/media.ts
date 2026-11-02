@@ -19,6 +19,7 @@ export const ur: Translation<typeof en> = {
   "playVideo": "ویڈیو چلائیں",
   "videoLength": "ویڈیو · {length}",
   "tapToLoad": "لوڈ کرنے کے لیے ٹیپ کریں",
+  "notContact": "آپ کے رابطوں میں شامل نہیں",
   "loadPhoto": "تصویر لوڈ کریں",
   "loadPhotos_one": "{count} تصویر لوڈ کریں",
   "loadPhotos_other": "{count} تصاویر لوڈ کریں",
@@ -328,8 +329,7 @@ export const ur: Translation<typeof en> = {
   "scan.filter.color": "رنگین",
   "scan.filter.gray": "گرے اسکیل",
   "scan.send": "بھیجیں",
+  "scan.reading": "متن پڑھا جا رہا ہے…",
+  "scan.skipReading": "متن پڑھنا چھوڑیں",
   "viewer.playMotion": "موشن چلائیں",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

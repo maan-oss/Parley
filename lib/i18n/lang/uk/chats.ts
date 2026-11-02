@@ -99,13 +99,13 @@ export const uk: Translation<typeof en> = {
   "favorites.rowTitle": "Обране",
   "favorites.rowHint": "Показується в обраних",
   "folders.new": "Нова папка",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
+  "folders.auto": "Додавати автоматично",
+  "folders.leaveOut": "Виключити",
+  "folders.rule.groups": "Усі групи",
+  "folders.rule.direct": "Усі особисті чати",
+  "folders.rule.unread": "Усі непрочитані чати",
+  "folders.rule.excludeMuted": "Чати без звуку",
+  "folders.rule.excludeRead": "Прочитані чати",
   "folders.edit": "Редагувати папку",
   "folders.name": "Назва папки",
   "folders.chats": "Чати в цій папці",
@@ -370,11 +370,11 @@ export const uk: Translation<typeof en> = {
   "select.unfavourited_few": "{count} чати видалено з обраних",
   "select.unfavourited_many": "{count} чатів видалено з обраних",
   "alert.reacted": "Відреагував(ла) на ваше повідомлення",
-  "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.on": "Ярлики: {names}",
+  "labels.menu": "Додати ярлик",
+  "labels.sheetTitle": "Ярлики чату",
+  "labels.sheetHint": "Позначте ярлики, які потрібні цьому чату.",
+  "labels.none": "У вас ще немає ярликів. Створіть ярлик і додайте його до цього чату.",
+  "labels.new": "Новий ярлик",
+  "labels.saved": "Ярлики збережено",
 };

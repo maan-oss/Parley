@@ -2,9 +2,9 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/media";
 
 export const fr: Translation<typeof en> = {
-  "attach.photos": "Photos",
+  "attach.photos": "Photos", // en
   "attach.camera": "Appareil photo",
-  "attach.audio": "Audio",
+  "attach.audio": "Audio", // en
   "attach.gallery": "Galerie",
   "attach.event": "Événement",
   "sending.photo": "Envoi de la photo",
@@ -19,6 +19,7 @@ export const fr: Translation<typeof en> = {
   "playVideo": "Lire la vidéo",
   "videoLength": "Vidéo · {length}",
   "tapToLoad": "Touchez pour charger",
+  "notContact": "Ne fait pas partie de vos contacts",
   "loadPhoto": "Charger la photo",
   "loadPhotos_one": "Charger {count} photo",
   "loadPhotos_other": "Charger {count} photos",
@@ -76,7 +77,7 @@ export const fr: Translation<typeof en> = {
   "editor.color.white": "Blanc",
   "editor.color.black": "Noir",
   "editor.color.red": "Rouge",
-  "editor.color.orange": "Orange",
+  "editor.color.orange": "Orange", // en
   "editor.color.yellow": "Jaune",
   "editor.color.green": "Vert",
   "editor.color.blue": "Bleu",
@@ -95,7 +96,7 @@ export const fr: Translation<typeof en> = {
   "viewer.close": "Fermer la photo",
   "viewer.backToMedia": "Retour à la photo",
   "viewer.save": "Enregistrer la photo",
-  "viewer.photo": "Photo {index}",
+  "viewer.photo": "Photo {index}", // en
   "viewer.previous": "Photo précédente",
   "viewer.next": "Photo suivante",
   "viewer.closeOncePhoto": "Fermer la photo à vue unique",
@@ -108,7 +109,7 @@ export const fr: Translation<typeof en> = {
   "viewer.fullscreen": "Plein écran",
   "viewer.exitFullscreen": "Quitter le plein écran",
   "viewer.play": "Lire",
-  "viewer.pause": "Pause",
+  "viewer.pause": "Pause", // en
   "viewer.seek": "Position de lecture",
   "viewer.mute": "Couper le son",
   "viewer.unmute": "Rétablir le son",
@@ -132,12 +133,12 @@ export const fr: Translation<typeof en> = {
   "sticker.name.eyeRoll": "Yeux au ciel",
   "sticker.name.awkward": "Gênant",
   "sticker.name.peeking": "Coup d’œil",
-  "sticker.name.cool": "Cool",
+  "sticker.name.cool": "Cool", // en
   "sticker.name.fire": "Feu",
   "sticker.name.hundred": "Cent",
   "sticker.name.eyes": "Yeux",
   "sticker.name.hooray": "Hourra",
-  "sticker.name.ok": "OK",
+  "sticker.name.ok": "OK", // en
   "sticker.name.salute": "Salut militaire",
   "sticker.name.deal": "Marché conclu",
   "sticker.name.thumbsDown": "Pouce en bas",
@@ -155,8 +156,8 @@ export const fr: Translation<typeof en> = {
   "sticker.name.hug": "Câlin",
   "sticker.name.bigHug": "Gros câlin",
   "sticker.name.heartEyesCat": "Chat amoureux",
-  "sticker.name.rose": "Rose",
-  "sticker.name.bouquet": "Bouquet",
+  "sticker.name.rose": "Rose", // en
+  "sticker.name.bouquet": "Bouquet", // en
   "sticker.name.kiss": "Bisou",
   "sticker.name.brokenHeart": "Cœur brisé",
   "sticker.name.partyPopper": "Canon à confettis",
@@ -166,20 +167,20 @@ export const fr: Translation<typeof en> = {
   "sticker.name.balloon": "Ballon",
   "sticker.name.gift": "Cadeau",
   "sticker.name.confetti": "Confettis",
-  "sticker.name.pinata": "Piñata",
+  "sticker.name.pinata": "Piñata", // en
   "sticker.name.discoBall": "Boule disco",
-  "sticker.name.champagne": "Champagne",
+  "sticker.name.champagne": "Champagne", // en
   "sticker.name.cheers": "Santé",
   "sticker.name.trophy": "Trophée",
   "sticker.name.goldMedal": "Médaille d’or",
   "sticker.name.sparkles": "Étincelles",
-  "sticker.name.diya": "Diya",
+  "sticker.name.diya": "Diya", // en
   "sticker.name.dancing": "Danse",
   "sticker.name.starStruck": "Ébloui",
   "sticker.name.graduation": "Diplôme",
   "sticker.name.blushing": "Rougissant",
   "sticker.name.wink": "Clin d’œil",
-  "sticker.name.innocent": "Innocent",
+  "sticker.name.innocent": "Innocent", // en
   "sticker.name.silly": "Loufoque",
   "sticker.name.sad": "Triste",
   "sticker.name.crying": "Pleurs",
@@ -220,20 +221,20 @@ export const fr: Translation<typeof en> = {
   "sticker.name.seeNoEvil": "Je ne vois rien",
   "sticker.name.dog": "Chien",
   "sticker.name.laughingCat": "Chat qui rit",
-  "sticker.name.panda": "Panda",
+  "sticker.name.panda": "Panda", // en
   "sticker.name.fox": "Renard",
   "sticker.name.bear": "Ours",
-  "sticker.name.lion": "Lion",
+  "sticker.name.lion": "Lion", // en
   "sticker.name.frog": "Grenouille",
   "sticker.name.penguin": "Pingouin",
   "sticker.name.unicorn": "Licorne",
   "sticker.name.butterfly": "Papillon",
   "sticker.name.sloth": "Paresseux",
-  "sticker.name.pizza": "Pizza",
-  "sticker.name.burger": "Burger",
+  "sticker.name.pizza": "Pizza", // en
+  "sticker.name.burger": "Burger", // en
   "sticker.name.doughnut": "Donut",
   "sticker.name.iceCream": "Glace",
-  "sticker.name.bubbleTea": "Bubble tea",
+  "sticker.name.bubbleTea": "Bubble tea", // en
   "sticker.name.mango": "Mangue",
   "sticker.name.watermelon": "Pastèque",
   "sticker.name.popcorn": "Pop-corn",
@@ -277,7 +278,7 @@ export const fr: Translation<typeof en> = {
   "photo.stageRole": "zone de recadrage",
   "photo.zoomOut": "Zoom arrière",
   "photo.zoomIn": "Zoom avant",
-  "photo.zoom": "Zoom",
+  "photo.zoom": "Zoom", // en
   "photo.saving": "Enregistrement…",
   "photo.save": "Enregistrer la photo",
   "files.title": "Fichiers",
@@ -296,8 +297,9 @@ export const fr: Translation<typeof en> = {
   "hd.hintOffTitle": "Qualité standard",
   "hd.hintOff": "plus légère, envoi plus rapide",
   "preparingVideo": "Préparation de la vidéo…",
-  "photosSize_one": "{count} photo · {size}",
-  "photosSize_other": "{count} photos · {size}",
+  "photosSize_one": "{count} photo · {size}", // en
+  "photosSize_other": "{count} photos · {size}", // en
+  "photosSize_many": "{count} photos · {size}",
   "tapToLoadSize": "Touchez pour charger · {size}",
   "videoSend.sizeTitle": "Taille approximative de l’envoi",
   "videoSend.about": "environ {size}",
@@ -305,7 +307,7 @@ export const fr: Translation<typeof en> = {
   "stopDownload": "Arrêter le téléchargement",
   "attach.scan": "Scanner",
   "scan.title": "Scanner un document",
-  "scan.fileName": "Scan {date}",
+  "scan.fileName": "Scan {date}", // en
   "scan.fromPhotos": "Choisir des photos",
   "scan.noCamera": "L’appareil photo n’est pas disponible",
   "scan.noCameraBody": "Autorisez l’appareil photo pour Parley, ou scannez des pages à partir de vos photos.",
@@ -324,12 +326,11 @@ export const fr: Translation<typeof en> = {
   "scan.deletePage": "Supprimer la page",
   "scan.addPage": "Scanner une autre page",
   "scan.look": "Aspect",
-  "scan.filter.document": "Document",
+  "scan.filter.document": "Document", // en
   "scan.filter.color": "Couleur",
   "scan.filter.gray": "Niveaux de gris",
   "scan.send": "Envoyer",
+  "scan.reading": "Lecture du texte…",
+  "scan.skipReading": "Ignorer la lecture du texte",
   "viewer.playMotion": "Lire le mouvement",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

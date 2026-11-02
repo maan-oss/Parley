@@ -17,8 +17,9 @@ export const tr: Translation<typeof en> = {
   "openPhotoOf": "Fotoğrafı aç: {index} / {count}",
   "photoUnavailable": "Fotoğraf kullanılamıyor",
   "playVideo": "Videoyu oynat",
-  "videoLength": "Video · {length}",
+  "videoLength": "Video · {length}", // en
   "tapToLoad": "Yüklemek için dokunun",
+  "notContact": "Kişilerinizden biri değil",
   "loadPhoto": "Fotoğrafı yükle",
   "loadPhotos_one": "{count} fotoğrafı yükle",
   "loadPhotos_other": "{count} fotoğrafı yükle",
@@ -102,8 +103,8 @@ export const tr: Translation<typeof en> = {
   "viewer.closeOnceVideo": "Tek seferlik videoyu kapat",
   "viewer.oncePhoto": "Bu fotoğraf yalnızca bir kez görüntülenebilir",
   "viewer.onceVideo": "Bu video yalnızca bir kez görüntülenebilir",
-  "viewer.sentAt": "{day}, {time}",
-  "viewer.video": "Video",
+  "viewer.sentAt": "{day}, {time}", // en
+  "viewer.video": "Video", // en
   "viewer.saveVideo": "Videoyu kaydet",
   "viewer.fullscreen": "Tam ekran",
   "viewer.exitFullscreen": "Tam ekrandan çık",
@@ -220,7 +221,7 @@ export const tr: Translation<typeof en> = {
   "sticker.name.seeNoEvil": "Görmedim",
   "sticker.name.dog": "Köpek",
   "sticker.name.laughingCat": "Gülen kedi",
-  "sticker.name.panda": "Panda",
+  "sticker.name.panda": "Panda", // en
   "sticker.name.fox": "Tilki",
   "sticker.name.bear": "Ayı",
   "sticker.name.lion": "Aslan",
@@ -229,12 +230,12 @@ export const tr: Translation<typeof en> = {
   "sticker.name.unicorn": "Tek boynuzlu at",
   "sticker.name.butterfly": "Kelebek",
   "sticker.name.sloth": "Tembel hayvan",
-  "sticker.name.pizza": "Pizza",
+  "sticker.name.pizza": "Pizza", // en
   "sticker.name.burger": "Hamburger",
   "sticker.name.doughnut": "Donut",
   "sticker.name.iceCream": "Dondurma",
   "sticker.name.bubbleTea": "Balonlu çay",
-  "sticker.name.mango": "Mango",
+  "sticker.name.mango": "Mango", // en
   "sticker.name.watermelon": "Karpuz",
   "sticker.name.popcorn": "Patlamış mısır",
   "photo.profile": "Profil fotoğrafı",
@@ -328,8 +329,7 @@ export const tr: Translation<typeof en> = {
   "scan.filter.color": "Renkli",
   "scan.filter.gray": "Gri tonlamalı",
   "scan.send": "Gönder",
+  "scan.reading": "Metin okunuyor…",
+  "scan.skipReading": "Metni okumayı atla",
   "viewer.playMotion": "Hareketi oynat",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

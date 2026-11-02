@@ -46,10 +46,10 @@ export const bn: Translation<typeof en> = {
   "voiceChat.ended": "ভয়েস চ্যাট শেষ হয়েছে",
   "voiceChat.joined_one": "{count} জন যোগ দিয়েছেন",
   "voiceChat.joined_other": "{count} জন যোগ দিয়েছেন",
+  "voiceChat.raiseHand": "হাত তুলুন",
+  "voiceChat.lowerHand": "হাত নামান",
+  "voiceChat.handUp": "হাত তোলা আছে",
+  "voiceChat.react": "প্রতিক্রিয়া দিন",
+  "voiceChat.reactWith": "{emoji} দিয়ে প্রতিক্রিয়া দিন",
   "voiceChat.noMic": "ভয়েস চ্যাটে যোগ দিতে Parley-এর আপনার মাইক্রোফোন প্রয়োজন।",
-  "voiceChat.raiseHand": "Raise hand", // en
-  "voiceChat.lowerHand": "Lower hand", // en
-  "voiceChat.handUp": "Hand raised", // en
-  "voiceChat.react": "React", // en
-  "voiceChat.reactWith": "React with {emoji}", // en
 };

@@ -111,7 +111,7 @@ export const tr: Translation<typeof en> = {
   "preview.photo": "Fotoğraf",
   "preview.photos_one": "{count} fotoğraf",
   "preview.photos_other": "{count} fotoğraf",
-  "preview.video": "Video",
+  "preview.video": "Video", // en
   "preview.document": "Belge",
   "preview.voice": "Sesli mesaj",
   "preview.voiceLength": "Sesli mesaj · {seconds} sn",
@@ -157,6 +157,26 @@ export const tr: Translation<typeof en> = {
   "event.remind.open": "Etkinliği aç",
   "event.remind.form": "Katılacaklara hatırlat",
   "event.remind.formHint": "Katılıyorum yanıtı veren herkese o zaman hatırlatılır. Herkes kendi ayarını değiştirebilir.",
+  "event.withGuests_one": "{name} +{count}", // en
+  "event.withGuests_other": "{name} +{count}", // en
+  "event.repeat.weekly": "Her hafta",
+  "event.repeat.monthly": "Her ay",
+  "event.repeat.none": "Tekrarlanmaz",
+  "event.repeat.label": "Tekrar",
+  "event.theirTime": "{place} saatiyle {time}, {name} için",
+  "event.yourZoneTime": "{place} saatiyle {time}, etkinliği oluşturduğunuz yer",
+  "event.guests_one": "{count} misafir getiriyor",
+  "event.guests_other": "{count} misafir getiriyor",
+  "event.guestLess": "Bir misafir az",
+  "event.guestMore": "Bir misafir daha",
+  "event.joinCall": "Aramaya katıl",
+  "event.details": "Ne hakkında? (isteğe bağlı)",
+  "event.ends": "Bitiş",
+  "event.endsBefore": "Bitiş, başlangıçtan sonra olmalı.",
+  "event.allowGuests": "Katılanlar misafir getirebilir",
+  "event.callLink": "Arama bağlantısı ekle",
+  "event.callLinkNote": "İnsanlar etkinlikten bir Parley görüntülü aramasına katılabilir.",
+  "event.callLinkFailed": "Arama bağlantısı oluşturulamadı. Etkinlik gönderilmedi.",
   "event.calendar.action": "Takvime ekle",
   "event.calendar.title": "Takvime ekle",
   "event.calendar.google": "Google Takvim",
@@ -202,6 +222,21 @@ export const tr: Translation<typeof en> = {
   "voice.pause": "Sesli mesajı duraklat",
   "voice.yours": "Sizin sesli mesajınız",
   "voice.transcript": "Metin",
+  "voice.transcribe": "Metne dönüştür",
+  "voice.transcriptHere": "Metin, bu cihazda yazıya döküldü",
+  "voice.transcribing": "Yazıya dökülüyor…",
+  "voice.transcribingPercent": "Yazıya dökülüyor… {percent}",
+  "voice.gettingReady": "{language} bu cihazda hazırlanıyor…",
+  "voice.gettingReadyPhone": "{language} bu telefonda hazırlanıyor…",
+  "voice.readyLater": "{language} bu telefona indiriliyor. Biraz sonra yeniden deneyin.",
+  "voice.cantPhone": "Bu telefon sesli mesajları henüz yazıya dökemiyor",
+  "voice.cantBrowser": "Bu tarayıcı sesli mesajları henüz yazıya dökemiyor",
+  "voice.cantLanguage": "Bu cihaz {language} dilini henüz yazıya dökemiyor",
+  "voice.cantLanguagePhone": "Bu telefon {language} dilini henüz yazıya dökemiyor",
+  "voice.noWords": "Bu sesli mesajda hiç konuşma duyulmadı.",
+  "voice.tooLong": "Bu sesli mesaj, bu telefonda yazıya dökülemeyecek kadar uzun.",
+  "voice.needsMicrophone": "Android, Parley’in sesli mesajları yazıya dökmesine yalnızca mikrofon izniyle izin verir.",
+  "voice.transcribeFailed": "Bu sesli mesaj yazıya dökülemedi. Biraz sonra yeniden deneyin.",
   "voice.theirs": "Bir sesli mesaj",
   "voice.record": "Sesli mesaj kaydet",
   "voice.recording": "Kaydediliyor…",
@@ -241,6 +276,8 @@ export const tr: Translation<typeof en> = {
   "videoNote.theirs": "Bir görüntülü mesaj",
   "mention.message": "{name} kişisine mesaj gönder",
   "mention.everyone": "Bu gruptaki herkes",
+  "mention.tag_one": "Etiketle · {count} kişi",
+  "mention.tag_other": "Etiketle · {count} kişi",
   "mention.list": "Birini etiketle",
   "composer.placeholder": "Mesaj",
   "composer.editPlaceholder": "Mesajı düzenle",
@@ -293,7 +330,7 @@ export const tr: Translation<typeof en> = {
   "emoji.gifs": "GIF’ler",
   "emoji.stickers": "Çıkartmalar",
   "emoji.insert": "{emoji} ekle",
-  "emoji.tab": "Emoji",
+  "emoji.tab": "Emoji", // en
   "emoji.search": "Emoji ara",
   "emoji.recent": "Son kullanılanlar",
   "emoji.activities": "Etkinlikler",
@@ -444,6 +481,8 @@ export const tr: Translation<typeof en> = {
   "forward.manyNote": "Çok kez iletildi. Söylentilerin yayılmasını yavaşlatmak için bir seferde yalnızca bir sohbete gönderilebilir.",
   "forward.limitChats": "Bir seferde en fazla {count} sohbete iletebilirsiniz",
   "forward.limitGroups": "İletilen bir mesaj bir seferde yalnızca bir gruba gönderilebilir",
+  "forward.viralOff": "Bu grupta çok kez iletilen mesajları yalnızca yöneticiler paylaşabilir",
+  "forward.viralOffShort": "Bunu burada yalnızca yöneticiler paylaşabilir",
   "forward.noMatch": "“{query}” ile eşleşen sohbet yok",
   "forward.noChats": "Henüz iletilecek sohbet yok",
   "forward.doneChats_one": "{count} sohbete iletildi",
@@ -456,7 +495,7 @@ export const tr: Translation<typeof en> = {
   "preview.paymentRequest": "Ödeme isteği",
   "pay.preview.request": "{amount} ödeme isteği",
   "pay.preview.send": "{amount} ödeme",
-  "pay.preview.withNote": "{line} · {note}",
+  "pay.preview.withNote": "{line} · {note}", // en
   "pay.attach": "Ödeme",
   "pay.copyId": "UPI ID’yi kopyala",
   "pay.note.unverified": "Parley para aktarmaz ve ödemeleri göremez. “Ödendi” ve “Alındı”, kişilerin burada dokunduğu seçeneklerdir; bunlara güvenmeden önce UPI uygulamanızı veya bankanızı kontrol edin.",
@@ -486,7 +525,7 @@ export const tr: Translation<typeof en> = {
   "pay.qr.label": "{name} adlı kişiye {amount} ödemek için UPI QR kodu",
   "pay.qr.scan": "Herhangi bir UPI uygulamasıyla tarayın",
   "pay.qr.scanShare": "Başka bir telefondan {amount} ödemek için tarayın",
-  "pay.upiId": "UPI ID",
+  "pay.upiId": "UPI ID", // en
   "pay.strangerSheet.title": "Tanımadığınız birine ödeme yapılsın mı?",
   "pay.strangerSheet.body": "{name} kişilerinizde yok. Dolandırıcılar gerçek gibi görünen ödeme istekleri gönderir: yalnızca kim olduğunu ve ne için olduğunu biliyorsanız ödeyin.",
   "pay.strangerSheet.tip1": "UPI uygulamanız kimin hesabına ödeme yaptığınızı gösterir. PIN’inizi girmeden önce adı kontrol edin.",
@@ -533,7 +572,7 @@ export const tr: Translation<typeof en> = {
   "pay.confirm.notSaid": "{name} henüz {amount} ödediğini söylemedi. Size başka bir yoldan ulaştıysa alındı olarak işaretleyin.",
   "pay.confirm.check": "Önce UPI uygulamanızı veya bankanızı kontrol edin: Parley ödemeleri göremez.",
   "pay.utr": "İşlem numarası",
-  "pay.utrShort": "UTR {utr}",
+  "pay.utrShort": "UTR {utr}", // en
   "pay.detail.paid": "Ödendi · {time}",
   "pay.detail.received": "Alındı · {time}",
   "pay.detail.missing": "Alınmadı · {time}",
@@ -552,7 +591,7 @@ export const tr: Translation<typeof en> = {
   "pay.form.total": "Toplam",
   "pay.form.amount": "Tutar",
   "pay.form.limit": "Ödeme başına en fazla {max}",
-  "pay.form.each_one": "{each} from {count} person", // en
+  "pay.form.each_one": "{count} kişiden kişi başı {each}",
   "pay.form.each_other": "{count} kişiden kişi başı {each}",
   "pay.form.eachWithYou_one": "Kişi başı {each}, sizinle birlikte {count} kişiye bölündü",
   "pay.form.eachWithYou_other": "Kişi başı {each}, sizinle birlikte {count} kişiye bölündü",
@@ -652,16 +691,16 @@ export const tr: Translation<typeof en> = {
   "wallpaper.milkyWayLake": "Samanyolu gölü",
   "wallpaper.northernLights": "Kuzey ışıkları",
   "wallpaper.autumnBirches": "Sonbahar huşları",
-  "wallpaper.pastelTerrazzo": "Pastel terrazzo",
+  "wallpaper.pastelTerrazzo": "Pastel terazzo",
   "wallpaper.monsteraShadow": "Monstera gölgesi",
-  "wallpaper.monstera": "Monstera",
+  "wallpaper.monstera": "Monstera", // en
   "wallpaper.garden": "Bahçe",
   "wallpaper.scribbles": "Karalama",
   "wallpaper.bars": "Çubuklar",
   "wallpaper.moon": "Ay",
   "wallpaper.bubble.sticker": "Çıkartma",
-  "wallpaper.bubble.pop": "Pop",
-  "wallpaper.bubble.neon": "Neon",
+  "wallpaper.bubble.pop": "Pop", // en
+  "wallpaper.bubble.neon": "Neon", // en
   "wallpaper.bubble.auto": "Temaya uy",
   "wallpaper.cat.basics": "Temel",
   "wallpaper.cat.colours": "Renkler",
@@ -672,7 +711,7 @@ export const tr: Translation<typeof en> = {
   "wallpaper.custom.brightness": "Parlaklık",
   "wallpaper.custom.swatch": "Renk {n}",
   "wallpaper.live": "Canlı",
-  "wallpaper.aurora": "Aurora",
+  "wallpaper.aurora": "Aurora", // en
   "wallpaper.tide": "Gelgit",
   "wallpaper.glow": "Işıltı",
   "wallpaper.select": "Seç",
@@ -681,20 +720,48 @@ export const tr: Translation<typeof en> = {
   "wallpaper.deleteSelected": "Sil ({n})",
   "wallpaper.photosDeleted": "Fotoğraflar silindi",
   "wallpaper.photoN": "Fotoğraf {n}",
-  "wallpaper.summary": "{wall} · {bubble}",
+  "wallpaper.summary": "{wall} · {bubble}", // en
   "pdf.pageOf": "Sayfa {n}/{count}",
   "pdf.cantOpen": "Bu PDF burada açılamıyor.",
   "pdf.share": "Paylaş",
   "pdf.zoomIn": "Yakınlaştır",
   "pdf.zoomOut": "Uzaklaştır",
-  "pdf.label": "{name}, PDF",
-  "doc.viewerLabel": "{name}",
+  "pdf.copyText": "Metni kopyala",
+  "pdf.textCopied": "Metin kopyalandı",
+  "pdf.copyFailed": "Metin kopyalanamadı",
+  "pdf.label": "{name}, PDF", // en
+  "pdf.find.open": "Belgede bul",
+  "pdf.find.label": "Belgede bul",
+  "pdf.find.placeholder": "Belgede bul",
+  "pdf.find.close": "Aramayı kapat",
+  "pdf.find.next": "Sonraki eşleşme",
+  "pdf.find.previous": "Önceki eşleşme",
+  "pdf.find.count": "{n}/{count}",
+  "pdf.find.countMore": "{n}/{count}+",
+  "pdf.find.none": "Eşleşme yok",
+  "pdf.find.searching": "Aranıyor…",
+  "pdf.pages.show": "Sayfalar",
+  "pdf.pages.page": "Sayfa {n}",
+  "pdf.pages.hits_one": "Sayfa {n}, {count} eşleşme",
+  "pdf.pages.hits_other": "Sayfa {n}, {count} eşleşme",
+  "doc.viewerLabel": "{name}", // en
   "doc.noPreview": "Parley bu tür dosyaları gösteremiyor. Başka bir uygulamada açın veya kaydedin.",
   "doc.openElsewhere": "Başka bir uygulamada aç",
   "doc.cantRead": "Bu dosya burada gösterilemiyor.",
   "doc.cutShort": "Uzun bir dosyanın başı gösteriliyor. Tamamını görmek için kaydedin.",
   "pinSheet.always": "Ben sabitlemeyi kaldırana kadar",
   "pinned.noEnd": "Biri sabitlemeyi kaldırana kadar",
+  "linkCheck.title": "Önce bu bağlantıyı kontrol edin",
+  "linkCheck.lookalike": "{brand} adını kullanıyor ama {host} adresine gidiyor ve bu, bir {brand} sitesi değil. Dolandırıcılık bağlantıları sık sık bir bankanın ya da uygulamanın adını taklit eder.",
+  "linkCheck.letters": "Adresi, bizim harflerimize benzeyen başka bir alfabenin harflerini kullanıyor. Bildiğiniz bir siteymiş gibi görünmek için kullanılan yaygın bir hile.",
+  "linkCheck.number": "Bir sitenin adına değil, çıplak bir sayıya gidiyor. Gerçek bankalar ve mağazalar bunu kullanmaz.",
+  "linkCheck.short": "Kısaltılmış bir bağlantı, bu yüzden açılana kadar nereye gittiğini göremezsiniz.",
+  "linkCheck.app": "Bir uygulama dosyası indiriyor. Bir mesajdan gelen uygulama telefonunuzun kontrolünü ele geçirebilir.",
+  "linkCheck.note": "Parley bağlantıları telefonunuzda kontrol eder. Bu bağlantıyla ilgili hiçbir şey bir yere gönderilmedi.",
+  "linkCheck.open": "Yine de aç",
+  "linkCheck.cancel": "Açma",
+  "pinNotice": "{name} bir mesajı sabitledi",
+  "pinNoticeYou": "Bir mesajı sabitlediniz",
   "poll.ends": "Oylamanın bitişi",
   "poll.end.never": "Hiçbir zaman",
   "poll.end.hour": "1 saat sonra",
@@ -703,106 +770,39 @@ export const tr: Translation<typeof en> = {
   "poll.end.week": "7 gün sonra",
   "poll.endsAt": "{choice} · Kapanış: {when}",
   "poll.closed": "Oylama kapandı",
-  "keyChanged": "{name} kişisinin güvenlik numarası değişti. Kontrol etmek için dokunun.",
-  "pinNotice": "{name} pinned a message", // en
-  "pinNoticeYou": "You pinned a message", // en
-  "poll.closes": "Closes {when}", // en
+  "poll.closes": "Kapanış: {when}",
   "poll.quiz": "Quiz", // en
-  "poll.hiddenVoters": "Votes are anonymous", // en
-  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
-  "poll.viewResults": "View results", // en
-  "poll.addedBy": "added by {name}", // en
-  "poll.addYours": "Your option", // en
-  "poll.optionExists": "That option is already in the poll", // en
-  "poll.why": "Why:", // en
-  "poll.answerToSee": "Answer to see the results", // en
-  "poll.rightAnswer": "Right answer", // en
+  "poll.hiddenVoters": "Oylar anonim",
+  "poll.hiddenNote": "Bu anket, kimin oy verdiğini göstermez; anketi oluşturan kişiye bile.",
+  "poll.viewResults": "Sonuçları gör",
+  "poll.addedBy": "ekleyen: {name}",
+  "poll.addYours": "Sizin seçeneğiniz",
+  "poll.optionExists": "Bu seçenek ankette zaten var",
+  "poll.why": "Neden:",
+  "poll.answerToSee": "Sonuçları görmek için yanıtlayın",
+  "poll.rightAnswer": "Doğru yanıt",
   "poll.quizMode": "Quiz", // en
-  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
-  "poll.pickRight": "Mark {option} as the right answer", // en
-  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
-  "poll.explain": "Why it’s right (optional)", // en
-  "poll.hideVoters": "Hide who voted", // en
-  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
-  "poll.letAdd": "Let people add options", // en
-  "event.withGuests_one": "{name} +{count}", // en
-  "event.withGuests_other": "{name} +{count}", // en
-  "event.repeat.weekly": "Every week", // en
-  "event.repeat.monthly": "Every month", // en
-  "event.repeat.none": "Doesn’t repeat", // en
-  "event.repeat.label": "Repeats", // en
-  "event.theirTime": "{time} in {place}, {name}’s time", // en
-  "event.yourZoneTime": "{time} in {place}, where you made it", // en
-  "event.guests_one": "Bringing {count} guest", // en
-  "event.guests_other": "Bringing {count} guests", // en
-  "event.guestLess": "One guest fewer", // en
-  "event.guestMore": "One more guest", // en
-  "event.joinCall": "Join call", // en
-  "event.details": "What’s it about? (optional)", // en
-  "event.ends": "Ends", // en
-  "event.endsBefore": "It has to end after it starts.", // en
-  "event.allowGuests": "Guests can bring someone", // en
-  "event.callLink": "Add a call link", // en
-  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
-  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
-  "pdf.copyText": "Copy text", // en
-  "pdf.textCopied": "Text copied", // en
-  "pdf.copyFailed": "Couldn’t copy the text", // en
-  "pdf.find.open": "Find in document", // en
-  "pdf.find.label": "Find in document", // en
-  "pdf.find.placeholder": "Find in document", // en
-  "pdf.find.close": "Close find", // en
-  "pdf.find.next": "Next match", // en
-  "pdf.find.previous": "Previous match", // en
-  "pdf.find.count": "{n} of {count}", // en
-  "pdf.find.countMore": "{n} of {count}+", // en
-  "pdf.find.none": "No matches", // en
-  "pdf.find.searching": "Searching…", // en
-  "pdf.pages.show": "Pages", // en
-  "pdf.pages.page": "Page {n}", // en
-  "pdf.pages.hits_one": "Page {n}, {count} match", // en
-  "pdf.pages.hits_other": "Page {n}, {count} matches", // en
-  "linkCheck.title": "Check this link first", // en
-  "linkCheck.lookalike": "It uses {brand}’s name, but it goes to {host}, which isn’t a {brand} website. Scam links often borrow a bank’s or an app’s name.", // en
-  "linkCheck.letters": "Its address uses letters from another alphabet that look like ours. It’s a common trick to pass for a website you know.", // en
-  "linkCheck.number": "It goes to a bare number instead of a website’s name, which real banks and shops don’t use.", // en
-  "linkCheck.short": "It’s a shortened link, so you can’t see where it goes until it opens.", // en
-  "linkCheck.app": "It downloads an app file. An app from a message can take over your phone.", // en
-  "linkCheck.note": "Parley checks links on your phone. Nothing about this link was sent anywhere.", // en
-  "linkCheck.open": "Open anyway", // en
-  "linkCheck.cancel": "Don’t open", // en
-  "mention.tag_one": "Tag · {count} person", // en
-  "mention.tag_other": "Tag · {count} people", // en
-  "voice.transcribe": "Transcribe", // en
-  "voice.transcriptHere": "Transcript, written down on this device", // en
-  "voice.transcribing": "Writing it down…", // en
-  "voice.transcribingPercent": "Writing it down… {percent}", // en
-  "voice.gettingReady": "Getting {language} ready on this device…", // en
-  "voice.gettingReadyPhone": "Getting {language} ready on this phone…", // en
-  "voice.readyLater": "{language} is downloading to this phone. Try again in a little while.", // en
-  "voice.cantPhone": "This phone can’t write down voice messages yet", // en
-  "voice.cantBrowser": "This browser can’t write down voice messages yet", // en
-  "voice.cantLanguage": "This device can’t write down {language} yet", // en
-  "voice.cantLanguagePhone": "This phone can’t write down {language} yet", // en
-  "voice.noWords": "No words were heard in this voice message.", // en
-  "voice.tooLong": "This voice message is too long to write down on this phone.", // en
-  "voice.needsMicrophone": "Android lets Parley write down voice messages only with the microphone permission.", // en
-  "voice.transcribeFailed": "This voice message couldn’t be written down. Try again in a moment.", // en
-  "forward.viralOff": "In this group, only admins can share messages forwarded many times", // en
-  "forward.viralOffShort": "Only admins can share this here", // en
-  "preview.product": "Item", // en
-  "preview.productNamed": "Item · {name}", // en
+  "poll.quizModeNote": "Doğru yanıtı seçin. İnsanlar yanıt verdikten sonra doğru yanıtı görür ve yanıtlarını değiştiremez.",
+  "poll.pickRight": "{option} seçeneğini doğru yanıt olarak işaretle",
+  "poll.pickRightFirst": "Doğru yanıtın yanındaki daireye dokunun",
+  "poll.explain": "Neden doğru (isteğe bağlı)",
+  "poll.hideVoters": "Kimin oy verdiğini gizle",
+  "poll.hideVotersNote": "Herkes her seçeneğe kaç kişinin oy verdiğini görür ama kimlerin verdiğini görmez.",
+  "poll.letAdd": "İnsanlar seçenek ekleyebilsin",
+  "keyChanged": "{name} kişisinin güvenlik numarası değişti. Kontrol etmek için dokunun.",
+  "preview.product": "Ürün",
+  "preview.productNamed": "Ürün · {name}",
   "business.headerLine": "{category} · {seen}", // en
-  "business.greetingNote": "From {name}’s business profile, shown by your app. It isn’t a message, so nothing in your chat changes.", // en
-  "business.awayTitle": "{name} is away", // en
-  "business.awayHide": "Hide", // en
-  "business.asking": "Asking about", // en
-  "business.product.view": "View", // en
-  "business.quick.list": "Quick replies", // en
-  "business.quick.manage": "Manage", // en
-  "business.attach": "Catalogue", // en
-  "business.sendTitle": "Send an item", // en
-  "business.sendEmpty": "Your catalogue is empty. Add items in Settings, under Business tools.", // en
-  "business.sendOpen": "Open Business tools", // en
-  "business.sendFailed": "Your catalogue didn’t load. Try again.", // en
+  "business.greetingNote": "{name} kişisinin işletme profilinden, uygulamanız tarafından gösteriliyor. Bu bir mesaj değildir, bu yüzden sohbetinizde hiçbir şey değişmez.",
+  "business.awayTitle": "{name} şu an yok",
+  "business.awayHide": "Gizle",
+  "business.asking": "Şunu soruyor",
+  "business.product.view": "Gör",
+  "business.quick.list": "Hızlı yanıtlar",
+  "business.quick.manage": "Yönet",
+  "business.attach": "Katalog",
+  "business.sendTitle": "Ürün gönder",
+  "business.sendEmpty": "Kataloğunuz boş. Ürünleri Ayarlar’daki İşletme araçları bölümünden ekleyin.",
+  "business.sendOpen": "İşletme araçlarını aç",
+  "business.sendFailed": "Kataloğunuz yüklenemedi. Yeniden deneyin.",
 };

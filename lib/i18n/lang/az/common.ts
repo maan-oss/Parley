@@ -90,7 +90,7 @@ export const az: Translation<typeof en> = {
   "languageName.ro": "Rumın",
   "languageName.ru": "Rus",
   "languageName.sr": "Serb",
-  "languageName.si": "Sinhala", // en
+  "languageName.si": "Sinqal",
   "languageName.sk": "Slovak", // en
   "languageName.sl": "Sloven",
   "languageName.sw": "Suahili",

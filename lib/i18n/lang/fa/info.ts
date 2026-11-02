@@ -13,6 +13,13 @@ export const fa: Translation<typeof en> = {
   "memberAdmin": "{name}، مدیر",
   "members_one": "{count} عضو",
   "members_other": "{count} عضو",
+  "membersSeeAll_one": "See all {count}", // en
+  "membersSeeAll_other": "See all {count}", // en
+  "membersSeeAllHint": "Search by name or username", // en
+  "membersSearch": "Search members", // en
+  "membersNoMatch": "No member matches “{query}”", // en
+  "membersFound_one": "{count} member found", // en
+  "membersFound_other": "{count} members found", // en
   "subtitle.group_one": "گروه · {count} عضو",
   "subtitle.group_other": "گروه · {count} عضو",
   "subtitle.channel_one": "کانال · {count} عضو",
@@ -203,6 +210,11 @@ export const fa: Translation<typeof en> = {
   "translate.tipOne": "برای ترجمه یک پیام، آن را نگه دارید، سپس ترجمه را انتخاب کنید.",
   "translate.tipOriginal": "زیر یک ترجمه، برای دیدن متن همان‌طور که فرستاده شده، «نمایش متن اصلی» را بزنید.",
   "translate.tipPrivacy": "ترجمه کار خود را از طریق سرویس ترجمه Parley انجام می‌دهد. فقط شما نتیجه را می‌بینید، و پیام‌های خودتان همان‌طور که نوشته‌اید ارسال می‌شوند.",
+  "translate.tipDevice": "این دستگاه هر وقت بتواند ترجمه را خودش انجام می‌دهد، پس کلمات روی آن می‌مانند. فقط شما نتیجه را می‌بینید و پیام‌های خودتان همان‌طور که نوشته‌اید ارسال می‌شوند.",
+  "translate.server": "استفاده از سرور Parley",
+  "translate.serverOn": "وقتی این دستگاه نتواند، کلمات به سرور Parley می‌روند که چیزی را نگه نمی‌دارد.",
+  "translate.serverOff": "فقط این دستگاه ترجمه می‌کند. پیام‌هایی که نتواند ترجمه کند همان‌طور که هستند می‌مانند.",
+  "translate.serverAsk": "اولین بار که این دستگاه نتواند پیامی را ترجمه کند، Parley از شما می‌پرسد.",
   "privacy.name": "حریم خصوصی گفتگو",
   "privacy.onShort": "خروجی گرفتن، هدایت و ذخیره رسانه ممنوع",
   "privacy.offShort": "جلوگیری از خروجی گرفتن، هدایت و ذخیره رسانه",
@@ -323,6 +335,19 @@ export const fa: Translation<typeof en> = {
   "notify.vibrateLong": "بلند",
   "notify.vibrateNone": "این دستگاه برای Parley نمی‌لرزد. این انتخاب همچنان روی تلفن شما اعمال می‌شود.",
   "notify.vibrateHint": "وقتی Parley باز است، پیام در این گفتگو به این شکل می‌لرزد، و هشدارهایش هم تا جایی که تلفن اجازه دهد.",
+  "mediaDownload.title": "دانلود خودکار رسانه",
+  "mediaDownload.default": "پیش‌فرض",
+  "mediaDownload.always": "همیشه",
+  "mediaDownload.never": "هرگز",
+  "mediaDownload.defaultSub": "طبق فهرست‌های شما در تنظیمات برای هر شبکه",
+  "mediaDownload.alwaysSub": "عکس‌ها، ویدیوها، صداها و اسناد روی هر شبکه خودکار بارگذاری می‌شوند",
+  "mediaDownload.alwaysGroupSub": "همه‌چیز روی هر شبکه خودکار بارگذاری می‌شود، از همه اینجا، چه مخاطب باشند چه نه",
+  "mediaDownload.neverSub": "همه‌چیز منتظر می‌ماند تا ضربه بزنید",
+  "mediaDownload.rowDefault": "پیش‌فرض: طبق تنظیمات",
+  "mediaDownload.rowAlways": "همیشه: خودکار بارگذاری می‌شود",
+  "mediaDownload.rowNever": "هرگز: منتظر ضربه می‌ماند",
+  "mediaDownload.note": "رسانه‌های خودتان همیشه نشان داده می‌شوند. فایلی بیش از ۱۰۰ MB همیشه منتظر ضربه می‌ماند.",
+  "mediaDownload.waitingNote": "تا وقتی این گفتگو را نپذیرفته‌اید، رسانه‌های افرادی که مخاطب شما نیستند منتظر ضربه می‌مانند، هر چه اینجا انتخاب کنید.",
   "notify.summary": "{tone} · لرزش {vibration}",
   "notify.note": "فقط برای این گفتگو، روی همه دستگاه‌های شما. هشدارها وقتی Parley بسته است از صدای خود تلفن استفاده می‌کنند و وقتی گفتگو روی بی‌صدا باشد بی‌صدا می‌رسند.",
   "common.title_one": "{count} گروه مشترک",
@@ -354,74 +379,49 @@ export const fa: Translation<typeof en> = {
   "encryption.scan.otherBody": "از {name} بخواهید شماره امنیتی گفتگوی شما را باز کند و کد را نشان دهد.",
   "encryption.scan.noCamera": "دوربین در دسترس نیست",
   "encryption.scan.noCameraBody": "به Parley اجازه دسترسی به دوربین بدهید، یا به‌جای آن شماره‌ها را با {name} مقایسه کنید.",
-  "encryption.directory.checking": "Checking Parley’s key directory…", // en
-  "encryption.directory.checked": "Checked in Parley’s key directory · {when}", // en
-  "encryption.directory.unchecked": "Not checked in Parley’s key directory yet", // en
-  "encryption.directory.how": "How this works", // en
-  "encryption.directory.failed": "These keys don’t match Parley’s key directory", // en
-  "encryption.directory.failedBody": "Your app couldn’t confirm that the keys it was given for {name} are the ones Parley lists for everyone. Compare safety numbers in person before you share anything private.", // en
-  "encryption.directory.howTitle": "Key directory", // en
-  "encryption.directory.howHeading": "Everyone sees the same list of keys", // en
-  "encryption.directory.howIntro": "Your app checked that the keys it uses to encrypt to {name} are in Parley’s key directory.", // en
-  "encryption.directory.howFailed": "This time the check failed: the keys your app was given for {name} weren’t in the list everyone sees, or the list wasn’t the one your app saw before.", // en
-  "encryption.directory.howList": "The key directory is a public list of every key Parley hands out. Keys are only ever added to it. Nothing in it can be changed or taken out.", // en
-  "encryption.directory.howSame": "Everyone’s app sees the same list. Each time yours looks, it checks that the list has only grown since the last time.", // en
-  "encryption.directory.howFool": "To slip in a key that isn’t {name}’s, Parley would have to show different lists to different people. Your app checks for that.", // en
-  "encryption.directory.howOwn": "{name}’s app watches the list for their own account and warns them if a key shows up that isn’t one of their devices. Yours does the same for you.", // en
-  "encryption.directory.howFoot": "This happens on its own, in the background. Comparing safety numbers in person is still the surest check.", // en
-  "translate.tipDevice": "This device does the translating when it can, so the words stay on it. Only you see the result, and your own messages go as you wrote them.", // en
-  "translate.server": "Use Parley’s server", // en
-  "translate.serverOn": "When this device can’t, the words go to Parley’s server, which keeps nothing.", // en
-  "translate.serverOff": "Only this device translates. Messages it can’t do stay as they are.", // en
-  "translate.serverAsk": "Parley asks the first time this device can’t translate a message.", // en
-  "business.mark": "Business", // en
-  "business.markLabel": "Business account", // en
-  "business.hours": "Hours", // en
-  "business.openNow": "Open now", // en
-  "business.closedNow": "Closed now", // en
-  "business.awayNow": "Away right now", // en
-  "business.closesAt": "Closes at {time}", // en
-  "business.opensToday": "Opens today at {time}", // en
-  "business.opensTomorrow": "Opens tomorrow at {time}", // en
-  "business.opensOn": "Opens {day} at {time}", // en
-  "business.allDay": "Open 24 hours", // en
-  "business.closedDay": "Closed", // en
+  "encryption.directory.checking": "در حال بررسی فهرست کلیدهای Parley…",
+  "encryption.directory.checked": "در فهرست کلیدهای Parley بررسی شد · {when}",
+  "encryption.directory.unchecked": "هنوز در فهرست کلیدهای Parley بررسی نشده است",
+  "encryption.directory.how": "این چطور کار می‌کند",
+  "encryption.directory.failed": "این کلیدها با فهرست کلیدهای Parley مطابقت ندارند",
+  "encryption.directory.failedBody": "برنامه شما نتوانست تأیید کند که کلیدهایی که برای {name} به آن داده شده همان‌هایی است که Parley برای همه فهرست کرده است. پیش از به اشتراک گذاشتن هر چیز خصوصی، شماره‌های امنیتی را حضوری مقایسه کنید.",
+  "encryption.directory.howTitle": "فهرست کلیدها",
+  "encryption.directory.howHeading": "همه یک فهرست کلید را می‌بینند",
+  "encryption.directory.howIntro": "برنامه شما بررسی کرد که کلیدهایی که برای رمزگذاری به {name} استفاده می‌کند در فهرست کلیدهای Parley هستند.",
+  "encryption.directory.howFailed": "این بار بررسی ناموفق بود: کلیدهایی که برای {name} به برنامه شما داده شده بود در فهرستی که همه می‌بینند نبودند، یا فهرست همان فهرستی نبود که برنامه شما پیش‌تر دیده بود.",
+  "encryption.directory.howList": "فهرست کلیدها یک فهرست عمومی از همه کلیدهایی است که Parley می‌دهد. کلیدها فقط به آن اضافه می‌شوند. چیزی در آن قابل تغییر یا برداشتن نیست.",
+  "encryption.directory.howSame": "برنامه همه همان فهرست را می‌بیند. هر بار که برنامه شما نگاه می‌کند بررسی می‌کند که فهرست از دفعه قبل فقط بزرگ‌تر شده باشد.",
+  "encryption.directory.howFool": "برای جاسازی کلیدی که مال {name} نیست، Parley باید به افراد مختلف فهرست‌های مختلف نشان دهد. برنامه شما این را بررسی می‌کند.",
+  "encryption.directory.howOwn": "برنامه {name} فهرست را برای حساب خودش زیر نظر دارد و اگر کلیدی ظاهر شود که مال یکی از دستگاه‌هایش نیست به او هشدار می‌دهد. برنامه شما هم همین کار را برای شما می‌کند.",
+  "encryption.directory.howFoot": "این کار خودکار و در پس‌زمینه انجام می‌شود. مقایسه حضوری شماره‌های امنیتی همچنان مطمئن‌ترین بررسی است.",
+  "business.mark": "کسب‌وکار",
+  "business.markLabel": "حساب کسب‌وکار",
+  "business.hours": "ساعت‌های کاری",
+  "business.openNow": "اکنون باز است",
+  "business.closedNow": "اکنون بسته است",
+  "business.awayNow": "اکنون در دسترس نیست",
+  "business.closesAt": "ساعت {time} بسته می‌شود",
+  "business.opensToday": "امروز ساعت {time} باز می‌شود",
+  "business.opensTomorrow": "فردا ساعت {time} باز می‌شود",
+  "business.opensOn": "{day} ساعت {time} باز می‌شود",
+  "business.allDay": "۲۴ ساعته باز است",
+  "business.closedDay": "بسته",
   "business.dayHours": "{open} – {close}", // en
-  "business.theirTime": "Times are {city} time", // en
-  "business.address": "Address", // en
-  "business.website": "Website", // en
-  "business.email": "Email", // en
-  "business.catalogue": "Catalogue", // en
-  "business.catalogueCount_one": "{count} item", // en
-  "business.catalogueCount_other": "{count} items", // en
-  "business.catalogueEmpty": "Nothing in the catalogue yet.", // en
-  "business.catalogueFailed": "The catalogue didn’t load.", // en
-  "business.publicNote": "A business profile is public. Your chats with a business are end-to-end encrypted, like every chat on Parley.", // en
-  "business.item.ask": "Ask about this", // en
-  "business.item.openLink": "Open link", // en
-  "business.item.noPrice": "Ask for price", // en
-  "business.item.photo": "Photo {n} of {count}", // en
-  "business.item.open": "Open {name}", // en
-  "business.labels": "Labels", // en
-  "business.labelsNone": "None", // en
-  "mediaDownload.title": "Media auto-download", // en
-  "mediaDownload.default": "Default", // en
-  "mediaDownload.always": "Always", // en
-  "mediaDownload.never": "Never", // en
-  "mediaDownload.defaultSub": "As your lists in Settings say for each network", // en
-  "mediaDownload.alwaysSub": "Photos, videos, audio and documents load by themselves on any network", // en
-  "mediaDownload.alwaysGroupSub": "Everything loads by itself on any network, from everyone here, contacts or not", // en
-  "mediaDownload.neverSub": "Everything waits until you tap it", // en
-  "mediaDownload.rowDefault": "Default: as Settings says", // en
-  "mediaDownload.rowAlways": "Always: loads by itself", // en
-  "mediaDownload.rowNever": "Never: waits for a tap", // en
-  "mediaDownload.note": "Your own media always shows. A file over 100 MB always waits for a tap.", // en
-  "mediaDownload.waitingNote": "Until you accept this chat, media from people who aren’t your contacts waits for a tap, whatever you pick here.", // en
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "business.theirTime": "ساعت‌ها به وقت {city} است",
+  "business.address": "نشانی",
+  "business.website": "وب‌سایت",
+  "business.email": "ایمیل",
+  "business.catalogue": "کاتالوگ",
+  "business.catalogueCount_one": "{count} محصول",
+  "business.catalogueCount_other": "{count} محصول",
+  "business.catalogueEmpty": "هنوز چیزی در کاتالوگ نیست.",
+  "business.catalogueFailed": "کاتالوگ بارگذاری نشد.",
+  "business.publicNote": "نمایه کسب‌وکار عمومی است. گفتگوهای شما با یک کسب‌وکار، مثل هر گفتگوی دیگر در Parley، رمزنگاری سرتاسری می‌شوند.",
+  "business.item.ask": "پرسش درباره این",
+  "business.item.openLink": "باز کردن پیوند",
+  "business.item.noPrice": "پرسیدن قیمت",
+  "business.item.photo": "عکس {n} از {count}",
+  "business.item.open": "باز کردن {name}",
+  "business.labels": "برچسب‌ها",
+  "business.labelsNone": "هیچ‌کدام",
 };

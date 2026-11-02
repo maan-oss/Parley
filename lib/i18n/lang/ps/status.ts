@@ -246,75 +246,75 @@ export const ps: Translation<typeof en> = {
   "music.part": "د سندرې هغه برخه چې غږېږي",
   "music.dragNote": "د سندرې په اوږدو کې کش کړئ ترڅو هغه ۱۵ ثانیې وټاکئ چې غږېږي.",
   "music.another": "بله وټاکئ",
-  "close.title": "Close friends", // en
-  "close.empty": "Choose who gets your close friends updates", // en
-  "close.edit": "Edit your close friends", // en
-  "close.editShort": "Edit", // en
-  "close.note": "When you share an update you can send it to your close friends only. They see a green ring on it, and nobody else gets it, whatever your status privacy says.", // en
-  "close.saved": "Close friends: {who}", // en
-  "close.cleared": "Your close friends list is empty", // en
-  "close.none": "No close friends yet", // en
-  "close.count_one": "{count} close friend", // en
-  "close.count_other": "{count} close friends", // en
-  "tile.closeLabel": "{label}, for close friends", // en
-  "share.whoTitle": "Who gets this update", // en
-  "share.rule": "My status privacy", // en
-  "share.note": "A close friends update goes only to the people on your list, even if your status privacy changes later, and shows a green ring.", // en
-  "schedule.button": "Schedule", // en
-  "schedule.set": "Shares {when}. Change the time", // en
+  "close.title": "نږدې ملګري",
+  "close.empty": "وټاکئ چې ستاسو د نږدې ملګرو حالتونه څوک ترلاسه کوي",
+  "close.edit": "خپل نږدې ملګري سم کړئ",
+  "close.editShort": "سم کړئ",
+  "close.note": "کله چې یو حالت شریکوئ، تاسو یې یوازې خپلو نږدې ملګرو ته لېږلی شئ. دوی پر هغه شین کړی ویني، او ستاسو د حالت محرمیت هر څه وي، بل څوک یې نه ترلاسه کوي.",
+  "close.saved": "نږدې ملګري: {who}",
+  "close.cleared": "ستاسو د نږدې ملګرو لیست خالي دی",
+  "close.none": "تر اوسه هیڅ نږدې ملګری نشته",
+  "close.count_one": "{count} نږدې ملګری",
+  "close.count_other": "{count} نږدې ملګري",
+  "tile.closeLabel": "{label}، د نږدې ملګرو لپاره",
+  "share.whoTitle": "دا حالت څوک ترلاسه کوي",
+  "share.rule": "زما د حالت محرمیت",
+  "share.note": "د نږدې ملګرو حالت یوازې ستاسو په لیست کې خلکو ته ځي، که څه هم وروسته ستاسو د حالت محرمیت بدل شي، او شین کړی ښيي.",
+  "schedule.button": "پلان کړئ",
+  "schedule.set": "{when} شریکېږي. وخت بدل کړئ",
   "schedule.shortWhen": "{day} {time}", // en
-  "schedule.clear": "Share now instead", // en
-  "schedule.title": "Schedule update", // en
-  "schedule.note": "The update is sealed on this device now, so Parley holds it without being able to read it. It’s shared at this time and lasts 24 hours from then. You can change or cancel it from My status.", // en
-  "schedule.confirm": "Schedule for {when}", // en
-  "schedule.shareLater": "Schedule update", // en
-  "schedule.booked": "Update scheduled for {when}", // en
-  "scheduled.title": "Scheduled", // en
-  "scheduled.hidden": "Scheduled on another device", // en
-  "scheduled.label": "Scheduled update: {what}, shares {when}", // en
-  "scheduled.closeLine": "Close friends · {what}", // en
-  "scheduled.edit": "Change the scheduled update", // en
-  "scheduled.cancel": "Cancel the scheduled update", // en
-  "scheduled.editTitle": "Scheduled update", // en
-  "scheduled.editNote": "It’s shared at the new time and lasts 24 hours from then.", // en
-  "scheduled.save": "Save for {when}", // en
-  "scheduled.shareNow": "Share now", // en
-  "scheduled.cancelShort": "Cancel it", // en
-  "scheduled.moved": "Update now shares {when}", // en
-  "scheduled.sharedNow": "Update shared", // en
-  "scheduled.cancelTitle": "Cancel this scheduled update?", // en
-  "scheduled.cancelBody": "It won’t be shared. Its photo or video is deleted from Parley’s server, and nobody it mentions gets a note.", // en
-  "scheduled.keep": "Keep it", // en
-  "scheduled.cancelConfirm": "Cancel update", // en
-  "scheduled.cancelled": "Scheduled update cancelled", // en
-  "scheduled.mentionNote": "Mention in your scheduled update", // en
-  "archive.title": "Archive", // en
-  "archive.open_one": "Archive, {count} update kept on this device", // en
-  "archive.open_other": "Archive, {count} updates kept on this device", // en
-  "archive.rowSub_one": "{count} update kept on this device", // en
-  "archive.rowSub_other": "{count} updates kept on this device", // en
-  "archive.onlyHere": "On this device only", // en
-  "archive.settings": "Archive settings", // en
-  "archive.offTitle": "The archive is off on this device", // en
-  "archive.offText": "New updates aren’t kept here. Turn on “Keep my updates in the archive on this device” to keep them.", // en
-  "archive.emptyTitle": "Nothing in your archive yet", // en
-  "archive.emptyText": "Your updates are kept here after they leave your status, on this device only.", // en
-  "archive.count_one": "{count} update", // en
-  "archive.count_other": "{count} updates", // en
-  "archive.tile": "{what}, {date}", // en
-  "archive.liveLabel": "{label}, still on your status", // en
-  "archive.viewer": "Archived update", // en
-  "archive.shareAgain": "Share again", // en
-  "archive.delete": "Delete from archive", // en
-  "archive.deleteTitle": "Delete from the archive?", // en
-  "archive.deleteBody": "It’s deleted from this device. If it’s still on your status, it stays there until it expires.", // en
-  "archive.gone": "That update isn’t in the archive on this device any more.", // en
-  "archive.setting": "Keep my updates in the archive on this device", // en
-  "archive.settingNote": "Your updates are kept on this device only, never on Parley’s server, so you can see them and share them again after they expire. Up to your latest {max}. Signing out of this browser clears them.", // en
-  "archive.clear": "Clear the archive on this device", // en
-  "archive.clearTitle": "Clear the archive?", // en
-  "archive.clearBody_one": "{count} update kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearBody_other": "{count} updates kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearConfirm": "Clear", // en
-  "archive.cleared": "Archive cleared", // en
+  "schedule.clear": "پر ځای یې همدا اوس شریک کړئ",
+  "schedule.title": "حالت پلان کړئ",
+  "schedule.note": "حالت همدا اوس پدې وسیله کې انکرپت کېږي، نو Parley یې ساتي پرته له دې چې ولوستلی شي. دا پدې وخت شریکېږي او له هغه وروسته ۲۴ ساعتو پورې پاتې کېږي. تاسو یې له زما حالت څخه بدلولی یا لغوه کولی شئ.",
+  "schedule.confirm": "د {when} لپاره پلان کړئ",
+  "schedule.shareLater": "حالت پلان کړئ",
+  "schedule.booked": "حالت د {when} لپاره پلان شو",
+  "scheduled.title": "پلان شوي",
+  "scheduled.hidden": "په بله وسیله کې پلان شوی",
+  "scheduled.label": "پلان شوی حالت: {what}، {when} شریکېږي",
+  "scheduled.closeLine": "نږدې ملګري · {what}",
+  "scheduled.edit": "پلان شوی حالت بدل کړئ",
+  "scheduled.cancel": "پلان شوی حالت لغوه کړئ",
+  "scheduled.editTitle": "پلان شوی حالت",
+  "scheduled.editNote": "دا په نوي وخت شریکېږي او له هغه وروسته ۲۴ ساعتو پورې پاتې کېږي.",
+  "scheduled.save": "د {when} لپاره خوندي کړئ",
+  "scheduled.shareNow": "همدا اوس شریک کړئ",
+  "scheduled.cancelShort": "لغوه یې کړئ",
+  "scheduled.moved": "حالت اوس {when} شریکېږي",
+  "scheduled.sharedNow": "حالت شریک شو",
+  "scheduled.cancelTitle": "دا پلان شوی حالت لغوه کړئ؟",
+  "scheduled.cancelBody": "دا به شریک نشي. عکس یا ویډیو یې د Parley له سرور څخه حذف کېږي، او چا ته چې په کې یادونه شوې هغوی ته خبرتیا نه ورکول کېږي.",
+  "scheduled.keep": "وساتئ یې",
+  "scheduled.cancelConfirm": "حالت لغوه کړئ",
+  "scheduled.cancelled": "پلان شوی حالت لغوه شو",
+  "scheduled.mentionNote": "ستاسو په پلان شوي حالت کې یادونه",
+  "archive.title": "ارشیف",
+  "archive.open_one": "ارشیف، پدې وسیله کې {count} حالت ساتل شوی",
+  "archive.open_other": "ارشیف، پدې وسیله کې {count} حالتونه ساتل شوي",
+  "archive.rowSub_one": "پدې وسیله کې {count} حالت ساتل شوی",
+  "archive.rowSub_other": "پدې وسیله کې {count} حالتونه ساتل شوي",
+  "archive.onlyHere": "یوازې پدې وسیله کې",
+  "archive.settings": "د ارشیف تنظیمات",
+  "archive.offTitle": "ارشیف پدې وسیله کې بند دی",
+  "archive.offText": "نوي حالتونه دلته نه ساتل کېږي. د ساتلو لپاره “زما حالتونه پدې وسیله کې په ارشیف کې وساتئ” چالان کړئ.",
+  "archive.emptyTitle": "ستاسو په ارشیف کې تر اوسه هیڅ نشته",
+  "archive.emptyText": "ستاسو حالتونه له دې وروسته چې ستاسو له حالت څخه لرې شي دلته ساتل کېږي، یوازې پدې وسیله کې.",
+  "archive.count_one": "{count} حالت",
+  "archive.count_other": "{count} حالتونه",
+  "archive.tile": "{what}، {date}",
+  "archive.liveLabel": "{label}، لا هم ستاسو په حالت کې",
+  "archive.viewer": "ارشیف شوی حالت",
+  "archive.shareAgain": "بیا شریک کړئ",
+  "archive.delete": "له ارشیف څخه حذف کړئ",
+  "archive.deleteTitle": "له ارشیف څخه حذف کړئ؟",
+  "archive.deleteBody": "دا له دې وسیلې حذفېږي. که دا لا هم ستاسو په حالت کې وي، تر پای ته رسېدو پورې هلته پاتې کېږي.",
+  "archive.gone": "هغه حالت نور پدې وسیله کې په ارشیف کې نشته.",
+  "archive.setting": "زما حالتونه پدې وسیله کې په ارشیف کې وساتئ",
+  "archive.settingNote": "ستاسو حالتونه یوازې پدې وسیله کې ساتل کېږي، هیڅکله د Parley په سرور کې نه، نو تاسو یې وروسته له دې چې پای ته ورسېږي لیدلی او بیا شریکولی شئ. تر وروستیو {max} پورې. له دې براوزر څخه وتل یې پاکوي.",
+  "archive.clear": "پدې وسیله کې ارشیف پاک کړئ",
+  "archive.clearTitle": "ارشیف پاک کړئ؟",
+  "archive.clearBody_one": "پدې وسیله کې ساتل شوی {count} حالت به حذف شي. ستاسو حالت نه بدلېږي.",
+  "archive.clearBody_other": "پدې وسیله کې ساتل شوي {count} حالتونه به حذف شي. ستاسو حالت نه بدلېږي.",
+  "archive.clearConfirm": "پاک کړئ",
+  "archive.cleared": "ارشیف پاک شو",
 };

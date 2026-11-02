@@ -4,7 +4,7 @@ import type { en } from "../../ns/media";
 export const id: Translation<typeof en> = {
   "attach.photos": "Foto",
   "attach.camera": "Kamera",
-  "attach.audio": "Audio",
+  "attach.audio": "Audio", // en
   "attach.gallery": "Galeri",
   "attach.event": "Acara",
   "sending.photo": "Mengirim foto",
@@ -17,8 +17,9 @@ export const id: Translation<typeof en> = {
   "openPhotoOf": "Buka foto {index} dari {count}",
   "photoUnavailable": "Foto tidak tersedia",
   "playVideo": "Putar video",
-  "videoLength": "Video · {length}",
+  "videoLength": "Video · {length}", // en
   "tapToLoad": "Ketuk untuk memuat",
+  "notContact": "Bukan salah satu kontak Anda",
   "loadPhoto": "Muat foto",
   "loadPhotos_one": "Muat {count} foto",
   "loadPhotos_other": "Muat {count} foto",
@@ -61,11 +62,11 @@ export const id: Translation<typeof en> = {
   "editor.tool.eraser": "Penghapus",
   "editor.tool.lasso": "Laso: pilih dan pindahkan goresan",
   "editor.penSize": "Ukuran pena",
-  "editor.font": "Font",
-  "editor.font.sans": "Sans serif",
-  "editor.font.serif": "Serif",
+  "editor.font": "Font", // en
+  "editor.font.sans": "Sans serif", // en
+  "editor.font.serif": "Serif", // en
   "editor.font.rounded": "Bulat",
-  "editor.font.mono": "Monospace",
+  "editor.font.mono": "Monospace", // en
   "editor.font.impact": "Tebal rapat",
   "editor.font.hand": "Tulisan tangan",
   "editor.penWidth": "Ketebalan pena {n}",
@@ -102,8 +103,8 @@ export const id: Translation<typeof en> = {
   "viewer.closeOnceVideo": "Tutup video sekali lihat",
   "viewer.oncePhoto": "Foto ini hanya bisa dilihat sekali",
   "viewer.onceVideo": "Video ini hanya bisa dilihat sekali",
-  "viewer.sentAt": "{day}, {time}",
-  "viewer.video": "Video",
+  "viewer.sentAt": "{day}, {time}", // en
+  "viewer.video": "Video", // en
   "viewer.saveVideo": "Simpan video",
   "viewer.fullscreen": "Layar penuh",
   "viewer.exitFullscreen": "Keluar dari layar penuh",
@@ -220,23 +221,23 @@ export const id: Translation<typeof en> = {
   "sticker.name.seeNoEvil": "Monyet tutup mata",
   "sticker.name.dog": "Anjing",
   "sticker.name.laughingCat": "Kucing tertawa",
-  "sticker.name.panda": "Panda",
+  "sticker.name.panda": "Panda", // en
   "sticker.name.fox": "Rubah",
   "sticker.name.bear": "Beruang",
   "sticker.name.lion": "Singa",
   "sticker.name.frog": "Katak",
-  "sticker.name.penguin": "Penguin",
+  "sticker.name.penguin": "Pinguin",
   "sticker.name.unicorn": "Unikorn",
   "sticker.name.butterfly": "Kupu-kupu",
   "sticker.name.sloth": "Kungkang",
   "sticker.name.pizza": "Piza",
-  "sticker.name.burger": "Burger",
+  "sticker.name.burger": "Burger", // en
   "sticker.name.doughnut": "Donat",
   "sticker.name.iceCream": "Es krim",
   "sticker.name.bubbleTea": "Boba",
   "sticker.name.mango": "Mangga",
   "sticker.name.watermelon": "Semangka",
-  "sticker.name.popcorn": "Popcorn",
+  "sticker.name.popcorn": "Popcorn", // en
   "photo.profile": "Foto profil",
   "photo.group": "Foto grup",
   "photo.channel": "Foto saluran",
@@ -284,7 +285,7 @@ export const id: Translation<typeof en> = {
   "files.add": "Tambah file",
   "files.empty": "Belum ada file yang disimpan",
   "files.emptyText": "Simpan foto, video, pesan suara, dan dokumen dari chat mana pun dengan “Simpan ke file saya”, atau tambahkan file di sini. Hanya Anda yang dapat melihatnya.",
-  "files.total_one": "{count} file · {size}",
+  "files.total_one": "{count} file · {size}", // en
   "files.total_other": "{count} file · {size}",
   "files.saved": "Disimpan ke file saya",
   "files.uploading": "Mengunggah…",
@@ -328,8 +329,7 @@ export const id: Translation<typeof en> = {
   "scan.filter.color": "Warna",
   "scan.filter.gray": "Skala abu-abu",
   "scan.send": "Kirim",
+  "scan.reading": "Membaca teks…",
+  "scan.skipReading": "Lewati pembacaan teks",
   "viewer.playMotion": "Putar gerakan",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

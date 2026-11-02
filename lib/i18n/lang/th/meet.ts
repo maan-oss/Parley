@@ -127,7 +127,7 @@ export const th: Translation<typeof en> = {
   "reason.nearbyUnder": "ห่างจากคุณน้อยกว่า 1 กม.",
   "reason.language": "พูด {languages}",
   "reason.interest": "ชอบ {interests}",
-  "reason.mutual_one": "{count} friend in common", // en
+  "reason.mutual_one": "มีเพื่อนร่วมกัน {count} คน",
   "reason.mutual_other": "มีเพื่อนร่วมกัน {count} คน",
   "sayHi.title": "ทักทาย {name}",
   "sayHi.text": "เพิ่มข้อความสั้นๆ ได้หากต้องการ {name} จะตอบรับหรือปฏิเสธก็ได้ หากเขาปฏิเสธ จะไม่มีใครได้รับแจ้ง และคุณขอใหม่ได้หลังจาก {days} วัน",
@@ -170,15 +170,15 @@ export const th: Translation<typeof en> = {
   "translate.same": "ข้อความนี้เป็นภาษา{language}อยู่แล้ว",
   "translate.autoTitle": "แปลข้อความใหม่อัตโนมัติ",
   "translate.autoText": "ข้อความจากผู้อื่นในแชทนี้จะแสดงเป็นภาษา{language}เมื่อได้รับ เฉพาะคุณเท่านั้นที่เห็นคำแปล",
-  "translate.labelPhone": "Translated to {language} on this phone", // en
-  "translate.labelDevice": "Translated to {language} on this device", // en
-  "translate.labelServer": "Translated to {language} by Parley’s server", // en
-  "translate.downloading": "Getting {language} ready on this device…", // en
-  "translate.downloadingPercent": "Getting {language} ready on this device… {percent}", // en
-  "translate.downloadingPhone": "Getting {language} ready on this phone…", // en
-  "translate.tapToStart": "Translate to {language} on this device", // en
-  "translate.serverTitle": "Translate with Parley’s server?", // en
-  "translate.serverBody": "The message’s words leave this device for translating, and aren’t kept.", // en
-  "translate.serverBodyPhone": "The message’s words leave your phone for translating, and aren’t kept.", // en
-  "translate.notNow": "Not now", // en
+  "translate.labelPhone": "แปลเป็นภาษา{language}บนโทรศัพท์เครื่องนี้แล้ว",
+  "translate.labelDevice": "แปลเป็นภาษา{language}บนอุปกรณ์นี้แล้ว",
+  "translate.labelServer": "แปลเป็นภาษา{language}โดยเซิร์ฟเวอร์ของ Parley แล้ว",
+  "translate.downloading": "กำลังเตรียมภาษา{language}บนอุปกรณ์นี้…",
+  "translate.downloadingPercent": "กำลังเตรียมภาษา{language}บนอุปกรณ์นี้… {percent}",
+  "translate.downloadingPhone": "กำลังเตรียมภาษา{language}บนโทรศัพท์เครื่องนี้…",
+  "translate.tapToStart": "แปลเป็นภาษา{language}บนอุปกรณ์นี้",
+  "translate.serverTitle": "แปลด้วยเซิร์ฟเวอร์ของ Parley ไหม",
+  "translate.serverBody": "ข้อความจะถูกส่งออกจากอุปกรณ์นี้เพื่อแปล และจะไม่ถูกเก็บไว้",
+  "translate.serverBodyPhone": "ข้อความจะถูกส่งออกจากโทรศัพท์ของคุณเพื่อแปล และจะไม่ถูกเก็บไว้",
+  "translate.notNow": "ไว้ทีหลัง",
 };

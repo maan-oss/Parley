@@ -67,6 +67,8 @@ export const zhCN: Translation<typeof en> = {
   "admin.onlyAdmins": "仅管理员",
   "admin.note": "管理员始终可以执行以上所有操作。更改会在群组中向所有人显示。",
   "admin.tags": "设置成员标签",
+  "admin.viral": "分享被多次转发的消息",
+  "admin.viralText": "连环消息和谣言常以“多次转发”的形式出现。设为“仅管理员”后，其他成员无法将这类消息转发到此群组。",
   "admin.tagsText": "所有成员：每位成员设置自己的标签，管理员可以设置任何人的标签。仅管理员：只有管理员可以设置标签。",
   "tags.yours": "你的成员标签",
   "tags.addHint": "在此群组中显示在你名字旁的简短标签，例如“财务”",
@@ -116,7 +118,7 @@ export const zhCN: Translation<typeof en> = {
   "refused.sent": "邀请链接已发送",
   "refused.sentTo_one": "已向 {count} 位用户发送邀请链接",
   "refused.sentTo_other": "已向 {count} 位用户发送邀请链接",
-  "refused.ok": "OK",
+  "refused.ok": "OK", // en
   "broadcast.recipients_one": "{count} 位收件人",
   "broadcast.recipients_other": "{count} 位收件人",
   "broadcast.separator": "、",
@@ -154,9 +156,9 @@ export const zhCN: Translation<typeof en> = {
   "broadcast.readBy": "已读",
   "broadcast.deliveredTo": "已送达",
   "broadcast.notDelivered": "尚未送达",
-  "broadcast.groupCount": "{title} · {count}",
+  "broadcast.groupCount": "{title} · {count}", // en
   "broadcast.sendingToList": "正在发送给 {recipients}…",
-  "broadcast.at": "{day} · {time}",
+  "broadcast.at": "{day} · {time}", // en
   "broadcast.backToList": "返回列表",
   "broadcast.subtitle": "广播列表 · {recipients}",
   "broadcast.created": "创建于 {when}",
@@ -184,6 +186,4 @@ export const zhCN: Translation<typeof en> = {
   "safety.stay": "留下",
   "safety.quiet": "在你做出选择之前，此群组的消息会保持隐藏，也不会发出提示音。",
   "safety.left": "你已退出群组",
-  "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
 };

@@ -19,6 +19,7 @@ export const az: Translation<typeof en> = {
   "playVideo": "Videonu oynatın",
   "videoLength": "Videoçarx · {length}",
   "tapToLoad": "Yükləmək üçün toxunun",
+  "notContact": "Kontaktlarınızdan biri deyil",
   "loadPhoto": "Şəkli yükləyin",
   "loadPhotos_one": "{count} şəkli yükləyin",
   "loadPhotos_other": "{count} şəkli yükləyin",
@@ -328,8 +329,7 @@ export const az: Translation<typeof en> = {
   "scan.filter.color": "Rəngli",
   "scan.filter.gray": "Boz tonlar",
   "scan.send": "Göndərin",
+  "scan.reading": "Mətn oxunur…",
+  "scan.skipReading": "Mətnin oxunmasını keç",
   "viewer.playMotion": "Hərəkəti oynadın",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

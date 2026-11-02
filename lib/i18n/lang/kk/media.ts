@@ -19,6 +19,7 @@ export const kk: Translation<typeof en> = {
   "playVideo": "Бейнені ойнату",
   "videoLength": "Бейне · {length}",
   "tapToLoad": "Жүктеу үшін түртіңіз",
+  "notContact": "Контактілеріңіздің бірі емес",
   "loadPhoto": "Суретті жүктеу",
   "loadPhotos_one": "{count} суретті жүктеу",
   "loadPhotos_other": "{count} суретті жүктеу",
@@ -328,8 +329,7 @@ export const kk: Translation<typeof en> = {
   "scan.filter.color": "Түсті",
   "scan.filter.gray": "Сұр реңк",
   "scan.send": "Жіберу",
+  "scan.reading": "Мәтін оқылуда…",
+  "scan.skipReading": "Мәтінді оқуды өткізіп жіберу",
   "viewer.playMotion": "Қозғалысты ойнату",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

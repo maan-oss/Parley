@@ -19,6 +19,7 @@ export const ptPT: Translation<typeof en> = {
   "playVideo": "Reproduzir vídeo",
   "videoLength": "Vídeo · {length}",
   "tapToLoad": "Toque para carregar",
+  "notContact": "Não é um dos seus contactos",
   "loadPhoto": "Carregar foto",
   "loadPhotos_one": "Carregar {count} foto",
   "loadPhotos_other": "Carregar {count} fotos",
@@ -330,8 +331,7 @@ export const ptPT: Translation<typeof en> = {
   "scan.filter.color": "Cor",
   "scan.filter.gray": "Tons de cinzento",
   "scan.send": "Enviar",
+  "scan.reading": "A ler o texto…",
+  "scan.skipReading": "Saltar a leitura do texto",
   "viewer.playMotion": "Reproduzir movimento",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

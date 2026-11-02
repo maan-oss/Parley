@@ -85,13 +85,13 @@ export const fa: Translation<typeof en> = {
   "favorites.rowTitle": "علاقه‌مندی",
   "favorites.rowHint": "در علاقه‌مندی‌ها نمایش داده می‌شود",
   "folders.new": "پوشه جدید",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
+  "folders.auto": "افزودن خودکار",
+  "folders.leaveOut": "کنار گذاشتن",
+  "folders.rule.groups": "همه گروه‌ها",
+  "folders.rule.direct": "همه گفتگوهای دونفره",
+  "folders.rule.unread": "همه گفتگوهای خوانده‌نشده",
+  "folders.rule.excludeMuted": "گفتگوهای بی‌صدا",
+  "folders.rule.excludeRead": "گفتگوهایی که خوانده‌اید",
   "folders.edit": "ویرایش پوشه",
   "folders.name": "نام پوشه",
   "folders.chats": "گفتگوهای این پوشه",
@@ -334,11 +334,11 @@ export const fa: Translation<typeof en> = {
   "select.unfavourited_one": "{count} گفتگو از علاقه‌مندی‌ها خارج شد",
   "select.unfavourited_other": "{count} گفتگو از علاقه‌مندی‌ها خارج شد",
   "alert.reacted": "به پیام شما واکنش نشان داد",
-  "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.on": "برچسب‌ها: {names}",
+  "labels.menu": "برچسب زدن به گفتگو",
+  "labels.sheetTitle": "برچسب زدن به گفتگو",
+  "labels.sheetHint": "برچسب‌هایی را که این گفتگو باید داشته باشد علامت بزنید.",
+  "labels.none": "هنوز برچسبی ندارید. یکی بسازید و روی این گفتگو بگذارید.",
+  "labels.new": "برچسب جدید",
+  "labels.saved": "برچسب‌ها ذخیره شد",
 };

@@ -32,10 +32,10 @@ export const ko: Translation<typeof en> = {
   "presence.lastSeenToday": "오늘 {time}에 마지막으로 접속",
   "presence.lastSeenYesterday": "어제 {time}에 마지막으로 접속",
   "presence.lastSeenOn": "{date}에 마지막으로 접속",
-  "size.bytes": "{n} B",
-  "size.kilobytes": "{n} KB",
-  "size.megabytes": "{n} MB",
-  "size.gigabytes": "{n} GB",
+  "size.bytes": "{n} B", // en
+  "size.kilobytes": "{n} KB", // en
+  "size.megabytes": "{n} MB", // en
+  "size.gigabytes": "{n} GB", // en
   "languageName.en": "영어",
   "languageName.hi": "힌디어",
   "languageName.es": "스페인어",
@@ -109,8 +109,8 @@ export const ko: Translation<typeof en> = {
   "languageAll": "모든 언어",
   "languageNone": "\"{query}\"에 맞는 언어가 없어요",
   "languageButton": "언어: {name}",
-  "title.page": "{page} · Parley",
-  "title.unread": "({count}) {title}",
+  "title.page": "{page} · Parley", // en
+  "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "페이지를 찾을 수 없음",
   "notFound.title": "이 페이지가 없어요",
   "notFound.text": "링크가 잘못되었거나 페이지가 옮겨졌을 수 있어요. 채팅은 그대로 있어요.",

@@ -5,7 +5,7 @@ export const de: Translation<typeof en> = {
   "step.chats": "Importieren",
   "chats.title": "Deine Chats importieren?",
   "chats.text": "Importiere Chats aus WhatsApp oder Telegram. Sie sind Ende-zu-Ende-verschlüsselt und erscheinen auf allen deinen Geräten.",
-  "step.name": "Name",
+  "step.name": "Name", // en
   "done.open": "Chats öffnen",
   "name.title": "Wie sollen Personen Sie nennen?",
   "name.text": "Wird in Chats und Anrufen angezeigt.",

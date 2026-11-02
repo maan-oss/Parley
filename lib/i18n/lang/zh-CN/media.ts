@@ -19,6 +19,7 @@ export const zhCN: Translation<typeof en> = {
   "playVideo": "播放视频",
   "videoLength": "视频 · {length}",
   "tapToLoad": "点击加载",
+  "notContact": "不在你的联系人中",
   "loadPhoto": "加载照片",
   "loadPhotos_one": "加载 {count} 张照片",
   "loadPhotos_other": "加载 {count} 张照片",
@@ -328,8 +329,7 @@ export const zhCN: Translation<typeof en> = {
   "scan.filter.color": "彩色",
   "scan.filter.gray": "灰度",
   "scan.send": "发送",
+  "scan.reading": "正在识别文字…",
+  "scan.skipReading": "跳过文字识别",
   "viewer.playMotion": "播放动态照片",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

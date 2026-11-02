@@ -13,6 +13,13 @@ export const zhTW: Translation<typeof en> = {
   "memberAdmin": "{name}，管理員",
   "members_one": "{count} 位成員",
   "members_other": "{count} 位成員",
+  "membersSeeAll_one": "See all {count}", // en
+  "membersSeeAll_other": "See all {count}", // en
+  "membersSeeAllHint": "Search by name or username", // en
+  "membersSearch": "Search members", // en
+  "membersNoMatch": "No member matches “{query}”", // en
+  "membersFound_one": "{count} member found", // en
+  "membersFound_other": "{count} members found", // en
   "subtitle.group_one": "群組 · {count} 位成員",
   "subtitle.group_other": "群組 · {count} 位成員",
   "subtitle.channel_one": "頻道 · {count} 位成員",
@@ -203,6 +210,11 @@ export const zhTW: Translation<typeof en> = {
   "translate.tipOne": "如要翻譯單則訊息，請按住該訊息，然後選擇「翻譯」。",
   "translate.tipOriginal": "在譯文下方點選「顯示原文」，即可查看當初傳送的內容。",
   "translate.tipPrivacy": "翻譯由 Parley 的翻譯服務處理。只有你看得到結果，你自己的訊息會以原樣傳送。",
+  "translate.tipDevice": "只要這台裝置能翻譯，就由它來翻譯，文字不會離開裝置。只有你看得到譯文，你自己傳送的訊息會保持原樣送出。",
+  "translate.server": "使用 Parley 的伺服器",
+  "translate.serverOn": "當這台裝置無法翻譯時，文字會傳送到 Parley 的伺服器，伺服器不會保存任何內容。",
+  "translate.serverOff": "僅由這台裝置翻譯。無法翻譯的訊息會維持原樣。",
+  "translate.serverAsk": "當這台裝置第一次無法翻譯某則訊息時，Parley 會先詢問你。",
   "privacy.name": "聊天隱私權",
   "privacy.onShort": "不允許匯出、轉寄或儲存媒體",
   "privacy.offShort": "停止匯出、轉寄和儲存媒體",
@@ -323,6 +335,19 @@ export const zhTW: Translation<typeof en> = {
   "notify.vibrateLong": "長",
   "notify.vibrateNone": "這台裝置不會為 Parley 震動，但這個選擇仍會套用在你的手機上。",
   "notify.vibrateHint": "Parley 開啟時，此聊天的訊息會以這種方式震動；手機允許的話，通知也會如此。",
+  "mediaDownload.title": "媒體自動下載",
+  "mediaDownload.default": "預設",
+  "mediaDownload.always": "一律",
+  "mediaDownload.never": "永不",
+  "mediaDownload.defaultSub": "依「設定」中各網路的清單處理",
+  "mediaDownload.alwaysSub": "不論使用哪種網路，照片、影片、音訊和文件都會自動載入",
+  "mediaDownload.alwaysGroupSub": "不論使用哪種網路，這裡所有人（不論是否為聯絡人）傳來的內容都會自動載入",
+  "mediaDownload.neverSub": "所有內容都要點選後才會載入",
+  "mediaDownload.rowDefault": "預設：依設定",
+  "mediaDownload.rowAlways": "一律：自動載入",
+  "mediaDownload.rowNever": "永不：點選後載入",
+  "mediaDownload.note": "你自己的媒體一律會顯示。超過 100 MB 的檔案一律要點選後才會載入。",
+  "mediaDownload.waitingNote": "在你接受此聊天之前，不在你聯絡人中的人傳來的媒體，不論你在這裡如何設定，都要點選後才會載入。",
   "notify.summary": "{tone} · 震動：{vibration}",
   "notify.note": "僅適用於此聊天，並套用於你的所有裝置。Parley 關閉時的通知會使用手機本身的聲音，聊天設為「無聲」時則靜靜送達。",
   "common.title_one": "{count} 個共同群組",
@@ -354,74 +379,49 @@ export const zhTW: Translation<typeof en> = {
   "encryption.scan.otherBody": "請 {name} 開啟你們聊天的安全號碼並出示代碼。",
   "encryption.scan.noCamera": "無法使用相機",
   "encryption.scan.noCameraBody": "請允許 Parley 使用相機，或改與 {name} 比對號碼。",
-  "encryption.directory.checking": "Checking Parley’s key directory…", // en
-  "encryption.directory.checked": "Checked in Parley’s key directory · {when}", // en
-  "encryption.directory.unchecked": "Not checked in Parley’s key directory yet", // en
-  "encryption.directory.how": "How this works", // en
-  "encryption.directory.failed": "These keys don’t match Parley’s key directory", // en
-  "encryption.directory.failedBody": "Your app couldn’t confirm that the keys it was given for {name} are the ones Parley lists for everyone. Compare safety numbers in person before you share anything private.", // en
-  "encryption.directory.howTitle": "Key directory", // en
-  "encryption.directory.howHeading": "Everyone sees the same list of keys", // en
-  "encryption.directory.howIntro": "Your app checked that the keys it uses to encrypt to {name} are in Parley’s key directory.", // en
-  "encryption.directory.howFailed": "This time the check failed: the keys your app was given for {name} weren’t in the list everyone sees, or the list wasn’t the one your app saw before.", // en
-  "encryption.directory.howList": "The key directory is a public list of every key Parley hands out. Keys are only ever added to it. Nothing in it can be changed or taken out.", // en
-  "encryption.directory.howSame": "Everyone’s app sees the same list. Each time yours looks, it checks that the list has only grown since the last time.", // en
-  "encryption.directory.howFool": "To slip in a key that isn’t {name}’s, Parley would have to show different lists to different people. Your app checks for that.", // en
-  "encryption.directory.howOwn": "{name}’s app watches the list for their own account and warns them if a key shows up that isn’t one of their devices. Yours does the same for you.", // en
-  "encryption.directory.howFoot": "This happens on its own, in the background. Comparing safety numbers in person is still the surest check.", // en
-  "translate.tipDevice": "This device does the translating when it can, so the words stay on it. Only you see the result, and your own messages go as you wrote them.", // en
-  "translate.server": "Use Parley’s server", // en
-  "translate.serverOn": "When this device can’t, the words go to Parley’s server, which keeps nothing.", // en
-  "translate.serverOff": "Only this device translates. Messages it can’t do stay as they are.", // en
-  "translate.serverAsk": "Parley asks the first time this device can’t translate a message.", // en
-  "business.mark": "Business", // en
-  "business.markLabel": "Business account", // en
-  "business.hours": "Hours", // en
-  "business.openNow": "Open now", // en
-  "business.closedNow": "Closed now", // en
-  "business.awayNow": "Away right now", // en
-  "business.closesAt": "Closes at {time}", // en
-  "business.opensToday": "Opens today at {time}", // en
-  "business.opensTomorrow": "Opens tomorrow at {time}", // en
-  "business.opensOn": "Opens {day} at {time}", // en
-  "business.allDay": "Open 24 hours", // en
-  "business.closedDay": "Closed", // en
+  "encryption.directory.checking": "正在檢查 Parley 的金鑰目錄…",
+  "encryption.directory.checked": "已在 Parley 的金鑰目錄中核對 · {when}",
+  "encryption.directory.unchecked": "尚未在 Parley 的金鑰目錄中核對",
+  "encryption.directory.how": "運作方式",
+  "encryption.directory.failed": "這些金鑰與 Parley 的金鑰目錄不一致",
+  "encryption.directory.failedBody": "你的應用程式無法確認，為{name}提供的金鑰是否就是 Parley 向所有人列出的金鑰。在分享任何私密內容之前，請當面核對安全號碼。",
+  "encryption.directory.howTitle": "金鑰目錄",
+  "encryption.directory.howHeading": "每個人看到的是同一份金鑰清單",
+  "encryption.directory.howIntro": "你的應用程式已確認，用來向{name}加密的金鑰在 Parley 的金鑰目錄中。",
+  "encryption.directory.howFailed": "這次核對失敗了：你的應用程式拿到的{name}的金鑰，不在大家看到的清單中，或者該清單與你的應用程式先前看到的不一致。",
+  "encryption.directory.howList": "金鑰目錄是 Parley 發出的所有金鑰的公開清單。金鑰只會被加入，清單中的內容無法被修改或移除。",
+  "encryption.directory.howSame": "每個人的應用程式看到的是同一份清單。你的應用程式每次查看時，都會檢查清單自上次以來只增不減。",
+  "encryption.directory.howFool": "要混入一把不屬於{name}的金鑰，Parley 就必須向不同的人展示不同的清單。你的應用程式會檢查是否有這種情況。",
+  "encryption.directory.howOwn": "{name}的應用程式會監看與其帳號有關的清單，一旦出現不屬於其裝置的金鑰，就會警告對方。你的應用程式也會為你這麼做。",
+  "encryption.directory.howFoot": "這一切都在背景自動進行。當面核對安全號碼仍是最可靠的驗證方式。",
+  "business.mark": "商家",
+  "business.markLabel": "商家帳號",
+  "business.hours": "營業時間",
+  "business.openNow": "營業中",
+  "business.closedNow": "已打烊",
+  "business.awayNow": "目前不在",
+  "business.closesAt": "營業至 {time}",
+  "business.opensToday": "今天 {time} 開始營業",
+  "business.opensTomorrow": "明天 {time} 開始營業",
+  "business.opensOn": "{day} {time} 開始營業",
+  "business.allDay": "24 小時營業",
+  "business.closedDay": "休息",
   "business.dayHours": "{open} – {close}", // en
-  "business.theirTime": "Times are {city} time", // en
-  "business.address": "Address", // en
-  "business.website": "Website", // en
-  "business.email": "Email", // en
-  "business.catalogue": "Catalogue", // en
-  "business.catalogueCount_one": "{count} item", // en
-  "business.catalogueCount_other": "{count} items", // en
-  "business.catalogueEmpty": "Nothing in the catalogue yet.", // en
-  "business.catalogueFailed": "The catalogue didn’t load.", // en
-  "business.publicNote": "A business profile is public. Your chats with a business are end-to-end encrypted, like every chat on Parley.", // en
-  "business.item.ask": "Ask about this", // en
-  "business.item.openLink": "Open link", // en
-  "business.item.noPrice": "Ask for price", // en
-  "business.item.photo": "Photo {n} of {count}", // en
-  "business.item.open": "Open {name}", // en
-  "business.labels": "Labels", // en
-  "business.labelsNone": "None", // en
-  "mediaDownload.title": "Media auto-download", // en
-  "mediaDownload.default": "Default", // en
-  "mediaDownload.always": "Always", // en
-  "mediaDownload.never": "Never", // en
-  "mediaDownload.defaultSub": "As your lists in Settings say for each network", // en
-  "mediaDownload.alwaysSub": "Photos, videos, audio and documents load by themselves on any network", // en
-  "mediaDownload.alwaysGroupSub": "Everything loads by itself on any network, from everyone here, contacts or not", // en
-  "mediaDownload.neverSub": "Everything waits until you tap it", // en
-  "mediaDownload.rowDefault": "Default: as Settings says", // en
-  "mediaDownload.rowAlways": "Always: loads by itself", // en
-  "mediaDownload.rowNever": "Never: waits for a tap", // en
-  "mediaDownload.note": "Your own media always shows. A file over 100 MB always waits for a tap.", // en
-  "mediaDownload.waitingNote": "Until you accept this chat, media from people who aren’t your contacts waits for a tap, whatever you pick here.", // en
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "business.theirTime": "時間為{city}時間",
+  "business.address": "地址",
+  "business.website": "網站",
+  "business.email": "電子郵件",
+  "business.catalogue": "商品目錄",
+  "business.catalogueCount_one": "{count} 件商品",
+  "business.catalogueCount_other": "{count} 件商品",
+  "business.catalogueEmpty": "商品目錄裡還沒有內容。",
+  "business.catalogueFailed": "商品目錄未能載入。",
+  "business.publicNote": "商家檔案是公開的。與商家的聊天和 Parley 上的所有聊天一樣，採用端對端加密。",
+  "business.item.ask": "詢問這項商品",
+  "business.item.openLink": "開啟連結",
+  "business.item.noPrice": "詢問價格",
+  "business.item.photo": "第 {n} 張照片，共 {count} 張",
+  "business.item.open": "開啟{name}",
+  "business.labels": "標籤",
+  "business.labelsNone": "無",
 };

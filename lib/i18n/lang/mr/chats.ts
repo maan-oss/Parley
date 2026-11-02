@@ -85,6 +85,13 @@ export const mr: Translation<typeof en> = {
   "favorites.rowTitle": "आवडते",
   "favorites.rowHint": "आवडत्यांमध्ये दिसते",
   "folders.new": "नवीन फोल्डर",
+  "folders.auto": "आपोआप जोडा",
+  "folders.leaveOut": "वगळा",
+  "folders.rule.groups": "सर्व ग्रुप",
+  "folders.rule.direct": "सर्व वैयक्तिक चॅट",
+  "folders.rule.unread": "सर्व न वाचलेल्या चॅट",
+  "folders.rule.excludeMuted": "म्यूट केलेल्या चॅट",
+  "folders.rule.excludeRead": "तुम्ही वाचलेल्या चॅट",
   "folders.edit": "फोल्डर बदला",
   "folders.name": "फोल्डरचे नाव",
   "folders.chats": "या फोल्डरमधील चॅट",
@@ -133,11 +140,11 @@ export const mr: Translation<typeof en> = {
   "desktop.title": "डेस्कटॉपसाठी Parley",
   "desktop.hint": "सुरू करण्यासाठी एक चॅट निवडा. सर्व चॅट आणि संदेशांमध्ये शोधण्यासाठी {keys} दाबा.",
   "desktop.signedIn": "{name} म्हणून साइन इन आहात",
-  "keys.ctrl": "Ctrl",
-  "keys.alt": "Alt",
-  "keys.shift": "Shift",
-  "keys.enter": "Enter",
-  "keys.esc": "Esc",
+  "keys.ctrl": "Ctrl", // en
+  "keys.alt": "Alt", // en
+  "keys.shift": "Shift", // en
+  "keys.enter": "Enter", // en
+  "keys.esc": "Esc", // en
   "keys.space": "स्पेस",
   "new.search": "नाव, यूजरनेम किंवा फोन नंबर",
   "new.broadcastHint": "एक मेसेज अनेक लोकांना पाठवा",
@@ -169,7 +176,7 @@ export const mr: Translation<typeof en> = {
   "nav.calls": "कॉल",
   "nav.settings": "सेटिंग्ज",
   "nav.updatesNew": "{label}, नवीन अपडेट आहेत",
-  "nav.badgeMax": "{count}+",
+  "nav.badgeMax": "{count}+", // en
   "nav.profile": "तुमची प्रोफाइल",
   "nav.search": "शोधा (Ctrl K)",
   "nav.themeLight": "थीम: लाइट",
@@ -188,7 +195,7 @@ export const mr: Translation<typeof en> = {
   "palette.fromYou": "तुम्ही: {text}",
   "palette.contact": "संपर्क",
   "palette.group": "ग्रुप",
-  "palette.messageIn": "{chat} · {sender}",
+  "palette.messageIn": "{chat} · {sender}", // en
   "palette.noMatch": "“{query}” शी काहीही जुळत नाही.",
   "palette.move": "हलवा",
   "palette.open": "उघडा",
@@ -196,7 +203,7 @@ export const mr: Translation<typeof en> = {
   "alert.locked": "लॉक केलेल्या चॅटमध्ये नवीन संदेश",
   "alert.newMessage": "नवीन संदेश",
   "alert.mentioned": "{name} ने {chat} मध्ये तुमचा उल्लेख केला",
-  "alert.fromSender": "{name}: {text}",
+  "alert.fromSender": "{name}: {text}", // en
   "refreshed": "सर्व अद्ययावत आहे",
   "search.archived": "आर्काइव्ह केलेल्या चॅटमध्ये शोधा",
   "search.messages": "संदेश",
@@ -276,12 +283,12 @@ export const mr: Translation<typeof en> = {
   "reminder.setAt": "मला {when} आठवण करून द्या",
   "reminder.setFor": "{when} साठी रिमाइंडर सेट केला",
   "reminder.tomorrowAt": "उद्या, {time}",
-  "reminder.dayAt": "{day}, {time}",
+  "reminder.dayAt": "{day}, {time}", // en
   "reminder.remove": "रिमाइंडर काढा",
   "reminder.removed": "रिमाइंडर काढला",
   "reminder.badTime": "आतापासून एका मिनिटापासून एका वर्षापर्यंतची वेळ निवडा.",
   "reminder.note": "हा रिमाइंडर फक्त तुम्हाला दिसतो. तो कशाबद्दल आहे हे तुमच्या डिव्हाइसवर सीलबंद असते: Parley चा सर्व्हर फक्त तुम्हाला कधी आठवण करून द्यायची हे ठेवतो.",
-  "reminder.body": "{name}: {text}",
+  "reminder.body": "{name}: {text}", // en
   "reminder.bodyIn": "{chat} मध्ये {name}: {text}",
   "reminder.from": "{name} कडून एक संदेश",
   "reminder.fromIn": "{chat} मध्ये {name} कडून एक संदेश",
@@ -327,18 +334,11 @@ export const mr: Translation<typeof en> = {
   "select.unfavourited_one": "{count} चॅट आवडत्यांमधून काढली",
   "select.unfavourited_other": "{count} चॅट आवडत्यांमधून काढल्या",
   "alert.reacted": "तुमच्या संदेशावर प्रतिक्रिया दिली",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
-  "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.on": "लेबल: {names}",
+  "labels.menu": "चॅटला लेबल लावा",
+  "labels.sheetTitle": "चॅटला लेबल लावा",
+  "labels.sheetHint": "या चॅटला कोणते लेबल असावेत ते निवडा.",
+  "labels.none": "तुमच्याकडे अजून कोणतेही लेबल नाही. एक तयार करा, मग ते या चॅटला लावा.",
+  "labels.new": "नवीन लेबल",
+  "labels.saved": "लेबल सेव्ह झाले",
 };

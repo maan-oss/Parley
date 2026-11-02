@@ -46,10 +46,10 @@ export const ptPT: Translation<typeof en> = {
   "voiceChat.ended": "Conversa de voz terminada",
   "voiceChat.joined_one": "{count} pessoa entrou",
   "voiceChat.joined_other": "{count} pessoas entraram",
+  "voiceChat.raiseHand": "Levantar a mão",
+  "voiceChat.lowerHand": "Baixar a mão",
+  "voiceChat.handUp": "Mão levantada",
+  "voiceChat.react": "Reagir",
+  "voiceChat.reactWith": "Reagir com {emoji}",
   "voiceChat.noMic": "O Parley precisa do seu microfone para entrar na conversa de voz.",
-  "voiceChat.raiseHand": "Raise hand", // en
-  "voiceChat.lowerHand": "Lower hand", // en
-  "voiceChat.handUp": "Hand raised", // en
-  "voiceChat.react": "React", // en
-  "voiceChat.reactWith": "React with {emoji}", // en
 };

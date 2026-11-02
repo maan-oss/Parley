@@ -130,7 +130,7 @@ export const ar: Translation<typeof en> = {
   "reason.nearbyUnder": "على بُعد أقل من 1 كم منك",
   "reason.language": "يتحدث {languages}",
   "reason.interest": "يحب {interests}",
-  "reason.mutual_one": "{count} friend in common", // en
+  "reason.mutual_one": "{count} صديق مشترك",
   "reason.mutual_other": "{count} صديق مشترك",
   "reason.mutual_two": "صديقان مشتركان",
   "reason.mutual_few": "{count} أصدقاء مشتركين",
@@ -176,15 +176,15 @@ export const ar: Translation<typeof en> = {
   "translate.same": "هذه الرسالة مكتوبة بالفعل بـ{language}.",
   "translate.autoTitle": "ترجمة الرسائل الجديدة",
   "translate.autoText": "تظهر رسائل الآخرين في هذه الدردشة بـ{language} فور وصولها. لا يرى الترجمة غيرك.",
-  "translate.labelPhone": "Translated to {language} on this phone", // en
-  "translate.labelDevice": "Translated to {language} on this device", // en
-  "translate.labelServer": "Translated to {language} by Parley’s server", // en
-  "translate.downloading": "Getting {language} ready on this device…", // en
-  "translate.downloadingPercent": "Getting {language} ready on this device… {percent}", // en
-  "translate.downloadingPhone": "Getting {language} ready on this phone…", // en
-  "translate.tapToStart": "Translate to {language} on this device", // en
-  "translate.serverTitle": "Translate with Parley’s server?", // en
-  "translate.serverBody": "The message’s words leave this device for translating, and aren’t kept.", // en
-  "translate.serverBodyPhone": "The message’s words leave your phone for translating, and aren’t kept.", // en
-  "translate.notNow": "Not now", // en
+  "translate.labelPhone": "مترجمة إلى {language} على هذا الهاتف",
+  "translate.labelDevice": "مترجمة إلى {language} على هذا الجهاز",
+  "translate.labelServer": "مترجمة إلى {language} بواسطة خادم Parley",
+  "translate.downloading": "جارٍ تجهيز {language} على هذا الجهاز…",
+  "translate.downloadingPercent": "جارٍ تجهيز {language} على هذا الجهاز… {percent}",
+  "translate.downloadingPhone": "جارٍ تجهيز {language} على هذا الهاتف…",
+  "translate.tapToStart": "الترجمة إلى {language} على هذا الجهاز",
+  "translate.serverTitle": "الترجمة عبر خادم Parley؟",
+  "translate.serverBody": "تغادر كلمات الرسالة هذا الجهاز لترجمتها، ولا يُحتفظ بها.",
+  "translate.serverBodyPhone": "تغادر كلمات الرسالة هاتفك لترجمتها، ولا يُحتفظ بها.",
+  "translate.notNow": "ليس الآن",
 };

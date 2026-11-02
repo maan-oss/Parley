@@ -21,6 +21,13 @@ export const sl: Translation<typeof en> = {
   "members_other": "{count} članov",
   "members_two": "{count} člana",
   "members_few": "{count} člani",
+  "membersSeeAll_one": "See all {count}", // en
+  "membersSeeAll_other": "See all {count}", // en
+  "membersSeeAllHint": "Search by name or username", // en
+  "membersSearch": "Search members", // en
+  "membersNoMatch": "No member matches “{query}”", // en
+  "membersFound_one": "{count} member found", // en
+  "membersFound_other": "{count} members found", // en
   "subtitle.group_one": "Skupina · {count} član",
   "subtitle.group_other": "Skupina · {count} članov",
   "subtitle.group_two": "Skupina · {count} člana",
@@ -219,6 +226,11 @@ export const sl: Translation<typeof en> = {
   "translate.tipOne": "Za prevod enega sporočila ga pridržite in nato izberite Prevedi.",
   "translate.tipOriginal": "Pod prevodom se dotaknite Pokaži izvirnik, da vidite besede tako, kot so bile poslane.",
   "translate.tipPrivacy": "Prevajanje izvaja prevajalska storitev Parleyja. Rezultat vidite samo vi, vaša sporočila pa gredo tako, kot ste jih napisali.",
+  "translate.tipDevice": "Ta naprava prevaja, kadar le more, zato besede ostanejo na njej. Rezultat vidite samo vi, vaša lastna sporočila pa gredo tako, kot ste jih napisali.",
+  "translate.server": "Uporabi strežnik Parleyja",
+  "translate.serverOn": "Kadar naprava tega ne zmore, besede gredo na strežnik Parleyja, ki ničesar ne hrani.",
+  "translate.serverOff": "Prevaja samo ta naprava. Sporočila, ki jih ne zmore prevesti, ostanejo nespremenjena.",
+  "translate.serverAsk": "Parley vas vpraša, ko ta naprava prvič ne more prevesti sporočila.",
   "privacy.name": "Zasebnost klepeta",
   "privacy.onShort": "Brez izvoza, posredovanja ali shranjevanja predstavnosti",
   "privacy.offShort": "Ustavitev izvoza, posredovanja in shranjevanja predstavnosti",
@@ -343,6 +355,19 @@ export const sl: Translation<typeof en> = {
   "notify.vibrateLong": "Dolgo",
   "notify.vibrateNone": "Ta naprava za Parley ne vibrira. Izbira še vedno velja na vašem telefonu.",
   "notify.vibrateHint": "Sporočilo v tem klepetu tako vibrira, ko je Parley odprt, enako pa velja tudi za obvestila, če telefon to dovoljuje.",
+  "mediaDownload.title": "Samodejni prenos medijev",
+  "mediaDownload.default": "Privzeto",
+  "mediaDownload.always": "Vedno",
+  "mediaDownload.never": "Nikoli",
+  "mediaDownload.defaultSub": "Kot pravijo vaši seznami v Nastavitvah za posamezno omrežje",
+  "mediaDownload.alwaysSub": "Fotografije, videoposnetki, zvok in dokumenti se naložijo sami v vsakem omrežju",
+  "mediaDownload.alwaysGroupSub": "Vse se naloži samo v vsakem omrežju, od vseh tukaj, ne glede na to, ali so v vaših stikih",
+  "mediaDownload.neverSub": "Vse počaka, dokler se ne dotaknete",
+  "mediaDownload.rowDefault": "Privzeto: kot pravijo Nastavitve",
+  "mediaDownload.rowAlways": "Vedno: naloži se samo",
+  "mediaDownload.rowNever": "Nikoli: počaka na dotik",
+  "mediaDownload.note": "Vaši lastni mediji se vedno prikažejo. Datoteka, večja od 100 MB, vedno počaka na dotik.",
+  "mediaDownload.waitingNote": "Dokler tega klepeta ne sprejmete, mediji oseb, ki niso v vaših stikih, počakajo na dotik, ne glede na to, kaj izberete tukaj.",
   "notify.summary": "{tone} · vibriranje: {vibration}",
   "notify.note": "Samo za ta klepet, v vseh vaših napravah. Obvestila, ko je Parley zaprt, uporabljajo zvok samega telefona in prispejo tiho, ko je klepet nastavljen na Tiho.",
   "common.title_one": "{count} skupna skupina",
@@ -380,74 +405,51 @@ export const sl: Translation<typeof en> = {
   "encryption.scan.otherBody": "Prosite osebo {name}, naj odpre varnostno številko vajinega klepeta in pokaže kodo.",
   "encryption.scan.noCamera": "Kamera ni na voljo",
   "encryption.scan.noCameraBody": "Parleyju dovolite uporabo kamere ali pa številke primerjajte z osebo {name}.",
-  "encryption.directory.checking": "Checking Parley’s key directory…", // en
-  "encryption.directory.checked": "Checked in Parley’s key directory · {when}", // en
-  "encryption.directory.unchecked": "Not checked in Parley’s key directory yet", // en
-  "encryption.directory.how": "How this works", // en
-  "encryption.directory.failed": "These keys don’t match Parley’s key directory", // en
-  "encryption.directory.failedBody": "Your app couldn’t confirm that the keys it was given for {name} are the ones Parley lists for everyone. Compare safety numbers in person before you share anything private.", // en
-  "encryption.directory.howTitle": "Key directory", // en
-  "encryption.directory.howHeading": "Everyone sees the same list of keys", // en
-  "encryption.directory.howIntro": "Your app checked that the keys it uses to encrypt to {name} are in Parley’s key directory.", // en
-  "encryption.directory.howFailed": "This time the check failed: the keys your app was given for {name} weren’t in the list everyone sees, or the list wasn’t the one your app saw before.", // en
-  "encryption.directory.howList": "The key directory is a public list of every key Parley hands out. Keys are only ever added to it. Nothing in it can be changed or taken out.", // en
-  "encryption.directory.howSame": "Everyone’s app sees the same list. Each time yours looks, it checks that the list has only grown since the last time.", // en
-  "encryption.directory.howFool": "To slip in a key that isn’t {name}’s, Parley would have to show different lists to different people. Your app checks for that.", // en
-  "encryption.directory.howOwn": "{name}’s app watches the list for their own account and warns them if a key shows up that isn’t one of their devices. Yours does the same for you.", // en
-  "encryption.directory.howFoot": "This happens on its own, in the background. Comparing safety numbers in person is still the surest check.", // en
-  "translate.tipDevice": "This device does the translating when it can, so the words stay on it. Only you see the result, and your own messages go as you wrote them.", // en
-  "translate.server": "Use Parley’s server", // en
-  "translate.serverOn": "When this device can’t, the words go to Parley’s server, which keeps nothing.", // en
-  "translate.serverOff": "Only this device translates. Messages it can’t do stay as they are.", // en
-  "translate.serverAsk": "Parley asks the first time this device can’t translate a message.", // en
-  "business.mark": "Business", // en
-  "business.markLabel": "Business account", // en
-  "business.hours": "Hours", // en
-  "business.openNow": "Open now", // en
-  "business.closedNow": "Closed now", // en
-  "business.awayNow": "Away right now", // en
-  "business.closesAt": "Closes at {time}", // en
-  "business.opensToday": "Opens today at {time}", // en
-  "business.opensTomorrow": "Opens tomorrow at {time}", // en
-  "business.opensOn": "Opens {day} at {time}", // en
-  "business.allDay": "Open 24 hours", // en
-  "business.closedDay": "Closed", // en
+  "encryption.directory.checking": "Preverjam imenik ključev Parleyja…",
+  "encryption.directory.checked": "Preverjeno v imeniku ključev Parleyja · {when}",
+  "encryption.directory.unchecked": "V imeniku ključev Parleyja še ni preverjeno",
+  "encryption.directory.how": "Kako to deluje",
+  "encryption.directory.failed": "Ti ključi se ne ujemajo z imenikom ključev Parleyja",
+  "encryption.directory.failedBody": "Vaša aplikacija ni mogla potrditi, da so ključi, ki jih je prejela za uporabnika {name}, tisti, ki jih Parley navaja za vse. Preden delite kaj zasebnega, osebno primerjajte varnostne številke.",
+  "encryption.directory.howTitle": "Imenik ključev",
+  "encryption.directory.howHeading": "Vsi vidijo isti seznam ključev",
+  "encryption.directory.howIntro": "Vaša aplikacija je preverila, da so ključi, s katerimi šifrira sporočila za uporabnika {name}, v imeniku ključev Parleyja.",
+  "encryption.directory.howFailed": "Tokrat preverjanje ni uspelo: ključev, ki jih je vaša aplikacija prejela za uporabnika {name}, ni bilo na seznamu, ki ga vidijo vsi, ali pa seznam ni bil tisti, ki ga je vaša aplikacija videla prej.",
+  "encryption.directory.howList": "Imenik ključev je javen seznam vseh ključev, ki jih izda Parley. Ključe je mogoče samo dodajati. Ničesar v njem ni mogoče spremeniti ali odstraniti.",
+  "encryption.directory.howSame": "Aplikacija vsakogar vidi isti seznam. Vaša ob vsakem pogledu preveri, da je seznam od zadnjič samo zrasel.",
+  "encryption.directory.howFool": "Da bi podtaknili ključ, ki ne pripada uporabniku {name}, bi bilo treba različnim ljudem kazati različne sezname. Vaša aplikacija to preverja.",
+  "encryption.directory.howOwn": "Aplikacija uporabnika {name} spremlja seznam za njegov lastni račun in ga opozori, če se pojavi ključ, ki ne pripada nobeni od njegovih naprav. Vaša naredi isto za vas.",
+  "encryption.directory.howFoot": "To se zgodi samo od sebe, v ozadju. Osebna primerjava varnostnih številk je še vedno najzanesljivejše preverjanje.",
+  "business.mark": "Podjetje",
+  "business.markLabel": "Poslovni račun",
+  "business.hours": "Delovni čas",
+  "business.openNow": "Zdaj odprto",
+  "business.closedNow": "Zdaj zaprto",
+  "business.awayNow": "Trenutno odsotni",
+  "business.closesAt": "Zapre se ob {time}",
+  "business.opensToday": "Danes odpre ob {time}",
+  "business.opensTomorrow": "Jutri odpre ob {time}",
+  "business.opensOn": "Odpre {day} ob {time}",
+  "business.allDay": "Odprto 24 ur",
+  "business.closedDay": "Zaprto",
   "business.dayHours": "{open} – {close}", // en
-  "business.theirTime": "Times are {city} time", // en
-  "business.address": "Address", // en
-  "business.website": "Website", // en
-  "business.email": "Email", // en
-  "business.catalogue": "Catalogue", // en
-  "business.catalogueCount_one": "{count} item", // en
-  "business.catalogueCount_other": "{count} items", // en
-  "business.catalogueEmpty": "Nothing in the catalogue yet.", // en
-  "business.catalogueFailed": "The catalogue didn’t load.", // en
-  "business.publicNote": "A business profile is public. Your chats with a business are end-to-end encrypted, like every chat on Parley.", // en
-  "business.item.ask": "Ask about this", // en
-  "business.item.openLink": "Open link", // en
-  "business.item.noPrice": "Ask for price", // en
-  "business.item.photo": "Photo {n} of {count}", // en
-  "business.item.open": "Open {name}", // en
-  "business.labels": "Labels", // en
-  "business.labelsNone": "None", // en
-  "mediaDownload.title": "Media auto-download", // en
-  "mediaDownload.default": "Default", // en
-  "mediaDownload.always": "Always", // en
-  "mediaDownload.never": "Never", // en
-  "mediaDownload.defaultSub": "As your lists in Settings say for each network", // en
-  "mediaDownload.alwaysSub": "Photos, videos, audio and documents load by themselves on any network", // en
-  "mediaDownload.alwaysGroupSub": "Everything loads by itself on any network, from everyone here, contacts or not", // en
-  "mediaDownload.neverSub": "Everything waits until you tap it", // en
-  "mediaDownload.rowDefault": "Default: as Settings says", // en
-  "mediaDownload.rowAlways": "Always: loads by itself", // en
-  "mediaDownload.rowNever": "Never: waits for a tap", // en
-  "mediaDownload.note": "Your own media always shows. A file over 100 MB always waits for a tap.", // en
-  "mediaDownload.waitingNote": "Until you accept this chat, media from people who aren’t your contacts waits for a tap, whatever you pick here.", // en
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "business.theirTime": "Časi so po lokalnem času: {city}",
+  "business.address": "Naslov",
+  "business.website": "Spletna stran",
+  "business.email": "E-pošta",
+  "business.catalogue": "Katalog",
+  "business.catalogueCount_one": "{count} izdelek",
+  "business.catalogueCount_other": "{count} izdelkov",
+  "business.catalogueCount_two": "{count} izdelka",
+  "business.catalogueCount_few": "{count} izdelki",
+  "business.catalogueEmpty": "V katalogu še ni ničesar.",
+  "business.catalogueFailed": "Katalog se ni naložil.",
+  "business.publicNote": "Poslovni profil je javen. Vaši klepeti s podjetjem so šifrirani od konca do konca, tako kot vsak klepet v Parleyju.",
+  "business.item.ask": "Vprašaj o tem",
+  "business.item.openLink": "Odpri povezavo",
+  "business.item.noPrice": "Vprašajte za ceno",
+  "business.item.photo": "Fotografija {n} od {count}",
+  "business.item.open": "Odpri: {name}",
+  "business.labels": "Oznake",
+  "business.labelsNone": "Brez",
 };

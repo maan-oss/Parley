@@ -127,7 +127,7 @@ export const fil: Translation<typeof en> = {
   "reason.nearbyUnder": "Wala pang 1 km mula sa iyo",
   "reason.language": "Nagsasalita ng {languages}",
   "reason.interest": "Mahilig sa {interests}",
-  "reason.mutual_one": "{count} friend in common", // en
+  "reason.mutual_one": "{count} kaibigang pareho",
   "reason.mutual_other": "{count} kaibigang pareho",
   "sayHi.title": "Bumati kay {name}",
   "sayHi.text": "Magdagdag ng maikling note kung gusto mo. Maaaring tanggapin o tanggihan ni {name}. Kapag tumanggi sila, walang ibang makakaalam, at maaari kang magtanong muli pagkalipas ng {days} na araw.",
@@ -170,15 +170,15 @@ export const fil: Translation<typeof en> = {
   "translate.same": "Nasa {language} na ang mensaheng ito.",
   "translate.autoTitle": "Isalin ang mga bagong mensahe",
   "translate.autoText": "Lalabas sa {language} ang mga mensahe ng iba sa chat na ito pagdating nila. Ikaw lang ang makakakita ng salin.",
-  "translate.labelPhone": "Translated to {language} on this phone", // en
-  "translate.labelDevice": "Translated to {language} on this device", // en
-  "translate.labelServer": "Translated to {language} by Parley’s server", // en
-  "translate.downloading": "Getting {language} ready on this device…", // en
-  "translate.downloadingPercent": "Getting {language} ready on this device… {percent}", // en
-  "translate.downloadingPhone": "Getting {language} ready on this phone…", // en
-  "translate.tapToStart": "Translate to {language} on this device", // en
-  "translate.serverTitle": "Translate with Parley’s server?", // en
-  "translate.serverBody": "The message’s words leave this device for translating, and aren’t kept.", // en
-  "translate.serverBodyPhone": "The message’s words leave your phone for translating, and aren’t kept.", // en
-  "translate.notNow": "Not now", // en
+  "translate.labelPhone": "Isinalin sa {language} sa teleponong ito",
+  "translate.labelDevice": "Isinalin sa {language} sa device na ito",
+  "translate.labelServer": "Isinalin sa {language} ng server ng Parley",
+  "translate.downloading": "Inihahanda ang {language} sa device na ito…",
+  "translate.downloadingPercent": "Inihahanda ang {language} sa device na ito… {percent}",
+  "translate.downloadingPhone": "Inihahanda ang {language} sa teleponong ito…",
+  "translate.tapToStart": "Isalin sa {language} sa device na ito",
+  "translate.serverTitle": "Isalin gamit ang server ng Parley?",
+  "translate.serverBody": "Lumalabas sa device na ito ang mga salita ng mensahe para maisalin, at hindi ito itinatago.",
+  "translate.serverBodyPhone": "Lumalabas sa telepono mo ang mga salita ng mensahe para maisalin, at hindi ito itinatago.",
+  "translate.notNow": "Hindi muna",
 };

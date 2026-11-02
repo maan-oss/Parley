@@ -57,52 +57,68 @@ export const be: Translation<typeof en> = {
   "rule.tagsAdmins": "{who} змяніў(-ла) налады гэтай групы: задаваць меткі ўдзельнікаў могуць толькі адміністратары",
   "rule.tagsAdminsYou": "Вы змянілі налады гэтай групы: задаваць меткі ўдзельнікаў могуць толькі адміністратары",
   "rule.tagsAll": "{who} змяніў(-ла) налады гэтай групы: кожны ўдзельнік можа задаць сабе ўласную метку",
-  "rule.viralAdmins": "{who} changed this group's settings to allow only admins to share messages forwarded many times", // en
-  "rule.viralAdminsYou": "You changed this group's settings to allow only admins to share messages forwarded many times", // en
-  "rule.viralAll": "{who} changed this group's settings to allow all members to share messages forwarded many times", // en
-  "rule.viralAllYou": "You changed this group's settings to allow all members to share messages forwarded many times", // en
+  "rule.viralAdmins": "{who} змяніў(-ла) налады гэтай групы: перасылаць паведамленні, якія ўжо шмат разоў перасылаліся, могуць толькі адміністратары",
+  "rule.viralAdminsYou": "Вы змянілі налады гэтай групы: перасылаць паведамленні, якія ўжо шмат разоў перасылаліся, могуць толькі адміністратары",
+  "rule.viralAll": "{who} змяніў(-ла) налады гэтай групы: перасылаць паведамленні, якія ўжо шмат разоў перасылаліся, могуць усе ўдзельнікі",
+  "rule.viralAllYou": "Вы змянілі налады гэтай групы: перасылаць паведамленні, якія ўжо шмат разоў перасылаліся, могуць усе ўдзельнікі",
   "rule.tagsAllYou": "Вы змянілі налады гэтай групы: кожны ўдзельнік можа задаць сабе ўласную метку",
   "historyShared": "{who} падзяліўся(-лася) апошнімі паведамленнямі: {names}",
   "historySharedYou": "Вы падзяліліся апошнімі паведамленнямі: {names}",
   "historySharedWithYou": "{who} падзяліўся(-лася) з вамі апошнімі паведамленнямі",
-  "family.started": "You now supervise {teen}’s account. Alerts about it come here. You can’t see their messages.", // en
-  "family.startedTeen": "{parent} now supervises your account. They can’t read your messages or see who you talk to. Settings → Family shows exactly what they can see.", // en
-  "family.changed": "You changed {teen}’s family settings", // en
-  "family.changedTeen": "{parent} changed your family settings. Settings → Family shows them.", // en
-  "family.inGroup_one": "{teen} is now in a group of {count} person", // en
-  "family.inGroup_other": "{teen} is now in a group of {count} people", // en
-  "family.inGroupTeen_one": "{parent} was told you’re now in a group of {count} person", // en
-  "family.inGroupTeen_other": "{parent} was told you’re now in a group of {count} people", // en
-  "family.leftGroup_one": "{teen} left a group of {count} person", // en
-  "family.leftGroup_other": "{teen} left a group of {count} people", // en
-  "family.leftGroupTeen_one": "{parent} was told you left a group of {count} person", // en
-  "family.leftGroupTeen_other": "{parent} was told you left a group of {count} people", // en
-  "family.removedGroup_one": "{teen} was removed from a group of {count} person", // en
-  "family.removedGroup_other": "{teen} was removed from a group of {count} people", // en
-  "family.removedGroupTeen_one": "{parent} was told you were removed from a group of {count} person", // en
-  "family.removedGroupTeen_other": "{parent} was told you were removed from a group of {count} people", // en
-  "family.groupSize": "A group {teen} is in has reached {size} people", // en
-  "family.groupSizeTeen": "{parent} was told a group you’re in has reached {size} people", // en
-  "family.request": "{teen} got a message request", // en
-  "family.requestTeen": "{parent} was told you got a message request", // en
-  "family.askMessage": "Someone new wants to message {teen}. Open Settings → Family to say yes or no.", // en
-  "family.askMessageTeen": "Someone new wants to message you. {parent} was asked to say yes or no first.", // en
-  "family.askGroup_one": "Someone wants to add {teen} to a group of {count} person. Open Settings → Family to say yes or no.", // en
-  "family.askGroup_other": "Someone wants to add {teen} to a group of {count} people. Open Settings → Family to say yes or no.", // en
-  "family.askGroupTeen_one": "Someone wants to add you to a group of {count} person. {parent} was asked to say yes or no first.", // en
-  "family.askGroupTeen_other": "Someone wants to add you to a group of {count} people. {parent} was asked to say yes or no first.", // en
-  "family.allowedMessage": "You said yes to a message request for {teen}. It’s theirs to accept or not.", // en
-  "family.allowedMessageTeen": "{parent} said yes to a message request. It’s in your message requests, for you to accept or not.", // en
-  "family.declinedMessage": "You said no to a message request for {teen}", // en
-  "family.declinedMessageTeen": "{parent} said no to a message request for you", // en
-  "family.allowedGroup": "You said yes to adding {teen} to a group", // en
-  "family.allowedGroupTeen": "{parent} said yes to adding you to a group", // en
-  "family.declinedGroup": "You said no to adding {teen} to a group", // en
-  "family.declinedGroupTeen": "{parent} said no to adding you to a group", // en
-  "family.endAsked": "{teen} asked to end supervision. It ends in 7 days, or now if you agree in Settings → Family.", // en
-  "family.endAskedTeen": "You asked to end supervision, and {parent} was told. It ends in 7 days, or sooner if they agree.", // en
-  "family.endKept": "{teen} chose to keep supervision", // en
-  "family.endKeptTeen": "You chose to keep supervision, and {parent} was told", // en
-  "family.ended": "Supervision of {teen}’s account has ended. Their settings are theirs to change again.", // en
-  "family.endedTeen": "Supervision by {parent} has ended. Your settings are yours to change again.", // en
+  "family.started": "Цяпер вы кантралюеце ўліковы запіс карыстальніка {teen}. Апавяшчэнні пра яго прыходзяць сюды. Паведамленні падлетка вы не бачыце.",
+  "family.startedTeen": "{parent} цяпер кантралюе ваш уліковы запіс. Гэты чалавек не можа чытаць вашы паведамленні і бачыць, з кім вы размаўляеце. Што менавіта яму відаць, паказана ў раздзеле «Налады → Сям’я».",
+  "family.changed": "Вы змянілі сямейныя налады карыстальніка {teen}",
+  "family.changedTeen": "{parent} змяніў(-ла) вашы сямейныя налады. Іх можна ўбачыць у раздзеле «Налады → Сям’я».",
+  "family.inGroup_one": "{teen} цяпер у групе з {count} удзельніка",
+  "family.inGroup_other": "{teen} цяпер у групе з {count} удзельніка",
+  "family.inGroup_few": "{teen} цяпер у групе з {count} удзельнікаў",
+  "family.inGroup_many": "{teen} цяпер у групе з {count} удзельнікаў",
+  "family.inGroupTeen_one": "{parent} атрымаў(-ла) апавяшчэнне, што вы цяпер у групе з {count} удзельніка",
+  "family.inGroupTeen_other": "{parent} атрымаў(-ла) апавяшчэнне, што вы цяпер у групе з {count} удзельніка",
+  "family.inGroupTeen_few": "{parent} атрымаў(-ла) апавяшчэнне, што вы цяпер у групе з {count} удзельнікаў",
+  "family.inGroupTeen_many": "{parent} атрымаў(-ла) апавяшчэнне, што вы цяпер у групе з {count} удзельнікаў",
+  "family.leftGroup_one": "{teen} выйшаў(-шла) з групы з {count} удзельніка",
+  "family.leftGroup_other": "{teen} выйшаў(-шла) з групы з {count} удзельніка",
+  "family.leftGroup_few": "{teen} выйшаў(-шла) з групы з {count} удзельнікаў",
+  "family.leftGroup_many": "{teen} выйшаў(-шла) з групы з {count} удзельнікаў",
+  "family.leftGroupTeen_one": "{parent} атрымаў(-ла) апавяшчэнне, што вы выйшлі з групы з {count} удзельніка",
+  "family.leftGroupTeen_other": "{parent} атрымаў(-ла) апавяшчэнне, што вы выйшлі з групы з {count} удзельніка",
+  "family.leftGroupTeen_few": "{parent} атрымаў(-ла) апавяшчэнне, што вы выйшлі з групы з {count} удзельнікаў",
+  "family.leftGroupTeen_many": "{parent} атрымаў(-ла) апавяшчэнне, што вы выйшлі з групы з {count} удзельнікаў",
+  "family.removedGroup_one": "{teen} выдалілі з групы з {count} удзельніка",
+  "family.removedGroup_other": "{teen} выдалілі з групы з {count} удзельніка",
+  "family.removedGroup_few": "{teen} выдалілі з групы з {count} удзельнікаў",
+  "family.removedGroup_many": "{teen} выдалілі з групы з {count} удзельнікаў",
+  "family.removedGroupTeen_one": "{parent} атрымаў(-ла) апавяшчэнне, што вас выдалілі з групы з {count} удзельніка",
+  "family.removedGroupTeen_other": "{parent} атрымаў(-ла) апавяшчэнне, што вас выдалілі з групы з {count} удзельніка",
+  "family.removedGroupTeen_few": "{parent} атрымаў(-ла) апавяшчэнне, што вас выдалілі з групы з {count} удзельнікаў",
+  "family.removedGroupTeen_many": "{parent} атрымаў(-ла) апавяшчэнне, што вас выдалілі з групы з {count} удзельнікаў",
+  "family.groupSize": "У групе, дзе ёсць {teen}, ужо {size} удзельнікаў",
+  "family.groupSizeTeen": "{parent} атрымаў(-ла) апавяшчэнне, што ў групе, дзе вы ёсць, ужо {size} удзельнікаў",
+  "family.request": "{teen} атрымаў(-ла) запыт на паведамленне",
+  "family.requestTeen": "{parent} атрымаў(-ла) апавяшчэнне, што вам прыйшоў запыт на паведамленне",
+  "family.askMessage": "Хтосьці новы хоча напісаць карыстальніку {teen}. Адкрыйце «Налады → Сям’я», каб адказаць «так» або «не».",
+  "family.askMessageTeen": "Хтосьці новы хоча вам напісаць. Спачатку {parent} вырашае, ці дазволіць гэта.",
+  "family.askGroup_one": "Хтосьці хоча дадаць карыстальніка {teen} у групу з {count} удзельніка. Адкрыйце «Налады → Сям’я», каб адказаць «так» або «не».",
+  "family.askGroup_other": "Хтосьці хоча дадаць карыстальніка {teen} у групу з {count} удзельніка. Адкрыйце «Налады → Сям’я», каб адказаць «так» або «не».",
+  "family.askGroup_few": "Хтосьці хоча дадаць карыстальніка {teen} у групу з {count} удзельнікаў. Адкрыйце «Налады → Сям’я», каб адказаць «так» або «не».",
+  "family.askGroup_many": "Хтосьці хоча дадаць карыстальніка {teen} у групу з {count} удзельнікаў. Адкрыйце «Налады → Сям’я», каб адказаць «так» або «не».",
+  "family.askGroupTeen_one": "Хтосьці хоча дадаць вас у групу з {count} удзельніка. Спачатку {parent} вырашае, ці дазволіць гэта.",
+  "family.askGroupTeen_other": "Хтосьці хоча дадаць вас у групу з {count} удзельніка. Спачатку {parent} вырашае, ці дазволіць гэта.",
+  "family.askGroupTeen_few": "Хтосьці хоча дадаць вас у групу з {count} удзельнікаў. Спачатку {parent} вырашае, ці дазволіць гэта.",
+  "family.askGroupTeen_many": "Хтосьці хоча дадаць вас у групу з {count} удзельнікаў. Спачатку {parent} вырашае, ці дазволіць гэта.",
+  "family.allowedMessage": "Вы адказалі «так» на запыт на паведамленне для {teen}. Прымаць яго ці не, вырашае сам падлетак.",
+  "family.allowedMessageTeen": "{parent} адказаў(-ла) «так» на запыт на паведамленне. Ён у вашых запытах на паведамленні: прымаць яго ці не, вырашаць вам.",
+  "family.declinedMessage": "Вы адказалі «не» на запыт на паведамленне для {teen}",
+  "family.declinedMessageTeen": "{parent} адказаў(-ла) «не» на запыт на паведамленне для вас",
+  "family.allowedGroup": "Вы адказалі «так» на дадаванне карыстальніка {teen} у групу",
+  "family.allowedGroupTeen": "{parent} адказаў(-ла) «так» на ваша дадаванне ў групу",
+  "family.declinedGroup": "Вы адказалі «не» на дадаванне карыстальніка {teen} у групу",
+  "family.declinedGroupTeen": "{parent} адказаў(-ла) «не» на ваша дадаванне ў групу",
+  "family.endAsked": "{teen} папрасіў(-ла) спыніць кантроль. Ён скончыцца праз 7 дзён або адразу, калі вы пагодзіцеся ў раздзеле «Налады → Сям’я».",
+  "family.endAskedTeen": "Вы папрасілі спыніць кантроль, і {parent} атрымаў(-ла) апавяшчэнне. Ён скончыцца праз 7 дзён або раней, калі гэты чалавек пагодзіцца.",
+  "family.endKept": "{teen} вырашыў(-ла) захаваць кантроль",
+  "family.endKeptTeen": "Вы вырашылі захаваць кантроль, і {parent} атрымаў(-ла) апавяшчэнне",
+  "family.ended": "Кантроль над уліковым запісам карыстальніка {teen} скончыўся. Налады зноў змяняе сам карыстальнік.",
+  "family.endedTeen": "Кантроль з боку {parent} скончыўся. Свае налады вы зноў можаце змяняць самі.",
 };

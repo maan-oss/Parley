@@ -49,6 +49,8 @@ export const ca: Translation<typeof en> = {
   "meet.translateOff": "La traducció no està configurada en aquest servidor de Parley.",
   "meet.translateLimit": "Hi ha massa traduccions alhora. Esperi un minut i torni-ho a provar.",
   "meet.translateTooLong": "Aquest missatge és massa llarg per traduir-lo.",
+  "meet.translateUnknown": "Parley no ha pogut saber en quin idioma està escrit aquest missatge.",
+  "meet.translateNotHere": "Aquest dispositiu encara no pot traduir l’idioma d’aquest missatge.",
   "network": "Alguna cosa no ha funcionat. Comprovi la connexió i torni-ho a provar.",
   "auth.nameMissing": "Afegeixi el seu nom.",
   "auth.handleInvalid": "Els noms d’usuari tenen entre 3 i 24 lletres, números, punts o guions baixos.",
@@ -64,6 +66,18 @@ export const ca: Translation<typeof en> = {
   "auth.recoveryMismatch": "Aquest codi de recuperació no correspon a aquest nom d’usuari.",
   "auth.botCheck": "No hem pogut confirmar que sigui una persona. Completi la comprovació i torni-ho a provar.",
   "settings.languageUnavailable": "Aquest idioma no està disponible.",
+  "settings.setByParent": "El seu pare, mare o tutor ho ha definit a Família, de manera que aquí no es pot canviar.",
+  "family.meetOff": "Conèixer persones està desactivat per al seu compte a Família.",
+  "family.channelsOff": "Els canals estan desactivats per al seu compte a Família.",
+  "family.teenCantSupervise": "Un compte supervisat no en pot supervisar un altre.",
+  "family.codeWrong": "Aquest codi no és correcte o ha caducat. En demani un de nou.",
+  "family.ownCode": "Aquest és el seu propi codi. Introdueixi’l al telèfon del seu adolescent.",
+  "family.alreadySupervised": "El seu compte ja forma part d’una família.",
+  "family.parentCantJoin": "Vostè supervisa un compte, de manera que el seu no es pot supervisar també.",
+  "family.tooManyTries": "Massa intents. Esperi 15 minuts i torni-ho a provar.",
+  "family.gone": "Aquest enllaç familiar ha canviat. Torni a obrir Família per veure en quin estat és.",
+  "family.rulesUnavailable": "No s’ha pogut desar aquesta configuració. Torni-ho a provar.",
+  "family.askGone": "Aquesta sol·licitud ja ha rebut resposta, o el grup o la persona que la va fer ja no hi és.",
   "chats.shortcutsFull": "Les dreceres ja són plenes. N’ha d’eliminar una primer (màxim {max}).",
   "pin.digits": "Utilitzi de 4 a 6 dígits.",
   "pin.mismatch": "Els PIN no coincideixen. Torni a triar el PIN.",
@@ -168,6 +182,9 @@ export const ca: Translation<typeof en> = {
   "schedule.badTime": "Triï una hora almenys d’aquí a un minut i dins d’un any.",
   "schedule.tooMany": "Té massa missatges programats. Envii’n o cancel·li’n alguns primer.",
   "schedule.gone": "Aquest missatge programat ja s’ha enviat o cancel·lat.",
+  "schedule.statusBadTime": "Triï una hora que sigui almenys d’aquí a un minut i dins dels pròxims 30 dies.",
+  "schedule.statusTooMany": "Té massa actualitzacions programades. Primer comparteixi’n o cancel·li’n algunes.",
+  "schedule.statusGone": "Aquesta actualització programada ja s’ha compartit o cancel·lat.",
   "chats.notMember": "No és en aquest xat.",
   "chats.blocked": "No pot enviar missatges a aquest contacte.",
   "chats.notInList": "Aquest xat no és a la seva llista.",
@@ -373,64 +390,47 @@ export const ca: Translation<typeof en> = {
   "channels.postNotFound": "Aquesta publicació ja no hi és.",
   "e2e.directDevices": "Aquesta persona té un dispositiu nou, de manera que el missatge no s’ha enviat. Provi d’enviar-lo de nou.",
   "channels.editWindowClosed": "Una publicació es pot editar durant 30 dies després de publicar-la.",
-  "channels.cannotPost": "Only the owner and admins can post in this channel.", // en
-  "channels.ownerOnly": "Only the channel’s owner can do that.", // en
-  "channels.adminOnly": "Only the channel’s owner and admins can do that.", // en
-  "channels.notYourPost": "Admins can only change or delete their own posts.", // en
-  "channels.adminNotFollower": "Only people who follow the channel can be made admins.", // en
-  "channels.adminsFull": "A channel can have at most {max} admins.", // en
-  "channels.pollInvalid": "That poll couldn’t be read. Make it again.", // en
-  "channels.pollQuestionRequired": "Ask a question for the poll.", // en
-  "channels.pollQuestionTooLong": "A poll question can be at most {max} characters.", // en
-  "channels.pollOptionTooLong": "A poll option can be at most {max} characters.", // en
-  "channels.pollOptions": "A poll needs {min} to {max} different options.", // en
-  "channels.notPoll": "That post doesn’t have a poll.", // en
-  "channels.pollClosed": "Voting on this poll has closed.", // en
-  "channels.voteInvalid": "Pick one of the poll’s options.", // en
-  "channels.commentsOff": "Comments are turned off in this channel.", // en
-  "channels.commentRequired": "Write a comment first.", // en
-  "channels.commentTooLong": "A comment can be at most {max} characters.", // en
-  "channels.commentNotFound": "That comment isn’t here any more.", // en
-  "channels.notYourComment": "You can only delete your own comments.", // en
-  "channels.reportOwn": "You can’t report your own comment.", // en
-  "channels.scheduleBadTime": "Pick a time at least a minute from now, and within a year.", // en
-  "channels.scheduleTooMany": "This channel already has {max} scheduled posts. Post or cancel some first.", // en
-  "channels.scheduleGone": "That post has already gone out or been cancelled.", // en
-  "channels.authorCannotPost": "It wasn’t posted: whoever scheduled it is no longer an admin of this channel.", // en
-  "channels.scheduleFailed": "It couldn’t be posted. Change its time or post it now to try again.", // en
-  "settings.setByParent": "Your parent or carer set this in Family, so it can’t be changed here.", // en
-  "family.meetOff": "Meet people is turned off for your account in Family.", // en
-  "family.channelsOff": "Channels are turned off for your account in Family.", // en
-  "family.teenCantSupervise": "A supervised account can’t supervise another one.", // en
-  "family.codeWrong": "That code isn’t right, or it has run out. Ask for a new one.", // en
-  "family.ownCode": "That’s your own code. Enter it on your teen’s phone.", // en
-  "family.alreadySupervised": "Your account is already in a family.", // en
-  "family.parentCantJoin": "You supervise an account, so yours can’t be supervised as well.", // en
-  "family.tooManyTries": "Too many tries. Wait 15 minutes, then try again.", // en
-  "family.gone": "This family link has changed. Open Family again to see where it stands.", // en
-  "family.rulesUnavailable": "Those settings couldn’t be saved. Try again.", // en
-  "family.askGone": "This request was already answered, or the group or the person who asked is gone.", // en
-  "meet.translateUnknown": "Parley couldn’t tell which language this message is in.", // en
-  "meet.translateNotHere": "This device can’t translate this message’s language yet.", // en
-  "business.off": "Turn on Business tools first, in Settings.", // en
-  "business.categoryUnavailable": "Pick one of the categories in the list.", // en
-  "business.textTooLong": "That’s longer than this field allows ({max} characters).", // en
-  "business.websiteInvalid": "That web address doesn’t look right. Write it like shop.example.com.", // en
-  "business.emailInvalid": "That email address doesn’t look right.", // en
-  "business.hoursInvalid": "Those opening hours couldn’t be saved. Check each day’s times.", // en
-  "business.itemName": "Give the item a name.", // en
-  "business.itemsFull": "A catalogue can hold {max} items. Remove one to add another.", // en
-  "business.priceInvalid": "Write the price as a number, like 250 or 99.50.", // en
-  "business.currencyUnavailable": "Pick one of the currencies in the list.", // en
-  "business.photosTooMany": "An item can have up to {max} photos.", // en
-  "business.photoMissing": "A photo didn’t finish uploading. Add it again.", // en
-  "business.linkInvalid": "That link doesn’t look right. Write it like shop.example.com/item.", // en
-  "business.itemGone": "That item isn’t in the catalogue any more.", // en
-  "business.notBusiness": "This account doesn’t have a business profile.", // en
-  "business.labelsTooMany": "You can have up to {max} labels.", // en
-  "business.labelUnavailable": "That label couldn’t be saved. Check its name.", // en
-  "business.quickRepliesInvalid": "Those quick replies couldn’t be saved. Each needs a shortcut of its own and some words.", // en
-  "schedule.statusBadTime": "Pick a time at least a minute from now, and within 30 days.", // en
-  "schedule.statusTooMany": "You have too many scheduled updates. Share or cancel some first.", // en
-  "schedule.statusGone": "That scheduled update has already been shared or cancelled.", // en
+  "channels.cannotPost": "Només el propietari i els administradors poden publicar en aquest canal.",
+  "channels.ownerOnly": "Només el propietari del canal ho pot fer.",
+  "channels.adminOnly": "Només el propietari i els administradors del canal ho poden fer.",
+  "channels.notYourPost": "Els administradors només poden canviar o eliminar les seves pròpies publicacions.",
+  "channels.adminNotFollower": "Només les persones que segueixen el canal poden ser administradors.",
+  "channels.adminsFull": "Un canal pot tenir com a màxim {max} administradors.",
+  "channels.pollInvalid": "No s’ha pogut llegir aquesta enquesta. Torni-la a crear.",
+  "channels.pollQuestionRequired": "Escrigui una pregunta per a l’enquesta.",
+  "channels.pollQuestionTooLong": "La pregunta d’una enquesta pot tenir com a màxim {max} caràcters.",
+  "channels.pollOptionTooLong": "Una opció d’una enquesta pot tenir com a màxim {max} caràcters.",
+  "channels.pollOptions": "Una enquesta necessita entre {min} i {max} opcions diferents.",
+  "channels.notPoll": "Aquesta publicació no té cap enquesta.",
+  "channels.pollClosed": "La votació d’aquesta enquesta s’ha tancat.",
+  "channels.voteInvalid": "Triï una de les opcions de l’enquesta.",
+  "channels.commentsOff": "Els comentaris estan desactivats en aquest canal.",
+  "channels.commentRequired": "Escrigui primer un comentari.",
+  "channels.commentTooLong": "Un comentari pot tenir com a màxim {max} caràcters.",
+  "channels.commentNotFound": "Aquest comentari ja no hi és.",
+  "channels.notYourComment": "Només pot eliminar els seus propis comentaris.",
+  "channels.reportOwn": "No pot informar del seu propi comentari.",
+  "channels.scheduleBadTime": "Triï una hora que sigui almenys d’aquí a un minut i dins d’un any.",
+  "channels.scheduleTooMany": "Aquest canal ja té {max} publicacions programades. Primer publiqui’n o cancel·li’n algunes.",
+  "channels.scheduleGone": "Aquesta publicació ja s’ha publicat o s’ha cancel·lat.",
+  "channels.authorCannotPost": "No s’ha publicat: qui la va programar ja no és administrador d’aquest canal.",
+  "channels.scheduleFailed": "No s’ha pogut publicar. Canviï’n l’hora o publiqui-la ara per tornar-ho a provar.",
+  "business.off": "Activi primer les eines per a empreses, a Configuració.",
+  "business.categoryUnavailable": "Triï una de les categories de la llista.",
+  "business.textTooLong": "Això és més llarg del que permet aquest camp ({max} caràcters).",
+  "business.websiteInvalid": "Aquesta adreça web no sembla correcta. Escrigui-la així: shop.example.com.",
+  "business.emailInvalid": "Aquesta adreça electrònica no sembla correcta.",
+  "business.hoursInvalid": "No s’han pogut desar aquests horaris d’obertura. Comprovi les hores de cada dia.",
+  "business.itemName": "Posi un nom a l’article.",
+  "business.itemsFull": "Un catàleg pot contenir {max} articles. Elimini’n un per afegir-ne un altre.",
+  "business.priceInvalid": "Escrigui el preu com a número, per exemple 250 o 99,50.",
+  "business.currencyUnavailable": "Triï una de les monedes de la llista.",
+  "business.photosTooMany": "Un article pot tenir fins a {max} fotos.",
+  "business.photoMissing": "Una foto no ha acabat de pujar-se. Torni-la a afegir.",
+  "business.linkInvalid": "Aquest enllaç no sembla correcte. Escrigui’l així: shop.example.com/item.",
+  "business.itemGone": "Aquest article ja no és al catàleg.",
+  "business.notBusiness": "Aquest compte no té perfil d’empresa.",
+  "business.labelsTooMany": "Pot tenir fins a {max} etiquetes.",
+  "business.labelUnavailable": "No s’ha pogut desar aquesta etiqueta. Comprovi’n el nom.",
+  "business.quickRepliesInvalid": "No s’han pogut desar aquestes respostes ràpides. Cadascuna necessita una drecera pròpia i algunes paraules.",
 };

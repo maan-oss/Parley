@@ -19,6 +19,7 @@ export const pa: Translation<typeof en> = {
   "playVideo": "ਵੀਡੀਓ ਚਲਾਓ",
   "videoLength": "ਵੀਡੀਓ · {length}",
   "tapToLoad": "ਲੋਡ ਕਰਨ ਲਈ ਦਬਾਓ",
+  "notContact": "ਤੁਹਾਡੇ ਸੰਪਰਕਾਂ ਵਿੱਚੋਂ ਨਹੀਂ",
   "loadPhoto": "ਫ਼ੋਟੋ ਲੋਡ ਕਰੋ",
   "loadPhotos_one": "{count} ਫ਼ੋਟੋ ਲੋਡ ਕਰੋ",
   "loadPhotos_other": "{count} ਫ਼ੋਟੋਆਂ ਲੋਡ ਕਰੋ",
@@ -328,8 +329,7 @@ export const pa: Translation<typeof en> = {
   "scan.filter.color": "ਰੰਗ",
   "scan.filter.gray": "ਗ੍ਰੇਸਕੇਲ",
   "scan.send": "ਭੇਜੋ",
+  "scan.reading": "ਲਿਖਤ ਪੜ੍ਹੀ ਜਾ ਰਹੀ ਹੈ…",
+  "scan.skipReading": "ਲਿਖਤ ਪੜ੍ਹਨਾ ਛੱਡੋ",
   "viewer.playMotion": "ਮੋਸ਼ਨ ਚਲਾਓ",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

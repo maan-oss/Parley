@@ -69,7 +69,7 @@ export const hr: Translation<typeof en> = {
   "languageName.ga": "Irski",
   "languageName.it": "Talijanski",
   "languageName.ja": "Japanski",
-  "languageName.kn": "Kannada", // en
+  "languageName.kn": "Kannadski",
   "languageName.kk": "Kazaški",
   "languageName.rw": "Kinyarwanda", // en
   "languageName.ko": "Korejski",
@@ -80,7 +80,7 @@ export const hr: Translation<typeof en> = {
   "languageName.mk": "Makedonski",
   "languageName.ms": "Malajski",
   "languageName.ml": "Malajalamski",
-  "languageName.mr": "Marathi", // en
+  "languageName.mr": "Marathski",
   "languageName.nb": "Norveški",
   "languageName.ps": "Paštunski",
   "languageName.fa": "Perzijski",
@@ -96,11 +96,11 @@ export const hr: Translation<typeof en> = {
   "languageName.sw": "Svahili",
   "languageName.sv": "Švedski",
   "languageName.ta": "Tamilski",
-  "languageName.te": "Telugu", // en
+  "languageName.te": "Teluški",
   "languageName.th": "Tajski",
   "languageName.tr": "Turski",
   "languageName.uk": "Ukrajinski",
-  "languageName.ur": "Urdu", // en
+  "languageName.ur": "Urdski",
   "languageName.uz": "Uzbečki",
   "languageName.vi": "Vijetnamski",
   "languageName.zu": "Zulu", // en

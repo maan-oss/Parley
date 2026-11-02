@@ -32,10 +32,10 @@ export const bn: Translation<typeof en> = {
   "presence.lastSeenToday": "আজ {time}-এ সর্বশেষ দেখা গেছে",
   "presence.lastSeenYesterday": "গতকাল {time}-এ সর্বশেষ দেখা গেছে",
   "presence.lastSeenOn": "সর্বশেষ দেখা গেছে {date}",
-  "size.bytes": "{n} B",
-  "size.kilobytes": "{n} KB",
-  "size.megabytes": "{n} MB",
-  "size.gigabytes": "{n} GB",
+  "size.bytes": "{n} B", // en
+  "size.kilobytes": "{n} KB", // en
+  "size.megabytes": "{n} MB", // en
+  "size.gigabytes": "{n} GB", // en
   "languageName.en": "ইংরেজি",
   "languageName.hi": "হিন্দি",
   "languageName.es": "স্প্যানিশ",
@@ -109,8 +109,8 @@ export const bn: Translation<typeof en> = {
   "languageAll": "সব ভাষা",
   "languageNone": "“{query}”-এর সাথে মেলে এমন কোনো ভাষা নেই",
   "languageButton": "ভাষা: {name}",
-  "title.page": "{page} · Parley",
-  "title.unread": "({count}) {title}",
+  "title.page": "{page} · Parley", // en
+  "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "পেজ পাওয়া যায়নি",
   "notFound.title": "এই পেজটি এখানে নেই",
   "notFound.text": "লিংকটি ভাঙা থাকতে পারে, অথবা পেজটি সরে গিয়ে থাকতে পারে। আপনার চ্যাটগুলো যেখানে ছিল, সেখানেই আছে।",

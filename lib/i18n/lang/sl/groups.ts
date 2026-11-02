@@ -75,8 +75,8 @@ export const sl: Translation<typeof en> = {
   "admin.onlyAdmins": "Samo skrbniki",
   "admin.note": "Skrbniki lahko vedno opravijo vsa ta dejanja. Spremembe se vidijo v skupini za vse.",
   "admin.tags": "Nastavljanje oznak članov",
-  "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
+  "admin.viral": "Deljenje večkrat posredovanih sporočil",
+  "admin.viralText": "Verižna sporočila in govorice pogosto prispejo kot »Večkrat posredovano«. Pri nastavitvi »Samo skrbniki« jih drugi člani ne morejo posredovati v to skupino.",
   "admin.tagsText": "Vsi: vsak član nastavi svojo oznako, skrbniki pa lahko nastavijo oznako komurkoli. Samo skrbniki: oznake nastavljajo samo skrbniki.",
   "tags.yours": "Vaša oznaka člana",
   "tags.addHint": "Kratka oznaka ob vašem imenu v tej skupini, na primer „Blagajnik“",

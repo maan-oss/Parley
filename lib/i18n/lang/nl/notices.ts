@@ -51,52 +51,52 @@ export const nl: Translation<typeof en> = {
   "rule.tagsAdmins": "{who} heeft de instellingen van deze groep zo gewijzigd dat alleen beheerders ledenlabels kunnen instellen",
   "rule.tagsAdminsYou": "U heeft de instellingen van deze groep zo gewijzigd dat alleen beheerders ledenlabels kunnen instellen",
   "rule.tagsAll": "{who} heeft de instellingen van deze groep zo gewijzigd dat alle leden hun eigen ledenlabel kunnen instellen",
-  "rule.viralAdmins": "{who} changed this group's settings to allow only admins to share messages forwarded many times", // en
-  "rule.viralAdminsYou": "You changed this group's settings to allow only admins to share messages forwarded many times", // en
-  "rule.viralAll": "{who} changed this group's settings to allow all members to share messages forwarded many times", // en
-  "rule.viralAllYou": "You changed this group's settings to allow all members to share messages forwarded many times", // en
+  "rule.viralAdmins": "{who} heeft de instellingen van deze groep zo gewijzigd dat alleen beheerders vaak doorgestuurde berichten kunnen delen",
+  "rule.viralAdminsYou": "U heeft de instellingen van deze groep zo gewijzigd dat alleen beheerders vaak doorgestuurde berichten kunnen delen",
+  "rule.viralAll": "{who} heeft de instellingen van deze groep zo gewijzigd dat alle leden vaak doorgestuurde berichten kunnen delen",
+  "rule.viralAllYou": "U heeft de instellingen van deze groep zo gewijzigd dat alle leden vaak doorgestuurde berichten kunnen delen",
   "rule.tagsAllYou": "U heeft de instellingen van deze groep zo gewijzigd dat alle leden hun eigen ledenlabel kunnen instellen",
   "historyShared": "{who} heeft recente berichten gedeeld met {names}",
   "historySharedYou": "U heeft recente berichten gedeeld met {names}",
   "historySharedWithYou": "{who} heeft recente berichten met u gedeeld",
-  "family.started": "You now supervise {teen}’s account. Alerts about it come here. You can’t see their messages.", // en
-  "family.startedTeen": "{parent} now supervises your account. They can’t read your messages or see who you talk to. Settings → Family shows exactly what they can see.", // en
-  "family.changed": "You changed {teen}’s family settings", // en
-  "family.changedTeen": "{parent} changed your family settings. Settings → Family shows them.", // en
-  "family.inGroup_one": "{teen} is now in a group of {count} person", // en
-  "family.inGroup_other": "{teen} is now in a group of {count} people", // en
-  "family.inGroupTeen_one": "{parent} was told you’re now in a group of {count} person", // en
-  "family.inGroupTeen_other": "{parent} was told you’re now in a group of {count} people", // en
-  "family.leftGroup_one": "{teen} left a group of {count} person", // en
-  "family.leftGroup_other": "{teen} left a group of {count} people", // en
-  "family.leftGroupTeen_one": "{parent} was told you left a group of {count} person", // en
-  "family.leftGroupTeen_other": "{parent} was told you left a group of {count} people", // en
-  "family.removedGroup_one": "{teen} was removed from a group of {count} person", // en
-  "family.removedGroup_other": "{teen} was removed from a group of {count} people", // en
-  "family.removedGroupTeen_one": "{parent} was told you were removed from a group of {count} person", // en
-  "family.removedGroupTeen_other": "{parent} was told you were removed from a group of {count} people", // en
-  "family.groupSize": "A group {teen} is in has reached {size} people", // en
-  "family.groupSizeTeen": "{parent} was told a group you’re in has reached {size} people", // en
-  "family.request": "{teen} got a message request", // en
-  "family.requestTeen": "{parent} was told you got a message request", // en
-  "family.askMessage": "Someone new wants to message {teen}. Open Settings → Family to say yes or no.", // en
-  "family.askMessageTeen": "Someone new wants to message you. {parent} was asked to say yes or no first.", // en
-  "family.askGroup_one": "Someone wants to add {teen} to a group of {count} person. Open Settings → Family to say yes or no.", // en
-  "family.askGroup_other": "Someone wants to add {teen} to a group of {count} people. Open Settings → Family to say yes or no.", // en
-  "family.askGroupTeen_one": "Someone wants to add you to a group of {count} person. {parent} was asked to say yes or no first.", // en
-  "family.askGroupTeen_other": "Someone wants to add you to a group of {count} people. {parent} was asked to say yes or no first.", // en
-  "family.allowedMessage": "You said yes to a message request for {teen}. It’s theirs to accept or not.", // en
-  "family.allowedMessageTeen": "{parent} said yes to a message request. It’s in your message requests, for you to accept or not.", // en
-  "family.declinedMessage": "You said no to a message request for {teen}", // en
-  "family.declinedMessageTeen": "{parent} said no to a message request for you", // en
-  "family.allowedGroup": "You said yes to adding {teen} to a group", // en
-  "family.allowedGroupTeen": "{parent} said yes to adding you to a group", // en
-  "family.declinedGroup": "You said no to adding {teen} to a group", // en
-  "family.declinedGroupTeen": "{parent} said no to adding you to a group", // en
-  "family.endAsked": "{teen} asked to end supervision. It ends in 7 days, or now if you agree in Settings → Family.", // en
-  "family.endAskedTeen": "You asked to end supervision, and {parent} was told. It ends in 7 days, or sooner if they agree.", // en
-  "family.endKept": "{teen} chose to keep supervision", // en
-  "family.endKeptTeen": "You chose to keep supervision, and {parent} was told", // en
-  "family.ended": "Supervision of {teen}’s account has ended. Their settings are theirs to change again.", // en
-  "family.endedTeen": "Supervision by {parent} has ended. Your settings are yours to change again.", // en
+  "family.started": "U houdt nu toezicht op het account van {teen}. Meldingen erover komen hier. U kunt de berichten niet zien.",
+  "family.startedTeen": "{parent} houdt nu toezicht op uw account, maar kan uw berichten niet lezen en niet zien met wie u praat. Bij Instellingen → Familie ziet u precies wat zichtbaar is.",
+  "family.changed": "U heeft de familie-instellingen van {teen} gewijzigd",
+  "family.changedTeen": "{parent} heeft uw familie-instellingen gewijzigd. Bij Instellingen → Familie ziet u ze.",
+  "family.inGroup_one": "{teen} zit nu in een groep van {count} persoon",
+  "family.inGroup_other": "{teen} zit nu in een groep van {count} personen",
+  "family.inGroupTeen_one": "{parent} is op de hoogte gebracht dat u nu in een groep van {count} persoon zit",
+  "family.inGroupTeen_other": "{parent} is op de hoogte gebracht dat u nu in een groep van {count} personen zit",
+  "family.leftGroup_one": "{teen} heeft een groep van {count} persoon verlaten",
+  "family.leftGroup_other": "{teen} heeft een groep van {count} personen verlaten",
+  "family.leftGroupTeen_one": "{parent} is op de hoogte gebracht dat u een groep van {count} persoon heeft verlaten",
+  "family.leftGroupTeen_other": "{parent} is op de hoogte gebracht dat u een groep van {count} personen heeft verlaten",
+  "family.removedGroup_one": "{teen} is verwijderd uit een groep van {count} persoon",
+  "family.removedGroup_other": "{teen} is verwijderd uit een groep van {count} personen",
+  "family.removedGroupTeen_one": "{parent} is op de hoogte gebracht dat u bent verwijderd uit een groep van {count} persoon",
+  "family.removedGroupTeen_other": "{parent} is op de hoogte gebracht dat u bent verwijderd uit een groep van {count} personen",
+  "family.groupSize": "Een groep waar {teen} in zit, heeft {size} personen bereikt",
+  "family.groupSizeTeen": "{parent} is op de hoogte gebracht dat een groep waar u in zit, {size} personen heeft bereikt",
+  "family.request": "{teen} heeft een berichtverzoek gekregen",
+  "family.requestTeen": "{parent} is op de hoogte gebracht dat u een berichtverzoek heeft gekregen",
+  "family.askMessage": "Iemand nieuws wil {teen} een bericht sturen. Open Instellingen → Familie om ja of nee te zeggen.",
+  "family.askMessageTeen": "Iemand nieuws wil u een bericht sturen. {parent} is gevraagd eerst ja of nee te zeggen.",
+  "family.askGroup_one": "Iemand wil {teen} toevoegen aan een groep van {count} persoon. Open Instellingen → Familie om ja of nee te zeggen.",
+  "family.askGroup_other": "Iemand wil {teen} toevoegen aan een groep van {count} personen. Open Instellingen → Familie om ja of nee te zeggen.",
+  "family.askGroupTeen_one": "Iemand wil u toevoegen aan een groep van {count} persoon. {parent} is gevraagd eerst ja of nee te zeggen.",
+  "family.askGroupTeen_other": "Iemand wil u toevoegen aan een groep van {count} personen. {parent} is gevraagd eerst ja of nee te zeggen.",
+  "family.allowedMessage": "U heeft ja gezegd op een berichtverzoek voor {teen}. Het is aan de persoon zelf om het te accepteren of niet.",
+  "family.allowedMessageTeen": "{parent} heeft ja gezegd op een berichtverzoek. Het staat in uw berichtverzoeken, en u beslist zelf of u het accepteert.",
+  "family.declinedMessage": "U heeft nee gezegd op een berichtverzoek voor {teen}",
+  "family.declinedMessageTeen": "{parent} heeft nee gezegd op een berichtverzoek voor u",
+  "family.allowedGroup": "U heeft ja gezegd op het toevoegen van {teen} aan een groep",
+  "family.allowedGroupTeen": "{parent} heeft ja gezegd op het toevoegen van u aan een groep",
+  "family.declinedGroup": "U heeft nee gezegd op het toevoegen van {teen} aan een groep",
+  "family.declinedGroupTeen": "{parent} heeft nee gezegd op het toevoegen van u aan een groep",
+  "family.endAsked": "{teen} heeft gevraagd het toezicht te beëindigen. Het eindigt over 7 dagen, of nu als u akkoord gaat bij Instellingen → Familie.",
+  "family.endAskedTeen": "U heeft gevraagd het toezicht te beëindigen, en {parent} is op de hoogte gebracht. Het eindigt over 7 dagen, of eerder als er akkoord is gegeven.",
+  "family.endKept": "{teen} heeft gekozen om het toezicht te laten doorlopen",
+  "family.endKeptTeen": "U heeft gekozen om het toezicht te laten doorlopen, en {parent} is op de hoogte gebracht",
+  "family.ended": "Het toezicht op het account van {teen} is beëindigd. De instellingen kunnen weer door de persoon zelf worden gewijzigd.",
+  "family.endedTeen": "Het toezicht door {parent} is beëindigd. U kunt uw instellingen weer zelf wijzigen.",
 };

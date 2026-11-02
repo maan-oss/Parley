@@ -67,8 +67,8 @@ export const ms: Translation<typeof en> = {
   "admin.onlyAdmins": "Hanya admin",
   "admin.note": "Admin sentiasa boleh melakukan semua ini. Perubahan dipaparkan dalam kumpulan untuk semua orang.",
   "admin.tags": "Tetapkan tag ahli",
-  "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
+  "admin.viral": "Kongsi mesej yang dimajukan berkali-kali",
+  "admin.viralText": "Mesej berantai dan khabar angin selalunya tiba sebagai “Dimajukan berkali-kali”. Dengan Hanya admin, ahli lain tidak boleh memajukannya ke dalam kumpulan ini.",
   "admin.tagsText": "Semua orang: setiap ahli menetapkan tag mereka sendiri, dan admin boleh menetapkan tag sesiapa sahaja. Admin sahaja: hanya admin menetapkan tag.",
   "tags.yours": "Tag ahli anda",
   "tags.addHint": "Label ringkas di sebelah nama anda di sini, seperti “Bendahari”",

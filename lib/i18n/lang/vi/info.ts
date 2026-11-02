@@ -13,6 +13,13 @@ export const vi: Translation<typeof en> = {
   "memberAdmin": "{name}, quản trị viên",
   "members_one": "{count} thành viên",
   "members_other": "{count} thành viên",
+  "membersSeeAll_one": "See all {count}", // en
+  "membersSeeAll_other": "See all {count}", // en
+  "membersSeeAllHint": "Search by name or username", // en
+  "membersSearch": "Search members", // en
+  "membersNoMatch": "No member matches “{query}”", // en
+  "membersFound_one": "{count} member found", // en
+  "membersFound_other": "{count} members found", // en
   "subtitle.group_one": "Nhóm · {count} thành viên",
   "subtitle.group_other": "Nhóm · {count} thành viên",
   "subtitle.channel_one": "Kênh · {count} thành viên",
@@ -29,7 +36,7 @@ export const vi: Translation<typeof en> = {
   "photo.updated": "Đã cập nhật ảnh nhóm",
   "photo.removed": "Đã xóa ảnh nhóm",
   "action.audio": "Âm thanh",
-  "action.video": "Video",
+  "action.video": "Video", // en
   "action.schedule": "Lên lịch",
   "action.addPeople": "Thêm người",
   "addNoMatch": "Không có ai trên Parley khớp với nội dung đó.",
@@ -203,6 +210,11 @@ export const vi: Translation<typeof en> = {
   "translate.tipOne": "Để dịch một tin nhắn, hãy nhấn giữ tin nhắn đó, rồi chọn Dịch.",
   "translate.tipOriginal": "Dưới bản dịch, hãy chạm vào Hiện bản gốc để xem nội dung như lúc được gửi.",
   "translate.tipPrivacy": "Dịch vụ dịch của Parley thực hiện việc dịch. Chỉ mình bạn thấy kết quả, và tin nhắn của bạn được gửi đúng như bạn đã viết.",
+  "translate.tipDevice": "Thiết bị này sẽ dịch khi có thể, nên nội dung vẫn nằm trên thiết bị. Chỉ bạn thấy kết quả, còn tin nhắn của bạn được gửi đi đúng như bạn đã viết.",
+  "translate.server": "Dùng máy chủ của Parley",
+  "translate.serverOn": "Khi thiết bị này không dịch được, nội dung sẽ được gửi đến máy chủ Parley và không được lưu lại.",
+  "translate.serverOff": "Chỉ thiết bị này dịch. Những tin nhắn nó không dịch được sẽ giữ nguyên.",
+  "translate.serverAsk": "Parley sẽ hỏi bạn lần đầu tiên thiết bị này không dịch được một tin nhắn.",
   "privacy.name": "Quyền riêng tư trò chuyện",
   "privacy.onShort": "Không xuất, chuyển tiếp hoặc lưu phương tiện",
   "privacy.offShort": "Ngừng xuất, chuyển tiếp và lưu phương tiện",
@@ -323,6 +335,19 @@ export const vi: Translation<typeof en> = {
   "notify.vibrateLong": "Dài",
   "notify.vibrateNone": "Thiết bị này không rung cho Parley. Lựa chọn vẫn áp dụng trên điện thoại của bạn.",
   "notify.vibrateHint": "Tin nhắn trong trò chuyện này sẽ rung như vậy khi Parley đang mở, và thông báo cũng vậy nếu điện thoại cho phép.",
+  "mediaDownload.title": "Tự động tải xuống phương tiện",
+  "mediaDownload.default": "Mặc định",
+  "mediaDownload.always": "Luôn luôn",
+  "mediaDownload.never": "Không bao giờ",
+  "mediaDownload.defaultSub": "Theo danh sách của bạn trong Cài đặt cho từng mạng",
+  "mediaDownload.alwaysSub": "Ảnh, video, âm thanh và tài liệu tự tải trên mọi mạng",
+  "mediaDownload.alwaysGroupSub": "Mọi thứ tự tải trên mọi mạng, từ tất cả mọi người ở đây, dù có trong danh bạ hay không",
+  "mediaDownload.neverSub": "Mọi thứ chờ đến khi bạn nhấn vào",
+  "mediaDownload.rowDefault": "Mặc định: theo Cài đặt",
+  "mediaDownload.rowAlways": "Luôn luôn: tự tải",
+  "mediaDownload.rowNever": "Không bao giờ: chờ bạn nhấn",
+  "mediaDownload.note": "Phương tiện của chính bạn luôn hiển thị. Tệp trên 100 MB luôn chờ bạn nhấn.",
+  "mediaDownload.waitingNote": "Cho đến khi bạn chấp nhận cuộc trò chuyện này, phương tiện từ những người không có trong danh bạ của bạn sẽ chờ bạn nhấn, dù bạn chọn gì ở đây.",
   "notify.summary": "{tone} · Rung {vibration}",
   "notify.note": "Chỉ cho trò chuyện này, trên mọi thiết bị của bạn. Khi Parley đã đóng, thông báo dùng âm thanh của điện thoại, và đến lặng lẽ nếu trò chuyện được đặt là Im lặng.",
   "common.title_one": "{count} nhóm chung",
@@ -333,8 +358,8 @@ export const vi: Translation<typeof en> = {
   "common.all_other": "Xem tất cả {count}",
   "common.less": "Thu gọn",
   "common.justYou": "Bạn và {name}",
-  "common.withMore_one": "{names} +{count}",
-  "common.withMore_other": "{names} +{count}",
+  "common.withMore_one": "{names} +{count}", // en
+  "common.withMore_other": "{names} +{count}", // en
   "encryption.groupReactions": "Cảm xúc",
   "encryption.groupOpen": "Chưa được mã hóa đầu cuối: ảnh nhóm, ai ở trong nhóm và ai là quản trị viên, cùng những tin nhắn được ghim (không phải nội dung của chúng).",
   "encryption.tabCode": "Mã",
@@ -354,74 +379,49 @@ export const vi: Translation<typeof en> = {
   "encryption.scan.otherBody": "Hãy nhờ {name} mở mã an toàn của trò chuyện giữa hai bạn và cho bạn xem mã.",
   "encryption.scan.noCamera": "Camera không khả dụng",
   "encryption.scan.noCameraBody": "Hãy cho phép Parley dùng camera, hoặc so sánh các số với {name}.",
-  "encryption.directory.checking": "Checking Parley’s key directory…", // en
-  "encryption.directory.checked": "Checked in Parley’s key directory · {when}", // en
-  "encryption.directory.unchecked": "Not checked in Parley’s key directory yet", // en
-  "encryption.directory.how": "How this works", // en
-  "encryption.directory.failed": "These keys don’t match Parley’s key directory", // en
-  "encryption.directory.failedBody": "Your app couldn’t confirm that the keys it was given for {name} are the ones Parley lists for everyone. Compare safety numbers in person before you share anything private.", // en
-  "encryption.directory.howTitle": "Key directory", // en
-  "encryption.directory.howHeading": "Everyone sees the same list of keys", // en
-  "encryption.directory.howIntro": "Your app checked that the keys it uses to encrypt to {name} are in Parley’s key directory.", // en
-  "encryption.directory.howFailed": "This time the check failed: the keys your app was given for {name} weren’t in the list everyone sees, or the list wasn’t the one your app saw before.", // en
-  "encryption.directory.howList": "The key directory is a public list of every key Parley hands out. Keys are only ever added to it. Nothing in it can be changed or taken out.", // en
-  "encryption.directory.howSame": "Everyone’s app sees the same list. Each time yours looks, it checks that the list has only grown since the last time.", // en
-  "encryption.directory.howFool": "To slip in a key that isn’t {name}’s, Parley would have to show different lists to different people. Your app checks for that.", // en
-  "encryption.directory.howOwn": "{name}’s app watches the list for their own account and warns them if a key shows up that isn’t one of their devices. Yours does the same for you.", // en
-  "encryption.directory.howFoot": "This happens on its own, in the background. Comparing safety numbers in person is still the surest check.", // en
-  "translate.tipDevice": "This device does the translating when it can, so the words stay on it. Only you see the result, and your own messages go as you wrote them.", // en
-  "translate.server": "Use Parley’s server", // en
-  "translate.serverOn": "When this device can’t, the words go to Parley’s server, which keeps nothing.", // en
-  "translate.serverOff": "Only this device translates. Messages it can’t do stay as they are.", // en
-  "translate.serverAsk": "Parley asks the first time this device can’t translate a message.", // en
-  "business.mark": "Business", // en
-  "business.markLabel": "Business account", // en
-  "business.hours": "Hours", // en
-  "business.openNow": "Open now", // en
-  "business.closedNow": "Closed now", // en
-  "business.awayNow": "Away right now", // en
-  "business.closesAt": "Closes at {time}", // en
-  "business.opensToday": "Opens today at {time}", // en
-  "business.opensTomorrow": "Opens tomorrow at {time}", // en
-  "business.opensOn": "Opens {day} at {time}", // en
-  "business.allDay": "Open 24 hours", // en
-  "business.closedDay": "Closed", // en
+  "encryption.directory.checking": "Đang kiểm tra danh bạ khóa của Parley…",
+  "encryption.directory.checked": "Đã kiểm tra trong danh bạ khóa của Parley · {when}",
+  "encryption.directory.unchecked": "Chưa được kiểm tra trong danh bạ khóa của Parley",
+  "encryption.directory.how": "Cách hoạt động",
+  "encryption.directory.failed": "Các khóa này không khớp với danh bạ khóa của Parley",
+  "encryption.directory.failedBody": "Ứng dụng của bạn không xác nhận được rằng các khóa nhận được cho {name} chính là khóa mà Parley liệt kê cho mọi người. Hãy so sánh mã an toàn trực tiếp trước khi chia sẻ bất cứ điều gì riêng tư.",
+  "encryption.directory.howTitle": "Danh bạ khóa",
+  "encryption.directory.howHeading": "Mọi người đều thấy cùng một danh sách khóa",
+  "encryption.directory.howIntro": "Ứng dụng của bạn đã kiểm tra rằng các khóa dùng để mã hóa tin nhắn gửi {name} có trong danh bạ khóa của Parley.",
+  "encryption.directory.howFailed": "Lần này việc kiểm tra thất bại: các khóa mà ứng dụng của bạn nhận được cho {name} không có trong danh sách mà mọi người thấy, hoặc danh sách đó không phải danh sách ứng dụng của bạn đã thấy trước đó.",
+  "encryption.directory.howList": "Danh bạ khóa là danh sách công khai của mọi khóa mà Parley cấp. Khóa chỉ được thêm vào, không có gì trong đó có thể bị thay đổi hay xóa bỏ.",
+  "encryption.directory.howSame": "Ứng dụng của mọi người đều thấy cùng một danh sách. Mỗi lần ứng dụng của bạn xem, nó kiểm tra xem danh sách chỉ dài thêm so với lần trước.",
+  "encryption.directory.howFool": "Để lén đưa vào một khóa không phải của {name}, Parley sẽ phải cho những người khác nhau xem những danh sách khác nhau. Ứng dụng của bạn kiểm tra điều đó.",
+  "encryption.directory.howOwn": "Ứng dụng của {name} theo dõi danh sách cho tài khoản của họ và cảnh báo nếu xuất hiện một khóa không thuộc thiết bị nào của họ. Ứng dụng của bạn cũng làm như vậy cho bạn.",
+  "encryption.directory.howFoot": "Việc này tự diễn ra ở chế độ nền. So sánh mã an toàn trực tiếp vẫn là cách kiểm tra chắc chắn nhất.",
+  "business.mark": "Doanh nghiệp",
+  "business.markLabel": "Tài khoản doanh nghiệp",
+  "business.hours": "Giờ mở cửa",
+  "business.openNow": "Đang mở cửa",
+  "business.closedNow": "Đang đóng cửa",
+  "business.awayNow": "Hiện đang vắng mặt",
+  "business.closesAt": "Đóng cửa lúc {time}",
+  "business.opensToday": "Mở cửa hôm nay lúc {time}",
+  "business.opensTomorrow": "Mở cửa ngày mai lúc {time}",
+  "business.opensOn": "Mở cửa {day} lúc {time}",
+  "business.allDay": "Mở cửa 24 giờ",
+  "business.closedDay": "Đóng cửa",
   "business.dayHours": "{open} – {close}", // en
-  "business.theirTime": "Times are {city} time", // en
-  "business.address": "Address", // en
-  "business.website": "Website", // en
+  "business.theirTime": "Giờ theo múi giờ {city}",
+  "business.address": "Địa chỉ",
+  "business.website": "Trang web",
   "business.email": "Email", // en
-  "business.catalogue": "Catalogue", // en
-  "business.catalogueCount_one": "{count} item", // en
-  "business.catalogueCount_other": "{count} items", // en
-  "business.catalogueEmpty": "Nothing in the catalogue yet.", // en
-  "business.catalogueFailed": "The catalogue didn’t load.", // en
-  "business.publicNote": "A business profile is public. Your chats with a business are end-to-end encrypted, like every chat on Parley.", // en
-  "business.item.ask": "Ask about this", // en
-  "business.item.openLink": "Open link", // en
-  "business.item.noPrice": "Ask for price", // en
-  "business.item.photo": "Photo {n} of {count}", // en
-  "business.item.open": "Open {name}", // en
-  "business.labels": "Labels", // en
-  "business.labelsNone": "None", // en
-  "mediaDownload.title": "Media auto-download", // en
-  "mediaDownload.default": "Default", // en
-  "mediaDownload.always": "Always", // en
-  "mediaDownload.never": "Never", // en
-  "mediaDownload.defaultSub": "As your lists in Settings say for each network", // en
-  "mediaDownload.alwaysSub": "Photos, videos, audio and documents load by themselves on any network", // en
-  "mediaDownload.alwaysGroupSub": "Everything loads by itself on any network, from everyone here, contacts or not", // en
-  "mediaDownload.neverSub": "Everything waits until you tap it", // en
-  "mediaDownload.rowDefault": "Default: as Settings says", // en
-  "mediaDownload.rowAlways": "Always: loads by itself", // en
-  "mediaDownload.rowNever": "Never: waits for a tap", // en
-  "mediaDownload.note": "Your own media always shows. A file over 100 MB always waits for a tap.", // en
-  "mediaDownload.waitingNote": "Until you accept this chat, media from people who aren’t your contacts waits for a tap, whatever you pick here.", // en
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "business.catalogue": "Danh mục sản phẩm",
+  "business.catalogueCount_one": "{count} mặt hàng",
+  "business.catalogueCount_other": "{count} mặt hàng",
+  "business.catalogueEmpty": "Chưa có gì trong danh mục sản phẩm.",
+  "business.catalogueFailed": "Không tải được danh mục sản phẩm.",
+  "business.publicNote": "Hồ sơ doanh nghiệp là công khai. Các cuộc trò chuyện của bạn với doanh nghiệp được mã hóa đầu cuối, như mọi cuộc trò chuyện trên Parley.",
+  "business.item.ask": "Hỏi về mặt hàng này",
+  "business.item.openLink": "Mở liên kết",
+  "business.item.noPrice": "Hỏi giá",
+  "business.item.photo": "Ảnh {n} trên {count}",
+  "business.item.open": "Mở {name}",
+  "business.labels": "Nhãn",
+  "business.labelsNone": "Không có",
 };

@@ -4,7 +4,7 @@ import type { en } from "../../ns/media";
 export const de: Translation<typeof en> = {
   "attach.photos": "Fotos",
   "attach.camera": "Kamera",
-  "attach.audio": "Audio",
+  "attach.audio": "Audio", // en
   "attach.gallery": "Galerie",
   "attach.event": "Termin",
   "sending.photo": "Foto wird gesendet",
@@ -17,8 +17,9 @@ export const de: Translation<typeof en> = {
   "openPhotoOf": "Foto {index} von {count} öffnen",
   "photoUnavailable": "Foto nicht verfügbar",
   "playVideo": "Video abspielen",
-  "videoLength": "Video · {length}",
+  "videoLength": "Video · {length}", // en
   "tapToLoad": "Zum Laden tippen",
+  "notContact": "Nicht in Ihren Kontakten",
   "loadPhoto": "Foto laden",
   "loadPhotos_one": "{count} Foto laden",
   "loadPhotos_other": "{count} Fotos laden",
@@ -55,7 +56,7 @@ export const de: Translation<typeof en> = {
   "editor.draw": "Zeichnen",
   "editor.tools": "Zeichenwerkzeuge",
   "editor.tool.pen": "Stift",
-  "editor.tool.marker": "Marker",
+  "editor.tool.marker": "Marker", // en
   "editor.tool.highlighter": "Textmarker",
   "editor.tool.ruler": "Lineal (gerade Linie)",
   "editor.tool.eraser": "Radierer",
@@ -63,9 +64,9 @@ export const de: Translation<typeof en> = {
   "editor.penSize": "Stiftgröße",
   "editor.font": "Schrift",
   "editor.font.sans": "Serifenlos",
-  "editor.font.serif": "Serif",
+  "editor.font.serif": "Serif", // en
   "editor.font.rounded": "Abgerundet",
-  "editor.font.mono": "Monospace",
+  "editor.font.mono": "Monospace", // en
   "editor.font.impact": "Schmal fett",
   "editor.font.hand": "Handschrift",
   "editor.penWidth": "Stiftbreite {n}",
@@ -76,7 +77,7 @@ export const de: Translation<typeof en> = {
   "editor.color.white": "Weiß",
   "editor.color.black": "Schwarz",
   "editor.color.red": "Rot",
-  "editor.color.orange": "Orange",
+  "editor.color.orange": "Orange", // en
   "editor.color.yellow": "Gelb",
   "editor.color.green": "Grün",
   "editor.color.blue": "Blau",
@@ -85,9 +86,9 @@ export const de: Translation<typeof en> = {
   "editor.look": "Textstil",
   "editor.textPlain": "Einfacher Text",
   "editor.textOutline": "Text mit Kontur",
-  "editor.textField": "Text",
+  "editor.textField": "Text", // en
   "editor.textPlaceholder": "Etwas eingeben",
-  "editor.textItem": "Text: {text}",
+  "editor.textItem": "Text: {text}", // en
   "editor.textHint": "Ziehen zum Verschieben, mit zwei Fingern zum Ändern der Größe oder zum Drehen, Tippen zum Bearbeiten. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe, Eingabe bearbeitet und Entf entfernt den Text.",
   "editor.releaseToDelete": "Loslassen, um den Text zu löschen",
   "viewer.label": "Foto {index} von {count}",
@@ -102,13 +103,13 @@ export const de: Translation<typeof en> = {
   "viewer.closeOnceVideo": "Video zum einmaligen Ansehen schließen",
   "viewer.oncePhoto": "Dieses Foto kann nur einmal angesehen werden",
   "viewer.onceVideo": "Dieses Video kann nur einmal angesehen werden",
-  "viewer.sentAt": "{day}, {time}",
-  "viewer.video": "Video",
+  "viewer.sentAt": "{day}, {time}", // en
+  "viewer.video": "Video", // en
   "viewer.saveVideo": "Video speichern",
   "viewer.fullscreen": "Vollbild",
   "viewer.exitFullscreen": "Vollbild beenden",
   "viewer.play": "Abspielen",
-  "viewer.pause": "Pause",
+  "viewer.pause": "Pause", // en
   "viewer.seek": "Wiedergabeposition",
   "viewer.mute": "Stummschalten",
   "viewer.unmute": "Stummschaltung aufheben",
@@ -132,12 +133,12 @@ export const de: Translation<typeof en> = {
   "sticker.name.eyeRoll": "Augenrollen",
   "sticker.name.awkward": "Peinlich",
   "sticker.name.peeking": "Spähen",
-  "sticker.name.cool": "Cool",
+  "sticker.name.cool": "Cool", // en
   "sticker.name.fire": "Feuer",
   "sticker.name.hundred": "Hundert",
   "sticker.name.eyes": "Augen",
   "sticker.name.hooray": "Hurra",
-  "sticker.name.ok": "OK",
+  "sticker.name.ok": "OK", // en
   "sticker.name.salute": "Salutieren",
   "sticker.name.deal": "Abgemacht",
   "sticker.name.thumbsDown": "Daumen runter",
@@ -155,7 +156,7 @@ export const de: Translation<typeof en> = {
   "sticker.name.hug": "Umarmung",
   "sticker.name.bigHug": "Dicke Umarmung",
   "sticker.name.heartEyesCat": "Verliebte Katze",
-  "sticker.name.rose": "Rose",
+  "sticker.name.rose": "Rose", // en
   "sticker.name.bouquet": "Blumenstrauß",
   "sticker.name.kiss": "Kuss",
   "sticker.name.brokenHeart": "Gebrochenes Herz",
@@ -166,14 +167,14 @@ export const de: Translation<typeof en> = {
   "sticker.name.balloon": "Luftballon",
   "sticker.name.gift": "Geschenk",
   "sticker.name.confetti": "Konfetti",
-  "sticker.name.pinata": "Piñata",
+  "sticker.name.pinata": "Piñata", // en
   "sticker.name.discoBall": "Discokugel",
   "sticker.name.champagne": "Champagner",
   "sticker.name.cheers": "Prost",
   "sticker.name.trophy": "Pokal",
   "sticker.name.goldMedal": "Goldmedaille",
   "sticker.name.sparkles": "Funkeln",
-  "sticker.name.diya": "Diya",
+  "sticker.name.diya": "Diya", // en
   "sticker.name.dancing": "Tanzen",
   "sticker.name.starStruck": "Sternenaugen",
   "sticker.name.graduation": "Abschluss",
@@ -201,7 +202,7 @@ export const de: Translation<typeof en> = {
   "sticker.name.goodMorning": "Guten Morgen",
   "sticker.name.goodNight": "Gute Nacht",
   "sticker.name.coffee": "Kaffee",
-  "sticker.name.chai": "Chai",
+  "sticker.name.chai": "Chai", // en
   "sticker.name.callMe": "Ruf mich an",
   "sticker.name.peace": "Frieden",
   "sticker.name.fingersCrossed": "Daumen drücken",
@@ -220,7 +221,7 @@ export const de: Translation<typeof en> = {
   "sticker.name.seeNoEvil": "Nichts sehen",
   "sticker.name.dog": "Hund",
   "sticker.name.laughingCat": "Lachende Katze",
-  "sticker.name.panda": "Panda",
+  "sticker.name.panda": "Panda", // en
   "sticker.name.fox": "Fuchs",
   "sticker.name.bear": "Bär",
   "sticker.name.lion": "Löwe",
@@ -229,14 +230,14 @@ export const de: Translation<typeof en> = {
   "sticker.name.unicorn": "Einhorn",
   "sticker.name.butterfly": "Schmetterling",
   "sticker.name.sloth": "Faultier",
-  "sticker.name.pizza": "Pizza",
-  "sticker.name.burger": "Burger",
+  "sticker.name.pizza": "Pizza", // en
+  "sticker.name.burger": "Burger", // en
   "sticker.name.doughnut": "Donut",
   "sticker.name.iceCream": "Eis",
   "sticker.name.bubbleTea": "Bubble Tea",
-  "sticker.name.mango": "Mango",
+  "sticker.name.mango": "Mango", // en
   "sticker.name.watermelon": "Wassermelone",
-  "sticker.name.popcorn": "Popcorn",
+  "sticker.name.popcorn": "Popcorn", // en
   "photo.profile": "Profilfoto",
   "photo.group": "Gruppenfoto",
   "photo.channel": "Kanalfoto",
@@ -261,7 +262,7 @@ export const de: Translation<typeof en> = {
   "photo.view": "Foto ansehen",
   "photo.remove": "Foto entfernen",
   "photo.removeAction": "Entfernen",
-  "banner.title": "Banner",
+  "banner.title": "Banner", // en
   "banner.add": "Banner hinzufügen",
   "banner.change": "Banner ändern",
   "banner.upload": "Banner auswählen",
@@ -277,7 +278,7 @@ export const de: Translation<typeof en> = {
   "photo.stageRole": "Zuschneidebereich",
   "photo.zoomOut": "Herauszoomen",
   "photo.zoomIn": "Hineinzoomen",
-  "photo.zoom": "Zoom",
+  "photo.zoom": "Zoom", // en
   "photo.saving": "Wird gespeichert…",
   "photo.save": "Foto speichern",
   "files.title": "Dateien",
@@ -305,7 +306,7 @@ export const de: Translation<typeof en> = {
   "stopDownload": "Download stoppen",
   "attach.scan": "Scannen",
   "scan.title": "Dokument scannen",
-  "scan.fileName": "Scan {date}",
+  "scan.fileName": "Scan {date}", // en
   "scan.fromPhotos": "Fotos auswählen",
   "scan.noCamera": "Die Kamera ist nicht verfügbar",
   "scan.noCameraBody": "Erlauben Sie Parley den Zugriff auf die Kamera, oder scannen Sie Seiten aus Fotos, die Sie bereits aufgenommen haben.",
@@ -328,8 +329,7 @@ export const de: Translation<typeof en> = {
   "scan.filter.color": "Farbe",
   "scan.filter.gray": "Graustufen",
   "scan.send": "Senden",
+  "scan.reading": "Text wird gelesen…",
+  "scan.skipReading": "Text nicht lesen",
   "viewer.playMotion": "Bewegung abspielen",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

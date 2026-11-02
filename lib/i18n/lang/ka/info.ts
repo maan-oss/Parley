@@ -19,6 +19,13 @@ export const ka: Translation<typeof en> = {
   "memberAdmin": "{name}, ადმინისტრატორი",
   "members_one": "{count} წევრი",
   "members_other": "{count} წევრი",
+  "membersSeeAll_one": "See all {count}", // en
+  "membersSeeAll_other": "See all {count}", // en
+  "membersSeeAllHint": "Search by name or username", // en
+  "membersSearch": "Search members", // en
+  "membersNoMatch": "No member matches “{query}”", // en
+  "membersFound_one": "{count} member found", // en
+  "membersFound_other": "{count} members found", // en
   "subtitle.group_one": "ჯგუფი · {count} წევრი",
   "subtitle.group_other": "ჯგუფი · {count} წევრი",
   "subtitle.channel_one": "არხი · {count} წევრი",
@@ -209,6 +216,11 @@ export const ka: Translation<typeof en> = {
   "translate.tipOne": "ერთი შეტყობინების სათარგმნად დააჭირეთ მას და ხანგრძლივად დაიჭირეთ, შემდეგ აირჩიეთ „თარგმნა“.",
   "translate.tipOriginal": "თარგმანის ქვემოთ შეეხეთ „ორიგინალის ჩვენებას“, რომ ნახოთ სიტყვები ისე, როგორც გაიგზავნა.",
   "translate.tipPrivacy": "თარგმნას Parley-ის თარგმნის სერვისი აკეთებს. შედეგს მხოლოდ თქვენ ხედავთ, ხოლო თქვენი შეტყობინებები ისე მიდის, როგორც დაწერეთ.",
+  "translate.tipDevice": "როცა ამ მოწყობილობას შეუძლია, თარგმნას თავად ასრულებს, ამიტომ ტექსტი მასზე რჩება. შედეგს მხოლოდ თქვენ ხედავთ, თქვენი შეტყობინებები კი ისე იგზავნება, როგორც დაწერეთ.",
+  "translate.server": "Parley-ის სერვერის გამოყენება",
+  "translate.serverOn": "როცა ამ მოწყობილობას არ შეუძლია, ტექსტი Parley-ის სერვერზე გადადის, რომელიც არაფერს ინახავს.",
+  "translate.serverOff": "თარგმნის მხოლოდ ეს მოწყობილობა. რასაც ვერ თარგმნის, ისე რჩება.",
+  "translate.serverAsk": "Parley გკითხავთ პირველად, როცა ამ მოწყობილობა შეტყობინებას ვერ თარგმნის.",
   "privacy.name": "ჩატის კონფიდენციალურობა",
   "privacy.onShort": "ექსპორტი, გადაგზავნა და მედიის შენახვა შეუძლებელია",
   "privacy.offShort": "შეწყვიტეთ ექსპორტი, გადაგზავნა და მედიის შენახვა",
@@ -329,6 +341,19 @@ export const ka: Translation<typeof en> = {
   "notify.vibrateLong": "გრძელი",
   "notify.vibrateNone": "ეს მოწყობილობა Parley-სთვის არ ვიბრირებს. არჩევანი თქვენს ტელეფონზე მაინც მოქმედებს.",
   "notify.vibrateHint": "ამ ჩატის შეტყობინება Parley-ის გახსნისას ასე ვიბრირებს, გაფრთხილებები კი — იქ, სადაც ტელეფონი ამის საშუალებას იძლევა.",
+  "mediaDownload.title": "მედიის ავტომატური ჩამოტვირთვა",
+  "mediaDownload.default": "ნაგულისხმევი",
+  "mediaDownload.always": "ყოველთვის",
+  "mediaDownload.never": "არასოდეს",
+  "mediaDownload.defaultSub": "როგორც თქვენი სიები პარამეტრებში თითოეული ქსელისთვის ამბობს",
+  "mediaDownload.alwaysSub": "ფოტოები, ვიდეოები, აუდიო და დოკუმენტები ნებისმიერ ქსელში თავისით იტვირთება",
+  "mediaDownload.alwaysGroupSub": "ყველაფერი ნებისმიერ ქსელში თავისით იტვირთება, აქ ყველასგან, კონტაქტებისგან თუ არაკონტაქტებისგან",
+  "mediaDownload.neverSub": "ყველაფერი შეხებას ელოდება",
+  "mediaDownload.rowDefault": "ნაგულისხმევი: როგორც პარამეტრებშია",
+  "mediaDownload.rowAlways": "ყოველთვის: თავისით იტვირთება",
+  "mediaDownload.rowNever": "არასოდეს: შეხებას ელოდება",
+  "mediaDownload.note": "თქვენი საკუთარი მედია ყოველთვის ჩანს. 100 MB-ზე დიდი ფაილი ყოველთვის შეხებას ელოდება.",
+  "mediaDownload.waitingNote": "სანამ ამ ჩატს არ მიიღებთ, ადამიანებისგან, რომლებიც თქვენი კონტაქტები არ არიან, მედია შეხებას ელოდება, რასაც არ უნდა ირჩევდეთ აქ.",
   "notify.summary": "{tone} · ვიბრაცია: {vibration}",
   "notify.note": "მხოლოდ ამ ჩატისთვის, თქვენს ყველა მოწყობილობაზე. Parley-ის დახურვისას გაფრთხილებები ტელეფონის საკუთარ ხმას იყენებს და ჩუმად მოდის, თუ ჩატი უხმოზეა დაყენებული.",
   "common.title_one": "{count} საერთო ჯგუფი",
@@ -360,74 +385,49 @@ export const ka: Translation<typeof en> = {
   "encryption.scan.otherBody": "სთხოვეთ {name}-ს, გახსნას თქვენი ჩატის უსაფრთხოების ნომერი და აჩვენოს კოდი.",
   "encryption.scan.noCamera": "კამერა მიუწვდომელია",
   "encryption.scan.noCameraBody": "მიეცით Parley-ს კამერის გამოყენების ნებართვა ან ნომრები შეადარეთ {name}-თან.",
-  "encryption.directory.checking": "Checking Parley’s key directory…", // en
-  "encryption.directory.checked": "Checked in Parley’s key directory · {when}", // en
-  "encryption.directory.unchecked": "Not checked in Parley’s key directory yet", // en
-  "encryption.directory.how": "How this works", // en
-  "encryption.directory.failed": "These keys don’t match Parley’s key directory", // en
-  "encryption.directory.failedBody": "Your app couldn’t confirm that the keys it was given for {name} are the ones Parley lists for everyone. Compare safety numbers in person before you share anything private.", // en
-  "encryption.directory.howTitle": "Key directory", // en
-  "encryption.directory.howHeading": "Everyone sees the same list of keys", // en
-  "encryption.directory.howIntro": "Your app checked that the keys it uses to encrypt to {name} are in Parley’s key directory.", // en
-  "encryption.directory.howFailed": "This time the check failed: the keys your app was given for {name} weren’t in the list everyone sees, or the list wasn’t the one your app saw before.", // en
-  "encryption.directory.howList": "The key directory is a public list of every key Parley hands out. Keys are only ever added to it. Nothing in it can be changed or taken out.", // en
-  "encryption.directory.howSame": "Everyone’s app sees the same list. Each time yours looks, it checks that the list has only grown since the last time.", // en
-  "encryption.directory.howFool": "To slip in a key that isn’t {name}’s, Parley would have to show different lists to different people. Your app checks for that.", // en
-  "encryption.directory.howOwn": "{name}’s app watches the list for their own account and warns them if a key shows up that isn’t one of their devices. Yours does the same for you.", // en
-  "encryption.directory.howFoot": "This happens on its own, in the background. Comparing safety numbers in person is still the surest check.", // en
-  "translate.tipDevice": "This device does the translating when it can, so the words stay on it. Only you see the result, and your own messages go as you wrote them.", // en
-  "translate.server": "Use Parley’s server", // en
-  "translate.serverOn": "When this device can’t, the words go to Parley’s server, which keeps nothing.", // en
-  "translate.serverOff": "Only this device translates. Messages it can’t do stay as they are.", // en
-  "translate.serverAsk": "Parley asks the first time this device can’t translate a message.", // en
-  "business.mark": "Business", // en
-  "business.markLabel": "Business account", // en
-  "business.hours": "Hours", // en
-  "business.openNow": "Open now", // en
-  "business.closedNow": "Closed now", // en
-  "business.awayNow": "Away right now", // en
-  "business.closesAt": "Closes at {time}", // en
-  "business.opensToday": "Opens today at {time}", // en
-  "business.opensTomorrow": "Opens tomorrow at {time}", // en
-  "business.opensOn": "Opens {day} at {time}", // en
-  "business.allDay": "Open 24 hours", // en
-  "business.closedDay": "Closed", // en
+  "encryption.directory.checking": "Parley-ის გასაღებების დირექტორია მოწმდება…",
+  "encryption.directory.checked": "შემოწმებულია Parley-ის გასაღებების დირექტორიაში · {when}",
+  "encryption.directory.unchecked": "Parley-ის გასაღებების დირექტორიაში ჯერ არ შემოწმებულა",
+  "encryption.directory.how": "როგორ მუშაობს ეს",
+  "encryption.directory.failed": "ეს გასაღებები Parley-ის გასაღებების დირექტორიას არ ემთხვევა",
+  "encryption.directory.failedBody": "თქვენმა აპმა ვერ დაადასტურა, რომ {name}-ისთვის მიღებული გასაღებები ისინია, რომლებსაც Parley ყველასთვის ჩამოთვლის. სანამ რამე პირადს გააზიარებთ, უსაფრთხოების ნომრები პირადად შეადარეთ.",
+  "encryption.directory.howTitle": "გასაღებების დირექტორია",
+  "encryption.directory.howHeading": "ყველა გასაღებების ერთსა და იმავე სიას ხედავს",
+  "encryption.directory.howIntro": "თქვენმა აპმა შეამოწმა, რომ გასაღებები, რომლებითაც {name}-ისთვის შიფრავს, Parley-ის გასაღებების დირექტორიაშია.",
+  "encryption.directory.howFailed": "ამჯერად შემოწმება ჩავარდა: გასაღებები, რომლებიც თქვენმა აპმა {name}-ისთვის მიიღო, არ იყო ყველას მიერ დანახულ სიაში, ან სია არ იყო ის, რომელიც თქვენმა აპმა მანამდე ნახა.",
+  "encryption.directory.howList": "გასაღებების დირექტორია Parley-ის მიერ გაცემული ყველა გასაღების საჯარო სიაა. მას გასაღებები მხოლოდ ემატება. მასში ვერაფერი შეიცვლება და ვერაფერი ამოიღება.",
+  "encryption.directory.howSame": "თითოეული აპი ერთსა და იმავე სიას ხედავს. ყოველ ჯერზე, როცა თქვენი აპი სიას ათვალიერებს, ამოწმებს, რომ წინა ჯერის შემდეგ სია მხოლოდ გაიზარდა.",
+  "encryption.directory.howFool": "რომ ისეთი გასაღები შეეპარებინა, რომელიც {name}-ს არ ეკუთვნის, Parley-ს სხვადასხვა ადამიანისთვის სხვადასხვა სია მოუწევდა ეჩვენებინა. თქვენი აპი ამას ამოწმებს.",
+  "encryption.directory.howOwn": "{name}-ის აპი თავისი ანგარიშისთვის სიას აკვირდება და აფრთხილებს, თუ გამოჩნდება გასაღები, რომელიც მისი მოწყობილობებიდან არცერთს არ ეკუთვნის. თქვენი აპი იგივეს აკეთებს თქვენთვის.",
+  "encryption.directory.howFoot": "ეს თავისით, ფონზე ხდება. უსაფრთხოების ნომრების პირადად შედარება მაინც ყველაზე საიმედო შემოწმებაა.",
+  "business.mark": "ბიზნესი",
+  "business.markLabel": "ბიზნეს ანგარიში",
+  "business.hours": "საათები",
+  "business.openNow": "ახლა ღიაა",
+  "business.closedNow": "ახლა დახურულია",
+  "business.awayNow": "ახლა არ არის ადგილზე",
+  "business.closesAt": "იკეტება {time}-ზე",
+  "business.opensToday": "დღეს იხსნება {time}-ზე",
+  "business.opensTomorrow": "ხვალ იხსნება {time}-ზე",
+  "business.opensOn": "იხსნება {day}, {time}-ზე",
+  "business.allDay": "ღიაა 24 საათი",
+  "business.closedDay": "დახურულია",
   "business.dayHours": "{open} – {close}", // en
-  "business.theirTime": "Times are {city} time", // en
-  "business.address": "Address", // en
-  "business.website": "Website", // en
-  "business.email": "Email", // en
-  "business.catalogue": "Catalogue", // en
-  "business.catalogueCount_one": "{count} item", // en
-  "business.catalogueCount_other": "{count} items", // en
-  "business.catalogueEmpty": "Nothing in the catalogue yet.", // en
-  "business.catalogueFailed": "The catalogue didn’t load.", // en
-  "business.publicNote": "A business profile is public. Your chats with a business are end-to-end encrypted, like every chat on Parley.", // en
-  "business.item.ask": "Ask about this", // en
-  "business.item.openLink": "Open link", // en
-  "business.item.noPrice": "Ask for price", // en
-  "business.item.photo": "Photo {n} of {count}", // en
-  "business.item.open": "Open {name}", // en
-  "business.labels": "Labels", // en
-  "business.labelsNone": "None", // en
-  "mediaDownload.title": "Media auto-download", // en
-  "mediaDownload.default": "Default", // en
-  "mediaDownload.always": "Always", // en
-  "mediaDownload.never": "Never", // en
-  "mediaDownload.defaultSub": "As your lists in Settings say for each network", // en
-  "mediaDownload.alwaysSub": "Photos, videos, audio and documents load by themselves on any network", // en
-  "mediaDownload.alwaysGroupSub": "Everything loads by itself on any network, from everyone here, contacts or not", // en
-  "mediaDownload.neverSub": "Everything waits until you tap it", // en
-  "mediaDownload.rowDefault": "Default: as Settings says", // en
-  "mediaDownload.rowAlways": "Always: loads by itself", // en
-  "mediaDownload.rowNever": "Never: waits for a tap", // en
-  "mediaDownload.note": "Your own media always shows. A file over 100 MB always waits for a tap.", // en
-  "mediaDownload.waitingNote": "Until you accept this chat, media from people who aren’t your contacts waits for a tap, whatever you pick here.", // en
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "business.theirTime": "დრო მითითებულია {city}-ის დროით",
+  "business.address": "მისამართი",
+  "business.website": "ვებსაიტი",
+  "business.email": "ელფოსტა",
+  "business.catalogue": "კატალოგი",
+  "business.catalogueCount_one": "{count} ნივთი",
+  "business.catalogueCount_other": "{count} ნივთი",
+  "business.catalogueEmpty": "კატალოგში ჯერ არაფერია.",
+  "business.catalogueFailed": "კატალოგი ვერ ჩაიტვირთა.",
+  "business.publicNote": "ბიზნეს პროფილი საჯაროა. ბიზნესთან თქვენი ჩატები ბოლომდე დაშიფრულია, Parley-ზე ყველა ჩატის მსგავსად.",
+  "business.item.ask": "ამის შესახებ კითხვა",
+  "business.item.openLink": "ბმულის გახსნა",
+  "business.item.noPrice": "ფასის კითხვა",
+  "business.item.photo": "ფოტო {n} {count}-დან",
+  "business.item.open": "{name}-ის გახსნა",
+  "business.labels": "ლეიბლები",
+  "business.labelsNone": "არცერთი",
 };

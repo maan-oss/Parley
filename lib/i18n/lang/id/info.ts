@@ -9,10 +9,17 @@ export const id: Translation<typeof en> = {
   "channelInfo": "Info saluran",
   "backToChat": "Kembali ke chat",
   "them": "mereka",
-  "admin": "Admin",
-  "memberAdmin": "{name}, admin",
+  "admin": "Admin", // en
+  "memberAdmin": "{name}, admin", // en
   "members_one": "{count} anggota",
   "members_other": "{count} anggota",
+  "membersSeeAll_one": "See all {count}", // en
+  "membersSeeAll_other": "See all {count}", // en
+  "membersSeeAllHint": "Search by name or username", // en
+  "membersSearch": "Search members", // en
+  "membersNoMatch": "No member matches “{query}”", // en
+  "membersFound_one": "{count} member found", // en
+  "membersFound_other": "{count} members found", // en
   "subtitle.group_one": "Grup · {count} anggota",
   "subtitle.group_other": "Grup · {count} anggota",
   "subtitle.channel_one": "Saluran · {count} anggota",
@@ -28,8 +35,8 @@ export const id: Translation<typeof en> = {
   "descriptionHint": "Semua anggota grup dan siapa pun yang membuka tautan undangannya dapat melihat deskripsi.",
   "photo.updated": "Foto grup diperbarui",
   "photo.removed": "Foto grup dihapus",
-  "action.audio": "Audio",
-  "action.video": "Video",
+  "action.audio": "Audio", // en
+  "action.video": "Video", // en
   "action.schedule": "Jadwalkan",
   "action.addPeople": "Tambah orang",
   "addNoMatch": "Tidak ada orang di Parley yang cocok.",
@@ -173,9 +180,9 @@ export const id: Translation<typeof en> = {
   "keys.mute": "Bisukan atau bunyikan video",
   "keys.closeUpdates": "Tutup pembaruan",
   "keys.note": "Pintasan menulis berfungsi di keyboard komputer. Di ponsel, tombol Enter menambahkan baris baru.",
-  "media.tabMedia": "Media",
+  "media.tabMedia": "Media", // en
   "media.tabDocs": "Dokumen",
-  "media.tabAudio": "Audio",
+  "media.tabAudio": "Audio", // en
   "media.emptyAudio": "Belum ada pesan suara",
   "media.emptyAudioText": "Pesan suara yang dibagikan di chat ini akan muncul di sini.",
   "media.tabLinks": "Tautan",
@@ -203,6 +210,11 @@ export const id: Translation<typeof en> = {
   "translate.tipOne": "Untuk menerjemahkan satu pesan saja, tekan lama pesan itu, lalu pilih Terjemahkan.",
   "translate.tipOriginal": "Di bawah terjemahan, ketuk Tampilkan asli untuk melihat kata-kata seperti saat dikirim.",
   "translate.tipPrivacy": "Layanan terjemahan Parley yang menerjemahkan. Hanya Anda yang melihat hasilnya, dan pesan Anda sendiri dikirim sesuai yang Anda tulis.",
+  "translate.tipDevice": "Perangkat ini yang menerjemahkan bila bisa, sehingga kata-katanya tetap di perangkat. Hanya Anda yang melihat hasilnya, dan pesan Anda sendiri terkirim seperti yang Anda tulis.",
+  "translate.server": "Gunakan server Parley",
+  "translate.serverOn": "Jika perangkat ini tidak bisa, kata-katanya dikirim ke server Parley, yang tidak menyimpan apa pun.",
+  "translate.serverOff": "Hanya perangkat ini yang menerjemahkan. Pesan yang tidak bisa diterjemahkan dibiarkan apa adanya.",
+  "translate.serverAsk": "Parley akan bertanya saat pertama kali perangkat ini tidak bisa menerjemahkan pesan.",
   "privacy.name": "Privasi chat",
   "privacy.onShort": "Tanpa ekspor, penerusan, atau penyimpanan media",
   "privacy.offShort": "Hentikan ekspor, penerusan, dan penyimpanan media",
@@ -243,7 +255,7 @@ export const id: Translation<typeof en> = {
   "report.introContact": "Apa yang salah? Pilih alasan yang paling sesuai. {name} tidak akan diberi tahu bahwa Anda melaporkannya.",
   "report.introGroup": "Apa yang salah? Pilih alasan yang paling sesuai. Grup tidak akan diberi tahu bahwa Anda melaporkannya.",
   "report.reasonLabel": "Alasan",
-  "report.reason.spam": "Spam",
+  "report.reason.spam": "Spam", // en
   "report.reason.spamText": "Iklan, tautan, atau pesan yang sama berulang kali yang tidak diinginkan",
   "report.reason.scam": "Penipuan",
   "report.reason.scamText": "Meminta uang, kode, atau kata sandi, atau berpura-pura menjadi orang lain",
@@ -323,6 +335,19 @@ export const id: Translation<typeof en> = {
   "notify.vibrateLong": "Panjang",
   "notify.vibrateNone": "Perangkat ini tidak bergetar untuk Parley. Pilihan ini tetap berlaku di ponsel Anda.",
   "notify.vibrateHint": "Pesan di chat ini bergetar seperti ini saat Parley terbuka, begitu juga notifikasinya jika ponsel mengizinkan.",
+  "mediaDownload.title": "Unduh media otomatis",
+  "mediaDownload.default": "Bawaan",
+  "mediaDownload.always": "Selalu",
+  "mediaDownload.never": "Tidak pernah",
+  "mediaDownload.defaultSub": "Sesuai daftar Anda di Pengaturan untuk setiap jaringan",
+  "mediaDownload.alwaysSub": "Foto, video, audio, dan dokumen dimuat sendiri di jaringan apa pun",
+  "mediaDownload.alwaysGroupSub": "Semuanya dimuat sendiri di jaringan apa pun, dari siapa pun di sini, kontak atau bukan",
+  "mediaDownload.neverSub": "Semuanya menunggu sampai Anda mengetuknya",
+  "mediaDownload.rowDefault": "Bawaan: sesuai Pengaturan",
+  "mediaDownload.rowAlways": "Selalu: dimuat sendiri",
+  "mediaDownload.rowNever": "Tidak pernah: menunggu ketukan",
+  "mediaDownload.note": "Media Anda sendiri selalu ditampilkan. File di atas 100 MB selalu menunggu ketukan.",
+  "mediaDownload.waitingNote": "Sampai Anda menerima chat ini, media dari orang yang bukan kontak Anda menunggu ketukan, apa pun pilihan Anda di sini.",
   "notify.summary": "{tone} · getaran {vibration}",
   "notify.note": "Khusus untuk chat ini, di semua perangkat Anda. Saat Parley ditutup, notifikasi memakai suara ponsel sendiri, dan masuk diam-diam jika chat disetel ke Senyap.",
   "common.title_one": "{count} grup yang sama",
@@ -333,8 +358,8 @@ export const id: Translation<typeof en> = {
   "common.all_other": "Lihat semua {count}",
   "common.less": "Tampilkan lebih sedikit",
   "common.justYou": "Anda dan {name}",
-  "common.withMore_one": "{names} +{count}",
-  "common.withMore_other": "{names} +{count}",
+  "common.withMore_one": "{names} +{count}", // en
+  "common.withMore_other": "{names} +{count}", // en
   "encryption.groupReactions": "Reaksi",
   "encryption.groupOpen": "Belum dienkripsi secara end-to-end: foto grup, siapa saja anggota grup dan siapa adminnya, serta pesan mana yang disematkan (bukan isinya).",
   "encryption.tabCode": "Kode",
@@ -354,74 +379,49 @@ export const id: Translation<typeof en> = {
   "encryption.scan.otherBody": "Minta {name} membuka nomor keamanan chat Anda berdua dan menunjukkan kodenya.",
   "encryption.scan.noCamera": "Kamera tidak tersedia",
   "encryption.scan.noCameraBody": "Izinkan Parley menggunakan kamera, atau bandingkan angkanya dengan {name}.",
-  "encryption.directory.checking": "Checking Parley’s key directory…", // en
-  "encryption.directory.checked": "Checked in Parley’s key directory · {when}", // en
-  "encryption.directory.unchecked": "Not checked in Parley’s key directory yet", // en
-  "encryption.directory.how": "How this works", // en
-  "encryption.directory.failed": "These keys don’t match Parley’s key directory", // en
-  "encryption.directory.failedBody": "Your app couldn’t confirm that the keys it was given for {name} are the ones Parley lists for everyone. Compare safety numbers in person before you share anything private.", // en
-  "encryption.directory.howTitle": "Key directory", // en
-  "encryption.directory.howHeading": "Everyone sees the same list of keys", // en
-  "encryption.directory.howIntro": "Your app checked that the keys it uses to encrypt to {name} are in Parley’s key directory.", // en
-  "encryption.directory.howFailed": "This time the check failed: the keys your app was given for {name} weren’t in the list everyone sees, or the list wasn’t the one your app saw before.", // en
-  "encryption.directory.howList": "The key directory is a public list of every key Parley hands out. Keys are only ever added to it. Nothing in it can be changed or taken out.", // en
-  "encryption.directory.howSame": "Everyone’s app sees the same list. Each time yours looks, it checks that the list has only grown since the last time.", // en
-  "encryption.directory.howFool": "To slip in a key that isn’t {name}’s, Parley would have to show different lists to different people. Your app checks for that.", // en
-  "encryption.directory.howOwn": "{name}’s app watches the list for their own account and warns them if a key shows up that isn’t one of their devices. Yours does the same for you.", // en
-  "encryption.directory.howFoot": "This happens on its own, in the background. Comparing safety numbers in person is still the surest check.", // en
-  "translate.tipDevice": "This device does the translating when it can, so the words stay on it. Only you see the result, and your own messages go as you wrote them.", // en
-  "translate.server": "Use Parley’s server", // en
-  "translate.serverOn": "When this device can’t, the words go to Parley’s server, which keeps nothing.", // en
-  "translate.serverOff": "Only this device translates. Messages it can’t do stay as they are.", // en
-  "translate.serverAsk": "Parley asks the first time this device can’t translate a message.", // en
-  "business.mark": "Business", // en
-  "business.markLabel": "Business account", // en
-  "business.hours": "Hours", // en
-  "business.openNow": "Open now", // en
-  "business.closedNow": "Closed now", // en
-  "business.awayNow": "Away right now", // en
-  "business.closesAt": "Closes at {time}", // en
-  "business.opensToday": "Opens today at {time}", // en
-  "business.opensTomorrow": "Opens tomorrow at {time}", // en
-  "business.opensOn": "Opens {day} at {time}", // en
-  "business.allDay": "Open 24 hours", // en
-  "business.closedDay": "Closed", // en
+  "encryption.directory.checking": "Memeriksa direktori kunci Parley…",
+  "encryption.directory.checked": "Diperiksa di direktori kunci Parley · {when}",
+  "encryption.directory.unchecked": "Belum diperiksa di direktori kunci Parley",
+  "encryption.directory.how": "Cara kerjanya",
+  "encryption.directory.failed": "Kunci ini tidak cocok dengan direktori kunci Parley",
+  "encryption.directory.failedBody": "Aplikasi Anda tidak bisa memastikan bahwa kunci yang diberikan untuk {name} sama dengan yang dicantumkan Parley untuk semua orang. Bandingkan nomor keamanan secara langsung sebelum membagikan hal yang pribadi.",
+  "encryption.directory.howTitle": "Direktori kunci",
+  "encryption.directory.howHeading": "Semua orang melihat daftar kunci yang sama",
+  "encryption.directory.howIntro": "Aplikasi Anda memeriksa bahwa kunci yang dipakai untuk mengenkripsi pesan ke {name} ada di direktori kunci Parley.",
+  "encryption.directory.howFailed": "Kali ini pemeriksaan gagal: kunci yang diberikan ke aplikasi Anda untuk {name} tidak ada di daftar yang dilihat semua orang, atau daftarnya bukan yang pernah dilihat aplikasi Anda sebelumnya.",
+  "encryption.directory.howList": "Direktori kunci adalah daftar publik dari setiap kunci yang dibagikan Parley. Kunci hanya bisa ditambahkan ke dalamnya. Tidak ada yang bisa diubah atau dihapus.",
+  "encryption.directory.howSame": "Aplikasi semua orang melihat daftar yang sama. Setiap kali aplikasi Anda melihatnya, ia memeriksa bahwa daftar itu hanya bertambah sejak terakhir kali.",
+  "encryption.directory.howFool": "Untuk menyelipkan kunci yang bukan milik {name}, Parley harus menampilkan daftar yang berbeda kepada orang yang berbeda. Aplikasi Anda memeriksa hal itu.",
+  "encryption.directory.howOwn": "Aplikasi {name} memantau daftar untuk akunnya sendiri dan memperingatkannya jika ada kunci yang muncul dan bukan milik salah satu perangkatnya. Aplikasi Anda melakukan hal yang sama untuk Anda.",
+  "encryption.directory.howFoot": "Ini berjalan sendiri di latar belakang. Membandingkan nomor keamanan secara langsung tetap pemeriksaan yang paling pasti.",
+  "business.mark": "Bisnis",
+  "business.markLabel": "Akun bisnis",
+  "business.hours": "Jam buka",
+  "business.openNow": "Buka sekarang",
+  "business.closedNow": "Tutup sekarang",
+  "business.awayNow": "Sedang tidak di tempat",
+  "business.closesAt": "Tutup pukul {time}",
+  "business.opensToday": "Buka hari ini pukul {time}",
+  "business.opensTomorrow": "Buka besok pukul {time}",
+  "business.opensOn": "Buka {day} pukul {time}",
+  "business.allDay": "Buka 24 jam",
+  "business.closedDay": "Tutup",
   "business.dayHours": "{open} – {close}", // en
-  "business.theirTime": "Times are {city} time", // en
-  "business.address": "Address", // en
-  "business.website": "Website", // en
+  "business.theirTime": "Waktu mengikuti waktu {city}",
+  "business.address": "Alamat",
+  "business.website": "Situs web",
   "business.email": "Email", // en
-  "business.catalogue": "Catalogue", // en
+  "business.catalogue": "Katalog",
   "business.catalogueCount_one": "{count} item", // en
-  "business.catalogueCount_other": "{count} items", // en
-  "business.catalogueEmpty": "Nothing in the catalogue yet.", // en
-  "business.catalogueFailed": "The catalogue didn’t load.", // en
-  "business.publicNote": "A business profile is public. Your chats with a business are end-to-end encrypted, like every chat on Parley.", // en
-  "business.item.ask": "Ask about this", // en
-  "business.item.openLink": "Open link", // en
-  "business.item.noPrice": "Ask for price", // en
-  "business.item.photo": "Photo {n} of {count}", // en
-  "business.item.open": "Open {name}", // en
-  "business.labels": "Labels", // en
-  "business.labelsNone": "None", // en
-  "mediaDownload.title": "Media auto-download", // en
-  "mediaDownload.default": "Default", // en
-  "mediaDownload.always": "Always", // en
-  "mediaDownload.never": "Never", // en
-  "mediaDownload.defaultSub": "As your lists in Settings say for each network", // en
-  "mediaDownload.alwaysSub": "Photos, videos, audio and documents load by themselves on any network", // en
-  "mediaDownload.alwaysGroupSub": "Everything loads by itself on any network, from everyone here, contacts or not", // en
-  "mediaDownload.neverSub": "Everything waits until you tap it", // en
-  "mediaDownload.rowDefault": "Default: as Settings says", // en
-  "mediaDownload.rowAlways": "Always: loads by itself", // en
-  "mediaDownload.rowNever": "Never: waits for a tap", // en
-  "mediaDownload.note": "Your own media always shows. A file over 100 MB always waits for a tap.", // en
-  "mediaDownload.waitingNote": "Until you accept this chat, media from people who aren’t your contacts waits for a tap, whatever you pick here.", // en
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "business.catalogueCount_other": "{count} item",
+  "business.catalogueEmpty": "Belum ada apa pun di katalog.",
+  "business.catalogueFailed": "Katalog tidak berhasil dimuat.",
+  "business.publicNote": "Profil bisnis bersifat publik. Chat Anda dengan bisnis dienkripsi secara end-to-end, seperti semua chat di Parley.",
+  "business.item.ask": "Tanya tentang ini",
+  "business.item.openLink": "Buka tautan",
+  "business.item.noPrice": "Tanyakan harga",
+  "business.item.photo": "Foto {n} dari {count}",
+  "business.item.open": "Buka {name}",
+  "business.labels": "Label",
+  "business.labelsNone": "Tidak ada",
 };

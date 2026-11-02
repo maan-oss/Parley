@@ -85,13 +85,13 @@ export const pa: Translation<typeof en> = {
   "favorites.rowTitle": "ਮਨਪਸੰਦ",
   "favorites.rowHint": "ਮਨਪਸੰਦ ਵਿੱਚ ਦਿਖਾਇਆ ਜਾਂਦਾ ਹੈ",
   "folders.new": "ਨਵਾਂ ਫ਼ੋਲਡਰ",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
+  "folders.auto": "ਆਪਣੇ-ਆਪ ਜੋੜੋ",
+  "folders.leaveOut": "ਬਾਹਰ ਰੱਖੋ",
+  "folders.rule.groups": "ਸਾਰੇ ਗਰੁੱਪ",
+  "folders.rule.direct": "ਸਾਰੀਆਂ ਇੱਕ-ਨਾਲ-ਇੱਕ ਚੈਟਾਂ",
+  "folders.rule.unread": "ਸਾਰੀਆਂ ਨਾ-ਪੜ੍ਹੀਆਂ ਚੈਟਾਂ",
+  "folders.rule.excludeMuted": "ਮਿਊਟ ਕੀਤੀਆਂ ਚੈਟਾਂ",
+  "folders.rule.excludeRead": "ਤੁਹਾਡੀਆਂ ਪੜ੍ਹੀਆਂ ਹੋਈਆਂ ਚੈਟਾਂ",
   "folders.edit": "ਫ਼ੋਲਡਰ ਬਦਲੋ",
   "folders.name": "ਫ਼ੋਲਡਰ ਦਾ ਨਾਮ",
   "folders.chats": "ਇਸ ਫ਼ੋਲਡਰ ਵਿੱਚ ਚੈਟਾਂ",
@@ -334,11 +334,11 @@ export const pa: Translation<typeof en> = {
   "select.unfavourited_one": "{count} ਚੈਟ ਮਨਪਸੰਦ ਵਿੱਚੋਂ ਹਟਾਈ",
   "select.unfavourited_other": "{count} ਚੈਟਾਂ ਮਨਪਸੰਦ ਵਿੱਚੋਂ ਹਟਾਈਆਂ",
   "alert.reacted": "ਤੁਹਾਡੇ ਸੁਨੇਹੇ 'ਤੇ ਰਿਐਕਟ ਕੀਤਾ",
-  "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.on": "ਲੇਬਲ: {names}",
+  "labels.menu": "ਚੈਟ ਨੂੰ ਲੇਬਲ ਲਾਓ",
+  "labels.sheetTitle": "ਚੈਟ ਨੂੰ ਲੇਬਲ ਲਾਓ",
+  "labels.sheetHint": "ਉਹ ਲੇਬਲ ਚੁਣੋ ਜੋ ਇਸ ਚੈਟ ਉੱਤੇ ਹੋਣੇ ਚਾਹੀਦੇ ਹਨ।",
+  "labels.none": "ਤੁਹਾਡੇ ਕੋਲ ਅਜੇ ਕੋਈ ਲੇਬਲ ਨਹੀਂ ਹੈ। ਇੱਕ ਬਣਾਓ, ਫਿਰ ਉਸਨੂੰ ਇਸ ਚੈਟ ਉੱਤੇ ਲਾਓ।",
+  "labels.new": "ਨਵਾਂ ਲੇਬਲ",
+  "labels.saved": "ਲੇਬਲ ਸੇਵ ਹੋ ਗਏ",
 };

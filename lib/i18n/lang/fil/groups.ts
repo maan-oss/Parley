@@ -67,8 +67,8 @@ export const fil: Translation<typeof en> = {
   "admin.onlyAdmins": "Admin lang",
   "admin.note": "Laging magagawa ng mga admin ang lahat ng ito. Makikita ng lahat sa grupo ang mga pagbabago.",
   "admin.tags": "Itakda ang mga tag ng miyembro",
-  "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
+  "admin.viral": "Mag-share ng mga mensaheng maraming beses nang na-forward",
+  "admin.viralText": "Madalas dumating ang mga chain message at tsismis bilang “Maraming beses nang na-forward”. Kapag Admin lang ang pinili, hindi ito mai-forward ng ibang miyembro sa grupong ito.",
   "admin.tagsText": "Lahat: bawat miyembro ang magtatakda ng sarili niyang tag, at maitatakda ng mga admin ang tag ng kahit sino. Admin lang: admin lang ang magtatakda ng mga tag.",
   "tags.yours": "Ang iyong tag ng miyembro",
   "tags.addHint": "Maikling label sa tabi ng pangalan mo rito, gaya ng “Ingat-yaman”",

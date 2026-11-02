@@ -67,6 +67,8 @@ export const ja: Translation<typeof en> = {
   "admin.onlyAdmins": "管理者のみ",
   "admin.note": "管理者は常にこれらすべてができます。変更内容は、全員のグループに表示されます。",
   "admin.tags": "メンバータグの設定",
+  "admin.viral": "何度も転送されたメッセージの共有",
+  "admin.viralText": "チェーンメッセージやデマは、「何度も転送されています」と表示されて届くことがよくあります。「管理者のみ」にすると、他のメンバーはそうしたメッセージをこのグループに転送できません。",
   "admin.tagsText": "全員：各メンバーが自分のタグを設定し、管理者は誰のタグでも設定できます。管理者のみ：管理者だけがタグを設定します。",
   "tags.yours": "あなたのメンバータグ",
   "tags.addHint": "「会計係」のように、このグループであなたの名前の横に表示される短いラベル",
@@ -116,7 +118,7 @@ export const ja: Translation<typeof en> = {
   "refused.sent": "招待リンクを送信しました",
   "refused.sentTo_one": "{count}人に招待リンクを送信しました",
   "refused.sentTo_other": "{count}人に招待リンクを送信しました",
-  "refused.ok": "OK",
+  "refused.ok": "OK", // en
   "broadcast.recipients_one": "宛先 {count}人",
   "broadcast.recipients_other": "宛先 {count}人",
   "broadcast.separator": "、",
@@ -154,7 +156,7 @@ export const ja: Translation<typeof en> = {
   "broadcast.readBy": "既読",
   "broadcast.deliveredTo": "配信先",
   "broadcast.notDelivered": "まだ配信されていません",
-  "broadcast.groupCount": "{title} · {count}",
+  "broadcast.groupCount": "{title} · {count}", // en
   "broadcast.sendingToList": "{recipients}に送信しています…",
   "broadcast.at": "{day} {time}",
   "broadcast.backToList": "リストに戻る",
@@ -184,6 +186,4 @@ export const ja: Translation<typeof en> = {
   "safety.stay": "残る",
   "safety.quiet": "あなたが選ぶまで、メッセージは非表示のままで、通知音も鳴りません。",
   "safety.left": "グループを退出しました",
-  "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
 };

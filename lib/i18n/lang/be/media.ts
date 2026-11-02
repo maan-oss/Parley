@@ -26,6 +26,7 @@ export const be: Translation<typeof en> = {
   "playVideo": "Прайграць відэа",
   "videoLength": "Відэа · {length}",
   "tapToLoad": "Націсніце, каб загрузіць",
+  "notContact": "Няма ў вашых кантактах",
   "loadPhoto": "Загрузіць фота",
   "loadPhotos_one": "Загрузіць {count} фота",
   "loadPhotos_other": "Загрузіць {count} фота",
@@ -343,8 +344,7 @@ export const be: Translation<typeof en> = {
   "scan.filter.color": "Каляровы",
   "scan.filter.gray": "Адценні шэрага",
   "scan.send": "Адправіць",
+  "scan.reading": "Счытваем тэкст…",
+  "scan.skipReading": "Прапусціць счытванне тэксту",
   "viewer.playMotion": "Прайграць рух",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

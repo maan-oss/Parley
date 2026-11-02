@@ -75,6 +75,8 @@ export const ru: Translation<typeof en> = {
   "admin.onlyAdmins": "Только администраторы",
   "admin.note": "Администраторы могут делать всё из этого списка. Изменения видны всем в группе.",
   "admin.tags": "Задавать метки участников",
+  "admin.viral": "Пересылка сообщений «Много раз пересылалось»",
+  "admin.viralText": "Цепочки сообщений и слухи часто приходят с пометкой «Много раз пересылалось». Если выбрано «Только администраторы», остальные участники не смогут пересылать такие сообщения в эту группу.",
   "admin.tagsText": "Все: каждый участник задаёт свою метку, а администраторы — любую. Только администраторы: метки задают только администраторы.",
   "tags.yours": "Ваша метка участника",
   "tags.addHint": "Короткая подпись рядом с вашим именем в этой группе, например «Казначей»",
@@ -130,12 +132,12 @@ export const ru: Translation<typeof en> = {
   "refused.sent": "Ссылка-приглашение отправлена",
   "refused.sentTo_one": "Ссылка-приглашение отправлена {count} человеку",
   "refused.sentTo_other": "Ссылка-приглашение отправлена {count} людям",
-  "refused.ok": "OK",
+  "refused.ok": "OK", // en
   "broadcast.recipients_one": "{count} получатель",
   "broadcast.recipients_other": "{count} получателя",
   "broadcast.recipients_few": "{count} получателя",
   "broadcast.recipients_many": "{count} получателей",
-  "broadcast.separator": ", ",
+  "broadcast.separator": ", ", // en
   "broadcast.namesMore": "{names} и ещё {count}",
   "broadcast.chosen": "Выбрано",
   "broadcast.remove": "Убрать: {name}",
@@ -170,9 +172,9 @@ export const ru: Translation<typeof en> = {
   "broadcast.readBy": "Прочитали",
   "broadcast.deliveredTo": "Доставлено",
   "broadcast.notDelivered": "Пока не доставлено",
-  "broadcast.groupCount": "{title} · {count}",
+  "broadcast.groupCount": "{title} · {count}", // en
   "broadcast.sendingToList": "Отправляем: {recipients}…",
-  "broadcast.at": "{day} · {time}",
+  "broadcast.at": "{day} · {time}", // en
   "broadcast.backToList": "Назад к списку",
   "broadcast.subtitle": "Список рассылки · {recipients}",
   "broadcast.created": "Создан {when}",
@@ -204,6 +206,4 @@ export const ru: Translation<typeof en> = {
   "safety.stay": "Остаться",
   "safety.quiet": "Её сообщения скрыты, а уведомления приходят без звука, пока вы не решите.",
   "safety.left": "Вы вышли из группы",
-  "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
 };

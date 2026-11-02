@@ -20,18 +20,18 @@ export const tr: Translation<typeof en> = {
   "interest.faith": "İnanç",
   "interest.parenting": "Ebeveynlik",
   "interest.food": "Yemek",
-  "interest.fitness": "Fitness",
+  "interest.fitness": "Fitness", // en
   "interest.gardening": "Bahçecilik",
   "interest.pets": "Evcil hayvanlar",
   "interest.volunteering": "Gönüllülük",
-  "interest.yoga": "Yoga",
+  "interest.yoga": "Yoga", // en
   "interest.hiking": "Doğa yürüyüşü",
   "interest.cycling": "Bisiklet",
-  "interest.badminton": "Badminton",
+  "interest.badminton": "Badminton", // en
   "interest.dance": "Dans",
   "interest.singing": "Şarkı söyleme",
   "interest.tv": "Diziler",
-  "interest.anime": "Anime",
+  "interest.anime": "Anime", // en
   "interest.writing": "Yazarlık",
   "interest.fashion": "Moda",
   "interest.science": "Bilim",
@@ -47,7 +47,7 @@ export const tr: Translation<typeof en> = {
   "interestGroup.world": "Seyahat ve topluluk",
   "within": "{km} km içinde",
   "kmUnder": "1 km’den yakın",
-  "range.km": "{km} km",
+  "range.km": "{km} km", // en
   "range.2": "Mahalleniz",
   "range.10": "Semtiniz",
   "range.25": "Şehriniz",
@@ -127,7 +127,7 @@ export const tr: Translation<typeof en> = {
   "reason.nearbyUnder": "Size 1 km’den yakın",
   "reason.language": "{languages} konuşur",
   "reason.interest": "{interests} seviyor",
-  "reason.mutual_one": "{count} friend in common", // en
+  "reason.mutual_one": "{count} ortak arkadaş",
   "reason.mutual_other": "{count} ortak arkadaş",
   "sayHi.title": "{name} kişisine selam verin",
   "sayHi.text": "İsterseniz kısa bir not ekleyin. {name} kabul edebilir ya da reddedebilir. Reddederse kimseye bildirilmez ve {days} gün sonra yeniden isteyebilirsiniz.",
@@ -170,15 +170,15 @@ export const tr: Translation<typeof en> = {
   "translate.same": "Bu mesaj zaten {language} dilinde.",
   "translate.autoTitle": "Yeni mesajları çevir",
   "translate.autoText": "Bu sohbetteki başkalarının mesajları geldikçe {language} dilinde görünür. Çeviriyi yalnızca siz görürsünüz.",
-  "translate.labelPhone": "Translated to {language} on this phone", // en
-  "translate.labelDevice": "Translated to {language} on this device", // en
-  "translate.labelServer": "Translated to {language} by Parley’s server", // en
-  "translate.downloading": "Getting {language} ready on this device…", // en
-  "translate.downloadingPercent": "Getting {language} ready on this device… {percent}", // en
-  "translate.downloadingPhone": "Getting {language} ready on this phone…", // en
-  "translate.tapToStart": "Translate to {language} on this device", // en
-  "translate.serverTitle": "Translate with Parley’s server?", // en
-  "translate.serverBody": "The message’s words leave this device for translating, and aren’t kept.", // en
-  "translate.serverBodyPhone": "The message’s words leave your phone for translating, and aren’t kept.", // en
-  "translate.notNow": "Not now", // en
+  "translate.labelPhone": "Bu telefonda {language} diline çevrildi",
+  "translate.labelDevice": "Bu cihazda {language} diline çevrildi",
+  "translate.labelServer": "Parley sunucusu tarafından {language} diline çevrildi",
+  "translate.downloading": "{language} bu cihazda hazırlanıyor…",
+  "translate.downloadingPercent": "{language} bu cihazda hazırlanıyor… {percent}",
+  "translate.downloadingPhone": "{language} bu telefonda hazırlanıyor…",
+  "translate.tapToStart": "Bu cihazda {language} diline çevir",
+  "translate.serverTitle": "Parley sunucusuyla çevrilsin mi?",
+  "translate.serverBody": "Mesajın sözcükleri çevrilmek üzere bu cihazdan çıkar ve saklanmaz.",
+  "translate.serverBodyPhone": "Mesajın sözcükleri çevrilmek üzere telefonunuzdan çıkar ve saklanmaz.",
+  "translate.notNow": "Şimdi değil",
 };

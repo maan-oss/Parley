@@ -72,7 +72,7 @@ export const vi: Translation<typeof en> = {
   "scheduled.today": "Gọi hôm nay lúc {time}",
   "scheduled.tomorrow": "Gọi ngày mai lúc {time}",
   "scheduled.on": "Gọi vào {day} lúc {time}",
-  "scheduled.video": "video",
+  "scheduled.video": "video", // en
   "scheduled.voice": "thoại",
   "intro.encrypted": "Tin nhắn và cuộc gọi được mã hóa đầu cuối. Chỉ những người trong trò chuyện này mới có thể đọc, nghe hoặc chia sẻ.",
   "intro.learnMore": "Tìm hiểu thêm",
@@ -111,7 +111,7 @@ export const vi: Translation<typeof en> = {
   "preview.photo": "Ảnh",
   "preview.photos_one": "{count} ảnh",
   "preview.photos_other": "{count} ảnh",
-  "preview.video": "Video",
+  "preview.video": "Video", // en
   "preview.document": "Tài liệu",
   "preview.voice": "Tin nhắn thoại",
   "preview.voiceLength": "Tin nhắn thoại · {seconds} giây",
@@ -157,6 +157,26 @@ export const vi: Translation<typeof en> = {
   "event.remind.open": "Mở sự kiện",
   "event.remind.form": "Nhắc những người tham gia",
   "event.remind.formHint": "Mọi người trả lời Tham gia sẽ được nhắc vào lúc đó. Mỗi người có thể tự đổi lời nhắc của mình.",
+  "event.withGuests_one": "{name} +{count}", // en
+  "event.withGuests_other": "{name} +{count}", // en
+  "event.repeat.weekly": "Hằng tuần",
+  "event.repeat.monthly": "Hằng tháng",
+  "event.repeat.none": "Không lặp lại",
+  "event.repeat.label": "Lặp lại",
+  "event.theirTime": "{time} tại {place}, theo giờ của {name}",
+  "event.yourZoneTime": "{time} tại {place}, nơi bạn tạo sự kiện",
+  "event.guests_one": "Mang theo {count} khách",
+  "event.guests_other": "Mang theo {count} khách",
+  "event.guestLess": "Bớt một khách",
+  "event.guestMore": "Thêm một khách",
+  "event.joinCall": "Tham gia cuộc gọi",
+  "event.details": "Sự kiện về điều gì? (không bắt buộc)",
+  "event.ends": "Kết thúc",
+  "event.endsBefore": "Thời gian kết thúc phải sau thời gian bắt đầu.",
+  "event.allowGuests": "Khách có thể mang theo người khác",
+  "event.callLink": "Thêm liên kết cuộc gọi",
+  "event.callLinkNote": "Mọi người có thể tham gia cuộc gọi video Parley cho sự kiện này ngay từ sự kiện.",
+  "event.callLinkFailed": "Không tạo được liên kết cuộc gọi. Sự kiện chưa được gửi.",
   "event.calendar.action": "Thêm vào lịch",
   "event.calendar.title": "Thêm vào lịch",
   "event.calendar.google": "Google Lịch",
@@ -202,6 +222,21 @@ export const vi: Translation<typeof en> = {
   "voice.pause": "Tạm dừng tin nhắn thoại",
   "voice.yours": "Tin nhắn thoại của bạn",
   "voice.transcript": "Bản chép lời",
+  "voice.transcribe": "Chép lời",
+  "voice.transcriptHere": "Bản chép lời, được tạo ngay trên thiết bị này",
+  "voice.transcribing": "Đang chép lời…",
+  "voice.transcribingPercent": "Đang chép lời… {percent}",
+  "voice.gettingReady": "Đang chuẩn bị {language} trên thiết bị này…",
+  "voice.gettingReadyPhone": "Đang chuẩn bị {language} trên điện thoại này…",
+  "voice.readyLater": "{language} đang được tải xuống điện thoại này. Hãy thử lại sau ít phút.",
+  "voice.cantPhone": "Điện thoại này chưa thể chép lời tin nhắn thoại",
+  "voice.cantBrowser": "Trình duyệt này chưa thể chép lời tin nhắn thoại",
+  "voice.cantLanguage": "Thiết bị này chưa thể chép lời {language}",
+  "voice.cantLanguagePhone": "Điện thoại này chưa thể chép lời {language}",
+  "voice.noWords": "Không nghe thấy lời nào trong tin nhắn thoại này.",
+  "voice.tooLong": "Tin nhắn thoại này quá dài để chép lời trên điện thoại này.",
+  "voice.needsMicrophone": "Android chỉ cho phép Parley chép lời tin nhắn thoại khi có quyền truy cập micro.",
+  "voice.transcribeFailed": "Không thể chép lời tin nhắn thoại này. Hãy thử lại sau giây lát.",
   "voice.theirs": "Một tin nhắn thoại",
   "voice.record": "Ghi tin nhắn thoại",
   "voice.recording": "Đang ghi…",
@@ -241,6 +276,8 @@ export const vi: Translation<typeof en> = {
   "videoNote.theirs": "Một tin nhắn video",
   "mention.message": "Nhắn tin cho {name}",
   "mention.everyone": "Mọi người trong nhóm này",
+  "mention.tag_one": "Nhắc đến · {count} người",
+  "mention.tag_other": "Nhắc đến · {count} người",
   "mention.list": "Nhắc đến ai đó",
   "composer.placeholder": "Tin nhắn",
   "composer.editPlaceholder": "Chỉnh sửa tin nhắn",
@@ -444,6 +481,8 @@ export const vi: Translation<typeof en> = {
   "forward.manyNote": "Đã được chuyển tiếp nhiều lần. Để hạn chế tin đồn lan truyền, mỗi lần chỉ gửi được đến một trò chuyện.",
   "forward.limitChats": "Mỗi lần bạn có thể chuyển tiếp đến tối đa {count} trò chuyện",
   "forward.limitGroups": "Mỗi lần chỉ có thể chuyển tiếp tin nhắn đến một nhóm",
+  "forward.viralOff": "Trong nhóm này, chỉ quản trị viên mới có thể chia sẻ tin nhắn đã được chuyển tiếp nhiều lần",
+  "forward.viralOffShort": "Ở đây chỉ quản trị viên mới có thể chia sẻ tin này",
   "forward.noMatch": "Không có trò chuyện nào khớp với “{query}”",
   "forward.noChats": "Chưa có trò chuyện nào để chuyển tiếp",
   "forward.doneChats_one": "Đã chuyển tiếp đến {count} trò chuyện",
@@ -456,7 +495,7 @@ export const vi: Translation<typeof en> = {
   "preview.paymentRequest": "Yêu cầu thanh toán",
   "pay.preview.request": "Yêu cầu {amount}",
   "pay.preview.send": "Thanh toán {amount}",
-  "pay.preview.withNote": "{line} · {note}",
+  "pay.preview.withNote": "{line} · {note}", // en
   "pay.attach": "Thanh toán",
   "pay.copyId": "Sao chép ID UPI",
   "pay.note.unverified": "Parley không chuyển tiền và không thể thấy các khoản thanh toán. “Đã thanh toán” và “Đã nhận” chỉ là những gì mọi người chạm ở đây, vì vậy hãy kiểm tra ứng dụng UPI hoặc ngân hàng trước khi tin vào đó.",
@@ -533,7 +572,7 @@ export const vi: Translation<typeof en> = {
   "pay.confirm.notSaid": "{name} chưa báo đã thanh toán {amount}. Hãy đánh dấu đã nhận nếu bạn nhận được tiền bằng cách khác.",
   "pay.confirm.check": "Hãy kiểm tra ứng dụng UPI hoặc ngân hàng trước: Parley không thể thấy các khoản thanh toán.",
   "pay.utr": "Mã giao dịch",
-  "pay.utrShort": "UTR {utr}",
+  "pay.utrShort": "UTR {utr}", // en
   "pay.detail.paid": "Đã thanh toán · {time}",
   "pay.detail.received": "Đã nhận · {time}",
   "pay.detail.missing": "Chưa nhận được · {time}",
@@ -552,7 +591,7 @@ export const vi: Translation<typeof en> = {
   "pay.form.total": "Tổng cộng",
   "pay.form.amount": "Số tiền",
   "pay.form.limit": "Tối đa {max} mỗi lần thanh toán",
-  "pay.form.each_one": "{each} from {count} person", // en
+  "pay.form.each_one": "{each} từ {count} người",
   "pay.form.each_other": "Mỗi người {each}, từ {count} người",
   "pay.form.eachWithYou_one": "Mỗi người {each}, chia cho {count} người kể cả bạn",
   "pay.form.eachWithYou_other": "Mỗi người {each}, chia cho {count} người kể cả bạn",
@@ -660,8 +699,8 @@ export const vi: Translation<typeof en> = {
   "wallpaper.bars": "Thanh sọc",
   "wallpaper.moon": "Mặt trăng",
   "wallpaper.bubble.sticker": "Nhãn dán",
-  "wallpaper.bubble.pop": "Pop",
-  "wallpaper.bubble.neon": "Neon",
+  "wallpaper.bubble.pop": "Pop", // en
+  "wallpaper.bubble.neon": "Neon", // en
   "wallpaper.bubble.auto": "Theo chủ đề",
   "wallpaper.cat.basics": "Cơ bản",
   "wallpaper.cat.colours": "Màu sắc",
@@ -681,20 +720,48 @@ export const vi: Translation<typeof en> = {
   "wallpaper.deleteSelected": "Xóa ({n})",
   "wallpaper.photosDeleted": "Đã xóa ảnh",
   "wallpaper.photoN": "Ảnh {n}",
-  "wallpaper.summary": "{wall} · {bubble}",
+  "wallpaper.summary": "{wall} · {bubble}", // en
   "pdf.pageOf": "Trang {n}/{count}",
   "pdf.cantOpen": "Không thể mở PDF này ở đây.",
   "pdf.share": "Chia sẻ",
   "pdf.zoomIn": "Phóng to",
   "pdf.zoomOut": "Thu nhỏ",
-  "pdf.label": "{name}, PDF",
-  "doc.viewerLabel": "{name}",
+  "pdf.copyText": "Sao chép văn bản",
+  "pdf.textCopied": "Đã sao chép văn bản",
+  "pdf.copyFailed": "Không thể sao chép văn bản",
+  "pdf.label": "{name}, PDF", // en
+  "pdf.find.open": "Tìm trong tài liệu",
+  "pdf.find.label": "Tìm trong tài liệu",
+  "pdf.find.placeholder": "Tìm trong tài liệu",
+  "pdf.find.close": "Đóng tìm kiếm",
+  "pdf.find.next": "Kết quả khớp tiếp theo",
+  "pdf.find.previous": "Kết quả khớp trước đó",
+  "pdf.find.count": "{n}/{count}",
+  "pdf.find.countMore": "{n}/{count}+",
+  "pdf.find.none": "Không có kết quả khớp",
+  "pdf.find.searching": "Đang tìm kiếm…",
+  "pdf.pages.show": "Trang",
+  "pdf.pages.page": "Trang {n}",
+  "pdf.pages.hits_one": "Trang {n}, {count} kết quả khớp",
+  "pdf.pages.hits_other": "Trang {n}, {count} kết quả khớp",
+  "doc.viewerLabel": "{name}", // en
   "doc.noPreview": "Parley không thể hiển thị loại tệp này. Hãy mở bằng ứng dụng khác, hoặc lưu lại.",
   "doc.openElsewhere": "Mở bằng ứng dụng khác",
   "doc.cantRead": "Không thể hiển thị tệp này ở đây.",
   "doc.cutShort": "Đang hiển thị phần đầu của một tệp dài. Hãy lưu tệp để xem toàn bộ.",
   "pinSheet.always": "Cho đến khi tôi bỏ ghim",
   "pinned.noEnd": "Cho đến khi có người bỏ ghim",
+  "linkCheck.title": "Hãy kiểm tra liên kết này trước",
+  "linkCheck.lookalike": "Liên kết này dùng tên của {brand}, nhưng dẫn đến {host}, không phải trang web của {brand}. Liên kết lừa đảo thường mượn tên ngân hàng hoặc ứng dụng.",
+  "linkCheck.letters": "Địa chỉ của nó dùng các chữ cái thuộc bảng chữ cái khác nhưng trông giống chữ cái của chúng ta. Đây là chiêu thường dùng để giả làm một trang web bạn quen thuộc.",
+  "linkCheck.number": "Liên kết này dẫn đến một dãy số thay vì tên trang web, điều mà ngân hàng và cửa hàng thật không dùng.",
+  "linkCheck.short": "Đây là liên kết rút gọn, nên bạn không thể biết nó dẫn đi đâu cho đến khi mở.",
+  "linkCheck.app": "Liên kết này tải xuống một tệp ứng dụng. Một ứng dụng từ tin nhắn có thể chiếm quyền điều khiển điện thoại của bạn.",
+  "linkCheck.note": "Parley kiểm tra liên kết ngay trên điện thoại của bạn. Không có thông tin nào về liên kết này được gửi đi đâu cả.",
+  "linkCheck.open": "Vẫn mở",
+  "linkCheck.cancel": "Không mở",
+  "pinNotice": "{name} đã ghim một tin nhắn",
+  "pinNoticeYou": "Bạn đã ghim một tin nhắn",
   "poll.ends": "Thời hạn bình chọn",
   "poll.end.never": "Không bao giờ",
   "poll.end.hour": "Sau 1 giờ",
@@ -703,106 +770,39 @@ export const vi: Translation<typeof en> = {
   "poll.end.week": "Sau 7 ngày",
   "poll.endsAt": "{choice} · Đóng lúc {when}",
   "poll.closed": "Đã đóng bình chọn",
+  "poll.closes": "Đóng lúc {when}",
+  "poll.quiz": "Trắc nghiệm",
+  "poll.hiddenVoters": "Phiếu bầu ẩn danh",
+  "poll.hiddenNote": "Cuộc bình chọn này không hiển thị ai đã bình chọn, kể cả với người tạo ra nó.",
+  "poll.viewResults": "Xem kết quả",
+  "poll.addedBy": "do {name} thêm",
+  "poll.addYours": "Lựa chọn của bạn",
+  "poll.optionExists": "Lựa chọn đó đã có trong cuộc bình chọn",
+  "poll.why": "Lý do:",
+  "poll.answerToSee": "Trả lời để xem kết quả",
+  "poll.rightAnswer": "Đáp án đúng",
+  "poll.quizMode": "Trắc nghiệm",
+  "poll.quizModeNote": "Chọn đáp án đúng. Mọi người sẽ thấy đáp án sau khi trả lời và không thể đổi câu trả lời.",
+  "poll.pickRight": "Đặt {option} làm đáp án đúng",
+  "poll.pickRightFirst": "Chạm vào vòng tròn cạnh đáp án đúng",
+  "poll.explain": "Vì sao đúng (không bắt buộc)",
+  "poll.hideVoters": "Ẩn người đã bình chọn",
+  "poll.hideVotersNote": "Mọi người thấy số phiếu của từng lựa chọn, nhưng không thấy ai đã bình chọn.",
+  "poll.letAdd": "Cho phép mọi người thêm lựa chọn",
   "keyChanged": "Mã an toàn của {name} đã thay đổi. Chạm để kiểm tra.",
-  "pinNotice": "{name} pinned a message", // en
-  "pinNoticeYou": "You pinned a message", // en
-  "poll.closes": "Closes {when}", // en
-  "poll.quiz": "Quiz", // en
-  "poll.hiddenVoters": "Votes are anonymous", // en
-  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
-  "poll.viewResults": "View results", // en
-  "poll.addedBy": "added by {name}", // en
-  "poll.addYours": "Your option", // en
-  "poll.optionExists": "That option is already in the poll", // en
-  "poll.why": "Why:", // en
-  "poll.answerToSee": "Answer to see the results", // en
-  "poll.rightAnswer": "Right answer", // en
-  "poll.quizMode": "Quiz", // en
-  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
-  "poll.pickRight": "Mark {option} as the right answer", // en
-  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
-  "poll.explain": "Why it’s right (optional)", // en
-  "poll.hideVoters": "Hide who voted", // en
-  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
-  "poll.letAdd": "Let people add options", // en
-  "event.withGuests_one": "{name} +{count}", // en
-  "event.withGuests_other": "{name} +{count}", // en
-  "event.repeat.weekly": "Every week", // en
-  "event.repeat.monthly": "Every month", // en
-  "event.repeat.none": "Doesn’t repeat", // en
-  "event.repeat.label": "Repeats", // en
-  "event.theirTime": "{time} in {place}, {name}’s time", // en
-  "event.yourZoneTime": "{time} in {place}, where you made it", // en
-  "event.guests_one": "Bringing {count} guest", // en
-  "event.guests_other": "Bringing {count} guests", // en
-  "event.guestLess": "One guest fewer", // en
-  "event.guestMore": "One more guest", // en
-  "event.joinCall": "Join call", // en
-  "event.details": "What’s it about? (optional)", // en
-  "event.ends": "Ends", // en
-  "event.endsBefore": "It has to end after it starts.", // en
-  "event.allowGuests": "Guests can bring someone", // en
-  "event.callLink": "Add a call link", // en
-  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
-  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
-  "pdf.copyText": "Copy text", // en
-  "pdf.textCopied": "Text copied", // en
-  "pdf.copyFailed": "Couldn’t copy the text", // en
-  "pdf.find.open": "Find in document", // en
-  "pdf.find.label": "Find in document", // en
-  "pdf.find.placeholder": "Find in document", // en
-  "pdf.find.close": "Close find", // en
-  "pdf.find.next": "Next match", // en
-  "pdf.find.previous": "Previous match", // en
-  "pdf.find.count": "{n} of {count}", // en
-  "pdf.find.countMore": "{n} of {count}+", // en
-  "pdf.find.none": "No matches", // en
-  "pdf.find.searching": "Searching…", // en
-  "pdf.pages.show": "Pages", // en
-  "pdf.pages.page": "Page {n}", // en
-  "pdf.pages.hits_one": "Page {n}, {count} match", // en
-  "pdf.pages.hits_other": "Page {n}, {count} matches", // en
-  "linkCheck.title": "Check this link first", // en
-  "linkCheck.lookalike": "It uses {brand}’s name, but it goes to {host}, which isn’t a {brand} website. Scam links often borrow a bank’s or an app’s name.", // en
-  "linkCheck.letters": "Its address uses letters from another alphabet that look like ours. It’s a common trick to pass for a website you know.", // en
-  "linkCheck.number": "It goes to a bare number instead of a website’s name, which real banks and shops don’t use.", // en
-  "linkCheck.short": "It’s a shortened link, so you can’t see where it goes until it opens.", // en
-  "linkCheck.app": "It downloads an app file. An app from a message can take over your phone.", // en
-  "linkCheck.note": "Parley checks links on your phone. Nothing about this link was sent anywhere.", // en
-  "linkCheck.open": "Open anyway", // en
-  "linkCheck.cancel": "Don’t open", // en
-  "mention.tag_one": "Tag · {count} person", // en
-  "mention.tag_other": "Tag · {count} people", // en
-  "voice.transcribe": "Transcribe", // en
-  "voice.transcriptHere": "Transcript, written down on this device", // en
-  "voice.transcribing": "Writing it down…", // en
-  "voice.transcribingPercent": "Writing it down… {percent}", // en
-  "voice.gettingReady": "Getting {language} ready on this device…", // en
-  "voice.gettingReadyPhone": "Getting {language} ready on this phone…", // en
-  "voice.readyLater": "{language} is downloading to this phone. Try again in a little while.", // en
-  "voice.cantPhone": "This phone can’t write down voice messages yet", // en
-  "voice.cantBrowser": "This browser can’t write down voice messages yet", // en
-  "voice.cantLanguage": "This device can’t write down {language} yet", // en
-  "voice.cantLanguagePhone": "This phone can’t write down {language} yet", // en
-  "voice.noWords": "No words were heard in this voice message.", // en
-  "voice.tooLong": "This voice message is too long to write down on this phone.", // en
-  "voice.needsMicrophone": "Android lets Parley write down voice messages only with the microphone permission.", // en
-  "voice.transcribeFailed": "This voice message couldn’t be written down. Try again in a moment.", // en
-  "forward.viralOff": "In this group, only admins can share messages forwarded many times", // en
-  "forward.viralOffShort": "Only admins can share this here", // en
-  "preview.product": "Item", // en
-  "preview.productNamed": "Item · {name}", // en
+  "preview.product": "Mặt hàng",
+  "preview.productNamed": "Mặt hàng · {name}",
   "business.headerLine": "{category} · {seen}", // en
-  "business.greetingNote": "From {name}’s business profile, shown by your app. It isn’t a message, so nothing in your chat changes.", // en
-  "business.awayTitle": "{name} is away", // en
-  "business.awayHide": "Hide", // en
-  "business.asking": "Asking about", // en
-  "business.product.view": "View", // en
-  "business.quick.list": "Quick replies", // en
-  "business.quick.manage": "Manage", // en
-  "business.attach": "Catalogue", // en
-  "business.sendTitle": "Send an item", // en
-  "business.sendEmpty": "Your catalogue is empty. Add items in Settings, under Business tools.", // en
-  "business.sendOpen": "Open Business tools", // en
-  "business.sendFailed": "Your catalogue didn’t load. Try again.", // en
+  "business.greetingNote": "Từ hồ sơ doanh nghiệp của {name}, do ứng dụng của bạn hiển thị. Đây không phải tin nhắn nên cuộc trò chuyện của bạn không thay đổi.",
+  "business.awayTitle": "{name} đang vắng mặt",
+  "business.awayHide": "Ẩn",
+  "business.asking": "Đang hỏi về",
+  "business.product.view": "Xem",
+  "business.quick.list": "Trả lời nhanh",
+  "business.quick.manage": "Quản lý",
+  "business.attach": "Danh mục sản phẩm",
+  "business.sendTitle": "Gửi một mặt hàng",
+  "business.sendEmpty": "Danh mục sản phẩm của bạn đang trống. Hãy thêm mặt hàng trong Cài đặt, ở mục Công cụ doanh nghiệp.",
+  "business.sendOpen": "Mở Công cụ doanh nghiệp",
+  "business.sendFailed": "Không tải được danh mục sản phẩm của bạn. Hãy thử lại.",
 };

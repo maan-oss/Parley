@@ -127,7 +127,7 @@ export const ja: Translation<typeof en> = {
   "reason.nearbyUnder": "あなたから1km未満",
   "reason.language": "{languages}を話します",
   "reason.interest": "{interests}が好き",
-  "reason.mutual_one": "{count} friend in common", // en
+  "reason.mutual_one": "共通の友だち {count}人",
   "reason.mutual_other": "共通の友だち {count}人",
   "sayHi.title": "{name}にあいさつする",
   "sayHi.text": "よければ短いメモを添えてください。{name}は承諾することも断ることもできます。断られた場合、他の人には知らされず、{days}日後に再度送れます。",
@@ -170,15 +170,15 @@ export const ja: Translation<typeof en> = {
   "translate.same": "このメッセージはすでに{language}です。",
   "translate.autoTitle": "新しいメッセージを翻訳",
   "translate.autoText": "このチャットで他の人から届くメッセージは、届いたときに{language}で表示されます。翻訳が見えるのはあなただけです。",
-  "translate.labelPhone": "Translated to {language} on this phone", // en
-  "translate.labelDevice": "Translated to {language} on this device", // en
-  "translate.labelServer": "Translated to {language} by Parley’s server", // en
-  "translate.downloading": "Getting {language} ready on this device…", // en
-  "translate.downloadingPercent": "Getting {language} ready on this device… {percent}", // en
-  "translate.downloadingPhone": "Getting {language} ready on this phone…", // en
-  "translate.tapToStart": "Translate to {language} on this device", // en
-  "translate.serverTitle": "Translate with Parley’s server?", // en
-  "translate.serverBody": "The message’s words leave this device for translating, and aren’t kept.", // en
-  "translate.serverBodyPhone": "The message’s words leave your phone for translating, and aren’t kept.", // en
-  "translate.notNow": "Not now", // en
+  "translate.labelPhone": "このスマートフォンで{language}に翻訳済み",
+  "translate.labelDevice": "この端末で{language}に翻訳済み",
+  "translate.labelServer": "Parley のサーバーで{language}に翻訳済み",
+  "translate.downloading": "この端末で{language}を準備しています…",
+  "translate.downloadingPercent": "この端末で{language}を準備しています… {percent}",
+  "translate.downloadingPhone": "このスマートフォンで{language}を準備しています…",
+  "translate.tapToStart": "この端末で{language}に翻訳",
+  "translate.serverTitle": "Parley のサーバーで翻訳しますか？",
+  "translate.serverBody": "翻訳のため、メッセージの文章がこの端末の外に送信されます。保存はされません。",
+  "translate.serverBodyPhone": "翻訳のため、メッセージの文章がスマートフォンの外に送信されます。保存はされません。",
+  "translate.notNow": "今はしない",
 };

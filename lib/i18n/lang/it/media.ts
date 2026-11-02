@@ -11,7 +11,7 @@ import type { en } from "../../ns/media";
 export const it: Translation<typeof en> = {
   "attach.photos": "Foto",
   "attach.camera": "Fotocamera",
-  "attach.audio": "Audio",
+  "attach.audio": "Audio", // en
   "attach.gallery": "Galleria",
   "attach.event": "Evento",
   "sending.photo": "Invio della foto",
@@ -24,8 +24,9 @@ export const it: Translation<typeof en> = {
   "openPhotoOf": "Apri foto {index} di {count}",
   "photoUnavailable": "Foto non disponibile",
   "playVideo": "Riproduci video",
-  "videoLength": "Video · {length}",
+  "videoLength": "Video · {length}", // en
   "tapToLoad": "Tocchi per caricare",
+  "notContact": "Non è uno dei Suoi contatti",
   "loadPhoto": "Carica foto",
   "loadPhotos_one": "Carica {count} foto",
   "loadPhotos_other": "Carica {count} foto",
@@ -69,8 +70,8 @@ export const it: Translation<typeof en> = {
   "editor.tool.lasso": "Lazo: seleziona e sposta i tratti",
   "editor.penSize": "Dimensione della penna",
   "editor.font": "Carattere",
-  "editor.font.sans": "Sans serif",
-  "editor.font.serif": "Serif",
+  "editor.font.sans": "Sans serif", // en
+  "editor.font.serif": "Serif", // en
   "editor.font.rounded": "Arrotondato",
   "editor.font.mono": "Monospazio",
   "editor.font.impact": "Grassetto condensato",
@@ -109,8 +110,8 @@ export const it: Translation<typeof en> = {
   "viewer.closeOnceVideo": "Chiudi video a visualizzazione singola",
   "viewer.oncePhoto": "Questa foto può essere vista una sola volta",
   "viewer.onceVideo": "Questo video può essere visto una sola volta",
-  "viewer.sentAt": "{day}, {time}",
-  "viewer.video": "Video",
+  "viewer.sentAt": "{day}, {time}", // en
+  "viewer.video": "Video", // en
   "viewer.saveVideo": "Salva video",
   "viewer.fullscreen": "Schermo intero",
   "viewer.exitFullscreen": "Esci da schermo intero",
@@ -144,7 +145,7 @@ export const it: Translation<typeof en> = {
   "sticker.name.hundred": "Cento",
   "sticker.name.eyes": "Occhi",
   "sticker.name.hooray": "Evviva",
-  "sticker.name.ok": "OK",
+  "sticker.name.ok": "OK", // en
   "sticker.name.salute": "Saluto militare",
   "sticker.name.deal": "Affare fatto",
   "sticker.name.thumbsDown": "Pollice in giù",
@@ -175,7 +176,7 @@ export const it: Translation<typeof en> = {
   "sticker.name.confetti": "Coriandoli",
   "sticker.name.pinata": "Pignatta",
   "sticker.name.discoBall": "Palla da discoteca",
-  "sticker.name.champagne": "Champagne",
+  "sticker.name.champagne": "Champagne", // en
   "sticker.name.cheers": "Cin cin",
   "sticker.name.trophy": "Coppa",
   "sticker.name.goldMedal": "Medaglia d’oro",
@@ -227,7 +228,7 @@ export const it: Translation<typeof en> = {
   "sticker.name.seeNoEvil": "Non vedo",
   "sticker.name.dog": "Cane",
   "sticker.name.laughingCat": "Gatto che ride",
-  "sticker.name.panda": "Panda",
+  "sticker.name.panda": "Panda", // en
   "sticker.name.fox": "Volpe",
   "sticker.name.bear": "Orso",
   "sticker.name.lion": "Leone",
@@ -236,14 +237,14 @@ export const it: Translation<typeof en> = {
   "sticker.name.unicorn": "Unicorno",
   "sticker.name.butterfly": "Farfalla",
   "sticker.name.sloth": "Bradipo",
-  "sticker.name.pizza": "Pizza",
+  "sticker.name.pizza": "Pizza", // en
   "sticker.name.burger": "Hamburger",
   "sticker.name.doughnut": "Ciambella",
   "sticker.name.iceCream": "Gelato",
-  "sticker.name.bubbleTea": "Bubble tea",
-  "sticker.name.mango": "Mango",
+  "sticker.name.bubbleTea": "Bubble tea", // en
+  "sticker.name.mango": "Mango", // en
   "sticker.name.watermelon": "Anguria",
-  "sticker.name.popcorn": "Popcorn",
+  "sticker.name.popcorn": "Popcorn", // en
   "photo.profile": "Foto profilo",
   "photo.group": "Foto del gruppo",
   "photo.channel": "Foto del canale",
@@ -268,7 +269,7 @@ export const it: Translation<typeof en> = {
   "photo.view": "Visualizza foto",
   "photo.remove": "Rimuovi foto",
   "photo.removeAction": "Rimuovi",
-  "banner.title": "Banner",
+  "banner.title": "Banner", // en
   "banner.add": "Aggiungi un banner",
   "banner.change": "Cambia banner",
   "banner.upload": "Scegli un banner",
@@ -284,14 +285,14 @@ export const it: Translation<typeof en> = {
   "photo.stageRole": "area di ritaglio",
   "photo.zoomOut": "Riduci",
   "photo.zoomIn": "Ingrandisci",
-  "photo.zoom": "Zoom",
+  "photo.zoom": "Zoom", // en
   "photo.saving": "Salvataggio…",
   "photo.save": "Salva foto",
   "files.title": "File",
   "files.add": "Aggiungi file",
   "files.empty": "Nessun file salvato",
   "files.emptyText": "Salvi foto, video, messaggi vocali e documenti da qualsiasi chat con “Salva nei miei file”, oppure aggiunga qui un file. Solo Lei può vederli.",
-  "files.total_one": "{count} file · {size}",
+  "files.total_one": "{count} file · {size}", // en
   "files.total_other": "{count} file · {size}",
   "files.saved": "Salvato nei miei file",
   "files.uploading": "Caricamento…",
@@ -335,8 +336,7 @@ export const it: Translation<typeof en> = {
   "scan.filter.color": "Colore",
   "scan.filter.gray": "Scala di grigi",
   "scan.send": "Invia",
+  "scan.reading": "Lettura del testo in corso…",
+  "scan.skipReading": "Salta la lettura del testo",
   "viewer.playMotion": "Riproduci movimento",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

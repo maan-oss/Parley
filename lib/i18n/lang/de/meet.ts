@@ -5,7 +5,7 @@ export const de: Translation<typeof en> = {
   "badge_one": "{label}, {count} Anfrage wartet",
   "badge_other": "{label}, {count} Anfragen warten",
   "interest.music": "Musik",
-  "interest.cricket": "Cricket",
+  "interest.cricket": "Cricket", // en
   "interest.football": "Fußball",
   "interest.cooking": "Kochen",
   "interest.running": "Laufen",
@@ -14,24 +14,24 @@ export const de: Translation<typeof en> = {
   "interest.movies": "Filme",
   "interest.books": "Bücher",
   "interest.travel": "Reisen",
-  "interest.gaming": "Gaming",
+  "interest.gaming": "Gaming", // en
   "interest.photography": "Fotografie",
-  "interest.business": "Business",
+  "interest.business": "Business", // en
   "interest.faith": "Glaube",
   "interest.parenting": "Elternsein",
   "interest.food": "Essen",
-  "interest.fitness": "Fitness",
+  "interest.fitness": "Fitness", // en
   "interest.gardening": "Gartenarbeit",
   "interest.pets": "Haustiere",
   "interest.volunteering": "Ehrenamt",
-  "interest.yoga": "Yoga",
+  "interest.yoga": "Yoga", // en
   "interest.hiking": "Wandern",
   "interest.cycling": "Radfahren",
-  "interest.badminton": "Badminton",
+  "interest.badminton": "Badminton", // en
   "interest.dance": "Tanzen",
   "interest.singing": "Singen",
   "interest.tv": "TV-Serien",
-  "interest.anime": "Anime",
+  "interest.anime": "Anime", // en
   "interest.writing": "Schreiben",
   "interest.fashion": "Mode",
   "interest.science": "Wissenschaft",
@@ -47,7 +47,7 @@ export const de: Translation<typeof en> = {
   "interestGroup.world": "Reisen und Gemeinschaft",
   "within": "Im Umkreis von {km} km",
   "kmUnder": "Unter 1 km",
-  "range.km": "{km} km",
+  "range.km": "{km} km", // en
   "range.2": "Ihre Nachbarschaft",
   "range.10": "Ihr Stadtteil",
   "range.25": "Ihre Stadt",
@@ -127,7 +127,7 @@ export const de: Translation<typeof en> = {
   "reason.nearbyUnder": "Unter 1 km von Ihnen entfernt",
   "reason.language": "Spricht {languages}",
   "reason.interest": "Mag {interests}",
-  "reason.mutual_one": "{count} friend in common", // en
+  "reason.mutual_one": "{count} gemeinsamer Freund",
   "reason.mutual_other": "{count} gemeinsame Freunde",
   "sayHi.title": "Hallo an {name} sagen",
   "sayHi.text": "Fügen Sie gern eine kurze Notiz hinzu. {name} kann annehmen oder ablehnen. Bei einer Absage erfährt niemand sonst davon, und Sie können nach {days} Tagen erneut fragen.",
@@ -170,15 +170,15 @@ export const de: Translation<typeof en> = {
   "translate.same": "Diese Nachricht ist bereits in {language}.",
   "translate.autoTitle": "Neue Nachrichten übersetzen",
   "translate.autoText": "Nachrichten von anderen in diesem Chat erscheinen in {language}, sobald sie eingehen. Nur Sie sehen die Übersetzung.",
-  "translate.labelPhone": "Translated to {language} on this phone", // en
-  "translate.labelDevice": "Translated to {language} on this device", // en
-  "translate.labelServer": "Translated to {language} by Parley’s server", // en
-  "translate.downloading": "Getting {language} ready on this device…", // en
-  "translate.downloadingPercent": "Getting {language} ready on this device… {percent}", // en
-  "translate.downloadingPhone": "Getting {language} ready on this phone…", // en
-  "translate.tapToStart": "Translate to {language} on this device", // en
-  "translate.serverTitle": "Translate with Parley’s server?", // en
-  "translate.serverBody": "The message’s words leave this device for translating, and aren’t kept.", // en
-  "translate.serverBodyPhone": "The message’s words leave your phone for translating, and aren’t kept.", // en
-  "translate.notNow": "Not now", // en
+  "translate.labelPhone": "Auf diesem Telefon in {language} übersetzt",
+  "translate.labelDevice": "Auf diesem Gerät in {language} übersetzt",
+  "translate.labelServer": "Vom Parley-Server in {language} übersetzt",
+  "translate.downloading": "{language} wird auf diesem Gerät vorbereitet…",
+  "translate.downloadingPercent": "{language} wird auf diesem Gerät vorbereitet… {percent}",
+  "translate.downloadingPhone": "{language} wird auf diesem Telefon vorbereitet…",
+  "translate.tapToStart": "Auf diesem Gerät in {language} übersetzen",
+  "translate.serverTitle": "Mit dem Parley-Server übersetzen?",
+  "translate.serverBody": "Zum Übersetzen verlassen die Wörter der Nachricht dieses Gerät. Sie werden nicht gespeichert.",
+  "translate.serverBodyPhone": "Zum Übersetzen verlassen die Wörter der Nachricht Ihr Telefon. Sie werden nicht gespeichert.",
+  "translate.notNow": "Nicht jetzt",
 };

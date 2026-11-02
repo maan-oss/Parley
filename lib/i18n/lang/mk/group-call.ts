@@ -46,10 +46,10 @@ export const mk: Translation<typeof en> = {
   "voiceChat.ended": "Гласовниот разговор заврши",
   "voiceChat.joined_one": "{count} се придружи",
   "voiceChat.joined_other": "{count} се придружија",
+  "voiceChat.raiseHand": "Крени рака",
+  "voiceChat.lowerHand": "Спушти рака",
+  "voiceChat.handUp": "Раката е кренета",
+  "voiceChat.react": "Реагирај",
+  "voiceChat.reactWith": "Реагирај со {emoji}",
   "voiceChat.noMic": "На Parley му треба вашиот микрофон за да се придружите на гласовниот разговор.",
-  "voiceChat.raiseHand": "Raise hand", // en
-  "voiceChat.lowerHand": "Lower hand", // en
-  "voiceChat.handUp": "Hand raised", // en
-  "voiceChat.react": "React", // en
-  "voiceChat.reactWith": "React with {emoji}", // en
 };

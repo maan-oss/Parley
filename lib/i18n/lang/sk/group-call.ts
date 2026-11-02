@@ -50,10 +50,10 @@ export const sk: Translation<typeof en> = {
   "voiceChat.joined_one": "Pripojila sa {count} osoba",
   "voiceChat.joined_other": "Pripojilo sa {count} osôb",
   "voiceChat.joined_few": "Pripojili sa {count} osoby",
+  "voiceChat.raiseHand": "Zdvihnúť ruku",
+  "voiceChat.lowerHand": "Spustiť ruku",
+  "voiceChat.handUp": "Ruka zdvihnutá",
+  "voiceChat.react": "Reagovať",
+  "voiceChat.reactWith": "Reagovať: {emoji}",
   "voiceChat.noMic": "Parley potrebuje váš mikrofón, aby ste sa mohli pripojiť k hlasovému chatu.",
-  "voiceChat.raiseHand": "Raise hand", // en
-  "voiceChat.lowerHand": "Lower hand", // en
-  "voiceChat.handUp": "Hand raised", // en
-  "voiceChat.react": "React", // en
-  "voiceChat.reactWith": "React with {emoji}", // en
 };

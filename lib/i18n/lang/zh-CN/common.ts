@@ -32,10 +32,10 @@ export const zhCN: Translation<typeof en> = {
   "presence.lastSeenToday": "今天 {time} 最后在线",
   "presence.lastSeenYesterday": "昨天 {time} 最后在线",
   "presence.lastSeenOn": "{date} 最后在线",
-  "size.bytes": "{n} B",
-  "size.kilobytes": "{n} KB",
-  "size.megabytes": "{n} MB",
-  "size.gigabytes": "{n} GB",
+  "size.bytes": "{n} B", // en
+  "size.kilobytes": "{n} KB", // en
+  "size.megabytes": "{n} MB", // en
+  "size.gigabytes": "{n} GB", // en
   "languageName.en": "英语",
   "languageName.hi": "印地语",
   "languageName.es": "西班牙语",
@@ -109,8 +109,8 @@ export const zhCN: Translation<typeof en> = {
   "languageAll": "所有语言",
   "languageNone": "没有与“{query}”匹配的语言",
   "languageButton": "语言：{name}",
-  "title.page": "{page} · Parley",
-  "title.unread": "({count}) {title}",
+  "title.page": "{page} · Parley", // en
+  "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "找不到页面",
   "notFound.title": "此页面不存在",
   "notFound.text": "链接可能已失效，或页面已被移动。你的聊天都还在原处。",

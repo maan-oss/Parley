@@ -51,52 +51,52 @@ export const ky: Translation<typeof en> = {
   "rule.tagsAdmins": "{who} бул топтун жөндөөлөрүн өзгөртүп, мүчө белгилерин коюуну болгону админдерге уруксат берди",
   "rule.tagsAdminsYou": "Сиз бул топтун жөндөөлөрүн өзгөртүп, мүчө белгилерин коюуну болгону админдерге уруксат бердиңиз",
   "rule.tagsAll": "{who} бул топтун жөндөөлөрүн өзгөртүп, ар бир мүчөгө өз белгисин коюуга уруксат берди",
-  "rule.viralAdmins": "{who} changed this group's settings to allow only admins to share messages forwarded many times", // en
-  "rule.viralAdminsYou": "You changed this group's settings to allow only admins to share messages forwarded many times", // en
-  "rule.viralAll": "{who} changed this group's settings to allow all members to share messages forwarded many times", // en
-  "rule.viralAllYou": "You changed this group's settings to allow all members to share messages forwarded many times", // en
+  "rule.viralAdmins": "{who} топтун жөндөөлөрүн өзгөртүп, көп жолу кайра жөнөтүлгөн билдирүүлөрдү админдерге гана бөлүшүүгө уруксат берди",
+  "rule.viralAdminsYou": "Сиз топтун жөндөөлөрүн өзгөртүп, көп жолу кайра жөнөтүлгөн билдирүүлөрдү админдерге гана бөлүшүүгө уруксат бердиңиз",
+  "rule.viralAll": "{who} топтун жөндөөлөрүн өзгөртүп, көп жолу кайра жөнөтүлгөн билдирүүлөрдү бардык мүчөлөргө бөлүшүүгө уруксат берди",
+  "rule.viralAllYou": "Сиз топтун жөндөөлөрүн өзгөртүп, көп жолу кайра жөнөтүлгөн билдирүүлөрдү бардык мүчөлөргө бөлүшүүгө уруксат бердиңиз",
   "rule.tagsAllYou": "Сиз бул топтун жөндөөлөрүн өзгөртүп, ар бир мүчөгө өз белгисин коюуга уруксат бердиңиз",
   "historyShared": "{who} акыркы билдирүүлөрдү {names} менен бөлүштү",
   "historySharedYou": "Сиз акыркы билдирүүлөрдү {names} менен бөлүштүңүз",
   "historySharedWithYou": "{who} сиз менен акыркы билдирүүлөрдү бөлүштү",
-  "family.started": "You now supervise {teen}’s account. Alerts about it come here. You can’t see their messages.", // en
-  "family.startedTeen": "{parent} now supervises your account. They can’t read your messages or see who you talk to. Settings → Family shows exactly what they can see.", // en
-  "family.changed": "You changed {teen}’s family settings", // en
-  "family.changedTeen": "{parent} changed your family settings. Settings → Family shows them.", // en
-  "family.inGroup_one": "{teen} is now in a group of {count} person", // en
-  "family.inGroup_other": "{teen} is now in a group of {count} people", // en
-  "family.inGroupTeen_one": "{parent} was told you’re now in a group of {count} person", // en
-  "family.inGroupTeen_other": "{parent} was told you’re now in a group of {count} people", // en
-  "family.leftGroup_one": "{teen} left a group of {count} person", // en
-  "family.leftGroup_other": "{teen} left a group of {count} people", // en
-  "family.leftGroupTeen_one": "{parent} was told you left a group of {count} person", // en
-  "family.leftGroupTeen_other": "{parent} was told you left a group of {count} people", // en
-  "family.removedGroup_one": "{teen} was removed from a group of {count} person", // en
-  "family.removedGroup_other": "{teen} was removed from a group of {count} people", // en
-  "family.removedGroupTeen_one": "{parent} was told you were removed from a group of {count} person", // en
-  "family.removedGroupTeen_other": "{parent} was told you were removed from a group of {count} people", // en
-  "family.groupSize": "A group {teen} is in has reached {size} people", // en
-  "family.groupSizeTeen": "{parent} was told a group you’re in has reached {size} people", // en
-  "family.request": "{teen} got a message request", // en
-  "family.requestTeen": "{parent} was told you got a message request", // en
-  "family.askMessage": "Someone new wants to message {teen}. Open Settings → Family to say yes or no.", // en
-  "family.askMessageTeen": "Someone new wants to message you. {parent} was asked to say yes or no first.", // en
-  "family.askGroup_one": "Someone wants to add {teen} to a group of {count} person. Open Settings → Family to say yes or no.", // en
-  "family.askGroup_other": "Someone wants to add {teen} to a group of {count} people. Open Settings → Family to say yes or no.", // en
-  "family.askGroupTeen_one": "Someone wants to add you to a group of {count} person. {parent} was asked to say yes or no first.", // en
-  "family.askGroupTeen_other": "Someone wants to add you to a group of {count} people. {parent} was asked to say yes or no first.", // en
-  "family.allowedMessage": "You said yes to a message request for {teen}. It’s theirs to accept or not.", // en
-  "family.allowedMessageTeen": "{parent} said yes to a message request. It’s in your message requests, for you to accept or not.", // en
-  "family.declinedMessage": "You said no to a message request for {teen}", // en
-  "family.declinedMessageTeen": "{parent} said no to a message request for you", // en
-  "family.allowedGroup": "You said yes to adding {teen} to a group", // en
-  "family.allowedGroupTeen": "{parent} said yes to adding you to a group", // en
-  "family.declinedGroup": "You said no to adding {teen} to a group", // en
-  "family.declinedGroupTeen": "{parent} said no to adding you to a group", // en
-  "family.endAsked": "{teen} asked to end supervision. It ends in 7 days, or now if you agree in Settings → Family.", // en
-  "family.endAskedTeen": "You asked to end supervision, and {parent} was told. It ends in 7 days, or sooner if they agree.", // en
-  "family.endKept": "{teen} chose to keep supervision", // en
-  "family.endKeptTeen": "You chose to keep supervision, and {parent} was told", // en
-  "family.ended": "Supervision of {teen}’s account has ended. Their settings are theirs to change again.", // en
-  "family.endedTeen": "Supervision by {parent} has ended. Your settings are yours to change again.", // en
+  "family.started": "Эми сиз {teen} адамынын аккаунтун көзөмөлдөйсүз. Ал жөнүндө эскертүүлөр ушул жерге келет. Анын билдирүүлөрүн көрө албайсыз.",
+  "family.startedTeen": "{parent} эми аккаунтуңузду көзөмөлдөйт. Ал билдирүүлөрүңүздү окуй албайт жана ким менен сүйлөшкөнүңүздү көрө албайт. Жөндөөлөр → Үй-бүлө бөлүмүндө анын эмнени көрө аларын так көрө аласыз.",
+  "family.changed": "Сиз {teen} адамынын үй-бүлө жөндөөлөрүн өзгөрттүңүз",
+  "family.changedTeen": "{parent} үй-бүлө жөндөөлөрүңүздү өзгөрттү. Аларды Жөндөөлөр → Үй-бүлө бөлүмүнөн көрөсүз.",
+  "family.inGroup_one": "{teen} эми {count} адамдан турган топто",
+  "family.inGroup_other": "{teen} эми {count} адамдан турган топто",
+  "family.inGroupTeen_one": "{parent} адамына эми {count} адамдан турган топто экениңиз тууралуу кабарланды",
+  "family.inGroupTeen_other": "{parent} адамына эми {count} адамдан турган топто экениңиз тууралуу кабарланды",
+  "family.leftGroup_one": "{teen} {count} адамдан турган топтон чыкты",
+  "family.leftGroup_other": "{teen} {count} адамдан турган топтон чыкты",
+  "family.leftGroupTeen_one": "{parent} адамына {count} адамдан турган топтон чыкканыңыз тууралуу кабарланды",
+  "family.leftGroupTeen_other": "{parent} адамына {count} адамдан турган топтон чыкканыңыз тууралуу кабарланды",
+  "family.removedGroup_one": "{teen} {count} адамдан турган топтон чыгарылды",
+  "family.removedGroup_other": "{teen} {count} адамдан турган топтон чыгарылды",
+  "family.removedGroupTeen_one": "{parent} адамына {count} адамдан турган топтон чыгарылганыңыз тууралуу кабарланды",
+  "family.removedGroupTeen_other": "{parent} адамына {count} адамдан турган топтон чыгарылганыңыз тууралуу кабарланды",
+  "family.groupSize": "{teen} мүчө болгон топто {size} адам болду",
+  "family.groupSizeTeen": "{parent} адамына сиз мүчө болгон топто {size} адам болгону тууралуу кабарланды",
+  "family.request": "{teen} адамына билдирүү сурамы келди",
+  "family.requestTeen": "{parent} адамына сизге билдирүү сурамы келгени тууралуу кабарланды",
+  "family.askMessage": "Жаңы бирөө {teen} адамына жазгысы келет. Ооба же жок деш үчүн Жөндөөлөр → Үй-бүлө бөлүмүн ачыңыз.",
+  "family.askMessageTeen": "Жаңы бирөө сизге жазгысы келет. Адегенде {parent} адамынан ооба же жок деши суралды.",
+  "family.askGroup_one": "Бирөө {teen} адамын {count} адамдан турган топко кошкусу келет. Ооба же жок деш үчүн Жөндөөлөр → Үй-бүлө бөлүмүн ачыңыз.",
+  "family.askGroup_other": "Бирөө {teen} адамын {count} адамдан турган топко кошкусу келет. Ооба же жок деш үчүн Жөндөөлөр → Үй-бүлө бөлүмүн ачыңыз.",
+  "family.askGroupTeen_one": "Бирөө сизди {count} адамдан турган топко кошкусу келет. Адегенде {parent} адамынан ооба же жок деши суралды.",
+  "family.askGroupTeen_other": "Бирөө сизди {count} адамдан турган топко кошкусу келет. Адегенде {parent} адамынан ооба же жок деши суралды.",
+  "family.allowedMessage": "Сиз {teen} адамына келген билдирүү сурамына ооба дедиңиз. Аны кабыл алуу же албоо анын өзүнө байланыштуу.",
+  "family.allowedMessageTeen": "{parent} билдирүү сурамына ооба деди. Ал билдирүү сурамдарыңызда турат, кабыл алуу же албоо өзүңүзгө байланыштуу.",
+  "family.declinedMessage": "Сиз {teen} адамына келген билдирүү сурамына жок дедиңиз",
+  "family.declinedMessageTeen": "{parent} сизге келген билдирүү сурамына жок деди",
+  "family.allowedGroup": "Сиз {teen} адамын топко кошууга ооба дедиңиз",
+  "family.allowedGroupTeen": "{parent} сизди топко кошууга ооба деди",
+  "family.declinedGroup": "Сиз {teen} адамын топко кошууга жок дедиңиз",
+  "family.declinedGroupTeen": "{parent} сизди топко кошууга жок деди",
+  "family.endAsked": "{teen} көзөмөлдү аяктоону суранды. Ал 7 күндөн кийин аяктайт, ал эми Жөндөөлөр → Үй-бүлө бөлүмүндө макул болсоңуз, дароо аяктайт.",
+  "family.endAskedTeen": "Сиз көзөмөлдү аяктоону сурандыңыз, {parent} адамына кабарланды. Ал 7 күндөн кийин аяктайт, ал макул болсо, эртерээк.",
+  "family.endKept": "{teen} көзөмөлдү сактоону тандады",
+  "family.endKeptTeen": "Сиз көзөмөлдү сактоону тандадыңыз, {parent} адамына кабарланды",
+  "family.ended": "{teen} адамынын аккаунтун көзөмөлдөө аяктады. Анын жөндөөлөрүн эми өзү өзгөртө алат.",
+  "family.endedTeen": "{parent} тарабынан көзөмөл аяктады. Жөндөөлөрүңүздү эми өзүңүз өзгөртө аласыз.",
 };

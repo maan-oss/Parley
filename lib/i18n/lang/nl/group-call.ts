@@ -46,10 +46,10 @@ export const nl: Translation<typeof en> = {
   "voiceChat.ended": "Spraakchat beëindigd",
   "voiceChat.joined_one": "{count} persoon deed mee",
   "voiceChat.joined_other": "{count} personen deden mee",
+  "voiceChat.raiseHand": "Hand opsteken",
+  "voiceChat.lowerHand": "Hand laten zakken",
+  "voiceChat.handUp": "Hand opgestoken",
+  "voiceChat.react": "Reageren",
+  "voiceChat.reactWith": "Reageren met {emoji}",
   "voiceChat.noMic": "Parley heeft uw microfoon nodig om deel te nemen aan de spraakchat.",
-  "voiceChat.raiseHand": "Raise hand", // en
-  "voiceChat.lowerHand": "Lower hand", // en
-  "voiceChat.handUp": "Hand raised", // en
-  "voiceChat.react": "React", // en
-  "voiceChat.reactWith": "React with {emoji}", // en
 };

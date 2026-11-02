@@ -127,7 +127,7 @@ export const zhTW: Translation<typeof en> = {
   "reason.nearbyUnder": "距離你不到 1 公里",
   "reason.language": "會說 {languages}",
   "reason.interest": "喜歡 {interests}",
-  "reason.mutual_one": "{count} friend in common", // en
+  "reason.mutual_one": "{count} 位共同朋友",
   "reason.mutual_other": "{count} 位共同朋友",
   "sayHi.title": "向 {name} 打招呼",
   "sayHi.text": "如果你想，可以附上簡短的留言。{name} 可以接受或婉拒。如果對方婉拒，不會通知其他人，你也可以在 {days} 天後再次提出要求。",
@@ -170,15 +170,15 @@ export const zhTW: Translation<typeof en> = {
   "translate.same": "這則訊息已經是{language}。",
   "translate.autoTitle": "翻譯新訊息",
   "translate.autoText": "聊天中他人的訊息會在送達時以{language}顯示。只有你看得到譯文。",
-  "translate.labelPhone": "Translated to {language} on this phone", // en
-  "translate.labelDevice": "Translated to {language} on this device", // en
-  "translate.labelServer": "Translated to {language} by Parley’s server", // en
-  "translate.downloading": "Getting {language} ready on this device…", // en
-  "translate.downloadingPercent": "Getting {language} ready on this device… {percent}", // en
-  "translate.downloadingPhone": "Getting {language} ready on this phone…", // en
-  "translate.tapToStart": "Translate to {language} on this device", // en
-  "translate.serverTitle": "Translate with Parley’s server?", // en
-  "translate.serverBody": "The message’s words leave this device for translating, and aren’t kept.", // en
-  "translate.serverBodyPhone": "The message’s words leave your phone for translating, and aren’t kept.", // en
-  "translate.notNow": "Not now", // en
+  "translate.labelPhone": "已在這支手機上翻譯成{language}",
+  "translate.labelDevice": "已在這台裝置上翻譯成{language}",
+  "translate.labelServer": "已透過 Parley 的伺服器翻譯成{language}",
+  "translate.downloading": "正在這台裝置上準備{language}…",
+  "translate.downloadingPercent": "正在這台裝置上準備{language}… {percent}",
+  "translate.downloadingPhone": "正在這支手機上準備{language}…",
+  "translate.tapToStart": "在這台裝置上翻譯成{language}",
+  "translate.serverTitle": "要使用 Parley 的伺服器翻譯嗎？",
+  "translate.serverBody": "訊息中的文字會離開這台裝置進行翻譯，且不會被保存。",
+  "translate.serverBodyPhone": "訊息中的文字會離開你的手機進行翻譯，且不會被保存。",
+  "translate.notNow": "暫時不要",
 };

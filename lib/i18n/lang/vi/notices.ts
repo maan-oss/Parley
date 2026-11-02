@@ -51,52 +51,52 @@ export const vi: Translation<typeof en> = {
   "rule.tagsAdmins": "{who} đã thay đổi cài đặt nhóm để chỉ quản trị viên mới đặt được thẻ thành viên",
   "rule.tagsAdminsYou": "Bạn đã thay đổi cài đặt nhóm để chỉ quản trị viên mới đặt được thẻ thành viên",
   "rule.tagsAll": "{who} đã thay đổi cài đặt nhóm để mọi thành viên đều tự đặt được thẻ thành viên của mình",
+  "rule.viralAdmins": "{who} đã đổi cài đặt nhóm này để chỉ quản trị viên mới có thể chia sẻ tin nhắn đã được chuyển tiếp nhiều lần",
+  "rule.viralAdminsYou": "Bạn đã đổi cài đặt nhóm này để chỉ quản trị viên mới có thể chia sẻ tin nhắn đã được chuyển tiếp nhiều lần",
+  "rule.viralAll": "{who} đã đổi cài đặt nhóm này để tất cả thành viên đều có thể chia sẻ tin nhắn đã được chuyển tiếp nhiều lần",
+  "rule.viralAllYou": "Bạn đã đổi cài đặt nhóm này để tất cả thành viên đều có thể chia sẻ tin nhắn đã được chuyển tiếp nhiều lần",
   "rule.tagsAllYou": "Bạn đã thay đổi cài đặt nhóm để mọi thành viên đều tự đặt được thẻ thành viên của mình",
   "historyShared": "{who} đã chia sẻ tin nhắn gần đây với {names}",
   "historySharedYou": "Bạn đã chia sẻ tin nhắn gần đây với {names}",
   "historySharedWithYou": "{who} đã chia sẻ tin nhắn gần đây với bạn",
-  "rule.viralAdmins": "{who} changed this group's settings to allow only admins to share messages forwarded many times", // en
-  "rule.viralAdminsYou": "You changed this group's settings to allow only admins to share messages forwarded many times", // en
-  "rule.viralAll": "{who} changed this group's settings to allow all members to share messages forwarded many times", // en
-  "rule.viralAllYou": "You changed this group's settings to allow all members to share messages forwarded many times", // en
-  "family.started": "You now supervise {teen}’s account. Alerts about it come here. You can’t see their messages.", // en
-  "family.startedTeen": "{parent} now supervises your account. They can’t read your messages or see who you talk to. Settings → Family shows exactly what they can see.", // en
-  "family.changed": "You changed {teen}’s family settings", // en
-  "family.changedTeen": "{parent} changed your family settings. Settings → Family shows them.", // en
-  "family.inGroup_one": "{teen} is now in a group of {count} person", // en
-  "family.inGroup_other": "{teen} is now in a group of {count} people", // en
-  "family.inGroupTeen_one": "{parent} was told you’re now in a group of {count} person", // en
-  "family.inGroupTeen_other": "{parent} was told you’re now in a group of {count} people", // en
-  "family.leftGroup_one": "{teen} left a group of {count} person", // en
-  "family.leftGroup_other": "{teen} left a group of {count} people", // en
-  "family.leftGroupTeen_one": "{parent} was told you left a group of {count} person", // en
-  "family.leftGroupTeen_other": "{parent} was told you left a group of {count} people", // en
-  "family.removedGroup_one": "{teen} was removed from a group of {count} person", // en
-  "family.removedGroup_other": "{teen} was removed from a group of {count} people", // en
-  "family.removedGroupTeen_one": "{parent} was told you were removed from a group of {count} person", // en
-  "family.removedGroupTeen_other": "{parent} was told you were removed from a group of {count} people", // en
-  "family.groupSize": "A group {teen} is in has reached {size} people", // en
-  "family.groupSizeTeen": "{parent} was told a group you’re in has reached {size} people", // en
-  "family.request": "{teen} got a message request", // en
-  "family.requestTeen": "{parent} was told you got a message request", // en
-  "family.askMessage": "Someone new wants to message {teen}. Open Settings → Family to say yes or no.", // en
-  "family.askMessageTeen": "Someone new wants to message you. {parent} was asked to say yes or no first.", // en
-  "family.askGroup_one": "Someone wants to add {teen} to a group of {count} person. Open Settings → Family to say yes or no.", // en
-  "family.askGroup_other": "Someone wants to add {teen} to a group of {count} people. Open Settings → Family to say yes or no.", // en
-  "family.askGroupTeen_one": "Someone wants to add you to a group of {count} person. {parent} was asked to say yes or no first.", // en
-  "family.askGroupTeen_other": "Someone wants to add you to a group of {count} people. {parent} was asked to say yes or no first.", // en
-  "family.allowedMessage": "You said yes to a message request for {teen}. It’s theirs to accept or not.", // en
-  "family.allowedMessageTeen": "{parent} said yes to a message request. It’s in your message requests, for you to accept or not.", // en
-  "family.declinedMessage": "You said no to a message request for {teen}", // en
-  "family.declinedMessageTeen": "{parent} said no to a message request for you", // en
-  "family.allowedGroup": "You said yes to adding {teen} to a group", // en
-  "family.allowedGroupTeen": "{parent} said yes to adding you to a group", // en
-  "family.declinedGroup": "You said no to adding {teen} to a group", // en
-  "family.declinedGroupTeen": "{parent} said no to adding you to a group", // en
-  "family.endAsked": "{teen} asked to end supervision. It ends in 7 days, or now if you agree in Settings → Family.", // en
-  "family.endAskedTeen": "You asked to end supervision, and {parent} was told. It ends in 7 days, or sooner if they agree.", // en
-  "family.endKept": "{teen} chose to keep supervision", // en
-  "family.endKeptTeen": "You chose to keep supervision, and {parent} was told", // en
-  "family.ended": "Supervision of {teen}’s account has ended. Their settings are theirs to change again.", // en
-  "family.endedTeen": "Supervision by {parent} has ended. Your settings are yours to change again.", // en
+  "family.started": "Bạn hiện đang giám sát tài khoản của {teen}. Các cảnh báo về tài khoản này sẽ hiện ở đây. Bạn không thể xem tin nhắn của họ.",
+  "family.startedTeen": "{parent} hiện đang giám sát tài khoản của bạn. Họ không thể đọc tin nhắn của bạn hay biết bạn trò chuyện với ai. Cài đặt → Gia đình cho thấy chính xác những gì họ có thể xem.",
+  "family.changed": "Bạn đã đổi cài đặt gia đình của {teen}",
+  "family.changedTeen": "{parent} đã đổi cài đặt gia đình của bạn. Xem trong Cài đặt → Gia đình.",
+  "family.inGroup_one": "{teen} hiện ở trong một nhóm có {count} người",
+  "family.inGroup_other": "{teen} hiện ở trong một nhóm có {count} người",
+  "family.inGroupTeen_one": "{parent} đã được báo rằng bạn hiện ở trong một nhóm có {count} người",
+  "family.inGroupTeen_other": "{parent} đã được báo rằng bạn hiện ở trong một nhóm có {count} người",
+  "family.leftGroup_one": "{teen} đã rời một nhóm có {count} người",
+  "family.leftGroup_other": "{teen} đã rời một nhóm có {count} người",
+  "family.leftGroupTeen_one": "{parent} đã được báo rằng bạn đã rời một nhóm có {count} người",
+  "family.leftGroupTeen_other": "{parent} đã được báo rằng bạn đã rời một nhóm có {count} người",
+  "family.removedGroup_one": "{teen} đã bị xóa khỏi một nhóm có {count} người",
+  "family.removedGroup_other": "{teen} đã bị xóa khỏi một nhóm có {count} người",
+  "family.removedGroupTeen_one": "{parent} đã được báo rằng bạn bị xóa khỏi một nhóm có {count} người",
+  "family.removedGroupTeen_other": "{parent} đã được báo rằng bạn bị xóa khỏi một nhóm có {count} người",
+  "family.groupSize": "Một nhóm mà {teen} tham gia đã đạt {size} người",
+  "family.groupSizeTeen": "{parent} đã được báo rằng một nhóm bạn tham gia đã đạt {size} người",
+  "family.request": "{teen} nhận được một tin nhắn đang chờ",
+  "family.requestTeen": "{parent} đã được báo rằng bạn nhận được một tin nhắn đang chờ",
+  "family.askMessage": "Có người mới muốn nhắn tin cho {teen}. Mở Cài đặt → Gia đình để đồng ý hoặc từ chối.",
+  "family.askMessageTeen": "Có người mới muốn nhắn tin cho bạn. {parent} được yêu cầu đồng ý hoặc từ chối trước.",
+  "family.askGroup_one": "Có người muốn thêm {teen} vào một nhóm có {count} người. Mở Cài đặt → Gia đình để đồng ý hoặc từ chối.",
+  "family.askGroup_other": "Có người muốn thêm {teen} vào một nhóm có {count} người. Mở Cài đặt → Gia đình để đồng ý hoặc từ chối.",
+  "family.askGroupTeen_one": "Có người muốn thêm bạn vào một nhóm có {count} người. {parent} được yêu cầu đồng ý hoặc từ chối trước.",
+  "family.askGroupTeen_other": "Có người muốn thêm bạn vào một nhóm có {count} người. {parent} được yêu cầu đồng ý hoặc từ chối trước.",
+  "family.allowedMessage": "Bạn đã đồng ý một tin nhắn đang chờ của {teen}. Việc chấp nhận hay không là do họ quyết định.",
+  "family.allowedMessageTeen": "{parent} đã đồng ý một tin nhắn đang chờ. Tin này nằm trong Tin nhắn đang chờ của bạn, bạn quyết định có chấp nhận hay không.",
+  "family.declinedMessage": "Bạn đã từ chối một tin nhắn đang chờ của {teen}",
+  "family.declinedMessageTeen": "{parent} đã từ chối một tin nhắn đang chờ gửi đến bạn",
+  "family.allowedGroup": "Bạn đã đồng ý cho thêm {teen} vào một nhóm",
+  "family.allowedGroupTeen": "{parent} đã đồng ý cho thêm bạn vào một nhóm",
+  "family.declinedGroup": "Bạn đã từ chối cho thêm {teen} vào một nhóm",
+  "family.declinedGroupTeen": "{parent} đã từ chối cho thêm bạn vào một nhóm",
+  "family.endAsked": "{teen} đã yêu cầu kết thúc việc giám sát. Việc này sẽ kết thúc sau 7 ngày, hoặc ngay bây giờ nếu bạn đồng ý trong Cài đặt → Gia đình.",
+  "family.endAskedTeen": "Bạn đã yêu cầu kết thúc việc giám sát và {parent} đã được báo. Việc này sẽ kết thúc sau 7 ngày, hoặc sớm hơn nếu họ đồng ý.",
+  "family.endKept": "{teen} đã chọn tiếp tục được giám sát",
+  "family.endKeptTeen": "Bạn đã chọn tiếp tục được giám sát và {parent} đã được báo",
+  "family.ended": "Việc giám sát tài khoản của {teen} đã kết thúc. Họ có thể tự đổi lại cài đặt của mình.",
+  "family.endedTeen": "Việc giám sát bởi {parent} đã kết thúc. Bạn có thể tự đổi lại cài đặt của mình.",
 };

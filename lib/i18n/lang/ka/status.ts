@@ -246,75 +246,75 @@ export const ka: Translation<typeof en> = {
   "music.part": "სიმღერის ნაწილი, რომელიც დაუკრავს",
   "music.dragNote": "გადაათრიეთ სიმღერაზე, რომ აირჩიოთ 15 წამი, რომელიც დაუკრავს.",
   "music.another": "სხვის არჩევა",
-  "close.title": "Close friends", // en
-  "close.empty": "Choose who gets your close friends updates", // en
-  "close.edit": "Edit your close friends", // en
-  "close.editShort": "Edit", // en
-  "close.note": "When you share an update you can send it to your close friends only. They see a green ring on it, and nobody else gets it, whatever your status privacy says.", // en
-  "close.saved": "Close friends: {who}", // en
-  "close.cleared": "Your close friends list is empty", // en
-  "close.none": "No close friends yet", // en
-  "close.count_one": "{count} close friend", // en
-  "close.count_other": "{count} close friends", // en
-  "tile.closeLabel": "{label}, for close friends", // en
-  "share.whoTitle": "Who gets this update", // en
-  "share.rule": "My status privacy", // en
-  "share.note": "A close friends update goes only to the people on your list, even if your status privacy changes later, and shows a green ring.", // en
-  "schedule.button": "Schedule", // en
-  "schedule.set": "Shares {when}. Change the time", // en
+  "close.title": "ახლო მეგობრები",
+  "close.empty": "აირჩიეთ, ვინ მიიღებს ახლო მეგობრების განახლებებს",
+  "close.edit": "ახლო მეგობრების რედაქტირება",
+  "close.editShort": "რედაქტირება",
+  "close.note": "განახლების გაზიარებისას მისი გაგზავნა მხოლოდ ახლო მეგობრებისთვის შეგიძლიათ. ისინი მას მწვანე რგოლით ნახავენ, სხვა კი არავინ მიიღებს, თქვენი სტატუსის კონფიდენციალურობის მიუხედავად.",
+  "close.saved": "ახლო მეგობრები: {who}",
+  "close.cleared": "თქვენი ახლო მეგობრების სია ცარიელია",
+  "close.none": "ახლო მეგობრები ჯერ არ არის",
+  "close.count_one": "{count} ახლო მეგობარი",
+  "close.count_other": "{count} ახლო მეგობარი",
+  "tile.closeLabel": "{label}, ახლო მეგობრებისთვის",
+  "share.whoTitle": "ვინ მიიღებს ამ განახლებას",
+  "share.rule": "ჩემი სტატუსის კონფიდენციალურობა",
+  "share.note": "ახლო მეგობრების განახლება მხოლოდ თქვენი სიის ადამიანებს გაეგზავნება, სტატუსის კონფიდენციალურობის მოგვიანებით ცვლილების შემთხვევაშიც, და მწვანე რგოლით გამოჩნდება.",
+  "schedule.button": "დაგეგმვა",
+  "schedule.set": "გაზიარდება: {when}. დროის შეცვლა",
   "schedule.shortWhen": "{day} {time}", // en
-  "schedule.clear": "Share now instead", // en
-  "schedule.title": "Schedule update", // en
-  "schedule.note": "The update is sealed on this device now, so Parley holds it without being able to read it. It’s shared at this time and lasts 24 hours from then. You can change or cancel it from My status.", // en
-  "schedule.confirm": "Schedule for {when}", // en
-  "schedule.shareLater": "Schedule update", // en
-  "schedule.booked": "Update scheduled for {when}", // en
-  "scheduled.title": "Scheduled", // en
-  "scheduled.hidden": "Scheduled on another device", // en
-  "scheduled.label": "Scheduled update: {what}, shares {when}", // en
-  "scheduled.closeLine": "Close friends · {what}", // en
-  "scheduled.edit": "Change the scheduled update", // en
-  "scheduled.cancel": "Cancel the scheduled update", // en
-  "scheduled.editTitle": "Scheduled update", // en
-  "scheduled.editNote": "It’s shared at the new time and lasts 24 hours from then.", // en
-  "scheduled.save": "Save for {when}", // en
-  "scheduled.shareNow": "Share now", // en
-  "scheduled.cancelShort": "Cancel it", // en
-  "scheduled.moved": "Update now shares {when}", // en
-  "scheduled.sharedNow": "Update shared", // en
-  "scheduled.cancelTitle": "Cancel this scheduled update?", // en
-  "scheduled.cancelBody": "It won’t be shared. Its photo or video is deleted from Parley’s server, and nobody it mentions gets a note.", // en
-  "scheduled.keep": "Keep it", // en
-  "scheduled.cancelConfirm": "Cancel update", // en
-  "scheduled.cancelled": "Scheduled update cancelled", // en
-  "scheduled.mentionNote": "Mention in your scheduled update", // en
-  "archive.title": "Archive", // en
-  "archive.open_one": "Archive, {count} update kept on this device", // en
-  "archive.open_other": "Archive, {count} updates kept on this device", // en
-  "archive.rowSub_one": "{count} update kept on this device", // en
-  "archive.rowSub_other": "{count} updates kept on this device", // en
-  "archive.onlyHere": "On this device only", // en
-  "archive.settings": "Archive settings", // en
-  "archive.offTitle": "The archive is off on this device", // en
-  "archive.offText": "New updates aren’t kept here. Turn on “Keep my updates in the archive on this device” to keep them.", // en
-  "archive.emptyTitle": "Nothing in your archive yet", // en
-  "archive.emptyText": "Your updates are kept here after they leave your status, on this device only.", // en
-  "archive.count_one": "{count} update", // en
-  "archive.count_other": "{count} updates", // en
+  "schedule.clear": "ამის ნაცვლად ახლავე გაზიარება",
+  "schedule.title": "განახლების დაგეგმვა",
+  "schedule.note": "განახლება ახლა ამ მოწყობილობაზე იკეტება, ამიტომ Parley მას კითხვის გარეშე ინახავს. ის ამ დროს გაზიარდება და იმ მომენტიდან 24 საათი გასტანს. მისი შეცვლა ან გაუქმება შეგიძლიათ განყოფილებიდან „ჩემი სტატუსი“.",
+  "schedule.confirm": "დაგეგმვა: {when}",
+  "schedule.shareLater": "განახლების დაგეგმვა",
+  "schedule.booked": "განახლება დაგეგმილია: {when}",
+  "scheduled.title": "დაგეგმილი",
+  "scheduled.hidden": "დაგეგმილია სხვა მოწყობილობაზე",
+  "scheduled.label": "დაგეგმილი განახლება: {what}, გაზიარდება {when}",
+  "scheduled.closeLine": "ახლო მეგობრები · {what}",
+  "scheduled.edit": "დაგეგმილი განახლების შეცვლა",
+  "scheduled.cancel": "დაგეგმილი განახლების გაუქმება",
+  "scheduled.editTitle": "დაგეგმილი განახლება",
+  "scheduled.editNote": "ის ახალ დროს გაზიარდება და იმ მომენტიდან 24 საათი გასტანს.",
+  "scheduled.save": "შენახვა: {when}",
+  "scheduled.shareNow": "ახლავე გაზიარება",
+  "scheduled.cancelShort": "გაუქმება",
+  "scheduled.moved": "განახლება ახლა გაზიარდება: {when}",
+  "scheduled.sharedNow": "განახლება გაზიარდა",
+  "scheduled.cancelTitle": "გაუქმდეს ეს დაგეგმილი განახლება?",
+  "scheduled.cancelBody": "ის არ გაზიარდება. მისი ფოტო ან ვიდეო წაიშლება Parley-ის სერვერიდან და მოხსენიებულ ადამიანებს შეტყობინება არ გაეგზავნებათ.",
+  "scheduled.keep": "დატოვება",
+  "scheduled.cancelConfirm": "განახლების გაუქმება",
+  "scheduled.cancelled": "დაგეგმილი განახლება გაუქმდა",
+  "scheduled.mentionNote": "მოხსენიება თქვენს დაგეგმილ განახლებაში",
+  "archive.title": "არქივი",
+  "archive.open_one": "არქივი, ამ მოწყობილობაზე ინახება {count} განახლება",
+  "archive.open_other": "არქივი, ამ მოწყობილობაზე ინახება {count} განახლება",
+  "archive.rowSub_one": "ამ მოწყობილობაზე ინახება {count} განახლება",
+  "archive.rowSub_other": "ამ მოწყობილობაზე ინახება {count} განახლება",
+  "archive.onlyHere": "მხოლოდ ამ მოწყობილობაზე",
+  "archive.settings": "არქივის პარამეტრები",
+  "archive.offTitle": "არქივი ამ მოწყობილობაზე გამორთულია",
+  "archive.offText": "ახალი განახლებები აქ არ ინახება. შესანახად ჩართეთ „ჩემი განახლებების შენახვა არქივში ამ მოწყობილობაზე“.",
+  "archive.emptyTitle": "თქვენს არქივში ჯერ არაფერია",
+  "archive.emptyText": "თქვენი განახლებები სტატუსიდან გასვლის შემდეგ აქ ინახება, მხოლოდ ამ მოწყობილობაზე.",
+  "archive.count_one": "{count} განახლება",
+  "archive.count_other": "{count} განახლება",
   "archive.tile": "{what}, {date}", // en
-  "archive.liveLabel": "{label}, still on your status", // en
-  "archive.viewer": "Archived update", // en
-  "archive.shareAgain": "Share again", // en
-  "archive.delete": "Delete from archive", // en
-  "archive.deleteTitle": "Delete from the archive?", // en
-  "archive.deleteBody": "It’s deleted from this device. If it’s still on your status, it stays there until it expires.", // en
-  "archive.gone": "That update isn’t in the archive on this device any more.", // en
-  "archive.setting": "Keep my updates in the archive on this device", // en
-  "archive.settingNote": "Your updates are kept on this device only, never on Parley’s server, so you can see them and share them again after they expire. Up to your latest {max}. Signing out of this browser clears them.", // en
-  "archive.clear": "Clear the archive on this device", // en
-  "archive.clearTitle": "Clear the archive?", // en
-  "archive.clearBody_one": "{count} update kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearBody_other": "{count} updates kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearConfirm": "Clear", // en
-  "archive.cleared": "Archive cleared", // en
+  "archive.liveLabel": "{label}, ჯერ კიდევ თქვენს სტატუსშია",
+  "archive.viewer": "დაარქივებული განახლება",
+  "archive.shareAgain": "ხელახლა გაზიარება",
+  "archive.delete": "არქივიდან წაშლა",
+  "archive.deleteTitle": "წაიშალოს არქივიდან?",
+  "archive.deleteBody": "ის წაიშლება ამ მოწყობილობიდან. თუ ის ჯერ კიდევ თქვენს სტატუსშია, ვადის გასვლამდე იქ დარჩება.",
+  "archive.gone": "ეს განახლება ამ მოწყობილობის არქივში აღარ არის.",
+  "archive.setting": "ჩემი განახლებების შენახვა არქივში ამ მოწყობილობაზე",
+  "archive.settingNote": "თქვენი განახლებები ინახება მხოლოდ ამ მოწყობილობაზე და არასოდეს Parley-ის სერვერზე, ამიტომ ვადის გასვლის შემდეგაც შეგიძლიათ მათი ნახვა და ხელახლა გაზიარება. ბოლო {max}-მდე. ამ ბრაუზერიდან გასვლა მათ წაშლის.",
+  "archive.clear": "ამ მოწყობილობის არქივის გასუფთავება",
+  "archive.clearTitle": "გასუფთავდეს არქივი?",
+  "archive.clearBody_one": "ამ მოწყობილობაზე შენახული {count} განახლება წაიშლება. თქვენი სტატუსი არ შეიცვლება.",
+  "archive.clearBody_other": "ამ მოწყობილობაზე შენახული {count} განახლება წაიშლება. თქვენი სტატუსი არ შეიცვლება.",
+  "archive.clearConfirm": "გასუფთავება",
+  "archive.cleared": "არქივი გასუფთავდა",
 };

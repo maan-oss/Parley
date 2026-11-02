@@ -16,6 +16,13 @@ export const ar: Translation<typeof en> = {
   "members_two": "عضوان",
   "members_few": "{count} أعضاء",
   "members_many": "{count} عضوًا",
+  "membersSeeAll_one": "See all {count}", // en
+  "membersSeeAll_other": "See all {count}", // en
+  "membersSeeAllHint": "Search by name or username", // en
+  "membersSearch": "Search members", // en
+  "membersNoMatch": "No member matches “{query}”", // en
+  "membersFound_one": "{count} member found", // en
+  "membersFound_other": "{count} members found", // en
   "subtitle.group_one": "مجموعة · عضو واحد",
   "subtitle.group_other": "مجموعة · {count} عضو",
   "subtitle.group_two": "مجموعة · عضوان",
@@ -220,6 +227,11 @@ export const ar: Translation<typeof en> = {
   "translate.tipOne": "لترجمة رسالة واحدة فقط، اضغط عليها مطولًا ثم اختر ترجمة.",
   "translate.tipOriginal": "تحت الترجمة، اضغط على عرض الأصل لترى الكلمات كما أُرسلت.",
   "translate.tipPrivacy": "تتولى خدمة الترجمة في Parley الترجمة. أنت وحدك ترى النتيجة، وتُرسل رسائلك كما كتبتها.",
+  "translate.tipDevice": "يتولى هذا الجهاز الترجمة متى استطاع، فتبقى الكلمات عليه. أنت وحدك ترى النتيجة، وتُرسل رسائلك كما كتبتها.",
+  "translate.server": "استخدام خادم Parley",
+  "translate.serverOn": "عندما يعجز هذا الجهاز، تُرسل الكلمات إلى خادم Parley، الذي لا يحتفظ بشيء.",
+  "translate.serverOff": "هذا الجهاز وحده يترجم. تبقى الرسائل التي لا يستطيع ترجمتها كما هي.",
+  "translate.serverAsk": "يسألك Parley في أول مرة يعجز فيها هذا الجهاز عن ترجمة رسالة.",
   "privacy.name": "خصوصية الدردشة",
   "privacy.onShort": "لا تصدير ولا إعادة توجيه ولا حفظ للوسائط",
   "privacy.offShort": "منع التصدير وإعادة التوجيه وحفظ الوسائط",
@@ -348,6 +360,19 @@ export const ar: Translation<typeof en> = {
   "notify.vibrateLong": "طويل",
   "notify.vibrateNone": "لا يهتز هذا الجهاز مع Parley. ويظل الخيار ساريًا على هاتفك.",
   "notify.vibrateHint": "تهتز الرسالة في هذه الدردشة بهذا النمط أثناء فتح Parley، وتهتز تنبيهاتها حيثما يسمح الهاتف بذلك.",
+  "mediaDownload.title": "التنزيل التلقائي للوسائط",
+  "mediaDownload.default": "الافتراضي",
+  "mediaDownload.always": "دائمًا",
+  "mediaDownload.never": "أبدًا",
+  "mediaDownload.defaultSub": "وفق قوائمك في الإعدادات لكل شبكة",
+  "mediaDownload.alwaysSub": "تُحمَّل الصور ومقاطع الفيديو والصوتيات والمستندات تلقائيًا على أي شبكة",
+  "mediaDownload.alwaysGroupSub": "يُحمَّل كل شيء تلقائيًا على أي شبكة، من الجميع هنا، سواء كانوا من جهات اتصالك أم لا",
+  "mediaDownload.neverSub": "ينتظر كل شيء حتى تنقر عليه",
+  "mediaDownload.rowDefault": "الافتراضي: وفق الإعدادات",
+  "mediaDownload.rowAlways": "دائمًا: يُحمَّل تلقائيًا",
+  "mediaDownload.rowNever": "أبدًا: ينتظر نقرة",
+  "mediaDownload.note": "وسائطك أنت تظهر دائمًا. أما الملف الذي يزيد حجمه على 100 MB فينتظر نقرة دائمًا.",
+  "mediaDownload.waitingNote": "إلى أن تقبل هذه الدردشة، تنتظر الوسائط الواردة ممن ليسوا من جهات اتصالك نقرة منك، مهما اخترت هنا.",
   "notify.summary": "{tone} · الاهتزاز: {vibration}",
   "notify.note": "لهذه الدردشة وحدها، على كل أجهزتك. تستخدم التنبيهات أثناء إغلاق Parley صوت الهاتف نفسه، وتصل بهدوء عندما تكون الدردشة على «صامت».",
   "common.title_one": "{count} مجموعة مشتركة",
@@ -358,8 +383,12 @@ export const ar: Translation<typeof en> = {
   "common.all_other": "عرض الكل ({count})",
   "common.less": "عرض أقل",
   "common.justYou": "أنت و{name}",
-  "common.withMore_one": "{names} +{count}",
-  "common.withMore_other": "{names} +{count}",
+  "common.withMore_one": "{names} +{count}", // en
+  "common.withMore_other": "{names} +{count}", // en
+  "common.withMore_zero": "{names} +{count}",
+  "common.withMore_two": "{names} +{count}",
+  "common.withMore_few": "{names} +{count}",
+  "common.withMore_many": "{names} +{count}",
   "encryption.groupReactions": "التفاعلات",
   "encryption.groupOpen": "غير مشفّر تمامًا بعد: صورة المجموعة، ومن فيها ومن مشرفوها، وأي الرسائل مثبّتة (لا ما تقوله).",
   "encryption.tabCode": "الرمز",
@@ -379,74 +408,53 @@ export const ar: Translation<typeof en> = {
   "encryption.scan.otherBody": "اطلب من {name} فتح رقم الأمان لدردشتكما وعرض الرمز.",
   "encryption.scan.noCamera": "الكاميرا غير متاحة",
   "encryption.scan.noCameraBody": "اسمح باستخدام الكاميرا لـ Parley، أو قارن الأرقام مع {name} بدلًا من ذلك.",
-  "encryption.directory.checking": "Checking Parley’s key directory…", // en
-  "encryption.directory.checked": "Checked in Parley’s key directory · {when}", // en
-  "encryption.directory.unchecked": "Not checked in Parley’s key directory yet", // en
-  "encryption.directory.how": "How this works", // en
-  "encryption.directory.failed": "These keys don’t match Parley’s key directory", // en
-  "encryption.directory.failedBody": "Your app couldn’t confirm that the keys it was given for {name} are the ones Parley lists for everyone. Compare safety numbers in person before you share anything private.", // en
-  "encryption.directory.howTitle": "Key directory", // en
-  "encryption.directory.howHeading": "Everyone sees the same list of keys", // en
-  "encryption.directory.howIntro": "Your app checked that the keys it uses to encrypt to {name} are in Parley’s key directory.", // en
-  "encryption.directory.howFailed": "This time the check failed: the keys your app was given for {name} weren’t in the list everyone sees, or the list wasn’t the one your app saw before.", // en
-  "encryption.directory.howList": "The key directory is a public list of every key Parley hands out. Keys are only ever added to it. Nothing in it can be changed or taken out.", // en
-  "encryption.directory.howSame": "Everyone’s app sees the same list. Each time yours looks, it checks that the list has only grown since the last time.", // en
-  "encryption.directory.howFool": "To slip in a key that isn’t {name}’s, Parley would have to show different lists to different people. Your app checks for that.", // en
-  "encryption.directory.howOwn": "{name}’s app watches the list for their own account and warns them if a key shows up that isn’t one of their devices. Yours does the same for you.", // en
-  "encryption.directory.howFoot": "This happens on its own, in the background. Comparing safety numbers in person is still the surest check.", // en
-  "translate.tipDevice": "This device does the translating when it can, so the words stay on it. Only you see the result, and your own messages go as you wrote them.", // en
-  "translate.server": "Use Parley’s server", // en
-  "translate.serverOn": "When this device can’t, the words go to Parley’s server, which keeps nothing.", // en
-  "translate.serverOff": "Only this device translates. Messages it can’t do stay as they are.", // en
-  "translate.serverAsk": "Parley asks the first time this device can’t translate a message.", // en
-  "business.mark": "Business", // en
-  "business.markLabel": "Business account", // en
-  "business.hours": "Hours", // en
-  "business.openNow": "Open now", // en
-  "business.closedNow": "Closed now", // en
-  "business.awayNow": "Away right now", // en
-  "business.closesAt": "Closes at {time}", // en
-  "business.opensToday": "Opens today at {time}", // en
-  "business.opensTomorrow": "Opens tomorrow at {time}", // en
-  "business.opensOn": "Opens {day} at {time}", // en
-  "business.allDay": "Open 24 hours", // en
-  "business.closedDay": "Closed", // en
+  "encryption.directory.checking": "جارٍ التحقق من دليل مفاتيح Parley…",
+  "encryption.directory.checked": "تم التحقق في دليل مفاتيح Parley · {when}",
+  "encryption.directory.unchecked": "لم يتم التحقق في دليل مفاتيح Parley بعد",
+  "encryption.directory.how": "كيف يعمل هذا",
+  "encryption.directory.failed": "هذه المفاتيح لا تطابق دليل مفاتيح Parley",
+  "encryption.directory.failedBody": "لم يتمكن تطبيقك من التأكد من أن المفاتيح التي تلقاها لـ{name} هي نفسها التي يعرضها Parley للجميع. قارن أرقام الأمان وجهًا لوجه قبل أن تشارك أي شيء خاص.",
+  "encryption.directory.howTitle": "دليل المفاتيح",
+  "encryption.directory.howHeading": "يرى الجميع قائمة المفاتيح نفسها",
+  "encryption.directory.howIntro": "تحقق تطبيقك من أن المفاتيح التي يستخدمها للتشفير إلى {name} موجودة في دليل مفاتيح Parley.",
+  "encryption.directory.howFailed": "فشل التحقق هذه المرة: المفاتيح التي تلقاها تطبيقك لـ{name} لم تكن في القائمة التي يراها الجميع، أو لم تكن القائمة هي التي رآها تطبيقك من قبل.",
+  "encryption.directory.howList": "دليل المفاتيح قائمة عامة بكل مفتاح يوزّعه Parley. تُضاف إليها المفاتيح فقط، ولا يمكن تغيير أي شيء فيها أو إزالته.",
+  "encryption.directory.howSame": "يرى تطبيق كل شخص القائمة نفسها. وفي كل مرة ينظر فيها تطبيقك، يتأكد من أن القائمة لم تزد إلا منذ المرة السابقة.",
+  "encryption.directory.howFool": "لكي يدسّ Parley مفتاحًا ليس لـ{name}، سيضطر إلى عرض قوائم مختلفة لأشخاص مختلفين. ويتحقق تطبيقك من ذلك.",
+  "encryption.directory.howOwn": "يراقب تطبيق {name} القائمة لحسابه، وينبّهه إذا ظهر مفتاح لا يخص أحد أجهزته. وتطبيقك يفعل الشيء نفسه من أجلك.",
+  "encryption.directory.howFoot": "يحدث هذا تلقائيًا في الخلفية. ومقارنة أرقام الأمان وجهًا لوجه تبقى أضمن وسيلة للتحقق.",
+  "business.mark": "أعمال",
+  "business.markLabel": "حساب أعمال",
+  "business.hours": "ساعات العمل",
+  "business.openNow": "مفتوح الآن",
+  "business.closedNow": "مغلق الآن",
+  "business.awayNow": "غير متواجد حاليًا",
+  "business.closesAt": "يُغلق عند {time}",
+  "business.opensToday": "يفتح اليوم عند {time}",
+  "business.opensTomorrow": "يفتح غدًا عند {time}",
+  "business.opensOn": "يفتح {day} عند {time}",
+  "business.allDay": "مفتوح على مدار 24 ساعة",
+  "business.closedDay": "مغلق",
   "business.dayHours": "{open} – {close}", // en
-  "business.theirTime": "Times are {city} time", // en
-  "business.address": "Address", // en
-  "business.website": "Website", // en
-  "business.email": "Email", // en
-  "business.catalogue": "Catalogue", // en
-  "business.catalogueCount_one": "{count} item", // en
-  "business.catalogueCount_other": "{count} items", // en
-  "business.catalogueEmpty": "Nothing in the catalogue yet.", // en
-  "business.catalogueFailed": "The catalogue didn’t load.", // en
-  "business.publicNote": "A business profile is public. Your chats with a business are end-to-end encrypted, like every chat on Parley.", // en
-  "business.item.ask": "Ask about this", // en
-  "business.item.openLink": "Open link", // en
-  "business.item.noPrice": "Ask for price", // en
-  "business.item.photo": "Photo {n} of {count}", // en
-  "business.item.open": "Open {name}", // en
-  "business.labels": "Labels", // en
-  "business.labelsNone": "None", // en
-  "mediaDownload.title": "Media auto-download", // en
-  "mediaDownload.default": "Default", // en
-  "mediaDownload.always": "Always", // en
-  "mediaDownload.never": "Never", // en
-  "mediaDownload.defaultSub": "As your lists in Settings say for each network", // en
-  "mediaDownload.alwaysSub": "Photos, videos, audio and documents load by themselves on any network", // en
-  "mediaDownload.alwaysGroupSub": "Everything loads by itself on any network, from everyone here, contacts or not", // en
-  "mediaDownload.neverSub": "Everything waits until you tap it", // en
-  "mediaDownload.rowDefault": "Default: as Settings says", // en
-  "mediaDownload.rowAlways": "Always: loads by itself", // en
-  "mediaDownload.rowNever": "Never: waits for a tap", // en
-  "mediaDownload.note": "Your own media always shows. A file over 100 MB always waits for a tap.", // en
-  "mediaDownload.waitingNote": "Until you accept this chat, media from people who aren’t your contacts waits for a tap, whatever you pick here.", // en
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "business.theirTime": "الأوقات بتوقيت {city}",
+  "business.address": "العنوان",
+  "business.website": "الموقع الإلكتروني",
+  "business.email": "البريد الإلكتروني",
+  "business.catalogue": "الكتالوج",
+  "business.catalogueCount_one": "{count} منتج",
+  "business.catalogueCount_other": "{count} منتج",
+  "business.catalogueCount_zero": "{count} منتج",
+  "business.catalogueCount_two": "منتجان",
+  "business.catalogueCount_few": "{count} منتجات",
+  "business.catalogueCount_many": "{count} منتجًا",
+  "business.catalogueEmpty": "لا شيء في الكتالوج بعد.",
+  "business.catalogueFailed": "تعذّر تحميل الكتالوج.",
+  "business.publicNote": "الملف التجاري عام. دردشاتك مع نشاط تجاري مشفّرة من طرف إلى طرف، مثل كل دردشة على Parley.",
+  "business.item.ask": "الاستفسار عن هذا",
+  "business.item.openLink": "فتح الرابط",
+  "business.item.noPrice": "اسأل عن السعر",
+  "business.item.photo": "الصورة {n} من {count}",
+  "business.item.open": "فتح {name}",
+  "business.labels": "التصنيفات",
+  "business.labelsNone": "لا يوجد",
 };

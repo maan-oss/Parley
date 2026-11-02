@@ -19,6 +19,7 @@ export const ru: Translation<typeof en> = {
   "playVideo": "Воспроизвести видео",
   "videoLength": "Видео · {length}",
   "tapToLoad": "Нажмите, чтобы загрузить",
+  "notContact": "Нет в ваших контактах",
   "loadPhoto": "Загрузить фото",
   "loadPhotos_one": "Загрузить {count} фото",
   "loadPhotos_other": "Загрузить {count} фото",
@@ -102,7 +103,7 @@ export const ru: Translation<typeof en> = {
   "viewer.closeOnceVideo": "Закрыть видео «Посмотреть один раз»",
   "viewer.oncePhoto": "Это фото можно посмотреть только один раз",
   "viewer.onceVideo": "Это видео можно посмотреть только один раз",
-  "viewer.sentAt": "{day}, {time}",
+  "viewer.sentAt": "{day}, {time}", // en
   "viewer.video": "Видео",
   "viewer.saveVideo": "Сохранить видео",
   "viewer.fullscreen": "Во весь экран",
@@ -334,8 +335,7 @@ export const ru: Translation<typeof en> = {
   "scan.filter.color": "Цвет",
   "scan.filter.gray": "Оттенки серого",
   "scan.send": "Отправить",
+  "scan.reading": "Считываем текст…",
+  "scan.skipReading": "Пропустить считывание текста",
   "viewer.playMotion": "Показать движение",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

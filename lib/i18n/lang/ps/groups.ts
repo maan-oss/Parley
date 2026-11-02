@@ -67,8 +67,8 @@ export const ps: Translation<typeof en> = {
   "admin.onlyAdmins": "یوازې ادمینان",
   "admin.note": "ادمینان تل دا ټول کولی شي. بدلونونه د ټولو لپاره په ډله کې ښکاري.",
   "admin.tags": "د غړو لیبلونه وټاکئ",
-  "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
+  "admin.viral": "ډېر ځله لیږل شوي پیغامونه شریکول",
+  "admin.viralText": "زنځیري پیغامونه او ګنګوسې ډېری وختونه د “ډېر ځله واستول شو” په توګه رسېږي. د “یوازې ادمینان” په ټاکلو سره، نور غړي نشي کولی دا پدې ډله کې واستوي.",
   "admin.tagsText": "ټول: هر غړی خپل لیبل ټاکي، او ادمینان د هر چا لیبل ټاکلی شي. یوازې ادمینان: یوازې ادمینان لیبلونه ټاکي.",
   "tags.yours": "ستاسو د غړي لیبل",
   "tags.addHint": "دلته ستاسو د نوم تر څنګ یو لنډ لیبل، لکه “خزانه‌دار”",

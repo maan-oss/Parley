@@ -54,10 +54,10 @@ export const uk: Translation<typeof en> = {
   "voiceChat.joined_other": "Приєдналося {count} людини",
   "voiceChat.joined_few": "Приєдналися {count} людини",
   "voiceChat.joined_many": "Приєдналося {count} людей",
+  "voiceChat.raiseHand": "Підняти руку",
+  "voiceChat.lowerHand": "Опустити руку",
+  "voiceChat.handUp": "Руку піднято",
+  "voiceChat.react": "Реакція",
+  "voiceChat.reactWith": "Відреагувати: {emoji}",
   "voiceChat.noMic": "Parley потрібен доступ до мікрофона, щоб приєднатися до голосового чату.",
-  "voiceChat.raiseHand": "Raise hand", // en
-  "voiceChat.lowerHand": "Lower hand", // en
-  "voiceChat.handUp": "Hand raised", // en
-  "voiceChat.react": "React", // en
-  "voiceChat.reactWith": "React with {emoji}", // en
 };

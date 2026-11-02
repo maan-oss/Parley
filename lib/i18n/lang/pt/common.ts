@@ -14,7 +14,7 @@ export const pt: Translation<typeof en> = {
   "search": "Pesquisar",
   "loading": "Carregando…",
   "error": "Erro",
-  "menu": "Menu",
+  "menu": "Menu", // en
   "copy": "Copiar",
   "copied": "Copiado",
   "copyFailed": "Não foi possível copiar. Selecione o texto e copie-o.",
@@ -28,14 +28,14 @@ export const pt: Translation<typeof en> = {
   "unknown": "Desconhecido",
   "you": "Você",
   "someone": "Alguém",
-  "presence.online": "online",
+  "presence.online": "online", // en
   "presence.lastSeenToday": "visto por último hoje às {time}",
   "presence.lastSeenYesterday": "visto por último ontem às {time}",
   "presence.lastSeenOn": "visto por último em {date}",
-  "size.bytes": "{n} B",
-  "size.kilobytes": "{n} KB",
-  "size.megabytes": "{n} MB",
-  "size.gigabytes": "{n} GB",
+  "size.bytes": "{n} B", // en
+  "size.kilobytes": "{n} KB", // en
+  "size.megabytes": "{n} MB", // en
+  "size.gigabytes": "{n} GB", // en
   "languageName.en": "Inglês",
   "languageName.hi": "Híndi",
   "languageName.es": "Espanhol",
@@ -47,7 +47,7 @@ export const pt: Translation<typeof en> = {
   "languageName.sq": "Albanês",
   "languageName.az": "Azerbaijano",
   "languageName.be": "Bielorrusso",
-  "languageName.bn": "Bengali",
+  "languageName.bn": "Bengali", // en
   "languageName.bg": "Búlgaro",
   "languageName.ca": "Catalão",
   "languageName.zh-CN": "Chinês (simplificado)",
@@ -57,7 +57,7 @@ export const pt: Translation<typeof en> = {
   "languageName.da": "Dinamarquês",
   "languageName.nl": "Holandês",
   "languageName.et": "Estoniano",
-  "languageName.fil": "Filipino",
+  "languageName.fil": "Filipino", // en
   "languageName.fi": "Finlandês",
   "languageName.ka": "Georgiano",
   "languageName.de": "Alemão",
@@ -71,7 +71,7 @@ export const pt: Translation<typeof en> = {
   "languageName.ja": "Japonês",
   "languageName.kn": "Canarês",
   "languageName.kk": "Cazaque",
-  "languageName.rw": "Kinyarwanda",
+  "languageName.rw": "Kinyarwanda", // en
   "languageName.ko": "Coreano",
   "languageName.ky": "Quirguiz",
   "languageName.lo": "Laosiano",
@@ -100,17 +100,17 @@ export const pt: Translation<typeof en> = {
   "languageName.th": "Tailandês",
   "languageName.tr": "Turco",
   "languageName.uk": "Ucraniano",
-  "languageName.ur": "Urdu",
+  "languageName.ur": "Urdu", // en
   "languageName.uz": "Uzbeque",
   "languageName.vi": "Vietnamita",
-  "languageName.zu": "Zulu",
+  "languageName.zu": "Zulu", // en
   "languageSearch": "Pesquisar idiomas",
   "languageSuggested": "Sugeridos",
   "languageAll": "Todos os idiomas",
   "languageNone": "Nenhum idioma corresponde a “{query}”",
   "languageButton": "Idioma: {name}",
-  "title.page": "{page} · Parley",
-  "title.unread": "({count}) {title}",
+  "title.page": "{page} · Parley", // en
+  "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "Página não encontrada",
   "notFound.title": "Esta página não está aqui",
   "notFound.text": "O link pode estar quebrado ou a página pode ter mudado de lugar. Suas conversas continuam onde você as deixou.",

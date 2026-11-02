@@ -19,6 +19,7 @@ export const pt: Translation<typeof en> = {
   "playVideo": "Reproduzir vídeo",
   "videoLength": "Vídeo · {length}",
   "tapToLoad": "Toque para carregar",
+  "notContact": "Não é um dos seus contatos",
   "loadPhoto": "Carregar foto",
   "loadPhotos_one": "Carregar {count} foto",
   "loadPhotos_other": "Carregar {count} fotos",
@@ -137,7 +138,7 @@ export const pt: Translation<typeof en> = {
   "sticker.name.hundred": "Cem",
   "sticker.name.eyes": "Olhos",
   "sticker.name.hooray": "Uhul",
-  "sticker.name.ok": "OK",
+  "sticker.name.ok": "OK", // en
   "sticker.name.salute": "Continência",
   "sticker.name.deal": "Fechado",
   "sticker.name.thumbsDown": "Polegar para baixo",
@@ -220,7 +221,7 @@ export const pt: Translation<typeof en> = {
   "sticker.name.seeNoEvil": "Não vi nada",
   "sticker.name.dog": "Cachorro",
   "sticker.name.laughingCat": "Gato rindo",
-  "sticker.name.panda": "Panda",
+  "sticker.name.panda": "Panda", // en
   "sticker.name.fox": "Raposa",
   "sticker.name.bear": "Urso",
   "sticker.name.lion": "Leão",
@@ -229,11 +230,11 @@ export const pt: Translation<typeof en> = {
   "sticker.name.unicorn": "Unicórnio",
   "sticker.name.butterfly": "Borboleta",
   "sticker.name.sloth": "Bicho-preguiça",
-  "sticker.name.pizza": "Pizza",
+  "sticker.name.pizza": "Pizza", // en
   "sticker.name.burger": "Hambúrguer",
   "sticker.name.doughnut": "Donut",
   "sticker.name.iceCream": "Sorvete",
-  "sticker.name.bubbleTea": "Bubble tea",
+  "sticker.name.bubbleTea": "Bubble tea", // en
   "sticker.name.mango": "Manga",
   "sticker.name.watermelon": "Melancia",
   "sticker.name.popcorn": "Pipoca",
@@ -277,7 +278,7 @@ export const pt: Translation<typeof en> = {
   "photo.stageRole": "área de corte",
   "photo.zoomOut": "Diminuir zoom",
   "photo.zoomIn": "Aumentar zoom",
-  "photo.zoom": "Zoom",
+  "photo.zoom": "Zoom", // en
   "photo.saving": "Salvando…",
   "photo.save": "Salvar foto",
   "files.title": "Arquivos",
@@ -328,8 +329,7 @@ export const pt: Translation<typeof en> = {
   "scan.filter.color": "Cor",
   "scan.filter.gray": "Tons de cinza",
   "scan.send": "Enviar",
+  "scan.reading": "Lendo o texto…",
+  "scan.skipReading": "Pular a leitura do texto",
   "viewer.playMotion": "Reproduzir movimento",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

@@ -13,6 +13,13 @@ export const ms: Translation<typeof en> = {
   "memberAdmin": "{name}, admin", // en
   "members_one": "{count} ahli",
   "members_other": "{count} ahli",
+  "membersSeeAll_one": "See all {count}", // en
+  "membersSeeAll_other": "See all {count}", // en
+  "membersSeeAllHint": "Search by name or username", // en
+  "membersSearch": "Search members", // en
+  "membersNoMatch": "No member matches “{query}”", // en
+  "membersFound_one": "{count} member found", // en
+  "membersFound_other": "{count} members found", // en
   "subtitle.group_one": "Kumpulan · {count} ahli",
   "subtitle.group_other": "Kumpulan · {count} ahli",
   "subtitle.channel_one": "Saluran · {count} ahli",
@@ -203,6 +210,11 @@ export const ms: Translation<typeof en> = {
   "translate.tipOne": "Untuk menterjemah satu mesej sahaja, tekan dan tahan, kemudian pilih Terjemah.",
   "translate.tipOriginal": "Di bawah terjemahan, ketik Tunjuk yang asal untuk melihat perkataan seperti yang dihantar.",
   "translate.tipPrivacy": "Perkhidmatan terjemahan Parley yang melakukan terjemahan. Hanya anda melihat hasilnya, dan mesej anda sendiri dihantar seperti yang anda tulis.",
+  "translate.tipDevice": "Peranti ini yang menterjemah apabila boleh, jadi perkataan kekal padanya. Hanya anda yang melihat hasilnya, dan mesej anda sendiri dihantar seperti yang anda tulis.",
+  "translate.server": "Gunakan pelayan Parley",
+  "translate.serverOn": "Apabila peranti ini tidak boleh, perkataan dihantar ke pelayan Parley, yang tidak menyimpan apa-apa.",
+  "translate.serverOff": "Hanya peranti ini yang menterjemah. Mesej yang tidak dapat diterjemah kekal seperti asal.",
+  "translate.serverAsk": "Parley bertanya kali pertama peranti ini tidak dapat menterjemah mesej.",
   "privacy.name": "Privasi sembang",
   "privacy.onShort": "Tiada eksport, pemajuan atau simpanan media",
   "privacy.offShort": "Hentikan eksport, pemajuan dan simpanan media",
@@ -323,6 +335,19 @@ export const ms: Translation<typeof en> = {
   "notify.vibrateLong": "Panjang",
   "notify.vibrateNone": "Peranti ini tidak bergetar untuk Parley. Pilihan ini masih terpakai pada telefon anda.",
   "notify.vibrateHint": "Mesej dalam sembang ini bergetar seperti ini semasa Parley dibuka, dan makluman sembang ini juga begitu jika telefon membenarkannya.",
+  "mediaDownload.title": "Muat turun automatik media",
+  "mediaDownload.default": "Lalai",
+  "mediaDownload.always": "Sentiasa",
+  "mediaDownload.never": "Tidak pernah",
+  "mediaDownload.defaultSub": "Mengikut senarai anda dalam Tetapan untuk setiap rangkaian",
+  "mediaDownload.alwaysSub": "Foto, video, audio dan dokumen dimuatkan sendiri pada mana-mana rangkaian",
+  "mediaDownload.alwaysGroupSub": "Semuanya dimuatkan sendiri pada mana-mana rangkaian, daripada semua orang di sini, kenalan atau bukan",
+  "mediaDownload.neverSub": "Semuanya menunggu sehingga anda mengetiknya",
+  "mediaDownload.rowDefault": "Lalai: mengikut Tetapan",
+  "mediaDownload.rowAlways": "Sentiasa: dimuatkan sendiri",
+  "mediaDownload.rowNever": "Tidak pernah: menunggu ketikan",
+  "mediaDownload.note": "Media anda sendiri sentiasa dipaparkan. Fail melebihi 100 MB sentiasa menunggu ketikan.",
+  "mediaDownload.waitingNote": "Sehingga anda menerima sembang ini, media daripada orang yang bukan kenalan anda menunggu ketikan, apa pun pilihan anda di sini.",
   "notify.summary": "{tone} · Getaran: {vibration}",
   "notify.note": "Hanya untuk sembang ini, pada semua peranti anda. Makluman semasa Parley ditutup menggunakan bunyi telefon itu sendiri, dan tiba secara senyap apabila sembang ditetapkan kepada Senyap.",
   "common.title_one": "{count} kumpulan bersama",
@@ -354,74 +379,49 @@ export const ms: Translation<typeof en> = {
   "encryption.scan.otherBody": "Minta {name} membuka nombor keselamatan sembang anda dan tunjukkan kodnya.",
   "encryption.scan.noCamera": "Kamera tidak tersedia",
   "encryption.scan.noCameraBody": "Benarkan kamera untuk Parley, atau bandingkan nombor dengan {name} sebaliknya.",
-  "encryption.directory.checking": "Checking Parley’s key directory…", // en
-  "encryption.directory.checked": "Checked in Parley’s key directory · {when}", // en
-  "encryption.directory.unchecked": "Not checked in Parley’s key directory yet", // en
-  "encryption.directory.how": "How this works", // en
-  "encryption.directory.failed": "These keys don’t match Parley’s key directory", // en
-  "encryption.directory.failedBody": "Your app couldn’t confirm that the keys it was given for {name} are the ones Parley lists for everyone. Compare safety numbers in person before you share anything private.", // en
-  "encryption.directory.howTitle": "Key directory", // en
-  "encryption.directory.howHeading": "Everyone sees the same list of keys", // en
-  "encryption.directory.howIntro": "Your app checked that the keys it uses to encrypt to {name} are in Parley’s key directory.", // en
-  "encryption.directory.howFailed": "This time the check failed: the keys your app was given for {name} weren’t in the list everyone sees, or the list wasn’t the one your app saw before.", // en
-  "encryption.directory.howList": "The key directory is a public list of every key Parley hands out. Keys are only ever added to it. Nothing in it can be changed or taken out.", // en
-  "encryption.directory.howSame": "Everyone’s app sees the same list. Each time yours looks, it checks that the list has only grown since the last time.", // en
-  "encryption.directory.howFool": "To slip in a key that isn’t {name}’s, Parley would have to show different lists to different people. Your app checks for that.", // en
-  "encryption.directory.howOwn": "{name}’s app watches the list for their own account and warns them if a key shows up that isn’t one of their devices. Yours does the same for you.", // en
-  "encryption.directory.howFoot": "This happens on its own, in the background. Comparing safety numbers in person is still the surest check.", // en
-  "translate.tipDevice": "This device does the translating when it can, so the words stay on it. Only you see the result, and your own messages go as you wrote them.", // en
-  "translate.server": "Use Parley’s server", // en
-  "translate.serverOn": "When this device can’t, the words go to Parley’s server, which keeps nothing.", // en
-  "translate.serverOff": "Only this device translates. Messages it can’t do stay as they are.", // en
-  "translate.serverAsk": "Parley asks the first time this device can’t translate a message.", // en
-  "business.mark": "Business", // en
-  "business.markLabel": "Business account", // en
-  "business.hours": "Hours", // en
-  "business.openNow": "Open now", // en
-  "business.closedNow": "Closed now", // en
-  "business.awayNow": "Away right now", // en
-  "business.closesAt": "Closes at {time}", // en
-  "business.opensToday": "Opens today at {time}", // en
-  "business.opensTomorrow": "Opens tomorrow at {time}", // en
-  "business.opensOn": "Opens {day} at {time}", // en
-  "business.allDay": "Open 24 hours", // en
-  "business.closedDay": "Closed", // en
+  "encryption.directory.checking": "Menyemak direktori kunci Parley…",
+  "encryption.directory.checked": "Disemak dalam direktori kunci Parley · {when}",
+  "encryption.directory.unchecked": "Belum disemak dalam direktori kunci Parley",
+  "encryption.directory.how": "Cara ia berfungsi",
+  "encryption.directory.failed": "Kunci ini tidak sepadan dengan direktori kunci Parley",
+  "encryption.directory.failedBody": "Aplikasi anda tidak dapat mengesahkan bahawa kunci yang diberikan untuk {name} ialah kunci yang disenaraikan Parley untuk semua orang. Bandingkan nombor keselamatan secara bersemuka sebelum anda berkongsi apa-apa yang peribadi.",
+  "encryption.directory.howTitle": "Direktori kunci",
+  "encryption.directory.howHeading": "Semua orang melihat senarai kunci yang sama",
+  "encryption.directory.howIntro": "Aplikasi anda menyemak bahawa kunci yang digunakan untuk menyulitkan mesej kepada {name} ada dalam direktori kunci Parley.",
+  "encryption.directory.howFailed": "Kali ini semakan gagal: kunci yang diberikan kepada aplikasi anda untuk {name} tiada dalam senarai yang dilihat semua orang, atau senarai itu bukan yang pernah dilihat aplikasi anda sebelum ini.",
+  "encryption.directory.howList": "Direktori kunci ialah senarai awam bagi setiap kunci yang diberikan Parley. Kunci hanya boleh ditambah ke dalamnya. Tiada apa-apa di dalamnya yang boleh diubah atau dikeluarkan.",
+  "encryption.directory.howSame": "Aplikasi semua orang melihat senarai yang sama. Setiap kali aplikasi anda melihatnya, ia menyemak bahawa senarai itu hanya bertambah sejak kali terakhir.",
+  "encryption.directory.howFool": "Untuk menyelitkan kunci yang bukan milik {name}, Parley perlu menunjukkan senarai yang berbeza kepada orang yang berbeza. Aplikasi anda menyemaknya.",
+  "encryption.directory.howOwn": "Aplikasi {name} memantau senarai untuk akaunnya sendiri dan memberi amaran jika ada kunci muncul yang bukan milik salah satu peranti mereka. Aplikasi anda melakukan perkara yang sama untuk anda.",
+  "encryption.directory.howFoot": "Ini berlaku sendiri di latar belakang. Membandingkan nombor keselamatan secara bersemuka tetap semakan yang paling pasti.",
+  "business.mark": "Perniagaan",
+  "business.markLabel": "Akaun perniagaan",
+  "business.hours": "Waktu operasi",
+  "business.openNow": "Dibuka sekarang",
+  "business.closedNow": "Ditutup sekarang",
+  "business.awayNow": "Tiada buat masa ini",
+  "business.closesAt": "Ditutup pada {time}",
+  "business.opensToday": "Dibuka hari ini pada {time}",
+  "business.opensTomorrow": "Dibuka esok pada {time}",
+  "business.opensOn": "Dibuka {day} pada {time}",
+  "business.allDay": "Dibuka 24 jam",
+  "business.closedDay": "Ditutup",
   "business.dayHours": "{open} – {close}", // en
-  "business.theirTime": "Times are {city} time", // en
-  "business.address": "Address", // en
-  "business.website": "Website", // en
-  "business.email": "Email", // en
-  "business.catalogue": "Catalogue", // en
+  "business.theirTime": "Waktu mengikut waktu {city}",
+  "business.address": "Alamat",
+  "business.website": "Laman web",
+  "business.email": "E-mel",
+  "business.catalogue": "Katalog",
   "business.catalogueCount_one": "{count} item", // en
-  "business.catalogueCount_other": "{count} items", // en
-  "business.catalogueEmpty": "Nothing in the catalogue yet.", // en
-  "business.catalogueFailed": "The catalogue didn’t load.", // en
-  "business.publicNote": "A business profile is public. Your chats with a business are end-to-end encrypted, like every chat on Parley.", // en
-  "business.item.ask": "Ask about this", // en
-  "business.item.openLink": "Open link", // en
-  "business.item.noPrice": "Ask for price", // en
-  "business.item.photo": "Photo {n} of {count}", // en
-  "business.item.open": "Open {name}", // en
-  "business.labels": "Labels", // en
-  "business.labelsNone": "None", // en
-  "mediaDownload.title": "Media auto-download", // en
-  "mediaDownload.default": "Default", // en
-  "mediaDownload.always": "Always", // en
-  "mediaDownload.never": "Never", // en
-  "mediaDownload.defaultSub": "As your lists in Settings say for each network", // en
-  "mediaDownload.alwaysSub": "Photos, videos, audio and documents load by themselves on any network", // en
-  "mediaDownload.alwaysGroupSub": "Everything loads by itself on any network, from everyone here, contacts or not", // en
-  "mediaDownload.neverSub": "Everything waits until you tap it", // en
-  "mediaDownload.rowDefault": "Default: as Settings says", // en
-  "mediaDownload.rowAlways": "Always: loads by itself", // en
-  "mediaDownload.rowNever": "Never: waits for a tap", // en
-  "mediaDownload.note": "Your own media always shows. A file over 100 MB always waits for a tap.", // en
-  "mediaDownload.waitingNote": "Until you accept this chat, media from people who aren’t your contacts waits for a tap, whatever you pick here.", // en
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "business.catalogueCount_other": "{count} item",
+  "business.catalogueEmpty": "Belum ada apa-apa dalam katalog.",
+  "business.catalogueFailed": "Katalog tidak dapat dimuatkan.",
+  "business.publicNote": "Profil perniagaan adalah awam. Sembang anda dengan perniagaan disulitkan hujung ke hujung, seperti setiap sembang di Parley.",
+  "business.item.ask": "Tanya tentang ini",
+  "business.item.openLink": "Buka pautan",
+  "business.item.noPrice": "Tanya harga",
+  "business.item.photo": "Foto {n} daripada {count}",
+  "business.item.open": "Buka {name}",
+  "business.labels": "Label",
+  "business.labelsNone": "Tiada",
 };

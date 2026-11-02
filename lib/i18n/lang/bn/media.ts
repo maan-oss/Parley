@@ -19,6 +19,7 @@ export const bn: Translation<typeof en> = {
   "playVideo": "ভিডিও চালান",
   "videoLength": "ভিডিও · {length}",
   "tapToLoad": "লোড করতে ট্যাপ করুন",
+  "notContact": "আপনার কন্টাক্ট নন",
   "loadPhoto": "ছবি লোড করুন",
   "loadPhotos_one": "{count}টি ছবি লোড করুন",
   "loadPhotos_other": "{count}টি ছবি লোড করুন",
@@ -102,7 +103,7 @@ export const bn: Translation<typeof en> = {
   "viewer.closeOnceVideo": "একবার দেখার ভিডিও বন্ধ করুন",
   "viewer.oncePhoto": "এই ছবিটি শুধু একবার দেখা যাবে",
   "viewer.onceVideo": "এই ভিডিওটি শুধু একবার দেখা যাবে",
-  "viewer.sentAt": "{day}, {time}",
+  "viewer.sentAt": "{day}, {time}", // en
   "viewer.video": "ভিডিও",
   "viewer.saveVideo": "ভিডিও সেভ করুন",
   "viewer.fullscreen": "পূর্ণ পর্দা",
@@ -328,8 +329,7 @@ export const bn: Translation<typeof en> = {
   "scan.filter.color": "রঙিন",
   "scan.filter.gray": "ধূসর",
   "scan.send": "পাঠান",
+  "scan.reading": "লেখা পড়া হচ্ছে…",
+  "scan.skipReading": "লেখা পড়া বাদ দিন",
   "viewer.playMotion": "মোশন চালান",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

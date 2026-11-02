@@ -80,106 +80,116 @@ export const cs: Translation<typeof en> = {
   "post.views_other": "Vidělo to {count} sledujících",
   "post.views_few": "Vidělo to {count} sledující",
   "post.views_many": "Vidělo to {count} sledujícího",
-  "pollPreview": "Poll: {question}", // en
-  "feed.adminTag": "You’re an admin", // en
-  "post.comment": "Comment", // en
-  "post.comments_one": "{count} comment", // en
-  "post.comments_other": "{count} comments", // en
-  "composer.add": "Add a picture or a poll", // en
-  "composer.addPoll": "Add a poll", // en
-  "composer.editPoll": "Edit poll", // en
-  "composer.removePoll": "Remove poll", // en
-  "composer.pollOptions_one": "{count} option", // en
-  "composer.pollOptions_other": "{count} options", // en
-  "composer.schedule": "Schedule post", // en
-  "poll.voters_one": "{count} person voted", // en
-  "poll.voters_other": "{count} people voted", // en
-  "poll.voteToSee": "Vote to see the results", // en
-  "poll.totalsOnly": "Results show totals. Nobody sees who voted.", // en
-  "poll.sameOption": "Two options are the same. Change one of them.", // en
-  "poll.endsNote": "Counted from when the post goes out.", // en
-  "poll.privacy": "Votes are anonymous: the owner and admins see how many picked each option, never who. Like the rest of a channel, votes aren’t end-to-end encrypted.", // en
-  "poll.attach": "Add to post", // en
-  "poll.update": "Update poll", // en
-  "comments.title": "Comments", // en
-  "comments.placeholder": "Write a comment", // en
-  "comments.send": "Send comment", // en
-  "comments.you": "You", // en
-  "comments.ownerTag": "Owner", // en
-  "comments.adminTag": "Admin", // en
-  "comments.options": "Comment options", // en
-  "comments.report": "Report comment", // en
-  "comments.emptyTitle": "No comments yet", // en
-  "comments.emptyText": "Be the first to say something about this post.", // en
-  "comments.deleteTitle": "Delete this comment?", // en
-  "comments.deleteOwnText": "It’s removed for everyone who follows this channel.", // en
-  "comments.deleteText": "{name}’s comment is removed for everyone who follows this channel.", // en
-  "comments.deleted": "Comment deleted", // en
-  "comments.reportTitle": "Report this comment?", // en
-  "comments.reportText": "Your report goes to the Parley team to review, with the comment’s words. Its author isn’t told who sent it.", // en
-  "scheduled.title": "Scheduled", // en
-  "scheduled.sheetTitle": "Schedule post", // en
-  "scheduled.editTitle": "Edit scheduled post", // en
-  "scheduled.today": "Today", // en
-  "scheduled.tomorrow": "Tomorrow", // en
-  "scheduled.goesAt": "Posts {when}", // en
-  "scheduled.options": "Scheduled post options", // en
-  "scheduled.edit": "Edit", // en
-  "scheduled.postNow": "Post now", // en
-  "scheduled.cancel": "Cancel post", // en
-  "scheduled.all": "Show all {n}", // en
-  "scheduled.fewer": "Show fewer", // en
-  "scheduled.cancelTitle": "Cancel this scheduled post?", // en
-  "scheduled.cancelText": "It won’t be posted, and a picture attached to it is deleted.", // en
-  "scheduled.cancelConfirm": "Cancel post", // en
-  "scheduled.words": "Words of the post", // en
-  "scheduled.keeps": "Its picture or poll stays as it was scheduled.", // en
-  "scheduled.note": "Parley posts it at the time you choose, even if you’ve closed the app. Followers see it then, not before.", // en
-  "scheduled.saveAt": "Save for {when}", // en
-  "scheduled.booked": "Scheduled for {when}", // en
-  "scheduled.saved": "Scheduled post updated", // en
-  "scheduled.posted": "Posted", // en
-  "scheduled.cancelled": "Scheduled post cancelled", // en
-  "info.title": "Channel info", // en
-  "info.summary": "Channel · {followers}", // en
-  "info.insightsText": "Followers, views and most seen posts", // en
-  "info.comments": "Comments", // en
-  "info.allowComments": "Allow comments", // en
-  "info.commentsNote": "Followers can comment on every post. You and your admins can delete any comment. Turned off, comments are hidden, not deleted.", // en
-  "info.commentsOn": "Comments are on", // en
-  "info.commentsOffDone": "Comments are off", // en
-  "info.admins": "Admins", // en
-  "info.adminsNote": "Admins can post, schedule posts, delete comments and see insights. A channel can have up to {max}.", // en
-  "info.addAdmin": "Add admin", // en
-  "info.removeAdmin": "Remove {name} as admin", // en
-  "info.removeTitle": "Remove {name} as admin?", // en
-  "info.removeText": "They keep following the channel, but can no longer post, delete comments or see insights. Posts they scheduled won’t go out.", // en
-  "info.remove": "Remove", // en
-  "info.adminAdded": "{name} is now an admin", // en
-  "info.adminRemoved": "{name} is no longer an admin", // en
-  "info.searchFollowers": "Search followers", // en
-  "info.noFollowers": "Nobody else follows this channel yet.", // en
-  "info.noFollowerMatch": "No followers match that.", // en
-  "info.privacy": "A channel’s posts, comments and votes are kept on Parley’s servers so its followers can read them. Unlike your chats, they aren’t end-to-end encrypted.", // en
-  "insights.title": "Insights", // en
-  "insights.span": "Time span", // en
-  "insights.week": "7 days", // en
-  "insights.month": "30 days", // en
-  "insights.lastWeek": "Last 7 days", // en
-  "insights.lastMonth": "Last 30 days", // en
-  "insights.followers": "Followers", // en
-  "insights.changeWeek": "{change} in the last 7 days", // en
-  "insights.changeMonth": "{change} in the last 30 days", // en
-  "insights.views": "Views", // en
-  "insights.reactions": "Reactions", // en
-  "insights.comments": "Comments", // en
-  "insights.daily": "Views per day", // en
-  "insights.today": "Today", // en
-  "insights.dayViews_one": "{day}: {count} view", // en
-  "insights.dayViews_other": "{day}: {count} views", // en
-  "insights.spanViews_one": "{count} view", // en
-  "insights.spanViews_other": "{count} views", // en
-  "insights.top": "Most seen posts, last 30 days", // en
-  "insights.noPosts": "Nothing has been posted in the last 30 days.", // en
-  "insights.note": "Views count each follower once per post; your own visits and your admins’ aren’t counted. The numbers start from when Parley began keeping them.", // en
+  "pollPreview": "Anketa: {question}",
+  "feed.adminTag": "Jste správce",
+  "post.comment": "Komentář",
+  "post.comments_one": "{count} komentář",
+  "post.comments_other": "{count} komentářů",
+  "post.comments_few": "{count} komentáře",
+  "post.comments_many": "{count} komentáře",
+  "composer.add": "Přidat obrázek nebo anketu",
+  "composer.addPoll": "Přidat anketu",
+  "composer.editPoll": "Upravit anketu",
+  "composer.removePoll": "Odebrat anketu",
+  "composer.pollOptions_one": "{count} možnost",
+  "composer.pollOptions_other": "{count} možností",
+  "composer.pollOptions_few": "{count} možnosti",
+  "composer.pollOptions_many": "{count} možnosti",
+  "composer.schedule": "Naplánovat příspěvek",
+  "poll.voters_one": "Hlasoval {count} člověk",
+  "poll.voters_other": "Hlasovalo {count} lidí",
+  "poll.voters_few": "Hlasovali {count} lidé",
+  "poll.voters_many": "Hlasovalo {count} člověka",
+  "poll.voteToSee": "Hlasujte a uvidíte výsledky",
+  "poll.totalsOnly": "Výsledky ukazují jen celkové počty. Nikdo nevidí, kdo hlasoval.",
+  "poll.sameOption": "Dvě možnosti jsou stejné. Jednu z nich změňte.",
+  "poll.endsNote": "Počítá se od chvíle, kdy se příspěvek zveřejní.",
+  "poll.privacy": "Hlasy jsou anonymní: vlastník a správci vidí, kolik lidí vybralo jednotlivé možnosti, ale nikdy kdo. Stejně jako zbytek kanálu nejsou hlasy šifrované end-to-end.",
+  "poll.attach": "Přidat k příspěvku",
+  "poll.update": "Aktualizovat anketu",
+  "comments.title": "Komentáře",
+  "comments.placeholder": "Napište komentář",
+  "comments.send": "Odeslat komentář",
+  "comments.you": "Vy",
+  "comments.ownerTag": "Vlastník",
+  "comments.adminTag": "Správce",
+  "comments.options": "Možnosti komentáře",
+  "comments.report": "Nahlásit komentář",
+  "comments.emptyTitle": "Zatím žádné komentáře",
+  "comments.emptyText": "Buďte první, kdo k tomuto příspěvku něco napíše.",
+  "comments.deleteTitle": "Smazat tento komentář?",
+  "comments.deleteOwnText": "Bude odstraněn pro všechny, kdo tento kanál sledují.",
+  "comments.deleteText": "Komentář uživatele {name} bude odstraněn pro všechny, kdo tento kanál sledují.",
+  "comments.deleted": "Komentář smazán",
+  "comments.reportTitle": "Nahlásit tento komentář?",
+  "comments.reportText": "Vaše hlášení půjde týmu Parley ke kontrole, spolu s textem komentáře. Autor se nedozví, kdo ho poslal.",
+  "scheduled.title": "Naplánované",
+  "scheduled.sheetTitle": "Naplánovat příspěvek",
+  "scheduled.editTitle": "Upravit naplánovaný příspěvek",
+  "scheduled.today": "Dnes",
+  "scheduled.tomorrow": "Zítra",
+  "scheduled.goesAt": "Zveřejnění: {when}",
+  "scheduled.options": "Možnosti naplánovaného příspěvku",
+  "scheduled.edit": "Upravit",
+  "scheduled.postNow": "Zveřejnit hned",
+  "scheduled.cancel": "Zrušit příspěvek",
+  "scheduled.all": "Zobrazit všechny ({n})",
+  "scheduled.fewer": "Zobrazit méně",
+  "scheduled.cancelTitle": "Zrušit tento naplánovaný příspěvek?",
+  "scheduled.cancelText": "Nezveřejní se a obrázek, který k němu patří, se smaže.",
+  "scheduled.cancelConfirm": "Zrušit příspěvek",
+  "scheduled.words": "Text příspěvku",
+  "scheduled.keeps": "Obrázek nebo anketa zůstanou tak, jak byly naplánovány.",
+  "scheduled.note": "Parley příspěvek zveřejní ve vybraný čas, i když aplikaci zavřete. Sledující ho uvidí až tehdy, ne dřív.",
+  "scheduled.saveAt": "Uložit na: {when}",
+  "scheduled.booked": "Naplánováno na: {when}",
+  "scheduled.saved": "Naplánovaný příspěvek upraven",
+  "scheduled.posted": "Zveřejněno",
+  "scheduled.cancelled": "Naplánovaný příspěvek zrušen",
+  "info.title": "Informace o kanálu",
+  "info.summary": "Kanál · {followers}",
+  "info.insightsText": "Sledující, zobrazení a nejsledovanější příspěvky",
+  "info.comments": "Komentáře",
+  "info.allowComments": "Povolit komentáře",
+  "info.commentsNote": "Sledující mohou komentovat každý příspěvek. Vy a vaši správci můžete smazat jakýkoli komentář. Po vypnutí jsou komentáře skryté, ne smazané.",
+  "info.commentsOn": "Komentáře jsou zapnuté",
+  "info.commentsOffDone": "Komentáře jsou vypnuté",
+  "info.admins": "Správci",
+  "info.adminsNote": "Správci mohou přispívat, plánovat příspěvky, mazat komentáře a vidět statistiky. Kanál může mít nejvýše {max} správců.",
+  "info.addAdmin": "Přidat správce",
+  "info.removeAdmin": "Odebrat ze správců: {name}",
+  "info.removeTitle": "Odebrat uživatele {name} ze správců?",
+  "info.removeText": "Kanál dál sleduje, ale už nemůže přispívat, mazat komentáře ani vidět statistiky. Příspěvky, které naplánoval(a), se nezveřejní.",
+  "info.remove": "Odebrat",
+  "info.adminAdded": "{name} je nyní správcem",
+  "info.adminRemoved": "{name} už není správcem",
+  "info.searchFollowers": "Hledat mezi sledujícími",
+  "info.noFollowers": "Tento kanál zatím nikdo další nesleduje.",
+  "info.noFollowerMatch": "Nikdo ze sledujících neodpovídá.",
+  "info.privacy": "Příspěvky, komentáře a hlasy v kanálu se uchovávají na serverech Parley, aby je sledující mohli číst. Na rozdíl od vašich chatů nejsou šifrované end-to-end.",
+  "insights.title": "Statistiky",
+  "insights.span": "Období",
+  "insights.week": "7 dní",
+  "insights.month": "30 dní",
+  "insights.lastWeek": "Posledních 7 dní",
+  "insights.lastMonth": "Posledních 30 dní",
+  "insights.followers": "Sledující",
+  "insights.changeWeek": "{change} za posledních 7 dní",
+  "insights.changeMonth": "{change} za posledních 30 dní",
+  "insights.views": "Zobrazení",
+  "insights.reactions": "Reakce",
+  "insights.comments": "Komentáře",
+  "insights.daily": "Zobrazení za den",
+  "insights.today": "Dnes",
+  "insights.dayViews_one": "{day}: {count} zobrazení",
+  "insights.dayViews_other": "{day}: {count} zobrazení",
+  "insights.dayViews_few": "{day}: {count} zobrazení",
+  "insights.dayViews_many": "{day}: {count} zobrazení",
+  "insights.spanViews_one": "{count} zobrazení",
+  "insights.spanViews_other": "{count} zobrazení",
+  "insights.spanViews_few": "{count} zobrazení",
+  "insights.spanViews_many": "{count} zobrazení",
+  "insights.top": "Nejsledovanější příspěvky za posledních 30 dní",
+  "insights.noPosts": "Za posledních 30 dní nebylo nic zveřejněno.",
+  "insights.note": "Zobrazení počítají každého sledujícího jednou za příspěvek. Vaše návštěvy a návštěvy vašich správců se nepočítají. Čísla se sbírají od chvíle, kdy se začala ukládat.",
 };

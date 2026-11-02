@@ -167,24 +167,28 @@ export const sk: Translation<typeof en> = {
   "event.remind.formHint": "Všetkým, ktorí odpovedia Zúčastním sa, sa to v daný čas pripomenie. Každý si to môže zmeniť sám.",
   "event.withGuests_one": "{name} +{count}", // en
   "event.withGuests_other": "{name} +{count}", // en
-  "event.repeat.weekly": "Every week", // en
-  "event.repeat.monthly": "Every month", // en
-  "event.repeat.none": "Doesn’t repeat", // en
-  "event.repeat.label": "Repeats", // en
-  "event.theirTime": "{time} in {place}, {name}’s time", // en
-  "event.yourZoneTime": "{time} in {place}, where you made it", // en
-  "event.guests_one": "Bringing {count} guest", // en
-  "event.guests_other": "Bringing {count} guests", // en
-  "event.guestLess": "One guest fewer", // en
-  "event.guestMore": "One more guest", // en
-  "event.joinCall": "Join call", // en
-  "event.details": "What’s it about? (optional)", // en
-  "event.ends": "Ends", // en
-  "event.endsBefore": "It has to end after it starts.", // en
-  "event.allowGuests": "Guests can bring someone", // en
-  "event.callLink": "Add a call link", // en
-  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
-  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.withGuests_few": "{name} +{count}",
+  "event.withGuests_many": "{name} +{count}",
+  "event.repeat.weekly": "Každý týždeň",
+  "event.repeat.monthly": "Každý mesiac",
+  "event.repeat.none": "Neopakuje sa",
+  "event.repeat.label": "Opakovanie",
+  "event.theirTime": "{time}, {place}: čas používateľa {name}",
+  "event.yourZoneTime": "{time}, {place}: čas v mieste vytvorenia udalosti",
+  "event.guests_one": "Hostia: {count}",
+  "event.guests_other": "Hostia: {count}",
+  "event.guests_few": "Hostia: {count}",
+  "event.guests_many": "Hostia: {count}",
+  "event.guestLess": "O jedného hosťa menej",
+  "event.guestMore": "O jedného hosťa viac",
+  "event.joinCall": "Pripojiť sa k hovoru",
+  "event.details": "O čom to je? (nepovinné)",
+  "event.ends": "Koniec",
+  "event.endsBefore": "Koniec musí byť po začiatku.",
+  "event.allowGuests": "Hostia môžu vziať niekoho so sebou",
+  "event.callLink": "Pridať odkaz na hovor",
+  "event.callLinkNote": "Ľudia sa môžu z udalosti pripojiť k videohovoru v Parley.",
+  "event.callLinkFailed": "Odkaz na hovor sa nepodarilo vytvoriť. Udalosť nebola odoslaná.",
   "event.calendar.action": "Pridať do kalendára",
   "event.calendar.title": "Pridať do kalendára",
   "event.calendar.google": "Kalendár Google",
@@ -232,6 +236,21 @@ export const sk: Translation<typeof en> = {
   "voice.pause": "Pozastaviť hlasovú správu",
   "voice.yours": "Vaša hlasová správa",
   "voice.transcript": "Prepis",
+  "voice.transcribe": "Prepísať",
+  "voice.transcriptHere": "Prepis zapísaný v tomto zariadení",
+  "voice.transcribing": "Prepisuje sa…",
+  "voice.transcribingPercent": "Prepisuje sa… {percent}",
+  "voice.gettingReady": "Pripravuje sa jazyk {language} v tomto zariadení…",
+  "voice.gettingReadyPhone": "Pripravuje sa jazyk {language} v tomto telefóne…",
+  "voice.readyLater": "Jazyk {language} sa sťahuje do tohto telefónu. Skúste to o chvíľu znova.",
+  "voice.cantPhone": "Tento telefón zatiaľ nevie prepisovať hlasové správy",
+  "voice.cantBrowser": "Tento prehliadač zatiaľ nevie prepisovať hlasové správy",
+  "voice.cantLanguage": "Toto zariadenie zatiaľ nevie prepisovať jazyk: {language}",
+  "voice.cantLanguagePhone": "Tento telefón zatiaľ nevie prepisovať jazyk: {language}",
+  "voice.noWords": "V tejto hlasovej správe neboli počuť žiadne slová.",
+  "voice.tooLong": "Táto hlasová správa je príliš dlhá na prepis v tomto telefóne.",
+  "voice.needsMicrophone": "Android umožňuje Parley prepisovať hlasové správy iba s povolením na mikrofón.",
+  "voice.transcribeFailed": "Túto hlasovú správu sa nepodarilo prepísať. Skúste to o chvíľu znova.",
   "voice.theirs": "Hlasová správa",
   "voice.record": "Nahrať hlasovú správu",
   "voice.recording": "Nahráva sa…",
@@ -271,6 +290,10 @@ export const sk: Translation<typeof en> = {
   "videoNote.theirs": "Videospráva",
   "mention.message": "Napísať {name}",
   "mention.everyone": "Všetci v tejto skupine",
+  "mention.tag_one": "Označiť · {count} osobu",
+  "mention.tag_other": "Označiť · {count} osôb",
+  "mention.tag_few": "Označiť · {count} osoby",
+  "mention.tag_many": "Označiť · {count} osoby",
   "mention.list": "Označiť niekoho",
   "composer.placeholder": "Správa",
   "composer.editPlaceholder": "Upraviť správu",
@@ -479,6 +502,8 @@ export const sk: Translation<typeof en> = {
   "forward.manyNote": "Preposlané mnohokrát. Aby sa spomalilo šírenie fám, možno ju poslať len do jedného chatu naraz.",
   "forward.limitChats": "Naraz môžete preposlať najviac do {count} chatov",
   "forward.limitGroups": "Preposlanú správu možno poslať len do jednej skupiny naraz",
+  "forward.viralOff": "V tejto skupine môžu zdieľať správy preposlané mnohokrát iba správcovia",
+  "forward.viralOffShort": "Tu to môžu zdieľať iba správcovia",
   "forward.noMatch": "Hľadaniu „{query}“ nezodpovedá žiadny chat",
   "forward.noChats": "Zatiaľ nie je kam preposielať",
   "forward.doneChats_one": "Preposlané do {count} chatu",
@@ -591,7 +616,7 @@ export const sk: Translation<typeof en> = {
   "pay.form.total": "Spolu",
   "pay.form.amount": "Suma",
   "pay.form.limit": "Najviac {max} na jednu platbu",
-  "pay.form.each_one": "{each} from {count} person", // en
+  "pay.form.each_one": "{each} od {count} osoby",
   "pay.form.each_other": "{each} od každej z {count} osôb",
   "pay.form.each_few": "{each} od každej z {count} osôb",
   "pay.form.each_many": "{each} od každej z {count} osôb",
@@ -730,7 +755,26 @@ export const sk: Translation<typeof en> = {
   "pdf.share": "Zdieľať",
   "pdf.zoomIn": "Priblížiť",
   "pdf.zoomOut": "Oddialiť",
+  "pdf.copyText": "Kopírovať text",
+  "pdf.textCopied": "Text skopírovaný",
+  "pdf.copyFailed": "Text sa nepodarilo skopírovať",
   "pdf.label": "{name}, PDF", // en
+  "pdf.find.open": "Nájsť v dokumente",
+  "pdf.find.label": "Nájsť v dokumente",
+  "pdf.find.placeholder": "Nájsť v dokumente",
+  "pdf.find.close": "Zavrieť hľadanie",
+  "pdf.find.next": "Ďalšia zhoda",
+  "pdf.find.previous": "Predchádzajúca zhoda",
+  "pdf.find.count": "{n} z {count}",
+  "pdf.find.countMore": "{n} z {count}+",
+  "pdf.find.none": "Žiadne zhody",
+  "pdf.find.searching": "Hľadá sa…",
+  "pdf.pages.show": "Strany",
+  "pdf.pages.page": "Strana {n}",
+  "pdf.pages.hits_one": "Strana {n}, {count} zhoda",
+  "pdf.pages.hits_other": "Strana {n}, {count} zhôd",
+  "pdf.pages.hits_few": "Strana {n}, {count} zhody",
+  "pdf.pages.hits_many": "Strana {n}, {count} zhody",
   "doc.viewerLabel": "{name}", // en
   "doc.noPreview": "Parley nedokáže zobraziť tento typ súboru. Otvorte ho v inej aplikácii alebo ho uložte.",
   "doc.openElsewhere": "Otvoriť v inej aplikácii",
@@ -738,8 +782,17 @@ export const sk: Translation<typeof en> = {
   "doc.cutShort": "Zobrazuje sa začiatok dlhého súboru. Uložte ho, aby ste videli celý.",
   "pinSheet.always": "Kým ho neodopnem",
   "pinned.noEnd": "Kým ho niekto neodopne",
-  "pinNotice": "{name} pinned a message", // en
-  "pinNoticeYou": "You pinned a message", // en
+  "linkCheck.title": "Najprv skontrolujte tento odkaz",
+  "linkCheck.lookalike": "Používa meno {brand}, ale vedie na {host}, čo nie je web {brand}. Podvodné odkazy si často požičiavajú názov banky alebo aplikácie.",
+  "linkCheck.letters": "Jeho adresa používa písmená z inej abecedy, ktoré vyzerajú ako naše. Je to bežný trik, ako sa vydávať za web, ktorý poznáte.",
+  "linkCheck.number": "Vedie na holé číslo namiesto názvu webu, čo skutočné banky a obchody nerobia.",
+  "linkCheck.short": "Je to skrátený odkaz, takže nevidíte, kam vedie, kým sa neotvorí.",
+  "linkCheck.app": "Sťahuje súbor aplikácie. Aplikácia zo správy môže prevziať kontrolu nad vaším telefónom.",
+  "linkCheck.note": "Parley kontroluje odkazy vo vašom telefóne. Nič o tomto odkaze nebolo nikam odoslané.",
+  "linkCheck.open": "Napriek tomu otvoriť",
+  "linkCheck.cancel": "Neotvárať",
+  "pinNotice": "{name} pripol(a) správu",
+  "pinNoticeYou": "Pripli ste správu",
   "poll.ends": "Hlasovanie končí",
   "poll.end.never": "Nikdy",
   "poll.end.hour": "Za 1 hodinu",
@@ -748,84 +801,39 @@ export const sk: Translation<typeof en> = {
   "poll.end.week": "Za 7 dní",
   "poll.endsAt": "{choice} · Končí {when}",
   "poll.closed": "Hlasovanie skončilo",
-  "poll.closes": "Closes {when}", // en
-  "poll.quiz": "Quiz", // en
-  "poll.hiddenVoters": "Votes are anonymous", // en
-  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
-  "poll.viewResults": "View results", // en
-  "poll.addedBy": "added by {name}", // en
-  "poll.addYours": "Your option", // en
-  "poll.optionExists": "That option is already in the poll", // en
-  "poll.why": "Why:", // en
-  "poll.answerToSee": "Answer to see the results", // en
-  "poll.rightAnswer": "Right answer", // en
-  "poll.quizMode": "Quiz", // en
-  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
-  "poll.pickRight": "Mark {option} as the right answer", // en
-  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
-  "poll.explain": "Why it’s right (optional)", // en
-  "poll.hideVoters": "Hide who voted", // en
-  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
-  "poll.letAdd": "Let people add options", // en
+  "poll.closes": "Končí {when}",
+  "poll.quiz": "Kvíz",
+  "poll.hiddenVoters": "Hlasy sú anonymné",
+  "poll.hiddenNote": "Táto anketa neukazuje, kto hlasoval, ani tomu, kto ju vytvoril.",
+  "poll.viewResults": "Zobraziť výsledky",
+  "poll.addedBy": "pridal(a) {name}",
+  "poll.addYours": "Vaša možnosť",
+  "poll.optionExists": "Táto možnosť už v ankete je",
+  "poll.why": "Prečo:",
+  "poll.answerToSee": "Odpovedzte a uvidíte výsledky",
+  "poll.rightAnswer": "Správna odpoveď",
+  "poll.quizMode": "Kvíz",
+  "poll.quizModeNote": "Vyberte správnu odpoveď. Ľudia ju uvidia po odpovedi a svoju odpoveď už nemôžu zmeniť.",
+  "poll.pickRight": "Označiť ako správnu odpoveď: {option}",
+  "poll.pickRightFirst": "Klepnite na krúžok vedľa správnej odpovede",
+  "poll.explain": "Prečo je správna (nepovinné)",
+  "poll.hideVoters": "Skryť, kto hlasoval",
+  "poll.hideVotersNote": "Všetci vidia, koľko ľudí hlasovalo za jednotlivé možnosti, ale nie kto.",
+  "poll.letAdd": "Nechať ľudí pridávať možnosti",
   "keyChanged": "Bezpečnostné číslo používateľa {name} sa zmenilo. Klepnutím ho skontrolujete.",
-  "pdf.copyText": "Copy text", // en
-  "pdf.textCopied": "Text copied", // en
-  "pdf.copyFailed": "Couldn’t copy the text", // en
-  "pdf.find.open": "Find in document", // en
-  "pdf.find.label": "Find in document", // en
-  "pdf.find.placeholder": "Find in document", // en
-  "pdf.find.close": "Close find", // en
-  "pdf.find.next": "Next match", // en
-  "pdf.find.previous": "Previous match", // en
-  "pdf.find.count": "{n} of {count}", // en
-  "pdf.find.countMore": "{n} of {count}+", // en
-  "pdf.find.none": "No matches", // en
-  "pdf.find.searching": "Searching…", // en
-  "pdf.pages.show": "Pages", // en
-  "pdf.pages.page": "Page {n}", // en
-  "pdf.pages.hits_one": "Page {n}, {count} match", // en
-  "pdf.pages.hits_other": "Page {n}, {count} matches", // en
-  "linkCheck.title": "Check this link first", // en
-  "linkCheck.lookalike": "It uses {brand}’s name, but it goes to {host}, which isn’t a {brand} website. Scam links often borrow a bank’s or an app’s name.", // en
-  "linkCheck.letters": "Its address uses letters from another alphabet that look like ours. It’s a common trick to pass for a website you know.", // en
-  "linkCheck.number": "It goes to a bare number instead of a website’s name, which real banks and shops don’t use.", // en
-  "linkCheck.short": "It’s a shortened link, so you can’t see where it goes until it opens.", // en
-  "linkCheck.app": "It downloads an app file. An app from a message can take over your phone.", // en
-  "linkCheck.note": "Parley checks links on your phone. Nothing about this link was sent anywhere.", // en
-  "linkCheck.open": "Open anyway", // en
-  "linkCheck.cancel": "Don’t open", // en
-  "mention.tag_one": "Tag · {count} person", // en
-  "mention.tag_other": "Tag · {count} people", // en
-  "voice.transcribe": "Transcribe", // en
-  "voice.transcriptHere": "Transcript, written down on this device", // en
-  "voice.transcribing": "Writing it down…", // en
-  "voice.transcribingPercent": "Writing it down… {percent}", // en
-  "voice.gettingReady": "Getting {language} ready on this device…", // en
-  "voice.gettingReadyPhone": "Getting {language} ready on this phone…", // en
-  "voice.readyLater": "{language} is downloading to this phone. Try again in a little while.", // en
-  "voice.cantPhone": "This phone can’t write down voice messages yet", // en
-  "voice.cantBrowser": "This browser can’t write down voice messages yet", // en
-  "voice.cantLanguage": "This device can’t write down {language} yet", // en
-  "voice.cantLanguagePhone": "This phone can’t write down {language} yet", // en
-  "voice.noWords": "No words were heard in this voice message.", // en
-  "voice.tooLong": "This voice message is too long to write down on this phone.", // en
-  "voice.needsMicrophone": "Android lets Parley write down voice messages only with the microphone permission.", // en
-  "voice.transcribeFailed": "This voice message couldn’t be written down. Try again in a moment.", // en
-  "forward.viralOff": "In this group, only admins can share messages forwarded many times", // en
-  "forward.viralOffShort": "Only admins can share this here", // en
-  "preview.product": "Item", // en
-  "preview.productNamed": "Item · {name}", // en
+  "preview.product": "Položka",
+  "preview.productNamed": "Položka · {name}",
   "business.headerLine": "{category} · {seen}", // en
-  "business.greetingNote": "From {name}’s business profile, shown by your app. It isn’t a message, so nothing in your chat changes.", // en
-  "business.awayTitle": "{name} is away", // en
-  "business.awayHide": "Hide", // en
-  "business.asking": "Asking about", // en
-  "business.product.view": "View", // en
-  "business.quick.list": "Quick replies", // en
-  "business.quick.manage": "Manage", // en
-  "business.attach": "Catalogue", // en
-  "business.sendTitle": "Send an item", // en
-  "business.sendEmpty": "Your catalogue is empty. Add items in Settings, under Business tools.", // en
-  "business.sendOpen": "Open Business tools", // en
-  "business.sendFailed": "Your catalogue didn’t load. Try again.", // en
+  "business.greetingNote": "Z firemného profilu používateľa {name}, zobrazené vašou aplikáciou. Nie je to správa, takže sa vo vašom chate nič nemení.",
+  "business.awayTitle": "{name}: neprítomnosť",
+  "business.awayHide": "Skryť",
+  "business.asking": "Otázka na",
+  "business.product.view": "Zobraziť",
+  "business.quick.list": "Rýchle odpovede",
+  "business.quick.manage": "Spravovať",
+  "business.attach": "Katalóg",
+  "business.sendTitle": "Odoslať položku",
+  "business.sendEmpty": "Váš katalóg je prázdny. Položky pridáte v Nastaveniach v časti Firemné nástroje.",
+  "business.sendOpen": "Otvoriť Firemné nástroje",
+  "business.sendFailed": "Katalóg sa nenačítal. Skúste to znova.",
 };

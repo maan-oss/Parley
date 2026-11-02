@@ -85,13 +85,13 @@ export const ca: Translation<typeof en> = {
   "favorites.rowTitle": "Preferit",
   "favorites.rowHint": "Es mostra a Preferits",
   "folders.new": "Carpeta nova",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
+  "folders.auto": "Afegeix automàticament",
+  "folders.leaveOut": "Exclou",
+  "folders.rule.groups": "Tots els grups",
+  "folders.rule.direct": "Tots els xats individuals",
+  "folders.rule.unread": "Tots els xats sense llegir",
+  "folders.rule.excludeMuted": "Xats silenciats",
+  "folders.rule.excludeRead": "Xats que ja ha llegit",
   "folders.edit": "Editar la carpeta",
   "folders.name": "Nom de la carpeta",
   "folders.chats": "Xats en aquesta carpeta",
@@ -343,11 +343,11 @@ export const ca: Translation<typeof en> = {
   "select.unfavourited_other": "{count} xats trets de preferits",
   "select.unfavourited_many": "{count} de xats trets de preferits",
   "alert.reacted": "Ha reaccionat al seu missatge",
-  "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.on": "Etiquetes: {names}",
+  "labels.menu": "Etiqueta el xat",
+  "labels.sheetTitle": "Etiqueta el xat",
+  "labels.sheetHint": "Marqui les etiquetes que ha de tenir aquest xat.",
+  "labels.none": "Encara no té cap etiqueta. Creï’n una i després posi-la en aquest xat.",
+  "labels.new": "Etiqueta nova",
+  "labels.saved": "Etiquetes desades",
 };

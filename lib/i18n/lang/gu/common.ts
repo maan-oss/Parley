@@ -32,10 +32,10 @@ export const gu: Translation<typeof en> = {
   "presence.lastSeenToday": "છેલ્લે આજે {time} વાગ્યે જોવાયા",
   "presence.lastSeenYesterday": "છેલ્લે ગઈકાલે {time} વાગ્યે જોવાયા",
   "presence.lastSeenOn": "છેલ્લે {date} પર જોવાયા",
-  "size.bytes": "{n} B",
-  "size.kilobytes": "{n} KB",
-  "size.megabytes": "{n} MB",
-  "size.gigabytes": "{n} GB",
+  "size.bytes": "{n} B", // en
+  "size.kilobytes": "{n} KB", // en
+  "size.megabytes": "{n} MB", // en
+  "size.gigabytes": "{n} GB", // en
   "languageName.en": "અંગ્રેજી",
   "languageName.hi": "હિન્દી",
   "languageName.es": "સ્પેનિશ",
@@ -109,8 +109,8 @@ export const gu: Translation<typeof en> = {
   "languageAll": "બધી ભાષાઓ",
   "languageNone": "“{query}” સાથે કોઈ ભાષા મેળ ખાતી નથી",
   "languageButton": "ભાષા: {name}",
-  "title.page": "{page} · Parley",
-  "title.unread": "({count}) {title}",
+  "title.page": "{page} · Parley", // en
+  "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "પેજ મળ્યું નથી",
   "notFound.title": "આ પેજ અહીં નથી",
   "notFound.text": "લિંક તૂટેલી હોઈ શકે, અથવા પેજ ક્યાંક ખસેડાયું હોય. તમારી ચૅટ્સ જ્યાં તમે છોડી હતી ત્યાં જ છે.",

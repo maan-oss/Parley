@@ -33,7 +33,7 @@ export const pt: Translation<typeof en> = {
   "edited": "Editada",
   "forwarded": "Encaminhada",
   "someone": "Alguém",
-  "statusQuote": "{name} · Status",
+  "statusQuote": "{name} · Status", // en
   "statusAnswer": "{name} · Pergunta",
   "statusMention.label": "Menção no status",
   "statusMention.theirs": "{name} mencionou você no status",
@@ -157,6 +157,28 @@ export const pt: Translation<typeof en> = {
   "event.remind.open": "Abrir evento",
   "event.remind.form": "Lembrar quem vai",
   "event.remind.formHint": "Todos que responderem Vou recebem o lembrete nesse momento. Cada pessoa pode mudar o seu.",
+  "event.withGuests_one": "{name} +{count}", // en
+  "event.withGuests_other": "{name} +{count}", // en
+  "event.withGuests_many": "{name} +{count}",
+  "event.repeat.weekly": "Toda semana",
+  "event.repeat.monthly": "Todo mês",
+  "event.repeat.none": "Não se repete",
+  "event.repeat.label": "Repetição",
+  "event.theirTime": "{time} em {place}, horário de {name}",
+  "event.yourZoneTime": "{time} em {place}, onde você criou",
+  "event.guests_one": "Leva {count} convidado",
+  "event.guests_other": "Leva {count} convidados",
+  "event.guests_many": "Leva {count} convidados",
+  "event.guestLess": "Um convidado a menos",
+  "event.guestMore": "Mais um convidado",
+  "event.joinCall": "Entrar na ligação",
+  "event.details": "Do que se trata? (opcional)",
+  "event.ends": "Termina",
+  "event.endsBefore": "Precisa terminar depois de começar.",
+  "event.allowGuests": "Os convidados podem levar alguém",
+  "event.callLink": "Adicionar um link de ligação",
+  "event.callLinkNote": "As pessoas podem entrar numa chamada de vídeo do Parley pelo próprio evento.",
+  "event.callLinkFailed": "Não foi possível criar o link da ligação. O evento não foi enviado.",
   "event.calendar.action": "Adicionar à agenda",
   "event.calendar.title": "Adicionar à agenda",
   "event.calendar.google": "Google Agenda",
@@ -202,6 +224,21 @@ export const pt: Translation<typeof en> = {
   "voice.pause": "Pausar mensagem de voz",
   "voice.yours": "Sua mensagem de voz",
   "voice.transcript": "Transcrição",
+  "voice.transcribe": "Transcrever",
+  "voice.transcriptHere": "Transcrição, escrita neste dispositivo",
+  "voice.transcribing": "Transcrevendo…",
+  "voice.transcribingPercent": "Transcrevendo… {percent}",
+  "voice.gettingReady": "Preparando {language} neste dispositivo…",
+  "voice.gettingReadyPhone": "Preparando {language} neste telefone…",
+  "voice.readyLater": "{language} está sendo baixado neste telefone. Tente de novo daqui a pouco.",
+  "voice.cantPhone": "Este telefone ainda não consegue transcrever mensagens de voz",
+  "voice.cantBrowser": "Este navegador ainda não consegue transcrever mensagens de voz",
+  "voice.cantLanguage": "Este dispositivo ainda não consegue transcrever {language}",
+  "voice.cantLanguagePhone": "Este telefone ainda não consegue transcrever {language}",
+  "voice.noWords": "Nenhuma palavra foi ouvida nesta mensagem de voz.",
+  "voice.tooLong": "Esta mensagem de voz é longa demais para ser transcrita neste telefone.",
+  "voice.needsMicrophone": "O Android só deixa o Parley transcrever mensagens de voz com a permissão do microfone.",
+  "voice.transcribeFailed": "Não foi possível transcrever esta mensagem de voz. Tente de novo em instantes.",
   "voice.theirs": "Uma mensagem de voz",
   "voice.record": "Gravar uma mensagem de voz",
   "voice.recording": "Gravando…",
@@ -241,6 +278,9 @@ export const pt: Translation<typeof en> = {
   "videoNote.theirs": "Uma mensagem de vídeo",
   "mention.message": "Enviar mensagem para {name}",
   "mention.everyone": "Todos neste grupo",
+  "mention.tag_one": "Etiqueta · {count} pessoa",
+  "mention.tag_other": "Etiqueta · {count} pessoas",
+  "mention.tag_many": "Etiqueta · {count} pessoas",
   "mention.list": "Mencionar alguém",
   "composer.placeholder": "Mensagem",
   "composer.editPlaceholder": "Editar mensagem",
@@ -290,7 +330,7 @@ export const pt: Translation<typeof en> = {
   "emoji.food": "Comida",
   "emoji.nature": "Natureza",
   "emoji.travel": "Viagem",
-  "emoji.gifs": "GIFs",
+  "emoji.gifs": "GIFs", // en
   "emoji.stickers": "Figurinhas",
   "emoji.insert": "Inserir {emoji}",
   "emoji.tab": "Emojis",
@@ -339,7 +379,7 @@ export const pt: Translation<typeof en> = {
   "stickerMaker.title": "Nova figurinha",
   "stickerMaker.preview": "Como sua figurinha vai ficar",
   "stickerMaker.hint": "Arraste a foto para posicioná-la. Faça o gesto de pinça ou use o controle deslizante para dar zoom.",
-  "stickerMaker.zoom": "Zoom",
+  "stickerMaker.zoom": "Zoom", // en
   "stickerMaker.zoomIn": "Aumentar zoom",
   "stickerMaker.zoomOut": "Diminuir zoom",
   "stickerMaker.shape": "Formato da figurinha",
@@ -444,6 +484,8 @@ export const pt: Translation<typeof en> = {
   "forward.manyNote": "Encaminhada com frequência. Para frear boatos, só pode ir para uma conversa por vez.",
   "forward.limitChats": "Você pode encaminhar para até {count} conversas por vez",
   "forward.limitGroups": "Uma mensagem encaminhada só pode ir para um grupo por vez",
+  "forward.viralOff": "Neste grupo, só admins podem compartilhar mensagens encaminhadas com frequência",
+  "forward.viralOffShort": "Só admins podem compartilhar isto aqui",
   "forward.noMatch": "Nenhuma conversa corresponde a “{query}”",
   "forward.noChats": "Ainda não há conversas para encaminhar",
   "forward.doneChats_one": "Encaminhada para {count} conversa",
@@ -456,7 +498,7 @@ export const pt: Translation<typeof en> = {
   "preview.paymentRequest": "Pedido de pagamento",
   "pay.preview.request": "Pedido de {amount}",
   "pay.preview.send": "Pagamento de {amount}",
-  "pay.preview.withNote": "{line} · {note}",
+  "pay.preview.withNote": "{line} · {note}", // en
   "pay.attach": "Pagamento",
   "pay.copyId": "Copiar ID UPI",
   "pay.note.unverified": "O Parley não movimenta dinheiro e não vê pagamentos. “Pago” e “Recebido” são o que as pessoas tocam aqui, então confira seu app UPI ou seu banco antes de contar com isso.",
@@ -533,7 +575,7 @@ export const pt: Translation<typeof en> = {
   "pay.confirm.notSaid": "{name} ainda não disse que pagou {amount}. Marque como recebido se o dinheiro chegou de outra forma.",
   "pay.confirm.check": "Confira primeiro seu app UPI ou seu banco: o Parley não vê pagamentos.",
   "pay.utr": "ID da transação",
-  "pay.utrShort": "UTR {utr}",
+  "pay.utrShort": "UTR {utr}", // en
   "pay.detail.paid": "Pago · {time}",
   "pay.detail.received": "Recebido · {time}",
   "pay.detail.missing": "Não recebido · {time}",
@@ -549,10 +591,10 @@ export const pt: Translation<typeof en> = {
   "pay.form.request": "Pedir dinheiro",
   "pay.form.send": "Enviar dinheiro",
   "pay.form.payWho": "Pagar quem?",
-  "pay.form.total": "Total",
+  "pay.form.total": "Total", // en
   "pay.form.amount": "Valor",
   "pay.form.limit": "Até {max} por pagamento",
-  "pay.form.each_one": "{each} from {count} person", // en
+  "pay.form.each_one": "{each} de {count} pessoa",
   "pay.form.each_other": "{each} de cada uma das {count} pessoas",
   "pay.form.eachWithYou_one": "{each} cada, dividido entre {count} com você",
   "pay.form.eachWithYou_other": "{each} cada, dividido entre {count} com você",
@@ -592,7 +634,7 @@ export const pt: Translation<typeof en> = {
   "wallpaper.bubble.sharp": "Reto",
   "wallpaper.bubble.pill": "Pílula",
   "wallpaper.bubble.plain": "Simples",
-  "wallpaper.bubble.original": "Original",
+  "wallpaper.bubble.original": "Original", // en
   "wallpaper.bubble.candy": "Doce",
   "wallpaper.bubble.forest": "Floresta",
   "wallpaper.bubbleApplied": "Balões {name} aplicados",
@@ -617,7 +659,7 @@ export const pt: Translation<typeof en> = {
   "wallpaper.diamonds": "Losangos",
   "wallpaper.cream": "Creme",
   "wallpaper.stone": "Pedra",
-  "wallpaper.coral": "Coral",
+  "wallpaper.coral": "Coral", // en
   "wallpaper.teal": "Verde-azulado",
   "wallpaper.rose": "Rosa",
   "wallpaper.fog": "Neblina",
@@ -660,8 +702,8 @@ export const pt: Translation<typeof en> = {
   "wallpaper.bars": "Barras",
   "wallpaper.moon": "Lua",
   "wallpaper.bubble.sticker": "Figurinha",
-  "wallpaper.bubble.pop": "Pop",
-  "wallpaper.bubble.neon": "Neon",
+  "wallpaper.bubble.pop": "Pop", // en
+  "wallpaper.bubble.neon": "Neon", // en
   "wallpaper.bubble.auto": "Igual ao tema",
   "wallpaper.cat.basics": "Básicos",
   "wallpaper.cat.colours": "Cores",
@@ -672,7 +714,7 @@ export const pt: Translation<typeof en> = {
   "wallpaper.custom.brightness": "Brilho",
   "wallpaper.custom.swatch": "Cor {n}",
   "wallpaper.live": "Animado",
-  "wallpaper.aurora": "Aurora",
+  "wallpaper.aurora": "Aurora", // en
   "wallpaper.tide": "Maré",
   "wallpaper.glow": "Brilho suave",
   "wallpaper.select": "Selecionar",
@@ -681,20 +723,49 @@ export const pt: Translation<typeof en> = {
   "wallpaper.deleteSelected": "Apagar ({n})",
   "wallpaper.photosDeleted": "Fotos apagadas",
   "wallpaper.photoN": "Foto {n}",
-  "wallpaper.summary": "{wall} · {bubble}",
+  "wallpaper.summary": "{wall} · {bubble}", // en
   "pdf.pageOf": "Página {n} de {count}",
   "pdf.cantOpen": "Não é possível abrir este PDF aqui.",
   "pdf.share": "Compartilhar",
   "pdf.zoomIn": "Ampliar",
   "pdf.zoomOut": "Reduzir",
-  "pdf.label": "{name}, PDF",
-  "doc.viewerLabel": "{name}",
+  "pdf.copyText": "Copiar texto",
+  "pdf.textCopied": "Texto copiado",
+  "pdf.copyFailed": "Não foi possível copiar o texto",
+  "pdf.label": "{name}, PDF", // en
+  "pdf.find.open": "Buscar no documento",
+  "pdf.find.label": "Buscar no documento",
+  "pdf.find.placeholder": "Buscar no documento",
+  "pdf.find.close": "Fechar a busca",
+  "pdf.find.next": "Próxima ocorrência",
+  "pdf.find.previous": "Ocorrência anterior",
+  "pdf.find.count": "{n} de {count}",
+  "pdf.find.countMore": "{n} de {count}+",
+  "pdf.find.none": "Nenhum resultado",
+  "pdf.find.searching": "Buscando…",
+  "pdf.pages.show": "Páginas",
+  "pdf.pages.page": "Página {n}",
+  "pdf.pages.hits_one": "Página {n}, {count} ocorrência",
+  "pdf.pages.hits_other": "Página {n}, {count} ocorrências",
+  "pdf.pages.hits_many": "Página {n}, {count} ocorrências",
+  "doc.viewerLabel": "{name}", // en
   "doc.noPreview": "O Parley não consegue mostrar este tipo de arquivo. Abra em outro app ou salve.",
   "doc.openElsewhere": "Abrir em outro app",
   "doc.cantRead": "Não é possível mostrar este arquivo aqui.",
   "doc.cutShort": "Mostrando o início de um arquivo longo. Salve para ver tudo.",
   "pinSheet.always": "Até eu desafixar",
   "pinned.noEnd": "Até alguém desafixar",
+  "linkCheck.title": "Confira este link antes",
+  "linkCheck.lookalike": "Ele usa o nome de {brand}, mas leva para {host}, que não é um site de {brand}. Links de golpe costumam usar o nome de um banco ou de um app.",
+  "linkCheck.letters": "O endereço usa letras de outro alfabeto parecidas com as nossas. É um truque comum para se passar por um site que você conhece.",
+  "linkCheck.number": "Ele leva a um número solto em vez do nome de um site, algo que bancos e lojas de verdade não usam.",
+  "linkCheck.short": "É um link encurtado, então não dá para ver para onde ele leva antes de abrir.",
+  "linkCheck.app": "Ele baixa o arquivo de um app. Um app vindo de uma mensagem pode assumir o controle do seu telefone.",
+  "linkCheck.note": "O Parley confere os links no seu telefone. Nada sobre este link foi enviado a lugar nenhum.",
+  "linkCheck.open": "Abrir mesmo assim",
+  "linkCheck.cancel": "Não abrir",
+  "pinNotice": "{name} fixou uma mensagem",
+  "pinNoticeYou": "Você fixou uma mensagem",
   "poll.ends": "Encerramento da votação",
   "poll.end.never": "Nunca",
   "poll.end.hour": "Em 1 hora",
@@ -703,106 +774,39 @@ export const pt: Translation<typeof en> = {
   "poll.end.week": "Em 7 dias",
   "poll.endsAt": "{choice} · Encerramento: {when}",
   "poll.closed": "Votação encerrada",
-  "keyChanged": "O número de segurança de {name} mudou. Toque para verificar.",
-  "pinNotice": "{name} pinned a message", // en
-  "pinNoticeYou": "You pinned a message", // en
-  "poll.closes": "Closes {when}", // en
+  "poll.closes": "Encerra {when}",
   "poll.quiz": "Quiz", // en
-  "poll.hiddenVoters": "Votes are anonymous", // en
-  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
-  "poll.viewResults": "View results", // en
-  "poll.addedBy": "added by {name}", // en
-  "poll.addYours": "Your option", // en
-  "poll.optionExists": "That option is already in the poll", // en
-  "poll.why": "Why:", // en
-  "poll.answerToSee": "Answer to see the results", // en
-  "poll.rightAnswer": "Right answer", // en
+  "poll.hiddenVoters": "Os votos são anônimos",
+  "poll.hiddenNote": "Esta enquete não mostra quem votou, nem para quem a criou.",
+  "poll.viewResults": "Ver resultados",
+  "poll.addedBy": "adicionada por {name}",
+  "poll.addYours": "Sua opção",
+  "poll.optionExists": "Essa opção já está na enquete",
+  "poll.why": "Por quê:",
+  "poll.answerToSee": "Responda para ver os resultados",
+  "poll.rightAnswer": "Resposta certa",
   "poll.quizMode": "Quiz", // en
-  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
-  "poll.pickRight": "Mark {option} as the right answer", // en
-  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
-  "poll.explain": "Why it’s right (optional)", // en
-  "poll.hideVoters": "Hide who voted", // en
-  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
-  "poll.letAdd": "Let people add options", // en
-  "event.withGuests_one": "{name} +{count}", // en
-  "event.withGuests_other": "{name} +{count}", // en
-  "event.repeat.weekly": "Every week", // en
-  "event.repeat.monthly": "Every month", // en
-  "event.repeat.none": "Doesn’t repeat", // en
-  "event.repeat.label": "Repeats", // en
-  "event.theirTime": "{time} in {place}, {name}’s time", // en
-  "event.yourZoneTime": "{time} in {place}, where you made it", // en
-  "event.guests_one": "Bringing {count} guest", // en
-  "event.guests_other": "Bringing {count} guests", // en
-  "event.guestLess": "One guest fewer", // en
-  "event.guestMore": "One more guest", // en
-  "event.joinCall": "Join call", // en
-  "event.details": "What’s it about? (optional)", // en
-  "event.ends": "Ends", // en
-  "event.endsBefore": "It has to end after it starts.", // en
-  "event.allowGuests": "Guests can bring someone", // en
-  "event.callLink": "Add a call link", // en
-  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
-  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
-  "pdf.copyText": "Copy text", // en
-  "pdf.textCopied": "Text copied", // en
-  "pdf.copyFailed": "Couldn’t copy the text", // en
-  "pdf.find.open": "Find in document", // en
-  "pdf.find.label": "Find in document", // en
-  "pdf.find.placeholder": "Find in document", // en
-  "pdf.find.close": "Close find", // en
-  "pdf.find.next": "Next match", // en
-  "pdf.find.previous": "Previous match", // en
-  "pdf.find.count": "{n} of {count}", // en
-  "pdf.find.countMore": "{n} of {count}+", // en
-  "pdf.find.none": "No matches", // en
-  "pdf.find.searching": "Searching…", // en
-  "pdf.pages.show": "Pages", // en
-  "pdf.pages.page": "Page {n}", // en
-  "pdf.pages.hits_one": "Page {n}, {count} match", // en
-  "pdf.pages.hits_other": "Page {n}, {count} matches", // en
-  "linkCheck.title": "Check this link first", // en
-  "linkCheck.lookalike": "It uses {brand}’s name, but it goes to {host}, which isn’t a {brand} website. Scam links often borrow a bank’s or an app’s name.", // en
-  "linkCheck.letters": "Its address uses letters from another alphabet that look like ours. It’s a common trick to pass for a website you know.", // en
-  "linkCheck.number": "It goes to a bare number instead of a website’s name, which real banks and shops don’t use.", // en
-  "linkCheck.short": "It’s a shortened link, so you can’t see where it goes until it opens.", // en
-  "linkCheck.app": "It downloads an app file. An app from a message can take over your phone.", // en
-  "linkCheck.note": "Parley checks links on your phone. Nothing about this link was sent anywhere.", // en
-  "linkCheck.open": "Open anyway", // en
-  "linkCheck.cancel": "Don’t open", // en
-  "mention.tag_one": "Tag · {count} person", // en
-  "mention.tag_other": "Tag · {count} people", // en
-  "voice.transcribe": "Transcribe", // en
-  "voice.transcriptHere": "Transcript, written down on this device", // en
-  "voice.transcribing": "Writing it down…", // en
-  "voice.transcribingPercent": "Writing it down… {percent}", // en
-  "voice.gettingReady": "Getting {language} ready on this device…", // en
-  "voice.gettingReadyPhone": "Getting {language} ready on this phone…", // en
-  "voice.readyLater": "{language} is downloading to this phone. Try again in a little while.", // en
-  "voice.cantPhone": "This phone can’t write down voice messages yet", // en
-  "voice.cantBrowser": "This browser can’t write down voice messages yet", // en
-  "voice.cantLanguage": "This device can’t write down {language} yet", // en
-  "voice.cantLanguagePhone": "This phone can’t write down {language} yet", // en
-  "voice.noWords": "No words were heard in this voice message.", // en
-  "voice.tooLong": "This voice message is too long to write down on this phone.", // en
-  "voice.needsMicrophone": "Android lets Parley write down voice messages only with the microphone permission.", // en
-  "voice.transcribeFailed": "This voice message couldn’t be written down. Try again in a moment.", // en
-  "forward.viralOff": "In this group, only admins can share messages forwarded many times", // en
-  "forward.viralOffShort": "Only admins can share this here", // en
+  "poll.quizModeNote": "Escolha a resposta certa. As pessoas a veem depois de responder e não podem mudar a resposta.",
+  "poll.pickRight": "Marcar {option} como resposta certa",
+  "poll.pickRightFirst": "Toque no círculo ao lado da resposta certa",
+  "poll.explain": "Por que está certa (opcional)",
+  "poll.hideVoters": "Ocultar quem votou",
+  "poll.hideVotersNote": "Todos veem quantos votaram em cada opção, mas não quem.",
+  "poll.letAdd": "Permitir que as pessoas adicionem opções",
+  "keyChanged": "O número de segurança de {name} mudou. Toque para verificar.",
   "preview.product": "Item", // en
   "preview.productNamed": "Item · {name}", // en
   "business.headerLine": "{category} · {seen}", // en
-  "business.greetingNote": "From {name}’s business profile, shown by your app. It isn’t a message, so nothing in your chat changes.", // en
-  "business.awayTitle": "{name} is away", // en
-  "business.awayHide": "Hide", // en
-  "business.asking": "Asking about", // en
-  "business.product.view": "View", // en
-  "business.quick.list": "Quick replies", // en
-  "business.quick.manage": "Manage", // en
-  "business.attach": "Catalogue", // en
-  "business.sendTitle": "Send an item", // en
-  "business.sendEmpty": "Your catalogue is empty. Add items in Settings, under Business tools.", // en
-  "business.sendOpen": "Open Business tools", // en
-  "business.sendFailed": "Your catalogue didn’t load. Try again.", // en
+  "business.greetingNote": "Do perfil comercial de {name}, mostrado pelo seu app. Não é uma mensagem, então nada muda na sua conversa.",
+  "business.awayTitle": "{name} está ausente",
+  "business.awayHide": "Ocultar",
+  "business.asking": "Perguntando sobre",
+  "business.product.view": "Ver",
+  "business.quick.list": "Respostas rápidas",
+  "business.quick.manage": "Gerenciar",
+  "business.attach": "Catálogo",
+  "business.sendTitle": "Enviar um item",
+  "business.sendEmpty": "Seu catálogo está vazio. Adicione itens em Configurações, em Ferramentas comerciais.",
+  "business.sendOpen": "Abrir Ferramentas comerciais",
+  "business.sendFailed": "Seu catálogo não carregou. Tente de novo.",
 };

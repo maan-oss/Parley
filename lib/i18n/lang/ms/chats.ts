@@ -85,13 +85,13 @@ export const ms: Translation<typeof en> = {
   "favorites.rowTitle": "Kegemaran",
   "favorites.rowHint": "Dipaparkan dalam Kegemaran",
   "folders.new": "Folder baharu",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
+  "folders.auto": "Tambah secara automatik",
+  "folders.leaveOut": "Kecualikan",
+  "folders.rule.groups": "Semua kumpulan",
+  "folders.rule.direct": "Semua sembang peribadi",
+  "folders.rule.unread": "Semua sembang yang belum dibaca",
+  "folders.rule.excludeMuted": "Sembang yang disenyapkan",
+  "folders.rule.excludeRead": "Sembang yang telah anda baca",
   "folders.edit": "Edit folder", // en
   "folders.name": "Nama folder",
   "folders.chats": "Sembang dalam folder ini",
@@ -334,11 +334,11 @@ export const ms: Translation<typeof en> = {
   "select.unfavourited_one": "{count} sembang dikeluarkan daripada kegemaran",
   "select.unfavourited_other": "{count} sembang dikeluarkan daripada kegemaran",
   "alert.reacted": "Bereaksi terhadap mesej anda",
-  "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.on": "Label: {names}",
+  "labels.menu": "Labelkan sembang",
+  "labels.sheetTitle": "Labelkan sembang",
+  "labels.sheetHint": "Tandakan label yang patut ada pada sembang ini.",
+  "labels.none": "Anda belum mempunyai sebarang label. Cipta satu, kemudian letakkannya pada sembang ini.",
+  "labels.new": "Label baharu",
+  "labels.saved": "Label disimpan",
 };

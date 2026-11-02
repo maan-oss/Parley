@@ -59,10 +59,10 @@ export const be: Translation<typeof en> = {
   "voiceChat.joined_other": "Далучыліся {count} чалавек",
   "voiceChat.joined_few": "Далучыліся {count} чалавекі",
   "voiceChat.joined_many": "Далучыліся {count} чалавек",
+  "voiceChat.raiseHand": "Падняць руку",
+  "voiceChat.lowerHand": "Апусціць руку",
+  "voiceChat.handUp": "Рука паднята",
+  "voiceChat.react": "Рэакцыя",
+  "voiceChat.reactWith": "Адрэагаваць: {emoji}",
   "voiceChat.noMic": "Parley патрэбны доступ да мікрафона, каб далучыцца да галасавога чата.",
-  "voiceChat.raiseHand": "Raise hand", // en
-  "voiceChat.lowerHand": "Lower hand", // en
-  "voiceChat.handUp": "Hand raised", // en
-  "voiceChat.react": "React", // en
-  "voiceChat.reactWith": "React with {emoji}", // en
 };

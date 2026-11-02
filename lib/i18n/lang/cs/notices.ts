@@ -51,52 +51,68 @@ export const cs: Translation<typeof en> = {
   "rule.tagsAdmins": "{who} změnil(a) nastavení skupiny tak, že štítky členů mohou nastavovat jen správci",
   "rule.tagsAdminsYou": "Změnil(a) jste nastavení skupiny tak, že štítky členů mohou nastavovat jen správci",
   "rule.tagsAll": "{who} změnil(a) nastavení skupiny tak, že si štítek může nastavit každý člen sám",
-  "rule.viralAdmins": "{who} changed this group's settings to allow only admins to share messages forwarded many times", // en
-  "rule.viralAdminsYou": "You changed this group's settings to allow only admins to share messages forwarded many times", // en
-  "rule.viralAll": "{who} changed this group's settings to allow all members to share messages forwarded many times", // en
-  "rule.viralAllYou": "You changed this group's settings to allow all members to share messages forwarded many times", // en
+  "rule.viralAdmins": "{who} změnil(a) nastavení skupiny tak, že zprávy přeposlané mnohokrát mohou sdílet jen správci",
+  "rule.viralAdminsYou": "Změnil(a) jste nastavení skupiny tak, že zprávy přeposlané mnohokrát mohou sdílet jen správci",
+  "rule.viralAll": "{who} změnil(a) nastavení skupiny tak, že zprávy přeposlané mnohokrát mohou sdílet všichni členové",
+  "rule.viralAllYou": "Změnil(a) jste nastavení skupiny tak, že zprávy přeposlané mnohokrát mohou sdílet všichni členové",
   "rule.tagsAllYou": "Změnil(a) jste nastavení skupiny tak, že si štítek může nastavit každý člen sám",
   "historyShared": "{who} sdílel(a) nedávné zprávy s {names}",
   "historySharedYou": "Sdílel(a) jste nedávné zprávy s {names}",
   "historySharedWithYou": "{who} s vámi sdílel(a) nedávné zprávy",
-  "family.started": "You now supervise {teen}’s account. Alerts about it come here. You can’t see their messages.", // en
-  "family.startedTeen": "{parent} now supervises your account. They can’t read your messages or see who you talk to. Settings → Family shows exactly what they can see.", // en
-  "family.changed": "You changed {teen}’s family settings", // en
-  "family.changedTeen": "{parent} changed your family settings. Settings → Family shows them.", // en
-  "family.inGroup_one": "{teen} is now in a group of {count} person", // en
-  "family.inGroup_other": "{teen} is now in a group of {count} people", // en
-  "family.inGroupTeen_one": "{parent} was told you’re now in a group of {count} person", // en
-  "family.inGroupTeen_other": "{parent} was told you’re now in a group of {count} people", // en
-  "family.leftGroup_one": "{teen} left a group of {count} person", // en
-  "family.leftGroup_other": "{teen} left a group of {count} people", // en
-  "family.leftGroupTeen_one": "{parent} was told you left a group of {count} person", // en
-  "family.leftGroupTeen_other": "{parent} was told you left a group of {count} people", // en
-  "family.removedGroup_one": "{teen} was removed from a group of {count} person", // en
-  "family.removedGroup_other": "{teen} was removed from a group of {count} people", // en
-  "family.removedGroupTeen_one": "{parent} was told you were removed from a group of {count} person", // en
-  "family.removedGroupTeen_other": "{parent} was told you were removed from a group of {count} people", // en
-  "family.groupSize": "A group {teen} is in has reached {size} people", // en
-  "family.groupSizeTeen": "{parent} was told a group you’re in has reached {size} people", // en
-  "family.request": "{teen} got a message request", // en
-  "family.requestTeen": "{parent} was told you got a message request", // en
-  "family.askMessage": "Someone new wants to message {teen}. Open Settings → Family to say yes or no.", // en
-  "family.askMessageTeen": "Someone new wants to message you. {parent} was asked to say yes or no first.", // en
-  "family.askGroup_one": "Someone wants to add {teen} to a group of {count} person. Open Settings → Family to say yes or no.", // en
-  "family.askGroup_other": "Someone wants to add {teen} to a group of {count} people. Open Settings → Family to say yes or no.", // en
-  "family.askGroupTeen_one": "Someone wants to add you to a group of {count} person. {parent} was asked to say yes or no first.", // en
-  "family.askGroupTeen_other": "Someone wants to add you to a group of {count} people. {parent} was asked to say yes or no first.", // en
-  "family.allowedMessage": "You said yes to a message request for {teen}. It’s theirs to accept or not.", // en
-  "family.allowedMessageTeen": "{parent} said yes to a message request. It’s in your message requests, for you to accept or not.", // en
-  "family.declinedMessage": "You said no to a message request for {teen}", // en
-  "family.declinedMessageTeen": "{parent} said no to a message request for you", // en
-  "family.allowedGroup": "You said yes to adding {teen} to a group", // en
-  "family.allowedGroupTeen": "{parent} said yes to adding you to a group", // en
-  "family.declinedGroup": "You said no to adding {teen} to a group", // en
-  "family.declinedGroupTeen": "{parent} said no to adding you to a group", // en
-  "family.endAsked": "{teen} asked to end supervision. It ends in 7 days, or now if you agree in Settings → Family.", // en
-  "family.endAskedTeen": "You asked to end supervision, and {parent} was told. It ends in 7 days, or sooner if they agree.", // en
-  "family.endKept": "{teen} chose to keep supervision", // en
-  "family.endKeptTeen": "You chose to keep supervision, and {parent} was told", // en
-  "family.ended": "Supervision of {teen}’s account has ended. Their settings are theirs to change again.", // en
-  "family.endedTeen": "Supervision by {parent} has ended. Your settings are yours to change again.", // en
+  "family.started": "Nyní dohlížíte na účet uživatele {teen}. Upozornění na něj se budou zobrazovat tady. Zprávy z tohoto účtu nevidíte.",
+  "family.startedTeen": "{parent} nyní dohlíží na váš účet. Nemůže číst vaše zprávy ani vidět, s kým si píšete. Přesně, co může vidět, ukazuje Nastavení → Rodina.",
+  "family.changed": "Změnil(a) jste rodinná nastavení uživatele {teen}",
+  "family.changedTeen": "{parent} změnil(a) vaše rodinná nastavení. Najdete je v Nastavení → Rodina.",
+  "family.inGroup_one": "{teen} je nyní ve skupině s {count} osobou",
+  "family.inGroup_other": "{teen} je nyní ve skupině s {count} osobami",
+  "family.inGroup_few": "{teen} je nyní ve skupině s {count} osobami",
+  "family.inGroup_many": "{teen} je nyní ve skupině s {count} osoby",
+  "family.inGroupTeen_one": "{parent} se dozvěděl(a), že jste nyní ve skupině s {count} osobou",
+  "family.inGroupTeen_other": "{parent} se dozvěděl(a), že jste nyní ve skupině s {count} osobami",
+  "family.inGroupTeen_few": "{parent} se dozvěděl(a), že jste nyní ve skupině s {count} osobami",
+  "family.inGroupTeen_many": "{parent} se dozvěděl(a), že jste nyní ve skupině s {count} osoby",
+  "family.leftGroup_one": "{teen} opustil(a) skupinu s {count} osobou",
+  "family.leftGroup_other": "{teen} opustil(a) skupinu s {count} osobami",
+  "family.leftGroup_few": "{teen} opustil(a) skupinu s {count} osobami",
+  "family.leftGroup_many": "{teen} opustil(a) skupinu s {count} osoby",
+  "family.leftGroupTeen_one": "{parent} se dozvěděl(a), že jste opustil(a) skupinu s {count} osobou",
+  "family.leftGroupTeen_other": "{parent} se dozvěděl(a), že jste opustil(a) skupinu s {count} osobami",
+  "family.leftGroupTeen_few": "{parent} se dozvěděl(a), že jste opustil(a) skupinu s {count} osobami",
+  "family.leftGroupTeen_many": "{parent} se dozvěděl(a), že jste opustil(a) skupinu s {count} osoby",
+  "family.removedGroup_one": "{teen} byl(a) odebrán(a) ze skupiny s {count} osobou",
+  "family.removedGroup_other": "{teen} byl(a) odebrán(a) ze skupiny s {count} osobami",
+  "family.removedGroup_few": "{teen} byl(a) odebrán(a) ze skupiny s {count} osobami",
+  "family.removedGroup_many": "{teen} byl(a) odebrán(a) ze skupiny s {count} osoby",
+  "family.removedGroupTeen_one": "{parent} se dozvěděl(a), že jste byl(a) odebrán(a) ze skupiny s {count} osobou",
+  "family.removedGroupTeen_other": "{parent} se dozvěděl(a), že jste byl(a) odebrán(a) ze skupiny s {count} osobami",
+  "family.removedGroupTeen_few": "{parent} se dozvěděl(a), že jste byl(a) odebrán(a) ze skupiny s {count} osobami",
+  "family.removedGroupTeen_many": "{parent} se dozvěděl(a), že jste byl(a) odebrán(a) ze skupiny s {count} osoby",
+  "family.groupSize": "Skupina, ve které je {teen}, dosáhla {size} lidí",
+  "family.groupSizeTeen": "{parent} se dozvěděl(a), že skupina, ve které jste, dosáhla {size} lidí",
+  "family.request": "{teen} dostal(a) žádost o zprávu",
+  "family.requestTeen": "{parent} se dozvěděl(a), že jste dostal(a) žádost o zprávu",
+  "family.askMessage": "Někdo nový chce napsat uživateli {teen}. Pro souhlas nebo zamítnutí otevřete Nastavení → Rodina.",
+  "family.askMessageTeen": "Někdo nový vám chce napsat. {parent} byl(a) nejdřív požádán(a) o souhlas nebo zamítnutí.",
+  "family.askGroup_one": "Někdo chce přidat uživatele {teen} do skupiny s {count} osobou. Pro souhlas nebo zamítnutí otevřete Nastavení → Rodina.",
+  "family.askGroup_other": "Někdo chce přidat uživatele {teen} do skupiny s {count} osobami. Pro souhlas nebo zamítnutí otevřete Nastavení → Rodina.",
+  "family.askGroup_few": "Někdo chce přidat uživatele {teen} do skupiny s {count} osobami. Pro souhlas nebo zamítnutí otevřete Nastavení → Rodina.",
+  "family.askGroup_many": "Někdo chce přidat uživatele {teen} do skupiny s {count} osoby. Pro souhlas nebo zamítnutí otevřete Nastavení → Rodina.",
+  "family.askGroupTeen_one": "Někdo vás chce přidat do skupiny s {count} osobou. {parent} byl(a) nejdřív požádán(a) o souhlas nebo zamítnutí.",
+  "family.askGroupTeen_other": "Někdo vás chce přidat do skupiny s {count} osobami. {parent} byl(a) nejdřív požádán(a) o souhlas nebo zamítnutí.",
+  "family.askGroupTeen_few": "Někdo vás chce přidat do skupiny s {count} osobami. {parent} byl(a) nejdřív požádán(a) o souhlas nebo zamítnutí.",
+  "family.askGroupTeen_many": "Někdo vás chce přidat do skupiny s {count} osoby. {parent} byl(a) nejdřív požádán(a) o souhlas nebo zamítnutí.",
+  "family.allowedMessage": "Souhlasil(a) jste s žádostí o zprávu pro uživatele {teen}. Je na dotyčném, zda ji přijme.",
+  "family.allowedMessageTeen": "{parent} souhlasil(a) s žádostí o zprávu. Najdete ji ve svých žádostech o zprávy a je na vás, zda ji přijmete.",
+  "family.declinedMessage": "Zamítl(a) jste žádost o zprávu pro uživatele {teen}",
+  "family.declinedMessageTeen": "{parent} zamítl(a) žádost o zprávu pro vás",
+  "family.allowedGroup": "Souhlasil(a) jste s přidáním uživatele {teen} do skupiny",
+  "family.allowedGroupTeen": "{parent} souhlasil(a) s vaším přidáním do skupiny",
+  "family.declinedGroup": "Zamítl(a) jste přidání uživatele {teen} do skupiny",
+  "family.declinedGroupTeen": "{parent} zamítl(a) vaše přidání do skupiny",
+  "family.endAsked": "{teen} požádal(a) o ukončení dohledu. Skončí za 7 dní, nebo hned, pokud souhlasíte v Nastavení → Rodina.",
+  "family.endAskedTeen": "Požádal(a) jste o ukončení dohledu a {parent} byl(a) informován(a). Skončí za 7 dní, nebo dříve, pokud bude souhlasit.",
+  "family.endKept": "{teen} se rozhodl(a) dohled ponechat",
+  "family.endKeptTeen": "Rozhodl(a) jste se dohled ponechat a {parent} byl(a) informován(a)",
+  "family.ended": "Dohled nad účtem uživatele {teen} skončil. Své nastavení si teď může zase měnit samostatně.",
+  "family.endedTeen": "Dohled uživatele {parent} skončil. Své nastavení si můžete zase měnit sami.",
 };

@@ -24,7 +24,7 @@ export const vi: Translation<typeof en> = {
   "newUpdate": "Cập nhật mới",
   "tile.photo": "cập nhật ảnh",
   "tile.video": "cập nhật video",
-  "tile.label": "{name}: {what}",
+  "tile.label": "{name}: {what}", // en
   "tile.labelMany_one": "{name}: {what}, {count} cập nhật",
   "tile.labelMany_other": "{name}: {what}, {count} cập nhật",
   "tile.more": "Thêm cập nhật của {name}",
@@ -72,7 +72,7 @@ export const vi: Translation<typeof en> = {
   "story.views_other": "{count} lượt xem",
   "story.reactions_one": "{count} cảm xúc",
   "story.reactions_other": "{count} cảm xúc",
-  "story.viewsAndReactions": "{views}, {reactions}",
+  "story.viewsAndReactions": "{views}, {reactions}", // en
   "story.quick": "Cảm xúc nhanh",
   "story.reactWith": "Bày tỏ cảm xúc {emoji}",
   "story.moreReactions": "Thêm cảm xúc",
@@ -123,7 +123,7 @@ export const vi: Translation<typeof en> = {
   "mine.retryLabel": "Trạng thái của tôi: một cập nhật chưa gửi được. Thử lại",
   "mine.discard": "Bỏ cập nhật chưa gửi được",
   "time.justNow": "Vừa xong",
-  "time.dayAt": "{day}, {time}",
+  "time.dayAt": "{day}, {time}", // en
   "compose.close": "Đóng mà không chia sẻ",
   "compose.emoji": "Biểu tượng cảm xúc",
   "compose.font": "Phông chữ: {name}",
@@ -246,75 +246,75 @@ export const vi: Translation<typeof en> = {
   "music.part": "Đoạn nhạc sẽ phát",
   "music.dragNote": "Kéo dọc bài hát để chọn 15 giây sẽ phát.",
   "music.another": "Chọn bài khác",
-  "close.title": "Close friends", // en
-  "close.empty": "Choose who gets your close friends updates", // en
-  "close.edit": "Edit your close friends", // en
-  "close.editShort": "Edit", // en
-  "close.note": "When you share an update you can send it to your close friends only. They see a green ring on it, and nobody else gets it, whatever your status privacy says.", // en
-  "close.saved": "Close friends: {who}", // en
-  "close.cleared": "Your close friends list is empty", // en
-  "close.none": "No close friends yet", // en
-  "close.count_one": "{count} close friend", // en
-  "close.count_other": "{count} close friends", // en
-  "tile.closeLabel": "{label}, for close friends", // en
-  "share.whoTitle": "Who gets this update", // en
-  "share.rule": "My status privacy", // en
-  "share.note": "A close friends update goes only to the people on your list, even if your status privacy changes later, and shows a green ring.", // en
-  "schedule.button": "Schedule", // en
-  "schedule.set": "Shares {when}. Change the time", // en
+  "close.title": "Bạn thân",
+  "close.empty": "Chọn người nhận cập nhật dành cho bạn thân của bạn",
+  "close.edit": "Sửa danh sách bạn thân",
+  "close.editShort": "Sửa",
+  "close.note": "Khi chia sẻ một cập nhật, bạn có thể chỉ gửi cho bạn thân. Họ sẽ thấy một vòng màu xanh lá trên đó, và không ai khác nhận được, bất kể quyền riêng tư trạng thái của bạn đặt thế nào.",
+  "close.saved": "Bạn thân: {who}",
+  "close.cleared": "Danh sách bạn thân của bạn đang trống",
+  "close.none": "Chưa có bạn thân",
+  "close.count_one": "{count} bạn thân",
+  "close.count_other": "{count} bạn thân",
+  "tile.closeLabel": "{label}, dành cho bạn thân",
+  "share.whoTitle": "Ai nhận được cập nhật này",
+  "share.rule": "Quyền riêng tư trạng thái của tôi",
+  "share.note": "Một cập nhật cho bạn thân chỉ được gửi đến những người trong danh sách của bạn, kể cả khi quyền riêng tư trạng thái thay đổi sau này, và hiện kèm vòng màu xanh lá.",
+  "schedule.button": "Lên lịch",
+  "schedule.set": "Chia sẻ {when}. Đổi thời gian",
   "schedule.shortWhen": "{day} {time}", // en
-  "schedule.clear": "Share now instead", // en
-  "schedule.title": "Schedule update", // en
-  "schedule.note": "The update is sealed on this device now, so Parley holds it without being able to read it. It’s shared at this time and lasts 24 hours from then. You can change or cancel it from My status.", // en
-  "schedule.confirm": "Schedule for {when}", // en
-  "schedule.shareLater": "Schedule update", // en
-  "schedule.booked": "Update scheduled for {when}", // en
-  "scheduled.title": "Scheduled", // en
-  "scheduled.hidden": "Scheduled on another device", // en
-  "scheduled.label": "Scheduled update: {what}, shares {when}", // en
-  "scheduled.closeLine": "Close friends · {what}", // en
-  "scheduled.edit": "Change the scheduled update", // en
-  "scheduled.cancel": "Cancel the scheduled update", // en
-  "scheduled.editTitle": "Scheduled update", // en
-  "scheduled.editNote": "It’s shared at the new time and lasts 24 hours from then.", // en
-  "scheduled.save": "Save for {when}", // en
-  "scheduled.shareNow": "Share now", // en
-  "scheduled.cancelShort": "Cancel it", // en
-  "scheduled.moved": "Update now shares {when}", // en
-  "scheduled.sharedNow": "Update shared", // en
-  "scheduled.cancelTitle": "Cancel this scheduled update?", // en
-  "scheduled.cancelBody": "It won’t be shared. Its photo or video is deleted from Parley’s server, and nobody it mentions gets a note.", // en
-  "scheduled.keep": "Keep it", // en
-  "scheduled.cancelConfirm": "Cancel update", // en
-  "scheduled.cancelled": "Scheduled update cancelled", // en
-  "scheduled.mentionNote": "Mention in your scheduled update", // en
-  "archive.title": "Archive", // en
-  "archive.open_one": "Archive, {count} update kept on this device", // en
-  "archive.open_other": "Archive, {count} updates kept on this device", // en
-  "archive.rowSub_one": "{count} update kept on this device", // en
-  "archive.rowSub_other": "{count} updates kept on this device", // en
-  "archive.onlyHere": "On this device only", // en
-  "archive.settings": "Archive settings", // en
-  "archive.offTitle": "The archive is off on this device", // en
-  "archive.offText": "New updates aren’t kept here. Turn on “Keep my updates in the archive on this device” to keep them.", // en
-  "archive.emptyTitle": "Nothing in your archive yet", // en
-  "archive.emptyText": "Your updates are kept here after they leave your status, on this device only.", // en
-  "archive.count_one": "{count} update", // en
-  "archive.count_other": "{count} updates", // en
+  "schedule.clear": "Chia sẻ ngay",
+  "schedule.title": "Lên lịch cập nhật",
+  "schedule.note": "Cập nhật được mã hóa ngay trên thiết bị này, nên Parley giữ nó mà không thể đọc được. Cập nhật sẽ được chia sẻ vào thời điểm này và tồn tại 24 giờ kể từ đó. Bạn có thể đổi hoặc hủy từ Trạng thái của tôi.",
+  "schedule.confirm": "Lên lịch cho {when}",
+  "schedule.shareLater": "Lên lịch cập nhật",
+  "schedule.booked": "Đã lên lịch cập nhật cho {when}",
+  "scheduled.title": "Đã lên lịch",
+  "scheduled.hidden": "Đã lên lịch trên thiết bị khác",
+  "scheduled.label": "Cập nhật đã lên lịch: {what}, chia sẻ {when}",
+  "scheduled.closeLine": "Bạn thân · {what}",
+  "scheduled.edit": "Đổi cập nhật đã lên lịch",
+  "scheduled.cancel": "Hủy cập nhật đã lên lịch",
+  "scheduled.editTitle": "Cập nhật đã lên lịch",
+  "scheduled.editNote": "Cập nhật sẽ được chia sẻ vào thời điểm mới và tồn tại 24 giờ kể từ đó.",
+  "scheduled.save": "Lưu cho {when}",
+  "scheduled.shareNow": "Chia sẻ ngay",
+  "scheduled.cancelShort": "Hủy",
+  "scheduled.moved": "Cập nhật giờ sẽ chia sẻ {when}",
+  "scheduled.sharedNow": "Đã chia sẻ cập nhật",
+  "scheduled.cancelTitle": "Hủy cập nhật đã lên lịch này?",
+  "scheduled.cancelBody": "Cập nhật sẽ không được chia sẻ. Ảnh hoặc video của nó bị xóa khỏi máy chủ Parley, và không ai được nhắc đến sẽ nhận được thông báo.",
+  "scheduled.keep": "Giữ lại",
+  "scheduled.cancelConfirm": "Hủy cập nhật",
+  "scheduled.cancelled": "Đã hủy cập nhật đã lên lịch",
+  "scheduled.mentionNote": "Nhắc đến trong cập nhật đã lên lịch của bạn",
+  "archive.title": "Kho lưu trữ",
+  "archive.open_one": "Kho lưu trữ, {count} cập nhật được lưu trên thiết bị này",
+  "archive.open_other": "Kho lưu trữ, {count} cập nhật được lưu trên thiết bị này",
+  "archive.rowSub_one": "{count} cập nhật được lưu trên thiết bị này",
+  "archive.rowSub_other": "{count} cập nhật được lưu trên thiết bị này",
+  "archive.onlyHere": "Chỉ trên thiết bị này",
+  "archive.settings": "Cài đặt kho lưu trữ",
+  "archive.offTitle": "Kho lưu trữ đang tắt trên thiết bị này",
+  "archive.offText": "Các cập nhật mới sẽ không được lưu ở đây. Hãy bật “Lưu cập nhật của tôi vào kho lưu trữ trên thiết bị này” để lưu chúng.",
+  "archive.emptyTitle": "Chưa có gì trong kho lưu trữ của bạn",
+  "archive.emptyText": "Cập nhật của bạn được lưu ở đây sau khi hết hiển thị trên trạng thái, chỉ trên thiết bị này.",
+  "archive.count_one": "{count} cập nhật",
+  "archive.count_other": "{count} cập nhật",
   "archive.tile": "{what}, {date}", // en
-  "archive.liveLabel": "{label}, still on your status", // en
-  "archive.viewer": "Archived update", // en
-  "archive.shareAgain": "Share again", // en
-  "archive.delete": "Delete from archive", // en
-  "archive.deleteTitle": "Delete from the archive?", // en
-  "archive.deleteBody": "It’s deleted from this device. If it’s still on your status, it stays there until it expires.", // en
-  "archive.gone": "That update isn’t in the archive on this device any more.", // en
-  "archive.setting": "Keep my updates in the archive on this device", // en
-  "archive.settingNote": "Your updates are kept on this device only, never on Parley’s server, so you can see them and share them again after they expire. Up to your latest {max}. Signing out of this browser clears them.", // en
-  "archive.clear": "Clear the archive on this device", // en
-  "archive.clearTitle": "Clear the archive?", // en
-  "archive.clearBody_one": "{count} update kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearBody_other": "{count} updates kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearConfirm": "Clear", // en
-  "archive.cleared": "Archive cleared", // en
+  "archive.liveLabel": "{label}, vẫn còn trên trạng thái của bạn",
+  "archive.viewer": "Cập nhật đã lưu trữ",
+  "archive.shareAgain": "Chia sẻ lại",
+  "archive.delete": "Xóa khỏi kho lưu trữ",
+  "archive.deleteTitle": "Xóa khỏi kho lưu trữ?",
+  "archive.deleteBody": "Cập nhật bị xóa khỏi thiết bị này. Nếu vẫn còn trên trạng thái của bạn, nó sẽ ở đó cho đến khi hết hạn.",
+  "archive.gone": "Cập nhật đó không còn trong kho lưu trữ trên thiết bị này.",
+  "archive.setting": "Lưu cập nhật của tôi vào kho lưu trữ trên thiết bị này",
+  "archive.settingNote": "Cập nhật của bạn chỉ được lưu trên thiết bị này, không bao giờ lưu trên máy chủ Parley, nên bạn có thể xem và chia sẻ lại sau khi chúng hết hạn. Tối đa {max} cập nhật mới nhất. Đăng xuất khỏi trình duyệt này sẽ xóa chúng.",
+  "archive.clear": "Xóa kho lưu trữ trên thiết bị này",
+  "archive.clearTitle": "Xóa kho lưu trữ?",
+  "archive.clearBody_one": "{count} cập nhật được lưu trên thiết bị này sẽ bị xóa. Trạng thái của bạn không thay đổi.",
+  "archive.clearBody_other": "{count} cập nhật được lưu trên thiết bị này sẽ bị xóa. Trạng thái của bạn không thay đổi.",
+  "archive.clearConfirm": "Xóa",
+  "archive.cleared": "Đã xóa kho lưu trữ",
 };

@@ -19,6 +19,7 @@ export const he: Translation<typeof en> = {
   "playVideo": "נגן וידאו",
   "videoLength": "וידאו · {length}",
   "tapToLoad": "הקש לטעינה",
+  "notContact": "לא איש קשר שלך",
   "loadPhoto": "טען תמונה",
   "loadPhotos_one": "טען {count} תמונה",
   "loadPhotos_other": "טען {count} תמונות",
@@ -330,8 +331,7 @@ export const he: Translation<typeof en> = {
   "scan.filter.color": "צבע",
   "scan.filter.gray": "גווני אפור",
   "scan.send": "שלח",
+  "scan.reading": "קורא את הטקסט…",
+  "scan.skipReading": "דלג על קריאת הטקסט",
   "viewer.playMotion": "הפעל תנועה",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

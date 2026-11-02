@@ -159,24 +159,24 @@ export const ms: Translation<typeof en> = {
   "event.remind.formHint": "Semua orang yang menjawab Hadir akan diingatkan pada masa itu. Setiap orang boleh mengubah peringatan mereka sendiri.",
   "event.withGuests_one": "{name} +{count}", // en
   "event.withGuests_other": "{name} +{count}", // en
-  "event.repeat.weekly": "Every week", // en
-  "event.repeat.monthly": "Every month", // en
-  "event.repeat.none": "Doesn’t repeat", // en
-  "event.repeat.label": "Repeats", // en
-  "event.theirTime": "{time} in {place}, {name}’s time", // en
-  "event.yourZoneTime": "{time} in {place}, where you made it", // en
-  "event.guests_one": "Bringing {count} guest", // en
-  "event.guests_other": "Bringing {count} guests", // en
-  "event.guestLess": "One guest fewer", // en
-  "event.guestMore": "One more guest", // en
-  "event.joinCall": "Join call", // en
-  "event.details": "What’s it about? (optional)", // en
-  "event.ends": "Ends", // en
-  "event.endsBefore": "It has to end after it starts.", // en
-  "event.allowGuests": "Guests can bring someone", // en
-  "event.callLink": "Add a call link", // en
-  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
-  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.repeat.weekly": "Setiap minggu",
+  "event.repeat.monthly": "Setiap bulan",
+  "event.repeat.none": "Tidak berulang",
+  "event.repeat.label": "Berulang",
+  "event.theirTime": "{time} di {place}, waktu {name}",
+  "event.yourZoneTime": "{time} di {place}, tempat anda membuatnya",
+  "event.guests_one": "Membawa {count} tetamu",
+  "event.guests_other": "Membawa {count} tetamu",
+  "event.guestLess": "Kurangkan seorang tetamu",
+  "event.guestMore": "Tambah seorang tetamu",
+  "event.joinCall": "Sertai panggilan",
+  "event.details": "Tentang apa? (pilihan)",
+  "event.ends": "Tamat",
+  "event.endsBefore": "Masa tamat mesti selepas masa mula.",
+  "event.allowGuests": "Tetamu boleh membawa orang lain",
+  "event.callLink": "Tambah pautan panggilan",
+  "event.callLinkNote": "Orang boleh menyertai panggilan video Parley untuk acara ini, terus daripada acara itu.",
+  "event.callLinkFailed": "Pautan panggilan tidak dapat dibuat. Acara itu tidak dihantar.",
   "event.calendar.action": "Tambah ke kalendar",
   "event.calendar.title": "Tambah ke kalendar",
   "event.calendar.google": "Google Calendar", // en
@@ -222,6 +222,21 @@ export const ms: Translation<typeof en> = {
   "voice.pause": "Jeda mesej suara",
   "voice.yours": "Mesej suara anda",
   "voice.transcript": "Transkrip",
+  "voice.transcribe": "Transkripsikan",
+  "voice.transcriptHere": "Transkrip, dibuat pada peranti ini",
+  "voice.transcribing": "Sedang mentranskripsikan…",
+  "voice.transcribingPercent": "Sedang mentranskripsikan… {percent}",
+  "voice.gettingReady": "Menyediakan {language} pada peranti ini…",
+  "voice.gettingReadyPhone": "Menyediakan {language} pada telefon ini…",
+  "voice.readyLater": "{language} sedang dimuat turun ke telefon ini. Cuba lagi sebentar lagi.",
+  "voice.cantPhone": "Telefon ini belum dapat mentranskripsikan mesej suara",
+  "voice.cantBrowser": "Pelayar ini belum dapat mentranskripsikan mesej suara",
+  "voice.cantLanguage": "Peranti ini belum dapat mentranskripsikan {language}",
+  "voice.cantLanguagePhone": "Telefon ini belum dapat mentranskripsikan {language}",
+  "voice.noWords": "Tiada perkataan didengari dalam mesej suara ini.",
+  "voice.tooLong": "Mesej suara ini terlalu panjang untuk ditranskripsikan pada telefon ini.",
+  "voice.needsMicrophone": "Android hanya membenarkan Parley mentranskripsikan mesej suara dengan kebenaran mikrofon.",
+  "voice.transcribeFailed": "Mesej suara ini tidak dapat ditranskripsikan. Cuba lagi sebentar lagi.",
   "voice.theirs": "Mesej suara",
   "voice.record": "Rakam mesej suara",
   "voice.recording": "Merakam…",
@@ -261,6 +276,8 @@ export const ms: Translation<typeof en> = {
   "videoNote.theirs": "Mesej video",
   "mention.message": "Mesej {name}",
   "mention.everyone": "Semua ahli kumpulan ini",
+  "mention.tag_one": "Sebut · {count} orang",
+  "mention.tag_other": "Sebut · {count} orang",
   "mention.list": "Sebut seseorang",
   "composer.placeholder": "Mesej",
   "composer.editPlaceholder": "Edit mesej",
@@ -464,6 +481,8 @@ export const ms: Translation<typeof en> = {
   "forward.manyNote": "Dimajukan berkali-kali. Untuk memperlahankan khabar angin, ia hanya boleh dihantar ke satu sembang pada satu masa.",
   "forward.limitChats": "Anda boleh memajukan kepada sehingga {count} sembang pada satu masa",
   "forward.limitGroups": "Mesej yang dimajukan hanya boleh dihantar ke satu kumpulan pada satu masa",
+  "forward.viralOff": "Dalam kumpulan ini, hanya admin boleh berkongsi mesej yang telah dimajukan berkali-kali",
+  "forward.viralOffShort": "Hanya admin boleh berkongsi ini di sini",
   "forward.noMatch": "Tiada sembang yang sepadan dengan “{query}”",
   "forward.noChats": "Belum ada sembang untuk dimajukan",
   "forward.doneChats_one": "Dimajukan kepada {count} sembang",
@@ -572,7 +591,7 @@ export const ms: Translation<typeof en> = {
   "pay.form.total": "Jumlah",
   "pay.form.amount": "Jumlah",
   "pay.form.limit": "Sehingga {max} bagi setiap pembayaran",
-  "pay.form.each_one": "{each} from {count} person", // en
+  "pay.form.each_one": "{each} daripada {count} orang",
   "pay.form.each_other": "{each} setiap seorang daripada {count} orang",
   "pay.form.eachWithYou_one": "{each} setiap seorang, dibahagi {count} bahagian bersama anda",
   "pay.form.eachWithYou_other": "{each} setiap seorang, dibahagi {count} bahagian bersama anda",
@@ -707,7 +726,24 @@ export const ms: Translation<typeof en> = {
   "pdf.share": "Kongsi",
   "pdf.zoomIn": "Zum masuk",
   "pdf.zoomOut": "Zum keluar",
+  "pdf.copyText": "Salin teks",
+  "pdf.textCopied": "Teks disalin",
+  "pdf.copyFailed": "Teks tidak dapat disalin",
   "pdf.label": "{name}, PDF", // en
+  "pdf.find.open": "Cari dalam dokumen",
+  "pdf.find.label": "Cari dalam dokumen",
+  "pdf.find.placeholder": "Cari dalam dokumen",
+  "pdf.find.close": "Tutup carian",
+  "pdf.find.next": "Padanan seterusnya",
+  "pdf.find.previous": "Padanan sebelumnya",
+  "pdf.find.count": "{n} daripada {count}",
+  "pdf.find.countMore": "{n} daripada {count}+",
+  "pdf.find.none": "Tiada padanan",
+  "pdf.find.searching": "Sedang mencari…",
+  "pdf.pages.show": "Halaman",
+  "pdf.pages.page": "Halaman {n}",
+  "pdf.pages.hits_one": "Halaman {n}, {count} padanan",
+  "pdf.pages.hits_other": "Halaman {n}, {count} padanan",
   "doc.viewerLabel": "{name}", // en
   "doc.noPreview": "Parley tidak dapat memaparkan jenis fail ini. Buka dalam aplikasi lain, atau simpan.",
   "doc.openElsewhere": "Buka dalam aplikasi lain",
@@ -715,8 +751,17 @@ export const ms: Translation<typeof en> = {
   "doc.cutShort": "Memaparkan permulaan fail yang panjang. Simpan untuk melihat semuanya.",
   "pinSheet.always": "Sehingga saya nyahsemat",
   "pinned.noEnd": "Sehingga seseorang menyahsemat",
-  "pinNotice": "{name} pinned a message", // en
-  "pinNoticeYou": "You pinned a message", // en
+  "linkCheck.title": "Semak pautan ini dahulu",
+  "linkCheck.lookalike": "Pautan ini menggunakan nama {brand}, tetapi menuju ke {host}, yang bukan laman web {brand}. Pautan penipuan sering meminjam nama bank atau aplikasi.",
+  "linkCheck.letters": "Alamatnya menggunakan huruf daripada abjad lain yang kelihatan seperti huruf kita. Ini helah biasa untuk menyamar sebagai laman web yang anda kenali.",
+  "linkCheck.number": "Pautan ini menuju ke angka semata-mata dan bukannya nama laman web, yang tidak digunakan oleh bank dan kedai sebenar.",
+  "linkCheck.short": "Ini pautan yang dipendekkan, jadi anda tidak dapat melihat ke mana ia menuju sehingga ia dibuka.",
+  "linkCheck.app": "Pautan ini memuat turun fail aplikasi. Aplikasi daripada sesuatu mesej boleh mengambil alih telefon anda.",
+  "linkCheck.note": "Parley menyemak pautan pada telefon anda. Tiada apa-apa maklumat tentang pautan ini dihantar ke mana-mana.",
+  "linkCheck.open": "Buka juga",
+  "linkCheck.cancel": "Jangan buka",
+  "pinNotice": "{name} menyemat satu mesej",
+  "pinNoticeYou": "Anda menyemat satu mesej",
   "poll.ends": "Undian ditutup",
   "poll.end.never": "Tidak pernah",
   "poll.end.hour": "Dalam 1 jam",
@@ -725,84 +770,39 @@ export const ms: Translation<typeof en> = {
   "poll.end.week": "Dalam 7 hari",
   "poll.endsAt": "{choice} · Ditutup {when}",
   "poll.closed": "Undian telah ditutup",
-  "poll.closes": "Closes {when}", // en
-  "poll.quiz": "Quiz", // en
-  "poll.hiddenVoters": "Votes are anonymous", // en
-  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
-  "poll.viewResults": "View results", // en
-  "poll.addedBy": "added by {name}", // en
-  "poll.addYours": "Your option", // en
-  "poll.optionExists": "That option is already in the poll", // en
-  "poll.why": "Why:", // en
-  "poll.answerToSee": "Answer to see the results", // en
-  "poll.rightAnswer": "Right answer", // en
-  "poll.quizMode": "Quiz", // en
-  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
-  "poll.pickRight": "Mark {option} as the right answer", // en
-  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
-  "poll.explain": "Why it’s right (optional)", // en
-  "poll.hideVoters": "Hide who voted", // en
-  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
-  "poll.letAdd": "Let people add options", // en
+  "poll.closes": "Ditutup {when}",
+  "poll.quiz": "Kuiz",
+  "poll.hiddenVoters": "Undi tanpa nama",
+  "poll.hiddenNote": "Undian ini tidak menunjukkan siapa yang mengundi, malah kepada orang yang membuatnya.",
+  "poll.viewResults": "Lihat keputusan",
+  "poll.addedBy": "ditambah oleh {name}",
+  "poll.addYours": "Pilihan anda",
+  "poll.optionExists": "Pilihan itu sudah ada dalam undian",
+  "poll.why": "Sebabnya:",
+  "poll.answerToSee": "Jawab untuk melihat keputusan",
+  "poll.rightAnswer": "Jawapan yang betul",
+  "poll.quizMode": "Kuiz",
+  "poll.quizModeNote": "Pilih jawapan yang betul. Orang melihatnya selepas mereka menjawab, dan tidak boleh mengubah jawapan mereka.",
+  "poll.pickRight": "Tandakan {option} sebagai jawapan yang betul",
+  "poll.pickRightFirst": "Ketik bulatan di sebelah jawapan yang betul",
+  "poll.explain": "Sebab ia betul (pilihan)",
+  "poll.hideVoters": "Sembunyikan siapa yang mengundi",
+  "poll.hideVotersNote": "Semua orang melihat berapa ramai yang mengundi setiap pilihan, tetapi bukan siapa.",
+  "poll.letAdd": "Benarkan orang menambah pilihan",
   "keyChanged": "Nombor keselamatan {name} telah berubah. Ketik untuk menyemaknya.",
-  "pdf.copyText": "Copy text", // en
-  "pdf.textCopied": "Text copied", // en
-  "pdf.copyFailed": "Couldn’t copy the text", // en
-  "pdf.find.open": "Find in document", // en
-  "pdf.find.label": "Find in document", // en
-  "pdf.find.placeholder": "Find in document", // en
-  "pdf.find.close": "Close find", // en
-  "pdf.find.next": "Next match", // en
-  "pdf.find.previous": "Previous match", // en
-  "pdf.find.count": "{n} of {count}", // en
-  "pdf.find.countMore": "{n} of {count}+", // en
-  "pdf.find.none": "No matches", // en
-  "pdf.find.searching": "Searching…", // en
-  "pdf.pages.show": "Pages", // en
-  "pdf.pages.page": "Page {n}", // en
-  "pdf.pages.hits_one": "Page {n}, {count} match", // en
-  "pdf.pages.hits_other": "Page {n}, {count} matches", // en
-  "linkCheck.title": "Check this link first", // en
-  "linkCheck.lookalike": "It uses {brand}’s name, but it goes to {host}, which isn’t a {brand} website. Scam links often borrow a bank’s or an app’s name.", // en
-  "linkCheck.letters": "Its address uses letters from another alphabet that look like ours. It’s a common trick to pass for a website you know.", // en
-  "linkCheck.number": "It goes to a bare number instead of a website’s name, which real banks and shops don’t use.", // en
-  "linkCheck.short": "It’s a shortened link, so you can’t see where it goes until it opens.", // en
-  "linkCheck.app": "It downloads an app file. An app from a message can take over your phone.", // en
-  "linkCheck.note": "Parley checks links on your phone. Nothing about this link was sent anywhere.", // en
-  "linkCheck.open": "Open anyway", // en
-  "linkCheck.cancel": "Don’t open", // en
-  "mention.tag_one": "Tag · {count} person", // en
-  "mention.tag_other": "Tag · {count} people", // en
-  "voice.transcribe": "Transcribe", // en
-  "voice.transcriptHere": "Transcript, written down on this device", // en
-  "voice.transcribing": "Writing it down…", // en
-  "voice.transcribingPercent": "Writing it down… {percent}", // en
-  "voice.gettingReady": "Getting {language} ready on this device…", // en
-  "voice.gettingReadyPhone": "Getting {language} ready on this phone…", // en
-  "voice.readyLater": "{language} is downloading to this phone. Try again in a little while.", // en
-  "voice.cantPhone": "This phone can’t write down voice messages yet", // en
-  "voice.cantBrowser": "This browser can’t write down voice messages yet", // en
-  "voice.cantLanguage": "This device can’t write down {language} yet", // en
-  "voice.cantLanguagePhone": "This phone can’t write down {language} yet", // en
-  "voice.noWords": "No words were heard in this voice message.", // en
-  "voice.tooLong": "This voice message is too long to write down on this phone.", // en
-  "voice.needsMicrophone": "Android lets Parley write down voice messages only with the microphone permission.", // en
-  "voice.transcribeFailed": "This voice message couldn’t be written down. Try again in a moment.", // en
-  "forward.viralOff": "In this group, only admins can share messages forwarded many times", // en
-  "forward.viralOffShort": "Only admins can share this here", // en
   "preview.product": "Item", // en
   "preview.productNamed": "Item · {name}", // en
   "business.headerLine": "{category} · {seen}", // en
-  "business.greetingNote": "From {name}’s business profile, shown by your app. It isn’t a message, so nothing in your chat changes.", // en
-  "business.awayTitle": "{name} is away", // en
-  "business.awayHide": "Hide", // en
-  "business.asking": "Asking about", // en
-  "business.product.view": "View", // en
-  "business.quick.list": "Quick replies", // en
-  "business.quick.manage": "Manage", // en
-  "business.attach": "Catalogue", // en
-  "business.sendTitle": "Send an item", // en
-  "business.sendEmpty": "Your catalogue is empty. Add items in Settings, under Business tools.", // en
-  "business.sendOpen": "Open Business tools", // en
-  "business.sendFailed": "Your catalogue didn’t load. Try again.", // en
+  "business.greetingNote": "Daripada profil perniagaan {name}, dipaparkan oleh aplikasi anda. Ia bukan mesej, jadi tiada apa yang berubah dalam sembang anda.",
+  "business.awayTitle": "{name} sedang tiada",
+  "business.awayHide": "Sembunyikan",
+  "business.asking": "Bertanya tentang",
+  "business.product.view": "Lihat",
+  "business.quick.list": "Balasan pantas",
+  "business.quick.manage": "Urus",
+  "business.attach": "Katalog",
+  "business.sendTitle": "Hantar item",
+  "business.sendEmpty": "Katalog anda kosong. Tambah item dalam Tetapan, di bawah Alat perniagaan.",
+  "business.sendOpen": "Buka Alat perniagaan",
+  "business.sendFailed": "Katalog anda tidak dapat dimuatkan. Cuba lagi.",
 };

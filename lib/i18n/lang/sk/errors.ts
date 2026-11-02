@@ -49,6 +49,8 @@ export const sk: Translation<typeof en> = {
   "meet.translateOff": "Preklad nie je na tomto serveri Parley nastavený.",
   "meet.translateLimit": "Príliš veľa prekladov naraz. Počkajte minútu a skúste to znova.",
   "meet.translateTooLong": "Táto správa je na preklad príliš dlhá.",
+  "meet.translateUnknown": "Nepodarilo sa rozpoznať, v akom jazyku je táto správa.",
+  "meet.translateNotHere": "Toto zariadenie zatiaľ nevie preložiť jazyk tejto správy.",
   "network": "Niečo sa pokazilo. Skontrolujte pripojenie a skúste to znova.",
   "auth.nameMissing": "Zadajte svoje meno.",
   "auth.handleInvalid": "Používateľské mená môžu obsahovať 3 až 24 písmen, číslic, bodiek alebo podčiarknikov.",
@@ -65,6 +67,18 @@ export const sk: Translation<typeof en> = {
   "auth.recoveryMismatch": "Tento obnovovací kód nepatrí k tomuto používateľskému menu.",
   "auth.botCheck": "Nepodarilo sa potvrdiť, že ste človek. Dokončite overenie a skúste to znova.",
   "settings.languageUnavailable": "Tento jazyk nie je k dispozícii.",
+  "settings.setByParent": "Toto nastavil váš rodič alebo zákonný zástupca v sekcii Rodina, takže to tu nemožno zmeniť.",
+  "family.meetOff": "Spoznávanie ľudí je pre váš účet v sekcii Rodina vypnuté.",
+  "family.channelsOff": "Kanály sú pre váš účet v sekcii Rodina vypnuté.",
+  "family.teenCantSupervise": "Účet pod dohľadom nemôže dohliadať na iný účet.",
+  "family.codeWrong": "Tento kód nie je správny, alebo jeho platnosť vypršala. Požiadajte o nový.",
+  "family.ownCode": "To je váš vlastný kód. Zadajte ho v telefóne svojho teenagera.",
+  "family.alreadySupervised": "Váš účet už je v rodine.",
+  "family.parentCantJoin": "Dohliadate na nejaký účet, takže nad vaším nemôže byť zároveň dohľad.",
+  "family.tooManyTries": "Príliš veľa pokusov. Počkajte 15 minút a skúste to znova.",
+  "family.gone": "Toto rodinné prepojenie sa zmenilo. Otvorte Rodinu znova a zistite, ako to stojí.",
+  "family.rulesUnavailable": "Tieto nastavenia sa nepodarilo uložiť. Skúste to znova.",
+  "family.askGone": "Na túto žiadosť už niekto odpovedal, alebo skupina či osoba, ktorá o ňu požiadala, už neexistuje.",
   "chats.shortcutsFull": "Skratky sú plné. Najskôr odstráňte jednu (najviac {max}).",
   "pin.digits": "Použite 4 až 6 číslic.",
   "pin.mismatch": "PIN-y sa nezhodujú. Zvoľte svoj PIN znova.",
@@ -172,6 +186,9 @@ export const sk: Translation<typeof en> = {
   "schedule.badTime": "Vyberte čas aspoň o minútu neskôr a najneskôr o rok.",
   "schedule.tooMany": "Máte príliš veľa naplánovaných správ. Najskôr niektoré odošlite alebo zrušte.",
   "schedule.gone": "Táto naplánovaná správa už bola odoslaná alebo zrušená.",
+  "schedule.statusBadTime": "Vyberte čas aspoň o minútu neskôr ako teraz a do 30 dní.",
+  "schedule.statusTooMany": "Máte príliš veľa naplánovaných aktualizácií. Najprv niektoré zdieľajte alebo zrušte.",
+  "schedule.statusGone": "Táto naplánovaná aktualizácia už bola zdieľaná alebo zrušená.",
   "chats.notMember": "Nie ste v tejto konverzácii.",
   "chats.blocked": "Tomuto kontaktu nemôžete písať.",
   "chats.notInList": "Táto konverzácia nie je vo vašom zozname.",
@@ -381,64 +398,47 @@ export const sk: Translation<typeof en> = {
   "channels.postNotFound": "Tento príspevok tu už nie je.",
   "e2e.directDevices": "Táto osoba má nové zariadenie, preto sa správa neodoslala. Skúste ju odoslať znova.",
   "channels.editWindowClosed": "Príspevok sa dá upraviť 30 dní po zverejnení.",
-  "channels.cannotPost": "Only the owner and admins can post in this channel.", // en
-  "channels.ownerOnly": "Only the channel’s owner can do that.", // en
-  "channels.adminOnly": "Only the channel’s owner and admins can do that.", // en
-  "channels.notYourPost": "Admins can only change or delete their own posts.", // en
-  "channels.adminNotFollower": "Only people who follow the channel can be made admins.", // en
-  "channels.adminsFull": "A channel can have at most {max} admins.", // en
-  "channels.pollInvalid": "That poll couldn’t be read. Make it again.", // en
-  "channels.pollQuestionRequired": "Ask a question for the poll.", // en
-  "channels.pollQuestionTooLong": "A poll question can be at most {max} characters.", // en
-  "channels.pollOptionTooLong": "A poll option can be at most {max} characters.", // en
-  "channels.pollOptions": "A poll needs {min} to {max} different options.", // en
-  "channels.notPoll": "That post doesn’t have a poll.", // en
-  "channels.pollClosed": "Voting on this poll has closed.", // en
-  "channels.voteInvalid": "Pick one of the poll’s options.", // en
-  "channels.commentsOff": "Comments are turned off in this channel.", // en
-  "channels.commentRequired": "Write a comment first.", // en
-  "channels.commentTooLong": "A comment can be at most {max} characters.", // en
-  "channels.commentNotFound": "That comment isn’t here any more.", // en
-  "channels.notYourComment": "You can only delete your own comments.", // en
-  "channels.reportOwn": "You can’t report your own comment.", // en
-  "channels.scheduleBadTime": "Pick a time at least a minute from now, and within a year.", // en
-  "channels.scheduleTooMany": "This channel already has {max} scheduled posts. Post or cancel some first.", // en
-  "channels.scheduleGone": "That post has already gone out or been cancelled.", // en
-  "channels.authorCannotPost": "It wasn’t posted: whoever scheduled it is no longer an admin of this channel.", // en
-  "channels.scheduleFailed": "It couldn’t be posted. Change its time or post it now to try again.", // en
-  "settings.setByParent": "Your parent or carer set this in Family, so it can’t be changed here.", // en
-  "family.meetOff": "Meet people is turned off for your account in Family.", // en
-  "family.channelsOff": "Channels are turned off for your account in Family.", // en
-  "family.teenCantSupervise": "A supervised account can’t supervise another one.", // en
-  "family.codeWrong": "That code isn’t right, or it has run out. Ask for a new one.", // en
-  "family.ownCode": "That’s your own code. Enter it on your teen’s phone.", // en
-  "family.alreadySupervised": "Your account is already in a family.", // en
-  "family.parentCantJoin": "You supervise an account, so yours can’t be supervised as well.", // en
-  "family.tooManyTries": "Too many tries. Wait 15 minutes, then try again.", // en
-  "family.gone": "This family link has changed. Open Family again to see where it stands.", // en
-  "family.rulesUnavailable": "Those settings couldn’t be saved. Try again.", // en
-  "family.askGone": "This request was already answered, or the group or the person who asked is gone.", // en
-  "meet.translateUnknown": "Parley couldn’t tell which language this message is in.", // en
-  "meet.translateNotHere": "This device can’t translate this message’s language yet.", // en
-  "business.off": "Turn on Business tools first, in Settings.", // en
-  "business.categoryUnavailable": "Pick one of the categories in the list.", // en
-  "business.textTooLong": "That’s longer than this field allows ({max} characters).", // en
-  "business.websiteInvalid": "That web address doesn’t look right. Write it like shop.example.com.", // en
-  "business.emailInvalid": "That email address doesn’t look right.", // en
-  "business.hoursInvalid": "Those opening hours couldn’t be saved. Check each day’s times.", // en
-  "business.itemName": "Give the item a name.", // en
-  "business.itemsFull": "A catalogue can hold {max} items. Remove one to add another.", // en
-  "business.priceInvalid": "Write the price as a number, like 250 or 99.50.", // en
-  "business.currencyUnavailable": "Pick one of the currencies in the list.", // en
-  "business.photosTooMany": "An item can have up to {max} photos.", // en
-  "business.photoMissing": "A photo didn’t finish uploading. Add it again.", // en
-  "business.linkInvalid": "That link doesn’t look right. Write it like shop.example.com/item.", // en
-  "business.itemGone": "That item isn’t in the catalogue any more.", // en
-  "business.notBusiness": "This account doesn’t have a business profile.", // en
-  "business.labelsTooMany": "You can have up to {max} labels.", // en
-  "business.labelUnavailable": "That label couldn’t be saved. Check its name.", // en
-  "business.quickRepliesInvalid": "Those quick replies couldn’t be saved. Each needs a shortcut of its own and some words.", // en
-  "schedule.statusBadTime": "Pick a time at least a minute from now, and within 30 days.", // en
-  "schedule.statusTooMany": "You have too many scheduled updates. Share or cancel some first.", // en
-  "schedule.statusGone": "That scheduled update has already been shared or cancelled.", // en
+  "channels.cannotPost": "V tomto kanáli môžu prispievať iba vlastník a správcovia.",
+  "channels.ownerOnly": "To môže urobiť iba vlastník kanála.",
+  "channels.adminOnly": "To môže urobiť iba vlastník kanála a správcovia.",
+  "channels.notYourPost": "Správcovia môžu upravovať alebo mazať iba svoje vlastné príspevky.",
+  "channels.adminNotFollower": "Správcami sa môžu stať iba ľudia, ktorí kanál sledujú.",
+  "channels.adminsFull": "Maximálny počet správcov kanála: {max}.",
+  "channels.pollInvalid": "Túto anketu sa nepodarilo načítať. Vytvorte ju znova.",
+  "channels.pollQuestionRequired": "Zadajte otázku pre anketu.",
+  "channels.pollQuestionTooLong": "Otázka ankety môže mať najviac {max} znakov.",
+  "channels.pollOptionTooLong": "Možnosť ankety môže mať najviac {max} znakov.",
+  "channels.pollOptions": "Anketa potrebuje {min} až {max} rôznych možností.",
+  "channels.notPoll": "Tento príspevok anketu nemá.",
+  "channels.pollClosed": "Hlasovanie v tejto ankete sa skončilo.",
+  "channels.voteInvalid": "Vyberte jednu z možností ankety.",
+  "channels.commentsOff": "Komentáre sú v tomto kanáli vypnuté.",
+  "channels.commentRequired": "Najprv napíšte komentár.",
+  "channels.commentTooLong": "Komentár môže mať najviac {max} znakov.",
+  "channels.commentNotFound": "Tento komentár tu už nie je.",
+  "channels.notYourComment": "Zmazať môžete iba svoje vlastné komentáre.",
+  "channels.reportOwn": "Vlastný komentár nemôžete nahlásiť.",
+  "channels.scheduleBadTime": "Vyberte čas aspoň o minútu neskôr ako teraz a do jedného roka.",
+  "channels.scheduleTooMany": "Tento kanál už má maximálny počet naplánovaných príspevkov ({max}). Najprv niektoré zverejnite alebo zrušte.",
+  "channels.scheduleGone": "Tento príspevok už bol zverejnený alebo zrušený.",
+  "channels.authorCannotPost": "Príspevok nebol zverejnený: osoba, ktorá ho naplánovala, už nie je správcom tohto kanála.",
+  "channels.scheduleFailed": "Príspevok sa nepodarilo zverejniť. Zmeňte jeho čas alebo ho zverejnite hneď a skúste to znova.",
+  "business.off": "Najprv v Nastaveniach zapnite Firemné nástroje.",
+  "business.categoryUnavailable": "Vyberte jednu z kategórií v zozname.",
+  "business.textTooLong": "Text je dlhší, než toto pole dovoľuje (najviac {max} znakov).",
+  "business.websiteInvalid": "Táto webová adresa nevyzerá správne. Napíšte ju napríklad takto: shop.example.com.",
+  "business.emailInvalid": "Táto e-mailová adresa nevyzerá správne.",
+  "business.hoursInvalid": "Tieto otváracie hodiny sa nepodarilo uložiť. Skontrolujte časy v jednotlivých dňoch.",
+  "business.itemName": "Pomenujte položku.",
+  "business.itemsFull": "Katalóg môže obsahovať najviac {max} položiek. Odstráňte jednu a pridajte ďalšiu.",
+  "business.priceInvalid": "Cenu napíšte ako číslo, napríklad 250 alebo 99,50.",
+  "business.currencyUnavailable": "Vyberte jednu z mien v zozname.",
+  "business.photosTooMany": "Položka môže mať najviac {max} fotiek.",
+  "business.photoMissing": "Nahrávanie fotky sa nedokončilo. Pridajte ju znova.",
+  "business.linkInvalid": "Tento odkaz nevyzerá správne. Napíšte ho napríklad takto: shop.example.com/item.",
+  "business.itemGone": "Táto položka už v katalógu nie je.",
+  "business.notBusiness": "Tento účet nemá firemný profil.",
+  "business.labelsTooMany": "Môžete mať najviac {max} štítkov.",
+  "business.labelUnavailable": "Tento štítok sa nepodarilo uložiť. Skontrolujte jeho názov.",
+  "business.quickRepliesInvalid": "Tieto rýchle odpovede sa nepodarilo uložiť. Každá potrebuje vlastnú skratku a nejaký text.",
 };

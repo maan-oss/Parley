@@ -24,7 +24,7 @@ export const pt: Translation<typeof en> = {
   "newUpdate": "Nova atualização",
   "tile.photo": "atualização com foto",
   "tile.video": "atualização com vídeo",
-  "tile.label": "{name}: {what}",
+  "tile.label": "{name}: {what}", // en
   "tile.labelMany_one": "{name}: {what}, {count} atualização",
   "tile.labelMany_other": "{name}: {what}, {count} atualizações",
   "tile.more": "Mais opções para {name}",
@@ -72,7 +72,7 @@ export const pt: Translation<typeof en> = {
   "story.views_other": "{count} visualizações",
   "story.reactions_one": "{count} reação",
   "story.reactions_other": "{count} reações",
-  "story.viewsAndReactions": "{views}, {reactions}",
+  "story.viewsAndReactions": "{views}, {reactions}", // en
   "story.quick": "Reações rápidas",
   "story.reactWith": "Reagir com {emoji}",
   "story.moreReactions": "Mais reações",
@@ -90,7 +90,7 @@ export const pt: Translation<typeof en> = {
   "viewers.reactions": "Reações",
   "viewers.none": "Ninguém viu esta atualização ainda.",
   "viewers.reacted": "Reagiu com {emoji}",
-  "privacy.title": "Status",
+  "privacy.title": "Status", // en
   "privacy.question": "Quem pode ver minhas atualizações de status",
   "privacy.contactsSub": "Todos com quem você conversa ou para quem ligou",
   "privacy.except": "Meus contatos, exceto…",
@@ -123,9 +123,9 @@ export const pt: Translation<typeof en> = {
   "mine.retryLabel": "Meu status: uma atualização não foi enviada. Tentar de novo",
   "mine.discard": "Descartar a atualização que não foi enviada",
   "time.justNow": "Agora mesmo",
-  "time.dayAt": "{day}, {time}",
+  "time.dayAt": "{day}, {time}", // en
   "compose.close": "Fechar sem compartilhar",
-  "compose.emoji": "Emoji",
+  "compose.emoji": "Emoji", // en
   "compose.font": "Fonte: {name}",
   "compose.backgrounds": "Fundos",
   "bg.teal": "Verde-azulado",
@@ -133,9 +133,9 @@ export const pt: Translation<typeof en> = {
   "bg.blue": "Azul",
   "bg.indigo": "Índigo",
   "bg.violet": "Violeta",
-  "bg.magenta": "Magenta",
+  "bg.magenta": "Magenta", // en
   "bg.rose": "Rosa",
-  "bg.coral": "Coral",
+  "bg.coral": "Coral", // en
   "bg.orange": "Laranja",
   "bg.amber": "Âmbar",
   "bg.slate": "Ardósia",
@@ -208,7 +208,7 @@ export const pt: Translation<typeof en> = {
   "voice.share": "Compartilhar atualização de voz",
   "collage.open": "Fazer uma colagem",
   "collage.title": "Nova colagem",
-  "collage.layouts": "Layouts",
+  "collage.layouts": "Layouts", // en
   "collage.layout.2-cols": "Lado a lado",
   "collage.layout.2-rows": "Uma em cima da outra",
   "collage.layout.3-top": "Uma grande, duas embaixo",
@@ -246,75 +246,80 @@ export const pt: Translation<typeof en> = {
   "music.part": "O trecho da música que toca",
   "music.dragNote": "Arraste ao longo da música para escolher os 15 segundos que vão tocar.",
   "music.another": "Escolher outra",
-  "close.title": "Close friends", // en
-  "close.empty": "Choose who gets your close friends updates", // en
-  "close.edit": "Edit your close friends", // en
-  "close.editShort": "Edit", // en
-  "close.note": "When you share an update you can send it to your close friends only. They see a green ring on it, and nobody else gets it, whatever your status privacy says.", // en
-  "close.saved": "Close friends: {who}", // en
-  "close.cleared": "Your close friends list is empty", // en
-  "close.none": "No close friends yet", // en
-  "close.count_one": "{count} close friend", // en
-  "close.count_other": "{count} close friends", // en
-  "tile.closeLabel": "{label}, for close friends", // en
-  "share.whoTitle": "Who gets this update", // en
-  "share.rule": "My status privacy", // en
-  "share.note": "A close friends update goes only to the people on your list, even if your status privacy changes later, and shows a green ring.", // en
-  "schedule.button": "Schedule", // en
-  "schedule.set": "Shares {when}. Change the time", // en
+  "close.title": "Amigos próximos",
+  "close.empty": "Escolha quem recebe as atualizações para amigos próximos",
+  "close.edit": "Editar seus amigos próximos",
+  "close.editShort": "Editar",
+  "close.note": "Ao compartilhar uma atualização, você pode enviá-la só para seus amigos próximos. Eles veem um anel verde nela e mais ninguém a recebe, independentemente da privacidade do seu status.",
+  "close.saved": "Amigos próximos: {who}",
+  "close.cleared": "Sua lista de amigos próximos está vazia",
+  "close.none": "Ainda sem amigos próximos",
+  "close.count_one": "{count} amigo próximo",
+  "close.count_other": "{count} amigos próximos",
+  "close.count_many": "{count} amigos próximos",
+  "tile.closeLabel": "{label}, para amigos próximos",
+  "share.whoTitle": "Quem recebe esta atualização",
+  "share.rule": "Privacidade do meu status",
+  "share.note": "Uma atualização para amigos próximos vai só para as pessoas da sua lista, mesmo que a privacidade do seu status mude depois, e mostra um anel verde.",
+  "schedule.button": "Programar",
+  "schedule.set": "Será compartilhada {when}. Mudar o horário",
   "schedule.shortWhen": "{day} {time}", // en
-  "schedule.clear": "Share now instead", // en
-  "schedule.title": "Schedule update", // en
-  "schedule.note": "The update is sealed on this device now, so Parley holds it without being able to read it. It’s shared at this time and lasts 24 hours from then. You can change or cancel it from My status.", // en
-  "schedule.confirm": "Schedule for {when}", // en
-  "schedule.shareLater": "Schedule update", // en
-  "schedule.booked": "Update scheduled for {when}", // en
-  "scheduled.title": "Scheduled", // en
-  "scheduled.hidden": "Scheduled on another device", // en
-  "scheduled.label": "Scheduled update: {what}, shares {when}", // en
-  "scheduled.closeLine": "Close friends · {what}", // en
-  "scheduled.edit": "Change the scheduled update", // en
-  "scheduled.cancel": "Cancel the scheduled update", // en
-  "scheduled.editTitle": "Scheduled update", // en
-  "scheduled.editNote": "It’s shared at the new time and lasts 24 hours from then.", // en
-  "scheduled.save": "Save for {when}", // en
-  "scheduled.shareNow": "Share now", // en
-  "scheduled.cancelShort": "Cancel it", // en
-  "scheduled.moved": "Update now shares {when}", // en
-  "scheduled.sharedNow": "Update shared", // en
-  "scheduled.cancelTitle": "Cancel this scheduled update?", // en
-  "scheduled.cancelBody": "It won’t be shared. Its photo or video is deleted from Parley’s server, and nobody it mentions gets a note.", // en
-  "scheduled.keep": "Keep it", // en
-  "scheduled.cancelConfirm": "Cancel update", // en
-  "scheduled.cancelled": "Scheduled update cancelled", // en
-  "scheduled.mentionNote": "Mention in your scheduled update", // en
-  "archive.title": "Archive", // en
-  "archive.open_one": "Archive, {count} update kept on this device", // en
-  "archive.open_other": "Archive, {count} updates kept on this device", // en
-  "archive.rowSub_one": "{count} update kept on this device", // en
-  "archive.rowSub_other": "{count} updates kept on this device", // en
-  "archive.onlyHere": "On this device only", // en
-  "archive.settings": "Archive settings", // en
-  "archive.offTitle": "The archive is off on this device", // en
-  "archive.offText": "New updates aren’t kept here. Turn on “Keep my updates in the archive on this device” to keep them.", // en
-  "archive.emptyTitle": "Nothing in your archive yet", // en
-  "archive.emptyText": "Your updates are kept here after they leave your status, on this device only.", // en
-  "archive.count_one": "{count} update", // en
-  "archive.count_other": "{count} updates", // en
+  "schedule.clear": "Compartilhar agora",
+  "schedule.title": "Programar atualização",
+  "schedule.note": "A atualização é criptografada agora neste dispositivo, então o Parley a guarda sem poder lê-la. Ela é compartilhada nesse horário e dura 24 horas a partir dali. Você pode alterá-la ou cancelá-la em Meu status.",
+  "schedule.confirm": "Programar para {when}",
+  "schedule.shareLater": "Programar atualização",
+  "schedule.booked": "Atualização programada para {when}",
+  "scheduled.title": "Programadas",
+  "scheduled.hidden": "Programada em outro dispositivo",
+  "scheduled.label": "Atualização programada: {what}, será compartilhada {when}",
+  "scheduled.closeLine": "Amigos próximos · {what}",
+  "scheduled.edit": "Alterar a atualização programada",
+  "scheduled.cancel": "Cancelar a atualização programada",
+  "scheduled.editTitle": "Atualização programada",
+  "scheduled.editNote": "Ela é compartilhada no novo horário e dura 24 horas a partir dali.",
+  "scheduled.save": "Salvar para {when}",
+  "scheduled.shareNow": "Compartilhar agora",
+  "scheduled.cancelShort": "Cancelar",
+  "scheduled.moved": "A atualização agora será compartilhada {when}",
+  "scheduled.sharedNow": "Atualização compartilhada",
+  "scheduled.cancelTitle": "Cancelar esta atualização programada?",
+  "scheduled.cancelBody": "Ela não será compartilhada. A foto ou o vídeo dela é excluído do servidor do Parley, e ninguém mencionado nela recebe aviso.",
+  "scheduled.keep": "Manter",
+  "scheduled.cancelConfirm": "Cancelar atualização",
+  "scheduled.cancelled": "Atualização programada cancelada",
+  "scheduled.mentionNote": "Menção na sua atualização programada",
+  "archive.title": "Arquivo",
+  "archive.open_one": "Arquivo, {count} atualização guardada neste dispositivo",
+  "archive.open_other": "Arquivo, {count} atualizações guardadas neste dispositivo",
+  "archive.open_many": "Arquivo, {count} atualizações guardadas neste dispositivo",
+  "archive.rowSub_one": "{count} atualização guardada neste dispositivo",
+  "archive.rowSub_other": "{count} atualizações guardadas neste dispositivo",
+  "archive.rowSub_many": "{count} atualizações guardadas neste dispositivo",
+  "archive.onlyHere": "Somente neste dispositivo",
+  "archive.settings": "Configurações do arquivo",
+  "archive.offTitle": "O arquivo está desativado neste dispositivo",
+  "archive.offText": "As novas atualizações não são guardadas aqui. Ative “Guardar minhas atualizações no arquivo deste dispositivo” para guardá-las.",
+  "archive.emptyTitle": "Nada no seu arquivo ainda",
+  "archive.emptyText": "Suas atualizações ficam guardadas aqui depois de saírem do seu status, somente neste dispositivo.",
+  "archive.count_one": "{count} atualização",
+  "archive.count_other": "{count} atualizações",
+  "archive.count_many": "{count} atualizações",
   "archive.tile": "{what}, {date}", // en
-  "archive.liveLabel": "{label}, still on your status", // en
-  "archive.viewer": "Archived update", // en
-  "archive.shareAgain": "Share again", // en
-  "archive.delete": "Delete from archive", // en
-  "archive.deleteTitle": "Delete from the archive?", // en
-  "archive.deleteBody": "It’s deleted from this device. If it’s still on your status, it stays there until it expires.", // en
-  "archive.gone": "That update isn’t in the archive on this device any more.", // en
-  "archive.setting": "Keep my updates in the archive on this device", // en
-  "archive.settingNote": "Your updates are kept on this device only, never on Parley’s server, so you can see them and share them again after they expire. Up to your latest {max}. Signing out of this browser clears them.", // en
-  "archive.clear": "Clear the archive on this device", // en
-  "archive.clearTitle": "Clear the archive?", // en
-  "archive.clearBody_one": "{count} update kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearBody_other": "{count} updates kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearConfirm": "Clear", // en
-  "archive.cleared": "Archive cleared", // en
+  "archive.liveLabel": "{label}, ainda no seu status",
+  "archive.viewer": "Atualização arquivada",
+  "archive.shareAgain": "Compartilhar de novo",
+  "archive.delete": "Excluir do arquivo",
+  "archive.deleteTitle": "Excluir do arquivo?",
+  "archive.deleteBody": "Ela é excluída deste dispositivo. Se ainda estiver no seu status, continua lá até expirar.",
+  "archive.gone": "Essa atualização não está mais no arquivo deste dispositivo.",
+  "archive.setting": "Guardar minhas atualizações no arquivo deste dispositivo",
+  "archive.settingNote": "Suas atualizações ficam guardadas só neste dispositivo, nunca no servidor do Parley, para você poder vê-las e compartilhá-las de novo depois que expirarem. Até as suas últimas {max}. Sair deste navegador apaga todas.",
+  "archive.clear": "Limpar o arquivo deste dispositivo",
+  "archive.clearTitle": "Limpar o arquivo?",
+  "archive.clearBody_one": "{count} atualização guardada neste dispositivo será excluída. Seu status não muda.",
+  "archive.clearBody_other": "{count} atualizações guardadas neste dispositivo serão excluídas. Seu status não muda.",
+  "archive.clearBody_many": "{count} atualizações guardadas neste dispositivo serão excluídas. Seu status não muda.",
+  "archive.clearConfirm": "Limpar",
+  "archive.cleared": "Arquivo limpo",
 };

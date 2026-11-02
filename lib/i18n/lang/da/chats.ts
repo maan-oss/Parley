@@ -85,13 +85,13 @@ export const da: Translation<typeof en> = {
   "favorites.rowTitle": "Favorit",
   "favorites.rowHint": "Vises i Favoritter",
   "folders.new": "Ny mappe",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
+  "folders.auto": "Tilføj automatisk",
+  "folders.leaveOut": "Udelad",
+  "folders.rule.groups": "Alle grupper",
+  "folders.rule.direct": "Alle personlige chats",
+  "folders.rule.unread": "Alle ulæste chats",
+  "folders.rule.excludeMuted": "Chats med lyden slået fra",
+  "folders.rule.excludeRead": "Chats, du har læst",
   "folders.edit": "Redigér mappe",
   "folders.name": "Mappens navn",
   "folders.chats": "Chats i denne mappe",
@@ -335,10 +335,10 @@ export const da: Translation<typeof en> = {
   "select.unfavourited_other": "{count} chats fjernet fra favoritter",
   "alert.reacted": "Reagerede på din besked",
   "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.menu": "Sæt label på chat",
+  "labels.sheetTitle": "Sæt label på chat",
+  "labels.sheetHint": "Sæt kryds ved de labels, som denne chat skal have.",
+  "labels.none": "Du har ingen labels endnu. Opret en, og sæt den på denne chat.",
+  "labels.new": "Ny label",
+  "labels.saved": "Labels gemt",
 };

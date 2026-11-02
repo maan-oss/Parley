@@ -13,6 +13,13 @@ export const th: Translation<typeof en> = {
   "memberAdmin": "{name} ผู้ดูแล",
   "members_one": "สมาชิก {count} คน",
   "members_other": "สมาชิก {count} คน",
+  "membersSeeAll_one": "See all {count}", // en
+  "membersSeeAll_other": "See all {count}", // en
+  "membersSeeAllHint": "Search by name or username", // en
+  "membersSearch": "Search members", // en
+  "membersNoMatch": "No member matches “{query}”", // en
+  "membersFound_one": "{count} member found", // en
+  "membersFound_other": "{count} members found", // en
   "subtitle.group_one": "กลุ่ม · สมาชิก {count} คน",
   "subtitle.group_other": "กลุ่ม · สมาชิก {count} คน",
   "subtitle.channel_one": "ช่อง · สมาชิก {count} คน",
@@ -203,6 +210,11 @@ export const th: Translation<typeof en> = {
   "translate.tipOne": "หากต้องการแปลเพียงหนึ่งข้อความ ให้กดค้างที่ข้อความ แล้วเลือกแปล",
   "translate.tipOriginal": "ใต้คำแปล แตะ แสดงต้นฉบับ เพื่อดูข้อความตามที่ส่งมา",
   "translate.tipPrivacy": "บริการแปลของ Parley เป็นผู้แปลให้ เฉพาะคุณเท่านั้นที่เห็นผลลัพธ์ และข้อความของคุณเองจะถูกส่งไปตามที่คุณพิมพ์",
+  "translate.tipDevice": "อุปกรณ์นี้จะเป็นผู้แปลเมื่อทำได้ ข้อความจึงอยู่ในอุปกรณ์ เฉพาะคุณเท่านั้นที่เห็นผลลัพธ์ และข้อความของคุณเองจะถูกส่งตามที่คุณเขียน",
+  "translate.server": "ใช้เซิร์ฟเวอร์ของ Parley",
+  "translate.serverOn": "เมื่ออุปกรณ์นี้ทำไม่ได้ ข้อความจะถูกส่งไปที่เซิร์ฟเวอร์ของ Parley ซึ่งไม่เก็บอะไรไว้",
+  "translate.serverOff": "เฉพาะอุปกรณ์นี้เท่านั้นที่แปล ข้อความที่แปลไม่ได้จะคงไว้ตามเดิม",
+  "translate.serverAsk": "Parley จะถามเมื่ออุปกรณ์นี้แปลข้อความไม่ได้เป็นครั้งแรก",
   "privacy.name": "ความเป็นส่วนตัวของแชท",
   "privacy.onShort": "ไม่สามารถส่งออก ส่งต่อ หรือบันทึกสื่อได้",
   "privacy.offShort": "หยุดการส่งออก ส่งต่อ และบันทึกสื่อ",
@@ -323,6 +335,19 @@ export const th: Translation<typeof en> = {
   "notify.vibrateLong": "ยาว",
   "notify.vibrateNone": "อุปกรณ์นี้ไม่สั่นสำหรับ Parley แต่ตัวเลือกนี้ยังใช้กับโทรศัพท์ของคุณ",
   "notify.vibrateHint": "ข้อความในแชทนี้จะสั่นแบบนี้ขณะเปิด Parley อยู่ และการแจ้งเตือนก็สั่นเช่นกันหากโทรศัพท์รองรับ",
+  "mediaDownload.title": "ดาวน์โหลดสื่ออัตโนมัติ",
+  "mediaDownload.default": "ค่าเริ่มต้น",
+  "mediaDownload.always": "เสมอ",
+  "mediaDownload.never": "ไม่เลย",
+  "mediaDownload.defaultSub": "ตามรายการของคุณในการตั้งค่าสำหรับแต่ละเครือข่าย",
+  "mediaDownload.alwaysSub": "รูปภาพ วิดีโอ เสียง และเอกสารจะโหลดเองในทุกเครือข่าย",
+  "mediaDownload.alwaysGroupSub": "ทุกอย่างจะโหลดเองในทุกเครือข่าย จากทุกคนที่นี่ ไม่ว่าจะอยู่ในรายชื่อติดต่อหรือไม่",
+  "mediaDownload.neverSub": "ทุกอย่างจะรอจนกว่าคุณจะแตะ",
+  "mediaDownload.rowDefault": "ค่าเริ่มต้น: ตามการตั้งค่า",
+  "mediaDownload.rowAlways": "เสมอ: โหลดเอง",
+  "mediaDownload.rowNever": "ไม่เลย: รอให้แตะ",
+  "mediaDownload.note": "สื่อของคุณเองจะแสดงเสมอ ไฟล์ที่ใหญ่กว่า 100 MB จะรอให้แตะเสมอ",
+  "mediaDownload.waitingNote": "จนกว่าคุณจะยอมรับแชทนี้ สื่อจากคนที่ไม่ได้อยู่ในรายชื่อติดต่อของคุณจะรอให้แตะ ไม่ว่าคุณจะเลือกอะไรที่นี่",
   "notify.summary": "{tone} · การสั่น {vibration}",
   "notify.note": "สำหรับแชทนี้เท่านั้น บนอุปกรณ์ทุกเครื่องของคุณ การแจ้งเตือนขณะปิด Parley จะใช้เสียงของโทรศัพท์เอง และจะเข้ามาแบบเงียบๆ เมื่อตั้งแชทเป็นเงียบ",
   "common.title_one": "{count} กลุ่มที่มีร่วมกัน",
@@ -354,74 +379,49 @@ export const th: Translation<typeof en> = {
   "encryption.scan.otherBody": "ขอให้ {name} เปิดหมายเลขความปลอดภัยของแชทของคุณและแสดงรหัส",
   "encryption.scan.noCamera": "ใช้กล้องไม่ได้",
   "encryption.scan.noCameraBody": "อนุญาตให้ Parley ใช้กล้อง หรือเปรียบเทียบตัวเลขกับ {name} แทน",
-  "encryption.directory.checking": "Checking Parley’s key directory…", // en
-  "encryption.directory.checked": "Checked in Parley’s key directory · {when}", // en
-  "encryption.directory.unchecked": "Not checked in Parley’s key directory yet", // en
-  "encryption.directory.how": "How this works", // en
-  "encryption.directory.failed": "These keys don’t match Parley’s key directory", // en
-  "encryption.directory.failedBody": "Your app couldn’t confirm that the keys it was given for {name} are the ones Parley lists for everyone. Compare safety numbers in person before you share anything private.", // en
-  "encryption.directory.howTitle": "Key directory", // en
-  "encryption.directory.howHeading": "Everyone sees the same list of keys", // en
-  "encryption.directory.howIntro": "Your app checked that the keys it uses to encrypt to {name} are in Parley’s key directory.", // en
-  "encryption.directory.howFailed": "This time the check failed: the keys your app was given for {name} weren’t in the list everyone sees, or the list wasn’t the one your app saw before.", // en
-  "encryption.directory.howList": "The key directory is a public list of every key Parley hands out. Keys are only ever added to it. Nothing in it can be changed or taken out.", // en
-  "encryption.directory.howSame": "Everyone’s app sees the same list. Each time yours looks, it checks that the list has only grown since the last time.", // en
-  "encryption.directory.howFool": "To slip in a key that isn’t {name}’s, Parley would have to show different lists to different people. Your app checks for that.", // en
-  "encryption.directory.howOwn": "{name}’s app watches the list for their own account and warns them if a key shows up that isn’t one of their devices. Yours does the same for you.", // en
-  "encryption.directory.howFoot": "This happens on its own, in the background. Comparing safety numbers in person is still the surest check.", // en
-  "translate.tipDevice": "This device does the translating when it can, so the words stay on it. Only you see the result, and your own messages go as you wrote them.", // en
-  "translate.server": "Use Parley’s server", // en
-  "translate.serverOn": "When this device can’t, the words go to Parley’s server, which keeps nothing.", // en
-  "translate.serverOff": "Only this device translates. Messages it can’t do stay as they are.", // en
-  "translate.serverAsk": "Parley asks the first time this device can’t translate a message.", // en
-  "business.mark": "Business", // en
-  "business.markLabel": "Business account", // en
-  "business.hours": "Hours", // en
-  "business.openNow": "Open now", // en
-  "business.closedNow": "Closed now", // en
-  "business.awayNow": "Away right now", // en
-  "business.closesAt": "Closes at {time}", // en
-  "business.opensToday": "Opens today at {time}", // en
-  "business.opensTomorrow": "Opens tomorrow at {time}", // en
-  "business.opensOn": "Opens {day} at {time}", // en
-  "business.allDay": "Open 24 hours", // en
-  "business.closedDay": "Closed", // en
+  "encryption.directory.checking": "กำลังตรวจสอบไดเรกทอรีคีย์ของ Parley…",
+  "encryption.directory.checked": "ตรวจสอบในไดเรกทอรีคีย์ของ Parley แล้ว · {when}",
+  "encryption.directory.unchecked": "ยังไม่ได้ตรวจสอบในไดเรกทอรีคีย์ของ Parley",
+  "encryption.directory.how": "ทำงานอย่างไร",
+  "encryption.directory.failed": "คีย์เหล่านี้ไม่ตรงกับไดเรกทอรีคีย์ของ Parley",
+  "encryption.directory.failedBody": "แอปของคุณยืนยันไม่ได้ว่าคีย์ที่ได้รับสำหรับ {name} เป็นคีย์เดียวกับที่ Parley แสดงให้ทุกคน เปรียบเทียบหมายเลขความปลอดภัยต่อหน้ากันก่อนแชร์เรื่องส่วนตัว",
+  "encryption.directory.howTitle": "ไดเรกทอรีคีย์",
+  "encryption.directory.howHeading": "ทุกคนเห็นรายการคีย์เดียวกัน",
+  "encryption.directory.howIntro": "แอปของคุณตรวจสอบแล้วว่าคีย์ที่ใช้เข้ารหัสข้อความถึง {name} อยู่ในไดเรกทอรีคีย์ของ Parley",
+  "encryption.directory.howFailed": "ครั้งนี้การตรวจสอบไม่ผ่าน: คีย์ที่แอปของคุณได้รับสำหรับ {name} ไม่อยู่ในรายการที่ทุกคนเห็น หรือรายการนั้นไม่ใช่รายการที่แอปของคุณเคยเห็นมาก่อน",
+  "encryption.directory.howList": "ไดเรกทอรีคีย์คือรายการสาธารณะของทุกคีย์ที่ Parley แจกจ่าย มีแต่การเพิ่มคีย์เข้าไปเท่านั้น ไม่มีอะไรในนั้นที่แก้ไขหรือนำออกได้",
+  "encryption.directory.howSame": "แอปของทุกคนเห็นรายการเดียวกัน ทุกครั้งที่แอปของคุณดู จะตรวจสอบว่ารายการมีแต่เพิ่มขึ้นจากครั้งก่อน",
+  "encryption.directory.howFool": "หาก Parley จะแอบใส่คีย์ที่ไม่ใช่ของ {name} ก็ต้องแสดงรายการที่ต่างกันให้คนต่างกันดู แอปของคุณตรวจสอบเรื่องนี้อยู่",
+  "encryption.directory.howOwn": "แอปของ {name} คอยดูรายการสำหรับบัญชีของเขาเอง และเตือนเขาถ้ามีคีย์ที่ไม่ใช่ของอุปกรณ์ใดของเขาโผล่ขึ้นมา แอปของคุณก็ทำแบบเดียวกันให้คุณ",
+  "encryption.directory.howFoot": "ขั้นตอนนี้ทำงานเองอยู่เบื้องหลัง การเปรียบเทียบหมายเลขความปลอดภัยต่อหน้ากันยังคงเป็นวิธีตรวจสอบที่ชัวร์ที่สุด",
+  "business.mark": "ธุรกิจ",
+  "business.markLabel": "บัญชีธุรกิจ",
+  "business.hours": "เวลาทำการ",
+  "business.openNow": "เปิดอยู่ตอนนี้",
+  "business.closedNow": "ปิดอยู่ตอนนี้",
+  "business.awayNow": "ไม่อยู่ตอนนี้",
+  "business.closesAt": "ปิดเวลา {time}",
+  "business.opensToday": "เปิดวันนี้เวลา {time}",
+  "business.opensTomorrow": "เปิดพรุ่งนี้เวลา {time}",
+  "business.opensOn": "เปิด {day} เวลา {time}",
+  "business.allDay": "เปิด 24 ชั่วโมง",
+  "business.closedDay": "ปิด",
   "business.dayHours": "{open} – {close}", // en
-  "business.theirTime": "Times are {city} time", // en
-  "business.address": "Address", // en
-  "business.website": "Website", // en
-  "business.email": "Email", // en
-  "business.catalogue": "Catalogue", // en
-  "business.catalogueCount_one": "{count} item", // en
-  "business.catalogueCount_other": "{count} items", // en
-  "business.catalogueEmpty": "Nothing in the catalogue yet.", // en
-  "business.catalogueFailed": "The catalogue didn’t load.", // en
-  "business.publicNote": "A business profile is public. Your chats with a business are end-to-end encrypted, like every chat on Parley.", // en
-  "business.item.ask": "Ask about this", // en
-  "business.item.openLink": "Open link", // en
-  "business.item.noPrice": "Ask for price", // en
-  "business.item.photo": "Photo {n} of {count}", // en
-  "business.item.open": "Open {name}", // en
-  "business.labels": "Labels", // en
-  "business.labelsNone": "None", // en
-  "mediaDownload.title": "Media auto-download", // en
-  "mediaDownload.default": "Default", // en
-  "mediaDownload.always": "Always", // en
-  "mediaDownload.never": "Never", // en
-  "mediaDownload.defaultSub": "As your lists in Settings say for each network", // en
-  "mediaDownload.alwaysSub": "Photos, videos, audio and documents load by themselves on any network", // en
-  "mediaDownload.alwaysGroupSub": "Everything loads by itself on any network, from everyone here, contacts or not", // en
-  "mediaDownload.neverSub": "Everything waits until you tap it", // en
-  "mediaDownload.rowDefault": "Default: as Settings says", // en
-  "mediaDownload.rowAlways": "Always: loads by itself", // en
-  "mediaDownload.rowNever": "Never: waits for a tap", // en
-  "mediaDownload.note": "Your own media always shows. A file over 100 MB always waits for a tap.", // en
-  "mediaDownload.waitingNote": "Until you accept this chat, media from people who aren’t your contacts waits for a tap, whatever you pick here.", // en
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "business.theirTime": "เวลาทั้งหมดเป็นเวลาของ {city}",
+  "business.address": "ที่อยู่",
+  "business.website": "เว็บไซต์",
+  "business.email": "อีเมล",
+  "business.catalogue": "แคตตาล็อก",
+  "business.catalogueCount_one": "{count} รายการ",
+  "business.catalogueCount_other": "{count} รายการ",
+  "business.catalogueEmpty": "ยังไม่มีอะไรในแคตตาล็อก",
+  "business.catalogueFailed": "โหลดแคตตาล็อกไม่สำเร็จ",
+  "business.publicNote": "โปรไฟล์ธุรกิจเป็นสาธารณะ แชทของคุณกับธุรกิจเข้ารหัสแบบ end-to-end เหมือนทุกแชทบน Parley",
+  "business.item.ask": "สอบถามเกี่ยวกับสินค้านี้",
+  "business.item.openLink": "เปิดลิงก์",
+  "business.item.noPrice": "สอบถามราคา",
+  "business.item.photo": "รูปภาพที่ {n} จาก {count}",
+  "business.item.open": "เปิด {name}",
+  "business.labels": "ป้ายกำกับ",
+  "business.labelsNone": "ไม่มี",
 };

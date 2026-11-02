@@ -19,6 +19,7 @@ export const ps: Translation<typeof en> = {
   "playVideo": "ویډیو پیل کړئ",
   "videoLength": "ویډیو · {length}",
   "tapToLoad": "د بارولو لپاره ټک وکړئ",
+  "notContact": "ستاسو له اړیکو څخه نه دی",
   "loadPhoto": "عکس بار کړئ",
   "loadPhotos_one": "{count} عکس بار کړئ",
   "loadPhotos_other": "{count} عکسونه بار کړئ",
@@ -328,8 +329,7 @@ export const ps: Translation<typeof en> = {
   "scan.filter.color": "رنګین",
   "scan.filter.gray": "خړ",
   "scan.send": "ولېږئ",
+  "scan.reading": "متن لوستل کېږي…",
+  "scan.skipReading": "د متن لوستل پرېږدئ",
   "viewer.playMotion": "حرکت پیل کړئ",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

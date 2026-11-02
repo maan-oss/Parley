@@ -85,6 +85,13 @@ export const pt: Translation<typeof en> = {
   "favorites.rowTitle": "Favorito",
   "favorites.rowHint": "Aparece em Favoritos",
   "folders.new": "Nova pasta",
+  "folders.auto": "Adicionar automaticamente",
+  "folders.leaveOut": "Excluir",
+  "folders.rule.groups": "Todos os grupos",
+  "folders.rule.direct": "Todas as conversas individuais",
+  "folders.rule.unread": "Todas as conversas não lidas",
+  "folders.rule.excludeMuted": "Conversas silenciadas",
+  "folders.rule.excludeRead": "Conversas que você leu",
   "folders.edit": "Editar pasta",
   "folders.name": "Nome da pasta",
   "folders.chats": "Conversas nesta pasta",
@@ -133,11 +140,11 @@ export const pt: Translation<typeof en> = {
   "desktop.title": "Parley para computador",
   "desktop.hint": "Escolha uma conversa para começar. Use {keys} para pesquisar em todas as conversas e mensagens.",
   "desktop.signedIn": "Conectado como {name}",
-  "keys.ctrl": "Ctrl",
-  "keys.alt": "Alt",
-  "keys.shift": "Shift",
-  "keys.enter": "Enter",
-  "keys.esc": "Esc",
+  "keys.ctrl": "Ctrl", // en
+  "keys.alt": "Alt", // en
+  "keys.shift": "Shift", // en
+  "keys.enter": "Enter", // en
+  "keys.esc": "Esc", // en
   "keys.space": "Espaço",
   "new.search": "Nome, usuário ou telefone",
   "new.broadcastHint": "Envie uma mensagem para várias pessoas",
@@ -169,7 +176,7 @@ export const pt: Translation<typeof en> = {
   "nav.calls": "Ligações",
   "nav.settings": "Configurações",
   "nav.updatesNew": "{label}, há atualizações novas",
-  "nav.badgeMax": "{count}+",
+  "nav.badgeMax": "{count}+", // en
   "nav.profile": "Seu perfil",
   "nav.search": "Pesquisar (Ctrl K)",
   "nav.themeLight": "Tema: claro",
@@ -188,7 +195,7 @@ export const pt: Translation<typeof en> = {
   "palette.fromYou": "Você: {text}",
   "palette.contact": "Contato",
   "palette.group": "Grupo",
-  "palette.messageIn": "{chat} · {sender}",
+  "palette.messageIn": "{chat} · {sender}", // en
   "palette.noMatch": "Nada corresponde a “{query}”.",
   "palette.move": "mover",
   "palette.open": "abrir",
@@ -196,7 +203,7 @@ export const pt: Translation<typeof en> = {
   "alert.locked": "Nova mensagem numa conversa trancada",
   "alert.newMessage": "Nova mensagem",
   "alert.mentioned": "{name} mencionou você em {chat}",
-  "alert.fromSender": "{name}: {text}",
+  "alert.fromSender": "{name}: {text}", // en
   "refreshed": "Tudo atualizado",
   "search.archived": "Pesquisar conversas arquivadas",
   "search.messages": "Mensagens",
@@ -231,7 +238,7 @@ export const pt: Translation<typeof en> = {
   "feedback.cat.looks": "Aparência errada",
   "feedback.cat.slow": "Lento ou travado",
   "feedback.cat.other": "Outra coisa",
-  "nav.feedback": "Feedback",
+  "nav.feedback": "Feedback", // en
   "nav.themeCurrent": "Atual",
   "menu.archive": "Conversas arquivadas",
   "menu.allReadDone": "Todas as conversas foram marcadas como lidas",
@@ -276,12 +283,12 @@ export const pt: Translation<typeof en> = {
   "reminder.setAt": "Me lembrar {when}",
   "reminder.setFor": "Lembrete para {when}",
   "reminder.tomorrowAt": "Amanhã, {time}",
-  "reminder.dayAt": "{day}, {time}",
+  "reminder.dayAt": "{day}, {time}", // en
   "reminder.remove": "Remover lembrete",
   "reminder.removed": "Lembrete removido",
   "reminder.badTime": "Escolha um horário entre daqui a um minuto e daqui a um ano.",
   "reminder.note": "Só você vê este lembrete. O conteúdo fica criptografado nos seus dispositivos: o servidor do Parley guarda só quando lembrar você.",
-  "reminder.body": "{name}: {text}",
+  "reminder.body": "{name}: {text}", // en
   "reminder.bodyIn": "{name} em {chat}: {text}",
   "reminder.from": "Uma mensagem de {name}",
   "reminder.fromIn": "Uma mensagem de {name} em {chat}",
@@ -327,18 +334,11 @@ export const pt: Translation<typeof en> = {
   "select.unfavourited_one": "{count} conversa removida dos favoritos",
   "select.unfavourited_other": "{count} conversas removidas dos favoritos",
   "alert.reacted": "Reagiu à sua mensagem",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
-  "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.on": "Etiquetas: {names}",
+  "labels.menu": "Etiquetar conversa",
+  "labels.sheetTitle": "Etiquetar conversa",
+  "labels.sheetHint": "Marque as etiquetas que esta conversa deve ter.",
+  "labels.none": "Você ainda não tem etiquetas. Crie uma e depois coloque-a nesta conversa.",
+  "labels.new": "Nova etiqueta",
+  "labels.saved": "Etiquetas salvas",
 };

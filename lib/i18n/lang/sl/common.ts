@@ -69,7 +69,7 @@ export const sl: Translation<typeof en> = {
   "languageName.ga": "Irščina",
   "languageName.it": "Italijanščina",
   "languageName.ja": "Japonščina",
-  "languageName.kn": "Kannada", // en
+  "languageName.kn": "Kanareščina",
   "languageName.kk": "Kazaščina",
   "languageName.rw": "Kinjaruandščina",
   "languageName.ko": "Korejščina",
@@ -96,7 +96,7 @@ export const sl: Translation<typeof en> = {
   "languageName.sw": "Svahili",
   "languageName.sv": "Švedščina",
   "languageName.ta": "Tamilščina",
-  "languageName.te": "Telugu", // en
+  "languageName.te": "Telugujščina",
   "languageName.th": "Tajščina",
   "languageName.tr": "Turščina",
   "languageName.uk": "Ukrajinščina",

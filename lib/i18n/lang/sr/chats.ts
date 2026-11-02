@@ -88,13 +88,13 @@ export const sr: Translation<typeof en> = {
   "favorites.rowTitle": "Omiljeni",
   "favorites.rowHint": "Prikazuje se u Omiljenima",
   "folders.new": "Nova fascikla",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
+  "folders.auto": "Dodaj automatski",
+  "folders.leaveOut": "Izostavi",
+  "folders.rule.groups": "Sve grupe",
+  "folders.rule.direct": "Sva lična ćaskanja",
+  "folders.rule.unread": "Sva nepročitana ćaskanja",
+  "folders.rule.excludeMuted": "Utišana ćaskanja",
+  "folders.rule.excludeRead": "Pročitana ćaskanja",
   "folders.edit": "Izmenite fasciklu",
   "folders.name": "Naziv fascikle",
   "folders.chats": "Ćaskanja u ovoj fascikli",
@@ -347,11 +347,11 @@ export const sr: Translation<typeof en> = {
   "select.unfavourited_other": "Uklonjeno iz omiljenih: {count}",
   "select.unfavourited_few": "Uklonjeno iz omiljenih: {count}",
   "alert.reacted": "Reakcija na vašu poruku",
-  "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.on": "Etikete: {names}",
+  "labels.menu": "Dodaj etiketu",
+  "labels.sheetTitle": "Etikete ćaskanja",
+  "labels.sheetHint": "Označite etikete koje ovo ćaskanje treba da ima.",
+  "labels.none": "Još nemate nijednu etiketu. Napravite je, pa je dodajte ovom ćaskanju.",
+  "labels.new": "Nova etiketa",
+  "labels.saved": "Etikete su sačuvane",
 };

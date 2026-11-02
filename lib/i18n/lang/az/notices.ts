@@ -51,52 +51,52 @@ export const az: Translation<typeof en> = {
   "rule.tagsAdmins": "{who} bu qrupun parametrlərini dəyişdi: üzv etiketlərini yalnız adminlər təyin edə bilsin",
   "rule.tagsAdminsYou": "Siz bu qrupun parametrlərini dəyişdiniz: üzv etiketlərini yalnız adminlər təyin edə bilsin",
   "rule.tagsAll": "{who} bu qrupun parametrlərini dəyişdi: hər üzv öz etiketini təyin edə bilsin",
-  "rule.viralAdmins": "{who} changed this group's settings to allow only admins to share messages forwarded many times", // en
-  "rule.viralAdminsYou": "You changed this group's settings to allow only admins to share messages forwarded many times", // en
-  "rule.viralAll": "{who} changed this group's settings to allow all members to share messages forwarded many times", // en
-  "rule.viralAllYou": "You changed this group's settings to allow all members to share messages forwarded many times", // en
+  "rule.viralAdmins": "{who} qrup parametrlərini dəyişdi: dəfələrlə yönləndirilmiş mesajları yalnız adminlər paylaşa bilər",
+  "rule.viralAdminsYou": "Qrup parametrlərini dəyişdiniz: dəfələrlə yönləndirilmiş mesajları yalnız adminlər paylaşa bilər",
+  "rule.viralAll": "{who} qrup parametrlərini dəyişdi: bütün üzvlər dəfələrlə yönləndirilmiş mesajları paylaşa bilər",
+  "rule.viralAllYou": "Qrup parametrlərini dəyişdiniz: bütün üzvlər dəfələrlə yönləndirilmiş mesajları paylaşa bilər",
   "rule.tagsAllYou": "Siz bu qrupun parametrlərini dəyişdiniz: hər üzv öz etiketini təyin edə bilsin",
   "historyShared": "{who} son mesajları {names} ilə paylaşdı",
   "historySharedYou": "Siz son mesajları {names} ilə paylaşdınız",
   "historySharedWithYou": "{who} son mesajları sizinlə paylaşdı",
-  "family.started": "You now supervise {teen}’s account. Alerts about it come here. You can’t see their messages.", // en
-  "family.startedTeen": "{parent} now supervises your account. They can’t read your messages or see who you talk to. Settings → Family shows exactly what they can see.", // en
-  "family.changed": "You changed {teen}’s family settings", // en
-  "family.changedTeen": "{parent} changed your family settings. Settings → Family shows them.", // en
-  "family.inGroup_one": "{teen} is now in a group of {count} person", // en
-  "family.inGroup_other": "{teen} is now in a group of {count} people", // en
-  "family.inGroupTeen_one": "{parent} was told you’re now in a group of {count} person", // en
-  "family.inGroupTeen_other": "{parent} was told you’re now in a group of {count} people", // en
-  "family.leftGroup_one": "{teen} left a group of {count} person", // en
-  "family.leftGroup_other": "{teen} left a group of {count} people", // en
-  "family.leftGroupTeen_one": "{parent} was told you left a group of {count} person", // en
-  "family.leftGroupTeen_other": "{parent} was told you left a group of {count} people", // en
-  "family.removedGroup_one": "{teen} was removed from a group of {count} person", // en
-  "family.removedGroup_other": "{teen} was removed from a group of {count} people", // en
-  "family.removedGroupTeen_one": "{parent} was told you were removed from a group of {count} person", // en
-  "family.removedGroupTeen_other": "{parent} was told you were removed from a group of {count} people", // en
-  "family.groupSize": "A group {teen} is in has reached {size} people", // en
-  "family.groupSizeTeen": "{parent} was told a group you’re in has reached {size} people", // en
-  "family.request": "{teen} got a message request", // en
-  "family.requestTeen": "{parent} was told you got a message request", // en
-  "family.askMessage": "Someone new wants to message {teen}. Open Settings → Family to say yes or no.", // en
-  "family.askMessageTeen": "Someone new wants to message you. {parent} was asked to say yes or no first.", // en
-  "family.askGroup_one": "Someone wants to add {teen} to a group of {count} person. Open Settings → Family to say yes or no.", // en
-  "family.askGroup_other": "Someone wants to add {teen} to a group of {count} people. Open Settings → Family to say yes or no.", // en
-  "family.askGroupTeen_one": "Someone wants to add you to a group of {count} person. {parent} was asked to say yes or no first.", // en
-  "family.askGroupTeen_other": "Someone wants to add you to a group of {count} people. {parent} was asked to say yes or no first.", // en
-  "family.allowedMessage": "You said yes to a message request for {teen}. It’s theirs to accept or not.", // en
-  "family.allowedMessageTeen": "{parent} said yes to a message request. It’s in your message requests, for you to accept or not.", // en
-  "family.declinedMessage": "You said no to a message request for {teen}", // en
-  "family.declinedMessageTeen": "{parent} said no to a message request for you", // en
-  "family.allowedGroup": "You said yes to adding {teen} to a group", // en
-  "family.allowedGroupTeen": "{parent} said yes to adding you to a group", // en
-  "family.declinedGroup": "You said no to adding {teen} to a group", // en
-  "family.declinedGroupTeen": "{parent} said no to adding you to a group", // en
-  "family.endAsked": "{teen} asked to end supervision. It ends in 7 days, or now if you agree in Settings → Family.", // en
-  "family.endAskedTeen": "You asked to end supervision, and {parent} was told. It ends in 7 days, or sooner if they agree.", // en
-  "family.endKept": "{teen} chose to keep supervision", // en
-  "family.endKeptTeen": "You chose to keep supervision, and {parent} was told", // en
-  "family.ended": "Supervision of {teen}’s account has ended. Their settings are theirs to change again.", // en
-  "family.endedTeen": "Supervision by {parent} has ended. Your settings are yours to change again.", // en
+  "family.started": "Artıq {teen} adlı şəxsin hesabına nəzarət edirsiniz. Onunla bağlı xəbərdarlıqlar bura gəlir. Mesajlarını görə bilməzsiniz.",
+  "family.startedTeen": "{parent} artıq hesabınıza nəzarət edir. O, mesajlarınızı oxuya və kiminlə danışdığınızı görə bilməz. Parametrlər → Ailə bölməsi onun nələri görə biləcəyini dəqiq göstərir.",
+  "family.changed": "{teen} adlı şəxsin ailə parametrlərini dəyişdiniz",
+  "family.changedTeen": "{parent} ailə parametrlərinizi dəyişdi. Parametrlər → Ailə bölməsində görə bilərsiniz.",
+  "family.inGroup_one": "{teen} artıq {count} nəfərlik qrupdadır",
+  "family.inGroup_other": "{teen} artıq {count} nəfərlik qrupdadır",
+  "family.inGroupTeen_one": "{parent} adlı şəxsə artıq {count} nəfərlik qrupda olduğunuz bildirildi",
+  "family.inGroupTeen_other": "{parent} adlı şəxsə artıq {count} nəfərlik qrupda olduğunuz bildirildi",
+  "family.leftGroup_one": "{teen} {count} nəfərlik qrupdan çıxdı",
+  "family.leftGroup_other": "{teen} {count} nəfərlik qrupdan çıxdı",
+  "family.leftGroupTeen_one": "{parent} adlı şəxsə {count} nəfərlik qrupdan çıxdığınız bildirildi",
+  "family.leftGroupTeen_other": "{parent} adlı şəxsə {count} nəfərlik qrupdan çıxdığınız bildirildi",
+  "family.removedGroup_one": "{teen} {count} nəfərlik qrupdan çıxarıldı",
+  "family.removedGroup_other": "{teen} {count} nəfərlik qrupdan çıxarıldı",
+  "family.removedGroupTeen_one": "{parent} adlı şəxsə {count} nəfərlik qrupdan çıxarıldığınız bildirildi",
+  "family.removedGroupTeen_other": "{parent} adlı şəxsə {count} nəfərlik qrupdan çıxarıldığınız bildirildi",
+  "family.groupSize": "{teen} adlı şəxsin üzv olduğu qrup {size} nəfərə çatdı",
+  "family.groupSizeTeen": "{parent} adlı şəxsə üzv olduğunuz qrupun {size} nəfərə çatdığı bildirildi",
+  "family.request": "{teen} adlı şəxsə mesaj sorğusu gəldi",
+  "family.requestTeen": "{parent} adlı şəxsə sizə mesaj sorğusu gəldiyi bildirildi",
+  "family.askMessage": "Yeni biri {teen} adlı şəxsə mesaj yazmaq istəyir. Bəli və ya xeyr demək üçün Parametrlər → Ailə bölməsini açın.",
+  "family.askMessageTeen": "Yeni biri sizə mesaj yazmaq istəyir. Əvvəlcə {parent} adlı şəxsdən bəli və ya xeyr deməsi xahiş olundu.",
+  "family.askGroup_one": "Kimsə {teen} adlı şəxsi {count} nəfərlik qrupa əlavə etmək istəyir. Bəli və ya xeyr demək üçün Parametrlər → Ailə bölməsini açın.",
+  "family.askGroup_other": "Kimsə {teen} adlı şəxsi {count} nəfərlik qrupa əlavə etmək istəyir. Bəli və ya xeyr demək üçün Parametrlər → Ailə bölməsini açın.",
+  "family.askGroupTeen_one": "Kimsə sizi {count} nəfərlik qrupa əlavə etmək istəyir. Əvvəlcə {parent} adlı şəxsdən bəli və ya xeyr deməsi xahiş olundu.",
+  "family.askGroupTeen_other": "Kimsə sizi {count} nəfərlik qrupa əlavə etmək istəyir. Əvvəlcə {parent} adlı şəxsdən bəli və ya xeyr deməsi xahiş olundu.",
+  "family.allowedMessage": "{teen} adlı şəxs üçün mesaj sorğusuna bəli dediniz. Qəbul edib-etməmək ona aiddir.",
+  "family.allowedMessageTeen": "{parent} mesaj sorğusuna bəli dedi. Sorğu mesaj sorğularınızdadır, qəbul edib-etməmək sizə aiddir.",
+  "family.declinedMessage": "{teen} adlı şəxs üçün mesaj sorğusuna xeyr dediniz",
+  "family.declinedMessageTeen": "{parent} sizin üçün mesaj sorğusuna xeyr dedi",
+  "family.allowedGroup": "{teen} adlı şəxsin qrupa əlavə edilməsinə bəli dediniz",
+  "family.allowedGroupTeen": "{parent} sizin qrupa əlavə edilməyinizə bəli dedi",
+  "family.declinedGroup": "{teen} adlı şəxsin qrupa əlavə edilməsinə xeyr dediniz",
+  "family.declinedGroupTeen": "{parent} sizin qrupa əlavə edilməyinizə xeyr dedi",
+  "family.endAsked": "{teen} nəzarətin bitməsini istədi. Nəzarət 7 gündən sonra bitir, Parametrlər → Ailə bölməsində razılaşsanız dərhal bitir.",
+  "family.endAskedTeen": "Nəzarətin bitməsini istədiniz və {parent} adlı şəxsə bildirildi. Nəzarət 7 gündən sonra bitir, o razılaşsa daha tez bitir.",
+  "family.endKept": "{teen} nəzarəti saxlamağı seçdi",
+  "family.endKeptTeen": "Nəzarəti saxlamağı seçdiniz və {parent} adlı şəxsə bildirildi",
+  "family.ended": "{teen} adlı şəxsin hesabına nəzarət başa çatdı. Parametrlərini yenidən o dəyişə bilər.",
+  "family.endedTeen": "{parent} tərəfindən nəzarət başa çatdı. Parametrlərinizi yenidən siz dəyişə bilərsiniz.",
 };

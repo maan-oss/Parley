@@ -49,6 +49,8 @@ export const sv: Translation<typeof en> = {
   "meet.translateOff": "Översättning är inte inställd på den här Parley-servern.",
   "meet.translateLimit": "För många översättningar på en gång. Vänta en minut och försök igen.",
   "meet.translateTooLong": "Meddelandet är för långt för att översättas.",
+  "meet.translateUnknown": "Parley kunde inte avgöra vilket språk det här meddelandet är på.",
+  "meet.translateNotHere": "Den här enheten kan ännu inte översätta språket i det här meddelandet.",
   "network": "Något gick fel. Kontrollera anslutningen och försök igen.",
   "auth.nameMissing": "Lägg till ert namn.",
   "auth.handleInvalid": "Användarnamn använder 3–24 bokstäver, siffror, punkter eller understreck.",
@@ -64,6 +66,18 @@ export const sv: Translation<typeof en> = {
   "auth.recoveryMismatch": "Den återställningskoden hör inte till det här användarnamnet.",
   "auth.botCheck": "Vi kunde inte bekräfta att ni är en människa. Slutför kontrollen och försök igen.",
   "settings.languageUnavailable": "Det språket är inte tillgängligt.",
+  "settings.setByParent": "Er förälder eller vårdnadshavare har ställt in det här under Familj, så det kan inte ändras här.",
+  "family.meetOff": "Träffa personer är avstängt för ert konto under Familj.",
+  "family.channelsOff": "Kanaler är avstängda för ert konto under Familj.",
+  "family.teenCantSupervise": "Ett konto under tillsyn kan inte ha tillsyn över ett annat.",
+  "family.codeWrong": "Koden stämmer inte, eller så har den gått ut. Be om en ny.",
+  "family.ownCode": "Det där är er egen kod. Ange den på tonåringens telefon.",
+  "family.alreadySupervised": "Ert konto ingår redan i en familj.",
+  "family.parentCantJoin": "Ni har tillsyn över ett konto, så ert eget kan inte också stå under tillsyn.",
+  "family.tooManyTries": "För många försök. Vänta 15 minuter och försök sedan igen.",
+  "family.gone": "Den här familjelänken har ändrats. Öppna Familj igen för att se hur det ser ut nu.",
+  "family.rulesUnavailable": "De inställningarna kunde inte sparas. Försök igen.",
+  "family.askGone": "Den här begäran har redan besvarats, eller så finns gruppen eller personen som frågade inte längre.",
   "chats.shortcutsFull": "Genvägarna är fulla. Ta bort en först (högst {max}).",
   "pin.digits": "Använd 4 till 6 siffror.",
   "pin.mismatch": "PIN-koderna stämmer inte överens. Välj er PIN-kod igen.",
@@ -168,6 +182,9 @@ export const sv: Translation<typeof en> = {
   "schedule.badTime": "Välj en tid minst en minut framåt och inom ett år.",
   "schedule.tooMany": "Ni har för många schemalagda meddelanden. Skicka eller avbryt några först.",
   "schedule.gone": "Det schemalagda meddelandet har redan skickats eller avbrutits.",
+  "schedule.statusBadTime": "Välj en tid som ligger minst en minut fram i tiden och inom 30 dagar.",
+  "schedule.statusTooMany": "Ni har för många schemalagda uppdateringar. Dela eller avbryt några först.",
+  "schedule.statusGone": "Den schemalagda uppdateringen har redan delats eller avbrutits.",
   "chats.notMember": "Ni är inte med i den här chatten.",
   "chats.blocked": "Ni kan inte skicka meddelanden till den här kontakten.",
   "chats.notInList": "Den chatten finns inte i er lista.",
@@ -373,64 +390,47 @@ export const sv: Translation<typeof en> = {
   "channels.postNotFound": "Inlägget finns inte längre.",
   "e2e.directDevices": "Den här personen har en ny enhet, så meddelandet skickades inte. Försök skicka det igen.",
   "channels.editWindowClosed": "Ett inlägg kan redigeras i 30 dagar efter att det publicerats.",
-  "channels.cannotPost": "Only the owner and admins can post in this channel.", // en
-  "channels.ownerOnly": "Only the channel’s owner can do that.", // en
-  "channels.adminOnly": "Only the channel’s owner and admins can do that.", // en
-  "channels.notYourPost": "Admins can only change or delete their own posts.", // en
-  "channels.adminNotFollower": "Only people who follow the channel can be made admins.", // en
-  "channels.adminsFull": "A channel can have at most {max} admins.", // en
-  "channels.pollInvalid": "That poll couldn’t be read. Make it again.", // en
-  "channels.pollQuestionRequired": "Ask a question for the poll.", // en
-  "channels.pollQuestionTooLong": "A poll question can be at most {max} characters.", // en
-  "channels.pollOptionTooLong": "A poll option can be at most {max} characters.", // en
-  "channels.pollOptions": "A poll needs {min} to {max} different options.", // en
-  "channels.notPoll": "That post doesn’t have a poll.", // en
-  "channels.pollClosed": "Voting on this poll has closed.", // en
-  "channels.voteInvalid": "Pick one of the poll’s options.", // en
-  "channels.commentsOff": "Comments are turned off in this channel.", // en
-  "channels.commentRequired": "Write a comment first.", // en
-  "channels.commentTooLong": "A comment can be at most {max} characters.", // en
-  "channels.commentNotFound": "That comment isn’t here any more.", // en
-  "channels.notYourComment": "You can only delete your own comments.", // en
-  "channels.reportOwn": "You can’t report your own comment.", // en
-  "channels.scheduleBadTime": "Pick a time at least a minute from now, and within a year.", // en
-  "channels.scheduleTooMany": "This channel already has {max} scheduled posts. Post or cancel some first.", // en
-  "channels.scheduleGone": "That post has already gone out or been cancelled.", // en
-  "channels.authorCannotPost": "It wasn’t posted: whoever scheduled it is no longer an admin of this channel.", // en
-  "channels.scheduleFailed": "It couldn’t be posted. Change its time or post it now to try again.", // en
-  "settings.setByParent": "Your parent or carer set this in Family, so it can’t be changed here.", // en
-  "family.meetOff": "Meet people is turned off for your account in Family.", // en
-  "family.channelsOff": "Channels are turned off for your account in Family.", // en
-  "family.teenCantSupervise": "A supervised account can’t supervise another one.", // en
-  "family.codeWrong": "That code isn’t right, or it has run out. Ask for a new one.", // en
-  "family.ownCode": "That’s your own code. Enter it on your teen’s phone.", // en
-  "family.alreadySupervised": "Your account is already in a family.", // en
-  "family.parentCantJoin": "You supervise an account, so yours can’t be supervised as well.", // en
-  "family.tooManyTries": "Too many tries. Wait 15 minutes, then try again.", // en
-  "family.gone": "This family link has changed. Open Family again to see where it stands.", // en
-  "family.rulesUnavailable": "Those settings couldn’t be saved. Try again.", // en
-  "family.askGone": "This request was already answered, or the group or the person who asked is gone.", // en
-  "meet.translateUnknown": "Parley couldn’t tell which language this message is in.", // en
-  "meet.translateNotHere": "This device can’t translate this message’s language yet.", // en
-  "business.off": "Turn on Business tools first, in Settings.", // en
-  "business.categoryUnavailable": "Pick one of the categories in the list.", // en
-  "business.textTooLong": "That’s longer than this field allows ({max} characters).", // en
-  "business.websiteInvalid": "That web address doesn’t look right. Write it like shop.example.com.", // en
-  "business.emailInvalid": "That email address doesn’t look right.", // en
-  "business.hoursInvalid": "Those opening hours couldn’t be saved. Check each day’s times.", // en
-  "business.itemName": "Give the item a name.", // en
-  "business.itemsFull": "A catalogue can hold {max} items. Remove one to add another.", // en
-  "business.priceInvalid": "Write the price as a number, like 250 or 99.50.", // en
-  "business.currencyUnavailable": "Pick one of the currencies in the list.", // en
-  "business.photosTooMany": "An item can have up to {max} photos.", // en
-  "business.photoMissing": "A photo didn’t finish uploading. Add it again.", // en
-  "business.linkInvalid": "That link doesn’t look right. Write it like shop.example.com/item.", // en
-  "business.itemGone": "That item isn’t in the catalogue any more.", // en
-  "business.notBusiness": "This account doesn’t have a business profile.", // en
-  "business.labelsTooMany": "You can have up to {max} labels.", // en
-  "business.labelUnavailable": "That label couldn’t be saved. Check its name.", // en
-  "business.quickRepliesInvalid": "Those quick replies couldn’t be saved. Each needs a shortcut of its own and some words.", // en
-  "schedule.statusBadTime": "Pick a time at least a minute from now, and within 30 days.", // en
-  "schedule.statusTooMany": "You have too many scheduled updates. Share or cancel some first.", // en
-  "schedule.statusGone": "That scheduled update has already been shared or cancelled.", // en
+  "channels.cannotPost": "Bara ägaren och adminerna kan publicera i den här kanalen.",
+  "channels.ownerOnly": "Bara kanalens ägare kan göra det.",
+  "channels.adminOnly": "Bara kanalens ägare och admins kan göra det.",
+  "channels.notYourPost": "Admins kan bara ändra eller ta bort sina egna inlägg.",
+  "channels.adminNotFollower": "Bara personer som följer kanalen kan bli admins.",
+  "channels.adminsFull": "En kanal kan ha högst {max} admins.",
+  "channels.pollInvalid": "Den omröstningen kunde inte läsas. Skapa den igen.",
+  "channels.pollQuestionRequired": "Ställ en fråga för omröstningen.",
+  "channels.pollQuestionTooLong": "En fråga i en omröstning får vara högst {max} tecken lång.",
+  "channels.pollOptionTooLong": "Ett alternativ i en omröstning får vara högst {max} tecken långt.",
+  "channels.pollOptions": "En omröstning behöver {min} till {max} olika alternativ.",
+  "channels.notPoll": "Det inlägget har ingen omröstning.",
+  "channels.pollClosed": "Omröstningen är stängd.",
+  "channels.voteInvalid": "Välj ett av omröstningens alternativ.",
+  "channels.commentsOff": "Kommentarer är avstängda i den här kanalen.",
+  "channels.commentRequired": "Skriv en kommentar först.",
+  "channels.commentTooLong": "En kommentar får vara högst {max} tecken lång.",
+  "channels.commentNotFound": "Den kommentaren finns inte längre.",
+  "channels.notYourComment": "Ni kan bara ta bort era egna kommentarer.",
+  "channels.reportOwn": "Ni kan inte rapportera er egen kommentar.",
+  "channels.scheduleBadTime": "Välj en tid som ligger minst en minut fram i tiden och inom ett år.",
+  "channels.scheduleTooMany": "Den här kanalen har redan {max} schemalagda inlägg. Publicera eller avbryt några först.",
+  "channels.scheduleGone": "Det inlägget har redan publicerats eller avbrutits.",
+  "channels.authorCannotPost": "Det publicerades inte: den som schemalade det är inte längre admin för den här kanalen.",
+  "channels.scheduleFailed": "Det gick inte att publicera. Ändra tiden eller publicera det nu för att försöka igen.",
+  "business.off": "Slå först på företagsverktygen i Inställningar.",
+  "business.categoryUnavailable": "Välj en av kategorierna i listan.",
+  "business.textTooLong": "Det är längre än vad det här fältet tillåter ({max} tecken).",
+  "business.websiteInvalid": "Webbadressen ser inte rätt ut. Skriv den så här: shop.example.com.",
+  "business.emailInvalid": "E-postadressen ser inte rätt ut.",
+  "business.hoursInvalid": "Öppettiderna kunde inte sparas. Kontrollera tiderna för varje dag.",
+  "business.itemName": "Ge varan ett namn.",
+  "business.itemsFull": "En katalog kan rymma {max} varor. Ta bort en för att lägga till en ny.",
+  "business.priceInvalid": "Skriv priset som ett tal, till exempel 250 eller 99,50.",
+  "business.currencyUnavailable": "Välj en av valutorna i listan.",
+  "business.photosTooMany": "En vara kan ha upp till {max} foton.",
+  "business.photoMissing": "Ett foto laddades inte upp helt. Lägg till det igen.",
+  "business.linkInvalid": "Länken ser inte rätt ut. Skriv den så här: shop.example.com/item.",
+  "business.itemGone": "Den varan finns inte längre i katalogen.",
+  "business.notBusiness": "Det här kontot har ingen företagsprofil.",
+  "business.labelsTooMany": "Ni kan ha upp till {max} etiketter.",
+  "business.labelUnavailable": "Etiketten kunde inte sparas. Kontrollera namnet.",
+  "business.quickRepliesInvalid": "Snabbsvaren kunde inte sparas. Varje snabbsvar behöver en egen genväg och lite text.",
 };

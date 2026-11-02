@@ -29,7 +29,7 @@ export const fr: Translation<typeof en> = {
   "community.new": "Nouvelle communauté",
   "community.name": "Nom de la communauté",
   "community.about": "De quoi s’agit-il ? (facultatif)",
-  "community.description": "Description",
+  "community.description": "Description", // en
   "community.note": "Vous en devenez l’admin. Seuls les admins peuvent publier dans sa chaîne d’annonces.",
   "community.create": "Créer la communauté",
   "community.ready": "{name} est prête",
@@ -67,6 +67,8 @@ export const fr: Translation<typeof en> = {
   "admin.onlyAdmins": "Admins seulement",
   "admin.note": "Les admins peuvent toujours faire tout cela. Les changements s’affichent dans le groupe pour tout le monde.",
   "admin.tags": "Définir les étiquettes des membres",
+  "admin.viral": "Partager les messages transférés plusieurs fois",
+  "admin.viralText": "Les messages en chaîne et les rumeurs arrivent souvent avec la mention « Transféré plusieurs fois ». Avec « Admins seulement », les autres membres ne peuvent pas les transférer dans ce groupe.",
   "admin.tagsText": "Tout le monde : chaque membre définit sa propre étiquette, et les admins peuvent définir celle de n’importe qui. Admins seulement : seuls les admins définissent les étiquettes.",
   "tags.yours": "Votre étiquette de membre",
   "tags.addHint": "Un court libellé à côté de votre nom, par exemple « Trésorier »",
@@ -86,8 +88,9 @@ export const fr: Translation<typeof en> = {
   "share.day": "Dernières 24 heures",
   "share.week": "7 derniers jours",
   "share.hundred": "100 derniers messages",
-  "share.messages_one": "{count} message",
-  "share.messages_other": "{count} messages",
+  "share.messages_one": "{count} message", // en
+  "share.messages_other": "{count} messages", // en
+  "share.messages_many": "{count} messages",
   "share.countNone": "Aucun",
   "share.note": "Ils sont partagés depuis cet appareil et chiffrés uniquement pour les appareils de {name} : le serveur de Parley ne peut pas les lire. Le groupe voit que vous avez partagé des messages récents.",
   "share.add": "Ajouter",
@@ -116,10 +119,10 @@ export const fr: Translation<typeof en> = {
   "refused.sent": "Lien d’invitation envoyé",
   "refused.sentTo_one": "Lien d’invitation envoyé à {count} personne",
   "refused.sentTo_other": "Lien d’invitation envoyé à {count} personnes",
-  "refused.ok": "OK",
+  "refused.ok": "OK", // en
   "broadcast.recipients_one": "{count} destinataire",
   "broadcast.recipients_other": "{count} destinataires",
-  "broadcast.separator": ", ",
+  "broadcast.separator": ", ", // en
   "broadcast.namesMore": "{names} et {count} autres",
   "broadcast.chosen": "Sélectionnés",
   "broadcast.remove": "Retirer {name}",
@@ -154,9 +157,9 @@ export const fr: Translation<typeof en> = {
   "broadcast.readBy": "Lu par",
   "broadcast.deliveredTo": "Distribué à",
   "broadcast.notDelivered": "Pas encore distribué",
-  "broadcast.groupCount": "{title} · {count}",
+  "broadcast.groupCount": "{title} · {count}", // en
   "broadcast.sendingToList": "Envoi à {recipients}…",
-  "broadcast.at": "{day} · {time}",
+  "broadcast.at": "{day} · {time}", // en
   "broadcast.backToList": "Retour à la liste",
   "broadcast.subtitle": "Liste de diffusion · {recipients}",
   "broadcast.created": "Créée {when}",
@@ -184,6 +187,4 @@ export const fr: Translation<typeof en> = {
   "safety.stay": "Rester",
   "safety.quiet": "Ses messages restent masqués et il ne fait aucun bruit tant que vous ne décidez pas autrement.",
   "safety.left": "Vous avez quitté le groupe",
-  "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
 };

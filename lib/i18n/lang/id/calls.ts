@@ -6,7 +6,7 @@ export const id: Translation<typeof en> = {
   "voiceCall": "Panggilan suara",
   "videoCall": "Panggilan video",
   "voice": "Suara",
-  "video": "Video",
+  "video": "Video", // en
   "callType": "Jenis panggilan",
   "callName": "Panggil {name}",
   "backToCalls": "Kembali ke panggilan",
@@ -108,10 +108,10 @@ export const id: Translation<typeof en> = {
   "react.open": "Kirim reaksi",
   "devices.mic": "Mikrofon",
   "devices.camera": "Kamera",
-  "devices.speaker": "Speaker",
+  "devices.speaker": "Speaker", // en
   "devices.micN": "Mikrofon {n}",
   "devices.cameraN": "Kamera {n}",
-  "devices.speakerN": "Speaker {n}",
+  "devices.speakerN": "Speaker {n}", // en
   "devices.pickMic": "Pilih mikrofon dan speaker",
   "devices.pickCamera": "Pilih kamera",
   "devices.none": "Tidak ditemukan",
@@ -172,7 +172,7 @@ export const id: Translation<typeof en> = {
   "ongoing.join": "Gabung",
   "ongoing.joinName": "Gabung ke panggilan {name}",
   "footer.encrypted": "Panggilan pribadi Anda dienkripsi secara end-to-end",
-  "log.repeat": "({count})",
+  "log.repeat": "({count})", // en
   "lobby.askToJoin": "Minta bergabung",
   "lobby.needsApproval": "{name} akan mengizinkan Anda masuk setelah Anda minta bergabung.",
   "waitRoom.waiting": "Menunggu {name} mengizinkan Anda masuk",
@@ -224,7 +224,7 @@ export const id: Translation<typeof en> = {
   "effects.bg.bookshelf": "Rak buku",
   "effects.bg.plants": "Tanaman",
   "effects.bg.plainWall": "Dinding polos",
-  "effects.bg.studio": "Studio",
+  "effects.bg.studio": "Studio", // en
   "effects.bg.homeOffice": "Ruang kerja",
   "effects.bg.office": "Kantor",
   "effects.bg.library": "Perpustakaan",
@@ -329,7 +329,7 @@ export const id: Translation<typeof en> = {
   "link.detailInCall_other": "{count} orang dalam panggilan sekarang",
   "link.detailWorks": "berlaku sampai {time}",
   "link.detailWorksTomorrow": "berlaku sampai besok, {time}",
-  "link.entryMine": "{kind} · {detail}",
+  "link.entryMine": "{kind} · {detail}", // en
   "link.entryFrom": "{detail} · dari {name}",
   "link.labelMine": "Tautan panggilan, {detail}",
   "link.labelFrom": "Tautan panggilan dari {name}, {detail}",

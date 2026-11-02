@@ -17,8 +17,9 @@ export const vi: Translation<typeof en> = {
   "openPhotoOf": "Mở ảnh {index} trong {count}",
   "photoUnavailable": "Ảnh không khả dụng",
   "playVideo": "Phát video",
-  "videoLength": "Video · {length}",
+  "videoLength": "Video · {length}", // en
   "tapToLoad": "Nhấn để tải",
+  "notContact": "Không phải liên hệ của bạn",
   "loadPhoto": "Tải ảnh",
   "loadPhotos_one": "Tải {count} ảnh",
   "loadPhotos_other": "Tải {count} ảnh",
@@ -102,8 +103,8 @@ export const vi: Translation<typeof en> = {
   "viewer.closeOnceVideo": "Đóng video xem một lần",
   "viewer.oncePhoto": "Ảnh này chỉ có thể xem một lần",
   "viewer.onceVideo": "Video này chỉ có thể xem một lần",
-  "viewer.sentAt": "{day}, {time}",
-  "viewer.video": "Video",
+  "viewer.sentAt": "{day}, {time}", // en
+  "viewer.video": "Video", // en
   "viewer.saveVideo": "Lưu video",
   "viewer.fullscreen": "Toàn màn hình",
   "viewer.exitFullscreen": "Thoát toàn màn hình",
@@ -137,7 +138,7 @@ export const vi: Translation<typeof en> = {
   "sticker.name.hundred": "100 điểm",
   "sticker.name.eyes": "Đôi mắt",
   "sticker.name.hooray": "Hoan hô",
-  "sticker.name.ok": "OK",
+  "sticker.name.ok": "OK", // en
   "sticker.name.salute": "Chào nghiêm",
   "sticker.name.deal": "Chốt",
   "sticker.name.thumbsDown": "Ngón cái xuống",
@@ -166,7 +167,7 @@ export const vi: Translation<typeof en> = {
   "sticker.name.balloon": "Bóng bay",
   "sticker.name.gift": "Quà",
   "sticker.name.confetti": "Pháo giấy",
-  "sticker.name.pinata": "Piñata",
+  "sticker.name.pinata": "Piñata", // en
   "sticker.name.discoBall": "Quả cầu disco",
   "sticker.name.champagne": "Sâm panh",
   "sticker.name.cheers": "Cụng ly",
@@ -229,7 +230,7 @@ export const vi: Translation<typeof en> = {
   "sticker.name.unicorn": "Kỳ lân",
   "sticker.name.butterfly": "Bươm bướm",
   "sticker.name.sloth": "Con lười",
-  "sticker.name.pizza": "Pizza",
+  "sticker.name.pizza": "Pizza", // en
   "sticker.name.burger": "Hamburger",
   "sticker.name.doughnut": "Bánh donut",
   "sticker.name.iceCream": "Kem",
@@ -328,8 +329,7 @@ export const vi: Translation<typeof en> = {
   "scan.filter.color": "Màu",
   "scan.filter.gray": "Thang xám",
   "scan.send": "Gửi",
+  "scan.reading": "Đang đọc văn bản…",
+  "scan.skipReading": "Bỏ qua đọc văn bản",
   "viewer.playMotion": "Phát chuyển động",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

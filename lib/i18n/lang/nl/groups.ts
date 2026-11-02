@@ -67,8 +67,8 @@ export const nl: Translation<typeof en> = {
   "admin.onlyAdmins": "Alleen beheerders",
   "admin.note": "Beheerders kunnen dit altijd allemaal doen. Wijzigingen zijn voor iedereen in de groep zichtbaar.",
   "admin.tags": "Ledenlabels instellen",
-  "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
+  "admin.viral": "Vaak doorgestuurde berichten delen",
+  "admin.viralText": "Kettingberichten en geruchten komen vaak aan als “Vaak doorgestuurd”. Met Alleen beheerders kunnen andere leden ze niet in deze groep doorsturen.",
   "admin.tagsText": "Iedereen: elk lid stelt zijn eigen label in en beheerders kunnen die van iedereen instellen. Alleen beheerders: alleen beheerders stellen labels in.",
   "tags.yours": "Uw ledenlabel",
   "tags.addHint": "Een kort label naast uw naam hier, zoals “Penningmeester”",

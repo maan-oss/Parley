@@ -81,10 +81,17 @@ export const fr: Translation<typeof en> = {
   "favorites.move": "Déplacer {name}",
   "favorites.removeOne": "Retirer {name} des favoris",
   "favorites.group": "Groupe",
-  "favorites.person": "Contact",
+  "favorites.person": "Contact", // en
   "favorites.rowTitle": "Favori",
   "favorites.rowHint": "Apparaît sous Favoris dans Discussions",
   "folders.new": "Nouveau dossier",
+  "folders.auto": "Ajouter automatiquement",
+  "folders.leaveOut": "Exclure",
+  "folders.rule.groups": "Tous les groupes",
+  "folders.rule.direct": "Toutes les discussions individuelles",
+  "folders.rule.unread": "Toutes les discussions non lues",
+  "folders.rule.excludeMuted": "Discussions en sourdine",
+  "folders.rule.excludeRead": "Discussions que vous avez lues",
   "folders.edit": "Modifier le dossier",
   "folders.name": "Nom du dossier",
   "folders.chats": "Discussions dans ce dossier",
@@ -133,8 +140,8 @@ export const fr: Translation<typeof en> = {
   "desktop.title": "Parley pour ordinateur",
   "desktop.hint": "Choisissez une discussion pour commencer. Utilisez {keys} pour rechercher dans toutes les discussions et tous les messages.",
   "desktop.signedIn": "Connecté(e) en tant que {name}",
-  "keys.ctrl": "Ctrl",
-  "keys.alt": "Alt",
+  "keys.ctrl": "Ctrl", // en
+  "keys.alt": "Alt", // en
   "keys.shift": "Maj",
   "keys.enter": "Entrée",
   "keys.esc": "Échap",
@@ -169,7 +176,7 @@ export const fr: Translation<typeof en> = {
   "nav.calls": "Appels",
   "nav.settings": "Paramètres",
   "nav.updatesNew": "{label}, nouvelles actualités",
-  "nav.badgeMax": "{count}+",
+  "nav.badgeMax": "{count}+", // en
   "nav.profile": "Votre profil",
   "nav.search": "Rechercher (Ctrl K)",
   "nav.themeLight": "Thème : clair",
@@ -186,9 +193,9 @@ export const fr: Translation<typeof en> = {
   "palette.placeholder": "Rechercher dans les discussions et les messages",
   "palette.noMessages": "Aucun message pour l’instant",
   "palette.fromYou": "Vous : {text}",
-  "palette.contact": "Contact",
+  "palette.contact": "Contact", // en
   "palette.group": "Groupe",
-  "palette.messageIn": "{chat} · {sender}",
+  "palette.messageIn": "{chat} · {sender}", // en
   "palette.noMatch": "Aucun résultat pour « {query} ».",
   "palette.move": "se déplacer",
   "palette.open": "ouvrir",
@@ -199,7 +206,7 @@ export const fr: Translation<typeof en> = {
   "alert.fromSender": "{name} : {text}",
   "refreshed": "À jour",
   "search.archived": "Rechercher dans les discussions archivées",
-  "search.messages": "Messages",
+  "search.messages": "Messages", // en
   "search.groupsInCommon": "Groupes en commun",
   "search.withNames": "Avec {names}",
   "swipe.mute": "Sourdine",
@@ -224,7 +231,7 @@ export const fr: Translation<typeof en> = {
   "feedback.sending": "Envoi…",
   "feedback.thanksTitle": "Merci de nous l’avoir dit",
   "feedback.thanksText": "Votre signalement est arrivé à l’équipe Parley. Nous les lisons tous.",
-  "feedback.cat.messages": "Messages",
+  "feedback.cat.messages": "Messages", // en
   "feedback.cat.chats": "Liste des discussions",
   "feedback.cat.calls": "Appels",
   "feedback.cat.groups": "Groupes",
@@ -276,7 +283,7 @@ export const fr: Translation<typeof en> = {
   "reminder.setAt": "Me rappeler {when}",
   "reminder.setFor": "Rappel programmé pour {when}",
   "reminder.tomorrowAt": "Demain, {time}",
-  "reminder.dayAt": "{day}, {time}",
+  "reminder.dayAt": "{day}, {time}", // en
   "reminder.remove": "Supprimer le rappel",
   "reminder.removed": "Rappel supprimé",
   "reminder.badTime": "Choisissez une heure entre dans une minute et dans un an.",
@@ -327,18 +334,11 @@ export const fr: Translation<typeof en> = {
   "select.unfavourited_one": "{count} discussion retirée des favoris",
   "select.unfavourited_other": "{count} discussions retirées des favoris",
   "alert.reacted": "A réagi à votre message",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
-  "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.on": "Étiquettes : {names}",
+  "labels.menu": "Étiqueter la discussion",
+  "labels.sheetTitle": "Étiqueter la discussion",
+  "labels.sheetHint": "Cochez les étiquettes que cette discussion doit avoir.",
+  "labels.none": "Vous n’avez pas encore d’étiquettes. Créez-en une, puis ajoutez-la à cette discussion.",
+  "labels.new": "Nouvelle étiquette",
+  "labels.saved": "Étiquettes enregistrées",
 };

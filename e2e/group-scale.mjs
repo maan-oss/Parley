@@ -13,19 +13,26 @@ import path from "node:path";
 import { DB_URL, withDb } from "./support/db.mjs";
 
 const BASE = process.env.PARLEY_URL ?? "http://localhost:3100";
-const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "group-scale");
+const OUT =
+  process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "group-scale");
 fs.mkdirSync(OUT, { recursive: true });
-if (!DB_URL) throw new Error("DATABASE_URL must be set, to add the stand-in members");
+if (!DB_URL)
+  throw new Error("DATABASE_URL must be set, to add the stand-in members");
 const SIZE = Number(process.env.SIZE ?? 2000);
 // How long Ada's message may take to reach every member's copy.
 const FAN_OUT_BUDGET_MS = Number(process.env.FAN_OUT_BUDGET_MS ?? 30_000);
 const R = Date.now().toString(36).slice(-5);
-const TAG = [...R].map((c) => (/\d/.test(c) ? "abcdefghij"[Number(c)] : c)).join("");
+const TAG = [...R]
+  .map((c) => (/\d/.test(c) ? "abcdefghij"[Number(c)] : c))
+  .join("");
 const ADA = { name: "Ada Large", handle: `adalg${R}`, pw: "scale-pass-1" };
 const BEN = { name: "Ben Large", handle: `benlg${R}`, pw: "scale-pass-2" };
 const T = 30_000;
 
-const browser = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium", args: ["--no-sandbox"] });
+const browser = await chromium.launch({
+  executablePath: "/opt/pw-browsers/chromium",
+  args: ["--no-sandbox"],
+});
 let failures = 0;
 const log = (ok, label, extra = "") => {
   if (!ok) failures++;
@@ -40,7 +47,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // "2,002" or "2002", however the count is written.
 const many = (n) => n.toLocaleString("en").replace(",", ",?");
 const composer = (page) => page.getByLabel("Message", { exact: true });
-const shot = (page, name) => page.screenshot({ path: path.join(OUT, name) }).catch(() => {});
+const shot = (page, name) =>
+  page.screenshot({ path: path.join(OUT, name) }).catch(() => {});
 
 async function signUp(page, who) {
   await page.goto(`${BASE}/welcome`);
@@ -49,7 +57,9 @@ async function signUp(page, who) {
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
   await page.getByLabel("Password", { exact: true }).fill(who.pw);
   await page.locator("form button[type=submit]").click();
-  await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
+  await page
+    .getByRole("button", { name: "I’ve saved it", exact: true })
+    .press("Enter");
   await page.waitForURL("**/setup", { timeout: T });
   await page.getByRole("button", { name: "Skip setup", exact: true }).click();
   await page.waitForURL("**/chats", { timeout: T });
@@ -58,15 +68,29 @@ async function signUp(page, who) {
 async function send(page, text) {
   await composer(page).fill(text);
   await page.getByRole("button", { name: "Send", exact: true }).click();
-  await page.locator("div[id^='m-']").filter({ hasText: text }).first().waitFor({ timeout: T });
+  await page
+    .locator("div[id^='m-']")
+    .filter({ hasText: text })
+    .first()
+    .waitFor({ timeout: T });
 }
 
-const ctxA = await browser.newContext({ viewport: { width: 1280, height: 860 } });
-const ctxB = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+const ctxA = await browser.newContext({
+  viewport: { width: 1280, height: 860 },
+});
+const ctxB = await browser.newContext({
+  viewport: { width: 390, height: 844 },
+  hasTouch: true,
+  isMobile: true,
+});
 const A = await ctxA.newPage();
 const B = await ctxB.newPage();
 const errors = [];
-for (const [n, p] of [["A", A], ["B", B]]) p.on("pageerror", (e) => errors.push(`${n}: ${e.message}`));
+for (const [n, p] of [
+  ["A", A],
+  ["B", B],
+])
+  p.on("pageerror", (e) => errors.push(`${n}: ${e.message}`));
 
 try {
   await signUp(A, ADA);
@@ -83,17 +107,29 @@ try {
   const chatPath = new URL(A.url()).pathname;
   const chatId = chatPath.split("/").pop();
   await B.goto(`${BASE}${chatPath}`);
-  await B.locator("[data-safety-card]").getByRole("button", { name: "Stay", exact: true }).click();
+  await B.locator("[data-safety-card]")
+    .getByRole("button", { name: "Stay", exact: true })
+    .click();
   await composer(B).waitFor({ timeout: T });
   await send(B, `Ben here ${TAG}`);
-  await A.locator("div[id^='m-']").filter({ hasText: `Ben here ${TAG}` }).first().waitFor({ timeout: T });
+  await A.locator("div[id^='m-']")
+    .filter({ hasText: `Ben here ${TAG}` })
+    .first()
+    .waitFor({ timeout: T });
 
   // ===== SIZE more members, written into the database =====
   const seeded = Date.now();
   const { adaId, benId, ids } = await withDb(async (db) => {
-    const adaId = (await db.one("SELECT id FROM users WHERE handle = ?", ADA.handle)).id;
-    const ben = await db.one("SELECT id, password_hash FROM users WHERE handle = ?", BEN.handle);
-    const benDoc = JSON.parse((await db.one("SELECT json FROM docs WHERE user_id = ?", ben.id)).json);
+    const adaId = (
+      await db.one("SELECT id FROM users WHERE handle = ?", ADA.handle)
+    ).id;
+    const ben = await db.one(
+      "SELECT id, password_hash FROM users WHERE handle = ?",
+      BEN.handle,
+    );
+    const benDoc = JSON.parse(
+      (await db.one("SELECT json FROM docs WHERE user_id = ?", ben.id)).json,
+    );
     const group = benDoc.chats.find((c) => c.id === chatId);
     const ids = [];
     const now = Date.now();
@@ -108,30 +144,81 @@ try {
         const hue = (i * 37) % 360;
         ids.push(id);
         users.push([id, handle, name, hue, ben.password_hash, "x", now]);
-        const me = { id, name, handle, phone: "", hue, about: "", photo: "", banner: "", online: false, lastSeen: null, isMe: true };
+        const me = {
+          id,
+          name,
+          handle,
+          phone: "",
+          hue,
+          about: "",
+          photo: "",
+          banner: "",
+          online: false,
+          lastSeen: null,
+          isMe: true,
+        };
         // Each copy is Ben's, as his own: the same settings, and the group already in it, as it is for someone who was added.
-        const doc = { ...benDoc, me, users: { [id]: me, [adaId]: benDoc.users[adaId] }, chats: [{ ...group, unread: 0 }] };
+        const doc = {
+          ...benDoc,
+          me,
+          users: { [id]: me, [adaId]: benDoc.users[adaId] },
+          chats: [{ ...group, unread: 0 }],
+        };
         docs.push([id, JSON.stringify(doc)]);
         members.push([chatId, id, now + i]);
       }
-      const ph = (rows, n) => rows.map(() => `(${Array(n).fill("?").join(", ")})`).join(", ");
-      await db.run(`INSERT INTO users (id, handle, name, hue, password_hash, recovery_hash, created_at) VALUES ${ph(users, 7)}`, ...users.flat());
-      await db.run(`INSERT INTO docs (user_id, json) VALUES ${ph(docs, 2)}`, ...docs.flat());
-      await db.run(`INSERT INTO chat_members (chat_id, user_id, role, joined_at) VALUES ${members.map(() => "(?, ?, 'member', ?)").join(", ")}`, ...members.flat());
+      const ph = (rows, n) =>
+        rows.map(() => `(${Array(n).fill("?").join(", ")})`).join(", ");
+      await db.run(
+        `INSERT INTO users (id, handle, name, hue, password_hash, recovery_hash, created_at) VALUES ${ph(users, 7)}`,
+        ...users.flat(),
+      );
+      await db.run(
+        `INSERT INTO docs (user_id, json) VALUES ${ph(docs, 2)}`,
+        ...docs.flat(),
+      );
+      await db.run(
+        `INSERT INTO chat_members (chat_id, user_id, role, joined_at) VALUES ${members.map(() => "(?, ?, 'member', ?)").join(", ")}`,
+        ...members.flat(),
+      );
     }
     // Ada's own copy knows them all, as it would after they were added: their ids in the group and a card for each.
-    const adaRow = await db.one("SELECT json FROM docs WHERE user_id = ?", adaId);
+    const adaRow = await db.one(
+      "SELECT json FROM docs WHERE user_id = ?",
+      adaId,
+    );
     const adaDoc = JSON.parse(adaRow.json);
     for (const id of ids) {
       const i = Number(id.split("_").pop());
-      adaDoc.users[id] = { id, name: `Member ${i + 1}`, handle: `m${TAG}${i}`, phone: "", hue: (i * 37) % 360, about: "", photo: "", banner: "", online: false, lastSeen: null, isMe: false };
+      adaDoc.users[id] = {
+        id,
+        name: `Member ${i + 1}`,
+        handle: `m${TAG}${i}`,
+        phone: "",
+        hue: (i * 37) % 360,
+        about: "",
+        photo: "",
+        banner: "",
+        online: false,
+        lastSeen: null,
+        isMe: false,
+      };
     }
-    adaDoc.chats = adaDoc.chats.map((c) => (c.id === chatId ? { ...c, memberIds: [...c.memberIds, ...ids] } : c));
-    await db.run("UPDATE docs SET json = ? WHERE user_id = ?", JSON.stringify(adaDoc), adaId);
+    adaDoc.chats = adaDoc.chats.map((c) =>
+      c.id === chatId ? { ...c, memberIds: [...c.memberIds, ...ids] } : c,
+    );
+    await db.run(
+      "UPDATE docs SET json = ? WHERE user_id = ?",
+      JSON.stringify(adaDoc),
+      adaId,
+    );
     return { adaId, benId: ben.id, ids };
   });
   const total = ids.length + 2;
-  log(true, `${ids.length} members added in ${((Date.now() - seeded) / 1000).toFixed(1)} s (${total} in all)`);
+  log(
+    true,
+    `${ids.length} members added in ${((Date.now() - seeded) / 1000).toFixed(1)} s (${total} in all)`,
+  );
 
   // ===== Ada's message reaches everyone =====
   await A.reload();
@@ -140,70 +227,169 @@ try {
   const t0 = Date.now();
   await send(A, text);
   const bubble = Date.now() - t0;
-  const msgId = (await A.locator("div[id^='m-']").filter({ hasText: text }).first().getAttribute("id")).slice(2);
+  const msgId = (
+    await A.locator("div[id^='m-']")
+      .filter({ hasText: text })
+      .first()
+      .getAttribute("id")
+  ).slice(2);
   let reached = 0;
   let took = 0;
   for (;;) {
-    reached = Number((await withDb((db) => db.one("SELECT count(*) AS n FROM messages WHERE chat_id = ? AND id = ?", chatId, msgId)))?.n ?? 0);
+    reached = Number(
+      (
+        await withDb((db) =>
+          db.one(
+            "SELECT count(*) AS n FROM messages WHERE chat_id = ? AND id = ?",
+            chatId,
+            msgId,
+          ),
+        )
+      )?.n ?? 0,
+    );
     took = Date.now() - t0;
     if (reached >= total || took > FAN_OUT_BUDGET_MS * 3) break;
     await sleep(200);
   }
-  log(reached >= total, `the message is in all ${total} copies`, `${reached} of ${total}`);
-  log(took <= FAN_OUT_BUDGET_MS, `every copy written within ${FAN_OUT_BUDGET_MS / 1000} s`, `${(took / 1000).toFixed(1)} s; bubble on screen in ${bubble} ms`);
-  console.log(`  fan-out: ${total} copies in ${(took / 1000).toFixed(2)} s (${Math.round(total / (took / 1000))} a second)`);
+  log(
+    reached >= total,
+    `the message is in all ${total} copies`,
+    `${reached} of ${total}`,
+  );
+  log(
+    took <= FAN_OUT_BUDGET_MS,
+    `every copy written within ${FAN_OUT_BUDGET_MS / 1000} s`,
+    `${(took / 1000).toFixed(1)} s; bubble on screen in ${bubble} ms`,
+  );
+  console.log(
+    `  fan-out: ${total} copies in ${(took / 1000).toFixed(2)} s (${Math.round(total / (took / 1000))} a second)`,
+  );
   const t1 = Date.now();
-  await check("Ben gets it", B.locator("div[id^='m-']").filter({ hasText: text }).first().waitFor({ timeout: T }));
+  await check(
+    "Ben gets it",
+    B.locator("div[id^='m-']")
+      .filter({ hasText: text })
+      .first()
+      .waitFor({ timeout: T }),
+  );
   console.log(`  Ben's screen: ${Date.now() - t0} ms after Send`);
 
   // ===== Ben replies =====
   const reply = `Got it ${TAG}`;
   const t2 = Date.now();
   await send(B, reply);
-  await check("Ada gets Ben's reply", A.locator("div[id^='m-']").filter({ hasText: reply }).first().waitFor({ timeout: T }));
+  await check(
+    "Ada gets Ben's reply",
+    A.locator("div[id^='m-']")
+      .filter({ hasText: reply })
+      .first()
+      .waitFor({ timeout: T }),
+  );
   console.log(`  Ben → Ada in a ${total}-member group: ${Date.now() - t2} ms`);
   void t1;
   await shot(A, "1-ada-big-group.png");
 
   // ===== Chat info: the first few, then See all =====
   await A.goto(`${BASE}${chatPath}/info`);
-  const head = A.getByText(new RegExp(`^${many(total)} members$`)).first();
-  await check(`chat info says ${total.toLocaleString("en")} members`, head.waitFor({ timeout: T }));
-  const seeAll = A.getByRole("button", { name: new RegExp(`^See all ${many(total)}`) });
-  await check("it lists a few and offers See all", seeAll.waitFor({ timeout: T }));
-  const rows = await A.locator("[aria-haspopup=menu]").filter({ hasText: /Member \d+/ }).count();
-  log(rows > 0 && rows <= 12, "only the first few members are drawn on the page", `${rows} drawn`);
-  await shot(A, "2-ada-info.png");
-  const opened = Date.now();
-  await seeAll.click();
-  const sheet = A.locator("[data-members-sheet]");
-  await check("See all opens the members sheet", sheet.waitFor({ timeout: T }));
-  console.log(`  members sheet open in ${Date.now() - opened} ms`);
-  const drawn = await sheet.locator("button[aria-haspopup=menu]").count();
-  log(drawn > 0 && drawn <= 80, "the sheet draws a page of them, not all", `${drawn} drawn`);
-  await sheet.locator("button[aria-haspopup=menu]").last().scrollIntoViewIfNeeded();
-  await A.waitForFunction((n) => document.querySelectorAll("[data-members-sheet] button[aria-haspopup=menu]").length > n, drawn, { timeout: T }).then(
-    () => log(true, "scrolling to the end draws more"),
-    () => log(false, "scrolling to the end draws more"),
-  );
-  await A.getByLabel("Search members", { exact: true }).fill(`Member ${SIZE}`);
-  await check("searching finds one member out of thousands", sheet.locator("button[aria-haspopup=menu]").filter({ hasText: `Member ${SIZE}` }).first().waitFor({ timeout: T }));
-  await check("and says how many it found", A.getByText("1 member found", { exact: true }).waitFor({ timeout: T }));
-  await shot(A, "3-ada-members-sheet.png");
-  await A.keyboard.press("Escape");
+  if (total > 12) {
+    const head = A.getByText(new RegExp(`^${many(total)} members$`)).first();
+    await check(
+      `chat info says ${total.toLocaleString("en")} members`,
+      head.waitFor({ timeout: T }),
+    );
+    const seeAll = A.getByRole("button", {
+      name: new RegExp(`^See all ${many(total)}`),
+    });
+    await check(
+      "it lists a few and offers See all",
+      seeAll.waitFor({ timeout: T }),
+    );
+    const rows = await A.locator("[aria-haspopup=menu]")
+      .filter({ hasText: /Member \d+/ })
+      .count();
+    log(
+      rows > 0 && rows <= 12,
+      "only the first few members are drawn on the page",
+      `${rows} drawn`,
+    );
+    await shot(A, "2-ada-info.png");
+    const opened = Date.now();
+    await seeAll.click();
+    const sheet = A.locator("[data-members-sheet]");
+    await check(
+      "See all opens the members sheet",
+      sheet.waitFor({ timeout: T }),
+    );
+    console.log(`  members sheet open in ${Date.now() - opened} ms`);
+    const drawn = await sheet.locator("button[aria-haspopup=menu]").count();
+    log(
+      drawn > 0 && drawn <= 80,
+      "the sheet draws a page of them, not all",
+      `${drawn} drawn`,
+    );
+    await sheet
+      .locator("button[aria-haspopup=menu]")
+      .last()
+      .scrollIntoViewIfNeeded();
+    await A.waitForFunction(
+      (n) =>
+        document.querySelectorAll(
+          "[data-members-sheet] button[aria-haspopup=menu]",
+        ).length > n,
+      drawn,
+      { timeout: T },
+    ).then(
+      () => log(true, "scrolling to the end draws more"),
+      () => log(false, "scrolling to the end draws more"),
+    );
+    await A.getByLabel("Search members", { exact: true }).fill(
+      `Member ${SIZE}`,
+    );
+    await check(
+      "searching finds one member out of thousands",
+      sheet
+        .locator("button[aria-haspopup=menu]")
+        .filter({ hasText: `Member ${SIZE}` })
+        .first()
+        .waitFor({ timeout: T }),
+    );
+    await check(
+      "and says how many it found",
+      A.getByText("1 member found", { exact: true }).waitFor({ timeout: T }),
+    );
+    await shot(A, "3-ada-members-sheet.png");
+    await A.keyboard.press("Escape");
+  }
 
   // ===== Ben leaves: only the change goes out =====
   await B.goto(`${BASE}${chatPath}/info`);
-  const leave = B.getByRole("button", { name: "Exit group", exact: true }).last();
+  const leave = B.getByRole("button", {
+    name: "Exit group",
+    exact: true,
+  }).last();
   await leave.scrollIntoViewIfNeeded();
   await leave.click();
-  await B.getByRole("dialog", { name: "Exit this group?" }).getByRole("button", { name: "Exit group", exact: true }).click();
+  await B.getByRole("dialog", { name: "Exit this group?" })
+    .getByRole("button", { name: "Exit group", exact: true })
+    .click();
   const left = Date.now();
-  await check(`Ada's count goes to ${(total - 1).toLocaleString("en")}`, A.getByText(new RegExp(`^${many(total - 1)} members$`)).first().waitFor({ timeout: T }));
+  await check(
+    `Ada's count goes to ${(total - 1).toLocaleString("en")}`,
+    A.getByText(new RegExp(`^${many(total - 1)} members$`))
+      .first()
+      .waitFor({ timeout: T }),
+  );
   console.log(`  leave reached Ada in ${Date.now() - left} ms`);
-  const lastCopy = await withDb((db) => db.one("SELECT json FROM docs WHERE user_id = ?", ids[ids.length - 1]));
-  const lastGroup = JSON.parse(lastCopy.json).chats.find((c) => c.id === chatId);
-  log(!!lastGroup && !lastGroup.memberIds.includes(benId), "the last member's copy has Ben gone too");
+  const lastCopy = await withDb((db) =>
+    db.one("SELECT json FROM docs WHERE user_id = ?", ids[ids.length - 1]),
+  );
+  const lastGroup = JSON.parse(lastCopy.json).chats.find(
+    (c) => c.id === chatId,
+  );
+  log(
+    !!lastGroup && !lastGroup.memberIds.includes(benId),
+    "the last member's copy has Ben gone too",
+  );
   void adaId;
 } catch (e) {
   log(false, "the run finished", String(e.message).split("\n")[0]);
@@ -211,7 +397,9 @@ try {
   await shot(B, "x-ben.png");
 } finally {
   // The stand-in members are taken out again, so the database doesn't keep thousands of accounts no one can use.
-  await withDb((db) => db.run("DELETE FROM users WHERE id LIKE ?", `u_scale_${R}_%`)).catch(() => {});
+  await withDb((db) =>
+    db.run("DELETE FROM users WHERE id LIKE ?", `u_scale_${R}_%`),
+  ).catch(() => {});
   log(errors.length === 0, "no page errors", errors.slice(0, 3).join(" | "));
   await browser.close();
   console.log(failures ? `${failures} failed` : "all passed");

@@ -49,6 +49,8 @@ export const ru: Translation<typeof en> = {
   "meet.translateOff": "Перевод не настроен на этом сервере Parley.",
   "meet.translateLimit": "Слишком много переводов одновременно. Подождите минуту и попробуйте снова.",
   "meet.translateTooLong": "Это сообщение слишком длинное для перевода.",
+  "meet.translateUnknown": "Parley не удалось определить язык этого сообщения.",
+  "meet.translateNotHere": "Это устройство пока не может переводить с языка этого сообщения.",
   "network": "Что-то пошло не так. Проверьте подключение к интернету и попробуйте снова.",
   "auth.nameMissing": "Укажите ваше имя.",
   "auth.handleInvalid": "Имя пользователя может содержать от 3 до 24 букв, цифр, точек или подчёркиваний.",
@@ -66,6 +68,18 @@ export const ru: Translation<typeof en> = {
   "auth.recoveryMismatch": "Этот код восстановления не относится к данному имени пользователя.",
   "auth.botCheck": "Не удалось подтвердить, что вы человек. Пройдите проверку и попробуйте снова.",
   "settings.languageUnavailable": "Этот язык недоступен.",
+  "settings.setByParent": "Ваш родитель или опекун задал это в разделе «Семья», поэтому здесь это изменить нельзя.",
+  "family.meetOff": "Функция «Знакомства» отключена для вашего аккаунта в разделе «Семья».",
+  "family.channelsOff": "Функция «Каналы» отключена для вашего аккаунта в разделе «Семья».",
+  "family.teenCantSupervise": "Аккаунт, находящийся под контролем, не может контролировать другой аккаунт.",
+  "family.codeWrong": "Код неверный или просрочен. Запросите новый.",
+  "family.ownCode": "Это ваш собственный код. Введите его на телефоне подростка.",
+  "family.alreadySupervised": "Ваш аккаунт уже состоит в семье.",
+  "family.parentCantJoin": "Вы контролируете другой аккаунт, поэтому ваш собственный не может находиться под контролем.",
+  "family.tooManyTries": "Слишком много попыток. Подождите 15 минут и попробуйте снова.",
+  "family.gone": "Эта семейная связь изменилась. Откройте раздел «Семья» заново, чтобы увидеть, что происходит.",
+  "family.rulesUnavailable": "Не удалось сохранить эти настройки. Повторите попытку.",
+  "family.askGone": "На этот запрос уже ответили, либо группы или человека, который его отправил, больше нет.",
   "chats.shortcutsFull": "Ярлыки заполнены. Сначала удалите один (максимум {max}).",
   "pin.digits": "Используйте от 4 до 6 цифр.",
   "pin.mismatch": "PIN-коды не совпадают. Введите PIN-код ещё раз.",
@@ -176,6 +190,9 @@ export const ru: Translation<typeof en> = {
   "schedule.badTime": "Выберите время не раньше чем через минуту и не позже чем через год.",
   "schedule.tooMany": "У вас слишком много запланированных сообщений. Сначала отправьте или отмените некоторые.",
   "schedule.gone": "Это запланированное сообщение уже отправлено или отменено.",
+  "schedule.statusBadTime": "Выберите время не раньше чем через минуту и не позже чем через 30 дней.",
+  "schedule.statusTooMany": "У вас слишком много запланированных обновлений. Сначала опубликуйте или отмените некоторые.",
+  "schedule.statusGone": "Это запланированное обновление уже опубликовано или отменено.",
   "chats.notMember": "Вы не состоите в этом чате.",
   "chats.blocked": "Вы не можете писать этому контакту.",
   "chats.notInList": "Этого чата нет в вашем списке.",
@@ -391,64 +408,47 @@ export const ru: Translation<typeof en> = {
   "channels.postNotFound": "Этой публикации больше нет.",
   "e2e.directDevices": "У этого человека новое устройство, поэтому сообщение не отправлено. Попробуйте отправить его снова.",
   "channels.editWindowClosed": "Публикацию можно изменить в течение 30 дней после отправки.",
-  "channels.cannotPost": "Only the owner and admins can post in this channel.", // en
-  "channels.ownerOnly": "Only the channel’s owner can do that.", // en
-  "channels.adminOnly": "Only the channel’s owner and admins can do that.", // en
-  "channels.notYourPost": "Admins can only change or delete their own posts.", // en
-  "channels.adminNotFollower": "Only people who follow the channel can be made admins.", // en
-  "channels.adminsFull": "A channel can have at most {max} admins.", // en
-  "channels.pollInvalid": "That poll couldn’t be read. Make it again.", // en
-  "channels.pollQuestionRequired": "Ask a question for the poll.", // en
-  "channels.pollQuestionTooLong": "A poll question can be at most {max} characters.", // en
-  "channels.pollOptionTooLong": "A poll option can be at most {max} characters.", // en
-  "channels.pollOptions": "A poll needs {min} to {max} different options.", // en
-  "channels.notPoll": "That post doesn’t have a poll.", // en
-  "channels.pollClosed": "Voting on this poll has closed.", // en
-  "channels.voteInvalid": "Pick one of the poll’s options.", // en
-  "channels.commentsOff": "Comments are turned off in this channel.", // en
-  "channels.commentRequired": "Write a comment first.", // en
-  "channels.commentTooLong": "A comment can be at most {max} characters.", // en
-  "channels.commentNotFound": "That comment isn’t here any more.", // en
-  "channels.notYourComment": "You can only delete your own comments.", // en
-  "channels.reportOwn": "You can’t report your own comment.", // en
-  "channels.scheduleBadTime": "Pick a time at least a minute from now, and within a year.", // en
-  "channels.scheduleTooMany": "This channel already has {max} scheduled posts. Post or cancel some first.", // en
-  "channels.scheduleGone": "That post has already gone out or been cancelled.", // en
-  "channels.authorCannotPost": "It wasn’t posted: whoever scheduled it is no longer an admin of this channel.", // en
-  "channels.scheduleFailed": "It couldn’t be posted. Change its time or post it now to try again.", // en
-  "settings.setByParent": "Your parent or carer set this in Family, so it can’t be changed here.", // en
-  "family.meetOff": "Meet people is turned off for your account in Family.", // en
-  "family.channelsOff": "Channels are turned off for your account in Family.", // en
-  "family.teenCantSupervise": "A supervised account can’t supervise another one.", // en
-  "family.codeWrong": "That code isn’t right, or it has run out. Ask for a new one.", // en
-  "family.ownCode": "That’s your own code. Enter it on your teen’s phone.", // en
-  "family.alreadySupervised": "Your account is already in a family.", // en
-  "family.parentCantJoin": "You supervise an account, so yours can’t be supervised as well.", // en
-  "family.tooManyTries": "Too many tries. Wait 15 minutes, then try again.", // en
-  "family.gone": "This family link has changed. Open Family again to see where it stands.", // en
-  "family.rulesUnavailable": "Those settings couldn’t be saved. Try again.", // en
-  "family.askGone": "This request was already answered, or the group or the person who asked is gone.", // en
-  "meet.translateUnknown": "Parley couldn’t tell which language this message is in.", // en
-  "meet.translateNotHere": "This device can’t translate this message’s language yet.", // en
-  "business.off": "Turn on Business tools first, in Settings.", // en
-  "business.categoryUnavailable": "Pick one of the categories in the list.", // en
-  "business.textTooLong": "That’s longer than this field allows ({max} characters).", // en
-  "business.websiteInvalid": "That web address doesn’t look right. Write it like shop.example.com.", // en
-  "business.emailInvalid": "That email address doesn’t look right.", // en
-  "business.hoursInvalid": "Those opening hours couldn’t be saved. Check each day’s times.", // en
-  "business.itemName": "Give the item a name.", // en
-  "business.itemsFull": "A catalogue can hold {max} items. Remove one to add another.", // en
-  "business.priceInvalid": "Write the price as a number, like 250 or 99.50.", // en
-  "business.currencyUnavailable": "Pick one of the currencies in the list.", // en
-  "business.photosTooMany": "An item can have up to {max} photos.", // en
-  "business.photoMissing": "A photo didn’t finish uploading. Add it again.", // en
-  "business.linkInvalid": "That link doesn’t look right. Write it like shop.example.com/item.", // en
-  "business.itemGone": "That item isn’t in the catalogue any more.", // en
-  "business.notBusiness": "This account doesn’t have a business profile.", // en
-  "business.labelsTooMany": "You can have up to {max} labels.", // en
-  "business.labelUnavailable": "That label couldn’t be saved. Check its name.", // en
-  "business.quickRepliesInvalid": "Those quick replies couldn’t be saved. Each needs a shortcut of its own and some words.", // en
-  "schedule.statusBadTime": "Pick a time at least a minute from now, and within 30 days.", // en
-  "schedule.statusTooMany": "You have too many scheduled updates. Share or cancel some first.", // en
-  "schedule.statusGone": "That scheduled update has already been shared or cancelled.", // en
+  "channels.cannotPost": "Публиковать в этом канале могут только владелец и администраторы.",
+  "channels.ownerOnly": "Это может сделать только владелец канала.",
+  "channels.adminOnly": "Это могут сделать только владелец канала и администраторы.",
+  "channels.notYourPost": "Администраторы могут изменять и удалять только свои публикации.",
+  "channels.adminNotFollower": "Администратором можно сделать только подписчика канала.",
+  "channels.adminsFull": "В канале может быть не более {max} администраторов.",
+  "channels.pollInvalid": "Не удалось прочитать этот опрос. Создайте его заново.",
+  "channels.pollQuestionRequired": "Задайте вопрос для опроса.",
+  "channels.pollQuestionTooLong": "Вопрос опроса может содержать не более {max} символов.",
+  "channels.pollOptionTooLong": "Вариант ответа в опросе может содержать не более {max} символов.",
+  "channels.pollOptions": "В опросе должно быть от {min} до {max} разных вариантов.",
+  "channels.notPoll": "В этой публикации нет опроса.",
+  "channels.pollClosed": "Голосование в этом опросе закрыто.",
+  "channels.voteInvalid": "Выберите один из вариантов опроса.",
+  "channels.commentsOff": "В этом канале комментарии отключены.",
+  "channels.commentRequired": "Сначала напишите комментарий.",
+  "channels.commentTooLong": "Комментарий может содержать не более {max} символов.",
+  "channels.commentNotFound": "Этого комментария здесь больше нет.",
+  "channels.notYourComment": "Удалять можно только свои комментарии.",
+  "channels.reportOwn": "Нельзя пожаловаться на собственный комментарий.",
+  "channels.scheduleBadTime": "Выберите время не раньше чем через минуту и не позже чем через год.",
+  "channels.scheduleTooMany": "В этом канале уже запланировано публикаций: {max}. Сначала опубликуйте или отмените некоторые.",
+  "channels.scheduleGone": "Эта публикация уже вышла или отменена.",
+  "channels.authorCannotPost": "Публикация не вышла: тот, кто её запланировал, больше не администратор этого канала.",
+  "channels.scheduleFailed": "Не удалось опубликовать. Измените время или опубликуйте сейчас, чтобы повторить попытку.",
+  "business.off": "Сначала включите «Инструменты для бизнеса» в настройках.",
+  "business.categoryUnavailable": "Выберите одну из категорий в списке.",
+  "business.textTooLong": "Это длиннее, чем позволяет поле (символов: {max}).",
+  "business.websiteInvalid": "Этот веб-адрес выглядит неверно. Напишите его так: shop.example.com.",
+  "business.emailInvalid": "Этот адрес электронной почты выглядит неверно.",
+  "business.hoursInvalid": "Не удалось сохранить часы работы. Проверьте время для каждого дня.",
+  "business.itemName": "Укажите название товара.",
+  "business.itemsFull": "В каталоге может быть до {max} товаров. Удалите один, чтобы добавить другой.",
+  "business.priceInvalid": "Напишите цену числом, например 250 или 99.50.",
+  "business.currencyUnavailable": "Выберите одну из валют в списке.",
+  "business.photosTooMany": "У товара может быть до {max} фото.",
+  "business.photoMissing": "Одно фото не успело загрузиться. Добавьте его снова.",
+  "business.linkInvalid": "Эта ссылка выглядит неверно. Напишите её так: shop.example.com/item.",
+  "business.itemGone": "Этого товара больше нет в каталоге.",
+  "business.notBusiness": "У этого аккаунта нет бизнес-профиля.",
+  "business.labelsTooMany": "Ярлыков может быть не более {max}.",
+  "business.labelUnavailable": "Не удалось сохранить ярлык. Проверьте его название.",
+  "business.quickRepliesInvalid": "Не удалось сохранить быстрые ответы. У каждого должна быть своя быстрая команда и какой-нибудь текст.",
 };

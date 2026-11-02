@@ -246,75 +246,75 @@ export const zhTW: Translation<typeof en> = {
   "music.part": "要播放的歌曲片段",
   "music.dragNote": "沿著歌曲拖曳，選擇要播放的 15 秒。",
   "music.another": "選擇其他歌曲",
-  "close.title": "Close friends", // en
-  "close.empty": "Choose who gets your close friends updates", // en
-  "close.edit": "Edit your close friends", // en
-  "close.editShort": "Edit", // en
-  "close.note": "When you share an update you can send it to your close friends only. They see a green ring on it, and nobody else gets it, whatever your status privacy says.", // en
-  "close.saved": "Close friends: {who}", // en
-  "close.cleared": "Your close friends list is empty", // en
-  "close.none": "No close friends yet", // en
-  "close.count_one": "{count} close friend", // en
-  "close.count_other": "{count} close friends", // en
-  "tile.closeLabel": "{label}, for close friends", // en
-  "share.whoTitle": "Who gets this update", // en
-  "share.rule": "My status privacy", // en
-  "share.note": "A close friends update goes only to the people on your list, even if your status privacy changes later, and shows a green ring.", // en
-  "schedule.button": "Schedule", // en
-  "schedule.set": "Shares {when}. Change the time", // en
+  "close.title": "摯友",
+  "close.empty": "選擇誰能收到你的摯友動態",
+  "close.edit": "編輯摯友",
+  "close.editShort": "編輯",
+  "close.note": "分享動態時，你可以只傳給摯友。這類動態會帶有綠色圓環，不論你的動態隱私如何設定，其他人都收不到。",
+  "close.saved": "摯友：{who}",
+  "close.cleared": "你的摯友名單是空的",
+  "close.none": "還沒有摯友",
+  "close.count_one": "{count} 位摯友",
+  "close.count_other": "{count} 位摯友",
+  "tile.closeLabel": "{label}，僅限摯友",
+  "share.whoTitle": "誰會收到這則動態",
+  "share.rule": "我的動態隱私設定",
+  "share.note": "摯友動態只會傳給名單上的人，即使你之後變更了動態隱私設定也一樣，並且會顯示綠色圓環。",
+  "schedule.button": "排程",
+  "schedule.set": "將於{when}分享。變更時間",
   "schedule.shortWhen": "{day} {time}", // en
-  "schedule.clear": "Share now instead", // en
-  "schedule.title": "Schedule update", // en
-  "schedule.note": "The update is sealed on this device now, so Parley holds it without being able to read it. It’s shared at this time and lasts 24 hours from then. You can change or cancel it from My status.", // en
-  "schedule.confirm": "Schedule for {when}", // en
-  "schedule.shareLater": "Schedule update", // en
-  "schedule.booked": "Update scheduled for {when}", // en
-  "scheduled.title": "Scheduled", // en
-  "scheduled.hidden": "Scheduled on another device", // en
-  "scheduled.label": "Scheduled update: {what}, shares {when}", // en
-  "scheduled.closeLine": "Close friends · {what}", // en
-  "scheduled.edit": "Change the scheduled update", // en
-  "scheduled.cancel": "Cancel the scheduled update", // en
-  "scheduled.editTitle": "Scheduled update", // en
-  "scheduled.editNote": "It’s shared at the new time and lasts 24 hours from then.", // en
-  "scheduled.save": "Save for {when}", // en
-  "scheduled.shareNow": "Share now", // en
-  "scheduled.cancelShort": "Cancel it", // en
-  "scheduled.moved": "Update now shares {when}", // en
-  "scheduled.sharedNow": "Update shared", // en
-  "scheduled.cancelTitle": "Cancel this scheduled update?", // en
-  "scheduled.cancelBody": "It won’t be shared. Its photo or video is deleted from Parley’s server, and nobody it mentions gets a note.", // en
-  "scheduled.keep": "Keep it", // en
-  "scheduled.cancelConfirm": "Cancel update", // en
-  "scheduled.cancelled": "Scheduled update cancelled", // en
-  "scheduled.mentionNote": "Mention in your scheduled update", // en
-  "archive.title": "Archive", // en
-  "archive.open_one": "Archive, {count} update kept on this device", // en
-  "archive.open_other": "Archive, {count} updates kept on this device", // en
-  "archive.rowSub_one": "{count} update kept on this device", // en
-  "archive.rowSub_other": "{count} updates kept on this device", // en
-  "archive.onlyHere": "On this device only", // en
-  "archive.settings": "Archive settings", // en
-  "archive.offTitle": "The archive is off on this device", // en
-  "archive.offText": "New updates aren’t kept here. Turn on “Keep my updates in the archive on this device” to keep them.", // en
-  "archive.emptyTitle": "Nothing in your archive yet", // en
-  "archive.emptyText": "Your updates are kept here after they leave your status, on this device only.", // en
-  "archive.count_one": "{count} update", // en
-  "archive.count_other": "{count} updates", // en
-  "archive.tile": "{what}, {date}", // en
-  "archive.liveLabel": "{label}, still on your status", // en
-  "archive.viewer": "Archived update", // en
-  "archive.shareAgain": "Share again", // en
-  "archive.delete": "Delete from archive", // en
-  "archive.deleteTitle": "Delete from the archive?", // en
-  "archive.deleteBody": "It’s deleted from this device. If it’s still on your status, it stays there until it expires.", // en
-  "archive.gone": "That update isn’t in the archive on this device any more.", // en
-  "archive.setting": "Keep my updates in the archive on this device", // en
-  "archive.settingNote": "Your updates are kept on this device only, never on Parley’s server, so you can see them and share them again after they expire. Up to your latest {max}. Signing out of this browser clears them.", // en
-  "archive.clear": "Clear the archive on this device", // en
-  "archive.clearTitle": "Clear the archive?", // en
-  "archive.clearBody_one": "{count} update kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearBody_other": "{count} updates kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearConfirm": "Clear", // en
-  "archive.cleared": "Archive cleared", // en
+  "schedule.clear": "改為立即分享",
+  "schedule.title": "排程發佈動態",
+  "schedule.note": "這則動態現在就會在這台裝置上加密，因此 Parley 只會保管它，卻無法讀取。它會在設定的時間分享，並從那時起保留 24 小時。你可以在「我的動態」中變更或取消。",
+  "schedule.confirm": "排程於{when}",
+  "schedule.shareLater": "排程發佈動態",
+  "schedule.booked": "已將動態排程於{when}",
+  "scheduled.title": "已排程",
+  "scheduled.hidden": "已在另一台裝置上排程",
+  "scheduled.label": "排程動態：{what}，將於{when}分享",
+  "scheduled.closeLine": "摯友 · {what}",
+  "scheduled.edit": "變更排程動態",
+  "scheduled.cancel": "取消排程動態",
+  "scheduled.editTitle": "排程動態",
+  "scheduled.editNote": "它會在新的時間分享，並從那時起保留 24 小時。",
+  "scheduled.save": "儲存為{when}",
+  "scheduled.shareNow": "立即分享",
+  "scheduled.cancelShort": "取消",
+  "scheduled.moved": "動態將於{when}分享",
+  "scheduled.sharedNow": "動態已分享",
+  "scheduled.cancelTitle": "要取消這則排程動態嗎？",
+  "scheduled.cancelBody": "它不會被分享。其中的照片或影片會從 Parley 的伺服器刪除，被提及的人也不會收到通知。",
+  "scheduled.keep": "保留",
+  "scheduled.cancelConfirm": "取消動態",
+  "scheduled.cancelled": "已取消排程動態",
+  "scheduled.mentionNote": "排程動態中的提及",
+  "archive.title": "封存",
+  "archive.open_one": "封存，這台裝置上保存了 {count} 則動態",
+  "archive.open_other": "封存，這台裝置上保存了 {count} 則動態",
+  "archive.rowSub_one": "這台裝置上保存了 {count} 則動態",
+  "archive.rowSub_other": "這台裝置上保存了 {count} 則動態",
+  "archive.onlyHere": "僅限這台裝置",
+  "archive.settings": "封存設定",
+  "archive.offTitle": "這台裝置上的封存已關閉",
+  "archive.offText": "新動態不會保存在這裡。若要保存，請開啟「在這台裝置的封存中保存我的動態」。",
+  "archive.emptyTitle": "封存中還沒有內容",
+  "archive.emptyText": "動態從你的動態列表中消失後會保存在這裡，只存放在這台裝置上。",
+  "archive.count_one": "{count} 則動態",
+  "archive.count_other": "{count} 則動態",
+  "archive.tile": "{what}，{date}",
+  "archive.liveLabel": "{label}，仍在你的動態中",
+  "archive.viewer": "已封存的動態",
+  "archive.shareAgain": "再次分享",
+  "archive.delete": "從封存中刪除",
+  "archive.deleteTitle": "要從封存中刪除嗎？",
+  "archive.deleteBody": "它會從這台裝置上刪除。如果它仍在你的動態中，會保留到過期為止。",
+  "archive.gone": "該動態已不在這台裝置的封存中。",
+  "archive.setting": "在這台裝置的封存中保存我的動態",
+  "archive.settingNote": "你的動態只保存在這台裝置上，絕不會存放在 Parley 的伺服器上，因此過期後你仍能查看並再次分享。最多保存最新的 {max} 則。登出這個瀏覽器會清除它們。",
+  "archive.clear": "清除這台裝置上的封存",
+  "archive.clearTitle": "要清除封存嗎？",
+  "archive.clearBody_one": "這台裝置上保存的 {count} 則動態將被刪除。你的動態不受影響。",
+  "archive.clearBody_other": "這台裝置上保存的 {count} 則動態將被刪除。你的動態不受影響。",
+  "archive.clearConfirm": "清除",
+  "archive.cleared": "已清除封存",
 };

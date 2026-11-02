@@ -23,7 +23,7 @@ export const de: Translation<typeof en> = {
   "new.checkContacts_other": "{count} Kontakte prüfen",
   "new.noNumbers": "Keiner Ihrer Kontakte hat eine Nummer.",
   "new.contactsDenied": "Parley benötigt Zugriff auf Ihre Kontakte. Erlauben Sie den Zugriff in den Einstellungen Ihres Telefons.",
-  "title": "Chats",
+  "title": "Chats", // en
   "backToChats": "Zurück zu den Chats",
   "archived": "Archiviert",
   "locked": "Gesperrte Chats",
@@ -85,6 +85,13 @@ export const de: Translation<typeof en> = {
   "favorites.rowTitle": "Favorit",
   "favorites.rowHint": "Wird in Favoriten angezeigt",
   "folders.new": "Neuer Ordner",
+  "folders.auto": "Automatisch hinzufügen",
+  "folders.leaveOut": "Ausschließen",
+  "folders.rule.groups": "Alle Gruppen",
+  "folders.rule.direct": "Alle Einzelchats",
+  "folders.rule.unread": "Alle ungelesenen Chats",
+  "folders.rule.excludeMuted": "Stummgeschaltete Chats",
+  "folders.rule.excludeRead": "Chats, die Sie gelesen haben",
   "folders.edit": "Ordner bearbeiten",
   "folders.name": "Ordnername",
   "folders.chats": "Chats in diesem Ordner",
@@ -134,10 +141,10 @@ export const de: Translation<typeof en> = {
   "desktop.hint": "Wählen Sie einen Chat aus. Mit {keys} durchsuchen Sie alle Chats und Nachrichten.",
   "desktop.signedIn": "Angemeldet als {name}",
   "keys.ctrl": "Strg",
-  "keys.alt": "Alt",
+  "keys.alt": "Alt", // en
   "keys.shift": "Umschalt",
   "keys.enter": "Eingabe",
-  "keys.esc": "Esc",
+  "keys.esc": "Esc", // en
   "keys.space": "Leertaste",
   "new.search": "Name, Benutzername oder Telefonnummer",
   "new.broadcastHint": "Eine Nachricht an viele Personen",
@@ -162,14 +169,14 @@ export const de: Translation<typeof en> = {
   "starredEmpty.text": "Halten Sie eine Nachricht gedrückt und wählen Sie dann Markieren. Sie erscheint dann hier.",
   "starredUnstar": "Markierung entfernen",
   "nav.label": "Hauptnavigation",
-  "nav.chats": "Chats",
+  "nav.chats": "Chats", // en
   "nav.people": "Personen",
   "nav.updates": "Status",
   "nav.groups": "Gruppen",
   "nav.calls": "Anrufe",
   "nav.settings": "Einstellungen",
   "nav.updatesNew": "{label}, neue Status-Updates",
-  "nav.badgeMax": "{count}+",
+  "nav.badgeMax": "{count}+", // en
   "nav.profile": "Ihr Profil",
   "nav.search": "Suchen (Strg K)",
   "nav.themeLight": "Design: hell",
@@ -188,7 +195,7 @@ export const de: Translation<typeof en> = {
   "palette.fromYou": "Sie: {text}",
   "palette.contact": "Kontakt",
   "palette.group": "Gruppe",
-  "palette.messageIn": "{chat} · {sender}",
+  "palette.messageIn": "{chat} · {sender}", // en
   "palette.noMatch": "Nichts passt zu „{query}“.",
   "palette.move": "navigieren",
   "palette.open": "öffnen",
@@ -196,7 +203,7 @@ export const de: Translation<typeof en> = {
   "alert.locked": "Neue Nachricht in einem gesperrten Chat",
   "alert.newMessage": "Neue Nachricht",
   "alert.mentioned": "{name} hat Sie in {chat} erwähnt",
-  "alert.fromSender": "{name}: {text}",
+  "alert.fromSender": "{name}: {text}", // en
   "refreshed": "Auf dem neuesten Stand",
   "search.archived": "Archivierte Chats durchsuchen",
   "search.messages": "Nachrichten",
@@ -214,7 +221,7 @@ export const de: Translation<typeof en> = {
   "feedback.title": "Fehler melden",
   "feedback.intro": "Sagen Sie uns, was schiefgelaufen ist",
   "feedback.category": "Worum geht es?",
-  "feedback.optional": "Optional",
+  "feedback.optional": "Optional", // en
   "feedback.label": "Was ist passiert?",
   "feedback.placeholder": "Zum Beispiel: Nachdem ich einen Chat archiviert habe, lässt sich die Liste nicht mehr scrollen.",
   "feedback.tooShort": "Schreiben Sie ein paar Worte dazu, was passiert ist.",
@@ -231,7 +238,7 @@ export const de: Translation<typeof en> = {
   "feedback.cat.looks": "Sieht falsch aus",
   "feedback.cat.slow": "Langsam oder hängt",
   "feedback.cat.other": "Etwas anderes",
-  "nav.feedback": "Feedback",
+  "nav.feedback": "Feedback", // en
   "nav.themeCurrent": "Aktuell",
   "menu.archive": "Archivierte Chats",
   "menu.allReadDone": "Alle Chats als gelesen markiert",
@@ -276,13 +283,13 @@ export const de: Translation<typeof en> = {
   "reminder.setAt": "{when} erinnern",
   "reminder.setFor": "Erinnerung für {when} eingestellt",
   "reminder.tomorrowAt": "Morgen, {time}",
-  "reminder.dayAt": "{day}, {time}",
+  "reminder.dayAt": "{day}, {time}", // en
   "reminder.remove": "Erinnerung entfernen",
   "reminder.removed": "Erinnerung entfernt",
   "reminder.badTime": "Wählen Sie eine Zeit zwischen einer Minute ab jetzt und einem Jahr.",
   "reminder.note": "Nur Sie sehen diese Erinnerung. Worum es geht, ist auf Ihren Geräten verschlüsselt: Der Parley-Server speichert nur, wann er Sie erinnern soll.",
-  "reminder.body": "{name}: {text}",
-  "reminder.bodyIn": "{name} in {chat}: {text}",
+  "reminder.body": "{name}: {text}", // en
+  "reminder.bodyIn": "{name} in {chat}: {text}", // en
   "reminder.from": "Eine Nachricht von {name}",
   "reminder.fromIn": "Eine Nachricht von {name} in {chat}",
   "reminder.yours": "Ihre Nachricht",
@@ -327,18 +334,11 @@ export const de: Translation<typeof en> = {
   "select.unfavourited_one": "{count} Chat aus Favoriten entfernt",
   "select.unfavourited_other": "{count} Chats aus Favoriten entfernt",
   "alert.reacted": "Hat auf Ihre Nachricht reagiert",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
   "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.menu": "Chat mit Label versehen",
+  "labels.sheetTitle": "Chat mit Label versehen",
+  "labels.sheetHint": "Haken Sie die Labels an, die dieser Chat haben soll.",
+  "labels.none": "Sie haben noch keine Labels. Erstellen Sie eines und weisen Sie es diesem Chat zu.",
+  "labels.new": "Neues Label",
+  "labels.saved": "Labels gespeichert",
 };

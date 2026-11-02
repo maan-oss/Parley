@@ -99,13 +99,13 @@ export const pl: Translation<typeof en> = {
   "favorites.rowTitle": "Ulubione",
   "favorites.rowHint": "Widoczne w Ulubionych",
   "folders.new": "Nowy folder",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
+  "folders.auto": "Dodawaj automatycznie",
+  "folders.leaveOut": "Pomiń",
+  "folders.rule.groups": "Wszystkie grupy",
+  "folders.rule.direct": "Wszystkie czaty indywidualne",
+  "folders.rule.unread": "Wszystkie nieprzeczytane czaty",
+  "folders.rule.excludeMuted": "Wyciszone czaty",
+  "folders.rule.excludeRead": "Przeczytane czaty",
   "folders.edit": "Edytuj folder",
   "folders.name": "Nazwa folderu",
   "folders.chats": "Czaty w tym folderze",
@@ -370,11 +370,11 @@ export const pl: Translation<typeof en> = {
   "select.unfavourited_few": "Usunięto z ulubionych {count} czaty",
   "select.unfavourited_many": "Usunięto z ulubionych {count} czatów",
   "alert.reacted": "Zareagowano na Twoją wiadomość",
-  "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.on": "Etykiety: {names}",
+  "labels.menu": "Dodaj etykietę",
+  "labels.sheetTitle": "Etykiety czatu",
+  "labels.sheetHint": "Zaznacz etykiety, które ma mieć ten czat.",
+  "labels.none": "Nie masz jeszcze żadnych etykiet. Utwórz etykietę, a potem dodaj ją do tego czatu.",
+  "labels.new": "Nowa etykieta",
+  "labels.saved": "Zapisano etykiety",
 };

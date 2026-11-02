@@ -11,7 +11,7 @@ export const it: Translation<typeof en> = {
   "field.usernameHint": "Da 3 a 24 lettere, numeri, punti o trattini bassi",
   "field.phone": "Numero di telefono (facoltativo)",
   "field.recoveryCode": "Codice di recupero",
-  "field.password": "Password",
+  "field.password": "Password", // en
   "field.newPassword": "Nuova password",
   "field.passwordHint": "Password (almeno {min} caratteri)",
   "field.newPasswordHint": "Nuova password (almeno {min} caratteri)",

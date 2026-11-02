@@ -85,13 +85,13 @@ export const ptPT: Translation<typeof en> = {
   "favorites.rowTitle": "Favorito",
   "favorites.rowHint": "Mostrado em Favoritos",
   "folders.new": "Nova pasta",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
+  "folders.auto": "Adicionar automaticamente",
+  "folders.leaveOut": "Excluir",
+  "folders.rule.groups": "Todos os grupos",
+  "folders.rule.direct": "Todas as conversas individuais",
+  "folders.rule.unread": "Todas as conversas por ler",
+  "folders.rule.excludeMuted": "Conversas silenciadas",
+  "folders.rule.excludeRead": "Conversas que já leu",
   "folders.edit": "Editar pasta",
   "folders.name": "Nome da pasta",
   "folders.chats": "Conversas nesta pasta",
@@ -343,11 +343,11 @@ export const ptPT: Translation<typeof en> = {
   "select.unfavourited_other": "{count} conversas removidas dos favoritos",
   "select.unfavourited_many": "{count} de conversas removidas dos favoritos",
   "alert.reacted": "Reagiu à sua mensagem",
-  "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.on": "Etiquetas: {names}",
+  "labels.menu": "Etiquetar conversa",
+  "labels.sheetTitle": "Etiquetar conversa",
+  "labels.sheetHint": "Selecione as etiquetas que esta conversa deve ter.",
+  "labels.none": "Ainda não tem etiquetas. Crie uma e depois aplique-a a esta conversa.",
+  "labels.new": "Nova etiqueta",
+  "labels.saved": "Etiquetas guardadas",
 };

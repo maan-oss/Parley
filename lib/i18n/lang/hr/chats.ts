@@ -92,13 +92,13 @@ export const hr: Translation<typeof en> = {
   "favorites.rowTitle": "Favorit",
   "favorites.rowHint": "Prikazuje se u Favoritima",
   "folders.new": "Nova mapa",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
+  "folders.auto": "Dodaj automatski",
+  "folders.leaveOut": "Izostavi",
+  "folders.rule.groups": "Sve grupe",
+  "folders.rule.direct": "Svi osobni razgovori",
+  "folders.rule.unread": "Svi nepročitani razgovori",
+  "folders.rule.excludeMuted": "Utišani razgovori",
+  "folders.rule.excludeRead": "Razgovori koje ste pročitali",
   "folders.edit": "Uredi mapu",
   "folders.name": "Naziv mape",
   "folders.chats": "Razgovori u ovoj mapi",
@@ -352,11 +352,11 @@ export const hr: Translation<typeof en> = {
   "select.unfavourited_other": "Uklonjeno iz favorita: {count}",
   "select.unfavourited_few": "Uklonjeno iz favorita: {count}",
   "alert.reacted": "Reakcija na vašu poruku",
-  "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.on": "Oznake: {names}",
+  "labels.menu": "Dodaj oznaku razgovoru",
+  "labels.sheetTitle": "Oznake razgovora",
+  "labels.sheetHint": "Odaberite oznake za ovaj razgovor.",
+  "labels.none": "Još nemate nijednu oznaku. Napravite jednu pa je dodajte ovom razgovoru.",
+  "labels.new": "Nova oznaka",
+  "labels.saved": "Oznake spremljene",
 };

@@ -51,52 +51,60 @@ export const pt: Translation<typeof en> = {
   "rule.tagsAdmins": "{who} mudou as configurações do grupo para permitir que só admins definam etiquetas de membro",
   "rule.tagsAdminsYou": "Você mudou as configurações do grupo para permitir que só admins definam etiquetas de membro",
   "rule.tagsAll": "{who} mudou as configurações do grupo para permitir que todos os membros definam a própria etiqueta de membro",
+  "rule.viralAdmins": "{who} mudou as configurações do grupo para que só admins possam compartilhar mensagens encaminhadas com frequência",
+  "rule.viralAdminsYou": "Você mudou as configurações do grupo para que só admins possam compartilhar mensagens encaminhadas com frequência",
+  "rule.viralAll": "{who} mudou as configurações do grupo para que todos os membros possam compartilhar mensagens encaminhadas com frequência",
+  "rule.viralAllYou": "Você mudou as configurações do grupo para que todos os membros possam compartilhar mensagens encaminhadas com frequência",
   "rule.tagsAllYou": "Você mudou as configurações do grupo para permitir que todos os membros definam a própria etiqueta de membro",
   "historyShared": "{who} compartilhou mensagens recentes com {names}",
   "historySharedYou": "Você compartilhou mensagens recentes com {names}",
   "historySharedWithYou": "{who} compartilhou mensagens recentes com você",
-  "rule.viralAdmins": "{who} changed this group's settings to allow only admins to share messages forwarded many times", // en
-  "rule.viralAdminsYou": "You changed this group's settings to allow only admins to share messages forwarded many times", // en
-  "rule.viralAll": "{who} changed this group's settings to allow all members to share messages forwarded many times", // en
-  "rule.viralAllYou": "You changed this group's settings to allow all members to share messages forwarded many times", // en
-  "family.started": "You now supervise {teen}’s account. Alerts about it come here. You can’t see their messages.", // en
-  "family.startedTeen": "{parent} now supervises your account. They can’t read your messages or see who you talk to. Settings → Family shows exactly what they can see.", // en
-  "family.changed": "You changed {teen}’s family settings", // en
-  "family.changedTeen": "{parent} changed your family settings. Settings → Family shows them.", // en
-  "family.inGroup_one": "{teen} is now in a group of {count} person", // en
-  "family.inGroup_other": "{teen} is now in a group of {count} people", // en
-  "family.inGroupTeen_one": "{parent} was told you’re now in a group of {count} person", // en
-  "family.inGroupTeen_other": "{parent} was told you’re now in a group of {count} people", // en
-  "family.leftGroup_one": "{teen} left a group of {count} person", // en
-  "family.leftGroup_other": "{teen} left a group of {count} people", // en
-  "family.leftGroupTeen_one": "{parent} was told you left a group of {count} person", // en
-  "family.leftGroupTeen_other": "{parent} was told you left a group of {count} people", // en
-  "family.removedGroup_one": "{teen} was removed from a group of {count} person", // en
-  "family.removedGroup_other": "{teen} was removed from a group of {count} people", // en
-  "family.removedGroupTeen_one": "{parent} was told you were removed from a group of {count} person", // en
-  "family.removedGroupTeen_other": "{parent} was told you were removed from a group of {count} people", // en
-  "family.groupSize": "A group {teen} is in has reached {size} people", // en
-  "family.groupSizeTeen": "{parent} was told a group you’re in has reached {size} people", // en
-  "family.request": "{teen} got a message request", // en
-  "family.requestTeen": "{parent} was told you got a message request", // en
-  "family.askMessage": "Someone new wants to message {teen}. Open Settings → Family to say yes or no.", // en
-  "family.askMessageTeen": "Someone new wants to message you. {parent} was asked to say yes or no first.", // en
-  "family.askGroup_one": "Someone wants to add {teen} to a group of {count} person. Open Settings → Family to say yes or no.", // en
-  "family.askGroup_other": "Someone wants to add {teen} to a group of {count} people. Open Settings → Family to say yes or no.", // en
-  "family.askGroupTeen_one": "Someone wants to add you to a group of {count} person. {parent} was asked to say yes or no first.", // en
-  "family.askGroupTeen_other": "Someone wants to add you to a group of {count} people. {parent} was asked to say yes or no first.", // en
-  "family.allowedMessage": "You said yes to a message request for {teen}. It’s theirs to accept or not.", // en
-  "family.allowedMessageTeen": "{parent} said yes to a message request. It’s in your message requests, for you to accept or not.", // en
-  "family.declinedMessage": "You said no to a message request for {teen}", // en
-  "family.declinedMessageTeen": "{parent} said no to a message request for you", // en
-  "family.allowedGroup": "You said yes to adding {teen} to a group", // en
-  "family.allowedGroupTeen": "{parent} said yes to adding you to a group", // en
-  "family.declinedGroup": "You said no to adding {teen} to a group", // en
-  "family.declinedGroupTeen": "{parent} said no to adding you to a group", // en
-  "family.endAsked": "{teen} asked to end supervision. It ends in 7 days, or now if you agree in Settings → Family.", // en
-  "family.endAskedTeen": "You asked to end supervision, and {parent} was told. It ends in 7 days, or sooner if they agree.", // en
-  "family.endKept": "{teen} chose to keep supervision", // en
-  "family.endKeptTeen": "You chose to keep supervision, and {parent} was told", // en
-  "family.ended": "Supervision of {teen}’s account has ended. Their settings are theirs to change again.", // en
-  "family.endedTeen": "Supervision by {parent} has ended. Your settings are yours to change again.", // en
+  "family.started": "Você agora supervisiona a conta de {teen}. Os alertas sobre ela chegam aqui. Você não pode ver as mensagens.",
+  "family.startedTeen": "{parent} agora supervisiona sua conta. Essa pessoa não pode ler suas mensagens nem ver com quem você fala. Em Configurações → Família você vê exatamente o que ela pode ver.",
+  "family.changed": "Você alterou as configurações de família de {teen}",
+  "family.changedTeen": "{parent} alterou suas configurações de família. Veja em Configurações → Família.",
+  "family.inGroup_one": "{teen} agora está em um grupo de {count} pessoa",
+  "family.inGroup_other": "{teen} agora está em um grupo de {count} pessoas",
+  "family.inGroup_many": "{teen} agora está em um grupo de {count} pessoas",
+  "family.inGroupTeen_one": "Aviso enviado a {parent}: você agora está em um grupo de {count} pessoa",
+  "family.inGroupTeen_other": "Aviso enviado a {parent}: você agora está em um grupo de {count} pessoas",
+  "family.inGroupTeen_many": "Aviso enviado a {parent}: você agora está em um grupo de {count} pessoas",
+  "family.leftGroup_one": "{teen} saiu de um grupo de {count} pessoa",
+  "family.leftGroup_other": "{teen} saiu de um grupo de {count} pessoas",
+  "family.leftGroup_many": "{teen} saiu de um grupo de {count} pessoas",
+  "family.leftGroupTeen_one": "Aviso enviado a {parent}: você saiu de um grupo de {count} pessoa",
+  "family.leftGroupTeen_other": "Aviso enviado a {parent}: você saiu de um grupo de {count} pessoas",
+  "family.leftGroupTeen_many": "Aviso enviado a {parent}: você saiu de um grupo de {count} pessoas",
+  "family.removedGroup_one": "{teen} foi removido de um grupo de {count} pessoa",
+  "family.removedGroup_other": "{teen} foi removido de um grupo de {count} pessoas",
+  "family.removedGroup_many": "{teen} foi removido de um grupo de {count} pessoas",
+  "family.removedGroupTeen_one": "Aviso enviado a {parent}: removeram você de um grupo de {count} pessoa",
+  "family.removedGroupTeen_other": "Aviso enviado a {parent}: removeram você de um grupo de {count} pessoas",
+  "family.removedGroupTeen_many": "Aviso enviado a {parent}: removeram você de um grupo de {count} pessoas",
+  "family.groupSize": "Um grupo em que {teen} está chegou a {size} pessoas",
+  "family.groupSizeTeen": "Aviso enviado a {parent}: um grupo em que você está chegou a {size} pessoas",
+  "family.request": "{teen} recebeu uma solicitação de mensagem",
+  "family.requestTeen": "Aviso enviado a {parent}: você recebeu uma solicitação de mensagem",
+  "family.askMessage": "Alguém novo quer enviar mensagem para {teen}. Abra Configurações → Família para aceitar ou recusar.",
+  "family.askMessageTeen": "Alguém novo quer falar com você. Primeiro, {parent} precisa aceitar ou recusar.",
+  "family.askGroup_one": "Alguém quer adicionar {teen} a um grupo de {count} pessoa. Abra Configurações → Família para aceitar ou recusar.",
+  "family.askGroup_other": "Alguém quer adicionar {teen} a um grupo de {count} pessoas. Abra Configurações → Família para aceitar ou recusar.",
+  "family.askGroup_many": "Alguém quer adicionar {teen} a um grupo de {count} pessoas. Abra Configurações → Família para aceitar ou recusar.",
+  "family.askGroupTeen_one": "Alguém quer adicionar você a um grupo de {count} pessoa. Primeiro, {parent} precisa aceitar ou recusar.",
+  "family.askGroupTeen_other": "Alguém quer adicionar você a um grupo de {count} pessoas. Primeiro, {parent} precisa aceitar ou recusar.",
+  "family.askGroupTeen_many": "Alguém quer adicionar você a um grupo de {count} pessoas. Primeiro, {parent} precisa aceitar ou recusar.",
+  "family.allowedMessage": "Você aceitou uma solicitação de mensagem para {teen}. Cabe a essa pessoa aceitar ou não.",
+  "family.allowedMessageTeen": "{parent} aceitou uma solicitação de mensagem. Ela está nas suas solicitações de mensagem, para você aceitar ou não.",
+  "family.declinedMessage": "Você recusou uma solicitação de mensagem para {teen}",
+  "family.declinedMessageTeen": "{parent} recusou uma solicitação de mensagem para você",
+  "family.allowedGroup": "Você aceitou adicionar {teen} a um grupo",
+  "family.allowedGroupTeen": "{parent} aceitou adicionar você a um grupo",
+  "family.declinedGroup": "Você recusou adicionar {teen} a um grupo",
+  "family.declinedGroupTeen": "{parent} recusou adicionar você a um grupo",
+  "family.endAsked": "{teen} pediu para encerrar a supervisão. Ela termina em 7 dias, ou agora, se você concordar em Configurações → Família.",
+  "family.endAskedTeen": "Você pediu para encerrar a supervisão e um aviso foi enviado a {parent}. Ela termina em 7 dias, ou antes, se essa pessoa concordar.",
+  "family.endKept": "{teen} escolheu manter a supervisão",
+  "family.endKeptTeen": "Você escolheu manter a supervisão e um aviso foi enviado a {parent}",
+  "family.ended": "A supervisão da conta de {teen} terminou. Agora só essa pessoa altera as próprias configurações.",
+  "family.endedTeen": "A supervisão de {parent} terminou. Agora só você altera as suas configurações.",
 };

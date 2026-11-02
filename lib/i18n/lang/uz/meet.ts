@@ -127,7 +127,7 @@ export const uz: Translation<typeof en> = {
   "reason.nearbyUnder": "Siz tomondan 1 km dan kam",
   "reason.language": "Gaplashadi: {languages}",
   "reason.interest": "Yoqtiradi: {interests}",
-  "reason.mutual_one": "{count} friend in common", // en
+  "reason.mutual_one": "{count} ta umumiy do‘st",
   "reason.mutual_other": "{count} ta umumiy do‘st",
   "sayHi.title": "{name} ga salom yuborish",
   "sayHi.text": "Xohlasangiz, qisqa izoh qo‘shing. {name} qabul qilishi yoki rad etishi mumkin. Rad etsa, boshqa hech kimga xabar berilmaydi va {days} kundan keyin yana so‘rashingiz mumkin.",
@@ -170,15 +170,15 @@ export const uz: Translation<typeof en> = {
   "translate.same": "Bu xabar allaqachon {language} tilida.",
   "translate.autoTitle": "Yangi xabarlarni tarjima qilish",
   "translate.autoText": "Bu suhbatdagi boshqalarning xabarlari kelgach, {language} tilida ko‘rinadi. Tarjimani faqat siz ko‘rasiz.",
-  "translate.labelPhone": "Translated to {language} on this phone", // en
-  "translate.labelDevice": "Translated to {language} on this device", // en
-  "translate.labelServer": "Translated to {language} by Parley’s server", // en
-  "translate.downloading": "Getting {language} ready on this device…", // en
-  "translate.downloadingPercent": "Getting {language} ready on this device… {percent}", // en
-  "translate.downloadingPhone": "Getting {language} ready on this phone…", // en
-  "translate.tapToStart": "Translate to {language} on this device", // en
-  "translate.serverTitle": "Translate with Parley’s server?", // en
-  "translate.serverBody": "The message’s words leave this device for translating, and aren’t kept.", // en
-  "translate.serverBodyPhone": "The message’s words leave your phone for translating, and aren’t kept.", // en
-  "translate.notNow": "Not now", // en
+  "translate.labelPhone": "Shu telefonda {language} tiliga tarjima qilindi",
+  "translate.labelDevice": "Shu qurilmada {language} tiliga tarjima qilindi",
+  "translate.labelServer": "Parley serveri {language} tiliga tarjima qildi",
+  "translate.downloading": "{language} shu qurilmada tayyorlanmoqda…",
+  "translate.downloadingPercent": "{language} shu qurilmada tayyorlanmoqda… {percent}",
+  "translate.downloadingPhone": "{language} shu telefonda tayyorlanmoqda…",
+  "translate.tapToStart": "Shu qurilmada {language} tiliga tarjima qilish",
+  "translate.serverTitle": "Parley serveri orqali tarjima qilinsinmi?",
+  "translate.serverBody": "Xabarning so‘zlari tarjima uchun shu qurilmadan chiqadi va saqlanmaydi.",
+  "translate.serverBodyPhone": "Xabarning so‘zlari tarjima uchun telefoningizdan chiqadi va saqlanmaydi.",
+  "translate.notNow": "Hozir emas",
 };

@@ -13,7 +13,7 @@ export const es: Translation<typeof en> = {
   "close": "Cerrar",
   "search": "Buscar",
   "loading": "Cargando…",
-  "error": "Error",
+  "error": "Error", // en
   "menu": "Menú",
   "copy": "Copiar",
   "copied": "Copiado",
@@ -32,12 +32,12 @@ export const es: Translation<typeof en> = {
   "presence.lastSeenToday": "últ. vez hoy a las {time}",
   "presence.lastSeenYesterday": "últ. vez ayer a las {time}",
   "presence.lastSeenOn": "últ. vez el {date}",
-  "size.bytes": "{n} B",
-  "size.kilobytes": "{n} KB",
-  "size.megabytes": "{n} MB",
-  "size.gigabytes": "{n} GB",
+  "size.bytes": "{n} B", // en
+  "size.kilobytes": "{n} KB", // en
+  "size.megabytes": "{n} MB", // en
+  "size.gigabytes": "{n} GB", // en
   "languageName.en": "Inglés",
-  "languageName.hi": "Hindi",
+  "languageName.hi": "Hindi", // en
   "languageName.es": "Español",
   "languageName.fr": "Francés",
   "languageName.pt": "Portugués (Brasil)",
@@ -57,12 +57,12 @@ export const es: Translation<typeof en> = {
   "languageName.da": "Danés",
   "languageName.nl": "Neerlandés",
   "languageName.et": "Estonio",
-  "languageName.fil": "Filipino",
+  "languageName.fil": "Filipino", // en
   "languageName.fi": "Finés",
   "languageName.ka": "Georgiano",
   "languageName.de": "Alemán",
   "languageName.el": "Griego",
-  "languageName.ha": "Hausa",
+  "languageName.ha": "Hausa", // en
   "languageName.he": "Hebreo",
   "languageName.hu": "Húngaro",
   "languageName.id": "Indonesio",
@@ -71,15 +71,15 @@ export const es: Translation<typeof en> = {
   "languageName.ja": "Japonés",
   "languageName.kn": "Canarés",
   "languageName.kk": "Kazajo",
-  "languageName.rw": "Kinyarwanda",
+  "languageName.rw": "Kinyarwanda", // en
   "languageName.ko": "Coreano",
   "languageName.ky": "Kirguís",
-  "languageName.lo": "Lao",
+  "languageName.lo": "Lao", // en
   "languageName.lv": "Letón",
   "languageName.lt": "Lituano",
   "languageName.mk": "Macedonio",
   "languageName.ms": "Malayo",
-  "languageName.ml": "Malayalam",
+  "languageName.ml": "Malayalam", // en
   "languageName.mr": "Maratí",
   "languageName.nb": "Noruego",
   "languageName.ps": "Pastún",
@@ -95,12 +95,12 @@ export const es: Translation<typeof en> = {
   "languageName.sl": "Esloveno",
   "languageName.sw": "Suajili",
   "languageName.sv": "Sueco",
-  "languageName.ta": "Tamil",
-  "languageName.te": "Telugu",
+  "languageName.ta": "Tamil", // en
+  "languageName.te": "Telugu", // en
   "languageName.th": "Tailandés",
   "languageName.tr": "Turco",
   "languageName.uk": "Ucraniano",
-  "languageName.ur": "Urdu",
+  "languageName.ur": "Urdu", // en
   "languageName.uz": "Uzbeko",
   "languageName.vi": "Vietnamita",
   "languageName.zu": "Zulú",
@@ -109,8 +109,8 @@ export const es: Translation<typeof en> = {
   "languageAll": "Todos los idiomas",
   "languageNone": "Ningún idioma coincide con «{query}»",
   "languageButton": "Idioma: {name}",
-  "title.page": "{page} · Parley",
-  "title.unread": "({count}) {title}",
+  "title.page": "{page} · Parley", // en
+  "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "Página no encontrada",
   "notFound.title": "Esta página no está aquí",
   "notFound.text": "Puede que el enlace esté roto o que la página se haya movido. Tus chats siguen donde los dejaste.",

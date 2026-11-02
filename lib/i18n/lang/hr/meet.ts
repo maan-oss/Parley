@@ -21,7 +21,7 @@ export const hr: Translation<typeof en> = {
   "interest.faith": "Vjera",
   "interest.parenting": "Roditeljstvo",
   "interest.food": "Hrana",
-  "interest.fitness": "Fitness", // en
+  "interest.fitness": "Fitnes",
   "interest.gardening": "Vrtlarstvo",
   "interest.pets": "Kućni ljubimci",
   "interest.volunteering": "Volontiranje",
@@ -128,7 +128,7 @@ export const hr: Translation<typeof en> = {
   "reason.nearbyUnder": "Manje od 1 km od vas",
   "reason.language": "Govori {languages}",
   "reason.interest": "Voli {interests}",
-  "reason.mutual_one": "{count} friend in common", // en
+  "reason.mutual_one": "{count} zajednički prijatelj",
   "reason.mutual_other": "{count} zajedničkih prijatelja",
   "reason.mutual_few": "{count} zajednička prijatelja",
   "sayHi.title": "Pozdravite {name}",
@@ -172,15 +172,15 @@ export const hr: Translation<typeof en> = {
   "translate.same": "Ova poruka već je na jeziku: {language}.",
   "translate.autoTitle": "Prevodi nove poruke",
   "translate.autoText": "Poruke drugih u ovom razgovoru pojavljuju se na jeziku: {language} čim stignu. Prijevod vidite samo vi.",
-  "translate.labelPhone": "Translated to {language} on this phone", // en
-  "translate.labelDevice": "Translated to {language} on this device", // en
-  "translate.labelServer": "Translated to {language} by Parley’s server", // en
-  "translate.downloading": "Getting {language} ready on this device…", // en
-  "translate.downloadingPercent": "Getting {language} ready on this device… {percent}", // en
-  "translate.downloadingPhone": "Getting {language} ready on this phone…", // en
-  "translate.tapToStart": "Translate to {language} on this device", // en
-  "translate.serverTitle": "Translate with Parley’s server?", // en
-  "translate.serverBody": "The message’s words leave this device for translating, and aren’t kept.", // en
-  "translate.serverBodyPhone": "The message’s words leave your phone for translating, and aren’t kept.", // en
-  "translate.notNow": "Not now", // en
+  "translate.labelPhone": "Prevedeno: {language}, na ovom telefonu",
+  "translate.labelDevice": "Prevedeno: {language}, na ovom uređaju",
+  "translate.labelServer": "Prevedeno: {language}, putem Parleyjeva poslužitelja",
+  "translate.downloading": "Priprema se jezik: {language} na ovom uređaju…",
+  "translate.downloadingPercent": "Priprema se jezik: {language} na ovom uređaju… {percent}",
+  "translate.downloadingPhone": "Priprema se jezik: {language} na ovom telefonu…",
+  "translate.tapToStart": "Prevedi na ovom uređaju: {language}",
+  "translate.serverTitle": "Prevesti putem Parleyjeva poslužitelja?",
+  "translate.serverBody": "Riječi iz poruke napuštaju ovaj uređaj radi prevođenja i ne zadržavaju se.",
+  "translate.serverBodyPhone": "Riječi iz poruke napuštaju vaš telefon radi prevođenja i ne zadržavaju se.",
+  "translate.notNow": "Ne sada",
 };

@@ -85,6 +85,13 @@ export const vi: Translation<typeof en> = {
   "favorites.rowTitle": "Yêu thích",
   "favorites.rowHint": "Hiện trong Yêu thích",
   "folders.new": "Thư mục mới",
+  "folders.auto": "Tự động thêm",
+  "folders.leaveOut": "Loại trừ",
+  "folders.rule.groups": "Tất cả nhóm",
+  "folders.rule.direct": "Tất cả trò chuyện riêng",
+  "folders.rule.unread": "Tất cả trò chuyện chưa đọc",
+  "folders.rule.excludeMuted": "Trò chuyện đã tắt thông báo",
+  "folders.rule.excludeRead": "Trò chuyện bạn đã đọc",
   "folders.edit": "Sửa thư mục",
   "folders.name": "Tên thư mục",
   "folders.chats": "Trò chuyện trong thư mục này",
@@ -133,11 +140,11 @@ export const vi: Translation<typeof en> = {
   "desktop.title": "Parley cho máy tính",
   "desktop.hint": "Chọn một trò chuyện để bắt đầu. Dùng {keys} để tìm trong mọi trò chuyện và tin nhắn.",
   "desktop.signedIn": "Đã đăng nhập với tên {name}",
-  "keys.ctrl": "Ctrl",
-  "keys.alt": "Alt",
-  "keys.shift": "Shift",
-  "keys.enter": "Enter",
-  "keys.esc": "Esc",
+  "keys.ctrl": "Ctrl", // en
+  "keys.alt": "Alt", // en
+  "keys.shift": "Shift", // en
+  "keys.enter": "Enter", // en
+  "keys.esc": "Esc", // en
   "keys.space": "Phím cách",
   "new.search": "Tên, tên người dùng hoặc số điện thoại",
   "new.broadcastHint": "Gửi một tin nhắn cho nhiều người",
@@ -169,7 +176,7 @@ export const vi: Translation<typeof en> = {
   "nav.calls": "Cuộc gọi",
   "nav.settings": "Cài đặt",
   "nav.updatesNew": "{label}, có cập nhật mới",
-  "nav.badgeMax": "{count}+",
+  "nav.badgeMax": "{count}+", // en
   "nav.profile": "Hồ sơ của bạn",
   "nav.search": "Tìm kiếm (Ctrl K)",
   "nav.themeLight": "Giao diện: sáng",
@@ -188,7 +195,7 @@ export const vi: Translation<typeof en> = {
   "palette.fromYou": "Bạn: {text}",
   "palette.contact": "Liên hệ",
   "palette.group": "Nhóm",
-  "palette.messageIn": "{chat} · {sender}",
+  "palette.messageIn": "{chat} · {sender}", // en
   "palette.noMatch": "Không có gì khớp với “{query}”.",
   "palette.move": "di chuyển",
   "palette.open": "mở",
@@ -196,7 +203,7 @@ export const vi: Translation<typeof en> = {
   "alert.locked": "Tin nhắn mới trong trò chuyện đã khóa",
   "alert.newMessage": "Tin nhắn mới",
   "alert.mentioned": "{name} đã nhắc đến bạn trong {chat}",
-  "alert.fromSender": "{name}: {text}",
+  "alert.fromSender": "{name}: {text}", // en
   "refreshed": "Đã cập nhật mới nhất",
   "search.archived": "Tìm trong trò chuyện đã lưu trữ",
   "search.messages": "Tin nhắn",
@@ -276,12 +283,12 @@ export const vi: Translation<typeof en> = {
   "reminder.setAt": "Nhắc tôi {when}",
   "reminder.setFor": "Đã đặt lời nhắc vào {when}",
   "reminder.tomorrowAt": "Ngày mai, {time}",
-  "reminder.dayAt": "{day}, {time}",
+  "reminder.dayAt": "{day}, {time}", // en
   "reminder.remove": "Xóa lời nhắc",
   "reminder.removed": "Đã xóa lời nhắc",
   "reminder.badTime": "Hãy chọn thời gian từ một phút nữa đến một năm tới.",
   "reminder.note": "Chỉ bạn thấy lời nhắc này. Nội dung được mã hóa trên thiết bị của bạn: máy chủ Parley chỉ biết khi nào cần nhắc bạn.",
-  "reminder.body": "{name}: {text}",
+  "reminder.body": "{name}: {text}", // en
   "reminder.bodyIn": "{name} trong {chat}: {text}",
   "reminder.from": "Tin nhắn từ {name}",
   "reminder.fromIn": "Tin nhắn từ {name} trong {chat}",
@@ -327,18 +334,11 @@ export const vi: Translation<typeof en> = {
   "select.unfavourited_one": "Đã bỏ {count} trò chuyện khỏi Yêu thích",
   "select.unfavourited_other": "Đã bỏ {count} trò chuyện khỏi Yêu thích",
   "alert.reacted": "Đã bày tỏ cảm xúc về tin nhắn của bạn",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
-  "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.on": "Nhãn: {names}",
+  "labels.menu": "Gắn nhãn trò chuyện",
+  "labels.sheetTitle": "Gắn nhãn trò chuyện",
+  "labels.sheetHint": "Đánh dấu các nhãn mà trò chuyện này nên có.",
+  "labels.none": "Bạn chưa có nhãn nào. Hãy tạo một nhãn rồi gắn vào trò chuyện này.",
+  "labels.new": "Nhãn mới",
+  "labels.saved": "Đã lưu nhãn",
 };

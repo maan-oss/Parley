@@ -51,52 +51,52 @@ export const zhCN: Translation<typeof en> = {
   "rule.tagsAdmins": "{who} 已更改群组设置，仅允许管理员设置成员标签",
   "rule.tagsAdminsYou": "你已更改群组设置，仅允许管理员设置成员标签",
   "rule.tagsAll": "{who} 已更改群组设置，允许所有成员设置自己的成员标签",
+  "rule.viralAdmins": "{who} 将此群组的设置改为仅管理员可以分享多次转发的消息",
+  "rule.viralAdminsYou": "你将此群组的设置改为仅管理员可以分享多次转发的消息",
+  "rule.viralAll": "{who} 将此群组的设置改为允许所有成员分享多次转发的消息",
+  "rule.viralAllYou": "你将此群组的设置改为允许所有成员分享多次转发的消息",
   "rule.tagsAllYou": "你已更改群组设置，允许所有成员设置自己的成员标签",
   "historyShared": "{who} 与 {names} 分享了最近的消息",
   "historySharedYou": "你与 {names} 分享了最近的消息",
   "historySharedWithYou": "{who} 与你分享了最近的消息",
-  "rule.viralAdmins": "{who} changed this group's settings to allow only admins to share messages forwarded many times", // en
-  "rule.viralAdminsYou": "You changed this group's settings to allow only admins to share messages forwarded many times", // en
-  "rule.viralAll": "{who} changed this group's settings to allow all members to share messages forwarded many times", // en
-  "rule.viralAllYou": "You changed this group's settings to allow all members to share messages forwarded many times", // en
-  "family.started": "You now supervise {teen}’s account. Alerts about it come here. You can’t see their messages.", // en
-  "family.startedTeen": "{parent} now supervises your account. They can’t read your messages or see who you talk to. Settings → Family shows exactly what they can see.", // en
-  "family.changed": "You changed {teen}’s family settings", // en
-  "family.changedTeen": "{parent} changed your family settings. Settings → Family shows them.", // en
-  "family.inGroup_one": "{teen} is now in a group of {count} person", // en
-  "family.inGroup_other": "{teen} is now in a group of {count} people", // en
-  "family.inGroupTeen_one": "{parent} was told you’re now in a group of {count} person", // en
-  "family.inGroupTeen_other": "{parent} was told you’re now in a group of {count} people", // en
-  "family.leftGroup_one": "{teen} left a group of {count} person", // en
-  "family.leftGroup_other": "{teen} left a group of {count} people", // en
-  "family.leftGroupTeen_one": "{parent} was told you left a group of {count} person", // en
-  "family.leftGroupTeen_other": "{parent} was told you left a group of {count} people", // en
-  "family.removedGroup_one": "{teen} was removed from a group of {count} person", // en
-  "family.removedGroup_other": "{teen} was removed from a group of {count} people", // en
-  "family.removedGroupTeen_one": "{parent} was told you were removed from a group of {count} person", // en
-  "family.removedGroupTeen_other": "{parent} was told you were removed from a group of {count} people", // en
-  "family.groupSize": "A group {teen} is in has reached {size} people", // en
-  "family.groupSizeTeen": "{parent} was told a group you’re in has reached {size} people", // en
-  "family.request": "{teen} got a message request", // en
-  "family.requestTeen": "{parent} was told you got a message request", // en
-  "family.askMessage": "Someone new wants to message {teen}. Open Settings → Family to say yes or no.", // en
-  "family.askMessageTeen": "Someone new wants to message you. {parent} was asked to say yes or no first.", // en
-  "family.askGroup_one": "Someone wants to add {teen} to a group of {count} person. Open Settings → Family to say yes or no.", // en
-  "family.askGroup_other": "Someone wants to add {teen} to a group of {count} people. Open Settings → Family to say yes or no.", // en
-  "family.askGroupTeen_one": "Someone wants to add you to a group of {count} person. {parent} was asked to say yes or no first.", // en
-  "family.askGroupTeen_other": "Someone wants to add you to a group of {count} people. {parent} was asked to say yes or no first.", // en
-  "family.allowedMessage": "You said yes to a message request for {teen}. It’s theirs to accept or not.", // en
-  "family.allowedMessageTeen": "{parent} said yes to a message request. It’s in your message requests, for you to accept or not.", // en
-  "family.declinedMessage": "You said no to a message request for {teen}", // en
-  "family.declinedMessageTeen": "{parent} said no to a message request for you", // en
-  "family.allowedGroup": "You said yes to adding {teen} to a group", // en
-  "family.allowedGroupTeen": "{parent} said yes to adding you to a group", // en
-  "family.declinedGroup": "You said no to adding {teen} to a group", // en
-  "family.declinedGroupTeen": "{parent} said no to adding you to a group", // en
-  "family.endAsked": "{teen} asked to end supervision. It ends in 7 days, or now if you agree in Settings → Family.", // en
-  "family.endAskedTeen": "You asked to end supervision, and {parent} was told. It ends in 7 days, or sooner if they agree.", // en
-  "family.endKept": "{teen} chose to keep supervision", // en
-  "family.endKeptTeen": "You chose to keep supervision, and {parent} was told", // en
-  "family.ended": "Supervision of {teen}’s account has ended. Their settings are theirs to change again.", // en
-  "family.endedTeen": "Supervision by {parent} has ended. Your settings are yours to change again.", // en
+  "family.started": "你现在监护 {teen} 的账号。相关提醒会发送到这里。你看不到对方的消息。",
+  "family.startedTeen": "{parent} 现在监护你的账号。对方无法阅读你的消息，也看不到你和谁聊天。“设置”→“家庭”会准确显示对方能看到什么。",
+  "family.changed": "你更改了 {teen} 的家庭设置",
+  "family.changedTeen": "{parent} 更改了你的家庭设置。可在“设置”→“家庭”中查看。",
+  "family.inGroup_one": "{teen} 加入了一个 {count} 人的群组",
+  "family.inGroup_other": "{teen} 加入了一个 {count} 人的群组",
+  "family.inGroupTeen_one": "{parent} 已收到通知：你加入了一个 {count} 人的群组",
+  "family.inGroupTeen_other": "{parent} 已收到通知：你加入了一个 {count} 人的群组",
+  "family.leftGroup_one": "{teen} 退出了一个 {count} 人的群组",
+  "family.leftGroup_other": "{teen} 退出了一个 {count} 人的群组",
+  "family.leftGroupTeen_one": "{parent} 已收到通知：你退出了一个 {count} 人的群组",
+  "family.leftGroupTeen_other": "{parent} 已收到通知：你退出了一个 {count} 人的群组",
+  "family.removedGroup_one": "{teen} 被移出了一个 {count} 人的群组",
+  "family.removedGroup_other": "{teen} 被移出了一个 {count} 人的群组",
+  "family.removedGroupTeen_one": "{parent} 已收到通知：你被移出了一个 {count} 人的群组",
+  "family.removedGroupTeen_other": "{parent} 已收到通知：你被移出了一个 {count} 人的群组",
+  "family.groupSize": "{teen} 所在的一个群组已达到 {size} 人",
+  "family.groupSizeTeen": "{parent} 已收到通知：你所在的一个群组已达到 {size} 人",
+  "family.request": "{teen} 收到了一条消息请求",
+  "family.requestTeen": "{parent} 已收到通知：你收到了一条消息请求",
+  "family.askMessage": "有新用户想给 {teen} 发消息。请打开“设置”→“家庭”，决定同意或拒绝。",
+  "family.askMessageTeen": "有新用户想给你发消息。系统已先询问 {parent} 是否同意。",
+  "family.askGroup_one": "有人想把 {teen} 加入一个 {count} 人的群组。请打开“设置”→“家庭”，决定同意或拒绝。",
+  "family.askGroup_other": "有人想把 {teen} 加入一个 {count} 人的群组。请打开“设置”→“家庭”，决定同意或拒绝。",
+  "family.askGroupTeen_one": "有人想把你加入一个 {count} 人的群组。系统已先询问 {parent} 是否同意。",
+  "family.askGroupTeen_other": "有人想把你加入一个 {count} 人的群组。系统已先询问 {parent} 是否同意。",
+  "family.allowedMessage": "你同意了 {teen} 的消息请求。是否接受由对方自己决定。",
+  "family.allowedMessageTeen": "{parent} 同意了一条消息请求。它在你的消息请求中，是否接受由你决定。",
+  "family.declinedMessage": "你拒绝了 {teen} 的消息请求",
+  "family.declinedMessageTeen": "{parent} 拒绝了你的一条消息请求",
+  "family.allowedGroup": "你同意将 {teen} 加入群组",
+  "family.allowedGroupTeen": "{parent} 同意将你加入群组",
+  "family.declinedGroup": "你拒绝将 {teen} 加入群组",
+  "family.declinedGroupTeen": "{parent} 拒绝将你加入群组",
+  "family.endAsked": "{teen} 申请结束监护。监护将在 7 天后结束；若你在“设置”→“家庭”中同意，则立即结束。",
+  "family.endAskedTeen": "你已申请结束监护，并已通知 {parent}。监护将在 7 天后结束；若对方同意，则会更早结束。",
+  "family.endKept": "{teen} 选择继续接受监护",
+  "family.endKeptTeen": "你选择继续接受监护，并已通知 {parent}",
+  "family.ended": "对 {teen} 账号的监护已结束。对方可以重新自行更改设置。",
+  "family.endedTeen": "{parent} 的监护已结束。你可以重新自行更改设置。",
 };

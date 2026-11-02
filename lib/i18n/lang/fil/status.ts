@@ -246,75 +246,75 @@ export const fil: Translation<typeof en> = {
   "music.part": "Ang bahagi ng kanta na ipe-play",
   "music.dragNote": "I-drag sa kanta para piliin ang 15 segundong ipe-play.",
   "music.another": "Pumili ng iba",
-  "close.title": "Close friends", // en
-  "close.empty": "Choose who gets your close friends updates", // en
-  "close.edit": "Edit your close friends", // en
-  "close.editShort": "Edit", // en
-  "close.note": "When you share an update you can send it to your close friends only. They see a green ring on it, and nobody else gets it, whatever your status privacy says.", // en
-  "close.saved": "Close friends: {who}", // en
-  "close.cleared": "Your close friends list is empty", // en
-  "close.none": "No close friends yet", // en
-  "close.count_one": "{count} close friend", // en
-  "close.count_other": "{count} close friends", // en
-  "tile.closeLabel": "{label}, for close friends", // en
-  "share.whoTitle": "Who gets this update", // en
-  "share.rule": "My status privacy", // en
-  "share.note": "A close friends update goes only to the people on your list, even if your status privacy changes later, and shows a green ring.", // en
-  "schedule.button": "Schedule", // en
-  "schedule.set": "Shares {when}. Change the time", // en
+  "close.title": "Malalapit na kaibigan",
+  "close.empty": "Piliin kung sino ang makakatanggap ng mga update mo para sa malalapit na kaibigan",
+  "close.edit": "I-edit ang malalapit mong kaibigan",
+  "close.editShort": "I-edit",
+  "close.note": "Kapag nagbahagi ka ng update, puwede mo itong ipadala sa malalapit mong kaibigan lang. May berdeng singsing ito para sa kanila, at walang ibang makakatanggap nito, anuman ang sabihin ng privacy ng status mo.",
+  "close.saved": "Malalapit na kaibigan: {who}",
+  "close.cleared": "Walang laman ang listahan ng malalapit mong kaibigan",
+  "close.none": "Wala pang malalapit na kaibigan",
+  "close.count_one": "{count} malapit na kaibigan",
+  "close.count_other": "{count} malalapit na kaibigan",
+  "tile.closeLabel": "{label}, para sa malalapit na kaibigan",
+  "share.whoTitle": "Sino ang makakatanggap ng update na ito",
+  "share.rule": "Privacy ng status ko",
+  "share.note": "Sa mga nasa listahan mo lang mapupunta ang update para sa malalapit na kaibigan, kahit magbago ang privacy ng status mo sa susunod, at may berdeng singsing ito.",
+  "schedule.button": "I-schedule",
+  "schedule.set": "Ibabahagi {when}. Palitan ang oras",
   "schedule.shortWhen": "{day} {time}", // en
-  "schedule.clear": "Share now instead", // en
-  "schedule.title": "Schedule update", // en
-  "schedule.note": "The update is sealed on this device now, so Parley holds it without being able to read it. It’s shared at this time and lasts 24 hours from then. You can change or cancel it from My status.", // en
-  "schedule.confirm": "Schedule for {when}", // en
-  "schedule.shareLater": "Schedule update", // en
-  "schedule.booked": "Update scheduled for {when}", // en
-  "scheduled.title": "Scheduled", // en
-  "scheduled.hidden": "Scheduled on another device", // en
-  "scheduled.label": "Scheduled update: {what}, shares {when}", // en
-  "scheduled.closeLine": "Close friends · {what}", // en
-  "scheduled.edit": "Change the scheduled update", // en
-  "scheduled.cancel": "Cancel the scheduled update", // en
-  "scheduled.editTitle": "Scheduled update", // en
-  "scheduled.editNote": "It’s shared at the new time and lasts 24 hours from then.", // en
-  "scheduled.save": "Save for {when}", // en
-  "scheduled.shareNow": "Share now", // en
-  "scheduled.cancelShort": "Cancel it", // en
-  "scheduled.moved": "Update now shares {when}", // en
-  "scheduled.sharedNow": "Update shared", // en
-  "scheduled.cancelTitle": "Cancel this scheduled update?", // en
-  "scheduled.cancelBody": "It won’t be shared. Its photo or video is deleted from Parley’s server, and nobody it mentions gets a note.", // en
-  "scheduled.keep": "Keep it", // en
-  "scheduled.cancelConfirm": "Cancel update", // en
-  "scheduled.cancelled": "Scheduled update cancelled", // en
-  "scheduled.mentionNote": "Mention in your scheduled update", // en
+  "schedule.clear": "Ibahagi na lang ngayon",
+  "schedule.title": "I-schedule ang update",
+  "schedule.note": "Nakasara na ang update sa device na ito, kaya hawak ito ng Parley nang hindi nababasa. Ibabahagi ito sa oras na ito at tatagal ng 24 oras mula noon. Puwede mo itong baguhin o kanselahin mula sa Ang aking status.",
+  "schedule.confirm": "I-schedule para sa {when}",
+  "schedule.shareLater": "I-schedule ang update",
+  "schedule.booked": "Naka-schedule ang update para sa {when}",
+  "scheduled.title": "Naka-schedule",
+  "scheduled.hidden": "Naka-schedule sa ibang device",
+  "scheduled.label": "Naka-schedule na update: {what}, ibabahagi {when}",
+  "scheduled.closeLine": "Malalapit na kaibigan · {what}",
+  "scheduled.edit": "Baguhin ang naka-schedule na update",
+  "scheduled.cancel": "Kanselahin ang naka-schedule na update",
+  "scheduled.editTitle": "Naka-schedule na update",
+  "scheduled.editNote": "Ibabahagi ito sa bagong oras at tatagal ng 24 oras mula noon.",
+  "scheduled.save": "I-save para sa {when}",
+  "scheduled.shareNow": "Ibahagi ngayon",
+  "scheduled.cancelShort": "Kanselahin ito",
+  "scheduled.moved": "Ibabahagi na ngayon ang update {when}",
+  "scheduled.sharedNow": "Naibahagi ang update",
+  "scheduled.cancelTitle": "Kanselahin ang naka-schedule na update na ito?",
+  "scheduled.cancelBody": "Hindi ito ibabahagi. Buburahin sa server ng Parley ang larawan o video nito, at walang sinumang binanggit ang makakatanggap ng abiso.",
+  "scheduled.keep": "Panatilihin ito",
+  "scheduled.cancelConfirm": "Kanselahin ang update",
+  "scheduled.cancelled": "Nakansela ang naka-schedule na update",
+  "scheduled.mentionNote": "Banggit sa naka-schedule mong update",
   "archive.title": "Archive", // en
-  "archive.open_one": "Archive, {count} update kept on this device", // en
-  "archive.open_other": "Archive, {count} updates kept on this device", // en
-  "archive.rowSub_one": "{count} update kept on this device", // en
-  "archive.rowSub_other": "{count} updates kept on this device", // en
-  "archive.onlyHere": "On this device only", // en
-  "archive.settings": "Archive settings", // en
-  "archive.offTitle": "The archive is off on this device", // en
-  "archive.offText": "New updates aren’t kept here. Turn on “Keep my updates in the archive on this device” to keep them.", // en
-  "archive.emptyTitle": "Nothing in your archive yet", // en
-  "archive.emptyText": "Your updates are kept here after they leave your status, on this device only.", // en
+  "archive.open_one": "Archive, {count} update ang nakaimbak sa device na ito",
+  "archive.open_other": "Archive, {count} update ang nakaimbak sa device na ito",
+  "archive.rowSub_one": "{count} update ang nakaimbak sa device na ito",
+  "archive.rowSub_other": "{count} update ang nakaimbak sa device na ito",
+  "archive.onlyHere": "Sa device na ito lang",
+  "archive.settings": "Mga setting ng archive",
+  "archive.offTitle": "Naka-off ang archive sa device na ito",
+  "archive.offText": "Hindi iniimbak dito ang mga bagong update. I-on ang “Itabi ang mga update ko sa archive sa device na ito” para maitabi ang mga ito.",
+  "archive.emptyTitle": "Wala pang laman ang archive mo",
+  "archive.emptyText": "Dito iniimbak ang mga update mo kapag nawala na ang mga ito sa status mo, sa device na ito lang.",
   "archive.count_one": "{count} update", // en
-  "archive.count_other": "{count} updates", // en
+  "archive.count_other": "{count} update",
   "archive.tile": "{what}, {date}", // en
-  "archive.liveLabel": "{label}, still on your status", // en
-  "archive.viewer": "Archived update", // en
-  "archive.shareAgain": "Share again", // en
-  "archive.delete": "Delete from archive", // en
-  "archive.deleteTitle": "Delete from the archive?", // en
-  "archive.deleteBody": "It’s deleted from this device. If it’s still on your status, it stays there until it expires.", // en
-  "archive.gone": "That update isn’t in the archive on this device any more.", // en
-  "archive.setting": "Keep my updates in the archive on this device", // en
-  "archive.settingNote": "Your updates are kept on this device only, never on Parley’s server, so you can see them and share them again after they expire. Up to your latest {max}. Signing out of this browser clears them.", // en
-  "archive.clear": "Clear the archive on this device", // en
-  "archive.clearTitle": "Clear the archive?", // en
-  "archive.clearBody_one": "{count} update kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearBody_other": "{count} updates kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearConfirm": "Clear", // en
-  "archive.cleared": "Archive cleared", // en
+  "archive.liveLabel": "{label}, nasa status mo pa rin",
+  "archive.viewer": "Naka-archive na update",
+  "archive.shareAgain": "Ibahagi ulit",
+  "archive.delete": "Burahin sa archive",
+  "archive.deleteTitle": "Burahin sa archive?",
+  "archive.deleteBody": "Buburahin ito sa device na ito. Kung nasa status mo pa rin ito, mananatili ito roon hanggang mag-expire.",
+  "archive.gone": "Wala na sa archive sa device na ito ang update na iyon.",
+  "archive.setting": "Itabi ang mga update ko sa archive sa device na ito",
+  "archive.settingNote": "Sa device na ito lang iniimbak ang mga update mo, hindi kailanman sa server ng Parley, kaya makikita mo at maibabahagi ulit ang mga ito pagkatapos mag-expire. Hanggang sa pinakabago mong {max}. Mabubura ang mga ito kapag nag-sign out ka sa browser na ito.",
+  "archive.clear": "I-clear ang archive sa device na ito",
+  "archive.clearTitle": "I-clear ang archive?",
+  "archive.clearBody_one": "Buburahin ang {count} update na nakaimbak sa device na ito. Hindi magbabago ang status mo.",
+  "archive.clearBody_other": "Buburahin ang {count} update na nakaimbak sa device na ito. Hindi magbabago ang status mo.",
+  "archive.clearConfirm": "I-clear",
+  "archive.cleared": "Na-clear ang archive",
 };

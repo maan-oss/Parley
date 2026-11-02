@@ -249,75 +249,80 @@ export const ca: Translation<typeof en> = {
   "music.part": "La part de la cançó que es reprodueix",
   "music.dragNote": "Arrossegui per la cançó per triar els 15 segons que es reprodueixen.",
   "music.another": "Triar-ne una altra",
-  "close.title": "Close friends", // en
-  "close.empty": "Choose who gets your close friends updates", // en
-  "close.edit": "Edit your close friends", // en
-  "close.editShort": "Edit", // en
-  "close.note": "When you share an update you can send it to your close friends only. They see a green ring on it, and nobody else gets it, whatever your status privacy says.", // en
-  "close.saved": "Close friends: {who}", // en
-  "close.cleared": "Your close friends list is empty", // en
-  "close.none": "No close friends yet", // en
-  "close.count_one": "{count} close friend", // en
-  "close.count_other": "{count} close friends", // en
-  "tile.closeLabel": "{label}, for close friends", // en
-  "share.whoTitle": "Who gets this update", // en
-  "share.rule": "My status privacy", // en
-  "share.note": "A close friends update goes only to the people on your list, even if your status privacy changes later, and shows a green ring.", // en
-  "schedule.button": "Schedule", // en
-  "schedule.set": "Shares {when}. Change the time", // en
+  "close.title": "Amics íntims",
+  "close.empty": "Triï qui rep les actualitzacions per als amics íntims",
+  "close.edit": "Editar els amics íntims",
+  "close.editShort": "Editar",
+  "close.note": "Quan comparteix una actualització pot enviar-la només als seus amics íntims. Hi veuen un anell verd, i no la rep ningú més, digui el que digui la privadesa de l’estat.",
+  "close.saved": "Amics íntims: {who}",
+  "close.cleared": "La llista d’amics íntims és buida",
+  "close.none": "Encara no hi ha amics íntims",
+  "close.count_one": "{count} amic íntim",
+  "close.count_other": "{count} amics íntims",
+  "close.count_many": "{count} d’amics íntims",
+  "tile.closeLabel": "{label}, per als amics íntims",
+  "share.whoTitle": "Qui rep aquesta actualització",
+  "share.rule": "La meva privadesa de l’estat",
+  "share.note": "Una actualització per als amics íntims només va a les persones de la seva llista, encara que la privadesa de l’estat canviï més endavant, i mostra un anell verd.",
+  "schedule.button": "Programar",
+  "schedule.set": "Es compartirà {when}. Canviar l’hora",
   "schedule.shortWhen": "{day} {time}", // en
-  "schedule.clear": "Share now instead", // en
-  "schedule.title": "Schedule update", // en
-  "schedule.note": "The update is sealed on this device now, so Parley holds it without being able to read it. It’s shared at this time and lasts 24 hours from then. You can change or cancel it from My status.", // en
-  "schedule.confirm": "Schedule for {when}", // en
-  "schedule.shareLater": "Schedule update", // en
-  "schedule.booked": "Update scheduled for {when}", // en
-  "scheduled.title": "Scheduled", // en
-  "scheduled.hidden": "Scheduled on another device", // en
-  "scheduled.label": "Scheduled update: {what}, shares {when}", // en
-  "scheduled.closeLine": "Close friends · {what}", // en
-  "scheduled.edit": "Change the scheduled update", // en
-  "scheduled.cancel": "Cancel the scheduled update", // en
-  "scheduled.editTitle": "Scheduled update", // en
-  "scheduled.editNote": "It’s shared at the new time and lasts 24 hours from then.", // en
-  "scheduled.save": "Save for {when}", // en
-  "scheduled.shareNow": "Share now", // en
-  "scheduled.cancelShort": "Cancel it", // en
-  "scheduled.moved": "Update now shares {when}", // en
-  "scheduled.sharedNow": "Update shared", // en
-  "scheduled.cancelTitle": "Cancel this scheduled update?", // en
-  "scheduled.cancelBody": "It won’t be shared. Its photo or video is deleted from Parley’s server, and nobody it mentions gets a note.", // en
-  "scheduled.keep": "Keep it", // en
-  "scheduled.cancelConfirm": "Cancel update", // en
-  "scheduled.cancelled": "Scheduled update cancelled", // en
-  "scheduled.mentionNote": "Mention in your scheduled update", // en
-  "archive.title": "Archive", // en
-  "archive.open_one": "Archive, {count} update kept on this device", // en
-  "archive.open_other": "Archive, {count} updates kept on this device", // en
-  "archive.rowSub_one": "{count} update kept on this device", // en
-  "archive.rowSub_other": "{count} updates kept on this device", // en
-  "archive.onlyHere": "On this device only", // en
-  "archive.settings": "Archive settings", // en
-  "archive.offTitle": "The archive is off on this device", // en
-  "archive.offText": "New updates aren’t kept here. Turn on “Keep my updates in the archive on this device” to keep them.", // en
-  "archive.emptyTitle": "Nothing in your archive yet", // en
-  "archive.emptyText": "Your updates are kept here after they leave your status, on this device only.", // en
-  "archive.count_one": "{count} update", // en
-  "archive.count_other": "{count} updates", // en
+  "schedule.clear": "Compartir ara",
+  "schedule.title": "Programar l’actualització",
+  "schedule.note": "L’actualització es segella ara en aquest dispositiu, de manera que Parley la guarda sense poder-la llegir. Es comparteix a l’hora indicada i dura 24 hores a partir d’aquell moment. Pot canviar-la o cancel·lar-la des d’El meu estat.",
+  "schedule.confirm": "Programar per a {when}",
+  "schedule.shareLater": "Programar l’actualització",
+  "schedule.booked": "Actualització programada per a {when}",
+  "scheduled.title": "Programades",
+  "scheduled.hidden": "Programada en un altre dispositiu",
+  "scheduled.label": "Actualització programada: {what}, es compartirà {when}",
+  "scheduled.closeLine": "Amics íntims · {what}",
+  "scheduled.edit": "Canviar l’actualització programada",
+  "scheduled.cancel": "Cancel·lar l’actualització programada",
+  "scheduled.editTitle": "Actualització programada",
+  "scheduled.editNote": "Es comparteix a la nova hora i dura 24 hores a partir d’aquell moment.",
+  "scheduled.save": "Desar per a {when}",
+  "scheduled.shareNow": "Compartir ara",
+  "scheduled.cancelShort": "Cancel·lar-la",
+  "scheduled.moved": "L’actualització es compartirà {when}",
+  "scheduled.sharedNow": "Actualització compartida",
+  "scheduled.cancelTitle": "Vol cancel·lar aquesta actualització programada?",
+  "scheduled.cancelBody": "No es compartirà. La seva foto o vídeo s’elimina del servidor de Parley, i les persones que s’hi esmenten no reben cap avís.",
+  "scheduled.keep": "Mantenir-la",
+  "scheduled.cancelConfirm": "Cancel·lar l’actualització",
+  "scheduled.cancelled": "Actualització programada cancel·lada",
+  "scheduled.mentionNote": "Menció a l’actualització programada",
+  "archive.title": "Arxiu",
+  "archive.open_one": "Arxiu, {count} actualització desada en aquest dispositiu",
+  "archive.open_other": "Arxiu, {count} actualitzacions desades en aquest dispositiu",
+  "archive.open_many": "Arxiu, {count} d’actualitzacions desades en aquest dispositiu",
+  "archive.rowSub_one": "{count} actualització desada en aquest dispositiu",
+  "archive.rowSub_other": "{count} actualitzacions desades en aquest dispositiu",
+  "archive.rowSub_many": "{count} d’actualitzacions desades en aquest dispositiu",
+  "archive.onlyHere": "Només en aquest dispositiu",
+  "archive.settings": "Configuració de l’arxiu",
+  "archive.offTitle": "L’arxiu està desactivat en aquest dispositiu",
+  "archive.offText": "Les noves actualitzacions no es desen aquí. Activi «Desar les meves actualitzacions a l’arxiu d’aquest dispositiu» per conservar-les.",
+  "archive.emptyTitle": "Encara no hi ha res a l’arxiu",
+  "archive.emptyText": "Les seves actualitzacions es desen aquí quan surten del seu estat, només en aquest dispositiu.",
+  "archive.count_one": "{count} actualització",
+  "archive.count_other": "{count} actualitzacions",
+  "archive.count_many": "{count} d’actualitzacions",
   "archive.tile": "{what}, {date}", // en
-  "archive.liveLabel": "{label}, still on your status", // en
-  "archive.viewer": "Archived update", // en
-  "archive.shareAgain": "Share again", // en
-  "archive.delete": "Delete from archive", // en
-  "archive.deleteTitle": "Delete from the archive?", // en
-  "archive.deleteBody": "It’s deleted from this device. If it’s still on your status, it stays there until it expires.", // en
-  "archive.gone": "That update isn’t in the archive on this device any more.", // en
-  "archive.setting": "Keep my updates in the archive on this device", // en
-  "archive.settingNote": "Your updates are kept on this device only, never on Parley’s server, so you can see them and share them again after they expire. Up to your latest {max}. Signing out of this browser clears them.", // en
-  "archive.clear": "Clear the archive on this device", // en
-  "archive.clearTitle": "Clear the archive?", // en
-  "archive.clearBody_one": "{count} update kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearBody_other": "{count} updates kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearConfirm": "Clear", // en
-  "archive.cleared": "Archive cleared", // en
+  "archive.liveLabel": "{label}, encara al seu estat",
+  "archive.viewer": "Actualització arxivada",
+  "archive.shareAgain": "Compartir de nou",
+  "archive.delete": "Eliminar de l’arxiu",
+  "archive.deleteTitle": "Vol eliminar-ho de l’arxiu?",
+  "archive.deleteBody": "S’elimina d’aquest dispositiu. Si encara és al seu estat, hi continua fins que caduqui.",
+  "archive.gone": "Aquesta actualització ja no és a l’arxiu d’aquest dispositiu.",
+  "archive.setting": "Desar les meves actualitzacions a l’arxiu d’aquest dispositiu",
+  "archive.settingNote": "Les seves actualitzacions es queden només en aquest dispositiu, mai al servidor de Parley, de manera que les pot veure i tornar a compartir quan hagin caducat. Fins a les últimes {max}. Si tanca la sessió en aquest navegador, s’esborren.",
+  "archive.clear": "Buidar l’arxiu d’aquest dispositiu",
+  "archive.clearTitle": "Vol buidar l’arxiu?",
+  "archive.clearBody_one": "S’eliminarà {count} actualització desada en aquest dispositiu. El seu estat no canvia.",
+  "archive.clearBody_other": "S’eliminaran {count} actualitzacions desades en aquest dispositiu. El seu estat no canvia.",
+  "archive.clearBody_many": "S’eliminaran {count} d’actualitzacions desades en aquest dispositiu. El seu estat no canvia.",
+  "archive.clearConfirm": "Buidar",
+  "archive.cleared": "Arxiu buidat",
 };

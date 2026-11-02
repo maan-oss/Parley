@@ -416,6 +416,10 @@ export const ms: Translation<typeof en> = {
   "chats.voiceTranscriptsOn": "Mesej suara mendapat versi bertulis, dihantar bersamanya.",
   "chats.voiceTranscriptsOff": "Mesej suara dihantar tanpa versi bertulis.",
   "chats.voiceTranscriptsNote": "Chrome dan Edge menghantar audio ke perkhidmatan pertuturan mereka. Pelayar lain tidak menghantar sebarang teks.",
+  "chats.voiceTranscriptsNoteLocal": "Mesej suara anda ditranskripsikan pada peranti ini. Rakaman itu tidak meninggalkannya.",
+  "chats.voiceTranscriptsNoteSoon": "Pelayar ini boleh mentranskripsikan {language} pada peranti ini setelah memuat turunnya, yang bermula dengan mesej suara anda yang seterusnya. Sehingga itu, perkhidmatan pertuturannya mendengar setiap rakaman: Chrome menghantarnya kepada Google, dan Edge kepada Microsoft.",
+  "chats.voiceTranscriptsNoteService": "Untuk mentranskripsikan mesej suara, perkhidmatan pertuturan pelayar ini mendengar rakaman itu: Chrome menghantarnya kepada Google, dan Edge kepada Microsoft.",
+  "chats.voiceTranscriptsNoteNone": "Pelayar ini tidak dapat mentranskripsikan mesej suara, jadi ia dihantar tanpa teks.",
   "chats.linkPreviewsNote": "Pelayan Parley mengambil setiap pautan sekali untuk membuat kadnya.",
   "chats.history": "Sejarah",
   "chats.clearAll": "Kosongkan semua sembang",
@@ -644,6 +648,30 @@ export const ms: Translation<typeof en> = {
   "autoDownload.documentsSub": "Disimpan pada peranti ini, jadi ia dibuka serta-merta",
   "autoDownload.note": "Media anda sendiri sentiasa dipaparkan. Komputer sentiasa dikira sebagai Wi-Fi.",
   "autoDownload.sheetNote": "Apa yang ditandakan dimuat turun sendiri pada rangkaian ini. Yang lain menunggu ketikan.",
+  "autoDownload.roaming": "Semasa roaming",
+  "autoDownload.roamingNote": "Yang ditandakan dimuat turun sendiri semasa telefon anda roaming. Selebihnya menunggu ketikan.",
+  "autoDownload.roamingUnknown": "Yang ditandakan dimuat turun sendiri semasa telefon anda roaming. Peranti ini tidak dapat mengetahui bila ia sedang roaming, jadi pada data mudah alih ia mengikut senarai data mudah alih. Aplikasi Android dapat mengetahuinya.",
+  "autoDownload.strangers": "Daripada orang yang bukan kenalan anda",
+  "autoDownload.strangersOn": "Hanya apabila diketik",
+  "autoDownload.strangersOff": "Seperti yang dinyatakan senarai di atas",
+  "autoDownload.strangersSwitch": "Hanya apabila diketik, daripada orang yang bukan kenalan anda",
+  "cleanup.title": "Alih keluar media lama daripada peranti ini",
+  "cleanup.off": "Mati",
+  "cleanup.30d": "Selepas 30 hari",
+  "cleanup.90d": "Selepas 90 hari",
+  "cleanup.1y": "Selepas 1 tahun",
+  "cleanup.offSub": "Media kekal pada peranti ini sehingga anda memadamkannya",
+  "cleanup.30dSub": "Untuk telefon yang kekurangan ruang",
+  "cleanup.90dSub": "Menyimpan lebih kurang tiga bulan terakhir",
+  "cleanup.1ySub": "Menyimpan lebih kurang setahun terakhir",
+  "cleanup.note": "Media yang disimpan peranti ini lebih lama daripada itu akan dialih keluar apabila Parley dibuka dan sekali sehari. Mesej berbintang, fail yang anda simpan dan foto tema sembang kekal. Hanya salinan pada peranti ini yang hilang: mesej itu kekal, dan medianya dimuat turun semula apabila anda membukanya.",
+  "cleanup.pending": "Dijalankan apabila Parley dibuka, dan sekali sehari selepas itu.",
+  "cleanup.last_one": "Larian terakhir {when}: {count} fail dialih keluar, membebaskan {size}.",
+  "cleanup.last_other": "Larian terakhir {when}: {count} fail dialih keluar, membebaskan {size}.",
+  "cleanup.lastNone": "Larian terakhir {when}: tiada apa yang cukup lama untuk dialih keluar.",
+  "cleanup.done_one": "{count} fail lama dialih keluar daripada peranti ini, membebaskan {size}",
+  "cleanup.done_other": "{count} fail lama dialih keluar daripada peranti ini, membebaskan {size}",
+  "cleanup.doneNone": "Belum ada apa-apa pada peranti ini yang cukup lama untuk dialih keluar",
   "quality.title": "Kualiti muat naik media",
   "quality.row": "Foto dan video",
   "quality.standard": "Kualiti standard",
@@ -688,11 +716,45 @@ export const ms: Translation<typeof en> = {
   "manage.chatEmpty": "Tiada apa-apa daripada sembang ini pada peranti ini",
   "manage.back": "Kembali ke Urus storan",
   "manage.file": "Fail",
+  "manage.legendPhotos": "Foto",
+  "manage.legendVideos": "Video",
+  "manage.legendAudio": "Audio", // en
+  "manage.legendDocuments": "Dokumen",
+  "manage.legendOtherMedia": "Media lain",
+  "manage.kindValue": "{kind} {size}", // en
+  "manage.barKinds": "Storan yang diberikan pelayar ini kepada Parley. Media: {kinds}. Data lain: {other}. Kosong: {free}.",
+  "manage.biggest": "Fail terbesar",
+  "manage.biggestSub": "Semua pada peranti ini, terbesar dahulu, bersama sembang dan tarikhnya",
+  "manage.rowLabel": "{name}, {place}, {date}, {size}", // en
+  "manage.showMore_one": "Tunjukkan {count} lagi",
+  "manage.showMore_other": "Tunjukkan {count} lagi",
+  "manage.dupes": "Pendua",
+  "manage.dupesChecking": "Mencari salinan…",
+  "manage.dupesCheckingCount_one": "Membandingkan {count} fail…",
+  "manage.dupesCheckingCount_other": "Membandingkan {count} fail…",
+  "manage.dupesNone": "Tiada ditemui",
+  "manage.dupesFound_one": "{count} salinan tambahan · {size} boleh dibebaskan",
+  "manage.dupesFound_other": "{count} salinan tambahan · {size} boleh dibebaskan",
+  "manage.dupesFree": "{size} boleh dibebaskan",
+  "manage.dupesSub_one": "{count} salinan tambahan fail yang disimpan di sini",
+  "manage.dupesSub_other": "{count} salinan tambahan fail yang disimpan di sini",
+  "manage.dupesAll": "Simpan satu bagi setiap fail",
+  "manage.dupesAllBody": "Satu salinan setiap fail kekal pada peranti ini. Yang lain dialih keluar: mesej mereka kekal, dan dimuat turun semula apabila anda membukanya.",
+  "manage.copies_one": "{count} salinan · {size}",
+  "manage.copies_other": "{count} salinan · {size} setiap satu",
+  "manage.frees": "Membebaskan {size}",
+  "manage.keep": "Simpan",
+  "manage.keepWhich": "Salinan mana yang hendak disimpan",
+  "manage.keepThis": "Simpan salinan ini: {name}, {place}, {date}",
+  "manage.keepOne": "Simpan satu, padam yang lain",
+  "manage.dupesEmptyTitle": "Tiada pendua pada peranti ini",
+  "manage.dupesEmptyText": "Apabila fail yang sama disimpan dua kali di sini, dihantar dalam dua sembang atau dihantar semula, ia dipaparkan di sini.",
+  "manage.dupesNote": "Salinan ditemui berdasarkan kandungannya, bukan namanya, dan hanya antara fail yang sepenuhnya berada pada peranti ini. Salinan yang anda padam kekal dalam sembangnya dan dimuat turun semula apabila anda membukanya.",
   "section.payments": "Pembayaran",
   "home.paymentsSub": "ID UPI anda untuk permintaan pembayaran",
   "payments.yourId": "ID UPI anda",
   "payments.idLabel": "ID UPI",
-  "payments.idPlaceholder": "yourname@bank", // en
+  "payments.idPlaceholder": "namaanda@bank",
   "payments.idInvalid": "Masukkan ID UPI seperti name@bank.",
   "payments.nameLabel": "Nama yang ditunjukkan kepada pembayar",
   "payments.sealedNote": "Disulitkan untuk peranti anda sendiri. Orang lain hanya melihatnya pada kad pembayaran yang anda hantar kepada mereka.",
@@ -742,17 +804,21 @@ export const ms: Translation<typeof en> = {
   "security.notify": "Pemberitahuan keselamatan",
   "appearance.themeAuto": "Automatik",
   "appearance.themeNote": "Automatik mengikut tetapan terang atau gelap telefon anda.",
-  "appearance.schedule": "On a schedule", // en
-  "appearance.scheduleSub": "Dark from {from} to {to}", // en
-  "appearance.scheduleOff": "Follows your phone", // en
-  "appearance.darkHours": "Dark between", // en
-  "appearance.darkFrom": "From", // en
+  "appearance.schedule": "Mengikut jadual",
+  "appearance.scheduleSub": "Gelap dari {from} hingga {to}",
+  "appearance.scheduleOff": "Mengikut telefon anda",
+  "appearance.darkHours": "Gelap antara",
+  "appearance.darkFrom": "Dari",
   "appearance.darkTo": "To", // en
-  "appearance.black": "Pure black", // en
-  "appearance.blackSub": "True black at night, easier on OLED screens", // en
+  "appearance.black": "Hitam tulen",
+  "appearance.blackSub": "Hitam sebenar pada waktu malam, lebih lembut pada skrin OLED",
   "security.notifyOn": "Dapatkan makluman pada peranti anda yang lain apabila akaun anda log masuk di tempat baharu.",
   "security.alertTitle": "Log masuk baharu ke akaun anda",
   "security.alertBody": "{device}. Jika ini bukan anda, log keluarkannya dalam Tetapan → Peranti dipautkan.",
+  "security.directoryTitle": "Terdapat kunci yang tidak anda kenali disenaraikan untuk akaun anda",
+  "security.directoryBody": "Direktori kunci Parley menyenaraikan kunci untuk akaun anda yang bukan milik mana-mana peranti anda. Semak Tetapan → Peranti dipautkan dan log keluar mana-mana yang tidak anda kenali.",
+  "security.directoryCheckTitle": "Kunci akaun anda tidak dapat disahkan",
+  "security.directoryCheckBody": "Direktori kunci Parley menunjukkan sesuatu yang tidak sepadan kepada peranti ini. Bandingkan nombor keselamatan secara bersemuka sebelum anda berkongsi apa-apa yang peribadi.",
   "strict.group": "Mod ketat",
   "strict.title": "Mod ketat",
   "strict.sub": "The tightest privacy and security, in one switch",
@@ -770,381 +836,315 @@ export const ms: Translation<typeof en> = {
   "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address",
   "strict.lineLinks": "No link previews, so no page is opened for a link",
   "strict.lineAlerts": "Pemberitahuan keselamatan kekal hidup",
+  "strict.lineMedia": "Media daripada orang asing menunggu sehingga anda mengetiknya",
   "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
   "strict.turnOn": "Hidupkan",
   "strict.turnedOn": "Mod ketat dihidupkan",
   "strict.turnedOff": "Mod ketat dimatikan. Tetapan anda dikembalikan seperti asal.",
-  "security.directoryTitle": "A key you don’t know is listed for your account", // en
-  "security.directoryBody": "Parley’s key directory lists a key for your account that isn’t one of your devices. Check Settings → Linked devices and sign out any you don’t recognise.", // en
-  "security.directoryCheckTitle": "Your account’s keys couldn’t be confirmed", // en
-  "security.directoryCheckBody": "Parley’s key directory showed this device something that doesn’t add up. Compare safety numbers in person before you share anything private.", // en
-  "section.family": "Family", // en
-  "home.familySub": "Supervise a teen’s account, or join a family", // en
-  "home.familySupervising": "Supervising {name}", // en
-  "home.familySupervisingMany_one": "Supervising {count} account", // en
-  "home.familySupervisingMany_other": "Supervising {count} accounts", // en
-  "home.familySupervisedBy": "Supervised by {name}", // en
-  "home.familyWaiting": "Waiting for {name} to confirm", // en
-  "family.alertTitle": "Family", // en
-  "family.intro.title": "Family supervision", // en
-  "family.intro.text": "A parent or carer can choose who reaches a teen on Parley. Messages stay end-to-end encrypted: nobody in the family can read them, and neither can Parley.", // en
-  "family.start.group": "Get started", // en
-  "family.start.supervise": "Supervise a teen’s account", // en
-  "family.start.superviseSub": "Show a code for your teen to enter on their phone", // en
-  "family.start.join": "Join a family", // en
-  "family.start.joinSub": "Enter the code from your parent or carer", // en
-  "family.sees.title": "What a parent sees", // en
-  "family.sees.groups": "When the teen joins or leaves a group, and how many people are in it", // en
-  "family.sees.size": "When a group the teen is in reaches 30, 100 or 250 people", // en
-  "family.sees.requests": "When the teen gets a message request, but not who it’s from", // en
-  "family.sees.approve": "Who wants to message the teen or add them to a group, if the parent chose to say yes or no to those", // en
-  "family.never.title": "What a parent never sees", // en
-  "family.never.messages": "Messages, photos, voice notes, calls or status updates", // en
-  "family.never.who": "Who the teen talks to", // en
-  "family.never.groups": "Group names, or who is in them", // en
-  "family.never.note": "Parley can’t read messages either: they’re end-to-end encrypted. Every alert the parent gets also shows to the teen, in their chat with each other.", // en
-  "family.code.title": "Supervise a teen’s account", // en
-  "family.code.making": "Making a code…", // en
-  "family.code.label": "Family code {digits}", // en
-  "family.code.qr": "QR code for joining {name}’s family", // en
-  "family.code.orType": "Or type this code on their phone", // en
-  "family.code.until": "Works until {time}", // en
-  "family.code.step1": "On your teen’s phone, open Parley and go to Settings → Family.", // en
-  "family.code.step2": "Tap Join a family, then scan this code or type the six digits.", // en
-  "family.code.step3": "They see your name and exactly what you can see, and say yes. Then you confirm here.", // en
-  "family.code.expiredTitle": "This code has run out", // en
-  "family.code.expiredText": "Codes work for 15 minutes. Make a new one when your teen is ready.", // en
-  "family.code.new": "New code", // en
-  "family.code.failed": "Couldn’t make a code", // en
-  "family.confirm.title": "{name} entered your code", // en
-  "family.confirm.text": "Confirm only if this is your teen’s account. Next you choose who can reach them.", // en
-  "family.confirm.yes": "Confirm", // en
-  "family.confirm.no": "Not my teen", // en
-  "family.confirm.done": "You now supervise {name}’s account", // en
-  "family.confirm.declined": "Done. {name} isn’t linked to you.", // en
-  "family.join.title": "Join a family", // en
-  "family.join.enter": "Enter the six-digit code from your parent or carer.", // en
-  "family.join.codeLabel": "Family code", // en
-  "family.join.continue": "Continue", // en
-  "family.join.scan": "Scan their code", // en
-  "family.join.type": "Type the code instead", // en
-  "family.join.pointCamera": "Point your camera at the code on their phone", // en
-  "family.join.who": "{name} will supervise your account", // en
-  "family.join.can": "{name} will be able to", // en
-  "family.join.canRules": "Choose who can message you and who can add you to groups", // en
-  "family.join.canApps": "Turn channels and Meet people on or off, and set quiet hours", // en
-  "family.join.canAlerts": "Get the alerts below. You’ll see each one too.", // en
-  "family.join.cant": "{name} won’t be able to read your messages or see who you talk to.", // en
-  "family.join.leave": "You can ask to end it at any time. It ends 7 days later, or sooner if {name} agrees.", // en
-  "family.join.yes": "Join", // en
-  "family.join.joining": "Joining…", // en
-  "family.join.sent": "Now {name} confirms on their phone", // en
-  "family.join.back": "Use another code", // en
-  "family.pending.title": "Waiting for {name}", // en
-  "family.pending.text": "{name} confirms on their phone. Nothing changes until they do.", // en
-  "family.pending.cancel": "Cancel", // en
-  "family.pending.cancelled": "Cancelled. You’re not in a family.", // en
-  "family.teen.title": "Your account is supervised by {name}", // en
-  "family.teen.since": "Since {date}", // en
-  "family.teen.setTitle": "What {name} has set", // en
-  "family.teen.messages": "Who can message you", // en
-  "family.teen.groups": "Who can add you to groups", // en
-  "family.teen.channels": "Channels", // en
-  "family.teen.meet": "Meet people", // en
-  "family.teen.profile": "Who sees your status, photo, about and last seen", // en
-  "family.teen.quiet": "Quiet hours", // en
-  "family.teen.media": "Media from people who aren’t your contacts", // en
-  "family.teen.mediaValue": "Waits for you to tap it", // en
-  "family.teen.lockedNote": "These stay as {name} set them while you’re supervised. Ask them if you’d like one changed.", // en
-  "family.teen.messagesContacts": "Your contacts", // en
-  "family.teen.messagesApprove": "Your contacts, and people {name} says yes to", // en
-  "family.teen.groupsContacts": "Your contacts", // en
-  "family.teen.groupsApprove": "Only with {name}’s yes", // en
-  "family.teen.groupsNobody": "Nobody. Invite links still work.", // en
-  "family.teen.profileContacts": "Your contacts", // en
-  "family.teen.profileNobody": "Nobody", // en
-  "family.teen.sees.title": "What {name} sees", // en
-  "family.teen.sees.groups": "When you join or leave a group, and how many people are in it", // en
-  "family.teen.sees.size": "When a group you’re in reaches 30, 100 or 250 people", // en
-  "family.teen.sees.requests": "When you get a message request, but not who it’s from", // en
-  "family.teen.sees.approve": "Who wants to message you or add you to a group, so they can say yes or no", // en
-  "family.teen.never.title": "What {name} never sees", // en
-  "family.teen.never.messages": "Your messages, photos, voice notes, calls or status updates", // en
-  "family.teen.never.who": "Who you talk to", // en
-  "family.teen.never.groups": "Group names, or who is in them", // en
-  "family.teen.never.note": "Parley can’t read your messages either. Every alert {name} gets also shows to you, in your chat with them.", // en
-  "family.teen.askEnd": "Ask to end supervision", // en
-  "family.teen.askEndSub": "{name} is told. It ends after 7 days, or sooner if they agree.", // en
-  "family.teen.askEndTitle": "Ask to end supervision?", // en
-  "family.teen.askEndBody": "{name} will be told. Supervision ends on {date}, or sooner if they agree. You can change your mind until then.", // en
-  "family.teen.askEndAction": "Ask to end", // en
-  "family.teen.asked": "{name} was told", // en
-  "family.teen.ending": "Supervision ends on {date}", // en
-  "family.teen.endingSub": "Or sooner, if {name} agrees.", // en
-  "family.teen.keep": "Keep supervision", // en
-  "family.teen.kept": "Supervision stays on. {name} was told.", // en
+  "section.family": "Keluarga",
+  "home.familySub": "Selia akaun remaja, atau sertai keluarga",
+  "home.familySupervising": "Menyelia {name}",
+  "home.familySupervisingMany_one": "Menyelia {count} akaun",
+  "home.familySupervisingMany_other": "Menyelia {count} akaun",
+  "home.familySupervisedBy": "Diselia oleh {name}",
+  "home.familyWaiting": "Menunggu {name} mengesahkan",
+  "family.alertTitle": "Keluarga",
+  "family.intro.title": "Penyeliaan keluarga",
+  "family.intro.text": "Ibu bapa atau penjaga boleh memilih siapa yang boleh menghubungi remaja di Parley. Mesej kekal disulitkan hujung ke hujung: tiada sesiapa dalam keluarga boleh membacanya, begitu juga Parley.",
+  "family.start.group": "Mulakan",
+  "family.start.supervise": "Selia akaun remaja",
+  "family.start.superviseSub": "Tunjukkan kod untuk dimasukkan remaja anda pada telefonnya",
+  "family.start.join": "Sertai keluarga",
+  "family.start.joinSub": "Masukkan kod daripada ibu bapa atau penjaga anda",
+  "family.sees.title": "Perkara yang dilihat ibu bapa",
+  "family.sees.groups": "Apabila remaja menyertai atau meninggalkan kumpulan, dan berapa ramai orang di dalamnya",
+  "family.sees.size": "Apabila kumpulan yang disertai remaja mencecah 30, 100 atau 250 orang",
+  "family.sees.requests": "Apabila remaja menerima permintaan mesej, tetapi bukan daripada siapa",
+  "family.sees.approve": "Siapa yang mahu menghantar mesej kepada remaja atau menambahnya ke kumpulan, jika ibu bapa memilih untuk bersetuju atau menolak",
+  "family.never.title": "Perkara yang tidak pernah dilihat ibu bapa",
+  "family.never.messages": "Mesej, foto, nota suara, panggilan atau kemas kini status",
+  "family.never.who": "Dengan siapa remaja bercakap",
+  "family.never.groups": "Nama kumpulan, atau siapa yang berada di dalamnya",
+  "family.never.note": "Parley juga tidak dapat membaca mesej: ia disulitkan hujung ke hujung. Setiap makluman yang diterima ibu bapa turut dipaparkan kepada remaja, dalam sembang mereka berdua.",
+  "family.code.title": "Selia akaun remaja",
+  "family.code.making": "Membuat kod…",
+  "family.code.label": "Kod keluarga {digits}",
+  "family.code.qr": "Kod QR untuk menyertai keluarga {name}",
+  "family.code.orType": "Atau taip kod ini pada telefonnya",
+  "family.code.until": "Sah sehingga {time}",
+  "family.code.step1": "Pada telefon remaja anda, buka Parley dan pergi ke Tetapan → Keluarga.",
+  "family.code.step2": "Ketik Sertai keluarga, kemudian imbas kod ini atau taip enam digit itu.",
+  "family.code.step3": "Mereka melihat nama anda dan dengan tepat apa yang boleh anda lihat, lalu bersetuju. Kemudian anda mengesahkan di sini.",
+  "family.code.expiredTitle": "Kod ini telah tamat tempoh",
+  "family.code.expiredText": "Kod sah selama 15 minit. Buat yang baharu apabila remaja anda sudah bersedia.",
+  "family.code.new": "Kod baharu",
+  "family.code.failed": "Tidak dapat membuat kod",
+  "family.confirm.title": "{name} memasukkan kod anda",
+  "family.confirm.text": "Sahkan hanya jika ini akaun remaja anda. Seterusnya anda memilih siapa yang boleh menghubunginya.",
+  "family.confirm.yes": "Sahkan",
+  "family.confirm.no": "Bukan remaja saya",
+  "family.confirm.done": "Anda kini menyelia akaun {name}",
+  "family.confirm.declined": "Selesai. {name} tidak dipautkan kepada anda.",
+  "family.join.title": "Sertai keluarga",
+  "family.join.enter": "Masukkan kod enam digit daripada ibu bapa atau penjaga anda.",
+  "family.join.codeLabel": "Kod keluarga",
+  "family.join.continue": "Teruskan",
+  "family.join.scan": "Imbas kod mereka",
+  "family.join.type": "Taip kod sebaliknya",
+  "family.join.pointCamera": "Halakan kamera anda pada kod di telefon mereka",
+  "family.join.who": "{name} akan menyelia akaun anda",
+  "family.join.can": "{name} akan dapat",
+  "family.join.canRules": "Memilih siapa yang boleh menghantar mesej kepada anda dan siapa yang boleh menambah anda ke kumpulan",
+  "family.join.canApps": "Menghidupkan atau mematikan saluran dan Temui orang, serta menetapkan waktu senyap",
+  "family.join.canAlerts": "Menerima makluman di bawah. Anda juga akan melihat setiap satu.",
+  "family.join.cant": "{name} tidak akan dapat membaca mesej anda atau melihat dengan siapa anda bercakap.",
+  "family.join.leave": "Anda boleh meminta untuk menamatkannya pada bila-bila masa. Ia tamat 7 hari kemudian, atau lebih awal jika {name} bersetuju.",
+  "family.join.yes": "Sertai",
+  "family.join.joining": "Menyertai…",
+  "family.join.sent": "Kini {name} mengesahkan pada telefonnya",
+  "family.join.back": "Gunakan kod lain",
+  "family.pending.title": "Menunggu {name}",
+  "family.pending.text": "{name} mengesahkan pada telefonnya. Tiada apa yang berubah sehingga itu dilakukan.",
+  "family.pending.cancel": "Batal",
+  "family.pending.cancelled": "Dibatalkan. Anda tidak berada dalam keluarga.",
+  "family.teen.title": "Akaun anda diselia oleh {name}",
+  "family.teen.since": "Sejak {date}",
+  "family.teen.setTitle": "Perkara yang ditetapkan {name}",
+  "family.teen.messages": "Siapa yang boleh menghantar mesej kepada anda",
+  "family.teen.groups": "Siapa yang boleh menambah anda ke kumpulan",
+  "family.teen.channels": "Saluran",
+  "family.teen.meet": "Temui orang",
+  "family.teen.profile": "Siapa yang melihat status, foto, perihal dan kali terakhir dalam talian anda",
+  "family.teen.quiet": "Waktu senyap",
+  "family.teen.media": "Media daripada orang yang bukan kenalan anda",
+  "family.teen.mediaValue": "Menunggu anda mengetiknya",
+  "family.teen.lockedNote": "Ini kekal seperti yang ditetapkan {name} semasa anda diselia. Tanya mereka jika anda mahu menukar salah satu.",
+  "family.teen.messagesContacts": "Kenalan anda",
+  "family.teen.messagesApprove": "Kenalan anda, dan orang yang {name} setujui",
+  "family.teen.groupsContacts": "Kenalan anda",
+  "family.teen.groupsApprove": "Hanya dengan persetujuan {name}",
+  "family.teen.groupsNobody": "Tiada sesiapa. Pautan jemputan masih berfungsi.",
+  "family.teen.profileContacts": "Kenalan anda",
+  "family.teen.profileNobody": "Tiada sesiapa",
+  "family.teen.sees.title": "Perkara yang dilihat {name}",
+  "family.teen.sees.groups": "Apabila anda menyertai atau meninggalkan kumpulan, dan berapa ramai orang di dalamnya",
+  "family.teen.sees.size": "Apabila kumpulan yang anda sertai mencecah 30, 100 atau 250 orang",
+  "family.teen.sees.requests": "Apabila anda menerima permintaan mesej, tetapi bukan daripada siapa",
+  "family.teen.sees.approve": "Siapa yang mahu menghantar mesej kepada anda atau menambah anda ke kumpulan, supaya mereka boleh bersetuju atau menolak",
+  "family.teen.never.title": "Perkara yang tidak pernah dilihat {name}",
+  "family.teen.never.messages": "Mesej, foto, nota suara, panggilan atau kemas kini status anda",
+  "family.teen.never.who": "Dengan siapa anda bercakap",
+  "family.teen.never.groups": "Nama kumpulan, atau siapa yang berada di dalamnya",
+  "family.teen.never.note": "Parley juga tidak dapat membaca mesej anda. Setiap makluman yang diterima {name} turut dipaparkan kepada anda, dalam sembang anda dengan mereka.",
+  "family.teen.askEnd": "Minta penyeliaan ditamatkan",
+  "family.teen.askEndSub": "{name} akan diberitahu. Ia tamat selepas 7 hari, atau lebih awal jika mereka bersetuju.",
+  "family.teen.askEndTitle": "Minta penyeliaan ditamatkan?",
+  "family.teen.askEndBody": "{name} akan diberitahu. Penyeliaan tamat pada {date}, atau lebih awal jika mereka bersetuju. Anda boleh mengubah fikiran sehingga ketika itu.",
+  "family.teen.askEndAction": "Minta tamatkan",
+  "family.teen.asked": "{name} telah diberitahu",
+  "family.teen.ending": "Penyeliaan tamat pada {date}",
+  "family.teen.endingSub": "Atau lebih awal, jika {name} bersetuju.",
+  "family.teen.keep": "Kekalkan penyeliaan",
+  "family.teen.kept": "Penyeliaan kekal aktif. {name} telah diberitahu.",
   "family.on": "On", // en
-  "family.off": "Off", // en
-  "family.quiet.span": "{from} to {to}", // en
-  "family.setBy": "Set by {name}", // en
-  "family.held": "{name} set this in Family. Ask them if you’d like it changed.", // en
-  "family.quietRow": "Quiet hours", // en
-  "family.quietRowSub": "{span}, set by {name}. Only {name}’s calls ring then.", // en
-  "family.parent.pick": "Whose account", // en
-  "family.parent.since": "Supervised since {date}", // en
-  "family.parent.reach": "Who can reach {name}", // en
-  "family.parent.messages": "Who can message {name}", // en
-  "family.parent.groups": "Who can add {name} to groups", // en
-  "family.parent.messagesContacts": "Contacts only", // en
-  "family.parent.messagesContactsSub": "People {name} doesn’t know can’t start a chat", // en
-  "family.parent.messagesApprove": "Contacts, and people you say yes to", // en
-  "family.parent.messagesApproveSub": "Someone new waits for your yes before {name} sees anything from them", // en
-  "family.parent.groupsContacts": "Contacts only", // en
-  "family.parent.groupsContactsSub": "Only people {name} knows can add them", // en
-  "family.parent.groupsApprove": "Ask me first", // en
-  "family.parent.groupsApproveSub": "Each time someone adds {name} to a group, you say yes or no", // en
-  "family.parent.groupsNobody": "Nobody", // en
-  "family.parent.groupsNobodySub": "{name} can still join with an invite link someone sends them", // en
-  "family.parent.use": "What {name} can use", // en
-  "family.parent.channels": "Channels", // en
-  "family.parent.channelsSub": "Following public channels", // en
-  "family.parent.meet": "Meet people", // en
-  "family.parent.meetSub": "Finding, and being found by, people they don’t know", // en
-  "family.parent.profile": "Who sees their status, photo, about and last seen", // en
-  "family.parent.profileContacts": "Contacts only", // en
-  "family.parent.profileContactsSub": "Anyone else sees only their name", // en
-  "family.parent.profileNobody": "Nobody", // en
-  "family.parent.profileNobodySub": "No one sees their status, photo, about or last seen", // en
-  "family.parent.profileGroup": "Profile", // en
-  "family.parent.quiet": "Quiet hours", // en
-  "family.parent.quietSub": "No alerts on {name}’s phone between these times. Your calls still ring.", // en
-  "family.parent.quietFrom": "From", // en
+  "family.off": "Mati",
+  "family.quiet.span": "{from} hingga {to}",
+  "family.setBy": "Ditetapkan oleh {name}",
+  "family.held": "{name} menetapkan ini dalam Keluarga. Tanya mereka jika anda mahu mengubahnya.",
+  "family.quietRow": "Waktu senyap",
+  "family.quietRowSub": "{span}, ditetapkan oleh {name}. Hanya panggilan daripada {name} yang berdering ketika itu.",
+  "family.parent.pick": "Akaun siapa",
+  "family.parent.since": "Diselia sejak {date}",
+  "family.parent.reach": "Siapa yang boleh menghubungi {name}",
+  "family.parent.messages": "Siapa yang boleh menghantar mesej kepada {name}",
+  "family.parent.groups": "Siapa yang boleh menambah {name} ke kumpulan",
+  "family.parent.messagesContacts": "Kenalan sahaja",
+  "family.parent.messagesContactsSub": "Orang yang tidak dikenali {name} tidak boleh memulakan sembang",
+  "family.parent.messagesApprove": "Kenalan, dan orang yang anda setujui",
+  "family.parent.messagesApproveSub": "Orang baharu menunggu persetujuan anda sebelum {name} melihat apa-apa daripada mereka",
+  "family.parent.groupsContacts": "Kenalan sahaja",
+  "family.parent.groupsContactsSub": "Hanya orang yang dikenali {name} boleh menambahnya",
+  "family.parent.groupsApprove": "Tanya saya dahulu",
+  "family.parent.groupsApproveSub": "Setiap kali seseorang menambah {name} ke kumpulan, anda bersetuju atau menolak",
+  "family.parent.groupsNobody": "Tiada sesiapa",
+  "family.parent.groupsNobodySub": "{name} masih boleh menyertai dengan pautan jemputan yang dihantar seseorang kepadanya",
+  "family.parent.use": "Perkara yang boleh digunakan {name}",
+  "family.parent.channels": "Saluran",
+  "family.parent.channelsSub": "Mengikuti saluran awam",
+  "family.parent.meet": "Temui orang",
+  "family.parent.meetSub": "Mencari, dan ditemui oleh, orang yang tidak mereka kenali",
+  "family.parent.profile": "Siapa yang melihat status, foto, perihal dan kali terakhir dalam talian mereka",
+  "family.parent.profileContacts": "Kenalan sahaja",
+  "family.parent.profileContactsSub": "Orang lain hanya melihat nama mereka",
+  "family.parent.profileNobody": "Tiada sesiapa",
+  "family.parent.profileNobodySub": "Tiada sesiapa yang melihat status, foto, perihal atau kali terakhir dalam talian mereka",
+  "family.parent.profileGroup": "Profil",
+  "family.parent.quiet": "Waktu senyap",
+  "family.parent.quietSub": "Tiada makluman pada telefon {name} antara waktu ini. Panggilan anda masih berdering.",
+  "family.parent.quietFrom": "Dari",
   "family.parent.quietTo": "To", // en
-  "family.parent.quietNote": "On {name}’s own clock, wherever they are.", // en
-  "family.parent.media": "Media from people they don’t know", // en
-  "family.parent.mediaSub": "Photos, videos and files from people who aren’t {name}’s contacts wait for a tap. Always on.", // en
-  "family.parent.waiting": "Waiting for you", // en
-  "family.parent.askMessage": "Wants to message {name}", // en
-  "family.parent.askGroup_one": "Wants to add {name} to a group of {count} person", // en
-  "family.parent.askGroup_other": "Wants to add {name} to a group of {count} people", // en
-  "family.parent.askNote": "You see who is asking, so you can decide. You never see what they wrote.", // en
-  "family.parent.allow": "Say yes", // en
-  "family.parent.decline": "Say no", // en
-  "family.parent.allowLabel": "Say yes to {name}", // en
-  "family.parent.declineLabel": "Say no to {name}", // en
-  "family.parent.allowedMessage": "Done. {name} sees it in their message requests.", // en
-  "family.parent.allowedGroup": "Done. {name} is in the group now.", // en
-  "family.parent.declined": "Done. {name} won’t see it.", // en
-  "family.parent.endAsked": "{name} asked to end supervision", // en
-  "family.parent.endAskedSub": "It ends on {date}. You can agree and end it now.", // en
-  "family.parent.agree": "End it now", // en
-  "family.parent.end": "Stop supervising", // en
-  "family.parent.endTitle": "Stop supervising {name}?", // en
-  "family.parent.endBody": "Their settings stay as they are now, and become theirs to change. You’ll both be told.", // en
-  "family.parent.endAction": "Stop supervising", // en
-  "family.parent.ended": "You no longer supervise {name}’s account", // en
-  "family.parent.another": "Supervise another account", // en
-  "family.parent.anotherSub": "Each teen has their own settings", // en
-  "family.channelsOff.title": "Channels are off", // en
-  "family.channelsOff.text": "{name} turned off channels for your account in Family. You can ask them about it.", // en
-  "family.meetOff.title": "Meet people is off", // en
-  "family.meetOff.text": "{name} turned off Meet people for your account, so people you don’t know can’t find you here.", // en
-  "chats.voiceTranscriptsNoteLocal": "Your voice messages are written down on this device. The recording doesn’t leave it.", // en
-  "chats.voiceTranscriptsNoteSoon": "This browser can write {language} down on this device once it has downloaded it, which starts with your next voice message. Until then, its speech service hears each recording: Chrome sends it to Google, and Edge to Microsoft.", // en
-  "chats.voiceTranscriptsNoteService": "To write a voice message down, this browser’s speech service hears the recording: Chrome sends it to Google, and Edge to Microsoft.", // en
-  "chats.voiceTranscriptsNoteNone": "This browser can’t write voice messages down, so they’re sent without words.", // en
-  "section.business": "Business tools", // en
-  "home.businessSub": "Profile, hours, catalogue, labels", // en
-  "home.businessOn": "On · {category}", // en
-  "business.introTitle": "Parley for business", // en
-  "business.introBody": "Everything a small shop needs, free: a business profile, opening hours, greeting and away notes, quick replies, labels and a catalogue. No fees per message, no ads, and your chats stay end-to-end encrypted.", // en
-  "business.account": "Business account", // en
-  "business.accountOn": "Customers see your business profile and the Business mark", // en
-  "business.accountOff": "Turn on to use the tools below", // en
-  "business.turnedOn": "Business tools are on", // en
-  "business.turnedOff": "Business tools are off. Your profile is kept for when you turn them back on.", // en
-  "business.cantLoad": "Business tools didn’t load. Check your connection and try again.", // en
-  "business.profileTitle": "Business profile", // en
-  "business.profileNote": "Your business profile is public: anyone on Parley who can see you can read it, as they can your name and photo.", // en
-  "business.category": "Category", // en
-  "business.description": "Description", // en
-  "business.descriptionHint": "What you sell or do, in a line or two", // en
-  "business.address": "Address", // en
-  "business.addressHint": "Where customers can find you", // en
-  "business.website": "Website", // en
+  "family.parent.quietNote": "Mengikut jam {name} sendiri, di mana-mana sahaja mereka berada.",
+  "family.parent.media": "Media daripada orang yang tidak mereka kenali",
+  "family.parent.mediaSub": "Foto, video dan fail daripada orang yang bukan kenalan {name} menunggu ketikan. Sentiasa hidup.",
+  "family.parent.waiting": "Menunggu anda",
+  "family.parent.askMessage": "Mahu menghantar mesej kepada {name}",
+  "family.parent.askGroup_one": "Mahu menambah {name} ke kumpulan yang mempunyai {count} orang",
+  "family.parent.askGroup_other": "Mahu menambah {name} ke kumpulan yang mempunyai {count} orang",
+  "family.parent.askNote": "Anda melihat siapa yang meminta, supaya anda boleh membuat keputusan. Anda tidak pernah melihat apa yang mereka tulis.",
+  "family.parent.allow": "Setuju",
+  "family.parent.decline": "Tolak",
+  "family.parent.allowLabel": "Setuju kepada {name}",
+  "family.parent.declineLabel": "Tolak {name}",
+  "family.parent.allowedMessage": "Selesai. {name} melihatnya dalam permintaan mesej.",
+  "family.parent.allowedGroup": "Selesai. {name} kini berada dalam kumpulan itu.",
+  "family.parent.declined": "Selesai. {name} tidak akan melihatnya.",
+  "family.parent.endAsked": "{name} meminta penyeliaan ditamatkan",
+  "family.parent.endAskedSub": "Ia tamat pada {date}. Anda boleh bersetuju dan menamatkannya sekarang.",
+  "family.parent.agree": "Tamatkan sekarang",
+  "family.parent.end": "Hentikan penyeliaan",
+  "family.parent.endTitle": "Hentikan penyeliaan {name}?",
+  "family.parent.endBody": "Tetapan mereka kekal seperti sekarang, dan menjadi hak mereka untuk mengubahnya. Anda berdua akan diberitahu.",
+  "family.parent.endAction": "Hentikan penyeliaan",
+  "family.parent.ended": "Anda tidak lagi menyelia akaun {name}",
+  "family.parent.another": "Selia akaun lain",
+  "family.parent.anotherSub": "Setiap remaja mempunyai tetapan sendiri",
+  "family.channelsOff.title": "Saluran dimatikan",
+  "family.channelsOff.text": "{name} mematikan saluran untuk akaun anda dalam Keluarga. Anda boleh bertanya kepada mereka tentangnya.",
+  "family.meetOff.title": "Temui orang dimatikan",
+  "family.meetOff.text": "{name} mematikan Temui orang untuk akaun anda, jadi orang yang tidak anda kenali tidak dapat menemui anda di sini.",
+  "section.business": "Alat perniagaan",
+  "home.businessSub": "Profil, waktu operasi, katalog, label",
+  "home.businessOn": "Hidup · {category}",
+  "business.introTitle": "Parley untuk perniagaan",
+  "business.introBody": "Semua yang diperlukan kedai kecil, percuma: profil perniagaan, waktu operasi, nota ucapan dan nota tiada, balasan pantas, label dan katalog. Tiada yuran bagi setiap mesej, tiada iklan, dan sembang anda kekal disulitkan hujung ke hujung.",
+  "business.account": "Akaun perniagaan",
+  "business.accountOn": "Pelanggan melihat profil perniagaan anda dan tanda Perniagaan",
+  "business.accountOff": "Hidupkan untuk menggunakan alat di bawah",
+  "business.turnedOn": "Alat perniagaan dihidupkan",
+  "business.turnedOff": "Alat perniagaan dimatikan. Profil anda disimpan sehingga anda menghidupkannya semula.",
+  "business.cantLoad": "Alat perniagaan tidak dapat dimuatkan. Semak sambungan anda dan cuba lagi.",
+  "business.profileTitle": "Profil perniagaan",
+  "business.profileNote": "Profil perniagaan anda adalah awam: sesiapa sahaja di Parley yang boleh melihat anda boleh membacanya, sama seperti nama dan foto anda.",
+  "business.category": "Kategori",
+  "business.description": "Perihal",
+  "business.descriptionHint": "Apa yang anda jual atau lakukan, dalam satu dua baris",
+  "business.address": "Alamat",
+  "business.addressHint": "Tempat pelanggan boleh menemui anda",
+  "business.website": "Laman web",
   "business.websiteHint": "shop.example.com", // en
-  "business.email": "Email", // en
+  "business.email": "E-mel",
   "business.emailHint": "orders@example.com", // en
-  "business.notSet": "Not set", // en
-  "business.saved": "Saved", // en
-  "business.hoursTitle": "Opening hours", // en
-  "business.hoursRow": "Hours", // en
-  "business.hoursNone": "Not set, so customers never see you as closed", // en
+  "business.notSet": "Belum ditetapkan",
+  "business.saved": "Disimpan",
+  "business.hoursTitle": "Waktu operasi",
+  "business.hoursRow": "Waktu",
+  "business.hoursNone": "Belum ditetapkan, jadi pelanggan tidak pernah melihat anda sebagai tutup",
   "business.hoursSummary": "{state} · {when}", // en
-  "business.hoursSetHint": "While you’re closed, your away note shows by itself.", // en
-  "business.hoursZone": "Time zone", // en
-  "business.hoursZoneHint": "Your hours are kept in this time zone, so customers anywhere see when you’re open.", // en
-  "business.hoursOpen": "Opens", // en
-  "business.hoursClose": "Closes", // en
-  "business.hoursOpenOn": "Opens on {day}", // en
-  "business.hoursCloseOn": "Closes on {day}", // en
-  "business.hoursAllDay": "Open 24 hours", // en
-  "business.hoursClosed": "Closed", // en
-  "business.hoursDay": "Open on {day}", // en
-  "business.hoursPastMidnight": "Closes after midnight", // en
-  "business.hoursSaved": "Opening hours saved", // en
-  "business.hoursCleared": "Opening hours removed", // en
-  "business.hoursRemove": "Remove opening hours", // en
-  "business.hoursNoneOpen": "Open at least one day, or remove your opening hours.", // en
-  "business.notesTitle": "Messages to customers", // en
-  "business.notesNote": "These show in your customers’ own app. Nothing is sent as a message, so your chats stay end-to-end encrypted.", // en
-  "business.greeting": "Greeting", // en
-  "business.greetingSub": "Shows at the top of a new chat with you", // en
-  "business.greetingPlaceholder": "Hi! Thanks for getting in touch. How can we help?", // en
-  "business.away": "Away note", // en
-  "business.awaySub": "Shows above the message box while you’re closed", // en
-  "business.awayPlaceholder": "We’re closed right now. We’ll reply as soon as we open.", // en
-  "business.awayNow": "Away now", // en
-  "business.awayNowSub": "Show your away note now, whatever your hours say", // en
-  "business.awayNowNeedsNote": "Write an away note first, then turn on Away now.", // en
-  "business.toolsTitle": "Tools", // en
-  "business.quickReplies": "Quick replies", // en
-  "business.quickRepliesSub": "Type / in a chat to use one", // en
-  "business.labels": "Labels", // en
-  "business.labelsSub": "Sort your chats: New customer, Paid…", // en
-  "business.catalogue": "Catalogue", // en
-  "business.catalogueSub": "Show what you sell, and send it into any chat", // en
-  "business.preview": "See your profile as customers do", // en
-  "business.previewTitle": "Your business profile", // en
-  "business.free": "Free for every business. No fees per message, no paid badges, no ads.", // en
-  "business.category.shop": "Shop", // en
-  "business.category.food": "Food and drink", // en
-  "business.category.grocery": "Grocery", // en
-  "business.category.clothing": "Clothing and shoes", // en
-  "business.category.beauty": "Beauty, salon and spa", // en
-  "business.category.health": "Health and medical", // en
-  "business.category.education": "Education and tuition", // en
-  "business.category.professional": "Professional services", // en
-  "business.category.home": "Home services and repairs", // en
-  "business.category.auto": "Cars and bikes", // en
-  "business.category.travel": "Travel and hotels", // en
-  "business.category.events": "Events and photography", // en
-  "business.category.tech": "Phones, computers and electronics", // en
-  "business.category.other": "Other business", // en
-  "business.quick.title": "Quick replies", // en
-  "business.quick.empty": "No quick replies yet. Save the answers you give most, then type / in any chat to send one.", // en
-  "business.quick.add": "New quick reply", // en
-  "business.quick.edit": "Edit quick reply", // en
-  "business.quick.shortcut": "Shortcut", // en
-  "business.quick.shortcutHint": "Letters and numbers, no spaces", // en
-  "business.quick.text": "Reply", // en
-  "business.quick.delete": "Delete quick reply", // en
-  "business.quick.taken": "Another quick reply already has this shortcut.", // en
-  "business.quick.limit": "You can save up to {max} quick replies.", // en
-  "business.quick.defaultThanks": "Thank you for your order! We’ll let you know as soon as it’s ready.", // en
-  "business.quick.defaultShortcut": "thanks", // en
-  "business.quick.saved": "Quick reply saved", // en
-  "business.quick.deleted": "Quick reply deleted", // en
-  "business.labels.title": "Labels", // en
-  "business.labels.hint": "Put labels on chats from a chat’s menu or its info, then filter by them in Chats.", // en
-  "business.labels.add": "New label", // en
-  "business.labels.edit": "Edit label", // en
-  "business.labels.name": "Label name", // en
-  "business.labels.color": "Colour", // en
-  "business.labels.colorName": "Colour {n}", // en
-  "business.labels.delete": "Delete label", // en
-  "business.labels.deleteTitle": "Delete this label?", // en
-  "business.labels.deleteBody": "It comes off every chat it’s on. The chats stay as they are.", // en
-  "business.labels.chats_one": "{count} chat", // en
-  "business.labels.chats_other": "{count} chats", // en
-  "business.labels.limit": "You can have up to {max} labels.", // en
-  "business.labels.empty": "No labels yet.", // en
-  "business.labels.default.newCustomer": "New customer", // en
-  "business.labels.default.newOrder": "New order", // en
-  "business.labels.default.pendingPayment": "Pending payment", // en
-  "business.labels.default.paid": "Paid", // en
-  "business.labels.default.orderComplete": "Order complete", // en
-  "business.items.title": "Catalogue", // en
-  "business.items.empty": "Add what you sell: a photo, a name and a price. Customers see it on your profile, and you can send any item into a chat.", // en
-  "business.items.add": "Add item", // en
-  "business.items.edit": "Edit item", // en
-  "business.items.count": "{count} of {max}", // en
-  "business.items.photos": "Photos", // en
-  "business.items.addPhoto": "Add photo", // en
-  "business.items.removePhoto": "Remove photo", // en
-  "business.items.photosHint": "Up to {max} photos. The first one shows in your catalogue.", // en
-  "business.items.name": "Name", // en
-  "business.items.price": "Price", // en
-  "business.items.priceHint": "Leave empty to show no price", // en
-  "business.items.currency": "Currency", // en
-  "business.items.description": "Description", // en
-  "business.items.link": "Link", // en
-  "business.items.linkHint": "A web page for this item, if it has one", // en
-  "business.items.delete": "Remove from catalogue", // en
-  "business.items.deleteTitle": "Remove this item?", // en
-  "business.items.deleteBody": "It goes from your catalogue. Cards you’ve already sent stay in their chats.", // en
-  "business.items.saved": "Item saved", // en
-  "business.items.removed": "Item removed", // en
-  "business.items.uploading": "Adding photo…", // en
-  "business.items.full": "Your catalogue is full ({max} items). Remove one to add another.", // en
-  "business.items.photoFailed": "That photo couldn’t be added. Try another one.", // en
-  "autoDownload.roaming": "When roaming", // en
-  "autoDownload.roamingNote": "What’s ticked downloads by itself while your phone is roaming. Anything else waits for a tap.", // en
-  "autoDownload.roamingUnknown": "What’s ticked downloads by itself while your phone is roaming. This device can’t tell when it’s roaming, so on mobile data it follows the mobile data list. The Android app can tell.", // en
-  "autoDownload.strangers": "From people who aren’t your contacts", // en
-  "autoDownload.strangersOn": "Only when you tap", // en
-  "autoDownload.strangersOff": "As the lists above say", // en
-  "autoDownload.strangersSwitch": "Only when you tap, from people who aren’t your contacts", // en
-  "cleanup.title": "Remove old media from this device", // en
-  "cleanup.off": "Off", // en
-  "cleanup.30d": "After 30 days", // en
-  "cleanup.90d": "After 90 days", // en
-  "cleanup.1y": "After 1 year", // en
-  "cleanup.offSub": "Media stays on this device until you delete it", // en
-  "cleanup.30dSub": "For a phone that’s short on space", // en
-  "cleanup.90dSub": "Keeps about the last three months", // en
-  "cleanup.1ySub": "Keeps about the last year", // en
-  "cleanup.note": "Media this device has kept for longer goes, when Parley opens and once a day. Starred messages, your saved files and chat theme photos keep theirs. Only the copy on this device goes: the message stays, and its media downloads again when you open it.", // en
-  "cleanup.pending": "Runs when Parley opens, and once a day after that.", // en
-  "cleanup.last_one": "Last run {when}: removed {count} file, freeing {size}.", // en
-  "cleanup.last_other": "Last run {when}: removed {count} files, freeing {size}.", // en
-  "cleanup.lastNone": "Last run {when}: nothing was old enough to remove.", // en
-  "cleanup.done_one": "Removed {count} old file from this device, freeing {size}", // en
-  "cleanup.done_other": "Removed {count} old files from this device, freeing {size}", // en
-  "cleanup.doneNone": "Nothing on this device is old enough to remove yet", // en
-  "manage.legendPhotos": "Photos", // en
-  "manage.legendVideos": "Videos", // en
-  "manage.legendAudio": "Audio", // en
-  "manage.legendDocuments": "Documents", // en
-  "manage.legendOtherMedia": "Other media", // en
-  "manage.kindValue": "{kind} {size}", // en
-  "manage.barKinds": "Storage this browser gives Parley. Media: {kinds}. Other data: {other}. Free: {free}.", // en
-  "manage.biggest": "Biggest files", // en
-  "manage.biggestSub": "Everything on this device, largest first, with its chat and date", // en
-  "manage.rowLabel": "{name}, {place}, {date}, {size}", // en
-  "manage.showMore_one": "Show {count} more", // en
-  "manage.showMore_other": "Show {count} more", // en
-  "manage.dupes": "Duplicates", // en
-  "manage.dupesChecking": "Looking for copies…", // en
-  "manage.dupesCheckingCount_one": "Comparing {count} file…", // en
-  "manage.dupesCheckingCount_other": "Comparing {count} files…", // en
-  "manage.dupesNone": "None found", // en
-  "manage.dupesFound_one": "{count} extra copy · {size} to free", // en
-  "manage.dupesFound_other": "{count} extra copies · {size} to free", // en
-  "manage.dupesFree": "{size} to free", // en
-  "manage.dupesSub_one": "{count} extra copy of a file kept here", // en
-  "manage.dupesSub_other": "{count} extra copies of files kept here", // en
-  "manage.dupesAll": "Keep one of each", // en
-  "manage.dupesAllBody": "One copy of each file stays on this device. The others leave it: their messages stay, and download again when you open them.", // en
-  "manage.copies_one": "{count} copy · {size}", // en
-  "manage.copies_other": "{count} copies · {size} each", // en
-  "manage.frees": "Frees {size}", // en
-  "manage.keep": "Keep", // en
-  "manage.keepWhich": "Which copy to keep", // en
-  "manage.keepThis": "Keep this copy: {name}, {place}, {date}", // en
-  "manage.keepOne": "Keep one, delete the rest", // en
-  "manage.dupesEmptyTitle": "No duplicates on this device", // en
-  "manage.dupesEmptyText": "When the same file is kept here twice, sent in two chats or sent again, it shows here.", // en
-  "manage.dupesNote": "Copies are found by what’s in them, not their names, and only among files that are wholly on this device. The copies you delete stay in their chats and download again when you open them.", // en
-  "strict.lineMedia": "Media from strangers waits until you tap it", // en
+  "business.hoursSetHint": "Semasa anda tutup, nota tiada anda dipaparkan dengan sendirinya.",
+  "business.hoursZone": "Zon waktu",
+  "business.hoursZoneHint": "Waktu operasi anda disimpan dalam zon waktu ini, supaya pelanggan di mana-mana melihat bila anda buka.",
+  "business.hoursOpen": "Dibuka",
+  "business.hoursClose": "Ditutup",
+  "business.hoursOpenOn": "Dibuka pada {day}",
+  "business.hoursCloseOn": "Ditutup pada {day}",
+  "business.hoursAllDay": "Buka 24 jam",
+  "business.hoursClosed": "Tutup",
+  "business.hoursDay": "Buka pada {day}",
+  "business.hoursPastMidnight": "Ditutup selepas tengah malam",
+  "business.hoursSaved": "Waktu operasi disimpan",
+  "business.hoursCleared": "Waktu operasi dialih keluar",
+  "business.hoursRemove": "Alih keluar waktu operasi",
+  "business.hoursNoneOpen": "Buka sekurang-kurangnya satu hari, atau alih keluar waktu operasi anda.",
+  "business.notesTitle": "Mesej kepada pelanggan",
+  "business.notesNote": "Ini dipaparkan dalam aplikasi pelanggan anda sendiri. Tiada apa yang dihantar sebagai mesej, jadi sembang anda kekal disulitkan hujung ke hujung.",
+  "business.greeting": "Ucapan alu-aluan",
+  "business.greetingSub": "Dipaparkan di bahagian atas sembang baharu dengan anda",
+  "business.greetingPlaceholder": "Hai! Terima kasih kerana menghubungi kami. Bagaimana kami boleh membantu?",
+  "business.away": "Nota tiada",
+  "business.awaySub": "Dipaparkan di atas kotak mesej semasa anda tutup",
+  "business.awayPlaceholder": "Kami sedang tutup sekarang. Kami akan membalas sebaik sahaja kami buka.",
+  "business.awayNow": "Tiada sekarang",
+  "business.awayNowSub": "Paparkan nota tiada sekarang, walau apa pun waktu operasi anda",
+  "business.awayNowNeedsNote": "Tulis nota tiada dahulu, kemudian hidupkan Tiada sekarang.",
+  "business.toolsTitle": "Alat",
+  "business.quickReplies": "Balasan pantas",
+  "business.quickRepliesSub": "Taip / dalam sembang untuk menggunakannya",
+  "business.labels": "Label",
+  "business.labelsSub": "Susun sembang anda: Pelanggan baharu, Dibayar…",
+  "business.catalogue": "Katalog",
+  "business.catalogueSub": "Tunjukkan apa yang anda jual, dan hantar ke mana-mana sembang",
+  "business.preview": "Lihat profil anda seperti yang dilihat pelanggan",
+  "business.previewTitle": "Profil perniagaan anda",
+  "business.free": "Percuma untuk setiap perniagaan. Tiada yuran bagi setiap mesej, tiada lencana berbayar, tiada iklan.",
+  "business.category.shop": "Kedai",
+  "business.category.food": "Makanan dan minuman",
+  "business.category.grocery": "Barangan runcit",
+  "business.category.clothing": "Pakaian dan kasut",
+  "business.category.beauty": "Kecantikan, salun dan spa",
+  "business.category.health": "Kesihatan dan perubatan",
+  "business.category.education": "Pendidikan dan tuisyen",
+  "business.category.professional": "Perkhidmatan profesional",
+  "business.category.home": "Perkhidmatan rumah dan pembaikan",
+  "business.category.auto": "Kereta dan motosikal",
+  "business.category.travel": "Pelancongan dan hotel",
+  "business.category.events": "Acara dan fotografi",
+  "business.category.tech": "Telefon, komputer dan elektronik",
+  "business.category.other": "Perniagaan lain",
+  "business.quick.title": "Balasan pantas",
+  "business.quick.empty": "Belum ada balasan pantas. Simpan jawapan yang paling kerap anda berikan, kemudian taip / dalam sembang mana-mana untuk menghantarnya.",
+  "business.quick.add": "Balasan pantas baharu",
+  "business.quick.edit": "Sunting balasan pantas",
+  "business.quick.shortcut": "Pintasan",
+  "business.quick.shortcutHint": "Huruf dan nombor, tanpa ruang",
+  "business.quick.text": "Balasan",
+  "business.quick.delete": "Padam balasan pantas",
+  "business.quick.taken": "Balasan pantas lain sudah mempunyai pintasan ini.",
+  "business.quick.limit": "Anda boleh menyimpan sehingga {max} balasan pantas.",
+  "business.quick.defaultThanks": "Terima kasih atas pesanan anda! Kami akan memaklumkan anda sebaik sahaja ia siap.",
+  "business.quick.defaultShortcut": "terimakasih",
+  "business.quick.saved": "Balasan pantas disimpan",
+  "business.quick.deleted": "Balasan pantas dipadam",
+  "business.labels.title": "Label",
+  "business.labels.hint": "Letakkan label pada sembang daripada menu sembang atau maklumatnya, kemudian tapis mengikut label itu dalam Sembang.",
+  "business.labels.add": "Label baharu",
+  "business.labels.edit": "Sunting label",
+  "business.labels.name": "Nama label",
+  "business.labels.color": "Warna",
+  "business.labels.colorName": "Warna {n}",
+  "business.labels.delete": "Padam label",
+  "business.labels.deleteTitle": "Padam label ini?",
+  "business.labels.deleteBody": "Ia dialih keluar daripada setiap sembang yang mempunyainya. Sembang itu kekal seperti sedia ada.",
+  "business.labels.chats_one": "{count} sembang",
+  "business.labels.chats_other": "{count} sembang",
+  "business.labels.limit": "Anda boleh mempunyai sehingga {max} label.",
+  "business.labels.empty": "Belum ada label.",
+  "business.labels.default.newCustomer": "Pelanggan baharu",
+  "business.labels.default.newOrder": "Pesanan baharu",
+  "business.labels.default.pendingPayment": "Pembayaran belum selesai",
+  "business.labels.default.paid": "Dibayar",
+  "business.labels.default.orderComplete": "Pesanan selesai",
+  "business.items.title": "Katalog",
+  "business.items.empty": "Tambah apa yang anda jual: foto, nama dan harga. Pelanggan melihatnya pada profil anda, dan anda boleh menghantar mana-mana item ke dalam sembang.",
+  "business.items.add": "Tambah item",
+  "business.items.edit": "Sunting item",
+  "business.items.count": "{count} daripada {max}",
+  "business.items.photos": "Foto",
+  "business.items.addPhoto": "Tambah foto",
+  "business.items.removePhoto": "Alih keluar foto",
+  "business.items.photosHint": "Sehingga {max} foto. Foto pertama dipaparkan dalam katalog anda.",
+  "business.items.name": "Nama",
+  "business.items.price": "Harga",
+  "business.items.priceHint": "Biarkan kosong untuk tidak memaparkan harga",
+  "business.items.currency": "Mata wang",
+  "business.items.description": "Perihal",
+  "business.items.link": "Pautan",
+  "business.items.linkHint": "Halaman web untuk item ini, jika ada",
+  "business.items.delete": "Alih keluar daripada katalog",
+  "business.items.deleteTitle": "Alih keluar item ini?",
+  "business.items.deleteBody": "Ia dialih keluar daripada katalog anda. Kad yang telah anda hantar kekal dalam sembangnya.",
+  "business.items.saved": "Item disimpan",
+  "business.items.removed": "Item dialih keluar",
+  "business.items.uploading": "Menambah foto…",
+  "business.items.full": "Katalog anda penuh ({max} item). Alih keluar satu untuk menambah yang lain.",
+  "business.items.photoFailed": "Foto itu tidak dapat ditambah. Cuba foto lain.",
 };

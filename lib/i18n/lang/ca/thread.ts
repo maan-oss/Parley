@@ -159,24 +159,26 @@ export const ca: Translation<typeof en> = {
   "event.remind.formHint": "Tothom qui respon «Hi aniré» rep un recordatori en aquell moment. Cadascú pot canviar el seu.",
   "event.withGuests_one": "{name} +{count}", // en
   "event.withGuests_other": "{name} +{count}", // en
-  "event.repeat.weekly": "Every week", // en
-  "event.repeat.monthly": "Every month", // en
-  "event.repeat.none": "Doesn’t repeat", // en
-  "event.repeat.label": "Repeats", // en
-  "event.theirTime": "{time} in {place}, {name}’s time", // en
-  "event.yourZoneTime": "{time} in {place}, where you made it", // en
-  "event.guests_one": "Bringing {count} guest", // en
-  "event.guests_other": "Bringing {count} guests", // en
-  "event.guestLess": "One guest fewer", // en
-  "event.guestMore": "One more guest", // en
-  "event.joinCall": "Join call", // en
-  "event.details": "What’s it about? (optional)", // en
-  "event.ends": "Ends", // en
-  "event.endsBefore": "It has to end after it starts.", // en
-  "event.allowGuests": "Guests can bring someone", // en
-  "event.callLink": "Add a call link", // en
-  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
-  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.withGuests_many": "{name} +{count}",
+  "event.repeat.weekly": "Cada setmana",
+  "event.repeat.monthly": "Cada mes",
+  "event.repeat.none": "No es repeteix",
+  "event.repeat.label": "Es repeteix",
+  "event.theirTime": "{time} a {place}, hora de {name}",
+  "event.yourZoneTime": "{time} a {place}, on el va crear",
+  "event.guests_one": "Porta {count} convidat",
+  "event.guests_other": "Porta {count} convidats",
+  "event.guests_many": "Porta {count} de convidats",
+  "event.guestLess": "Un convidat menys",
+  "event.guestMore": "Un convidat més",
+  "event.joinCall": "Uneix-te a la trucada",
+  "event.details": "De què tracta? (opcional)",
+  "event.ends": "Acaba",
+  "event.endsBefore": "Ha d’acabar després de començar.",
+  "event.allowGuests": "Els convidats poden portar algú",
+  "event.callLink": "Afegeix un enllaç de trucada",
+  "event.callLinkNote": "Les persones es poden unir a una videotrucada de Parley per a l’esdeveniment, des del mateix esdeveniment.",
+  "event.callLinkFailed": "No s’ha pogut crear l’enllaç de trucada. L’esdeveniment no s’ha enviat.",
   "event.calendar.action": "Afegeix al calendari",
   "event.calendar.title": "Afegeix al calendari",
   "event.calendar.google": "Google Calendar", // en
@@ -222,6 +224,21 @@ export const ca: Translation<typeof en> = {
   "voice.pause": "Atura el missatge de veu",
   "voice.yours": "El seu missatge de veu",
   "voice.transcript": "Transcripció",
+  "voice.transcribe": "Transcriu",
+  "voice.transcriptHere": "Transcripció, escrita en aquest dispositiu",
+  "voice.transcribing": "Transcrivint…",
+  "voice.transcribingPercent": "Transcrivint… {percent}",
+  "voice.gettingReady": "Preparant {language} en aquest dispositiu…",
+  "voice.gettingReadyPhone": "Preparant {language} en aquest telèfon…",
+  "voice.readyLater": "{language} s’està descarregant en aquest telèfon. Torni-ho a provar d’aquí a una estona.",
+  "voice.cantPhone": "Aquest telèfon encara no pot transcriure missatges de veu",
+  "voice.cantBrowser": "Aquest navegador encara no pot transcriure missatges de veu",
+  "voice.cantLanguage": "Aquest dispositiu encara no pot transcriure {language}",
+  "voice.cantLanguagePhone": "Aquest telèfon encara no pot transcriure {language}",
+  "voice.noWords": "No s’ha detectat cap paraula en aquest missatge de veu.",
+  "voice.tooLong": "Aquest missatge de veu és massa llarg per transcriure’l en aquest telèfon.",
+  "voice.needsMicrophone": "Android només permet que Parley transcrigui missatges de veu amb el permís del micròfon.",
+  "voice.transcribeFailed": "No s’ha pogut transcriure aquest missatge de veu. Torni-ho a provar d’aquí a un moment.",
   "voice.theirs": "Un missatge de veu",
   "voice.record": "Grava un missatge de veu",
   "voice.recording": "Gravant…",
@@ -261,6 +278,9 @@ export const ca: Translation<typeof en> = {
   "videoNote.theirs": "Un missatge de vídeo",
   "mention.message": "Envia un missatge a {name}",
   "mention.everyone": "Tothom d’aquest grup",
+  "mention.tag_one": "Menciona · {count} persona",
+  "mention.tag_other": "Menciona · {count} persones",
+  "mention.tag_many": "Menciona · {count} de persones",
   "mention.list": "Menciona algú",
   "composer.placeholder": "Missatge",
   "composer.editPlaceholder": "Edita el missatge",
@@ -464,6 +484,8 @@ export const ca: Translation<typeof en> = {
   "forward.manyNote": "Reenviat moltes vegades. Per frenar els rumors, només es pot enviar a un xat alhora.",
   "forward.limitChats": "Pot reenviar a un màxim de {count} xats alhora",
   "forward.limitGroups": "Un missatge reenviat només es pot enviar a un grup alhora",
+  "forward.viralOff": "En aquest grup, només els administradors poden compartir missatges reenviats moltes vegades",
+  "forward.viralOffShort": "Aquí només els administradors ho poden compartir",
   "forward.noMatch": "Cap xat coincideix amb «{query}»",
   "forward.noChats": "Encara no hi ha xats on reenviar",
   "forward.doneChats_one": "Reenviat a {count} xat",
@@ -574,7 +596,7 @@ export const ca: Translation<typeof en> = {
   "pay.form.total": "Total", // en
   "pay.form.amount": "Import",
   "pay.form.limit": "Fins a {max} per pagament",
-  "pay.form.each_one": "{each} from {count} person", // en
+  "pay.form.each_one": "{each} de {count} persona",
   "pay.form.each_other": "{each} de cada una de les {count} persones",
   "pay.form.each_many": "{each} de cada una de les {count} de persones",
   "pay.form.eachWithYou_one": "{each} cadascú, dividit en {count} part amb vostè",
@@ -711,7 +733,25 @@ export const ca: Translation<typeof en> = {
   "pdf.share": "Comparteix",
   "pdf.zoomIn": "Amplia",
   "pdf.zoomOut": "Redueix",
+  "pdf.copyText": "Copia el text",
+  "pdf.textCopied": "Text copiat",
+  "pdf.copyFailed": "No s’ha pogut copiar el text",
   "pdf.label": "{name}, PDF", // en
+  "pdf.find.open": "Cerca al document",
+  "pdf.find.label": "Cerca al document",
+  "pdf.find.placeholder": "Cerca al document",
+  "pdf.find.close": "Tanca la cerca",
+  "pdf.find.next": "Coincidència següent",
+  "pdf.find.previous": "Coincidència anterior",
+  "pdf.find.count": "{n} de {count}",
+  "pdf.find.countMore": "{n} de {count}+",
+  "pdf.find.none": "Cap coincidència",
+  "pdf.find.searching": "Cercant…",
+  "pdf.pages.show": "Pàgines",
+  "pdf.pages.page": "Pàgina {n}",
+  "pdf.pages.hits_one": "Pàgina {n}, {count} coincidència",
+  "pdf.pages.hits_other": "Pàgina {n}, {count} coincidències",
+  "pdf.pages.hits_many": "Pàgina {n}, {count} de coincidències",
   "doc.viewerLabel": "{name}", // en
   "doc.noPreview": "Parley no pot mostrar aquest tipus de fitxer. Obri’l en una altra aplicació o desi’l.",
   "doc.openElsewhere": "Obre en una altra aplicació",
@@ -719,8 +759,17 @@ export const ca: Translation<typeof en> = {
   "doc.cutShort": "Es mostra l’inici d’un fitxer llarg. Desi’l per veure’l sencer.",
   "pinSheet.always": "Fins que el desfixi",
   "pinned.noEnd": "Fins que algú el desfixi",
-  "pinNotice": "{name} pinned a message", // en
-  "pinNoticeYou": "You pinned a message", // en
+  "linkCheck.title": "Comprovi primer aquest enllaç",
+  "linkCheck.lookalike": "Fa servir el nom de {brand}, però porta a {host}, que no és un lloc web de {brand}. Els enllaços fraudulents sovint s’apropien del nom d’un banc o d’una aplicació.",
+  "linkCheck.letters": "La seva adreça fa servir lletres d’un altre alfabet que s’assemblen a les nostres. És un truc habitual per fer-se passar per un lloc web que vostè coneix.",
+  "linkCheck.number": "Porta a un simple número en lloc del nom d’un lloc web, cosa que els bancs i les botigues de veritat no fan servir.",
+  "linkCheck.short": "És un enllaç abreujat, de manera que no es pot veure on porta fins que s’obre.",
+  "linkCheck.app": "Descarrega un fitxer d’aplicació. Una aplicació que arriba en un missatge pot prendre el control del seu telèfon.",
+  "linkCheck.note": "Parley comprova els enllaços al seu telèfon. No s’ha enviat enlloc res d’aquest enllaç.",
+  "linkCheck.open": "Obre igualment",
+  "linkCheck.cancel": "No obrir",
+  "pinNotice": "{name} ha fixat un missatge",
+  "pinNoticeYou": "Ha fixat un missatge",
   "poll.ends": "Tancament de la votació",
   "poll.end.never": "Mai",
   "poll.end.hour": "D’aquí a 1 hora",
@@ -729,84 +778,39 @@ export const ca: Translation<typeof en> = {
   "poll.end.week": "D’aquí a 7 dies",
   "poll.endsAt": "{choice} · Es tanca {when}",
   "poll.closed": "Votació tancada",
-  "poll.closes": "Closes {when}", // en
-  "poll.quiz": "Quiz", // en
-  "poll.hiddenVoters": "Votes are anonymous", // en
-  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
-  "poll.viewResults": "View results", // en
-  "poll.addedBy": "added by {name}", // en
-  "poll.addYours": "Your option", // en
-  "poll.optionExists": "That option is already in the poll", // en
-  "poll.why": "Why:", // en
-  "poll.answerToSee": "Answer to see the results", // en
-  "poll.rightAnswer": "Right answer", // en
-  "poll.quizMode": "Quiz", // en
-  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
-  "poll.pickRight": "Mark {option} as the right answer", // en
-  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
-  "poll.explain": "Why it’s right (optional)", // en
-  "poll.hideVoters": "Hide who voted", // en
-  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
-  "poll.letAdd": "Let people add options", // en
+  "poll.closes": "Es tanca {when}",
+  "poll.quiz": "Qüestionari",
+  "poll.hiddenVoters": "Els vots són anònims",
+  "poll.hiddenNote": "Aquesta enquesta no mostra qui ha votat, ni tan sols a qui l’ha creada.",
+  "poll.viewResults": "Veure els resultats",
+  "poll.addedBy": "afegida per {name}",
+  "poll.addYours": "La seva opció",
+  "poll.optionExists": "Aquesta opció ja és a l’enquesta",
+  "poll.why": "Per què:",
+  "poll.answerToSee": "Respongui per veure els resultats",
+  "poll.rightAnswer": "Resposta correcta",
+  "poll.quizMode": "Qüestionari",
+  "poll.quizModeNote": "Triï la resposta correcta. Les persones la veuen quan han respost, i no poden canviar la seva resposta.",
+  "poll.pickRight": "Marca {option} com a resposta correcta",
+  "poll.pickRightFirst": "Toqui el cercle que hi ha al costat de la resposta correcta",
+  "poll.explain": "Per què és correcta (opcional)",
+  "poll.hideVoters": "Amaga qui ha votat",
+  "poll.hideVotersNote": "Tothom veu quantes persones han votat cada opció, però no qui.",
+  "poll.letAdd": "Permet que les persones afegeixin opcions",
   "keyChanged": "El número de seguretat de {name} ha canviat. Toqui per comprovar-lo.",
-  "pdf.copyText": "Copy text", // en
-  "pdf.textCopied": "Text copied", // en
-  "pdf.copyFailed": "Couldn’t copy the text", // en
-  "pdf.find.open": "Find in document", // en
-  "pdf.find.label": "Find in document", // en
-  "pdf.find.placeholder": "Find in document", // en
-  "pdf.find.close": "Close find", // en
-  "pdf.find.next": "Next match", // en
-  "pdf.find.previous": "Previous match", // en
-  "pdf.find.count": "{n} of {count}", // en
-  "pdf.find.countMore": "{n} of {count}+", // en
-  "pdf.find.none": "No matches", // en
-  "pdf.find.searching": "Searching…", // en
-  "pdf.pages.show": "Pages", // en
-  "pdf.pages.page": "Page {n}", // en
-  "pdf.pages.hits_one": "Page {n}, {count} match", // en
-  "pdf.pages.hits_other": "Page {n}, {count} matches", // en
-  "linkCheck.title": "Check this link first", // en
-  "linkCheck.lookalike": "It uses {brand}’s name, but it goes to {host}, which isn’t a {brand} website. Scam links often borrow a bank’s or an app’s name.", // en
-  "linkCheck.letters": "Its address uses letters from another alphabet that look like ours. It’s a common trick to pass for a website you know.", // en
-  "linkCheck.number": "It goes to a bare number instead of a website’s name, which real banks and shops don’t use.", // en
-  "linkCheck.short": "It’s a shortened link, so you can’t see where it goes until it opens.", // en
-  "linkCheck.app": "It downloads an app file. An app from a message can take over your phone.", // en
-  "linkCheck.note": "Parley checks links on your phone. Nothing about this link was sent anywhere.", // en
-  "linkCheck.open": "Open anyway", // en
-  "linkCheck.cancel": "Don’t open", // en
-  "mention.tag_one": "Tag · {count} person", // en
-  "mention.tag_other": "Tag · {count} people", // en
-  "voice.transcribe": "Transcribe", // en
-  "voice.transcriptHere": "Transcript, written down on this device", // en
-  "voice.transcribing": "Writing it down…", // en
-  "voice.transcribingPercent": "Writing it down… {percent}", // en
-  "voice.gettingReady": "Getting {language} ready on this device…", // en
-  "voice.gettingReadyPhone": "Getting {language} ready on this phone…", // en
-  "voice.readyLater": "{language} is downloading to this phone. Try again in a little while.", // en
-  "voice.cantPhone": "This phone can’t write down voice messages yet", // en
-  "voice.cantBrowser": "This browser can’t write down voice messages yet", // en
-  "voice.cantLanguage": "This device can’t write down {language} yet", // en
-  "voice.cantLanguagePhone": "This phone can’t write down {language} yet", // en
-  "voice.noWords": "No words were heard in this voice message.", // en
-  "voice.tooLong": "This voice message is too long to write down on this phone.", // en
-  "voice.needsMicrophone": "Android lets Parley write down voice messages only with the microphone permission.", // en
-  "voice.transcribeFailed": "This voice message couldn’t be written down. Try again in a moment.", // en
-  "forward.viralOff": "In this group, only admins can share messages forwarded many times", // en
-  "forward.viralOffShort": "Only admins can share this here", // en
-  "preview.product": "Item", // en
-  "preview.productNamed": "Item · {name}", // en
+  "preview.product": "Article",
+  "preview.productNamed": "Article · {name}",
   "business.headerLine": "{category} · {seen}", // en
-  "business.greetingNote": "From {name}’s business profile, shown by your app. It isn’t a message, so nothing in your chat changes.", // en
-  "business.awayTitle": "{name} is away", // en
-  "business.awayHide": "Hide", // en
-  "business.asking": "Asking about", // en
-  "business.product.view": "View", // en
-  "business.quick.list": "Quick replies", // en
-  "business.quick.manage": "Manage", // en
-  "business.attach": "Catalogue", // en
-  "business.sendTitle": "Send an item", // en
-  "business.sendEmpty": "Your catalogue is empty. Add items in Settings, under Business tools.", // en
-  "business.sendOpen": "Open Business tools", // en
-  "business.sendFailed": "Your catalogue didn’t load. Try again.", // en
+  "business.greetingNote": "Del perfil d’empresa de {name}, mostrat per la seva aplicació. No és un missatge, de manera que res no canvia al seu xat.",
+  "business.awayTitle": "{name} no hi és",
+  "business.awayHide": "Amaga",
+  "business.asking": "Pregunta sobre",
+  "business.product.view": "Veure",
+  "business.quick.list": "Respostes ràpides",
+  "business.quick.manage": "Gestiona",
+  "business.attach": "Catàleg",
+  "business.sendTitle": "Envia un article",
+  "business.sendEmpty": "El seu catàleg és buit. Afegeixi articles a Configuració, a Eines per a empreses.",
+  "business.sendOpen": "Obre les eines per a empreses",
+  "business.sendFailed": "El seu catàleg no s’ha carregat. Torni-ho a provar.",
 };

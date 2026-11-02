@@ -172,7 +172,7 @@ export const ko: Translation<typeof en> = {
   "ongoing.join": "참여",
   "ongoing.joinName": "{name}님의 통화에 참여",
   "footer.encrypted": "개인 통화는 종단간 암호화돼요",
-  "log.repeat": "({count})",
+  "log.repeat": "({count})", // en
   "lobby.askToJoin": "참여 요청",
   "lobby.needsApproval": "참여를 요청하면 {name}님이 입장을 수락해요.",
   "waitRoom.waiting": "{name}님이 입장을 수락하기를 기다리는 중",
@@ -329,7 +329,7 @@ export const ko: Translation<typeof en> = {
   "link.detailInCall_other": "지금 통화 중 {count}명",
   "link.detailWorks": "{time}까지 사용 가능",
   "link.detailWorksTomorrow": "내일 {time}까지 사용 가능",
-  "link.entryMine": "{kind} · {detail}",
+  "link.entryMine": "{kind} · {detail}", // en
   "link.entryFrom": "{detail} · {name}님이 보냄",
   "link.labelMine": "통화 링크, {detail}",
   "link.labelFrom": "{name}님이 보낸 통화 링크, {detail}",

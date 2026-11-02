@@ -19,6 +19,7 @@ export const ko: Translation<typeof en> = {
   "playVideo": "동영상 재생",
   "videoLength": "동영상 · {length}",
   "tapToLoad": "눌러서 불러오기",
+  "notContact": "내 연락처에 없는 사람",
   "loadPhoto": "사진 불러오기",
   "loadPhotos_one": "사진 {count}장 불러오기",
   "loadPhotos_other": "사진 {count}장 불러오기",
@@ -328,8 +329,7 @@ export const ko: Translation<typeof en> = {
   "scan.filter.color": "컬러",
   "scan.filter.gray": "흑백",
   "scan.send": "보내기",
+  "scan.reading": "텍스트를 읽는 중…",
+  "scan.skipReading": "텍스트 읽기 건너뛰기",
   "viewer.playMotion": "모션 재생",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

@@ -49,6 +49,8 @@ export const sr: Translation<typeof en> = {
   "meet.translateOff": "Prevođenje nije podešeno na ovom Parley serveru.",
   "meet.translateLimit": "Previše prevoda odjednom. Sačekajte minut i pokušajte ponovo.",
   "meet.translateTooLong": "Ova poruka je predugačka za prevođenje.",
+  "meet.translateUnknown": "Parley nije mogao da utvrdi na kom je jeziku ova poruka.",
+  "meet.translateNotHere": "Ovaj uređaj još ne može da prevodi jezik ove poruke.",
   "network": "Nešto nije u redu. Proverite vezu i pokušajte ponovo.",
   "auth.nameMissing": "Unesite svoje ime.",
   "auth.handleInvalid": "Korisnička imena koriste 3–24 slova, brojeve, tačke ili donje crte.",
@@ -65,6 +67,18 @@ export const sr: Translation<typeof en> = {
   "auth.recoveryMismatch": "Taj kod za oporavak ne odgovara ovom korisničkom imenu.",
   "auth.botCheck": "Nismo mogli da potvrdimo da ste osoba. Završite proveru i pokušajte ponovo.",
   "settings.languageUnavailable": "Taj jezik nije dostupan.",
+  "settings.setByParent": "Vaš roditelj ili staratelj je ovo podesio u odeljku Porodica, pa se ovde ne može menjati.",
+  "family.meetOff": "Funkcija „Upoznajte ljude“ je isključena za vaš nalog u odeljku Porodica.",
+  "family.channelsOff": "Funkcija „Kanali“ je isključena za vaš nalog u odeljku Porodica.",
+  "family.teenCantSupervise": "Nalog pod kontrolom ne može da kontroliše drugi nalog.",
+  "family.codeWrong": "Taj kod nije tačan ili je istekao. Zatražite novi.",
+  "family.ownCode": "To je vaš sopstveni kod. Unesite ga na telefonu tinejdžera.",
+  "family.alreadySupervised": "Vaš nalog je već u porodici.",
+  "family.parentCantJoin": "Vi kontrolišete nalog, pa vaš ne može biti pod kontrolom.",
+  "family.tooManyTries": "Previše pokušaja. Sačekajte 15 minuta, pa pokušajte ponovo.",
+  "family.gone": "Ova porodična veza se promenila. Ponovo otvorite Porodicu da vidite kako stvari stoje.",
+  "family.rulesUnavailable": "Ta podešavanja nisu mogla da se sačuvaju. Pokušajte ponovo.",
+  "family.askGone": "Na ovaj zahtev je već odgovoreno, ili grupe ili osobe koja ga je poslala više nema.",
   "chats.shortcutsFull": "Prečice su pune. Prvo uklonite jednu (najviše {max}).",
   "pin.digits": "Koristite 4 do 6 cifara.",
   "pin.mismatch": "Ti PIN-ovi se ne podudaraju. Ponovo izaberite PIN.",
@@ -172,6 +186,9 @@ export const sr: Translation<typeof en> = {
   "schedule.badTime": "Izaberite vreme najmanje minut od sada i najkasnije za godinu dana.",
   "schedule.tooMany": "Imate previše zakazanih poruka. Prvo pošaljite ili otkažite neke.",
   "schedule.gone": "Ta zakazana poruka je već poslata ili otkazana.",
+  "schedule.statusBadTime": "Izaberite vreme koje je bar minut od sada, a najviše za 30 dana.",
+  "schedule.statusTooMany": "Imate previše zakazanih ažuriranja. Prvo podelite ili otkažite neka.",
+  "schedule.statusGone": "To zakazano ažuriranje je već podeljeno ili otkazano.",
   "chats.notMember": "Niste u ovom razgovoru.",
   "chats.blocked": "Ne možete da pišete ovom kontaktu.",
   "chats.notInList": "Taj razgovor nije na vašem spisku.",
@@ -382,64 +399,47 @@ export const sr: Translation<typeof en> = {
   "channels.postNotFound": "Te objave više nema.",
   "e2e.directDevices": "Ova osoba ima novi uređaj, pa poruka nije poslata. Pokušajte ponovo da je pošaljete.",
   "channels.editWindowClosed": "Objava može da se menja 30 dana nakon objavljivanja.",
-  "channels.cannotPost": "Only the owner and admins can post in this channel.", // en
-  "channels.ownerOnly": "Only the channel’s owner can do that.", // en
-  "channels.adminOnly": "Only the channel’s owner and admins can do that.", // en
-  "channels.notYourPost": "Admins can only change or delete their own posts.", // en
-  "channels.adminNotFollower": "Only people who follow the channel can be made admins.", // en
-  "channels.adminsFull": "A channel can have at most {max} admins.", // en
-  "channels.pollInvalid": "That poll couldn’t be read. Make it again.", // en
-  "channels.pollQuestionRequired": "Ask a question for the poll.", // en
-  "channels.pollQuestionTooLong": "A poll question can be at most {max} characters.", // en
-  "channels.pollOptionTooLong": "A poll option can be at most {max} characters.", // en
-  "channels.pollOptions": "A poll needs {min} to {max} different options.", // en
-  "channels.notPoll": "That post doesn’t have a poll.", // en
-  "channels.pollClosed": "Voting on this poll has closed.", // en
-  "channels.voteInvalid": "Pick one of the poll’s options.", // en
-  "channels.commentsOff": "Comments are turned off in this channel.", // en
-  "channels.commentRequired": "Write a comment first.", // en
-  "channels.commentTooLong": "A comment can be at most {max} characters.", // en
-  "channels.commentNotFound": "That comment isn’t here any more.", // en
-  "channels.notYourComment": "You can only delete your own comments.", // en
-  "channels.reportOwn": "You can’t report your own comment.", // en
-  "channels.scheduleBadTime": "Pick a time at least a minute from now, and within a year.", // en
-  "channels.scheduleTooMany": "This channel already has {max} scheduled posts. Post or cancel some first.", // en
-  "channels.scheduleGone": "That post has already gone out or been cancelled.", // en
-  "channels.authorCannotPost": "It wasn’t posted: whoever scheduled it is no longer an admin of this channel.", // en
-  "channels.scheduleFailed": "It couldn’t be posted. Change its time or post it now to try again.", // en
-  "settings.setByParent": "Your parent or carer set this in Family, so it can’t be changed here.", // en
-  "family.meetOff": "Meet people is turned off for your account in Family.", // en
-  "family.channelsOff": "Channels are turned off for your account in Family.", // en
-  "family.teenCantSupervise": "A supervised account can’t supervise another one.", // en
-  "family.codeWrong": "That code isn’t right, or it has run out. Ask for a new one.", // en
-  "family.ownCode": "That’s your own code. Enter it on your teen’s phone.", // en
-  "family.alreadySupervised": "Your account is already in a family.", // en
-  "family.parentCantJoin": "You supervise an account, so yours can’t be supervised as well.", // en
-  "family.tooManyTries": "Too many tries. Wait 15 minutes, then try again.", // en
-  "family.gone": "This family link has changed. Open Family again to see where it stands.", // en
-  "family.rulesUnavailable": "Those settings couldn’t be saved. Try again.", // en
-  "family.askGone": "This request was already answered, or the group or the person who asked is gone.", // en
-  "meet.translateUnknown": "Parley couldn’t tell which language this message is in.", // en
-  "meet.translateNotHere": "This device can’t translate this message’s language yet.", // en
-  "business.off": "Turn on Business tools first, in Settings.", // en
-  "business.categoryUnavailable": "Pick one of the categories in the list.", // en
-  "business.textTooLong": "That’s longer than this field allows ({max} characters).", // en
-  "business.websiteInvalid": "That web address doesn’t look right. Write it like shop.example.com.", // en
-  "business.emailInvalid": "That email address doesn’t look right.", // en
-  "business.hoursInvalid": "Those opening hours couldn’t be saved. Check each day’s times.", // en
-  "business.itemName": "Give the item a name.", // en
-  "business.itemsFull": "A catalogue can hold {max} items. Remove one to add another.", // en
-  "business.priceInvalid": "Write the price as a number, like 250 or 99.50.", // en
-  "business.currencyUnavailable": "Pick one of the currencies in the list.", // en
-  "business.photosTooMany": "An item can have up to {max} photos.", // en
-  "business.photoMissing": "A photo didn’t finish uploading. Add it again.", // en
-  "business.linkInvalid": "That link doesn’t look right. Write it like shop.example.com/item.", // en
-  "business.itemGone": "That item isn’t in the catalogue any more.", // en
-  "business.notBusiness": "This account doesn’t have a business profile.", // en
-  "business.labelsTooMany": "You can have up to {max} labels.", // en
-  "business.labelUnavailable": "That label couldn’t be saved. Check its name.", // en
-  "business.quickRepliesInvalid": "Those quick replies couldn’t be saved. Each needs a shortcut of its own and some words.", // en
-  "schedule.statusBadTime": "Pick a time at least a minute from now, and within 30 days.", // en
-  "schedule.statusTooMany": "You have too many scheduled updates. Share or cancel some first.", // en
-  "schedule.statusGone": "That scheduled update has already been shared or cancelled.", // en
+  "channels.cannotPost": "Samo vlasnik i administratori mogu da objavljuju u ovom kanalu.",
+  "channels.ownerOnly": "To može samo vlasnik kanala.",
+  "channels.adminOnly": "To mogu samo vlasnik kanala i administratori.",
+  "channels.notYourPost": "Administratori mogu da menjaju ili brišu samo sopstvene objave.",
+  "channels.adminNotFollower": "Samo osobe koje prate kanal mogu postati administratori.",
+  "channels.adminsFull": "Kanal može imati najviše {max} administratora.",
+  "channels.pollInvalid": "Ta anketa nije mogla da se pročita. Napravite je ponovo.",
+  "channels.pollQuestionRequired": "Postavite pitanje za anketu.",
+  "channels.pollQuestionTooLong": "Pitanje ankete može imati najviše {max} znakova.",
+  "channels.pollOptionTooLong": "Opcija ankete može imati najviše {max} znakova.",
+  "channels.pollOptions": "Anketa treba da ima od {min} do {max} različitih opcija.",
+  "channels.notPoll": "Ta objava nema anketu.",
+  "channels.pollClosed": "Glasanje u ovoj anketi je završeno.",
+  "channels.voteInvalid": "Izaberite jednu od opcija ankete.",
+  "channels.commentsOff": "Komentari su isključeni u ovom kanalu.",
+  "channels.commentRequired": "Prvo napišite komentar.",
+  "channels.commentTooLong": "Komentar može imati najviše {max} znakova.",
+  "channels.commentNotFound": "Tog komentara više nema ovde.",
+  "channels.notYourComment": "Možete da brišete samo sopstvene komentare.",
+  "channels.reportOwn": "Ne možete prijaviti sopstveni komentar.",
+  "channels.scheduleBadTime": "Izaberite vreme koje je bar minut od sada, a najviše za godinu dana.",
+  "channels.scheduleTooMany": "Ovaj kanal već ima {max} zakazanih objava. Prvo objavite ili otkažite neke.",
+  "channels.scheduleGone": "Ta objava je već objavljena ili otkazana.",
+  "channels.authorCannotPost": "Nije objavljeno: ko god ju je zakazao više nije administrator ovog kanala.",
+  "channels.scheduleFailed": "Nije moglo da se objavi. Promenite vreme ili objavite odmah da pokušate ponovo.",
+  "business.off": "Prvo uključite „Poslovne alate“ u Podešavanjima.",
+  "business.categoryUnavailable": "Izaberite jednu od kategorija sa liste.",
+  "business.textTooLong": "Ovo je duže nego što polje dozvoljava ({max} znakova).",
+  "business.websiteInvalid": "Ova veb adresa ne izgleda ispravno. Napišite je ovako: shop.example.com.",
+  "business.emailInvalid": "Ova e-adresa ne izgleda ispravno.",
+  "business.hoursInvalid": "To radno vreme nije moglo da se sačuva. Proverite vremena za svaki dan.",
+  "business.itemName": "Dajte artiklu naziv.",
+  "business.itemsFull": "Katalog može da sadrži {max} artikala. Uklonite jedan da biste dodali drugi.",
+  "business.priceInvalid": "Upišite cenu kao broj, na primer 250 ili 99.50.",
+  "business.currencyUnavailable": "Izaberite jednu od valuta sa liste.",
+  "business.photosTooMany": "Artikal može imati do {max} fotografija.",
+  "business.photoMissing": "Jedna fotografija nije do kraja otpremljena. Dodajte je ponovo.",
+  "business.linkInvalid": "Ovaj link ne izgleda ispravno. Napišite ga ovako: shop.example.com/item.",
+  "business.itemGone": "Tog artikla više nema u katalogu.",
+  "business.notBusiness": "Ovaj nalog nema poslovni profil.",
+  "business.labelsTooMany": "Možete imati najviše {max} etiketa.",
+  "business.labelUnavailable": "Ta etiketa nije mogla da se sačuva. Proverite njen naziv.",
+  "business.quickRepliesInvalid": "Ti brzi odgovori nisu mogli da se sačuvaju. Svaki treba da ima sopstvenu brzu komandu i malo teksta.",
 };

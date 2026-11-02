@@ -46,10 +46,10 @@ export const ps: Translation<typeof en> = {
   "voiceChat.ended": "غږیز چټ پای ته ورسېد",
   "voiceChat.joined_one": "{count} کس ګډون وکړ",
   "voiceChat.joined_other": "{count} کسانو ګډون وکړ",
+  "voiceChat.raiseHand": "لاس پورته کړئ",
+  "voiceChat.lowerHand": "لاس ښکته کړئ",
+  "voiceChat.handUp": "لاس پورته دی",
+  "voiceChat.react": "غبرګون",
+  "voiceChat.reactWith": "د {emoji} سره غبرګون وښایئ",
   "voiceChat.noMic": "Parley غږیز چټ ته د ګډون لپاره ستاسو مایکروفون ته اړتیا لري.",
-  "voiceChat.raiseHand": "Raise hand", // en
-  "voiceChat.lowerHand": "Lower hand", // en
-  "voiceChat.handUp": "Hand raised", // en
-  "voiceChat.react": "React", // en
-  "voiceChat.reactWith": "React with {emoji}", // en
 };

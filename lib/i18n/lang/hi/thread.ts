@@ -157,9 +157,29 @@ export const hi: Translation<typeof en> = {
   "event.remind.open": "इवेंट खोलें",
   "event.remind.form": "जो लोग आ रहे हैं, उन्हें याद दिलाएँ",
   "event.remind.formHint": "जो भी “शामिल” का जवाब देगा, उसे तब याद दिलाया जाएगा। हर व्यक्ति अपनी याद खुद बदल सकता है।",
+  "event.withGuests_one": "{name} +{count}", // en
+  "event.withGuests_other": "{name} +{count}", // en
+  "event.repeat.weekly": "हर हफ़्ते",
+  "event.repeat.monthly": "हर महीने",
+  "event.repeat.none": "दोहराया नहीं जाता",
+  "event.repeat.label": "दोहराएँ",
+  "event.theirTime": "{place} में {time}, {name} के समय के अनुसार",
+  "event.yourZoneTime": "{place} में {time}, जहाँ आपने इसे बनाया",
+  "event.guests_one": "साथ में {count} मेहमान",
+  "event.guests_other": "साथ में {count} मेहमान",
+  "event.guestLess": "एक मेहमान कम",
+  "event.guestMore": "एक मेहमान और",
+  "event.joinCall": "कॉल में शामिल हों",
+  "event.details": "यह किस बारे में है? (वैकल्पिक)",
+  "event.ends": "समाप्त",
+  "event.endsBefore": "इसे शुरू होने के बाद ख़त्म होना चाहिए।",
+  "event.allowGuests": "मेहमान किसी को साथ ला सकते हैं",
+  "event.callLink": "कॉल लिंक जोड़ें",
+  "event.callLinkNote": "लोग इवेंट से ही इसके लिए Parley वीडियो कॉल में शामिल हो सकते हैं।",
+  "event.callLinkFailed": "कॉल लिंक नहीं बन सका। इवेंट भेजा नहीं गया।",
   "event.calendar.action": "कैलेंडर में जोड़ें",
   "event.calendar.title": "कैलेंडर में जोड़ें",
-  "event.calendar.google": "Google Calendar",
+  "event.calendar.google": "Google Calendar", // en
   "event.calendar.googleHint": "इवेंट की जानकारी भरे हुए Google Calendar को खोलता है",
   "event.calendar.file": "कैलेंडर फ़ाइल (.ics)",
   "event.calendar.fileHint": "Apple Calendar, Outlook और ज़्यादातर कैलेंडर ऐप के लिए",
@@ -202,6 +222,21 @@ export const hi: Translation<typeof en> = {
   "voice.pause": "वॉइस मैसेज रोकें",
   "voice.yours": "आपका वॉइस मैसेज",
   "voice.transcript": "प्रतिलिपि",
+  "voice.transcribe": "लिखित रूप में बदलें",
+  "voice.transcriptHere": "प्रतिलिपि, इसी डिवाइस पर लिखी गई",
+  "voice.transcribing": "लिखा जा रहा है…",
+  "voice.transcribingPercent": "लिखा जा रहा है… {percent}",
+  "voice.gettingReady": "इस डिवाइस पर {language} तैयार हो रही है…",
+  "voice.gettingReadyPhone": "इस फ़ोन पर {language} तैयार हो रही है…",
+  "voice.readyLater": "{language} इस फ़ोन पर डाउनलोड हो रही है। थोड़ी देर बाद फिर कोशिश करें।",
+  "voice.cantPhone": "यह फ़ोन अभी वॉइस मैसेज को लिखित रूप में नहीं बदल सकता",
+  "voice.cantBrowser": "यह ब्राउज़र अभी वॉइस मैसेज को लिखित रूप में नहीं बदल सकता",
+  "voice.cantLanguage": "यह डिवाइस अभी {language} को लिखित रूप में नहीं बदल सकता",
+  "voice.cantLanguagePhone": "यह फ़ोन अभी {language} को लिखित रूप में नहीं बदल सकता",
+  "voice.noWords": "इस वॉइस मैसेज में कोई शब्द सुनाई नहीं दिया।",
+  "voice.tooLong": "यह वॉइस मैसेज इस फ़ोन पर लिखित रूप में बदलने के लिए बहुत लंबा है।",
+  "voice.needsMicrophone": "Android में Parley वॉइस मैसेज को तभी लिख सकता है जब माइक्रोफ़ोन की अनुमति दी गई हो।",
+  "voice.transcribeFailed": "इस वॉइस मैसेज को लिखित रूप में नहीं बदला जा सका। थोड़ी देर बाद फिर कोशिश करें।",
   "voice.theirs": "एक वॉइस मैसेज",
   "voice.record": "वॉइस मैसेज रिकॉर्ड करें",
   "voice.recording": "रिकॉर्ड हो रहा है…",
@@ -241,6 +276,8 @@ export const hi: Translation<typeof en> = {
   "videoNote.theirs": "एक वीडियो मैसेज",
   "mention.message": "{name} को मैसेज करें",
   "mention.everyone": "इस ग्रुप में सभी",
+  "mention.tag_one": "टैग · {count} व्यक्ति",
+  "mention.tag_other": "टैग · {count} लोग",
   "mention.list": "किसी को मेंशन करें",
   "composer.placeholder": "मैसेज",
   "composer.editPlaceholder": "मैसेज बदलें",
@@ -444,6 +481,8 @@ export const hi: Translation<typeof en> = {
   "forward.manyNote": "कई बार फ़ॉरवर्ड किया गया। अफ़वाहों की रफ़्तार धीमी करने के लिए, यह एक बार में सिर्फ़ एक चैट में जा सकता है।",
   "forward.limitChats": "आप एक बार में ज़्यादा से ज़्यादा {count} चैट में फ़ॉरवर्ड कर सकते हैं",
   "forward.limitGroups": "फ़ॉरवर्ड किया गया मैसेज एक बार में सिर्फ़ एक ग्रुप में जा सकता है",
+  "forward.viralOff": "इस ग्रुप में कई बार फ़ॉरवर्ड किए गए मैसेज सिर्फ़ एडमिन शेयर कर सकते हैं",
+  "forward.viralOffShort": "यहाँ इसे सिर्फ़ एडमिन शेयर कर सकते हैं",
   "forward.noMatch": "“{query}” से कोई चैट मेल नहीं खाती",
   "forward.noChats": "फ़ॉरवर्ड करने के लिए अभी कोई चैट नहीं है",
   "forward.doneChats_one": "{count} चैट में फ़ॉरवर्ड किया गया",
@@ -456,7 +495,7 @@ export const hi: Translation<typeof en> = {
   "preview.paymentRequest": "पेमेंट का अनुरोध",
   "pay.preview.request": "{amount} का अनुरोध",
   "pay.preview.send": "{amount} का पेमेंट",
-  "pay.preview.withNote": "{line} · {note}",
+  "pay.preview.withNote": "{line} · {note}", // en
   "pay.attach": "पेमेंट",
   "pay.copyId": "UPI ID कॉपी करें",
   "pay.note.unverified": "Parley पैसे ट्रांसफ़र नहीं करता और पेमेंट नहीं देख सकता। यहाँ “पेड” और “मिल गया” लोग खुद टैप करते हैं, इसलिए इन पर भरोसा करने से पहले अपना UPI ऐप या बैंक ज़रूर देखें।",
@@ -486,7 +525,7 @@ export const hi: Translation<typeof en> = {
   "pay.qr.label": "{name} को {amount} पेमेंट करने के लिए UPI QR कोड",
   "pay.qr.scan": "किसी भी UPI ऐप से स्कैन करें",
   "pay.qr.scanShare": "किसी दूसरे फ़ोन से {amount} पेमेंट करने के लिए स्कैन करें",
-  "pay.upiId": "UPI ID",
+  "pay.upiId": "UPI ID", // en
   "pay.strangerSheet.title": "क्या आप उस व्यक्ति को पेमेंट करेंगे जिसे आप नहीं जानते?",
   "pay.strangerSheet.body": "{name} आपके कॉन्टैक्ट में नहीं हैं। स्कैमर असली जैसे दिखने वाले पेमेंट अनुरोध भेजते हैं, इसलिए तभी पेमेंट करें जब आप जानते हों कि यह कौन है और पैसा किसलिए है।",
   "pay.strangerSheet.tip1": "आपका UPI ऐप दिखाता है कि आप किसके खाते में पैसे भेज रहे हैं। PIN डालने से पहले नाम जाँच लें।",
@@ -533,7 +572,7 @@ export const hi: Translation<typeof en> = {
   "pay.confirm.notSaid": "{name} ने अभी तक नहीं कहा कि उन्होंने {amount} पेमेंट किया है। अगर पैसा किसी और तरीके से आपको मिल गया है, तो इसे मिला हुआ चिह्नित करें।",
   "pay.confirm.check": "पहले अपना UPI ऐप या बैंक जाँचें: Parley पेमेंट नहीं देख सकता।",
   "pay.utr": "ट्रांज़ैक्शन ID",
-  "pay.utrShort": "UTR {utr}",
+  "pay.utrShort": "UTR {utr}", // en
   "pay.detail.paid": "पेड · {time}",
   "pay.detail.received": "मिल गया · {time}",
   "pay.detail.missing": "नहीं मिला · {time}",
@@ -552,7 +591,7 @@ export const hi: Translation<typeof en> = {
   "pay.form.total": "कुल",
   "pay.form.amount": "रकम",
   "pay.form.limit": "एक पेमेंट में ज़्यादा से ज़्यादा {max}",
-  "pay.form.each_one": "{each} from {count} person", // en
+  "pay.form.each_one": "{count} व्यक्ति से हर एक का {each}",
   "pay.form.each_other": "{count} लोगों से हर एक का {each}",
   "pay.form.eachWithYou_one": "हर एक का {each}, आपके साथ {count} हिस्से में बँटा",
   "pay.form.eachWithYou_other": "हर एक का {each}, आपके साथ {count} हिस्सों में बँटा",
@@ -681,20 +720,48 @@ export const hi: Translation<typeof en> = {
   "wallpaper.deleteSelected": "डिलीट करें ({n})",
   "wallpaper.photosDeleted": "फ़ोटो डिलीट की गईं",
   "wallpaper.photoN": "फ़ोटो {n}",
-  "wallpaper.summary": "{wall} · {bubble}",
+  "wallpaper.summary": "{wall} · {bubble}", // en
   "pdf.pageOf": "पेज {n} / {count}",
   "pdf.cantOpen": "यह PDF यहाँ नहीं खुल सकती।",
   "pdf.share": "शेयर करें",
   "pdf.zoomIn": "ज़ूम इन",
   "pdf.zoomOut": "ज़ूम आउट",
-  "pdf.label": "{name}, PDF",
-  "doc.viewerLabel": "{name}",
+  "pdf.copyText": "टेक्स्ट कॉपी करें",
+  "pdf.textCopied": "टेक्स्ट कॉपी हो गया",
+  "pdf.copyFailed": "टेक्स्ट कॉपी नहीं हो सका",
+  "pdf.label": "{name}, PDF", // en
+  "pdf.find.open": "डॉक्यूमेंट में खोजें",
+  "pdf.find.label": "डॉक्यूमेंट में खोजें",
+  "pdf.find.placeholder": "डॉक्यूमेंट में खोजें",
+  "pdf.find.close": "खोज बंद करें",
+  "pdf.find.next": "अगला मिलान",
+  "pdf.find.previous": "पिछला मिलान",
+  "pdf.find.count": "{count} में से {n}",
+  "pdf.find.countMore": "{count}+ में से {n}",
+  "pdf.find.none": "कोई मिलान नहीं",
+  "pdf.find.searching": "खोज रहे हैं…",
+  "pdf.pages.show": "पेज",
+  "pdf.pages.page": "पेज {n}",
+  "pdf.pages.hits_one": "पेज {n}, {count} मिलान",
+  "pdf.pages.hits_other": "पेज {n}, {count} मिलान",
+  "doc.viewerLabel": "{name}", // en
   "doc.noPreview": "Parley इस तरह की फ़ाइल नहीं दिखा सकता। इसे किसी दूसरे ऐप में खोलें, या सेव करें।",
   "doc.openElsewhere": "दूसरे ऐप में खोलें",
   "doc.cantRead": "यह फ़ाइल यहाँ नहीं दिखाई जा सकती।",
   "doc.cutShort": "लंबी फ़ाइल की शुरुआत दिख रही है। पूरी देखने के लिए इसे सेव करें।",
   "pinSheet.always": "जब तक मैं अनपिन न करूँ",
   "pinned.noEnd": "जब तक कोई अनपिन न करे",
+  "linkCheck.title": "पहले इस लिंक को जाँचें",
+  "linkCheck.lookalike": "यह {brand} के नाम का इस्तेमाल करता है, लेकिन जाता {host} पर है, जो {brand} की वेबसाइट नहीं है। धोखाधड़ी वाले लिंक अक्सर किसी बैंक या ऐप का नाम उधार ले लेते हैं।",
+  "linkCheck.letters": "इसके पते में दूसरी लिपि के ऐसे अक्षर हैं जो आम अक्षरों जैसे दिखते हैं। किसी जानी-पहचानी वेबसाइट जैसा दिखने के लिए यह एक आम चाल है।",
+  "linkCheck.number": "यह किसी वेबसाइट के नाम की जगह सिर्फ़ एक नंबर पर जाता है, जबकि असली बैंक और दुकानें ऐसा नहीं करतीं।",
+  "linkCheck.short": "यह छोटा किया गया लिंक है, इसलिए खुलने से पहले पता नहीं चलता कि यह कहाँ जाता है।",
+  "linkCheck.app": "यह एक ऐप फ़ाइल डाउनलोड करता है। मैसेज से मिला ऐप आपके फ़ोन पर कब्ज़ा कर सकता है।",
+  "linkCheck.note": "Parley लिंक की जाँच आपके फ़ोन पर ही करता है। इस लिंक के बारे में कुछ भी कहीं नहीं भेजा गया।",
+  "linkCheck.open": "फिर भी खोलें",
+  "linkCheck.cancel": "न खोलें",
+  "pinNotice": "{name} ने एक मैसेज पिन किया",
+  "pinNoticeYou": "आपने एक मैसेज पिन किया",
   "poll.ends": "वोटिंग बंद होगी",
   "poll.end.never": "कभी नहीं",
   "poll.end.hour": "1 घंटे में",
@@ -703,106 +770,39 @@ export const hi: Translation<typeof en> = {
   "poll.end.week": "7 दिन में",
   "poll.endsAt": "{choice} · {when} को बंद",
   "poll.closed": "वोटिंग बंद हो गई",
+  "poll.closes": "{when} बंद होगा",
+  "poll.quiz": "क्विज़",
+  "poll.hiddenVoters": "वोट गुमनाम हैं",
+  "poll.hiddenNote": "यह पोल नहीं दिखाता कि किसने वोट दिया, बनाने वाले को भी नहीं।",
+  "poll.viewResults": "नतीजे देखें",
+  "poll.addedBy": "{name} ने जोड़ा",
+  "poll.addYours": "आपका विकल्प",
+  "poll.optionExists": "यह विकल्प पोल में पहले से है",
+  "poll.why": "वजह:",
+  "poll.answerToSee": "नतीजे देखने के लिए जवाब दें",
+  "poll.rightAnswer": "सही जवाब",
+  "poll.quizMode": "क्विज़",
+  "poll.quizModeNote": "सही जवाब चुनें। लोग जवाब देने के बाद उसे देख पाते हैं, और अपना जवाब बदल नहीं सकते।",
+  "poll.pickRight": "{option} को सही जवाब बनाएँ",
+  "poll.pickRightFirst": "सही जवाब के पास वाले गोले पर टैप करें",
+  "poll.explain": "यह सही क्यों है (वैकल्पिक)",
+  "poll.hideVoters": "छिपाएँ कि किसने वोट दिया",
+  "poll.hideVotersNote": "हर विकल्प पर कितने वोट पड़े, यह सबको दिखता है, पर किसने दिया यह नहीं।",
+  "poll.letAdd": "लोगों को विकल्प जोड़ने दें",
   "keyChanged": "{name} का सेफ़्टी नंबर बदल गया। जाँचने के लिए टैप करें।",
-  "pinNotice": "{name} pinned a message", // en
-  "pinNoticeYou": "You pinned a message", // en
-  "poll.closes": "Closes {when}", // en
-  "poll.quiz": "Quiz", // en
-  "poll.hiddenVoters": "Votes are anonymous", // en
-  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
-  "poll.viewResults": "View results", // en
-  "poll.addedBy": "added by {name}", // en
-  "poll.addYours": "Your option", // en
-  "poll.optionExists": "That option is already in the poll", // en
-  "poll.why": "Why:", // en
-  "poll.answerToSee": "Answer to see the results", // en
-  "poll.rightAnswer": "Right answer", // en
-  "poll.quizMode": "Quiz", // en
-  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
-  "poll.pickRight": "Mark {option} as the right answer", // en
-  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
-  "poll.explain": "Why it’s right (optional)", // en
-  "poll.hideVoters": "Hide who voted", // en
-  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
-  "poll.letAdd": "Let people add options", // en
-  "event.withGuests_one": "{name} +{count}", // en
-  "event.withGuests_other": "{name} +{count}", // en
-  "event.repeat.weekly": "Every week", // en
-  "event.repeat.monthly": "Every month", // en
-  "event.repeat.none": "Doesn’t repeat", // en
-  "event.repeat.label": "Repeats", // en
-  "event.theirTime": "{time} in {place}, {name}’s time", // en
-  "event.yourZoneTime": "{time} in {place}, where you made it", // en
-  "event.guests_one": "Bringing {count} guest", // en
-  "event.guests_other": "Bringing {count} guests", // en
-  "event.guestLess": "One guest fewer", // en
-  "event.guestMore": "One more guest", // en
-  "event.joinCall": "Join call", // en
-  "event.details": "What’s it about? (optional)", // en
-  "event.ends": "Ends", // en
-  "event.endsBefore": "It has to end after it starts.", // en
-  "event.allowGuests": "Guests can bring someone", // en
-  "event.callLink": "Add a call link", // en
-  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
-  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
-  "pdf.copyText": "Copy text", // en
-  "pdf.textCopied": "Text copied", // en
-  "pdf.copyFailed": "Couldn’t copy the text", // en
-  "pdf.find.open": "Find in document", // en
-  "pdf.find.label": "Find in document", // en
-  "pdf.find.placeholder": "Find in document", // en
-  "pdf.find.close": "Close find", // en
-  "pdf.find.next": "Next match", // en
-  "pdf.find.previous": "Previous match", // en
-  "pdf.find.count": "{n} of {count}", // en
-  "pdf.find.countMore": "{n} of {count}+", // en
-  "pdf.find.none": "No matches", // en
-  "pdf.find.searching": "Searching…", // en
-  "pdf.pages.show": "Pages", // en
-  "pdf.pages.page": "Page {n}", // en
-  "pdf.pages.hits_one": "Page {n}, {count} match", // en
-  "pdf.pages.hits_other": "Page {n}, {count} matches", // en
-  "linkCheck.title": "Check this link first", // en
-  "linkCheck.lookalike": "It uses {brand}’s name, but it goes to {host}, which isn’t a {brand} website. Scam links often borrow a bank’s or an app’s name.", // en
-  "linkCheck.letters": "Its address uses letters from another alphabet that look like ours. It’s a common trick to pass for a website you know.", // en
-  "linkCheck.number": "It goes to a bare number instead of a website’s name, which real banks and shops don’t use.", // en
-  "linkCheck.short": "It’s a shortened link, so you can’t see where it goes until it opens.", // en
-  "linkCheck.app": "It downloads an app file. An app from a message can take over your phone.", // en
-  "linkCheck.note": "Parley checks links on your phone. Nothing about this link was sent anywhere.", // en
-  "linkCheck.open": "Open anyway", // en
-  "linkCheck.cancel": "Don’t open", // en
-  "mention.tag_one": "Tag · {count} person", // en
-  "mention.tag_other": "Tag · {count} people", // en
-  "voice.transcribe": "Transcribe", // en
-  "voice.transcriptHere": "Transcript, written down on this device", // en
-  "voice.transcribing": "Writing it down…", // en
-  "voice.transcribingPercent": "Writing it down… {percent}", // en
-  "voice.gettingReady": "Getting {language} ready on this device…", // en
-  "voice.gettingReadyPhone": "Getting {language} ready on this phone…", // en
-  "voice.readyLater": "{language} is downloading to this phone. Try again in a little while.", // en
-  "voice.cantPhone": "This phone can’t write down voice messages yet", // en
-  "voice.cantBrowser": "This browser can’t write down voice messages yet", // en
-  "voice.cantLanguage": "This device can’t write down {language} yet", // en
-  "voice.cantLanguagePhone": "This phone can’t write down {language} yet", // en
-  "voice.noWords": "No words were heard in this voice message.", // en
-  "voice.tooLong": "This voice message is too long to write down on this phone.", // en
-  "voice.needsMicrophone": "Android lets Parley write down voice messages only with the microphone permission.", // en
-  "voice.transcribeFailed": "This voice message couldn’t be written down. Try again in a moment.", // en
-  "forward.viralOff": "In this group, only admins can share messages forwarded many times", // en
-  "forward.viralOffShort": "Only admins can share this here", // en
-  "preview.product": "Item", // en
-  "preview.productNamed": "Item · {name}", // en
+  "preview.product": "आइटम",
+  "preview.productNamed": "आइटम · {name}",
   "business.headerLine": "{category} · {seen}", // en
-  "business.greetingNote": "From {name}’s business profile, shown by your app. It isn’t a message, so nothing in your chat changes.", // en
-  "business.awayTitle": "{name} is away", // en
-  "business.awayHide": "Hide", // en
-  "business.asking": "Asking about", // en
-  "business.product.view": "View", // en
-  "business.quick.list": "Quick replies", // en
-  "business.quick.manage": "Manage", // en
-  "business.attach": "Catalogue", // en
-  "business.sendTitle": "Send an item", // en
-  "business.sendEmpty": "Your catalogue is empty. Add items in Settings, under Business tools.", // en
-  "business.sendOpen": "Open Business tools", // en
-  "business.sendFailed": "Your catalogue didn’t load. Try again.", // en
+  "business.greetingNote": "{name} की कारोबार प्रोफ़ाइल से, आपके ऐप में दिखाया गया। यह कोई मैसेज नहीं है, इसलिए आपकी चैट में कुछ नहीं बदलता।",
+  "business.awayTitle": "{name} अभी उपलब्ध नहीं हैं",
+  "business.awayHide": "छिपाएँ",
+  "business.asking": "इसके बारे में पूछ रहे हैं",
+  "business.product.view": "देखें",
+  "business.quick.list": "क्विक रिप्लाई",
+  "business.quick.manage": "प्रबंधित करें",
+  "business.attach": "कैटलॉग",
+  "business.sendTitle": "आइटम भेजें",
+  "business.sendEmpty": "आपका कैटलॉग खाली है। सेटिंग्स में कारोबार टूल्स के तहत आइटम जोड़ें।",
+  "business.sendOpen": "कारोबार टूल्स खोलें",
+  "business.sendFailed": "आपका कैटलॉग लोड नहीं हुआ। फिर कोशिश करें।",
 };

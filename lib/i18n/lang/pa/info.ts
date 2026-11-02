@@ -13,6 +13,13 @@ export const pa: Translation<typeof en> = {
   "memberAdmin": "{name}, ਐਡਮਿਨ",
   "members_one": "{count} ਮੈਂਬਰ",
   "members_other": "{count} ਮੈਂਬਰ",
+  "membersSeeAll_one": "See all {count}", // en
+  "membersSeeAll_other": "See all {count}", // en
+  "membersSeeAllHint": "Search by name or username", // en
+  "membersSearch": "Search members", // en
+  "membersNoMatch": "No member matches “{query}”", // en
+  "membersFound_one": "{count} member found", // en
+  "membersFound_other": "{count} members found", // en
   "subtitle.group_one": "ਗਰੁੱਪ · {count} ਮੈਂਬਰ",
   "subtitle.group_other": "ਗਰੁੱਪ · {count} ਮੈਂਬਰ",
   "subtitle.channel_one": "ਚੈਨਲ · {count} ਮੈਂਬਰ",
@@ -203,6 +210,11 @@ export const pa: Translation<typeof en> = {
   "translate.tipOne": "ਇੱਕ ਸੁਨੇਹਾ ਅਨੁਵਾਦ ਕਰਨ ਲਈ, ਉਸਨੂੰ ਦਬਾਈ ਰੱਖੋ, ਫਿਰ ਅਨੁਵਾਦ ਚੁਣੋ।",
   "translate.tipOriginal": "ਅਨੁਵਾਦ ਹੇਠਾਂ, ਅਸਲੀ ਸ਼ਬਦ ਦੇਖਣ ਲਈ ਅਸਲੀ ਦਿਖਾਓ 'ਤੇ ਦਬਾਓ।",
   "translate.tipPrivacy": "ਅਨੁਵਾਦ Parley ਦੀ ਸੇਵਾ ਕਰਦੀ ਹੈ। ਨਤੀਜਾ ਸਿਰਫ਼ ਤੁਹਾਨੂੰ ਦਿਖਦਾ ਹੈ, ਅਤੇ ਤੁਹਾਡੇ ਆਪਣੇ ਸੁਨੇਹੇ ਉਸੇ ਤਰ੍ਹਾਂ ਜਾਂਦੇ ਹਨ ਜਿਵੇਂ ਤੁਸੀਂ ਲਿਖੇ ਸਨ।",
+  "translate.tipDevice": "ਜਿੱਥੇ ਹੋ ਸਕੇ, ਅਨੁਵਾਦ ਇਹ ਡਿਵਾਈਸ ਹੀ ਕਰਦਾ ਹੈ, ਇਸ ਲਈ ਸ਼ਬਦ ਇਸੇ ਉੱਤੇ ਰਹਿੰਦੇ ਹਨ। ਨਤੀਜਾ ਸਿਰਫ਼ ਤੁਹਾਨੂੰ ਦਿਖਦਾ ਹੈ, ਅਤੇ ਤੁਹਾਡੇ ਆਪਣੇ ਸੁਨੇਹੇ ਉਸੇ ਤਰ੍ਹਾਂ ਜਾਂਦੇ ਹਨ ਜਿਵੇਂ ਤੁਸੀਂ ਲਿਖੇ ਸਨ।",
+  "translate.server": "Parley ਦਾ ਸਰਵਰ ਵਰਤੋ",
+  "translate.serverOn": "ਜਦੋਂ ਇਹ ਡਿਵਾਈਸ ਨਾ ਕਰ ਸਕੇ, ਤਾਂ ਸ਼ਬਦ Parley ਦੇ ਸਰਵਰ ਕੋਲ ਜਾਂਦੇ ਹਨ, ਜੋ ਕੁਝ ਵੀ ਸੇਵ ਨਹੀਂ ਕਰਦਾ।",
+  "translate.serverOff": "ਸਿਰਫ਼ ਇਹ ਡਿਵਾਈਸ ਅਨੁਵਾਦ ਕਰਦਾ ਹੈ। ਜਿਹੜੇ ਸੁਨੇਹੇ ਇਹ ਨਹੀਂ ਕਰ ਸਕਦਾ, ਉਹ ਜਿਉਂ ਦੇ ਤਿਉਂ ਰਹਿੰਦੇ ਹਨ।",
+  "translate.serverAsk": "ਜਦੋਂ ਇਹ ਡਿਵਾਈਸ ਪਹਿਲੀ ਵਾਰ ਕਿਸੇ ਸੁਨੇਹੇ ਦਾ ਅਨੁਵਾਦ ਨਹੀਂ ਕਰ ਸਕੇਗਾ, ਤਾਂ Parley ਤੁਹਾਡੇ ਤੋਂ ਪੁੱਛਦਾ ਹੈ।",
   "privacy.name": "ਚੈਟ ਗੋਪਨੀਅਤਾ",
   "privacy.onShort": "ਐਕਸਪੋਰਟ, ਫ਼ਾਰਵਰਡ ਜਾਂ ਮੀਡੀਆ ਸੇਵ ਕਰਨਾ ਨਹੀਂ",
   "privacy.offShort": "ਐਕਸਪੋਰਟ, ਫ਼ਾਰਵਰਡ ਅਤੇ ਮੀਡੀਆ ਸੇਵ ਕਰਨਾ ਬੰਦ ਕਰੋ",
@@ -323,6 +335,19 @@ export const pa: Translation<typeof en> = {
   "notify.vibrateLong": "ਲੰਮੀ",
   "notify.vibrateNone": "ਇਹ ਡਿਵਾਈਸ Parley ਲਈ ਵਾਈਬ੍ਰੇਟ ਨਹੀਂ ਕਰਦਾ। ਇਹ ਚੋਣ ਤੁਹਾਡੇ ਫ਼ੋਨ 'ਤੇ ਫਿਰ ਵੀ ਲਾਗੂ ਹੁੰਦੀ ਹੈ।",
   "notify.vibrateHint": "Parley ਖੁੱਲ੍ਹਾ ਹੋਣ ਦੌਰਾਨ ਇਸ ਚੈਟ ਵਿੱਚ ਸੁਨੇਹਾ ਆਉਣ 'ਤੇ ਇਸ ਤਰ੍ਹਾਂ ਵਾਈਬ੍ਰੇਟ ਹੁੰਦਾ ਹੈ, ਅਤੇ ਜਿੱਥੇ ਫ਼ੋਨ ਇਜਾਜ਼ਤ ਦੇਵੇ ਉੱਥੇ ਇਸਦੇ ਅਲਰਟ ਵੀ ਇਸੇ ਤਰ੍ਹਾਂ ਵਾਈਬ੍ਰੇਟ ਕਰਦੇ ਹਨ।",
+  "mediaDownload.title": "ਮੀਡੀਆ ਆਟੋ-ਡਾਊਨਲੋਡ",
+  "mediaDownload.default": "ਡਿਫ਼ੌਲਟ",
+  "mediaDownload.always": "ਹਮੇਸ਼ਾ",
+  "mediaDownload.never": "ਕਦੇ ਨਹੀਂ",
+  "mediaDownload.defaultSub": "ਹਰ ਨੈੱਟਵਰਕ ਲਈ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਤੁਹਾਡੀਆਂ ਸੂਚੀਆਂ ਜਿਵੇਂ ਕਹਿਣ",
+  "mediaDownload.alwaysSub": "ਫ਼ੋਟੋਆਂ, ਵੀਡੀਓ, ਆਡੀਓ ਅਤੇ ਦਸਤਾਵੇਜ਼ ਕਿਸੇ ਵੀ ਨੈੱਟਵਰਕ ਉੱਤੇ ਆਪਣੇ-ਆਪ ਲੋਡ ਹੁੰਦੇ ਹਨ",
+  "mediaDownload.alwaysGroupSub": "ਇੱਥੇ ਹਰ ਕਿਸੇ ਦਾ ਸਭ ਕੁਝ ਕਿਸੇ ਵੀ ਨੈੱਟਵਰਕ ਉੱਤੇ ਆਪਣੇ-ਆਪ ਲੋਡ ਹੁੰਦਾ ਹੈ, ਸੰਪਰਕ ਹੋਵੇ ਜਾਂ ਨਾ",
+  "mediaDownload.neverSub": "ਜਦੋਂ ਤੱਕ ਤੁਸੀਂ ਦਬਾਓ ਨਹੀਂ, ਸਭ ਕੁਝ ਉਡੀਕਦਾ ਹੈ",
+  "mediaDownload.rowDefault": "ਡਿਫ਼ੌਲਟ: ਜਿਵੇਂ ਸੈਟਿੰਗਾਂ ਕਹਿੰਦੀਆਂ ਹਨ",
+  "mediaDownload.rowAlways": "ਹਮੇਸ਼ਾ: ਆਪਣੇ-ਆਪ ਲੋਡ ਹੁੰਦਾ ਹੈ",
+  "mediaDownload.rowNever": "ਕਦੇ ਨਹੀਂ: ਦਬਾਉਣ ਦੀ ਉਡੀਕ ਕਰਦਾ ਹੈ",
+  "mediaDownload.note": "ਤੁਹਾਡਾ ਆਪਣਾ ਮੀਡੀਆ ਹਮੇਸ਼ਾ ਦਿਖਦਾ ਹੈ। 100 MB ਤੋਂ ਵੱਡੀ ਫ਼ਾਈਲ ਹਮੇਸ਼ਾ ਦਬਾਉਣ ਦੀ ਉਡੀਕ ਕਰਦੀ ਹੈ।",
+  "mediaDownload.waitingNote": "ਜਦੋਂ ਤੱਕ ਤੁਸੀਂ ਇਹ ਚੈਟ ਮਨਜ਼ੂਰ ਨਹੀਂ ਕਰਦੇ, ਉਨ੍ਹਾਂ ਲੋਕਾਂ ਦਾ ਮੀਡੀਆ ਦਬਾਉਣ ਦੀ ਉਡੀਕ ਕਰਦਾ ਹੈ ਜੋ ਤੁਹਾਡੇ ਸੰਪਰਕ ਨਹੀਂ ਹਨ, ਭਾਵੇਂ ਤੁਸੀਂ ਇੱਥੇ ਕੁਝ ਵੀ ਚੁਣੋ।",
   "notify.summary": "{tone} · {vibration} ਵਾਈਬ੍ਰੇਸ਼ਨ",
   "notify.note": "ਸਿਰਫ਼ ਇਸ ਚੈਟ ਲਈ, ਤੁਹਾਡੇ ਸਾਰੇ ਡਿਵਾਈਸਾਂ 'ਤੇ। Parley ਬੰਦ ਹੋਣ 'ਤੇ ਅਲਰਟ ਫ਼ੋਨ ਦੀ ਆਪਣੀ ਆਵਾਜ਼ ਵਰਤਦੇ ਹਨ, ਅਤੇ ਜਦੋਂ ਚੈਟ ਚੁੱਪ 'ਤੇ ਹੋਵੇ ਤਾਂ ਚੁੱਪ-ਚਾਪ ਆਉਂਦੇ ਹਨ।",
   "common.title_one": "{count} ਸਾਂਝਾ ਗਰੁੱਪ",
@@ -354,74 +379,49 @@ export const pa: Translation<typeof en> = {
   "encryption.scan.otherBody": "{name} ਨੂੰ ਕਹੋ ਕਿ ਤੁਹਾਡੀ ਚੈਟ ਦਾ ਸੁਰੱਖਿਆ ਨੰਬਰ ਖੋਲ੍ਹ ਕੇ ਕੋਡ ਦਿਖਾਏ।",
   "encryption.scan.noCamera": "ਕੈਮਰਾ ਉਪਲਬਧ ਨਹੀਂ ਹੈ",
   "encryption.scan.noCameraBody": "Parley ਲਈ ਕੈਮਰੇ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ, ਜਾਂ ਇਸ ਦੀ ਥਾਂ {name} ਨਾਲ ਨੰਬਰ ਮਿਲਾਓ।",
-  "encryption.directory.checking": "Checking Parley’s key directory…", // en
-  "encryption.directory.checked": "Checked in Parley’s key directory · {when}", // en
-  "encryption.directory.unchecked": "Not checked in Parley’s key directory yet", // en
-  "encryption.directory.how": "How this works", // en
-  "encryption.directory.failed": "These keys don’t match Parley’s key directory", // en
-  "encryption.directory.failedBody": "Your app couldn’t confirm that the keys it was given for {name} are the ones Parley lists for everyone. Compare safety numbers in person before you share anything private.", // en
-  "encryption.directory.howTitle": "Key directory", // en
-  "encryption.directory.howHeading": "Everyone sees the same list of keys", // en
-  "encryption.directory.howIntro": "Your app checked that the keys it uses to encrypt to {name} are in Parley’s key directory.", // en
-  "encryption.directory.howFailed": "This time the check failed: the keys your app was given for {name} weren’t in the list everyone sees, or the list wasn’t the one your app saw before.", // en
-  "encryption.directory.howList": "The key directory is a public list of every key Parley hands out. Keys are only ever added to it. Nothing in it can be changed or taken out.", // en
-  "encryption.directory.howSame": "Everyone’s app sees the same list. Each time yours looks, it checks that the list has only grown since the last time.", // en
-  "encryption.directory.howFool": "To slip in a key that isn’t {name}’s, Parley would have to show different lists to different people. Your app checks for that.", // en
-  "encryption.directory.howOwn": "{name}’s app watches the list for their own account and warns them if a key shows up that isn’t one of their devices. Yours does the same for you.", // en
-  "encryption.directory.howFoot": "This happens on its own, in the background. Comparing safety numbers in person is still the surest check.", // en
-  "translate.tipDevice": "This device does the translating when it can, so the words stay on it. Only you see the result, and your own messages go as you wrote them.", // en
-  "translate.server": "Use Parley’s server", // en
-  "translate.serverOn": "When this device can’t, the words go to Parley’s server, which keeps nothing.", // en
-  "translate.serverOff": "Only this device translates. Messages it can’t do stay as they are.", // en
-  "translate.serverAsk": "Parley asks the first time this device can’t translate a message.", // en
-  "business.mark": "Business", // en
-  "business.markLabel": "Business account", // en
-  "business.hours": "Hours", // en
-  "business.openNow": "Open now", // en
-  "business.closedNow": "Closed now", // en
-  "business.awayNow": "Away right now", // en
-  "business.closesAt": "Closes at {time}", // en
-  "business.opensToday": "Opens today at {time}", // en
-  "business.opensTomorrow": "Opens tomorrow at {time}", // en
-  "business.opensOn": "Opens {day} at {time}", // en
-  "business.allDay": "Open 24 hours", // en
-  "business.closedDay": "Closed", // en
+  "encryption.directory.checking": "Parley ਦੀ ਕੁੰਜੀ ਡਾਇਰੈਕਟਰੀ ਵਿੱਚ ਜਾਂਚ ਹੋ ਰਹੀ ਹੈ…",
+  "encryption.directory.checked": "Parley ਦੀ ਕੁੰਜੀ ਡਾਇਰੈਕਟਰੀ ਵਿੱਚ ਜਾਂਚ ਕੀਤੀ ਗਈ · {when}",
+  "encryption.directory.unchecked": "Parley ਦੀ ਕੁੰਜੀ ਡਾਇਰੈਕਟਰੀ ਵਿੱਚ ਅਜੇ ਜਾਂਚ ਨਹੀਂ ਹੋਈ",
+  "encryption.directory.how": "ਇਹ ਕਿਵੇਂ ਕੰਮ ਕਰਦਾ ਹੈ",
+  "encryption.directory.failed": "ਇਹ ਕੁੰਜੀਆਂ Parley ਦੀ ਕੁੰਜੀ ਡਾਇਰੈਕਟਰੀ ਨਾਲ ਮੇਲ ਨਹੀਂ ਖਾਂਦੀਆਂ",
+  "encryption.directory.failedBody": "ਤੁਹਾਡੀ ਐਪ ਇਹ ਪੱਕਾ ਨਹੀਂ ਕਰ ਸਕੀ ਕਿ {name} ਲਈ ਉਸਨੂੰ ਦਿੱਤੀਆਂ ਗਈਆਂ ਕੁੰਜੀਆਂ ਉਹੀ ਹਨ ਜੋ Parley ਸਾਰਿਆਂ ਲਈ ਸੂਚੀ ਵਿੱਚ ਰੱਖਦਾ ਹੈ। ਕੋਈ ਵੀ ਨਿੱਜੀ ਚੀਜ਼ ਸਾਂਝੀ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਆਹਮੋ-ਸਾਹਮਣੇ ਮਿਲ ਕੇ ਸੁਰੱਖਿਆ ਨੰਬਰ ਮਿਲਾਓ।",
+  "encryption.directory.howTitle": "ਕੁੰਜੀ ਡਾਇਰੈਕਟਰੀ",
+  "encryption.directory.howHeading": "ਸਾਰਿਆਂ ਨੂੰ ਕੁੰਜੀਆਂ ਦੀ ਇੱਕੋ ਸੂਚੀ ਦਿਖਦੀ ਹੈ",
+  "encryption.directory.howIntro": "ਤੁਹਾਡੀ ਐਪ ਨੇ ਜਾਂਚਿਆ ਕਿ {name} ਲਈ ਐਨਕ੍ਰਿਪਟ ਕਰਨ ਵਿੱਚ ਜੋ ਕੁੰਜੀਆਂ ਇਹ ਵਰਤਦੀ ਹੈ, ਉਹ Parley ਦੀ ਕੁੰਜੀ ਡਾਇਰੈਕਟਰੀ ਵਿੱਚ ਹਨ।",
+  "encryption.directory.howFailed": "ਇਸ ਵਾਰ ਜਾਂਚ ਅਸਫਲ ਰਹੀ: {name} ਲਈ ਤੁਹਾਡੀ ਐਪ ਨੂੰ ਦਿੱਤੀਆਂ ਕੁੰਜੀਆਂ ਉਸ ਸੂਚੀ ਵਿੱਚ ਨਹੀਂ ਸਨ ਜੋ ਸਾਰਿਆਂ ਨੂੰ ਦਿਖਦੀ ਹੈ, ਜਾਂ ਸੂਚੀ ਉਹ ਨਹੀਂ ਸੀ ਜੋ ਤੁਹਾਡੀ ਐਪ ਨੇ ਪਹਿਲਾਂ ਦੇਖੀ ਸੀ।",
+  "encryption.directory.howList": "ਕੁੰਜੀ ਡਾਇਰੈਕਟਰੀ ਉਨ੍ਹਾਂ ਸਾਰੀਆਂ ਕੁੰਜੀਆਂ ਦੀ ਜਨਤਕ ਸੂਚੀ ਹੈ ਜੋ Parley ਦਿੰਦਾ ਹੈ। ਇਸ ਵਿੱਚ ਕੁੰਜੀਆਂ ਸਿਰਫ਼ ਜੋੜੀਆਂ ਜਾਂਦੀਆਂ ਹਨ। ਇਸ ਵਿੱਚ ਕੁਝ ਵੀ ਬਦਲਿਆ ਜਾਂ ਹਟਾਇਆ ਨਹੀਂ ਜਾ ਸਕਦਾ।",
+  "encryption.directory.howSame": "ਹਰ ਕਿਸੇ ਦੀ ਐਪ ਇਹੀ ਸੂਚੀ ਦੇਖਦੀ ਹੈ। ਤੁਹਾਡੀ ਐਪ ਹਰ ਵਾਰ ਦੇਖਣ ਵੇਲੇ ਜਾਂਚਦੀ ਹੈ ਕਿ ਪਿਛਲੀ ਵਾਰ ਤੋਂ ਬਾਅਦ ਸੂਚੀ ਸਿਰਫ਼ ਵਧੀ ਹੈ।",
+  "encryption.directory.howFool": "{name} ਦੀ ਨਾ ਹੋਣ ਵਾਲੀ ਕੁੰਜੀ ਚੋਰੀ-ਛੁਪੇ ਪਾਉਣ ਲਈ Parley ਨੂੰ ਵੱਖ-ਵੱਖ ਲੋਕਾਂ ਨੂੰ ਵੱਖ-ਵੱਖ ਸੂਚੀਆਂ ਦਿਖਾਉਣੀਆਂ ਪੈਣਗੀਆਂ। ਤੁਹਾਡੀ ਐਪ ਇਸੇ ਦੀ ਜਾਂਚ ਕਰਦੀ ਹੈ।",
+  "encryption.directory.howOwn": "{name} ਦੀ ਐਪ ਆਪਣੇ ਖਾਤੇ ਲਈ ਸੂਚੀ ਉੱਤੇ ਨਜ਼ਰ ਰੱਖਦੀ ਹੈ, ਅਤੇ ਜੇ ਕੋਈ ਅਜਿਹੀ ਕੁੰਜੀ ਦਿਖੇ ਜੋ ਉਨ੍ਹਾਂ ਦੇ ਕਿਸੇ ਡਿਵਾਈਸ ਦੀ ਨਹੀਂ ਹੈ, ਤਾਂ ਉਨ੍ਹਾਂ ਨੂੰ ਚੇਤਾਵਨੀ ਦਿੰਦੀ ਹੈ। ਤੁਹਾਡੀ ਐਪ ਤੁਹਾਡੇ ਲਈ ਇਹੀ ਕਰਦੀ ਹੈ।",
+  "encryption.directory.howFoot": "ਇਹ ਆਪਣੇ-ਆਪ, ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ ਹੁੰਦਾ ਹੈ। ਫਿਰ ਵੀ ਆਹਮੋ-ਸਾਹਮਣੇ ਮਿਲ ਕੇ ਸੁਰੱਖਿਆ ਨੰਬਰ ਮਿਲਾਉਣਾ ਸਭ ਤੋਂ ਪੱਕੀ ਜਾਂਚ ਹੈ।",
+  "business.mark": "ਕਾਰੋਬਾਰ",
+  "business.markLabel": "ਕਾਰੋਬਾਰ ਖਾਤਾ",
+  "business.hours": "ਸਮਾਂ",
+  "business.openNow": "ਹੁਣ ਖੁੱਲ੍ਹਾ ਹੈ",
+  "business.closedNow": "ਹੁਣ ਬੰਦ ਹੈ",
+  "business.awayNow": "ਹੁਣੇ ਉਪਲਬਧ ਨਹੀਂ",
+  "business.closesAt": "{time} ਵਜੇ ਬੰਦ ਹੋਵੇਗਾ",
+  "business.opensToday": "ਅੱਜ {time} ਵਜੇ ਖੁੱਲ੍ਹੇਗਾ",
+  "business.opensTomorrow": "ਕੱਲ੍ਹ {time} ਵਜੇ ਖੁੱਲ੍ਹੇਗਾ",
+  "business.opensOn": "{day} ਨੂੰ {time} ਵਜੇ ਖੁੱਲ੍ਹੇਗਾ",
+  "business.allDay": "24 ਘੰਟੇ ਖੁੱਲ੍ਹਾ",
+  "business.closedDay": "ਬੰਦ",
   "business.dayHours": "{open} – {close}", // en
-  "business.theirTime": "Times are {city} time", // en
-  "business.address": "Address", // en
-  "business.website": "Website", // en
-  "business.email": "Email", // en
-  "business.catalogue": "Catalogue", // en
-  "business.catalogueCount_one": "{count} item", // en
-  "business.catalogueCount_other": "{count} items", // en
-  "business.catalogueEmpty": "Nothing in the catalogue yet.", // en
-  "business.catalogueFailed": "The catalogue didn’t load.", // en
-  "business.publicNote": "A business profile is public. Your chats with a business are end-to-end encrypted, like every chat on Parley.", // en
-  "business.item.ask": "Ask about this", // en
-  "business.item.openLink": "Open link", // en
-  "business.item.noPrice": "Ask for price", // en
-  "business.item.photo": "Photo {n} of {count}", // en
-  "business.item.open": "Open {name}", // en
-  "business.labels": "Labels", // en
-  "business.labelsNone": "None", // en
-  "mediaDownload.title": "Media auto-download", // en
-  "mediaDownload.default": "Default", // en
-  "mediaDownload.always": "Always", // en
-  "mediaDownload.never": "Never", // en
-  "mediaDownload.defaultSub": "As your lists in Settings say for each network", // en
-  "mediaDownload.alwaysSub": "Photos, videos, audio and documents load by themselves on any network", // en
-  "mediaDownload.alwaysGroupSub": "Everything loads by itself on any network, from everyone here, contacts or not", // en
-  "mediaDownload.neverSub": "Everything waits until you tap it", // en
-  "mediaDownload.rowDefault": "Default: as Settings says", // en
-  "mediaDownload.rowAlways": "Always: loads by itself", // en
-  "mediaDownload.rowNever": "Never: waits for a tap", // en
-  "mediaDownload.note": "Your own media always shows. A file over 100 MB always waits for a tap.", // en
-  "mediaDownload.waitingNote": "Until you accept this chat, media from people who aren’t your contacts waits for a tap, whatever you pick here.", // en
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "business.theirTime": "ਸਮੇਂ {city} ਦੇ ਸਮੇਂ ਮੁਤਾਬਕ ਹਨ",
+  "business.address": "ਪਤਾ",
+  "business.website": "ਵੈੱਬਸਾਈਟ",
+  "business.email": "ਈਮੇਲ",
+  "business.catalogue": "ਕੈਟਾਲੌਗ",
+  "business.catalogueCount_one": "{count} ਆਈਟਮ",
+  "business.catalogueCount_other": "{count} ਆਈਟਮਾਂ",
+  "business.catalogueEmpty": "ਕੈਟਾਲੌਗ ਵਿੱਚ ਅਜੇ ਕੁਝ ਨਹੀਂ ਹੈ।",
+  "business.catalogueFailed": "ਕੈਟਾਲੌਗ ਲੋਡ ਨਹੀਂ ਹੋਇਆ।",
+  "business.publicNote": "ਕਾਰੋਬਾਰ ਪ੍ਰੋਫਾਈਲ ਜਨਤਕ ਹੁੰਦੀ ਹੈ। Parley ਦੀ ਹਰ ਚੈਟ ਵਾਂਗ, ਕਿਸੇ ਕਾਰੋਬਾਰ ਨਾਲ ਤੁਹਾਡੀਆਂ ਚੈਟਾਂ ਐਂਡ-ਟੂ-ਐਂਡ ਇਨਕ੍ਰਿਪਟਡ ਹੁੰਦੀਆਂ ਹਨ।",
+  "business.item.ask": "ਇਸ ਬਾਰੇ ਪੁੱਛੋ",
+  "business.item.openLink": "ਲਿੰਕ ਖੋਲ੍ਹੋ",
+  "business.item.noPrice": "ਕੀਮਤ ਪੁੱਛੋ",
+  "business.item.photo": "{count} ਵਿੱਚੋਂ ਫ਼ੋਟੋ {n}",
+  "business.item.open": "{name} ਖੋਲ੍ਹੋ",
+  "business.labels": "ਲੇਬਲ",
+  "business.labelsNone": "ਕੋਈ ਨਹੀਂ",
 };

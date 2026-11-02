@@ -32,10 +32,10 @@ export const tr: Translation<typeof en> = {
   "presence.lastSeenToday": "Son görülme: bugün {time}",
   "presence.lastSeenYesterday": "Son görülme: dün {time}",
   "presence.lastSeenOn": "Son görülme: {date}",
-  "size.bytes": "{n} B",
-  "size.kilobytes": "{n} KB",
-  "size.megabytes": "{n} MB",
-  "size.gigabytes": "{n} GB",
+  "size.bytes": "{n} B", // en
+  "size.kilobytes": "{n} KB", // en
+  "size.megabytes": "{n} MB", // en
+  "size.gigabytes": "{n} GB", // en
   "languageName.en": "İngilizce",
   "languageName.hi": "Hintçe",
   "languageName.es": "İspanyolca",
@@ -109,8 +109,8 @@ export const tr: Translation<typeof en> = {
   "languageAll": "Tüm diller",
   "languageNone": "\"{query}\" ile eşleşen dil yok",
   "languageButton": "Dil: {name}",
-  "title.page": "{page} · Parley",
-  "title.unread": "({count}) {title}",
+  "title.page": "{page} · Parley", // en
+  "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "Sayfa bulunamadı",
   "notFound.title": "Bu sayfa burada değil",
   "notFound.text": "Bağlantı bozulmuş olabilir ya da sayfa taşınmış olabilir. Sohbetleriniz bıraktığınız yerde duruyor.",

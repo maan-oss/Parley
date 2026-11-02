@@ -159,24 +159,24 @@ export const fil: Translation<typeof en> = {
   "event.remind.formHint": "Papaalalahanan sa oras na iyon ang lahat ng sumagot ng Pupunta. Maaaring baguhin ng bawat isa ang sarili nilang paalala.",
   "event.withGuests_one": "{name} +{count}", // en
   "event.withGuests_other": "{name} +{count}", // en
-  "event.repeat.weekly": "Every week", // en
-  "event.repeat.monthly": "Every month", // en
-  "event.repeat.none": "Doesn’t repeat", // en
-  "event.repeat.label": "Repeats", // en
-  "event.theirTime": "{time} in {place}, {name}’s time", // en
-  "event.yourZoneTime": "{time} in {place}, where you made it", // en
-  "event.guests_one": "Bringing {count} guest", // en
-  "event.guests_other": "Bringing {count} guests", // en
-  "event.guestLess": "One guest fewer", // en
-  "event.guestMore": "One more guest", // en
-  "event.joinCall": "Join call", // en
-  "event.details": "What’s it about? (optional)", // en
-  "event.ends": "Ends", // en
-  "event.endsBefore": "It has to end after it starts.", // en
-  "event.allowGuests": "Guests can bring someone", // en
-  "event.callLink": "Add a call link", // en
-  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
-  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.repeat.weekly": "Bawat linggo",
+  "event.repeat.monthly": "Bawat buwan",
+  "event.repeat.none": "Hindi umuulit",
+  "event.repeat.label": "Umuulit",
+  "event.theirTime": "{time} sa {place}, oras ni {name}",
+  "event.yourZoneTime": "{time} sa {place}, kung nasaan ka noong ginawa mo ito",
+  "event.guests_one": "May kasamang {count} bisita",
+  "event.guests_other": "May kasamang {count} bisita",
+  "event.guestLess": "Bawasan ng isang bisita",
+  "event.guestMore": "Dagdagan ng isang bisita",
+  "event.joinCall": "Sumali sa tawag",
+  "event.details": "Tungkol saan ito? (opsyonal)",
+  "event.ends": "Matatapos",
+  "event.endsBefore": "Dapat matapos ito pagkatapos magsimula.",
+  "event.allowGuests": "Puwedeng magsama ng iba ang mga bisita",
+  "event.callLink": "Magdagdag ng link ng tawag",
+  "event.callLinkNote": "Puwedeng sumali ang mga tao sa video call sa Parley para rito, mula mismo sa event.",
+  "event.callLinkFailed": "Hindi nagawa ang link ng tawag. Hindi naipadala ang event.",
   "event.calendar.action": "Idagdag sa kalendaryo",
   "event.calendar.title": "Idagdag sa kalendaryo",
   "event.calendar.google": "Google Calendar", // en
@@ -222,6 +222,21 @@ export const fil: Translation<typeof en> = {
   "voice.pause": "I-pause ang voice message",
   "voice.yours": "Ang iyong voice message",
   "voice.transcript": "Transkripsyon",
+  "voice.transcribe": "I-transcribe",
+  "voice.transcriptHere": "Transkripsyon, ginawa sa device na ito",
+  "voice.transcribing": "Tina-transcribe…",
+  "voice.transcribingPercent": "Tina-transcribe… {percent}",
+  "voice.gettingReady": "Inihahanda ang {language} sa device na ito…",
+  "voice.gettingReadyPhone": "Inihahanda ang {language} sa phone na ito…",
+  "voice.readyLater": "Dina-download ang {language} sa phone na ito. Subukan ulit pagkalipas ng ilang sandali.",
+  "voice.cantPhone": "Hindi pa kayang i-transcribe ng phone na ito ang mga voice message",
+  "voice.cantBrowser": "Hindi pa kayang i-transcribe ng browser na ito ang mga voice message",
+  "voice.cantLanguage": "Hindi pa kayang i-transcribe ng device na ito ang {language}",
+  "voice.cantLanguagePhone": "Hindi pa kayang i-transcribe ng phone na ito ang {language}",
+  "voice.noWords": "Walang narinig na salita sa voice message na ito.",
+  "voice.tooLong": "Masyadong mahaba ang voice message na ito para i-transcribe sa phone na ito.",
+  "voice.needsMicrophone": "Pinapayagan lang ng Android ang Parley na mag-transcribe ng mga voice message kapag may pahintulot sa mikropono.",
+  "voice.transcribeFailed": "Hindi na-transcribe ang voice message na ito. Subukan ulit sa ilang saglit.",
   "voice.theirs": "Isang voice message",
   "voice.record": "Mag-record ng voice message",
   "voice.recording": "Nagre-record…",
@@ -261,6 +276,8 @@ export const fil: Translation<typeof en> = {
   "videoNote.theirs": "Isang video message",
   "mention.message": "Mag-message kay {name}",
   "mention.everyone": "Lahat sa grupong ito",
+  "mention.tag_one": "I-tag · {count} tao",
+  "mention.tag_other": "I-tag · {count} tao",
   "mention.list": "Mag-mention ng isang tao",
   "composer.placeholder": "Mensahe",
   "composer.editPlaceholder": "I-edit ang mensahe",
@@ -464,6 +481,8 @@ export const fil: Translation<typeof en> = {
   "forward.manyNote": "Maraming beses nang na-forward. Para pabagalin ang mga tsismis, sa isang chat lang ito maipapadala sa bawat pagkakataon.",
   "forward.limitChats": "Puwede kang mag-forward sa hanggang {count} chat sa bawat pagkakataon",
   "forward.limitGroups": "Sa isang grupo lang maipapadala ang na-forward na mensahe sa bawat pagkakataon",
+  "forward.viralOff": "Sa grupong ito, mga admin lang ang puwedeng mag-share ng mga mensaheng ilang beses nang na-forward",
+  "forward.viralOffShort": "Mga admin lang ang puwedeng mag-share nito rito",
   "forward.noMatch": "Walang chat na tumutugma sa “{query}”",
   "forward.noChats": "Wala pang chat na mapagpapadalhan ng forward",
   "forward.doneChats_one": "Na-forward sa {count} chat",
@@ -552,7 +571,7 @@ export const fil: Translation<typeof en> = {
   "pay.confirm.said": "Sabi ni {name} ay nabayaran ka na niya ng {amount}. Dumating ba ito sa account mo?",
   "pay.confirm.notSaid": "Hindi pa sinasabi ni {name} na nabayaran na niya ang {amount}. Markahan itong natanggap kung dumating ito sa iyo sa ibang paraan.",
   "pay.confirm.check": "Tingnan muna ang UPI app o bangko mo: hindi nakikita ng Parley ang mga bayad.",
-  "pay.utr": "Transaction ID", // en
+  "pay.utr": "ID ng transaksyon",
   "pay.utrShort": "UTR {utr}", // en
   "pay.detail.paid": "Bayad na · {time}",
   "pay.detail.received": "Natanggap · {time}",
@@ -572,12 +591,12 @@ export const fil: Translation<typeof en> = {
   "pay.form.total": "Kabuuan",
   "pay.form.amount": "Halaga",
   "pay.form.limit": "Hanggang {max} bawat bayad",
-  "pay.form.each_one": "{each} from {count} person", // en
+  "pay.form.each_one": "{each} mula sa {count} tao",
   "pay.form.each_other": "{each} bawat isa mula sa {count} tao",
   "pay.form.eachWithYou_one": "{each} bawat isa, hinati sa {count} kasama ka",
   "pay.form.eachWithYou_other": "{each} bawat isa, hinati sa {count} kasama ka",
   "pay.form.notePlaceholder": "Para saan ito? (opsyonal)",
-  "pay.form.note": "Note", // en
+  "pay.form.note": "Tala",
   "pay.form.splitWith": "Hatiin kasama ang",
   "pay.form.all": "Lahat",
   "pay.form.none": "Wala",
@@ -605,12 +624,12 @@ export const fil: Translation<typeof en> = {
   "wallpaper.tabs": "Mga seksyon ng tema",
   "wallpaper.tabBackground": "Background", // en
   "wallpaper.tabChat": "Chat", // en
-  "wallpaper.bubble.classic": "Classic", // en
+  "wallpaper.bubble.classic": "Klasiko",
   "wallpaper.bubble.soft": "Malambot",
   "wallpaper.bubble.outline": "Outline", // en
   "wallpaper.bubble.glass": "Salamin",
   "wallpaper.bubble.sharp": "Matulis",
-  "wallpaper.bubble.pill": "Pill", // en
+  "wallpaper.bubble.pill": "Kapsula",
   "wallpaper.bubble.plain": "Payak",
   "wallpaper.bubble.original": "Orihinal",
   "wallpaper.bubble.candy": "Kendi",
@@ -707,7 +726,24 @@ export const fil: Translation<typeof en> = {
   "pdf.share": "I-share",
   "pdf.zoomIn": "I-zoom in",
   "pdf.zoomOut": "I-zoom out",
+  "pdf.copyText": "Kopyahin ang teksto",
+  "pdf.textCopied": "Nakopya ang teksto",
+  "pdf.copyFailed": "Hindi nakopya ang teksto",
   "pdf.label": "{name}, PDF", // en
+  "pdf.find.open": "Maghanap sa dokumento",
+  "pdf.find.label": "Maghanap sa dokumento",
+  "pdf.find.placeholder": "Maghanap sa dokumento",
+  "pdf.find.close": "Isara ang paghahanap",
+  "pdf.find.next": "Susunod na tugma",
+  "pdf.find.previous": "Nakaraang tugma",
+  "pdf.find.count": "{n} sa {count}",
+  "pdf.find.countMore": "{n} sa {count}+",
+  "pdf.find.none": "Walang tugma",
+  "pdf.find.searching": "Naghahanap…",
+  "pdf.pages.show": "Mga pahina",
+  "pdf.pages.page": "Pahina {n}",
+  "pdf.pages.hits_one": "Pahina {n}, {count} tugma",
+  "pdf.pages.hits_other": "Pahina {n}, {count} tugma",
   "doc.viewerLabel": "{name}", // en
   "doc.noPreview": "Hindi maipakita ng Parley ang ganitong uri ng file. Buksan ito sa ibang app, o i-save.",
   "doc.openElsewhere": "Buksan sa ibang app",
@@ -715,8 +751,17 @@ export const fil: Translation<typeof en> = {
   "doc.cutShort": "Ipinapakita ang simula ng mahabang file. I-save ito para makita ang kabuuan.",
   "pinSheet.always": "Hanggang i-unpin ko ito",
   "pinned.noEnd": "Hanggang may mag-unpin nito",
-  "pinNotice": "{name} pinned a message", // en
-  "pinNoticeYou": "You pinned a message", // en
+  "linkCheck.title": "Suriin muna ang link na ito",
+  "linkCheck.lookalike": "Gumagamit ito ng pangalan ng {brand}, pero papunta ito sa {host}, na hindi website ng {brand}. Madalas manghiram ng pangalan ng bangko o app ang mga scam na link.",
+  "linkCheck.letters": "Gumagamit ang address nito ng mga letra mula sa ibang alpabeto na kamukha ng sa atin. Karaniwang taktika ito para magpanggap na website na kilala mo.",
+  "linkCheck.number": "Papunta ito sa numero lang sa halip na pangalan ng website, na hindi ginagamit ng mga totoong bangko at tindahan.",
+  "linkCheck.short": "Pinaikling link ito, kaya hindi mo makikita kung saan ito papunta hangga't hindi ito bumubukas.",
+  "linkCheck.app": "Nagda-download ito ng app file. Maaaring makontrol ng app mula sa mensahe ang phone mo.",
+  "linkCheck.note": "Sinusuri ng Parley ang mga link sa phone mo. Walang detalye tungkol sa link na ito ang naipadala kahit saan.",
+  "linkCheck.open": "Buksan pa rin",
+  "linkCheck.cancel": "Huwag buksan",
+  "pinNotice": "Nag-pin si {name} ng mensahe",
+  "pinNoticeYou": "Nag-pin ka ng mensahe",
   "poll.ends": "Magsasara ang botohan",
   "poll.end.never": "Hindi kailanman",
   "poll.end.hour": "Sa loob ng 1 oras",
@@ -725,84 +770,39 @@ export const fil: Translation<typeof en> = {
   "poll.end.week": "Sa loob ng 7 araw",
   "poll.endsAt": "{choice} · Magsasara {when}",
   "poll.closed": "Sarado na ang botohan",
-  "poll.closes": "Closes {when}", // en
+  "poll.closes": "Magsasara {when}",
   "poll.quiz": "Quiz", // en
-  "poll.hiddenVoters": "Votes are anonymous", // en
-  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
-  "poll.viewResults": "View results", // en
-  "poll.addedBy": "added by {name}", // en
-  "poll.addYours": "Your option", // en
-  "poll.optionExists": "That option is already in the poll", // en
-  "poll.why": "Why:", // en
-  "poll.answerToSee": "Answer to see the results", // en
-  "poll.rightAnswer": "Right answer", // en
+  "poll.hiddenVoters": "Anonymous ang mga boto",
+  "poll.hiddenNote": "Hindi ipinapakita ng poll na ito kung sino ang bumoto, kahit sa gumawa nito.",
+  "poll.viewResults": "Tingnan ang mga resulta",
+  "poll.addedBy": "idinagdag ni {name}",
+  "poll.addYours": "Sarili mong opsyon",
+  "poll.optionExists": "Nasa poll na ang opsyong iyon",
+  "poll.why": "Dahilan:",
+  "poll.answerToSee": "Sumagot para makita ang mga resulta",
+  "poll.rightAnswer": "Tamang sagot",
   "poll.quizMode": "Quiz", // en
-  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
-  "poll.pickRight": "Mark {option} as the right answer", // en
-  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
-  "poll.explain": "Why it’s right (optional)", // en
-  "poll.hideVoters": "Hide who voted", // en
-  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
-  "poll.letAdd": "Let people add options", // en
+  "poll.quizModeNote": "Piliin ang tamang sagot. Makikita ito ng mga tao kapag nakasagot na sila, at hindi na nila mababago ang sagot nila.",
+  "poll.pickRight": "Markahan ang {option} bilang tamang sagot",
+  "poll.pickRightFirst": "I-tap ang bilog sa tabi ng tamang sagot",
+  "poll.explain": "Bakit ito ang tama (opsyonal)",
+  "poll.hideVoters": "Itago kung sino ang bumoto",
+  "poll.hideVotersNote": "Makikita ng lahat kung ilan ang bumoto sa bawat opsyon, pero hindi kung sino.",
+  "poll.letAdd": "Hayaang magdagdag ng opsyon ang mga tao",
   "keyChanged": "Nagbago ang safety number ni {name}. I-tap para tingnan.",
-  "pdf.copyText": "Copy text", // en
-  "pdf.textCopied": "Text copied", // en
-  "pdf.copyFailed": "Couldn’t copy the text", // en
-  "pdf.find.open": "Find in document", // en
-  "pdf.find.label": "Find in document", // en
-  "pdf.find.placeholder": "Find in document", // en
-  "pdf.find.close": "Close find", // en
-  "pdf.find.next": "Next match", // en
-  "pdf.find.previous": "Previous match", // en
-  "pdf.find.count": "{n} of {count}", // en
-  "pdf.find.countMore": "{n} of {count}+", // en
-  "pdf.find.none": "No matches", // en
-  "pdf.find.searching": "Searching…", // en
-  "pdf.pages.show": "Pages", // en
-  "pdf.pages.page": "Page {n}", // en
-  "pdf.pages.hits_one": "Page {n}, {count} match", // en
-  "pdf.pages.hits_other": "Page {n}, {count} matches", // en
-  "linkCheck.title": "Check this link first", // en
-  "linkCheck.lookalike": "It uses {brand}’s name, but it goes to {host}, which isn’t a {brand} website. Scam links often borrow a bank’s or an app’s name.", // en
-  "linkCheck.letters": "Its address uses letters from another alphabet that look like ours. It’s a common trick to pass for a website you know.", // en
-  "linkCheck.number": "It goes to a bare number instead of a website’s name, which real banks and shops don’t use.", // en
-  "linkCheck.short": "It’s a shortened link, so you can’t see where it goes until it opens.", // en
-  "linkCheck.app": "It downloads an app file. An app from a message can take over your phone.", // en
-  "linkCheck.note": "Parley checks links on your phone. Nothing about this link was sent anywhere.", // en
-  "linkCheck.open": "Open anyway", // en
-  "linkCheck.cancel": "Don’t open", // en
-  "mention.tag_one": "Tag · {count} person", // en
-  "mention.tag_other": "Tag · {count} people", // en
-  "voice.transcribe": "Transcribe", // en
-  "voice.transcriptHere": "Transcript, written down on this device", // en
-  "voice.transcribing": "Writing it down…", // en
-  "voice.transcribingPercent": "Writing it down… {percent}", // en
-  "voice.gettingReady": "Getting {language} ready on this device…", // en
-  "voice.gettingReadyPhone": "Getting {language} ready on this phone…", // en
-  "voice.readyLater": "{language} is downloading to this phone. Try again in a little while.", // en
-  "voice.cantPhone": "This phone can’t write down voice messages yet", // en
-  "voice.cantBrowser": "This browser can’t write down voice messages yet", // en
-  "voice.cantLanguage": "This device can’t write down {language} yet", // en
-  "voice.cantLanguagePhone": "This phone can’t write down {language} yet", // en
-  "voice.noWords": "No words were heard in this voice message.", // en
-  "voice.tooLong": "This voice message is too long to write down on this phone.", // en
-  "voice.needsMicrophone": "Android lets Parley write down voice messages only with the microphone permission.", // en
-  "voice.transcribeFailed": "This voice message couldn’t be written down. Try again in a moment.", // en
-  "forward.viralOff": "In this group, only admins can share messages forwarded many times", // en
-  "forward.viralOffShort": "Only admins can share this here", // en
   "preview.product": "Item", // en
   "preview.productNamed": "Item · {name}", // en
   "business.headerLine": "{category} · {seen}", // en
-  "business.greetingNote": "From {name}’s business profile, shown by your app. It isn’t a message, so nothing in your chat changes.", // en
-  "business.awayTitle": "{name} is away", // en
-  "business.awayHide": "Hide", // en
-  "business.asking": "Asking about", // en
-  "business.product.view": "View", // en
-  "business.quick.list": "Quick replies", // en
-  "business.quick.manage": "Manage", // en
+  "business.greetingNote": "Mula sa business profile ni {name}, ipinapakita ng app mo. Hindi ito mensahe, kaya walang nagbabago sa chat mo.",
+  "business.awayTitle": "Wala si {name}",
+  "business.awayHide": "Itago",
+  "business.asking": "Nagtatanong tungkol sa",
+  "business.product.view": "Tingnan",
+  "business.quick.list": "Mga quick reply",
+  "business.quick.manage": "Pamahalaan",
   "business.attach": "Catalogue", // en
-  "business.sendTitle": "Send an item", // en
-  "business.sendEmpty": "Your catalogue is empty. Add items in Settings, under Business tools.", // en
-  "business.sendOpen": "Open Business tools", // en
-  "business.sendFailed": "Your catalogue didn’t load. Try again.", // en
+  "business.sendTitle": "Magpadala ng item",
+  "business.sendEmpty": "Walang laman ang catalogue mo. Magdagdag ng mga item sa Mga setting, sa ilalim ng Mga business tool.",
+  "business.sendOpen": "Buksan ang Mga business tool",
+  "business.sendFailed": "Hindi na-load ang catalogue mo. Subukan ulit.",
 };

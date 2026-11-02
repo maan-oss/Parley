@@ -49,6 +49,8 @@ export const fil: Translation<typeof en> = {
   "meet.translateOff": "Hindi naka-set up ang pagsasalin sa server na ito ng Parley.",
   "meet.translateLimit": "Napakaraming pagsasalin nang sabay-sabay. Maghintay ng isang minuto at subukang muli.",
   "meet.translateTooLong": "Masyadong mahaba ang mensaheng ito para maisalin.",
+  "meet.translateUnknown": "Hindi matukoy ng Parley kung anong wika ang mensaheng ito.",
+  "meet.translateNotHere": "Hindi pa kayang isalin ng device na ito ang wika ng mensaheng ito.",
   "network": "May nangyaring problema. Tingnan ang koneksyon sa internet at subukang muli.",
   "auth.nameMissing": "Ilagay ang iyong pangalan.",
   "auth.handleInvalid": "Ang username ay gumagamit ng 3–24 na letra, numero, tuldok o underscore.",
@@ -64,6 +66,18 @@ export const fil: Translation<typeof en> = {
   "auth.recoveryMismatch": "Hindi tugma sa username na ito ang recovery code na iyan.",
   "auth.botCheck": "Hindi namin makumpirmang tao kayo. Kumpletuhin ang pagsusuri at subukang muli.",
   "settings.languageUnavailable": "Hindi available ang wikang iyon.",
+  "settings.setByParent": "Itinakda ito ng magulang o tagapag-alaga mo sa Pamilya, kaya hindi ito mababago rito.",
+  "family.meetOff": "Naka-off ang Makipagkilala sa mga tao para sa account mo sa Pamilya.",
+  "family.channelsOff": "Naka-off ang mga channel para sa account mo sa Pamilya.",
+  "family.teenCantSupervise": "Hindi maaaring mag-supervise ng ibang account ang account na may supervision.",
+  "family.codeWrong": "Mali ang code na iyon, o nag-expire na ito. Humingi ng bago.",
+  "family.ownCode": "Sarili mong code iyon. Ilagay ito sa telepono ng teen mo.",
+  "family.alreadySupervised": "Nasa isang pamilya na ang account mo.",
+  "family.parentCantJoin": "Nagsu-supervise ka ng isang account, kaya hindi na rin maaaring i-supervise ang sa iyo.",
+  "family.tooManyTries": "Napakaraming pagtatangka. Maghintay ng 15 minuto, saka subukan ulit.",
+  "family.gone": "Nagbago ang family link na ito. Buksan ulit ang Pamilya para makita ang kasalukuyang kalagayan.",
+  "family.rulesUnavailable": "Hindi na-save ang mga setting na iyon. Subukan ulit.",
+  "family.askGone": "Nasagot na ang hiling na ito, o wala na ang grupo o ang taong humiling.",
   "chats.shortcutsFull": "Puno na ang mga shortcut. Mag-alis muna ng isa (pinakamarami {max}).",
   "pin.digits": "Gumamit ng 4 hanggang 6 na digit.",
   "pin.mismatch": "Hindi tugma ang mga PIN. Piliin ulit ang iyong PIN.",
@@ -168,6 +182,9 @@ export const fil: Translation<typeof en> = {
   "schedule.badTime": "Pumili ng oras na hindi bababa sa isang minuto mula ngayon, at sa loob ng isang taon.",
   "schedule.tooMany": "Napakarami nang naka-schedule na mensahe. Ipadala o kanselahin muna ang ilan.",
   "schedule.gone": "Naipadala o nakansela na ang naka-schedule na mensaheng iyon.",
+  "schedule.statusBadTime": "Pumili ng oras na hindi bababa sa isang minuto mula ngayon, at sa loob ng 30 araw.",
+  "schedule.statusTooMany": "Napakarami mo nang naka-schedule na status update. Mag-share o magkansela muna ng ilan.",
+  "schedule.statusGone": "Na-share o nakansela na ang naka-schedule na status update na iyon.",
   "chats.notMember": "Wala kayo sa chat na ito.",
   "chats.blocked": "Hindi maaaring mag-message sa contact na ito.",
   "chats.notInList": "Wala sa iyong listahan ang chat na iyon.",
@@ -373,64 +390,47 @@ export const fil: Translation<typeof en> = {
   "channels.postNotFound": "Wala na rito ang post na iyon.",
   "e2e.directDevices": "May bagong device ang taong ito, kaya hindi naipadala ang mensahe. Subukan ulit ipadala.",
   "channels.editWindowClosed": "Maaaring i-edit ang post sa loob ng 30 araw pagkatapos itong i-post.",
-  "channels.cannotPost": "Only the owner and admins can post in this channel.", // en
-  "channels.ownerOnly": "Only the channel’s owner can do that.", // en
-  "channels.adminOnly": "Only the channel’s owner and admins can do that.", // en
-  "channels.notYourPost": "Admins can only change or delete their own posts.", // en
-  "channels.adminNotFollower": "Only people who follow the channel can be made admins.", // en
-  "channels.adminsFull": "A channel can have at most {max} admins.", // en
-  "channels.pollInvalid": "That poll couldn’t be read. Make it again.", // en
-  "channels.pollQuestionRequired": "Ask a question for the poll.", // en
-  "channels.pollQuestionTooLong": "A poll question can be at most {max} characters.", // en
-  "channels.pollOptionTooLong": "A poll option can be at most {max} characters.", // en
-  "channels.pollOptions": "A poll needs {min} to {max} different options.", // en
-  "channels.notPoll": "That post doesn’t have a poll.", // en
-  "channels.pollClosed": "Voting on this poll has closed.", // en
-  "channels.voteInvalid": "Pick one of the poll’s options.", // en
-  "channels.commentsOff": "Comments are turned off in this channel.", // en
-  "channels.commentRequired": "Write a comment first.", // en
-  "channels.commentTooLong": "A comment can be at most {max} characters.", // en
-  "channels.commentNotFound": "That comment isn’t here any more.", // en
-  "channels.notYourComment": "You can only delete your own comments.", // en
-  "channels.reportOwn": "You can’t report your own comment.", // en
-  "channels.scheduleBadTime": "Pick a time at least a minute from now, and within a year.", // en
-  "channels.scheduleTooMany": "This channel already has {max} scheduled posts. Post or cancel some first.", // en
-  "channels.scheduleGone": "That post has already gone out or been cancelled.", // en
-  "channels.authorCannotPost": "It wasn’t posted: whoever scheduled it is no longer an admin of this channel.", // en
-  "channels.scheduleFailed": "It couldn’t be posted. Change its time or post it now to try again.", // en
-  "settings.setByParent": "Your parent or carer set this in Family, so it can’t be changed here.", // en
-  "family.meetOff": "Meet people is turned off for your account in Family.", // en
-  "family.channelsOff": "Channels are turned off for your account in Family.", // en
-  "family.teenCantSupervise": "A supervised account can’t supervise another one.", // en
-  "family.codeWrong": "That code isn’t right, or it has run out. Ask for a new one.", // en
-  "family.ownCode": "That’s your own code. Enter it on your teen’s phone.", // en
-  "family.alreadySupervised": "Your account is already in a family.", // en
-  "family.parentCantJoin": "You supervise an account, so yours can’t be supervised as well.", // en
-  "family.tooManyTries": "Too many tries. Wait 15 minutes, then try again.", // en
-  "family.gone": "This family link has changed. Open Family again to see where it stands.", // en
-  "family.rulesUnavailable": "Those settings couldn’t be saved. Try again.", // en
-  "family.askGone": "This request was already answered, or the group or the person who asked is gone.", // en
-  "meet.translateUnknown": "Parley couldn’t tell which language this message is in.", // en
-  "meet.translateNotHere": "This device can’t translate this message’s language yet.", // en
-  "business.off": "Turn on Business tools first, in Settings.", // en
-  "business.categoryUnavailable": "Pick one of the categories in the list.", // en
-  "business.textTooLong": "That’s longer than this field allows ({max} characters).", // en
-  "business.websiteInvalid": "That web address doesn’t look right. Write it like shop.example.com.", // en
-  "business.emailInvalid": "That email address doesn’t look right.", // en
-  "business.hoursInvalid": "Those opening hours couldn’t be saved. Check each day’s times.", // en
-  "business.itemName": "Give the item a name.", // en
-  "business.itemsFull": "A catalogue can hold {max} items. Remove one to add another.", // en
-  "business.priceInvalid": "Write the price as a number, like 250 or 99.50.", // en
-  "business.currencyUnavailable": "Pick one of the currencies in the list.", // en
-  "business.photosTooMany": "An item can have up to {max} photos.", // en
-  "business.photoMissing": "A photo didn’t finish uploading. Add it again.", // en
-  "business.linkInvalid": "That link doesn’t look right. Write it like shop.example.com/item.", // en
-  "business.itemGone": "That item isn’t in the catalogue any more.", // en
-  "business.notBusiness": "This account doesn’t have a business profile.", // en
-  "business.labelsTooMany": "You can have up to {max} labels.", // en
-  "business.labelUnavailable": "That label couldn’t be saved. Check its name.", // en
-  "business.quickRepliesInvalid": "Those quick replies couldn’t be saved. Each needs a shortcut of its own and some words.", // en
-  "schedule.statusBadTime": "Pick a time at least a minute from now, and within 30 days.", // en
-  "schedule.statusTooMany": "You have too many scheduled updates. Share or cancel some first.", // en
-  "schedule.statusGone": "That scheduled update has already been shared or cancelled.", // en
+  "channels.cannotPost": "Ang may-ari at mga admin lang ang maaaring mag-post sa channel na ito.",
+  "channels.ownerOnly": "Ang may-ari lang ng channel ang maaaring gumawa niyan.",
+  "channels.adminOnly": "Ang may-ari at mga admin lang ng channel ang maaaring gumawa niyan.",
+  "channels.notYourPost": "Ang sarili nilang mga post lang ang maaaring baguhin o burahin ng mga admin.",
+  "channels.adminNotFollower": "Mga taong sumusunod sa channel lang ang maaaring gawing admin.",
+  "channels.adminsFull": "Hanggang {max} admin lang ang puwede sa isang channel.",
+  "channels.pollInvalid": "Hindi mabasa ang poll na iyon. Gumawa ulit.",
+  "channels.pollQuestionRequired": "Maglagay ng tanong para sa poll.",
+  "channels.pollQuestionTooLong": "Hanggang {max} character lang ang haba ng tanong sa poll.",
+  "channels.pollOptionTooLong": "Hanggang {max} character lang ang haba ng opsyon sa poll.",
+  "channels.pollOptions": "Kailangan ng poll ng {min} hanggang {max} magkakaibang opsyon.",
+  "channels.notPoll": "Walang poll ang post na iyon.",
+  "channels.pollClosed": "Sarado na ang pagboto sa poll na ito.",
+  "channels.voteInvalid": "Pumili ng isa sa mga opsyon ng poll.",
+  "channels.commentsOff": "Naka-off ang mga komento sa channel na ito.",
+  "channels.commentRequired": "Magsulat muna ng komento.",
+  "channels.commentTooLong": "Hanggang {max} character lang ang haba ng komento.",
+  "channels.commentNotFound": "Wala na rito ang komentong iyon.",
+  "channels.notYourComment": "Ang sarili mong mga komento lang ang maaari mong burahin.",
+  "channels.reportOwn": "Hindi mo maaaring i-report ang sarili mong komento.",
+  "channels.scheduleBadTime": "Pumili ng oras na hindi bababa sa isang minuto mula ngayon, at sa loob ng isang taon.",
+  "channels.scheduleTooMany": "May {max} naka-schedule na post na ang channel na ito. Mag-post o magkansela muna ng ilan.",
+  "channels.scheduleGone": "Na-post na o nakansela na ang post na iyon.",
+  "channels.authorCannotPost": "Hindi ito na-post: hindi na admin ng channel na ito ang nag-schedule nito.",
+  "channels.scheduleFailed": "Hindi ito na-post. Baguhin ang oras o i-post ngayon para subukan ulit.",
+  "business.off": "I-on muna ang Mga business tool sa Mga setting.",
+  "business.categoryUnavailable": "Pumili ng isa sa mga kategorya sa listahan.",
+  "business.textTooLong": "Mas mahaba ito sa pinapayagan ng field na ito ({max} character).",
+  "business.websiteInvalid": "Mukhang mali ang web address na iyon. Isulat ito tulad ng shop.example.com.",
+  "business.emailInvalid": "Mukhang mali ang email address na iyon.",
+  "business.hoursInvalid": "Hindi na-save ang oras ng pagbubukas na iyon. Tingnan ang oras sa bawat araw.",
+  "business.itemName": "Bigyan ng pangalan ang item.",
+  "business.itemsFull": "Hanggang {max} item ang kasya sa isang catalogue. Mag-alis ng isa para makapagdagdag ng iba.",
+  "business.priceInvalid": "Isulat ang presyo bilang numero, tulad ng 250 o 99.50.",
+  "business.currencyUnavailable": "Pumili ng isa sa mga currency sa listahan.",
+  "business.photosTooMany": "Hanggang {max} larawan ang puwede sa isang item.",
+  "business.photoMissing": "May larawang hindi natapos i-upload. Idagdag ulit ito.",
+  "business.linkInvalid": "Mukhang mali ang link na iyon. Isulat ito tulad ng shop.example.com/item.",
+  "business.itemGone": "Wala na sa catalogue ang item na iyon.",
+  "business.notBusiness": "Walang business profile ang account na ito.",
+  "business.labelsTooMany": "Hanggang {max} label ang puwede mo.",
+  "business.labelUnavailable": "Hindi na-save ang label na iyon. Tingnan ang pangalan nito.",
+  "business.quickRepliesInvalid": "Hindi na-save ang mga quick reply na iyon. Kailangan ng bawat isa ng sariling shortcut at ilang salita.",
 };

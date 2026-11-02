@@ -85,6 +85,13 @@ export const ur: Translation<typeof en> = {
   "favorites.rowTitle": "پسندیدہ",
   "favorites.rowHint": "پسندیدہ میں دکھایا گیا",
   "folders.new": "نیا فولڈر",
+  "folders.auto": "خود بخود شامل کریں",
+  "folders.leaveOut": "خارج کریں",
+  "folders.rule.groups": "تمام گروپس",
+  "folders.rule.direct": "تمام ون ٹو ون چیٹس",
+  "folders.rule.unread": "تمام غیر پڑھی چیٹس",
+  "folders.rule.excludeMuted": "خاموش کی گئی چیٹس",
+  "folders.rule.excludeRead": "وہ چیٹس جو آپ پڑھ چکے ہیں",
   "folders.edit": "فولڈر میں ترمیم کریں",
   "folders.name": "فولڈر کا نام",
   "folders.chats": "اس فولڈر کی چیٹس",
@@ -133,11 +140,11 @@ export const ur: Translation<typeof en> = {
   "desktop.title": "ڈیسک ٹاپ کے لیے Parley",
   "desktop.hint": "شروع کرنے کے لیے کوئی چیٹ منتخب کریں۔ تمام چیٹس اور پیغامات میں تلاش کے لیے {keys} دبائیں۔",
   "desktop.signedIn": "{name} کے طور پر سائن ان",
-  "keys.ctrl": "Ctrl",
-  "keys.alt": "Alt",
-  "keys.shift": "Shift",
-  "keys.enter": "Enter",
-  "keys.esc": "Esc",
+  "keys.ctrl": "Ctrl", // en
+  "keys.alt": "Alt", // en
+  "keys.shift": "Shift", // en
+  "keys.enter": "Enter", // en
+  "keys.esc": "Esc", // en
   "keys.space": "اسپیس",
   "new.search": "نام، صارف نام یا فون نمبر",
   "new.broadcastHint": "ایک پیغام کئی لوگوں کو بھیجیں",
@@ -169,7 +176,7 @@ export const ur: Translation<typeof en> = {
   "nav.calls": "کالز",
   "nav.settings": "ترتیبات",
   "nav.updatesNew": "{label}، نئی اپ ڈیٹس",
-  "nav.badgeMax": "{count}+",
+  "nav.badgeMax": "{count}+", // en
   "nav.profile": "آپ کی پروفائل",
   "nav.search": "تلاش کریں (Ctrl K)",
   "nav.themeLight": "تھیم: لائٹ",
@@ -188,7 +195,7 @@ export const ur: Translation<typeof en> = {
   "palette.fromYou": "آپ: {text}",
   "palette.contact": "رابطہ",
   "palette.group": "گروپ",
-  "palette.messageIn": "{chat} · {sender}",
+  "palette.messageIn": "{chat} · {sender}", // en
   "palette.noMatch": "“{query}” سے کچھ بھی میل نہیں کھاتا۔",
   "palette.move": "اوپر نیچے",
   "palette.open": "کھولیں",
@@ -196,7 +203,7 @@ export const ur: Translation<typeof en> = {
   "alert.locked": "لاک شدہ چیٹ میں نیا پیغام",
   "alert.newMessage": "نیا پیغام",
   "alert.mentioned": "{name} نے {chat} میں آپ کا ذکر کیا",
-  "alert.fromSender": "{name}: {text}",
+  "alert.fromSender": "{name}: {text}", // en
   "refreshed": "تازہ ترین ہے",
   "search.archived": "آرکائیو شدہ چیٹس میں تلاش کریں",
   "search.messages": "پیغامات",
@@ -281,7 +288,7 @@ export const ur: Translation<typeof en> = {
   "reminder.removed": "یاد دہانی ہٹا دی گئی",
   "reminder.badTime": "ابھی سے ایک منٹ بعد سے لے کر ایک سال تک کا وقت منتخب کریں۔",
   "reminder.note": "یہ یاد دہانی صرف آپ کو نظر آتی ہے۔ یہ کس بارے میں ہے، وہ آپ کی ڈیوائسز پر انکرپٹ رہتا ہے: Parley کا سرور صرف یہ رکھتا ہے کہ آپ کو کب یاد دلانا ہے۔",
-  "reminder.body": "{name}: {text}",
+  "reminder.body": "{name}: {text}", // en
   "reminder.bodyIn": "{chat} میں {name}: {text}",
   "reminder.from": "{name} کا ایک پیغام",
   "reminder.fromIn": "{chat} میں {name} کا ایک پیغام",
@@ -327,18 +334,11 @@ export const ur: Translation<typeof en> = {
   "select.unfavourited_one": "{count} چیٹ پسندیدہ سے نکال دی گئی",
   "select.unfavourited_other": "{count} چیٹس پسندیدہ سے نکال دی گئیں",
   "alert.reacted": "آپ کے پیغام پر ردعمل دیا",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
-  "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.on": "لیبلز: {names}",
+  "labels.menu": "چیٹ پر لیبل لگائیں",
+  "labels.sheetTitle": "چیٹ پر لیبل لگائیں",
+  "labels.sheetHint": "ان لیبلز پر نشان لگائیں جو اس چیٹ پر ہونے چاہییں۔",
+  "labels.none": "آپ کے پاس ابھی کوئی لیبل نہیں۔ ایک بنائیں، پھر اسے اس چیٹ پر لگائیں۔",
+  "labels.new": "نیا لیبل",
+  "labels.saved": "لیبلز محفوظ ہو گئے",
 };

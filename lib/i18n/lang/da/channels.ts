@@ -76,106 +76,106 @@ export const da: Translation<typeof en> = {
   "post.copied": "Kopieret",
   "post.views_one": "Set af {count} følger",
   "post.views_other": "Set af {count} følgere",
-  "pollPreview": "Poll: {question}", // en
-  "feed.adminTag": "You’re an admin", // en
-  "post.comment": "Comment", // en
-  "post.comments_one": "{count} comment", // en
-  "post.comments_other": "{count} comments", // en
-  "composer.add": "Add a picture or a poll", // en
-  "composer.addPoll": "Add a poll", // en
-  "composer.editPoll": "Edit poll", // en
-  "composer.removePoll": "Remove poll", // en
-  "composer.pollOptions_one": "{count} option", // en
-  "composer.pollOptions_other": "{count} options", // en
-  "composer.schedule": "Schedule post", // en
-  "poll.voters_one": "{count} person voted", // en
-  "poll.voters_other": "{count} people voted", // en
-  "poll.voteToSee": "Vote to see the results", // en
-  "poll.totalsOnly": "Results show totals. Nobody sees who voted.", // en
-  "poll.sameOption": "Two options are the same. Change one of them.", // en
-  "poll.endsNote": "Counted from when the post goes out.", // en
-  "poll.privacy": "Votes are anonymous: the owner and admins see how many picked each option, never who. Like the rest of a channel, votes aren’t end-to-end encrypted.", // en
-  "poll.attach": "Add to post", // en
-  "poll.update": "Update poll", // en
-  "comments.title": "Comments", // en
-  "comments.placeholder": "Write a comment", // en
-  "comments.send": "Send comment", // en
-  "comments.you": "You", // en
-  "comments.ownerTag": "Owner", // en
+  "pollPreview": "Afstemning: {question}",
+  "feed.adminTag": "Du er admin",
+  "post.comment": "Kommentar",
+  "post.comments_one": "{count} kommentar",
+  "post.comments_other": "{count} kommentarer",
+  "composer.add": "Tilføj et billede eller en afstemning",
+  "composer.addPoll": "Tilføj en afstemning",
+  "composer.editPoll": "Rediger afstemning",
+  "composer.removePoll": "Fjern afstemning",
+  "composer.pollOptions_one": "{count} valgmulighed",
+  "composer.pollOptions_other": "{count} valgmuligheder",
+  "composer.schedule": "Planlæg opslag",
+  "poll.voters_one": "{count} person har stemt",
+  "poll.voters_other": "{count} personer har stemt",
+  "poll.voteToSee": "Stem for at se resultaterne",
+  "poll.totalsOnly": "Resultaterne viser kun totaler. Ingen kan se, hvem der har stemt.",
+  "poll.sameOption": "To valgmuligheder er ens. Ret en af dem.",
+  "poll.endsNote": "Tælles fra det tidspunkt, opslaget bliver slået op.",
+  "poll.privacy": "Stemmer er anonyme: Ejeren og adminerne kan se, hvor mange der har valgt hver valgmulighed, men aldrig hvem. Som resten af en kanal er stemmer ikke end-to-end-krypterede.",
+  "poll.attach": "Føj til opslag",
+  "poll.update": "Opdater afstemning",
+  "comments.title": "Kommentarer",
+  "comments.placeholder": "Skriv en kommentar",
+  "comments.send": "Send kommentar",
+  "comments.you": "Dig",
+  "comments.ownerTag": "Ejer",
   "comments.adminTag": "Admin", // en
-  "comments.options": "Comment options", // en
-  "comments.report": "Report comment", // en
-  "comments.emptyTitle": "No comments yet", // en
-  "comments.emptyText": "Be the first to say something about this post.", // en
-  "comments.deleteTitle": "Delete this comment?", // en
-  "comments.deleteOwnText": "It’s removed for everyone who follows this channel.", // en
-  "comments.deleteText": "{name}’s comment is removed for everyone who follows this channel.", // en
-  "comments.deleted": "Comment deleted", // en
-  "comments.reportTitle": "Report this comment?", // en
-  "comments.reportText": "Your report goes to the Parley team to review, with the comment’s words. Its author isn’t told who sent it.", // en
-  "scheduled.title": "Scheduled", // en
-  "scheduled.sheetTitle": "Schedule post", // en
-  "scheduled.editTitle": "Edit scheduled post", // en
-  "scheduled.today": "Today", // en
-  "scheduled.tomorrow": "Tomorrow", // en
-  "scheduled.goesAt": "Posts {when}", // en
-  "scheduled.options": "Scheduled post options", // en
-  "scheduled.edit": "Edit", // en
-  "scheduled.postNow": "Post now", // en
-  "scheduled.cancel": "Cancel post", // en
-  "scheduled.all": "Show all {n}", // en
-  "scheduled.fewer": "Show fewer", // en
-  "scheduled.cancelTitle": "Cancel this scheduled post?", // en
-  "scheduled.cancelText": "It won’t be posted, and a picture attached to it is deleted.", // en
-  "scheduled.cancelConfirm": "Cancel post", // en
-  "scheduled.words": "Words of the post", // en
-  "scheduled.keeps": "Its picture or poll stays as it was scheduled.", // en
-  "scheduled.note": "Parley posts it at the time you choose, even if you’ve closed the app. Followers see it then, not before.", // en
-  "scheduled.saveAt": "Save for {when}", // en
-  "scheduled.booked": "Scheduled for {when}", // en
-  "scheduled.saved": "Scheduled post updated", // en
-  "scheduled.posted": "Posted", // en
-  "scheduled.cancelled": "Scheduled post cancelled", // en
-  "info.title": "Channel info", // en
-  "info.summary": "Channel · {followers}", // en
-  "info.insightsText": "Followers, views and most seen posts", // en
-  "info.comments": "Comments", // en
-  "info.allowComments": "Allow comments", // en
-  "info.commentsNote": "Followers can comment on every post. You and your admins can delete any comment. Turned off, comments are hidden, not deleted.", // en
-  "info.commentsOn": "Comments are on", // en
-  "info.commentsOffDone": "Comments are off", // en
+  "comments.options": "Kommentarindstillinger",
+  "comments.report": "Rapportér kommentar",
+  "comments.emptyTitle": "Ingen kommentarer endnu",
+  "comments.emptyText": "Vær den første til at skrive noget om dette opslag.",
+  "comments.deleteTitle": "Slet denne kommentar?",
+  "comments.deleteOwnText": "Den fjernes for alle, der følger denne kanal.",
+  "comments.deleteText": "{name}s kommentar fjernes for alle, der følger denne kanal.",
+  "comments.deleted": "Kommentar slettet",
+  "comments.reportTitle": "Rapportér denne kommentar?",
+  "comments.reportText": "Din rapport sendes med kommentarens ord til Parley-teamet, som gennemgår den. Forfatteren får ikke at vide, hvem der har sendt den.",
+  "scheduled.title": "Planlagt",
+  "scheduled.sheetTitle": "Planlæg opslag",
+  "scheduled.editTitle": "Rediger planlagt opslag",
+  "scheduled.today": "I dag",
+  "scheduled.tomorrow": "I morgen",
+  "scheduled.goesAt": "Slås op {when}",
+  "scheduled.options": "Indstillinger for planlagt opslag",
+  "scheduled.edit": "Rediger",
+  "scheduled.postNow": "Slå op nu",
+  "scheduled.cancel": "Annuller opslag",
+  "scheduled.all": "Vis alle {n}",
+  "scheduled.fewer": "Vis færre",
+  "scheduled.cancelTitle": "Annuller dette planlagte opslag?",
+  "scheduled.cancelText": "Det bliver ikke slået op, og et vedhæftet billede slettes.",
+  "scheduled.cancelConfirm": "Annuller opslag",
+  "scheduled.words": "Opslagets tekst",
+  "scheduled.keeps": "Dets billede eller afstemning forbliver, som det blev planlagt.",
+  "scheduled.note": "Parley slår det op på det tidspunkt, du vælger, også selvom du har lukket appen. Følgere ser det da, ikke før.",
+  "scheduled.saveAt": "Gem til {when}",
+  "scheduled.booked": "Planlagt til {when}",
+  "scheduled.saved": "Planlagt opslag opdateret",
+  "scheduled.posted": "Slået op",
+  "scheduled.cancelled": "Planlagt opslag annulleret",
+  "info.title": "Kanalinfo",
+  "info.summary": "Kanal · {followers}",
+  "info.insightsText": "Følgere, visninger og mest sete opslag",
+  "info.comments": "Kommentarer",
+  "info.allowComments": "Tillad kommentarer",
+  "info.commentsNote": "Følgere kan kommentere hvert opslag. Du og dine admins kan slette enhver kommentar. Når kommentarer er slået fra, skjules de, men slettes ikke.",
+  "info.commentsOn": "Kommentarer er slået til",
+  "info.commentsOffDone": "Kommentarer er slået fra",
   "info.admins": "Admins", // en
-  "info.adminsNote": "Admins can post, schedule posts, delete comments and see insights. A channel can have up to {max}.", // en
-  "info.addAdmin": "Add admin", // en
-  "info.removeAdmin": "Remove {name} as admin", // en
-  "info.removeTitle": "Remove {name} as admin?", // en
-  "info.removeText": "They keep following the channel, but can no longer post, delete comments or see insights. Posts they scheduled won’t go out.", // en
-  "info.remove": "Remove", // en
-  "info.adminAdded": "{name} is now an admin", // en
-  "info.adminRemoved": "{name} is no longer an admin", // en
-  "info.searchFollowers": "Search followers", // en
-  "info.noFollowers": "Nobody else follows this channel yet.", // en
-  "info.noFollowerMatch": "No followers match that.", // en
-  "info.privacy": "A channel’s posts, comments and votes are kept on Parley’s servers so its followers can read them. Unlike your chats, they aren’t end-to-end encrypted.", // en
-  "insights.title": "Insights", // en
-  "insights.span": "Time span", // en
-  "insights.week": "7 days", // en
-  "insights.month": "30 days", // en
-  "insights.lastWeek": "Last 7 days", // en
-  "insights.lastMonth": "Last 30 days", // en
-  "insights.followers": "Followers", // en
-  "insights.changeWeek": "{change} in the last 7 days", // en
-  "insights.changeMonth": "{change} in the last 30 days", // en
-  "insights.views": "Views", // en
-  "insights.reactions": "Reactions", // en
-  "insights.comments": "Comments", // en
-  "insights.daily": "Views per day", // en
-  "insights.today": "Today", // en
-  "insights.dayViews_one": "{day}: {count} view", // en
-  "insights.dayViews_other": "{day}: {count} views", // en
-  "insights.spanViews_one": "{count} view", // en
-  "insights.spanViews_other": "{count} views", // en
-  "insights.top": "Most seen posts, last 30 days", // en
-  "insights.noPosts": "Nothing has been posted in the last 30 days.", // en
-  "insights.note": "Views count each follower once per post; your own visits and your admins’ aren’t counted. The numbers start from when Parley began keeping them.", // en
+  "info.adminsNote": "Admins kan slå op, planlægge opslag, slette kommentarer og se statistik. En kanal kan have op til {max}.",
+  "info.addAdmin": "Tilføj admin",
+  "info.removeAdmin": "Fjern {name} som admin",
+  "info.removeTitle": "Fjern {name} som admin?",
+  "info.removeText": "Personen følger stadig kanalen, men kan ikke længere slå op, slette kommentarer eller se statistik. Opslag, personen har planlagt, bliver ikke slået op.",
+  "info.remove": "Fjern",
+  "info.adminAdded": "{name} er nu admin",
+  "info.adminRemoved": "{name} er ikke længere admin",
+  "info.searchFollowers": "Søg efter følgere",
+  "info.noFollowers": "Der er endnu ingen andre, der følger denne kanal.",
+  "info.noFollowerMatch": "Ingen følgere matcher det.",
+  "info.privacy": "En kanals opslag, kommentarer og stemmer gemmes på Parleys servere, så dens følgere kan læse dem. I modsætning til dine chats er de ikke end-to-end-krypterede.",
+  "insights.title": "Statistik",
+  "insights.span": "Tidsrum",
+  "insights.week": "7 dage",
+  "insights.month": "30 dage",
+  "insights.lastWeek": "Seneste 7 dage",
+  "insights.lastMonth": "Seneste 30 dage",
+  "insights.followers": "Følgere",
+  "insights.changeWeek": "{change} de seneste 7 dage",
+  "insights.changeMonth": "{change} de seneste 30 dage",
+  "insights.views": "Visninger",
+  "insights.reactions": "Reaktioner",
+  "insights.comments": "Kommentarer",
+  "insights.daily": "Visninger pr. dag",
+  "insights.today": "I dag",
+  "insights.dayViews_one": "{day}: {count} visning",
+  "insights.dayViews_other": "{day}: {count} visninger",
+  "insights.spanViews_one": "{count} visning",
+  "insights.spanViews_other": "{count} visninger",
+  "insights.top": "Mest sete opslag, seneste 30 dage",
+  "insights.noPosts": "Der er ikke slået noget op de seneste 30 dage.",
+  "insights.note": "Visninger tæller hver følger én gang pr. opslag; dine egne besøg og dine admins' tæller ikke med. Tallene starter fra det tidspunkt, hvor Parley begyndte at registrere dem.",
 };

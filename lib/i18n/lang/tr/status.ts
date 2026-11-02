@@ -24,7 +24,7 @@ export const tr: Translation<typeof en> = {
   "newUpdate": "Yeni güncelleme",
   "tile.photo": "fotoğraf güncellemesi",
   "tile.video": "video güncellemesi",
-  "tile.label": "{name}: {what}",
+  "tile.label": "{name}: {what}", // en
   "tile.labelMany_one": "{name}: {what}, {count} güncelleme",
   "tile.labelMany_other": "{name}: {what}, {count} güncelleme",
   "tile.more": "{name} için diğerleri",
@@ -72,7 +72,7 @@ export const tr: Translation<typeof en> = {
   "story.views_other": "{count} görüntüleme",
   "story.reactions_one": "{count} tepki",
   "story.reactions_other": "{count} tepki",
-  "story.viewsAndReactions": "{views}, {reactions}",
+  "story.viewsAndReactions": "{views}, {reactions}", // en
   "story.quick": "Hızlı tepkiler",
   "story.reactWith": "{emoji} ile tepki ver",
   "story.moreReactions": "Daha fazla tepki",
@@ -123,9 +123,9 @@ export const tr: Translation<typeof en> = {
   "mine.retryLabel": "Durumum: bir güncelleme gönderilemedi. Tekrar deneyin",
   "mine.discard": "Gönderilemeyen güncellemeyi sil",
   "time.justNow": "Az önce",
-  "time.dayAt": "{day}, {time}",
+  "time.dayAt": "{day}, {time}", // en
   "compose.close": "Paylaşmadan kapat",
-  "compose.emoji": "Emoji",
+  "compose.emoji": "Emoji", // en
   "compose.font": "Yazı tipi: {name}",
   "compose.backgrounds": "Arka planlar",
   "bg.teal": "Petrol mavisi",
@@ -246,75 +246,75 @@ export const tr: Translation<typeof en> = {
   "music.part": "Şarkının çalacak kısmı",
   "music.dragNote": "Çalacak 15 saniyeyi seçmek için şarkı boyunca sürükleyin.",
   "music.another": "Başka birini seç",
-  "close.title": "Close friends", // en
-  "close.empty": "Choose who gets your close friends updates", // en
-  "close.edit": "Edit your close friends", // en
-  "close.editShort": "Edit", // en
-  "close.note": "When you share an update you can send it to your close friends only. They see a green ring on it, and nobody else gets it, whatever your status privacy says.", // en
-  "close.saved": "Close friends: {who}", // en
-  "close.cleared": "Your close friends list is empty", // en
-  "close.none": "No close friends yet", // en
-  "close.count_one": "{count} close friend", // en
-  "close.count_other": "{count} close friends", // en
-  "tile.closeLabel": "{label}, for close friends", // en
-  "share.whoTitle": "Who gets this update", // en
-  "share.rule": "My status privacy", // en
-  "share.note": "A close friends update goes only to the people on your list, even if your status privacy changes later, and shows a green ring.", // en
-  "schedule.button": "Schedule", // en
-  "schedule.set": "Shares {when}. Change the time", // en
+  "close.title": "Yakın arkadaşlar",
+  "close.empty": "Yakın arkadaş güncellemelerini kimin alacağını seçin",
+  "close.edit": "Yakın arkadaşlarınızı düzenleyin",
+  "close.editShort": "Düzenle",
+  "close.note": "Bir güncelleme paylaşırken yalnızca yakın arkadaşlarınıza gönderebilirsiniz. Güncellemede yeşil bir halka görürler ve durum gizliliğiniz ne olursa olsun başka kimse onu almaz.",
+  "close.saved": "Yakın arkadaşlar: {who}",
+  "close.cleared": "Yakın arkadaşlar listeniz boş",
+  "close.none": "Henüz yakın arkadaş yok",
+  "close.count_one": "{count} yakın arkadaş",
+  "close.count_other": "{count} yakın arkadaş",
+  "tile.closeLabel": "{label}, yakın arkadaşlar için",
+  "share.whoTitle": "Bu güncellemeyi kim alır",
+  "share.rule": "Durum gizliliğim",
+  "share.note": "Yakın arkadaş güncellemesi, durum gizliliğiniz sonradan değişse bile yalnızca listenizdeki kişilere gider ve yeşil bir halkayla görünür.",
+  "schedule.button": "Planla",
+  "schedule.set": "{when} paylaşılır. Saati değiştir",
   "schedule.shortWhen": "{day} {time}", // en
-  "schedule.clear": "Share now instead", // en
-  "schedule.title": "Schedule update", // en
-  "schedule.note": "The update is sealed on this device now, so Parley holds it without being able to read it. It’s shared at this time and lasts 24 hours from then. You can change or cancel it from My status.", // en
-  "schedule.confirm": "Schedule for {when}", // en
-  "schedule.shareLater": "Schedule update", // en
-  "schedule.booked": "Update scheduled for {when}", // en
-  "scheduled.title": "Scheduled", // en
-  "scheduled.hidden": "Scheduled on another device", // en
-  "scheduled.label": "Scheduled update: {what}, shares {when}", // en
-  "scheduled.closeLine": "Close friends · {what}", // en
-  "scheduled.edit": "Change the scheduled update", // en
-  "scheduled.cancel": "Cancel the scheduled update", // en
-  "scheduled.editTitle": "Scheduled update", // en
-  "scheduled.editNote": "It’s shared at the new time and lasts 24 hours from then.", // en
-  "scheduled.save": "Save for {when}", // en
-  "scheduled.shareNow": "Share now", // en
-  "scheduled.cancelShort": "Cancel it", // en
-  "scheduled.moved": "Update now shares {when}", // en
-  "scheduled.sharedNow": "Update shared", // en
-  "scheduled.cancelTitle": "Cancel this scheduled update?", // en
-  "scheduled.cancelBody": "It won’t be shared. Its photo or video is deleted from Parley’s server, and nobody it mentions gets a note.", // en
-  "scheduled.keep": "Keep it", // en
-  "scheduled.cancelConfirm": "Cancel update", // en
-  "scheduled.cancelled": "Scheduled update cancelled", // en
-  "scheduled.mentionNote": "Mention in your scheduled update", // en
-  "archive.title": "Archive", // en
-  "archive.open_one": "Archive, {count} update kept on this device", // en
-  "archive.open_other": "Archive, {count} updates kept on this device", // en
-  "archive.rowSub_one": "{count} update kept on this device", // en
-  "archive.rowSub_other": "{count} updates kept on this device", // en
-  "archive.onlyHere": "On this device only", // en
-  "archive.settings": "Archive settings", // en
-  "archive.offTitle": "The archive is off on this device", // en
-  "archive.offText": "New updates aren’t kept here. Turn on “Keep my updates in the archive on this device” to keep them.", // en
-  "archive.emptyTitle": "Nothing in your archive yet", // en
-  "archive.emptyText": "Your updates are kept here after they leave your status, on this device only.", // en
-  "archive.count_one": "{count} update", // en
-  "archive.count_other": "{count} updates", // en
+  "schedule.clear": "Bunun yerine şimdi paylaş",
+  "schedule.title": "Güncellemeyi planla",
+  "schedule.note": "Güncelleme şimdi bu cihazda mühürlenir, böylece Parley onu okuyamadan saklar. Bu saatte paylaşılır ve o andan itibaren 24 saat kalır. Durumum’dan değiştirebilir ya da iptal edebilirsiniz.",
+  "schedule.confirm": "{when} için planla",
+  "schedule.shareLater": "Güncellemeyi planla",
+  "schedule.booked": "Güncelleme {when} için planlandı",
+  "scheduled.title": "Planlananlar",
+  "scheduled.hidden": "Başka bir cihazda planlandı",
+  "scheduled.label": "Planlanmış güncelleme: {what}, {when} paylaşılır",
+  "scheduled.closeLine": "Yakın arkadaşlar · {what}",
+  "scheduled.edit": "Planlanmış güncellemeyi değiştir",
+  "scheduled.cancel": "Planlanmış güncellemeyi iptal et",
+  "scheduled.editTitle": "Planlanmış güncelleme",
+  "scheduled.editNote": "Yeni saatte paylaşılır ve o andan itibaren 24 saat kalır.",
+  "scheduled.save": "{when} için kaydet",
+  "scheduled.shareNow": "Şimdi paylaş",
+  "scheduled.cancelShort": "İptal et",
+  "scheduled.moved": "Güncelleme artık {when} paylaşılacak",
+  "scheduled.sharedNow": "Güncelleme paylaşıldı",
+  "scheduled.cancelTitle": "Bu planlanmış güncelleme iptal edilsin mi?",
+  "scheduled.cancelBody": "Paylaşılmayacak. Fotoğrafı ya da videosu Parley sunucusundan silinir ve bahsedilen kişilere bildirim gitmez.",
+  "scheduled.keep": "Kalsın",
+  "scheduled.cancelConfirm": "Güncellemeyi iptal et",
+  "scheduled.cancelled": "Planlanmış güncelleme iptal edildi",
+  "scheduled.mentionNote": "Planlanmış güncellemenizde bahsetme",
+  "archive.title": "Arşiv",
+  "archive.open_one": "Arşiv, bu cihazda saklanan {count} güncelleme",
+  "archive.open_other": "Arşiv, bu cihazda saklanan {count} güncelleme",
+  "archive.rowSub_one": "Bu cihazda saklanan {count} güncelleme",
+  "archive.rowSub_other": "Bu cihazda saklanan {count} güncelleme",
+  "archive.onlyHere": "Yalnızca bu cihazda",
+  "archive.settings": "Arşiv ayarları",
+  "archive.offTitle": "Arşiv bu cihazda kapalı",
+  "archive.offText": "Yeni güncellemeler burada saklanmaz. Saklamak için “Güncellemelerimi bu cihazda arşivde sakla” seçeneğini açın.",
+  "archive.emptyTitle": "Arşivinizde henüz bir şey yok",
+  "archive.emptyText": "Güncellemeleriniz durumunuzdan kalktıktan sonra yalnızca bu cihazda burada saklanır.",
+  "archive.count_one": "{count} güncelleme",
+  "archive.count_other": "{count} güncelleme",
   "archive.tile": "{what}, {date}", // en
-  "archive.liveLabel": "{label}, still on your status", // en
-  "archive.viewer": "Archived update", // en
-  "archive.shareAgain": "Share again", // en
-  "archive.delete": "Delete from archive", // en
-  "archive.deleteTitle": "Delete from the archive?", // en
-  "archive.deleteBody": "It’s deleted from this device. If it’s still on your status, it stays there until it expires.", // en
-  "archive.gone": "That update isn’t in the archive on this device any more.", // en
-  "archive.setting": "Keep my updates in the archive on this device", // en
-  "archive.settingNote": "Your updates are kept on this device only, never on Parley’s server, so you can see them and share them again after they expire. Up to your latest {max}. Signing out of this browser clears them.", // en
-  "archive.clear": "Clear the archive on this device", // en
-  "archive.clearTitle": "Clear the archive?", // en
-  "archive.clearBody_one": "{count} update kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearBody_other": "{count} updates kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearConfirm": "Clear", // en
-  "archive.cleared": "Archive cleared", // en
+  "archive.liveLabel": "{label}, hâlâ durumunuzda",
+  "archive.viewer": "Arşivlenmiş güncelleme",
+  "archive.shareAgain": "Yeniden paylaş",
+  "archive.delete": "Arşivden sil",
+  "archive.deleteTitle": "Arşivden silinsin mi?",
+  "archive.deleteBody": "Bu cihazdan silinir. Hâlâ durumunuzdaysa, süresi dolana kadar orada kalır.",
+  "archive.gone": "Bu güncelleme artık bu cihazdaki arşivde yok.",
+  "archive.setting": "Güncellemelerimi bu cihazda arşivde sakla",
+  "archive.settingNote": "Güncellemeleriniz yalnızca bu cihazda saklanır, Parley sunucusunda asla saklanmaz; böylece süreleri dolduktan sonra onları görebilir ve yeniden paylaşabilirsiniz. En son {max} güncellemeye kadar. Bu tarayıcıdan çıkış yapmak onları siler.",
+  "archive.clear": "Bu cihazdaki arşivi temizle",
+  "archive.clearTitle": "Arşiv temizlensin mi?",
+  "archive.clearBody_one": "Bu cihazda saklanan {count} güncelleme silinecek. Durumunuz değişmez.",
+  "archive.clearBody_other": "Bu cihazda saklanan {count} güncelleme silinecek. Durumunuz değişmez.",
+  "archive.clearConfirm": "Temizle",
+  "archive.cleared": "Arşiv temizlendi",
 };

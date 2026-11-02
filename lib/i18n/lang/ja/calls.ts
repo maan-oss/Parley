@@ -329,7 +329,7 @@ export const ja: Translation<typeof en> = {
   "link.detailInCall_other": "現在通話中 {count} 人",
   "link.detailWorks": "{time} まで有効",
   "link.detailWorksTomorrow": "明日の {time} まで有効",
-  "link.entryMine": "{kind} · {detail}",
+  "link.entryMine": "{kind} · {detail}", // en
   "link.entryFrom": "{detail} · {name} から",
   "link.labelMine": "通話リンク、{detail}",
   "link.labelFrom": "{name} からの通話リンク、{detail}",

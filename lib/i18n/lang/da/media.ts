@@ -19,6 +19,7 @@ export const da: Translation<typeof en> = {
   "playVideo": "Afspil video",
   "videoLength": "Video · {length}", // en
   "tapToLoad": "Tryk for at indlæse",
+  "notContact": "Ikke en af dine kontakter",
   "loadPhoto": "Indlæs foto",
   "loadPhotos_one": "Indlæs {count} foto",
   "loadPhotos_other": "Indlæs {count} fotos",
@@ -328,8 +329,7 @@ export const da: Translation<typeof en> = {
   "scan.filter.color": "Farve",
   "scan.filter.gray": "Gråtoner",
   "scan.send": "Send", // en
+  "scan.reading": "Læser teksten…",
+  "scan.skipReading": "Spring tekstlæsning over",
   "viewer.playMotion": "Afspil bevægelse",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

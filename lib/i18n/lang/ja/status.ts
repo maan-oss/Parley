@@ -246,75 +246,75 @@ export const ja: Translation<typeof en> = {
   "music.part": "再生される部分",
   "music.dragNote": "曲に沿ってドラッグして、再生する 15 秒を選んでください。",
   "music.another": "別の曲を選ぶ",
-  "close.title": "Close friends", // en
-  "close.empty": "Choose who gets your close friends updates", // en
-  "close.edit": "Edit your close friends", // en
-  "close.editShort": "Edit", // en
-  "close.note": "When you share an update you can send it to your close friends only. They see a green ring on it, and nobody else gets it, whatever your status privacy says.", // en
-  "close.saved": "Close friends: {who}", // en
-  "close.cleared": "Your close friends list is empty", // en
-  "close.none": "No close friends yet", // en
-  "close.count_one": "{count} close friend", // en
-  "close.count_other": "{count} close friends", // en
-  "tile.closeLabel": "{label}, for close friends", // en
-  "share.whoTitle": "Who gets this update", // en
-  "share.rule": "My status privacy", // en
-  "share.note": "A close friends update goes only to the people on your list, even if your status privacy changes later, and shows a green ring.", // en
-  "schedule.button": "Schedule", // en
-  "schedule.set": "Shares {when}. Change the time", // en
+  "close.title": "親しい友だち",
+  "close.empty": "「親しい友だち」向けアップデートの共有先を選んでください",
+  "close.edit": "親しい友だちを編集",
+  "close.editShort": "編集",
+  "close.note": "アップデートを共有するとき、親しい友だちだけに送ることができます。そのアップデートには緑のリングが付き、ステータスのプライバシー設定にかかわらず、ほかの人には届きません。",
+  "close.saved": "親しい友だち：{who}",
+  "close.cleared": "親しい友だちのリストは空です",
+  "close.none": "親しい友だちはまだいません",
+  "close.count_one": "親しい友だち {count} 人",
+  "close.count_other": "親しい友だち {count} 人",
+  "tile.closeLabel": "{label}、親しい友だち向け",
+  "share.whoTitle": "このアップデートの共有先",
+  "share.rule": "マイステータスのプライバシー",
+  "share.note": "「親しい友だち」向けのアップデートは、あとでステータスのプライバシー設定を変えても、リストにいる人にだけ届き、緑のリングが表示されます。",
+  "schedule.button": "予約",
+  "schedule.set": "{when}に共有。時刻を変更",
   "schedule.shortWhen": "{day} {time}", // en
-  "schedule.clear": "Share now instead", // en
-  "schedule.title": "Schedule update", // en
-  "schedule.note": "The update is sealed on this device now, so Parley holds it without being able to read it. It’s shared at this time and lasts 24 hours from then. You can change or cancel it from My status.", // en
-  "schedule.confirm": "Schedule for {when}", // en
-  "schedule.shareLater": "Schedule update", // en
-  "schedule.booked": "Update scheduled for {when}", // en
-  "scheduled.title": "Scheduled", // en
-  "scheduled.hidden": "Scheduled on another device", // en
-  "scheduled.label": "Scheduled update: {what}, shares {when}", // en
-  "scheduled.closeLine": "Close friends · {what}", // en
-  "scheduled.edit": "Change the scheduled update", // en
-  "scheduled.cancel": "Cancel the scheduled update", // en
-  "scheduled.editTitle": "Scheduled update", // en
-  "scheduled.editNote": "It’s shared at the new time and lasts 24 hours from then.", // en
-  "scheduled.save": "Save for {when}", // en
-  "scheduled.shareNow": "Share now", // en
-  "scheduled.cancelShort": "Cancel it", // en
-  "scheduled.moved": "Update now shares {when}", // en
-  "scheduled.sharedNow": "Update shared", // en
-  "scheduled.cancelTitle": "Cancel this scheduled update?", // en
-  "scheduled.cancelBody": "It won’t be shared. Its photo or video is deleted from Parley’s server, and nobody it mentions gets a note.", // en
-  "scheduled.keep": "Keep it", // en
-  "scheduled.cancelConfirm": "Cancel update", // en
-  "scheduled.cancelled": "Scheduled update cancelled", // en
-  "scheduled.mentionNote": "Mention in your scheduled update", // en
-  "archive.title": "Archive", // en
-  "archive.open_one": "Archive, {count} update kept on this device", // en
-  "archive.open_other": "Archive, {count} updates kept on this device", // en
-  "archive.rowSub_one": "{count} update kept on this device", // en
-  "archive.rowSub_other": "{count} updates kept on this device", // en
-  "archive.onlyHere": "On this device only", // en
-  "archive.settings": "Archive settings", // en
-  "archive.offTitle": "The archive is off on this device", // en
-  "archive.offText": "New updates aren’t kept here. Turn on “Keep my updates in the archive on this device” to keep them.", // en
-  "archive.emptyTitle": "Nothing in your archive yet", // en
-  "archive.emptyText": "Your updates are kept here after they leave your status, on this device only.", // en
-  "archive.count_one": "{count} update", // en
-  "archive.count_other": "{count} updates", // en
-  "archive.tile": "{what}, {date}", // en
-  "archive.liveLabel": "{label}, still on your status", // en
-  "archive.viewer": "Archived update", // en
-  "archive.shareAgain": "Share again", // en
-  "archive.delete": "Delete from archive", // en
-  "archive.deleteTitle": "Delete from the archive?", // en
-  "archive.deleteBody": "It’s deleted from this device. If it’s still on your status, it stays there until it expires.", // en
-  "archive.gone": "That update isn’t in the archive on this device any more.", // en
-  "archive.setting": "Keep my updates in the archive on this device", // en
-  "archive.settingNote": "Your updates are kept on this device only, never on Parley’s server, so you can see them and share them again after they expire. Up to your latest {max}. Signing out of this browser clears them.", // en
-  "archive.clear": "Clear the archive on this device", // en
-  "archive.clearTitle": "Clear the archive?", // en
-  "archive.clearBody_one": "{count} update kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearBody_other": "{count} updates kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearConfirm": "Clear", // en
-  "archive.cleared": "Archive cleared", // en
+  "schedule.clear": "今すぐ共有する",
+  "schedule.title": "アップデートを予約",
+  "schedule.note": "アップデートはこの端末ですぐに暗号化されるため、Parley は内容を読めないまま保管します。指定した時刻に共有され、その時刻から 24 時間表示されます。「マイステータス」から変更やキャンセルができます。",
+  "schedule.confirm": "{when}に予約",
+  "schedule.shareLater": "アップデートを予約",
+  "schedule.booked": "アップデートを{when}に予約しました",
+  "scheduled.title": "予約済み",
+  "scheduled.hidden": "別の端末で予約済み",
+  "scheduled.label": "予約済みのアップデート：{what}、{when}に共有",
+  "scheduled.closeLine": "親しい友だち · {what}",
+  "scheduled.edit": "予約したアップデートを変更",
+  "scheduled.cancel": "予約したアップデートをキャンセル",
+  "scheduled.editTitle": "予約済みのアップデート",
+  "scheduled.editNote": "新しい時刻に共有され、その時刻から 24 時間表示されます。",
+  "scheduled.save": "{when}で保存",
+  "scheduled.shareNow": "今すぐ共有",
+  "scheduled.cancelShort": "取り消す",
+  "scheduled.moved": "アップデートは{when}に共有されます",
+  "scheduled.sharedNow": "アップデートを共有しました",
+  "scheduled.cancelTitle": "この予約をキャンセルしますか？",
+  "scheduled.cancelBody": "共有されなくなります。写真や動画は Parley のサーバーから削除され、メンションされた人に通知は届きません。",
+  "scheduled.keep": "残す",
+  "scheduled.cancelConfirm": "予約を取り消す",
+  "scheduled.cancelled": "予約を取り消しました",
+  "scheduled.mentionNote": "予約したアップデートでメンション",
+  "archive.title": "アーカイブ",
+  "archive.open_one": "アーカイブ、この端末に保存されたアップデート {count} 件",
+  "archive.open_other": "アーカイブ、この端末に保存されたアップデート {count} 件",
+  "archive.rowSub_one": "この端末に保存されたアップデート {count} 件",
+  "archive.rowSub_other": "この端末に保存されたアップデート {count} 件",
+  "archive.onlyHere": "この端末のみ",
+  "archive.settings": "アーカイブの設定",
+  "archive.offTitle": "この端末ではアーカイブがオフです",
+  "archive.offText": "新しいアップデートはここに保存されません。保存するには、「この端末のアーカイブにアップデートを保存」をオンにしてください。",
+  "archive.emptyTitle": "アーカイブにはまだ何もありません",
+  "archive.emptyText": "ステータスから消えたアップデートが、この端末だけに保存されます。",
+  "archive.count_one": "アップデート {count} 件",
+  "archive.count_other": "アップデート {count} 件",
+  "archive.tile": "{what}、{date}",
+  "archive.liveLabel": "{label}、ステータスに表示中",
+  "archive.viewer": "アーカイブされたアップデート",
+  "archive.shareAgain": "もう一度共有",
+  "archive.delete": "アーカイブから削除",
+  "archive.deleteTitle": "アーカイブから削除しますか？",
+  "archive.deleteBody": "この端末から削除されます。ステータスにまだ表示されている場合は、期限が切れるまでそのまま残ります。",
+  "archive.gone": "そのアップデートは、この端末のアーカイブにはもうありません。",
+  "archive.setting": "この端末のアーカイブにアップデートを保存",
+  "archive.settingNote": "アップデートはこの端末だけに保存され、Parley のサーバーには保存されません。期限が切れたあとも見返したり、もう一度共有したりできます。保存されるのは最新の {max} 件までです。このブラウザーからサインアウトすると消去されます。",
+  "archive.clear": "この端末のアーカイブを消去",
+  "archive.clearTitle": "アーカイブを消去しますか？",
+  "archive.clearBody_one": "この端末に保存されたアップデート {count} 件が削除されます。ステータスは変わりません。",
+  "archive.clearBody_other": "この端末に保存されたアップデート {count} 件が削除されます。ステータスは変わりません。",
+  "archive.clearConfirm": "消去",
+  "archive.cleared": "アーカイブを消去しました",
 };

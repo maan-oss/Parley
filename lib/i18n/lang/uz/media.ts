@@ -19,6 +19,7 @@ export const uz: Translation<typeof en> = {
   "playVideo": "Videoni ijro etish",
   "videoLength": "Videoklip · {length}",
   "tapToLoad": "Yuklash uchun bosing",
+  "notContact": "Kontaktlaringizdan biri emas",
   "loadPhoto": "Rasmni yuklash",
   "loadPhotos_one": "{count} ta rasmni yuklash",
   "loadPhotos_other": "{count} ta rasmni yuklash",
@@ -328,8 +329,7 @@ export const uz: Translation<typeof en> = {
   "scan.filter.color": "Rangli",
   "scan.filter.gray": "Kulrang",
   "scan.send": "Yuborish",
+  "scan.reading": "Matn o‘qilmoqda…",
+  "scan.skipReading": "Matnni o‘qishni o‘tkazib yuborish",
   "viewer.playMotion": "Harakatni ijro etish",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

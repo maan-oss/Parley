@@ -32,10 +32,10 @@ export const ur: Translation<typeof en> = {
   "presence.lastSeenToday": "آخری بار آج {time} پر دیکھا گیا",
   "presence.lastSeenYesterday": "آخری بار کل {time} پر دیکھا گیا",
   "presence.lastSeenOn": "آخری بار {date} کو دیکھا گیا",
-  "size.bytes": "{n} B",
-  "size.kilobytes": "{n} KB",
-  "size.megabytes": "{n} MB",
-  "size.gigabytes": "{n} GB",
+  "size.bytes": "{n} B", // en
+  "size.kilobytes": "{n} KB", // en
+  "size.megabytes": "{n} MB", // en
+  "size.gigabytes": "{n} GB", // en
   "languageName.en": "انگریزی",
   "languageName.hi": "ہندی",
   "languageName.es": "ہسپانوی",
@@ -109,8 +109,8 @@ export const ur: Translation<typeof en> = {
   "languageAll": "تمام زبانیں",
   "languageNone": "\"{query}\" سے کوئی زبان نہیں ملی",
   "languageButton": "زبان: {name}",
-  "title.page": "{page} · Parley",
-  "title.unread": "({count}) {title}",
+  "title.page": "{page} · Parley", // en
+  "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "صفحہ نہیں ملا",
   "notFound.title": "یہ صفحہ یہاں نہیں ہے",
   "notFound.text": "ہو سکتا ہے لنک ٹوٹا ہوا ہو، یا صفحہ کہیں اور منتقل ہو گیا ہو۔ آپ کی چیٹس وہیں ہیں جہاں آپ نے انہیں چھوڑا تھا۔",

@@ -127,7 +127,7 @@ export const ps: Translation<typeof en> = {
   "reason.nearbyUnder": "له تاسو له ۱ کیلومتره کم لیرې",
   "reason.language": "{languages} خبرې کوي",
   "reason.interest": "{interests} خوښوي",
-  "reason.mutual_one": "{count} friend in common", // en
+  "reason.mutual_one": "{count} ګډ ملګری",
   "reason.mutual_other": "{count} ګډ ملګري",
   "sayHi.title": "{name} ته سلام ووایئ",
   "sayHi.text": "که وغواړئ یو لنډ یادښت اضافه کړئ. {name} کولی شي ومني یا رد کړي. که ونه وایي، هیچا ته نه ښودل کېږي، او تاسو کولی شئ د {days} ورځو وروسته بیا وپوښتئ.",
@@ -170,15 +170,15 @@ export const ps: Translation<typeof en> = {
   "translate.same": "دا پیغام دمخه په {language} کې دی.",
   "translate.autoTitle": "نوي پیغامونه وژباړئ",
   "translate.autoText": "په دې چټ کې د نورو پیغامونه کله چې راځي په {language} کې ښکاري. یوازې تاسو ژباړه ګورئ.",
-  "translate.labelPhone": "Translated to {language} on this phone", // en
-  "translate.labelDevice": "Translated to {language} on this device", // en
-  "translate.labelServer": "Translated to {language} by Parley’s server", // en
-  "translate.downloading": "Getting {language} ready on this device…", // en
-  "translate.downloadingPercent": "Getting {language} ready on this device… {percent}", // en
-  "translate.downloadingPhone": "Getting {language} ready on this phone…", // en
-  "translate.tapToStart": "Translate to {language} on this device", // en
-  "translate.serverTitle": "Translate with Parley’s server?", // en
-  "translate.serverBody": "The message’s words leave this device for translating, and aren’t kept.", // en
-  "translate.serverBodyPhone": "The message’s words leave your phone for translating, and aren’t kept.", // en
-  "translate.notNow": "Not now", // en
+  "translate.labelPhone": "پدې تلیفون کې {language} ته ژباړل شوی",
+  "translate.labelDevice": "پدې وسیله کې {language} ته ژباړل شوی",
+  "translate.labelServer": "د Parley د سرور له خوا {language} ته ژباړل شوی",
+  "translate.downloading": "پدې وسیله کې {language} چمتو کېږي…",
+  "translate.downloadingPercent": "پدې وسیله کې {language} چمتو کېږي… {percent}",
+  "translate.downloadingPhone": "پدې تلیفون کې {language} چمتو کېږي…",
+  "translate.tapToStart": "پدې وسیله کې {language} ته وژباړئ",
+  "translate.serverTitle": "د Parley سرور سره وژباړئ؟",
+  "translate.serverBody": "د پیغام کلمې د ژباړې لپاره له دې وسیلې وځي، او نه ساتل کېږي.",
+  "translate.serverBodyPhone": "د پیغام کلمې د ژباړې لپاره ستاسو له تلیفون وځي، او نه ساتل کېږي.",
+  "translate.notNow": "اوس نه",
 };

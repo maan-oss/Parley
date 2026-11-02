@@ -75,8 +75,8 @@ export const pl: Translation<typeof en> = {
   "admin.onlyAdmins": "Tylko administratorzy",
   "admin.note": "Administratorzy zawsze mogą robić wszystkie te rzeczy. Zmiany są widoczne w grupie dla wszystkich.",
   "admin.tags": "Ustawianie etykiet członków",
-  "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
+  "admin.viral": "Udostępnianie wiadomości przekazanych wiele razy",
+  "admin.viralText": "Łańcuszki i plotki często docierają jako „Przekazano dalej wiele razy”. Przy ustawieniu „Tylko administratorzy” inni członkowie nie mogą ich przekazywać do tej grupy.",
   "admin.tagsText": "Wszyscy: każdy członek ustawia własną etykietę, a administratorzy mogą ustawić etykietę komukolwiek. Tylko administratorzy: etykiety ustawiają wyłącznie administratorzy.",
   "tags.yours": "Twoja etykieta członka",
   "tags.addHint": "Krótki opis obok Twojej nazwy w tej grupie, np. „Skarbnik”",

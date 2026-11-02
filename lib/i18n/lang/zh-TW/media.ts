@@ -19,6 +19,7 @@ export const zhTW: Translation<typeof en> = {
   "playVideo": "播放影片",
   "videoLength": "影片 · {length}",
   "tapToLoad": "點選以載入",
+  "notContact": "不在你的聯絡人中",
   "loadPhoto": "載入照片",
   "loadPhotos_one": "載入 {count} 張照片",
   "loadPhotos_other": "載入 {count} 張照片",
@@ -328,8 +329,7 @@ export const zhTW: Translation<typeof en> = {
   "scan.filter.color": "彩色",
   "scan.filter.gray": "灰階",
   "scan.send": "傳送",
+  "scan.reading": "正在辨識文字…",
+  "scan.skipReading": "略過文字辨識",
   "viewer.playMotion": "播放動態",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

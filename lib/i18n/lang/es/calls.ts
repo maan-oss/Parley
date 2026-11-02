@@ -6,7 +6,7 @@ export const es: Translation<typeof en> = {
   "voiceCall": "Llamada de voz",
   "videoCall": "Videollamada",
   "voice": "Voz",
-  "video": "Video",
+  "video": "Video", // en
   "callType": "Tipo de llamada",
   "callName": "Llamar a {name}",
   "backToCalls": "Volver a llamadas",
@@ -155,7 +155,7 @@ export const es: Translation<typeof en> = {
   "bubble.tapToCallBack": "Toca para devolver la llamada",
   "bubble.clickToCallBack": "Haz clic para devolver la llamada",
   "bubble.sec": "{count} s",
-  "bubble.min": "{count} min",
+  "bubble.min": "{count} min", // en
   "bubble.hr": "{count} h",
   "bubble.hrMin": "{hours} h {minutes} min",
   "bubble.groupVoice": "Llamada de voz grupal",
@@ -172,7 +172,7 @@ export const es: Translation<typeof en> = {
   "ongoing.join": "Unirse",
   "ongoing.joinName": "Unirse a la llamada de {name}",
   "footer.encrypted": "Tus llamadas personales están cifradas de extremo a extremo",
-  "log.repeat": "({count})",
+  "log.repeat": "({count})", // en
   "lobby.askToJoin": "Pedir unirse",
   "lobby.needsApproval": "{name} te dejará entrar cuando pidas unirte.",
   "waitRoom.waiting": "Esperando a que {name} te deje entrar",
@@ -230,7 +230,7 @@ export const es: Translation<typeof en> = {
   "effects.bg.library": "Biblioteca",
   "effects.bg.cafe": "Cafetería",
   "effects.bg.garden": "Jardín",
-  "effects.bg.loft": "Loft",
+  "effects.bg.loft": "Loft", // en
   "guest.label": "{name} (invitado)",
   "guest.nameLabel": "Tu nombre",
   "guest.namePlaceholder": "Escribe tu nombre",
@@ -329,7 +329,7 @@ export const es: Translation<typeof en> = {
   "link.detailInCall_other": "{count} en la llamada ahora",
   "link.detailWorks": "funciona hasta las {time}",
   "link.detailWorksTomorrow": "funciona hasta mañana a las {time}",
-  "link.entryMine": "{kind} · {detail}",
+  "link.entryMine": "{kind} · {detail}", // en
   "link.entryFrom": "{detail} · de {name}",
   "link.labelMine": "Enlace de llamada, {detail}",
   "link.labelFrom": "Enlace de llamada de {name}, {detail}",
@@ -517,7 +517,7 @@ export const es: Translation<typeof en> = {
   "callback.setFor": "Recordatorio programado: {when}",
   "callback.bubble": "Recordatorio · {when}",
   "callback.tomorrowAt": "Mañana, {time}",
-  "callback.dayAt": "{day}, {time}",
+  "callback.dayAt": "{day}, {time}", // en
   "callback.badTime": "Elige una hora entre un minuto y 30 días a partir de ahora.",
   "callback.remove": "Eliminar recordatorio",
   "callback.removed": "Recordatorio eliminado",

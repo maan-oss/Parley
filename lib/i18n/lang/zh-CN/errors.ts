@@ -49,6 +49,8 @@ export const zhCN: Translation<typeof en> = {
   "meet.translateOff": "此 Parley 服务器未设置翻译功能。",
   "meet.translateLimit": "同时翻译的内容过多。请等待一分钟后再试。",
   "meet.translateTooLong": "此消息太长，无法翻译。",
+  "meet.translateUnknown": "Parley 无法识别这条消息使用的是哪种语言。",
+  "meet.translateNotHere": "此设备暂时还不能翻译这条消息所用的语言。",
   "network": "出了点问题。请检查网络连接后重试。",
   "auth.nameMissing": "请填写你的名字。",
   "auth.handleInvalid": "用户名由 3–24 个字母、数字、点或下划线组成。",
@@ -64,6 +66,18 @@ export const zhCN: Translation<typeof en> = {
   "auth.recoveryMismatch": "该恢复码与此用户名不匹配。",
   "auth.botCheck": "无法确认你是真人。请完成验证后重试。",
   "settings.languageUnavailable": "该语言暂不可用。",
+  "settings.setByParent": "这是家长或监护人在“家庭”中设置的，因此无法在此处更改。",
+  "family.meetOff": "你的账号在“家庭”中已关闭“结识用户”。",
+  "family.channelsOff": "你的账号在“家庭”中已关闭频道。",
+  "family.teenCantSupervise": "受监护的账号无法监护其他账号。",
+  "family.codeWrong": "该代码不正确或已过期。请重新获取一个。",
+  "family.ownCode": "这是你自己的代码。请在孩子的手机上输入。",
+  "family.alreadySupervised": "你的账号已加入一个家庭。",
+  "family.parentCantJoin": "你正在监护其他账号，因此你的账号不能同时受监护。",
+  "family.tooManyTries": "尝试次数过多。请等待 15 分钟后再试。",
+  "family.gone": "此家庭链接已发生变化。请重新打开“家庭”查看最新情况。",
+  "family.rulesUnavailable": "这些设置未能保存。请重试。",
+  "family.askGone": "此请求已被处理，或相关群组或请求者已不存在。",
   "chats.shortcutsFull": "快捷方式已满。请先移除一个（最多 {max} 个）。",
   "pin.digits": "请输入 4 至 6 位数字。",
   "pin.mismatch": "两次输入的 PIN 码不一致。请重新设置 PIN 码。",
@@ -168,6 +182,9 @@ export const zhCN: Translation<typeof en> = {
   "schedule.badTime": "请选择距现在至少一分钟、且在一年以内的时间。",
   "schedule.tooMany": "你的定时消息过多。请先发送或取消一些。",
   "schedule.gone": "该定时消息已被发送或取消。",
+  "schedule.statusBadTime": "请选择距现在至少 1 分钟、且在 30 天内的时间。",
+  "schedule.statusTooMany": "你的定时动态太多了。请先发布或取消一些。",
+  "schedule.statusGone": "该定时动态已发布或已取消。",
   "chats.notMember": "你不在此聊天中。",
   "chats.blocked": "你无法给此联系人发消息。",
   "chats.notInList": "该聊天不在你的列表中。",
@@ -373,64 +390,47 @@ export const zhCN: Translation<typeof en> = {
   "channels.postNotFound": "该帖子已不存在。",
   "e2e.directDevices": "此人使用了新设备，因此消息未发送。请重新发送。",
   "channels.editWindowClosed": "帖子发布后 30 天内可以编辑。",
-  "channels.cannotPost": "Only the owner and admins can post in this channel.", // en
-  "channels.ownerOnly": "Only the channel’s owner can do that.", // en
-  "channels.adminOnly": "Only the channel’s owner and admins can do that.", // en
-  "channels.notYourPost": "Admins can only change or delete their own posts.", // en
-  "channels.adminNotFollower": "Only people who follow the channel can be made admins.", // en
-  "channels.adminsFull": "A channel can have at most {max} admins.", // en
-  "channels.pollInvalid": "That poll couldn’t be read. Make it again.", // en
-  "channels.pollQuestionRequired": "Ask a question for the poll.", // en
-  "channels.pollQuestionTooLong": "A poll question can be at most {max} characters.", // en
-  "channels.pollOptionTooLong": "A poll option can be at most {max} characters.", // en
-  "channels.pollOptions": "A poll needs {min} to {max} different options.", // en
-  "channels.notPoll": "That post doesn’t have a poll.", // en
-  "channels.pollClosed": "Voting on this poll has closed.", // en
-  "channels.voteInvalid": "Pick one of the poll’s options.", // en
-  "channels.commentsOff": "Comments are turned off in this channel.", // en
-  "channels.commentRequired": "Write a comment first.", // en
-  "channels.commentTooLong": "A comment can be at most {max} characters.", // en
-  "channels.commentNotFound": "That comment isn’t here any more.", // en
-  "channels.notYourComment": "You can only delete your own comments.", // en
-  "channels.reportOwn": "You can’t report your own comment.", // en
-  "channels.scheduleBadTime": "Pick a time at least a minute from now, and within a year.", // en
-  "channels.scheduleTooMany": "This channel already has {max} scheduled posts. Post or cancel some first.", // en
-  "channels.scheduleGone": "That post has already gone out or been cancelled.", // en
-  "channels.authorCannotPost": "It wasn’t posted: whoever scheduled it is no longer an admin of this channel.", // en
-  "channels.scheduleFailed": "It couldn’t be posted. Change its time or post it now to try again.", // en
-  "settings.setByParent": "Your parent or carer set this in Family, so it can’t be changed here.", // en
-  "family.meetOff": "Meet people is turned off for your account in Family.", // en
-  "family.channelsOff": "Channels are turned off for your account in Family.", // en
-  "family.teenCantSupervise": "A supervised account can’t supervise another one.", // en
-  "family.codeWrong": "That code isn’t right, or it has run out. Ask for a new one.", // en
-  "family.ownCode": "That’s your own code. Enter it on your teen’s phone.", // en
-  "family.alreadySupervised": "Your account is already in a family.", // en
-  "family.parentCantJoin": "You supervise an account, so yours can’t be supervised as well.", // en
-  "family.tooManyTries": "Too many tries. Wait 15 minutes, then try again.", // en
-  "family.gone": "This family link has changed. Open Family again to see where it stands.", // en
-  "family.rulesUnavailable": "Those settings couldn’t be saved. Try again.", // en
-  "family.askGone": "This request was already answered, or the group or the person who asked is gone.", // en
-  "meet.translateUnknown": "Parley couldn’t tell which language this message is in.", // en
-  "meet.translateNotHere": "This device can’t translate this message’s language yet.", // en
-  "business.off": "Turn on Business tools first, in Settings.", // en
-  "business.categoryUnavailable": "Pick one of the categories in the list.", // en
-  "business.textTooLong": "That’s longer than this field allows ({max} characters).", // en
-  "business.websiteInvalid": "That web address doesn’t look right. Write it like shop.example.com.", // en
-  "business.emailInvalid": "That email address doesn’t look right.", // en
-  "business.hoursInvalid": "Those opening hours couldn’t be saved. Check each day’s times.", // en
-  "business.itemName": "Give the item a name.", // en
-  "business.itemsFull": "A catalogue can hold {max} items. Remove one to add another.", // en
-  "business.priceInvalid": "Write the price as a number, like 250 or 99.50.", // en
-  "business.currencyUnavailable": "Pick one of the currencies in the list.", // en
-  "business.photosTooMany": "An item can have up to {max} photos.", // en
-  "business.photoMissing": "A photo didn’t finish uploading. Add it again.", // en
-  "business.linkInvalid": "That link doesn’t look right. Write it like shop.example.com/item.", // en
-  "business.itemGone": "That item isn’t in the catalogue any more.", // en
-  "business.notBusiness": "This account doesn’t have a business profile.", // en
-  "business.labelsTooMany": "You can have up to {max} labels.", // en
-  "business.labelUnavailable": "That label couldn’t be saved. Check its name.", // en
-  "business.quickRepliesInvalid": "Those quick replies couldn’t be saved. Each needs a shortcut of its own and some words.", // en
-  "schedule.statusBadTime": "Pick a time at least a minute from now, and within 30 days.", // en
-  "schedule.statusTooMany": "You have too many scheduled updates. Share or cancel some first.", // en
-  "schedule.statusGone": "That scheduled update has already been shared or cancelled.", // en
+  "channels.cannotPost": "只有所有者和管理员可以在此频道发帖。",
+  "channels.ownerOnly": "只有频道所有者可以这样做。",
+  "channels.adminOnly": "只有频道所有者和管理员可以这样做。",
+  "channels.notYourPost": "管理员只能修改或删除自己的帖子。",
+  "channels.adminNotFollower": "只有关注了此频道的人才能成为管理员。",
+  "channels.adminsFull": "一个频道最多可以有 {max} 位管理员。",
+  "channels.pollInvalid": "无法读取该投票。请重新创建。",
+  "channels.pollQuestionRequired": "请为投票填写问题。",
+  "channels.pollQuestionTooLong": "投票问题最多 {max} 个字符。",
+  "channels.pollOptionTooLong": "投票选项最多 {max} 个字符。",
+  "channels.pollOptions": "投票需要 {min} 到 {max} 个不同的选项。",
+  "channels.notPoll": "该帖子没有投票。",
+  "channels.pollClosed": "此投票已截止。",
+  "channels.voteInvalid": "请选择投票中的一个选项。",
+  "channels.commentsOff": "此频道已关闭评论。",
+  "channels.commentRequired": "请先写下评论。",
+  "channels.commentTooLong": "评论最多 {max} 个字符。",
+  "channels.commentNotFound": "该评论已不存在。",
+  "channels.notYourComment": "你只能删除自己的评论。",
+  "channels.reportOwn": "你不能举报自己的评论。",
+  "channels.scheduleBadTime": "请选择距现在至少 1 分钟、且在一年内的时间。",
+  "channels.scheduleTooMany": "此频道已有 {max} 条定时帖子。请先发布或取消一些。",
+  "channels.scheduleGone": "该帖子已发布或已取消。",
+  "channels.authorCannotPost": "未能发布：设置定时发布的人已不再是此频道的管理员。",
+  "channels.scheduleFailed": "未能发布。请修改发布时间，或立即发布后再试。",
+  "business.off": "请先在“设置”中开启“商家工具”。",
+  "business.categoryUnavailable": "请从列表中选择一个类别。",
+  "business.textTooLong": "内容超出了此字段允许的长度（{max} 个字符）。",
+  "business.websiteInvalid": "该网址似乎不正确。请按 shop.example.com 的格式填写。",
+  "business.emailInvalid": "该邮箱地址似乎不正确。",
+  "business.hoursInvalid": "营业时间未能保存。请检查每天的时间。",
+  "business.itemName": "请为商品填写名称。",
+  "business.itemsFull": "商品目录最多可放 {max} 件商品。请先删除一件，再添加新的。",
+  "business.priceInvalid": "请将价格写成数字，例如 250 或 99.50。",
+  "business.currencyUnavailable": "请从列表中选择一种货币。",
+  "business.photosTooMany": "每件商品最多可添加 {max} 张照片。",
+  "business.photoMissing": "有一张照片未上传完成。请重新添加。",
+  "business.linkInvalid": "该链接似乎不正确。请按 shop.example.com/item 的格式填写。",
+  "business.itemGone": "该商品已不在商品目录中。",
+  "business.notBusiness": "此账号没有商家资料。",
+  "business.labelsTooMany": "你最多可以创建 {max} 个标签。",
+  "business.labelUnavailable": "该标签未能保存。请检查名称。",
+  "business.quickRepliesInvalid": "快捷回复未能保存。每条都需要一个不重复的快捷词和一些内容。",
 };

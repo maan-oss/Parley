@@ -172,7 +172,7 @@ export const hi: Translation<typeof en> = {
   "ongoing.join": "शामिल हों",
   "ongoing.joinName": "{name} की कॉल में शामिल हों",
   "footer.encrypted": "आपकी निजी कॉल एंड-टू-एंड एन्क्रिप्टेड हैं",
-  "log.repeat": "({count})",
+  "log.repeat": "({count})", // en
   "lobby.askToJoin": "शामिल होने का अनुरोध करें",
   "lobby.needsApproval": "शामिल होने का अनुरोध करने पर {name} आपको अंदर आने देंगे।",
   "waitRoom.waiting": "{name} के अंदर आने देने का इंतज़ार",
@@ -329,7 +329,7 @@ export const hi: Translation<typeof en> = {
   "link.detailInCall_other": "अभी कॉल में {count} लोग",
   "link.detailWorks": "{time} तक चलेगा",
   "link.detailWorksTomorrow": "कल {time} तक चलेगा",
-  "link.entryMine": "{kind} · {detail}",
+  "link.entryMine": "{kind} · {detail}", // en
   "link.entryFrom": "{detail} · {name} से",
   "link.labelMine": "कॉल लिंक, {detail}",
   "link.labelFrom": "{name} का कॉल लिंक, {detail}",
@@ -517,7 +517,7 @@ export const hi: Translation<typeof en> = {
   "callback.setFor": "{when} के लिए रिमाइंडर सेट हो गया",
   "callback.bubble": "रिमाइंडर · {when}",
   "callback.tomorrowAt": "कल, {time}",
-  "callback.dayAt": "{day}, {time}",
+  "callback.dayAt": "{day}, {time}", // en
   "callback.badTime": "अभी से एक मिनट से 30 दिन के बीच का समय चुनें।",
   "callback.remove": "रिमाइंडर हटाएँ",
   "callback.removed": "रिमाइंडर हटा दिया गया",

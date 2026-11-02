@@ -276,75 +276,85 @@ export const be: Translation<typeof en> = {
   "music.part": "Фрагмент песні, які будзе гучаць",
   "music.dragNote": "Правядзіце па песні, каб выбраць 15 секунд, якія будуць гучаць.",
   "music.another": "Выбраць іншую",
-  "close.title": "Close friends", // en
-  "close.empty": "Choose who gets your close friends updates", // en
-  "close.edit": "Edit your close friends", // en
-  "close.editShort": "Edit", // en
-  "close.note": "When you share an update you can send it to your close friends only. They see a green ring on it, and nobody else gets it, whatever your status privacy says.", // en
-  "close.saved": "Close friends: {who}", // en
-  "close.cleared": "Your close friends list is empty", // en
-  "close.none": "No close friends yet", // en
-  "close.count_one": "{count} close friend", // en
-  "close.count_other": "{count} close friends", // en
-  "tile.closeLabel": "{label}, for close friends", // en
-  "share.whoTitle": "Who gets this update", // en
-  "share.rule": "My status privacy", // en
-  "share.note": "A close friends update goes only to the people on your list, even if your status privacy changes later, and shows a green ring.", // en
-  "schedule.button": "Schedule", // en
-  "schedule.set": "Shares {when}. Change the time", // en
+  "close.title": "Блізкія сябры",
+  "close.empty": "Выберыце, хто атрымлівае абнаўленні для блізкіх сяброў",
+  "close.edit": "Змяніць спіс блізкіх сяброў",
+  "close.editShort": "Змяніць",
+  "close.note": "Калі вы дзеліцеся абнаўленнем, яго можна адправіць толькі блізкім сябрам. Яны ўбачаць на ім зялёнае кольца, а больш ніхто яго не атрымае, што б ні казалі налады прыватнасці вашага статусу.",
+  "close.saved": "Блізкія сябры: {who}",
+  "close.cleared": "Ваш спіс блізкіх сяброў пусты",
+  "close.none": "Блізкіх сяброў пакуль няма",
+  "close.count_one": "{count} блізкі сябар",
+  "close.count_other": "{count} блізкага сябра",
+  "close.count_few": "{count} блізкія сябры",
+  "close.count_many": "{count} блізкіх сяброў",
+  "tile.closeLabel": "{label}, для блізкіх сяброў",
+  "share.whoTitle": "Хто атрымае гэта абнаўленне",
+  "share.rule": "Прыватнасць майго статусу",
+  "share.note": "Абнаўленне для блізкіх сяброў атрымліваюць толькі людзі з вашага спісу, нават калі пазней вы зменіце прыватнасць статусу, і яно паказваецца з зялёным кольцам.",
+  "schedule.button": "Запланаваць",
+  "schedule.set": "Будзе апублікавана: {when}. Змяніць час",
   "schedule.shortWhen": "{day} {time}", // en
-  "schedule.clear": "Share now instead", // en
-  "schedule.title": "Schedule update", // en
-  "schedule.note": "The update is sealed on this device now, so Parley holds it without being able to read it. It’s shared at this time and lasts 24 hours from then. You can change or cancel it from My status.", // en
-  "schedule.confirm": "Schedule for {when}", // en
-  "schedule.shareLater": "Schedule update", // en
-  "schedule.booked": "Update scheduled for {when}", // en
-  "scheduled.title": "Scheduled", // en
-  "scheduled.hidden": "Scheduled on another device", // en
-  "scheduled.label": "Scheduled update: {what}, shares {when}", // en
-  "scheduled.closeLine": "Close friends · {what}", // en
-  "scheduled.edit": "Change the scheduled update", // en
-  "scheduled.cancel": "Cancel the scheduled update", // en
-  "scheduled.editTitle": "Scheduled update", // en
-  "scheduled.editNote": "It’s shared at the new time and lasts 24 hours from then.", // en
-  "scheduled.save": "Save for {when}", // en
-  "scheduled.shareNow": "Share now", // en
-  "scheduled.cancelShort": "Cancel it", // en
-  "scheduled.moved": "Update now shares {when}", // en
-  "scheduled.sharedNow": "Update shared", // en
-  "scheduled.cancelTitle": "Cancel this scheduled update?", // en
-  "scheduled.cancelBody": "It won’t be shared. Its photo or video is deleted from Parley’s server, and nobody it mentions gets a note.", // en
-  "scheduled.keep": "Keep it", // en
-  "scheduled.cancelConfirm": "Cancel update", // en
-  "scheduled.cancelled": "Scheduled update cancelled", // en
-  "scheduled.mentionNote": "Mention in your scheduled update", // en
-  "archive.title": "Archive", // en
-  "archive.open_one": "Archive, {count} update kept on this device", // en
-  "archive.open_other": "Archive, {count} updates kept on this device", // en
-  "archive.rowSub_one": "{count} update kept on this device", // en
-  "archive.rowSub_other": "{count} updates kept on this device", // en
-  "archive.onlyHere": "On this device only", // en
-  "archive.settings": "Archive settings", // en
-  "archive.offTitle": "The archive is off on this device", // en
-  "archive.offText": "New updates aren’t kept here. Turn on “Keep my updates in the archive on this device” to keep them.", // en
-  "archive.emptyTitle": "Nothing in your archive yet", // en
-  "archive.emptyText": "Your updates are kept here after they leave your status, on this device only.", // en
-  "archive.count_one": "{count} update", // en
-  "archive.count_other": "{count} updates", // en
+  "schedule.clear": "Замест гэтага падзяліцца зараз",
+  "schedule.title": "Запланаваць абнаўленне",
+  "schedule.note": "Абнаўленне запячатваецца на гэтай прыладзе ўжо цяпер, таму Parley захоўвае яго, не маючы магчымасці прачытаць. Яно публікуецца ў абраны час і дзейнічае 24 гадзіны з гэтага моманту. Змяніць або скасаваць яго можна ў раздзеле «Мой статус».",
+  "schedule.confirm": "Запланаваць на {when}",
+  "schedule.shareLater": "Запланаваць абнаўленне",
+  "schedule.booked": "Абнаўленне запланавана на {when}",
+  "scheduled.title": "Запланавана",
+  "scheduled.hidden": "Запланавана на іншай прыладзе",
+  "scheduled.label": "Запланаванае абнаўленне: {what}, будзе апублікавана: {when}",
+  "scheduled.closeLine": "Блізкія сябры · {what}",
+  "scheduled.edit": "Змяніць запланаванае абнаўленне",
+  "scheduled.cancel": "Скасаваць запланаванае абнаўленне",
+  "scheduled.editTitle": "Запланаванае абнаўленне",
+  "scheduled.editNote": "Яно апублікуецца ў новы час і будзе дзейнічаць 24 гадзіны з гэтага моманту.",
+  "scheduled.save": "Захаваць на {when}",
+  "scheduled.shareNow": "Падзяліцца зараз",
+  "scheduled.cancelShort": "Скасаваць",
+  "scheduled.moved": "Абнаўленне цяпер будзе апублікавана: {when}",
+  "scheduled.sharedNow": "Абнаўленне апублікавана",
+  "scheduled.cancelTitle": "Скасаваць гэта запланаванае абнаўленне?",
+  "scheduled.cancelBody": "Яго не будзе апублікавана. Фота або відэа з яго выдаляецца з сервера Parley, а згаданыя ў ім людзі не атрымаюць апавяшчэння.",
+  "scheduled.keep": "Пакінуць",
+  "scheduled.cancelConfirm": "Скасаваць абнаўленне",
+  "scheduled.cancelled": "Запланаванае абнаўленне скасавана",
+  "scheduled.mentionNote": "Згадка ў вашым запланаваным абнаўленні",
+  "archive.title": "Архіў",
+  "archive.open_one": "Архіў: {count} абнаўленне захоўваецца на гэтай прыладзе",
+  "archive.open_other": "Архіў: {count} абнаўлення захоўваецца на гэтай прыладзе",
+  "archive.open_few": "Архіў: {count} абнаўленні захоўваюцца на гэтай прыладзе",
+  "archive.open_many": "Архіў: {count} абнаўленняў захоўваецца на гэтай прыладзе",
+  "archive.rowSub_one": "{count} абнаўленне захоўваецца на гэтай прыладзе",
+  "archive.rowSub_other": "{count} абнаўлення захоўваецца на гэтай прыладзе",
+  "archive.rowSub_few": "{count} абнаўленні захоўваюцца на гэтай прыладзе",
+  "archive.rowSub_many": "{count} абнаўленняў захоўваецца на гэтай прыладзе",
+  "archive.onlyHere": "Толькі на гэтай прыладзе",
+  "archive.settings": "Налады архіва",
+  "archive.offTitle": "Архіў на гэтай прыладзе выключаны",
+  "archive.offText": "Новыя абнаўленні тут не захоўваюцца. Каб яны захоўваліся, уключыце «Захоўваць мае абнаўленні ў архіве на гэтай прыладзе».",
+  "archive.emptyTitle": "У вашым архіве пакуль нічога няма",
+  "archive.emptyText": "Вашы абнаўленні захоўваюцца тут пасля таго, як знікаюць са статусу, толькі на гэтай прыладзе.",
+  "archive.count_one": "{count} абнаўленне",
+  "archive.count_other": "{count} абнаўлення",
+  "archive.count_few": "{count} абнаўленні",
+  "archive.count_many": "{count} абнаўленняў",
   "archive.tile": "{what}, {date}", // en
-  "archive.liveLabel": "{label}, still on your status", // en
-  "archive.viewer": "Archived update", // en
-  "archive.shareAgain": "Share again", // en
-  "archive.delete": "Delete from archive", // en
-  "archive.deleteTitle": "Delete from the archive?", // en
-  "archive.deleteBody": "It’s deleted from this device. If it’s still on your status, it stays there until it expires.", // en
-  "archive.gone": "That update isn’t in the archive on this device any more.", // en
-  "archive.setting": "Keep my updates in the archive on this device", // en
-  "archive.settingNote": "Your updates are kept on this device only, never on Parley’s server, so you can see them and share them again after they expire. Up to your latest {max}. Signing out of this browser clears them.", // en
-  "archive.clear": "Clear the archive on this device", // en
-  "archive.clearTitle": "Clear the archive?", // en
-  "archive.clearBody_one": "{count} update kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearBody_other": "{count} updates kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearConfirm": "Clear", // en
-  "archive.cleared": "Archive cleared", // en
+  "archive.liveLabel": "{label}, усё яшчэ ў вашым статусе",
+  "archive.viewer": "Абнаўленне з архіва",
+  "archive.shareAgain": "Падзяліцца зноў",
+  "archive.delete": "Выдаліць з архіва",
+  "archive.deleteTitle": "Выдаліць з архіва?",
+  "archive.deleteBody": "Яно будзе выдалена з гэтай прылады. Калі яно яшчэ ёсць у вашым статусе, там яно застанецца, пакуль не скончыцца тэрмін.",
+  "archive.gone": "Гэтага абнаўлення больш няма ў архіве на гэтай прыладзе.",
+  "archive.setting": "Захоўваць мае абнаўленні ў архіве на гэтай прыладзе",
+  "archive.settingNote": "Вашы абнаўленні захоўваюцца толькі на гэтай прыладзе і ніколі не трапляюць на сервер Parley, таму вы можаце праглядаць іх і публікаваць зноў пасля заканчэння тэрміну. Захоўваецца не больш за {max} апошніх. Выхад з уліковага запісу ў гэтым браўзеры ачышчае архіў.",
+  "archive.clear": "Ачысціць архіў на гэтай прыладзе",
+  "archive.clearTitle": "Ачысціць архіў?",
+  "archive.clearBody_one": "Будзе выдалена {count} абнаўленне, якое захоўваецца на гэтай прыладзе. Ваш статус не зменіцца.",
+  "archive.clearBody_other": "Будзе выдалена {count} абнаўлення, якія захоўваюцца на гэтай прыладзе. Ваш статус не зменіцца.",
+  "archive.clearBody_few": "Будзе выдалена {count} абнаўленні, якія захоўваюцца на гэтай прыладзе. Ваш статус не зменіцца.",
+  "archive.clearBody_many": "Будзе выдалена {count} абнаўленняў, якія захоўваюцца на гэтай прыладзе. Ваш статус не зменіцца.",
+  "archive.clearConfirm": "Ачысціць",
+  "archive.cleared": "Архіў ачышчаны",
 };

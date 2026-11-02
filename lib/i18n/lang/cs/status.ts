@@ -263,75 +263,85 @@ export const cs: Translation<typeof en> = {
   "music.part": "Část skladby, která se přehraje",
   "music.dragNote": "Tažením po skladbě vyberte 15 sekund, které se přehrají.",
   "music.another": "Vybrat jinou",
-  "close.title": "Close friends", // en
-  "close.empty": "Choose who gets your close friends updates", // en
-  "close.edit": "Edit your close friends", // en
-  "close.editShort": "Edit", // en
-  "close.note": "When you share an update you can send it to your close friends only. They see a green ring on it, and nobody else gets it, whatever your status privacy says.", // en
-  "close.saved": "Close friends: {who}", // en
-  "close.cleared": "Your close friends list is empty", // en
-  "close.none": "No close friends yet", // en
-  "close.count_one": "{count} close friend", // en
-  "close.count_other": "{count} close friends", // en
-  "tile.closeLabel": "{label}, for close friends", // en
-  "share.whoTitle": "Who gets this update", // en
-  "share.rule": "My status privacy", // en
-  "share.note": "A close friends update goes only to the people on your list, even if your status privacy changes later, and shows a green ring.", // en
-  "schedule.button": "Schedule", // en
-  "schedule.set": "Shares {when}. Change the time", // en
+  "close.title": "Blízcí přátelé",
+  "close.empty": "Vyberte, kdo dostává aktualizace pro blízké přátele",
+  "close.edit": "Upravit blízké přátele",
+  "close.editShort": "Upravit",
+  "close.note": "Při sdílení aktualizace ji můžete poslat jen blízkým přátelům. Uvidí na ní zelený kroužek a nikdo jiný ji nedostane, ať je vaše soukromí stavů nastaveno jakkoli.",
+  "close.saved": "Blízcí přátelé: {who}",
+  "close.cleared": "Váš seznam blízkých přátel je prázdný",
+  "close.none": "Zatím žádní blízcí přátelé",
+  "close.count_one": "{count} blízký přítel",
+  "close.count_other": "{count} blízkých přátel",
+  "close.count_few": "{count} blízcí přátelé",
+  "close.count_many": "{count} blízkého přítele",
+  "tile.closeLabel": "{label}, pro blízké přátele",
+  "share.whoTitle": "Kdo tuto aktualizaci dostane",
+  "share.rule": "Moje soukromí stavů",
+  "share.note": "Aktualizace pro blízké přátele jde jen lidem z vašeho seznamu, i kdyby se vaše soukromí stavů později změnilo, a má zelený kroužek.",
+  "schedule.button": "Naplánovat",
+  "schedule.set": "Sdílí se: {when}. Změnit čas",
   "schedule.shortWhen": "{day} {time}", // en
-  "schedule.clear": "Share now instead", // en
-  "schedule.title": "Schedule update", // en
-  "schedule.note": "The update is sealed on this device now, so Parley holds it without being able to read it. It’s shared at this time and lasts 24 hours from then. You can change or cancel it from My status.", // en
-  "schedule.confirm": "Schedule for {when}", // en
-  "schedule.shareLater": "Schedule update", // en
-  "schedule.booked": "Update scheduled for {when}", // en
-  "scheduled.title": "Scheduled", // en
-  "scheduled.hidden": "Scheduled on another device", // en
-  "scheduled.label": "Scheduled update: {what}, shares {when}", // en
-  "scheduled.closeLine": "Close friends · {what}", // en
-  "scheduled.edit": "Change the scheduled update", // en
-  "scheduled.cancel": "Cancel the scheduled update", // en
-  "scheduled.editTitle": "Scheduled update", // en
-  "scheduled.editNote": "It’s shared at the new time and lasts 24 hours from then.", // en
-  "scheduled.save": "Save for {when}", // en
-  "scheduled.shareNow": "Share now", // en
-  "scheduled.cancelShort": "Cancel it", // en
-  "scheduled.moved": "Update now shares {when}", // en
-  "scheduled.sharedNow": "Update shared", // en
-  "scheduled.cancelTitle": "Cancel this scheduled update?", // en
-  "scheduled.cancelBody": "It won’t be shared. Its photo or video is deleted from Parley’s server, and nobody it mentions gets a note.", // en
-  "scheduled.keep": "Keep it", // en
-  "scheduled.cancelConfirm": "Cancel update", // en
-  "scheduled.cancelled": "Scheduled update cancelled", // en
-  "scheduled.mentionNote": "Mention in your scheduled update", // en
-  "archive.title": "Archive", // en
-  "archive.open_one": "Archive, {count} update kept on this device", // en
-  "archive.open_other": "Archive, {count} updates kept on this device", // en
-  "archive.rowSub_one": "{count} update kept on this device", // en
-  "archive.rowSub_other": "{count} updates kept on this device", // en
-  "archive.onlyHere": "On this device only", // en
-  "archive.settings": "Archive settings", // en
-  "archive.offTitle": "The archive is off on this device", // en
-  "archive.offText": "New updates aren’t kept here. Turn on “Keep my updates in the archive on this device” to keep them.", // en
-  "archive.emptyTitle": "Nothing in your archive yet", // en
-  "archive.emptyText": "Your updates are kept here after they leave your status, on this device only.", // en
-  "archive.count_one": "{count} update", // en
-  "archive.count_other": "{count} updates", // en
+  "schedule.clear": "Sdílet hned",
+  "schedule.title": "Naplánovat aktualizaci",
+  "schedule.note": "Aktualizace se nyní zašifruje v tomto zařízení, takže ji Parley uchovává bez možnosti ji přečíst. Sdílí se v tento čas a trvá od té chvíle 24 hodin. Změnit nebo zrušit ji můžete v části Můj stav.",
+  "schedule.confirm": "Naplánovat na: {when}",
+  "schedule.shareLater": "Naplánovat aktualizaci",
+  "schedule.booked": "Aktualizace naplánována na: {when}",
+  "scheduled.title": "Naplánované",
+  "scheduled.hidden": "Naplánováno na jiném zařízení",
+  "scheduled.label": "Naplánovaná aktualizace: {what}, sdílí se {when}",
+  "scheduled.closeLine": "Blízcí přátelé · {what}",
+  "scheduled.edit": "Změnit naplánovanou aktualizaci",
+  "scheduled.cancel": "Zrušit naplánovanou aktualizaci",
+  "scheduled.editTitle": "Naplánovaná aktualizace",
+  "scheduled.editNote": "Sdílí se v nový čas a trvá od té chvíle 24 hodin.",
+  "scheduled.save": "Uložit na: {when}",
+  "scheduled.shareNow": "Sdílet hned",
+  "scheduled.cancelShort": "Zrušit",
+  "scheduled.moved": "Aktualizace se bude sdílet: {when}",
+  "scheduled.sharedNow": "Aktualizace sdílena",
+  "scheduled.cancelTitle": "Zrušit tuto naplánovanou aktualizaci?",
+  "scheduled.cancelBody": "Nebude sdílena. Její fotografie nebo video se smaže ze serveru Parley a nikdo, kdo je v ní zmíněn, nic nedostane.",
+  "scheduled.keep": "Ponechat",
+  "scheduled.cancelConfirm": "Zrušit aktualizaci",
+  "scheduled.cancelled": "Naplánovaná aktualizace zrušena",
+  "scheduled.mentionNote": "Zmínka v naplánované aktualizaci",
+  "archive.title": "Archiv",
+  "archive.open_one": "Archiv, aktualizace uložené v tomto zařízení: {count}",
+  "archive.open_other": "Archiv, aktualizace uložené v tomto zařízení: {count}",
+  "archive.open_few": "Archiv, aktualizace uložené v tomto zařízení: {count}",
+  "archive.open_many": "Archiv, aktualizace uložené v tomto zařízení: {count}",
+  "archive.rowSub_one": "Aktualizace uložené v tomto zařízení: {count}",
+  "archive.rowSub_other": "Aktualizace uložené v tomto zařízení: {count}",
+  "archive.rowSub_few": "Aktualizace uložené v tomto zařízení: {count}",
+  "archive.rowSub_many": "Aktualizace uložené v tomto zařízení: {count}",
+  "archive.onlyHere": "Jen v tomto zařízení",
+  "archive.settings": "Nastavení archivu",
+  "archive.offTitle": "Archiv je v tomto zařízení vypnutý",
+  "archive.offText": "Nové aktualizace se tady neukládají. Zapněte „Ukládat mé aktualizace do archivu v tomto zařízení“, aby se ukládaly.",
+  "archive.emptyTitle": "Váš archiv je zatím prázdný",
+  "archive.emptyText": "Vaše aktualizace se tady ukládají poté, co zmizí z vašeho stavu, jen v tomto zařízení.",
+  "archive.count_one": "{count} aktualizace",
+  "archive.count_other": "{count} aktualizací",
+  "archive.count_few": "{count} aktualizace",
+  "archive.count_many": "{count} aktualizace",
   "archive.tile": "{what}, {date}", // en
-  "archive.liveLabel": "{label}, still on your status", // en
-  "archive.viewer": "Archived update", // en
-  "archive.shareAgain": "Share again", // en
-  "archive.delete": "Delete from archive", // en
-  "archive.deleteTitle": "Delete from the archive?", // en
-  "archive.deleteBody": "It’s deleted from this device. If it’s still on your status, it stays there until it expires.", // en
-  "archive.gone": "That update isn’t in the archive on this device any more.", // en
-  "archive.setting": "Keep my updates in the archive on this device", // en
-  "archive.settingNote": "Your updates are kept on this device only, never on Parley’s server, so you can see them and share them again after they expire. Up to your latest {max}. Signing out of this browser clears them.", // en
-  "archive.clear": "Clear the archive on this device", // en
-  "archive.clearTitle": "Clear the archive?", // en
-  "archive.clearBody_one": "{count} update kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearBody_other": "{count} updates kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearConfirm": "Clear", // en
-  "archive.cleared": "Archive cleared", // en
+  "archive.liveLabel": "{label}, stále ve vašem stavu",
+  "archive.viewer": "Archivovaná aktualizace",
+  "archive.shareAgain": "Sdílet znovu",
+  "archive.delete": "Smazat z archivu",
+  "archive.deleteTitle": "Smazat z archivu?",
+  "archive.deleteBody": "Smaže se z tohoto zařízení. Pokud je stále ve vašem stavu, zůstane tam, dokud nevyprší.",
+  "archive.gone": "Tato aktualizace už v archivu v tomto zařízení není.",
+  "archive.setting": "Ukládat mé aktualizace do archivu v tomto zařízení",
+  "archive.settingNote": "Vaše aktualizace se ukládají jen v tomto zařízení, nikdy na serveru Parley, takže je po vypršení můžete vidět a sdílet znovu. Až posledních {max}. Odhlášení z tohoto prohlížeče je vymaže.",
+  "archive.clear": "Vymazat archiv v tomto zařízení",
+  "archive.clearTitle": "Vymazat archiv?",
+  "archive.clearBody_one": "Aktualizace uložené v tomto zařízení budou smazány: {count}. Váš stav se nezmění.",
+  "archive.clearBody_other": "Aktualizace uložené v tomto zařízení budou smazány: {count}. Váš stav se nezmění.",
+  "archive.clearBody_few": "Aktualizace uložené v tomto zařízení budou smazány: {count}. Váš stav se nezmění.",
+  "archive.clearBody_many": "Aktualizace uložené v tomto zařízení budou smazány: {count}. Váš stav se nezmění.",
+  "archive.clearConfirm": "Vymazat",
+  "archive.cleared": "Archiv vymazán",
 };

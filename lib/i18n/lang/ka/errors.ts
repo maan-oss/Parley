@@ -53,6 +53,8 @@ export const ka: Translation<typeof en> = {
   "meet.translateOff": "თარგმანი ამ Parley-ის სერვერზე არ არის ჩართული.",
   "meet.translateLimit": "ერთდროულად ძალიან ბევრი თარგმანია. დაელოდეთ ერთ წუთს და სცადეთ ხელახლა.",
   "meet.translateTooLong": "ეს შეტყობინება თარგმნისთვის ძალიან გრძელია.",
+  "meet.translateUnknown": "Parley-მ ვერ გაარკვია, რა ენაზეა ეს შეტყობინება.",
+  "meet.translateNotHere": "ამ მოწყობილობას ამ შეტყობინების ენის თარგმნა ჯერ არ შეუძლია.",
   "network": "რაღაც შეცდომა მოხდა. შეამოწმეთ კავშირი და სცადეთ ხელახლა.",
   "auth.nameMissing": "შეიყვანეთ თქვენი სახელი.",
   "auth.handleInvalid": "მომხმარებლის სახელში გამოიყენეთ 3–24 ასო, ციფრი, წერტილი ან ქვედა ტირე.",
@@ -68,6 +70,18 @@ export const ka: Translation<typeof en> = {
   "auth.recoveryMismatch": "ეს აღდგენის კოდი ამ მომხმარებლის სახელს არ ემთხვევა.",
   "auth.botCheck": "ვერ დავადასტურეთ, რომ თქვენ ადამიანი ხართ. შეასრულეთ შემოწმება და სცადეთ ხელახლა.",
   "settings.languageUnavailable": "ეს ენა ხელმისაწვდომი არ არის.",
+  "settings.setByParent": "ეს თქვენმა მშობელმა ან მეურვემ დააყენა განყოფილებაში „ოჯახი“, ამიტომ აქ ვერ შეიცვლება.",
+  "family.meetOff": "„ადამიანების გაცნობა“ თქვენი ანგარიშისთვის ოჯახის განყოფილებაში გამორთულია.",
+  "family.channelsOff": "არხები თქვენი ანგარიშისთვის ოჯახის განყოფილებაში გამორთულია.",
+  "family.teenCantSupervise": "ზედამხედველობის ქვეშ მყოფ ანგარიშს სხვა ანგარიშზე ზედამხედველობა არ შეუძლია.",
+  "family.codeWrong": "ეს კოდი არასწორია ან ვადა გაუვიდა. მოითხოვეთ ახალი.",
+  "family.ownCode": "ეს თქვენივე კოდია. შეიყვანეთ ის მოზარდის ტელეფონზე.",
+  "family.alreadySupervised": "თქვენი ანგარიში უკვე ოჯახშია.",
+  "family.parentCantJoin": "თქვენ ზედამხედველობთ ანგარიშს, ამიტომ თქვენს ანგარიშზე ზედამხედველობა ვერ იქნება.",
+  "family.tooManyTries": "ძალიან ბევრი მცდელობა. დაიცადეთ 15 წუთი და სცადეთ ხელახლა.",
+  "family.gone": "ეს ოჯახის ბმული შეიცვალა. გახსენით „ოჯახი“ ხელახლა, რომ მდგომარეობა ნახოთ.",
+  "family.rulesUnavailable": "ეს პარამეტრები ვერ შეინახა. სცადეთ ხელახლა.",
+  "family.askGone": "ამ მოთხოვნას უკვე უპასუხეს, ან ჯგუფი ან მომთხოვნი ადამიანი აღარ არის.",
   "chats.shortcutsFull": "მალსახმობები სავსეა. ჯერ წაშალეთ ერთი (მაქსიმუმ {max}).",
   "pin.digits": "გამოიყენეთ 4-დან 6-მდე ციფრი.",
   "pin.mismatch": "ეს PIN-კოდები ერთმანეთს არ ემთხვევა. ხელახლა აირჩიეთ თქვენი PIN-კოდი.",
@@ -172,6 +186,9 @@ export const ka: Translation<typeof en> = {
   "schedule.badTime": "აირჩიეთ დრო, რომელიც მინიმუმ ერთი წუთის შემდეგაა და ერთ წელში არ აღემატება.",
   "schedule.tooMany": "დაგეგმილი შეტყობინებები ზედმეტად ბევრია. ჯერ გაგზავნეთ ან გააუქმეთ ზოგი.",
   "schedule.gone": "ეს დაგეგმილი შეტყობინება უკვე გაიგზავნა ან გაუქმდა.",
+  "schedule.statusBadTime": "აირჩიეთ დრო, რომელიც ახლიდან მინიმუმ ერთი წუთის შემდეგაა და 30 დღეში.",
+  "schedule.statusTooMany": "გაქვთ ძალიან ბევრი დაგეგმილი განახლება. ჯერ რამდენიმე გააზიარეთ ან გააუქმეთ.",
+  "schedule.statusGone": "ეს დაგეგმილი განახლება უკვე გაზიარებულია ან გაუქმებულია.",
   "chats.notMember": "თქვენ ამ ჩატის წევრი არ ხართ.",
   "chats.blocked": "ამ კონტაქტს შეტყობინებას ვერ გაუგზავნით.",
   "chats.notInList": "ეს ჩატი თქვენს სიაში არ არის.",
@@ -377,64 +394,47 @@ export const ka: Translation<typeof en> = {
   "channels.postNotFound": "ეს პოსტი აღარ არსებობს.",
   "e2e.directDevices": "ამ ადამიანს ახალი მოწყობილობა აქვს, ამიტომ შეტყობინება არ გაიგზავნა. სცადეთ ხელახლა გაგზავნა.",
   "channels.editWindowClosed": "პოსტის რედაქტირება გამოქვეყნებიდან 30 დღის განმავლობაში შეიძლება.",
-  "channels.cannotPost": "Only the owner and admins can post in this channel.", // en
-  "channels.ownerOnly": "Only the channel’s owner can do that.", // en
-  "channels.adminOnly": "Only the channel’s owner and admins can do that.", // en
-  "channels.notYourPost": "Admins can only change or delete their own posts.", // en
-  "channels.adminNotFollower": "Only people who follow the channel can be made admins.", // en
-  "channels.adminsFull": "A channel can have at most {max} admins.", // en
-  "channels.pollInvalid": "That poll couldn’t be read. Make it again.", // en
-  "channels.pollQuestionRequired": "Ask a question for the poll.", // en
-  "channels.pollQuestionTooLong": "A poll question can be at most {max} characters.", // en
-  "channels.pollOptionTooLong": "A poll option can be at most {max} characters.", // en
-  "channels.pollOptions": "A poll needs {min} to {max} different options.", // en
-  "channels.notPoll": "That post doesn’t have a poll.", // en
-  "channels.pollClosed": "Voting on this poll has closed.", // en
-  "channels.voteInvalid": "Pick one of the poll’s options.", // en
-  "channels.commentsOff": "Comments are turned off in this channel.", // en
-  "channels.commentRequired": "Write a comment first.", // en
-  "channels.commentTooLong": "A comment can be at most {max} characters.", // en
-  "channels.commentNotFound": "That comment isn’t here any more.", // en
-  "channels.notYourComment": "You can only delete your own comments.", // en
-  "channels.reportOwn": "You can’t report your own comment.", // en
-  "channels.scheduleBadTime": "Pick a time at least a minute from now, and within a year.", // en
-  "channels.scheduleTooMany": "This channel already has {max} scheduled posts. Post or cancel some first.", // en
-  "channels.scheduleGone": "That post has already gone out or been cancelled.", // en
-  "channels.authorCannotPost": "It wasn’t posted: whoever scheduled it is no longer an admin of this channel.", // en
-  "channels.scheduleFailed": "It couldn’t be posted. Change its time or post it now to try again.", // en
-  "settings.setByParent": "Your parent or carer set this in Family, so it can’t be changed here.", // en
-  "family.meetOff": "Meet people is turned off for your account in Family.", // en
-  "family.channelsOff": "Channels are turned off for your account in Family.", // en
-  "family.teenCantSupervise": "A supervised account can’t supervise another one.", // en
-  "family.codeWrong": "That code isn’t right, or it has run out. Ask for a new one.", // en
-  "family.ownCode": "That’s your own code. Enter it on your teen’s phone.", // en
-  "family.alreadySupervised": "Your account is already in a family.", // en
-  "family.parentCantJoin": "You supervise an account, so yours can’t be supervised as well.", // en
-  "family.tooManyTries": "Too many tries. Wait 15 minutes, then try again.", // en
-  "family.gone": "This family link has changed. Open Family again to see where it stands.", // en
-  "family.rulesUnavailable": "Those settings couldn’t be saved. Try again.", // en
-  "family.askGone": "This request was already answered, or the group or the person who asked is gone.", // en
-  "meet.translateUnknown": "Parley couldn’t tell which language this message is in.", // en
-  "meet.translateNotHere": "This device can’t translate this message’s language yet.", // en
-  "business.off": "Turn on Business tools first, in Settings.", // en
-  "business.categoryUnavailable": "Pick one of the categories in the list.", // en
-  "business.textTooLong": "That’s longer than this field allows ({max} characters).", // en
-  "business.websiteInvalid": "That web address doesn’t look right. Write it like shop.example.com.", // en
-  "business.emailInvalid": "That email address doesn’t look right.", // en
-  "business.hoursInvalid": "Those opening hours couldn’t be saved. Check each day’s times.", // en
-  "business.itemName": "Give the item a name.", // en
-  "business.itemsFull": "A catalogue can hold {max} items. Remove one to add another.", // en
-  "business.priceInvalid": "Write the price as a number, like 250 or 99.50.", // en
-  "business.currencyUnavailable": "Pick one of the currencies in the list.", // en
-  "business.photosTooMany": "An item can have up to {max} photos.", // en
-  "business.photoMissing": "A photo didn’t finish uploading. Add it again.", // en
-  "business.linkInvalid": "That link doesn’t look right. Write it like shop.example.com/item.", // en
-  "business.itemGone": "That item isn’t in the catalogue any more.", // en
-  "business.notBusiness": "This account doesn’t have a business profile.", // en
-  "business.labelsTooMany": "You can have up to {max} labels.", // en
-  "business.labelUnavailable": "That label couldn’t be saved. Check its name.", // en
-  "business.quickRepliesInvalid": "Those quick replies couldn’t be saved. Each needs a shortcut of its own and some words.", // en
-  "schedule.statusBadTime": "Pick a time at least a minute from now, and within 30 days.", // en
-  "schedule.statusTooMany": "You have too many scheduled updates. Share or cancel some first.", // en
-  "schedule.statusGone": "That scheduled update has already been shared or cancelled.", // en
+  "channels.cannotPost": "ამ არხში მხოლოდ მფლობელს და ადმინისტრატორებს შეუძლიათ პოსტის გამოქვეყნება.",
+  "channels.ownerOnly": "ამის გაკეთება მხოლოდ არხის მფლობელს შეუძლია.",
+  "channels.adminOnly": "ამის გაკეთება მხოლოდ არხის მფლობელს და ადმინისტრატორებს შეუძლიათ.",
+  "channels.notYourPost": "ადმინისტრატორებს მხოლოდ საკუთარი პოსტების შეცვლა ან წაშლა შეუძლიათ.",
+  "channels.adminNotFollower": "ადმინისტრატორად მხოლოდ არხის გამომწერების გახდომა შეიძლება.",
+  "channels.adminsFull": "არხს შეიძლება ჰყავდეს მაქსიმუმ {max} ადმინისტრატორი.",
+  "channels.pollInvalid": "ამ გამოკითხვის წაკითხვა ვერ მოხერხდა. შექმენით ხელახლა.",
+  "channels.pollQuestionRequired": "გამოკითხვისთვის დასვით კითხვა.",
+  "channels.pollQuestionTooLong": "გამოკითხვის კითხვა შეიძლება იყოს მაქსიმუმ {max} სიმბოლო.",
+  "channels.pollOptionTooLong": "გამოკითხვის ვარიანტი შეიძლება იყოს მაქსიმუმ {max} სიმბოლო.",
+  "channels.pollOptions": "გამოკითხვას სჭირდება {min}-დან {max}-მდე განსხვავებული ვარიანტი.",
+  "channels.notPoll": "ამ პოსტს გამოკითხვა არ აქვს.",
+  "channels.pollClosed": "ამ გამოკითხვაში ხმის მიცემა დასრულდა.",
+  "channels.voteInvalid": "აირჩიეთ გამოკითხვის ერთ-ერთი ვარიანტი.",
+  "channels.commentsOff": "ამ არხში კომენტარები გამორთულია.",
+  "channels.commentRequired": "ჯერ დაწერეთ კომენტარი.",
+  "channels.commentTooLong": "კომენტარი შეიძლება იყოს მაქსიმუმ {max} სიმბოლო.",
+  "channels.commentNotFound": "ეს კომენტარი აქ აღარ არის.",
+  "channels.notYourComment": "მხოლოდ საკუთარი კომენტარების წაშლა შეგიძლიათ.",
+  "channels.reportOwn": "საკუთარ კომენტარზე ვერ იჩივლებთ.",
+  "channels.scheduleBadTime": "აირჩიეთ დრო, რომელიც ახლიდან მინიმუმ ერთი წუთის შემდეგაა და ერთ წელიწადში.",
+  "channels.scheduleTooMany": "ამ არხს უკვე აქვს {max} დაგეგმილი პოსტი. ჯერ რამდენიმე გამოაქვეყნეთ ან გააუქმეთ.",
+  "channels.scheduleGone": "ეს პოსტი უკვე გამოქვეყნებულია ან გაუქმებულია.",
+  "channels.authorCannotPost": "არ გამოქვეყნდა: ვინც დაგეგმა, აღარ არის ამ არხის ადმინისტრატორი.",
+  "channels.scheduleFailed": "ვერ გამოქვეყნდა. შეცვალეთ მისი დრო ან გამოაქვეყნეთ ახლავე, რომ ხელახლა სცადოთ.",
+  "business.off": "ჯერ ჩართეთ ბიზნესის ხელსაწყოები პარამეტრებში.",
+  "business.categoryUnavailable": "აირჩიეთ სიაში არსებული კატეგორიებიდან ერთ-ერთი.",
+  "business.textTooLong": "ეს ამ ველისთვის დაშვებულზე გრძელია ({max} სიმბოლო).",
+  "business.websiteInvalid": "ეს ვებმისამართი არასწორად ჩანს. დაწერეთ ასე: shop.example.com.",
+  "business.emailInvalid": "ეს ელფოსტის მისამართი არასწორად ჩანს.",
+  "business.hoursInvalid": "ეს სამუშაო საათები ვერ შეინახა. შეამოწმეთ თითოეული დღის საათები.",
+  "business.itemName": "მიანიჭეთ პროდუქტს სახელი.",
+  "business.itemsFull": "კატალოგში {max} პროდუქტი ეტევა. სხვის დასამატებლად ერთი წაშალეთ.",
+  "business.priceInvalid": "დაწერეთ ფასი რიცხვით, მაგალითად 250 ან 99,50.",
+  "business.currencyUnavailable": "აირჩიეთ სიაში არსებული ვალუტებიდან ერთ-ერთი.",
+  "business.photosTooMany": "პროდუქტს შეიძლება ჰქონდეს მაქსიმუმ {max} ფოტო.",
+  "business.photoMissing": "ერთი ფოტოს ატვირთვა არ დასრულდა. დაამატეთ ხელახლა.",
+  "business.linkInvalid": "ეს ბმული არასწორად ჩანს. დაწერეთ ასე: shop.example.com/item.",
+  "business.itemGone": "ეს პროდუქტი კატალოგში აღარ არის.",
+  "business.notBusiness": "ამ ანგარიშს ბიზნეს-პროფილი არ აქვს.",
+  "business.labelsTooMany": "შეიძლება გქონდეთ მაქსიმუმ {max} ლეიბლი.",
+  "business.labelUnavailable": "ეს ლეიბლი ვერ შეინახა. შეამოწმეთ მისი სახელი.",
+  "business.quickRepliesInvalid": "ეს სწრაფი პასუხები ვერ შეინახა. თითოეულს უნდა ჰქონდეს საკუთარი მალსახმობი და რამდენიმე სიტყვა.",
 };

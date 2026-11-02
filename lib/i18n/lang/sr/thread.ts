@@ -170,24 +170,26 @@ export const sr: Translation<typeof en> = {
   "event.remind.formHint": "Tada se podsećaju svi koji odgovore Dolazim. Svaka osoba može da promeni svoj podsetnik.",
   "event.withGuests_one": "{name} +{count}", // en
   "event.withGuests_other": "{name} +{count}", // en
-  "event.repeat.weekly": "Every week", // en
-  "event.repeat.monthly": "Every month", // en
-  "event.repeat.none": "Doesn’t repeat", // en
-  "event.repeat.label": "Repeats", // en
-  "event.theirTime": "{time} in {place}, {name}’s time", // en
-  "event.yourZoneTime": "{time} in {place}, where you made it", // en
-  "event.guests_one": "Bringing {count} guest", // en
-  "event.guests_other": "Bringing {count} guests", // en
-  "event.guestLess": "One guest fewer", // en
-  "event.guestMore": "One more guest", // en
-  "event.joinCall": "Join call", // en
-  "event.details": "What’s it about? (optional)", // en
-  "event.ends": "Ends", // en
-  "event.endsBefore": "It has to end after it starts.", // en
-  "event.allowGuests": "Guests can bring someone", // en
-  "event.callLink": "Add a call link", // en
-  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
-  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.withGuests_few": "{name} +{count}",
+  "event.repeat.weekly": "Svake nedelje",
+  "event.repeat.monthly": "Svakog meseca",
+  "event.repeat.none": "Ne ponavlja se",
+  "event.repeat.label": "Ponavljanje",
+  "event.theirTime": "{time} u {place}, po vremenu korisnika {name}",
+  "event.yourZoneTime": "{time} u {place}, gde ste ga napravili",
+  "event.guests_one": "Dolazi sa {count} gostom",
+  "event.guests_other": "Dolazi sa {count} gostiju",
+  "event.guests_few": "Dolazi sa {count} gosta",
+  "event.guestLess": "Jedan gost manje",
+  "event.guestMore": "Još jedan gost",
+  "event.joinCall": "Pridruži se pozivu",
+  "event.details": "O čemu je reč? (nije obavezno)",
+  "event.ends": "Završetak",
+  "event.endsBefore": "Mora da se završi posle početka.",
+  "event.allowGuests": "Gosti mogu da dovedu nekoga",
+  "event.callLink": "Dodaj link za poziv",
+  "event.callLinkNote": "Ljudi mogu da se pridruže video pozivu u Parleyu direktno iz događaja.",
+  "event.callLinkFailed": "Link za poziv nije mogao da se napravi. Događaj nije poslat.",
   "event.calendar.action": "Dodaj u kalendar",
   "event.calendar.title": "Dodaj u kalendar",
   "event.calendar.google": "Google Calendar", // en
@@ -235,6 +237,21 @@ export const sr: Translation<typeof en> = {
   "voice.pause": "Pauziraj glasovnu poruku",
   "voice.yours": "Vaša glasovna poruka",
   "voice.transcript": "Transkript",
+  "voice.transcribe": "Transkribuj",
+  "voice.transcriptHere": "Transkript napravljen na ovom uređaju",
+  "voice.transcribing": "Transkribujemo…",
+  "voice.transcribingPercent": "Transkribujemo… {percent}",
+  "voice.gettingReady": "Priprema se jezik „{language}“ na ovom uređaju…",
+  "voice.gettingReadyPhone": "Priprema se jezik „{language}“ na ovom telefonu…",
+  "voice.readyLater": "Jezik „{language}“ se preuzima na ovaj telefon. Pokušajte ponovo za malo.",
+  "voice.cantPhone": "Ovaj telefon još ne može da transkribuje glasovne poruke",
+  "voice.cantBrowser": "Ovaj pregledač još ne može da transkribuje glasovne poruke",
+  "voice.cantLanguage": "Ovaj uređaj još ne može da transkribuje jezik „{language}“",
+  "voice.cantLanguagePhone": "Ovaj telefon još ne može da transkribuje jezik „{language}“",
+  "voice.noWords": "U ovoj glasovnoj poruci nije prepoznata nijedna reč.",
+  "voice.tooLong": "Ova glasovna poruka je predugačka da bi se transkribovala na ovom telefonu.",
+  "voice.needsMicrophone": "Android dozvoljava Parleyu da transkribuje glasovne poruke samo uz dozvolu za mikrofon.",
+  "voice.transcribeFailed": "Ova glasovna poruka nije mogla da se transkribuje. Pokušajte ponovo za trenutak.",
   "voice.theirs": "Glasovna poruka",
   "voice.record": "Snimi glasovnu poruku",
   "voice.recording": "Snimanje…",
@@ -274,6 +291,9 @@ export const sr: Translation<typeof en> = {
   "videoNote.theirs": "Video poruka",
   "mention.message": "Pošalji poruku: {name}",
   "mention.everyone": "Svi u ovoj grupi",
+  "mention.tag_one": "Oznaka · {count} osoba",
+  "mention.tag_other": "Oznaka · {count} osoba",
+  "mention.tag_few": "Oznaka · {count} osobe",
   "mention.list": "Pomeni nekoga",
   "composer.placeholder": "Poruka",
   "composer.editPlaceholder": "Izmeni poruku",
@@ -482,6 +502,8 @@ export const sr: Translation<typeof en> = {
   "forward.manyNote": "Prosleđeno mnogo puta. Da bi se usporile glasine, može da se pošalje samo jednom razgovoru odjednom.",
   "forward.limitChats": "Odjednom možete da prosledite u najviše {count} razgovora",
   "forward.limitGroups": "Prosleđena poruka može da ide samo u jednu grupu odjednom",
+  "forward.viralOff": "U ovoj grupi samo administratori mogu da dele poruke prosleđene više puta",
+  "forward.viralOffShort": "Ovde ovo mogu da dele samo administratori",
   "forward.noMatch": "Nijedan razgovor ne odgovara upitu „{query}“",
   "forward.noChats": "Još nema razgovora za prosleđivanje",
   "forward.doneChats_one": "Prosleđeno u {count} razgovor",
@@ -592,7 +614,7 @@ export const sr: Translation<typeof en> = {
   "pay.form.total": "Ukupno",
   "pay.form.amount": "Iznos",
   "pay.form.limit": "Do {max} po plaćanju",
-  "pay.form.each_one": "{each} from {count} person", // en
+  "pay.form.each_one": "{each} od {count} osobe",
   "pay.form.each_other": "po {each} od {count} osoba",
   "pay.form.each_few": "po {each} od {count} osobe",
   "pay.form.eachWithYou_one": "po {each}, podeljeno na {count} deo sa vama",
@@ -729,7 +751,25 @@ export const sr: Translation<typeof en> = {
   "pdf.share": "Podeli",
   "pdf.zoomIn": "Uvećaj",
   "pdf.zoomOut": "Umanji",
+  "pdf.copyText": "Kopiraj tekst",
+  "pdf.textCopied": "Tekst je kopiran",
+  "pdf.copyFailed": "Tekst nije moguće kopirati",
   "pdf.label": "{name}, PDF", // en
+  "pdf.find.open": "Pretraži dokument",
+  "pdf.find.label": "Pretraga u dokumentu",
+  "pdf.find.placeholder": "Pretraži dokument",
+  "pdf.find.close": "Zatvori pretragu",
+  "pdf.find.next": "Sledeće podudaranje",
+  "pdf.find.previous": "Prethodno podudaranje",
+  "pdf.find.count": "{n} od {count}",
+  "pdf.find.countMore": "{n} od {count}+",
+  "pdf.find.none": "Nema podudaranja",
+  "pdf.find.searching": "Pretraga…",
+  "pdf.pages.show": "Stranice",
+  "pdf.pages.page": "Stranica {n}",
+  "pdf.pages.hits_one": "Stranica {n}, {count} podudaranje",
+  "pdf.pages.hits_other": "Stranica {n}, {count} podudaranja",
+  "pdf.pages.hits_few": "Stranica {n}, {count} podudaranja",
   "doc.viewerLabel": "{name}", // en
   "doc.noPreview": "Parley ne može da prikaže ovu vrstu datoteke. Otvorite je u drugoj aplikaciji ili je sačuvajte.",
   "doc.openElsewhere": "Otvori u drugoj aplikaciji",
@@ -737,8 +777,17 @@ export const sr: Translation<typeof en> = {
   "doc.cutShort": "Prikazan je početak duge datoteke. Sačuvajte je da biste videli celu.",
   "pinSheet.always": "Dok ga ne otkačim",
   "pinned.noEnd": "Dok ga neko ne otkači",
-  "pinNotice": "{name} pinned a message", // en
-  "pinNoticeYou": "You pinned a message", // en
+  "linkCheck.title": "Prvo proverite ovaj link",
+  "linkCheck.lookalike": "Koristi ime {brand}, ali vodi na {host}, što nije sajt {brand}. Prevarantski linkovi često pozajmljuju ime neke banke ili aplikacije.",
+  "linkCheck.letters": "Adresa koristi slova iz drugog pisma koja liče na naša. To je čest trik da se prođe kao sajt koji poznajete.",
+  "linkCheck.number": "Vodi na goli broj umesto na ime sajta, što prave banke i prodavnice ne koriste.",
+  "linkCheck.short": "Ovo je skraćeni link, pa ne vidite kuda vodi dok se ne otvori.",
+  "linkCheck.app": "Preuzima datoteku aplikacije. Aplikacija iz poruke može da preuzme kontrolu nad vašim telefonom.",
+  "linkCheck.note": "Parley proverava linkove na vašem telefonu. Ništa o ovom linku nije poslato nigde.",
+  "linkCheck.open": "Ipak otvori",
+  "linkCheck.cancel": "Ne otvaraj",
+  "pinNotice": "{name} je prikačio/prikačila poruku",
+  "pinNoticeYou": "Vi ste prikačili poruku",
   "poll.ends": "Glasanje se zatvara",
   "poll.end.never": "Nikad",
   "poll.end.hour": "Za 1 sat",
@@ -747,84 +796,39 @@ export const sr: Translation<typeof en> = {
   "poll.end.week": "Za 7 dana",
   "poll.endsAt": "{choice} · Zatvara se {when}",
   "poll.closed": "Glasanje je završeno",
-  "poll.closes": "Closes {when}", // en
-  "poll.quiz": "Quiz", // en
-  "poll.hiddenVoters": "Votes are anonymous", // en
-  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
-  "poll.viewResults": "View results", // en
-  "poll.addedBy": "added by {name}", // en
-  "poll.addYours": "Your option", // en
-  "poll.optionExists": "That option is already in the poll", // en
-  "poll.why": "Why:", // en
-  "poll.answerToSee": "Answer to see the results", // en
-  "poll.rightAnswer": "Right answer", // en
-  "poll.quizMode": "Quiz", // en
-  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
-  "poll.pickRight": "Mark {option} as the right answer", // en
-  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
-  "poll.explain": "Why it’s right (optional)", // en
-  "poll.hideVoters": "Hide who voted", // en
-  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
-  "poll.letAdd": "Let people add options", // en
+  "poll.closes": "Zatvara se {when}",
+  "poll.quiz": "Kviz",
+  "poll.hiddenVoters": "Glasanje je anonimno",
+  "poll.hiddenNote": "Ova anketa ne pokazuje ko je glasao, čak ni osobi koja ju je napravila.",
+  "poll.viewResults": "Pogledaj rezultate",
+  "poll.addedBy": "dodao/dodala {name}",
+  "poll.addYours": "Vaša opcija",
+  "poll.optionExists": "Ta opcija već postoji u anketi",
+  "poll.why": "Zašto:",
+  "poll.answerToSee": "Odgovorite da biste videli rezultate",
+  "poll.rightAnswer": "Tačan odgovor",
+  "poll.quizMode": "Kviz",
+  "poll.quizModeNote": "Izaberite tačan odgovor. Ljudi ga vide kad odgovore i ne mogu da promene svoj odgovor.",
+  "poll.pickRight": "Označi „{option}“ kao tačan odgovor",
+  "poll.pickRightFirst": "Dodirnite krug pored tačnog odgovora",
+  "poll.explain": "Zašto je tačan (nije obavezno)",
+  "poll.hideVoters": "Sakrij ko je glasao",
+  "poll.hideVotersNote": "Svi vide koliko ih je glasalo za svaku opciju, ali ne i ko.",
+  "poll.letAdd": "Dozvoli ljudima da dodaju opcije",
   "keyChanged": "Promenio se bezbednosni broj osobe {name}. Dodirnite da proverite.",
-  "pdf.copyText": "Copy text", // en
-  "pdf.textCopied": "Text copied", // en
-  "pdf.copyFailed": "Couldn’t copy the text", // en
-  "pdf.find.open": "Find in document", // en
-  "pdf.find.label": "Find in document", // en
-  "pdf.find.placeholder": "Find in document", // en
-  "pdf.find.close": "Close find", // en
-  "pdf.find.next": "Next match", // en
-  "pdf.find.previous": "Previous match", // en
-  "pdf.find.count": "{n} of {count}", // en
-  "pdf.find.countMore": "{n} of {count}+", // en
-  "pdf.find.none": "No matches", // en
-  "pdf.find.searching": "Searching…", // en
-  "pdf.pages.show": "Pages", // en
-  "pdf.pages.page": "Page {n}", // en
-  "pdf.pages.hits_one": "Page {n}, {count} match", // en
-  "pdf.pages.hits_other": "Page {n}, {count} matches", // en
-  "linkCheck.title": "Check this link first", // en
-  "linkCheck.lookalike": "It uses {brand}’s name, but it goes to {host}, which isn’t a {brand} website. Scam links often borrow a bank’s or an app’s name.", // en
-  "linkCheck.letters": "Its address uses letters from another alphabet that look like ours. It’s a common trick to pass for a website you know.", // en
-  "linkCheck.number": "It goes to a bare number instead of a website’s name, which real banks and shops don’t use.", // en
-  "linkCheck.short": "It’s a shortened link, so you can’t see where it goes until it opens.", // en
-  "linkCheck.app": "It downloads an app file. An app from a message can take over your phone.", // en
-  "linkCheck.note": "Parley checks links on your phone. Nothing about this link was sent anywhere.", // en
-  "linkCheck.open": "Open anyway", // en
-  "linkCheck.cancel": "Don’t open", // en
-  "mention.tag_one": "Tag · {count} person", // en
-  "mention.tag_other": "Tag · {count} people", // en
-  "voice.transcribe": "Transcribe", // en
-  "voice.transcriptHere": "Transcript, written down on this device", // en
-  "voice.transcribing": "Writing it down…", // en
-  "voice.transcribingPercent": "Writing it down… {percent}", // en
-  "voice.gettingReady": "Getting {language} ready on this device…", // en
-  "voice.gettingReadyPhone": "Getting {language} ready on this phone…", // en
-  "voice.readyLater": "{language} is downloading to this phone. Try again in a little while.", // en
-  "voice.cantPhone": "This phone can’t write down voice messages yet", // en
-  "voice.cantBrowser": "This browser can’t write down voice messages yet", // en
-  "voice.cantLanguage": "This device can’t write down {language} yet", // en
-  "voice.cantLanguagePhone": "This phone can’t write down {language} yet", // en
-  "voice.noWords": "No words were heard in this voice message.", // en
-  "voice.tooLong": "This voice message is too long to write down on this phone.", // en
-  "voice.needsMicrophone": "Android lets Parley write down voice messages only with the microphone permission.", // en
-  "voice.transcribeFailed": "This voice message couldn’t be written down. Try again in a moment.", // en
-  "forward.viralOff": "In this group, only admins can share messages forwarded many times", // en
-  "forward.viralOffShort": "Only admins can share this here", // en
-  "preview.product": "Item", // en
-  "preview.productNamed": "Item · {name}", // en
+  "preview.product": "Artikal",
+  "preview.productNamed": "Artikal · {name}",
   "business.headerLine": "{category} · {seen}", // en
-  "business.greetingNote": "From {name}’s business profile, shown by your app. It isn’t a message, so nothing in your chat changes.", // en
-  "business.awayTitle": "{name} is away", // en
-  "business.awayHide": "Hide", // en
-  "business.asking": "Asking about", // en
-  "business.product.view": "View", // en
-  "business.quick.list": "Quick replies", // en
-  "business.quick.manage": "Manage", // en
-  "business.attach": "Catalogue", // en
-  "business.sendTitle": "Send an item", // en
-  "business.sendEmpty": "Your catalogue is empty. Add items in Settings, under Business tools.", // en
-  "business.sendOpen": "Open Business tools", // en
-  "business.sendFailed": "Your catalogue didn’t load. Try again.", // en
+  "business.greetingNote": "Iz poslovnog profila korisnika {name}, prikazano u vašoj aplikaciji. Ovo nije poruka, pa se ništa u vašem ćaskanju ne menja.",
+  "business.awayTitle": "{name} trenutno nije na vezi",
+  "business.awayHide": "Sakrij",
+  "business.asking": "Pita za",
+  "business.product.view": "Pogledaj",
+  "business.quick.list": "Brzi odgovori",
+  "business.quick.manage": "Upravljaj",
+  "business.attach": "Katalog",
+  "business.sendTitle": "Pošalji artikal",
+  "business.sendEmpty": "Vaš katalog je prazan. Dodajte artikle u Podešavanjima, u odeljku „Poslovni alati“.",
+  "business.sendOpen": "Otvori „Poslovne alate“",
+  "business.sendFailed": "Vaš katalog se nije učitao. Pokušajte ponovo.",
 };

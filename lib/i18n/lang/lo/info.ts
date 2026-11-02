@@ -13,6 +13,13 @@ export const lo: Translation<typeof en> = {
   "memberAdmin": "{name}, ຜູ້ດູແລ",
   "members_one": "ສະມາຊິກ {count} ຄົນ",
   "members_other": "ສະມາຊິກ {count} ຄົນ",
+  "membersSeeAll_one": "See all {count}", // en
+  "membersSeeAll_other": "See all {count}", // en
+  "membersSeeAllHint": "Search by name or username", // en
+  "membersSearch": "Search members", // en
+  "membersNoMatch": "No member matches “{query}”", // en
+  "membersFound_one": "{count} member found", // en
+  "membersFound_other": "{count} members found", // en
   "subtitle.group_one": "ກຸ່ມ · ສະມາຊິກ {count} ຄົນ",
   "subtitle.group_other": "ກຸ່ມ · ສະມາຊິກ {count} ຄົນ",
   "subtitle.channel_one": "ຊ່ອງ · ສະມາຊິກ {count} ຄົນ",
@@ -203,6 +210,11 @@ export const lo: Translation<typeof en> = {
   "translate.tipOne": "ເພື່ອແປພຽງຂໍ້ຄວາມດຽວ, ໃຫ້ກົດຄ້າງໄວ້ ແລ້ວເລືອກແປ.",
   "translate.tipOriginal": "ພາຍໃຕ້ການແປ, ແຕະສະແດງຕົ້ນສະບັບ ເພື່ອເບິ່ງຂໍ້ຄວາມຕາມທີ່ຖືກສົ່ງມາ.",
   "translate.tipPrivacy": "ບໍລິການແປຂອງ Parley ເປັນຜູ້ແປ. ມີແຕ່ທ່ານທີ່ເຫັນຜົນ, ແລະ ຂໍ້ຄວາມຂອງທ່ານເອງຈະສົ່ງໄປຕາມທີ່ທ່ານຂຽນ.",
+  "translate.tipDevice": "ອຸປະກອນນີ້ເປັນຜູ້ແປເມື່ອເຮັດໄດ້ ຂໍ້ຄວາມຈຶ່ງຢູ່ໃນອຸປະກອນ. ມີແຕ່ທ່ານທີ່ເຫັນຜົນລັບ, ແລະ ຂໍ້ຄວາມຂອງທ່ານເອງຖືກສົ່ງຕາມທີ່ທ່ານຂຽນ.",
+  "translate.server": "ໃຊ້ເຊີບເວີຂອງ Parley",
+  "translate.serverOn": "ເມື່ອອຸປະກອນນີ້ເຮັດບໍ່ໄດ້, ຂໍ້ຄວາມຈະຖືກສົ່ງໄປຫາເຊີບເວີຂອງ Parley ເຊິ່ງບໍ່ເກັບຫຍັງໄວ້.",
+  "translate.serverOff": "ມີແຕ່ອຸປະກອນນີ້ທີ່ແປ. ຂໍ້ຄວາມທີ່ມັນແປບໍ່ໄດ້ຈະຄົງເດີມ.",
+  "translate.serverAsk": "Parley ຈະຖາມໃນຄັ້ງທຳອິດທີ່ອຸປະກອນນີ້ແປຂໍ້ຄວາມບໍ່ໄດ້.",
   "privacy.name": "ຄວາມເປັນສ່ວນຕົວຂອງແຊັດ",
   "privacy.onShort": "ບໍ່ສົ່ງອອກ, ບໍ່ສົ່ງຕໍ່ ແລະ ບໍ່ບັນທຶກສື່",
   "privacy.offShort": "ຢຸດການສົ່ງອອກ, ການສົ່ງຕໍ່ ແລະ ການບັນທຶກສື່",
@@ -323,6 +335,19 @@ export const lo: Translation<typeof en> = {
   "notify.vibrateLong": "ຍາວ",
   "notify.vibrateNone": "ອຸປະກອນນີ້ບໍ່ສັ່ນສຳລັບ Parley. ຕົວເລືອກນີ້ຍັງໃຊ້ກັບໂທລະສັບຂອງທ່ານ.",
   "notify.vibrateHint": "ຂໍ້ຄວາມໃນແຊັດນີ້ຈະສັ່ນແບບນີ້ໃນຂະນະທີ່ເປີດ Parley ຢູ່, ແລະ ການແຈ້ງເຕືອນກໍສັ່ນເຊັ່ນກັນຖ້າໂທລະສັບຮອງຮັບ.",
+  "mediaDownload.title": "ດາວໂຫຼດສື່ອັດຕະໂນມັດ",
+  "mediaDownload.default": "ຄ່າເລີ່ມຕົ້ນ",
+  "mediaDownload.always": "ສະເໝີ",
+  "mediaDownload.never": "ບໍ່ເຄີຍ",
+  "mediaDownload.defaultSub": "ຕາມລາຍການຂອງທ່ານໃນການຕັ້ງຄ່າສຳລັບແຕ່ລະເຄືອຂ່າຍ",
+  "mediaDownload.alwaysSub": "ຮູບ, ວິດີໂອ, ສຽງ ແລະ ເອກະສານຈະໂຫຼດເອງໃນທຸກເຄືອຂ່າຍ",
+  "mediaDownload.alwaysGroupSub": "ທຸກຢ່າງຈະໂຫຼດເອງໃນທຸກເຄືອຂ່າຍ ຈາກທຸກຄົນທີ່ນີ້ ບໍ່ວ່າຈະຢູ່ໃນລາຍຊື່ຜູ້ຕິດຕໍ່ ຫຼື ບໍ່",
+  "mediaDownload.neverSub": "ທຸກຢ່າງຈະລໍຈົນກວ່າທ່ານຈະແຕະ",
+  "mediaDownload.rowDefault": "ຄ່າເລີ່ມຕົ້ນ: ຕາມການຕັ້ງຄ່າ",
+  "mediaDownload.rowAlways": "ສະເໝີ: ໂຫຼດເອງ",
+  "mediaDownload.rowNever": "ບໍ່ເຄີຍ: ລໍການແຕະ",
+  "mediaDownload.note": "ສື່ຂອງທ່ານເອງຈະສະແດງສະເໝີ. ໄຟລ໌ທີ່ໃຫຍ່ກວ່າ 100 MB ຈະລໍການແຕະສະເໝີ.",
+  "mediaDownload.waitingNote": "ຈົນກວ່າທ່ານຈະຍອມຮັບແຊັດນີ້, ສື່ຈາກຄົນທີ່ບໍ່ຢູ່ໃນລາຍຊື່ຜູ້ຕິດຕໍ່ຂອງທ່ານຈະລໍການແຕະ, ບໍ່ວ່າທ່ານຈະເລືອກຫຍັງຢູ່ນີ້.",
   "notify.summary": "{tone} · ການສັ່ນ {vibration}",
   "notify.note": "ສະເພາະແຊັດນີ້, ໃນທຸກອຸປະກອນຂອງທ່ານ. ການແຈ້ງເຕືອນຕອນທີ່ປິດ Parley ຈະໃຊ້ສຽງຂອງໂທລະສັບເອງ, ແລະ ຈະມາແບບງຽບໆເມື່ອຕັ້ງແຊັດເປັນງຽບ.",
   "common.title_one": "{count} ກຸ່ມທີ່ມີຮ່ວມກັນ",
@@ -354,74 +379,49 @@ export const lo: Translation<typeof en> = {
   "encryption.scan.otherBody": "ໃຫ້ {name} ເປີດເລກຄວາມປອດໄພຂອງແຊັດຂອງທ່ານ ແລະ ສະແດງລະຫັດ.",
   "encryption.scan.noCamera": "ໃຊ້ກ້ອງບໍ່ໄດ້",
   "encryption.scan.noCameraBody": "ອະນຸຍາດໃຫ້ Parley ໃຊ້ກ້ອງ, ຫຼື ປຽບທຽບຕົວເລກກັບ {name} ແທນ.",
-  "encryption.directory.checking": "Checking Parley’s key directory…", // en
-  "encryption.directory.checked": "Checked in Parley’s key directory · {when}", // en
-  "encryption.directory.unchecked": "Not checked in Parley’s key directory yet", // en
-  "encryption.directory.how": "How this works", // en
-  "encryption.directory.failed": "These keys don’t match Parley’s key directory", // en
-  "encryption.directory.failedBody": "Your app couldn’t confirm that the keys it was given for {name} are the ones Parley lists for everyone. Compare safety numbers in person before you share anything private.", // en
-  "encryption.directory.howTitle": "Key directory", // en
-  "encryption.directory.howHeading": "Everyone sees the same list of keys", // en
-  "encryption.directory.howIntro": "Your app checked that the keys it uses to encrypt to {name} are in Parley’s key directory.", // en
-  "encryption.directory.howFailed": "This time the check failed: the keys your app was given for {name} weren’t in the list everyone sees, or the list wasn’t the one your app saw before.", // en
-  "encryption.directory.howList": "The key directory is a public list of every key Parley hands out. Keys are only ever added to it. Nothing in it can be changed or taken out.", // en
-  "encryption.directory.howSame": "Everyone’s app sees the same list. Each time yours looks, it checks that the list has only grown since the last time.", // en
-  "encryption.directory.howFool": "To slip in a key that isn’t {name}’s, Parley would have to show different lists to different people. Your app checks for that.", // en
-  "encryption.directory.howOwn": "{name}’s app watches the list for their own account and warns them if a key shows up that isn’t one of their devices. Yours does the same for you.", // en
-  "encryption.directory.howFoot": "This happens on its own, in the background. Comparing safety numbers in person is still the surest check.", // en
-  "translate.tipDevice": "This device does the translating when it can, so the words stay on it. Only you see the result, and your own messages go as you wrote them.", // en
-  "translate.server": "Use Parley’s server", // en
-  "translate.serverOn": "When this device can’t, the words go to Parley’s server, which keeps nothing.", // en
-  "translate.serverOff": "Only this device translates. Messages it can’t do stay as they are.", // en
-  "translate.serverAsk": "Parley asks the first time this device can’t translate a message.", // en
-  "business.mark": "Business", // en
-  "business.markLabel": "Business account", // en
-  "business.hours": "Hours", // en
-  "business.openNow": "Open now", // en
-  "business.closedNow": "Closed now", // en
-  "business.awayNow": "Away right now", // en
-  "business.closesAt": "Closes at {time}", // en
-  "business.opensToday": "Opens today at {time}", // en
-  "business.opensTomorrow": "Opens tomorrow at {time}", // en
-  "business.opensOn": "Opens {day} at {time}", // en
-  "business.allDay": "Open 24 hours", // en
-  "business.closedDay": "Closed", // en
+  "encryption.directory.checking": "ກຳລັງກວດສອບໄດເຣັກທໍຣີກະແຈຂອງ Parley…",
+  "encryption.directory.checked": "ກວດສອບໃນໄດເຣັກທໍຣີກະແຈຂອງ Parley ແລ້ວ · {when}",
+  "encryption.directory.unchecked": "ຍັງບໍ່ໄດ້ກວດສອບໃນໄດເຣັກທໍຣີກະແຈຂອງ Parley",
+  "encryption.directory.how": "ເຮັດວຽກແນວໃດ",
+  "encryption.directory.failed": "ກະແຈເຫຼົ່ານີ້ບໍ່ກົງກັບໄດເຣັກທໍຣີກະແຈຂອງ Parley",
+  "encryption.directory.failedBody": "ແອັບຂອງທ່ານຢືນຢັນບໍ່ໄດ້ວ່າກະແຈທີ່ໄດ້ຮັບສຳລັບ {name} ແມ່ນກະແຈດຽວກັບທີ່ Parley ລະບຸໄວ້ໃຫ້ທຸກຄົນ. ປຽບທຽບເລກຄວາມປອດໄພແບບຕົວຕໍ່ຕົວກ່ອນແບ່ງປັນສິ່ງທີ່ເປັນສ່ວນຕົວ.",
+  "encryption.directory.howTitle": "ໄດເຣັກທໍຣີກະແຈ",
+  "encryption.directory.howHeading": "ທຸກຄົນເຫັນລາຍການກະແຈດຽວກັນ",
+  "encryption.directory.howIntro": "ແອັບຂອງທ່ານກວດສອບແລ້ວວ່າກະແຈທີ່ໃຊ້ເຂົ້າລະຫັດຂໍ້ຄວາມຫາ {name} ຢູ່ໃນໄດເຣັກທໍຣີກະແຈຂອງ Parley.",
+  "encryption.directory.howFailed": "ເທື່ອນີ້ການກວດສອບບໍ່ຜ່ານ: ກະແຈທີ່ແອັບຂອງທ່ານໄດ້ຮັບສຳລັບ {name} ບໍ່ຢູ່ໃນລາຍການທີ່ທຸກຄົນເຫັນ, ຫຼື ລາຍການນັ້ນບໍ່ແມ່ນລາຍການທີ່ແອັບຂອງທ່ານເຄີຍເຫັນມາກ່ອນ.",
+  "encryption.directory.howList": "ໄດເຣັກທໍຣີກະແຈແມ່ນລາຍການສາທາລະນະຂອງທຸກກະແຈທີ່ Parley ແຈກຢາຍ. ມີແຕ່ເພີ່ມກະແຈເຂົ້າໄປເທົ່ານັ້ນ. ບໍ່ມີຫຍັງໃນນັ້ນທີ່ປ່ຽນ ຫຼື ເອົາອອກໄດ້.",
+  "encryption.directory.howSame": "ແອັບຂອງທຸກຄົນເຫັນລາຍການດຽວກັນ. ທຸກຄັ້ງທີ່ແອັບຂອງທ່ານເບິ່ງ, ມັນກວດວ່າລາຍການມີແຕ່ເພີ່ມຂຶ້ນຈາກຄັ້ງກ່ອນ.",
+  "encryption.directory.howFool": "ເພື່ອແອບໃສ່ກະແຈທີ່ບໍ່ແມ່ນຂອງ {name}, Parley ຈະຕ້ອງສະແດງລາຍການທີ່ແຕກຕ່າງກັນໃຫ້ຄົນທີ່ແຕກຕ່າງກັນ. ແອັບຂອງທ່ານກວດສອບເລື່ອງນີ້.",
+  "encryption.directory.howOwn": "ແອັບຂອງ {name} ເຝົ້າເບິ່ງລາຍການສຳລັບບັນຊີຂອງເຂົາເຈົ້າເອງ ແລະ ເຕືອນເຂົາເຈົ້າຖ້າມີກະແຈທີ່ບໍ່ແມ່ນຂອງອຸປະກອນໃດໆຂອງເຂົາເຈົ້າປາກົດຂຶ້ນ. ແອັບຂອງທ່ານກໍເຮັດແບບດຽວກັນໃຫ້ທ່ານ.",
+  "encryption.directory.howFoot": "ນີ້ເກີດຂຶ້ນເອງໃນພື້ນຫຼັງ. ການປຽບທຽບເລກຄວາມປອດໄພແບບຕົວຕໍ່ຕົວຍັງເປັນວິທີກວດສອບທີ່ແນ່ນອນທີ່ສຸດ.",
+  "business.mark": "ທຸລະກິດ",
+  "business.markLabel": "ບັນຊີທຸລະກິດ",
+  "business.hours": "ເວລາເປີດ-ປິດ",
+  "business.openNow": "ເປີດຢູ່ດຽວນີ້",
+  "business.closedNow": "ປິດຢູ່ດຽວນີ້",
+  "business.awayNow": "ບໍ່ຢູ່ດຽວນີ້",
+  "business.closesAt": "ປິດເວລາ {time}",
+  "business.opensToday": "ເປີດມື້ນີ້ເວລາ {time}",
+  "business.opensTomorrow": "ເປີດມື້ອື່ນເວລາ {time}",
+  "business.opensOn": "ເປີດ {day} ເວລາ {time}",
+  "business.allDay": "ເປີດ 24 ຊົ່ວໂມງ",
+  "business.closedDay": "ປິດ",
   "business.dayHours": "{open} – {close}", // en
-  "business.theirTime": "Times are {city} time", // en
-  "business.address": "Address", // en
-  "business.website": "Website", // en
-  "business.email": "Email", // en
-  "business.catalogue": "Catalogue", // en
-  "business.catalogueCount_one": "{count} item", // en
-  "business.catalogueCount_other": "{count} items", // en
-  "business.catalogueEmpty": "Nothing in the catalogue yet.", // en
-  "business.catalogueFailed": "The catalogue didn’t load.", // en
-  "business.publicNote": "A business profile is public. Your chats with a business are end-to-end encrypted, like every chat on Parley.", // en
-  "business.item.ask": "Ask about this", // en
-  "business.item.openLink": "Open link", // en
-  "business.item.noPrice": "Ask for price", // en
-  "business.item.photo": "Photo {n} of {count}", // en
-  "business.item.open": "Open {name}", // en
-  "business.labels": "Labels", // en
-  "business.labelsNone": "None", // en
-  "mediaDownload.title": "Media auto-download", // en
-  "mediaDownload.default": "Default", // en
-  "mediaDownload.always": "Always", // en
-  "mediaDownload.never": "Never", // en
-  "mediaDownload.defaultSub": "As your lists in Settings say for each network", // en
-  "mediaDownload.alwaysSub": "Photos, videos, audio and documents load by themselves on any network", // en
-  "mediaDownload.alwaysGroupSub": "Everything loads by itself on any network, from everyone here, contacts or not", // en
-  "mediaDownload.neverSub": "Everything waits until you tap it", // en
-  "mediaDownload.rowDefault": "Default: as Settings says", // en
-  "mediaDownload.rowAlways": "Always: loads by itself", // en
-  "mediaDownload.rowNever": "Never: waits for a tap", // en
-  "mediaDownload.note": "Your own media always shows. A file over 100 MB always waits for a tap.", // en
-  "mediaDownload.waitingNote": "Until you accept this chat, media from people who aren’t your contacts waits for a tap, whatever you pick here.", // en
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "business.theirTime": "ເວລາທັງໝົດແມ່ນເວລາຂອງ {city}",
+  "business.address": "ທີ່ຢູ່",
+  "business.website": "ເວັບໄຊ",
+  "business.email": "ອີເມວ",
+  "business.catalogue": "ແຄັດຕາລັອກ",
+  "business.catalogueCount_one": "{count} ລາຍການ",
+  "business.catalogueCount_other": "{count} ລາຍການ",
+  "business.catalogueEmpty": "ຍັງບໍ່ມີຫຍັງໃນແຄັດຕາລັອກ.",
+  "business.catalogueFailed": "ໂຫຼດແຄັດຕາລັອກບໍ່ສຳເລັດ.",
+  "business.publicNote": "ໂປຣໄຟລ໌ທຸລະກິດເປັນສາທາລະນະ. ແຊັດຂອງທ່ານກັບທຸລະກິດຖືກເຂົ້າລະຫັດແບບ end-to-end ຄືກັບທຸກແຊັດໃນ Parley.",
+  "business.item.ask": "ສອບຖາມກ່ຽວກັບສິນຄ້ານີ້",
+  "business.item.openLink": "ເປີດລິ້ງ",
+  "business.item.noPrice": "ສອບຖາມລາຄາ",
+  "business.item.photo": "ຮູບທີ {n} ຈາກ {count}",
+  "business.item.open": "ເປີດ {name}",
+  "business.labels": "ປ້າຍກຳກັບ",
+  "business.labelsNone": "ບໍ່ມີ",
 };

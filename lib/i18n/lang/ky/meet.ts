@@ -127,7 +127,7 @@ export const ky: Translation<typeof en> = {
   "reason.nearbyUnder": "Сиздин жаныңыздан 1 км дан аз",
   "reason.language": "{languages} сүйлөйт",
   "reason.interest": "{interests} жакшы көрөт",
-  "reason.mutual_one": "{count} friend in common", // en
+  "reason.mutual_one": "{count} жалпы дос",
   "reason.mutual_other": "{count} жалпы дос",
   "sayHi.title": "{name} адамга салам айтуу",
   "sayHi.text": "Кааласаңыз, кыска эскертме кошуңуз. {name} кабыл ала же четке кага алат. Четке какса, эч кимге айтылбайт, ал эми {days} күндөн кийин кайра суроо жөнөтсөңүз болот.",
@@ -170,15 +170,15 @@ export const ky: Translation<typeof en> = {
   "translate.same": "Бул билдирүү мурунтан эле {language} тилинде.",
   "translate.autoTitle": "Жаңы билдирүүлөрдү которуу",
   "translate.autoText": "Бул чаттагы башкалардын билдирүүлөрү келгенде {language} тилинде көрүнөт. Которууну сиз гана көрөсүз.",
-  "translate.labelPhone": "Translated to {language} on this phone", // en
-  "translate.labelDevice": "Translated to {language} on this device", // en
-  "translate.labelServer": "Translated to {language} by Parley’s server", // en
-  "translate.downloading": "Getting {language} ready on this device…", // en
-  "translate.downloadingPercent": "Getting {language} ready on this device… {percent}", // en
-  "translate.downloadingPhone": "Getting {language} ready on this phone…", // en
-  "translate.tapToStart": "Translate to {language} on this device", // en
-  "translate.serverTitle": "Translate with Parley’s server?", // en
-  "translate.serverBody": "The message’s words leave this device for translating, and aren’t kept.", // en
-  "translate.serverBodyPhone": "The message’s words leave your phone for translating, and aren’t kept.", // en
-  "translate.notNow": "Not now", // en
+  "translate.labelPhone": "Ушул телефондо {language} тилине которулду",
+  "translate.labelDevice": "Ушул түзмөктө {language} тилине которулду",
+  "translate.labelServer": "Parley сервери {language} тилине которду",
+  "translate.downloading": "{language} ушул түзмөктө даярдалууда…",
+  "translate.downloadingPercent": "{language} ушул түзмөктө даярдалууда… {percent}",
+  "translate.downloadingPhone": "{language} ушул телефондо даярдалууда…",
+  "translate.tapToStart": "Ушул түзмөктө {language} тилине которуу",
+  "translate.serverTitle": "Parley сервери менен которулсунбу?",
+  "translate.serverBody": "Билдирүүнүн сөздөрү которуу үчүн ушул түзмөктөн чыгат жана сакталбайт.",
+  "translate.serverBodyPhone": "Билдирүүнүн сөздөрү которуу үчүн телефонуңуздан чыгат жана сакталбайт.",
+  "translate.notNow": "Азыр эмес",
 };

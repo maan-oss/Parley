@@ -13,6 +13,13 @@ export const ps: Translation<typeof en> = {
   "memberAdmin": "{name}، ادمین",
   "members_one": "{count} غړی",
   "members_other": "{count} غړي",
+  "membersSeeAll_one": "See all {count}", // en
+  "membersSeeAll_other": "See all {count}", // en
+  "membersSeeAllHint": "Search by name or username", // en
+  "membersSearch": "Search members", // en
+  "membersNoMatch": "No member matches “{query}”", // en
+  "membersFound_one": "{count} member found", // en
+  "membersFound_other": "{count} members found", // en
   "subtitle.group_one": "ډله · {count} غړی",
   "subtitle.group_other": "ډله · {count} غړي",
   "subtitle.channel_one": "چینل · {count} غړی",
@@ -203,6 +210,11 @@ export const ps: Translation<typeof en> = {
   "translate.tipOne": "یوازې یو پیغام د ژباړلو لپاره، هغه ټینګ ونیسئ، بیا ژباړه وټاکئ.",
   "translate.tipOriginal": "د ژباړې لاندې، اصلي وښایئ ټک وکړئ ترڅو هغه کلمې وګورئ چې لیږل شوې وې.",
   "translate.tipPrivacy": "د Parley ژباړنه خدمت ژباړه کوي. یوازې تاسو پایله ګورئ، او ستاسو خپل پیغامونه هغسې ځي لکه چې لیکلي مو دي.",
+  "translate.tipDevice": "دا وسیله کله چې وکولی شي ژباړه پخپله کوي، نو کلمې پر همدې پاتې کېږي. پایله یوازې تاسو ګورئ، او ستاسو خپل پیغامونه هماغسې ځي لکه تاسو چې لیکلي.",
+  "translate.server": "د Parley سرور وکاروئ",
+  "translate.serverOn": "کله چې دا وسیله ونشي کولی، کلمې د Parley سرور ته ځي، چې هیڅ نه ساتي.",
+  "translate.serverOff": "یوازې دا وسیله ژباړي. هغه پیغامونه چې دا یې ونشي ژباړلی هماغسې پاتې کېږي.",
+  "translate.serverAsk": "کله چې دا وسیله لومړی ځل د یو پیغام ژباړه ونکړي، Parley له تاسو پوښتنه کوي.",
   "privacy.name": "د چټ محرمیت",
   "privacy.onShort": "صادرول، لېږل او رسنۍ خوندي کول نشته",
   "privacy.offShort": "صادرول، لېږل او رسنۍ خوندي کول بند کړئ",
@@ -323,6 +335,19 @@ export const ps: Translation<typeof en> = {
   "notify.vibrateLong": "اوږد",
   "notify.vibrateNone": "دا وسیله د Parley لپاره نه ارتعاشېږي. دا انتخاب بیا هم ستاسو په تلیفون کې پلي کېږي.",
   "notify.vibrateHint": "پدې چټ کې یو پیغام داسې ارتعاشوي کله چې Parley خلاص وي، او خبرتیاوې یې هم چې تلیفون اجازه ورکوي.",
+  "mediaDownload.title": "د رسنۍ اتومات ډاونلوډ",
+  "mediaDownload.default": "ډیفالټ",
+  "mediaDownload.always": "تل",
+  "mediaDownload.never": "هیڅکله",
+  "mediaDownload.defaultSub": "لکه څنګه چې په تنظیماتو کې ستاسو د هر شبکې لیستونه وايي",
+  "mediaDownload.alwaysSub": "عکسونه، ویډیوګانې، غږ او اسناد په هره شبکه کې پخپله بارېږي",
+  "mediaDownload.alwaysGroupSub": "هر څه په هره شبکه کې پخپله بارېږي، دلته له هر چا څخه، اړیکې وي که نه",
+  "mediaDownload.neverSub": "هر څه ستاسو تر ټک کولو پورې ودرېږي",
+  "mediaDownload.rowDefault": "ډیفالټ: لکه تنظیمات چې وايي",
+  "mediaDownload.rowAlways": "تل: پخپله بارېږي",
+  "mediaDownload.rowNever": "هیڅکله: د ټک په انتظار دی",
+  "mediaDownload.note": "ستاسو خپلې رسنۍ تل ښکاري. له ۱۰۰ MB څخه لویه فایل تل د ټک په انتظار وي.",
+  "mediaDownload.waitingNote": "تر هغه چې تاسو دا چټ ونه مني، د هغو خلکو رسنۍ چې ستاسو اړیکې نه دي د ټک په انتظار وي، که تاسو دلته هر څه وټاکئ.",
   "notify.summary": "{tone} · ارتعاش: {vibration}",
   "notify.note": "یوازې د دې چټ لپاره، په ټولو وسیلو کې. کله چې Parley تړل شوی وي خبرتیاوې د تلیفون خپل غږ کاروي، او کله چې چټ بې غږه وي په خاموشۍ رسېږي.",
   "common.title_one": "{count} ګډه ډله",
@@ -354,74 +379,49 @@ export const ps: Translation<typeof en> = {
   "encryption.scan.otherBody": "له {name} وغواړئ چې ستاسو د چټ د خوندیتوب شمېره پرانیزي او کوډ وښيي.",
   "encryption.scan.noCamera": "کامره شتون نلري",
   "encryption.scan.noCameraBody": "Parley ته د کامرې اجازه ورکړئ، یا پر ځای یې شمېرې له {name} سره پرتله کړئ.",
-  "encryption.directory.checking": "Checking Parley’s key directory…", // en
-  "encryption.directory.checked": "Checked in Parley’s key directory · {when}", // en
-  "encryption.directory.unchecked": "Not checked in Parley’s key directory yet", // en
-  "encryption.directory.how": "How this works", // en
-  "encryption.directory.failed": "These keys don’t match Parley’s key directory", // en
-  "encryption.directory.failedBody": "Your app couldn’t confirm that the keys it was given for {name} are the ones Parley lists for everyone. Compare safety numbers in person before you share anything private.", // en
-  "encryption.directory.howTitle": "Key directory", // en
-  "encryption.directory.howHeading": "Everyone sees the same list of keys", // en
-  "encryption.directory.howIntro": "Your app checked that the keys it uses to encrypt to {name} are in Parley’s key directory.", // en
-  "encryption.directory.howFailed": "This time the check failed: the keys your app was given for {name} weren’t in the list everyone sees, or the list wasn’t the one your app saw before.", // en
-  "encryption.directory.howList": "The key directory is a public list of every key Parley hands out. Keys are only ever added to it. Nothing in it can be changed or taken out.", // en
-  "encryption.directory.howSame": "Everyone’s app sees the same list. Each time yours looks, it checks that the list has only grown since the last time.", // en
-  "encryption.directory.howFool": "To slip in a key that isn’t {name}’s, Parley would have to show different lists to different people. Your app checks for that.", // en
-  "encryption.directory.howOwn": "{name}’s app watches the list for their own account and warns them if a key shows up that isn’t one of their devices. Yours does the same for you.", // en
-  "encryption.directory.howFoot": "This happens on its own, in the background. Comparing safety numbers in person is still the surest check.", // en
-  "translate.tipDevice": "This device does the translating when it can, so the words stay on it. Only you see the result, and your own messages go as you wrote them.", // en
-  "translate.server": "Use Parley’s server", // en
-  "translate.serverOn": "When this device can’t, the words go to Parley’s server, which keeps nothing.", // en
-  "translate.serverOff": "Only this device translates. Messages it can’t do stay as they are.", // en
-  "translate.serverAsk": "Parley asks the first time this device can’t translate a message.", // en
-  "business.mark": "Business", // en
-  "business.markLabel": "Business account", // en
-  "business.hours": "Hours", // en
-  "business.openNow": "Open now", // en
-  "business.closedNow": "Closed now", // en
-  "business.awayNow": "Away right now", // en
-  "business.closesAt": "Closes at {time}", // en
-  "business.opensToday": "Opens today at {time}", // en
-  "business.opensTomorrow": "Opens tomorrow at {time}", // en
-  "business.opensOn": "Opens {day} at {time}", // en
-  "business.allDay": "Open 24 hours", // en
-  "business.closedDay": "Closed", // en
+  "encryption.directory.checking": "د Parley د کیلیو لارښود کتل کېږي…",
+  "encryption.directory.checked": "د Parley په کیلیو لارښود کې وکتل شو · {when}",
+  "encryption.directory.unchecked": "د Parley په کیلیو لارښود کې تر اوسه نه دی کتل شوی",
+  "encryption.directory.how": "دا څنګه کار کوي",
+  "encryption.directory.failed": "دا کیلي د Parley له کیلیو لارښود سره نه سمون خوري",
+  "encryption.directory.failedBody": "ستاسو اپلیکېشن ونه توانېد تایید کړي چې د {name} لپاره ورکړل شوې کیلي هغه دي چې Parley یې د ټولو لپاره ثبتوي. مخکې له دې چې کوم شخصي څه شریک کړئ، د خوندیتوب شمېرې مخامخ پرتله کړئ.",
+  "encryption.directory.howTitle": "د کیلیو لارښود",
+  "encryption.directory.howHeading": "هر څوک د کیلیو یو ډول لیست ویني",
+  "encryption.directory.howIntro": "ستاسو اپلیکېشن وکتل چې هغه کیلي چې دا د {name} د انکرپټ کولو لپاره کاروي د Parley په کیلیو لارښود کې دي.",
+  "encryption.directory.howFailed": "پدې ځل کتنه ناکامه شوه: د {name} لپاره ستاسو اپلیکېشن ته ورکړل شوې کیلي پدې لیست کې نه وې چې ټول یې ویني، یا لیست هغه نه و چې ستاسو اپلیکېشن مخکې لیدلی و.",
+  "encryption.directory.howList": "د کیلیو لارښود د ټولو هغو کیلیو عامه لیست دی چې Parley یې ورکوي. په دې کې کیلي یوازې اضافه کېږي. په دې کې څه نه بدلېدای شي او نه لرې کېدای شي.",
+  "encryption.directory.howSame": "د هر چا اپلیکېشن ته همدا لیست ښکاري. هر ځل چې ستاسو اپلیکېشن کتنه کوي، وګوري چې لیست له تېر ځل راهیسې یوازې لوی شوی دی.",
+  "encryption.directory.howFool": "د دې لپاره چې داسې کیلي دننه کړي چې د {name} نه ده، Parley باید مختلفو خلکو ته مختلف لیستونه وښیي. ستاسو اپلیکېشن دا ګوري.",
+  "encryption.directory.howOwn": "د {name} اپلیکېشن د خپل حساب لپاره لیست څاري او که کومه داسې کیلي ښکاره شي چې د دوی له وسیلو څخه نه ده، دوی خبروي. ستاسو اپلیکېشن ستاسو لپاره همدا کوي.",
+  "encryption.directory.howFoot": "دا په شا کې پخپله کېږي. د خوندیتوب شمېرو مخامخ پرتله کول لا هم تر ټولو پیاوړې کتنه ده.",
+  "business.mark": "سوداګري",
+  "business.markLabel": "د سوداګرۍ حساب",
+  "business.hours": "وختونه",
+  "business.openNow": "اوس پرانیستی دی",
+  "business.closedNow": "اوس تړل شوی دی",
+  "business.awayNow": "اوس شتون نلري",
+  "business.closesAt": "په {time} تړل کېږي",
+  "business.opensToday": "نن په {time} پرانیستل کېږي",
+  "business.opensTomorrow": "سبا په {time} پرانیستل کېږي",
+  "business.opensOn": "{day} په {time} پرانیستل کېږي",
+  "business.allDay": "۲۴ ساعته پرانیستی",
+  "business.closedDay": "تړل شوی",
   "business.dayHours": "{open} – {close}", // en
-  "business.theirTime": "Times are {city} time", // en
-  "business.address": "Address", // en
-  "business.website": "Website", // en
-  "business.email": "Email", // en
-  "business.catalogue": "Catalogue", // en
-  "business.catalogueCount_one": "{count} item", // en
-  "business.catalogueCount_other": "{count} items", // en
-  "business.catalogueEmpty": "Nothing in the catalogue yet.", // en
-  "business.catalogueFailed": "The catalogue didn’t load.", // en
-  "business.publicNote": "A business profile is public. Your chats with a business are end-to-end encrypted, like every chat on Parley.", // en
-  "business.item.ask": "Ask about this", // en
-  "business.item.openLink": "Open link", // en
-  "business.item.noPrice": "Ask for price", // en
-  "business.item.photo": "Photo {n} of {count}", // en
-  "business.item.open": "Open {name}", // en
-  "business.labels": "Labels", // en
-  "business.labelsNone": "None", // en
-  "mediaDownload.title": "Media auto-download", // en
-  "mediaDownload.default": "Default", // en
-  "mediaDownload.always": "Always", // en
-  "mediaDownload.never": "Never", // en
-  "mediaDownload.defaultSub": "As your lists in Settings say for each network", // en
-  "mediaDownload.alwaysSub": "Photos, videos, audio and documents load by themselves on any network", // en
-  "mediaDownload.alwaysGroupSub": "Everything loads by itself on any network, from everyone here, contacts or not", // en
-  "mediaDownload.neverSub": "Everything waits until you tap it", // en
-  "mediaDownload.rowDefault": "Default: as Settings says", // en
-  "mediaDownload.rowAlways": "Always: loads by itself", // en
-  "mediaDownload.rowNever": "Never: waits for a tap", // en
-  "mediaDownload.note": "Your own media always shows. A file over 100 MB always waits for a tap.", // en
-  "mediaDownload.waitingNote": "Until you accept this chat, media from people who aren’t your contacts waits for a tap, whatever you pick here.", // en
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "business.theirTime": "وختونه د {city} د وخت له مخې دي",
+  "business.address": "پته",
+  "business.website": "ویب پاڼه",
+  "business.email": "بریښنالیک",
+  "business.catalogue": "کتلاګ",
+  "business.catalogueCount_one": "{count} توکی",
+  "business.catalogueCount_other": "{count} توکي",
+  "business.catalogueEmpty": "په کتلاګ کې تر اوسه هیڅ نشته.",
+  "business.catalogueFailed": "کتلاګ ونه بارېد.",
+  "business.publicNote": "د سوداګرۍ پروفایل عام دی. له یوې سوداګرۍ سره ستاسو چټونه د Parley د هر چټ په څېر له سره تر پایه انکرپت دي.",
+  "business.item.ask": "د دې په اړه وپوښتئ",
+  "business.item.openLink": "لینک پرانیزئ",
+  "business.item.noPrice": "بیه وپوښتئ",
+  "business.item.photo": "عکس {n} له {count} څخه",
+  "business.item.open": "{name} پرانیزئ",
+  "business.labels": "لیبلونه",
+  "business.labelsNone": "هیڅ",
 };

@@ -14,6 +14,13 @@ export const cs: Translation<typeof en> = {
   "members_one": "{count} člen",
   "members_other": "{count} členů",
   "members_few": "{count} členové",
+  "membersSeeAll_one": "See all {count}", // en
+  "membersSeeAll_other": "See all {count}", // en
+  "membersSeeAllHint": "Search by name or username", // en
+  "membersSearch": "Search members", // en
+  "membersNoMatch": "No member matches “{query}”", // en
+  "membersFound_one": "{count} member found", // en
+  "membersFound_other": "{count} members found", // en
   "subtitle.group_one": "Skupina · {count} člen",
   "subtitle.group_other": "Skupina · {count} členů",
   "subtitle.group_few": "Skupina · {count} členové",
@@ -208,6 +215,11 @@ export const cs: Translation<typeof en> = {
   "translate.tipOne": "Jednu zprávu přeložíte tak, že ji podržíte a pak zvolíte Přeložit.",
   "translate.tipOriginal": "Pod překladem klepněte na Zobrazit originál a uvidíte slova tak, jak byla odeslána.",
   "translate.tipPrivacy": "Překlad zajišťuje překladatelská služba Parley. Výsledek vidíte jen vy a vaše vlastní zprávy se odesílají tak, jak jste je napsali.",
+  "translate.tipDevice": "Pokud je to možné, překládá toto zařízení, takže slova zůstávají na něm. Výsledek vidíte jen vy a vaše vlastní zprávy se odesílají tak, jak jste je napsali.",
+  "translate.server": "Použít server Parley",
+  "translate.serverOn": "Když to toto zařízení nezvládne, slova se odešlou na server Parley, který nic neuchovává.",
+  "translate.serverOff": "Překládá jen toto zařízení. Zprávy, které nezvládne, zůstanou beze změny.",
+  "translate.serverAsk": "Parley se zeptá, když toto zařízení poprvé nedokáže zprávu přeložit.",
   "privacy.name": "Soukromí chatu",
   "privacy.onShort": "Bez exportu, přeposílání a ukládání médií",
   "privacy.offShort": "Zakázat export, přeposílání a ukládání médií",
@@ -330,6 +342,19 @@ export const cs: Translation<typeof en> = {
   "notify.vibrateLong": "Dlouhé",
   "notify.vibrateNone": "Toto zařízení pro Parley nevibruje. Volba se přesto uplatní na vašem telefonu.",
   "notify.vibrateHint": "Zpráva v tomto chatu takto zavibruje, když je Parley otevřený, a upozornění také, kde to telefon umožňuje.",
+  "mediaDownload.title": "Automatické stahování médií",
+  "mediaDownload.default": "Výchozí",
+  "mediaDownload.always": "Vždy",
+  "mediaDownload.never": "Nikdy",
+  "mediaDownload.defaultSub": "Podle seznamů v Nastavení pro každou síť",
+  "mediaDownload.alwaysSub": "Fotografie, videa, zvuky a dokumenty se načítají samy v jakékoli síti",
+  "mediaDownload.alwaysGroupSub": "Vše se načítá samo v jakékoli síti, od všech tady, ať jsou ve vašich kontaktech, nebo ne",
+  "mediaDownload.neverSub": "Vše čeká, dokud na to neklepnete",
+  "mediaDownload.rowDefault": "Výchozí: podle Nastavení",
+  "mediaDownload.rowAlways": "Vždy: načítá se samo",
+  "mediaDownload.rowNever": "Nikdy: čeká na klepnutí",
+  "mediaDownload.note": "Vaše vlastní média se zobrazují vždy. Soubor větší než 100 MB vždy čeká na klepnutí.",
+  "mediaDownload.waitingNote": "Dokud tento chat nepřijmete, média od lidí, kteří nejsou vašimi kontakty, čekají na klepnutí, ať zvolíte cokoli.",
   "notify.summary": "{tone} · vibrace: {vibration}",
   "notify.note": "Platí jen pro tento chat, na všech vašich zařízeních. Upozornění při zavřeném Parley používají vlastní zvuk telefonu a při nastavení Tichý přicházejí potichu.",
   "common.title_one": "{count} společná skupina",
@@ -367,74 +392,51 @@ export const cs: Translation<typeof en> = {
   "encryption.scan.otherBody": "Požádejte uživatele {name}, aby otevřel bezpečnostní číslo vašeho chatu a ukázal kód.",
   "encryption.scan.noCamera": "Kamera není k dispozici",
   "encryption.scan.noCameraBody": "Povolte Parley přístup ke kameře, nebo místo toho porovnejte čísla s uživatelem {name}.",
-  "encryption.directory.checking": "Checking Parley’s key directory…", // en
-  "encryption.directory.checked": "Checked in Parley’s key directory · {when}", // en
-  "encryption.directory.unchecked": "Not checked in Parley’s key directory yet", // en
-  "encryption.directory.how": "How this works", // en
-  "encryption.directory.failed": "These keys don’t match Parley’s key directory", // en
-  "encryption.directory.failedBody": "Your app couldn’t confirm that the keys it was given for {name} are the ones Parley lists for everyone. Compare safety numbers in person before you share anything private.", // en
-  "encryption.directory.howTitle": "Key directory", // en
-  "encryption.directory.howHeading": "Everyone sees the same list of keys", // en
-  "encryption.directory.howIntro": "Your app checked that the keys it uses to encrypt to {name} are in Parley’s key directory.", // en
-  "encryption.directory.howFailed": "This time the check failed: the keys your app was given for {name} weren’t in the list everyone sees, or the list wasn’t the one your app saw before.", // en
-  "encryption.directory.howList": "The key directory is a public list of every key Parley hands out. Keys are only ever added to it. Nothing in it can be changed or taken out.", // en
-  "encryption.directory.howSame": "Everyone’s app sees the same list. Each time yours looks, it checks that the list has only grown since the last time.", // en
-  "encryption.directory.howFool": "To slip in a key that isn’t {name}’s, Parley would have to show different lists to different people. Your app checks for that.", // en
-  "encryption.directory.howOwn": "{name}’s app watches the list for their own account and warns them if a key shows up that isn’t one of their devices. Yours does the same for you.", // en
-  "encryption.directory.howFoot": "This happens on its own, in the background. Comparing safety numbers in person is still the surest check.", // en
-  "translate.tipDevice": "This device does the translating when it can, so the words stay on it. Only you see the result, and your own messages go as you wrote them.", // en
-  "translate.server": "Use Parley’s server", // en
-  "translate.serverOn": "When this device can’t, the words go to Parley’s server, which keeps nothing.", // en
-  "translate.serverOff": "Only this device translates. Messages it can’t do stay as they are.", // en
-  "translate.serverAsk": "Parley asks the first time this device can’t translate a message.", // en
-  "business.mark": "Business", // en
-  "business.markLabel": "Business account", // en
-  "business.hours": "Hours", // en
-  "business.openNow": "Open now", // en
-  "business.closedNow": "Closed now", // en
-  "business.awayNow": "Away right now", // en
-  "business.closesAt": "Closes at {time}", // en
-  "business.opensToday": "Opens today at {time}", // en
-  "business.opensTomorrow": "Opens tomorrow at {time}", // en
-  "business.opensOn": "Opens {day} at {time}", // en
-  "business.allDay": "Open 24 hours", // en
-  "business.closedDay": "Closed", // en
+  "encryption.directory.checking": "Kontrola adresáře klíčů Parley…",
+  "encryption.directory.checked": "Zkontrolováno v adresáři klíčů Parley · {when}",
+  "encryption.directory.unchecked": "Zatím nezkontrolováno v adresáři klíčů Parley",
+  "encryption.directory.how": "Jak to funguje",
+  "encryption.directory.failed": "Tyto klíče neodpovídají adresáři klíčů Parley",
+  "encryption.directory.failedBody": "Vaše aplikace nemohla potvrdit, že klíče, které dostala pro uživatele {name}, jsou ty, které Parley uvádí pro všechny. Než sdílíte něco soukromého, porovnejte bezpečnostní čísla osobně.",
+  "encryption.directory.howTitle": "Adresář klíčů",
+  "encryption.directory.howHeading": "Všichni vidí stejný seznam klíčů",
+  "encryption.directory.howIntro": "Vaše aplikace ověřila, že klíče, kterými šifruje zprávy pro uživatele {name}, jsou v adresáři klíčů Parley.",
+  "encryption.directory.howFailed": "Tentokrát kontrola selhala: klíče, které vaše aplikace dostala pro uživatele {name}, nebyly v seznamu, který vidí všichni, nebo seznam nebyl tím, který vaše aplikace viděla dříve.",
+  "encryption.directory.howList": "Adresář klíčů je veřejný seznam všech klíčů, které Parley vydává. Klíče se do něj pouze přidávají. Nic v něm nelze změnit ani odebrat.",
+  "encryption.directory.howSame": "Aplikace každého vidí stejný seznam. Ta vaše při každém nahlédnutí kontroluje, že seznam od minula jen přibyl.",
+  "encryption.directory.howFool": "Aby bylo možné podstrčit klíč, který nepatří uživateli {name}, muselo by se různým lidem ukazovat různé seznamy. Vaše aplikace to kontroluje.",
+  "encryption.directory.howOwn": "Aplikace uživatele {name} sleduje seznam kvůli jeho vlastnímu účtu a upozorní ho, pokud se objeví klíč, který nepatří žádnému z jeho zařízení. Ta vaše dělá totéž pro vás.",
+  "encryption.directory.howFoot": "Děje se to samo, na pozadí. Osobní porovnání bezpečnostních čísel je pořád nejjistější kontrola.",
+  "business.mark": "Firma",
+  "business.markLabel": "Firemní účet",
+  "business.hours": "Otevírací doba",
+  "business.openNow": "Právě otevřeno",
+  "business.closedNow": "Právě zavřeno",
+  "business.awayNow": "Právě nepřítomni",
+  "business.closesAt": "Zavírá v {time}",
+  "business.opensToday": "Dnes otevírá v {time}",
+  "business.opensTomorrow": "Zítra otevírá v {time}",
+  "business.opensOn": "Otevírá {day} v {time}",
+  "business.allDay": "Otevřeno nonstop",
+  "business.closedDay": "Zavřeno",
   "business.dayHours": "{open} – {close}", // en
-  "business.theirTime": "Times are {city} time", // en
-  "business.address": "Address", // en
-  "business.website": "Website", // en
-  "business.email": "Email", // en
-  "business.catalogue": "Catalogue", // en
-  "business.catalogueCount_one": "{count} item", // en
-  "business.catalogueCount_other": "{count} items", // en
-  "business.catalogueEmpty": "Nothing in the catalogue yet.", // en
-  "business.catalogueFailed": "The catalogue didn’t load.", // en
-  "business.publicNote": "A business profile is public. Your chats with a business are end-to-end encrypted, like every chat on Parley.", // en
-  "business.item.ask": "Ask about this", // en
-  "business.item.openLink": "Open link", // en
-  "business.item.noPrice": "Ask for price", // en
-  "business.item.photo": "Photo {n} of {count}", // en
-  "business.item.open": "Open {name}", // en
-  "business.labels": "Labels", // en
-  "business.labelsNone": "None", // en
-  "mediaDownload.title": "Media auto-download", // en
-  "mediaDownload.default": "Default", // en
-  "mediaDownload.always": "Always", // en
-  "mediaDownload.never": "Never", // en
-  "mediaDownload.defaultSub": "As your lists in Settings say for each network", // en
-  "mediaDownload.alwaysSub": "Photos, videos, audio and documents load by themselves on any network", // en
-  "mediaDownload.alwaysGroupSub": "Everything loads by itself on any network, from everyone here, contacts or not", // en
-  "mediaDownload.neverSub": "Everything waits until you tap it", // en
-  "mediaDownload.rowDefault": "Default: as Settings says", // en
-  "mediaDownload.rowAlways": "Always: loads by itself", // en
-  "mediaDownload.rowNever": "Never: waits for a tap", // en
-  "mediaDownload.note": "Your own media always shows. A file over 100 MB always waits for a tap.", // en
-  "mediaDownload.waitingNote": "Until you accept this chat, media from people who aren’t your contacts waits for a tap, whatever you pick here.", // en
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "business.theirTime": "Časy podle místního času: {city}",
+  "business.address": "Adresa",
+  "business.website": "Web",
+  "business.email": "E-mail",
+  "business.catalogue": "Katalog",
+  "business.catalogueCount_one": "{count} položka",
+  "business.catalogueCount_other": "{count} položek",
+  "business.catalogueCount_few": "{count} položky",
+  "business.catalogueCount_many": "{count} položky",
+  "business.catalogueEmpty": "V katalogu zatím nic není.",
+  "business.catalogueFailed": "Katalog se nenačetl.",
+  "business.publicNote": "Firemní profil je veřejný. Vaše chaty s firmou jsou šifrované end-to-end jako každý chat v Parley.",
+  "business.item.ask": "Zeptat se na to",
+  "business.item.openLink": "Otevřít odkaz",
+  "business.item.noPrice": "Zeptejte se na cenu",
+  "business.item.photo": "Fotografie {n} z {count}",
+  "business.item.open": "Otevřít: {name}",
+  "business.labels": "Štítky",
+  "business.labelsNone": "Žádné",
 };

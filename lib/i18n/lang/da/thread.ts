@@ -159,24 +159,24 @@ export const da: Translation<typeof en> = {
   "event.remind.formHint": "Alle, der svarer Deltager, bliver mindet på det tidspunkt. Hver person kan ændre sin egen.",
   "event.withGuests_one": "{name} +{count}", // en
   "event.withGuests_other": "{name} +{count}", // en
-  "event.repeat.weekly": "Every week", // en
-  "event.repeat.monthly": "Every month", // en
-  "event.repeat.none": "Doesn’t repeat", // en
-  "event.repeat.label": "Repeats", // en
-  "event.theirTime": "{time} in {place}, {name}’s time", // en
-  "event.yourZoneTime": "{time} in {place}, where you made it", // en
-  "event.guests_one": "Bringing {count} guest", // en
-  "event.guests_other": "Bringing {count} guests", // en
-  "event.guestLess": "One guest fewer", // en
-  "event.guestMore": "One more guest", // en
-  "event.joinCall": "Join call", // en
-  "event.details": "What’s it about? (optional)", // en
-  "event.ends": "Ends", // en
-  "event.endsBefore": "It has to end after it starts.", // en
-  "event.allowGuests": "Guests can bring someone", // en
-  "event.callLink": "Add a call link", // en
-  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
-  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.repeat.weekly": "Hver uge",
+  "event.repeat.monthly": "Hver måned",
+  "event.repeat.none": "Gentages ikke",
+  "event.repeat.label": "Gentages",
+  "event.theirTime": "{time} i {place}, {name}s tid",
+  "event.yourZoneTime": "{time} i {place}, hvor du oprettede den",
+  "event.guests_one": "Tager {count} gæst med",
+  "event.guests_other": "Tager {count} gæster med",
+  "event.guestLess": "En gæst færre",
+  "event.guestMore": "Endnu en gæst",
+  "event.joinCall": "Deltag i opkald",
+  "event.details": "Hvad handler det om? (valgfrit)",
+  "event.ends": "Slutter",
+  "event.endsBefore": "Den skal slutte efter, den starter.",
+  "event.allowGuests": "Gæster må tage nogen med",
+  "event.callLink": "Tilføj et opkaldslink",
+  "event.callLinkNote": "Folk kan deltage i et Parley-videoopkald til den fra begivenheden.",
+  "event.callLinkFailed": "Opkaldslinket kunne ikke oprettes. Begivenheden blev ikke sendt.",
   "event.calendar.action": "Føj til kalender",
   "event.calendar.title": "Føj til kalender",
   "event.calendar.google": "Google Kalender",
@@ -222,6 +222,21 @@ export const da: Translation<typeof en> = {
   "voice.pause": "Sæt talebesked på pause",
   "voice.yours": "Din talebesked",
   "voice.transcript": "Udskrift",
+  "voice.transcribe": "Transskribér",
+  "voice.transcriptHere": "Udskrift, skrevet på denne enhed",
+  "voice.transcribing": "Transskriberer…",
+  "voice.transcribingPercent": "Transskriberer… {percent}",
+  "voice.gettingReady": "Gør {language} klar på denne enhed…",
+  "voice.gettingReadyPhone": "Gør {language} klar på denne telefon…",
+  "voice.readyLater": "{language} bliver downloadet til denne telefon. Prøv igen om lidt.",
+  "voice.cantPhone": "Denne telefon kan endnu ikke transskribere talebeskeder",
+  "voice.cantBrowser": "Denne browser kan endnu ikke transskribere talebeskeder",
+  "voice.cantLanguage": "Denne enhed kan endnu ikke transskribere {language}",
+  "voice.cantLanguagePhone": "Denne telefon kan endnu ikke transskribere {language}",
+  "voice.noWords": "Der blev ikke hørt nogen ord i denne talebesked.",
+  "voice.tooLong": "Denne talebesked er for lang til at blive transskriberet på denne telefon.",
+  "voice.needsMicrophone": "Android tillader kun Parley at transskribere talebeskeder med tilladelse til mikrofonen.",
+  "voice.transcribeFailed": "Denne talebesked kunne ikke transskriberes. Prøv igen om et øjeblik.",
   "voice.theirs": "En talebesked",
   "voice.record": "Optag en talebesked",
   "voice.recording": "Optager…",
@@ -261,6 +276,8 @@ export const da: Translation<typeof en> = {
   "videoNote.theirs": "En videobesked",
   "mention.message": "Skriv til {name}",
   "mention.everyone": "Alle i denne gruppe",
+  "mention.tag_one": "Nævn · {count} person",
+  "mention.tag_other": "Nævn · {count} personer",
   "mention.list": "Nævn nogen",
   "composer.placeholder": "Besked",
   "composer.editPlaceholder": "Redigér besked",
@@ -464,6 +481,8 @@ export const da: Translation<typeof en> = {
   "forward.manyNote": "Videresendt mange gange. For at dæmpe rygter kan den kun sendes til én chat ad gangen.",
   "forward.limitChats": "Du kan videresende til op til {count} chats ad gangen",
   "forward.limitGroups": "En videresendt besked kan kun sendes til én gruppe ad gangen",
+  "forward.viralOff": "I denne gruppe kan kun admins dele beskeder, der er videresendt mange gange",
+  "forward.viralOffShort": "Kun admins kan dele denne her",
   "forward.noMatch": "Ingen chats matcher „{query}“",
   "forward.noChats": "Ingen chats at videresende til endnu",
   "forward.doneChats_one": "Videresendt til {count} chat",
@@ -572,7 +591,7 @@ export const da: Translation<typeof en> = {
   "pay.form.total": "I alt",
   "pay.form.amount": "Beløb",
   "pay.form.limit": "Op til {max} pr. betaling",
-  "pay.form.each_one": "{each} from {count} person", // en
+  "pay.form.each_one": "{each} fra {count} person",
   "pay.form.each_other": "{each} hver fra {count} personer",
   "pay.form.eachWithYou_one": "{each} hver, delt med dig i {count} del",
   "pay.form.eachWithYou_other": "{each} hver, delt med dig i {count} dele",
@@ -707,7 +726,24 @@ export const da: Translation<typeof en> = {
   "pdf.share": "Del",
   "pdf.zoomIn": "Zoom ind",
   "pdf.zoomOut": "Zoom ud",
+  "pdf.copyText": "Kopiér tekst",
+  "pdf.textCopied": "Tekst kopieret",
+  "pdf.copyFailed": "Teksten kunne ikke kopieres",
   "pdf.label": "{name}, PDF", // en
+  "pdf.find.open": "Find i dokument",
+  "pdf.find.label": "Find i dokument",
+  "pdf.find.placeholder": "Find i dokument",
+  "pdf.find.close": "Luk søgning",
+  "pdf.find.next": "Næste match",
+  "pdf.find.previous": "Forrige match",
+  "pdf.find.count": "{n} af {count}",
+  "pdf.find.countMore": "{n} af {count}+",
+  "pdf.find.none": "Ingen match",
+  "pdf.find.searching": "Søger…",
+  "pdf.pages.show": "Sider",
+  "pdf.pages.page": "Side {n}",
+  "pdf.pages.hits_one": "Side {n}, {count} match",
+  "pdf.pages.hits_other": "Side {n}, {count} match",
   "doc.viewerLabel": "{name}", // en
   "doc.noPreview": "Parley kan ikke vise denne filtype. Åbn den i en anden app, eller gem den.",
   "doc.openElsewhere": "Åbn i en anden app",
@@ -715,8 +751,17 @@ export const da: Translation<typeof en> = {
   "doc.cutShort": "Viser starten af en lang fil. Gem den for at se det hele.",
   "pinSheet.always": "Indtil jeg frigør den",
   "pinned.noEnd": "Indtil nogen frigør den",
-  "pinNotice": "{name} pinned a message", // en
-  "pinNoticeYou": "You pinned a message", // en
+  "linkCheck.title": "Tjek lige dette link først",
+  "linkCheck.lookalike": "Det bruger {brand}s navn, men fører til {host}, som ikke er et {brand}-websted. Svindellinks låner ofte navnet på en bank eller en app.",
+  "linkCheck.letters": "Adressen bruger bogstaver fra et andet alfabet, der ligner vores. Det er et almindeligt trick for at udgive sig for et websted, du kender.",
+  "linkCheck.number": "Det fører til et rent tal i stedet for et websteds navn, hvilket rigtige banker og butikker ikke bruger.",
+  "linkCheck.short": "Det er et forkortet link, så du kan ikke se, hvor det fører hen, før det åbnes.",
+  "linkCheck.app": "Det downloader en appfil. En app fra en besked kan overtage din telefon.",
+  "linkCheck.note": "Parley tjekker links på din telefon. Intet om dette link blev sendt nogen steder hen.",
+  "linkCheck.open": "Åbn alligevel",
+  "linkCheck.cancel": "Åbn ikke",
+  "pinNotice": "{name} fastgjorde en besked",
+  "pinNoticeYou": "Du fastgjorde en besked",
   "poll.ends": "Afstemningen lukker",
   "poll.end.never": "Aldrig",
   "poll.end.hour": "Om 1 time",
@@ -725,84 +770,39 @@ export const da: Translation<typeof en> = {
   "poll.end.week": "Om 7 dage",
   "poll.endsAt": "{choice} · Lukker {when}",
   "poll.closed": "Afstemningen er lukket",
-  "poll.closes": "Closes {when}", // en
+  "poll.closes": "Lukker {when}",
   "poll.quiz": "Quiz", // en
-  "poll.hiddenVoters": "Votes are anonymous", // en
-  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
-  "poll.viewResults": "View results", // en
-  "poll.addedBy": "added by {name}", // en
-  "poll.addYours": "Your option", // en
-  "poll.optionExists": "That option is already in the poll", // en
-  "poll.why": "Why:", // en
-  "poll.answerToSee": "Answer to see the results", // en
-  "poll.rightAnswer": "Right answer", // en
+  "poll.hiddenVoters": "Stemmer er anonyme",
+  "poll.hiddenNote": "Denne afstemning viser ikke, hvem der har stemt, ikke engang for den, der oprettede den.",
+  "poll.viewResults": "Se resultater",
+  "poll.addedBy": "tilføjet af {name}",
+  "poll.addYours": "Din valgmulighed",
+  "poll.optionExists": "Den valgmulighed er allerede i afstemningen",
+  "poll.why": "Hvorfor:",
+  "poll.answerToSee": "Svar for at se resultaterne",
+  "poll.rightAnswer": "Rigtigt svar",
   "poll.quizMode": "Quiz", // en
-  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
-  "poll.pickRight": "Mark {option} as the right answer", // en
-  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
-  "poll.explain": "Why it’s right (optional)", // en
-  "poll.hideVoters": "Hide who voted", // en
-  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
-  "poll.letAdd": "Let people add options", // en
+  "poll.quizModeNote": "Vælg det rigtige svar. Folk ser det, når de har svaret, og kan ikke ændre deres svar.",
+  "poll.pickRight": "Markér {option} som det rigtige svar",
+  "poll.pickRightFirst": "Tryk på cirklen ved siden af det rigtige svar",
+  "poll.explain": "Hvorfor det er rigtigt (valgfrit)",
+  "poll.hideVoters": "Skjul, hvem der har stemt",
+  "poll.hideVotersNote": "Alle kan se, hvor mange der har stemt på hver valgmulighed, men ikke hvem.",
+  "poll.letAdd": "Lad folk tilføje valgmuligheder",
   "keyChanged": "{name}s sikkerhedsnummer er ændret. Tryk for at tjekke det.",
-  "pdf.copyText": "Copy text", // en
-  "pdf.textCopied": "Text copied", // en
-  "pdf.copyFailed": "Couldn’t copy the text", // en
-  "pdf.find.open": "Find in document", // en
-  "pdf.find.label": "Find in document", // en
-  "pdf.find.placeholder": "Find in document", // en
-  "pdf.find.close": "Close find", // en
-  "pdf.find.next": "Next match", // en
-  "pdf.find.previous": "Previous match", // en
-  "pdf.find.count": "{n} of {count}", // en
-  "pdf.find.countMore": "{n} of {count}+", // en
-  "pdf.find.none": "No matches", // en
-  "pdf.find.searching": "Searching…", // en
-  "pdf.pages.show": "Pages", // en
-  "pdf.pages.page": "Page {n}", // en
-  "pdf.pages.hits_one": "Page {n}, {count} match", // en
-  "pdf.pages.hits_other": "Page {n}, {count} matches", // en
-  "linkCheck.title": "Check this link first", // en
-  "linkCheck.lookalike": "It uses {brand}’s name, but it goes to {host}, which isn’t a {brand} website. Scam links often borrow a bank’s or an app’s name.", // en
-  "linkCheck.letters": "Its address uses letters from another alphabet that look like ours. It’s a common trick to pass for a website you know.", // en
-  "linkCheck.number": "It goes to a bare number instead of a website’s name, which real banks and shops don’t use.", // en
-  "linkCheck.short": "It’s a shortened link, so you can’t see where it goes until it opens.", // en
-  "linkCheck.app": "It downloads an app file. An app from a message can take over your phone.", // en
-  "linkCheck.note": "Parley checks links on your phone. Nothing about this link was sent anywhere.", // en
-  "linkCheck.open": "Open anyway", // en
-  "linkCheck.cancel": "Don’t open", // en
-  "mention.tag_one": "Tag · {count} person", // en
-  "mention.tag_other": "Tag · {count} people", // en
-  "voice.transcribe": "Transcribe", // en
-  "voice.transcriptHere": "Transcript, written down on this device", // en
-  "voice.transcribing": "Writing it down…", // en
-  "voice.transcribingPercent": "Writing it down… {percent}", // en
-  "voice.gettingReady": "Getting {language} ready on this device…", // en
-  "voice.gettingReadyPhone": "Getting {language} ready on this phone…", // en
-  "voice.readyLater": "{language} is downloading to this phone. Try again in a little while.", // en
-  "voice.cantPhone": "This phone can’t write down voice messages yet", // en
-  "voice.cantBrowser": "This browser can’t write down voice messages yet", // en
-  "voice.cantLanguage": "This device can’t write down {language} yet", // en
-  "voice.cantLanguagePhone": "This phone can’t write down {language} yet", // en
-  "voice.noWords": "No words were heard in this voice message.", // en
-  "voice.tooLong": "This voice message is too long to write down on this phone.", // en
-  "voice.needsMicrophone": "Android lets Parley write down voice messages only with the microphone permission.", // en
-  "voice.transcribeFailed": "This voice message couldn’t be written down. Try again in a moment.", // en
-  "forward.viralOff": "In this group, only admins can share messages forwarded many times", // en
-  "forward.viralOffShort": "Only admins can share this here", // en
-  "preview.product": "Item", // en
-  "preview.productNamed": "Item · {name}", // en
+  "preview.product": "Vare",
+  "preview.productNamed": "Vare · {name}",
   "business.headerLine": "{category} · {seen}", // en
-  "business.greetingNote": "From {name}’s business profile, shown by your app. It isn’t a message, so nothing in your chat changes.", // en
-  "business.awayTitle": "{name} is away", // en
-  "business.awayHide": "Hide", // en
-  "business.asking": "Asking about", // en
-  "business.product.view": "View", // en
-  "business.quick.list": "Quick replies", // en
-  "business.quick.manage": "Manage", // en
-  "business.attach": "Catalogue", // en
-  "business.sendTitle": "Send an item", // en
-  "business.sendEmpty": "Your catalogue is empty. Add items in Settings, under Business tools.", // en
-  "business.sendOpen": "Open Business tools", // en
-  "business.sendFailed": "Your catalogue didn’t load. Try again.", // en
+  "business.greetingNote": "Fra {name}s forretningsprofil, vist af din app. Det er ikke en besked, så intet ændres i din chat.",
+  "business.awayTitle": "{name} er fraværende",
+  "business.awayHide": "Skjul",
+  "business.asking": "Spørger om",
+  "business.product.view": "Se",
+  "business.quick.list": "Hurtige svar",
+  "business.quick.manage": "Administrer",
+  "business.attach": "Katalog",
+  "business.sendTitle": "Send en vare",
+  "business.sendEmpty": "Dit katalog er tomt. Tilføj varer under Indstillinger → Forretningsværktøjer.",
+  "business.sendOpen": "Åbn forretningsværktøjer",
+  "business.sendFailed": "Dit katalog kunne ikke indlæses. Prøv igen.",
 };

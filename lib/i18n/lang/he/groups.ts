@@ -67,8 +67,8 @@ export const he: Translation<typeof en> = {
   "admin.onlyAdmins": "רק מנהלים",
   "admin.note": "למנהלים תמיד מותר לעשות את כל אלה. השינויים מופיעים בקבוצה לכולם.",
   "admin.tags": "הגדרת תגיות חבר",
-  "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
+  "admin.viral": "שיתוף הודעות שהועברו פעמים רבות",
+  "admin.viralText": "הודעות שרשרת ושמועות מגיעות לרוב עם התווית “הועברה פעמים רבות”. כשבוחרים “רק מנהלים”, חברים אחרים לא יכולים להעביר אותן לקבוצה הזו.",
   "admin.tagsText": "כולם: כל חבר מגדיר לעצמו תגית, ומנהלים יכולים להגדיר תגית לכל אחד. רק מנהלים: רק מנהלים מגדירים תגיות.",
   "tags.yours": "תגית החבר שלך",
   "tags.addHint": "תווית קצרה לצד השם שלך כאן, כמו “גזבר”",

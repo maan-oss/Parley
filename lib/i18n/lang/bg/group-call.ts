@@ -46,10 +46,10 @@ export const bg: Translation<typeof en> = {
   "voiceChat.ended": "Гласовият чат приключи",
   "voiceChat.joined_one": "{count} човек се включи",
   "voiceChat.joined_other": "{count} души се включиха",
+  "voiceChat.raiseHand": "Вдигни ръка",
+  "voiceChat.lowerHand": "Свали ръка",
+  "voiceChat.handUp": "Ръката е вдигната",
+  "voiceChat.react": "Реакция",
+  "voiceChat.reactWith": "Реакция с {emoji}",
   "voiceChat.noMic": "Parley се нуждае от микрофона ви, за да се включите в гласовия чат.",
-  "voiceChat.raiseHand": "Raise hand", // en
-  "voiceChat.lowerHand": "Lower hand", // en
-  "voiceChat.handUp": "Hand raised", // en
-  "voiceChat.react": "React", // en
-  "voiceChat.reactWith": "React with {emoji}", // en
 };

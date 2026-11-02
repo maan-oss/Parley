@@ -21,6 +21,7 @@ export const pl: Translation<typeof en> = {
   "playVideo": "Odtwórz film",
   "videoLength": "Film · {length}",
   "tapToLoad": "Dotknij, aby wczytać",
+  "notContact": "Nie ma w Twoich kontaktach",
   "loadPhoto": "Wczytaj zdjęcie",
   "loadPhotos_one": "Wczytaj {count} zdjęcie",
   "loadPhotos_other": "Wczytaj {count} zdjęcia",
@@ -61,7 +62,7 @@ export const pl: Translation<typeof en> = {
   "editor.draw": "Rysuj",
   "editor.tools": "Narzędzia do rysowania",
   "editor.tool.pen": "Pióro",
-  "editor.tool.marker": "Marker", // en
+  "editor.tool.marker": "Zakreślacz",
   "editor.tool.highlighter": "Zakreślacz",
   "editor.tool.ruler": "Linijka (linia prosta)",
   "editor.tool.eraser": "Gumka",
@@ -340,8 +341,7 @@ export const pl: Translation<typeof en> = {
   "scan.filter.color": "Kolor",
   "scan.filter.gray": "Skala szarości",
   "scan.send": "Wyślij",
+  "scan.reading": "Odczytywanie tekstu…",
+  "scan.skipReading": "Pomiń odczytywanie tekstu",
   "viewer.playMotion": "Odtwórz ruch",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

@@ -14,7 +14,7 @@ export const vi: Translation<typeof en> = {
   "search": "Tìm kiếm",
   "loading": "Đang tải…",
   "error": "Lỗi",
-  "menu": "Menu",
+  "menu": "Menu", // en
   "copy": "Sao chép",
   "copied": "Đã sao chép",
   "copyFailed": "Không thể sao chép. Hãy chọn văn bản rồi tự sao chép.",
@@ -32,10 +32,10 @@ export const vi: Translation<typeof en> = {
   "presence.lastSeenToday": "truy cập lần cuối lúc {time} hôm nay",
   "presence.lastSeenYesterday": "truy cập lần cuối lúc {time} hôm qua",
   "presence.lastSeenOn": "truy cập lần cuối vào {date}",
-  "size.bytes": "{n} B",
-  "size.kilobytes": "{n} KB",
-  "size.megabytes": "{n} MB",
-  "size.gigabytes": "{n} GB",
+  "size.bytes": "{n} B", // en
+  "size.kilobytes": "{n} KB", // en
+  "size.megabytes": "{n} MB", // en
+  "size.gigabytes": "{n} GB", // en
   "languageName.en": "Tiếng Anh",
   "languageName.hi": "Tiếng Hindi",
   "languageName.es": "Tiếng Tây Ban Nha",
@@ -109,8 +109,8 @@ export const vi: Translation<typeof en> = {
   "languageAll": "Tất cả ngôn ngữ",
   "languageNone": "Không có ngôn ngữ nào khớp với \"{query}\"",
   "languageButton": "Ngôn ngữ: {name}",
-  "title.page": "{page} · Parley",
-  "title.unread": "({count}) {title}",
+  "title.page": "{page} · Parley", // en
+  "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "Không tìm thấy trang",
   "notFound.title": "Trang này không còn ở đây",
   "notFound.text": "Liên kết có thể bị hỏng, hoặc trang có thể đã được chuyển đi. Các trò chuyện của bạn vẫn ở nơi bạn để lại.",

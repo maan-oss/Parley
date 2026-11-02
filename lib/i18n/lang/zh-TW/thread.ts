@@ -159,24 +159,24 @@ export const zhTW: Translation<typeof en> = {
   "event.remind.formHint": "回答「參加」的每個人都會在那時收到提醒。每個人也可以自行變更。",
   "event.withGuests_one": "{name} +{count}", // en
   "event.withGuests_other": "{name} +{count}", // en
-  "event.repeat.weekly": "Every week", // en
-  "event.repeat.monthly": "Every month", // en
-  "event.repeat.none": "Doesn’t repeat", // en
-  "event.repeat.label": "Repeats", // en
-  "event.theirTime": "{time} in {place}, {name}’s time", // en
-  "event.yourZoneTime": "{time} in {place}, where you made it", // en
-  "event.guests_one": "Bringing {count} guest", // en
-  "event.guests_other": "Bringing {count} guests", // en
-  "event.guestLess": "One guest fewer", // en
-  "event.guestMore": "One more guest", // en
-  "event.joinCall": "Join call", // en
-  "event.details": "What’s it about? (optional)", // en
-  "event.ends": "Ends", // en
-  "event.endsBefore": "It has to end after it starts.", // en
-  "event.allowGuests": "Guests can bring someone", // en
-  "event.callLink": "Add a call link", // en
-  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
-  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.repeat.weekly": "每週",
+  "event.repeat.monthly": "每月",
+  "event.repeat.none": "不重複",
+  "event.repeat.label": "重複",
+  "event.theirTime": "{name}所在時區（{place}）的 {time}",
+  "event.yourZoneTime": "建立活動時所在時區（{place}）的 {time}",
+  "event.guests_one": "帶 {count} 位客人",
+  "event.guests_other": "帶 {count} 位客人",
+  "event.guestLess": "少帶一位客人",
+  "event.guestMore": "多帶一位客人",
+  "event.joinCall": "加入通話",
+  "event.details": "活動內容是什麼？（選填）",
+  "event.ends": "結束",
+  "event.endsBefore": "結束時間必須晚於開始時間。",
+  "event.allowGuests": "允許客人再帶人",
+  "event.callLink": "新增通話連結",
+  "event.callLinkNote": "大家可以從活動中加入 Parley 視訊通話。",
+  "event.callLinkFailed": "無法產生通話連結，活動尚未傳送。",
   "event.calendar.action": "加入行事曆",
   "event.calendar.title": "加入行事曆",
   "event.calendar.google": "Google Calendar", // en
@@ -222,6 +222,21 @@ export const zhTW: Translation<typeof en> = {
   "voice.pause": "暫停語音訊息",
   "voice.yours": "你的語音訊息",
   "voice.transcript": "逐字稿",
+  "voice.transcribe": "轉成文字",
+  "voice.transcriptHere": "已在這台裝置上轉成的文字",
+  "voice.transcribing": "正在轉成文字…",
+  "voice.transcribingPercent": "正在轉成文字… {percent}",
+  "voice.gettingReady": "正在這台裝置上準備{language}…",
+  "voice.gettingReadyPhone": "正在這支手機上準備{language}…",
+  "voice.readyLater": "{language}正在下載到這支手機。請稍後再試。",
+  "voice.cantPhone": "這支手機目前還無法將語音訊息轉成文字",
+  "voice.cantBrowser": "這個瀏覽器目前還無法將語音訊息轉成文字",
+  "voice.cantLanguage": "這台裝置目前還無法將{language}轉成文字",
+  "voice.cantLanguagePhone": "這支手機目前還無法將{language}轉成文字",
+  "voice.noWords": "這則語音訊息中沒有偵測到說話聲。",
+  "voice.tooLong": "這則語音訊息太長，無法在這支手機上轉成文字。",
+  "voice.needsMicrophone": "Android 需要麥克風權限，Parley 才能將語音訊息轉成文字。",
+  "voice.transcribeFailed": "無法將這則語音訊息轉成文字。請稍後再試。",
   "voice.theirs": "一則語音訊息",
   "voice.record": "錄製語音訊息",
   "voice.recording": "錄音中…",
@@ -261,6 +276,8 @@ export const zhTW: Translation<typeof en> = {
   "videoNote.theirs": "一則影片訊息",
   "mention.message": "傳訊給 {name}",
   "mention.everyone": "此群組中的所有人",
+  "mention.tag_one": "提及 · {count} 人",
+  "mention.tag_other": "提及 · {count} 人",
   "mention.list": "提及某人",
   "composer.placeholder": "訊息",
   "composer.editPlaceholder": "編輯訊息",
@@ -464,6 +481,8 @@ export const zhTW: Translation<typeof en> = {
   "forward.manyNote": "已多次轉寄。為減緩謠言散布，一次只能轉寄到一個聊天。",
   "forward.limitChats": "一次最多可轉寄到 {count} 個聊天",
   "forward.limitGroups": "已轉寄的訊息一次只能傳送到一個群組",
+  "forward.viralOff": "在此群組中，只有管理員可以分享被多次轉寄的訊息",
+  "forward.viralOffShort": "這裡只有管理員可以分享",
   "forward.noMatch": "沒有符合「{query}」的聊天",
   "forward.noChats": "目前沒有可轉寄的聊天",
   "forward.doneChats_one": "已轉寄到 {count} 個聊天",
@@ -572,7 +591,7 @@ export const zhTW: Translation<typeof en> = {
   "pay.form.total": "總額",
   "pay.form.amount": "金額",
   "pay.form.limit": "每筆付款最高 {max}",
-  "pay.form.each_one": "{each} from {count} person", // en
+  "pay.form.each_one": "向 {count} 人各收取 {each}",
   "pay.form.each_other": "向 {count} 人各收取 {each}",
   "pay.form.eachWithYou_one": "每人 {each}，連同你共分成 {count} 份",
   "pay.form.eachWithYou_other": "每人 {each}，連同你共分成 {count} 份",
@@ -707,7 +726,24 @@ export const zhTW: Translation<typeof en> = {
   "pdf.share": "分享",
   "pdf.zoomIn": "放大",
   "pdf.zoomOut": "縮小",
+  "pdf.copyText": "複製文字",
+  "pdf.textCopied": "已複製文字",
+  "pdf.copyFailed": "無法複製文字",
   "pdf.label": "{name}，PDF",
+  "pdf.find.open": "在文件中尋找",
+  "pdf.find.label": "在文件中尋找",
+  "pdf.find.placeholder": "在文件中尋找",
+  "pdf.find.close": "關閉尋找",
+  "pdf.find.next": "下一個相符項目",
+  "pdf.find.previous": "上一個相符項目",
+  "pdf.find.count": "第 {n} 項，共 {count} 項",
+  "pdf.find.countMore": "第 {n} 項，共 {count}+ 項",
+  "pdf.find.none": "沒有相符項目",
+  "pdf.find.searching": "搜尋中…",
+  "pdf.pages.show": "頁面",
+  "pdf.pages.page": "第 {n} 頁",
+  "pdf.pages.hits_one": "第 {n} 頁，{count} 個相符項目",
+  "pdf.pages.hits_other": "第 {n} 頁，{count} 個相符項目",
   "doc.viewerLabel": "{name}", // en
   "doc.noPreview": "Parley 無法顯示這種檔案。請用其他應用程式開啟，或將它儲存下來。",
   "doc.openElsewhere": "用其他應用程式開啟",
@@ -715,8 +751,17 @@ export const zhTW: Translation<typeof en> = {
   "doc.cutShort": "目前顯示的是長檔案的開頭。請儲存檔案以查看全部內容。",
   "pinSheet.always": "直到我取消釘選",
   "pinned.noEnd": "直到有人取消釘選",
-  "pinNotice": "{name} pinned a message", // en
-  "pinNoticeYou": "You pinned a message", // en
+  "linkCheck.title": "請先確認這個連結",
+  "linkCheck.lookalike": "它使用了{brand}的名稱，但實際前往的是 {host}，並不是{brand}的網站。詐騙連結常常借用銀行或應用程式的名稱。",
+  "linkCheck.letters": "它的網址使用了外觀與我們的字母相似的其他文字字元。這是冒充你熟悉的網站的常見手法。",
+  "linkCheck.number": "它前往的是一串數字，而不是網站名稱。真正的銀行和商店不會這樣做。",
+  "linkCheck.short": "這是縮短後的連結，打開之前看不出它會前往哪裡。",
+  "linkCheck.app": "它會下載一個應用程式檔案。來自訊息的應用程式可能會控制你的手機。",
+  "linkCheck.note": "Parley 在你的手機上檢查連結。這個連結的任何資訊都沒有傳送出去。",
+  "linkCheck.open": "仍要開啟",
+  "linkCheck.cancel": "不要開啟",
+  "pinNotice": "{name}釘選了一則訊息",
+  "pinNoticeYou": "你釘選了一則訊息",
   "poll.ends": "投票截止時間",
   "poll.end.never": "永不",
   "poll.end.hour": "1 小時後",
@@ -725,84 +770,39 @@ export const zhTW: Translation<typeof en> = {
   "poll.end.week": "7 天後",
   "poll.endsAt": "{choice} · 截止於 {when}",
   "poll.closed": "投票已截止",
-  "poll.closes": "Closes {when}", // en
-  "poll.quiz": "Quiz", // en
-  "poll.hiddenVoters": "Votes are anonymous", // en
-  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
-  "poll.viewResults": "View results", // en
-  "poll.addedBy": "added by {name}", // en
-  "poll.addYours": "Your option", // en
-  "poll.optionExists": "That option is already in the poll", // en
-  "poll.why": "Why:", // en
-  "poll.answerToSee": "Answer to see the results", // en
-  "poll.rightAnswer": "Right answer", // en
-  "poll.quizMode": "Quiz", // en
-  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
-  "poll.pickRight": "Mark {option} as the right answer", // en
-  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
-  "poll.explain": "Why it’s right (optional)", // en
-  "poll.hideVoters": "Hide who voted", // en
-  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
-  "poll.letAdd": "Let people add options", // en
+  "poll.closes": "{when}截止",
+  "poll.quiz": "測驗",
+  "poll.hiddenVoters": "投票為匿名",
+  "poll.hiddenNote": "這項投票不會顯示誰投了票，連建立投票的人也看不到。",
+  "poll.viewResults": "查看結果",
+  "poll.addedBy": "由{name}新增",
+  "poll.addYours": "你的選項",
+  "poll.optionExists": "這個選項已在投票中",
+  "poll.why": "原因：",
+  "poll.answerToSee": "作答後即可查看結果",
+  "poll.rightAnswer": "正確答案",
+  "poll.quizMode": "測驗",
+  "poll.quizModeNote": "選出正確答案。大家作答後才會看到答案，且無法更改自己的答案。",
+  "poll.pickRight": "將 {option} 設為正確答案",
+  "poll.pickRightFirst": "點選正確答案旁邊的圓圈",
+  "poll.explain": "為什麼正確（選填）",
+  "poll.hideVoters": "隱藏投票者",
+  "poll.hideVotersNote": "所有人都能看到每個選項的得票數，但看不到是誰投的。",
+  "poll.letAdd": "允許其他人新增選項",
   "keyChanged": "{name} 的安全號碼已變更。點選即可查看。",
-  "pdf.copyText": "Copy text", // en
-  "pdf.textCopied": "Text copied", // en
-  "pdf.copyFailed": "Couldn’t copy the text", // en
-  "pdf.find.open": "Find in document", // en
-  "pdf.find.label": "Find in document", // en
-  "pdf.find.placeholder": "Find in document", // en
-  "pdf.find.close": "Close find", // en
-  "pdf.find.next": "Next match", // en
-  "pdf.find.previous": "Previous match", // en
-  "pdf.find.count": "{n} of {count}", // en
-  "pdf.find.countMore": "{n} of {count}+", // en
-  "pdf.find.none": "No matches", // en
-  "pdf.find.searching": "Searching…", // en
-  "pdf.pages.show": "Pages", // en
-  "pdf.pages.page": "Page {n}", // en
-  "pdf.pages.hits_one": "Page {n}, {count} match", // en
-  "pdf.pages.hits_other": "Page {n}, {count} matches", // en
-  "linkCheck.title": "Check this link first", // en
-  "linkCheck.lookalike": "It uses {brand}’s name, but it goes to {host}, which isn’t a {brand} website. Scam links often borrow a bank’s or an app’s name.", // en
-  "linkCheck.letters": "Its address uses letters from another alphabet that look like ours. It’s a common trick to pass for a website you know.", // en
-  "linkCheck.number": "It goes to a bare number instead of a website’s name, which real banks and shops don’t use.", // en
-  "linkCheck.short": "It’s a shortened link, so you can’t see where it goes until it opens.", // en
-  "linkCheck.app": "It downloads an app file. An app from a message can take over your phone.", // en
-  "linkCheck.note": "Parley checks links on your phone. Nothing about this link was sent anywhere.", // en
-  "linkCheck.open": "Open anyway", // en
-  "linkCheck.cancel": "Don’t open", // en
-  "mention.tag_one": "Tag · {count} person", // en
-  "mention.tag_other": "Tag · {count} people", // en
-  "voice.transcribe": "Transcribe", // en
-  "voice.transcriptHere": "Transcript, written down on this device", // en
-  "voice.transcribing": "Writing it down…", // en
-  "voice.transcribingPercent": "Writing it down… {percent}", // en
-  "voice.gettingReady": "Getting {language} ready on this device…", // en
-  "voice.gettingReadyPhone": "Getting {language} ready on this phone…", // en
-  "voice.readyLater": "{language} is downloading to this phone. Try again in a little while.", // en
-  "voice.cantPhone": "This phone can’t write down voice messages yet", // en
-  "voice.cantBrowser": "This browser can’t write down voice messages yet", // en
-  "voice.cantLanguage": "This device can’t write down {language} yet", // en
-  "voice.cantLanguagePhone": "This phone can’t write down {language} yet", // en
-  "voice.noWords": "No words were heard in this voice message.", // en
-  "voice.tooLong": "This voice message is too long to write down on this phone.", // en
-  "voice.needsMicrophone": "Android lets Parley write down voice messages only with the microphone permission.", // en
-  "voice.transcribeFailed": "This voice message couldn’t be written down. Try again in a moment.", // en
-  "forward.viralOff": "In this group, only admins can share messages forwarded many times", // en
-  "forward.viralOffShort": "Only admins can share this here", // en
-  "preview.product": "Item", // en
-  "preview.productNamed": "Item · {name}", // en
+  "preview.product": "商品",
+  "preview.productNamed": "商品 · {name}",
   "business.headerLine": "{category} · {seen}", // en
-  "business.greetingNote": "From {name}’s business profile, shown by your app. It isn’t a message, so nothing in your chat changes.", // en
-  "business.awayTitle": "{name} is away", // en
-  "business.awayHide": "Hide", // en
-  "business.asking": "Asking about", // en
-  "business.product.view": "View", // en
-  "business.quick.list": "Quick replies", // en
-  "business.quick.manage": "Manage", // en
-  "business.attach": "Catalogue", // en
-  "business.sendTitle": "Send an item", // en
-  "business.sendEmpty": "Your catalogue is empty. Add items in Settings, under Business tools.", // en
-  "business.sendOpen": "Open Business tools", // en
-  "business.sendFailed": "Your catalogue didn’t load. Try again.", // en
+  "business.greetingNote": "這是{name}商家檔案中的問候語，由你的應用程式顯示。它不是訊息，因此聊天內容不會改變。",
+  "business.awayTitle": "{name}目前不在",
+  "business.awayHide": "隱藏",
+  "business.asking": "詢問的商品",
+  "business.product.view": "查看",
+  "business.quick.list": "快速回覆",
+  "business.quick.manage": "管理",
+  "business.attach": "商品目錄",
+  "business.sendTitle": "傳送商品",
+  "business.sendEmpty": "你的商品目錄是空的。請到「設定」的「商家工具」新增商品。",
+  "business.sendOpen": "開啟商家工具",
+  "business.sendFailed": "無法載入你的商品目錄。請再試一次。",
 };

@@ -109,8 +109,8 @@ export const ar: Translation<typeof en> = {
   "languageAll": "كل اللغات",
   "languageNone": "لا توجد لغة تطابق «{query}»",
   "languageButton": "اللغة: {name}",
-  "title.page": "{page} · Parley",
-  "title.unread": "({count}) {title}",
+  "title.page": "{page} · Parley", // en
+  "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "الصفحة غير موجودة",
   "notFound.title": "هذه الصفحة غير موجودة هنا",
   "notFound.text": "ربما يكون الرابط معطّلًا أو نُقلت الصفحة. دردشاتك في مكانها كما تركتها.",

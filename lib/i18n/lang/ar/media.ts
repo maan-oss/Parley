@@ -22,6 +22,7 @@ export const ar: Translation<typeof en> = {
   "playVideo": "تشغيل الفيديو",
   "videoLength": "فيديو · {length}",
   "tapToLoad": "انقر للتحميل",
+  "notContact": "ليس من جهات اتصالك",
   "loadPhoto": "تحميل الصورة",
   "loadPhotos_one": "تحميل صورة واحدة",
   "loadPhotos_other": "تحميل {count} صورة",
@@ -340,8 +341,7 @@ export const ar: Translation<typeof en> = {
   "scan.filter.color": "ملوّن",
   "scan.filter.gray": "تدرّج رمادي",
   "scan.send": "إرسال",
+  "scan.reading": "جارٍ قراءة النص…",
+  "scan.skipReading": "تخطي قراءة النص",
   "viewer.playMotion": "تشغيل الحركة",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

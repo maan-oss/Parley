@@ -85,13 +85,13 @@ export const sv: Translation<typeof en> = {
   "favorites.rowTitle": "Favorit",
   "favorites.rowHint": "Visas i Favoriter",
   "folders.new": "Ny mapp",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
+  "folders.auto": "Lägg till automatiskt",
+  "folders.leaveOut": "Utelämna",
+  "folders.rule.groups": "Alla grupper",
+  "folders.rule.direct": "Alla enskilda chattar",
+  "folders.rule.unread": "Alla olästa chattar",
+  "folders.rule.excludeMuted": "Tystade chattar",
+  "folders.rule.excludeRead": "Chattar ni har läst",
   "folders.edit": "Redigera mapp",
   "folders.name": "Mappens namn",
   "folders.chats": "Chattar i den här mappen",
@@ -334,11 +334,11 @@ export const sv: Translation<typeof en> = {
   "select.unfavourited_one": "{count} chatt togs bort från favoriter",
   "select.unfavourited_other": "{count} chattar togs bort från favoriter",
   "alert.reacted": "Reagerade på ert meddelande",
-  "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.on": "Etiketter: {names}",
+  "labels.menu": "Etikettera chatt",
+  "labels.sheetTitle": "Etikettera chatt",
+  "labels.sheetHint": "Bocka för de etiketter som chatten ska ha.",
+  "labels.none": "Ni har inga etiketter än. Skapa en och lägg den på den här chatten.",
+  "labels.new": "Ny etikett",
+  "labels.saved": "Etiketter sparade",
 };

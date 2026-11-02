@@ -85,13 +85,13 @@ export const kk: Translation<typeof en> = {
   "favorites.rowTitle": "Таңдаулы",
   "favorites.rowHint": "Таңдаулыларда көрсетіледі",
   "folders.new": "Жаңа қалта",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
+  "folders.auto": "Өздігінен қосу",
+  "folders.leaveOut": "Қоспау",
+  "folders.rule.groups": "Барлық топтар",
+  "folders.rule.direct": "Барлық жеке чаттар",
+  "folders.rule.unread": "Барлық оқылмаған чаттар",
+  "folders.rule.excludeMuted": "Дыбысы өшірілген чаттар",
+  "folders.rule.excludeRead": "Оқылған чаттар",
   "folders.edit": "Қалтаны өңдеу",
   "folders.name": "Қалта атауы",
   "folders.chats": "Осы қалтадағы чаттар",
@@ -334,11 +334,11 @@ export const kk: Translation<typeof en> = {
   "select.unfavourited_one": "{count} чат таңдаулылардан алынды",
   "select.unfavourited_other": "{count} чат таңдаулылардан алынды",
   "alert.reacted": "Хабарыңызға реакция қойды",
-  "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.on": "Жапсырмалар: {names}",
+  "labels.menu": "Чатқа жапсырма қою",
+  "labels.sheetTitle": "Чатқа жапсырма қою",
+  "labels.sheetHint": "Осы чатта болуы тиіс жапсырмаларды белгілеңіз.",
+  "labels.none": "Әлі жапсырмаңыз жоқ. Жапсырма жасап, оны осы чатқа қойыңыз.",
+  "labels.new": "Жаңа жапсырма",
+  "labels.saved": "Жапсырмалар сақталды",
 };

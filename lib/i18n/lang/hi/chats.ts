@@ -85,6 +85,13 @@ export const hi: Translation<typeof en> = {
   "favorites.rowTitle": "पसंदीदा",
   "favorites.rowHint": "चैट में पसंदीदा के नीचे दिखता है",
   "folders.new": "नया फ़ोल्डर",
+  "folders.auto": "अपने-आप जोड़ें",
+  "folders.leaveOut": "बाहर रखें",
+  "folders.rule.groups": "सभी ग्रुप",
+  "folders.rule.direct": "सभी निजी चैट",
+  "folders.rule.unread": "सभी अपठित चैट",
+  "folders.rule.excludeMuted": "म्यूट की गई चैट",
+  "folders.rule.excludeRead": "आपकी पढ़ी हुई चैट",
   "folders.edit": "फ़ोल्डर बदलें",
   "folders.name": "फ़ोल्डर का नाम",
   "folders.chats": "इस फ़ोल्डर की चैट",
@@ -133,12 +140,12 @@ export const hi: Translation<typeof en> = {
   "desktop.title": "डेस्कटॉप के लिए Parley",
   "desktop.hint": "शुरू करने के लिए कोई चैट चुनें। हर चैट और मैसेज में खोजने के लिए {keys} दबाएँ।",
   "desktop.signedIn": "{name} के रूप में साइन इन है",
-  "keys.ctrl": "Ctrl",
-  "keys.alt": "Alt",
-  "keys.shift": "Shift",
-  "keys.enter": "Enter",
-  "keys.esc": "Esc",
-  "keys.space": "Space",
+  "keys.ctrl": "Ctrl", // en
+  "keys.alt": "Alt", // en
+  "keys.shift": "Shift", // en
+  "keys.enter": "Enter", // en
+  "keys.esc": "Esc", // en
+  "keys.space": "Space", // en
   "new.search": "नाम, यूज़रनेम या फ़ोन नंबर",
   "new.broadcastHint": "एक मैसेज कई लोगों को भेजें",
   "new.contacts": "आपके कॉन्टैक्ट",
@@ -169,7 +176,7 @@ export const hi: Translation<typeof en> = {
   "nav.calls": "कॉल",
   "nav.settings": "सेटिंग्स",
   "nav.updatesNew": "{label}, नए अपडेट हैं",
-  "nav.badgeMax": "{count}+",
+  "nav.badgeMax": "{count}+", // en
   "nav.profile": "आपकी प्रोफ़ाइल",
   "nav.search": "खोजें (Ctrl K)",
   "nav.themeLight": "थीम: लाइट",
@@ -188,7 +195,7 @@ export const hi: Translation<typeof en> = {
   "palette.fromYou": "आप: {text}",
   "palette.contact": "कॉन्टैक्ट",
   "palette.group": "ग्रुप",
-  "palette.messageIn": "{chat} · {sender}",
+  "palette.messageIn": "{chat} · {sender}", // en
   "palette.noMatch": "“{query}” से कुछ भी मेल नहीं खाता।",
   "palette.move": "ऊपर-नीचे जाएँ",
   "palette.open": "खोलें",
@@ -196,7 +203,7 @@ export const hi: Translation<typeof en> = {
   "alert.locked": "लॉक की गई चैट में नया मैसेज",
   "alert.newMessage": "नया मैसेज",
   "alert.mentioned": "{name} ने {chat} में आपको मेंशन किया",
-  "alert.fromSender": "{name}: {text}",
+  "alert.fromSender": "{name}: {text}", // en
   "refreshed": "सब अप टू डेट है",
   "search.archived": "आर्काइव की गई चैट खोजें",
   "search.messages": "मैसेज",
@@ -276,12 +283,12 @@ export const hi: Translation<typeof en> = {
   "reminder.setAt": "मुझे {when} याद दिलाएँ",
   "reminder.setFor": "याद दिलाना {when} के लिए सेट किया गया",
   "reminder.tomorrowAt": "कल, {time}",
-  "reminder.dayAt": "{day}, {time}",
+  "reminder.dayAt": "{day}, {time}", // en
   "reminder.remove": "याद दिलाना हटाएँ",
   "reminder.removed": "याद दिलाना हटाया गया",
   "reminder.badTime": "एक मिनट बाद से लेकर एक साल आगे तक का समय चुनें।",
   "reminder.note": "यह याद दिलाना केवल आपको दिखता है। यह किस बारे में है, वह आपके डिवाइस पर सुरक्षित रहता है: Parley का सर्वर केवल यह रखता है कि आपको कब याद दिलाना है।",
-  "reminder.body": "{name}: {text}",
+  "reminder.body": "{name}: {text}", // en
   "reminder.bodyIn": "{chat} में {name}: {text}",
   "reminder.from": "{name} का एक संदेश",
   "reminder.fromIn": "{chat} में {name} का एक संदेश",
@@ -327,18 +334,11 @@ export const hi: Translation<typeof en> = {
   "select.unfavourited_one": "{count} चैट पसंदीदा से हटाई गई",
   "select.unfavourited_other": "{count} चैट पसंदीदा से हटाई गई",
   "alert.reacted": "आपके मैसेज पर रिएक्ट किया",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
-  "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.on": "लेबल: {names}",
+  "labels.menu": "चैट पर लेबल लगाएँ",
+  "labels.sheetTitle": "चैट पर लेबल लगाएँ",
+  "labels.sheetHint": "इस चैट पर लगाने वाले लेबल चुनें।",
+  "labels.none": "आपके पास अभी कोई लेबल नहीं है। एक बनाएँ, फिर उसे इस चैट पर लगाएँ।",
+  "labels.new": "नया लेबल",
+  "labels.saved": "लेबल सेव हो गए",
 };

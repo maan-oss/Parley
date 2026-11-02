@@ -76,106 +76,106 @@ export const vi: Translation<typeof en> = {
   "post.copied": "Đã sao chép",
   "post.views_one": "{count} người theo dõi đã xem",
   "post.views_other": "{count} người theo dõi đã xem",
-  "pollPreview": "Poll: {question}", // en
-  "feed.adminTag": "You’re an admin", // en
-  "post.comment": "Comment", // en
-  "post.comments_one": "{count} comment", // en
-  "post.comments_other": "{count} comments", // en
-  "composer.add": "Add a picture or a poll", // en
-  "composer.addPoll": "Add a poll", // en
-  "composer.editPoll": "Edit poll", // en
-  "composer.removePoll": "Remove poll", // en
-  "composer.pollOptions_one": "{count} option", // en
-  "composer.pollOptions_other": "{count} options", // en
-  "composer.schedule": "Schedule post", // en
-  "poll.voters_one": "{count} person voted", // en
-  "poll.voters_other": "{count} people voted", // en
-  "poll.voteToSee": "Vote to see the results", // en
-  "poll.totalsOnly": "Results show totals. Nobody sees who voted.", // en
-  "poll.sameOption": "Two options are the same. Change one of them.", // en
-  "poll.endsNote": "Counted from when the post goes out.", // en
-  "poll.privacy": "Votes are anonymous: the owner and admins see how many picked each option, never who. Like the rest of a channel, votes aren’t end-to-end encrypted.", // en
-  "poll.attach": "Add to post", // en
-  "poll.update": "Update poll", // en
-  "comments.title": "Comments", // en
-  "comments.placeholder": "Write a comment", // en
-  "comments.send": "Send comment", // en
-  "comments.you": "You", // en
-  "comments.ownerTag": "Owner", // en
-  "comments.adminTag": "Admin", // en
-  "comments.options": "Comment options", // en
-  "comments.report": "Report comment", // en
-  "comments.emptyTitle": "No comments yet", // en
-  "comments.emptyText": "Be the first to say something about this post.", // en
-  "comments.deleteTitle": "Delete this comment?", // en
-  "comments.deleteOwnText": "It’s removed for everyone who follows this channel.", // en
-  "comments.deleteText": "{name}’s comment is removed for everyone who follows this channel.", // en
-  "comments.deleted": "Comment deleted", // en
-  "comments.reportTitle": "Report this comment?", // en
-  "comments.reportText": "Your report goes to the Parley team to review, with the comment’s words. Its author isn’t told who sent it.", // en
-  "scheduled.title": "Scheduled", // en
-  "scheduled.sheetTitle": "Schedule post", // en
-  "scheduled.editTitle": "Edit scheduled post", // en
-  "scheduled.today": "Today", // en
-  "scheduled.tomorrow": "Tomorrow", // en
-  "scheduled.goesAt": "Posts {when}", // en
-  "scheduled.options": "Scheduled post options", // en
-  "scheduled.edit": "Edit", // en
-  "scheduled.postNow": "Post now", // en
-  "scheduled.cancel": "Cancel post", // en
-  "scheduled.all": "Show all {n}", // en
-  "scheduled.fewer": "Show fewer", // en
-  "scheduled.cancelTitle": "Cancel this scheduled post?", // en
-  "scheduled.cancelText": "It won’t be posted, and a picture attached to it is deleted.", // en
-  "scheduled.cancelConfirm": "Cancel post", // en
-  "scheduled.words": "Words of the post", // en
-  "scheduled.keeps": "Its picture or poll stays as it was scheduled.", // en
-  "scheduled.note": "Parley posts it at the time you choose, even if you’ve closed the app. Followers see it then, not before.", // en
-  "scheduled.saveAt": "Save for {when}", // en
-  "scheduled.booked": "Scheduled for {when}", // en
-  "scheduled.saved": "Scheduled post updated", // en
-  "scheduled.posted": "Posted", // en
-  "scheduled.cancelled": "Scheduled post cancelled", // en
-  "info.title": "Channel info", // en
-  "info.summary": "Channel · {followers}", // en
-  "info.insightsText": "Followers, views and most seen posts", // en
-  "info.comments": "Comments", // en
-  "info.allowComments": "Allow comments", // en
-  "info.commentsNote": "Followers can comment on every post. You and your admins can delete any comment. Turned off, comments are hidden, not deleted.", // en
-  "info.commentsOn": "Comments are on", // en
-  "info.commentsOffDone": "Comments are off", // en
-  "info.admins": "Admins", // en
-  "info.adminsNote": "Admins can post, schedule posts, delete comments and see insights. A channel can have up to {max}.", // en
-  "info.addAdmin": "Add admin", // en
-  "info.removeAdmin": "Remove {name} as admin", // en
-  "info.removeTitle": "Remove {name} as admin?", // en
-  "info.removeText": "They keep following the channel, but can no longer post, delete comments or see insights. Posts they scheduled won’t go out.", // en
-  "info.remove": "Remove", // en
-  "info.adminAdded": "{name} is now an admin", // en
-  "info.adminRemoved": "{name} is no longer an admin", // en
-  "info.searchFollowers": "Search followers", // en
-  "info.noFollowers": "Nobody else follows this channel yet.", // en
-  "info.noFollowerMatch": "No followers match that.", // en
-  "info.privacy": "A channel’s posts, comments and votes are kept on Parley’s servers so its followers can read them. Unlike your chats, they aren’t end-to-end encrypted.", // en
-  "insights.title": "Insights", // en
-  "insights.span": "Time span", // en
-  "insights.week": "7 days", // en
-  "insights.month": "30 days", // en
-  "insights.lastWeek": "Last 7 days", // en
-  "insights.lastMonth": "Last 30 days", // en
-  "insights.followers": "Followers", // en
-  "insights.changeWeek": "{change} in the last 7 days", // en
-  "insights.changeMonth": "{change} in the last 30 days", // en
-  "insights.views": "Views", // en
-  "insights.reactions": "Reactions", // en
-  "insights.comments": "Comments", // en
-  "insights.daily": "Views per day", // en
-  "insights.today": "Today", // en
-  "insights.dayViews_one": "{day}: {count} view", // en
-  "insights.dayViews_other": "{day}: {count} views", // en
-  "insights.spanViews_one": "{count} view", // en
-  "insights.spanViews_other": "{count} views", // en
-  "insights.top": "Most seen posts, last 30 days", // en
-  "insights.noPosts": "Nothing has been posted in the last 30 days.", // en
-  "insights.note": "Views count each follower once per post; your own visits and your admins’ aren’t counted. The numbers start from when Parley began keeping them.", // en
+  "pollPreview": "Bình chọn: {question}",
+  "feed.adminTag": "Bạn là quản trị viên",
+  "post.comment": "Bình luận",
+  "post.comments_one": "{count} bình luận",
+  "post.comments_other": "{count} bình luận",
+  "composer.add": "Thêm ảnh hoặc bình chọn",
+  "composer.addPoll": "Thêm bình chọn",
+  "composer.editPoll": "Sửa bình chọn",
+  "composer.removePoll": "Xóa bình chọn",
+  "composer.pollOptions_one": "{count} lựa chọn",
+  "composer.pollOptions_other": "{count} lựa chọn",
+  "composer.schedule": "Lên lịch đăng bài",
+  "poll.voters_one": "{count} người đã bình chọn",
+  "poll.voters_other": "{count} người đã bình chọn",
+  "poll.voteToSee": "Hãy bình chọn để xem kết quả",
+  "poll.totalsOnly": "Kết quả chỉ hiển thị tổng số. Không ai thấy ai đã bình chọn.",
+  "poll.sameOption": "Có hai lựa chọn giống nhau. Hãy đổi một trong hai.",
+  "poll.endsNote": "Được tính từ lúc bài đăng được đăng.",
+  "poll.privacy": "Bình chọn ẩn danh: chủ kênh và quản trị viên thấy có bao nhiêu người chọn từng lựa chọn, không bao giờ thấy là ai. Cũng như phần còn lại của kênh, các lượt bình chọn không được mã hóa đầu cuối.",
+  "poll.attach": "Thêm vào bài đăng",
+  "poll.update": "Cập nhật bình chọn",
+  "comments.title": "Bình luận",
+  "comments.placeholder": "Viết bình luận",
+  "comments.send": "Gửi bình luận",
+  "comments.you": "Bạn",
+  "comments.ownerTag": "Chủ kênh",
+  "comments.adminTag": "Quản trị viên",
+  "comments.options": "Tùy chọn bình luận",
+  "comments.report": "Báo cáo bình luận",
+  "comments.emptyTitle": "Chưa có bình luận",
+  "comments.emptyText": "Hãy là người đầu tiên nói điều gì đó về bài đăng này.",
+  "comments.deleteTitle": "Xóa bình luận này?",
+  "comments.deleteOwnText": "Bình luận sẽ bị xóa với tất cả những người theo dõi kênh này.",
+  "comments.deleteText": "Bình luận của {name} sẽ bị xóa với tất cả những người theo dõi kênh này.",
+  "comments.deleted": "Đã xóa bình luận",
+  "comments.reportTitle": "Báo cáo bình luận này?",
+  "comments.reportText": "Báo cáo của bạn được gửi đến đội ngũ Parley để xem xét, kèm nội dung bình luận. Tác giả sẽ không biết ai đã báo cáo.",
+  "scheduled.title": "Đã lên lịch",
+  "scheduled.sheetTitle": "Lên lịch đăng bài",
+  "scheduled.editTitle": "Sửa bài đăng đã lên lịch",
+  "scheduled.today": "Hôm nay",
+  "scheduled.tomorrow": "Ngày mai",
+  "scheduled.goesAt": "Đăng {when}",
+  "scheduled.options": "Tùy chọn bài đăng đã lên lịch",
+  "scheduled.edit": "Sửa",
+  "scheduled.postNow": "Đăng ngay",
+  "scheduled.cancel": "Hủy bài đăng",
+  "scheduled.all": "Hiện tất cả {n}",
+  "scheduled.fewer": "Hiện ít hơn",
+  "scheduled.cancelTitle": "Hủy bài đăng đã lên lịch này?",
+  "scheduled.cancelText": "Bài sẽ không được đăng, và ảnh đính kèm sẽ bị xóa.",
+  "scheduled.cancelConfirm": "Hủy bài đăng",
+  "scheduled.words": "Nội dung bài đăng",
+  "scheduled.keeps": "Ảnh hoặc bình chọn của bài giữ nguyên như lúc lên lịch.",
+  "scheduled.note": "Parley sẽ đăng bài vào thời điểm bạn chọn, kể cả khi bạn đã đóng ứng dụng. Người theo dõi chỉ thấy bài vào lúc đó, không thấy trước.",
+  "scheduled.saveAt": "Lưu cho {when}",
+  "scheduled.booked": "Đã lên lịch cho {when}",
+  "scheduled.saved": "Đã cập nhật bài đăng đã lên lịch",
+  "scheduled.posted": "Đã đăng",
+  "scheduled.cancelled": "Đã hủy bài đăng đã lên lịch",
+  "info.title": "Thông tin kênh",
+  "info.summary": "Kênh · {followers}",
+  "info.insightsText": "Người theo dõi, lượt xem và các bài đăng được xem nhiều nhất",
+  "info.comments": "Bình luận",
+  "info.allowComments": "Cho phép bình luận",
+  "info.commentsNote": "Người theo dõi có thể bình luận ở mọi bài đăng. Bạn và các quản trị viên có thể xóa bất kỳ bình luận nào. Khi tắt, bình luận chỉ bị ẩn chứ không bị xóa.",
+  "info.commentsOn": "Bình luận đang bật",
+  "info.commentsOffDone": "Bình luận đang tắt",
+  "info.admins": "Quản trị viên",
+  "info.adminsNote": "Quản trị viên có thể đăng bài, lên lịch bài đăng, xóa bình luận và xem thông tin chi tiết. Một kênh có tối đa {max} quản trị viên.",
+  "info.addAdmin": "Thêm quản trị viên",
+  "info.removeAdmin": "Xóa {name} khỏi quản trị viên",
+  "info.removeTitle": "Xóa {name} khỏi quản trị viên?",
+  "info.removeText": "Họ vẫn theo dõi kênh nhưng không thể đăng bài, xóa bình luận hay xem thông tin chi tiết nữa. Các bài họ đã lên lịch sẽ không được đăng.",
+  "info.remove": "Xóa",
+  "info.adminAdded": "{name} hiện là quản trị viên",
+  "info.adminRemoved": "{name} không còn là quản trị viên",
+  "info.searchFollowers": "Tìm người theo dõi",
+  "info.noFollowers": "Chưa có ai khác theo dõi kênh này.",
+  "info.noFollowerMatch": "Không có người theo dõi nào khớp.",
+  "info.privacy": "Bài đăng, bình luận và lượt bình chọn của kênh được lưu trên máy chủ Parley để người theo dõi có thể đọc. Không giống các cuộc trò chuyện của bạn, chúng không được mã hóa đầu cuối.",
+  "insights.title": "Thông tin chi tiết",
+  "insights.span": "Khoảng thời gian",
+  "insights.week": "7 ngày",
+  "insights.month": "30 ngày",
+  "insights.lastWeek": "7 ngày qua",
+  "insights.lastMonth": "30 ngày qua",
+  "insights.followers": "Người theo dõi",
+  "insights.changeWeek": "{change} trong 7 ngày qua",
+  "insights.changeMonth": "{change} trong 30 ngày qua",
+  "insights.views": "Lượt xem",
+  "insights.reactions": "Cảm xúc",
+  "insights.comments": "Bình luận",
+  "insights.daily": "Lượt xem mỗi ngày",
+  "insights.today": "Hôm nay",
+  "insights.dayViews_one": "{day}: {count} lượt xem",
+  "insights.dayViews_other": "{day}: {count} lượt xem",
+  "insights.spanViews_one": "{count} lượt xem",
+  "insights.spanViews_other": "{count} lượt xem",
+  "insights.top": "Bài đăng được xem nhiều nhất, 30 ngày qua",
+  "insights.noPosts": "Chưa có bài nào được đăng trong 30 ngày qua.",
+  "insights.note": "Lượt xem tính mỗi người theo dõi một lần cho mỗi bài đăng; lượt xem của chính bạn và của các quản trị viên không được tính. Số liệu bắt đầu từ khi Parley bắt đầu ghi nhận.",
 };

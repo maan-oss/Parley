@@ -67,6 +67,8 @@ export const id: Translation<typeof en> = {
   "admin.onlyAdmins": "Hanya admin",
   "admin.note": "Admin selalu bisa melakukan semua ini. Perubahan akan terlihat di grup untuk semua orang.",
   "admin.tags": "Setel tag anggota",
+  "admin.viral": "Bagikan pesan yang sering diteruskan",
+  "admin.viralText": "Pesan berantai dan rumor sering datang sebagai “Sering diteruskan”. Dengan pilihan Hanya admin, anggota lain tidak bisa meneruskannya ke grup ini.",
   "admin.tagsText": "Semua anggota: setiap anggota menyetel tagnya sendiri, dan admin bisa menyetel tag siapa pun. Hanya admin: hanya admin yang menyetel tag.",
   "tags.yours": "Tag anggota Anda",
   "tags.addHint": "Label singkat di samping nama Anda di grup ini, misalnya “Bendahara”",
@@ -116,10 +118,10 @@ export const id: Translation<typeof en> = {
   "refused.sent": "Tautan undangan terkirim",
   "refused.sentTo_one": "Tautan undangan terkirim ke {count} orang",
   "refused.sentTo_other": "Tautan undangan terkirim ke {count} orang",
-  "refused.ok": "OK",
+  "refused.ok": "OK", // en
   "broadcast.recipients_one": "{count} penerima",
   "broadcast.recipients_other": "{count} penerima",
-  "broadcast.separator": ", ",
+  "broadcast.separator": ", ", // en
   "broadcast.namesMore": "{names} dan {count} lainnya",
   "broadcast.chosen": "Dipilih",
   "broadcast.remove": "Hapus {name}",
@@ -154,9 +156,9 @@ export const id: Translation<typeof en> = {
   "broadcast.readBy": "Dibaca oleh",
   "broadcast.deliveredTo": "Terkirim ke",
   "broadcast.notDelivered": "Belum terkirim",
-  "broadcast.groupCount": "{title} · {count}",
+  "broadcast.groupCount": "{title} · {count}", // en
   "broadcast.sendingToList": "Mengirim ke {recipients}…",
-  "broadcast.at": "{day} · {time}",
+  "broadcast.at": "{day} · {time}", // en
   "broadcast.backToList": "Kembali ke daftar",
   "broadcast.subtitle": "Daftar siaran · {recipients}",
   "broadcast.created": "Dibuat {when}",
@@ -184,6 +186,4 @@ export const id: Translation<typeof en> = {
   "safety.stay": "Tetap di grup",
   "safety.quiet": "Pesannya tetap disembunyikan dan tidak berbunyi sampai Anda memutuskan.",
   "safety.left": "Anda keluar dari grup",
-  "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
 };

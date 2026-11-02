@@ -51,52 +51,60 @@ export const he: Translation<typeof en> = {
   "rule.tagsAdmins": "הגדרות הקבוצה שונו על ידי {who} כך שרק מנהלים יוכלו להגדיר תגיות חבר",
   "rule.tagsAdminsYou": "שינית את הגדרות הקבוצה כך שרק מנהלים יוכלו להגדיר תגיות חבר",
   "rule.tagsAll": "הגדרות הקבוצה שונו על ידי {who} כך שכל חבר יוכל להגדיר לעצמו תגית חבר",
-  "rule.viralAdmins": "{who} changed this group's settings to allow only admins to share messages forwarded many times", // en
-  "rule.viralAdminsYou": "You changed this group's settings to allow only admins to share messages forwarded many times", // en
-  "rule.viralAll": "{who} changed this group's settings to allow all members to share messages forwarded many times", // en
-  "rule.viralAllYou": "You changed this group's settings to allow all members to share messages forwarded many times", // en
+  "rule.viralAdmins": "{who} שינה/תה את הגדרות הקבוצה כך שרק מנהלים יכולים לשתף הודעות שהועברו פעמים רבות",
+  "rule.viralAdminsYou": "שינית את הגדרות הקבוצה כך שרק מנהלים יכולים לשתף הודעות שהועברו פעמים רבות",
+  "rule.viralAll": "{who} שינה/תה את הגדרות הקבוצה כך שכל החברים יכולים לשתף הודעות שהועברו פעמים רבות",
+  "rule.viralAllYou": "שינית את הגדרות הקבוצה כך שכל החברים יכולים לשתף הודעות שהועברו פעמים רבות",
   "rule.tagsAllYou": "שינית את הגדרות הקבוצה כך שכל חבר יוכל להגדיר לעצמו תגית חבר",
   "historyShared": "{who} שיתף/ה הודעות אחרונות עם {names}",
   "historySharedYou": "שיתפת הודעות אחרונות עם {names}",
   "historySharedWithYou": "{who} שיתף/ה איתך הודעות אחרונות",
-  "family.started": "You now supervise {teen}’s account. Alerts about it come here. You can’t see their messages.", // en
-  "family.startedTeen": "{parent} now supervises your account. They can’t read your messages or see who you talk to. Settings → Family shows exactly what they can see.", // en
-  "family.changed": "You changed {teen}’s family settings", // en
-  "family.changedTeen": "{parent} changed your family settings. Settings → Family shows them.", // en
-  "family.inGroup_one": "{teen} is now in a group of {count} person", // en
-  "family.inGroup_other": "{teen} is now in a group of {count} people", // en
-  "family.inGroupTeen_one": "{parent} was told you’re now in a group of {count} person", // en
-  "family.inGroupTeen_other": "{parent} was told you’re now in a group of {count} people", // en
-  "family.leftGroup_one": "{teen} left a group of {count} person", // en
-  "family.leftGroup_other": "{teen} left a group of {count} people", // en
-  "family.leftGroupTeen_one": "{parent} was told you left a group of {count} person", // en
-  "family.leftGroupTeen_other": "{parent} was told you left a group of {count} people", // en
-  "family.removedGroup_one": "{teen} was removed from a group of {count} person", // en
-  "family.removedGroup_other": "{teen} was removed from a group of {count} people", // en
-  "family.removedGroupTeen_one": "{parent} was told you were removed from a group of {count} person", // en
-  "family.removedGroupTeen_other": "{parent} was told you were removed from a group of {count} people", // en
-  "family.groupSize": "A group {teen} is in has reached {size} people", // en
-  "family.groupSizeTeen": "{parent} was told a group you’re in has reached {size} people", // en
-  "family.request": "{teen} got a message request", // en
-  "family.requestTeen": "{parent} was told you got a message request", // en
-  "family.askMessage": "Someone new wants to message {teen}. Open Settings → Family to say yes or no.", // en
-  "family.askMessageTeen": "Someone new wants to message you. {parent} was asked to say yes or no first.", // en
-  "family.askGroup_one": "Someone wants to add {teen} to a group of {count} person. Open Settings → Family to say yes or no.", // en
-  "family.askGroup_other": "Someone wants to add {teen} to a group of {count} people. Open Settings → Family to say yes or no.", // en
-  "family.askGroupTeen_one": "Someone wants to add you to a group of {count} person. {parent} was asked to say yes or no first.", // en
-  "family.askGroupTeen_other": "Someone wants to add you to a group of {count} people. {parent} was asked to say yes or no first.", // en
-  "family.allowedMessage": "You said yes to a message request for {teen}. It’s theirs to accept or not.", // en
-  "family.allowedMessageTeen": "{parent} said yes to a message request. It’s in your message requests, for you to accept or not.", // en
-  "family.declinedMessage": "You said no to a message request for {teen}", // en
-  "family.declinedMessageTeen": "{parent} said no to a message request for you", // en
-  "family.allowedGroup": "You said yes to adding {teen} to a group", // en
-  "family.allowedGroupTeen": "{parent} said yes to adding you to a group", // en
-  "family.declinedGroup": "You said no to adding {teen} to a group", // en
-  "family.declinedGroupTeen": "{parent} said no to adding you to a group", // en
-  "family.endAsked": "{teen} asked to end supervision. It ends in 7 days, or now if you agree in Settings → Family.", // en
-  "family.endAskedTeen": "You asked to end supervision, and {parent} was told. It ends in 7 days, or sooner if they agree.", // en
-  "family.endKept": "{teen} chose to keep supervision", // en
-  "family.endKeptTeen": "You chose to keep supervision, and {parent} was told", // en
-  "family.ended": "Supervision of {teen}’s account has ended. Their settings are theirs to change again.", // en
-  "family.endedTeen": "Supervision by {parent} has ended. Your settings are yours to change again.", // en
+  "family.started": "אתה מפקח עכשיו על החשבון של {teen}. התראות עליו יגיעו לכאן. אי אפשר לראות את ההודעות שלו/ה.",
+  "family.startedTeen": "{parent} מפקח/ת עכשיו על החשבון שלך. אין לו/ה אפשרות לקרוא את ההודעות שלך או לראות עם מי אתה מדבר. בהגדרות ← משפחה אפשר לראות בדיוק מה אפשר לראות.",
+  "family.changed": "שינית את הגדרות המשפחה של {teen}",
+  "family.changedTeen": "{parent} שינה/תה את הגדרות המשפחה שלך. בהגדרות ← משפחה אפשר לראות אותן.",
+  "family.inGroup_one": "{teen} נמצא/ת עכשיו בקבוצה של {count} אדם",
+  "family.inGroup_other": "{teen} נמצא/ת עכשיו בקבוצה של {count} אנשים",
+  "family.inGroup_two": "{teen} נמצא/ת עכשיו בקבוצה של {count} אנשים",
+  "family.inGroupTeen_one": "{parent} קיבל/ה הודעה שאתה נמצא עכשיו בקבוצה של {count} אדם",
+  "family.inGroupTeen_other": "{parent} קיבל/ה הודעה שאתה נמצא עכשיו בקבוצה של {count} אנשים",
+  "family.inGroupTeen_two": "{parent} קיבל/ה הודעה שאתה נמצא עכשיו בקבוצה של {count} אנשים",
+  "family.leftGroup_one": "{teen} עזב/ה קבוצה של {count} אדם",
+  "family.leftGroup_other": "{teen} עזב/ה קבוצה של {count} אנשים",
+  "family.leftGroup_two": "{teen} עזב/ה קבוצה של {count} אנשים",
+  "family.leftGroupTeen_one": "{parent} קיבל/ה הודעה שעזבת קבוצה של {count} אדם",
+  "family.leftGroupTeen_other": "{parent} קיבל/ה הודעה שעזבת קבוצה של {count} אנשים",
+  "family.leftGroupTeen_two": "{parent} קיבל/ה הודעה שעזבת קבוצה של {count} אנשים",
+  "family.removedGroup_one": "{teen} הוסר/ה מקבוצה של {count} אדם",
+  "family.removedGroup_other": "{teen} הוסר/ה מקבוצה של {count} אנשים",
+  "family.removedGroup_two": "{teen} הוסר/ה מקבוצה של {count} אנשים",
+  "family.removedGroupTeen_one": "{parent} קיבל/ה הודעה שהוסרת מקבוצה של {count} אדם",
+  "family.removedGroupTeen_other": "{parent} קיבל/ה הודעה שהוסרת מקבוצה של {count} אנשים",
+  "family.removedGroupTeen_two": "{parent} קיבל/ה הודעה שהוסרת מקבוצה של {count} אנשים",
+  "family.groupSize": "קבוצה ש-{teen} נמצא/ת בה הגיעה ל-{size} אנשים",
+  "family.groupSizeTeen": "{parent} קיבל/ה הודעה שקבוצה שאתה נמצא בה הגיעה ל-{size} אנשים",
+  "family.request": "{teen} קיבל/ה בקשת הודעה",
+  "family.requestTeen": "{parent} קיבל/ה הודעה שקיבלת בקשת הודעה",
+  "family.askMessage": "מישהו חדש רוצה לשלוח הודעה ל-{teen}. פתח הגדרות ← משפחה כדי לאשר או לסרב.",
+  "family.askMessageTeen": "מישהו חדש רוצה לשלוח לך הודעה. {parent} התבקש/ה לאשר או לסרב קודם.",
+  "family.askGroup_one": "מישהו רוצה להוסיף את {teen} לקבוצה של {count} אדם. פתח הגדרות ← משפחה כדי לאשר או לסרב.",
+  "family.askGroup_other": "מישהו רוצה להוסיף את {teen} לקבוצה של {count} אנשים. פתח הגדרות ← משפחה כדי לאשר או לסרב.",
+  "family.askGroup_two": "מישהו רוצה להוסיף את {teen} לקבוצה של {count} אנשים. פתח הגדרות ← משפחה כדי לאשר או לסרב.",
+  "family.askGroupTeen_one": "מישהו רוצה להוסיף אותך לקבוצה של {count} אדם. {parent} התבקש/ה לאשר או לסרב קודם.",
+  "family.askGroupTeen_other": "מישהו רוצה להוסיף אותך לקבוצה של {count} אנשים. {parent} התבקש/ה לאשר או לסרב קודם.",
+  "family.askGroupTeen_two": "מישהו רוצה להוסיף אותך לקבוצה של {count} אנשים. {parent} התבקש/ה לאשר או לסרב קודם.",
+  "family.allowedMessage": "אישרת בקשת הודעה עבור {teen}. ההחלטה אם לקבל אותה שלו/ה.",
+  "family.allowedMessageTeen": "{parent} אישר/ה בקשת הודעה. היא נמצאת בבקשות ההודעה שלך, ואתה מחליט אם לקבל אותה.",
+  "family.declinedMessage": "סירבת לבקשת הודעה עבור {teen}",
+  "family.declinedMessageTeen": "{parent} סירב/ה לבקשת הודעה בשבילך",
+  "family.allowedGroup": "אישרת הוספה של {teen} לקבוצה",
+  "family.allowedGroupTeen": "{parent} אישר/ה הוספה שלך לקבוצה",
+  "family.declinedGroup": "סירבת להוספה של {teen} לקבוצה",
+  "family.declinedGroupTeen": "{parent} סירב/ה להוספה שלך לקבוצה",
+  "family.endAsked": "{teen} ביקש/ה לסיים את הפיקוח. הוא יסתיים בעוד 7 ימים, או עכשיו אם תסכים בהגדרות ← משפחה.",
+  "family.endAskedTeen": "ביקשת לסיים את הפיקוח, ו-{parent} קיבל/ה הודעה. הוא יסתיים בעוד 7 ימים, או מוקדם יותר אם יסכים/תסכים.",
+  "family.endKept": "{teen} בחר/ה להמשיך את הפיקוח",
+  "family.endKeptTeen": "בחרת להמשיך את הפיקוח, ו-{parent} קיבל/ה הודעה",
+  "family.ended": "הפיקוח על החשבון של {teen} הסתיים. ההגדרות שלו/ה שוב בשליטתו/ה.",
+  "family.endedTeen": "הפיקוח של {parent} הסתיים. ההגדרות שלך שוב בשליטתך.",
 };

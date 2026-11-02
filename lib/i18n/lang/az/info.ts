@@ -13,6 +13,13 @@ export const az: Translation<typeof en> = {
   "memberAdmin": "{name}, admin", // en
   "members_one": "{count} üzv",
   "members_other": "{count} üzv",
+  "membersSeeAll_one": "See all {count}", // en
+  "membersSeeAll_other": "See all {count}", // en
+  "membersSeeAllHint": "Search by name or username", // en
+  "membersSearch": "Search members", // en
+  "membersNoMatch": "No member matches “{query}”", // en
+  "membersFound_one": "{count} member found", // en
+  "membersFound_other": "{count} members found", // en
   "subtitle.group_one": "Qrup · {count} üzv",
   "subtitle.group_other": "Qrup · {count} üzv",
   "subtitle.channel_one": "Kanal · {count} üzv",
@@ -203,6 +210,11 @@ export const az: Translation<typeof en> = {
   "translate.tipOne": "Yalnız bir mesajı tərcümə etmək üçün onu basıb saxlayın, sonra Tərcümə seçin.",
   "translate.tipOriginal": "Tərcümənin altında mesajların göndərildiyi kimi görmək üçün “Əslini göstər” seçin.",
   "translate.tipPrivacy": "Parley-nin tərcümə xidməti tərcüməni edir. Nəticəni yalnız siz görürsünüz və öz mesajlarınız yazdığınız kimi göndərilir.",
+  "translate.tipDevice": "Tərcüməni mümkün olduqda bu cihaz edir, beləliklə sözlər cihazdan çıxmır. Nəticəni yalnız siz görürsünüz və öz mesajlarınız yazdığınız kimi göndərilir.",
+  "translate.server": "Parley serverindən istifadə et",
+  "translate.serverOn": "Bu cihaz tərcümə edə bilməyəndə sözlər heç nə saxlamayan Parley serverinə göndərilir.",
+  "translate.serverOff": "Yalnız bu cihaz tərcümə edir. Tərcümə edə bilmədiyi mesajlar olduğu kimi qalır.",
+  "translate.serverAsk": "Bu cihaz mesajı ilk dəfə tərcümə edə bilməyəndə Parley sizdən soruşur.",
   "privacy.name": "Söhbət məxfiliyi",
   "privacy.onShort": "İxrac, yönləndirmə və media yadda saxlama yoxdur",
   "privacy.offShort": "İxracı, yönləndirməni və media yadda saxlamanı dayandır",
@@ -323,6 +335,19 @@ export const az: Translation<typeof en> = {
   "notify.vibrateLong": "Uzun",
   "notify.vibrateNone": "Bu cihaz Parley üçün vibrasiya etmir. Seçim telefonunuzda yenə də tətbiq olunur.",
   "notify.vibrateHint": "Parley açıq olduqda bu söhbətdəki mesaj belə vibrasiya edir, telefonun icazə verdiyi hallarda bildirişlər də belə vibrasiya edir.",
+  "mediaDownload.title": "Mediyanın avtomatik endirilməsi",
+  "mediaDownload.default": "Defolt",
+  "mediaDownload.always": "Həmişə",
+  "mediaDownload.never": "Heç vaxt",
+  "mediaDownload.defaultSub": "Parametrlərdə hər şəbəkə üçün siyahılarınızda göstərildiyi kimi",
+  "mediaDownload.alwaysSub": "Şəkillər, videolar, audio və sənədlər istənilən şəbəkədə avtomatik yüklənir",
+  "mediaDownload.alwaysGroupSub": "Hər şey, burada kontaktlarınız olsun-olmasın hamıdan, istənilən şəbəkədə avtomatik yüklənir",
+  "mediaDownload.neverSub": "Hər şey siz toxunana qədər gözləyir",
+  "mediaDownload.rowDefault": "Defolt: Parametrlərdəki kimi",
+  "mediaDownload.rowAlways": "Həmişə: avtomatik yüklənir",
+  "mediaDownload.rowNever": "Heç vaxt: toxunmağı gözləyir",
+  "mediaDownload.note": "Öz mediyanız həmişə göstərilir. 100 MB-dan böyük fayl həmişə toxunmağı gözləyir.",
+  "mediaDownload.waitingNote": "Bu söhbəti qəbul edənə qədər kontaktlarınızda olmayanlardan gələn media, burada nə seçsəniz də, toxunmağı gözləyir.",
   "notify.summary": "{tone} · vibrasiya: {vibration}",
   "notify.note": "Yalnız bu söhbət üçün, bütün cihazlarınızda. Parley bağlı olduqda bildirişlər telefonun öz səsindən istifadə edir, söhbət “Səssiz” olaraq təyin edildikdə isə səssiz gəlir.",
   "common.title_one": "{count} ortaq qrup",
@@ -354,74 +379,49 @@ export const az: Translation<typeof en> = {
   "encryption.scan.otherBody": "{name} adlı şəxsdən söhbətinizin təhlükəsizlik nömrəsini açıb kodu göstərməsini xahiş edin.",
   "encryption.scan.noCamera": "Kamera əlçatan deyil",
   "encryption.scan.noCameraBody": "Parley üçün kameraya icazə verin və ya əvəzində nömrələri {name} ilə müqayisə edin.",
-  "encryption.directory.checking": "Checking Parley’s key directory…", // en
-  "encryption.directory.checked": "Checked in Parley’s key directory · {when}", // en
-  "encryption.directory.unchecked": "Not checked in Parley’s key directory yet", // en
-  "encryption.directory.how": "How this works", // en
-  "encryption.directory.failed": "These keys don’t match Parley’s key directory", // en
-  "encryption.directory.failedBody": "Your app couldn’t confirm that the keys it was given for {name} are the ones Parley lists for everyone. Compare safety numbers in person before you share anything private.", // en
-  "encryption.directory.howTitle": "Key directory", // en
-  "encryption.directory.howHeading": "Everyone sees the same list of keys", // en
-  "encryption.directory.howIntro": "Your app checked that the keys it uses to encrypt to {name} are in Parley’s key directory.", // en
-  "encryption.directory.howFailed": "This time the check failed: the keys your app was given for {name} weren’t in the list everyone sees, or the list wasn’t the one your app saw before.", // en
-  "encryption.directory.howList": "The key directory is a public list of every key Parley hands out. Keys are only ever added to it. Nothing in it can be changed or taken out.", // en
-  "encryption.directory.howSame": "Everyone’s app sees the same list. Each time yours looks, it checks that the list has only grown since the last time.", // en
-  "encryption.directory.howFool": "To slip in a key that isn’t {name}’s, Parley would have to show different lists to different people. Your app checks for that.", // en
-  "encryption.directory.howOwn": "{name}’s app watches the list for their own account and warns them if a key shows up that isn’t one of their devices. Yours does the same for you.", // en
-  "encryption.directory.howFoot": "This happens on its own, in the background. Comparing safety numbers in person is still the surest check.", // en
-  "translate.tipDevice": "This device does the translating when it can, so the words stay on it. Only you see the result, and your own messages go as you wrote them.", // en
-  "translate.server": "Use Parley’s server", // en
-  "translate.serverOn": "When this device can’t, the words go to Parley’s server, which keeps nothing.", // en
-  "translate.serverOff": "Only this device translates. Messages it can’t do stay as they are.", // en
-  "translate.serverAsk": "Parley asks the first time this device can’t translate a message.", // en
-  "business.mark": "Business", // en
-  "business.markLabel": "Business account", // en
-  "business.hours": "Hours", // en
-  "business.openNow": "Open now", // en
-  "business.closedNow": "Closed now", // en
-  "business.awayNow": "Away right now", // en
-  "business.closesAt": "Closes at {time}", // en
-  "business.opensToday": "Opens today at {time}", // en
-  "business.opensTomorrow": "Opens tomorrow at {time}", // en
-  "business.opensOn": "Opens {day} at {time}", // en
-  "business.allDay": "Open 24 hours", // en
-  "business.closedDay": "Closed", // en
+  "encryption.directory.checking": "Parley-nin açar kataloqu yoxlanılır…",
+  "encryption.directory.checked": "Parley-nin açar kataloqunda yoxlanıldı · {when}",
+  "encryption.directory.unchecked": "Parley-nin açar kataloqunda hələ yoxlanılmayıb",
+  "encryption.directory.how": "Bu necə işləyir",
+  "encryption.directory.failed": "Bu açarlar Parley-nin açar kataloqu ilə uyğun gəlmir",
+  "encryption.directory.failedBody": "Tətbiqiniz {name} üçün ona verilən açarların Parley-nin hamı üçün göstərdiyi açarlar olduğunu təsdiqləyə bilmədi. Şəxsi bir şey paylaşmazdan əvvəl təhlükəsizlik nömrələrini üz-üzə müqayisə edin.",
+  "encryption.directory.howTitle": "Açar kataloqu",
+  "encryption.directory.howHeading": "Hamı eyni açar siyahısını görür",
+  "encryption.directory.howIntro": "Tətbiqiniz {name} üçün şifrələmədə istifadə etdiyi açarların Parley-nin açar kataloqunda olduğunu yoxladı.",
+  "encryption.directory.howFailed": "Bu dəfə yoxlama alınmadı: tətbiqinizə {name} üçün verilən açarlar hamının gördüyü siyahıda yox idi və ya siyahı tətbiqinizin əvvəl gördüyü siyahı deyildi.",
+  "encryption.directory.howList": "Açar kataloqu Parley-nin verdiyi hər açarın açıq siyahısıdır. Siyahıya yalnız açar əlavə edilir. İçindəki heç nə dəyişdirilə və ya çıxarıla bilməz.",
+  "encryption.directory.howSame": "Hər kəsin tətbiqi eyni siyahını görür. Sizinki hər baxanda siyahının sonuncu dəfədən bəri yalnız böyüdüyünü yoxlayır.",
+  "encryption.directory.howFool": "{name} adlı şəxsə aid olmayan açarı daxil etmək üçün Parley fərqli insanlara fərqli siyahılar göstərməli olardı. Tətbiqiniz bunu yoxlayır.",
+  "encryption.directory.howOwn": "{name} adlı şəxsin tətbiqi öz hesabı üçün siyahını izləyir və cihazlarından biri olmayan açar görünsə, onu xəbərdar edir. Sizinki də sizin üçün eyni şeyi edir.",
+  "encryption.directory.howFoot": "Bu arxa planda öz-özünə baş verir. Təhlükəsizlik nömrələrini üz-üzə müqayisə etmək yenə də ən etibarlı yoxlamadır.",
+  "business.mark": "Biznes",
+  "business.markLabel": "Biznes hesabı",
+  "business.hours": "Saatlar",
+  "business.openNow": "İndi açıqdır",
+  "business.closedNow": "İndi bağlıdır",
+  "business.awayNow": "Hazırda yoxdur",
+  "business.closesAt": "Bağlanma vaxtı: {time}",
+  "business.opensToday": "Bu gün saat {time}-da açılır",
+  "business.opensTomorrow": "Sabah saat {time}-da açılır",
+  "business.opensOn": "{day} saat {time}-da açılır",
+  "business.allDay": "24 saat açıq",
+  "business.closedDay": "Bağlı",
   "business.dayHours": "{open} – {close}", // en
-  "business.theirTime": "Times are {city} time", // en
-  "business.address": "Address", // en
-  "business.website": "Website", // en
-  "business.email": "Email", // en
-  "business.catalogue": "Catalogue", // en
-  "business.catalogueCount_one": "{count} item", // en
-  "business.catalogueCount_other": "{count} items", // en
-  "business.catalogueEmpty": "Nothing in the catalogue yet.", // en
-  "business.catalogueFailed": "The catalogue didn’t load.", // en
-  "business.publicNote": "A business profile is public. Your chats with a business are end-to-end encrypted, like every chat on Parley.", // en
-  "business.item.ask": "Ask about this", // en
-  "business.item.openLink": "Open link", // en
-  "business.item.noPrice": "Ask for price", // en
-  "business.item.photo": "Photo {n} of {count}", // en
-  "business.item.open": "Open {name}", // en
-  "business.labels": "Labels", // en
-  "business.labelsNone": "None", // en
-  "mediaDownload.title": "Media auto-download", // en
-  "mediaDownload.default": "Default", // en
-  "mediaDownload.always": "Always", // en
-  "mediaDownload.never": "Never", // en
-  "mediaDownload.defaultSub": "As your lists in Settings say for each network", // en
-  "mediaDownload.alwaysSub": "Photos, videos, audio and documents load by themselves on any network", // en
-  "mediaDownload.alwaysGroupSub": "Everything loads by itself on any network, from everyone here, contacts or not", // en
-  "mediaDownload.neverSub": "Everything waits until you tap it", // en
-  "mediaDownload.rowDefault": "Default: as Settings says", // en
-  "mediaDownload.rowAlways": "Always: loads by itself", // en
-  "mediaDownload.rowNever": "Never: waits for a tap", // en
-  "mediaDownload.note": "Your own media always shows. A file over 100 MB always waits for a tap.", // en
-  "mediaDownload.waitingNote": "Until you accept this chat, media from people who aren’t your contacts waits for a tap, whatever you pick here.", // en
-  "membersSeeAll_one": "See all {count}", // en
-  "membersSeeAll_other": "See all {count}", // en
-  "membersSeeAllHint": "Search by name or username", // en
-  "membersSearch": "Search members", // en
-  "membersNoMatch": "No member matches “{query}”", // en
-  "membersFound_one": "{count} member found", // en
-  "membersFound_other": "{count} members found", // en
+  "business.theirTime": "Vaxtlar {city} vaxtı ilədir",
+  "business.address": "Ünvan",
+  "business.website": "Veb sayt",
+  "business.email": "E-poçt",
+  "business.catalogue": "Kataloq",
+  "business.catalogueCount_one": "{count} məhsul",
+  "business.catalogueCount_other": "{count} məhsul",
+  "business.catalogueEmpty": "Kataloqda hələ heç nə yoxdur.",
+  "business.catalogueFailed": "Kataloq yüklənmədi.",
+  "business.publicNote": "Biznes profili açıqdır. Biznes ilə söhbətləriniz Parley-dəki hər söhbət kimi başdan-sona şifrələnib.",
+  "business.item.ask": "Bu barədə soruş",
+  "business.item.openLink": "Keçidi aç",
+  "business.item.noPrice": "Qiyməti soruşun",
+  "business.item.photo": "Şəkil {n}/{count}",
+  "business.item.open": "{name} məhsulunu aç",
+  "business.labels": "Etiketlər",
+  "business.labelsNone": "Yoxdur",
 };

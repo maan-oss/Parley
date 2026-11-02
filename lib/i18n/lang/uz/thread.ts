@@ -159,24 +159,24 @@ export const uz: Translation<typeof en> = {
   "event.remind.formHint": "“Boraman” deb javob bergan hamma o‘sha paytda eslatma oladi. Har kim o‘zinikini o‘zgartirishi mumkin.",
   "event.withGuests_one": "{name} +{count}", // en
   "event.withGuests_other": "{name} +{count}", // en
-  "event.repeat.weekly": "Every week", // en
-  "event.repeat.monthly": "Every month", // en
-  "event.repeat.none": "Doesn’t repeat", // en
-  "event.repeat.label": "Repeats", // en
-  "event.theirTime": "{time} in {place}, {name}’s time", // en
-  "event.yourZoneTime": "{time} in {place}, where you made it", // en
-  "event.guests_one": "Bringing {count} guest", // en
-  "event.guests_other": "Bringing {count} guests", // en
-  "event.guestLess": "One guest fewer", // en
-  "event.guestMore": "One more guest", // en
-  "event.joinCall": "Join call", // en
-  "event.details": "What’s it about? (optional)", // en
-  "event.ends": "Ends", // en
-  "event.endsBefore": "It has to end after it starts.", // en
-  "event.allowGuests": "Guests can bring someone", // en
-  "event.callLink": "Add a call link", // en
-  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
-  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.repeat.weekly": "Har hafta",
+  "event.repeat.monthly": "Har oy",
+  "event.repeat.none": "Takrorlanmaydi",
+  "event.repeat.label": "Takrorlanishi",
+  "event.theirTime": "{place} vaqti bilan {time}, {name} uchun",
+  "event.yourZoneTime": "{place} vaqti bilan {time}, tadbirni yaratgan joyingiz",
+  "event.guests_one": "{count} ta mehmon bilan keladi",
+  "event.guests_other": "{count} ta mehmon bilan keladi",
+  "event.guestLess": "Bitta mehmon kam",
+  "event.guestMore": "Bitta mehmon ko‘p",
+  "event.joinCall": "Qo‘ng‘iroqqa qo‘shilish",
+  "event.details": "Bu nima haqida? (ixtiyoriy)",
+  "event.ends": "Tugashi",
+  "event.endsBefore": "Tadbir boshlangandan keyin tugashi kerak.",
+  "event.allowGuests": "Qatnashuvchilar mehmon olib kelishi mumkin",
+  "event.callLink": "Qo‘ng‘iroq havolasini qo‘shish",
+  "event.callLinkNote": "Odamlar tadbirdan Parley video qo‘ng‘irog‘iga qo‘shilishi mumkin.",
+  "event.callLinkFailed": "Qo‘ng‘iroq havolasini yaratib bo‘lmadi. Tadbir yuborilmadi.",
   "event.calendar.action": "Kalendarga qo‘shish",
   "event.calendar.title": "Kalendarga qo‘shish",
   "event.calendar.google": "Google Calendar", // en
@@ -222,6 +222,21 @@ export const uz: Translation<typeof en> = {
   "voice.pause": "Ovozli xabarni to‘xtatish",
   "voice.yours": "Sizning ovozli xabaringiz",
   "voice.transcript": "Matn",
+  "voice.transcribe": "Matnga aylantirish",
+  "voice.transcriptHere": "Matn shu qurilmada yozib olindi",
+  "voice.transcribing": "Yozib olinmoqda…",
+  "voice.transcribingPercent": "Yozib olinmoqda… {percent}",
+  "voice.gettingReady": "{language} shu qurilmada tayyorlanmoqda…",
+  "voice.gettingReadyPhone": "{language} shu telefonda tayyorlanmoqda…",
+  "voice.readyLater": "{language} shu telefonga yuklanmoqda. Birozdan so‘ng qayta urinib ko‘ring.",
+  "voice.cantPhone": "Bu telefon ovozli xabarlarni hali matnga aylantira olmaydi",
+  "voice.cantBrowser": "Bu brauzer ovozli xabarlarni hali matnga aylantira olmaydi",
+  "voice.cantLanguage": "Bu qurilma {language} tilini hali matnga aylantira olmaydi",
+  "voice.cantLanguagePhone": "Bu telefon {language} tilini hali matnga aylantira olmaydi",
+  "voice.noWords": "Bu ovozli xabarda hech qanday so‘z eshitilmadi.",
+  "voice.tooLong": "Bu ovozli xabar shu telefonda matnga aylantirish uchun juda uzun.",
+  "voice.needsMicrophone": "Android Parley’ga ovozli xabarlarni faqat mikrofonga ruxsat bo‘lsagina matnga aylantirishga imkon beradi.",
+  "voice.transcribeFailed": "Bu ovozli xabarni matnga aylantirib bo‘lmadi. Birozdan so‘ng qayta urinib ko‘ring.",
   "voice.theirs": "Ovozli xabar",
   "voice.record": "Ovozli xabar yozish",
   "voice.recording": "Yozilmoqda…",
@@ -261,6 +276,8 @@ export const uz: Translation<typeof en> = {
   "videoNote.theirs": "Video xabar",
   "mention.message": "{name} ga xabar",
   "mention.everyone": "Bu guruhdagi hamma",
+  "mention.tag_one": "Belgilash · {count} kishi",
+  "mention.tag_other": "Belgilash · {count} kishi",
   "mention.list": "Kimnidir eslatish",
   "composer.placeholder": "Xabar",
   "composer.editPlaceholder": "Xabarni tahrirlash",
@@ -464,6 +481,8 @@ export const uz: Translation<typeof en> = {
   "forward.manyNote": "Ko‘p marta yo‘naltirilgan. Mish-mishlar tarqalishini sekinlatish uchun bir vaqtda faqat bitta suhbatga yuborish mumkin.",
   "forward.limitChats": "Bir vaqtda {count} tagacha suhbatga yo‘naltirish mumkin",
   "forward.limitGroups": "Yo‘naltirilgan xabar bir vaqtda faqat bitta guruhga yuborilishi mumkin",
+  "forward.viralOff": "Bu guruhda ko‘p marta yo‘naltirilgan xabarlarni faqat administratorlar ulasha oladi",
+  "forward.viralOffShort": "Buni bu yerda faqat administratorlar ulasha oladi",
   "forward.noMatch": "“{query}” ga mos suhbat yo‘q",
   "forward.noChats": "Yo‘naltirish uchun hali suhbatlar yo‘q",
   "forward.doneChats_one": "{count} ta suhbatga yo‘naltirildi",
@@ -572,7 +591,7 @@ export const uz: Translation<typeof en> = {
   "pay.form.total": "Jami",
   "pay.form.amount": "Summa",
   "pay.form.limit": "Bir to‘lovga {max} gacha",
-  "pay.form.each_one": "{each} from {count} person", // en
+  "pay.form.each_one": "{count} kishining har biridan {each}",
   "pay.form.each_other": "{count} kishining har biridan {each}",
   "pay.form.eachWithYou_one": "Har biri {each}, siz bilan {count} qismga bo‘lingan",
   "pay.form.eachWithYou_other": "Har biri {each}, siz bilan {count} qismga bo‘lingan",
@@ -707,7 +726,24 @@ export const uz: Translation<typeof en> = {
   "pdf.share": "Ulashish",
   "pdf.zoomIn": "Kattalashtirish",
   "pdf.zoomOut": "Kichraytirish",
+  "pdf.copyText": "Matnni nusxalash",
+  "pdf.textCopied": "Matn nusxalandi",
+  "pdf.copyFailed": "Matnni nusxalab bo‘lmadi",
   "pdf.label": "{name}, PDF", // en
+  "pdf.find.open": "Hujjatdan qidirish",
+  "pdf.find.label": "Hujjatdan qidirish",
+  "pdf.find.placeholder": "Hujjatdan qidirish",
+  "pdf.find.close": "Qidiruvni yopish",
+  "pdf.find.next": "Keyingi moslik",
+  "pdf.find.previous": "Oldingi moslik",
+  "pdf.find.count": "{n} / {count}",
+  "pdf.find.countMore": "{n} / {count}+",
+  "pdf.find.none": "Moslik topilmadi",
+  "pdf.find.searching": "Qidirilmoqda…",
+  "pdf.pages.show": "Sahifalar",
+  "pdf.pages.page": "{n}-sahifa",
+  "pdf.pages.hits_one": "{n}-sahifa, {count} ta moslik",
+  "pdf.pages.hits_other": "{n}-sahifa, {count} ta moslik",
   "doc.viewerLabel": "{name}", // en
   "doc.noPreview": "Parley bu turdagi faylni ko‘rsata olmaydi. Uni boshqa ilovada oching yoki saqlang.",
   "doc.openElsewhere": "Boshqa ilovada ochish",
@@ -715,8 +751,17 @@ export const uz: Translation<typeof en> = {
   "doc.cutShort": "Uzun faylning boshi ko‘rsatilmoqda. Hammasini ko‘rish uchun uni saqlang.",
   "pinSheet.always": "Men bekor qilgunimcha",
   "pinned.noEnd": "Kimdir mahkamlashni bekor qilgunicha",
-  "pinNotice": "{name} pinned a message", // en
-  "pinNoticeYou": "You pinned a message", // en
+  "linkCheck.title": "Avval bu havolani tekshiring",
+  "linkCheck.lookalike": "U {brand} nomidan foydalanadi, lekin {host} manziliga olib boradi, bu esa {brand} sayti emas. Firibgarlik havolalari ko‘pincha bank yoki ilova nomini o‘zlashtiradi.",
+  "linkCheck.letters": "Uning manzilida bizning harflarga o‘xshash boshqa alifbo harflari bor. Bu o‘zingiz biladigan saytga o‘xshab ko‘rinish uchun ko‘p qo‘llanadigan hiyla.",
+  "linkCheck.number": "U sayt nomiga emas, shunchaki raqamga olib boradi. Haqiqiy banklar va do‘konlar bunday qilmaydi.",
+  "linkCheck.short": "Bu qisqartirilgan havola, shuning uchun u ochilmaguncha qayerga olib borishini ko‘ra olmaysiz.",
+  "linkCheck.app": "U ilova faylini yuklaydi. Xabardan kelgan ilova telefoningizni egallab olishi mumkin.",
+  "linkCheck.note": "Parley havolalarni telefoningizda tekshiradi. Bu havola haqida hech narsa hech qayerga yuborilmadi.",
+  "linkCheck.open": "Baribir ochish",
+  "linkCheck.cancel": "Ochmaslik",
+  "pinNotice": "{name} xabarni mahkamladi",
+  "pinNoticeYou": "Siz xabarni mahkamladingiz",
   "poll.ends": "Ovoz berish yopiladi",
   "poll.end.never": "Hech qachon",
   "poll.end.hour": "1 soatdan keyin",
@@ -725,84 +770,39 @@ export const uz: Translation<typeof en> = {
   "poll.end.week": "7 kundan keyin",
   "poll.endsAt": "{choice} · {when} yopiladi",
   "poll.closed": "Ovoz berish yopildi",
-  "poll.closes": "Closes {when}", // en
-  "poll.quiz": "Quiz", // en
-  "poll.hiddenVoters": "Votes are anonymous", // en
-  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
-  "poll.viewResults": "View results", // en
-  "poll.addedBy": "added by {name}", // en
-  "poll.addYours": "Your option", // en
-  "poll.optionExists": "That option is already in the poll", // en
-  "poll.why": "Why:", // en
-  "poll.answerToSee": "Answer to see the results", // en
-  "poll.rightAnswer": "Right answer", // en
-  "poll.quizMode": "Quiz", // en
-  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
-  "poll.pickRight": "Mark {option} as the right answer", // en
-  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
-  "poll.explain": "Why it’s right (optional)", // en
-  "poll.hideVoters": "Hide who voted", // en
-  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
-  "poll.letAdd": "Let people add options", // en
+  "poll.closes": "Yopiladi: {when}",
+  "poll.quiz": "Viktorina",
+  "poll.hiddenVoters": "Ovozlar yashirin",
+  "poll.hiddenNote": "Bu so‘rovnoma kim ovoz bergani haqida ma’lumot ko‘rsatmaydi, hatto uni yaratgan odamga ham.",
+  "poll.viewResults": "Natijalarni ko‘rish",
+  "poll.addedBy": "qo‘shgan: {name}",
+  "poll.addYours": "Sizning variantingiz",
+  "poll.optionExists": "Bu variant so‘rovnomada allaqachon bor",
+  "poll.why": "Nega:",
+  "poll.answerToSee": "Natijalarni ko‘rish uchun javob bering",
+  "poll.rightAnswer": "To‘g‘ri javob",
+  "poll.quizMode": "Viktorina",
+  "poll.quizModeNote": "To‘g‘ri javobni tanlang. Odamlar javob bergandan keyin uni ko‘radi va javobini o‘zgartira olmaydi.",
+  "poll.pickRight": "{option} variantini to‘g‘ri javob deb belgilash",
+  "poll.pickRightFirst": "To‘g‘ri javob yonidagi doirani bosing",
+  "poll.explain": "Nega to‘g‘ri (ixtiyoriy)",
+  "poll.hideVoters": "Kim ovoz berganini yashirish",
+  "poll.hideVotersNote": "Hamma har bir variantga necha kishi ovoz berganini ko‘radi, lekin kimlar berganini ko‘rmaydi.",
+  "poll.letAdd": "Odamlar variant qo‘sha olsin",
   "keyChanged": "{name} ning xavfsizlik raqami o‘zgardi. Tekshirish uchun bosing.",
-  "pdf.copyText": "Copy text", // en
-  "pdf.textCopied": "Text copied", // en
-  "pdf.copyFailed": "Couldn’t copy the text", // en
-  "pdf.find.open": "Find in document", // en
-  "pdf.find.label": "Find in document", // en
-  "pdf.find.placeholder": "Find in document", // en
-  "pdf.find.close": "Close find", // en
-  "pdf.find.next": "Next match", // en
-  "pdf.find.previous": "Previous match", // en
-  "pdf.find.count": "{n} of {count}", // en
-  "pdf.find.countMore": "{n} of {count}+", // en
-  "pdf.find.none": "No matches", // en
-  "pdf.find.searching": "Searching…", // en
-  "pdf.pages.show": "Pages", // en
-  "pdf.pages.page": "Page {n}", // en
-  "pdf.pages.hits_one": "Page {n}, {count} match", // en
-  "pdf.pages.hits_other": "Page {n}, {count} matches", // en
-  "linkCheck.title": "Check this link first", // en
-  "linkCheck.lookalike": "It uses {brand}’s name, but it goes to {host}, which isn’t a {brand} website. Scam links often borrow a bank’s or an app’s name.", // en
-  "linkCheck.letters": "Its address uses letters from another alphabet that look like ours. It’s a common trick to pass for a website you know.", // en
-  "linkCheck.number": "It goes to a bare number instead of a website’s name, which real banks and shops don’t use.", // en
-  "linkCheck.short": "It’s a shortened link, so you can’t see where it goes until it opens.", // en
-  "linkCheck.app": "It downloads an app file. An app from a message can take over your phone.", // en
-  "linkCheck.note": "Parley checks links on your phone. Nothing about this link was sent anywhere.", // en
-  "linkCheck.open": "Open anyway", // en
-  "linkCheck.cancel": "Don’t open", // en
-  "mention.tag_one": "Tag · {count} person", // en
-  "mention.tag_other": "Tag · {count} people", // en
-  "voice.transcribe": "Transcribe", // en
-  "voice.transcriptHere": "Transcript, written down on this device", // en
-  "voice.transcribing": "Writing it down…", // en
-  "voice.transcribingPercent": "Writing it down… {percent}", // en
-  "voice.gettingReady": "Getting {language} ready on this device…", // en
-  "voice.gettingReadyPhone": "Getting {language} ready on this phone…", // en
-  "voice.readyLater": "{language} is downloading to this phone. Try again in a little while.", // en
-  "voice.cantPhone": "This phone can’t write down voice messages yet", // en
-  "voice.cantBrowser": "This browser can’t write down voice messages yet", // en
-  "voice.cantLanguage": "This device can’t write down {language} yet", // en
-  "voice.cantLanguagePhone": "This phone can’t write down {language} yet", // en
-  "voice.noWords": "No words were heard in this voice message.", // en
-  "voice.tooLong": "This voice message is too long to write down on this phone.", // en
-  "voice.needsMicrophone": "Android lets Parley write down voice messages only with the microphone permission.", // en
-  "voice.transcribeFailed": "This voice message couldn’t be written down. Try again in a moment.", // en
-  "forward.viralOff": "In this group, only admins can share messages forwarded many times", // en
-  "forward.viralOffShort": "Only admins can share this here", // en
-  "preview.product": "Item", // en
-  "preview.productNamed": "Item · {name}", // en
+  "preview.product": "Mahsulot",
+  "preview.productNamed": "Mahsulot · {name}",
   "business.headerLine": "{category} · {seen}", // en
-  "business.greetingNote": "From {name}’s business profile, shown by your app. It isn’t a message, so nothing in your chat changes.", // en
-  "business.awayTitle": "{name} is away", // en
-  "business.awayHide": "Hide", // en
-  "business.asking": "Asking about", // en
-  "business.product.view": "View", // en
-  "business.quick.list": "Quick replies", // en
-  "business.quick.manage": "Manage", // en
-  "business.attach": "Catalogue", // en
-  "business.sendTitle": "Send an item", // en
-  "business.sendEmpty": "Your catalogue is empty. Add items in Settings, under Business tools.", // en
-  "business.sendOpen": "Open Business tools", // en
-  "business.sendFailed": "Your catalogue didn’t load. Try again.", // en
+  "business.greetingNote": "{name} ning biznes profilidan, ilovangiz ko‘rsatadi. Bu xabar emas, shuning uchun suhbatingizda hech narsa o‘zgarmaydi.",
+  "business.awayTitle": "{name} hozir yo‘q",
+  "business.awayHide": "Yashirish",
+  "business.asking": "So‘ramoqda",
+  "business.product.view": "Ko‘rish",
+  "business.quick.list": "Tezkor javoblar",
+  "business.quick.manage": "Boshqarish",
+  "business.attach": "Katalog",
+  "business.sendTitle": "Mahsulot yuborish",
+  "business.sendEmpty": "Katalogingiz bo‘sh. Mahsulotlarni Sozlamalardagi Biznes vositalari bo‘limidan qo‘shing.",
+  "business.sendOpen": "Biznes vositalarini ochish",
+  "business.sendFailed": "Katalogingiz yuklanmadi. Qayta urinib ko‘ring.",
 };

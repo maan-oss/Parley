@@ -5,7 +5,7 @@ export const vi: Translation<typeof en> = {
   "badge_one": "{label}, {count} yêu cầu đang chờ",
   "badge_other": "{label}, {count} yêu cầu đang chờ",
   "interest.music": "Âm nhạc",
-  "interest.cricket": "Cricket",
+  "interest.cricket": "Cricket", // en
   "interest.football": "Bóng đá",
   "interest.cooking": "Nấu ăn",
   "interest.running": "Chạy bộ",
@@ -24,14 +24,14 @@ export const vi: Translation<typeof en> = {
   "interest.gardening": "Làm vườn",
   "interest.pets": "Thú cưng",
   "interest.volunteering": "Tình nguyện",
-  "interest.yoga": "Yoga",
+  "interest.yoga": "Yoga", // en
   "interest.hiking": "Đi bộ đường dài",
   "interest.cycling": "Đạp xe",
   "interest.badminton": "Cầu lông",
   "interest.dance": "Nhảy múa",
   "interest.singing": "Ca hát",
   "interest.tv": "Chương trình truyền hình",
-  "interest.anime": "Anime",
+  "interest.anime": "Anime", // en
   "interest.writing": "Viết lách",
   "interest.fashion": "Thời trang",
   "interest.science": "Khoa học",
@@ -47,7 +47,7 @@ export const vi: Translation<typeof en> = {
   "interestGroup.world": "Du lịch và cộng đồng",
   "within": "Trong vòng {km} km",
   "kmUnder": "Dưới 1 km",
-  "range.km": "{km} km",
+  "range.km": "{km} km", // en
   "range.2": "Khu phố của bạn",
   "range.10": "Khu vực của bạn trong thành phố",
   "range.25": "Thành phố của bạn",
@@ -127,7 +127,7 @@ export const vi: Translation<typeof en> = {
   "reason.nearbyUnder": "Cách bạn dưới 1 km",
   "reason.language": "Nói {languages}",
   "reason.interest": "Thích {interests}",
-  "reason.mutual_one": "{count} friend in common", // en
+  "reason.mutual_one": "{count} bạn chung",
   "reason.mutual_other": "{count} bạn chung",
   "sayHi.title": "Gửi lời chào đến {name}",
   "sayHi.text": "Thêm một lời nhắn ngắn nếu bạn muốn. {name} có thể chấp nhận hoặc từ chối. Nếu họ từ chối, không ai khác được thông báo, và bạn có thể hỏi lại sau {days} ngày.",
@@ -170,15 +170,15 @@ export const vi: Translation<typeof en> = {
   "translate.same": "Tin nhắn này đã ở {language}.",
   "translate.autoTitle": "Dịch tin nhắn mới",
   "translate.autoText": "Tin nhắn từ người khác trong trò chuyện này sẽ hiện bằng {language} khi đến. Chỉ bạn thấy bản dịch.",
-  "translate.labelPhone": "Translated to {language} on this phone", // en
-  "translate.labelDevice": "Translated to {language} on this device", // en
-  "translate.labelServer": "Translated to {language} by Parley’s server", // en
-  "translate.downloading": "Getting {language} ready on this device…", // en
-  "translate.downloadingPercent": "Getting {language} ready on this device… {percent}", // en
-  "translate.downloadingPhone": "Getting {language} ready on this phone…", // en
-  "translate.tapToStart": "Translate to {language} on this device", // en
-  "translate.serverTitle": "Translate with Parley’s server?", // en
-  "translate.serverBody": "The message’s words leave this device for translating, and aren’t kept.", // en
-  "translate.serverBodyPhone": "The message’s words leave your phone for translating, and aren’t kept.", // en
-  "translate.notNow": "Not now", // en
+  "translate.labelPhone": "Đã dịch sang {language} trên điện thoại này",
+  "translate.labelDevice": "Đã dịch sang {language} trên thiết bị này",
+  "translate.labelServer": "Đã dịch sang {language} bởi máy chủ Parley",
+  "translate.downloading": "Đang chuẩn bị {language} trên thiết bị này…",
+  "translate.downloadingPercent": "Đang chuẩn bị {language} trên thiết bị này… {percent}",
+  "translate.downloadingPhone": "Đang chuẩn bị {language} trên điện thoại này…",
+  "translate.tapToStart": "Dịch sang {language} trên thiết bị này",
+  "translate.serverTitle": "Dịch bằng máy chủ Parley?",
+  "translate.serverBody": "Nội dung tin nhắn rời khỏi thiết bị này để được dịch và không được lưu lại.",
+  "translate.serverBodyPhone": "Nội dung tin nhắn rời khỏi điện thoại của bạn để được dịch và không được lưu lại.",
+  "translate.notNow": "Để sau",
 };

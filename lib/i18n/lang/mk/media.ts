@@ -19,6 +19,7 @@ export const mk: Translation<typeof en> = {
   "playVideo": "Пушти видео",
   "videoLength": "Видео · {length}",
   "tapToLoad": "Допрете за вчитување",
+  "notContact": "Не е меѓу вашите контакти",
   "loadPhoto": "Вчитај фотографија",
   "loadPhotos_one": "Вчитај {count} фотографија",
   "loadPhotos_other": "Вчитај {count} фотографии",
@@ -328,8 +329,7 @@ export const mk: Translation<typeof en> = {
   "scan.filter.color": "Во боја",
   "scan.filter.gray": "Сиви тонови",
   "scan.send": "Испрати",
+  "scan.reading": "Се чита текстот…",
+  "scan.skipReading": "Прескокни го читањето на текстот",
   "viewer.playMotion": "Пушти движење",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

@@ -172,7 +172,7 @@ export const ru: Translation<typeof en> = {
   "ongoing.join": "Присоединиться",
   "ongoing.joinName": "Присоединиться к звонку: {name}",
   "footer.encrypted": "Ваши личные звонки защищены сквозным шифрованием",
-  "log.repeat": "({count})",
+  "log.repeat": "({count})", // en
   "lobby.askToJoin": "Попросить присоединиться",
   "lobby.needsApproval": "{name} впустит вас, когда вы попросите присоединиться.",
   "waitRoom.waiting": "Ждём, пока {name} впустит вас",
@@ -339,7 +339,7 @@ export const ru: Translation<typeof en> = {
   "link.detailInCall_many": "В звонке сейчас: {count}",
   "link.detailWorks": "работает до {time}",
   "link.detailWorksTomorrow": "работает до завтра, {time}",
-  "link.entryMine": "{kind} · {detail}",
+  "link.entryMine": "{kind} · {detail}", // en
   "link.entryFrom": "{detail} · от {name}",
   "link.labelMine": "Ссылка на звонок, {detail}",
   "link.labelFrom": "Ссылка на звонок от {name}, {detail}",
@@ -545,7 +545,7 @@ export const ru: Translation<typeof en> = {
   "callback.setFor": "Напоминание установлено на {when}",
   "callback.bubble": "Напоминание · {when}",
   "callback.tomorrowAt": "Завтра, {time}",
-  "callback.dayAt": "{day}, {time}",
+  "callback.dayAt": "{day}, {time}", // en
   "callback.badTime": "Выберите время не раньше чем через минуту и не позже чем через 30 дней.",
   "callback.remove": "Удалить напоминание",
   "callback.removed": "Напоминание удалено",

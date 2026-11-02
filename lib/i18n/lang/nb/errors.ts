@@ -49,6 +49,8 @@ export const nb: Translation<typeof en> = {
   "meet.translateOff": "Oversettelse er ikke satt opp på denne Parley-serveren.",
   "meet.translateLimit": "For mange oversettelser på en gang. Vent et minutt og prøv igjen.",
   "meet.translateTooLong": "Denne meldingen er for lang til å oversettes.",
+  "meet.translateUnknown": "Parley klarte ikke å se hvilket språk denne meldingen er på.",
+  "meet.translateNotHere": "Denne enheten kan ikke oversette språket i denne meldingen ennå.",
   "network": "Noe gikk galt. Sjekk tilkoblingen din, og prøv igjen.",
   "auth.nameMissing": "Legg til navnet ditt.",
   "auth.handleInvalid": "Brukernavn bruker 3–24 bokstaver, tall, punktum eller understrek.",
@@ -64,6 +66,18 @@ export const nb: Translation<typeof en> = {
   "auth.recoveryMismatch": "Den gjenopprettingskoden hører ikke til dette brukernavnet.",
   "auth.botCheck": "Vi kunne ikke bekrefte at du er et menneske. Fullfør kontrollen, og prøv igjen.",
   "settings.languageUnavailable": "Det språket er ikke tilgjengelig.",
+  "settings.setByParent": "Forelderen eller den foresatte din har stilt inn dette under Familie, så det kan ikke endres her.",
+  "family.meetOff": "Møt folk er slått av for kontoen din under Familie.",
+  "family.channelsOff": "Kanaler er slått av for kontoen din under Familie.",
+  "family.teenCantSupervise": "En konto under tilsyn kan ikke ha tilsyn med en annen.",
+  "family.codeWrong": "Den koden stemmer ikke, eller den er utløpt. Be om en ny.",
+  "family.ownCode": "Det er din egen kode. Skriv den inn på tenåringens telefon.",
+  "family.alreadySupervised": "Kontoen din er allerede med i en familie.",
+  "family.parentCantJoin": "Du har tilsyn med en konto, så kontoen din kan ikke stå under tilsyn samtidig.",
+  "family.tooManyTries": "For mange forsøk. Vent 15 minutter og prøv igjen.",
+  "family.gone": "Denne familielenken er endret. Åpne Familie igjen for å se hvordan det står til.",
+  "family.rulesUnavailable": "Innstillingene kunne ikke lagres. Prøv igjen.",
+  "family.askGone": "Denne forespørselen er allerede besvart, eller gruppen eller personen som spurte, finnes ikke lenger.",
   "chats.shortcutsFull": "Snarveiene er fulle. Fjern én først (maks {max}).",
   "pin.digits": "Bruk 4 til 6 sifre.",
   "pin.mismatch": "PIN-kodene stemmer ikke overens. Velg PIN-koden din på nytt.",
@@ -168,6 +182,9 @@ export const nb: Translation<typeof en> = {
   "schedule.badTime": "Velg et tidspunkt minst ett minutt fra nå, og innen et år.",
   "schedule.tooMany": "Du har for mange planlagte meldinger. Send eller avbryt noen først.",
   "schedule.gone": "Den planlagte meldingen er allerede sendt eller avbrutt.",
+  "schedule.statusBadTime": "Velg et tidspunkt minst ett minutt frem i tid og innen 30 dager.",
+  "schedule.statusTooMany": "Du har for mange planlagte oppdateringer. Del eller avbryt noen først.",
+  "schedule.statusGone": "Den planlagte oppdateringen er allerede delt eller avbrutt.",
   "chats.notMember": "Du er ikke med i denne chatten.",
   "chats.blocked": "Du kan ikke sende meldinger til denne kontakten.",
   "chats.notInList": "Den chatten er ikke i listen din.",
@@ -373,64 +390,47 @@ export const nb: Translation<typeof en> = {
   "channels.postNotFound": "Det innlegget finnes ikke lenger.",
   "e2e.directDevices": "Denne personen har en ny enhet, så meldingen ble ikke sendt. Prøv å sende den igjen.",
   "channels.editWindowClosed": "Et innlegg kan redigeres i 30 dager etter at det er lagt ut.",
-  "channels.cannotPost": "Only the owner and admins can post in this channel.", // en
-  "channels.ownerOnly": "Only the channel’s owner can do that.", // en
-  "channels.adminOnly": "Only the channel’s owner and admins can do that.", // en
-  "channels.notYourPost": "Admins can only change or delete their own posts.", // en
-  "channels.adminNotFollower": "Only people who follow the channel can be made admins.", // en
-  "channels.adminsFull": "A channel can have at most {max} admins.", // en
-  "channels.pollInvalid": "That poll couldn’t be read. Make it again.", // en
-  "channels.pollQuestionRequired": "Ask a question for the poll.", // en
-  "channels.pollQuestionTooLong": "A poll question can be at most {max} characters.", // en
-  "channels.pollOptionTooLong": "A poll option can be at most {max} characters.", // en
-  "channels.pollOptions": "A poll needs {min} to {max} different options.", // en
-  "channels.notPoll": "That post doesn’t have a poll.", // en
-  "channels.pollClosed": "Voting on this poll has closed.", // en
-  "channels.voteInvalid": "Pick one of the poll’s options.", // en
-  "channels.commentsOff": "Comments are turned off in this channel.", // en
-  "channels.commentRequired": "Write a comment first.", // en
-  "channels.commentTooLong": "A comment can be at most {max} characters.", // en
-  "channels.commentNotFound": "That comment isn’t here any more.", // en
-  "channels.notYourComment": "You can only delete your own comments.", // en
-  "channels.reportOwn": "You can’t report your own comment.", // en
-  "channels.scheduleBadTime": "Pick a time at least a minute from now, and within a year.", // en
-  "channels.scheduleTooMany": "This channel already has {max} scheduled posts. Post or cancel some first.", // en
-  "channels.scheduleGone": "That post has already gone out or been cancelled.", // en
-  "channels.authorCannotPost": "It wasn’t posted: whoever scheduled it is no longer an admin of this channel.", // en
-  "channels.scheduleFailed": "It couldn’t be posted. Change its time or post it now to try again.", // en
-  "settings.setByParent": "Your parent or carer set this in Family, so it can’t be changed here.", // en
-  "family.meetOff": "Meet people is turned off for your account in Family.", // en
-  "family.channelsOff": "Channels are turned off for your account in Family.", // en
-  "family.teenCantSupervise": "A supervised account can’t supervise another one.", // en
-  "family.codeWrong": "That code isn’t right, or it has run out. Ask for a new one.", // en
-  "family.ownCode": "That’s your own code. Enter it on your teen’s phone.", // en
-  "family.alreadySupervised": "Your account is already in a family.", // en
-  "family.parentCantJoin": "You supervise an account, so yours can’t be supervised as well.", // en
-  "family.tooManyTries": "Too many tries. Wait 15 minutes, then try again.", // en
-  "family.gone": "This family link has changed. Open Family again to see where it stands.", // en
-  "family.rulesUnavailable": "Those settings couldn’t be saved. Try again.", // en
-  "family.askGone": "This request was already answered, or the group or the person who asked is gone.", // en
-  "meet.translateUnknown": "Parley couldn’t tell which language this message is in.", // en
-  "meet.translateNotHere": "This device can’t translate this message’s language yet.", // en
-  "business.off": "Turn on Business tools first, in Settings.", // en
-  "business.categoryUnavailable": "Pick one of the categories in the list.", // en
-  "business.textTooLong": "That’s longer than this field allows ({max} characters).", // en
-  "business.websiteInvalid": "That web address doesn’t look right. Write it like shop.example.com.", // en
-  "business.emailInvalid": "That email address doesn’t look right.", // en
-  "business.hoursInvalid": "Those opening hours couldn’t be saved. Check each day’s times.", // en
-  "business.itemName": "Give the item a name.", // en
-  "business.itemsFull": "A catalogue can hold {max} items. Remove one to add another.", // en
-  "business.priceInvalid": "Write the price as a number, like 250 or 99.50.", // en
-  "business.currencyUnavailable": "Pick one of the currencies in the list.", // en
-  "business.photosTooMany": "An item can have up to {max} photos.", // en
-  "business.photoMissing": "A photo didn’t finish uploading. Add it again.", // en
-  "business.linkInvalid": "That link doesn’t look right. Write it like shop.example.com/item.", // en
-  "business.itemGone": "That item isn’t in the catalogue any more.", // en
-  "business.notBusiness": "This account doesn’t have a business profile.", // en
-  "business.labelsTooMany": "You can have up to {max} labels.", // en
-  "business.labelUnavailable": "That label couldn’t be saved. Check its name.", // en
-  "business.quickRepliesInvalid": "Those quick replies couldn’t be saved. Each needs a shortcut of its own and some words.", // en
-  "schedule.statusBadTime": "Pick a time at least a minute from now, and within 30 days.", // en
-  "schedule.statusTooMany": "You have too many scheduled updates. Share or cancel some first.", // en
-  "schedule.statusGone": "That scheduled update has already been shared or cancelled.", // en
+  "channels.cannotPost": "Bare eieren og administratorene kan legge ut innlegg i denne kanalen.",
+  "channels.ownerOnly": "Bare kanalens eier kan gjøre det.",
+  "channels.adminOnly": "Bare kanalens eier og administratorer kan gjøre det.",
+  "channels.notYourPost": "Administratorer kan bare endre eller slette sine egne innlegg.",
+  "channels.adminNotFollower": "Bare de som følger kanalen, kan gjøres til administratorer.",
+  "channels.adminsFull": "En kanal kan ha høyst {max} administratorer.",
+  "channels.pollInvalid": "Avstemningen kunne ikke leses. Lag den på nytt.",
+  "channels.pollQuestionRequired": "Skriv et spørsmål til avstemningen.",
+  "channels.pollQuestionTooLong": "Et avstemningsspørsmål kan ha høyst {max} tegn.",
+  "channels.pollOptionTooLong": "Et alternativ i en avstemning kan ha høyst {max} tegn.",
+  "channels.pollOptions": "En avstemning trenger {min} til {max} ulike alternativer.",
+  "channels.notPoll": "Det innlegget har ingen avstemning.",
+  "channels.pollClosed": "Avstemningen er stengt for stemmer.",
+  "channels.voteInvalid": "Velg ett av alternativene i avstemningen.",
+  "channels.commentsOff": "Kommentarer er slått av i denne kanalen.",
+  "channels.commentRequired": "Skriv en kommentar først.",
+  "channels.commentTooLong": "En kommentar kan ha høyst {max} tegn.",
+  "channels.commentNotFound": "Den kommentaren finnes ikke lenger.",
+  "channels.notYourComment": "Du kan bare slette dine egne kommentarer.",
+  "channels.reportOwn": "Du kan ikke rapportere din egen kommentar.",
+  "channels.scheduleBadTime": "Velg et tidspunkt minst ett minutt frem i tid og innen ett år.",
+  "channels.scheduleTooMany": "Denne kanalen har allerede {max} planlagte innlegg. Publiser eller avbryt noen først.",
+  "channels.scheduleGone": "Det innlegget er allerede publisert eller avbrutt.",
+  "channels.authorCannotPost": "Det ble ikke publisert: den som planla det, er ikke lenger administrator i denne kanalen.",
+  "channels.scheduleFailed": "Det kunne ikke publiseres. Endre tidspunktet eller publiser det nå for å prøve igjen.",
+  "business.off": "Slå på bedriftsverktøy først, under Innstillinger.",
+  "business.categoryUnavailable": "Velg en av kategoriene i listen.",
+  "business.textTooLong": "Det er lengre enn feltet tillater ({max} tegn).",
+  "business.websiteInvalid": "Den nettadressen ser ikke riktig ut. Skriv den som shop.example.com.",
+  "business.emailInvalid": "Den e-postadressen ser ikke riktig ut.",
+  "business.hoursInvalid": "Åpningstidene kunne ikke lagres. Sjekk tidene for hver dag.",
+  "business.itemName": "Gi varen et navn.",
+  "business.itemsFull": "En katalog kan ha {max} varer. Fjern én for å legge til en annen.",
+  "business.priceInvalid": "Skriv prisen som et tall, for eksempel 250 eller 99,50.",
+  "business.currencyUnavailable": "Velg en av valutaene i listen.",
+  "business.photosTooMany": "En vare kan ha opptil {max} bilder.",
+  "business.photoMissing": "Et bilde ble ikke ferdig lastet opp. Legg det til på nytt.",
+  "business.linkInvalid": "Den lenken ser ikke riktig ut. Skriv den som shop.example.com/item.",
+  "business.itemGone": "Den varen finnes ikke lenger i katalogen.",
+  "business.notBusiness": "Denne kontoen har ingen bedriftsprofil.",
+  "business.labelsTooMany": "Du kan ha opptil {max} etiketter.",
+  "business.labelUnavailable": "Etiketten kunne ikke lagres. Sjekk navnet.",
+  "business.quickRepliesInvalid": "Hurtigsvarene kunne ikke lagres. Hvert av dem trenger sin egen snarvei og noen ord.",
 };

@@ -159,24 +159,24 @@ export const ps: Translation<typeof en> = {
   "event.remind.formHint": "هر چا ته چې “ځم” ځواب ورکوي، هغه مهال یادونه کېږي. هر کس کولی شي خپله بدله کړي.",
   "event.withGuests_one": "{name} +{count}", // en
   "event.withGuests_other": "{name} +{count}", // en
-  "event.repeat.weekly": "Every week", // en
-  "event.repeat.monthly": "Every month", // en
-  "event.repeat.none": "Doesn’t repeat", // en
-  "event.repeat.label": "Repeats", // en
-  "event.theirTime": "{time} in {place}, {name}’s time", // en
-  "event.yourZoneTime": "{time} in {place}, where you made it", // en
-  "event.guests_one": "Bringing {count} guest", // en
-  "event.guests_other": "Bringing {count} guests", // en
-  "event.guestLess": "One guest fewer", // en
-  "event.guestMore": "One more guest", // en
-  "event.joinCall": "Join call", // en
-  "event.details": "What’s it about? (optional)", // en
-  "event.ends": "Ends", // en
-  "event.endsBefore": "It has to end after it starts.", // en
-  "event.allowGuests": "Guests can bring someone", // en
-  "event.callLink": "Add a call link", // en
-  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
-  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.repeat.weekly": "هره اونۍ",
+  "event.repeat.monthly": "هره میاشت",
+  "event.repeat.none": "نه تکرارېږي",
+  "event.repeat.label": "تکرار",
+  "event.theirTime": "په {place} کې {time}، د {name} وخت",
+  "event.yourZoneTime": "په {place} کې {time}، چېرې چې تاسو جوړ کړی",
+  "event.guests_one": "{count} مېلمه راوړي",
+  "event.guests_other": "{count} مېلمانه راوړي",
+  "event.guestLess": "یو مېلمه لږ",
+  "event.guestMore": "یو مېلمه نور",
+  "event.joinCall": "زنګ ته ګډون وکړئ",
+  "event.details": "دا د څه په اړه دی؟ (اختیاري)",
+  "event.ends": "پای",
+  "event.endsBefore": "دا باید د پیل وروسته پای ته ورسېږي.",
+  "event.allowGuests": "مېلمانه کولی شي یو څوک راوړي",
+  "event.callLink": "د زنګ لینک اضافه کړئ",
+  "event.callLinkNote": "خلک کولی شي د پېښې له مخې د هغې لپاره د Parley ویډیو زنګ ته ګډون وکړي.",
+  "event.callLinkFailed": "د زنګ لینک جوړ نشو. پېښه نه ده لېږل شوې.",
   "event.calendar.action": "کیلنډر ته اضافه کړئ",
   "event.calendar.title": "کیلنډر ته اضافه کړئ",
   "event.calendar.google": "Google Calendar", // en
@@ -222,6 +222,21 @@ export const ps: Translation<typeof en> = {
   "voice.pause": "غږیز پیغام ودروئ",
   "voice.yours": "ستاسو غږیز پیغام",
   "voice.transcript": "متن",
+  "voice.transcribe": "متن ولیکئ",
+  "voice.transcriptHere": "متن، پدې وسیله کې لیکل شوی",
+  "voice.transcribing": "لیکل کېږي…",
+  "voice.transcribingPercent": "لیکل کېږي… {percent}",
+  "voice.gettingReady": "پدې وسیله کې {language} چمتو کېږي…",
+  "voice.gettingReadyPhone": "پدې تلیفون کې {language} چمتو کېږي…",
+  "voice.readyLater": "{language} پدې تلیفون کې ډاونلوډ کېږي. لږ وروسته بیا هڅه وکړئ.",
+  "voice.cantPhone": "دا تلیفون تر اوسه غږیز پیغامونه نشي لیکلی",
+  "voice.cantBrowser": "دا براوزر تر اوسه غږیز پیغامونه نشي لیکلی",
+  "voice.cantLanguage": "دا وسیله تر اوسه {language} نشي لیکلی",
+  "voice.cantLanguagePhone": "دا تلیفون تر اوسه {language} نشي لیکلی",
+  "voice.noWords": "پدې غږیز پیغام کې هیڅ کلمې ونه اورېدل شوې.",
+  "voice.tooLong": "دا غږیز پیغام پدې تلیفون کې د لیکلو لپاره ډېر اوږد دی.",
+  "voice.needsMicrophone": "Android یوازې د مایکروفون له اجازې سره Parley ته اجازه ورکوي چې غږیز پیغامونه ولیکي.",
+  "voice.transcribeFailed": "دا غږیز پیغام ونه لیکل شو. لږ وروسته بیا هڅه وکړئ.",
   "voice.theirs": "یو غږیز پیغام",
   "voice.record": "غږیز پیغام ثبت کړئ",
   "voice.recording": "ثبت کېږي…",
@@ -261,6 +276,8 @@ export const ps: Translation<typeof en> = {
   "videoNote.theirs": "یو ویډیويي پیغام",
   "mention.message": "{name} ته پیغام",
   "mention.everyone": "په دې ډله کې ټول",
+  "mention.tag_one": "یادونه · {count} کس",
+  "mention.tag_other": "یادونه · {count} کسان",
   "mention.list": "یو څوک یاد کړئ",
   "composer.placeholder": "پیغام",
   "composer.editPlaceholder": "پیغام سم کړئ",
@@ -464,6 +481,8 @@ export const ps: Translation<typeof en> = {
   "forward.manyNote": "ډېر ځله واستول شو. د ګنګوسو د ورو کولو لپاره، په یو وخت کې یو چټ ته تلی شي.",
   "forward.limitChats": "تاسو په یو وخت کې تر {count} چټونو پورې واستولی شئ",
   "forward.limitGroups": "یو واستول شوی پیغام په یو وخت کې یوې ډلې ته تلی شي",
+  "forward.viralOff": "پدې ډله کې، یوازې ادمینان کولی شي ډېر ځله لیږل شوي پیغامونه شریک کړي",
+  "forward.viralOffShort": "پدې ځای کې یوازې ادمینان دا شریکولی شي",
   "forward.noMatch": "د “{query}” سره هیڅ چټ نه سمون خوري",
   "forward.noChats": "د استولو لپاره تر اوسه هیڅ چټ نشته",
   "forward.doneChats_one": "{count} چټ ته واستول شو",
@@ -572,7 +591,7 @@ export const ps: Translation<typeof en> = {
   "pay.form.total": "ټول",
   "pay.form.amount": "مقدار",
   "pay.form.limit": "د هرې تادیې لپاره تر {max} پورې",
-  "pay.form.each_one": "{each} from {count} person", // en
+  "pay.form.each_one": "له {count} کس څخه {each}",
   "pay.form.each_other": "{each} د هر یو لپاره له {count} کسانو څخه",
   "pay.form.eachWithYou_one": "{each} هر یو، له تاسو سره په {count} ویشل شوی",
   "pay.form.eachWithYou_other": "{each} هر یو، له تاسو سره په {count} ویشل شوی",
@@ -707,7 +726,24 @@ export const ps: Translation<typeof en> = {
   "pdf.share": "شریک کړئ",
   "pdf.zoomIn": "لوی کړئ",
   "pdf.zoomOut": "کوچنی کړئ",
+  "pdf.copyText": "متن کاپي کړئ",
+  "pdf.textCopied": "متن کاپي شو",
+  "pdf.copyFailed": "متن کاپي نشو",
   "pdf.label": "{name}، PDF",
+  "pdf.find.open": "په سند کې ولټوئ",
+  "pdf.find.label": "په سند کې ولټوئ",
+  "pdf.find.placeholder": "په سند کې ولټوئ",
+  "pdf.find.close": "لټون بند کړئ",
+  "pdf.find.next": "راتلونکې پایله",
+  "pdf.find.previous": "تېره پایله",
+  "pdf.find.count": "{n} له {count} څخه",
+  "pdf.find.countMore": "{n} له {count}+ څخه",
+  "pdf.find.none": "هیڅ پایله نشته",
+  "pdf.find.searching": "لټېږي…",
+  "pdf.pages.show": "پاڼې",
+  "pdf.pages.page": "پاڼه {n}",
+  "pdf.pages.hits_one": "پاڼه {n}، {count} پایله",
+  "pdf.pages.hits_other": "پاڼه {n}، {count} پایلې",
   "doc.viewerLabel": "{name}", // en
   "doc.noPreview": "Parley نشي کولی دا ډول فایل وښيي. په بل اپلیکېشن کې یې پرانیزئ، یا خوندي یې کړئ.",
   "doc.openElsewhere": "په بل اپلیکېشن کې پرانیزئ",
@@ -715,8 +751,17 @@ export const ps: Translation<typeof en> = {
   "doc.cutShort": "د یو اوږد فایل پیل ښکاري. د ټول لیدو لپاره یې خوندي کړئ.",
   "pinSheet.always": "تر هغه چې زه یې پین لرې کړم",
   "pinned.noEnd": "تر هغه چې څوک یې پین لرې کړي",
-  "pinNotice": "{name} pinned a message", // en
-  "pinNoticeYou": "You pinned a message", // en
+  "linkCheck.title": "لومړی دا لینک وګورئ",
+  "linkCheck.lookalike": "دا د {brand} نوم کاروي، خو {host} ته ځي، چې د {brand} ویب پاڼه نه ده. درغلۍ لینکونه ډېری وختونه د یو بانک یا اپلیکېشن نوم پور اخلي.",
+  "linkCheck.letters": "د دې پته د بل الفبا توري کاروي چې زموږ ډوله ښکاري. دا یو عام چل دی ترڅو د هغې ویب پاڼې په څېر وښکاري چې تاسو یې پېژنئ.",
+  "linkCheck.number": "دا د ویب پاڼې د نوم پر ځای یوې خالي شمېرې ته ځي، چې ریښتینې بانکونه او پلورنځي یې نه کاروي.",
+  "linkCheck.short": "دا لنډ شوی لینک دی، نو تر هغه چې نه وي پرانیستل شوی، نشئ لیدلی چې چېرته ځي.",
+  "linkCheck.app": "دا د اپلیکېشن فایل ډاونلوډوي. له پیغام څخه راغلی اپلیکېشن ستاسو تلیفون په خپل کنټرول کې اخیستلی شي.",
+  "linkCheck.note": "Parley لینکونه ستاسو په تلیفون کې ګوري. د دې لینک په اړه هیڅ هیڅ ځای ته نه دی لېږل شوی.",
+  "linkCheck.open": "بیا هم پرانیزئ",
+  "linkCheck.cancel": "مه یې پرانیزئ",
+  "pinNotice": "{name} یو پیغام پین کړ",
+  "pinNoticeYou": "تاسو یو پیغام پین کړ",
   "poll.ends": "رایه ورکول بندېږي",
   "poll.end.never": "هیڅکله",
   "poll.end.hour": "په ۱ ساعت کې",
@@ -725,84 +770,39 @@ export const ps: Translation<typeof en> = {
   "poll.end.week": "په ۷ ورځو کې",
   "poll.endsAt": "{choice} · {when} بندېږي",
   "poll.closed": "رایه ورکول بند شو",
-  "poll.closes": "Closes {when}", // en
-  "poll.quiz": "Quiz", // en
-  "poll.hiddenVoters": "Votes are anonymous", // en
-  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
-  "poll.viewResults": "View results", // en
-  "poll.addedBy": "added by {name}", // en
-  "poll.addYours": "Your option", // en
-  "poll.optionExists": "That option is already in the poll", // en
-  "poll.why": "Why:", // en
-  "poll.answerToSee": "Answer to see the results", // en
-  "poll.rightAnswer": "Right answer", // en
-  "poll.quizMode": "Quiz", // en
-  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
-  "poll.pickRight": "Mark {option} as the right answer", // en
-  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
-  "poll.explain": "Why it’s right (optional)", // en
-  "poll.hideVoters": "Hide who voted", // en
-  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
-  "poll.letAdd": "Let people add options", // en
+  "poll.closes": "{when} تړل کېږي",
+  "poll.quiz": "کوئز",
+  "poll.hiddenVoters": "رایې بې نومه دي",
+  "poll.hiddenNote": "دا رایه ګیري نه ښيي چې چا رایه ورکړې، حتی هغه چا ته هم نه چې جوړه یې کړې.",
+  "poll.viewResults": "پایلې وګورئ",
+  "poll.addedBy": "د {name} له خوا اضافه شو",
+  "poll.addYours": "ستاسو انتخاب",
+  "poll.optionExists": "دا انتخاب لا دمخه په رایه ګیرۍ کې دی",
+  "poll.why": "ولې:",
+  "poll.answerToSee": "د پایلو لیدلو لپاره ځواب ورکړئ",
+  "poll.rightAnswer": "سم ځواب",
+  "poll.quizMode": "کوئز",
+  "poll.quizModeNote": "سم ځواب وټاکئ. خلک یې وروسته له ځواب ورکولو ویني، او خپل ځواب نشي بدلولی.",
+  "poll.pickRight": "{option} د سم ځواب په توګه نښه کړئ",
+  "poll.pickRightFirst": "د سم ځواب ترڅنګ کړۍ ته ټک وکړئ",
+  "poll.explain": "ولې سم دی (اختیاري)",
+  "poll.hideVoters": "رایه ورکوونکي پټ کړئ",
+  "poll.hideVotersNote": "هر څوک ویني چې هر انتخاب ته څو رایې ورکړل شوې، خو نه دا چې چا ورکړې.",
+  "poll.letAdd": "خلکو ته اجازه ورکړئ انتخابونه اضافه کړي",
   "keyChanged": "د {name} د خوندیتوب شمېره بدله شوه. د کتلو لپاره ټک وکړئ.",
-  "pdf.copyText": "Copy text", // en
-  "pdf.textCopied": "Text copied", // en
-  "pdf.copyFailed": "Couldn’t copy the text", // en
-  "pdf.find.open": "Find in document", // en
-  "pdf.find.label": "Find in document", // en
-  "pdf.find.placeholder": "Find in document", // en
-  "pdf.find.close": "Close find", // en
-  "pdf.find.next": "Next match", // en
-  "pdf.find.previous": "Previous match", // en
-  "pdf.find.count": "{n} of {count}", // en
-  "pdf.find.countMore": "{n} of {count}+", // en
-  "pdf.find.none": "No matches", // en
-  "pdf.find.searching": "Searching…", // en
-  "pdf.pages.show": "Pages", // en
-  "pdf.pages.page": "Page {n}", // en
-  "pdf.pages.hits_one": "Page {n}, {count} match", // en
-  "pdf.pages.hits_other": "Page {n}, {count} matches", // en
-  "linkCheck.title": "Check this link first", // en
-  "linkCheck.lookalike": "It uses {brand}’s name, but it goes to {host}, which isn’t a {brand} website. Scam links often borrow a bank’s or an app’s name.", // en
-  "linkCheck.letters": "Its address uses letters from another alphabet that look like ours. It’s a common trick to pass for a website you know.", // en
-  "linkCheck.number": "It goes to a bare number instead of a website’s name, which real banks and shops don’t use.", // en
-  "linkCheck.short": "It’s a shortened link, so you can’t see where it goes until it opens.", // en
-  "linkCheck.app": "It downloads an app file. An app from a message can take over your phone.", // en
-  "linkCheck.note": "Parley checks links on your phone. Nothing about this link was sent anywhere.", // en
-  "linkCheck.open": "Open anyway", // en
-  "linkCheck.cancel": "Don’t open", // en
-  "mention.tag_one": "Tag · {count} person", // en
-  "mention.tag_other": "Tag · {count} people", // en
-  "voice.transcribe": "Transcribe", // en
-  "voice.transcriptHere": "Transcript, written down on this device", // en
-  "voice.transcribing": "Writing it down…", // en
-  "voice.transcribingPercent": "Writing it down… {percent}", // en
-  "voice.gettingReady": "Getting {language} ready on this device…", // en
-  "voice.gettingReadyPhone": "Getting {language} ready on this phone…", // en
-  "voice.readyLater": "{language} is downloading to this phone. Try again in a little while.", // en
-  "voice.cantPhone": "This phone can’t write down voice messages yet", // en
-  "voice.cantBrowser": "This browser can’t write down voice messages yet", // en
-  "voice.cantLanguage": "This device can’t write down {language} yet", // en
-  "voice.cantLanguagePhone": "This phone can’t write down {language} yet", // en
-  "voice.noWords": "No words were heard in this voice message.", // en
-  "voice.tooLong": "This voice message is too long to write down on this phone.", // en
-  "voice.needsMicrophone": "Android lets Parley write down voice messages only with the microphone permission.", // en
-  "voice.transcribeFailed": "This voice message couldn’t be written down. Try again in a moment.", // en
-  "forward.viralOff": "In this group, only admins can share messages forwarded many times", // en
-  "forward.viralOffShort": "Only admins can share this here", // en
-  "preview.product": "Item", // en
-  "preview.productNamed": "Item · {name}", // en
+  "preview.product": "توکی",
+  "preview.productNamed": "توکی · {name}",
   "business.headerLine": "{category} · {seen}", // en
-  "business.greetingNote": "From {name}’s business profile, shown by your app. It isn’t a message, so nothing in your chat changes.", // en
-  "business.awayTitle": "{name} is away", // en
-  "business.awayHide": "Hide", // en
-  "business.asking": "Asking about", // en
-  "business.product.view": "View", // en
-  "business.quick.list": "Quick replies", // en
-  "business.quick.manage": "Manage", // en
-  "business.attach": "Catalogue", // en
-  "business.sendTitle": "Send an item", // en
-  "business.sendEmpty": "Your catalogue is empty. Add items in Settings, under Business tools.", // en
-  "business.sendOpen": "Open Business tools", // en
-  "business.sendFailed": "Your catalogue didn’t load. Try again.", // en
+  "business.greetingNote": "د {name} د سوداګرۍ له پروفایل څخه، ستاسو د اپلیکېشن له خوا ښودل شوی. دا پیغام نه دی، نو ستاسو په چټ کې هیڅ نه بدلېږي.",
+  "business.awayTitle": "{name} شتون نلري",
+  "business.awayHide": "پټ کړئ",
+  "business.asking": "د دې په اړه پوښتنه",
+  "business.product.view": "وګورئ",
+  "business.quick.list": "چټک ځوابونه",
+  "business.quick.manage": "اداره کړئ",
+  "business.attach": "کتلاګ",
+  "business.sendTitle": "یو توکی ولېږئ",
+  "business.sendEmpty": "ستاسو کتلاګ خالي دی. په تنظیماتو کې د سوداګرۍ وسیلو لاندې توکي اضافه کړئ.",
+  "business.sendOpen": "د سوداګرۍ وسیلې پرانیزئ",
+  "business.sendFailed": "ستاسو کتلاګ ونه بارېد. بیا هڅه وکړئ.",
 };

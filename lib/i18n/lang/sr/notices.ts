@@ -51,52 +51,60 @@ export const sr: Translation<typeof en> = {
   "rule.tagsAdmins": "{who} je promenio/promenila podešavanja ove grupe tako da samo administratori mogu da postavljaju oznake članova",
   "rule.tagsAdminsYou": "Vi ste promenili podešavanja ove grupe tako da samo administratori mogu da postavljaju oznake članova",
   "rule.tagsAll": "{who} je promenio/promenila podešavanja ove grupe tako da svi članovi mogu da postave sopstvenu oznaku člana",
-  "rule.viralAdmins": "{who} changed this group's settings to allow only admins to share messages forwarded many times", // en
-  "rule.viralAdminsYou": "You changed this group's settings to allow only admins to share messages forwarded many times", // en
-  "rule.viralAll": "{who} changed this group's settings to allow all members to share messages forwarded many times", // en
-  "rule.viralAllYou": "You changed this group's settings to allow all members to share messages forwarded many times", // en
+  "rule.viralAdmins": "{who} je promenio/promenila podešavanja ove grupe tako da samo administratori mogu da dele poruke prosleđene više puta",
+  "rule.viralAdminsYou": "Vi ste promenili podešavanja ove grupe tako da samo administratori mogu da dele poruke prosleđene više puta",
+  "rule.viralAll": "{who} je promenio/promenila podešavanja ove grupe tako da svi članovi mogu da dele poruke prosleđene više puta",
+  "rule.viralAllYou": "Vi ste promenili podešavanja ove grupe tako da svi članovi mogu da dele poruke prosleđene više puta",
   "rule.tagsAllYou": "Vi ste promenili podešavanja ove grupe tako da svi članovi mogu da postave sopstvenu oznaku člana",
   "historyShared": "{who} je podelio/podelila nedavne poruke sa {names}",
   "historySharedYou": "Vi ste podelili nedavne poruke sa {names}",
   "historySharedWithYou": "{who} je podelio/podelila nedavne poruke sa vama",
-  "family.started": "You now supervise {teen}’s account. Alerts about it come here. You can’t see their messages.", // en
-  "family.startedTeen": "{parent} now supervises your account. They can’t read your messages or see who you talk to. Settings → Family shows exactly what they can see.", // en
-  "family.changed": "You changed {teen}’s family settings", // en
-  "family.changedTeen": "{parent} changed your family settings. Settings → Family shows them.", // en
-  "family.inGroup_one": "{teen} is now in a group of {count} person", // en
-  "family.inGroup_other": "{teen} is now in a group of {count} people", // en
-  "family.inGroupTeen_one": "{parent} was told you’re now in a group of {count} person", // en
-  "family.inGroupTeen_other": "{parent} was told you’re now in a group of {count} people", // en
-  "family.leftGroup_one": "{teen} left a group of {count} person", // en
-  "family.leftGroup_other": "{teen} left a group of {count} people", // en
-  "family.leftGroupTeen_one": "{parent} was told you left a group of {count} person", // en
-  "family.leftGroupTeen_other": "{parent} was told you left a group of {count} people", // en
-  "family.removedGroup_one": "{teen} was removed from a group of {count} person", // en
-  "family.removedGroup_other": "{teen} was removed from a group of {count} people", // en
-  "family.removedGroupTeen_one": "{parent} was told you were removed from a group of {count} person", // en
-  "family.removedGroupTeen_other": "{parent} was told you were removed from a group of {count} people", // en
-  "family.groupSize": "A group {teen} is in has reached {size} people", // en
-  "family.groupSizeTeen": "{parent} was told a group you’re in has reached {size} people", // en
-  "family.request": "{teen} got a message request", // en
-  "family.requestTeen": "{parent} was told you got a message request", // en
-  "family.askMessage": "Someone new wants to message {teen}. Open Settings → Family to say yes or no.", // en
-  "family.askMessageTeen": "Someone new wants to message you. {parent} was asked to say yes or no first.", // en
-  "family.askGroup_one": "Someone wants to add {teen} to a group of {count} person. Open Settings → Family to say yes or no.", // en
-  "family.askGroup_other": "Someone wants to add {teen} to a group of {count} people. Open Settings → Family to say yes or no.", // en
-  "family.askGroupTeen_one": "Someone wants to add you to a group of {count} person. {parent} was asked to say yes or no first.", // en
-  "family.askGroupTeen_other": "Someone wants to add you to a group of {count} people. {parent} was asked to say yes or no first.", // en
-  "family.allowedMessage": "You said yes to a message request for {teen}. It’s theirs to accept or not.", // en
-  "family.allowedMessageTeen": "{parent} said yes to a message request. It’s in your message requests, for you to accept or not.", // en
-  "family.declinedMessage": "You said no to a message request for {teen}", // en
-  "family.declinedMessageTeen": "{parent} said no to a message request for you", // en
-  "family.allowedGroup": "You said yes to adding {teen} to a group", // en
-  "family.allowedGroupTeen": "{parent} said yes to adding you to a group", // en
-  "family.declinedGroup": "You said no to adding {teen} to a group", // en
-  "family.declinedGroupTeen": "{parent} said no to adding you to a group", // en
-  "family.endAsked": "{teen} asked to end supervision. It ends in 7 days, or now if you agree in Settings → Family.", // en
-  "family.endAskedTeen": "You asked to end supervision, and {parent} was told. It ends in 7 days, or sooner if they agree.", // en
-  "family.endKept": "{teen} chose to keep supervision", // en
-  "family.endKeptTeen": "You chose to keep supervision, and {parent} was told", // en
-  "family.ended": "Supervision of {teen}’s account has ended. Their settings are theirs to change again.", // en
-  "family.endedTeen": "Supervision by {parent} has ended. Your settings are yours to change again.", // en
+  "family.started": "Sada kontrolišete nalog korisnika {teen}. Obaveštenja o njemu stižu ovde. Poruke tinejdžera ne možete da vidite.",
+  "family.startedTeen": "{parent} sada kontroliše vaš nalog. Ta osoba ne može da čita vaše poruke niti da vidi s kim razgovarate. Šta tačno može da vidi, prikazano je u Podešavanja → Porodica.",
+  "family.changed": "Promenili ste porodična podešavanja korisnika {teen}",
+  "family.changedTeen": "{parent} je promenio/promenila vaša porodična podešavanja. Možete ih videti u Podešavanja → Porodica.",
+  "family.inGroup_one": "{teen} je sada u grupi sa {count} članom",
+  "family.inGroup_other": "{teen} je sada u grupi sa {count} članova",
+  "family.inGroup_few": "{teen} je sada u grupi sa {count} člana",
+  "family.inGroupTeen_one": "{parent} je dobio/dobila obaveštenje da ste sada u grupi sa {count} članom",
+  "family.inGroupTeen_other": "{parent} je dobio/dobila obaveštenje da ste sada u grupi sa {count} članova",
+  "family.inGroupTeen_few": "{parent} je dobio/dobila obaveštenje da ste sada u grupi sa {count} člana",
+  "family.leftGroup_one": "{teen} je napustio/napustila grupu sa {count} članom",
+  "family.leftGroup_other": "{teen} je napustio/napustila grupu sa {count} članova",
+  "family.leftGroup_few": "{teen} je napustio/napustila grupu sa {count} člana",
+  "family.leftGroupTeen_one": "{parent} je dobio/dobila obaveštenje da ste napustili grupu sa {count} članom",
+  "family.leftGroupTeen_other": "{parent} je dobio/dobila obaveštenje da ste napustili grupu sa {count} članova",
+  "family.leftGroupTeen_few": "{parent} je dobio/dobila obaveštenje da ste napustili grupu sa {count} člana",
+  "family.removedGroup_one": "{teen} je uklonjen/uklonjena iz grupe sa {count} članom",
+  "family.removedGroup_other": "{teen} je uklonjen/uklonjena iz grupe sa {count} članova",
+  "family.removedGroup_few": "{teen} je uklonjen/uklonjena iz grupe sa {count} člana",
+  "family.removedGroupTeen_one": "{parent} je dobio/dobila obaveštenje da ste uklonjeni iz grupe sa {count} članom",
+  "family.removedGroupTeen_other": "{parent} je dobio/dobila obaveštenje da ste uklonjeni iz grupe sa {count} članova",
+  "family.removedGroupTeen_few": "{parent} je dobio/dobila obaveštenje da ste uklonjeni iz grupe sa {count} člana",
+  "family.groupSize": "Grupa u kojoj je {teen} dostigla je {size} članova",
+  "family.groupSizeTeen": "{parent} je dobio/dobila obaveštenje da je grupa u kojoj ste dostigla {size} članova",
+  "family.request": "{teen} je dobio/dobila zahtev za poruku",
+  "family.requestTeen": "{parent} je dobio/dobila obaveštenje da ste dobili zahtev za poruku",
+  "family.askMessage": "Neko novi želi da pošalje poruku korisniku {teen}. Otvorite Podešavanja → Porodica da odgovorite sa „da“ ili „ne“.",
+  "family.askMessageTeen": "Neko novi želi da vam pošalje poruku. Prvo {parent} odlučuje da li će to dozvoliti.",
+  "family.askGroup_one": "Neko želi da doda korisnika {teen} u grupu sa {count} članom. Otvorite Podešavanja → Porodica da odgovorite sa „da“ ili „ne“.",
+  "family.askGroup_other": "Neko želi da doda korisnika {teen} u grupu sa {count} članova. Otvorite Podešavanja → Porodica da odgovorite sa „da“ ili „ne“.",
+  "family.askGroup_few": "Neko želi da doda korisnika {teen} u grupu sa {count} člana. Otvorite Podešavanja → Porodica da odgovorite sa „da“ ili „ne“.",
+  "family.askGroupTeen_one": "Neko želi da vas doda u grupu sa {count} članom. Prvo {parent} odlučuje da li će to dozvoliti.",
+  "family.askGroupTeen_other": "Neko želi da vas doda u grupu sa {count} članova. Prvo {parent} odlučuje da li će to dozvoliti.",
+  "family.askGroupTeen_few": "Neko želi da vas doda u grupu sa {count} člana. Prvo {parent} odlučuje da li će to dozvoliti.",
+  "family.allowedMessage": "Odgovorili ste sa „da“ na zahtev za poruku za korisnika {teen}. Da li će ga prihvatiti, odlučuje sam tinejdžer.",
+  "family.allowedMessageTeen": "{parent} je odgovorio/odgovorila sa „da“ na zahtev za poruku. Nalazi se u vašim zahtevima za poruke, a vi odlučujete da li ćete ga prihvatiti.",
+  "family.declinedMessage": "Odgovorili ste sa „ne“ na zahtev za poruku za korisnika {teen}",
+  "family.declinedMessageTeen": "{parent} je odgovorio/odgovorila sa „ne“ na zahtev za poruku za vas",
+  "family.allowedGroup": "Odgovorili ste sa „da“ na dodavanje korisnika {teen} u grupu",
+  "family.allowedGroupTeen": "{parent} je odgovorio/odgovorila sa „da“ na vaše dodavanje u grupu",
+  "family.declinedGroup": "Odgovorili ste sa „ne“ na dodavanje korisnika {teen} u grupu",
+  "family.declinedGroupTeen": "{parent} je odgovorio/odgovorila sa „ne“ na vaše dodavanje u grupu",
+  "family.endAsked": "{teen} je tražio/tražila da se kontrola prekine. Prestaje za 7 dana, ili odmah ako se složite u Podešavanja → Porodica.",
+  "family.endAskedTeen": "Tražili ste da se kontrola prekine, a {parent} je dobio/dobila obaveštenje. Prestaje za 7 dana, ili ranije ako se ta osoba složi.",
+  "family.endKept": "{teen} je odlučio/odlučila da zadrži kontrolu",
+  "family.endKeptTeen": "Odlučili ste da zadržite kontrolu, a {parent} je dobio/dobila obaveštenje",
+  "family.ended": "Kontrola nad nalogom korisnika {teen} je završena. Podešavanja ponovo menja sam korisnik.",
+  "family.endedTeen": "Kontrola korisnika {parent} je završena. Svoja podešavanja ponovo možete da menjate sami.",
 };

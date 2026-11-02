@@ -24,14 +24,14 @@ export const id: Translation<typeof en> = {
   "interest.gardening": "Berkebun",
   "interest.pets": "Hewan peliharaan",
   "interest.volunteering": "Sukarela",
-  "interest.yoga": "Yoga",
+  "interest.yoga": "Yoga", // en
   "interest.hiking": "Mendaki",
   "interest.cycling": "Bersepeda",
   "interest.badminton": "Bulu tangkis",
   "interest.dance": "Menari",
   "interest.singing": "Bernyanyi",
   "interest.tv": "Acara TV",
-  "interest.anime": "Anime",
+  "interest.anime": "Anime", // en
   "interest.writing": "Menulis",
   "interest.fashion": "Mode",
   "interest.science": "Sains",
@@ -47,7 +47,7 @@ export const id: Translation<typeof en> = {
   "interestGroup.world": "Perjalanan dan komunitas",
   "within": "Dalam {km} km",
   "kmUnder": "Kurang dari 1 km",
-  "range.km": "{km} km",
+  "range.km": "{km} km", // en
   "range.2": "Lingkungan Anda",
   "range.10": "Bagian kota Anda",
   "range.25": "Kota Anda",
@@ -127,7 +127,7 @@ export const id: Translation<typeof en> = {
   "reason.nearbyUnder": "Kurang dari 1 km dari Anda",
   "reason.language": "Bisa berbahasa {languages}",
   "reason.interest": "Suka {interests}",
-  "reason.mutual_one": "{count} friend in common", // en
+  "reason.mutual_one": "{count} teman bersama",
   "reason.mutual_other": "{count} teman bersama",
   "sayHi.title": "Sapa {name}",
   "sayHi.text": "Tambahkan catatan singkat jika mau. {name} bisa menerima atau menolak. Jika mereka menolak, tidak ada yang lain yang diberi tahu, dan Anda bisa bertanya lagi setelah {days} hari.",
@@ -170,15 +170,15 @@ export const id: Translation<typeof en> = {
   "translate.same": "Pesan ini sudah dalam {language}.",
   "translate.autoTitle": "Terjemahkan pesan baru",
   "translate.autoText": "Pesan dari orang lain di chat ini muncul dalam {language} saat masuk. Hanya Anda yang melihat terjemahannya.",
-  "translate.labelPhone": "Translated to {language} on this phone", // en
-  "translate.labelDevice": "Translated to {language} on this device", // en
-  "translate.labelServer": "Translated to {language} by Parley’s server", // en
-  "translate.downloading": "Getting {language} ready on this device…", // en
-  "translate.downloadingPercent": "Getting {language} ready on this device… {percent}", // en
-  "translate.downloadingPhone": "Getting {language} ready on this phone…", // en
-  "translate.tapToStart": "Translate to {language} on this device", // en
-  "translate.serverTitle": "Translate with Parley’s server?", // en
-  "translate.serverBody": "The message’s words leave this device for translating, and aren’t kept.", // en
-  "translate.serverBodyPhone": "The message’s words leave your phone for translating, and aren’t kept.", // en
-  "translate.notNow": "Not now", // en
+  "translate.labelPhone": "Diterjemahkan ke {language} di ponsel ini",
+  "translate.labelDevice": "Diterjemahkan ke {language} di perangkat ini",
+  "translate.labelServer": "Diterjemahkan ke {language} oleh server Parley",
+  "translate.downloading": "Menyiapkan {language} di perangkat ini…",
+  "translate.downloadingPercent": "Menyiapkan {language} di perangkat ini… {percent}",
+  "translate.downloadingPhone": "Menyiapkan {language} di ponsel ini…",
+  "translate.tapToStart": "Terjemahkan ke {language} di perangkat ini",
+  "translate.serverTitle": "Terjemahkan dengan server Parley?",
+  "translate.serverBody": "Kata-kata dalam pesan keluar dari perangkat ini untuk diterjemahkan, dan tidak disimpan.",
+  "translate.serverBodyPhone": "Kata-kata dalam pesan keluar dari ponsel Anda untuk diterjemahkan, dan tidak disimpan.",
+  "translate.notNow": "Nanti saja",
 };

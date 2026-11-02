@@ -35,7 +35,7 @@ export const ru: Translation<typeof en> = {
   "size.bytes": "{n} Б",
   "size.kilobytes": "{n} КБ",
   "size.megabytes": "{n} МБ",
-  "size.gigabytes": "{n} GB",
+  "size.gigabytes": "{n} GB", // en
   "languageName.en": "Английский",
   "languageName.hi": "Хинди",
   "languageName.es": "Испанский",
@@ -109,8 +109,8 @@ export const ru: Translation<typeof en> = {
   "languageAll": "Все языки",
   "languageNone": "Нет языка, подходящего под запрос «{query}»",
   "languageButton": "Язык: {name}",
-  "title.page": "{page} · Parley",
-  "title.unread": "({count}) {title}",
+  "title.page": "{page} · Parley", // en
+  "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "Страница не найдена",
   "notFound.title": "Этой страницы здесь нет",
   "notFound.text": "Ссылка могла сломаться или страница переехала. Ваши чаты на месте, где вы их оставили.",

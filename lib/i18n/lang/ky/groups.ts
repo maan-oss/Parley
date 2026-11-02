@@ -67,8 +67,8 @@ export const ky: Translation<typeof en> = {
   "admin.onlyAdmins": "Болгону админдер",
   "admin.note": "Админдер бул иштердин баарын ар дайым жасай алышат. Өзгөртүүлөр топтогу бардыгына көрүнөт.",
   "admin.tags": "Мүчө белгилерин коюу",
-  "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
+  "admin.viral": "Көп жолу кайра жөнөтүлгөн билдирүүлөрдү бөлүшүү",
+  "admin.viralText": "Чынжырлуу билдирүүлөр менен ушак-айыңдар көбүнчө «Көп жолу кайра жөнөтүлгөн» деп келет. «Админдер гана» тандалса, башка мүчөлөр аларды бул топко кайра жөнөтө албайт.",
   "admin.tagsText": "Баары: ар бир мүчө өз белгисин коёт, ал эми админдер каалаган адамдыкын коё алат. Админдер гана: белгилерди админдер гана коёт.",
   "tags.yours": "Сиздин мүчө белгиңиз",
   "tags.addHint": "Бул жерде атыңыздын жанындагы кыска белги, мисалы, «Казыначы»",

@@ -127,7 +127,7 @@ export const ms: Translation<typeof en> = {
   "reason.nearbyUnder": "Kurang 1 km dari anda",
   "reason.language": "Bertutur {languages}",
   "reason.interest": "Suka {interests}",
-  "reason.mutual_one": "{count} friend in common", // en
+  "reason.mutual_one": "{count} kawan bersama",
   "reason.mutual_other": "{count} kawan bersama",
   "sayHi.title": "Tegur {name}",
   "sayHi.text": "Tambahkan nota ringkas jika mahu. {name} boleh menerima atau menolak. Jika mereka menolak, tiada sesiapa lain diberitahu, dan anda boleh meminta lagi selepas {days} hari.",
@@ -170,15 +170,15 @@ export const ms: Translation<typeof en> = {
   "translate.same": "Mesej ini sudah dalam {language}.",
   "translate.autoTitle": "Terjemah mesej baharu",
   "translate.autoText": "Mesej daripada orang lain dalam sembang ini dipaparkan dalam {language} apabila tiba. Hanya anda yang melihat terjemahan.",
-  "translate.labelPhone": "Translated to {language} on this phone", // en
-  "translate.labelDevice": "Translated to {language} on this device", // en
-  "translate.labelServer": "Translated to {language} by Parley’s server", // en
-  "translate.downloading": "Getting {language} ready on this device…", // en
-  "translate.downloadingPercent": "Getting {language} ready on this device… {percent}", // en
-  "translate.downloadingPhone": "Getting {language} ready on this phone…", // en
-  "translate.tapToStart": "Translate to {language} on this device", // en
-  "translate.serverTitle": "Translate with Parley’s server?", // en
-  "translate.serverBody": "The message’s words leave this device for translating, and aren’t kept.", // en
-  "translate.serverBodyPhone": "The message’s words leave your phone for translating, and aren’t kept.", // en
-  "translate.notNow": "Not now", // en
+  "translate.labelPhone": "Diterjemahkan ke {language} pada telefon ini",
+  "translate.labelDevice": "Diterjemahkan ke {language} pada peranti ini",
+  "translate.labelServer": "Diterjemahkan ke {language} oleh pelayan Parley",
+  "translate.downloading": "Menyediakan {language} pada peranti ini…",
+  "translate.downloadingPercent": "Menyediakan {language} pada peranti ini… {percent}",
+  "translate.downloadingPhone": "Menyediakan {language} pada telefon ini…",
+  "translate.tapToStart": "Terjemah ke {language} pada peranti ini",
+  "translate.serverTitle": "Terjemah dengan pelayan Parley?",
+  "translate.serverBody": "Perkataan dalam mesej keluar daripada peranti ini untuk diterjemahkan dan tidak disimpan.",
+  "translate.serverBodyPhone": "Perkataan dalam mesej keluar daripada telefon anda untuk diterjemahkan dan tidak disimpan.",
+  "translate.notNow": "Bukan sekarang",
 };

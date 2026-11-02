@@ -32,10 +32,10 @@ export const ja: Translation<typeof en> = {
   "presence.lastSeenToday": "最終オンライン：今日 {time}",
   "presence.lastSeenYesterday": "最終オンライン：昨日 {time}",
   "presence.lastSeenOn": "最終オンライン：{date}",
-  "size.bytes": "{n} B",
-  "size.kilobytes": "{n} KB",
-  "size.megabytes": "{n} MB",
-  "size.gigabytes": "{n} GB",
+  "size.bytes": "{n} B", // en
+  "size.kilobytes": "{n} KB", // en
+  "size.megabytes": "{n} MB", // en
+  "size.gigabytes": "{n} GB", // en
   "languageName.en": "英語",
   "languageName.hi": "ヒンディー語",
   "languageName.es": "スペイン語",
@@ -109,8 +109,8 @@ export const ja: Translation<typeof en> = {
   "languageAll": "すべての言語",
   "languageNone": "「{query}」に一致する言語はありません",
   "languageButton": "言語：{name}",
-  "title.page": "{page} · Parley",
-  "title.unread": "({count}) {title}",
+  "title.page": "{page} · Parley", // en
+  "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "ページが見つかりません",
   "notFound.title": "このページは見つかりません",
   "notFound.text": "リンクが壊れているか、ページが移動した可能性があります。チャットは、そのまま残っています。",

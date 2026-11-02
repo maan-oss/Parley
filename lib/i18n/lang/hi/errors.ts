@@ -49,6 +49,8 @@ export const hi: Translation<typeof en> = {
   "meet.translateOff": "इस Parley सर्वर पर अनुवाद सेट नहीं है।",
   "meet.translateLimit": "एक साथ बहुत सारे अनुवाद हो गए। एक मिनट रुककर फिर से कोशिश करें।",
   "meet.translateTooLong": "यह मैसेज अनुवाद के लिए बहुत लंबा है।",
+  "meet.translateUnknown": "Parley यह नहीं पहचान पाया कि यह मैसेज किस भाषा में है।",
+  "meet.translateNotHere": "यह डिवाइस अभी इस मैसेज की भाषा का अनुवाद नहीं कर सकता।",
   "network": "कुछ गड़बड़ हो गई। अपना इंटरनेट कनेक्शन जाँचें और फिर से कोशिश करें।",
   "auth.nameMissing": "अपना नाम लिखें।",
   "auth.handleInvalid": "यूज़रनेम में 3 से 24 तक अंग्रेज़ी अक्षर, अंक, बिंदु या अंडरस्कोर हो सकते हैं।",
@@ -64,6 +66,18 @@ export const hi: Translation<typeof en> = {
   "auth.recoveryMismatch": "यह रिकवरी कोड इस यूज़रनेम से मेल नहीं खाता।",
   "auth.botCheck": "हम यह पक्का नहीं कर सके कि आप इंसान हैं। जाँच पूरी करें और फिर से कोशिश करें।",
   "settings.languageUnavailable": "यह भाषा उपलब्ध नहीं है।",
+  "settings.setByParent": "यह सेटिंग आपके माता-पिता या अभिभावक ने “परिवार” में तय की है, इसलिए इसे यहाँ बदला नहीं जा सकता।",
+  "family.meetOff": "“परिवार” में आपके अकाउंट के लिए “लोगों से मिलें” बंद है।",
+  "family.channelsOff": "“परिवार” में आपके अकाउंट के लिए चैनल बंद हैं।",
+  "family.teenCantSupervise": "जिस अकाउंट की देखरेख हो रही है, वह किसी दूसरे अकाउंट की देखरेख नहीं कर सकता।",
+  "family.codeWrong": "यह कोड सही नहीं है, या इसकी समय-सीमा खत्म हो गई है। नया कोड माँगें।",
+  "family.ownCode": "यह आपका अपना कोड है। इसे अपने किशोर के फ़ोन पर डालें।",
+  "family.alreadySupervised": "आपका अकाउंट पहले से एक परिवार में है।",
+  "family.parentCantJoin": "आप एक अकाउंट की देखरेख करते हैं, इसलिए आपके अकाउंट की देखरेख नहीं हो सकती।",
+  "family.tooManyTries": "बहुत ज़्यादा कोशिशें हो गईं। 15 मिनट रुकें, फिर दोबारा कोशिश करें।",
+  "family.gone": "इस परिवार का लिंक बदल गया है। स्थिति देखने के लिए “परिवार” फिर से खोलें।",
+  "family.rulesUnavailable": "वे सेटिंग्स सेव नहीं हो सकीं। फिर से कोशिश करें।",
+  "family.askGone": "इस अनुरोध का जवाब पहले ही दिया जा चुका है, या ग्रुप या अनुरोध करने वाला व्यक्ति अब नहीं है।",
   "chats.shortcutsFull": "शॉर्टकट भर गए हैं। पहले कोई एक हटाएँ (ज़्यादा से ज़्यादा {max})।",
   "pin.digits": "4 से 6 अंक डालें।",
   "pin.mismatch": "ये PIN मेल नहीं खाते। अपना PIN फिर से चुनें।",
@@ -168,6 +182,9 @@ export const hi: Translation<typeof en> = {
   "schedule.badTime": "कम से कम एक मिनट बाद और एक साल के भीतर का समय चुनें।",
   "schedule.tooMany": "आपके पास बहुत सारे शेड्यूल किए गए संदेश हैं। पहले कुछ भेजें या रद्द करें।",
   "schedule.gone": "यह शेड्यूल किया गया संदेश पहले ही भेजा या रद्द किया जा चुका है।",
+  "schedule.statusBadTime": "ऐसा समय चुनें जो अभी से कम से कम एक मिनट बाद का हो और 30 दिन के अंदर हो।",
+  "schedule.statusTooMany": "आपके शेड्यूल किए गए अपडेट बहुत ज़्यादा हैं। पहले कुछ शेयर करें या रद्द करें।",
+  "schedule.statusGone": "वह शेड्यूल किया गया अपडेट पहले ही शेयर या रद्द हो चुका है।",
   "chats.notMember": "आप इस चैट में नहीं हैं।",
   "chats.blocked": "आप इस कॉन्टैक्ट को मैसेज नहीं भेज सकते।",
   "chats.notInList": "यह चैट आपकी सूची में नहीं है।",
@@ -373,64 +390,47 @@ export const hi: Translation<typeof en> = {
   "channels.postNotFound": "यह पोस्ट अब यहाँ नहीं है।",
   "e2e.directDevices": "इस व्यक्ति के पास नया डिवाइस है, इसलिए मैसेज नहीं भेजा गया। इसे फिर से भेजने की कोशिश करें।",
   "channels.editWindowClosed": "पोस्ट करने के बाद 30 दिन तक ही उसे बदला जा सकता है।",
-  "channels.cannotPost": "Only the owner and admins can post in this channel.", // en
-  "channels.ownerOnly": "Only the channel’s owner can do that.", // en
-  "channels.adminOnly": "Only the channel’s owner and admins can do that.", // en
-  "channels.notYourPost": "Admins can only change or delete their own posts.", // en
-  "channels.adminNotFollower": "Only people who follow the channel can be made admins.", // en
-  "channels.adminsFull": "A channel can have at most {max} admins.", // en
-  "channels.pollInvalid": "That poll couldn’t be read. Make it again.", // en
-  "channels.pollQuestionRequired": "Ask a question for the poll.", // en
-  "channels.pollQuestionTooLong": "A poll question can be at most {max} characters.", // en
-  "channels.pollOptionTooLong": "A poll option can be at most {max} characters.", // en
-  "channels.pollOptions": "A poll needs {min} to {max} different options.", // en
-  "channels.notPoll": "That post doesn’t have a poll.", // en
-  "channels.pollClosed": "Voting on this poll has closed.", // en
-  "channels.voteInvalid": "Pick one of the poll’s options.", // en
-  "channels.commentsOff": "Comments are turned off in this channel.", // en
-  "channels.commentRequired": "Write a comment first.", // en
-  "channels.commentTooLong": "A comment can be at most {max} characters.", // en
-  "channels.commentNotFound": "That comment isn’t here any more.", // en
-  "channels.notYourComment": "You can only delete your own comments.", // en
-  "channels.reportOwn": "You can’t report your own comment.", // en
-  "channels.scheduleBadTime": "Pick a time at least a minute from now, and within a year.", // en
-  "channels.scheduleTooMany": "This channel already has {max} scheduled posts. Post or cancel some first.", // en
-  "channels.scheduleGone": "That post has already gone out or been cancelled.", // en
-  "channels.authorCannotPost": "It wasn’t posted: whoever scheduled it is no longer an admin of this channel.", // en
-  "channels.scheduleFailed": "It couldn’t be posted. Change its time or post it now to try again.", // en
-  "settings.setByParent": "Your parent or carer set this in Family, so it can’t be changed here.", // en
-  "family.meetOff": "Meet people is turned off for your account in Family.", // en
-  "family.channelsOff": "Channels are turned off for your account in Family.", // en
-  "family.teenCantSupervise": "A supervised account can’t supervise another one.", // en
-  "family.codeWrong": "That code isn’t right, or it has run out. Ask for a new one.", // en
-  "family.ownCode": "That’s your own code. Enter it on your teen’s phone.", // en
-  "family.alreadySupervised": "Your account is already in a family.", // en
-  "family.parentCantJoin": "You supervise an account, so yours can’t be supervised as well.", // en
-  "family.tooManyTries": "Too many tries. Wait 15 minutes, then try again.", // en
-  "family.gone": "This family link has changed. Open Family again to see where it stands.", // en
-  "family.rulesUnavailable": "Those settings couldn’t be saved. Try again.", // en
-  "family.askGone": "This request was already answered, or the group or the person who asked is gone.", // en
-  "meet.translateUnknown": "Parley couldn’t tell which language this message is in.", // en
-  "meet.translateNotHere": "This device can’t translate this message’s language yet.", // en
-  "business.off": "Turn on Business tools first, in Settings.", // en
-  "business.categoryUnavailable": "Pick one of the categories in the list.", // en
-  "business.textTooLong": "That’s longer than this field allows ({max} characters).", // en
-  "business.websiteInvalid": "That web address doesn’t look right. Write it like shop.example.com.", // en
-  "business.emailInvalid": "That email address doesn’t look right.", // en
-  "business.hoursInvalid": "Those opening hours couldn’t be saved. Check each day’s times.", // en
-  "business.itemName": "Give the item a name.", // en
-  "business.itemsFull": "A catalogue can hold {max} items. Remove one to add another.", // en
-  "business.priceInvalid": "Write the price as a number, like 250 or 99.50.", // en
-  "business.currencyUnavailable": "Pick one of the currencies in the list.", // en
-  "business.photosTooMany": "An item can have up to {max} photos.", // en
-  "business.photoMissing": "A photo didn’t finish uploading. Add it again.", // en
-  "business.linkInvalid": "That link doesn’t look right. Write it like shop.example.com/item.", // en
-  "business.itemGone": "That item isn’t in the catalogue any more.", // en
-  "business.notBusiness": "This account doesn’t have a business profile.", // en
-  "business.labelsTooMany": "You can have up to {max} labels.", // en
-  "business.labelUnavailable": "That label couldn’t be saved. Check its name.", // en
-  "business.quickRepliesInvalid": "Those quick replies couldn’t be saved. Each needs a shortcut of its own and some words.", // en
-  "schedule.statusBadTime": "Pick a time at least a minute from now, and within 30 days.", // en
-  "schedule.statusTooMany": "You have too many scheduled updates. Share or cancel some first.", // en
-  "schedule.statusGone": "That scheduled update has already been shared or cancelled.", // en
+  "channels.cannotPost": "इस चैनल में सिर्फ़ मालिक और एडमिन पोस्ट कर सकते हैं।",
+  "channels.ownerOnly": "यह सिर्फ़ चैनल का मालिक कर सकता है।",
+  "channels.adminOnly": "यह सिर्फ़ चैनल का मालिक और एडमिन कर सकते हैं।",
+  "channels.notYourPost": "एडमिन सिर्फ़ अपनी ही पोस्ट बदल या हटा सकते हैं।",
+  "channels.adminNotFollower": "सिर्फ़ चैनल को फ़ॉलो करने वालों को ही एडमिन बनाया जा सकता है।",
+  "channels.adminsFull": "एक चैनल में ज़्यादा से ज़्यादा {max} एडमिन हो सकते हैं।",
+  "channels.pollInvalid": "वह पोल पढ़ा नहीं जा सका। उसे फिर से बनाएँ।",
+  "channels.pollQuestionRequired": "पोल के लिए कोई सवाल लिखें।",
+  "channels.pollQuestionTooLong": "पोल का सवाल ज़्यादा से ज़्यादा {max} अक्षरों का हो सकता है।",
+  "channels.pollOptionTooLong": "पोल का विकल्प ज़्यादा से ज़्यादा {max} अक्षरों का हो सकता है।",
+  "channels.pollOptions": "पोल में {min} से {max} अलग-अलग विकल्प होने चाहिए।",
+  "channels.notPoll": "उस पोस्ट में कोई पोल नहीं है।",
+  "channels.pollClosed": "इस पोल पर वोटिंग बंद हो चुकी है।",
+  "channels.voteInvalid": "पोल के विकल्पों में से कोई एक चुनें।",
+  "channels.commentsOff": "इस चैनल में कमेंट बंद हैं।",
+  "channels.commentRequired": "पहले कमेंट लिखें।",
+  "channels.commentTooLong": "कमेंट ज़्यादा से ज़्यादा {max} अक्षरों का हो सकता है।",
+  "channels.commentNotFound": "वह कमेंट अब यहाँ नहीं है।",
+  "channels.notYourComment": "आप सिर्फ़ अपने कमेंट हटा सकते हैं।",
+  "channels.reportOwn": "आप अपने ही कमेंट की रिपोर्ट नहीं कर सकते।",
+  "channels.scheduleBadTime": "ऐसा समय चुनें जो अभी से कम से कम एक मिनट बाद का हो और एक साल के अंदर हो।",
+  "channels.scheduleTooMany": "इस चैनल में पहले से {max} शेड्यूल की गई पोस्ट हैं। पहले कुछ पोस्ट करें या रद्द करें।",
+  "channels.scheduleGone": "वह पोस्ट या तो जा चुकी है या रद्द हो चुकी है।",
+  "channels.authorCannotPost": "पोस्ट नहीं हुई: जिसने इसे शेड्यूल किया था, वह अब इस चैनल का एडमिन नहीं है।",
+  "channels.scheduleFailed": "यह पोस्ट नहीं हो सकी। फिर से कोशिश करने के लिए इसका समय बदलें या इसे अभी पोस्ट करें।",
+  "business.off": "पहले सेटिंग्स में कारोबार टूल्स चालू करें।",
+  "business.categoryUnavailable": "सूची में से कोई एक कैटेगरी चुनें।",
+  "business.textTooLong": "यह इस फ़ील्ड की सीमा ({max} अक्षर) से ज़्यादा लंबा है।",
+  "business.websiteInvalid": "यह वेब पता सही नहीं लग रहा। इसे shop.example.com की तरह लिखें।",
+  "business.emailInvalid": "यह ईमेल पता सही नहीं लग रहा।",
+  "business.hoursInvalid": "खुलने का समय सेव नहीं हो सका। हर दिन का समय जाँचें।",
+  "business.itemName": "आइटम को कोई नाम दें।",
+  "business.itemsFull": "कैटलॉग में {max} आइटम आ सकते हैं। नया जोड़ने के लिए एक हटाएँ।",
+  "business.priceInvalid": "कीमत को संख्या में लिखें, जैसे 250 या 99.50।",
+  "business.currencyUnavailable": "सूची में से कोई एक करेंसी चुनें।",
+  "business.photosTooMany": "एक आइटम में ज़्यादा से ज़्यादा {max} फ़ोटो हो सकती हैं।",
+  "business.photoMissing": "एक फ़ोटो पूरी अपलोड नहीं हुई। उसे फिर से जोड़ें।",
+  "business.linkInvalid": "यह लिंक सही नहीं लग रहा। इसे shop.example.com/item की तरह लिखें।",
+  "business.itemGone": "वह आइटम अब कैटलॉग में नहीं है।",
+  "business.notBusiness": "इस अकाउंट में कारोबार प्रोफ़ाइल नहीं है।",
+  "business.labelsTooMany": "आप ज़्यादा से ज़्यादा {max} लेबल रख सकते हैं।",
+  "business.labelUnavailable": "वह लेबल सेव नहीं हो सका। उसका नाम जाँचें।",
+  "business.quickRepliesInvalid": "वे क्विक रिप्लाई सेव नहीं हो सके। हर एक का अपना शॉर्टकट और कुछ शब्द होने चाहिए।",
 };

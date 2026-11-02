@@ -127,7 +127,7 @@ export const ca: Translation<typeof en> = {
   "reason.nearbyUnder": "A menys d’1 km de vostè",
   "reason.language": "Parla {languages}",
   "reason.interest": "Interessat en {interests}",
-  "reason.mutual_one": "{count} friend in common", // en
+  "reason.mutual_one": "{count} amic en comú",
   "reason.mutual_other": "{count} amics en comú",
   "sayHi.title": "Saludar {name}",
   "sayHi.text": "Afegeixi una nota curta si vol. {name} pot acceptar o refusar. Si diu que no, ningú més no ho sabrà, i podrà tornar a demanar-ho d’aquí a {days} dies.",
@@ -170,15 +170,15 @@ export const ca: Translation<typeof en> = {
   "translate.same": "Aquest missatge ja és en {language}.",
   "translate.autoTitle": "Traduir els missatges nous",
   "translate.autoText": "Els missatges dels altres en aquest xat apareixen en {language} a mesura que arriben. Només vostè veu la traducció.",
-  "translate.labelPhone": "Translated to {language} on this phone", // en
-  "translate.labelDevice": "Translated to {language} on this device", // en
-  "translate.labelServer": "Translated to {language} by Parley’s server", // en
-  "translate.downloading": "Getting {language} ready on this device…", // en
-  "translate.downloadingPercent": "Getting {language} ready on this device… {percent}", // en
-  "translate.downloadingPhone": "Getting {language} ready on this phone…", // en
-  "translate.tapToStart": "Translate to {language} on this device", // en
-  "translate.serverTitle": "Translate with Parley’s server?", // en
-  "translate.serverBody": "The message’s words leave this device for translating, and aren’t kept.", // en
-  "translate.serverBodyPhone": "The message’s words leave your phone for translating, and aren’t kept.", // en
-  "translate.notNow": "Not now", // en
+  "translate.labelPhone": "Traduït a {language} en aquest telèfon",
+  "translate.labelDevice": "Traduït a {language} en aquest dispositiu",
+  "translate.labelServer": "Traduït a {language} pel servidor de Parley",
+  "translate.downloading": "Preparant {language} en aquest dispositiu…",
+  "translate.downloadingPercent": "Preparant {language} en aquest dispositiu… {percent}",
+  "translate.downloadingPhone": "Preparant {language} en aquest telèfon…",
+  "translate.tapToStart": "Tradueix a {language} en aquest dispositiu",
+  "translate.serverTitle": "Traduir amb el servidor de Parley?",
+  "translate.serverBody": "Les paraules del missatge surten d’aquest dispositiu per traduir-les i no es conserven.",
+  "translate.serverBodyPhone": "Les paraules del missatge surten del seu telèfon per traduir-les i no es conserven.",
+  "translate.notNow": "Ara no",
 };

@@ -246,75 +246,75 @@ export const th: Translation<typeof en> = {
   "music.part": "ช่วงของเพลงที่จะเล่น",
   "music.dragNote": "ลากไปตามเพลงเพื่อเลือกช่วง 15 วินาทีที่จะเล่น",
   "music.another": "เลือกเพลงอื่น",
-  "close.title": "Close friends", // en
-  "close.empty": "Choose who gets your close friends updates", // en
-  "close.edit": "Edit your close friends", // en
-  "close.editShort": "Edit", // en
-  "close.note": "When you share an update you can send it to your close friends only. They see a green ring on it, and nobody else gets it, whatever your status privacy says.", // en
-  "close.saved": "Close friends: {who}", // en
-  "close.cleared": "Your close friends list is empty", // en
-  "close.none": "No close friends yet", // en
-  "close.count_one": "{count} close friend", // en
-  "close.count_other": "{count} close friends", // en
-  "tile.closeLabel": "{label}, for close friends", // en
-  "share.whoTitle": "Who gets this update", // en
-  "share.rule": "My status privacy", // en
-  "share.note": "A close friends update goes only to the people on your list, even if your status privacy changes later, and shows a green ring.", // en
-  "schedule.button": "Schedule", // en
-  "schedule.set": "Shares {when}. Change the time", // en
+  "close.title": "เพื่อนสนิท",
+  "close.empty": "เลือกคนที่จะได้รับอัปเดตสำหรับเพื่อนสนิทของคุณ",
+  "close.edit": "แก้ไขเพื่อนสนิทของคุณ",
+  "close.editShort": "แก้ไข",
+  "close.note": "เมื่อแชร์อัปเดต คุณส่งให้เพื่อนสนิทเท่านั้นได้ พวกเขาจะเห็นวงแหวนสีเขียวบนอัปเดตนั้น และไม่มีใครอื่นได้รับ ไม่ว่าความเป็นส่วนตัวของสถานะจะตั้งไว้แบบใด",
+  "close.saved": "เพื่อนสนิท: {who}",
+  "close.cleared": "รายชื่อเพื่อนสนิทของคุณว่างเปล่า",
+  "close.none": "ยังไม่มีเพื่อนสนิท",
+  "close.count_one": "เพื่อนสนิท {count} คน",
+  "close.count_other": "เพื่อนสนิท {count} คน",
+  "tile.closeLabel": "{label} สำหรับเพื่อนสนิท",
+  "share.whoTitle": "ใครจะได้รับอัปเดตนี้",
+  "share.rule": "ความเป็นส่วนตัวของสถานะของฉัน",
+  "share.note": "อัปเดตสำหรับเพื่อนสนิทจะส่งถึงเฉพาะคนในรายชื่อของคุณ แม้ภายหลังคุณจะเปลี่ยนความเป็นส่วนตัวของสถานะ และจะแสดงวงแหวนสีเขียว",
+  "schedule.button": "ตั้งเวลา",
+  "schedule.set": "แชร์ {when} เปลี่ยนเวลา",
   "schedule.shortWhen": "{day} {time}", // en
-  "schedule.clear": "Share now instead", // en
-  "schedule.title": "Schedule update", // en
-  "schedule.note": "The update is sealed on this device now, so Parley holds it without being able to read it. It’s shared at this time and lasts 24 hours from then. You can change or cancel it from My status.", // en
-  "schedule.confirm": "Schedule for {when}", // en
-  "schedule.shareLater": "Schedule update", // en
-  "schedule.booked": "Update scheduled for {when}", // en
-  "scheduled.title": "Scheduled", // en
-  "scheduled.hidden": "Scheduled on another device", // en
-  "scheduled.label": "Scheduled update: {what}, shares {when}", // en
-  "scheduled.closeLine": "Close friends · {what}", // en
-  "scheduled.edit": "Change the scheduled update", // en
-  "scheduled.cancel": "Cancel the scheduled update", // en
-  "scheduled.editTitle": "Scheduled update", // en
-  "scheduled.editNote": "It’s shared at the new time and lasts 24 hours from then.", // en
-  "scheduled.save": "Save for {when}", // en
-  "scheduled.shareNow": "Share now", // en
-  "scheduled.cancelShort": "Cancel it", // en
-  "scheduled.moved": "Update now shares {when}", // en
-  "scheduled.sharedNow": "Update shared", // en
-  "scheduled.cancelTitle": "Cancel this scheduled update?", // en
-  "scheduled.cancelBody": "It won’t be shared. Its photo or video is deleted from Parley’s server, and nobody it mentions gets a note.", // en
-  "scheduled.keep": "Keep it", // en
-  "scheduled.cancelConfirm": "Cancel update", // en
-  "scheduled.cancelled": "Scheduled update cancelled", // en
-  "scheduled.mentionNote": "Mention in your scheduled update", // en
-  "archive.title": "Archive", // en
-  "archive.open_one": "Archive, {count} update kept on this device", // en
-  "archive.open_other": "Archive, {count} updates kept on this device", // en
-  "archive.rowSub_one": "{count} update kept on this device", // en
-  "archive.rowSub_other": "{count} updates kept on this device", // en
-  "archive.onlyHere": "On this device only", // en
-  "archive.settings": "Archive settings", // en
-  "archive.offTitle": "The archive is off on this device", // en
-  "archive.offText": "New updates aren’t kept here. Turn on “Keep my updates in the archive on this device” to keep them.", // en
-  "archive.emptyTitle": "Nothing in your archive yet", // en
-  "archive.emptyText": "Your updates are kept here after they leave your status, on this device only.", // en
-  "archive.count_one": "{count} update", // en
-  "archive.count_other": "{count} updates", // en
+  "schedule.clear": "แชร์ทันทีแทน",
+  "schedule.title": "ตั้งเวลาอัปเดต",
+  "schedule.note": "อัปเดตถูกเข้ารหัสบนอุปกรณ์นี้แล้ว Parley จึงเก็บไว้โดยไม่สามารถอ่านได้ อัปเดตจะถูกแชร์ตามเวลานี้และอยู่ได้ 24 ชั่วโมงนับจากนั้น คุณเปลี่ยนหรือยกเลิกได้จากสถานะของฉัน",
+  "schedule.confirm": "ตั้งเวลาสำหรับ {when}",
+  "schedule.shareLater": "ตั้งเวลาอัปเดต",
+  "schedule.booked": "ตั้งเวลาอัปเดตไว้สำหรับ {when} แล้ว",
+  "scheduled.title": "ตั้งเวลาไว้",
+  "scheduled.hidden": "ตั้งเวลาไว้บนอุปกรณ์อื่น",
+  "scheduled.label": "อัปเดตที่ตั้งเวลาไว้: {what} แชร์ {when}",
+  "scheduled.closeLine": "เพื่อนสนิท · {what}",
+  "scheduled.edit": "เปลี่ยนอัปเดตที่ตั้งเวลาไว้",
+  "scheduled.cancel": "ยกเลิกอัปเดตที่ตั้งเวลาไว้",
+  "scheduled.editTitle": "อัปเดตที่ตั้งเวลาไว้",
+  "scheduled.editNote": "จะแชร์ตามเวลาใหม่และอยู่ได้ 24 ชั่วโมงนับจากนั้น",
+  "scheduled.save": "บันทึกสำหรับ {when}",
+  "scheduled.shareNow": "แชร์ทันที",
+  "scheduled.cancelShort": "ยกเลิก",
+  "scheduled.moved": "ตอนนี้อัปเดตจะแชร์ {when}",
+  "scheduled.sharedNow": "แชร์อัปเดตแล้ว",
+  "scheduled.cancelTitle": "ยกเลิกอัปเดตที่ตั้งเวลาไว้นี้ไหม",
+  "scheduled.cancelBody": "อัปเดตนี้จะไม่ถูกแชร์ รูปภาพหรือวิดีโอของอัปเดตจะถูกลบจากเซิร์ฟเวอร์ของ Parley และไม่มีใครที่ถูกกล่าวถึงได้รับการแจ้งเตือน",
+  "scheduled.keep": "เก็บไว้",
+  "scheduled.cancelConfirm": "ยกเลิกอัปเดต",
+  "scheduled.cancelled": "ยกเลิกอัปเดตที่ตั้งเวลาไว้แล้ว",
+  "scheduled.mentionNote": "กล่าวถึงในอัปเดตที่คุณตั้งเวลาไว้",
+  "archive.title": "ที่เก็บถาวร",
+  "archive.open_one": "ที่เก็บถาวร เก็บอัปเดต {count} รายการไว้บนอุปกรณ์นี้",
+  "archive.open_other": "ที่เก็บถาวร เก็บอัปเดต {count} รายการไว้บนอุปกรณ์นี้",
+  "archive.rowSub_one": "เก็บอัปเดต {count} รายการไว้บนอุปกรณ์นี้",
+  "archive.rowSub_other": "เก็บอัปเดต {count} รายการไว้บนอุปกรณ์นี้",
+  "archive.onlyHere": "เฉพาะบนอุปกรณ์นี้",
+  "archive.settings": "การตั้งค่าที่เก็บถาวร",
+  "archive.offTitle": "ที่เก็บถาวรปิดอยู่บนอุปกรณ์นี้",
+  "archive.offText": "อัปเดตใหม่จะไม่ถูกเก็บไว้ที่นี่ เปิด “เก็บอัปเดตของฉันไว้ในที่เก็บถาวรบนอุปกรณ์นี้” เพื่อเก็บไว้",
+  "archive.emptyTitle": "ยังไม่มีอะไรในที่เก็บถาวรของคุณ",
+  "archive.emptyText": "อัปเดตของคุณจะถูกเก็บไว้ที่นี่หลังจากหายไปจากสถานะ เฉพาะบนอุปกรณ์นี้เท่านั้น",
+  "archive.count_one": "{count} อัปเดต",
+  "archive.count_other": "{count} อัปเดต",
   "archive.tile": "{what}, {date}", // en
-  "archive.liveLabel": "{label}, still on your status", // en
-  "archive.viewer": "Archived update", // en
-  "archive.shareAgain": "Share again", // en
-  "archive.delete": "Delete from archive", // en
-  "archive.deleteTitle": "Delete from the archive?", // en
-  "archive.deleteBody": "It’s deleted from this device. If it’s still on your status, it stays there until it expires.", // en
-  "archive.gone": "That update isn’t in the archive on this device any more.", // en
-  "archive.setting": "Keep my updates in the archive on this device", // en
-  "archive.settingNote": "Your updates are kept on this device only, never on Parley’s server, so you can see them and share them again after they expire. Up to your latest {max}. Signing out of this browser clears them.", // en
-  "archive.clear": "Clear the archive on this device", // en
-  "archive.clearTitle": "Clear the archive?", // en
-  "archive.clearBody_one": "{count} update kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearBody_other": "{count} updates kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearConfirm": "Clear", // en
-  "archive.cleared": "Archive cleared", // en
+  "archive.liveLabel": "{label} ยังอยู่ในสถานะของคุณ",
+  "archive.viewer": "อัปเดตที่เก็บถาวร",
+  "archive.shareAgain": "แชร์อีกครั้ง",
+  "archive.delete": "ลบออกจากที่เก็บถาวร",
+  "archive.deleteTitle": "ลบออกจากที่เก็บถาวรไหม",
+  "archive.deleteBody": "จะถูกลบจากอุปกรณ์นี้ ถ้ายังอยู่ในสถานะของคุณ ก็จะอยู่ที่นั่นจนกว่าจะหมดอายุ",
+  "archive.gone": "ไม่มีอัปเดตนั้นในที่เก็บถาวรบนอุปกรณ์นี้แล้ว",
+  "archive.setting": "เก็บอัปเดตของฉันไว้ในที่เก็บถาวรบนอุปกรณ์นี้",
+  "archive.settingNote": "อัปเดตของคุณถูกเก็บไว้บนอุปกรณ์นี้เท่านั้น ไม่เคยอยู่บนเซิร์ฟเวอร์ของ Parley คุณจึงดูและแชร์ซ้ำได้หลังจากหมดอายุ เก็บล่าสุดได้สูงสุด {max} รายการ การออกจากระบบในเบราว์เซอร์นี้จะล้างข้อมูลเหล่านี้",
+  "archive.clear": "ล้างที่เก็บถาวรบนอุปกรณ์นี้",
+  "archive.clearTitle": "ล้างที่เก็บถาวรไหม",
+  "archive.clearBody_one": "อัปเดต {count} รายการที่เก็บไว้บนอุปกรณ์นี้จะถูกลบ สถานะของคุณจะไม่เปลี่ยนแปลง",
+  "archive.clearBody_other": "อัปเดต {count} รายการที่เก็บไว้บนอุปกรณ์นี้จะถูกลบ สถานะของคุณจะไม่เปลี่ยนแปลง",
+  "archive.clearConfirm": "ล้าง",
+  "archive.cleared": "ล้างที่เก็บถาวรแล้ว",
 };

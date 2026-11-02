@@ -24,7 +24,7 @@ export const gu: Translation<typeof en> = {
   "newUpdate": "નવું અપડેટ",
   "tile.photo": "ફોટો અપડેટ",
   "tile.video": "વિડિયો અપડેટ",
-  "tile.label": "{name}: {what}",
+  "tile.label": "{name}: {what}", // en
   "tile.labelMany_one": "{name}: {what}, {count} અપડેટ",
   "tile.labelMany_other": "{name}: {what}, {count} અપડેટ",
   "tile.more": "{name} માટે વધુ",
@@ -72,7 +72,7 @@ export const gu: Translation<typeof en> = {
   "story.views_other": "{count} વ્યૂ",
   "story.reactions_one": "{count} રિએક્શન",
   "story.reactions_other": "{count} રિએક્શન",
-  "story.viewsAndReactions": "{views}, {reactions}",
+  "story.viewsAndReactions": "{views}, {reactions}", // en
   "story.quick": "ઝડપી રિએક્શન",
   "story.reactWith": "{emoji} થી રિએક્ટ કરો",
   "story.moreReactions": "વધુ રિએક્શન",
@@ -123,7 +123,7 @@ export const gu: Translation<typeof en> = {
   "mine.retryLabel": "મારું સ્ટેટસ: એક અપડેટ મોકલાયું નહીં. ફરી પ્રયાસ કરો",
   "mine.discard": "જે અપડેટ મોકલાયું નહીં તે કાઢી નાખો",
   "time.justNow": "હમણાં જ",
-  "time.dayAt": "{day}, {time}",
+  "time.dayAt": "{day}, {time}", // en
   "compose.close": "શેર કર્યા વગર બંધ કરો",
   "compose.emoji": "ઇમોજી",
   "compose.font": "ફૉન્ટ: {name}",
@@ -246,75 +246,75 @@ export const gu: Translation<typeof en> = {
   "music.part": "ગીતનો જે ભાગ વાગશે",
   "music.dragNote": "વાગનારી 15 સેકન્ડ પસંદ કરવા ગીત પર ખેંચો.",
   "music.another": "બીજું પસંદ કરો",
-  "close.title": "Close friends", // en
-  "close.empty": "Choose who gets your close friends updates", // en
-  "close.edit": "Edit your close friends", // en
-  "close.editShort": "Edit", // en
-  "close.note": "When you share an update you can send it to your close friends only. They see a green ring on it, and nobody else gets it, whatever your status privacy says.", // en
-  "close.saved": "Close friends: {who}", // en
-  "close.cleared": "Your close friends list is empty", // en
-  "close.none": "No close friends yet", // en
-  "close.count_one": "{count} close friend", // en
-  "close.count_other": "{count} close friends", // en
-  "tile.closeLabel": "{label}, for close friends", // en
-  "share.whoTitle": "Who gets this update", // en
-  "share.rule": "My status privacy", // en
-  "share.note": "A close friends update goes only to the people on your list, even if your status privacy changes later, and shows a green ring.", // en
-  "schedule.button": "Schedule", // en
-  "schedule.set": "Shares {when}. Change the time", // en
+  "close.title": "નજીકના મિત્રો",
+  "close.empty": "તમારા નજીકના મિત્રોના અપડેટ કોને મળે તે પસંદ કરો",
+  "close.edit": "તમારા નજીકના મિત્રો બદલો",
+  "close.editShort": "બદલો",
+  "close.note": "અપડેટ શેર કરતી વખતે તમે તેને ફક્ત તમારા નજીકના મિત્રોને મોકલી શકો છો. તેમને તેના પર લીલી રિંગ દેખાય છે, અને તમારી સ્ટેટસ પ્રાઇવસી ગમે તે હોય, બીજા કોઈને તે મળતું નથી.",
+  "close.saved": "નજીકના મિત્રો: {who}",
+  "close.cleared": "તમારા નજીકના મિત્રોની યાદી ખાલી છે",
+  "close.none": "હજી કોઈ નજીકના મિત્રો નથી",
+  "close.count_one": "{count} નજીકનો મિત્ર",
+  "close.count_other": "{count} નજીકના મિત્રો",
+  "tile.closeLabel": "{label}, નજીકના મિત્રો માટે",
+  "share.whoTitle": "આ અપડેટ કોને મળશે",
+  "share.rule": "મારી સ્ટેટસ પ્રાઇવસી",
+  "share.note": "નજીકના મિત્રોનું અપડેટ ફક્ત તમારી યાદીના લોકોને જ જાય છે, પછીથી તમારી સ્ટેટસ પ્રાઇવસી બદલાય તો પણ, અને તેના પર લીલી રિંગ દેખાય છે.",
+  "schedule.button": "શેડ્યૂલ કરો",
+  "schedule.set": "{when} શેર થશે. સમય બદલો",
   "schedule.shortWhen": "{day} {time}", // en
-  "schedule.clear": "Share now instead", // en
-  "schedule.title": "Schedule update", // en
-  "schedule.note": "The update is sealed on this device now, so Parley holds it without being able to read it. It’s shared at this time and lasts 24 hours from then. You can change or cancel it from My status.", // en
-  "schedule.confirm": "Schedule for {when}", // en
-  "schedule.shareLater": "Schedule update", // en
-  "schedule.booked": "Update scheduled for {when}", // en
-  "scheduled.title": "Scheduled", // en
-  "scheduled.hidden": "Scheduled on another device", // en
-  "scheduled.label": "Scheduled update: {what}, shares {when}", // en
-  "scheduled.closeLine": "Close friends · {what}", // en
-  "scheduled.edit": "Change the scheduled update", // en
-  "scheduled.cancel": "Cancel the scheduled update", // en
-  "scheduled.editTitle": "Scheduled update", // en
-  "scheduled.editNote": "It’s shared at the new time and lasts 24 hours from then.", // en
-  "scheduled.save": "Save for {when}", // en
-  "scheduled.shareNow": "Share now", // en
-  "scheduled.cancelShort": "Cancel it", // en
-  "scheduled.moved": "Update now shares {when}", // en
-  "scheduled.sharedNow": "Update shared", // en
-  "scheduled.cancelTitle": "Cancel this scheduled update?", // en
-  "scheduled.cancelBody": "It won’t be shared. Its photo or video is deleted from Parley’s server, and nobody it mentions gets a note.", // en
-  "scheduled.keep": "Keep it", // en
-  "scheduled.cancelConfirm": "Cancel update", // en
-  "scheduled.cancelled": "Scheduled update cancelled", // en
-  "scheduled.mentionNote": "Mention in your scheduled update", // en
-  "archive.title": "Archive", // en
-  "archive.open_one": "Archive, {count} update kept on this device", // en
-  "archive.open_other": "Archive, {count} updates kept on this device", // en
-  "archive.rowSub_one": "{count} update kept on this device", // en
-  "archive.rowSub_other": "{count} updates kept on this device", // en
-  "archive.onlyHere": "On this device only", // en
-  "archive.settings": "Archive settings", // en
-  "archive.offTitle": "The archive is off on this device", // en
-  "archive.offText": "New updates aren’t kept here. Turn on “Keep my updates in the archive on this device” to keep them.", // en
-  "archive.emptyTitle": "Nothing in your archive yet", // en
-  "archive.emptyText": "Your updates are kept here after they leave your status, on this device only.", // en
-  "archive.count_one": "{count} update", // en
-  "archive.count_other": "{count} updates", // en
+  "schedule.clear": "તેના બદલે હમણાં જ શેર કરો",
+  "schedule.title": "અપડેટ શેડ્યૂલ કરો",
+  "schedule.note": "અપડેટ હમણાં જ આ ડિવાઇસ પર એન્ક્રિપ્ટ થઈ જાય છે, તેથી Parley તેને રાખે છે પણ વાંચી શકતું નથી. તે નક્કી કરેલા સમયે શેર થાય છે અને ત્યારથી 24 કલાક રહે છે. તમે તેને મારું સ્ટેટસ માંથી બદલી કે રદ કરી શકો છો.",
+  "schedule.confirm": "{when} માટે શેડ્યૂલ કરો",
+  "schedule.shareLater": "અપડેટ શેડ્યૂલ કરો",
+  "schedule.booked": "અપડેટ {when} માટે શેડ્યૂલ થયું",
+  "scheduled.title": "શેડ્યૂલ કરેલા",
+  "scheduled.hidden": "બીજા ડિવાઇસ પર શેડ્યૂલ કર્યું",
+  "scheduled.label": "શેડ્યૂલ કરેલું અપડેટ: {what}, {when} શેર થશે",
+  "scheduled.closeLine": "નજીકના મિત્રો · {what}",
+  "scheduled.edit": "શેડ્યૂલ કરેલું અપડેટ બદલો",
+  "scheduled.cancel": "શેડ્યૂલ કરેલું અપડેટ રદ કરો",
+  "scheduled.editTitle": "શેડ્યૂલ કરેલું અપડેટ",
+  "scheduled.editNote": "તે નવા સમયે શેર થાય છે અને ત્યારથી 24 કલાક રહે છે.",
+  "scheduled.save": "{when} માટે સેવ કરો",
+  "scheduled.shareNow": "હમણાં જ શેર કરો",
+  "scheduled.cancelShort": "રદ કરો",
+  "scheduled.moved": "અપડેટ હવે {when} શેર થશે",
+  "scheduled.sharedNow": "અપડેટ શેર થયું",
+  "scheduled.cancelTitle": "આ શેડ્યૂલ કરેલું અપડેટ રદ કરવું?",
+  "scheduled.cancelBody": "તે શેર થશે નહીં. તેનો ફોટો કે વિડિયો Parleyના સર્વર પરથી ડિલીટ થઈ જાય છે, અને તેમાં જેમનો ઉલ્લેખ છે તેમને કોઈ સૂચના મળતી નથી.",
+  "scheduled.keep": "રહેવા દો",
+  "scheduled.cancelConfirm": "અપડેટ રદ કરો",
+  "scheduled.cancelled": "શેડ્યૂલ કરેલું અપડેટ રદ થયું",
+  "scheduled.mentionNote": "તમારા શેડ્યૂલ કરેલા અપડેટમાં ઉલ્લેખ",
+  "archive.title": "આર્કાઇવ",
+  "archive.open_one": "આર્કાઇવ, આ ડિવાઇસ પર {count} અપડેટ રાખ્યું છે",
+  "archive.open_other": "આર્કાઇવ, આ ડિવાઇસ પર {count} અપડેટ રાખ્યા છે",
+  "archive.rowSub_one": "આ ડિવાઇસ પર {count} અપડેટ રાખ્યું છે",
+  "archive.rowSub_other": "આ ડિવાઇસ પર {count} અપડેટ રાખ્યા છે",
+  "archive.onlyHere": "ફક્ત આ ડિવાઇસ પર",
+  "archive.settings": "આર્કાઇવ સેટિંગ્સ",
+  "archive.offTitle": "આ ડિવાઇસ પર આર્કાઇવ બંધ છે",
+  "archive.offText": "નવા અપડેટ અહીં રાખવામાં આવતા નથી. તેમને રાખવા માટે “મારા અપડેટ આ ડિવાઇસ પર આર્કાઇવમાં રાખો” ચાલુ કરો.",
+  "archive.emptyTitle": "તમારા આર્કાઇવમાં હજી કંઈ નથી",
+  "archive.emptyText": "તમારા સ્ટેટસમાંથી ગયા પછી તમારા અપડેટ અહીં રાખવામાં આવે છે, ફક્ત આ ડિવાઇસ પર.",
+  "archive.count_one": "{count} અપડેટ",
+  "archive.count_other": "{count} અપડેટ",
   "archive.tile": "{what}, {date}", // en
-  "archive.liveLabel": "{label}, still on your status", // en
-  "archive.viewer": "Archived update", // en
-  "archive.shareAgain": "Share again", // en
-  "archive.delete": "Delete from archive", // en
-  "archive.deleteTitle": "Delete from the archive?", // en
-  "archive.deleteBody": "It’s deleted from this device. If it’s still on your status, it stays there until it expires.", // en
-  "archive.gone": "That update isn’t in the archive on this device any more.", // en
-  "archive.setting": "Keep my updates in the archive on this device", // en
-  "archive.settingNote": "Your updates are kept on this device only, never on Parley’s server, so you can see them and share them again after they expire. Up to your latest {max}. Signing out of this browser clears them.", // en
-  "archive.clear": "Clear the archive on this device", // en
-  "archive.clearTitle": "Clear the archive?", // en
-  "archive.clearBody_one": "{count} update kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearBody_other": "{count} updates kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearConfirm": "Clear", // en
-  "archive.cleared": "Archive cleared", // en
+  "archive.liveLabel": "{label}, હજી તમારા સ્ટેટસ પર છે",
+  "archive.viewer": "આર્કાઇવ કરેલું અપડેટ",
+  "archive.shareAgain": "ફરી શેર કરો",
+  "archive.delete": "આર્કાઇવમાંથી ડિલીટ કરો",
+  "archive.deleteTitle": "આર્કાઇવમાંથી ડિલીટ કરવું?",
+  "archive.deleteBody": "તે આ ડિવાઇસ પરથી ડિલીટ થઈ જાય છે. જો તે હજી તમારા સ્ટેટસ પર હોય, તો સમય પૂરો થાય ત્યાં સુધી ત્યાં જ રહે છે.",
+  "archive.gone": "તે અપડેટ હવે આ ડિવાઇસના આર્કાઇવમાં નથી.",
+  "archive.setting": "મારા અપડેટ આ ડિવાઇસ પર આર્કાઇવમાં રાખો",
+  "archive.settingNote": "તમારા અપડેટ ફક્ત આ ડિવાઇસ પર રાખવામાં આવે છે, Parleyના સર્વર પર ક્યારેય નહીં, જેથી સમય પૂરો થયા પછી પણ તમે તેને જોઈ અને ફરી શેર કરી શકો. વધુમાં વધુ તમારા છેલ્લા {max}. આ બ્રાઉઝરમાંથી સાઇન આઉટ કરવાથી તે સાફ થઈ જાય છે.",
+  "archive.clear": "આ ડિવાઇસ પરનું આર્કાઇવ સાફ કરો",
+  "archive.clearTitle": "આર્કાઇવ સાફ કરવું?",
+  "archive.clearBody_one": "આ ડિવાઇસ પર રાખેલું {count} અપડેટ ડિલીટ થશે. તમારું સ્ટેટસ બદલાશે નહીં.",
+  "archive.clearBody_other": "આ ડિવાઇસ પર રાખેલા {count} અપડેટ ડિલીટ થશે. તમારું સ્ટેટસ બદલાશે નહીં.",
+  "archive.clearConfirm": "સાફ કરો",
+  "archive.cleared": "આર્કાઇવ સાફ થયું",
 };

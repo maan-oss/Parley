@@ -67,8 +67,8 @@ export const az: Translation<typeof en> = {
   "admin.onlyAdmins": "Yalnız adminlər",
   "admin.note": "Adminlər bütün bunları həmişə edə bilər. Dəyişikliklər hamı üçün qrupda görünür.",
   "admin.tags": "Üzv etiketlərini təyin edin",
-  "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
+  "admin.viral": "Dəfələrlə yönləndirilmiş mesajların paylaşılması",
+  "admin.viralText": "Zəncirvari mesajlar və şayiələr çox vaxt “Dəfələrlə yönləndirilib” kimi gəlir. “Yalnız adminlər” seçildikdə digər üzvlər onları bu qrupa yönləndirə bilməz.",
   "admin.tagsText": "Hamı: hər üzv öz etiketini təyin edir, adminlər isə istənilən şəxsin etiketini təyin edə bilər. Yalnız adminlər: etiketləri yalnız adminlər təyin edir.",
   "tags.yours": "Üzv etiketiniz",
   "tags.addHint": "Burada adınızın yanında qısa etiket, məsələn, “Xəzinədar”",

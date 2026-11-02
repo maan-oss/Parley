@@ -85,13 +85,13 @@ export const az: Translation<typeof en> = {
   "favorites.rowTitle": "Sevimli",
   "favorites.rowHint": "Sevimlilərdə göstərilir",
   "folders.new": "Yeni qovluq",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
+  "folders.auto": "Avtomatik əlavə et",
+  "folders.leaveOut": "Kənarda saxla",
+  "folders.rule.groups": "Bütün qruplar",
+  "folders.rule.direct": "Bütün şəxsi söhbətlər",
+  "folders.rule.unread": "Bütün oxunmamış söhbətlər",
+  "folders.rule.excludeMuted": "Səssiz söhbətlər",
+  "folders.rule.excludeRead": "Oxuduğunuz söhbətlər",
   "folders.edit": "Qovluğu redaktə edin",
   "folders.name": "Qovluğun adı",
   "folders.chats": "Bu qovluqdakı söhbətlər",
@@ -334,11 +334,11 @@ export const az: Translation<typeof en> = {
   "select.unfavourited_one": "{count} söhbət sevimlilərdən çıxarıldı",
   "select.unfavourited_other": "{count} söhbət sevimlilərdən çıxarıldı",
   "alert.reacted": "Mesajınıza reaksiya verdi",
-  "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.on": "Etiketlər: {names}",
+  "labels.menu": "Söhbəti etiketlə",
+  "labels.sheetTitle": "Söhbəti etiketlə",
+  "labels.sheetHint": "Bu söhbətdə olmasını istədiyiniz etiketləri işarələyin.",
+  "labels.none": "Hələ etiketiniz yoxdur. Etiket yaradın, sonra onu bu söhbətə əlavə edin.",
+  "labels.new": "Yeni etiket",
+  "labels.saved": "Etiketlər yadda saxlanıldı",
 };

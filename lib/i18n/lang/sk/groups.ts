@@ -71,8 +71,8 @@ export const sk: Translation<typeof en> = {
   "admin.onlyAdmins": "Iba správcovia",
   "admin.note": "Správcovia môžu toto všetko robiť vždy. Zmeny sa v skupine zobrazia všetkým.",
   "admin.tags": "Nastavenie štítkov členov",
-  "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
+  "admin.viral": "Zdieľanie správ preposlaných mnohokrát",
+  "admin.viralText": "Reťazové správy a chýry často prichádzajú ako „Preposlané mnohokrát“. Pri nastavení „Iba správcovia“ ich ostatní členovia nemôžu preposielať do tejto skupiny.",
   "admin.tagsText": "Všetci: každý člen si nastaví vlastný štítok a správcovia môžu nastaviť štítok komukoľvek. Iba správcovia: štítky nastavujú iba správcovia.",
   "tags.yours": "Váš štítok člena",
   "tags.addHint": "Krátky popis vedľa vášho mena, napríklad „Pokladník“",

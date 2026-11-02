@@ -188,6 +188,34 @@ export const ar: Translation<typeof en> = {
   "event.remind.open": "فتح الحدث",
   "event.remind.form": "تذكير الأشخاص الذين سيحضرون",
   "event.remind.formHint": "سيُذكَّر في ذلك الوقت كل من يجيب بـ“سأحضر”. ويمكن لكل شخص تغيير إعداده الخاص.",
+  "event.withGuests_one": "{name} +{count}", // en
+  "event.withGuests_other": "{name} +{count}", // en
+  "event.withGuests_zero": "{name} +{count}",
+  "event.withGuests_two": "{name} +{count}",
+  "event.withGuests_few": "{name} +{count}",
+  "event.withGuests_many": "{name} +{count}",
+  "event.repeat.weekly": "كل أسبوع",
+  "event.repeat.monthly": "كل شهر",
+  "event.repeat.none": "لا يتكرر",
+  "event.repeat.label": "التكرار",
+  "event.theirTime": "{time} في {place}، بتوقيت {name}",
+  "event.yourZoneTime": "{time} في {place}، حيث أنشأته",
+  "event.guests_one": "مع {count} ضيف",
+  "event.guests_other": "مع {count} ضيف",
+  "event.guests_zero": "بدون ضيوف",
+  "event.guests_two": "مع ضيفين",
+  "event.guests_few": "مع {count} ضيوف",
+  "event.guests_many": "مع {count} ضيفًا",
+  "event.guestLess": "ضيف أقل",
+  "event.guestMore": "ضيف إضافي",
+  "event.joinCall": "الانضمام إلى المكالمة",
+  "event.details": "ما موضوعه؟ (اختياري)",
+  "event.ends": "ينتهي",
+  "event.endsBefore": "يجب أن ينتهي بعد أن يبدأ.",
+  "event.allowGuests": "يمكن للضيوف إحضار شخص معهم",
+  "event.callLink": "إضافة رابط مكالمة",
+  "event.callLinkNote": "يمكن للأشخاص الانضمام إلى مكالمة فيديو على Parley لهذا الحدث، من داخل الحدث نفسه.",
+  "event.callLinkFailed": "تعذّر إنشاء رابط المكالمة. لم يُرسل الحدث.",
   "event.calendar.action": "إضافة إلى التقويم",
   "event.calendar.title": "إضافة إلى التقويم",
   "event.calendar.google": "تقويم Google",
@@ -240,6 +268,21 @@ export const ar: Translation<typeof en> = {
   "voice.pause": "إيقاف الرسالة الصوتية مؤقتًا",
   "voice.yours": "رسالتك الصوتية",
   "voice.transcript": "النص",
+  "voice.transcribe": "تحويل إلى نص",
+  "voice.transcriptHere": "النص، مكتوب على هذا الجهاز",
+  "voice.transcribing": "جارٍ تحويلها إلى نص…",
+  "voice.transcribingPercent": "جارٍ تحويلها إلى نص… {percent}",
+  "voice.gettingReady": "جارٍ تجهيز {language} على هذا الجهاز…",
+  "voice.gettingReadyPhone": "جارٍ تجهيز {language} على هذا الهاتف…",
+  "voice.readyLater": "يجري تنزيل {language} إلى هذا الهاتف. حاول مرة أخرى بعد قليل.",
+  "voice.cantPhone": "لا يستطيع هذا الهاتف تحويل الرسائل الصوتية إلى نص بعد",
+  "voice.cantBrowser": "لا يستطيع هذا المتصفح تحويل الرسائل الصوتية إلى نص بعد",
+  "voice.cantLanguage": "لا يستطيع هذا الجهاز تحويل {language} إلى نص بعد",
+  "voice.cantLanguagePhone": "لا يستطيع هذا الهاتف تحويل {language} إلى نص بعد",
+  "voice.noWords": "لم تُسمع أي كلمات في هذه الرسالة الصوتية.",
+  "voice.tooLong": "هذه الرسالة الصوتية أطول من أن يحوّلها هذا الهاتف إلى نص.",
+  "voice.needsMicrophone": "لا يسمح Android لـParley بتحويل الرسائل الصوتية إلى نص إلا بإذن الميكروفون.",
+  "voice.transcribeFailed": "تعذّر تحويل هذه الرسالة الصوتية إلى نص. حاول مرة أخرى بعد قليل.",
   "voice.theirs": "رسالة صوتية",
   "voice.record": "تسجيل رسالة صوتية",
   "voice.recording": "جارٍ التسجيل…",
@@ -279,6 +322,12 @@ export const ar: Translation<typeof en> = {
   "videoNote.theirs": "رسالة فيديو",
   "mention.message": "مراسلة {name}",
   "mention.everyone": "كل من في هذه المجموعة",
+  "mention.tag_one": "إشارة · {count} شخص",
+  "mention.tag_other": "إشارة · {count} شخص",
+  "mention.tag_zero": "إشارة · {count} شخص",
+  "mention.tag_two": "إشارة · شخصان",
+  "mention.tag_few": "إشارة · {count} أشخاص",
+  "mention.tag_many": "إشارة · {count} شخصًا",
   "mention.list": "الإشارة إلى شخص",
   "composer.placeholder": "رسالة",
   "composer.editPlaceholder": "تعديل الرسالة",
@@ -499,6 +548,8 @@ export const ar: Translation<typeof en> = {
   "forward.manyNote": "أُعيد توجيهها عدة مرات. للحد من انتشار الشائعات، يمكن إرسالها إلى دردشة واحدة في كل مرة.",
   "forward.limitChats": "يمكنك إعادة التوجيه إلى {count} دردشات كحد أقصى في كل مرة",
   "forward.limitGroups": "يمكن إرسال الرسالة المعاد توجيهها إلى مجموعة واحدة في كل مرة",
+  "forward.viralOff": "في هذه المجموعة، يمكن للمشرفين فقط مشاركة الرسائل التي أُعيد توجيهها عدة مرات",
+  "forward.viralOffShort": "المشرفون فقط يمكنهم مشاركة هذا هنا",
   "forward.noMatch": "لا توجد دردشات تطابق “{query}”",
   "forward.noChats": "لا توجد دردشات لإعادة التوجيه إليها بعد",
   "forward.doneChats_one": "تمت إعادة التوجيه إلى {count} دردشة",
@@ -511,7 +562,7 @@ export const ar: Translation<typeof en> = {
   "preview.paymentRequest": "طلب دفع",
   "pay.preview.request": "طلب بمبلغ {amount}",
   "pay.preview.send": "دفعة بمبلغ {amount}",
-  "pay.preview.withNote": "{line} · {note}",
+  "pay.preview.withNote": "{line} · {note}", // en
   "pay.attach": "دفعة",
   "pay.copyId": "نسخ معرّف UPI",
   "pay.note.unverified": "لا يحوّل Parley الأموال ولا يستطيع رؤية المدفوعات. “مدفوع” و“مستلَم” هما ما يضغط عليه الناس هنا، لذا تحقّق من تطبيق UPI أو من بنكك قبل أن تعتمد عليهما.",
@@ -588,7 +639,7 @@ export const ar: Translation<typeof en> = {
   "pay.confirm.notSaid": "لم يقل {name} إنه دفع {amount} بعد. ضع علامة مُستلَم إذا وصلتك بطريقة أخرى.",
   "pay.confirm.check": "تحقّق أولًا من تطبيق UPI أو من بنكك، إذ لا يستطيع Parley رؤية المدفوعات.",
   "pay.utr": "رقم العملية",
-  "pay.utrShort": "UTR {utr}",
+  "pay.utrShort": "UTR {utr}", // en
   "pay.detail.paid": "مدفوع · {time}",
   "pay.detail.received": "مُستلَم · {time}",
   "pay.detail.missing": "لم يصل · {time}",
@@ -607,7 +658,7 @@ export const ar: Translation<typeof en> = {
   "pay.form.total": "الإجمالي",
   "pay.form.amount": "المبلغ",
   "pay.form.limit": "حتى {max} لكل دفعة",
-  "pay.form.each_one": "{each} from {count} person", // en
+  "pay.form.each_one": "{each} من {count} شخص",
   "pay.form.each_other": "{each} لكل شخص من {count} أشخاص",
   "pay.form.eachWithYou_one": "{each} لكل شخص، مقسّمًا بينك وبين {count} شخص",
   "pay.form.eachWithYou_other": "{each} لكل شخص، مقسّمًا بينك وبين {count} أشخاص",
@@ -736,20 +787,52 @@ export const ar: Translation<typeof en> = {
   "wallpaper.deleteSelected": "حذف ({n})",
   "wallpaper.photosDeleted": "تم حذف الصور",
   "wallpaper.photoN": "الصورة {n}",
-  "wallpaper.summary": "{wall} · {bubble}",
+  "wallpaper.summary": "{wall} · {bubble}", // en
   "pdf.pageOf": "الصفحة {n} من {count}",
   "pdf.cantOpen": "لا يمكن فتح ملف PDF هذا هنا.",
   "pdf.share": "مشاركة",
   "pdf.zoomIn": "تكبير",
   "pdf.zoomOut": "تصغير",
+  "pdf.copyText": "نسخ النص",
+  "pdf.textCopied": "تم نسخ النص",
+  "pdf.copyFailed": "تعذّر نسخ النص",
   "pdf.label": "{name}، PDF",
-  "doc.viewerLabel": "{name}",
+  "pdf.find.open": "بحث في المستند",
+  "pdf.find.label": "بحث في المستند",
+  "pdf.find.placeholder": "بحث في المستند",
+  "pdf.find.close": "إغلاق البحث",
+  "pdf.find.next": "النتيجة التالية",
+  "pdf.find.previous": "النتيجة السابقة",
+  "pdf.find.count": "{n} من {count}",
+  "pdf.find.countMore": "{n} من {count}+",
+  "pdf.find.none": "لا توجد نتائج",
+  "pdf.find.searching": "جارٍ البحث…",
+  "pdf.pages.show": "الصفحات",
+  "pdf.pages.page": "الصفحة {n}",
+  "pdf.pages.hits_one": "الصفحة {n}، {count} نتيجة",
+  "pdf.pages.hits_other": "الصفحة {n}، {count} نتيجة",
+  "pdf.pages.hits_zero": "الصفحة {n}، لا نتائج",
+  "pdf.pages.hits_two": "الصفحة {n}، نتيجتان",
+  "pdf.pages.hits_few": "الصفحة {n}، {count} نتائج",
+  "pdf.pages.hits_many": "الصفحة {n}، {count} نتيجة",
+  "doc.viewerLabel": "{name}", // en
   "doc.noPreview": "لا يستطيع Parley عرض هذا النوع من الملفات. افتحه في تطبيق آخر، أو احفظه.",
   "doc.openElsewhere": "فتح في تطبيق آخر",
   "doc.cantRead": "لا يمكن عرض هذا الملف هنا.",
   "doc.cutShort": "يظهر بداية ملف طويل. احفظه لرؤيته كاملاً.",
   "pinSheet.always": "حتى ألغي تثبيتها",
   "pinned.noEnd": "حتى يلغي أحدهم تثبيتها",
+  "linkCheck.title": "تحقق من هذا الرابط أولًا",
+  "linkCheck.lookalike": "يستخدم اسم {brand}، لكنه يؤدي إلى {host}، وهو ليس موقع {brand}. كثيرًا ما تستعير روابط الاحتيال اسم بنك أو تطبيق.",
+  "linkCheck.letters": "يستخدم عنوانه حروفًا من أبجدية أخرى تشبه حروفنا. وهي حيلة شائعة للتظاهر بأنه موقع تعرفه.",
+  "linkCheck.number": "يؤدي إلى رقم مجرد بدل اسم موقع، وهو ما لا تستخدمه البنوك والمتاجر الحقيقية.",
+  "linkCheck.short": "هذا رابط مختصر، لذا لا يمكنك معرفة وجهته قبل أن يُفتح.",
+  "linkCheck.app": "ينزّل ملف تطبيق. قد يسيطر تطبيق وصل في رسالة على هاتفك.",
+  "linkCheck.note": "يفحص Parley الروابط على هاتفك. لم يُرسل أي شيء عن هذا الرابط إلى أي جهة.",
+  "linkCheck.open": "فتح على أي حال",
+  "linkCheck.cancel": "عدم الفتح",
+  "pinNotice": "ثبّت {name} رسالة",
+  "pinNoticeYou": "قمت بتثبيت رسالة",
   "poll.ends": "ينتهي التصويت",
   "poll.end.never": "أبدًا",
   "poll.end.hour": "بعد ساعة",
@@ -758,106 +841,39 @@ export const ar: Translation<typeof en> = {
   "poll.end.week": "بعد 7 أيام",
   "poll.endsAt": "{choice} · يُغلق {when}",
   "poll.closed": "انتهى التصويت",
+  "poll.closes": "يُغلق {when}",
+  "poll.quiz": "اختبار",
+  "poll.hiddenVoters": "الأصوات مجهولة الهوية",
+  "poll.hiddenNote": "لا يعرض هذا الاستطلاع من صوّت، حتى لمن أنشأه.",
+  "poll.viewResults": "عرض النتائج",
+  "poll.addedBy": "أضافه {name}",
+  "poll.addYours": "خيارك",
+  "poll.optionExists": "هذا الخيار موجود بالفعل في الاستطلاع",
+  "poll.why": "السبب:",
+  "poll.answerToSee": "أجب لترى النتائج",
+  "poll.rightAnswer": "الإجابة الصحيحة",
+  "poll.quizMode": "اختبار",
+  "poll.quizModeNote": "حدد الإجابة الصحيحة. يراها الأشخاص بعد أن يجيبوا، ولا يمكنهم تغيير إجابتهم.",
+  "poll.pickRight": "تحديد {option} كإجابة صحيحة",
+  "poll.pickRightFirst": "انقر الدائرة بجانب الإجابة الصحيحة",
+  "poll.explain": "لماذا هي صحيحة (اختياري)",
+  "poll.hideVoters": "إخفاء من صوّت",
+  "poll.hideVotersNote": "يرى الجميع عدد من صوّت لكل خيار، لكن ليس من صوّت.",
+  "poll.letAdd": "السماح للأشخاص بإضافة خيارات",
   "keyChanged": "تغيّر رقم الأمان الخاص بـ {name}. انقر للتحقق منه.",
-  "pinNotice": "{name} pinned a message", // en
-  "pinNoticeYou": "You pinned a message", // en
-  "poll.closes": "Closes {when}", // en
-  "poll.quiz": "Quiz", // en
-  "poll.hiddenVoters": "Votes are anonymous", // en
-  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
-  "poll.viewResults": "View results", // en
-  "poll.addedBy": "added by {name}", // en
-  "poll.addYours": "Your option", // en
-  "poll.optionExists": "That option is already in the poll", // en
-  "poll.why": "Why:", // en
-  "poll.answerToSee": "Answer to see the results", // en
-  "poll.rightAnswer": "Right answer", // en
-  "poll.quizMode": "Quiz", // en
-  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
-  "poll.pickRight": "Mark {option} as the right answer", // en
-  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
-  "poll.explain": "Why it’s right (optional)", // en
-  "poll.hideVoters": "Hide who voted", // en
-  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
-  "poll.letAdd": "Let people add options", // en
-  "event.withGuests_one": "{name} +{count}", // en
-  "event.withGuests_other": "{name} +{count}", // en
-  "event.repeat.weekly": "Every week", // en
-  "event.repeat.monthly": "Every month", // en
-  "event.repeat.none": "Doesn’t repeat", // en
-  "event.repeat.label": "Repeats", // en
-  "event.theirTime": "{time} in {place}, {name}’s time", // en
-  "event.yourZoneTime": "{time} in {place}, where you made it", // en
-  "event.guests_one": "Bringing {count} guest", // en
-  "event.guests_other": "Bringing {count} guests", // en
-  "event.guestLess": "One guest fewer", // en
-  "event.guestMore": "One more guest", // en
-  "event.joinCall": "Join call", // en
-  "event.details": "What’s it about? (optional)", // en
-  "event.ends": "Ends", // en
-  "event.endsBefore": "It has to end after it starts.", // en
-  "event.allowGuests": "Guests can bring someone", // en
-  "event.callLink": "Add a call link", // en
-  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
-  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
-  "pdf.copyText": "Copy text", // en
-  "pdf.textCopied": "Text copied", // en
-  "pdf.copyFailed": "Couldn’t copy the text", // en
-  "pdf.find.open": "Find in document", // en
-  "pdf.find.label": "Find in document", // en
-  "pdf.find.placeholder": "Find in document", // en
-  "pdf.find.close": "Close find", // en
-  "pdf.find.next": "Next match", // en
-  "pdf.find.previous": "Previous match", // en
-  "pdf.find.count": "{n} of {count}", // en
-  "pdf.find.countMore": "{n} of {count}+", // en
-  "pdf.find.none": "No matches", // en
-  "pdf.find.searching": "Searching…", // en
-  "pdf.pages.show": "Pages", // en
-  "pdf.pages.page": "Page {n}", // en
-  "pdf.pages.hits_one": "Page {n}, {count} match", // en
-  "pdf.pages.hits_other": "Page {n}, {count} matches", // en
-  "linkCheck.title": "Check this link first", // en
-  "linkCheck.lookalike": "It uses {brand}’s name, but it goes to {host}, which isn’t a {brand} website. Scam links often borrow a bank’s or an app’s name.", // en
-  "linkCheck.letters": "Its address uses letters from another alphabet that look like ours. It’s a common trick to pass for a website you know.", // en
-  "linkCheck.number": "It goes to a bare number instead of a website’s name, which real banks and shops don’t use.", // en
-  "linkCheck.short": "It’s a shortened link, so you can’t see where it goes until it opens.", // en
-  "linkCheck.app": "It downloads an app file. An app from a message can take over your phone.", // en
-  "linkCheck.note": "Parley checks links on your phone. Nothing about this link was sent anywhere.", // en
-  "linkCheck.open": "Open anyway", // en
-  "linkCheck.cancel": "Don’t open", // en
-  "mention.tag_one": "Tag · {count} person", // en
-  "mention.tag_other": "Tag · {count} people", // en
-  "voice.transcribe": "Transcribe", // en
-  "voice.transcriptHere": "Transcript, written down on this device", // en
-  "voice.transcribing": "Writing it down…", // en
-  "voice.transcribingPercent": "Writing it down… {percent}", // en
-  "voice.gettingReady": "Getting {language} ready on this device…", // en
-  "voice.gettingReadyPhone": "Getting {language} ready on this phone…", // en
-  "voice.readyLater": "{language} is downloading to this phone. Try again in a little while.", // en
-  "voice.cantPhone": "This phone can’t write down voice messages yet", // en
-  "voice.cantBrowser": "This browser can’t write down voice messages yet", // en
-  "voice.cantLanguage": "This device can’t write down {language} yet", // en
-  "voice.cantLanguagePhone": "This phone can’t write down {language} yet", // en
-  "voice.noWords": "No words were heard in this voice message.", // en
-  "voice.tooLong": "This voice message is too long to write down on this phone.", // en
-  "voice.needsMicrophone": "Android lets Parley write down voice messages only with the microphone permission.", // en
-  "voice.transcribeFailed": "This voice message couldn’t be written down. Try again in a moment.", // en
-  "forward.viralOff": "In this group, only admins can share messages forwarded many times", // en
-  "forward.viralOffShort": "Only admins can share this here", // en
-  "preview.product": "Item", // en
-  "preview.productNamed": "Item · {name}", // en
+  "preview.product": "منتج",
+  "preview.productNamed": "منتج · {name}",
   "business.headerLine": "{category} · {seen}", // en
-  "business.greetingNote": "From {name}’s business profile, shown by your app. It isn’t a message, so nothing in your chat changes.", // en
-  "business.awayTitle": "{name} is away", // en
-  "business.awayHide": "Hide", // en
-  "business.asking": "Asking about", // en
-  "business.product.view": "View", // en
-  "business.quick.list": "Quick replies", // en
-  "business.quick.manage": "Manage", // en
-  "business.attach": "Catalogue", // en
-  "business.sendTitle": "Send an item", // en
-  "business.sendEmpty": "Your catalogue is empty. Add items in Settings, under Business tools.", // en
-  "business.sendOpen": "Open Business tools", // en
-  "business.sendFailed": "Your catalogue didn’t load. Try again.", // en
+  "business.greetingNote": "من الملف التجاري لـ{name}، ويعرضه تطبيقك. ليست رسالة، لذا لا يتغير شيء في دردشتك.",
+  "business.awayTitle": "{name} غير متواجد",
+  "business.awayHide": "إخفاء",
+  "business.asking": "الاستفسار عن",
+  "business.product.view": "عرض",
+  "business.quick.list": "الردود السريعة",
+  "business.quick.manage": "إدارة",
+  "business.attach": "الكتالوج",
+  "business.sendTitle": "إرسال منتج",
+  "business.sendEmpty": "الكتالوج فارغ. أضف منتجات من الإعدادات، ضمن «أدوات الأعمال».",
+  "business.sendOpen": "فتح «أدوات الأعمال»",
+  "business.sendFailed": "تعذّر تحميل الكتالوج. حاول مرة أخرى.",
 };

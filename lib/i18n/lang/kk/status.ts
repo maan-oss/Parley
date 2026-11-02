@@ -246,75 +246,75 @@ export const kk: Translation<typeof en> = {
   "music.part": "Ойналатын ән бөлігі",
   "music.dragNote": "Ойналатын 15 секундты таңдау үшін ән бойымен сүйреңіз.",
   "music.another": "Басқасын таңдау",
-  "close.title": "Close friends", // en
-  "close.empty": "Choose who gets your close friends updates", // en
-  "close.edit": "Edit your close friends", // en
-  "close.editShort": "Edit", // en
-  "close.note": "When you share an update you can send it to your close friends only. They see a green ring on it, and nobody else gets it, whatever your status privacy says.", // en
-  "close.saved": "Close friends: {who}", // en
-  "close.cleared": "Your close friends list is empty", // en
-  "close.none": "No close friends yet", // en
-  "close.count_one": "{count} close friend", // en
-  "close.count_other": "{count} close friends", // en
-  "tile.closeLabel": "{label}, for close friends", // en
-  "share.whoTitle": "Who gets this update", // en
-  "share.rule": "My status privacy", // en
-  "share.note": "A close friends update goes only to the people on your list, even if your status privacy changes later, and shows a green ring.", // en
-  "schedule.button": "Schedule", // en
-  "schedule.set": "Shares {when}. Change the time", // en
+  "close.title": "Жақын достар",
+  "close.empty": "Жақын достарға арналған жаңалықтарды кім алатынын таңдаңыз",
+  "close.edit": "Жақын достарыңызды өңдеу",
+  "close.editShort": "Өңдеу",
+  "close.note": "Жаңалықпен бөліскенде оны тек жақын достарыңызға жібере аласыз. Олар оны жасыл шеңбермен көреді, ал статус құпиялылығыңыз қандай болса да, басқа ешкім алмайды.",
+  "close.saved": "Жақын достар: {who}",
+  "close.cleared": "Жақын достар тізімі бос",
+  "close.none": "Әзірге жақын достар жоқ",
+  "close.count_one": "{count} жақын дос",
+  "close.count_other": "{count} жақын дос",
+  "tile.closeLabel": "{label}, жақын достарға арналған",
+  "share.whoTitle": "Бұл жаңалықты кім алады",
+  "share.rule": "Менің статус құпиялылығым",
+  "share.note": "Жақын достарға арналған жаңалық, статус құпиялылығыңыз кейін өзгерсе де, тек тізіміңіздегі адамдарға барады және жасыл шеңбермен көрінеді.",
+  "schedule.button": "Жоспарлау",
+  "schedule.set": "{when} бөлісіледі. Уақытты өзгерту",
   "schedule.shortWhen": "{day} {time}", // en
-  "schedule.clear": "Share now instead", // en
-  "schedule.title": "Schedule update", // en
-  "schedule.note": "The update is sealed on this device now, so Parley holds it without being able to read it. It’s shared at this time and lasts 24 hours from then. You can change or cancel it from My status.", // en
-  "schedule.confirm": "Schedule for {when}", // en
-  "schedule.shareLater": "Schedule update", // en
-  "schedule.booked": "Update scheduled for {when}", // en
-  "scheduled.title": "Scheduled", // en
-  "scheduled.hidden": "Scheduled on another device", // en
-  "scheduled.label": "Scheduled update: {what}, shares {when}", // en
-  "scheduled.closeLine": "Close friends · {what}", // en
-  "scheduled.edit": "Change the scheduled update", // en
-  "scheduled.cancel": "Cancel the scheduled update", // en
-  "scheduled.editTitle": "Scheduled update", // en
-  "scheduled.editNote": "It’s shared at the new time and lasts 24 hours from then.", // en
-  "scheduled.save": "Save for {when}", // en
-  "scheduled.shareNow": "Share now", // en
-  "scheduled.cancelShort": "Cancel it", // en
-  "scheduled.moved": "Update now shares {when}", // en
-  "scheduled.sharedNow": "Update shared", // en
-  "scheduled.cancelTitle": "Cancel this scheduled update?", // en
-  "scheduled.cancelBody": "It won’t be shared. Its photo or video is deleted from Parley’s server, and nobody it mentions gets a note.", // en
-  "scheduled.keep": "Keep it", // en
-  "scheduled.cancelConfirm": "Cancel update", // en
-  "scheduled.cancelled": "Scheduled update cancelled", // en
-  "scheduled.mentionNote": "Mention in your scheduled update", // en
-  "archive.title": "Archive", // en
-  "archive.open_one": "Archive, {count} update kept on this device", // en
-  "archive.open_other": "Archive, {count} updates kept on this device", // en
-  "archive.rowSub_one": "{count} update kept on this device", // en
-  "archive.rowSub_other": "{count} updates kept on this device", // en
-  "archive.onlyHere": "On this device only", // en
-  "archive.settings": "Archive settings", // en
-  "archive.offTitle": "The archive is off on this device", // en
-  "archive.offText": "New updates aren’t kept here. Turn on “Keep my updates in the archive on this device” to keep them.", // en
-  "archive.emptyTitle": "Nothing in your archive yet", // en
-  "archive.emptyText": "Your updates are kept here after they leave your status, on this device only.", // en
-  "archive.count_one": "{count} update", // en
-  "archive.count_other": "{count} updates", // en
+  "schedule.clear": "Орнына қазір бөлісу",
+  "schedule.title": "Жаңалықты жоспарлау",
+  "schedule.note": "Жаңалық қазір осы құрылғыда шифрланады, сондықтан Parley оны оқи алмай-ақ сақтайды. Ол осы уақытта бөлісіледі және сол сәттен бастап 24 сағат тұрады. Оны Менің статусымнан өзгертуге немесе болдырмауға болады.",
+  "schedule.confirm": "{when} уақытына жоспарлау",
+  "schedule.shareLater": "Жаңалықты жоспарлау",
+  "schedule.booked": "Жаңалық {when} уақытына жоспарланды",
+  "scheduled.title": "Жоспарланғандар",
+  "scheduled.hidden": "Басқа құрылғыда жоспарланған",
+  "scheduled.label": "Жоспарланған жаңалық: {what}, {when} бөлісіледі",
+  "scheduled.closeLine": "Жақын достар · {what}",
+  "scheduled.edit": "Жоспарланған жаңалықты өзгерту",
+  "scheduled.cancel": "Жоспарланған жаңалықты болдырмау",
+  "scheduled.editTitle": "Жоспарланған жаңалық",
+  "scheduled.editNote": "Ол жаңа уақытта бөлісіледі және сол сәттен бастап 24 сағат тұрады.",
+  "scheduled.save": "{when} уақытына сақтау",
+  "scheduled.shareNow": "Қазір бөлісу",
+  "scheduled.cancelShort": "Болдырмау",
+  "scheduled.moved": "Жаңалық енді {when} бөлісіледі",
+  "scheduled.sharedNow": "Жаңалық бөлісілді",
+  "scheduled.cancelTitle": "Бұл жоспарланған жаңалық болдырылмасын ба?",
+  "scheduled.cancelBody": "Ол бөлісілмейді. Оның суреті немесе бейнесі Parley серверінен жойылады, аталған адамдарға хабарландыру жіберілмейді.",
+  "scheduled.keep": "Қалдыру",
+  "scheduled.cancelConfirm": "Жаңалықты болдырмау",
+  "scheduled.cancelled": "Жоспарланған жаңалық болдырылмады",
+  "scheduled.mentionNote": "Жоспарланған жаңалығыңыздағы атау",
+  "archive.title": "Мұрағат",
+  "archive.open_one": "Мұрағат, осы құрылғыда сақталған {count} жаңалық",
+  "archive.open_other": "Мұрағат, осы құрылғыда сақталған {count} жаңалық",
+  "archive.rowSub_one": "Осы құрылғыда сақталған {count} жаңалық",
+  "archive.rowSub_other": "Осы құрылғыда сақталған {count} жаңалық",
+  "archive.onlyHere": "Тек осы құрылғыда",
+  "archive.settings": "Мұрағат баптаулары",
+  "archive.offTitle": "Мұрағат осы құрылғыда өшірулі",
+  "archive.offText": "Жаңа жаңалықтар мұнда сақталмайды. Сақтау үшін “Жаңалықтарымды осы құрылғыдағы мұрағатта сақтау” опциясын қосыңыз.",
+  "archive.emptyTitle": "Мұрағатыңызда әлі ештеңе жоқ",
+  "archive.emptyText": "Жаңалықтарыңыз статусыңыздан кеткен соң, тек осы құрылғыда осында сақталады.",
+  "archive.count_one": "{count} жаңалық",
+  "archive.count_other": "{count} жаңалық",
   "archive.tile": "{what}, {date}", // en
-  "archive.liveLabel": "{label}, still on your status", // en
-  "archive.viewer": "Archived update", // en
-  "archive.shareAgain": "Share again", // en
-  "archive.delete": "Delete from archive", // en
-  "archive.deleteTitle": "Delete from the archive?", // en
-  "archive.deleteBody": "It’s deleted from this device. If it’s still on your status, it stays there until it expires.", // en
-  "archive.gone": "That update isn’t in the archive on this device any more.", // en
-  "archive.setting": "Keep my updates in the archive on this device", // en
-  "archive.settingNote": "Your updates are kept on this device only, never on Parley’s server, so you can see them and share them again after they expire. Up to your latest {max}. Signing out of this browser clears them.", // en
-  "archive.clear": "Clear the archive on this device", // en
-  "archive.clearTitle": "Clear the archive?", // en
-  "archive.clearBody_one": "{count} update kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearBody_other": "{count} updates kept on this device will be deleted. Your status doesn’t change.", // en
-  "archive.clearConfirm": "Clear", // en
-  "archive.cleared": "Archive cleared", // en
+  "archive.liveLabel": "{label}, әлі статусыңызда",
+  "archive.viewer": "Мұрағатталған жаңалық",
+  "archive.shareAgain": "Қайта бөлісу",
+  "archive.delete": "Мұрағаттан жою",
+  "archive.deleteTitle": "Мұрағаттан жойылсын ба?",
+  "archive.deleteBody": "Ол осы құрылғыдан жойылады. Егер ол әлі статусыңызда болса, мерзімі біткенше сонда қалады.",
+  "archive.gone": "Бұл жаңалық осы құрылғыдағы мұрағатта енді жоқ.",
+  "archive.setting": "Жаңалықтарымды осы құрылғыдағы мұрағатта сақтау",
+  "archive.settingNote": "Жаңалықтарыңыз тек осы құрылғыда сақталады, Parley серверінде ешқашан сақталмайды, сондықтан мерзімі біткен соң оларды көріп, қайта бөлісе аласыз. Соңғы {max} жаңалыққа дейін. Осы браузерден шығу оларды тазалайды.",
+  "archive.clear": "Осы құрылғыдағы мұрағатты тазалау",
+  "archive.clearTitle": "Мұрағат тазалансын ба?",
+  "archive.clearBody_one": "Осы құрылғыда сақталған {count} жаңалық жойылады. Статусыңыз өзгермейді.",
+  "archive.clearBody_other": "Осы құрылғыда сақталған {count} жаңалық жойылады. Статусыңыз өзгермейді.",
+  "archive.clearConfirm": "Тазалау",
+  "archive.cleared": "Мұрағат тазаланды",
 };

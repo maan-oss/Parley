@@ -127,7 +127,7 @@ export const lo: Translation<typeof en> = {
   "reason.nearbyUnder": "ຫ່າງຈາກທ່ານໜ້ອຍກວ່າ 1 ກມ",
   "reason.language": "ເວົ້າ {languages}",
   "reason.interest": "ມັກ {interests}",
-  "reason.mutual_one": "{count} friend in common", // en
+  "reason.mutual_one": "ມີເພື່ອນຮ່ວມກັນ {count} ຄົນ",
   "reason.mutual_other": "ມີເພື່ອນຮ່ວມກັນ {count} ຄົນ",
   "sayHi.title": "ທັກທາຍ {name}",
   "sayHi.text": "ເພີ່ມຂໍ້ຄວາມສັ້ນໆໄດ້ຖ້າຕ້ອງການ. {name} ສາມາດຕອບຮັບ ຫຼື ປະຕິເສດໄດ້. ຖ້າເຂົາເຈົ້າປະຕິເສດ ຈະບໍ່ມີໃຜຮູ້, ແລະ ທ່ານສາມາດຂໍອີກຄັ້ງຫຼັງຈາກ {days} ວັນ.",
@@ -170,15 +170,15 @@ export const lo: Translation<typeof en> = {
   "translate.same": "ຂໍ້ຄວາມນີ້ເປັນ {language} ຢູ່ແລ້ວ.",
   "translate.autoTitle": "ແປຂໍ້ຄວາມໃໝ່ອັດຕະໂນມັດ",
   "translate.autoText": "ຂໍ້ຄວາມຈາກຄົນອື່ນໃນແຊັດນີ້ຈະສະແດງເປັນ {language} ເມື່ອມາຮອດ. ມີແຕ່ທ່ານເທົ່ານັ້ນທີ່ເຫັນການແປ.",
-  "translate.labelPhone": "Translated to {language} on this phone", // en
-  "translate.labelDevice": "Translated to {language} on this device", // en
-  "translate.labelServer": "Translated to {language} by Parley’s server", // en
-  "translate.downloading": "Getting {language} ready on this device…", // en
-  "translate.downloadingPercent": "Getting {language} ready on this device… {percent}", // en
-  "translate.downloadingPhone": "Getting {language} ready on this phone…", // en
-  "translate.tapToStart": "Translate to {language} on this device", // en
-  "translate.serverTitle": "Translate with Parley’s server?", // en
-  "translate.serverBody": "The message’s words leave this device for translating, and aren’t kept.", // en
-  "translate.serverBodyPhone": "The message’s words leave your phone for translating, and aren’t kept.", // en
-  "translate.notNow": "Not now", // en
+  "translate.labelPhone": "ແປເປັນ {language} ໃນໂທລະສັບເຄື່ອງນີ້ແລ້ວ",
+  "translate.labelDevice": "ແປເປັນ {language} ໃນອຸປະກອນນີ້ແລ້ວ",
+  "translate.labelServer": "ແປເປັນ {language} ໂດຍເຊີບເວີຂອງ Parley ແລ້ວ",
+  "translate.downloading": "ກຳລັງກະກຽມ {language} ໃນອຸປະກອນນີ້…",
+  "translate.downloadingPercent": "ກຳລັງກະກຽມ {language} ໃນອຸປະກອນນີ້… {percent}",
+  "translate.downloadingPhone": "ກຳລັງກະກຽມ {language} ໃນໂທລະສັບເຄື່ອງນີ້…",
+  "translate.tapToStart": "ແປເປັນ {language} ໃນອຸປະກອນນີ້",
+  "translate.serverTitle": "ແປດ້ວຍເຊີບເວີຂອງ Parley ບໍ?",
+  "translate.serverBody": "ຂໍ້ຄວາມຈະຖືກສົ່ງອອກຈາກອຸປະກອນນີ້ເພື່ອແປ ແລະ ຈະບໍ່ຖືກເກັບໄວ້.",
+  "translate.serverBodyPhone": "ຂໍ້ຄວາມຈະຖືກສົ່ງອອກຈາກໂທລະສັບຂອງທ່ານເພື່ອແປ ແລະ ຈະບໍ່ຖືກເກັບໄວ້.",
+  "translate.notNow": "ບໍ່ແມ່ນດຽວນີ້",
 };

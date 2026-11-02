@@ -157,6 +157,26 @@ export const zhCN: Translation<typeof en> = {
   "event.remind.open": "打开活动",
   "event.remind.form": "提醒参加的人",
   "event.remind.formHint": "所有回复“参加”的人都会在那时收到提醒。每个人都可以自行更改。",
+  "event.withGuests_one": "{name} +{count}", // en
+  "event.withGuests_other": "{name} +{count}", // en
+  "event.repeat.weekly": "每周",
+  "event.repeat.monthly": "每月",
+  "event.repeat.none": "不重复",
+  "event.repeat.label": "重复",
+  "event.theirTime": "{name} 所在时区（{place}）的 {time}",
+  "event.yourZoneTime": "创建活动时所在时区（{place}）的 {time}",
+  "event.guests_one": "带 {count} 位客人",
+  "event.guests_other": "带 {count} 位客人",
+  "event.guestLess": "少带一位客人",
+  "event.guestMore": "多带一位客人",
+  "event.joinCall": "加入通话",
+  "event.details": "活动内容是什么？（可选）",
+  "event.ends": "结束",
+  "event.endsBefore": "结束时间必须晚于开始时间。",
+  "event.allowGuests": "允许客人再带人",
+  "event.callLink": "添加通话链接",
+  "event.callLinkNote": "大家可以通过活动加入 Parley 视频通话。",
+  "event.callLinkFailed": "未能生成通话链接，活动尚未发送。",
   "event.calendar.action": "添加到日历",
   "event.calendar.title": "添加到日历",
   "event.calendar.google": "Google 日历",
@@ -202,6 +222,21 @@ export const zhCN: Translation<typeof en> = {
   "voice.pause": "暂停语音消息",
   "voice.yours": "你的语音消息",
   "voice.transcript": "转写",
+  "voice.transcribe": "转文字",
+  "voice.transcriptHere": "已在此设备上转写的文字",
+  "voice.transcribing": "正在转写…",
+  "voice.transcribingPercent": "正在转写… {percent}",
+  "voice.gettingReady": "正在此设备上准备{language}…",
+  "voice.gettingReadyPhone": "正在此手机上准备{language}…",
+  "voice.readyLater": "正在将{language}下载到此手机。请稍后再试。",
+  "voice.cantPhone": "此手机暂时还不能将语音消息转为文字",
+  "voice.cantBrowser": "此浏览器暂时还不能将语音消息转为文字",
+  "voice.cantLanguage": "此设备暂时还不能转写{language}",
+  "voice.cantLanguagePhone": "此手机暂时还不能转写{language}",
+  "voice.noWords": "这条语音消息中没有听到说话声。",
+  "voice.tooLong": "这条语音消息太长，无法在此手机上转写。",
+  "voice.needsMicrophone": "Android 要求授予麦克风权限后，Parley 才能转写语音消息。",
+  "voice.transcribeFailed": "未能转写这条语音消息。请稍后再试。",
   "voice.theirs": "一条语音消息",
   "voice.record": "录制语音消息",
   "voice.recording": "正在录音…",
@@ -241,6 +276,8 @@ export const zhCN: Translation<typeof en> = {
   "videoNote.theirs": "一条视频消息",
   "mention.message": "发消息给 {name}",
   "mention.everyone": "此群组中的所有人",
+  "mention.tag_one": "提及 · {count} 人",
+  "mention.tag_other": "提及 · {count} 人",
   "mention.list": "提及某人",
   "composer.placeholder": "消息",
   "composer.editPlaceholder": "编辑消息",
@@ -444,6 +481,8 @@ export const zhCN: Translation<typeof en> = {
   "forward.manyNote": "已被多次转发。为减缓谣言传播，一次只能转发到一个聊天。",
   "forward.limitChats": "一次最多可转发到 {count} 个聊天",
   "forward.limitGroups": "转发的消息一次只能发到一个群组",
+  "forward.viralOff": "在此群组中，只有管理员可以分享多次转发的消息",
+  "forward.viralOffShort": "此处仅管理员可以分享",
   "forward.noMatch": "没有与“{query}”匹配的聊天",
   "forward.noChats": "还没有可转发的聊天",
   "forward.doneChats_one": "已转发到 {count} 个聊天",
@@ -456,7 +495,7 @@ export const zhCN: Translation<typeof en> = {
   "preview.paymentRequest": "收款请求",
   "pay.preview.request": "{amount} 收款请求",
   "pay.preview.send": "{amount} 付款",
-  "pay.preview.withNote": "{line} · {note}",
+  "pay.preview.withNote": "{line} · {note}", // en
   "pay.attach": "付款",
   "pay.copyId": "复制 UPI ID",
   "pay.note.unverified": "Parley 不会转移资金，也无法看到付款情况。“已付款”和“已收到”只是大家在这里点击的状态，请先在你的 UPI 应用或银行确认，再作为依据。",
@@ -486,7 +525,7 @@ export const zhCN: Translation<typeof en> = {
   "pay.qr.label": "向 {name} 支付 {amount} 的 UPI 二维码",
   "pay.qr.scan": "使用任意 UPI 应用扫码",
   "pay.qr.scanShare": "用另一部手机扫码支付 {amount}",
-  "pay.upiId": "UPI ID",
+  "pay.upiId": "UPI ID", // en
   "pay.strangerSheet.title": "要向不认识的人付款吗？",
   "pay.strangerSheet.body": "{name} 不在你的联系人中。骗子会发送看起来很真实的收款请求：只有在你知道对方是谁、款项用途是什么时才付款。",
   "pay.strangerSheet.tip1": "你的 UPI 应用会显示收款账户的名称。输入 PIN 码前请核对名称。",
@@ -533,7 +572,7 @@ export const zhCN: Translation<typeof en> = {
   "pay.confirm.notSaid": "{name} 尚未表示已支付 {amount}。如果你通过其他方式收到了，可以标记为已收到。",
   "pay.confirm.check": "请先查看你的 UPI 应用或银行：Parley 无法看到付款情况。",
   "pay.utr": "交易 ID",
-  "pay.utrShort": "UTR {utr}",
+  "pay.utrShort": "UTR {utr}", // en
   "pay.detail.paid": "已付款 · {time}",
   "pay.detail.received": "已收到 · {time}",
   "pay.detail.missing": "未收到 · {time}",
@@ -552,7 +591,7 @@ export const zhCN: Translation<typeof en> = {
   "pay.form.total": "总计",
   "pay.form.amount": "金额",
   "pay.form.limit": "每笔最多 {max}",
-  "pay.form.each_one": "{each} from {count} person", // en
+  "pay.form.each_one": "向 {count} 人各收取 {each}",
   "pay.form.each_other": "向 {count} 人各收取 {each}",
   "pay.form.eachWithYou_one": "包括你在内 {count} 人平分，每人 {each}",
   "pay.form.eachWithYou_other": "包括你在内 {count} 人平分，每人 {each}",
@@ -681,20 +720,48 @@ export const zhCN: Translation<typeof en> = {
   "wallpaper.deleteSelected": "删除（{n}）",
   "wallpaper.photosDeleted": "照片已删除",
   "wallpaper.photoN": "照片 {n}",
-  "wallpaper.summary": "{wall} · {bubble}",
+  "wallpaper.summary": "{wall} · {bubble}", // en
   "pdf.pageOf": "第 {n} 页，共 {count} 页",
   "pdf.cantOpen": "无法在此打开此 PDF。",
   "pdf.share": "分享",
   "pdf.zoomIn": "放大",
   "pdf.zoomOut": "缩小",
+  "pdf.copyText": "复制文字",
+  "pdf.textCopied": "文字已复制",
+  "pdf.copyFailed": "无法复制文字",
   "pdf.label": "{name}，PDF",
-  "doc.viewerLabel": "{name}",
+  "pdf.find.open": "在文档中查找",
+  "pdf.find.label": "在文档中查找",
+  "pdf.find.placeholder": "在文档中查找",
+  "pdf.find.close": "关闭查找",
+  "pdf.find.next": "下一个匹配项",
+  "pdf.find.previous": "上一个匹配项",
+  "pdf.find.count": "第 {n} 项，共 {count} 项",
+  "pdf.find.countMore": "第 {n} 项，共 {count}+ 项",
+  "pdf.find.none": "无匹配项",
+  "pdf.find.searching": "正在搜索…",
+  "pdf.pages.show": "页面",
+  "pdf.pages.page": "第 {n} 页",
+  "pdf.pages.hits_one": "第 {n} 页，{count} 处匹配",
+  "pdf.pages.hits_other": "第 {n} 页，{count} 处匹配",
+  "doc.viewerLabel": "{name}", // en
   "doc.noPreview": "Parley 无法显示此类文件。请在其他应用中打开，或保存文件。",
   "doc.openElsewhere": "在其他应用中打开",
   "doc.cantRead": "无法在此显示此文件。",
   "doc.cutShort": "正在显示长文件的开头部分。保存后可查看全部内容。",
   "pinSheet.always": "直到我取消置顶",
   "pinned.noEnd": "直到有人取消置顶",
+  "linkCheck.title": "请先确认此链接",
+  "linkCheck.lookalike": "它使用了{brand}的名称，但实际指向 {host}，并不是{brand}的网站。诈骗链接常常借用银行或应用的名称。",
+  "linkCheck.letters": "它的网址使用了外观与我们的字母相似的其他文字字符。这是冒充你熟悉的网站的常见手法。",
+  "linkCheck.number": "它指向的是一串数字，而不是网站名称。真正的银行和商店不会这样做。",
+  "linkCheck.short": "这是缩短后的链接，打开之前无法看到它会跳转到哪里。",
+  "linkCheck.app": "它会下载一个应用文件。来自消息的应用可能会控制你的手机。",
+  "linkCheck.note": "Parley 在你的手机上检查链接。有关此链接的任何信息都没有被发送出去。",
+  "linkCheck.open": "仍要打开",
+  "linkCheck.cancel": "不打开",
+  "pinNotice": "{name} 置顶了一条消息",
+  "pinNoticeYou": "你置顶了一条消息",
   "poll.ends": "投票截止",
   "poll.end.never": "永不",
   "poll.end.hour": "1 小时后",
@@ -703,106 +770,39 @@ export const zhCN: Translation<typeof en> = {
   "poll.end.week": "7 天后",
   "poll.endsAt": "{choice} · {when} 截止",
   "poll.closed": "投票已截止",
+  "poll.closes": "{when} 截止",
+  "poll.quiz": "测验",
+  "poll.hiddenVoters": "投票是匿名的",
+  "poll.hiddenNote": "此投票不显示谁投了票，发起人也看不到。",
+  "poll.viewResults": "查看结果",
+  "poll.addedBy": "{name} 添加",
+  "poll.addYours": "你的选项",
+  "poll.optionExists": "该选项已在投票中",
+  "poll.why": "原因：",
+  "poll.answerToSee": "回答后即可查看结果",
+  "poll.rightAnswer": "正确答案",
+  "poll.quizMode": "测验",
+  "poll.quizModeNote": "选出正确答案。大家回答后才能看到答案，且无法更改自己的回答。",
+  "poll.pickRight": "将 {option} 设为正确答案",
+  "poll.pickRightFirst": "点按正确答案旁边的圆圈",
+  "poll.explain": "为什么正确（可选）",
+  "poll.hideVoters": "隐藏投票人",
+  "poll.hideVotersNote": "所有人都能看到每个选项的得票数，但看不到是谁投的。",
+  "poll.letAdd": "允许他人添加选项",
   "keyChanged": "{name} 的安全码已更改。点按查看。",
-  "pinNotice": "{name} pinned a message", // en
-  "pinNoticeYou": "You pinned a message", // en
-  "poll.closes": "Closes {when}", // en
-  "poll.quiz": "Quiz", // en
-  "poll.hiddenVoters": "Votes are anonymous", // en
-  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
-  "poll.viewResults": "View results", // en
-  "poll.addedBy": "added by {name}", // en
-  "poll.addYours": "Your option", // en
-  "poll.optionExists": "That option is already in the poll", // en
-  "poll.why": "Why:", // en
-  "poll.answerToSee": "Answer to see the results", // en
-  "poll.rightAnswer": "Right answer", // en
-  "poll.quizMode": "Quiz", // en
-  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
-  "poll.pickRight": "Mark {option} as the right answer", // en
-  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
-  "poll.explain": "Why it’s right (optional)", // en
-  "poll.hideVoters": "Hide who voted", // en
-  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
-  "poll.letAdd": "Let people add options", // en
-  "event.withGuests_one": "{name} +{count}", // en
-  "event.withGuests_other": "{name} +{count}", // en
-  "event.repeat.weekly": "Every week", // en
-  "event.repeat.monthly": "Every month", // en
-  "event.repeat.none": "Doesn’t repeat", // en
-  "event.repeat.label": "Repeats", // en
-  "event.theirTime": "{time} in {place}, {name}’s time", // en
-  "event.yourZoneTime": "{time} in {place}, where you made it", // en
-  "event.guests_one": "Bringing {count} guest", // en
-  "event.guests_other": "Bringing {count} guests", // en
-  "event.guestLess": "One guest fewer", // en
-  "event.guestMore": "One more guest", // en
-  "event.joinCall": "Join call", // en
-  "event.details": "What’s it about? (optional)", // en
-  "event.ends": "Ends", // en
-  "event.endsBefore": "It has to end after it starts.", // en
-  "event.allowGuests": "Guests can bring someone", // en
-  "event.callLink": "Add a call link", // en
-  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
-  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
-  "pdf.copyText": "Copy text", // en
-  "pdf.textCopied": "Text copied", // en
-  "pdf.copyFailed": "Couldn’t copy the text", // en
-  "pdf.find.open": "Find in document", // en
-  "pdf.find.label": "Find in document", // en
-  "pdf.find.placeholder": "Find in document", // en
-  "pdf.find.close": "Close find", // en
-  "pdf.find.next": "Next match", // en
-  "pdf.find.previous": "Previous match", // en
-  "pdf.find.count": "{n} of {count}", // en
-  "pdf.find.countMore": "{n} of {count}+", // en
-  "pdf.find.none": "No matches", // en
-  "pdf.find.searching": "Searching…", // en
-  "pdf.pages.show": "Pages", // en
-  "pdf.pages.page": "Page {n}", // en
-  "pdf.pages.hits_one": "Page {n}, {count} match", // en
-  "pdf.pages.hits_other": "Page {n}, {count} matches", // en
-  "linkCheck.title": "Check this link first", // en
-  "linkCheck.lookalike": "It uses {brand}’s name, but it goes to {host}, which isn’t a {brand} website. Scam links often borrow a bank’s or an app’s name.", // en
-  "linkCheck.letters": "Its address uses letters from another alphabet that look like ours. It’s a common trick to pass for a website you know.", // en
-  "linkCheck.number": "It goes to a bare number instead of a website’s name, which real banks and shops don’t use.", // en
-  "linkCheck.short": "It’s a shortened link, so you can’t see where it goes until it opens.", // en
-  "linkCheck.app": "It downloads an app file. An app from a message can take over your phone.", // en
-  "linkCheck.note": "Parley checks links on your phone. Nothing about this link was sent anywhere.", // en
-  "linkCheck.open": "Open anyway", // en
-  "linkCheck.cancel": "Don’t open", // en
-  "mention.tag_one": "Tag · {count} person", // en
-  "mention.tag_other": "Tag · {count} people", // en
-  "voice.transcribe": "Transcribe", // en
-  "voice.transcriptHere": "Transcript, written down on this device", // en
-  "voice.transcribing": "Writing it down…", // en
-  "voice.transcribingPercent": "Writing it down… {percent}", // en
-  "voice.gettingReady": "Getting {language} ready on this device…", // en
-  "voice.gettingReadyPhone": "Getting {language} ready on this phone…", // en
-  "voice.readyLater": "{language} is downloading to this phone. Try again in a little while.", // en
-  "voice.cantPhone": "This phone can’t write down voice messages yet", // en
-  "voice.cantBrowser": "This browser can’t write down voice messages yet", // en
-  "voice.cantLanguage": "This device can’t write down {language} yet", // en
-  "voice.cantLanguagePhone": "This phone can’t write down {language} yet", // en
-  "voice.noWords": "No words were heard in this voice message.", // en
-  "voice.tooLong": "This voice message is too long to write down on this phone.", // en
-  "voice.needsMicrophone": "Android lets Parley write down voice messages only with the microphone permission.", // en
-  "voice.transcribeFailed": "This voice message couldn’t be written down. Try again in a moment.", // en
-  "forward.viralOff": "In this group, only admins can share messages forwarded many times", // en
-  "forward.viralOffShort": "Only admins can share this here", // en
-  "preview.product": "Item", // en
-  "preview.productNamed": "Item · {name}", // en
+  "preview.product": "商品",
+  "preview.productNamed": "商品 · {name}",
   "business.headerLine": "{category} · {seen}", // en
-  "business.greetingNote": "From {name}’s business profile, shown by your app. It isn’t a message, so nothing in your chat changes.", // en
-  "business.awayTitle": "{name} is away", // en
-  "business.awayHide": "Hide", // en
-  "business.asking": "Asking about", // en
-  "business.product.view": "View", // en
-  "business.quick.list": "Quick replies", // en
-  "business.quick.manage": "Manage", // en
-  "business.attach": "Catalogue", // en
-  "business.sendTitle": "Send an item", // en
-  "business.sendEmpty": "Your catalogue is empty. Add items in Settings, under Business tools.", // en
-  "business.sendOpen": "Open Business tools", // en
-  "business.sendFailed": "Your catalogue didn’t load. Try again.", // en
+  "business.greetingNote": "这是 {name} 的商家资料中的问候语，由你的应用显示。它不是一条消息，因此聊天内容不会改变。",
+  "business.awayTitle": "{name} 暂时不在",
+  "business.awayHide": "隐藏",
+  "business.asking": "咨询的商品",
+  "business.product.view": "查看",
+  "business.quick.list": "快捷回复",
+  "business.quick.manage": "管理",
+  "business.attach": "商品目录",
+  "business.sendTitle": "发送商品",
+  "business.sendEmpty": "你的商品目录是空的。请在“设置”的“商家工具”中添加商品。",
+  "business.sendOpen": "打开商家工具",
+  "business.sendFailed": "未能加载你的商品目录。请重试。",
 };

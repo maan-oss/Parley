@@ -67,6 +67,8 @@ export const mr: Translation<typeof en> = {
   "admin.onlyAdmins": "फक्त ॲडमिन",
   "admin.note": "ॲडमिन हे सर्व नेहमी करू शकतात. बदल सर्वांना ग्रुपमध्ये दिसतात.",
   "admin.tags": "सदस्य टॅग सेट करणे",
+  "admin.viral": "अनेक वेळा फॉरवर्ड केलेले संदेश शेअर करणे",
+  "admin.viralText": "साखळी संदेश आणि अफवा अनेकदा “अनेक वेळा फॉरवर्ड केलेला” म्हणून येतात. “फक्त ॲडमिन” निवडल्यास इतर सदस्य ते या ग्रुपमध्ये फॉरवर्ड करू शकत नाहीत.",
   "admin.tagsText": "सर्वजण: प्रत्येक सदस्य स्वतःचा टॅग सेट करतो, आणि ॲडमिन कोणाचाही सेट करू शकतात. फक्त ॲडमिन: फक्त ॲडमिनच टॅग सेट करतात.",
   "tags.yours": "तुमचा सदस्य टॅग",
   "tags.addHint": "इथे तुमच्या नावाशेजारी एक छोटे लेबल, जसे “खजिनदार”",
@@ -116,10 +118,10 @@ export const mr: Translation<typeof en> = {
   "refused.sent": "आमंत्रण लिंक पाठवली",
   "refused.sentTo_one": "{count} व्यक्तीला आमंत्रण लिंक पाठवली",
   "refused.sentTo_other": "{count} लोकांना आमंत्रण लिंक पाठवली",
-  "refused.ok": "OK",
+  "refused.ok": "OK", // en
   "broadcast.recipients_one": "{count} प्राप्तकर्ता",
   "broadcast.recipients_other": "{count} प्राप्तकर्ते",
-  "broadcast.separator": ", ",
+  "broadcast.separator": ", ", // en
   "broadcast.namesMore": "{names} आणि आणखी {count}",
   "broadcast.chosen": "निवडलेले",
   "broadcast.remove": "{name} काढा",
@@ -154,9 +156,9 @@ export const mr: Translation<typeof en> = {
   "broadcast.readBy": "यांनी वाचले",
   "broadcast.deliveredTo": "यांना पोहोचले",
   "broadcast.notDelivered": "अजून पोहोचले नाही",
-  "broadcast.groupCount": "{title} · {count}",
+  "broadcast.groupCount": "{title} · {count}", // en
   "broadcast.sendingToList": "{recipients} ला पाठवत आहे…",
-  "broadcast.at": "{day} · {time}",
+  "broadcast.at": "{day} · {time}", // en
   "broadcast.backToList": "यादीवर परत जा",
   "broadcast.subtitle": "ब्रॉडकास्ट यादी · {recipients}",
   "broadcast.created": "{when} ला तयार केली",
@@ -184,6 +186,4 @@ export const mr: Translation<typeof en> = {
   "safety.stay": "राहा",
   "safety.quiet": "तुम्ही ठरवेपर्यंत याचे संदेश लपलेले राहतात आणि आवाजही होत नाही.",
   "safety.left": "तुम्ही ग्रुप सोडला",
-  "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
 };

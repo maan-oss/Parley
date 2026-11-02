@@ -159,24 +159,24 @@ export const bg: Translation<typeof en> = {
   "event.remind.formHint": "На всички, които отговорят „Ще дойда“, се напомня тогава. Всеки може да промени своето.",
   "event.withGuests_one": "{name} +{count}", // en
   "event.withGuests_other": "{name} +{count}", // en
-  "event.repeat.weekly": "Every week", // en
-  "event.repeat.monthly": "Every month", // en
-  "event.repeat.none": "Doesn’t repeat", // en
-  "event.repeat.label": "Repeats", // en
-  "event.theirTime": "{time} in {place}, {name}’s time", // en
-  "event.yourZoneTime": "{time} in {place}, where you made it", // en
-  "event.guests_one": "Bringing {count} guest", // en
-  "event.guests_other": "Bringing {count} guests", // en
-  "event.guestLess": "One guest fewer", // en
-  "event.guestMore": "One more guest", // en
-  "event.joinCall": "Join call", // en
-  "event.details": "What’s it about? (optional)", // en
-  "event.ends": "Ends", // en
-  "event.endsBefore": "It has to end after it starts.", // en
-  "event.allowGuests": "Guests can bring someone", // en
-  "event.callLink": "Add a call link", // en
-  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
-  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.repeat.weekly": "Всяка седмица",
+  "event.repeat.monthly": "Всеки месец",
+  "event.repeat.none": "Не се повтаря",
+  "event.repeat.label": "Повторение",
+  "event.theirTime": "{time} в {place}, по времето на {name}",
+  "event.yourZoneTime": "{time} в {place}, където го създадохте",
+  "event.guests_one": "Води {count} гост",
+  "event.guests_other": "Води {count} госта",
+  "event.guestLess": "Махни един гост",
+  "event.guestMore": "Добави още един гост",
+  "event.joinCall": "Включи се в обаждането",
+  "event.details": "За какво е? (по желание)",
+  "event.ends": "Край",
+  "event.endsBefore": "Трябва да свърши след началото си.",
+  "event.allowGuests": "Гостите могат да доведат някого",
+  "event.callLink": "Добави връзка за обаждане",
+  "event.callLinkNote": "Хората могат да се включат във видеообаждане в Parley направо от събитието.",
+  "event.callLinkFailed": "Връзката за обаждане не можа да бъде създадена. Събитието не е изпратено.",
   "event.calendar.action": "Добави в календара",
   "event.calendar.title": "Добави в календара",
   "event.calendar.google": "Google Calendar", // en
@@ -222,6 +222,21 @@ export const bg: Translation<typeof en> = {
   "voice.pause": "Паузирай гласовото съобщение",
   "voice.yours": "Вашето гласово съобщение",
   "voice.transcript": "Транскрипция",
+  "voice.transcribe": "Транскрибирай",
+  "voice.transcriptHere": "Транскрипция, направена на това устройство",
+  "voice.transcribing": "Транскрибиране…",
+  "voice.transcribingPercent": "Транскрибиране… {percent}",
+  "voice.gettingReady": "Подготвяне на езика „{language}“ на това устройство…",
+  "voice.gettingReadyPhone": "Подготвяне на езика „{language}“ на този телефон…",
+  "voice.readyLater": "Езикът „{language}“ се изтегля на този телефон. Опитайте пак след малко.",
+  "voice.cantPhone": "Този телефон още не може да транскрибира гласови съобщения",
+  "voice.cantBrowser": "Този браузър още не може да транскрибира гласови съобщения",
+  "voice.cantLanguage": "Това устройство още не може да транскрибира езика „{language}“",
+  "voice.cantLanguagePhone": "Този телефон още не може да транскрибира езика „{language}“",
+  "voice.noWords": "В това гласово съобщение не бяха чути думи.",
+  "voice.tooLong": "Това гласово съобщение е твърде дълго, за да се транскрибира на този телефон.",
+  "voice.needsMicrophone": "Android позволява на Parley да транскрибира гласови съобщения само с разрешение за микрофона.",
+  "voice.transcribeFailed": "Това гласово съобщение не можа да се транскрибира. Опитайте пак след малко.",
   "voice.theirs": "Гласово съобщение",
   "voice.record": "Запиши гласово съобщение",
   "voice.recording": "Записване…",
@@ -261,6 +276,8 @@ export const bg: Translation<typeof en> = {
   "videoNote.theirs": "Видеосъобщение",
   "mention.message": "Съобщение до {name}",
   "mention.everyone": "Всички в групата",
+  "mention.tag_one": "Етикет · {count} човек",
+  "mention.tag_other": "Етикет · {count} души",
   "mention.list": "Споменете някого",
   "composer.placeholder": "Съобщение",
   "composer.editPlaceholder": "Редактирайте съобщението",
@@ -464,6 +481,8 @@ export const bg: Translation<typeof en> = {
   "forward.manyNote": "Препращано много пъти. За да се ограничи разпространението на слухове, може да се изпраща само в един чат наведнъж.",
   "forward.limitChats": "Можете да препращате до {count} чата наведнъж",
   "forward.limitGroups": "Препратено съобщение може да отиде само в една група наведнъж",
+  "forward.viralOff": "В тази група само администраторите могат да споделят съобщения, препратени много пъти",
+  "forward.viralOffShort": "Тук само администраторите могат да споделят това",
   "forward.noMatch": "Няма чатове, които съвпадат с „{query}“",
   "forward.noChats": "Още няма чатове, към които да препратите",
   "forward.doneChats_one": "Препратено в {count} чат",
@@ -572,7 +591,7 @@ export const bg: Translation<typeof en> = {
   "pay.form.total": "Общо",
   "pay.form.amount": "Сума",
   "pay.form.limit": "До {max} на плащане",
-  "pay.form.each_one": "{each} from {count} person", // en
+  "pay.form.each_one": "{each} от {count} човек",
   "pay.form.each_other": "{each} от всеки от {count} души",
   "pay.form.eachWithYou_one": "по {each} на човек, разделено между вас и {count} човек",
   "pay.form.eachWithYou_other": "по {each} на човек, разделено между вас и {count} души",
@@ -707,7 +726,24 @@ export const bg: Translation<typeof en> = {
   "pdf.share": "Сподели",
   "pdf.zoomIn": "Увеличи",
   "pdf.zoomOut": "Намали",
+  "pdf.copyText": "Копирай текста",
+  "pdf.textCopied": "Текстът е копиран",
+  "pdf.copyFailed": "Текстът не можа да се копира",
   "pdf.label": "{name}, PDF", // en
+  "pdf.find.open": "Търсене в документа",
+  "pdf.find.label": "Търсене в документа",
+  "pdf.find.placeholder": "Търсене в документа",
+  "pdf.find.close": "Затвори търсенето",
+  "pdf.find.next": "Следващо съвпадение",
+  "pdf.find.previous": "Предишно съвпадение",
+  "pdf.find.count": "{n} от {count}",
+  "pdf.find.countMore": "{n} от {count}+",
+  "pdf.find.none": "Няма съвпадения",
+  "pdf.find.searching": "Търсене…",
+  "pdf.pages.show": "Страници",
+  "pdf.pages.page": "Страница {n}",
+  "pdf.pages.hits_one": "Страница {n}, {count} съвпадение",
+  "pdf.pages.hits_other": "Страница {n}, {count} съвпадения",
   "doc.viewerLabel": "{name}", // en
   "doc.noPreview": "Parley не може да покаже този вид файл. Отворете го в друго приложение или го запазете.",
   "doc.openElsewhere": "Отвори в друго приложение",
@@ -715,8 +751,17 @@ export const bg: Translation<typeof en> = {
   "doc.cutShort": "Показва се началото на дълъг файл. Запазете го, за да го видите целия.",
   "pinSheet.always": "Докато не го откача",
   "pinned.noEnd": "Докато някой не го откачи",
-  "pinNotice": "{name} pinned a message", // en
-  "pinNoticeYou": "You pinned a message", // en
+  "linkCheck.title": "Първо проверете тази връзка",
+  "linkCheck.lookalike": "Използва името на {brand}, но води към {host}, който не е сайт на {brand}. Измамните връзки често заемат името на банка или приложение.",
+  "linkCheck.letters": "Адресът ѝ използва букви от друга азбука, които приличат на нашите. Това е често срещан трик, за да мине за сайт, който познавате.",
+  "linkCheck.number": "Води към гол номер вместо към име на сайт, а истинските банки и магазини не правят така.",
+  "linkCheck.short": "Това е съкратена връзка, затова не се вижда накъде води, докато не се отвори.",
+  "linkCheck.app": "Изтегля файл на приложение. Приложение от съобщение може да поеме контрола над телефона ви.",
+  "linkCheck.note": "Parley проверява връзките на телефона ви. Нищо за тази връзка не е изпращано никъде.",
+  "linkCheck.open": "Отвори въпреки това",
+  "linkCheck.cancel": "Не отваряй",
+  "pinNotice": "{name} закачи съобщение",
+  "pinNoticeYou": "Вие закачихте съобщение",
   "poll.ends": "Гласуването приключва",
   "poll.end.never": "Никога",
   "poll.end.hour": "След 1 час",
@@ -725,84 +770,39 @@ export const bg: Translation<typeof en> = {
   "poll.end.week": "След 7 дни",
   "poll.endsAt": "{choice} · Приключва {when}",
   "poll.closed": "Гласуването приключи",
-  "poll.closes": "Closes {when}", // en
-  "poll.quiz": "Quiz", // en
-  "poll.hiddenVoters": "Votes are anonymous", // en
-  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
-  "poll.viewResults": "View results", // en
-  "poll.addedBy": "added by {name}", // en
-  "poll.addYours": "Your option", // en
-  "poll.optionExists": "That option is already in the poll", // en
-  "poll.why": "Why:", // en
-  "poll.answerToSee": "Answer to see the results", // en
-  "poll.rightAnswer": "Right answer", // en
-  "poll.quizMode": "Quiz", // en
-  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
-  "poll.pickRight": "Mark {option} as the right answer", // en
-  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
-  "poll.explain": "Why it’s right (optional)", // en
-  "poll.hideVoters": "Hide who voted", // en
-  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
-  "poll.letAdd": "Let people add options", // en
+  "poll.closes": "Затваря се {when}",
+  "poll.quiz": "Викторина",
+  "poll.hiddenVoters": "Гласуването е анонимно",
+  "poll.hiddenNote": "Тази анкета не показва кой е гласувал, дори на създателя ѝ.",
+  "poll.viewResults": "Виж резултатите",
+  "poll.addedBy": "добавено от {name}",
+  "poll.addYours": "Вашата опция",
+  "poll.optionExists": "Тази опция вече е в анкетата",
+  "poll.why": "Защо:",
+  "poll.answerToSee": "Отговорете, за да видите резултатите",
+  "poll.rightAnswer": "Верен отговор",
+  "poll.quizMode": "Викторина",
+  "poll.quizModeNote": "Изберете верния отговор. Хората го виждат, след като отговорят, и не могат да променят отговора си.",
+  "poll.pickRight": "Отбележи „{option}“ като верен отговор",
+  "poll.pickRightFirst": "Докоснете кръгчето до верния отговор",
+  "poll.explain": "Защо е верен (по желание)",
+  "poll.hideVoters": "Скрий кой е гласувал",
+  "poll.hideVotersNote": "Всички виждат колко души са гласували за всяка опция, но не и кои.",
+  "poll.letAdd": "Позволи на хората да добавят опции",
   "keyChanged": "Номерът за сигурност на {name} се промени. Докоснете, за да го проверите.",
-  "pdf.copyText": "Copy text", // en
-  "pdf.textCopied": "Text copied", // en
-  "pdf.copyFailed": "Couldn’t copy the text", // en
-  "pdf.find.open": "Find in document", // en
-  "pdf.find.label": "Find in document", // en
-  "pdf.find.placeholder": "Find in document", // en
-  "pdf.find.close": "Close find", // en
-  "pdf.find.next": "Next match", // en
-  "pdf.find.previous": "Previous match", // en
-  "pdf.find.count": "{n} of {count}", // en
-  "pdf.find.countMore": "{n} of {count}+", // en
-  "pdf.find.none": "No matches", // en
-  "pdf.find.searching": "Searching…", // en
-  "pdf.pages.show": "Pages", // en
-  "pdf.pages.page": "Page {n}", // en
-  "pdf.pages.hits_one": "Page {n}, {count} match", // en
-  "pdf.pages.hits_other": "Page {n}, {count} matches", // en
-  "linkCheck.title": "Check this link first", // en
-  "linkCheck.lookalike": "It uses {brand}’s name, but it goes to {host}, which isn’t a {brand} website. Scam links often borrow a bank’s or an app’s name.", // en
-  "linkCheck.letters": "Its address uses letters from another alphabet that look like ours. It’s a common trick to pass for a website you know.", // en
-  "linkCheck.number": "It goes to a bare number instead of a website’s name, which real banks and shops don’t use.", // en
-  "linkCheck.short": "It’s a shortened link, so you can’t see where it goes until it opens.", // en
-  "linkCheck.app": "It downloads an app file. An app from a message can take over your phone.", // en
-  "linkCheck.note": "Parley checks links on your phone. Nothing about this link was sent anywhere.", // en
-  "linkCheck.open": "Open anyway", // en
-  "linkCheck.cancel": "Don’t open", // en
-  "mention.tag_one": "Tag · {count} person", // en
-  "mention.tag_other": "Tag · {count} people", // en
-  "voice.transcribe": "Transcribe", // en
-  "voice.transcriptHere": "Transcript, written down on this device", // en
-  "voice.transcribing": "Writing it down…", // en
-  "voice.transcribingPercent": "Writing it down… {percent}", // en
-  "voice.gettingReady": "Getting {language} ready on this device…", // en
-  "voice.gettingReadyPhone": "Getting {language} ready on this phone…", // en
-  "voice.readyLater": "{language} is downloading to this phone. Try again in a little while.", // en
-  "voice.cantPhone": "This phone can’t write down voice messages yet", // en
-  "voice.cantBrowser": "This browser can’t write down voice messages yet", // en
-  "voice.cantLanguage": "This device can’t write down {language} yet", // en
-  "voice.cantLanguagePhone": "This phone can’t write down {language} yet", // en
-  "voice.noWords": "No words were heard in this voice message.", // en
-  "voice.tooLong": "This voice message is too long to write down on this phone.", // en
-  "voice.needsMicrophone": "Android lets Parley write down voice messages only with the microphone permission.", // en
-  "voice.transcribeFailed": "This voice message couldn’t be written down. Try again in a moment.", // en
-  "forward.viralOff": "In this group, only admins can share messages forwarded many times", // en
-  "forward.viralOffShort": "Only admins can share this here", // en
-  "preview.product": "Item", // en
-  "preview.productNamed": "Item · {name}", // en
+  "preview.product": "Артикул",
+  "preview.productNamed": "Артикул · {name}",
   "business.headerLine": "{category} · {seen}", // en
-  "business.greetingNote": "From {name}’s business profile, shown by your app. It isn’t a message, so nothing in your chat changes.", // en
-  "business.awayTitle": "{name} is away", // en
-  "business.awayHide": "Hide", // en
-  "business.asking": "Asking about", // en
-  "business.product.view": "View", // en
-  "business.quick.list": "Quick replies", // en
-  "business.quick.manage": "Manage", // en
-  "business.attach": "Catalogue", // en
-  "business.sendTitle": "Send an item", // en
-  "business.sendEmpty": "Your catalogue is empty. Add items in Settings, under Business tools.", // en
-  "business.sendOpen": "Open Business tools", // en
-  "business.sendFailed": "Your catalogue didn’t load. Try again.", // en
+  "business.greetingNote": "От бизнес профила на {name}, показан от приложението ви. Това не е съобщение, затова нищо в чата ви не се променя.",
+  "business.awayTitle": "{name} не е на линия",
+  "business.awayHide": "Скрий",
+  "business.asking": "Пита за",
+  "business.product.view": "Виж",
+  "business.quick.list": "Бързи отговори",
+  "business.quick.manage": "Управлявай",
+  "business.attach": "Каталог",
+  "business.sendTitle": "Изпрати артикул",
+  "business.sendEmpty": "Каталогът ви е празен. Добавете артикули в Настройки, под „Бизнес инструменти“.",
+  "business.sendOpen": "Отвори „Бизнес инструменти“",
+  "business.sendFailed": "Каталогът ви не се зареди. Опитайте пак.",
 };

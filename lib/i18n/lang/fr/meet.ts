@@ -5,12 +5,12 @@ export const fr: Translation<typeof en> = {
   "badge_one": "{label}, {count} demande en attente",
   "badge_other": "{label}, {count} demandes en attente",
   "interest.music": "Musique",
-  "interest.cricket": "Cricket",
-  "interest.football": "Football",
+  "interest.cricket": "Cricket", // en
+  "interest.football": "Football", // en
   "interest.cooking": "Cuisine",
   "interest.running": "Course à pied",
   "interest.coding": "Programmation",
-  "interest.art": "Art",
+  "interest.art": "Art", // en
   "interest.movies": "Cinéma",
   "interest.books": "Livres",
   "interest.travel": "Voyages",
@@ -20,14 +20,14 @@ export const fr: Translation<typeof en> = {
   "interest.faith": "Foi",
   "interest.parenting": "Parentalité",
   "interest.food": "Gastronomie",
-  "interest.fitness": "Fitness",
+  "interest.fitness": "Fitness", // en
   "interest.gardening": "Jardinage",
   "interest.pets": "Animaux",
   "interest.volunteering": "Bénévolat",
-  "interest.yoga": "Yoga",
+  "interest.yoga": "Yoga", // en
   "interest.hiking": "Randonnée",
   "interest.cycling": "Vélo",
-  "interest.badminton": "Badminton",
+  "interest.badminton": "Badminton", // en
   "interest.dance": "Danse",
   "interest.singing": "Chant",
   "interest.tv": "Séries",
@@ -47,7 +47,7 @@ export const fr: Translation<typeof en> = {
   "interestGroup.world": "Voyages et communauté",
   "within": "À moins de {km} km",
   "kmUnder": "Moins de 1 km",
-  "range.km": "{km} km",
+  "range.km": "{km} km", // en
   "range.2": "Ton quartier",
   "range.10": "Ton coin de la ville",
   "range.25": "Ta ville",
@@ -127,7 +127,7 @@ export const fr: Translation<typeof en> = {
   "reason.nearbyUnder": "À moins de 1 km de toi",
   "reason.language": "Parle {languages}",
   "reason.interest": "Aime {interests}",
-  "reason.mutual_one": "{count} friend in common", // en
+  "reason.mutual_one": "{count} ami en commun",
   "reason.mutual_other": "{count} amis en commun",
   "sayHi.title": "Dire bonjour à {name}",
   "sayHi.text": "Ajoute un petit mot si tu veux. {name} peut accepter ou refuser. En cas de refus, personne d’autre n’est prévenu, et tu peux redemander dans {days} jours.",
@@ -170,15 +170,15 @@ export const fr: Translation<typeof en> = {
   "translate.same": "Ce message est déjà en {language}.",
   "translate.autoTitle": "Traduire les nouveaux messages",
   "translate.autoText": "Les messages des autres dans cette discussion s’affichent en {language} dès leur arrivée. Toi seul vois la traduction.",
-  "translate.labelPhone": "Translated to {language} on this phone", // en
-  "translate.labelDevice": "Translated to {language} on this device", // en
-  "translate.labelServer": "Translated to {language} by Parley’s server", // en
-  "translate.downloading": "Getting {language} ready on this device…", // en
-  "translate.downloadingPercent": "Getting {language} ready on this device… {percent}", // en
-  "translate.downloadingPhone": "Getting {language} ready on this phone…", // en
-  "translate.tapToStart": "Translate to {language} on this device", // en
-  "translate.serverTitle": "Translate with Parley’s server?", // en
-  "translate.serverBody": "The message’s words leave this device for translating, and aren’t kept.", // en
-  "translate.serverBodyPhone": "The message’s words leave your phone for translating, and aren’t kept.", // en
-  "translate.notNow": "Not now", // en
+  "translate.labelPhone": "Traduit en {language} sur ce téléphone",
+  "translate.labelDevice": "Traduit en {language} sur cet appareil",
+  "translate.labelServer": "Traduit en {language} par le serveur de Parley",
+  "translate.downloading": "Préparation de {language} sur cet appareil…",
+  "translate.downloadingPercent": "Préparation de {language} sur cet appareil… {percent}",
+  "translate.downloadingPhone": "Préparation de {language} sur ce téléphone…",
+  "translate.tapToStart": "Traduire en {language} sur cet appareil",
+  "translate.serverTitle": "Traduire avec le serveur de Parley ?",
+  "translate.serverBody": "Les mots du message quittent cet appareil pour être traduits, et ne sont pas conservés.",
+  "translate.serverBodyPhone": "Les mots du message quittent ton téléphone pour être traduits, et ne sont pas conservés.",
+  "translate.notNow": "Pas maintenant",
 };

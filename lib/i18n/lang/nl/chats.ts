@@ -85,13 +85,13 @@ export const nl: Translation<typeof en> = {
   "favorites.rowTitle": "Favoriet",
   "favorites.rowHint": "Staat bij Favorieten",
   "folders.new": "Nieuwe map",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
+  "folders.auto": "Automatisch toevoegen",
+  "folders.leaveOut": "Uitsluiten",
+  "folders.rule.groups": "Alle groepen",
+  "folders.rule.direct": "Alle persoonlijke chats",
+  "folders.rule.unread": "Alle ongelezen chats",
+  "folders.rule.excludeMuted": "Gedempte chats",
+  "folders.rule.excludeRead": "Chats die u heeft gelezen",
   "folders.edit": "Map bewerken",
   "folders.name": "Naam van de map",
   "folders.chats": "Chats in deze map",
@@ -335,10 +335,10 @@ export const nl: Translation<typeof en> = {
   "select.unfavourited_other": "{count} chats uit favorieten gehaald",
   "alert.reacted": "Heeft op uw bericht gereageerd",
   "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.menu": "Chat labelen",
+  "labels.sheetTitle": "Chat labelen",
+  "labels.sheetHint": "Vink de labels aan die deze chat moet hebben.",
+  "labels.none": "U heeft nog geen labels. Maak er een en zet die op deze chat.",
+  "labels.new": "Nieuw label",
+  "labels.saved": "Labels opgeslagen",
 };

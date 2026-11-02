@@ -67,6 +67,8 @@ export const pt: Translation<typeof en> = {
   "admin.onlyAdmins": "Só admins",
   "admin.note": "Os admins sempre podem fazer tudo isso. As mudanças aparecem no grupo para todos.",
   "admin.tags": "Definir etiquetas de membro",
+  "admin.viral": "Compartilhar mensagens encaminhadas com frequência",
+  "admin.viralText": "Correntes e boatos costumam chegar como “Encaminhada com frequência”. Com “Só admins”, os outros membros não podem encaminhá-las para este grupo.",
   "admin.tagsText": "Todos: cada membro define a própria etiqueta, e os admins podem definir a de qualquer pessoa. Só admins: só os admins definem etiquetas.",
   "tags.yours": "Sua etiqueta de membro",
   "tags.addHint": "Um rótulo curto ao lado do seu nome neste grupo, como “Tesoureiro”",
@@ -116,10 +118,10 @@ export const pt: Translation<typeof en> = {
   "refused.sent": "Link de convite enviado",
   "refused.sentTo_one": "Link de convite enviado para {count} pessoa",
   "refused.sentTo_other": "Link de convite enviado para {count} pessoas",
-  "refused.ok": "OK",
+  "refused.ok": "OK", // en
   "broadcast.recipients_one": "{count} destinatário",
   "broadcast.recipients_other": "{count} destinatários",
-  "broadcast.separator": ", ",
+  "broadcast.separator": ", ", // en
   "broadcast.namesMore": "{names} e mais {count}",
   "broadcast.chosen": "Escolhidos",
   "broadcast.remove": "Remover {name}",
@@ -154,9 +156,9 @@ export const pt: Translation<typeof en> = {
   "broadcast.readBy": "Lida por",
   "broadcast.deliveredTo": "Entregue a",
   "broadcast.notDelivered": "Ainda não entregue",
-  "broadcast.groupCount": "{title} · {count}",
+  "broadcast.groupCount": "{title} · {count}", // en
   "broadcast.sendingToList": "Enviando para {recipients}…",
-  "broadcast.at": "{day} · {time}",
+  "broadcast.at": "{day} · {time}", // en
   "broadcast.backToList": "Voltar para a lista",
   "broadcast.subtitle": "Lista de transmissão · {recipients}",
   "broadcast.created": "Criada {when}",
@@ -184,6 +186,4 @@ export const pt: Translation<typeof en> = {
   "safety.stay": "Ficar",
   "safety.quiet": "As mensagens continuam ocultas e o grupo não toca até você decidir.",
   "safety.left": "Você saiu do grupo",
-  "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
 };

@@ -46,10 +46,10 @@ export const az: Translation<typeof en> = {
   "voiceChat.ended": "Səsli söhbət bitdi",
   "voiceChat.joined_one": "{count} nəfər qoşuldu",
   "voiceChat.joined_other": "{count} nəfər qoşuldu",
+  "voiceChat.raiseHand": "Əl qaldır",
+  "voiceChat.lowerHand": "Əli endir",
+  "voiceChat.handUp": "Əl qaldırılıb",
+  "voiceChat.react": "Reaksiya ver",
+  "voiceChat.reactWith": "{emoji} ilə reaksiya ver",
   "voiceChat.noMic": "Səsli söhbətə qoşulmaq üçün Parley-ə mikrofonunuz lazımdır.",
-  "voiceChat.raiseHand": "Raise hand", // en
-  "voiceChat.lowerHand": "Lower hand", // en
-  "voiceChat.handUp": "Hand raised", // en
-  "voiceChat.react": "React", // en
-  "voiceChat.reactWith": "React with {emoji}", // en
 };

@@ -51,52 +51,52 @@ export const fil: Translation<typeof en> = {
   "rule.tagsAdmins": "Pinalitan ni {who} ang setting ng grupong ito para admin lang ang makapagtakda ng tag ng miyembro",
   "rule.tagsAdminsYou": "Ikaw ang nagpalit ng setting ng grupong ito para admin lang ang makapagtakda ng tag ng miyembro",
   "rule.tagsAll": "Pinalitan ni {who} ang setting ng grupong ito para lahat ng miyembro ay makapagtakda ng sarili nilang tag ng miyembro",
-  "rule.viralAdmins": "{who} changed this group's settings to allow only admins to share messages forwarded many times", // en
-  "rule.viralAdminsYou": "You changed this group's settings to allow only admins to share messages forwarded many times", // en
-  "rule.viralAll": "{who} changed this group's settings to allow all members to share messages forwarded many times", // en
-  "rule.viralAllYou": "You changed this group's settings to allow all members to share messages forwarded many times", // en
+  "rule.viralAdmins": "Binago ni {who} ang mga setting ng grupong ito para admin lang ang makakapag-share ng mga mensaheng maraming beses nang na-forward",
+  "rule.viralAdminsYou": "Binago mo ang mga setting ng grupong ito para admin lang ang makakapag-share ng mga mensaheng maraming beses nang na-forward",
+  "rule.viralAll": "Binago ni {who} ang mga setting ng grupong ito para makapag-share ng mga mensaheng maraming beses nang na-forward ang lahat ng miyembro",
+  "rule.viralAllYou": "Binago mo ang mga setting ng grupong ito para makapag-share ng mga mensaheng maraming beses nang na-forward ang lahat ng miyembro",
   "rule.tagsAllYou": "Ikaw ang nagpalit ng setting ng grupong ito para lahat ng miyembro ay makapagtakda ng sarili nilang tag ng miyembro",
   "historyShared": "Ibinahagi ni {who} ang mga kamakailang mensahe sa {names}",
   "historySharedYou": "Ikaw ang nagbahagi ng mga kamakailang mensahe sa {names}",
   "historySharedWithYou": "Ibinahagi ni {who} sa iyo ang mga kamakailang mensahe",
-  "family.started": "You now supervise {teen}’s account. Alerts about it come here. You can’t see their messages.", // en
-  "family.startedTeen": "{parent} now supervises your account. They can’t read your messages or see who you talk to. Settings → Family shows exactly what they can see.", // en
-  "family.changed": "You changed {teen}’s family settings", // en
-  "family.changedTeen": "{parent} changed your family settings. Settings → Family shows them.", // en
-  "family.inGroup_one": "{teen} is now in a group of {count} person", // en
-  "family.inGroup_other": "{teen} is now in a group of {count} people", // en
-  "family.inGroupTeen_one": "{parent} was told you’re now in a group of {count} person", // en
-  "family.inGroupTeen_other": "{parent} was told you’re now in a group of {count} people", // en
-  "family.leftGroup_one": "{teen} left a group of {count} person", // en
-  "family.leftGroup_other": "{teen} left a group of {count} people", // en
-  "family.leftGroupTeen_one": "{parent} was told you left a group of {count} person", // en
-  "family.leftGroupTeen_other": "{parent} was told you left a group of {count} people", // en
-  "family.removedGroup_one": "{teen} was removed from a group of {count} person", // en
-  "family.removedGroup_other": "{teen} was removed from a group of {count} people", // en
-  "family.removedGroupTeen_one": "{parent} was told you were removed from a group of {count} person", // en
-  "family.removedGroupTeen_other": "{parent} was told you were removed from a group of {count} people", // en
-  "family.groupSize": "A group {teen} is in has reached {size} people", // en
-  "family.groupSizeTeen": "{parent} was told a group you’re in has reached {size} people", // en
-  "family.request": "{teen} got a message request", // en
-  "family.requestTeen": "{parent} was told you got a message request", // en
-  "family.askMessage": "Someone new wants to message {teen}. Open Settings → Family to say yes or no.", // en
-  "family.askMessageTeen": "Someone new wants to message you. {parent} was asked to say yes or no first.", // en
-  "family.askGroup_one": "Someone wants to add {teen} to a group of {count} person. Open Settings → Family to say yes or no.", // en
-  "family.askGroup_other": "Someone wants to add {teen} to a group of {count} people. Open Settings → Family to say yes or no.", // en
-  "family.askGroupTeen_one": "Someone wants to add you to a group of {count} person. {parent} was asked to say yes or no first.", // en
-  "family.askGroupTeen_other": "Someone wants to add you to a group of {count} people. {parent} was asked to say yes or no first.", // en
-  "family.allowedMessage": "You said yes to a message request for {teen}. It’s theirs to accept or not.", // en
-  "family.allowedMessageTeen": "{parent} said yes to a message request. It’s in your message requests, for you to accept or not.", // en
-  "family.declinedMessage": "You said no to a message request for {teen}", // en
-  "family.declinedMessageTeen": "{parent} said no to a message request for you", // en
-  "family.allowedGroup": "You said yes to adding {teen} to a group", // en
-  "family.allowedGroupTeen": "{parent} said yes to adding you to a group", // en
-  "family.declinedGroup": "You said no to adding {teen} to a group", // en
-  "family.declinedGroupTeen": "{parent} said no to adding you to a group", // en
-  "family.endAsked": "{teen} asked to end supervision. It ends in 7 days, or now if you agree in Settings → Family.", // en
-  "family.endAskedTeen": "You asked to end supervision, and {parent} was told. It ends in 7 days, or sooner if they agree.", // en
-  "family.endKept": "{teen} chose to keep supervision", // en
-  "family.endKeptTeen": "You chose to keep supervision, and {parent} was told", // en
-  "family.ended": "Supervision of {teen}’s account has ended. Their settings are theirs to change again.", // en
-  "family.endedTeen": "Supervision by {parent} has ended. Your settings are yours to change again.", // en
+  "family.started": "Ikaw na ngayon ang nagsu-supervise sa account ni {teen}. Dito dumarating ang mga alerto tungkol dito. Hindi mo makikita ang mga mensahe nila.",
+  "family.startedTeen": "Sini-supervise na ni {parent} ang account mo. Hindi nila mababasa ang mga mensahe mo o makikita kung sino ang kausap mo. Ipinapakita ng Mga setting → Pamilya kung ano mismo ang makikita nila.",
+  "family.changed": "Binago mo ang mga setting ng pamilya ni {teen}",
+  "family.changedTeen": "Binago ni {parent} ang mga setting ng pamilya mo. Makikita ang mga ito sa Mga setting → Pamilya.",
+  "family.inGroup_one": "Nasa grupong may {count} tao na si {teen}",
+  "family.inGroup_other": "Nasa grupong may {count} tao na si {teen}",
+  "family.inGroupTeen_one": "Sinabihan si {parent} na nasa grupong may {count} tao ka na",
+  "family.inGroupTeen_other": "Sinabihan si {parent} na nasa grupong may {count} tao ka na",
+  "family.leftGroup_one": "Umalis si {teen} sa grupong may {count} tao",
+  "family.leftGroup_other": "Umalis si {teen} sa grupong may {count} tao",
+  "family.leftGroupTeen_one": "Sinabihan si {parent} na umalis ka sa grupong may {count} tao",
+  "family.leftGroupTeen_other": "Sinabihan si {parent} na umalis ka sa grupong may {count} tao",
+  "family.removedGroup_one": "Inalis si {teen} sa grupong may {count} tao",
+  "family.removedGroup_other": "Inalis si {teen} sa grupong may {count} tao",
+  "family.removedGroupTeen_one": "Sinabihan si {parent} na inalis ka sa grupong may {count} tao",
+  "family.removedGroupTeen_other": "Sinabihan si {parent} na inalis ka sa grupong may {count} tao",
+  "family.groupSize": "Umabot na sa {size} tao ang isang grupong kinabibilangan ni {teen}",
+  "family.groupSizeTeen": "Sinabihan si {parent} na umabot na sa {size} tao ang isang grupong kinabibilangan mo",
+  "family.request": "May natanggap na hiling na mensahe si {teen}",
+  "family.requestTeen": "Sinabihan si {parent} na may natanggap kang hiling na mensahe",
+  "family.askMessage": "May bagong taong gustong mag-message kay {teen}. Buksan ang Mga setting → Pamilya para mag-oo o humindi.",
+  "family.askMessageTeen": "May bagong taong gustong mag-message sa iyo. Hiniling muna kay {parent} na mag-oo o humindi.",
+  "family.askGroup_one": "May gustong magdagdag kay {teen} sa grupong may {count} tao. Buksan ang Mga setting → Pamilya para mag-oo o humindi.",
+  "family.askGroup_other": "May gustong magdagdag kay {teen} sa grupong may {count} tao. Buksan ang Mga setting → Pamilya para mag-oo o humindi.",
+  "family.askGroupTeen_one": "May gustong magdagdag sa iyo sa grupong may {count} tao. Hiniling muna kay {parent} na mag-oo o humindi.",
+  "family.askGroupTeen_other": "May gustong magdagdag sa iyo sa grupong may {count} tao. Hiniling muna kay {parent} na mag-oo o humindi.",
+  "family.allowedMessage": "Pumayag ka sa hiling na mensahe para kay {teen}. Sila na ang magpapasya kung tatanggapin ito.",
+  "family.allowedMessageTeen": "Pumayag si {parent} sa isang hiling na mensahe. Nasa Mga hiling na mensahe mo ito, ikaw na ang magpapasya kung tatanggapin.",
+  "family.declinedMessage": "Tumanggi ka sa hiling na mensahe para kay {teen}",
+  "family.declinedMessageTeen": "Tumanggi si {parent} sa isang hiling na mensahe para sa iyo",
+  "family.allowedGroup": "Pumayag ka sa pagdaragdag kay {teen} sa isang grupo",
+  "family.allowedGroupTeen": "Pumayag si {parent} na idagdag ka sa isang grupo",
+  "family.declinedGroup": "Tumanggi ka sa pagdaragdag kay {teen} sa isang grupo",
+  "family.declinedGroupTeen": "Tumanggi si {parent} na idagdag ka sa isang grupo",
+  "family.endAsked": "Humiling si {teen} na tapusin ang supervision. Matatapos ito sa loob ng 7 araw, o ngayon din kung sasang-ayon ka sa Mga setting → Pamilya.",
+  "family.endAskedTeen": "Humiling kang tapusin ang supervision, at sinabihan si {parent}. Matatapos ito sa loob ng 7 araw, o mas maaga kung sasang-ayon sila.",
+  "family.endKept": "Pinili ni {teen} na ituloy ang supervision",
+  "family.endKeptTeen": "Pinili mong ituloy ang supervision, at sinabihan si {parent}",
+  "family.ended": "Tapos na ang supervision sa account ni {teen}. Sila na ulit ang makakapagbago ng mga setting nila.",
+  "family.endedTeen": "Tapos na ang supervision ni {parent}. Ikaw na ulit ang makakapagbago ng mga setting mo.",
 };

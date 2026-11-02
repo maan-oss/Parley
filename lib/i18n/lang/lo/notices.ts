@@ -51,52 +51,52 @@ export const lo: Translation<typeof en> = {
   "rule.tagsAdmins": "{who} ປ່ຽນການຕັ້ງຄ່າກຸ່ມໃຫ້ມີແຕ່ຜູ້ດູແລທີ່ຕັ້ງແທັກສະມາຊິກໄດ້",
   "rule.tagsAdminsYou": "ທ່ານປ່ຽນການຕັ້ງຄ່າກຸ່ມໃຫ້ມີແຕ່ຜູ້ດູແລທີ່ຕັ້ງແທັກສະມາຊິກໄດ້",
   "rule.tagsAll": "{who} ປ່ຽນການຕັ້ງຄ່າກຸ່ມໃຫ້ສະມາຊິກທຸກຄົນຕັ້ງແທັກສະມາຊິກຂອງຕົນເອງໄດ້",
-  "rule.viralAdmins": "{who} changed this group's settings to allow only admins to share messages forwarded many times", // en
-  "rule.viralAdminsYou": "You changed this group's settings to allow only admins to share messages forwarded many times", // en
-  "rule.viralAll": "{who} changed this group's settings to allow all members to share messages forwarded many times", // en
-  "rule.viralAllYou": "You changed this group's settings to allow all members to share messages forwarded many times", // en
+  "rule.viralAdmins": "{who} ປ່ຽນການຕັ້ງຄ່າກຸ່ມນີ້ໃຫ້ສະເພາະຜູ້ດູແລທີ່ແບ່ງປັນຂໍ້ຄວາມທີ່ສົ່ງຕໍ່ຫຼາຍຄັ້ງໄດ້",
+  "rule.viralAdminsYou": "ທ່ານປ່ຽນການຕັ້ງຄ່າກຸ່ມນີ້ໃຫ້ສະເພາະຜູ້ດູແລທີ່ແບ່ງປັນຂໍ້ຄວາມທີ່ສົ່ງຕໍ່ຫຼາຍຄັ້ງໄດ້",
+  "rule.viralAll": "{who} ປ່ຽນການຕັ້ງຄ່າກຸ່ມນີ້ໃຫ້ສະມາຊິກທຸກຄົນແບ່ງປັນຂໍ້ຄວາມທີ່ສົ່ງຕໍ່ຫຼາຍຄັ້ງໄດ້",
+  "rule.viralAllYou": "ທ່ານປ່ຽນການຕັ້ງຄ່າກຸ່ມນີ້ໃຫ້ສະມາຊິກທຸກຄົນແບ່ງປັນຂໍ້ຄວາມທີ່ສົ່ງຕໍ່ຫຼາຍຄັ້ງໄດ້",
   "rule.tagsAllYou": "ທ່ານປ່ຽນການຕັ້ງຄ່າກຸ່ມໃຫ້ສະມາຊິກທຸກຄົນຕັ້ງແທັກສະມາຊິກຂອງຕົນເອງໄດ້",
   "historyShared": "{who} ແບ່ງປັນຂໍ້ຄວາມຫຼ້າສຸດກັບ {names}",
   "historySharedYou": "ທ່ານແບ່ງປັນຂໍ້ຄວາມຫຼ້າສຸດກັບ {names}",
   "historySharedWithYou": "{who} ແບ່ງປັນຂໍ້ຄວາມຫຼ້າສຸດກັບທ່ານ",
-  "family.started": "You now supervise {teen}’s account. Alerts about it come here. You can’t see their messages.", // en
-  "family.startedTeen": "{parent} now supervises your account. They can’t read your messages or see who you talk to. Settings → Family shows exactly what they can see.", // en
-  "family.changed": "You changed {teen}’s family settings", // en
-  "family.changedTeen": "{parent} changed your family settings. Settings → Family shows them.", // en
-  "family.inGroup_one": "{teen} is now in a group of {count} person", // en
-  "family.inGroup_other": "{teen} is now in a group of {count} people", // en
-  "family.inGroupTeen_one": "{parent} was told you’re now in a group of {count} person", // en
-  "family.inGroupTeen_other": "{parent} was told you’re now in a group of {count} people", // en
-  "family.leftGroup_one": "{teen} left a group of {count} person", // en
-  "family.leftGroup_other": "{teen} left a group of {count} people", // en
-  "family.leftGroupTeen_one": "{parent} was told you left a group of {count} person", // en
-  "family.leftGroupTeen_other": "{parent} was told you left a group of {count} people", // en
-  "family.removedGroup_one": "{teen} was removed from a group of {count} person", // en
-  "family.removedGroup_other": "{teen} was removed from a group of {count} people", // en
-  "family.removedGroupTeen_one": "{parent} was told you were removed from a group of {count} person", // en
-  "family.removedGroupTeen_other": "{parent} was told you were removed from a group of {count} people", // en
-  "family.groupSize": "A group {teen} is in has reached {size} people", // en
-  "family.groupSizeTeen": "{parent} was told a group you’re in has reached {size} people", // en
-  "family.request": "{teen} got a message request", // en
-  "family.requestTeen": "{parent} was told you got a message request", // en
-  "family.askMessage": "Someone new wants to message {teen}. Open Settings → Family to say yes or no.", // en
-  "family.askMessageTeen": "Someone new wants to message you. {parent} was asked to say yes or no first.", // en
-  "family.askGroup_one": "Someone wants to add {teen} to a group of {count} person. Open Settings → Family to say yes or no.", // en
-  "family.askGroup_other": "Someone wants to add {teen} to a group of {count} people. Open Settings → Family to say yes or no.", // en
-  "family.askGroupTeen_one": "Someone wants to add you to a group of {count} person. {parent} was asked to say yes or no first.", // en
-  "family.askGroupTeen_other": "Someone wants to add you to a group of {count} people. {parent} was asked to say yes or no first.", // en
-  "family.allowedMessage": "You said yes to a message request for {teen}. It’s theirs to accept or not.", // en
-  "family.allowedMessageTeen": "{parent} said yes to a message request. It’s in your message requests, for you to accept or not.", // en
-  "family.declinedMessage": "You said no to a message request for {teen}", // en
-  "family.declinedMessageTeen": "{parent} said no to a message request for you", // en
-  "family.allowedGroup": "You said yes to adding {teen} to a group", // en
-  "family.allowedGroupTeen": "{parent} said yes to adding you to a group", // en
-  "family.declinedGroup": "You said no to adding {teen} to a group", // en
-  "family.declinedGroupTeen": "{parent} said no to adding you to a group", // en
-  "family.endAsked": "{teen} asked to end supervision. It ends in 7 days, or now if you agree in Settings → Family.", // en
-  "family.endAskedTeen": "You asked to end supervision, and {parent} was told. It ends in 7 days, or sooner if they agree.", // en
-  "family.endKept": "{teen} chose to keep supervision", // en
-  "family.endKeptTeen": "You chose to keep supervision, and {parent} was told", // en
-  "family.ended": "Supervision of {teen}’s account has ended. Their settings are theirs to change again.", // en
-  "family.endedTeen": "Supervision by {parent} has ended. Your settings are yours to change again.", // en
+  "family.started": "ຕອນນີ້ທ່ານກຳກັບດູແລບັນຊີຂອງ {teen} ແລ້ວ. ການແຈ້ງເຕືອນກ່ຽວກັບບັນຊີນັ້ນຈະມາທີ່ນີ້. ທ່ານເບິ່ງຂໍ້ຄວາມຂອງເຂົາເຈົ້າບໍ່ໄດ້.",
+  "family.startedTeen": "ຕອນນີ້ {parent} ກຳກັບດູແລບັນຊີຂອງທ່ານແລ້ວ. ເຂົາເຈົ້າອ່ານຂໍ້ຄວາມຂອງທ່ານ ຫຼື ເບິ່ງວ່າທ່ານລົມກັບໃຜບໍ່ໄດ້. ການຕັ້ງຄ່າ → ຄອບຄົວ ສະແດງສິ່ງທີ່ເຂົາເຈົ້າເຫັນໄດ້ຢ່າງຊັດເຈນ.",
+  "family.changed": "ທ່ານປ່ຽນການຕັ້ງຄ່າຄອບຄົວຂອງ {teen}",
+  "family.changedTeen": "{parent} ປ່ຽນການຕັ້ງຄ່າຄອບຄົວຂອງທ່ານ. ເບິ່ງໄດ້ໃນ ການຕັ້ງຄ່າ → ຄອບຄົວ.",
+  "family.inGroup_one": "{teen} ຢູ່ໃນກຸ່ມທີ່ມີ {count} ຄົນແລ້ວ",
+  "family.inGroup_other": "{teen} ຢູ່ໃນກຸ່ມທີ່ມີ {count} ຄົນແລ້ວ",
+  "family.inGroupTeen_one": "{parent} ໄດ້ຮັບແຈ້ງວ່າຕອນນີ້ທ່ານຢູ່ໃນກຸ່ມທີ່ມີ {count} ຄົນ",
+  "family.inGroupTeen_other": "{parent} ໄດ້ຮັບແຈ້ງວ່າຕອນນີ້ທ່ານຢູ່ໃນກຸ່ມທີ່ມີ {count} ຄົນ",
+  "family.leftGroup_one": "{teen} ອອກຈາກກຸ່ມທີ່ມີ {count} ຄົນ",
+  "family.leftGroup_other": "{teen} ອອກຈາກກຸ່ມທີ່ມີ {count} ຄົນ",
+  "family.leftGroupTeen_one": "{parent} ໄດ້ຮັບແຈ້ງວ່າທ່ານອອກຈາກກຸ່ມທີ່ມີ {count} ຄົນ",
+  "family.leftGroupTeen_other": "{parent} ໄດ້ຮັບແຈ້ງວ່າທ່ານອອກຈາກກຸ່ມທີ່ມີ {count} ຄົນ",
+  "family.removedGroup_one": "{teen} ຖືກລຶບອອກຈາກກຸ່ມທີ່ມີ {count} ຄົນ",
+  "family.removedGroup_other": "{teen} ຖືກລຶບອອກຈາກກຸ່ມທີ່ມີ {count} ຄົນ",
+  "family.removedGroupTeen_one": "{parent} ໄດ້ຮັບແຈ້ງວ່າທ່ານຖືກລຶບອອກຈາກກຸ່ມທີ່ມີ {count} ຄົນ",
+  "family.removedGroupTeen_other": "{parent} ໄດ້ຮັບແຈ້ງວ່າທ່ານຖືກລຶບອອກຈາກກຸ່ມທີ່ມີ {count} ຄົນ",
+  "family.groupSize": "ກຸ່ມທີ່ {teen} ຢູ່ມີສະມາຊິກຮອດ {size} ຄົນແລ້ວ",
+  "family.groupSizeTeen": "{parent} ໄດ້ຮັບແຈ້ງວ່າກຸ່ມທີ່ທ່ານຢູ່ມີສະມາຊິກຮອດ {size} ຄົນແລ້ວ",
+  "family.request": "{teen} ໄດ້ຮັບຄຳຂໍສົ່ງຂໍ້ຄວາມ",
+  "family.requestTeen": "{parent} ໄດ້ຮັບແຈ້ງວ່າທ່ານໄດ້ຮັບຄຳຂໍສົ່ງຂໍ້ຄວາມ",
+  "family.askMessage": "ມີຄົນໃໝ່ຢາກສົ່ງຂໍ້ຄວາມຫາ {teen}. ເປີດ ການຕັ້ງຄ່າ → ຄອບຄົວ ເພື່ອອະນຸຍາດ ຫຼື ປະຕິເສດ.",
+  "family.askMessageTeen": "ມີຄົນໃໝ່ຢາກສົ່ງຂໍ້ຄວາມຫາທ່ານ. {parent} ຖືກຂໍໃຫ້ອະນຸຍາດ ຫຼື ປະຕິເສດກ່ອນ.",
+  "family.askGroup_one": "ມີຄົນຢາກເພີ່ມ {teen} ເຂົ້າກຸ່ມທີ່ມີ {count} ຄົນ. ເປີດ ການຕັ້ງຄ່າ → ຄອບຄົວ ເພື່ອອະນຸຍາດ ຫຼື ປະຕິເສດ.",
+  "family.askGroup_other": "ມີຄົນຢາກເພີ່ມ {teen} ເຂົ້າກຸ່ມທີ່ມີ {count} ຄົນ. ເປີດ ການຕັ້ງຄ່າ → ຄອບຄົວ ເພື່ອອະນຸຍາດ ຫຼື ປະຕິເສດ.",
+  "family.askGroupTeen_one": "ມີຄົນຢາກເພີ່ມທ່ານເຂົ້າກຸ່ມທີ່ມີ {count} ຄົນ. {parent} ຖືກຂໍໃຫ້ອະນຸຍາດ ຫຼື ປະຕິເສດກ່ອນ.",
+  "family.askGroupTeen_other": "ມີຄົນຢາກເພີ່ມທ່ານເຂົ້າກຸ່ມທີ່ມີ {count} ຄົນ. {parent} ຖືກຂໍໃຫ້ອະນຸຍາດ ຫຼື ປະຕິເສດກ່ອນ.",
+  "family.allowedMessage": "ທ່ານອະນຸຍາດຄຳຂໍສົ່ງຂໍ້ຄວາມຂອງ {teen} ແລ້ວ. ຈະຍອມຮັບ ຫຼື ບໍ່ ແມ່ນຂຶ້ນກັບເຂົາເຈົ້າ.",
+  "family.allowedMessageTeen": "{parent} ອະນຸຍາດຄຳຂໍສົ່ງຂໍ້ຄວາມແລ້ວ. ມັນຢູ່ໃນຄຳຂໍສົ່ງຂໍ້ຄວາມຂອງທ່ານ, ຈະຍອມຮັບ ຫຼື ບໍ່ ແມ່ນຂຶ້ນກັບທ່ານ.",
+  "family.declinedMessage": "ທ່ານປະຕິເສດຄຳຂໍສົ່ງຂໍ້ຄວາມຂອງ {teen}",
+  "family.declinedMessageTeen": "{parent} ປະຕິເສດຄຳຂໍສົ່ງຂໍ້ຄວາມຫາທ່ານ",
+  "family.allowedGroup": "ທ່ານອະນຸຍາດໃຫ້ເພີ່ມ {teen} ເຂົ້າກຸ່ມ",
+  "family.allowedGroupTeen": "{parent} ອະນຸຍາດໃຫ້ເພີ່ມທ່ານເຂົ້າກຸ່ມ",
+  "family.declinedGroup": "ທ່ານປະຕິເສດການເພີ່ມ {teen} ເຂົ້າກຸ່ມ",
+  "family.declinedGroupTeen": "{parent} ປະຕິເສດການເພີ່ມທ່ານເຂົ້າກຸ່ມ",
+  "family.endAsked": "{teen} ຂໍຢຸດການກຳກັບດູແລ. ຈະສິ້ນສຸດໃນ 7 ວັນ, ຫຼື ທັນທີຖ້າທ່ານເຫັນດີໃນ ການຕັ້ງຄ່າ → ຄອບຄົວ.",
+  "family.endAskedTeen": "ທ່ານຂໍຢຸດການກຳກັບດູແລ ແລະ {parent} ໄດ້ຮັບແຈ້ງແລ້ວ. ຈະສິ້ນສຸດໃນ 7 ວັນ, ຫຼື ໄວກວ່ານັ້ນຖ້າເຂົາເຈົ້າເຫັນດີ.",
+  "family.endKept": "{teen} ເລືອກທີ່ຈະຢູ່ພາຍໃຕ້ການກຳກັບດູແລຕໍ່ໄປ",
+  "family.endKeptTeen": "ທ່ານເລືອກທີ່ຈະຢູ່ພາຍໃຕ້ການກຳກັບດູແລຕໍ່ໄປ ແລະ {parent} ໄດ້ຮັບແຈ້ງແລ້ວ",
+  "family.ended": "ການກຳກັບດູແລບັນຊີຂອງ {teen} ສິ້ນສຸດແລ້ວ. ເຂົາເຈົ້າປ່ຽນການຕັ້ງຄ່າຂອງຕົນເອງໄດ້ອີກຄັ້ງ.",
+  "family.endedTeen": "ການກຳກັບດູແລໂດຍ {parent} ສິ້ນສຸດແລ້ວ. ທ່ານປ່ຽນການຕັ້ງຄ່າຂອງຕົນເອງໄດ້ອີກຄັ້ງ.",
 };

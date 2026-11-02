@@ -67,6 +67,8 @@ export const ur: Translation<typeof en> = {
   "admin.onlyAdmins": "صرف ایڈمنز",
   "admin.note": "ایڈمنز یہ سب کچھ ہمیشہ کر سکتے ہیں۔ تبدیلیاں سب کے لیے گروپ میں دکھائی دیں گی۔",
   "admin.tags": "ممبر ٹیگز سیٹ کریں",
+  "admin.viral": "کئی بار فارورڈ کیے گئے پیغامات شیئر کرنا",
+  "admin.viralText": "زنجیری پیغامات اور افواہیں اکثر “کئی بار فارورڈ کیا گیا” کے طور پر آتی ہیں۔ “صرف ایڈمنز” منتخب ہونے پر، دیگر ارکان انہیں اس گروپ میں فارورڈ نہیں کر سکتے۔",
   "admin.tagsText": "سب: ہر ممبر اپنا ٹیگ خود سیٹ کرتا ہے، اور ایڈمنز کسی کا بھی ٹیگ سیٹ کر سکتے ہیں۔ صرف ایڈمنز: صرف ایڈمنز ٹیگز سیٹ کرتے ہیں۔",
   "tags.yours": "آپ کا ممبر ٹیگ",
   "tags.addHint": "یہاں آپ کے نام کے ساتھ ایک مختصر لیبل، جیسے “خزانچی”",
@@ -116,7 +118,7 @@ export const ur: Translation<typeof en> = {
   "refused.sent": "دعوتی لنک بھیج دیا گیا",
   "refused.sentTo_one": "{count} شخص کو دعوتی لنک بھیج دیا گیا",
   "refused.sentTo_other": "{count} افراد کو دعوتی لنک بھیج دیا گیا",
-  "refused.ok": "OK",
+  "refused.ok": "OK", // en
   "broadcast.recipients_one": "{count} وصول کنندہ",
   "broadcast.recipients_other": "{count} وصول کنندگان",
   "broadcast.separator": "، ",
@@ -154,9 +156,9 @@ export const ur: Translation<typeof en> = {
   "broadcast.readBy": "پڑھنے والے",
   "broadcast.deliveredTo": "پہنچایا گیا",
   "broadcast.notDelivered": "ابھی تک نہیں پہنچایا گیا",
-  "broadcast.groupCount": "{title} · {count}",
+  "broadcast.groupCount": "{title} · {count}", // en
   "broadcast.sendingToList": "{recipients} کو بھیجا جا رہا ہے…",
-  "broadcast.at": "{day} · {time}",
+  "broadcast.at": "{day} · {time}", // en
   "broadcast.backToList": "فہرست پر واپس جائیں",
   "broadcast.subtitle": "براڈکاسٹ لسٹ · {recipients}",
   "broadcast.created": "بنایا گیا {when}",
@@ -184,6 +186,4 @@ export const ur: Translation<typeof en> = {
   "safety.stay": "رہیں",
   "safety.quiet": "جب تک آپ فیصلہ نہ کریں، اس کے پیغامات چھپے رہتے ہیں اور کوئی آواز نہیں آتی۔",
   "safety.left": "آپ نے گروپ چھوڑ دیا",
-  "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
 };

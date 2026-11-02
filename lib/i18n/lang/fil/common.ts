@@ -52,7 +52,7 @@ export const fil: Translation<typeof en> = {
   "languageName.ca": "Catalan", // en
   "languageName.zh-CN": "Tsino (Pinasimple)",
   "languageName.zh-TW": "Tsino (Tradisyonal)",
-  "languageName.hr": "Croatian", // en
+  "languageName.hr": "Kroato",
   "languageName.cs": "Czech", // en
   "languageName.da": "Danes",
   "languageName.nl": "Olandes",
@@ -65,7 +65,7 @@ export const fil: Translation<typeof en> = {
   "languageName.ha": "Hausa", // en
   "languageName.he": "Hebreo",
   "languageName.hu": "Hungaro",
-  "languageName.id": "Indonesian", // en
+  "languageName.id": "Indones",
   "languageName.ga": "Irish", // en
   "languageName.it": "Italyano",
   "languageName.ja": "Hapon",
@@ -102,7 +102,7 @@ export const fil: Translation<typeof en> = {
   "languageName.uk": "Ukrainian", // en
   "languageName.ur": "Urdu", // en
   "languageName.uz": "Uzbek", // en
-  "languageName.vi": "Vietnamese", // en
+  "languageName.vi": "Biyetnames",
   "languageName.zu": "Zulu", // en
   "languageSearch": "Maghanap ng wika",
   "languageSuggested": "Mungkahi",

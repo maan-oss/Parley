@@ -172,7 +172,7 @@ export const zhCN: Translation<typeof en> = {
   "ongoing.join": "加入",
   "ongoing.joinName": "加入 {name} 的通话",
   "footer.encrypted": "你的个人通话已进行端到端加密",
-  "log.repeat": "({count})",
+  "log.repeat": "({count})", // en
   "lobby.askToJoin": "请求加入",
   "lobby.needsApproval": "你请求加入后，{name} 会让你进入。",
   "waitRoom.waiting": "正在等待 {name} 让你进入",
@@ -329,7 +329,7 @@ export const zhCN: Translation<typeof en> = {
   "link.detailInCall_other": "目前通话中有 {count} 人",
   "link.detailWorks": "有效至 {time}",
   "link.detailWorksTomorrow": "有效至明天 {time}",
-  "link.entryMine": "{kind} · {detail}",
+  "link.entryMine": "{kind} · {detail}", // en
   "link.entryFrom": "{detail} · 来自 {name}",
   "link.labelMine": "通话链接，{detail}",
   "link.labelFrom": "来自 {name} 的通话链接，{detail}",

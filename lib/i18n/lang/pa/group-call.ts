@@ -46,10 +46,10 @@ export const pa: Translation<typeof en> = {
   "voiceChat.ended": "ਵੌਇਸ ਚੈਟ ਖ਼ਤਮ ਹੋ ਗਈ",
   "voiceChat.joined_one": "{count} ਸ਼ਾਮਲ ਹੋਇਆ",
   "voiceChat.joined_other": "{count} ਸ਼ਾਮਲ ਹੋਏ",
+  "voiceChat.raiseHand": "ਹੱਥ ਉੱਪਰ ਕਰੋ",
+  "voiceChat.lowerHand": "ਹੱਥ ਹੇਠਾਂ ਕਰੋ",
+  "voiceChat.handUp": "ਹੱਥ ਉੱਪਰ ਹੈ",
+  "voiceChat.react": "ਰਿਐਕਟ ਕਰੋ",
+  "voiceChat.reactWith": "{emoji} ਨਾਲ ਰਿਐਕਟ ਕਰੋ",
   "voiceChat.noMic": "ਵੌਇਸ ਚੈਟ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਣ ਲਈ Parley ਨੂੰ ਤੁਹਾਡੇ ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਦੀ ਲੋੜ ਹੈ।",
-  "voiceChat.raiseHand": "Raise hand", // en
-  "voiceChat.lowerHand": "Lower hand", // en
-  "voiceChat.handUp": "Hand raised", // en
-  "voiceChat.react": "React", // en
-  "voiceChat.reactWith": "React with {emoji}", // en
 };

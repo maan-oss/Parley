@@ -46,10 +46,10 @@ export const id: Translation<typeof en> = {
   "voiceChat.ended": "Obrolan suara berakhir",
   "voiceChat.joined_one": "{count} orang bergabung",
   "voiceChat.joined_other": "{count} orang bergabung",
+  "voiceChat.raiseHand": "Angkat tangan",
+  "voiceChat.lowerHand": "Turunkan tangan",
+  "voiceChat.handUp": "Tangan diangkat",
+  "voiceChat.react": "Beri reaksi",
+  "voiceChat.reactWith": "Beri reaksi {emoji}",
   "voiceChat.noMic": "Parley memerlukan mikrofon Anda untuk bergabung ke obrolan suara.",
-  "voiceChat.raiseHand": "Raise hand", // en
-  "voiceChat.lowerHand": "Lower hand", // en
-  "voiceChat.handUp": "Hand raised", // en
-  "voiceChat.react": "React", // en
-  "voiceChat.reactWith": "React with {emoji}", // en
 };

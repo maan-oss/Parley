@@ -83,7 +83,7 @@ export const fr: Translation<typeof en> = {
   "notice.mutedYou": "{name} a coupé votre micro",
   "tile.mute": "Couper le micro de {name}",
   "tile.message": "Envoyer un message à {name}",
-  "participants.open": "Participants",
+  "participants.open": "Participants", // en
   "participants.title_one": "{count} dans cet appel",
   "participants.title_other": "{count} dans cet appel",
   "participants.others": "Autres membres du groupe",
@@ -115,7 +115,7 @@ export const fr: Translation<typeof en> = {
   "devices.pickMic": "Choisir le micro et le haut-parleur",
   "devices.pickCamera": "Choisir la caméra",
   "devices.none": "Aucun appareil détecté",
-  "incoming.message": "Message",
+  "incoming.message": "Message", // en
   "incoming.turnOffVideo": "Désactiver votre vidéo",
   "incoming.videoIsOff": "Votre vidéo est désactivée",
   "control.theirVideo": "Vidéo de {name}",
@@ -172,7 +172,7 @@ export const fr: Translation<typeof en> = {
   "ongoing.join": "Rejoindre",
   "ongoing.joinName": "Rejoindre l’appel de {name}",
   "footer.encrypted": "Vos appels personnels sont chiffrés de bout en bout",
-  "log.repeat": "({count})",
+  "log.repeat": "({count})", // en
   "lobby.askToJoin": "Demander à rejoindre",
   "lobby.needsApproval": "{name} vous laissera entrer une fois que vous aurez demandé à rejoindre l’appel.",
   "waitRoom.waiting": "En attente que {name} vous laisse entrer",
@@ -214,23 +214,23 @@ export const fr: Translation<typeof en> = {
   "effects.filter.soft": "Doux",
   "effects.filter.vivid": "Éclatant",
   "effects.filter.matte": "Mat",
-  "effects.filter.mono": "Mono",
+  "effects.filter.mono": "Mono", // en
   "effects.bg.slightBlur": "Flou léger",
   "effects.bg.blur": "Flou",
   "effects.bg.addPhoto": "Votre photo",
-  "effects.bg.ownPhoto": "Photo",
+  "effects.bg.ownPhoto": "Photo", // en
   "effects.bg.removePhoto": "Retirer cette photo",
   "effects.bg.photoFailed": "Impossible d’utiliser cette image. Essayez un fichier JPEG ou PNG.",
   "effects.bg.bookshelf": "Étagère",
   "effects.bg.plants": "Plantes",
   "effects.bg.plainWall": "Mur uni",
-  "effects.bg.studio": "Studio",
+  "effects.bg.studio": "Studio", // en
   "effects.bg.homeOffice": "Bureau à domicile",
   "effects.bg.office": "Bureau",
   "effects.bg.library": "Bibliothèque",
-  "effects.bg.cafe": "Café",
+  "effects.bg.cafe": "Café", // en
   "effects.bg.garden": "Jardin",
-  "effects.bg.loft": "Loft",
+  "effects.bg.loft": "Loft", // en
   "guest.label": "{name} (invité)",
   "guest.nameLabel": "Votre nom",
   "guest.namePlaceholder": "Saisissez votre nom",
@@ -329,7 +329,7 @@ export const fr: Translation<typeof en> = {
   "link.detailInCall_other": "{count} dans l’appel en ce moment",
   "link.detailWorks": "valable jusqu’à {time}",
   "link.detailWorksTomorrow": "valable jusqu’à demain {time}",
-  "link.entryMine": "{kind} · {detail}",
+  "link.entryMine": "{kind} · {detail}", // en
   "link.entryFrom": "{detail} · de {name}",
   "link.labelMine": "Lien d’appel, {detail}",
   "link.labelFrom": "Lien d’appel de {name}, {detail}",
@@ -397,12 +397,12 @@ export const fr: Translation<typeof en> = {
   "schedule.cancelled": "Appel annulé",
   "schedule.with": "Avec",
   "schedule.noContacts": "Aucun contact pour l’instant. Démarrez une discussion ou appelez quelqu’un pour le voir apparaître ici.",
-  "schedule.type": "Type",
+  "schedule.type": "Type", // en
   "schedule.day": "Jour",
   "schedule.time": "Heure",
   "schedule.slotTaken": "{time}, déjà réservé",
   "schedule.dashedHint": "Les horaires en pointillés ont déjà un appel prévu à proximité.",
-  "schedule.note": "Note",
+  "schedule.note": "Note", // en
   "schedule.notePlaceholder": "C’est à quel sujet ? (facultatif)",
   "schedule.summaryWith": "{call} avec {name}",
   "schedule.summaryNobody": "{call}, personne n’est choisi",
@@ -511,7 +511,7 @@ export const fr: Translation<typeof en> = {
   "callback.evening": "Ce soir",
   "callback.tomorrow": "Demain matin",
   "callback.custom": "Choisir une date et une heure",
-  "callback.date": "Date",
+  "callback.date": "Date", // en
   "callback.time": "Heure",
   "callback.setAction": "Programmer le rappel",
   "callback.setFor": "Rappel programmé : {when}",

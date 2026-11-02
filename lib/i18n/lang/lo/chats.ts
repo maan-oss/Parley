@@ -85,13 +85,13 @@ export const lo: Translation<typeof en> = {
   "favorites.rowTitle": "ລາຍການໂປຣດ",
   "favorites.rowHint": "ສະແດງໃນລາຍການໂປຣດ",
   "folders.new": "ໂຟນເດີໃໝ່",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
+  "folders.auto": "ເພີ່ມອັດຕະໂນມັດ",
+  "folders.leaveOut": "ບໍ່ລວມ",
+  "folders.rule.groups": "ທຸກກຸ່ມ",
+  "folders.rule.direct": "ແຊັດສ່ວນຕົວທັງໝົດ",
+  "folders.rule.unread": "ແຊັດທີ່ຍັງບໍ່ໄດ້ອ່ານທັງໝົດ",
+  "folders.rule.excludeMuted": "ແຊັດທີ່ປິດສຽງ",
+  "folders.rule.excludeRead": "ແຊັດທີ່ທ່ານອ່ານແລ້ວ",
   "folders.edit": "ແກ້ໄຂໂຟນເດີ",
   "folders.name": "ຊື່ໂຟນເດີ",
   "folders.chats": "ແຊັດໃນໂຟນເດີນີ້",
@@ -334,11 +334,11 @@ export const lo: Translation<typeof en> = {
   "select.unfavourited_one": "ເອົາ {count} ແຊັດອອກຈາກລາຍການໂປຣດແລ້ວ",
   "select.unfavourited_other": "ເອົາ {count} ແຊັດອອກຈາກລາຍການໂປຣດແລ້ວ",
   "alert.reacted": "ສະແດງປະຕິກິລິຍາຕໍ່ຂໍ້ຄວາມຂອງທ່ານ",
-  "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.on": "ປ້າຍກຳກັບ: {names}",
+  "labels.menu": "ຕິດປ້າຍກຳກັບແຊັດ",
+  "labels.sheetTitle": "ຕິດປ້າຍກຳກັບແຊັດ",
+  "labels.sheetHint": "ໝາຍປ້າຍກຳກັບທີ່ຕ້ອງການໃຫ້ແຊັດນີ້ມີ.",
+  "labels.none": "ທ່ານຍັງບໍ່ມີປ້າຍກຳກັບ. ສ້າງໜຶ່ງອັນ, ແລ້ວຕິດໃສ່ແຊັດນີ້.",
+  "labels.new": "ປ້າຍກຳກັບໃໝ່",
+  "labels.saved": "ບັນທຶກປ້າຍກຳກັບແລ້ວ",
 };

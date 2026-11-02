@@ -46,10 +46,10 @@ export const gu: Translation<typeof en> = {
   "voiceChat.ended": "વૉઇસ ચૅટ સમાપ્ત થઈ",
   "voiceChat.joined_one": "{count} વ્યક્તિ જોડાઈ",
   "voiceChat.joined_other": "{count} લોકો જોડાયા",
+  "voiceChat.raiseHand": "હાથ ઊંચો કરો",
+  "voiceChat.lowerHand": "હાથ નીચે કરો",
+  "voiceChat.handUp": "હાથ ઊંચો છે",
+  "voiceChat.react": "રિએક્ટ કરો",
+  "voiceChat.reactWith": "{emoji} થી રિએક્ટ કરો",
   "voiceChat.noMic": "વૉઇસ ચૅટમાં જોડાવા માટે Parley ને તમારા માઇક્રોફોનની જરૂર છે.",
-  "voiceChat.raiseHand": "Raise hand", // en
-  "voiceChat.lowerHand": "Lower hand", // en
-  "voiceChat.handUp": "Hand raised", // en
-  "voiceChat.react": "React", // en
-  "voiceChat.reactWith": "React with {emoji}", // en
 };

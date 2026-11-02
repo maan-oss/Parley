@@ -127,7 +127,7 @@ export const he: Translation<typeof en> = {
   "reason.nearbyUnder": "במרחק פחות מ-1 ק״מ ממך",
   "reason.language": "מדבר/ת {languages}",
   "reason.interest": "אוהב/ת {interests}",
-  "reason.mutual_one": "{count} friend in common", // en
+  "reason.mutual_one": "{count} חבר משותף",
   "reason.mutual_other": "{count} חברים משותפים",
   "sayHi.title": "שלח ברכה ל-{name}",
   "sayHi.text": "אפשר להוסיף הערה קצרה אם תרצה. ל-{name} יש אפשרות לאשר או לדחות. אם הבקשה תידחה, איש אחר לא יקבל על כך הודעה, ואפשר לשאול שוב אחרי {days} ימים.",
@@ -170,15 +170,15 @@ export const he: Translation<typeof en> = {
   "translate.same": "ההודעה הזו כבר ב{language}.",
   "translate.autoTitle": "תרגם הודעות חדשות",
   "translate.autoText": "הודעות מאחרים בצ'אט הזה מופיעות ב{language} כשהן מגיעות. התרגום מוצג לך בלבד.",
-  "translate.labelPhone": "Translated to {language} on this phone", // en
-  "translate.labelDevice": "Translated to {language} on this device", // en
-  "translate.labelServer": "Translated to {language} by Parley’s server", // en
-  "translate.downloading": "Getting {language} ready on this device…", // en
-  "translate.downloadingPercent": "Getting {language} ready on this device… {percent}", // en
-  "translate.downloadingPhone": "Getting {language} ready on this phone…", // en
-  "translate.tapToStart": "Translate to {language} on this device", // en
-  "translate.serverTitle": "Translate with Parley’s server?", // en
-  "translate.serverBody": "The message’s words leave this device for translating, and aren’t kept.", // en
-  "translate.serverBodyPhone": "The message’s words leave your phone for translating, and aren’t kept.", // en
-  "translate.notNow": "Not now", // en
+  "translate.labelPhone": "תורגם ל{language} בטלפון הזה",
+  "translate.labelDevice": "תורגם ל{language} במכשיר הזה",
+  "translate.labelServer": "תורגם ל{language} על ידי השרת של Parley",
+  "translate.downloading": "מכין את {language} במכשיר הזה…",
+  "translate.downloadingPercent": "מכין את {language} במכשיר הזה… {percent}",
+  "translate.downloadingPhone": "מכין את {language} בטלפון הזה…",
+  "translate.tapToStart": "תרגם ל{language} במכשיר הזה",
+  "translate.serverTitle": "לתרגם עם השרת של Parley?",
+  "translate.serverBody": "המילים של ההודעה יוצאות מהמכשיר הזה לצורך התרגום, ולא נשמרות.",
+  "translate.serverBodyPhone": "המילים של ההודעה יוצאות מהטלפון שלך לצורך התרגום, ולא נשמרות.",
+  "translate.notNow": "לא עכשיו",
 };

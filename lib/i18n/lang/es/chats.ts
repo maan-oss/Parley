@@ -23,7 +23,7 @@ export const es: Translation<typeof en> = {
   "new.checkContacts_other": "Comprobar {count} contactos",
   "new.noNumbers": "Ninguno de tus contactos tiene número.",
   "new.contactsDenied": "Parley necesita acceso a tus contactos. Permítelo en los ajustes de tu teléfono.",
-  "title": "Chats",
+  "title": "Chats", // en
   "backToChats": "Volver a Chats",
   "archived": "Archivados",
   "locked": "Chats bloqueados",
@@ -85,6 +85,13 @@ export const es: Translation<typeof en> = {
   "favorites.rowTitle": "Favorito",
   "favorites.rowHint": "Aparece en Favoritos",
   "folders.new": "Nueva carpeta",
+  "folders.auto": "Añadir automáticamente",
+  "folders.leaveOut": "Excluir",
+  "folders.rule.groups": "Todos los grupos",
+  "folders.rule.direct": "Todos los chats individuales",
+  "folders.rule.unread": "Todos los chats no leídos",
+  "folders.rule.excludeMuted": "Chats silenciados",
+  "folders.rule.excludeRead": "Chats que ya leíste",
   "folders.edit": "Editar carpeta",
   "folders.name": "Nombre de la carpeta",
   "folders.chats": "Chats de esta carpeta",
@@ -133,11 +140,11 @@ export const es: Translation<typeof en> = {
   "desktop.title": "Parley para escritorio",
   "desktop.hint": "Elige un chat para empezar. Usa {keys} para buscar en todos los chats y mensajes.",
   "desktop.signedIn": "Sesión iniciada como {name}",
-  "keys.ctrl": "Ctrl",
-  "keys.alt": "Alt",
+  "keys.ctrl": "Ctrl", // en
+  "keys.alt": "Alt", // en
   "keys.shift": "Mayús",
   "keys.enter": "Intro",
-  "keys.esc": "Esc",
+  "keys.esc": "Esc", // en
   "keys.space": "Espacio",
   "new.search": "Nombre, usuario o teléfono",
   "new.broadcastHint": "Un mensaje para muchas personas",
@@ -162,14 +169,14 @@ export const es: Translation<typeof en> = {
   "starredEmpty.text": "Mantén pulsado un mensaje y elige «Destacar». Aparecerá aquí.",
   "starredUnstar": "Quitar de destacados",
   "nav.label": "Navegación principal",
-  "nav.chats": "Chats",
+  "nav.chats": "Chats", // en
   "nav.people": "Personas",
   "nav.updates": "Novedades",
   "nav.groups": "Grupos",
   "nav.calls": "Llamadas",
   "nav.settings": "Ajustes",
   "nav.updatesNew": "{label}, hay novedades",
-  "nav.badgeMax": "{count}+",
+  "nav.badgeMax": "{count}+", // en
   "nav.profile": "Tu perfil",
   "nav.search": "Buscar (Ctrl K)",
   "nav.themeLight": "Tema: claro",
@@ -188,7 +195,7 @@ export const es: Translation<typeof en> = {
   "palette.fromYou": "Tú: {text}",
   "palette.contact": "Contacto",
   "palette.group": "Grupo",
-  "palette.messageIn": "{chat} · {sender}",
+  "palette.messageIn": "{chat} · {sender}", // en
   "palette.noMatch": "Nada coincide con «{query}».",
   "palette.move": "moverse",
   "palette.open": "abrir",
@@ -196,7 +203,7 @@ export const es: Translation<typeof en> = {
   "alert.locked": "Mensaje nuevo en un chat bloqueado",
   "alert.newMessage": "Mensaje nuevo",
   "alert.mentioned": "{name} te mencionó en {chat}",
-  "alert.fromSender": "{name}: {text}",
+  "alert.fromSender": "{name}: {text}", // en
   "refreshed": "Todo al día",
   "search.archived": "Buscar en chats archivados",
   "search.messages": "Mensajes",
@@ -276,12 +283,12 @@ export const es: Translation<typeof en> = {
   "reminder.setAt": "Recordármelo {when}",
   "reminder.setFor": "Recordatorio para {when}",
   "reminder.tomorrowAt": "Mañana, {time}",
-  "reminder.dayAt": "{day}, {time}",
+  "reminder.dayAt": "{day}, {time}", // en
   "reminder.remove": "Eliminar recordatorio",
   "reminder.removed": "Recordatorio eliminado",
   "reminder.badTime": "Elige una hora entre dentro de un minuto y dentro de un año.",
   "reminder.note": "Solo tú ves este recordatorio. Su contenido está cifrado en tus dispositivos: el servidor de Parley solo guarda cuándo avisarte.",
-  "reminder.body": "{name}: {text}",
+  "reminder.body": "{name}: {text}", // en
   "reminder.bodyIn": "{name} en {chat}: {text}",
   "reminder.from": "Un mensaje de {name}",
   "reminder.fromIn": "Un mensaje de {name} en {chat}",
@@ -327,18 +334,11 @@ export const es: Translation<typeof en> = {
   "select.unfavourited_one": "{count} chat quitado de favoritos",
   "select.unfavourited_other": "{count} chats quitados de favoritos",
   "alert.reacted": "Reaccionó a tu mensaje",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
-  "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.on": "Etiquetas: {names}",
+  "labels.menu": "Etiquetar chat",
+  "labels.sheetTitle": "Etiquetar chat",
+  "labels.sheetHint": "Marca las etiquetas que debe tener este chat.",
+  "labels.none": "Aún no tienes etiquetas. Crea una y luego ponla en este chat.",
+  "labels.new": "Nueva etiqueta",
+  "labels.saved": "Etiquetas guardadas",
 };

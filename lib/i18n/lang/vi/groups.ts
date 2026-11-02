@@ -67,6 +67,8 @@ export const vi: Translation<typeof en> = {
   "admin.onlyAdmins": "Chỉ quản trị viên",
   "admin.note": "Quản trị viên luôn có thể làm tất cả những việc này. Thay đổi sẽ hiện trong nhóm với mọi người.",
   "admin.tags": "Đặt thẻ thành viên",
+  "admin.viral": "Chia sẻ tin nhắn đã được chuyển tiếp nhiều lần",
+  "admin.viralText": "Tin nhắn dây chuyền và tin đồn thường đến dưới dạng “Đã được chuyển tiếp nhiều lần”. Khi chọn Chỉ quản trị viên, các thành viên khác không thể chuyển tiếp chúng vào nhóm này.",
   "admin.tagsText": "Mọi người: mỗi thành viên tự đặt thẻ của mình, quản trị viên có thể đặt thẻ cho bất kỳ ai. Chỉ quản trị viên: chỉ quản trị viên mới đặt thẻ.",
   "tags.yours": "Thẻ thành viên của bạn",
   "tags.addHint": "Một nhãn ngắn bên cạnh tên bạn trong nhóm này, ví dụ “Thủ quỹ”",
@@ -116,10 +118,10 @@ export const vi: Translation<typeof en> = {
   "refused.sent": "Đã gửi liên kết mời",
   "refused.sentTo_one": "Đã gửi liên kết mời cho {count} người",
   "refused.sentTo_other": "Đã gửi liên kết mời cho {count} người",
-  "refused.ok": "OK",
+  "refused.ok": "OK", // en
   "broadcast.recipients_one": "{count} người nhận",
   "broadcast.recipients_other": "{count} người nhận",
-  "broadcast.separator": ", ",
+  "broadcast.separator": ", ", // en
   "broadcast.namesMore": "{names} và {count} người khác",
   "broadcast.chosen": "Đã chọn",
   "broadcast.remove": "Xóa {name}",
@@ -154,9 +156,9 @@ export const vi: Translation<typeof en> = {
   "broadcast.readBy": "Đã đọc bởi",
   "broadcast.deliveredTo": "Đã gửi đến",
   "broadcast.notDelivered": "Chưa gửi đến",
-  "broadcast.groupCount": "{title} · {count}",
+  "broadcast.groupCount": "{title} · {count}", // en
   "broadcast.sendingToList": "Đang gửi đến {recipients}…",
-  "broadcast.at": "{day} · {time}",
+  "broadcast.at": "{day} · {time}", // en
   "broadcast.backToList": "Quay lại danh sách",
   "broadcast.subtitle": "Danh sách phát · {recipients}",
   "broadcast.created": "Đã tạo {when}",
@@ -184,6 +186,4 @@ export const vi: Translation<typeof en> = {
   "safety.stay": "Ở lại",
   "safety.quiet": "Tin nhắn của nhóm vẫn bị ẩn và không phát âm thanh cho đến khi bạn quyết định.",
   "safety.left": "Bạn đã rời nhóm",
-  "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
 };

@@ -19,6 +19,7 @@ export const ms: Translation<typeof en> = {
   "playVideo": "Main video",
   "videoLength": "Klip video · {length}",
   "tapToLoad": "Ketik untuk memuatkan",
+  "notContact": "Bukan salah seorang kenalan anda",
   "loadPhoto": "Muatkan foto",
   "loadPhotos_one": "Muatkan {count} foto",
   "loadPhotos_other": "Muatkan {count} foto",
@@ -132,7 +133,7 @@ export const ms: Translation<typeof en> = {
   "sticker.name.eyeRoll": "Putar mata",
   "sticker.name.awkward": "Janggal",
   "sticker.name.peeking": "Mengintai",
-  "sticker.name.cool": "Cool", // en
+  "sticker.name.cool": "Keren",
   "sticker.name.fire": "Api",
   "sticker.name.hundred": "Seratus",
   "sticker.name.eyes": "Mata",
@@ -168,7 +169,7 @@ export const ms: Translation<typeof en> = {
   "sticker.name.confetti": "Konfeti",
   "sticker.name.pinata": "Piñata", // en
   "sticker.name.discoBall": "Bola disko",
-  "sticker.name.champagne": "Champagne", // en
+  "sticker.name.champagne": "Syampain",
   "sticker.name.cheers": "Bersulang",
   "sticker.name.trophy": "Trofi",
   "sticker.name.goldMedal": "Pingat emas",
@@ -328,8 +329,7 @@ export const ms: Translation<typeof en> = {
   "scan.filter.color": "Warna",
   "scan.filter.gray": "Skala kelabu",
   "scan.send": "Hantar",
+  "scan.reading": "Membaca teks…",
+  "scan.skipReading": "Langkau pembacaan teks",
   "viewer.playMotion": "Mainkan gerakan",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

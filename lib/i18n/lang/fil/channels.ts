@@ -77,105 +77,105 @@ export const fil: Translation<typeof en> = {
   "post.views_one": "Nakita ng {count} tagasunod",
   "post.views_other": "Nakita ng {count} tagasunod",
   "pollPreview": "Poll: {question}", // en
-  "feed.adminTag": "You’re an admin", // en
-  "post.comment": "Comment", // en
-  "post.comments_one": "{count} comment", // en
-  "post.comments_other": "{count} comments", // en
-  "composer.add": "Add a picture or a poll", // en
-  "composer.addPoll": "Add a poll", // en
-  "composer.editPoll": "Edit poll", // en
-  "composer.removePoll": "Remove poll", // en
-  "composer.pollOptions_one": "{count} option", // en
-  "composer.pollOptions_other": "{count} options", // en
-  "composer.schedule": "Schedule post", // en
-  "poll.voters_one": "{count} person voted", // en
-  "poll.voters_other": "{count} people voted", // en
-  "poll.voteToSee": "Vote to see the results", // en
-  "poll.totalsOnly": "Results show totals. Nobody sees who voted.", // en
-  "poll.sameOption": "Two options are the same. Change one of them.", // en
-  "poll.endsNote": "Counted from when the post goes out.", // en
-  "poll.privacy": "Votes are anonymous: the owner and admins see how many picked each option, never who. Like the rest of a channel, votes aren’t end-to-end encrypted.", // en
-  "poll.attach": "Add to post", // en
-  "poll.update": "Update poll", // en
-  "comments.title": "Comments", // en
-  "comments.placeholder": "Write a comment", // en
-  "comments.send": "Send comment", // en
-  "comments.you": "You", // en
-  "comments.ownerTag": "Owner", // en
+  "feed.adminTag": "Admin ka",
+  "post.comment": "Komento",
+  "post.comments_one": "{count} komento",
+  "post.comments_other": "{count} komento",
+  "composer.add": "Magdagdag ng larawan o poll",
+  "composer.addPoll": "Magdagdag ng poll",
+  "composer.editPoll": "I-edit ang poll",
+  "composer.removePoll": "Alisin ang poll",
+  "composer.pollOptions_one": "{count} opsyon",
+  "composer.pollOptions_other": "{count} opsyon",
+  "composer.schedule": "I-schedule ang post",
+  "poll.voters_one": "{count} ang bumoto",
+  "poll.voters_other": "{count} ang bumoto",
+  "poll.voteToSee": "Bumoto para makita ang mga resulta",
+  "poll.totalsOnly": "Mga kabuuan lang ang ipinapakita ng mga resulta. Walang makakakita kung sino ang bumoto.",
+  "poll.sameOption": "Magkapareho ang dalawang opsyon. Baguhin ang isa sa mga ito.",
+  "poll.endsNote": "Binibilang mula sa paglabas ng post.",
+  "poll.privacy": "Anonymous ang mga boto: nakikita ng may-ari at mga admin kung ilan ang pumili sa bawat opsyon, pero hindi kailanman kung sino. Tulad ng iba pang bahagi ng channel, hindi end-to-end encrypted ang mga boto.",
+  "poll.attach": "Idagdag sa post",
+  "poll.update": "I-update ang poll",
+  "comments.title": "Mga komento",
+  "comments.placeholder": "Magsulat ng komento",
+  "comments.send": "Ipadala ang komento",
+  "comments.you": "Ikaw",
+  "comments.ownerTag": "May-ari",
   "comments.adminTag": "Admin", // en
-  "comments.options": "Comment options", // en
-  "comments.report": "Report comment", // en
-  "comments.emptyTitle": "No comments yet", // en
-  "comments.emptyText": "Be the first to say something about this post.", // en
-  "comments.deleteTitle": "Delete this comment?", // en
-  "comments.deleteOwnText": "It’s removed for everyone who follows this channel.", // en
-  "comments.deleteText": "{name}’s comment is removed for everyone who follows this channel.", // en
-  "comments.deleted": "Comment deleted", // en
-  "comments.reportTitle": "Report this comment?", // en
-  "comments.reportText": "Your report goes to the Parley team to review, with the comment’s words. Its author isn’t told who sent it.", // en
-  "scheduled.title": "Scheduled", // en
-  "scheduled.sheetTitle": "Schedule post", // en
-  "scheduled.editTitle": "Edit scheduled post", // en
-  "scheduled.today": "Today", // en
-  "scheduled.tomorrow": "Tomorrow", // en
-  "scheduled.goesAt": "Posts {when}", // en
-  "scheduled.options": "Scheduled post options", // en
-  "scheduled.edit": "Edit", // en
-  "scheduled.postNow": "Post now", // en
-  "scheduled.cancel": "Cancel post", // en
-  "scheduled.all": "Show all {n}", // en
-  "scheduled.fewer": "Show fewer", // en
-  "scheduled.cancelTitle": "Cancel this scheduled post?", // en
-  "scheduled.cancelText": "It won’t be posted, and a picture attached to it is deleted.", // en
-  "scheduled.cancelConfirm": "Cancel post", // en
-  "scheduled.words": "Words of the post", // en
-  "scheduled.keeps": "Its picture or poll stays as it was scheduled.", // en
-  "scheduled.note": "Parley posts it at the time you choose, even if you’ve closed the app. Followers see it then, not before.", // en
-  "scheduled.saveAt": "Save for {when}", // en
-  "scheduled.booked": "Scheduled for {when}", // en
-  "scheduled.saved": "Scheduled post updated", // en
-  "scheduled.posted": "Posted", // en
-  "scheduled.cancelled": "Scheduled post cancelled", // en
-  "info.title": "Channel info", // en
+  "comments.options": "Mga opsyon ng komento",
+  "comments.report": "I-report ang komento",
+  "comments.emptyTitle": "Wala pang komento",
+  "comments.emptyText": "Maging una sa pagsabi ng kahit ano tungkol sa post na ito.",
+  "comments.deleteTitle": "Burahin ang komentong ito?",
+  "comments.deleteOwnText": "Aalisin ito para sa lahat ng sumusunod sa channel na ito.",
+  "comments.deleteText": "Aalisin ang komento ni {name} para sa lahat ng sumusunod sa channel na ito.",
+  "comments.deleted": "Nabura ang komento",
+  "comments.reportTitle": "I-report ang komentong ito?",
+  "comments.reportText": "Mapupunta ang report mo sa team ng Parley para suriin, kasama ang mga salita ng komento. Hindi sasabihin sa may-akda kung sino ang nag-report.",
+  "scheduled.title": "Naka-schedule",
+  "scheduled.sheetTitle": "I-schedule ang post",
+  "scheduled.editTitle": "I-edit ang naka-schedule na post",
+  "scheduled.today": "Ngayon",
+  "scheduled.tomorrow": "Bukas",
+  "scheduled.goesAt": "Ipo-post {when}",
+  "scheduled.options": "Mga opsyon ng naka-schedule na post",
+  "scheduled.edit": "I-edit",
+  "scheduled.postNow": "I-post ngayon",
+  "scheduled.cancel": "Kanselahin ang post",
+  "scheduled.all": "Ipakita lahat ng {n}",
+  "scheduled.fewer": "Magpakita ng mas kaunti",
+  "scheduled.cancelTitle": "Kanselahin ang naka-schedule na post na ito?",
+  "scheduled.cancelText": "Hindi ito ipo-post, at buburahin ang larawang nakalakip dito.",
+  "scheduled.cancelConfirm": "Kanselahin ang post",
+  "scheduled.words": "Teksto ng post",
+  "scheduled.keeps": "Mananatili ang larawan o poll nito gaya noong na-schedule.",
+  "scheduled.note": "Ipo-post ito ng Parley sa oras na pinili mo, kahit isinara mo na ang app. Makikita ito ng mga tagasunod sa oras na iyon, hindi bago nito.",
+  "scheduled.saveAt": "I-save para sa {when}",
+  "scheduled.booked": "Naka-schedule para sa {when}",
+  "scheduled.saved": "Na-update ang naka-schedule na post",
+  "scheduled.posted": "Na-post",
+  "scheduled.cancelled": "Nakansela ang naka-schedule na post",
+  "info.title": "Impormasyon ng channel",
   "info.summary": "Channel · {followers}", // en
-  "info.insightsText": "Followers, views and most seen posts", // en
-  "info.comments": "Comments", // en
-  "info.allowComments": "Allow comments", // en
-  "info.commentsNote": "Followers can comment on every post. You and your admins can delete any comment. Turned off, comments are hidden, not deleted.", // en
-  "info.commentsOn": "Comments are on", // en
-  "info.commentsOffDone": "Comments are off", // en
-  "info.admins": "Admins", // en
-  "info.adminsNote": "Admins can post, schedule posts, delete comments and see insights. A channel can have up to {max}.", // en
-  "info.addAdmin": "Add admin", // en
-  "info.removeAdmin": "Remove {name} as admin", // en
-  "info.removeTitle": "Remove {name} as admin?", // en
-  "info.removeText": "They keep following the channel, but can no longer post, delete comments or see insights. Posts they scheduled won’t go out.", // en
-  "info.remove": "Remove", // en
-  "info.adminAdded": "{name} is now an admin", // en
-  "info.adminRemoved": "{name} is no longer an admin", // en
-  "info.searchFollowers": "Search followers", // en
-  "info.noFollowers": "Nobody else follows this channel yet.", // en
-  "info.noFollowerMatch": "No followers match that.", // en
-  "info.privacy": "A channel’s posts, comments and votes are kept on Parley’s servers so its followers can read them. Unlike your chats, they aren’t end-to-end encrypted.", // en
-  "insights.title": "Insights", // en
-  "insights.span": "Time span", // en
-  "insights.week": "7 days", // en
-  "insights.month": "30 days", // en
-  "insights.lastWeek": "Last 7 days", // en
-  "insights.lastMonth": "Last 30 days", // en
-  "insights.followers": "Followers", // en
-  "insights.changeWeek": "{change} in the last 7 days", // en
-  "insights.changeMonth": "{change} in the last 30 days", // en
-  "insights.views": "Views", // en
-  "insights.reactions": "Reactions", // en
-  "insights.comments": "Comments", // en
-  "insights.daily": "Views per day", // en
-  "insights.today": "Today", // en
+  "info.insightsText": "Mga tagasunod, view, at mga pinakanakitang post",
+  "info.comments": "Mga komento",
+  "info.allowComments": "Payagan ang mga komento",
+  "info.commentsNote": "Puwedeng magkomento ang mga tagasunod sa bawat post. Ikaw at ang mga admin mo ay puwedeng magbura ng anumang komento. Kapag naka-off, nakatago ang mga komento, hindi nabubura.",
+  "info.commentsOn": "Naka-on ang mga komento",
+  "info.commentsOffDone": "Naka-off ang mga komento",
+  "info.admins": "Mga admin",
+  "info.adminsNote": "Puwedeng mag-post, mag-schedule ng mga post, magbura ng mga komento, at tumingin ng mga insight ang mga admin. Hanggang {max} ang puwede sa isang channel.",
+  "info.addAdmin": "Magdagdag ng admin",
+  "info.removeAdmin": "Alisin si {name} bilang admin",
+  "info.removeTitle": "Alisin si {name} bilang admin?",
+  "info.removeText": "Patuloy pa rin silang susunod sa channel, pero hindi na sila makakapag-post, makakapagbura ng mga komento, o makakakita ng mga insight. Hindi ilalabas ang mga post na na-schedule nila.",
+  "info.remove": "Alisin",
+  "info.adminAdded": "Admin na si {name}",
+  "info.adminRemoved": "Hindi na admin si {name}",
+  "info.searchFollowers": "Maghanap ng tagasunod",
+  "info.noFollowers": "Wala pang ibang sumusunod sa channel na ito.",
+  "info.noFollowerMatch": "Walang tagasunod na tumutugma.",
+  "info.privacy": "Naka-store sa mga server ng Parley ang mga post, komento at boto ng isang channel para mabasa ng mga tagasunod nito. Hindi tulad ng mga chat mo, hindi sila end-to-end encrypted.",
+  "insights.title": "Mga insight",
+  "insights.span": "Saklaw ng panahon",
+  "insights.week": "7 araw",
+  "insights.month": "30 araw",
+  "insights.lastWeek": "Nakaraang 7 araw",
+  "insights.lastMonth": "Nakaraang 30 araw",
+  "insights.followers": "Mga tagasunod",
+  "insights.changeWeek": "{change} sa nakaraang 7 araw",
+  "insights.changeMonth": "{change} sa nakaraang 30 araw",
+  "insights.views": "Mga view",
+  "insights.reactions": "Mga reaksyon",
+  "insights.comments": "Mga komento",
+  "insights.daily": "Mga view bawat araw",
+  "insights.today": "Ngayon",
   "insights.dayViews_one": "{day}: {count} view", // en
-  "insights.dayViews_other": "{day}: {count} views", // en
+  "insights.dayViews_other": "{day}: {count} view",
   "insights.spanViews_one": "{count} view", // en
-  "insights.spanViews_other": "{count} views", // en
-  "insights.top": "Most seen posts, last 30 days", // en
-  "insights.noPosts": "Nothing has been posted in the last 30 days.", // en
-  "insights.note": "Views count each follower once per post; your own visits and your admins’ aren’t counted. The numbers start from when Parley began keeping them.", // en
+  "insights.spanViews_other": "{count} view",
+  "insights.top": "Mga pinakanakitang post, nakaraang 30 araw",
+  "insights.noPosts": "Wala pang na-post sa nakaraang 30 araw.",
+  "insights.note": "Isang beses bawat post na binibilang ang bawat tagasunod sa mga view; hindi binibilang ang sarili mong pagtingin at ng mga admin mo. Nagsisimula ang mga numero mula nang simulang itala ito ng Parley.",
 };

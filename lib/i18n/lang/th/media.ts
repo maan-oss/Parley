@@ -19,6 +19,7 @@ export const th: Translation<typeof en> = {
   "playVideo": "เล่นวิดีโอ",
   "videoLength": "วิดีโอ · {length}",
   "tapToLoad": "แตะเพื่อโหลด",
+  "notContact": "ไม่ใช่รายชื่อติดต่อของคุณ",
   "loadPhoto": "โหลดรูปภาพ",
   "loadPhotos_one": "โหลดรูปภาพ {count} รูป",
   "loadPhotos_other": "โหลดรูปภาพ {count} รูป",
@@ -328,8 +329,7 @@ export const th: Translation<typeof en> = {
   "scan.filter.color": "สี",
   "scan.filter.gray": "โทนสีเทา",
   "scan.send": "ส่ง",
+  "scan.reading": "กำลังอ่านข้อความ…",
+  "scan.skipReading": "ข้ามการอ่านข้อความ",
   "viewer.playMotion": "เล่นภาพเคลื่อนไหว",
-  "scan.reading": "Reading the text…", // en
-  "scan.skipReading": "Skip reading the text", // en
-  "notContact": "Not one of your contacts", // en
 };

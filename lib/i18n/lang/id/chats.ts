@@ -85,7 +85,14 @@ export const id: Translation<typeof en> = {
   "favorites.rowTitle": "Favorit",
   "favorites.rowHint": "Tampil di Favorit",
   "folders.new": "Folder baru",
-  "folders.edit": "Edit folder",
+  "folders.auto": "Tambahkan otomatis",
+  "folders.leaveOut": "Kecualikan",
+  "folders.rule.groups": "Semua grup",
+  "folders.rule.direct": "Semua chat pribadi",
+  "folders.rule.unread": "Semua chat yang belum dibaca",
+  "folders.rule.excludeMuted": "Chat yang dibisukan",
+  "folders.rule.excludeRead": "Chat yang sudah Anda baca",
+  "folders.edit": "Edit folder", // en
   "folders.name": "Nama folder",
   "folders.chats": "Chat dalam folder ini",
   "folders.hint": "Pilih chat yang akan tampil di folder ini pada daftar Chat Anda.",
@@ -133,11 +140,11 @@ export const id: Translation<typeof en> = {
   "desktop.title": "Parley untuk desktop",
   "desktop.hint": "Pilih chat untuk mulai. Gunakan {keys} untuk mencari di semua chat dan pesan.",
   "desktop.signedIn": "Masuk sebagai {name}",
-  "keys.ctrl": "Ctrl",
-  "keys.alt": "Alt",
-  "keys.shift": "Shift",
-  "keys.enter": "Enter",
-  "keys.esc": "Esc",
+  "keys.ctrl": "Ctrl", // en
+  "keys.alt": "Alt", // en
+  "keys.shift": "Shift", // en
+  "keys.enter": "Enter", // en
+  "keys.esc": "Esc", // en
   "keys.space": "Spasi",
   "new.search": "Nama, nama pengguna, atau nomor telepon",
   "new.broadcastHint": "Kirim satu pesan ke banyak orang",
@@ -169,7 +176,7 @@ export const id: Translation<typeof en> = {
   "nav.calls": "Panggilan",
   "nav.settings": "Pengaturan",
   "nav.updatesNew": "{label}, pembaruan baru",
-  "nav.badgeMax": "{count}+",
+  "nav.badgeMax": "{count}+", // en
   "nav.profile": "Profil Anda",
   "nav.search": "Cari (Ctrl K)",
   "nav.themeLight": "Tema: terang",
@@ -188,7 +195,7 @@ export const id: Translation<typeof en> = {
   "palette.fromYou": "Anda: {text}",
   "palette.contact": "Kontak",
   "palette.group": "Grup",
-  "palette.messageIn": "{chat} · {sender}",
+  "palette.messageIn": "{chat} · {sender}", // en
   "palette.noMatch": "Tidak ada yang cocok dengan “{query}”.",
   "palette.move": "pindah",
   "palette.open": "buka",
@@ -196,7 +203,7 @@ export const id: Translation<typeof en> = {
   "alert.locked": "Pesan baru di chat terkunci",
   "alert.newMessage": "Pesan baru",
   "alert.mentioned": "{name} menyebut Anda di {chat}",
-  "alert.fromSender": "{name}: {text}",
+  "alert.fromSender": "{name}: {text}", // en
   "refreshed": "Sudah terbaru",
   "search.archived": "Cari chat yang diarsipkan",
   "search.messages": "Pesan",
@@ -276,12 +283,12 @@ export const id: Translation<typeof en> = {
   "reminder.setAt": "Ingatkan saya {when}",
   "reminder.setFor": "Pengingat disetel: {when}",
   "reminder.tomorrowAt": "Besok, {time}",
-  "reminder.dayAt": "{day}, {time}",
+  "reminder.dayAt": "{day}, {time}", // en
   "reminder.remove": "Hapus pengingat",
   "reminder.removed": "Pengingat dihapus",
   "reminder.badTime": "Pilih waktu antara satu menit dari sekarang hingga satu tahun ke depan.",
   "reminder.note": "Hanya Anda yang melihat pengingat ini. Isinya disegel di perangkat Anda: server Parley hanya menyimpan kapan harus mengingatkan Anda.",
-  "reminder.body": "{name}: {text}",
+  "reminder.body": "{name}: {text}", // en
   "reminder.bodyIn": "{name} di {chat}: {text}",
   "reminder.from": "Pesan dari {name}",
   "reminder.fromIn": "Pesan dari {name} di {chat}",
@@ -327,18 +334,11 @@ export const id: Translation<typeof en> = {
   "select.unfavourited_one": "{count} chat dihapus dari favorit",
   "select.unfavourited_other": "{count} chat dihapus dari favorit",
   "alert.reacted": "Memberi reaksi ke pesan Anda",
-  "folders.auto": "Add by itself", // en
-  "folders.leaveOut": "Leave out", // en
-  "folders.rule.groups": "All groups", // en
-  "folders.rule.direct": "All one-to-one chats", // en
-  "folders.rule.unread": "All unread chats", // en
-  "folders.rule.excludeMuted": "Muted chats", // en
-  "folders.rule.excludeRead": "Chats you’ve read", // en
-  "labels.on": "Labels: {names}", // en
-  "labels.menu": "Label chat", // en
-  "labels.sheetTitle": "Label chat", // en
-  "labels.sheetHint": "Tick the labels this chat should have.", // en
-  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
-  "labels.new": "New label", // en
-  "labels.saved": "Labels saved", // en
+  "labels.on": "Label: {names}",
+  "labels.menu": "Beri label pada chat",
+  "labels.sheetTitle": "Beri label pada chat",
+  "labels.sheetHint": "Centang label yang harus dimiliki chat ini.",
+  "labels.none": "Anda belum punya label. Buat satu, lalu pasang di chat ini.",
+  "labels.new": "Label baru",
+  "labels.saved": "Label disimpan",
 };
