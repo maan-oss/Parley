@@ -158,6 +158,8 @@ export function ImportPanel({ flow, heading = true }: { flow: ChatImport; headin
     input.current?.click();
   };
   const tiles: ImportSource[] = ["whatsapp", "telegram", "messenger", "instagram", "imessage"];
+  // An odd last tile spans both columns, and reads across as a row instead of stacking into empty space.
+  const spans = (i: number) => i === tiles.length - 1 && tiles.length % 2 === 1;
 
   return (
     <div className="flex flex-col">
@@ -193,7 +195,7 @@ export function ImportPanel({ flow, heading = true }: { flow: ChatImport; headin
                 <p className="text-[14px] leading-relaxed text-muted-foreground">{t("settings.import.auto")}</p>
                 <ul role="list" className="mt-4 grid grid-cols-2 gap-3">
                   {tiles.map((which, i) => (
-                    <li key={which} className={cn(i === tiles.length - 1 && tiles.length % 2 === 1 && "col-span-2")}>
+                    <li key={which} className={cn(spans(i) && "col-span-2")}>
                       <motion.button
                         type="button"
                         onClick={() => open(which)}
@@ -203,7 +205,7 @@ export function ImportPanel({ flow, heading = true }: { flow: ChatImport; headin
                         whileHover={reduce ? undefined : { y: -3 }}
                         whileTap={reduce ? undefined : { scale: 0.97 }}
                         aria-label={`${SOURCES[which].name}. ${t(`settings.import.source.${which}`)}`}
-                        className="glass flex h-full w-full flex-col items-start gap-3 rounded-[22px] p-4 text-start transition-colors hover:bg-foreground/[0.04]"
+                        className={cn("glass flex h-full w-full gap-3 rounded-[22px] p-4 text-start transition-colors hover:bg-foreground/[0.04]", spans(i) ? "items-center gap-4" : "flex-col items-start")}
                       >
                         <SourceMark source={which} />
                         <span className="min-w-0">
