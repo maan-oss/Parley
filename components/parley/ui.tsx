@@ -1371,7 +1371,8 @@ function ToastPill({ id, text, ms, closeLabel, onDismiss }: { id: string; text: 
       layout="position"
       initial={{ opacity: 0, y: 14, scale: 0.96 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.96, transition: fadeFast }}
+      // It leaves the way it came in, down the 14 px it rose by, so a toast that goes reads as moving out, not just dimming.
+      exit={{ opacity: 0, y: 14, scale: 0.96, transition: fadeFast }}
       transition={spring}
       onPointerEnter={() => setPaused(true)}
       onPointerLeave={() => setPaused(false)}
