@@ -9,8 +9,12 @@
 //  - A tap on the notification ("open") goes back to the call screen from elsewhere in the app.
 //  - Hang up from the notification ends the call for both, and both services stop.
 //  - The full-screen ring's Accept ("answer", for the ring's tag) answers that call in Ben's app by itself, and its Decline
-//    turns the next one down.
-//  - A video call starts the service with the camera; ending it on the call screen stops it.
+//    turns the next one down, and the phone is told to let go of that ring ("dismiss").
+//  - The phone's call system: the call goes to it dialing, with its ring's tag once it has one, then active, with the
+//    server's switch; and the speaker key follows the phone moving the sound itself (ParleyAudio's "route").
+//  - A video call starts the service with the camera; picture in picture gets the shape of the other person's picture,
+//    the call's picture alone covers the app while the phone has it small ("pip"), and the call's Picture in picture asks
+//    the phone for it; ending it on the call screen stops the service.
 //  - A group call: the service shows the group, Ben joins from the ring's Accept, the notification's hold and Hang up act on
 //    the group call.
 //  - A call from a browser (no bridge) works as before, and the Android side runs it in its service.
@@ -69,7 +73,7 @@ function androidShell() {
     getPlatform: () => "android",
     Plugins: {},
     PluginHeaders: [
-      { name: "ParleyCall", methods: methods([["start", "promise"], ["update", "promise"], ["stop", "promise"]]) },
+      { name: "ParleyCall", methods: methods([["start", "promise"], ["update", "promise"], ["stop", "promise"], ["pip", "promise"], ["dismiss", "promise"]]) },
       { name: "ParleyAudio", methods: methods([["setRoute", "promise"], ["reset", "promise"]]) },
       { name: "PushNotifications", methods: methods([["requestPermissions", "promise"], ["register", "promise"]]) },
       { name: "ParleyFiles", methods: methods([["listPending", "promise"]]) },
@@ -180,8 +184,14 @@ try {
     if (o.name !== BEN.name) throw new Error(`name ${o.name}`);
     if (o.video || o.camera || o.muted || o.held || o.startedAt !== null) throw new Error(`state ${JSON.stringify({ ...o, photo: undefined })}`);
     if (!["Calling…", "Ringing…"].includes(o.status)) throw new Error(`status ${o.status}`);
-    if (o.labels?.mute !== "Mute" || o.labels?.unmute !== "Unmute" || o.labels?.channel !== "Ongoing calls") throw new Error(`labels ${JSON.stringify(o.labels)}`);
+    if (o.labels?.mute !== "Mute" || o.labels?.unmute !== "Unmute" || o.labels?.channel !== "Ongoing calls" || o.labels?.hangUp !== "End call") throw new Error(`labels ${JSON.stringify(o.labels)}`);
     return o.status;
+  });
+  await check("the phone's call system gets it as dialing, with the server's switch on and no picture to float", async () => {
+    const start = await serviceCall(A, "start", (c) => c.method === "start");
+    const o = start.options;
+    if (o.phase !== "dialing" || o.telecom !== true || o.pip !== 0) throw new Error(JSON.stringify({ phase: o.phase, telecom: o.telecom, pip: o.pip }));
+    await serviceCall(A, "the ring's tag", (c) => typeof c.options.tag === "string" && c.options.tag.startsWith("call-"));
   });
   await check("the notification gets Ben's picture (his initials, drawn as a small JPEG) once", async () => {
     const withPhoto = await serviceCall(A, "with a photo", (c) => typeof c.options.photo === "string" && c.options.photo.length > 500);
@@ -201,6 +211,7 @@ try {
     const up = await serviceCall(A, "connected", (c) => c.method === "update" && typeof c.options.startedAt === "number");
     if (up.options.status !== "Ongoing voice call") throw new Error(`status ${up.options.status}`);
     if (Math.abs(up.options.startedAt - Date.now()) > 60_000) throw new Error("clock far off");
+    if (up.options.phase !== "active") throw new Error(`phase ${up.options.phase}`);
   });
   await check("Ben's service starts as he answers, and shows Ada", async () => {
     const start = await serviceCall(B, "start", (c) => c.method === "start");
@@ -217,6 +228,18 @@ try {
     }
   });
   await shot(A, "1-ada-voice-call");
+
+  // The phone moves the sound itself (a Bluetooth headset, a car): ParleyAudio's "route" event, and the speaker key follows.
+  const route = (data) => A.evaluate((d) => window.__emit("ParleyAudio", "route", d), data);
+  await check("when the phone puts the call on the loudspeaker itself, the speaker key follows", async () => {
+    await A.getByRole("button", { name: "Turn on speaker", exact: true }).first().waitFor({ timeout: T });
+    await route({ speaker: true, headset: false });
+    await A.getByRole("button", { name: "Turn off speaker", exact: true }).first().waitFor({ timeout: T });
+  });
+  await check("and back to the earpiece (or a headset) the same way", async () => {
+    await route({ speaker: false, headset: true });
+    await A.getByRole("button", { name: "Turn on speaker", exact: true }).first().waitFor({ timeout: T });
+  });
 
   // Muting on the call screen.
   let from = await mark(A);
@@ -313,9 +336,12 @@ try {
   await check("Decline on the full-screen ring turns the call down in Ben's app, and Ada's ends", async () => {
     const tag = await B.waitForFunction(() => window.__rings.at(-1), null, { timeout: T }).then((h) => h.jsonValue());
     const before = await mark(A);
+    const beforeB = await mark(B);
     await emit(B, "decline", { tag });
     await A.getByText("Declined", { exact: false }).first().waitFor({ timeout: T });
     await serviceCall(A, "stop", (c) => c.method === "stop", before);
+    // A ring turned down in the app lets go of the phone's own ring and its call in the phone's call system.
+    await serviceCall(B, "dismiss", (c) => c.method === "dismiss" && c.options.tag === tag, beforeB);
   });
   await A.goto(`${BASE}/chats/${chatId}`);
   await B.goto(`${BASE}/chats`);
@@ -335,6 +361,36 @@ try {
   await B.waitForURL(/\/call\//, { timeout: T });
   await check("connected, it says “Ongoing video call”", async () => {
     await serviceCall(A, "video connected", (c) => c.options.status === "Ongoing video call" && typeof c.options.startedAt === "number", fromVideo);
+  });
+  await check("picture in picture gets the shape of Ben's picture, so leaving the app floats the call", async () => {
+    const up = await serviceCall(A, "a shape", (c) => typeof c.options.pip === "number" && c.options.pip > 0, fromVideo);
+    return `width over height ${up.options.pip.toFixed(2)}`;
+  });
+  // The phone shrinks the app (MainActivity's "pip"): the call's picture alone covers it, and comes off once it's big again.
+  await check("while the app is small, the call's picture covers it, with nothing else showing", async () => {
+    await emit(A, "pip", { on: true });
+    const cover = A.locator("[data-call-pip]");
+    await cover.waitFor({ timeout: T });
+    const box = await cover.boundingBox();
+    const view = A.viewportSize();
+    if (!box || box.width < view.width - 1 || box.height < view.height - 1) throw new Error(`cover ${JSON.stringify(box)}`);
+    await A.waitForFunction(() => !!document.querySelector("[data-call-pip] video")?.srcObject, null, { timeout: T });
+  });
+  await shot(A, "4-ada-picture-in-picture");
+  await check("and comes off when the app is big again", async () => {
+    await emit(A, "pip", { on: false });
+    await A.locator("[data-call-pip]").waitFor({ state: "detached", timeout: T });
+  });
+  const fromPip = await mark(A);
+  await check("Picture in picture on the call (in the ••• menu on a phone, a key on a tablet) asks the phone for it", async () => {
+    await A.mouse.move(200, 400);
+    const onIsland = A.getByRole("button", { name: "Picture in picture", exact: true });
+    if (await onIsland.count()) await onIsland.first().click({ timeout: T });
+    else {
+      await A.getByRole("button", { name: "More options", exact: true }).click({ timeout: T });
+      await A.getByRole("dialog", { name: "More options", exact: true }).getByRole("button", { name: "Picture in picture", exact: true }).click({ timeout: T });
+    }
+    await serviceCall(A, "pip", (c) => c.method === "pip", fromPip);
   });
   fromVideo = await mark(A);
   const fromVideoB = await mark(B);

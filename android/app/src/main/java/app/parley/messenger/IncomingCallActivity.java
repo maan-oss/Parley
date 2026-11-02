@@ -112,6 +112,8 @@ public class IncomingCallActivity extends ComponentActivity {
         if (answered) return;
         answered = true;
         CallRing.stop(this, tag);
+        // The phone's call system has the call as answered (it holds a phone call going on, and a headset stops ringing).
+        ParleyTelecom.answered(this, tag);
         // While this screen is in view: later, behind the lock screen, Android would refuse the microphone.
         ParleyCallService.provisional(this, body.isEmpty() ? title : body, title);
         KeyguardManager keyguard = (KeyguardManager) getSystemService(Context.KEYGUARD_SERVICE);
@@ -141,7 +143,13 @@ public class IncomingCallActivity extends ComponentActivity {
 
     private void openCall() {
         if (isFinishing()) return;
-        Intent main = new Intent(this, MainActivity.class);
+        startActivity(callIntent(this, tag, url));
+        finish();
+    }
+
+    // Opens Parley answering the call `tag`: on the ring's Accept, and for a headset's answer key (ParleyTelecom).
+    static Intent callIntent(Context context, String tag, String url) {
+        Intent main = new Intent(context, MainActivity.class);
         main.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
         // The push plugin reports a launch that carries a message id as a tap on that message. Its data holds the path
         // to open ("url", for example "/calls"), and the web app routes there, as it does for a tap on any alert.
@@ -150,8 +158,12 @@ public class IncomingCallActivity extends ComponentActivity {
         main.putExtra(CallRing.EXTRA_TAG, tag);
         // And answers this call once its ring reaches the web app (ParleyCallPlugin).
         main.putExtra(ParleyCallPlugin.EXTRA_ANSWER, tag);
-        startActivity(main);
-        finish();
+        return main;
+    }
+
+    // Brings Parley to the front as it is, when its web app is answering the call already.
+    static Intent frontIntent(Context context) {
+        return new Intent(context, MainActivity.class).setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
     }
 
     private void decline() {
@@ -159,6 +171,7 @@ public class IncomingCallActivity extends ComponentActivity {
         answered = true;
         CallRing.stop(this, tag);
         ParleyCallPlugin.declined(tag);
+        ParleyTelecom.declined(tag);
         finish();
     }
 

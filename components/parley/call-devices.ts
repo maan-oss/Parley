@@ -178,8 +178,9 @@ export function judgeQuality(now: QualitySample, before: QualitySample | null): 
 
 // The speaker key of the phone apps, as WhatsApp's works: a video call starts on the loudspeaker and a voice call at the
 // ear, a call that turns to video moves to the loudspeaker, and the key switches between the two. While a voice call plays
-// at the ear, the screen goes dark against it. In a browser the key isn't offered (available stays false), since the
-// system decides where the sound goes there.
+// at the ear, the screen goes dark against it. When the phone moves the sound itself (Android: a Bluetooth headset or a
+// car taking the call), the key follows. In a browser the key isn't offered (available stays false), since the system
+// decides where the sound goes there.
 // The native audio routing (Android), loaded when a call first asks.
 const loadAudio = () => import("@/lib/native/audio");
 
@@ -207,6 +208,18 @@ export function useCallSpeaker(active: boolean, video: boolean) {
   useEffect(() => {
     if (!available || !active) return;
     return () => void loadAudio().then(({ resetCallAudio }) => resetCallAudio());
+  }, [available, active]);
+  useEffect(() => {
+    if (!available || !active) return;
+    let stop: (() => void) | null = null;
+    let live = true;
+    void loadAudio().then(({ onAudioRoute }) => {
+      if (live) stop = onAudioRoute((route) => setOn(route.speaker));
+    });
+    return () => {
+      live = false;
+      stop?.();
+    };
   }, [available, active]);
   return { available, on, toggle: () => setOn((x) => !x) };
 }

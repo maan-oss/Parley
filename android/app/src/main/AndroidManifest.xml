@@ -10,12 +10,15 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
 
+        <!-- supportsPictureInPicture: a video call shrinks into a small window as Parley is left (MainActivity). The
+             config changes keep the web view as it is when it does. -->
         <activity
             android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode|navigation|density"
             android:name=".MainActivity"
             android:label="@string/title_activity_main"
             android:theme="@style/AppTheme.NoActionBarLaunch"
             android:launchMode="singleTask"
+            android:supportsPictureInPicture="true"
             android:windowSoftInputMode="adjustResize"
             android:exported="true">
 
@@ -85,6 +88,18 @@
             android:name=".CallActionReceiver"
             android:exported="false" />
 
+        <!-- Parley's calls in the phone's own call system (ParleyTelecom.java), as a self-managed ConnectionService:
+             headsets, cars and watches can answer, end and mute them, and phone calls hold them. Only the system's
+             Telecom can bind to it (the permission), so exported is safe and needed. -->
+        <service
+            android:name=".ParleyConnectionService"
+            android:exported="true"
+            android:permission="android.permission.BIND_TELECOM_CONNECTION_SERVICE">
+            <intent-filter>
+                <action android:name="android.telecom.ConnectionService" />
+            </intent-filter>
+        </service>
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
@@ -133,8 +148,8 @@
          awake while the screen is off. -->
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <!-- A call keeps going in the background (ParleyCallService.java): the foreground service and its three types.
-         MANAGE_OWN_CALLS is what Android 14 asks of a phoneCall service (the app makes its own calls); it is granted
-         with the app and shows no prompt. -->
+         MANAGE_OWN_CALLS lets the app put its own calls in the phone's call system (ParleyTelecom.java), and is what
+         Android 14 asks of a phoneCall service; it is granted with the app and shows no prompt. -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_PHONE_CALL" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
