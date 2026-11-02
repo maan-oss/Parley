@@ -1,7 +1,7 @@
 // Where encryption meets the operations: what the browser encrypts before it sends an operation, and what it opens
 // when one arrives. The rest of the app keeps working with plain text; only the wire format changes.
 import type { Op } from "../ops";
-import type { Chat, LinkPreview, Message, Meta, State, Status, StatusMeta } from "../types";
+import type { Chat, Community, LinkPreview, Message, Meta, ScheduledCall, State, Status, StatusMeta, User } from "../types";
 import { firstLink } from "../message-meta";
 import { linkPreviewFor } from "@/app/actions";
 import { ENVELOPE_VERSION, encryptsKind, clearMeta, isGroupCipher, type Payload, type PayloadMedia } from "./envelope";
@@ -12,7 +12,8 @@ import { mediaKey, mediaRecordOf, payloadMediaOf, rememberMediaKey } from "./med
 import { newKey, openWith, sealWith } from "./secret";
 import { newReactionKey, openReaction, reactionKeyOf, sealReaction, withReactions } from "./reactions";
 import { E2EError, forgetPlain, keepDraft, keptDraft, openDraft, openEnvelope, plainFor, rememberPlain, sealDraft, sealFor, sealForAudience, sealForDirect } from "./client";
-import { groupKeyOf, isEncryptedGroup, keptGroupKey, openChatText, openGroupInfo, type GroupInfoPatch } from "./group";
+import { groupKeyOf, isEncryptedGroup, keptGroupKey, openChatText, openCommunity, openGroupInfo, openGroupPhoto, sealGroupPhoto, type GroupInfoPatch } from "./group";
+import { openMyAbout, openMyPhoto, openUser, openUserMap, openUsers, sealMyAbout, sealMyPhoto } from "./profile";
 import type { Lang } from "../i18n/languages";
 
 const MEDIA = /^\/media\/([A-Za-z0-9_-]{8,64})$/;
@@ -25,6 +26,21 @@ export const SERVER_META = ["copies", "preview", "openedBy", "live", "notice", "
 
 // The most a status update's words may run to, as it is typed.
 const STATUS_TEXT_MAX = 700;
+// The most a scheduled call's note may run to.
+const CALL_NOTE_MAX = 120;
+
+// Where this browser keeps a scheduled call's note, opened: one place for each sealing of it, so a note changed when the call
+// is moved is opened afresh, and one opened before is never opened twice (an Olm message is used up as it is read).
+function noteIdOf(callId: string, cipher: string): string {
+  return `callnote:${callId}:${cipher.slice(-24)}`;
+}
+
+// A scheduled call as this browser shows it: a sealed note opened, or "" when this browser can't read it.
+export async function openCallNote(call: ScheduledCall): Promise<ScheduledCall> {
+  if (!call.noteCipher) return call;
+  const payload = await openEnvelope(noteIdOf(call.id, call.noteCipher), call.noteFrom ?? call.userId, call.noteCipher).catch(() => null);
+  return { ...call, note: payload ? payload.body.slice(0, CALL_NOTE_MAX) : "" };
+}
 
 function payloadMeta(meta: Meta): Record<string, unknown> {
   const out: Record<string, unknown> = { ...meta };
@@ -147,10 +163,13 @@ export async function sealOp(op: Op, state: State, options: SealOptions = {}): P
       // (the provider adds it as the message is made); any other gets one here.
       const meta = typeof op.message.meta.rk === "string" ? op.message.meta : { ...op.message.meta, rk: newReactionKey() };
       const payload = await payloadFor(op.message.body, meta, await previewCard(op.message.kind, op.message.body));
+      // Hold messages on a new safety number (Settings → Account → Security): a message to a verified contact whose number has
+      // changed since waits until it is checked again or sent anyway (lib/e2e/key-notices.ts).
+      const guard = chat.kind === "direct" && state.settings.verifiedHold === true ? chat.memberIds.find((m) => m !== state.me.id) : undefined;
       const cipher = sealsOnce(chat, state, options)
         ? await sealForGroup(chat.id, id, payload, options.refresh)
         : chat.kind === "direct"
-          ? await sealForDirect(payload, chat.memberIds, chatAloneFor(chat, state), options.refresh)
+          ? await sealForDirect(payload, chat.memberIds, chatAloneFor(chat, state), options.refresh, guard)
           : await sealFor(payload, chat.memberIds, chatAloneFor(chat, state));
       await rememberPlain(id, payload);
       // Sending carries the chat's draft away with the message: the words kept here for that draft are let go too, so an older
@@ -232,6 +251,38 @@ export async function sealOp(op: Op, state: State, options: SealOptions = {}): P
       if (name !== undefined) patch.nameCipher = await sealWith(key, name);
       if (description !== undefined) patch.descriptionCipher = description ? await sealWith(key, description) : "";
       return { ...op, patch };
+    }
+    if (op.type === "schedule" || op.type === "reschedule") {
+      // A scheduled call's note is sealed to the two people's devices, as a message to them is; the server keeps each person's
+      // envelope and "" for the note. No note goes as none.
+      const note = op.call.note.trim().slice(0, CALL_NOTE_MAX);
+      const call = { ...op.call, note: "", noteCipher: undefined, noteFrom: undefined };
+      if (!note) return { ...op, call };
+      const payload: Payload = { v: ENVELOPE_VERSION, body: note, meta: {} };
+      const noteCipher = await sealFor(payload, [op.call.userId, state.me.id]);
+      await rememberPlain(noteIdOf(op.call.id, noteCipher), payload);
+      return { ...op, call: { ...call, noteCipher, noteFrom: state.me.id } };
+    }
+    if (op.type === "chatPhoto") {
+      // An encrypted group's photo goes as an encrypted file and its reference sealed under the group's key (lib/e2e/group.ts).
+      // A legacy group's photo stays plain.
+      const chat = state.chats.find((c) => c.id === op.chatId);
+      if (!chat || !isEncryptedGroup(chat)) return op;
+      if (!op.src) return { ...op, cipher: "" };
+      const cipher = await sealGroupPhoto(chat, op.src);
+      if (!cipher) return { ok: false, code: "e2e.badKeys" };
+      return { ...op, cipher };
+    }
+    // A sealed profile's about line and photos go sealed under the profile key (lib/e2e/profile.ts); the name stays plain.
+    if (op.type === "profile" && state.me.sealed) {
+      const aboutCipher = await sealMyAbout(state.me, op.about);
+      if (aboutCipher === null) return { ok: false, code: "profile.locked" };
+      return { type: "profile", name: op.name, about: "", aboutCipher };
+    }
+    if ((op.type === "photo" || op.type === "banner") && state.me.sealed) {
+      const cipher = await sealMyPhoto(state.me, op.type, op.src);
+      if (cipher === null) return { ok: false, code: "profile.locked" };
+      return { type: op.type, src: op.src, cipher };
     }
     if (op.type === "chat" && op.patch.draft !== undefined) {
       // A draft leaves the browser only as its envelope, sealed to this person's devices. The words stay here.
@@ -424,6 +475,8 @@ export interface OpsContext {
   chatOf: (chatId: string) => Chat | undefined;
   // A status update by its id, as this browser has it (for a poll sticker's votes).
   statusOf?: (statusId: string) => Status | undefined;
+  // This person as this browser has them, for a change of their own sealed profile (lib/e2e/profile.ts).
+  me?: () => User;
   userId: string;
   lang: Lang;
 }
@@ -434,8 +487,30 @@ export async function openOps(ops: Op[], ctx: OpsContext): Promise<Op[]> {
   const out: Op[] = [];
   // Updates opened in this batch, so a vote that comes along with its update finds it.
   const fresh = new Map<string, Status>();
+  // Chats that come in this batch, so a sealed community that comes after its announcement channel finds the channel's key.
+  const arrived = new Map<string, Chat>();
   for (const op of ops) {
-    if (op.type === "chat" && op.patch.draftCipher !== undefined) {
+    if (op.type === "newChat") arrived.set(op.chat.id, op.chat);
+    if (op.type === "upsertUsers" && op.users.some((u) => u.sealed)) {
+      // Sealed profiles opened with each person's key (lib/e2e/profile.ts).
+      out.push({ ...op, users: await openUsers(op.users, ctx.userId) });
+    } else if ((op.type === "photo" || op.type === "banner") && op.cipher !== undefined) {
+      const me = ctx.me?.();
+      out.push({ ...op, src: (me ? await openMyPhoto(me, op.type, op.cipher) : null) ?? "" });
+    } else if (op.type === "profile" && op.aboutCipher !== undefined) {
+      const me = ctx.me?.();
+      out.push({ ...op, about: (me ? await openMyAbout(me, op.aboutCipher) : null) ?? "" });
+    } else if (op.type === "chatPhoto" && op.cipher) {
+      // An encrypted group's new photo: its reference opened with the group's key (lib/e2e/group.ts).
+      const chat = ctx.chatOf(op.chatId) ?? arrived.get(op.chatId);
+      const key = chat ? await groupKeyOf(chat) : await keptGroupKey(op.chatId);
+      out.push({ ...op, src: (key ? await openGroupPhoto(key, op.chatId, op.cipher) : null) ?? "" });
+    } else if ((op.type === "schedule" || op.type === "reschedule") && op.call.noteCipher) {
+      out.push({ ...op, call: await openCallNote(op.call) });
+    } else if (op.type === "upsertCommunity" && op.community.nameCipher !== undefined) {
+      const channel = arrived.get(op.community.announcementChatId) ?? ctx.chatOf(op.community.announcementChatId);
+      out.push({ ...op, community: await openCommunity(op.community, channel, ctx.lang) });
+    } else if (op.type === "chat" && op.patch.draftCipher !== undefined) {
       // The sealed draft stays beside the opened one, so the chat compares equal to the server's at the next sync (lib/sync.ts).
       out.push({ ...op, patch: { ...op.patch, draft: await openDraft(op.chatId, op.patch.draftCipher, ctx.userId) } });
     } else if (op.type === "insert" && op.message.cipher) {
@@ -494,13 +569,28 @@ export async function openState(state: State): Promise<State> {
   for (const [chatId, list] of Object.entries(state.messages)) {
     messages[chatId] = await Promise.all(list.map(openMessage));
   }
+  // Sealed profiles first (lib/e2e/profile.ts), so each one-to-one chat shows its person's photo as opened here.
+  const users = await openUserMap(state.users, state.me.id);
+  const me = state.me.sealed ? { ...(await openUser(state.me, state.me.id)), isMe: true } : state.me;
   const chats: Chat[] = [];
   for (const chat of state.chats) {
     // The sealed draft stays beside the opened one, so the chat compares equal to the server's at the next sync (lib/sync.ts).
-    const opened = await openChatText(chat, state.settings.language);
+    const opened = withPartnerPhoto(await openChatText(chat, state.settings.language), users, state.me.id);
     chats.push({ ...opened, draft: await openDraft(chat.id, chat.draftCipher ?? "", state.me.id) });
   }
   const statuses: Status[] = [];
   for (const s of state.statuses) statuses.push(await openStatus(s));
-  return { ...state, chats, messages, statuses };
+  // A sealed community's name opens with its announcement channel's key (lib/e2e/group.ts).
+  const communities: Community[] = [];
+  for (const c of state.communities) communities.push(await openCommunity(c, state.chats.find((x) => x.id === c.announcementChatId), state.settings.language));
+  const scheduled: ScheduledCall[] = [];
+  for (const call of state.scheduled) scheduled.push(await openCallNote(call));
+  return { ...state, me, users, chats, messages, statuses, communities, scheduled };
+}
+
+// A one-to-one chat with someone whose profile is sealed shows their photo as this browser opened it.
+export function withPartnerPhoto(chat: Chat, users: Record<string, User>, me: string): Chat {
+  if (chat.kind !== "direct") return chat;
+  const partner = users[chat.memberIds.find((id) => id !== me) ?? ""];
+  return partner?.sealed ? { ...chat, photo: partner.photo } : chat;
 }

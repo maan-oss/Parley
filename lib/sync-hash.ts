@@ -3,7 +3,7 @@
 // opens (decrypts) into something else, which are compared through their sealed form instead (`comparable`). An item that
 // doesn't match costs a resend, never a wrong copy. Loaded by the browser only when it syncs (lib/sync-client.ts).
 import type { SingleKey } from "./sync";
-import type { CallLog, Chat, Status, User } from "./types";
+import type { CallLog, Chat, Community, ScheduledCall, Status, User } from "./types";
 
 // A stable text for any JSON value: object keys sorted, undefined left out (as JSON does), so the same content gives the
 // same text whichever order its keys were set in.
@@ -48,6 +48,8 @@ export const AGAIN = "!";
 
 // A chat without what the browser keeps for itself (how far its history has loaded, the opened draft) and, for an encrypted
 // group, without the name and description it opens from their sealed copies (which are compared instead).
+// A sealed group photo is compared through its sealed reference. A one-to-one chat's photo is the other person's, which is
+// compared with them (comparableUser) and put on the chat as the delta is folded in (lib/sync-merge.ts).
 export function comparableChat(c: Chat): Record<string, unknown> {
   const out: Record<string, unknown> = { ...c };
   delete out.historyMore;
@@ -55,14 +57,31 @@ export function comparableChat(c: Chat): Record<string, unknown> {
   if (out.draftCipher === "") delete out.draftCipher;
   if (c.nameCipher !== undefined) delete out.name;
   if (c.descriptionCipher !== undefined) delete out.description;
+  if (c.photoCipher !== undefined || c.kind === "direct") delete out.photo;
   return out;
 }
 
-// A person without their presence, which is compared for everyone at once (presenceHash).
+// A person without their presence, which is compared for everyone at once (presenceHash). A sealed profile (lib/e2e/profile.ts)
+// is compared through its sealed fields, without what this browser opened them into.
 export function comparableUser(u: User): Record<string, unknown> {
   const out: Record<string, unknown> = { ...u };
   delete out.online;
   delete out.lastSeen;
+  if (u.sealed) {
+    delete out.about;
+    delete out.photo;
+    delete out.banner;
+  }
+  return out;
+}
+
+// A community of the communities list, without the name and description a sealed one is opened into.
+function comparableCommunity(c: Community): Record<string, unknown> {
+  const out: Record<string, unknown> = { ...c };
+  if (c.nameCipher !== undefined) {
+    delete out.name;
+    delete out.description;
+  }
   return out;
 }
 
@@ -97,6 +116,12 @@ export function statusHash(s: Status): string {
 export function callHash(c: CallLog): string {
   return hashOf(c);
 }
+// The person themselves (`me`) and the communities list are compared without what this browser opens of them, as people and
+// chats are.
 export function singleHash(key: SingleKey, value: unknown): string {
+  if (key === "me" && value) return hashOf({ k: key, v: comparableUser(value as User) });
+  if (key === "communities" && Array.isArray(value)) return hashOf({ k: key, v: (value as Community[]).map(comparableCommunity) });
+  // A scheduled call's sealed note is compared as it is sealed, without the words opened here.
+  if (key === "scheduled" && Array.isArray(value)) return hashOf({ k: key, v: (value as ScheduledCall[]).map((c) => (c.noteCipher ? { ...c, note: "" } : c)) });
   return hashOf({ k: key, v: value ?? null });
 }

@@ -32,6 +32,8 @@ const BANNER_ASPECT = 3;
 const BANNER_WIDTH = 1200;
 const BANNER_RADIUS = 22;
 const BANNER_SHARE = 0.9;
+// A sealed photo goes up encrypted in one request (lib/e2e/media.ts), and this browser keeps its key to seal its reference.
+const SEALED_UPLOAD = { encrypt: true, once: true } as const;
 
 interface Picked {
   bmp: ImageBitmap;
@@ -59,6 +61,7 @@ export function EditablePhoto({
   subject,
   onSave,
   still,
+  seal = false,
 }: {
   name: string;
   hue: number;
@@ -72,6 +75,9 @@ export function EditablePhoto({
   subject: PhotoSubject;
   // A /media/ path once the new photo is uploaded, or "" to remove it.
   onSave: (src: string) => void;
+  // A sealed profile's or an encrypted group's photo (lib/e2e/photo-ref.ts): the bytes are encrypted before they go up, and the
+  // change that follows carries their reference sealed.
+  seal?: boolean;
 }) {
   const { toast } = useApp();
   const { t, format, errorText } = useI18n();
@@ -112,7 +118,7 @@ export function EditablePhoto({
 
   const save = async (dataUrl: string) => {
     const id = uid();
-    const res = await uploadBlob(id, await dataUrlToBlob(dataUrl));
+    const res = await uploadBlob(id, await dataUrlToBlob(dataUrl), seal ? SEALED_UPLOAD : {});
     if (!res.ok) {
       toast(errorText(res));
       return false;
@@ -225,7 +231,8 @@ export function EditablePhoto({
 
 // ----- The editable banner: the wide picture behind a profile, framed at three to one -----
 
-export function EditableBanner({ name, hue, banner, onSave }: { name: string; hue: number; banner: string; onSave: (src: string) => void }) {
+// `seal`: the banner of a sealed profile (lib/e2e/profile.ts), uploaded encrypted, as the photo is.
+export function EditableBanner({ name, hue, banner, onSave, seal = false }: { name: string; hue: number; banner: string; onSave: (src: string) => void; seal?: boolean }) {
   const { toast } = useApp();
   useEffect(() => whenIdle(loadViewer, 3000), []);
   const { t, format, errorText } = useI18n();
@@ -263,7 +270,7 @@ export function EditableBanner({ name, hue, banner, onSave }: { name: string; hu
 
   const save = async (dataUrl: string) => {
     const id = uid();
-    const res = await uploadBlob(id, await dataUrlToBlob(dataUrl));
+    const res = await uploadBlob(id, await dataUrlToBlob(dataUrl), seal ? SEALED_UPLOAD : {});
     if (!res.ok) {
       toast(errorText(res));
       return false;

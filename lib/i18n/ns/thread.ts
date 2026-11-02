@@ -796,6 +796,14 @@ export const en = {
   "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.",
   "poll.letAdd": "Let people add options",
   "keyChanged": "{name}’s safety number changed. Tap to check it.",
+  // The hold on a verified contact's new safety number (components/parley/key-hold.tsx).
+  "keyHold.panel": "Messages held for a new safety number",
+  "keyHold.title": "{name}’s safety number changed. Check it before you send",
+  "keyHold.explain": "You verified {name} before. Messages to them wait here until you check the new number, or choose Send anyway.",
+  "keyHold.waiting_one": "{count} message is waiting to go.",
+  "keyHold.waiting_other": "{count} messages are waiting to go.",
+  "keyHold.check": "Check",
+  "keyHold.sendAnyway": "Send anyway",
   // A chat with a business, and a business's own tools in the box (components/parley/business-view.tsx, composer.tsx).
   "preview.product": "Item",
   "preview.productNamed": "Item · {name}",

@@ -54,9 +54,10 @@ import { isMuted } from "../mute";
 import { VIBRATE_CHOICES, alertFeel } from "../chat-sound";
 import { MAX_SIGNAL_CHARS, type ServerEvent, type TypingKind } from "../protocol";
 import { storeShare } from "./member-share";
+import { profileKeysChanged } from "./profile-keys";
 import { AUTO_DOWNLOAD_CHOICES, AUTO_MEDIA_KINDS } from "../auto-download";
 import { darkHoursOk, isThemeMode } from "../theme";
-import type { AutoDownload, BroadcastCopy, BroadcastList, Chat, ChatFolder, Community, Disappearing, GroupPermissions, GroupWho, Message, MessageKind, Reminder, Settings, SettingsPatch, State, Ticks, ToneName, User, Visibility } from "../types";
+import type { AutoDownload, BroadcastCopy, BroadcastList, Chat, ChatFolder, Community, Disappearing, GroupPermissions, GroupWho, Message, MessageKind, Reminder, ScheduledCall, Settings, SettingsPatch, State, Ticks, ToneName, User, Visibility } from "../types";
 import { isBubbleChoice } from "../bubbles";
 import { isPhotoWallpaper } from "../look";
 
@@ -91,6 +92,9 @@ interface ChatRow {
   // name and description of an encrypted group are left empty.
   name_cipher: string | null;
   description_cipher: string | null;
+  // An encrypted group's photo: its reference and its file's key, sealed under the group's key. Null for a plain photo (one set
+  // before the group's photos were sealed, which stays until it is changed) or none.
+  photo_cipher?: string | null;
 }
 
 // A sealed name or description as the browser sends it: "nonce.ciphertext" in base64url, of a size no longer than a name or
@@ -212,9 +216,15 @@ async function allowedIn(row: ChatRow, actor: string, action: GroupAction): Prom
   return row.kind === "group" && permissionsOf(row)[action] === "all";
 }
 
-// A group's photo as a /media/ path, for the people in it. "" when there is none.
-export async function chatPhotoFor(viewer: string, row: Pick<ChatRow, "id" | "photo">): Promise<string> {
-  return row.photo && (await isMember(row.id, viewer)) ? `/media/${row.photo}` : "";
+// A group's photo as a /media/ path, for the people in it. "" when there is none, and for a sealed photo, which goes as its
+// sealed reference instead (photoFields).
+export async function chatPhotoFor(viewer: string, row: Pick<ChatRow, "id" | "photo" | "photo_cipher">): Promise<string> {
+  return row.photo && !row.photo_cipher && (await isMember(row.id, viewer)) ? `/media/${row.photo}` : "";
+}
+
+// A sealed group photo's field for a member: its sealed reference. A plain photo, or none, has no field.
+function photoFields(row: Pick<ChatRow, "photo_cipher">): Pick<Chat, "photoCipher"> {
+  return row.photo_cipher ? { photoCipher: row.photo_cipher } : {};
 }
 
 // Whether a group is encrypted: its name and description are sealed under its key (lib/e2e/group.ts), and it has no plain ones.
@@ -253,7 +263,7 @@ async function tagsOf(chatId: string): Promise<Record<string, string>> {
 // What a fresh copy shows of each group and channel in a person's list, as projection.ts sets it over the saved chat: the photo
 // for members only, and for members the name, description, admins, rules and (encrypted groups) the key fields. Five queries
 // in all, whatever the number of groups. A chat that no longer exists maps to null (it shows with no photo).
-export type GroupFields = Partial<Pick<Chat, "photo" | "name" | "description" | "admins" | "permissions" | "nameCipher" | "descriptionCipher" | "keyEnvelope" | "keyFrom" | "keyless" | "tagCiphers">>;
+export type GroupFields = Partial<Pick<Chat, "photo" | "photoCipher" | "name" | "description" | "admins" | "permissions" | "nameCipher" | "descriptionCipher" | "keyEnvelope" | "keyFrom" | "keyless" | "tagCiphers">>;
 export async function groupFieldsFor(viewer: string, chatIds: string[]): Promise<Map<string, GroupFields | null>> {
   const out = new Map<string, GroupFields | null>();
   if (chatIds.length === 0) return out;
@@ -288,13 +298,15 @@ export async function groupFieldsFor(viewer: string, chatIds: string[]): Promise
       continue;
     }
     const isIn = member.has(id);
-    const photo = row.photo && isIn ? `/media/${row.photo}` : "";
+    // A sealed photo goes to members as its sealed reference only (photoFields), which their browsers open.
+    const photo = row.photo && isIn && !row.photo_cipher ? `/media/${row.photo}` : "";
     if (!isIn) {
       out.set(id, { photo });
       continue;
     }
     const fields: GroupFields = {
       photo,
+      ...photoFields(row),
       name: row.name,
       description: row.description,
       admins: (adminsBy.get(id) ?? []).map((r) => r.user_id),
@@ -359,6 +371,7 @@ async function chatView(viewer: string, row: ChatRow, members: string[], lastAt:
     exited: false,
     ...(row.kind === "group" ? { permissions: permissionsOf(row) } : {}),
     ...(isSealedGroup(row) ? { ...(await groupKeyFields(row, viewer)), tagCiphers: await tagsOf(row.id) } : {}),
+    ...(row.kind !== "direct" && (await isMember(row.id, viewer)) ? photoFields(row) : {}),
     // A message request, or a group on its safety card, until this person decides (lib/server/screening.ts).
     screen: row.kind === "announcement" ? undefined : await screenFor(row.id, viewer),
   };
@@ -1129,7 +1142,7 @@ function settingsProblem(patch: SettingsPatch): ErrorCode | null {
   }
   if (patch.mediaCleanup !== undefined && !CLEANUPS.includes(patch.mediaCleanup)) return "settings.unavailable";
   if (patch.mediaQuality !== undefined && patch.mediaQuality !== "standard" && patch.mediaQuality !== "hd") return "settings.unavailable";
-  for (const k of ["keepArchived", "showUpdates", "linkPreviews", "voiceTranscripts", "lockedChatsInList", "silenceUnknownCalls", "fullQualityPhotos", "lessDataCalls", "protectCallIp", "allowCameraEffects", "securityAlerts", "darkBlack", "mediaStrangersTap"] as const) {
+  for (const k of ["keepArchived", "showUpdates", "linkPreviews", "voiceTranscripts", "lockedChatsInList", "silenceUnknownCalls", "fullQualityPhotos", "lessDataCalls", "protectCallIp", "allowCameraEffects", "securityAlerts", "darkBlack", "mediaStrangersTap", "verifiedHold"] as const) {
     if (patch[k] !== undefined && typeof patch[k] !== "boolean") return "settings.unavailable";
   }
   if (patch.callScreening !== undefined && !["never", "ask", "silence"].includes(patch.callScreening)) return "settings.unavailable";
@@ -1161,17 +1174,25 @@ function settingsProblem(patch: SettingsPatch): ErrorCode | null {
 // The browser crops a photo to a square JPEG of at most 512 pixels, which comes to well under this.
 const PHOTO_MAX_BYTES = 512 * 1024;
 
-// The media id behind a photo the actor uploaded for their profile or a group. "" removes the photo.
-async function photoMedia(actor: string, src: string): Promise<{ id: string | null } | { error: ErrorCode }> {
+// The media id behind a photo the actor uploaded for their profile or a group. "" removes the photo. A sealed photo (a sealed
+// profile's, or an encrypted group's) is an encrypted file: the server can't see that it is a JPEG, only that it is no bigger
+// than one would be with its nonce and tag.
+async function photoMedia(actor: string, src: string, sealed = false): Promise<{ id: string | null } | { error: ErrorCode }> {
   if (src === "") return { id: null };
   const id = /^\/media\/([A-Za-z0-9_-]{8,64})$/.exec(src)?.[1];
   const row = id
     ? await one<{ owner_id: string; mime: string; size: number }>("SELECT owner_id, mime, size FROM media WHERE id = ?", [id])
     : undefined;
   if (!id || !row || row.owner_id !== actor) return { error: "media.photoNotUploaded" };
-  if (row.mime !== "image/jpeg") return { error: "media.photoUnusable" };
-  if (row.size > PHOTO_MAX_BYTES) return { error: "media.photoOverLimit" };
+  if (row.mime !== (sealed ? "application/octet-stream" : "image/jpeg")) return { error: "media.photoUnusable" };
+  if (row.size > PHOTO_MAX_BYTES + (sealed ? 28 : 0)) return { error: "media.photoOverLimit" };
   return { id };
+}
+
+// A sealed photo's change from a browser: the file it names and its sealed reference, or neither ("" for both) to remove it.
+function sealedPhotoChange(src: string, cipher: unknown): boolean {
+  if (cipher === "") return src === "";
+  return src !== "" && sealedTextOk(cipher);
 }
 
 // A replaced or removed photo is deleted, unless a profile or group still shows it.
@@ -1188,17 +1209,24 @@ async function commitChatPhoto(actor: string, op: Extract<Op, { type: "chatPhoto
   if (!row || row.kind === "direct") return failure("groups.photoGroupsOnly");
   if (!(await isMember(row.id, actor))) return failure("groups.notMember");
   if (!(await allowedIn(row, actor, "editInfo"))) return failure("groups.photoAdminsOnly");
-  const media = await photoMedia(actor, op.src);
+  // An encrypted group's new photo is an encrypted file, its reference sealed under the group's key (lib/e2e/group.ts). A plain
+  // photo it had before stays until it is changed; a new one must come sealed.
+  const sealed = isSealedGroup(row);
+  if (sealed && (op.cipher === undefined || !sealedPhotoChange(op.src, op.cipher))) return failure("e2e.badKeys");
+  if (!sealed && op.cipher !== undefined) return failure("e2e.badKeys");
+  const media = await photoMedia(actor, op.src, sealed);
   if ("error" in media) return failure(media.error);
   if (media.id === row.photo) return { ok: true };
-  await run("UPDATE chats SET photo = ? WHERE id = ?", [media.id, row.id]);
+  const cipher = sealed && media.id ? (op.cipher as string) : null;
+  await run("UPDATE chats SET photo = ?, photo_cipher = ? WHERE id = ?", [media.id, cipher, row.id]);
   const key = row.kind === "announcement" ? (media.id ? "channelPhotoChanged" : "channelPhotoRemoved") : media.id ? "photoChanged" : "photoRemoved";
   const actorName = await nameOf(actor);
   const line = (you: boolean): Line => (you ? { key: `${key}You` } : { key, vars: { who: actorName } });
   const base = systemMessage(row.id, actor, line(false));
-  const src = media.id ? `/media/${media.id}` : "";
+  // A sealed photo goes as its sealed reference only: each member's browser opens it into the path and the file's key.
+  const src = media.id && !sealed ? `/media/${media.id}` : "";
   await eachAtOnce(await memberIds(row.id), FAN_OUT, async (m) => {
-    await send(m, [{ type: "chatPhoto", chatId: row.id, src, message: lineFor(base, actor, m, line) }]);
+    await send(m, [{ type: "chatPhoto", chatId: row.id, src, message: lineFor(base, actor, m, line), ...(sealed ? { cipher: cipher ?? "" } : {}) }]);
   });
   await dropPhotoMedia(row.photo);
   return { ok: true };
@@ -1342,6 +1370,8 @@ async function commitRemoveMember(actor: string, op: Extract<Op, { type: "remove
   for (const m of remaining) {
     await send(m, [...(await usersOp(m, [op.userId])), { type: "removeMember", chatId: row.id, userId: op.userId, message: lineFor(base, actor, m, line) }]);
   }
+  // Someone removed may no longer share a chat with the people left, so each side's sealed profile may need a new key.
+  for (const m of [op.userId, ...remaining]) profileKeysChanged(m);
   await (await familyHooks()).membersChanged(row.id, [], [{ id: op.userId, how: "removed" }]);
   return { ok: true };
 }
@@ -1532,8 +1562,12 @@ export async function applySettings(actor: string, patch: SettingsPatch, clientI
   // A status privacy change applies to updates already shared: people it now leaves out lose them at once,
   // and people it now lets in get them.
   if (statusBefore) await statusAudienceChanged(actor, statusBefore);
-  // A privacy change takes effect at once: everyone who has this person on screen gets their view again.
-  if (privacy.length) for (const c of await audienceOf(actor)) await send(c, await usersOp(c, [actor]));
+  // A privacy change takes effect at once: everyone who has this person on screen gets their view again. A sealed profile's key
+  // may now have to reach more people, or be replaced so that someone left out can't read what comes next (profile-keys.ts).
+  if (privacy.length) {
+    for (const c of await audienceOf(actor)) await send(c, await usersOp(c, [actor]));
+    profileKeysChanged(actor);
+  }
   // Hiding your own last seen also hides other people's from you, so your own view is refreshed too.
   if ("lastSeen" in patch) {
     const known = Object.keys((await readDoc(actor))?.users ?? {}).filter((id) => id !== actor);
@@ -1585,8 +1619,10 @@ async function dispatch(actor: string, op: Op, clientId: string): Promise<Result
       await send(actor, [op], clientId);
       // Blocking works both ways for status updates: each side's leave the other's screen, and come back on unblock.
       await statusPairChanged(actor, op.userId, statusesBefore);
-      // Someone blocked stops seeing the photo, about and last seen; unblocking gives them back.
+      // Someone blocked stops seeing the photo, about and last seen; unblocking gives them back. A sealed profile's key is
+      // replaced, so they can't open anything the blocker changes after (lib/server/profile-keys.ts).
       if ((await readDoc(op.userId))?.users[actor]) await send(op.userId, await usersOp(op.userId, [actor]));
+      profileKeysChanged(actor);
       return { ok: true };
     }
 
@@ -1599,33 +1635,41 @@ async function dispatch(actor: string, op: Op, clientId: string): Promise<Result
 
     case "profile": {
       const name = op.name.trim().slice(0, 40);
-      const about = op.about.trim().slice(0, 140);
       if (!name) return failure("settings.nameEmpty");
+      // A sealed profile (lib/server/profile-keys.ts) takes its about line only sealed; the name stays plain, for search.
+      if ((await userRow(actor))?.profile_epoch != null) {
+        const aboutCipher = op.aboutCipher;
+        if (typeof aboutCipher !== "string" || (aboutCipher !== "" && !sealedTextOk(aboutCipher))) return failure("profile.locked");
+        await run("UPDATE users SET name = ?, about = '', about_cipher = ? WHERE id = ?", [name, aboutCipher || null, actor]);
+        await send(actor, [{ type: "profile", name, about: "", aboutCipher }], clientId);
+        for (const c of await audienceOf(actor)) await send(c, await usersOp(c, [actor]));
+        return { ok: true };
+      }
+      if (op.aboutCipher !== undefined) return failure("profile.keyChanged");
+      const about = op.about.trim().slice(0, 140);
       await run("UPDATE users SET name = ?, about = ? WHERE id = ?", [name, about, actor]);
       await send(actor, [{ type: "profile", name, about }], clientId);
       for (const c of await audienceOf(actor)) await send(c, await usersOp(c, [actor]));
       return { ok: true };
     }
 
-    case "photo": {
-      const media = await photoMedia(actor, op.src);
-      if ("error" in media) return failure(media.error);
-      const before = (await userRow(actor))?.photo ?? null;
-      await run("UPDATE users SET photo = ? WHERE id = ?", [media.id, actor]);
-      await send(actor, [{ type: "photo", src: media.id ? `/media/${media.id}` : "" }], clientId);
-      // Each person gets the photo only if the owner's privacy choice lets them see it.
-      for (const c of await audienceOf(actor)) await send(c, await usersOp(c, [actor]));
-      if (before !== media.id) await dropPhotoMedia(before);
-      return { ok: true };
-    }
-
+    case "photo":
     case "banner": {
-      // The banner is a wide picture above the photo. It uses the same upload and the same privacy rule as the photo.
-      const media = await photoMedia(actor, op.src);
+      // The banner is a wide picture above the photo. It uses the same upload and the same privacy rule as the photo. A sealed
+      // profile's photo is an encrypted file, and its reference goes sealed under the profile key: the owner's tabs open it.
+      const row = await userRow(actor);
+      const sealed = row?.profile_epoch != null;
+      const media = await photoMedia(actor, op.src, sealed);
       if ("error" in media) return failure(media.error);
-      const before = (await userRow(actor))?.banner ?? null;
-      await run("UPDATE users SET banner = ? WHERE id = ?", [media.id, actor]);
-      await send(actor, [{ type: "banner", src: media.id ? `/media/${media.id}` : "" }], clientId);
+      if (sealed && !sealedPhotoChange(op.src, op.cipher)) return failure("profile.locked");
+      if (!sealed && op.cipher !== undefined) return failure("profile.keyChanged");
+      const before = (op.type === "photo" ? row?.photo : row?.banner) ?? null;
+      const cipher = sealed && media.id ? (op.cipher as string) : null;
+      if (op.type === "photo") await run("UPDATE users SET photo = ?, photo_cipher = ? WHERE id = ?", [media.id, cipher, actor]);
+      else await run("UPDATE users SET banner = ?, banner_cipher = ? WHERE id = ?", [media.id, cipher, actor]);
+      const src = media.id && !sealed ? `/media/${media.id}` : "";
+      await send(actor, [sealed ? { type: op.type, src, cipher: cipher ?? "" } : { type: op.type, src }], clientId);
+      // Each person gets the photo only if the owner's privacy choice lets them see it.
       for (const c of await audienceOf(actor)) await send(c, await usersOp(c, [actor]));
       if (before !== media.id) await dropPhotoMedia(before);
       return { ok: true };
@@ -1681,14 +1725,15 @@ async function dispatch(actor: string, op: Op, clientId: string): Promise<Result
       if ((await isBlocked(partner, actor)) || (await isBlocked(actor, partner))) return failure("calls.blocked");
       if (!Number.isFinite(call.at)) return failure("calls.pickTime");
       if (call.media !== "voice" && call.media !== "video") return failure("calls.pickMedia");
-      const note = typeof call.note === "string" ? call.note.slice(0, 120) : "";
+      const notes = await callNotes(actor, partner, call);
+      if ("error" in notes) return notes;
       if (!(await chatRow(directId(actor, partner)))) {
         if (!(await mayMessage(partner, actor))) return failure("contacts.messagesRefused", { name: (await userRow(partner))?.name ?? "" });
         await ensureDirectChat(actor, partner);
       }
-      await send(actor, [{ type: "schedule", call: { ...call, note } }]);
+      await send(actor, [{ type: "schedule", call: { ...call, ...notes.mine } }]);
       // A supervised teen whose chat with this person waits for their parent's yes gets nothing of it (lib/server/family.ts).
-      if (!(await heldIn(directId(actor, partner))).has(partner)) await send(partner, [{ type: "schedule", call: { ...call, userId: actor, note } }]);
+      if (!(await heldIn(directId(actor, partner))).has(partner)) await send(partner, [{ type: "schedule", call: { ...call, userId: actor, ...notes.theirs } }]);
       return { ok: true };
     }
 
@@ -1696,8 +1741,10 @@ async function dispatch(actor: string, op: Op, clientId: string): Promise<Result
       const mine = (await readDoc(actor))?.scheduled.find((s) => s.id === op.call.id);
       if (!mine) return failure("calls.scheduledGone");
       const partner = mine.userId;
-      await send(actor, [{ type: "reschedule", call: { ...op.call, userId: partner } }]);
-      await send(partner, [{ type: "reschedule", call: { ...op.call, userId: actor } }]);
+      const notes = await callNotes(actor, partner, op.call);
+      if ("error" in notes) return notes;
+      await send(actor, [{ type: "reschedule", call: { ...op.call, userId: partner, ...notes.mine } }]);
+      await send(partner, [{ type: "reschedule", call: { ...op.call, userId: actor, ...notes.theirs } }]);
       return { ok: true };
     }
 
@@ -1873,6 +1920,21 @@ async function dispatch(actor: string, op: Op, clientId: string): Promise<Result
       if (LOCAL_OPS.has(op.type)) return { ok: true };
       return failure("sync.notAllowed");
   }
+}
+
+// A scheduled call's note as each of the two people keeps it. A sealed note (noteCipher, lib/e2e/flow.ts) is an envelope from
+// one of the actor's devices: each person keeps only the entries for their own devices, and the plain note is "". A plain note
+// (from a browser older than sealed notes) is kept as it was, cut to 120 characters.
+type CallNote = Pick<ScheduledCall, "note" | "noteCipher" | "noteFrom">;
+async function callNotes(actor: string, partner: string, call: Partial<ScheduledCall>): Promise<{ mine: CallNote; theirs: CallNote } | Failure> {
+  if (call.noteCipher === undefined || call.noteCipher === "") {
+    const note = typeof call.note === "string" ? call.note.slice(0, 120) : "";
+    return { mine: { note, noteCipher: undefined, noteFrom: undefined }, theirs: { note, noteCipher: undefined, noteFrom: undefined } };
+  }
+  const checked = await checkEnvelope(actor, call.noteCipher, MAX_SIGNAL_CHARS, true);
+  if (!checked.ok) return failure(checked.code);
+  const copy = (who: string): CallNote => ({ note: "", noteCipher: envelopeFor(checked.envelope, checked.owners, who), noteFrom: actor });
+  return { mine: copy(actor), theirs: copy(partner) };
 }
 
 // Reminders about messages and events (the Reminder type): an id the browser picks, a time, and the sealed rest.
@@ -2413,9 +2475,13 @@ async function insertAdds(actor: string, row: ChatRow, adds: string[], keyFor: (
   const names: string[] = [];
   for (const id of adds) names.push(await nameOf(id));
   const sys = systemMessage(row.id, actor, { key: "added", vars: { who, names } });
+  // Added to a community's announcement channel is added to the community: it shows in their Communities.
+  const community = row.kind === "announcement" && row.community_id ? await communityRow(row.community_id) : undefined;
   for (const m of members) {
     if (adds.includes(m)) {
-      await send(m, [...(await chatOps(m, row.id, [])), { type: "insert", message: withLine(sys, { key: "addedYouTo", vars: { who } }), bumpUnread: true }]);
+      // The channel comes first, so its key (which opens a sealed community's name) is there when the community is.
+      const joined: Op[] = community ? [{ type: "upsertCommunity", community: await communityFor(m, community) }] : [];
+      await send(m, [...(await chatOps(m, row.id, [])), ...joined, { type: "insert", message: withLine(sys, { key: "addedYouTo", vars: { who } }), bumpUnread: true }]);
     } else {
       const line = m === actor ? withLine(sys, { key: "addedYou", vars: { names } }) : sys;
       await send(m, [...(await usersOp(m, adds)), { type: "setMembers", chatId: row.id, memberIds: members, message: line }]);
@@ -2499,6 +2565,8 @@ export interface InvitePreview {
   keyCipher?: string;
   nameCipher?: string;
   descriptionCipher?: string;
+  // A sealed group photo's reference, for signed-in people holding the link.
+  photoCipher?: string;
 }
 
 // What a person sees before joining. Null when the link is wrong or has been reset.
@@ -2514,12 +2582,14 @@ export async function invitePreview(viewer: string | null, token: string): Promi
     name: sealed ? "" : row.name,
     description: sealed ? "" : row.description,
     hue: row.hue,
-    photo: viewer && row.photo ? `/media/${row.photo}` : "",
+    // A sealed photo goes as its sealed reference, which the link's key opens as it opens the name (lib/e2e/group.ts).
+    photo: viewer && row.photo && !row.photo_cipher ? `/media/${row.photo}` : "",
     memberCount: members.length,
     alreadyIn: !!viewer && members.includes(viewer),
     approval: row.join_approval === 1,
     requested,
     ...(sealed ? { keyCipher: link?.key_cipher ?? undefined, nameCipher: row.name_cipher ?? undefined, descriptionCipher: row.description_cipher ?? "" } : {}),
+    ...(viewer && row.photo_cipher ? { photoCipher: row.photo_cipher } : {}),
   };
 }
 
@@ -2650,6 +2720,8 @@ export async function leaveChat(actor: string, chatId: string): Promise<Result> 
     if (heir) ops.push({ type: "admin", chatId, userId: heir, value: true, message: m === heir ? crowned : null });
     await send(m, ops);
   }
+  // As with a removal: each side's sealed profile may need a new key now (lib/server/profile-keys.ts).
+  for (const m of [actor, ...remaining]) profileKeysChanged(m);
   await (await familyHooks()).membersChanged(chatId, [], [{ id: actor, how: "left" }]);
   return { ok: true };
 }
@@ -2664,6 +2736,9 @@ interface CommunityRow {
   announcement_chat_id: string;
   created_by: string;
   created_at: number;
+  // A sealed community's name and description (lib/e2e/group.ts). Null for one listed in Discover.
+  name_cipher?: string | null;
+  description_cipher?: string | null;
 }
 
 function communityRow(id: string): Promise<CommunityRow | undefined> {
@@ -2678,28 +2753,48 @@ async function communityFor(viewer: string, row: CommunityRow): Promise<Communit
     hue: row.hue,
     announcementChatId: row.announcement_chat_id,
     joined: await isMember(row.announcement_chat_id, viewer),
+    ...(row.name_cipher ? { nameCipher: row.name_cipher, descriptionCipher: row.description_cipher ?? "" } : {}),
   };
 }
 
-export async function createCommunity(actor: string, input: { name: string; description: string; hue: number }): Promise<Result & { communityId?: string }> {
-  const name = input.name.trim().slice(0, 60);
-  if (!name) return failure("community.nameMissing");
-  return tx(async (): Promise<Result & { communityId?: string }> => {
+// A new community's announcement channel id, as the browser made it (lib/e2e/group.ts newAnnouncementId).
+const ANNOUNCEMENT_ID = /^ann_[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+
+// A community is made private and sealed (`sealed`: its name and description sealed under its key, the key sealed to the maker's
+// other devices, and the id of its announcement channel, which the browser keeps the key under), or listed in Discover with a
+// plain name, so anyone can find it.
+export async function createCommunity(
+  actor: string,
+  input: { name: string; description: string; hue: number; sealed?: { nameCipher: string; descriptionCipher: string; keyEnvelope: string; announcementId: string } },
+): Promise<Result & { communityId?: string; announcementChatId?: string }> {
+  const sealed = input.sealed;
+  if (sealed && (!sealedTextOk(sealed.nameCipher) || (sealed.descriptionCipher !== "" && !sealedTextOk(sealed.descriptionCipher)) || !ANNOUNCEMENT_ID.test(sealed.announcementId))) {
+    return failure("e2e.badEnvelope");
+  }
+  const name = sealed ? "" : input.name.trim().slice(0, 60);
+  if (!sealed && !name) return failure("community.nameMissing");
+  const checked = sealed ? await keysFrom(actor, sealed.keyEnvelope, true) : ({ ok: true, keys: null } as const);
+  if (!checked.ok) return checked;
+  return tx(async (): Promise<Result & { communityId?: string; announcementChatId?: string }> => {
     const id = `cm_${randomUUID()}`;
-    const annId = `ann_${randomUUID()}`;
+    const annId = sealed ? sealed.announcementId : `ann_${randomUUID()}`;
+    if (sealed && (await chatRow(annId))) return failure("e2e.badEnvelope");
     const now = Date.now();
-    await run("INSERT INTO communities (id, name, description, hue, announcement_chat_id, created_by, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)", [
+    await run("INSERT INTO communities (id, name, description, hue, announcement_chat_id, created_by, created_at, name_cipher, description_cipher) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)", [
       id,
       name,
-      input.description.trim().slice(0, 300),
+      sealed ? "" : input.description.trim().slice(0, 300),
       input.hue,
       annId,
       actor,
       now,
+      sealed ? sealed.nameCipher : null,
+      sealed ? sealed.descriptionCipher : null,
     ]);
     // The announcements channel carries the community's name; screens label it "Announcements" in each
-    // reader's language (thread.channelSubtitle, groups.community.announcements).
-    await run("INSERT INTO chats (id, kind, name, description, hue, community_id, created_by, created_at) VALUES (?, 'announcement', ?, ?, ?, ?, ?, ?)", [
+    // reader's language (thread.channelSubtitle, groups.community.announcements). A sealed community's channel carries the same
+    // sealed name, under the same key, which is the channel's group key.
+    await run("INSERT INTO chats (id, kind, name, description, hue, community_id, created_by, created_at, name_cipher, description_cipher) VALUES (?, 'announcement', ?, ?, ?, ?, ?, ?, ?, ?)", [
       annId,
       name,
       "",
@@ -2707,10 +2802,14 @@ export async function createCommunity(actor: string, input: { name: string; desc
       id,
       actor,
       now,
+      sealed ? sealed.nameCipher : null,
+      sealed ? "" : null,
     ]);
-    await run("INSERT INTO chat_members (chat_id, user_id, role, joined_at) VALUES (?, ?, 'admin', ?)", [annId, actor, now]);
-    await send(actor, [{ type: "upsertCommunity", community: await communityFor(actor, (await communityRow(id))!) }, ...(await chatOps(actor, annId))]);
-    return { ok: true as const, communityId: id };
+    const [key, from] = keyColumns(checked.keys, actor, actor);
+    await run("INSERT INTO chat_members (chat_id, user_id, role, joined_at, key_envelope, key_from) VALUES (?, ?, 'admin', ?, ?, ?)", [annId, actor, now, key, from]);
+    // The channel first, so its key is at hand when the community's sealed name is opened.
+    await send(actor, [...(await chatOps(actor, annId)), { type: "upsertCommunity", community: await communityFor(actor, (await communityRow(id))!) }]);
+    return { ok: true as const, communityId: id, announcementChatId: annId };
   });
 }
 
@@ -2718,6 +2817,9 @@ export async function setCommunityMembership(actor: string, communityId: string,
   const row = await communityRow(communityId);
   // A community whose announcements are gone can't be joined: there is nothing to belong to.
   if (!row || (value && !(await one("SELECT id FROM chats WHERE id = ?", [row.announcement_chat_id])))) return failure("community.gone");
+  // A sealed community is private: nobody outside it can read its name, so people come in by being added (from its announcement
+  // channel's info, as a group's members are), not by joining it themselves.
+  if (value && row.name_cipher && !(await isMember(row.announcement_chat_id, actor))) return failure("community.private");
   return tx(async (): Promise<Result> => {
     const ann = row.announcement_chat_id;
     if (value) {
@@ -2739,9 +2841,10 @@ export async function setCommunityMembership(actor: string, communityId: string,
 }
 
 export async function listCommunities(viewer: string): Promise<(Community & { members: number })[]> {
-  // Only communities that still have their announcements: one without them has no members and nothing to join.
+  // Only communities that still have their announcements: one without them has no members and nothing to join. A sealed
+  // community isn't listed: its name is known only to its members.
   const rows = await all<CommunityRow>(
-    "SELECT c.* FROM communities c WHERE EXISTS (SELECT 1 FROM chats a WHERE a.id = c.announcement_chat_id) ORDER BY c.created_at DESC LIMIT 200",
+    "SELECT c.* FROM communities c WHERE c.name_cipher IS NULL AND EXISTS (SELECT 1 FROM chats a WHERE a.id = c.announcement_chat_id) ORDER BY c.created_at DESC LIMIT 200",
   );
   const out: (Community & { members: number })[] = [];
   for (const row of rows) {

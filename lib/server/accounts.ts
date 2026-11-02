@@ -5,7 +5,19 @@ import { listedBy, visibleTo } from "./contacts";
 import { randomToken, sha256 } from "./security";
 import { dropSessions, isOnline } from "./bus";
 import { businessCards } from "./business";
-import type { User, Visibility } from "../types";
+import type { SealedProfile, User, Visibility } from "../types";
+
+// The viewer's copy of each of these people's profile keys (lib/server/profile-keys.ts), for the current key only. Read here
+// rather than there, so this module needn't load that one's.
+async function keyCopiesFor(viewer: string, owners: string[]): Promise<Map<string, string>> {
+  const ids = owners.filter((id) => id !== viewer);
+  if (ids.length === 0) return new Map();
+  const rows = await all<{ owner_id: string; envelope: string }>(
+    "SELECT k.owner_id, k.envelope FROM profile_keys k JOIN users u ON u.id = k.owner_id WHERE k.viewer_id = ? AND k.owner_id = ANY(?::text[]) AND k.epoch = u.profile_epoch",
+    [viewer, ids],
+  );
+  return new Map(rows.map((r) => [r.owner_id, r.envelope]));
+}
 
 export const SESSION_COOKIE = "parley_session";
 const SESSION_DAYS = 90;
@@ -30,6 +42,25 @@ interface UserRow {
   lock_fails: number;
   lock_retry_at: number | null;
   totp_last_step: number | null;
+  // A sealed profile (lib/server/profile-keys.ts). Null epoch: a profile from before sealing, which is plain.
+  profile_epoch: number | null;
+  profile_vault: string | null;
+  about_cipher: string | null;
+  photo_cipher: string | null;
+  banner_cipher: string | null;
+}
+
+// What one viewer is given of a sealed profile: each sealed field their choices allow, their copy of the key (or, for the owner,
+// the key sealed under the vault key). The plain fields go as "" in its place.
+function sealedFor(row: Pick<UserRow, "profile_epoch" | "profile_vault" | "about_cipher" | "photo_cipher" | "banner_cipher">, self: boolean, aboutOk: boolean, photoOk: boolean, key: string | undefined): SealedProfile | undefined {
+  if (row.profile_epoch === null || row.profile_epoch === undefined) return undefined;
+  const out: SealedProfile = { epoch: Number(row.profile_epoch) };
+  if (aboutOk && row.about_cipher) out.about = row.about_cipher;
+  if (photoOk && row.photo_cipher) out.photo = row.photo_cipher;
+  if (photoOk && row.banner_cipher) out.banner = row.banner_cipher;
+  if (self && row.profile_vault) out.vault = row.profile_vault;
+  if (!self && key) out.key = key;
+  return out;
 }
 
 export async function userRow(id: string): Promise<UserRow | undefined> {
@@ -59,6 +90,10 @@ export async function userFor(viewerId: string, targetId: string): Promise<User 
   // A business profile is public, as "everyone" is: only someone the business has blocked doesn't get it.
   const business = (await businessCards([targetId])).get(targetId);
   const showBusiness = !!business && (self || (await may("everyone")));
+  const aboutOk = self || (await may(privacy.about));
+  const photoOk = self || (await may(privacy.photo));
+  // A sealed profile goes as its sealed fields, which only browsers holding the key can open (lib/e2e/profile.ts).
+  const sealed = sealedFor(row, self, aboutOk, photoOk, row.profile_epoch !== null ? (await keyCopiesFor(viewerId, [targetId])).get(targetId) : undefined);
   return {
     id: row.id,
     name: row.name,
@@ -66,14 +101,15 @@ export async function userFor(viewerId: string, targetId: string): Promise<User 
     // The number is for its owner alone; anyone else sees only that a person exists (search matches it on the server).
     phone: self ? row.phone ?? "" : "",
     hue: row.hue,
-    about: self || (await may(privacy.about)) ? row.about : "",
-    photo: row.photo && (self || (await may(privacy.photo))) ? `/media/${row.photo}` : "",
-    banner: row.banner && (self || (await may(privacy.photo))) ? `/media/${row.banner}` : "",
+    about: !sealed && aboutOk ? row.about : "",
+    photo: !sealed && row.photo && photoOk ? `/media/${row.photo}` : "",
+    banner: !sealed && row.banner && photoOk ? `/media/${row.banner}` : "",
     online: self ? true : (await isOnline(targetId)) && seen,
     lastSeen: self || !seen || reciprocal ? null : row.last_seen,
     isMe: self,
     ...(row.id.startsWith("gu_") ? { guest: true } : {}),
     ...(showBusiness ? { business } : {}),
+    ...(sealed ? { sealed } : {}),
   };
 }
 
@@ -84,13 +120,15 @@ export async function usersFor(viewerId: string, targetIds: Iterable<string>): P
   const ids = [...new Set(targetIds)];
   if (ids.length === 0) return [];
   const others = ids.filter((id) => id !== viewerId);
-  const [rows, privacy, blockedBy, listing, businesses] = await Promise.all([
-    all<UserRow>("SELECT id, handle, phone, name, about, hue, photo, banner, last_seen FROM users WHERE id = ANY(?::text[])", [ids]),
+  const [rows, privacy, blockedBy, listing, businesses, keys] = await Promise.all([
+    all<UserRow>("SELECT id, handle, phone, name, about, hue, photo, banner, last_seen, profile_epoch, profile_vault, about_cipher, photo_cipher, banner_cipher FROM users WHERE id = ANY(?::text[])", [ids]),
     docPrivacies([...others, viewerId]),
     others.length ? all<{ user_id: string }>("SELECT user_id FROM blocks WHERE blocked_id = ? AND user_id = ANY(?::text[])", [viewerId, others]) : [],
     // The people who have the viewer on their contact list (contacts.ts isContact, asked of every owner at once).
     others.length ? listedBy(viewerId) : [],
     businessCards(ids),
+    // The viewer's copy of each sealed profile's key (lib/server/profile-keys.ts).
+    keyCopiesFor(viewerId, others),
   ]);
   const byId = new Map(rows.map((r) => [r.id, r]));
   const blocked = new Set(blockedBy.map((r) => r.user_id));
@@ -107,21 +145,24 @@ export async function usersFor(viewerId: string, targetIds: Iterable<string>): P
     const may = (rule: Visibility) => self || (rule !== "nobody" && !blocked.has(id) && (rule === "everyone" || listed.has(id)));
     const seen = may(rules.lastSeen);
     const photoOk = may(rules.photo);
+    const aboutOk = may(rules.about);
     const business = may("everyone") ? businesses.get(id) : undefined;
+    const sealed = sealedFor(row, self, aboutOk, photoOk, keys.get(id));
     out.push({
       id: row.id,
       name: row.name,
       handle: row.handle,
       phone: self ? row.phone ?? "" : "",
       hue: row.hue,
-      about: may(rules.about) ? row.about : "",
-      photo: row.photo && photoOk ? `/media/${row.photo}` : "",
-      banner: row.banner && photoOk ? `/media/${row.banner}` : "",
+      about: !sealed && aboutOk ? row.about : "",
+      photo: !sealed && row.photo && photoOk ? `/media/${row.photo}` : "",
+      banner: !sealed && row.banner && photoOk ? `/media/${row.banner}` : "",
       online: self ? true : (online.get(id) ?? false) && seen,
       lastSeen: self || !seen || (!self && reciprocal) ? null : row.last_seen,
       isMe: self,
       ...(row.id.startsWith("gu_") ? { guest: true } : {}),
       ...(business ? { business } : {}),
+      ...(sealed ? { sealed } : {}),
     });
   }
   return out;

@@ -73,6 +73,7 @@ import { useI18n } from "./i18n";
 import type { Translate } from "@/lib/i18n";
 import { StatusAction, StatusScreen } from "./status-screen";
 import { GroupEncryptionSheet, SafetyNumberSheet, useKeyNotices } from "./safety-number";
+import { KeyHoldPanel, useKeyHold, useReleaseHeld } from "./key-hold";
 
 const FIVE_MIN = 5 * 60_000;
 // The space between the composer and the emoji panel above it (its mb-2, composer.tsx).
@@ -305,6 +306,10 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
   // When the other person's safety number changed, as this device saw it: a line in the chat for each (Security notifications).
   const keyPartner = chat?.kind === "direct" ? partnerOf(chat, state.me.id) : undefined;
   const keyNotices = useKeyNotices(keyPartner && keyPartner !== state.me.id && state.settings.securityAlerts !== false ? keyPartner : undefined);
+  // A verified contact's new safety number holds messages to them here (Settings → Account → Security, key-hold.tsx), and
+  // what waited goes once the hold ends.
+  const held = useKeyHold(keyPartner && keyPartner !== state.me.id && state.settings.verifiedHold === true ? keyPartner : undefined);
+  useReleaseHeld(chatId, held);
   // The chat's messages, with its calls among them where they rang (WhatsApp's "Missed voice call", "Voice call · 16 sec"),
   // and the safety number lines where they happened.
   const messages = useMemo(() => {
@@ -1445,6 +1450,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
             <AnimatePresence initial={false}>
               {voiceLive && <VoiceChatDock key="voice-chat" chat={chat} />}
               {request && <RequestPanel key="request" chat={chat} actions={requestActions} />}
+              {held !== null && partner && !request && <KeyHoldPanel key="key-hold" chat={chat} partner={partner.id} name={partner.name.split(" ")[0]} onCheck={() => setCryptoOpen(true)} />}
             </AnimatePresence>
             {!blocked && canPost && !adminsOnly && <Composer key={chat.id} chat={chat} replyTo={replyTo} onCancelReply={() => setReplyTo(null)} editing={editing} onCancelEdit={() => setEditing(null)} />}
           </div>

@@ -3,18 +3,19 @@
 import Link from "next/link";
 import { useEffect, useEffectEvent, useRef, useState, type FormEvent, type ReactNode } from "react";
 import * as motion from "motion/react-m";
-import { ArrowLeft, Megaphone, Users, LogOut, Plus, Hash } from "lucide-react";
+import { ArrowLeft, Megaphone, Users, LogOut, Plus, Hash, Globe, Lock, UserPlus } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { discoverCommunities, groupsInCommunity, joinCommunity, newCommunity } from "@/app/actions";
+import { newAnnouncementId, rememberGroupKey, sealNewCommunity } from "@/lib/e2e/group";
 import { hueFor, hueGradient } from "@/lib/hues";
 import type { Community } from "@/lib/types";
 import { useApp, useCalmMotion } from "./provider";
-import { Button, Empty, IconButton, Row, Sheet, spring, Group as UiGroup, stagger, useFirstShow, Loading, ConfirmSheet, useIsSplit, usePrefersReducedMotion } from "./ui";
+import { Button, Empty, IconButton, Row, Sheet, Switch, spring, Group as UiGroup, stagger, useFirstShow, Loading, ConfirmSheet, useIsSplit, usePrefersReducedMotion } from "./ui";
 import { Column, ScrollPage } from "./shell";
 import { PUSHED, PullEdge, usePush } from "./screen-push";
 import { cn } from "@/lib/cn";
 import { useI18n } from "./i18n";
-import { answered, type Failure } from "@/lib/i18n/errors";
+import { answered, failure, type Failure } from "@/lib/i18n/errors";
 
 type Discoverable = Community & { members: number };
 
@@ -37,15 +38,31 @@ function CreateCommunity({ open, onClose }: { open: boolean; onClose: () => void
   const router = useRouter();
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
+  // Listed in Discover: anyone can find and join it, so its name stays plain. Off (the default): private, and sealed.
+  const [listed, setListed] = useState(false);
   const [busy, setBusy] = useState(false);
   // The refusal itself, not its words, so it follows a change of language.
   const [error, setError] = useState<Pick<Failure, "error" | "code" | "vars"> | null>(null);
+
+  // A private community's name and description are sealed under a key of its own, kept here under its announcement channel
+  // before the server hears of it (lib/e2e/group.ts), so the community opens here at once.
+  const make = async (): Promise<Awaited<ReturnType<typeof newCommunity>>> => {
+    if (listed) return answered(() => newCommunity({ name, description, hue: hueFor(name) }));
+    const sealed = await sealNewCommunity(name.trim(), description).catch(() => null);
+    if (!sealed) return failure("e2e.badKeys");
+    const announcementId = newAnnouncementId();
+    await rememberGroupKey(announcementId, sealed.key);
+    // The colour is not from the name, which the server doesn't know.
+    return answered(() =>
+      newCommunity({ name: "", description: "", hue: hueFor(crypto.randomUUID()), sealed: { nameCipher: sealed.nameCipher, descriptionCipher: sealed.descriptionCipher, keyEnvelope: sealed.keyEnvelope, announcementId } }),
+    );
+  };
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     setBusy(true);
     setError(null);
-    const res = await answered(() => newCommunity({ name, description, hue: hueFor(name) }));
+    const res = await make();
     setBusy(false);
     if (!res.ok) return setError(res);
     await sync();
@@ -59,6 +76,17 @@ function CreateCommunity({ open, onClose }: { open: boolean; onClose: () => void
       <form onSubmit={submit} className="flex flex-col gap-3 px-5 pt-1 pb-6">
         <input required value={name} onChange={(e) => setName(e.target.value)} maxLength={60} placeholder={t("groups.community.name")} aria-label={t("groups.community.name")} dir="auto" className="field h-14 rounded-2xl px-4 text-[16px] outline-none placeholder:text-muted-foreground" />
         <textarea value={description} onChange={(e) => setDescription(e.target.value)} maxLength={300} rows={3} placeholder={t("groups.community.about")} aria-label={t("groups.community.description")} dir="auto" className="field resize-none rounded-2xl px-4 py-3 text-[15px] outline-none placeholder:text-muted-foreground" />
+        {/* Private and sealed, or listed in Discover: one switch, with what each means said under it. */}
+        <div className="glass flex min-h-[60px] items-center gap-3 rounded-2xl ps-4 pe-3.5 py-3">
+          <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-[12px] bg-foreground/[0.06] text-foreground">
+            {listed ? <Globe size={18} strokeWidth={1.9} /> : <Lock size={17} strokeWidth={2} />}
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-[15px] leading-snug font-medium">{t("groups.community.listed")}</span>
+            <span className="mt-0.5 block text-[12.5px] leading-snug text-muted-foreground">{listed ? t("groups.community.listedOn") : t("groups.community.listedOff")}</span>
+          </span>
+          <Switch checked={listed} onChange={setListed} label={t("groups.community.listed")} />
+        </div>
         <p className="px-1 text-[13px] leading-relaxed text-muted-foreground">{t("groups.community.note")}</p>
         {error && <p role="alert" className="px-1 text-[13.5px] text-(--danger)">{errorText(error)}</p>}
         <Button type="submit" className="mt-1 w-full" disabled={!name.trim() || busy}>
@@ -234,6 +262,7 @@ export function CommunityDetail({ id }: { id: string }) {
   const groups = state.chats.filter((c) => c.communityId === community.id && c.kind === "group" && !c.exited);
   const joinable = (open ?? []).filter((g) => !g.joined);
   const members = announcement?.memberIds.length ?? 0;
+  const sealed = community.nameCipher !== undefined;
 
   // An encrypted group's name is not known to someone outside it, so it is shown as the placeholder (lib/server/engine.ts communityGroups).
   const nameOf = (g: { name: string; encrypted: boolean }) => (g.encrypted ? t("chats.palette.group") : g.name);
@@ -264,12 +293,22 @@ export function CommunityDetail({ id }: { id: string }) {
             <p className="mt-1 text-[13.5px] text-white/85">
               {t("groups.community.members", { count: members })} · {t("groups.community.groups", { count: groups.length + (announcement ? 1 : 0) })}
             </p>
+            {/* A private community's name and description are sealed (lib/e2e/group.ts): said once, quietly, under its name. */}
+            {sealed && (
+              <p className="mt-1.5 flex items-center gap-1.5 text-[12.5px] text-white/80">
+                <Lock size={12} strokeWidth={2.2} aria-hidden /> {t("groups.community.privateNote")}
+              </p>
+            )}
           </div>
         </div>
         {community.description && <p className="px-2 pt-4 text-[15px] leading-relaxed text-muted-foreground" dir="auto">{community.description}</p>}
 
         <UiGroup title={t("groups.community.groupsTitle")} className="mt-6">
           {announcement && <Row icon={Megaphone} title={announcement.name} subtitle={t("groups.community.announcements")} href={`/chats/${announcement.id}`} />}
+          {/* People come into a private community by being added to its announcements, by its admins. */}
+          {sealed && announcement && announcement.admins.includes(state.me.id) && (
+            <Row icon={UserPlus} title={t("groups.community.addMembers")} subtitle={t("groups.community.addMembersSub")} href={`/chats/${announcement.id}/info`} />
+          )}
           {groups.map((g) => (
             <Row key={g.id} icon={Hash} title={g.name} subtitle={t("groups.community.members", { count: g.memberIds.length })} href={`/chats/${g.id}`} />
           ))}

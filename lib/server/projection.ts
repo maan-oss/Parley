@@ -61,7 +61,10 @@ export async function projectBase(userId: string): Promise<{ state: State; rev: 
   const chats = doc.chats.map(withScreen).map((c) => {
     if (c.kind === "direct") return c;
     const fields = groups.get(c.id);
-    return fields ? { ...c, ...fields } : { ...c, photo: "" };
+    // A sealed photo's reference comes only from the chat as it is now, and only for its members.
+    const { photoCipher: _, ...rest } = c;
+    void _;
+    return fields ? { ...rest, ...fields } : { ...rest, photo: "" };
   });
   // Applying the fresh profiles also refreshes each one-to-one chat's name, colour and photo.
   const state = reduce({ ...doc, chats, statuses, users: {} }, { type: "upsertUsers", users });

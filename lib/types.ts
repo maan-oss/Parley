@@ -77,6 +77,24 @@ export interface User {
   // A business account's public profile (lib/business.ts): category, hours, greeting and away notes, and how many catalogue
   // items it has. Missing for everyone else, and when the business has blocked this viewer.
   business?: BusinessCard;
+  // A sealed profile (lib/e2e/profile.ts): the server sends "" for about, photo and banner, and these instead, which the
+  // browser opens with the person's profile key. Missing for a profile from before sealing, which is plain.
+  sealed?: SealedProfile;
+}
+
+// What the server gives one viewer of a sealed profile. Each field is there only when the owner's privacy choice lets this
+// viewer see it.
+export interface SealedProfile {
+  // Which of the owner's profile keys these are sealed under. A new one is made when someone has to lose the old one.
+  epoch: number;
+  about?: string;
+  // The photo's and banner's references, each with its file's key.
+  photo?: string;
+  banner?: string;
+  // This viewer's copy of the key, sealed to their devices by one of the owner's. Missing until the owner's browser has sent it.
+  key?: string;
+  // The owner's own copy: the key sealed under the account's vault key, for their own devices.
+  vault?: string;
 }
 
 // One photo inside an album message. Every src is an uploaded file on the server.
@@ -378,6 +396,9 @@ export interface Chat {
   nameCipher?: string;
   // "" when the group has no description.
   descriptionCipher?: string;
+  // An encrypted group's photo: its reference and its file's key, sealed under the group's key (lib/e2e/group.ts). The server
+  // sends "" for `photo`; the browser fills it in from this. "" when the group has no photo; missing for a plain photo.
+  photoCipher?: string;
   // This person's envelope for the group's key, and who sealed it. "" when this person has no key yet.
   keyEnvelope?: string;
   keyFrom?: Id;
@@ -569,7 +590,12 @@ export interface ScheduledCall {
   userId: Id;
   media: CallMedia;
   at: number;
+  // The note, as this browser shows it. A sealed note (noteCipher) has "" here on the server, and the browser opens it.
   note: string;
+  // The note sealed to the two people's devices, as a message is (lib/e2e/flow.ts), and who sealed it. Missing for no note,
+  // and for a note from before notes were sealed, which stays plain.
+  noteCipher?: string;
+  noteFrom?: Id;
 }
 
 // A reminder to call someone back, set on a call they missed (its bubble in the chat, or the Calls tab): at `at` Parley
@@ -600,6 +626,11 @@ export interface Community {
   hue: number;
   announcementChatId: Id;
   joined: boolean;
+  // A sealed community: its name and description under the community's key, which is its announcement channel's group key
+  // (lib/e2e/group.ts). The server keeps "" for the plain ones, and the browser fills them in. Missing for a community listed in
+  // Discover, whose name is plain so that anyone can find it.
+  nameCipher?: string;
+  descriptionCipher?: string;
 }
 
 export interface Settings {
@@ -707,6 +738,10 @@ export interface Settings {
   // Settings → Account → Security notifications: an alert on the person's other devices when the account signs in on a new one
   // (lib/server/sign-in-alert.ts), and a line in a chat when the other person's safety number changes.
   securityAlerts: boolean;
+  // Settings → Account → Security → Hold messages on a new safety number: when a contact you verified has a new safety number,
+  // messages to them wait in that chat until you check it again or choose Send anyway (lib/e2e/key-notices.ts). Strict mode
+  // turns it on.
+  verifiedHold?: boolean;
   // Settings → Privacy → Strict mode (lib/strict-mode.ts), and what the settings it changes were before it was turned on.
   strictMode?: boolean;
   strictBefore?: import("./strict-mode").StrictBefore;

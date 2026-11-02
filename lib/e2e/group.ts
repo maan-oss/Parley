@@ -9,10 +9,11 @@
 import { grantGroupKey, groupDevices, inviteLink, ownDevices } from "@/app/actions";
 import { failure, type Failure } from "@/lib/i18n/errors";
 import { t, type Lang } from "@/lib/i18n";
-import type { Chat, Id } from "../types";
+import type { Chat, Community, Id } from "../types";
 import { ENVELOPE_VERSION, type Payload } from "./envelope";
 import { E2EError, openEnvelope, plainFor, rememberPlain, sealKeyFor } from "./client";
 import { newKey, openWith, sealWith } from "./secret";
+import { openPhotoRef, sealPhotoRef } from "./photo-ref";
 
 const cacheId = (chatId: string) => `group:${chatId}`;
 
@@ -48,15 +49,29 @@ export async function openGroupText(key: string, cipher: string): Promise<string
   return typeof value === "string" ? value : null;
 }
 
-// A chat as this browser shows it. An encrypted group gets its name and description from its sealed copies, opened with its key.
-// Without the key the name is the placeholder "Group" (the same word the screens use for a group in general); a legacy chat is
-// returned as it is.
+// A chat as this browser shows it. An encrypted group gets its name and description from its sealed copies, opened with its key,
+// and its photo from its sealed reference (lib/e2e/photo-ref.ts). Without the key the name is the placeholder "Group" (the same
+// word the screens use for a group in general) and the photo its initials; a legacy chat is returned as it is.
 export async function openChatText<C extends Chat>(chat: C, lang: Lang): Promise<C> {
   if (!isEncryptedGroup(chat)) return chat;
   const key = await groupKeyOf(chat);
   const name = key && chat.nameCipher ? await openGroupText(key, chat.nameCipher) : null;
   const description = key && chat.descriptionCipher ? await openGroupText(key, chat.descriptionCipher) : null;
-  return { ...chat, name: name ?? t(lang, "chats.palette.group"), description: description ?? "" };
+  const opened = { ...chat, name: name ?? t(lang, "chats.palette.group"), description: description ?? "" };
+  if (chat.photoCipher === undefined) return opened;
+  return { ...opened, photo: (key && chat.photoCipher ? await openGroupPhoto(key, chat.id, chat.photoCipher) : null) ?? "" };
+}
+
+// A group's photo: its reference opened with the group's key, and the file's key kept for the service worker. Null when it doesn't open.
+export function openGroupPhoto(key: string, chatId: string, cipher: string): Promise<string | null> {
+  return openPhotoRef(key, `group:${chatId}`, cipher);
+}
+
+// The sealed reference to a new photo of an encrypted group, uploaded encrypted by this browser. Null when this browser doesn't
+// hold the group's key or the file's.
+export async function sealGroupPhoto(chat: Pick<Chat, "id" | "keyEnvelope" | "keyFrom">, src: string): Promise<string | null> {
+  const key = await groupKeyOf(chat);
+  return key ? sealPhotoRef(key, `group:${chat.id}`, src) : null;
 }
 
 // A group's name or description change: the plain fields, or the sealed copies (nameCipher, descriptionCipher) of an encrypted group.
@@ -212,16 +227,52 @@ export async function sealNewGroup(name: string, description: string, memberIds:
   return { key, nameCipher, descriptionCipher, keyEnvelope };
 }
 
-// An invite preview's name and description, opened with the link's key from the fragment. Null where it can't be read.
+// An invite preview's name, description and photo, opened with the link's key from the fragment. Null where it can't be read.
 export async function openInvitePreview(
   linkKey: string | null,
-  preview: { keyCipher?: string; nameCipher?: string; descriptionCipher?: string },
-): Promise<{ key: string; name: string; description: string } | null> {
+  preview: { chatId?: string; keyCipher?: string; nameCipher?: string; descriptionCipher?: string; photoCipher?: string },
+): Promise<{ key: string; name: string; description: string; photo: string } | null> {
   if (!linkKey || !preview.keyCipher) return null;
   const key = await openWith<string>(linkKey, preview.keyCipher);
   if (typeof key !== "string") return null;
   const name = preview.nameCipher ? await openGroupText(key, preview.nameCipher) : null;
   const description = preview.descriptionCipher ? await openGroupText(key, preview.descriptionCipher) : null;
   if (name === null) return null;
-  return { key, name, description: description ?? "" };
+  const photo = preview.photoCipher && preview.chatId ? await openGroupPhoto(key, preview.chatId, preview.photoCipher) : null;
+  return { key, name, description: description ?? "", photo: photo ?? "" };
+}
+
+// ----- Communities -----
+
+// A community made from now on is sealed: its name and description under a key of its own, K_C, which is its announcement
+// channel's group key (the channel's sealed name is the same text). Members get K_C the way a group's members get K_G, through
+// their membership of the channel. A community listed in Discover keeps a plain name, so anyone can find it.
+
+// The id of a new community's announcement channel, made here so the browser can keep the community's key under it before
+// the server has answered.
+export function newAnnouncementId(): string {
+  return `ann_${crypto.randomUUID()}`;
+}
+
+// A new community's sealed name and description, under a new key, and the key sealed to this person's other devices.
+export async function sealNewCommunity(name: string, description: string): Promise<{ key: string; nameCipher: string; descriptionCipher: string; keyEnvelope: string }> {
+  const key = newKey();
+  const nameCipher = await sealWith(key, name);
+  const descriptionCipher = description.trim() ? await sealWith(key, description.trim()) : "";
+  return { key, nameCipher, descriptionCipher, keyEnvelope: await ownKeyEnvelope(key) };
+}
+
+// A community as this browser shows it: a sealed one's name and description opened with its announcement channel's key, or the
+// placeholder name without it. `channel` is the announcement channel as this browser has it, when it has it.
+export async function openCommunity(c: Community, channel: Chat | undefined, lang: Lang): Promise<Community> {
+  if (c.nameCipher === undefined) return c;
+  const key = channel ? await groupKeyOf(channel) : await keptGroupKey(c.announcementChatId);
+  const name = key && c.nameCipher ? await openGroupText(key, c.nameCipher) : null;
+  const description = key && c.descriptionCipher ? await openGroupText(key, c.descriptionCipher) : null;
+  return { ...c, name: name ?? t(lang, "groups.community.sealedName"), description: description ?? "" };
+}
+
+// Whether a community shows the placeholder name: sealed, and this browser hasn't opened it yet.
+export function communityWaiting(c: Community, lang: Lang): boolean {
+  return c.nameCipher !== undefined && c.name === t(lang, "groups.community.sealedName");
 }

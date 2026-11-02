@@ -1055,6 +1055,39 @@ export const SCHEMA = `
   );
   CREATE INDEX IF NOT EXISTS business_items_owner ON business_items(owner_id, position);
 
+  -- Sealed profiles (lib/e2e/profile.ts, lib/server/profile-keys.ts). The about line, and the photo's and banner's references
+  -- (each with its file's key), sealed under the person's profile key, which the server never holds. profile_epoch counts the
+  -- keys: a new one each time someone has to lose the old one. Null for a profile from before this, which keeps its plain about
+  -- line and photo until its owner's browser seals it. profile_vault is the key sealed under the account's vault key, for the
+  -- owner's own devices. photo and banner still name the stored files (ciphertext), so the media route can refuse them to anyone
+  -- the owner's choice leaves out.
+  ALTER TABLE users ADD COLUMN IF NOT EXISTS profile_epoch BIGINT;
+  ALTER TABLE users ADD COLUMN IF NOT EXISTS profile_vault TEXT;
+  ALTER TABLE users ADD COLUMN IF NOT EXISTS about_cipher TEXT;
+  ALTER TABLE users ADD COLUMN IF NOT EXISTS photo_cipher TEXT;
+  ALTER TABLE users ADD COLUMN IF NOT EXISTS banner_cipher TEXT;
+  -- Who holds which profile key: one row per person the owner's browser sent it to, with their copy of the envelope (only the
+  -- entries for their devices) and the devices it covers, so a device they add later is sent it again. Every row is for the
+  -- current epoch: a new key removes them all.
+  CREATE TABLE IF NOT EXISTS profile_keys (
+    owner_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    viewer_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    epoch BIGINT NOT NULL,
+    envelope TEXT NOT NULL,
+    devices TEXT NOT NULL,
+    created_at BIGINT NOT NULL,
+    PRIMARY KEY (owner_id, viewer_id)
+  );
+  CREATE INDEX IF NOT EXISTS profile_keys_viewer ON profile_keys(viewer_id);
+
+  -- A sealed group photo (lib/e2e/group.ts): the photo's reference and its file's key, sealed under the group's key. chats.photo
+  -- still names the stored file (ciphertext), so only members are given it and a replaced one is deleted. Null for a plain photo.
+  ALTER TABLE chats ADD COLUMN IF NOT EXISTS photo_cipher TEXT;
+  -- A sealed community: its name and description under the community's key, which is its announcement channel's group key
+  -- (the channel's chats.name_cipher holds the same sealed name). Null for a community listed in Discover, whose name is plain.
+  ALTER TABLE communities ADD COLUMN IF NOT EXISTS name_cipher TEXT;
+  ALTER TABLE communities ADD COLUMN IF NOT EXISTS description_cipher TEXT;
+
 `;
 
 let migrated: Promise<void> | undefined;

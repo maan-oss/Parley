@@ -2,7 +2,9 @@
 // fingerprint of their keys. When the fingerprint changes (they signed in on a new phone or browser, or one was removed), the
 // chat with them gets a line saying their safety number changed, and a check made against the old number no longer counts.
 // A person this browser has marked verified (by scanning their code, or comparing the digits) is kept here as the number that
-// was verified, so the chat can say whether it still stands. All of it stays on this device.
+// was verified, so the chat can say whether it still stands. When a verified person's number changes, a hold is kept too:
+// with Hold messages on a new safety number on (strict mode turns it on), messages to them wait until it is checked again or
+// sent anyway (components/parley/key-hold.tsx). All of it stays on this device.
 import { deleteItem, getItem, setItem } from "./store";
 
 export const KEYS_EVENT = "parley:keys";
@@ -26,7 +28,26 @@ export async function noteDeviceKeys(userId: string, devices: Keyed[]): Promise<
   if (before === undefined) return;
   const list = (await getItem<number[]>("kv", `keyNotices:${userId}`)) ?? [];
   await setItem("kv", `keyNotices:${userId}`, [...list, Date.now()].slice(-MAX_NOTICES));
+  // Someone verified whose number changed: messages to them wait (when that setting is on) until it is checked again or the
+  // person chooses Send anyway. The hold is noted whatever the setting, so turning it on later still holds an unchecked change.
+  if ((await getItem<string>("kv", `verified:${userId}`)) !== undefined) await setItem("kv", `held:${userId}`, Date.now());
   await deleteItem("kv", `verified:${userId}`);
+  if (typeof window !== "undefined") window.dispatchEvent(new CustomEvent(KEYS_EVENT, { detail: userId }));
+}
+
+// When a verified contact's safety number changed and hasn't been checked since, or null. Messages to them wait while it stands
+// and Settings → Account → Security → Hold messages on a new safety number is on (lib/e2e/client.ts, sealForDirect).
+export async function heldSince(userId: string): Promise<number | null> {
+  return (await getItem<number>("kv", `held:${userId}`)) ?? null;
+}
+
+export async function isHeld(userId: string): Promise<boolean> {
+  return (await heldSince(userId)) !== null;
+}
+
+// Send anyway: the person has seen the change and lets messages go to the new keys without checking them.
+export async function releaseHold(userId: string): Promise<void> {
+  await deleteItem("kv", `held:${userId}`);
   if (typeof window !== "undefined") window.dispatchEvent(new CustomEvent(KEYS_EVENT, { detail: userId }));
 }
 
@@ -40,9 +61,12 @@ export async function verifiedNumber(userId: string): Promise<string | null> {
   return (await getItem<string>("kv", `verified:${userId}`)) ?? null;
 }
 
+// Verifying the number again ends a hold on it.
 export async function setVerified(userId: string, digits: string | null): Promise<void> {
-  if (digits) await setItem("kv", `verified:${userId}`, digits);
-  else await deleteItem("kv", `verified:${userId}`);
+  if (digits) {
+    await setItem("kv", `verified:${userId}`, digits);
+    await deleteItem("kv", `held:${userId}`);
+  } else await deleteItem("kv", `verified:${userId}`);
   if (typeof window !== "undefined") window.dispatchEvent(new CustomEvent(KEYS_EVENT, { detail: userId }));
 }
 

@@ -103,10 +103,17 @@ export function mergeDelta(state: State, opened: OpenedDelta, now: number): Stat
   }
   const withMore = more.size ? chats.map((c) => (more.has(c.id) ? { ...c, historyMore: more.get(c.id) } : c)) : chats;
   messages = prune(messages, withMore, now);
+  // A one-to-one chat shows the other person's photo as this browser has them (a sealed one opened here, lib/e2e/profile.ts):
+  // the chat's own photo isn't compared (lib/sync-hash.ts), so a newer person in this delta brings it up to date.
+  const shown = withMore.map((c) => {
+    if (c.kind !== "direct") return c;
+    const partner = users[c.memberIds.find((id) => id !== state.me.id) ?? ""];
+    return partner && c.photo !== partner.photo ? { ...c, photo: partner.photo } : c;
+  });
 
   const next: State = {
     ...state,
-    chats: withMore,
+    chats: shown,
     users,
     statuses: mergeList(state.statuses, opened.statuses),
     calls: mergeList(state.calls, delta.calls),

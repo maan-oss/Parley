@@ -11,7 +11,7 @@ import { parseLang, t } from "../i18n";
 import { noticeText } from "../notices";
 import { stickerGlyph } from "../stickers";
 import type { ZipEntry } from "./zip";
-import type { Id, Message, Meta, State } from "../types";
+import type { Community, Id, Message, Meta, State } from "../types";
 
 // "Download my data": one ZIP with parley-data.json (profile, settings, chats with every message, calls,
 // the statuses you posted) and a media folder with the files you can see: everything you uploaded, and the
@@ -102,6 +102,12 @@ async function visibleMedia(userId: Id, doc: State, ownPhoto: string | null): Pr
 interface BuiltExport {
   filename: string;
   entries: ZipEntry[];
+}
+
+// A community's name as the export can give it: a sealed one (lib/e2e/group.ts) is known only to its members' browsers.
+function communityName(c: Community | undefined): string | undefined {
+  if (!c) return undefined;
+  return c.nameCipher !== undefined ? "(encrypted)" : c.name;
 }
 
 export async function buildExport(userId: Id): Promise<BuiltExport | null> {
@@ -215,7 +221,8 @@ export async function buildExport(userId: Id): Promise<BuiltExport | null> {
       name: row.name,
       username: row.handle,
       phone: row.phone,
-      about: row.about,
+      // A sealed about line (lib/e2e/profile.ts) is kept only sealed, so the export can't read it.
+      about: row.about_cipher ? "(encrypted)" : row.about,
       photoFile: row.photo ? files.get(row.photo)?.path ?? null : null,
       createdAt: iso(row.created_at),
       usernameChangedAt: iso(row.handle_changed_at),
@@ -228,7 +235,7 @@ export async function buildExport(userId: Id): Promise<BuiltExport | null> {
       description: c.descriptionCipher ? "(encrypted)" : c.description,
       members: await many(c.memberIds, personOf),
       admins: await handles(c.admins),
-      community: c.communityId ? doc.communities.find((x) => x.id === c.communityId)?.name ?? c.communityId : null,
+      community: c.communityId ? communityName(doc.communities.find((x) => x.id === c.communityId)) ?? c.communityId : null,
       youLeft: c.exited,
       pinned: c.pinned,
       archived: c.archived,
@@ -256,7 +263,8 @@ export async function buildExport(userId: Id): Promise<BuiltExport | null> {
       at: iso(call.at),
       seconds: call.duration,
     })),
-    scheduledCalls: await many(doc.scheduled, async (s) => ({ with: await personOf(s.userId), media: s.media, at: iso(s.at), note: s.note })),
+    // A sealed note is kept only sealed (lib/e2e/flow.ts), so the export can't read it.
+    scheduledCalls: await many(doc.scheduled, async (s) => ({ with: await personOf(s.userId), media: s.media, at: iso(s.at), note: s.noteCipher ? "(encrypted)" : s.note })),
     // Meet people: what the person chose, and the requests they sent or got.
     meet: meetData,
     statuses: await many(statusList, async (s) => {
@@ -273,7 +281,7 @@ export async function buildExport(userId: Id): Promise<BuiltExport | null> {
         reactions: await many(s.reactions ?? [], async (r) => ({ ...(await personOf(r.id)), emoji: r.emoji, at: iso(r.at) })),
       };
     }),
-    communities: doc.communities.map((c) => ({ id: c.id, name: c.name, description: c.description, joined: c.joined })),
+    communities: doc.communities.map((c) => ({ id: c.id, name: communityName(c), description: c.descriptionCipher ? "(encrypted)" : c.description, joined: c.joined })),
     blocked: await many(doc.blocked, personOf),
     // People are listed as people; a group in the favourites as the group (lib/favorites.ts).
     favourites: await many(doc.favorites, async (id) => {

@@ -21,7 +21,7 @@ export function JoinCard({ token, preview }: { token: string; preview: InvitePre
   // Asked to join a group that approves new members: waiting for an admin (set once the request is sent).
   const [requested, setRequested] = useState(preview?.requested ?? false);
   // An encrypted group's name and description, opened with the link's key from the address's fragment (it never reaches the server).
-  const [shown, setShown] = useState<{ key: string; name: string; description: string } | null>(null);
+  const [shown, setShown] = useState<{ key: string; name: string; description: string; photo: string } | null>(null);
   useEffect(() => {
     let live = true;
     void openInvitePreview(linkKeyOf(window.location.hash), preview ?? {}).then((opened) => {
@@ -75,7 +75,8 @@ export function JoinCard({ token, preview }: { token: string; preview: InvitePre
         transition={spring}
         className="glass-strong flex w-full max-w-[380px] flex-col items-center rounded-[28px] px-7 pt-9 pb-7 text-center"
       >
-        <Avatar name={name} hue={preview.hue} photo={preview.photo} size={84} />
+        {/* A sealed photo opens with the link's key, as the name does (lib/e2e/group.ts). */}
+        <Avatar name={name} hue={preview.hue} photo={shown?.photo || preview.photo} size={84} />
         <h1 className="mt-5 text-[22px] leading-tight font-bold tracking-[-0.02em]" dir="auto">{name}</h1>
         <p className="mt-1 text-[13.5px] text-muted-foreground tabular-nums">
           {t("groups.join.members", { count: preview.memberCount })}

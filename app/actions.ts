@@ -908,12 +908,23 @@ export async function decideChatScreen(chatId: string, kind: "request" | "group"
   return await decideScreen(userId, chatId, kind);
 }
 
-export async function newCommunity(input: { name: string; description: string; hue: number }): Promise<Result<{ communityId: string }>> {
+// A private community comes sealed (lib/e2e/group.ts, sealNewCommunity); one listed in Discover comes with its plain name.
+export async function newCommunity(input: {
+  name: string;
+  description: string;
+  hue: number;
+  sealed?: { nameCipher: string; descriptionCipher: string; keyEnvelope: string; announcementId: string };
+}): Promise<Result<{ communityId: string; announcementChatId: string }>> {
   const userId = await requireUser();
   if (!userId) return failure("session.signInAgain");
+  if (!input || typeof input.name !== "string" || typeof input.description !== "string" || typeof input.hue !== "number") return failure("community.nameMissing");
+  const s = input.sealed;
+  if (s !== undefined && (typeof s !== "object" || s === null || typeof s.nameCipher !== "string" || typeof s.descriptionCipher !== "string" || typeof s.keyEnvelope !== "string" || typeof s.announcementId !== "string")) {
+    return failure("e2e.badEnvelope");
+  }
   const out = await createCommunity(userId, input);
   if (!out.ok) return out;
-  return { ok: true, communityId: out.communityId! };
+  return { ok: true, communityId: out.communityId!, announcementChatId: out.announcementChatId! };
 }
 
 export async function joinCommunity(communityId: string, value: boolean): Promise<Result> {

@@ -51,6 +51,10 @@ import { HISTORY_EVENT, HistoryShare } from "./history-share";
 import { BackupBoot } from "./backup-boot";
 import { StatusArchiveKeeper } from "./status-archive-keeper";
 import { DirectoryWatch } from "./key-directory";
+import { ProfileKeyWatch, pokeProfileKeys } from "./profile-keys";
+
+// The changes from the server after which this person's profile key may have to reach someone new, or be replaced.
+const PROFILE_KEY_OPS: ReadonlySet<Op["type"]> = new Set<Op["type"]>(["profileKeys", "newChat", "setMembers", "removeMember", "exit", "remove", "screen", "block"]);
 
 // The account's chat backup changed (a "backup" event from the server).
 export const BACKUP_EVENT = "parley:backup";
@@ -759,11 +763,11 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
         }
         const { delta } = answer;
         if (delta.reset) return resync(false, true);
-        const opened = await openDelta(delta, stateRef.current.me.id, stateRef.current.settings.language);
+        const opened = await openDelta(delta, stateRef.current.me.id, stateRef.current.settings.language, (id) => stateRef.current.chats.find((c) => c.id === id));
         if (changes.current === before) {
-          // Settings changes still on their way stay as made here (as in resync).
+          // Settings changes still on their way stay as made here (as in resync). What was opened of the delta stays opened.
           const settings = delta.one?.settings as State["settings"] | undefined;
-          if (settings) opened.delta = { ...delta, one: { ...delta.one, settings: withUnsettled({ ...stateRef.current, settings }).settings } };
+          if (settings) opened.delta = { ...opened.delta, one: { ...opened.delta.one, settings: withUnsettled({ ...stateRef.current, settings }).settings } };
           dispatch({ type: "synced", delta: opened, at: Date.now() });
           setCursor(delta.cursor);
           setConfirmed(true);
@@ -856,7 +860,11 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
             // What the refused try kept here is taken back first, so the next one starts from the same place.
             await undoSealed(wire);
             const again = await sealOp(op, stateRef.current, { refresh: true });
-            if ("ok" in again) break;
+            // Sealing it again can stop on its own (a verified contact's new safety number holds it): that reason is the one shown.
+            if ("ok" in again) {
+              res = failure(again.code as ErrorCode);
+              break;
+            }
             wire = again;
           }
           if (!res.ok) {
@@ -890,6 +898,10 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
           // A draft's sealed copy, as the server now keeps it, goes beside the words here, so the chat compares equal to the
           // server's at the next sync (lib/sync.ts).
           if (wire.type === "chat" && wire.patch.draftCipher !== undefined) dispatch({ type: "chat", chatId: wire.chatId, patch: { draftCipher: wire.patch.draftCipher } });
+          // So do a sealed profile's and a sealed group photo's sealed copies (lib/e2e/profile.ts, lib/e2e/group.ts): the server
+          // sends them to this person's other tabs, not back to this one.
+          if (op.type === "profile" && wire.type === "profile" && wire.aboutCipher !== undefined) dispatch({ ...op, aboutCipher: wire.aboutCipher });
+          if ((op.type === "photo" || op.type === "banner") && wire.type === op.type && wire.cipher !== undefined) dispatch({ ...op, cipher: wire.cipher });
           // The screens kept on the device are drawn in the account's language: kept again in the new one (lib/sw-client.ts).
           if (op.type === "settings" && op.patch.language !== undefined && keepRef.current) keepScreens(true);
           await settled();
@@ -1194,6 +1206,7 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
               messageOf: (id) => findMessage(stateRef.current, id),
               chatOf: (id) => stateRef.current.chats.find((c) => c.id === id),
               statusOf: (id) => stateRef.current.statuses.find((s) => s.id === id),
+              me: () => stateRef.current.me,
               userId: stateRef.current.me.id,
               lang: stateRef.current.settings.language,
             });
@@ -1210,6 +1223,9 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
                 const chat = stateRef.current.chats.find((c) => c.id === op.chatId);
                 if (chat) void grantKeysTo(chat, stateRef.current.me.id, op.userId).catch(() => undefined);
               }
+              // Who should hold this person's profile key may have changed (lib/e2e/profile.ts): people came or went, a block,
+              // a privacy choice, or the server said so.
+              if (PROFILE_KEY_OPS.has(op.type)) pokeProfileKeys();
             }
           });
           return;
@@ -1770,6 +1786,7 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
                     <BackupBoot userId={state.me.id} />
                     <StatusArchiveKeeper statuses={state.statuses} me={state.me.id} />
                     <DirectoryWatch userId={state.me.id} alerts={state.settings.securityAlerts !== false} toast={toast} />
+                    <ProfileKeyWatch me={state.me} />
                   </AccountLanguage>
                 </ToastsCtx.Provider>
               </TypingCtx.Provider>
