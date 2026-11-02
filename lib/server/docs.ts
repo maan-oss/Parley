@@ -1,12 +1,12 @@
 import { callAtOf } from "./db";
-import { all, one, onRollback, run, tx } from "./pg";
+import { all, ifRolledBack, one, run, tx } from "./pg";
 import { DAY, normaliseState } from "../defaults";
 import { TIMER_MS, keptCallLogs } from "./retention";
 import { isLive } from "../status";
 import { reduce, type Op } from "../ops";
 import { isGroupCipher } from "../e2e/envelope";
 import { dropUnreferenced } from "./sender-keys";
-import type { Message, Settings, State, Visibility } from "../types";
+import type { Message, State, Visibility } from "../types";
 
 // Each person has one saved copy of what they see: their chats, messages, statuses and calls.
 // Shared things (a message, a membership change) are written into every affected person's copy.
@@ -51,8 +51,9 @@ const copies: Map<string, Entry> = (g.__parleyDocs ??= new Map());
 const MAX_COPIES = Number(process.env.PARLEY_DOC_CACHE_COPIES) || 500;
 const MAX_MESSAGES = Number(process.env.PARLEY_DOC_CACHE_MESSAGES) || 500_000;
 
-// A rollback can undo saves that were already kept here, so every copy in memory is let go and read again.
-onRollback(() => copies.clear());
+// A rollback can undo a save that was already kept here: that person's copy is let go and read again (writeDoc, ifRolledBack).
+// Only theirs: with a big group's message written to thousands of copies at once, one collision dropping every copy in
+// memory made each of them be read again.
 
 // A copy in memory is checked against the row on every read: if the row was changed by anyone else (another process,
 // or a direct edit), the copy is read again. SQLite's data_version did this job before; xmin does it here, and it
@@ -234,6 +235,8 @@ export async function writeDoc(userId: string, state: State): Promise<RevSpan> {
     const { messages, ...rest } = state;
     // Loaded before the copy is saved, so an older copy's messages are read from its rows, not lost to the overwrite.
     const e = (await entryOf(userId)) ?? { state, lists: new Map(), refs: new Map(), count: 0, version: "", rev: 0 };
+    // persist changes the copy in memory as it writes, so a rollback must take it away (read again next time).
+    ifRolledBack(() => copies.delete(userId));
     const from = e.rev;
     const rev = Math.max(from, await persist(userId, e, messages));
     const saved = await one<{ version: string }>(
@@ -272,14 +275,20 @@ export function forgetDoc(userId: string) {
 }
 
 // The read, the change and the save are one transaction: nothing else can save this copy in between.
+// One person's copy is changed by one save at a time: the row lock taken first makes a second save of the same copy wait
+// for the first to commit, and then read what it wrote. Saves of different people's copies don't wait for each other.
 async function mutateDoc(userId: string, fn: (s: State) => State): Promise<{ state: State; rev: RevSpan } | null> {
-  return tx(async () => {
-    const current = await readDoc(userId);
-    if (!current) return null;
-    const next = fn(current);
-    const rev = await writeDoc(userId, next);
-    return { state: next, rev };
-  });
+  return tx(
+    async () => {
+      if (!(await one("SELECT 1 FROM docs WHERE user_id = ? FOR UPDATE", [userId]))) return null;
+      const current = await readDoc(userId);
+      if (!current) return null;
+      const next = fn(current);
+      const rev = await writeDoc(userId, next);
+      return { state: next, rev };
+    },
+    { readCommitted: true },
+  );
 }
 
 export async function applyOps(userId: string, ops: Op[]): Promise<State | null> {

@@ -56,6 +56,8 @@ type Scope = { sql: Sql; open: boolean };
 const inTransaction = new AsyncLocalStorage<Scope>();
 // The sends waiting for the enclosing transaction to commit. Set while a top-level transaction runs.
 const pendingSends = new AsyncLocalStorage<(() => void)[]>();
+// What to undo in memory if the enclosing transaction is rolled back (see ifRolledBack). One list per attempt.
+const pendingUndos = new AsyncLocalStorage<(() => void)[]>();
 
 // The transaction's connection, while its scope is still open. Otherwise undefined.
 function openScope(): Sql | undefined {
@@ -73,6 +75,13 @@ export function afterCommit(fn: () => void): void {
   const queue = pendingSends.getStore();
   if (queue) queue.push(fn);
   else fn();
+}
+
+// Runs fn if the enclosing transaction is rolled back (before it is tried again), for something kept in memory by this
+// attempt alone: a copy saved in it. Other transactions running at the same time keep theirs. Outside a transaction it does
+// nothing, as there is nothing to undo.
+export function ifRolledBack(fn: () => void): void {
+  pendingUndos.getStore()?.push(fn);
 }
 
 // Turns the `?` placeholders into Postgres's $1, $2, … Cached per statement text. A `?` inside a quoted string is left alone.
@@ -129,13 +138,18 @@ export async function run(text: string, params: readonly unknown[] = []): Promis
 // Runs the function as one atomic write. Rolls back if it throws, and the rollbacks' listeners (onRollback) run after.
 // Called inside another tx(), it joins that transaction. A transaction that fails because its connection dropped is run
 // again from the start: the database has already undone whatever it had written.
-export async function tx<T>(fn: () => Promise<T>): Promise<T> {
+// `readCommitted` is for a write that keeps itself in order with row locks (lib/server/docs.ts, mutateDoc): serializable
+// isolation watches whole index pages, so many people's copies saved at once (a big group's message) collided with each
+// other and were run again and again, though none touched another's rows.
+export async function tx<T>(fn: () => Promise<T>, options: { readCommitted?: boolean } = {}): Promise<T> {
   if (openScope()) return fn();
+  const level = options.readCommitted ? "isolation level read committed" : "isolation level serializable";
   for (let attemptNo = 1; ; attemptNo += 1) {
     const sends: (() => void)[] = [];
+    const undos: (() => void)[] = [];
     try {
       const out = await pendingSends.run(sends, () =>
-        connect().begin("isolation level serializable", (trx) => {
+        pendingUndos.run(undos, () => connect().begin(level, (trx) => {
           const scope: Scope = { sql: trx as unknown as Sql, open: true };
           return inTransaction.run(scope, async () => {
             try {
@@ -144,7 +158,7 @@ export async function tx<T>(fn: () => Promise<T>): Promise<T> {
               scope.open = false;
             }
           });
-        }),
+        })),
       );
       // Committed: now the sends go out, in the order they were made.
       for (const send of sends) {
@@ -157,6 +171,13 @@ export async function tx<T>(fn: () => Promise<T>): Promise<T> {
       return out as T;
     } catch (err) {
       // Anything kept in memory by the rolled-back attempt is dropped before the transaction runs again.
+      for (const undo of undos) {
+        try {
+          undo();
+        } catch (e) {
+          console.error("undoing after a rollback", e);
+        }
+      }
       for (const listener of rollbacks()) listener();
       const code = (err as { code?: string } | null)?.code;
       if (!code || !TX_RETRY_CODES.has(code) || attemptNo >= MAX_ATTEMPTS) throw err;
