@@ -197,6 +197,15 @@ export interface Meta {
   payStates?: Record<Id, string>;
   // A built-in sticker's id (lib/stickers.ts). A sticker of the sender's own is a picture instead (src, w and h).
   sticker?: string;
+  // A sticker of the sender's own that moves: an animated WebP (`anim`), or, where the browser can't write one, a short
+  // muted clip that loops (`clip`, src is a video). Both sealed in the payload.
+  anim?: boolean;
+  clip?: boolean;
+  // A pack of stickers sent together (lib/gifs.ts, isStickerPack): its name, sealed. Its stickers are the files in `items`.
+  stickerPack?: { name: string; anim?: number[]; clips?: number[] };
+  // A GIF: a muted clip that loops (kind video) or an animated picture (kind image). Sealed in the payload, so the
+  // server sees a video or a photo (lib/gifs.ts).
+  gif?: boolean;
   // Stickers from before the animated packs: an emoji drawn on a colour, some of them moving in a loop (`motion`, one
   // of eight names). They now show as the built-in sticker of the same emoji (lib/stickers.ts, stickerLook). Also
   // text backgrounds.

@@ -1,20 +1,25 @@
-// The stickers this device keeps for the person: the ones they made from a photo ("Your stickers"), the ones they
-// marked as favourites, and the ones they sent lately. Nothing here leaves the device.
+// The stickers this device keeps for the person: the ones they made ("Your stickers", from a photo, a video or a GIF),
+// the ones they marked as favourites, the ones they sent lately, and the packs added from a chat. Nothing here leaves
+// the device.
 //
-// - Pictures (a sticker made here, or someone's own sticker from a chat kept as a favourite) are in IndexedDB,
-//   "parley-stickers", as the WebP that is sent. Up to MAX_OWN made here are kept; making one more drops the oldest.
-// - The two lists are in localStorage, as refs: a built-in sticker's id ("1f602"), or "img:<picture id>".
+// - Pictures (a sticker made here, someone's own sticker from a chat kept as a favourite, a sticker of an added pack) are
+//   in IndexedDB, "parley-stickers", as the file that is sent: a WebP (animated or not), or a looping clip where the
+//   browser couldn't write an animated WebP. Up to MAX_OWN made here are kept; making one more drops the oldest.
+// - The two lists are in localStorage, as refs: a built-in sticker's id ("1f602"), or "img:<picture id>". So are the
+//   added packs: each one's name and its pictures' ids.
 //
 // The panel reads all of it through useSyncExternalStore (subscribeShelf, shelfSnapshot). Signing out of this browser
 // clears it all (lib/e2e/client.ts), as it clears the call backgrounds.
 
-import { stickerLook } from "./stickers";
+import { isAnimatedWebpHead, stickerLook } from "./stickers";
 
 const DB = "parley-stickers";
 const VERSION = 1;
 const STORE = "pictures";
 const RECENT_KEY = "parley.stickers.recent";
 const FAVOURITES_KEY = "parley.stickers.favourites";
+const PACKS_KEY = "parley.stickers.packs";
+const MAX_PACKS = 20;
 const MAX_OWN = 60;
 const MAX_RECENT = 12;
 const MAX_FAVOURITES = 60;
@@ -31,6 +36,14 @@ const PICTURE_REF = "img:";
 export const pictureRef = (id: string) => `${PICTURE_REF}${id}`;
 export const pictureIdOf = (ref: string) => (ref.startsWith(PICTURE_REF) ? ref.slice(PICTURE_REF.length) : null);
 
+// A pack added from a chat: its name, the message it came in (so the card can say Added), and its pictures.
+export interface AddedPack {
+  id: string;
+  name: string;
+  from: string;
+  pictures: string[];
+}
+
 export interface Shelf {
   recent: string[];
   favourites: string[];
@@ -38,6 +51,9 @@ export interface Shelf {
   own: string[];
   // Each kept picture's address on this page (an object URL), by picture id.
   urls: Record<string, string>;
+  // The pictures that are looping clips rather than pictures, by picture id.
+  clips: Record<string, true>;
+  packs: AddedPack[];
   loaded: boolean;
 }
 
@@ -105,21 +121,40 @@ function writeList(key: string, list: string[]) {
 
 // ----- The snapshot the panel reads -----
 
-const EMPTY: Shelf = { recent: [], favourites: [], own: [], urls: {}, loaded: false };
+const EMPTY: Shelf = { recent: [], favourites: [], own: [], urls: {}, clips: {}, packs: [], loaded: false };
 let shelf: Shelf = EMPTY;
 let started = false;
 const pictures = new Map<string, { own: boolean; added: number; url: string; blob: Blob }>();
 const listeners = new Set<() => void>();
 
-function publish(lists?: { recent?: string[]; favourites?: string[] }) {
+function readPacks(): AddedPack[] {
+  try {
+    const list: unknown = JSON.parse(localStorage.getItem(PACKS_KEY) ?? "[]");
+    if (!Array.isArray(list)) return [];
+    return list.filter(
+      (p): p is AddedPack =>
+        !!p && typeof p.id === "string" && typeof p.name === "string" && typeof p.from === "string" && Array.isArray(p.pictures) && p.pictures.every((x: unknown) => typeof x === "string"),
+    );
+  } catch {
+    return [];
+  }
+}
+
+function publish(lists?: { recent?: string[]; favourites?: string[]; packs?: AddedPack[] }) {
   const own = [...pictures.entries()].filter(([, p]) => p.own).sort((a, b) => b[1].added - a[1].added).map(([id]) => id);
   const urls: Record<string, string> = {};
-  for (const [id, p] of pictures) urls[id] = p.url;
+  const clips: Record<string, true> = {};
+  for (const [id, p] of pictures) {
+    urls[id] = p.url;
+    if (p.blob.type.startsWith("video/")) clips[id] = true;
+  }
   shelf = {
     recent: lists?.recent ?? shelf.recent,
     favourites: lists?.favourites ?? shelf.favourites,
     own,
     urls,
+    clips,
+    packs: lists?.packs ?? shelf.packs,
     loaded: true,
   };
   for (const fn of listeners) fn();
@@ -129,7 +164,7 @@ function publish(lists?: { recent?: string[]; favourites?: string[] }) {
 function start() {
   if (started || typeof window === "undefined") return;
   started = true;
-  shelf = { ...EMPTY, recent: readList(RECENT_KEY), favourites: readList(FAVOURITES_KEY) };
+  shelf = { ...EMPTY, recent: readList(RECENT_KEY), favourites: readList(FAVOURITES_KEY), packs: readPacks() };
   if (typeof indexedDB === "undefined") {
     publish();
     return;
@@ -165,6 +200,16 @@ export function serverShelf(): Shelf {
 // The picture a ref names, as kept here, or null.
 export function pictureBlob(id: string): Blob | null {
   return pictures.get(id)?.blob ?? null;
+}
+
+// What a sticker's message says about how it moves (lib/types.ts, Meta.anim and Meta.clip): read from the file itself.
+export async function stickerFlags(blob: Blob): Promise<{ anim?: boolean; clip?: boolean }> {
+  if (blob.type.startsWith("video/")) return { clip: true };
+  try {
+    return isAnimatedWebpHead(new Uint8Array(await blob.slice(0, 32).arrayBuffer())) ? { anim: true } : {};
+  } catch {
+    return {};
+  }
 }
 
 // ----- Changes -----
@@ -246,9 +291,10 @@ export async function removeOwnSticker(id: string): Promise<void> {
   publish({ recent, favourites });
 }
 
-// A picture kept from a chat that is in neither list any more is let go.
+// A picture kept from a chat that is in neither list nor an added pack any more is let go.
 async function tidy() {
   const used = new Set([...shelf.recent, ...shelf.favourites].map(pictureIdOf).filter((id): id is string => !!id));
+  for (const pack of shelf.packs) for (const id of pack.pictures) used.add(id);
   let changed = false;
   for (const [id, p] of [...pictures]) {
     if (p.own || used.has(id)) continue;
@@ -283,7 +329,7 @@ export async function favouriteSticker(meta: { sticker?: string; glyph?: string;
       const res = await fetch(meta.src ?? "", { credentials: "same-origin" });
       if (!res.ok) return false;
       const blob = await res.blob();
-      if (!blob.type.startsWith("image/")) return false;
+      if (!/^(image|video)\//.test(blob.type)) return false;
       await keepPicture(pid, blob);
     } catch {
       return false;
@@ -293,9 +339,63 @@ export async function favouriteSticker(meta: { sticker?: string; glyph?: string;
   return true;
 }
 
+// ----- Packs sent in a chat -----
+
+export function packAddedFrom(messageId: string): boolean {
+  start();
+  return shelf.packs.some((p) => p.from === messageId);
+}
+
+// Keeps every sticker of a pack message (each read through the service worker, which opens it, public/sw-core.js) as a
+// pack of its own, shown in the Stickers tab under its name. False when none could be kept.
+export async function addPack(messageId: string, name: string, srcs: string[]): Promise<boolean> {
+  start();
+  if (packAddedFrom(messageId)) return true;
+  const kept: string[] = [];
+  for (const [i, src] of srcs.entries()) {
+    const media = MEDIA_PATH.exec(src)?.[1];
+    if (!media) continue;
+    const id = `p-${media}`;
+    try {
+      if (!pictures.has(id)) {
+        const res = await fetch(src, { credentials: "same-origin" });
+        if (!res.ok) continue;
+        const blob = await res.blob();
+        if (!/^(image|video)\//.test(blob.type)) continue;
+        await putPicture({ id, added: Date.now() + i, blob, own: false });
+      }
+      kept.push(id);
+    } catch {
+      // A sticker that can't be read is left out; the rest are kept.
+    }
+  }
+  if (!kept.length) return false;
+  const pack: AddedPack = { id: newId(), name: name.slice(0, 60), from: messageId, pictures: kept };
+  const packs = [pack, ...shelf.packs].slice(0, MAX_PACKS);
+  writePacks(packs);
+  publish({ packs });
+  return true;
+}
+
+export async function removePack(id: string): Promise<void> {
+  start();
+  const packs = shelf.packs.filter((p) => p.id !== id);
+  writePacks(packs);
+  publish({ packs });
+  await tidy();
+}
+
+function writePacks(packs: AddedPack[]) {
+  try {
+    localStorage.setItem(PACKS_KEY, JSON.stringify(packs));
+  } catch {
+    // Blocked storage: the pack lasts this visit only.
+  }
+}
+
 // Forgets everything (signing out of this browser).
 export async function clearStickers(): Promise<void> {
-  for (const key of [RECENT_KEY, FAVOURITES_KEY]) {
+  for (const key of [RECENT_KEY, FAVOURITES_KEY, PACKS_KEY]) {
     try {
       localStorage.removeItem(key);
     } catch {
@@ -304,7 +404,7 @@ export async function clearStickers(): Promise<void> {
   }
   for (const p of pictures.values()) URL.revokeObjectURL(p.url);
   pictures.clear();
-  if (started) publish({ recent: [], favourites: [] });
+  if (started) publish({ recent: [], favourites: [], packs: [] });
   if (typeof indexedDB === "undefined") return;
   const db = await open();
   const tx = db.transaction(STORE, "readwrite");

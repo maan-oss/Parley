@@ -29,6 +29,7 @@ import { plainMarks } from "@/lib/format-text";
 import { isMuted, muteLeftShort } from "@/lib/mute";
 import type { Chat, ChatFolder, Id, Message, State, User } from "@/lib/types";
 import { isVideoNote, liveState, mentionsUser } from "@/lib/message-meta";
+import { isGif, isStickerPack } from "@/lib/gifs";
 import type { TypingKind } from "@/lib/protocol";
 import { useApp, useCalmMotion, useOutbox, useTyping, type Outgoing } from "./provider";
 import { openChatWithFlight } from "./chat-morph";
@@ -93,12 +94,13 @@ export function previewOf(m: Message | undefined, state: Pick<State, "me" | "use
       return { text: plainMarks(m.body), you: mine && m.body.includes(mine) ? mine : undefined };
     }
     case "image":
-      return { icon: ImageIcon, text: m.meta.caption || t("thread.preview.photo") };
+      return { icon: ImageIcon, text: m.meta.caption || (isGif(m) ? t("thread.preview.gif") : t("thread.preview.photo")) };
     case "album":
       return { icon: ImageIcon, text: m.meta.caption || t("thread.preview.photos", { count: m.meta.items?.length ?? 0 }) };
     case "video":
       // A video message, round in the chat, has the round mark and no caption.
       if (isVideoNote(m)) return { icon: VideoNoteIcon, text: t("thread.preview.videoNote") };
+      if (isGif(m)) return { icon: Video, text: m.meta.caption || t("thread.preview.gif") };
       return { icon: Video, text: m.meta.caption || t("thread.preview.video") };
     case "document":
       return { icon: FileText, text: m.meta.name || t("thread.preview.document") };
@@ -119,7 +121,7 @@ export function previewOf(m: Message | undefined, state: Pick<State, "me" | "use
       if (m.meta.arrived) return { icon: MapPin, text: m.meta.place ? t("thread.preview.arrivedAt", { place: m.meta.place }) : t("thread.preview.arrived") };
       return { icon: MapPin, text: placeLabel(m.meta.place, t) };
     case "sticker":
-      return { icon: Sticker, text: t("thread.preview.sticker") };
+      return { icon: Sticker, text: isStickerPack(m) ? t("thread.preview.stickerPack") : t("thread.preview.sticker") };
     case "system":
       // A group's own lines ("Ada added Ben") in the reader's language. Old ones keep their saved words.
       return { text: systemText(m, lang) };

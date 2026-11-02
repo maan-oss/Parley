@@ -17,8 +17,10 @@ import { planVideo } from "@/lib/media/video-plan";
 // A video from the gallery before it goes, as in WhatsApp: the clip plays large on a dark stage (muted, looping; the
 // speaker turns the sound on), its length and about how big it will go at the top, HD, a caption under it, and the "1"
 // that sends it view once. In standard quality the clip is made smaller before it goes (lib/media/video-plan.ts); HD
-// sends it larger. A view once clip goes without a caption or a still frame, as a view once photo does. Escape or the
-// close button lets it go.
+// sends it larger. A view once clip goes without a caption or a still frame, as a view once photo does. A clip of six
+// seconds or less gets a GIF switch, as in WhatsApp: on, it plays silent on a loop, as it will on the other side, and goes as
+// a GIF (made silent and small first, lib/media/gif-clip.ts), so HD, the sound and view once step aside. Escape or the close
+// button lets it go.
 export function VideoSend({
   file,
   src,
@@ -27,6 +29,7 @@ export function VideoSend({
   maxCaption = 1000,
   initialQuality = "standard",
   onTooBigForViewOnce,
+  gifMax,
   onCancel,
   onSend,
 }: {
@@ -41,8 +44,10 @@ export function VideoSend({
   // Standard or HD to start with (Settings → Your data → Media upload quality).
   initialQuality?: MediaQuality;
   onTooBigForViewOnce: () => void;
+  // The longest clip that can go as a GIF, in seconds; left out, there is no GIF switch.
+  gifMax?: number;
   onCancel: () => void;
-  onSend: (choice: { caption: string; viewOnce: boolean; quality: MediaQuality }) => void;
+  onSend: (choice: { caption: string; viewOnce: boolean; quality: MediaQuality; gif: boolean }) => void;
 }) {
   const mounted = useMounted();
   const { t, dir, format } = useI18n();
@@ -52,6 +57,9 @@ export function VideoSend({
   const [seconds, setSeconds] = useState<number | null>(null);
   const [shape, setShape] = useState<{ w: number; h: number } | null>(null);
   const [hd, setHd] = useState(initialQuality === "hd");
+  const [gifOn, setGifOn] = useState(false);
+  const canGif = !!gifMax && seconds !== null && seconds > 0 && seconds <= gifMax + 0.05;
+  const gif = canGif && gifOn;
   const [hint, showHint] = useQualityHint();
   const quality: MediaQuality = hd ? "hd" : "standard";
   // About how big the clip goes at this quality: the clip itself when it is already that small.
@@ -69,7 +77,11 @@ export function VideoSend({
     showHint(hd ? "standard" : "hd");
     setHd((v) => !v);
   };
-  const send = () => onSend({ caption: viewOnce ? "" : caption.trim(), viewOnce, quality });
+  const toggleGif = () => {
+    if (!gifOn) setViewOnce(false);
+    setGifOn((v) => !v);
+  };
+  const send = () => onSend({ caption: viewOnce ? "" : caption.trim(), viewOnce: viewOnce && !gif, quality, gif });
 
   if (!mounted) return null;
   const tool = "glass-dark hit-area relative grid size-10 shrink-0 place-items-center rounded-full transition-transform active:scale-90 focus-light";
@@ -94,7 +106,7 @@ export function VideoSend({
           autoPlay
           loop
           playsInline
-          muted={!sound}
+          muted={!sound || gif}
           aria-label={t("media.videoSend.preview")}
           onLoadedMetadata={(e) => {
             const v = e.currentTarget;
@@ -109,7 +121,20 @@ export function VideoSend({
             <X size={20} strokeWidth={1.8} />
           </button>
           <span className="flex-1" />
-          {seconds !== null && (
+          {canGif && (
+            <button
+              type="button"
+              aria-pressed={gif}
+              aria-label={t("media.videoSend.gif")}
+              title={gif ? t("media.videoSend.gifOn") : t("media.videoSend.gif")}
+              onClick={toggleGif}
+              data-video-gif
+              className={cn("hit-area relative flex h-8 items-center rounded-full px-3 text-[12px] font-bold tracking-[0.06em] transition-[background-color,color,transform] active:scale-95 focus-light", gif ? "metal-bright" : "glass-dark text-white/85")}
+            >
+              {t("thread.preview.gif")}
+            </button>
+          )}
+          {seconds !== null && !gif && (
             <span className="glass-dark flex h-8 items-center gap-1.5 rounded-full px-3 text-[12.5px] font-semibold tabular-nums" data-video-estimate={goes}>
               <Video size={14} strokeWidth={2} aria-hidden />
               <span dir="ltr">{format.callDuration(Math.max(1, Math.round(seconds)))}</span>
@@ -119,10 +144,12 @@ export function VideoSend({
               </span>
             </span>
           )}
-          <HdButton hd={hd} onToggle={toggleHd} className={hd ? undefined : "glass-dark"} />
-          <button type="button" aria-label={sound ? t("media.viewer.mute") : t("media.viewer.unmute")} aria-pressed={sound} onClick={() => setSound((v) => !v)} className={tool}>
-            {sound ? <Volume2 size={19} strokeWidth={1.8} /> : <VolumeX size={19} strokeWidth={1.8} />}
-          </button>
+          {!gif && <HdButton hd={hd} onToggle={toggleHd} className={hd ? undefined : "glass-dark"} />}
+          {!gif && (
+            <button type="button" aria-label={sound ? t("media.viewer.mute") : t("media.viewer.unmute")} aria-pressed={sound} onClick={() => setSound((v) => !v)} className={tool}>
+              {sound ? <Volume2 size={19} strokeWidth={1.8} /> : <VolumeX size={19} strokeWidth={1.8} />}
+            </button>
+          )}
         </div>
         <QualityHint quality={hint} className="absolute inset-x-0 top-[max(64px,calc(env(safe-area-inset-top)+56px))]" />
       </div>
@@ -146,7 +173,7 @@ export function VideoSend({
               dir="auto"
               className="min-w-0 flex-1 bg-transparent text-[15px] text-white outline-none placeholder:text-white/50 disabled:cursor-not-allowed"
             />
-            {allowViewOnce && (
+            {allowViewOnce && !gif && (
               <button
                 type="button"
                 aria-label={t("media.viewOnce.title")}
@@ -162,8 +189,8 @@ export function VideoSend({
           {/* The icon is nudged to the optical middle of the circle (see sendIconNudge). */}
           <button
             type="button"
-            aria-label={t("media.videoSend.label")}
-            title={t("media.videoSend.label")}
+            aria-label={gif ? t("thread.gif.sendMade") : t("media.videoSend.label")}
+            title={gif ? t("thread.gif.sendMade") : t("media.videoSend.label")}
             onClick={send}
             className="metal-bright grid size-12 shrink-0 place-items-center rounded-full leading-none transition-transform active:scale-[0.92] focus-light"
           >

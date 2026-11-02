@@ -2,27 +2,28 @@
 
 // The Stickers tab of the composer's emoji panel. From the top: a search over the stickers' names, a bar of the
 // sections to jump between, then one scrolling list: Recent (one row), Favourites, Your stickers (with the tile that
-// makes one from a photo) and the six built-in packs (lib/stickers.ts). Every sticker plays while it can be seen
-// (sticker-art.tsx). A long press, or a right click, on a sticker offers Add to favourites, and Delete for one's own.
-// The lists live on this device only (lib/sticker-store.ts).
+// makes one from a photo, a video or a GIF, and Send as pack), the packs added from chats, and the six built-in packs
+// (lib/stickers.ts). Every sticker plays while it can be seen (sticker-art.tsx). A long press, or a right click, on a
+// sticker offers Add to favourites, and Delete for one's own. The lists live on this device only (lib/sticker-store.ts).
 
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
-import { Clock3, Heart, HeartOff, ImagePlus, Search, Sticker as StickerIcon, Trash2, X, type LucideIcon } from "lucide-react";
+import { Clock3, Heart, HeartOff, ImagePlus, PackagePlus, Search, Sticker as StickerIcon, Trash2, X, type LucideIcon } from "lucide-react";
 import { buzz } from "@/lib/buzz";
 import { cn } from "@/lib/cn";
 import type { Key } from "@/lib/i18n";
 import { ALL_PACK_STICKERS, STICKER_PACKS, packSticker, stickerSrc, type PackSticker, type StickerPackId } from "@/lib/stickers";
-import { pictureIdOf, pictureRef, removeOwnSticker, serverShelf, setFavourite, shelfSnapshot, subscribeShelf, type Shelf } from "@/lib/sticker-store";
+import { pictureIdOf, pictureRef, removeOwnSticker, removePack, serverShelf, setFavourite, shelfSnapshot, subscribeShelf, type Shelf } from "@/lib/sticker-store";
 import { useI18n } from "./i18n";
 import { useApp } from "./provider";
 import { spring } from "./ui";
-import { PackStickerImage, stickerName } from "./sticker-art";
+import { OwnSticker, PackStickerImage, stickerName } from "./sticker-art";
 
 export type StickerPick = { kind: "pack"; id: string } | { kind: "picture"; id: string };
 
-type Section = "recent" | "favourites" | "yours" | StickerPackId;
+// An added pack's section is "added-<its id>".
+type Section = "recent" | "favourites" | "yours" | StickerPackId | `added-${string}`;
 
 const PACK_NAMES: Record<StickerPackId, Key> = {
   reactions: "media.sticker.pack.reactions",
@@ -35,8 +36,8 @@ const PACK_NAMES: Record<StickerPackId, Key> = {
 
 const SECTION_ICONS: Partial<Record<Section, LucideIcon>> = { recent: Clock3, favourites: Heart, yours: StickerIcon };
 
-// A sticker as the panel lists it: a built-in one, or a picture kept on this device.
-type Cell = { ref: string; pack: PackSticker; url?: undefined; own: false } | { ref: string; pack?: undefined; url: string; own: boolean };
+// A sticker as the panel lists it: a built-in one, or a picture kept on this device (a looping clip when `clip`).
+type Cell = { ref: string; pack: PackSticker; url?: undefined; own: false; clip?: undefined } | { ref: string; pack?: undefined; url: string; own: boolean; clip: boolean };
 
 function useShelf(): Shelf {
   return useSyncExternalStore(subscribeShelf, shelfSnapshot, serverShelf);
@@ -46,7 +47,7 @@ function cellOf(ref: string, shelf: Shelf): Cell | null {
   const pid = pictureIdOf(ref);
   if (pid) {
     const url = shelf.urls[pid];
-    return url ? { ref, url, own: shelf.own.includes(pid) } : null;
+    return url ? { ref, url, own: shelf.own.includes(pid), clip: !!shelf.clips[pid] } : null;
   }
   const pack = packSticker(ref);
   return pack ? { ref, pack, own: false } : null;
@@ -59,7 +60,7 @@ function offsetIn(list: HTMLElement, el: HTMLElement): number {
   return el.getBoundingClientRect().top - list.getBoundingClientRect().top + list.scrollTop;
 }
 
-export function StickerPanel({ onPick, onCreate }: { onPick: (pick: StickerPick) => void; onCreate: () => void }) {
+export function StickerPanel({ onPick, onCreate, onSharePack }: { onPick: (pick: StickerPick) => void; onCreate: () => void; onSharePack?: () => void }) {
   const { t, dir } = useI18n();
   const { toast } = useApp();
   const shelf = useShelf();
@@ -74,7 +75,16 @@ export function StickerPanel({ onPick, onCreate }: { onPick: (pick: StickerPick)
   const recent = shelf.recent.map((r) => cellOf(r, shelf)).filter((c): c is Cell => !!c);
   const favourites = shelf.favourites.map((r) => cellOf(r, shelf)).filter((c): c is Cell => !!c);
   const own = shelf.own.map((id) => cellOf(pictureRef(id), shelf)).filter((c): c is Cell => !!c);
-  const sections: Section[] = [...(recent.length ? (["recent"] as const) : []), ...(favourites.length ? (["favourites"] as const) : []), "yours", ...STICKER_PACKS.map((p) => p.id)];
+  const added = shelf.packs
+    .map((p) => ({ pack: p, cells: p.pictures.map((id) => cellOf(pictureRef(id), shelf)).filter((c): c is Cell => !!c) }))
+    .filter((p) => p.cells.length > 0);
+  const sections: Section[] = [
+    ...(recent.length ? (["recent"] as const) : []),
+    ...(favourites.length ? (["favourites"] as const) : []),
+    "yours",
+    ...added.map((p) => `added-${p.pack.id}` as const),
+    ...STICKER_PACKS.map((p) => p.id),
+  ];
   // The list always opens at its top, so Recent is the first thing seen.
   const [active, setActive] = useState<Section>(sections[0]);
   const shownActive = sections.includes(active) ? active : sections[0];
@@ -189,8 +199,7 @@ export function StickerPanel({ onPick, onCreate }: { onPick: (pick: StickerPick)
         {cell.pack ? (
           <PackStickerImage id={cell.pack.id} className="size-full transition-transform duration-200 group-hover/sticker:scale-[1.06]" />
         ) : (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={cell.url} alt="" draggable={false} className="block size-full object-contain transition-transform duration-200 group-hover/sticker:scale-[1.06]" />
+          <OwnSticker src={cell.url} clip={cell.clip} alt="" className="transition-transform duration-200 group-hover/sticker:scale-[1.06]" />
         )}
       </button>
     );
@@ -201,7 +210,15 @@ export function StickerPanel({ onPick, onCreate }: { onPick: (pick: StickerPick)
     // Solid, the panel's own white, and the list's full width, so stickers scrolling under it don't show through.
     "sticky top-0 z-[1] -mx-1.5 bg-surface px-3 pt-2.5 pb-1.5 text-[11.5px] font-semibold text-muted-foreground";
   const sectionName = (s: Section): string =>
-    s === "recent" ? t("thread.sticker.recent") : s === "favourites" ? t("thread.sticker.favourites") : s === "yours" ? t("thread.sticker.yours") : t(PACK_NAMES[s]);
+    s === "recent"
+      ? t("thread.sticker.recent")
+      : s === "favourites"
+        ? t("thread.sticker.favourites")
+        : s === "yours"
+          ? t("thread.sticker.yours")
+          : s.startsWith("added-")
+            ? (added.find((p) => `added-${p.pack.id}` === s)?.pack.name ?? "")
+            : t(PACK_NAMES[s as StickerPackId]);
 
   const favourite = menu ? shelf.favourites.includes(menu.cell.ref) : false;
   const closeMenu = (focusBack = false) => {
@@ -257,11 +274,17 @@ export function StickerPanel({ onPick, onCreate }: { onPick: (pick: StickerPick)
       </div>
 
       {!results && (
-        <div role="toolbar" aria-label={t("thread.sticker.sections")} className="flex items-center justify-between gap-0.5 border-b border-foreground/[0.07] px-1.5 pt-1.5 pb-1">
+        <div
+          role="toolbar"
+          aria-label={t("thread.sticker.sections")}
+          // With added packs the bar can hold more than fits: it then scrolls sideways, each button keeping its size.
+          className="flex items-center justify-between gap-0.5 overflow-x-auto overscroll-x-contain border-b border-foreground/[0.07] px-1.5 pt-1.5 pb-1 [scrollbar-width:none]"
+        >
           {sections.map((s) => {
             const on = shownActive === s;
             const Icon = SECTION_ICONS[s];
             const pack = STICKER_PACKS.find((p) => p.id === s);
+            const mine = s.startsWith("added-") ? added.find((p) => `added-${p.pack.id}` === s)?.cells[0] : undefined;
             return (
               <button
                 key={s}
@@ -270,7 +293,7 @@ export function StickerPanel({ onPick, onCreate }: { onPick: (pick: StickerPick)
                 aria-label={sectionName(s)}
                 aria-pressed={on}
                 title={sectionName(s)}
-                className={cn("relative grid h-8 min-w-0 flex-1 place-items-center rounded-full transition-colors", on ? "text-foreground" : "text-muted-foreground hover:text-foreground")}
+                className={cn("relative grid h-8 min-w-[32px] flex-1 shrink-0 place-items-center rounded-full transition-colors", on ? "text-foreground" : "text-muted-foreground hover:text-foreground")}
               >
                 {on && <motion.span layoutId="sticker-section" className="absolute inset-0 rounded-full bg-foreground/[0.08]" transition={spring} />}
                 {Icon ? (
@@ -278,7 +301,12 @@ export function StickerPanel({ onPick, onCreate }: { onPick: (pick: StickerPick)
                 ) : pack ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={stickerSrc(pack.icon, true)} alt="" draggable={false} className={cn("relative size-[22px] transition-[filter,opacity] duration-200", !on && "opacity-75 grayscale-[35%]")} />
-                ) : null}
+                ) : mine?.url && !mine.clip ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={mine.url} alt="" draggable={false} className={cn("relative size-[22px] object-contain transition-opacity duration-200", !on && "opacity-75")} />
+                ) : (
+                  <StickerIcon size={17} strokeWidth={1.9} className="relative" />
+                )}
               </button>
             );
           })}
@@ -311,7 +339,21 @@ export function StickerPanel({ onPick, onCreate }: { onPick: (pick: StickerPick)
               </section>
             )}
             <section data-section="yours" aria-label={sectionName("yours")}>
-              <h4 className={heading}>{sectionName("yours")}</h4>
+              <h4 className={cn(heading, "flex items-center justify-between gap-2")}>
+                {sectionName("yours")}
+                {/* Your stickers go to this chat as one pack (sticker-pack-sheet.tsx), from two of them up. */}
+                {onSharePack && own.length >= 2 && (
+                  <button
+                    type="button"
+                    onClick={onSharePack}
+                    data-sticker-share-pack
+                    className="hit-area relative -my-1 inline-flex h-7 items-center gap-1 rounded-full px-2 text-[11.5px] font-semibold text-foreground/80 transition-colors hover:bg-foreground/[0.06] hover:text-foreground"
+                  >
+                    <PackagePlus size={14} strokeWidth={2} />
+                    {t("thread.stickerPack.send")}
+                  </button>
+                )}
+              </h4>
               <div className={grid}>
                 <button
                   type="button"
@@ -328,6 +370,23 @@ export function StickerPanel({ onPick, onCreate }: { onPick: (pick: StickerPick)
                 {own.map((c) => cellButton(c, `o-${c.ref}`))}
               </div>
             </section>
+            {added.map(({ pack, cells }) => (
+              <section key={pack.id} data-section={`added-${pack.id}`} data-added-pack={pack.from} aria-label={pack.name}>
+                <h4 className={cn(heading, "flex items-center justify-between gap-2")}>
+                  <span className="min-w-0 truncate" dir="auto">{pack.name}</span>
+                  <button
+                    type="button"
+                    aria-label={t("thread.stickerPack.removeNamed", { name: pack.name })}
+                    title={t("thread.stickerPack.remove")}
+                    onClick={() => void removePack(pack.id).then(() => toast(t("thread.stickerPack.removed")))}
+                    className="hit-area relative -my-1 grid size-7 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/[0.06] hover:text-foreground"
+                  >
+                    <Trash2 size={14} strokeWidth={1.9} />
+                  </button>
+                </h4>
+                <div className={grid}>{cells.map((c) => cellButton(c, `a-${pack.id}-${c.ref}`))}</div>
+              </section>
+            ))}
             {STICKER_PACKS.map((p) => (
               <section key={p.id} data-section={p.id} aria-label={sectionName(p.id)}>
                 <h4 className={heading}>{sectionName(p.id)}</h4>

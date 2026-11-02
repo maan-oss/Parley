@@ -1,7 +1,7 @@
 // Stickers, across a computer (Ada) and a phone (Ben): a built-in sticker reaching the other person as an animation with
 // no tile under it, Recent, Favourites (from a chat and from the panel), making a sticker from a photo (Rounded and Cut
-// out person) and sending it, no GIFs tab on a server without a GIPHY key, and sticker messages from before the animated
-// packs still showing. Screenshots go to OUT.
+// out person) and sending it, the GIFs tab with its search only when the server has a GIPHY key (and Your GIFs without
+// one), and sticker messages from before the animated packs still showing. Screenshots go to OUT.
 //   PARLEY_URL=http://localhost:3200 CHROME_PATH=/path/to/chromium node e2e/stickers.mjs
 import { chromium } from "playwright-core";
 import os from "node:os";
@@ -148,13 +148,22 @@ try {
   await sendText(A, "Stickers test");
   await B.locator("[data-bubble]").filter({ hasText: "Stickers test" }).waitFor({ timeout: T });
 
-  // ----- 1. No GIFs tab without a GIPHY key -----
+  // ----- 1. The GIFs tab works with or without a GIPHY key -----
+  const giphy = (await A.evaluate(async () => (await fetch("/api/gifs", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ list: "trending" }) })).status)) !== 404;
   await A.getByRole("button", { name: "Emoji and stickers", exact: true }).click();
   await A.locator("[data-emoji-panel]").waitFor({ timeout: 5000 });
-  log((await A.getByRole("tab", { name: "GIFs" }).count()) === 0, "a server without a GIPHY key shows no GIFs tab");
-  log(!(await A.locator("[data-emoji-panel]").innerText()).includes("GIPHY"), "and says nothing about GIPHY");
   const tabs = (await A.locator("[data-emoji-panel]").getByRole("tab").allInnerTexts()).join(",");
-  log(tabs === "Emoji,Stickers", "the panel has Emoji and Stickers", tabs);
+  log(tabs === "Emoji,GIFs,Stickers", "the panel has Emoji, GIFs and Stickers", tabs);
+  await A.getByRole("tab", { name: "GIFs", exact: true }).click();
+  await A.locator("[data-gif-panel]").waitFor({ timeout: 8000 });
+  if (giphy) {
+    log(await A.getByLabel("Search GIFs").isVisible(), "with a GIPHY key the GIF tab has its search");
+  } else {
+    log((await A.getByLabel("Search GIFs").count()) === 0, "without a GIPHY key the GIF tab has no search");
+    log(!(await A.locator("[data-gif-panel]").innerText()).includes("GIPHY"), "and says nothing about GIPHY");
+    log(await A.locator("[data-gif-make]").isVisible(), "but has Your GIFs, with Make a GIF");
+  }
+  await A.getByRole("tab", { name: "Emoji", exact: true }).click();
   await A.keyboard.press("Escape");
 
   // ----- 2. A built-in sticker, sent from the computer, plays on the phone with no tile -----
