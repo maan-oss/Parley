@@ -302,6 +302,24 @@ export async function applyOpsAt(userId: string, ops: Op[]): Promise<RevSpan | n
   return (await mutateDoc(userId, (s) => ops.reduce(reduce, s)))?.rev ?? null;
 }
 
+// applyOpsAt, only if the copy as it stands passes `when` (a big group's message goes straight into each copy that already
+// has the chat, in one transaction, without reading the copy once to check and again to change it). "skipped" when it
+// doesn't pass, null when there is no copy. The new copy comes back with the rev span, for the alert that may follow.
+export async function applyOpsWhen(userId: string, when: (s: State) => boolean, ops: Op[]): Promise<{ state: State; rev: RevSpan } | "skipped" | null> {
+  return tx(
+    async () => {
+      if (!(await one("SELECT 1 FROM docs WHERE user_id = ? FOR UPDATE", [userId]))) return null;
+      const current = await readDoc(userId);
+      if (!current) return null;
+      if (!when(current)) return "skipped";
+      const next = ops.reduce(reduce, current);
+      const rev = await writeDoc(userId, next);
+      return { state: next, rev };
+    },
+    { readCommitted: true },
+  );
+}
+
 // Drops the notes of removed messages older than `days`, and records the highest rev dropped (gone_horizon): a device whose
 // cursor is below it may have missed a removal, so it loads everything again instead (lib/server/sync.ts).
 export async function pruneGone(days = 30): Promise<void> {

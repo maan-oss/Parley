@@ -373,6 +373,18 @@ try {
     .getByRole("button", { name: "Exit group", exact: true })
     .click();
   const left = Date.now();
+  if (process.env.TRACE_LEAVE) {
+    for (let i = 0; i < 120; i++) {
+      const row = await withDb((db) => db.one("SELECT json FROM docs WHERE user_id = ?", adaId));
+      const ada = JSON.parse(row.json).chats.find((c) => c.id === chatId);
+      const gone = await withDb((db) => db.one("SELECT count(*) AS n FROM chat_members WHERE chat_id = ? AND user_id = ?", chatId, benId));
+      const last = await withDb((db) => db.one("SELECT json FROM docs WHERE user_id = ?", ids[ids.length - 1]));
+      const lastHas = JSON.parse(last.json).chats.find((c) => c.id === chatId)?.memberIds.includes(benId);
+      console.log(`  +${Date.now() - left} ms: Ben row ${gone.n}, Ada's list ${ada.memberIds.length}, last member still lists Ben: ${lastHas}`);
+      if (ada.memberIds.length === total - 1 && !lastHas) break;
+      await sleep(1000);
+    }
+  }
   await check(
     `Ada's count goes to ${(total - 1).toLocaleString("en")}`,
     A.getByText(new RegExp(`^${many(total - 1)} members$`))

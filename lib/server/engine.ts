@@ -5,7 +5,7 @@ import { t } from "../i18n";
 import { all, one, run, tx } from "./pg";
 import { emit, isOnline } from "./bus";
 import { saveMeet } from "./meet-profile";
-import { applyOps, applyOpsAt, readDoc } from "./docs";
+import { applyOps, applyOpsAt, applyOpsWhen, readDoc, type RevSpan } from "./docs";
 import { userFor, userRow, usersFor } from "./accounts";
 import { addToContacts, audienceOf, contactListOf, groupGate, mayAddToGroups, mayMessage, messageGate } from "./contacts";
 import { heldIn, meetAllowed, supervisionOf } from "./family-rules";
@@ -429,7 +429,11 @@ export function systemMessage(chatId: string, senderId: string, line: Line): Mes
 // the numbers alone, since it has applied the change already.
 export async function send(viewer: string, ops: Op[], exceptClientId?: string): Promise<number> {
   if (ops.length === 0) return 0;
-  const span = await applyOpsAt(viewer, slimOps(ops));
+  return announce(viewer, ops, await applyOpsAt(viewer, slimOps(ops)), exceptClientId);
+}
+
+// Tells the person's open tabs about ops already saved in their copy (send, and deliverToMembers).
+async function announce(viewer: string, ops: Op[], span: RevSpan | null, exceptClientId?: string): Promise<number> {
   const rev = span && span[1] > span[0] ? span : undefined;
   const event: ServerEvent = rev ? { type: "ops", ops: await hydrateOps(ops), rev } : { type: "ops", ops: await hydrateOps(ops) };
   return emit(viewer, event, exceptClientId, rev && exceptClientId ? { type: "rev", rev } : undefined);
@@ -572,30 +576,56 @@ async function deliverToMembers(actor: string, chatId: string, message: Message,
   // A pin message (lib/pins.ts) changes what is pinned: it is not a new message to read, so it is neither counted unread nor alerted.
   const quiet = message.kind === "pin";
   let reached = false;
+  const others = members.filter((m) => m !== actor);
+  // What the alerts need to know about everyone, asked once for the whole chat rather than once for each member: who has an
+  // alert to send to at all (a browser or phone set up for alerts), whose chat is on a safety card or is a request, and who
+  // has blocked the sender or been blocked by them.
+  const [pushable, screened, blocked] = quiet ? [new Set<string>(), new Set<string>(), new Set<string>()] : await alertFacts(chatId, actor, others);
   // Each member's copy is written to their own store, so several go at once: a big group's message reaches its last member in
   // about the time a small group's does, not one member after another. FAN_OUT stays under the database pool (lib/server/pg.ts).
-  await eachAtOnce(
-    members.filter((m) => m !== actor),
-    FAN_OUT,
-    async (m) => {
-      // A supervised teen's chat waiting for their parent's yes: their copy is kept aside until the parent decides, and nothing
-      // goes to their devices. One the parent said no to keeps nothing.
-      const hold = held.get(m);
-      if (hold) {
-        if (hold === "held" && !quiet) await (await familyHooks()).holdMessage(m, chatId, await copyFor(sent, m));
-        return;
-      }
-      const ops: Op[] = [
-        ...((await hasChat(m, chatId)) ? [] : await chatOps(m, chatId)),
-        ...(await contactOps(m, sent)),
-        { type: "insert", message: await copyFor(sent, m), bumpUnread: !quiet },
-      ];
-      if ((await send(m, ops)) > 0) reached = true;
-      else if (!quiet) await alertWhileClosed(m, chatId, sent);
-    },
-  );
+  await eachAtOnce(others, FAN_OUT, async (m) => {
+    // A supervised teen's chat waiting for their parent's yes: their copy is kept aside until the parent decides, and nothing
+    // goes to their devices. One the parent said no to keeps nothing.
+    const hold = held.get(m);
+    if (hold) {
+      if (hold === "held" && !quiet) await (await familyHooks()).holdMessage(m, chatId, await copyFor(sent, m));
+      return;
+    }
+    const ops: Op[] = [...(await contactOps(m, sent)), { type: "insert", message: await copyFor(sent, m), bumpUnread: !quiet }];
+    // Straight into the copy when it has the chat (nearly always); otherwise the chat comes first, as it did before.
+    const saved = await applyOpsWhen(m, (s) => s.chats.some((c) => c.id === chatId), slimOps(ops));
+    if (saved === null) return;
+    let tabs = 0;
+    if (saved === "skipped") tabs = await send(m, [...(await chatOps(m, chatId)), ...ops]);
+    // Someone with no tab open anywhere has nothing to hear it: they read it from their copy when they next open Parley.
+    else if (await isOnline(m)) tabs = await announce(m, ops, saved.rev);
+    if (tabs > 0) reached = true;
+    else if (!quiet && pushable.has(m) && !screened.has(m) && !blocked.has(m)) await alertWhileClosed(m, chatId, sent);
+  });
   // "Delivered" means at least one other person's open tab received it.
   if (reached) await setTicks(actor, [message.id], "delivered");
+}
+
+// For deliverToMembers: of these people, who has somewhere for an alert to go, whose copy of the chat is a request or on its
+// safety card, and who is blocked either way with the sender. alertWhileClosed asks the same of each one again before alerting.
+async function alertFacts(chatId: string, sender: string, people: string[]): Promise<[Set<string>, Set<string>, Set<string>]> {
+  if (people.length === 0) return [new Set(), new Set(), new Set()];
+  const [web, native, screens, blocks] = await Promise.all([
+    all<{ user_id: string }>("SELECT DISTINCT user_id FROM push_subscriptions WHERE user_id = ANY(?::text[])", [people]),
+    all<{ user_id: string }>("SELECT DISTINCT user_id FROM native_push WHERE user_id = ANY(?::text[])", [people]),
+    all<{ user_id: string }>("SELECT user_id FROM chat_members WHERE chat_id = ? AND screen IN ('request', 'group')", [chatId]),
+    all<{ user_id: string; blocked_id: string }>("SELECT user_id, blocked_id FROM blocks WHERE (user_id = ? AND blocked_id = ANY(?::text[])) OR (blocked_id = ? AND user_id = ANY(?::text[]))", [
+      sender,
+      people,
+      sender,
+      people,
+    ]),
+  ]);
+  return [
+    new Set([...web, ...native].map((r) => r.user_id)),
+    new Set(screens.map((r) => r.user_id)),
+    new Set(blocks.map((r) => (r.user_id === sender ? r.blocked_id : r.user_id))),
+  ];
 }
 
 // Someone with no open tab gets a Web Push alert, if their own settings allow it for this chat.
