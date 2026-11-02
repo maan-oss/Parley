@@ -269,12 +269,12 @@ export const ru: Translation<typeof en> = {
   "media.uploadFailed": "Загрузка не завершилась. Проверьте подключение и попробуйте снова.",
   "media.uploadCancelled": "Загрузка отменена.",
   "media.keptGone": "Этого файла больше нет на устройстве, поэтому его нельзя отправить. Удалите его и отправьте снова.",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "Файлы до {gb} ГБ.",
+  "media.uploadsPending": "У вас ещё отправляется {gb} ГБ файлов. Дождитесь, пока один завершится, или отмените один, затем попробуйте снова.",
+  "media.uploadDailyLimit": "Сегодня вы отправили {gb} ГБ файлов — это максимум за день. Попробуйте снова завтра.",
+  "media.fileChanged": "Этот файл изменился на вашем устройстве после того, как вы его выбрали, поэтому отправку нельзя продолжить. Удалите его и отправьте снова.",
+  "media.fileGone": "Этого файла больше нет на этом устройстве. Удалите его и отправьте снова.",
+  "media.fileNeedsAccess": "Parley нужно ваше разрешение, чтобы снова прочитать этот файл и продолжить. Нажмите «Повторить».",
   "media.micDenied": "Parley не может использовать ваш микрофон. Разрешите его для этого сайта в настройках браузера и попробуйте снова.",
   "media.micMissing": "Микрофон не найден. Подключите его и попробуйте снова.",
   "media.micUnsupported": "Этот браузер не может записывать звук здесь. Для голосовых сообщений нужно защищённое (HTTPS) соединение.",

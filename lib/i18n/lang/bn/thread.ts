@@ -250,26 +250,26 @@ export const bn: Translation<typeof en> = {
   "send.retry": "আবার চেষ্টা করুন",
   "send.cancel": "আপলোড বাতিল করুন",
   "send.progress": "পাঠানো হচ্ছে, {percent}",
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
+  "send.pause": "আপলোড থামান",
+  "send.resume": "আপলোড আবার চালু করুন",
+  "send.paused": "থামানো আছে",
+  "send.waiting": "নেটওয়ার্কের জন্য অপেক্ষা করা হচ্ছে",
+  "send.cancelSend": "বাতিল করুন",
+  "send.cancelLabel": "{name} পাঠানো বাতিল করুন",
+  "transfer.sizes": "{total}-এর মধ্যে {done}",
+  "transfer.sizesLeft": "{total}-এর মধ্যে {done} · {left}",
+  "transfer.paused": "থামানো আছে · {total}-এর মধ্যে {done}",
+  "transfer.waiting": "নেটওয়ার্কের অপেক্ষায় · {total}-এর মধ্যে {done}",
+  "transfer.secondsLeft_one": "{count} সেকেন্ড বাকি",
+  "transfer.secondsLeft_other": "{count} সেকেন্ড বাকি",
+  "transfer.minutesLeft_one": "{count} মিনিট বাকি",
+  "transfer.minutesLeft_other": "{count} মিনিট বাকি",
+  "transfer.hoursLeft_one": "প্রায় {count} ঘণ্টা বাকি",
+  "transfer.hoursLeft_other": "প্রায় {count} ঘণ্টা বাকি",
+  "transfer.pauseDownload": "ডাউনলোড থামান",
+  "transfer.resumeDownload": "ডাউনলোড আবার চালু করুন",
+  "transfer.cancelDownload": "ডাউনলোড বাতিল করুন",
+  "transfer.downloadFailed": "ডাউনলোড বন্ধ হয়েছে · {total}-এর মধ্যে {done}",
   "voice.holdHint": "রেকর্ড করতে ধরে রাখুন, পাঠাতে ছেড়ে দিন",
   "voice.slideCancel": "বাতিল করতে সরান",
   "voice.lockHint": "লক করতে উপরে সরান",

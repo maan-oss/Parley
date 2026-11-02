@@ -261,12 +261,12 @@ export const el: Translation<typeof en> = {
   "media.uploadFailed": "Η μεταφόρτωση δεν ολοκληρώθηκε. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.",
   "media.uploadCancelled": "Η μεταφόρτωση ακυρώθηκε.",
   "media.keptGone": "Αυτό το αρχείο δεν υπάρχει πια σε αυτή τη συσκευή, οπότε δεν μπορεί να σταλεί. Διαγράψτε το και στείλτε το ξανά.",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "Αρχεία έως {gb} GB.",
+  "media.uploadsPending": "Έχετε αρχεία {gb} GB που εξακολουθούν να αποστέλλονται. Περιμένετε να ολοκληρωθεί ένα ή ακυρώστε ένα και δοκιμάστε ξανά.",
+  "media.uploadDailyLimit": "Σήμερα στείλατε αρχεία {gb} GB, το μέγιστο για μία ημέρα. Δοκιμάστε ξανά αύριο.",
+  "media.fileChanged": "Αυτό το αρχείο άλλαξε στη συσκευή σας αφού το επιλέξατε, οπότε δεν μπορεί να συνεχιστεί. Διαγράψτε το και στείλτε το ξανά.",
+  "media.fileGone": "Αυτό το αρχείο δεν βρίσκεται πια σε αυτή τη συσκευή. Διαγράψτε το και στείλτε το ξανά.",
+  "media.fileNeedsAccess": "Για να συνεχίσει, το Parley χρειάζεται την άδειά σας να διαβάσει ξανά αυτό το αρχείο. Πατήστε Επανάληψη.",
   "media.micDenied": "Το Parley δεν μπορεί να χρησιμοποιήσει το μικρόφωνό σας. Επιτρέψτε το για αυτόν τον ιστότοπο στις ρυθμίσεις του προγράμματος περιήγησης, και δοκιμάστε ξανά.",
   "media.micMissing": "Δεν βρέθηκε μικρόφωνο. Συνδέστε ένα και δοκιμάστε ξανά.",
   "media.micUnsupported": "Αυτό το πρόγραμμα περιήγησης δεν μπορεί να εγγράψει ήχο εδώ. Τα φωνητικά μηνύματα απαιτούν ασφαλή σύνδεση (HTTPS).",

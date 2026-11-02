@@ -250,26 +250,26 @@ export const ur: Translation<typeof en> = {
   "send.retry": "دوبارہ کوشش کریں",
   "send.cancel": "اپ لوڈ منسوخ کریں",
   "send.progress": "بھیجا جا رہا ہے، {percent}",
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
+  "send.pause": "اپ لوڈ عارضی طور پر روکیں",
+  "send.resume": "اپ لوڈ دوبارہ شروع کریں",
+  "send.paused": "روکا گیا",
+  "send.waiting": "نیٹ ورک کا انتظار ہے",
+  "send.cancelSend": "منسوخ کریں",
+  "send.cancelLabel": "{name} بھیجنا منسوخ کریں",
+  "transfer.sizes": "{total} میں سے {done}",
+  "transfer.sizesLeft": "{total} میں سے {done} · {left}",
+  "transfer.paused": "روکا گیا · {total} میں سے {done}",
+  "transfer.waiting": "نیٹ ورک کا انتظار ہے · {total} میں سے {done}",
+  "transfer.secondsLeft_one": "{count} سیکنڈ باقی",
+  "transfer.secondsLeft_other": "{count} سیکنڈ باقی",
+  "transfer.minutesLeft_one": "{count} منٹ باقی",
+  "transfer.minutesLeft_other": "{count} منٹ باقی",
+  "transfer.hoursLeft_one": "تقریباً {count} گھنٹہ باقی",
+  "transfer.hoursLeft_other": "تقریباً {count} گھنٹے باقی",
+  "transfer.pauseDownload": "ڈاؤن لوڈ عارضی طور پر روکیں",
+  "transfer.resumeDownload": "ڈاؤن لوڈ دوبارہ شروع کریں",
+  "transfer.cancelDownload": "ڈاؤن لوڈ منسوخ کریں",
+  "transfer.downloadFailed": "ڈاؤن لوڈ رک گیا · {total} میں سے {done}",
   "voice.holdHint": "ریکارڈ کرنے کے لیے دبائے رکھیں، بھیجنے کے لیے چھوڑ دیں",
   "voice.slideCancel": "منسوخ کرنے کے لیے سلائیڈ کریں",
   "voice.lockHint": "لاک کرنے کے لیے اوپر سلائیڈ کریں",

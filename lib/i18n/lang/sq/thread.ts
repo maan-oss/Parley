@@ -250,26 +250,26 @@ export const sq: Translation<typeof en> = {
   "send.retry": "Provo përsëri",
   "send.cancel": "Anulo ngarkimin",
   "send.progress": "Po dërgohet, {percent}",
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
+  "send.pause": "Pauzo ngarkimin",
+  "send.resume": "Vazhdo ngarkimin",
+  "send.paused": "Në pauzë",
+  "send.waiting": "Duke pritur rrjetin",
+  "send.cancelSend": "Anulo",
+  "send.cancelLabel": "Anulo dërgimin e {name}",
+  "transfer.sizes": "{done} nga {total}",
+  "transfer.sizesLeft": "{done} nga {total} · {left}",
+  "transfer.paused": "Në pauzë · {done} nga {total}",
+  "transfer.waiting": "Duke pritur rrjetin · {done} nga {total}",
+  "transfer.secondsLeft_one": "Edhe {count} sekondë",
+  "transfer.secondsLeft_other": "Edhe {count} sekonda",
+  "transfer.minutesLeft_one": "Edhe {count} min",
+  "transfer.minutesLeft_other": "Edhe {count} min",
+  "transfer.hoursLeft_one": "Edhe rreth {count} orë",
+  "transfer.hoursLeft_other": "Edhe rreth {count} orë",
+  "transfer.pauseDownload": "Pauzo shkarkimin",
+  "transfer.resumeDownload": "Vazhdo shkarkimin",
+  "transfer.cancelDownload": "Anulo shkarkimin",
+  "transfer.downloadFailed": "Shkarkimi u ndal · {done} nga {total}",
   "voice.holdHint": "Mbaje për të regjistruar, lësho për ta dërguar",
   "voice.slideCancel": "Rrëshqit për të anuluar",
   "voice.lockHint": "Rrëshqit lart për të kyçur",

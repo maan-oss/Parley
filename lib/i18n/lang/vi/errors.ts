@@ -261,12 +261,12 @@ export const vi: Translation<typeof en> = {
   "media.uploadFailed": "Việc tải lên chưa hoàn tất. Hãy kiểm tra kết nối và thử lại.",
   "media.uploadCancelled": "Đã hủy tải lên.",
   "media.keptGone": "Tệp này không còn trên thiết bị này nên không thể gửi. Hãy xóa tệp rồi gửi lại.",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "Tệp tối đa {gb} GB.",
+  "media.uploadsPending": "Bạn có {gb} GB tệp vẫn đang gửi. Hãy đợi một tệp gửi xong hoặc hủy một tệp, rồi thử lại.",
+  "media.uploadDailyLimit": "Hôm nay bạn đã gửi {gb} GB tệp, mức tối đa trong một ngày. Hãy thử lại vào ngày mai.",
+  "media.fileChanged": "Tệp này đã thay đổi trên thiết bị của bạn sau khi bạn chọn nên không thể tiếp tục. Hãy xóa tệp rồi gửi lại.",
+  "media.fileGone": "Tệp này không còn trên thiết bị này nữa. Hãy xóa tệp rồi gửi lại.",
+  "media.fileNeedsAccess": "Parley cần bạn cho phép để đọc lại tệp này và tiếp tục. Hãy nhấn Thử lại.",
   "media.micDenied": "Parley không thể dùng micro của bạn. Hãy cho phép micro cho trang này trong cài đặt trình duyệt, rồi thử lại.",
   "media.micMissing": "Không tìm thấy micro. Hãy kết nối micro và thử lại.",
   "media.micUnsupported": "Trình duyệt này không thể ghi âm ở đây. Tin nhắn thoại cần kết nối an toàn (HTTPS).",

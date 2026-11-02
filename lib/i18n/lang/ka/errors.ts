@@ -265,12 +265,12 @@ export const ka: Translation<typeof en> = {
   "media.uploadFailed": "ატვირთვა არ დასრულდა. შეამოწმეთ კავშირი და სცადეთ ხელახლა.",
   "media.uploadCancelled": "ატვირთვა გაუქმდა.",
   "media.keptGone": "ეს ფაილი ამ მოწყობილობაზე აღარ არის, ამიტომ მისი გაგზავნა შეუძლებელია. წაშალეთ და თავიდან გააგზავნეთ.",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "ფაილები მაქსიმუმ {gb} GB-ისაა.",
+  "media.uploadsPending": "{gb} GB ფაილი ჯერ კიდევ იგზავნება. დაელოდეთ, სანამ ერთი დასრულდება, ან გააუქმეთ ერთ-ერთი და სცადეთ ხელახლა.",
+  "media.uploadDailyLimit": "დღეს უკვე გააგზავნეთ {gb} GB ფაილი, რაც ერთი დღის მაქსიმუმია. სცადეთ ხვალ.",
+  "media.fileChanged": "ეს ფაილი თქვენს მოწყობილობაზე შეიცვალა მას შემდეგ, რაც აირჩიეთ, ამიტომ გაგრძელება შეუძლებელია. წაშალეთ და თავიდან გააგზავნეთ.",
+  "media.fileGone": "ეს ფაილი ამ მოწყობილობაზე აღარ არის. წაშალეთ და თავიდან გააგზავნეთ.",
+  "media.fileNeedsAccess": "გასაგრძელებლად Parley-ს ამ ფაილის ხელახლა წასაკითხად თქვენი ნებართვა სჭირდება. შეეხეთ „ხელახლა ცდა“-ს.",
   "media.micDenied": "Parley ვერ იყენებს თქვენს მიკროფონს. ამ საიტისთვის ჩართეთ იგი ბრაუზერის პარამეტრებში, შემდეგ სცადეთ ხელახლა.",
   "media.micMissing": "მიკროფონი ვერ მოიძებნა. მიაერთეთ ერთი და სცადეთ ხელახლა.",
   "media.micUnsupported": "ეს ბრაუზერი აქ აუდიოს ვერ ჩაწერს. ხმოვან შეტყობინებებს უსაფრთხო (HTTPS) კავშირი სჭირდება.",

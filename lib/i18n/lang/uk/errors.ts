@@ -269,12 +269,12 @@ export const uk: Translation<typeof en> = {
   "media.uploadFailed": "Завантаження не завершилося. Перевірте з’єднання й спробуйте ще раз.",
   "media.uploadCancelled": "Завантаження скасовано.",
   "media.keptGone": "Цього файлу вже немає на пристрої, тому його не можна надіслати. Видаліть його й надішліть знову.",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "Файли до {gb} ГБ.",
+  "media.uploadsPending": "У вас ще надсилається {gb} ГБ файлів. Дочекайтеся, поки один завершиться, або скасуйте один, а потім спробуйте знову.",
+  "media.uploadDailyLimit": "Сьогодні ви надіслали {gb} ГБ файлів — це максимум за добу. Спробуйте знову завтра.",
+  "media.fileChanged": "Цей файл змінився на вашому пристрої після того, як ви його вибрали, тож продовжити неможливо. Видаліть його й надішліть знову.",
+  "media.fileGone": "Цього файлу більше немає на цьому пристрої. Видаліть його й надішліть знову.",
+  "media.fileNeedsAccess": "Parley потрібен ваш дозвіл, щоб знову прочитати цей файл і продовжити. Торкніться «Повторити».",
   "media.micDenied": "Parley не може використовувати ваш мікрофон. Дозвольте доступ для цього сайту в налаштуваннях браузера, а потім спробуйте знову.",
   "media.micMissing": "Мікрофон не знайдено. Під’єднайте його й спробуйте знову.",
   "media.micUnsupported": "Цей браузер тут не може записувати звук. Для голосових повідомлень потрібне безпечне (HTTPS) з’єднання.",

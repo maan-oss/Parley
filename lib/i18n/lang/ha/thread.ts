@@ -250,26 +250,26 @@ export const ha: Translation<typeof en> = {
   "send.retry": "Sake gwadawa",
   "send.cancel": "Soke ɗorawa",
   "send.progress": "Ana aikawa, {percent}",
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
+  "send.pause": "Dakatar da ɗorawa",
+  "send.resume": "Ci gaba da ɗorawa",
+  "send.paused": "An dakatar",
+  "send.waiting": "Ana jiran hanyar sadarwa",
+  "send.cancelSend": "Soke",
+  "send.cancelLabel": "Soke aika {name}",
+  "transfer.sizes": "{done} cikin {total}",
+  "transfer.sizesLeft": "{done} cikin {total} · {left}",
+  "transfer.paused": "An dakatar · {done} cikin {total}",
+  "transfer.waiting": "Ana jiran hanyar sadarwa · {done} cikin {total}",
+  "transfer.secondsLeft_one": "Saura daƙiƙa {count}",
+  "transfer.secondsLeft_other": "Saura daƙiƙa {count}",
+  "transfer.minutesLeft_one": "Saura minti {count}",
+  "transfer.minutesLeft_other": "Saura minti {count}",
+  "transfer.hoursLeft_one": "Saura kusan awa {count}",
+  "transfer.hoursLeft_other": "Saura kusan awa {count}",
+  "transfer.pauseDownload": "Dakatar da saukewa",
+  "transfer.resumeDownload": "Ci gaba da saukewa",
+  "transfer.cancelDownload": "Soke saukewa",
+  "transfer.downloadFailed": "Saukewa ya tsaya · {done} cikin {total}",
   "voice.holdHint": "Riƙe don yin rikodi, saki don aikawa",
   "voice.slideCancel": "Zame don soke",
   "voice.lockHint": "Zame sama don kullewa",

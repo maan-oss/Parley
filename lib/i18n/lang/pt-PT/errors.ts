@@ -261,12 +261,12 @@ export const ptPT: Translation<typeof en> = {
   "media.uploadFailed": "O carregamento não terminou. Verifique a sua ligação e tente novamente.",
   "media.uploadCancelled": "Carregamento cancelado.",
   "media.keptGone": "Este ficheiro já não está neste dispositivo, por isso não é possível enviá-lo. Apague-o e envie novamente.",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "Ficheiros até {gb} GB.",
+  "media.uploadsPending": "Tem {gb} GB de ficheiros ainda a ser enviados. Deixe um terminar ou cancele um e tente novamente.",
+  "media.uploadDailyLimit": "Hoje já enviou {gb} GB de ficheiros, o máximo por dia. Tente novamente amanhã.",
+  "media.fileChanged": "Este ficheiro foi alterado no seu dispositivo depois de o escolher, por isso não pode continuar. Elimine-o e envie-o novamente.",
+  "media.fileGone": "Este ficheiro já não está neste dispositivo. Elimine-o e envie-o novamente.",
+  "media.fileNeedsAccess": "O Parley precisa da sua autorização para voltar a ler este ficheiro e continuar. Toque em Tentar novamente.",
   "media.micDenied": "O Parley não pode usar o seu microfone. Permita-o para este site nas definições do navegador e tente novamente.",
   "media.micMissing": "Não foi encontrado nenhum microfone. Ligue um e tente novamente.",
   "media.micUnsupported": "Este navegador não consegue gravar áudio aqui. As mensagens de voz precisam de uma ligação segura (HTTPS).",

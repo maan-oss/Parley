@@ -261,12 +261,12 @@ export const ko: Translation<typeof en> = {
   "media.uploadFailed": "업로드가 끝나지 않았어요. 연결을 확인하고 다시 시도하세요.",
   "media.uploadCancelled": "업로드를 취소했어요.",
   "media.keptGone": "이 파일이 더 이상 이 기기에 없어서 보낼 수 없어요. 삭제한 뒤 다시 보내세요.",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "파일은 {gb}GB까지 보낼 수 있어요.",
+  "media.uploadsPending": "아직 보내는 중인 파일이 {gb}GB 있어요. 하나가 끝날 때까지 기다리거나 하나를 취소한 뒤 다시 시도하세요.",
+  "media.uploadDailyLimit": "오늘 파일을 {gb}GB 보냈어요. 하루에 보낼 수 있는 최대 용량이에요. 내일 다시 시도하세요.",
+  "media.fileChanged": "이 파일을 고른 뒤 기기에서 파일이 바뀌어서 계속할 수 없어요. 삭제한 뒤 다시 보내세요.",
+  "media.fileGone": "이 파일이 더 이상 이 기기에 없어요. 삭제한 뒤 다시 보내세요.",
+  "media.fileNeedsAccess": "계속하려면 Parley가 이 파일을 다시 읽을 수 있도록 허용해야 해요. 다시 시도를 누르세요.",
   "media.micDenied": "Parley가 마이크를 사용할 수 없어요. 브라우저 설정에서 이 사이트의 마이크를 허용한 뒤 다시 시도하세요.",
   "media.micMissing": "마이크를 찾을 수 없어요. 마이크를 연결한 뒤 다시 시도하세요.",
   "media.micUnsupported": "이 브라우저에서는 여기서 오디오를 녹음할 수 없어요. 음성 메시지는 보안(HTTPS) 연결이 필요해요.",

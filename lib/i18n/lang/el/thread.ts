@@ -250,26 +250,26 @@ export const el: Translation<typeof en> = {
   "send.retry": "Επανάληψη",
   "send.cancel": "Ακύρωση μεταφόρτωσης",
   "send.progress": "Αποστολή, {percent}",
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
+  "send.pause": "Παύση μεταφόρτωσης",
+  "send.resume": "Συνέχιση μεταφόρτωσης",
+  "send.paused": "Σε παύση",
+  "send.waiting": "Αναμονή για δίκτυο",
+  "send.cancelSend": "Ακύρωση",
+  "send.cancelLabel": "Ακύρωση αποστολής: {name}",
+  "transfer.sizes": "{done} από {total}",
+  "transfer.sizesLeft": "{done} από {total} · {left}",
+  "transfer.paused": "Σε παύση · {done} από {total}",
+  "transfer.waiting": "Αναμονή για δίκτυο · {done} από {total}",
+  "transfer.secondsLeft_one": "Απομένει {count} δευτερόλεπτο",
+  "transfer.secondsLeft_other": "Απομένουν {count} δευτερόλεπτα",
+  "transfer.minutesLeft_one": "Απομένει {count} λεπτό",
+  "transfer.minutesLeft_other": "Απομένουν {count} λεπτά",
+  "transfer.hoursLeft_one": "Απομένει περίπου {count} ώρα",
+  "transfer.hoursLeft_other": "Απομένουν περίπου {count} ώρες",
+  "transfer.pauseDownload": "Παύση λήψης",
+  "transfer.resumeDownload": "Συνέχιση λήψης",
+  "transfer.cancelDownload": "Ακύρωση λήψης",
+  "transfer.downloadFailed": "Η λήψη σταμάτησε · {done} από {total}",
   "voice.holdHint": "Κρατήστε για εγγραφή, αφήστε για αποστολή",
   "voice.slideCancel": "Σύρετε για ακύρωση",
   "voice.lockHint": "Σύρετε προς τα πάνω για κλείδωμα",

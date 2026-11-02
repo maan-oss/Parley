@@ -250,26 +250,26 @@ export const th: Translation<typeof en> = {
   "send.retry": "ลองอีกครั้ง",
   "send.cancel": "ยกเลิกการอัปโหลด",
   "send.progress": "กำลังส่ง {percent}",
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
+  "send.pause": "หยุดการอัปโหลดชั่วคราว",
+  "send.resume": "อัปโหลดต่อ",
+  "send.paused": "หยุดชั่วคราว",
+  "send.waiting": "กำลังรอการเชื่อมต่อเครือข่าย",
+  "send.cancelSend": "ยกเลิก",
+  "send.cancelLabel": "ยกเลิกการส่ง {name}",
+  "transfer.sizes": "{done} จาก {total}",
+  "transfer.sizesLeft": "{done} จาก {total} · {left}",
+  "transfer.paused": "หยุดชั่วคราว · {done} จาก {total}",
+  "transfer.waiting": "กำลังรอการเชื่อมต่อเครือข่าย · {done} จาก {total}",
+  "transfer.secondsLeft_one": "เหลืออีก {count} วินาที",
+  "transfer.secondsLeft_other": "เหลืออีก {count} วินาที",
+  "transfer.minutesLeft_one": "เหลืออีก {count} นาที",
+  "transfer.minutesLeft_other": "เหลืออีก {count} นาที",
+  "transfer.hoursLeft_one": "เหลืออีกประมาณ {count} ชั่วโมง",
+  "transfer.hoursLeft_other": "เหลืออีกประมาณ {count} ชั่วโมง",
+  "transfer.pauseDownload": "หยุดการดาวน์โหลดชั่วคราว",
+  "transfer.resumeDownload": "ดาวน์โหลดต่อ",
+  "transfer.cancelDownload": "ยกเลิกการดาวน์โหลด",
+  "transfer.downloadFailed": "การดาวน์โหลดหยุดลง · {done} จาก {total}",
   "voice.holdHint": "กดค้างเพื่อบันทึก ปล่อยเพื่อส่ง",
   "voice.slideCancel": "เลื่อนเพื่อยกเลิก",
   "voice.lockHint": "เลื่อนขึ้นเพื่อล็อก",

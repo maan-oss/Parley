@@ -261,12 +261,12 @@ export const uz: Translation<typeof en> = {
   "media.uploadFailed": "Yuklash tugamadi. Ulanishni tekshirib, qayta urinib ko‘ring.",
   "media.uploadCancelled": "Yuklash bekor qilindi.",
   "media.keptGone": "Bu fayl endi bu qurilmada yo‘q, shuning uchun uni yuborib bo‘lmaydi. Uni o‘chirib, qayta yuboring.",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "{gb} GB gacha bo‘lgan fayllar.",
+  "media.uploadsPending": "Sizda hali yuborilayotgan {gb} GB fayl bor. Biri tugashini kuting yoki birini bekor qiling, so‘ng qayta urinib ko‘ring.",
+  "media.uploadDailyLimit": "Bugun {gb} GB fayl yubordingiz, bu bir kunlik eng ko‘p miqdor. Ertaga qayta urinib ko‘ring.",
+  "media.fileChanged": "Bu fayl tanlaganingizdan keyin qurilmangizda o‘zgargan, shuning uchun davom ettirib bo‘lmaydi. Uni o‘chirib, qayta yuboring.",
+  "media.fileGone": "Bu fayl endi bu qurilmada yo‘q. Uni o‘chirib, qayta yuboring.",
+  "media.fileNeedsAccess": "Parley bu faylni qayta o‘qib, davom etishi uchun sizning ruxsatingiz kerak. Qayta urinish tugmasini bosing.",
   "media.micDenied": "Parley mikrofondan foydalana olmaydi. Brauzer sozlamalarida bu sayt uchun ruxsat bering, so‘ng qayta urinib ko‘ring.",
   "media.micMissing": "Mikrofon topilmadi. Mikrofon ulab, qayta urinib ko‘ring.",
   "media.micUnsupported": "Bu brauzer bu yerda audio yozib ola olmaydi. Ovozli xabarlar xavfsiz (HTTPS) ulanishni talab qiladi.",

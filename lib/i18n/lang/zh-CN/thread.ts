@@ -250,26 +250,26 @@ export const zhCN: Translation<typeof en> = {
   "send.retry": "重试",
   "send.cancel": "取消上传",
   "send.progress": "正在发送，{percent}",
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
+  "send.pause": "暂停上传",
+  "send.resume": "继续上传",
+  "send.paused": "已暂停",
+  "send.waiting": "等待网络",
+  "send.cancelSend": "取消",
+  "send.cancelLabel": "取消发送 {name}",
+  "transfer.sizes": "{done}/{total}",
+  "transfer.sizesLeft": "{done}/{total} · {left}",
+  "transfer.paused": "已暂停 · {done}/{total}",
+  "transfer.waiting": "等待网络 · {done}/{total}",
+  "transfer.secondsLeft_one": "剩余 {count} 秒",
+  "transfer.secondsLeft_other": "剩余 {count} 秒",
+  "transfer.minutesLeft_one": "剩余 {count} 分钟",
+  "transfer.minutesLeft_other": "剩余 {count} 分钟",
+  "transfer.hoursLeft_one": "约剩 {count} 小时",
+  "transfer.hoursLeft_other": "约剩 {count} 小时",
+  "transfer.pauseDownload": "暂停下载",
+  "transfer.resumeDownload": "继续下载",
+  "transfer.cancelDownload": "取消下载",
+  "transfer.downloadFailed": "下载已停止 · {done}/{total}",
   "voice.holdHint": "按住录音，松开发送",
   "voice.slideCancel": "滑动取消",
   "voice.lockHint": "上滑锁定",

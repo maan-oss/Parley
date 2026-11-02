@@ -261,12 +261,12 @@ export const da: Translation<typeof en> = {
   "media.uploadFailed": "Uploaden blev ikke færdig. Tjek din forbindelse, og prøv igen.",
   "media.uploadCancelled": "Upload annulleret.",
   "media.keptGone": "Denne fil er ikke længere på denne enhed, så den kan ikke sendes. Slet den, og send den igen.",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "Filer op til {gb} GB.",
+  "media.uploadsPending": "Du har {gb} GB filer, der stadig sendes. Lad en af dem blive færdig, eller annuller en, og prøv igen.",
+  "media.uploadDailyLimit": "Du har sendt {gb} GB filer i dag, det maksimale på én dag. Prøv igen i morgen.",
+  "media.fileChanged": "Denne fil er ændret på din enhed, efter du valgte den, så den kan ikke fortsætte. Slet den, og send den igen.",
+  "media.fileGone": "Denne fil er ikke længere på denne enhed. Slet den, og send den igen.",
+  "media.fileNeedsAccess": "Parley skal have din tilladelse til at læse denne fil igen for at kunne fortsætte. Tryk på Prøv igen.",
   "media.micDenied": "Parley kan ikke bruge din mikrofon. Tillad den for denne side i browserens indstillinger, og prøv igen.",
   "media.micMissing": "Ingen mikrofon fundet. Tilslut en, og prøv igen.",
   "media.micUnsupported": "Denne browser kan ikke optage lyd her. Talebeskeder kræver en sikker (HTTPS) forbindelse.",

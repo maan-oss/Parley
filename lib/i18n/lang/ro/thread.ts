@@ -265,26 +265,29 @@ export const ro: Translation<typeof en> = {
   "send.retry": "Reîncercați",
   "send.cancel": "Anulați încărcarea",
   "send.progress": "Se trimite, {percent}",
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
+  "send.pause": "Întrerupeți încărcarea",
+  "send.resume": "Reluați încărcarea",
+  "send.paused": "Pus pe pauză",
+  "send.waiting": "Se așteaptă rețeaua",
+  "send.cancelSend": "Anulați",
+  "send.cancelLabel": "Anulați trimiterea: {name}",
+  "transfer.sizes": "{done} din {total}",
+  "transfer.sizesLeft": "{done} din {total} · {left}",
+  "transfer.paused": "Pus pe pauză · {done} din {total}",
+  "transfer.waiting": "Se așteaptă rețeaua · {done} din {total}",
+  "transfer.secondsLeft_one": "{count} secundă rămasă",
+  "transfer.secondsLeft_other": "{count} de secunde rămase",
+  "transfer.secondsLeft_few": "{count} secunde rămase",
+  "transfer.minutesLeft_one": "{count} min rămas",
+  "transfer.minutesLeft_other": "{count} min rămase",
+  "transfer.minutesLeft_few": "{count} min rămase",
+  "transfer.hoursLeft_one": "Aproximativ {count} oră rămasă",
+  "transfer.hoursLeft_other": "Aproximativ {count} de ore rămase",
+  "transfer.hoursLeft_few": "Aproximativ {count} ore rămase",
+  "transfer.pauseDownload": "Întrerupeți descărcarea",
+  "transfer.resumeDownload": "Reluați descărcarea",
+  "transfer.cancelDownload": "Anulați descărcarea",
+  "transfer.downloadFailed": "Descărcare oprită · {done} din {total}",
   "voice.holdHint": "Țineți apăsat ca să înregistrați, eliberați ca să trimiteți",
   "voice.slideCancel": "Glisați ca să anulați",
   "voice.lockHint": "Glisați în sus ca să blocați",

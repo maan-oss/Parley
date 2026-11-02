@@ -250,26 +250,26 @@ export const zu: Translation<typeof en> = {
   "send.retry": "Zama futhi",
   "send.cancel": "Khansela ukulayisha",
   "send.progress": "Iyathumela, {percent}",
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
+  "send.pause": "Misa ukulayisha okwesikhashana",
+  "send.resume": "Qhubeka nokulayisha",
+  "send.paused": "Imisiwe",
+  "send.waiting": "Ilinde inethiwekhi",
+  "send.cancelSend": "Khansela",
+  "send.cancelLabel": "Khansela ukuthumela {name}",
+  "transfer.sizes": "{done} kwangu-{total}",
+  "transfer.sizesLeft": "{done} kwangu-{total} · {left}",
+  "transfer.paused": "Imisiwe · {done} kwangu-{total}",
+  "transfer.waiting": "Ilinde inethiwekhi · {done} kwangu-{total}",
+  "transfer.secondsLeft_one": "Kusele isekhondi elingu-{count}",
+  "transfer.secondsLeft_other": "Kusele amasekhondi angu-{count}",
+  "transfer.minutesLeft_one": "Kusele umzuzu ongu-{count}",
+  "transfer.minutesLeft_other": "Kusele imizuzu engu-{count}",
+  "transfer.hoursLeft_one": "Kusele cishe ihora elingu-{count}",
+  "transfer.hoursLeft_other": "Kusele cishe amahora angu-{count}",
+  "transfer.pauseDownload": "Misa ukulanda okwesikhashana",
+  "transfer.resumeDownload": "Qhubeka nokulanda",
+  "transfer.cancelDownload": "Khansela ukulanda",
+  "transfer.downloadFailed": "Ukulanda kumisiwe · {done} kwangu-{total}",
   "voice.holdHint": "Bamba ukuze uqope, khipha ukuze uthumele",
   "voice.slideCancel": "Shayisela ukuze ukhansele",
   "voice.lockHint": "Shayisela phezulu ukuze uvale",

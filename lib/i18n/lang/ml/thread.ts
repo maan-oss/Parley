@@ -250,26 +250,26 @@ export const ml: Translation<typeof en> = {
   "send.retry": "വീണ്ടും ശ്രമിക്കുക",
   "send.cancel": "അപ്‌ലോഡ് റദ്ദാക്കുക",
   "send.progress": "അയയ്ക്കുന്നു, {percent}",
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
+  "send.pause": "അപ്‌ലോഡ് താൽക്കാലികമായി നിർത്തുക",
+  "send.resume": "അപ്‌ലോഡ് തുടരുക",
+  "send.paused": "താൽക്കാലികമായി നിർത്തി",
+  "send.waiting": "നെറ്റ്‌വർക്കിനായി കാത്തിരിക്കുന്നു",
+  "send.cancelSend": "റദ്ദാക്കുക",
+  "send.cancelLabel": "{name} അയയ്ക്കുന്നത് റദ്ദാക്കുക",
+  "transfer.sizes": "{total}-ൽ {done}",
+  "transfer.sizesLeft": "{total}-ൽ {done} · {left}",
+  "transfer.paused": "താൽക്കാലികമായി നിർത്തി · {total}-ൽ {done}",
+  "transfer.waiting": "നെറ്റ്‌വർക്കിനായി കാത്തിരിക്കുന്നു · {total}-ൽ {done}",
+  "transfer.secondsLeft_one": "{count} സെക്കൻഡ് ബാക്കി",
+  "transfer.secondsLeft_other": "{count} സെക്കൻഡ് ബാക്കി",
+  "transfer.minutesLeft_one": "{count} മിനിറ്റ് ബാക്കി",
+  "transfer.minutesLeft_other": "{count} മിനിറ്റ് ബാക്കി",
+  "transfer.hoursLeft_one": "ഏകദേശം {count} മണിക്കൂർ ബാക്കി",
+  "transfer.hoursLeft_other": "ഏകദേശം {count} മണിക്കൂർ ബാക്കി",
+  "transfer.pauseDownload": "ഡൗൺലോഡ് താൽക്കാലികമായി നിർത്തുക",
+  "transfer.resumeDownload": "ഡൗൺലോഡ് തുടരുക",
+  "transfer.cancelDownload": "ഡൗൺലോഡ് റദ്ദാക്കുക",
+  "transfer.downloadFailed": "ഡൗൺലോഡ് നിലച്ചു · {total}-ൽ {done}",
   "voice.holdHint": "റെക്കോർഡ് ചെയ്യാൻ അമർത്തിപ്പിടിക്കുക, അയയ്ക്കാൻ വിടുക",
   "voice.slideCancel": "റദ്ദാക്കാൻ സ്ലൈഡ് ചെയ്യുക",
   "voice.lockHint": "ലോക്ക് ചെയ്യാൻ മുകളിലേക്ക് സ്ലൈഡ് ചെയ്യുക",

@@ -266,26 +266,32 @@ export const be: Translation<typeof en> = {
   "send.retry": "Паўтарыць",
   "send.cancel": "Скасаваць загрузку",
   "send.progress": "Адпраўка, {percent}",
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
+  "send.pause": "Прыпыніць загрузку",
+  "send.resume": "Аднавіць загрузку",
+  "send.paused": "На паўзе",
+  "send.waiting": "Чакаем сетку",
+  "send.cancelSend": "Скасаваць",
+  "send.cancelLabel": "Скасаваць адпраўку: {name}",
+  "transfer.sizes": "{done} з {total}",
+  "transfer.sizesLeft": "{done} з {total} · {left}",
+  "transfer.paused": "На паўзе · {done} з {total}",
+  "transfer.waiting": "Чакаем сетку · {done} з {total}",
+  "transfer.secondsLeft_one": "Яшчэ {count} секунда",
+  "transfer.secondsLeft_other": "Яшчэ {count} секунды",
+  "transfer.secondsLeft_few": "Яшчэ {count} секунды",
+  "transfer.secondsLeft_many": "Яшчэ {count} секунд",
+  "transfer.minutesLeft_one": "Яшчэ {count} хв",
+  "transfer.minutesLeft_other": "Яшчэ {count} хв",
+  "transfer.minutesLeft_few": "Яшчэ {count} хв",
+  "transfer.minutesLeft_many": "Яшчэ {count} хв",
+  "transfer.hoursLeft_one": "Яшчэ прыкладна {count} гадзіна",
+  "transfer.hoursLeft_other": "Яшчэ прыкладна {count} гадзіны",
+  "transfer.hoursLeft_few": "Яшчэ прыкладна {count} гадзіны",
+  "transfer.hoursLeft_many": "Яшчэ прыкладна {count} гадзін",
+  "transfer.pauseDownload": "Прыпыніць спампоўку",
+  "transfer.resumeDownload": "Аднавіць спампоўку",
+  "transfer.cancelDownload": "Скасаваць спампоўку",
+  "transfer.downloadFailed": "Спампоўка спынена · {done} з {total}",
   "voice.holdHint": "Трымайце, каб запісаць, адпусціце, каб адправіць",
   "voice.slideCancel": "Перасуньце, каб скасаваць",
   "voice.lockHint": "Перасуньце ўверх, каб зафіксаваць",

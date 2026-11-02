@@ -261,12 +261,12 @@ export const he: Translation<typeof en> = {
   "media.uploadFailed": "ההעלאה לא הסתיימה. בדוק את החיבור שלך ונסה שוב.",
   "media.uploadCancelled": "ההעלאה בוטלה.",
   "media.keptGone": "הקובץ הזה כבר לא נמצא במכשיר הזה, ולכן אי אפשר לשלוח אותו. מחק אותו ושלח אותו שוב.",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "קבצים עד {gb} GB.",
+  "media.uploadsPending": "יש לך קבצים בגודל {gb} GB שעדיין נשלחים. המתן שאחד מהם יסתיים או בטל אחד מהם, ונסה שוב.",
+  "media.uploadDailyLimit": "שלחת היום קבצים בגודל {gb} GB, המקסימום ליום אחד. נסה שוב מחר.",
+  "media.fileChanged": "הקובץ הזה השתנה במכשיר שלך אחרי שבחרת בו, ולכן אי אפשר להמשיך בשליחתו. מחק אותו ושלח אותו שוב.",
+  "media.fileGone": "הקובץ הזה כבר לא נמצא במכשיר הזה. מחק אותו ושלח אותו שוב.",
+  "media.fileNeedsAccess": "כדי להמשיך, Parley צריך את רשותך לקרוא שוב את הקובץ הזה. הקש על ״נסה שוב״.",
   "media.micDenied": "ל-Parley אין אפשרות להשתמש במיקרופון שלך. אשר זאת לאתר הזה בהגדרות הדפדפן, ואז נסה שוב.",
   "media.micMissing": "לא נמצא מיקרופון. חבר אחד ונסה שוב.",
   "media.micUnsupported": "הדפדפן הזה לא יכול להקליט אודיו כאן. הודעות קוליות דורשות חיבור מאובטח (HTTPS).",

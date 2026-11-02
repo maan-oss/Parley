@@ -265,12 +265,12 @@ export const sk: Translation<typeof en> = {
   "media.uploadFailed": "Nahrávanie sa nedokončilo. Skontrolujte pripojenie a skúste to znova.",
   "media.uploadCancelled": "Nahrávanie bolo zrušené.",
   "media.keptGone": "Tento súbor už v zariadení nie je, takže ho nemožno odoslať. Vymažte ho a odošlite znova.",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "Súbory do {gb} GB.",
+  "media.uploadsPending": "Máte {gb} GB súborov, ktoré sa ešte odosielajú. Počkajte, kým sa jeden dokončí, alebo jeden zrušte a skúste to znova.",
+  "media.uploadDailyLimit": "Dnes ste odoslali {gb} GB súborov, čo je denný limit. Skúste to znova zajtra.",
+  "media.fileChanged": "Tento súbor sa po výbere zmenil vo vašom zariadení, preto nemožno pokračovať. Vymažte ho a odošlite znova.",
+  "media.fileGone": "Tento súbor už nie je v tomto zariadení. Vymažte ho a odošlite znova.",
+  "media.fileNeedsAccess": "Parley potrebuje vaše povolenie, aby mohol tento súbor znova prečítať a pokračovať. Ťuknite na Skúsiť znova.",
   "media.micDenied": "Parley nemá prístup k vášmu mikrofónu. Povoľte ho pre túto stránku v nastaveniach prehliadača a skúste to znova.",
   "media.micMissing": "Nenašiel sa žiadny mikrofón. Pripojte ho a skúste to znova.",
   "media.micUnsupported": "Tento prehliadač tu nemôže nahrávať zvuk. Hlasové správy vyžadujú zabezpečené pripojenie (HTTPS).",

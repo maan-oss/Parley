@@ -250,26 +250,26 @@ export const kk: Translation<typeof en> = {
   "send.retry": "Қайта көру",
   "send.cancel": "Жүктеуді болдырмау",
   "send.progress": "Жіберілуде, {percent}",
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
+  "send.pause": "Жүктеуді кідірту",
+  "send.resume": "Жүктеуді жалғастыру",
+  "send.paused": "Кідіртілді",
+  "send.waiting": "Желіні күтуде",
+  "send.cancelSend": "Болдырмау",
+  "send.cancelLabel": "{name} жіберуді болдырмау",
+  "transfer.sizes": "{done} / {total}",
+  "transfer.sizesLeft": "{done} / {total} · {left}",
+  "transfer.paused": "Кідіртілді · {done} / {total}",
+  "transfer.waiting": "Желіні күтуде · {done} / {total}",
+  "transfer.secondsLeft_one": "{count} секунд қалды",
+  "transfer.secondsLeft_other": "{count} секунд қалды",
+  "transfer.minutesLeft_one": "{count} мин қалды",
+  "transfer.minutesLeft_other": "{count} мин қалды",
+  "transfer.hoursLeft_one": "Шамамен {count} сағат қалды",
+  "transfer.hoursLeft_other": "Шамамен {count} сағат қалды",
+  "transfer.pauseDownload": "Жүктеп алуды кідірту",
+  "transfer.resumeDownload": "Жүктеп алуды жалғастыру",
+  "transfer.cancelDownload": "Жүктеп алуды болдырмау",
+  "transfer.downloadFailed": "Жүктеп алу тоқтады · {done} / {total}",
   "voice.holdHint": "Жазу үшін басып тұрыңыз, жіберу үшін босатыңыз",
   "voice.slideCancel": "Болдырмау үшін сырғытыңыз",
   "voice.lockHint": "Құлыптау үшін жоғары сырғытыңыз",

@@ -261,12 +261,12 @@ export const it: Translation<typeof en> = {
   "media.uploadFailed": "Il caricamento non è stato completato. Controlli la connessione e riprovi.",
   "media.uploadCancelled": "Caricamento annullato.",
   "media.keptGone": "Questo file non è più su questo dispositivo, quindi non può essere inviato. Lo elimini e lo invii di nuovo.",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "File fino a {gb} GB.",
+  "media.uploadsPending": "Ci sono {gb} GB di file ancora in invio. Attenda che uno finisca, oppure ne annulli uno, poi riprovi.",
+  "media.uploadDailyLimit": "Oggi ha inviato {gb} GB di file, il massimo per un giorno. Riprovi domani.",
+  "media.fileChanged": "Questo file è cambiato sul suo dispositivo dopo che l’ha scelto, quindi non può proseguire. Lo elimini e lo invii di nuovo.",
+  "media.fileGone": "Questo file non è più su questo dispositivo. Lo elimini e lo invii di nuovo.",
+  "media.fileNeedsAccess": "Parley ha bisogno del suo permesso per leggere di nuovo questo file e proseguire. Tocchi Riprova.",
   "media.micDenied": "Parley non può usare il microfono. Consenta l’accesso per questo sito nelle impostazioni del browser, poi riprovi.",
   "media.micMissing": "Nessun microfono trovato. Ne colleghi uno e riprovi.",
   "media.micUnsupported": "Questo browser non può registrare audio qui. I messaggi vocali richiedono una connessione sicura (HTTPS).",

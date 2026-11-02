@@ -250,26 +250,26 @@ export const ps: Translation<typeof en> = {
   "send.retry": "بیا هڅه وکړئ",
   "send.cancel": "پورته کول لغوه کړئ",
   "send.progress": "لیږل کېږي، {percent}",
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
+  "send.pause": "پورته کول ودروئ",
+  "send.resume": "پورته کول بیا پیل کړئ",
+  "send.paused": "ودرول شوی",
+  "send.waiting": "د شبکې انتظار",
+  "send.cancelSend": "لغوه کړئ",
+  "send.cancelLabel": "د {name} لېږل لغوه کړئ",
+  "transfer.sizes": "{done} له {total} څخه",
+  "transfer.sizesLeft": "{done} له {total} څخه · {left}",
+  "transfer.paused": "ودرول شوی · {done} له {total} څخه",
+  "transfer.waiting": "د شبکې انتظار · {done} له {total} څخه",
+  "transfer.secondsLeft_one": "{count} ثانیه پاتې",
+  "transfer.secondsLeft_other": "{count} ثانیې پاتې",
+  "transfer.minutesLeft_one": "{count} دقیقه پاتې",
+  "transfer.minutesLeft_other": "{count} دقیقې پاتې",
+  "transfer.hoursLeft_one": "نژدې {count} ساعت پاتې",
+  "transfer.hoursLeft_other": "نژدې {count} ساعته پاتې",
+  "transfer.pauseDownload": "ډاونلوډ ودروئ",
+  "transfer.resumeDownload": "ډاونلوډ بیا پیل کړئ",
+  "transfer.cancelDownload": "ډاونلوډ لغوه کړئ",
+  "transfer.downloadFailed": "ډاونلوډ ودرېد · {done} له {total} څخه",
   "voice.holdHint": "د ثبت لپاره ټینګ ونیسئ، د لیږلو لپاره یې پرېږدئ",
   "voice.slideCancel": "د لغوه کولو لپاره سلاید وکړئ",
   "voice.lockHint": "د ساتلو لپاره پورته سلاید وکړئ",

@@ -261,12 +261,12 @@ export const fa: Translation<typeof en> = {
   "media.uploadFailed": "بارگذاری کامل نشد. اتصال خود را بررسی کنید و دوباره امتحان کنید.",
   "media.uploadCancelled": "بارگذاری لغو شد.",
   "media.keptGone": "این فایل دیگر روی این دستگاه نیست، پس نمی‌توان آن را ارسال کرد. آن را حذف کنید و دوباره بفرستید.",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "فایل‌ها تا {gb} GB.",
+  "media.uploadsPending": "فایل‌هایی به حجم {gb} GB هنوز در حال ارسال‌اند. صبر کنید یکی تمام شود یا یکی را لغو کنید، سپس دوباره امتحان کنید.",
+  "media.uploadDailyLimit": "امروز فایل‌هایی به حجم {gb} GB فرستاده‌اید که حداکثر برای یک روز است. فردا دوباره امتحان کنید.",
+  "media.fileChanged": "این فایل بعد از انتخاب شما روی دستگاهتان تغییر کرده است، پس نمی‌تواند ادامه پیدا کند. آن را حذف کنید و دوباره بفرستید.",
+  "media.fileGone": "این فایل دیگر روی این دستگاه نیست. آن را حذف کنید و دوباره بفرستید.",
+  "media.fileNeedsAccess": "برای ادامه، Parley به اجازه شما برای خواندن دوباره این فایل نیاز دارد. روی «تلاش دوباره» ضربه بزنید.",
   "media.micDenied": "Parley نمی‌تواند از میکروفون شما استفاده کند. در تنظیمات مرورگر برای این سایت آن را مجاز کنید، سپس دوباره امتحان کنید.",
   "media.micMissing": "میکروفونی پیدا نشد. یکی وصل کنید و دوباره امتحان کنید.",
   "media.micUnsupported": "این مرورگر اینجا نمی‌تواند صدا ضبط کند. پیام‌های صوتی به اتصال امن (HTTPS) نیاز دارند.",

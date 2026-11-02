@@ -250,26 +250,26 @@ export const id: Translation<typeof en> = {
   "send.retry": "Coba lagi",
   "send.cancel": "Batalkan unggahan",
   "send.progress": "Mengirim, {percent}",
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
+  "send.pause": "Jeda unggahan",
+  "send.resume": "Lanjutkan unggahan",
+  "send.paused": "Dijeda",
+  "send.waiting": "Menunggu jaringan",
+  "send.cancelSend": "Batal",
+  "send.cancelLabel": "Batalkan pengiriman {name}",
+  "transfer.sizes": "{done} dari {total}",
+  "transfer.sizesLeft": "{done} dari {total} · {left}",
+  "transfer.paused": "Dijeda · {done} dari {total}",
+  "transfer.waiting": "Menunggu jaringan · {done} dari {total}",
+  "transfer.secondsLeft_one": "{count} detik lagi",
+  "transfer.secondsLeft_other": "{count} detik lagi",
+  "transfer.minutesLeft_one": "{count} mnt lagi",
+  "transfer.minutesLeft_other": "{count} mnt lagi",
+  "transfer.hoursLeft_one": "Sekitar {count} jam lagi",
+  "transfer.hoursLeft_other": "Sekitar {count} jam lagi",
+  "transfer.pauseDownload": "Jeda unduhan",
+  "transfer.resumeDownload": "Lanjutkan unduhan",
+  "transfer.cancelDownload": "Batalkan unduhan",
+  "transfer.downloadFailed": "Unduhan berhenti · {done} dari {total}",
   "voice.holdHint": "Tahan untuk merekam, lepas untuk mengirim",
   "voice.slideCancel": "Geser untuk membatalkan",
   "voice.lockHint": "Geser ke atas untuk mengunci",

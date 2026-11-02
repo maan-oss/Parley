@@ -261,12 +261,12 @@ export const id: Translation<typeof en> = {
   "media.uploadFailed": "Unggahan belum selesai. Periksa koneksi Anda lalu coba lagi.",
   "media.uploadCancelled": "Unggahan dibatalkan.",
   "media.keptGone": "File ini sudah tidak ada di perangkat ini, jadi tidak bisa dikirim. Hapus lalu kirim ulang.",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "File maksimal {gb} GB.",
+  "media.uploadsPending": "Ada file sebanyak {gb} GB yang masih dikirim. Tunggu salah satu selesai atau batalkan salah satunya, lalu coba lagi.",
+  "media.uploadDailyLimit": "Anda sudah mengirim file sebanyak {gb} GB hari ini, batas maksimal per hari. Coba lagi besok.",
+  "media.fileChanged": "File ini berubah di perangkat Anda setelah Anda memilihnya, jadi tidak bisa dilanjutkan. Hapus lalu kirim ulang.",
+  "media.fileGone": "File ini sudah tidak ada di perangkat ini. Hapus lalu kirim ulang.",
+  "media.fileNeedsAccess": "Parley perlu izin Anda untuk membaca file ini lagi agar bisa dilanjutkan. Ketuk Coba lagi.",
   "media.micDenied": "Parley tidak bisa memakai mikrofon Anda. Izinkan untuk situs ini di pengaturan browser Anda, lalu coba lagi.",
   "media.micMissing": "Mikrofon tidak ditemukan. Sambungkan satu lalu coba lagi.",
   "media.micUnsupported": "Browser ini tidak bisa merekam audio di sini. Pesan suara memerlukan koneksi aman (HTTPS).",

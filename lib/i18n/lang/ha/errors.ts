@@ -261,12 +261,12 @@ export const ha: Translation<typeof en> = {
   "media.uploadFailed": "Ɗorawa bai gama ba. Ku duba haɗin intanet ɗinku, sannan ku sake gwadawa.",
   "media.uploadCancelled": "An soke ɗorawa.",
   "media.keptGone": "Wannan fayil ɗin ba ya cikin wannan na'urar kuma, don haka ba za a iya aika shi ba. Ku goge shi ku sake aika shi.",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "Fayiloli har zuwa {gb} GB.",
+  "media.uploadsPending": "Kuna da fayiloli masu girman {gb} GB da ake aikawa har yanzu. Ku bari ɗaya ya ƙare, ko ku soke ɗaya, sannan ku sake gwadawa.",
+  "media.uploadDailyLimit": "Kun aika fayiloli masu girman {gb} GB yau, wanda shi ne mafi yawa a rana ɗaya. Ku sake gwadawa gobe.",
+  "media.fileChanged": "Wannan fayil ya canja a na'urarku bayan kun zaɓe shi, don haka ba zai ci gaba ba. Ku goge shi ku sake aika shi.",
+  "media.fileGone": "Wannan fayil ba ya cikin wannan na'urar kuma. Ku goge shi ku sake aika shi.",
+  "media.fileNeedsAccess": "Parley yana buƙatar izininku don sake karanta wannan fayil domin ya ci gaba. Ku taɓa Sake gwadawa.",
   "media.micDenied": "Parley ba ta iya amfani da makirifon ku ba. Ku ba da izini ga wannan shafin a saitunan burauzanku, sannan ku sake gwadawa.",
   "media.micMissing": "Ba a sami makirifo ba. Ku haɗa ɗaya, sannan ku sake gwadawa.",
   "media.micUnsupported": "Wannan burauzan ba zai iya yin rikodin sauti a nan ba. Saƙonnin murya suna buƙatar haɗi mai tsaro (HTTPS).",

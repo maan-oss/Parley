@@ -254,26 +254,26 @@ export const ka: Translation<typeof en> = {
   "send.retry": "ხელახლა ცდა",
   "send.cancel": "ატვირთვის გაუქმება",
   "send.progress": "იგზავნება, {percent}",
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
+  "send.pause": "ატვირთვის პაუზა",
+  "send.resume": "ატვირთვის გაგრძელება",
+  "send.paused": "შეჩერებულია",
+  "send.waiting": "ქსელის ლოდინი",
+  "send.cancelSend": "გაუქმება",
+  "send.cancelLabel": "გაგზავნის გაუქმება: {name}",
+  "transfer.sizes": "{done} / {total}",
+  "transfer.sizesLeft": "{done} / {total} · {left}",
+  "transfer.paused": "შეჩერებულია · {done} / {total}",
+  "transfer.waiting": "ქსელის ლოდინი · {done} / {total}",
+  "transfer.secondsLeft_one": "დარჩა {count} წამი",
+  "transfer.secondsLeft_other": "დარჩა {count} წამი",
+  "transfer.minutesLeft_one": "დარჩა {count} წთ",
+  "transfer.minutesLeft_other": "დარჩა {count} წთ",
+  "transfer.hoursLeft_one": "დარჩა დაახლოებით {count} საათი",
+  "transfer.hoursLeft_other": "დარჩა დაახლოებით {count} საათი",
+  "transfer.pauseDownload": "ჩამოტვირთვის პაუზა",
+  "transfer.resumeDownload": "ჩამოტვირთვის გაგრძელება",
+  "transfer.cancelDownload": "ჩამოტვირთვის გაუქმება",
+  "transfer.downloadFailed": "ჩამოტვირთვა შეჩერდა · {done} / {total}",
   "voice.holdHint": "დააჭირეთ და ხანგრძლივად დაიჭირეთ ჩასაწერად, გაუშვით გასაგზავნად",
   "voice.slideCancel": "გადაასრიალეთ გასაუქმებლად",
   "voice.lockHint": "ასრიალეთ ზემოთ ჩასაკეტად",

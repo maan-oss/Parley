@@ -250,26 +250,26 @@ export const lo: Translation<typeof en> = {
   "send.retry": "ລອງໃໝ່",
   "send.cancel": "ຍົກເລີກການອັບໂຫຼດ",
   "send.progress": "ກຳລັງສົ່ງ, {percent}",
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
+  "send.pause": "ຢຸດການອັບໂຫຼດຊົ່ວຄາວ",
+  "send.resume": "ສືບຕໍ່ການອັບໂຫຼດ",
+  "send.paused": "ຢຸດຊົ່ວຄາວ",
+  "send.waiting": "ກຳລັງລໍຖ້າເຄືອຂ່າຍ",
+  "send.cancelSend": "ຍົກເລີກ",
+  "send.cancelLabel": "ຍົກເລີກການສົ່ງ {name}",
+  "transfer.sizes": "{done} ຈາກ {total}",
+  "transfer.sizesLeft": "{done} ຈາກ {total} · {left}",
+  "transfer.paused": "ຢຸດຊົ່ວຄາວ · {done} ຈາກ {total}",
+  "transfer.waiting": "ກຳລັງລໍຖ້າເຄືອຂ່າຍ · {done} ຈາກ {total}",
+  "transfer.secondsLeft_one": "ເຫຼືອ {count} ວິນາທີ",
+  "transfer.secondsLeft_other": "ເຫຼືອ {count} ວິນາທີ",
+  "transfer.minutesLeft_one": "ເຫຼືອ {count} ນາທີ",
+  "transfer.minutesLeft_other": "ເຫຼືອ {count} ນາທີ",
+  "transfer.hoursLeft_one": "ເຫຼືອປະມານ {count} ຊົ່ວໂມງ",
+  "transfer.hoursLeft_other": "ເຫຼືອປະມານ {count} ຊົ່ວໂມງ",
+  "transfer.pauseDownload": "ຢຸດການດາວໂຫຼດຊົ່ວຄາວ",
+  "transfer.resumeDownload": "ສືບຕໍ່ການດາວໂຫຼດ",
+  "transfer.cancelDownload": "ຍົກເລີກການດາວໂຫຼດ",
+  "transfer.downloadFailed": "ການດາວໂຫຼດຢຸດ · {done} ຈາກ {total}",
   "voice.holdHint": "ກົດຄ້າງເພື່ອບັນທຶກ, ປ່ອຍເພື່ອສົ່ງ",
   "voice.slideCancel": "ເລື່ອນເພື່ອຍົກເລີກ",
   "voice.lockHint": "ເລື່ອນຂຶ້ນເພື່ອລັອກ",

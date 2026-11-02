@@ -280,26 +280,32 @@ export const ru: Translation<typeof en> = {
   "send.retry": "Повторить",
   "send.cancel": "Отменить загрузку",
   "send.progress": "Отправка, {percent}",
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
+  "send.pause": "Приостановить загрузку",
+  "send.resume": "Возобновить загрузку",
+  "send.paused": "На паузе",
+  "send.waiting": "Ждём сеть",
+  "send.cancelSend": "Отмена",
+  "send.cancelLabel": "Отменить отправку: {name}",
+  "transfer.sizes": "{done} из {total}",
+  "transfer.sizesLeft": "{done} из {total} · {left}",
+  "transfer.paused": "На паузе · {done} из {total}",
+  "transfer.waiting": "Ждём сеть · {done} из {total}",
+  "transfer.secondsLeft_one": "Осталась {count} секунда",
+  "transfer.secondsLeft_other": "Осталось {count} секунды",
+  "transfer.secondsLeft_few": "Осталось {count} секунды",
+  "transfer.secondsLeft_many": "Осталось {count} секунд",
+  "transfer.minutesLeft_one": "Осталась {count} мин",
+  "transfer.minutesLeft_other": "Осталось {count} мин",
+  "transfer.minutesLeft_few": "Осталось {count} мин",
+  "transfer.minutesLeft_many": "Осталось {count} мин",
+  "transfer.hoursLeft_one": "Осталось около {count} часа",
+  "transfer.hoursLeft_other": "Осталось около {count} часа",
+  "transfer.hoursLeft_few": "Осталось около {count} часов",
+  "transfer.hoursLeft_many": "Осталось около {count} часов",
+  "transfer.pauseDownload": "Приостановить скачивание",
+  "transfer.resumeDownload": "Возобновить скачивание",
+  "transfer.cancelDownload": "Отменить скачивание",
+  "transfer.downloadFailed": "Скачивание остановлено · {done} из {total}",
   "voice.holdHint": "Удерживайте, чтобы записать, отпустите, чтобы отправить",
   "voice.slideCancel": "Проведите, чтобы отменить",
   "voice.lockHint": "Проведите вверх, чтобы зафиксировать",

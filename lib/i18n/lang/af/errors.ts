@@ -261,12 +261,12 @@ export const af: Translation<typeof en> = {
   "media.uploadFailed": "Die oplaai het nie klaar geword nie. Kontroleer u verbinding en probeer weer.",
   "media.uploadCancelled": "Oplaai is gekanselleer.",
   "media.keptGone": "Hierdie lêer is nie meer op hierdie toestel nie, so dit kan nie gestuur word nie. Vee dit uit en stuur dit weer.",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "Lêers tot {gb} GB.",
+  "media.uploadsPending": "U het {gb} GB aan lêers wat nog stuur. Laat een klaarmaak, of kanselleer een, en probeer dan weer.",
+  "media.uploadDailyLimit": "U het vandag {gb} GB aan lêers gestuur, die meeste vir een dag. Probeer môre weer.",
+  "media.fileChanged": "Hierdie lêer het op u toestel verander nadat u dit gekies het, so dit kan nie voortgaan nie. Vee dit uit en stuur dit weer.",
+  "media.fileGone": "Hierdie lêer is nie meer op hierdie toestel nie. Vee dit uit en stuur dit weer.",
+  "media.fileNeedsAccess": "Parley het u toestemming nodig om hierdie lêer weer te lees om voort te gaan. Tik Probeer weer.",
   "media.micDenied": "Parley kan nie u mikrofoon gebruik nie. Laat dit vir hierdie webwerf toe in u blaaier se instellings, en probeer dan weer.",
   "media.micMissing": "Geen mikrofoon is gevind nie. Koppel een en probeer weer.",
   "media.micUnsupported": "Hierdie blaaier kan nie hier klank opneem nie. Stemboodskappe benodig ’n veilige (HTTPS) verbinding.",

@@ -250,26 +250,26 @@ export const si: Translation<typeof en> = {
   "send.retry": "නැවත උත්සාහ කරන්න",
   "send.cancel": "උඩුගත කිරීම අවලංගු කරන්න",
   "send.progress": "යවමින්, {percent}",
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
+  "send.pause": "උඩුගත කිරීම විරාම කරන්න",
+  "send.resume": "උඩුගත කිරීම යළි ආරම්භ කරන්න",
+  "send.paused": "විරාමයි",
+  "send.waiting": "ජාලය සඳහා බලා සිටිමින්",
+  "send.cancelSend": "අවලංගු කරන්න",
+  "send.cancelLabel": "{name} යැවීම අවලංගු කරන්න",
+  "transfer.sizes": "{total} න් {done}",
+  "transfer.sizesLeft": "{total} න් {done} · {left}",
+  "transfer.paused": "විරාමයි · {total} න් {done}",
+  "transfer.waiting": "ජාලය සඳහා බලා සිටිමින් · {total} න් {done}",
+  "transfer.secondsLeft_one": "තත්පර {count} ක් ඉතිරියි",
+  "transfer.secondsLeft_other": "තත්පර {count} ක් ඉතිරියි",
+  "transfer.minutesLeft_one": "මිනිත්තු {count} ක් ඉතිරියි",
+  "transfer.minutesLeft_other": "මිනිත්තු {count} ක් ඉතිරියි",
+  "transfer.hoursLeft_one": "පැය {count} ක් පමණ ඉතිරියි",
+  "transfer.hoursLeft_other": "පැය {count} ක් පමණ ඉතිරියි",
+  "transfer.pauseDownload": "බාගැනීම විරාම කරන්න",
+  "transfer.resumeDownload": "බාගැනීම යළි ආරම්භ කරන්න",
+  "transfer.cancelDownload": "බාගැනීම අවලංගු කරන්න",
+  "transfer.downloadFailed": "බාගැනීම නතර විය · {total} න් {done}",
   "voice.holdHint": "පටිගත කිරීමට අල්ලාගෙන සිටින්න, යැවීමට මුදා හරින්න",
   "voice.slideCancel": "අවලංගු කිරීමට ස්ලයිඩ් කරන්න",
   "voice.lockHint": "අගුළු දැමීමට ඉහළට ස්ලයිඩ් කරන්න",

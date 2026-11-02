@@ -250,26 +250,26 @@ export const de: Translation<typeof en> = {
   "send.retry": "Erneut versuchen",
   "send.cancel": "Upload abbrechen",
   "send.progress": "Wird gesendet, {percent}",
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
+  "send.pause": "Upload pausieren",
+  "send.resume": "Upload fortsetzen",
+  "send.paused": "Pausiert",
+  "send.waiting": "Warten auf Netzwerk",
+  "send.cancelSend": "Abbrechen",
+  "send.cancelLabel": "Senden von {name} abbrechen",
+  "transfer.sizes": "{done} von {total}",
+  "transfer.sizesLeft": "{done} von {total} · {left}",
+  "transfer.paused": "Pausiert · {done} von {total}",
+  "transfer.waiting": "Warten auf Netzwerk · {done} von {total}",
+  "transfer.secondsLeft_one": "Noch {count} Sekunde",
+  "transfer.secondsLeft_other": "Noch {count} Sekunden",
+  "transfer.minutesLeft_one": "Noch {count} Min.",
+  "transfer.minutesLeft_other": "Noch {count} Min.",
+  "transfer.hoursLeft_one": "Noch etwa {count} Stunde",
+  "transfer.hoursLeft_other": "Noch etwa {count} Stunden",
+  "transfer.pauseDownload": "Download pausieren",
+  "transfer.resumeDownload": "Download fortsetzen",
+  "transfer.cancelDownload": "Download abbrechen",
+  "transfer.downloadFailed": "Download angehalten · {done} von {total}",
   "voice.holdHint": "Halten zum Aufnehmen, loslassen zum Senden",
   "voice.slideCancel": "Zum Abbrechen wischen",
   "voice.lockHint": "Nach oben wischen zum Sperren",

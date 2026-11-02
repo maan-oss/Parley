@@ -267,26 +267,32 @@ export const cs: Translation<typeof en> = {
   "send.retry": "Zkusit znovu",
   "send.cancel": "Zrušit nahrávání souboru",
   "send.progress": "Odesílání, {percent}",
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
+  "send.pause": "Pozastavit nahrávání",
+  "send.resume": "Obnovit nahrávání",
+  "send.paused": "Pozastaveno",
+  "send.waiting": "Čekání na síť",
+  "send.cancelSend": "Zrušit",
+  "send.cancelLabel": "Zrušit odesílání: {name}",
+  "transfer.sizes": "{done} z {total}",
+  "transfer.sizesLeft": "{done} z {total} · {left}",
+  "transfer.paused": "Pozastaveno · {done} z {total}",
+  "transfer.waiting": "Čekání na síť · {done} z {total}",
+  "transfer.secondsLeft_one": "Zbývá {count} sekunda",
+  "transfer.secondsLeft_other": "Zbývá {count} sekund",
+  "transfer.secondsLeft_few": "Zbývají {count} sekundy",
+  "transfer.secondsLeft_many": "Zbývá {count} sekundy",
+  "transfer.minutesLeft_one": "Zbývá {count} min",
+  "transfer.minutesLeft_other": "Zbývá {count} min",
+  "transfer.minutesLeft_few": "Zbývají {count} min",
+  "transfer.minutesLeft_many": "Zbývá {count} min",
+  "transfer.hoursLeft_one": "Zbývá asi {count} hodina",
+  "transfer.hoursLeft_other": "Zbývá asi {count} hodin",
+  "transfer.hoursLeft_few": "Zbývají asi {count} hodiny",
+  "transfer.hoursLeft_many": "Zbývá asi {count} hodiny",
+  "transfer.pauseDownload": "Pozastavit stahování",
+  "transfer.resumeDownload": "Obnovit stahování",
+  "transfer.cancelDownload": "Zrušit stahování",
+  "transfer.downloadFailed": "Stahování se zastavilo · {done} z {total}",
   "voice.holdHint": "Podržte pro nahrávání, pusťte pro odeslání",
   "voice.slideCancel": "Posuňte pro zrušení",
   "voice.lockHint": "Posuňte nahoru pro zamknutí",

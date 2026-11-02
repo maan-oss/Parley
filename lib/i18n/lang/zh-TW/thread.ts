@@ -250,26 +250,26 @@ export const zhTW: Translation<typeof en> = {
   "send.retry": "重試",
   "send.cancel": "取消上傳",
   "send.progress": "傳送中，{percent}",
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
+  "send.pause": "暫停上傳",
+  "send.resume": "繼續上傳",
+  "send.paused": "已暫停",
+  "send.waiting": "等待網路連線",
+  "send.cancelSend": "取消",
+  "send.cancelLabel": "取消傳送 {name}",
+  "transfer.sizes": "{done} / {total}",
+  "transfer.sizesLeft": "{done} / {total} · {left}",
+  "transfer.paused": "已暫停 · {done} / {total}",
+  "transfer.waiting": "等待網路連線 · {done} / {total}",
+  "transfer.secondsLeft_one": "剩餘 {count} 秒",
+  "transfer.secondsLeft_other": "剩餘 {count} 秒",
+  "transfer.minutesLeft_one": "剩餘 {count} 分鐘",
+  "transfer.minutesLeft_other": "剩餘 {count} 分鐘",
+  "transfer.hoursLeft_one": "約剩 {count} 小時",
+  "transfer.hoursLeft_other": "約剩 {count} 小時",
+  "transfer.pauseDownload": "暫停下載",
+  "transfer.resumeDownload": "繼續下載",
+  "transfer.cancelDownload": "取消下載",
+  "transfer.downloadFailed": "下載已停止 · {done} / {total}",
   "voice.holdHint": "按住錄音，放開即傳送",
   "voice.slideCancel": "滑動即可取消",
   "voice.lockHint": "向上滑動即可鎖定",

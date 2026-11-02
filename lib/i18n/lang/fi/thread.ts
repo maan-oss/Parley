@@ -250,26 +250,26 @@ export const fi: Translation<typeof en> = {
   "send.retry": "Yritä uudelleen",
   "send.cancel": "Peru lähetys",
   "send.progress": "Lähetetään, {percent}",
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
+  "send.pause": "Keskeytä lähetys",
+  "send.resume": "Jatka lähetystä",
+  "send.paused": "Keskeytetty",
+  "send.waiting": "Odotetaan verkkoyhteyttä",
+  "send.cancelSend": "Peru",
+  "send.cancelLabel": "Peru lähetys: {name}",
+  "transfer.sizes": "{done} / {total}",
+  "transfer.sizesLeft": "{done} / {total} · {left}",
+  "transfer.paused": "Keskeytetty · {done} / {total}",
+  "transfer.waiting": "Odotetaan verkkoyhteyttä · {done} / {total}",
+  "transfer.secondsLeft_one": "{count} sekunti jäljellä",
+  "transfer.secondsLeft_other": "{count} sekuntia jäljellä",
+  "transfer.minutesLeft_one": "{count} min jäljellä",
+  "transfer.minutesLeft_other": "{count} min jäljellä",
+  "transfer.hoursLeft_one": "Noin {count} tunti jäljellä",
+  "transfer.hoursLeft_other": "Noin {count} tuntia jäljellä",
+  "transfer.pauseDownload": "Keskeytä lataus",
+  "transfer.resumeDownload": "Jatka latausta",
+  "transfer.cancelDownload": "Peru lataus",
+  "transfer.downloadFailed": "Lataus pysähtyi · {done} / {total}",
   "voice.holdHint": "Pidä painettuna nauhoittaaksenne, vapauta lähettääksenne",
   "voice.slideCancel": "Pyyhkäise peruaksenne",
   "voice.lockHint": "Pyyhkäise ylös lukitaksenne",

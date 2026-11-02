@@ -261,12 +261,12 @@ export const ca: Translation<typeof en> = {
   "media.uploadFailed": "La pujada no ha acabat. Comprovi la connexió i torni-ho a provar.",
   "media.uploadCancelled": "Pujada cancel·lada.",
   "media.keptGone": "Aquest fitxer ja no és en aquest dispositiu, així que no es pot enviar. Elimini’l i torni a enviar-lo.",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "Fitxers de fins a {gb} GB.",
+  "media.uploadsPending": "Té {gb} GB de fitxers que encara s’estan enviant. Esperi que n’acabi un o cancel·li’n un, i torni-ho a provar.",
+  "media.uploadDailyLimit": "Avui ha enviat {gb} GB de fitxers, el màxim per a un dia. Torni-ho a provar demà.",
+  "media.fileChanged": "Aquest fitxer ha canviat al seu dispositiu després que el triés, així que no pot continuar. Elimini’l i torni a enviar-lo.",
+  "media.fileGone": "Aquest fitxer ja no és en aquest dispositiu. Elimini’l i torni a enviar-lo.",
+  "media.fileNeedsAccess": "Parley necessita el seu permís per tornar a llegir aquest fitxer i poder continuar. Toqui Torna a provar.",
   "media.micDenied": "Parley no pot utilitzar el seu micròfon. Permeti’l per a aquest lloc a la configuració del navegador, i després torni-ho a provar.",
   "media.micMissing": "No s’ha trobat cap micròfon. Connecti’n un i torni-ho a provar.",
   "media.micUnsupported": "Aquest navegador no pot gravar àudio aquí. Els missatges de veu necessiten una connexió segura (HTTPS).",

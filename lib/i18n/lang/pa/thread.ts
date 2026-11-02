@@ -250,26 +250,26 @@ export const pa: Translation<typeof en> = {
   "send.retry": "ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ",
   "send.cancel": "ਅੱਪਲੋਡ ਰੱਦ ਕਰੋ",
   "send.progress": "ਭੇਜਿਆ ਜਾ ਰਿਹਾ ਹੈ, {percent}",
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
+  "send.pause": "ਅੱਪਲੋਡ ਰੋਕੋ",
+  "send.resume": "ਅੱਪਲੋਡ ਜਾਰੀ ਰੱਖੋ",
+  "send.paused": "ਰੁਕਿਆ ਹੋਇਆ",
+  "send.waiting": "ਨੈੱਟਵਰਕ ਦੀ ਉਡੀਕ ਹੈ",
+  "send.cancelSend": "ਰੱਦ ਕਰੋ",
+  "send.cancelLabel": "{name} ਭੇਜਣਾ ਰੱਦ ਕਰੋ",
+  "transfer.sizes": "{total} ਵਿੱਚੋਂ {done}",
+  "transfer.sizesLeft": "{total} ਵਿੱਚੋਂ {done} · {left}",
+  "transfer.paused": "ਰੁਕਿਆ ਹੋਇਆ · {total} ਵਿੱਚੋਂ {done}",
+  "transfer.waiting": "ਨੈੱਟਵਰਕ ਦੀ ਉਡੀਕ ਹੈ · {total} ਵਿੱਚੋਂ {done}",
+  "transfer.secondsLeft_one": "{count} ਸਕਿੰਟ ਬਾਕੀ",
+  "transfer.secondsLeft_other": "{count} ਸਕਿੰਟ ਬਾਕੀ",
+  "transfer.minutesLeft_one": "{count} ਮਿੰਟ ਬਾਕੀ",
+  "transfer.minutesLeft_other": "{count} ਮਿੰਟ ਬਾਕੀ",
+  "transfer.hoursLeft_one": "ਲਗਭਗ {count} ਘੰਟਾ ਬਾਕੀ",
+  "transfer.hoursLeft_other": "ਲਗਭਗ {count} ਘੰਟੇ ਬਾਕੀ",
+  "transfer.pauseDownload": "ਡਾਊਨਲੋਡ ਰੋਕੋ",
+  "transfer.resumeDownload": "ਡਾਊਨਲੋਡ ਜਾਰੀ ਰੱਖੋ",
+  "transfer.cancelDownload": "ਡਾਊਨਲੋਡ ਰੱਦ ਕਰੋ",
+  "transfer.downloadFailed": "ਡਾਊਨਲੋਡ ਰੁਕ ਗਿਆ · {total} ਵਿੱਚੋਂ {done}",
   "voice.holdHint": "ਰਿਕਾਰਡ ਕਰਨ ਲਈ ਦਬਾਈ ਰੱਖੋ, ਭੇਜਣ ਲਈ ਛੱਡੋ",
   "voice.slideCancel": "ਰੱਦ ਕਰਨ ਲਈ ਸਲਾਈਡ ਕਰੋ",
   "voice.lockHint": "ਲੌਕ ਕਰਨ ਲਈ ਉੱਪਰ ਸਲਾਈਡ ਕਰੋ",

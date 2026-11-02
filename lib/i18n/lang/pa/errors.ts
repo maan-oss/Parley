@@ -261,12 +261,12 @@ export const pa: Translation<typeof en> = {
   "media.uploadFailed": "ਅੱਪਲੋਡ ਪੂਰਾ ਨਹੀਂ ਹੋਇਆ। ਆਪਣਾ ਕਨੈਕਸ਼ਨ ਜਾਂਚੋ ਅਤੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
   "media.uploadCancelled": "ਅੱਪਲੋਡ ਰੱਦ ਕੀਤਾ ਗਿਆ।",
   "media.keptGone": "ਇਹ ਫ਼ਾਈਲ ਹੁਣ ਇਸ ਡਿਵਾਈਸ ਉੱਤੇ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ ਭੇਜੀ ਨਹੀਂ ਜਾ ਸਕਦੀ। ਇਸਨੂੰ ਮਿਟਾ ਕੇ ਦੁਬਾਰਾ ਭੇਜੋ।",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "{gb} GB ਤੱਕ ਦੀਆਂ ਫ਼ਾਈਲਾਂ।",
+  "media.uploadsPending": "{gb} GB ਫ਼ਾਈਲਾਂ ਹਾਲੇ ਵੀ ਭੇਜੀਆਂ ਜਾ ਰਹੀਆਂ ਹਨ। ਕਿਸੇ ਇੱਕ ਦੇ ਪੂਰਾ ਹੋਣ ਦੀ ਉਡੀਕ ਕਰੋ, ਜਾਂ ਇੱਕ ਨੂੰ ਰੱਦ ਕਰੋ, ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+  "media.uploadDailyLimit": "ਤੁਸੀਂ ਅੱਜ {gb} GB ਫ਼ਾਈਲਾਂ ਭੇਜ ਚੁੱਕੇ ਹੋ, ਜੋ ਇੱਕ ਦਿਨ ਦੀ ਵੱਧ ਤੋਂ ਵੱਧ ਹੱਦ ਹੈ। ਕੱਲ੍ਹ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+  "media.fileChanged": "ਤੁਹਾਡੇ ਚੁਣਨ ਤੋਂ ਬਾਅਦ ਇਹ ਫ਼ਾਈਲ ਤੁਹਾਡੀ ਡਿਵਾਈਸ ਉੱਤੇ ਬਦਲ ਗਈ ਹੈ, ਇਸ ਲਈ ਇਹ ਅੱਗੇ ਨਹੀਂ ਵਧ ਸਕਦੀ। ਇਸਨੂੰ ਮਿਟਾ ਕੇ ਦੁਬਾਰਾ ਭੇਜੋ।",
+  "media.fileGone": "ਇਹ ਫ਼ਾਈਲ ਹੁਣ ਇਸ ਡਿਵਾਈਸ ਉੱਤੇ ਨਹੀਂ ਹੈ। ਇਸਨੂੰ ਮਿਟਾ ਕੇ ਦੁਬਾਰਾ ਭੇਜੋ।",
+  "media.fileNeedsAccess": "ਅੱਗੇ ਵਧਣ ਲਈ Parley ਨੂੰ ਇਹ ਫ਼ਾਈਲ ਦੁਬਾਰਾ ਪੜ੍ਹਨ ਦੀ ਤੁਹਾਡੀ ਇਜਾਜ਼ਤ ਚਾਹੀਦੀ ਹੈ। ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ ਉੱਤੇ ਟੈਪ ਕਰੋ।",
   "media.micDenied": "Parley ਤੁਹਾਡਾ ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਨਹੀਂ ਵਰਤ ਸਕਦਾ। ਬ੍ਰਾਊਜ਼ਰ ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਇਸ ਸਾਈਟ ਲਈ ਇਜਾਜ਼ਤ ਦਿਓ, ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
   "media.micMissing": "ਕੋਈ ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਨਹੀਂ ਮਿਲਿਆ। ਇੱਕ ਜੋੜੋ ਅਤੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
   "media.micUnsupported": "ਇਹ ਬ੍ਰਾਊਜ਼ਰ ਇੱਥੇ ਆਡੀਓ ਰਿਕਾਰਡ ਨਹੀਂ ਕਰ ਸਕਦਾ। ਵੌਇਸ ਸੁਨੇਹਿਆਂ ਲਈ ਸੁਰੱਖਿਅਤ (HTTPS) ਕਨੈਕਸ਼ਨ ਚਾਹੀਦਾ ਹੈ।",

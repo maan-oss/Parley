@@ -280,26 +280,32 @@ export const pl: Translation<typeof en> = {
   "send.retry": "Ponów",
   "send.cancel": "Anuluj wysyłanie",
   "send.progress": "Wysyłanie, {percent}",
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
+  "send.pause": "Wstrzymaj wysyłanie",
+  "send.resume": "Wznów wysyłanie",
+  "send.paused": "Wstrzymano",
+  "send.waiting": "Oczekiwanie na sieć",
+  "send.cancelSend": "Anuluj",
+  "send.cancelLabel": "Anuluj wysyłanie: {name}",
+  "transfer.sizes": "{done} z {total}",
+  "transfer.sizesLeft": "{done} z {total} · {left}",
+  "transfer.paused": "Wstrzymano · {done} z {total}",
+  "transfer.waiting": "Oczekiwanie na sieć · {done} z {total}",
+  "transfer.secondsLeft_one": "Jeszcze {count} sekunda",
+  "transfer.secondsLeft_other": "Jeszcze {count} sekundy",
+  "transfer.secondsLeft_few": "Jeszcze {count} sekundy",
+  "transfer.secondsLeft_many": "Jeszcze {count} sekund",
+  "transfer.minutesLeft_one": "Jeszcze {count} min",
+  "transfer.minutesLeft_other": "Jeszcze {count} min",
+  "transfer.minutesLeft_few": "Jeszcze {count} min",
+  "transfer.minutesLeft_many": "Jeszcze {count} min",
+  "transfer.hoursLeft_one": "Jeszcze około {count} godzina",
+  "transfer.hoursLeft_other": "Jeszcze około {count} godziny",
+  "transfer.hoursLeft_few": "Jeszcze około {count} godziny",
+  "transfer.hoursLeft_many": "Jeszcze około {count} godzin",
+  "transfer.pauseDownload": "Wstrzymaj pobieranie",
+  "transfer.resumeDownload": "Wznów pobieranie",
+  "transfer.cancelDownload": "Anuluj pobieranie",
+  "transfer.downloadFailed": "Pobieranie zatrzymane · {done} z {total}",
   "voice.holdHint": "Przytrzymaj, aby nagrać, puść, aby wysłać",
   "voice.slideCancel": "Przesuń, aby anulować",
   "voice.lockHint": "Przesuń w górę, aby zablokować",

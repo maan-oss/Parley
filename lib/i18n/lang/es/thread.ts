@@ -252,26 +252,29 @@ export const es: Translation<typeof en> = {
   "send.retry": "Reintentar",
   "send.cancel": "Cancelar subida",
   "send.progress": "Enviando, {percent}",
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
+  "send.pause": "Pausar subida",
+  "send.resume": "Reanudar subida",
+  "send.paused": "En pausa",
+  "send.waiting": "Esperando la red",
+  "send.cancelSend": "Cancelar",
+  "send.cancelLabel": "Cancelar el envío de {name}",
+  "transfer.sizes": "{done} de {total}",
+  "transfer.sizesLeft": "{done} de {total} · {left}",
+  "transfer.paused": "En pausa · {done} de {total}",
+  "transfer.waiting": "Esperando la red · {done} de {total}",
+  "transfer.secondsLeft_one": "Queda {count} segundo",
+  "transfer.secondsLeft_other": "Quedan {count} segundos",
+  "transfer.secondsLeft_many": "Quedan {count} de segundos",
+  "transfer.minutesLeft_one": "Queda {count} min",
+  "transfer.minutesLeft_other": "Quedan {count} min",
+  "transfer.minutesLeft_many": "Quedan {count} de min",
+  "transfer.hoursLeft_one": "Queda aproximadamente {count} hora",
+  "transfer.hoursLeft_other": "Quedan aproximadamente {count} horas",
+  "transfer.hoursLeft_many": "Quedan aproximadamente {count} de horas",
+  "transfer.pauseDownload": "Pausar descarga",
+  "transfer.resumeDownload": "Reanudar descarga",
+  "transfer.cancelDownload": "Cancelar descarga",
+  "transfer.downloadFailed": "Descarga detenida · {done} de {total}",
   "voice.holdHint": "Mantén pulsado para grabar y suelta para enviar",
   "voice.slideCancel": "Desliza para cancelar",
   "voice.lockHint": "Desliza hacia arriba para bloquear",

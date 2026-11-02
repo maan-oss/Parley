@@ -261,12 +261,12 @@ export const sw: Translation<typeof en> = {
   "media.uploadFailed": "Upakiaji haukukamilika. Angalia muunganisho wako kisha ujaribu tena.",
   "media.uploadCancelled": "Upakiaji umeghairiwa.",
   "media.keptGone": "Faili hili halipo tena kwenye kifaa hiki, kwa hivyo haliwezi kutumwa. Lifute kisha ulitume tena.",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "Faili hadi GB {gb}.",
+  "media.uploadsPending": "Una faili za GB {gb} ambazo bado zinatumwa. Acha moja ikamilike, au ghairi moja, kisha ujaribu tena.",
+  "media.uploadDailyLimit": "Leo umetuma faili za GB {gb}, kiwango cha juu zaidi kwa siku moja. Jaribu tena kesho.",
+  "media.fileChanged": "Faili hii ilibadilika kwenye kifaa chako baada ya kuichagua, kwa hiyo haiwezi kuendelea. Ifute kisha uitume tena.",
+  "media.fileGone": "Faili hii haipo tena kwenye kifaa hiki. Ifute kisha uitume tena.",
+  "media.fileNeedsAccess": "Parley inahitaji ruhusa yako ili kusoma faili hii tena na kuendelea. Gusa Jaribu tena.",
   "media.micDenied": "Parley haiwezi kutumia maikrofoni yako. Ruhusu kwa tovuti hii kwenye mipangilio ya kivinjari chako, kisha ujaribu tena.",
   "media.micMissing": "Maikrofoni haikupatikana. Iunganishe kisha ujaribu tena.",
   "media.micUnsupported": "Kivinjari hiki hakiwezi kurekodi sauti hapa. Ujumbe wa sauti unahitaji muunganisho salama (HTTPS).",

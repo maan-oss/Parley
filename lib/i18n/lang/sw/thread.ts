@@ -250,26 +250,26 @@ export const sw: Translation<typeof en> = {
   "send.retry": "Jaribu tena",
   "send.cancel": "Ghairi upakiaji",
   "send.progress": "Inatuma, {percent}",
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
+  "send.pause": "Sitisha upakiaji",
+  "send.resume": "Endelea na upakiaji",
+  "send.paused": "Imesitishwa",
+  "send.waiting": "Inasubiri mtandao",
+  "send.cancelSend": "Ghairi",
+  "send.cancelLabel": "Ghairi kutuma {name}",
+  "transfer.sizes": "{done} kati ya {total}",
+  "transfer.sizesLeft": "{done} kati ya {total} · {left}",
+  "transfer.paused": "Imesitishwa · {done} kati ya {total}",
+  "transfer.waiting": "Inasubiri mtandao · {done} kati ya {total}",
+  "transfer.secondsLeft_one": "Imebaki sekunde {count}",
+  "transfer.secondsLeft_other": "Zimebaki sekunde {count}",
+  "transfer.minutesLeft_one": "Imebaki dak {count}",
+  "transfer.minutesLeft_other": "Zimebaki dak {count}",
+  "transfer.hoursLeft_one": "Imebaki takriban saa {count}",
+  "transfer.hoursLeft_other": "Zimebaki takriban saa {count}",
+  "transfer.pauseDownload": "Sitisha upakuaji",
+  "transfer.resumeDownload": "Endelea na upakuaji",
+  "transfer.cancelDownload": "Ghairi upakuaji",
+  "transfer.downloadFailed": "Upakuaji umesimama · {done} kati ya {total}",
   "voice.holdHint": "Shikilia kurekodi, achia kutuma",
   "voice.slideCancel": "Telezesha ili ughairi",
   "voice.lockHint": "Telezesha juu ili ufunge",

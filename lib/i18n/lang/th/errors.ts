@@ -261,12 +261,12 @@ export const th: Translation<typeof en> = {
   "media.uploadFailed": "การอัปโหลดไม่เสร็จ กรุณาตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
   "media.uploadCancelled": "ยกเลิกการอัปโหลดแล้ว",
   "media.keptGone": "ไฟล์นี้ไม่อยู่ในอุปกรณ์นี้แล้ว จึงส่งไม่ได้ ลบแล้วส่งใหม่",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "ไฟล์ขนาดไม่เกิน {gb} GB",
+  "media.uploadsPending": "คุณมีไฟล์ขนาด {gb} GB ที่ยังส่งไม่เสร็จ รอให้ไฟล์หนึ่งส่งเสร็จ หรือยกเลิกไฟล์หนึ่ง แล้วลองอีกครั้ง",
+  "media.uploadDailyLimit": "วันนี้คุณส่งไฟล์ไปแล้ว {gb} GB ซึ่งเป็นปริมาณสูงสุดต่อวัน ลองอีกครั้งพรุ่งนี้",
+  "media.fileChanged": "ไฟล์นี้เปลี่ยนแปลงบนอุปกรณ์ของคุณหลังจากที่คุณเลือก จึงดำเนินการต่อไม่ได้ ลบไฟล์แล้วส่งใหม่อีกครั้ง",
+  "media.fileGone": "ไฟล์นี้ไม่อยู่บนอุปกรณ์นี้แล้ว ลบไฟล์แล้วส่งใหม่อีกครั้ง",
+  "media.fileNeedsAccess": "Parley ต้องได้รับอนุญาตจากคุณเพื่ออ่านไฟล์นี้อีกครั้งและดำเนินการต่อ แตะ ลองอีกครั้ง",
   "media.micDenied": "Parley ไม่สามารถใช้ไมโครโฟนของคุณได้ กรุณาอนุญาตในการตั้งค่าเบราว์เซอร์สำหรับไซต์นี้ แล้วลองอีกครั้ง",
   "media.micMissing": "ไม่พบไมโครโฟน กรุณาเชื่อมต่อไมโครโฟนแล้วลองอีกครั้ง",
   "media.micUnsupported": "เบราว์เซอร์นี้บันทึกเสียงที่นี่ไม่ได้ ข้อความเสียงต้องใช้การเชื่อมต่อที่ปลอดภัย (HTTPS)",

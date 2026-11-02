@@ -261,12 +261,12 @@ export const mk: Translation<typeof en> = {
   "media.uploadFailed": "Прикачувањето не заврши. Проверете ја врската и обидете се повторно.",
   "media.uploadCancelled": "Прикачувањето е откажано.",
   "media.keptGone": "Оваа датотека повеќе не е на овој уред, па не може да се испрати. Избришете ја и испратете ја повторно.",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "Датотеки до {gb} GB.",
+  "media.uploadsPending": "Имате {gb} GB датотеки што сè уште се испраќаат. Почекајте да заврши една или откажете една, па обидете се повторно.",
+  "media.uploadDailyLimit": "Денес испративте {gb} GB датотеки, што е максимумот за еден ден. Обидете се повторно утре.",
+  "media.fileChanged": "Оваа датотека се промени на вашиот уред откако ја избравте, па не може да продолжи. Избришете ја и испратете ја повторно.",
+  "media.fileGone": "Оваа датотека повеќе не е на овој уред. Избришете ја и испратете ја повторно.",
+  "media.fileNeedsAccess": "За да продолжи, на Parley му треба ваша дозвола повторно да ја прочита оваа датотека. Допрете „Обиди се повторно“.",
   "media.micDenied": "Parley не може да го користи вашиот микрофон. Дозволете го за оваа страница во поставките на прелистувачот, па обидете се повторно.",
   "media.micMissing": "Не е пронајден микрофон. Поврзете еден и обидете се повторно.",
   "media.micUnsupported": "Овој прелистувач не може да снима аудио овде. Гласовните пораки бараат безбедна (HTTPS) врска.",

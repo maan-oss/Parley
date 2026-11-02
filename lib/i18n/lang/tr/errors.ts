@@ -261,12 +261,12 @@ export const tr: Translation<typeof en> = {
   "media.uploadFailed": "Yükleme tamamlanamadı. Bağlantınızı kontrol edip yeniden deneyin.",
   "media.uploadCancelled": "Yükleme iptal edildi.",
   "media.keptGone": "Bu dosya artık bu cihazda yok, bu yüzden gönderilemez. Silin ve yeniden gönderin.",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "En fazla {gb} GB boyutunda dosyalar.",
+  "media.uploadsPending": "Hâlâ gönderilmekte olan {gb} GB dosyanız var. Birinin bitmesini bekleyin ya da birini iptal edin, sonra yeniden deneyin.",
+  "media.uploadDailyLimit": "Bugün {gb} GB dosya gönderdiniz, bu bir gün için üst sınırdır. Yarın yeniden deneyin.",
+  "media.fileChanged": "Bu dosya, seçtikten sonra cihazınızda değişti, bu yüzden devam edemez. Dosyayı silip yeniden gönderin.",
+  "media.fileGone": "Bu dosya artık bu cihazda değil. Dosyayı silip yeniden gönderin.",
+  "media.fileNeedsAccess": "Parley bu dosyayı yeniden okuyup devam edebilmek için izninizi bekliyor. Yeniden dene düğmesine dokunun.",
   "media.micDenied": "Parley mikrofonunuzu kullanamıyor. Tarayıcınızın ayarlarında bu site için izin verin, sonra yeniden deneyin.",
   "media.micMissing": "Mikrofon bulunamadı. Bir mikrofon bağlayıp yeniden deneyin.",
   "media.micUnsupported": "Bu tarayıcı burada ses kaydedemiyor. Sesli mesajlar güvenli (HTTPS) bağlantı gerektirir.",

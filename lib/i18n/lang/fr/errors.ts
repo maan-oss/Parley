@@ -261,12 +261,12 @@ export const fr: Translation<typeof en> = {
   "media.uploadFailed": "L’envoi n’a pas abouti. Vérifiez votre connexion et réessayez.",
   "media.uploadCancelled": "Envoi annulé.",
   "media.keptGone": "Ce fichier n’est plus sur cet appareil, il ne peut donc pas être envoyé. Supprimez-le et envoyez-le à nouveau.",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "Fichiers jusqu’à {gb} Go.",
+  "media.uploadsPending": "{gb} Go de fichiers sont encore en cours d’envoi. Laissez-en terminer un, ou annulez-en un, puis réessayez.",
+  "media.uploadDailyLimit": "Vous avez envoyé {gb} Go de fichiers aujourd’hui, le maximum pour une journée. Réessayez demain.",
+  "media.fileChanged": "Ce fichier a changé sur votre appareil après votre choix, il ne peut donc pas continuer. Supprimez-le et envoyez-le à nouveau.",
+  "media.fileGone": "Ce fichier n’est plus sur cet appareil. Supprimez-le et envoyez-le à nouveau.",
+  "media.fileNeedsAccess": "Parley a besoin de votre accord pour relire ce fichier et poursuivre. Appuyez sur Réessayer.",
   "media.micDenied": "Parley ne peut pas utiliser votre micro. Autorisez-le pour ce site dans les réglages du navigateur, puis réessayez.",
   "media.micMissing": "Aucun micro trouvé. Branchez-en un et réessayez.",
   "media.micUnsupported": "Ce navigateur ne peut pas enregistrer de son ici. Les messages vocaux ont besoin d’une connexion sécurisée (HTTPS).",

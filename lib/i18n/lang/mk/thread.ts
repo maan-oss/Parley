@@ -250,26 +250,26 @@ export const mk: Translation<typeof en> = {
   "send.retry": "Обиди се повторно",
   "send.cancel": "Откажи прикачување",
   "send.progress": "Се испраќа, {percent}",
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
+  "send.pause": "Паузирај прикачување",
+  "send.resume": "Продолжи прикачување",
+  "send.paused": "Паузирано",
+  "send.waiting": "Се чека мрежа",
+  "send.cancelSend": "Откажи",
+  "send.cancelLabel": "Откажи го испраќањето на {name}",
+  "transfer.sizes": "{done} од {total}",
+  "transfer.sizesLeft": "{done} од {total} · {left}",
+  "transfer.paused": "Паузирано · {done} од {total}",
+  "transfer.waiting": "Се чека мрежа · {done} од {total}",
+  "transfer.secondsLeft_one": "Уште {count} секунда",
+  "transfer.secondsLeft_other": "Уште {count} секунди",
+  "transfer.minutesLeft_one": "Уште {count} мин",
+  "transfer.minutesLeft_other": "Уште {count} мин",
+  "transfer.hoursLeft_one": "Уште околу {count} час",
+  "transfer.hoursLeft_other": "Уште околу {count} часа",
+  "transfer.pauseDownload": "Паузирај преземање",
+  "transfer.resumeDownload": "Продолжи преземање",
+  "transfer.cancelDownload": "Откажи преземање",
+  "transfer.downloadFailed": "Преземањето запре · {done} од {total}",
   "voice.holdHint": "Држете за да снимате, пуштете за да испратите",
   "voice.slideCancel": "Лизгајте за да откажете",
   "voice.lockHint": "Лизгајте нагоре за да заклучите",

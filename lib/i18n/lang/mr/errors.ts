@@ -261,12 +261,12 @@ export const mr: Translation<typeof en> = {
   "media.uploadFailed": "अपलोड पूर्ण झाले नाही. तुमचे कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.",
   "media.uploadCancelled": "अपलोड रद्द केले.",
   "media.keptGone": "ही फाइल आता या डिव्हाइसवर नाही, त्यामुळे पाठवता येत नाही. ती हटवा आणि पुन्हा पाठवा.",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "{gb} GB पर्यंतच्या फाइल.",
+  "media.uploadsPending": "{gb} GB फाइल अजून पाठवल्या जात आहेत. एखादी पूर्ण होऊ द्या किंवा एखादी रद्द करा, आणि मग पुन्हा प्रयत्न करा.",
+  "media.uploadDailyLimit": "तुम्ही आज {gb} GB फाइल पाठवल्या आहेत, ही एका दिवसाची कमाल मर्यादा आहे. उद्या पुन्हा प्रयत्न करा.",
+  "media.fileChanged": "तुम्ही निवडल्यानंतर ही फाइल तुमच्या डिव्हाइसवर बदलली, त्यामुळे पुढे जाता येत नाही. ती हटवा आणि पुन्हा पाठवा.",
+  "media.fileGone": "ही फाइल आता या डिव्हाइसवर नाही. ती हटवा आणि पुन्हा पाठवा.",
+  "media.fileNeedsAccess": "पुढे जाण्यासाठी Parley ला ही फाइल पुन्हा वाचण्याची तुमची परवानगी हवी आहे. पुन्हा प्रयत्न करा वर टॅप करा.",
   "media.micDenied": "Parley तुमचा मायक्रोफोन वापरू शकत नाही. ब्राउझरच्या सेटिंगमध्ये या साइटसाठी परवानगी द्या, मग पुन्हा प्रयत्न करा.",
   "media.micMissing": "मायक्रोफोन सापडला नाही. एक जोडा आणि पुन्हा प्रयत्न करा.",
   "media.micUnsupported": "हा ब्राउझर इथे ऑडिओ रेकॉर्ड करू शकत नाही. व्हॉइस संदेशांना सुरक्षित (HTTPS) कनेक्शन लागते.",

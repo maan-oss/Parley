@@ -250,26 +250,26 @@ export const vi: Translation<typeof en> = {
   "send.retry": "Thử lại",
   "send.cancel": "Hủy tải lên",
   "send.progress": "Đang gửi, {percent}",
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
+  "send.pause": "Tạm dừng tải lên",
+  "send.resume": "Tiếp tục tải lên",
+  "send.paused": "Đã tạm dừng",
+  "send.waiting": "Đang chờ mạng",
+  "send.cancelSend": "Hủy",
+  "send.cancelLabel": "Hủy gửi {name}",
+  "transfer.sizes": "{done}/{total}",
+  "transfer.sizesLeft": "{done}/{total} · {left}",
+  "transfer.paused": "Đã tạm dừng · {done}/{total}",
+  "transfer.waiting": "Đang chờ mạng · {done}/{total}",
+  "transfer.secondsLeft_one": "Còn {count} giây",
+  "transfer.secondsLeft_other": "Còn {count} giây",
+  "transfer.minutesLeft_one": "Còn {count} phút",
+  "transfer.minutesLeft_other": "Còn {count} phút",
+  "transfer.hoursLeft_one": "Còn khoảng {count} giờ",
+  "transfer.hoursLeft_other": "Còn khoảng {count} giờ",
+  "transfer.pauseDownload": "Tạm dừng tải xuống",
+  "transfer.resumeDownload": "Tiếp tục tải xuống",
+  "transfer.cancelDownload": "Hủy tải xuống",
+  "transfer.downloadFailed": "Đã dừng tải xuống · {done}/{total}",
   "voice.holdHint": "Giữ để ghi, thả để gửi",
   "voice.slideCancel": "Vuốt để hủy",
   "voice.lockHint": "Vuốt lên để khóa",

@@ -261,12 +261,12 @@ export const te: Translation<typeof en> = {
   "media.uploadFailed": "అప్‌లోడ్ పూర్తి కాలేదు. మీ కనెక్షన్ తనిఖీ చేసి మళ్ళీ ప్రయత్నించండి.",
   "media.uploadCancelled": "అప్‌లోడ్ రద్దు చేయబడింది.",
   "media.keptGone": "ఈ ఫైల్ ఇకపై ఈ పరికరంలో లేదు, కాబట్టి పంపలేము. దీన్ని తొలగించి మళ్ళీ పంపండి.",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "{gb} GB వరకు ఫైల్‌లు.",
+  "media.uploadsPending": "మీ {gb} GB ఫైల్‌లు ఇంకా పంపబడుతున్నాయి. ఒకటి పూర్తయ్యే వరకు ఆగండి లేదా ఒకదాన్ని రద్దు చేసి, మళ్ళీ ప్రయత్నించండి.",
+  "media.uploadDailyLimit": "ఈ రోజు మీరు {gb} GB ఫైల్‌లు పంపారు, ఇది ఒక రోజుకు గరిష్ఠ పరిమితి. రేపు మళ్ళీ ప్రయత్నించండి.",
+  "media.fileChanged": "మీరు ఎంచుకున్న తర్వాత ఈ ఫైల్ మీ పరికరంలో మారింది, కాబట్టి కొనసాగించలేము. దాన్ని తొలగించి మళ్ళీ పంపండి.",
+  "media.fileGone": "ఈ ఫైల్ ఇకపై ఈ పరికరంలో లేదు. దాన్ని తొలగించి మళ్ళీ పంపండి.",
+  "media.fileNeedsAccess": "ఈ ఫైల్‌ను మళ్ళీ చదివి కొనసాగడానికి Parleyకి మీ అనుమతి కావాలి. మళ్ళీ ప్రయత్నించండి నొక్కండి.",
   "media.micDenied": "Parley మీ మైక్రోఫోన్‌ను ఉపయోగించలేదు. మీ బ్రౌజర్ సెట్టింగ్‌లలో ఈ సైట్ కోసం అనుమతి ఇవ్వండి, ఆ తర్వాత మళ్ళీ ప్రయత్నించండి.",
   "media.micMissing": "మైక్రోఫోన్ కనబడలేదు. ఒకదాన్ని కనెక్ట్ చేసి మళ్ళీ ప్రయత్నించండి.",
   "media.micUnsupported": "ఈ బ్రౌజర్ ఇక్కడ ఆడియో రికార్డ్ చేయలేదు. వాయిస్ మెసేజ్‌లకు సురక్షిత (HTTPS) కనెక్షన్ కావాలి.",

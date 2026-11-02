@@ -261,12 +261,12 @@ export const gu: Translation<typeof en> = {
   "media.uploadFailed": "અપલોડ પૂરું થયું નહીં. તમારું કનેક્શન તપાસો અને ફરી પ્રયાસ કરો.",
   "media.uploadCancelled": "અપલોડ રદ કરવામાં આવ્યું.",
   "media.keptGone": "આ ફાઇલ હવે આ ડિવાઇસ પર નથી, એટલે તે મોકલી શકાતી નથી. તેને ડિલીટ કરીને ફરી મોકલો.",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "{gb} GB સુધીની ફાઇલો.",
+  "media.uploadsPending": "તમારી {gb} GB ફાઇલો હજી મોકલાઈ રહી છે. એક પૂરી થવા દો અથવા એક રદ કરો, પછી ફરી પ્રયાસ કરો.",
+  "media.uploadDailyLimit": "તમે આજે {gb} GB ફાઇલો મોકલી છે, જે એક દિવસ માટે વધુમાં વધુ છે. કાલે ફરી પ્રયાસ કરો.",
+  "media.fileChanged": "તમે ફાઇલ પસંદ કર્યા પછી તે તમારા ડિવાઇસ પર બદલાઈ ગઈ છે, એટલે તે આગળ વધી શકતી નથી. તેને ડિલીટ કરીને ફરી મોકલો.",
+  "media.fileGone": "આ ફાઇલ હવે આ ડિવાઇસ પર નથી. તેને ડિલીટ કરીને ફરી મોકલો.",
+  "media.fileNeedsAccess": "આગળ વધવા માટે Parley ને આ ફાઇલ ફરી વાંચવાની તમારી મંજૂરી જોઈએ છે. ફરી મોકલો પર ટૅપ કરો.",
   "media.micDenied": "Parley પાસે તમારા માઇક્રોફોનની પરવાનગી નથી. બ્રાઉઝરની સેટિંગ્સમાં આ સાઇટ માટે તે આપો, પછી ફરી પ્રયાસ કરો.",
   "media.micMissing": "કોઈ માઇક્રોફોન મળ્યો નથી. એક જોડો અને ફરી પ્રયાસ કરો.",
   "media.micUnsupported": "આ બ્રાઉઝર અહીં ઑડિયો રેકોર્ડ કરી શકતું નથી. વૉઇસ મેસેજ માટે સુરક્ષિત (HTTPS) કનેક્શન જરૂરી છે.",

@@ -262,26 +262,29 @@ export const lv: Translation<typeof en> = {
   "send.retry": "Mēģināt vēlreiz",
   "send.cancel": "Atcelt augšupielādi",
   "send.progress": "Sūta, {percent}",
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
+  "send.pause": "Pauzēt augšupielādi",
+  "send.resume": "Atsākt augšupielādi",
+  "send.paused": "Pauzēts",
+  "send.waiting": "Gaida tīklu",
+  "send.cancelSend": "Atcelt",
+  "send.cancelLabel": "Atcelt sūtīšanu: {name}",
+  "transfer.sizes": "{done} no {total}",
+  "transfer.sizesLeft": "{done} no {total} · {left}",
+  "transfer.paused": "Pauzēts · {done} no {total}",
+  "transfer.waiting": "Gaida tīklu · {done} no {total}",
+  "transfer.secondsLeft_one": "Vēl {count} sekunde",
+  "transfer.secondsLeft_other": "Vēl {count} sekundes",
+  "transfer.secondsLeft_zero": "Vēl {count} sekunžu",
+  "transfer.minutesLeft_one": "Vēl {count} min",
+  "transfer.minutesLeft_other": "Vēl {count} min",
+  "transfer.minutesLeft_zero": "Vēl {count} min",
+  "transfer.hoursLeft_one": "Vēl aptuveni {count} stunda",
+  "transfer.hoursLeft_other": "Vēl aptuveni {count} stundas",
+  "transfer.hoursLeft_zero": "Vēl aptuveni {count} stundu",
+  "transfer.pauseDownload": "Pauzēt lejupielādi",
+  "transfer.resumeDownload": "Atsākt lejupielādi",
+  "transfer.cancelDownload": "Atcelt lejupielādi",
+  "transfer.downloadFailed": "Lejupielāde apturēta · {done} no {total}",
   "voice.holdHint": "Turiet, lai ierakstītu, atlaidiet, lai nosūtītu",
   "voice.slideCancel": "Bīdiet, lai atceltu",
   "voice.lockHint": "Bīdiet uz augšu, lai bloķētu",

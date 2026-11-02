@@ -261,12 +261,12 @@ export const fil: Translation<typeof en> = {
   "media.uploadFailed": "Hindi natapos ang pag-upload. Tingnan ang koneksyon at subukang muli.",
   "media.uploadCancelled": "Kinansela ang pag-upload.",
   "media.keptGone": "Wala na sa device na ito ang file na ito, kaya hindi ito maipapadala. Burahin ito at ipadala ulit.",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "Mga file hanggang {gb} GB.",
+  "media.uploadsPending": "May {gb} GB ng mga file na ipinapadala pa. Hayaang matapos ang isa, o kanselahin ang isa, at subukan ulit.",
+  "media.uploadDailyLimit": "Nakapagpadala ka na ng {gb} GB ng mga file ngayong araw, ang pinakamarami para sa isang araw. Subukan ulit bukas.",
+  "media.fileChanged": "Nagbago ang file na ito sa device mo pagkatapos mo itong piliin, kaya hindi na ito maipagpapatuloy. Burahin ito at ipadala ulit.",
+  "media.fileGone": "Wala na sa device na ito ang file na ito. Burahin ito at ipadala ulit.",
+  "media.fileNeedsAccess": "Kailangan ng Parley ang pahintulot mo para mabasa ulit ang file na ito at makapagpatuloy. I-tap ang Subukan ulit.",
   "media.micDenied": "Hindi magamit ng Parley ang iyong mikropono. Payagan ito para sa site na ito sa mga setting ng browser, saka subukang muli.",
   "media.micMissing": "Walang nakitang mikropono. Magkabit ng isa at subukang muli.",
   "media.micUnsupported": "Hindi kayang mag-record ng audio dito ng browser na ito. Kailangan ng voice message ang secure (HTTPS) na koneksyon.",

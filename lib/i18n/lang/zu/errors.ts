@@ -261,12 +261,12 @@ export const zu: Translation<typeof en> = {
   "media.uploadFailed": "Ukulayisha akuqedanga. Hlola uxhumo lwakho bese uzama futhi.",
   "media.uploadCancelled": "Ukulayisha kukhanseliwe.",
   "media.keptGone": "Leli fayela alisekho kule divayisi, ngakho alikwazi ukuthunyelwa. Lisuse bese ulithumela futhi.",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "Amafayela afika ku-{gb} GB.",
+  "media.uploadsPending": "Unamafayela angu-{gb} GB asathunyelwa. Vumela elilodwa liqede, noma likhansele, bese uzama futhi.",
+  "media.uploadDailyLimit": "Namuhla uthumele amafayela angu-{gb} GB, okuyisilinganiso esiphezulu osukwini olulodwa. Zama futhi kusasa.",
+  "media.fileChanged": "Leli fayela lishintshe kudivayisi yakho ngemva kokuba ulikhethile, ngakho alikwazi ukuqhubeka. Lisuse bese ulithumela futhi.",
+  "media.fileGone": "Leli fayela alisekho kule divayisi. Lisuse bese ulithumela futhi.",
+  "media.fileNeedsAccess": "I-Parley idinga imvume yakho ukuze ifunde leli fayela futhi iqhubeke. Thepha u-Zama futhi.",
   "media.micDenied": "I-Parley ayikwazi ukusebenzisa imakrofoni yakho. Vumela le sayithi kumasethingi esiphequluli sakho, bese uzama futhi.",
   "media.micMissing": "Akutholakalanga imakrofoni. Xhuma enye bese uzama futhi.",
   "media.micUnsupported": "Lesi siphequluli asikwazi ukuqopha umsindo lapha. Imilayezo yezwi idinga uxhumo oluphephile (HTTPS).",

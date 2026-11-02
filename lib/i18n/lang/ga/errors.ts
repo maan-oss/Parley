@@ -264,12 +264,12 @@ export const ga: Translation<typeof en> = {
   "media.uploadFailed": "Níor chríochnaigh an uaslódáil. Seiceáil do nasc agus bain triail eile as.",
   "media.uploadCancelled": "Cealaíodh an uaslódáil.",
   "media.keptGone": "Níl an comhad seo ar an ngléas seo a thuilleadh, mar sin ní féidir é a sheoladh. Scrios é agus seol arís é.",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "Comhaid suas le {gb} GB.",
+  "media.uploadsPending": "Tá {gb} GB de chomhaid fós á seoladh agat. Lig do cheann acu críochnú, nó cealaigh ceann acu, agus bain triail eile as.",
+  "media.uploadDailyLimit": "Sheol tú {gb} GB de chomhaid inniu, an méid is mó i lá amháin. Bain triail eile as amárach.",
+  "media.fileChanged": "D’athraigh an comhad seo ar do ghléas tar éis duit é a roghnú, mar sin ní féidir leanúint leis. Scrios é agus seol arís é.",
+  "media.fileGone": "Níl an comhad seo ar an ngléas seo a thuilleadh. Scrios é agus seol arís é.",
+  "media.fileNeedsAccess": "Teastaíonn do chead ó Parley chun an comhad seo a léamh arís agus leanúint ar aghaidh. Tapáil Bain triail eile as.",
   "media.micDenied": "Ní féidir le Parley do mhicreafón a úsáid. Ceadaigh é don suíomh seo i socruithe do bhrabhsálaí, agus bain triail eile as.",
   "media.micMissing": "Níor aimsíodh micreafón. Ceangail ceann agus bain triail eile as.",
   "media.micUnsupported": "Ní féidir leis an mbrabhsálaí seo fuaim a thaifeadadh anseo. Teastaíonn nasc slán (HTTPS) do theachtaireachtaí gutha.",

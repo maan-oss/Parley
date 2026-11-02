@@ -250,26 +250,26 @@ export const nl: Translation<typeof en> = {
   "send.retry": "Opnieuw proberen",
   "send.cancel": "Upload annuleren",
   "send.progress": "Verzenden, {percent}",
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
+  "send.pause": "Upload pauzeren",
+  "send.resume": "Upload hervatten",
+  "send.paused": "Gepauzeerd",
+  "send.waiting": "Wachten op netwerk",
+  "send.cancelSend": "Annuleren",
+  "send.cancelLabel": "Verzenden van {name} annuleren",
+  "transfer.sizes": "{done} van {total}",
+  "transfer.sizesLeft": "{done} van {total} · {left}",
+  "transfer.paused": "Gepauzeerd · {done} van {total}",
+  "transfer.waiting": "Wachten op netwerk · {done} van {total}",
+  "transfer.secondsLeft_one": "Nog {count} seconde",
+  "transfer.secondsLeft_other": "Nog {count} seconden",
+  "transfer.minutesLeft_one": "Nog {count} min",
+  "transfer.minutesLeft_other": "Nog {count} min",
+  "transfer.hoursLeft_one": "Nog ongeveer {count} uur",
+  "transfer.hoursLeft_other": "Nog ongeveer {count} uur",
+  "transfer.pauseDownload": "Download pauzeren",
+  "transfer.resumeDownload": "Download hervatten",
+  "transfer.cancelDownload": "Download annuleren",
+  "transfer.downloadFailed": "Download gestopt · {done} van {total}",
   "voice.holdHint": "Houd ingedrukt om op te nemen, laat los om te versturen",
   "voice.slideCancel": "Schuif om te annuleren",
   "voice.lockHint": "Schuif omhoog om vast te zetten",

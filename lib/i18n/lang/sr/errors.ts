@@ -265,12 +265,12 @@ export const sr: Translation<typeof en> = {
   "media.uploadFailed": "Otpremanje nije završeno. Proverite vezu i pokušajte ponovo.",
   "media.uploadCancelled": "Otpremanje je otkazano.",
   "media.keptGone": "Ove datoteke više nema na ovom uređaju, pa ne može da se pošalje. Obrišite je i pošaljite ponovo.",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "Datoteke do {gb} GB.",
+  "media.uploadsPending": "Imate {gb} GB datoteka koje se još šalju. Sačekajte da se jedna završi ili otkažite jednu, pa pokušajte ponovo.",
+  "media.uploadDailyLimit": "Danas ste poslali {gb} GB datoteka, što je najviše za jedan dan. Pokušajte ponovo sutra.",
+  "media.fileChanged": "Ova datoteka je promenjena na vašem uređaju nakon što ste je izabrali, pa ne može da se nastavi. Obrišite je i pošaljite ponovo.",
+  "media.fileGone": "Ove datoteke više nema na ovom uređaju. Obrišite je i pošaljite ponovo.",
+  "media.fileNeedsAccess": "Parley treba vašu dozvolu da ponovo pročita ovu datoteku i nastavi. Dodirnite Pokušaj ponovo.",
   "media.micDenied": "Parley ne može da koristi vaš mikrofon. Dozvolite ga za ovaj sajt u podešavanjima pregledača, pa pokušajte ponovo.",
   "media.micMissing": "Mikrofon nije pronađen. Priključite ga i pokušajte ponovo.",
   "media.micUnsupported": "Ovaj pregledač ovde ne može da snima zvuk. Glasovne poruke zahtevaju bezbednu (HTTPS) vezu.",

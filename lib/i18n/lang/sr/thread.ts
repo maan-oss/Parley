@@ -265,26 +265,29 @@ export const sr: Translation<typeof en> = {
   "send.retry": "Pokušaj ponovo",
   "send.cancel": "Otkaži otpremanje",
   "send.progress": "Slanje, {percent}",
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
+  "send.pause": "Pauziraj otpremanje",
+  "send.resume": "Nastavi otpremanje",
+  "send.paused": "Pauzirano",
+  "send.waiting": "Čekamo mrežu",
+  "send.cancelSend": "Otkaži",
+  "send.cancelLabel": "Otkaži slanje datoteke {name}",
+  "transfer.sizes": "{done} od {total}",
+  "transfer.sizesLeft": "{done} od {total} · {left}",
+  "transfer.paused": "Pauzirano · {done} od {total}",
+  "transfer.waiting": "Čekamo mrežu · {done} od {total}",
+  "transfer.secondsLeft_one": "Još {count} sekunda",
+  "transfer.secondsLeft_other": "Još {count} sekundi",
+  "transfer.secondsLeft_few": "Još {count} sekunde",
+  "transfer.minutesLeft_one": "Još {count} min",
+  "transfer.minutesLeft_other": "Još {count} min",
+  "transfer.minutesLeft_few": "Još {count} min",
+  "transfer.hoursLeft_one": "Još oko {count} sat",
+  "transfer.hoursLeft_other": "Još oko {count} sati",
+  "transfer.hoursLeft_few": "Još oko {count} sata",
+  "transfer.pauseDownload": "Pauziraj preuzimanje",
+  "transfer.resumeDownload": "Nastavi preuzimanje",
+  "transfer.cancelDownload": "Otkaži preuzimanje",
+  "transfer.downloadFailed": "Preuzimanje je zaustavljeno · {done} od {total}",
   "voice.holdHint": "Držite da snimate, pustite da pošaljete",
   "voice.slideCancel": "Prevucite da otkažete",
   "voice.lockHint": "Prevucite nagore da zaključate",

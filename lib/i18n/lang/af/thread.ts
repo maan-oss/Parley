@@ -250,26 +250,26 @@ export const af: Translation<typeof en> = {
   "send.retry": "Probeer weer",
   "send.cancel": "Kanselleer oplaai",
   "send.progress": "Stuur, {percent}",
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
+  "send.pause": "Pouseer oplaai",
+  "send.resume": "Hervat oplaai",
+  "send.paused": "Gepouseer",
+  "send.waiting": "Wag vir netwerk",
+  "send.cancelSend": "Kanselleer",
+  "send.cancelLabel": "Kanselleer die stuur van {name}",
+  "transfer.sizes": "{done} van {total}",
+  "transfer.sizesLeft": "{done} van {total} · {left}",
+  "transfer.paused": "Gepouseer · {done} van {total}",
+  "transfer.waiting": "Wag vir netwerk · {done} van {total}",
+  "transfer.secondsLeft_one": "{count} sekonde oor",
+  "transfer.secondsLeft_other": "{count} sekondes oor",
+  "transfer.minutesLeft_one": "{count} min oor",
+  "transfer.minutesLeft_other": "{count} min oor",
+  "transfer.hoursLeft_one": "Ongeveer {count} uur oor",
+  "transfer.hoursLeft_other": "Ongeveer {count} uur oor",
+  "transfer.pauseDownload": "Pouseer aflaai",
+  "transfer.resumeDownload": "Hervat aflaai",
+  "transfer.cancelDownload": "Kanselleer aflaai",
+  "transfer.downloadFailed": "Aflaai gestop · {done} van {total}",
   "voice.holdHint": "Hou vas om op te neem, laat los om te stuur",
   "voice.slideCancel": "Skuif om te kanselleer",
   "voice.lockHint": "Skuif op om te sluit",

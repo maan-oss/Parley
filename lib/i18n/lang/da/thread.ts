@@ -250,26 +250,26 @@ export const da: Translation<typeof en> = {
   "send.retry": "Prøv igen",
   "send.cancel": "Annuller upload",
   "send.progress": "Sender, {percent}",
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
+  "send.pause": "Sæt upload på pause",
+  "send.resume": "Genoptag upload",
+  "send.paused": "På pause",
+  "send.waiting": "Venter på netværk",
+  "send.cancelSend": "Annuller",
+  "send.cancelLabel": "Annuller afsendelse af {name}",
+  "transfer.sizes": "{done} af {total}",
+  "transfer.sizesLeft": "{done} af {total} · {left}",
+  "transfer.paused": "På pause · {done} af {total}",
+  "transfer.waiting": "Venter på netværk · {done} af {total}",
+  "transfer.secondsLeft_one": "{count} sekund tilbage",
+  "transfer.secondsLeft_other": "{count} sekunder tilbage",
+  "transfer.minutesLeft_one": "{count} min tilbage",
+  "transfer.minutesLeft_other": "{count} min tilbage",
+  "transfer.hoursLeft_one": "Cirka {count} time tilbage",
+  "transfer.hoursLeft_other": "Cirka {count} timer tilbage",
+  "transfer.pauseDownload": "Sæt download på pause",
+  "transfer.resumeDownload": "Genoptag download",
+  "transfer.cancelDownload": "Annuller download",
+  "transfer.downloadFailed": "Download stoppet · {done} af {total}",
   "voice.holdHint": "Hold for at optage, slip for at sende",
   "voice.slideCancel": "Stryg for at annullere",
   "voice.lockHint": "Stryg op for at låse",

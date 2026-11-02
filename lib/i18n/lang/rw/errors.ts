@@ -261,12 +261,12 @@ export const rw: Translation<typeof en> = {
   "media.uploadFailed": "Gushyira hejuru ntibyarangiye. Reba interineti yawe hanyuma ongere ugerageze.",
   "media.uploadCancelled": "Gushyira hejuru byahagaritswe.",
   "media.keptGone": "Iyi dosiye ntikiri kuri iki gikoresho, bityo ntishobora koherezwa. Yisibe, hanyuma uyohereze nanone.",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "Dosiye zigera kuri GB {gb}.",
+  "media.uploadsPending": "Ufite dosiye za GB {gb} zikiri koherezwa. Reka imwe irangire, cyangwa uhagarike imwe, hanyuma ongere ugerageze.",
+  "media.uploadDailyLimit": "Uyu munsi wohereje dosiye za GB {gb}, ni byo byinshi ku munsi umwe. Ongera ugerageze ejo.",
+  "media.fileChanged": "Iyi dosiye yahindutse kuri iki gikoresho nyuma yo kuyihitamo, bityo ntishobora gukomeza. Yisibe hanyuma uyohereze nanone.",
+  "media.fileGone": "Iyi dosiye ntikiri kuri iki gikoresho. Yisibe hanyuma uyohereze nanone.",
+  "media.fileNeedsAccess": "Parley ikeneye uruhushya rwawe kugira ngo isome iyi dosiye ukundi ikomeze. Kanda kuri Ongera ugerageze.",
   "media.micDenied": "Parley ntishobora gukoresha mikoro yawe. Yemerere kuri uru rubuga mu igenamiterere rya browser yawe, hanyuma ongere ugerageze.",
   "media.micMissing": "Nta mikoro yabonetse. Shyiramo imwe hanyuma ongere ugerageze.",
   "media.micUnsupported": "Iyi browser ntishobora gufata amajwi hano. Ubutumwa bw’ijwi bukeneye umurongo w’umutekano (HTTPS).",

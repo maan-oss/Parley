@@ -264,12 +264,12 @@ export const lv: Translation<typeof en> = {
   "media.uploadFailed": "Augšupielāde nepabeidzās. Pārbaudiet savienojumu un mēģiniet vēlreiz.",
   "media.uploadCancelled": "Augšupielāde atcelta.",
   "media.keptGone": "Šī faila šajā ierīcē vairs nav, tāpēc to nevar nosūtīt. Izdzēsiet to un nosūtiet vēlreiz.",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "Faili līdz {gb} GB.",
+  "media.uploadsPending": "Vēl tiek sūtīti {gb} GB failu. Pagaidiet, līdz viens tiek pabeigts, vai atceliet kādu, un mēģiniet vēlreiz.",
+  "media.uploadDailyLimit": "Šodien ir nosūtīti {gb} GB failu, kas ir maksimums vienai dienai. Mēģiniet vēlreiz rīt.",
+  "media.fileChanged": "Šis fails jūsu ierīcē ir mainījies pēc tam, kad to izvēlējāties, tāpēc nosūtīšanu nevar turpināt. Izdzēsiet to un nosūtiet vēlreiz.",
+  "media.fileGone": "Šī faila šajā ierīcē vairs nav. Izdzēsiet to un nosūtiet vēlreiz.",
+  "media.fileNeedsAccess": "Lai turpinātu, Parley ir vajadzīga jūsu atļauja vēlreiz nolasīt šo failu. Pieskarieties pie „Mēģināt vēlreiz”.",
   "media.micDenied": "Parley nevar izmantot jūsu mikrofonu. Pārlūkprogrammas iestatījumos atļaujiet to šai vietnei un mēģiniet vēlreiz.",
   "media.micMissing": "Mikrofons nav atrasts. Pievienojiet to un mēģiniet vēlreiz.",
   "media.micUnsupported": "Šī pārlūkprogramma šeit nevar ierakstīt audio. Balss ziņām nepieciešams drošs (HTTPS) savienojums.",

@@ -252,26 +252,29 @@ export const ptPT: Translation<typeof en> = {
   "send.retry": "Tentar novamente",
   "send.cancel": "Cancelar carregamento",
   "send.progress": "A enviar, {percent}",
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
+  "send.pause": "Pausar carregamento",
+  "send.resume": "Retomar carregamento",
+  "send.paused": "Em pausa",
+  "send.waiting": "A aguardar rede",
+  "send.cancelSend": "Cancelar",
+  "send.cancelLabel": "Cancelar o envio de {name}",
+  "transfer.sizes": "{done} de {total}",
+  "transfer.sizesLeft": "{done} de {total} · {left}",
+  "transfer.paused": "Em pausa · {done} de {total}",
+  "transfer.waiting": "A aguardar rede · {done} de {total}",
+  "transfer.secondsLeft_one": "Falta {count} segundo",
+  "transfer.secondsLeft_other": "Faltam {count} segundos",
+  "transfer.secondsLeft_many": "Faltam {count} de segundos",
+  "transfer.minutesLeft_one": "Falta {count} min",
+  "transfer.minutesLeft_other": "Faltam {count} min",
+  "transfer.minutesLeft_many": "Faltam {count} min",
+  "transfer.hoursLeft_one": "Falta cerca de {count} hora",
+  "transfer.hoursLeft_other": "Faltam cerca de {count} horas",
+  "transfer.hoursLeft_many": "Faltam cerca de {count} de horas",
+  "transfer.pauseDownload": "Pausar transferência",
+  "transfer.resumeDownload": "Retomar transferência",
+  "transfer.cancelDownload": "Cancelar transferência",
+  "transfer.downloadFailed": "Transferência interrompida · {done} de {total}",
   "voice.holdHint": "Mantenha premido para gravar e solte para enviar",
   "voice.slideCancel": "Deslize para cancelar",
   "voice.lockHint": "Deslize para cima para bloquear",

@@ -261,12 +261,12 @@ export const bn: Translation<typeof en> = {
   "media.uploadFailed": "আপলোড শেষ হয়নি। আপনার সংযোগ দেখে আবার চেষ্টা করুন।",
   "media.uploadCancelled": "আপলোড বাতিল করা হয়েছে।",
   "media.keptGone": "এই ফাইলটি আর এই ডিভাইসে নেই, তাই পাঠানো যাবে না। এটি মুছে আবার পাঠান।",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "{gb} GB পর্যন্ত ফাইল।",
+  "media.uploadsPending": "আপনার {gb} GB ফাইল এখনও পাঠানো হচ্ছে। একটি শেষ হওয়া পর্যন্ত অপেক্ষা করুন, কিংবা একটি বাতিল করুন, তারপর আবার চেষ্টা করুন।",
+  "media.uploadDailyLimit": "আজ আপনি {gb} GB ফাইল পাঠিয়েছেন, যা এক দিনে সর্বোচ্চ। কাল আবার চেষ্টা করুন।",
+  "media.fileChanged": "বেছে নেওয়ার পর এই ফাইলটি আপনার ডিভাইসে বদলে গেছে, তাই এটি চালিয়ে যাওয়া যাবে না। এটি মুছে আবার পাঠান।",
+  "media.fileGone": "এই ফাইলটি আর এই ডিভাইসে নেই। এটি মুছে আবার পাঠান।",
+  "media.fileNeedsAccess": "চালিয়ে যেতে Parley-র এই ফাইলটি আবার পড়ার জন্য আপনার অনুমতি দরকার। আবার চেষ্টা করুন-এ ট্যাপ করুন।",
   "media.micDenied": "Parley আপনার মাইক্রোফোন ব্যবহার করতে পারবে না। ব্রাউজারের সেটিংসে এই সাইটের জন্য অনুমতি দিন, তারপর আবার চেষ্টা করুন।",
   "media.micMissing": "কোনো মাইক্রোফোন পাওয়া যায়নি। একটি যুক্ত করে আবার চেষ্টা করুন।",
   "media.micUnsupported": "এই ব্রাউজারে এখানে অডিও রেকর্ড করা যায় না। ভয়েস মেসেজের জন্য নিরাপদ (HTTPS) সংযোগ দরকার।",

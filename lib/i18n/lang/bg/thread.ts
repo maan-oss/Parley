@@ -250,26 +250,26 @@ export const bg: Translation<typeof en> = {
   "send.retry": "Опитай отново",
   "send.cancel": "Отмени качването",
   "send.progress": "Изпращане, {percent}",
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
+  "send.pause": "Паузирай качването",
+  "send.resume": "Продължи качването",
+  "send.paused": "На пауза",
+  "send.waiting": "Изчакване на мрежа",
+  "send.cancelSend": "Отмени",
+  "send.cancelLabel": "Отмени изпращането на {name}",
+  "transfer.sizes": "{done} от {total}",
+  "transfer.sizesLeft": "{done} от {total} · {left}",
+  "transfer.paused": "На пауза · {done} от {total}",
+  "transfer.waiting": "Изчакване на мрежа · {done} от {total}",
+  "transfer.secondsLeft_one": "Остава {count} секунда",
+  "transfer.secondsLeft_other": "Остават {count} секунди",
+  "transfer.minutesLeft_one": "Остава {count} мин.",
+  "transfer.minutesLeft_other": "Остават {count} мин.",
+  "transfer.hoursLeft_one": "Остава около {count} час",
+  "transfer.hoursLeft_other": "Остават около {count} часа",
+  "transfer.pauseDownload": "Паузирай изтеглянето",
+  "transfer.resumeDownload": "Продължи изтеглянето",
+  "transfer.cancelDownload": "Отмени изтеглянето",
+  "transfer.downloadFailed": "Изтеглянето спря · {done} от {total}",
   "voice.holdHint": "Задръжте, за да записвате, и пуснете, за да изпратите",
   "voice.slideCancel": "Плъзнете, за да отмените",
   "voice.lockHint": "Плъзнете нагоре, за да заключите",

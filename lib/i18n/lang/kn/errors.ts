@@ -261,12 +261,12 @@ export const kn: Translation<typeof en> = {
   "media.uploadFailed": "ಅಪ್‌ಲೋಡ್ ಮುಗಿಯಲಿಲ್ಲ. ನಿಮ್ಮ ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
   "media.uploadCancelled": "ಅಪ್‌ಲೋಡ್ ರದ್ದುಮಾಡಲಾಗಿದೆ.",
   "media.keptGone": "ಈ ಫೈಲ್ ಇನ್ನು ಈ ಸಾಧನದಲ್ಲಿ ಇಲ್ಲ, ಆದ್ದರಿಂದ ಕಳುಹಿಸಲಾಗದು. ಇದನ್ನು ಅಳಿಸಿ ಮತ್ತೆ ಕಳುಹಿಸಿ.",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "{gb} GB ವರೆಗಿನ ಫೈಲ್‌ಗಳು.",
+  "media.uploadsPending": "{gb} GB ಫೈಲ್‌ಗಳು ಇನ್ನೂ ಕಳುಹಿಸಲ್ಪಡುತ್ತಿವೆ. ಒಂದು ಮುಗಿಯುವವರೆಗೆ ಕಾಯಿರಿ ಅಥವಾ ಒಂದನ್ನು ರದ್ದುಮಾಡಿ, ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+  "media.uploadDailyLimit": "ನೀವು ಇಂದು {gb} GB ಫೈಲ್‌ಗಳನ್ನು ಕಳುಹಿಸಿದ್ದೀರಿ, ಇದು ಒಂದು ದಿನಕ್ಕೆ ಗರಿಷ್ಠ. ನಾಳೆ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+  "media.fileChanged": "ನೀವು ಆಯ್ಕೆ ಮಾಡಿದ ನಂತರ ಈ ಫೈಲ್ ನಿಮ್ಮ ಸಾಧನದಲ್ಲಿ ಬದಲಾಗಿದೆ, ಆದ್ದರಿಂದ ಮುಂದುವರಿಸಲಾಗದು. ಇದನ್ನು ಅಳಿಸಿ ಮತ್ತೆ ಕಳುಹಿಸಿ.",
+  "media.fileGone": "ಈ ಫೈಲ್ ಇನ್ನು ಈ ಸಾಧನದಲ್ಲಿ ಇಲ್ಲ. ಇದನ್ನು ಅಳಿಸಿ ಮತ್ತೆ ಕಳುಹಿಸಿ.",
+  "media.fileNeedsAccess": "ಮುಂದುವರಿಯಲು Parley ಗೆ ಈ ಫೈಲ್ ಅನ್ನು ಮತ್ತೆ ಓದಲು ನಿಮ್ಮ ಅನುಮತಿ ಬೇಕು. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ ಟ್ಯಾಪ್ ಮಾಡಿ.",
   "media.micDenied": "Parley ನಿಮ್ಮ ಮೈಕ್ರೋಫೋನ್ ಬಳಸಲಾಗುವುದಿಲ್ಲ. ನಿಮ್ಮ ಬ್ರೌಸರ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಈ ಸೈಟ್‌ಗಾಗಿ ಅನುಮತಿ ನೀಡಿ, ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
   "media.micMissing": "ಮೈಕ್ರೋಫೋನ್ ಸಿಗಲಿಲ್ಲ. ಒಂದನ್ನು ಸಂಪರ್ಕಿಸಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
   "media.micUnsupported": "ಈ ಬ್ರೌಸರ್ ಇಲ್ಲಿ ಆಡಿಯೊ ರೆಕಾರ್ಡ್ ಮಾಡಲಾಗದು. ಧ್ವನಿ ಸಂದೇಶಗಳಿಗೆ ಸುರಕ್ಷಿತ (HTTPS) ಸಂಪರ್ಕ ಬೇಕು.",

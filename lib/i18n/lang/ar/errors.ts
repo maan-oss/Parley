@@ -273,12 +273,12 @@ export const ar: Translation<typeof en> = {
   "media.uploadFailed": "لم يكتمل الرفع. تحقّق من اتصالك وحاول مرة أخرى.",
   "media.uploadCancelled": "أُلغي الرفع.",
   "media.keptGone": "لم يعد هذا الملف على هذا الجهاز، لذا لا يمكن إرساله. احذفه وأرسله من جديد.",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "ملفات حتى {gb} جيجابايت.",
+  "media.uploadsPending": "لديك ملفات بحجم {gb} جيجابايت لا تزال قيد الإرسال. انتظر حتى ينتهي أحدها، أو ألغِ أحدها، ثم حاول مرة أخرى.",
+  "media.uploadDailyLimit": "أرسلت اليوم ملفات بحجم {gb} جيجابايت، وهذا أقصى حد ليوم واحد. حاول مرة أخرى غدًا.",
+  "media.fileChanged": "تغيّر هذا الملف على جهازك بعد اختياره، لذلك لا يمكن متابعته. احذفه ثم أرسله مرة أخرى.",
+  "media.fileGone": "لم يعد هذا الملف موجودًا على هذا الجهاز. احذفه ثم أرسله مرة أخرى.",
+  "media.fileNeedsAccess": "يحتاج Parley إلى إذنك لقراءة هذا الملف مرة أخرى كي يتابع. انقر على إعادة المحاولة.",
   "media.micDenied": "لا يستطيع Parley استخدام الميكروفون. اسمح به لهذا الموقع في إعدادات المتصفح، ثم حاول مرة أخرى.",
   "media.micMissing": "لم يُعثر على ميكروفون. وصّل واحدًا وحاول مرة أخرى.",
   "media.micUnsupported": "لا يستطيع هذا المتصفح تسجيل الصوت هنا. تحتاج الرسائل الصوتية إلى اتصال آمن (HTTPS).",

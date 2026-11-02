@@ -250,26 +250,26 @@ export const nb: Translation<typeof en> = {
   "send.retry": "Prøv igjen",
   "send.cancel": "Avbryt opplastingen",
   "send.progress": "Sender, {percent}",
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
+  "send.pause": "Pause opplastingen",
+  "send.resume": "Fortsett opplastingen",
+  "send.paused": "Pauset",
+  "send.waiting": "Venter på nettverk",
+  "send.cancelSend": "Avbryt",
+  "send.cancelLabel": "Avbryt sending av {name}",
+  "transfer.sizes": "{done} av {total}",
+  "transfer.sizesLeft": "{done} av {total} · {left}",
+  "transfer.paused": "Pauset · {done} av {total}",
+  "transfer.waiting": "Venter på nettverk · {done} av {total}",
+  "transfer.secondsLeft_one": "{count} sekund igjen",
+  "transfer.secondsLeft_other": "{count} sekunder igjen",
+  "transfer.minutesLeft_one": "{count} min igjen",
+  "transfer.minutesLeft_other": "{count} min igjen",
+  "transfer.hoursLeft_one": "Omtrent {count} time igjen",
+  "transfer.hoursLeft_other": "Omtrent {count} timer igjen",
+  "transfer.pauseDownload": "Pause nedlastingen",
+  "transfer.resumeDownload": "Fortsett nedlastingen",
+  "transfer.cancelDownload": "Avbryt nedlastingen",
+  "transfer.downloadFailed": "Nedlastingen stoppet · {done} av {total}",
   "voice.holdHint": "Hold for å ta opp, slipp for å sende",
   "voice.slideCancel": "Dra for å avbryte",
   "voice.lockHint": "Dra opp for å låse",

@@ -250,26 +250,26 @@ export const ko: Translation<typeof en> = {
   "send.retry": "다시 시도",
   "send.cancel": "업로드 취소",
   "send.progress": "보내는 중, {percent}",
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
+  "send.pause": "업로드 일시 정지",
+  "send.resume": "업로드 다시 시작",
+  "send.paused": "일시 정지됨",
+  "send.waiting": "네트워크 연결을 기다리는 중",
+  "send.cancelSend": "취소",
+  "send.cancelLabel": "{name} 보내기 취소",
+  "transfer.sizes": "{done} / {total}",
+  "transfer.sizesLeft": "{done} / {total} · {left}",
+  "transfer.paused": "일시 정지됨 · {done} / {total}",
+  "transfer.waiting": "네트워크 연결을 기다리는 중 · {done} / {total}",
+  "transfer.secondsLeft_one": "{count}초 남음",
+  "transfer.secondsLeft_other": "{count}초 남음",
+  "transfer.minutesLeft_one": "{count}분 남음",
+  "transfer.minutesLeft_other": "{count}분 남음",
+  "transfer.hoursLeft_one": "약 {count}시간 남음",
+  "transfer.hoursLeft_other": "약 {count}시간 남음",
+  "transfer.pauseDownload": "다운로드 일시 정지",
+  "transfer.resumeDownload": "다운로드 다시 시작",
+  "transfer.cancelDownload": "다운로드 취소",
+  "transfer.downloadFailed": "다운로드 중단됨 · {done} / {total}",
   "voice.holdHint": "누르고 있으면 녹음, 손을 떼면 전송",
   "voice.slideCancel": "밀어서 취소",
   "voice.lockHint": "위로 밀어서 잠그기",

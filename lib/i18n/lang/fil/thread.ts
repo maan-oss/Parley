@@ -250,26 +250,26 @@ export const fil: Translation<typeof en> = {
   "send.retry": "Subukan ulit",
   "send.cancel": "Kanselahin ang upload",
   "send.progress": "Ipinapadala, {percent}",
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
+  "send.pause": "I-pause ang upload",
+  "send.resume": "Ituloy ang upload",
+  "send.paused": "Naka-pause",
+  "send.waiting": "Naghihintay ng network",
+  "send.cancelSend": "Kanselahin",
+  "send.cancelLabel": "Kanselahin ang pagpapadala ng {name}",
+  "transfer.sizes": "{done} sa {total}",
+  "transfer.sizesLeft": "{done} sa {total} · {left}",
+  "transfer.paused": "Naka-pause · {done} sa {total}",
+  "transfer.waiting": "Naghihintay ng network · {done} sa {total}",
+  "transfer.secondsLeft_one": "{count} segundo na lang",
+  "transfer.secondsLeft_other": "{count} segundo na lang",
+  "transfer.minutesLeft_one": "{count} min na lang",
+  "transfer.minutesLeft_other": "{count} min na lang",
+  "transfer.hoursLeft_one": "Mga {count} oras na lang",
+  "transfer.hoursLeft_other": "Mga {count} oras na lang",
+  "transfer.pauseDownload": "I-pause ang download",
+  "transfer.resumeDownload": "Ituloy ang download",
+  "transfer.cancelDownload": "Kanselahin ang download",
+  "transfer.downloadFailed": "Huminto ang download · {done} sa {total}",
   "voice.holdHint": "Pindutin nang matagal para mag-record, bitawan para ipadala",
   "voice.slideCancel": "I-slide para kanselahin",
   "voice.lockHint": "I-slide pataas para i-lock",

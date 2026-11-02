@@ -269,12 +269,12 @@ export const pl: Translation<typeof en> = {
   "media.uploadFailed": "Przesyłanie nie zostało ukończone. Sprawdź połączenie i spróbuj ponownie.",
   "media.uploadCancelled": "Anulowano przesyłanie.",
   "media.keptGone": "Tego pliku nie ma już na tym urządzeniu, więc nie można go wysłać. Usuń go i wyślij ponownie.",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "Pliki do {gb} GB.",
+  "media.uploadsPending": "Nadal wysyłanych jest {gb} GB plików. Poczekaj, aż jeden się zakończy, lub anuluj jeden, a potem spróbuj ponownie.",
+  "media.uploadDailyLimit": "Dziś wysłano już {gb} GB plików, czyli maksimum na jeden dzień. Spróbuj ponownie jutro.",
+  "media.fileChanged": "Ten plik zmienił się na urządzeniu po jego wybraniu, więc nie można kontynuować. Usuń go i wyślij ponownie.",
+  "media.fileGone": "Tego pliku nie ma już na tym urządzeniu. Usuń go i wyślij ponownie.",
+  "media.fileNeedsAccess": "Aby kontynuować, Parley potrzebuje zgody na ponowne odczytanie tego pliku. Stuknij Ponów.",
   "media.micDenied": "Parley nie może używać Twojego mikrofonu. Zezwól na to dla tej strony w ustawieniach przeglądarki, a potem spróbuj ponownie.",
   "media.micMissing": "Nie znaleziono mikrofonu. Podłącz go i spróbuj ponownie.",
   "media.micUnsupported": "Ta przeglądarka nie może tutaj nagrywać dźwięku. Wiadomości głosowe wymagają bezpiecznego połączenia (HTTPS).",

@@ -261,12 +261,12 @@ export const ms: Translation<typeof en> = {
   "media.uploadFailed": "Muat naik tidak selesai. Semak sambungan anda dan cuba lagi.",
   "media.uploadCancelled": "Muat naik dibatalkan.",
   "media.keptGone": "Fail ini tidak lagi berada pada peranti ini, jadi ia tidak boleh dihantar. Padamkannya dan hantar semula.",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "Fail sehingga {gb} GB.",
+  "media.uploadsPending": "Anda ada {gb} GB fail yang masih dihantar. Tunggu sehingga satu selesai, atau batalkan satu, kemudian cuba lagi.",
+  "media.uploadDailyLimit": "Anda telah menghantar {gb} GB fail hari ini, iaitu had maksimum sehari. Cuba lagi esok.",
+  "media.fileChanged": "Fail ini telah berubah pada peranti anda selepas anda memilihnya, jadi ia tidak boleh diteruskan. Padamkannya dan hantar semula.",
+  "media.fileGone": "Fail ini tiada lagi pada peranti ini. Padamkannya dan hantar semula.",
+  "media.fileNeedsAccess": "Parley memerlukan kebenaran anda untuk membaca fail ini semula supaya boleh diteruskan. Ketik Cuba lagi.",
   "media.micDenied": "Parley tidak dapat menggunakan mikrofon anda. Benarkannya untuk laman ini dalam tetapan pelayar anda, kemudian cuba lagi.",
   "media.micMissing": "Tiada mikrofon ditemui. Sambungkan satu dan cuba lagi.",
   "media.micUnsupported": "Pelayar ini tidak dapat merakam audio di sini. Mesej suara memerlukan sambungan selamat (HTTPS).",

@@ -250,26 +250,26 @@ export const ta: Translation<typeof en> = {
   "send.retry": "மீண்டும் முயற்சி",
   "send.cancel": "பதிவேற்றத்தை ரத்துசெய்",
   "send.progress": "அனுப்பப்படுகிறது, {percent}",
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
+  "send.pause": "பதிவேற்றத்தை இடைநிறுத்து",
+  "send.resume": "பதிவேற்றத்தைத் தொடர்",
+  "send.paused": "இடைநிறுத்தப்பட்டது",
+  "send.waiting": "நெட்வொர்க்கிற்காகக் காத்திருக்கிறது",
+  "send.cancelSend": "ரத்துசெய்",
+  "send.cancelLabel": "{name} அனுப்புவதை ரத்துசெய்",
+  "transfer.sizes": "{total} இல் {done}",
+  "transfer.sizesLeft": "{total} இல் {done} · {left}",
+  "transfer.paused": "இடைநிறுத்தப்பட்டது · {total} இல் {done}",
+  "transfer.waiting": "நெட்வொர்க்கிற்காகக் காத்திருக்கிறது · {total} இல் {done}",
+  "transfer.secondsLeft_one": "{count} வினாடி மீதம்",
+  "transfer.secondsLeft_other": "{count} வினாடிகள் மீதம்",
+  "transfer.minutesLeft_one": "{count} நிமி மீதம்",
+  "transfer.minutesLeft_other": "{count} நிமி மீதம்",
+  "transfer.hoursLeft_one": "சுமார் {count} மணி நேரம் மீதம்",
+  "transfer.hoursLeft_other": "சுமார் {count} மணி நேரம் மீதம்",
+  "transfer.pauseDownload": "பதிவிறக்கத்தை இடைநிறுத்து",
+  "transfer.resumeDownload": "பதிவிறக்கத்தைத் தொடர்",
+  "transfer.cancelDownload": "பதிவிறக்கத்தை ரத்துசெய்",
+  "transfer.downloadFailed": "பதிவிறக்கம் நிறுத்தப்பட்டது · {total} இல் {done}",
   "voice.holdHint": "பதிவு செய்ய அழுத்திப் பிடியுங்கள், அனுப்ப விடுங்கள்",
   "voice.slideCancel": "ரத்து செய்ய ஸ்லைடு செய்யுங்கள்",
   "voice.lockHint": "பூட்ட மேலே ஸ்லைடு செய்யுங்கள்",

@@ -250,26 +250,26 @@ export const az: Translation<typeof en> = {
   "send.retry": "Yenidən cəhd et",
   "send.cancel": "Yükləməni ləğv et",
   "send.progress": "Göndərilir, {percent}",
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
+  "send.pause": "Yükləməni dayandır",
+  "send.resume": "Yükləməyə davam et",
+  "send.paused": "Dayandırıldı",
+  "send.waiting": "Şəbəkə gözlənilir",
+  "send.cancelSend": "Ləğv et",
+  "send.cancelLabel": "{name} göndərilməsini ləğv et",
+  "transfer.sizes": "{total} içindən {done}",
+  "transfer.sizesLeft": "{total} içindən {done} · {left}",
+  "transfer.paused": "Dayandırıldı · {total} içindən {done}",
+  "transfer.waiting": "Şəbəkə gözlənilir · {total} içindən {done}",
+  "transfer.secondsLeft_one": "{count} saniyə qalıb",
+  "transfer.secondsLeft_other": "{count} saniyə qalıb",
+  "transfer.minutesLeft_one": "{count} dəq. qalıb",
+  "transfer.minutesLeft_other": "{count} dəq. qalıb",
+  "transfer.hoursLeft_one": "Təxminən {count} saat qalıb",
+  "transfer.hoursLeft_other": "Təxminən {count} saat qalıb",
+  "transfer.pauseDownload": "Endirməni dayandır",
+  "transfer.resumeDownload": "Endirməyə davam et",
+  "transfer.cancelDownload": "Endirməni ləğv et",
+  "transfer.downloadFailed": "Endirmə dayandı · {total} içindən {done}",
   "voice.holdHint": "Yazmaq üçün basıb saxlayın, göndərmək üçün buraxın",
   "voice.slideCancel": "Ləğv etmək üçün sürüşdürün",
   "voice.lockHint": "Kilidləmək üçün yuxarı sürüşdürün",

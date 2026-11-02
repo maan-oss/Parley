@@ -250,26 +250,26 @@ export const et: Translation<typeof en> = {
   "send.retry": "Proovi uuesti",
   "send.cancel": "Tühista üleslaadimine",
   "send.progress": "Saadan, {percent}",
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
+  "send.pause": "Peata üleslaadimine",
+  "send.resume": "Jätka üleslaadimist",
+  "send.paused": "Peatatud",
+  "send.waiting": "Ootan võrku",
+  "send.cancelSend": "Tühista",
+  "send.cancelLabel": "Tühista saatmine: {name}",
+  "transfer.sizes": "{done} / {total}",
+  "transfer.sizesLeft": "{done} / {total} · {left}",
+  "transfer.paused": "Peatatud · {done} / {total}",
+  "transfer.waiting": "Ootan võrku · {done} / {total}",
+  "transfer.secondsLeft_one": "Jääb veel {count} sekund",
+  "transfer.secondsLeft_other": "Jääb veel {count} sekundit",
+  "transfer.minutesLeft_one": "Jääb veel {count} min",
+  "transfer.minutesLeft_other": "Jääb veel {count} min",
+  "transfer.hoursLeft_one": "Jääb veel umbes {count} tund",
+  "transfer.hoursLeft_other": "Jääb veel umbes {count} tundi",
+  "transfer.pauseDownload": "Peata allalaadimine",
+  "transfer.resumeDownload": "Jätka allalaadimist",
+  "transfer.cancelDownload": "Tühista allalaadimine",
+  "transfer.downloadFailed": "Allalaadimine peatus · {done} / {total}",
   "voice.holdHint": "Hoidke salvestamiseks all, vabastage saatmiseks",
   "voice.slideCancel": "Libistage tühistamiseks",
   "voice.lockHint": "Libistage üles lukustamiseks",

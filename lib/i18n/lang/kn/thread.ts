@@ -250,26 +250,26 @@ export const kn: Translation<typeof en> = {
   "send.retry": "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
   "send.cancel": "ಅಪ್‌ಲೋಡ್ ರದ್ದುಮಾಡಿ",
   "send.progress": "ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ, {percent}",
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
+  "send.pause": "ಅಪ್‌ಲೋಡ್ ವಿರಾಮಗೊಳಿಸಿ",
+  "send.resume": "ಅಪ್‌ಲೋಡ್ ಮುಂದುವರಿಸಿ",
+  "send.paused": "ವಿರಾಮಗೊಳಿಸಲಾಗಿದೆ",
+  "send.waiting": "ನೆಟ್‌ವರ್ಕ್‌ಗಾಗಿ ಕಾಯಲಾಗುತ್ತಿದೆ",
+  "send.cancelSend": "ರದ್ದುಮಾಡಿ",
+  "send.cancelLabel": "{name} ಕಳುಹಿಸುವುದನ್ನು ರದ್ದುಮಾಡಿ",
+  "transfer.sizes": "{total} ರಲ್ಲಿ {done}",
+  "transfer.sizesLeft": "{total} ರಲ್ಲಿ {done} · {left}",
+  "transfer.paused": "ವಿರಾಮಗೊಳಿಸಲಾಗಿದೆ · {total} ರಲ್ಲಿ {done}",
+  "transfer.waiting": "ನೆಟ್‌ವರ್ಕ್‌ಗಾಗಿ ಕಾಯಲಾಗುತ್ತಿದೆ · {total} ರಲ್ಲಿ {done}",
+  "transfer.secondsLeft_one": "{count} ಸೆಕೆಂಡ್ ಬಾಕಿ",
+  "transfer.secondsLeft_other": "{count} ಸೆಕೆಂಡ್‌ಗಳು ಬಾಕಿ",
+  "transfer.minutesLeft_one": "{count} ನಿ ಬಾಕಿ",
+  "transfer.minutesLeft_other": "{count} ನಿ ಬಾಕಿ",
+  "transfer.hoursLeft_one": "ಸುಮಾರು {count} ಗಂಟೆ ಬಾಕಿ",
+  "transfer.hoursLeft_other": "ಸುಮಾರು {count} ಗಂಟೆಗಳು ಬಾಕಿ",
+  "transfer.pauseDownload": "ಡೌನ್‌ಲೋಡ್ ವಿರಾಮಗೊಳಿಸಿ",
+  "transfer.resumeDownload": "ಡೌನ್‌ಲೋಡ್ ಮುಂದುವರಿಸಿ",
+  "transfer.cancelDownload": "ಡೌನ್‌ಲೋಡ್ ರದ್ದುಮಾಡಿ",
+  "transfer.downloadFailed": "ಡೌನ್‌ಲೋಡ್ ನಿಂತಿದೆ · {total} ರಲ್ಲಿ {done}",
   "voice.holdHint": "ರೆಕಾರ್ಡ್ ಮಾಡಲು ಒತ್ತಿ ಹಿಡಿಯಿರಿ, ಕಳುಹಿಸಲು ಬಿಡಿ",
   "voice.slideCancel": "ರದ್ದುಮಾಡಲು ಸ್ಲೈಡ್ ಮಾಡಿ",
   "voice.lockHint": "ಲಾಕ್ ಮಾಡಲು ಮೇಲೆ ಸ್ಲೈಡ್ ಮಾಡಿ",

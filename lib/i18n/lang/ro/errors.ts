@@ -265,12 +265,12 @@ export const ro: Translation<typeof en> = {
   "media.uploadFailed": "Încărcarea nu s-a terminat. Verificați conexiunea și încercați din nou.",
   "media.uploadCancelled": "Încărcare anulată.",
   "media.keptGone": "Acest fișier nu se mai află pe acest dispozitiv, așa că nu poate fi trimis. Ștergeți-l și trimiteți-l din nou.",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "Fișiere de până la {gb} GB.",
+  "media.uploadsPending": "Aveți {gb} GB de fișiere care încă se trimit. Lăsați unul să se termine sau anulați unul, apoi încercați din nou.",
+  "media.uploadDailyLimit": "Ați trimis astăzi {gb} GB de fișiere, maximul pe zi. Încercați din nou mâine.",
+  "media.fileChanged": "Fișierul s-a modificat pe dispozitivul dumneavoastră după ce l-ați ales, așa că nu poate continua. Ștergeți-l și trimiteți-l din nou.",
+  "media.fileGone": "Fișierul nu se mai află pe acest dispozitiv. Ștergeți-l și trimiteți-l din nou.",
+  "media.fileNeedsAccess": "Parley are nevoie de permisiunea dumneavoastră pentru a citi din nou acest fișier și a continua. Atingeți Reîncercați.",
   "media.micDenied": "Parley nu poate folosi microfonul dumneavoastră. Permiteți-l pentru acest site în setările browserului, apoi încercați din nou.",
   "media.micMissing": "Nu s-a găsit niciun microfon. Conectați unul și încercați din nou.",
   "media.micUnsupported": "Acest browser nu poate înregistra sunet aici. Mesajele vocale au nevoie de o conexiune sigură (HTTPS).",

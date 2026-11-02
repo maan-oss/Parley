@@ -261,12 +261,12 @@ export const et: Translation<typeof en> = {
   "media.uploadFailed": "Üleslaadimine ei lõppenud. Kontrollige ühendust ja proovige uuesti.",
   "media.uploadCancelled": "Üleslaadimine tühistati.",
   "media.keptGone": "Seda faili pole enam sellel seadmel, seega seda ei saa saata. Kustutage see ja saatke uuesti.",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "Failid kuni {gb} GB.",
+  "media.uploadsPending": "Teil on {gb} GB faile, mida veel saadetakse. Laske ühel valmis saada või tühistage üks ning proovige uuesti.",
+  "media.uploadDailyLimit": "Olete täna saatnud {gb} GB faile, see on päevamaksimum. Proovige homme uuesti.",
+  "media.fileChanged": "See fail muutus teie seadmes pärast valimist, seega ei saa seda jätkata. Kustutage see ja saatke uuesti.",
+  "media.fileGone": "Seda faili pole enam sellel seadmel. Kustutage see ja saatke uuesti.",
+  "media.fileNeedsAccess": "Jätkamiseks vajab Parley teie luba selle faili uuesti lugemiseks. Puudutage valikut Proovi uuesti.",
   "media.micDenied": "Parley ei saa mikrofoni kasutada. Lubage see selle saidi jaoks brauseri seadetes ja proovige uuesti.",
   "media.micMissing": "Mikrofoni ei leitud. Ühendage see ja proovige uuesti.",
   "media.micUnsupported": "See brauser ei saa siin heli salvestada. Häälsõnumid vajavad turvalist (HTTPS) ühendust.",

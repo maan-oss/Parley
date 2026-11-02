@@ -261,12 +261,12 @@ export const ta: Translation<typeof en> = {
   "media.uploadFailed": "பதிவேற்றம் முடியவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சி செய்யுங்கள்.",
   "media.uploadCancelled": "பதிவேற்றம் ரத்துசெய்யப்பட்டது.",
   "media.keptGone": "இந்தக் கோப்பு இனி இந்தச் சாதனத்தில் இல்லை, எனவே அனுப்ப முடியாது. இதை நீக்கிவிட்டு மீண்டும் அனுப்புங்கள்.",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "{gb} GB வரையிலான கோப்புகள்.",
+  "media.uploadsPending": "உங்களிடம் {gb} GB கோப்புகள் இன்னும் அனுப்பப்பட்டுக் கொண்டிருக்கின்றன. ஒன்று முடியும் வரை காத்திருங்கள் அல்லது ஒன்றை ரத்துசெய்துவிட்டு, மீண்டும் முயற்சி செய்யுங்கள்.",
+  "media.uploadDailyLimit": "இன்று {gb} GB கோப்புகளை அனுப்பிவிட்டீர்கள், இது ஒரு நாளுக்கான அதிகபட்ச அளவு. நாளை மீண்டும் முயற்சி செய்யுங்கள்.",
+  "media.fileChanged": "நீங்கள் தேர்ந்தெடுத்த பிறகு இந்தக் கோப்பு உங்கள் சாதனத்தில் மாறிவிட்டது, அதனால் தொடர முடியாது. அதை நீக்கிவிட்டு மீண்டும் அனுப்புங்கள்.",
+  "media.fileGone": "இந்தக் கோப்பு இனி இந்தச் சாதனத்தில் இல்லை. அதை நீக்கிவிட்டு மீண்டும் அனுப்புங்கள்.",
+  "media.fileNeedsAccess": "இந்தக் கோப்பை மீண்டும் படித்துத் தொடர Parley க்கு உங்கள் அனுமதி தேவை. மீண்டும் முயற்சி என்பதைத் தட்டுங்கள்.",
   "media.micDenied": "Parley உங்கள் மைக்ரோஃபோனைப் பயன்படுத்த முடியாது. உங்கள் உலாவி அமைப்புகளில் இந்தத் தளத்திற்கு அனுமதியுங்கள், பிறகு மீண்டும் முயற்சி செய்யுங்கள்.",
   "media.micMissing": "மைக்ரோஃபோன் எதுவும் கண்டறியப்படவில்லை. ஒன்றை இணைத்து மீண்டும் முயற்சி செய்யுங்கள்.",
   "media.micUnsupported": "இந்த உலாவியால் இங்கே ஒலியைப் பதிவு செய்ய முடியாது. குரல் செய்திகளுக்குப் பாதுகாப்பான (HTTPS) இணைப்பு தேவை.",

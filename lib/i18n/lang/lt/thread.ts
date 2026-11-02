@@ -263,26 +263,32 @@ export const lt: Translation<typeof en> = {
   "send.retry": "Bandyti dar kartą",
   "send.cancel": "Atšaukti įkėlimą",
   "send.progress": "Siunčiama, {percent}",
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
+  "send.pause": "Pristabdyti įkėlimą",
+  "send.resume": "Tęsti įkėlimą",
+  "send.paused": "Pristabdyta",
+  "send.waiting": "Laukiama tinklo ryšio",
+  "send.cancelSend": "Atšaukti",
+  "send.cancelLabel": "Atšaukti siuntimą: {name}",
+  "transfer.sizes": "{done} iš {total}",
+  "transfer.sizesLeft": "{done} iš {total} · {left}",
+  "transfer.paused": "Pristabdyta · {done} iš {total}",
+  "transfer.waiting": "Laukiama tinklo ryšio · {done} iš {total}",
+  "transfer.secondsLeft_one": "Liko {count} sekundė",
+  "transfer.secondsLeft_other": "Liko {count} sekundžių",
+  "transfer.secondsLeft_few": "Liko {count} sekundės",
+  "transfer.secondsLeft_many": "Liko {count} sekundės",
+  "transfer.minutesLeft_one": "Liko {count} min.",
+  "transfer.minutesLeft_other": "Liko {count} min.",
+  "transfer.minutesLeft_few": "Liko {count} min.",
+  "transfer.minutesLeft_many": "Liko {count} min.",
+  "transfer.hoursLeft_one": "Liko maždaug {count} valanda",
+  "transfer.hoursLeft_other": "Liko maždaug {count} valandų",
+  "transfer.hoursLeft_few": "Liko maždaug {count} valandos",
+  "transfer.hoursLeft_many": "Liko maždaug {count} valandos",
+  "transfer.pauseDownload": "Pristabdyti atsisiuntimą",
+  "transfer.resumeDownload": "Tęsti atsisiuntimą",
+  "transfer.cancelDownload": "Atšaukti atsisiuntimą",
+  "transfer.downloadFailed": "Atsisiuntimas sustojo · {done} iš {total}",
   "voice.holdHint": "Laikykite, kad įrašytumėte, atleiskite, kad išsiųstumėte",
   "voice.slideCancel": "Braukite, kad atšauktumėte",
   "voice.lockHint": "Braukite aukštyn, kad užrakintumėte",

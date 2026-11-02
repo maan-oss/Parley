@@ -267,12 +267,12 @@ export const be: Translation<typeof en> = {
   "media.uploadFailed": "Загрузка не скончылася. Праверце злучэнне і паспрабуйце яшчэ раз.",
   "media.uploadCancelled": "Загрузка скасавана.",
   "media.keptGone": "Гэтага файла больш няма на прыладзе, таму яго нельга адправіць. Выдаліце яго і адпраўце зноў.",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "Файлы да {gb} ГБ.",
+  "media.uploadsPending": "У вас {gb} ГБ файлаў, якія яшчэ адпраўляюцца. Дачакайцеся, пакуль завершыцца адзін з іх, або скасуйце яго, а потым паспрабуйце яшчэ раз.",
+  "media.uploadDailyLimit": "Сёння вы адправілі {gb} ГБ файлаў — гэта максімум за адзін дзень. Паспрабуйце яшчэ раз заўтра.",
+  "media.fileChanged": "Гэты файл змяніўся на вашай прыладзе пасля таго, як вы яго выбралі, таму працягнуць нельга. Выдаліце яго і адпраўце зноў.",
+  "media.fileGone": "Гэтага файла больш няма на гэтай прыладзе. Выдаліце яго і адпраўце зноў.",
+  "media.fileNeedsAccess": "Каб працягнуць, Parley патрэбны ваш дазвол яшчэ раз прачытаць гэты файл. Націсніце «Паўтарыць».",
   "media.micDenied": "Parley не можа выкарыстоўваць ваш мікрафон. Дазвольце доступ для гэтага сайта ў наладах браўзера, затым паспрабуйце яшчэ раз.",
   "media.micMissing": "Мікрафон не знойдзены. Падключыце яго і паспрабуйце яшчэ раз.",
   "media.micUnsupported": "Гэты браўзер тут не можа запісваць гук. Галасавым паведамленням патрэбна бяспечнае злучэнне (HTTPS).",

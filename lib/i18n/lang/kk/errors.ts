@@ -261,12 +261,12 @@ export const kk: Translation<typeof en> = {
   "media.uploadFailed": "Жүктеу аяқталмады. Байланысты тексеріп, қайта көріңіз.",
   "media.uploadCancelled": "Жүктеу болдырылды.",
   "media.keptGone": "Бұл файл енді осы құрылғыда жоқ, сондықтан оны жіберу мүмкін емес. Оны жойып, қайта жіберіңіз.",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "{gb} GB дейінгі файлдар.",
+  "media.uploadsPending": "{gb} GB файл әлі жіберілуде. Біреуінің аяқталуын күтіңіз немесе біреуін болдырмаңыз, содан кейін қайта көріңіз.",
+  "media.uploadDailyLimit": "Бүгін {gb} GB файл жібердіңіз, бұл бір күндегі ең көп көлем. Ертең қайта көріңіз.",
+  "media.fileChanged": "Сіз таңдағаннан кейін бұл файл құрылғыңызда өзгерді, сондықтан жалғастыру мүмкін емес. Оны жойып, қайта жіберіңіз.",
+  "media.fileGone": "Бұл файл енді осы құрылғыда жоқ. Оны жойып, қайта жіберіңіз.",
+  "media.fileNeedsAccess": "Жалғастыру үшін Parley-ге бұл файлды қайта оқуға рұқсатыңыз керек. Қайта көру түймесін түртіңіз.",
   "media.micDenied": "Parley микрофоныңызды пайдалана алмайды. Браузердің баптауында осы сайт үшін рұқсат беріп, қайта көріңіз.",
   "media.micMissing": "Микрофон табылмады. Бір микрофон қосып, қайта көріңіз.",
   "media.micUnsupported": "Бұл браузер мұнда дыбыс жаза алмайды. Дауыстық хабарларға қауіпсіз (HTTPS) байланыс керек.",

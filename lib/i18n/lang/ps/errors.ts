@@ -261,12 +261,12 @@ export const ps: Translation<typeof en> = {
   "media.uploadFailed": "پورته کول بشپړ نه شول. خپل اړیکه وګورئ او بیا هڅه وکړئ.",
   "media.uploadCancelled": "پورته کول لغوه شول.",
   "media.keptGone": "دا فایل نور پدې وسیله کې نشته، نو نشي لېږل کېدای. حذف یې کړئ او بیا یې ولېږئ.",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "تر {gb} GB پورې فایلونه.",
+  "media.uploadsPending": "{gb} GB فایلونه لا هم لېږل کېږي. پرېږدئ چې یو یې بشپړ شي، یا یو لغوه کړئ، بیا هڅه وکړئ.",
+  "media.uploadDailyLimit": "تاسو نن {gb} GB فایلونه ولېږل، چې د یوې ورځې لپاره ډېره اندازه ده. سبا بیا هڅه وکړئ.",
+  "media.fileChanged": "دا فایل وروسته له هغه چې تاسو غوره کړ ستاسو په وسیله کې بدل شو، نو نشي دوام کولای. حذف یې کړئ او بیا یې ولېږئ.",
+  "media.fileGone": "دا فایل نور پدې وسیله کې نشته. حذف یې کړئ او بیا یې ولېږئ.",
+  "media.fileNeedsAccess": "د دوام لپاره، Parley ته ستاسو اجازه په کار ده چې دا فایل بیا ولولي. په «بیا هڅه وکړئ» ټک وکړئ.",
   "media.micDenied": "Parley نشي کولی ستاسو مایکروفون وکاروي. د براوزر په تنظیماتو کې د دې سایټ لپاره یې اجازه ورکړئ، بیا هڅه وکړئ.",
   "media.micMissing": "هیڅ مایکروفون ونه موندل شو. یو وصل کړئ او بیا هڅه وکړئ.",
   "media.micUnsupported": "دا براوزر دلته غږ نشي ثبتولی. غږیز پیغامونو ته خوندي (HTTPS) اړیکه اړینه ده.",

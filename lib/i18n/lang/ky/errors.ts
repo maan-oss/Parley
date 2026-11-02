@@ -261,12 +261,12 @@ export const ky: Translation<typeof en> = {
   "media.uploadFailed": "Жүктөө аяктаган жок. Интернет байланышыңызды текшерип, кайра аракет кылыңыз.",
   "media.uploadCancelled": "Жүктөө жокко чыгарылды.",
   "media.keptGone": "Бул файл мындан ары бул түзмөктө жок, ошондуктан аны жөнөтүү мүмкүн эмес. Аны өчүрүп, кайра жөнөтүңүз.",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "{gb} GB чейинки файлдар.",
+  "media.uploadsPending": "{gb} GB файл дагы эле жөнөтүлүп жатат. Бирөөсү бүткөнчө күтүңүз же бирөөсүн жокко чыгарыңыз, анан кайра аракет кылыңыз.",
+  "media.uploadDailyLimit": "Бүгүн {gb} GB файл жөнөттүңүз, бул бир күндүк максимум. Эртең кайра аракет кылыңыз.",
+  "media.fileChanged": "Сиз тандагандан кийин бул файл түзмөгүңүздө өзгөрдү, ошондуктан улантуу мүмкүн эмес. Аны өчүрүп, кайра жөнөтүңүз.",
+  "media.fileGone": "Бул файл мындан ары бул түзмөктө жок. Аны өчүрүп, кайра жөнөтүңүз.",
+  "media.fileNeedsAccess": "Улантуу үчүн Parley'ге бул файлды кайра окууга уруксатыңыз керек. Кайра аракет кылуу баскычын басыңыз.",
   "media.micDenied": "Parley микрофонуңузду колдоно албайт. Браузериңиздин жөндөөлөрүндө бул сайт үчүн уруксат бериңиз, андан кийин кайра аракет кылыңыз.",
   "media.micMissing": "Микрофон табылган жок. Бирин туташтырып, кайра аракет кылыңыз.",
   "media.micUnsupported": "Бул браузер бул жерде үн жаздыра албайт. Үн билдирүүлөрү коопсуз (HTTPS) туташууну талап кылат.",

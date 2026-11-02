@@ -250,26 +250,26 @@ export const te: Translation<typeof en> = {
   "send.retry": "మళ్ళీ ప్రయత్నించండి",
   "send.cancel": "అప్‌లోడ్ రద్దు చేయండి",
   "send.progress": "పంపుతోంది, {percent}",
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
+  "send.pause": "అప్‌లోడ్ పాజ్ చేయండి",
+  "send.resume": "అప్‌లోడ్ కొనసాగించండి",
+  "send.paused": "పాజ్ అయింది",
+  "send.waiting": "నెట్‌వర్క్ కోసం వేచి ఉంది",
+  "send.cancelSend": "రద్దు చేయండి",
+  "send.cancelLabel": "{name} పంపడం రద్దు చేయండి",
+  "transfer.sizes": "{total}లో {done}",
+  "transfer.sizesLeft": "{total}లో {done} · {left}",
+  "transfer.paused": "పాజ్ అయింది · {total}లో {done}",
+  "transfer.waiting": "నెట్‌వర్క్ కోసం వేచి ఉంది · {total}లో {done}",
+  "transfer.secondsLeft_one": "{count} సెకను మిగిలి ఉంది",
+  "transfer.secondsLeft_other": "{count} సెకన్లు మిగిలి ఉన్నాయి",
+  "transfer.minutesLeft_one": "{count} నిమిషం మిగిలి ఉంది",
+  "transfer.minutesLeft_other": "{count} నిమిషాలు మిగిలి ఉన్నాయి",
+  "transfer.hoursLeft_one": "సుమారు {count} గంట మిగిలి ఉంది",
+  "transfer.hoursLeft_other": "సుమారు {count} గంటలు మిగిలి ఉన్నాయి",
+  "transfer.pauseDownload": "డౌన్‌లోడ్ పాజ్ చేయండి",
+  "transfer.resumeDownload": "డౌన్‌లోడ్ కొనసాగించండి",
+  "transfer.cancelDownload": "డౌన్‌లోడ్ రద్దు చేయండి",
+  "transfer.downloadFailed": "డౌన్‌లోడ్ ఆగిపోయింది · {total}లో {done}",
   "voice.holdHint": "రికార్డ్ చేయడానికి నొక్కి పట్టుకోండి, పంపడానికి వదలండి",
   "voice.slideCancel": "రద్దు చేయడానికి స్లైడ్ చేయండి",
   "voice.lockHint": "లాక్ చేయడానికి పైకి స్లైడ్ చేయండి",

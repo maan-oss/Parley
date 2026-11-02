@@ -261,12 +261,12 @@ export const nl: Translation<typeof en> = {
   "media.uploadFailed": "De upload is niet voltooid. Controleer uw verbinding en probeer het opnieuw.",
   "media.uploadCancelled": "Upload geannuleerd.",
   "media.keptGone": "Dit bestand staat niet meer op dit apparaat en kan dus niet worden verzonden. Verwijder het en verzend het opnieuw.",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "Bestanden tot {gb} GB.",
+  "media.uploadsPending": "Er wordt nog {gb} GB aan bestanden verzonden. Laat er één afronden of annuleer er één en probeer het dan opnieuw.",
+  "media.uploadDailyLimit": "U hebt vandaag {gb} GB aan bestanden verzonden, het maximum voor één dag. Probeer het morgen opnieuw.",
+  "media.fileChanged": "Dit bestand is op uw apparaat gewijzigd nadat u het had gekozen, dus het kan niet doorgaan. Verwijder het en verzend het opnieuw.",
+  "media.fileGone": "Dit bestand staat niet meer op dit apparaat. Verwijder het en verzend het opnieuw.",
+  "media.fileNeedsAccess": "Parley heeft uw toestemming nodig om dit bestand opnieuw te lezen en door te gaan. Tik op Opnieuw proberen.",
   "media.micDenied": "Parley kan uw microfoon niet gebruiken. Sta hem voor deze site toe in de instellingen van uw browser en probeer het dan opnieuw.",
   "media.micMissing": "Er is geen microfoon gevonden. Sluit er een aan en probeer het opnieuw.",
   "media.micUnsupported": "Deze browser kan hier geen geluid opnemen. Spraakberichten hebben een beveiligde (HTTPS-)verbinding nodig.",

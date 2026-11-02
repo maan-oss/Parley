@@ -261,12 +261,12 @@ export const ur: Translation<typeof en> = {
   "media.uploadFailed": "اپ لوڈ مکمل نہیں ہوا۔ اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔",
   "media.uploadCancelled": "اپ لوڈ منسوخ ہو گیا۔",
   "media.keptGone": "یہ فائل اب اس ڈیوائس پر نہیں ہے، اس لیے بھیجی نہیں جا سکتی۔ اسے حذف کر کے دوبارہ بھیجیں۔",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "{gb} GB تک کی فائلیں۔",
+  "media.uploadsPending": "آپ کی {gb} GB فائلیں ابھی بھیجی جا رہی ہیں۔ کسی ایک کے مکمل ہونے کا انتظار کریں یا کسی ایک کو منسوخ کریں، پھر دوبارہ کوشش کریں۔",
+  "media.uploadDailyLimit": "آپ آج {gb} GB فائلیں بھیج چکے ہیں، جو ایک دن کی زیادہ سے زیادہ حد ہے۔ کل دوبارہ کوشش کریں۔",
+  "media.fileChanged": "آپ کے منتخب کرنے کے بعد یہ فائل آپ کی ڈیوائس پر تبدیل ہو گئی، اس لیے آگے نہیں بڑھ سکتی۔ اسے حذف کریں اور دوبارہ بھیجیں۔",
+  "media.fileGone": "یہ فائل اب اس ڈیوائس پر موجود نہیں ہے۔ اسے حذف کریں اور دوبارہ بھیجیں۔",
+  "media.fileNeedsAccess": "اس فائل کو دوبارہ پڑھ کر آگے بڑھنے کے لیے Parley کو آپ کی اجازت درکار ہے۔ دوبارہ کوشش کریں پر ٹیپ کریں۔",
   "media.micDenied": "Parley آپ کا مائیکروفون استعمال نہیں کر سکتا۔ اپنے براؤزر کی ترتیبات میں اس سائٹ کے لیے اجازت دیں، پھر دوبارہ کوشش کریں۔",
   "media.micMissing": "کوئی مائیکروفون نہیں ملا۔ ایک لگائیں اور دوبارہ کوشش کریں۔",
   "media.micUnsupported": "یہ براؤزر یہاں آڈیو ریکارڈ نہیں کر سکتا۔ صوتی پیغامات کے لیے محفوظ (HTTPS) کنکشن ضروری ہے۔",

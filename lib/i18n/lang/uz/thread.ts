@@ -250,26 +250,26 @@ export const uz: Translation<typeof en> = {
   "send.retry": "Qayta urinish",
   "send.cancel": "Yuklashni bekor qilish",
   "send.progress": "Yuborilmoqda, {percent}",
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
+  "send.pause": "Yuklashni to‘xtatib turish",
+  "send.resume": "Yuklashni davom ettirish",
+  "send.paused": "To‘xtatilgan",
+  "send.waiting": "Tarmoq kutilmoqda",
+  "send.cancelSend": "Bekor qilish",
+  "send.cancelLabel": "{name} yuborilishini bekor qilish",
+  "transfer.sizes": "{total} dan {done}",
+  "transfer.sizesLeft": "{total} dan {done} · {left}",
+  "transfer.paused": "To‘xtatilgan · {total} dan {done}",
+  "transfer.waiting": "Tarmoq kutilmoqda · {total} dan {done}",
+  "transfer.secondsLeft_one": "{count} soniya qoldi",
+  "transfer.secondsLeft_other": "{count} soniya qoldi",
+  "transfer.minutesLeft_one": "{count} daq qoldi",
+  "transfer.minutesLeft_other": "{count} daq qoldi",
+  "transfer.hoursLeft_one": "Taxminan {count} soat qoldi",
+  "transfer.hoursLeft_other": "Taxminan {count} soat qoldi",
+  "transfer.pauseDownload": "Yuklab olishni to‘xtatib turish",
+  "transfer.resumeDownload": "Yuklab olishni davom ettirish",
+  "transfer.cancelDownload": "Yuklab olishni bekor qilish",
+  "transfer.downloadFailed": "Yuklab olish to‘xtadi · {total} dan {done}",
   "voice.holdHint": "Yozish uchun bosib turing, yuborish uchun qo‘yib yuboring",
   "voice.slideCancel": "Bekor qilish uchun suring",
   "voice.lockHint": "Qulflash uchun yuqoriga suring",

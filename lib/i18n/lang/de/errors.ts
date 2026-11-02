@@ -261,12 +261,12 @@ export const de: Translation<typeof en> = {
   "media.uploadFailed": "Der Upload wurde nicht abgeschlossen. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
   "media.uploadCancelled": "Upload abgebrochen.",
   "media.keptGone": "Diese Datei ist nicht mehr auf diesem Gerät und kann nicht gesendet werden. Löschen Sie sie und senden Sie sie erneut.",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "Dateien bis {gb} GB.",
+  "media.uploadsPending": "Es werden noch Dateien mit {gb} GB gesendet. Warten Sie, bis eine fertig ist, oder brechen Sie eine ab, und versuchen Sie es dann erneut.",
+  "media.uploadDailyLimit": "Sie haben heute Dateien mit {gb} GB gesendet – mehr ist an einem Tag nicht möglich. Versuchen Sie es morgen erneut.",
+  "media.fileChanged": "Diese Datei wurde auf Ihrem Gerät geändert, nachdem Sie sie ausgewählt haben, und kann daher nicht fortgesetzt werden. Löschen Sie sie und senden Sie sie erneut.",
+  "media.fileGone": "Diese Datei ist nicht mehr auf diesem Gerät. Löschen Sie sie und senden Sie sie erneut.",
+  "media.fileNeedsAccess": "Parley braucht Ihre Erlaubnis, diese Datei erneut zu lesen, um fortzufahren. Tippen Sie auf „Erneut versuchen“.",
   "media.micDenied": "Parley kann Ihr Mikrofon nicht verwenden. Erlauben Sie es für diese Seite in den Browser-Einstellungen und versuchen Sie es dann erneut.",
   "media.micMissing": "Es wurde kein Mikrofon gefunden. Schließen Sie eines an und versuchen Sie es erneut.",
   "media.micUnsupported": "Dieser Browser kann hier keine Audioaufnahmen machen. Sprachnachrichten brauchen eine sichere (HTTPS-)Verbindung.",

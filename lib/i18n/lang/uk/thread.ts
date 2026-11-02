@@ -280,26 +280,32 @@ export const uk: Translation<typeof en> = {
   "send.retry": "Повторити",
   "send.cancel": "Скасувати завантаження",
   "send.progress": "Надсилання, {percent}",
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
+  "send.pause": "Призупинити завантаження",
+  "send.resume": "Відновити завантаження",
+  "send.paused": "Призупинено",
+  "send.waiting": "Очікуємо на мережу",
+  "send.cancelSend": "Скасувати",
+  "send.cancelLabel": "Скасувати надсилання: {name}",
+  "transfer.sizes": "{done} із {total}",
+  "transfer.sizesLeft": "{done} із {total} · {left}",
+  "transfer.paused": "Призупинено · {done} із {total}",
+  "transfer.waiting": "Очікуємо на мережу · {done} із {total}",
+  "transfer.secondsLeft_one": "Залишилась {count} секунда",
+  "transfer.secondsLeft_other": "Залишилось {count} секунди",
+  "transfer.secondsLeft_few": "Залишилось {count} секунди",
+  "transfer.secondsLeft_many": "Залишилось {count} секунд",
+  "transfer.minutesLeft_one": "Залишилась {count} хв",
+  "transfer.minutesLeft_other": "Залишилось {count} хв",
+  "transfer.minutesLeft_few": "Залишилось {count} хв",
+  "transfer.minutesLeft_many": "Залишилось {count} хв",
+  "transfer.hoursLeft_one": "Залишилось близько {count} години",
+  "transfer.hoursLeft_other": "Залишилось близько {count} години",
+  "transfer.hoursLeft_few": "Залишилось близько {count} годин",
+  "transfer.hoursLeft_many": "Залишилось близько {count} годин",
+  "transfer.pauseDownload": "Призупинити завантаження",
+  "transfer.resumeDownload": "Відновити завантаження",
+  "transfer.cancelDownload": "Скасувати завантаження",
+  "transfer.downloadFailed": "Завантаження зупинено · {done} із {total}",
   "voice.holdHint": "Утримуйте, щоб записати, відпустіть, щоб надіслати",
   "voice.slideCancel": "Проведіть, щоб скасувати",
   "voice.lockHint": "Проведіть вгору, щоб зафіксувати",

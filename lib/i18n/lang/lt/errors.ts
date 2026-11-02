@@ -264,12 +264,12 @@ export const lt: Translation<typeof en> = {
   "media.uploadFailed": "Įkėlimas neužbaigtas. Patikrinkite ryšį ir bandykite dar kartą.",
   "media.uploadCancelled": "Įkėlimas atšauktas.",
   "media.keptGone": "Šio failo šiame įrenginyje nebėra, todėl jo išsiųsti negalima. Ištrinkite jį ir išsiųskite iš naujo.",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "Failai iki {gb} GB.",
+  "media.uploadsPending": "Vis dar siunčiama {gb} GB failų. Palaukite, kol vienas baigsis, arba atšaukite vieną, tada bandykite dar kartą.",
+  "media.uploadDailyLimit": "Šiandien išsiuntėte {gb} GB failų – tai didžiausias leidžiamas kiekis per dieną. Bandykite rytoj.",
+  "media.fileChanged": "Šis failas jūsų įrenginyje pasikeitė po to, kai jį pasirinkote, todėl negali būti tęsiamas. Ištrinkite jį ir išsiųskite iš naujo.",
+  "media.fileGone": "Šio failo šiame įrenginyje nebėra. Ištrinkite jį ir išsiųskite iš naujo.",
+  "media.fileNeedsAccess": "Kad galėtų tęsti, Parley reikia jūsų leidimo dar kartą perskaityti šį failą. Palieskite „Bandyti dar kartą“.",
   "media.micDenied": "Parley negali naudoti jūsų mikrofono. Leiskite jį šiai svetainei naršyklės nustatymuose, tada bandykite dar kartą.",
   "media.micMissing": "Mikrofono nerasta. Prijunkite jį ir bandykite dar kartą.",
   "media.micUnsupported": "Ši naršyklė čia negali įrašyti garso. Balso žinutėms reikalingas saugus (HTTPS) ryšys.",

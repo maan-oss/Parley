@@ -267,12 +267,12 @@ export const sl: Translation<typeof en> = {
   "media.uploadFailed": "Nalaganje ni bilo končano. Preverite povezavo in poskusite znova.",
   "media.uploadCancelled": "Nalaganje je preklicano.",
   "media.keptGone": "Te datoteke ni več v tej napravi, zato je ni mogoče poslati. Izbrišite jo in jo pošljite znova.",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "Datoteke do {gb} GB.",
+  "media.uploadsPending": "Imate {gb} GB datotek, ki se še pošiljajo. Počakajte, da se ena konča, ali eno prekličite, nato poskusite znova.",
+  "media.uploadDailyLimit": "Danes ste poslali {gb} GB datotek, kar je dnevna omejitev. Poskusite znova jutri.",
+  "media.fileChanged": "Ta datoteka se je po izbiri v vaši napravi spremenila, zato ni mogoče nadaljevati. Izbrišite jo in jo pošljite znova.",
+  "media.fileGone": "Te datoteke ni več v tej napravi. Izbrišite jo in jo pošljite znova.",
+  "media.fileNeedsAccess": "Parley potrebuje vaše dovoljenje, da znova prebere to datoteko in nadaljuje. Tapnite Poskusiti znova.",
   "media.micDenied": "Parley ne more uporabljati vašega mikrofona. Za to spletno mesto ga dovolite v nastavitvah brskalnika in poskusite znova.",
   "media.micMissing": "Mikrofona ni bilo mogoče najti. Priključite ga in poskusite znova.",
   "media.micUnsupported": "Ta brskalnik tukaj ne more snemati zvoka. Glasovna sporočila potrebujejo varno povezavo (HTTPS).",

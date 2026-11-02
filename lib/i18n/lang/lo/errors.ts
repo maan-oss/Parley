@@ -261,12 +261,12 @@ export const lo: Translation<typeof en> = {
   "media.uploadFailed": "ການອັບໂຫຼດບໍ່ສຳເລັດ. ກວດການເຊື່ອມຕໍ່ ແລ້ວລອງໃໝ່.",
   "media.uploadCancelled": "ຍົກເລີກການອັບໂຫຼດແລ້ວ.",
   "media.keptGone": "ໄຟລ໌ນີ້ບໍ່ຢູ່ໃນອຸປະກອນນີ້ແລ້ວ, ຈຶ່ງສົ່ງບໍ່ໄດ້. ລຶບມັນແລ້ວສົ່ງໃໝ່.",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "ໄຟລ໌ສູງສຸດ {gb} GB.",
+  "media.uploadsPending": "ມີໄຟລ໌ {gb} GB ທີ່ຍັງກຳລັງສົ່ງຢູ່. ລໍຖ້າໃຫ້ອັນໃດອັນໜຶ່ງສຳເລັດ ຫຼື ຍົກເລີກອັນໜຶ່ງ ແລ້ວລອງໃໝ່.",
+  "media.uploadDailyLimit": "ມື້ນີ້ທ່ານສົ່ງໄຟລ໌ໄປແລ້ວ {gb} GB, ເຊິ່ງເປັນຂີດສູງສຸດຂອງໜຶ່ງມື້. ລອງໃໝ່ມື້ອື່ນ.",
+  "media.fileChanged": "ໄຟລ໌ນີ້ມີການປ່ຽນແປງໃນອຸປະກອນຂອງທ່ານຫຼັງຈາກທ່ານເລືອກ, ຈຶ່ງດຳເນີນການຕໍ່ບໍ່ໄດ້. ລຶບມັນແລ້ວສົ່ງໃໝ່.",
+  "media.fileGone": "ໄຟລ໌ນີ້ບໍ່ຢູ່ໃນອຸປະກອນນີ້ແລ້ວ. ລຶບມັນແລ້ວສົ່ງໃໝ່.",
+  "media.fileNeedsAccess": "ເພື່ອດຳເນີນການຕໍ່, Parley ຕ້ອງການການອະນຸຍາດຂອງທ່ານເພື່ອອ່ານໄຟລ໌ນີ້ອີກຄັ້ງ. ແຕະ ລອງໃໝ່.",
   "media.micDenied": "Parley ບໍ່ສາມາດໃຊ້ໄມໂຄຣໂຟນຂອງທ່ານໄດ້. ອະນຸຍາດສຳລັບເວັບໄຊນີ້ໃນການຕັ້ງຄ່າຂອງໂປຣແກຣມທ່ອງເວັບ, ແລ້ວລອງອີກຄັ້ງ.",
   "media.micMissing": "ບໍ່ພົບໄມໂຄຣໂຟນ. ເຊື່ອມຕໍ່ໜຶ່ງອັນ ແລ້ວລອງອີກຄັ້ງ.",
   "media.micUnsupported": "ໂປຣແກຣມທ່ອງເວັບນີ້ບໍ່ສາມາດບັນທຶກສຽງຢູ່ບ່ອນນີ້ໄດ້. ຂໍ້ຄວາມສຽງຕ້ອງໃຊ້ການເຊື່ອມຕໍ່ທີ່ປອດໄພ (HTTPS).",

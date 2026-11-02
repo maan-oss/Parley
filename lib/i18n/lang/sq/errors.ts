@@ -261,12 +261,12 @@ export const sq: Translation<typeof en> = {
   "media.uploadFailed": "Ngarkimi nuk u përfundua. Kontrolloni lidhjen tuaj dhe provoni përsëri.",
   "media.uploadCancelled": "Ngarkimi u anulua.",
   "media.keptGone": "Ky skedar nuk është më në këtë pajisje, ndaj nuk mund të dërgohet. Fshijeni dhe dërgojeni përsëri.",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "Skedarë deri në {gb} GB.",
+  "media.uploadsPending": "Keni {gb} GB skedarë që po dërgohen ende. Lëreni njërin të përfundojë ose anuloni njërin, pastaj provoni përsëri.",
+  "media.uploadDailyLimit": "Sot keni dërguar {gb} GB skedarë, maksimumin për një ditë. Provoni përsëri nesër.",
+  "media.fileChanged": "Ky skedar ndryshoi në pajisjen tuaj pasi e zgjodhët, ndaj nuk mund të vazhdojë. Fshijeni dhe dërgojeni përsëri.",
+  "media.fileGone": "Ky skedar nuk është më në këtë pajisje. Fshijeni dhe dërgojeni përsëri.",
+  "media.fileNeedsAccess": "Parley ka nevojë për lejen tuaj për ta lexuar përsëri këtë skedar dhe për të vazhduar. Trokitni te Provo përsëri.",
   "media.micDenied": "Parley nuk mund të përdorë mikrofonin tuaj. Lejojeni për këtë faqe te cilësimet e shfletuesit tuaj, pastaj provoni përsëri.",
   "media.micMissing": "Nuk u gjet asnjë mikrofon. Lidheni një dhe provoni përsëri.",
   "media.micUnsupported": "Ky shfletues nuk mund të regjistrojë audio këtu. Mesazhet zanore kërkojnë një lidhje të sigurt (HTTPS).",

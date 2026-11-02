@@ -250,26 +250,26 @@ export const fa: Translation<typeof en> = {
   "send.retry": "تلاش دوباره",
   "send.cancel": "لغو بارگذاری",
   "send.progress": "در حال ارسال، {percent}",
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
+  "send.pause": "مکث بارگذاری",
+  "send.resume": "ادامه بارگذاری",
+  "send.paused": "متوقف‌شده",
+  "send.waiting": "در انتظار شبکه",
+  "send.cancelSend": "لغو",
+  "send.cancelLabel": "لغو ارسال {name}",
+  "transfer.sizes": "{done} از {total}",
+  "transfer.sizesLeft": "{done} از {total} · {left}",
+  "transfer.paused": "متوقف‌شده · {done} از {total}",
+  "transfer.waiting": "در انتظار شبکه · {done} از {total}",
+  "transfer.secondsLeft_one": "{count} ثانیه مانده",
+  "transfer.secondsLeft_other": "{count} ثانیه مانده",
+  "transfer.minutesLeft_one": "{count} دقیقه مانده",
+  "transfer.minutesLeft_other": "{count} دقیقه مانده",
+  "transfer.hoursLeft_one": "حدود {count} ساعت مانده",
+  "transfer.hoursLeft_other": "حدود {count} ساعت مانده",
+  "transfer.pauseDownload": "مکث دانلود",
+  "transfer.resumeDownload": "ادامه دانلود",
+  "transfer.cancelDownload": "لغو دانلود",
+  "transfer.downloadFailed": "دانلود متوقف شد · {done} از {total}",
   "voice.holdHint": "نگه دارید تا ضبط شود، رها کنید تا ارسال شود",
   "voice.slideCancel": "بکشید برای لغو",
   "voice.lockHint": "به بالا بکشید تا قفل شود",

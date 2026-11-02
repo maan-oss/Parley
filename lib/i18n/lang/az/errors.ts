@@ -261,12 +261,12 @@ export const az: Translation<typeof en> = {
   "media.uploadFailed": "Yükləmə bitmədi. Bağlantınızı yoxlayın və yenidən cəhd edin.",
   "media.uploadCancelled": "Yükləmə ləğv edildi.",
   "media.keptGone": "Bu fayl artıq bu cihazda yoxdur, ona görə göndərilə bilməz. Onu silin və yenidən göndərin.",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "{gb} GB-a qədər fayllar.",
+  "media.uploadsPending": "{gb} GB həcmində fayl hələ göndərilir. Birinin bitməsini gözləyin və ya birini ləğv edin, sonra yenidən cəhd edin.",
+  "media.uploadDailyLimit": "Bu gün {gb} GB həcmində fayl göndərmisiniz, bu bir gün üçün ən yüksək həddir. Sabah yenidən cəhd edin.",
+  "media.fileChanged": "Bu fayl seçdikdən sonra cihazınızda dəyişib, ona görə davam edə bilməz. Onu silin və yenidən göndərin.",
+  "media.fileGone": "Bu fayl artıq bu cihazda yoxdur. Onu silin və yenidən göndərin.",
+  "media.fileNeedsAccess": "Parley-nin davam etməsi üçün bu faylı yenidən oxumağa icazəniz lazımdır. Yenidən cəhd et düyməsinə toxunun.",
   "media.micDenied": "Parley mikrofonunuzdan istifadə edə bilmir. Brauzerinizin parametrlərində bu sayt üçün icazə verin, sonra yenidən cəhd edin.",
   "media.micMissing": "Mikrofon tapılmadı. Bir mikrofon qoşun və yenidən cəhd edin.",
   "media.micUnsupported": "Bu brauzer burada səs yaza bilmir. Səsli mesajlar təhlükəsiz (HTTPS) bağlantı tələb edir.",

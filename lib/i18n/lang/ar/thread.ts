@@ -296,26 +296,38 @@ export const ar: Translation<typeof en> = {
   "send.retry": "إعادة المحاولة",
   "send.cancel": "إلغاء الرفع",
   "send.progress": "جارٍ الإرسال، {percent}",
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
+  "send.pause": "إيقاف الرفع مؤقتًا",
+  "send.resume": "استئناف الرفع",
+  "send.paused": "متوقف مؤقتًا",
+  "send.waiting": "في انتظار الشبكة",
+  "send.cancelSend": "إلغاء",
+  "send.cancelLabel": "إلغاء إرسال {name}",
+  "transfer.sizes": "{done} من {total}",
+  "transfer.sizesLeft": "{done} من {total} · {left}",
+  "transfer.paused": "متوقف مؤقتًا · {done} من {total}",
+  "transfer.waiting": "في انتظار الشبكة · {done} من {total}",
+  "transfer.secondsLeft_one": "تبقّت {count} ثانية",
+  "transfer.secondsLeft_other": "تبقّت {count} ثانية",
+  "transfer.secondsLeft_zero": "تبقّت {count} ثانية",
+  "transfer.secondsLeft_two": "تبقّت ثانيتان",
+  "transfer.secondsLeft_few": "تبقّت {count} ثوانٍ",
+  "transfer.secondsLeft_many": "تبقّت {count} ثانية",
+  "transfer.minutesLeft_one": "تبقّت {count} د",
+  "transfer.minutesLeft_other": "تبقّت {count} د",
+  "transfer.minutesLeft_zero": "تبقّت {count} د",
+  "transfer.minutesLeft_two": "تبقّت دقيقتان",
+  "transfer.minutesLeft_few": "تبقّت {count} د",
+  "transfer.minutesLeft_many": "تبقّت {count} د",
+  "transfer.hoursLeft_one": "تبقّت حوالي {count} ساعة",
+  "transfer.hoursLeft_other": "تبقّت حوالي {count} ساعة",
+  "transfer.hoursLeft_zero": "تبقّت حوالي {count} ساعة",
+  "transfer.hoursLeft_two": "تبقّت حوالي ساعتين",
+  "transfer.hoursLeft_few": "تبقّت حوالي {count} ساعات",
+  "transfer.hoursLeft_many": "تبقّت حوالي {count} ساعة",
+  "transfer.pauseDownload": "إيقاف التنزيل مؤقتًا",
+  "transfer.resumeDownload": "استئناف التنزيل",
+  "transfer.cancelDownload": "إلغاء التنزيل",
+  "transfer.downloadFailed": "توقّف التنزيل · {done} من {total}",
   "voice.holdHint": "اضغط مطولًا للتسجيل، وارفع إصبعك للإرسال",
   "voice.slideCancel": "اسحب للإلغاء",
   "voice.lockHint": "اسحب لأعلى للقفل",

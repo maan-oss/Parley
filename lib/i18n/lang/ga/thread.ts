@@ -277,26 +277,35 @@ export const ga: Translation<typeof en> = {
   "send.retry": "Bain triail eile as",
   "send.cancel": "Cealaigh an uaslódáil",
   "send.progress": "Ag seoladh, {percent}",
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
+  "send.pause": "Cuir an uaslódáil ar sos",
+  "send.resume": "Lean leis an uaslódáil",
+  "send.paused": "Ar sos",
+  "send.waiting": "Ag fanacht le líonra",
+  "send.cancelSend": "Cealaigh",
+  "send.cancelLabel": "Cealaigh seoladh {name}",
+  "transfer.sizes": "{done} as {total}",
+  "transfer.sizesLeft": "{done} as {total} · {left}",
+  "transfer.paused": "Ar sos · {done} as {total}",
+  "transfer.waiting": "Ag fanacht le líonra · {done} as {total}",
+  "transfer.secondsLeft_one": "{count} soicind fágtha",
+  "transfer.secondsLeft_other": "{count} soicind fágtha",
+  "transfer.secondsLeft_two": "{count} soicind fágtha",
+  "transfer.secondsLeft_few": "{count} soicind fágtha",
+  "transfer.secondsLeft_many": "{count} soicind fágtha",
+  "transfer.minutesLeft_one": "{count} nóim fágtha",
+  "transfer.minutesLeft_other": "{count} nóim fágtha",
+  "transfer.minutesLeft_two": "{count} nóim fágtha",
+  "transfer.minutesLeft_few": "{count} nóim fágtha",
+  "transfer.minutesLeft_many": "{count} nóim fágtha",
+  "transfer.hoursLeft_one": "Thart ar {count} uair an chloig fágtha",
+  "transfer.hoursLeft_other": "Thart ar {count} uair an chloig fágtha",
+  "transfer.hoursLeft_two": "Thart ar {count} uair an chloig fágtha",
+  "transfer.hoursLeft_few": "Thart ar {count} uair an chloig fágtha",
+  "transfer.hoursLeft_many": "Thart ar {count} uair an chloig fágtha",
+  "transfer.pauseDownload": "Cuir an íoslódáil ar sos",
+  "transfer.resumeDownload": "Lean leis an íoslódáil",
+  "transfer.cancelDownload": "Cealaigh an íoslódáil",
+  "transfer.downloadFailed": "Stopadh an íoslódáil · {done} as {total}",
   "voice.holdHint": "Coinnigh chun taifeadadh, scaoil chun seoladh",
   "voice.slideCancel": "Sleamhnaigh chun cealú",
   "voice.lockHint": "Sleamhnaigh suas chun glasáil",

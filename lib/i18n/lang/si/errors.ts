@@ -261,12 +261,12 @@ export const si: Translation<typeof en> = {
   "media.uploadFailed": "උඩුගත කිරීම අවසන් වුණේ නැත. ඔබේ සම්බන්ධතාව පරීක්ෂා කර නැවත උත්සාහ කරන්න.",
   "media.uploadCancelled": "උඩුගත කිරීම අවලංගු කළා.",
   "media.keptGone": "මෙම ගොනුව තවදුරටත් මෙම උපාංගයේ නැත, එබැවින් එය යැවිය නොහැක. එය මකා නැවත යවන්න.",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "{gb} GB දක්වා ගොනු.",
+  "media.uploadsPending": "ඔබට තවමත් යවමින් පවතින ගොනු {gb} GB ක් ඇත. එකක් අවසන් වීමට ඉඩ දෙන්න, නැතහොත් එකක් අවලංගු කර, පසුව නැවත උත්සාහ කරන්න.",
+  "media.uploadDailyLimit": "ඔබ අද ගොනු {gb} GB ක් යවා ඇත, එය එක් දිනකට උපරිමයයි. හෙට නැවත උත්සාහ කරන්න.",
+  "media.fileChanged": "ඔබ තේරූ පසු මෙම ගොනුව ඔබේ උපාංගයේ වෙනස් වී ඇත, එබැවින් ඉදිරියට යා නොහැක. එය මකා නැවත යවන්න.",
+  "media.fileGone": "මෙම ගොනුව තවදුරටත් මෙම උපාංගයේ නැත. එය මකා නැවත යවන්න.",
+  "media.fileNeedsAccess": "මෙම ගොනුව නැවත කියවා ඉදිරියට යාමට Parley හට ඔබේ අවසරය අවශ්‍යයි. නැවත උත්සාහ කරන්න තට්ටු කරන්න.",
   "media.micDenied": "Parley හට ඔබේ මයික්‍රොෆෝනය භාවිත කළ නොහැක. ඔබේ බ්‍රව්සරයේ සැකසීම් වලින් මෙම අඩවියට එයට ඉඩ දී, නැවත උත්සාහ කරන්න.",
   "media.micMissing": "මයික්‍රොෆෝනයක් හමු නොවීය. එකක් සම්බන්ධ කර නැවත උත්සාහ කරන්න.",
   "media.micUnsupported": "මෙම බ්‍රව්සරයට මෙහි හඬ පටිගත කළ නොහැක. හඬ පණිවිඩ සඳහා ආරක්ෂිත (HTTPS) සම්බන්ධතාවයක් අවශ්‍යයි.",

@@ -252,26 +252,29 @@ export const ca: Translation<typeof en> = {
   "send.retry": "Torna a provar",
   "send.cancel": "Cancel·la la pujada",
   "send.progress": "Enviant, {percent}",
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
+  "send.pause": "Posa en pausa la pujada",
+  "send.resume": "Reprèn la pujada",
+  "send.paused": "En pausa",
+  "send.waiting": "Esperant la xarxa",
+  "send.cancelSend": "Cancel·la",
+  "send.cancelLabel": "Cancel·la l’enviament de {name}",
+  "transfer.sizes": "{done} de {total}",
+  "transfer.sizesLeft": "{done} de {total} · {left}",
+  "transfer.paused": "En pausa · {done} de {total}",
+  "transfer.waiting": "Esperant la xarxa · {done} de {total}",
+  "transfer.secondsLeft_one": "Queda {count} segon",
+  "transfer.secondsLeft_other": "Queden {count} segons",
+  "transfer.secondsLeft_many": "Queden {count} de segons",
+  "transfer.minutesLeft_one": "Queda {count} min",
+  "transfer.minutesLeft_other": "Queden {count} min",
+  "transfer.minutesLeft_many": "Queden {count} de min",
+  "transfer.hoursLeft_one": "Queda aproximadament {count} hora",
+  "transfer.hoursLeft_other": "Queden aproximadament {count} hores",
+  "transfer.hoursLeft_many": "Queden aproximadament {count} d’hores",
+  "transfer.pauseDownload": "Posa en pausa la descàrrega",
+  "transfer.resumeDownload": "Reprèn la descàrrega",
+  "transfer.cancelDownload": "Cancel·la la descàrrega",
+  "transfer.downloadFailed": "Descàrrega aturada · {done} de {total}",
   "voice.holdHint": "Mantingui premut per gravar, i deixi anar per enviar",
   "voice.slideCancel": "Llisqui per cancel·lar",
   "voice.lockHint": "Llisqui cap amunt per bloquejar",

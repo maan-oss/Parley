@@ -250,26 +250,26 @@ export const ky: Translation<typeof en> = {
   "send.retry": "Кайра аракет кылуу",
   "send.cancel": "Жүктөөнү жокко чыгаруу",
   "send.progress": "Жөнөтүлүүдө, {percent}",
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
+  "send.pause": "Жүктөөнү тындыруу",
+  "send.resume": "Жүктөөнү улантуу",
+  "send.paused": "Тындырылды",
+  "send.waiting": "Тармак күтүлүүдө",
+  "send.cancelSend": "Жокко чыгаруу",
+  "send.cancelLabel": "{name} жөнөтүүнү жокко чыгаруу",
+  "transfer.sizes": "{done} / {total}",
+  "transfer.sizesLeft": "{done} / {total} · {left}",
+  "transfer.paused": "Тындырылды · {done} / {total}",
+  "transfer.waiting": "Тармак күтүлүүдө · {done} / {total}",
+  "transfer.secondsLeft_one": "{count} секунд калды",
+  "transfer.secondsLeft_other": "{count} секунд калды",
+  "transfer.minutesLeft_one": "{count} мүн калды",
+  "transfer.minutesLeft_other": "{count} мүн калды",
+  "transfer.hoursLeft_one": "Болжолдуу {count} саат калды",
+  "transfer.hoursLeft_other": "Болжолдуу {count} саат калды",
+  "transfer.pauseDownload": "Жүктөп алууну тындыруу",
+  "transfer.resumeDownload": "Жүктөп алууну улантуу",
+  "transfer.cancelDownload": "Жүктөп алууну жокко чыгаруу",
+  "transfer.downloadFailed": "Жүктөп алуу токтоду · {done} / {total}",
   "voice.holdHint": "Жаздыруу үчүн басып туруңуз, жөнөтүү үчүн коё бериңиз",
   "voice.slideCancel": "Жокко чыгаруу үчүн жылдырыңыз",
   "voice.lockHint": "Кулпулоо үчүн өйдө жылдырыңыз",

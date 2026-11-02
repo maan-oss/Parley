@@ -250,26 +250,26 @@ export const mr: Translation<typeof en> = {
   "send.retry": "पुन्हा प्रयत्न करा",
   "send.cancel": "अपलोड रद्द करा",
   "send.progress": "पाठवत आहे, {percent}",
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
+  "send.pause": "अपलोड थांबवा",
+  "send.resume": "अपलोड पुन्हा सुरू करा",
+  "send.paused": "थांबवले",
+  "send.waiting": "नेटवर्कची वाट पाहत आहे",
+  "send.cancelSend": "रद्द करा",
+  "send.cancelLabel": "{name} पाठवणे रद्द करा",
+  "transfer.sizes": "{total} पैकी {done}",
+  "transfer.sizesLeft": "{total} पैकी {done} · {left}",
+  "transfer.paused": "थांबवले · {total} पैकी {done}",
+  "transfer.waiting": "नेटवर्कची वाट पाहत आहे · {total} पैकी {done}",
+  "transfer.secondsLeft_one": "{count} सेकंद बाकी",
+  "transfer.secondsLeft_other": "{count} सेकंद बाकी",
+  "transfer.minutesLeft_one": "{count} मि. बाकी",
+  "transfer.minutesLeft_other": "{count} मि. बाकी",
+  "transfer.hoursLeft_one": "सुमारे {count} तास बाकी",
+  "transfer.hoursLeft_other": "सुमारे {count} तास बाकी",
+  "transfer.pauseDownload": "डाउनलोड थांबवा",
+  "transfer.resumeDownload": "डाउनलोड पुन्हा सुरू करा",
+  "transfer.cancelDownload": "डाउनलोड रद्द करा",
+  "transfer.downloadFailed": "डाउनलोड थांबले · {total} पैकी {done}",
   "voice.holdHint": "रेकॉर्ड करण्यासाठी दाबून ठेवा, पाठवण्यासाठी सोडा",
   "voice.slideCancel": "रद्द करण्यासाठी सरकवा",
   "voice.lockHint": "लॉक करण्यासाठी वर सरकवा",

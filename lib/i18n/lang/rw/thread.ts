@@ -250,26 +250,26 @@ export const rw: Translation<typeof en> = {
   "send.retry": "Ongera ugerageze",
   "send.cancel": "Hagarika gushyira hejuru",
   "send.progress": "Birimo koherezwa, {percent}",
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
+  "send.pause": "Hagarika gushyira hejuru by’agateganyo",
+  "send.resume": "Komeza gushyira hejuru",
+  "send.paused": "Byahagaritswe",
+  "send.waiting": "Turindiye interineti",
+  "send.cancelSend": "Hagarika",
+  "send.cancelLabel": "Hagarika kohereza {name}",
+  "transfer.sizes": "{done} muri {total}",
+  "transfer.sizesLeft": "{done} muri {total} · {left}",
+  "transfer.paused": "Byahagaritswe · {done} muri {total}",
+  "transfer.waiting": "Turindiye interineti · {done} muri {total}",
+  "transfer.secondsLeft_one": "Hasigaye isegonda {count}",
+  "transfer.secondsLeft_other": "Hasigaye amasegonda {count}",
+  "transfer.minutesLeft_one": "Hasigaye umunota {count}",
+  "transfer.minutesLeft_other": "Hasigaye iminota {count}",
+  "transfer.hoursLeft_one": "Hasigaye nk’isaha {count}",
+  "transfer.hoursLeft_other": "Hasigaye nk’amasaha {count}",
+  "transfer.pauseDownload": "Hagarika kumanura by’agateganyo",
+  "transfer.resumeDownload": "Komeza kumanura",
+  "transfer.cancelDownload": "Hagarika kumanura",
+  "transfer.downloadFailed": "Kumanura byahagaze · {done} muri {total}",
   "voice.holdHint": "Komeza ukande kugira ngo ufate, ureke kugira ngo wohereze",
   "voice.slideCancel": "Nyerera kugira ngo uhagarike",
   "voice.lockHint": "Nyerera hejuru kugira ngo ufunge",

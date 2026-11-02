@@ -255,26 +255,29 @@ export const fr: Translation<typeof en> = {
   "send.retry": "Réessayer",
   "send.cancel": "Annuler l’envoi",
   "send.progress": "Envoi, {percent}",
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
+  "send.pause": "Mettre l’envoi en pause",
+  "send.resume": "Reprendre l’envoi",
+  "send.paused": "En pause",
+  "send.waiting": "En attente du réseau",
+  "send.cancelSend": "Annuler",
+  "send.cancelLabel": "Annuler l’envoi de {name}",
+  "transfer.sizes": "{done} sur {total}",
+  "transfer.sizesLeft": "{done} sur {total} · {left}",
+  "transfer.paused": "En pause · {done} sur {total}",
+  "transfer.waiting": "En attente du réseau · {done} sur {total}",
+  "transfer.secondsLeft_one": "Il reste {count} seconde",
+  "transfer.secondsLeft_other": "Il reste {count} secondes",
+  "transfer.secondsLeft_many": "Il reste {count} de secondes",
+  "transfer.minutesLeft_one": "Il reste {count} min",
+  "transfer.minutesLeft_other": "Il reste {count} min",
+  "transfer.minutesLeft_many": "Il reste {count} de min",
+  "transfer.hoursLeft_one": "Il reste environ {count} heure",
+  "transfer.hoursLeft_other": "Il reste environ {count} heures",
+  "transfer.hoursLeft_many": "Il reste environ {count} d’heures",
+  "transfer.pauseDownload": "Mettre le téléchargement en pause",
+  "transfer.resumeDownload": "Reprendre le téléchargement",
+  "transfer.cancelDownload": "Annuler le téléchargement",
+  "transfer.downloadFailed": "Téléchargement interrompu · {done} sur {total}",
   "voice.holdHint": "Maintenez pour enregistrer, relâchez pour envoyer",
   "voice.slideCancel": "Glissez pour annuler",
   "voice.lockHint": "Glissez vers le haut pour verrouiller",

@@ -250,26 +250,26 @@ export const ms: Translation<typeof en> = {
   "send.retry": "Cuba lagi",
   "send.cancel": "Batalkan muat naik",
   "send.progress": "Menghantar, {percent}",
-  "send.pause": "Pause upload", // en
-  "send.resume": "Resume upload", // en
-  "send.paused": "Paused", // en
-  "send.waiting": "Waiting for network", // en
-  "send.cancelSend": "Cancel", // en
-  "send.cancelLabel": "Cancel sending {name}", // en
-  "transfer.sizes": "{done} of {total}", // en
-  "transfer.sizesLeft": "{done} of {total} · {left}", // en
-  "transfer.paused": "Paused · {done} of {total}", // en
-  "transfer.waiting": "Waiting for network · {done} of {total}", // en
-  "transfer.secondsLeft_one": "{count} second left", // en
-  "transfer.secondsLeft_other": "{count} seconds left", // en
-  "transfer.minutesLeft_one": "{count} min left", // en
-  "transfer.minutesLeft_other": "{count} min left", // en
-  "transfer.hoursLeft_one": "About {count} hour left", // en
-  "transfer.hoursLeft_other": "About {count} hours left", // en
-  "transfer.pauseDownload": "Pause download", // en
-  "transfer.resumeDownload": "Resume download", // en
-  "transfer.cancelDownload": "Cancel download", // en
-  "transfer.downloadFailed": "Download stopped · {done} of {total}", // en
+  "send.pause": "Jeda muat naik",
+  "send.resume": "Sambung muat naik",
+  "send.paused": "Dijeda",
+  "send.waiting": "Menunggu rangkaian",
+  "send.cancelSend": "Batal",
+  "send.cancelLabel": "Batalkan penghantaran {name}",
+  "transfer.sizes": "{done} daripada {total}",
+  "transfer.sizesLeft": "{done} daripada {total} · {left}",
+  "transfer.paused": "Dijeda · {done} daripada {total}",
+  "transfer.waiting": "Menunggu rangkaian · {done} daripada {total}",
+  "transfer.secondsLeft_one": "{count} saat lagi",
+  "transfer.secondsLeft_other": "{count} saat lagi",
+  "transfer.minutesLeft_one": "{count} min lagi",
+  "transfer.minutesLeft_other": "{count} min lagi",
+  "transfer.hoursLeft_one": "Kira-kira {count} jam lagi",
+  "transfer.hoursLeft_other": "Kira-kira {count} jam lagi",
+  "transfer.pauseDownload": "Jeda muat turun",
+  "transfer.resumeDownload": "Sambung muat turun",
+  "transfer.cancelDownload": "Batalkan muat turun",
+  "transfer.downloadFailed": "Muat turun berhenti · {done} daripada {total}",
   "voice.holdHint": "Tekan dan tahan untuk merakam, lepaskan untuk menghantar",
   "voice.slideCancel": "Leret untuk membatalkan",
   "voice.lockHint": "Leret ke atas untuk mengunci",

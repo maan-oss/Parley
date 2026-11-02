@@ -261,12 +261,12 @@ export const hu: Translation<typeof en> = {
   "media.uploadFailed": "A feltöltés nem fejeződött be. Ellenőrizze a kapcsolatot, és próbálja újra.",
   "media.uploadCancelled": "A feltöltés megszakítva.",
   "media.keptGone": "Ez a fájl már nincs ezen az eszközön, ezért nem küldhető el. Törölje, és küldje el újra.",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "Legfeljebb {gb} GB méretű fájlok küldhetők.",
+  "media.uploadsPending": "{gb} GB fájl küldése még folyamatban van. Várja meg, amíg az egyik befejeződik, vagy szakítson meg egyet, majd próbálja újra.",
+  "media.uploadDailyLimit": "Ma már {gb} GB fájlt küldött el, ez az egynapi maximum. Próbálja újra holnap.",
+  "media.fileChanged": "Ez a fájl megváltozott az eszközén, miután kiválasztotta, ezért nem folytatható. Törölje, és küldje el újra.",
+  "media.fileGone": "Ez a fájl már nincs ezen az eszközön. Törölje, és küldje el újra.",
+  "media.fileNeedsAccess": "A Parleynek engedélyre van szüksége, hogy újra elolvashassa ezt a fájlt, és folytathassa. Koppintson az Újra gombra.",
   "media.micDenied": "A Parley nem használhatja a mikrofont. A böngésző beállításaiban engedélyezze ehhez a webhelyhez, majd próbálja újra.",
   "media.micMissing": "Nem található mikrofon. Csatlakoztasson egyet, és próbálja újra.",
   "media.micUnsupported": "Ez a böngésző itt nem tud hangot rögzíteni. A hangüzenetekhez biztonságos (HTTPS) kapcsolat szükséges.",

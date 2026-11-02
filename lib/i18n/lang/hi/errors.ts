@@ -261,12 +261,12 @@ export const hi: Translation<typeof en> = {
   "media.uploadFailed": "अपलोड पूरा नहीं हुआ। अपना कनेक्शन देखें और फिर से कोशिश करें।",
   "media.uploadCancelled": "अपलोड रद्द किया गया।",
   "media.keptGone": "यह फ़ाइल अब इस डिवाइस पर नहीं है, इसलिए भेजी नहीं जा सकती। इसे डिलीट करके दोबारा भेजें।",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "{gb} GB तक की फ़ाइलें।",
+  "media.uploadsPending": "आपकी {gb} GB फ़ाइलें अभी भेजी जा रही हैं। एक को पूरा होने दें या एक को रद्द करें, फिर फिर से कोशिश करें।",
+  "media.uploadDailyLimit": "आपने आज {gb} GB फ़ाइलें भेज दी हैं, जो एक दिन की सबसे ज़्यादा सीमा है। कल फिर से कोशिश करें।",
+  "media.fileChanged": "आपके चुनने के बाद यह फ़ाइल आपके डिवाइस पर बदल गई है, इसलिए यह आगे नहीं बढ़ सकती। इसे डिलीट करके दोबारा भेजें।",
+  "media.fileGone": "यह फ़ाइल अब इस डिवाइस पर नहीं है। इसे डिलीट करके दोबारा भेजें।",
+  "media.fileNeedsAccess": "आगे बढ़ने के लिए Parley को यह फ़ाइल दोबारा पढ़ने की आपकी अनुमति चाहिए। फिर से भेजें पर टैप करें।",
   "media.micDenied": "Parley आपका माइक्रोफ़ोन इस्तेमाल नहीं कर पा रहा। ब्राउज़र की सेटिंग में इस साइट के लिए इसकी अनुमति दें, फिर से कोशिश करें।",
   "media.micMissing": "कोई माइक्रोफ़ोन नहीं मिला। एक जोड़ें और फिर से कोशिश करें।",
   "media.micUnsupported": "यह ब्राउज़र यहाँ ऑडियो रिकॉर्ड नहीं कर सकता। वॉइस मैसेज के लिए सुरक्षित (HTTPS) कनेक्शन चाहिए।",

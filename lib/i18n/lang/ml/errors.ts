@@ -261,12 +261,12 @@ export const ml: Translation<typeof en> = {
   "media.uploadFailed": "അപ്‌ലോഡ് പൂർത്തിയായില്ല. നിങ്ങളുടെ കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.",
   "media.uploadCancelled": "അപ്‌ലോഡ് റദ്ദാക്കി.",
   "media.keptGone": "ഈ ഫയൽ ഇനി ഈ ഉപകരണത്തിൽ ഇല്ല, അതിനാൽ അയയ്ക്കാനാകില്ല. ഇത് ഡിലീറ്റ് ചെയ്ത് വീണ്ടും അയയ്ക്കുക.",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "{gb} GB വരെയുള്ള ഫയലുകൾ.",
+  "media.uploadsPending": "{gb} GB ഫയലുകൾ ഇപ്പോഴും അയച്ചുകൊണ്ടിരിക്കുന്നു. ഒന്ന് പൂർത്തിയാകുന്നതുവരെ കാത്തിരിക്കുക, അല്ലെങ്കിൽ ഒന്ന് റദ്ദാക്കുക, എന്നിട്ട് വീണ്ടും ശ്രമിക്കുക.",
+  "media.uploadDailyLimit": "നിങ്ങൾ ഇന്ന് {gb} GB ഫയലുകൾ അയച്ചു, ഒരു ദിവസത്തെ പരമാവധി ഇതാണ്. നാളെ വീണ്ടും ശ്രമിക്കുക.",
+  "media.fileChanged": "നിങ്ങൾ തിരഞ്ഞെടുത്തതിന് ശേഷം ഈ ഫയൽ നിങ്ങളുടെ ഉപകരണത്തിൽ മാറി, അതിനാൽ തുടരാനാകില്ല. ഇത് ഡിലീറ്റ് ചെയ്ത് വീണ്ടും അയയ്ക്കുക.",
+  "media.fileGone": "ഈ ഫയൽ ഇനി ഈ ഉപകരണത്തിൽ ഇല്ല. ഇത് ഡിലീറ്റ് ചെയ്ത് വീണ്ടും അയയ്ക്കുക.",
+  "media.fileNeedsAccess": "തുടരാൻ ഈ ഫയൽ വീണ്ടും വായിക്കാൻ Parley-ക്ക് നിങ്ങളുടെ അനുമതി ആവശ്യമാണ്. വീണ്ടും ശ്രമിക്കുക ടാപ്പ് ചെയ്യുക.",
   "media.micDenied": "Parley-ക്ക് നിങ്ങളുടെ മൈക്രോഫോൺ ഉപയോഗിക്കാനാകില്ല. ബ്രൗസറിന്റെ സെറ്റിംഗ്സിൽ ഈ സൈറ്റിന് ഇത് അനുവദിച്ച് വീണ്ടും ശ്രമിക്കുക.",
   "media.micMissing": "മൈക്രോഫോൺ കണ്ടെത്തിയില്ല. ഒന്ന് കണക്ട് ചെയ്ത് വീണ്ടും ശ്രമിക്കുക.",
   "media.micUnsupported": "ഈ ബ്രൗസറിന് ഇവിടെ ഓഡിയോ റെക്കോർഡ് ചെയ്യാനാകില്ല. വോയ്സ് സന്ദേശങ്ങൾക്ക് സുരക്ഷിത (HTTPS) കണക്ഷൻ വേണം.",

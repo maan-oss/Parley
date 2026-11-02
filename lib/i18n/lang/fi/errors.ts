@@ -261,12 +261,12 @@ export const fi: Translation<typeof en> = {
   "media.uploadFailed": "Lataus ei valmistunut. Tarkista yhteytenne ja yritä uudelleen.",
   "media.uploadCancelled": "Lataus peruttu.",
   "media.keptGone": "Tätä tiedostoa ei enää ole tällä laitteella, joten sitä ei voi lähettää. Poista se ja lähetä se uudelleen.",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "Tiedostot enintään {gb} Gt.",
+  "media.uploadsPending": "Sinulla on {gb} Gt tiedostoja yhä lähetettävänä. Anna yhden valmistua tai peru yksi, ja yritä sitten uudelleen.",
+  "media.uploadDailyLimit": "Olet lähettänyt tänään {gb} Gt tiedostoja, mikä on päivän enimmäismäärä. Yritä huomenna uudelleen.",
+  "media.fileChanged": "Tämä tiedosto muuttui laitteellasi sen valitsemisen jälkeen, joten sitä ei voi jatkaa. Poista se ja lähetä se uudelleen.",
+  "media.fileGone": "Tätä tiedostoa ei enää ole tällä laitteella. Poista se ja lähetä se uudelleen.",
+  "media.fileNeedsAccess": "Jatkaminen vaatii, että Parley saa luvan lukea tämän tiedoston uudelleen. Napauta Yritä uudelleen.",
   "media.micDenied": "Parley ei voi käyttää mikrofonianne. Salli se tälle sivustolle selaimen asetuksista ja yritä uudelleen.",
   "media.micMissing": "Mikrofonia ei löytynyt. Liitä mikrofoni ja yritä uudelleen.",
   "media.micUnsupported": "Tämä selain ei voi tallentaa ääntä täällä. Ääniviestit vaativat suojatun (HTTPS) yhteyden.",

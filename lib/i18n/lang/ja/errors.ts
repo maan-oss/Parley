@@ -261,12 +261,12 @@ export const ja: Translation<typeof en> = {
   "media.uploadFailed": "アップロードが完了しませんでした。接続を確認して、もう一度お試しください。",
   "media.uploadCancelled": "アップロードをキャンセルしました。",
   "media.keptGone": "このファイルはもうこの端末にないため、送信できません。削除してから、もう一度送ってください。",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "ファイルは {gb} GB までです。",
+  "media.uploadsPending": "{gb} GB 分のファイルがまだ送信中です。どれかが終わるのを待つか、どれかをキャンセルしてから、もう一度お試しください。",
+  "media.uploadDailyLimit": "今日はすでに {gb} GB 分のファイルを送信しました。これが 1 日の上限です。明日もう一度お試しください。",
+  "media.fileChanged": "このファイルは、選択した後に端末上で変更されたため、続行できません。削除してから、もう一度送ってください。",
+  "media.fileGone": "このファイルはもうこの端末にありません。削除してから、もう一度送ってください。",
+  "media.fileNeedsAccess": "続行するには、このファイルをもう一度読み取る許可が Parley に必要です。「再試行」をタップしてください。",
   "media.micDenied": "Parley はマイクを使えません。ブラウザーの設定でこのサイトに許可してから、もう一度お試しください。",
   "media.micMissing": "マイクが見つかりませんでした。接続してから、もう一度お試しください。",
   "media.micUnsupported": "このブラウザーではここで録音できません。ボイスメッセージには、安全な（HTTPS）接続が必要です。",

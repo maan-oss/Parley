@@ -261,12 +261,12 @@ export const zhTW: Translation<typeof en> = {
   "media.uploadFailed": "上傳未完成。請檢查網路連線後再試一次。",
   "media.uploadCancelled": "已取消上傳。",
   "media.keptGone": "此檔案已不在這台裝置上，無法傳送。請刪除後重新傳送。",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "檔案上限為 {gb} GB。",
+  "media.uploadsPending": "你還有 {gb} GB 的檔案正在傳送。請等其中一個傳完，或取消其中一個，然後再試一次。",
+  "media.uploadDailyLimit": "你今天已傳送 {gb} GB 的檔案，已達單日上限。請明天再試。",
+  "media.fileChanged": "你選擇這個檔案之後，它在你的裝置上被更動了，因此無法繼續。請刪除後重新傳送。",
+  "media.fileGone": "這個檔案已不在這台裝置上。請刪除後重新傳送。",
+  "media.fileNeedsAccess": "Parley 需要你的許可，才能再次讀取這個檔案並繼續。請點選「重試」。",
   "media.micDenied": "Parley 無法使用你的麥克風。請在瀏覽器設定中允許此網站使用麥克風，然後再試一次。",
   "media.micMissing": "找不到麥克風。請連接麥克風後再試一次。",
   "media.micUnsupported": "此瀏覽器無法在此錄製音訊。語音訊息需要安全（HTTPS）連線。",

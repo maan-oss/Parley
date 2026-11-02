@@ -261,12 +261,12 @@ export const zhCN: Translation<typeof en> = {
   "media.uploadFailed": "上传未完成。请检查网络连接后重试。",
   "media.uploadCancelled": "已取消上传。",
   "media.keptGone": "此文件已不在这台设备上，无法发送。请删除后重新发送。",
-  "media.fileOverLimit": "Files up to {gb} GB.", // en
-  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
-  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
-  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
-  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
-  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
+  "media.fileOverLimit": "最大支持 {gb} GB 的文件。",
+  "media.uploadsPending": "你还有 {gb} GB 的文件正在发送。请等其中一个发送完成，或取消其中一个，然后重试。",
+  "media.uploadDailyLimit": "你今天已发送 {gb} GB 的文件，已达单日上限。请明天再试。",
+  "media.fileChanged": "你选择这个文件之后，它在你的设备上发生了变化，因此无法继续。请删除后重新发送。",
+  "media.fileGone": "这个文件已不在此设备上。请删除后重新发送。",
+  "media.fileNeedsAccess": "Parley 需要你的许可，才能再次读取此文件并继续。请点按“重试”。",
   "media.micDenied": "Parley 无法使用你的麦克风。请在浏览器设置中允许此网站使用，然后重试。",
   "media.micMissing": "未找到麦克风。请连接麦克风后重试。",
   "media.micUnsupported": "此浏览器无法在此处录制音频。语音消息需要安全（HTTPS）连接。",
