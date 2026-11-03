@@ -104,6 +104,7 @@ try {
   await A.getByLabel("यूज़रनेम", { exact: true }).fill(ASHA.handle);
   log((await A.getByLabel("पासवर्ड", { exact: true }).getAttribute("placeholder")) === "पासवर्ड (कम से कम 8 अक्षर)", "the password hint is Hindi, with its number filled in");
   await A.getByLabel("पासवर्ड", { exact: true }).fill(ASHA.pw);
+  await A.locator("#auth-birthDate").fill("2000-01-01");
   await A.locator("form button[type=submit]").click();
   await check("the recovery code screen is in Hindi", A.getByRole("heading", { name: "अपना रिकवरी कोड सेव करें" }).waitFor({ timeout: T }));
   await shot(A, "02-hindi-recovery.png");
@@ -162,6 +163,7 @@ try {
   await B.waitForTimeout(200);
   await shot(B, "06-arabic-sign-up.png");
   await B.getByLabel("كلمة المرور", { exact: true }).fill(OMAR.pw);
+  await B.locator("#auth-birthDate").fill("2000-01-01");
   await B.locator("form button[type=submit]").click();
   await check("the recovery code screen is in Arabic", B.getByRole("heading", { name: "احفظ رمز الاسترداد" }).waitFor({ timeout: T }));
   await shot(B, "07-arabic-recovery.png");

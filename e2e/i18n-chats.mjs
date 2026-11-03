@@ -152,7 +152,8 @@ try {
   await check("Omar's chat list is in Arabic", B.getByRole("heading", { name: "الدردشات", exact: true }).waitFor({ timeout: T }));
   await check("with Asha's message in it", B.getByText("नमस्ते ओमर").first().waitFor({ timeout: T }));
   for (const name of ["الكل", "غير المقروءة", "المجموعات", "الشخصية"]) {
-    await check(`filter “${name}”`, B.getByRole("tab", { name, exact: true }).waitFor({ timeout: T }));
+    // A tab with a count (Unread, Personal) reads “name N”, so the name is matched from its start.
+    await check(`filter “${name}”`, B.getByRole("tab", { name: new RegExp(`^${name}`) }).waitFor({ timeout: T }));
   }
   await check("the search field is labelled in Arabic", B.getByRole("textbox", { name: "البحث في الدردشات" }).waitFor({ timeout: T }));
   const unread = await B.locator("[data-unread]").first().getAttribute("aria-label");

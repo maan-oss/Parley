@@ -111,21 +111,22 @@ try {
   await recordNote(A);
   await B.getByRole("button", { name: "Play voice message", exact: true }).first().waitFor({ timeout: T });
 
-  // Ann's info page: the chip counts the note, and the Audio tab lists it with her name.
+  // Ann's info page: the Media row counts the note, and the sheet it opens has an Audio tab that lists it with her name.
   await A.goto(`${BASE}/chats/${chatId}/info`);
-  const chip = mediaGroup(A).getByRole("button", { name: /Audio$/ }).first();
-  // The count waits for the note's file to be stored on the device (its src), so read it once it shows the note.
-  await chip.filter({ hasText: /1\s*Audio/ }).waitFor({ timeout: T }).catch(() => {});
-  await chip.waitFor({ timeout: T });
-  const chipText = (await chip.textContent()) ?? "";
-  // The count sits above the label, so the chip reads "1 Audio".
-  log(/1\s*Audio/.test(chipText.replace(/\s+/g, " ")), "the Audio chip counts the voice note", chipText.replace(/\s+/g, " ").trim());
-  await settled(chip);
-  await chip.click();
+  const mediaRow = A.getByRole("button", { name: /^Media, links and docs/ }).first();
+  await mediaRow.waitFor({ timeout: T });
+  // The count waits for the note to be stored on the device, so read the row once it shows the note.
+  // The row's label is followed by the count, so the count is the row's last character ("Media, links and docs1").
+  await mediaRow.filter({ hasText: /1\s*$/ }).waitFor({ timeout: T }).catch(() => {});
+  const countText = ((await mediaRow.textContent()) ?? "").replace(/\s+/g, " ").trim();
+  log(/1$/.test(countText), "the Media row counts the voice note", countText);
+  await settled(mediaRow);
+  await mediaRow.click();
   const sheet = mediaSheet(A);
   await sheet.waitFor({ timeout: T });
   const audioTab = sheet.getByRole("tab", { name: "Audio", exact: true });
-  log((await audioTab.getAttribute("aria-selected")) === "true", "the Audio tab opens selected from its chip");
+  await audioTab.click({ timeout: T });
+  log((await audioTab.getAttribute("aria-selected")) === "true", "the Audio tab opens from the Media sheet");
   const rows = sheet.locator("ul[role=list] > li");
   await rows.first().waitFor({ timeout: T });
   log((await rows.count()) === 1, "the Audio tab lists one voice note");
@@ -142,13 +143,15 @@ try {
   );
   await rows.first().getByRole("button", { name: "Pause voice message", exact: true }).click();
 
-  // Ben's info page shows the same note.
+  // Ben's info page shows the same note: his Media sheet's Audio tab lists it.
   await B.goto(`${BASE}/chats/${chatId}/info`);
-  const benChip = mediaGroup(B).getByRole("button", { name: /Audio$/ }).first();
-  await benChip.waitFor({ timeout: T });
-  await settled(benChip);
-  await benChip.click();
+  const benRow = B.getByRole("button", { name: /^Media, links and docs/ }).first();
+  await benRow.waitFor({ timeout: T });
+  await settled(benRow);
+  await benRow.click();
   const benSheet = mediaSheet(B);
+  await benSheet.waitFor({ timeout: T });
+  await benSheet.getByRole("tab", { name: "Audio", exact: true }).click({ timeout: T });
   await benSheet.locator("ul[role=list] > li").first().waitFor({ timeout: T });
   log((await benSheet.locator("ul[role=list] > li").count()) === 1, "Ben's Audio tab lists the same voice note");
 

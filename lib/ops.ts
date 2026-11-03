@@ -406,7 +406,13 @@ export function reduce(state: State, op: Op): State {
       const partner = op.chat.kind === "direct" ? state.users[op.chat.memberIds.find((id) => id !== state.me.id) ?? ""] : undefined;
       const fresh = partner?.sealed && !op.chat.photo ? { ...op.chat, photo: partner.photo } : op.chat;
       if (!existing) {
-        return { ...state, chats: [fresh, ...state.chats], messages: { ...state.messages, [op.chat.id]: op.messages } };
+        // A message of this chat can come before the chat does (a live insert for a chat this browser hasn't seen yet, as
+        // a broadcast's copy does): what is already held stays, and only the messages not here yet are added.
+        const held = state.messages[op.chat.id] ?? [];
+        const seen = new Set(held.map((m) => m.id));
+        const more = op.messages.filter((m) => !seen.has(m.id));
+        const list = held.length === 0 ? op.messages : [...held, ...more].sort((a, b) => a.createdAt - b.createdAt);
+        return { ...state, chats: [fresh, ...state.chats], messages: { ...state.messages, [op.chat.id]: list } };
       }
       // Already known: refresh the shared details and keep this person's own settings and history.
       const known = new Set((state.messages[op.chat.id] ?? []).map((m) => m.id));

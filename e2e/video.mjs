@@ -1,6 +1,6 @@
 // A video message end to end: Ada sends a clip, Ben sees it arrive with a still frame, presses play,
 // and the picture moves on. Then a clip of about 5 MB, which is made smaller in the browser before it goes (standard
-// quality), goes up as binary with its progress on the bubble, plays on Ben's side too, and a clip over 2 GB is refused
+// quality), goes up as binary with its progress on the bubble, plays on Ben's side too, and a clip over 4 GB is refused
 // before anything is sent. Screenshots go to OUT.
 import { chromium } from "playwright-core";
 import { execFileSync } from "node:child_process";
@@ -21,9 +21,9 @@ if (!fs.existsSync(CLIP)) {
     process.exit(0);
   }
 }
-// About 5 MB: noise keeps the encoder from squeezing it small. And one over the 2 GB limit.
+// About 5 MB: noise keeps the encoder from squeezing it small. And one over the 4 GB limit (MAX_FILE_GB in lib/e2e/chunks.ts).
 const MB = 1024 * 1024;
-const LIMIT = 2048 * MB;
+const LIMIT = 4 * 1024 * MB;
 const BIG = process.env.BIG_CLIP ?? path.join(OUT, "clip-5mb.webm");
 const HUGE = path.join(OUT, "clip-over-2gb.webm");
 const makeNoisy = (file, size, seconds, rate) =>
@@ -172,9 +172,9 @@ try {
   };
   A.on("request", countMedia);
   await A.locator('input[type=file][accept="image/*,video/*"]').first().setInputFiles(HUGE);
-  const tooBig = await A.getByText(/Videos up to 2 GB/).first().waitFor({ timeout: 5000 }).then(() => true, () => false);
+  const tooBig = await A.getByText(/Videos up to 4 GB/).first().waitFor({ timeout: 5000 }).then(() => true, () => false);
   A.off("request", countMedia);
-  log(tooBig, "a clip over 2 GB is refused with a clear message", `${(fs.statSync(HUGE).size / MB).toFixed(1)} MB`);
+  log(tooBig, "a clip over 4 GB is refused with a clear message",`${(fs.statSync(HUGE).size / MB).toFixed(1)} MB`);
   log(mediaRequests === 0, "nothing is uploaded for that clip", `${mediaRequests} requests`);
   log((await A.locator("[data-video-send]").count()) === 0, "no send screen opens for it");
   // The server refuses a single request over 12 MB as well, even if a page sends one anyway (files over 12 MB go in parts).

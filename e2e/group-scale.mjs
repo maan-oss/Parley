@@ -28,6 +28,7 @@ const TAG = [...R]
 const ADA = { name: "Ada Large", handle: `adalg${R}`, pw: "scale-pass-1" };
 const BEN = { name: "Ben Large", handle: `benlg${R}`, pw: "scale-pass-2" };
 const T = 30_000;
+const LEAVE_T = 120_000;
 
 const browser = await chromium.launch({
   executablePath: "/opt/pw-browsers/chromium",
@@ -386,11 +387,13 @@ try {
       await sleep(1000);
     }
   }
+  // A leave is a fan-out to every member and runs in one transaction, so the other copies change only when it commits. On
+  // 2,000 members that took about 70 s on the test server (an add takes about 12 s), so this step waits longer than T.
   await check(
     `Ada's count goes to ${(total - 1).toLocaleString("en")}`,
     A.getByText(new RegExp(`^${many(total - 1)} members$`))
       .first()
-      .waitFor({ timeout: T }),
+      .waitFor({ timeout: LEAVE_T }),
   );
   console.log(`  leave reached Ada in ${Date.now() - left} ms`);
   const lastCopy = await withDb((db) =>

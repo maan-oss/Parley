@@ -30,7 +30,15 @@ const clocks = () =>
     const now = Date.now();
     return [f.format(now - 60_000), f.format(now), f.format(now + 60_000)];
   });
-const bubbleTime = () => page.locator("[data-message]").last().innerText();
+// The newest bubble's text, once it holds the note: the bubble draws a moment after the words appear elsewhere on the page.
+const bubbleTime = async () => {
+  for (let i = 0; i < 100; i++) {
+    const text = await page.locator("[data-message]").last().innerText();
+    if (text.includes("What time is it here?")) return text;
+    await page.waitForTimeout(200);
+  }
+  return page.locator("[data-message]").last().innerText();
+};
 
 try {
   await page.goto(`${BASE}/welcome`);

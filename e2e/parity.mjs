@@ -91,20 +91,34 @@ async function storedMessage(messageId, change) {
     }
   });
 }
-// Ada's messages in this chat, oldest first, once the server holds at least `count` of them. A bubble can carry a
-// temporary id until the server answers, so the ids come from the server's copy.
-async function ownIds(userId, count) {
+// The id of the newest pin message this person made in a chat, once it is stored.
+async function newestPinIn(userId, chatId) {
   for (let i = 0; i < 60; i++) {
-    const list = await withDb(async (db) => {
-      // Ties on created_at were ordered by rowid (insertion order) on SQLite. Postgres has no rowid, so they fall back to id.
-      const rows = await db.all("SELECT json FROM messages WHERE user_id = ? ORDER BY created_at, seq", userId);
-      return rows.map((r) => JSON.parse(r.json)).filter((m) => m.senderId === userId).sort((a, b) => a.createdAt - b.createdAt);
+    const id = await withDb(async (db) => {
+      const rows = await db.all("SELECT json FROM messages WHERE user_id = ? AND chat_id = ? ORDER BY created_at, seq", userId, chatId);
+      const mine = rows.map((r) => JSON.parse(r.json)).filter((m) => m.senderId === userId && m.kind === "pin");
+      return mine.length ? mine[mine.length - 1].id : null;
     });
-    if (list.length >= count) return list.map((m) => m.id);
+    if (id) return id;
     await new Promise((r) => setTimeout(r, 200));
   }
-  throw new Error(`the server never got ${count} messages from ${userId}`);
+  throw new Error("no pin message of this person's in the chat");
 }
+
+// The id of the newest message this person sent in a chat, once it is stored.
+async function newestOwnIn(userId, chatId) {
+  for (let i = 0; i < 60; i++) {
+    const id = await withDb(async (db) => {
+      const rows = await db.all("SELECT json FROM messages WHERE user_id = ? AND chat_id = ? ORDER BY created_at, seq", userId, chatId);
+      const mine = rows.map((r) => JSON.parse(r.json)).filter((m) => m.senderId === userId && m.kind === "text");
+      return mine.length ? mine[mine.length - 1].id : null;
+    });
+    if (id) return id;
+    await new Promise((r) => setTimeout(r, 200));
+  }
+  throw new Error("no text message of this person's in the chat");
+}
+
 // The browser shows a switch at once and sends the change after it, so wait until the server holds the value.
 async function storedSetting(userId, key, value) {
   for (let i = 0; i < 60; i++) {
@@ -175,40 +189,46 @@ try {
   log((await box.inputValue()) === "make *this* bold", "Ctrl+B wraps the selected word in asterisks", await box.inputValue());
   await box.fill("");
 
-  // ----- 2. Timed pins: three at most; an expired pin stops counting -----
-  for (const t of ["Pin one", "Pin two", "Pin three", "Pin four"]) await sendText(A, t);
-  await bubble(A, "Pin four").waitFor({ timeout: T });
+  // ----- 2. Timed pins: ten at most; an expired pin stops counting -----
+  const pins = ["Pin one", "Pin two", "Pin three", "Pin four", "Pin five", "Pin six", "Pin seven", "Pin eight", "Pin nine", "Pin ten", "Pin eleven"];
+  const chatId = chatA.split("/").pop();
+  await sendText(A, pins[0]);
+  for (const t of pins.slice(1)) await sendText(A, t);
+  await bubble(A, "Pin eleven").waitFor({ timeout: T });
   await pinFor(A, "Pin one", "For 24 hours");
+  // A pin is a message of its own (lib/pins.ts), sealed, so the test finds the one it just made by its kind.
+  const pinOnePin = await newestPinIn(adaId, chatId);
   await pinFor(A, "Pin two", "For 7 days");
   await pinFor(A, "Pin three", "For 30 days");
   await banner(A).getByText(/^Pinned message \d+ of 3\b/).waitFor({ timeout: T });
   log(true, "three pins, each for a day, a week or a month, show as a count");
-  await menuPick(A, "Pin four", "Pin");
-  await A.getByText(/already has 3 pinned messages/).waitFor({ timeout: T });
+  for (const t of pins.slice(3, 10)) await pinFor(A, t, "For 30 days");
+  await banner(A).getByText(/^Pinned message \d+ of 10\b/).waitFor({ timeout: T });
+  log(true, "ten pins show as a count");
+  await menuPick(A, "Pin eleven", "Pin");
+  await A.getByText(/already has 10 pinned messages/).waitFor({ timeout: T });
   const full = await A.getByRole("dialog", { name: "Pin message", exact: true }).getByRole("radio", { name: "For 24 hours", exact: true }).isDisabled();
-  log(full, "a fourth pin is refused on the sheet, which says to unpin one first");
+  log(full, "an eleventh pin is refused on the sheet, which says to unpin one first");
   await A.getByRole("button", { name: "Cancel", exact: true }).click();
   await shot(A, "2-a-pin-limit.png");
 
-  // Age "Pin one" past its day in both copies: it stops counting, so a fourth pin fits.
-  // Ada's sends in this chat, oldest first: the marks, then the four pins.
-  const sent = await ownIds(adaId, 5);
-  const pinOneId = sent[1];
-  const past = Date.now() - 60 * MIN;
-  await storedMessage(pinOneId, (m) => {
-    m.pinnedUntil = past;
+  // Age "Pin one" past its day in both copies: it stops counting, so an eleventh pin fits.
+  // "For 24 hours" runs from when the pin was made: moved back past a day, the pin has ended.
+  const past = Date.now() - 25 * 60 * MIN;
+  await storedMessage(pinOnePin, (m) => {
+    m.createdAt = past;
   });
   await A.goto(chatA);
-  await banner(A).getByText(/^Pinned message \d+ of 2\b/).waitFor({ timeout: T });
+  await banner(A).getByText(/^Pinned message \d+ of 9\b/).waitFor({ timeout: T });
   log(true, "an expired pin stops being pinned");
-  await pinFor(A, "Pin four", "For 24 hours");
-  await banner(A).getByText(/^Pinned message \d+ of 3\b/).waitFor({ timeout: T });
-  log(true, "with one expired, a fourth pin is accepted (the server counts only live pins)");
+  await pinFor(A, "Pin eleven", "For 24 hours");
+  await banner(A).getByText(/^Pinned message \d+ of 10\b/).waitFor({ timeout: T });
+  log(true, "with one expired, an eleventh pin is accepted (the server counts only live pins)");
 
   // ----- 3. The edit window: the server refuses an edit after 15 minutes, even when the browser's clock says it's in time -----
   await sendText(A, "Too late to edit");
   await bubble(A, "Too late to edit").waitFor({ timeout: T });
-  const lateId = (await ownIds(adaId, 6))[5];
+  const lateId = await newestOwnIn(adaId, chatId);
   // The message is 20 minutes old on the server. Ada's clock is set 10 minutes after it was sent, so her browser thinks
   // it can still be edited.
   await storedMessage(lateId, (m) => {

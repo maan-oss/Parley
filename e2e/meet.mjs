@@ -115,6 +115,7 @@ async function signUp(page, who) {
   await typeText(page.getByLabel("Your name", { exact: true }), who.name);
   await typeText(page.getByLabel("Username", { exact: true }), who.handle);
   await typeText(page.getByLabel("Password", { exact: true }), who.pw);
+  await page.locator("#auth-birthDate").fill("2000-01-01");
   await tap(page.locator("form button[type=submit]"));
   // Going on from the recovery code is a hold for a mouse; the keyboard confirms it at once.
   await ready(page.getByRole("button", { name: "I’ve saved it", exact: true }));
