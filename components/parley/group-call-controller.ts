@@ -257,6 +257,8 @@ export class GroupCallController {
   // The remote producers received, by producer id, with the person who sent each. For a video: the layer this person wants
   // of it (-1 none), the last one the media server took, and whether an ask is on its way (see askLayer).
   private consumers = new Map<Id, Incoming>();
+  // The call link whose join is on its way to the server, if any (see joinLinkRoom).
+  private joinInFlight: Id | null = null;
   // How each person's tile shows their picture, reported by the call screen (setTile). Picks the layer each video is sent at.
   private tiles = new Map<Id, TileSize>();
   // The largest layer of this person's own video anyone receives, as the media server last said (the "layers" event). The
@@ -477,7 +479,13 @@ export class GroupCallController {
   // The join itself, also made again once the link's maker lets this person in. A link that needs approval puts the person
   // in its waiting room first: they wait there, with their microphone and camera ready, until the "admission" event.
   private async joinLinkRoom(linkId: Id, session: number, plain: boolean): Promise<void> {
-    const res = await this.api.joinCallLink(linkId, plain, TAB);
+    // An admission can arrive more than once while a join for this link is still on its way: one join is enough, since a
+    // second one would be taken as a rejoin, and the call would be told this person left and came back.
+    if (this.joinInFlight === linkId) return;
+    this.joinInFlight = linkId;
+    const res = await this.api.joinCallLink(linkId, plain, TAB).finally(() => {
+      if (this.joinInFlight === linkId) this.joinInFlight = null;
+    });
     const after = this.getView();
     const gone = session !== this.session || after.phase !== "live" || after.chatId !== linkId;
     if (!res.ok && res.code === "calls.waitApproval") {
