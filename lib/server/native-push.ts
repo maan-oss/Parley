@@ -166,7 +166,7 @@ function safeRead(file: string): string | null {
   }
 }
 
-async function sendAndroid(token: string, payload: NativePayload): Promise<void> {
+async function sendAndroid(token: string, payload: NativePayload, retry = true): Promise<void> {
   const cfg = fcmConfig();
   if (!cfg) return;
   const access = await accessToken(cfg);
@@ -204,7 +204,12 @@ async function sendAndroid(token: string, payload: NativePayload): Promise<void>
   });
   if (res.ok) return;
   const reply = await res.text().catch(() => "");
-  if (res.status === 401) state.access = undefined;
+  if (res.status === 401) {
+    // Our access token was refused (it expired early, or was revoked): fetch a new one and send once more. The refused
+    // request delivered nothing, so this can't make a second alert.
+    state.access = undefined;
+    if (retry) return sendAndroid(token, payload, false);
+  }
   // The app was uninstalled or its token is no longer valid.
   if (res.status === 404 && reply.includes("UNREGISTERED")) return dropToken(token);
   console.error("native push failed (android)", res.status, reply.slice(0, 300));

@@ -69,8 +69,11 @@ function route(req, body) {
   }
   if (req.method === "POST" && url.pathname === "/v1/projects/parley-test/messages:send") {
     const bearer = String(req.headers.authorization ?? "").replace("Bearer ", "");
-    seen.fcm.push({ bearer, body: JSON.parse(body) });
-    return issued.has(bearer) ? { status: 200, json: { name: "projects/parley-test/messages/1" } } : { status: 401, json: {} };
+    // A token this stand-in never issued is refused, as FCM refuses one it doesn't know. The server then fetches a new token
+    // and sends once more, so the refused request is kept too, marked, and the checks count only the accepted ones.
+    const accepted = issued.has(bearer);
+    seen.fcm.push({ bearer, accepted, body: JSON.parse(body) });
+    return accepted ? { status: 200, json: { name: "projects/parley-test/messages/1" } } : { status: 401, json: {} };
   }
   if (req.method === "POST" && url.pathname.startsWith("/3/device/")) {
     const jwt = readJwt(String(req.headers.authorization ?? "").replace(/^bearer /, ""), apnsPub, "ES256");
@@ -207,9 +210,9 @@ try {
 
   await openChatWith(ada, BEN);
   await send(ada, FIRST);
-  await until("the FCM send", () => seen.fcm.some((s) => s.body.message?.token === ANDROID_TOKEN));
+  await until("the FCM send", () => seen.fcm.some((s) => s.accepted && s.body.message?.token === ANDROID_TOKEN));
   await sleep(1000);
-  const sends = seen.fcm.filter((s) => s.body.message?.token === ANDROID_TOKEN);
+  const sends = seen.fcm.filter((s) => s.accepted && s.body.message?.token === ANDROID_TOKEN);
   const m = sends[0]?.body.message ?? {};
   check("exactly one FCM send for the message", sends.length === 1, `got ${sends.length}`);
   check("the FCM alert names Ada and says New message, never the text", /Ada/.test(m.notification?.title ?? "") && m.notification?.body === "New message" && !JSON.stringify(sends[0]?.body).includes(FIRST), JSON.stringify(m.notification));
@@ -242,8 +245,8 @@ try {
   // not connected, and only then does the server send the ring by push.
   await sleep(Number(process.env.PARLEY_STREAM_STALE_MS ?? 60000) + 5000);
   await ada.getByRole("button", { name: "Voice call", exact: true }).click({ timeout: T });
-  await until("the ring for Ben's Android phone", () => seen.fcm.some((s) => s.body.message?.token === ANDROID_TOKEN && s.body.message?.data?.ring === "1"));
-  const rings = seen.fcm.filter((s) => s.body.message?.token === ANDROID_TOKEN && s.body.message?.data?.ring === "1");
+  await until("the ring for Ben's Android phone", () => seen.fcm.some((s) => s.accepted && s.body.message?.token === ANDROID_TOKEN && s.body.message?.data?.ring === "1"));
+  const rings = seen.fcm.filter((s) => s.accepted && s.body.message?.token === ANDROID_TOKEN && s.body.message?.data?.ring === "1");
   const ring = rings[0]?.body.message ?? {};
   check("a call rings Ben's Android phone once", rings.length === 1, `got ${rings.length}`);
   check("the ring is data only, with no notification of its own", ring.notification === undefined && ring.data?.ring === "1", JSON.stringify(ring));
