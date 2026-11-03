@@ -126,7 +126,10 @@ async function signIn(page, who) {
 async function localStoreRows(page) {
   return page.evaluate(() => new Promise((resolve) => {
     const req = indexedDB.open("parley-e2e", 1);
-    req.onerror = () => resolve({ error: String(req.error) });
+    // Never creates the database. A missing one holds nothing, and one created empty here would stop the app's own store from
+    // getting its object stores (the app opens it at version 1 and expects them to be there already).
+    req.onupgradeneeded = () => req.transaction.abort();
+    req.onerror = () => resolve(req.error?.name === "AbortError" ? {} : { error: String(req.error) });
     req.onsuccess = () => {
       const db = req.result;
       const names = [...db.objectStoreNames];
@@ -198,6 +201,8 @@ async function waitForDevices(who, n, page) {
     // Each read closes its connection, and is capped: an open that waits on a database still being deleted is retried next time.
     const read = page.evaluate(() => new Promise((resolve) => {
       const req = indexedDB.open("parley-e2e", 1);
+      // Never creates the database (see localStoreRows): a missing one means the browser has not registered yet.
+      req.onupgradeneeded = () => req.transaction.abort();
       req.onerror = () => resolve(false);
       req.onblocked = () => resolve(false);
       req.onsuccess = () => {
