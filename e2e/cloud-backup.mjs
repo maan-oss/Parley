@@ -48,6 +48,9 @@ const log = (ok, label, extra = "") => {
 const check = (label, promise) => promise.then(() => log(true, label), (e) => log(false, label, String(e?.message ?? e).split("\n").filter((l) => l.trim()).slice(0, 4).join(" | ").slice(0, 600)));
 const shot = (page, name) => page.screenshot({ path: path.join(OUT, name) }).catch(() => {});
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// Fails with a message if a browser call doesn't answer in time, rather than waiting out the whole run.
+const withTimeout = (p, ms, what) =>
+  Promise.race([p, new Promise((_, reject) => setTimeout(() => reject(new Error(`${what} did not finish in ${ms / 1000} s`)), ms))]);
 async function until(label, fn, ms = T) {
   const end = Date.now() + ms;
   let last;
@@ -530,7 +533,9 @@ try {
     await P.getByRole("button", { name: "Sign out", exact: true }).click();
     await P.getByRole("dialog").getByRole("button", { name: "Sign out", exact: true }).click();
     await P.waitForURL("**/welcome", { timeout: T });
-    await cdp.send("Storage.clearDataForOrigin", { origin: new URL(BASE).origin, storageTypes: "all" });
+    // The page still holds its database connections, and a clear can stall while it does: leave the page first.
+    await P.goto("about:blank");
+    await withTimeout(cdp.send("Storage.clearDataForOrigin", { origin: new URL(BASE).origin, storageTypes: "all" }), T, "clearing the phone's storage");
     await ctxP.clearCookies();
     await signIn(P, CY);
   })());
