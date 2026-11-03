@@ -228,7 +228,6 @@ export const lv: Translation<typeof en> = {
   "message.cantEdit": "Šo ziņu nevar rediģēt.",
   "message.notPoll": "Šī nav aptauja.",
   "message.notEvent": "Šis nav pasākums.",
-  "message.notPayment": "Šī nav maksājumu karte.",
   "passkey.limit": "Varat saglabāt līdz {max} piekļuves atslēgām. Lai pievienotu citu, noņemiet vienu.",
   "passkey.failed": "Šo piekļuves atslēgu nevarēja pārbaudīt. Mēģiniet vēlreiz.",
   "passkey.notFound": "Šī piekļuves atslēga nav saistīta ar jūsu kontu.",

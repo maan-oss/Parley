@@ -225,7 +225,6 @@ export const mr: Translation<typeof en> = {
   "message.cantEdit": "तो संदेश संपादित करता येत नाही.",
   "message.notPoll": "ते मतदान नाही.",
   "message.notEvent": "तो कार्यक्रम नाही.",
-  "message.notPayment": "ते पेमेंट कार्ड नाही.",
   "passkey.limit": "तुम्ही जास्तीत जास्त {max} पासकी ठेवू शकता. दुसरी जोडण्यासाठी एक काढा.",
   "passkey.failed": "ती पासकी तपासता आली नाही. पुन्हा प्रयत्न करा.",
   "passkey.notFound": "ती पासकी तुमच्या खात्याशी जोडलेली नाही.",

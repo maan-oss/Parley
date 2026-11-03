@@ -3,7 +3,6 @@ import { plainMarks } from "./format-text";
 import { systemText } from "./notices";
 import { isVideoNote } from "./message-meta";
 import { isGif, isStickerPack } from "./gifs";
-import { paymentLine } from "./pay-text";
 import type { Message } from "./types";
 
 // The words an alert shows for a message, in the language the person reads Parley in. Used by the
@@ -40,9 +39,6 @@ export function messagePreview(m: Message, lang: Lang = DEFAULT_LANG): string {
     case "event":
       // An encrypted event's name is sealed: an open tab shows it, and the server's push says "Event".
       return m.meta.title ? t(lang, "thread.preview.eventNamed", { title: m.meta.title }) : t(lang, "thread.preview.event");
-    case "payment":
-      // The amount and note are sealed: an open tab shows them, and the server's push says "Payment".
-      return paymentLine(m, lang);
     case "product":
       // A catalogue item's name is sealed in its card: an open tab shows it, and the server's push says "Item".
       return m.meta.product?.name ? t(lang, "thread.preview.productNamed", { name: m.meta.product.name }) : t(lang, "thread.preview.product");

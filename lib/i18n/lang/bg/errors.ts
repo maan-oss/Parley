@@ -225,7 +225,6 @@ export const bg: Translation<typeof en> = {
   "message.cantEdit": "Това съобщение не може да се редактира.",
   "message.notPoll": "Това не е анкета.",
   "message.notEvent": "Това не е събитие.",
-  "message.notPayment": "Това не е платежна карта.",
   "passkey.limit": "Можете да имате до {max} ключа за достъп. Премахнете един, за да добавите друг.",
   "passkey.failed": "Този ключ за достъп не можа да се провери. Опитайте отново.",
   "passkey.notFound": "Този ключ за достъп не е свързан с акаунта ви.",

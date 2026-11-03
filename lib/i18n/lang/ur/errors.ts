@@ -225,7 +225,6 @@ export const ur: Translation<typeof en> = {
   "message.cantEdit": "اس پیغام میں ترمیم نہیں ہو سکتی۔",
   "message.notPoll": "یہ پول نہیں ہے۔",
   "message.notEvent": "یہ ایونٹ نہیں ہے۔",
-  "message.notPayment": "یہ پیمنٹ کارڈ نہیں ہے۔",
   "passkey.limit": "آپ زیادہ سے زیادہ {max} پاس کیز رکھ سکتے ہیں۔ نئی شامل کرنے کے لیے ایک ہٹائیں۔",
   "passkey.failed": "وہ پاس کی جانچی نہیں جا سکی۔ دوبارہ کوشش کریں۔",
   "passkey.notFound": "وہ پاس کی آپ کے اکاؤنٹ سے منسلک نہیں ہے۔",

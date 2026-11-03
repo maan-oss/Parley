@@ -229,7 +229,6 @@ export const cs: Translation<typeof en> = {
   "message.cantEdit": "Tuto zprávu nelze upravit.",
   "message.notPoll": "Toto není anketa.",
   "message.notEvent": "Toto není událost.",
-  "message.notPayment": "Toto není platební karta.",
   "passkey.limit": "Můžete mít nejvýše {max} přístupových klíčů. Pro přidání dalšího některý odeberte.",
   "passkey.failed": "Tento přístupový klíč nešlo ověřit. Zkuste to znovu.",
   "passkey.notFound": "Tento přístupový klíč není propojen s vaším účtem.",

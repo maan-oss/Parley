@@ -225,7 +225,6 @@ export const nb: Translation<typeof en> = {
   "message.cantEdit": "Den meldingen kan ikke redigeres.",
   "message.notPoll": "Det er ikke en avstemning.",
   "message.notEvent": "Det er ikke et arrangement.",
-  "message.notPayment": "Det er ikke et betalingskort.",
   "passkey.limit": "Du kan ha opptil {max} passnøkler. Fjern én for å legge til en annen.",
   "passkey.failed": "Den passnøkkelen kunne ikke kontrolleres. Prøv igjen.",
   "passkey.notFound": "Den passnøkkelen er ikke koblet til kontoen din.",

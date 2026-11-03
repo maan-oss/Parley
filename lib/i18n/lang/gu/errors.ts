@@ -225,7 +225,6 @@ export const gu: Translation<typeof en> = {
   "message.cantEdit": "એ મેસેજ એડિટ કરી શકાતો નથી.",
   "message.notPoll": "એ પોલ નથી.",
   "message.notEvent": "એ ઇવેન્ટ નથી.",
-  "message.notPayment": "એ પેમેન્ટ કાર્ડ નથી.",
   "passkey.limit": "તમે {max} સુધી પાસકી રાખી શકો છો. બીજી ઉમેરવા માટે એક દૂર કરો.",
   "passkey.failed": "એ પાસકી ચકાસી શકાઈ નહીં. ફરી પ્રયાસ કરો.",
   "passkey.notFound": "એ પાસકી તમારા એકાઉન્ટ સાથે જોડાયેલી નથી.",

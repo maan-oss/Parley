@@ -225,7 +225,6 @@ export const mk: Translation<typeof en> = {
   "message.cantEdit": "Таа порака не може да се уреди.",
   "message.notPoll": "Тоа не е анкета.",
   "message.notEvent": "Тоа не е настан.",
-  "message.notPayment": "Тоа не е картичка за плаќање.",
   "passkey.limit": "Можете да задржите до {max} пасклучеви. Отстранете еден за да додадете друг.",
   "passkey.failed": "Тој пасклуч не можеше да се провери. Обидете се повторно.",
   "passkey.notFound": "Тој пасклуч не е поврзан со вашата сметка.",

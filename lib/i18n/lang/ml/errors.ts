@@ -225,7 +225,6 @@ export const ml: Translation<typeof en> = {
   "message.cantEdit": "ആ സന്ദേശം എഡിറ്റ് ചെയ്യാനാകില്ല.",
   "message.notPoll": "അത് ഒരു പോൾ അല്ല.",
   "message.notEvent": "അത് ഒരു ഇവന്റ് അല്ല.",
-  "message.notPayment": "അത് ഒരു പേയ്മെന്റ് കാർഡ് അല്ല.",
   "passkey.limit": "{max} പാസ്‌കീകൾ വരെ സൂക്ഷിക്കാം. മറ്റൊന്ന് ചേർക്കാൻ ഒന്ന് നീക്കം ചെയ്യുക.",
   "passkey.failed": "ആ പാസ്‌കീ പരിശോധിക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക.",
   "passkey.notFound": "ആ പാസ്‌കീ നിങ്ങളുടെ അക്കൗണ്ടുമായി ലിങ്ക് ചെയ്തിട്ടില്ല.",

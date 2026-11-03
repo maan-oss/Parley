@@ -233,7 +233,6 @@ export const uk: Translation<typeof en> = {
   "message.cantEdit": "Це повідомлення не можна редагувати.",
   "message.notPoll": "Це не опитування.",
   "message.notEvent": "Це не подія.",
-  "message.notPayment": "Це не платіжна картка.",
   "passkey.limit": "Можна зберегти до {max} ключів доступу. Щоб додати інший, видаліть один.",
   "passkey.failed": "Не вдалося перевірити цей ключ доступу. Спробуйте ще раз.",
   "passkey.notFound": "Цей ключ доступу не пов’язано з вашим обліковим записом.",

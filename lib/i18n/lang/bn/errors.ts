@@ -225,7 +225,6 @@ export const bn: Translation<typeof en> = {
   "message.cantEdit": "এই মেসেজটি সম্পাদনা করা যাবে না।",
   "message.notPoll": "এটি একটি পোল নয়।",
   "message.notEvent": "এটি একটি ইভেন্ট নয়।",
-  "message.notPayment": "এটা কোনো পেমেন্ট কার্ড নয়।",
   "passkey.limit": "আপনি সর্বোচ্চ {max} টি পাসকি রাখতে পারবেন। আরেকটি যোগ করতে একটি সরান।",
   "passkey.failed": "এই পাসকিটি যাচাই করা যায়নি। আবার চেষ্টা করুন।",
   "passkey.notFound": "এই পাসকিটি আপনার অ্যাকাউন্টের সঙ্গে যুক্ত নেই।",

@@ -225,7 +225,6 @@ export const fa: Translation<typeof en> = {
   "message.cantEdit": "این پیام قابل ویرایش نیست.",
   "message.notPoll": "این یک نظرسنجی نیست.",
   "message.notEvent": "این یک رویداد نیست.",
-  "message.notPayment": "این کارت پرداخت نیست.",
   "passkey.limit": "می‌توانید تا {max} کلید دسترسی نگه دارید. برای افزودن یکی دیگر، یکی را حذف کنید.",
   "passkey.failed": "این کلید دسترسی بررسی نشد. دوباره امتحان کنید.",
   "passkey.notFound": "این کلید دسترسی به حساب شما متصل نیست.",

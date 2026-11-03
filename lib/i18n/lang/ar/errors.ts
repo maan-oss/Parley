@@ -237,7 +237,6 @@ export const ar: Translation<typeof en> = {
   "message.cantEdit": "لا يمكن تعديل هذه الرسالة.",
   "message.notPoll": "هذا ليس استطلاعًا.",
   "message.notEvent": "هذا ليس حدثًا.",
-  "message.notPayment": "هذه ليست بطاقة دفع.",
   "passkey.limit": "يمكنك الاحتفاظ بما يصل إلى {max} من مفاتيح المرور. احذف واحدًا لإضافة آخر.",
   "passkey.failed": "تعذّر التحقق من مفتاح المرور هذا. حاول مرة أخرى.",
   "passkey.notFound": "مفتاح المرور هذا غير مرتبط بحسابك.",

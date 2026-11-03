@@ -229,7 +229,6 @@ export const ro: Translation<typeof en> = {
   "message.cantEdit": "Acest mesaj nu poate fi editat.",
   "message.notPoll": "Acesta nu este un sondaj.",
   "message.notEvent": "Acesta nu este un eveniment.",
-  "message.notPayment": "Aceasta nu este un card de plată.",
   "passkey.limit": "Puteți păstra până la {max} chei de acces. Eliminați una ca să o adăugați pe alta.",
   "passkey.failed": "Cheia de acces nu a putut fi verificată. Încercați din nou.",
   "passkey.notFound": "Această cheie de acces nu este legată de contul dumneavoastră.",

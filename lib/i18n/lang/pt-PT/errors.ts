@@ -225,7 +225,6 @@ export const ptPT: Translation<typeof en> = {
   "message.cantEdit": "Esta mensagem não pode ser editada.",
   "message.notPoll": "Isto não é uma sondagem.",
   "message.notEvent": "Isto não é um evento.",
-  "message.notPayment": "Isso não é um cartão de pagamento.",
   "passkey.limit": "Pode guardar até {max} chaves de acesso. Remova uma para adicionar outra.",
   "passkey.failed": "Não foi possível verificar esta chave de acesso. Tente novamente.",
   "passkey.notFound": "Esta chave de acesso não está associada à sua conta.",

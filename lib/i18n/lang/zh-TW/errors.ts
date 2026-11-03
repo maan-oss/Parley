@@ -225,7 +225,6 @@ export const zhTW: Translation<typeof en> = {
   "message.cantEdit": "此訊息無法編輯。",
   "message.notPoll": "這不是投票。",
   "message.notEvent": "這不是活動。",
-  "message.notPayment": "這不是付款卡片。",
   "passkey.limit": "你最多可保留 {max} 把通行密鑰。請先移除一把，才能新增。",
   "passkey.failed": "無法驗證此通行密鑰。請再試一次。",
   "passkey.notFound": "此通行密鑰未連結到你的帳號。",

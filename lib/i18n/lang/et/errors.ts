@@ -225,7 +225,6 @@ export const et: Translation<typeof en> = {
   "message.cantEdit": "Seda sõnumit ei saa muuta.",
   "message.notPoll": "See ei ole küsitlus.",
   "message.notEvent": "See ei ole sündmus.",
-  "message.notPayment": "See ei ole maksekaart.",
   "passkey.limit": "Võite hoida kuni {max} pääsuvõtit. Lisamiseks eemaldage üks.",
   "passkey.failed": "Seda pääsuvõtit ei õnnestunud kontrollida. Proovige uuesti.",
   "passkey.notFound": "See pääsuvõti ei ole teie kontoga seotud.",

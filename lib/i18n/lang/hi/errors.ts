@@ -225,7 +225,6 @@ export const hi: Translation<typeof en> = {
   "message.cantEdit": "यह मैसेज एडिट नहीं किया जा सकता।",
   "message.notPoll": "यह पोल नहीं है।",
   "message.notEvent": "यह इवेंट नहीं है।",
-  "message.notPayment": "यह पेमेंट कार्ड नहीं है।",
   "passkey.limit": "आप {max} तक पासकी रख सकते हैं। नई जोड़ने के लिए कोई एक हटाएँ।",
   "passkey.failed": "वह पासकी जाँची नहीं जा सकी। फिर से कोशिश करें।",
   "passkey.notFound": "वह पासकी आपके खाते से जुड़ी नहीं है।",

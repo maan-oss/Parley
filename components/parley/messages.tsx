@@ -42,7 +42,6 @@ import { Tail } from "./bubble-tail";
 import { mapsEnabled, mapsLink } from "@/lib/google-maps";
 import { VideoNoteBubble } from "./video-note";
 import { guardLink } from "./link-warning";
-import { PaymentCard } from "./payments";
 import { ItemPicture, ItemSheet, PriceText, setAsk, shownFromCard } from "./business-view";
 import { formatPrice, readProductCard, type ProductCard } from "@/lib/business";
 import { useApp, usePrefs } from "./provider";
@@ -95,8 +94,6 @@ export function previewBody(m: Message, t: Translate = ENGLISH) {
       return m.meta.question ? t("thread.preview.pollNamed", { question: m.meta.question }) : t("thread.preview.poll");
     case "event":
       return t("thread.preview.eventNamed", { title: m.meta.title ?? "" });
-    case "payment":
-      return m.meta.pay?.type === "request" ? t("thread.preview.paymentRequest") : t("thread.preview.payment");
     case "product":
       return m.meta.product?.name ? t("thread.preview.productNamed", { name: m.meta.product.name }) : t("thread.preview.product");
     case "location":
@@ -233,7 +230,7 @@ const sameShownChat = (a: Chat | undefined, b: Chat | undefined) =>
   !!a && !!b && CHAT_SHOWN.every((k) => a[k] === b[k]) && sameIds(a.memberIds, b.memberIds) && sameScreen(a.screen, b.screen);
 
 // The other chats, cut down to who is in them and whether they're still a request: enough for "is this person one of
-// your contacts" (payments.tsx isKnownPerson), without a row redrawing whenever another chat gets a message.
+// your contacts" (lib/requests.ts, knownSender, which media-gate.ts uses), without a row redrawing whenever another chat gets a message.
 type KnownChat = Pick<Chat, "id" | "kind" | "screen" | "memberIds">;
 const sameKnownChats = (a: KnownChat[], b: KnownChat[]) =>
   a.length === b.length && a.every((c, i) => c.id === b[i].id && c.kind === b[i].kind && sameScreen(c.screen, b[i].screen) && sameIds(c.memberIds, b[i].memberIds));
@@ -1194,15 +1191,6 @@ function Content({
 
     case "location":
       return <LocationBubble m={m} state={state} mine={mine} tail={tail} header={hasHeader ? header : null} />;
-
-    case "payment":
-      // A UPI payment card (payments.tsx): the amount, the note, where it stands and Pay with UPI.
-      return (
-        <Bubble mine={mine} tail={tail} className="p-[3px]">
-          {hasHeader && <div className="px-2 pt-1 pb-0.5">{header}</div>}
-          <PaymentCard m={m} mine={mine} state={state} stamp={<Stamp m={m} mine={mine} />} panelClassName={!hasHeader ? tailCorner(mine) : undefined} />
-        </Bubble>
-      );
 
     case "sticker":
       if (isStickerPack(m)) return <StickerPackMessage m={m} mine={mine} tail={tail} header={hasHeader ? header : null} />;

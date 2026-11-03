@@ -69,7 +69,7 @@ async function keptKey(): Promise<string | null> {
   return typeof kept?.meta.key === "string" ? kept.meta.key : null;
 }
 
-// Told when this device gets the vault key, so what is sealed under it (your UPI details, lib/e2e/pay.ts) can be opened.
+// Told when this device gets the vault key, so what is sealed under it (reminders, lib/e2e/profile.ts) can be opened.
 const keyListeners = new Set<() => void>();
 export function onVaultKey(listener: () => void): () => void {
   keyListeners.add(listener);
@@ -357,8 +357,8 @@ export function syncVault(): Promise<void> {
   return chain;
 }
 
-// The account's vault key, for small values of the person's own that only their own devices may read (their UPI details,
-// lib/e2e/pay.ts). The key kept here, or the one sent to this device. With `create`, an account with no vault yet gets one,
+// The account's vault key, for small values of the person's own that only their own devices may read (reminders,
+// lib/e2e/profile.ts). The key kept here, or the one sent to this device. With `create`, an account with no vault yet gets one,
 // made here, and the account's other devices are sent its key. Null when the vault was made on another device and this one
 // hasn't been sent the key yet (one of the others sends it once it is open), or when the server can't be reached.
 export async function accountKey(create: boolean): Promise<string | null> {

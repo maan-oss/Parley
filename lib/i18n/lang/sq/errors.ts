@@ -225,7 +225,6 @@ export const sq: Translation<typeof en> = {
   "message.cantEdit": "Ky mesazh nuk mund të redaktohet.",
   "message.notPoll": "Kjo nuk është anketë.",
   "message.notEvent": "Kjo nuk është ngjarje.",
-  "message.notPayment": "Ajo nuk është kartë pagese.",
   "passkey.limit": "Mund të mbani deri në {max} çelësa kalimi. Hiqni një për të shtuar një tjetër.",
   "passkey.failed": "Ky çelës kalimi nuk u kontrollua dot. Provoni përsëri.",
   "passkey.notFound": "Ky çelës kalimi nuk është i lidhur me llogarinë tuaj.",

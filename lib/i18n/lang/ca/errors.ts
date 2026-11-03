@@ -225,7 +225,6 @@ export const ca: Translation<typeof en> = {
   "message.cantEdit": "Aquest missatge no es pot editar.",
   "message.notPoll": "Això no és una enquesta.",
   "message.notEvent": "Això no és un esdeveniment.",
-  "message.notPayment": "Això no és una targeta de pagament.",
   "passkey.limit": "Pot tenir fins a {max} claus d’accés. Elimini’n una per afegir-ne una altra.",
   "passkey.failed": "No s’ha pogut verificar aquesta clau d’accés. Torni-ho a provar.",
   "passkey.notFound": "Aquesta clau d’accés no està vinculada al seu compte.",

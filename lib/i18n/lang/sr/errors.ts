@@ -229,7 +229,6 @@ export const sr: Translation<typeof en> = {
   "message.cantEdit": "Ta poruka ne može da se menja.",
   "message.notPoll": "To nije anketa.",
   "message.notEvent": "To nije događaj.",
-  "message.notPayment": "To nije platna kartica.",
   "passkey.limit": "Možete imati najviše {max} pristupnih ključeva. Uklonite jedan da biste dodali drugi.",
   "passkey.failed": "Taj pristupni ključ nije mogao da se proveri. Pokušajte ponovo.",
   "passkey.notFound": "Taj pristupni ključ nije povezan sa vašim nalogom.",

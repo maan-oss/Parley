@@ -225,7 +225,6 @@ export const zhCN: Translation<typeof en> = {
   "message.cantEdit": "该消息无法编辑。",
   "message.notPoll": "这不是投票。",
   "message.notEvent": "这不是活动。",
-  "message.notPayment": "这不是付款卡片。",
   "passkey.limit": "你最多可以保存 {max} 个通行密钥。请先移除一个再添加。",
   "passkey.failed": "无法验证该通行密钥。请重试。",
   "passkey.notFound": "该通行密钥未关联到你的账户。",

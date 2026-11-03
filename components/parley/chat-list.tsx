@@ -10,12 +10,11 @@ import { AnimatePresence, useMotionValue, useTransform, type PanInfo } from "mot
 import * as motion from "motion/react-m";
 import { springTo } from "./motion-lazy";
 import { memo, startTransition, useDeferredValue, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type ComponentType, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import { AlertCircle, AtSign, Megaphone, Archive, ArchiveRestore, BellOff, ChevronDown, ChevronRight, EllipsisVertical, Image as ImageIcon, FileText, MapPin, MessageCircle, Mic, Pin, PinOff, Search, SearchX, SquarePen, BarChart3, CalendarDays, Contact, Sticker, Star, Users, Zap, RefreshCw, Eye, EyeOff, Bell, CheckCheck, X, Trash2, Keyboard, Lock, ArrowLeft, FileUp, type LucideIcon, type LucideProps, FolderPlus, FolderPen, Bug, Check, Flag, MessageCircleQuestion, ShieldAlert, ShieldQuestion, UserX, IndianRupee, Heart, HeartOff, FolderInput, CheckSquare, ShoppingBag, Tags } from "lucide-react";
+import { AlertCircle, AtSign, Megaphone, Archive, ArchiveRestore, BellOff, ChevronDown, ChevronRight, EllipsisVertical, Image as ImageIcon, FileText, MapPin, MessageCircle, Mic, Pin, PinOff, Search, SearchX, SquarePen, BarChart3, CalendarDays, Contact, Sticker, Star, Users, Zap, RefreshCw, Eye, EyeOff, Bell, CheckCheck, X, Trash2, Keyboard, Lock, ArrowLeft, FileUp, type LucideIcon, type LucideProps, FolderPlus, FolderPen, Bug, Check, Flag, MessageCircleQuestion, ShieldAlert, ShieldQuestion, UserX, Heart, HeartOff, FolderInput, CheckSquare, ShoppingBag, Tags } from "lucide-react";
 import { VideoGlyph as Video } from "./call-glyphs";
 import { ChannelsGlyph, NAV_ICON, type Glyph } from "./nav-glyphs";
 import { isRequest, requestChats } from "@/lib/requests";
 import { strangerWarning } from "@/lib/scam";
-import { paymentLine } from "@/lib/pay-text";
 import { useRequestActions } from "./requests";
 import { cn } from "@/lib/cn";
 import { translator, type Lang, type Translate } from "@/lib/i18n";
@@ -112,8 +111,6 @@ export function previewOf(m: Message | undefined, state: Pick<State, "me" | "use
       return { icon: BarChart3, text: t("thread.preview.pollNamed", { question: m.meta.question ?? "" }) };
     case "event":
       return { icon: CalendarDays, text: t("thread.preview.eventNamed", { title: m.meta.title ?? "" }) };
-    case "payment":
-      return { icon: IndianRupee, text: paymentLine(m, lang) };
     case "product":
       return { icon: ShoppingBag, text: m.meta.product?.name ?? t("thread.preview.product") };
     case "location":
@@ -128,6 +125,9 @@ export function previewOf(m: Message | undefined, state: Pick<State, "me" | "use
     case "pin":
       // Never the chat's latest in the list (lastShown skips them); said as the line the chat shows, if one gets here.
       return { icon: Pin, text: m.senderId === state.me.id ? t("thread.pinNoticeYou") : t("thread.pinNotice", { name: state.users[m.senderId]?.name.split(" ")[0] ?? "" }) };
+    default:
+      // A payment card from before payments were removed, or a kind this version doesn't know: said as a plain message.
+      return { text: t("thread.preview.message") };
   }
 }
 

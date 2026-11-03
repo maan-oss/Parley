@@ -233,7 +233,6 @@ export const pl: Translation<typeof en> = {
   "message.cantEdit": "Tej wiadomości nie można edytować.",
   "message.notPoll": "To nie jest ankieta.",
   "message.notEvent": "To nie jest wydarzenie.",
-  "message.notPayment": "To nie jest karta płatnicza.",
   "passkey.limit": "Możesz mieć najwyżej {max} kluczy dostępu. Usuń jeden, aby dodać kolejny.",
   "passkey.failed": "Nie udało się sprawdzić tego klucza dostępu. Spróbuj ponownie.",
   "passkey.notFound": "Ten klucz dostępu nie jest powiązany z Twoim kontem.",

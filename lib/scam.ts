@@ -108,6 +108,5 @@ export function strangerWarning(input: {
   if (live.some((m) => m.senderId === input.myId)) return false;
   const theirs = live.filter((m) => m.senderId === input.senderId);
   const signals = scamSignals(theirs.filter((m) => m.kind === "text").map((m) => m.body));
-  if (theirs.some((m) => m.kind === "payment")) signals.push("moneyRequest");
   return scamScore(signals) >= WARNING_SCORE;
 }

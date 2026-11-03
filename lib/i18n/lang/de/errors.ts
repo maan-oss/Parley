@@ -225,7 +225,6 @@ export const de: Translation<typeof en> = {
   "message.cantEdit": "Diese Nachricht kann nicht bearbeitet werden.",
   "message.notPoll": "Das ist keine Umfrage.",
   "message.notEvent": "Das ist kein Termin.",
-  "message.notPayment": "Das ist keine Zahlungsnachricht.",
   "passkey.limit": "Sie können bis zu {max} Passkeys behalten. Entfernen Sie einen, um einen weiteren hinzuzufügen.",
   "passkey.failed": "Dieser Passkey konnte nicht geprüft werden. Versuchen Sie es erneut.",
   "passkey.notFound": "Dieser Passkey ist nicht mit Ihrem Konto verknüpft.",

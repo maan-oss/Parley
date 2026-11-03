@@ -225,7 +225,6 @@ export const vi: Translation<typeof en> = {
   "message.cantEdit": "Không thể chỉnh sửa tin nhắn đó.",
   "message.notPoll": "Đó không phải là bình chọn.",
   "message.notEvent": "Đó không phải là sự kiện.",
-  "message.notPayment": "Đây không phải là thẻ thanh toán.",
   "passkey.limit": "Bạn có thể giữ tối đa {max} khóa truy cập. Hãy xóa một khóa để thêm khóa khác.",
   "passkey.failed": "Không thể xác minh khóa truy cập đó. Hãy thử lại.",
   "passkey.notFound": "Khóa truy cập đó chưa được liên kết với tài khoản của bạn.",

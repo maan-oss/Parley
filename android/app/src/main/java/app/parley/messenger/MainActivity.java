@@ -32,7 +32,6 @@ public class MainActivity extends BridgeActivity {
         // Before the bridge starts, so the plugin is part of it.
         registerPlugin(ParleyFilesPlugin.class);
         registerPlugin(ParleyAudioPlugin.class);
-        registerPlugin(ParleyPayPlugin.class);
         registerPlugin(ParleyCallPlugin.class);
         registerPlugin(ParleyBrowserPlugin.class);
         registerPlugin(ParleyHapticsPlugin.class);

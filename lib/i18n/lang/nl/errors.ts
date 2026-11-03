@@ -225,7 +225,6 @@ export const nl: Translation<typeof en> = {
   "message.cantEdit": "Dat bericht kan niet worden bewerkt.",
   "message.notPoll": "Dat is geen peiling.",
   "message.notEvent": "Dat is geen evenement.",
-  "message.notPayment": "Dat is geen betaalkaart.",
   "passkey.limit": "U kunt maximaal {max} toegangssleutels bewaren. Verwijder er één om een andere toe te voegen.",
   "passkey.failed": "Die toegangssleutel kon niet worden gecontroleerd. Probeer het opnieuw.",
   "passkey.notFound": "Die toegangssleutel is niet aan uw account gekoppeld.",

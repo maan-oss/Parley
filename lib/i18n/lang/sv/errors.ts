@@ -225,7 +225,6 @@ export const sv: Translation<typeof en> = {
   "message.cantEdit": "Det meddelandet kan inte redigeras.",
   "message.notPoll": "Det är ingen omröstning.",
   "message.notEvent": "Det är inget evenemang.",
-  "message.notPayment": "Det är inget betalkort.",
   "passkey.limit": "Ni kan ha upp till {max} åtkomstnycklar. Ta bort en för att lägga till en annan.",
   "passkey.failed": "Den åtkomstnyckeln kunde inte kontrolleras. Försök igen.",
   "passkey.notFound": "Den åtkomstnyckeln är inte kopplad till ert konto.",

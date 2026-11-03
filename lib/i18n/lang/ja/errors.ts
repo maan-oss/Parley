@@ -225,7 +225,6 @@ export const ja: Translation<typeof en> = {
   "message.cantEdit": "そのメッセージは編集できません。",
   "message.notPoll": "それは投票ではありません。",
   "message.notEvent": "それはイベントではありません。",
-  "message.notPayment": "これは支払いカードではありません。",
   "passkey.limit": "パスキーは最大 {max} 件まで登録できます。追加するには、1 件削除してください。",
   "passkey.failed": "そのパスキーを確認できませんでした。もう一度お試しください。",
   "passkey.notFound": "そのパスキーは、あなたのアカウントに登録されていません。",

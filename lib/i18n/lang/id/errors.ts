@@ -225,7 +225,6 @@ export const id: Translation<typeof en> = {
   "message.cantEdit": "Pesan itu tidak dapat diubah.",
   "message.notPoll": "Itu bukan jajak pendapat.",
   "message.notEvent": "Itu bukan acara.",
-  "message.notPayment": "Itu bukan kartu pembayaran.",
   "passkey.limit": "Anda bisa menyimpan hingga {max} passkey. Hapus satu untuk menambahkan yang lain.",
   "passkey.failed": "Passkey itu tidak dapat diperiksa. Coba lagi.",
   "passkey.notFound": "Passkey itu tidak terhubung dengan akun Anda.",

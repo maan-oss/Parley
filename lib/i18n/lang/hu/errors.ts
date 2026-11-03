@@ -225,7 +225,6 @@ export const hu: Translation<typeof en> = {
   "message.cantEdit": "Ez az üzenet nem szerkeszthető.",
   "message.notPoll": "Ez nem szavazás.",
   "message.notEvent": "Ez nem esemény.",
-  "message.notPayment": "Ez nem fizetési kártya.",
   "passkey.limit": "Legfeljebb {max} jelszókulcsot tarthat meg. Egy új hozzáadásához távolítson el egyet.",
   "passkey.failed": "Ezt a jelszókulcsot nem sikerült ellenőrizni. Próbálja újra.",
   "passkey.notFound": "Ez a jelszókulcs nincs a fiókjához kapcsolva.",

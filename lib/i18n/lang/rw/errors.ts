@@ -225,7 +225,6 @@ export const rw: Translation<typeof en> = {
   "message.cantEdit": "Ubu butumwa ntibushobora guhindurwa.",
   "message.notPoll": "Ibyo si ubushakashatsi.",
   "message.notEvent": "Ibyo si igikorwa.",
-  "message.notPayment": "Iyo si ikarita yo kwishyura.",
   "passkey.limit": "Ushobora kubika passkeys zigera kuri {max}. Kuramo imwe kugira ngo wongere indi.",
   "passkey.failed": "Iyo passkey ntiyashoboye kugenzurwa. Ongera ugerageze.",
   "passkey.notFound": "Iyo passkey ntihujwe na konti yawe.",

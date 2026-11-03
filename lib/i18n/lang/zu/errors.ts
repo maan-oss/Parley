@@ -225,7 +225,6 @@ export const zu: Translation<typeof en> = {
   "message.cantEdit": "Lowo mlayezo awukwazi ukuhlelwa.",
   "message.notPoll": "Lokho akuyona inhlolovo.",
   "message.notEvent": "Lokho akusona isigameko.",
-  "message.notPayment": "Leyo akusiyo ikhadi lokukhokha.",
   "passkey.limit": "Ungagcina ama-passkey angafika ku-{max}. Susa eyodwa ukuze wengeze enye.",
   "passkey.failed": "Leyo passkey ayikwazanga ukuhlolwa. Zama futhi.",
   "passkey.notFound": "Leyo passkey ayixhunyiwe ne-akhawunti yakho.",

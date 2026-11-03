@@ -9,7 +9,7 @@ import { useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRe
 import { createPortal } from "react-dom";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useAppRouter } from "./app-nav";
-import { AtSign, BarChart3, Camera, CalendarDays, Check, ChevronLeft, ChevronRight, Clock3, Contact, FileText, Headphones, Images, IndianRupee, Keyboard, MapPin, MicOff, Pencil, Plus, Reply, ScanLine, ShoppingBag, Smile, Tag, Trash2, VideoOff, X, Zap, type LucideIcon } from "lucide-react";
+import { AtSign, BarChart3, Camera, CalendarDays, Check, ChevronLeft, ChevronRight, Clock3, Contact, FileText, Headphones, Images, Keyboard, MapPin, MicOff, Pencil, Plus, Reply, ScanLine, ShoppingBag, Smile, Tag, Trash2, VideoOff, X, Zap, type LucideIcon } from "lucide-react";
 import { quickMatches, type QuickReply } from "@/lib/business";
 import { AwayBar, ItemPicture, PriceText, SendItemSheet, setAsk, useAsk } from "./business-view";
 import { Send } from "./glyphs";
@@ -28,7 +28,6 @@ import { EmojiPanel } from "./emoji-panel";
 import { EventSheet } from "./event-sheet";
 import { LocationSheet } from "./location-sheet";
 import { useTooltip } from "./tooltip";
-import { PaymentSheet } from "./payments";
 import { useEventReminder } from "./reminders";
 import { ScheduleMessageSheet } from "./schedule";
 import { ScheduledBar } from "./scheduled-bar";
@@ -321,7 +320,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
   // The dock's two icon-only buttons say what they do on hover or focus, above them (tooltip.tsx).
   const attachTip = useTooltip(panel === "attach" ? t("thread.composer.closeAttach") : t("thread.composer.attach"), "top");
   const emojiTip = useTooltip(panel === "emoji" && !desktop ? t("thread.composer.keyboard") : t("thread.composer.emoji"), "top");
-  const [sheet, setSheet] = useState<null | "contact" | "poll" | "event" | "location" | "schedule" | "payment" | "catalogue">(null);
+  const [sheet, setSheet] = useState<null | "contact" | "poll" | "event" | "location" | "schedule" | "catalogue">(null);
   // A catalogue item the person is asking about (business-view.tsx): it waits over the box, as a reply's quote does, and goes
   // with the next words, sealed in the message.
   const ask = useAsk(chat.id);
@@ -1411,18 +1410,17 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
     { key: "audio", label: t("media.attach.audio"), icon: Headphones, run: () => audio.open() },
     { key: "poll", label: t("thread.preview.poll"), icon: BarChart3, run: () => setSheet("poll") },
     { key: "event", label: t("media.attach.event"), icon: CalendarDays, run: () => setSheet("event") },
-    { key: "payment", label: t("thread.pay.attach"), icon: IndianRupee, run: () => setSheet("payment") },
     // A business sends an item from its catalogue as a card (business-view.tsx).
     ...(state.me.business ? [{ key: "catalogue", label: t("thread.business.attach"), icon: ShoppingBag, run: () => setSheet("catalogue") }] : []),
     { key: "schedule", label: t("thread.schedule.menu"), icon: Clock3, run: () => (text.trim() ? setSheet("schedule") : toast(t("thread.schedule.typeFirst"))) },
   ];
   // Events are for groups and one-to-one chats with someone else (not Message yourself, a community's announcements or a
-  // broadcast). A broadcast list sends photos and videos. A UPI payment card is for a chat with someone else in it too.
+  // broadcast). A broadcast list sends photos and videos.
   const payable = chat.kind === "group" || (chat.kind === "direct" && chat.memberIds.some((id) => id !== state.me.id));
   const attachItems = broadcast
     ? allItems.filter((i) => i.key === "gallery" || i.key === "camera")
-    : allItems.filter((i) => (i.key !== "event" || payable) && (i.key !== "payment" || payable));
-  // On a phone the grid has four across when that fills its rows or leaves fewer gaps (eleven, in a group or a one-to-one
+    : allItems.filter((i) => i.key !== "event" || payable);
+  // On a phone the grid has four across when that fills its rows or leaves fewer gaps (ten, in a group or a one-to-one
   // chat), else three (nine, in Message yourself).
   const attachCols = attachItems.length <= 4 ? attachItems.length : attachItems.length % 3 === 0 ? 3 : 4;
   const runAttach = (item: AttachItem) => {
@@ -2081,7 +2079,6 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
           if (id && typeof meta.remind === "number") void remindEvent({ id, chatId: chat.id, meta } as Message, meta.remind, undefined, true);
         }}
       />
-      {!broadcast && <PaymentSheet open={sheet === "payment"} onClose={() => setSheet(null)} chat={chat} onSend={(meta) => sendTo({ kind: "payment", meta })} />}
       {!broadcast && !!state.me.business && (
         <SendItemSheet
           open={sheet === "catalogue"}

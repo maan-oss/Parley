@@ -231,7 +231,6 @@ export const sl: Translation<typeof en> = {
   "message.cantEdit": "Tega sporočila ni mogoče urediti.",
   "message.notPoll": "To ni anketa.",
   "message.notEvent": "To ni dogodek.",
-  "message.notPayment": "To ni plačilna kartica.",
   "passkey.limit": "Shranite lahko največ {max} ključev za dostop. Če želite dodati novega, enega odstranite.",
   "passkey.failed": "Tega ključa za dostop ni bilo mogoče preveriti. Poskusite znova.",
   "passkey.notFound": "Ta ključ za dostop ni povezan z vašim računom.",

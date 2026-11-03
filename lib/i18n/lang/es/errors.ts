@@ -225,7 +225,6 @@ export const es: Translation<typeof en> = {
   "message.cantEdit": "Ese mensaje no se puede editar.",
   "message.notPoll": "Eso no es una encuesta.",
   "message.notEvent": "Eso no es un evento.",
-  "message.notPayment": "Eso no es un mensaje de pago.",
   "passkey.limit": "Puedes guardar hasta {max} llaves de acceso. Quita una para añadir otra.",
   "passkey.failed": "No se pudo comprobar esa llave de acceso. Inténtalo de nuevo.",
   "passkey.notFound": "Esa llave de acceso no está vinculada a tu cuenta.",

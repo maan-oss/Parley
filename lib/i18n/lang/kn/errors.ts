@@ -225,7 +225,6 @@ export const kn: Translation<typeof en> = {
   "message.cantEdit": "ಆ ಸಂದೇಶವನ್ನು ಸಂಪಾದಿಸಲಾಗದು.",
   "message.notPoll": "ಅದು ಸಮೀಕ್ಷೆ ಅಲ್ಲ.",
   "message.notEvent": "ಅದು ಕಾರ್ಯಕ್ರಮ ಅಲ್ಲ.",
-  "message.notPayment": "ಅದು ಪಾವತಿ ಕಾರ್ಡ್ ಅಲ್ಲ.",
   "passkey.limit": "ನೀವು ಗರಿಷ್ಠ {max} ಪಾಸ್‌ಕೀಗಳನ್ನು ಇರಿಸಬಹುದು. ಇನ್ನೊಂದನ್ನು ಸೇರಿಸಲು ಒಂದನ್ನು ತೆಗೆದುಹಾಕಿ.",
   "passkey.failed": "ಆ ಪಾಸ್‌ಕೀ ಪರಿಶೀಲಿಸಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
   "passkey.notFound": "ಆ ಪಾಸ್‌ಕೀ ನಿಮ್ಮ ಖಾತೆಗೆ ಲಿಂಕ್ ಆಗಿಲ್ಲ.",

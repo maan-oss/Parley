@@ -225,7 +225,6 @@ export const ms: Translation<typeof en> = {
   "message.cantEdit": "Mesej itu tidak boleh diedit.",
   "message.notPoll": "Itu bukan undian.",
   "message.notEvent": "Itu bukan acara.",
-  "message.notPayment": "Itu bukan kad pembayaran.",
   "passkey.limit": "Anda boleh menyimpan sehingga {max} kunci laluan. Alih keluar satu untuk menambah yang lain.",
   "passkey.failed": "Kunci laluan itu tidak dapat disemak. Cuba lagi.",
   "passkey.notFound": "Kunci laluan itu tidak dipautkan dengan akaun anda.",

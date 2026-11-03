@@ -212,7 +212,7 @@ try {
       if (await menu.waitFor({ timeout: 1500 }).then(() => true, () => false)) break;
     }
     const names = (await menu.getByRole("button").allInnerTexts()).map((s) => s.trim());
-    const want = ["Gallery", "Camera", "Location", "Contact", "Document", "Scan", "Audio", "Poll", "Event", "Payment", "Schedule"];
+    const want = ["Gallery", "Camera", "Location", "Contact", "Document", "Scan", "Audio", "Poll", "Event", "Schedule"];
     if (names.join("|") !== want.join("|")) throw new Error(names.join(", "));
     await A.keyboard.press("Escape");
     await menu.waitFor({ state: "detached", timeout: T });

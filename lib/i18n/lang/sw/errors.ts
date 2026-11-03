@@ -225,7 +225,6 @@ export const sw: Translation<typeof en> = {
   "message.cantEdit": "Ujumbe huo hauwezi kuhaririwa.",
   "message.notPoll": "Hiyo si kura.",
   "message.notEvent": "Hilo si tukio.",
-  "message.notPayment": "Hicho si kadi ya malipo.",
   "passkey.limit": "Unaweza kuweka passkey hadi {max}. Ondoa moja ili kuongeza nyingine.",
   "passkey.failed": "Passkey hiyo haikuweza kuthibitishwa. Jaribu tena.",
   "passkey.notFound": "Passkey hiyo haijaunganishwa na akaunti yako.",

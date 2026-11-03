@@ -233,7 +233,6 @@ export const ru: Translation<typeof en> = {
   "message.cantEdit": "Это сообщение нельзя редактировать.",
   "message.notPoll": "Это не опрос.",
   "message.notEvent": "Это не событие.",
-  "message.notPayment": "Это не платёжная карточка.",
   "passkey.limit": "Можно сохранить до {max} ключей доступа. Удалите один, чтобы добавить другой.",
   "passkey.failed": "Не удалось проверить этот ключ доступа. Попробуйте снова.",
   "passkey.notFound": "Этот ключ доступа не привязан к вашему аккаунту.",

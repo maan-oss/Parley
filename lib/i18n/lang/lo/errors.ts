@@ -225,7 +225,6 @@ export const lo: Translation<typeof en> = {
   "message.cantEdit": "ບໍ່ສາມາດແກ້ໄຂຂໍ້ຄວາມນັ້ນໄດ້.",
   "message.notPoll": "ອັນນັ້ນບໍ່ແມ່ນແບບສຳຫຼວດ.",
   "message.notEvent": "ອັນນັ້ນບໍ່ແມ່ນກິດຈະກຳ.",
-  "message.notPayment": "ນັ້ນບໍ່ແມ່ນບັດຊຳລະເງິນ.",
   "passkey.limit": "ທ່ານເກັບ passkey ໄດ້ສູງສຸດ {max} ອັນ. ລຶບໜຶ່ງອັນເພື່ອເພີ່ມອີກອັນ.",
   "passkey.failed": "ບໍ່ສາມາດກວດ passkey ນັ້ນໄດ້. ລອງອີກຄັ້ງ.",
   "passkey.notFound": "passkey ນັ້ນບໍ່ໄດ້ເຊື່ອມກັບບັນຊີຂອງທ່ານ.",

@@ -225,7 +225,6 @@ export const fil: Translation<typeof en> = {
   "message.cantEdit": "Hindi maaaring i-edit ang mensaheng iyon.",
   "message.notPoll": "Hindi poll iyon.",
   "message.notEvent": "Hindi event iyon.",
-  "message.notPayment": "Hindi iyan payment card.",
   "passkey.limit": "Hanggang {max} passkey lang ang maaaring itago. Mag-alis muna ng isa para makapagdagdag ng iba.",
   "passkey.failed": "Hindi ma-verify ang passkey na iyon. Subukan ulit.",
   "passkey.notFound": "Hindi naka-link sa iyong account ang passkey na iyon.",

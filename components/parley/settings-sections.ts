@@ -14,7 +14,6 @@ export const SECTION_TITLES: Record<string, Key> = {
   // The old Accessibility page: it is Appearance preferences now, so it shows that title (SECTION_PARENTS lights its row).
   accessibility: "settings.section.appearance",
   storage: "settings.section.storage",
-  payments: "settings.section.payments",
   // Opened from Your data, never from the list itself (SECTION_PARENTS).
   "manage-storage": "settings.section.manageStorage",
   // Opened from Chats (SECTION_PARENTS).

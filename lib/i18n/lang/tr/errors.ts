@@ -225,7 +225,6 @@ export const tr: Translation<typeof en> = {
   "message.cantEdit": "Bu mesaj düzenlenemez.",
   "message.notPoll": "Bu bir anket değil.",
   "message.notEvent": "Bu bir etkinlik değil.",
-  "message.notPayment": "Bu bir ödeme kartı değil.",
   "passkey.limit": "En fazla {max} geçiş anahtarı tutabilirsiniz. Yenisini eklemek için birini kaldırın.",
   "passkey.failed": "Bu geçiş anahtarı doğrulanamadı. Yeniden deneyin.",
   "passkey.notFound": "Bu geçiş anahtarı hesabınıza bağlı değil.",

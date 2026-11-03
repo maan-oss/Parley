@@ -225,7 +225,6 @@ export const te: Translation<typeof en> = {
   "message.cantEdit": "ఆ మెసేజ్‌ను ఎడిట్ చేయలేము.",
   "message.notPoll": "అది పోల్ కాదు.",
   "message.notEvent": "అది ఈవెంట్ కాదు.",
-  "message.notPayment": "అది పేమెంట్ కార్డ్ కాదు.",
   "passkey.limit": "మీరు గరిష్ఠంగా {max} పాస్‌కీలు ఉంచుకోవచ్చు. మరొకటి జోడించడానికి ఒకటి తీసేయండి.",
   "passkey.failed": "ఆ పాస్‌కీని తనిఖీ చేయలేకపోయాం. మళ్ళీ ప్రయత్నించండి.",
   "passkey.notFound": "ఆ పాస్‌కీ మీ ఖాతాతో లింక్ కాలేదు.",

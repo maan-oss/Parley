@@ -225,7 +225,6 @@ export const pa: Translation<typeof en> = {
   "message.cantEdit": "ਇਹ ਸੁਨੇਹਾ ਸੋਧਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ।",
   "message.notPoll": "ਇਹ ਪੋਲ ਨਹੀਂ ਹੈ।",
   "message.notEvent": "ਇਹ ਇਵੈਂਟ ਨਹੀਂ ਹੈ।",
-  "message.notPayment": "ਇਹ ਪੇਮੈਂਟ ਕਾਰਡ ਨਹੀਂ ਹੈ।",
   "passkey.limit": "ਤੁਸੀਂ ਵੱਧ ਤੋਂ ਵੱਧ {max} ਪਾਸਕੀ ਰੱਖ ਸਕਦੇ ਹੋ। ਇੱਕ ਹੋਰ ਜੋੜਨ ਲਈ ਕੋਈ ਇੱਕ ਹਟਾਓ।",
   "passkey.failed": "ਇਹ ਪਾਸਕੀ ਜਾਂਚੀ ਨਹੀਂ ਜਾ ਸਕੀ। ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
   "passkey.notFound": "ਇਹ ਪਾਸਕੀ ਤੁਹਾਡੇ ਖਾਤੇ ਨਾਲ ਜੁੜੀ ਨਹੀਂ ਹੈ।",

@@ -225,7 +225,6 @@ export const af: Translation<typeof en> = {
   "message.cantEdit": "Daardie boodskap kan nie gewysig word nie.",
   "message.notPoll": "Dit is nie ’n peiling nie.",
   "message.notEvent": "Dit is nie ’n geleentheid nie.",
-  "message.notPayment": "Dit is nie ’n betaalkaart nie.",
   "passkey.limit": "U kan tot {max} passkeys hou. Verwyder een om ’n ander by te voeg.",
   "passkey.failed": "Daardie passkey kon nie nagegaan word nie. Probeer weer.",
   "passkey.notFound": "Daardie passkey is nie aan u rekening gekoppel nie.",

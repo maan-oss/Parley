@@ -225,7 +225,6 @@ export const da: Translation<typeof en> = {
   "message.cantEdit": "Den besked kan ikke redigeres.",
   "message.notPoll": "Det er ikke en afstemning.",
   "message.notEvent": "Det er ikke en begivenhed.",
-  "message.notPayment": "Det er ikke et betalingskort.",
   "passkey.limit": "Du kan have op til {max} adgangsnøgler. Fjern en for at tilføje en anden.",
   "passkey.failed": "Den adgangsnøgle kunne ikke kontrolleres. Prøv igen.",
   "passkey.notFound": "Den adgangsnøgle er ikke knyttet til din konto.",

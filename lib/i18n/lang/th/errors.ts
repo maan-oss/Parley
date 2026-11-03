@@ -225,7 +225,6 @@ export const th: Translation<typeof en> = {
   "message.cantEdit": "ไม่สามารถแก้ไขข้อความนั้นได้",
   "message.notPoll": "นั่นไม่ใช่โพล",
   "message.notEvent": "นั่นไม่ใช่กิจกรรม",
-  "message.notPayment": "นั่นไม่ใช่บัตรชำระเงิน",
   "passkey.limit": "คุณเก็บพาสคีย์ได้สูงสุด {max} รายการ กรุณานำออกหนึ่งรายการก่อนเพิ่มรายการใหม่",
   "passkey.failed": "ตรวจสอบพาสคีย์นั้นไม่ได้ กรุณาลองอีกครั้ง",
   "passkey.notFound": "พาสคีย์นั้นไม่ได้เชื่อมกับบัญชีของคุณ",

@@ -228,7 +228,6 @@ export const ga: Translation<typeof en> = {
   "message.cantEdit": "Ní féidir an teachtaireacht sin a chur in eagar.",
   "message.notPoll": "Ní suirbhé é sin.",
   "message.notEvent": "Ní imeacht é sin.",
-  "message.notPayment": "Ní cárta íocaíochta é sin.",
   "passkey.limit": "Is féidir leat suas le {max} eochair phasfhocail a choinneáil. Bain ceann chun ceann eile a chur leis.",
   "passkey.failed": "Níorbh fhéidir an eochair phasfhocail sin a sheiceáil. Bain triail eile as.",
   "passkey.notFound": "Níl an eochair phasfhocail sin nasctha le do chuntas.",

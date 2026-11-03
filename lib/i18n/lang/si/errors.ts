@@ -225,7 +225,6 @@ export const si: Translation<typeof en> = {
   "message.cantEdit": "එම පණිවිඩය සංස්කරණය කළ නොහැක.",
   "message.notPoll": "එය ඡන්ද විමසීමක් නොවේ.",
   "message.notEvent": "එය සිදුවීමක් නොවේ.",
-  "message.notPayment": "එය ගෙවීම් කාඩ්පතක් නොවේ.",
   "passkey.limit": "ඔබට පාස්කී {max} දක්වා තබා ගත හැක. තවත් එකක් එක් කිරීමට එකක් ඉවත් කරන්න.",
   "passkey.failed": "එම පාස්කී පරීක්ෂා කළ නොහැකි විය. නැවත උත්සාහ කරන්න.",
   "passkey.notFound": "එම පාස්කී ඔබේ ගිණුමට සම්බන්ධ කර නැත.",

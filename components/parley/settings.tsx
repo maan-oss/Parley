@@ -89,17 +89,15 @@ import * as motion from "motion/react-m";
 import { AnimatePresence } from "motion/react";
 
 // The parts of Settings that only one section or one sheet uses load when first needed, so the Settings screen itself loads
-// light: payments (UPI), storage, Meet, linking a device and the QR code. They are fetched once Settings has settled
+// light: storage, Meet, linking a device and the QR code. They are fetched once Settings has settled
 // (SettingsFrame), so opening one doesn't wait. A sheet is drawn from the first time it opens, and kept after, so it can
 // animate away when it closes.
-const loadPayments = () => import("./payments");
 const loadStorage = () => import("./storage-manager");
 const loadMeet = () => import("./meet-editors");
 const loadDeviceLink = () => import("./device-link");
 const loadQr = () => import("./qr-code");
 const loadFamily = () => import("./family");
 const loadBusiness = () => import("./business-tools");
-const PaymentsSettings = dynamic(() => loadPayments().then((m) => m.PaymentsSettings));
 const BusinessSettings = dynamic(() => loadBusiness().then((m) => m.BusinessSettings));
 const ManageStorage = dynamic(() => loadStorage().then((m) => m.ManageStorage));
 const MeetSettings = dynamic(() => loadMeet().then((m) => m.MeetSettings));
@@ -112,7 +110,7 @@ function LinkDeviceSheet(props: ComponentProps<typeof DeviceLink.LinkDeviceSheet
 function QrCodeSheet(props: ComponentProps<typeof Qr.QrCodeSheet>) {
   return useLatch(props.open) ? <LazyQr {...props} /> : null;
 }
-const preloadSettingsParts = () => Promise.all([loadStorage(), loadMeet(), loadDeviceLink(), loadQr(), loadPayments(), loadFamily(), loadBusiness()]);
+const preloadSettingsParts = () => Promise.all([loadStorage(), loadMeet(), loadDeviceLink(), loadQr(), loadFamily(), loadBusiness()]);
 
 // ----- Shared helpers -----
 
@@ -420,8 +418,6 @@ function SectionBody({ section }: { section: string }) {
       return <AppearanceSection />;
     case "storage":
       return <StorageSection />;
-    case "payments":
-      return <PaymentsSettings />;
     case "business":
       return <BusinessSettings />;
     case "help":

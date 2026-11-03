@@ -225,7 +225,6 @@ export const ha: Translation<typeof en> = {
   "message.cantEdit": "Ba a iya gyara wannan saƙon ba.",
   "message.notPoll": "Wannan ba zaɓe ba ne.",
   "message.notEvent": "Wannan ba taro ba ne.",
-  "message.notPayment": "Wannan ba katin biyan kuɗi ba ne.",
   "passkey.limit": "Za ku iya riƙe maɓallan shiga har {max}. Ku cire ɗaya don ƙara wani.",
   "passkey.failed": "Ba a iya tantance wannan maɓallin shiga ba. Ku sake gwadawa.",
   "passkey.notFound": "Wannan maɓallin shiga ba a haɗa shi da asusunku ba.",

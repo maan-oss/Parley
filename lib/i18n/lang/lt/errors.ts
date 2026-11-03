@@ -228,7 +228,6 @@ export const lt: Translation<typeof en> = {
   "message.cantEdit": "Šios žinutės negalima redaguoti.",
   "message.notPoll": "Tai ne apklausa.",
   "message.notEvent": "Tai ne įvykis.",
-  "message.notPayment": "Tai nėra mokėjimo kortelė.",
   "passkey.limit": "Galite turėti iki {max} slaptažodžio raktų. Pašalinkite vieną, kad pridėtumėte kitą.",
   "passkey.failed": "Šio slaptažodžio rakto nepavyko patikrinti. Bandykite dar kartą.",
   "passkey.notFound": "Šis slaptažodžio raktas nesusietas su jūsų paskyra.",

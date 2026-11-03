@@ -225,7 +225,6 @@ export const fi: Translation<typeof en> = {
   "message.cantEdit": "Tätä viestiä ei voi muokata.",
   "message.notPoll": "Tämä ei ole kysely.",
   "message.notEvent": "Tämä ei ole tapahtuma.",
-  "message.notPayment": "Tämä ei ole maksukortti.",
   "passkey.limit": "Voitte tallentaa enintään {max} pääsyavainta. Poista yksi, jotta voitte lisätä toisen.",
   "passkey.failed": "Pääsyavainta ei voitu tarkistaa. Yritä uudelleen.",
   "passkey.notFound": "Tämä pääsyavain ei ole linkitetty tiliinne.",

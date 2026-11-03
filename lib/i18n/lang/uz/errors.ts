@@ -225,7 +225,6 @@ export const uz: Translation<typeof en> = {
   "message.cantEdit": "Bu xabarni tahrirlab bo‘lmaydi.",
   "message.notPoll": "Bu so‘rovnoma emas.",
   "message.notEvent": "Bu tadbir emas.",
-  "message.notPayment": "Bu to‘lov kartasi emas.",
   "passkey.limit": "Siz {max} tagacha passkey saqlashingiz mumkin. Yangisini qo‘shish uchun birortasini olib tashlang.",
   "passkey.failed": "Bu passkey tekshirilmadi. Qayta urinib ko‘ring.",
   "passkey.notFound": "Bu passkey hisobingizga bog‘lanmagan.",

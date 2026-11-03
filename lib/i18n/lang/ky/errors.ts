@@ -225,7 +225,6 @@ export const ky: Translation<typeof en> = {
   "message.cantEdit": "Бул билдирүүнү өзгөртүүгө болбойт.",
   "message.notPoll": "Бул сурамжылоо эмес.",
   "message.notEvent": "Бул иш-чара эмес.",
-  "message.notPayment": "Бул төлөм картасы эмес.",
   "passkey.limit": "Сиз {max} passkey'ге чейин сактай аласыз. Башкасын кошуу үчүн бирин алып салыңыз.",
   "passkey.failed": "Бул passkey текшерилген жок. Кайра аракет кылыңыз.",
   "passkey.notFound": "Бул passkey сиздин аккаунтуңузга байланган эмес.",

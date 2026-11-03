@@ -1662,8 +1662,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
   );
 }
 
-// A message that can be sent on: not view once, not a live location, not a status mention note, readable on this device, and not deleted. A payment card
-// isn't either: passed on, it would ask other people to pay someone they never dealt with.
+// A message that can be sent on: not view once, not a live location, not a status mention note, readable on this device, and not deleted. A card from before payments were removed is never passed on.
 // The chat's picture, drawn behind the messages. A new picture fades in over the old one, which fades out underneath, so
 // a change is a soft blend rather than a jump.
 function StageWallpaper({ id, css, reduce }: { id: string; css: string; reduce: boolean }) {
@@ -1684,7 +1683,7 @@ function StageWallpaper({ id, css, reduce }: { id: string; css: string; reduce: 
 }
 
 function forwardable(m: Message): boolean {
-  return !m.deleted && !m.meta.viewOnce && !m.meta.live && !m.meta.undecryptable && !m.meta.statusMention && m.kind !== "system" && m.kind !== "payment";
+  return !m.deleted && !m.meta.viewOnce && !m.meta.live && !m.meta.undecryptable && !m.meta.statusMention && m.kind !== "system" && (m.kind as string) !== "payment";
 }
 
 // A forwarded message is a new message made of the original's content only, sealed for the new chat like anything

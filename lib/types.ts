@@ -1,6 +1,5 @@
 import type { Lang } from "./i18n/languages";
 import type { MeetProfile } from "./meet";
-import type { PayCard } from "./pay";
 import type { BusinessCard, ChatLabel, ProductCard, QuickReply } from "./business";
 
 export type Id = string;
@@ -17,7 +16,6 @@ export type MessageKind =
   | "album"
   | "video"
   | "event"
-  | "payment"
   // A pin or unpin of another message in the chat (lib/pins.ts). Sealed like any message, so the server never learns which
   // message is pinned. Shown as "Ada pinned a message", or not at all for an unpin.
   | "pin"
@@ -211,11 +209,6 @@ export interface Meta {
   // Each person's reaction to an encrypted message, sealed with its reaction key. The server keeps these in each copy and never
   // reads them; the browser opens them into the message's `reactions`.
   reacts?: Record<Id, string>;
-  // A UPI payment card (lib/pay.ts): who should pay whom, how much and for what. Sealed in the message with its key (`key`).
-  pay?: PayCard;
-  // What each person has said on a payment card (paid, received, their UPI ID…), each sealed with the card's key
-  // (lib/e2e/pay.ts). The server keeps these in each copy and never reads them, as it does a poll's votes.
-  payStates?: Record<Id, string>;
   // A built-in sticker's id (lib/stickers.ts). A sticker of the sender's own is a picture instead (src, w and h).
   sticker?: string;
   // A sticker of the sender's own that moves: an animated WebP (`anim`), or, where the browser can't write one, a short
@@ -769,9 +762,6 @@ export interface Settings {
   allowCameraEffects?: boolean;
   // Settings → Appearance → Haptics: taps you can feel (lib/haptics.ts). On unless turned off. Reduce motion leaves it as it is.
   haptics?: boolean;
-  // Settings → Payments: your UPI ID, the name shown with it and whether to show its QR code, sealed under the account's
-  // vault key (lib/e2e/pay.ts), so only your own devices can open it. "" or missing when none is saved.
-  payCipher?: string;
   // Settings → Storage and data → Power saving: stickers show their still, video messages don't loop, motion is turned
   // down and surfaces are solid instead of blurred glass. "auto" turns it on while the battery is below 20% and not
   // charging, where the browser says (components/parley/power.tsx).

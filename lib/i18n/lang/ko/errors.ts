@@ -225,7 +225,6 @@ export const ko: Translation<typeof en> = {
   "message.cantEdit": "그 메시지는 수정할 수 없어요.",
   "message.notPoll": "투표가 아니에요.",
   "message.notEvent": "일정이 아니에요.",
-  "message.notPayment": "결제 카드가 아니에요.",
   "passkey.limit": "패스키는 최대 {max}개까지 저장할 수 있어요. 하나를 삭제한 뒤 추가하세요.",
   "passkey.failed": "그 패스키를 확인하지 못했어요. 다시 시도하세요.",
   "passkey.notFound": "그 패스키는 내 계정에 연결되어 있지 않아요.",

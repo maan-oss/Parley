@@ -331,7 +331,6 @@ const OPTIMISTIC = new Set<Op["type"]>([
   "react",
   "edit",
   "vote",
-  "payState",
   "rsvp",
   "delete",
   "star",

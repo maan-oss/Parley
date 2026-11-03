@@ -225,7 +225,6 @@ export const ps: Translation<typeof en> = {
   "message.cantEdit": "دا پیغام سم نشي کېدای.",
   "message.notPoll": "دا رایه ګیري نه ده.",
   "message.notEvent": "دا پېښه نه ده.",
-  "message.notPayment": "دا د تادیې کارت نه دی.",
   "passkey.limit": "تاسو تر {max} پاسکیو پورې ساتلی شئ. یوه لرې کړئ ترڅو بله اضافه کړئ.",
   "passkey.failed": "دا پاسکي ونشو ازمویل شي. بیا هڅه وکړئ.",
   "passkey.notFound": "دا پاسکي ستاسو حساب سره نه ده نښلېدلې.",

@@ -225,7 +225,6 @@ export const he: Translation<typeof en> = {
   "message.cantEdit": "אי אפשר לערוך את ההודעה הזו.",
   "message.notPoll": "זו אינה סקר.",
   "message.notEvent": "זה אינו אירוע.",
-  "message.notPayment": "זה לא כרטיס תשלום.",
   "passkey.limit": "אפשר לשמור עד {max} מפתחות גישה. הסר אחד כדי להוסיף עוד.",
   "passkey.failed": "לא הצלחנו לאמת את מפתח הגישה הזה. נסה שוב.",
   "passkey.notFound": "מפתח הגישה הזה אינו מקושר לחשבון שלך.",
