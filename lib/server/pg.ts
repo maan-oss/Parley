@@ -200,6 +200,16 @@ export async function exec(text: string): Promise<void> {
   await connect().unsafe(text);
 }
 
+// Runs SQL that has no parameters in one transaction, after taking a Postgres advisory lock with the given key. Two server
+// processes that start at once take turns on it: the second waits for the first to commit, then finds the schema in place.
+// Without the lock both run the schema's ALTER statements together and deadlock.
+export async function execLocked(lockKey: number, text: string): Promise<void> {
+  await connect().begin(async (trx) => {
+    await trx`SELECT pg_advisory_xact_lock(${lockKey})`;
+    await trx.unsafe(text);
+  });
+}
+
 // Closes the connection. Scripts and tests call it when they finish.
 export async function close(): Promise<void> {
   if (!g.__parleySql) return;

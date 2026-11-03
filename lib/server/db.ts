@@ -1,5 +1,8 @@
-import { exec } from "./pg";
+import { execLocked } from "./pg";
 import { moveLegacyMedia } from "./blobs";
+
+// The key of the advisory lock that serializes schema changes across server processes ("parl" in ASCII).
+const SCHEMA_LOCK = 0x7061726c;
 
 // The schema of the Postgres database. A new database gets every table and column here; `migrate()` runs at start-up and
 // does nothing when the tables already exist. Integers are BIGINT (timestamps are milliseconds). File bytes are not kept
@@ -1125,9 +1128,10 @@ export const SCHEMA = `
 let migrated: Promise<void> | undefined;
 
 // Creates every table and index the server needs, and moves any file bytes an older database kept in its rows out to
-// files. Safe to call again, and concurrent callers share one run.
+// files. Safe to call again, and concurrent callers share one run. Server processes that start together take turns on
+// the schema (see execLocked), so two of them never deadlock on it.
 export function migrate(): Promise<void> {
-  migrated ??= exec(SCHEMA)
+  migrated ??= execLocked(SCHEMA_LOCK, SCHEMA)
     .then(() => moveLegacyMedia())
     .then(() => undefined)
     .catch((err) => {
