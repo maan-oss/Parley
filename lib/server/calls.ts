@@ -686,8 +686,8 @@ function tabOf(tab: unknown): string | undefined {
 // call there, as WhatsApp's call transfer does: the tab they were in is told, and leaves the call.
 async function enterRoom(grp: LiveGroup, userId: string, plain: boolean, tab?: string): Promise<GroupJoin> {
   const callId = grp.id;
-  const rejoining = grp.members.has(userId);
-  const before = grp.members.get(userId)?.tab;
+  let rejoining = grp.members.has(userId);
+  let before = grp.members.get(userId)?.tab;
   const meshing = grp.mode === "mesh" || plain;
   const cap = meshing ? Math.min(MESH_MAX, callMax()) : callMax();
   if (!rejoining) {
@@ -711,7 +711,10 @@ async function enterRoom(grp: LiveGroup, userId: string, plain: boolean, tab?: s
   // People in a call link's room may share no chat, so each side gets the other's profile (as their
   // privacy allows) before the call links them, and the tiles show names rather than "Someone".
   if (grp.link) await introduce(userId, [...grp.members.keys()].filter((id) => id !== userId));
-  // The waits above let others act: the room and the person are checked again before the join is recorded.
+  // The waits above let others act: the room and the person are checked again before the join is recorded. A second join
+  // from the same person that got in during those waits is a rejoin now, so it is taken as one, not as a new join.
+  rejoining = grp.members.has(userId);
+  before = grp.members.get(userId)?.tab;
   if (!rejoining) {
     if (busy(userId)) return failure("calls.busy");
     if (grp.members.size >= cap) return failure("calls.full", { count: cap });
