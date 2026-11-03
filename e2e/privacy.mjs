@@ -62,6 +62,33 @@ async function waitFlag(chatId, value) {
 }
 
 const bubble = (page, text) => page.locator("[data-bubble]").filter({ hasText: text }).last();
+// Retries a check until it passes or the time runs out: a page learns the chat's flag over sync a moment after it opens.
+async function until(check, ms = T) {
+  const end = Date.now() + ms;
+  for (;;) {
+    if (await check()) return true;
+    if (Date.now() > end) return false;
+    await new Promise((r) => setTimeout(r, 300));
+  }
+}
+// Opens a message's context menu and reports whether it offers the item; the menu is closed again.
+async function messageMenuHas(page, name) {
+  await bubble(page, "Keep this private").click({ button: "right" });
+  await page.getByRole("menu").waitFor({ timeout: T });
+  const found = (await page.getByRole("menuitem", { name, exact: true }).count()) === 1;
+  await page.keyboard.press("Escape");
+  await page.getByRole("menu").waitFor({ state: "detached", timeout: T });
+  return found;
+}
+// Opens the chat's More options menu and reports whether it offers the item; the menu is closed again.
+async function moreMenuHas(page, name) {
+  await page.getByRole("button", { name: "More options", exact: true }).click();
+  await page.getByRole("menu").waitFor({ timeout: T });
+  const found = (await page.getByRole("menuitem", { name, exact: true }).count()) === 1;
+  await page.keyboard.press("Escape");
+  await page.getByRole("menu").waitFor({ state: "detached", timeout: T });
+  return found;
+}
 // The page is drawn on the server first, so a click that lands before React has attached the switch's handler does
 // nothing. Wait for the handler.
 const hydrated = (loc) =>
@@ -127,22 +154,17 @@ try {
   log((await flagOf(chatA)) === 1, "Ann turns advanced chat privacy on, and the server keeps it");
   await shot(A, "1-a-on.png");
 
-  // Ben's side follows: no Forward on a message, no Export chat, and the switch shows on.
-  await B.goto(`${BASE}/chats/${chatB}`);
-  await bubble(B, "Keep this private").waitFor({ timeout: T });
-  await bubble(B, "Keep this private").click({ button: "right" });
-  await B.getByRole("menu").waitFor({ timeout: T });
-  log((await B.getByRole("menuitem", { name: "Forward", exact: true }).count()) === 0, "with it on, Ben can't forward the message");
-  await B.keyboard.press("Escape");
-  await B.getByRole("button", { name: "More options", exact: true }).click();
-  await B.getByRole("menu").waitFor({ timeout: T });
-  log((await B.getByRole("menuitem", { name: "Export chat", exact: true }).count()) === 0, "with it on, the chat has no Export chat");
-  await B.keyboard.press("Escape");
+  // Ben's side follows: the switch shows on, no Forward on a message, and no Export chat. His page learns the flag over
+  // sync a moment after it opens, so the switch is waited for first and the menus are retried until they show it.
   await B.goto(`${BASE}/chats/${chatB}/info`);
   const switchB = B.getByRole("switch", { name: "Chat privacy", exact: true });
   await switchB.waitFor({ timeout: T });
-  await B.waitForFunction(() => document.querySelector('[role="switch"][aria-label="Chat privacy"]')?.getAttribute("aria-checked") === "true", null, { timeout: 8000 });
+  await B.waitForFunction(() => document.querySelector('[role="switch"][aria-label="Chat privacy"]')?.getAttribute("aria-checked") === "true", null, { timeout: T });
   log(true, "Ben's chat info shows the switch on");
+  await B.goto(`${BASE}/chats/${chatB}`);
+  await bubble(B, "Keep this private").waitFor({ timeout: T });
+  log(await until(async () => !(await messageMenuHas(B, "Forward"))), "with it on, Ben can't forward the message");
+  log(await until(async () => !(await moreMenuHas(B, "Export chat"))), "with it on, the chat has no Export chat");
 
   // Download my data: the chat is listed, and its messages are left out while the setting is on.
   const exportedChat = async (id) => {
@@ -160,15 +182,15 @@ try {
 
   // Turning it off brings Forward and Export back.
   await A.goto(`${BASE}/chats/${chatA}/info`);
-  await hydrated(A.getByRole("switch", { name: "Chat privacy", exact: true }));
-  await A.getByRole("switch", { name: "Chat privacy", exact: true }).click();
+  const offSwitch = A.getByRole("switch", { name: "Chat privacy", exact: true });
+  await hydrated(offSwitch);
+  // Ann's page shows the stored state once it has synced: wait until the switch shows on, so the click turns it off.
+  await A.waitForFunction(() => document.querySelector('[role="switch"][aria-label="Chat privacy"]')?.getAttribute("aria-checked") === "true", null, { timeout: T });
+  await offSwitch.click();
   await waitFlag(chatA, 0);
   await B.goto(`${BASE}/chats/${chatB}`);
   await bubble(B, "Keep this private").waitFor({ timeout: T });
-  await bubble(B, "Keep this private").click({ button: "right" });
-  await B.getByRole("menu").waitFor({ timeout: T });
-  const forwardBack = await B.getByRole("menuitem", { name: "Forward", exact: true }).waitFor({ timeout: T }).then(() => true, () => false);
-  log(forwardBack, "turned off, Forward is back");
+  log(await until(() => messageMenuHas(B, "Forward")), "turned off, Forward is back");
   {
     const { ok, chat: exported } = await exportedChat(chatA);
     log(ok && !exported?.advancedPrivacy && exported.messagesLeftOut === undefined && exported.messages?.length > 0, "turned off, Download my data includes the chat's messages again", exported ? `${exported.messages?.length} messages` : "chat missing");
