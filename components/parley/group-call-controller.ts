@@ -1192,6 +1192,12 @@ export class GroupCallController {
           consumer.close();
           return;
         }
+        // Their left event came while this consume was on its way: they stay left, so nothing is received from them.
+        if (!this.view.peers.some((p) => p.id === userId)) {
+          consumer.close();
+          this.seen.delete(producerId);
+          continue;
+        }
         // Frames are decrypted with the sender's key before the browser decodes them.
         const receiver = consumer.rtpReceiver;
         if (!receiver) {
@@ -1200,7 +1206,7 @@ export class GroupCallController {
         }
         receiver.transform = new RTCRtpScriptTransform(this.frames(), { mode: "decrypt", senderId: userId });
         this.consumers.set(producerId, { userId, consumer });
-        this.upsertPeer(userId, { stream: this.streamOf(userId), connected: true, failed: false });
+        this.updatePeer(userId, { stream: this.streamOf(userId), connected: true, failed: false });
       } catch {
         this.seen.delete(producerId);
       }
