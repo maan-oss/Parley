@@ -337,7 +337,14 @@ try {
   );
   await check(
     (async () => {
-      const m = await swatches.evaluate((el) => ({ sw: el.scrollWidth, cw: el.clientWidth, right: el.getBoundingClientRect().right, vw: innerWidth, page: document.documentElement.scrollWidth, mask: getComputedStyle(el).maskImage || getComputedStyle(el).webkitMaskImage }));
+      // The fade is set when the row is measured, a moment after it is drawn, so wait for it (up to the usual time).
+      const measure = () => swatches.evaluate((el) => ({ sw: el.scrollWidth, cw: el.clientWidth, right: el.getBoundingClientRect().right, vw: innerWidth, page: document.documentElement.scrollWidth, mask: getComputedStyle(el).maskImage || getComputedStyle(el).webkitMaskImage }));
+      const end = Date.now() + T;
+      let m = await measure();
+      while (!/transparent|rgba\(0, 0, 0, 0\)/.test(m.mask) && Date.now() < end) {
+        await B.waitForTimeout(100);
+        m = await measure();
+      }
       if (!(m.sw > m.cw) || m.right > m.vw || m.page > m.vw) throw new Error(JSON.stringify(m));
       if (!m.mask.includes("transparent") && !m.mask.includes("rgba(0, 0, 0, 0)")) throw new Error(`no fade: ${m.mask}`);
     })(),
