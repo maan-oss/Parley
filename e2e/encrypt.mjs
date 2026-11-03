@@ -131,14 +131,22 @@ async function localStoreRows(page) {
       const db = req.result;
       const names = [...db.objectStoreNames];
       const counts = {};
-      if (names.length === 0) return resolve(counts);
+      // Closed when read: an open connection left here would hold the database for the page's life, and a later delete or
+      // version change of it would queue behind it.
+      if (names.length === 0) {
+        db.close();
+        return resolve(counts);
+      }
       const tx = db.transaction(names, "readonly");
       let pending = names.length;
       for (const name of names) {
         const r = tx.objectStore(name).count();
         r.onsuccess = () => {
           counts[name] = r.result;
-          if (--pending === 0) resolve(counts);
+          if (--pending === 0) {
+            db.close();
+            resolve(counts);
+          }
         };
       }
     };
@@ -187,15 +195,26 @@ async function waitForDevices(who, n, page) {
   if (count < n) throw new Error(`${who.name} has ${count} devices, expected ${n}`);
   if (!page) return;
   for (let i = 0; i < 150; i++) {
-    const saved = await page.evaluate(() => new Promise((resolve) => {
+    // Each read closes its connection, and is capped: an open that waits on a database still being deleted is retried next time.
+    const read = page.evaluate(() => new Promise((resolve) => {
       const req = indexedDB.open("parley-e2e", 1);
       req.onerror = () => resolve(false);
+      req.onblocked = () => resolve(false);
       req.onsuccess = () => {
-        const r = req.result.transaction("kv", "readonly").objectStore("kv").get("registered");
-        r.onsuccess = () => resolve(!!r.result);
-        r.onerror = () => resolve(false);
+        const db = req.result;
+        const r = db.transaction("kv", "readonly").objectStore("kv").get("registered");
+        r.onsuccess = () => {
+          db.close();
+          resolve(!!r.result);
+        };
+        r.onerror = () => {
+          db.close();
+          resolve(false);
+        };
       };
     })).catch(() => false);
+    const cap = new Promise((resolve) => setTimeout(() => resolve(false), 5000));
+    const saved = await Promise.race([read, cap]);
     if (saved) return;
     await new Promise((r) => setTimeout(r, 200));
   }
