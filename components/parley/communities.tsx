@@ -5,7 +5,7 @@ import { useEffect, useEffectEvent, useRef, useState, type FormEvent, type React
 import * as motion from "motion/react-m";
 import { ArrowLeft, Megaphone, Users, LogOut, Plus, Hash, Globe, Lock, UserPlus, CalendarDays, Layers, Pencil } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
-import { discoverCommunities, groupsInCommunity, joinCommunity, newCommunity, addCommunityGroup, communityDetails, groupsToAdd, removeCommunityGroup, updateCommunity } from "@/app/actions";
+import { discoverCommunities, joinCommunity, newCommunity, addCommunityGroup, communityDetails, groupsToAdd, removeCommunityGroup, updateCommunity } from "@/app/actions";
 import { newAnnouncementId, rememberGroupKey, sealCommunityEdit, sealNewCommunity } from "@/lib/e2e/group";
 import { hueFor, hueGradient } from "@/lib/hues";
 import { sameDay } from "@/lib/format";

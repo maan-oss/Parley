@@ -19,7 +19,7 @@ import type { User } from "@/lib/types";
 import { useI18n } from "./i18n";
 import { useApp } from "./provider";
 import { cancelBump, notNow, saveMatch, set, startBump, usePhase } from "./bump-store";
-import { Avatar, Button, EASE, spring, settleSpring, sheetSpring, useIsDesktop, useLayer, useMounted } from "./ui";
+import { Avatar, Button, EASE, settleSpring, sheetSpring, useIsDesktop, useLayer, useMounted } from "./ui";
 import { PosterReveal } from "./bump-poster";
 
 // The size of a card in the match, and the moments of the bump in milliseconds from the match: the contact, the

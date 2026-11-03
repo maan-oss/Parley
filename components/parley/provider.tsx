@@ -1210,7 +1210,7 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
       }
       setCopyReady(true);
     });
-  }, [queueInbound, reopenWaiting]);
+  }, [queueInbound, reopenWaiting, resync]);
 
   // The copy on the device follows the state: written a moment after it changes (all changes of a burst at once), and at
   // once when the app goes out of sight, since a phone may close it then.
@@ -1533,7 +1533,7 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
       document.removeEventListener("visibilitychange", checkIn);
       for (const t of timers.values()) clearTimeout(t);
     };
-  }, [clientId, controller, dropTyper, groupController, notifyIncoming, queueInbound, noteOp, refreshRequests, reopenWaiting, router, showAlert, setLinkUp, syncDelta, toast]);
+  }, [clientId, controller, dropTyper, groupController, notifyIncoming, queueInbound, noteOp, refreshRequests, reopenWaiting, router, showAlert, setLinkUp, syncDelta, resync, toast]);
 
   // Uploads that stopped for want of a network carry on, from the next part the server doesn't have, once the server can
   // be reached. One paused in the meantime stays paused.
