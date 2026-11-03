@@ -39,7 +39,7 @@ try {
 
   // 1. The order of the fields: what's needed first, the optional phone number last.
   const order = await page.locator("form input").evaluateAll((els) => els.map((e) => e.id));
-  log(JSON.stringify(order) === JSON.stringify(["auth-name", "auth-handle", "auth-password", "auth-phone"]), "sign-up asks for name, username and password, then the optional phone number", order.join(", "));
+  log(JSON.stringify(order) === JSON.stringify(["auth-name", "auth-handle", "auth-password", "auth-birthDate", "auth-phone"]), "sign-up asks for name, username, password and date of birth, then the optional phone number", order.join(", "));
 
   // 2. Nothing is flagged for a field that was never touched, even when it's passed over.
   await page.getByLabel("Your name", { exact: true }).focus();
@@ -99,6 +99,7 @@ try {
   await page.getByLabel("Your name", { exact: true }).fill(ANA.name);
   await page.getByLabel("Username", { exact: true }).fill(ANA.handle);
   await page.getByLabel("Password", { exact: true }).fill(ANA.pw);
+  await page.locator("#auth-birthDate").fill("2000-01-01");
   await page.locator("form button[type=submit]").click();
   // The code is drawn as four groups in a plate whose label is the code with spaces for its dashes.
   const plate = page.locator('div[role="group"][dir="ltr"]').filter({ has: page.locator("li") }).first();

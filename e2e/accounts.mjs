@@ -56,6 +56,7 @@ async function fillSignUp(page, scope, who) {
   await scope.getByLabel("Your name", { exact: true }).fill(who.name);
   await scope.getByLabel("Username", { exact: true }).fill(who.handle);
   await scope.getByLabel("Password", { exact: true }).fill(who.pw);
+  await scope.locator("#auth-birthDate").fill("2000-01-01");
   await scope.locator("form button[type=submit]").click();
   await scope.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup", { timeout: T });
@@ -189,8 +190,11 @@ try {
   await settled(second);
   await switchTo(me, ADA, adaId);
   log(true, "switching to Ada loads her account");
-  let list = await chatListText(me);
-  log(list.includes(`reply to Ada ${R}`) && !list.includes(`reply to Bea ${R}`) && !list.includes(`hello from Bea ${R}`), "Ada sees only her own chats");
+  // The list loads after the switch; it must show Ada's chats and none of Bea's once it has.
+  await check("Ada sees only her own chats", until("Ada's chats to load", async () => {
+    const l = await chatListText(me);
+    return l.includes(`reply to Ada ${R}`) && !l.includes(`reply to Bea ${R}`) && !l.includes(`hello from Bea ${R}`);
+  }));
   await check(
     "another tab of the browser follows the switch",
     until("the second tab to load as Ada", async () => (await pageAccount(second).catch(() => "")) === adaId),
@@ -200,8 +204,10 @@ try {
   log((await me.locator(`[data-account-unread="${ADA.handle}"]`).count()) === 0, "and Ada's own row, now active, has none");
   await me.keyboard.press("Escape");
   await switchTo(me, BEA, beaId);
-  list = await chatListText(me);
-  log(list.includes(`reply to Bea ${R}`) && !list.includes(`reply to Ada ${R}`) && !list.includes(`hello from Ada ${R}`), "Bea sees only her own chats");
+  await check("Bea sees only her own chats", until("Bea's chats to load", async () => {
+    const l = await chatListText(me);
+    return l.includes(`reply to Bea ${R}`) && !l.includes(`reply to Ada ${R}`) && !l.includes(`hello from Ada ${R}`);
+  }));
   await second.close();
 
   // ===== 5. The Settings tab on a phone: whose this is, and touch and hold =====
@@ -239,7 +245,7 @@ try {
   await until("Bea's stores to go", async () => !(await databases(me)).some((n) => n?.endsWith(`@${beaId}`)), 10000);
   log(true, "Bea's stores are deleted from this browser");
   log((await pageAccount(me)) === adaId && (await sessionsOf(adaId)) === 1, "Ada stays signed in");
-  list = await chatListText(me);
+  const list = await chatListText(me);
   log(list.includes(`reply to Ada ${R}`), "Ada's chats are as they were");
 
   // ===== 8. Push rows: one browser endpoint, kept for each account =====

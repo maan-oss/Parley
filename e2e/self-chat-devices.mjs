@@ -76,6 +76,7 @@ try {
     await A.getByLabel("Your name", { exact: true }).fill(ANN.name);
     await A.getByLabel("Username", { exact: true }).fill(ANN.handle);
     await A.getByLabel("Password", { exact: true }).fill(ANN.pw);
+    await A.locator("#auth-birthDate").fill("2000-01-01");
     await A.locator("form button[type=submit]").click();
     await A.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
     await A.waitForURL("**/setup", { timeout: T });

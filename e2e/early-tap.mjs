@@ -34,6 +34,7 @@ try {
   await page.getByLabel("Your name", { exact: true }).fill(ANN.name);
   await page.getByLabel("Username", { exact: true }).fill(ANN.handle);
   await page.getByLabel("Password", { exact: true }).fill(ANN.pw);
+  await page.locator("#auth-birthDate").fill("2000-01-01");
   await page.locator("form button[type=submit]").click();
   await page.locator("button", { hasText: /^I’ve saved it$/ }).focus({ timeout: T });
   await page.keyboard.press("Enter");

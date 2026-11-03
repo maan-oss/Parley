@@ -28,6 +28,7 @@ async function signUp(page, who) {
   await page.getByLabel("Your name", { exact: true }).fill(who.name);
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
   await page.getByLabel("Password", { exact: true }).fill(who.pw);
+  await page.locator("#auth-birthDate").fill("2000-01-01");
   await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   // A new account opens on the first-run setup. These tests skip it.
@@ -130,6 +131,7 @@ try {
   await E.getByLabel("Your name", { exact: true }).fill(EVE.name);
   await E.getByLabel("Username", { exact: true }).fill(EVE.handle);
   await E.getByLabel("Password", { exact: true }).fill(EVE.pw);
+  await E.locator("#auth-birthDate").fill("2000-01-01");
   await E.locator("form button[type=submit]").click();
   await E.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   // A new account opens on the first-run setup, which keeps the invite to return to afterwards.

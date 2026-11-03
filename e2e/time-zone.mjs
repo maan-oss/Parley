@@ -38,6 +38,7 @@ try {
   await page.getByLabel("Your name", { exact: true }).fill(ME.name);
   await page.getByLabel("Username", { exact: true }).fill(ME.handle);
   await page.getByLabel("Password", { exact: true }).fill(ME.pw);
+  await page.locator("#auth-birthDate").fill("2000-01-01");
   await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup**", { timeout: T });

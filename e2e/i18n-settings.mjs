@@ -53,6 +53,7 @@ async function signUp(page, who) {
   await page.getByLabel("Your name", { exact: true }).fill(who.name);
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
   await page.getByLabel("Password", { exact: true }).fill(who.pw);
+  await page.locator("#auth-birthDate").fill("2000-01-01");
   await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup", { timeout: T });
@@ -150,8 +151,9 @@ const ctxA = await browser.newContext({ viewport: { width: 1280, height: 820 } }
 const ctxB = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
 const A = track(await ctxA.newPage(), "fleur");
 const B = track(await ctxB.newPage(), "ravi");
-// Words people wrote (names, the status texts, the list and group names) are never translated.
-const names = [FLEUR.name, RAVI.name, FLEUR.handle, RAVI.handle, "Bonjour de Paris", "Famille", "Équipe", "WhatsApp", "Telegram"];
+// Words people wrote (names, the status texts, the list and group names) are never translated. App names are never
+// translated either: the import copy names WhatsApp, Telegram, Messenger, Instagram and iMessage.
+const names = [FLEUR.name, RAVI.name, FLEUR.handle, RAVI.handle, "Bonjour de Paris", "Famille", "Équipe", "WhatsApp", "Telegram", "Messenger", "Instagram", "iMessage"];
 
 // The left-over-words check for a page: Latin words in Hindi, English words in French.
 async function noEnglish(page, lang, where) {

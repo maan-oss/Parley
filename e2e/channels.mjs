@@ -60,6 +60,7 @@ async function signUp(page, who) {
   await page.getByLabel("Your name", { exact: true }).fill(who.name);
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
   await page.getByLabel("Password", { exact: true }).fill(who.pw);
+  await page.locator("#auth-birthDate").fill("2000-01-01");
   await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup", { timeout: T });
@@ -296,8 +297,12 @@ try {
     await A.getByRole("menuitem", { name: "Cancel post", exact: true }).click();
     await A.getByRole("dialog", { name: "Cancel this scheduled post?" }).getByRole("button", { name: "Cancel post", exact: true }).click();
     await booked(CANCELLED).waitFor({ state: "detached", timeout: T });
-    const left = await withDb((db) => db.one("SELECT 1 AS n FROM channel_scheduled WHERE body = ?", CANCELLED));
-    if (left) throw new Error("the cancelled post is still booked");
+    // The strip drops the post at once; the server deletes its row when the request lands, so the row is read until it is gone.
+    const end = Date.now() + T;
+    while (await withDb((db) => db.one("SELECT 1 AS n FROM channel_scheduled WHERE body = ?", CANCELLED))) {
+      if (Date.now() > end) throw new Error("the cancelled post is still booked");
+      await A.waitForTimeout(250);
+    }
   })());
 
   // ----- Insights -----

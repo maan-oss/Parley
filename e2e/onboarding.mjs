@@ -42,6 +42,7 @@ const docOf = (handle) =>
     const row = await db.one("SELECT d.json FROM docs d JOIN users u ON u.id = d.user_id WHERE u.handle = ?", handle);
     return row ? JSON.parse(row.json) : null;
   });
+const photoOf = (d) => d.me.photo || (d.me.sealed && d.me.sealed.photo) || "";
 const userOf = (handle) =>
   withDb(async (db) => db.one("SELECT languages, interests, area_label FROM users WHERE handle = ?", handle));
 const meetUntouched = (u) => !u.area_label && (!u.interests || u.interests === "[]");
@@ -63,6 +64,7 @@ async function createAccount(page, who) {
   await page.getByLabel("Your name", { exact: true }).fill(who.name);
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
   await page.getByLabel("Password", { exact: true }).fill(who.pw);
+  await page.locator("#auth-birthDate").fill("2000-01-01");
   await page.locator("form button[type=submit]").click();
   // The recovery code, drawn as its plate (auth-screen.tsx, RecoveryPlate).
   await page.locator("[role=group]:has(> ol)").first().waitFor({ timeout: T });
@@ -174,7 +176,8 @@ try {
       return !!img && img.complete && img.naturalWidth === 512;
     }, null, { timeout: T }),
   );
-  const photoSrc = (await waitDoc(ADA.handle, (d) => !!d.me.photo, "Ada's photo")).me.photo;
+  const photoDoc = (await waitDoc(ADA.handle, (d) => !!photoOf(d), "Ada's photo"));
+  const photoSrc = photoOf(photoDoc);
   await A.waitForTimeout(300);
   await shot(A, "3-desktop-name-photo.png");
   await button(A, "Next").click();
@@ -277,7 +280,7 @@ try {
   await check("finishing the replay goes back to Settings → Help", A.waitForURL("**/settings/help", { timeout: T }));
   const after = await waitDoc(ADA.handle, (d) => d.me.name === NAME2, "Ada's new name");
   log(JSON.stringify(after.settings) === JSON.stringify(before.settings), "finishing the replay leaves every setting as it was");
-  log(after.me.about === before.me.about && after.me.photo === photoSrc, "and the about line and photo too");
+  log(after.me.about === before.me.about && photoOf(after) === photoSrc, "and the about line and photo too");
 
   // 10. An account from before the setup existed signs in straight to Chats.
   const ctxD = await browser.newContext(desk);
