@@ -18,7 +18,7 @@ const CLIP = process.env.CLIP ?? path.join(OUT, "clip.webm");
 // A four-second test clip, made with ffmpeg unless CLIP points at a WebM file.
 if (!fs.existsSync(CLIP)) {
   try {
-    execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "testsrc=duration=4:size=640x360:rate=30", "-c:v", "libvpx", "-b:v", "400k", "-deadline", "realtime", "-cpu-used", "8", CLIP]);
+    execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "testsrc=duration=20:size=640x360:rate=30", "-c:v", "libvpx", "-b:v", "400k", "-deadline", "realtime", "-cpu-used", "8", CLIP]);
   } catch {
     console.log("SKIP status: needs ffmpeg with libvpx on the PATH, or set CLIP to a WebM file");
     process.exit(0);
@@ -130,7 +130,7 @@ try {
   await A.waitForTimeout(700);
   await A.screenshot({ path: path.join(OUT, "1-ada-video-composer.png") });
   await A.getByRole("button", { name: "Share video" }).click();
-  await check(A.getByText("2 updates ·", { exact: false }).waitFor({ timeout: T }), "Ada shares a text update and a 4-second video update");
+  await check(A.getByText("2 updates ·", { exact: false }).waitFor({ timeout: T }), "Ada shares a text update and a video update");
 
   // 2. Ben and Cy both see them, as one card for Ada with two updates.
   await B.goto(`${BASE}/updates`);
@@ -167,8 +167,8 @@ try {
   log(mutedNow === true, "the mute button mutes the video", `muted ${mutedNow}`);
   const videoSrc = playing?.src;
   const posterSrc = playing?.poster;
-  // A 4-second video ends about here. Past its last item the viewer closes by itself (status-viewer.tsx moves on, and past
-  // the last one it closes), so the close button is there only while the video is still going.
+  // The viewer closes by itself when its last item ends (status-viewer.tsx), so the clip is long enough for these steps to
+  // finish first. The close is checked anyway, in case the viewer has closed.
   const close = B.getByRole("button", { name: "Close updates" });
   if ((await close.count()) > 0) await close.click();
   await viewer(B).waitFor({ state: "detached", timeout: T });
