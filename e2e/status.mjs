@@ -167,7 +167,10 @@ try {
   log(mutedNow === true, "the mute button mutes the video", `muted ${mutedNow}`);
   const videoSrc = playing?.src;
   const posterSrc = playing?.poster;
-  await B.getByRole("button", { name: "Close updates" }).click();
+  // A 4-second video ends about here. Past its last item the viewer closes by itself (status-viewer.tsx moves on, and past
+  // the last one it closes), so the close button is there only while the video is still going.
+  const close = B.getByRole("button", { name: "Close updates" });
+  if ((await close.count()) > 0) await close.click();
   await viewer(B).waitFor({ state: "detached", timeout: T });
 
   // 4. Ben reacts to the text update, then replies to it.
