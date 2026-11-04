@@ -204,7 +204,9 @@ try {
 
   let gl = await giphyLog();
   const search = gl.find((e) => e.path === "/v1/gifs/search" && e.query.q === "cat");
-  log(!!search && search.query.api_key === "stand-in", "the server asked GIPHY with its key", JSON.stringify(search?.query ?? {}));
+  // The key the server was started with (PARLEY_GIPHY_KEY), which the mock GIPHY was told to expect.
+  const giphyKey = process.env.PARLEY_GIPHY_KEY || "stand-in";
+  log(!!search && search.query.api_key === giphyKey, "the server asked GIPHY with its key", JSON.stringify(search?.query ?? {}));
   log(!!search && search.query.offset === "0" && !!gl.find((e) => e.path === "/v1/gifs/search" && e.query.offset === "24"), "and for the next page");
   const personal = gl.filter((e) => e.cookie || e.referer || e.forwardedFor || /Mozilla|Chrome/i.test(e.userAgent ?? "") || Object.keys(e.query).some((k) => /random_id|user|account|session/i.test(k)));
   log(gl.length > 0 && personal.length === 0, "nothing of the person reached GIPHY: no cookie, referrer, browser, address or id", personal.length ? JSON.stringify(personal[0]) : `${gl.length} requests`);

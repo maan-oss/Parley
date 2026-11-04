@@ -3,7 +3,7 @@
 // 800 by 560 window to begin with. Checked:
 //   - Cy asks for a larger size than Ada for the same tiles, because her screen has twice the pixels;
 //   - Ben's browser only encodes the sizes someone asks for, and turns larger ones on as Cy's window grows (a smaller window
-//     asks for less first, so a bigger one has room to ask for more);
+//     asks for less again);
 //   - a tile out of view gets no video at all (its bytes stop), and gets it back when it's in view again;
 //   - when Cy leaves, what she was receiving no longer counts, and Ben's browser stops the sizes only she wanted.
 // The picture widths are logged for information: the browser only sends a large layer once its uplink estimate covers it.
@@ -269,19 +269,22 @@ try {
   const first = await benEncodes(Math.max(adaBen ?? 0, cyBen ?? 0));
   log(first.ok, "Ben's browser encodes only the sizes someone asked for", `layers on: ${JSON.stringify(first.got)}`);
 
-  // Cy's window shrinks, so her tile asks for less of Ben's video, then grows: she asks for more, and Ben's browser turns the
-  // larger size on. Shrinking first means a bigger window has room to ask for a larger size than the one it starts from.
-  await C.setViewportSize({ width: 480, height: 360 });
-  await settled();
-  const cySmall = await layerOf("Cy", "Ben");
-  log(cySmall !== null && cyBen !== null && cySmall < cyBen, "a smaller window asks for a smaller picture", `Cy ${cyBen} → ${cySmall}`);
+  // Cy's window grows, so her tile asks for a larger picture, and Ben's browser turns the larger size on. Then the window goes
+  // back to where it began, and she asks for less. Both sizes stay in the desktop grid: under 768 px wide is a phone's grid,
+  // where Ben's tile spans the whole width and needs the largest picture, so a smaller phone window would not ask for less.
   await C.setViewportSize({ width: 1600, height: 1000 });
   await settled();
   const cyBig = await layerOf("Cy", "Ben");
-  log(cyBig !== null && cySmall !== null && cyBig > cySmall, "a bigger window asks for a larger picture", `Cy ${cySmall} → ${cyBig}`);
+  log(cyBig !== null && cyBen !== null && cyBig > cyBen, "a bigger window asks for a larger picture", `Cy ${cyBen} → ${cyBig}`);
   const grown = await benEncodes(Math.max(adaBen ?? 0, cyBig ?? 0));
   log(grown.ok, "Ben's browser starts encoding the larger size once Cy wants it", `layers on: ${JSON.stringify(grown.got)}`);
   const bigWidth = await widthOf(C, "Ben");
+  await C.setViewportSize({ width: 800, height: 560 });
+  await settled();
+  const cySmall = await layerOf("Cy", "Ben");
+  log(cySmall !== null && cyBig !== null && cySmall < cyBig, "a smaller window asks for a smaller picture", `Cy ${cyBig} → ${cySmall}`);
+  await C.setViewportSize({ width: 1600, height: 1000 });
+  await settled();
 
   // Ben's tile leaves Cy's view: she asks for none of his video, and it stops coming.
   const hideAt = Date.now();
