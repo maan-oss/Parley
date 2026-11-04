@@ -2,7 +2,8 @@
 // tile draws it at. Ada and Ben are on ordinary screens and Cy on a sharp one (two device pixels per CSS pixel), all in a
 // 800 by 560 window to begin with. Checked:
 //   - Cy asks for a larger size than Ada for the same tiles, because her screen has twice the pixels;
-//   - Ben's browser only encodes the sizes someone asks for, and turns larger ones on as Cy's window grows;
+//   - Ben's browser only encodes the sizes someone asks for, and turns larger ones on as Cy's window grows (a smaller window
+//     asks for less first, so a bigger one has room to ask for more);
 //   - a tile out of view gets no video at all (its bytes stop), and gets it back when it's in view again;
 //   - when Cy leaves, what she was receiving no longer counts, and Ben's browser stops the sizes only she wanted.
 // The picture widths are logged for information: the browser only sends a large layer once its uplink estimate covers it.
@@ -77,11 +78,50 @@ function watchAsks(page, who) {
 watchAsks(A, "Ada");
 watchAsks(C, "Cy");
 
-// The layer a person last asked for (and the server took) of each video they receive.
-function latest(who) {
-  const out = new Map();
-  for (const a of asks) if (a.who === who && a.status === 200) out.set(a.consumer, a.layer);
-  return [...out.values()];
+// Which camera each person sends, and which camera each received video carries, read from the media server's replies: a
+// produce reply names the producer ({ ok, id }), and a consume reply pairs each consumer id with its producer id. Matching
+// the asks to these ids says whose tile each layer is for, whatever order the asks were made in.
+const cameras = new Map();
+const carries = new Map();
+const replies = [];
+function watchMedia(page, who) {
+  page.on("response", (res) => {
+    const req = res.request();
+    if (req.method() !== "POST" || !req.headers()["next-action"] || res.status() !== 200) return;
+    let args;
+    try {
+      args = JSON.parse(req.postData() ?? "");
+    } catch {
+      return;
+    }
+    if (!Array.isArray(args)) return;
+    if (args[1] === "video") {
+      replies.push(
+        res.text().then((body) => {
+          const id = /"ok":true,"id":"([^"]+)"/.exec(body)?.[1];
+          if (id && !cameras.has(who)) cameras.set(who, id);
+        }, () => {}),
+      );
+    } else if (Array.isArray(args[1])) {
+      replies.push(
+        res.text().then((body) => {
+          for (const m of body.matchAll(/"id":"([^"]+)","producerId":"([^"]+)"/g)) carries.set(`${who}:${m[1]}`, m[2]);
+        }, () => {}),
+      );
+    }
+  });
+}
+for (const [who, page] of [["Ada", A], ["Ben", B], ["Cy", C]]) watchMedia(page, who);
+
+// The layer `viewer` last got of `name`'s camera (the last ask the server took for it), or null before any ask.
+async function layerOf(viewer, name) {
+  await Promise.all(replies);
+  const camera = cameras.get(name);
+  let layer = null;
+  for (const a of asks) {
+    if (a.who === viewer && a.status === 200 && carries.get(`${viewer}:${a.consumer}`) === camera) layer = a.layer;
+  }
+  return layer;
 }
 
 async function signUp(page, who) {
@@ -170,7 +210,7 @@ async function cyGetsOfBen() {
   return (await cyBytesOfBen()) - before;
 }
 
-// Waits until the asks have settled (no new ones for a second and a half), so `latest` is what each page means.
+// Waits until the asks have settled (no new ones for a second and a half), so `layerOf` is what each page means.
 async function settled() {
   let count = -1;
   for (let i = 0; i < 40 && count !== asks.length; i++) {
@@ -186,8 +226,6 @@ async function joinFromBanner(page, chatId) {
   await banner.click();
   await page.waitForURL(/\/group-call\//, { timeout: T });
 }
-
-const same = (xs) => xs.length > 0 && xs.every((x) => x === xs[0]);
 
 try {
   await Promise.all([signUp(A, ADA), signUp(B, BEN), signUp(C, CY)]);
@@ -223,20 +261,25 @@ try {
   for (const [p, n, m] of [[A, "Ada", "Ben"], [A, "Ada", "Cy"], [B, "Ben", "Ada"], [B, "Ben", "Cy"], [C, "Cy", "Ada"], [C, "Cy", "Ben"]]) await picture(p, n, m);
   log(true, "three people in a call through the media server see each other's pictures");
 
-  // The same tiles on a screen with twice the pixels need a larger picture.
+  // The same tile on a screen with twice the pixels needs a larger picture: Ben's camera, as Cy and as Ada see it.
   await settled();
-  const ada = latest("Ada");
-  const cy = latest("Cy");
-  log(same(ada) && same(cy) && cy[0] > ada[0], "Cy's sharper screen asks for a larger picture than Ada's for the same tiles", `Ada ${ada.join(",")}, Cy ${cy.join(",")}`);
-  const first = await benEncodes(Math.max(ada[0], cy[0]));
+  const adaBen = await layerOf("Ada", "Ben");
+  const cyBen = await layerOf("Cy", "Ben");
+  log(adaBen !== null && cyBen !== null && cyBen > adaBen, "Cy's sharper screen asks for a larger picture than Ada's for the same tile", `Ada ${adaBen}, Cy ${cyBen}`);
+  const first = await benEncodes(Math.max(adaBen ?? 0, cyBen ?? 0));
   log(first.ok, "Ben's browser encodes only the sizes someone asked for", `layers on: ${JSON.stringify(first.got)}`);
 
-  // Cy's window grows: her tiles are bigger, she asks for more, and Ben's browser turns the larger size on.
+  // Cy's window shrinks, so her tile asks for less of Ben's video, then grows: she asks for more, and Ben's browser turns the
+  // larger size on. Shrinking first means a bigger window has room to ask for a larger size than the one it starts from.
+  await C.setViewportSize({ width: 480, height: 360 });
+  await settled();
+  const cySmall = await layerOf("Cy", "Ben");
+  log(cySmall !== null && cyBen !== null && cySmall < cyBen, "a smaller window asks for a smaller picture", `Cy ${cyBen} → ${cySmall}`);
   await C.setViewportSize({ width: 1600, height: 1000 });
   await settled();
-  const cyBig = latest("Cy");
-  log(same(cyBig) && cyBig[0] > cy[0], "a bigger window asks for a larger picture", `Cy ${cy[0]} → ${cyBig[0]}`);
-  const grown = await benEncodes(Math.max(ada[0], cyBig[0]));
+  const cyBig = await layerOf("Cy", "Ben");
+  log(cyBig !== null && cySmall !== null && cyBig > cySmall, "a bigger window asks for a larger picture", `Cy ${cySmall} → ${cyBig}`);
+  const grown = await benEncodes(Math.max(adaBen ?? 0, cyBig ?? 0));
   log(grown.ok, "Ben's browser starts encoding the larger size once Cy wants it", `layers on: ${JSON.stringify(grown.got)}`);
   const bigWidth = await widthOf(C, "Ben");
 
@@ -250,8 +293,10 @@ try {
   log(hid, "a tile out of view asks for no video");
   const offBytes = await cyGetsOfBen();
   log(offBytes >= 0 && offBytes < 4000, "a tile out of view receives no video", `${offBytes} bytes in 3 s`);
-  const hidden = await benEncodes(ada[0]);
-  log(hidden.ok, "Ben's browser drops the sizes only Cy wanted while his tile is out of her view", `layers on: ${JSON.stringify(hidden.got)}`);
+  // Only Ada's ask counts now: Cy's is "none".
+  const adaNow = await layerOf("Ada", "Ben");
+  const hidden = await benEncodes(adaNow ?? 0);
+  log(hidden.ok, "Ben's browser drops the sizes only Cy wanted while his tile is out of her view", `Ada asks ${adaNow}; layers on: ${JSON.stringify(hidden.got)}`);
 
   // Back in view: Cy asks again, the video comes back, and Ben's browser encodes the larger size again.
   await C.evaluate(() => {
@@ -261,19 +306,18 @@ try {
   const onBytes = await cyGetsOfBen();
   log(onBytes > 20000, "back in view, the tile's video comes back", `${onBytes} bytes in 3 s`);
   await picture(C, "Cy", "Ben");
-  const back = await benEncodes(Math.max(ada[0], latest("Cy")[0] ?? 0));
+  const cyBack = await layerOf("Cy", "Ben");
+  const back = await benEncodes(Math.max((await layerOf("Ada", "Ben")) ?? 0, cyBack ?? 0));
   log(back.ok, "Ben's browser encodes the larger size again", `layers on: ${JSON.stringify(back.got)}`);
 
   // Cy leaves: only Ada's asks count now. Ada's tiles grow with one person fewer, so she may ask for more herself; what
-  // counts is her last ask.
-  const leaveAt = Date.now();
+  // counts is her last ask for Ben.
   await C.getByRole("button", { name: "Leave call", exact: true }).click();
   await A.locator('[data-peer="Cy"]').waitFor({ state: "detached", timeout: T });
   await settled();
-  const adaAfter = asks.filter((a) => a.who === "Ada" && a.status === 200 && a.at >= leaveAt).map((a) => a.layer);
-  const adaTop = adaAfter.length ? adaAfter[adaAfter.length - 1] : ada[0];
+  const adaTop = (await layerOf("Ada", "Ben")) ?? 0;
   const after = await benEncodes(adaTop);
-  log(after.ok && adaTop < cyBig[0], "when Cy leaves, Ben's browser stops the sizes only she wanted", `Ada asks ${adaTop}; layers on: ${JSON.stringify(after.got)}`);
+  log(after.ok && adaTop < (cyBig ?? 0), "when Cy leaves, Ben's browser stops the sizes only she wanted", `Ada asks ${adaTop}; layers on: ${JSON.stringify(after.got)}`);
   await picture(A, "Ada", "Ben");
   await picture(B, "Ben", "Ada");
   log(true, "Ada and Ben still see each other", `Ben's picture on Cy's big window was ${bigWidth}px wide`);

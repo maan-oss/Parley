@@ -15,8 +15,9 @@ const BASE = process.env.PARLEY_URL ?? "http://localhost:3100";
 const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "status");
 fs.mkdirSync(OUT, { recursive: true });
 const CLIP = process.env.CLIP ?? path.join(OUT, "clip.webm");
-// A four-second test clip, made with ffmpeg unless CLIP points at a WebM file.
-if (!fs.existsSync(CLIP)) {
+// A 20-second test clip, made fresh with ffmpeg unless CLIP points at a WebM file of the caller's own. It is never reused from
+// an earlier run: a shorter clip left in the folder ends before the viewer's steps do, and the viewer then moves on.
+if (!process.env.CLIP) {
   try {
     execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "testsrc=duration=20:size=640x360:rate=30", "-c:v", "libvpx", "-b:v", "400k", "-deadline", "realtime", "-cpu-used", "8", CLIP]);
   } catch {

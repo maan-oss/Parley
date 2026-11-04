@@ -36,15 +36,16 @@ const PACK = `Pack ${R}`;
 const T = 30000;
 
 // The clips: nine seconds with sound (Make a GIF, an animated sticker, no GIF switch), three without (the GIF switch), and
-// a moving GIF (an animated sticker).
+// a moving GIF (an animated sticker, two seconds: at 12 frames a second that is 24 frames). They are made fresh each run: a
+// clip left in the folder from an earlier run can be a different length, and the checks count on these lengths.
 const LONG = path.join(OUT, "long.webm");
 const SHORT = path.join(OUT, "short.webm");
 const MOVING = path.join(OUT, "moving.gif");
 try {
   const ff = (args) => execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", ...args]);
-  if (!fs.existsSync(LONG)) ff(["-f", "lavfi", "-i", "testsrc2=duration=9:size=640x360:rate=24", "-f", "lavfi", "-i", "sine=frequency=440:duration=9", "-c:v", "libvpx", "-b:v", "500k", "-deadline", "realtime", "-cpu-used", "8", "-c:a", "libopus", "-shortest", LONG]);
-  if (!fs.existsSync(SHORT)) ff(["-f", "lavfi", "-i", "testsrc=duration=3:size=480x360:rate=24", "-c:v", "libvpx", "-b:v", "300k", "-deadline", "realtime", "-cpu-used", "8", SHORT]);
-  if (!fs.existsSync(MOVING)) ff(["-f", "lavfi", "-i", "testsrc2=duration=2:size=200x150:rate=10", MOVING]);
+  ff(["-f", "lavfi", "-i", "testsrc2=duration=9:size=640x360:rate=24", "-f", "lavfi", "-i", "sine=frequency=440:duration=9", "-c:v", "libvpx", "-b:v", "500k", "-deadline", "realtime", "-cpu-used", "8", "-c:a", "libopus", "-shortest", LONG]);
+  ff(["-f", "lavfi", "-i", "testsrc=duration=3:size=480x360:rate=24", "-c:v", "libvpx", "-b:v", "300k", "-deadline", "realtime", "-cpu-used", "8", SHORT]);
+  ff(["-f", "lavfi", "-i", "testsrc2=duration=2:size=200x150:rate=10", MOVING]);
 } catch {
   console.log("SKIP gifs-stickers: needs ffmpeg with libvpx and libopus on the PATH");
   process.exit(0);

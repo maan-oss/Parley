@@ -48,16 +48,23 @@ const picture = (page, name) =>
     { timeout: T },
   );
 
-// How many inbound audio streams on this page have carried packets, across every peer connection it has opened.
+// How many remote audio streams on this page are still live and have carried packets, across every peer connection it has opened.
+// A consumer that closed (its sender left) stops its track but keeps its transceiver, and the transceiver keeps the counters it
+// had, so only receivers whose track is still live count.
 const inboundAudio = (page) =>
   page.evaluate(async () => {
     let n = 0;
     for (const pc of window.__pcs) {
       if (pc.connectionState === "closed") continue;
-      const stats = await pc.getStats();
-      stats.forEach((r) => {
-        if (r.type === "inbound-rtp" && (r.kind ?? r.mediaType) === "audio" && r.packetsReceived > 0) n++;
-      });
+      for (const receiver of pc.getReceivers()) {
+        if (receiver.track.kind !== "audio" || receiver.track.readyState !== "live") continue;
+        const stats = await receiver.getStats();
+        let carried = false;
+        stats.forEach((r) => {
+          if (r.type === "inbound-rtp" && r.packetsReceived > 0) carried = true;
+        });
+        if (carried) n++;
+      }
     }
     return n;
   });
