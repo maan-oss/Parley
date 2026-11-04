@@ -1,0 +1,196 @@
+# Parley: handoff
+
+Status at 4 November 2026. Branch `polish-pass`, committed locally, not pushed. Parley is not live.
+
+This file has two readers. Section 1 is the owner's list: what must be done, by you, before launch. Section 2 is for the engineer who picks the code up: what was verified, what is open, and how the system is laid out. The README covers setup, configuration and the limits in detail.
+
+## 1. Owner: what you need to do
+
+Nothing here has been done for you. Creating accounts, entering payment details and making legal decisions have to be yours. Do them in this order.
+
+### Accounts and services
+
+- [ ] **Domain.** Buy one. Add it to Cloudflare's free plan and use Cloudflare for DNS only.
+- [ ] **Cloudflare.** Free plan. Create a Turnstile widget for the domain (managed mode) and note its site key and secret key. Keep the orange-cloud proxy **off** for now (section 3 says why). Create an R2 bucket called `parley-media` in an Asia-Pacific location, and an API token that can read and write that bucket only.
+- [ ] **Akamai (Linode).** Create two Dedicated 4 vCPU / 8 GB Ubuntu 24.04 VMs in **Mumbai**. Check the price in the console first: it was not confirmed for Mumbai (section 3). Name one `live` and one `web`. In the Cloud Firewall, allow TCP 22 from your address only, TCP 80 and 443, UDP 443, and TCP and UDP 40000–40999 on the `live` VM. If coturn runs on it, also allow its ports (section 2.3).
+- [ ] **AWS RDS.** Create a PostgreSQL database in `ap-south-1` (Mumbai): Multi-AZ, `db.m7g.large`, about $356 a month. Set automated backups to 14 days or more. Use a security group that allows port 5432 only from the two VMs' public addresses, and require TLS. Keep the connection string with `sslmode=require`. This is the largest cost line. Single-AZ (about $182) is cheaper but has no failover; that is your call.
+- [ ] **Upstash.** Create a Redis database in Mumbai, Fixed 1 GB (about $20 a month), TLS on. Decide before public launch whether you want the Prod Pack (about $200 a month more) for an SLA.
+- [ ] **Firebase (FCM).** A project for Android push, and a service account JSON. Keep the JSON in your password manager as well as the server.
+- [ ] **Apple.** A developer account, an APNs key (`.p8`), its key ID and your team ID. Keep an offline copy of the `.p8`; Apple will not show it again (from general knowledge, not checked).
+- [ ] **Google Play Console**, app `app.parley.messenger`. Create the upload keystore and keep it and its two passwords safe. Turn on Play App Signing. Fill in the data-safety form.
+- [ ] **Monitoring.** Sentry (free plan first; Team is $26 a month past 5,000 errors). Grafana Cloud (free tier). Better Stack (free tier, for uptime and the status page). Set Sentry to scrub message text: Parley's messages are end-to-end encrypted, and nothing readable should leave a device.
+- [ ] **GitHub.** Put the repository on GitHub. Keep production secrets in a GitHub Environment, and the runtime secrets in each VM's environment file.
+- [ ] **Optional.** GIPHY key (`PARLEY_GIPHY_KEY`, for GIF search). A Google Maps key (`NEXT_PUBLIC_GOOGLE_MAPS_API_KEY`, set before the build). A translation service (`PARLEY_TRANSLATE_URL`). A place lookup (`PARLEY_GEOCODER_URL`; the default is OpenStreetMap's Nominatim, which asks for light use).
+- [ ] **Generated keys.** Make the key-directory signing key (`PARLEY_KT_SIGNING_KEY`, command in the README) and the web push pair (`PARLEY_VAPID_PUBLIC`, `PARLEY_VAPID_PRIVATE`, and `PARLEY_VAPID_SUBJECT`). Store them in your password manager. The key-directory key must never change once browsers have seen it.
+- [ ] **Operators.** Set `PARLEY_OPERATORS` to the usernames who review reported chats.
+
+### Legal and policy (before public launch)
+
+- [ ] **Grievance email.** Set `grievanceEmail` in `lib/legal.ts`. It is empty, and the grievance page says so until it is set. The grievance officer's name is set to Mahesh Ghori.
+- [ ] **Counsel review.** Have a lawyer read the Terms, the Privacy policy, the Grievance page and the age wording (13 and over, as you specified) against India, Australia and the US, including the WhatsApp and Telegram import feature. Ask specifically whether India's rules require the data to be stored in India: the database and the VMs will be in Mumbai, but R2 cannot be pinned to India (section 3). The compliance notes are in the Project "Better" document `parley-compliance-and-import-2026-11-02.md`. They are notes for counsel, not legal advice.
+- [ ] **Translations.** All 68 languages were machine-assisted. Have native speakers check them, or launch with English as the default and label the rest.
+- [ ] **Rate limits and wording.** Sign-up, sign-in and recovery have limits (per address and per network, plus the bot check). If your public wording promises no caps, make it say these exist to stop abuse.
+
+### Security and history
+
+- [ ] **Test keys in git history.** The initial commit on the local branches (`2c8654a8`) includes test keys for the native-push tests: a Firebase service account JSON and an APNs `.p8`. They are not on `polish-pass` or `origin/main`. Tell the engineer whether they were ever real credentials. If they were, rotate them now.
+- [ ] **Local `main` and the other branches still contain that commit.** Do not push them until you decide: rewrite history to remove it, or keep it and rotate the keys.
+- [ ] **Old branches.** 45 other local branches (`main`, `next-security-upgrade`, `work/*`, and 37 `worktree-agent-*`) are not merged into `polish-pass`. Decide which to keep. Nothing has been deleted.
+
+### Launch
+
+- [ ] The engineer runs the checks in section 2.3 on one staging VM first.
+- [ ] Merge `polish-pass` into `main` after you have reviewed it. Nothing is pushed yet.
+- [ ] Deploy to production. Then run `npm run test:e2e` against the live address using a throwaway database. Make a group call and a call link across two networks.
+
+## 2. Engineer: state of the code
+
+### 2.1 What changed in this cleanup
+
+- Removed the UPI payment feature (commit `fc196ebb`). Payments are not in this build.
+- Fixed four end-to-end suites whose test code was failing (commit `7b18f37e`): `sfu-calls`, `sfu-layers`, `status` and `gifs-stickers`. Section 2.2 says whether they have run since.
+- Removed `components/marketing/phone.tsx`, which nothing imported.
+- Removed `fly.toml`, `Dockerfile` and `.dockerignore`. The app runs on VMs (section 3), not on Fly or in a container.
+- Removed the four planning docs under `docs/`. The facts still needed are in this file.
+- Renamed `deploy/oracle/` to `deploy/vm/`, and made the VM bootstrap use a managed database. It no longer installs PostgreSQL or the local backup scripts (`parley-backup`, `parley-restore`, `postgres-parley.conf`, `backup.env.example`). Database backups now belong to the managed service. **The deploy kit has not been run on a real VM.** Test it on staging first.
+- Rewrote the README for engineers. The product feature prose was cut; the e2e suites are the behaviour spec.
+
+### 2.2 Verification
+
+| Check | Result |
+| --- | --- |
+| `npm run typecheck` | Passes (exit 0). Run before the deploy changes; they touch no TypeScript. |
+| `npm run test:unit` | 39,108 checks pass, 0 fail. Run before the deploy changes. |
+| `npm run lint` | Passes: 0 errors, 24 warnings (unused variables in e2e test files). |
+| Production build (`npm run build`) | Passes (exit 0). About 14 minutes to compile in this sandbox. |
+| e2e `sfu-calls`, `sfu-layers`, `status`, `gifs-stickers` against a fresh build and a throwaway database | Passed. `sfu-calls` and `status` passed on the first fresh run (`status` 41 of 41). `gifs-stickers` failed there on its GIPHY key check and `sfu-layers` on its window checks; both now pass on clean reruns after commits `4aa794f0` and `f6449455` (`sfu-layers` twice, 15 of 15). |
+| Full `npm run test:e2e` chain (115 steps) | Not run in this cleanup. Run it on staging before launch. |
+| `deploy/vm` scripts | Syntax-checked with `bash -n` only. Not run on a VM. |
+
+### 2.3 Engineering work before launch
+
+Ordered by risk.
+
+1. **Test the deploy kit on one staging VM.** Run `deploy/vm/bootstrap.sh` (through `deploy.sh`) on an Akamai VM. Check the x86_64 Node install, Caddy and its certificate, the firewall rules, the `systemd` unit and `verify.sh`.
+2. **Set up the two-VM split.** The `live` VM sets `PARLEY_LIVE_NODE=true`. The `web` VM sets `PARLEY_LIVE_URL` and the same `PARLEY_LIVE_SECRET`. Both set `REDIS_URL`, `DATABASE_URL` and `PARLEY_BLOB_STORE=r2`. The kit writes one environment file and one domain per VM. Decide how the `web` VM reaches the `live` VM: a second hostname through Caddy, or a private address. `lib/server/live.ts` uses `PARLEY_LIVE_URL` as a plain base address, so a private address should work; check it.
+3. **TURN is not in the kit.** Install coturn on the `live` VM, with `use-auth-secret` set to `PARLEY_TURN_SECRET`. Open its port (3478) and a relay range in the firewall, and set `PARLEY_TURN_URLS`. Without it, calls fail on networks that block direct media.
+4. **Connect to RDS over TLS.** Check that the `postgres` client connects with `sslmode=require` from the VM, and that the pool size (`PARLEY_DB_POOL`, 20 in the example) fits the instance's connection limit. Restore once from a point-in-time copy into a new instance, so you know the restore works before you need it.
+5. **Run a 50-person mediasoup call on a `live` VM** before launch. The Akamai machine's media performance is untested.
+6. **Run the full e2e chain** on staging, and fix what fails.
+7. **Decide on the 12 test files that no npm script runs.** Wire each into `test:e2e` or delete it. They are `ahead-chats`, `bump`, `business`, `channels`, `cross-node`, `cross-node-signout`, `doc-scanner`, `encrypt-reactions`, `group-scale`, `motion-photo`, `safety-number` and `status-music`. `bump.mjs` is referenced by a comment in `components/parley/bump-sound.ts`.
+8. **Replace libolm.** `@matrix-org/olm` 3.2.15 has three published weaknesses (CVE-2024-45191, CVE-2024-45192 and CVE-2024-45193), and its authors no longer maintain it. The plan is in the README's Limits section and in `lib/e2e/client.ts` and `lib/e2e/sender-keys.ts`: a small wasm binding of our own to vodozemac (version 0.11 or later, pinned). It reads libolm's pickles, so each browser converts what it holds once, with no lost messages. One-to-one chats move in the same change.
+9. **Measure on Postgres.** The message-save timings in the README came from an earlier SQLite build. Measure on Postgres with realistic data: `EXPLAIN ANALYZE` on the chat list, history pages and sign-in.
+10. **Run `knip` or an unused-export check.** It was not run, because the tool was blocked in this environment. The reachability check found no unused source files, apart from the files listed in 2.5, which are loaded by path.
+11. **Set `PARLEY_KT_SIGNING_KEY`** in each `live` and `web` environment file, once, and keep it.
+12. **Accessibility pass** with a screen reader and a keyboard on real phones. axe-core found no serious problems, which is the only check so far.
+13. **Test a call across two networks**, and a call on a phone that switches from Wi-Fi to mobile data.
+14. **Bump to share** is untested on real phones.
+15. **iOS.** The iOS project has no signing team set, and its code has not been compiled. Build on a Mac. The Capacitor shell also needs the iOS scene-based lifecycle before Apple's next SDK requires it (reported by the research, not checked).
+
+### 2.4 Architecture in brief
+
+- **Web servers** are stateless. They serve pages and server actions, and each keeps the live stream for its own open tabs.
+- **Postgres** holds accounts, chats, messages, statuses, call records and file records. Every write is a serializable transaction, retried on conflict (`lib/server/pg.ts`).
+- **Redis** carries live events between servers (`lib/server/bus.ts`), so an event reaches a tab on any server.
+- **The live node** runs calls, call links, live streams and bump pairing, in one process's memory. Web servers forward those requests to it (`lib/server/live.ts`). Calls do not fail over: if the live node stops, calls drop until it is back. Messages and chats keep working.
+- **Files** are one object each in a blob store: the disk or R2 (`lib/server/blobs.ts`).
+- **Call media** goes through the mediasoup server on the live node. It is encrypted per frame in the browser.
+- **Scheduled messages and reminders** run on the server. A machine claims each one before sending, so it is sent once even with several machines.
+
+### 2.5 Files kept on purpose
+
+- `design/`: the full-size wallpaper masters, about 30 MB. They are the source for `public/wallpapers/`, which the app ships.
+- `deploy/vm/`: the VM setup kit (section 3).
+- `scripts/`: `i18n-json.mjs` (used by the build), `kt-merkle-check.mjs` (used by the unit tests), and `stickers.mjs` (the one-time sticker builder).
+- `AGENTS.md`: written by `next dev`. Keep it.
+- `lib/e2e/empty.ts`, `lib/media/video-worker.ts`, `public/call-frames.mjs`, `public/sw-core.js`, and `public/video-effects/wasm/vision_wasm_internal.js` look unused to a static import check. They are loaded by path: a build alias, a Worker, a service worker, or the vision library. They stay.
+- `app/global-error.tsx`: a Next.js convention file.
+
+### 2.6 Local artifacts (not in git)
+
+`data/` (about 2.8 GB of blobs and test media), `.next/` (the build) and `tsconfig.tsbuildinfo` are safe to delete. The app recreates them. `node_modules/` can stay.
+
+## 3. Hosting
+
+Recommendation for launch, decided on 4 November 2026. Prices are list prices in USD, excluding tax, as seen on the vendors' pages that day. Where a price could not be confirmed, the table says so.
+
+| Piece | Choice | Launch, per month | Why | Not verified |
+| --- | --- | --- | --- | --- |
+| Web and live VMs | Akamai (Linode) Dedicated 4 vCPU / 8 GB, two VMs, Mumbai | about $172 | Dedicated CPU. Mumbai and Sydney regions. The lowest overage among the priced providers with an India region ($5 per TB, against $10 for Vultr and DigitalOcean). Better support evidence than the others priced. | Mumbai price and capacity. Media performance under calls. |
+| Postgres | AWS RDS for PostgreSQL, Mumbai, Multi-AZ `db.m7g.large` | about $356 | Managed backups and point-in-time restore. The only managed option priced with a Mumbai region and a restore history. Supabase is about $180 plus fees and had 10 incidents in April and May 2026. Neon and Aiven have no Mumbai region. | Single-AZ is about $182, with no failover. |
+| Redis | Upstash Fixed 1 GB, Mumbai, TLS | about $20 | Needed as soon as two web servers run. | Pub/Sub billing is not documented. Prod Pack is about $200 more. Load test first. |
+| Files | Cloudflare R2 | about $15 at 1 TB | No egress charge. Files are encrypted before upload, so R2 only stores ciphertext. | R2 cannot pin data to India or Australia. |
+| DNS and bot check | Cloudflare Free and Turnstile | $0 | Turnstile has no request cap. | The proxy stays off (below). |
+| Calls relay (TURN) | coturn on the `live` VM | $0 extra | Works with the existing `PARLEY_TURN_SECRET` setting, with no code change. Its traffic counts against the VM's transfer pool. | Cloudflare Realtime TURN is cheaper at scale, but needs code to issue its credentials. |
+| Email | None | $0 | The app sends no email. Sign-in alerts go by push, and recovery uses recovery and authenticator codes. | |
+| Push | FCM (Android), APNs (iPhone), web push with VAPID | $0 | Free. | Background pushes on iPhone are not guaranteed. Send visible alerts only. |
+| Errors, logs, uptime | Sentry (free, then Team $26), Grafana Cloud free tier, Better Stack free tier | $0 to $26 | Covers launch. | |
+| Repository and CI | GitHub, Actions free tier | $0 | 2,000 minutes a month. | GitHub had three Actions incidents in August 2026 (reported). |
+
+**Launch total: about $563 a month, or about $589 with Sentry Team.** The domain is extra.
+
+**Why the proxy is off.** Cloudflare's proxy would sit in front of every request, including media uploads and the live stream. The research agent read Cloudflare's service terms as barring video and large-file delivery through the proxy on non-Enterprise plans. Calls need direct UDP to the `live` VM anyway. Check the current terms before turning the proxy on. It would also need a fallback origin, given Cloudflare's 2025 and 2026 outages.
+
+**Why these providers.** Hetzner has no India or Australia region. Fly.io charges $120 per TB to India. AWS, Azure and GCP for the VMs cost roughly seven to nine times Akamai at 100 TB, mostly in egress. Oracle's free tier has capacity errors and reclaims, and its limits were cut in June 2026 (sources disagree on the new figures). Vultr is a valid fallback at about $48 a month for the same VM, with weaker support evidence. Railway and Render have no UDP for calls.
+
+**Scale, roughly (20 times launch, about one million accounts).** Ten VMs for about $1,100 a month at 100 TB out. Postgres near $880. R2 near $450. Upstash $400 to $4,000 depending on command volume, which is why it needs measuring. TURN near $950 on Cloudflare Realtime, or the coturn VMs. Monitoring $100 to $250. Egress is the cost driver to watch. Do not commit to these numbers until the load tests in section 2.3 have run.
+
+**Known limits of this setup.**
+- The `live` VM is a single point for calls. There is no failover.
+- The `web` VM is a single point for pages until a second one is added.
+- The database connection crosses from Akamai to AWS over the public internet, protected by TLS and the security group. Both are in Mumbai, so latency should be low; measure it.
+- Akamai's Mumbai price and capacity were not confirmed. Check them in the console before you commit.
+
+## 4. Scale notes
+
+From the earlier scaling doc, kept because the numbers and the order of work are still the plan.
+
+**Done:** media bytes are in a blob store, not Postgres (`lib/server/blobs.ts`). R2 works as the blob store, with create-only writes. Realtime and sign-out work across processes through Redis. A cross-process sign-out reached an open tab on the other process in 3.5 s (measured on two local processes, 17 October 2026).
+
+**Measured on one process (2 vCPU, 8 GB, client on the same machine):**
+
+| Open streams | Opened | Errors | Hello p50 / p95 | Alive p50 / p95 / p99 |
+| --- | --- | --- | --- | --- |
+| 500 | 500 | 0 | 387 / 459 ms | 1,169 / 1,270 / 1,277 ms |
+| 1,000 | 1,000 | 0 | 346 / 506 ms | 1,033 / 1,750 / 1,774 ms |
+| 1,999 | 1,999 | 0 | 288 / 426 ms | 1,817 / 2,377 / 2,520 ms |
+
+Every alive check returned 204. A connected phone costs about 45 KB of server memory. These are relative figures from a shared test box, not the capacity of a production machine.
+
+**Next, in order:**
+
+1. R2 for files. Done in code. Still open: copy existing files to R2 (there is no copy tool; the startup move only moves old database rows), and confirm the create-only write against the live bucket.
+2. A managed Postgres with a connection pooler, so many processes share a few connections. RDS (section 3) is the choice; add a pooler if connection counts need it.
+3. Measure before going further. Staging measurements are missing for sign-in rate, delivery latency, media reads, calls at scale and multi-machine load.
+4. Realtime across machines. Done for events, presence and sign-out. A WebSocket gateway is an option if connection counts need it. Keep server-sent events as the fallback.
+5. Push for idle phones. A phone that isn't open doesn't need a live connection. Send a push and let the app fetch what it missed.
+6. Calls on a media service. Move calls to a managed SFU (LiveKit Cloud, or Cloudflare Realtime at $0.05 per GB after 1 TB free) or to a separate mediasoup fleet. Keep the end-to-end encryption: the server never holds the keys.
+7. Batch writes (read receipts, presence) and, when one database is no longer enough, shard users by user id.
+
+**Stages** (move when you measure the trigger, not on a date):
+
+| Stage | Trigger | What changes |
+| --- | --- | --- |
+| 0 | Now | Two VMs, managed Postgres, Redis, R2 (section 3). |
+| 1 | CPU above about 70% at peak for a week, or memory above 80%, or connections near the limit | A third web VM; Redis and Postgres sized up. |
+| 2 | Concurrent calls outgrow the live VM | Calls on a managed SFU, or dedicated call servers. |
+| 3 | About a million registered accounts | Several web VMs behind a load balancer; sharded Postgres; push for closed phones; the proxy reconsidered with the terms checked. |
+
+Calls are the expensive part at scale: managed SFUs charge by participant-minute or by bandwidth. For example, 100,000 daily users on 10 minutes of calls each is about 30 million participant-minutes a month. Price it from measurements before choosing.
+
+## 5. Environment reference
+
+The README's Configuration section lists every variable, its default and what it does. The build-time variables are marked *Build*.
+
+## 6. Open decisions
+
+- Keep or delete the 45 other local branches.
+- Rewrite history to remove the test-key commit, or rotate the keys and keep it.
+- Single-AZ or Multi-AZ for RDS at launch.
+- Whether to buy Upstash's Prod Pack.
+- coturn on the `live` VM, or Cloudflare Realtime TURN (needs code).
+- Whether the Cloudflare proxy is worth its terms and fallback costs, or stays off.
+- Whether data must stay in India (counsel), given R2 cannot be pinned there.
+- Keep the sign-up and sign-in limits as they are, or relax them.
+- Whether `design/` (30 MB of masters) stays in the repository.
+- Whether to wire or delete the 12 test files that no script runs.
