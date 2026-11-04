@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Checks a running Parley from outside: the site answers over HTTPS with its security headers, and the live event stream opens.
-#   deploy/oracle/verify.sh parley.example.com
+#   deploy/vm/verify.sh parley.example.com
 set -euo pipefail
 host="${1:?usage: verify.sh <domain>}"
 base="https://$host"

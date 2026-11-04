@@ -134,6 +134,8 @@ location /api/events {
 
 The body size lets imported chats and their files upload to the account's vault. Without it, nginx refuses the upload.
 
+`deploy/vm/` is the setup kit for an Ubuntu VM: `bootstrap.sh` (once), `deploy.sh` (each release) and `verify.sh`. It expects a managed Postgres database and the environment in `parley.env.example`. HANDOFF.md section 3 describes the hosting it is written for.
+
 Several web servers can run side by side. Each is stateless: accounts, messages and metadata are in Postgres, live events go over Redis (`REDIS_URL`), and files are in R2 (`PARLEY_BLOB_STORE=r2`). Calls, call links, live streams and bump pairing run on one live node, which the web servers forward to (`PARLEY_LIVE_URL`, `PARLEY_LIVE_SECRET`). See [Limits](#limits) for what one live node means.
 
 ## Native apps

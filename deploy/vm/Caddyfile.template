@@ -1,6 +1,6 @@
 # Caddy in front of Parley on this VM. Caddy gets and renews the HTTPS certificate for the domain by itself, as long as
 # the domain's DNS points at this VM and ports 80 and 443 are open. If the domain goes through Cloudflare's proxy, the
-# certificate is Cloudflare's origin certificate instead: see docs/FREE-HOSTING.md ("Cloudflare in front").
+# certificate is Cloudflare's origin certificate instead: see HANDOFF.md, section 3.
 {
 	servers {
 		# Cloudflare's own addresses (cloudflare.com/ips-v4 and /ips-v6, last checked when this was written). When the
@@ -13,7 +13,7 @@
 }
 
 @DOMAIN@ {
-	# Empty unless bootstrap.sh found a Cloudflare origin certificate (see docs/FREE-HOSTING.md, "Cloudflare in front").
+	# Empty unless bootstrap.sh found a Cloudflare origin certificate (see HANDOFF.md, section 3).
 	@TLS@
 
 	# The live event stream: each event goes out the moment it is written, so it is never buffered or compressed.

@@ -1,13 +1,18 @@
 #!/usr/bin/env bash
-# One-time setup of a Parley server on a fresh Ubuntu 24.04 VM (Oracle Cloud Always Free, Ampere A1, arm64).
+# One-time setup of a Parley server on a fresh Ubuntu 24.04 VM with a public IPv4 address (Akamai/Linode in Mumbai, see
+# HANDOFF.md). The database is a managed PostgreSQL service, not this VM, so the first run needs its connection string.
 # deploy.sh runs it as root from the unpacked repository:
-#   sudo PARLEY_DOMAIN=parley.example.com PARLEY_PUBLIC_IP=203.0.113.10 bash deploy/oracle/bootstrap.sh
+#   sudo PARLEY_DOMAIN=chat.example.com PARLEY_PUBLIC_IP=203.0.113.10 DATABASE_URL='postgres://...?sslmode=require' \
+#     bash deploy/vm/bootstrap.sh
 # Running it again is safe: each step checks what is already there before it changes anything.
 set -euo pipefail
 
 if [ "$(id -u)" -ne 0 ]; then echo "run as root (sudo)"; exit 1; fi
 : "${PARLEY_DOMAIN:?set PARLEY_DOMAIN to the hostname people will use}"
 : "${PARLEY_PUBLIC_IP:?set PARLEY_PUBLIC_IP to the public IPv4 address of the VM}"
+if [ ! -f /etc/parley/parley.env ]; then
+  : "${DATABASE_URL:?set DATABASE_URL to the managed Postgres connection string (with sslmode=require)}"
+fi
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
 NODE_VERSION=22.22.0
@@ -18,9 +23,9 @@ step "Packages"
 apt-get update -y
 apt-get upgrade -y
 apt-get install -y --no-install-recommends \
-  ca-certificates curl gnupg xz-utils openssl rsync cron \
+  ca-certificates curl gnupg xz-utils rsync \
   build-essential python3 python3-pip ninja-build \
-  postgresql-16 iptables-persistent unattended-upgrades rclone
+  iptables-persistent unattended-upgrades
 
 step "Swap, a safety net for memory spikes"
 if [ ! -f /swapfile ]; then
@@ -76,11 +81,6 @@ if ! command -v caddy >/dev/null; then
   apt-get install -y caddy
 fi
 
-step "PostgreSQL 16, local to this VM and tuned for it"
-install -d -m 0755 /etc/postgresql/16/main/conf.d
-install -m 0644 "$HERE/postgres-parley.conf" /etc/postgresql/16/main/conf.d/90-parley.conf
-systemctl restart postgresql
-
 step "The parley user, folders, and the server settings"
 id parley >/dev/null 2>&1 || useradd --system --create-home --home-dir /var/lib/parley --shell /usr/sbin/nologin parley
 install -d -o parley -g parley -m 0750 /var/lib/parley /var/lib/parley/blobs
@@ -88,15 +88,9 @@ install -d -o root -g parley -m 0750 /etc/parley
 install -d -o parley -g parley -m 0755 /opt/parley
 
 if [ ! -f /etc/parley/parley.env ]; then
-  role_exists="$(runuser -u postgres -- psql -tAc "SELECT 1 FROM pg_roles WHERE rolname = 'parley'")"
-  if [ -n "$role_exists" ]; then
-    echo "The database role parley already exists, but /etc/parley/parley.env is missing. Restore the env file or drop the role."
-    exit 1
-  fi
-  dbpass="$(openssl rand -hex 24)"
-  runuser -u postgres -- psql -v ON_ERROR_STOP=1 -q -c "CREATE ROLE parley LOGIN PASSWORD '$dbpass'"
-  runuser -u postgres -- psql -v ON_ERROR_STOP=1 -q -c "CREATE DATABASE parley OWNER parley"
-  sed -e "s|@DATABASE_URL@|postgres://parley:$dbpass@127.0.0.1:5432/parley|" "$HERE/parley.env.example" > /etc/parley/parley.env
+  # The connection string may hold characters sed treats specially, so they are escaped before it goes in.
+  db_escaped="$(printf '%s' "$DATABASE_URL" | sed -e 's/[\/&|]/\\&/g')"
+  sed -e "s|@DATABASE_URL@|$db_escaped|" "$HERE/parley.env.example" > /etc/parley/parley.env
   chown root:parley /etc/parley/parley.env
   chmod 0640 /etc/parley/parley.env
 fi
@@ -110,8 +104,8 @@ step "Services: Parley (systemd) and Caddy"
 install -m 0644 "$HERE/parley.service" /etc/systemd/system/parley.service
 systemctl daemon-reload
 systemctl enable parley.service
-# Behind Cloudflare's proxy, a free origin certificate from Cloudflare can take the place of Caddy's own. Use it only with
-# the proxy on: browsers that reach the VM directly don't trust Cloudflare's origin certificates.
+# If Cloudflare's proxy is ever turned on, a free origin certificate from Cloudflare can take the place of Caddy's own.
+# Use it only with the proxy on: browsers that reach the VM directly don't trust Cloudflare's origin certificates.
 tls_line=""
 if [ -s /etc/parley/origin.pem ] && [ -s /etc/parley/origin.key ]; then
   install -m 0644 /etc/parley/origin.pem /etc/caddy/origin.pem
@@ -123,26 +117,6 @@ sed -e "s|@DOMAIN@|$PARLEY_DOMAIN|g" -e "s|@TLS@|$tls_line|" "$HERE/Caddyfile.te
 caddy validate --config /etc/caddy/Caddyfile
 systemctl enable --now caddy
 systemctl reload caddy
-
-step "Nightly database backup: encrypted, 14 days here, and copied to R2 once backup.env is filled in"
-install -m 0755 "$HERE/parley-backup" /usr/local/sbin/parley-backup
-install -m 0755 "$HERE/parley-restore" /usr/local/sbin/parley-restore
-install -d -o postgres -g postgres -m 0750 /var/backups/parley
-if [ ! -s /etc/parley/backup.key ]; then
-  (umask 077 && openssl rand -base64 48 > /etc/parley/backup.key)
-  echo "Made /etc/parley/backup.key. Copy it into your password manager now. Without it, no backup can be opened."
-fi
-chmod 0600 /etc/parley/backup.key
-if [ ! -f /etc/parley/backup.env ]; then
-  install -m 0600 "$HERE/backup.env.example" /etc/parley/backup.env
-  echo "Made /etc/parley/backup.env. Fill in the R2 backup values, or backups stay on this VM only."
-fi
-chmod 0600 /etc/parley/backup.env
-cat > /etc/cron.d/parley-backup <<'EOF'
-# Nightly dump of the Parley database, in UTC.
-17 3 * * * root /usr/local/sbin/parley-backup
-EOF
-chmod 0644 /etc/cron.d/parley-backup
 
 step "Firewall: web (TCP 80 and 443), HTTP/3 (UDP 443), and call media (TCP and UDP 40000-40999)"
 # Ubuntu's image ends the INPUT chain with a REJECT rule, so each port is inserted above it.
@@ -166,3 +140,4 @@ netfilter-persistent save
 
 step "Done"
 echo "Next: deploy.sh uploads the code, builds it on this VM and starts Parley."
+echo "The database keeps its own backups (the managed service's point-in-time restore). Files are in R2. See HANDOFF.md."

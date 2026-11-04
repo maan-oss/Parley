@@ -1,7 +1,7 @@
 // Checks the R2 bucket that holds Parley's files, with the same calls the app makes: a write, a second write that must be
 // refused when the object already exists, a read, and a ranged read. It leaves nothing behind. Run it on the VM after the
 // R2_* values are in /etc/parley/parley.env:
-//   sudo -u parley bash -c 'set -a; . /etc/parley/parley.env; set +a; node /opt/parley/deploy/oracle/r2-check.mjs'
+//   sudo -u parley bash -c 'set -a; . /etc/parley/parley.env; set +a; node /opt/parley/deploy/vm/r2-check.mjs'
 import { randomBytes } from "node:crypto";
 import { DeleteObjectCommand, GetObjectCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
 

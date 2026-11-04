@@ -1,6 +1,6 @@
 [Unit]
 Description=Parley (web, live events and calls)
-After=network-online.target postgresql.service
+After=network-online.target
 Wants=network-online.target
 
 [Service]
