@@ -62,7 +62,7 @@ Nothing here has been done for you. Creating accounts, entering payment details 
 | `npm run typecheck` | Passes (exit 0). Run before the deploy changes; they touch no TypeScript. |
 | `npm run test:unit` | 39,108 checks pass, 0 fail. Run before the deploy changes. |
 | `npm run lint` | Passes: 0 errors, 24 warnings (unused variables in e2e test files). |
-| Production build (`npm run build`) | Passes (exit 0). About 14 minutes to compile in this sandbox. |
+| Production build (`npm run build`) | Passes (exit 0) from a clean `.next` after commit `30cb1589`. Before that commit it failed in Turbopack on the Sora font (declared with a weight array; Sora is a variable font, so it now uses `weight: "variable"`). Turbopack compiled in about 80 seconds here; the whole build took a few minutes. It also prints one warning about dynamic filesystem access in `lib/server/build-id.ts`. |
 | e2e `sfu-calls`, `sfu-layers`, `status`, `gifs-stickers` against a fresh build and a throwaway database | Passed. `sfu-calls` and `status` passed on the first fresh run (`status` 41 of 41). `gifs-stickers` failed there on its GIPHY key check and `sfu-layers` on its window checks; both now pass on clean reruns after commits `4aa794f0` and `f6449455` (`sfu-layers` twice, 15 of 15). |
 | Full `npm run test:e2e` chain (115 steps) | Not run in this cleanup. Run it on staging before launch. |
 | `deploy/vm` scripts | Syntax-checked with `bash -n` only. Not run on a VM. |
