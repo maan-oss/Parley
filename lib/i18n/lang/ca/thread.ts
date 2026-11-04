@@ -773,6 +773,8 @@ export const ca: Translation<typeof en> = {
   "linkCheck.note": "Parley comprova els enllaços al seu telèfon. No s’ha enviat enlloc res d’aquest enllaç.",
   "linkCheck.open": "Obre igualment",
   "linkCheck.cancel": "No obrir",
+  "linkSheet.open": "Obre",
+  "linkSheet.browser": "Obre al navegador",
   "pinNotice": "{name} ha fixat un missatge",
   "pinNoticeYou": "Ha fixat un missatge",
   "poll.ends": "Tancament de la votació",

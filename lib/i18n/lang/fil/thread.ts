@@ -762,6 +762,8 @@ export const fil: Translation<typeof en> = {
   "linkCheck.note": "Sinusuri ng Parley ang mga link sa phone mo. Walang detalye tungkol sa link na ito ang naipadala kahit saan.",
   "linkCheck.open": "Buksan pa rin",
   "linkCheck.cancel": "Huwag buksan",
+  "linkSheet.open": "Buksan",
+  "linkSheet.browser": "Buksan sa browser",
   "pinNotice": "Nag-pin si {name} ng mensahe",
   "pinNoticeYou": "Nag-pin ka ng mensahe",
   "poll.ends": "Magsasara ang botohan",

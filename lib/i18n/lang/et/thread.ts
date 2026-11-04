@@ -762,6 +762,8 @@ export const et: Translation<typeof en> = {
   "linkCheck.note": "Parley kontrollib linke teie telefonis. Selle lingi kohta ei saadetud kuhugi midagi.",
   "linkCheck.open": "Ava ikkagi",
   "linkCheck.cancel": "Ära ava",
+  "linkSheet.open": "Ava",
+  "linkSheet.browser": "Ava brauseris",
   "pinNotice": "{name} kinnitas sõnumi",
   "pinNoticeYou": "Kinnitasite sõnumi",
   "poll.ends": "Hääletus sulgub",

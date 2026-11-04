@@ -762,6 +762,8 @@ export const zu: Translation<typeof en> = {
   "linkCheck.note": "I-Parley ihlola izixhumanisi efonini yakho. Akukho okuphathelene nalesi sixhumanisi okuthunyelwe ndawo.",
   "linkCheck.open": "Vula noma kunjalo",
   "linkCheck.cancel": "Ungavuli",
+  "linkSheet.open": "Vula",
+  "linkSheet.browser": "Vula kusisiphequluli",
   "pinNotice": "{name} uphine umlayezo",
   "pinNoticeYou": "Uphine umlayezo",
   "poll.ends": "Ukuvota kuyavalwa",

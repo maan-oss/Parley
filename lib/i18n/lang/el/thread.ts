@@ -762,6 +762,8 @@ export const el: Translation<typeof en> = {
   "linkCheck.note": "Το Parley ελέγχει τους συνδέσμους στο τηλέφωνό σας. Τίποτα για αυτόν τον σύνδεσμο δεν στάλθηκε πουθενά.",
   "linkCheck.open": "Άνοιγμα παρ’ όλα αυτά",
   "linkCheck.cancel": "Να μην ανοίξει",
+  "linkSheet.open": "Άνοιγμα",
+  "linkSheet.browser": "Άνοιγμα στο πρόγραμμα περιήγησης",
   "pinNotice": "{name} καρφίτσωσε ένα μήνυμα",
   "pinNoticeYou": "Καρφιτσώσατε ένα μήνυμα",
   "poll.ends": "Λήξη δημοσκόπησης",

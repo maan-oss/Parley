@@ -762,6 +762,8 @@ export const ha: Translation<typeof en> = {
   "linkCheck.note": "Parley tana duba hanyoyin haɗi a wayarku. Babu wani abu game da wannan hanyar haɗin da aka aika wani wuri.",
   "linkCheck.open": "Buɗe duk da haka",
   "linkCheck.cancel": "Kada a buɗe",
+  "linkSheet.open": "Buɗe",
+  "linkSheet.browser": "Buɗe a mai binciken yanar gizo",
   "pinNotice": "{name} ya manna saƙo",
   "pinNoticeYou": "Kun manna saƙo",
   "poll.ends": "Zaɓe zai rufe",

@@ -762,6 +762,8 @@ export const hu: Translation<typeof en> = {
   "linkCheck.note": "A Parley a telefonján ellenőrzi a hivatkozásokat. A hivatkozásról semmit nem küldtünk el sehová.",
   "linkCheck.open": "Megnyitás mégis",
   "linkCheck.cancel": "Nem nyitom meg",
+  "linkSheet.open": "Megnyitás",
+  "linkSheet.browser": "Megnyitás böngészőben",
   "pinNotice": "{name} rögzített egy üzenetet",
   "pinNoticeYou": "Ön rögzített egy üzenetet",
   "poll.ends": "A szavazás lezárul",

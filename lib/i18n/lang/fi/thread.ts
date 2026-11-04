@@ -762,6 +762,8 @@ export const fi: Translation<typeof en> = {
   "linkCheck.note": "Parley tarkistaa linkit puhelimellanne. Mitään tästä linkistä ei lähetetty minnekään.",
   "linkCheck.open": "Avaa silti",
   "linkCheck.cancel": "Älä avaa",
+  "linkSheet.open": "Avaa",
+  "linkSheet.browser": "Avaa selaimessa",
   "pinNotice": "{name} kiinnitti viestin",
   "pinNoticeYou": "Kiinnititte viestin",
   "poll.ends": "Äänestys päättyy",

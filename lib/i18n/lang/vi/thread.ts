@@ -762,6 +762,8 @@ export const vi: Translation<typeof en> = {
   "linkCheck.note": "Parley kiểm tra liên kết ngay trên điện thoại của bạn. Không có thông tin nào về liên kết này được gửi đi đâu cả.",
   "linkCheck.open": "Vẫn mở",
   "linkCheck.cancel": "Không mở",
+  "linkSheet.open": "Mở",
+  "linkSheet.browser": "Mở trong trình duyệt",
   "pinNotice": "{name} đã ghim một tin nhắn",
   "pinNoticeYou": "Bạn đã ghim một tin nhắn",
   "poll.ends": "Thời hạn bình chọn",

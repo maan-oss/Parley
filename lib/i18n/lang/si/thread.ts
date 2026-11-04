@@ -762,6 +762,8 @@ export const si: Translation<typeof en> = {
   "linkCheck.note": "Parley සබැඳි පරීක්ෂා කරන්නේ ඔබේ දුරකථනයේමයි. මෙම සබැඳිය ගැන කිසිවක් කොතැනකටවත් යවා නැත.",
   "linkCheck.open": "කෙසේ වුවත් විවෘත කරන්න",
   "linkCheck.cancel": "විවෘත නොකරන්න",
+  "linkSheet.open": "විවෘත කරන්න",
+  "linkSheet.browser": "බ්‍රව්සරයෙන් විවෘත කරන්න",
   "pinNotice": "{name} පණිවිඩයක් ඉහළින් තැබුවා",
   "pinNoticeYou": "ඔබ පණිවිඩයක් ඉහළින් තැබුවා",
   "poll.ends": "ඡන්දය දීම අවසන් වන්නේ",

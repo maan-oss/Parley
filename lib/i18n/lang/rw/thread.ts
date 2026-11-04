@@ -762,6 +762,8 @@ export const rw: Translation<typeof en> = {
   "linkCheck.note": "Parley isuzuma imirongo kuri telefoni yawe. Nta kintu kijyanye n’uyu murongo cyoherejwe ahandi.",
   "linkCheck.open": "Fungura nubwo bimeze bityo",
   "linkCheck.cancel": "Ntufungure",
+  "linkSheet.open": "Fungura",
+  "linkSheet.browser": "Fungurira muri mushakisha",
   "pinNotice": "{name} yashyize ubutumwa hejuru",
   "pinNoticeYou": "Washyize ubutumwa hejuru",
   "poll.ends": "Amatora arafunga",

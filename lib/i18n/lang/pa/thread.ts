@@ -762,6 +762,8 @@ export const pa: Translation<typeof en> = {
   "linkCheck.note": "Parley ਲਿੰਕ ਦੀ ਜਾਂਚ ਤੁਹਾਡੇ ਫ਼ੋਨ ਉੱਤੇ ਹੀ ਕਰਦਾ ਹੈ। ਇਸ ਲਿੰਕ ਬਾਰੇ ਕੁਝ ਵੀ ਕਿਤੇ ਨਹੀਂ ਭੇਜਿਆ ਗਿਆ।",
   "linkCheck.open": "ਫਿਰ ਵੀ ਖੋਲ੍ਹੋ",
   "linkCheck.cancel": "ਨਾ ਖੋਲ੍ਹੋ",
+  "linkSheet.open": "ਖੋਲ੍ਹੋ",
+  "linkSheet.browser": "ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਖੋਲ੍ਹੋ",
   "pinNotice": "{name} ਨੇ ਇੱਕ ਸੁਨੇਹਾ ਪਿੰਨ ਕੀਤਾ",
   "pinNoticeYou": "ਤੁਸੀਂ ਇੱਕ ਸੁਨੇਹਾ ਪਿੰਨ ਕੀਤਾ",
   "poll.ends": "ਵੋਟਿੰਗ ਬੰਦ ਹੋਣ ਦਾ ਸਮਾਂ",

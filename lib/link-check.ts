@@ -74,6 +74,12 @@ function oddLetters(raw: string, host: string): boolean {
   return latin && other;
 }
 
+// A link to a map. It goes to the phone's maps app (or Google Maps), not into a browser, so it never waits in a link sheet.
+export function isMapLink(url: URL): boolean {
+  if (/(^|\.)google\.[a-z.]+$/.test(url.hostname) && url.pathname.startsWith("/maps")) return true;
+  return url.hostname === "maps.app.goo.gl" || url.hostname === "maps.google.com";
+}
+
 // What might be wrong with a link, or null when nothing here stands out. `href` is the link as written in the message.
 export function linkRisk(href: string): LinkRisk | null {
   let url: URL;

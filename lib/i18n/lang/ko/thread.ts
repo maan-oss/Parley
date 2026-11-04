@@ -762,6 +762,8 @@ export const ko: Translation<typeof en> = {
   "linkCheck.note": "Parley는 링크를 이 휴대폰에서 확인해요. 이 링크에 대한 정보는 어디로도 전송되지 않았어요.",
   "linkCheck.open": "그래도 열기",
   "linkCheck.cancel": "열지 않기",
+  "linkSheet.open": "열기",
+  "linkSheet.browser": "브라우저에서 열기",
   "pinNotice": "{name}님이 메시지를 고정했어요",
   "pinNoticeYou": "메시지를 고정했어요",
   "poll.ends": "투표 마감",

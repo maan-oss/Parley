@@ -791,6 +791,8 @@ export const sr: Translation<typeof en> = {
   "linkCheck.note": "Parley proverava linkove na vašem telefonu. Ništa o ovom linku nije poslato nigde.",
   "linkCheck.open": "Ipak otvori",
   "linkCheck.cancel": "Ne otvaraj",
+  "linkSheet.open": "Отвори",
+  "linkSheet.browser": "Отвори у прегледачу",
   "pinNotice": "{name} je prikačio/prikačila poruku",
   "pinNoticeYou": "Vi ste prikačili poruku",
   "poll.ends": "Glasanje se zatvara",

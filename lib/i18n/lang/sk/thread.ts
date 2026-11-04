@@ -799,6 +799,8 @@ export const sk: Translation<typeof en> = {
   "linkCheck.note": "Parley kontroluje odkazy vo vašom telefóne. Nič o tomto odkaze nebolo nikam odoslané.",
   "linkCheck.open": "Napriek tomu otvoriť",
   "linkCheck.cancel": "Neotvárať",
+  "linkSheet.open": "Otvoriť",
+  "linkSheet.browser": "Otvoriť v prehliadači",
   "pinNotice": "{name} pripol(a) správu",
   "pinNoticeYou": "Pripli ste správu",
   "poll.ends": "Hlasovanie končí",

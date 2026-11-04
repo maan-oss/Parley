@@ -762,6 +762,8 @@ export const sw: Translation<typeof en> = {
   "linkCheck.note": "Parley hukagua viungo kwenye simu yako. Hakuna chochote kuhusu kiungo hiki kilichotumwa popote.",
   "linkCheck.open": "Fungua hata hivyo",
   "linkCheck.cancel": "Usifungue",
+  "linkSheet.open": "Fungua",
+  "linkSheet.browser": "Fungua kwenye kivinjari",
   "pinNotice": "{name} amebandika ujumbe",
   "pinNoticeYou": "Umebandika ujumbe",
   "poll.ends": "Kura inafungwa",

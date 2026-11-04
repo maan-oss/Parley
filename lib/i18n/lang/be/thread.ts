@@ -804,6 +804,8 @@ export const be: Translation<typeof en> = {
   "linkCheck.note": "Parley правярае спасылкі на вашым тэлефоне. Ніякіх даных пра гэтую спасылку нікуды не адпраўлялася.",
   "linkCheck.open": "Усё роўна адкрыць",
   "linkCheck.cancel": "Не адкрываць",
+  "linkSheet.open": "Адкрыць",
+  "linkSheet.browser": "Адкрыць у браўзеры",
   "pinNotice": "{name} замацаваў(-ла) паведамленне",
   "pinNoticeYou": "Вы замацавалі паведамленне",
   "poll.ends": "Галасаванне завяршаецца",

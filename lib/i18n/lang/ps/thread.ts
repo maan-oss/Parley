@@ -762,6 +762,8 @@ export const ps: Translation<typeof en> = {
   "linkCheck.note": "Parley لینکونه ستاسو په تلیفون کې ګوري. د دې لینک په اړه هیڅ هیڅ ځای ته نه دی لېږل شوی.",
   "linkCheck.open": "بیا هم پرانیزئ",
   "linkCheck.cancel": "مه یې پرانیزئ",
+  "linkSheet.open": "پرانستل",
+  "linkSheet.browser": "په براوزر کې پرانستل",
   "pinNotice": "{name} یو پیغام پین کړ",
   "pinNoticeYou": "تاسو یو پیغام پین کړ",
   "poll.ends": "رایه ورکول بندېږي",

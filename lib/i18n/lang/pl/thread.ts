@@ -820,6 +820,8 @@ export const pl: Translation<typeof en> = {
   "linkCheck.note": "Parley sprawdza linki na Twoim telefonie. Nic o tym linku nie zostało nigdzie wysłane.",
   "linkCheck.open": "Otwórz mimo to",
   "linkCheck.cancel": "Nie otwieraj",
+  "linkSheet.open": "Otwórz",
+  "linkSheet.browser": "Otwórz w przeglądarce",
   "pinNotice": "{name} przypiął(a) wiadomość",
   "pinNoticeYou": "Przypięto wiadomość",
   "poll.ends": "Głosowanie kończy się",

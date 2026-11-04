@@ -762,6 +762,8 @@ export const ja: Translation<typeof en> = {
   "linkCheck.note": "リンクの確認は、お使いのスマートフォン上で行われます。このリンクに関する情報は、どこにも送信されていません。",
   "linkCheck.open": "このまま開く",
   "linkCheck.cancel": "開かない",
+  "linkSheet.open": "開く",
+  "linkSheet.browser": "ブラウザで開く",
   "pinNotice": "{name}がメッセージを固定しました",
   "pinNoticeYou": "メッセージを固定しました",
   "poll.ends": "投票の締め切り",

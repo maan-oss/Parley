@@ -762,6 +762,8 @@ export const lo: Translation<typeof en> = {
   "linkCheck.note": "Parley ກວດລິ້ງໃນໂທລະສັບຂອງທ່ານ. ບໍ່ມີຂໍ້ມູນໃດກ່ຽວກັບລິ້ງນີ້ຖືກສົ່ງໄປບ່ອນໃດ.",
   "linkCheck.open": "ເປີດຢູ່ດີ",
   "linkCheck.cancel": "ບໍ່ເປີດ",
+  "linkSheet.open": "ເປີດ",
+  "linkSheet.browser": "ເປີດໃນບຣາວເຊີ",
   "pinNotice": "{name} ປັກໝຸດຂໍ້ຄວາມ",
   "pinNoticeYou": "ທ່ານປັກໝຸດຂໍ້ຄວາມ",
   "poll.ends": "ປິດການໂຫວດ",

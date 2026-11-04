@@ -762,6 +762,8 @@ export const ml: Translation<typeof en> = {
   "linkCheck.note": "Parley ലിങ്കുകൾ നിങ്ങളുടെ ഫോണിൽ തന്നെ പരിശോധിക്കുന്നു. ഈ ലിങ്കിനെക്കുറിച്ച് ഒന്നും എവിടേക്കും അയച്ചിട്ടില്ല.",
   "linkCheck.open": "എന്തായാലും തുറക്കുക",
   "linkCheck.cancel": "തുറക്കരുത്",
+  "linkSheet.open": "തുറക്കുക",
+  "linkSheet.browser": "ബ്രൗസറിൽ തുറക്കുക",
   "pinNotice": "{name} ഒരു സന്ദേശം പിൻ ചെയ്തു",
   "pinNoticeYou": "നിങ്ങൾ ഒരു സന്ദേശം പിൻ ചെയ്തു",
   "poll.ends": "വോട്ടിംഗ് അവസാനിക്കുന്നത്",

@@ -768,6 +768,8 @@ export const en = {
   "linkCheck.note": "Parley checks links on your phone. Nothing about this link was sent anywhere.",
   "linkCheck.open": "Open anyway",
   "linkCheck.cancel": "Don’t open",
+  "linkSheet.open": "Open",
+  "linkSheet.browser": "Open in browser",
   "pinNotice": "{name} pinned a message",
   "pinNoticeYou": "You pinned a message",
   "poll.ends": "Voting closes",

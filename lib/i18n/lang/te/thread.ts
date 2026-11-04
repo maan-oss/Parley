@@ -762,6 +762,8 @@ export const te: Translation<typeof en> = {
   "linkCheck.note": "Parley లింక్‌లను మీ ఫోన్‌లోనే చెక్ చేస్తుంది. ఈ లింక్ గురించి ఏదీ ఎక్కడికీ పంపబడలేదు.",
   "linkCheck.open": "అయినా తెరవండి",
   "linkCheck.cancel": "తెరవవద్దు",
+  "linkSheet.open": "తెరువు",
+  "linkSheet.browser": "బ్రౌజర్‌లో తెరువు",
   "pinNotice": "{name} ఒక మెసేజ్‌ను పిన్ చేశారు",
   "pinNoticeYou": "మీరు ఒక మెసేజ్‌ను పిన్ చేశారు",
   "poll.ends": "ఓటింగ్ ముగింపు",

@@ -762,6 +762,8 @@ export const bn: Translation<typeof en> = {
   "linkCheck.note": "Parley লিংক যাচাই করে আপনার ফোনেই। এই লিংক সম্পর্কে কিছুই কোথাও পাঠানো হয়নি।",
   "linkCheck.open": "তবুও খুলুন",
   "linkCheck.cancel": "খুলবেন না",
+  "linkSheet.open": "খুলুন",
+  "linkSheet.browser": "ব্রাউজারে খুলুন",
   "pinNotice": "{name} একটি মেসেজ পিন করেছেন",
   "pinNoticeYou": "আপনি একটি মেসেজ পিন করেছেন",
   "poll.ends": "ভোট বন্ধ হবে",

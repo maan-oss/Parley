@@ -40,6 +40,7 @@ Nothing here has been done for you. Creating accounts, entering payment details 
 ### Launch
 
 - [ ] The engineer runs the checks in section 2.3 on one staging VM first.
+- [ ] **Link sheet on phones.** A tap on an outside link opens Parley's own sheet first (components/parley/link-sheet.tsx). The Android plugin gained one method (`external`, in ParleyBrowserPlugin.java), so build the Android app again. No Android SDK was available when this was written, so that build has not been run. On an Android phone check: a chat link opens the browser sheet over Parley on Open; Open in browser leaves Parley; Copy link and Share work; a look-alike link shows the warning with Open anyway; a map link opens the maps app; a link preview's title shows in the sheet. On an iPhone check Open, Copy link and Share (there is no Open in browser row there).
 - [ ] Merge `polish-pass` into `main` after you have reviewed it. Nothing is pushed yet.
 - [ ] Deploy to production. Then run `npm run test:e2e` against the live address using a throwaway database. Make a group call and a call link across two networks.
 

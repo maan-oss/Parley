@@ -36,7 +36,7 @@ import { haptic } from "@/lib/haptics";
 import { cn } from "@/lib/cn";
 import { EMOJI_QUICK, bubbleAccentStyle, findWallpaper } from "@/lib/look";
 import { usePhotoAccent } from "./photo-accent";
-import { LinkWarningHost } from "./link-warning";
+import { LinkSheetHost } from "./link-sheet";
 import { AUTO_BUBBLE, bubbleColourStyle, bubbleShape, chatBubble } from "@/lib/bubbles";
 import { sameDay } from "@/lib/format";
 import { isMuted } from "@/lib/mute";
@@ -1628,7 +1628,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
       />
       <LiveNowSheet open={liveOpen} onClose={() => setLiveOpen(false)} chatId={chat.id} />
       <WallpaperSheet open={wallOpen} onClose={() => setWallOpen(false)} chat={chat} />
-      <LinkWarningHost />
+      <LinkSheetHost />
       {chat.kind === "direct" && partner && !selfChat && (
         <SafetyNumberSheet open={cryptoOpen} onClose={() => setCryptoOpen(false)} name={partner.name.split(" ")[0]} userIds={[state.me.id, partner.id]} />
       )}

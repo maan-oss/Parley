@@ -762,6 +762,8 @@ export const kk: Translation<typeof en> = {
   "linkCheck.note": "Parley сілтемелерді телефоныңызда тексереді. Бұл сілтеме туралы ештеңе еш жаққа жіберілген жоқ.",
   "linkCheck.open": "Бәрібір ашу",
   "linkCheck.cancel": "Ашпау",
+  "linkSheet.open": "Ашу",
+  "linkSheet.browser": "Браузерде ашу",
   "pinNotice": "{name} хабарды бекітті",
   "pinNoticeYou": "Сіз хабарды бекіттіңіз",
   "poll.ends": "Дауыс беру аяқталады",

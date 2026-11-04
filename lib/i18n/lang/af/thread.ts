@@ -762,6 +762,8 @@ export const af: Translation<typeof en> = {
   "linkCheck.note": "Parley gaan skakels op u foon na. Niks oor hierdie skakel is êrens heen gestuur nie.",
   "linkCheck.open": "Maak tog oop",
   "linkCheck.cancel": "Moenie oopmaak nie",
+  "linkSheet.open": "Oop",
+  "linkSheet.browser": "Oop in blaaier",
   "pinNotice": "{name} het ’n boodskap vasgemaak",
   "pinNoticeYou": "U het ’n boodskap vasgemaak",
   "poll.ends": "Stemming sluit",

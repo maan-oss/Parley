@@ -802,6 +802,8 @@ export const cs: Translation<typeof en> = {
   "linkCheck.note": "Parley kontroluje odkazy ve vašem telefonu. Nic o tomto odkazu nebylo nikam odesláno.",
   "linkCheck.open": "Přesto otevřít",
   "linkCheck.cancel": "Neotevírat",
+  "linkSheet.open": "Otevřít",
+  "linkSheet.browser": "Otevřít v prohlížeči",
   "pinNotice": "{name} připnul(a) zprávu",
   "pinNoticeYou": "Připnul(a) jste zprávu",
   "poll.ends": "Hlasování skončí",

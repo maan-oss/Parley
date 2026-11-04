@@ -772,6 +772,8 @@ export const pt: Translation<typeof en> = {
   "linkCheck.note": "O Parley confere os links no seu telefone. Nada sobre este link foi enviado a lugar nenhum.",
   "linkCheck.open": "Abrir mesmo assim",
   "linkCheck.cancel": "Não abrir",
+  "linkSheet.open": "Abrir",
+  "linkSheet.browser": "Abrir no navegador",
   "pinNotice": "{name} fixou uma mensagem",
   "pinNoticeYou": "Você fixou uma mensagem",
   "poll.ends": "Encerramento da votação",

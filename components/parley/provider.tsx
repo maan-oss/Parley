@@ -599,10 +599,14 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
       window.clearInterval(hourly);
     };
   }, [mediaCleanup]);
-  // In the Android app, links open in a browser sheet inside Parley (lib/native/browser.ts). Loaded only there.
+  // In the phone apps, a link opens through the link sheet (link-sheet.tsx), which hands it to the phone's browser sheet
+  // (lib/native/browser.ts). Loaded only there.
   useEffect(() => {
     const cap = (window as unknown as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor;
-    if (cap?.isNativePlatform?.()) void import("@/lib/native/browser").then((m) => m.installLinkSheet());
+    if (!cap?.isNativePlatform?.()) return;
+    void Promise.all([import("@/lib/native/browser"), import("./link-sheet")]).then(([browser, sheet]) =>
+      browser.installLinkSheet((url) => sheet.requestLink(url)),
+    );
   }, []);
   // "Allow camera effects": off takes any effects off the camera in a call going on, and keeps them off. The switch lives
   // with the camera effects, whose code loads with a call, so it is only sent there once it is off or has changed.

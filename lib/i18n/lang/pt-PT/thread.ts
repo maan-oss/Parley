@@ -773,6 +773,8 @@ export const ptPT: Translation<typeof en> = {
   "linkCheck.note": "O Parley verifica as ligações no seu telemóvel. Nada sobre esta ligação foi enviado para lado nenhum.",
   "linkCheck.open": "Abrir mesmo assim",
   "linkCheck.cancel": "Não abrir",
+  "linkSheet.open": "Abrir",
+  "linkSheet.browser": "Abrir no navegador",
   "pinNotice": "{name} afixou uma mensagem",
   "pinNoticeYou": "Afixou uma mensagem",
   "poll.ends": "Fecho da votação",

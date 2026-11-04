@@ -762,6 +762,8 @@ export const tr: Translation<typeof en> = {
   "linkCheck.note": "Parley bağlantıları telefonunuzda kontrol eder. Bu bağlantıyla ilgili hiçbir şey bir yere gönderilmedi.",
   "linkCheck.open": "Yine de aç",
   "linkCheck.cancel": "Açma",
+  "linkSheet.open": "Aç",
+  "linkSheet.browser": "Tarayıcıda aç",
   "pinNotice": "{name} bir mesajı sabitledi",
   "pinNoticeYou": "Bir mesajı sabitlediniz",
   "poll.ends": "Oylamanın bitişi",

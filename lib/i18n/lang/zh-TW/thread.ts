@@ -762,6 +762,8 @@ export const zhTW: Translation<typeof en> = {
   "linkCheck.note": "Parley 在你的手機上檢查連結。這個連結的任何資訊都沒有傳送出去。",
   "linkCheck.open": "仍要開啟",
   "linkCheck.cancel": "不要開啟",
+  "linkSheet.open": "開啟",
+  "linkSheet.browser": "在瀏覽器中開啟",
   "pinNotice": "{name}釘選了一則訊息",
   "pinNoticeYou": "你釘選了一則訊息",
   "poll.ends": "投票截止時間",

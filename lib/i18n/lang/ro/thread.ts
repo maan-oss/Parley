@@ -791,6 +791,8 @@ export const ro: Translation<typeof en> = {
   "linkCheck.note": "Parley verifică linkurile pe telefonul dumneavoastră. Nimic despre acest link nu a fost trimis nicăieri.",
   "linkCheck.open": "Deschideți oricum",
   "linkCheck.cancel": "Nu deschideți",
+  "linkSheet.open": "Deschide",
+  "linkSheet.browser": "Deschide în browser",
   "pinNotice": "{name} a fixat un mesaj",
   "pinNoticeYou": "Ați fixat un mesaj",
   "poll.ends": "Închiderea votului",

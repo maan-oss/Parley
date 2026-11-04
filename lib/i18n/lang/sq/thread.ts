@@ -762,6 +762,8 @@ export const sq: Translation<typeof en> = {
   "linkCheck.note": "Parley i kontrollon linket në telefonin tuaj. Asgjë rreth këtij linku nuk u dërgua askund.",
   "linkCheck.open": "Hape gjithsesi",
   "linkCheck.cancel": "Mos e hap",
+  "linkSheet.open": "Hap",
+  "linkSheet.browser": "Hap në shfletues",
   "pinNotice": "{name} fiksoi një mesazh",
   "pinNoticeYou": "Fiksuat një mesazh",
   "poll.ends": "Anketa mbyllet",

@@ -788,6 +788,8 @@ export const lv: Translation<typeof en> = {
   "linkCheck.note": "Parley pārbauda saites jūsu tālrunī. Informācija par šo saiti netika nekur nosūtīta.",
   "linkCheck.open": "Tomēr atvērt",
   "linkCheck.cancel": "Neatvērt",
+  "linkSheet.open": "Atvērt",
+  "linkSheet.browser": "Atvērt pārlūkprogrammā",
   "pinNotice": "{name} piesprauda ziņu",
   "pinNoticeYou": "Jūs piespraudāt ziņu",
   "poll.ends": "Balsošana beidzas",

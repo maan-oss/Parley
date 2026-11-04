@@ -820,6 +820,8 @@ export const ru: Translation<typeof en> = {
   "linkCheck.note": "Parley проверяет ссылки на вашем телефоне. Данные об этой ссылке никуда не отправлялись.",
   "linkCheck.open": "Всё равно открыть",
   "linkCheck.cancel": "Не открывать",
+  "linkSheet.open": "Открыть",
+  "linkSheet.browser": "Открыть в браузере",
   "pinNotice": "{name} закрепил(а) сообщение",
   "pinNoticeYou": "Вы закрепили сообщение",
   "poll.ends": "Окончание голосования",

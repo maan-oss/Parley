@@ -831,6 +831,8 @@ export const ga: Translation<typeof en> = {
   "linkCheck.note": "Seiceálann Parley naisc ar do fhón. Níor seoladh aon rud faoin nasc seo áit ar bith.",
   "linkCheck.open": "Oscail ar aon nós",
   "linkCheck.cancel": "Ná hoscail",
+  "linkSheet.open": "Oscail",
+  "linkSheet.browser": "Oscail sa bhrabhsálaí",
   "pinNotice": "Ghreamaigh {name} teachtaireacht",
   "pinNoticeYou": "Ghreamaigh tú teachtaireacht",
   "poll.ends": "Dúnann an vótáil",

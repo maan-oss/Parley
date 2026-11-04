@@ -762,6 +762,8 @@ export const uz: Translation<typeof en> = {
   "linkCheck.note": "Parley havolalarni telefoningizda tekshiradi. Bu havola haqida hech narsa hech qayerga yuborilmadi.",
   "linkCheck.open": "Baribir ochish",
   "linkCheck.cancel": "Ochmaslik",
+  "linkSheet.open": "Ochish",
+  "linkSheet.browser": "Brauzerda ochish",
   "pinNotice": "{name} xabarni mahkamladi",
   "pinNoticeYou": "Siz xabarni mahkamladingiz",
   "poll.ends": "Ovoz berish yopiladi",

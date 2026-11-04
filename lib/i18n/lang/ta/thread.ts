@@ -762,6 +762,8 @@ export const ta: Translation<typeof en> = {
   "linkCheck.note": "Parley இணைப்புகளை உங்கள் தொலைபேசியிலேயே சரிபார்க்கிறது. இந்த இணைப்பைப் பற்றி எதுவும் எங்கும் அனுப்பப்படவில்லை.",
   "linkCheck.open": "எப்படியும் திற",
   "linkCheck.cancel": "திறக்க வேண்டாம்",
+  "linkSheet.open": "திற",
+  "linkSheet.browser": "உலாவியில் திற",
   "pinNotice": "{name} ஒரு செய்தியைப் பின் செய்தார்",
   "pinNoticeYou": "நீங்கள் ஒரு செய்தியைப் பின் செய்தீர்கள்",
   "poll.ends": "வாக்களிப்பு முடியும் நேரம்",

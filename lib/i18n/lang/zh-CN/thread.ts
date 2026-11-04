@@ -762,6 +762,8 @@ export const zhCN: Translation<typeof en> = {
   "linkCheck.note": "Parley 在你的手机上检查链接。有关此链接的任何信息都没有被发送出去。",
   "linkCheck.open": "仍要打开",
   "linkCheck.cancel": "不打开",
+  "linkSheet.open": "打开",
+  "linkSheet.browser": "在浏览器中打开",
   "pinNotice": "{name} 置顶了一条消息",
   "pinNoticeYou": "你置顶了一条消息",
   "poll.ends": "投票截止",

@@ -762,6 +762,8 @@ export const kn: Translation<typeof en> = {
   "linkCheck.note": "Parley ಲಿಂಕ್‌ಗಳನ್ನು ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲೇ ಪರಿಶೀಲಿಸುತ್ತದೆ. ಈ ಲಿಂಕ್ ಬಗ್ಗೆ ಏನನ್ನೂ ಎಲ್ಲಿಗೂ ಕಳುಹಿಸಲಾಗಿಲ್ಲ.",
   "linkCheck.open": "ಹೇಗಾದರೂ ತೆರೆಯಿರಿ",
   "linkCheck.cancel": "ತೆರೆಯಬೇಡಿ",
+  "linkSheet.open": "ತೆರೆಯಿರಿ",
+  "linkSheet.browser": "ಬ್ರೌಸರ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ",
   "pinNotice": "{name} ಒಂದು ಸಂದೇಶವನ್ನು ಪಿನ್ ಮಾಡಿದ್ದಾರೆ",
   "pinNoticeYou": "ನೀವು ಒಂದು ಸಂದೇಶವನ್ನು ಪಿನ್ ಮಾಡಿದ್ದೀರಿ",
   "poll.ends": "ಮತದಾನ ಮುಚ್ಚುವುದು",

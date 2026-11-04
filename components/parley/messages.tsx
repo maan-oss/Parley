@@ -41,7 +41,7 @@ import { MapArt, PinMark, mapSeed } from "./map-art";
 import { Tail } from "./bubble-tail";
 import { mapsEnabled, mapsLink } from "@/lib/google-maps";
 import { VideoNoteBubble } from "./video-note";
-import { guardLink } from "./link-warning";
+import { guardLink } from "./link-sheet";
 import { ItemPicture, ItemSheet, PriceText, setAsk, shownFromCard } from "./business-view";
 import { formatPrice, readProductCard, type ProductCard } from "@/lib/business";
 import { useApp, usePrefs } from "./provider";
@@ -3548,7 +3548,7 @@ function LinkCard({ preview, mine, className }: { preview: LinkPreview; mine: bo
       href={preview.url}
       target="_blank"
       rel="noopener noreferrer"
-      onClick={(e) => guardLink(e, preview.url)}
+      onClick={(e) => guardLink(e, preview.url, { title: preview.title, site: preview.site })}
       data-link-preview
       className={cn(
         "flex w-full flex-col overflow-hidden rounded-(--bubble-inner-radius) text-start transition-colors",

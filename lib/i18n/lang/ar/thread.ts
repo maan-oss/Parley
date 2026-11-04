@@ -857,6 +857,8 @@ export const ar: Translation<typeof en> = {
   "linkCheck.note": "يفحص Parley الروابط على هاتفك. لم يُرسل أي شيء عن هذا الرابط إلى أي جهة.",
   "linkCheck.open": "فتح على أي حال",
   "linkCheck.cancel": "عدم الفتح",
+  "linkSheet.open": "فتح",
+  "linkSheet.browser": "فتح في المتصفح",
   "pinNotice": "ثبّت {name} رسالة",
   "pinNoticeYou": "قمت بتثبيت رسالة",
   "poll.ends": "ينتهي التصويت",

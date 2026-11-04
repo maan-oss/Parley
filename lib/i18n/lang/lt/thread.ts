@@ -798,6 +798,8 @@ export const lt: Translation<typeof en> = {
   "linkCheck.note": "Parley tikrina nuorodas jūsų telefone. Jokia informacija apie šią nuorodą niekur nebuvo išsiųsta.",
   "linkCheck.open": "Vis tiek atidaryti",
   "linkCheck.cancel": "Neatidaryti",
+  "linkSheet.open": "Atidaryti",
+  "linkSheet.browser": "Atidaryti naršyklėje",
   "pinNotice": "{name} prisegė žinutę",
   "pinNoticeYou": "Jūs prisegėte žinutę",
   "poll.ends": "Balsavimas baigiasi",

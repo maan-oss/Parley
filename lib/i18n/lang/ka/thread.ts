@@ -766,6 +766,8 @@ export const ka: Translation<typeof en> = {
   "linkCheck.note": "Parley ბმულებს თქვენს ტელეფონზე ამოწმებს. ამ ბმულის შესახებ არაფერი არსად გაგზავნილა.",
   "linkCheck.open": "მაინც გახსნა",
   "linkCheck.cancel": "არ გავხსნა",
+  "linkSheet.open": "გახსნა",
+  "linkSheet.browser": "ბრაუზერში გახსნა",
   "pinNotice": "{name}-მა შეტყობინება დაამაგრა",
   "pinNoticeYou": "თქვენ შეტყობინება დაამაგრეთ",
   "poll.ends": "ხმის მიცემა მთავრდება",

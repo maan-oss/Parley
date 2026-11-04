@@ -762,6 +762,8 @@ export const nl: Translation<typeof en> = {
   "linkCheck.note": "Parley controleert links op uw telefoon. Er is niets over deze link naar ergens anders verzonden.",
   "linkCheck.open": "Toch openen",
   "linkCheck.cancel": "Niet openen",
+  "linkSheet.open": "Openen",
+  "linkSheet.browser": "Openen in browser",
   "pinNotice": "{name} heeft een bericht vastgezet",
   "pinNoticeYou": "U heeft een bericht vastgezet",
   "poll.ends": "Stemmen sluit",

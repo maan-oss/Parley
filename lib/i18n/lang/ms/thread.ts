@@ -762,6 +762,8 @@ export const ms: Translation<typeof en> = {
   "linkCheck.note": "Parley menyemak pautan pada telefon anda. Tiada apa-apa maklumat tentang pautan ini dihantar ke mana-mana.",
   "linkCheck.open": "Buka juga",
   "linkCheck.cancel": "Jangan buka",
+  "linkSheet.open": "Buka",
+  "linkSheet.browser": "Buka dalam pelayar",
   "pinNotice": "{name} menyemat satu mesej",
   "pinNoticeYou": "Anda menyemat satu mesej",
   "poll.ends": "Undian ditutup",

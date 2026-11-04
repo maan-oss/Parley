@@ -762,6 +762,8 @@ export const nb: Translation<typeof en> = {
   "linkCheck.note": "Parley sjekker lenker på telefonen din. Ingenting om denne lenken ble sendt noe sted.",
   "linkCheck.open": "Åpne likevel",
   "linkCheck.cancel": "Ikke åpne",
+  "linkSheet.open": "Åpne",
+  "linkSheet.browser": "Åpne i nettleseren",
   "pinNotice": "{name} festet en melding",
   "pinNoticeYou": "Du festet en melding",
   "poll.ends": "Avstemningen stenger",

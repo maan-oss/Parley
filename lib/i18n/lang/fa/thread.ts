@@ -762,6 +762,8 @@ export const fa: Translation<typeof en> = {
   "linkCheck.note": "Parley پیوندها را روی گوشی شما بررسی می‌کند. هیچ چیزی درباره این پیوند به جایی فرستاده نشد.",
   "linkCheck.open": "به هر حال باز کنید",
   "linkCheck.cancel": "باز نکنید",
+  "linkSheet.open": "باز کردن",
+  "linkSheet.browser": "باز کردن در مرورگر",
   "pinNotice": "{name} یک پیام را سنجاق کرد",
   "pinNoticeYou": "شما یک پیام را سنجاق کردید",
   "poll.ends": "پایان رأی‌گیری",

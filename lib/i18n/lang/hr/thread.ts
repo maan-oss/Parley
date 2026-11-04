@@ -793,6 +793,8 @@ export const hr: Translation<typeof en> = {
   "linkCheck.note": "Parley provjerava poveznice na vašem telefonu. Ništa o ovoj poveznici nije nikamo poslano.",
   "linkCheck.open": "Ipak otvori",
   "linkCheck.cancel": "Ne otvaraj",
+  "linkSheet.open": "Otvori",
+  "linkSheet.browser": "Otvori u pregledniku",
   "pinNotice": "{name} je prikvačio/prikvačila poruku",
   "pinNoticeYou": "Prikvačili/prikvačile ste poruku",
   "poll.ends": "Glasanje se zatvara",

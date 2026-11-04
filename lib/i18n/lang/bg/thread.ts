@@ -762,6 +762,8 @@ export const bg: Translation<typeof en> = {
   "linkCheck.note": "Parley проверява връзките на телефона ви. Нищо за тази връзка не е изпращано никъде.",
   "linkCheck.open": "Отвори въпреки това",
   "linkCheck.cancel": "Не отваряй",
+  "linkSheet.open": "Отвори",
+  "linkSheet.browser": "Отвори в браузъра",
   "pinNotice": "{name} закачи съобщение",
   "pinNoticeYou": "Вие закачихте съобщение",
   "poll.ends": "Гласуването приключва",

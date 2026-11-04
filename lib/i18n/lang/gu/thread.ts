@@ -762,6 +762,8 @@ export const gu: Translation<typeof en> = {
   "linkCheck.note": "Parley લિંક તમારા ફોન પર જ તપાસે છે. આ લિંક વિશે કંઈ પણ ક્યાંય મોકલાયું નથી.",
   "linkCheck.open": "તો પણ ખોલો",
   "linkCheck.cancel": "ખોલશો નહીં",
+  "linkSheet.open": "ખોલો",
+  "linkSheet.browser": "બ્રાઉઝરમાં ખોલો",
   "pinNotice": "{name} એ એક મેસેજ પિન કર્યો",
   "pinNoticeYou": "તમે એક મેસેજ પિન કર્યો",
   "poll.ends": "મતદાન બંધ થશે",

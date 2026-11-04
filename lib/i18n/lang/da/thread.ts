@@ -762,6 +762,8 @@ export const da: Translation<typeof en> = {
   "linkCheck.note": "Parley tjekker links på din telefon. Intet om dette link blev sendt nogen steder hen.",
   "linkCheck.open": "Åbn alligevel",
   "linkCheck.cancel": "Åbn ikke",
+  "linkSheet.open": "Åbn",
+  "linkSheet.browser": "Åbn i browser",
   "pinNotice": "{name} fastgjorde en besked",
   "pinNoticeYou": "Du fastgjorde en besked",
   "poll.ends": "Afstemningen lukker",

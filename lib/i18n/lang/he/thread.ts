@@ -773,6 +773,8 @@ export const he: Translation<typeof en> = {
   "linkCheck.note": "Parley בודק קישורים בטלפון שלך. שום דבר על הקישור הזה לא נשלח לשום מקום.",
   "linkCheck.open": "פתח בכל זאת",
   "linkCheck.cancel": "אל תפתח",
+  "linkSheet.open": "פתח",
+  "linkSheet.browser": "פתח בדפדפן",
   "pinNotice": "{name} נעץ/ה הודעה",
   "pinNoticeYou": "נעצת הודעה",
   "poll.ends": "ההצבעה נסגרת",

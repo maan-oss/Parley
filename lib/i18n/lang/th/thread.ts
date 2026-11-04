@@ -762,6 +762,8 @@ export const th: Translation<typeof en> = {
   "linkCheck.note": "Parley ตรวจสอบลิงก์บนโทรศัพท์ของคุณ ไม่มีข้อมูลใดเกี่ยวกับลิงก์นี้ถูกส่งไปที่ไหน",
   "linkCheck.open": "เปิดอยู่ดี",
   "linkCheck.cancel": "ไม่เปิด",
+  "linkSheet.open": "เปิด",
+  "linkSheet.browser": "เปิดในเบราว์เซอร์",
   "pinNotice": "{name} ปักหมุดข้อความ",
   "pinNoticeYou": "คุณปักหมุดข้อความ",
   "poll.ends": "ปิดโหวต",
