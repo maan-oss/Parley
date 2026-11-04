@@ -17,8 +17,14 @@ public class ParleyBrowserPlugin: CAPPlugin, CAPBridgedPlugin, WKNavigationDeleg
         CAPPluginMethod(name: "close", returnType: CAPPluginReturnPromise)
     ]
 
-    // Seconds for the page to slide in or out. The web side uses the same length, so the header and the page arrive together.
-    private static let slide: TimeInterval = 0.32
+    // Seconds for the page to slide in or out. The web side uses the same length and curve (browser-pane.tsx), so the header and
+    // the page arrive together.
+    private static let slide: TimeInterval = 0.4
+
+    // The web side's curve, cubic-bezier(0.22, 1, 0.36, 1) (components/parley/motion.ts), for both the slide in and the slide out.
+    private static func curve() -> UICubicTimingParameters {
+        return UICubicTimingParameters(controlPoint1: CGPoint(x: 0.22, y: 1), controlPoint2: CGPoint(x: 0.36, y: 1))
+    }
 
     private var page: WKWebView?
 
@@ -50,9 +56,11 @@ public class ParleyBrowserPlugin: CAPPlugin, CAPBridgedPlugin, WKNavigationDeleg
             container.addSubview(view)
             self.page = view
             view.load(URLRequest(url: url))
-            UIView.animate(withDuration: ParleyBrowserPlugin.slide, delay: 0, options: [.curveEaseOut], animations: {
+            let animator = UIViewPropertyAnimator(duration: ParleyBrowserPlugin.slide, timingParameters: ParleyBrowserPlugin.curve())
+            animator.addAnimations {
                 view.frame = place
-            })
+            }
+            animator.startAnimation()
             call.resolve()
         }
     }
@@ -74,12 +82,15 @@ public class ParleyBrowserPlugin: CAPPlugin, CAPBridgedPlugin, WKNavigationDeleg
                 return
             }
             self.page = nil
-            UIView.animate(withDuration: ParleyBrowserPlugin.slide, delay: 0, options: [.curveEaseIn], animations: {
+            let animator = UIViewPropertyAnimator(duration: ParleyBrowserPlugin.slide, timingParameters: ParleyBrowserPlugin.curve())
+            animator.addAnimations {
                 view.frame = view.frame.offsetBy(dx: dx, dy: 0)
-            }, completion: { _ in
+            }
+            animator.addCompletion { _ in
                 view.stopLoading()
                 view.removeFromSuperview()
-            })
+            }
+            animator.startAnimation()
             call.resolve()
         }
     }

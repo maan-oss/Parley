@@ -2,7 +2,6 @@
 
 import { usePathname } from "next/navigation";
 import * as motion from "motion/react-m";
-import { AnimatePresence } from "motion/react";
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
 
@@ -13,7 +12,7 @@ import { followLink } from "@/lib/native/browser";
 import { setPageTheme } from "@/lib/theme";
 import { BrowserPage, usePagePane } from "./browser-pane";
 import { ChatList } from "./chat-list";
-import { Avatar, Kbd, Logo, paneSpring, useIsSplit, useModKey, usePrefersReducedMotion } from "./ui";
+import { Avatar, Kbd, Logo, useIsSplit, useModKey, usePrefersReducedMotion } from "./ui";
 import { useTooltip } from "./tooltip";
 import { PanelIn, screenEnter, useWide, type ScreenMove } from "./shell";
 import { useApp, useCalmMotion } from "./provider";
@@ -46,16 +45,12 @@ function useViewportWidth() {
   );
 }
 
-// The chat's share of the row beside the list: all of it, or half of it while a page is open beside it.
-const PANE_FULL = { flexBasis: "0%", flexGrow: 1, flexShrink: 1 };
-const PANE_WITH_PAGE = { flexBasis: "50%", flexGrow: 0, flexShrink: 0 };
-
 // Phones and narrow windows (below `split`) show one pane at a time: the list, or the open chat as a second
 // screen. Wider windows show the list beside the open chat. The divider between them is a line that can be dragged
 // (or moved with the arrow keys) to make the list wider or narrower, and it carries one round button, low down on
 // the line, that folds the list away. Folded, the button sits on the rail's edge and points back out. Going from
 // one layout to the other slides like any screen change (AppShell). A link opened on the iPhone or iPad comes up in
-// a browser pane (browser-pane.tsx): beside the chat, the list slides away and the chat takes the left half while the
+// a browser pane (browser-pane.tsx): beside the chat, the chat slides left over the list and takes the left half while the
 // page slides in on the right; on a phone the page covers the chat.
 export function ChatsFrame({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -81,12 +76,13 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
   const push = usePush({ under: listRef, over: paneRef, shade: shadeRef }, { top: open, enabled: !split, rtl: dir === "rtl", still: reduce, onBack: () => moveInChats("/chats") });
   // The browser pane for a link (browser-pane.tsx). Opening a different chat or screen closes it.
   const pane = usePagePane();
-  const showingPage = !!pane.page;
+  // A page that is sliding away no longer holds the chat's half of the screen: the chat is already moving back.
+  const showingPage = !!pane.page && !pane.page.closing;
   const frameRef = useRef<HTMLDivElement>(null);
-  const { close: closePage } = pane;
+  const { gone: dropPage } = pane;
   useEffect(() => {
-    closePage();
-  }, [pathname, closePage]);
+    dropPage();
+  }, [pathname, dropPage]);
   const paneChat = selectedId ?? (push.both ? lastChat : undefined);
   const onInfo = !!selectedId && /^\/chats\/[^/]+\/info\/?$/.test(pathname);
 
@@ -110,7 +106,8 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
     screenEnter(paneRef.current, move, dir === "rtl", reduce);
   }, [pathname, split, trio, reduce, dir]);
   const collapsed = split && hidden;
-  // Beside a page the list slides away, so the chat can take the left half of the row.
+  // Beside a page the chat slides over the list, which stays where it is under the chat, so the list is out of reach
+  // and out of the screen reader's view then. Folding the list is the only thing that changes its width.
   const listGone = collapsed || (split && showingPage);
   // The pull tab's button says what it does on hover or focus, beside it (tooltip.tsx).
   const hideTip = useTooltip(collapsed ? t("chats.showList") : t("chats.hideList"), "end");
@@ -119,6 +116,16 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
   // moves with the list on the same spring, so the line and its button travel together.
   const edge = collapsed ? 0 : width;
   const dividerX = dir === "rtl" ? TRACK_HALF - edge : edge - TRACK_HALF;
+  // The list, its divider and the chat move with CSS on one curve (the page's slide uses the same one, browser-pane.tsx), so
+  // their edges meet at every frame. Beside the list the chat sits between the list and the window's end. With a page open it
+  // covers the list and takes the half of the screen on the list's side of the page: the left half in English, the right half
+  // in Arabic, where the list is on the right. Everything is set as variables here and the split-only classes use them, so
+  // nothing waits on a measurement and the first frame is already in place.
+  const rtl = dir === "rtl";
+  const pageOpen = split && showingPage;
+  const chatLeft = rtl ? (pageOpen ? "50%" : "0px") : pageOpen ? "0px" : `${edge}px`;
+  const chatRight = rtl ? (pageOpen ? "0px" : `${edge}px`) : pageOpen ? "50%" : "0px";
+  const paneDur = dragging || reduce ? "0ms" : "400ms";
 
   const startDrag = (e: ReactPointerEvent<HTMLDivElement>) => {
     if (e.button !== 0) return;
@@ -158,14 +165,25 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
   };
 
   return (
-    <div ref={frameRef} className="relative flex min-h-0 min-w-0 flex-1" style={{ "--list-w": `${width}px` } as CSSProperties}>
-      <motion.div
-        initial={false}
-        animate={{ width: listGone ? 0 : width }}
-        transition={dragging ? { duration: 0 } : paneSpring}
+    <div
+      ref={frameRef}
+      className="relative flex min-h-0 min-w-0 flex-1"
+      style={
+        {
+          "--list-w": `${width}px`,
+          "--list-box": `${edge}px`,
+          "--divider-x": `${dividerX}px`,
+          "--chat-left": chatLeft,
+          "--chat-right": chatRight,
+          "--pane-dur": paneDur,
+        } as CSSProperties
+      }
+    >
+      <div
         className={cn(
           // Beside the chat pane the list is plain white (the surface colour), so it reads as its own panel rather than more cream.
-          "min-h-0 min-w-0 shrink-0 overflow-hidden max-split:!w-full split:bg-surface",
+          // Its width is the variable the frame sets (folding the list takes it to nothing), and it moves on the shared curve.
+          "min-h-0 min-w-0 shrink-0 overflow-hidden max-split:!w-full split:w-(--list-box) split:bg-surface split:transition-[width] split:duration-(--pane-dur) split:ease-[cubic-bezier(0.22,1,0.36,1)]",
           // The list's edge is on its end side: right in English, left in Arabic. (e2e/chat-list.mjs finds this
           // column by its md:border-r class, so the physical class stays, right-to-left swaps it, and a window
           // too narrow for two panes drops it.)
@@ -178,15 +196,10 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
         <div ref={listRef} className="flex h-full min-h-0 w-full flex-col split:w-(--list-w)">
           <ChatList selectedId={selectedId} className="min-h-0 flex-1" />
         </div>
-      </motion.div>
+      </div>
       {push.both && <div ref={shadeRef} aria-hidden className="pointer-events-none absolute inset-0 z-10 bg-black/[0.1] opacity-0" />}
       {split && !showingPage && (
-        <motion.div
-          initial={false}
-          animate={{ x: dividerX }}
-          transition={dragging ? { duration: 0 } : paneSpring}
-          className="absolute inset-y-0 start-0 z-30 w-3"
-        >
+        <div className="absolute inset-y-0 start-0 z-30 w-3 translate-x-(--divider-x) transition-transform duration-(--pane-dur) ease-[cubic-bezier(0.22,1,0.36,1)]">
           {!collapsed && (
             <div
               role="separator"
@@ -231,34 +244,38 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
             </button>
             {hideTip.node}
           </div>
-        </motion.div>
+        </div>
       )}
-      <motion.div
+      <div
         ref={paneRef}
-        initial={false}
-        animate={split && showingPage ? PANE_WITH_PAGE : PANE_FULL}
-        transition={paneSpring}
-        className={cn("relative flex min-h-0 min-w-0 flex-1 flex-col", open || push.both ? "flex" : "hidden split:flex", push.both && PUSHED)}
+        className={cn(
+          // A phone's chat is the row's flex item. Beside the list (the split-only classes) it is pinned between the list and the
+          // window's end, or the page's edge, by the frame's variables, on the same curve as the list and the page.
+          "relative flex-1 split:absolute split:inset-y-0 split:left-(--chat-left) split:right-(--chat-right) split:transition-[left,right] split:duration-(--pane-dur) split:ease-[cubic-bezier(0.22,1,0.36,1)]",
+          "flex min-h-0 min-w-0 flex-col",
+          open || push.both ? "flex" : "hidden split:flex",
+          push.both && PUSHED,
+        )}
       >
         {paneChat ? <ChatPane chatId={decodeURIComponent(paneChat)} info={onInfo} split={split} still={reduce} covered={showingPage} /> : children}
         {/* With the info open, its own edge pulls it back to the chat (ChatPane). */}
         {!onInfo && <PullEdge push={push} />}
-      </motion.div>
-      <AnimatePresence>
-        {pane.page && (
-          <BrowserPage
-            key={pane.page.key}
-            url={pane.page.url}
-            split={split}
-            frame={frameRef}
-            onClose={pane.close}
-            onFail={(failed) => {
-              pane.close();
-              followLink(failed);
-            }}
-          />
-        )}
-      </AnimatePresence>
+      </div>
+      {pane.page && (
+        <BrowserPage
+          key={pane.page.key}
+          url={pane.page.url}
+          closing={pane.page.closing}
+          split={split}
+          frame={frameRef}
+          onClose={pane.close}
+          onGone={pane.gone}
+          onFail={(failed) => {
+            pane.gone();
+            followLink(failed);
+          }}
+        />
+      )}
     </div>
   );
 }

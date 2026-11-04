@@ -2,12 +2,13 @@
 
 // The page a link opens in on the iPhone and iPad app: a browser pane beside the chat, or over it on a phone. Parley draws the
 // pane's header; the page itself is a web view the app places in the pane's open space (ParleyBrowserPlugin.swift), so a site
-// shows as it does in Safari. The pane slides in from its side and back out, as the app's own screens do.
-import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
-import * as motion from "motion/react-m";
+// shows as it does in Safari. The pane slides in from its side and back out on the same curve as the chat beside it (ChatsFrame),
+// and the web view slides on that curve too on the app's side.
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
 import { ChevronRight } from "lucide-react";
 import { closeNativePage, moveNativePage, openNativePage, type PaneRect } from "@/lib/native/browser";
 import { useI18n } from "./i18n";
+import { EASE_CSS, usePrefersReducedMotion } from "./ui";
 
 // Each chat screen that can hold the pane (ChatsFrame) says so here. A link asks for the pane through openPage.
 type Show = (url: string) => void;
@@ -20,19 +21,25 @@ export function openPage(url: string): boolean {
   return true;
 }
 
-// The pane's state, as the chat screen keeps it: the address to show, or none. A link that arrives while a page is open turns
-// the same pane to the new address.
+// The pane's state, as the chat screen keeps it: the address to show, and whether it is sliding away. A link that arrives while a
+// page is open turns the same pane to the new address. One that arrives while it slides away starts a new pane: the app has already
+// sent that page away, so the page is opened again rather than the old pane being brought back.
+export type PagePane = { url: string; key: number; closing: boolean } | null;
+
 export function usePagePane() {
-  const [page, setPage] = useState<{ url: string; key: number } | null>(null);
+  const [page, setPage] = useState<PagePane>(null);
   useEffect(() => {
-    const show: Show = (url) => setPage((cur) => ({ url, key: cur ? cur.key : Date.now() }));
+    const show: Show = (url) => setPage((cur) => ({ url, key: cur && !cur.closing ? cur.key : Date.now(), closing: false }));
     hosts.add(show);
     return () => {
       hosts.delete(show);
     };
   }, []);
-  const close = useCallback(() => setPage(null), []);
-  return { page, close };
+  // Close slides the page away first; the page reports back when it has gone (BrowserPage).
+  const close = useCallback(() => setPage((cur) => (cur ? { ...cur, closing: true } : cur)), []);
+  // Gone at once: a screen change underneath it, or the end of the slide away.
+  const gone = useCallback(() => setPage(null), []);
+  return { page, close, gone };
 }
 
 // The pane over the chat screen. `frame` is that screen: when `split` (an iPad, or an iPhone Duo open wide enough for two panes)
@@ -40,20 +47,27 @@ export function usePagePane() {
 // place is worked out from the screen, not from the pane, so it is right while the pane is still sliding in.
 export function BrowserPage({
   url,
+  closing,
   split,
   frame,
   onClose,
+  onGone,
   onFail,
 }: {
   url: string;
+  closing: boolean;
   split: boolean;
   frame: RefObject<HTMLDivElement | null>;
   onClose: () => void;
+  onGone: () => void;
   onFail: (url: string) => void;
 }) {
   const { t, dir } = useI18n();
   const rtl = dir === "rtl";
+  const reduce = usePrefersReducedMotion();
+  const pane = useRef<HTMLDivElement>(null);
   const head = useRef<HTMLDivElement>(null);
+  const entered = useRef(false);
   // Where the page goes, in the web page's points, and the distance it slides from its side (the pane's own width).
   const placed = (): { rect: PaneRect; dx: number } | null => {
     const el = frame.current;
@@ -79,6 +93,30 @@ export function BrowserPage({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [url]);
 
+  // The pane slides: from its side when it comes in, back to it when it goes. Its start is drawn before it moves, so the slide
+  // is seen, and it moves on the same curve and in the same frame as the chat beside it (ChatsFrame).
+  useLayoutEffect(() => {
+    const node = pane.current;
+    if (!node) return;
+    const away = `translateX(${rtl ? "-100%" : "100%"})`;
+    if (!entered.current) {
+      entered.current = true;
+      node.style.transform = away;
+      node.getBoundingClientRect();
+    }
+    node.style.transform = closing ? away : "translateX(0%)";
+  }, [closing, rtl]);
+
+  // Once it has slid away it is removed. The timer covers a slide that never runs (reduced motion turns the slide off).
+  useEffect(() => {
+    if (!closing) return;
+    const id = window.setTimeout(onGone, reduce ? 0 : 480);
+    return () => window.clearTimeout(id);
+  }, [closing, onGone, reduce]);
+
+  // However the pane goes (its screen changes under it, or it slides away), the app's page goes with it.
+  useEffect(() => () => void closeNativePage(0), []);
+
   // A turned phone or a resized window moves the page to its new place. Listened to again after each render, so the move
   // always works out the place from the current split and direction.
   useEffect(() => {
@@ -102,13 +140,14 @@ export function BrowserPage({
   } catch {
     // Shown as it was given.
   }
-  const off = rtl ? "-100%" : "100%";
   return (
-    <motion.div
-      initial={{ x: off }}
-      animate={{ x: 0 }}
-      exit={{ x: off }}
-      transition={{ duration: 0.32, ease: "easeOut" }}
+    <div
+      ref={pane}
+      // The same curve and length as the chat's own move (ChatsFrame), so the two edges meet at every frame.
+      style={{ transition: reduce ? "none" : `transform 400ms ${EASE_CSS}` }}
+      onTransitionEnd={(e) => {
+        if (closing && e.target === e.currentTarget) onGone();
+      }}
       className={split ? "absolute inset-y-0 z-40 flex min-h-0 w-1/2 flex-col border-s border-foreground/[0.07] bg-surface end-0" : "absolute inset-0 z-40 flex min-h-0 flex-col bg-surface"}
     >
       <div ref={head} className="flex items-center gap-2 border-b border-foreground/[0.07] px-2 pt-[calc(env(safe-area-inset-top)+8px)] pb-2 md:px-4 md:pt-2.5">
@@ -127,6 +166,6 @@ export function BrowserPage({
       </div>
       {/* The page is drawn over this space by the app, so the space is left open. */}
       <div aria-hidden className="min-h-0 flex-1" />
-    </motion.div>
+    </div>
   );
 }
