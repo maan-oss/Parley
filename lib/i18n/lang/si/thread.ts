@@ -763,7 +763,7 @@ export const si: Translation<typeof en> = {
   "linkCheck.open": "කෙසේ වුවත් විවෘත කරන්න",
   "linkCheck.cancel": "විවෘත නොකරන්න",
   "linkSheet.open": "විවෘත කරන්න",
-  "linkSheet.browser": "බ්‍රව්සරයෙන් විවෘත කරන්න",
+  "linkSheet.question": "මෙය විවෘත කිරීමට ඔබට විශ්වාසද?",
   "pinNotice": "{name} පණිවිඩයක් ඉහළින් තැබුවා",
   "pinNoticeYou": "ඔබ පණිවිඩයක් ඉහළින් තැබුවා",
   "poll.ends": "ඡන්දය දීම අවසන් වන්නේ",

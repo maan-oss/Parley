@@ -763,7 +763,7 @@ export const zu: Translation<typeof en> = {
   "linkCheck.open": "Vula noma kunjalo",
   "linkCheck.cancel": "Ungavuli",
   "linkSheet.open": "Vula",
-  "linkSheet.browser": "Vula kusisiphequluli",
+  "linkSheet.question": "Uqinisekile ukuthi ufuna ukuvula lokhu?",
   "pinNotice": "{name} uphine umlayezo",
   "pinNoticeYou": "Uphine umlayezo",
   "poll.ends": "Ukuvota kuyavalwa",

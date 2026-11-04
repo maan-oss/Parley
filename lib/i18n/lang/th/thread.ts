@@ -763,7 +763,7 @@ export const th: Translation<typeof en> = {
   "linkCheck.open": "เปิดอยู่ดี",
   "linkCheck.cancel": "ไม่เปิด",
   "linkSheet.open": "เปิด",
-  "linkSheet.browser": "เปิดในเบราว์เซอร์",
+  "linkSheet.question": "แน่ใจไหมว่าต้องการเปิดลิงก์นี้?",
   "pinNotice": "{name} ปักหมุดข้อความ",
   "pinNoticeYou": "คุณปักหมุดข้อความ",
   "poll.ends": "ปิดโหวต",

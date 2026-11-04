@@ -832,7 +832,7 @@ export const ga: Translation<typeof en> = {
   "linkCheck.open": "Oscail ar aon nós",
   "linkCheck.cancel": "Ná hoscail",
   "linkSheet.open": "Oscail",
-  "linkSheet.browser": "Oscail sa bhrabhsálaí",
+  "linkSheet.question": "An bhfuil tú cinnte gur mian leat é seo a oscailt?",
   "pinNotice": "Ghreamaigh {name} teachtaireacht",
   "pinNoticeYou": "Ghreamaigh tú teachtaireacht",
   "poll.ends": "Dúnann an vótáil",

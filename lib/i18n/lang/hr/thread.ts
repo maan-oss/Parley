@@ -794,7 +794,7 @@ export const hr: Translation<typeof en> = {
   "linkCheck.open": "Ipak otvori",
   "linkCheck.cancel": "Ne otvaraj",
   "linkSheet.open": "Otvori",
-  "linkSheet.browser": "Otvori u pregledniku",
+  "linkSheet.question": "Jeste li sigurni da želite ovo otvoriti?",
   "pinNotice": "{name} je prikvačio/prikvačila poruku",
   "pinNoticeYou": "Prikvačili/prikvačile ste poruku",
   "poll.ends": "Glasanje se zatvara",

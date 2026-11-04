@@ -763,7 +763,7 @@ export const rw: Translation<typeof en> = {
   "linkCheck.open": "Fungura nubwo bimeze bityo",
   "linkCheck.cancel": "Ntufungure",
   "linkSheet.open": "Fungura",
-  "linkSheet.browser": "Fungurira muri mushakisha",
+  "linkSheet.question": "Uzi neza ko ushaka kubifungura?",
   "pinNotice": "{name} yashyize ubutumwa hejuru",
   "pinNoticeYou": "Washyize ubutumwa hejuru",
   "poll.ends": "Amatora arafunga",

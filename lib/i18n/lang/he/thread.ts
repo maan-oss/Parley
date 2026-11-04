@@ -774,7 +774,7 @@ export const he: Translation<typeof en> = {
   "linkCheck.open": "פתח בכל זאת",
   "linkCheck.cancel": "אל תפתח",
   "linkSheet.open": "פתח",
-  "linkSheet.browser": "פתח בדפדפן",
+  "linkSheet.question": "בטוח שאתה רוצה לפתוח את זה?",
   "pinNotice": "{name} נעץ/ה הודעה",
   "pinNoticeYou": "נעצת הודעה",
   "poll.ends": "ההצבעה נסגרת",

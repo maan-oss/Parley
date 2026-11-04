@@ -789,7 +789,7 @@ export const lv: Translation<typeof en> = {
   "linkCheck.open": "Tomēr atvērt",
   "linkCheck.cancel": "Neatvērt",
   "linkSheet.open": "Atvērt",
-  "linkSheet.browser": "Atvērt pārlūkprogrammā",
+  "linkSheet.question": "Vai tiešām vēlaties to atvērt?",
   "pinNotice": "{name} piesprauda ziņu",
   "pinNoticeYou": "Jūs piespraudāt ziņu",
   "poll.ends": "Balsošana beidzas",

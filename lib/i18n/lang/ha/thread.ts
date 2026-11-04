@@ -763,7 +763,7 @@ export const ha: Translation<typeof en> = {
   "linkCheck.open": "Buɗe duk da haka",
   "linkCheck.cancel": "Kada a buɗe",
   "linkSheet.open": "Buɗe",
-  "linkSheet.browser": "Buɗe a mai binciken yanar gizo",
+  "linkSheet.question": "Kun tabbata kana son buɗe wannan?",
   "pinNotice": "{name} ya manna saƙo",
   "pinNoticeYou": "Kun manna saƙo",
   "poll.ends": "Zaɓe zai rufe",

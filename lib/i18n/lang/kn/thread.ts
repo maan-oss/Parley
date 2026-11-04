@@ -763,7 +763,7 @@ export const kn: Translation<typeof en> = {
   "linkCheck.open": "ಹೇಗಾದರೂ ತೆರೆಯಿರಿ",
   "linkCheck.cancel": "ತೆರೆಯಬೇಡಿ",
   "linkSheet.open": "ತೆರೆಯಿರಿ",
-  "linkSheet.browser": "ಬ್ರೌಸರ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ",
+  "linkSheet.question": "ಇದನ್ನು ತೆರೆಯಲು ನೀವು ಖಚಿತವಾಗಿ ಬಯಸುವಿರಾ?",
   "pinNotice": "{name} ಒಂದು ಸಂದೇಶವನ್ನು ಪಿನ್ ಮಾಡಿದ್ದಾರೆ",
   "pinNoticeYou": "ನೀವು ಒಂದು ಸಂದೇಶವನ್ನು ಪಿನ್ ಮಾಡಿದ್ದೀರಿ",
   "poll.ends": "ಮತದಾನ ಮುಚ್ಚುವುದು",

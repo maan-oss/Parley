@@ -763,7 +763,7 @@ export const mk: Translation<typeof en> = {
   "linkCheck.open": "Отвори и така",
   "linkCheck.cancel": "Не отворај",
   "linkSheet.open": "Отвори",
-  "linkSheet.browser": "Отвори во прелистувач",
+  "linkSheet.question": "Дали сигурно сакате да го отворите ова?",
   "pinNotice": "{name} закачи порака",
   "pinNoticeYou": "Вие закачивте порака",
   "poll.ends": "Гласањето завршува",

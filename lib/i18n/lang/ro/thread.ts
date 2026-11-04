@@ -792,7 +792,7 @@ export const ro: Translation<typeof en> = {
   "linkCheck.open": "Deschideți oricum",
   "linkCheck.cancel": "Nu deschideți",
   "linkSheet.open": "Deschide",
-  "linkSheet.browser": "Deschide în browser",
+  "linkSheet.question": "Sigur vrei să deschizi asta?",
   "pinNotice": "{name} a fixat un mesaj",
   "pinNoticeYou": "Ați fixat un mesaj",
   "poll.ends": "Închiderea votului",

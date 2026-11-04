@@ -763,7 +763,7 @@ export const sw: Translation<typeof en> = {
   "linkCheck.open": "Fungua hata hivyo",
   "linkCheck.cancel": "Usifungue",
   "linkSheet.open": "Fungua",
-  "linkSheet.browser": "Fungua kwenye kivinjari",
+  "linkSheet.question": "Una uhakika unataka kufungua hiki?",
   "pinNotice": "{name} amebandika ujumbe",
   "pinNoticeYou": "Umebandika ujumbe",
   "poll.ends": "Kura inafungwa",

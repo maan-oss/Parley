@@ -763,7 +763,7 @@ export const mr: Translation<typeof en> = {
   "linkCheck.open": "तरीही उघडा",
   "linkCheck.cancel": "उघडू नका",
   "linkSheet.open": "उघडा",
-  "linkSheet.browser": "ब्राउझरमध्ये उघडा",
+  "linkSheet.question": "हे उघडायचे आहे याची तुम्हाला खात्री आहे का?",
   "pinNotice": "{name} यांनी एक संदेश पिन केला",
   "pinNoticeYou": "तुम्ही एक संदेश पिन केला",
   "poll.ends": "मतदान बंद होईल",

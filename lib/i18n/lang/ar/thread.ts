@@ -858,7 +858,7 @@ export const ar: Translation<typeof en> = {
   "linkCheck.open": "فتح على أي حال",
   "linkCheck.cancel": "عدم الفتح",
   "linkSheet.open": "فتح",
-  "linkSheet.browser": "فتح في المتصفح",
+  "linkSheet.question": "هل أنت متأكد من أنك تريد فتح هذا؟",
   "pinNotice": "ثبّت {name} رسالة",
   "pinNoticeYou": "قمت بتثبيت رسالة",
   "poll.ends": "ينتهي التصويت",

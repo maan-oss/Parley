@@ -3548,7 +3548,7 @@ function LinkCard({ preview, mine, className }: { preview: LinkPreview; mine: bo
       href={preview.url}
       target="_blank"
       rel="noopener noreferrer"
-      onClick={(e) => guardLink(e, preview.url, { title: preview.title, site: preview.site })}
+      onClick={(e) => guardLink(e, preview.url)}
       data-link-preview
       className={cn(
         "flex w-full flex-col overflow-hidden rounded-(--bubble-inner-radius) text-start transition-colors",

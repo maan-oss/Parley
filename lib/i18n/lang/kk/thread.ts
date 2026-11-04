@@ -763,7 +763,7 @@ export const kk: Translation<typeof en> = {
   "linkCheck.open": "Бәрібір ашу",
   "linkCheck.cancel": "Ашпау",
   "linkSheet.open": "Ашу",
-  "linkSheet.browser": "Браузерде ашу",
+  "linkSheet.question": "Мұны ашқыңыз келетініне сенімдісіз бе?",
   "pinNotice": "{name} хабарды бекітті",
   "pinNoticeYou": "Сіз хабарды бекіттіңіз",
   "poll.ends": "Дауыс беру аяқталады",

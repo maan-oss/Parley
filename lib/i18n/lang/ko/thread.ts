@@ -763,7 +763,7 @@ export const ko: Translation<typeof en> = {
   "linkCheck.open": "그래도 열기",
   "linkCheck.cancel": "열지 않기",
   "linkSheet.open": "열기",
-  "linkSheet.browser": "브라우저에서 열기",
+  "linkSheet.question": "정말 이것을 여시겠습니까?",
   "pinNotice": "{name}님이 메시지를 고정했어요",
   "pinNoticeYou": "메시지를 고정했어요",
   "poll.ends": "투표 마감",

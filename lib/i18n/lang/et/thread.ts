@@ -763,7 +763,7 @@ export const et: Translation<typeof en> = {
   "linkCheck.open": "Ava ikkagi",
   "linkCheck.cancel": "Ära ava",
   "linkSheet.open": "Ava",
-  "linkSheet.browser": "Ava brauseris",
+  "linkSheet.question": "Kas oled kindel, et soovid seda avada?",
   "pinNotice": "{name} kinnitas sõnumi",
   "pinNoticeYou": "Kinnitasite sõnumi",
   "poll.ends": "Hääletus sulgub",

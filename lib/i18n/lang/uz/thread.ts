@@ -763,7 +763,7 @@ export const uz: Translation<typeof en> = {
   "linkCheck.open": "Baribir ochish",
   "linkCheck.cancel": "Ochmaslik",
   "linkSheet.open": "Ochish",
-  "linkSheet.browser": "Brauzerda ochish",
+  "linkSheet.question": "Buni ochishga ishonchingiz komilmi?",
   "pinNotice": "{name} xabarni mahkamladi",
   "pinNoticeYou": "Siz xabarni mahkamladingiz",
   "poll.ends": "Ovoz berish yopiladi",

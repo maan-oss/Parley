@@ -821,7 +821,7 @@ export const ru: Translation<typeof en> = {
   "linkCheck.open": "Всё равно открыть",
   "linkCheck.cancel": "Не открывать",
   "linkSheet.open": "Открыть",
-  "linkSheet.browser": "Открыть в браузере",
+  "linkSheet.question": "Вы уверены, что хотите открыть это?",
   "pinNotice": "{name} закрепил(а) сообщение",
   "pinNoticeYou": "Вы закрепили сообщение",
   "poll.ends": "Окончание голосования",

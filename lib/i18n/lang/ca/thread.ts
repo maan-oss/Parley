@@ -774,7 +774,7 @@ export const ca: Translation<typeof en> = {
   "linkCheck.open": "Obre igualment",
   "linkCheck.cancel": "No obrir",
   "linkSheet.open": "Obre",
-  "linkSheet.browser": "Obre al navegador",
+  "linkSheet.question": "Segur que vols obrir-ho?",
   "pinNotice": "{name} ha fixat un missatge",
   "pinNoticeYou": "Ha fixat un missatge",
   "poll.ends": "Tancament de la votació",

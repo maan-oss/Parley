@@ -800,7 +800,7 @@ export const sk: Translation<typeof en> = {
   "linkCheck.open": "Napriek tomu otvoriť",
   "linkCheck.cancel": "Neotvárať",
   "linkSheet.open": "Otvoriť",
-  "linkSheet.browser": "Otvoriť v prehliadači",
+  "linkSheet.question": "Naozaj chcete toto otvoriť?",
   "pinNotice": "{name} pripol(a) správu",
   "pinNoticeYou": "Pripli ste správu",
   "poll.ends": "Hlasovanie končí",

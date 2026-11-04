@@ -763,7 +763,7 @@ export const zhTW: Translation<typeof en> = {
   "linkCheck.open": "仍要開啟",
   "linkCheck.cancel": "不要開啟",
   "linkSheet.open": "開啟",
-  "linkSheet.browser": "在瀏覽器中開啟",
+  "linkSheet.question": "確定要開啟這個嗎？",
   "pinNotice": "{name}釘選了一則訊息",
   "pinNoticeYou": "你釘選了一則訊息",
   "poll.ends": "投票截止時間",

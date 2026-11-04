@@ -792,7 +792,7 @@ export const sr: Translation<typeof en> = {
   "linkCheck.open": "Ipak otvori",
   "linkCheck.cancel": "Ne otvaraj",
   "linkSheet.open": "Отвори",
-  "linkSheet.browser": "Отвори у прегледачу",
+  "linkSheet.question": "Да ли сте сигурни да желите да отворите ово?",
   "pinNotice": "{name} je prikačio/prikačila poruku",
   "pinNoticeYou": "Vi ste prikačili poruku",
   "poll.ends": "Glasanje se zatvara",

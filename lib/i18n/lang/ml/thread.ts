@@ -763,7 +763,7 @@ export const ml: Translation<typeof en> = {
   "linkCheck.open": "എന്തായാലും തുറക്കുക",
   "linkCheck.cancel": "തുറക്കരുത്",
   "linkSheet.open": "തുറക്കുക",
-  "linkSheet.browser": "ബ്രൗസറിൽ തുറക്കുക",
+  "linkSheet.question": "ഇത് തുറക്കണമെന്ന് ഉറപ്പാണോ?",
   "pinNotice": "{name} ഒരു സന്ദേശം പിൻ ചെയ്തു",
   "pinNoticeYou": "നിങ്ങൾ ഒരു സന്ദേശം പിൻ ചെയ്തു",
   "poll.ends": "വോട്ടിംഗ് അവസാനിക്കുന്നത്",

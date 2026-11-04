@@ -832,6 +832,7 @@ function SheetView({
   className,
   bodyClassName,
   layer = "z-50",
+  bare = false,
 }: {
   open: boolean;
   onClose: () => void;
@@ -841,13 +842,15 @@ function SheetView({
   bodyClassName?: string;
   // Stacking layer for sheets opened over other full-screen layers.
   layer?: string;
+  // No title row and no close button: the sheet is pulled up by its handle, and goes away by dragging it or tapping outside.
+  bare?: boolean;
 }) {
   const mounted = useMounted();
   if (!mounted) return null;
   return createPortal(
     <AnimatePresence>
       {open && (
-        <SheetPanel key="sheet" onClose={onClose} title={title} className={className} bodyClassName={bodyClassName} layer={layer}>
+        <SheetPanel key="sheet" onClose={onClose} title={title} className={className} bodyClassName={bodyClassName} layer={layer} bare={bare}>
           {children}
         </SheetPanel>
       )}
@@ -866,6 +869,7 @@ function SheetPanel({
   className,
   bodyClassName,
   layer = "z-50",
+  bare = false,
 }: {
   onClose: () => void;
   title?: string;
@@ -873,6 +877,7 @@ function SheetPanel({
   className?: string;
   bodyClassName?: string;
   layer?: string;
+  bare?: boolean;
 }) {
   const desktop = useIsDesktop();
   const { t } = useI18n();
@@ -903,10 +908,10 @@ function SheetPanel({
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        aria-labelledby={title ? titleId : undefined}
+        aria-labelledby={title && !bare ? titleId : undefined}
         tabIndex={-1}
         className={cn(
-          "glass-strong relative flex max-h-[90dvh] w-full flex-col overflow-hidden rounded-t-[28px] border-transparent! pb-[env(safe-area-inset-bottom)] outline-none md:max-h-[82vh] md:max-w-[520px] md:rounded-[28px] md:pb-0 md:shadow-[inset_0_1px_0_var(--glass-edge),0_40px_80px_-32px_rgb(0_0_0/0.45)]",
+          "glass-strong relative flex max-h-[90dvh] w-full flex-col overflow-hidden rounded-t-[28px] border-transparent! pb-[env(safe-area-inset-bottom)] outline-none! md:max-h-[82vh] md:max-w-[520px] md:rounded-[28px] md:pb-0 md:shadow-[inset_0_1px_0_var(--glass-edge),0_40px_80px_-32px_rgb(0_0_0/0.45)]",
           className,
         )}
         initial={desktop ? { opacity: 0, scale: 0.96, y: 10 } : { y: "100%" }}
@@ -927,7 +932,7 @@ function SheetPanel({
           <div className="flex justify-center pt-2.5 pb-1 md:hidden" aria-hidden>
             <span className="h-[5px] w-10 rounded-full bg-foreground/20" />
           </div>
-          {title && (
+          {title && !bare && (
             <div className="flex items-center gap-3 px-5 pt-2 pb-3 md:pt-5">
               <h2 id={titleId} className="min-w-0 flex-1 text-[17px] leading-snug font-semibold tracking-tight">
                 {title}

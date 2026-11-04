@@ -825,7 +825,7 @@ export const sl: Translation<typeof en> = {
   "linkCheck.open": "Vseeno odpri",
   "linkCheck.cancel": "Ne odpiraj",
   "linkSheet.open": "Odpri",
-  "linkSheet.browser": "Odpri v brskalniku",
+  "linkSheet.question": "Ali res želite to odpreti?",
   "pinNotice": "{name} je pripel/a sporočilo",
   "pinNoticeYou": "Pripeli ste sporočilo",
   "poll.ends": "Glasovanje se zaključi",

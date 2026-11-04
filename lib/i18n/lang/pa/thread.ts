@@ -763,7 +763,7 @@ export const pa: Translation<typeof en> = {
   "linkCheck.open": "ਫਿਰ ਵੀ ਖੋਲ੍ਹੋ",
   "linkCheck.cancel": "ਨਾ ਖੋਲ੍ਹੋ",
   "linkSheet.open": "ਖੋਲ੍ਹੋ",
-  "linkSheet.browser": "ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਖੋਲ੍ਹੋ",
+  "linkSheet.question": "ਕੀ ਤੁਸੀਂ ਪੱਕਾ ਇਹ ਖੋਲ੍ਹਣਾ ਚਾਹੁੰਦੇ ਹੋ?",
   "pinNotice": "{name} ਨੇ ਇੱਕ ਸੁਨੇਹਾ ਪਿੰਨ ਕੀਤਾ",
   "pinNoticeYou": "ਤੁਸੀਂ ਇੱਕ ਸੁਨੇਹਾ ਪਿੰਨ ਕੀਤਾ",
   "poll.ends": "ਵੋਟਿੰਗ ਬੰਦ ਹੋਣ ਦਾ ਸਮਾਂ",

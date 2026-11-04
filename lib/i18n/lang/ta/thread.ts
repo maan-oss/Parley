@@ -763,7 +763,7 @@ export const ta: Translation<typeof en> = {
   "linkCheck.open": "எப்படியும் திற",
   "linkCheck.cancel": "திறக்க வேண்டாம்",
   "linkSheet.open": "திற",
-  "linkSheet.browser": "உலாவியில் திற",
+  "linkSheet.question": "இதைத் திறக்க விரும்புவது உறுதியா?",
   "pinNotice": "{name} ஒரு செய்தியைப் பின் செய்தார்",
   "pinNoticeYou": "நீங்கள் ஒரு செய்தியைப் பின் செய்தீர்கள்",
   "poll.ends": "வாக்களிப்பு முடியும் நேரம்",

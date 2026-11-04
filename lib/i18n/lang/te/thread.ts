@@ -763,7 +763,7 @@ export const te: Translation<typeof en> = {
   "linkCheck.open": "అయినా తెరవండి",
   "linkCheck.cancel": "తెరవవద్దు",
   "linkSheet.open": "తెరువు",
-  "linkSheet.browser": "బ్రౌజర్‌లో తెరువు",
+  "linkSheet.question": "దీన్ని తెరవాలని మీరు ఖచ్చితంగా అనుకుంటున్నారా?",
   "pinNotice": "{name} ఒక మెసేజ్‌ను పిన్ చేశారు",
   "pinNoticeYou": "మీరు ఒక మెసేజ్‌ను పిన్ చేశారు",
   "poll.ends": "ఓటింగ్ ముగింపు",

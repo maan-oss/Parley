@@ -763,7 +763,7 @@ export const gu: Translation<typeof en> = {
   "linkCheck.open": "તો પણ ખોલો",
   "linkCheck.cancel": "ખોલશો નહીં",
   "linkSheet.open": "ખોલો",
-  "linkSheet.browser": "બ્રાઉઝરમાં ખોલો",
+  "linkSheet.question": "શું તમે ખરેખર આ ખોલવા માંગો છો?",
   "pinNotice": "{name} એ એક મેસેજ પિન કર્યો",
   "pinNoticeYou": "તમે એક મેસેજ પિન કર્યો",
   "poll.ends": "મતદાન બંધ થશે",

@@ -763,7 +763,7 @@ export const az: Translation<typeof en> = {
   "linkCheck.open": "Yenə də aç",
   "linkCheck.cancel": "Açma",
   "linkSheet.open": "Aç",
-  "linkSheet.browser": "Brauzerdə aç",
+  "linkSheet.question": "Bunu açmaq istədiyinizə əminsiniz?",
   "pinNotice": "{name} mesajı sancaqladı",
   "pinNoticeYou": "Siz mesajı sancaqladınız",
   "poll.ends": "Səsvermə bağlanır",

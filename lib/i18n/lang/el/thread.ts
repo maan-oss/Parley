@@ -763,7 +763,7 @@ export const el: Translation<typeof en> = {
   "linkCheck.open": "Άνοιγμα παρ’ όλα αυτά",
   "linkCheck.cancel": "Να μην ανοίξει",
   "linkSheet.open": "Άνοιγμα",
-  "linkSheet.browser": "Άνοιγμα στο πρόγραμμα περιήγησης",
+  "linkSheet.question": "Είστε βέβαιοι ότι θέλετε να το ανοίξετε;",
   "pinNotice": "{name} καρφίτσωσε ένα μήνυμα",
   "pinNoticeYou": "Καρφιτσώσατε ένα μήνυμα",
   "poll.ends": "Λήξη δημοσκόπησης",

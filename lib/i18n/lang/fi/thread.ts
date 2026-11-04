@@ -763,7 +763,7 @@ export const fi: Translation<typeof en> = {
   "linkCheck.open": "Avaa silti",
   "linkCheck.cancel": "Älä avaa",
   "linkSheet.open": "Avaa",
-  "linkSheet.browser": "Avaa selaimessa",
+  "linkSheet.question": "Haluatko varmasti avata tämän?",
   "pinNotice": "{name} kiinnitti viestin",
   "pinNoticeYou": "Kiinnititte viestin",
   "poll.ends": "Äänestys päättyy",

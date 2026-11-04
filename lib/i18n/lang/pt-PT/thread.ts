@@ -774,7 +774,7 @@ export const ptPT: Translation<typeof en> = {
   "linkCheck.open": "Abrir mesmo assim",
   "linkCheck.cancel": "Não abrir",
   "linkSheet.open": "Abrir",
-  "linkSheet.browser": "Abrir no navegador",
+  "linkSheet.question": "Tem a certeza de que quer abrir isto?",
   "pinNotice": "{name} afixou uma mensagem",
   "pinNoticeYou": "Afixou uma mensagem",
   "poll.ends": "Fecho da votação",

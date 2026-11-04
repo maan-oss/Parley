@@ -763,7 +763,7 @@ export const lo: Translation<typeof en> = {
   "linkCheck.open": "ເປີດຢູ່ດີ",
   "linkCheck.cancel": "ບໍ່ເປີດ",
   "linkSheet.open": "ເປີດ",
-  "linkSheet.browser": "ເປີດໃນບຣາວເຊີ",
+  "linkSheet.question": "ທ່ານແນ່ໃຈບໍວ່າຕ້ອງການເປີດອັນນີ້?",
   "pinNotice": "{name} ປັກໝຸດຂໍ້ຄວາມ",
   "pinNoticeYou": "ທ່ານປັກໝຸດຂໍ້ຄວາມ",
   "poll.ends": "ປິດການໂຫວດ",

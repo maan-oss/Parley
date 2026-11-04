@@ -821,7 +821,7 @@ export const pl: Translation<typeof en> = {
   "linkCheck.open": "Otwórz mimo to",
   "linkCheck.cancel": "Nie otwieraj",
   "linkSheet.open": "Otwórz",
-  "linkSheet.browser": "Otwórz w przeglądarce",
+  "linkSheet.question": "Na pewno chcesz to otworzyć?",
   "pinNotice": "{name} przypiął(a) wiadomość",
   "pinNoticeYou": "Przypięto wiadomość",
   "poll.ends": "Głosowanie kończy się",

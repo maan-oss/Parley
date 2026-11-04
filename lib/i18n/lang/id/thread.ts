@@ -763,7 +763,7 @@ export const id: Translation<typeof en> = {
   "linkCheck.open": "Tetap buka",
   "linkCheck.cancel": "Jangan buka",
   "linkSheet.open": "Buka",
-  "linkSheet.browser": "Buka di browser",
+  "linkSheet.question": "Yakin ingin membuka ini?",
   "pinNotice": "{name} menyematkan sebuah pesan",
   "pinNoticeYou": "Anda menyematkan sebuah pesan",
   "poll.ends": "Pemungutan suara berakhir",

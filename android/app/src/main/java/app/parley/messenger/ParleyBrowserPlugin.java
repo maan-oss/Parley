@@ -141,25 +141,6 @@ public class ParleyBrowserPlugin extends Plugin {
         call.resolve(result);
     }
 
-    // Hands a link to the phone's own browser, out of Parley (the link sheet's "Open in browser"). The same intent open() uses
-    // when no browser offers Custom Tabs.
-    @PluginMethod
-    public void external(PluginCall call) {
-        String url = call.getString("url");
-        if (!isWeb(url)) {
-            call.reject("Not a web link");
-            return;
-        }
-        JSObject result = new JSObject();
-        try {
-            getActivity().startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)).addCategory(Intent.CATEGORY_BROWSABLE));
-            result.put("opened", "browser");
-        } catch (ActivityNotFoundException e) {
-            result.put("opened", "none");
-        }
-        call.resolve(result);
-    }
-
     // Whether a browser on the phone can show links inside Parley.
     @PluginMethod
     public void available(PluginCall call) {

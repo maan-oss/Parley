@@ -763,7 +763,7 @@ export const nb: Translation<typeof en> = {
   "linkCheck.open": "Åpne likevel",
   "linkCheck.cancel": "Ikke åpne",
   "linkSheet.open": "Åpne",
-  "linkSheet.browser": "Åpne i nettleseren",
+  "linkSheet.question": "Er du sikker på at du vil åpne dette?",
   "pinNotice": "{name} festet en melding",
   "pinNoticeYou": "Du festet en melding",
   "poll.ends": "Avstemningen stenger",

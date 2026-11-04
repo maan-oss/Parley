@@ -763,7 +763,7 @@ export const bg: Translation<typeof en> = {
   "linkCheck.open": "Отвори въпреки това",
   "linkCheck.cancel": "Не отваряй",
   "linkSheet.open": "Отвори",
-  "linkSheet.browser": "Отвори в браузъра",
+  "linkSheet.question": "Сигурни ли сте, че искате да го отворите?",
   "pinNotice": "{name} закачи съобщение",
   "pinNoticeYou": "Вие закачихте съобщение",
   "poll.ends": "Гласуването приключва",

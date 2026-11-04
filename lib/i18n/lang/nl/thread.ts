@@ -763,7 +763,7 @@ export const nl: Translation<typeof en> = {
   "linkCheck.open": "Toch openen",
   "linkCheck.cancel": "Niet openen",
   "linkSheet.open": "Openen",
-  "linkSheet.browser": "Openen in browser",
+  "linkSheet.question": "Weet je zeker dat je dit wilt openen?",
   "pinNotice": "{name} heeft een bericht vastgezet",
   "pinNoticeYou": "U heeft een bericht vastgezet",
   "poll.ends": "Stemmen sluit",

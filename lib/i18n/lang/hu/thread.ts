@@ -763,7 +763,7 @@ export const hu: Translation<typeof en> = {
   "linkCheck.open": "Megnyitás mégis",
   "linkCheck.cancel": "Nem nyitom meg",
   "linkSheet.open": "Megnyitás",
-  "linkSheet.browser": "Megnyitás böngészőben",
+  "linkSheet.question": "Biztos, hogy megnyitja ezt?",
   "pinNotice": "{name} rögzített egy üzenetet",
   "pinNoticeYou": "Ön rögzített egy üzenetet",
   "poll.ends": "A szavazás lezárul",

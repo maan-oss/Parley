@@ -763,7 +763,7 @@ export const fil: Translation<typeof en> = {
   "linkCheck.open": "Buksan pa rin",
   "linkCheck.cancel": "Huwag buksan",
   "linkSheet.open": "Buksan",
-  "linkSheet.browser": "Buksan sa browser",
+  "linkSheet.question": "Sigurado ka bang gusto mong buksan ito?",
   "pinNotice": "Nag-pin si {name} ng mensahe",
   "pinNoticeYou": "Nag-pin ka ng mensahe",
   "poll.ends": "Magsasara ang botohan",

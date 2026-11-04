@@ -776,7 +776,7 @@ export const fr: Translation<typeof en> = {
   "linkCheck.open": "Ouvrir quand même",
   "linkCheck.cancel": "Ne pas ouvrir",
   "linkSheet.open": "Ouvrir",
-  "linkSheet.browser": "Ouvrir dans le navigateur",
+  "linkSheet.question": "Voulez-vous vraiment ouvrir ceci ?",
   "pinNotice": "{name} a épinglé un message",
   "pinNoticeYou": "Vous avez épinglé un message",
   "poll.ends": "Fin du vote",

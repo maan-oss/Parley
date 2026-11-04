@@ -773,7 +773,7 @@ export const es: Translation<typeof en> = {
   "linkCheck.open": "Abrir de todos modos",
   "linkCheck.cancel": "No abrir",
   "linkSheet.open": "Abrir",
-  "linkSheet.browser": "Abrir en el navegador",
+  "linkSheet.question": "¿Seguro que quieres abrir esto?",
   "pinNotice": "{name} fijó un mensaje",
   "pinNoticeYou": "Fijaste un mensaje",
   "poll.ends": "Cierre de la votación",

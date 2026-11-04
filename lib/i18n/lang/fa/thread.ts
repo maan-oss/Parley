@@ -763,7 +763,7 @@ export const fa: Translation<typeof en> = {
   "linkCheck.open": "به هر حال باز کنید",
   "linkCheck.cancel": "باز نکنید",
   "linkSheet.open": "باز کردن",
-  "linkSheet.browser": "باز کردن در مرورگر",
+  "linkSheet.question": "مطمئنید که می‌خواهید این را باز کنید؟",
   "pinNotice": "{name} یک پیام را سنجاق کرد",
   "pinNoticeYou": "شما یک پیام را سنجاق کردید",
   "poll.ends": "پایان رأی‌گیری",

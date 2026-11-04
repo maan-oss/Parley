@@ -763,7 +763,7 @@ export const vi: Translation<typeof en> = {
   "linkCheck.open": "Vẫn mở",
   "linkCheck.cancel": "Không mở",
   "linkSheet.open": "Mở",
-  "linkSheet.browser": "Mở trong trình duyệt",
+  "linkSheet.question": "Bạn có chắc muốn mở liên kết này không?",
   "pinNotice": "{name} đã ghim một tin nhắn",
   "pinNoticeYou": "Bạn đã ghim một tin nhắn",
   "poll.ends": "Thời hạn bình chọn",

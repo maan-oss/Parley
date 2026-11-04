@@ -799,7 +799,7 @@ export const lt: Translation<typeof en> = {
   "linkCheck.open": "Vis tiek atidaryti",
   "linkCheck.cancel": "Neatidaryti",
   "linkSheet.open": "Atidaryti",
-  "linkSheet.browser": "Atidaryti naršyklėje",
+  "linkSheet.question": "Ar tikrai norite tai atidaryti?",
   "pinNotice": "{name} prisegė žinutę",
   "pinNoticeYou": "Jūs prisegėte žinutę",
   "poll.ends": "Balsavimas baigiasi",

@@ -763,7 +763,7 @@ export const sq: Translation<typeof en> = {
   "linkCheck.open": "Hape gjithsesi",
   "linkCheck.cancel": "Mos e hap",
   "linkSheet.open": "Hap",
-  "linkSheet.browser": "Hap në shfletues",
+  "linkSheet.question": "Je i sigurt që dëshiron ta hapësh këtë?",
   "pinNotice": "{name} fiksoi një mesazh",
   "pinNoticeYou": "Fiksuat një mesazh",
   "poll.ends": "Anketa mbyllet",

@@ -805,7 +805,7 @@ export const be: Translation<typeof en> = {
   "linkCheck.open": "Усё роўна адкрыць",
   "linkCheck.cancel": "Не адкрываць",
   "linkSheet.open": "Адкрыць",
-  "linkSheet.browser": "Адкрыць у браўзеры",
+  "linkSheet.question": "Вы ўпэўнены, што хочаце гэта адкрыць?",
   "pinNotice": "{name} замацаваў(-ла) паведамленне",
   "pinNoticeYou": "Вы замацавалі паведамленне",
   "poll.ends": "Галасаванне завяршаецца",

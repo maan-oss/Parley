@@ -803,7 +803,7 @@ export const cs: Translation<typeof en> = {
   "linkCheck.open": "Přesto otevřít",
   "linkCheck.cancel": "Neotevírat",
   "linkSheet.open": "Otevřít",
-  "linkSheet.browser": "Otevřít v prohlížeči",
+  "linkSheet.question": "Opravdu to chcete otevřít?",
   "pinNotice": "{name} připnul(a) zprávu",
   "pinNoticeYou": "Připnul(a) jste zprávu",
   "poll.ends": "Hlasování skončí",

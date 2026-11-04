@@ -763,7 +763,7 @@ export const hi: Translation<typeof en> = {
   "linkCheck.open": "फिर भी खोलें",
   "linkCheck.cancel": "न खोलें",
   "linkSheet.open": "खोलें",
-  "linkSheet.browser": "ब्राउज़र में खोलें",
+  "linkSheet.question": "क्या आप सच में इसे खोलना चाहते हैं?",
   "pinNotice": "{name} ने एक मैसेज पिन किया",
   "pinNoticeYou": "आपने एक मैसेज पिन किया",
   "poll.ends": "वोटिंग बंद होगी",

@@ -461,3 +461,94 @@ export async function previewForSend(actor: string, url: string): Promise<LinkPr
   if (typeof url !== "string" || url.length > 2000 || !/^https?:\/\//i.test(url)) return null;
   return previewFor(url);
 }
+
+// ----- A site's own icon, for the link sheet -----
+
+// The icon a site names for itself (its apple-touch-icon or icon link, else /favicon.ico), read the same guarded way as a page
+// and kept for a day. The bytes decide the type, not what the site claims, and only a JPEG, PNG, GIF, WebP or ICO is kept (an
+// SVG is refused). A site with no icon is remembered as having none for an hour.
+const ICON_MAX_BYTES = 128 * 1024;
+const ICON_HIT_MS = 24 * 3_600_000;
+const ICON_MISS_MS = 3_600_000;
+const ICON_CACHE_MAX = 200;
+
+export type SiteIcon = { mime: string; bytes: Buffer };
+const icons = new Map<string, { at: number; icon: SiteIcon | null }>();
+const iconJobs = new Map<string, Promise<SiteIcon | null>>();
+
+// A host name worth fetching an icon from: a name with a dot, not a local one. (An address is refused by vetUrl.)
+function iconHost(host: string): boolean {
+  return /^(?=.{4,253}$)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{0,61}[a-z0-9]$/.test(host) && !/\.(local|internal|localhost)$/.test(host);
+}
+
+// The icons a page names for itself, its touch icons first.
+function iconLinks(html: string, pageUrl: URL): string[] {
+  const touch: string[] = [];
+  const plain: string[] = [];
+  for (const tag of html.matchAll(/<link\b[^>]{0,2000}>/gi)) {
+    const a = attributes(tag[0].slice(5));
+    const rels = (a.rel ?? "").toLowerCase().split(/\s+/);
+    const isTouch = rels.includes("apple-touch-icon") || rels.includes("apple-touch-icon-precomposed");
+    if (!a.href || !(isTouch || rels.includes("icon"))) continue;
+    try {
+      const href = new URL(decodeEntities(a.href.trim()), pageUrl).href;
+      (isTouch ? touch : plain).push(href);
+    } catch {
+      // Not a link the browser could follow.
+    }
+  }
+  return [...touch, ...plain];
+}
+
+// The picture's real type from its bytes, or null when it isn't one this file serves (an SVG among them).
+function iconMime(buf: Buffer): string | null {
+  if (buf.length >= 6 && buf.readUInt32LE(0) === 0x00010000) return "image/x-icon";
+  return imageInfo(buf)?.mime ?? null;
+}
+
+async function findIcon(host: string): Promise<SiteIcon | null> {
+  const signal = AbortSignal.timeout(TIMEOUT_MS * 2);
+  const base = `https://${host}/`;
+  try {
+    const page = await guardedGet(base, "text/html,application/xhtml+xml;q=0.9", (t) => t === "text/html" || t === "application/xhtml+xml", PAGE_MAX_BYTES, signal).catch(() => null);
+    const named = page ? iconLinks(decodeHtml(page.body, page.charset), page.url) : [];
+    const candidates = [...new Set([...named, new URL("/favicon.ico", base).href])].slice(0, 5);
+    for (const url of candidates) {
+      const got = await guardedGet(url, "image/*,*/*;q=0.1", (t) => t.startsWith("image/") || t === "application/octet-stream", ICON_MAX_BYTES, signal).catch(() => null);
+      if (!got || got.truncated) continue;
+      const mime = iconMime(got.body);
+      if (mime) return { mime, bytes: got.body };
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+function remember(host: string, icon: SiteIcon | null): void {
+  icons.delete(host);
+  icons.set(host, { at: Date.now(), icon });
+  const oldest = icons.keys().next().value;
+  if (icons.size > ICON_CACHE_MAX && oldest !== undefined) icons.delete(oldest);
+}
+
+// The icon a site has, for the link sheet. Null when the sender's Link previews setting is off, the name isn't one to fetch
+// from, or the site has none. The server fetches it, as it does a link preview, so the site never sees the phone.
+export async function siteIconFor(actor: string, host: string): Promise<SiteIcon | null> {
+  const name = host.toLowerCase();
+  if (!iconHost(name)) return null;
+  const doc = await readDoc(actor);
+  if (!(doc?.settings.linkPreviews ?? true)) return null;
+  const hit = icons.get(name);
+  if (hit && Date.now() - hit.at < (hit.icon ? ICON_HIT_MS : ICON_MISS_MS)) return hit.icon;
+  const running = iconJobs.get(name);
+  if (running) return running;
+  const job = findIcon(name)
+    .then((icon) => {
+      remember(name, icon);
+      return icon;
+    })
+    .finally(() => iconJobs.delete(name));
+  iconJobs.set(name, job);
+  return job;
+}

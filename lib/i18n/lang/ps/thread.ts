@@ -763,7 +763,7 @@ export const ps: Translation<typeof en> = {
   "linkCheck.open": "بیا هم پرانیزئ",
   "linkCheck.cancel": "مه یې پرانیزئ",
   "linkSheet.open": "پرانستل",
-  "linkSheet.browser": "په براوزر کې پرانستل",
+  "linkSheet.question": "ډاډه یاست چې دا پرانیستل غواړئ؟",
   "pinNotice": "{name} یو پیغام پین کړ",
   "pinNoticeYou": "تاسو یو پیغام پین کړ",
   "poll.ends": "رایه ورکول بندېږي",

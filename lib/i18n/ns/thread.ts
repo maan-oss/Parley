@@ -769,7 +769,7 @@ export const en = {
   "linkCheck.open": "Open anyway",
   "linkCheck.cancel": "Don’t open",
   "linkSheet.open": "Open",
-  "linkSheet.browser": "Open in browser",
+  "linkSheet.question": "Are you sure you want to open this?",
   "pinNotice": "{name} pinned a message",
   "pinNoticeYou": "You pinned a message",
   "poll.ends": "Voting closes",
