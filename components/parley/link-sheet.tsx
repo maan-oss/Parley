@@ -8,7 +8,8 @@ import { useEffect, useState, type MouseEvent } from "react";
 import { Globe, ShieldAlert } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { isMapLink, linkRisk, type LinkRisk } from "@/lib/link-check";
-import { followLink, inPhoneBrowser, openInBrowserSheet } from "@/lib/native/browser";
+import { followLink, inIosBrowser, inPhoneBrowser, openInBrowserSheet } from "@/lib/native/browser";
+import { openPage } from "./browser-pane";
 import { useI18n } from "./i18n";
 import { Button, Sheet, SheetActions } from "./ui";
 
@@ -82,9 +83,11 @@ function LinkBody({ link, done }: { link: Pending; done: () => void }) {
   const { href, risk } = link;
   const native = inPhoneBrowser();
 
-  // Open: on the phone it rises as a browser sheet over Parley; anywhere else it opens in a new tab. A tap allows either.
+  // Open: on the Android phone it rises as a browser sheet over Parley, and on the iPhone and iPad it opens as a pane beside the
+  // chat; anywhere else it opens in a new tab. A tap allows either. With no chat screen up to hold the pane, it is followed as usual.
   const open = () => {
     done();
+    if (inIosBrowser() && openPage(href)) return;
     if (!native) {
       followLink(href);
       return;

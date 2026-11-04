@@ -5,6 +5,11 @@
    `dark` class on <html>; the dark: variants and the :root.dark tokens below follow it. */
 @custom-variant dark (&:is(.dark *));
 
+/* `split` is the list beside the open chat, and `max-split` is below it. Both follow SPLIT_QUERY (lib/viewport.ts), which the
+   script reads too: 900px and wider, or a tall window of an iPad or an unfolded iPhone (744px and up, 600px tall and up). */
+@custom-variant split (@media all and ((width >= 56.25rem) or ((width >= 46.5rem) and (min-height: 37.5rem))));
+@custom-variant max-split (@media not ((width >= 56.25rem) or ((width >= 46.5rem) and (min-height: 37.5rem))));
+
 @theme inline {
   --color-background: var(--background);
   --color-dusk: var(--dusk);
@@ -53,10 +58,9 @@
      grey in the dark one. */
   --color-surface: var(--surface);
 
-  /* Layout. Below `split` (900px) the chat list and the conversation are one screen each, as on a phone,
-     with the rail still at the side from md (768px). From `trio` (1260px) a chat's info sits beside the
-     conversation; below it, the info takes the conversation's place. */
-  --breakpoint-split: 56.25rem;
+  /* Layout. Below `split` the chat list and the conversation are one screen each, as on a phone, with the rail still at
+     the side from md (768px). From `trio` (1260px) a chat's info sits beside the conversation; below it, the info takes
+     the conversation's place. */
   --breakpoint-trio: 78.75rem;
 
   /* Motion. One curve and one set of durations for every transition in the app (the springs that go with

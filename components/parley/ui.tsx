@@ -37,7 +37,7 @@ export { DUR, EASE, EASE_CSS, spring, popSpring, paneSpring, settleSpring, sheet
 import { DUR, EASE, EASE_CSS, spring, popSpring, settleSpring, sheetSpring, fade, fadeFast } from "./motion";
 import { MARK } from "./mark";
 import { haptic } from "@/lib/haptics";
-import { matchesAtWidth } from "@/lib/viewport";
+import { SPLIT_QUERY, matchesAtWidth } from "@/lib/viewport";
 import { useServerHint } from "./viewport";
 import { drawingFromDevice } from "./first-draw";
 
@@ -168,10 +168,10 @@ function useMedia(query: string) {
   );
 }
 
-// Wide enough for the chat list beside the open chat (and the settings list beside a section): the `split`
-// breakpoint in globals.css. Narrower windows show one of them at a time, as a phone does.
+// Wide enough for the chat list beside the open chat (and the settings list beside a section): the `split` variant in
+// globals.css, which is SPLIT_QUERY. Narrower windows show one of them at a time, as a phone does.
 export function useIsSplit() {
-  return useMedia("(min-width: 900px)");
+  return useMedia(SPLIT_QUERY);
 }
 
 // One screen sliding over another, as on a phone: the new screen comes in from the end of the line (from the

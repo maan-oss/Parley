@@ -33,6 +33,7 @@ import type { TypingKind } from "@/lib/protocol";
 import { useApp, useCalmMotion, useOutbox, useTyping, type Outgoing } from "./provider";
 import { openChatWithFlight } from "./chat-morph";
 import { fadeFast, ActionMenu, Avatar, Button, Empty, IconButton, PageTitle, Tick, Ticks, VideoNoteIcon, ViewOnceIcon, spring, useIsDesktop, useNow, useReduceMotion, type MenuItem, stagger, useFirstShow, ConfirmSheet, PopBadge } from "./ui";
+import { SPLIT_QUERY } from "@/lib/viewport";
 import { ActivityMark, activityLine, placeLabel } from "./activity";
 import { locationPin, isDefaultPlace, usePlaceName } from "./google-map";
 import { Highlight, ResultsHeading, messageText, searchMessages, snippet, type MessageHit } from "./search-results";
@@ -1525,7 +1526,7 @@ function ChatRowView({
             // Beside the list, the chat opens with its picture flying from this row (chat-morph.ts); on a phone the chat is
             // pushed over the list instead (screen-push.tsx). The move is made here, not by the link.
             e.preventDefault();
-            const pushed = !window.matchMedia("(min-width: 900px)").matches;
+            const pushed = !window.matchMedia(SPLIT_QUERY).matches;
             openChatWithFlight(e.currentTarget.querySelector<HTMLElement>("[data-chat-avatar]"), chat.id, () => router.push(`/chats/${chat.id}`), still || pushed);
           }}
           className={cn(

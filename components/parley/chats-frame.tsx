@@ -2,13 +2,16 @@
 
 import { usePathname } from "next/navigation";
 import * as motion from "motion/react-m";
+import { AnimatePresence } from "motion/react";
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
 
 import dynamic from "next/dynamic";
 import { cn } from "@/lib/cn";
 import { isBroadcastId } from "@/lib/groups";
+import { followLink } from "@/lib/native/browser";
 import { setPageTheme } from "@/lib/theme";
+import { BrowserPage, usePagePane } from "./browser-pane";
 import { ChatList } from "./chat-list";
 import { Avatar, Kbd, Logo, paneSpring, useIsSplit, useModKey, usePrefersReducedMotion } from "./ui";
 import { useTooltip } from "./tooltip";
@@ -43,11 +46,17 @@ function useViewportWidth() {
   );
 }
 
-// Phones and narrow windows (under 900px) show one pane at a time: the list, or the open chat as a second
+// The chat's share of the row beside the list: all of it, or half of it while a page is open beside it.
+const PANE_FULL = { flexBasis: "0%", flexGrow: 1, flexShrink: 1 };
+const PANE_WITH_PAGE = { flexBasis: "50%", flexGrow: 0, flexShrink: 0 };
+
+// Phones and narrow windows (below `split`) show one pane at a time: the list, or the open chat as a second
 // screen. Wider windows show the list beside the open chat. The divider between them is a line that can be dragged
 // (or moved with the arrow keys) to make the list wider or narrower, and it carries one round button, low down on
 // the line, that folds the list away. Folded, the button sits on the rail's edge and points back out. Going from
-// one layout to the other slides like any screen change (AppShell).
+// one layout to the other slides like any screen change (AppShell). A link opened on the iPhone or iPad comes up in
+// a browser pane (browser-pane.tsx): beside the chat, the list slides away and the chat takes the left half while the
+// page slides in on the right; on a phone the page covers the chat.
 export function ChatsFrame({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const selectedId = /^\/chats\/([^/]+)/.exec(pathname)?.[1];
@@ -70,6 +79,14 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
   const paneRef = useRef<HTMLDivElement>(null);
   const shadeRef = useRef<HTMLDivElement>(null);
   const push = usePush({ under: listRef, over: paneRef, shade: shadeRef }, { top: open, enabled: !split, rtl: dir === "rtl", still: reduce, onBack: () => moveInChats("/chats") });
+  // The browser pane for a link (browser-pane.tsx). Opening a different chat or screen closes it.
+  const pane = usePagePane();
+  const showingPage = !!pane.page;
+  const frameRef = useRef<HTMLDivElement>(null);
+  const { close: closePage } = pane;
+  useEffect(() => {
+    closePage();
+  }, [pathname, closePage]);
   const paneChat = selectedId ?? (push.both ? lastChat : undefined);
   const onInfo = !!selectedId && /^\/chats\/[^/]+\/info\/?$/.test(pathname);
 
@@ -93,6 +110,8 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
     screenEnter(paneRef.current, move, dir === "rtl", reduce);
   }, [pathname, split, trio, reduce, dir]);
   const collapsed = split && hidden;
+  // Beside a page the list slides away, so the chat can take the left half of the row.
+  const listGone = collapsed || (split && showingPage);
   // The pull tab's button says what it does on hover or focus, beside it (tooltip.tsx).
   const hideTip = useTooltip(collapsed ? t("chats.showList") : t("chats.hideList"), "end");
   const width = Math.min(saved, Math.max(LIST_MIN, Math.round((viewport - RAIL) * LIST_SHARE)));
@@ -139,10 +158,10 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
   };
 
   return (
-    <div className="relative flex min-h-0 min-w-0 flex-1" style={{ "--list-w": `${width}px` } as CSSProperties}>
+    <div ref={frameRef} className="relative flex min-h-0 min-w-0 flex-1" style={{ "--list-w": `${width}px` } as CSSProperties}>
       <motion.div
         initial={false}
-        animate={{ width: collapsed ? 0 : width }}
+        animate={{ width: listGone ? 0 : width }}
         transition={dragging ? { duration: 0 } : paneSpring}
         className={cn(
           // Beside the chat pane the list is plain white (the surface colour), so it reads as its own panel rather than more cream.
@@ -153,15 +172,15 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
           "md:border-r md:border-foreground/[0.07] rtl:md:border-r-0 rtl:md:border-l max-split:!border-0",
           open && !push.both && "max-split:hidden",
         )}
-        aria-hidden={collapsed || undefined}
-        inert={collapsed || undefined}
+        aria-hidden={listGone || undefined}
+        inert={listGone || undefined}
       >
         <div ref={listRef} className="flex h-full min-h-0 w-full flex-col split:w-(--list-w)">
           <ChatList selectedId={selectedId} className="min-h-0 flex-1" />
         </div>
       </motion.div>
       {push.both && <div ref={shadeRef} aria-hidden className="pointer-events-none absolute inset-0 z-10 bg-black/[0.1] opacity-0" />}
-      {split && (
+      {split && !showingPage && (
         <motion.div
           initial={false}
           animate={{ x: dividerX }}
@@ -214,11 +233,32 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
           </div>
         </motion.div>
       )}
-      <div ref={paneRef} className={cn("relative flex min-h-0 min-w-0 flex-1 flex-col", open || push.both ? "flex" : "hidden split:flex", push.both && PUSHED)}>
-        {paneChat ? <ChatPane chatId={decodeURIComponent(paneChat)} info={onInfo} split={split} still={reduce} /> : children}
+      <motion.div
+        ref={paneRef}
+        initial={false}
+        animate={split && showingPage ? PANE_WITH_PAGE : PANE_FULL}
+        transition={paneSpring}
+        className={cn("relative flex min-h-0 min-w-0 flex-1 flex-col", open || push.both ? "flex" : "hidden split:flex", push.both && PUSHED)}
+      >
+        {paneChat ? <ChatPane chatId={decodeURIComponent(paneChat)} info={onInfo} split={split} still={reduce} covered={showingPage} /> : children}
         {/* With the info open, its own edge pulls it back to the chat (ChatPane). */}
         {!onInfo && <PullEdge push={push} />}
-      </div>
+      </motion.div>
+      <AnimatePresence>
+        {pane.page && (
+          <BrowserPage
+            key={pane.page.key}
+            url={pane.page.url}
+            split={split}
+            frame={frameRef}
+            onClose={pane.close}
+            onFail={(failed) => {
+              pane.close();
+              followLink(failed);
+            }}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 }
@@ -234,7 +274,8 @@ const InfoScreen = dynamic(() => import("./info").then((m) => m.InfoScreen));
 const loadInfo = () => import("./info");
 const BroadcastInfo = dynamic(() => import("./broadcast").then((m) => m.BroadcastInfo));
 
-function ChatPane({ chatId, info, split, still }: { chatId: string; info: boolean; split: boolean; still: boolean }) {
+// `covered`: a browser page is open beside (or over) the chat, so the chat's info is left closed until it is shut.
+function ChatPane({ chatId, info, split, still, covered }: { chatId: string; info: boolean; split: boolean; still: boolean; covered: boolean }) {
   const { dir } = useI18n();
   // A broadcast list opens its own thread: what was sent to it, and a composer that sends to everyone on it.
   const list = isBroadcastId(chatId);
@@ -243,7 +284,7 @@ function ChatPane({ chatId, info, split, still }: { chatId: string; info: boolea
   const infoRef = useRef<HTMLDivElement>(null);
   const shadeRef = useRef<HTMLDivElement>(null);
   const push = usePush({ under: threadRef, over: infoRef, shade: shadeRef }, { top: info, enabled: !split, rtl: dir === "rtl", still, onBack: () => moveInChats(`/chats/${chatId}`) });
-  const showInfo = info || push.both;
+  const showInfo = (info || push.both) && !covered;
   // The info's code comes once the chat has settled, so it slides in drawn rather than filling in after.
   useEffect(() => whenIdle(loadInfo, 1500), []);
   // On a phone the browser's own bar (the address bar, or an installed app's title bar) takes the chat header's colour (white,
@@ -278,7 +319,7 @@ function ChatPane({ chatId, info, split, still }: { chatId: string; info: boolea
         initial={split ? { opacity: 0 } : false}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.2, ease: "easeOut" }}
-        className={cn("min-h-0 min-w-0 flex-1 flex-col", info && !push.both ? "hidden trio:flex" : "flex")}
+        className={cn("min-h-0 min-w-0 flex-1 flex-col", info && !push.both && !covered ? "hidden trio:flex" : "flex")}
       >
         {list ? <BroadcastThread key={chatId} listId={chatId} className="flex-1" /> : <ThreadScreen key={chatId} chatId={chatId} className="flex-1" />}
       </motion.div>

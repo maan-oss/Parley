@@ -56,13 +56,22 @@ function widthGuess(cookie: string | undefined, ua: string): number {
   return 1280;
 }
 
-// Whether a min-width query matches at a given width ("(min-width: 768px)", "(min-width: 78.75rem)"). Any other query,
-// or a feature the server can't know, is false, as it was before.
+// The windows that show the chat list beside the open chat: the same query as the `split` variant in globals.css. Wide
+// enough for two panes (900px), or a tall window of an iPad or an unfolded iPhone (744px and up, 600px tall and up), so a
+// phone turned sideways keeps its one pane.
+export const SPLIT_QUERY = "(min-width: 56.25rem), (min-width: 46.5rem) and (min-height: 37.5rem)";
+
+// Whether a media query matches at a given width, for the server's first render: min-width parts, joined by "and", and
+// comma-separated alternatives ("(min-width: 768px)", SPLIT_QUERY). A height rule can't be known from the width hint, so it
+// is taken as met; the client corrects after hydration. Any other query, or a feature the server can't know, is false.
 export function matchesAtWidth(query: string, width: number): boolean {
-  const m = /^\(min-width:\s*([\d.]+)(px|rem)\)$/.exec(query.trim());
-  if (!m) return false;
-  const min = Number(m[1]) * (m[2] === "rem" ? 16 : 1);
-  return width >= min;
+  return query.split(",").some((alt) =>
+    alt.split(" and ").every((cond) => {
+      const m = /^\s*\(min-width:\s*([\d.]+)(px|rem)\)\s*$/.exec(cond);
+      if (m) return width >= Number(m[1]) * (m[2] === "rem" ? 16 : 1);
+      return /^\s*\(min-height:\s*[\d.]+(px|rem)\)\s*$/.test(cond);
+    }),
+  );
 }
 
 // Runs before the app is drawn: saves the width and motion setting of this window for the next visit.
