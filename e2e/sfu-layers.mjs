@@ -83,40 +83,51 @@ watchAsks(C, "Cy");
 // the asks to these ids says whose tile each layer is for, whatever order the asks were made in.
 const cameras = new Map();
 const carries = new Map();
-const replies = [];
-function watchMedia(page, who) {
-  page.on("response", (res) => {
-    const req = res.request();
-    if (req.method() !== "POST" || !req.headers()["next-action"] || res.status() !== 200) return;
-    let args;
+// Runs in each page before its own scripts. It wraps fetch, so each server action's request and reply text are handed to Node
+// (reportAction). Playwright's response bodies can't be relied on here: Chromium often has no data for them by the time they
+// are read.
+const REPORT_REPLIES = `(() => {
+  const fetchNow = window.fetch;
+  window.fetch = function (input, init) {
+    const sent = fetchNow.apply(this, arguments);
     try {
-      args = JSON.parse(req.postData() ?? "");
-    } catch {
-      return;
-    }
-    if (!Array.isArray(args)) return;
-    if (args[1] === "video") {
-      replies.push(
-        res.text().then((body) => {
-          const id = /"ok":true,"id":"([^"]+)"/.exec(body)?.[1];
-          if (id && !cameras.has(who)) cameras.set(who, id);
-        }, () => {}),
-      );
-    } else if (Array.isArray(args[1])) {
-      replies.push(
-        res.text().then((body) => {
-          for (const m of body.matchAll(/"id":"([^"]+)","producerId":"([^"]+)"/g)) carries.set(`${who}:${m[1]}`, m[2]);
-        }, () => {}),
-      );
-    }
-  });
+      const headers = new Headers(init?.headers ?? input?.headers ?? {});
+      if (headers.get("next-action")) {
+        const body = typeof init?.body === "string" ? Promise.resolve(init.body) : input instanceof Request ? input.clone().text() : Promise.resolve(null);
+        const copy = sent.then((res) => res.clone());
+        Promise.all([body, copy])
+          .then(([text, res]) => (text ? res.text().then((reply) => window.reportAction(text, reply)) : null))
+          .catch(() => {});
+      }
+    } catch {}
+    return sent;
+  };
+})();`;
+function onReply(who, req, res) {
+  let args;
+  try {
+    args = JSON.parse(req);
+  } catch {
+    return;
+  }
+  if (!Array.isArray(args)) return;
+  if (args[1] === "video") {
+    const id = /"ok":true,"id":"([^"]+)"/.exec(res)?.[1];
+    if (id && !cameras.has(who)) cameras.set(who, id);
+  } else if (Array.isArray(args[1])) {
+    for (const m of res.matchAll(/"id":"([^"]+)","producerId":"([^"]+)"/g)) carries.set(`${who}:${m[1]}`, m[2]);
+  }
 }
-for (const [who, page] of [["Ada", A], ["Ben", B], ["Cy", C]]) watchMedia(page, who);
+async function watchMedia(page, who) {
+  await page.exposeFunction("reportAction", (req, res) => onReply(who, req, res));
+  await page.addInitScript(REPORT_REPLIES);
+}
+await Promise.all([["Ada", A], ["Ben", B], ["Cy", C]].map(([who, page]) => watchMedia(page, who)));
 
 // The layer `viewer` last got of `name`'s camera (the last ask the server took for it), or null before any ask.
 async function layerOf(viewer, name) {
-  await Promise.all(replies);
   const camera = cameras.get(name);
+  if (!camera) throw new Error(`no video id was captured for ${name}'s camera`);
   let layer = null;
   for (const a of asks) {
     if (a.who === viewer && a.status === 200 && carries.get(`${viewer}:${a.consumer}`) === camera) layer = a.layer;
