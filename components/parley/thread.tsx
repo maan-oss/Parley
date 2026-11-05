@@ -1155,18 +1155,6 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                       }}
                     />
                   )}
-                  {/* The name opens the same info; this key is the visible way in on every size. Not on a safety card, like the name. */}
-                  {!safety && (
-                    <IconButton
-                      label={isGroup ? t("info.groupInfo") : t("info.contactInfo")}
-                      icon={Info}
-                      tone="ghost"
-                      size="md"
-                      iconSize={22}
-                      tip="bottom"
-                      onClick={() => router.push(`/chats/${chat.id}/info`)}
-                    />
-                  )}
                   {!safety && (
                     <IconButton
                       label={t("thread.moreOptions")}
