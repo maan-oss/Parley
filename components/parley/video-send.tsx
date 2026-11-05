@@ -9,7 +9,7 @@ import { VideoGlyph as Video } from "./call-glyphs";
 import { cn } from "@/lib/cn";
 import { useI18n } from "./i18n";
 import { fade, useLayer, useMounted, ViewOnceIcon } from "./ui";
-import { sendIconNudge } from "./photo-editor";
+import { sendIconNudge } from "./send-nudge";
 import { HdButton, QualityHint, useQualityHint } from "./media-quality";
 import type { MediaQuality } from "@/lib/types";
 import { planVideo } from "@/lib/media/video-plan";

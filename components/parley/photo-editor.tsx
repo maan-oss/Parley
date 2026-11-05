@@ -1,6 +1,7 @@
 "use client";
 
 import { stripPhotoMetadata } from "@/lib/media/strip-metadata";
+import { sendIconNudge } from "./send-nudge";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { createPortal } from "react-dom";
@@ -557,13 +558,6 @@ function fit(w: number, h: number, maxW: number, maxH: number) {
 // The formats a browser can show, and the largest file that goes up as the original (the same limit as a clip).
 const ORIGINAL_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"];
 const MAX_ORIGINAL_BYTES = 100 * 1024 * 1024;
-
-// The paper plane in lucide's Send sits towards its top-right corner: its weight is about 1.4 of the icon's 24 units
-// right of and above the middle. Moving it back by that much puts it in the middle of a round button.
-export function sendIconNudge(size: number, rtl: boolean) {
-  const d = (size * 1.4) / 24;
-  return `${rtl ? d : -d}px ${d}px`;
-}
 
 // The part of the window the keyboard leaves free, while writing on a phone: the text and its colours stay above it.
 function subscribeViewport(cb: () => void) {

@@ -33,7 +33,7 @@ import { ScheduleMessageSheet } from "./schedule";
 import { ScheduledBar } from "./scheduled-bar";
 import { captionOf, previewBody, quoteThumb } from "./messages";
 import { EASE, fade, Avatar, Button, Sheet, spring, useIsDesktop, useLayer, useMounted } from "./ui";
-import { PhotoEditor, type EditedPhoto, type PhotoEditorError } from "./photo-editor";
+import type { EditedPhoto, PhotoEditorError } from "./photo-editor";
 import { VideoSend } from "./video-send";
 import { rememberLiveShare } from "./live-location";
 import { MAX_UPLOAD_BYTES, VIEW_ONCE_MAX_BYTES, canvasToJpeg, mediaIdFor, sendFile, uploadBlob as uploadBlobRaw, uploadSpec, type SendSpec } from "./upload";
@@ -64,6 +64,8 @@ import { addOwnGif, noteGifSent } from "@/lib/gif-store";
 const StickerMaker = dynamic(() => import("./sticker-maker").then((m) => m.StickerMaker), { ssr: false });
 const GifMaker = dynamic(() => import("./gif-maker").then((m) => m.GifMaker), { ssr: false });
 const StickerPackSheet = dynamic(() => import("./sticker-pack-sheet").then((m) => m.StickerPackSheet), { ssr: false });
+// The photo editor loads when a photo is first picked to edit, so the composer doesn't carry it.
+const PhotoEditor = dynamic(() => import("./photo-editor").then((m) => m.PhotoEditor), { ssr: false });
 
 // A photo of an album as it goes up: at most 1280 pixels on its longer side (2560 in HD), as WebP or JPEG
 // (lib/media/image.ts), with a tiny picture of it for the message. In full quality the file goes up as it was taken, less its

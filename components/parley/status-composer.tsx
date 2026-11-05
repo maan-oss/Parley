@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
@@ -21,13 +22,16 @@ import { retryStatus, shareInBackground, usePendingStatuses, type PendingStatus 
 import { fadeFast, fade, Sheet, spring, Tick, useLayer } from "./ui";
 import { StatusPicker } from "./pickers";
 import { EmojiPanel } from "./emoji-panel";
-import { PhotoEditor, type EditedPhoto, type PhotoEditorError } from "./photo-editor";
+import type { EditedPhoto, PhotoEditorError } from "./photo-editor";
 import { CloseFriendsSheet, StatusPrivacy, closeFriendsLabel } from "./status-privacy";
 import { SCHEDULED_EVENT, useScheduleWhen, useShareChoice } from "./status-share";
 import { ScheduleStatusSheet, bookStatus } from "./status-schedule";
 import { CloseMark } from "./status-bits";
 import { videoPoster } from "./composer";
 import { dataUrlToBlob, uploadBlob } from "./upload";
+
+// The photo editor loads when a status photo is first being edited, so the status composer doesn't carry it.
+const PhotoEditor = dynamic(() => import("./photo-editor").then((m) => m.PhotoEditor), { ssr: false });
 import { MentionButton, mentionsIn, sendMentionNotes, useMentionPicker, useMentionable } from "./status-mentions";
 import { PlacedSticker, PollSticker, QuestionSticker, StickerSheet, wordsBeside, type StickerDraft } from "./status-stickers";
 import { useI18n } from "./i18n";
