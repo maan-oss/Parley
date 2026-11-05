@@ -93,7 +93,7 @@ function finished(tx: IDBTransaction): Promise<void> {
 
 const switchListeners = new Set<() => void>();
 
-export function archiveOn(): boolean {
+function archiveOn(): boolean {
   try {
     return localStorage.getItem(spaced(SWITCH_KEY)) !== "off";
   } catch {
@@ -248,7 +248,7 @@ function keptMeta(meta: StatusMeta | undefined): StatusMeta {
 }
 
 // Whether an update is one this browser has open: its words or its file are there to keep.
-export function keepable(s: Status, account: string): boolean {
+function keepable(s: Status, account: string): boolean {
   if (s.userId !== account || s.meta?.undecryptable || s.cipher !== undefined) return false;
   if (s.kind === "text") return !!s.body || !!s.meta?.sticker;
   return MEDIA.test(s.body);

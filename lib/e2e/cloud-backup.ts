@@ -51,7 +51,7 @@ export { CloudBackupError, newRecoveryKey, parseRecoveryKey, versionProblem, typ
 // ----- What this device keeps -----
 
 // How the backup is protected, as the server lists it beside each backup.
-export interface Protection {
+interface Protection {
   mode: "key" | "passkey";
   salt: string;
   check: string;

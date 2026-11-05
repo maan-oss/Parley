@@ -2264,7 +2264,7 @@ async function screenAdds(actor: string, ids: string[]): Promise<{ allowed: stri
 }
 
 // The group key a browser sent with a change (lib/e2e/group.ts), checked: the envelope and who owns each of its devices. Null when none.
-export type SealedKeys = { envelope: Envelope; owners: Map<string, string> };
+type SealedKeys = { envelope: Envelope; owners: Map<string, string> };
 
 // What a member keeps of a group's key: their copy of the envelope, and who sealed it. Neither when the key hasn't reached them.
 function keyColumns(keys: SealedKeys | null, userId: string, sealedBy: string): [string | null, string | null] {

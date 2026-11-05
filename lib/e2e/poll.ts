@@ -26,7 +26,7 @@ export interface Ballot {
   added: AddedOption[];
 }
 
-export interface AddedOption {
+interface AddedOption {
   text: string;
   at: number;
 }

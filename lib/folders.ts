@@ -17,7 +17,7 @@ export function folderOf(filter: string, folders: ChatFolder[]): ChatFolder | un
 }
 
 // What a folder can take in by itself, and leave out: Telegram-style folders, which WhatsApp's lists (picked by hand) don't have.
-export const FOLDER_RULES: readonly (keyof FolderRules)[] = ["groups", "direct", "unread", "excludeMuted", "excludeRead"];
+const FOLDER_RULES: readonly (keyof FolderRules)[] = ["groups", "direct", "unread", "excludeMuted", "excludeRead"];
 
 // A folder's rules as they arrive from a browser: the known ones that are on, or none.
 export function cleanRules(raw: unknown): FolderRules | undefined {

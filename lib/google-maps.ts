@@ -161,7 +161,7 @@ export function mapsLink(at: LatLng): string {
 }
 
 // Places search, as someone types. A session token ties the typing and the pick together for billing; it ends
-// once a place is picked (endPlaceSession).
+// once a place is picked (placeCoords ends it).
 export interface PlaceOption {
   id: string;
   name: string;
@@ -192,8 +192,4 @@ export async function placeCoords(placeId: string): Promise<LatLng | null> {
   const at = place.location;
   session = null;
   return at ? { lat: at.lat(), lng: at.lng() } : null;
-}
-
-export function endPlaceSession() {
-  session = null;
 }

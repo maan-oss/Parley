@@ -58,7 +58,7 @@ function subscribeNetwork(listener: () => void) {
   };
 }
 
-export function useNetwork(): Network {
+function useNetwork(): Network {
   return useSyncExternalStore(subscribeNetwork, networkNow, () => "wifi");
 }
 

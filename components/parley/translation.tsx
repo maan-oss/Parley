@@ -23,7 +23,7 @@ import { deviceEngine, translateOnDevice } from "./translate-device";
 // The target is the reader's first language in Meet people, or the app's own language when they have none.
 
 // Where the words were translated: in the Android app, in this browser, or on Parley's server.
-export type TranslatedWhere = "phone" | "device" | "server";
+type TranslatedWhere = "phone" | "device" | "server";
 
 export interface TranslationAsk {
   chatId: string;

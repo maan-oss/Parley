@@ -45,10 +45,6 @@ export function setHapticsOn(value: boolean): void {
   on = value;
 }
 
-export function hapticsOn(): boolean {
-  return on;
-}
-
 function capacitor(): CapacitorGlobal | null {
   if (typeof window === "undefined") return null;
   const cap = (window as unknown as { Capacitor?: CapacitorGlobal }).Capacitor;

@@ -9,7 +9,7 @@ import { openSignalText, sealSignalText } from "./e2e/client";
 const MAX_SDP_CHARS = 100_000;
 
 // Checks what came out of a sealed signal before the call uses it.
-export function parseSignal(value: unknown): SignalPayload | null {
+function parseSignal(value: unknown): SignalPayload | null {
   if (!value || typeof value !== "object") return null;
   const v = value as Record<string, unknown>;
   switch (v.kind) {

@@ -124,7 +124,7 @@ export function parseEnvelope(raw: unknown, maxChars = MAX_ENVELOPE_CHARS): Enve
 export const GROUP_ENVELOPE_VERSION = 2;
 export const GROUP_STUB = '{"v":2}';
 // Largest group ciphertext the server keeps: a message's text and details are at most a few tens of kilobytes.
-export const MAX_GROUP_CIPHER_CHARS = 200_000;
+const MAX_GROUP_CIPHER_CHARS = 200_000;
 // A Megolm session's id is its signing key, 32 bytes as unpadded base64.
 const SESSION_ID = /^[A-Za-z0-9+/]{43}$/;
 const MEGOLM_BODY = /^[A-Za-z0-9+/]+$/;

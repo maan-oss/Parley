@@ -11,7 +11,7 @@ import { isSupportedCountry, parsePhoneNumberWithError, type CountryCode } from 
 const MAX_TYPED = 40;
 
 // Digits only, 6 to 15 long, as stored before international numbers were read; "invalid" for anything else typed.
-export function digitsOf(raw: string): string | null | "invalid" {
+function digitsOf(raw: string): string | null | "invalid" {
   const digits = raw.replace(/\D/g, "");
   if (!digits) return null;
   if (digits.length < 6 || digits.length > 15) return "invalid";
@@ -19,7 +19,7 @@ export function digitsOf(raw: string): string | null | "invalid" {
 }
 
 // The country a stored number belongs to, when it is in full international form.
-export function countryOfStored(digits: string | null | undefined): CountryCode | undefined {
+function countryOfStored(digits: string | null | undefined): CountryCode | undefined {
   if (!digits) return undefined;
   try {
     const parsed = parsePhoneNumberWithError(`+${digits}`);

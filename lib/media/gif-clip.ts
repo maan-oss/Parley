@@ -6,7 +6,7 @@
 // loaded only when a GIF is made.
 import { BlobSource, BufferTarget, Conversion, Input, MATROSKA, MP4, Mp4OutputFormat, Output, QTFF, Quality, WEBM, WebMOutputFormat, getFirstEncodableVideoCodec } from "mediabunny";
 
-export const GIF_SIDE = 480;
+const GIF_SIDE = 480;
 const GIF_FPS = 24;
 // About 0.9 Mbps at 480 by 270: a six-second GIF is well under a megabyte.
 const BITS_PER_PIXEL_SECOND = 7;

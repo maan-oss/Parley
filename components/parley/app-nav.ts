@@ -24,7 +24,7 @@ function pathOf(href: string): string | null {
   }
 }
 
-export function inChatsArea(path: string): boolean {
+function inChatsArea(path: string): boolean {
   return CHATS.test(path);
 }
 

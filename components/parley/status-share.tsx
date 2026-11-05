@@ -8,7 +8,7 @@ import { useI18n } from "./i18n";
 // they pick. The Updates screen holds them while a composer is open and lets them go when it closes, so the next update starts
 // from the usual: to the status privacy, now. Kept apart from the composers so the list can hold them without loading those.
 
-export type ShareCircle = "rule" | "close";
+type ShareCircle = "rule" | "close";
 
 export interface ShareChoice {
   circle: ShareCircle;

@@ -139,7 +139,7 @@ function readWithVideo(track: MediaStreamTrack, onFrame: FrameHandler, onEnded: 
 
 // Calls onTick every intervalMs from a worker's timer, which background tabs don't slow down. Falls back to an
 // ordinary interval if a worker can't be started.
-export function startTicker(intervalMs: number, onTick: () => void): () => void {
+function startTicker(intervalMs: number, onTick: () => void): () => void {
   try {
     const code = "let id = 0; onmessage = (e) => { clearInterval(id); if (e.data > 0) id = setInterval(() => postMessage(0), e.data); };";
     const url = URL.createObjectURL(new Blob([code], { type: "text/javascript" }));

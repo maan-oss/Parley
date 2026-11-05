@@ -61,7 +61,7 @@ const LOOKS_LIKE: Record<string, string> = {
 
 // A name as the letters it looks like: accents dropped, case folded, look-alikes mapped, "rn" read as "m" and "vv" as "w",
 // and anything that isn't a letter or digit left out (spaces, dots, the invisible marks that can pad a name).
-export function foldName(name: string): string {
+function foldName(name: string): string {
   const plain = name.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase();
   let out = "";
   for (const ch of plain) out += LOOKS_LIKE[ch] ?? ch;

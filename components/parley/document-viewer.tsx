@@ -28,7 +28,7 @@ import { useI18n } from "./i18n";
 import { IconButton, Sheet, Spinner, popSpring, spring, useIsDesktop, useLayer, useMounted, useReduceMotion } from "./ui";
 
 type Size = { w: number; h: number };
-export type DocShow = "pdf" | "text" | "table" | "image" | "card";
+type DocShow = "pdf" | "text" | "table" | "image" | "card";
 
 const TEXT = new Set(["TXT", "MD", "LOG", "JSON", "XML", "YML", "YAML", "INI", "CONF", "JS", "TS", "TSX", "JSX", "PY", "JAVA", "KT", "SWIFT", "C", "H", "CPP", "CS", "GO", "RS", "RB", "PHP", "CSS", "HTML", "HTM", "SH", "SQL", "SRT", "VTT"]);
 const TABLE = new Set(["CSV", "TSV"]);

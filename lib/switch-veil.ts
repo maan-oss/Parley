@@ -9,7 +9,7 @@ import { initials } from "./format";
 
 export const SWITCH_KEY = "parley.switching";
 // A record older than this is from a switch that never arrived (the page was closed): it is ignored.
-export const SWITCH_FRESH_MS = 8000;
+const SWITCH_FRESH_MS = 8000;
 // Where the photo sits on the veil, as the CSS draws it: centred across, its top this far above the middle of the screen.
 export const VEIL_FACE = 88;
 export const VEIL_FACE_TOP = 63;

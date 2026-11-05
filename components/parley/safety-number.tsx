@@ -305,7 +305,7 @@ function DirectorySheet({ open, onClose, name, failed }: { open: boolean; onClos
 }
 
 // The safety number this device verified with a person, kept up to date as it is set, cleared, or their devices change.
-export function useVerified(userId: string | undefined): string | null {
+function useVerified(userId: string | undefined): string | null {
   const [value, setValue] = useState<{ id: string; digits: string | null } | null>(null);
   useEffect(() => {
     if (!userId) return;

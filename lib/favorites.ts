@@ -33,20 +33,6 @@ export function chatOfFavorite(state: Pick<State, "me" | "chats">, id: Id): Chat
   return state.chats.find((c) => c.kind === "direct" && c.memberIds.includes(id) && c.memberIds.includes(state.me.id));
 }
 
-// The favourite chats in the person's order. People without a chat yet (a favourite from Calls) are left out.
-export function favoriteChats(state: Pick<State, "me" | "chats" | "favorites">): Chat[] {
-  const out: Chat[] = [];
-  const seen = new Set<Id>();
-  for (const id of state.favorites) {
-    const chat = chatOfFavorite(state, id);
-    if (chat && !seen.has(chat.id)) {
-      seen.add(chat.id);
-      out.push(chat);
-    }
-  }
-  return out;
-}
-
 // The list with one chat added at its end, or taken out.
 export function withFavorite(state: Pick<State, "me" | "favorites">, chat: Pick<Chat, "kind" | "id" | "memberIds">, on: boolean): Id[] {
   const id = favoriteIdOf(state, chat);

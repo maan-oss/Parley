@@ -16,11 +16,6 @@ export interface MotionPhoto {
   stillAt: number | null;
 }
 
-// The clip in a photo file, or null when it isn't a motion photo (or the clip doesn't look like an MP4).
-export async function motionClipOf(file: Blob): Promise<Blob | null> {
-  return (await motionPhotoOf(file))?.clip ?? null;
-}
-
 export async function motionPhotoOf(file: Blob): Promise<MotionPhoto | null> {
   if (file.type && file.type !== "image/jpeg") return null;
   if (file.size < 64 * 1024) return null;

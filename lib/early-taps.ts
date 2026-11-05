@@ -12,7 +12,7 @@
 // Only buttons and button-like controls are queued. Links navigate on their own before hydration, and inputs and labels
 // take their tap natively, so neither can be lost. The head script does not run any app code; it only queues.
 
-export type EarlyTap = { el: HTMLElement; at: number; path: number[] | null; tag: string; words: string };
+type EarlyTap = { el: HTMLElement; at: number; path: number[] | null; tag: string; words: string };
 
 const QUEUE = "__parleyEarlyTaps";
 const MAX_AGE_MS = 10_000;

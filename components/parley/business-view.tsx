@@ -128,7 +128,7 @@ const STATE_INK = { open: "text-(--fresh-ink)", closed: "text-(--danger)", away:
 // Catalogues already fetched on this screen, so opening the same profile again paints at once (and is fetched again behind).
 const catalogues = new Map<Id, CatalogueItem[]>();
 
-export function useCatalogue(ownerId: Id | null, count: number): { items: CatalogueItem[] | null; failed: boolean; retry: () => void } {
+function useCatalogue(ownerId: Id | null, count: number): { items: CatalogueItem[] | null; failed: boolean; retry: () => void } {
   const [got, setGot] = useState<{ key: string; items: CatalogueItem[] | null; failed: boolean }>({ key: "", items: null, failed: false });
   const [tries, setTries] = useState(0);
   const key = `${ownerId}:${count}:${tries}`;
@@ -161,7 +161,7 @@ export interface ShownItem {
   link: string;
 }
 
-export const shownFromItem = (item: CatalogueItem, seller: Id): ShownItem => ({ ...item, seller });
+const shownFromItem = (item: CatalogueItem, seller: Id): ShownItem => ({ ...item, seller });
 export const shownFromCard = (card: ProductCard): ShownItem => ({
   id: card.id,
   seller: card.seller,
@@ -317,7 +317,7 @@ export function useAsk(chatId: Id): ProductCard | null {
 }
 
 // Opens the chat with the item's seller with the item over the box: the chat there is, or a new one.
-export function useAskAbout() {
+function useAskAbout() {
   const { state, sync, toast } = useApp();
   const { errorText } = useI18n();
   const router = useAppRouter();
@@ -472,7 +472,7 @@ function safeHost(url: string): string {
 // ----- In a chat with a business -----
 
 // The other person in a one-to-one chat, when they have a business profile and this person isn't the business.
-export function businessPartner(chat: Chat, state: { me: User; users: Record<Id, User> }): User | null {
+function businessPartner(chat: Chat, state: { me: User; users: Record<Id, User> }): User | null {
   if (chat.kind !== "direct") return null;
   const id = chat.memberIds.find((m) => m !== state.me.id);
   const u = id ? state.users[id] : undefined;

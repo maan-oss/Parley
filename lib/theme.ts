@@ -11,17 +11,17 @@ import type { ThemeMode } from "./types";
 // signing out keeps the theme too. The script is in the page rather than the app's code, so the app's first load stays small.
 export const THEME_COOKIE = "parley-theme";
 // Two more choices the first paint needs, kept beside the theme: pure black at night, and the hours a scheduled theme is dark.
-export const BLACK_COOKIE = "parley-black";
-export const HOURS_COOKIE = "parley-dark-hours";
+const BLACK_COOKIE = "parley-black";
+const HOURS_COOKIE = "parley-dark-hours";
 // "schedule": dark between two times of day (Settings → Appearance), on this device's clock.
-export const THEME_MODES: readonly ThemeMode[] = ["light", "dark", "auto", "schedule"];
+const THEME_MODES: readonly ThemeMode[] = ["light", "dark", "auto", "schedule"];
 // Dark from 9 pm to 7 am, until the person picks other times. Minutes after midnight.
 export const DEFAULT_DARK_HOURS = { from: 21 * 60, to: 7 * 60 } as const;
 
 // The page's colour in each theme (the --background tokens in app/globals.css): the browser's bar takes it. An open chat on
 // a phone holds the bar in its header's colour instead (--surface; components/parley/chats-frame.tsx).
 export const THEME_BAR = { light: "#f5f1e8", dark: "#141311", black: "#000000" } as const;
-export const THEME_HEADER = { light: "#ffffff", dark: "#23211d", black: "#121212" } as const;
+const THEME_HEADER = { light: "#ffffff", dark: "#23211d", black: "#121212" } as const;
 
 export function isThemeMode(value: unknown): value is ThemeMode {
   return typeof value === "string" && (THEME_MODES as readonly string[]).includes(value);

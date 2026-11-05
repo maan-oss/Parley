@@ -6,8 +6,8 @@ import type { CSSProperties } from "react";
 //
 // Retired styles (Classic, Pill, Outline, Glass, Original and the rest) are no longer offered, but a chat or Settings that
 // already has one still draws it.
-export const BUBBLE_STYLES = ["plain"] as const;
-export const RETIRED_BUBBLE_STYLES = [
+const BUBBLE_STYLES = ["plain"] as const;
+const RETIRED_BUBBLE_STYLES = [
   "classic", "soft", "outline", "glass", "original", "sharp", "pill", "candy", "sticker", "pop", "neon", "forest",
 ] as const;
 export type BubbleStyle = (typeof BUBBLE_STYLES)[number] | (typeof RETIRED_BUBBLE_STYLES)[number];

@@ -38,12 +38,6 @@ export function requestChats(state: Pick<State, "chats" | "messages" | "blocked"
     .sort((a, b) => b.lastAt - a.lastAt);
 }
 
-// Whether a chat belongs in Chats (and search, the forward list and the other places chats are picked from): every chat
-// but the message requests, which have their own list.
-export function inChats(chat: Pick<Chat, "screen">): boolean {
-  return !isRequest(chat);
-}
-
 // ----- Who counts as a contact for what loads by itself -----
 
 // Whether the sender of a message counts as one of your contacts, for media auto-download (lib/auto-download.ts). It is

@@ -5,7 +5,7 @@
 import { failure, type Failure } from "./i18n/errors";
 import { spaced } from "./account-space";
 
-export const APP_LOCK_KEY = "parley.appLock";
+const APP_LOCK_KEY = "parley.appLock";
 // How long Parley can be away before it asks for the PIN: right away, a minute, or five minutes.
 export const LOCK_AFTER = [0, 60_000, 300_000] as const;
 export type LockAfter = (typeof LOCK_AFTER)[number];

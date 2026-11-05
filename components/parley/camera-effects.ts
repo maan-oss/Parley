@@ -52,7 +52,7 @@ export const backgroundThumb = (id: string) => [...BLURS, ...SCENES].find((b) =>
 // What was kept, made into a choice of today's effects. Choices kept before the effects were reworked carry over where
 // they still mean something: touch-up on becomes Subtle, the Office and Cafe rooms and the blur stay, and anything gone
 // (an AR effect, a beach or a sunset) is dropped, which leaves that part off.
-export function readChoice(raw: unknown): EffectsChoice {
+function readChoice(raw: unknown): EffectsChoice {
   if (!raw || typeof raw !== "object") return NONE;
   const p = raw as Record<string, unknown>;
   const background = BACKGROUND_IDS.includes(p.background as BackgroundId) ? (p.background as BackgroundId) : "none";
@@ -79,7 +79,7 @@ function load() {
   }
 }
 
-export function effectsChoice(): EffectsChoice {
+function effectsChoice(): EffectsChoice {
   load();
   return choice;
 }
@@ -110,10 +110,6 @@ export function useEffectsChoice(): EffectsChoice {
 export function setEffectsAllowed(on: boolean) {
   allowed = on;
   for (const fn of listeners) fn();
-}
-
-export function effectsAllowed(): boolean {
-  return allowed;
 }
 
 export function hasAny(s: EffectsChoice): boolean {

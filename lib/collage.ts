@@ -11,7 +11,7 @@ export interface Cell {
   h: number;
 }
 
-export type CollageLayoutId = "2-cols" | "2-rows" | "3-top" | "3-rows" | "3-side" | "4-grid" | "4-top" | "4-rows" | "5-split" | "5-top" | "6-grid" | "6-tall";
+type CollageLayoutId = "2-cols" | "2-rows" | "3-top" | "3-rows" | "3-side" | "4-grid" | "4-top" | "4-rows" | "5-split" | "5-top" | "6-grid" | "6-tall";
 
 export interface CollageLayout {
   id: CollageLayoutId;

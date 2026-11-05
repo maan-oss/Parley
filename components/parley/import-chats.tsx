@@ -19,7 +19,7 @@ import { useI18n, useT } from "./i18n";
 
 // Files a person can pick: a .zip from WhatsApp, Telegram, Messenger or Instagram (with its chats and media), a bare .txt or
 // .json, or an iMessage database (chat.db or sms.db, also in a .zip with its Attachments folder).
-export const IMPORT_ACCEPT = ".zip,.txt,.json,.db,.sqlite,.sqlite3,application/zip,text/plain,application/json,application/x-sqlite3";
+const IMPORT_ACCEPT = ".zip,.txt,.json,.db,.sqlite,.sqlite3,application/zip,text/plain,application/json,application/x-sqlite3";
 
 import type { ImportSource } from "@/lib/import/store";
 

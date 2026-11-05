@@ -46,7 +46,7 @@ const LEGACY_STATUS_BACKGROUNDS: Record<string, string> = {
   sand: "radial-gradient(120% 90% at 50% 0%, #f2e3c6 0%, #d8b98b 60%, #8a6a40 100%)",
 };
 
-export function isStatusBackground(value: unknown): value is StatusBackground {
+function isStatusBackground(value: unknown): value is StatusBackground {
   return typeof value === "string" && Object.hasOwn(STATUS_COLORS, value);
 }
 
@@ -76,7 +76,7 @@ export const STATUS_FONTS = {
 export type StatusFont = keyof typeof STATUS_FONTS;
 export const STATUS_FONT_IDS = Object.keys(STATUS_FONTS) as StatusFont[];
 
-export function isStatusFont(value: unknown): value is StatusFont {
+function isStatusFont(value: unknown): value is StatusFont {
   return typeof value === "string" && Object.hasOwn(STATUS_FONTS, value);
 }
 
@@ -85,7 +85,7 @@ export function isStatusFont(value: unknown): value is StatusFont {
 const INDIC = /[ऀ-ൿ]/;
 const TALL = /[؀-ۿऀ-෿฀-໿ༀ-࿿]/;
 
-export function hasIndic(text: string): boolean {
+function hasIndic(text: string): boolean {
   return INDIC.test(text);
 }
 
@@ -97,8 +97,8 @@ export function statusFontsFor(text: string): StatusFont[] {
 
 // The most and least a text update's words are drawn at, before the face's scale. The words are fitted between the two
 // (fitStatusText); statusTextStyle's size, which steps down as the words get longer, is where the fitting starts.
-export const STATUS_TEXT_MAX_PX = 44;
-export const STATUS_TEXT_MIN_PX = 16;
+const STATUS_TEXT_MAX_PX = 44;
+const STATUS_TEXT_MIN_PX = 16;
 
 // The font-family, size and weight for a text update's words. The size steps down as the words get longer, the
 // same in the composer, the viewer and (scaled) the thumbnail, so an update looks as it was written. A Latin face's scale
@@ -306,7 +306,7 @@ function doodleTile(shown = DOODLE_TILE): string {
 // ----- Solid colours -----
 // Sixteen quiet colours, each a token with a light shade and a dark one (app/globals.css: --wp-<id>), so a chat in either
 // theme keeps its bubbles easy to read.
-export const WALLPAPER_COLOR_IDS = ["sage", "mint", "sky", "iris", "lavender", "blush", "peach", "butter", "cream", "stone", "coral", "teal", "rose", "fog", "sand", "pearl"] as const;
+const WALLPAPER_COLOR_IDS = ["sage", "mint", "sky", "iris", "lavender", "blush", "peach", "butter", "cream", "stone", "coral", "teal", "rose", "fog", "sand", "pearl"] as const;
 const COLOUR_HUE: Record<(typeof WALLPAPER_COLOR_IDS)[number], number> = {
   sage: 135, mint: 170, sky: 235, iris: 275, lavender: 305, blush: 15, peach: 55, butter: 95,
   cream: 80, stone: 85, coral: 35, teal: 185, rose: 355, fog: 225, sand: 70, pearl: 265,
@@ -366,13 +366,13 @@ export const ARTWORK_WALLPAPERS: Wallpaper[] = [
   { id: "lavender-clouds", label: "Lavender clouds", css: artwork("lavender-clouds"), accent: tint(295) },
 ];
 // Simple patterns: a fine repeat in one or two inks, for a chat that should stay quiet.
-export const BASIC_WALLPAPERS: Wallpaper[] = [
+const BASIC_WALLPAPERS: Wallpaper[] = [
   { id: "dots", label: "Dots", css: artwork("dots") },
   { id: "grid", label: "Grid", css: artwork("grid") },
   { id: "waves", label: "Waves", css: artwork("waves") },
   { id: "rings", label: "Rings", css: artwork("rings") },
 ];
-export const SHAPE_WALLPAPERS: Wallpaper[] = [
+const SHAPE_WALLPAPERS: Wallpaper[] = [
   { id: "bands", label: "Bands", css: artwork("bands"), accent: tint(60) },
   { id: "arches", label: "Arches", css: artwork("arches"), accent: tint(25) },
   { id: "blocks", label: "Blocks", css: artwork("blocks") },
@@ -398,11 +398,11 @@ const layers = (...parts: string[]) => parts.join(", ");
 // ----- Custom colour -----
 // Any of twelve hues at a brightness the person sets: custom:<hue>:<light>, with light as a percentage. The background is
 // a pale wash of it, and the bubbles take a tint of the same hue.
-export const CUSTOM_HUES = [0, 30, 55, 95, 135, 170, 200, 235, 265, 295, 325, 350] as const;
-export const CUSTOM_LIGHT = { min: 84, max: 98, default: 93 } as const;
+const CUSTOM_HUES = [0, 30, 55, 95, 135, 170, 200, 235, 265, 295, 325, 350] as const;
+const CUSTOM_LIGHT = { min: 84, max: 98, default: 93 } as const;
 const CUSTOM_WALLPAPER = /^custom:(\d{1,3}):(\d{2,3})$/;
 
-export function customWallpaperId(hue: number, light: number): string {
+function customWallpaperId(hue: number, light: number): string {
   return `custom:${hue}:${light}`;
 }
 

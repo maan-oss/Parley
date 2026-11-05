@@ -58,7 +58,7 @@ function useReminderSync(reminders: Reminder[]) {
 }
 
 const EMPTY_OPENED: OpenedReminder[] = [];
-export function useOpenedReminders(): OpenedReminder[] {
+function useOpenedReminders(): OpenedReminder[] {
   return useSyncExternalStore(subscribeReminders, openedReminders, () => EMPTY_OPENED);
 }
 

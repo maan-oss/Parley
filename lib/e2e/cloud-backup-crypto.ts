@@ -21,7 +21,7 @@
 
 export const CLOUD_BACKUP_VERSION = 1;
 // The oldest format this code still opens.
-export const CLOUD_BACKUP_MIN_VERSION = 1;
+const CLOUD_BACKUP_MIN_VERSION = 1;
 export const CHUNK_BYTES = 1 << 20;
 export const PAD_BYTES = 64 << 10;
 const FRAME_BYTES = 4;
@@ -29,7 +29,7 @@ const TAG_BYTES = 16;
 // The most a sealed part can be.
 export const SEALED_PART_MAX = CHUNK_BYTES + TAG_BYTES;
 export const SALT_BYTES = 16;
-export const CHECK_BYTES = 16;
+const CHECK_BYTES = 16;
 export const PRF_SALT_BYTES = 32;
 
 export const RECOVERY_DIGITS = 64;

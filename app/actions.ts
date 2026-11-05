@@ -32,7 +32,6 @@ import {
   createCommunity,
   createDirect,
   createGroup,
-  communityGroups,
   communityInfo,
   editCommunity,
   addGroupToCommunity,
@@ -1014,12 +1013,6 @@ export async function discoverCommunities() {
   const userId = await requireUser();
   if (!userId) return [];
   return await listCommunities(userId);
-}
-
-export async function groupsInCommunity(communityId: string) {
-  const userId = await requireUser();
-  if (!userId) return [];
-  return await communityGroups(userId, communityId);
 }
 
 // A community's page: how many are in it, and its groups with their counts.

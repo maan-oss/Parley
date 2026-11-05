@@ -290,7 +290,7 @@ function gridPlan(count: number, wide: boolean): { cols: number; place: (i: numb
 // a shared screen, the person this person pinned, or in the speaker view whoever is talking.
 export type CallLayout = "grid" | "speaker";
 
-export function CallGrid({
+function CallGrid({
   tiles,
   pinned = null,
   layout = "grid",

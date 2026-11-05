@@ -12,7 +12,7 @@ import { spaced } from "./account-space";
 import { CLEANUP_KEY, dropFromDevice, markFreed, mediaIdsOf, mediaOwners, readDevice } from "./media-cache";
 
 const DAY = 24 * 60 * 60 * 1000;
-export const CLEANUP_DAYS: Record<Exclude<MediaCleanup, "off">, number> = { "30d": 30, "90d": 90, "1y": 365 };
+const CLEANUP_DAYS: Record<Exclude<MediaCleanup, "off">, number> = { "30d": 30, "90d": 90, "1y": 365 };
 // A little under a day, so opening the app at the same time each day still runs it.
 const EVERY = DAY - 60 * 60 * 1000;
 

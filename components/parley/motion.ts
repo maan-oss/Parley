@@ -43,8 +43,6 @@ export function stagger(i: number, step = 0.03, max = 10) {
 
 // The tab bar's lens (the pill behind the open tab): a quick spring with a small overshoot, so it lands with a little life.
 export const lensSpring: Transition = { type: "spring", stiffness: 430, damping: 32 };
-// Something held up while it is dragged and set back down: the same spring, with more bounce.
-export const liftSpring: Transition = { type: "spring", stiffness: 320, damping: 15 };
 
 // A value easing towards where it should be: an upload's ring filling, a poll's bar, a status ring.
 export const progressSpring: Transition = { type: "spring", stiffness: 140, damping: 26 };

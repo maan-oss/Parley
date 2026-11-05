@@ -18,7 +18,7 @@ const SAME = 1e-7;
 
 // The flag of a live share's destination ("Until I arrive"), as a marker's own content: the same flag the drawn map shows
 // (DestFlag in live-map.tsx), drawn as plain elements because a Google marker takes an element, not a React tree.
-export function flagElement(): HTMLElement {
+function flagElement(): HTMLElement {
   const el = document.createElement("div");
   el.setAttribute("aria-hidden", "true");
   el.className = "metal grid size-8 place-items-center rounded-full ring-2 ring-white/90";

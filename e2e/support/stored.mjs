@@ -40,7 +40,7 @@ export async function blobKeys() {
 
 // Calls each(text) once for every stored row (as JSON, bytes shown by length) and once for every stored file (as latin1).
 // The files are every stored file, unless a list of blob keys is given: then only those.
-export async function forEachStored(each, blobKeyList) {
+async function forEachStored(each, blobKeyList) {
   const tables = await withDb(async (db) =>
     (await db.all("SELECT table_name AS name FROM information_schema.tables WHERE table_schema = 'public' AND table_type = 'BASE TABLE'")).map((r) => r.name),
   );

@@ -27,7 +27,7 @@ const MAX_SESSION_MS = 8 * DAY;
 const MAX_SHARES = 250;
 const NEW_SESSIONS_PER_HOUR = 300;
 // Shares waiting for one device, given out a page at a time.
-export const KEYS_PAGE = 200;
+const KEYS_PAGE = 200;
 
 interface SessionRow {
   id: string;

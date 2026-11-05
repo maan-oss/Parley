@@ -57,7 +57,7 @@ interface Incoming {
 // The camera and a screen share take turns on one video producer (replaceTrack), so switching between them needs
 // no new announcement.
 
-export type GroupPhase = "idle" | "incoming" | "live" | "ended";
+type GroupPhase = "idle" | "incoming" | "live" | "ended";
 
 export interface GroupPeer {
   id: Id;

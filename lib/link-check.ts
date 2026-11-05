@@ -52,7 +52,7 @@ const SHORTENERS = new Set(["bit.ly", "tinyurl.com", "t.co", "goo.gl", "rb.gy", 
 const SECOND_LEVEL = new Set(["co", "com", "net", "org", "gov", "ac", "edu", "nic", "res", "gen", "firm", "ind", "bank", "ltd", "plc", "or", "ne", "go", "mil"]);
 
 // The part of a host its owner registered: "bank.example.co.in" is "example.co.in".
-export function siteOf(host: string): string {
+function siteOf(host: string): string {
   const parts = host.split(".").filter(Boolean);
   if (parts.length <= 2) return parts.join(".");
   const tld = parts[parts.length - 1];

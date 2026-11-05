@@ -9,7 +9,7 @@ import { readMessagesDb } from "./imessage";
 import { findEntry, mimeOf, readZipEntry, readZipIndex, type ZipEntry } from "./zip";
 import { putChat, putMedia, type ChatDetails, type ImportSource, type StoredMessage } from "./store";
 
-export type PlanChat = {
+type PlanChat = {
   key: number;
   source: ImportSource;
   title: string;

@@ -164,7 +164,7 @@ function same(a: CallState, b: CallState): boolean {
 
 // The picture the notification shows: the photo when there is one, otherwise the initials on the person's colour, as the
 // app's Avatar draws them. A small JPEG, base64 without its data: prefix; "" when nothing can be drawn.
-export async function callPhoto(src: string, name: string, hue: number): Promise<string> {
+async function callPhoto(src: string, name: string, hue: number): Promise<string> {
   if (typeof document === "undefined") return "";
   const canvas = document.createElement("canvas");
   canvas.width = PHOTO_PX;

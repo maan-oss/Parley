@@ -27,7 +27,7 @@ export interface EffectsPipeline {
 }
 
 // Debug and test counters (frames in and out, time spent per frame, how often the segmenter runs).
-export interface PipelineStats {
+interface PipelineStats {
   framesIn: number;
   framesOut: number;
   // Average time on the main thread per frame, in milliseconds.

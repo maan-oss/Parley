@@ -269,11 +269,6 @@ export function unsealDeviceCopy(): void {
   sealed = false;
 }
 
-// Forgets what was last written, so the next save writes everything (a copy replaced wholesale, as after a full load).
-export function forgetSavedCopy(): void {
-  saved = null;
-}
-
 function cookieSuffix(): string {
   return `; Path=/; Max-Age=31536000; SameSite=Lax${location.protocol === "https:" ? "; Secure" : ""}`;
 }
@@ -298,7 +293,7 @@ export function setCopyCookie(owner: string) {
 }
 
 // `owner`: only that account's copy has gone; without one (nobody is signed in here any more), every account's.
-export function clearCopyCookie(owner?: string) {
+function clearCopyCookie(owner?: string) {
   try {
     writeCopyOwners(owner ? copyOwners().filter((o) => o !== owner) : []);
   } catch {

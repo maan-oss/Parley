@@ -19,7 +19,6 @@ export const EVENT_LENGTH_MS = 60 * 60_000;
 
 // How an event can repeat: every week or every month, on the same weekday or date, at the same time where its maker is.
 export type EventRepeat = "weekly" | "monthly";
-export const EVENT_REPEATS: readonly EventRepeat[] = ["weekly", "monthly"];
 
 // The most guests one person can bring to an event that allows them.
 export const EVENT_GUESTS_MAX = 5;
@@ -37,7 +36,7 @@ export function eventLength(meta: EventTimes): number {
 }
 
 // The start of the n-th occurrence (0 is the first). A monthly event on the 31st falls on the last day of a shorter month.
-export function occurrence(startsAt: number, repeat: EventRepeat | undefined, n: number): number {
+function occurrence(startsAt: number, repeat: EventRepeat | undefined, n: number): number {
   if (!repeat || n === 0) return startsAt;
   if (repeat === "weekly") {
     // Counted on the calendar, not in hours, so the time of day holds across a change of daylight saving.

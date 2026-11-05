@@ -14,7 +14,7 @@ import { CallCamera, setEffectsChoice, type EffectsChoice } from "./camera-effec
 // Video is one transceiver per call. The camera or a screen share is put onto it with
 // replaceTrack, so turning video on, switching to a screen and back needs no renegotiation.
 
-export type CallPhase = "idle" | "outgoing" | "incoming" | "connecting" | "active" | "ended";
+type CallPhase = "idle" | "outgoing" | "incoming" | "connecting" | "active" | "ended";
 
 // Why something went wrong, kept as its code so the screen shows it in the person's language (errorText).
 export type CallProblem = Pick<Failure, "error" | "code" | "vars">;

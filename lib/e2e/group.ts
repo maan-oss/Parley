@@ -44,7 +44,7 @@ export function rememberGroupKey(chatId: string, key: string): Promise<void> {
 }
 
 // Opens a sealed name or description with a group's key. Null when it doesn't open.
-export async function openGroupText(key: string, cipher: string): Promise<string | null> {
+async function openGroupText(key: string, cipher: string): Promise<string | null> {
   const value = await openWith<unknown>(key, cipher);
   return typeof value === "string" ? value : null;
 }
@@ -102,7 +102,7 @@ function keyPayload(key: string): Payload {
 
 // Seals a group's key for the devices of some people, as the group's rules allow (lib/server/e2e.ts, groupDevicesOf). `chatId` is
 // null for a group not made yet. Throws when the server refuses, so the caller can say why.
-export async function keyEnvelopeFor(chatId: string | null, key: string, userIds: Id[]): Promise<string> {
+async function keyEnvelopeFor(chatId: string | null, key: string, userIds: Id[]): Promise<string> {
   const res = await groupDevices(chatId, userIds);
   if (!res.ok) throw new E2EError(res.code ?? "e2e.badKeys");
   return sealKeyFor(keyPayload(key), res.devices, chatId);
@@ -184,7 +184,7 @@ export function inviteText(chat: Chat, url: string, lang: Lang): string {
 
 // Waits until each of the given chats is known here (a sync brings them in, and the screen renders them after), up to a few seconds.
 // Returns those that are. A message is only sent to a chat this screen knows, so it is sealed (lib/e2e/flow.ts).
-export async function chatsKnown(known: (chatId: string) => boolean, ids: string[], timeoutMs = 5000): Promise<string[]> {
+async function chatsKnown(known: (chatId: string) => boolean, ids: string[], timeoutMs = 5000): Promise<string[]> {
   const started = Date.now();
   while (!ids.every(known) && Date.now() - started < timeoutMs) {
     await new Promise((resolve) => setTimeout(resolve, 50));

@@ -170,7 +170,7 @@ function readPoll(text: string | null): StoredPoll | null {
 
 // A poll as the composer sent it, checked: a question, 2 to 12 different options, single or multiple choice, and how long it
 // stays open (or no end). Null when the post has no poll.
-export function checkPoll(raw: unknown): { ok: true; poll: ChannelPollDraft | null } | Failure {
+function checkPoll(raw: unknown): { ok: true; poll: ChannelPollDraft | null } | Failure {
   if (raw === null || raw === undefined) return { ok: true, poll: null };
   if (typeof raw !== "object" || Array.isArray(raw)) return failure("channels.pollInvalid");
   const r = raw as Record<string, unknown>;
@@ -260,7 +260,7 @@ interface PostRow {
 
 // A channel's newest posts (or one post), with their reactions, comment counts and polls, and for the owner and admins how
 // many followers have seen each.
-export async function postsIn(viewer: string, channelId: string, place: Place, only?: string): Promise<ChannelPost[]> {
+async function postsIn(viewer: string, channelId: string, place: Place, only?: string): Promise<ChannelPost[]> {
   const staff = canPost(place.role);
   const rows = await all<PostRow>(
     `SELECT p.id, p.body, p.media, p.poll, p.author_id, p.created_at, p.edited_at,

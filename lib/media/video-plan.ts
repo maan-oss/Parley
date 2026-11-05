@@ -32,7 +32,7 @@ const WORTH = 1.25;
 const OVERHEAD = 1.04;
 // The smaller clip is made in memory (lib/media/transcode.ts keeps it until it is done), so a clip that would still be over
 // this once made smaller goes as it is instead, read and sent a part at a time: no file of gigabytes is ever held whole.
-export const COMPRESS_MAX_BYTES = 256 * 1024 * 1024;
+const COMPRESS_MAX_BYTES = 256 * 1024 * 1024;
 
 export function planVideo(src: { bytes: number; seconds: number; width: number; height: number }, quality: MediaQuality): VideoPlan {
   const t = VIDEO_TARGETS[quality];

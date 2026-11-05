@@ -283,7 +283,7 @@ export async function revokeOtherDevices(userId: string, keepSessionId: string):
 }
 
 // Whether a session is still signed in (not revoked, not expired). The live stream checks this as it beats.
-export async function sessionAlive(sessionId: string): Promise<boolean> {
+async function sessionAlive(sessionId: string): Promise<boolean> {
   const row = await one<{ created_at: number }>("SELECT created_at FROM sessions WHERE id = ?", [sessionId]);
   return !!row && Date.now() - row.created_at <= SESSION_DAYS * 86_400_000;
 }

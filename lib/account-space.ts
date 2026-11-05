@@ -12,7 +12,7 @@
 // written by app/layout.tsx from the session cookie. Switching accounts always loads the page again, so a page belongs to one
 // account for its whole life and every store opens under that account's names.
 
-export const REGISTRY = "parley.spaces";
+const REGISTRY = "parley.spaces";
 const META = "parley-account";
 // The account active in this browser, as the last tab to switch left it. Other tabs reload when it changes.
 const ACTIVE_KEY = "parley.accounts.active";
@@ -22,8 +22,8 @@ export const SPACE_CACHE = "parley-space";
 export const SPACE_URL = "/__parley-space";
 
 // Every database and cache that belongs to an account, by its plain name.
-export const SPACED_DBS = ["parley-e2e", "parley-device", "parley-stickers", "parley-imports", "parley-status-archive", "parley-call-backgrounds", "parley-gifs", "parley-outgoing"] as const;
-export const SPACED_CACHES = ["parley-media-v1"] as const;
+const SPACED_DBS = ["parley-e2e", "parley-device", "parley-stickers", "parley-imports", "parley-status-archive", "parley-call-backgrounds", "parley-gifs", "parley-outgoing"] as const;
+const SPACED_CACHES = ["parley-media-v1"] as const;
 // localStorage keys that belong to an account. Device preferences (theme, layout, the camera and microphone picked for
 // calls, emoji skin tone) stay shared by every account on the browser.
 const SPACED_KEYS = [
@@ -77,7 +77,7 @@ function writeRegistry(reg: Registry): void {
 
 // The suffix an account's names carry on this browser. The first account to ask takes the plain names. Kept in step with
 // SPACE_SCRIPT below, which works it out the same way before the app's code has loaded.
-export function suffixFor(userId: string): string {
+function suffixFor(userId: string): string {
   if (!userId) return "";
   let reg: Registry;
   try {

@@ -587,7 +587,7 @@ export async function openState(state: State): Promise<State> {
 }
 
 // A one-to-one chat with someone whose profile is sealed shows their photo as this browser opened it.
-export function withPartnerPhoto(chat: Chat, users: Record<string, User>, me: string): Chat {
+function withPartnerPhoto(chat: Chat, users: Record<string, User>, me: string): Chat {
   if (chat.kind !== "direct") return chat;
   const partner = users[chat.memberIds.find((id) => id !== me) ?? ""];
   return partner?.sealed ? { ...chat, photo: partner.photo } : chat;

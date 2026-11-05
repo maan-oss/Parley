@@ -127,7 +127,7 @@ export function Swap({ id, className, children }: { id: string | null; className
 }
 
 // "4 min left", "About 2 hours left", from seconds.
-export function timeLeftText(t: Translate, seconds: number): string {
+function timeLeftText(t: Translate, seconds: number): string {
   const left = timeLeftOf(seconds);
   return left.unit === "second"
     ? t("thread.transfer.secondsLeft", { count: left.count })

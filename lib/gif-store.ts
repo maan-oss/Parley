@@ -160,10 +160,6 @@ export function serverGifs(): GifShelf {
   return EMPTY;
 }
 
-export function keptGif(id: string): KeptGif | null {
-  return kept.get(id) ?? null;
-}
-
 // ----- Changes -----
 
 async function put(g: StoredGif) {

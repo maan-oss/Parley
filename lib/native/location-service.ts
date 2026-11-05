@@ -10,7 +10,7 @@
 import type { PluginListenerHandle } from "@capacitor/core";
 import { hasNativePlugin, nativePlugin } from "./plugin";
 
-export interface NativeShare {
+interface NativeShare {
   id: string;
   chatId: string;
   until: number;

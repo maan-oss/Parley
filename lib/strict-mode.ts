@@ -12,7 +12,7 @@
 import type { Settings, SettingsPatch, Visibility } from "./types";
 
 export const STRICT_KEYS = ["lastSeen", "photoVisibility", "aboutVisibility", "groupsAdd", "messagesFrom", "callScreening", "silenceUnknownCalls", "protectCallIp", "linkPreviews", "securityAlerts", "mediaStrangersTap", "verifiedHold"] as const;
-export type StrictKey = (typeof STRICT_KEYS)[number];
+type StrictKey = (typeof STRICT_KEYS)[number];
 export type StrictBefore = Partial<Pick<Settings, StrictKey>>;
 
 const ORDER: Visibility[] = ["everyone", "contacts", "nobody"];

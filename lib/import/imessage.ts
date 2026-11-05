@@ -58,14 +58,14 @@ export function attributedText(bytes: Uint8Array): string | null {
 // An attachment's place in the export: the path from "Attachments/" on, so it is found wherever the folder sits in a zip.
 // Attachments are stored as "~/Library/Messages/Attachments/…" on a Mac, and in a backup under a path that doesn't carry
 // that folder, so those come out as their file name and are reported missing.
-export function attachmentPath(filename: string | null): string {
+function attachmentPath(filename: string | null): string {
   if (!filename) return "";
   const i = filename.indexOf("Attachments/");
   if (i >= 0) return filename.slice(i);
   return filename.slice(filename.lastIndexOf("/") + 1);
 }
 
-export async function loadSqlJs(): Promise<SqlJsStatic> {
+async function loadSqlJs(): Promise<SqlJsStatic> {
   const init = (await import("sql.js")).default;
   return init({ locateFile: (file: string) => `/sql/${file}` });
 }

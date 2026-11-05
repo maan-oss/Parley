@@ -91,7 +91,7 @@ export type FamilyView = { role: "parent"; links: FamilyLink[] } | { role: "teen
 
 // The settings a supervised account keeps as the parent set them. The server refuses a change to any of them from the teen
 // (lib/server/engine.ts), and the teen's Settings show each with a lock.
-export const FAMILY_LOCKED = ["lastSeen", "photoVisibility", "aboutVisibility", "messagesFrom", "groupsAdd"] as const;
+const FAMILY_LOCKED = ["lastSeen", "photoVisibility", "aboutVisibility", "messagesFrom", "groupsAdd"] as const;
 export type FamilyLockedKey = (typeof FAMILY_LOCKED)[number];
 
 // What each locked setting is under these rules. "Approve" for groups keeps groupsAdd at My contacts; the parent's yes or no

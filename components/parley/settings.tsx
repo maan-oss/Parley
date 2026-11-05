@@ -368,7 +368,7 @@ export function SettingsPicker() {
 
 // ----- Section router -----
 
-export function SettingsSection({ section }: { section: string }) {
+function SettingsSection({ section }: { section: string }) {
   const t = useT();
   const title = Object.hasOwn(SECTION_TITLES, section) ? SECTION_TITLES[section] : undefined;
   if (section === "manage-storage") return <ManageStorage />;

@@ -18,7 +18,7 @@ import { useI18n, useT } from "./i18n";
 // the phone's own contacts are: once, and only the people found are shown. Tapping one opens a chat with them. This is
 // the route for iPhone, where the browser can't read the phone's contacts itself.
 
-export const VCARD_ACCEPT = ".vcf,text/vcard,text/x-vcard";
+const VCARD_ACCEPT = ".vcf,text/vcard,text/x-vcard";
 
 // `incoming` is a contacts file shared to Parley: it is read as soon as it arrives, then `onRead` lets the screen discard it.
 export function ContactsFilePanel({ incoming, onRead }: { incoming?: SharedFileInfo | null; onRead?: (id: string) => void }) {

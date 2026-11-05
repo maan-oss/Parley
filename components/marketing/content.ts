@@ -20,7 +20,7 @@ export const STATS = [
 // The topic of each question in FAQ, in the same order.
 export const FAQ_TOPICS = ["Privacy", "Privacy", "Account", "Account", "Privacy", "People", "Language"] as const;
 
-export interface MenuLink {
+interface MenuLink {
   href: string;
   label: string;
   note: string;

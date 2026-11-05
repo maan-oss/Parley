@@ -4,9 +4,6 @@ import { ALL_FORMATS, BlobSource, BufferTarget, Conversion, Input, Mp4OutputForm
 
 // How long the music plays on an update, as WhatsApp's does.
 export const MUSIC_SECONDS = 15;
-// The largest song file that can be picked (a long, high-quality track), and the largest that may go up whole when it can't be cut.
-export const MUSIC_PICK_MAX_BYTES = 60 * 1024 * 1024;
-export const MUSIC_WHOLE_MAX_BYTES = 12 * 1024 * 1024;
 
 // The loudness along a song as `bars` values from 0 to 1, to draw it and pick a stretch from; and its length in seconds.
 export async function songShape(file: Blob, bars = 96): Promise<{ peaks: number[]; duration: number }> {

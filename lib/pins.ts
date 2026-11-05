@@ -20,11 +20,6 @@ export function isPinMessage(m: Pick<Message, "kind">): boolean {
   return m.kind === "pin";
 }
 
-// The messages a person sees in a list of a chat's messages: everything but the pin messages themselves.
-export function withoutPins<M extends Pick<Message, "kind">>(messages: readonly M[]): M[] {
-  return messages.some(isPinMessage) ? messages.filter((m) => !isPinMessage(m)) : (messages as M[]);
-}
-
 // The latest message that shows in the chat (for the chat list's preview and the like).
 export function lastShown<M extends Pick<Message, "kind">>(messages: readonly M[] | undefined): M | undefined {
   if (!messages) return undefined;
@@ -64,7 +59,7 @@ export function pinChange(target: Id, value: boolean, span?: PinChange["span"]):
 }
 
 // A pin message's change as it arrives from someone's browser: kept only when it has the right shape.
-export function cleanPinChange(raw: unknown): PinChange | null {
+function cleanPinChange(raw: unknown): PinChange | null {
   if (!raw || typeof raw !== "object") return null;
   const p = raw as Record<string, unknown>;
   if (typeof p.target !== "string" || p.target.length > 64 || typeof p.value !== "boolean") return null;

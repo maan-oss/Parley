@@ -50,9 +50,3 @@ export async function openPhotoRef(key: string, of: string, cipher: string): Pro
   opened.set(`${of}|${cipher}`, ref.src);
   return ref.src;
 }
-
-// Whether a /media/ path is a file this browser encrypted (it holds the file's key).
-export async function isSealedUpload(src: string): Promise<boolean> {
-  const id = MEDIA.exec(src)?.[1];
-  return !!id && !!(await mediaKey(id));
-}

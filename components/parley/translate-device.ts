@@ -62,7 +62,7 @@ const MIN_CONFIDENCE = 0.4;
 
 // A language as one comparable code: the region dropped, old and alternative codes made the same, and Chinese kept as
 // Simplified or Traditional since those read differently.
-export function sameLanguageCode(code: string): string {
+function sameLanguageCode(code: string): string {
   const c = code.toLowerCase().replace("_", "-");
   if (c === "zh-tw" || c === "zh-hk" || c === "zh-mo" || c.startsWith("zh-hant")) return "zh-hant";
   if (c.startsWith("zh")) return "zh";

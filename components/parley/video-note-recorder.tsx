@@ -23,7 +23,7 @@ import { VIEW_ONCE_MAX_BYTES } from "./upload";
 // is small (about 0.65 MB for ten seconds, under 4 MB for the full minute), every screen shows exactly what was seen here,
 // and switching between the front and back camera mid-recording doesn't stop it.
 
-export const VIDEO_NOTE_MAX_MS = 60_000;
+const VIDEO_NOTE_MAX_MS = 60_000;
 const SIDE = 480;
 const FPS = 30;
 const VIDEO_BPS = 500_000;

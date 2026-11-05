@@ -50,7 +50,7 @@ export const AGAIN = "!";
 // group, without the name and description it opens from their sealed copies (which are compared instead).
 // A sealed group photo is compared through its sealed reference. A one-to-one chat's photo is the other person's, which is
 // compared with them (comparableUser) and put on the chat as the delta is folded in (lib/sync-merge.ts).
-export function comparableChat(c: Chat): Record<string, unknown> {
+function comparableChat(c: Chat): Record<string, unknown> {
   const out: Record<string, unknown> = { ...c };
   delete out.historyMore;
   delete out.draft;
@@ -63,7 +63,7 @@ export function comparableChat(c: Chat): Record<string, unknown> {
 
 // A person without their presence, which is compared for everyone at once (presenceHash). A sealed profile (lib/e2e/profile.ts)
 // is compared through its sealed fields, without what this browser opened them into.
-export function comparableUser(u: User): Record<string, unknown> {
+function comparableUser(u: User): Record<string, unknown> {
   const out: Record<string, unknown> = { ...u };
   delete out.online;
   delete out.lastSeen;
@@ -87,7 +87,7 @@ function comparableCommunity(c: Community): Record<string, unknown> {
 
 // A status update's content never changes once it is shared, so only what does (who viewed it, reactions, whether it was
 // seen) is compared. Its words, look and file are sealed on the server and opened in the browser.
-export function comparableStatus(s: Status): Record<string, unknown> {
+function comparableStatus(s: Status): Record<string, unknown> {
   const out: Record<string, unknown> = { ...s };
   delete out.body;
   delete out.bg;

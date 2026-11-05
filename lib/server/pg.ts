@@ -191,7 +191,7 @@ export async function tx<T>(fn: () => Promise<T>, options: { readCommitted?: boo
 function rollbacks(): (() => void)[] {
   return (g.__parleyRollback ??= []);
 }
-export function onRollback(listener: () => void) {
+function onRollback(listener: () => void) {
   rollbacks().push(listener);
 }
 

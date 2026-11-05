@@ -23,7 +23,7 @@ const FILES = "files";
 // Left free beside a copied file, so a copy never fills the browser's storage to the brim.
 const ROOM_SPARE = 64 * 1024 * 1024;
 
-export interface SavedFile {
+interface SavedFile {
   media: string;
   size: number;
   type: string;

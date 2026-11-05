@@ -23,7 +23,7 @@ export function serverHint(cookies: { width?: string; reduceMotion?: string; row
 // A first visit has no saved rows: one device (the one in use), no passkeys, two-step off. Those are the usual values.
 export const DEFAULT_ROWS: AccountRows = { passkeys: 0, devices: 1, twoStep: false };
 
-export function accountRows(value: string | undefined): AccountRows {
+function accountRows(value: string | undefined): AccountRows {
   const m = /^p(\d{1,2})d(\d{1,2})s([01])$/.exec(value ?? "");
   if (!m) return DEFAULT_ROWS;
   return { passkeys: Math.min(20, Number(m[1])), devices: Math.min(20, Math.max(1, Number(m[2]))), twoStep: m[3] === "1" };

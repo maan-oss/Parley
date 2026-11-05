@@ -187,7 +187,7 @@ export function currencyForRegion(region: string | null): string {
 }
 
 // How many digits a currency's prices have after the point (2 for rupees and dollars, 0 for yen, 3 for dinars).
-export function minorDigits(currency: string): number {
+function minorDigits(currency: string): number {
   try {
     return new Intl.NumberFormat("en", { style: "currency", currency }).resolvedOptions().maximumFractionDigits ?? 2;
   } catch {

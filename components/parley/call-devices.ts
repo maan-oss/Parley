@@ -75,7 +75,7 @@ export function chosenCamera(): string | undefined {
   return deviceChoice().camera;
 }
 
-export interface MediaDeviceOption {
+interface MediaDeviceOption {
   deviceId: string;
   label: string;
 }

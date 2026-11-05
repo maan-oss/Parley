@@ -14,7 +14,7 @@
 
 // Same order as CHANNELS in lib/server/bump.ts. Spaced 150 Hz apart, so each tone's measuring band stays clear of its
 // neighbours.
-export const CHANNEL_HZ = [17000, 17150, 17300, 17450, 17600, 17750, 17900, 18050, 18200, 18350, 18500, 18650];
+const CHANNEL_HZ = [17000, 17150, 17300, 17450, 17600, 17750, 17900, 18050, 18200, 18350, 18500, 18650];
 
 const SAMPLE_MS = 150;
 // A peak this close to a tone's frequency counts as that tone.
@@ -129,7 +129,7 @@ export function hearTones(stream: MediaStream, own: number, onHeard: (channels: 
 }
 
 // The channels whose tone stands above the background and is loud enough, leaving out `own`.
-export function channelsHeard(bins: Float32Array, hz: number, own: number): number[] {
+function channelsHeard(bins: Float32Array, hz: number, own: number): number[] {
   const floorLo = Math.max(0, Math.floor(FLOOR_FROM_HZ / hz));
   const floorHi = Math.min(bins.length, Math.ceil(FLOOR_TO_HZ / hz));
   const floor = Array.from(bins.subarray(floorLo, floorHi))

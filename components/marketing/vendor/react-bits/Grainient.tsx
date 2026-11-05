@@ -3,9 +3,9 @@
 import { useEffect, useLayoutEffect, useRef, type CSSProperties, type HTMLAttributes } from 'react';
 import './Grainient.css';
 
-export type GrainientType = 'linear' | 'radial';
+type GrainientType = 'linear' | 'radial';
 
-export interface GrainientProps extends Omit<HTMLAttributes<HTMLDivElement>, 'style'> {
+interface GrainientProps extends Omit<HTMLAttributes<HTMLDivElement>, 'style'> {
   colors?: string[];
   type?: GrainientType;
   angle?: number;

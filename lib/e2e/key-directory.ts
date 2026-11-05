@@ -27,7 +27,7 @@ import { DIRECTORY_EVENT, LAST_HEAD, PINNED_KEY, headText, isSignedHead, parseLe
 // - proof: a proof that doesn't lead to the head's root.
 // - unknownDevice: this account's entries list a key that isn't one of the account's devices.
 // - ownMissing: this browser's own key isn't in the log, so other people's checks of it would fail.
-export type DirectoryProblem = "signature" | "keyChanged" | "fork" | "missing" | "mismatch" | "proof" | "unknownDevice" | "ownMissing";
+type DirectoryProblem = "signature" | "keyChanged" | "fork" | "missing" | "mismatch" | "proof" | "unknownDevice" | "ownMissing";
 
 export interface ContactCheck {
   at: number;

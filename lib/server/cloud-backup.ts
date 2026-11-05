@@ -24,7 +24,7 @@ const B64URL = /^[A-Za-z0-9_-]+$/;
 export const BACKUP_PART_MAX = (1 << 20) + 16;
 // The most one backup may take on the server. A backup holds text, the keys of files and group session keys, never the files
 // themselves, so even years of chats come to far less.
-export const BACKUP_MAX_BYTES = limitFromEnv("PARLEY_BACKUP_MAX_MB", 512) * 1024 * 1024;
+const BACKUP_MAX_BYTES = limitFromEnv("PARLEY_BACKUP_MAX_MB", 512) * 1024 * 1024;
 const MAX_PARTS = Math.ceil(BACKUP_MAX_BYTES / (1 << 20)) + 1;
 // A backup whose parts stop arriving for this long is cleared.
 const STALE_MS = Number(process.env.PARLEY_STALE_BACKUP_MS) || 24 * 60 * 60_000;

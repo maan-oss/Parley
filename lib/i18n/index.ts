@@ -57,7 +57,7 @@ type Catalogue = {
   channels: typeof channels.en;
 };
 
-export type Namespace = keyof Catalogue;
+type Namespace = keyof Catalogue;
 
 // The keys inside one namespace, with plural pairs ("x_one", "x_other") folded into "x".
 export type KeyIn<N extends Namespace> = BaseKey<keyof Catalogue[N] & string>;

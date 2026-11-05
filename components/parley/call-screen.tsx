@@ -180,7 +180,7 @@ function SignalBars({ quality }: { quality: CallQuality }) {
   );
 }
 
-export const QUALITY_KEY: Record<CallQuality, Key> = { good: "calls.quality.good", fair: "calls.quality.fair", poor: "calls.quality.poor" };
+const QUALITY_KEY: Record<CallQuality, Key> = { good: "calls.quality.good", fair: "calls.quality.fair", poor: "calls.quality.poor" };
 
 // What the More sheet holds, as WhatsApp's does: "End-to-end encrypted" at the top, the six reactions, Raise hand, the
 // call's other actions with noise cancellation, and how good the connection is at the foot. `close` runs before an action.

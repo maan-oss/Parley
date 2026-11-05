@@ -16,9 +16,9 @@ import type { User } from "../types";
 //   - always waits for the link's maker to let it in (lib/server/calls.ts);
 //   - is deleted when the guest leaves, and swept away within a day otherwise.
 
-export const GUEST_PREFIX = "gu_";
+const GUEST_PREFIX = "gu_";
 // How long a guest account lasts at most, whether or not the guest leaves properly.
-export const GUEST_HOURS = 24;
+const GUEST_HOURS = 24;
 const NAME_MAX = 40;
 
 export function isGuestId(id: string | null | undefined): boolean {

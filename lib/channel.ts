@@ -236,7 +236,7 @@ export interface ScheduledChannelPost {
 // ----- Insights -----
 
 // Two windows the insights compare: the last 7 days and the last 30, today included.
-export interface ChannelWindows {
+interface ChannelWindows {
   week: number;
   month: number;
 }

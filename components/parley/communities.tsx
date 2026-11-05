@@ -139,7 +139,7 @@ export function CommunitiesFrame({ children }: { children: ReactNode }) {
   );
 }
 
-export function CommunitiesScreen() {
+function CommunitiesScreen() {
   const router = useRouter();
   const firstShow = useFirstShow("communities");
   const { state, sync, toast } = useApp();
@@ -244,7 +244,7 @@ export function CommunitiesScreen() {
 
 type CommunityGroupRow = { id: string; name: string; members: number; joined: boolean; hue: number; encrypted: boolean };
 
-export function CommunityDetail({ id }: { id: string }) {
+function CommunityDetail({ id }: { id: string }) {
   const { state, act, sync, toast } = useApp();
   const { t, errorText } = useI18n();
   const router = useRouter();

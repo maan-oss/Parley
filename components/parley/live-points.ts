@@ -63,7 +63,7 @@ export function useLivePoints(shares: Message[]): Record<Id, LatLng | null> {
 }
 
 // The live shares going on in a chat now: each sharer's newest one that is still running, newest update first.
-export function runningShares(messages: Message[] | undefined, now: number): Message[] {
+function runningShares(messages: Message[] | undefined, now: number): Message[] {
   const bySender = new Map<Id, Message>();
   for (const m of messages ?? []) {
     if (m.deleted || m.kind !== "location" || !m.meta.live || liveState(m.meta, now) !== "live") continue;

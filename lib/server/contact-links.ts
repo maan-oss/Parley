@@ -37,7 +37,7 @@ export async function contactLinkOwner(token: string): Promise<string | undefine
 }
 
 // What the card says can happen: "open" offers Message. The rest say why not.
-export type ContactLinkState = "open" | "self" | "youBlocked" | "unreachable" | "refused";
+type ContactLinkState = "open" | "self" | "youBlocked" | "unreachable" | "refused";
 
 export interface ContactLinkCard {
   user: User;

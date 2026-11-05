@@ -24,7 +24,7 @@ export type MessageKind =
   | "system";
 
 export type Ticks = "sending" | "sent" | "delivered" | "read";
-export type ChatKind = "direct" | "group" | "announcement";
+type ChatKind = "direct" | "group" | "announcement";
 export type CallMedia = "voice" | "video";
 export type CallResult = "answered" | "missed" | "declined";
 // Light, Dark, or Automatic, which follows the phone's own setting (lib/theme.ts). Light is the default.
@@ -105,7 +105,7 @@ export interface AlbumItem {
 // A group event's answer: going, maybe, or not going.
 export type RsvpChoice = "yes" | "maybe" | "no";
 
-export interface PollOption {
+interface PollOption {
   text: string;
   votes: Id[];
 }
@@ -304,7 +304,7 @@ export interface LinkPreview {
   h?: number;
 }
 
-export interface LiveShare {
+interface LiveShare {
   // When the share ends by itself (ms).
   until: number;
   // When the position was last updated.

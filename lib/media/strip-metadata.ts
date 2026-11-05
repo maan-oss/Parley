@@ -7,7 +7,7 @@
 // PNG: text, compressed text, international text, time and eXIf chunks go. WebP: the EXIF and XMP chunks go, and the flags that
 // announced them are cleared. Any other kind of file comes back as it was (the caller decides what to do with it).
 
-export type Stripped = { bytes: Uint8Array; changed: boolean } | null;
+type Stripped = { bytes: Uint8Array; changed: boolean } | null;
 
 const ascii = (b: Uint8Array, at: number, s: string) => s.split("").every((c, i) => b[at + i] === c.charCodeAt(0));
 

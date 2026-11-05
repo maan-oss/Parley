@@ -91,7 +91,7 @@ export async function openCallKey(userId: string, cipher: string): Promise<CallK
 }
 
 // Checks what came out of a sealed message before a call uses it.
-export function parseCallKey(value: unknown): CallKeyMessage | null {
+function parseCallKey(value: unknown): CallKeyMessage | null {
   if (!value || typeof value !== "object") return null;
   const v = value as Record<string, unknown>;
   if (typeof v.callId !== "string" || v.callId.length === 0) return null;

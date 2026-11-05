@@ -17,7 +17,7 @@ import * as motion from "motion/react-m";
 const BY_NAME = [...LANGUAGES].sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
 
 // The Parley languages a browser asks for, in the order it asks: "fr-CA" → fr, "en-GB" → en, "ar-EG" → ar.
-export function suggestedLanguages(tags: readonly string[]): Lang[] {
+function suggestedLanguages(tags: readonly string[]): Lang[] {
   const out: Lang[] = [];
   for (const tag of tags) {
     const t = tag.toLowerCase();

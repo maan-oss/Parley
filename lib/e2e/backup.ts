@@ -9,7 +9,7 @@
 
 import type { Payload } from "./envelope";
 
-export const BACKUP_FORMAT = "parley-backup";
+const BACKUP_FORMAT = "parley-backup";
 export const BACKUP_VERSION = 1;
 // How many times the passphrase is stretched. A higher number makes guessing slower, and costs about a second on a phone.
 export const BACKUP_ITERATIONS = 600_000;

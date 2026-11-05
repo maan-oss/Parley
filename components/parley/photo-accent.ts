@@ -34,7 +34,7 @@ function keep(id: string, hue: number | null) {
 
 // The hue the picture is mostly in, weighting each pixel by how colourful and how well lit it is, in 10° bins smoothed with
 // their neighbours. Null when too little of the picture has colour.
-export function dominantHue(pixels: Uint8ClampedArray): number | null {
+function dominantHue(pixels: Uint8ClampedArray): number | null {
   const bins = new Float64Array(36);
   const sums = new Float64Array(36);
   let total = 0;

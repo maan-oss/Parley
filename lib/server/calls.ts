@@ -342,7 +342,7 @@ function relaySignal$impl(actor: string, callId: string, payload: SealedSignal):
 }
 
 // Timers and other background work can't hand an error back to a request; this logs it instead.
-export function logBackground(what: string) {
+function logBackground(what: string) {
   return (err: unknown) => console.error(`background work failed: ${what}`, err);
 }
 
@@ -416,7 +416,7 @@ interface GroupMember {
 // The most people a mesh call holds. Each person in a mesh call connects directly to every other and sends each of them a
 // copy of their video, so the cost grows with every person added. The pictures get smaller as the call grows (layerFor, in
 // components/parley/video-layers.ts), which keeps each copy small. The same as a call through the server.
-export const MESH_MAX = 16;
+const MESH_MAX = 16;
 
 interface LiveGroup {
   id: string;
