@@ -11,7 +11,6 @@ export const lt: Translation<typeof en> = {
   "goneText": "Jis galėjo būti ištrintas arba nuoroda gali būti neteisinga. Kiti jūsų pokalbiai yra sąraše.",
   "label": "Pokalbis su {name}",
   "blocked": "Užblokuota",
-  "tapForInfo": "Bakstelėkite informacijai",
   "channelSubtitle_one": "{count} narys · Skelbimai",
   "channelSubtitle_other": "{count} narių · Skelbimai",
   "channelSubtitle_few": "{count} nariai · Skelbimai",

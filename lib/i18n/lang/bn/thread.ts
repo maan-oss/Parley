@@ -11,7 +11,6 @@ export const bn: Translation<typeof en> = {
   "goneText": "এটি মুছে যেতে পারে, বা লিংকটি ভুল হতে পারে। আপনার অন্য চ্যাটগুলো তালিকায় আছে।",
   "label": "{name}-এর সঙ্গে চ্যাট",
   "blocked": "ব্লক করা",
-  "tapForInfo": "তথ্যের জন্য ট্যাপ করুন",
   "channelSubtitle_one": "{count} জন সদস্য · ঘোষণা",
   "channelSubtitle_other": "{count} জন সদস্য · ঘোষণা",
   "noLongerIn": "আপনি আর এই গ্রুপে নেই",

@@ -11,7 +11,6 @@ export const he: Translation<typeof en> = {
   "goneText": "ייתכן שהוא נמחק, או שהקישור שגוי. שאר הצ'אטים שלך נמצאים ברשימה.",
   "label": "צ'אט עם {name}",
   "blocked": "חסום",
-  "tapForInfo": "הקש לפרטים",
   "channelSubtitle_one": "{count} חבר · הכרזות",
   "channelSubtitle_other": "{count} חברים · הכרזות",
   "noLongerIn": "אינך חבר בקבוצה הזו יותר",

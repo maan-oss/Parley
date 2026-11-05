@@ -11,7 +11,6 @@ export const ms: Translation<typeof en> = {
   "goneText": "Ia mungkin telah dipadamkan, atau pautannya mungkin salah. Sembang anda yang lain ada dalam senarai.",
   "label": "Sembang dengan {name}",
   "blocked": "Disekat",
-  "tapForInfo": "Ketik untuk maklumat",
   "channelSubtitle_one": "{count} ahli · Pengumuman",
   "channelSubtitle_other": "{count} ahli · Pengumuman",
   "noLongerIn": "Anda tidak lagi berada dalam kumpulan ini",

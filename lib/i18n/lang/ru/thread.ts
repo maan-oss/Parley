@@ -11,7 +11,6 @@ export const ru: Translation<typeof en> = {
   "goneText": "Возможно, его удалили или ссылка неверна. Остальные ваши чаты в списке.",
   "label": "Чат с {name}",
   "blocked": "Заблокирован",
-  "tapForInfo": "Нажмите для информации",
   "channelSubtitle_one": "{count} участник · Объявления",
   "channelSubtitle_other": "{count} участника · Объявления",
   "channelSubtitle_few": "{count} участника · Объявления",

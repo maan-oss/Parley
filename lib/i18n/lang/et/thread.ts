@@ -11,7 +11,6 @@ export const et: Translation<typeof en> = {
   "goneText": "See võidi kustutada või võib link olla vale. Teised teie vestlused on loendis.",
   "label": "Vestlus: {name}",
   "blocked": "Blokeeritud",
-  "tapForInfo": "Puudutage teabe nägemiseks",
   "channelSubtitle_one": "{count} liige · Teadaanded",
   "channelSubtitle_other": "{count} liiget · Teadaanded",
   "noLongerIn": "Te ei ole enam selles grupis",

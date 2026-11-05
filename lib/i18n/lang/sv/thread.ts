@@ -11,7 +11,6 @@ export const sv: Translation<typeof en> = {
   "goneText": "Den kan ha tagits bort, eller så kan länken vara fel. Era andra chattar finns i listan.",
   "label": "Chatt med {name}",
   "blocked": "Blockerad",
-  "tapForInfo": "Tryck för info",
   "channelSubtitle_one": "{count} medlem · Annonser",
   "channelSubtitle_other": "{count} medlemmar · Annonser",
   "noLongerIn": "Ni är inte längre med i den här gruppen",

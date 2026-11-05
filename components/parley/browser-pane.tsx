@@ -171,8 +171,9 @@ export function BrowserPage({
       }
     >
       {/* The site's address sits in a quiet capsule, with a lock for what it is. The closer is a panel tile on the start edge, the
-          side that faces the chat. Its chevron shows on hover and points left while the page is open (the way the page came in);
-          closing turns it to point right, the way the page goes, and the page slides out to the right. Mirrors in right-to-left. */}
+          side that faces the chat. Its panel is drawn on the end edge, where the pane sits, and its chevron shows on hover: it
+          points left while the page is open (the way the page came in), and closing turns it to point right, the way the page
+          goes, as the page slides out to the right. Mirrors in right-to-left. */}
       <div ref={head} className="flex items-center gap-2 border-b border-foreground/[0.07] px-2 pt-[calc(env(safe-area-inset-top)+8px)] pb-2.5 md:px-3 md:pt-2.5">
         <button
           type="button"
@@ -181,7 +182,7 @@ export function BrowserPage({
           {...closeTip.props}
           className="group focus-inset grid size-10 shrink-0 place-items-center rounded-[10px] text-foreground transition-colors hover:bg-foreground/[0.06] active:bg-foreground/[0.1]"
         >
-          <PanelGlyph size={24} open={!closing} chevron="hover" className="rtl:-scale-x-100" />
+          <PanelGlyph size={24} open={!closing} side="end" chevron="hover" className="rtl:-scale-x-100" />
         </button>
         {closeTip.node}
         <div className="flex min-w-0 flex-1 justify-center">

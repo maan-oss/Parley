@@ -11,7 +11,6 @@ export const pl: Translation<typeof en> = {
   "goneText": "Mógł zostać usunięty albo link jest nieprawidłowy. Pozostałe czaty znajdziesz na liście.",
   "label": "Czat z {name}",
   "blocked": "Zablokowany",
-  "tapForInfo": "Stuknij, aby zobaczyć informacje",
   "channelSubtitle_one": "{count} członek · Ogłoszenia",
   "channelSubtitle_other": "{count} członków · Ogłoszenia",
   "channelSubtitle_few": "{count} członkowie · Ogłoszenia",

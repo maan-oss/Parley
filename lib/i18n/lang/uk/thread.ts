@@ -11,7 +11,6 @@ export const uk: Translation<typeof en> = {
   "goneText": "Його могли видалити або посилання неправильне. Інші ваші чати є у списку.",
   "label": "Чат: {name}",
   "blocked": "Заблоковано",
-  "tapForInfo": "Торкніться, щоб переглянути інформацію",
   "channelSubtitle_one": "{count} учасник · Оголошення",
   "channelSubtitle_other": "{count} учасників · Оголошення",
   "channelSubtitle_few": "{count} учасники · Оголошення",

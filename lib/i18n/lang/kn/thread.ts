@@ -11,7 +11,6 @@ export const kn: Translation<typeof en> = {
   "goneText": "ಇದನ್ನು ಅಳಿಸಿರಬಹುದು, ಅಥವಾ ಲಿಂಕ್ ತಪ್ಪಾಗಿರಬಹುದು. ನಿಮ್ಮ ಇತರ ಚಾಟ್‌ಗಳು ಪಟ್ಟಿಯಲ್ಲಿವೆ.",
   "label": "{name} ಅವರೊಂದಿಗೆ ಚಾಟ್",
   "blocked": "ನಿರ್ಬಂಧಿಸಲಾಗಿದೆ",
-  "tapForInfo": "ಮಾಹಿತಿಗಾಗಿ ಟ್ಯಾಪ್ ಮಾಡಿ",
   "channelSubtitle_one": "{count} ಸದಸ್ಯ · ಪ್ರಕಟಣೆಗಳು",
   "channelSubtitle_other": "{count} ಸದಸ್ಯರು · ಪ್ರಕಟಣೆಗಳು",
   "noLongerIn": "ನೀವು ಈ ಗುಂಪಿನಲ್ಲಿ ಇನ್ನು ಇಲ್ಲ",

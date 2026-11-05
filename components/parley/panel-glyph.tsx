@@ -1,61 +1,60 @@
-import { useLayoutEffect, useRef } from "react";
+// The panel glyph for a side bar's button: a rounded panel with a divider on the side the bar sits, and a chevron in the main part.
+// Drawn as filled shapes, so the divider meets the frame with no gaps. The chevron sits 2.4 units clear of the divider, so it never
+// touches the line. `side` is the edge the bar is on, and the glyph mirrors with it. `chevron` "hover" shows the chevron only while
+// the button is hovered or keyboard-focused: the button carries the `group` class for that.
+// `open` is the state the button shows: open, the chevron points left; closed, it points right, on either side. A change of state
+// moves the line and the chevron together, so the chevron pushes the line along and the gap stays. Reduced motion turns this off.
+// Right-to-left, the caller mirrors the whole glyph in CSS.
 
-// The panel glyph for a side bar's button: a rounded panel, its divider, and a chevron in the main part. Drawn as filled shapes,
-// so the divider meets the frame with no gaps. `open` is the state the button shows: open, the divider stands at its full height
-// and the chevron points in (left, the way the panel folds); closed, the divider shortens and slides toward the edge and the
-// chevron points out. A change of state plays the same motion as Kimi's toggle: the divider takes 0.2 s, and the chevron fades in
-// small, grows and slides in over about half a second. The first render is never animated.
-export function PanelGlyph({ size = 24, open = true, chevron = "always", className }: { size?: number; open?: boolean; chevron?: "always" | "hover"; className?: string }) {
-  const bar = useRef<SVGRectElement>(null);
-  const tick = useRef<SVGGElement>(null);
-  const shown = useRef(open);
+// How far the line and the chevron travel together, in the glyph's own units (the frame is 24 across).
+const PUSH = 3;
+const MOVE = "transition-transform duration-[320ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none";
 
-  useLayoutEffect(() => {
-    if (shown.current === open) return;
-    const was = shown.current;
-    shown.current = open;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const turn = (o: boolean) => (o ? "rotate(180deg)" : "rotate(0deg)");
-    const bars = (o: boolean) => (o ? "none" : "translate(-1.6px, 0) scaleY(0.5)");
-    // The divider: 0.2 s, linear, as Kimi's divider.
-    bar.current?.animate([{ transform: bars(was) }, { transform: bars(open) }], { duration: 200, easing: "linear" });
-    // The chevron: the old one fades out, then the new one appears small and faint, grows to full size and slides in from the
-    // right. The offsets are times over the whole 623 ms (90 ms out, then Kimi's 533 ms in).
-    const total = 623;
-    const at = (ms: number) => ms / total;
-    tick.current?.animate(
-      [
-        { transform: `${turn(was)} scale(1)`, opacity: 1, offset: 0 },
-        { transform: `${turn(was)} scale(0.6)`, opacity: 0, offset: at(90) },
-        { transform: `translate(2.6px, 0) ${turn(open)} scale(0.6)`, opacity: 0, offset: at(90) },
-        { transform: `translate(2.6px, 0) ${turn(open)} scale(0.6)`, opacity: 1, offset: at(134) },
-        { transform: `translate(1.66px, 0) ${turn(open)} scale(1)`, opacity: 1, offset: at(312) },
-        { transform: `translate(0px, 0) ${turn(open)} scale(1)`, opacity: 1, offset: 1 },
-      ],
-      { duration: total, easing: "linear" },
-    );
-  }, [open]);
+export function PanelGlyph({
+  size = 24,
+  open = true,
+  side = "start",
+  chevron = "always",
+  className,
+}: {
+  size?: number;
+  open?: boolean;
+  side?: "start" | "end";
+  chevron?: "always" | "hover";
+  className?: string;
+}) {
+  const start = side === "start";
+  // The divider stands on the bar's own edge. The chevron sits in the main part, beside it: the main part runs from the
+  // divider's far side to the frame's inner edge, and the chevron is centred in it.
+  const divider = start ? 9.2 : 13.2;
+  const chevronX = start ? 15.3 : 8.7;
+  // Closed, the bar has slid toward its own edge, and the line and the chevron go with it.
+  const shift = open ? 0 : start ? -PUSH : PUSH;
+  // Open the chevron points left, closed right, the same on either side.
+  const flip = open ? -1 : 1;
 
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden className={className}>
-      <path fillRule="evenodd" clipRule="evenodd" fill="currentColor" d="M7 4H17A4 4 0 0 1 21 8V16A4 4 0 0 1 17 20H7A4 4 0 0 1 3 16V8A4 4 0 0 1 7 4ZM7 5.6A2.4 2.4 0 0 0 4.6 8V16A2.4 2.4 0 0 0 7 18.4H17A2.4 2.4 0 0 0 19.4 16V8A2.4 2.4 0 0 0 17 5.6H7Z" />
-      <rect
-        ref={bar}
-        x="9.2"
-        y="4"
-        width="1.6"
-        height="16"
+      <path
+        fillRule="evenodd"
+        clipRule="evenodd"
         fill="currentColor"
-        style={{ transform: open ? "none" : "translate(-1.6px, 0) scaleY(0.5)", transformBox: "fill-box", transformOrigin: "center" }}
+        d="M7 4H17A4 4 0 0 1 21 8V16A4 4 0 0 1 17 20H7A4 4 0 0 1 3 16V8A4 4 0 0 1 7 4ZM7 5.6A2.4 2.4 0 0 0 4.6 8V16A2.4 2.4 0 0 0 7 18.4H17A2.4 2.4 0 0 0 19.4 16V8A2.4 2.4 0 0 0 17 5.6H7Z"
       />
-      <g transform="translate(13.6 12)">
+      <g className={MOVE} style={{ transform: `translate(${shift}px, 0)` }}>
+        <rect x={divider} y="4" width="1.6" height="16" fill="currentColor" />
         <g
-          ref={tick}
-          style={{ transform: open ? "rotate(180deg)" : "rotate(0deg)", transformOrigin: "0 0" }}
-          className={chevron === "hover" ? "opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100" : undefined}
+          className={
+            chevron === "hover"
+              ? "opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
+              : undefined
+          }
         >
-          <path d="M -1.2 -2.6 L 1.2 0 L -1.2 2.6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+          <g transform={`translate(${chevronX} 12)`}>
+            <g className={MOVE} style={{ transform: `scaleX(${flip})`, transformOrigin: "0 0" }}>
+              <path d="M -1.2 -2.6 L 1.2 0 L -1.2 2.6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            </g>
+          </g>
         </g>
       </g>
     </svg>

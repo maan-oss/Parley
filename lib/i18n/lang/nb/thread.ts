@@ -11,7 +11,6 @@ export const nb: Translation<typeof en> = {
   "goneText": "Den kan ha blitt slettet, eller lenken kan være feil. Dine andre chatter ligger i listen.",
   "label": "Chat med {name}",
   "blocked": "Blokkert",
-  "tapForInfo": "Trykk for info",
   "channelSubtitle_one": "{count} medlem · Kunngjøringer",
   "channelSubtitle_other": "{count} medlemmer · Kunngjøringer",
   "noLongerIn": "Du er ikke lenger med i denne gruppen",

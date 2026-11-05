@@ -11,7 +11,6 @@ export const zhTW: Translation<typeof en> = {
   "goneText": "可能已被刪除，或連結有誤。你的其他聊天仍在清單中。",
   "label": "與 {name} 的聊天",
   "blocked": "已封鎖",
-  "tapForInfo": "點選查看資訊",
   "channelSubtitle_one": "{count} 位成員 · 公告",
   "channelSubtitle_other": "{count} 位成員 · 公告",
   "noLongerIn": "你已不在此群組中",

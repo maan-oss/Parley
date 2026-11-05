@@ -554,7 +554,7 @@ function screenTitle(pathname: string, state: State, t: Translate): string | nul
 
 // Every item the rail shows, by key. The chats list's "..." menu reads this on a computer and leaves these out, so a
 // computer never shows the same item in both places. Keep it in step with the rail below.
-export const SIDEBAR_ITEMS: readonly string[] = ["profile", "chats", "people", "calls", "settings", "feedback", "search"];
+export const SIDEBAR_ITEMS: readonly string[] = ["profile", "chats", "people", "calls", "feedback", "search"];
 
 // The rail beside every screen on a computer. At the top, you (your photo and first name, to your profile) and the
 // tabs; at the foot, Report a bug and search. Every item is the same size, an icon
@@ -587,8 +587,9 @@ const RailView = memo(function RailView({
   const { t, format } = useI18n();
   const [feedback, setFeedback] = useState(false);
   const meActive = isActive(pathname, "/settings/account");
-  const tabs = railTabs(showUpdates);
-  // Pressing and holding (or right-clicking) your photo or Settings opens the Accounts sheet (accounts-store.tsx).
+  // The rail has no Settings item: your photo at its top is the way in, to your profile and the settings beside it.
+  const tabs = railTabs(showUpdates).filter((tab) => tab.href !== "/settings");
+  // Pressing and holding (or right-clicking) your photo opens the Accounts sheet (accounts-store.tsx).
   const press = useAccountsPress();
 
   return (
@@ -609,10 +610,9 @@ const RailView = memo(function RailView({
         const active = isActive(pathname, tab.href);
         const badge = tab.href === "/chats" ? unread : tab.href === "/people" ? requests : 0;
         const label = t(tab.label);
-        const holds = tab.href === "/settings" ? press : undefined;
         return (
           <Tooltip key={tab.href} text={label} side="end">
-          <Link href={tab.href} aria-label={badge > 0 ? badgeName(t, tab.href, label, badge) : label} aria-current={active ? "page" : undefined} className={cn(RAIL_ITEM, holds && "[-webkit-touch-callout:none]")} {...holds}>
+          <Link href={tab.href} aria-label={badge > 0 ? badgeName(t, tab.href, label, badge) : label} aria-current={active ? "page" : undefined} className={RAIL_ITEM}>
             {active && <motion.span layoutId="rail-pill" aria-hidden className="absolute inset-0 rounded-[18px] bg-foreground/[0.08]" transition={lensSpring} />}
             <motion.span key={active ? "on" : "off"} initial={active ? { scale: 0.72 } : false} animate={{ scale: 1 }} transition={popSpring} className={cn("relative grid place-items-center", active && "text-foreground")}>
               <TabIcon tab={tab} active={active} />

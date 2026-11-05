@@ -11,7 +11,6 @@ export const sk: Translation<typeof en> = {
   "goneText": "Mohla byť vymazaná alebo môže byť odkaz nesprávny. Vaše ostatné konverzácie sú v zozname.",
   "label": "Konverzácia s {name}",
   "blocked": "Blokované",
-  "tapForInfo": "Ťuknutím zobrazíte informácie",
   "channelSubtitle_one": "{count} člen · Oznámenia",
   "channelSubtitle_other": "{count} členov · Oznámenia",
   "channelSubtitle_few": "{count} členovia · Oznámenia",

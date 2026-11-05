@@ -239,10 +239,11 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
               aria-label={collapsed ? t("chats.showList") : t("chats.hideList")}
               aria-expanded={!collapsed}
               {...hideTip.props}
-              className="focus-inset pointer-events-auto absolute left-[5px] top-[27px] grid size-9 place-items-center rounded-[10px] text-foreground transition-[background-color,transform] duration-150 hover:bg-foreground/[0.07] active:scale-[0.92]"
+              className="group focus-inset pointer-events-auto absolute left-[5px] top-[27px] grid size-9 place-items-center rounded-[10px] text-foreground transition-[background-color,transform] duration-150 hover:bg-foreground/[0.07] active:scale-[0.92]"
             >
-              {/* Open, the chevron points in to fold the list away; folded, it points out to bring the list back. The change is animated. */}
-              <PanelGlyph size={30} open={!collapsed} />
+              {/* The list sits on the start edge. Open, the chevron points left to fold the list away; folded, it points right to bring
+                  it back. It shows on hover, and the line and chevron move together when the list folds. */}
+              <PanelGlyph size={30} open={!collapsed} side="start" chevron="hover" />
             </button>
             {hideTip.node}
           </div>

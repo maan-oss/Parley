@@ -11,7 +11,6 @@ export const gu: Translation<typeof en> = {
   "goneText": "કદાચ તે ડિલીટ થઈ ગઈ હોય, અથવા લિંક ખોટી હોય. તમારી બાકીની ચૅટ યાદીમાં છે.",
   "label": "{name} સાથેની ચૅટ",
   "blocked": "બ્લૉક કરેલ",
-  "tapForInfo": "માહિતી માટે ટૅપ કરો",
   "channelSubtitle_one": "{count} સભ્ય · જાહેરાતો",
   "channelSubtitle_other": "{count} સભ્યો · જાહેરાતો",
   "noLongerIn": "તમે હવે આ ગ્રુપમાં નથી",

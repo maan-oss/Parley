@@ -11,7 +11,6 @@ export const ko: Translation<typeof en> = {
   "goneText": "삭제되었거나 링크가 잘못되었을 수 있어요. 다른 채팅은 목록에 있어요.",
   "label": "{name}님과의 채팅",
   "blocked": "차단됨",
-  "tapForInfo": "눌러서 정보 보기",
   "channelSubtitle_one": "멤버 {count}명 · 공지",
   "channelSubtitle_other": "멤버 {count}명 · 공지",
   "noLongerIn": "이 그룹에 더 이상 속해 있지 않아요",

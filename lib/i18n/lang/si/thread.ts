@@ -11,7 +11,6 @@ export const si: Translation<typeof en> = {
   "goneText": "එය මකා දමා තිබිය හැක, නැතහොත් සබැඳිය වැරදි විය හැක. ඔබේ අනෙකුත් චැට් ලැයිස්තුවේ ඇත.",
   "label": "{name} සමඟ චැට්",
   "blocked": "අවහිර කළ",
-  "tapForInfo": "තොරතුරු සඳහා තට්ටු කරන්න",
   "channelSubtitle_one": "සාමාජිකයින් {count} · නිවේදන",
   "channelSubtitle_other": "සාමාජිකයින් {count} · නිවේදන",
   "noLongerIn": "ඔබ තවදුරටත් මෙම ග්‍රූප් එකේ නැත",

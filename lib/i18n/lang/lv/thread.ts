@@ -11,7 +11,6 @@ export const lv: Translation<typeof en> = {
   "goneText": "Iespējams, tā ir dzēsta vai saite nav pareiza. Jūsu citas tērzēšanas ir sarakstā.",
   "label": "Tērzēšana ar {name}",
   "blocked": "Bloķēts",
-  "tapForInfo": "Pieskarieties informācijai",
   "channelSubtitle_one": "{count} dalībnieks · Sludinājumi",
   "channelSubtitle_other": "{count} dalībnieki · Sludinājumi",
   "channelSubtitle_zero": "{count} dalībnieku · Sludinājumi",

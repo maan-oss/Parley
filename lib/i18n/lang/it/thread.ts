@@ -11,7 +11,6 @@ export const it: Translation<typeof en> = {
   "goneText": "Potrebbe essere stata eliminata, oppure il link potrebbe non essere corretto. Le Sue altre chat sono nell’elenco.",
   "label": "Chat con {name}",
   "blocked": "Bloccato",
-  "tapForInfo": "Tocchi per le info",
   "channelSubtitle_one": "{count} membro · Annunci",
   "channelSubtitle_other": "{count} membri · Annunci",
   "noLongerIn": "Non fa più parte di questo gruppo",

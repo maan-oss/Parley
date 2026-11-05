@@ -11,7 +11,6 @@ export const mk: Translation<typeof en> = {
   "goneText": "Можеби е избришан, или врската е погрешна. Вашите други разговори се во листата.",
   "label": "Разговор со {name}",
   "blocked": "Блокиран",
-  "tapForInfo": "Допрете за информации",
   "channelSubtitle_one": "{count} член · Известувања",
   "channelSubtitle_other": "{count} членови · Известувања",
   "noLongerIn": "Повеќе не сте во оваа група",

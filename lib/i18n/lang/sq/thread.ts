@@ -11,7 +11,6 @@ export const sq: Translation<typeof en> = {
   "goneText": "Mund të jetë fshirë, ose linku mund të jetë i gabuar. Bisedat e tjera janë në listë.",
   "label": "Biseda me {name}",
   "blocked": "I bllokuar",
-  "tapForInfo": "Prek për informacion",
   "channelSubtitle_one": "{count} anëtar · Njoftime",
   "channelSubtitle_other": "{count} anëtarë · Njoftime",
   "noLongerIn": "Nuk jeni më në këtë grup",

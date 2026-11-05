@@ -11,7 +11,6 @@ export const sr: Translation<typeof en> = {
   "goneText": "Možda je obrisan ili je link pogrešan. Vaši ostali razgovori su na spisku.",
   "label": "Razgovor sa {name}",
   "blocked": "Blokirano",
-  "tapForInfo": "Dodirnite za podatke",
   "channelSubtitle_one": "{count} član · Obaveštenja",
   "channelSubtitle_other": "{count} članova · Obaveštenja",
   "channelSubtitle_few": "{count} člana · Obaveštenja",

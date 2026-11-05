@@ -11,7 +11,6 @@ export const fi: Translation<typeof en> = {
   "goneText": "Se on ehkä poistettu, tai linkki voi olla väärä. Muut keskustelunne ovat listalla.",
   "label": "Keskustelu henkilön {name} kanssa",
   "blocked": "Estetty",
-  "tapForInfo": "Napauta nähdäksenne tiedot",
   "channelSubtitle_one": "{count} jäsen · Ilmoitukset",
   "channelSubtitle_other": "{count} jäsentä · Ilmoitukset",
   "noLongerIn": "Ette ole enää tässä ryhmässä",

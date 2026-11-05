@@ -11,7 +11,6 @@ export const af: Translation<typeof en> = {
   "goneText": "Dit kan verwyder gewees het, of die skakel is dalk verkeerd. U ander kletse is in die lys.",
   "label": "Klets met {name}",
   "blocked": "Geblokkeer",
-  "tapForInfo": "Tik vir inligting",
   "channelSubtitle_one": "{count} lid · Aankondigings",
   "channelSubtitle_other": "{count} lede · Aankondigings",
   "noLongerIn": "U is nie meer in hierdie groep nie",

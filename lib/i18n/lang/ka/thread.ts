@@ -15,7 +15,6 @@ export const ka: Translation<typeof en> = {
   "goneText": "ის შეიძლება წაიშალა, ან ბმული არასწორია. თქვენი სხვა ჩატები სიაშია.",
   "label": "ჩატი {name}-თან",
   "blocked": "დაბლოკილია",
-  "tapForInfo": "შეეხეთ ინფორმაციისთვის",
   "channelSubtitle_one": "{count} წევრი · განცხადებები",
   "channelSubtitle_other": "{count} წევრი · განცხადებები",
   "noLongerIn": "თქვენ აღარ ხართ ამ ჯგუფში",

@@ -11,7 +11,6 @@ export const az: Translation<typeof en> = {
   "goneText": "Silinmiş ola bilər və ya keçid səhv ola bilər. Digər söhbətləriniz siyahıdadır.",
   "label": "{name} ilə söhbət",
   "blocked": "Bloklanıb",
-  "tapForInfo": "Məlumat üçün toxunun",
   "channelSubtitle_one": "{count} üzv · Elanlar",
   "channelSubtitle_other": "{count} üzv · Elanlar",
   "noLongerIn": "Siz artıq bu qrupda deyilsiniz",

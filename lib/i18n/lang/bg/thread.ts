@@ -11,7 +11,6 @@ export const bg: Translation<typeof en> = {
   "goneText": "Може да е бил изтрит или връзката да е грешна. Другите ви чатове са в списъка.",
   "label": "Чат с {name}",
   "blocked": "Блокиран",
-  "tapForInfo": "Докоснете за информация",
   "channelSubtitle_one": "{count} участник · Обяви",
   "channelSubtitle_other": "{count} участника · Обяви",
   "noLongerIn": "Вече не сте в тази група",

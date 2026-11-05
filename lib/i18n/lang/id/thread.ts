@@ -11,7 +11,6 @@ export const id: Translation<typeof en> = {
   "goneText": "Mungkin sudah dihapus, atau tautannya salah. Chat Anda yang lain ada di daftar.",
   "label": "Chat dengan {name}",
   "blocked": "Diblokir",
-  "tapForInfo": "Ketuk untuk info",
   "channelSubtitle_one": "{count} anggota · Pengumuman",
   "channelSubtitle_other": "{count} anggota · Pengumuman",
   "noLongerIn": "Anda tidak lagi ada di grup ini",

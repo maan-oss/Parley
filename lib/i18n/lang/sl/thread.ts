@@ -15,7 +15,6 @@ export const sl: Translation<typeof en> = {
   "goneText": "Morda je bil izbrisan ali pa je povezava napačna. Vaši drugi klepeti so na seznamu.",
   "label": "Klepet z {name}",
   "blocked": "Blokirano",
-  "tapForInfo": "Dotaknite se za podatke",
   "channelSubtitle_one": "{count} član · Objave",
   "channelSubtitle_other": "{count} članov · Objave",
   "channelSubtitle_two": "{count} člana · Objave",

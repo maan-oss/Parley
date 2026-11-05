@@ -11,7 +11,6 @@ export const th: Translation<typeof en> = {
   "goneText": "อาจถูกลบไปแล้ว หรือลิงก์อาจไม่ถูกต้อง แชทอื่นๆ ของคุณยังอยู่ในรายการ",
   "label": "แชทกับ {name}",
   "blocked": "บล็อกแล้ว",
-  "tapForInfo": "แตะเพื่อดูข้อมูล",
   "channelSubtitle_one": "สมาชิก {count} คน · ประกาศ",
   "channelSubtitle_other": "สมาชิก {count} คน · ประกาศ",
   "noLongerIn": "คุณไม่ได้อยู่ในกลุ่มนี้อีกต่อไป",

@@ -11,7 +11,6 @@ export const sw: Translation<typeof en> = {
   "goneText": "Huenda yamefutwa, au kiungo ni kibaya. Mazungumzo yako mengine yapo kwenye orodha.",
   "label": "Mazungumzo na {name}",
   "blocked": "Amezuiwa",
-  "tapForInfo": "Gusa kwa taarifa",
   "channelSubtitle_one": "Mwanachama {count} · Matangazo",
   "channelSubtitle_other": "Wanachama {count} · Matangazo",
   "noLongerIn": "Hauko tena kwenye kikundi hiki",

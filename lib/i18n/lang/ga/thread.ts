@@ -11,7 +11,6 @@ export const ga: Translation<typeof en> = {
   "goneText": "B’fhéidir gur scriosadh é, nó b’fhéidir go bhfuil an nasc mícheart. Tá do chomhráite eile sa liosta.",
   "label": "Comhrá le {name}",
   "blocked": "Bactha",
-  "tapForInfo": "Tapáil le haghaidh eolais",
   "channelSubtitle_one": "{count} ball · Fógairtí",
   "channelSubtitle_other": "{count} ball · Fógairtí",
   "channelSubtitle_two": "{count} bhall · Fógairtí",
