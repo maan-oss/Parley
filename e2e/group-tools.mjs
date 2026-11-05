@@ -412,13 +412,9 @@ try {
   });
   await A.goto(groupUrl);
   await composer(A).waitFor({ timeout: T });
-  // A computer has the search button in the chat's header; a phone has Search in its menu.
-  if (PHONE) {
-    await A.getByRole("button", { name: "More options", exact: true }).click();
-    await A.getByRole("menuitem", { name: "Search", exact: true }).click();
-  } else {
-    await A.getByRole("button", { name: "Search in chat", exact: true }).click();
-  }
+  // Search is in the chat's more menu on every size.
+  await A.getByRole("button", { name: "More options", exact: true }).click();
+  await A.getByRole("menuitem", { name: "Search", exact: true }).click();
   await A.getByRole("radiogroup", { name: "Search filters" }).getByRole("radio", { name: "Links" }).click();
   await settle(A, 400);
   const linkShown = await thread(A).getByText(LINK).count();

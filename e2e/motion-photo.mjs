@@ -42,7 +42,7 @@ for (const [n, p] of [["A", A], ["B", B]]) p.on("pageerror", (e) => errors.push(
 const composer = (page) => page.getByLabel("Message", { exact: true });
 const thread = (page) => page.locator("section[aria-label^='Chat with']").first();
 // A chat on a computer is ready to use once its desktop-only search button has rendered.
-const ready = (page) => page.getByRole("button", { name: "Search in chat", exact: true }).waitFor({ timeout: T });
+const ready = (page) => page.locator("[data-chat-header]").waitFor({ timeout: T });
 
 
 // Calls the app's commit server action directly with any op, the way a modified browser could.

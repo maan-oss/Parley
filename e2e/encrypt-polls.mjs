@@ -51,7 +51,7 @@ const composer = (page) => page.getByLabel("Message", { exact: true });
 const thread = (page) => page.locator("section[aria-label^='Chat with']").first();
 const poll = (page) => thread(page).getByRole("group", { name: QUESTION, exact: true });
 // A chat on a computer is ready to use once its desktop-only search button has rendered.
-const ready = (page) => page.getByRole("button", { name: "Search in chat", exact: true }).waitFor({ timeout: T });
+const ready = (page) => page.locator("[data-chat-header]").waitFor({ timeout: T });
 
 // Opens the attach menu and picks one of its items (the menu can take a moment to open, so it is opened again if needed).
 async function attach(page, label) {

@@ -186,7 +186,7 @@ async function attach(page, label) {
 }
 
 // A chat on a computer is ready to type in once its desktop-only search button has rendered.
-const ready = (page) => page.getByRole("button", { name: "Search in chat", exact: true }).waitFor({ timeout: T });
+const ready = (page) => page.locator("[data-chat-header]").waitFor({ timeout: T });
 
 try {
   await signUp(A, ADA);

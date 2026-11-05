@@ -96,7 +96,7 @@ try {
   await signUp(B, BEN);
   const chatA = await openChatWith(A, BEN);
   await openChatWith(B, ADA);
-  await A.getByRole("button", { name: "Search in chat", exact: true }).waitFor({ timeout: T });
+  await A.locator("[data-chat-header]").waitFor({ timeout: T });
   await sendText(A, "Hi Ben");
   await B.locator("[data-bubble]").filter({ hasText: "Hi Ben" }).waitFor({ timeout: T });
 
@@ -258,7 +258,7 @@ try {
     const N = await (await strict.newContext({ viewport: { width: 1280, height: 820 } })).newPage();
     await signIn(N, ADA);
     await N.goto(chatA);
-    await N.getByRole("button", { name: "Search in chat", exact: true }).waitFor({ timeout: T });
+    await N.locator("[data-chat-header]").waitFor({ timeout: T });
     await N.getByLabel("Record a voice message", { exact: true }).click();
     const notice = N.locator("[data-composer-notice]");
     await check("a refused microphone says how to allow it", notice.waitFor({ timeout: 8000 }), await notice.innerText().catch(() => ""));

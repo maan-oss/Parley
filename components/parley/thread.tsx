@@ -806,7 +806,15 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
   const favorite = isFavorite(state, chat);
   const headerItems: MenuItem[] = [
     { key: "info", label: isGroup ? t("info.groupInfo") : t("info.contactInfo"), icon: Info, onSelect: () => router.push(`/chats/${chat.id}/info`) },
-    { key: "search", label: t("common.search"), icon: Search, onSelect: () => setSearch("") },
+    {
+      key: "search",
+      label: t("common.search"),
+      icon: Search,
+      onSelect: () => {
+        setSearch("");
+        setSearchKind("all");
+      },
+    },
     ...(canFavorite(state, chat)
       ? [{ key: "favorite", label: favorite ? t("chats.favorites.remove") : t("chats.favorites.add"), icon: favorite ? HeartOff : Heart, onSelect: () => toggleFavorite(chat) }]
       : []),
@@ -1140,21 +1148,8 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                   )}
                   {canGroupCall && <GroupCallMenu chat={chat} />}
                   {selfChat && <IconButton label={t("media.files.title")} icon={FolderOpen} tone="ghost" size="md" iconSize={22} onClick={() => setFilesOpen(true)} />}
-                  {/* On a group's safety card the card's own choices are the only ones: nothing of the group is shown yet. */}
-                  {desktop && !safety && (
-                    <IconButton
-                      label={t("thread.search.inChat")}
-                      icon={Search}
-                      tone="ghost"
-                      size="md"
-                      iconSize={22}
-                      tip="bottom"
-                      onClick={() => {
-                        setSearch(search === null ? "" : null);
-                        setSearchKind("all");
-                      }}
-                    />
-                  )}
+                  {/* Search and the chat's info live in the more menu on every size. On a group's safety card the card's own choices
+                      are the only ones: nothing of the group is shown yet. */}
                   {!safety && (
                     <IconButton
                       label={t("thread.moreOptions")}
