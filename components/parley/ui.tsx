@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, LayoutGroup, useDragControls, useReducedMotionConfig } from "motion/react";
 import * as motion from "motion/react-m";
 import { createPortal } from "react-dom";
@@ -1309,11 +1310,12 @@ export function Toasts() {
   const { t } = useI18n();
   const box = useRef<HTMLDivElement>(null);
   // On a phone a notice sits low, just above whatever is along the foot of the screen (the tab bar, the message box, the
-  // selection bar), or near the bottom edge when nothing is: read when a notice shows and when the window changes size.
+  // selection bar), or near the bottom edge when nothing is. The lift is set on the document, so the desktop alerts line
+  // (alerts-notice.tsx), which sits outside this box, reads it too. Read when a notice shows, on a change of screen and
+  // when the window changes size.
   const count = toasts.length;
+  const pathname = usePathname();
   useLayoutEffect(() => {
-    const el = box.current;
-    if (!el || !count) return;
     const measure = () => {
       const vh = window.innerHeight;
       let top = vh;
@@ -1328,20 +1330,23 @@ export function Toasts() {
         const barTop = tabBar ? vh - bar.offsetHeight : r.top;
         if (r.height > 0 && (tabBar || r.bottom >= vh - 40) && barTop < top) top = barTop;
       }
-      el.style.setProperty("--toast-lift", `${Math.round(vh - top)}px`);
+      document.documentElement.style.setProperty("--toast-lift", `${Math.round(vh - top)}px`);
     };
     measure();
+    // A screen change slides its bars in over a moment, so the lift is read again once they have settled.
+    const settled = window.setTimeout(measure, 450);
     // The keyboard coming or going moves the tab bar; a notice follows it on the same curve (the bottom's transition).
     const later = () => requestAnimationFrame(measure);
     window.addEventListener("resize", measure);
     window.addEventListener("focusin", later);
     window.addEventListener("focusout", later);
     return () => {
+      window.clearTimeout(settled);
       window.removeEventListener("resize", measure);
       window.removeEventListener("focusin", later);
       window.removeEventListener("focusout", later);
     };
-  }, [count]);
+  }, [count, pathname]);
   return (
     <div
       ref={box}
@@ -1349,7 +1354,7 @@ export function Toasts() {
       role="status"
       aria-live="polite"
       aria-relevant="additions text"
-      className="pointer-events-none fixed inset-x-0 bottom-[calc(max(var(--toast-lift,0px),env(safe-area-inset-bottom))+12px)] z-[60] flex flex-col items-center gap-2 px-4 transition-[bottom] duration-[280ms] ease-[cubic-bezier(0.32,0.72,0,1)] md:start-auto md:end-6 md:bottom-[calc(var(--toast-lift,0px)+24px)] md:items-end md:px-0"
+      className="pointer-events-none fixed inset-x-0 bottom-[calc(max(var(--toast-lift,0px),env(safe-area-inset-bottom))+12px)] z-[60] flex flex-col items-center gap-2 px-4 transition-[bottom] duration-[280ms] ease-[cubic-bezier(0.32,0.72,0,1)] md:start-auto md:end-6 md:bottom-[calc(var(--toast-lift,0px)+var(--alerts-lift,0px)+24px)] md:items-end md:px-0"
     >
       <AnimatePresence initial={false}>
         {toasts.map((toast) => (
@@ -1386,7 +1391,7 @@ function ToastPill({ id, text, ms, closeLabel, onDismiss }: { id: string; text: 
       onBlur={() => setPaused(false)}
       // Solid white, like the menus: it reads the same over any chat or page. One line when it fits, two or more when
       // it doesn't, never cut off.
-      className="menu-surface pointer-events-auto flex max-w-[min(420px,calc(100vw-32px))] items-center gap-1 rounded-[20px] py-1.5 ps-4 pe-1.5 text-[14px] font-medium"
+      className="menu-surface pointer-events-auto flex max-w-[min(420px,calc(100vw-var(--list-reserve,0px)-32px))] items-center gap-1 rounded-[20px] py-1.5 ps-4 pe-1.5 text-[14px] font-medium"
     >
       <span className="min-w-0 flex-1 py-1 leading-snug [overflow-wrap:anywhere]">{text}</span>
       <button

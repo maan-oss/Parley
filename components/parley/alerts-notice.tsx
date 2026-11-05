@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import { useI18n } from "./i18n";
 import { Button, IconButton, useIsDesktop } from "./ui";
@@ -45,16 +46,33 @@ export function AlertsNotice() {
     events.forEach((e) => window.addEventListener(e, on, options));
     return () => events.forEach((e) => window.removeEventListener(e, on, options));
   }, [engaged]);
-  if (!engaged || perm === "granted" || perm === "unsupported" || hidden) return null;
+  const shown = engaged && perm !== "granted" && perm !== "unsupported" && !hidden;
+  const box = useRef<HTMLDivElement>(null);
+  // On a computer the line sits at the bottom right with the other notices, and they stand clear of it: ui.tsx's Toasts reads
+  // --alerts-lift, the line's height. A phone keeps the line in the list.
+  useEffect(() => {
+    const el = box.current;
+    if (!desktop || !shown || !el) return;
+    const root = document.documentElement;
+    const measure = () => root.style.setProperty("--alerts-lift", `${el.offsetHeight + 8}px`);
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => {
+      ro.disconnect();
+      root.style.removeProperty("--alerts-lift");
+    };
+  }, [desktop, shown]);
+  if (!shown) return null;
 
   const allow = async () => {
     await Notification.requestPermission();
     bump((n) => n + 1);
   };
 
-  return (
+  const line = (
     // Solid white, as every notice is: nothing behind it shows through.
-    <div role="status" className="menu-surface pointer-events-auto flex w-full max-w-[420px] items-center gap-2 rounded-[20px] ps-4 pe-1.5 py-1.5 text-[13.5px] font-medium">
+    <div ref={box} role="status" className="menu-surface pointer-events-auto flex w-full max-w-[420px] items-center gap-2 rounded-[20px] ps-4 pe-1.5 py-1.5 text-[13.5px] font-medium">
       <span className="min-w-0 flex-1 truncate">{desktop ? t("chats.alerts.off") : t("settings.notify.pushOff")}</span>
       {perm === "default" && (
         <Button size="sm" variant="glass" onClick={() => void allow()}>
@@ -73,5 +91,10 @@ export function AlertsNotice() {
         }}
       />
     </div>
+  );
+  if (!desktop) return line;
+  return createPortal(
+    <div className="pointer-events-none fixed end-6 z-[60] w-[420px] max-w-[calc(100vw-var(--list-reserve,24px)-24px)] bottom-[calc(var(--toast-lift,0px)+24px)]">{line}</div>,
+    document.body,
   );
 }

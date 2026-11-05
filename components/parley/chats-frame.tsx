@@ -30,6 +30,8 @@ const PULL_FILL = "M5.5 20 Q5.5 28 13.5 28 H46 Q56 28 56 38 V82 Q56 92 46 92 H13
 // The list never takes more than this share of the room beside the rail, so the open chat keeps space.
 const LIST_SHARE = 0.46;
 const RAIL = 76;
+// The room the list's pull tab takes past its divider. The bottom right notices stop this far past the list's edge.
+const PULL_ROOM = 56;
 // The divider's track is 12px wide (w-3). Half of it is pulled back so the line sits on the list's edge.
 const TRACK_HALF = 6;
 
@@ -163,6 +165,21 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
     e.preventDefault();
     setListWidth(clampListWidth(next));
   };
+
+  // The bottom right notices (the toasts, the desktop alerts line) stop short of the list's pull tab, so the tab can always be
+  // pressed. The page's root holds how far the list reaches, with the tab's room, and the notices cap their width to it. It is
+  // set only while the divider shows: a page open beside the list covers the divider, so nothing is held back then.
+  useLayoutEffect(() => {
+    const frame = frameRef.current;
+    if (!split || pageOpen || !frame) return;
+    const box = frame.getBoundingClientRect();
+    // Measured from the side the notices do not sit on: the list's side of the window.
+    const reach = rtl ? window.innerWidth - (box.right - edge) : box.left + edge;
+    document.documentElement.style.setProperty("--list-reserve", `${Math.round(reach + PULL_ROOM)}px`);
+    return () => {
+      document.documentElement.style.removeProperty("--list-reserve");
+    };
+  }, [split, pageOpen, edge, rtl, viewport]);
 
   return (
     <div
