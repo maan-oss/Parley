@@ -11,6 +11,7 @@ export const ta: Translation<typeof en> = {
   "goneText": "அது நீக்கப்பட்டிருக்கலாம், அல்லது இணைப்பு தவறாக இருக்கலாம். உங்கள் மற்ற உரையாடல்கள் பட்டியலில் உள்ளன.",
   "label": "{name} உடனான உரையாடல்",
   "blocked": "தடுக்கப்பட்டது",
+  "tapForInfo": "தகவலுக்குத் தட்டவும்",
   "channelSubtitle_one": "{count} உறுப்பினர் · அறிவிப்புகள்",
   "channelSubtitle_other": "{count} உறுப்பினர்கள் · அறிவிப்புகள்",
   "noLongerIn": "நீங்கள் இனி இந்தக் குழுவில் இல்லை",

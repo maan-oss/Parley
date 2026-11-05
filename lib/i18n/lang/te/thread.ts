@@ -11,6 +11,7 @@ export const te: Translation<typeof en> = {
   "goneText": "అది తొలగించబడి ఉండవచ్చు, లేదా లింక్ తప్పు కావచ్చు. మీ ఇతర చాట్‌లు జాబితాలో ఉన్నాయి.",
   "label": "{name}తో చాట్",
   "blocked": "బ్లాక్ చేయబడింది",
+  "tapForInfo": "సమాచారం కోసం నొక్కండి",
   "channelSubtitle_one": "{count} సభ్యుడు · ప్రకటనలు",
   "channelSubtitle_other": "{count} మంది సభ్యులు · ప్రకటనలు",
   "noLongerIn": "మీరు ఇక ఈ గ్రూప్‌లో లేరు",

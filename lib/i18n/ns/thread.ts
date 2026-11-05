@@ -14,6 +14,7 @@ export const en = {
   "goneText": "It may have been deleted, or the link may be wrong. Your other chats are in the list.",
   label: "Chat with {name}",
   blocked: "Blocked",
+  tapForInfo: "Tap for info",
   channelSubtitle_one: "{count} member · Announcements",
   channelSubtitle_other: "{count} members · Announcements",
   noLongerIn: "You’re no longer in this group",

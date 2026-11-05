@@ -11,6 +11,7 @@ export const mr: Translation<typeof en> = {
   "goneText": "ती हटवली गेली असेल, किंवा लिंक चुकीची असू शकते. तुमच्या इतर चॅट यादीत आहेत.",
   "label": "{name} सोबत चॅट",
   "blocked": "ब्लॉक केले",
+  "tapForInfo": "माहितीसाठी टॅप करा",
   "channelSubtitle_one": "{count} सदस्य · घोषणा",
   "channelSubtitle_other": "{count} सदस्य · घोषणा",
   "noLongerIn": "तुम्ही आता या ग्रुपमध्ये नाही",

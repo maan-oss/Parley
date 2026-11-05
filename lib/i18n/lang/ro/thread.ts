@@ -11,6 +11,7 @@ export const ro: Translation<typeof en> = {
   "goneText": "Poate că a fost ștearsă sau linkul este greșit. Celelalte conversații sunt în listă.",
   "label": "Conversație cu {name}",
   "blocked": "Blocat",
+  "tapForInfo": "Atingeți pentru informații",
   "channelSubtitle_one": "{count} membru · Anunțuri",
   "channelSubtitle_other": "{count} de membri · Anunțuri",
   "channelSubtitle_few": "{count} membri · Anunțuri",

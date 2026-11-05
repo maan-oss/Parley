@@ -11,6 +11,7 @@ export const ca: Translation<typeof en> = {
   "goneText": "Potser s’ha eliminat, o l’enllaç pot ser incorrecte. Els seus altres xats són a la llista.",
   "label": "Xat amb {name}",
   "blocked": "Bloquejat",
+  "tapForInfo": "Toqui per veure la informació",
   "channelSubtitle_one": "{count} membre · Anuncis",
   "channelSubtitle_other": "{count} membres · Anuncis",
   "noLongerIn": "Ja no és en aquest grup",

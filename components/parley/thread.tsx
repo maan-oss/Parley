@@ -1034,7 +1034,9 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
           ? seenLine
             ? t("thread.business.headerLine", { category: partnerBusiness, seen: seenLine })
             : partnerBusiness
-          : seenLine || ""
+          : seenLine
+            ? seenLine
+            : t("thread.tapForInfo")
       : chat.kind === "announcement"
         ? t("thread.channelSubtitle", { count: chat.memberCount ?? chat.memberIds.length })
         : groupSubtitle(chat, state, t, locale);
@@ -1118,9 +1120,9 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                           {activity && activity.kind !== "typing" && <ActivityMark kind={activity.kind} className="shrink-0" />}
                           {activity ? (
                             <span suppressHydrationWarning className="truncate">{activity.text}</span>
-                          ) : subtitle ? (
+                          ) : (
                             <RevealLine text={subtitle} still={reduceMotion || covered} />
-                          ) : null}
+                          )}
                           {activity && <ActivityMark kind="typing" className="shrink-0" />}
                         </motion.span>
                       </AnimatePresence>

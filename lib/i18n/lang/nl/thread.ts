@@ -11,6 +11,7 @@ export const nl: Translation<typeof en> = {
   "goneText": "Misschien is hij verwijderd, of is de link verkeerd. Uw andere chats staan in de lijst.",
   "label": "Chat met {name}",
   "blocked": "Geblokkeerd",
+  "tapForInfo": "Tik voor info",
   "channelSubtitle_one": "{count} lid · Aankondigingen",
   "channelSubtitle_other": "{count} leden · Aankondigingen",
   "noLongerIn": "U zit niet meer in deze groep",

@@ -11,6 +11,7 @@ export const el: Translation<typeof en> = {
   "goneText": "Μπορεί να έχει διαγραφεί, ή ο σύνδεσμος να είναι λάθος. Οι άλλες συνομιλίες σας βρίσκονται στη λίστα.",
   "label": "Συνομιλία με τον/την {name}",
   "blocked": "Αποκλεισμένο",
+  "tapForInfo": "Πατήστε για πληροφορίες",
   "channelSubtitle_one": "{count} μέλος · Ανακοινώσεις",
   "channelSubtitle_other": "{count} μέλη · Ανακοινώσεις",
   "noLongerIn": "Δεν είστε πια μέλος αυτής της ομάδας",

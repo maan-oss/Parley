@@ -11,6 +11,7 @@ export const ky: Translation<typeof en> = {
   "goneText": "Ал өчүрүлгөн болушу мүмкүн, же шилтеме туура эмес болушу мүмкүн. Башка чаттарыңыз тизмеде.",
   "label": "{name} менен чат",
   "blocked": "Бөгөттөлгөн",
+  "tapForInfo": "Маалымат үчүн басыңыз",
   "channelSubtitle_one": "{count} мүчө · Жарыялар",
   "channelSubtitle_other": "{count} мүчө · Жарыялар",
   "noLongerIn": "Сиз бул топто мындан ары жоксуз",

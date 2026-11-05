@@ -11,6 +11,7 @@ export const zhCN: Translation<typeof en> = {
   "goneText": "它可能已被删除，或链接有误。你的其他聊天都在列表中。",
   "label": "与 {name} 的聊天",
   "blocked": "已屏蔽",
+  "tapForInfo": "点按查看信息",
   "channelSubtitle_one": "{count} 位成员 · 公告",
   "channelSubtitle_other": "{count} 位成员 · 公告",
   "noLongerIn": "你已不在此群组中",

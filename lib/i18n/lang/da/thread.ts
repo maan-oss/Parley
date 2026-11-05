@@ -11,6 +11,7 @@ export const da: Translation<typeof en> = {
   "goneText": "Den er måske blevet slettet, eller også er linket forkert. Dine andre chats står på listen.",
   "label": "Chat med {name}",
   "blocked": "Blokeret",
+  "tapForInfo": "Tryk for info",
   "channelSubtitle_one": "{count} medlem · Meddelelser",
   "channelSubtitle_other": "{count} medlemmer · Meddelelser",
   "noLongerIn": "Du er ikke længere i denne gruppe",

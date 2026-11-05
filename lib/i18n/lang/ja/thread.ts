@@ -11,6 +11,7 @@ export const ja: Translation<typeof en> = {
   "goneText": "削除されたか、リンクが間違っているかもしれません。他のチャットは一覧にあります。",
   "label": "{name} とのチャット",
   "blocked": "ブロック中",
+  "tapForInfo": "タップして情報を表示",
   "channelSubtitle_one": "メンバー {count} 人 · お知らせ",
   "channelSubtitle_other": "メンバー {count} 人 · お知らせ",
   "noLongerIn": "あなたはこのグループに、もう参加していません",

@@ -11,6 +11,7 @@ export const pa: Translation<typeof en> = {
   "goneText": "ਹੋ ਸਕਦਾ ਹੈ ਇਹ ਮਿਟਾ ਦਿੱਤੀ ਗਈ ਹੋਵੇ, ਜਾਂ ਲਿੰਕ ਗ਼ਲਤ ਹੋਵੇ। ਤੁਹਾਡੀਆਂ ਹੋਰ ਚੈਟਾਂ ਸੂਚੀ ਵਿੱਚ ਹਨ।",
   "label": "{name} ਨਾਲ ਚੈਟ",
   "blocked": "ਬਲੌਕ ਕੀਤਾ ਗਿਆ",
+  "tapForInfo": "ਜਾਣਕਾਰੀ ਲਈ ਦਬਾਓ",
   "channelSubtitle_one": "{count} ਮੈਂਬਰ · ਐਲਾਨ",
   "channelSubtitle_other": "{count} ਮੈਂਬਰ · ਐਲਾਨ",
   "noLongerIn": "ਤੁਸੀਂ ਹੁਣ ਇਸ ਗਰੁੱਪ ਵਿੱਚ ਨਹੀਂ ਹੋ",

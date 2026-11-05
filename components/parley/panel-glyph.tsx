@@ -1,7 +1,8 @@
 // The panel glyph for a side bar's button: a rounded panel with a divider on the side the bar sits, and a chevron in the main part.
 // Drawn as filled shapes, so the divider meets the frame with no gaps. The chevron sits 2.4 units clear of the divider, so it never
 // touches the line. `side` is the edge the bar is on, and the glyph mirrors with it. `chevron` "hover" shows the chevron only while
-// the button is hovered or keyboard-focused: the button carries the `group` class for that.
+// the button is hovered or keyboard-focused, and always on a touch screen, which has no hover: the button carries the `group`
+// class for the first, and the `pointer-coarse` variant does the second.
 // `open` is the state the button shows. The chevron points the way the bar folds on a click: open, toward the edge it folds to
 // (left on a start-side bar, right on an end-side bar); closed, the other way. A change of state moves the line and the chevron
 // together, so the chevron pushes the line along and the gap stays. Reduced motion turns this off.
@@ -9,7 +10,12 @@
 
 // How far the line and the chevron travel together, in the glyph's own units (the frame is 24 across).
 const PUSH = 3;
-const MOVE = "transition-transform duration-[320ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none";
+// The line and the chevron move on the pane's own 400 ms and curve (ChatsFrame's divider, browser-pane.tsx), so the glyph moves
+// with the bar it stands for.
+const MOVE = "transition-transform duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none";
+// The arrow turns over on a curve that is slow at its start and end, so it turns while the line is travelling rather than in
+// the first instant; on the fast curve above it would snap to a bar and back.
+const FLIP = "transition-transform duration-[400ms] ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none";
 
 export function PanelGlyph({
   size = 24,
@@ -48,12 +54,12 @@ export function PanelGlyph({
         <g
           className={
             chevron === "hover"
-              ? "opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
+              ? "opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 pointer-coarse:opacity-100 motion-reduce:transition-none"
               : undefined
           }
         >
           <g transform={`translate(${chevronX} 12)`}>
-            <g className={MOVE} style={{ transform: `scaleX(${flip})`, transformOrigin: "0 0" }}>
+            <g className={FLIP} style={{ transform: `scaleX(${flip})`, transformOrigin: "0 0" }}>
               <path d="M -1.2 -2.6 L 1.2 0 L -1.2 2.6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
             </g>
           </g>

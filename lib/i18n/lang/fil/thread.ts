@@ -11,6 +11,7 @@ export const fil: Translation<typeof en> = {
   "goneText": "Maaaring nabura ito, o mali ang link. Nasa listahan pa rin ang iba ninyong chat.",
   "label": "Chat kay {name}",
   "blocked": "Naka-block",
+  "tapForInfo": "I-tap para sa impormasyon",
   "channelSubtitle_one": "{count} miyembro · Announcements",
   "channelSubtitle_other": "{count} miyembro · Announcements",
   "noLongerIn": "Wala na kayo sa grupong ito",

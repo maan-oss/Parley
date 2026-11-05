@@ -11,6 +11,7 @@ export const vi: Translation<typeof en> = {
   "goneText": "Có thể trò chuyện đã bị xóa, hoặc liên kết không đúng. Các trò chuyện khác của bạn vẫn có trong danh sách.",
   "label": "Trò chuyện với {name}",
   "blocked": "Đã chặn",
+  "tapForInfo": "Chạm để xem thông tin",
   "channelSubtitle_one": "{count} thành viên · Thông báo",
   "channelSubtitle_other": "{count} thành viên · Thông báo",
   "noLongerIn": "Bạn không còn ở trong nhóm này",

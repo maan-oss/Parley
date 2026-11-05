@@ -11,6 +11,7 @@ export const ml: Translation<typeof en> = {
   "goneText": "ഇത് ഡിലീറ്റ് ചെയ്തതാകാം, അല്ലെങ്കിൽ ലിങ്ക് തെറ്റായിരിക്കാം. നിങ്ങളുടെ മറ്റ് ചാറ്റുകൾ പട്ടികയിലുണ്ട്.",
   "label": "{name} മായുള്ള ചാറ്റ്",
   "blocked": "ബ്ലോക്ക് ചെയ്തു",
+  "tapForInfo": "വിവരങ്ങൾക്ക് ടാപ്പ് ചെയ്യുക",
   "channelSubtitle_one": "{count} അംഗം · അറിയിപ്പുകൾ",
   "channelSubtitle_other": "{count} അംഗങ്ങൾ · അറിയിപ്പുകൾ",
   "noLongerIn": "നിങ്ങൾ ഇപ്പോൾ ഈ ഗ്രൂപ്പിൽ ഇല്ല",

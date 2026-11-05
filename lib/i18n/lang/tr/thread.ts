@@ -11,6 +11,7 @@ export const tr: Translation<typeof en> = {
   "goneText": "Silinmiş olabilir ya da bağlantı yanlış olabilir. Diğer sohbetleriniz listede.",
   "label": "{name} ile sohbet",
   "blocked": "Engellendi",
+  "tapForInfo": "Bilgi için dokunun",
   "channelSubtitle_one": "{count} üye · Duyurular",
   "channelSubtitle_other": "{count} üye · Duyurular",
   "noLongerIn": "Artık bu grupta değilsiniz",

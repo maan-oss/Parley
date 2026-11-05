@@ -11,6 +11,7 @@ export const lo: Translation<typeof en> = {
   "goneText": "ອາດຈະຖືກລຶບໄປແລ້ວ, ຫຼື ລິ້ງອາດຈະຜິດ. ແຊັດອື່ນໆຂອງທ່ານຢູ່ໃນລາຍຊື່.",
   "label": "ແຊັດກັບ {name}",
   "blocked": "ບລັອກແລ້ວ",
+  "tapForInfo": "ແຕະເພື່ອເບິ່ງຂໍ້ມູນ",
   "channelSubtitle_one": "ສະມາຊິກ {count} ຄົນ · ປະກາດ",
   "channelSubtitle_other": "ສະມາຊິກ {count} ຄົນ · ປະກາດ",
   "noLongerIn": "ທ່ານບໍ່ຢູ່ໃນກຸ່ມນີ້ອີກແລ້ວ",

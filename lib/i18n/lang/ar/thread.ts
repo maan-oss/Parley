@@ -11,6 +11,7 @@ export const ar: Translation<typeof en> = {
   "goneText": "ربما حُذفت أو أن الرابط غير صحيح. دردشاتك الأخرى في القائمة.",
   "label": "دردشة مع {name}",
   "blocked": "محظور",
+  "tapForInfo": "انقر لعرض المعلومات",
   "channelSubtitle_one": "عضو واحد · الإعلانات",
   "channelSubtitle_other": "{count} عضو · الإعلانات",
   "channelSubtitle_two": "عضوان · الإعلانات",

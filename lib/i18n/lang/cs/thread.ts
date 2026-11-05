@@ -11,6 +11,7 @@ export const cs: Translation<typeof en> = {
   "goneText": "Mohl být smazán, nebo může být odkaz špatný. Vaše ostatní chaty jsou v seznamu.",
   "label": "Chat s {name}",
   "blocked": "Zablokováno",
+  "tapForInfo": "Klepněte pro informace",
   "channelSubtitle_one": "{count} člen · Oznámení",
   "channelSubtitle_other": "{count} členů · Oznámení",
   "channelSubtitle_few": "{count} členové · Oznámení",

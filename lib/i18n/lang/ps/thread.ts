@@ -11,6 +11,7 @@ export const ps: Translation<typeof en> = {
   "goneText": "شاید حذف شوی وي، یا لینک ښایي غلط وي. ستاسو نور چټونه په لیست کې دي.",
   "label": "د {name} سره چټ",
   "blocked": "بلاک شوی",
+  "tapForInfo": "د معلوماتو لپاره ټک وکړئ",
   "channelSubtitle_one": "{count} غړی · اعلانونه",
   "channelSubtitle_other": "{count} غړي · اعلانونه",
   "noLongerIn": "تاسو نور په دې ډله کې نه یاست",

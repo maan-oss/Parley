@@ -11,6 +11,7 @@ export const kk: Translation<typeof en> = {
   "goneText": "Ол жойылған болуы мүмкін, немесе сілтеме дұрыс емес болуы мүмкін. Басқа чаттарыңыз тізімде.",
   "label": "{name} адамымен чат",
   "blocked": "Бөгелген",
+  "tapForInfo": "Ақпарат алу үшін түртіңіз",
   "channelSubtitle_one": "{count} мүше · Хабарландырулар",
   "channelSubtitle_other": "{count} мүше · Хабарландырулар",
   "noLongerIn": "Сіз енді бұл топта жоқсыз",

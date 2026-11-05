@@ -11,6 +11,7 @@ export const zu: Translation<typeof en> = {
   "goneText": "Mhlawumbe isusiwe, noma isixhumanisi singase sibe sephutha. Ezinye izingxoxo zakho zisohlwini.",
   "label": "Ingxoxo no-{name}",
   "blocked": "Vinjiwe",
+  "tapForInfo": "Thepha ukuze uthole ulwazi",
   "channelSubtitle_one": "Ilungu elingu-{count} · Izimemezelo",
   "channelSubtitle_other": "Amalungu angu-{count} · Izimemezelo",
   "noLongerIn": "Awusaseqenjini",

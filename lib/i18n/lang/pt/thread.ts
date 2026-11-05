@@ -11,6 +11,7 @@ export const pt: Translation<typeof en> = {
   "goneText": "Ela pode ter sido apagada ou o link pode estar errado. Suas outras conversas estão na lista.",
   "label": "Conversa com {name}",
   "blocked": "Bloqueado",
+  "tapForInfo": "Toque para ver os dados",
   "channelSubtitle_one": "{count} membro · Avisos",
   "channelSubtitle_other": "{count} membros · Avisos",
   "noLongerIn": "Você não faz mais parte deste grupo",

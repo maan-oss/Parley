@@ -11,6 +11,7 @@ export const uz: Translation<typeof en> = {
   "goneText": "U o‘chirilgan bo‘lishi yoki havola noto‘g‘ri bo‘lishi mumkin. Boshqa suhbatlaringiz ro‘yxatda.",
   "label": "{name} bilan suhbat",
   "blocked": "Bloklangan",
+  "tapForInfo": "Ma’lumot uchun bosing",
   "channelSubtitle_one": "{count} a’zo · E’lonlar",
   "channelSubtitle_other": "{count} a’zo · E’lonlar",
   "noLongerIn": "Siz endi bu guruhda emassiz",

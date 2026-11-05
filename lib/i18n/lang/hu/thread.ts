@@ -11,6 +11,7 @@ export const hu: Translation<typeof en> = {
   "goneText": "Lehet, hogy törölték, vagy a hivatkozás hibás. A többi csevegése a listában található.",
   "label": "Csevegés: {name}",
   "blocked": "Letiltva",
+  "tapForInfo": "Koppintson az adatokért",
   "channelSubtitle_one": "{count} tag · Közlemények",
   "channelSubtitle_other": "{count} tag · Közlemények",
   "noLongerIn": "Már nem tagja ennek a csoportnak",

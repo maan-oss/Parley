@@ -11,6 +11,7 @@ export const fa: Translation<typeof en> = {
   "goneText": "ممکن است حذف شده باشد، یا پیوند اشتباه باشد. گفتگوهای دیگر شما در فهرست هستند.",
   "label": "گفتگو با {name}",
   "blocked": "مسدود",
+  "tapForInfo": "برای اطلاعات ضربه بزنید",
   "channelSubtitle_one": "{count} عضو · اعلان‌ها",
   "channelSubtitle_other": "{count} عضو · اعلان‌ها",
   "noLongerIn": "دیگر در این گروه نیستید",

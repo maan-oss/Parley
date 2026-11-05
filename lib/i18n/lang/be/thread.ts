@@ -11,6 +11,7 @@ export const be: Translation<typeof en> = {
   "goneText": "Магчыма, яго выдалілі або спасылка няверная. Іншыя вашы чаты ў спісе.",
   "label": "Чат з {name}",
   "blocked": "Заблакаваны",
+  "tapForInfo": "Націсніце для інфармацыі",
   "channelSubtitle_one": "{count} удзельнік · Аб'явы",
   "channelSubtitle_other": "{count} удзельнікаў · Аб'явы",
   "channelSubtitle_few": "{count} удзельнікі · Аб'явы",

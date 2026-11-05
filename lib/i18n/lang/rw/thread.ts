@@ -11,6 +11,7 @@ export const rw: Translation<typeof en> = {
   "goneText": "Gishobora kuba cyarasibwe, cyangwa umurongo ushobora kuba utari wo. Ibindi biganiro byawe biri ku rutonde.",
   "label": "Ikiganiro na {name}",
   "blocked": "Byahagaritswe",
+  "tapForInfo": "Kanda ugire amakuru",
   "channelSubtitle_one": "Umuntu {count} · Amatangazo",
   "channelSubtitle_other": "Abantu {count} · Amatangazo",
   "noLongerIn": "Ntukiri muri iri tsinda",

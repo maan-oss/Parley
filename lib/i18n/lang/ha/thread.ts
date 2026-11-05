@@ -11,6 +11,7 @@ export const ha: Translation<typeof en> = {
   "goneText": "Ana iya goge ta, ko kuma hanyar haɗin ba daidai ba ce. Sauran hirarrakinku suna cikin jerin.",
   "label": "Hira da {name}",
   "blocked": "An toshe",
+  "tapForInfo": "Taɓa don bayani",
   "channelSubtitle_one": "Memba {count} · Sanarwa",
   "channelSubtitle_other": "Membobi {count} · Sanarwa",
   "noLongerIn": "Ba ku ƙara cikin wannan rukuni ba",

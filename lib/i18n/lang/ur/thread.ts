@@ -11,6 +11,7 @@ export const ur: Translation<typeof en> = {
   "goneText": "ہو سکتا ہے یہ حذف ہو گئی ہو، یا لنک غلط ہو۔ آپ کی باقی چیٹس فہرست میں ہیں۔",
   "label": "{name} کے ساتھ چیٹ",
   "blocked": "بلاک شدہ",
+  "tapForInfo": "معلومات کے لیے ٹیپ کریں",
   "channelSubtitle_one": "{count} رکن · اعلانات",
   "channelSubtitle_other": "{count} ارکان · اعلانات",
   "noLongerIn": "آپ اب اس گروپ میں نہیں ہیں",
