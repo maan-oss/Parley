@@ -7,7 +7,6 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { DB_URL, withDb } from "./support/db.mjs";
-import { storedFinds } from "./support/stored.mjs";
 
 const BASE = process.env.PARLEY_URL ?? "http://localhost:3100";
 if (!DB_URL) throw new Error("DATABASE_URL must be set, to read the database");
@@ -15,7 +14,6 @@ const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "motion-phot
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
 // Letters only, so the tag can sit inside the option texts without changing their last word (the count) on screen.
-const TAG = [...R].map((c) => (/\d/.test(c) ? "abcdefghij"[Number(c)] : c)).join("");
 const ADA = { name: "Ada Motion", handle: `adamo${R}`, pw: "motion-pass-1" };
 const BEN = { name: "Ben Motion", handle: `benmo${R}`, pw: "motion-pass-2" };
 const PHOTO = path.join(path.dirname(new URL(import.meta.url).pathname), "fixtures", "motion", "motion-photo.jpg");
@@ -40,33 +38,10 @@ const errors = [];
 for (const [n, p] of [["A", A], ["B", B]]) p.on("pageerror", (e) => errors.push(`${n}: ${e.message}`));
 
 const composer = (page) => page.getByLabel("Message", { exact: true });
-const thread = (page) => page.locator("section[aria-label^='Chat with']").first();
 // A chat on a computer is ready to use once its desktop-only search button has rendered.
-const ready = (page) => page.locator("[data-chat-header]").waitFor({ timeout: T });
 
 
 // Calls the app's commit server action directly with any op, the way a modified browser could.
-async function rawCommit(page, op) {
-  return page.evaluate(async (op) => {
-    let id = null;
-    for (const s of document.querySelectorAll("script[src]")) {
-      const text = await (await fetch(s.src)).text();
-      const m = /"([0-9a-f]{40,})",\w+\.callServer,void 0,\w+\.findSourceMapURL,"commit"\)/.exec(text);
-      if (m) {
-        id = m[1];
-        break;
-      }
-    }
-    if (!id) return "no action id found";
-    const res = await fetch(location.href, {
-      method: "POST",
-      headers: { "Next-Action": id, Accept: "text/x-component", "Content-Type": "text/plain;charset=UTF-8" },
-      body: JSON.stringify([op, "e2e-raw"]),
-    });
-    return await res.text();
-  }, op);
-}
-
 async function signUp(page, who) {
   await page.goto(`${BASE}/welcome`);
   await page.getByRole("tab", { name: "Create account", exact: true }).click();

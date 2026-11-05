@@ -102,7 +102,7 @@ for (const [n, p] of [["A", A], ["B", B]]) p.on("pageerror", (e) => errors.push(
 try {
   await signUp(A, ADA);
   await signUp(B, BEN);
-  const adaChat = await openChatWith(A, BEN);
+  await openChatWith(A, BEN);
   const benChat = await openChatWith(B, ADA);
   await send(A, `Hello ${TAG}`);
   await B.goto(benChat);

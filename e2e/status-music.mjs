@@ -6,7 +6,6 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { DB_URL, withDb } from "./support/db.mjs";
-import { storedFinds } from "./support/stored.mjs";
 
 const BASE = process.env.PARLEY_URL ?? "http://localhost:3100";
 if (!DB_URL) throw new Error("DATABASE_URL must be set, to read the database");
@@ -40,33 +39,10 @@ const errors = [];
 for (const [n, p] of [["A", A], ["B", B]]) p.on("pageerror", (e) => errors.push(`${n}: ${e.message}`));
 
 const composer = (page) => page.getByLabel("Message", { exact: true });
-const thread = (page) => page.locator("section[aria-label^='Chat with']").first();
 // A chat on a computer is ready to use once its desktop-only search button has rendered.
-const ready = (page) => page.locator("[data-chat-header]").waitFor({ timeout: T });
 
 
 // Calls the app's commit server action directly with any op, the way a modified browser could.
-async function rawCommit(page, op) {
-  return page.evaluate(async (op) => {
-    let id = null;
-    for (const s of document.querySelectorAll("script[src]")) {
-      const text = await (await fetch(s.src)).text();
-      const m = /"([0-9a-f]{40,})",\w+\.callServer,void 0,\w+\.findSourceMapURL,"commit"\)/.exec(text);
-      if (m) {
-        id = m[1];
-        break;
-      }
-    }
-    if (!id) return "no action id found";
-    const res = await fetch(location.href, {
-      method: "POST",
-      headers: { "Next-Action": id, Accept: "text/x-component", "Content-Type": "text/plain;charset=UTF-8" },
-      body: JSON.stringify([op, "e2e-raw"]),
-    });
-    return await res.text();
-  }, op);
-}
-
 async function signUp(page, who) {
   await page.goto(`${BASE}/welcome`);
   await page.getByRole("tab", { name: "Create account", exact: true }).click();

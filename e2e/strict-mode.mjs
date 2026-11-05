@@ -6,7 +6,6 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { DB_URL, withDb } from "./support/db.mjs";
-import { storedFinds } from "./support/stored.mjs";
 
 const BASE = process.env.PARLEY_URL ?? "http://localhost:3100";
 if (!DB_URL) throw new Error("DATABASE_URL must be set, to read the database");
@@ -14,7 +13,6 @@ const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "strict-mode
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
 // Letters only, so the tag can sit inside the option texts without changing their last word (the count) on screen.
-const TAG = [...R].map((c) => (/\d/.test(c) ? "abcdefghij"[Number(c)] : c)).join("");
 const ADA = { name: "Ada Strict", handle: `adast${R}`, pw: "strict-pass-1" };
 const T = 20_000;
 

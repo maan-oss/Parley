@@ -15,10 +15,8 @@ const ADA = { name: "Ada Mid", handle: `adamid${R}`, pw: "mid-pass-1" };
 const BEN = { name: "Ben Mid", handle: `benmid${R}`, pw: "mid-pass-2" };
 const ARGS = ["--no-sandbox", "--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream", "--autoplay-policy=no-user-gesture-required"];
 const WORDS = `during the call ${R}`;
-let failed = 0;
 const log = (ok, label, extra = "") => {
   if (!ok) {
-    failed += 1;
     process.exitCode = 1;
   }
   console.log(`${ok ? "PASS" : "FAIL"} ${label}${extra ? ` — ${extra}` : ""}`);

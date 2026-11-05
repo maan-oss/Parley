@@ -119,7 +119,7 @@ const picture = (page, name) =>
       name,
       { timeout: T },
     )
-    .catch(async (err) => {
+    .catch(async () => {
       const tiles = await page
         .evaluate(() =>
           Array.from(document.querySelectorAll("[data-peer]")).map((t) => {
