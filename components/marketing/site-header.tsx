@@ -1,15 +1,21 @@
 "use client";
 
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { useCallback, useState, useSyncExternalStore } from "react";
 import * as NavigationMenu from "@radix-ui/react-navigation-menu";
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import * as Dialog from "@radix-ui/react-dialog";
 import { ArrowRight, ChevronDown, Download, Menu, Search, X } from "lucide-react";
-import { Logo } from "@/components/parley/ui";
+import { Logo } from "@/components/parley/logo";
 import { cn } from "@/lib/cn";
 import { at, FEATURE_MENU, NAV_LINKS, NAV_MORE, SIGN_IN_HREF } from "./content";
-import { SiteSearch, useSearchShortcut } from "./site-search";
+import { useSearchShortcut } from "./search-shortcut";
+
+// The search dialog and its command list load the first time search is used, so a page opens with the header alone.
+// Hovering or focusing the search button starts the load early, so the dialog is ready when it is clicked.
+const loadSearch = () => import("./site-search");
+const SiteSearch = dynamic(() => loadSearch().then((m) => m.SiteSearch), { ssr: false });
 
 const navLink =
   "inline-flex h-9 items-center gap-1 rounded-full px-3.5 text-[14.5px] font-medium text-foreground/80 transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)]";
@@ -22,9 +28,19 @@ const menuItem =
 // The header on every page. On pages other than the landing page, section links go back to it ("/#features").
 export function SiteHeader({ base = "" }: { base?: string }) {
   const [searchOpen, setSearchOpen] = useState(false);
+  const [searchUsed, setSearchUsed] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const toggleSearch = useCallback(() => setSearchOpen((open) => !open), []);
-  const openSearch = useCallback(() => setSearchOpen(true), []);
+  const toggleSearch = useCallback(() => {
+    setSearchUsed(true);
+    setSearchOpen((open) => !open);
+  }, []);
+  const openSearch = useCallback(() => {
+    setSearchUsed(true);
+    setSearchOpen(true);
+  }, []);
+  const preloadSearch = useCallback(() => {
+    void loadSearch();
+  }, []);
   const mac = useSyncExternalStore(() => () => {}, () => /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent), () => false);
   useSearchShortcut(toggleSearch, openSearch);
 
@@ -81,6 +97,8 @@ export function SiteHeader({ base = "" }: { base?: string }) {
             <button
               type="button"
               onClick={openSearch}
+              onPointerEnter={preloadSearch}
+              onFocus={preloadSearch}
               aria-label="Search this page"
               className="glass-strong inline-flex h-9 items-center gap-2 rounded-full pr-2 pl-3 text-[14px] text-muted-foreground transition-colors hover:text-foreground"
             >
@@ -148,7 +166,7 @@ export function SiteHeader({ base = "" }: { base?: string }) {
         <NavigationMenu.Viewport className="glass-strong absolute top-full left-1/2 mt-3 hidden h-[var(--radix-navigation-menu-viewport-height)] w-[min(900px,calc(100vw-24px))] -translate-x-1/2 overflow-hidden rounded-3xl transition-[height] duration-200 ease-out md:block" />
       </NavigationMenu.Root>
 
-      <SiteSearch open={searchOpen} onOpenChange={setSearchOpen} base={base} />
+      {searchUsed && <SiteSearch open={searchOpen} onOpenChange={setSearchOpen} base={base} />}
 
       <Dialog.Root open={menuOpen} onOpenChange={setMenuOpen}>
         <Dialog.Portal>

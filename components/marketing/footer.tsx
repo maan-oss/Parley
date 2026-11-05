@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Logo } from "@/components/parley/ui";
+import { Logo } from "@/components/parley/logo";
 import { at, FOOTER_COLUMNS, SIGN_IN_HREF } from "./content";
 
 const linkClass = "text-[15px] text-muted-foreground transition-colors hover:text-foreground";

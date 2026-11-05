@@ -36,7 +36,6 @@ export function useNow(every = 30_000): number | null {
 // ----- Motion: the one set of springs, durations and curve the whole app moves with (./motion.ts) -----
 export { DUR, EASE, EASE_CSS, spring, popSpring, paneSpring, settleSpring, sheetSpring, progressSpring, statusRingFade, fade, fadeFast, fadeSlow, stagger } from "./motion";
 import { DUR, EASE, EASE_CSS, spring, popSpring, settleSpring, sheetSpring, fade, fadeFast } from "./motion";
-import { MARK } from "./mark";
 import { haptic } from "@/lib/haptics";
 import { SPLIT_QUERY, matchesAtWidth } from "@/lib/viewport";
 import { useServerHint } from "./viewport";
@@ -289,14 +288,8 @@ export function Avatar({
   );
 }
 
-// The Parley mark (see mark.ts): black, through the --logo token.
-export function Logo({ size = 64, className }: { size?: number; className?: string }) {
-  return (
-    <svg viewBox={`0 0 ${MARK.width} ${MARK.height}`} width={size} height={Math.round((size * MARK.height) / MARK.width)} aria-hidden className={className}>
-      <path d={MARK.d} fill="var(--logo)" fillRule="evenodd" />
-    </svg>
-  );
-}
+// The Parley mark lives in logo.tsx, so the marketing pages can use it without this module's app code.
+export { Logo } from "./logo";
 
 // A small spinner for buttons that are waiting on the server.
 export function Spinner({ size = 16, className }: { size?: number; className?: string }) {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Logo } from "@/components/parley/ui";
+import { Logo } from "@/components/parley/logo";
 
 // The loading screen. The server draws it in the first HTML, so it shows on the first paint, and CSS lifts it away
 // (see .intro-screen in landing.css). This component only handles the two things that need the page to be running:
