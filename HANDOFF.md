@@ -56,6 +56,7 @@ Nothing here has been done for you. Creating accounts, entering payment details 
 - Removed the four planning docs under `docs/`. The facts still needed are in this file.
 - Renamed `deploy/oracle/` to `deploy/vm/`, and made the VM bootstrap use a managed database. It no longer installs PostgreSQL or the local backup scripts (`parley-backup`, `parley-restore`, `postgres-parley.conf`, `backup.env.example`). Database backups now belong to the managed service. **The deploy kit has not been run on a real VM.** Test it on staging first.
 - Rewrote the README for engineers. The product feature prose was cut; the e2e suites are the behaviour spec.
+- Removed dead code found by static analysis (commit `c606611c`): the `export` keyword from 139 names nothing imports, and 15 unused declarations. Six unwired pieces stay for a decision (section 6): `cleanPinChange` (`lib/pins.ts`) and `THUMB_PATTERN` (`lib/status.ts`) are validators for incoming data that nothing calls; `hasFreshUpdates` (`lib/status.ts`) is the Updates-tab dot, which is not shown; `onRollback` (`lib/server/pg.ts`) is a rollback hook with no users; `CUSTOM_HUES` and `customWallpaperId` (`lib/look.ts`) belong to a custom-wallpaper writer that nothing calls.
 
 ### 2.2 Verification
 
@@ -109,6 +110,7 @@ Ordered by risk.
 - `AGENTS.md`: written by `next dev`. Keep it.
 - `lib/e2e/empty.ts`, `lib/media/video-worker.ts`, `public/call-frames.mjs`, `public/sw-core.js`, and `public/video-effects/wasm/vision_wasm_internal.js` look unused to a static import check. They are loaded by path: a build alias, a Worker, a service worker, or the vision library. They stay.
 - `app/global-error.tsx`: a Next.js convention file.
+- `lib/i18n/lang-check.ts`: a type-level check that every language has every key. `tsc` runs it, so it is live, not dead.
 
 ### 2.6 Local artifacts (not in git)
 
@@ -198,3 +200,7 @@ The README's Configuration section lists every variable, its default and what it
 - Keep the sign-up and sign-in limits as they are, or relax them.
 - Whether `design/` (30 MB of masters) stays in the repository.
 - Whether to wire or delete the 12 test files that no script runs.
+- Wire or delete the six unwired pieces listed in section 2.1 (dead-code pass). Each one is a validator, a dot, a hook or a feature half-built, so the choice is a product call.
+- Add `tesseract.js-core` to `package.json`. The OCR code imports it, but it is installed only as a dependency of `tesseract.js`.
+- Preload or lazy-load the photo viewer and the sticker panel. Both open on tap, so a plain lazy load adds a delay the first time. Preload them on press first, or keep them static.
+- Check Postgres query plans on production-sized data. The local test database has too few rows for a plan to show what production will do.
