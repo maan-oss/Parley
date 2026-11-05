@@ -129,7 +129,8 @@ export function partnerOf(chat: Chat, meId: Id): Id {
   return chat.memberIds.find((id) => id !== meId) ?? "";
 }
 
-export function ThreadScreen({ chatId, className }: { chatId: Id; className?: string }) {
+// `covered`: a browser page is open over or beside this chat, so the header's subtitle holds still rather than marqueeing under it.
+export function ThreadScreen({ chatId, className, covered = false }: { chatId: Id; className?: string; covered?: boolean }) {
   "use memo";
   const { state, act, toast, markRead, send, sync, lockedOpen, retrySend, cancelSend, discardSend, setListView } = useApp();
   const typing = useTyping();
@@ -1095,7 +1096,8 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
                   className="flex min-w-0 flex-1 items-center gap-2.5 rounded-2xl py-1 ps-0 pe-1.5 text-start transition-colors hover:bg-foreground/[0.04] active:bg-foreground/[0.06] md:gap-3 md:ps-1.5"
                 >
                   <span data-chat-open-avatar={chat.id} className="flex shrink-0">
-                    <Avatar name={chat.name} hue={chat.hue} photo={chat.photo} size={desktop ? 40 : 38} online={!!partner?.online && !blocked} />
+                    {/* A chat with yourself shows your picture, as its row does, so the picture that flies up from the row lands on the same one. */}
+                    <Avatar name={chat.kind === "direct" && chat.memberIds.every((id) => id === state.me.id) ? state.me.name : chat.name} hue={chat.hue} photo={chat.photo} size={desktop ? 40 : 38} online={!!partner?.online && !blocked} />
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="flex min-w-0 items-center gap-1.5">
@@ -1119,7 +1121,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
                           {activity ? (
                             <span suppressHydrationWarning className="truncate">{activity.text}</span>
                           ) : (
-                            <RevealLine text={subtitle} still={reduceMotion} />
+                            <RevealLine text={subtitle} still={reduceMotion || covered} />
                           )}
                           {activity && <ActivityMark kind="typing" className="shrink-0" />}
                         </motion.span>

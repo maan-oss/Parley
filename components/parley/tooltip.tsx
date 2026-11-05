@@ -29,7 +29,7 @@ const onClient = () => true;
 const onServer = () => false;
 
 // The handlers for a trigger. `text` undefined turns it off (no props, no bubble), so it can be called unconditionally.
-export function useTooltip(text: string | undefined, side: TipSide = "end"): { props: Partial<TipProps>; node: ReactNode } {
+export function useTooltip(text: string | undefined, side: TipSide = "end", keys?: string[]): { props: Partial<TipProps>; node: ReactNode } {
   const id = useId();
   const { dir } = useI18n();
   const mounted = useSyncExternalStore(noopStore, onClient, onServer);
@@ -91,7 +91,7 @@ export function useTooltip(text: string | undefined, side: TipSide = "end"): { p
 
   const node =
     mounted && text ? (
-      createPortal(<AnimatePresence>{at && <TipBubble key="tip" id={id} text={text} at={at} side={side} rtl={dir === "rtl"} />}</AnimatePresence>, document.body)
+      createPortal(<AnimatePresence>{at && <TipBubble key="tip" id={id} text={text} keys={keys} at={at} side={side} rtl={dir === "rtl"} />}</AnimatePresence>, document.body)
     ) : null;
 
   return { props, node };
@@ -123,7 +123,7 @@ export function Tooltip({ text, side = "end", children }: { text: string; side?:
   );
 }
 
-function TipBubble({ id, text, at, side, rtl }: { id: string; text: string; at: { x: number; y: number }; side: TipSide; rtl: boolean }) {
+function TipBubble({ id, text, keys, at, side, rtl }: { id: string; text: string; keys?: string[]; at: { x: number; y: number }; side: TipSide; rtl: boolean }) {
   const reduce = useReducedMotionConfig() ?? false;
   const box = useRef<HTMLDivElement>(null);
   const [left, setLeft] = useState<number | null>(null);
@@ -149,6 +149,11 @@ function TipBubble({ id, text, at, side, rtl }: { id: string; text: string; at: 
         className="rounded-[10px] bg-card px-2.5 py-1.5 text-[12.5px] leading-tight font-medium whitespace-nowrap text-foreground shadow-[0_10px_26px_-12px_rgb(0_0_0/0.4)] ring-1 ring-foreground/10"
       >
         {text}
+        {keys?.map((k) => (
+          <kbd key={k} className="ms-2 rounded-md border border-foreground/15 bg-foreground/[0.04] px-1.5 py-px font-sans text-[11px] font-medium text-muted-foreground">
+            {k}
+          </kbd>
+        ))}
       </motion.div>
     </div>
   );

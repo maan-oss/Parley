@@ -4,10 +4,12 @@
 // pane's header; the page itself is a web view the app places in the pane's open space (ParleyBrowserPlugin.swift), so a site
 // shows as it does in Safari. The pane slides in from its side and back out on the same curve as the chat beside it (ChatsFrame),
 // and the web view slides on that curve too on the app's side.
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
-import { ChevronRight } from "lucide-react";
+import { useCallback, useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type RefObject } from "react";
+import { Lock } from "lucide-react";
 import { closeNativePage, moveNativePage, openNativePage, type PaneRect } from "@/lib/native/browser";
 import { useI18n } from "./i18n";
+import { PanelGlyph } from "./panel-glyph";
+import { useTooltip } from "./tooltip";
 import { EASE_CSS, usePrefersReducedMotion } from "./ui";
 
 // Each chat screen that can hold the pane (ChatsFrame) says so here. A link asks for the pane through openPage.
@@ -68,6 +70,7 @@ export function BrowserPage({
   const pane = useRef<HTMLDivElement>(null);
   const head = useRef<HTMLDivElement>(null);
   const entered = useRef(false);
+  const closeTip = useTooltip(t("common.close"), "end", ["Esc"]);
   // Where the page goes, in the web page's points, and the distance it slides from its side (the pane's own width).
   const placed = (): { rect: PaneRect; dx: number } | null => {
     const el = frame.current;
@@ -134,6 +137,19 @@ export function BrowserPage({
     onClose();
   };
 
+  // Escape closes the page the way its closer does, unless a dialog is open over it (that dialog takes the key). It is read
+  // from the event's own handler, so the listener is set once while the page is open and always sees the current close.
+  const escape = useEffectEvent((e: KeyboardEvent) => {
+    if (e.key !== "Escape" || e.defaultPrevented || document.querySelector('[role="dialog"]')) return;
+    close();
+  });
+  useEffect(() => {
+    if (closing) return;
+    const key = (e: KeyboardEvent) => escape(e);
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  }, [closing]);
+
   let host = url;
   try {
     host = new URL(url).hostname.replace(/^www\./, "");
@@ -148,21 +164,32 @@ export function BrowserPage({
       onTransitionEnd={(e) => {
         if (closing && e.target === e.currentTarget) onGone();
       }}
-      className={split ? "absolute inset-y-0 z-40 flex min-h-0 w-1/2 flex-col border-s border-foreground/[0.07] bg-surface end-0" : "absolute inset-0 z-40 flex min-h-0 flex-col bg-surface"}
+      className={
+        split
+          ? "absolute inset-y-0 z-40 flex min-h-0 w-1/2 flex-col border-s border-foreground/[0.07] bg-surface end-0"
+          : "absolute inset-0 z-40 flex min-h-0 flex-col bg-surface"
+      }
     >
-      <div ref={head} className="flex items-center gap-2 border-b border-foreground/[0.07] px-2 pt-[calc(env(safe-area-inset-top)+8px)] pb-2 md:px-4 md:pt-2.5">
+      {/* The site's address sits in a quiet capsule, with a lock for what it is. The closer is a panel tile on the start edge, the
+          side that faces the chat: its arrow shows on hover and points the way the pane leaves, and mirrors in right-to-left. */}
+      <div ref={head} className="flex items-center gap-2 border-b border-foreground/[0.07] px-2 pt-[calc(env(safe-area-inset-top)+8px)] pb-2.5 md:px-3 md:pt-2.5">
         <button
           type="button"
           onClick={close}
           aria-label={t("common.close")}
-          className="focus-inset grid size-9 shrink-0 place-items-center rounded-full text-foreground transition-colors hover:bg-foreground/[0.07]"
+          {...closeTip.props}
+          className="group focus-inset grid size-10 shrink-0 place-items-center rounded-[10px] text-foreground transition-colors hover:bg-foreground/[0.06] active:bg-foreground/[0.1]"
         >
-          <ChevronRight size={24} strokeWidth={2} aria-hidden className="rtl:-scale-x-100" />
+          <PanelGlyph size={24} arrow="right" arrowOnHover className="rtl:-scale-x-100" />
         </button>
-        <p dir="ltr" className="min-w-0 flex-1 truncate text-center text-[15px] font-semibold">
-          {host}
-        </p>
-        <span aria-hidden className="size-9 shrink-0" />
+        {closeTip.node}
+        <div className="flex min-w-0 flex-1 justify-center">
+          <p dir="ltr" className="inline-flex max-w-full min-w-0 items-center gap-1.5 rounded-full bg-foreground/[0.06] ps-2.5 pe-3.5 py-1.5 text-[14px] leading-none font-semibold">
+            <Lock size={12} strokeWidth={2.2} aria-hidden className="shrink-0 text-muted-foreground" />
+            <span className="truncate">{host}</span>
+          </p>
+        </div>
+        <span aria-hidden className="size-10 shrink-0" />
       </div>
       {/* The page is drawn over this space by the app, so the space is left open. */}
       <div aria-hidden className="min-h-0 flex-1" />

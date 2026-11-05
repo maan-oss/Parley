@@ -34,15 +34,14 @@ export function openChatWithFlight(from: HTMLElement | null, chatId: string, ope
     pointerEvents: "none",
     transformOrigin: "50% 50%",
   });
+  // The row keeps its picture: the copy travels above it, so the list never loses the picture while the chat opens.
   document.body.appendChild(ghost);
-  from.style.visibility = "hidden";
   const lift = ghost.animate([{ transform: "scale(1)" }, { transform: "scale(1.06)" }], { duration: LIFT_MS, easing: EASE_OUT, fill: "forwards" });
 
   const began = performance.now();
   let landing: HTMLElement | null = null;
   const finish = (landed: boolean) => {
     if (landing) landing.style.visibility = "";
-    from.style.visibility = "";
     if (landed) return ghost.remove();
     // The conversation never showed its picture: the copy fades out where it is.
     const fade = ghost.animate([{ opacity: 1 }, { opacity: 0 }], { duration: FADE_MS, easing: "ease-out", fill: "forwards" });

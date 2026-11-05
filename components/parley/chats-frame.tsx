@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import * as motion from "motion/react-m";
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { PanelGlyph } from "./panel-glyph";
 
 import dynamic from "next/dynamic";
 import { cn } from "@/lib/cn";
@@ -183,7 +183,8 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
         className={cn(
           // Beside the chat pane the list is plain white (the surface colour), so it reads as its own panel rather than more cream.
           // Its width is the variable the frame sets (folding the list takes it to nothing), and it moves on the shared curve.
-          "min-h-0 min-w-0 shrink-0 overflow-hidden max-split:!w-full split:w-(--list-box) split:bg-surface split:transition-[width] split:duration-(--pane-dur) split:ease-[cubic-bezier(0.22,1,0.36,1)]",
+          // Its own layers stay inside it (the "Desktop alerts" bar sits above the list's floor), so the chat covering the list hides them.
+          "min-h-0 min-w-0 shrink-0 overflow-hidden max-split:!w-full split:w-(--list-box) split:isolate split:bg-surface split:transition-[width] split:duration-(--pane-dur) split:ease-[cubic-bezier(0.22,1,0.36,1)]",
           // The list's edge is on its end side: right in English, left in Arabic. (e2e/chat-list.mjs finds this
           // column by its md:border-r class, so the physical class stays, right-to-left swaps it, and a window
           // too narrow for two panes drops it.)
@@ -240,7 +241,8 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
               {...hideTip.props}
               className="focus-inset pointer-events-auto absolute left-[5px] top-[27px] grid size-9 place-items-center rounded-[10px] text-foreground transition-[background-color,transform] duration-150 hover:bg-foreground/[0.07] active:scale-[0.92]"
             >
-              {collapsed ? <PanelLeftOpen size={30} strokeWidth={1.8} aria-hidden /> : <PanelLeftClose size={30} strokeWidth={1.8} aria-hidden />}
+              {/* Folded, the arrow points out to bring the list back; open, it points in to fold the list away. */}
+              <PanelGlyph size={30} arrow={collapsed ? "right" : "left"} />
             </button>
             {hideTip.node}
           </div>
@@ -250,8 +252,9 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
         ref={paneRef}
         className={cn(
           // A phone's chat is the row's flex item. Beside the list (the split-only classes) it is pinned between the list and the
-          // window's end, or the page's edge, by the frame's variables, on the same curve as the list and the page.
-          "relative flex-1 split:absolute split:inset-y-0 split:left-(--chat-left) split:right-(--chat-right) split:transition-[left,right] split:duration-(--pane-dur) split:ease-[cubic-bezier(0.22,1,0.36,1)]",
+          // window's end, or the page's edge, by the frame's variables, on the same curve as the list and the page. Over the list it
+          // needs its own background (the page's cream), or the list's rows would show through the chat.
+          "relative flex-1 split:absolute split:inset-y-0 split:left-(--chat-left) split:right-(--chat-right) split:transition-[left,right] split:duration-(--pane-dur) split:ease-[cubic-bezier(0.22,1,0.36,1)] split:bg-background",
           "flex min-h-0 min-w-0 flex-col",
           open || push.both ? "flex" : "hidden split:flex",
           push.both && PUSHED,
@@ -338,7 +341,7 @@ function ChatPane({ chatId, info, split, still, covered }: { chatId: string; inf
         transition={{ duration: 0.2, ease: "easeOut" }}
         className={cn("min-h-0 min-w-0 flex-1 flex-col", info && !push.both && !covered ? "hidden trio:flex" : "flex")}
       >
-        {list ? <BroadcastThread key={chatId} listId={chatId} className="flex-1" /> : <ThreadScreen key={chatId} chatId={chatId} className="flex-1" />}
+        {list ? <BroadcastThread key={chatId} listId={chatId} className="flex-1" /> : <ThreadScreen key={chatId} chatId={chatId} className="flex-1" covered={covered} />}
       </motion.div>
       {push.both && <div ref={shadeRef} aria-hidden className="pointer-events-none absolute inset-0 z-10 bg-black/[0.1] opacity-0" />}
       {showInfo && (
