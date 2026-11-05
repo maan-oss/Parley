@@ -22,10 +22,9 @@ import { moveInChats } from "./app-nav";
 import { LIST_MAX, LIST_MIN, LIST_WIDTH, clampListWidth, setListHidden, setListWidth, useListHidden, useListWidth } from "./list-layout";
 import { useI18n } from "./i18n";
 
-// The pull tab's outline, in a 60 by 120 box whose divider sits at x 5.5. From the divider it dips out to x 56 between
-// y 28 and 92, with rounded corners where it turns. PULL_LINE is that outline without the divider itself; PULL_FILL
-// closes it back past the divider, over the list's own border, so the tab takes the list's white and no line cuts across it.
-const PULL_LINE = "M5.5 20 Q5.5 28 13.5 28 H46 Q56 28 56 38 V82 Q56 92 46 92 H13.5 Q5.5 92 5.5 100";
+// The pull tab's pocket, in a 60 by 120 box whose divider sits at x 5.5. From the divider it dips out to x 56 between y 28 and
+// 92, with rounded corners where it turns. PULL_FILL is that pocket, closed back past the divider over the list's own border, so
+// the tab takes the list's white. The pocket has no outline of its own.
 const PULL_FILL = "M5.5 20 Q5.5 28 13.5 28 H46 Q56 28 56 38 V82 Q56 92 46 92 H13.5 Q5.5 92 5.5 100 H4 V20 Z";
 
 // The list never takes more than this share of the room beside the rail, so the open chat keeps space.
@@ -105,7 +104,8 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
     } else move = "swap";
     screenEnter(paneRef.current, move, dir === "rtl", reduce);
   }, [pathname, split, trio, reduce, dir]);
-  const collapsed = split && hidden;
+  // With no chat open the list is always out, so there is no tab to fold it with, and a folded list shows in full again.
+  const collapsed = split && hidden && open;
   // Beside a page the chat slides over the list, which stays where it is under the chat, so the list is out of reach
   // and out of the screen reader's view then. Folding the list is the only thing that changes its width.
   const listGone = collapsed || (split && showingPage);
@@ -227,19 +227,29 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
           {/* The pull tab: the divider dips out to the right around a pocket, and the panel toggle sits inside it. The
               pocket is the list's white, so it reads as part of the list, and it is pinned low, clear of the message
               bar. Folded, the toggle points the other way: out, to bring the list back. The tab is drawn in its own
-              box, mirrored for right-to-left, so the pocket always opens into the chat. */}
-          <div className="pointer-events-none absolute start-[2px] bottom-[72px] h-[90px] w-[45px] rtl:-scale-x-100" style={{ transformOrigin: "4px 50%" }}>
-            <svg aria-hidden width="45" height="90" viewBox="0 0 60 120" className="absolute inset-0 overflow-visible text-foreground/[0.07]">
+              box, mirrored for right-to-left, so the pocket always opens into the chat. It is there only with a chat
+              open: it comes in on a slide and a fade when one opens, and goes the same way when none is open. */}
+          <div
+            className={cn(
+              "pointer-events-none absolute start-[2px] bottom-[72px] h-[90px] w-[45px] rtl:-scale-x-100 transition-[opacity,translate] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+              open ? "translate-x-0 opacity-100" : "-translate-x-2 opacity-0",
+            )}
+            style={{ transformOrigin: "4px 50%" }}
+          >
+            <svg aria-hidden width="45" height="90" viewBox="0 0 60 120" className="absolute inset-0 overflow-visible">
               <path d={PULL_FILL} className="fill-surface" />
-              <path d={PULL_LINE} fill="none" stroke="currentColor" strokeWidth={1} vectorEffect="non-scaling-stroke" />
             </svg>
             <button
               type="button"
               onClick={() => setListHidden(!collapsed)}
               aria-label={collapsed ? t("chats.showList") : t("chats.hideList")}
               aria-expanded={!collapsed}
+              inert={!open}
               {...hideTip.props}
-              className="group focus-inset pointer-events-auto absolute left-[5px] top-[27px] grid size-9 place-items-center rounded-[10px] text-foreground transition-[background-color,transform] duration-150 hover:bg-foreground/[0.07] active:scale-[0.92]"
+              className={cn(
+                "group focus-inset absolute left-[5px] top-[27px] grid size-9 place-items-center rounded-[10px] text-foreground transition-[background-color,transform] duration-150 hover:bg-foreground/[0.07] active:scale-[0.92]",
+                open ? "pointer-events-auto" : "pointer-events-none",
+              )}
             >
               {/* The list sits on the start edge. Open, the chevron points left to fold the list away; folded, it points right to bring
                   it back. It shows on hover, and the line and chevron move together when the list folds. */}

@@ -2,8 +2,9 @@
 // Drawn as filled shapes, so the divider meets the frame with no gaps. The chevron sits 2.4 units clear of the divider, so it never
 // touches the line. `side` is the edge the bar is on, and the glyph mirrors with it. `chevron` "hover" shows the chevron only while
 // the button is hovered or keyboard-focused: the button carries the `group` class for that.
-// `open` is the state the button shows: open, the chevron points left; closed, it points right, on either side. A change of state
-// moves the line and the chevron together, so the chevron pushes the line along and the gap stays. Reduced motion turns this off.
+// `open` is the state the button shows. The chevron points the way the bar folds on a click: open, toward the edge it folds to
+// (left on a start-side bar, right on an end-side bar); closed, the other way. A change of state moves the line and the chevron
+// together, so the chevron pushes the line along and the gap stays. Reduced motion turns this off.
 // Right-to-left, the caller mirrors the whole glyph in CSS.
 
 // How far the line and the chevron travel together, in the glyph's own units (the frame is 24 across).
@@ -30,8 +31,9 @@ export function PanelGlyph({
   const chevronX = start ? 15.3 : 8.7;
   // Closed, the bar has slid toward its own edge, and the line and the chevron go with it.
   const shift = open ? 0 : start ? -PUSH : PUSH;
-  // Open the chevron points left, closed right, the same on either side.
-  const flip = open ? -1 : 1;
+  // The chevron points toward the edge the bar folds to: open, left on a start-side bar and right on an end-side bar; closed,
+  // the other way.
+  const flip = start === open ? -1 : 1;
 
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden className={className}>

@@ -1296,9 +1296,10 @@ export function Empty({ icon: Icon, title, text, action, art, tight }: { icon: L
 }
 
 // Every passing notice in Parley, one design: a glass pill with the words and a close button. On a phone they
-// rise at the foot of the screen, above the tab bar and the composer; on a computer at the bottom corner on the
-// start side (over the chat list, as in WhatsApp), above a call's bar when one is showing. At most three, the
-// newest at the foot; each goes after about four seconds, and waits while it is pointed at or focused.
+// rise at the foot of the screen, above the tab bar and the composer; on a computer and an iPad at the bottom
+// corner on the end side, the bottom right, whatever is open beside them, above the composer or a call's bar when
+// one is showing. At most three, the newest at the foot; each goes after about four seconds, and waits while it is
+// pointed at or focused.
 // A field that brings up the keyboard (as globals.css names it for the tab bar).
 const TEXT_FIELD = 'input:not([type="checkbox"], [type="radio"], [type="range"], [type="button"], [type="submit"], [type="file"], [type="color"]), textarea, [contenteditable="true"], [contenteditable=""]';
 
@@ -1348,7 +1349,7 @@ export function Toasts() {
       role="status"
       aria-live="polite"
       aria-relevant="additions text"
-      className="pointer-events-none fixed inset-x-0 bottom-[calc(max(var(--toast-lift,0px),env(safe-area-inset-bottom))+12px)] z-[60] flex flex-col items-center gap-2 px-4 transition-[bottom] duration-[280ms] ease-[cubic-bezier(0.32,0.72,0,1)] md:end-auto md:start-[92px] md:bottom-6 md:items-start md:px-0"
+      className="pointer-events-none fixed inset-x-0 bottom-[calc(max(var(--toast-lift,0px),env(safe-area-inset-bottom))+12px)] z-[60] flex flex-col items-center gap-2 px-4 transition-[bottom] duration-[280ms] ease-[cubic-bezier(0.32,0.72,0,1)] md:start-auto md:end-6 md:bottom-[calc(var(--toast-lift,0px)+24px)] md:items-end md:px-0"
     >
       <AnimatePresence initial={false}>
         {toasts.map((toast) => (

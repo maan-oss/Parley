@@ -171,9 +171,9 @@ export function BrowserPage({
       }
     >
       {/* The site's address sits in a quiet capsule, with a lock for what it is. The closer is a panel tile on the start edge, the
-          side that faces the chat. Its panel is drawn on the end edge, where the pane sits, and its chevron shows on hover: it
-          points left while the page is open (the way the page came in), and closing turns it to point right, the way the page
-          goes, as the page slides out to the right. Mirrors in right-to-left. */}
+          side that faces the chat. Its panel is drawn on the end edge, where the pane sits, and its chevron shows on hover. It
+          points right while the page is open, the way the page folds on a click; closing turns it to point left, as the page
+          slides out to the right. Mirrors in right-to-left. */}
       <div ref={head} className="flex items-center gap-2 border-b border-foreground/[0.07] px-2 pt-[calc(env(safe-area-inset-top)+8px)] pb-2.5 md:px-3 md:pt-2.5">
         <button
           type="button"
