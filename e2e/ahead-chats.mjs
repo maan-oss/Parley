@@ -92,8 +92,9 @@ async function makePoll(page, question, options, switches = [], after = async ()
 }
 const pollOf = (page, question) => page.getByRole("group", { name: question, exact: true }).last();
 
-const ctxA = await browser.newContext({ viewport: { width: 1280, height: 860 } });
-const ctxB = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+// Notifications are granted, as the other suites do, so the desktop alerts notice doesn't cover the poll's results button.
+const ctxA = await browser.newContext({ viewport: { width: 1280, height: 860 }, permissions: ["notifications"] });
+const ctxB = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, permissions: ["notifications"] });
 const A = await ctxA.newPage();
 const B = await ctxB.newPage();
 const errors = [];
