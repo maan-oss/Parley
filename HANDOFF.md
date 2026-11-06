@@ -210,7 +210,7 @@ The README's Configuration section lists every variable, its default and what it
 - Keep the sign-up and sign-in limits as they are, or relax them.
 - Whether `design/` (30 MB of masters) stays in the repository.
 - Whether to wire or delete the 12 test files that no script runs.
-- Wire or delete `hasFreshUpdates` (`lib/status.ts`), the Updates-tab dot that is not shown (section 2.1). It is a product call.
+- Decided 2026-11-06: keep `hasFreshUpdates` (`lib/status.ts`), the Updates-tab dot that is not shown (section 2.1). It stays in the code, and lint reports it as the one warning.
 - Lazy-load the photo viewer and the sticker panel: not done. The photo editor's lazy load saved about 17 KB of the chat thread's 1,056 KB. Both of these open on tap, so a lazy load needs a preload on press, or they stay static.
 - Check Postgres query plans on production-sized data. The hot queries use the right indexes on the local database (section 2.2), but it has too few rows to show what production will do.
-- The desktop alerts line (`components/parley/alerts-notice.tsx`) sits above the composer and covers the bottom right while browser alerts are undecided. It covers context menus there. The e2e suites grant notifications to avoid it. Decide whether to give it a lower layer, or move it under the Chats header as its own comment describes.
+- The desktop alerts line (`components/parley/alerts-notice.tsx`) sits above the composer and covers the bottom right while browser alerts are undecided. It covers context menus there. The e2e suites grant notifications to avoid it. Decided 2026-11-06: keep it where it is. The overlap that covered a request panel's Accept button is fixed by lifting it above the bottom bars (`components/parley/ui.tsx`, `LIFTED_BARS`), so it needs no move.
