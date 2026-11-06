@@ -29,6 +29,28 @@ const log = (ok, label, extra = "") => {
 const check = (label, promise) => promise.then(() => log(true, label), (e) => log(false, label, String(e?.message ?? e).split("\n")[0]));
 const shot = (page, name) => page.screenshot({ path: path.join(OUT, name) }).catch(() => {});
 
+// Calls the app's commit server action directly with any op, the way a modified browser could.
+async function rawCommit(page, op) {
+  return page.evaluate(async (op) => {
+    let id = null;
+    for (const s of document.querySelectorAll("script[src]")) {
+      const text = await (await fetch(s.src)).text();
+      const m = /"([0-9a-f]{40,})",\w+\.callServer,void 0,\w+\.findSourceMapURL,"commit"\)/.exec(text);
+      if (m) {
+        id = m[1];
+        break;
+      }
+    }
+    if (!id) return "no action id found";
+    const res = await fetch(location.href, {
+      method: "POST",
+      headers: { "Next-Action": id, Accept: "text/x-component", "Content-Type": "text/plain;charset=UTF-8" },
+      body: JSON.stringify([op, "e2e-raw"]),
+    });
+    return await res.text();
+  }, op);
+}
+
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox"] });
 const desk = { viewport: { width: 1280, height: 820 } };
 const ctxA = await browser.newContext(desk);
