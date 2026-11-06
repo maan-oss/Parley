@@ -80,7 +80,9 @@ const check = (label, promise) =>
 const shot = (page, name) => page.screenshot({ path: path.join(OUT, name) }).catch(() => {});
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox"] });
-const desk = { viewport: { width: 1280, height: 820 } };
+// Notifications are granted as in run.mjs: the desktop alerts line would otherwise cover the bottom right of the chat, where
+// the message to delete sits.
+const desk = { viewport: { width: 1280, height: 820 }, permissions: ["notifications"] };
 const phone = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true };
 const A = await (await browser.newContext(desk)).newPage();
 const B = await (await browser.newContext(desk)).newPage();
