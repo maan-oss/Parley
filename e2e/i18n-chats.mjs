@@ -124,9 +124,13 @@ try {
   const composerA = A.getByRole("textbox", { name: "मैसेज", exact: true });
   await check("the composer is labelled in Hindi", composerA.waitFor({ timeout: T }));
   await check("the thread is named “Omar Lugha के साथ चैट”", A.getByRole("region", { name: `${OMAR.name} के साथ चैट` }).waitFor({ timeout: T }));
-  for (const name of ["वीडियो कॉल", "वॉइस कॉल", "चैट में खोजें", "चैट के विकल्प", "अटैच करें", "इमोजी और स्टिकर", "वॉइस मैसेज रिकॉर्ड करें"]) {
+  for (const name of ["वीडियो कॉल", "वॉइस कॉल", "चैट के विकल्प", "अटैच करें", "इमोजी और स्टिकर", "वॉइस मैसेज रिकॉर्ड करें"]) {
     await check(`thread button “${name}”`, A.getByRole("button", { name, exact: true }).first().waitFor({ timeout: T }));
   }
+  // Search is in the chat's More menu on every size (commit b15ade3a), not a header key.
+  await A.getByRole("button", { name: "चैट के विकल्प", exact: true }).first().click();
+  await check("Search is in the More menu as “खोजें”", A.getByRole("menuitem", { name: "खोजें", exact: true }).waitFor({ timeout: T }));
+  await A.keyboard.press("Escape");
   await composerA.fill("नमस्ते ओमर");
   await A.getByRole("button", { name: "भेजें", exact: true }).click();
   await check("Asha's message is sent", A.locator("div[id^='m-']").filter({ hasText: "नमस्ते ओमर" }).first().waitFor({ timeout: T }));
