@@ -13,10 +13,18 @@ import { ageGate } from "@/lib/age";
 import type { Key, Lang } from "@/lib/i18n";
 import type { Vars } from "@/lib/i18n/types";
 import type { Failure } from "@/lib/i18n/errors";
-import { ActionButton, CharCount, CopyButton, fadeFast, HoldButton, Logo, nearLimit, popSpring, Reveal, Segmented, Spinner, useShake } from "./ui";
+import { ActionButton, Button, CharCount, CopyButton, fadeFast, HoldButton, Logo, nearLimit, popSpring, Reveal, Segmented, Spinner, useShake } from "./ui";
 import { LinkWithCode } from "./link-with-code";
 import { useI18n } from "./i18n";
 import { LanguageButton } from "./language-picker";
+import { SimOptions } from "./sim-gate";
+import { canListSims, requestSimAccess, simStatus, type SimStatus } from "@/lib/native/sim";
+
+// An Indian mobile as typed, with or without +91 or 0. A rough check that decides whether sign-up asks which SIM has the
+// number; the server settles the binding from the stored number.
+function isIndianTyped(typed: string): boolean {
+  return /^(91|0)?[6-9]\d{9}$/.test(typed.replace(/\D/g, ""));
+}
 
 // The bot check (Cloudflare Turnstile) is shown only when the server has it set up (botCheckSiteKey). Each token works
 // once, so the check is reset after every refused try.
@@ -128,7 +136,7 @@ async function askAdding<T>(mode: "up" | "in" | "recover", input: object): Promi
 // `create` opens on Create account (a contact link's Create account button). `adding`: the screen is opened over the app to add
 // another account (components/parley/accounts.tsx): the account signed in stays, nothing kept on the device is touched, and
 // `onAdded` takes over once the new one is in.
-export function AuthScreen({ linkToken = null, create = false, adding }: { linkToken?: string | null; create?: boolean; adding?: { onAdded: (created: boolean) => void; onCode?: () => void } }) {
+export function AuthScreen({ linkToken = null, create = false, adding, endedNote = false }: { linkToken?: string | null; create?: boolean; endedNote?: boolean; adding?: { onAdded: (created: boolean) => void; onCode?: () => void } }) {
   const { t, lang, setLang, errorText } = useI18n();
   const [mode, setMode] = useState<Mode>(linkToken ? "link" : create ? "up" : "in");
   const [busy, setBusy] = useState(false);
@@ -197,6 +205,35 @@ export function AuthScreen({ linkToken = null, create = false, adding }: { linkT
   const [name, setName] = useState("");
   const [handle, setHandle] = useState("");
   const [phone, setPhone] = useState("");
+  // On the Android app an Indian number is tied to a SIM (lib/session-policy.ts), so sign-up asks which SIM has it, before
+  // the account is made. Where the phone can't list its SIMs, nothing is asked here.
+  const [simRead, setSimRead] = useState<SimStatus | null>(null);
+  const [simPick, setSimPick] = useState<string | null>(null);
+  const indianTyped = isIndianTyped(phone);
+  const simAsked = mode === "up" && indianTyped && canListSims();
+  useEffect(() => {
+    if (!simAsked) return;
+    let live = true;
+    simStatus()
+      .then((s) => {
+        if (!live) return;
+        setSimRead(s);
+        setSimPick((cur) => (s.sims.length === 1 ? s.sims[0].id : s.sims.some((x) => x.id === cur) ? cur : null));
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [simAsked]);
+  const allowSims = async () => {
+    try {
+      const s = await requestSimAccess();
+      setSimRead(s);
+      if (s.sims.length === 1) setSimPick(s.sims[0].id);
+    } catch {
+      // The same screen stays.
+    }
+  };
   const [birthDate, setBirthDate] = useState("");
   const [password, setPassword] = useState("");
   const [code, setCode] = useState("");
@@ -372,7 +409,7 @@ export function AuthScreen({ linkToken = null, create = false, adding }: { linkT
         return done();
       }
       if (mode === "up") {
-        const upInput = { name, handle, password, phone, birthDate, region: browserRegion() ?? undefined, language: lang, botToken: botToken.current };
+        const upInput = { name, handle, password, phone, birthDate, region: browserRegion() ?? undefined, language: lang, botToken: botToken.current, sim: simPick ?? undefined };
         const res = adding ? await askAdding<Awaited<ReturnType<typeof signUp>>>("up", upInput) : await signUp(upInput);
         if (!res.ok) return turnedDown(res);
         setCreated(true);
@@ -485,6 +522,12 @@ export function AuthScreen({ linkToken = null, create = false, adding }: { linkT
           </motion.div>
         )}
       </AnimatePresence>
+
+      {endedNote && mode === "in" && (
+        <p role="status" className="mt-4 rounded-2xl border border-border px-4 py-3 text-[14px] leading-relaxed text-muted-foreground">
+          {t("auth.session.signedOut")}
+        </p>
+      )}
 
       {mode !== "recover" && (
         <Segmented
@@ -608,7 +651,27 @@ export function AuthScreen({ linkToken = null, create = false, adding }: { linkT
         <AnimatePresence initial={false}>
           {mode === "up" && (
             <Reveal key="phone">
-              <TextField id="auth-phone" label={t("auth.field.phone")} value={phone} onChange={edit("phone", setPhone)} inputMode="tel" autoComplete="tel" error={words(problems.phone)} shake={tries.phone} />
+              <TextField id="auth-phone" label={t("auth.field.phone")} value={phone} onChange={edit("phone", setPhone)} inputMode="tel" autoComplete="tel" error={words(problems.phone)} shake={tries.phone} hint={t("auth.field.phoneHint")} />
+              {simAsked && simRead && (
+                <div className="mt-3 rounded-2xl border border-border p-4">
+                  {simRead.permission !== "granted" ? (
+                    <>
+                      <p className="text-[14px] text-muted-foreground">{t("auth.sim.noPermission")}</p>
+                      <Button variant="glass" className="mt-3 w-full" onClick={() => void allowSims()}>
+                        {t("auth.sim.allowPhone")}
+                      </Button>
+                    </>
+                  ) : simRead.sims.length === 0 ? (
+                    <p className="text-[14px] text-muted-foreground">{t("auth.sim.missingBody")}</p>
+                  ) : (
+                    <>
+                      <p id="auth-sim-title" className="text-[15px] font-semibold">{t("auth.sim.pick")}</p>
+                      <p className="mb-3 mt-1 text-[13px] text-muted-foreground">{t("auth.sim.pickHint")}</p>
+                      <SimOptions sims={simRead.sims} value={simPick} onChange={setSimPick} labelledBy="auth-sim-title" />
+                    </>
+                  )}
+                </div>
+              )}
             </Reveal>
           )}
           {mode === "in" && needsCode && (

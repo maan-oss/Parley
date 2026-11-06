@@ -1,6 +1,6 @@
 # Parley: handoff
 
-Status at 4 November 2026. Branch `polish-pass`, committed locally, not pushed. Parley is not live.
+Status at 6 November 2026. Branch `polish-pass`, committed locally, not pushed. Parley is not live.
 
 This file has two readers. Section 1 is the owner's list: what must be done, by you, before launch. Section 2 is for the engineer who picks the code up: what was verified, what is open, and how the system is laid out. The README covers setup, configuration and the limits in detail.
 
@@ -30,6 +30,11 @@ Nothing here has been done for you. Creating accounts, entering payment details 
 - [ ] **Counsel review.** Have a lawyer read the Terms, the Privacy policy, the Grievance page and the age wording (13 and over, as you specified) against India, Australia and the US, including the WhatsApp and Telegram import feature. Ask specifically whether India's rules require the data to be stored in India: the database and the VMs will be in Mumbai, but R2 cannot be pinned to India (section 3). The compliance notes are in the Project "Better" document `parley-compliance-and-import-2026-11-02.md`. They are notes for counsel, not legal advice.
 - [ ] **Translations.** All 68 languages were machine-assisted. Have native speakers check them, or launch with English as the default and label the rest.
 - [ ] **Rate limits and wording.** Sign-up, sign-in and recovery have limits (per address and per network, plus the bot check). If your public wording promises no caps, make it say these exist to stop abuse.
+- [ ] **SIM binding: counsel.** India's Department of Telecommunications direction of 28 November 2025, as reported in PIB release PRID 2197146, asks messaging apps to stay tied to the SIM in the phone and to sign web and desktop sessions out at least every six hours. Ask counsel three things: whether Parley is a "major" app-based communication provider under it; the real compliance dates (as reported, the 90-day implementation window would have closed around late February 2026, so check whether it applies now); and what the order itself says. The order was not read: its link returned the press release. Notes: `claude/sim-binding-compliance-2026-11-06.md` in the Project "Better".
+- [ ] **SIM binding: phone number.** A phone number is optional at sign-up, so an account without one is not tied to a SIM. Decide whether Indian accounts must give a number.
+- [ ] **SIM binding: web password sign-in.** The sign-in screen tells a browser to link from the app once its six hours run out, but the password form still works on the web and is not tied to a SIM. Decide whether that is acceptable, or whether browser sign-in must go through the app.
+- [ ] **SIM binding: iPhone.** Apple has no public API that says which SIM is in the phone, so the iPhone app has no SIM check. Decide whether to accept that gap, or to limit iPhone use for Indian accounts.
+- [ ] **SIM binding: existing users.** Sessions that already exist become browser sessions, so most people sign in once more after the deploy. An Android app keeps its 90-day session only after it has the update that adds the ParleyApp mark to its user agent; until then its sessions run six hours. Tell users before release.
 
 ### Security and history
 
@@ -42,6 +47,8 @@ Nothing here has been done for you. Creating accounts, entering payment details 
 - [ ] The engineer runs the checks in section 2.3 on one staging VM first.
 - [ ] **Link sheet on phones.** A tap on an outside link asks "Are you sure you want to open this?" in a small popup first (components/parley/link-sheet.tsx). The popup shows the site's own icon. The server fetches it through `/site-icon` (app/site-icon and `siteIconFor` in lib/server/link-preview.ts): guarded like link previews, cached for a day, and off when the sender's Link previews setting is off. A look-alike link shows its warning and no icon. The Android plugin has no new method, so the native side is unchanged, but the web code changed, so the Android app needs the usual rebuild. No Android SDK was available when this was written, so that build has not been run. On an Android phone check: a chat link shows the popup; Open opens the browser sheet over Parley; Cancel closes it; a look-alike link shows the warning with Open anyway; a map link opens the maps app. On an iPhone check Open and Cancel, that a site with an icon shows it, and that a site without one shows the globe. The new question is machine-translated in every language; a native speaker should review it.
 - [ ] **iPhone and iPad browser pane and layout (built on a Mac, never compiled here).** A link opened on the iPhone or iPad now shows in an in-app browser pane instead of Safari. The code is ios/App/App/ParleyBrowserPlugin.swift (a WKWebView placed over the pane's open space), registered in MainViewController.swift and added to ios/App/App.xcodeproj. The web side is components/parley/browser-pane.tsx and components/parley/chats-frame.tsx. No Mac or Xcode was available, so the Swift file has not been built. On a Mac: open ios/App in Xcode, build for an iPhone and an iPad simulator, and fix any compile error in ParleyBrowserPlugin.swift first. Then check on an iPad in landscape and portrait, and on an iPhone Duo (folded, open, and half-folded): a chat link shows the popup; Open slides the chat to the left over the list and brings the page in from the right, in 0.4 seconds on the same curve as the web side (the native slide is UIViewPropertyAnimator with UICubicTimingParameters, new in this change and not compiled); the close tile on the pane's start edge slides the page back (its panel glyph shows the chevron on hover or keyboard focus, and always on a touch screen, which has no hover; the chevron points right while the page is open, the way it folds on a click, and turns left as it closes, the way the page leaves, with a clear gap between the chevron and the line, and the line moves with the chevron, on the pane's 0.4-second curve; the owner should check on the iPad that the chevron reads as a control and turns as the page slides away; on a keyboard Esc does the same) and the chat slides back to the list, which keeps its width underneath, so its avatars never disappear; check that the chat's edge and the page's edge meet while they move, and that tapping the same link again while the page slides away brings it back; turning the device or folding and unfolding moves the page to fit. On an iPhone in portrait the page covers the chat. Check that a link to a phone number or an app store page leaves for the system, and that a page that opens a new window stays in the pane. The layout change: a window 744px wide and up that is 600px tall and up now shows the list beside the chat (it was 900px wide before). A desktop window in that size range changes too. Android is unchanged. The web cannot see an iPhone Duo's hinge: the pane works from the width and height of the window, so if the hinge crosses the page, the native side would need to read the fold (UIHingeInteraction or the reserved region), which is not done.
+- [ ] **Android SIM check: build it.** The plugin (`android/app/src/main/java/app/parley/messenger/ParleySimPlugin.java`) has not been compiled: no Android SDK was available, and javac reported only the missing SDK symbols. Build the app, fix any error, and check whether Play asks for a declaration for `READ_PHONE_STATE`. If it does, make it.
+- [ ] **Android SIM check: test on phones.** Use a dual-SIM phone with the account's number on SIM 2, an eSIM-only phone, and a phone with no SIM. Check: the SIM choice appears on sign-up with an Indian number; the cover appears when the tied SIM is removed, within a minute or on return to the app; an account with a non-Indian number is never covered; refusing phone access shows the allow screen, and allowing it clears the screen. None of this runs in the e2e suite (section 2.7).
 - [ ] Merge `polish-pass` into `main` after you have reviewed it. Nothing is pushed yet.
 - [ ] Deploy to production. Then run `npm run test:e2e` against the live address using a throwaway database. Make a group call and a call link across two networks.
 
@@ -101,6 +108,7 @@ Ordered by risk.
 13. **Test a call across two networks**, and a call on a phone that switches from Wi-Fi to mobile data.
 14. **Bump to share** is untested on real phones.
 15. **iOS.** The iOS project has no signing team set, and its code has not been compiled. Build on a Mac. The browser pane (ParleyBrowserPlugin.swift, see section 1) is new and uncompiled too, and the Xcode project lists it by hand: a file added to the project must also appear in its target's Sources list. The Capacitor shell also needs the iOS scene-based lifecycle before Apple's next SDK requires it (reported by the research, not checked).
+16. **SIM binding on a device.** Compile `ParleySimPlugin.java` and run the gate on a dual-SIM phone and an eSIM-only phone (section 1, Launch). The gate's logic is not run by any e2e suite. If the device checks find a problem, stub the native globals that `lib/native/plugin.ts` reads and cover the gate in a suite.
 
 ### 2.4 Architecture in brief
 
@@ -125,6 +133,37 @@ Ordered by risk.
 ### 2.6 Local artifacts (not in git)
 
 `data/` (about 2.8 GB of blobs and test media), `.next/` (the build) and `tsconfig.tsbuildinfo` are safe to delete. The app recreates them. `node_modules/` can stay.
+
+### 2.7 SIM binding and session lifetimes
+
+What the rule asks, as reported in PIB release PRID 2197146. The order itself was not read. A web or desktop session must sign out no later than six hours after it starts, and come back through a QR re-link from the app. The account stays linked to the SIM in the phone it was registered on. The reported timings are 90 days to implement and 120 days to report, and the rule covers "major" app-based communication providers. The options, the research and the open questions are in the Project "Better" note `claude/sim-binding-compliance-2026-11-06.md`.
+
+How it is built:
+
+- **Session lifetime.** `lib/session-policy.ts` holds the policy. A browser session lasts six hours; an app session keeps its 90 days. The kind is set when the session is made, from the user agent. The Android and iOS shells append ` ParleyApp` (`capacitor.config.ts`).
+- **Enforced on each request.** `lookupSession` (`lib/server/accounts.ts`) removes an expired session. `proxy.ts` sends an expired browser to `/welcome?ended=1`, and the sign-in screen says why. A session removed another way, such as a sign-out elsewhere, goes to `/welcome` with no note, as before. The e2e suites wait for that address, so the two are kept apart.
+- **Tie to a SIM.** `sessions.sim` and `sessions.kind` are added in `lib/server/db.ts`. Legacy rows get kind `web`, so existing sessions take the six-hour limit. Sign-up can carry the SIM the number is on. `simBinding()` and `bindSim()` (`app/actions.ts`) read and set it. The tie is made once; `bindSimToSession` does nothing if a SIM is already set.
+- **Android check.** `ParleySimPlugin.java` asks for READ_PHONE_STATE, lists the active subscriptions with `SubscriptionManager`, uses the subscription id as the identity, and flags an eSIM from Android 9. It is registered in `MainActivity.java`, and the permission is in the manifest.
+- **The gate.** `components/parley/sim-gate.tsx`, mounted in `app/(app)/layout.tsx` outside the app lock. It checks when the app opens, every 60 seconds, and when the app comes back to the front. If the tied SIM is not reported, an inert dialog covers the app, so nothing under it takes a click. A browser, an iPhone, and an app whose plugin cannot list SIMs have nothing to check, so nothing is drawn over them. A failed check leaves the cover as it was.
+- **Sign-up.** For an Indian number in the Android app, the form shows the phone's SIMs as a choice (`SimOptions`). The hint is `auth.field.phoneHint`.
+- **Policy helpers.** `isIndianMobile` (a stored number of 91 and ten digits from 6 to 9), `simReported`, and `validSimId` are in `lib/session-policy.ts`.
+
+Verification (6 November 2026):
+
+- `e2e/sim-binding-unit.mjs`: 33 checks, in `test:unit`. It uses the real `storedFromTyped`, so the typed forms are checked against what the server stores.
+- `e2e/sim-session.mjs`: 4 checks, all passing. It ages sessions in the database. A browser at seven hours is signed out, with the reason shown. A browser at five hours stays in. The app at seven hours stays in.
+- `npm run test:e2e` (the full chain) and the lint run are in the table in 2.2.
+- `tsc --noEmit` and ESLint on the changed files pass. The production build passes.
+- The new strings are in `lib/i18n/ns/auth.ts` and in every language file. `e2e/i18n-coverage.mjs` passes. The translations are machine-assisted and need a native reviewer.
+
+Not verified, and known gaps:
+
+- The Android plugin is not compiled and has not run on a phone (item 16 in 2.3).
+- The gate's logic has no e2e test. Only the policy is unit-tested.
+- The iPhone has no SIM check, because Apple has no public API for it.
+- Incoming-call screens are rendered outside the gate, so a call can still ring while the cover is up. Check this on a device.
+- Web password sign-in is not tied to a SIM (section 1 and section 6).
+- An existing install gets the six-hour limit until it updates to the build that adds the `ParleyApp` mark.
 
 ## 3. Hosting
 
@@ -209,6 +248,10 @@ The README's Configuration section lists every variable, its default and what it
 - Whether data must stay in India (counsel), given R2 cannot be pinned there.
 - Keep the sign-up and sign-in limits as they are, or relax them.
 - Whether `design/` (30 MB of masters) stays in the repository.
+- SIM binding: is Parley a "major" app-based communication provider under the rule, and what are the real dates (counsel, section 1).
+- SIM binding: require a phone number for Indian accounts, or leave it optional (section 1).
+- SIM binding: accept the iPhone gap, or limit iPhone use for Indian accounts (section 1).
+- SIM binding: bind web password sign-in as well, or keep only the six-hour browser limit (section 1).
 - Decided 2026-11-06: `hasFreshUpdates` (`lib/status.ts`, the Updates-tab dot that was never shown) is deleted. Nothing called it.
 - Lazy-load the photo viewer and the sticker panel: not done. The photo editor's lazy load saved about 17 KB of the chat thread's 1,056 KB. Both of these open on tap, so a lazy load needs a preload on press, or they stay static.
 - Check Postgres query plans on production-sized data. The hot queries use the right indexes on the local database (section 2.2), but it has too few rows to show what production will do.

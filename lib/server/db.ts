@@ -48,6 +48,10 @@ export const SCHEMA = `
     last_seen BIGINT NOT NULL
   );
   CREATE INDEX IF NOT EXISTS sessions_user ON sessions(user_id);
+  -- Whether a session is a browser's or the Android app's (lib/session-policy.ts), and the SIM an app session is tied to.
+  -- Rows from before this are treated as browsers' sessions, which now end at six hours: each person signs in again once.
+  ALTER TABLE sessions ADD COLUMN IF NOT EXISTS kind TEXT NOT NULL DEFAULT 'web';
+  ALTER TABLE sessions ADD COLUMN IF NOT EXISTS sim TEXT;
 
   CREATE TABLE IF NOT EXISTS docs (
     user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,

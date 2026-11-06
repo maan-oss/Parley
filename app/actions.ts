@@ -19,6 +19,8 @@ import {
   userRow,
   userRowByHandle,
   usersByPhones,
+  bindSimToSession,
+  simOfSession,
 } from "@/lib/server/accounts";
 import { forgetDoc, readDoc, writeDoc } from "@/lib/server/docs";
 import { CHANNELS, acceptMatch, listen as listenFor, rechannel as rechannelFor, report as reportFrom, stopListening } from "@/lib/server/bump";
@@ -134,6 +136,7 @@ import type { AuthenticationResponseJSON, PublicKeyCredentialCreationOptionsJSON
 import type { GroupKeyRow, SealedSignal } from "@/lib/protocol";
 import type { CallMedia, LinkPreview, Message, State, Status, User } from "@/lib/types";
 import { matchForms, readingCountries, storedFromTyped } from "@/lib/server/phone";
+import { isIndianMobile, sessionKindOf, validSimId } from "@/lib/session-policy";
 import { contactLinkFor, openByContactLink } from "@/lib/server/contact-links";
 
 // A refusal has English text in `error`, and a `code` (with `vars`) when the errors namespace has words for it,
@@ -142,10 +145,13 @@ export type Result<T = object> = ({ ok: true } & T) | Failure;
 
 // Signs this browser in. The account joins the others signed in here (lib/server/wallet.ts) and becomes the active one; an
 // account that is signed in here already becomes active with the session it has. A guest's session stands alone.
-async function startSession(userId: string) {
+// The Android app says which SIM it is signed in with (`sim`), and its session stays tied to it (lib/session-policy.ts). A
+// browser's session ends after six hours.
+async function startSession(userId: string, sim: string | null = null) {
   if (!isGuestId(userId) && (await activateHeld(userId))) return;
-  const device = deviceLabel((await headers()).get("user-agent") ?? "");
-  const token = await createSession(userId, device);
+  const ua = (await headers()).get("user-agent") ?? "";
+  const device = deviceLabel(ua);
+  const token = await createSession(userId, device, sessionKindOf(ua), sim);
   if (isGuestId(userId)) (await cookies()).set(SESSION_COOKIE, token, cookieOptions(await cookieSecure(), SESSION_DAYS * 86_400));
   else await adoptSession(token, userId);
 }
@@ -155,6 +161,27 @@ async function startSession(userId: string) {
 async function requireUser(): Promise<string | null> {
   const id = await currentUserId();
   return id && !isGuestId(id) ? id : null;
+}
+
+// The Android app's SIM check (components/parley/sim-gate.tsx). `app` says whether this session is the app's; `required` is
+// whether the account's number is an Indian mobile, which is tied to a SIM (lib/session-policy.ts); `sim` is the SIM this
+// session is tied to, if one was reported.
+export async function simBinding(): Promise<Result<{ app: boolean; required: boolean; sim: string | null }>> {
+  const session = await currentSession();
+  const row = session ? await simOfSession(session.sessionId) : undefined;
+  if (!row) return failure("session.signInAgain");
+  return { ok: true, app: row.kind === "app", required: isIndianMobile(row.phone), sim: row.sim };
+}
+
+// Ties the app's session to the SIM the phone reports. Once a session has a SIM, it keeps it: a different SIM needs a new
+// sign-in. Returns the SIM the session is tied to now.
+export async function bindSim(sim: string): Promise<Result<{ sim: string | null }>> {
+  const session = await currentSession();
+  const row = session ? await simOfSession(session.sessionId) : undefined;
+  if (!session || !row || row.kind !== "app" || !validSimId(sim)) return failure("session.signInAgain");
+  await bindSimToSession(session.sessionId, sim);
+  const bound = await simOfSession(session.sessionId);
+  return { ok: true, sim: bound?.sim ?? null };
 }
 
 // The signed-in person or a guest: for what a call link's call needs (joining it, its media and keys, and the state the
@@ -237,7 +264,7 @@ async function settleLanguage(userId: string, picked: unknown) {
 }
 
 // `language` is the one on screen while signing up; the new account starts with it.
-export async function signUp(input: { name: string; handle: string; password: string; phone: string; birthDate?: string; region?: string; language?: string; botToken?: string }): Promise<Result<{ recoveryCode: string }>> {
+export async function signUp(input: { name: string; handle: string; password: string; phone: string; birthDate?: string; region?: string; language?: string; botToken?: string; sim?: string }): Promise<Result<{ recoveryCode: string }>> {
   // Accounts from one address are limited, so the sign-up form can't be used to try phone numbers one after another.
   const address = clientAddress(await headers());
   if (!(await admitSignUp(address))) return failure("auth.tooManyAttempts", { count: 60 });
@@ -280,13 +307,13 @@ export async function signUp(input: { name: string; handle: string; password: st
     return true;
   });
   if (made !== true) return made;
-  await startSession(id);
+  await startSession(id, validSimId(input.sim) ? input.sim : null);
   await rememberLanguage(language);
   return { ok: true, recoveryCode };
 }
 
 // `language` is set only when the person picked one on the sign-in screen; it then becomes the account's.
-export async function signIn(input: { handle: string; password: string; code?: string; language?: string; botToken?: string }): Promise<Result<{ needsCode?: boolean }>> {
+export async function signIn(input: { handle: string; password: string; code?: string; language?: string; botToken?: string; sim?: string }): Promise<Result<{ needsCode?: boolean }>> {
   const handle = input.handle.trim().toLowerCase();
   const key = `signin:${handle}`;
   // Counted before the password is checked, so a burst of guesses can't all get past the limit together.
@@ -302,7 +329,7 @@ export async function signIn(input: { handle: string; password: string; code?: s
     if (!(await spendTotp(row.id, row.totp_secret, input.code))) return failure("auth.codeWrong");
   }
   await clearAttempts(key);
-  await startSession(row.id);
+  await startSession(row.id, validSimId(input.sim) ? input.sim : null);
   await settleLanguage(row.id, input.language);
   return { ok: true };
 }
@@ -529,8 +556,9 @@ export async function deviceLinkStatus(): Promise<{ state: DeviceLinkState; deci
   if (out.state !== "approved") return { state: out.state };
   const refused = await mayJoin(out.userId);
   if (refused) return { state: "refused", problem: refused };
-  const device = deviceLabel((await headers()).get("user-agent") ?? "");
-  if (!(await activateHeld(out.userId))) await adoptSession(await createSession(out.userId, device), out.userId);
+  const ua = (await headers()).get("user-agent") ?? "";
+  const device = deviceLabel(ua);
+  if (!(await activateHeld(out.userId))) await adoptSession(await createSession(out.userId, device, sessionKindOf(ua)), out.userId);
   await rememberLanguage(await accountLanguage(out.userId));
   linked(out.userId, out.id, device);
   return { state: "approved" };

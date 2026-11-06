@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { SESSION_COOKIE, SESSION_DAYS, cookieOptions, sessionFromToken, userRow } from "@/lib/server/accounts";
+import { SESSION_COOKIE, SESSION_DAYS, cookieOptions, lookupSession, userRow } from "@/lib/server/accounts";
 import { WALLET_COOKIE, sessionsOf } from "@/lib/server/wallet-cookie";
 import { isOperator } from "@/lib/server/operators";
 import { one } from "@/lib/server/pg";
@@ -19,7 +19,10 @@ const NOT_FOUND = "/not-found-page";
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const token = request.cookies.get(SESSION_COOKIE)?.value;
-  const session = token ? await sessionFromToken(token) : undefined;
+  // One lookup: a session that has run out is removed by it, and the sign-in redirect below says why (ranOut).
+  const found = token ? await lookupSession(token) : null;
+  const session = found && found !== "ranOut" ? found.row : undefined;
+  const ranOut = found === "ranOut";
   const document = request.method === "GET" && !request.headers.get("rsc") && (request.headers.get("accept") ?? "").includes("text/html");
 
   // The active account's session has ended (signed out elsewhere, or run out) while another account is still signed in on this
@@ -51,7 +54,9 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(new URL(linkId ? `/guest/${linkId}` : "/welcome", request.url));
   }
   if (pathname === "/" && document && session) return NextResponse.redirect(new URL("/chats", request.url));
-  if (document && !session && pathname !== "/") return NextResponse.redirect(new URL("/welcome", request.url));
+  // A browser whose six hours ran out (lib/session-policy.ts) is sent to the sign-in screen saying why. A session that was
+  // signed out or removed elsewhere is sent there with no note, as before.
+  if (document && !session && pathname !== "/") return NextResponse.redirect(new URL(ranOut ? "/welcome?ended=1" : "/welcome", request.url));
   return NextResponse.next();
 }
 

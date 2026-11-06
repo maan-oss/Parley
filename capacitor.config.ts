@@ -45,6 +45,10 @@ const config: CapacitorConfig = {
     // When the server can't be reached and the app has nothing kept to open from (its first launch without a network).
     errorPath: "offline.html",
   },
+  // The app's sessions are told apart from a browser's by this mark in the user agent (lib/session-policy.ts APP_MARK): a
+  // browser's session ends after six hours, the app keeps its own.
+  android: { appendUserAgent: " ParleyApp" },
+  ios: { appendUserAgent: " ParleyApp" },
 };
 
 export default config;

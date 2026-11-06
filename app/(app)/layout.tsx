@@ -15,6 +15,7 @@ import { LiveLocationSharer } from "@/components/parley/live-location";
 import { NativePush } from "@/components/parley/native-push";
 import { IncomingFiles } from "@/components/parley/incoming-files";
 import { AppLockGate } from "@/components/parley/app-lock-gate";
+import { SimGate } from "@/components/parley/sim-gate";
 import { CallbackReminders } from "@/components/parley/call-reminder-cards";
 import { DueReminders } from "@/components/parley/reminder-cards";
 import { FeaturesProvider } from "@/components/parley/features";
@@ -49,9 +50,11 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
       {fromDevice && <script id="parley-shell" dangerouslySetInnerHTML={{ __html: DEVICE_COPY_SCRIPT }} />}
       <AppProvider initial={state} expect={userId}>
         <FeaturesProvider value={{ giphy: giphyOn() }}>
-          <AppLockGate>
-            <AppShell>{children}</AppShell>
-          </AppLockGate>
+          <SimGate>
+            <AppLockGate>
+              <AppShell>{children}</AppShell>
+            </AppLockGate>
+          </SimGate>
         </FeaturesProvider>
         <IncomingCall />
         <IncomingGroupCall />

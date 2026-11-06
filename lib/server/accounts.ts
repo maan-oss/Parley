@@ -6,6 +6,7 @@ import { randomToken, sha256 } from "./security";
 import { dropSessions, isOnline } from "./bus";
 import { businessCards } from "./business";
 import type { SealedProfile, User, Visibility } from "../types";
+import { sessionEnded, type SessionKind } from "../session-policy";
 
 // The viewer's copy of each of these people's profile keys (lib/server/profile-keys.ts), for the current key only. Read here
 // rather than there, so this module needn't load that one's.
@@ -185,11 +186,13 @@ export function deviceLabel(userAgent: string): string {
   return `${browser} on ${os}`;
 }
 
-export async function createSession(userId: string, device: string): Promise<string> {
+// `kind` says whether this is a browser's session (six hours) or the Android app's (lib/session-policy.ts); `sim` is the SIM the
+// app's session is tied to, when the app reported one.
+export async function createSession(userId: string, device: string, kind: SessionKind = "web", sim: string | null = null): Promise<string> {
   const token = randomToken();
   const now = Date.now();
   const id = randomToken().slice(0, 22);
-  await run("INSERT INTO sessions (token_hash, id, user_id, device, created_at, last_seen) VALUES (?, ?, ?, ?, ?, ?)", [sha256(token), id, userId, device, now, now]);
+  await run("INSERT INTO sessions (token_hash, id, user_id, device, created_at, last_seen, kind, sim) VALUES (?, ?, ?, ?, ?, ?, ?, ?)", [sha256(token), id, userId, device, now, now, kind, sim]);
   // The person's other devices hear about it (Security notifications), once the sign-in has gone through.
   void import("./sign-in-alert").then((m) => m.alertNewSignIn(userId, id, device));
   return token;
@@ -200,16 +203,26 @@ interface SessionRow {
   user_id: string;
   created_at: number;
   last_seen: number;
+  kind: SessionKind;
+}
+
+// What a token is: a live session, one that has run out (its lifetime passed, now removed), or nothing (never made, or signed
+// out and removed). The proxy tells a run-out apart, so the sign-in screen can say why.
+export type SessionLookup = { row: SessionRow } | "ranOut" | null;
+
+export async function lookupSession(token: string): Promise<SessionLookup> {
+  const row = await one<SessionRow>("SELECT id, user_id, created_at, last_seen, kind FROM sessions WHERE token_hash = ?", [sha256(token)]);
+  if (!row) return null;
+  if (sessionEnded(row.kind, row.created_at)) {
+    await run("DELETE FROM sessions WHERE id = ?", [row.id]);
+    return "ranOut";
+  }
+  return { row };
 }
 
 export async function sessionFromToken(token: string): Promise<SessionRow | undefined> {
-  const row = await one<SessionRow>("SELECT id, user_id, created_at, last_seen FROM sessions WHERE token_hash = ?", [sha256(token)]);
-  if (!row) return undefined;
-  if (Date.now() - row.created_at > SESSION_DAYS * 86_400_000) {
-    await run("DELETE FROM sessions WHERE id = ?", [row.id]);
-    return undefined;
-  }
-  return row;
+  const found = await lookupSession(token);
+  return found && found !== "ranOut" ? found.row : undefined;
 }
 
 // The signed-in person for this request, or null. Refreshes the device's last-active time now and then.
@@ -284,8 +297,23 @@ export async function revokeOtherDevices(userId: string, keepSessionId: string):
 
 // Whether a session is still signed in (not revoked, not expired). The live stream checks this as it beats.
 async function sessionAlive(sessionId: string): Promise<boolean> {
-  const row = await one<{ created_at: number }>("SELECT created_at FROM sessions WHERE id = ?", [sessionId]);
-  return !!row && Date.now() - row.created_at <= SESSION_DAYS * 86_400_000;
+  const row = await one<{ created_at: number; kind: SessionKind }>("SELECT created_at, kind FROM sessions WHERE id = ?", [sessionId]);
+  return !!row && !sessionEnded(row.kind, row.created_at);
+}
+
+// The session's kind, the SIM it is tied to (the Android app only) and the account's number, for the SIM check
+// (app/actions.ts simBinding). Undefined when the session is gone.
+export async function simOfSession(sessionId: string): Promise<{ kind: SessionKind; sim: string | null; phone: string | null } | undefined> {
+  const row = await one<{ kind: SessionKind; sim: string | null; phone: string | null }>(
+    "SELECT s.kind, s.sim, u.phone FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.id = ?",
+    [sessionId],
+  );
+  return row ?? undefined;
+}
+
+// Ties an app session to a SIM, once: a session already tied to one keeps it (a different SIM means signing in again).
+export async function bindSimToSession(sessionId: string, sim: string): Promise<void> {
+  await run("UPDATE sessions SET sim = ? WHERE id = ? AND sim IS NULL", [sim, sessionId]);
 }
 
 // The accounts whose number is one of these (digits only, as they were signed up with). Used to find people among a
