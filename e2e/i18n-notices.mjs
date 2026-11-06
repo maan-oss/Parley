@@ -208,7 +208,11 @@ try {
   await B.goto(`${groupUrl}/info`);
   await B.getByText("Quitter le groupe", { exact: true }).click();
   const exitSheet = B.getByRole("dialog", { name: "Quitter ce groupe\u00a0?" });
+  // The leave is a server action on the info page. Wait for its answer before the page moves on: a navigation would cancel
+  // the request, and Ben would never leave.
+  const left = B.waitForResponse((r) => r.request().method() === "POST" && r.url().startsWith(`${groupUrl}/info`), { timeout: T });
   await exitSheet.getByRole("button", { name: "Quitter le groupe", exact: true }).click();
+  await left;
   await B.goto(groupUrl);
   await check("Ben's line: Vous avez quitté le groupe (you left)", line(B, "Vous avez quitté le groupe").waitFor({ timeout: T }));
   log((await lines(B).filter({ hasText: "Vous avez quitté le groupe" }).count()) === 1, "Ben's copy has one line for his leaving, not two");
