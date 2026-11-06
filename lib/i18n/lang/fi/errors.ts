@@ -56,6 +56,8 @@ export const fi: Translation<typeof en> = {
   "accounts.family": "Perhesäännöt eivät salli muita tilejä tällä laitteella.",
   "accounts.notHere": "Tämä tili ei ole enää kirjautuneena tällä laitteella.",
   "auth.nameMissing": "Lisää nimenne.",
+  "auth.phoneRequired": "Lisää puhelinnumerosi. Intiassa luotuihin tileihin se tarvitaan.",
+  "auth.linkFromApp": "Tämä tili kirjautuu selaimeen vain linkillä puhelimesi Parley-sovelluksesta. Avaa Parley siellä ja yhdistä sitten tämä selain.",
   "auth.handleInvalid": "Käyttäjätunnuksessa voi olla 3–24 kirjainta, numeroa, pistettä tai alaviivaa.",
   "auth.passwordShort": "Käytä salasanassa vähintään {min} merkkiä.",
   "auth.phoneInvalid": "Puhelinnumero ei näytä oikealta.",

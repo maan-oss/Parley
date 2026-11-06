@@ -3,6 +3,9 @@ import type { en } from "../../ns/auth";
 
 export const hu: Translation<typeof en> = {
   "welcome.tagline": "Üzenetek, hívások és állapotok, egy nyugodt helyen.",
+  "intro.messages": "Üzenetek, hangüzenetek és fájlok egy helyen.",
+  "intro.calls": "Hang- és videóhívások, négyszemközt vagy csoportban.",
+  "intro.updates": "Az ismerőseid frissítései.",
   "mode.label": "Fióktípus",
   "mode.signIn": "Bejelentkezés",
   "mode.signUp": "Fiók létrehozása",
@@ -46,6 +49,8 @@ export const hu: Translation<typeof en> = {
   "field.birthDate": "Születési dátum",
   "field.birthDateHint": "A Parley 13 éves és idősebb személyeknek készült. Ellenőrizzük a korodat, és nem tároljuk a születési dátumodat.",
   "field.phoneHint": "Nem kötelező. Egy indiai szám a fiókot a telefonban lévő SIM-kártyához köti.",
+  "field.phoneIndia": "Telefonszám",
+  "field.phoneHintIndia": "Egy indiai szám a fiókot a telefonban lévő SIM-kártyához köti.",
   "sim.pick": "Melyik SIM-kártyán van ez a szám?",
   "sim.pickHint": "A Parley csak akkor működik, ha a kiválasztott SIM-kártya a telefonban van.",
   "sim.slot": "SIM {slot}",

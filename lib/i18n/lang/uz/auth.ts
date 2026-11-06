@@ -3,6 +3,9 @@ import type { en } from "../../ns/auth";
 
 export const uz: Translation<typeof en> = {
   "welcome.tagline": "Xabarlar, qo‘ng‘iroqlar va yangiliklar — bir joyda, xotirjam.",
+  "intro.messages": "Xabarlar, ovozli xabarlar va fayllar bir joyda.",
+  "intro.calls": "Ovozli va video qo'ng'iroqlar, bir-biri bilan yoki guruhda.",
+  "intro.updates": "Siz tanigan odamlardan yangiliklar.",
   "mode.label": "Hisob turi",
   "mode.signIn": "Kirish",
   "mode.signUp": "Hisob yaratish",
@@ -46,6 +49,8 @@ export const uz: Translation<typeof en> = {
   "field.birthDate": "Tug‘ilgan sana",
   "field.birthDateHint": "Parley 13 yosh va undan katta odamlar uchun. Yoshingizni tekshiramiz va tug‘ilgan sanangizni saqlamaymiz.",
   "field.phoneHint": "Ixtiyoriy. Hindiston raqami bu hisobni shu telefondagi SIM-kartaga bog‘laydi.",
+  "field.phoneIndia": "Telefon raqami",
+  "field.phoneHintIndia": "Hindiston raqami bu hisobni shu telefondagi SIM-kartaga bog‘laydi.",
   "sim.pick": "Bu raqam qaysi SIM-kartada?",
   "sim.pickHint": "Parley faqat siz tanlagan SIM-karta shu telefonda bo‘lgandagina ishlaydi.",
   "sim.slot": "SIM {slot}",

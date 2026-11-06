@@ -48,10 +48,21 @@ export const SCHEMA = `
     last_seen BIGINT NOT NULL
   );
   CREATE INDEX IF NOT EXISTS sessions_user ON sessions(user_id);
-  -- Whether a session is a browser's or the Android app's (lib/session-policy.ts), and the SIM an app session is tied to.
-  -- Rows from before this are treated as browsers' sessions, which now end at six hours: each person signs in again once.
+  -- Whether a session is a browser's or the app's (lib/session-policy.ts), and the SIM an app session is tied to.
   ALTER TABLE sessions ADD COLUMN IF NOT EXISTS kind TEXT NOT NULL DEFAULT 'web';
   ALTER TABLE sessions ADD COLUMN IF NOT EXISTS sim TEXT;
+  -- Once, at the update that introduced the six-hour rule, nobody is signed out. Every session that was already there starts
+  -- its clock now. A session from a phone stays the phone app's (90 days), since a phone's app and a phone's browser can't be
+  -- told apart in the old rows; one from a computer becomes a browser's (six hours). The mark stops a second run.
+  CREATE TABLE IF NOT EXISTS once_marks (name TEXT PRIMARY KEY, at BIGINT NOT NULL);
+  DO $$
+  BEGIN
+    IF NOT EXISTS (SELECT 1 FROM once_marks WHERE name = 'session-lifetimes') THEN
+      UPDATE sessions SET kind = 'app' WHERE device ~ ' on (Android|iPhone|iPad)$';
+      UPDATE sessions SET created_at = (extract(epoch FROM now()) * 1000)::BIGINT;
+      INSERT INTO once_marks (name, at) VALUES ('session-lifetimes', (extract(epoch FROM now()) * 1000)::BIGINT);
+    END IF;
+  END $$;
 
   CREATE TABLE IF NOT EXISTS docs (
     user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,

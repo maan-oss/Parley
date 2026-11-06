@@ -56,6 +56,8 @@ export const uz: Translation<typeof en> = {
   "accounts.family": "Oila qoidalari bu qurilmada boshqa hisoblarga ruxsat bermaydi.",
   "accounts.notHere": "Bu hisob endi bu qurilmada tizimga kirmagan.",
   "auth.nameMissing": "Ismingizni kiriting.",
+  "auth.phoneRequired": "Telefon raqamingizni qo'shing. Hindistonda yaratilgan hisoblar uni talab qiladi.",
+  "auth.linkFromApp": "Bu hisob brauzerga faqat telefoningizdagi Parley ilovasidan havola orqali kiradi. U yerda Parley'ni oching, so'ng bu brauzerni bog'lang.",
   "auth.handleInvalid": "Foydalanuvchi nomlarida 3–24 ta harf, raqam, nuqta yoki pastki chiziq bo‘lishi mumkin.",
   "auth.passwordShort": "Parolingiz uchun kamida {min} ta belgi kiriting.",
   "auth.phoneInvalid": "Bu telefon raqami to‘g‘ri ko‘rinmayapti.",

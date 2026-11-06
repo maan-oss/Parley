@@ -3,4 +3,7 @@
     <!-- The call notifications' accent (behind the small icon, and the buttons' words before Android 12): the web app's
          call green (call-accent-hover in app/globals.css). -->
     <color name="call_accent">#1DAA58</color>
+    <!-- The launch screen (drawable/splash.xml): the app's background and the mark, as the web app's tokens have them. -->
+    <color name="splash_background">#F5F1E8</color>
+    <color name="splash_mark">#000000</color>
 </resources>

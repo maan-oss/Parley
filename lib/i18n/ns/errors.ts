@@ -62,6 +62,8 @@ export const en = {
   "accounts.family": "Family rules don’t allow other accounts on this device.",
   "accounts.notHere": "That account isn’t signed in on this device any more.",
   "auth.nameMissing": "Add your name.",
+  "auth.phoneRequired": "Add your phone number. Accounts made in India need one.",
+  "auth.linkFromApp": "This account signs in to a browser only by a link from the Parley app on your phone. Open Parley there, then link this browser.",
   "auth.handleInvalid": "Usernames use 3–24 letters, numbers, dots or underscores.",
   "auth.passwordShort": "Use at least {min} characters for your password.",
   "auth.phoneInvalid": "That phone number doesn't look right.",

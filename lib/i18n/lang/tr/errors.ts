@@ -56,6 +56,8 @@ export const tr: Translation<typeof en> = {
   "accounts.family": "Aile kuralları bu cihazda başka hesaplara izin vermiyor.",
   "accounts.notHere": "Bu hesabın bu cihazda artık oturumu açık değil.",
   "auth.nameMissing": "Adınızı ekleyin.",
+  "auth.phoneRequired": "Telefon numaranı ekle. Hindistan'da oluşturulan hesaplar için gerekli.",
+  "auth.linkFromApp": "Bu hesap bir tarayıcıda yalnızca telefonundaki Parley uygulamasından gelen bir bağlantıyla oturum açar. Orada Parley'i aç, sonra bu tarayıcıyı bağla.",
   "auth.handleInvalid": "Kullanıcı adları 3–24 harf, rakam, nokta ya da alt çizgi içerebilir.",
   "auth.passwordShort": "Parolanız için en az {min} karakter kullanın.",
   "auth.phoneInvalid": "Bu telefon numarası doğru görünmüyor.",

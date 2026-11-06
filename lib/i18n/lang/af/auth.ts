@@ -3,6 +3,9 @@ import type { en } from "../../ns/auth";
 
 export const af: Translation<typeof en> = {
   "welcome.tagline": "Boodskappe, oproepe en opdaterings, op een rustige plek.",
+  "intro.messages": "Teks, stemnotas en lêers, op een plek.",
+  "intro.calls": "Stem- en videooproepe, een-tot-een of in 'n groep.",
+  "intro.updates": "Opdaterings van die mense wat jy ken.",
   "mode.label": "Rekeningtipe",
   "mode.signIn": "Meld aan",
   "mode.signUp": "Skep rekening",
@@ -46,6 +49,8 @@ export const af: Translation<typeof en> = {
   "field.birthDate": "Geboortedatum",
   "field.birthDateHint": "Parley is vir mense van 13 jaar en ouer. Ons kontroleer jou ouderdom en bewaar nie jou geboortedatum nie.",
   "field.phoneHint": "Opsioneel. ’n Indiese nommer koppel hierdie rekening aan die SIM in hierdie foon.",
+  "field.phoneIndia": "Foonnommer",
+  "field.phoneHintIndia": "’n Indiese nommer koppel hierdie rekening aan die SIM in hierdie foon.",
   "sim.pick": "Watter SIM het hierdie nommer?",
   "sim.pickHint": "Parley werk net solank die SIM wat u kies in hierdie foon is.",
   "sim.slot": "SIM {slot}",

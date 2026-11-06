@@ -3,6 +3,9 @@ import type { en } from "../../ns/auth";
 
 export const sw: Translation<typeof en> = {
   "welcome.tagline": "Ujumbe, simu na masasisho, mahali pamoja pa utulivu.",
+  "intro.messages": "Ujumbe, ujumbe wa sauti na faili, mahali pamoja.",
+  "intro.calls": "Simu za sauti na video, mmoja kwa mmoja au kwenye kikundi.",
+  "intro.updates": "Taarifa mpya kutoka kwa watu unaowajua.",
   "mode.label": "Aina ya akaunti",
   "mode.signIn": "Ingia",
   "mode.signUp": "Unda akaunti",
@@ -46,6 +49,8 @@ export const sw: Translation<typeof en> = {
   "field.birthDate": "Tarehe ya kuzaliwa",
   "field.birthDateHint": "Parley ni kwa watu wenye umri wa miaka 13 au zaidi. Tunakagua umri wako na hatuhifadhi tarehe yako ya kuzaliwa.",
   "field.phoneHint": "Si lazima. Namba ya India huunganisha akaunti hii na SIM kadi iliyo kwenye simu hii.",
+  "field.phoneIndia": "Namba ya simu",
+  "field.phoneHintIndia": "Namba ya India huunganisha akaunti hii na SIM kadi iliyo kwenye simu hii.",
   "sim.pick": "Ni SIM kadi ipi yenye namba hii?",
   "sim.pickHint": "Parley hufanya kazi tu SIM kadi uliyochagua ikiwa kwenye simu hii.",
   "sim.slot": "SIM {slot}",

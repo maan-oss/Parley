@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The launch screen in the dark: the web app's dark background and light mark (app/globals.css). -->
+    <color name="splash_background">#141311</color>
+    <color name="splash_mark">#F2EDE3</color>
+</resources>

@@ -3,6 +3,9 @@ import type { en } from "../../ns/auth";
 
 export const th: Translation<typeof en> = {
   "welcome.tagline": "ข้อความ การโทร และอัปเดต รวมอยู่ในที่เดียวอย่างสงบ",
+  "intro.messages": "ข้อความ โน้ตเสียง และไฟล์ ไว้ในที่เดียว",
+  "intro.calls": "โทรด้วยเสียงและวิดีโอ ทีละคนหรือเป็นกลุ่ม",
+  "intro.updates": "อัปเดตจากคนที่คุณรู้จัก",
   "mode.label": "ประเภทบัญชี",
   "mode.signIn": "เข้าสู่ระบบ",
   "mode.signUp": "สร้างบัญชี",
@@ -46,6 +49,8 @@ export const th: Translation<typeof en> = {
   "field.birthDate": "วันเกิด",
   "field.birthDateHint": "Parley สำหรับผู้ที่มีอายุ 13 ปีขึ้นไป เราตรวจสอบอายุของคุณและไม่เก็บวันเกิดของคุณไว้",
   "field.phoneHint": "ไม่บังคับ หมายเลขอินเดียจะผูกบัญชีนี้กับซิมในโทรศัพท์เครื่องนี้",
+  "field.phoneIndia": "หมายเลขโทรศัพท์",
+  "field.phoneHintIndia": "หมายเลขอินเดียจะผูกบัญชีนี้กับซิมในโทรศัพท์เครื่องนี้",
   "sim.pick": "หมายเลขนี้อยู่ในซิมใด",
   "sim.pickHint": "Parley ใช้งานได้เฉพาะเมื่อซิมที่คุณเลือกอยู่ในโทรศัพท์เครื่องนี้",
   "sim.slot": "ซิม {slot}",

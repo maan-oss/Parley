@@ -4,6 +4,9 @@ import type { en } from "../../ns/auth";
 // The welcome screen, sign-in, sign-up, password recovery and the two-step prompt.
 export const gu: Translation<typeof en> = {
   "welcome.tagline": "મેસેજ, કૉલ અને સ્ટેટસ, બધું એક શાંત જગ્યાએ.",
+  "intro.messages": "ટેક્સ્ટ, વૉઇસ નોટ અને ફાઇલ, એક જ જગ્યાએ.",
+  "intro.calls": "વૉઇસ અને વીડિયો કૉલ, એકથી એક કે ગ્રુપમાં.",
+  "intro.updates": "તમે જાણતા હો તેવા લોકોનાં અપડેટ.",
   "mode.label": "ખાતાનો પ્રકાર",
   "mode.signIn": "સાઇન ઇન",
   "mode.signUp": "ખાતું બનાવો",
@@ -47,6 +50,8 @@ export const gu: Translation<typeof en> = {
   "field.birthDate": "જન્મ તારીખ",
   "field.birthDateHint": "Parley 13 વર્ષ કે તેથી વધુ વયના લોકો માટે છે. અમે તમારી ઉંમર ચકાસીએ છીએ અને જન્મ તારીખ રાખતા નથી.",
   "field.phoneHint": "વૈકલ્પિક. ભારતીય નંબર આ ખાતાને આ ફોનના SIM સાથે જોડે છે.",
+  "field.phoneIndia": "ફોન નંબર",
+  "field.phoneHintIndia": "ભારતીય નંબર આ ખાતાને આ ફોનના SIM સાથે જોડે છે.",
   "sim.pick": "આ નંબર કયા SIM પર છે?",
   "sim.pickHint": "તમે પસંદ કરેલું SIM આ ફોનમાં હોય ત્યાં સુધી જ Parley કામ કરે છે.",
   "sim.slot": "SIM {slot}",

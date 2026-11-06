@@ -3,6 +3,9 @@ import type { en } from "../../ns/auth";
 
 export const zu: Translation<typeof en> = {
   "welcome.tagline": "Imilayezo, amakholi nezibuyekezo, endaweni eyodwa ethule.",
+  "intro.messages": "Imilayezo, imilayezo yezwi namafayela, endaweni eyodwa.",
+  "intro.calls": "Amakholi ezwi nevidiyo, ngamunye nomunye noma eqenjini.",
+  "intro.updates": "Izibuyekezo zabantu owaziyo.",
   "mode.label": "Uhlobo lwe-akhawunti",
   "mode.signIn": "Ngena",
   "mode.signUp": "Dala i-akhawunti",
@@ -46,6 +49,8 @@ export const zu: Translation<typeof en> = {
   "field.birthDate": "Usuku lokuzalwa",
   "field.birthDateHint": "I-Parley ngabantu abaneminyaka engu-13 nangaphezulu. Sihlola iminyaka yakho asigcini usuku lokuzalwa lwakho.",
   "field.phoneHint": "Ayidingekile. Inombolo yase-India ixhumanisa le akhawunti ne-SIM esefonini.",
+  "field.phoneIndia": "Inombolo yefoni",
+  "field.phoneHintIndia": "Inombolo yase-India ixhumanisa le akhawunti ne-SIM esefonini.",
   "sim.pick": "Iyiphi i-SIM enale nombolo?",
   "sim.pickHint": "I-Parley isebenza kuphela uma i-SIM oyikhethile isefonini.",
   "sim.slot": "SIM {slot}",

@@ -5,11 +5,14 @@
 import {
   APP_MARK,
   APP_SESSION_MS,
+  SIM_GRACE_MS,
   WEB_SESSION_MS,
   isIndianMobile,
+  needsAppLink,
   sessionEnded,
   sessionKindOf,
   sessionLifetimeMs,
+  simGraceOver,
   simReported,
   validSimId,
 } from "../lib/session-policy.ts";
@@ -75,6 +78,20 @@ check(!simReported("4", [{ id: "40", slot: 0, embedded: false, carrier: "Jio" }]
 // ----- Ids sent by the app -----
 check(validSimId("4") && validSimId("2147483647"), "a subscription id of digits is accepted");
 check(!validSimId("") && !validSimId("abc") && !validSimId("12345678901") && !validSimId(7), "an empty, non-digit, too-long or non-string id is refused");
+
+// ----- The hour a tied SIM may be out of the phone (components/parley/sim-gate.tsx) -----
+const since = 1_000_000;
+check(SIM_GRACE_MS === HOUR, "a SIM may be out of the phone for an hour before the app covers itself");
+check(!simGraceOver(since, since), "the grace has not run out the moment the SIM is first missing");
+check(!simGraceOver(since, since + HOUR - 1), "the grace has not run out a second before the hour");
+check(simGraceOver(since, since + HOUR), "the grace has run out at the hour");
+check(simGraceOver(since, since + 3 * HOUR), "and stays run out");
+
+// ----- A browser's sign-in for an account with an Indian number (app/actions.ts: browserSignInRefused) -----
+check(needsAppLink("web", "919876543210"), "a browser's sign-in for an Indian number is refused: the app links it");
+check(!needsAppLink("app", "919876543210"), "the Android or iOS app keeps its own sign-in for an Indian number");
+check(!needsAppLink("web", "14155550123"), "a browser's sign-in for a number from another country is not refused");
+check(!needsAppLink("web", null) && !needsAppLink("web", undefined), "a browser's sign-in for an account with no number is not refused");
 
 console.log(failed ? `${failed} check(s) failed` : "all passed");
 process.exitCode = failed ? 1 : 0;

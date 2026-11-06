@@ -3,6 +3,9 @@ import type { en } from "../../ns/auth";
 
 export const ps: Translation<typeof en> = {
   "welcome.tagline": "پیغامونه، زنګونه او حالتونه، په یوه آرام ځای کې.",
+  "intro.messages": "پیغامونه، غږیز یادښتونه او فایلونه، په یوه ځای کې.",
+  "intro.calls": "غږیز او ویډیو تلیفونونه، یو له یوه یا په ډله کې.",
+  "intro.updates": "له هغو کسانو څخه تازه معلومات چې ته یې پیژنې.",
   "mode.label": "د حساب ډول",
   "mode.signIn": "ننوتل",
   "mode.signUp": "حساب جوړ کړئ",
@@ -46,6 +49,8 @@ export const ps: Translation<typeof en> = {
   "field.birthDate": "د زیږون نیټه",
   "field.birthDateHint": "Parley د 13 کلنو او پورته خلکو لپاره دی. موږ ستاسو عمر چکوو او ستاسو د زیږون نیټه نه ساتو.",
   "field.phoneHint": "اختیاري. هندي شمېره دا حساب په دې تلیفون کې د سیم کارت سره تړي.",
+  "field.phoneIndia": "د تلیفون شمېره",
+  "field.phoneHintIndia": "هندي شمېره دا حساب په دې تلیفون کې د سیم کارت سره تړي.",
   "sim.pick": "دا شمېره په کوم سیم کارت کې ده؟",
   "sim.pickHint": "Parley یوازې هغه مهال کار کوي چې ستاسو ټاکل شوی سیم کارت په دې تلیفون کې وي.",
   "sim.slot": "سیم {slot}",

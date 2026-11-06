@@ -3,6 +3,9 @@ import type { en } from "../../ns/auth";
 
 export const lt: Translation<typeof en> = {
   "welcome.tagline": "Žinutės, skambučiai ir naujienos vienoje ramioje vietoje.",
+  "intro.messages": "Žinutės, balso žinutės ir failai vienoje vietoje.",
+  "intro.calls": "Balso ir vaizdo skambučiai, vienas su vienu arba grupėje.",
+  "intro.updates": "Naujienos iš žmonių, kuriuos pažįstate.",
   "mode.label": "Paskyros tipas",
   "mode.signIn": "Prisijungti",
   "mode.signUp": "Sukurti paskyrą",
@@ -46,6 +49,8 @@ export const lt: Translation<typeof en> = {
   "field.birthDate": "Gimimo data",
   "field.birthDateHint": "Parley skirta 13 metų ir vyresniems žmonėms. Patikriname jūsų amžių ir nesaugome gimimo datos.",
   "field.phoneHint": "Neprivaloma. Indijos numeris susieja šią paskyrą su šiame telefone esančia SIM kortele.",
+  "field.phoneIndia": "Telefono numeris",
+  "field.phoneHintIndia": "Indijos numeris susieja šią paskyrą su šiame telefone esančia SIM kortele.",
   "sim.pick": "Kurioje SIM kortelėje yra šis numeris?",
   "sim.pickHint": "Parley veikia tik tol, kol jūsų pasirinkta SIM kortelė yra šiame telefone.",
   "sim.slot": "SIM {slot}",

@@ -3,6 +3,9 @@ import type { en } from "../../ns/auth";
 
 export const fil: Translation<typeof en> = {
   "welcome.tagline": "Mga mensahe, tawag at update, lahat sa iisang tahimik na lugar.",
+  "intro.messages": "Text, voice note, at file, nasa iisang lugar.",
+  "intro.calls": "Voice at video call, isa-isa o sa grupo.",
+  "intro.updates": "Mga update mula sa mga taong kilala mo.",
   "mode.label": "Uri ng account",
   "mode.signIn": "Mag-sign in",
   "mode.signUp": "Gumawa ng account",
@@ -46,6 +49,8 @@ export const fil: Translation<typeof en> = {
   "field.birthDate": "Petsa ng kapanganakan",
   "field.birthDateHint": "Para sa mga taong 13 taong gulang pataas ang Parley. Sinusuri namin ang edad mo at hindi namin itinatago ang petsa ng kapanganakan mo.",
   "field.phoneHint": "Opsyonal. Ang numerong Indian ang nag-uugnay sa account na ito sa SIM sa teleponong ito.",
+  "field.phoneIndia": "Numero ng telepono",
+  "field.phoneHintIndia": "Ang numerong Indian ang nag-uugnay sa account na ito sa SIM sa teleponong ito.",
   "sim.pick": "Aling SIM ang may numerong ito?",
   "sim.pickHint": "Gagana lang ang Parley habang nasa teleponong ito ang SIM na pipiliin mo.",
   "sim.slot": "SIM {slot}",

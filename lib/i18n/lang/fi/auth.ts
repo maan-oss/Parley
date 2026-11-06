@@ -3,6 +3,9 @@ import type { en } from "../../ns/auth";
 
 export const fi: Translation<typeof en> = {
   "welcome.tagline": "Viestit, puhelut ja päivitykset yhdessä rauhallisessa paikassa.",
+  "intro.messages": "Viestit, ääniviestit ja tiedostot yhdessä paikassa.",
+  "intro.calls": "Ääni- ja videopuhelut kahden kesken tai ryhmässä.",
+  "intro.updates": "Päivityksiä ihmisiltä, jotka tunnet.",
   "mode.label": "Tilityyppi",
   "mode.signIn": "Kirjaudu sisään",
   "mode.signUp": "Luo tili",
@@ -46,6 +49,8 @@ export const fi: Translation<typeof en> = {
   "field.birthDate": "Syntymäaika",
   "field.birthDateHint": "Parley on tarkoitettu vähintään 13-vuotiaille. Tarkistamme ikäsi emmekä tallenna syntymäaikaasi.",
   "field.phoneHint": "Valinnainen. Intialainen numero yhdistää tämän tilin tämän puhelimen SIM-korttiin.",
+  "field.phoneIndia": "Puhelinnumero",
+  "field.phoneHintIndia": "Intialainen numero yhdistää tämän tilin tämän puhelimen SIM-korttiin.",
   "sim.pick": "Missä SIM-kortissa tämä numero on?",
   "sim.pickHint": "Parley toimii vain, kun valitsemanne SIM-kortti on tässä puhelimessa.",
   "sim.slot": "SIM {slot}",

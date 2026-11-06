@@ -34,6 +34,22 @@ export function isIndianMobile(stored: string | null | undefined): boolean {
   return !!stored && /^91[6-9]\d{9}$/.test(stored);
 }
 
+// A SIM tied to an account may be out of the phone for this long before the app covers itself (components/parley/sim-gate.tsx).
+// The hour lets a person move a SIM, reboot or swap phones without being shut out at once.
+export const SIM_GRACE_MS = HOUR_MS;
+
+// Whether the time a tied SIM went missing has run out its grace. `since` is when the app first saw the SIM absent.
+export function simGraceOver(since: number, now: number = Date.now()): boolean {
+  return now - since >= SIM_GRACE_MS;
+}
+
+// Whether a sign-in in a browser is refused: an account with an Indian number signs in to a browser only by a link from the
+// Parley app on its own phone (the QR re-link), not with a password (lib/session-policy.ts, auth.linkFromApp). Apps keep their
+// password sign-in, since their SIM is checked where it is in the phone.
+export function needsAppLink(kind: SessionKind, stored: string | null | undefined): boolean {
+  return kind === "web" && isIndianMobile(stored);
+}
+
 // One SIM or eSIM as the Android app reports it (android/.../ParleySimPlugin.java). `id` is the Android subscription id, which
 // stays the same for one SIM or eSIM profile on this phone.
 export interface SimReport {

@@ -3,6 +3,9 @@ import type { en } from "../../ns/auth";
 
 export const mk: Translation<typeof en> = {
   "welcome.tagline": "Пораки, повици и новости, на едно смирено место.",
+  "intro.messages": "Пораки, гласовни белешки и датотеки, на едно место.",
+  "intro.calls": "Гласовни и видео повици, еден со еден или во група.",
+  "intro.updates": "Ажурирања од луѓето што ги познавате.",
   "mode.label": "Вид на сметка",
   "mode.signIn": "Најава",
   "mode.signUp": "Создај сметка",
@@ -46,6 +49,8 @@ export const mk: Translation<typeof en> = {
   "field.birthDate": "Датум на раѓање",
   "field.birthDateHint": "Parley е за луѓе на возраст од 13 години и повеќе. Ја проверуваме вашата возраст и не го чуваме вашиот датум на раѓање.",
   "field.phoneHint": "По избор. Индиски број ја врзува сметкава со SIM-картичката во овој телефон.",
+  "field.phoneIndia": "Телефонски број",
+  "field.phoneHintIndia": "Индиски број ја врзува сметкава со SIM-картичката во овој телефон.",
   "sim.pick": "Која SIM-картичка го има овој број?",
   "sim.pickHint": "Parley работи само додека избраната SIM-картичка е во овој телефон.",
   "sim.slot": "SIM {slot}",

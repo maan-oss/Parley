@@ -3,6 +3,9 @@ import type { en } from "../../ns/auth";
 
 export const zhTW: Translation<typeof en> = {
   "welcome.tagline": "訊息、通話和動態，都在一個安靜的地方。",
+  "intro.messages": "文字、語音訊息和檔案，都在一個地方。",
+  "intro.calls": "語音和視訊通話，一對一或群組。",
+  "intro.updates": "你認識的人的動態。",
   "mode.label": "帳號類型",
   "mode.signIn": "登入",
   "mode.signUp": "建立帳號",
@@ -46,6 +49,8 @@ export const zhTW: Translation<typeof en> = {
   "field.birthDate": "出生日期",
   "field.birthDateHint": "Parley 適用於 13 歲以上的使用者。我們會核實你的年齡，但不會保存你的出生日期。",
   "field.phoneHint": "選填。印度號碼會將此帳號與這支手機中的 SIM 卡綁定。",
+  "field.phoneIndia": "電話號碼",
+  "field.phoneHintIndia": "印度號碼會將此帳號與這支手機中的 SIM 卡綁定。",
   "sim.pick": "哪張 SIM 卡使用這個號碼？",
   "sim.pickHint": "只有所選的 SIM 卡在這支手機中時，Parley 才能使用。",
   "sim.slot": "SIM {slot}",

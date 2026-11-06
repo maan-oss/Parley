@@ -3,6 +3,9 @@ import type { en } from "../../ns/auth";
 
 export const sk: Translation<typeof en> = {
   "welcome.tagline": "Správy, hovory a aktualizácie na jednom pokojnom mieste.",
+  "intro.messages": "Správy, hlasové správy a súbory na jednom mieste.",
+  "intro.calls": "Hlasové a video hovory, jeden na jedného alebo v skupine.",
+  "intro.updates": "Novinky od ľudí, ktorých poznáte.",
   "mode.label": "Typ účtu",
   "mode.signIn": "Prihlásiť sa",
   "mode.signUp": "Vytvoriť účet",
@@ -46,6 +49,8 @@ export const sk: Translation<typeof en> = {
   "field.birthDate": "Dátum narodenia",
   "field.birthDateHint": "Parley je určený ľuďom od 13 rokov. Overujeme váš vek a dátum narodenia neukladáme.",
   "field.phoneHint": "Nepovinné. Indické číslo viaže tento účet na SIM kartu v tomto telefóne.",
+  "field.phoneIndia": "Telefónne číslo",
+  "field.phoneHintIndia": "Indické číslo viaže tento účet na SIM kartu v tomto telefóne.",
   "sim.pick": "Ktorá SIM karta má toto číslo?",
   "sim.pickHint": "Parley funguje, len kým je vybraná SIM karta v tomto telefóne.",
   "sim.slot": "SIM {slot}",

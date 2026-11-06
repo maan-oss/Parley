@@ -56,6 +56,8 @@ export const lv: Translation<typeof en> = {
   "accounts.family": "Ģimenes noteikumi neļauj šajā ierīcē izmantot citus kontus.",
   "accounts.notHere": "Šis konts šajā ierīcē vairs nav pierakstīts.",
   "auth.nameMissing": "Ievadiet savu vārdu.",
+  "auth.phoneRequired": "Pievienojiet tālruņa numuru. Indijā izveidotajiem kontiem tas ir jāievada.",
+  "auth.linkFromApp": "Šis konts pārlūkprogrammā piesakās tikai ar saiti no Parley lietotnes jūsu tālrunī. Tur atveriet Parley un pēc tam savienojiet šo pārlūkprogrammu.",
   "auth.handleInvalid": "Lietotājvārdos izmantojami 3–24 burti, cipari, punkti vai pasvītras.",
   "auth.passwordShort": "Parolē izmantojiet vismaz {min} rakstzīmes.",
   "auth.phoneInvalid": "Šis tālruņa numurs izskatās nepareizs.",

@@ -56,6 +56,8 @@ export const sr: Translation<typeof en> = {
   "accounts.family": "Porodična pravila ne dozvoljavaju druge naloge na ovom uređaju.",
   "accounts.notHere": "Taj nalog više nije prijavljen na ovom uređaju.",
   "auth.nameMissing": "Unesite svoje ime.",
+  "auth.phoneRequired": "Dodajte broj telefona. Nalozi napravljeni u Indiji ga zahtevaju.",
+  "auth.linkFromApp": "Ovaj nalog se u pregledaču prijavljuje samo vezom iz aplikacije Parley na vašem telefonu. Otvorite tamo Parley, pa povežite ovaj pregledač.",
   "auth.handleInvalid": "Korisnička imena koriste 3–24 slova, brojeve, tačke ili donje crte.",
   "auth.passwordShort": "Lozinka mora imati najmanje {min} znakova.",
   "auth.phoneInvalid": "Taj broj telefona izgleda pogrešno.",

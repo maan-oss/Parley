@@ -3,6 +3,9 @@ import type { en } from "../../ns/auth";
 
 export const lo: Translation<typeof en> = {
   "welcome.tagline": "ຂໍ້ຄວາມ, ການໂທ ແລະ ອັບເດດ, ຢູ່ໃນບ່ອນດຽວທີ່ສະຫງົບ.",
+  "intro.messages": "ຂໍ້ຄວາມ, ຂໍ້ຄວາມສຽງ ແລະ ໄຟລ໌, ຢູ່ບ່ອນດຽວ.",
+  "intro.calls": "ການໂທດ້ວຍສຽງ ແລະ ວິດີໂອ, ຕໍ່ຕົວ ຫຼື ໃນກຸ່ມ.",
+  "intro.updates": "ການອັບເດດຈາກຄົນທີ່ທ່ານຮູ້ຈັກ.",
   "mode.label": "ປະເພດບັນຊີ",
   "mode.signIn": "ເຂົ້າສູ່ລະບົບ",
   "mode.signUp": "ສ້າງບັນຊີ",
@@ -46,6 +49,8 @@ export const lo: Translation<typeof en> = {
   "field.birthDate": "ວັນເດືອນປີເກີດ",
   "field.birthDateHint": "Parley ສຳລັບຜູ້ທີ່ອາຍຸ 13 ປີຂຶ້ນໄປ. ພວກເຮົາກວດອາຍຸຂອງທ່ານ ແລະ ບໍ່ເກັບວັນເດືອນປີເກີດຂອງທ່ານ.",
   "field.phoneHint": "ບໍ່ບັງຄັບ. ເບີອິນເດຍຈະຜູກບັນຊີນີ້ກັບ SIM ທີ່ຢູ່ໃນໂທລະສັບເຄື່ອງນີ້.",
+  "field.phoneIndia": "ເບີໂທລະສັບ",
+  "field.phoneHintIndia": "ເບີອິນເດຍຈະຜູກບັນຊີນີ້ກັບ SIM ທີ່ຢູ່ໃນໂທລະສັບເຄື່ອງນີ້.",
   "sim.pick": "ເບີນີ້ຢູ່ໃນ SIM ໃດ?",
   "sim.pickHint": "Parley ໃຊ້ງານໄດ້ສະເພາະເມື່ອ SIM ທີ່ທ່ານເລືອກຢູ່ໃນໂທລະສັບເຄື່ອງນີ້.",
   "sim.slot": "SIM {slot}",

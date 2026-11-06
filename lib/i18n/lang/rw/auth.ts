@@ -3,6 +3,9 @@ import type { en } from "../../ns/auth";
 
 export const rw: Translation<typeof en> = {
   "welcome.tagline": "Ubutumwa, amahamagarwa n’amakuru, ahantu hamwe hatuje.",
+  "intro.messages": "Ubutumwa, amajwi n'impapuro, ahantu hamwe.",
+  "intro.calls": "Guhamagara mu majwi no mu mashusho, umuntu ku wundi cyangwa mu itsinda.",
+  "intro.updates": "Amakuru avuye ku bantu uzi.",
   "mode.label": "Ubwoko bwa konti",
   "mode.signIn": "Injira",
   "mode.signUp": "Fungura konti",
@@ -46,6 +49,8 @@ export const rw: Translation<typeof en> = {
   "field.birthDate": "Itariki y'amavuko",
   "field.birthDateHint": "Parley ni iy'abantu bafite imyaka 13 cyangwa irenga. Turareba imyaka yawe ntitubika itariki y'amavuko yawe.",
   "field.phoneHint": "Si ngombwa. Nimero y’u Buhinde ihuza iyi konti na SIM iri muri iyi telefoni.",
+  "field.phoneIndia": "Nimero ya telefoni",
+  "field.phoneHintIndia": "Nimero y’u Buhinde ihuza iyi konti na SIM iri muri iyi telefoni.",
   "sim.pick": "Ni SIM ihe ifite iyi nimero?",
   "sim.pickHint": "Parley ikora gusa mu gihe SIM wahisemo iri muri iyi telefoni.",
   "sim.slot": "SIM {slot}",

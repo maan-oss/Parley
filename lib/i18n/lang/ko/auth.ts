@@ -3,6 +3,9 @@ import type { en } from "../../ns/auth";
 
 export const ko: Translation<typeof en> = {
   "welcome.tagline": "메시지, 통화, 업데이트를 한 곳에서 편하게.",
+  "intro.messages": "메시지, 음성 메모, 파일을 한 곳에서.",
+  "intro.calls": "음성·영상 통화, 1:1이나 그룹으로.",
+  "intro.updates": "아는 사람들의 소식.",
   "mode.label": "계정 유형",
   "mode.signIn": "로그인",
   "mode.signUp": "계정 만들기",
@@ -46,6 +49,8 @@ export const ko: Translation<typeof en> = {
   "field.birthDate": "생년월일",
   "field.birthDateHint": "Parley는 만 13세 이상을 위한 서비스입니다. 나이를 확인하지만 생년월일은 저장하지 않습니다.",
   "field.phoneHint": "선택 사항이에요. 인도 번호는 이 계정을 이 휴대폰에 들어 있는 SIM에 묶어 줘요.",
+  "field.phoneIndia": "전화번호",
+  "field.phoneHintIndia": "인도 번호는 이 계정을 이 휴대폰에 들어 있는 SIM에 묶어 줘요.",
   "sim.pick": "이 번호는 어떤 SIM인가요?",
   "sim.pickHint": "선택한 SIM이 이 휴대폰에 들어 있을 때만 Parley를 쓸 수 있어요.",
   "sim.slot": "SIM {slot}",

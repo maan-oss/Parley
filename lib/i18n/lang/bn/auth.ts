@@ -3,6 +3,9 @@ import type { en } from "../../ns/auth";
 
 export const bn: Translation<typeof en> = {
   "welcome.tagline": "মেসেজ, কল আর আপডেট, সবকিছু এক শান্ত জায়গায়।",
+  "intro.messages": "টেক্সট, ভয়েস নোট ও ফাইল, এক জায়গায়।",
+  "intro.calls": "ভয়েস ও ভিডিও কল, একজনের সঙ্গে বা গ্রুপে।",
+  "intro.updates": "আপনার পরিচিত মানুষদের আপডেট।",
   "mode.label": "অ্যাকাউন্টের ধরন",
   "mode.signIn": "সাইন ইন",
   "mode.signUp": "অ্যাকাউন্ট তৈরি করুন",
@@ -46,6 +49,8 @@ export const bn: Translation<typeof en> = {
   "field.birthDate": "জন্ম তারিখ",
   "field.birthDateHint": "Parley ১৩ বছর বা তার বেশি বয়সীদের জন্য। আমরা আপনার বয়স যাচাই করি এবং জন্ম তারিখ রাখি না।",
   "field.phoneHint": "ঐচ্ছিক। ভারতীয় নম্বর দিলে এই অ্যাকাউন্ট এই ফোনের সিমের সঙ্গে যুক্ত হয়।",
+  "field.phoneIndia": "ফোন নম্বর",
+  "field.phoneHintIndia": "ভারতীয় নম্বর দিলে এই অ্যাকাউন্ট এই ফোনের সিমের সঙ্গে যুক্ত হয়।",
   "sim.pick": "কোন সিমে এই নম্বরটি আছে?",
   "sim.pickHint": "আপনার বেছে নেওয়া সিমটি এই ফোনে থাকলেই Parley কাজ করবে।",
   "sim.slot": "সিম {slot}",

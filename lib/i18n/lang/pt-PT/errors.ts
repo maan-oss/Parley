@@ -56,6 +56,8 @@ export const ptPT: Translation<typeof en> = {
   "accounts.family": "As regras da família não permitem outras contas neste dispositivo.",
   "accounts.notHere": "Essa conta já não tem sessão iniciada neste dispositivo.",
   "auth.nameMissing": "Adicione o seu nome.",
+  "auth.phoneRequired": "Adicione o seu número de telemóvel. As contas criadas na Índia precisam de um.",
+  "auth.linkFromApp": "Esta conta só inicia sessão num navegador com uma ligação da app Parley no seu telemóvel. Abra o Parley aí e depois associe este navegador.",
   "auth.handleInvalid": "Os nomes de utilizador usam de 3 a 24 letras, números, pontos ou sublinhados.",
   "auth.passwordShort": "Use pelo menos {min} caracteres na palavra-passe.",
   "auth.phoneInvalid": "Este número de telefone não parece estar certo.",

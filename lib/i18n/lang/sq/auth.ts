@@ -3,6 +3,9 @@ import type { en } from "../../ns/auth";
 
 export const sq: Translation<typeof en> = {
   "welcome.tagline": "Mesazhe, telefonata dhe përditësime, në një vend të qetë.",
+  "intro.messages": "Mesazhe, shënime zanore dhe skedarë, në një vend.",
+  "intro.calls": "Thirrje zanore dhe me video, një me një ose në grup.",
+  "intro.updates": "Përditësime nga njerëzit që njihni.",
   "mode.label": "Lloji i llogarisë",
   "mode.signIn": "Hyr",
   "mode.signUp": "Krijo llogari",
@@ -46,6 +49,8 @@ export const sq: Translation<typeof en> = {
   "field.birthDate": "Data e lindjes",
   "field.birthDateHint": "Parley është për persona 13 vjeç e lart. Ne e kontrollojmë moshën tuaj dhe nuk e ruajmë datën e lindjes.",
   "field.phoneHint": "Opsionale. Një numër indian e lidh këtë llogari me SIM-in në këtë telefon.",
+  "field.phoneIndia": "Numri i telefonit",
+  "field.phoneHintIndia": "Një numër indian e lidh këtë llogari me SIM-in në këtë telefon.",
   "sim.pick": "Cili SIM e ka këtë numër?",
   "sim.pickHint": "Parley funksionon vetëm kur SIM-i që zgjidhni është në këtë telefon.",
   "sim.slot": "SIM {slot}",

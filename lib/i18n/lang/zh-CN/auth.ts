@@ -3,6 +3,9 @@ import type { en } from "../../ns/auth";
 
 export const zhCN: Translation<typeof en> = {
   "welcome.tagline": "消息、通话和动态，尽在一个清爽的地方。",
+  "intro.messages": "文字、语音和文件，都在一个地方。",
+  "intro.calls": "语音和视频通话，一对一或群组。",
+  "intro.updates": "你认识的人的动态。",
   "mode.label": "登录或创建账号",
   "mode.signIn": "登录",
   "mode.signUp": "创建账号",
@@ -46,6 +49,8 @@ export const zhCN: Translation<typeof en> = {
   "field.birthDate": "出生日期",
   "field.birthDateHint": "Parley 面向 13 岁及以上的用户。我们会核实你的年龄，但不会保存你的出生日期。",
   "field.phoneHint": "可选。印度号码会将此账号与这部手机中的 SIM 卡绑定。",
+  "field.phoneIndia": "电话号码",
+  "field.phoneHintIndia": "印度号码会将此账号与这部手机中的 SIM 卡绑定。",
   "sim.pick": "哪张 SIM 卡使用这个号码？",
   "sim.pickHint": "只有所选的 SIM 卡在这部手机中时，Parley 才能使用。",
   "sim.slot": "SIM {slot}",

@@ -3,6 +3,9 @@ import type { en } from "../../ns/auth";
 
 export const it: Translation<typeof en> = {
   "welcome.tagline": "Messaggi, chiamate e aggiornamenti, tutto in un unico posto.",
+  "intro.messages": "Messaggi, note vocali e file, in un unico posto.",
+  "intro.calls": "Chiamate vocali e video, uno a uno o di gruppo.",
+  "intro.updates": "Aggiornamenti dalle persone che conosci.",
   "mode.label": "Tipo di account",
   "mode.signIn": "Accedi",
   "mode.signUp": "Crea account",
@@ -46,6 +49,8 @@ export const it: Translation<typeof en> = {
   "field.birthDate": "Data di nascita",
   "field.birthDateHint": "Parley è per persone di 13 anni o più. Verifichiamo la tua età e non conserviamo la tua data di nascita.",
   "field.phoneHint": "Facoltativo. Un numero indiano collega questo account alla SIM presente in questo telefono.",
+  "field.phoneIndia": "Numero di telefono",
+  "field.phoneHintIndia": "Un numero indiano collega questo account alla SIM presente in questo telefono.",
   "sim.pick": "Su quale SIM si trova questo numero?",
   "sim.pickHint": "Parley funziona solo finché la SIM scelta è in questo telefono.",
   "sim.slot": "SIM {slot}",

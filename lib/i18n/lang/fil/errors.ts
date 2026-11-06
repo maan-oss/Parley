@@ -56,6 +56,8 @@ export const fil: Translation<typeof en> = {
   "accounts.family": "Hindi pinapayagan ng mga patakaran ng pamilya ang ibang account sa device na ito.",
   "accounts.notHere": "Hindi na naka-sign in ang account na iyon sa device na ito.",
   "auth.nameMissing": "Ilagay ang iyong pangalan.",
+  "auth.phoneRequired": "Ilagay ang numero ng telepono mo. Kailangan ito ng mga account na ginawa sa India.",
+  "auth.linkFromApp": "Sa browser lang nag-si-sign in ang account na ito gamit ang link mula sa Parley app sa telepono mo. Buksan ang Parley doon, pagkatapos i-link ang browser na ito.",
   "auth.handleInvalid": "Ang username ay gumagamit ng 3–24 na letra, numero, tuldok o underscore.",
   "auth.passwordShort": "Gumamit ng hindi bababa sa {min} na karakter para sa iyong password.",
   "auth.phoneInvalid": "Mukhang mali ang numero ng telepono na iyan.",

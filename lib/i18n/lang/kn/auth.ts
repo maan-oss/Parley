@@ -3,6 +3,9 @@ import type { en } from "../../ns/auth";
 
 export const kn: Translation<typeof en> = {
   "welcome.tagline": "ಸಂದೇಶಗಳು, ಕರೆಗಳು ಮತ್ತು ಅಪ್‌ಡೇಟ್‌ಗಳು, ಒಂದೇ ಶಾಂತ ಸ್ಥಳದಲ್ಲಿ.",
+  "intro.messages": "ಪಠ್ಯ, ಧ್ವನಿ ಸಂದೇಶ ಮತ್ತು ಫೈಲ್‌ಗಳು, ಒಂದೇ ಸ್ಥಳದಲ್ಲಿ.",
+  "intro.calls": "ಧ್ವನಿ ಮತ್ತು ವೀಡಿಯೊ ಕರೆಗಳು, ಒಬ್ಬರಿಗೊಬ್ಬರು ಅಥವಾ ಗುಂಪಿನಲ್ಲಿ.",
+  "intro.updates": "ನೀವು ತಿಳಿದವರ ಅಪ್‌ಡೇಟ್‌ಗಳು.",
   "mode.label": "ಖಾತೆ ಪ್ರಕಾರ",
   "mode.signIn": "ಸೈನ್ ಇನ್",
   "mode.signUp": "ಖಾತೆ ರಚಿಸಿ",
@@ -46,6 +49,8 @@ export const kn: Translation<typeof en> = {
   "field.birthDate": "ಜನ್ಮ ದಿನಾಂಕ",
   "field.birthDateHint": "Parley 13 ವರ್ಷ ಮತ್ತು ಮೇಲ್ಪಟ್ಟವರಿಗಾಗಿದೆ. ನಿಮ್ಮ ವಯಸ್ಸನ್ನು ಪರಿಶೀಲಿಸುತ್ತೇವೆ ಮತ್ತು ಜನ್ಮ ದಿನಾಂಕವನ್ನು ಉಳಿಸುವುದಿಲ್ಲ.",
   "field.phoneHint": "ಐಚ್ಛಿಕ. ಭಾರತೀಯ ಸಂಖ್ಯೆಯು ಈ ಖಾತೆಯನ್ನು ಈ ಫೋನ್‌ನಲ್ಲಿರುವ SIM ಗೆ ಜೋಡಿಸುತ್ತದೆ.",
+  "field.phoneIndia": "ಫೋನ್ ಸಂಖ್ಯೆ",
+  "field.phoneHintIndia": "ಭಾರತೀಯ ಸಂಖ್ಯೆಯು ಈ ಖಾತೆಯನ್ನು ಈ ಫೋನ್‌ನಲ್ಲಿರುವ SIM ಗೆ ಜೋಡಿಸುತ್ತದೆ.",
   "sim.pick": "ಈ ಸಂಖ್ಯೆ ಯಾವ SIM ನಲ್ಲಿದೆ?",
   "sim.pickHint": "ನೀವು ಆಯ್ಕೆ ಮಾಡಿದ SIM ಈ ಫೋನ್‌ನಲ್ಲಿರುವವರೆಗೆ ಮಾತ್ರ Parley ಕೆಲಸ ಮಾಡುತ್ತದೆ.",
   "sim.slot": "SIM {slot}",

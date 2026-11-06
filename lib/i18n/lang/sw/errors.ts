@@ -56,6 +56,8 @@ export const sw: Translation<typeof en> = {
   "accounts.family": "Sheria za familia haziruhusu akaunti nyingine kwenye kifaa hiki.",
   "accounts.notHere": "Akaunti hiyo haijaingia tena kwenye kifaa hiki.",
   "auth.nameMissing": "Ongeza jina lako.",
+  "auth.phoneRequired": "Ongeza namba yako ya simu. Akaunti zilizotengenezwa India zinahitaji namba.",
+  "auth.linkFromApp": "Akaunti hii huingia kwenye kivinjari kwa kiungo kutoka kwenye programu ya Parley kwenye simu yako pekee. Fungua Parley hapo, kisha unganisha kivinjari hiki.",
   "auth.handleInvalid": "Majina ya watumiaji yanatumia herufi 3–24, namba, nukta au mstari wa chini.",
   "auth.passwordShort": "Tumia angalau herufi {min} kwa nenosiri lako.",
   "auth.phoneInvalid": "Namba hiyo ya simu haionekani sahihi.",

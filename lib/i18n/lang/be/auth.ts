@@ -3,6 +3,9 @@ import type { en } from "../../ns/auth";
 
 export const be: Translation<typeof en> = {
   "welcome.tagline": "Паведамленні, званкі і статусы ў адным спакойным месцы.",
+  "intro.messages": "Тэксты, галасавыя паведамленні і файлы — у адным месцы.",
+  "intro.calls": "Галасавыя і відэазвонкі, адзін на адзін або ў групе.",
+  "intro.updates": "Абнаўленні ад людзей, якіх вы ведаеце.",
   "mode.label": "Тып уліковага запісу",
   "mode.signIn": "Увайсці",
   "mode.signUp": "Стварыць уліковы запіс",
@@ -46,6 +49,8 @@ export const be: Translation<typeof en> = {
   "field.birthDate": "Дата нараджэння",
   "field.birthDateHint": "Parley прызначаны для людзей ад 13 гадоў. Мы правяраем ваш узрост і не захоўваем дату нараджэння.",
   "field.phoneHint": "Неабавязкова. Індыйскі нумар звязвае гэты ўліковы запіс з SIM-картай у гэтым тэлефоне.",
+  "field.phoneIndia": "Нумар тэлефона",
+  "field.phoneHintIndia": "Індыйскі нумар звязвае гэты ўліковы запіс з SIM-картай у гэтым тэлефоне.",
   "sim.pick": "У якой SIM-карце гэты нумар?",
   "sim.pickHint": "Parley працуе, толькі пакуль выбраная вамі SIM-карта ў гэтым тэлефоне.",
   "sim.slot": "SIM {slot}",

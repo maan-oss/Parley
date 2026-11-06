@@ -5,6 +5,9 @@ import type { Messages } from "../types";
 
 export const en = {
   "welcome.tagline": "Messages, calls and updates, in one calm place.",
+  "intro.messages": "Text, voice notes and files, in one place.",
+  "intro.calls": "Voice and video calls, one to one or in a group.",
+  "intro.updates": "Updates from the people you know.",
   "mode.label": "Account type",
   "mode.signIn": "Sign in",
   "mode.signUp": "Create account",
@@ -13,6 +16,8 @@ export const en = {
   "field.usernameHint": "3–24 letters, numbers, dots or underscores",
   "field.phone": "Phone number (optional)",
   "field.phoneHint": "Optional. An Indian number ties this account to the SIM in this phone.",
+  "field.phoneIndia": "Phone number",
+  "field.phoneHintIndia": "An Indian number ties this account to the SIM in this phone.",
   "field.recoveryCode": "Recovery code",
   "field.password": "Password",
   "field.newPassword": "New password",

@@ -1,6 +1,6 @@
 # Parley: handoff
 
-Status at 6 November 2026. Branch `polish-pass`, committed locally, not pushed. Parley is not live.
+Status at 7 November 2026. Branch `polish-pass`, committed locally, not pushed. Parley is not live.
 
 This file has two readers. Section 1 is the owner's list: what must be done, by you, before launch. Section 2 is for the engineer who picks the code up: what was verified, what is open, and how the system is laid out. The README covers setup, configuration and the limits in detail.
 
@@ -31,10 +31,11 @@ Nothing here has been done for you. Creating accounts, entering payment details 
 - [ ] **Translations.** All 68 languages were machine-assisted. Have native speakers check them, or launch with English as the default and label the rest.
 - [ ] **Rate limits and wording.** Sign-up, sign-in and recovery have limits (per address and per network, plus the bot check). If your public wording promises no caps, make it say these exist to stop abuse.
 - [ ] **SIM binding: counsel.** India's Department of Telecommunications direction of 28 November 2025, as reported in PIB release PRID 2197146, asks messaging apps to stay tied to the SIM in the phone and to sign web and desktop sessions out at least every six hours. Ask counsel three things: whether Parley is a "major" app-based communication provider under it; the real compliance dates (as reported, the 90-day implementation window would have closed around late February 2026, so check whether it applies now); and what the order itself says. The order was not read: its link returned the press release. Notes: `claude/sim-binding-compliance-2026-11-06.md` in the Project "Better".
-- [ ] **SIM binding: phone number.** A phone number is optional at sign-up, so an account without one is not tied to a SIM. Decide whether Indian accounts must give a number.
-- [ ] **SIM binding: web password sign-in.** The sign-in screen tells a browser to link from the app once its six hours run out, but the password form still works on the web and is not tied to a SIM. Decide whether that is acceptable, or whether browser sign-in must go through the app.
-- [ ] **SIM binding: iPhone.** Apple has no public API that says which SIM is in the phone, so the iPhone app has no SIM check. Decide whether to accept that gap, or to limit iPhone use for Indian accounts.
-- [ ] **SIM binding: existing users.** Sessions that already exist become browser sessions, so most people sign in once more after the deploy. An Android app keeps its 90-day session only after it has the update that adds the ParleyApp mark to its user agent; until then its sessions run six hours. Tell users before release.
+- [x] **SIM binding: phone number.** Decided 2026-11-07: sign-up from India (the browser's language region is IN) needs a phone number, and an Indian number ties the account to a SIM. Counsel to note: the region is the browser's own, so someone in India can enter a number from another country and skip the rule.
+- [x] **SIM binding: web password sign-in.** Decided 2026-11-07: an account with an Indian number signs in to a browser only by a link from the Parley app on its phone (the QR re-link). Password sign-in, passkey sign-in and account recovery are refused in a browser for it (`browserSignInRefused`, `app/actions.ts`). The apps keep their own sign-in.
+- [ ] **SIM binding: iPhone.** Still open. Checked 2026-11-07: Apple has no public API that tells an ordinary app which SIM is in the phone. The carrier API (`CTSubscriber`) is for entitled carrier apps, and Apple's developer support says no public API detects a SIM swap or binds a SIM to an account. So the iPhone app has no SIM check. The only route is SMS verification to the registered number, which needs an SMS provider chosen and paid for. Decide: accept the gap for iPhone users, or add SMS verification.
+- [x] **SIM binding: existing users.** Decided 2026-11-07: nobody is signed out by the update. The one-time migration in `lib/server/db.ts` starts every existing session's clock at the update. Sessions from a phone keep 90 days, since the old rows cannot tell a phone's browser from the app; sessions from a computer get six hours from the update. Counsel to confirm the phone-browser case. Tell users before release.
+- [x] **SIM binding: missing SIM.** Decided 2026-11-07: a tied SIM may be out of the phone for one hour before the app covers itself (`SIM_GRACE_MS`, `components/parley/sim-gate.tsx`).
 
 ### Security and history
 
@@ -77,6 +78,9 @@ Nothing here has been done for you. Creating accounts, entering payment details 
 
 | Check | Result |
 | --- | --- |
+| Static checks (7 November 2026, after the phone-label change) | `tsc --noEmit` exit 0; `npm run lint` (whole repository) exit 0; `e2e/i18n-coverage.mjs` all pass; `e2e/sim-binding-unit.mjs` 41 checks pass. |
+| Production build (7 November 2026) | `npm run build` exit 0, run after the welcome-screen and phone-label changes (an incremental build over the existing `.next`, not a clean one). |
+| Affected suites on that build (7 November 2026, server on port 3100, throwaway database) | `auth` (22 checks), `sim-session` (4), `linking` (13), `onboarding` (26), `passkeys` (7), `sign-in-limit` (8), `accounts` (28): all exit 0 with no FAIL lines. `welcome-launch`, new, 14 checks: all pass (section 2.8). The full `test:e2e` chain has not been re-run uninterrupted since these changes; `welcome-launch` is added to it in `package.json`. |
 | `tsc --noEmit` (typecheck) | Passes (exit 0), on the final code of 2026-11-06. |
 | `npm run test:unit` | 39,108 checks pass, 0 fail, on the final code of 2026-11-06. Includes `e2e/picture-trust.mjs`. |
 | `npm run lint` | 0 errors, 0 warnings (2026-11-06, after `hasFreshUpdates` was deleted). |
@@ -144,16 +148,18 @@ How it is built:
 - **Enforced on each request.** `lookupSession` (`lib/server/accounts.ts`) removes an expired session. `proxy.ts` sends an expired browser to `/welcome?ended=1`, and the sign-in screen says why. A session removed another way, such as a sign-out elsewhere, goes to `/welcome` with no note, as before. The e2e suites wait for that address, so the two are kept apart.
 - **Tie to a SIM.** `sessions.sim` and `sessions.kind` are added in `lib/server/db.ts`. Legacy rows get kind `web`, so existing sessions take the six-hour limit. Sign-up can carry the SIM the number is on. `simBinding()` and `bindSim()` (`app/actions.ts`) read and set it. The tie is made once; `bindSimToSession` does nothing if a SIM is already set.
 - **Android check.** `ParleySimPlugin.java` asks for READ_PHONE_STATE, lists the active subscriptions with `SubscriptionManager`, uses the subscription id as the identity, and flags an eSIM from Android 9. It is registered in `MainActivity.java`, and the permission is in the manifest.
-- **The gate.** `components/parley/sim-gate.tsx`, mounted in `app/(app)/layout.tsx` outside the app lock. It checks when the app opens, every 60 seconds, and when the app comes back to the front. If the tied SIM is not reported, an inert dialog covers the app, so nothing under it takes a click. A browser, an iPhone, and an app whose plugin cannot list SIMs have nothing to check, so nothing is drawn over them. A failed check leaves the cover as it was.
-- **Sign-up.** For an Indian number in the Android app, the form shows the phone's SIMs as a choice (`SimOptions`). The hint is `auth.field.phoneHint`.
+- **The gate.** `components/parley/sim-gate.tsx`, mounted in `app/(app)/layout.tsx` outside the app lock. It checks when the app opens, every 60 seconds, and when the app comes back to the front. If the tied SIM is not reported, the app works for one hour (`SIM_GRACE_MS`, `simGraceOver`) from the first look that found it missing; after that an inert dialog covers the app, so nothing under it takes a click. The first look is kept in `localStorage` under `parley.simMissingSince`, so restarting the app does not start the hour again, and if storage is refused the app keeps it in memory for as long as it runs. A SIM that is reported again clears it. A browser, an iPhone, and an app whose plugin cannot list SIMs have nothing to check, so nothing is drawn over them. A failed check leaves the cover as it was.
+- **Sign-up.** For a browser whose language region is IN (`browserRegion`), the phone number is required (`problemOf` in `components/parley/auth-screen.tsx`, message `auth.phoneRequired`). Its label and hint read `auth.field.phoneIndia` and `auth.field.phoneHintIndia`, without "optional". The two are read after the first paint (`useSyncExternalStore` with a server value of no), so the server and the page agree. For an Indian number in the Android app, the form also shows the phone's SIMs as a choice (`SimOptions`).
+- **Browser sign-in for Indian accounts.** `needsAppLink` (`lib/session-policy.ts`) refuses password sign-in, passkey sign-in and account recovery in a browser when the stored number is Indian (`browserSignInRefused`, `app/actions.ts`). The message is `auth.linkFromApp`: link from the Parley app on the phone. The Parley app keeps its password sign-in, since its SIM is checked where it is in the phone.
+- **Existing sessions.** The one-time migration in `lib/server/db.ts` (recorded in `once_marks` as `session-lifetimes`) gives sessions from a phone (device ending in " on Android", " on iPhone" or " on iPad") the kind `app`, which keeps 90 days, and resets every session's `created_at` to the update, so nobody is signed out by it. The old rows cannot tell a phone's browser from the app, so a phone's browser session also keeps 90 days. Counsel should see that case (section 1).
 - **Policy helpers.** `isIndianMobile` (a stored number of 91 and ten digits from 6 to 9), `simReported`, and `validSimId` are in `lib/session-policy.ts`.
 
-Verification (6 November 2026):
+Verification (7 November 2026):
 
-- `e2e/sim-binding-unit.mjs`: 33 checks, in `test:unit`. It uses the real `storedFromTyped`, so the typed forms are checked against what the server stores.
+- `e2e/sim-binding-unit.mjs`: 41 checks, all passing, run directly (`node e2e/sim-binding-unit.mjs`). It is also part of `test:unit`. It uses the real `storedFromTyped`, so the typed forms are checked against what the server stores. It covers the grace period, the browser sign-in rule and the phone rule.
 - `e2e/sim-session.mjs`: 4 checks, all passing. It ages sessions in the database. A browser at seven hours is signed out, with the reason shown. A browser at five hours stays in. The app at seven hours stays in.
 - `npm run test:e2e` (the full chain) and the lint run are in the table in 2.2.
-- `tsc --noEmit` and `npm run lint` (the whole repository) pass. The production build passes, and `npm run test:unit` passes (39,108 checks).
+- `tsc --noEmit`, `npm run lint` (the whole repository) and the production build pass on 7 November. `npm run test:unit` (39,108 checks) last passed on 6 November and was not re-run after these changes.
 - The new strings are in `lib/i18n/ns/auth.ts` and in every language file. `e2e/i18n-coverage.mjs` passes. The translations are machine-assisted and need a native reviewer.
 
 Not verified, and known gaps:
@@ -162,8 +168,29 @@ Not verified, and known gaps:
 - The gate's logic has no e2e test. Only the policy is unit-tested.
 - The iPhone has no SIM check, because Apple has no public API for it.
 - Incoming-call screens are rendered outside the gate, so a call can still ring while the cover is up. Check this on a device.
-- Web password sign-in is not tied to a SIM (section 1 and section 6).
+- An Indian account cannot sign in to a browser with its password or a passkey, so a person with no Parley app and no way to reach one cannot sign in from a browser (section 1).
+- Whether changing the phone number later in settings re-applies the phone and SIM rules has not been checked.
+- The phone-number rule uses the browser's language region, which the person can change, so it is a guard, not proof of residence (section 1).
 - An existing install gets the six-hour limit until it updates to the build that adds the `ParleyApp` mark.
+
+### 2.8 Welcome screen and launch animation
+
+`components/parley/auth-screen.tsx` is the first screen of the app: the sign-in and create-account choice. It is not shown while an account is being added or a password recovered.
+
+- **Launch.** A cover holds the Parley mark alone in the middle of the screen for 480 ms (`LAUNCH_MS`). The cover is `fixed inset-0 z-50` and sits outside `main`, so nothing under it can be clicked. The mark then glides to its place above the name (a shared `layoutId`, `parley-launch-mark`), and the name, the tagline and the three lines (text and files, calls, updates) come in. The screen sets `MotionConfig reducedMotion="user"`, so a person who has asked for less motion gets no glide.
+- **Native splash.** Android: `android/app/src/main/res/drawable/splash.xml` (background `@color/splash_background`, #F5F1E8, and #141311 in `values-night`) with the mark in `splash_mark.xml`, set through `AppTheme.NoActionBarLaunch`. The Capacitor default splash images were removed. iOS: `ios/App/App/Assets.xcassets/Splash.imageset` has light and dark images at 2732 px. The boot screen (`components/parley/boot-shell.tsx`) draws the mark at 96 px in the same place as the native splash, so the hand-off does not jump.
+- **Layout.** A phone stacks the intro over the form. From 768 px wide the intro sits beside a 400 px form (`md:grid-cols-[minmax(0,1fr)_400px]`).
+- **Copy.** The three new lines and the phone label and hint are in every language file (`auth.intro.*`, `auth.field.phoneIndia`, `auth.field.phoneHintIndia`, `auth.phoneRequired`, `auth.linkFromApp`). The phone label and hint were derived from the existing translations by removing the "(optional)" note and the "Optional." sentence. Thai and Urdu were fixed by hand. All of it is machine-written and needs a native reviewer.
+
+Verification (7 November 2026):
+
+- `e2e/welcome-launch.mjs`: 14 checks, all passing. It covers the cover and its exit, the intro, a phone with no sideways scroll, the wide-screen split, the Indian sign-up rule and the Indian browser sign-in rule. It writes screenshots to `OUT`. The phone and desktop screenshots were looked at. The first desktop shot was taken during the cover, so the suite now waits for the cover to clear before it measures or captures.
+- `tsc --noEmit`, `eslint` on the changed files, and `e2e/i18n-coverage.mjs` pass.
+
+Not verified:
+
+- The Android build has not been run, and the native splash has not been seen on a phone. The iOS splash has not been seen on a device.
+- The glide has not been captured mid-way, and no person has watched it on a device. The 480 ms hold is a design choice, not a measured cold start.
 
 ## 3. Hosting
 
@@ -249,9 +276,7 @@ The README's Configuration section lists every variable, its default and what it
 - Keep the sign-up and sign-in limits as they are, or relax them.
 - Whether `design/` (30 MB of masters) stays in the repository.
 - SIM binding: is Parley a "major" app-based communication provider under the rule, and what are the real dates (counsel, section 1).
-- SIM binding: require a phone number for Indian accounts, or leave it optional (section 1).
-- SIM binding: accept the iPhone gap, or limit iPhone use for Indian accounts (section 1).
-- SIM binding: bind web password sign-in as well, or keep only the six-hour browser limit (section 1).
+- SIM binding: accept the iPhone gap, or limit iPhone use for Indian accounts (section 1). The phone-number rule and the browser sign-in rule are decided (section 1).
 - Decided 2026-11-06: `hasFreshUpdates` (`lib/status.ts`, the Updates-tab dot that was never shown) is deleted. Nothing called it.
 - Lazy-load the photo viewer and the sticker panel: not done. The photo editor's lazy load saved about 17 KB of the chat thread's 1,056 KB. Both of these open on tap, so a lazy load needs a preload on press, or they stay static.
 - Check Postgres query plans on production-sized data. The hot queries use the right indexes on the local database (section 2.2), but it has too few rows to show what production will do.

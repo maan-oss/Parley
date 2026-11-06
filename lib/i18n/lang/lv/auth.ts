@@ -3,6 +3,9 @@ import type { en } from "../../ns/auth";
 
 export const lv: Translation<typeof en> = {
   "welcome.tagline": "Ziņas, zvani un atjauninājumi vienā mierīgā vietā.",
+  "intro.messages": "Ziņas, balss ziņas un faili vienuviet.",
+  "intro.calls": "Balss un video zvani, viens ar vienu vai grupā.",
+  "intro.updates": "Jaunumi no cilvēkiem, kurus pazīstat.",
   "mode.label": "Konta veids",
   "mode.signIn": "Pierakstīties",
   "mode.signUp": "Izveidot kontu",
@@ -46,6 +49,8 @@ export const lv: Translation<typeof en> = {
   "field.birthDate": "Dzimšanas datums",
   "field.birthDateHint": "Parley ir paredzēts cilvēkiem, kuri ir vismaz 13 gadus veci. Mēs pārbaudām jūsu vecumu un nesaglabājam jūsu dzimšanas datumu.",
   "field.phoneHint": "Neobligāti. Indijas numurs sasaista šo kontu ar SIM karti šajā tālrunī.",
+  "field.phoneIndia": "Tālruņa numurs",
+  "field.phoneHintIndia": "Indijas numurs sasaista šo kontu ar SIM karti šajā tālrunī.",
   "sim.pick": "Kurā SIM kartē ir šis numurs?",
   "sim.pickHint": "Parley darbojas tikai tad, kamēr izvēlētā SIM karte ir šajā tālrunī.",
   "sim.slot": "SIM {slot}",

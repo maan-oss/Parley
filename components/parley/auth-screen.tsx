@@ -3,7 +3,7 @@
 import { AnimatePresence, MotionConfig } from "motion/react";
 import * as motion from "motion/react-m";
 import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent, type InputHTMLAttributes, type ReactNode } from "react";
-import { Check, CircleAlert, Download, Eye, EyeOff, KeyRound } from "lucide-react";
+import { Check, CircleAlert, Download, Eye, EyeOff, KeyRound, MessagesSquare, Phone, Radio, type LucideIcon } from "lucide-react";
 import { recoverAccount, signIn, signUp, accountStatus, accountsHere, passkeySignIn, passkeySignInOptions, botCheckSiteKey } from "@/app/actions";
 import { announceSpace, forgetAllCopies, forgetOtherSpaces, holdForAdding } from "@/lib/account-space";
 import { browserSupportsWebAuthn, startAuthentication } from "@simplewebauthn/browser";
@@ -12,7 +12,7 @@ import { browserRegion } from "@/lib/region";
 import { ageGate } from "@/lib/age";
 import type { Key, Lang } from "@/lib/i18n";
 import type { Vars } from "@/lib/i18n/types";
-import type { Failure } from "@/lib/i18n/errors";
+import { failure, type Failure } from "@/lib/i18n/errors";
 import { ActionButton, Button, CharCount, CopyButton, fadeFast, HoldButton, Logo, nearLimit, popSpring, Reveal, Segmented, Spinner, useShake } from "./ui";
 import { LinkWithCode } from "./link-with-code";
 import { useI18n } from "./i18n";
@@ -79,6 +79,7 @@ const FIELD_OF: Partial<Record<string, FieldName>> = {
   "auth.handleTaken": "handle",
   "auth.phoneInvalid": "phone",
   "auth.phoneTaken": "phone",
+  "auth.phoneRequired": "phone",
   "auth.passwordShort": "password",
   "auth.birthDateNeeded": "birthDate",
   "auth.tooYoung": "birthDate",
@@ -140,6 +141,12 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
   const { t, lang, setLang, errorText } = useI18n();
   const [mode, setMode] = useState<Mode>(linkToken ? "link" : create ? "up" : "in");
   const [busy, setBusy] = useState(false);
+  // The first screen opens on the mark alone, in the middle, as the native splash does; it settles into its place after a moment.
+  const [settled, setSettled] = useState(false);
+  useEffect(() => {
+    const id = window.setTimeout(() => setSettled(true), LAUNCH_MS);
+    return () => window.clearTimeout(id);
+  }, []);
   // The bot check's site key, once the server says it is on, and the token it gives for the next try.
   const [botKey, setBotKey] = useState<string | null>(null);
   const botBox = useRef<HTMLDivElement>(null);
@@ -190,6 +197,9 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
   const [needsCode, setNeedsCode] = useState(false);
   // Whether this browser can sign in with a passkey. The server has no such check, so it starts as not offered.
   const canPasskey = useSyncExternalStore(noSubscribe, browserSupportsWebAuthn, () => false);
+  // Whether this browser's language points at India, so the phone number is asked for (problemOf). Off on the server and
+  // the first paint, so the label never disagrees with the page it hydrates into.
+  const inBrowser = useSyncExternalStore(noSubscribe, () => browserRegion() === "IN", () => false);
   const [recoveryCode, setRecoveryCode] = useState<string | null>(null);
   // Adding an account: once its recovery code shows, the page stays on it until it is saved (lib/account-space.ts), and the
   // layer over the app can't be closed past it.
@@ -319,7 +329,8 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
         return age === "ok" ? undefined : { check: age === "tooYoung" ? "errors.auth.tooYoung" : "errors.auth.birthDateNeeded" };
       }
       case "phone":
-        return undefined;
+        // An account made from India needs its number (auth.phoneRequired): it is what ties the account to a SIM.
+        return mode === "up" && !value.trim() && browserRegion() === "IN" ? { failure: failure("auth.phoneRequired") } : undefined;
     }
   };
 
@@ -426,6 +437,9 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
     }
   };
 
+  // The first screen: sign in or create an account, not over the app (adding) and not the recovery screen.
+  const intro = !adding && mode !== "recover";
+
   if (mode === "link") {
     return (
       <Shell>
@@ -504,7 +518,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
         : t("auth.field.passwordRule", { min: MIN_PASSWORD });
 
   return (
-    <Shell>
+    <Shell intro={intro ? <Intro settled={settled} /> : undefined} launching={intro && !settled}>
       <AnimatePresence mode="wait" initial={false}>
         {mode === "recover" ? (
           <motion.div key="recover" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={fadeFast} className="flex flex-col items-center gap-4 text-center">
@@ -514,7 +528,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
               <p className="mx-auto mt-2 max-w-[36ch] text-[14.5px] leading-relaxed text-muted-foreground">{t("auth.recover.text")}</p>
             </div>
           </motion.div>
-        ) : (
+        ) : intro ? null : (
           <motion.div key="brand" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={fadeFast} className="flex flex-col items-center gap-3 text-center">
             <Logo size={76} className="mb-1 drop-shadow-[0_18px_26px_rgb(0_0_0/0.24)]" />
             <h1 className="text-[30px] leading-none font-bold tracking-[-0.025em]">Parley</h1>
@@ -651,7 +665,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
         <AnimatePresence initial={false}>
           {mode === "up" && (
             <Reveal key="phone">
-              <TextField id="auth-phone" label={t("auth.field.phone")} value={phone} onChange={edit("phone", setPhone)} inputMode="tel" autoComplete="tel" error={words(problems.phone)} shake={tries.phone} hint={t("auth.field.phoneHint")} />
+              <TextField id="auth-phone" label={inBrowser ? t("auth.field.phoneIndia") : t("auth.field.phone")} value={phone} onChange={edit("phone", setPhone)} inputMode="tel" autoComplete="tel" error={words(problems.phone)} shake={tries.phone} hint={inBrowser ? t("auth.field.phoneHintIndia") : t("auth.field.phoneHint")} />
               {simAsked && simRead && (
                 <div className="mt-3 rounded-2xl border border-border p-4">
                   {simRead.permission !== "granted" ? (
@@ -877,14 +891,78 @@ function TextField({
   );
 }
 
-function Shell({ children }: { children: ReactNode }) {
+// The mark is drawn in one place, the same size in the launch cover and on the first screen, so it moves rather than changes.
+const LAUNCH_MARK = "parley-launch-mark";
+const LAUNCH_SIZE = 96;
+// How long the mark is alone in the middle of the screen, as the native splash holds it, before it settles into its place.
+const LAUNCH_MS = 480;
+const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
+// The first screen: the mark, the name, and what Parley is in three short lines. The mark glides from the middle of the screen
+// to its place, and the rest rises in after it.
+function Intro({ settled }: { settled: boolean }) {
+  const { t } = useI18n();
+  const rows: { icon: LucideIcon; text: string }[] = [
+    { icon: MessagesSquare, text: t("auth.intro.messages") },
+    { icon: Phone, text: t("auth.intro.calls") },
+    { icon: Radio, text: t("auth.intro.updates") },
+  ];
+  const up = settled ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 };
+  return (
+    <div className="flex flex-col items-center gap-7 text-center md:items-start md:gap-9 md:text-start">
+      <div className="grid h-[109px] w-[96px] place-items-center">
+        {settled && (
+          <motion.div layoutId={LAUNCH_MARK} className="drop-shadow-[0_18px_26px_rgb(0_0_0/0.24)]">
+            <Logo size={LAUNCH_SIZE} />
+          </motion.div>
+        )}
+      </div>
+      <motion.div initial={{ opacity: 0, y: 10 }} animate={up} transition={{ duration: 0.42, ease: EASE, delay: 0.12 }} className="flex flex-col gap-2.5">
+        <h1 className="text-[34px] leading-none font-bold tracking-[-0.03em] md:text-[46px]">Parley</h1>
+        <p className="max-w-[28ch] text-[15px] leading-relaxed text-balance text-muted-foreground md:max-w-[24ch] md:text-[18px]">{t("auth.welcome.tagline")}</p>
+      </motion.div>
+      <ul role="list" className="grid w-full max-w-[320px] gap-3.5 md:max-w-none">
+        {rows.map(({ icon: Icon, text }, i) => (
+          <motion.li key={text} initial={{ opacity: 0, y: 10 }} animate={up} transition={{ duration: 0.42, ease: EASE, delay: 0.22 + i * 0.07 }} className="flex items-center gap-3.5 text-start">
+            <span className="glass grid size-10 shrink-0 place-items-center rounded-full">
+              <Icon size={18} strokeWidth={1.8} aria-hidden />
+            </span>
+            <span className="text-[15px] leading-snug md:text-[16px]">{text}</span>
+          </motion.li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+// The screen's frame. With an intro, a phone stacks it over the form and a wide screen sets the two side by side; without one,
+// the form sits centred. `launching` holds the mark alone in the middle of the screen until the intro takes it.
+function Shell({ children, intro, launching = false }: { children: ReactNode; intro?: ReactNode; launching?: boolean }) {
   return (
     // Motion here follows the device's reduced-motion setting; there's no account setting to read yet.
     <MotionConfig reducedMotion="user">
-      <main className="app-canvas flex min-h-0 flex-1 flex-col overflow-y-auto px-4 py-10">
-        {/* Centred in the space there is; a taller screen (a phone, a small window) scrolls from its top. */}
-        <div className="enter-stagger m-auto flex w-full max-w-[400px] shrink-0 flex-col gap-5">{children}</div>
-      </main>
+      <AnimatePresence>
+        {launching && (
+          <motion.div key="launch" aria-hidden exit={{ opacity: 0 }} transition={{ duration: 0.22, ease: EASE }} className="app-canvas fixed inset-0 z-50 grid place-items-center">
+            <motion.div layoutId={LAUNCH_MARK}>
+              <Logo size={LAUNCH_SIZE} />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+      {intro ? (
+        <main className="app-canvas flex min-h-0 flex-1 flex-col overflow-y-auto">
+          <div className="m-auto grid w-full max-w-[940px] shrink-0 gap-10 px-5 py-10 md:grid-cols-[minmax(0,1fr)_400px] md:items-center md:gap-16 md:px-10 md:py-16">
+            {intro}
+            <div className="enter-stagger flex w-full flex-col gap-5 md:max-w-[400px] md:justify-self-end">{children}</div>
+          </div>
+        </main>
+      ) : (
+        <main className="app-canvas flex min-h-0 flex-1 flex-col overflow-y-auto px-4 py-10">
+          {/* Centred in the space there is; a taller screen (a phone, a small window) scrolls from its top. */}
+          <div className="enter-stagger m-auto flex w-full max-w-[400px] shrink-0 flex-col gap-5">{children}</div>
+        </main>
+      )}
     </MotionConfig>
   );
 }

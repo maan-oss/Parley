@@ -3,6 +3,9 @@ import type { en } from "../../ns/auth";
 
 export const kk: Translation<typeof en> = {
   "welcome.tagline": "Хабарлар, қоңыраулар және жаңалықтар, бір тыныш жерде.",
+  "intro.messages": "Мәтін, дыбыстық хабарлама және файлдар — бір жерде.",
+  "intro.calls": "Дауыстық және бейнеқоңыраулар, жеке немесе топпен.",
+  "intro.updates": "Сіз білетін адамдардың жаңалықтары.",
   "mode.label": "Аккаунт түрі",
   "mode.signIn": "Кіру",
   "mode.signUp": "Аккаунт ашу",
@@ -46,6 +49,8 @@ export const kk: Translation<typeof en> = {
   "field.birthDate": "Туған күні",
   "field.birthDateHint": "Parley 13 жас және одан үлкен адамдарға арналған. Біз жасыңызды тексереміз және туған күніңізді сақтамаймыз.",
   "field.phoneHint": "Міндетті емес. Үндістан нөмірі бұл аккаунтты осы телефондағы SIM-картаға байлайды.",
+  "field.phoneIndia": "Телефон нөмірі",
+  "field.phoneHintIndia": "Үндістан нөмірі бұл аккаунтты осы телефондағы SIM-картаға байлайды.",
   "sim.pick": "Бұл нөмір қай SIM-де?",
   "sim.pickHint": "Parley тек сіз таңдаған SIM осы телефонда тұрғанда ғана жұмыс істейді.",
   "sim.slot": "SIM {slot}",

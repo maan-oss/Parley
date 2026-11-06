@@ -7,7 +7,7 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { bindSim, simBinding } from "@/app/actions";
 import { canListSims, requestSimAccess, simStatus, type SimStatus } from "@/lib/native/sim";
-import { simReported, type SimReport } from "@/lib/session-policy";
+import { simGraceOver, simReported, type SimReport } from "@/lib/session-policy";
 import { Button } from "./ui";
 import { useT } from "./i18n";
 
@@ -15,6 +15,37 @@ import { useT } from "./i18n";
 const RECHECK_MS = 60_000;
 
 const noChange = () => () => {};
+
+// When the app first saw the tied SIM missing. It is kept on the device, so an app that restarts doesn't start the hour again;
+// if the device can't keep it, the app keeps it for as long as it runs, so the hour can't be reset that way either.
+const MISSING_KEY = "parley.simMissingSince";
+let remembered: number | null = null;
+function missingSince(): number | null {
+  try {
+    const v = Number(window.localStorage.getItem(MISSING_KEY));
+    return v > 0 ? v : remembered;
+  } catch {
+    return remembered;
+  }
+}
+function markMissing(): number {
+  const since = missingSince() ?? Date.now();
+  remembered = since;
+  try {
+    window.localStorage.setItem(MISSING_KEY, String(since));
+  } catch {
+    // Kept for this run of the app only (above).
+  }
+  return since;
+}
+function clearMissing() {
+  remembered = null;
+  try {
+    window.localStorage.removeItem(MISSING_KEY);
+  } catch {
+    // Nothing kept to clear.
+  }
+}
 
 type Phase = "checking" | "open" | "pick" | "access" | "missing";
 
@@ -94,14 +125,20 @@ export function SimGate({ children }: { children: ReactNode }) {
       const status: SimStatus = await simStatus();
       if (status.permission !== "granted") return setPhase("access");
       const want = bound.current.sim;
+      // The SIM is missing: the app works for an hour from the first look that found it so, then covers itself.
+      const absent = () => setPhase(simGraceOver(markMissing()) ? "missing" : "open");
       if (!want) {
-        if (status.sims.length === 0) return setPhase("missing");
+        if (status.sims.length === 0) return absent();
         // One SIM in the phone: that is the one the number is on, so it is tied at once.
         if (status.sims.length === 1) return void (await tie(status.sims[0].id));
         setSims(status.sims);
         return setPhase("pick");
       }
-      setPhase(simReported(want, status.sims) ? "open" : "missing");
+      if (simReported(want, status.sims)) {
+        clearMissing();
+        return setPhase("open");
+      }
+      return absent();
     } catch {
       // The plugin or the server didn't answer: the cover stays, and the next look tries again.
     }

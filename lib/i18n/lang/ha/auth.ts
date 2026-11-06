@@ -3,6 +3,9 @@ import type { en } from "../../ns/auth";
 
 export const ha: Translation<typeof en> = {
   "welcome.tagline": "Saƙonni, kira da sabuntawa, a wuri ɗaya mai natsuwa.",
+  "intro.messages": "Saƙonni, bayanan murya da fayiloli, a wuri ɗaya.",
+  "intro.calls": "Kiran murya da bidiyo, mutum da mutum ko a ƙungiya.",
+  "intro.updates": "Sabuntawa daga mutanen da ka sani.",
   "mode.label": "Nau'in asusu",
   "mode.signIn": "Shiga",
   "mode.signUp": "Ƙirƙiri asusu",
@@ -46,6 +49,8 @@ export const ha: Translation<typeof en> = {
   "field.birthDate": "Ranar haihuwa",
   "field.birthDateHint": "Parley na mutane masu shekaru 13 zuwa sama ne. Muna duba shekarunka, ba mu adana ranar haihuwarka ba.",
   "field.phoneHint": "Ba dole ba ne. Lambar Indiya tana haɗa wannan asusun da SIM ɗin da ke cikin wannan wayar.",
+  "field.phoneIndia": "Lambar waya",
+  "field.phoneHintIndia": "Lambar Indiya tana haɗa wannan asusun da SIM ɗin da ke cikin wannan wayar.",
   "sim.pick": "Wane SIM ne yake da wannan lambar?",
   "sim.pickHint": "Parley yana aiki ne kawai muddin SIM ɗin da kuka zaɓa yana cikin wannan wayar.",
   "sim.slot": "SIM {slot}",

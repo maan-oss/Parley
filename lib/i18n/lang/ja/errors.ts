@@ -56,6 +56,8 @@ export const ja: Translation<typeof en> = {
   "accounts.family": "ファミリーのルールにより、この端末ではほかのアカウントを使えません。",
   "accounts.notHere": "そのアカウントは、この端末ではもうサインインしていません。",
   "auth.nameMissing": "名前を入力してください。",
+  "auth.phoneRequired": "電話番号を入力してください。インドで作成されたアカウントには必要です。",
+  "auth.linkFromApp": "このアカウントは、お使いの電話の Parley アプリからのリンクでのみブラウザにサインインできます。そちらで Parley を開き、このブラウザをリンクしてください。",
   "auth.handleInvalid": "ユーザー名には、3〜24 文字の英字、数字、ピリオド、アンダースコアを使ってください。",
   "auth.passwordShort": "パスワードは {min} 文字以上にしてください。",
   "auth.phoneInvalid": "この電話番号は正しくないようです。",

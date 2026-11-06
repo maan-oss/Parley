@@ -56,6 +56,8 @@ export const nb: Translation<typeof en> = {
   "accounts.family": "Familiereglene tillater ikke andre kontoer på denne enheten.",
   "accounts.notHere": "Den kontoen er ikke lenger logget inn på denne enheten.",
   "auth.nameMissing": "Legg til navnet ditt.",
+  "auth.phoneRequired": "Legg til telefonnummeret ditt. Kontoer laget i India trenger et.",
+  "auth.linkFromApp": "Denne kontoen logger bare inn i en nettleser med en lenke fra Parley-appen på telefonen din. Åpne Parley der, og koble deretter til denne nettleseren.",
   "auth.handleInvalid": "Brukernavn bruker 3–24 bokstaver, tall, punktum eller understrek.",
   "auth.passwordShort": "Bruk minst {min} tegn i passordet ditt.",
   "auth.phoneInvalid": "Det telefonnummeret ser ikke riktig ut.",

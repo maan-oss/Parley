@@ -3,6 +3,9 @@ import type { en } from "../../ns/auth";
 
 export const az: Translation<typeof en> = {
   "welcome.tagline": "Mesajlar, zənglər və yeniliklər, hamısı bir sakit yerdə.",
+  "intro.messages": "Mətn, səsli mesaj və fayllar, bir yerdə.",
+  "intro.calls": "Səsli və görüntülü zənglər, bir-birinə və ya qrupda.",
+  "intro.updates": "Tanıdığınız insanlardan yeniliklər.",
   "mode.label": "Hesab növü",
   "mode.signIn": "Daxil olun",
   "mode.signUp": "Hesab yaradın",
@@ -46,6 +49,8 @@ export const az: Translation<typeof en> = {
   "field.birthDate": "Doğum tarixi",
   "field.birthDateHint": "Parley 13 yaş və yuxarı insanlar üçündür. Yaşınızı yoxlayırıq və doğum tarixinizi saxlamırıq.",
   "field.phoneHint": "İstəyə bağlı. Hindistan nömrəsi bu hesabı bu telefondakı SIM-ə bağlayır.",
+  "field.phoneIndia": "Telefon nömrəsi",
+  "field.phoneHintIndia": "Hindistan nömrəsi bu hesabı bu telefondakı SIM-ə bağlayır.",
   "sim.pick": "Bu nömrə hansı SIM-dədir?",
   "sim.pickHint": "Parley yalnız seçdiyiniz SIM bu telefonda olduqda işləyir.",
   "sim.slot": "SIM {slot}",

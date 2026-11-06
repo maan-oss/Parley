@@ -56,6 +56,8 @@ export const zu: Translation<typeof en> = {
   "accounts.family": "Imithetho yomndeni ayivumeli ama-akhawunti amanye kule divayisi.",
   "accounts.notHere": "Leyo akhawunti ayisangenile kule divayisi.",
   "auth.nameMissing": "Engeza igama lakho.",
+  "auth.phoneRequired": "Engeza inombolo yakho yocingo. Ama-akhawunti adalwe e-India adinga le nombolo.",
+  "auth.linkFromApp": "I-akhawunti le ingena kusiphequluli ngesixhumanisi esivela ku-app ye-Parley ocingweni lwakho kuphela. Vula i-Parley lapho, bese uxhumanisa lo msebenzi wesiphequluli.",
   "auth.handleInvalid": "Amagama omsebenzisi asebenzisa izinhlamvu ezingu-3–24, izinombolo, amachashazi noma amabha aphansi.",
   "auth.passwordShort": "Sebenzisa okungenani izinhlamvu ezingu-{min} ephasiwedini lakho.",
   "auth.phoneInvalid": "Leyo nombolo yefoni ayibonakali ilungile.",

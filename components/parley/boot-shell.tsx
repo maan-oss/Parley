@@ -23,10 +23,12 @@ export function BootShell({ waiting }: { waiting: boolean }) {
     };
   }, [waiting]);
   return (
+    // The mark is where the native splash put it (the same size and place as android/app/src/main/res/drawable/splash.xml), so it doesn't move on the
+    // hand-over. Only the status line comes in, after a beat, when there is something to wait for.
     <div className="app-canvas grid h-dvh w-full place-items-center" aria-busy="true" data-boot="">
-      <div className="flex flex-col items-center gap-6 [animation:enter-rise_520ms_var(--ease-out)_650ms_both]">
-        <Logo size={76} className="drop-shadow-[0_18px_24px_rgb(0_0_0/0.18)]" />
-        <p role="status" aria-live="polite" className="flex h-5 items-center gap-2 text-[13px] font-medium text-muted-foreground">
+      <div className="flex flex-col items-center gap-6">
+        <Logo size={96} className="drop-shadow-[0_18px_26px_rgb(0_0_0/0.24)]" />
+        <p role="status" aria-live="polite" className="flex h-5 items-center gap-2 text-[13px] font-medium text-muted-foreground [animation:enter-rise_520ms_var(--ease-out)_700ms_both]">
           {waiting && (
             <>
               <Spinner size={13} className="shrink-0" />

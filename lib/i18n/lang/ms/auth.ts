@@ -3,6 +3,9 @@ import type { en } from "../../ns/auth";
 
 export const ms: Translation<typeof en> = {
   "welcome.tagline": "Mesej, panggilan dan kemas kini, dalam satu tempat yang tenang.",
+  "intro.messages": "Mesej, nota suara dan fail, di satu tempat.",
+  "intro.calls": "Panggilan suara dan video, satu lawan satu atau dalam kumpulan.",
+  "intro.updates": "Kemas kini daripada orang yang anda kenali.",
   "mode.label": "Jenis akaun",
   "mode.signIn": "Log masuk",
   "mode.signUp": "Cipta akaun",
@@ -46,6 +49,8 @@ export const ms: Translation<typeof en> = {
   "field.birthDate": "Tarikh lahir",
   "field.birthDateHint": "Parley untuk orang berusia 13 tahun ke atas. Kami menyemak umur anda dan tidak menyimpan tarikh lahir anda.",
   "field.phoneHint": "Pilihan. Nombor India mengaitkan akaun ini dengan SIM dalam telefon ini.",
+  "field.phoneIndia": "Nombor telefon",
+  "field.phoneHintIndia": "Nombor India mengaitkan akaun ini dengan SIM dalam telefon ini.",
   "sim.pick": "SIM yang mana mempunyai nombor ini?",
   "sim.pickHint": "Parley hanya berfungsi selagi SIM yang anda pilih berada dalam telefon ini.",
   "sim.slot": "SIM {slot}",

@@ -3,6 +3,9 @@ import type { en } from "../../ns/auth";
 
 export const si: Translation<typeof en> = {
   "welcome.tagline": "පණිවිඩ, ඇමතුම් සහ යාවත්කාලීන, එක් සන්සුන් තැනක.",
+  "intro.messages": "පණිවිඩ, හඬ පණිවිඩ සහ ගොනු, එක් තැනක.",
+  "intro.calls": "හඬ සහ වීඩියෝ ඇමතුම්, එකිනෙකා හෝ කණ්ඩායමක.",
+  "intro.updates": "ඔබ දන්නා අය වෙතින් යාවත්කාලීන.",
   "mode.label": "ගිණුම් වර්ගය",
   "mode.signIn": "පිවිසෙන්න",
   "mode.signUp": "ගිණුමක් සාදන්න",
@@ -46,6 +49,8 @@ export const si: Translation<typeof en> = {
   "field.birthDate": "උපන් දිනය",
   "field.birthDateHint": "Parley වයස අවුරුදු 13 හෝ ඊට වැඩි පුද්ගලයින් සඳහායි. අපි ඔබේ වයස පරීක්ෂා කරන අතර උපන් දිනය තබා ගන්නේ නැත.",
   "field.phoneHint": "අනිවාර්ය නොවේ. ඉන්දියානු අංකයක් මෙම ගිණුම මෙම දුරකථනයේ ඇති SIM එකට සම්බන්ධ කරයි.",
+  "field.phoneIndia": "දුරකථන අංකය",
+  "field.phoneHintIndia": "ඉන්දියානු අංකයක් මෙම ගිණුම මෙම දුරකථනයේ ඇති SIM එකට සම්බන්ධ කරයි.",
   "sim.pick": "මෙම අංකය ඇත්තේ කුමන SIM එකේද?",
   "sim.pickHint": "ඔබ තෝරන SIM එක මෙම දුරකථනයේ ඇති තාක් පමණක් Parley ක්‍රියා කරයි.",
   "sim.slot": "SIM {slot}",

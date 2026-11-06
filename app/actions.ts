@@ -136,7 +136,7 @@ import type { AuthenticationResponseJSON, PublicKeyCredentialCreationOptionsJSON
 import type { GroupKeyRow, SealedSignal } from "@/lib/protocol";
 import type { CallMedia, LinkPreview, Message, State, Status, User } from "@/lib/types";
 import { matchForms, readingCountries, storedFromTyped } from "@/lib/server/phone";
-import { isIndianMobile, sessionKindOf, validSimId } from "@/lib/session-policy";
+import { isIndianMobile, needsAppLink, sessionKindOf, validSimId } from "@/lib/session-policy";
 import { contactLinkFor, openByContactLink } from "@/lib/server/contact-links";
 
 // A refusal has English text in `error`, and a `code` (with `vars`) when the errors namespace has words for it,
@@ -263,6 +263,13 @@ async function settleLanguage(userId: string, picked: unknown) {
   await rememberLanguage(isLang(picked) ? picked : saved);
 }
 
+// Whether a browser may sign an account in with a password or a passkey. An account with an Indian number is signed in to a
+// browser only by a link from the Parley app on its own phone (lib/session-policy.ts needsAppLink); the app's own sign-in is not
+// refused here.
+async function browserSignInRefused(stored: string | null | undefined): Promise<boolean> {
+  return needsAppLink(sessionKindOf((await headers()).get("user-agent") ?? ""), stored);
+}
+
 // `language` is the one on screen while signing up; the new account starts with it.
 export async function signUp(input: { name: string; handle: string; password: string; phone: string; birthDate?: string; region?: string; language?: string; botToken?: string; sim?: string }): Promise<Result<{ recoveryCode: string }>> {
   // Accounts from one address are limited, so the sign-up form can't be used to try phone numbers one after another.
@@ -283,6 +290,8 @@ export async function signUp(input: { name: string; handle: string; password: st
   if (!HANDLE.test(handle)) return failure("auth.handleInvalid");
   if (input.password.length < 8) return failure("auth.passwordShort", { min: 8 });
   if (phone === "invalid") return failure("auth.phoneInvalid");
+  // An account made from India needs its number: it is tied to a SIM (lib/session-policy.ts), and that is checked by the number.
+  if (phone === null && input.region === "IN") return failure("auth.phoneRequired");
   if (await userRowByHandle(handle)) return failure("auth.handleTaken");
   if (phone && (await one("SELECT 1 FROM users WHERE phone = ?", [phone]))) return failure("auth.phoneTaken");
   // Made beside the accounts already signed in here: refused past the limit, or when family rules keep this device to one.
@@ -322,6 +331,7 @@ export async function signIn(input: { handle: string; password: string; code?: s
   if (blocked) return blocked;
   const row = await userRowByHandle(handle);
   if (!row || !(await verifyPassword(input.password, row.password_hash))) return failure("auth.mismatch");
+  if (await browserSignInRefused(row.phone)) return failure("auth.linkFromApp");
   const refused = await mayJoin(row.id);
   if (refused) return refused;
   if (row.totp_enabled) {
@@ -342,6 +352,7 @@ export async function recoverAccount(input: { handle: string; recoveryCode: stri
   if (blocked) return blocked;
   const row = await userRowByHandle(handle);
   if (!row || row.recovery_hash !== sha256(normaliseCode(input.recoveryCode))) return failure("auth.recoveryMismatch");
+  if (await browserSignInRefused(row.phone)) return failure("auth.linkFromApp");
   if (input.password.length < 8) return failure("auth.passwordShort", { min: 8 });
   const refused = await mayJoin(row.id);
   if (refused) return refused;
@@ -618,6 +629,8 @@ export async function passkeySignInOptions(): Promise<Result<{ options: PublicKe
 export async function passkeySignIn(response: AuthenticationResponseJSON, language?: string): Promise<Result> {
   const userId = await finishSignIn(response);
   if (!userId) return failure("passkey.signInFailed");
+  const who = await userRow(userId);
+  if (await browserSignInRefused(who?.phone)) return failure("auth.linkFromApp");
   const refused = await mayJoin(userId);
   if (refused) return refused;
   await startSession(userId);

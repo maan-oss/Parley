@@ -56,6 +56,8 @@ export const af: Translation<typeof en> = {
   "accounts.family": "Gesinsreëls laat nie ander rekeninge op hierdie toestel toe nie.",
   "accounts.notHere": "Daardie rekening is nie meer op hierdie toestel aangemeld nie.",
   "auth.nameMissing": "Voeg u naam by.",
+  "auth.phoneRequired": "Voeg jou foonnommer by. Rekeninge wat in Indië gemaak word, het een nodig.",
+  "auth.linkFromApp": "Hierdie rekening meld slegs by 'n blaaier aan met 'n skakel vanaf die Parley-program op jou foon. Maak Parley daar oop en skakel dan hierdie blaaier.",
   "auth.handleInvalid": "Gebruikersname gebruik 3–24 letters, syfers, punte of onderstrepings.",
   "auth.passwordShort": "Gebruik ten minste {min} karakters vir u wagwoord.",
   "auth.phoneInvalid": "Daardie foonnommer lyk nie reg nie.",

@@ -3,6 +3,9 @@ import type { en } from "../../ns/auth";
 
 export const hr: Translation<typeof en> = {
   "welcome.tagline": "Poruke, pozivi i ažuriranja na jednom mirnom mjestu.",
+  "intro.messages": "Poruke, glasovne poruke i datoteke, na jednom mjestu.",
+  "intro.calls": "Glasovni i videopozivi, jedan na jedan ili u grupi.",
+  "intro.updates": "Novosti od ljudi koje poznajete.",
   "mode.label": "Vrsta računa",
   "mode.signIn": "Prijava",
   "mode.signUp": "Stvori račun",
@@ -46,6 +49,8 @@ export const hr: Translation<typeof en> = {
   "field.birthDate": "Datum rođenja",
   "field.birthDateHint": "Parley je namijenjen osobama od 13 godina i starijima. Provjeravamo vašu dob i ne pohranjujemo vaš datum rođenja.",
   "field.phoneHint": "Neobavezno. Indijski broj povezuje ovaj račun sa SIM-om u ovom telefonu.",
+  "field.phoneIndia": "Broj telefona",
+  "field.phoneHintIndia": "Indijski broj povezuje ovaj račun sa SIM-om u ovom telefonu.",
   "sim.pick": "Na kojem je SIM-u ovaj broj?",
   "sim.pickHint": "Parley radi samo dok je SIM koji odaberete u ovom telefonu.",
   "sim.slot": "SIM {slot}",

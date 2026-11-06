@@ -3,6 +3,9 @@ import type { en } from "../../ns/auth";
 
 export const ro: Translation<typeof en> = {
   "welcome.tagline": "Mesaje, apeluri și actualizări, într-un singur loc liniștit.",
+  "intro.messages": "Mesaje, mesaje vocale și fișiere, într-un singur loc.",
+  "intro.calls": "Apeluri vocale și video, unu la unu sau în grup.",
+  "intro.updates": "Noutăți de la persoanele pe care le cunoașteți.",
   "mode.label": "Tip de cont",
   "mode.signIn": "Conectare",
   "mode.signUp": "Creați un cont",
@@ -46,6 +49,8 @@ export const ro: Translation<typeof en> = {
   "field.birthDate": "Data nașterii",
   "field.birthDateHint": "Parley este pentru persoane de 13 ani și peste. Verificăm vârsta și nu păstrăm data nașterii.",
   "field.phoneHint": "Opțional. Un număr indian leagă acest cont de cartela SIM din acest telefon.",
+  "field.phoneIndia": "Număr de telefon",
+  "field.phoneHintIndia": "Un număr indian leagă acest cont de cartela SIM din acest telefon.",
   "sim.pick": "Care cartelă SIM are acest număr?",
   "sim.pickHint": "Parley funcționează doar cât timp cartela SIM aleasă se află în acest telefon.",
   "sim.slot": "SIM {slot}",

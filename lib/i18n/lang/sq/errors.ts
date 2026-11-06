@@ -56,6 +56,8 @@ export const sq: Translation<typeof en> = {
   "accounts.family": "Rregullat e familjes nuk lejojnë llogari të tjera në këtë pajisje.",
   "accounts.notHere": "Ajo llogari nuk është më e identifikuar në këtë pajisje.",
   "auth.nameMissing": "Shkruani emrin tuaj.",
+  "auth.phoneRequired": "Shtoni numrin tuaj të telefonit. Llogaritë e krijuara në Indi e kërkojnë.",
+  "auth.linkFromApp": "Kjo llogari hyn në një shfletues vetëm me një lidhje nga aplikacioni Parley në telefonin tuaj. Hapni Parley aty, më pas lidhni këtë shfletues.",
   "auth.handleInvalid": "Emrat e përdoruesit përdorin 3–24 shkronja, numra, pika ose nënvija.",
   "auth.passwordShort": "Përdorni të paktën {min} karaktere për fjalëkalimin tuaj.",
   "auth.phoneInvalid": "Ky numër telefoni nuk duket i saktë.",

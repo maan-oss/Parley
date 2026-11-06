@@ -3,6 +3,9 @@ import type { en } from "../../ns/auth";
 
 export const ga: Translation<typeof en> = {
   "welcome.tagline": "Teachtaireachtaí, glaonna agus nuashonruithe, in aon áit shuaimhneach amháin.",
+  "intro.messages": "Téacs, nótaí gutha agus comhaid, in aon áit amháin.",
+  "intro.calls": "Glaonna guth agus físe, duine le duine nó i ngrúpa.",
+  "intro.updates": "Nuashonraithe ó dhaoine a bhfuil aithne agat orthu.",
   "mode.label": "Cineál cuntais",
   "mode.signIn": "Logáil isteach",
   "mode.signUp": "Cruthaigh cuntas",
@@ -46,6 +49,8 @@ export const ga: Translation<typeof en> = {
   "field.birthDate": "Dáta breithe",
   "field.birthDateHint": "Tá Parley do dhaoine 13 bliana d’aois agus os a chionn. Seiceálaimid d’aois agus ní choinnímid do dháta breithe.",
   "field.phoneHint": "Roghnach. Ceanglaíonn uimhir Indiach an cuntas seo leis an SIM atá sa ghuthán seo.",
+  "field.phoneIndia": "Uimhir fóin",
+  "field.phoneHintIndia": "Ceanglaíonn uimhir Indiach an cuntas seo leis an SIM atá sa ghuthán seo.",
   "sim.pick": "Cén SIM a bhfuil an uimhir seo air?",
   "sim.pickHint": "Ní oibríonn Parley ach nuair atá an SIM a roghnaíonn tú sa ghuthán seo.",
   "sim.slot": "SIM {slot}",

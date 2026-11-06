@@ -56,6 +56,8 @@ export const ko: Translation<typeof en> = {
   "accounts.family": "가족 규칙에 따라 이 기기에서는 다른 계정을 사용할 수 없어요.",
   "accounts.notHere": "그 계정은 이 기기에서 더 이상 로그인되어 있지 않아요.",
   "auth.nameMissing": "이름을 입력하세요.",
+  "auth.phoneRequired": "전화번호를 입력하세요. 인도에서 만든 계정에는 필요합니다.",
+  "auth.linkFromApp": "이 계정은 휴대폰의 Parley 앱에서 보낸 링크로만 브라우저에 로그인할 수 있습니다. 휴대폰에서 Parley를 열고 이 브라우저를 연결하세요.",
   "auth.handleInvalid": "사용자 이름은 영문자, 숫자, 점(.), 밑줄(_)을 사용해 3~24자로 입력하세요.",
   "auth.passwordShort": "비밀번호는 {min}자 이상으로 입력하세요.",
   "auth.phoneInvalid": "전화번호가 올바르지 않아요.",

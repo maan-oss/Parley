@@ -3,6 +3,9 @@ import type { en } from "../../ns/auth";
 
 export const ptPT: Translation<typeof en> = {
   "welcome.tagline": "Mensagens, chamadas e atualizações, num só lugar tranquilo.",
+  "intro.messages": "Mensagens, notas de voz e ficheiros, num só lugar.",
+  "intro.calls": "Chamadas de voz e vídeo, um a um ou em grupo.",
+  "intro.updates": "Atualizações das pessoas que conhece.",
   "mode.label": "Tipo de conta",
   "mode.signIn": "Iniciar sessão",
   "mode.signUp": "Criar conta",
@@ -46,6 +49,8 @@ export const ptPT: Translation<typeof en> = {
   "field.birthDate": "Data de nascimento",
   "field.birthDateHint": "O Parley destina-se a pessoas com 13 anos ou mais. Verificamos a sua idade e não guardamos a sua data de nascimento.",
   "field.phoneHint": "Opcional. Um número indiano associa esta conta ao cartão SIM deste telefone.",
+  "field.phoneIndia": "Número de telefone",
+  "field.phoneHintIndia": "Um número indiano associa esta conta ao cartão SIM deste telefone.",
   "sim.pick": "Qual cartão SIM tem este número?",
   "sim.pickHint": "O Parley só funciona enquanto o cartão SIM que escolher estiver neste telefone.",
   "sim.slot": "SIM {slot}",

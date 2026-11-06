@@ -56,6 +56,8 @@ export const lt: Translation<typeof en> = {
   "accounts.family": "Šeimos taisyklės neleidžia kitų paskyrų šiame įrenginyje.",
   "accounts.notHere": "Ši paskyra šiame įrenginyje nebėra prisijungusi.",
   "auth.nameMissing": "Įveskite savo vardą.",
+  "auth.phoneRequired": "Pridėkite telefono numerį. Indijoje sukurtoms paskyroms jo reikia.",
+  "auth.linkFromApp": "Ši paskyra naršyklėje prisijungia tik per nuorodą iš Parley programos jūsų telefone. Ten atidarykite Parley, tada susiekite šią naršyklę.",
   "auth.handleInvalid": "Naudotojo vardai gali turėti 3–24 raides, skaičius, taškus ar pabraukimus.",
   "auth.passwordShort": "Slaptažodyje naudokite bent {min} simbolių.",
   "auth.phoneInvalid": "Atrodo, kad šis telefono numeris neteisingas.",

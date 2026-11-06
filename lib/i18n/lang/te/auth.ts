@@ -3,6 +3,9 @@ import type { en } from "../../ns/auth";
 
 export const te: Translation<typeof en> = {
   "welcome.tagline": "సందేశాలు, కాల్స్ మరియు అప్‌డేట్‌లు, అన్నీ ఒకే ప్రశాంతమైన చోట.",
+  "intro.messages": "సందేశాలు, వాయిస్ నోట్స్, ఫైళ్లు — అన్నీ ఒకే చోట.",
+  "intro.calls": "వాయిస్, వీడియో కాల్స్, ఒకరితో లేదా గ్రూప్‌లో.",
+  "intro.updates": "మీకు తెలిసిన వారి నుంచి అప్‌డేట్స్.",
   "mode.label": "ఖాతా రకం",
   "mode.signIn": "సైన్ ఇన్",
   "mode.signUp": "ఖాతా సృష్టించండి",
@@ -46,6 +49,8 @@ export const te: Translation<typeof en> = {
   "field.birthDate": "పుట్టిన తేదీ",
   "field.birthDateHint": "Parley 13 ఏళ్లు లేదా ఆ పైబడిన వారి కోసం. మీ వయసును మేము తనిఖీ చేస్తాము, పుట్టిన తేదీని ఉంచుకోము.",
   "field.phoneHint": "ఐచ్ఛికం. భారతీయ నంబర్ ఈ ఖాతాను ఈ ఫోన్‌లోని సిమ్‌కు లింక్ చేస్తుంది.",
+  "field.phoneIndia": "ఫోన్ నంబర్",
+  "field.phoneHintIndia": "భారతీయ నంబర్ ఈ ఖాతాను ఈ ఫోన్‌లోని సిమ్‌కు లింక్ చేస్తుంది.",
   "sim.pick": "ఈ నంబర్ ఏ సిమ్‌లో ఉంది?",
   "sim.pickHint": "మీరు ఎంచుకున్న సిమ్ ఈ ఫోన్‌లో ఉన్నంత వరకే Parley పని చేస్తుంది.",
   "sim.slot": "సిమ్ {slot}",

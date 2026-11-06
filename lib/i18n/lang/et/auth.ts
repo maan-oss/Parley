@@ -3,6 +3,9 @@ import type { en } from "../../ns/auth";
 
 export const et: Translation<typeof en> = {
   "welcome.tagline": "Sõnumid, kõned ja uuendused ühes rahulikus kohas.",
+  "intro.messages": "Sõnumid, häälsõnumid ja failid ühes kohas.",
+  "intro.calls": "Häle- ja videokõned, üks ühele või grupis.",
+  "intro.updates": "Uudised inimestelt, keda tunned.",
   "mode.label": "Konto tüüp",
   "mode.signIn": "Logi sisse",
   "mode.signUp": "Loo konto",
@@ -46,6 +49,8 @@ export const et: Translation<typeof en> = {
   "field.birthDate": "Sünnikuupäev",
   "field.birthDateHint": "Parley on mõeldud 13-aastastele ja vanematele inimestele. Kontrollime teie vanust ega salvesta sünnikuupäeva.",
   "field.phoneHint": "Valikuline. India number seob selle konto selles telefonis oleva SIM-kaardiga.",
+  "field.phoneIndia": "Telefoninumber",
+  "field.phoneHintIndia": "India number seob selle konto selles telefonis oleva SIM-kaardiga.",
   "sim.pick": "Millisel SIM-kaardil on see number?",
   "sim.pickHint": "Parley töötab ainult seni, kuni valitud SIM-kaart on selles telefonis.",
   "sim.slot": "SIM {slot}",

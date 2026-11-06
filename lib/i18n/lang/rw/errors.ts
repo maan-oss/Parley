@@ -56,6 +56,8 @@ export const rw: Translation<typeof en> = {
   "accounts.family": "Amategeko y’umuryango ntiyemera izindi konti kuri iki gikoresho.",
   "accounts.notHere": "Iyo konti ntikiri muri iki gikoresho.",
   "auth.nameMissing": "Ongeramo izina ryawe.",
+  "auth.phoneRequired": "Ongeraho nimero yawe ya telefoni. Konti zakozwe mu Buhinde zirayisaba.",
+  "auth.linkFromApp": "Iyi konti yinjira muri mushakisha gusa binyuze ku buhuza buva muri porogaramu ya Parley kuri telefoni yawe. Fungura Parley aho, hanyuma uhuze iyi mushakisha.",
   "auth.handleInvalid": "Amazina y’abakoresha agizwe n’inyuguti 3–24, imibare, utudomo cyangwa _.",
   "auth.passwordShort": "Koresha byibura inyuguti {min} mu ijambobanga ryawe.",
   "auth.phoneInvalid": "Iyo nimero ya telefoni ntisa n’iyemewe.",
