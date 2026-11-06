@@ -146,10 +146,13 @@ function actionId(name) {
   throw new Error(`no server action ${name} in ${CHUNKS}`);
 }
 
-const ctxA = await browser.newContext({ viewport: { width: 1280, height: 820 } });
-const ctxB = await browser.newContext({ viewport: { width: 1280, height: 820 } });
-const ctxD = await browser.newContext({ viewport: { width: 1280, height: 820 } });
-const ctxE = await browser.newContext({ viewport: { width: 1280, height: 820 } });
+// Notifications are granted as in run.mjs: the desktop alerts line would otherwise cover the bottom right of the chat, where
+// the messages' menus open.
+const desk = { viewport: { width: 1280, height: 820 }, permissions: ["notifications"] };
+const ctxA = await browser.newContext(desk);
+const ctxB = await browser.newContext(desk);
+const ctxD = await browser.newContext(desk);
+const ctxE = await browser.newContext(desk);
 const A = await ctxA.newPage();
 const B = await ctxB.newPage();
 const D = await ctxD.newPage();
