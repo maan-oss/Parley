@@ -6,6 +6,7 @@
 // Pins made before this were set by the server on the message itself (pinnedAt, pinnedUntil). Those still count, under the same
 // rules, until someone changes them with a sealed pin.
 import { MAX_PINS, PIN_DURATIONS } from "./message-policy";
+import { cleanPinChange } from "./pin-change";
 import type { Id, Message, PinChange } from "./types";
 
 export interface PinnedState {
@@ -40,7 +41,8 @@ export function pinnedNow(messages: readonly Message[], now: number): Map<Id, Pi
   // Pin messages in the order the server took them.
   const changes = messages.filter((m) => isPinMessage(m) && !m.deleted && m.meta.pin).sort((a, b) => a.createdAt - b.createdAt);
   for (const m of changes) {
-    const change = m.meta.pin!;
+    const change = cleanPinChange(m.meta.pin);
+    if (!change) continue;
     if (change.value) {
       const span = spanMs(change);
       all.set(change.target, { at: m.createdAt, until: span === undefined ? undefined : m.createdAt + span, by: m.senderId });
@@ -58,13 +60,3 @@ export function pinChange(target: Id, value: boolean, span?: PinChange["span"]):
   return { pin: value ? { target, value, span: span ?? "always" } : { target, value } };
 }
 
-// A pin message's change as it arrives from someone's browser: kept only when it has the right shape.
-function cleanPinChange(raw: unknown): PinChange | null {
-  if (!raw || typeof raw !== "object") return null;
-  const p = raw as Record<string, unknown>;
-  if (typeof p.target !== "string" || p.target.length > 64 || typeof p.value !== "boolean") return null;
-  if (!p.value) return { target: p.target, value: false };
-  const span = p.span === undefined ? "always" : p.span;
-  if (span !== "always" && span !== "day" && span !== "week" && span !== "month") return null;
-  return { target: p.target, value: true, span };
-}

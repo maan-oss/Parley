@@ -29,7 +29,8 @@ const check = (label, promise) => promise.then(() => log(true, label), (e) => lo
 const shot = (page, name) => page.screenshot({ path: path.join(OUT, name) }).catch(() => {});
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox"] });
-const desk = { viewport: { width: 1280, height: 820 } };
+// Notifications are granted as in run.mjs: the desktop alerts line would otherwise sit over the chat.
+const desk = { viewport: { width: 1280, height: 820 }, permissions: ["notifications"] };
 const ctxA = await browser.newContext(desk);
 const ctxB = await browser.newContext(desk);
 const A = await ctxA.newPage();

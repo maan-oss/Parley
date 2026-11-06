@@ -3,6 +3,7 @@
 import type { Op } from "../ops";
 import type { Chat, Community, LinkPreview, Message, Meta, ScheduledCall, State, Status, StatusMeta, User } from "../types";
 import { firstLink } from "../message-meta";
+import { trustedPictures } from "../picture-trust";
 import { linkPreviewFor } from "@/app/actions";
 import { ENVELOPE_VERSION, encryptsKind, clearMeta, isGroupCipher, type Payload, type PayloadMedia } from "./envelope";
 import { openGroupMessage, sealForGroup } from "./sender-keys";
@@ -377,14 +378,14 @@ export function findMessage(state: State, messageId: string): Message | undefine
 
 // A message as this browser shows it: its text and details filled in from the envelope, or marked as not readable here.
 export async function openMessage(m: Message): Promise<Message> {
-  if (!m.cipher) return m;
+  if (!m.cipher) return m.meta ? { ...m, meta: trustedPictures(m.meta) } : m;
   const { cipher, ...rest } = m;
   // A message deleted for everyone shows no text, even where an older copy still holds its envelope.
   if (m.deleted) return rest;
   // A group message sealed once is opened with the sender's group session (lib/e2e/sender-keys.ts); any other with Olm.
   const payload = isGroupCipher(cipher) ? await openGroupMessage(m.id, m.chatId, m.senderId, cipher) : await openEnvelope(m.id, m.senderId, cipher);
   if (!payload) return { ...rest, body: "", meta: { ...rest.meta, undecryptable: true } };
-  const meta: Meta = { ...(payload.meta as Meta), ...rest.meta, undecryptable: undefined };
+  const meta: Meta = trustedPictures({ ...(payload.meta as Meta), ...rest.meta, undecryptable: undefined });
   return withReactions({ ...rest, body: payload.body, meta });
 }
 
@@ -396,7 +397,7 @@ export async function openEdited(m: Message): Promise<Message> {
   const { cipher, ...rest } = m;
   const payload = isGroupCipher(cipher) ? await openGroupMessage(m.id, m.chatId, m.senderId, cipher, true) : await openEnvelope(m.id, m.senderId, cipher, true);
   if (!payload) return openMessage(m);
-  return withReactions({ ...rest, body: payload.body, meta: { ...(payload.meta as Meta), ...rest.meta, undecryptable: undefined } });
+  return withReactions({ ...rest, body: payload.body, meta: trustedPictures({ ...(payload.meta as Meta), ...rest.meta, undecryptable: undefined }) });
 }
 
 // A message this browser couldn't open, opened from text kept here since (earlier messages shared by another device, or
@@ -406,7 +407,7 @@ export async function openFromKept(m: Message): Promise<Message | null> {
   if (!payload) return null;
   const { undecryptable: _, ...clear } = m.meta;
   void _;
-  return withReactions({ ...m, body: payload.body, meta: { ...(payload.meta as Meta), ...clear } });
+  return withReactions({ ...m, body: payload.body, meta: trustedPictures({ ...(payload.meta as Meta), ...clear }) });
 }
 
 // An update as this browser shows it. An encrypted update is opened with the key its envelope carries, and its words, look and
@@ -416,7 +417,7 @@ export async function openFromKept(m: Message): Promise<Message | null> {
 // only the poster's devices have), and on anyone else's, their own pick.
 export async function openStatus(s: Status): Promise<Status> {
   const { cipher, envelope, votes, myVote, ...rest } = s;
-  if (cipher === undefined) return s;
+  if (cipher === undefined) return s.meta ? { ...s, meta: trustedPictures(s.meta) } : s;
   const payload = await openEnvelope(s.id, s.userId, envelope ?? "");
   const key = payload?.meta.key;
   const content = typeof key === "string" ? await openWith<StatusContent>(key, cipher) : null;
@@ -429,7 +430,7 @@ export async function openStatus(s: Status): Promise<Status> {
       // A file key that doesn't read is left out; the rest of the update still opens.
     }
   }
-  const meta = content.meta ?? {};
+  const meta = trustedPictures(content.meta ?? {});
   const out: Status = { ...rest, body: content.body, bg: content.bg, meta };
   const sticker = meta.sticker;
   if (sticker?.kind === "poll" && Array.isArray(sticker.options)) {

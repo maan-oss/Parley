@@ -44,7 +44,6 @@ export const STATUS_REACTIONS = ["❤️", "😂", "😮", "😢", "👏", "🔥
 
 // The tiny preview a reply quotes: a small JPEG data: URL, made in the browser when the update is shared.
 export const THUMB_MAX_CHARS = 16_000;
-const THUMB_PATTERN = /^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/;
 
 // One emoji (with its modifiers and joins), and nothing else.
 export const SINGLE_EMOJI = /^(?:\p{Extended_Pictographic}|\p{Regional_Indicator}{2})(?:\p{Emoji_Modifier}|\u{FE0F}|\u{20E3}|\u{200D}(?:\p{Extended_Pictographic})\u{FE0F}?)*$/u;

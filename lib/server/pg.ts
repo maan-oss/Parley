@@ -14,7 +14,7 @@ import { AsyncLocalStorage } from "node:async_hooks";
 
 type Row = Record<string, unknown>;
 type Sql = postgres.Sql<{ int8: number }>;
-type Globals = typeof globalThis & { __parleySql?: Sql; __parleyRollback?: (() => void)[] };
+type Globals = typeof globalThis & { __parleySql?: Sql };
 const g = globalThis as Globals;
 
 // Serialization failure and deadlock: the database rolled the transaction back, so running it again is safe.
@@ -135,7 +135,7 @@ export async function run(text: string, params: readonly unknown[] = []): Promis
   return { changes: res.count ?? 0 };
 }
 
-// Runs the function as one atomic write. Rolls back if it throws, and the rollbacks' listeners (onRollback) run after.
+// Runs the function as one atomic write. Rolls back if it throws.
 // Called inside another tx(), it joins that transaction. A transaction that fails because its connection dropped is run
 // again from the start: the database has already undone whatever it had written.
 // `readCommitted` is for a write that keeps itself in order with row locks (lib/server/docs.ts, mutateDoc): serializable
@@ -178,21 +178,12 @@ export async function tx<T>(fn: () => Promise<T>, options: { readCommitted?: boo
           console.error("undoing after a rollback", e);
         }
       }
-      for (const listener of rollbacks()) listener();
       const code = (err as { code?: string } | null)?.code;
       if (!code || !TX_RETRY_CODES.has(code) || attemptNo >= MAX_ATTEMPTS) throw err;
       // A short, random wait spreads out transactions that collided, so they don't collide again in step.
       await new Promise((done) => setTimeout(done, Math.random() * Math.min(60, 2 + attemptNo * 2)));
     }
   }
-}
-
-// Something kept in memory from a write that was just undone (lib/server/docs.ts).
-function rollbacks(): (() => void)[] {
-  return (g.__parleyRollback ??= []);
-}
-function onRollback(listener: () => void) {
-  rollbacks().push(listener);
 }
 
 // Runs SQL that has no parameters, such as a whole schema. Several statements may be given at once.

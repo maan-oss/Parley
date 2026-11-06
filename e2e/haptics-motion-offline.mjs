@@ -52,7 +52,8 @@ const check = (label, promise) => promise.then(() => log(true, label), (e) => lo
 const shot = (page, name) => page.screenshot({ path: path.join(OUT, `${name}.png`) }).catch(() => {});
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox"] });
-const desk = { viewport: { width: 1280, height: 820 }, acceptDownloads: true };
+// Notifications are granted as in run.mjs: the desktop alerts line would otherwise cover the bottom right of the chat.
+const desk = { viewport: { width: 1280, height: 820 }, acceptDownloads: true, permissions: ["notifications"] };
 const ctxA = await browser.newContext(desk);
 const ctxB = await browser.newContext(desk);
 // Every vibration Ann's pages ask for, in order, as the pattern it was ("7", "18,80,18").
@@ -424,6 +425,8 @@ try {
   })());
   await check("Ben's copy of the photo opens: its file reached the server", (async () => {
     const photo = thread(B).locator("[data-message]", { hasText: W.caption }).last().locator("img").first();
+    // Photos load lazily, once on screen: Ben scrolls to it, as he would to see it.
+    await photo.scrollIntoViewIfNeeded();
     await B.waitForFunction((el) => el.complete && el.naturalWidth > 0, await photo.elementHandle(), { timeout: T });
   })());
 

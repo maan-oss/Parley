@@ -1296,6 +1296,9 @@ export function Empty({ icon: Icon, title, text, action, art, tight }: { icon: L
 // pointed at or focused.
 // A field that brings up the keyboard (as globals.css names it for the tab bar).
 const TEXT_FIELD = 'input:not([type="checkbox"], [type="radio"], [type="range"], [type="button"], [type="submit"], [type="file"], [type="color"]), textarea, [contenteditable="true"], [contenteditable=""]';
+// The bars a notice rises above. The chat's whole dock counts, not only the message box inside it: a message request's panel
+// sits above the box, and a notice that rose only to the box would cover the panel's Accept.
+const LIFTED_BARS = "[data-tab-bar], [data-dock], [data-composer-dock], [data-selection-bar]";
 
 export function Toasts() {
   const { dismissToast } = useApp();
@@ -1316,7 +1319,7 @@ export function Toasts() {
       // into its place; it rises again with the bar. Measured from the bar's place at rest, not mid-glide.
       const typing = document.activeElement?.matches(TEXT_FIELD) === true && window.matchMedia("(width < 48rem) and (pointer: coarse)").matches;
       // A bar along the foot: it reaches to within a few pixels of the bottom edge (the message box floats a little above it).
-      for (const bar of document.querySelectorAll<HTMLElement>("[data-tab-bar], [data-composer-dock], [data-selection-bar]")) {
+      for (const bar of document.querySelectorAll<HTMLElement>(LIFTED_BARS)) {
         const tabBar = bar.hasAttribute("data-tab-bar");
         if (tabBar && typing) continue;
         const r = bar.getBoundingClientRect();
@@ -1328,6 +1331,18 @@ export function Toasts() {
     measure();
     // A screen change slides its bars in over a moment, so the lift is read again once they have settled.
     const settled = window.setTimeout(measure, 450);
+    // A bar that gains or loses something while the screen stays put (a message request's panel arriving on an open chat)
+    // moves the lift too. Read once per frame at most, however many changes arrive together.
+    let queued = false;
+    const watch = new MutationObserver((records) => {
+      if (queued || !records.some((r) => r.target instanceof Element && r.target.closest(LIFTED_BARS))) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        measure();
+      });
+    });
+    watch.observe(document.body, { childList: true, subtree: true });
     // The keyboard coming or going moves the tab bar; a notice follows it on the same curve (the bottom's transition).
     const later = () => requestAnimationFrame(measure);
     window.addEventListener("resize", measure);
@@ -1335,6 +1350,7 @@ export function Toasts() {
     window.addEventListener("focusout", later);
     return () => {
       window.clearTimeout(settled);
+      watch.disconnect();
       window.removeEventListener("resize", measure);
       window.removeEventListener("focusin", later);
       window.removeEventListener("focusout", later);

@@ -396,15 +396,9 @@ function grain(alpha: number, size = 180) {
 const layers = (...parts: string[]) => parts.join(", ");
 
 // ----- Custom colour -----
-// Any of twelve hues at a brightness the person sets: custom:<hue>:<light>, with light as a percentage. The background is
-// a pale wash of it, and the bubbles take a tint of the same hue.
-const CUSTOM_HUES = [0, 30, 55, 95, 135, 170, 200, 235, 265, 295, 325, 350] as const;
+// Wallpapers saved as custom:<hue>:<light> (light a percentage) still read back here. Nothing in this build makes new ones.
 const CUSTOM_LIGHT = { min: 84, max: 98, default: 93 } as const;
 const CUSTOM_WALLPAPER = /^custom:(\d{1,3}):(\d{2,3})$/;
-
-function customWallpaperId(hue: number, light: number): string {
-  return `custom:${hue}:${light}`;
-}
 
 export function customParts(id: string | undefined): { hue: number; light: number } | null {
   const m = id ? CUSTOM_WALLPAPER.exec(id) : null;
