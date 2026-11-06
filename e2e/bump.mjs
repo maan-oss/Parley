@@ -140,11 +140,13 @@ const sheet = (page) => page.getByRole("dialog", { name: "Bump to share" });
 const listening = (page) => page.getByRole("heading", { name: "Touch the phones together", exact: true });
 const saveButton = (page) => page.getByRole("button", { name: "Save contact", exact: true });
 
-// Taps the button on the account page and waits until the phone is listening.
+// Taps the button on the account page and waits until the phone is listening. Phones close enough to hear each other
+// pair at once, so a phone that starts listening next to one still listening can go straight to its match card. Either
+// state means it is listening, and the checks that follow confirm which cards actually appear.
 async function listen(page) {
   await page.goto(`${BASE}/settings/account`);
   await page.getByRole("button", { name: "Bump to share", exact: true }).click();
-  await listening(page).waitFor({ timeout: T });
+  await listening(page).or(saveButton(page)).waitFor({ timeout: T });
 }
 
 await signUp(A, ADA);

@@ -1,5 +1,5 @@
 import { DAY } from "./defaults";
-import type { Id, State, Status } from "./types";
+import type { Id, Status } from "./types";
 
 // Status updates last 24 hours from when they were shared, on the server and on screen alike.
 export const STATUS_TTL = DAY;
@@ -47,12 +47,6 @@ export const THUMB_MAX_CHARS = 16_000;
 
 // One emoji (with its modifiers and joins), and nothing else.
 export const SINGLE_EMOJI = /^(?:\p{Extended_Pictographic}|\p{Regional_Indicator}{2})(?:\p{Emoji_Modifier}|\u{FE0F}|\u{20E3}|\u{200D}(?:\p{Extended_Pictographic})\u{FE0F}?)*$/u;
-
-// Whether someone you haven't muted has an update you haven't seen. The Updates tab shows a dot for it.
-function hasFreshUpdates(state: Pick<State, "statuses" | "mutedUpdates" | "me">, now: number = Date.now()): boolean {
-  const muted = state.mutedUpdates ?? [];
-  return state.statuses.some((s) => s.userId !== state.me.id && !s.viewed && isLive(s, now) && !muted.includes(s.userId));
-}
 
 // The people whose live updates you can see, newest first: each with their updates oldest first, and how many you haven't
 // seen. Your own updates are left out (My status shows them); `statuses` should already be live.
