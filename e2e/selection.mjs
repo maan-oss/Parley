@@ -60,9 +60,12 @@ async function selectViaMenu(page, text) {
   await page.getByText("Select", { exact: true }).first().click();
 }
 
-const ctxA = await browser.newContext({ viewport: { width: 1280, height: 820 } });
-const ctxB = await browser.newContext({ viewport: { width: 1280, height: 820 } });
-const ctxC = await browser.newContext({ viewport: { width: 1280, height: 820 } });
+// Notifications are granted as in run.mjs: the desktop alerts line would otherwise cover the bottom of the message menu
+// (its Message info item), which sits at the bottom right of the chat.
+const desk = { viewport: { width: 1280, height: 820 }, permissions: ["notifications"] };
+const ctxA = await browser.newContext(desk);
+const ctxB = await browser.newContext(desk);
+const ctxC = await browser.newContext(desk);
 const A = await ctxA.newPage();
 const B = await ctxB.newPage();
 const C = await ctxC.newPage();
