@@ -2,6 +2,7 @@
 
 import { AnimatePresence, MotionConfig } from "motion/react";
 import * as motion from "motion/react-m";
+import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent, type InputHTMLAttributes, type ReactNode } from "react";
 import { Check, CircleAlert, Download, Eye, EyeOff, KeyRound } from "lucide-react";
 import { recoverAccount, signIn, signUp, accountStatus, accountsHere, passkeySignIn, passkeySignInOptions, botCheckSiteKey } from "@/app/actions";
@@ -899,8 +900,9 @@ const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 // The name and the lines start once the mark has landed in its place (the mark's glide takes about 0.3 s from the settle).
 const TEXT_DELAY = 0.3;
 
-// The first screen is the mark and the name, and nothing else. The mark glides from the middle of the screen to its place,
-// and the name rises in after it.
+// The first screen is the mark and the name, and nothing else on a phone. The mark glides from the middle of the screen to its
+// place, and the name rises in after it. A wide screen adds one photograph of the app in use (the marketing set, decorative),
+// under the name, so the left side has something to look at beside the form.
 function Intro({ settled }: { settled: boolean }) {
   return (
     <div className="flex flex-col items-center gap-6 text-center md:items-start md:gap-7 md:text-start">
@@ -919,6 +921,14 @@ function Intro({ settled }: { settled: boolean }) {
       >
         Parley
       </motion.h1>
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={settled ? { opacity: 1 } : { opacity: 0 }}
+        transition={{ duration: 0.6, ease: EASE, delay: TEXT_DELAY + 0.12 }}
+        className="relative hidden aspect-[4/5] w-[min(100%,340px)] overflow-hidden rounded-[28px] shadow-[0_28px_56px_-28px_rgb(0_0_0/0.5)] md:block"
+      >
+        <Image src="/marketing/people/hero-laughing-phone.jpg" alt="" fill sizes="340px" className="object-cover [object-position:60%_35%]" />
+      </motion.div>
     </div>
   );
 }

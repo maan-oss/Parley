@@ -58,6 +58,8 @@ try {
   log(await page.locator("#auth-mode").isVisible() || (await page.getByRole("tab", { name: "Create account", exact: true }).isVisible()), "the sign-in and create-account choice is on the first screen");
   const fits = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
   log(fits, "the first screen fits a phone's width, with no sideways scroll");
+  const phonePhoto = await page.locator('img[src*="hero-laughing-phone"]').isVisible();
+  log(!phonePhoto, "a phone's first screen has no photograph (the mark, the name and the form only)");
   await page.screenshot({ path: path.join(OUT, "welcome-phone.png"), fullPage: true });
   await phoneCtx.close();
 
@@ -72,6 +74,11 @@ try {
   const h1 = await desk.getByRole("heading", { level: 1, name: "Parley", exact: true }).boundingBox();
   const handle = await desk.locator("#auth-handle").boundingBox();
   log(h1 && handle && h1.x + h1.width <= handle.x, "on a wide screen the intro sits beside the form, not above it", `title x ${Math.round(h1.x)}, form x ${Math.round(handle.x)}`);
+  // One photograph of the app in use sits under the name, in the same left column, and has loaded.
+  const photo = desk.locator('img[src*="hero-laughing-phone"]');
+  await desk.waitForFunction(() => { const i = document.querySelector('img[src*="hero-laughing-phone"]'); return !!i && i.complete && i.naturalWidth > 0; }, null, { timeout: T });
+  const pb = await photo.boundingBox();
+  log(pb && pb.width > 300 && h1 && pb.x + pb.width <= handle.x, "on a wide screen a photograph of the app in use sits in the left column, under the name", pb ? `photo ${Math.round(pb.width)} wide` : "no photograph");
   await desk.screenshot({ path: path.join(OUT, "welcome-desktop.png") });
   await deskCtx.close();
 

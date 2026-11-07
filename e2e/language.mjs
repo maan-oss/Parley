@@ -77,7 +77,7 @@ try {
   const first = await htmlAttrs(A);
   log(first.lang === "en-AU" && first.dir === "ltr", "with no choice made, the welcome screen is English, left to right", JSON.stringify(first));
   await pickWelcomeLanguage(A, "हिन्दी");
-  await check("picking हिन्दी turns the welcome screen to Hindi at once", A.getByText("मैसेज, कॉल और अपडेट, एक ही सुकून भरी जगह पर।").waitFor({ timeout: T }));
+  await check("picking हिन्दी turns the welcome screen to Hindi at once", A.getByRole("tab", { name: "साइन इन", exact: true }).waitFor({ timeout: T }));
   await expectHtml(A, "hi", "ltr");
   log(true, 'the document says lang="hi" dir="ltr"');
   log((await langCookie(ctxA)) === "hi", "the choice is kept in the parley_lang cookie", await langCookie(ctxA));
@@ -143,7 +143,7 @@ try {
   await pickWelcomeLanguage(B, "العربية");
   await expectHtml(B, "ar", "rtl");
   log(true, 'picking العربية makes the document lang="ar" dir="rtl"');
-  await check("the welcome screen is in Arabic", B.getByText("الرسائل والمكالمات والتحديثات، في مكان واحد هادئ.").waitFor({ timeout: T }));
+  await check("the welcome screen is in Arabic", B.getByRole("tab", { name: "تسجيل الدخول", exact: true }).waitFor({ timeout: T }));
   // Mirrored: fields run right to left, and the sign-in / create-account switch reads from the right.
   const signInTab = await box(B.getByRole("tab", { name: "تسجيل الدخول", exact: true }));
   const signUpTab = await box(B.getByRole("tab", { name: "إنشاء حساب", exact: true }));
@@ -152,7 +152,7 @@ try {
   log(fieldDir.startsWith("rtl"), "the fields type right to left", fieldDir);
   const servedAr = await (await B.goto(`${BASE}/welcome`)).text();
   log(/<html[^>]*\bdir="rtl"/.test(servedAr) && /<html[^>]*\blang="ar"/.test(servedAr), "a reload is served right to left from the start");
-  await B.getByText("الرسائل والمكالمات").first().waitFor({ timeout: T });
+  await B.getByRole("tab", { name: "تسجيل الدخول", exact: true }).waitFor({ timeout: T });
   await B.waitForTimeout(400);
   await shot(B, "05-arabic-welcome.png");
 

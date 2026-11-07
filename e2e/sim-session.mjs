@@ -53,14 +53,20 @@ try {
   const WEB7 = { name: "Browser Seven", handle: `bs${R}`, pw: "session-pass-1" };
   const p7 = await web.newPage();
   await createAccount(p7, WEB7);
-  await age(WEB7.handle, 7);
-  await p7.goto(`${BASE}/chats`, { waitUntil: "domcontentloaded" });
-  const u7 = new URL(p7.url());
-  log(u7.pathname === "/welcome" && u7.searchParams.get("ended") === "1", "a browser's session at seven hours is signed out, with the reason shown", u7.pathname + u7.search);
-  const why = p7.getByText("signs out every six hours", { exact: false });
-  log(await why.first().isVisible({ timeout: T }).catch(() => false), "the sign-in screen says a browser signs out every six hours");
-  await p7.screenshot({ path: path.join(OUT, "01-browser-signed-out.png") });
+  // The page that signed up is closed first, and its requests settle. An open page's own request (a server action) reaches the
+  // proxy first once the session has run out, and the proxy then removes it without the reason (HANDOFF section 2.8).
   await p7.close();
+  await new Promise((r) => setTimeout(r, 1500));
+  await age(WEB7.handle, 7);
+  const p7b = await web.newPage();
+  await p7b.goto(`${BASE}/chats`, { waitUntil: "domcontentloaded" });
+  await p7b.waitForURL((u) => u.pathname === "/welcome", { timeout: T });
+  const u7 = new URL(p7b.url());
+  log(u7.pathname === "/welcome" && u7.searchParams.get("ended") === "1", "a browser's session at seven hours is signed out, with the reason shown", u7.pathname + u7.search);
+  const why = p7b.getByText("signs out every six hours", { exact: false });
+  log(await why.first().waitFor({ timeout: T }).then(() => true, () => false), "the sign-in screen says a browser signs out every six hours");
+  await p7b.screenshot({ path: path.join(OUT, "01-browser-signed-out.png") });
+  await p7b.close();
 
   // ----- A browser: five hours is still inside the six -----
   const WEB5 = { name: "Browser Five", handle: `bf${R}`, pw: "session-pass-2" };
