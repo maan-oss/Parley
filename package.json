@@ -14,7 +14,8 @@
     "test:e2e:paging": "node e2e/history-pages.mjs",
     "test:e2e:push": "node e2e/push-path.mjs",
     "test:e2e:two-servers": "node e2e/cross-node.mjs && node e2e/cross-node-signout.mjs",
-    "test:e2e:scale": "node e2e/group-scale.mjs"
+    "test:e2e:scale": "node e2e/group-scale.mjs",
+    "test:e2e:a11y": "node e2e/a11y-axe.mjs"
   },
   "dependencies": {
     "@aparajita/capacitor-biometric-auth": "10.0.0",
@@ -72,6 +73,7 @@
     "@types/react-dom": "^19",
     "@types/sql.js": "^1.4.11",
     "@types/web-push": "^3.6.4",
+    "axe-core": "^4.14.0",
     "babel-plugin-react-compiler": "^1.0.0",
     "eslint": "^9",
     "eslint-config-next": "16.4.2",
@@ -80,5 +82,8 @@
     "tailwindcss": "^4",
     "typescript": "^5",
     "typescript-eslint": "^8.71.2"
+  },
+  "overrides": {
+    "zod": "4.6.7"
   }
 }
