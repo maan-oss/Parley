@@ -177,7 +177,7 @@ Not verified, and known gaps:
 
 `components/parley/auth-screen.tsx` is the first screen of the app: the sign-in and create-account choice. It is not shown while an account is being added or a password recovered.
 
-- **Launch.** A cover holds the Parley mark alone in the middle of the screen for 480 ms (`LAUNCH_MS`). The cover is `fixed inset-0 z-50` and sits outside `main`, so nothing under it can be clicked. The mark then glides to its place above the name (a shared `layoutId`, `parley-launch-mark`), and the name, the tagline and the three lines (text and files, calls, updates) come in. The screen sets `MotionConfig reducedMotion="user"`, so a person who has asked for less motion gets no glide.
+- **Launch.** A cover holds the Parley mark alone in the middle of the screen for 480 ms (`LAUNCH_MS`). The cover is `fixed inset-0 z-50` and sits outside `main`, so nothing under it can be clicked. The mark then glides to its place above the name (a shared `layoutId`, `parley-launch-mark`). The form rises as the cover lifts, and the name, the tagline and the three lines (text and files, calls, updates) follow `TEXT_DELAY` (0.3 s) after the settle, once the mark has landed, so no text sits under the moving mark. The screen sets `MotionConfig reducedMotion="user"`, so a person who has asked for less motion gets no glide.
 - **Native splash.** Android: `android/app/src/main/res/drawable/splash.xml` (background `@color/splash_background`, #F5F1E8, and #141311 in `values-night`) with the mark in `splash_mark.xml`, set through `AppTheme.NoActionBarLaunch`. The Capacitor default splash images were removed. iOS: `ios/App/App/Assets.xcassets/Splash.imageset` has light and dark images at 2732 px. The boot screen (`components/parley/boot-shell.tsx`) draws the mark at 96 px in the same place as the native splash, so the hand-off does not jump.
 - **Layout.** A phone stacks the intro over the form. From 768 px wide the intro sits beside a 400 px form (`md:grid-cols-[minmax(0,1fr)_400px]`).
 - **Copy.** The three new lines and the phone label and hint are in every language file (`auth.intro.*`, `auth.field.phoneIndia`, `auth.field.phoneHintIndia`, `auth.phoneRequired`, `auth.linkFromApp`). The phone label and hint were derived from the existing translations by removing the "(optional)" note and the "Optional." sentence. Thai and Urdu were fixed by hand. All of it is machine-written and needs a native reviewer.
@@ -194,7 +194,7 @@ Verification (7 November 2026):
 Not verified:
 
 - The Android build has not been run, and the native splash has not been seen on a phone. The iOS splash has not been seen on a device.
-- The glide has not been captured mid-way, and no person has watched it on a device. The 480 ms hold is a design choice, not a measured cold start. The all-set beat's entrance has not been watched on a device either.
+- The glide was checked from a screen recording on 7 November (frames at 10 per second): the mark moves up over about 0.3 s, and the text no longer overlaps it. No person has watched it on a device. The 480 ms hold is a design choice, not a measured cold start. The all-set beat's entrance has not been watched on a device either.
 
 ## 3. Hosting
 

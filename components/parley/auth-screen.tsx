@@ -897,6 +897,8 @@ const LAUNCH_SIZE = 96;
 // How long the mark is alone in the middle of the screen, as the native splash holds it, before it settles into its place.
 const LAUNCH_MS = 480;
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+// The name and the lines start once the mark has landed in its place (the mark's glide takes about 0.3 s from the settle).
+const TEXT_DELAY = 0.3;
 
 // The first screen: the mark, the name, and what Parley is in three short lines. The mark glides from the middle of the screen
 // to its place, and the rest rises in after it.
@@ -917,13 +919,13 @@ function Intro({ settled }: { settled: boolean }) {
           </motion.div>
         )}
       </div>
-      <motion.div initial={{ opacity: 0, y: 10 }} animate={up} transition={{ duration: 0.42, ease: EASE, delay: 0.12 }} className="flex flex-col gap-2.5">
+      <motion.div initial={{ opacity: 0, y: 10 }} animate={up} transition={{ duration: 0.42, ease: EASE, delay: TEXT_DELAY }} className="flex flex-col gap-2.5">
         <h1 className="text-[34px] leading-none font-bold tracking-[-0.03em] md:text-[46px]">Parley</h1>
         <p className="max-w-[28ch] text-[15px] leading-relaxed text-balance text-muted-foreground md:max-w-[24ch] md:text-[18px]">{t("auth.welcome.tagline")}</p>
       </motion.div>
       <ul role="list" className="grid w-full max-w-[320px] gap-3.5 md:max-w-none">
         {rows.map(({ icon: Icon, text }, i) => (
-          <motion.li key={text} initial={{ opacity: 0, y: 10 }} animate={up} transition={{ duration: 0.42, ease: EASE, delay: 0.22 + i * 0.07 }} className="flex items-center gap-3.5 text-start">
+          <motion.li key={text} initial={{ opacity: 0, y: 10 }} animate={up} transition={{ duration: 0.42, ease: EASE, delay: TEXT_DELAY + 0.08 + i * 0.07 }} className="flex items-center gap-3.5 text-start">
             <span className="glass grid size-10 shrink-0 place-items-center rounded-full">
               <Icon size={18} strokeWidth={1.8} aria-hidden />
             </span>
@@ -954,7 +956,8 @@ function Shell({ children, intro, launching = false }: { children: ReactNode; in
         <main className="app-canvas flex min-h-0 flex-1 flex-col overflow-y-auto">
           <div className="m-auto grid w-full max-w-[940px] shrink-0 gap-10 px-5 py-10 md:grid-cols-[minmax(0,1fr)_400px] md:items-center md:gap-16 md:px-10 md:py-16">
             {intro}
-            <div className="enter-stagger flex w-full flex-col gap-5 md:max-w-[400px] md:justify-self-end">{children}</div>
+            {/* During the launch the form waits, hidden, so it rises after the mark has landed, not under the cover. */}
+            <div className={`${launching ? "opacity-0" : "enter-stagger"} flex w-full flex-col gap-5 md:max-w-[400px] md:justify-self-end`}>{children}</div>
           </div>
         </main>
       ) : (
