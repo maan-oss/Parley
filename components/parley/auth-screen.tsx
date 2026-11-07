@@ -71,6 +71,8 @@ const FIELD_ORDER: FieldName[] = ["name", "handle", "recovery", "password", "bir
 const submit =
   "metal inline-flex h-12 w-full items-center justify-center gap-2 rounded-full text-[15.5px] font-semibold select-none transition-[transform,filter,opacity] duration-200 hover:brightness-110 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40";
 const textLink = "rounded-full px-3 py-1.5 font-medium text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline";
+// The two links under the sign-in form sit close together, so their padding is smaller.
+const footLink = "rounded-full px-3 py-0.5 font-medium text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline";
 
 // The field a refusal from the server is about, so it shows under that field rather than at the bottom.
 const FIELD_OF: Partial<Record<string, FieldName>> = {
@@ -740,13 +742,13 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
         </button>
       )}
 
-      <div className="flex flex-col items-center gap-1 text-[14px]">
+      <div className="-mt-3 flex flex-col items-center text-[14px]">
         {mode === "in" && (
           <>
-            <button type="button" onClick={() => switchMode("link")} className={textLink}>
+            <button type="button" onClick={() => switchMode("link")} className={footLink}>
               {t("auth.link.withCode")}
             </button>
-            <button type="button" onClick={() => switchMode("recover")} className={textLink}>
+            <button type="button" onClick={() => switchMode("recover")} className={footLink}>
               {t("auth.link.forgot")}
             </button>
           </>
@@ -759,7 +761,11 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
       </div>
 
       {/* Over the app the language is the signed-in account's; a new account starts in it. */}
-      {!adding && <LanguageButton value={lang} onChange={chooseLanguage} />}
+      {!adding && (
+        <div className="-mt-2 flex justify-center">
+          <LanguageButton value={lang} onChange={chooseLanguage} />
+        </div>
+      )}
     </Shell>
   );
 }
