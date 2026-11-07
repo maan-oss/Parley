@@ -30,6 +30,11 @@ async function age(handle, hours) {
   );
 }
 
+// The account's session rows in the database.
+async function sessionRows(handle) {
+  return withDb(async (db) => Number((await db.one("SELECT COUNT(*) AS n FROM sessions s JOIN users u ON u.id = s.user_id WHERE u.handle = ?", handle))?.n ?? 0));
+}
+
 async function createAccount(page, who) {
   await page.goto(`${BASE}/welcome`);
   await page.getByRole("tab", { name: "Create account", exact: true }).click();
@@ -53,11 +58,12 @@ try {
   const WEB7 = { name: "Browser Seven", handle: `bs${R}`, pw: "session-pass-1" };
   const p7 = await web.newPage();
   await createAccount(p7, WEB7);
-  // The page that signed up is closed first, and its requests settle. An open page's own request (a server action) reaches the
-  // proxy first once the session has run out, and the proxy then removes it without the reason (HANDOFF section 2.8).
-  await p7.close();
-  await new Promise((r) => setTimeout(r, 1500));
+  // The signing-up tab stays open, as a person's tab does. Once the six hours run out, a request from that tab (not a page
+  // visit) must leave the session in place, or the sign-in screen loses the reason (HANDOFF section 2.8).
   await age(WEB7.handle, 7);
+  await p7.request.get(`${BASE}/chats`, { headers: { rsc: "1" } });
+  log((await sessionRows(WEB7.handle)) === 1, "a tab still open after its six hours run out does not remove the session");
+  await p7.close();
   const p7b = await web.newPage();
   await p7b.goto(`${BASE}/chats`, { waitUntil: "domcontentloaded" });
   await p7b.waitForURL((u) => u.pathname === "/welcome", { timeout: T });

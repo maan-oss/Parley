@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 import { all, one } from "./pg";
-import { SESSION_COOKIE, SESSION_DAYS, cookieOptions, cookieSecure, revokeDevice, sessionFromToken, userRow } from "./accounts";
+import { SESSION_COOKIE, SESSION_DAYS, cookieOptions, cookieSecure, lookupSession, revokeDevice, sessionFromToken, userRow } from "./accounts";
 import { MAX_ACCOUNTS, WALLET_COOKIE, WALLET_SEP, sessionsOf, type Held } from "./wallet-cookie";
 import { supervisionsOf } from "./family-rules";
 import { accountLanguage } from "./language";
@@ -112,6 +112,9 @@ export async function settleActive(): Promise<string | null> {
   if (live) return live.user_id;
   const held = await heldSessions();
   const next = held[0] ?? null;
+  // A session that has run out, with no other account here, keeps its cookie: the page that asks may still be open, and the
+  // person's next visit must still find the cookie to be told why (lookupSession; HANDOFF section 2.8).
+  if (activeToken && !next && (await lookupSession(activeToken)) === "ranOut") return null;
   if (activeToken || next) await setActive(next?.token ?? null).catch(() => undefined);
   return next?.userId ?? null;
 }

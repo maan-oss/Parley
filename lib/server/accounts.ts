@@ -192,6 +192,10 @@ export async function createSession(userId: string, device: string, kind: Sessio
   const token = randomToken();
   const now = Date.now();
   const id = randomToken().slice(0, 22);
+  // Sessions that ran out in browsers that never came back are removed when this person signs in again.
+  const lingering = await all<{ id: string; created_at: number; kind: SessionKind }>("SELECT id, created_at, kind FROM sessions WHERE user_id = ?", [userId]);
+  const ran = lingering.filter((r) => sessionEnded(r.kind, r.created_at, now)).map((r) => r.id);
+  if (ran.length) await run(`DELETE FROM sessions WHERE id IN (${ran.map(() => "?").join(", ")})`, ran);
   await run("INSERT INTO sessions (token_hash, id, user_id, device, created_at, last_seen, kind, sim) VALUES (?, ?, ?, ?, ?, ?, ?, ?)", [sha256(token), id, userId, device, now, now, kind, sim]);
   // The person's other devices hear about it (Security notifications), once the sign-in has gone through.
   void import("./sign-in-alert").then((m) => m.alertNewSignIn(userId, id, device));
@@ -210,11 +214,15 @@ interface SessionRow {
 // out and removed). The proxy tells a run-out apart, so the sign-in screen can say why.
 export type SessionLookup = { row: SessionRow } | "ranOut" | null;
 
-export async function lookupSession(token: string): Promise<SessionLookup> {
+// `remove` is set only for a page the browser asks for in full (the proxy's document requests). A run-out session is then
+// removed, and that request is sent to the sign-in screen with the reason. Any other request (a page still open, making its
+// server actions) reads the same "ranOut" but leaves the row, so the document request that follows can still say why
+// (HANDOFF section 2.8).
+export async function lookupSession(token: string, { remove = false }: { remove?: boolean } = {}): Promise<SessionLookup> {
   const row = await one<SessionRow>("SELECT id, user_id, created_at, last_seen, kind FROM sessions WHERE token_hash = ?", [sha256(token)]);
   if (!row) return null;
   if (sessionEnded(row.kind, row.created_at)) {
-    await run("DELETE FROM sessions WHERE id = ?", [row.id]);
+    if (remove) await run("DELETE FROM sessions WHERE id = ?", [row.id]);
     return "ranOut";
   }
   return { row };
@@ -280,7 +288,9 @@ interface DeviceRow {
 }
 
 export async function listDevices(userId: string): Promise<DeviceRow[]> {
-  return all<DeviceRow>("SELECT id, device, created_at, last_seen FROM sessions WHERE user_id = ? ORDER BY last_seen DESC", [userId]);
+  const rows = await all<DeviceRow & { kind: SessionKind }>("SELECT id, device, created_at, last_seen, kind FROM sessions WHERE user_id = ? ORDER BY last_seen DESC", [userId]);
+  // A session that has run out is not a device signed in, even while its row waits for its browser (lookupSession).
+  return rows.filter((r) => !sessionEnded(r.kind, r.created_at)).map((r) => ({ id: r.id, device: r.device, created_at: r.created_at, last_seen: r.last_seen }));
 }
 
 // A signed-out device stops at once: its live stream is closed here, not at its next heartbeat.

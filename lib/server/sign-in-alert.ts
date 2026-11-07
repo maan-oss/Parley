@@ -6,11 +6,13 @@ import { readDoc } from "./docs";
 import { pushEvenIfOpen } from "./push";
 import { t } from "../i18n";
 import { parseLang } from "../i18n/languages";
+import { sessionEnded, type SessionKind } from "../session-policy";
 
 export async function alertNewSignIn(userId: string, sessionId: string, device: string): Promise<void> {
   try {
-    const others = await all<{ id: string }>("SELECT id FROM sessions WHERE user_id = ? AND id <> ? LIMIT 1", [userId, sessionId]);
-    if (others.length === 0) return;
+    const others = await all<{ created_at: number; kind: SessionKind }>("SELECT created_at, kind FROM sessions WHERE user_id = ? AND id <> ?", [userId, sessionId]);
+    // A session that has run out is not another device (lookupSession keeps its row until its browser comes back).
+    if (!others.some((o) => !sessionEnded(o.kind, o.created_at))) return;
     const doc = await readDoc(userId);
     if (!doc || doc.settings.securityAlerts === false) return;
     const lang = parseLang(doc.settings.language);

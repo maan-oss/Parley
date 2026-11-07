@@ -19,11 +19,12 @@ const NOT_FOUND = "/not-found-page";
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const token = request.cookies.get(SESSION_COOKIE)?.value;
-  // One lookup: a session that has run out is removed by it, and the sign-in redirect below says why (ranOut).
-  const found = token ? await lookupSession(token) : null;
+  const document = request.method === "GET" && !request.headers.get("rsc") && (request.headers.get("accept") ?? "").includes("text/html");
+  // One lookup. A session that has run out is removed only by a document request, which is the one the sign-in redirect below
+  // answers with the reason (ranOut); a page still open keeps its row until then.
+  const found = token ? await lookupSession(token, { remove: document }) : null;
   const session = found && found !== "ranOut" ? found.row : undefined;
   const ranOut = found === "ranOut";
-  const document = request.method === "GET" && !request.headers.get("rsc") && (request.headers.get("accept") ?? "").includes("text/html");
 
   // The active account's session has ended (signed out elsewhere, or run out) while another account is still signed in on this
   // browser (lib/server/wallet.ts): the page is asked for again as that account, with a real redirect.
