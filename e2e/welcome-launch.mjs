@@ -1,5 +1,5 @@
 // The first screen of the app (components/parley/auth-screen.tsx): the launch cover that holds the mark alone in the middle
-// (the native splash's place), the intro that takes it to its place, the two-column layout on a wide screen, and the two rules
+// (the native splash's place), the intro that takes it to its place, one centred column at every width, and the two rules
 // for an Indian number: sign-up asks for the number, and a browser can't sign in with a password to an account with one (the
 // app's link does it). Screenshots go to OUT for a look.
 //   node e2e/welcome-launch.mjs     (PARLEY_URL, DATABASE_URL and CHROME_PATH from the test environment)
@@ -73,7 +73,8 @@ try {
   await desk.waitForTimeout(700);
   const h1 = await desk.getByRole("heading", { level: 1, name: "Parley", exact: true }).boundingBox();
   const handle = await desk.locator("#auth-handle").boundingBox();
-  log(h1 && handle && h1.x + h1.width <= handle.x, "on a wide screen the intro sits beside the form, not above it", `title x ${Math.round(h1.x)}, form x ${Math.round(handle.x)}`);
+  log(h1 && handle && h1.y + h1.height <= handle.y, "on a wide screen the name sits above the form, in one column", `name bottom ${Math.round(h1.y + h1.height)}, form top ${Math.round(handle.y)}`);
+  log(h1 && handle && Math.abs(h1.x + h1.width / 2 - (handle.x + handle.width / 2)) < 40, "on a wide screen the name and the form share one centre line");
   // No photograph on a wide screen: the mark and the name sit at the left, beside the form.
   const deskPhoto = await desk.locator('img[src*="hero-laughing-phone"]').count();
   log(deskPhoto === 0, "a wide screen has no photograph (the mark and the name sit at the left, beside the form)", `${deskPhoto} found`);

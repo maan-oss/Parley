@@ -899,11 +899,11 @@ const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 // The name and the lines start once the mark has landed in its place (the mark's glide takes about 0.3 s from the settle).
 const TEXT_DELAY = 0.3;
 
-// The first screen is the mark and the name, and nothing else. The mark glides from the middle of the screen to its place, and
-// the name rises in after it. On a wide screen they sit at the left, beside the form.
+// The first screen is the mark and the name, and nothing else. The mark glides from the middle of the screen to its place at the
+// top, and the name rises in after it. The form sits below them, centred, at every width.
 function Intro({ settled }: { settled: boolean }) {
   return (
-    <div className="flex flex-col items-center gap-6 text-center md:items-start md:gap-7 md:text-start">
+    <div className="flex flex-col items-center gap-6 text-center">
       <div className="grid h-[109px] w-[96px] place-items-center">
         {settled && (
           <motion.div layoutId={LAUNCH_MARK} className="drop-shadow-[0_18px_26px_rgb(0_0_0/0.24)]">
@@ -923,8 +923,8 @@ function Intro({ settled }: { settled: boolean }) {
   );
 }
 
-// The screen's frame. With an intro, a phone stacks it over the form and a wide screen sets the two side by side; without one,
-// the form sits centred. `launching` holds the mark alone in the middle of the screen until the intro takes it.
+// The screen's frame. With an intro, the mark and the name sit at the top and the form goes below them, centred at every width;
+// without one, the form sits centred alone. `launching` holds the mark alone in the middle of the screen until the intro takes it.
 function Shell({ children, intro, launching = false }: { children: ReactNode; intro?: ReactNode; launching?: boolean }) {
   return (
     // Motion here follows the device's reduced-motion setting; there's no account setting to read yet.
@@ -940,10 +940,10 @@ function Shell({ children, intro, launching = false }: { children: ReactNode; in
       </AnimatePresence>
       {intro ? (
         <main className="app-canvas flex min-h-0 flex-1 flex-col overflow-y-auto">
-          <div className="m-auto grid w-full max-w-[940px] shrink-0 gap-10 px-5 py-10 md:grid-cols-[minmax(0,1fr)_400px] md:items-center md:gap-16 md:px-10 md:py-16">
+          <div className="m-auto flex w-full max-w-[400px] shrink-0 flex-col items-center gap-10 px-5 py-10 md:px-10 md:py-16">
             {intro}
             {/* During the launch the form waits, hidden, so it rises after the mark has landed, not under the cover. */}
-            <div className={`${launching ? "opacity-0" : "enter-stagger"} flex w-full flex-col gap-5 md:max-w-[400px] md:justify-self-end`}>{children}</div>
+            <div className={`${launching ? "opacity-0" : "enter-stagger"} flex w-full flex-col gap-5`}>{children}</div>
           </div>
         </main>
       ) : (
