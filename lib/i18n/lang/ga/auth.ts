@@ -3,9 +3,6 @@ import type { en } from "../../ns/auth";
 
 export const ga: Translation<typeof en> = {
   "welcome.tagline": "Teachtaireachtaí, glaonna agus nuashonruithe, in aon áit shuaimhneach amháin.",
-  "intro.messages": "Téacs, nótaí gutha agus comhaid, in aon áit amháin.",
-  "intro.calls": "Glaonna guth agus físe, duine le duine nó i ngrúpa.",
-  "intro.updates": "Nuashonraithe ó dhaoine a bhfuil aithne agat orthu.",
   "mode.label": "Cineál cuntais",
   "mode.signIn": "Logáil isteach",
   "mode.signUp": "Cruthaigh cuntas",

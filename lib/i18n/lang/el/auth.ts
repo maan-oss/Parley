@@ -3,9 +3,6 @@ import type { en } from "../../ns/auth";
 
 export const el: Translation<typeof en> = {
   "welcome.tagline": "Μηνύματα, κλήσεις και ενημερώσεις, σε έναν ήρεμο χώρο.",
-  "intro.messages": "Μηνύματα, φωνητικά και αρχεία, σε ένα μέρος.",
-  "intro.calls": "Φωνητικές και βιντεοκλήσεις, ένα προς ένα ή σε ομάδα.",
-  "intro.updates": "Ενημερώσεις από τους ανθρώπους που γνωρίζεις.",
   "mode.label": "Τύπος λογαριασμού",
   "mode.signIn": "Είσοδος",
   "mode.signUp": "Δημιουργία λογαριασμού",

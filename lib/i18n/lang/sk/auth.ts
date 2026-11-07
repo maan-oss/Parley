@@ -3,9 +3,6 @@ import type { en } from "../../ns/auth";
 
 export const sk: Translation<typeof en> = {
   "welcome.tagline": "Správy, hovory a aktualizácie na jednom pokojnom mieste.",
-  "intro.messages": "Správy, hlasové správy a súbory na jednom mieste.",
-  "intro.calls": "Hlasové a video hovory, jeden na jedného alebo v skupine.",
-  "intro.updates": "Novinky od ľudí, ktorých poznáte.",
   "mode.label": "Typ účtu",
   "mode.signIn": "Prihlásiť sa",
   "mode.signUp": "Vytvoriť účet",

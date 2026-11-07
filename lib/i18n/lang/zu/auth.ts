@@ -3,9 +3,6 @@ import type { en } from "../../ns/auth";
 
 export const zu: Translation<typeof en> = {
   "welcome.tagline": "Imilayezo, amakholi nezibuyekezo, endaweni eyodwa ethule.",
-  "intro.messages": "Imilayezo, imilayezo yezwi namafayela, endaweni eyodwa.",
-  "intro.calls": "Amakholi ezwi nevidiyo, ngamunye nomunye noma eqenjini.",
-  "intro.updates": "Izibuyekezo zabantu owaziyo.",
   "mode.label": "Uhlobo lwe-akhawunti",
   "mode.signIn": "Ngena",
   "mode.signUp": "Dala i-akhawunti",

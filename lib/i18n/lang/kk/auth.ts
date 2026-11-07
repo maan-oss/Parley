@@ -3,9 +3,6 @@ import type { en } from "../../ns/auth";
 
 export const kk: Translation<typeof en> = {
   "welcome.tagline": "Хабарлар, қоңыраулар және жаңалықтар, бір тыныш жерде.",
-  "intro.messages": "Мәтін, дыбыстық хабарлама және файлдар — бір жерде.",
-  "intro.calls": "Дауыстық және бейнеқоңыраулар, жеке немесе топпен.",
-  "intro.updates": "Сіз білетін адамдардың жаңалықтары.",
   "mode.label": "Аккаунт түрі",
   "mode.signIn": "Кіру",
   "mode.signUp": "Аккаунт ашу",

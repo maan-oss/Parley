@@ -3,9 +3,6 @@ import type { en } from "../../ns/auth";
 
 export const hu: Translation<typeof en> = {
   "welcome.tagline": "Üzenetek, hívások és állapotok, egy nyugodt helyen.",
-  "intro.messages": "Üzenetek, hangüzenetek és fájlok egy helyen.",
-  "intro.calls": "Hang- és videóhívások, négyszemközt vagy csoportban.",
-  "intro.updates": "Az ismerőseid frissítései.",
   "mode.label": "Fióktípus",
   "mode.signIn": "Bejelentkezés",
   "mode.signUp": "Fiók létrehozása",

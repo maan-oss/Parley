@@ -3,9 +3,6 @@ import type { en } from "../../ns/auth";
 
 export const th: Translation<typeof en> = {
   "welcome.tagline": "ข้อความ การโทร และอัปเดต รวมอยู่ในที่เดียวอย่างสงบ",
-  "intro.messages": "ข้อความ โน้ตเสียง และไฟล์ ไว้ในที่เดียว",
-  "intro.calls": "โทรด้วยเสียงและวิดีโอ ทีละคนหรือเป็นกลุ่ม",
-  "intro.updates": "อัปเดตจากคนที่คุณรู้จัก",
   "mode.label": "ประเภทบัญชี",
   "mode.signIn": "เข้าสู่ระบบ",
   "mode.signUp": "สร้างบัญชี",

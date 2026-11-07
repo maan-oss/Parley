@@ -3,9 +3,6 @@ import type { en } from "../../ns/auth";
 
 export const ko: Translation<typeof en> = {
   "welcome.tagline": "메시지, 통화, 업데이트를 한 곳에서 편하게.",
-  "intro.messages": "메시지, 음성 메모, 파일을 한 곳에서.",
-  "intro.calls": "음성·영상 통화, 1:1이나 그룹으로.",
-  "intro.updates": "아는 사람들의 소식.",
   "mode.label": "계정 유형",
   "mode.signIn": "로그인",
   "mode.signUp": "계정 만들기",

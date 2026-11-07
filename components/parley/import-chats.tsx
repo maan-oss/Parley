@@ -142,8 +142,8 @@ function SourceMark({ source, size = "md", pulse = false }: { source: ImportSour
 }
 
 // The file picker and each step's body. The picker is always here, so a source's tile can open it from the idle step, and
-// "Choose another file" from the others. `heading` puts the section's label above (on the Imported chats page).
-export function ImportPanel({ flow, heading = true }: { flow: ChatImport; heading?: boolean }) {
+// "Choose another file" from the others. `heading` puts the section's label above (on the Imported chats page), and `explain` keeps the line about what an import does (the first-run setup leaves it out).
+export function ImportPanel({ flow, heading = true, explain = true }: { flow: ChatImport; heading?: boolean; explain?: boolean }) {
   const t = useT();
   const { format: f } = useI18n();
   const input = useRef<HTMLInputElement>(null);
@@ -192,7 +192,7 @@ export function ImportPanel({ flow, heading = true }: { flow: ChatImport; headin
           >
             {phase === "idle" && (
               <>
-                <p className="text-[14px] leading-relaxed text-muted-foreground">{t("settings.import.auto")}</p>
+                {explain && <p className="text-[14px] leading-relaxed text-muted-foreground">{t("settings.import.auto")}</p>}
                 <ul role="list" className="mt-4 grid grid-cols-2 gap-3">
                   {tiles.map((which, i) => (
                     <li key={which} className={cn(spans(i) && "col-span-2")}>

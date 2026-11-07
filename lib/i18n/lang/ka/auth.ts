@@ -3,9 +3,6 @@ import type { en } from "../../ns/auth";
 
 export const ka: Translation<typeof en> = {
   "welcome.tagline": "შეტყობინებები, ზარები და განახლებები — ერთ მშვიდ ადგილას.",
-  "intro.messages": "ტექსტი, ხმოვანი შეტყობინებები და ფაილები, ერთ ადგილას.",
-  "intro.calls": "ხმოვანი და ვიდეო ზარები, ერთი-ერთზე ან ჯგუფში.",
-  "intro.updates": "განახლებები ადამიანებისგან, რომლებსაც იცნობ.",
   "mode.label": "ანგარიშის ტიპი",
   "mode.signIn": "შესვლა",
   "mode.signUp": "ანგარიშის შექმნა",

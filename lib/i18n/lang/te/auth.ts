@@ -3,9 +3,6 @@ import type { en } from "../../ns/auth";
 
 export const te: Translation<typeof en> = {
   "welcome.tagline": "సందేశాలు, కాల్స్ మరియు అప్‌డేట్‌లు, అన్నీ ఒకే ప్రశాంతమైన చోట.",
-  "intro.messages": "సందేశాలు, వాయిస్ నోట్స్, ఫైళ్లు — అన్నీ ఒకే చోట.",
-  "intro.calls": "వాయిస్, వీడియో కాల్స్, ఒకరితో లేదా గ్రూప్‌లో.",
-  "intro.updates": "మీకు తెలిసిన వారి నుంచి అప్‌డేట్స్.",
   "mode.label": "ఖాతా రకం",
   "mode.signIn": "సైన్ ఇన్",
   "mode.signUp": "ఖాతా సృష్టించండి",

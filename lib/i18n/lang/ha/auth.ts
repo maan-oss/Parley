@@ -3,9 +3,6 @@ import type { en } from "../../ns/auth";
 
 export const ha: Translation<typeof en> = {
   "welcome.tagline": "Saƙonni, kira da sabuntawa, a wuri ɗaya mai natsuwa.",
-  "intro.messages": "Saƙonni, bayanan murya da fayiloli, a wuri ɗaya.",
-  "intro.calls": "Kiran murya da bidiyo, mutum da mutum ko a ƙungiya.",
-  "intro.updates": "Sabuntawa daga mutanen da ka sani.",
   "mode.label": "Nau'in asusu",
   "mode.signIn": "Shiga",
   "mode.signUp": "Ƙirƙiri asusu",

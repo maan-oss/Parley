@@ -3,9 +3,6 @@ import type { en } from "../../ns/auth";
 
 export const it: Translation<typeof en> = {
   "welcome.tagline": "Messaggi, chiamate e aggiornamenti, tutto in un unico posto.",
-  "intro.messages": "Messaggi, note vocali e file, in un unico posto.",
-  "intro.calls": "Chiamate vocali e video, uno a uno o di gruppo.",
-  "intro.updates": "Aggiornamenti dalle persone che conosci.",
   "mode.label": "Tipo di account",
   "mode.signIn": "Accedi",
   "mode.signUp": "Crea account",

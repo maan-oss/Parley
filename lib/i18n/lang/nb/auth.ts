@@ -3,9 +3,6 @@ import type { en } from "../../ns/auth";
 
 export const nb: Translation<typeof en> = {
   "welcome.tagline": "Meldinger, samtaler og oppdateringer, på ett rolig sted.",
-  "intro.messages": "Meldinger, talemeldinger og filer, samlet på ett sted.",
-  "intro.calls": "Tale- og videosamtaler, én til én eller i gruppe.",
-  "intro.updates": "Oppdateringer fra folk du kjenner.",
   "mode.label": "Kontotype",
   "mode.signIn": "Logg inn",
   "mode.signUp": "Opprett konto",

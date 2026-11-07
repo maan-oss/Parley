@@ -3,9 +3,6 @@ import type { en } from "../../ns/auth";
 
 export const az: Translation<typeof en> = {
   "welcome.tagline": "Mesajlar, zənglər və yeniliklər, hamısı bir sakit yerdə.",
-  "intro.messages": "Mətn, səsli mesaj və fayllar, bir yerdə.",
-  "intro.calls": "Səsli və görüntülü zənglər, bir-birinə və ya qrupda.",
-  "intro.updates": "Tanıdığınız insanlardan yeniliklər.",
   "mode.label": "Hesab növü",
   "mode.signIn": "Daxil olun",
   "mode.signUp": "Hesab yaradın",

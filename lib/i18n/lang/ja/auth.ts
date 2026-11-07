@@ -3,9 +3,6 @@ import type { en } from "../../ns/auth";
 
 export const ja: Translation<typeof en> = {
   "welcome.tagline": "メッセージも通話もアップデートも、ひとつの落ち着いた場所で。",
-  "intro.messages": "テキスト、ボイスメモ、ファイルを一か所に。",
-  "intro.calls": "音声通話とビデオ通話。1対1でも、グループでも。",
-  "intro.updates": "知り合いからのアップデート。",
   "mode.label": "アカウントの種類",
   "mode.signIn": "サインイン",
   "mode.signUp": "アカウントを作成",

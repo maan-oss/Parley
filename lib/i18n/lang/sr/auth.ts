@@ -3,9 +3,6 @@ import type { en } from "../../ns/auth";
 
 export const sr: Translation<typeof en> = {
   "welcome.tagline": "Poruke, pozivi i ažuriranja, na jednom mirnom mestu.",
-  "intro.messages": "Poruke, glasovne poruke i fajlovi, na jednom mestu.",
-  "intro.calls": "Glasovni i video pozivi, jedan na jedan ili u grupi.",
-  "intro.updates": "Novosti od ljudi koje poznajete.",
   "mode.label": "Vrsta naloga",
   "mode.signIn": "Prijava",
   "mode.signUp": "Novi nalog",

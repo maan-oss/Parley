@@ -3,9 +3,6 @@ import type { en } from "../../ns/auth";
 
 export const pa: Translation<typeof en> = {
   "welcome.tagline": "ਸੁਨੇਹੇ, ਕਾਲਾਂ ਅਤੇ ਅੱਪਡੇਟ, ਇੱਕ ਸ਼ਾਂਤ ਥਾਂ 'ਤੇ।",
-  "intro.messages": "ਟੈਕਸਟ, ਵੌਇਸ ਨੋਟ ਅਤੇ ਫ਼ਾਈਲਾਂ, ਇੱਕ ਥਾਂ 'ਤੇ।",
-  "intro.calls": "ਵੌਇਸ ਅਤੇ ਵੀਡੀਓ ਕਾਲਾਂ, ਇੱਕ-ਇੱਕ ਨਾਲ ਜਾਂ ਗਰੁੱਪ ਵਿੱਚ।",
-  "intro.updates": "ਤੁਹਾਡੇ ਜਾਣਕਾਰ ਲੋਕਾਂ ਦੀਆਂ ਅਪਡੇਟਾਂ।",
   "mode.label": "ਖਾਤੇ ਦੀ ਕਿਸਮ",
   "mode.signIn": "ਸਾਈਨ ਇਨ ਕਰੋ",
   "mode.signUp": "ਖਾਤਾ ਬਣਾਓ",

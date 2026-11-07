@@ -3,9 +3,6 @@ import type { en } from "../../ns/auth";
 
 export const uk: Translation<typeof en> = {
   "welcome.tagline": "Повідомлення, дзвінки й оновлення в одному спокійному місці.",
-  "intro.messages": "Повідомлення, голосові й файли — в одному місці.",
-  "intro.calls": "Голосові та відеодзвінки, один на один або в групі.",
-  "intro.updates": "Оновлення від людей, яких ви знаєте.",
   "mode.label": "Тип облікового запису",
   "mode.signIn": "Увійти",
   "mode.signUp": "Створити обліковий запис",

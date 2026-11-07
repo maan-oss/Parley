@@ -3,9 +3,6 @@ import type { en } from "../../ns/auth";
 
 export const hi: Translation<typeof en> = {
   "welcome.tagline": "मैसेज, कॉल और अपडेट, एक ही सुकून भरी जगह पर।",
-  "intro.messages": "टेक्स्ट, वॉइस नोट और फ़ाइलें, सब एक ही जगह।",
-  "intro.calls": "वॉइस और वीडियो कॉल, एक-से-एक या ग्रुप में।",
-  "intro.updates": "उन लोगों के अपडेट, जिन्हें आप जानते हैं।",
   "mode.label": "साइन इन करें या नया खाता बनाएँ",
   "mode.signIn": "साइन इन",
   "mode.signUp": "खाता बनाएँ",

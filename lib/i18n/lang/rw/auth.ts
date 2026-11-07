@@ -3,9 +3,6 @@ import type { en } from "../../ns/auth";
 
 export const rw: Translation<typeof en> = {
   "welcome.tagline": "Ubutumwa, amahamagarwa n’amakuru, ahantu hamwe hatuje.",
-  "intro.messages": "Ubutumwa, amajwi n'impapuro, ahantu hamwe.",
-  "intro.calls": "Guhamagara mu majwi no mu mashusho, umuntu ku wundi cyangwa mu itsinda.",
-  "intro.updates": "Amakuru avuye ku bantu uzi.",
   "mode.label": "Ubwoko bwa konti",
   "mode.signIn": "Injira",
   "mode.signUp": "Fungura konti",

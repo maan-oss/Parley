@@ -3,9 +3,6 @@ import type { en } from "../../ns/auth";
 
 export const si: Translation<typeof en> = {
   "welcome.tagline": "පණිවිඩ, ඇමතුම් සහ යාවත්කාලීන, එක් සන්සුන් තැනක.",
-  "intro.messages": "පණිවිඩ, හඬ පණිවිඩ සහ ගොනු, එක් තැනක.",
-  "intro.calls": "හඬ සහ වීඩියෝ ඇමතුම්, එකිනෙකා හෝ කණ්ඩායමක.",
-  "intro.updates": "ඔබ දන්නා අය වෙතින් යාවත්කාලීන.",
   "mode.label": "ගිණුම් වර්ගය",
   "mode.signIn": "පිවිසෙන්න",
   "mode.signUp": "ගිණුමක් සාදන්න",

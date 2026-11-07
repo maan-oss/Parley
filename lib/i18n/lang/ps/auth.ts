@@ -3,9 +3,6 @@ import type { en } from "../../ns/auth";
 
 export const ps: Translation<typeof en> = {
   "welcome.tagline": "پیغامونه، زنګونه او حالتونه، په یوه آرام ځای کې.",
-  "intro.messages": "پیغامونه، غږیز یادښتونه او فایلونه، په یوه ځای کې.",
-  "intro.calls": "غږیز او ویډیو تلیفونونه، یو له یوه یا په ډله کې.",
-  "intro.updates": "له هغو کسانو څخه تازه معلومات چې ته یې پیژنې.",
   "mode.label": "د حساب ډول",
   "mode.signIn": "ننوتل",
   "mode.signUp": "حساب جوړ کړئ",

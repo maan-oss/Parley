@@ -3,9 +3,6 @@ import type { en } from "../../ns/auth";
 
 export const lo: Translation<typeof en> = {
   "welcome.tagline": "ຂໍ້ຄວາມ, ການໂທ ແລະ ອັບເດດ, ຢູ່ໃນບ່ອນດຽວທີ່ສະຫງົບ.",
-  "intro.messages": "ຂໍ້ຄວາມ, ຂໍ້ຄວາມສຽງ ແລະ ໄຟລ໌, ຢູ່ບ່ອນດຽວ.",
-  "intro.calls": "ການໂທດ້ວຍສຽງ ແລະ ວິດີໂອ, ຕໍ່ຕົວ ຫຼື ໃນກຸ່ມ.",
-  "intro.updates": "ການອັບເດດຈາກຄົນທີ່ທ່ານຮູ້ຈັກ.",
   "mode.label": "ປະເພດບັນຊີ",
   "mode.signIn": "ເຂົ້າສູ່ລະບົບ",
   "mode.signUp": "ສ້າງບັນຊີ",

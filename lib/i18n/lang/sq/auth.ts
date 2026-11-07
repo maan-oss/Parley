@@ -3,9 +3,6 @@ import type { en } from "../../ns/auth";
 
 export const sq: Translation<typeof en> = {
   "welcome.tagline": "Mesazhe, telefonata dhe përditësime, në një vend të qetë.",
-  "intro.messages": "Mesazhe, shënime zanore dhe skedarë, në një vend.",
-  "intro.calls": "Thirrje zanore dhe me video, një me një ose në grup.",
-  "intro.updates": "Përditësime nga njerëzit që njihni.",
   "mode.label": "Lloji i llogarisë",
   "mode.signIn": "Hyr",
   "mode.signUp": "Krijo llogari",

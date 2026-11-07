@@ -3,9 +3,6 @@ import type { en } from "../../ns/auth";
 
 export const sl: Translation<typeof en> = {
   "welcome.tagline": "Sporočila, klici in posodobitve na enem mirnem mestu.",
-  "intro.messages": "Sporočila, glasovna sporočila in datoteke na enem mestu.",
-  "intro.calls": "Glasovni in video klici, jeden z jednim ali v skupini.",
-  "intro.updates": "Novice od ljudi, ki jih poznate.",
   "mode.label": "Vrsta računa",
   "mode.signIn": "Prijava",
   "mode.signUp": "Ustvari račun",

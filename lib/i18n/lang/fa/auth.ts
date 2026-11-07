@@ -3,9 +3,6 @@ import type { en } from "../../ns/auth";
 
 export const fa: Translation<typeof en> = {
   "welcome.tagline": "پیام‌ها، تماس‌ها و به‌روزرسانی‌ها، همه در یک جای آرام.",
-  "intro.messages": "پیام، یادداشت صوتی و فایل، همه در یک جا.",
-  "intro.calls": "تماس صوتی و تصویری، یک‌به‌یک یا گروهی.",
-  "intro.updates": "به‌روزرسانی از افرادی که می‌شناسید.",
   "mode.label": "نوع حساب",
   "mode.signIn": "ورود",
   "mode.signUp": "ساخت حساب",

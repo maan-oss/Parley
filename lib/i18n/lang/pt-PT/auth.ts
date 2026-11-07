@@ -3,9 +3,6 @@ import type { en } from "../../ns/auth";
 
 export const ptPT: Translation<typeof en> = {
   "welcome.tagline": "Mensagens, chamadas e atualizações, num só lugar tranquilo.",
-  "intro.messages": "Mensagens, notas de voz e ficheiros, num só lugar.",
-  "intro.calls": "Chamadas de voz e vídeo, um a um ou em grupo.",
-  "intro.updates": "Atualizações das pessoas que conhece.",
   "mode.label": "Tipo de conta",
   "mode.signIn": "Iniciar sessão",
   "mode.signUp": "Criar conta",

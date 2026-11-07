@@ -3,9 +3,6 @@ import type { en } from "../../ns/auth";
 
 export const bn: Translation<typeof en> = {
   "welcome.tagline": "মেসেজ, কল আর আপডেট, সবকিছু এক শান্ত জায়গায়।",
-  "intro.messages": "টেক্সট, ভয়েস নোট ও ফাইল, এক জায়গায়।",
-  "intro.calls": "ভয়েস ও ভিডিও কল, একজনের সঙ্গে বা গ্রুপে।",
-  "intro.updates": "আপনার পরিচিত মানুষদের আপডেট।",
   "mode.label": "অ্যাকাউন্টের ধরন",
   "mode.signIn": "সাইন ইন",
   "mode.signUp": "অ্যাকাউন্ট তৈরি করুন",

@@ -3,9 +3,6 @@ import type { en } from "../../ns/auth";
 
 export const ro: Translation<typeof en> = {
   "welcome.tagline": "Mesaje, apeluri și actualizări, într-un singur loc liniștit.",
-  "intro.messages": "Mesaje, mesaje vocale și fișiere, într-un singur loc.",
-  "intro.calls": "Apeluri vocale și video, unu la unu sau în grup.",
-  "intro.updates": "Noutăți de la persoanele pe care le cunoașteți.",
   "mode.label": "Tip de cont",
   "mode.signIn": "Conectare",
   "mode.signUp": "Creați un cont",

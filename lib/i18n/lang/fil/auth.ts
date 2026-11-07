@@ -3,9 +3,6 @@ import type { en } from "../../ns/auth";
 
 export const fil: Translation<typeof en> = {
   "welcome.tagline": "Mga mensahe, tawag at update, lahat sa iisang tahimik na lugar.",
-  "intro.messages": "Text, voice note, at file, nasa iisang lugar.",
-  "intro.calls": "Voice at video call, isa-isa o sa grupo.",
-  "intro.updates": "Mga update mula sa mga taong kilala mo.",
   "mode.label": "Uri ng account",
   "mode.signIn": "Mag-sign in",
   "mode.signUp": "Gumawa ng account",

@@ -3,9 +3,6 @@ import type { en } from "../../ns/auth";
 
 export const af: Translation<typeof en> = {
   "welcome.tagline": "Boodskappe, oproepe en opdaterings, op een rustige plek.",
-  "intro.messages": "Teks, stemnotas en lêers, op een plek.",
-  "intro.calls": "Stem- en videooproepe, een-tot-een of in 'n groep.",
-  "intro.updates": "Opdaterings van die mense wat jy ken.",
   "mode.label": "Rekeningtipe",
   "mode.signIn": "Meld aan",
   "mode.signUp": "Skep rekening",

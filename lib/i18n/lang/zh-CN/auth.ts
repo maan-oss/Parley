@@ -3,9 +3,6 @@ import type { en } from "../../ns/auth";
 
 export const zhCN: Translation<typeof en> = {
   "welcome.tagline": "消息、通话和动态，尽在一个清爽的地方。",
-  "intro.messages": "文字、语音和文件，都在一个地方。",
-  "intro.calls": "语音和视频通话，一对一或群组。",
-  "intro.updates": "你认识的人的动态。",
   "mode.label": "登录或创建账号",
   "mode.signIn": "登录",
   "mode.signUp": "创建账号",

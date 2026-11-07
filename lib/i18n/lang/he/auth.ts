@@ -3,9 +3,6 @@ import type { en } from "../../ns/auth";
 
 export const he: Translation<typeof en> = {
   "welcome.tagline": "הודעות, שיחות ועדכונים, במקום אחד רגוע.",
-  "intro.messages": "הודעות, הודעות קוליות וקבצים, במקום אחד.",
-  "intro.calls": "שיחות קוליות ווידאו, אחד על אחד או בקבוצה.",
-  "intro.updates": "עדכונים מהאנשים שאתם מכירים.",
   "mode.label": "סוג חשבון",
   "mode.signIn": "כניסה",
   "mode.signUp": "יצירת חשבון",

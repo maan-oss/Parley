@@ -5,9 +5,6 @@ import type { Messages } from "../types";
 
 export const en = {
   "welcome.tagline": "Messages, calls and updates, in one calm place.",
-  "intro.messages": "Text, voice notes and files, in one place.",
-  "intro.calls": "Voice and video calls, one to one or in a group.",
-  "intro.updates": "Updates from the people you know.",
   "mode.label": "Account type",
   "mode.signIn": "Sign in",
   "mode.signUp": "Create account",

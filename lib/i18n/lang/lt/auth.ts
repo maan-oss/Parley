@@ -3,9 +3,6 @@ import type { en } from "../../ns/auth";
 
 export const lt: Translation<typeof en> = {
   "welcome.tagline": "Žinutės, skambučiai ir naujienos vienoje ramioje vietoje.",
-  "intro.messages": "Žinutės, balso žinutės ir failai vienoje vietoje.",
-  "intro.calls": "Balso ir vaizdo skambučiai, vienas su vienu arba grupėje.",
-  "intro.updates": "Naujienos iš žmonių, kuriuos pažįstate.",
   "mode.label": "Paskyros tipas",
   "mode.signIn": "Prisijungti",
   "mode.signUp": "Sukurti paskyrą",

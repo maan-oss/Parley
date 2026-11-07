@@ -3,9 +3,6 @@ import type { en } from "../../ns/auth";
 
 export const et: Translation<typeof en> = {
   "welcome.tagline": "Sõnumid, kõned ja uuendused ühes rahulikus kohas.",
-  "intro.messages": "Sõnumid, häälsõnumid ja failid ühes kohas.",
-  "intro.calls": "Häle- ja videokõned, üks ühele või grupis.",
-  "intro.updates": "Uudised inimestelt, keda tunned.",
   "mode.label": "Konto tüüp",
   "mode.signIn": "Logi sisse",
   "mode.signUp": "Loo konto",

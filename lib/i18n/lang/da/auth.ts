@@ -3,9 +3,6 @@ import type { en } from "../../ns/auth";
 
 export const da: Translation<typeof en> = {
   "welcome.tagline": "Beskeder, opkald og opdateringer samlet ét roligt sted.",
-  "intro.messages": "Beskeder, stemmenoter og filer, samlet ét sted.",
-  "intro.calls": "Stemme- og videoopkald, en til en eller i en gruppe.",
-  "intro.updates": "Opdateringer fra de mennesker, du kender.",
   "mode.label": "Kontotype",
   "mode.signIn": "Log ind",
   "mode.signUp": "Opret konto",

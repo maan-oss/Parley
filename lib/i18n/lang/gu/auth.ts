@@ -4,9 +4,6 @@ import type { en } from "../../ns/auth";
 // The welcome screen, sign-in, sign-up, password recovery and the two-step prompt.
 export const gu: Translation<typeof en> = {
   "welcome.tagline": "મેસેજ, કૉલ અને સ્ટેટસ, બધું એક શાંત જગ્યાએ.",
-  "intro.messages": "ટેક્સ્ટ, વૉઇસ નોટ અને ફાઇલ, એક જ જગ્યાએ.",
-  "intro.calls": "વૉઇસ અને વીડિયો કૉલ, એકથી એક કે ગ્રુપમાં.",
-  "intro.updates": "તમે જાણતા હો તેવા લોકોનાં અપડેટ.",
   "mode.label": "ખાતાનો પ્રકાર",
   "mode.signIn": "સાઇન ઇન",
   "mode.signUp": "ખાતું બનાવો",

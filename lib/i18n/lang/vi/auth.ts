@@ -3,9 +3,6 @@ import type { en } from "../../ns/auth";
 
 export const vi: Translation<typeof en> = {
   "welcome.tagline": "Tin nhắn, cuộc gọi và cập nhật, đều ở một nơi yên bình.",
-  "intro.messages": "Tin nhắn, ghi âm và tệp, cùng một nơi.",
-  "intro.calls": "Gọi thoại và video, một đối một hoặc trong nhóm.",
-  "intro.updates": "Cập nhật từ những người bạn biết.",
   "mode.label": "Loại tài khoản",
   "mode.signIn": "Đăng nhập",
   "mode.signUp": "Tạo tài khoản",

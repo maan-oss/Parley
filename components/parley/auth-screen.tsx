@@ -3,7 +3,7 @@
 import { AnimatePresence, MotionConfig } from "motion/react";
 import * as motion from "motion/react-m";
 import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent, type InputHTMLAttributes, type ReactNode } from "react";
-import { Check, CircleAlert, Download, Eye, EyeOff, KeyRound, MessagesSquare, Phone, Radio, type LucideIcon } from "lucide-react";
+import { Check, CircleAlert, Download, Eye, EyeOff, KeyRound } from "lucide-react";
 import { recoverAccount, signIn, signUp, accountStatus, accountsHere, passkeySignIn, passkeySignInOptions, botCheckSiteKey } from "@/app/actions";
 import { announceSpace, forgetAllCopies, forgetOtherSpaces, holdForAdding } from "@/lib/account-space";
 import { browserSupportsWebAuthn, startAuthentication } from "@simplewebauthn/browser";
@@ -532,7 +532,6 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
           <motion.div key="brand" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={fadeFast} className="flex flex-col items-center gap-3 text-center">
             <Logo size={76} className="mb-1 drop-shadow-[0_18px_26px_rgb(0_0_0/0.24)]" />
             <h1 className="text-[30px] leading-none font-bold tracking-[-0.025em]">Parley</h1>
-            <p className="text-[14.5px] leading-relaxed text-balance text-muted-foreground">{t("auth.welcome.tagline")}</p>
           </motion.div>
         )}
       </AnimatePresence>
@@ -900,18 +899,11 @@ const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 // The name and the lines start once the mark has landed in its place (the mark's glide takes about 0.3 s from the settle).
 const TEXT_DELAY = 0.3;
 
-// The first screen: the mark, the name, and what Parley is in three short lines. The mark glides from the middle of the screen
-// to its place, and the rest rises in after it.
+// The first screen is the mark and the name, and nothing else. The mark glides from the middle of the screen to its place,
+// and the name rises in after it.
 function Intro({ settled }: { settled: boolean }) {
-  const { t } = useI18n();
-  const rows: { icon: LucideIcon; text: string }[] = [
-    { icon: MessagesSquare, text: t("auth.intro.messages") },
-    { icon: Phone, text: t("auth.intro.calls") },
-    { icon: Radio, text: t("auth.intro.updates") },
-  ];
-  const up = settled ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 };
   return (
-    <div className="flex flex-col items-center gap-7 text-center md:items-start md:gap-9 md:text-start">
+    <div className="flex flex-col items-center gap-6 text-center md:items-start md:gap-7 md:text-start">
       <div className="grid h-[109px] w-[96px] place-items-center">
         {settled && (
           <motion.div layoutId={LAUNCH_MARK} className="drop-shadow-[0_18px_26px_rgb(0_0_0/0.24)]">
@@ -919,20 +911,14 @@ function Intro({ settled }: { settled: boolean }) {
           </motion.div>
         )}
       </div>
-      <motion.div initial={{ opacity: 0, y: 10 }} animate={up} transition={{ duration: 0.42, ease: EASE, delay: TEXT_DELAY }} className="flex flex-col gap-2.5">
-        <h1 className="text-[34px] leading-none font-bold tracking-[-0.03em] md:text-[46px]">Parley</h1>
-        <p className="max-w-[28ch] text-[15px] leading-relaxed text-balance text-muted-foreground md:max-w-[24ch] md:text-[18px]">{t("auth.welcome.tagline")}</p>
-      </motion.div>
-      <ul role="list" className="grid w-full max-w-[320px] gap-3.5 md:max-w-none">
-        {rows.map(({ icon: Icon, text }, i) => (
-          <motion.li key={text} initial={{ opacity: 0, y: 10 }} animate={up} transition={{ duration: 0.42, ease: EASE, delay: TEXT_DELAY + 0.08 + i * 0.07 }} className="flex items-center gap-3.5 text-start">
-            <span className="glass grid size-10 shrink-0 place-items-center rounded-full">
-              <Icon size={18} strokeWidth={1.8} aria-hidden />
-            </span>
-            <span className="text-[15px] leading-snug md:text-[16px]">{text}</span>
-          </motion.li>
-        ))}
-      </ul>
+      <motion.h1
+        initial={{ opacity: 0, y: 10 }}
+        animate={settled ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+        transition={{ duration: 0.42, ease: EASE, delay: TEXT_DELAY }}
+        className="text-[34px] leading-none font-bold tracking-[-0.03em] md:text-[46px]"
+      >
+        Parley
+      </motion.h1>
     </div>
   );
 }

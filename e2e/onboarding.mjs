@@ -82,12 +82,13 @@ async function signIn(page, who) {
 }
 
 const heading = (page) => page.locator("h1").first();
-const progress = (page) => page.locator('section[aria-label^="Set up Parley"] ol[aria-label^="Step"]');
+// The progress is three bars with one role, progressbar, whose value text names the step.
+const progress = (page) => page.locator('section[aria-label^="Set up Parley"] [role="progressbar"]');
 // A new account's theme is light. The app is white only, so it stays light (the setup never changes it).
 const button = (page, name) => page.getByRole("button", { name, exact: true });
 
 async function atStep(page, n, title) {
-  await progress(page).and(page.locator(`[aria-label="Step ${n} of ${TOTAL}"]`)).waitFor({ timeout: T });
+  await progress(page).and(page.locator(`[aria-valuetext="Step ${n} of ${TOTAL}"]`)).waitFor({ timeout: T });
   await heading(page).filter({ hasText: title }).waitFor({ timeout: T });
   await page.waitForTimeout(450);
 }

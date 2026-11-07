@@ -52,7 +52,9 @@ try {
   log(await cover.count() === 0, "the cover is gone once the mark has taken its place");
   const title = page.getByRole("heading", { level: 1, name: "Parley", exact: true });
   log(await title.isVisible(), "the name sits under the mark once it has settled");
-  log(await page.getByText("Text, voice notes and files, in one place.", { exact: true }).isVisible(), "the intro says what Parley is, in three short lines");
+  // The first screen is the mark and the name only: no tagline and no lines of copy under them.
+  const copy = (await page.getByText("Text, voice notes and files, in one place.", { exact: true }).count()) + (await page.getByText("Messages, calls and updates, in one calm place.", { exact: true }).count());
+  log(copy === 0, "the first screen is the mark and the name, with no lines of copy", `${copy} lines found`);
   log(await page.locator("#auth-mode").isVisible() || (await page.getByRole("tab", { name: "Create account", exact: true }).isVisible()), "the sign-in and create-account choice is on the first screen");
   const fits = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
   log(fits, "the first screen fits a phone's width, with no sideways scroll");

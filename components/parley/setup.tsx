@@ -14,19 +14,14 @@ import { EditableBanner, EditablePhoto } from "./profile-photo";
 import { useI18n, useT } from "./i18n";
 import { ImportPanel, useChatImport, type ChatImport } from "./import-chats";
 import { Logo } from "./logo";
-import type { Key } from "@/lib/i18n";
 
 // The first-run setup: one question a screen. Next saves what changed on that screen, Skip leaves it as it was, and
 // Back keeps the edits on screen without saving them. The photo and alerts act at once, as their buttons say.
 
 // Three screens, as a messenger's first run should be: who you are, the chats you already have, and alerts.
 // Everything else (about line, privacy, Meet people, looks) has sensible defaults and lives in Settings.
-const STEPS = [
-  { key: "name", label: "setup.step.name" },
-  { key: "chats", label: "setup.step.chats" },
-  { key: "alerts", label: "setup.step.alerts" },
-] as const satisfies readonly { key: string; label: Key }[];
-type StepKey = (typeof STEPS)[number]["key"];
+const STEPS = ["name", "chats", "alerts"] as const;
+type StepKey = (typeof STEPS)[number];
 
 const NAME_MAX = 40;
 
@@ -84,7 +79,7 @@ export function Setup({ next }: { next: string | null }) {
   const [nameEdit, setNameEdit] = useState<string | null>(null);
   const scroller = useRef<HTMLDivElement>(null);
 
-  const key = STEPS[step].key;
+  const key = STEPS[step];
   const last = step === STEPS.length - 1;
   const alerts = useAlerts(key === "alerts");
   const imports = useChatImport();
@@ -160,16 +155,16 @@ export function Setup({ next }: { next: string | null }) {
   };
 
   const primary = finished ? (
-    <Button onClick={() => void leave()} disabled={leaving} className="w-full md:order-last md:w-auto md:min-w-[112px]">
+    <Button onClick={() => void leave()} disabled={leaving} className="h-[52px] w-full text-[16px]">
       {t("setup.done.open")}
     </Button>
   ) : asksBrowser ? (
-    <Button onClick={() => void alerts.turnOn()} disabled={alerts.status.kind !== "ready" || leaving} className="w-full md:order-last md:w-auto md:min-w-[112px]">
+    <Button onClick={() => void alerts.turnOn()} disabled={alerts.status.kind !== "ready" || leaving} className="h-[52px] w-full text-[16px]">
       <Bell size={17} strokeWidth={1.9} aria-hidden />
       {alerts.status.kind === "busy" ? t("setup.alerts.turningOn") : t("setup.alerts.turnOn")}
     </Button>
   ) : (
-    <Button onClick={onNext} disabled={leaving || importBusy} className="w-full md:order-last md:w-auto md:min-w-[112px]">
+    <Button onClick={onNext} disabled={leaving || importBusy} className="h-[52px] w-full text-[16px]">
       {!last ? t("common.next") : firstRun ? t("setup.done.open") : t("setup.finish")}
     </Button>
   );
@@ -180,24 +175,40 @@ export function Setup({ next }: { next: string | null }) {
       <div className="flex min-h-0 flex-1 justify-center md:items-center md:p-6">
         <section
           aria-label={firstRun ? t("setup.label") : t("setup.labelAgain")}
-          className="flex min-h-0 w-full flex-1 flex-col md:glass-strong md:h-[min(800px,calc(100dvh-48px))] md:max-w-[600px] md:flex-none md:rounded-[32px]"
+          className="flex min-h-0 w-full flex-1 flex-col md:glass-strong md:h-auto md:max-h-[min(720px,calc(100dvh-48px))] md:max-w-[480px] md:flex-none md:rounded-[32px]"
         >
-          <header className="flex min-h-[calc(env(safe-area-inset-top)+48px)] items-center gap-3 px-5 pt-[calc(env(safe-area-inset-top)+14px)] md:min-h-0 md:px-9 md:pt-8">
-            <Stepper step={step} onGo={go} />
-            {step === 0 && !asking && firstRun ? (
-              <Button variant="ghost" onClick={onSkip} disabled={leaving || importBusy} className="-me-2 ms-auto md:me-0">
-                {t("setup.skipSetup")}
-              </Button>
-            ) : (
-              !firstRun && <IconButton label={t("setup.close")} icon={X} tone="ghost" size="sm" className="-me-1.5 ms-auto" onClick={() => router.push("/settings/help")} />
-            )}
+          <header className="flex min-h-[calc(env(safe-area-inset-top)+48px)] items-center gap-3 px-5 pt-[calc(env(safe-area-inset-top)+14px)] md:min-h-0 md:px-7 md:pt-7">
+            {/* Back on the screens after the first. The slot keeps its width without it, so the bar doesn't move. */}
+            <div className="flex w-20 shrink-0 justify-start">
+              {step > 0 && !finished && (
+                <IconButton label={t("common.back")} icon={ArrowLeft} tone="ghost" size="sm" mirror disabled={leaving} onClick={() => go(step - 1)} className="-ms-1.5" />
+              )}
+            </div>
+            <Progress step={step} total={STEPS.length} />
+            <div className="flex w-20 shrink-0 justify-end">
+              {finished ? null : asking ? (
+                <Button variant="ghost" size="sm" onClick={onSkip} disabled={leaving} className="-me-2 shrink-0 whitespace-nowrap">
+                  {t("setup.alerts.notNow")}
+                </Button>
+              ) : step === 0 && firstRun ? (
+                <Button variant="ghost" size="sm" onClick={onSkip} disabled={leaving} className="-me-2 shrink-0 whitespace-nowrap">
+                  {t("setup.skipSetup")}
+                </Button>
+              ) : step === 1 ? (
+                <Button variant="ghost" size="sm" onClick={onSkip} disabled={leaving || importBusy} className="-me-2 shrink-0 whitespace-nowrap">
+                  {t("common.skip")}
+                </Button>
+              ) : !firstRun ? (
+                <IconButton label={t("setup.close")} icon={X} tone="ghost" size="sm" className="-me-1.5" onClick={() => router.push("/settings/help")} />
+              ) : null}
+            </div>
           </header>
 
           {/* The screen scrolls between the steps and the buttons, fading out at both edges. Its side padding leaves
               room for a focused field's halo. */}
           <div
             ref={scroller}
-            className="relative min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain px-5 pb-8 [mask-image:linear-gradient(to_bottom,transparent,#000_14px,#000_calc(100%-32px),transparent)] md:px-9"
+            className="relative min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain px-5 pb-8 [mask-image:linear-gradient(to_bottom,transparent,#000_14px,#000_calc(100%-32px),transparent)] md:px-7"
           >
             {finished ? (
               <DoneStep name={name.trim()} reduce={reduce} />
@@ -210,26 +221,8 @@ export function Setup({ next }: { next: string | null }) {
             )}
           </div>
 
-          {/* On a phone the main button runs the width of the screen with Back and Skip under it; on a computer they
-              share one row, the main button at the end. */}
-          <footer className="flex flex-col gap-1 px-5 pt-2 pb-[max(12px,env(safe-area-inset-bottom))] md:flex-row md:items-center md:gap-2 md:px-9 md:pb-8">
-            {primary}
-            {!finished && (
-              <div className="flex min-h-11 items-center gap-2 md:contents">
-                {step > 0 && (
-                  <Button variant="ghost" onClick={() => go(step - 1)} disabled={leaving} className="-ms-2 ps-3 md:glass md:ms-0 md:ps-4">
-                    <ArrowLeft size={17} strokeWidth={1.9} aria-hidden className="rtl:-scale-x-100" /> {t("common.back")}
-                  </Button>
-                )}
-                <span className="flex-1" />
-                {(!last || asking) && (step !== 0 || asking) && (
-                  <Button variant="ghost" onClick={onSkip} disabled={leaving || importBusy} className="-me-2 md:me-0">
-                    {step === 0 ? t("setup.skipSetup") : asking ? t("setup.alerts.notNow") : t("common.skip")}
-                  </Button>
-                )}
-              </div>
-            )}
-          </footer>
+          {/* One full-width button under the screen, the same on a phone and on a computer. */}
+          <footer className="px-5 pt-2 pb-[max(16px,env(safe-area-inset-bottom))] md:px-7 md:pb-7">{primary}</footer>
         </section>
       </div>
     </MotionConfig>
@@ -268,86 +261,39 @@ function DoneStep({ name, reduce }: { name: string; reduce: boolean }) {
       >
         {t("setup.done.title", { name })}
       </motion.h1>
-      <motion.p
-        initial={reduce ? false : { opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={reduce ? instant : { ...fade, delay: 0.42 }}
-        className="mt-3 max-w-[30ch] text-[15px] leading-relaxed text-muted-foreground"
-      >
-        {t("setup.done.text")}
-      </motion.p>
     </div>
   );
 }
 
 // ----- Steps -----
 
-// One small button per screen, close together. The current one opens into a pill with its name, which rises into
-// place as the pill widens; screens already done are filled with a tick and go back there when tapped; the ones
-// still to come are quiet dots. The list keeps "Step 2 of 7" as its name for screen readers.
-function Stepper({ step, onGo }: { step: number; onGo: (to: number) => void }) {
-  const t = useT();
+// Three thin bars, one for each screen. A bar fills with the metal once its screen is reached, so the line shows how far
+// the setup has got without any words. The bar is the one thing the header says about progress; the screen names are
+// in the headings.
+function Progress({ step, total }: { step: number; total: number }) {
+  const { t, dir } = useI18n();
   const reduce = useReduceMotion();
   const move = reduce ? { duration: 0 } : spring;
+  const position = t("setup.progress", { step: step + 1, total });
   return (
-    <ol role="list" aria-label={t("setup.progress", { step: step + 1, total: STEPS.length })} className="flex min-w-0 flex-1 items-center gap-1">
-      {STEPS.map((s, i) => {
-        const done = i < step;
-        const current = i === step;
-        const label = t(s.label);
-        return (
-          <li key={s.key} className={cn("flex", current ? "min-w-0" : "shrink-0")}>
-            <motion.button
-              type="button"
-              aria-label={t(done ? "setup.stepper.done" : current ? "setup.stepper.current" : "setup.stepper.next", { step: label })}
-              aria-current={current ? "step" : undefined}
-              disabled={!done && !current}
-              onClick={() => {
-                if (done) onGo(i);
-              }}
-              initial={false}
-              animate={{ width: current ? "auto" : 22 }}
-              transition={move}
-              className={cn(
-                "hit-area relative flex h-[22px] max-w-full min-w-[22px] items-center justify-center rounded-full transition-[background-color,filter,opacity] duration-base",
-                current && "metal cursor-default px-2.5",
-                done && "metal hover:brightness-110",
-                !done && !current && "pointer-events-none bg-foreground/[0.08]",
-              )}
-            >
-              {/* The clip for the rising name sits inside the button, so the button's own touch area isn't clipped. */}
-              <span className="relative flex h-full min-w-0 items-center justify-center overflow-hidden">
-                <AnimatePresence initial={false} mode="popLayout">
-                  {current ? (
-                    <motion.span
-                      key="label"
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -8, transition: fadeFast }}
-                      transition={move}
-                      className="block min-w-0 truncate text-[12px] leading-[18px] font-semibold"
-                    >
-                      {label}
-                    </motion.span>
-                  ) : done ? (
-                    <motion.span key="done" initial={{ opacity: 0, scale: 0.4 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, transition: fadeFast }} transition={popSpring} className="grid place-items-center">
-                      <Check size={12} strokeWidth={3} aria-hidden />
-                    </motion.span>
-                  ) : (
-                    <motion.span key="dot" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: fadeFast }} transition={fade} className="size-1.5 rounded-full bg-foreground/30" />
-                  )}
-                </AnimatePresence>
-              </span>
-            </motion.button>
-          </li>
-        );
-      })}
-    </ol>
+    <div role="progressbar" aria-label={t("setup.label")} aria-valuemin={1} aria-valuemax={total} aria-valuenow={step + 1} aria-valuetext={position} className="flex min-w-0 flex-1 items-center gap-1.5">
+      {Array.from({ length: total }, (_, i) => (
+        <span key={i} aria-hidden className="relative h-1 flex-1 overflow-hidden rounded-full bg-foreground/[0.10]">
+          <motion.span
+            initial={false}
+            animate={{ scaleX: i <= step ? 1 : 0 }}
+            transition={move}
+            style={{ transformOrigin: dir === "rtl" ? "right" : "left" }}
+            className="metal absolute inset-0 block rounded-full"
+          />
+        </span>
+      ))}
+    </div>
   );
 }
 
-// A screen's heading, and under it one short line when the question needs one.
-function StepHead({ title, focus, children }: { title: string; focus: boolean; children?: ReactNode }) {
+// A screen's heading. Each screen asks one thing, so the heading is all the text it has.
+function StepHead({ title, focus }: { title: string; focus: boolean }) {
   const ref = useRef<HTMLHeadingElement>(null);
   // When the screen changes, focus moves to its heading so a screen reader starts there.
   useEffect(() => {
@@ -355,11 +301,10 @@ function StepHead({ title, focus, children }: { title: string; focus: boolean; c
   }, [focus]);
   return (
     // On a short window (a phone turned sideways) the heading takes less room, so the question still fits above the fold.
-    <div className="pt-7 pb-7 md:pt-9 [@media(max-height:560px)]:pt-3 [@media(max-height:560px)]:pb-4">
+    <div className="pt-4 pb-6 md:pt-6 md:pb-7 [@media(max-height:560px)]:pt-2 [@media(max-height:560px)]:pb-3">
       <h1 ref={ref} tabIndex={-1} className="text-[28px] leading-[1.12] font-bold tracking-[-0.02em] outline-none md:text-[30px]">
         {title}
       </h1>
-      {children && <p className="mt-2.5 max-w-[46ch] text-[15px] leading-relaxed text-muted-foreground [@media(max-height:560px)]:mt-1.5">{children}</p>}
     </div>
   );
 }
@@ -418,9 +363,7 @@ function NameStep({ focus, name, nameMissing, tries, onName, onEnter }: { focus:
   const showError = nameMissing && tries > 0;
   return (
     <>
-      <StepHead title={t("setup.name.title")} focus={focus}>
-        {t("setup.name.text")}
-      </StepHead>
+      <StepHead title={t("setup.name.title")} focus={focus} />
       {/* Portrait: the profile as it will show, the banner with the photo over its lower edge, then the name. A short
           window: the photo beside the name, and no banner. */}
       <div className="[@media(max-height:560px)]:grid [@media(max-height:560px)]:grid-cols-[auto_minmax(0,1fr)] [@media(max-height:560px)]:items-start [@media(max-height:560px)]:gap-x-5">
@@ -480,13 +423,10 @@ function NameStep({ focus, name, nameMissing, tries, onName, onEnter }: { focus:
 function ChatsStep({ focus, flow }: { focus: boolean; flow: ChatImport }) {
   const t = useT();
   const title = flow.phase === "done" ? "settings.import.done.title" : flow.phase === "saving" ? "setup.chats.saving" : "setup.chats.title";
-  const idle = flow.phase === "idle" || flow.phase === "reading";
   return (
     <>
-      <StepHead title={t(title)} focus={focus}>
-        {idle ? t("setup.chats.text") : undefined}
-      </StepHead>
-      <ImportPanel flow={flow} heading={false} />
+      <StepHead title={t(title)} focus={focus} />
+      <ImportPanel flow={flow} heading={false} explain={false} />
     </>
   );
 }
@@ -577,7 +517,7 @@ function useAlerts(active: boolean) {
 // the browser for the kinds that are on (Get alerts), or finishes when none are.
 function AlertsStep({ focus, alerts }: { focus: boolean; alerts: Alerts }) {
   const t = useT();
-  const { status, choice, anyOn, set, turnOn, retryClosed } = alerts;
+  const { status, choice, set, turnOn, retryClosed } = alerts;
   const asking = status.kind === "checking" || status.kind === "ready" || status.kind === "busy";
   const rows: { kind: AlertKind; icon: LucideIcon; text: string }[] = [
     { kind: "messages", icon: MessageCircle, text: t("setup.alerts.messages") },
@@ -586,20 +526,16 @@ function AlertsStep({ focus, alerts }: { focus: boolean; alerts: Alerts }) {
   ];
   return (
     <>
-      <StepHead title={t("setup.alerts.title")} focus={focus}>
-        {t("setup.alerts.text")}
-      </StepHead>
+      <StepHead title={t("setup.alerts.title")} focus={focus} />
       <ul role="list" aria-label={t("setup.alerts.list")} className="glass divide-y divide-foreground/[0.07] overflow-hidden rounded-[22px]">
         {rows.map((r) => (
           <AlertToggle key={r.kind} icon={r.icon} text={r.text} on={choice[r.kind]} onChange={(on) => set(r.kind, on)} />
         ))}
       </ul>
-      {!anyOn && <p className="px-1 pt-3 text-[13px] leading-relaxed text-muted-foreground">{t("setup.alerts.noneOn")}</p>}
 
       <div className="pt-5" role="status" aria-live="polite">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div key={asking ? "asking" : status.kind} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, transition: fadeFast }} transition={fade}>
-            {asking && anyOn && <p className="px-1 text-[13px] leading-relaxed text-muted-foreground">{t("setup.alerts.browserAsks")}</p>}
             {status.kind === "on" && (
               <div className="glass rounded-[22px] p-4">
                 <p className="flex items-center gap-2.5 text-[15.5px] font-semibold">
@@ -608,23 +544,26 @@ function AlertsStep({ focus, alerts }: { focus: boolean; alerts: Alerts }) {
                   </span>
                   {t("setup.alerts.on")}
                 </p>
-                <ul role="list" className="mt-3 flex flex-col gap-2 ps-0.5 text-[14px]">
-                  <AlertLine ok text={t("setup.alerts.openTab")} />
-                  {status.closed === "on" && <AlertLine ok text={t("setup.alerts.closedOn")} />}
-                  {status.closed === "unsupported" && <AlertLine text={t("setup.alerts.closedUnsupported")} />}
-                  {(status.closed === "off" || status.closed === "failed") && (
+                {/* Only a closed app that won't get alerts needs a line, and a way to try again. */}
+                {status.closed !== "on" && (
+                  <ul role="list" className="mt-3 text-[14px]">
                     <AlertLine
-                      warn
-                      text={status.closed === "failed" && status.reason ? (status.reason === "signIn" ? t("setup.alerts.closedSignIn") : t("setup.alerts.closedFailed")) : t("setup.alerts.closedNotYet")}
+                      warn={status.closed !== "unsupported"}
+                      text={
+                        status.closed === "unsupported"
+                          ? t("setup.alerts.closedUnsupported")
+                          : status.closed === "failed" && status.reason
+                            ? t(status.reason === "signIn" ? "setup.alerts.closedSignIn" : "setup.alerts.closedFailed")
+                            : t("setup.alerts.closedNotYet")
+                      }
                     />
-                  )}
-                </ul>
+                  </ul>
+                )}
                 {(status.closed === "off" || status.closed === "failed") && (
                   <Button variant="glass" size="sm" className="mt-3.5" onClick={() => void retryClosed()}>
                     {status.closed === "failed" ? t("common.tryAgain") : t("setup.alerts.turnOnClosed")}
                   </Button>
                 )}
-                <p className="mt-3.5 text-[13px] leading-relaxed text-muted-foreground">{t("setup.alerts.choose")}</p>
               </div>
             )}
             {status.kind === "dismissed" && (
@@ -673,12 +612,12 @@ function AlertToggle({ icon: Icon, text, on, onChange }: { icon: LucideIcon; tex
   );
 }
 
-function AlertLine({ text, ok, warn }: { text: string; ok?: boolean; warn?: boolean }) {
-  const Icon = ok ? Check : warn ? TriangleAlert : Minus;
+function AlertLine({ text, warn }: { text: string; warn?: boolean }) {
+  const Icon = warn ? TriangleAlert : Minus;
   return (
     <li className="flex items-start gap-2.5">
-      <Icon size={16} strokeWidth={2.1} className={cn("mt-0.5 shrink-0", ok ? "text-(--fresh-ink)" : "text-muted-foreground")} />
-      <span className={ok ? "" : "text-muted-foreground"}>{text}</span>
+      <Icon size={16} strokeWidth={2.1} className="mt-0.5 shrink-0 text-muted-foreground" />
+      <span className="text-muted-foreground">{text}</span>
     </li>
   );
 }

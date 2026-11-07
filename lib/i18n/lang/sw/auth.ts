@@ -3,9 +3,6 @@ import type { en } from "../../ns/auth";
 
 export const sw: Translation<typeof en> = {
   "welcome.tagline": "Ujumbe, simu na masasisho, mahali pamoja pa utulivu.",
-  "intro.messages": "Ujumbe, ujumbe wa sauti na faili, mahali pamoja.",
-  "intro.calls": "Simu za sauti na video, mmoja kwa mmoja au kwenye kikundi.",
-  "intro.updates": "Taarifa mpya kutoka kwa watu unaowajua.",
   "mode.label": "Aina ya akaunti",
   "mode.signIn": "Ingia",
   "mode.signUp": "Unda akaunti",

@@ -3,9 +3,6 @@ import type { en } from "../../ns/auth";
 
 export const zhTW: Translation<typeof en> = {
   "welcome.tagline": "訊息、通話和動態，都在一個安靜的地方。",
-  "intro.messages": "文字、語音訊息和檔案，都在一個地方。",
-  "intro.calls": "語音和視訊通話，一對一或群組。",
-  "intro.updates": "你認識的人的動態。",
   "mode.label": "帳號類型",
   "mode.signIn": "登入",
   "mode.signUp": "建立帳號",

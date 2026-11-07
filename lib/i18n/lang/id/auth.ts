@@ -3,9 +3,6 @@ import type { en } from "../../ns/auth";
 
 export const id: Translation<typeof en> = {
   "welcome.tagline": "Pesan, panggilan, dan pembaruan, di satu tempat yang tenang.",
-  "intro.messages": "Pesan, pesan suara, dan berkas, di satu tempat.",
-  "intro.calls": "Panggilan suara dan video, satu lawan satu atau dalam grup.",
-  "intro.updates": "Pembaruan dari orang-orang yang kamu kenal.",
   "mode.label": "Jenis akun",
   "mode.signIn": "Masuk",
   "mode.signUp": "Buat akun",
