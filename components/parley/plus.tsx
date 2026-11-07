@@ -292,7 +292,7 @@ function PlusPanelBody({ onClose }: { onClose?: () => void }) {
                       {on && (
                         <motion.span layoutId="plus-interval" transition={reduce ? { duration: 0 } : spring} aria-hidden className="metal absolute inset-0 rounded-full" />
                       )}
-                      <span className={on ? "relative" : "relative text-muted-foreground"}>
+                      <span className={on ? "relative text-(--metal-text)" : "relative text-muted-foreground"}>
                         {key === "monthly" ? t("settings.plus.monthly") : t("settings.plus.yearly")}
                         {key === "yearly" && saving > 0 && <span className="ms-1.5 text-[12px] opacity-80">{t("settings.plus.saving", { percent: saving })}</span>}
                       </span>

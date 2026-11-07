@@ -85,6 +85,8 @@ try {
   await welcome.waitFor({ timeout: 30000 });
   log(await welcome.isVisible(), "coming back from payment shows the welcome, once the payment is confirmed");
   log(/\/settings\/plus$/.test(new URL(page.url()).pathname) && !new URL(page.url()).search.includes("checkout"), "the return address is cleaned up after reading it");
+  // Let the entrance settle before the picture, so it shows the welcome as a person sees it, not mid-animation.
+  await page.waitForTimeout(1500);
   await shot(page, "3-welcome.png");
 
   await page.getByRole("button", { name: "Done", exact: true }).click();
