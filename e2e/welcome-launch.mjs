@@ -74,11 +74,9 @@ try {
   const h1 = await desk.getByRole("heading", { level: 1, name: "Parley", exact: true }).boundingBox();
   const handle = await desk.locator("#auth-handle").boundingBox();
   log(h1 && handle && h1.x + h1.width <= handle.x, "on a wide screen the intro sits beside the form, not above it", `title x ${Math.round(h1.x)}, form x ${Math.round(handle.x)}`);
-  // One photograph of the app in use sits under the name, in the same left column, and has loaded.
-  const photo = desk.locator('img[src*="hero-laughing-phone"]');
-  await desk.waitForFunction(() => { const i = document.querySelector('img[src*="hero-laughing-phone"]'); return !!i && i.complete && i.naturalWidth > 0; }, null, { timeout: T });
-  const pb = await photo.boundingBox();
-  log(pb && pb.width > 300 && h1 && pb.x + pb.width <= handle.x, "on a wide screen a photograph of the app in use sits in the left column, under the name", pb ? `photo ${Math.round(pb.width)} wide` : "no photograph");
+  // No photograph on a wide screen: the mark and the name sit at the left, beside the form.
+  const deskPhoto = await desk.locator('img[src*="hero-laughing-phone"]').count();
+  log(deskPhoto === 0, "a wide screen has no photograph (the mark and the name sit at the left, beside the form)", `${deskPhoto} found`);
   await desk.screenshot({ path: path.join(OUT, "welcome-desktop.png") });
   await deskCtx.close();
 

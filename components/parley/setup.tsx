@@ -267,27 +267,37 @@ function DoneStep({ name, reduce }: { name: string; reduce: boolean }) {
 
 // ----- Steps -----
 
-// Three thin bars, one for each screen. A bar fills with the metal once its screen is reached, so the line shows how far
-// the setup has got without any words. The bar is the one thing the header says about progress; the screen names are
-// in the headings.
+// Progress through the setup, with no words. On a phone, three dots: the screen you are on is a pill, the others stay small, and a
+// dot fills with the metal once its screen is reached. On a computer, three thin bars that fill the same way. The heading names
+// the screen.
 function Progress({ step, total }: { step: number; total: number }) {
   const { t, dir } = useI18n();
   const reduce = useReduceMotion();
   const move = reduce ? { duration: 0 } : spring;
   const position = t("setup.progress", { step: step + 1, total });
+  const screens = Array.from({ length: total }, (_, i) => i);
   return (
-    <div role="progressbar" aria-label={t("setup.label")} aria-valuemin={1} aria-valuemax={total} aria-valuenow={step + 1} aria-valuetext={position} className="flex min-w-0 flex-1 items-center gap-1.5">
-      {Array.from({ length: total }, (_, i) => (
-        <span key={i} aria-hidden className="relative h-1 flex-1 overflow-hidden rounded-full bg-foreground/[0.10]">
-          <motion.span
-            initial={false}
-            animate={{ scaleX: i <= step ? 1 : 0 }}
-            transition={move}
-            style={{ transformOrigin: dir === "rtl" ? "right" : "left" }}
-            className="metal absolute inset-0 block rounded-full"
-          />
-        </span>
-      ))}
+    <div role="progressbar" aria-label={t("setup.label")} aria-valuemin={1} aria-valuemax={total} aria-valuenow={step + 1} aria-valuetext={position} className="flex min-w-0 flex-1 items-center">
+      <div aria-hidden className="flex w-full items-center justify-center gap-2 md:hidden">
+        {screens.map((i) => (
+          <motion.span key={i} initial={false} animate={{ width: i === step ? 24 : 8 }} transition={move} className="relative block h-2 shrink-0 overflow-hidden rounded-full bg-foreground/[0.10]">
+            <motion.span initial={false} animate={{ opacity: i <= step ? 1 : 0 }} transition={move} className="metal absolute inset-0 block rounded-full" />
+          </motion.span>
+        ))}
+      </div>
+      <div aria-hidden className="hidden w-full items-center gap-1.5 md:flex">
+        {screens.map((i) => (
+          <span key={i} className="relative h-1 flex-1 overflow-hidden rounded-full bg-foreground/[0.10]">
+            <motion.span
+              initial={false}
+              animate={{ scaleX: i <= step ? 1 : 0 }}
+              transition={move}
+              style={{ transformOrigin: dir === "rtl" ? "right" : "left" }}
+              className="metal absolute inset-0 block rounded-full"
+            />
+          </span>
+        ))}
+      </div>
     </div>
   );
 }

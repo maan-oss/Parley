@@ -82,7 +82,7 @@ async function signIn(page, who) {
 }
 
 const heading = (page) => page.locator("h1").first();
-// The progress is three bars with one role, progressbar, whose value text names the step.
+// The progress has one role, progressbar, whose value text names the step: three dots on a phone, three bars on a computer.
 const progress = (page) => page.locator('section[aria-label^="Set up Parley"] [role="progressbar"]');
 // A new account's theme is light. The app is white only, so it stays light (the setup never changes it).
 const button = (page, name) => page.getByRole("button", { name, exact: true });
