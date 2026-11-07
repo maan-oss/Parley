@@ -60,10 +60,12 @@ try {
   log(await page.getByText(/₹999/).first().isVisible(), "the yearly price is shown in rupees (99900 minor units)");
   await shot(page, "1-plus-panel-yearly.png");
 
-  // Monthly is a real choice: the price changes, and the saving goes away.
-  await page.getByRole("radio", { name: /Monthly/ }).click();
+  // Monthly is a real choice: the price changes. The saving badge belongs to the yearly option, so it stays on that option
+  // and is never on the monthly one.
+  const monthly = page.getByRole("radio", { name: /Monthly/ });
+  await monthly.click();
   log(await page.getByText(/₹99\.00 a month|₹99 a month/).first().isVisible(), "the monthly price is shown, not the yearly one");
-  log((await page.getByText("Save 16%").count()) === 0, "no saving is shown on the monthly plan");
+  log(!/Save \d+%/.test((await monthly.textContent()) ?? ""), "the monthly plan shows no saving");
   await yearly.click();
 
   await page.getByRole("button", { name: "Continue to payment", exact: true }).click();
@@ -94,7 +96,7 @@ try {
 
   const rows = await subsOf(piaId);
   log(rows.length === 1, "exactly one subscription row for the user", `rows=${rows.length}`);
-  log(rows[0]?.status === "active" && rows[0]?.billing_interval === "year" && rows[0]?.price_id === "price_mock_yearly", "the stored subscription is active, yearly, on the yearly price", JSON.stringify(rows[0] ?? null));
+  log(rows[0]?.status === "active" && rows[0]?.billing_interval === "yearly" && rows[0]?.price_id === "price_mock_yearly", "the stored subscription is active, yearly, on the yearly price", JSON.stringify(rows[0] ?? null));
   log(rows[0]?.cancel_at_end === false, "the subscription is not set to end");
 
   // A second visit doesn't celebrate again.

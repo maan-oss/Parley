@@ -41,6 +41,7 @@ export const SINGLE_KEYS = [
   "callRelay",
   "senderKeys",
   "androidTelecom",
+  "plusOn",
 ] as const satisfies readonly (keyof State)[];
 export type SingleKey = (typeof SINGLE_KEYS)[number];
 

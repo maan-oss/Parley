@@ -41,7 +41,9 @@ const callAction = (page, name, args) =>
     },
     { id: actionId(name), args },
   );
-const codeIn = (text) => /"code":"([^"]+)"/.exec(text)?.[1] ?? null;
+// A server action answers with "code" (and a sentence under "error"); the API routes answer { error: "<code>" }. The machine
+// code is the "code", or an "error" that is a dotted code rather than a sentence.
+const codeIn = (text) => /"code":"([^"]+)"/.exec(text)?.[1] ?? /"error":"([a-z]+\.[A-Za-z]+)"/.exec(text)?.[1] ?? null;
 
 async function signUp(page, who) {
   await page.goto(`${BASE}/welcome`);
