@@ -239,6 +239,25 @@ try {
   const bChat = await commit(B, { type: "chat", chatId: "chat_does_not_exist", patch: { wallpaper: "plus-dawn" } });
   log(codeIn(bChat) === "plus.required", "a free account can't set a premium look on a chat", codeIn(bChat) ?? bChat.slice(0, 80));
 
+  // Plus colour sets and browser icons: the same rule. A free account keeps the default; a bad id is refused, whatever it holds.
+  const bColour = await commit(B, { type: "settings", patch: { plusTheme: "tide" } });
+  log(codeIn(bColour) === "plus.required", "a free account can't choose a Plus colour set", codeIn(bColour) ?? bColour.slice(0, 80));
+  const bIcon = await commit(B, { type: "settings", patch: { appIcon: "tide" } });
+  log(codeIn(bIcon) === "plus.required", "a free account can't choose a Plus browser icon", codeIn(bIcon) ?? bIcon.slice(0, 80));
+  const bDefault = await commit(B, { type: "settings", patch: { plusTheme: "ink", appIcon: "default" } });
+  log(/"ok":true/.test(bDefault), "a free account can keep the default colours and icon");
+  const bBad = await commit(B, { type: "settings", patch: { plusTheme: 'x"}body{display:none}' } });
+  log(codeIn(bBad) === "settings.unavailable", "an unknown colour set is refused, whatever it contains", codeIn(bBad) ?? bBad.slice(0, 80));
+  const bBadIcon = await commit(B, { type: "settings", patch: { appIcon: "../../icon" } });
+  log(codeIn(bBadIcon) === "settings.unavailable", "an unknown browser icon is refused", codeIn(bBadIcon) ?? bBadIcon.slice(0, 80));
+  const aColour = await commit(A, { type: "settings", patch: { plusTheme: "tide", appIcon: "ember" } });
+  log(/"ok":true/.test(aColour), "a Plus account can choose a colour set and a browser icon (positive control)", codeIn(aColour) ?? "");
+  await sleep(800);
+  const aTheme = await A.evaluate(() => document.documentElement.dataset.plusTheme ?? null);
+  const aTabIcon = await A.evaluate(() => document.querySelector('link[rel~="icon"][type="image/svg+xml"]')?.getAttribute("href") ?? null);
+  log(aTheme === "tide", "the page takes the colour set on the spot", `dataset ${aTheme}`);
+  log(aTabIcon === "/plus-icons/ember.svg", "the browser tab takes the icon on the spot", `href ${aTabIcon}`);
+
   // Grace: a missed payment (past due, within a week of the period end) keeps Plus.
   const pastDue = await fetch(`${STRIPE}/__set/${aSubId}`, { method: "POST", headers: { authorization: "Bearer sk_test_mock_1234567", "content-type": "application/x-www-form-urlencoded" }, body: JSON.stringify({ status: "past_due", current_period_end: Math.floor(Date.now() / 1000) - 86400 }) });
   log(pastDue.status === 200, "the stand-in marks A's subscription past due, a day after its period", `status ${pastDue.status}`);
@@ -253,6 +272,14 @@ try {
   log(codeIn(lapsedLook) === "plus.required", "once canceled, A can't choose a premium look any more", codeIn(lapsedLook) ?? lapsedLook.slice(0, 80));
   const stAfter = await A.evaluate(async () => (await fetch("/api/billing/status")).text());
   log(!/"plus":true/.test(stAfter), "status shows no Plus after the cancellation");
+
+  // A lapsed account can't choose a new colour set, and keeps the one it had.
+  const lapsedColour = await commit(A, { type: "settings", patch: { plusTheme: "rose" } });
+  log(codeIn(lapsedColour) === "plus.required", "once canceled, A can't choose a new colour set", codeIn(lapsedColour) ?? lapsedColour.slice(0, 80));
+  await A.reload();
+  await A.waitForTimeout(1500);
+  const kept = await A.evaluate(() => document.documentElement.dataset.plusTheme ?? null);
+  log(kept === "tide", "a lapsed account keeps the colour set it had", `dataset ${kept}`);
 
   // ----- duplicate live subscriptions: one is kept, the other is cancelled -----
   const b1 = await checkout(B, { plan: "yearly" });

@@ -5,6 +5,7 @@ import { readMediaAutoDownload } from "./settings-merge";
 import { DEFAULT_BUBBLE, isBubbleChoice } from "./bubbles";
 import { isPhotoWallpaper } from "./hues";
 import { isThemeMode } from "./theme";
+import { DEFAULT_APP_ICON, DEFAULT_APP_THEME, isAppIcon, isAppTheme } from "./billing-rules";
 
 const MIN = 60_000;
 const ROAMING_KINDS: unknown[] = ["photos", "videos", "audio", "documents"];
@@ -17,6 +18,8 @@ export function defaultSettings(): Settings {
     language: "en",
     wallpaperDefault: "default",
     bubbleDefault: DEFAULT_BUBBLE,
+    plusTheme: DEFAULT_APP_THEME,
+    appIcon: DEFAULT_APP_ICON,
     wallpaperPhotos: [],
     lastSeen: "everyone",
     photoVisibility: "everyone",
@@ -71,6 +74,9 @@ export function normaliseState(s: State): State {
   if (!isThemeMode(settings.theme)) settings.theme = base.theme;
   // Bubble styles and chat-theme photos came later: a copy without them, or with one this build does not know, takes the defaults.
   if (!isBubbleChoice(settings.bubbleDefault)) settings.bubbleDefault = base.bubbleDefault;
+  // Plus's colours and browser icon: an id this build doesn't know (or none) takes the default, so nothing unknown styles the page.
+  if (!isAppTheme(settings.plusTheme)) settings.plusTheme = base.plusTheme;
+  if (!isAppIcon(settings.appIcon)) settings.appIcon = base.appIcon;
   settings.wallpaperPhotos = Array.isArray(settings.wallpaperPhotos) ? settings.wallpaperPhotos.filter((id): id is string => isPhotoWallpaper(id)) : base.wallpaperPhotos;
   const saved = s.settings?.mediaAutoDownload as AutoDownload | Partial<MediaAutoDownload> | undefined;
   settings.mediaAutoDownload = readMediaAutoDownload(saved, base.mediaAutoDownload);

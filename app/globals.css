@@ -1557,3 +1557,32 @@ html[data-switching][data-reduce-motion="true"] body::after {
   animation-duration: 220ms !important;
   animation-delay: 5s !important;
 }
+
+
+/* Parley Plus app colours. A choice sets data-plus-theme on the page (lib/plus-look.ts), and the Make it yours swatches carry
+   the same attribute. These tokens re-tint the metal (primary controls) and the default sent bubbles, in light and dark.
+   A chat's own bubble colour is an inline style and still wins. Only the ids in lib/billing-rules.ts exist here. */
+[data-plus-theme="tide"] { --metal-top: #3a8a92; --metal-mid: #22616a; --metal-bottom: #163f46; --metal-text: #effcfc; }
+.dark [data-plus-theme="tide"], :root.dark[data-plus-theme="tide"] { --metal-top: #f1fdfd; --metal-mid: #c7f0f4; --metal-bottom: #8fdbe3; --metal-text: #0b2f35; }
+[data-plus-theme="tide"] [data-chat-bubble] { --bubble-out: #7fd3e4; --bubble-out-text: #06222a; }
+.dark [data-plus-theme="tide"] [data-chat-bubble], :root.dark[data-plus-theme="tide"] [data-chat-bubble] { --bubble-out: #5bd2ec; --bubble-out-text: #05161d; }
+[data-plus-theme="ember"] { --metal-top: #b5532f; --metal-mid: #8a3a1f; --metal-bottom: #5e2412; --metal-text: #fff4ee; }
+.dark [data-plus-theme="ember"], :root.dark[data-plus-theme="ember"] { --metal-top: #fff4ec; --metal-mid: #f8cdb0; --metal-bottom: #e89a70; --metal-text: #3b1807; }
+[data-plus-theme="ember"] [data-chat-bubble] { --bubble-out: #f6b48c; --bubble-out-text: #2e1307; }
+.dark [data-plus-theme="ember"] [data-chat-bubble], :root.dark[data-plus-theme="ember"] [data-chat-bubble] { --bubble-out: #f6a87c; --bubble-out-text: #2e1307; }
+[data-plus-theme="fern"] { --metal-top: #5c7f45; --metal-mid: #41602f; --metal-bottom: #2b4220; --metal-text: #f5faef; }
+.dark [data-plus-theme="fern"], :root.dark[data-plus-theme="fern"] { --metal-top: #f3f9ec; --metal-mid: #d6e8c6; --metal-bottom: #a9cb97; --metal-text: #1e3016; }
+[data-plus-theme="fern"] [data-chat-bubble] { --bubble-out: #bfdcaa; --bubble-out-text: #17290e; }
+.dark [data-plus-theme="fern"] [data-chat-bubble], :root.dark[data-plus-theme="fern"] [data-chat-bubble] { --bubble-out: #b3d996; --bubble-out-text: #17290e; }
+[data-plus-theme="dusk"] { --metal-top: #6a57a6; --metal-mid: #4a3b7d; --metal-bottom: #32275a; --metal-text: #f5f2ff; }
+.dark [data-plus-theme="dusk"], :root.dark[data-plus-theme="dusk"] { --metal-top: #f6f3ff; --metal-mid: #ddd3f8; --metal-bottom: #b8a7ea; --metal-text: #241a47; }
+[data-plus-theme="dusk"] [data-chat-bubble] { --bubble-out: #cbbcf6; --bubble-out-text: #1d1440; }
+.dark [data-plus-theme="dusk"] [data-chat-bubble], :root.dark[data-plus-theme="dusk"] [data-chat-bubble] { --bubble-out: #c6b4f6; --bubble-out-text: #1d1440; }
+[data-plus-theme="rose"] { --metal-top: #a4487a; --metal-mid: #76305a; --metal-bottom: #521f40; --metal-text: #fff2f8; }
+.dark [data-plus-theme="rose"], :root.dark[data-plus-theme="rose"] { --metal-top: #fff1f8; --metal-mid: #f8d0e4; --metal-bottom: #e9a6c8; --metal-text: #3a0f26; }
+[data-plus-theme="rose"] [data-chat-bubble] { --bubble-out: #f7bcd8; --bubble-out-text: #3a0f26; }
+.dark [data-plus-theme="rose"] [data-chat-bubble], :root.dark[data-plus-theme="rose"] [data-chat-bubble] { --bubble-out: #f7bcd8; --bubble-out-text: #3a0f26; }
+/* The Ink swatch in Make it yours: the app's own default metal, pinned, so a chosen set doesn't re-tint it. The page never
+   carries data-plus-theme="ink" (lib/plus-look.ts removes it), so these only reach the swatch. */
+[data-plus-theme="ink"] { --metal-top: #4a4742; --metal-mid: #1f1d1a; --metal-bottom: #12110f; --metal-text: #f5f1e8; }
+.dark [data-plus-theme="ink"], :root.dark[data-plus-theme="ink"] { --metal-top: #fffcf5; --metal-mid: #ece6da; --metal-bottom: #cdc6b7; --metal-text: #1f1d1a; }

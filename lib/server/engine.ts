@@ -60,7 +60,7 @@ import { darkHoursOk, isThemeMode } from "../theme";
 import type { AutoDownload, BroadcastCopy, BroadcastList, Chat, ChatFolder, Community, Disappearing, GroupPermissions, GroupWho, Message, MessageKind, Reminder, ScheduledCall, Settings, SettingsPatch, State, Ticks, ToneName, User, Visibility } from "../types";
 import { isBubbleChoice } from "../bubbles";
 import { isPhotoWallpaper } from "../look";
-import { isPlusWallpaper } from "../billing-rules";
+import { isAppIcon, isAppTheme, isPlusWallpaper, isPremiumAppIcon, isPremiumAppTheme } from "../billing-rules";
 import { plusFor } from "./billing";
 
 // Family supervision's requests, holds and alerts (lib/server/family.ts). That module writes with this one's `send`, so it
@@ -1202,6 +1202,9 @@ const CHAT_MEDIA: readonly string[] = ["default", "always", "never"];
 // The chat settings that take a fixed set of values. A patch with anything else is refused.
 function settingsProblem(patch: SettingsPatch): ErrorCode | null {
   if (patch.tone !== undefined && !TONES.includes(patch.tone)) return "settings.toneUnavailable";
+  // Plus's colours and browser icon: only the known ids. The page reads them from a closed list, never from the value itself.
+  if (patch.plusTheme !== undefined && !isAppTheme(patch.plusTheme)) return "settings.unavailable";
+  if (patch.appIcon !== undefined && !isAppIcon(patch.appIcon)) return "settings.unavailable";
   if (patch.listFilter !== undefined && !LIST_FILTERS.includes(patch.listFilter)) return "settings.unavailable";
   if (patch.defaultDisappearing !== undefined && !DISAPPEARING.includes(patch.defaultDisappearing)) return "settings.timerUnavailable";
   if (patch.callLogKeep !== undefined && !DISAPPEARING.includes(patch.callLogKeep)) return "settings.timerUnavailable";
@@ -1873,7 +1876,7 @@ async function dispatch(actor: string, op: Op, clientId: string): Promise<Result
       if ("language" in op.patch && !isLang(op.patch.language)) return failure("settings.languageUnavailable");
       const privacy = (["lastSeen", "photoVisibility", "aboutVisibility"] as const).filter((k) => k in op.patch);
       if (privacy.some((k) => !VISIBILITY.includes(op.patch[k] as Visibility))) return failure("settings.privacyUnavailable");
-      const bad = settingsProblem(op.patch) ?? statusSettingsProblem(op.patch) ?? (isPlusWallpaper(op.patch.wallpaperDefault) && !(await plusFor(actor)) ? "plus.required" : null);
+      const bad = settingsProblem(op.patch) ?? statusSettingsProblem(op.patch) ?? ((isPlusWallpaper(op.patch.wallpaperDefault) || isPremiumAppTheme(op.patch.plusTheme) || isPremiumAppIcon(op.patch.appIcon)) && !(await plusFor(actor)) ? "plus.required" : null);
       if (bad) return failure(bad);
       // A supervised teen's locked settings stay as their parent's rules hold them (lib/family.ts). Only the parent changes
       // them, from their own Family screen (lib/server/family.ts setRules).

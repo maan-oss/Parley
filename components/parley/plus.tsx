@@ -1,13 +1,14 @@
 "use client";
 
 // Parley Plus in the app: what it gives, the monthly or yearly choice with Stripe's prices, the hand-off to Stripe's payment page,
-// the confirmation when someone comes back from it, and the state of the subscription. The server decides everything that
-// matters (lib/server/billing.ts); this only shows it. Hidden in the phone apps, where Plus isn't sold (lib/native/plugin.ts).
+// the confirmation when someone comes back from it, the app colours and browser icon it adds, and the state of the subscription.
+// The server decides everything that matters (lib/server/billing.ts and lib/server/engine.ts); this only shows it. Hidden in the
+// phone apps, where Plus isn't sold (lib/native/plugin.ts).
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Heart, Palette } from "lucide-react";
-import { formatPrice, yearlySavingPercent, type Interval } from "@/lib/billing-rules";
+import { AppWindow, Heart, Lock, Palette, Paintbrush } from "lucide-react";
+import { DEFAULT_APP_ICON, DEFAULT_APP_THEME, formatPrice, isPremiumAppIcon, isPremiumAppTheme, yearlySavingPercent, type Interval } from "@/lib/billing-rules";
 import { findWallpaper } from "@/lib/look";
 import { inPhoneApp } from "@/lib/native/plugin";
 import type { ErrorCode } from "@/lib/i18n/errors";
@@ -93,6 +94,19 @@ function dateText(ms: number | undefined, lang: string): string {
   return new Intl.DateTimeFormat(lang, { dateStyle: "medium" }).format(new Date(ms));
 }
 
+// The colour sets and browser icons Plus includes, in the order they show. "ink" and "default" are what everyone has.
+const COLOUR_CHOICES = [DEFAULT_APP_THEME, "tide", "ember", "fern", "dusk", "rose"] as const;
+const ICON_CHOICES = [DEFAULT_APP_ICON, "tide", "ember", "fern", "dusk", "rose"] as const;
+const COLOUR_NAME = {
+  ink: "settings.plus.colour.ink",
+  tide: "settings.plus.colour.tide",
+  ember: "settings.plus.colour.ember",
+  fern: "settings.plus.colour.fern",
+  dusk: "settings.plus.colour.dusk",
+  rose: "settings.plus.colour.rose",
+} as const;
+const iconSrc = (id: string) => (id === DEFAULT_APP_ICON ? "/icon.svg" : `/plus-icons/${id}.svg`);
+
 // Browser only: the return address is read when the panel first appears, never during server rendering or hydration.
 export function PlusPanel({ onClose }: { onClose?: () => void }) {
   const mounted = useMounted();
@@ -104,6 +118,7 @@ export function PlusPanel({ onClose }: { onClose?: () => void }) {
 function PlusPanelBody({ onClose }: { onClose?: () => void }) {
   const t = useT();
   const { lang, errorText } = useI18n();
+  const { state } = useApp();
   const { status, refresh } = usePlus(true);
   const [ret] = useState<Return>(readReturn);
   const [prices, setPrices] = useState<Prices>(null);
@@ -222,21 +237,13 @@ function PlusPanelBody({ onClose }: { onClose?: () => void }) {
       </div>
 
       <Group>
-        <div className="flex items-start gap-3.5 px-4 py-3.5">
-          <span className="glass grid size-9 shrink-0 place-items-center rounded-[12px]"><Palette size={18} strokeWidth={1.8} aria-hidden /></span>
-          <span className="min-w-0 flex-1">
-            <span className="block text-[15px] font-medium">{t("settings.plus.perk.wallpapers")}</span>
-            <span className="mt-0.5 block text-[13px] leading-snug text-muted-foreground">{t("settings.plus.perk.wallpapersNote")}</span>
-          </span>
-        </div>
-        <div className="flex items-start gap-3.5 px-4 py-3.5">
-          <span className="glass grid size-9 shrink-0 place-items-center rounded-[12px]"><Heart size={18} strokeWidth={1.8} aria-hidden /></span>
-          <span className="min-w-0 flex-1">
-            <span className="block text-[15px] font-medium">{t("settings.plus.perk.support")}</span>
-            <span className="mt-0.5 block text-[13px] leading-snug text-muted-foreground">{t("settings.plus.perk.supportNote")}</span>
-          </span>
-        </div>
+        <Perk icon={<Palette size={18} strokeWidth={1.8} aria-hidden />} title={t("settings.plus.perk.wallpapers")} note={t("settings.plus.perk.wallpapersNote")} />
+        <Perk icon={<Paintbrush size={18} strokeWidth={1.8} aria-hidden />} title={t("settings.plus.perk.colours")} note={t("settings.plus.perk.coloursNote")} />
+        <Perk icon={<AppWindow size={18} strokeWidth={1.8} aria-hidden />} title={t("settings.plus.perk.icon")} note={t("settings.plus.perk.iconNote")} />
+        <Perk icon={<Heart size={18} strokeWidth={1.8} aria-hidden />} title={t("settings.plus.perk.support")} note={t("settings.plus.perk.supportNote")} />
       </Group>
+
+      <PlusLooks colour={state.settings.plusTheme} icon={state.settings.appIcon} premium={plusNow} />
 
       {cancelled && <p className="text-[13.5px] leading-snug text-muted-foreground">{t("settings.plus.cancelledNote")}</p>}
 
@@ -256,8 +263,8 @@ function PlusPanelBody({ onClose }: { onClose?: () => void }) {
           <p className="text-[12.5px] leading-snug text-muted-foreground">{t("settings.plus.manageNote")}</p>
         </div>
       ) : confirming ? (
-        <div role="status" className="flex items-center gap-3 rounded-[18px] glass px-4 py-4">
-          <Spinner size={18} />
+        <div role="status" className="flex items-center gap-4 rounded-[18px] glass px-4 py-4">
+          <SealWait reduce={reduce} />
           <span className="min-w-0">
             <span className="block text-[15px] font-medium">{t("settings.plus.confirming")}</span>
             <span className="mt-0.5 block text-[13px] leading-snug text-muted-foreground">{t("settings.plus.confirmingNote")}</span>
@@ -321,10 +328,106 @@ function PlusPanelBody({ onClose }: { onClose?: () => void }) {
   );
 }
 
-// The moment it turns on. A check draws itself, and the ring behind it opens once; with reduced motion, it simply appears.
+function Perk({ icon, title, note }: { icon: ReactNode; title: string; note: string }) {
+  return (
+    <div className="flex items-start gap-3.5 px-4 py-3.5">
+      <span className="glass grid size-9 shrink-0 place-items-center rounded-[12px]">{icon}</span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-[15px] font-medium">{title}</span>
+        <span className="mt-0.5 block text-[13px] leading-snug text-muted-foreground">{note}</span>
+      </span>
+    </div>
+  );
+}
+
+// "Make it yours": the colour sets and browser icon. Subscribers pick them here, and the choice is saved to the account. Everyone
+// else sees the same choices, with the ones that need Plus locked. A swatch is the metal itself, so it shows the set as it looks.
+function PlusLooks({ colour, icon, premium }: { colour: string; icon: string; premium: boolean }) {
+  const t = useT();
+  const { act } = useApp();
+  const pick = (patch: { plusTheme?: string; appIcon?: string }) => {
+    if (premium) act({ type: "settings", patch });
+  };
+  return (
+    <section aria-labelledby="plus-looks" className="flex flex-col gap-3">
+      <div className="flex flex-col gap-1 px-1">
+        <h3 id="plus-looks" className="text-[17px] font-semibold">{t("settings.plus.makeYours")}</h3>
+        <p className="text-[13.5px] leading-snug text-muted-foreground">{t(premium ? "settings.plus.makeYoursNote" : "settings.plus.makeYoursLocked")}</p>
+      </div>
+      <Group>
+        <div className="flex flex-col gap-3 px-4 py-3.5">
+          <p className="text-[15px] font-medium">{t("settings.plus.colours")}</p>
+          <div role="radiogroup" aria-label={t("settings.plus.colours")} className="flex flex-wrap gap-2.5">
+            {COLOUR_CHOICES.map((id) => {
+              const locked = isPremiumAppTheme(id) && !premium;
+              const on = id === colour;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  role="radio"
+                  aria-checked={on}
+                  aria-label={t(COLOUR_NAME[id])}
+                  onClick={() => pick({ plusTheme: id })}
+                  disabled={locked}
+                  className="relative grid size-12 place-items-center rounded-full transition-transform duration-150 active:scale-95"
+                >
+                  {on && <span aria-hidden className="absolute inset-0 rounded-full ring-2 ring-foreground ring-offset-2 ring-offset-background" />}
+                  <span data-plus-theme={id} aria-hidden className="metal relative grid size-9 place-items-center rounded-full">
+                    {locked && <Lock size={13} strokeWidth={2} aria-hidden />}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+        <div className="flex flex-col gap-3 px-4 py-3.5">
+          <div className="flex flex-col gap-0.5">
+            <p className="text-[15px] font-medium">{t("settings.plus.icon")}</p>
+            <p className="text-[12.5px] leading-snug text-muted-foreground">{t("settings.plus.iconNote")}</p>
+          </div>
+          <div role="radiogroup" aria-label={t("settings.plus.icon")} className="flex flex-wrap gap-2.5">
+            {ICON_CHOICES.map((id) => {
+              const locked = isPremiumAppIcon(id) && !premium;
+              const on = id === icon;
+              const name = id === DEFAULT_APP_ICON ? t("settings.plus.iconDefault") : t(COLOUR_NAME[id]);
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  role="radio"
+                  aria-checked={on}
+                  aria-label={name}
+                  onClick={() => (premium ? act({ type: "settings", patch: { appIcon: id } }) : undefined)}
+                  disabled={locked}
+                  className="relative grid size-12 place-items-center rounded-[14px] transition-transform duration-150 active:scale-95"
+                >
+                  {on && <span aria-hidden className="absolute inset-0 rounded-[14px] ring-2 ring-foreground ring-offset-2 ring-offset-background" />}
+                  {/* A static 40 px tile of a tiny SVG: next/image would add nothing here. */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={iconSrc(id)} alt="" width={40} height={40} className={`block size-10 rounded-[11px] ${locked ? "opacity-55" : ""}`} />
+                  {locked && (
+                    <span aria-hidden className="absolute -bottom-0.5 -end-0.5 grid size-4 place-items-center rounded-full bg-background shadow-[0_1px_2px_rgb(31_29_26/0.2)]">
+                      <Lock size={9} strokeWidth={2.2} />
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </Group>
+    </section>
+  );
+}
+
+// The moment it turns on, in stages: a metal seal comes in with a ring around it, a light crosses the metal and a few sparks
+// leave it. Then a live preview of a chat, in the colours chosen, and the words. Under reduced motion it all appears at once.
+const SPARKS = 10;
 function Celebration({ onDone }: { onDone: () => void }) {
   const t = useT();
   const reduce = usePrefersReducedMotion();
+  const look = findWallpaper("plus-dawn");
   useEffect(() => {
     playAppSound("success");
   }, []);
@@ -335,6 +438,7 @@ function Celebration({ onDone }: { onDone: () => void }) {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [onDone]);
+  const ease = [0.22, 1, 0.36, 1] as const;
   return (
     <motion.div
       role="dialog"
@@ -344,7 +448,7 @@ function Celebration({ onDone }: { onDone: () => void }) {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: reduce ? 0 : 0.2 }}
+      transition={{ duration: reduce ? 0 : 0.25 }}
     >
       <motion.div
         className="glass flex w-full max-w-[340px] flex-col items-center gap-5 rounded-[28px] p-7 text-center"
@@ -352,34 +456,159 @@ function Celebration({ onDone }: { onDone: () => void }) {
         animate={{ scale: 1, y: 0 }}
         transition={reduce ? { duration: 0 } : spring}
       >
-        <span className="relative grid size-20 place-items-center">
-          {!reduce && (
-            <motion.span
-              aria-hidden
-              className="absolute inset-0 rounded-full bg-[color-mix(in_oklab,var(--tint-read)_25%,transparent)]"
-              initial={{ scale: 0.7, opacity: 0.6 }}
-              animate={{ scale: 1.7, opacity: 0 }}
-              transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-            />
-          )}
-          <span className="metal relative grid size-20 place-items-center rounded-full">
-            <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <motion.path
-                d="M5 12.5l4.2 4.2L19 7"
-                initial={reduce ? false : { pathLength: 0 }}
-                animate={{ pathLength: 1 }}
-                transition={{ duration: reduce ? 0 : 0.45, delay: reduce ? 0 : 0.15, ease: [0.22, 1, 0.36, 1] }}
-              />
-            </svg>
-          </span>
-        </span>
+        <Seal reduce={reduce} />
+
+        {/* A chat in the look chosen: the wallpaper fades in under it, then the two bubbles, in the colours of the Plus set. */}
+        <motion.div
+          aria-hidden
+          className="relative h-[120px] w-full overflow-hidden rounded-[18px] bg-foreground/[0.05]"
+          initial={reduce ? false : { opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: reduce ? 0 : 0.45, delay: reduce ? 0 : 0.7, ease }}
+        >
+          <motion.span
+            className="absolute inset-0"
+            style={{ background: look?.css }}
+            initial={reduce ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: reduce ? 0 : 0.9, delay: reduce ? 0 : 0.85, ease: "easeOut" }}
+          />
+          <motion.span
+            data-chat-bubble="plain"
+            className="absolute start-4 top-4 inline-flex h-7 items-center rounded-[14px] rounded-ss-[6px] bg-background/90 px-3 text-[13px] text-foreground shadow-[0_1px_1px_rgb(31_29_26/0.07)]"
+            initial={reduce ? false : { opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: reduce ? 0 : 0.35, delay: reduce ? 0 : 1.05, ease }}
+          >
+            {t("settings.plus.previewIn")}
+          </motion.span>
+          <motion.span
+            data-chat-bubble="plain"
+            className="absolute end-4 bottom-4 inline-flex h-7 items-center rounded-[14px] rounded-se-[6px] bg-(--bubble-out) px-3 text-[13px] text-(--bubble-out-text) shadow-[0_1px_1px_rgb(31_29_26/0.07)]"
+            initial={reduce ? false : { opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: reduce ? 0 : 0.4, delay: reduce ? 0 : 1.25, ease }}
+          >
+            {t("settings.plus.previewOut")}
+          </motion.span>
+        </motion.div>
+
         <div className="flex flex-col gap-1.5">
-          <h2 id="plus-welcome" className="text-[22px] font-bold tracking-[-0.02em]">{t("settings.plus.celebrateTitle")}</h2>
-          <p className="text-[14.5px] leading-relaxed text-muted-foreground">{t("settings.plus.celebrateBody")}</p>
+          <motion.h2
+            id="plus-welcome"
+            className="text-[22px] font-bold tracking-[-0.02em]"
+            initial={reduce ? false : { opacity: 0, y: 8, filter: "blur(6px)" }}
+            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            transition={{ duration: reduce ? 0 : 0.55, delay: reduce ? 0 : 0.95, ease }}
+          >
+            {t("settings.plus.celebrateTitle")}
+          </motion.h2>
+          <motion.p
+            className="text-[14.5px] leading-relaxed text-muted-foreground"
+            initial={reduce ? false : { opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: reduce ? 0 : 0.5, delay: reduce ? 0 : 1.1, ease }}
+          >
+            {t("settings.plus.celebrateBody")}
+          </motion.p>
         </div>
-        <Button autoFocus className="w-full" onClick={onDone}>{t("settings.plus.done")}</Button>
+        <motion.div
+          className="w-full"
+          initial={reduce ? false : { opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: reduce ? 0 : 0.4, delay: reduce ? 0 : 1.4, ease }}
+        >
+          <Button autoFocus className="w-full" onClick={onDone}>{t("settings.plus.done")}</Button>
+        </motion.div>
       </motion.div>
     </motion.div>
+  );
+}
+
+// The seal: a metal disc with a check, a ring drawn round it, a soft glow that leaves, a light across the metal and sparks.
+function Seal({ reduce }: { reduce: boolean }) {
+  const ease = [0.22, 1, 0.36, 1] as const;
+  return (
+    <span className="relative grid size-24 place-items-center">
+      {!reduce && (
+        <motion.span
+          aria-hidden
+          className="absolute inset-0 rounded-full bg-[color-mix(in_oklab,var(--metal-top)_32%,transparent)]"
+          initial={{ scale: 0.6, opacity: 0.8 }}
+          animate={{ scale: 1.9, opacity: 0 }}
+          transition={{ duration: 1.2, delay: 0.35, ease }}
+        />
+      )}
+      {!reduce &&
+        Array.from({ length: SPARKS }, (_, i) => {
+          const angle = (i / SPARKS) * Math.PI * 2 + 0.3;
+          return (
+            <motion.span
+              key={i}
+              aria-hidden
+              className="absolute left-1/2 top-1/2 size-1.5 rounded-full bg-(--metal-top)"
+              style={{ marginLeft: -3, marginTop: -3 }}
+              initial={{ x: 0, y: 0, opacity: 0, scale: 0.6 }}
+              animate={{ x: Math.cos(angle) * 58, y: Math.sin(angle) * 58, opacity: [0, 1, 0], scale: [0.6, 1, 0.3] }}
+              transition={{ duration: 0.9, delay: 0.5 + (i % 3) * 0.04, ease }}
+            />
+          );
+        })}
+      <span className="metal relative grid size-20 place-items-center overflow-hidden rounded-full">
+        {!reduce && (
+          <motion.span
+            aria-hidden
+            className="absolute inset-y-0 w-1/2 -skew-x-12 bg-linear-to-r from-transparent via-white/45 to-transparent"
+            initial={{ x: "-120%" }}
+            animate={{ x: "240%" }}
+            transition={{ duration: 0.85, delay: 0.55, ease: "easeInOut" }}
+          />
+        )}
+        <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <motion.path
+            d="M5 12.5l4.2 4.2L19 7"
+            initial={reduce ? false : { pathLength: 0 }}
+            animate={{ pathLength: 1 }}
+            transition={{ duration: reduce ? 0 : 0.45, delay: reduce ? 0 : 0.7, ease }}
+          />
+        </svg>
+      </span>
+      <svg aria-hidden viewBox="0 0 100 100" className="absolute inset-0 size-full -rotate-90">
+        <motion.circle
+          cx="50"
+          cy="50"
+          r="48"
+          fill="none"
+          stroke="var(--metal-mid)"
+          strokeWidth="2"
+          strokeLinecap="round"
+          initial={reduce ? false : { pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ duration: reduce ? 0 : 0.75, delay: reduce ? 0 : 0.2, ease }}
+        />
+      </svg>
+    </span>
+  );
+}
+
+// While the payment is confirmed: the seal, with a ring turning slowly. Under reduced motion the ring stays still.
+function SealWait({ reduce }: { reduce: boolean }) {
+  return (
+    <span className="relative grid size-14 shrink-0 place-items-center">
+      <motion.svg
+        aria-hidden
+        viewBox="0 0 100 100"
+        className="absolute inset-0 size-full"
+        animate={reduce ? undefined : { rotate: 360 }}
+        transition={reduce ? undefined : { duration: 2.4, repeat: Infinity, ease: "linear" }}
+      >
+        <circle cx="50" cy="50" r="46" fill="none" stroke="var(--metal-mid)" strokeOpacity="0.18" strokeWidth="5" />
+        <circle cx="50" cy="50" r="46" fill="none" stroke="var(--metal-mid)" strokeWidth="5" strokeLinecap="round" pathLength={1} strokeDasharray="0.28 0.72" />
+      </motion.svg>
+      <span className="metal grid size-8 place-items-center rounded-full">
+        <span aria-hidden className="block size-1.5 rounded-full bg-current" />
+      </span>
+    </span>
   );
 }
 

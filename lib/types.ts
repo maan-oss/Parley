@@ -676,6 +676,10 @@ export interface Settings {
   wallpaperDefault: string;
   // The bubble style for chats without their own (lib/bubbles.ts).
   bubbleDefault: string;
+  // Parley Plus's app colours (lib/billing-rules.ts): "ink" is the default. Anything else needs Plus to choose.
+  plusTheme: string;
+  // The browser icon (lib/billing-rules.ts): "default" is the Parley mark. Anything else needs Plus to choose.
+  appIcon: string;
   // The photos the person uploaded as chat themes, as wallpaper ids (photo:<media id>), in the order added.
   wallpaperPhotos: string[];
   lastSeen: Visibility;

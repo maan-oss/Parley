@@ -88,6 +88,9 @@ try {
   // Let the entrance settle before the picture, so it shows the welcome as a person sees it, not mid-animation.
   await page.waitForTimeout(1500);
   await shot(page, "3-welcome.png");
+  // The welcome shows a sample chat in the look: the caption lands last, so wait for it before checking.
+  await welcome.getByText(/mine now/).waitFor({ timeout: T });
+  log(await welcome.getByText(/Look at this/).isVisible(), "the welcome shows a sample chat in the look");
 
   await page.getByRole("button", { name: "Done", exact: true }).click();
   await welcome.waitFor({ state: "detached", timeout: T }).catch(() => {});
@@ -95,6 +98,15 @@ try {
   log(await page.getByText("You have Parley Plus").isVisible(), "the panel now shows the active subscription");
   log(await page.getByText(/Renews on/).isVisible(), "the active panel says when it renews");
   await shot(page, "4-active.png");
+
+  // Plus unlocks the looks: a colour set takes effect on the spot, and the choice shows as chosen.
+  log(await page.getByRole("heading", { name: "Make it yours", exact: true }).isVisible(), "the active panel offers the looks");
+  const tide = page.getByRole("radio", { name: /Tide/ }).first();
+  await tide.click();
+  await page.waitForTimeout(400);
+  log((await page.evaluate(() => document.documentElement.dataset.plusTheme ?? null)) === "tide", "a colour set takes effect at once");
+  log((await tide.getAttribute("aria-checked")) === "true", "the chosen colour shows as chosen");
+  await shot(page, "4b-looks.png");
 
   const rows = await subsOf(piaId);
   log(rows.length === 1, "exactly one subscription row for the user", `rows=${rows.length}`);
@@ -106,6 +118,7 @@ try {
   await page.getByRole("heading", { name: "Parley Plus", level: 2 }).waitFor({ timeout: T });
   await page.waitForTimeout(800);
   log((await page.getByRole("dialog", { name: "Welcome to Parley Plus" }).count()) === 0, "reloading the page does not celebrate again");
+  log((await page.evaluate(() => document.documentElement.dataset.plusTheme ?? null)) === "tide", "the chosen colour set is still there after a reload");
 
   await ctx.close();
 

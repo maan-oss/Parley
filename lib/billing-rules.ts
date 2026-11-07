@@ -18,6 +18,30 @@ export function isPlusWallpaper(id: unknown): boolean {
   return typeof id === "string" && id.startsWith(PLUS_WALLPAPER_PREFIX);
 }
 
+// Plus's app colours and browser icons. Each is a closed list: the server refuses any other id, and the page reads the
+// colours from app/globals.css by id, so no colour value ever comes from stored data. "ink" and "default" are the
+// everyone-has-it choices; the rest need Plus to choose (a lapsed account keeps the one it has).
+export const DEFAULT_APP_THEME = "ink";
+export const PLUS_APP_THEMES = ["tide", "ember", "fern", "dusk", "rose"] as const;
+export type PlusAppTheme = (typeof PLUS_APP_THEMES)[number];
+export const DEFAULT_APP_ICON = "default";
+export const PLUS_APP_ICONS = ["tide", "ember", "fern", "dusk", "rose"] as const;
+export type PlusAppIcon = (typeof PLUS_APP_ICONS)[number];
+
+export function isAppTheme(id: unknown): id is typeof DEFAULT_APP_THEME | PlusAppTheme {
+  return id === DEFAULT_APP_THEME || (typeof id === "string" && (PLUS_APP_THEMES as readonly string[]).includes(id));
+}
+export function isAppIcon(id: unknown): id is typeof DEFAULT_APP_ICON | PlusAppIcon {
+  return id === DEFAULT_APP_ICON || (typeof id === "string" && (PLUS_APP_ICONS as readonly string[]).includes(id));
+}
+// Whether a choice is one of Plus's (anything but the default).
+export function isPremiumAppTheme(id: unknown): boolean {
+  return isAppTheme(id) && id !== DEFAULT_APP_THEME;
+}
+export function isPremiumAppIcon(id: unknown): boolean {
+  return isAppIcon(id) && id !== DEFAULT_APP_ICON;
+}
+
 export type SubscriptionFacts = { status: string; periodEnd: number; cancelAtEnd: boolean };
 
 // Whether a subscription gives Plus at `now` (milliseconds). A cancellation keeps Plus until the period ends (it is still

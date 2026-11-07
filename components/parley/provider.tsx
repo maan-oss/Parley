@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useLayoutEffect, use
 import { useRouter } from "next/navigation";
 import { clockOffset, learnServerTime, serverNow } from "@/lib/clock";
 import { setPageTheme } from "@/lib/theme";
+import { applyPlusLook } from "@/lib/plus-look";
 import { useOffline } from "next/offline";
 import { keepUnsent, reduce, type Op } from "@/lib/ops";
 import { mergeSettings } from "@/lib/settings-merge";
@@ -1748,6 +1749,12 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
   useEffect(() => {
     setPageTheme(theme, { black: darkBlack, hours: hoursFrom !== undefined && hoursTo !== undefined ? { from: hoursFrom, to: hoursTo } : undefined });
   }, [theme, darkBlack, hoursFrom, hoursTo]);
+  // Plus's colours and browser icon, here and on every device the account is on. A lapsed account keeps what it chose.
+  const plusTheme = state.settings.plusTheme;
+  const appIcon = state.settings.appIcon;
+  useEffect(() => {
+    applyPlusLook(plusTheme, appIcon);
+  }, [plusTheme, appIcon]);
 
   // Reduced motion: the app setting and the OS setting both turn motion down, and so does Power saving while it is on.
   // Power saving also draws the glass solid (app/globals.css, data-power-save).

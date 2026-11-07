@@ -1,7 +1,7 @@
 // Parley Plus's pure rules: the webhook signature, what a subscription grants and when, how prices read, the form Stripe takes,
 // and which links the server will follow. No server or database is needed. Run with `npm run test:unit`.
 import crypto from "node:crypto";
-import { PAST_DUE_GRACE_MS, formatPrice, grantsPlus, isInterval, isPlusWallpaper, minorDigits, yearlySavingPercent } from "../lib/billing-rules.ts";
+import { PAST_DUE_GRACE_MS, formatPrice, grantsPlus, isAppIcon, isAppTheme, isInterval, isPlusWallpaper, isPremiumAppIcon, isPremiumAppTheme, minorDigits, yearlySavingPercent } from "../lib/billing-rules.ts";
 import { verifyStripeSignature, WEBHOOK_MAX_BYTES, WEBHOOK_TOLERANCE_SECONDS } from "../lib/server/stripe-signature.ts";
 import { encodeForm, safeStripeUrl } from "../lib/server/stripe-form.ts";
 
@@ -60,6 +60,13 @@ check(!grantsPlus({ status: "active", periodEnd: 0, cancelAtEnd: false }, NOW), 
 check(isPlusWallpaper("plus-dawn") && isPlusWallpaper("plus-blossom"), "plus- looks are Plus looks");
 check(!isPlusWallpaper("sage") && !isPlusWallpaper("custom:40:93") && !isPlusWallpaper(undefined) && !isPlusWallpaper(7), "other looks are not");
 check(isInterval("monthly") && isInterval("yearly") && !isInterval("lifetime") && !isInterval("Monthly") && !isInterval(undefined), "only monthly and yearly are plans");
+
+// ----- Plus's colour sets and browser icons: closed lists, the default free -----
+check(isAppTheme("ink") && isAppTheme("tide") && isAppTheme("rose"), "the default colours and the five Plus sets are known");
+check(!isAppTheme("Tide") && !isAppTheme("") && !isAppTheme(undefined) && !isAppTheme("tide;x") && !isAppTheme(7), "other colour ids are refused, whatever they contain");
+check(isAppIcon("default") && isAppIcon("dusk") && !isAppIcon("ink") && !isAppIcon("../x") && !isAppIcon(null), "icons: the default and five sets, nothing else");
+check(!isPremiumAppTheme("ink") && isPremiumAppTheme("tide") && !isPremiumAppTheme("nope"), "only the five colour sets need Plus");
+check(!isPremiumAppIcon("default") && isPremiumAppIcon("fern") && !isPremiumAppIcon("nope"), "only the five icons need Plus");
 
 // ----- Prices -----
 check(minorDigits("inr") === 2 && minorDigits("USD") === 2, "two decimals for rupees and dollars");
