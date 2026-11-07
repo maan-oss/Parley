@@ -13,6 +13,7 @@ import { Button, CharCount, fade, fadeFast, IconButton, nearLimit, popSpring, sp
 import { EditableBanner, EditablePhoto } from "./profile-photo";
 import { useI18n, useT } from "./i18n";
 import { ImportPanel, useChatImport, type ChatImport } from "./import-chats";
+import { Logo } from "./logo";
 import type { Key } from "@/lib/i18n";
 
 // The first-run setup: one question a screen. Next saves what changed on that screen, Skip leaves it as it was, and
@@ -28,6 +29,9 @@ const STEPS = [
 type StepKey = (typeof STEPS)[number]["key"];
 
 const NAME_MAX = 40;
+
+// How long the "all set" beat stays before a first run goes on to Chats by itself. The button goes there at once.
+const DONE_MS = 1800;
 
 // Only a path inside Parley, never another site.
 function landing(next: string | null) {
@@ -64,6 +68,17 @@ export function Setup({ next }: { next: string | null }) {
   const [dir, setDir] = useState(1);
   const [moved, setMoved] = useState(false);
   const [leaving, setLeaving] = useState(false);
+  // After the last screen of a first run: the "all set" beat is up, and the page is due to go on to Chats.
+  const [finished, setFinished] = useState(false);
+  // Set once the page starts to leave, so the beat's timer and the button can't both leave.
+  const left = useRef(false);
+  const mounted = useRef(false);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
   // Counts the presses of Next on the name screen while it's empty, so the field shakes each time.
   const [nameTries, setNameTries] = useState<number>(0);
   const [nameEdit, setNameEdit] = useState<string | null>(null);
@@ -106,7 +121,8 @@ export function Setup({ next }: { next: string | null }) {
   // marked done and everything is saved before the next page loads, so a reload there can't bring the setup back. A
   // first run lands on Chats (or the invite link opened before signing up); the replay goes back to Help.
   const leave = async () => {
-    if (leaving) return;
+    if (leaving || left.current) return;
+    left.current = true;
     setLeaving(true);
     if (firstRun) act({ type: "onboarded" });
     await flush();
@@ -121,8 +137,13 @@ export function Setup({ next }: { next: string | null }) {
     }
     save();
     if (key === "alerts") alerts.saveChoice();
-    if (last) void leave();
-    else go(step + 1);
+    if (!last) return go(step + 1);
+    if (!firstRun) return void leave();
+    // The first run's last screen ends on the "all set" beat, then goes on to Chats; the button there goes at once.
+    setFinished(true);
+    window.setTimeout(() => {
+      if (mounted.current) void leave();
+    }, DONE_MS);
   };
 
   const onSkip = () => {
@@ -138,7 +159,11 @@ export function Setup({ next }: { next: string | null }) {
     alerts: <AlertsStep focus={moved} alerts={alerts} />,
   };
 
-  const primary = asksBrowser ? (
+  const primary = finished ? (
+    <Button onClick={() => void leave()} disabled={leaving} className="w-full md:order-last md:w-auto md:min-w-[112px]">
+      {t("setup.done.open")}
+    </Button>
+  ) : asksBrowser ? (
     <Button onClick={() => void alerts.turnOn()} disabled={alerts.status.kind !== "ready" || leaving} className="w-full md:order-last md:w-auto md:min-w-[112px]">
       <Bell size={17} strokeWidth={1.9} aria-hidden />
       {alerts.status.kind === "busy" ? t("setup.alerts.turningOn") : t("setup.alerts.turnOn")}
@@ -174,34 +199,84 @@ export function Setup({ next }: { next: string | null }) {
             ref={scroller}
             className="relative min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain px-5 pb-8 [mask-image:linear-gradient(to_bottom,transparent,#000_14px,#000_calc(100%-32px),transparent)] md:px-9"
           >
-            <AnimatePresence mode="popLayout" initial={false} custom={slide}>
-              <motion.div key={key} custom={slide} variants={SCREEN} initial="enter" animate="center" exit="exit">
-                {body[key]}
-              </motion.div>
-            </AnimatePresence>
+            {finished ? (
+              <DoneStep name={name.trim()} reduce={reduce} />
+            ) : (
+              <AnimatePresence mode="popLayout" initial={false} custom={slide}>
+                <motion.div key={key} custom={slide} variants={SCREEN} initial="enter" animate="center" exit="exit">
+                  {body[key]}
+                </motion.div>
+              </AnimatePresence>
+            )}
           </div>
 
           {/* On a phone the main button runs the width of the screen with Back and Skip under it; on a computer they
               share one row, the main button at the end. */}
           <footer className="flex flex-col gap-1 px-5 pt-2 pb-[max(12px,env(safe-area-inset-bottom))] md:flex-row md:items-center md:gap-2 md:px-9 md:pb-8">
             {primary}
-            <div className="flex min-h-11 items-center gap-2 md:contents">
-              {step > 0 && (
-                <Button variant="ghost" onClick={() => go(step - 1)} disabled={leaving} className="-ms-2 ps-3 md:glass md:ms-0 md:ps-4">
-                  <ArrowLeft size={17} strokeWidth={1.9} aria-hidden className="rtl:-scale-x-100" /> {t("common.back")}
-                </Button>
-              )}
-              <span className="flex-1" />
-              {(!last || asking) && (step !== 0 || asking) && (
-                <Button variant="ghost" onClick={onSkip} disabled={leaving || importBusy} className="-me-2 md:me-0">
-                  {step === 0 ? t("setup.skipSetup") : asking ? t("setup.alerts.notNow") : t("common.skip")}
-                </Button>
-              )}
-            </div>
+            {!finished && (
+              <div className="flex min-h-11 items-center gap-2 md:contents">
+                {step > 0 && (
+                  <Button variant="ghost" onClick={() => go(step - 1)} disabled={leaving} className="-ms-2 ps-3 md:glass md:ms-0 md:ps-4">
+                    <ArrowLeft size={17} strokeWidth={1.9} aria-hidden className="rtl:-scale-x-100" /> {t("common.back")}
+                  </Button>
+                )}
+                <span className="flex-1" />
+                {(!last || asking) && (step !== 0 || asking) && (
+                  <Button variant="ghost" onClick={onSkip} disabled={leaving || importBusy} className="-me-2 md:me-0">
+                    {step === 0 ? t("setup.skipSetup") : asking ? t("setup.alerts.notNow") : t("common.skip")}
+                  </Button>
+                )}
+              </div>
+            )}
           </footer>
         </section>
       </div>
     </MotionConfig>
+  );
+}
+
+// The first run's last beat: the mark with a check on it, the name, and one line. It is a moment, not a screen to act on,
+// so the footer's button is its only control. The heading takes focus, so a screen reader reads the news first.
+function DoneStep({ name, reduce }: { name: string; reduce: boolean }) {
+  const t = useT();
+  const ref = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    ref.current?.focus({ preventScroll: true });
+  }, []);
+  const instant = { duration: 0 };
+  return (
+    <div className="flex h-full min-h-[280px] flex-col items-center justify-center pb-6 text-center">
+      <motion.div initial={reduce ? false : { scale: 0.72, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={reduce ? instant : spring} className="relative">
+        <Logo size={96} className="drop-shadow-[0_18px_26px_rgb(0_0_0/0.24)]" />
+        <motion.span
+          initial={reduce ? false : { scale: 0 }}
+          animate={{ scale: 1 }}
+          transition={reduce ? instant : { ...popSpring, delay: 0.22 }}
+          className="metal absolute -end-1.5 -bottom-1 grid size-10 place-items-center rounded-full ring-4 ring-background"
+        >
+          <Check size={19} strokeWidth={2.4} aria-hidden />
+        </motion.span>
+      </motion.div>
+      <motion.h1
+        ref={ref}
+        tabIndex={-1}
+        initial={reduce ? false : { opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={reduce ? instant : { ...fade, delay: 0.32 }}
+        className="mt-8 text-[28px] leading-[1.12] font-bold tracking-[-0.02em] outline-none md:text-[30px]"
+      >
+        {t("setup.done.title", { name })}
+      </motion.h1>
+      <motion.p
+        initial={reduce ? false : { opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={reduce ? instant : { ...fade, delay: 0.42 }}
+        className="mt-3 max-w-[30ch] text-[15px] leading-relaxed text-muted-foreground"
+      >
+        {t("setup.done.text")}
+      </motion.p>
+    </div>
   );
 }
 

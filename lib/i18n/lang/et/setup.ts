@@ -7,6 +7,8 @@ export const et: Translation<typeof en> = {
   "chats.text": "Impordi vestlusi WhatsAppist, Telegramist, Messengerist, Instagramist või iMessage’ist. Need on läbivalt krüptitud ja kuvatakse kõigis sinu seadmetes.",
   "step.name": "Nimi",
   "done.open": "Ava vestlused",
+  "done.title": "Kõik on valmis, {name}.",
+  "done.text": "Parley on valmis. Seda kõike saad hiljem seadetes muuta.",
   "name.title": "Mida inimesed teid kutsuvad?",
   "name.text": "Kuvatakse vestlustes ja kõnedes.",
   "name.addPhoto": "Lisa foto",

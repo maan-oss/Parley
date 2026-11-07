@@ -7,6 +7,8 @@ export const zu: Translation<typeof en> = {
   "chats.text": "Ngenisa izingxoxo ku-WhatsApp, Telegram, Messenger, Instagram noma ku-iMessage. Zifihliwe ngokuphela kuya kokuphela futhi zibonakala kuzo zonke izinsiza zakho.",
   "step.name": "Igama",
   "done.open": "Vula izingxoxo",
+  "done.title": "Konke kulungile, {name}.",
+  "done.text": "I-Parley isilungile. Ungashintsha lokho konke kamuva ezilungiselelweni.",
   "name.title": "Abantu kufanele bakubize ngani?",
   "name.text": "Kukhonjiswa ezingxoxweni nasemakholini.",
   "name.addPhoto": "Engeza isithombe",

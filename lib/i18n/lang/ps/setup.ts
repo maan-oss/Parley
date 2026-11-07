@@ -7,6 +7,8 @@ export const ps: Translation<typeof en> = {
   "chats.text": "له WhatsApp، Telegram، Messenger، Instagram یا iMessage څخه چاټونه وارد کړئ. دا له پیل تر پایه کوډ شوي دي او په ټولو وسیلو کې ښکاري.",
   "step.name": "نوم",
   "done.open": "چټونه پرانیزئ",
+  "done.title": "ټول چمتو دي، {name}.",
+  "done.text": "Parley چمتو دی. دا ټول وروسته په تنظیماتو کې بدلولی شئ.",
   "name.title": "خلک تاسو ته باید څه ووایي؟",
   "name.text": "په چټونو او زنګونو کې ښودل کېږي.",
   "name.addPhoto": "عکس اضافه کړئ",

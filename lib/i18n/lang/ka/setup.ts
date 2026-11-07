@@ -7,6 +7,8 @@ export const ka: Translation<typeof en> = {
   "chats.text": "შემოიტანეთ ჩატები WhatsApp-იდან, Telegram-იდან, Messenger-იდან, Instagram-იდან ან iMessage-იდან. ისინი დაშიფრულია ბოლომდე და ჩანს თქვენს ყველა მოწყობილობაზე.",
   "step.name": "სახელი",
   "done.open": "ჩატების გახსნა",
+  "done.title": "ყველაფერი მზადაა, {name}.",
+  "done.text": "Parley მზადაა. ამათგან ყველაფერი მოგვიანებით პარამეტრებში შეგიძლიათ შეცვალოთ.",
   "name.title": "როგორ უნდა გიწოდონ?",
   "name.text": "ჩანს ჩატებსა და ზარებში.",
   "name.addPhoto": "ფოტოს დამატება",

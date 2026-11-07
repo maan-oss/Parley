@@ -7,6 +7,8 @@ export const pa: Translation<typeof en> = {
   "chats.text": "WhatsApp, Telegram, Messenger, Instagram ਜਾਂ iMessage ਤੋਂ ਚੈਟਾਂ ਇੰਪੋਰਟ ਕਰੋ। ਇਹ ਐਂਡ-ਟੂ-ਐਂਡ ਇਨਕ੍ਰਿਪਟਡ ਹਨ ਅਤੇ ਤੁਹਾਡੇ ਸਾਰੇ ਡਿਵਾਈਸਾਂ ਉੱਤੇ ਦਿਖਦੀਆਂ ਹਨ।",
   "step.name": "ਨਾਮ",
   "done.open": "ਚੈਟਾਂ ਖੋਲ੍ਹੋ",
+  "done.title": "ਸਭ ਤਿਆਰ ਹੈ, {name}।",
+  "done.text": "Parley ਤਿਆਰ ਹੈ। ਇਹਨਾਂ ਵਿੱਚੋਂ ਕੁਝ ਵੀ ਬਾਅਦ ਵਿੱਚ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਬਦਲ ਸਕਦੇ ਹੋ।",
   "name.title": "ਲੋਕ ਤੁਹਾਨੂੰ ਕੀ ਕਹਿ ਕੇ ਬੁਲਾਉਣ?",
   "name.text": "ਚੈਟਾਂ ਅਤੇ ਕਾਲਾਂ ਵਿੱਚ ਦਿਖਾਇਆ ਜਾਵੇਗਾ।",
   "name.addPhoto": "ਫ਼ੋਟੋ ਜੋੜੋ",

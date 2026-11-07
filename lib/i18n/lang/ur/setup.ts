@@ -7,6 +7,8 @@ export const ur: Translation<typeof en> = {
   "chats.text": "WhatsApp، Telegram، Messenger، Instagram یا iMessage سے چیٹس درآمد کریں۔ یہ اینڈ ٹو اینڈ انکرپٹڈ ہیں اور آپ کے تمام آلات پر دکھائی دیتی ہیں۔",
   "step.name": "نام",
   "done.open": "چیٹس کھولیں",
+  "done.title": "سب تیار ہے، {name}۔",
+  "done.text": "Parley تیار ہے۔ یہ سب بعد میں ترتیبات میں بدل سکتے ہیں۔",
   "name.title": "لوگ آپ کو کیا کہہ کر پکاریں؟",
   "name.text": "چیٹس اور کالز میں دکھایا جائے گا۔",
   "name.addPhoto": "تصویر شامل کریں",

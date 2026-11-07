@@ -7,6 +7,8 @@ export const lt: Translation<typeof en> = {
   "chats.text": "Importuokite pokalbius iš WhatsApp, Telegram, Messenger, Instagram arba iMessage. Jie šifruojami visu kelių ir rodomi visuose jūsų įrenginiuose.",
   "step.name": "Vardas",
   "done.open": "Atverti pokalbius",
+  "done.title": "Viskas paruošta, {name}.",
+  "done.text": "Parley paruoštas. Visa tai vėliau galite pakeisti nustatymuose.",
   "name.title": "Kaip žmonės turėtų jus vadinti?",
   "name.text": "Rodoma pokalbiuose ir skambučiuose.",
   "name.addPhoto": "Pridėti nuotrauką",

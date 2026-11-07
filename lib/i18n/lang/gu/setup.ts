@@ -9,6 +9,8 @@ export const gu: Translation<typeof en> = {
   "chats.text": "WhatsApp, Telegram, Messenger, Instagram અથવા iMessage માંથી ચેટ આયાત કરો. તે એન્ડ-ટુ-એન્ડ એન્ક્રિપ્ટેડ છે અને તમારા બધા ઉપકરણો પર દેખાય છે.",
   "step.name": "નામ",
   "done.open": "ચૅટ ખોલો",
+  "done.title": "બધું તૈયાર છે, {name}.",
+  "done.text": "Parley તૈયાર છે. આમાંથી કંઈ પણ પછીથી સેટિંગ્સમાં બદલી શકો છો.",
   "name.title": "લોકો તમને શું કહીને બોલાવે?",
   "name.text": "ચૅટ અને કૉલમાં બતાવવામાં આવશે.",
   "name.addPhoto": "ફોટો ઉમેરો",

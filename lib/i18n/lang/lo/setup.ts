@@ -7,6 +7,8 @@ export const lo: Translation<typeof en> = {
   "chats.text": "ນຳເຂົ້າແຊັດຈາກ WhatsApp, Telegram, Messenger, Instagram ຫຼື iMessage. ມັນຖືກເຂົ້າລະຫັດແບບ end-to-end ແລະ ສະແດງຢູ່ທຸກອຸປະກອນຂອງທ່ານ.",
   "step.name": "ຊື່",
   "done.open": "ເປີດແຊັດ",
+  "done.title": "ທຸກຢ່າງພ້ອມແລ້ວ, {name}.",
+  "done.text": "Parley ພ້ອມແລ້ວ. ທ່ານສາມາດປ່ຽນສິ່ງເຫຼົ່ານີ້ໄດ້ໃນພາຍຫຼັງ ໃນການຕັ້ງຄ່າ.",
   "name.title": "ຄົນອື່ນຄວນເອີ້ນທ່ານວ່າແນວໃດ?",
   "name.text": "ສະແດງໃນແຊັດ ແລະ ການໂທ.",
   "name.addPhoto": "ເພີ່ມຮູບ",

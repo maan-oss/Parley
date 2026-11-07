@@ -7,6 +7,8 @@ export const bg: Translation<typeof en> = {
   "chats.text": "Импортирайте чатове от WhatsApp, Telegram, Messenger, Instagram или iMessage. Те са шифровани от край до край и се показват на всичките ви устройства.",
   "step.name": "Име",
   "done.open": "Отвори чатовете",
+  "done.title": "Всичко е готово, {name}.",
+  "done.text": "Parley е готов. Можеш да промениш всичко това по-късно в Настройки.",
   "name.title": "Как да ви казват хората?",
   "name.text": "Показва се в чатовете и обажданията.",
   "name.addPhoto": "Добавете снимка",

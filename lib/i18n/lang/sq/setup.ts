@@ -7,6 +7,8 @@ export const sq: Translation<typeof en> = {
   "chats.text": "Importo biseda nga WhatsApp, Telegram, Messenger, Instagram ose iMessage. Janë të enkriptuara end-to-end dhe shfaqen në të gjitha pajisjet e tua.",
   "step.name": "Emri",
   "done.open": "Hap bisedat",
+  "done.title": "Gjithçka është gati, {name}.",
+  "done.text": "Parley është gati. Mund të ndryshosh çfarëdo nga këto më vonë te Cilësimet.",
   "name.title": "Si duhet t’ju thërrasin personat?",
   "name.text": "Shfaqet në biseda dhe telefonata.",
   "name.addPhoto": "Shto një foto",

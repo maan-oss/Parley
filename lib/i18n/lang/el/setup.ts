@@ -7,6 +7,8 @@ export const el: Translation<typeof en> = {
   "chats.text": "Εισάγετε συνομιλίες από WhatsApp, Telegram, Messenger, Instagram ή iMessage. Είναι κρυπτογραφημένες από άκρο σε άκρο και εμφανίζονται σε όλες τις συσκευές σας.",
   "step.name": "Όνομα",
   "done.open": "Άνοιγμα συνομιλιών",
+  "done.title": "Όλα έτοιμα, {name}.",
+  "done.text": "Το Parley είναι έτοιμο. Μπορείς να αλλάξεις οτιδήποτε από αυτά αργότερα στις Ρυθμίσεις.",
   "name.title": "Πώς θέλετε να σας λένε οι άλλοι;",
   "name.text": "Εμφανίζεται στις συνομιλίες και στις κλήσεις.",
   "name.addPhoto": "Προσθήκη φωτογραφίας",

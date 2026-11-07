@@ -7,6 +7,8 @@ export const sv: Translation<typeof en> = {
   "chats.text": "Importera chattar från WhatsApp, Telegram, Messenger, Instagram eller iMessage. De är krypterade från början till slut och visas på alla dina enheter.",
   "step.name": "Namn",
   "done.open": "Öppna chattar",
+  "done.title": "Allt är klart, {name}.",
+  "done.text": "Parley är redo. Du kan ändra allt det här senare i Inställningar.",
   "name.title": "Vad ska personer kalla er?",
   "name.text": "Visas i chattar och samtal.",
   "name.addPhoto": "Lägg till ett foto",

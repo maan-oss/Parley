@@ -7,6 +7,8 @@ export const ca: Translation<typeof en> = {
   "chats.text": "Importa xats de WhatsApp, Telegram, Messenger, Instagram o iMessage. Estan xifrats de principi a fi i es mostren a tots els teus dispositius.",
   "step.name": "Nom",
   "done.open": "Obrir els xats",
+  "done.title": "Tot a punt, {name}.",
+  "done.text": "Parley està a punt. Pots canviar qualsevol cosa d’això més tard a Configuració.",
   "name.title": "Com vol que li digui la gent?",
   "name.text": "Es mostra als xats i a les trucades.",
   "name.addPhoto": "Afegir una foto",

@@ -14,6 +14,7 @@ const sections = [
   { id: "encryption", label: "Encryption" },
   { id: "server", label: "What the server sees" },
   { id: "controls", label: "Your controls" },
+  { id: "sim", label: "Phone numbers and SIM" },
   { id: "cookies", label: "Cookies and storage" },
   { id: "data", label: "Your data" },
 ];
@@ -105,6 +106,19 @@ export default function PrivacyRoute() {
                   </div>
                 ))}
               </div>
+            </section>
+
+            <section id="sim" className="mt-20 scroll-mt-28">
+              <h2 className={heading}>Phone numbers and SIM</h2>
+              <p className="mt-5 max-w-[40rem] text-[16.5px] leading-relaxed text-muted-foreground">
+                An account with an Indian mobile number is tied to the SIM card in the phone it was set up on. In the Parley app
+                on Android, the app covers itself when that SIM has been missing from the phone for an hour, and uncovers when it is
+                back. A browser cannot read the SIM, so an account with an Indian number signs in to a browser only through a link
+                from the Parley app on its phone, and a browser session ends after six hours.
+              </p>
+              <p className="mt-4 max-w-[40rem] text-[16.5px] leading-relaxed text-muted-foreground">
+                On iPhone, Parley cannot read which SIM card is in the phone, so the SIM check does not run there.
+              </p>
             </section>
 
             <section id="cookies" className="mt-20 scroll-mt-28">

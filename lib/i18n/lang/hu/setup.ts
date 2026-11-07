@@ -7,6 +7,8 @@ export const hu: Translation<typeof en> = {
   "chats.text": "Importáljon beszélgetéseket a WhatsAppból, Telegramból, Messengerből, Instagramból vagy iMessage-ből. Végpontok közötti titkosítással készülnek, és minden eszközén megjelennek.",
   "step.name": "Név",
   "done.open": "Csevegések megnyitása",
+  "done.title": "Minden kész, {name}.",
+  "done.text": "A Parley készen áll. Ezeket később a Beállításokban módosíthatja.",
   "name.title": "Hogyan szólítsák Önt?",
   "name.text": "A csevegésekben és a hívásokban jelenik meg.",
   "name.addPhoto": "Fénykép hozzáadása",

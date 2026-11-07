@@ -1,5 +1,5 @@
 // First-run setup: three screens, as a messenger's first run should be. Ada (desktop) walks them: a name and photo,
-// the import screen she skips, and alerts, then lands on Chats. A reload and a second device never show the setup
+// the import screen she skips, and alerts, then sees a short all-set moment and lands on Chats. A reload and a second device never show the setup
 // again. Ben (phone) skips it all. Cy (phone) leaves partway and gets it back on the next visit, then skips each
 // screen, which saves nothing. Ada replays it from Settings → Help, only what she changes is saved, and it ends back
 // in Help. Dee's account is made to look like one from before the setup existed, and signing in goes straight to Chats.
@@ -199,7 +199,11 @@ try {
 
   // 5. The last screen's button opens Chats. A reload keeps it, and the setup never returns.
   await button(A, "Open chats").click();
-  await check("Open chats on the last screen lands on Chats", A.waitForURL("**/chats", { timeout: T }));
+  await check("the last screen ends on an all-set beat with the name", A.getByRole("heading", { level: 1, name: /You’re all set, / }).waitFor({ timeout: T }));
+  log((await button(A, "Back").count()) === 0 && (await button(A, "Skip").count()) === 0, "the all-set beat has no Back or Skip, and goes on to Chats by itself");
+  await A.waitForTimeout(1000); // the beat's own entrance has finished by now (it leaves itself after about 1.8s)
+  await shot(A, "10-desktop-all-set.png");
+  await check("the all-set beat goes on to Chats", A.waitForURL("**/chats", { timeout: T }));
   const adaDone = await waitDoc(ADA.handle, (d) => d.onboarding === "done", "Ada done");
   log(adaDone.settings.theme === "light" && adaDone.settings.textScale === 1, "finishing leaves the theme and text size as they were");
   await A.reload();
@@ -251,6 +255,9 @@ try {
   await shot(C, "8-phone-alerts-refused.png");
   // Refused alerts leave Open chats as the only button here: the screen has said why, and nothing else is left to skip.
   await button(C, "Open chats").click();
+  await check("the all-set beat shows after refused alerts", C.getByRole("heading", { level: 1, name: /You’re all set, / }).waitFor({ timeout: T }));
+  await C.waitForTimeout(1000);
+  await shot(C, "10-phone-all-set.png");
   await check("Open chats after refused alerts lands on Chats", C.waitForURL("**/chats", { timeout: T }));
   const cyDoc = await waitDoc(CY.handle, (d) => d.onboarding === "done", "Cy done");
   log(cyDoc.me.name === "Cy Partway" && cyDoc.me.about === "" && cyDoc.settings.lastSeen === "everyone" && cyDoc.settings.theme === "light" && !(await isDark(C)), "skipped screens leave the profile, privacy and theme as they were");

@@ -7,6 +7,8 @@ export const he: Translation<typeof en> = {
   "chats.text": "ייבא צ'אטים מ-WhatsApp, Telegram, Messenger, Instagram או iMessage. הם מוצפנים מקצה לקצה ומופיעים בכל המכשירים שלך.",
   "step.name": "שם",
   "done.open": "פתח את הצ'אטים",
+  "done.title": "הכול מוכן, {name}.",
+  "done.text": "Parley מוכן. אפשר לשנות כל דבר מזה מאוחר יותר בהגדרות.",
   "name.title": "איך אנשים יקראו לך?",
   "name.text": "מוצג בצ'אטים ובשיחות.",
   "name.addPhoto": "הוסף תמונה",

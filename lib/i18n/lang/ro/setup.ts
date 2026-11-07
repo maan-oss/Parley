@@ -7,6 +7,8 @@ export const ro: Translation<typeof en> = {
   "chats.text": "Importă conversații din WhatsApp, Telegram, Messenger, Instagram sau iMessage. Sunt criptate integral și apar pe toate dispozitivele tale.",
   "step.name": "Nume",
   "done.open": "Deschideți conversațiile",
+  "done.title": "Totul este gata, {name}.",
+  "done.text": "Parley este gata. Poți schimba oricare dintre acestea mai târziu, în Setări.",
   "name.title": "Ce nume doriți să vadă ceilalți?",
   "name.text": "Apare în conversații și apeluri.",
   "name.addPhoto": "Adăugați o fotografie",

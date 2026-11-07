@@ -7,6 +7,8 @@ export const ar: Translation<typeof en> = {
   "chats.text": "استورد الدردشات من WhatsApp أو Telegram أو Messenger أو Instagram أو iMessage. وهي مشفّرة من الطرف إلى الطرف وتظهر على جميع أجهزتك.",
   "step.name": "الاسم",
   "done.open": "فتح الدردشات",
+  "done.title": "كل شيء جاهز، {name}.",
+  "done.text": "بارلي جاهز. يمكنك تغيير أي من هذا لاحقاً في الإعدادات.",
   "name.title": "بماذا يناديك الناس؟",
   "name.text": "يظهر في الدردشات والمكالمات.",
   "name.addPhoto": "أضف صورة",

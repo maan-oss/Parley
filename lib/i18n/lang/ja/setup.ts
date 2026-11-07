@@ -7,6 +7,8 @@ export const ja: Translation<typeof en> = {
   "chats.text": "WhatsApp、Telegram、Messenger、Instagram、iMessage からチャットをインポートできます。エンドツーエンドで暗号化され、すべての端末に表示されます。",
   "step.name": "名前",
   "done.open": "チャットを開く",
+  "done.title": "準備ができました、{name}さん。",
+  "done.text": "Parleyの準備ができました。あとで設定からいつでも変更できます。",
   "name.title": "どのような名前で表示しますか？",
   "name.text": "チャットと通話に表示されます。",
   "name.addPhoto": "写真を追加",

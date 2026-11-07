@@ -7,6 +7,8 @@ export const rw: Translation<typeof en> = {
   "chats.text": "Shyiramo ibiganiro bivuye kuri WhatsApp, Telegram, Messenger, Instagram cyangwa iMessage. Byarinzwe kuva ku ruhande rumwe kugeza ku rundi kandi byerekanwa ku bikoresho byawe byose.",
   "step.name": "Izina",
   "done.open": "Fungura ibiganiro",
+  "done.title": "Byose biteguye, {name}.",
+  "done.text": "Parley yiteguye. Ibi byose ushobora kubihindura nyuma muri Igenamiterere.",
   "name.title": "Abantu bakwite iki?",
   "name.text": "Bigaragara mu biganiro no mu mahamagarwa.",
   "name.addPhoto": "Ongeraho ifoto",

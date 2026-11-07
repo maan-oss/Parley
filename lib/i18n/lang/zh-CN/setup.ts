@@ -7,6 +7,8 @@ export const zhCN: Translation<typeof en> = {
   "chats.text": "从 WhatsApp、Telegram、Messenger、Instagram 或 iMessage 导入聊天。它们采用端到端加密，并会显示在你的所有设备上。",
   "step.name": "名字",
   "done.open": "打开聊天",
+  "done.title": "一切就绪，{name}。",
+  "done.text": "Parley 已准备好。以后可以在设置中更改这些内容。",
   "name.title": "别人应该怎么称呼你？",
   "name.text": "会显示在聊天和通话中。",
   "name.addPhoto": "添加照片",

@@ -7,6 +7,8 @@ export const mr: Translation<typeof en> = {
   "chats.text": "WhatsApp, Telegram, Messenger, Instagram किंवा iMessage वरून चॅट आयात करा. ते एंड-टू-एंड एन्क्रिप्टेड आहेत आणि तुमच्या सर्व उपकरणांवर दिसतात.",
   "step.name": "नाव",
   "done.open": "चॅट उघडा",
+  "done.title": "सर्व तयार आहे, {name}.",
+  "done.text": "Parley तयार आहे. यातील काहीही नंतर सेटिंग्जमध्ये बदलता येईल.",
   "name.title": "लोकांनी तुम्हाला काय म्हणावे?",
   "name.text": "चॅट आणि कॉलमध्ये दाखवले जाते.",
   "name.addPhoto": "फोटो जोडा",

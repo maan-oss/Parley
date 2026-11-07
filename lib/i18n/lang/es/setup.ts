@@ -7,6 +7,8 @@ export const es: Translation<typeof en> = {
   "chats.text": "Importa chats de WhatsApp, Telegram, Messenger, Instagram o iMessage. Están cifrados de extremo a extremo y se muestran en todos tus dispositivos.",
   "step.name": "Nombre",
   "done.open": "Abrir chats",
+  "done.title": "Todo listo, {name}.",
+  "done.text": "Parley está listo. Puedes cambiar cualquiera de estos ajustes más tarde en Configuración.",
   "name.title": "¿Cómo te deberían llamar?",
   "name.text": "Se ve en chats y llamadas.",
   "name.addPhoto": "Añade una foto",

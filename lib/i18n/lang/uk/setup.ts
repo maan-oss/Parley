@@ -7,6 +7,8 @@ export const uk: Translation<typeof en> = {
   "chats.text": "Імпортуйте чати з WhatsApp, Telegram, Messenger, Instagram або iMessage. Вони шифруються наскрізно та відображаються на всіх ваших пристроях.",
   "step.name": "Ім’я",
   "done.open": "Відкрити чати",
+  "done.title": "Усе готово, {name}.",
+  "done.text": "Parley готовий. Усе це можна буде змінити пізніше в налаштуваннях.",
   "name.title": "Як до вас звертатися?",
   "name.text": "Показується в чатах і дзвінках.",
   "name.addPhoto": "Додати фото",

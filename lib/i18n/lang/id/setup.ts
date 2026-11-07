@@ -7,6 +7,8 @@ export const id: Translation<typeof en> = {
   "chats.text": "Impor chat dari WhatsApp, Telegram, Messenger, Instagram, atau iMessage. Chat dienkripsi secara end-to-end dan tampil di semua perangkat Anda.",
   "step.name": "Nama",
   "done.open": "Buka chat",
+  "done.title": "Semua siap, {name}.",
+  "done.text": "Parley sudah siap. Anda bisa mengubah semua ini nanti di Pengaturan.",
   "name.title": "Apa yang sebaiknya dipanggil orang kepada Anda?",
   "name.text": "Ditampilkan di chat dan panggilan.",
   "name.addPhoto": "Tambahkan foto",

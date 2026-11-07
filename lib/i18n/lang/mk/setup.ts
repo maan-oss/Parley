@@ -7,6 +7,8 @@ export const mk: Translation<typeof en> = {
   "chats.text": "Увезувајте разговори од WhatsApp, Telegram, Messenger, Instagram или iMessage. Тие се шифрирани од крај до крај и се прикажуваат на сите ваши уреди.",
   "step.name": "Име",
   "done.open": "Отвори разговори",
+  "done.title": "Сè е подготвено, {name}.",
+  "done.text": "Parley е подготвен. Сето ова подоцна може да го промените во Поставки.",
   "name.title": "Како треба луѓето да ве нарекуваат?",
   "name.text": "Се прикажува во разговорите и повиците.",
   "name.addPhoto": "Додај фотографија",

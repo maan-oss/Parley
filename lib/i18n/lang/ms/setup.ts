@@ -7,6 +7,8 @@ export const ms: Translation<typeof en> = {
   "chats.text": "Import sembang daripada WhatsApp, Telegram, Messenger, Instagram atau iMessage. Ia disulitkan hujung ke hujung dan dipaparkan pada semua peranti anda.",
   "step.name": "Nama",
   "done.open": "Buka sembang",
+  "done.title": "Semuanya sedia, {name}.",
+  "done.text": "Parley sudah sedia. Anda boleh menukar mana-mana ini kemudian dalam Tetapan.",
   "name.title": "Apa nama yang patut orang gunakan untuk memanggil anda?",
   "name.text": "Dipaparkan dalam sembang dan panggilan.",
   "name.addPhoto": "Tambah foto",

@@ -9,6 +9,8 @@ export const en = {
   "chats.text": "Import chats from WhatsApp, Telegram, Messenger, Instagram or iMessage. They are end-to-end encrypted and show on all your devices.",
   "step.name": "Name",
   "done.open": "Open chats",
+  "done.title": "You’re all set, {name}.",
+  "done.text": "Parley is ready. You can change any of this later in Settings.",
   "name.title": "What should people call you?",
   "name.text": "Shown in chats and calls.",
   "name.addPhoto": "Add a photo",

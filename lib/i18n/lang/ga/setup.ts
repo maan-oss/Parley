@@ -7,6 +7,8 @@ export const ga: Translation<typeof en> = {
   "chats.text": "Iompórtáil comhráite ó WhatsApp, Telegram, Messenger, Instagram nó iMessage. Tá siad criptithe ó cheann go ceann agus taispeántar ar do gach gléas iad.",
   "step.name": "Ainm",
   "done.open": "Oscail comhráite",
+  "done.title": "Tá gach rud réidh, {name}.",
+  "done.text": "Tá Parley réidh. Is féidir leat aon rud de seo a athrú níos déanaí sna Socruithe.",
   "name.title": "Cad ba cheart do dhaoine a ghlaoch ort?",
   "name.text": "Taispeánfar é i gcomhráite agus i nglaonna.",
   "name.addPhoto": "Cuir grianghraf leis",

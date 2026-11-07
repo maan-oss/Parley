@@ -7,6 +7,8 @@ export const nb: Translation<typeof en> = {
   "chats.text": "Importer chatter fra WhatsApp, Telegram, Messenger, Instagram eller iMessage. De er ende-til-ende-kryptert og vises på alle enhetene dine.",
   "step.name": "Navn",
   "done.open": "Åpne chatter",
+  "done.title": "Alt er klart, {name}.",
+  "done.text": "Parley er klar. Du kan endre alt dette senere i Innstillinger.",
   "name.title": "Hva skal folk kalle deg?",
   "name.text": "Vises i chatter og samtaler.",
   "name.addPhoto": "Legg til et bilde",

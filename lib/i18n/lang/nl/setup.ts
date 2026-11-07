@@ -7,6 +7,8 @@ export const nl: Translation<typeof en> = {
   "chats.text": "Importeer chats uit WhatsApp, Telegram, Messenger, Instagram of iMessage. Ze zijn eind-tot-eind versleuteld en verschijnen op al je apparaten.",
   "step.name": "Naam",
   "done.open": "Chats openen",
+  "done.title": "Alles is klaar, {name}.",
+  "done.text": "Parley is klaar. Je kunt dit later allemaal wijzigen in Instellingen.",
   "name.title": "Hoe moeten mensen u noemen?",
   "name.text": "Wordt getoond in chats en oproepen.",
   "name.addPhoto": "Een foto toevoegen",

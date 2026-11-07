@@ -7,6 +7,8 @@ export const vi: Translation<typeof en> = {
   "chats.text": "Nhập cuộc trò chuyện từ WhatsApp, Telegram, Messenger, Instagram hoặc iMessage. Chúng được mã hóa đầu cuối và hiển thị trên tất cả thiết bị của bạn.",
   "step.name": "Tên",
   "done.open": "Mở trò chuyện",
+  "done.title": "Mọi thứ đã sẵn sàng, {name}.",
+  "done.text": "Parley đã sẵn sàng. Bạn có thể thay đổi những thứ này sau trong Cài đặt.",
   "name.title": "Mọi người nên gọi bạn là gì?",
   "name.text": "Tên sẽ hiện trong trò chuyện và cuộc gọi.",
   "name.addPhoto": "Thêm ảnh",

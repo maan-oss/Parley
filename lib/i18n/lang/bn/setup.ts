@@ -7,6 +7,8 @@ export const bn: Translation<typeof en> = {
   "chats.text": "WhatsApp, Telegram, Messenger, Instagram বা iMessage থেকে চ্যাট আমদানি করুন। সেগুলো এন্ড-টু-এন্ড এনক্রিপ্টেড এবং আপনার সব ডিভাইসে দেখা যায়।",
   "step.name": "নাম",
   "done.open": "চ্যাট খুলুন",
+  "done.title": "সব প্রস্তুত, {name}।",
+  "done.text": "Parley প্রস্তুত। পরে সেটিংসে এর যেকোনো কিছু বদলাতে পারবেন।",
   "name.title": "মানুষ আপনাকে কী নামে ডাকবে?",
   "name.text": "চ্যাট ও কলে এই নাম দেখানো হবে।",
   "name.addPhoto": "একটি ছবি যোগ করুন",

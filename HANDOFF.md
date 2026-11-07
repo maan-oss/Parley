@@ -33,7 +33,7 @@ Nothing here has been done for you. Creating accounts, entering payment details 
 - [ ] **SIM binding: counsel.** India's Department of Telecommunications direction of 28 November 2025, as reported in PIB release PRID 2197146, asks messaging apps to stay tied to the SIM in the phone and to sign web and desktop sessions out at least every six hours. Ask counsel three things: whether Parley is a "major" app-based communication provider under it; the real compliance dates (as reported, the 90-day implementation window would have closed around late February 2026, so check whether it applies now); and what the order itself says. The order was not read: its link returned the press release. Notes: `claude/sim-binding-compliance-2026-11-06.md` in the Project "Better".
 - [x] **SIM binding: phone number.** Decided 2026-11-07: sign-up from India (the browser's language region is IN) needs a phone number, and an Indian number ties the account to a SIM. Counsel to note: the region is the browser's own, so someone in India can enter a number from another country and skip the rule.
 - [x] **SIM binding: web password sign-in.** Decided 2026-11-07: an account with an Indian number signs in to a browser only by a link from the Parley app on its phone (the QR re-link). Password sign-in, passkey sign-in and account recovery are refused in a browser for it (`browserSignInRefused`, `app/actions.ts`). The apps keep their own sign-in.
-- [ ] **SIM binding: iPhone.** Still open. Checked 2026-11-07: Apple has no public API that tells an ordinary app which SIM is in the phone. The carrier API (`CTSubscriber`) is for entitled carrier apps, and Apple's developer support says no public API detects a SIM swap or binds a SIM to an account. So the iPhone app has no SIM check. The only route is SMS verification to the registered number, which needs an SMS provider chosen and paid for. Decide: accept the gap for iPhone users, or add SMS verification.
+- [ ] **SIM binding: iPhone.** Decided 7 November 2026: keep the gap, and say so in the Privacy policy (section 2.8). Counsel should read that wording. Checked 2026-11-07: Apple has no public API that tells an ordinary app which SIM is in the phone. The carrier API (`CTSubscriber`) is for entitled carrier apps, and Apple's developer support says no public API detects a SIM swap or binds a SIM to an account. So the iPhone app has no SIM check. The only route is SMS verification to the registered number, which needs an SMS provider chosen and paid for. Decided: accept the gap for iPhone users. SMS verification stays the route if the gap is ever to be closed, and it would need a provider chosen and paid for.
 - [x] **SIM binding: existing users.** Decided 2026-11-07: nobody is signed out by the update. The one-time migration in `lib/server/db.ts` starts every existing session's clock at the update. Sessions from a phone keep 90 days, since the old rows cannot tell a phone's browser from the app; sessions from a computer get six hours from the update. Counsel to confirm the phone-browser case. Tell users before release.
 - [x] **SIM binding: missing SIM.** Decided 2026-11-07: a tied SIM may be out of the phone for one hour before the app covers itself (`SIM_GRACE_MS`, `components/parley/sim-gate.tsx`).
 
@@ -173,7 +173,7 @@ Not verified, and known gaps:
 - The phone-number rule uses the browser's language region, which the person can change, so it is a guard, not proof of residence (section 1).
 - An existing install gets the six-hour limit until it updates to the build that adds the `ParleyApp` mark.
 
-### 2.8 Welcome screen and launch animation
+### 2.8 Welcome screen, first-run setup and launch animation
 
 `components/parley/auth-screen.tsx` is the first screen of the app: the sign-in and create-account choice. It is not shown while an account is being added or a password recovered.
 
@@ -181,16 +181,20 @@ Not verified, and known gaps:
 - **Native splash.** Android: `android/app/src/main/res/drawable/splash.xml` (background `@color/splash_background`, #F5F1E8, and #141311 in `values-night`) with the mark in `splash_mark.xml`, set through `AppTheme.NoActionBarLaunch`. The Capacitor default splash images were removed. iOS: `ios/App/App/Assets.xcassets/Splash.imageset` has light and dark images at 2732 px. The boot screen (`components/parley/boot-shell.tsx`) draws the mark at 96 px in the same place as the native splash, so the hand-off does not jump.
 - **Layout.** A phone stacks the intro over the form. From 768 px wide the intro sits beside a 400 px form (`md:grid-cols-[minmax(0,1fr)_400px]`).
 - **Copy.** The three new lines and the phone label and hint are in every language file (`auth.intro.*`, `auth.field.phoneIndia`, `auth.field.phoneHintIndia`, `auth.phoneRequired`, `auth.linkFromApp`). The phone label and hint were derived from the existing translations by removing the "(optional)" note and the "Optional." sentence. Thai and Urdu were fixed by hand. All of it is machine-written and needs a native reviewer.
+- **All set.** The first-run setup (`components/parley/setup.tsx`) ends on a short beat instead of a jump: the last screen's button (Finish, or Open chats on a first run) shows the Parley mark with a check on it, "You’re all set, {name}.", and one line. The beat goes on to Chats by itself after 1.8 s (`DONE_MS`), and the footer's Open chats goes at once. Its heading takes focus, and it has no Back or Skip. A Settings replay still ends on Help, as before. The strings are `setup.done.title` and `setup.done.text`, in all 67 languages (machine-written).
+- **Privacy page.** `app/privacy/page.tsx` has a "Phone numbers and SIM" section. It states the one-hour grace on Android, the browser sign-in rule with its six-hour session, and that iPhone has no SIM check. Counsel should read that wording.
 
 Verification (7 November 2026):
 
 - `e2e/welcome-launch.mjs`: 14 checks, all passing. It covers the cover and its exit, the intro, a phone with no sideways scroll, the wide-screen split, the Indian sign-up rule and the Indian browser sign-in rule. It writes screenshots to `OUT`. The phone and desktop screenshots were looked at. The first desktop shot was taken during the cover, so the suite now waits for the cover to clear before it measures or captures.
-- `tsc --noEmit`, `eslint` on the changed files, and `e2e/i18n-coverage.mjs` pass.
+- `e2e/onboarding.mjs`: 29 checks, all passing. Three are new: the all-set beat shows with the name, it has no Back or Skip, and it goes on to Chats. The beat's screenshots are taken after it has settled (the first run captured it mid-entrance, so the suite now waits a second before each one). The beat was looked at on desktop and phone, and is centred in the screen body.
+- `e2e/auth.mjs`: 22 checks, all passing, on the same build.
+- `tsc --noEmit`, `npm run lint` (whole repository), `e2e/i18n-coverage.mjs`, and the production build pass.
 
 Not verified:
 
 - The Android build has not been run, and the native splash has not been seen on a phone. The iOS splash has not been seen on a device.
-- The glide has not been captured mid-way, and no person has watched it on a device. The 480 ms hold is a design choice, not a measured cold start.
+- The glide has not been captured mid-way, and no person has watched it on a device. The 480 ms hold is a design choice, not a measured cold start. The all-set beat's entrance has not been watched on a device either.
 
 ## 3. Hosting
 
@@ -276,7 +280,7 @@ The README's Configuration section lists every variable, its default and what it
 - Keep the sign-up and sign-in limits as they are, or relax them.
 - Whether `design/` (30 MB of masters) stays in the repository.
 - SIM binding: is Parley a "major" app-based communication provider under the rule, and what are the real dates (counsel, section 1).
-- SIM binding: accept the iPhone gap, or limit iPhone use for Indian accounts (section 1). The phone-number rule and the browser sign-in rule are decided (section 1).
+- SIM binding: the iPhone gap is decided (kept, and stated in the Privacy policy; section 1). The phone-number rule and the browser sign-in rule are decided too (section 1). Still open for counsel: whether the direction applies, and the 90-day clock.
 - Decided 2026-11-06: `hasFreshUpdates` (`lib/status.ts`, the Updates-tab dot that was never shown) is deleted. Nothing called it.
 - Lazy-load the photo viewer and the sticker panel: not done. The photo editor's lazy load saved about 17 KB of the chat thread's 1,056 KB. Both of these open on tap, so a lazy load needs a preload on press, or they stay static.
 - Check Postgres query plans on production-sized data. The hot queries use the right indexes on the local database (section 2.2), but it has too few rows to show what production will do.

@@ -7,6 +7,8 @@ export const zhTW: Translation<typeof en> = {
   "chats.text": "從 WhatsApp、Telegram、Messenger、Instagram 或 iMessage 匯入對話。它們採用端到端加密，並會顯示在你的所有裝置上。",
   "step.name": "名稱",
   "done.open": "開啟聊天",
+  "done.title": "一切就緒，{name}。",
+  "done.text": "Parley 已準備好。之後可以在設定中變更這些內容。",
   "name.title": "大家該怎麼稱呼你？",
   "name.text": "會顯示在聊天和通話中。",
   "name.addPhoto": "新增照片",

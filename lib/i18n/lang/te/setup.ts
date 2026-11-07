@@ -7,6 +7,8 @@ export const te: Translation<typeof en> = {
   "chats.text": "WhatsApp, Telegram, Messenger, Instagram లేదా iMessage నుండి చాట్‌లను దిగుమతి చేయండి. అవి ఎండ్-టు-ఎండ్ ఎన్‌క్రిప్ట్ చేయబడి మీ అన్ని పరికరాలలో కనిపిస్తాయి.",
   "step.name": "పేరు",
   "done.open": "చాట్‌లు తెరవండి",
+  "done.title": "అన్నీ సిద్ధంగా ఉన్నాయి, {name}.",
+  "done.text": "Parley సిద్ధంగా ఉంది. వీటిలో దేన్నైనా తర్వాత సెట్టింగ్‌లలో మార్చుకోవచ్చు.",
   "name.title": "ప్రజలు మిమ్మల్ని ఏమని పిలవాలి?",
   "name.text": "చాట్‌లు మరియు కాల్స్‌లో కనిపిస్తుంది.",
   "name.addPhoto": "ఫోటో జోడించండి",

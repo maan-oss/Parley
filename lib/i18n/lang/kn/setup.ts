@@ -7,6 +7,8 @@ export const kn: Translation<typeof en> = {
   "chats.text": "WhatsApp, Telegram, Messenger, Instagram ಅಥವಾ iMessage ನಿಂದ ಚಾಟ್‌ಗಳನ್ನು ಆಮದು ಮಾಡಿ. ಅವು ಎಂಡ್-ಟು-ಎಂಡ್ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗಿದ್ದು ನಿಮ್ಮ ಎಲ್ಲ ಸಾಧನಗಳಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.",
   "step.name": "ಹೆಸರು",
   "done.open": "ಚಾಟ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ",
+  "done.title": "ಎಲ್ಲವೂ ಸಿದ್ಧವಾಗಿದೆ, {name}.",
+  "done.text": "Parley ಸಿದ್ಧವಾಗಿದೆ. ಇವುಗಳಲ್ಲಿ ಯಾವುದನ್ನಾದರೂ ನಂತರ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಬದಲಿಸಬಹುದು.",
   "name.title": "ಜನರು ನಿಮ್ಮನ್ನು ಏನೆಂದು ಕರೆಯಬೇಕು?",
   "name.text": "ಚಾಟ್‌ಗಳು ಮತ್ತು ಕರೆಗಳಲ್ಲಿ ತೋರಿಸಲಾಗುತ್ತದೆ.",
   "name.addPhoto": "ಫೋಟೋ ಸೇರಿಸಿ",

@@ -7,6 +7,8 @@ export const af: Translation<typeof en> = {
   "chats.text": "Voer klets in vanaf WhatsApp, Telegram, Messenger, Instagram of iMessage. Hulle is end-tot-end geënkripteer en wys op al jou toestelle.",
   "step.name": "Naam",
   "done.open": "Maak klets oop",
+  "done.title": "Alles is gereed, {name}.",
+  "done.text": "Parley is gereed. Jy kan enigiets hiervan later in Instellings verander.",
   "name.title": "Hoe moet mense u noem?",
   "name.text": "Word in klette en oproepe gewys.",
   "name.addPhoto": "Voeg ’n foto by",

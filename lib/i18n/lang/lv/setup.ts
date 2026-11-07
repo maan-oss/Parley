@@ -7,6 +7,8 @@ export const lv: Translation<typeof en> = {
   "chats.text": "Importējiet tērzēšanas no WhatsApp, Telegram, Messenger, Instagram vai iMessage. Tās ir šifrētas no gala līdz galam un redzamas visās jūsu ierīcēs.",
   "step.name": "Vārds",
   "done.open": "Atvērt tērzēšanas",
+  "done.title": "Viss ir gatavs, {name}.",
+  "done.text": "Parley ir gatavs. Visu to vēlāk var mainīt iestatījumos.",
   "name.title": "Kā cilvēkiem jūs saukt?",
   "name.text": "Tas tiek rādīts tērzēšanās un zvanos.",
   "name.addPhoto": "Pievienot fotoattēlu",

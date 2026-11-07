@@ -7,6 +7,8 @@ export const pl: Translation<typeof en> = {
   "chats.text": "Importuj czaty z WhatsApp, Telegram, Messengera, Instagrama lub iMessage. Są szyfrowane end-to-end i pojawiają się na wszystkich Twoich urządzeniach.",
   "step.name": "Imię",
   "done.open": "Otwórz czaty",
+  "done.title": "Wszystko gotowe, {name}.",
+  "done.text": "Parley jest gotowy. Wszystko to możesz później zmienić w Ustawieniach.",
   "name.title": "Jak inni mają Cię nazywać?",
   "name.text": "Widoczne w czatach i połączeniach.",
   "name.addPhoto": "Dodaj zdjęcie",

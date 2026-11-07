@@ -7,6 +7,8 @@ export const uz: Translation<typeof en> = {
   "chats.text": "WhatsApp, Telegram, Messenger, Instagram yoki iMessagedan suhbatlarni import qiling. Ular uchidan uchigacha shifrlangan va barcha qurilmalaringizda ko‘rinadi.",
   "step.name": "Ism",
   "done.open": "Suhbatlarni ochish",
+  "done.title": "Hammasi tayyor, {name}.",
+  "done.text": "Parley tayyor. Bularning barchasini keyinroq Sozlamalarda o‘zgartirishingiz mumkin.",
   "name.title": "Odamlar sizni qanday chaqirsin?",
   "name.text": "Suhbatlarda va qo‘ng‘iroqlarda ko‘rsatiladi.",
   "name.addPhoto": "Rasm qo‘shish",

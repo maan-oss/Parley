@@ -7,6 +7,8 @@ export const cs: Translation<typeof en> = {
   "chats.text": "Importujte chaty z WhatsAppu, Telegramu, Messengeru, Instagramu nebo iMessage. Jsou šifrované end-to-end a zobrazují se na všech vašich zařízeních.",
   "step.name": "Jméno",
   "done.open": "Otevřít chaty",
+  "done.title": "Hotovo, {name}.",
+  "done.text": "Parley je připraven. Cokoli z toho můžete později změnit v Nastavení.",
   "name.title": "Jak vám mají lidé říkat?",
   "name.text": "Zobrazuje se v chatech a hovorech.",
   "name.addPhoto": "Přidat fotografii",

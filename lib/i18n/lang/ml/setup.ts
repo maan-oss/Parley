@@ -7,6 +7,8 @@ export const ml: Translation<typeof en> = {
   "chats.text": "WhatsApp, Telegram, Messenger, Instagram അല്ലെങ്കിൽ iMessage-ൽ നിന്ന് ചാറ്റുകൾ ഇറക്കുമതി ചെയ്യുക. അവ എൻഡ്-ടു-എൻഡ് എൻക്രിപ്റ്റ് ചെയ്തവയാണ്, നിങ്ങളുടെ എല്ലാ ഉപകരണങ്ങളിലും കാണിക്കും.",
   "step.name": "പേര്",
   "done.open": "ചാറ്റുകൾ തുറക്കുക",
+  "done.title": "എല്ലാം തയ്യാർ, {name}.",
+  "done.text": "Parley തയ്യാറാണ്. ഇതിൽ ഏതും പിന്നീട് ക്രമീകരണങ്ങളിൽ മാറ്റാം.",
   "name.title": "ആളുകൾ നിങ്ങളെ എന്ത് വിളിക്കണം?",
   "name.text": "ചാറ്റുകളിലും കോളുകളിലും ഇത് കാണിക്കും.",
   "name.addPhoto": "ഫോട്ടോ ചേർക്കുക",

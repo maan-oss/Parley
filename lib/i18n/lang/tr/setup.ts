@@ -7,6 +7,8 @@ export const tr: Translation<typeof en> = {
   "chats.text": "WhatsApp, Telegram, Messenger, Instagram veya iMessage’dan sohbet içe aktarın. Uçtan uca şifrelenirler ve tüm cihazlarınızda görünürler.",
   "step.name": "Ad",
   "done.open": "Sohbetleri aç",
+  "done.title": "Her şey hazır, {name}.",
+  "done.text": "Parley hazır. Bunların hepsini daha sonra Ayarlar'dan değiştirebilirsiniz.",
   "name.title": "İnsanlar size nasıl hitap etsin?",
   "name.text": "Sohbetlerde ve aramalarda gösterilir.",
   "name.addPhoto": "Fotoğraf ekle",

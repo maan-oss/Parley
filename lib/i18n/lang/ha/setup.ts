@@ -7,6 +7,8 @@ export const ha: Translation<typeof en> = {
   "chats.text": "Shigo da hirarraki daga WhatsApp, Telegram, Messenger, Instagram ko iMessage. Ana rufe su daga ƙarshe zuwa ƙarshe kuma suna bayyana a kan dukkan na'urorinka.",
   "step.name": "Suna",
   "done.open": "Buɗe hirori",
+  "done.title": "Komai ya shirya, {name}.",
+  "done.text": "Parley ya shirya. Za ka iya canza kowane abu daga baya a Saituna.",
   "name.title": "Wane suna mutane za su kira ku?",
   "name.text": "Ana nunawa a hirori da kira.",
   "name.addPhoto": "Ƙara hoto",

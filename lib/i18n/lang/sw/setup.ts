@@ -7,6 +7,8 @@ export const sw: Translation<typeof en> = {
   "chats.text": "Leta mazungumzo kutoka WhatsApp, Telegram, Messenger, Instagram au iMessage. Yamesimbwa fiche kutoka mwanzo hadi mwisho na yanaonekana kwenye vifaa vyako vyote.",
   "step.name": "Jina",
   "done.open": "Fungua mazungumzo",
+  "done.title": "Kila kitu kiko tayari, {name}.",
+  "done.text": "Parley iko tayari. Unaweza kubadilisha chochote kati ya hivi baadaye katika Mipangilio.",
   "name.title": "Watu wakuiteje?",
   "name.text": "Huonyeshwa kwenye mazungumzo na simu.",
   "name.addPhoto": "Ongeza picha",

@@ -7,6 +7,8 @@ export const da: Translation<typeof en> = {
   "chats.text": "Importér chats fra WhatsApp, Telegram, Messenger, Instagram eller iMessage. De er end-to-end-krypterede og vises på alle dine enheder.",
   "step.name": "Navn",
   "done.open": "Åbn chats",
+  "done.title": "Alt er klar, {name}.",
+  "done.text": "Parley er klar. Du kan ændre alt dette senere under Indstillinger.",
   "name.title": "Hvad skal folk kalde dig?",
   "name.text": "Vises i chats og opkald.",
   "name.addPhoto": "Tilføj et foto",

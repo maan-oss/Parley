@@ -7,6 +7,8 @@ export const ko: Translation<typeof en> = {
   "chats.text": "WhatsApp, Telegram, Messenger, Instagram, iMessage에서 대화를 가져오세요. 종단간 암호화되며 모든 기기에 표시됩니다.",
   "step.name": "이름",
   "done.open": "채팅 열기",
+  "done.title": "준비됐어요, {name}님.",
+  "done.text": "Parley가 준비됐어요. 나중에 설정에서 언제든 바꿀 수 있어요.",
   "name.title": "사람들이 어떻게 부르면 좋을까요?",
   "name.text": "채팅과 통화에 표시돼요.",
   "name.addPhoto": "사진 추가",

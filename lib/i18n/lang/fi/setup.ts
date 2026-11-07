@@ -7,6 +7,8 @@ export const fi: Translation<typeof en> = {
   "chats.text": "Tuo keskusteluja WhatsAppista, Telegramista, Messengeristä, Instagramista tai iMessagesta. Ne on salattu päästä päähän ja näkyvät kaikilla laitteillasi.",
   "step.name": "Nimi",
   "done.open": "Avaa keskustelut",
+  "done.title": "Kaikki valmista, {name}.",
+  "done.text": "Parley on valmis. Voit muuttaa näitä myöhemmin asetuksissa.",
   "name.title": "Mitä ihmisten pitäisi kutsua teitä?",
   "name.text": "Näkyy keskusteluissa ja puheluissa.",
   "name.addPhoto": "Lisää kuva",

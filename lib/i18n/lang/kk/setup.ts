@@ -7,6 +7,8 @@ export const kk: Translation<typeof en> = {
   "chats.text": "WhatsApp, Telegram, Messenger, Instagram немесе iMessage-тен чаттарды импорттаңыз. Олар соңынан соңына дейін шифрланған және барлық құрылғыларыңызда көрінеді.",
   "step.name": "Аты",
   "done.open": "Чаттарды ашу",
+  "done.title": "Бәрі дайын, {name}.",
+  "done.text": "Parley дайын. Мұның бәрін кейінірек Параметрлерде өзгертуге болады.",
   "name.title": "Адамдар сізді қалай атасын?",
   "name.text": "Чаттарда және қоңыраулар кезінде көрсетіледі.",
   "name.addPhoto": "Сурет қосу",

@@ -7,6 +7,8 @@ export const fa: Translation<typeof en> = {
   "chats.text": "گفتگوها را از WhatsApp، Telegram، Messenger، Instagram یا iMessage وارد کنید. آن‌ها سرتاسر رمزنگاری می‌شوند و روی همه دستگاه‌های شما نمایش داده می‌شوند.",
   "step.name": "نام",
   "done.open": "باز کردن گفتگوها",
+  "done.title": "همه‌چیز آماده است، {name}.",
+  "done.text": "پارلی آماده است. هرکدام از این‌ها را بعداً در تنظیمات می‌توانید تغییر دهید.",
   "name.title": "مردم چه نامی شما را صدا بزنند؟",
   "name.text": "در گفتگوها و تماس‌ها نشان داده می‌شود.",
   "name.addPhoto": "افزودن عکس",

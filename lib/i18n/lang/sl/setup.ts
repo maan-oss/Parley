@@ -7,6 +7,8 @@ export const sl: Translation<typeof en> = {
   "chats.text": "Uvozite pogovore iz WhatsAppa, Telegrama, Messengerja, Instagrama ali iMessagea. Šifrirani so od konca do konca in prikazani na vseh vaših napravah.",
   "step.name": "Ime",
   "done.open": "Odpri klepete",
+  "done.title": "Vse je pripravljeno, {name}.",
+  "done.text": "Parley je pripravljen. Vse to lahko kasneje spremenite v nastavitvah.",
   "name.title": "Kako naj vas kličejo osebe?",
   "name.text": "Prikaže se v klepetih in klicih.",
   "name.addPhoto": "Dodaj fotografijo",

@@ -7,6 +7,8 @@ export const fil: Translation<typeof en> = {
   "chats.text": "Mag-import ng chat mula sa WhatsApp, Telegram, Messenger, Instagram o iMessage. Naka-end-to-end encrypt ang mga ito at lumalabas sa lahat ng iyong device.",
   "step.name": "Pangalan",
   "done.open": "Buksan ang mga chat",
+  "done.title": "Handa ka na, {name}.",
+  "done.text": "Handa na ang Parley. Mababago mo ang alinman dito mamaya sa Mga Setting.",
   "name.title": "Ano ang dapat itawag sa iyo ng mga tao?",
   "name.text": "Ipinapakita sa mga chat at tawag.",
   "name.addPhoto": "Magdagdag ng larawan",

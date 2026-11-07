@@ -7,6 +7,8 @@ export const th: Translation<typeof en> = {
   "chats.text": "นำเข้าแชตจาก WhatsApp, Telegram, Messenger, Instagram หรือ iMessage แชตเหล่านี้เข้ารหัสแบบ end-to-end และแสดงบนอุปกรณ์ทั้งหมดของคุณ",
   "step.name": "ชื่อ",
   "done.open": "เปิดแชท",
+  "done.title": "พร้อมแล้ว {name}",
+  "done.text": "Parley พร้อมใช้งานแล้ว คุณเปลี่ยนการตั้งค่าเหล่านี้ได้ภายหลังในการตั้งค่า",
   "name.title": "ให้คนอื่นเรียกคุณว่าอะไร",
   "name.text": "จะแสดงในแชทและการโทร",
   "name.addPhoto": "เพิ่มรูป",

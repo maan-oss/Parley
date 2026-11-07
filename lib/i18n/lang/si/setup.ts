@@ -7,6 +7,8 @@ export const si: Translation<typeof en> = {
   "chats.text": "WhatsApp, Telegram, Messenger, Instagram හෝ iMessage වෙතින් කථා ආයාත කරන්න. ඒවා අගින් අගටම සංකේතනය කර ඇති අතර ඔබේ සියලු උපාංගවල පෙන්වයි.",
   "step.name": "නම",
   "done.open": "චැට් විවෘත කරන්න",
+  "done.title": "සියල්ල සූදානම්, {name}.",
+  "done.text": "Parley සූදානම්. මේ ඕනෑම දෙයක් පසුව සැකසුම් වලින් වෙනස් කළ හැක.",
   "name.title": "මිනිසුන් ඔබව කුමක් ලෙස අමතන්නද?",
   "name.text": "චැට් සහ ඇමතුම් වල පෙන්වයි.",
   "name.addPhoto": "ඡායාරූපයක් එකතු කරන්න",
