@@ -2,6 +2,17 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/errors";
 
 export const ko: Translation<typeof en> = {
+  "billing.unavailable": "Parley Plus를 지금은 이용할 수 없어요.",
+  "billing.tooMany": "너무 많이 시도했어요. 잠시 기다렸다가 다시 시도해 주세요.",
+  "billing.alreadyPlus": "이미 Parley Plus를 이용 중이에요.",
+  "billing.badRequest": "해당 요금제는 이용할 수 없어요.",
+  "billing.forbidden": "요청이 차단됐어요. 페이지를 새로고침한 뒤 다시 시도해 주세요.",
+  "billing.sessionInvalid": "그 결제를 확인하지 못했어요. Parley Plus에서 다시 시도해 주세요.",
+  "billing.sessionNotFound": "계정에서 그 결제를 찾을 수 없어요.",
+  "billing.noSubscription": "관리할 Parley Plus 구독이 아직 없어요.",
+  "billing.stripeFailed": "결제를 시작하지 못했어요. 요금은 청구되지 않았어요. 잠시 후 다시 시도해 주세요.",
+  "billing.cancelFailed": "Parley Plus 구독을 해지하지 못해서 계정은 삭제되지 않았어요. 잠시 후 다시 시도해 주세요.",
+  "plus.required": "프리미엄 배경화면은 Parley Plus가 필요해요.",
   "contacts.messagesRefused": "{name}님은 나에게서 새 채팅을 받지 않고 있어요.",
   "contacts.noNumbers": "전화번호가 있는 연락처를 하나 이상 선택하세요.",
   "contacts.tooMany": "한 번에 최대 {max}명까지 선택할 수 있어요.",

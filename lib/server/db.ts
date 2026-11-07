@@ -1138,6 +1138,33 @@ export const SCHEMA = `
   ALTER TABLE communities ADD COLUMN IF NOT EXISTS name_cipher TEXT;
   ALTER TABLE communities ADD COLUMN IF NOT EXISTS description_cipher TEXT;
 
+  -- Parley Plus (lib/server/billing.ts). One Stripe customer per account. The subscriptions Stripe reports for it, each with the
+  -- newest state seen (by Stripe's event time) and the time it started. Each webhook event handled, so a repeat is ignored.
+  CREATE TABLE IF NOT EXISTS billing_customers (
+    user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+    customer_id TEXT NOT NULL UNIQUE,
+    created_at BIGINT NOT NULL
+  );
+  CREATE TABLE IF NOT EXISTS subscriptions (
+    id TEXT PRIMARY KEY,
+    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    customer_id TEXT NOT NULL,
+    price_id TEXT NOT NULL,
+    billing_interval TEXT NOT NULL,
+    status TEXT NOT NULL,
+    period_end BIGINT NOT NULL,
+    cancel_at_end BOOLEAN NOT NULL DEFAULT FALSE,
+    started BIGINT NOT NULL,
+    event_created BIGINT NOT NULL,
+    updated_at BIGINT NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS subscriptions_user ON subscriptions(user_id);
+  CREATE TABLE IF NOT EXISTS billing_events (
+    id TEXT PRIMARY KEY,
+    type TEXT NOT NULL,
+    at BIGINT NOT NULL
+  );
+
 `;
 
 let migrated: Promise<void> | undefined;

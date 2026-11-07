@@ -2,6 +2,17 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/errors";
 
 export const hi: Translation<typeof en> = {
+  "billing.unavailable": "Parley Plus अभी उपलब्ध नहीं है।",
+  "billing.tooMany": "बहुत ज़्यादा प्रयास हो गए हैं। एक मिनट रुकें, फिर दोबारा कोशिश करें।",
+  "billing.alreadyPlus": "आपके पास पहले से Parley Plus है।",
+  "billing.badRequest": "यह प्लान उपलब्ध नहीं है।",
+  "billing.forbidden": "यह अनुरोध रोक दिया गया। पेज दोबारा लोड करें और फिर कोशिश करें।",
+  "billing.sessionInvalid": "हम वह भुगतान जाँच नहीं सके। Parley Plus से फिर से कोशिश करें।",
+  "billing.sessionNotFound": "आपके अकाउंट में वह भुगतान नहीं मिला।",
+  "billing.noSubscription": "आपके पास अभी कोई Parley Plus सब्सक्रिप्शन नहीं है जिसे मैनेज किया जा सके।",
+  "billing.stripeFailed": "भुगतान शुरू नहीं हो सका। कोई शुल्क नहीं लिया गया। थोड़ी देर बाद फिर कोशिश करें।",
+  "billing.cancelFailed": "हम आपका Parley Plus सब्सक्रिप्शन रद्द नहीं कर सके, इसलिए आपका अकाउंट डिलीट नहीं हुआ। थोड़ी देर बाद फिर कोशिश करें।",
+  "plus.required": "प्रीमियम वॉलपेपर के लिए Parley Plus चाहिए।",
   "contacts.messagesRefused": "{name} आपसे नई चैट स्वीकार नहीं कर रहे।",
   "contacts.noNumbers": "कम से कम एक ऐसा संपर्क चुनें जिसका फ़ोन नंबर हो।",
   "contacts.tooMany": "एक बार में अधिकतम {max} संपर्क चुनें।",

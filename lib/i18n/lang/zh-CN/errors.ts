@@ -2,6 +2,17 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/errors";
 
 export const zhCN: Translation<typeof en> = {
+  "billing.unavailable": "Parley Plus 目前不可用。",
+  "billing.tooMany": "尝试次数过多。请等待一分钟后再试。",
+  "billing.alreadyPlus": "你已经拥有 Parley Plus。",
+  "billing.badRequest": "该方案不可用。",
+  "billing.forbidden": "该请求已被拦截。请重新加载页面后再试。",
+  "billing.sessionInvalid": "无法验证该笔付款。请从 Parley Plus 重新尝试。",
+  "billing.sessionNotFound": "在你的账户中找不到该笔付款。",
+  "billing.noSubscription": "你还没有可以管理的 Parley Plus 订阅。",
+  "billing.stripeFailed": "无法开始付款。未收取任何费用。请稍后再试。",
+  "billing.cancelFailed": "无法取消你的 Parley Plus 订阅，因此你的账户未被删除。请稍后再试。",
+  "plus.required": "高级聊天主题需要 Parley Plus。",
   "contacts.messagesRefused": "{name} 目前不接受你发来的新聊天。",
   "contacts.noNumbers": "请至少选择一位有电话号码的联系人。",
   "contacts.tooMany": "一次最多选择 {max} 位联系人。",

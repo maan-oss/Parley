@@ -2,6 +2,17 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/errors";
 
 export const da: Translation<typeof en> = {
+  "billing.unavailable": "Parley Plus er ikke tilgængelig lige nu.",
+  "billing.tooMany": "Der er gjort for mange forsøg. Vent et minut, og prøv igen.",
+  "billing.alreadyPlus": "Du har allerede Parley Plus.",
+  "billing.badRequest": "Det abonnement er ikke tilgængeligt.",
+  "billing.forbidden": "Anmodningen blev blokeret. Genindlæs siden, og prøv igen.",
+  "billing.sessionInvalid": "Vi kunne ikke kontrollere den betaling. Prøv igen fra Parley Plus.",
+  "billing.sessionNotFound": "Vi kunne ikke finde den betaling på din konto.",
+  "billing.noSubscription": "Du har endnu ikke et Parley Plus-abonnement at administrere.",
+  "billing.stripeFailed": "Betalingen kunne ikke startes. Der blev ikke opkrævet noget. Prøv igen om lidt.",
+  "billing.cancelFailed": "Vi kunne ikke annullere dit Parley Plus-abonnement, så din konto blev ikke slettet. Prøv igen om lidt.",
+  "plus.required": "Premium-baggrunde kræver Parley Plus.",
   "contacts.messagesRefused": "{name} tager ikke nye chats fra dig.",
   "contacts.noNumbers": "Vælg mindst én kontakt med et telefonnummer.",
   "contacts.tooMany": "Vælg op til {max} kontakter ad gangen.",

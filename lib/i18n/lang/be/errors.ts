@@ -2,6 +2,17 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/errors";
 
 export const be: Translation<typeof en> = {
+  "billing.unavailable": "Parley Plus зараз недаступны.",
+  "billing.tooMany": "Занадта шмат спроб. Пачакайце хвіліну і паспрабуйце яшчэ раз.",
+  "billing.alreadyPlus": "У вас ужо ёсць Parley Plus.",
+  "billing.badRequest": "Гэты тарыф недаступны.",
+  "billing.forbidden": "Гэты запыт быў заблакаваны. Перазагрузіце старонку і паспрабуйце яшчэ раз.",
+  "billing.sessionInvalid": "Не ўдалося праверыць гэты плацёж. Паспрабуйце яшчэ раз з Parley Plus.",
+  "billing.sessionNotFound": "Не ўдалося знайсці гэты плацёж у вашым уліковым запісе.",
+  "billing.noSubscription": "У вас пакуль няма падпіскі Parley Plus для кіравання.",
+  "billing.stripeFailed": "Не ўдалося пачаць плацёж. Нічога не спісана. Паспрабуйце праз некалькі хвілін.",
+  "billing.cancelFailed": "Не ўдалося скасаваць вашу падпіску Parley Plus, таму ваш уліковы запіс не быў выдалены. Паспрабуйце праз некалькі хвілін.",
+  "plus.required": "Для прэміум-шпалер патрэбны Parley Plus.",
   "contacts.messagesRefused": "{name} не прымае ад вас новых чатаў.",
   "contacts.noNumbers": "Абярыце хаця б адзін кантакт з нумарам тэлефона.",
   "contacts.tooMany": "Абярыце не больш за {max} кантактаў за раз.",

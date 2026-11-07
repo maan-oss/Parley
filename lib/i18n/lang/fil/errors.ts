@@ -2,6 +2,17 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/errors";
 
 export const fil: Translation<typeof en> = {
+  "billing.unavailable": "Hindi available ang Parley Plus ngayon.",
+  "billing.tooMany": "Sobra-sobra na ang mga pagsubok. Maghintay ng isang minuto, saka subukan ulit.",
+  "billing.alreadyPlus": "Mayroon ka nang Parley Plus.",
+  "billing.badRequest": "Hindi available ang planong iyon.",
+  "billing.forbidden": "Na-block ang request na iyon. I-reload ang page at subukan ulit.",
+  "billing.sessionInvalid": "Hindi namin ma-check ang payment na iyon. Subukan ulit mula sa Parley Plus.",
+  "billing.sessionNotFound": "Hindi namin mahanap ang payment na iyon sa account mo.",
+  "billing.noSubscription": "Wala ka pang subscription sa Parley Plus na puwedeng pamahalaan.",
+  "billing.stripeFailed": "Hindi masimulan ang payment. Walang na-charge. Subukan ulit maya-maya.",
+  "billing.cancelFailed": "Hindi namin nakansela ang subscription mo sa Parley Plus, kaya hindi nabura ang account mo. Subukan ulit maya-maya.",
+  "plus.required": "Kailangan ng Parley Plus para sa mga premium wallpaper.",
   "contacts.messagesRefused": "Hindi tumatanggap ng bagong chat mula sa iyo si {name}.",
   "contacts.noNumbers": "Pumili ng kahit isang contact na may numero ng telepono.",
   "contacts.tooMany": "Pumili ng hanggang {max} contact sa isang pagkakataon.",

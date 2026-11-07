@@ -2,6 +2,17 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/errors";
 
 export const kk: Translation<typeof en> = {
+  "billing.unavailable": "Parley Plus қазір қолжетімді емес.",
+  "billing.tooMany": "Тым көп әрекет жасалды. Бір минут күтіп, қайта көріңіз.",
+  "billing.alreadyPlus": "Сізде Parley Plus бар.",
+  "billing.badRequest": "Бұл тариф қолжетімді емес.",
+  "billing.forbidden": "Бұл сұраныс бөгелді. Бетті қайта жүктеп, қайта көріңіз.",
+  "billing.sessionInvalid": "Бұл төлемді тексере алмадық. Parley Plus бөлімінен қайта көріңіз.",
+  "billing.sessionNotFound": "Бұл төлемді аккаунтыңыздан таба алмадық.",
+  "billing.noSubscription": "Сізде басқаруға болатын Parley Plus жазылымы әлі жоқ.",
+  "billing.stripeFailed": "Төлемді бастау мүмкін болмады. Ақша алынған жоқ. Сәлден кейін қайта көріңіз.",
+  "billing.cancelFailed": "Parley Plus жазылымыңызды болдырмай алмадық, сондықтан аккаунтыңыз жойылмады. Сәлден кейін қайта көріңіз.",
+  "plus.required": "Премиум фондар Parley Plus-ты қажет етеді.",
   "contacts.messagesRefused": "{name} сізден жаңа чаттарды қабылдамайды.",
   "contacts.noNumbers": "Телефон нөмірі бар кем дегенде бір контакт таңдаңыз.",
   "contacts.tooMany": "Бір уақытта {max} контактіге дейін таңдаңыз.",

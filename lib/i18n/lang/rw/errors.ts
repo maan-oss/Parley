@@ -2,6 +2,17 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/errors";
 
 export const rw: Translation<typeof en> = {
+  "billing.unavailable": "Parley Plus ntiboneka ubu.",
+  "billing.tooMany": "Wagerageje inshuro nyinshi. Tegereza umunota umwe, hanyuma ugerageze nanone.",
+  "billing.alreadyPlus": "Usanzwe ufite Parley Plus.",
+  "billing.badRequest": "Iyo gahunda ntiboneka.",
+  "billing.forbidden": "Icyo gisabwa cyahagaritswe. Ongera upakire urupapuro, hanyuma ugerageze nanone.",
+  "billing.sessionInvalid": "Ntitwashoboye kugenzura icyo kwishyura. Ongera ugerageze uvuye muri Parley Plus.",
+  "billing.sessionNotFound": "Ntitwabashije kubona icyo kwishyura kuri konti yawe.",
+  "billing.noSubscription": "Ntabwo ufite ikiguzi cya Parley Plus cyo gucunga.",
+  "billing.stripeFailed": "Kwishyura ntibyashobotse gutangira. Nta mafaranga yakuweho. Ongera ugerageze mu kanya.",
+  "billing.cancelFailed": "Ntitwashoboye guhagarika ikiguzi cyawe cya Parley Plus, bityo konti yawe ntiyasibwe. Ongera ugerageze mu kanya.",
+  "plus.required": "Amafoto y’inyuma yihariye asaba Parley Plus.",
   "contacts.messagesRefused": "{name} ntiyemera kukwandikira ibiganiro bishya.",
   "contacts.noNumbers": "Hitamo byibura umuntu umwe ufite nimero ya telefoni.",
   "contacts.tooMany": "Hitamo abantu bagera kuri {max} icyarimwe.",

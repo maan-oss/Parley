@@ -2,6 +2,17 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/errors";
 
 export const lv: Translation<typeof en> = {
+  "billing.unavailable": "Parley Plus pašlaik nav pieejams.",
+  "billing.tooMany": "Pārāk daudz mēģinājumu. Uzgaidiet minūti un mēģiniet vēlreiz.",
+  "billing.alreadyPlus": "Jums jau ir Parley Plus.",
+  "billing.badRequest": "Šis plāns nav pieejams.",
+  "billing.forbidden": "Šis pieprasījums tika bloķēts. Pārlādējiet lapu un mēģiniet vēlreiz.",
+  "billing.sessionInvalid": "Mēs nevarējām pārbaudīt šo maksājumu. Mēģiniet vēlreiz no Parley Plus.",
+  "billing.sessionNotFound": "Mēs nevarējām atrast šo maksājumu jūsu kontā.",
+  "billing.noSubscription": "Jums vēl nav Parley Plus abonementa, ko pārvaldīt.",
+  "billing.stripeFailed": "Maksājumu nevarēja sākt. Nekas nav iekasēts. Mēģiniet vēlreiz pēc brīža.",
+  "billing.cancelFailed": "Mēs nevarējām atcelt jūsu Parley Plus abonementu, tāpēc jūsu konts netika dzēsts. Mēģiniet vēlreiz pēc brīža.",
+  "plus.required": "Premium fona attēliem nepieciešams Parley Plus.",
   "contacts.messagesRefused": "{name} nepieņem no jums jaunas tērzēšanas.",
   "contacts.noNumbers": "Izvēlieties vismaz vienu kontaktu ar tālruņa numuru.",
   "contacts.tooMany": "Vienlaikus izvēlieties līdz {max} kontaktiem.",

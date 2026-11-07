@@ -2,6 +2,17 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/errors";
 
 export const bg: Translation<typeof en> = {
+  "billing.unavailable": "Parley Plus в момента не е наличен.",
+  "billing.tooMany": "Направени са твърде много опити. Изчакайте минута и опитайте отново.",
+  "billing.alreadyPlus": "Вече имате Parley Plus.",
+  "billing.badRequest": "Този план не е наличен.",
+  "billing.forbidden": "Заявката беше блокирана. Презаредете страницата и опитайте отново.",
+  "billing.sessionInvalid": "Не успяхме да проверим това плащане. Опитайте отново от Parley Plus.",
+  "billing.sessionNotFound": "Не успяхме да намерим това плащане в акаунта ви.",
+  "billing.noSubscription": "Все още нямате абонамент за Parley Plus, който да управлявате.",
+  "billing.stripeFailed": "Плащането не можа да започне. Нищо не е таксувано. Опитайте отново след малко.",
+  "billing.cancelFailed": "Не успяхме да отменим абонамента ви за Parley Plus, затова акаунтът ви не е изтрит. Опитайте отново след малко.",
+  "plus.required": "Премиум тапетите изискват Parley Plus.",
   "contacts.messagesRefused": "{name} не приема нови чатове от вас.",
   "contacts.noNumbers": "Изберете поне един контакт с телефонен номер.",
   "contacts.tooMany": "Изберете до {max} контакта наведнъж.",

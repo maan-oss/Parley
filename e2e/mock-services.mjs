@@ -1,5 +1,5 @@
-// Stand-ins for the outside services Meet people, translation and GIF search use, so the end-to-end tests don't need
-// the internet. Start it before the server and point the server at it:
+// Stand-ins for the outside services Meet people, translation, GIF search and Parley Plus's Stripe use, so the end-to-end tests
+// don't need the internet. Start it before the server and point the server at it:
 //
 //   node e2e/mock-services.mjs &
 //   PARLEY_GEOCODER_URL=http://localhost:3199 PARLEY_TRANSLATE_URL=http://localhost:3199 \
@@ -17,6 +17,7 @@
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
+import { stripeStand } from "./mock-stripe.mjs";
 
 const PORT = Number(process.env.MOCK_PORT ?? 3199);
 
@@ -71,6 +72,9 @@ const readBody = (req) =>
 
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url ?? "/", `http://localhost:${PORT}`);
+
+  // Stripe's stand-in for Parley Plus (e2e/mock-stripe.mjs): its API, its checkout and portal pages, and its test controls.
+  if (url.pathname.startsWith("/__stripe")) return stripeStand(req, res, url, await readBody(req));
 
   if (url.pathname.startsWith("/v1/gifs/") || url.pathname.startsWith("/media/")) {
     giphyLog.push({

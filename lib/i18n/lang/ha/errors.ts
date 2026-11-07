@@ -2,6 +2,17 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/errors";
 
 export const ha: Translation<typeof en> = {
+  "billing.unavailable": "Parley Plus ba ya samuwa a yanzu.",
+  "billing.tooMany": "An yi yunƙuri da yawa. Jira minti ɗaya, sannan ka sake gwadawa.",
+  "billing.alreadyPlus": "Kana da Parley Plus tuni.",
+  "billing.badRequest": "Wannan tsari ba ya samuwa.",
+  "billing.forbidden": "An toshe wannan buƙata. Sake loda shafin kuma ka sake gwadawa.",
+  "billing.sessionInvalid": "Ba mu iya duba wannan biyan ba. Sake gwadawa daga Parley Plus.",
+  "billing.sessionNotFound": "Ba mu iya samun wannan biyan a asusunka ba.",
+  "billing.noSubscription": "Ba ka da biyan kuɗin Parley Plus da za ka sarrafa tukuna.",
+  "billing.stripeFailed": "Ba a iya fara biyan ba. Ba a cire kuɗi ba. Sake gwadawa nan ba da jimawa ba.",
+  "billing.cancelFailed": "Ba mu iya soke biyan kuɗin Parley Plus ɗinka ba, don haka ba a goge asusunka ba. Sake gwadawa nan ba da jimawa ba.",
+  "plus.required": "Fuskar bangon waya ta premium tana buƙatar Parley Plus.",
   "contacts.messagesRefused": "{name} ba ya karɓar sababbin hirarraki daga gare ku.",
   "contacts.noNumbers": "Zaɓi aƙalla abokin hulɗa ɗaya mai lambar waya.",
   "contacts.tooMany": "Zaɓi abokan hulɗa har {max} a lokaci ɗaya.",

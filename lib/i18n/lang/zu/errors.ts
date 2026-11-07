@@ -2,6 +2,17 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/errors";
 
 export const zu: Translation<typeof en> = {
+  "billing.unavailable": "I-Parley Plus ayitholakali manje.",
+  "billing.tooMany": "Uzame kakhulu. Linda umzuzu, bese uzama futhi.",
+  "billing.alreadyPlus": "Usuvele une-Parley Plus.",
+  "billing.badRequest": "Lolo hlelo alutholakali.",
+  "billing.forbidden": "Lesi sicelo sivinjiwe. Phinda ulayishe ikhasi bese uzama futhi.",
+  "billing.sessionInvalid": "Asikwazanga ukuhlola lokho kukhokha. Zama futhi kusuka ku-Parley Plus.",
+  "billing.sessionNotFound": "Asikwazanga ukuthola lokho kukhokha ku-akhawunti yakho.",
+  "billing.noSubscription": "Awunayo i-subscription ye-Parley Plus ongayiphatha okwamanje.",
+  "billing.stripeFailed": "Ukukhokha akukwazanga ukuqala. Akukho okushajiwe. Zama futhi ngemuva kwesikhashana.",
+  "billing.cancelFailed": "Asikwazanga ukukhansela i-subscription yakho ye-Parley Plus, ngakho i-akhawunti yakho ayikasulwa. Zama futhi ngemuva kwesikhashana.",
+  "plus.required": "Amathimu engxoxo ephrimiyamu adinga i-Parley Plus.",
   "contacts.messagesRefused": "U-{name} akakwamukeli izingxoxo ezintsha kuwe.",
   "contacts.noNumbers": "Khetha okungenani oxhumana naye oyedwa onenombolo yefoni.",
   "contacts.tooMany": "Khetha okungafika ku-{max} oxhumana nabo ngesikhathi esisodwa.",

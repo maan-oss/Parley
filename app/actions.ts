@@ -131,6 +131,7 @@ import { dropSessions } from "@/lib/server/bus";
 import { createGuest, deleteGuest, guestName, isGuestId } from "@/lib/server/guests";
 import { purgeVault } from "@/lib/server/vault";
 import { purgeBackups } from "@/lib/server/cloud-backup";
+import { closeBillingFor } from "@/lib/server/billing";
 import { MAX_PASSKEYS, beginRegistration, beginSignIn, finishRegistration, finishSignIn, passkeysOf, removePasskey, type PasskeyInfo } from "@/lib/server/passkeys";
 import type { AuthenticationResponseJSON, PublicKeyCredentialCreationOptionsJSON, PublicKeyCredentialRequestOptionsJSON, RegistrationResponseJSON } from "@simplewebauthn/server";
 import type { GroupKeyRow, SealedSignal } from "@/lib/protocol";
@@ -671,6 +672,9 @@ export async function deleteAccount(password: string): Promise<Result<{ next: st
     lastSeen: null,
     isMe: false,
   });
+  // Parley Plus first: its subscription is cancelled and its Stripe customer deleted. If Stripe can't be asked, the account stays,
+  // so that nothing keeps charging for an account that is gone.
+  if (!(await closeBillingFor(row.id))) return failure("billing.cancelFailed");
   // The account goes in one write: its groups are left, its contacts are told, its rows are removed and its copy is forgotten.
   const sessionIds = await tx(async () => {
     const ids = (await all<{ id: string }>("SELECT id FROM sessions WHERE user_id = ?", [row.id])).map((r) => r.id);

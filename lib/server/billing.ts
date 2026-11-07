@@ -1,0 +1,448 @@
+// Parley Plus on the server: Stripe Checkout to start a subscription, the Billing Portal to manage it, and the webhook that keeps
+// the subscriptions table true. Who has Plus is decided here from that table (plusFor). The rules are in lib/billing-rules.ts.
+//
+// Stripe is the source of truth for money. The webhook (signed, and deduplicated in the same transaction as the change it
+// makes) is what gives or takes Plus. The success page only asks Stripe, with our key, about the session the browser named,
+// and only for the signed-in person who started it. Nothing in a URL grants Plus.
+
+import { grantsPlus, isInterval, PAST_DUE_GRACE_MS, type Interval } from "../billing-rules";
+import { all, one, run, tx } from "./pg";
+import { encodeForm, safeStripeUrl } from "./stripe-form";
+import { verifyStripeSignature } from "./stripe-signature";
+
+export type Out<T extends object = object> = ({ ok: true } & T) | { ok: false; code: string; status: number };
+const fail = (code: string, status: number): { ok: false; code: string; status: number } => ({ ok: false, code, status });
+
+const DEFAULT_API = "https://api.stripe.com";
+
+export type BillingConfig = {
+  apiBase: string;
+  key: string;
+  live: boolean;
+  webhookSecret: string;
+  prices: Record<Interval, string>;
+  publicUrl: string;
+};
+
+// Billing is on only when every value is set. Without them nothing is offered and nothing is charged. A value that is set
+// but wrong throws, so a misconfigured server says so instead of quietly giving the wrong access.
+export function billingConfig(): BillingConfig | null {
+  const env = process.env;
+  const key = env.PARLEY_STRIPE_SECRET_KEY?.trim() ?? "";
+  const webhookSecret = env.PARLEY_STRIPE_WEBHOOK_SECRET?.trim() ?? "";
+  const monthly = env.PARLEY_STRIPE_PRICE_MONTHLY?.trim() ?? "";
+  const yearly = env.PARLEY_STRIPE_PRICE_YEARLY?.trim() ?? "";
+  const publicUrl = (env.PARLEY_PUBLIC_URL ?? "").trim().replace(/\/+$/, "");
+  if (!key || !webhookSecret || !monthly || !yearly || !publicUrl) return null;
+  if (!/^(sk|rk)_(live|test)_[A-Za-z0-9_]{8,200}$/.test(key)) throw new Error("PARLEY_STRIPE_SECRET_KEY is not a Stripe key");
+  if (!/^whsec_[A-Za-z0-9_]{8,200}$/.test(webhookSecret)) throw new Error("PARLEY_STRIPE_WEBHOOK_SECRET is not a Stripe webhook secret");
+  if (!/^price_[A-Za-z0-9_]{1,200}$/.test(monthly) || !/^price_[A-Za-z0-9_]{1,200}$/.test(yearly) || monthly === yearly) {
+    throw new Error("PARLEY_STRIPE_PRICE_MONTHLY and PARLEY_STRIPE_PRICE_YEARLY must be two different Stripe price ids");
+  }
+  const live = key.includes("_live_");
+  const apiBase = (env.PARLEY_STRIPE_API_BASE?.trim() || DEFAULT_API).replace(/\/+$/, "");
+  const url = new URL(apiBase);
+  if (apiBase !== DEFAULT_API) {
+    // Another host is for a test key only, and only on this machine or over https. A live key never leaves Stripe's own host.
+    const local = url.hostname === "127.0.0.1" || url.hostname === "localhost";
+    if (live || !key.includes("_test_") || (url.protocol !== "https:" && !(local && url.protocol === "http:"))) {
+      throw new Error("PARLEY_STRIPE_API_BASE can only be changed for a test key, and a live key always uses Stripe's own address");
+    }
+  }
+  return { apiBase, key, live, webhookSecret, prices: { monthly, yearly }, publicUrl };
+}
+
+export function billingEnabled(): boolean {
+  try {
+    return billingConfig() !== null;
+  } catch (err) {
+    console.error("billing: configuration is wrong", err instanceof Error ? err.message : "");
+    return false;
+  }
+}
+
+// ----- Stripe's REST API -----
+
+class StripeFailure extends Error {
+  constructor(
+    readonly status: number,
+    readonly code: string | undefined,
+  ) {
+    super(`stripe ${status}`);
+  }
+}
+
+async function stripe<T>(
+  cfg: BillingConfig,
+  method: "GET" | "POST" | "DELETE",
+  path: string,
+  params?: Record<string, unknown>,
+  options: { idempotencyKey?: string } = {},
+): Promise<T> {
+  const url = new URL(`${cfg.apiBase}${path}`);
+  const headers: Record<string, string> = { authorization: `Bearer ${cfg.key}`, "user-agent": "parley-billing" };
+  const init: RequestInit = { method, headers, redirect: "error", signal: AbortSignal.timeout(15_000) };
+  if (params) {
+    const body = encodeForm(params);
+    if (method === "GET") url.search = body;
+    else {
+      init.body = body;
+      headers["content-type"] = "application/x-www-form-urlencoded";
+    }
+  }
+  if (options.idempotencyKey) headers["idempotency-key"] = options.idempotencyKey;
+  const res = await fetch(url, init);
+  const json = (await res.json().catch(() => null)) as (T & { error?: { code?: string } }) | null;
+  if (!res.ok) throw new StripeFailure(res.status, json?.error?.code);
+  return json as T;
+}
+
+type StripeItem = { price?: { id?: string }; current_period_end?: number };
+export type StripeSubscription = {
+  id: string;
+  object?: string;
+  customer: string;
+  status: string;
+  created: number;
+  livemode: boolean;
+  current_period_end?: number;
+  cancel_at_period_end?: boolean;
+  metadata?: Record<string, string>;
+  items?: { data?: StripeItem[] };
+};
+type StripeEvent = { id: string; type: string; created: number; livemode: boolean; data?: { object?: unknown } };
+type StripeCheckoutSession = {
+  id: string;
+  mode?: string;
+  status?: string;
+  client_reference_id?: string | null;
+  customer?: string | null;
+  subscription?: string | StripeSubscription | null;
+  url?: string | null;
+  livemode?: boolean;
+};
+
+const SUBSCRIPTION_EVENTS = new Set(["customer.subscription.created", "customer.subscription.updated", "customer.subscription.deleted"]);
+const SESSION_ID = /^cs_(test|live)_[A-Za-z0-9]{8,200}$/;
+function logFailure(where: string, err: unknown): void {
+  if (err instanceof StripeFailure) console.error(`billing: ${where} failed (Stripe ${err.status}${err.code ? ` ${err.code}` : ""})`);
+  else console.error(`billing: ${where} failed`, err instanceof Error ? err.name : "");
+}
+
+// Cancelling something Stripe no longer has is done already, so a 404 is not an error here.
+async function cancelQuietly(cfg: BillingConfig, subscriptionId: string): Promise<void> {
+  try {
+    await stripe(cfg, "DELETE", `/v1/subscriptions/${subscriptionId}`, { invoice_now: false, prorate: false });
+  } catch (err) {
+    if (!(err instanceof StripeFailure && err.status === 404)) throw err;
+  }
+}
+
+// ----- Limits -----
+
+// A short, per-process limit on starting checkouts and portals. Stripe's own idempotency keys already stop double charges; this
+// stops one account from making a flood of Stripe calls.
+const recent = new Map<string, number[]>();
+function rateOk(key: string, limit = 12, windowMs = 60_000): boolean {
+  const now = Date.now();
+  if (recent.size > 50_000) recent.clear();
+  const hits = (recent.get(key) ?? []).filter((t) => now - t < windowMs);
+  if (hits.length >= limit) {
+    recent.set(key, hits);
+    return false;
+  }
+  hits.push(now);
+  recent.set(key, hits);
+  return true;
+}
+
+// ----- Prices (shown in the app; Stripe holds them) -----
+
+export type PriceView = { amount: number; currency: string; interval: Interval };
+let priceCache: { at: number; value: { monthly: PriceView; yearly: PriceView } } | null = null;
+let priceFailedAt = 0;
+const PRICE_TTL_MS = 3_600_000;
+const PRICE_RETRY_MS = 60_000;
+
+async function priceOf(cfg: BillingConfig, id: string, interval: Interval): Promise<PriceView> {
+  const p = await stripe<{
+    id: string;
+    active?: boolean;
+    currency?: string;
+    unit_amount?: number | null;
+    type?: string;
+    livemode?: boolean;
+    recurring?: { interval?: string; interval_count?: number } | null;
+  }>(cfg, "GET", `/v1/prices/${encodeURIComponent(id)}`);
+  const want = interval === "monthly" ? "month" : "year";
+  if (
+    p.id !== id ||
+    p.active !== true ||
+    p.type !== "recurring" ||
+    p.livemode !== cfg.live ||
+    p.recurring?.interval !== want ||
+    (p.recurring.interval_count ?? 1) !== 1 ||
+    typeof p.currency !== "string" ||
+    typeof p.unit_amount !== "number"
+  ) {
+    throw new Error(`price ${interval} is not a live monthly or yearly price`);
+  }
+  return { amount: p.unit_amount, currency: p.currency.toUpperCase(), interval };
+}
+
+// The prices Stripe reports, cached for an hour. If Stripe can't be asked, the last good prices are shown; if there are none,
+// the caller shows that prices are unavailable.
+export async function publicPrices(): Promise<{ monthly: PriceView; yearly: PriceView } | null> {
+  const cfg = billingConfig();
+  if (!cfg) return null;
+  const now = Date.now();
+  if (priceCache && now - priceCache.at < PRICE_TTL_MS) return priceCache.value;
+  if (now - priceFailedAt < PRICE_RETRY_MS) return priceCache?.value ?? null;
+  try {
+    const [monthly, yearly] = await Promise.all([priceOf(cfg, cfg.prices.monthly, "monthly"), priceOf(cfg, cfg.prices.yearly, "yearly")]);
+    priceCache = { at: now, value: { monthly, yearly } };
+    return priceCache.value;
+  } catch (err) {
+    priceFailedAt = now;
+    logFailure("prices", err);
+    return priceCache?.value ?? null;
+  }
+}
+
+// ----- Who has Plus -----
+
+type GrantRow = { id: string; billing_interval: string; status: string; period_end: number; cancel_at_end: boolean };
+
+async function grantFor(userId: string, now: number): Promise<GrantRow | undefined> {
+  const rows = await all<GrantRow>(
+    "SELECT id, billing_interval, status, period_end, cancel_at_end FROM subscriptions WHERE user_id = ? AND period_end > ? ORDER BY period_end DESC LIMIT 5",
+    [userId, now - PAST_DUE_GRACE_MS],
+  );
+  return rows.find((r) => grantsPlus({ status: r.status, periodEnd: Number(r.period_end), cancelAtEnd: r.cancel_at_end }, now));
+}
+
+// Whether the account has Plus right now. The chat and settings checks use this; it reads only our own table.
+export async function plusFor(userId: string, now = Date.now()): Promise<boolean> {
+  return (await grantFor(userId, now)) !== undefined;
+}
+
+export type StatusView = { enabled: boolean; plus: boolean; interval?: Interval; status?: string; endsAt?: number; cancelAtEnd?: boolean };
+
+export async function statusFor(userId: string, now = Date.now()): Promise<StatusView> {
+  const enabled = billingEnabled();
+  const row = await grantFor(userId, now);
+  if (!row || !isInterval(row.billing_interval)) return { enabled, plus: false };
+  return { enabled, plus: true, interval: row.billing_interval, status: row.status, endsAt: Number(row.period_end), cancelAtEnd: row.cancel_at_end };
+}
+
+// ----- Checkout -----
+
+async function customerFor(cfg: BillingConfig, userId: string): Promise<string> {
+  const have = await one<{ customer_id: string }>("SELECT customer_id FROM billing_customers WHERE user_id = ?", [userId]);
+  if (have) return have.customer_id;
+  // The same idempotency key returns the same customer if this runs twice, so a retry never makes a second one.
+  const created = await stripe<{ id: string }>(cfg, "POST", "/v1/customers", { metadata: { userId } }, { idempotencyKey: `customer:${userId}` });
+  await run("INSERT INTO billing_customers (user_id, customer_id, created_at) VALUES (?, ?, ?) ON CONFLICT (user_id) DO NOTHING", [userId, created.id, Date.now()]);
+  const row = await one<{ customer_id: string }>("SELECT customer_id FROM billing_customers WHERE user_id = ?", [userId]);
+  if (!row) throw new Error("customer row missing after insert");
+  return row.customer_id;
+}
+
+export async function startCheckout(userId: string, plan: Interval): Promise<Out<{ url: string }>> {
+  const cfg = billingConfig();
+  if (!cfg) return fail("billing.unavailable", 503);
+  if (!rateOk(`checkout:${userId}`)) return fail("billing.tooMany", 429);
+  try {
+    return await tx(async () => {
+      // One checkout at a time per account, so two taps can't start two subscriptions.
+      await run("SELECT pg_advisory_xact_lock(hashtext(?))", [`billing:${userId}`]);
+      if (await plusFor(userId)) return fail("billing.alreadyPlus", 409);
+      const customer = await customerFor(cfg, userId);
+      // One key per account, plan and minute: a double tap gets the same session, and a later attempt gets a new one.
+      const minute = Math.floor(Date.now() / 60_000);
+      const session = await stripe<StripeCheckoutSession>(
+        cfg,
+        "POST",
+        "/v1/checkout/sessions",
+        {
+          mode: "subscription",
+          customer,
+          client_reference_id: userId,
+          line_items: [{ price: cfg.prices[plan], quantity: 1 }],
+          subscription_data: { metadata: { userId } },
+          success_url: `${cfg.publicUrl}/settings/plus?checkout=success&session={CHECKOUT_SESSION_ID}`,
+          cancel_url: `${cfg.publicUrl}/settings/plus?checkout=cancelled`,
+          allow_promotion_codes: false,
+        },
+        { idempotencyKey: `checkout:${userId}:${plan}:${minute}` },
+      );
+      if (typeof session.url !== "string" || !safeStripeUrl(cfg, session.url)) return fail("billing.stripeFailed", 502);
+      return { ok: true, url: session.url };
+    });
+  } catch (err) {
+    logFailure("checkout", err);
+    return fail("billing.stripeFailed", 502);
+  }
+}
+
+// The success page asks: did the session the browser named belong to this person, and is its subscription live? It is
+// answered from Stripe, and the result is applied only if the session is theirs.
+export async function syncCheckout(userId: string, sessionId: string): Promise<Out<{ plus: boolean; pending: boolean }>> {
+  if (!SESSION_ID.test(sessionId)) return fail("billing.sessionInvalid", 400);
+  const cfg = billingConfig();
+  if (!cfg) return fail("billing.unavailable", 503);
+  if (!rateOk(`sync:${userId}`, 30)) return fail("billing.tooMany", 429);
+  try {
+    const session = await stripe<StripeCheckoutSession>(cfg, "GET", `/v1/checkout/sessions/${sessionId}`, { expand: ["subscription"] });
+    // Someone else's session, or one that isn't a subscription, reads as not found: nothing about it is revealed.
+    if (session.client_reference_id !== userId || session.mode !== "subscription" || session.livemode !== cfg.live) {
+      return fail("billing.sessionNotFound", 404);
+    }
+    const sub = await subscriptionOf(cfg, session.subscription);
+    if (session.status !== "complete" || !sub) return { ok: true, plus: await plusFor(userId), pending: true };
+    // The time of this look is the newest state we have, so a webhook for an earlier change can't undo it.
+    await tx(() => applySubscription(cfg, sub, Math.floor(Date.now() / 1000)));
+    return { ok: true, plus: await plusFor(userId), pending: false };
+  } catch (err) {
+    if (err instanceof StripeFailure && err.status === 404) return fail("billing.sessionNotFound", 404);
+    logFailure("sync", err);
+    return fail("billing.stripeFailed", 502);
+  }
+}
+
+async function subscriptionOf(cfg: BillingConfig, value: string | StripeSubscription | null | undefined): Promise<StripeSubscription | null> {
+  if (!value) return null;
+  if (typeof value === "object") return value;
+  if (!/^sub_[A-Za-z0-9_]{1,200}$/.test(value)) return null;
+  return stripe<StripeSubscription>(cfg, "GET", `/v1/subscriptions/${value}`);
+}
+
+// ----- Manage: the Billing Portal (card, invoices, cancel) -----
+
+export async function portalFor(userId: string): Promise<Out<{ url: string }>> {
+  const cfg = billingConfig();
+  if (!cfg) return fail("billing.unavailable", 503);
+  if (!rateOk(`portal:${userId}`)) return fail("billing.tooMany", 429);
+  const row = await one<{ customer_id: string }>("SELECT customer_id FROM billing_customers WHERE user_id = ?", [userId]);
+  if (!row) return fail("billing.noSubscription", 404);
+  try {
+    const session = await stripe<{ url?: string }>(cfg, "POST", "/v1/billing_portal/sessions", {
+      customer: row.customer_id,
+      return_url: `${cfg.publicUrl}/settings/plus`,
+    });
+    if (typeof session.url !== "string" || !safeStripeUrl(cfg, session.url)) return fail("billing.stripeFailed", 502);
+    return { ok: true, url: session.url };
+  } catch (err) {
+    logFailure("portal", err);
+    return fail("billing.stripeFailed", 502);
+  }
+}
+
+// ----- Webhooks -----
+
+// Stripe's events, handled once each. Returns the HTTP status to answer with: 200 when done (or already done), 400 for a bad
+// signature or body, 500 when the change failed (Stripe sends the event again).
+export async function handleWebhook(raw: string, signature: string | null): Promise<number> {
+  const cfg = billingConfig();
+  if (!cfg) return 503;
+  if (!verifyStripeSignature(raw, signature, cfg.webhookSecret, Date.now())) return 400;
+  let event: StripeEvent;
+  try {
+    event = JSON.parse(raw) as StripeEvent;
+  } catch {
+    return 400;
+  }
+  if (!event || typeof event.id !== "string" || typeof event.type !== "string" || !Number.isFinite(event.created)) return 400;
+  // A test event sent to the live endpoint (or the reverse) is acknowledged and not applied.
+  if (event.livemode !== cfg.live) return 200;
+  try {
+    await tx(async () => {
+      // The event's record and its change are one transaction: if the change fails, the record goes too, and the retry runs it.
+      const fresh = await one<{ id: string }>("INSERT INTO billing_events (id, type, at) VALUES (?, ?, ?) ON CONFLICT (id) DO NOTHING RETURNING id", [
+        event.id,
+        event.type,
+        Date.now(),
+      ]);
+      if (!fresh) return;
+      if (SUBSCRIPTION_EVENTS.has(event.type)) {
+        const sub = event.data?.object as StripeSubscription | undefined;
+        if (sub && typeof sub.id === "string" && sub.object === "subscription") await applySubscription(cfg, sub, event.created);
+      }
+    });
+    return 200;
+  } catch (err) {
+    logFailure("webhook", err);
+    return 500;
+  }
+}
+
+// Writes what Stripe says about one subscription, but only for an account we know and only for a plan we sell. Runs inside a
+// transaction. An older event never overwrites a newer one (by Stripe's event time). If the account ends up with two live
+// subscriptions, the one started first is kept and the other is cancelled, and that is logged for a refund.
+async function applySubscription(cfg: BillingConfig, sub: StripeSubscription, eventCreated: number): Promise<void> {
+  if (sub.livemode !== cfg.live) return;
+  const link = await one<{ user_id: string }>("SELECT user_id FROM billing_customers WHERE customer_id = ?", [sub.customer]);
+  if (!link) return;
+  if (sub.metadata?.userId !== undefined && sub.metadata.userId !== link.user_id) return;
+  if (!(await one("SELECT 1 AS present FROM users WHERE id = ?", [link.user_id]))) return;
+  // One price, and it is one of ours. Anything else grants nothing.
+  const items = sub.items?.data ?? [];
+  if (items.length !== 1) return;
+  const priceId = items[0].price?.id ?? "";
+  const interval: Interval | null = priceId === cfg.prices.monthly ? "monthly" : priceId === cfg.prices.yearly ? "yearly" : null;
+  if (!interval) return;
+  const periodEnd = Number(sub.current_period_end ?? items[0].current_period_end ?? 0) * 1000;
+  const now = Date.now();
+  await run(
+    `INSERT INTO subscriptions (id, user_id, customer_id, price_id, billing_interval, status, period_end, cancel_at_end, started, event_created, updated_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+     ON CONFLICT (id) DO UPDATE SET price_id = EXCLUDED.price_id, billing_interval = EXCLUDED.billing_interval, status = EXCLUDED.status,
+       period_end = EXCLUDED.period_end, cancel_at_end = EXCLUDED.cancel_at_end, event_created = EXCLUDED.event_created, updated_at = EXCLUDED.updated_at
+     WHERE subscriptions.event_created <= EXCLUDED.event_created`,
+    [sub.id, link.user_id, sub.customer, priceId, interval, sub.status, periodEnd, sub.cancel_at_period_end === true, Number(sub.created), eventCreated, now],
+  );
+  const live = await all<{ id: string }>(
+    "SELECT id FROM subscriptions WHERE user_id = ? AND status IN ('active', 'trialing') AND period_end > ? ORDER BY started ASC, id ASC",
+    [link.user_id, now],
+  );
+  for (const extra of live.slice(1)) {
+    await cancelQuietly(cfg, extra.id);
+    await run("UPDATE subscriptions SET status = 'canceled', updated_at = ? WHERE id = ?", [now, extra.id]);
+    await run("INSERT INTO billing_events (id, type, at) VALUES (?, ?, ?) ON CONFLICT (id) DO NOTHING", [`duplicate:${extra.id}`, "duplicate.cancelled", now]);
+    console.warn(`billing: cancelled a duplicate subscription (${extra.id}); check it for a refund`);
+  }
+}
+
+// ----- Account deletion -----
+
+// Before an account is deleted: cancel its subscriptions and delete its Stripe customer, so nothing keeps charging it. Returns
+// false if Stripe couldn't be asked; the deletion then stops, so no one is charged for an account that no longer exists.
+export async function closeBillingFor(userId: string): Promise<boolean> {
+  const row = await one<{ customer_id: string }>("SELECT customer_id FROM billing_customers WHERE user_id = ?", [userId]);
+  if (!row) return true;
+  const cfg = billingConfig();
+  if (!cfg) return false;
+  try {
+    let after: string | undefined;
+    for (let page = 0; page < 100; page++) {
+      const list = await stripe<{ data: StripeSubscription[]; has_more: boolean }>(cfg, "GET", "/v1/subscriptions", {
+        customer: row.customer_id,
+        status: "all",
+        limit: 100,
+        starting_after: after,
+      });
+      for (const s of list.data) if (s.status !== "canceled" && s.status !== "incomplete_expired") await cancelQuietly(cfg, s.id);
+      if (!list.has_more || list.data.length === 0) break;
+      after = list.data[list.data.length - 1].id;
+    }
+    try {
+      await stripe(cfg, "DELETE", `/v1/customers/${row.customer_id}`);
+    } catch (err) {
+      if (!(err instanceof StripeFailure && err.status === 404)) throw err;
+    }
+    return true;
+  } catch (err) {
+    logFailure("close", err);
+    return false;
+  }
+}

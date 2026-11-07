@@ -2,6 +2,17 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/errors";
 
 export const sq: Translation<typeof en> = {
+  "billing.unavailable": "Parley Plus nuk është i disponueshëm tani.",
+  "billing.tooMany": "Ka shumë përpjekje. Prisni një minutë dhe provoni përsëri.",
+  "billing.alreadyPlus": "Tashmë keni Parley Plus.",
+  "billing.badRequest": "Ai plan nuk është i disponueshëm.",
+  "billing.forbidden": "Kjo kërkesë u bllokua. Rifreskoni faqen dhe provoni përsëri.",
+  "billing.sessionInvalid": "Nuk e verifikuam dot atë pagesë. Provoni përsëri nga Parley Plus.",
+  "billing.sessionNotFound": "Nuk e gjetëm atë pagesë në llogarinë tuaj.",
+  "billing.noSubscription": "Ende nuk keni një abonim Parley Plus për ta menaxhuar.",
+  "billing.stripeFailed": "Pagesa nuk mund të nisej. Asgjë nuk u tarifos. Provoni përsëri pas pak.",
+  "billing.cancelFailed": "Nuk e anulluam dot abonimin tuaj Parley Plus, prandaj llogaria juaj nuk u fshi. Provoni përsëri pas pak.",
+  "plus.required": "Sfondet premium kërkojnë Parley Plus.",
   "contacts.messagesRefused": "{name} nuk po pranon biseda të reja nga ju.",
   "contacts.noNumbers": "Zgjidhni të paktën një kontakt me numër telefoni.",
   "contacts.tooMany": "Zgjidhni deri në {max} kontakte në një herë.",

@@ -60,6 +60,8 @@ import { darkHoursOk, isThemeMode } from "../theme";
 import type { AutoDownload, BroadcastCopy, BroadcastList, Chat, ChatFolder, Community, Disappearing, GroupPermissions, GroupWho, Message, MessageKind, Reminder, ScheduledCall, Settings, SettingsPatch, State, Ticks, ToneName, User, Visibility } from "../types";
 import { isBubbleChoice } from "../bubbles";
 import { isPhotoWallpaper } from "../look";
+import { isPlusWallpaper } from "../billing-rules";
+import { plusFor } from "./billing";
 
 // Family supervision's requests, holds and alerts (lib/server/family.ts). That module writes with this one's `send`, so it
 // is loaded when first needed rather than imported, and the two don't import each other.
@@ -1871,7 +1873,7 @@ async function dispatch(actor: string, op: Op, clientId: string): Promise<Result
       if ("language" in op.patch && !isLang(op.patch.language)) return failure("settings.languageUnavailable");
       const privacy = (["lastSeen", "photoVisibility", "aboutVisibility"] as const).filter((k) => k in op.patch);
       if (privacy.some((k) => !VISIBILITY.includes(op.patch[k] as Visibility))) return failure("settings.privacyUnavailable");
-      const bad = settingsProblem(op.patch) ?? statusSettingsProblem(op.patch);
+      const bad = settingsProblem(op.patch) ?? statusSettingsProblem(op.patch) ?? (isPlusWallpaper(op.patch.wallpaperDefault) && !(await plusFor(actor)) ? "plus.required" : null);
       if (bad) return failure(bad);
       // A supervised teen's locked settings stay as their parent's rules hold them (lib/family.ts). Only the parent changes
       // them, from their own Family screen (lib/server/family.ts setRules).
@@ -1906,6 +1908,8 @@ async function dispatch(actor: string, op: Op, clientId: string): Promise<Result
       // Only this person's own settings for the chat. Whether it is a request or on its safety card is the server's to
       // say (lib/server/screening.ts), and the chat's members, name and keys come from the chat itself.
       for (const key of Object.keys(patch)) if (!CHAT_PATCH_KEYS.has(key)) delete (patch as Record<string, unknown>)[key];
+      // A Plus look needs Plus. Checked here, where the change is saved, not only in the app.
+      if (isPlusWallpaper(patch.wallpaper) && !(await plusFor(actor))) return failure("plus.required");
       // A bubble style is one of the presets (lib/bubbles.ts), or "default" for the one in Settings.
       if (patch.bubble !== undefined && patch.bubble !== "default" && !isBubbleChoice(patch.bubble)) delete patch.bubble;
       // The answer about translating on Parley's server is a plain yes or no.

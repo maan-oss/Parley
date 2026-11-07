@@ -2,6 +2,17 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/errors";
 
 export const lt: Translation<typeof en> = {
+  "billing.unavailable": "Parley Plus šiuo metu nepasiekiamas.",
+  "billing.tooMany": "Per daug bandymų. Palaukite minutę ir bandykite dar kartą.",
+  "billing.alreadyPlus": "Jau turite Parley Plus.",
+  "billing.badRequest": "Šis planas nepasiekiamas.",
+  "billing.forbidden": "Ši užklausa buvo užblokuota. Įkelkite puslapį iš naujo ir bandykite dar kartą.",
+  "billing.sessionInvalid": "Nepavyko patikrinti šio mokėjimo. Bandykite dar kartą iš Parley Plus.",
+  "billing.sessionNotFound": "Jūsų paskyroje nepavyko rasti šio mokėjimo.",
+  "billing.noSubscription": "Dar neturite Parley Plus prenumeratos, kurią galėtumėte tvarkyti.",
+  "billing.stripeFailed": "Mokėjimo pradėti nepavyko. Nieko nenuskaityta. Bandykite dar kartą po akimirkos.",
+  "billing.cancelFailed": "Nepavyko atšaukti jūsų Parley Plus prenumeratos, todėl jūsų paskyra neištrinta. Bandykite dar kartą po akimirkos.",
+  "plus.required": "Premium fonams reikia Parley Plus.",
   "contacts.messagesRefused": "{name} nebepriima naujų pokalbių iš jūsų.",
   "contacts.noNumbers": "Pasirinkite bent vieną kontaktą su telefono numeriu.",
   "contacts.tooMany": "Vienu metu pasirinkite ne daugiau kaip {max} kontaktų.",

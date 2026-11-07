@@ -12,6 +12,7 @@ import { screensOf } from "./screening";
 import { syncCursor } from "./sync-epoch";
 import { familyOf } from "./family";
 import type { Chat, State } from "../types";
+import { billingEnabled } from "./billing";
 
 // The state a signed-in person sees right now: their saved copy (brought up to date by readDoc, so settings
 // added since it was saved have their defaults), with people's presence, profile and
@@ -71,7 +72,7 @@ export async function projectBase(userId: string): Promise<{ state: State; rev: 
   const state = reduce({ ...doc, chats, statuses, users: {} }, { type: "upsertUsers", users });
   return {
     // The browser learns whether to seal group messages once (lib/e2e/sender-keys.ts).
-    state: { ...state, meet, family, callMax: callMax(), callRelay: !!process.env.PARLEY_TURN_URLS?.trim(), senderKeys: senderKeysOn(), androidTelecom: androidTelecomOn() },
+    state: { ...state, meet, family, callMax: callMax(), callRelay: !!process.env.PARLEY_TURN_URLS?.trim(), plusOn: billingEnabled(), senderKeys: senderKeysOn(), androidTelecom: androidTelecomOn() },
     rev: read.rev,
   };
 }

@@ -3,6 +3,8 @@ import type { Key } from "@/lib/i18n";
 // The settings sections and their titles: the settings list, each section's header, and the tab title.
 export const SECTION_TITLES: Record<string, Key> = {
   account: "settings.section.account",
+  // Parley Plus (components/parley/plus.tsx): only offered where billing is set up, and never in the phone apps.
+  plus: "settings.section.plus",
   privacy: "settings.section.privacy",
   meet: "meet.section.title",
   family: "settings.section.family",

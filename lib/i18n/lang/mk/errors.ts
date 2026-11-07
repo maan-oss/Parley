@@ -2,6 +2,17 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/errors";
 
 export const mk: Translation<typeof en> = {
+  "billing.unavailable": "Parley Plus моментално не е достапен.",
+  "billing.tooMany": "Има премногу обиди. Почекајте една минута и обидете се повторно.",
+  "billing.alreadyPlus": "Веќе го имате Parley Plus.",
+  "billing.badRequest": "Тој план не е достапен.",
+  "billing.forbidden": "Тоа барање е блокирано. Превчитајте ја страницата и обидете се повторно.",
+  "billing.sessionInvalid": "Не можевме да ја проверим таа уплата. Обидете се повторно од Parley Plus.",
+  "billing.sessionNotFound": "Не можевме да ја најдеме таа уплата на вашата сметка.",
+  "billing.noSubscription": "Сè уште немате претплата за Parley Plus за да ја управувате.",
+  "billing.stripeFailed": "Плаќањето не можеше да започне. Ништо не е наплатено. Обидете се повторно за момент.",
+  "billing.cancelFailed": "Не можевме да ја откажеме вашата претплата за Parley Plus, па вашата сметка не беше избришана. Обидете се повторно за момент.",
+  "plus.required": "Премиум позадините бараат Parley Plus.",
   "contacts.messagesRefused": "{name} не прима нови разговори од вас.",
   "contacts.noNumbers": "Изберете најмалку еден контакт со телефонски број.",
   "contacts.tooMany": "Изберете до {max} контакти одеднаш.",

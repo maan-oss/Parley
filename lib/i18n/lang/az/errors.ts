@@ -2,6 +2,17 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/errors";
 
 export const az: Translation<typeof en> = {
+  "billing.unavailable": "Parley Plus hazırda əlçatan deyil.",
+  "billing.tooMany": "Həddindən artıq cəhd etdiniz. Bir dəqiqə gözləyin, sonra yenidən cəhd edin.",
+  "billing.alreadyPlus": "Sizdə artıq Parley Plus var.",
+  "billing.badRequest": "Bu plan əlçatan deyil.",
+  "billing.forbidden": "Bu sorğu bloklandı. Səhifəni yeniləyin və yenidən cəhd edin.",
+  "billing.sessionInvalid": "Bu ödənişi yoxlaya bilmədik. Parley Plus-dan yenidən cəhd edin.",
+  "billing.sessionNotFound": "Bu ödənişi hesabınızda tapa bilmədik.",
+  "billing.noSubscription": "Hələ idarə edəcəyiniz Parley Plus abunəliyiniz yoxdur.",
+  "billing.stripeFailed": "Ödəniş başlaya bilmədi. Heç nə ödənilməyib. Bir az sonra yenidən cəhd edin.",
+  "billing.cancelFailed": "Parley Plus abunəliyinizi ləğv edə bilmədik, buna görə hesabınız silinmədi. Bir az sonra yenidən cəhd edin.",
+  "plus.required": "Premium divar kağızları üçün Parley Plus lazımdır.",
   "contacts.messagesRefused": "{name} sizdən yeni söhbətlər qəbul etmir.",
   "contacts.noNumbers": "Ən azı bir telefon nömrəsi olan kontakt seçin.",
   "contacts.tooMany": "Eyni vaxtda ən çox {max} kontakt seçin.",

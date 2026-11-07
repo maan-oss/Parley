@@ -21,8 +21,9 @@ import { useFileInput } from "./file-input";
 import { useI18n } from "./i18n";
 import type { Key, Translate } from "@/lib/i18n";
 // The chat-theme sheet's own pieces: a photo of the person's own as a theme, uploaded like a profile photo.
-import { ImagePlus, Trash2 } from "lucide-react";
-import { findWallpaper, photoWallpaperId, photoWallpapers, wallpaperPhoto } from "@/lib/look";
+import { ImagePlus, Lock, Trash2 } from "lucide-react";
+import { PlusSheet, usePlus, usePlusOffered } from "./plus";
+import { PLUS_WALLPAPERS, findWallpaper, photoWallpaperId, photoWallpapers, wallpaperPhoto } from "@/lib/look";
 import { bubbleName } from "./theme-bubbles";
 import { uid } from "./provider";
 import { canvasToJpeg, uploadBlob } from "./upload";
@@ -36,6 +37,12 @@ export function disappearingLength(value: Exclude<Chat["disappearing"], "off">, 
 // The themes' names. The artwork and the live pictures are offered; doodles and the colours offered before are still named
 // for a chat set to one (lib/look.ts keeps drawing them).
 const WALLPAPER_NAMES: Record<string, Key> = {
+  "plus-dawn": "settings.plus.wallpaper.dawn",
+  "plus-lagoon": "settings.plus.wallpaper.lagoon",
+  "plus-ember": "settings.plus.wallpaper.ember",
+  "plus-moss": "settings.plus.wallpaper.moss",
+  "plus-nocturne": "settings.plus.wallpaper.nocturne",
+  "plus-blossom": "settings.plus.wallpaper.blossom",
   "sleepy-otter": "thread.wallpaper.sleepyOtter",
   "paper-boats": "thread.wallpaper.paperBoats",
   "moss-hillside": "thread.wallpaper.mossHillside",
@@ -845,6 +852,11 @@ export function WallpaperSheet({
   const [busy, setBusy] = useState(false);
   const [selecting, setSelecting] = useState(false);
   const [picked, setPicked] = useState<string[]>([]);
+  // Parley Plus: its looks are offered where billing is set up, and a person without Plus sees them locked until they get it.
+  const plusOffered = usePlusOffered();
+  const plusStatus = usePlus(plusOffered && open).status;
+  const plusLocked = plusOffered && plusStatus !== null && !plusStatus.plus;
+  const [plusOpen, setPlusOpen] = useState(false);
   // What the last pick did, in one reserved line under the tabs: it takes no room over the tiles, and it clears itself.
   const [note, setNote] = useState<{ id: number; text: string } | null>(null);
   const noteTimer = useRef(0);
@@ -929,6 +941,30 @@ export function WallpaperSheet({
       </ThemeTile>
     </div>
   );
+  // A Plus look: picked when the account has Plus; otherwise it shows a lock and opens Parley Plus instead. A look already in use
+  // is never shown as locked, so a lapsed account keeps the look it chose.
+  const plusTile = (w: Wallpaper) => {
+    const locked = plusLocked && active !== w.id;
+    return (
+      <div key={w.id} className={gridItem}>
+        <ThemeTile
+          label={label(w.id)}
+          ariaLabel={locked ? t("settings.plus.lockedLabel", { name: label(w.id) }) : undefined}
+          on={active === w.id}
+          background={look(w.id)}
+          data={w.id}
+          disabled={selecting}
+          onClick={locked ? () => setPlusOpen(true) : () => pickWall(w.id, t("thread.wallpaper.applied", { name: label(w.id) }))}
+        >
+          {locked && (
+            <span aria-hidden className="glass absolute end-1.5 top-1.5 grid size-6 place-items-center rounded-full">
+              <Lock size={12} strokeWidth={2} />
+            </span>
+          )}
+        </ThemeTile>
+      </div>
+    );
+  };
   const photosHead = selecting ? (
     <>
       <span className="min-w-0 flex-1 text-[13px] text-muted-foreground" aria-live="polite">
@@ -995,6 +1031,12 @@ export function WallpaperSheet({
           </ThemeTile>
         </motion.div>
         {ARTWORK_WALLPAPERS.map(wallTile)}
+        {plusOffered && (
+          <>
+            <p className="col-span-3 pt-2 text-[13px] font-medium text-muted-foreground">{t("settings.plus.wallpapersGroup")}</p>
+            {PLUS_WALLPAPERS.map(plusTile)}
+          </>
+        )}
       </div>
     </>
   );
@@ -1021,6 +1063,7 @@ export function WallpaperSheet({
   );
 
   return (
+    <>
     <PickerSheet
       open={open}
       onClose={() => {
@@ -1066,6 +1109,8 @@ export function WallpaperSheet({
       </AnimatePresence>
       <p className="mt-4 text-center text-[12.5px] leading-relaxed text-muted-foreground">{chat ? t("thread.wallpaper.chatOnly") : t("thread.wallpaper.defaultHint")}</p>
     </PickerSheet>
+    <PlusSheet open={plusOpen} onClose={() => setPlusOpen(false)} />
+    </>
   );
 }
 

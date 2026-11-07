@@ -2,6 +2,17 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/errors";
 
 export const he: Translation<typeof en> = {
+  "billing.unavailable": "Parley Plus אינו זמין כרגע.",
+  "billing.tooMany": "בוצעו יותר מדי ניסיונות. המתן דקה ונסה שוב.",
+  "billing.alreadyPlus": "כבר יש לך את Parley Plus.",
+  "billing.badRequest": "התוכנית הזו אינה זמינה.",
+  "billing.forbidden": "הבקשה נחסמה. טען מחדש את הדף ונסה שוב.",
+  "billing.sessionInvalid": "לא הצלחנו לאמת את התשלום הזה. נסה שוב מ-Parley Plus.",
+  "billing.sessionNotFound": "לא מצאנו את התשלום הזה בחשבון שלך.",
+  "billing.noSubscription": "עדיין אין לך מנוי Parley Plus לניהול.",
+  "billing.stripeFailed": "לא ניתן היה להתחיל את התשלום. לא חויבת בכלום. נסה שוב בעוד רגע.",
+  "billing.cancelFailed": "לא הצלחנו לבטל את המנוי שלך ל-Parley Plus, ולכן החשבון שלך לא נמחק. נסה שוב בעוד רגע.",
+  "plus.required": "טפטים פרימיום דורשים את Parley Plus.",
   "contacts.messagesRefused": "{name} לא מקבל ממך צ'אטים חדשים.",
   "contacts.noNumbers": "בחר לפחות איש קשר אחד עם מספר טלפון.",
   "contacts.tooMany": "בחר עד {max} אנשי קשר בכל פעם.",

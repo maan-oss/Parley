@@ -2,6 +2,17 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/errors";
 
 export const lo: Translation<typeof en> = {
+  "billing.unavailable": "ບໍ່ສາມາດໃຊ້ Parley Plus ໄດ້ໃນຕອນນີ້.",
+  "billing.tooMany": "ພະຍາຍາມຫຼາຍເກີນໄປແລ້ວ. ລໍຖ້າໜຶ່ງນາທີ ແລ້ວລອງໃໝ່.",
+  "billing.alreadyPlus": "ທ່ານມີ Parley Plus ແລ້ວ.",
+  "billing.badRequest": "ບໍ່ສາມາດໃຊ້ແພັກເກັດນັ້ນໄດ້.",
+  "billing.forbidden": "ຄຳຂໍນັ້ນຖືກບລັອກ. ໂຫຼດໜ້າຄືນໃໝ່ ແລ້ວລອງອີກຄັ້ງ.",
+  "billing.sessionInvalid": "ພວກເຮົາບໍ່ສາມາດກວດສອບການຊຳລະນັ້ນໄດ້. ລອງໃໝ່ຈາກ Parley Plus.",
+  "billing.sessionNotFound": "ພວກເຮົາບໍ່ພົບການຊຳລະນັ້ນໃນບັນຊີຂອງທ່ານ.",
+  "billing.noSubscription": "ທ່ານຍັງບໍ່ມີການສະໝັກ Parley Plus ໃຫ້ຈັດການ.",
+  "billing.stripeFailed": "ບໍ່ສາມາດເລີ່ມການຊຳລະໄດ້. ບໍ່ມີການເກັບເງິນ. ລອງໃໝ່ໃນອີກບໍ່ດົນ.",
+  "billing.cancelFailed": "ພວກເຮົາບໍ່ສາມາດຍົກເລີກການສະໝັກ Parley Plus ຂອງທ່ານໄດ້, ດັ່ງນັ້ນບັນຊີຂອງທ່ານຈຶ່ງບໍ່ຖືກລຶບ. ລອງໃໝ່ໃນອີກບໍ່ດົນ.",
+  "plus.required": "ຮູບພື້ນຫຼັງພຣີມຽມຕ້ອງໃຊ້ Parley Plus.",
   "contacts.messagesRefused": "{name} ບໍ່ຮັບແຊັດໃໝ່ຈາກທ່ານ.",
   "contacts.noNumbers": "ກະລຸນາເລືອກຜູ້ຕິດຕໍ່ຢ່າງໜ້ອຍໜຶ່ງຄົນທີ່ມີເບີໂທລະສັບ.",
   "contacts.tooMany": "ກະລຸນາເລືອກຜູ້ຕິດຕໍ່ໄດ້ສູງສຸດ {max} ຄົນໃນເວລາດຽວ.",

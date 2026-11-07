@@ -2,6 +2,17 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/errors";
 
 export const ml: Translation<typeof en> = {
+  "billing.unavailable": "Parley Plus ഇപ്പോൾ ലഭ്യമല്ല.",
+  "billing.tooMany": "വളരെയധികം ശ്രമങ്ങൾ നടന്നു. ഒരു മിനിറ്റ് കാത്തിരുന്ന് വീണ്ടും ശ്രമിക്കുക.",
+  "billing.alreadyPlus": "നിങ്ങൾക്ക് ഇതിനകം Parley Plus ഉണ്ട്.",
+  "billing.badRequest": "ആ പ്ലാൻ ലഭ്യമല്ല.",
+  "billing.forbidden": "ആ അഭ്യർത്ഥന തടഞ്ഞു. പേജ് വീണ്ടും ലോഡ് ചെയ്ത് വീണ്ടും ശ്രമിക്കുക.",
+  "billing.sessionInvalid": "ആ പേയ്‌മെന്റ് പരിശോധിക്കാൻ കഴിഞ്ഞില്ല. Parley Plus-ൽ നിന്ന് വീണ്ടും ശ്രമിക്കുക.",
+  "billing.sessionNotFound": "നിങ്ങളുടെ അക്കൗണ്ടിൽ ആ പേയ്‌മെന്റ് കണ്ടെത്താനായില്ല.",
+  "billing.noSubscription": "കൈകാര്യം ചെയ്യാൻ നിങ്ങൾക്ക് ഇതുവരെ Parley Plus സബ്‌സ്‌ക്രിപ്‌ഷൻ ഇല്ല.",
+  "billing.stripeFailed": "പേയ്‌മെന്റ് ആരംഭിക്കാനായില്ല. ഒന്നും ഈടാക്കിയിട്ടില്ല. അൽപ്പസമയത്തിന് ശേഷം വീണ്ടും ശ്രമിക്കുക.",
+  "billing.cancelFailed": "നിങ്ങളുടെ Parley Plus സബ്‌സ്‌ക്രിപ്‌ഷൻ റദ്ദാക്കാനായില്ല, അതിനാൽ നിങ്ങളുടെ അക്കൗണ്ട് ഇല്ലാതാക്കിയിട്ടില്ല. അൽപ്പസമയത്തിന് ശേഷം വീണ്ടും ശ്രമിക്കുക.",
+  "plus.required": "പ്രീമിയം വാൾപേപ്പറുകൾക്ക് Parley Plus ആവശ്യമാണ്.",
   "contacts.messagesRefused": "{name} നിങ്ങളിൽ നിന്ന് പുതിയ ചാറ്റുകൾ സ്വീകരിക്കുന്നില്ല.",
   "contacts.noNumbers": "ഫോൺ നമ്പറുള്ള കുറഞ്ഞത് ഒരു കോൺടാക്റ്റ് തിരഞ്ഞെടുക്കുക.",
   "contacts.tooMany": "ഒരു സമയം {max} കോൺടാക്റ്റുകൾ വരെ തിരഞ്ഞെടുക്കുക.",

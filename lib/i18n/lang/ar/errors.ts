@@ -2,6 +2,17 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/errors";
 
 export const ar: Translation<typeof en> = {
+  "billing.unavailable": "Parley Plus غير متاح الآن.",
+  "billing.tooMany": "محاولات كثيرة جدًا. انتظر دقيقة، ثم حاول مرة أخرى.",
+  "billing.alreadyPlus": "لديك Parley Plus بالفعل.",
+  "billing.badRequest": "هذه الباقة غير متاحة.",
+  "billing.forbidden": "تم حظر هذا الطلب. أعد تحميل الصفحة وحاول مرة أخرى.",
+  "billing.sessionInvalid": "تعذّر التحقق من هذه الدفعة. حاول مرة أخرى من Parley Plus.",
+  "billing.sessionNotFound": "لم نتمكن من العثور على هذه الدفعة في حسابك.",
+  "billing.noSubscription": "ليس لديك اشتراك Parley Plus لإدارته بعد.",
+  "billing.stripeFailed": "تعذّر بدء الدفع. لم يُخصم أي مبلغ. حاول مرة أخرى بعد قليل.",
+  "billing.cancelFailed": "تعذّر إلغاء اشتراكك في Parley Plus، لذلك لم يُحذف حسابك. حاول مرة أخرى بعد قليل.",
+  "plus.required": "الخلفيات المميزة تحتاج إلى Parley Plus.",
   "contacts.messagesRefused": "{name} لا يقبل محادثات جديدة منك.",
   "contacts.noNumbers": "اختر جهة اتصال واحدة على الأقل لها رقم هاتف.",
   "contacts.tooMany": "اختر حتى {max} جهات اتصال في المرة الواحدة.",

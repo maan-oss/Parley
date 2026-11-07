@@ -10,10 +10,11 @@ import { usePathname, useRouter } from "next/navigation";
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ComponentProps, type FormEvent, type ReactNode } from "react";
 import {
   ArrowLeft, Bell, Check, ChevronRight, CircleHelp, Contrast, Copy, Database, Download, FileUp, Laptop, Lock, Compass, LogOut, MessageCircle, Palette, PhoneOff, Smartphone, ShieldCheck, WandSparkles,
-  Trash2, Type, User, Wallpaper, Zap, KeyRound, ListChecks, Timer, History, Image as ImageIcon, Archive, Link2, LockOpen, Eye, Play, Keyboard, QrCode, SmilePlus,
+  Trash2, Type, User, Wallpaper, Zap, Sparkles, KeyRound, ListChecks, Timer, History, Image as ImageIcon, Archive, Link2, LockOpen, Eye, Play, Keyboard, QrCode, SmilePlus,
   Settings as SettingsIcon, Vibrate, Store, Mic, EyeOff, Clock3, MoonStar, ShieldHouse, UserRoundX, ImageOff, Globe, Link2Off, Ban, BellRing, CircleDashed, CircleUserRound, Clock, Info, Phone, Users, Volume2, MousePointerClick, UserPlus, MessageSquare, FileText, RotateCcw, HardDrive, Signal, Wifi, Headphones, ImageUp, BadgeCheck, type LucideIcon,
 } from "lucide-react";
 import { Send, StrictShield } from "./glyphs";
+import { PlusPanel, usePlus, usePlusOffered } from "./plus";
 import { VideoGlyph as Video } from "./call-glyphs";
 import { cn } from "@/lib/cn";
 import { haptic } from "@/lib/haptics";
@@ -178,6 +179,8 @@ async function signOutHere() {
 // with that section's row lit (`selected`). The order follows WhatsApp's: who you are and who sees it, then
 // how chats behave, then how Parley looks, then help and your other devices, and signing out set apart.
 function SettingsHome({ selected }: { selected?: string }) {
+  const plusOffered = usePlusOffered();
+  const plusStatus = usePlus(plusOffered).status;
   const { state, toast } = useApp();
   const t = useT();
   const [signingOut, setSigningOut] = useState(false);
@@ -224,6 +227,7 @@ function SettingsHome({ selected }: { selected?: string }) {
         <div className="mt-6 flex flex-col px-4 md:px-5">
           <Group>
             {row("account", User, t("settings.home.accountSub"))}
+            {plusOffered && row("plus", Sparkles, plusStatus?.plus ? t("settings.plus.rowActive") : t("settings.plus.rowSub"))}
             {row("privacy", Lock, t("settings.home.privacySub"))}
             {row("meet", Compass, t("meet.section.sub"))}
             {row("family", ShieldHouse, familySubtitle(state.family, t))}
@@ -401,6 +405,8 @@ function SectionBody({ section }: { section: string }) {
   switch (section) {
     case "account":
       return <AccountSection />;
+    case "plus":
+      return <PlusPanel />;
     case "privacy":
       return <PrivacySection />;
     case "meet":

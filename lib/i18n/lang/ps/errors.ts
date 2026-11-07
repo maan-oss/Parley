@@ -2,6 +2,17 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/errors";
 
 export const ps: Translation<typeof en> = {
+  "billing.unavailable": "Parley Plus اوس شتون نلري.",
+  "billing.tooMany": "ډیرې هڅې شوې دي. یوه دقیقه انتظار وکړئ او بیا هڅه وکړئ.",
+  "billing.alreadyPlus": "تاسو دمخه Parley Plus لرئ.",
+  "billing.badRequest": "هغه پلان شتون نلري.",
+  "billing.forbidden": "هغه غوښتنه بلاک شوه. پاڼه بیا پورته کړئ او بیا هڅه وکړئ.",
+  "billing.sessionInvalid": "موږ هغه تادیه نشو تایید کولی. د Parley Plus څخه بیا هڅه وکړئ.",
+  "billing.sessionNotFound": "موږ په حساب کې هغه تادیه ونه موندله.",
+  "billing.noSubscription": "تاسو لا تر اوسه د اداره کولو لپاره د Parley Plus ګډون نلرئ.",
+  "billing.stripeFailed": "تادیه پیل نشوه. هیڅ پیسې نه دي اخیستل شوې. یو څه وروسته بیا هڅه وکړئ.",
+  "billing.cancelFailed": "موږ ستاسو د Parley Plus ګډون لغوه نشو کولی، نو ستاسو حساب نه دی ړنګ شوی. یو څه وروسته بیا هڅه وکړئ.",
+  "plus.required": "پریمیم پس منظرونه د Parley Plus غوښتونکي دي.",
   "contacts.messagesRefused": "{name} له تاسو نوې چټونه نه اخلي.",
   "contacts.noNumbers": "لږ تر لږه یوه اړیکه د تلیفون شمېرې سره وټاکئ.",
   "contacts.tooMany": "یوځل تر {max} اړیکو پورې وټاکئ.",

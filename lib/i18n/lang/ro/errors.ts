@@ -2,6 +2,17 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/errors";
 
 export const ro: Translation<typeof en> = {
+  "billing.unavailable": "Parley Plus nu este disponibil momentan.",
+  "billing.tooMany": "Ați încercat de prea multe ori. Așteptați un minut și încercați din nou.",
+  "billing.alreadyPlus": "Aveți deja Parley Plus.",
+  "billing.badRequest": "Acest plan nu este disponibil.",
+  "billing.forbidden": "Cererea a fost blocată. Reîncărcați pagina și încercați din nou.",
+  "billing.sessionInvalid": "Nu am putut verifica plata respectivă. Încercați din nou din Parley Plus.",
+  "billing.sessionNotFound": "Nu am găsit plata respectivă în contul dvs.",
+  "billing.noSubscription": "Nu aveți încă un abonament Parley Plus de gestionat.",
+  "billing.stripeFailed": "Plata nu a putut fi pornită. Nu s-a facturat nimic. Încercați din nou peste puțin timp.",
+  "billing.cancelFailed": "Nu am putut anula abonamentul dvs. Parley Plus, deci contul dvs. nu a fost șters. Încercați din nou peste puțin timp.",
+  "plus.required": "Fundalurile premium necesită Parley Plus.",
   "contacts.messagesRefused": "{name} nu acceptă conversații noi de la dumneavoastră.",
   "contacts.noNumbers": "Alegeți cel puțin un contact cu număr de telefon.",
   "contacts.tooMany": "Alegeți până la {max} contacte odată.",

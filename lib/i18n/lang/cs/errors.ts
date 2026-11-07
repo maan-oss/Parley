@@ -2,6 +2,17 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/errors";
 
 export const cs: Translation<typeof en> = {
+  "billing.unavailable": "Parley Plus teď není k dispozici.",
+  "billing.tooMany": "Příliš mnoho pokusů. Počkejte minutu a zkuste to znovu.",
+  "billing.alreadyPlus": "Parley Plus už máte.",
+  "billing.badRequest": "Tento tarif není k dispozici.",
+  "billing.forbidden": "Tento požadavek byl zablokován. Obnovte stránku a zkuste to znovu.",
+  "billing.sessionInvalid": "Tuto platbu se nepodařilo ověřit. Zkuste to znovu z Parley Plus.",
+  "billing.sessionNotFound": "Tuto platbu se na vašem účtu nepodařilo najít.",
+  "billing.noSubscription": "Zatím nemáte předplatné Parley Plus, které byste mohli spravovat.",
+  "billing.stripeFailed": "Platbu se nepodařilo spustit. Nic nebylo strženo. Zkuste to za chvíli znovu.",
+  "billing.cancelFailed": "Vaše předplatné Parley Plus se nepodařilo zrušit, takže váš účet nebyl smazán. Zkuste to za chvíli znovu.",
+  "plus.required": "Prémiové tapety vyžadují Parley Plus.",
   "contacts.messagesRefused": "{name} vám nové chaty nepřijímá.",
   "contacts.noNumbers": "Vyberte alespoň jeden kontakt s telefonním číslem.",
   "contacts.tooMany": "Najednou vyberte nejvýše {max} kontaktů.",

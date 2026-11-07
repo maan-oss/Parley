@@ -2,6 +2,17 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/errors";
 
 export const ta: Translation<typeof en> = {
+  "billing.unavailable": "Parley Plus இப்போது கிடைக்கவில்லை.",
+  "billing.tooMany": "பல முறை முயற்சி செய்துவிட்டீர்கள். ஒரு நிமிடம் காத்திருந்து மீண்டும் முயற்சிக்கவும்.",
+  "billing.alreadyPlus": "உங்களிடம் ஏற்கனவே Parley Plus உள்ளது.",
+  "billing.badRequest": "அந்தத் திட்டம் கிடைக்கவில்லை.",
+  "billing.forbidden": "அந்தக் கோரிக்கை தடுக்கப்பட்டது. பக்கத்தை மீண்டும் ஏற்றி, மீண்டும் முயற்சிக்கவும்.",
+  "billing.sessionInvalid": "அந்தக் கட்டணத்தைச் சரிபார்க்க முடியவில்லை. Parley Plus-இலிருந்து மீண்டும் முயற்சிக்கவும்.",
+  "billing.sessionNotFound": "உங்கள் கணக்கில் அந்தக் கட்டணம் கிடைக்கவில்லை.",
+  "billing.noSubscription": "நிர்வகிக்க உங்களிடம் Parley Plus சந்தா இன்னும் இல்லை.",
+  "billing.stripeFailed": "கட்டணத்தைத் தொடங்க முடியவில்லை. எதுவும் வசூலிக்கப்படவில்லை. சிறிது நேரம் கழித்து மீண்டும் முயற்சிக்கவும்.",
+  "billing.cancelFailed": "உங்கள் Parley Plus சந்தாவை ரத்து செய்ய முடியவில்லை, எனவே உங்கள் கணக்கு நீக்கப்படவில்லை. சிறிது நேரம் கழித்து மீண்டும் முயற்சிக்கவும்.",
+  "plus.required": "பிரீமியம் வால்பேப்பர்களுக்கு Parley Plus தேவை.",
   "contacts.messagesRefused": "{name} உங்களிடமிருந்து புதிய உரையாடல்களை ஏற்கவில்லை.",
   "contacts.noNumbers": "தொலைபேசி எண் உள்ள குறைந்தது ஒரு தொடர்பைத் தேர்ந்தெடுங்கள்.",
   "contacts.tooMany": "ஒரே நேரத்தில் அதிகபட்சம் {max} தொடர்புகளைத் தேர்ந்தெடுங்கள்.",

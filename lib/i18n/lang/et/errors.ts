@@ -2,6 +2,17 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/errors";
 
 export const et: Translation<typeof en> = {
+  "billing.unavailable": "Parley Plus ei ole praegu saadaval.",
+  "billing.tooMany": "Liiga palju katseid. Oota minut ja proovi uuesti.",
+  "billing.alreadyPlus": "Sul on juba Parley Plus.",
+  "billing.badRequest": "See pakett ei ole saadaval.",
+  "billing.forbidden": "See päring blokeeriti. Laadi leht uuesti ja proovi uuesti.",
+  "billing.sessionInvalid": "Me ei saanud seda makset kontrollida. Proovi uuesti rakendusest Parley Plus.",
+  "billing.sessionNotFound": "Me ei leidnud seda makset sinu kontolt.",
+  "billing.noSubscription": "Sul ei ole veel Parley Plus’i tellimust, mida hallata.",
+  "billing.stripeFailed": "Makset ei saanud alustada. Midagi ei arvestatud maha. Proovi mõne hetke pärast uuesti.",
+  "billing.cancelFailed": "Me ei saanud sinu Parley Plus’i tellimust tühistada, seega kontot ei kustutatud. Proovi mõne hetke pärast uuesti.",
+  "plus.required": "Premium-taustapildid vajavad Parley Plus’i.",
   "contacts.messagesRefused": "{name} ei võta teilt uusi vestlusi vastu.",
   "contacts.noNumbers": "Valige vähemalt üks kontakt, millel on telefoninumber.",
   "contacts.tooMany": "Valige korraga kuni {max} kontakti.",

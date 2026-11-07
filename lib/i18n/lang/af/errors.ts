@@ -2,6 +2,17 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/errors";
 
 export const af: Translation<typeof en> = {
+  "billing.unavailable": "Parley Plus is nie nou beskikbaar nie.",
+  "billing.tooMany": "Dit is te veel pogings. Wag ’n minuut en probeer dan weer.",
+  "billing.alreadyPlus": "Jy het reeds Parley Plus.",
+  "billing.badRequest": "Daardie plan is nie beskikbaar nie.",
+  "billing.forbidden": "Daardie versoek is geblokkeer. Laai die bladsy weer en probeer weer.",
+  "billing.sessionInvalid": "Ons kon nie daardie betaling nagaan nie. Probeer weer vanaf Parley Plus.",
+  "billing.sessionNotFound": "Ons kon nie daardie betaling op jou rekening vind nie.",
+  "billing.noSubscription": "Jy het nog nie ’n Parley Plus-intekening om te bestuur nie.",
+  "billing.stripeFailed": "Betaling kon nie begin word nie. Niks is gehef nie. Probeer weer oor ’n oomblik.",
+  "billing.cancelFailed": "Ons kon jou Parley Plus-intekening nie kanselleer nie, so jou rekening is nie uitgevee nie. Probeer weer oor ’n oomblik.",
+  "plus.required": "Premium-muurpapiere benodig Parley Plus.",
   "contacts.messagesRefused": "{name} neem nie nuwe kletse van u aan nie.",
   "contacts.noNumbers": "Kies ten minste een kontak met ’n foonnommer.",
   "contacts.tooMany": "Kies tot {max} kontakte op ’n keer.",

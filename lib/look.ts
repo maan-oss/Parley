@@ -387,6 +387,24 @@ export const WALLPAPERS: Wallpaper[] = [
   ...WALLPAPER_COLOR_IDS.map((id) => ({ id, label: id, css: solid(id), accent: tint(COLOUR_HUE[id]) })),
 ];
 
+// Parley Plus looks (lib/billing-rules.ts). Each is a gradient between two theme tokens (globals.css), so it reads in both
+// themes. They are not in WALLPAPERS above: the picker lists them under Plus, and only an account with Plus may choose one
+// (lib/server/engine.ts). A look already chosen keeps drawing.
+const PLUS_LOOKS = [
+  { id: "dawn", hue: 40 },
+  { id: "lagoon", hue: 190 },
+  { id: "ember", hue: 55 },
+  { id: "moss", hue: 130 },
+  { id: "nocturne", hue: 280 },
+  { id: "blossom", hue: 350 },
+] as const;
+export const PLUS_WALLPAPERS: Wallpaper[] = PLUS_LOOKS.map(({ id, hue }) => ({
+  id: `plus-${id}`,
+  label: id,
+  css: `linear-gradient(165deg, var(--wp-plus-${id}-a) 0%, color-mix(in oklab, var(--wp-plus-${id}-a), var(--wp-plus-${id}-b) 55%) 58%, var(--wp-plus-${id}-b) 100%)`,
+  accent: tint(hue),
+}));
+
 // A fine, even grain: grey noise at a low alpha, so it shows on cream and on charcoal. One small tile, repeated.
 function grain(alpha: number, size = 180) {
   const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='${size}' height='${size}'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 ${alpha}'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>`;
@@ -537,7 +555,7 @@ export function findWallpaper(id: string | undefined): Wallpaper | undefined {
   }
   const custom = customParts(id);
   if (custom && id) return customWallpaper(id, custom.hue, custom.light);
-  return WALLPAPERS.find((w) => w.id === id) ?? LEGACY_WALLPAPERS.find((w) => w.id === id);
+  return WALLPAPERS.find((w) => w.id === id) ?? PLUS_WALLPAPERS.find((w) => w.id === id) ?? LEGACY_WALLPAPERS.find((w) => w.id === id);
 }
 
 // The bubble variables a chat's bubbles take when they match its theme: outgoing in the theme's tint, with dark text on it.

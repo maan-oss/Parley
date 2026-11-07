@@ -2,6 +2,17 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/errors";
 
 export const hr: Translation<typeof en> = {
+  "billing.unavailable": "Parley Plus trenutačno nije dostupan.",
+  "billing.tooMany": "Previše pokušaja. Pričekajte minutu pa pokušajte ponovo.",
+  "billing.alreadyPlus": "Već imate Parley Plus.",
+  "billing.badRequest": "Taj paket nije dostupan.",
+  "billing.forbidden": "Zahtjev je blokiran. Ponovno učitajte stranicu i pokušajte ponovo.",
+  "billing.sessionInvalid": "Nismo mogli provjeriti tu uplatu. Pokušajte ponovo iz Parley Plusa.",
+  "billing.sessionNotFound": "Nismo pronašli tu uplatu na vašem računu.",
+  "billing.noSubscription": "Još nemate pretplatu na Parley Plus za upravljanje.",
+  "billing.stripeFailed": "Uplata nije mogla započeti. Ništa nije naplaćeno. Pokušajte ponovo za trenutak.",
+  "billing.cancelFailed": "Nismo mogli otkazati vašu pretplatu na Parley Plus, pa vaš račun nije izbrisan. Pokušajte ponovo za trenutak.",
+  "plus.required": "Premium pozadine zahtijevaju Parley Plus.",
   "contacts.messagesRefused": "{name} vam trenutno ne dopušta nove razgovore.",
   "contacts.noNumbers": "Odaberite barem jedan kontakt s telefonskim brojem.",
   "contacts.tooMany": "Odaberite najviše {max} kontakata odjednom.",

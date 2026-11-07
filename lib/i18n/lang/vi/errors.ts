@@ -2,6 +2,17 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/errors";
 
 export const vi: Translation<typeof en> = {
+  "billing.unavailable": "Hiện không thể dùng Parley Plus.",
+  "billing.tooMany": "Bạn đã thử quá nhiều lần. Vui lòng đợi một phút rồi thử lại.",
+  "billing.alreadyPlus": "Bạn đã có Parley Plus.",
+  "billing.badRequest": "Gói này hiện không khả dụng.",
+  "billing.forbidden": "Yêu cầu này đã bị chặn. Vui lòng tải lại trang rồi thử lại.",
+  "billing.sessionInvalid": "Chúng tôi không thể kiểm tra khoản thanh toán đó. Vui lòng thử lại từ Parley Plus.",
+  "billing.sessionNotFound": "Chúng tôi không tìm thấy khoản thanh toán đó trong tài khoản của bạn.",
+  "billing.noSubscription": "Bạn chưa có gói đăng ký Parley Plus nào để quản lý.",
+  "billing.stripeFailed": "Không thể bắt đầu thanh toán. Bạn chưa bị tính phí. Vui lòng thử lại sau ít phút.",
+  "billing.cancelFailed": "Chúng tôi không thể hủy gói đăng ký Parley Plus của bạn, nên tài khoản của bạn chưa bị xóa. Vui lòng thử lại sau ít phút.",
+  "plus.required": "Hình nền cao cấp cần Parley Plus.",
   "contacts.messagesRefused": "{name} không nhận trò chuyện mới từ bạn.",
   "contacts.noNumbers": "Hãy chọn ít nhất một liên hệ có số điện thoại.",
   "contacts.tooMany": "Hãy chọn tối đa {max} liên hệ mỗi lần.",

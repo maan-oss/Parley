@@ -544,6 +544,19 @@ html[data-reduce-motion="true"] [data-chat-bubble] {
   --wp-fog: #dde6ee;
   --wp-sand: #efdfc0;
   --wp-pearl: #e9e9f2;
+  /* Parley Plus looks (lib/look.ts PLUS_WALLPAPERS): two colours each, a soft pair in the light theme. */
+  --wp-plus-dawn-a: #fbd8c0;
+  --wp-plus-dawn-b: #e6c3ea;
+  --wp-plus-lagoon-a: #c9ece3;
+  --wp-plus-lagoon-b: #b5d6ee;
+  --wp-plus-ember-a: #f8d9a6;
+  --wp-plus-ember-b: #eba08a;
+  --wp-plus-moss-a: #d9e6c6;
+  --wp-plus-moss-b: #bcd5b4;
+  --wp-plus-nocturne-a: #d9d5f2;
+  --wp-plus-nocturne-b: #bcc7ee;
+  --wp-plus-blossom-a: #fbdde8;
+  --wp-plus-blossom-b: #f0c3d6;
   --wp-photo-dim: transparent;
   /* A theme's tint for the sent bubbles that match it (lib/look.ts tint), and the words and read ticks on it. */
   --tint-l: 0.9;
@@ -572,6 +585,18 @@ html[data-reduce-motion="true"] [data-chat-bubble] {
   --wp-fog: #1d2229;
   --wp-sand: #2b2412;
   --wp-pearl: #1c1d2a;
+  --wp-plus-dawn-a: #3d2317;
+  --wp-plus-dawn-b: #2b1d36;
+  --wp-plus-lagoon-a: #10302b;
+  --wp-plus-lagoon-b: #112a3d;
+  --wp-plus-ember-a: #3a2611;
+  --wp-plus-ember-b: #35181a;
+  --wp-plus-moss-a: #1e2a17;
+  --wp-plus-moss-b: #15241b;
+  --wp-plus-nocturne-a: #1f1b35;
+  --wp-plus-nocturne-b: #141a31;
+  --wp-plus-blossom-a: #35192c;
+  --wp-plus-blossom-b: #2a1422;
   --wp-photo-dim: rgb(0 0 0 / 0.38);
   --tint-l: 0.4;
   --tint-c: 0.05;

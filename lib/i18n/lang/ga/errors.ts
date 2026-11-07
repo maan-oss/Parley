@@ -2,6 +2,17 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/errors";
 
 export const ga: Translation<typeof en> = {
+  "billing.unavailable": "Níl Parley Plus ar fáil faoi láthair.",
+  "billing.tooMany": "Tá an iomarca iarrachtaí déanta. Fan nóiméad, agus bain triail eile as.",
+  "billing.alreadyPlus": "Tá Parley Plus agat cheana féin.",
+  "billing.badRequest": "Níl an plean sin ar fáil.",
+  "billing.forbidden": "Cuireadh cosc ar an iarratas sin. Athlódáil an leathanach agus bain triail eile as.",
+  "billing.sessionInvalid": "Níorbh fhéidir linn an íocaíocht sin a sheiceáil. Bain triail eile as ó Parley Plus.",
+  "billing.sessionNotFound": "Níorbh fhéidir linn an íocaíocht sin a aimsiú ar do chuntas.",
+  "billing.noSubscription": "Níl síntiús Parley Plus agat fós le bainistiú.",
+  "billing.stripeFailed": "Níorbh fhéidir an íocaíocht a thosú. Níor gearradh aon rud. Bain triail eile as ar ball.",
+  "billing.cancelFailed": "Níorbh fhéidir linn do shíntiús Parley Plus a chealú, mar sin níor scriosadh do chuntas. Bain triail eile as ar ball.",
+  "plus.required": "Teastaíonn Parley Plus le haghaidh cúlraí premium.",
   "contacts.messagesRefused": "Ní ghlacann {name} comhráite nua uait.",
   "contacts.noNumbers": "Roghnaigh teagmháil amháin ar a laghad a bhfuil uimhir fóin aici.",
   "contacts.tooMany": "Roghnaigh suas le {max} teagmháil ag an am.",

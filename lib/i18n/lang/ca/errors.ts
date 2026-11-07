@@ -2,6 +2,17 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/errors";
 
 export const ca: Translation<typeof en> = {
+  "billing.unavailable": "Parley Plus no està disponible ara mateix.",
+  "billing.tooMany": "Has fet massa intents. Espera un minut i torna-ho a provar.",
+  "billing.alreadyPlus": "Ja tens Parley Plus.",
+  "billing.badRequest": "Aquest pla no està disponible.",
+  "billing.forbidden": "Aquesta sol·licitud s’ha bloquejat. Torna a carregar la pàgina i torna-ho a provar.",
+  "billing.sessionInvalid": "No hem pogut comprovar aquest pagament. Torna-ho a provar des de Parley Plus.",
+  "billing.sessionNotFound": "No hem trobat aquest pagament al teu compte.",
+  "billing.noSubscription": "Encara no tens cap subscripció a Parley Plus per gestionar.",
+  "billing.stripeFailed": "No s’ha pogut iniciar el pagament. No s’ha cobrat res. Torna-ho a provar d’aquí a un moment.",
+  "billing.cancelFailed": "No hem pogut cancel·lar la subscripció a Parley Plus, així que el teu compte no s’ha suprimit. Torna-ho a provar d’aquí a un moment.",
+  "plus.required": "Els fons de pantalla premium necessiten Parley Plus.",
   "contacts.messagesRefused": "{name} no accepta xats nous de vostè.",
   "contacts.noNumbers": "Triï almenys un contacte amb número de telèfon.",
   "contacts.tooMany": "Triï fins a {max} contactes cada vegada.",

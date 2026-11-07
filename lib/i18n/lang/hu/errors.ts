@@ -2,6 +2,17 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/errors";
 
 export const hu: Translation<typeof en> = {
+  "billing.unavailable": "A Parley Plus jelenleg nem érhető el.",
+  "billing.tooMany": "Túl sok próbálkozás történt. Várjon egy percet, majd próbálja újra.",
+  "billing.alreadyPlus": "Ön már előfizetett a Parley Plusra.",
+  "billing.badRequest": "Ez a csomag nem érhető el.",
+  "billing.forbidden": "A kérést letiltottuk. Töltse újra az oldalt, és próbálja újra.",
+  "billing.sessionInvalid": "Nem tudtuk ellenőrizni ezt a fizetést. Próbálja újra a Parley Plus oldalról.",
+  "billing.sessionNotFound": "Nem találtuk ezt a fizetést a fiókjában.",
+  "billing.noSubscription": "Még nincs kezelhető Parley Plus-előfizetése.",
+  "billing.stripeFailed": "A fizetést nem sikerült elindítani. Nem történt terhelés. Próbálja újra kis idő múlva.",
+  "billing.cancelFailed": "Nem tudtuk lemondani a Parley Plus-előfizetését, ezért a fiókját nem töröltük. Próbálja újra kis idő múlva.",
+  "plus.required": "A prémium háttérképekhez Parley Plus szükséges.",
   "contacts.messagesRefused": "{name} nem fogad Öntől új csevegéseket.",
   "contacts.noNumbers": "Válasszon ki legalább egy telefonszámmal rendelkező névjegyet.",
   "contacts.tooMany": "Egyszerre legfeljebb {max} névjegyet válasszon.",

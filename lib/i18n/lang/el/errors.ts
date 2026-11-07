@@ -2,6 +2,17 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/errors";
 
 export const el: Translation<typeof en> = {
+  "billing.unavailable": "Το Parley Plus δεν είναι διαθέσιμο αυτή τη στιγμή.",
+  "billing.tooMany": "Έγιναν πάρα πολλές προσπάθειες. Περιμένετε ένα λεπτό και δοκιμάστε ξανά.",
+  "billing.alreadyPlus": "Έχετε ήδη το Parley Plus.",
+  "billing.badRequest": "Αυτό το πρόγραμμα δεν είναι διαθέσιμο.",
+  "billing.forbidden": "Αυτό το αίτημα μπλοκαρίστηκε. Φορτώστε ξανά τη σελίδα και δοκιμάστε ξανά.",
+  "billing.sessionInvalid": "Δεν μπορέσαμε να ελέγξουμε αυτή την πληρωμή. Δοκιμάστε ξανά από το Parley Plus.",
+  "billing.sessionNotFound": "Δεν βρήκαμε αυτή την πληρωμή στον λογαριασμό σας.",
+  "billing.noSubscription": "Δεν έχετε ακόμη συνδρομή Parley Plus για διαχείριση.",
+  "billing.stripeFailed": "Η πληρωμή δεν μπόρεσε να ξεκινήσει. Δεν χρεώθηκε τίποτα. Δοκιμάστε ξανά σε λίγο.",
+  "billing.cancelFailed": "Δεν μπορέσαμε να ακυρώσουμε τη συνδρομή σας στο Parley Plus, οπότε ο λογαριασμός σας δεν διαγράφηκε. Δοκιμάστε ξανά σε λίγο.",
+  "plus.required": "Οι premium ταπετσαρίες απαιτούν Parley Plus.",
   "contacts.messagesRefused": "Ο/Η {name} δεν δέχεται νέες συνομιλίες από εσάς.",
   "contacts.noNumbers": "Επιλέξτε τουλάχιστον μία επαφή με αριθμό τηλεφώνου.",
   "contacts.tooMany": "Επιλέξτε έως {max} επαφές τη φορά.",

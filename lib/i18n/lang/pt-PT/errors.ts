@@ -2,6 +2,17 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/errors";
 
 export const ptPT: Translation<typeof en> = {
+  "billing.unavailable": "O Parley Plus não está disponível de momento.",
+  "billing.tooMany": "Foram feitas demasiadas tentativas. Aguarde um minuto e tente novamente.",
+  "billing.alreadyPlus": "Já tem o Parley Plus.",
+  "billing.badRequest": "Esse plano não está disponível.",
+  "billing.forbidden": "Este pedido foi bloqueado. Volte a carregar a página e tente novamente.",
+  "billing.sessionInvalid": "Não foi possível verificar esse pagamento. Tente novamente a partir do Parley Plus.",
+  "billing.sessionNotFound": "Não encontrámos esse pagamento na sua conta.",
+  "billing.noSubscription": "Ainda não tem uma subscrição do Parley Plus para gerir.",
+  "billing.stripeFailed": "Não foi possível iniciar o pagamento. Não foi cobrado nada. Tente novamente dentro de instantes.",
+  "billing.cancelFailed": "Não foi possível cancelar a sua subscrição do Parley Plus, por isso a sua conta não foi eliminada. Tente novamente dentro de instantes.",
+  "plus.required": "Os papéis de parede premium requerem o Parley Plus.",
   "contacts.messagesRefused": "{name} não está a aceitar novas conversas consigo.",
   "contacts.noNumbers": "Escolha pelo menos um contacto com número de telefone.",
   "contacts.tooMany": "Escolha até {max} contactos de cada vez.",

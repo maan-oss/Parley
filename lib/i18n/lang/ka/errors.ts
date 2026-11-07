@@ -6,6 +6,17 @@ import type { en } from "../../ns/errors";
 // person's language. Keys are grouped by area: "auth.*", "settings.*", "chats.*" and so on.
 
 export const ka: Translation<typeof en> = {
+  "billing.unavailable": "Parley Plus ახლა ხელმისაწვდომი არ არის.",
+  "billing.tooMany": "ძალიან ბევრი ცდა იყო. დაელოდეთ ერთ წუთს და სცადეთ თავიდან.",
+  "billing.alreadyPlus": "თქვენ უკვე გაქვთ Parley Plus.",
+  "billing.badRequest": "ეს გეგმა ხელმისაწვდომი არ არის.",
+  "billing.forbidden": "ეს მოთხოვნა დაიბლოკა. ხელახლა ჩატვირთეთ გვერდი და სცადეთ თავიდან.",
+  "billing.sessionInvalid": "ამ გადახდის შემოწმება ვერ მოხერხდა. სცადეთ თავიდან Parley Plus-იდან.",
+  "billing.sessionNotFound": "თქვენს ანგარიშზე ამ გადახდას ვერ ვიპოვეთ.",
+  "billing.noSubscription": "ჯერ არ გაქვთ Parley Plus-ის გამოწერა სამართავად.",
+  "billing.stripeFailed": "გადახდის დაწყება ვერ მოხერხდა. არაფერი ჩამოჭრილა. სცადეთ ცოტა ხანში.",
+  "billing.cancelFailed": "Parley Plus-ის გამოწერის გაუქმება ვერ მოხერხდა, ამიტომ თქვენი ანგარიში არ წაშლილა. სცადეთ ცოტა ხანში.",
+  "plus.required": "პრემიუმ ფონებისთვის საჭიროა Parley Plus.",
   "contacts.messagesRefused": "{name} ახალ ჩატებს თქვენგან არ იღებს.",
   "contacts.noNumbers": "აირჩიეთ მინიმუმ ერთი კონტაქტი ტელეფონის ნომრით.",
   "contacts.tooMany": "ერთდროულად აირჩიეთ არაუმეტეს {max} კონტაქტისა.",

@@ -2,6 +2,17 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/errors";
 
 export const id: Translation<typeof en> = {
+  "billing.unavailable": "Parley Plus sedang tidak tersedia.",
+  "billing.tooMany": "Terlalu banyak percobaan. Tunggu sebentar, lalu coba lagi.",
+  "billing.alreadyPlus": "Anda sudah memiliki Parley Plus.",
+  "billing.badRequest": "Paket itu tidak tersedia.",
+  "billing.forbidden": "Permintaan itu diblokir. Muat ulang halaman, lalu coba lagi.",
+  "billing.sessionInvalid": "Kami tidak dapat memeriksa pembayaran itu. Coba lagi dari Parley Plus.",
+  "billing.sessionNotFound": "Kami tidak dapat menemukan pembayaran itu di akun Anda.",
+  "billing.noSubscription": "Anda belum punya langganan Parley Plus untuk dikelola.",
+  "billing.stripeFailed": "Pembayaran tidak dapat dimulai. Tidak ada tagihan. Coba lagi sebentar lagi.",
+  "billing.cancelFailed": "Kami tidak dapat membatalkan langganan Parley Plus Anda, jadi akun Anda tidak dihapus. Coba lagi sebentar lagi.",
+  "plus.required": "Wallpaper premium memerlukan Parley Plus.",
   "contacts.messagesRefused": "{name} tidak menerima chat baru dari Anda.",
   "contacts.noNumbers": "Pilih setidaknya satu kontak yang punya nomor telepon.",
   "contacts.tooMany": "Pilih maksimal {max} kontak sekaligus.",

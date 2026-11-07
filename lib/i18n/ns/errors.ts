@@ -5,6 +5,17 @@ import type { Messages } from "../types";
 // person's language. Keys are grouped by area: "auth.*", "settings.*", "chats.*" and so on.
 
 export const en = {
+  "billing.unavailable": "Parley Plus isn’t available right now.",
+  "billing.tooMany": "That’s too many tries. Wait a minute, then try again.",
+  "billing.alreadyPlus": "You already have Parley Plus.",
+  "billing.badRequest": "That plan isn’t available.",
+  "billing.forbidden": "That request was blocked. Reload the page and try again.",
+  "billing.sessionInvalid": "We couldn’t check that payment. Try again from Parley Plus.",
+  "billing.sessionNotFound": "We couldn’t find that payment on your account.",
+  "billing.noSubscription": "You don’t have a Parley Plus subscription to manage yet.",
+  "billing.stripeFailed": "Payment couldn’t be started. Nothing was charged. Try again in a moment.",
+  "billing.cancelFailed": "We couldn’t cancel your Parley Plus subscription, so your account wasn’t deleted. Try again in a moment.",
+  "plus.required": "Premium wallpapers need Parley Plus.",
   "contacts.messagesRefused": "{name} isn’t taking new chats from you.",
   "contacts.noNumbers": "Choose at least one contact with a phone number.",
   "contacts.tooMany": "Pick up to {max} contacts at a time.",

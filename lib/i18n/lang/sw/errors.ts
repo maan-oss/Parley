@@ -2,6 +2,17 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/errors";
 
 export const sw: Translation<typeof en> = {
+  "billing.unavailable": "Parley Plus haipatikani kwa sasa.",
+  "billing.tooMany": "Umejaribu mara nyingi sana. Subiri dakika moja kisha ujaribu tena.",
+  "billing.alreadyPlus": "Tayari una Parley Plus.",
+  "billing.badRequest": "Mpango huo haupatikani.",
+  "billing.forbidden": "Ombi hilo limezuiwa. Pakia upya ukurasa kisha ujaribu tena.",
+  "billing.sessionInvalid": "Hatukuweza kuthibitisha malipo hayo. Jaribu tena kutoka Parley Plus.",
+  "billing.sessionNotFound": "Hatukuweza kupata malipo hayo kwenye akaunti yako.",
+  "billing.noSubscription": "Bado huna usajili wa Parley Plus wa kusimamia.",
+  "billing.stripeFailed": "Malipo hayakuweza kuanza. Hakuna kiasi kilichokatwa. Jaribu tena baada ya muda mfupi.",
+  "billing.cancelFailed": "Hatukuweza kughairi usajili wako wa Parley Plus, kwa hivyo akaunti yako haikufutwa. Jaribu tena baada ya muda mfupi.",
+  "plus.required": "Mandhari za premium zinahitaji Parley Plus.",
   "contacts.messagesRefused": "{name} hakubali mazungumzo mapya kutoka kwako.",
   "contacts.noNumbers": "Chagua angalau anwani moja yenye namba ya simu.",
   "contacts.tooMany": "Chagua hadi anwani {max} kwa mara moja.",
