@@ -216,7 +216,6 @@ export const fr: Translation<typeof en> = {
   "schedule.time": "Heure",
   "schedule.note": "Parley l’envoie à l’heure choisie, même si vous avez fermé l’application.",
   "schedule.online": "Quand la personne est en ligne",
-  "schedule.onlineNote": "Envoyé dès qu’elle est en ligne. Vous pouvez l’annuler d’ici là.",
   "schedule.actionOnline": "Envoyer quand en ligne",
   "schedule.typeFirst": "Écrivez d’abord votre message, puis programmez-le.",
   "schedule.booked": "Envoi prévu le {when}.",

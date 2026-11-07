@@ -211,7 +211,6 @@ export const zhTW: Translation<typeof en> = {
   "schedule.time": "時間",
   "schedule.note": "即使你已關閉應用程式，Parley 仍會在你選擇的時間傳送。",
   "schedule.online": "對方上線時",
-  "schedule.onlineNote": "對方上線後立即傳送。在此之前你可以取消。",
   "schedule.actionOnline": "對方上線時傳送",
   "schedule.typeFirst": "請先輸入訊息，再進行排程。",
   "schedule.booked": "將於 {when} 傳送。",

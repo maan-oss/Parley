@@ -1814,7 +1814,7 @@ function NotificationsSection() {
     unsupported: t("settings.notify.closedUnsupported"),
   };
   // Each kind of alert, and how alerts look: a name, one line, a switch.
-  type Item = { key: keyof Settings["notifications"]; icon: LucideIcon; title: string; sub: string };
+  type Item = { key: keyof Settings["notifications"]; icon: LucideIcon; title: string; sub?: string };
   const kinds: Item[] = [
     { key: "messages", icon: MessageCircle, title: t("settings.notify.messages"), sub: t("settings.notify.messagesSub") },
     { key: "groups", icon: Users, title: t("settings.notify.groups"), sub: t("settings.notify.groupsSub") },
@@ -1825,7 +1825,7 @@ function NotificationsSection() {
   const style: Item[] = [
     { key: "previews", icon: Eye, title: t("settings.notify.previews"), sub: t("settings.notify.previewsSub") },
     { key: "sounds", icon: Volume2, title: t("settings.notify.sounds"), sub: t("settings.notify.soundsSub") },
-    { key: "appSounds", icon: MousePointerClick, title: t("settings.notify.appSounds"), sub: t("settings.notify.appSoundsSub") },
+    { key: "appSounds", icon: MousePointerClick, title: t("settings.notify.appSounds") },
     { key: "outgoingSound", icon: Send, title: t("settings.notify.outgoingSound"), sub: t("settings.notify.outgoingSoundSub") },
   ];
   const toggle = (i: Item) => (

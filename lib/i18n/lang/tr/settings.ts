@@ -800,7 +800,6 @@ export const tr: Translation<typeof en> = {
   "notify.outgoingSound": "Giden mesaj sesi",
   "notify.outgoingSoundSub": "Mesaj gönderdiğinizde sohbetin sesini çalar",
   "notify.appSounds": "Uygulamadaki sesler",
-  "notify.appSoundsSub": "Dokunma, sayfalar, gönderme, kayıt, tepkiler ve hatalar için kısa ses. Yukarıdaki Sesler açık olmalı.",
   "security.title": "Güvenlik",
   "security.notify": "Güvenlik bildirimleri",
   "appearance.themeAuto": "Otomatik",

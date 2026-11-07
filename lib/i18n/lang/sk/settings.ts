@@ -836,7 +836,6 @@ export const sk: Translation<typeof en> = {
   "notify.outgoingSound": "Zvuk odoslaných správ",
   "notify.outgoingSoundSub": "Pri odoslaní správy prehrá tón konverzácie",
   "notify.appSounds": "Zvuky v aplikácii",
-  "notify.appSoundsSub": "Krátky zvuk pri klepnutí, paneloch, odosielaní, nahrávaní, reakciách a chybách. Vyžaduje zapnuté Zvuky hore.",
   "security.title": "Zabezpečenie",
   "security.notify": "Bezpečnostné upozornenia",
   "appearance.themeAuto": "Automaticky",

@@ -211,7 +211,6 @@ export const mr: Translation<typeof en> = {
   "schedule.time": "वेळ",
   "schedule.note": "तुम्ही ॲप बंद केले असले तरी, तुम्ही निवडलेल्या वेळी Parley तो पाठवते.",
   "schedule.online": "ऑनलाइन असतील तेव्हा",
-  "schedule.onlineNote": "ते ऑनलाइन येताच पाठवला जाईल. तोपर्यंत तुम्ही तो रद्द करू शकता.",
   "schedule.actionOnline": "ऑनलाइन असतील तेव्हा पाठवा",
   "schedule.typeFirst": "आधी तुमचा संदेश टाइप करा, मग तो शेड्यूल करा.",
   "schedule.booked": "{when} पाठवला जाईल.",

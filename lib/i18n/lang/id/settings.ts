@@ -800,7 +800,6 @@ export const id: Translation<typeof en> = {
   "notify.outgoingSound": "Suara pesan keluar",
   "notify.outgoingSoundSub": "Memutar nada chat saat Anda mengirim pesan",
   "notify.appSounds": "Suara di aplikasi",
-  "notify.appSoundsSub": "Suara pendek untuk ketukan, lembar, pengiriman, perekaman, reaksi, dan kesalahan. Perlu Suara di atas diaktifkan.",
   "security.title": "Keamanan",
   "security.notify": "Notifikasi keamanan",
   "appearance.themeAuto": "Otomatis",

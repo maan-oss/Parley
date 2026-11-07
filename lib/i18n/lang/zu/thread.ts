@@ -211,7 +211,6 @@ export const zu: Translation<typeof en> = {
   "schedule.time": "Isikhathi",
   "schedule.note": "I-Parley iyawuthumela ngesikhathi osikhethile, noma ngabe usuvale i-app.",
   "schedule.online": "Uma sekuxhumekile",
-  "schedule.onlineNote": "Iyathunyelwa uma sebexhumekile. Ungayikhansela kuze kube yilapho.",
   "schedule.actionOnline": "Thumela uma sexhumekile",
   "schedule.typeFirst": "Bhala umlayezo wakho kuqala, bese uwuhlela.",
   "schedule.booked": "Uzothunyelwa {when}.",

@@ -814,7 +814,6 @@ export const ptPT: Translation<typeof en> = {
   "notify.outgoingSound": "Som para mensagens enviadas",
   "notify.outgoingSoundSub": "Reproduz o toque da conversa quando envia uma mensagem",
   "notify.appSounds": "Sons na aplicação",
-  "notify.appSoundsSub": "Um som curto para toques, folhas, envios, gravações, reações e erros. Requer que «Sons» esteja ativado acima.",
   "security.title": "Segurança",
   "security.notify": "Notificações de segurança",
   "appearance.themeAuto": "Automático",

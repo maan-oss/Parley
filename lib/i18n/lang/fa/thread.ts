@@ -211,7 +211,6 @@ export const fa: Translation<typeof en> = {
   "schedule.time": "ساعت",
   "schedule.note": "Parley آن را در زمانی که انتخاب می‌کنید ارسال می‌کند، حتی اگر برنامه را بسته باشید.",
   "schedule.online": "وقتی آنلاین باشند",
-  "schedule.onlineNote": "به محض آنلاین شدن ارسال می‌شود. تا آن زمان می‌توانید لغوش کنید.",
   "schedule.actionOnline": "ارسال وقتی آنلاین باشند",
   "schedule.typeFirst": "ابتدا پیام خود را تایپ کنید، سپس آن را زمان‌بندی کنید.",
   "schedule.booked": "{when} ارسال می‌شود.",

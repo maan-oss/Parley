@@ -800,7 +800,6 @@ export const af: Translation<typeof en> = {
   "notify.outgoingSound": "Klank vir uitgaande boodskappe",
   "notify.outgoingSoundSub": "Speel die klets se toon wanneer u ’n boodskap stuur",
   "notify.appSounds": "Klanke in die program",
-  "notify.appSoundsSub": "’n Kort klank vir tikke, blaaie, stuur, opneem, reaksies en foute. Klanke hierbo moet aan wees.",
   "security.title": "Sekuriteit",
   "security.notify": "Sekuriteitskennisgewings",
   "appearance.themeAuto": "Outomaties",

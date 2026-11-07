@@ -211,7 +211,6 @@ export const sq: Translation<typeof en> = {
   "schedule.time": "Ora",
   "schedule.note": "Parley e dërgon në kohën që zgjidhni, edhe nëse e keni mbyllur aplikacionin.",
   "schedule.online": "Kur është në linjë",
-  "schedule.onlineNote": "Dërgohet sapo të jetë në linjë. Deri atëherë mund ta anuloni.",
   "schedule.actionOnline": "Dërgo kur është në linjë",
   "schedule.typeFirst": "Shkruani mesazhin e parë, pastaj planifikojeni.",
   "schedule.booked": "Do të dërgohet {when}.",

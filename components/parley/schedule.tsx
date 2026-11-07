@@ -575,7 +575,7 @@ function ScheduleMessageForm({ words, online, onDone, onSchedule }: { words: str
 
         {!waiting && <DateTimeCard value={at} min={now} max={now + YEAR} onChange={choose} />}
 
-        <p className="text-[12.5px] leading-snug text-muted-foreground">{waiting ? t("thread.schedule.onlineNote") : t("thread.schedule.note")}</p>
+        {!waiting && <p className="text-[12.5px] leading-snug text-muted-foreground">{t("thread.schedule.note")}</p>}
       </div>
 
       <div className="sticky bottom-0 mt-auto flex flex-col gap-2 border-t border-foreground/[0.06] bg-[color-mix(in_oklab,var(--card)_86%,transparent)] px-5 pt-3 pb-4 backdrop-blur-xl md:px-6">

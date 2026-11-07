@@ -211,7 +211,6 @@ export const ur: Translation<typeof en> = {
   "schedule.time": "وقت",
   "schedule.note": "Parley اسے آپ کے منتخب کردہ وقت پر بھیجے گا، چاہے آپ ایپ بند کر چکے ہوں۔",
   "schedule.online": "آن لائن ہونے پر",
-  "schedule.onlineNote": "ان کے آن لائن ہوتے ہی بھیج دیا جائے گا۔ تب تک آپ اسے منسوخ کر سکتے ہیں۔",
   "schedule.actionOnline": "آن لائن ہونے پر بھیجیں",
   "schedule.typeFirst": "پہلے اپنا پیغام لکھیں، پھر اسے شیڈول کریں۔",
   "schedule.booked": "{when} پر بھیجا جائے گا۔",

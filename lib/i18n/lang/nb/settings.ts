@@ -800,7 +800,6 @@ export const nb: Translation<typeof en> = {
   "notify.outgoingSound": "Lyd for utgående meldinger",
   "notify.outgoingSoundSub": "Spiller av chattens lyd når du sender en melding",
   "notify.appSounds": "Lyder i appen",
-  "notify.appSoundsSub": "En kort lyd for trykk, ark, sending, opptak, reaksjoner og feil. Krever at Lyder er på øverst.",
   "security.title": "Sikkerhet",
   "security.notify": "Sikkerhetsvarsler",
   "appearance.themeAuto": "Automatisk",

@@ -800,7 +800,6 @@ export const te: Translation<typeof en> = {
   "notify.outgoingSound": "పంపే మెసేజ్‌లకు శబ్దం",
   "notify.outgoingSoundSub": "మీరు మెసేజ్ పంపినప్పుడు చాట్ టోన్ ప్లే అవుతుంది",
   "notify.appSounds": "యాప్‌లో శబ్దాలు",
-  "notify.appSoundsSub": "ట్యాప్‌లు, షీట్‌లు, పంపడం, రికార్డింగ్, ప్రతిస్పందనలు మరియు తప్పులకు చిన్న శబ్దం. పైన ఉన్న ‘శబ్దాలు’ ఆన్‌లో ఉండాలి.",
   "security.title": "భద్రత",
   "security.notify": "భద్రతా నోటిఫికేషన్‌లు",
   "appearance.themeAuto": "ఆటోమేటిక్",

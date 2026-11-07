@@ -211,7 +211,6 @@ export const bg: Translation<typeof en> = {
   "schedule.time": "Час",
   "schedule.note": "Parley го изпраща в избрания час, дори ако сте затворили приложението.",
   "schedule.online": "Когато е онлайн",
-  "schedule.onlineNote": "Изпраща се веднага щом са онлайн. Дотогава можете да я отмените.",
   "schedule.actionOnline": "Изпрати, когато е онлайн",
   "schedule.typeFirst": "Първо напишете съобщението, после го насрочете.",
   "schedule.booked": "Ще се изпрати {when}.",

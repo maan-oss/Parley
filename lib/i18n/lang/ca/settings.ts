@@ -814,7 +814,6 @@ export const ca: Translation<typeof en> = {
   "notify.outgoingSound": "So per als missatges enviats",
   "notify.outgoingSoundSub": "Reprodueix el to del xat quan envia un missatge",
   "notify.appSounds": "Sons a l’aplicació",
-  "notify.appSoundsSub": "Un so curt per als tocs, fulls, enviaments, gravacions, reaccions i errors. Cal que «Sons» de dalt estigui activat.",
   "security.title": "Seguretat",
   "security.notify": "Notificacions de seguretat",
   "appearance.themeAuto": "Automàtic",

@@ -211,7 +211,6 @@ export const ko: Translation<typeof en> = {
   "schedule.time": "시간",
   "schedule.note": "Parley는 앱을 닫아도 선택한 시간에 메시지를 보내요.",
   "schedule.online": "온라인일 때",
-  "schedule.onlineNote": "상대가 온라인이 되면 바로 보내요. 그 전까지는 취소할 수 있어요.",
   "schedule.actionOnline": "온라인일 때 보내기",
   "schedule.typeFirst": "먼저 메시지를 입력한 뒤 예약하세요.",
   "schedule.booked": "{when}에 보낼 예정이에요.",

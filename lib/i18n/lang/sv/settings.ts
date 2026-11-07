@@ -800,7 +800,6 @@ export const sv: Translation<typeof en> = {
   "notify.outgoingSound": "Ljud för utgående meddelanden",
   "notify.outgoingSoundSub": "Spelar upp chattens ton när ni skickar ett meddelande",
   "notify.appSounds": "Ljud i appen",
-  "notify.appSoundsSub": "Ett kort ljud för tryck, blad, skickning, inspelning, reaktioner och fel. Kräver att Ljud ovan är på.",
   "security.title": "Säkerhet",
   "security.notify": "Säkerhetsaviseringar",
   "appearance.themeAuto": "Automatiskt",

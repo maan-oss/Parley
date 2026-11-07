@@ -213,7 +213,6 @@ export const ptPT: Translation<typeof en> = {
   "schedule.time": "Hora",
   "schedule.note": "O Parley envia-a à hora que escolher, mesmo que tenha fechado a aplicação.",
   "schedule.online": "Quando estiver online",
-  "schedule.onlineNote": "Enviada assim que estiver online. Pode cancelá-la até lá.",
   "schedule.actionOnline": "Enviar quando estiver online",
   "schedule.typeFirst": "Escreva primeiro a sua mensagem e depois agende-a.",
   "schedule.booked": "Será enviada {when}.",

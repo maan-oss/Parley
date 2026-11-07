@@ -844,7 +844,6 @@ export const ru: Translation<typeof en> = {
   "notify.outgoingSound": "Звук исходящих сообщений",
   "notify.outgoingSoundSub": "Воспроизводит звук чата, когда вы отправляете сообщение",
   "notify.appSounds": "Звуки в приложении",
-  "notify.appSoundsSub": "Короткий звук при нажатии, листах, отправке, записи, реакциях и ошибках. Нужно, чтобы «Звуки» выше были включены.",
   "security.title": "Безопасность",
   "security.notify": "Уведомления безопасности",
   "appearance.themeAuto": "Автоматически",

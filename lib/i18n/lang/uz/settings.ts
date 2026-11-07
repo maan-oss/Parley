@@ -800,7 +800,6 @@ export const uz: Translation<typeof en> = {
   "notify.outgoingSound": "Chiquvchi xabarlar ovozi",
   "notify.outgoingSoundSub": "Xabar yuborganingizda suhbat ohangini ijro etadi",
   "notify.appSounds": "Ilovadagi ovozlar",
-  "notify.appSoundsSub": "Bosish, varaqlar, yuborish, yozib olish, reaksiyalar va xatolar uchun qisqa ovoz. Yuqoridagi «Ovozlar» yoqilgan bo‘lishi kerak.",
   "security.title": "Xavfsizlik",
   "security.notify": "Xavfsizlik bildirishnomalari",
   "appearance.themeAuto": "Avtomatik",

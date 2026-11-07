@@ -211,7 +211,6 @@ export const lo: Translation<typeof en> = {
   "schedule.time": "ເວລາ",
   "schedule.note": "Parley ຈະສົ່ງຕາມເວລາທີ່ທ່ານເລືອກ, ເຖິງແມ່ນທ່ານຈະປິດແອັບແລ້ວກໍຕາມ.",
   "schedule.online": "ເມື່ອອອນລາຍ",
-  "schedule.onlineNote": "ຈະສົ່ງທັນທີເມື່ອພວກເຂົາອອນລາຍ. ທ່ານສາມາດຍົກເລີກໄດ້ຈົນເຖິງເວລານັ້ນ.",
   "schedule.actionOnline": "ສົ່ງເມື່ອອອນລາຍ",
   "schedule.typeFirst": "ພິມຂໍ້ຄວາມຂອງທ່ານກ່ອນ, ແລ້ວຈຶ່ງນັດສົ່ງ.",
   "schedule.booked": "ຈະສົ່ງ {when}.",

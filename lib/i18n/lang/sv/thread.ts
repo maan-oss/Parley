@@ -211,7 +211,6 @@ export const sv: Translation<typeof en> = {
   "schedule.time": "Tid",
   "schedule.note": "Parley skickar det vid den tid ni väljer, även om ni har stängt appen.",
   "schedule.online": "När de är online",
-  "schedule.onlineNote": "Skickas så snart de är online. Du kan avbryta det fram till dess.",
   "schedule.actionOnline": "Skicka när de är online",
   "schedule.typeFirst": "Skriv ert meddelande först och schemalägg det sedan.",
   "schedule.booked": "Skickas {when}.",

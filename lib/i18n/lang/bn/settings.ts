@@ -800,7 +800,6 @@ export const bn: Translation<typeof en> = {
   "notify.outgoingSound": "পাঠানো মেসেজের শব্দ",
   "notify.outgoingSoundSub": "আপনি মেসেজ পাঠালে চ্যাটের টোন বাজে",
   "notify.appSounds": "অ্যাপের শব্দ",
-  "notify.appSoundsSub": "ট্যাপ, শিট, পাঠানো, রেকর্ডিং, প্রতিক্রিয়া ও ত্রুটির জন্য ছোট শব্দ। উপরে ‘শব্দ’ চালু থাকতে হবে।",
   "security.title": "নিরাপত্তা",
   "security.notify": "নিরাপত্তা বিজ্ঞপ্তি",
   "appearance.themeAuto": "অটোমেটিক",

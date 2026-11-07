@@ -257,7 +257,6 @@ export const ar: Translation<typeof en> = {
   "schedule.time": "الوقت",
   "schedule.note": "يرسلها Parley في الوقت الذي تختاره، حتى إن أغلقت التطبيق.",
   "schedule.online": "عند الاتصال",
-  "schedule.onlineNote": "تُرسل حالما يكونون متصلين. يمكنك إلغاؤها حتى ذلك الحين.",
   "schedule.actionOnline": "إرسال عند الاتصال",
   "schedule.typeFirst": "اكتب رسالتك أولًا، ثم جدولها.",
   "schedule.booked": "ستُرسل في {when}.",

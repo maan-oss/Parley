@@ -211,7 +211,6 @@ export const id: Translation<typeof en> = {
   "schedule.time": "Waktu",
   "schedule.note": "Parley mengirimkannya pada waktu yang Anda pilih, meskipun Anda sudah menutup aplikasi.",
   "schedule.online": "Saat online",
-  "schedule.onlineNote": "Dikirim begitu mereka online. Anda bisa membatalkannya sampai saat itu.",
   "schedule.actionOnline": "Kirim saat online",
   "schedule.typeFirst": "Tulis pesan Anda dulu, lalu jadwalkan.",
   "schedule.booked": "Akan terkirim {when}.",

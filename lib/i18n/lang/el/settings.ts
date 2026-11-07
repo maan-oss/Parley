@@ -800,7 +800,6 @@ export const el: Translation<typeof en> = {
   "notify.outgoingSound": "Ήχος για εξερχόμενα μηνύματα",
   "notify.outgoingSoundSub": "Παίζει τον ήχο της συνομιλίας όταν στέλνετε μήνυμα",
   "notify.appSounds": "Ήχοι στην εφαρμογή",
-  "notify.appSoundsSub": "Σύντομος ήχος για πατήματα, φύλλα, αποστολή, εγγραφή, αντιδράσεις και σφάλματα. Απαιτεί οι «Ήχοι» πιο πάνω να είναι ενεργοί.",
   "security.title": "Ασφάλεια",
   "security.notify": "Ειδοποιήσεις ασφαλείας",
   "appearance.themeAuto": "Αυτόματο",

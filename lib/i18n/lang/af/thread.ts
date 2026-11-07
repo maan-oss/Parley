@@ -211,7 +211,6 @@ export const af: Translation<typeof en> = {
   "schedule.time": "Tyd",
   "schedule.note": "Parley stuur dit op die tyd wat u kies, selfs al het u die program toegemaak.",
   "schedule.online": "Wanneer aanlyn",
-  "schedule.onlineNote": "Gestuur sodra hulle aanlyn is. U kan dit tot dan kanselleer.",
   "schedule.actionOnline": "Stuur wanneer aanlyn",
   "schedule.typeFirst": "Tik eers u boodskap, en skeduleer dit dan.",
   "schedule.booked": "Sal stuur {when}.",

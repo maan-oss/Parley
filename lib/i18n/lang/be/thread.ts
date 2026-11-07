@@ -227,7 +227,6 @@ export const be: Translation<typeof en> = {
   "schedule.time": "Час",
   "schedule.note": "Parley адправіць яго ў выбраны вамі час, нават калі вы закрылі праграму.",
   "schedule.online": "Калі ў сетцы",
-  "schedule.onlineNote": "Адпраўляецца, як толькі яны будуць у сетцы. Пакуль можна скасаваць.",
   "schedule.actionOnline": "Адправіць, калі ў сетцы",
   "schedule.typeFirst": "Спачатку напішыце паведамленне, потым заплануйце яго.",
   "schedule.booked": "Будзе адпраўлена {when}.",

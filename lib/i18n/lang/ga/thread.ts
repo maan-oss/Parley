@@ -238,7 +238,6 @@ export const ga: Translation<typeof en> = {
   "schedule.time": "Am",
   "schedule.note": "Seolann Parley í ag an am a roghnaíonn tú, fiú mura ndúnann tú an aip.",
   "schedule.online": "Nuair a bheidh siad ar líne",
-  "schedule.onlineNote": "Seolfar cibé uair a bheidh siad ar líne. Is féidir é a chealú go dtí sin.",
   "schedule.actionOnline": "Seol nuair a bheidh siad ar líne",
   "schedule.typeFirst": "Scríobh do theachtaireacht ar dtús, ansin sceidealaigh é.",
   "schedule.booked": "Seolfar {when}.",

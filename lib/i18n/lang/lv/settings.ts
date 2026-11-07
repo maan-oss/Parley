@@ -818,7 +818,6 @@ export const lv: Translation<typeof en> = {
   "notify.outgoingSound": "Izejošo ziņu skaņa",
   "notify.outgoingSoundSub": "Atskaņo tērzēšanas signālu, kad sūtāt ziņu",
   "notify.appSounds": "Skaņas lietotnē",
-  "notify.appSoundsSub": "Īsa skaņa pieskārieniem, lapām, sūtīšanai, ierakstīšanai, reakcijām un kļūdām. Jāieslēdz augstāk esošās Skaņas.",
   "security.title": "Drošība",
   "security.notify": "Drošības paziņojumi",
   "appearance.themeAuto": "Automātiski",

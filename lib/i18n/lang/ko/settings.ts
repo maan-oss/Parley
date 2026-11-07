@@ -800,7 +800,6 @@ export const ko: Translation<typeof en> = {
   "notify.outgoingSound": "보내는 메시지 소리",
   "notify.outgoingSoundSub": "메시지를 보낼 때 채팅 알림음 재생",
   "notify.appSounds": "앱 안의 소리",
-  "notify.appSoundsSub": "탭, 시트, 보내기, 녹음, 반응, 오류에 짧은 소리를 내요. 위의 ‘소리’가 켜져 있어야 해요.",
   "security.title": "보안",
   "security.notify": "보안 알림",
   "appearance.themeAuto": "자동",

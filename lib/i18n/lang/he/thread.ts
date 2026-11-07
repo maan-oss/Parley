@@ -213,7 +213,6 @@ export const he: Translation<typeof en> = {
   "schedule.time": "שעה",
   "schedule.note": "Parley שולח אותה בזמן שתבחר, גם אם סגרת את האפליקציה.",
   "schedule.online": "כשהם מחוברים",
-  "schedule.onlineNote": "היא תישלח ברגע שהם יהיו מחוברים. עד אז אפשר לבטל אותה.",
   "schedule.actionOnline": "שליחה כשמחוברים",
   "schedule.typeFirst": "כתוב קודם את ההודעה, ואז תזמן אותה.",
   "schedule.booked": "תישלח {when}.",

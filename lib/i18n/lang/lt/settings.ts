@@ -836,7 +836,6 @@ export const lt: Translation<typeof en> = {
   "notify.outgoingSound": "Siunčiamų žinučių garsas",
   "notify.outgoingSoundSub": "Paleidžia pokalbio toną, kai siunčiate žinutę",
   "notify.appSounds": "Garsai programėlėje",
-  "notify.appSoundsSub": "Trumpas garsas bakstelėjimams, lapams, siuntimui, įrašymui, reakcijoms ir klaidoms. Reikia, kad viršuje būtų įjungti Garsai.",
   "security.title": "Sauga",
   "security.notify": "Saugos pranešimai",
   "appearance.themeAuto": "Automatinė",

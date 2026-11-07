@@ -854,7 +854,6 @@ export const ga: Translation<typeof en> = {
   "notify.outgoingSound": "Fuaim do theachtaireachtaí amach",
   "notify.outgoingSoundSub": "Seinneann sé ton an chomhrá nuair a sheolann tú teachtaireacht",
   "notify.appSounds": "Fuaimeanna san aip",
-  "notify.appSoundsSub": "Fuaim ghearr do thapáil, do dhuilleoga, do sheoladh, do thaifeadadh, d’fhreagraí agus d’earráidí. Ní mór Fuaimeanna thuas a bheith air.",
   "security.title": "Slándáil",
   "security.notify": "Fógraí slándála",
   "appearance.themeAuto": "Uathoibríoch",

@@ -241,7 +241,6 @@ export const ru: Translation<typeof en> = {
   "schedule.time": "Время",
   "schedule.note": "Parley отправит его в выбранное время, даже если вы закрыли приложение.",
   "schedule.online": "Когда в сети",
-  "schedule.onlineNote": "Отправится, как только собеседник будет в сети. До этого момента её можно отменить.",
   "schedule.actionOnline": "Отправить, когда в сети",
   "schedule.typeFirst": "Сначала напишите сообщение, затем запланируйте его.",
   "schedule.booked": "Будет отправлено {when}.",

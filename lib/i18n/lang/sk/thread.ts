@@ -225,7 +225,6 @@ export const sk: Translation<typeof en> = {
   "schedule.time": "Čas",
   "schedule.note": "Parley ju odošle v čase, ktorý zvolíte, aj keď ste aplikáciu zavreli.",
   "schedule.online": "Keď sú online",
-  "schedule.onlineNote": "Odošle sa hneď, ako budú online. Dovtedy ju môžete zrušiť.",
   "schedule.actionOnline": "Odoslať, keď budú online",
   "schedule.typeFirst": "Najskôr napíšte správu a potom ju naplánujte.",
   "schedule.booked": "Odošle sa {when}.",

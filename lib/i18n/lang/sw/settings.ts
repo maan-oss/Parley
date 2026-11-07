@@ -800,7 +800,6 @@ export const sw: Translation<typeof en> = {
   "notify.outgoingSound": "Sauti ya ujumbe unaotoka",
   "notify.outgoingSoundSub": "Inacheza mlio wa mazungumzo unapotuma ujumbe",
   "notify.appSounds": "Sauti kwenye programu",
-  "notify.appSoundsSub": "Mlio mfupi wa kugusa, karatasi, kutuma, kurekodi, miitikio na hitilafu. Sauti hapo juu lazima iwe imewashwa.",
   "security.title": "Usalama",
   "security.notify": "Arifa za usalama",
   "appearance.themeAuto": "Kiotomatiki",

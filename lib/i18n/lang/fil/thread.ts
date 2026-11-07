@@ -211,7 +211,6 @@ export const fil: Translation<typeof en> = {
   "schedule.time": "Oras",
   "schedule.note": "Ipapadala ito ng Parley sa oras na pipiliin ninyo, kahit nakasara na ang app.",
   "schedule.online": "Kapag online",
-  "schedule.onlineNote": "Ipapadala agad kapag online na sila. Puwede mo itong kanselahin hanggang doon.",
   "schedule.actionOnline": "Ipadala kapag online",
   "schedule.typeFirst": "Isulat muna ang mensahe, saka i-schedule ito.",
   "schedule.booked": "Ipapadala sa {when}.",

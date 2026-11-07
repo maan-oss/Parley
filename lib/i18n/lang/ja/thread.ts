@@ -211,7 +211,6 @@ export const ja: Translation<typeof en> = {
   "schedule.time": "時刻",
   "schedule.note": "アプリを閉じていても、選んだ時刻に Parley が送信します。",
   "schedule.online": "オンラインになったら",
-  "schedule.onlineNote": "相手がオンラインになるとすぐに送信されます。それまではキャンセルできます。",
   "schedule.actionOnline": "オンラインになったら送信",
   "schedule.typeFirst": "先にメッセージを入力してから、予約してください。",
   "schedule.booked": "{when} に送信されます。",

@@ -800,7 +800,6 @@ export const zu: Translation<typeof en> = {
   "notify.outgoingSound": "Umsindo wemilayezo ephumayo",
   "notify.outgoingSoundSub": "Udlala ithoni yengxoxo uma uthumela umlayezo",
   "notify.appSounds": "Imisindo kuhlelo lwe-app",
-  "notify.appSoundsSub": "Umsindo omfushane wokuthinta, amashidi, ukuthumela, ukuqopha, izinkomba nemiphumela emibi. Kudinga ukuthi ‘Imisindo’ engenhla ivuliwe.",
   "security.title": "Ukuphepha",
   "security.notify": "Izaziso zokuphepha",
   "appearance.themeAuto": "Ngokuzenzakalelayo",

@@ -211,7 +211,6 @@ export const ky: Translation<typeof en> = {
   "schedule.time": "Убакыт",
   "schedule.note": "Parley аны сиз тандаган убакытта жөнөтөт, колдонмону жапканыңызда да.",
   "schedule.online": "Онлайн болгондо",
-  "schedule.onlineNote": "Алар онлайн болгондо дароо жөнөтүлөт. Ошого чейин жокко чыгарууга болот.",
   "schedule.actionOnline": "Онлайн болгондо жөнөтүү",
   "schedule.typeFirst": "Адегенде билдирүүңүздү жазыңыз, андан кийин аны пландаңыз.",
   "schedule.booked": "{when} жөнөтүлөт.",

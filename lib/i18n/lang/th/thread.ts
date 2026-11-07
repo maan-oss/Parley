@@ -211,7 +211,6 @@ export const th: Translation<typeof en> = {
   "schedule.time": "เวลา",
   "schedule.note": "Parley จะส่งตามเวลาที่คุณเลือก แม้คุณจะปิดแอปไปแล้ว",
   "schedule.online": "เมื่อออนไลน์",
-  "schedule.onlineNote": "จะส่งทันทีที่เขาออนไลน์ จนกว่าจะถึงตอนนั้นคุณยกเลิกได้",
   "schedule.actionOnline": "ส่งเมื่อออนไลน์",
   "schedule.typeFirst": "พิมพ์ข้อความของคุณก่อน แล้วจึงนัดเวลาส่ง",
   "schedule.booked": "จะส่ง {when}",

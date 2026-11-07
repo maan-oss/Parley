@@ -822,7 +822,6 @@ export const ro: Translation<typeof en> = {
   "notify.outgoingSound": "Sunet pentru mesajele trimise",
   "notify.outgoingSoundSub": "Redă tonul conversației atunci când trimiteți un mesaj",
   "notify.appSounds": "Sunete în aplicație",
-  "notify.appSoundsSub": "Un sunet scurt pentru atingeri, foi, trimitere, înregistrare, reacții și erori. Necesită ca «Sunete» de sus să fie pornit.",
   "security.title": "Securitate",
   "security.notify": "Notificări de securitate",
   "appearance.themeAuto": "Automată",

@@ -800,7 +800,6 @@ export const bg: Translation<typeof en> = {
   "notify.outgoingSound": "Звук за изходящи съобщения",
   "notify.outgoingSoundSub": "Възпроизвежда тона на чата, когато изпратите съобщение",
   "notify.appSounds": "Звуци в приложението",
-  "notify.appSoundsSub": "Кратък звук при докосване, листове, изпращане, запис, реакции и грешки. Изисква „Звуци“ да е включено по-горе.",
   "security.title": "Сигурност",
   "security.notify": "Известия за сигурност",
   "appearance.themeAuto": "Автоматично",

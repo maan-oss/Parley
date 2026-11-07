@@ -800,7 +800,6 @@ export const zhTW: Translation<typeof en> = {
   "notify.outgoingSound": "傳出訊息的音效",
   "notify.outgoingSoundSub": "傳送訊息時播放該聊天的提示音",
   "notify.appSounds": "應用程式內的聲音",
-  "notify.appSoundsSub": "點按、彈出面板、傳送、錄音、表情回應和出錯時播放短促的提示音。需要開啟上方的「聲音」。",
   "security.title": "安全性",
   "security.notify": "安全通知",
   "appearance.themeAuto": "自動",

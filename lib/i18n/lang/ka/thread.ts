@@ -215,7 +215,6 @@ export const ka: Translation<typeof en> = {
   "schedule.time": "დრო",
   "schedule.note": "Parley მას თქვენს მიერ არჩეულ დროს გააგზავნის, მაშინაც კი, თუ აპი დახურეთ.",
   "schedule.online": "როცა ონლაინში არიან",
-  "schedule.onlineNote": "გაიგზავნება, როგორც კი ონლაინში იქნებიან. მანამდე შეგიძლიათ გააუქმოთ.",
   "schedule.actionOnline": "გაგზავნა, როცა ონლაინში არიან",
   "schedule.typeFirst": "ჯერ ჩაწერეთ თქვენი შეტყობინება, შემდეგ დაგეგმეთ.",
   "schedule.booked": "გაიგზავნება {when}.",

@@ -211,7 +211,6 @@ export const uz: Translation<typeof en> = {
   "schedule.time": "Vaqt",
   "schedule.note": "Ilovani yopgan bo‘lsangiz ham, Parley uni tanlagan vaqtda yuboradi.",
   "schedule.online": "Onlayn bo‘lganda",
-  "schedule.onlineNote": "Ular onlayn bo‘lishi bilanoq yuboriladi. O‘shagacha uni bekor qilishingiz mumkin.",
   "schedule.actionOnline": "Onlayn bo‘lganda yuborish",
   "schedule.typeFirst": "Avval xabaringizni yozing, so‘ng uni rejalashtiring.",
   "schedule.booked": "{when} da yuboriladi.",

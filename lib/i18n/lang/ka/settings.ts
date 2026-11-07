@@ -807,7 +807,6 @@ export const ka: Translation<typeof en> = {
   "notify.outgoingSound": "ხმა გამავალი შეტყობინებებისთვის",
   "notify.outgoingSoundSub": "შეტყობინების გაგზავნისას ჩატის ხმას უკრავს",
   "notify.appSounds": "ხმები აპში",
-  "notify.appSoundsSub": "მოკლე ხმა შეხებებისთვის, ფურცლებისთვის, გაგზავნის, ჩაწერის, რეაქციებისა და შეცდომებისთვის. საჭიროა, რომ ზემოთ ხმები ჩართული იყოს.",
   "security.title": "უსაფრთხოება",
   "security.notify": "უსაფრთხოების შეტყობინებები",
   "appearance.themeAuto": "ავტომატური",

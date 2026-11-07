@@ -211,7 +211,6 @@ export const ps: Translation<typeof en> = {
   "schedule.time": "وخت",
   "schedule.note": "Parley به هغه وخت ولېږي چې وټاکئ، حتی که اپلیکیشن مو تړلی وي.",
   "schedule.online": "کله چې آنلاین وي",
-  "schedule.onlineNote": "د دوی آنلاین کیدو سره سم به ولېږل شي. تر هغې پورې کولی شئ یې لغو کړئ.",
   "schedule.actionOnline": "کله چې آنلاین وي ولېږه",
   "schedule.typeFirst": "لومړی خپل پیغام ولیکئ، بیا یې پلان کړئ.",
   "schedule.booked": "به ولېږل شي {when}.",

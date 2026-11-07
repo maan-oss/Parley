@@ -800,7 +800,6 @@ export const th: Translation<typeof en> = {
   "notify.outgoingSound": "เสียงสำหรับข้อความที่ส่งออก",
   "notify.outgoingSoundSub": "เล่นเสียงของแชทเมื่อคุณส่งข้อความ",
   "notify.appSounds": "เสียงในแอป",
-  "notify.appSoundsSub": "เสียงสั้นเมื่อแตะ เปิดแผ่น ส่ง บันทึกเสียง ปฏิกิริยา และข้อผิดพลาด ต้องเปิด «เสียง» ด้านบนก่อน",
   "security.title": "ความปลอดภัย",
   "security.notify": "การแจ้งเตือนความปลอดภัย",
   "appearance.themeAuto": "อัตโนมัติ",

@@ -810,7 +810,6 @@ export const fr: Translation<typeof en> = {
   "notify.outgoingSound": "Son pour les messages envoyés",
   "notify.outgoingSoundSub": "Joue le ton de la discussion quand vous envoyez un message",
   "notify.appSounds": "Sons dans l’application",
-  "notify.appSoundsSub": "Un bref son pour les appuis, les feuilles, l’envoi, l’enregistrement, les réactions et les erreurs. Nécessite que « Sons » soit activé ci-dessus.",
   "security.title": "Sécurité",
   "security.notify": "Notifications de sécurité",
   "appearance.themeAuto": "Automatique",

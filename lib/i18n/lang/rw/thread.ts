@@ -211,7 +211,6 @@ export const rw: Translation<typeof en> = {
   "schedule.time": "Igihe",
   "schedule.note": "Parley iyohereza igihe wahisemo, no niyo waba wafunze porogaramu.",
   "schedule.online": "Igihe bari online",
-  "schedule.onlineNote": "Izoherezwa bidatinze nibaba online. Kugeza icyo gihe ushobora kuyihagarika.",
   "schedule.actionOnline": "Ohereza igihe bari online",
   "schedule.typeFirst": "Banza wandike ubutumwa bwawe, hanyuma ubutegure.",
   "schedule.booked": "Buzoherezwa {when}.",

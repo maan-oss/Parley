@@ -224,7 +224,6 @@ export const lt: Translation<typeof en> = {
   "schedule.time": "Laikas",
   "schedule.note": "Parley išsiųs ją pasirinktu laiku, net jei uždarėte programėlę.",
   "schedule.online": "Kai bus prisijungę",
-  "schedule.onlineNote": "Bus išsiųsta, kai tik jie prisijungs. Iki tol galite ją atšaukti.",
   "schedule.actionOnline": "Siųsti, kai bus prisijungę",
   "schedule.typeFirst": "Pirma parašykite žinutę, tada ją suplanuokite.",
   "schedule.booked": "Bus išsiųsta {when}.",

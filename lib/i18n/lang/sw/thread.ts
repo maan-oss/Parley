@@ -211,7 +211,6 @@ export const sw: Translation<typeof en> = {
   "schedule.time": "Saa",
   "schedule.note": "Parley inautuma wakati uliouchagua, hata kama umefunga programu.",
   "schedule.online": "Wakiwa mtandaoni",
-  "schedule.onlineNote": "Itatumwa mara tu watakapokuwa mtandaoni. Unaweza kuighairi hadi wakati huo.",
   "schedule.actionOnline": "Tuma wakiwa mtandaoni",
   "schedule.typeFirst": "Andika ujumbe wako kwanza, kisha uupange.",
   "schedule.booked": "Utatumwa {when}.",

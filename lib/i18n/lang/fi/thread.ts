@@ -211,7 +211,6 @@ export const fi: Translation<typeof en> = {
   "schedule.time": "Aika",
   "schedule.note": "Parley lähettää viestin valitsemaanne aikaan, vaikka sovellus olisi suljettu.",
   "schedule.online": "Kun on verkossa",
-  "schedule.onlineNote": "Lähetetään heti, kun he ovat verkossa. Sen voi peruuttaa siihen asti.",
   "schedule.actionOnline": "Lähetä, kun on verkossa",
   "schedule.typeFirst": "Kirjoita ensin viestinne ja ajasta se sitten.",
   "schedule.booked": "Lähetetään {when}.",

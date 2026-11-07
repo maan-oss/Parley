@@ -211,7 +211,6 @@ export const ms: Translation<typeof en> = {
   "schedule.time": "Masa",
   "schedule.note": "Parley menghantarnya pada masa yang anda pilih, walaupun anda telah menutup aplikasi.",
   "schedule.online": "Apabila dalam talian",
-  "schedule.onlineNote": "Dihantar sebaik sahaja mereka dalam talian. Anda boleh membatalkannya sehingga itu.",
   "schedule.actionOnline": "Hantar apabila dalam talian",
   "schedule.typeFirst": "Taip mesej anda dahulu, kemudian jadualkannya.",
   "schedule.booked": "Akan dihantar {when}.",

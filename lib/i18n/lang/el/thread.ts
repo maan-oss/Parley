@@ -211,7 +211,6 @@ export const el: Translation<typeof en> = {
   "schedule.time": "Ώρα",
   "schedule.note": "Το Parley το στέλνει την ώρα που επιλέγετε, ακόμη και αν έχετε κλείσει την εφαρμογή.",
   "schedule.online": "Όταν είναι online",
-  "schedule.onlineNote": "Στέλνεται μόλις είναι online. Μέχρι τότε μπορείτε να την ακυρώσετε.",
   "schedule.actionOnline": "Αποστολή όταν είναι online",
   "schedule.typeFirst": "Γράψτε πρώτα το μήνυμά σας, και μετά προγραμματίστε το.",
   "schedule.booked": "Θα σταλεί {when}.",

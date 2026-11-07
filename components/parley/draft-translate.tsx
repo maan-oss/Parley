@@ -125,8 +125,6 @@ function DraftTranslateBody({ words, onClose, onUse }: { words: string; onClose:
           {t("meet.translate.draftKeep")}
         </button>
       </div>
-
-      <p className="text-[12.5px] leading-snug text-muted-foreground">{t("info.translate.tipDevice")}</p>
     </div>
   );
 }

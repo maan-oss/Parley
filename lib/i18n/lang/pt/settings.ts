@@ -809,7 +809,6 @@ export const pt: Translation<typeof en> = {
   "notify.outgoingSound": "Som de mensagens enviadas",
   "notify.outgoingSoundSub": "Toca o som da conversa quando você envia uma mensagem",
   "notify.appSounds": "Sons no app",
-  "notify.appSoundsSub": "Um som curto para toques, folhas, envios, gravações, reações e erros. Precisa de «Sons» ativado acima.",
   "security.title": "Segurança",
   "security.notify": "Notificações de segurança",
   "appearance.themeAuto": "Automático",

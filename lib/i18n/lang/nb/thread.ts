@@ -211,7 +211,6 @@ export const nb: Translation<typeof en> = {
   "schedule.time": "Tid",
   "schedule.note": "Parley sender den på tidspunktet du velger, selv om du har lukket appen.",
   "schedule.online": "Når de er pålogget",
-  "schedule.onlineNote": "Sendes så snart de er pålogget. Du kan avbryte den til da.",
   "schedule.actionOnline": "Send når de er pålogget",
   "schedule.typeFirst": "Skriv meldingen din først, og planlegg den deretter.",
   "schedule.booked": "Sendes {when}.",

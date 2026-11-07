@@ -245,7 +245,6 @@ export const sl: Translation<typeof en> = {
   "schedule.time": "Čas",
   "schedule.note": "Parley ga pošlje ob izbranem času, tudi če ste aplikacijo zaprli.",
   "schedule.online": "Ko bo na spletu",
-  "schedule.onlineNote": "Poslano bo takoj, ko bo na spletu. Do takrat jo lahko prekličete.",
   "schedule.actionOnline": "Pošlji, ko bo na spletu",
   "schedule.typeFirst": "Najprej vpišite sporočilo, nato ga načrtujte.",
   "schedule.booked": "Poslano bo {when}.",

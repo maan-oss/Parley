@@ -211,7 +211,6 @@ export const hu: Translation<typeof en> = {
   "schedule.time": "Időpont",
   "schedule.note": "A Parley a kiválasztott időpontban elküldi, akkor is, ha bezárta az alkalmazást.",
   "schedule.online": "Ha online",
-  "schedule.onlineNote": "Azonnal elküldi, amint online lesz. Addig visszavonhatja.",
   "schedule.actionOnline": "Küldés, ha online",
   "schedule.typeFirst": "Előbb írja meg az üzenetet, majd ütemezze.",
   "schedule.booked": "Elküldésre kerül: {when}.",

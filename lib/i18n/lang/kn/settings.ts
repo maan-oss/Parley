@@ -800,7 +800,6 @@ export const kn: Translation<typeof en> = {
   "notify.outgoingSound": "ಕಳುಹಿಸುವ ಸಂದೇಶಗಳ ಶಬ್ದ",
   "notify.outgoingSoundSub": "ನೀವು ಸಂದೇಶ ಕಳುಹಿಸಿದಾಗ ಚಾಟ್‌ನ ಟೋನ್ ಪ್ಲೇ ಆಗುತ್ತದೆ",
   "notify.appSounds": "ಆ್ಯಪ್‌ನಲ್ಲಿ ಶಬ್ದಗಳು",
-  "notify.appSoundsSub": "ಟ್ಯಾಪ್, ಶೀಟ್, ಕಳುಹಿಸುವಿಕೆ, ರೆಕಾರ್ಡಿಂಗ್, ಪ್ರತಿಕ್ರಿಯೆಗಳು ಮತ್ತು ದೋಷಗಳಿಗೆ ಚಿಕ್ಕ ಶಬ್ದ. ಮೇಲಿನ ‘ಶಬ್ದಗಳು’ ಆನ್ ಆಗಿರಬೇಕು.",
   "security.title": "ಭದ್ರತೆ",
   "security.notify": "ಭದ್ರತಾ ಅಧಿಸೂಚನೆಗಳು",
   "appearance.themeAuto": "ಸ್ವಯಂಚಾಲಿತ",

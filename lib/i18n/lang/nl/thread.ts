@@ -211,7 +211,6 @@ export const nl: Translation<typeof en> = {
   "schedule.time": "Tijd",
   "schedule.note": "Parley verstuurt het op het tijdstip dat u kiest, ook als u de app hebt gesloten.",
   "schedule.online": "Wanneer online",
-  "schedule.onlineNote": "Wordt verstuurd zodra ze online zijn. Tot die tijd kunt u het annuleren.",
   "schedule.actionOnline": "Versturen wanneer online",
   "schedule.typeFirst": "Typ eerst uw bericht, en plan het daarna in.",
   "schedule.booked": "Wordt verstuurd {when}.",

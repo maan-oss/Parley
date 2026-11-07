@@ -814,7 +814,6 @@ export const he: Translation<typeof en> = {
   "notify.outgoingSound": "צליל להודעות יוצאות",
   "notify.outgoingSoundSub": "מנגן את הצליל של הצ'אט כשאתה שולח הודעה",
   "notify.appSounds": "צלילים באפליקציה",
-  "notify.appSoundsSub": "צליל קצר לנגיעות, לגיליונות, לשליחה, להקלטה, לתגובות ולשגיאות. דורש ש«צלילים» שלמעלה יהיו פעילים.",
   "security.title": "אבטחה",
   "security.notify": "התראות אבטחה",
   "appearance.themeAuto": "אוטומטי",

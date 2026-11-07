@@ -223,7 +223,6 @@ export const lv: Translation<typeof en> = {
   "schedule.time": "Laiks",
   "schedule.note": "Parley to nosūta izvēlētajā laikā pat tad, ja lietotni esat aizvēris.",
   "schedule.online": "Kad būs tiešsaistē",
-  "schedule.onlineNote": "Nosūtīs, tiklīdz viņi būs tiešsaistē. Līdz tam to var atcelt.",
   "schedule.actionOnline": "Sūtīt, kad būs tiešsaistē",
   "schedule.typeFirst": "Vispirms ierakstiet ziņu, pēc tam ieplānojiet to.",
   "schedule.booked": "Tiks nosūtīta {when}.",

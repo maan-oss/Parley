@@ -800,7 +800,6 @@ export const et: Translation<typeof en> = {
   "notify.outgoingSound": "Väljaminevate sõnumite heli",
   "notify.outgoingSoundSub": "Esitab vestluse tooni, kui saadate sõnumi",
   "notify.appSounds": "Helid rakenduses",
-  "notify.appSoundsSub": "Lühike heli puudutuste, lehtede, saatmise, salvestamise, reaktsioonide ja vigade jaoks. Eeldab, et ülal olev «Helid» on sees.",
   "security.title": "Turvalisus",
   "security.notify": "Turvateavitused",
   "appearance.themeAuto": "Automaatne",

@@ -211,7 +211,6 @@ export const bn: Translation<typeof en> = {
   "schedule.time": "সময়",
   "schedule.note": "আপনি অ্যাপ বন্ধ করে দিলেও Parley আপনার বেছে নেওয়া সময়ে মেসেজটি পাঠাবে।",
   "schedule.online": "অনলাইনে থাকলে",
-  "schedule.onlineNote": "তারা অনলাইনে আসামাত্র পাঠানো হবে। ততক্ষণ পর্যন্ত আপনি এটি বাতিল করতে পারেন।",
   "schedule.actionOnline": "অনলাইনে থাকলে পাঠান",
   "schedule.typeFirst": "আগে মেসেজ লিখুন, তারপর এটি নির্ধারণ করুন।",
   "schedule.booked": "{when} পাঠানো হবে।",

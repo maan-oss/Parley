@@ -828,7 +828,6 @@ export const hr: Translation<typeof en> = {
   "notify.outgoingSound": "Zvuk za odlazne poruke",
   "notify.outgoingSoundSub": "Reproducira ton razgovora kad pošaljete poruku",
   "notify.appSounds": "Zvukovi u aplikaciji",
-  "notify.appSoundsSub": "Kratak zvuk za dodirivanje, listove, slanje, snimanje, reakcije i pogreške. Zahtijeva da su Zvukovi iznad uključeni.",
   "security.title": "Sigurnost",
   "security.notify": "Sigurnosne obavijesti",
   "appearance.themeAuto": "Automatski",

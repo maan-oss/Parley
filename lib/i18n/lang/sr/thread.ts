@@ -226,7 +226,6 @@ export const sr: Translation<typeof en> = {
   "schedule.time": "Vreme",
   "schedule.note": "Parley je šalje u vreme koje izaberete, čak i ako ste zatvorili aplikaciju.",
   "schedule.online": "Kada je na mreži",
-  "schedule.onlineNote": "Biće poslata čim budu na mreži. Do tada je možete otkazati.",
   "schedule.actionOnline": "Pošalji kada budu na mreži",
   "schedule.typeFirst": "Prvo napišite poruku, pa je zakažite.",
   "schedule.booked": "Biće poslata {when}.",

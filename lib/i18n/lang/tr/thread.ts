@@ -211,7 +211,6 @@ export const tr: Translation<typeof en> = {
   "schedule.time": "Saat",
   "schedule.note": "Parley, uygulamayı kapatmış olsanız bile seçtiğiniz saatte gönderir.",
   "schedule.online": "Çevrimiçi olduğunda",
-  "schedule.onlineNote": "Çevrimiçi olur olmaz gönderilir. O zamana kadar iptal edebilirsiniz.",
   "schedule.actionOnline": "Çevrimiçi olunca gönder",
   "schedule.typeFirst": "Önce mesajınızı yazın, sonra planlayın.",
   "schedule.booked": "{when} gönderilecek.",

@@ -800,7 +800,6 @@ export const nl: Translation<typeof en> = {
   "notify.outgoingSound": "Geluid voor verzonden berichten",
   "notify.outgoingSoundSub": "Speelt de toon van de chat af wanneer u een bericht verstuurt",
   "notify.appSounds": "Geluiden in de app",
-  "notify.appSoundsSub": "Een kort geluid bij tikken, bladen, versturen, opnemen, reacties en fouten. Geluiden hierboven moet aan staan.",
   "security.title": "Beveiliging",
   "security.notify": "Beveiligingsmeldingen",
   "appearance.themeAuto": "Automatisch",

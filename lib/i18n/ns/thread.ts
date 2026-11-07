@@ -215,7 +215,6 @@ export const en = {
   "schedule.time": "Time",
   "schedule.note": "Parley sends it at the time you choose, even if you've closed the app.",
   "schedule.online": "When online",
-  "schedule.onlineNote": "Sent as soon as they’re online. You can cancel it until then.",
   "schedule.actionOnline": "Send when online",
   "schedule.typeFirst": "Type your message first, then schedule it.",
   "schedule.booked": "Will send {when}.",

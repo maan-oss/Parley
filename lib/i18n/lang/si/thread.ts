@@ -211,7 +211,6 @@ export const si: Translation<typeof en> = {
   "schedule.time": "වේලාව",
   "schedule.note": "ඔබ තෝරන වේලාවට Parley එය යවයි, ඔබ යෙදුම වසා දැමුවත්.",
   "schedule.online": "මාර්ගගතව සිටින විට",
-  "schedule.onlineNote": "ඔවුන් මාර්ගගතව සිටින සැනින් එය යවනු ලැබේ. ඒ දක්වා ඔබට එය අවලංගු කළ හැක.",
   "schedule.actionOnline": "මාර්ගගතව සිටින විට යවන්න",
   "schedule.typeFirst": "පළමුව ඔබේ පණිවිඩය ටයිප් කර, ඉන්පසු එය කාලසටහන් කරන්න.",
   "schedule.booked": "{when} යවනු ඇත.",

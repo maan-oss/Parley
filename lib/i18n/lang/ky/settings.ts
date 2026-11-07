@@ -800,7 +800,6 @@ export const ky: Translation<typeof en> = {
   "notify.outgoingSound": "Чыгуучу билдирүүлөрдүн үнү",
   "notify.outgoingSoundSub": "Билдирүү жөнөткөндө чаттын обонун ойнотот",
   "notify.appSounds": "Колдонмодогу үндөр",
-  "notify.appSoundsSub": "Басуу, барактар, жөнөтүү, жаздыруу, реакциялар жана каталар үчүн кыска үн. Жогорудагы «Үндөр» күйгүзүлүшү керек.",
   "security.title": "Коопсуздук",
   "security.notify": "Коопсуздук билдирмелери",
   "appearance.themeAuto": "Автоматтык",

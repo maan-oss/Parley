@@ -800,7 +800,6 @@ export const az: Translation<typeof en> = {
   "notify.outgoingSound": "Gedən mesajlar üçün səs",
   "notify.outgoingSoundSub": "Mesaj göndərdikdə söhbətin səsini oxudur",
   "notify.appSounds": "Tətbiqdə səslər",
-  "notify.appSoundsSub": "Toxunuşlar, vərəqlər, göndərmə, səsyazma, reaksiyalar və xətalar üçün qısa səs. Yuxarıdakı «Səslər» açıq olmalıdır.",
   "security.title": "Təhlükəsizlik",
   "security.notify": "Təhlükəsizlik bildirişləri",
   "appearance.themeAuto": "Avtomatik",
