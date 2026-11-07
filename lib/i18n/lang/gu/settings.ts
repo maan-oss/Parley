@@ -3,6 +3,12 @@ import type { en } from "../../ns/settings";
 
 // Every settings screen and the sheets it opens. Keys are grouped by section, as in the English file.
 export const gu: Translation<typeof en> = {
+  "plus.wallpaper.dawn": "પરોઢ",
+  "plus.wallpaper.lagoon": "લગૂન",
+  "plus.wallpaper.ember": "અંગારો",
+  "plus.wallpaper.moss": "શેવાળ",
+  "plus.wallpaper.nocturne": "નોક્ટર્ન",
+  "plus.wallpaper.blossom": "પુષ્પ",
   "section.plus": "Parley Plus",
   "plus.title": "Parley Plus",
   "plus.rowSub": "પ્રીમિયમ વૉલપેપર, અને Parley ને સપોર્ટ",

@@ -2,6 +2,12 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const lo: Translation<typeof en> = {
+  "plus.wallpaper.dawn": "ຮຸ່ງອາລຸນ",
+  "plus.wallpaper.lagoon": "ທະເລສາບ",
+  "plus.wallpaper.ember": "ຖ່ານໄຟ",
+  "plus.wallpaper.moss": "ຕະໄຄ່ນ້ຳ",
+  "plus.wallpaper.nocturne": "ເພງກາງຄືນ",
+  "plus.wallpaper.blossom": "ດອກໄມ້",
   "section.plus": "Parley Plus",
   "plus.title": "Parley Plus",
   "plus.rowSub": "ຮູບພື້ນຫຼັງພຣີມຽມ ແລະ ການສະໜັບສະໜູນ Parley",

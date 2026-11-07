@@ -2,6 +2,12 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const de: Translation<typeof en> = {
+  "plus.wallpaper.dawn": "Morgenrot",
+  "plus.wallpaper.lagoon": "Lagune",
+  "plus.wallpaper.ember": "Glut",
+  "plus.wallpaper.moss": "Moos",
+  "plus.wallpaper.nocturne": "Nocturne",
+  "plus.wallpaper.blossom": "Blüte",
   "section.plus": "Parley Plus",
   "plus.title": "Parley Plus",
   "plus.rowSub": "Premium-Hintergründe und Unterstützung für Parley",

@@ -2,6 +2,12 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const zhTW: Translation<typeof en> = {
+  "plus.wallpaper.dawn": "黎明",
+  "plus.wallpaper.lagoon": "潟湖",
+  "plus.wallpaper.ember": "餘燼",
+  "plus.wallpaper.moss": "苔蘚",
+  "plus.wallpaper.nocturne": "夜曲",
+  "plus.wallpaper.blossom": "花開",
   "section.plus": "Parley Plus",
   "plus.title": "Parley Plus",
   "plus.rowSub": "進階聊天主題，以及對 Parley 的支持",

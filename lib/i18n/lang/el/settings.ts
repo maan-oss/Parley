@@ -2,6 +2,12 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const el: Translation<typeof en> = {
+  "plus.wallpaper.dawn": "Αυγή",
+  "plus.wallpaper.lagoon": "Λιμνοθάλασσα",
+  "plus.wallpaper.ember": "Θράκα",
+  "plus.wallpaper.moss": "Βρύο",
+  "plus.wallpaper.nocturne": "Νόκτρν",
+  "plus.wallpaper.blossom": "Άνθος",
   "section.plus": "Parley Plus",
   "plus.title": "Parley Plus",
   "plus.rowSub": "Premium ταπετσαρίες και υποστήριξη για το Parley",

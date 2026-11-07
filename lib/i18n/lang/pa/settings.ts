@@ -2,6 +2,12 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const pa: Translation<typeof en> = {
+  "plus.wallpaper.dawn": "ਸਵੇਰ",
+  "plus.wallpaper.lagoon": "ਝੀਲ",
+  "plus.wallpaper.ember": "ਅੰਗਾਰ",
+  "plus.wallpaper.moss": "ਕਾਈ",
+  "plus.wallpaper.nocturne": "ਨੌਕਟਰਨ",
+  "plus.wallpaper.blossom": "ਫੁੱਲ",
   "section.plus": "Parley Plus",
   "plus.title": "Parley Plus",
   "plus.rowSub": "ਪ੍ਰੀਮੀਅਮ ਵਾਲਪੇਪਰ, ਅਤੇ Parley ਲਈ ਸਹਿਯੋਗ",

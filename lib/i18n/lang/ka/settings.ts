@@ -9,6 +9,12 @@ import type { en } from "../../ns/settings";
 // the message tones (setup.tsx, tones.ts). Server refusals are in the errors namespace under "settings.*".
 
 export const ka: Translation<typeof en> = {
+  "plus.wallpaper.dawn": "განთიადი",
+  "plus.wallpaper.lagoon": "ლაგუნა",
+  "plus.wallpaper.ember": "ნაკვერჩხლი",
+  "plus.wallpaper.moss": "ხავსი",
+  "plus.wallpaper.nocturne": "ნოქტიურნი",
+  "plus.wallpaper.blossom": "ყვავილი",
   "section.plus": "Parley Plus",
   "plus.title": "Parley Plus",
   "plus.rowSub": "პრემიუმ ფონები და მხარდაჭერა Parley-სთვის",

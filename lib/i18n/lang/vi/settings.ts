@@ -2,6 +2,12 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const vi: Translation<typeof en> = {
+  "plus.wallpaper.dawn": "Bình minh",
+  "plus.wallpaper.lagoon": "Đầm phá",
+  "plus.wallpaper.ember": "Than hồng",
+  "plus.wallpaper.moss": "Rêu",
+  "plus.wallpaper.nocturne": "Khúc nocturne",
+  "plus.wallpaper.blossom": "Hoa",
   "section.plus": "Parley Plus",
   "plus.title": "Parley Plus",
   "plus.rowSub": "Hình nền cao cấp và hỗ trợ Parley",

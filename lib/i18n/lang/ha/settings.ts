@@ -2,6 +2,12 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const ha: Translation<typeof en> = {
+  "plus.wallpaper.dawn": "Wayewar gari",
+  "plus.wallpaper.lagoon": "Tafki",
+  "plus.wallpaper.ember": "Garwashi",
+  "plus.wallpaper.moss": "Gansakuka",
+  "plus.wallpaper.nocturne": "Waƙar dare",
+  "plus.wallpaper.blossom": "Fure",
   "section.plus": "Parley Plus",
   "plus.title": "Parley Plus",
   "plus.rowSub": "Fuskokin bangon waya na premium, da tallafi ga Parley",

@@ -2,6 +2,12 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const hu: Translation<typeof en> = {
+  "plus.wallpaper.dawn": "Hajnal",
+  "plus.wallpaper.lagoon": "Lagúna",
+  "plus.wallpaper.ember": "Parázs",
+  "plus.wallpaper.moss": "Moha",
+  "plus.wallpaper.nocturne": "Nokturn",
+  "plus.wallpaper.blossom": "Virágzás",
   "section.plus": "Parley Plus",
   "plus.title": "Parley Plus",
   "plus.rowSub": "Prémium háttérképek és támogatás a Parleynak",

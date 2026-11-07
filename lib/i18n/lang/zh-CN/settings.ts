@@ -2,6 +2,12 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const zhCN: Translation<typeof en> = {
+  "plus.wallpaper.dawn": "黎明",
+  "plus.wallpaper.lagoon": "泻湖",
+  "plus.wallpaper.ember": "余烬",
+  "plus.wallpaper.moss": "苔藓",
+  "plus.wallpaper.nocturne": "夜曲",
+  "plus.wallpaper.blossom": "花开",
   "section.plus": "Parley Plus",
   "plus.title": "Parley Plus",
   "plus.rowSub": "高级聊天主题，以及对 Parley 的支持",
