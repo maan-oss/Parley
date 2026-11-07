@@ -7,6 +7,7 @@ import { plainFor } from "@/lib/e2e/client";
 import { failure } from "@/lib/i18n/errors";
 import type { Scheduled } from "@/lib/server/scheduled";
 import type { Id } from "@/lib/types";
+import { isWhenOnline } from "@/lib/when-online";
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
 
@@ -98,7 +99,7 @@ export function ScheduledBar({ chatId, refreshKey }: { chatId: Id; refreshKey: n
               {r.failed ? (
                 <p className="text-[12.5px] leading-snug text-destructive">{errorText(failure(r.failed))}</p>
               ) : (
-                <p suppressHydrationWarning className="text-[12.5px] text-muted-foreground">{t("thread.schedule.sendsAt", { when: `${format.date(r.sendAt)}, ${format.clock(r.sendAt)}` })}</p>
+                <p suppressHydrationWarning className="text-[12.5px] text-muted-foreground">{isWhenOnline(r.sendAt) ? t("thread.schedule.actionOnline") : t("thread.schedule.sendsAt", { when: `${format.date(r.sendAt)}, ${format.clock(r.sendAt)}` })}</p>
               )}
             </div>
             <button disabled={busy === r.id} onClick={() => sendNow(r.id)} className="hit-area relative h-8 shrink-0 rounded-full px-3 text-[13px] font-medium text-foreground transition-colors hover:bg-foreground/[0.07] disabled:opacity-50">

@@ -799,6 +799,8 @@ export const sq: Translation<typeof en> = {
   "notify.statusSub": "Njoftime kur dikush ju përmend në një përditësim statusi",
   "notify.outgoingSound": "Zë për mesazhet dalëse",
   "notify.outgoingSoundSub": "Luan tonin e bisedës kur dërgoni një mesazh",
+  "notify.appSounds": "Tingujt në aplikacion",
+  "notify.appSoundsSub": "Një tingull i shkurtër për prekjet, fletët, dërgimin, regjistrimin, reagimet dhe gabimet. Kërkon që «Tingujt» më sipër të jenë të ndezur.",
   "security.title": "Siguria",
   "security.notify": "Njoftimet e sigurisë",
   "appearance.themeAuto": "Automatik",

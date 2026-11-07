@@ -799,6 +799,8 @@ export const fil: Translation<typeof en> = {
   "notify.statusSub": "Mga alerto kapag may bumanggit sa iyo sa status update",
   "notify.outgoingSound": "Tunog para sa mga papalabas na mensahe",
   "notify.outgoingSoundSub": "Pine-play ang tunog ng chat kapag nagpadala ka ng mensahe",
+  "notify.appSounds": "Mga tunog sa app",
+  "notify.appSoundsSub": "Maikling tunog para sa tap, sheet, pagpapadala, pag-record, reaksyon at error. Kailangang naka-on ang Mga tunog sa itaas.",
   "security.title": "Seguridad",
   "security.notify": "Mga notification sa seguridad",
   "appearance.themeAuto": "Awtomatiko",

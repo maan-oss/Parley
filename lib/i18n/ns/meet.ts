@@ -214,6 +214,12 @@ export const en = {
   "translate.downloadingPhone": "Getting {language} ready on this phone…",
   // The browser gets a language ready only after a tap.
   "translate.tapToStart": "Translate to {language} on this device",
+  // Translating the words in the box before sending (composer.tsx). Only this device translates them.
+  "translate.draftTitle": "Translate your message",
+  "translate.draftYours": "Your language",
+  "translate.draftUse": "Use translation",
+  "translate.draftKeep": "Keep my words",
+  "translate.draftNone": "This device can’t translate into {language} yet. Try another language.",
   // Asked once per chat, before a message's words go to Parley's server for translating.
   "translate.serverTitle": "Translate with Parley’s server?",
   "translate.serverBody": "The message’s words leave this device for translating, and aren’t kept.",

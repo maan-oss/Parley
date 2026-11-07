@@ -799,6 +799,8 @@ export const vi: Translation<typeof en> = {
   "notify.statusSub": "Thông báo khi có người nhắc đến bạn trong cập nhật trạng thái",
   "notify.outgoingSound": "Âm thanh tin nhắn gửi đi",
   "notify.outgoingSoundSub": "Phát âm báo của trò chuyện khi bạn gửi tin nhắn",
+  "notify.appSounds": "Âm thanh trong ứng dụng",
+  "notify.appSoundsSub": "Âm thanh ngắn khi chạm, mở bảng, gửi, ghi âm, phản ứng và lỗi. Cần bật «Âm thanh» ở trên.",
   "security.title": "Bảo mật",
   "security.notify": "Thông báo bảo mật",
   "appearance.themeAuto": "Tự động",

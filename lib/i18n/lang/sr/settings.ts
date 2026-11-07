@@ -821,6 +821,8 @@ export const sr: Translation<typeof en> = {
   "notify.statusSub": "Obaveštenja kada vas neko pomene u ažuriranju statusa",
   "notify.outgoingSound": "Zvuk za odlazne poruke",
   "notify.outgoingSoundSub": "Pušta ton razgovora kada pošaljete poruku",
+  "notify.appSounds": "Zvuci u aplikaciji",
+  "notify.appSoundsSub": "Kratak zvuk za dodire, listove, slanje, snimanje, reakcije i greške. Potrebno je da „Zvuci“ iznad budu uključeni.",
   "security.title": "Bezbednost",
   "security.notify": "Bezbednosna obaveštenja",
   "appearance.themeAuto": "Automatski",

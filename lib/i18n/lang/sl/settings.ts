@@ -850,6 +850,8 @@ export const sl: Translation<typeof en> = {
   "notify.statusSub": "Obvestila, ko vas nekdo omeni v posodobitvi stanja",
   "notify.outgoingSound": "Zvok za odhodna sporočila",
   "notify.outgoingSoundSub": "Predvaja zvok klepeta, ko pošljete sporočilo",
+  "notify.appSounds": "Zvoki v aplikaciji",
+  "notify.appSoundsSub": "Kratek zvok za dotike, liste, pošiljanje, snemanje, odzive in napake. Zahteva, da so zgoraj »Zvoki« vklopljeni.",
   "security.title": "Varnost",
   "security.notify": "Varnostna obvestila",
   "appearance.themeAuto": "Samodejno",

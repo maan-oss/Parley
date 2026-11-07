@@ -9,7 +9,7 @@ import { useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRe
 import { createPortal } from "react-dom";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useAppRouter } from "./app-nav";
-import { AtSign, BarChart3, Camera, CalendarDays, Check, ChevronLeft, ChevronRight, Clock3, Contact, FileText, Headphones, Images, Keyboard, MapPin, MicOff, Pencil, Plus, Reply, ScanLine, ShoppingBag, Smile, Tag, Trash2, VideoOff, X, Zap, type LucideIcon } from "lucide-react";
+import { AtSign, BarChart3, Camera, CalendarDays, Check, ChevronLeft, ChevronRight, Clock3, Contact, FileText, Headphones, Images, Keyboard, Languages, MapPin, MicOff, Pencil, Plus, Reply, ScanLine, ShoppingBag, Smile, Tag, Trash2, VideoOff, X, Zap, type LucideIcon } from "lucide-react";
 import { quickMatches, type QuickReply } from "@/lib/business";
 import { AwayBar, ItemPicture, PriceText, SendItemSheet, setAsk, useAsk } from "./business-view";
 import { Send } from "./glyphs";
@@ -30,6 +30,7 @@ import { LocationSheet } from "./location-sheet";
 import { useTooltip } from "./tooltip";
 import { useEventReminder } from "./reminders";
 import { ScheduleMessageSheet } from "./schedule";
+import { DraftTranslateSheet } from "./draft-translate";
 import { ScheduledBar } from "./scheduled-bar";
 import { captionOf, previewBody, quoteThumb } from "./messages";
 import { EASE, fade, Avatar, Button, Sheet, spring, useIsDesktop, useLayer, useMounted } from "./ui";
@@ -291,7 +292,8 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
   // in submit), the rest from the preview, tile or bar it left from, else from the box.
   // Every send from here is felt as a light tap (lib/haptics.ts). A voice or video message is felt as its recording stops.
   const sendTo = (input: SendInput): string | null => {
-    haptic("light");
+    // A send is felt as a light tap, with its own sound (tones.ts), not the sheet-open sound a light tap usually makes.
+    haptic("light", false, "send");
     if (!broadcast && input.kind !== "text") armNext(chat.id, placeOrigin());
     if (!broadcast) return send(chat.id, withQuote(input));
     broadcast.send(input);
@@ -322,7 +324,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
   // The dock's two icon-only buttons say what they do on hover or focus, above them (tooltip.tsx).
   const attachTip = useTooltip(panel === "attach" ? t("thread.composer.closeAttach") : t("thread.composer.attach"), "top");
   const emojiTip = useTooltip(panel === "emoji" && !desktop ? t("thread.composer.keyboard") : t("thread.composer.emoji"), "top");
-  const [sheet, setSheet] = useState<null | "contact" | "poll" | "event" | "location" | "schedule" | "catalogue">(null);
+  const [sheet, setSheet] = useState<null | "contact" | "poll" | "event" | "location" | "schedule" | "catalogue" | "translate">(null);
   // A catalogue item the person is asking about (business-view.tsx): it waits over the box, as a reply's quote does, and goes
   // with the next words, sealed in the message.
   const ask = useAsk(chat.id);
@@ -2012,6 +2014,26 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
               </>
             )}
             <AnimatePresence>{holding && (recState.phase === "recording" || noteState.phase === "recording") && <LockPill key="lock" dragY={dragY} />}</AnimatePresence>
+            {/* Translates the words in the box before they go (draft-translate.tsx). Only while there are words to send. */}
+            <AnimatePresence initial={false}>
+              {hasWords && !editing && !reviewing && !lockedRec && !noteLocked && (
+                <motion.button
+                  key="translate"
+                  type="button"
+                  aria-label={t("meet.translate.action")}
+                  title={t("meet.translate.action")}
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => setSheet("translate")}
+                  initial={{ opacity: 0, scale: 0.6 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.6 }}
+                  transition={spring}
+                  className="hit-area relative grid size-10 shrink-0 place-items-center rounded-full text-muted-foreground transition-[background-color,color] duration-150 hover:text-foreground active:scale-90 active:bg-foreground/[0.07]"
+                >
+                  <Languages size={20} strokeWidth={1.8} />
+                </motion.button>
+              )}
+            </AnimatePresence>
             <AnimatePresence initial={false} mode="popLayout">
               {lockedRec ? (
                 <SendVoiceButton key="send-voice" autoFocus={focusSend} onClick={() => voice.stop("send")} />
@@ -2092,7 +2114,17 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
           }}
         />
       )}
-      <ScheduleMessageSheet open={sheet === "schedule"} words={text.trim()} onClose={() => setSheet(null)} onSchedule={scheduleLater} />
+      <ScheduleMessageSheet open={sheet === "schedule"} words={text.trim()} online={chat.kind === "direct"} onClose={() => setSheet(null)} onSchedule={scheduleLater} />
+      <DraftTranslateSheet
+        open={sheet === "translate"}
+        words={text.trim()}
+        onClose={() => setSheet(null)}
+        onUse={(translated) => {
+          setText(translated);
+          setSheet(null);
+          window.setTimeout(() => taRef.current?.focus(), 0);
+        }}
+      />
       <LocationSheet open={sheet === "location"} onClose={() => setSheet(null)} onSendPin={sendPin} onShareLive={shareLive} />
       {sheetsUsed.maker && <StickerMaker file={stickerPhoto} onClose={() => setStickerPhoto(null)} onDone={(made) => void sendMadeSticker(made)} />}
       {sheetsUsed.gif && <GifMaker file={gifVideo} onClose={() => setGifVideo(null)} onDone={sendMadeGif} />}

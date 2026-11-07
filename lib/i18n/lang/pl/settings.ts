@@ -843,6 +843,8 @@ export const pl: Translation<typeof en> = {
   "notify.statusSub": "Powiadomienia, gdy ktoś wspomni o Tobie w aktualizacji statusu",
   "notify.outgoingSound": "Dźwięk wysyłanych wiadomości",
   "notify.outgoingSoundSub": "Odtwarza dźwięk czatu, gdy wysyłasz wiadomość",
+  "notify.appSounds": "Dźwięki w aplikacji",
+  "notify.appSoundsSub": "Krótki dźwięk przy dotknięciu, arkuszach, wysyłaniu, nagrywaniu, reakcjach i błędach. Wymaga włączonych Dźwięków powyżej.",
   "security.title": "Bezpieczeństwo",
   "security.notify": "Powiadomienia o bezpieczeństwie",
   "appearance.themeAuto": "Automatyczny",

@@ -799,6 +799,8 @@ export const hi: Translation<typeof en> = {
   "notify.statusSub": "जब कोई अपने स्टेटस अपडेट में आपका ज़िक्र करे, तब अलर्ट",
   "notify.outgoingSound": "भेजे गए संदेशों की आवाज़",
   "notify.outgoingSoundSub": "संदेश भेजने पर चैट की टोन बजती है",
+  "notify.appSounds": "ऐप में आवाज़ें",
+  "notify.appSoundsSub": "टैप, शीट, भेजने, रिकॉर्डिंग, प्रतिक्रियाओं और गलतियों पर एक छोटी आवाज़। ऊपर “आवाज़” चालू होनी चाहिए।",
   "security.title": "सुरक्षा",
   "security.notify": "सुरक्षा सूचनाएँ",
   "appearance.themeAuto": "अपने-आप",

@@ -843,6 +843,8 @@ export const be: Translation<typeof en> = {
   "notify.statusSub": "Апавяшчэнні, калі нехта згадвае вас у абнаўленні статусу",
   "notify.outgoingSound": "Гук для выходных паведамленняў",
   "notify.outgoingSoundSub": "Прайгравае тон чата, калі вы адпраўляеце паведамленне",
+  "notify.appSounds": "Гукі ў праграме",
+  "notify.appSoundsSub": "Кароткі гук для націсканняў, панэляў, адпраўкі, запісу, рэакцый і памылак. Патрэбна, каб «Гукі» вышэй былі ўключаны.",
   "security.title": "Бяспека",
   "security.notify": "Апавяшчэнні бяспекі",
   "appearance.themeAuto": "Аўтаматычна",

@@ -799,6 +799,8 @@ export const de: Translation<typeof en> = {
   "notify.statusSub": "Benachrichtigungen, wenn Sie jemand in einem Status-Update erwähnt",
   "notify.outgoingSound": "Ton für gesendete Nachrichten",
   "notify.outgoingSoundSub": "Spielt den Ton des Chats ab, wenn Sie eine Nachricht senden",
+  "notify.appSounds": "Töne in der App",
+  "notify.appSoundsSub": "Ein kurzer Ton bei Tippen, Blättern, Senden, Aufnehmen, Reaktionen und Fehlern. Setzt voraus, dass „Töne“ oben aktiviert ist.",
   "security.title": "Sicherheit",
   "security.notify": "Sicherheitsbenachrichtigungen",
   "appearance.themeAuto": "Automatisch",

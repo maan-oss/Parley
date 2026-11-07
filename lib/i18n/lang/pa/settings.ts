@@ -799,6 +799,8 @@ export const pa: Translation<typeof en> = {
   "notify.statusSub": "ਜਦੋਂ ਕੋਈ ਆਪਣੇ ਸਟੇਟਸ ਅੱਪਡੇਟ ਵਿੱਚ ਤੁਹਾਡਾ ਜ਼ਿਕਰ ਕਰੇ ਤਾਂ ਅਲਰਟ",
   "notify.outgoingSound": "ਭੇਜੇ ਸੁਨੇਹਿਆਂ ਦੀ ਆਵਾਜ਼",
   "notify.outgoingSoundSub": "ਸੁਨੇਹਾ ਭੇਜਣ 'ਤੇ ਚੈਟ ਦੀ ਟੋਨ ਵੱਜਦੀ ਹੈ",
+  "notify.appSounds": "ਐਪ ਵਿੱਚ ਆਵਾਜ਼ਾਂ",
+  "notify.appSoundsSub": "ਟੈਪ, ਸ਼ੀਟ, ਭੇਜਣ, ਰਿਕਾਰਡਿੰਗ, ਪ੍ਰਤੀਕਿਰਿਆਵਾਂ ਅਤੇ ਗਲਤੀਆਂ ਲਈ ਛੋਟੀ ਆਵਾਜ਼। ਉੱਪਰ ‘ਆਵਾਜ਼ਾਂ’ ਚਾਲੂ ਹੋਣੀਆਂ ਚਾਹੀਦੀਆਂ ਹਨ।",
   "security.title": "ਸੁਰੱਖਿਆ",
   "security.notify": "ਸੁਰੱਖਿਆ ਸੂਚਨਾਵਾਂ",
   "appearance.themeAuto": "ਆਪਣੇ-ਆਪ",

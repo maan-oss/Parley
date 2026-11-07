@@ -799,6 +799,8 @@ export const lo: Translation<typeof en> = {
   "notify.statusSub": "ແຈ້ງເຕືອນເມື່ອມີຄົນກ່າວເຖິງທ່ານໃນອັບເດດສະຖານະ",
   "notify.outgoingSound": "ສຽງສຳລັບຂໍ້ຄວາມທີ່ສົ່ງອອກ",
   "notify.outgoingSoundSub": "ຫຼິ້ນສຽງຂອງແຊັດເມື່ອທ່ານສົ່ງຂໍ້ຄວາມ",
+  "notify.appSounds": "ສຽງໃນແອັບ",
+  "notify.appSoundsSub": "ສຽງສັ້ນສຳລັບການແຕະ, ແຜ່ນ, ການສົ່ງ, ການບັນທຶກ, ປະຕິກິລິຍາ ແລະ ຂໍ້ຜິດພາດ. ຕ້ອງເປີດ ‘ສຽງ’ ດ້ານເທິງ.",
   "security.title": "ຄວາມປອດໄພ",
   "security.notify": "ການແຈ້ງເຕືອນຄວາມປອດໄພ",
   "appearance.themeAuto": "ອັດຕະໂນມັດ",

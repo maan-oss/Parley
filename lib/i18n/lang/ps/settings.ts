@@ -799,6 +799,8 @@ export const ps: Translation<typeof en> = {
   "notify.statusSub": "خبرتیا کله چې څوک په یوه حالت کې تاسو یادوي",
   "notify.outgoingSound": "د لېږل شویو پیغامونو غږ",
   "notify.outgoingSoundSub": "کله چې پیغام لېږئ د چټ غږ غږوي",
+  "notify.appSounds": "په اپلیکیشن کې غږونه",
+  "notify.appSoundsSub": "د ټکولو، پاڼو، لېږلو، ثبت کولو، غبرګونونو او ستونزو لپاره لنډ غږ. پورتنی «غږونه» باید فعال وي.",
   "security.title": "امنیت",
   "security.notify": "امنیتي خبرتیاوې",
   "appearance.themeAuto": "اتومات",

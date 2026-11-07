@@ -124,7 +124,7 @@ function LanguageOptions({ value, query, onPick }: { value: Lang; query: string;
 
 // The search field and the list. Used in Settings and in the sheet on the sign-in screen.
 // `fit`: the picker sits inside a card, so the field fills the card's width with corners that follow the card's.
-function LanguagePicker({ value, onPick, fit = false }: { value: Lang; onPick: (lang: Lang) => void; fit?: boolean }) {
+export function LanguagePicker({ value, onPick, fit = false }: { value: Lang; onPick: (lang: Lang) => void; fit?: boolean }) {
   const { t } = useI18n();
   const [query, setQuery] = useState("");
   return (

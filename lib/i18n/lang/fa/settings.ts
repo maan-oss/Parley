@@ -799,6 +799,8 @@ export const fa: Translation<typeof en> = {
   "notify.statusSub": "هشدار وقتی کسی شما را در یک به‌روزرسانی وضعیت منشن می‌کند",
   "notify.outgoingSound": "صدا برای پیام‌های ارسالی",
   "notify.outgoingSoundSub": "هنگام ارسال پیام، صدای همان گفتگو را پخش می‌کند",
+  "notify.appSounds": "صداها در برنامه",
+  "notify.appSoundsSub": "صدای کوتاه برای لمس، برگه‌ها، ارسال، ضبط، واکنش‌ها و خطاها. «صداها» در بالا باید روشن باشد.",
   "security.title": "امنیت",
   "security.notify": "اعلان‌های امنیتی",
   "appearance.themeAuto": "خودکار",

@@ -799,6 +799,8 @@ export const zhCN: Translation<typeof en> = {
   "notify.statusSub": "有人在动态中提到你时提醒",
   "notify.outgoingSound": "发送消息提示音",
   "notify.outgoingSoundSub": "发送消息时播放该聊天的提示音",
+  "notify.appSounds": "应用内声音",
+  "notify.appSoundsSub": "点按、弹出面板、发送、录音、表情回应和出错时播放简短提示音。需要开启上方的“声音”。",
   "security.title": "安全",
   "security.notify": "安全通知",
   "appearance.themeAuto": "自动",

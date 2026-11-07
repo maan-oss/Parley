@@ -808,6 +808,8 @@ export const es: Translation<typeof en> = {
   "notify.statusSub": "Avisos cuando alguien te menciona en un estado",
   "notify.outgoingSound": "Sonido de mensajes enviados",
   "notify.outgoingSoundSub": "Reproduce el tono del chat cuando envías un mensaje",
+  "notify.appSounds": "Sonidos en la app",
+  "notify.appSoundsSub": "Un sonido breve para toques, hojas, envíos, grabaciones, reacciones y errores. Requiere que «Sonidos» esté activado arriba.",
   "security.title": "Seguridad",
   "security.notify": "Notificaciones de seguridad",
   "appearance.themeAuto": "Automático",

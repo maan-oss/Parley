@@ -20,11 +20,12 @@ import type { GroupCallController, GroupView } from "./group-call-controller";
 import { EMPTY_CALL, EMPTY_GROUP } from "./call-idle";
 import { lazyController } from "./call-lazy";
 import { whenIdle } from "./lazy";
-import { playTone, primeAudio } from "./tones";
+import { appSoundWithin, FEEL_SOUNDS, playAppSound, playTone, primeAudio, setAppSounds, type AppSound } from "./tones";
 import { AccountLanguage } from "./i18n";
 import { t, type Lang } from "@/lib/i18n";
 import { failure, type ErrorCode, type Failure } from "@/lib/i18n/errors";
 import { newReactionKey } from "@/lib/e2e/reactions";
+import { isWhenOnline } from "@/lib/when-online";
 import { encryptsKind } from "@/lib/e2e/envelope";
 import { RESEAL_CODES, openFromKept, openMessage, openOps, openState, sealOp, findMessage, undoSealed } from "@/lib/e2e/flow";
 import { clearDeviceCopy, loadOlderFromDevice, takeDeviceCopyNow, loadDeviceCopy, type DeviceCopy } from "@/lib/device-store";
@@ -41,7 +42,7 @@ import { pollMeta } from "@/lib/e2e/poll";
 import { eventMeta } from "@/lib/e2e/event";
 import { takeShares } from "@/lib/e2e/member-share";
 import { toneFor, vibrationFor } from "@/lib/chat-sound";
-import { listenForTaps, setHapticsOn, vibrate } from "@/lib/haptics";
+import { listenForTaps, setFeelSound, setHapticsOn, vibrate } from "@/lib/haptics";
 import { openedReminders } from "./reminder-store";
 import { keepLoadedHistory } from "@/lib/message-pages";
 import { ownDevice, signingOut } from "@/lib/e2e/client";
@@ -1039,6 +1040,7 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
               // Refused: the bubble says why and offers Retry, rather than vanishing behind a passing notice. It leaves the
               // chat first, so the copy taken next keeps only what is still on its way.
               dispatch({ type: "delete", messageId: op.message.id, forEveryone: false });
+              playAppSound("error");
               await resync(true);
               const landed = stateRef.current.messages[op.message.chatId]?.some((m) => m.id === op.message.id);
               if (landed) {
@@ -1651,6 +1653,41 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
     });
   }, [confirmed, queueInbound, resumeSends]);
 
+  // Interface sounds (tones.ts): on while the Sounds setting and Sounds in the app are both on. A feel (haptic) makes its
+  // sound here, so the moments the app already marks by feel make one. A plain tap on a control makes a tap, unless a
+  // sound already played for the same moment; a control marked data-sound plays that sound instead ("off" for none).
+  const soundsOn = state.settings.notifications.sounds && state.settings.notifications.appSounds;
+  useEffect(() => {
+    setAppSounds(soundsOn);
+  }, [soundsOn]);
+  useEffect(() => {
+    setFeelSound((kind, sound) => {
+      const name = sound ?? FEEL_SOUNDS[kind];
+      if (name) playAppSound(name as AppSound);
+    });
+    return () => setFeelSound(null);
+  }, []);
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      if (!(e.target instanceof Element)) return;
+      const marked = e.target.closest<HTMLElement>("[data-sound]");
+      if (marked) {
+        const name = marked.dataset.sound;
+        if (name && name !== "off") playAppSound(name as AppSound);
+        return;
+      }
+      const control = e.target.closest<HTMLElement>("button, [role=button], [role=switch], [role=tab], [role=radio], [role=checkbox], [role=menuitem], [role=option]");
+      if (!control || control.matches(":disabled") || control.getAttribute("aria-disabled") === "true") return;
+      // Deferred one tick: the control's own click handler runs after this capture listener, and a send or a haptic it makes
+      // is the sound of this moment, so the tap steps aside for it.
+      window.setTimeout(() => {
+        if (!appSoundWithin(300)) playAppSound("tap");
+      }, 0);
+    };
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, []);
+
   // Settings the server hadn't taken when the page was left (a reload straight after a change): sent again, and shown at once.
   useEffect(() => {
     queueInbound(async () => {
@@ -1780,7 +1817,8 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
         meta: input.meta ?? {},
         replyToId: input.replyToId ?? null,
         forwarded: false,
-        createdAt: sendAt,
+        // A send held until someone is online has no time yet: it is stamped when it is booked (the server stamps it again when it goes).
+        createdAt: isWhenOnline(sendAt) ? Date.now() : sendAt,
         ticks: "sending",
         starred: false,
         deleted: false,

@@ -809,6 +809,8 @@ export const en = {
   "notify.statusSub": "Alerts when someone mentions you in a status update",
   "notify.outgoingSound": "Sound for outgoing messages",
   "notify.outgoingSoundSub": "Plays the chat’s tone when you send a message",
+  "notify.appSounds": "Sounds in the app",
+  "notify.appSoundsSub": "A short sound for taps, sheets, sending, recording, reactions and errors. Needs Sounds on above.",
   "security.title": "Security",
   "security.notify": "Security notifications",
   "appearance.themeAuto": "Automatic",

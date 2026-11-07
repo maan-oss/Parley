@@ -799,6 +799,8 @@ export const si: Translation<typeof en> = {
   "notify.statusSub": "කවුරුන් හෝ තත්ත්ව යාවත්කාලීනයක ඔබව සඳහන් කරන විට දැනුම්දීම්",
   "notify.outgoingSound": "යවන පණිවිඩ සඳහා ශබ්දය",
   "notify.outgoingSoundSub": "ඔබ පණිවිඩයක් යවන විට චැට් එකේ හඬ වාදනය වේ",
+  "notify.appSounds": "යෙදුමේ ශබ්ද",
+  "notify.appSoundsSub": "තට්ටු කිරීම්, පත්‍ර, යැවීම, පටිගත කිරීම, ප්‍රතික්‍රියා සහ දෝෂ සඳහා කෙටි ශබ්දයක්. ඉහත ශබ්ද ක්‍රියාත්මක විය යුතුය.",
   "security.title": "ආරක්ෂාව",
   "security.notify": "ආරක්ෂක දැනුම්දීම්",
   "appearance.themeAuto": "ස්වයංක්‍රීය",

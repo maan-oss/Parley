@@ -91,9 +91,19 @@ function capacitorHaptic(cap: CapacitorGlobal, kind: HapticKind): void {
   }
 }
 
+// The sound a feel comes with, when the app has one: the provider sets it (components/parley/provider.tsx), so this module
+// doesn't import the app. A feel and its sound are one moment, so the sound plays whether or not the Haptics setting is on.
+// `sound` names one outright; otherwise the kind's own sound is used.
+type FeelSound = (kind: HapticKind, sound?: string) => void;
+let feelSound: FeelSound | null = null;
+export function setFeelSound(fn: FeelSound | null): void {
+  feelSound = fn;
+}
+
 // One tap you can feel, of the kind named. `force` plays it with the setting off: the Haptics switch itself, turned on,
 // shows what it turns on.
-export function haptic(kind: HapticKind, force = false): void {
+export function haptic(kind: HapticKind, force = false, sound?: string): void {
+  feelSound?.(kind, sound);
   if (!on && !force) return;
   const cap = capacitor();
   if (cap) {

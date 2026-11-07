@@ -799,6 +799,8 @@ export const ha: Translation<typeof en> = {
   "notify.statusSub": "Sanarwa lokacin da wani ya ambace ku a sabuntawar matsayi",
   "notify.outgoingSound": "Sauti don saƙonnin da ake aikawa",
   "notify.outgoingSoundSub": "Yana kunna sautin hirar lokacin da kuka aika saƙo",
+  "notify.appSounds": "Sautuna a cikin manhaja",
+  "notify.appSoundsSub": "Gajeren sauti don taɓawa, takardu, aikawa, rikodi, amsoshi da kurakurai. Sai an kunna Sautuna da ke sama.",
   "security.title": "Tsaro",
   "security.notify": "Sanarwar tsaro",
   "appearance.themeAuto": "Ta atomatik",

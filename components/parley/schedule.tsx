@@ -4,10 +4,12 @@ import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import { BellRing, CalendarClock, ChevronDown, ChevronLeft, ChevronRight, Phone, Trash2 } from "lucide-react";
+import { BellRing, CalendarClock, ChevronDown, ChevronLeft, ChevronRight, Phone, Trash2, Wifi } from "lucide-react";
 import { VideoGlyph as Video } from "./call-glyphs";
 import { cn } from "@/lib/cn";
 import { hueGradient } from "@/lib/hues";
+import { isWhenOnline, WHEN_ONLINE } from "@/lib/when-online";
+import { playAppSound } from "./tones";
 import type { Translate } from "@/lib/i18n";
 import type { CallMedia, Id, ScheduledCall, State } from "@/lib/types";
 import { useI18n } from "./i18n";
@@ -488,16 +490,17 @@ function clockStyle(locale: string) {
 
 /** Books the composer's words to go later. Quick picks first, then the date and the time, each in a picker of the
  *  app's own: a month calendar, and wheels for the hour and minute. The words show at the top, as they will go. */
-export function ScheduleMessageSheet({ open, words, onClose, onSchedule }: { open: boolean; words: string; onClose: () => void; onSchedule: (sendAt: number) => Promise<boolean> }) {
+export function ScheduleMessageSheet({ open, words, online = false, onClose, onSchedule }: { open: boolean; words: string; online?: boolean; onClose: () => void; onSchedule: (sendAt: number) => Promise<boolean> }) {
   const t = useI18n().t;
   return (
     <Sheet open={open} onClose={onClose} title={t("thread.schedule.title")}>
-      <ScheduleMessageForm words={words} onDone={onClose} onSchedule={onSchedule} />
+      <ScheduleMessageForm words={words} online={online} onDone={onClose} onSchedule={onSchedule} />
     </Sheet>
   );
 }
 
-function ScheduleMessageForm({ words, onDone, onSchedule }: { words: string; onDone: () => void; onSchedule: (sendAt: number) => Promise<boolean> }) {
+// `online`: offer "When online" (lib/when-online.ts), which sends as soon as the other person is online rather than at a time.
+function ScheduleMessageForm({ words, online, onDone, onSchedule }: { words: string; online: boolean; onDone: () => void; onSchedule: (sendAt: number) => Promise<boolean> }) {
   const { t, locale, format } = useI18n();
   const liveNow = useNow(15_000);
   const [opened] = useState(() => Date.now());
@@ -506,8 +509,9 @@ function ScheduleMessageForm({ words, onDone, onSchedule }: { words: string; onD
   const [at, setAt] = useState(() => Math.ceil((opened + 60 * MIN) / (5 * MIN)) * 5 * MIN);
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState(false);
-  const tooSoon = at < now + MIN;
-  const tooFar = at > now + YEAR;
+  const waiting = isWhenOnline(at);
+  const tooSoon = !waiting && at < now + MIN;
+  const tooFar = !waiting && at > now + YEAR;
   const bad = tooSoon || tooFar;
 
   const choose = (next: number) => {
@@ -515,11 +519,12 @@ function ScheduleMessageForm({ words, onDone, onSchedule }: { words: string; onD
     setProblem(false);
   };
 
-  const quick = [
+  const quick: { key: "hour" | "evening" | "morning" | "online"; label: string }[] = [
     { key: "hour", label: t("thread.schedule.quickHour") },
     { key: "evening", label: t("thread.schedule.quickEvening") },
     { key: "morning", label: t("thread.schedule.quickMorning") },
-  ] as const;
+    ...(online ? [{ key: "online" as const, label: t("thread.schedule.online") }] : []),
+  ];
 
   const submit = async () => {
     if (bad || busy) {
@@ -530,7 +535,10 @@ function ScheduleMessageForm({ words, onDone, onSchedule }: { words: string; onD
     // A request that can't reach the server counts as not booked, so the sheet is usable again.
     const booked = await onSchedule(at).catch(() => false);
     setBusy(false);
-    if (booked) onDone();
+    if (booked) {
+      playAppSound("success");
+      onDone();
+    }
   };
 
   const day = datesFor(locale).dayTime.format(at);
@@ -550,13 +558,13 @@ function ScheduleMessageForm({ words, onDone, onSchedule }: { words: string; onD
 
         <div className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 md:-mx-6 md:px-6">
           {quick.map((q) => {
-            const on = Math.abs(quickAt(q.key, now) - at) < MIN;
+            const on = q.key === "online" ? waiting : Math.abs(quickAt(q.key, now) - at) < MIN;
             return (
               <button
                 key={q.key}
                 type="button"
                 aria-pressed={on}
-                onClick={() => choose(quickAt(q.key, Date.now()))}
+                onClick={() => choose(q.key === "online" ? WHEN_ONLINE : quickAt(q.key, Date.now()))}
                 className={cn("h-10 shrink-0 rounded-full px-4 text-[14px] font-medium transition-[background-color,color] duration-150", on ? "metal" : "glass hover:bg-foreground/[0.05]")}
               >
                 {q.label}
@@ -565,9 +573,9 @@ function ScheduleMessageForm({ words, onDone, onSchedule }: { words: string; onD
           })}
         </div>
 
-        <DateTimeCard value={at} min={now} max={now + YEAR} onChange={choose} />
+        {!waiting && <DateTimeCard value={at} min={now} max={now + YEAR} onChange={choose} />}
 
-        <p className="text-[12.5px] leading-snug text-muted-foreground">{t("thread.schedule.note")}</p>
+        <p className="text-[12.5px] leading-snug text-muted-foreground">{waiting ? t("thread.schedule.onlineNote") : t("thread.schedule.note")}</p>
       </div>
 
       <div className="sticky bottom-0 mt-auto flex flex-col gap-2 border-t border-foreground/[0.06] bg-[color-mix(in_oklab,var(--card)_86%,transparent)] px-5 pt-3 pb-4 backdrop-blur-xl md:px-6">
@@ -577,8 +585,8 @@ function ScheduleMessageForm({ words, onDone, onSchedule }: { words: string; onD
           </p>
         )}
         <Button className="w-full" disabled={busy || bad} onClick={() => void submit()}>
-          <CalendarClock size={16} />
-          <span suppressHydrationWarning className="truncate">{t("thread.schedule.actionAt", { when: `${day}, ${time}` })}</span>
+          {waiting ? <Wifi size={16} /> : <CalendarClock size={16} />}
+          <span suppressHydrationWarning className="truncate">{waiting ? t("thread.schedule.actionOnline") : t("thread.schedule.actionAt", { when: `${day}, ${time}` })}</span>
         </Button>
       </div>
     </div>

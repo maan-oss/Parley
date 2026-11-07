@@ -835,6 +835,8 @@ export const cs: Translation<typeof en> = {
   "notify.statusSub": "Upozornění, když vás někdo zmíní v aktualizaci stavu",
   "notify.outgoingSound": "Zvuk odeslaných zpráv",
   "notify.outgoingSoundSub": "Při odeslání zprávy přehraje tón chatu",
+  "notify.appSounds": "Zvuky v aplikaci",
+  "notify.appSoundsSub": "Krátký zvuk při klepnutí, panelech, odesílání, nahrávání, reakcích a chybách. Vyžaduje zapnuté Zvuky nahoře.",
   "security.title": "Zabezpečení",
   "security.notify": "Bezpečnostní upozornění",
   "appearance.themeAuto": "Automaticky",

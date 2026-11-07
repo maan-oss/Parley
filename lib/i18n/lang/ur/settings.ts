@@ -799,6 +799,8 @@ export const ur: Translation<typeof en> = {
   "notify.statusSub": "جب کوئی اسٹیٹس اپ ڈیٹ میں آپ کا ذکر کرے تو الرٹ",
   "notify.outgoingSound": "بھیجے گئے پیغامات کی آواز",
   "notify.outgoingSoundSub": "پیغام بھیجنے پر چیٹ کی ٹون چلاتا ہے",
+  "notify.appSounds": "ایپ میں آوازیں",
+  "notify.appSoundsSub": "ٹیپ، شیٹ، بھیجنے، ریکارڈنگ، ردعمل اور خرابیوں کے لیے مختصر آواز۔ اوپر والی ‘آوازیں’ آن ہونی چاہئیں۔",
   "security.title": "سیکیورٹی",
   "security.notify": "سیکیورٹی اطلاعات",
   "appearance.themeAuto": "خودکار",

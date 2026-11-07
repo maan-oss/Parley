@@ -799,6 +799,8 @@ export const mk: Translation<typeof en> = {
   "notify.statusSub": "Известувања кога некој ве спомнува во новост",
   "notify.outgoingSound": "Звук за испратени пораки",
   "notify.outgoingSoundSub": "Го пушта тонот на разговорот кога ќе испратите порака",
+  "notify.appSounds": "Звуци во апликацијата",
+  "notify.appSoundsSub": "Краток звук за допири, листови, испраќање, снимање, реакции и грешки. Потребно е „Звуци“ горе да е вклучено.",
   "security.title": "Безбедност",
   "security.notify": "Безбедносни известувања",
   "appearance.themeAuto": "Автоматски",

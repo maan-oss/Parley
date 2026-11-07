@@ -857,6 +857,8 @@ export const ar: Translation<typeof en> = {
   "notify.statusSub": "تنبيهات عند ذكرك في تحديث حالة",
   "notify.outgoingSound": "صوت للرسائل المرسلة",
   "notify.outgoingSoundSub": "يُشغَّل نغمة المحادثة عند إرسال رسالة",
+  "notify.appSounds": "الأصوات داخل التطبيق",
+  "notify.appSoundsSub": "صوت قصير للنقرات والأوراق والإرسال والتسجيل والتفاعلات والأخطاء. يتطلب تشغيل «الأصوات» أعلاه.",
   "security.title": "الأمان",
   "security.notify": "إشعارات الأمان",
   "appearance.themeAuto": "تلقائي",

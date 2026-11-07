@@ -11,7 +11,7 @@ import { Fragment, useEffect, useLayoutEffect, useRef, useState, useSyncExternal
 import {
   ArrowLeft, Bell, Check, ChevronRight, CircleHelp, Contrast, Copy, Database, Download, FileUp, Laptop, Lock, Compass, LogOut, MessageCircle, Palette, PhoneOff, Smartphone, ShieldCheck, WandSparkles,
   Trash2, Type, User, Wallpaper, Zap, KeyRound, ListChecks, Timer, History, Image as ImageIcon, Archive, Link2, LockOpen, Eye, Play, Keyboard, QrCode, SmilePlus,
-  Settings as SettingsIcon, Vibrate, Store, Mic, EyeOff, Clock3, MoonStar, ShieldHouse, UserRoundX, ImageOff, Globe, Link2Off, Ban, BellRing, CircleDashed, CircleUserRound, Clock, Info, Phone, Users, Volume2, UserPlus, MessageSquare, FileText, RotateCcw, HardDrive, Signal, Wifi, Headphones, ImageUp, BadgeCheck, type LucideIcon,
+  Settings as SettingsIcon, Vibrate, Store, Mic, EyeOff, Clock3, MoonStar, ShieldHouse, UserRoundX, ImageOff, Globe, Link2Off, Ban, BellRing, CircleDashed, CircleUserRound, Clock, Info, Phone, Users, Volume2, MousePointerClick, UserPlus, MessageSquare, FileText, RotateCcw, HardDrive, Signal, Wifi, Headphones, ImageUp, BadgeCheck, type LucideIcon,
 } from "lucide-react";
 import { Send, StrictShield } from "./glyphs";
 import { VideoGlyph as Video } from "./call-glyphs";
@@ -1825,6 +1825,7 @@ function NotificationsSection() {
   const style: Item[] = [
     { key: "previews", icon: Eye, title: t("settings.notify.previews"), sub: t("settings.notify.previewsSub") },
     { key: "sounds", icon: Volume2, title: t("settings.notify.sounds"), sub: t("settings.notify.soundsSub") },
+    { key: "appSounds", icon: MousePointerClick, title: t("settings.notify.appSounds"), sub: t("settings.notify.appSoundsSub") },
     { key: "outgoingSound", icon: Send, title: t("settings.notify.outgoingSound"), sub: t("settings.notify.outgoingSoundSub") },
   ];
   const toggle = (i: Item) => (

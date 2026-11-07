@@ -843,6 +843,8 @@ export const uk: Translation<typeof en> = {
   "notify.statusSub": "Сповіщення, коли хтось згадує вас в оновленні статусу",
   "notify.outgoingSound": "Звук вихідних повідомлень",
   "notify.outgoingSoundSub": "Відтворює мелодію чату, коли ви надсилаєте повідомлення",
+  "notify.appSounds": "Звуки в застосунку",
+  "notify.appSoundsSub": "Короткий звук під час натискань, аркушів, надсилання, запису, реакцій і помилок. Потрібно, щоб «Звуки» вище були увімкнені.",
   "security.title": "Безпека",
   "security.notify": "Сповіщення безпеки",
   "appearance.themeAuto": "Автоматично",

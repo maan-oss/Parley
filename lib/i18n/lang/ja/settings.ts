@@ -799,6 +799,8 @@ export const ja: Translation<typeof en> = {
   "notify.statusSub": "ステータスのアップデートでメンションされたときに通知します",
   "notify.outgoingSound": "送信メッセージの音",
   "notify.outgoingSoundSub": "メッセージを送信するときに、チャットの通知音を鳴らします",
+  "notify.appSounds": "アプリ内の音",
+  "notify.appSoundsSub": "タップ、シート、送信、録音、リアクション、エラーの際に短い音を鳴らします。上の「音」をオンにしてください。",
   "security.title": "セキュリティ",
   "security.notify": "セキュリティ通知",
   "appearance.themeAuto": "自動",

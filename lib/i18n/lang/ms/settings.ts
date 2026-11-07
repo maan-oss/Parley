@@ -799,6 +799,8 @@ export const ms: Translation<typeof en> = {
   "notify.statusSub": "Makluman apabila seseorang menyebut anda dalam kemas kini status",
   "notify.outgoingSound": "Bunyi untuk mesej keluar",
   "notify.outgoingSoundSub": "Memainkan nada sembang apabila anda menghantar mesej",
+  "notify.appSounds": "Bunyi dalam aplikasi",
+  "notify.appSoundsSub": "Bunyi pendek untuk ketikan, helaian, penghantaran, rakaman, reaksi dan ralat. Bunyi di atas perlu dihidupkan.",
   "security.title": "Keselamatan",
   "security.notify": "Pemberitahuan keselamatan",
   "appearance.themeAuto": "Automatik",

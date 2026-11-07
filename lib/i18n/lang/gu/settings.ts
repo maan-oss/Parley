@@ -800,6 +800,8 @@ export const gu: Translation<typeof en> = {
   "notify.statusSub": "કોઈ તેના સ્ટેટસ અપડેટમાં તમારો ઉલ્લેખ કરે ત્યારે ઍલર્ટ",
   "notify.outgoingSound": "મોકલેલા સંદેશનો અવાજ",
   "notify.outgoingSoundSub": "સંદેશ મોકલો ત્યારે ચેટનો ટોન વાગે છે",
+  "notify.appSounds": "એપમાં અવાજ",
+  "notify.appSoundsSub": "ટૅપ, શીટ, મોકલવું, રેકોર્ડિંગ, પ્રતિક્રિયાઓ અને ભૂલો માટે ટૂંકો અવાજ. ઉપર ‘અવાજ’ ચાલુ હોવો જરૂરી છે.",
   "security.title": "સુરક્ષા",
   "security.notify": "સુરક્ષા સૂચનાઓ",
   "appearance.themeAuto": "આપમેળે",

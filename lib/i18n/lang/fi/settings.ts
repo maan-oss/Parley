@@ -799,6 +799,8 @@ export const fi: Translation<typeof en> = {
   "notify.statusSub": "Hälytykset, kun joku mainitsee teidät tilapäivityksessä",
   "notify.outgoingSound": "Lähtevien viestien ääni",
   "notify.outgoingSoundSub": "Toistaa keskustelun äänen, kun lähetätte viestin",
+  "notify.appSounds": "Äänet sovelluksessa",
+  "notify.appSoundsSub": "Lyhyt ääni napautuksille, arkeille, lähettämiselle, äänittämiselle, reaktioille ja virheille. Vaatii, että yllä oleva Äänet on päällä.",
   "security.title": "Turvallisuus",
   "security.notify": "Turvallisuusilmoitukset",
   "appearance.themeAuto": "Automaattinen",

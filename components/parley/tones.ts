@@ -96,3 +96,89 @@ export async function previewTone(name: ToneName): Promise<void> {
   if (c.state !== "running") await c.resume().catch(() => {});
   if (c.state === "running") schedule(c, name);
 }
+
+// ----- Interface sounds: the app's own moments (a sheet opening, a send, a recording, a delete, an error) -----
+
+export type AppSound = "tap" | "open" | "close" | "send" | "success" | "error" | "record" | "delete";
+
+// The sound each feel (lib/haptics.ts) comes with, unless the call names one. A selection (a switch, a segment) gets none:
+// the tap on its control is its sound.
+export const FEEL_SOUNDS: Record<"selection" | "light" | "success" | "warning" | "rigid", AppSound | null> = {
+  selection: null,
+  light: "open",
+  success: "success",
+  warning: "delete",
+  rigid: "record",
+};
+
+// Whether interface sounds may play: the Sounds setting and Sounds in the app (Settings → Notifications). The provider sets it.
+let appSoundsOn = false;
+export function setAppSounds(on: boolean): void {
+  appSoundsOn = on;
+}
+
+// The moment of the last sound of each kind, so one moment that two things announce (a tap and the sheet it opens, a
+// haptic and its button) plays once.
+const lastPlayed = new Map<AppSound, number>();
+const DUPLICATE_MS = 250;
+let lastAnySound = 0;
+
+// Whether an interface sound played within the last `ms`: a plain tap waits for a sound a control already made.
+export function appSoundWithin(ms: number): boolean {
+  return Date.now() - lastAnySound < ms;
+}
+
+// Each is made of the same few notes as the message tones: under half a second, no sound files.
+function scheduleApp(c: AudioContext, name: AppSound) {
+  const out = c.createGain();
+  out.gain.value = 0.7;
+  out.connect(c.destination);
+  const t = c.currentTime + 0.01;
+  switch (name) {
+    case "tap":
+      note(c, out, t, { type: "sine", from: 1900, peak: 0.1, length: 0.035 });
+      break;
+    case "open":
+      note(c, out, t, { type: "sine", from: 740, to: 980, glide: 0.09, peak: 0.12, length: 0.12 });
+      break;
+    case "close":
+      note(c, out, t, { type: "sine", from: 980, to: 660, glide: 0.09, peak: 0.1, length: 0.11 });
+      break;
+    case "send":
+      note(c, out, t, { type: "triangle", from: 560, to: 1120, glide: 0.07, peak: 0.16, length: 0.12 });
+      break;
+    case "success":
+      note(c, out, t, { type: "sine", from: 1319, peak: 0.13, length: 0.16 });
+      note(c, out, t + 0.09, { type: "sine", from: 1760, peak: 0.12, length: 0.22 });
+      break;
+    case "error":
+      note(c, out, t, { type: "triangle", from: 230, to: 190, glide: 0.2, peak: 0.16, length: 0.22 });
+      note(c, out, t + 0.14, { type: "triangle", from: 230, to: 190, glide: 0.2, peak: 0.12, length: 0.2 });
+      break;
+    case "record":
+      note(c, out, t, { type: "sine", from: 880, peak: 0.12, length: 0.08 });
+      note(c, out, t + 0.09, { type: "sine", from: 1320, peak: 0.13, length: 0.12 });
+      break;
+    case "delete":
+      note(c, out, t, { type: "sine", from: 520, to: 300, glide: 0.12, peak: 0.13, length: 0.16 });
+      break;
+  }
+}
+
+// Plays an interface sound if it is allowed now. Returns whether it played. Before the page has been tapped it can't
+// play, and the first tap wakes the audio (primeAudio), as for the message tones.
+export function playAppSound(name: AppSound): boolean {
+  if (!appSoundsOn) return false;
+  const now = Date.now();
+  if (now - (lastPlayed.get(name) ?? 0) < DUPLICATE_MS) return false;
+  const c = context();
+  if (!c) return false;
+  if (c.state !== "running") {
+    void c.resume().catch(() => {});
+    return false;
+  }
+  lastPlayed.set(name, now);
+  lastAnySound = now;
+  scheduleApp(c, name);
+  return true;
+}

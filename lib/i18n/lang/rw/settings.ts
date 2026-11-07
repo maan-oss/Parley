@@ -799,6 +799,8 @@ export const rw: Translation<typeof en> = {
   "notify.statusSub": "Imenyesha iyo umuntu akuvuze mu makuru ya status",
   "notify.outgoingSound": "Ijwi ry’ubutumwa bwoherejwe",
   "notify.outgoingSoundSub": "Ricuranga tone y’ikiganiro iyo wohereje ubutumwa",
+  "notify.appSounds": "Amajwi muri porogaramu",
+  "notify.appSoundsSub": "Ijwi rigufi ku gukanda, impapuro, koherezwa, gufata amajwi, ibisubizo n’amakosa. Bisaba ko Amajwi yo hejuru aba yafunguwe.",
   "security.title": "Umutekano",
   "security.notify": "Amatangazo y’umutekano",
   "appearance.themeAuto": "Mu buryo bwikora",

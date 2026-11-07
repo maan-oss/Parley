@@ -799,6 +799,8 @@ export const hu: Translation<typeof en> = {
   "notify.statusSub": "Értesítés, ha valaki megemlíti Önt egy állapotfrissítésben",
   "notify.outgoingSound": "Hang elküldött üzenetekhez",
   "notify.outgoingSoundSub": "Üzenet küldésekor lejátssza a csevegés hangját",
+  "notify.appSounds": "Hangok az alkalmazásban",
+  "notify.appSoundsSub": "Rövid hang koppintásnál, lapoknál, küldésnél, felvételnél, reakcióknál és hibáknál. A fenti Hangok legyen bekapcsolva.",
   "security.title": "Biztonság",
   "security.notify": "Biztonsági értesítések",
   "appearance.themeAuto": "Automatikus",

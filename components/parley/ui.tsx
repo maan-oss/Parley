@@ -37,6 +37,7 @@ export function useNow(every = 30_000): number | null {
 export { DUR, EASE, EASE_CSS, spring, popSpring, paneSpring, settleSpring, sheetSpring, progressSpring, statusRingFade, fade, fadeFast, fadeSlow, stagger } from "./motion";
 import { DUR, EASE, EASE_CSS, spring, popSpring, settleSpring, sheetSpring, fade, fadeFast } from "./motion";
 import { haptic } from "@/lib/haptics";
+import { playAppSound } from "./tones";
 import { SPLIT_QUERY, matchesAtWidth } from "@/lib/viewport";
 import { useServerHint } from "./viewport";
 import { drawingFromDevice } from "./first-draw";
@@ -879,6 +880,10 @@ function SheetPanel({
   const drag = useDragControls();
   const titleId = useId();
   useLayer(true, onClose, panel);
+  // A sheet or dialog that opens makes its sound (tones.ts). Its close is left silent: the panel leaves after its exit animation.
+  useEffect(() => {
+    playAppSound("open");
+  }, []);
 
   // Only the handle and the title start a drag, so the sheet's own lists still scroll with a finger.
   const grab = (e: ReactPointerEvent<HTMLDivElement>) => {

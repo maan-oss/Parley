@@ -799,6 +799,8 @@ export const kk: Translation<typeof en> = {
   "notify.statusSub": "Біреу сізді статус жаңалығында атағанда хабарлау",
   "notify.outgoingSound": "Шығыс хабарлардың дыбысы",
   "notify.outgoingSoundSub": "Хабар жібергенде чаттың үнін ойнатады",
+  "notify.appSounds": "Қолданбадағы дыбыстар",
+  "notify.appSoundsSub": "Түрту, парақтар, жіберу, жазу, реакциялар және қателер үшін қысқа дыбыс. Жоғарыдағы «Дыбыстар» қосулы болуы керек.",
   "security.title": "Қауіпсіздік",
   "security.notify": "Қауіпсіздік хабарландырулары",
   "appearance.themeAuto": "Автоматты",

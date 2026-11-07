@@ -5,6 +5,8 @@ import { chatAllowsEmpty, commitOp, sendRefusal, type Result } from "./engine";
 import { failure, type ErrorCode } from "../i18n/errors";
 import { clearMeta } from "../e2e/envelope";
 import type { Op } from "../ops";
+import { isWhenOnline, WHEN_ONLINE } from "../when-online";
+import { isOnline } from "./bus";
 
 // Scheduled messages (text only). The browser seals the text when it is booked, so the server keeps only the sealed
 // insert, never the words. At the set time the server sends it through commitOp, the same path a send takes, so every
@@ -39,16 +41,18 @@ export async function scheduleSend(userId: string, op: Op, sendAt: number): Prom
   if (typeof m.id !== "string" || !/^[A-Za-z0-9_-]{8,64}$/.test(m.id)) return failure("sync.failed");
   if (m.cipher === undefined) return failure("e2e.badEnvelope");
   const now = Date.now();
-  if (!Number.isFinite(sendAt) || sendAt < now + MIN_LEAD_MS || sendAt > now + MAX_LEAD_MS) return failure("schedule.badTime");
+  // "Send when online" has no time to check: it waits for someone in the chat (see releaseWhenOnline).
+  const online = isWhenOnline(sendAt);
+  if (!online && (!Number.isFinite(sendAt) || sendAt < now + MIN_LEAD_MS || sendAt > now + MAX_LEAD_MS)) return failure("schedule.badTime");
   const checked = await checkEnvelope(userId, m.cipher, undefined, await chatAllowsEmpty(m.chatId, userId));
   if (!checked.ok) return failure(checked.code);
   const refused = await sendRefusal(userId, m.chatId);
   if (refused) return failure(refused);
   // The duplicate check, the pending count and the insert are one write, so two bookings can't both pass the limit.
-  return tx(async () => {
+  const booked = await tx(async () => {
     // Booked twice (a retry after a dropped connection): the first booking stands. Another person's id is refused.
     const again = await one<{ id: string; user_id: string }>("SELECT id, user_id FROM scheduled_messages WHERE message_id = ?", [m.id]);
-    if (again) return again.user_id === userId ? { ok: true as const, id: again.id } : failure("sync.failed");
+    if (again) return again.user_id === userId ? { ok: true as const, id: again.id, fresh: false } : failure("sync.failed");
     const count = await one<{ n: number }>("SELECT COUNT(*) AS n FROM scheduled_messages WHERE user_id = ?", [userId]);
     if ((count?.n ?? 0) >= MAX_PENDING) return failure("schedule.tooMany");
     // The stored copy keeps no words and no clear details beyond what a send keeps.
@@ -58,8 +62,30 @@ export async function scheduleSend(userId: string, op: Op, sendAt: number): Prom
       "INSERT INTO scheduled_messages (id, user_id, chat_id, message_id, send_at, op, failed, created_at) VALUES (?, ?, ?, ?, ?, ?, NULL, ?)",
       [id, userId, m.chatId, m.id, sendAt, JSON.stringify(stored), now],
     );
-    return { ok: true as const, id };
+    return { ok: true as const, id, fresh: true };
   });
+  // Someone else in the chat may already be online: then it goes at once, not when they next come online.
+  if (booked.ok && booked.fresh && online) await releaseIfSomeoneOnline(booked.id, m.chatId, userId);
+  return booked.ok ? { ok: true, id: booked.id } : booked;
+}
+
+// "Send when online": a booked message waits for someone else in its chat. Called when a person comes online (the events
+// stream, app/api/events/route.ts): their waiting messages are due now, and the scheduler sends them within a few seconds.
+// A message's own sender isn't released by their own coming online.
+export async function releaseWhenOnline(userId: string): Promise<void> {
+  await run(
+    "UPDATE scheduled_messages SET send_at = ? WHERE send_at = ? AND failed IS NULL AND user_id <> ? AND chat_id IN (SELECT chat_id FROM chat_members WHERE user_id = ?)",
+    [Date.now(), WHEN_ONLINE, userId, userId],
+  );
+}
+
+async function releaseIfSomeoneOnline(id: string, chatId: string, senderId: string): Promise<void> {
+  const others = await all<{ user_id: string }>("SELECT user_id FROM chat_members WHERE chat_id = ? AND user_id <> ?", [chatId, senderId]);
+  for (const other of others) {
+    if (!(await isOnline(other.user_id))) continue;
+    await run("UPDATE scheduled_messages SET send_at = ? WHERE id = ? AND send_at = ?", [Date.now(), id, WHEN_ONLINE]);
+    return;
+  }
 }
 
 // This person's waiting and failed messages in one chat, soonest first. Plain objects, for the browser.

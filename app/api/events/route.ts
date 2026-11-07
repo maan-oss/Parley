@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { addConnection, forgetConnection, isOnline, isOnlineHere, remoteSeen, removeConnection, sessionOnline, type Connection } from "@/lib/server/bus";
 import { currentSession, sessionAliveCached, touchLastSeen } from "@/lib/server/accounts";
 import { broadcastPresence, markDeliveredFor } from "@/lib/server/engine";
+import { releaseWhenOnline } from "@/lib/server/scheduled";
 import { connectionBack, connectionLost, liveGroupEventsFor } from "@/lib/server/calls";
 import { openRequestsFor, requesterLeft, reopenEarlier } from "@/lib/server/history";
 import { openResendsFor } from "@/lib/server/resend";
@@ -90,7 +91,11 @@ export async function GET(request: Request) {
         await reopenEarlier(userId, sessionId);
         for (const event of await openRequestsFor(userId, sessionId)) push({ type: "history", event });
         for (const event of await openResendsFor(userId, sessionId)) push({ type: "resend", event });
-        if (!wasOnline) await broadcastPresence(userId);
+        if (!wasOnline) {
+          await broadcastPresence(userId);
+          // Messages booked "send when online" to this person go now (lib/server/scheduled.ts).
+          await releaseWhenOnline(userId);
+        }
         await connectionBack(userId);
         await markDeliveredFor(userId);
         // A tab that closed while this was being read has nothing to keep alive.

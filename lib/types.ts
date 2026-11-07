@@ -693,6 +693,8 @@ export interface Settings {
     calls: boolean;
     previews: boolean;
     sounds: boolean;
+    // Short sounds for the app's own moments (taps, sheets, sending, recording, errors). Needs `sounds` on too.
+    appSounds: boolean;
     // An alert when someone reacts to a message of mine. Separate from messages, so reactions can stay quiet.
     reactions: boolean;
     // Reminders the person set on a message or a call (and the alert for a scheduled call). Off, none of them alert.

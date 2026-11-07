@@ -799,6 +799,8 @@ export const ml: Translation<typeof en> = {
   "notify.statusSub": "ആരെങ്കിലും ഒരു സ്റ്റാറ്റസ് അപ്‌ഡേറ്റിൽ നിങ്ങളെ പരാമർശിക്കുമ്പോൾ അലേർട്ട്",
   "notify.outgoingSound": "അയയ്ക്കുന്ന സന്ദേശങ്ങളുടെ ശബ്ദം",
   "notify.outgoingSoundSub": "നിങ്ങൾ സന്ദേശം അയയ്ക്കുമ്പോൾ ചാറ്റിന്റെ ടോൺ പ്ലേ ചെയ്യും",
+  "notify.appSounds": "ആപ്പിലെ ശബ്ദങ്ങൾ",
+  "notify.appSoundsSub": "ടാപ്പ്, ഷീറ്റ്, അയയ്ക്കൽ, റെക്കോർഡിംഗ്, പ്രതികരണങ്ങൾ, പിശകുകൾ എന്നിവയ്ക്ക് ചെറിയ ശബ്ദം. മുകളിലെ ശബ്ദങ്ങൾ ഓണായിരിക്കണം.",
   "security.title": "സുരക്ഷ",
   "security.notify": "സുരക്ഷാ അറിയിപ്പുകൾ",
   "appearance.themeAuto": "സ്വയമേവ",
