@@ -192,21 +192,30 @@ async function priceOf(cfg: BillingConfig, id: string, interval: Interval): Prom
 
 // The prices Stripe reports, cached for an hour. If Stripe can't be asked, the last good prices are shown; if there are none,
 // the caller shows that prices are unavailable.
+// One request to Stripe at a time: callers that arrive while it is in flight share its answer, so a slow Stripe can't be flooded
+// by people opening the Plus section.
+let priceFlight: Promise<{ monthly: PriceView; yearly: PriceView } | null> | null = null;
 export async function publicPrices(): Promise<{ monthly: PriceView; yearly: PriceView } | null> {
   const cfg = billingConfig();
   if (!cfg) return null;
   const now = Date.now();
   if (priceCache && now - priceCache.at < PRICE_TTL_MS) return priceCache.value;
   if (now - priceFailedAt < PRICE_RETRY_MS) return priceCache?.value ?? null;
-  try {
-    const [monthly, yearly] = await Promise.all([priceOf(cfg, cfg.prices.monthly, "monthly"), priceOf(cfg, cfg.prices.yearly, "yearly")]);
-    priceCache = { at: now, value: { monthly, yearly } };
-    return priceCache.value;
-  } catch (err) {
-    priceFailedAt = now;
-    logFailure("prices", err);
-    return priceCache?.value ?? null;
-  }
+  if (priceFlight) return priceFlight;
+  priceFlight = (async () => {
+    try {
+      const [monthly, yearly] = await Promise.all([priceOf(cfg, cfg.prices.monthly, "monthly"), priceOf(cfg, cfg.prices.yearly, "yearly")]);
+      priceCache = { at: Date.now(), value: { monthly, yearly } };
+      return priceCache.value;
+    } catch (err) {
+      priceFailedAt = Date.now();
+      logFailure("prices", err);
+      return priceCache?.value ?? null;
+    } finally {
+      priceFlight = null;
+    }
+  })();
+  return priceFlight;
 }
 
 // ----- Who has Plus -----
@@ -248,6 +257,26 @@ async function customerFor(cfg: BillingConfig, userId: string): Promise<string> 
   return row.customer_id;
 }
 
+const LIVE_STATUSES = new Set(["active", "trialing", "past_due"]);
+
+// Whether Stripe already has a live subscription for this customer. Our table can lag a payment by a few seconds, so before a
+// second subscription is started, Stripe is asked too. A list too long to read is refused rather than risked.
+async function stripeHasLiveSubscription(cfg: BillingConfig, customer: string): Promise<boolean> {
+  let after: string | undefined;
+  for (let page = 0; page < 20; page++) {
+    const list = await stripe<{ data: StripeSubscription[]; has_more: boolean }>(cfg, "GET", "/v1/subscriptions", {
+      customer,
+      status: "all",
+      limit: 100,
+      starting_after: after,
+    });
+    if (list.data.some((s) => LIVE_STATUSES.has(s.status))) return true;
+    if (!list.has_more || list.data.length === 0) return false;
+    after = list.data[list.data.length - 1].id;
+  }
+  return true;
+}
+
 export async function startCheckout(userId: string, plan: Interval): Promise<Out<{ url: string }>> {
   const cfg = billingConfig();
   if (!cfg) return fail("billing.unavailable", 503);
@@ -258,6 +287,7 @@ export async function startCheckout(userId: string, plan: Interval): Promise<Out
       await run("SELECT pg_advisory_xact_lock(hashtext(?))", [`billing:${userId}`]);
       if (await plusFor(userId)) return fail("billing.alreadyPlus", 409);
       const customer = await customerFor(cfg, userId);
+      if (await stripeHasLiveSubscription(cfg, customer)) return fail("billing.alreadyPlus", 409);
       // One key per account, plan and minute: a double tap gets the same session, and a later attempt gets a new one.
       const minute = Math.floor(Date.now() / 60_000);
       const session = await stripe<StripeCheckoutSession>(
@@ -293,6 +323,9 @@ export async function syncCheckout(userId: string, sessionId: string): Promise<O
   if (!cfg) return fail("billing.unavailable", 503);
   if (!rateOk(`sync:${userId}`, 30)) return fail("billing.tooMany", 429);
   try {
+    // Stamped with the time before Stripe is asked. A change Stripe makes after that is newer than this answer, and its webhook
+    // (stamped with Stripe's own time) is never overwritten by this write.
+    const readAt = Math.floor(Date.now() / 1000);
     const session = await stripe<StripeCheckoutSession>(cfg, "GET", `/v1/checkout/sessions/${sessionId}`, { expand: ["subscription"] });
     // Someone else's session, or one that isn't a subscription, reads as not found: nothing about it is revealed.
     if (session.client_reference_id !== userId || session.mode !== "subscription" || session.livemode !== cfg.live) {
@@ -300,8 +333,7 @@ export async function syncCheckout(userId: string, sessionId: string): Promise<O
     }
     const sub = await subscriptionOf(cfg, session.subscription);
     if (session.status !== "complete" || !sub) return { ok: true, plus: await plusFor(userId), pending: true };
-    // The time of this look is the newest state we have, so a webhook for an earlier change can't undo it.
-    await tx(() => applySubscription(cfg, sub, Math.floor(Date.now() / 1000)));
+    await tx(() => applySubscription(cfg, sub, readAt));
     return { ok: true, plus: await plusFor(userId), pending: false };
   } catch (err) {
     if (err instanceof StripeFailure && err.status === 404) return fail("billing.sessionNotFound", 404);
@@ -418,29 +450,41 @@ async function applySubscription(cfg: BillingConfig, sub: StripeSubscription, ev
 // Before an account is deleted: cancel its subscriptions and delete its Stripe customer, so nothing keeps charging it. Returns
 // false if Stripe couldn't be asked; the deletion then stops, so no one is charged for an account that no longer exists.
 export async function closeBillingFor(userId: string): Promise<boolean> {
-  const row = await one<{ customer_id: string }>("SELECT customer_id FROM billing_customers WHERE user_id = ?", [userId]);
-  if (!row) return true;
-  const cfg = billingConfig();
-  if (!cfg) return false;
   try {
-    let after: string | undefined;
-    for (let page = 0; page < 100; page++) {
-      const list = await stripe<{ data: StripeSubscription[]; has_more: boolean }>(cfg, "GET", "/v1/subscriptions", {
-        customer: row.customer_id,
-        status: "all",
-        limit: 100,
-        starting_after: after,
-      });
-      for (const s of list.data) if (s.status !== "canceled" && s.status !== "incomplete_expired") await cancelQuietly(cfg, s.id);
-      if (!list.has_more || list.data.length === 0) break;
-      after = list.data[list.data.length - 1].id;
-    }
-    try {
-      await stripe(cfg, "DELETE", `/v1/customers/${row.customer_id}`);
-    } catch (err) {
-      if (!(err instanceof StripeFailure && err.status === 404)) throw err;
-    }
-    return true;
+    return await tx(async () => {
+      // The same lock a checkout holds while it saves its customer. Taking it first means a checkout that is starting finishes
+      // (and its customer is saved) before this reads the row, so nothing it creates is missed here.
+      await run("SELECT pg_advisory_xact_lock(hashtext(?))", [`billing:${userId}`]);
+      const row = await one<{ customer_id: string }>("SELECT customer_id FROM billing_customers WHERE user_id = ?", [userId]);
+      if (!row) return true;
+      const cfg = billingConfig();
+      if (!cfg) return false;
+      try {
+        let after: string | undefined;
+        for (let page = 0; page < 100; page++) {
+          let list: { data: StripeSubscription[]; has_more: boolean };
+          try {
+            list = await stripe(cfg, "GET", "/v1/subscriptions", { customer: row.customer_id, status: "all", limit: 100, starting_after: after });
+          } catch (err) {
+            // A customer Stripe no longer has has nothing left to cancel. This makes a retried deletion possible after a partial one.
+            if (err instanceof StripeFailure && err.status === 404) break;
+            throw err;
+          }
+          for (const s of list.data) if (s.status !== "canceled" && s.status !== "incomplete_expired") await cancelQuietly(cfg, s.id);
+          if (!list.has_more || list.data.length === 0) break;
+          after = list.data[list.data.length - 1].id;
+        }
+        try {
+          await stripe(cfg, "DELETE", `/v1/customers/${row.customer_id}`);
+        } catch (err) {
+          if (!(err instanceof StripeFailure && err.status === 404)) throw err;
+        }
+        return true;
+      } catch (err) {
+        logFailure("close", err);
+        return false;
+      }
+    });
   } catch (err) {
     logFailure("close", err);
     return false;

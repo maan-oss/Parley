@@ -20,12 +20,14 @@ export function isPlusWallpaper(id: unknown): boolean {
 
 export type SubscriptionFacts = { status: string; periodEnd: number; cancelAtEnd: boolean };
 
-// Whether a subscription gives Plus at `now` (milliseconds). Active and trialing give it until the period ends (a
-// cancellation at the period's end is still active until then). Past due gives it for PAST_DUE_GRACE_MS more. Anything else
-// (canceled, unpaid, incomplete, paused) gives nothing.
+// Whether a subscription gives Plus at `now` (milliseconds). A cancellation keeps Plus until the period ends (it is still
+// active until then), and a trial until its end. An active subscription that isn't ending, and one past due, get
+// PAST_DUE_GRACE_MS past the period end: a renewal that Stripe has taken but whose webhook is late, or a payment being fixed,
+// must not drop someone who paid. Anything else (canceled, unpaid, incomplete, paused) gives nothing.
 export function grantsPlus(s: SubscriptionFacts, now: number): boolean {
   if (!Number.isFinite(s.periodEnd) || s.periodEnd <= 0) return false;
-  if (s.status === "active" || s.status === "trialing") return now < s.periodEnd;
+  if (s.status === "active") return now < (s.cancelAtEnd ? s.periodEnd : s.periodEnd + PAST_DUE_GRACE_MS);
+  if (s.status === "trialing") return now < s.periodEnd;
   if (s.status === "past_due") return now < s.periodEnd + PAST_DUE_GRACE_MS;
   return false;
 }
