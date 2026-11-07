@@ -7,6 +7,7 @@ import { createPortal } from "react-dom";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
 import { Camera, Eye, ImagePlus, Trash2, X, ZoomIn, ZoomOut } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { initials } from "@/lib/format";
 import type { Key } from "@/lib/i18n";
 import { useI18n } from "./i18n";
 import { useApp, uid } from "./provider";
@@ -175,7 +176,7 @@ export function EditablePhoto({
         type="button"
         onClick={onAvatar}
         disabled={!photo && !canEdit}
-        aria-label={photo ? t(words.view) : canEdit ? t(words.add) : name}
+        aria-label={photo ? t(words.view) : canEdit ? `${initials(name)}, ${t(words.add)}` : name}
         data-photo={viewKey}
         className={cn("block rounded-full disabled:cursor-default [--focus-offset:4px]", !still && "transition-transform duration-200 enabled:active:scale-[0.97]")}
       >

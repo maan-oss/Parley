@@ -30,10 +30,11 @@ async function audit(page, label) {
   await page.waitForLoadState("networkidle").catch(() => {});
   await page.waitForTimeout(1200);
   await page.addScriptTag({ path: AXE });
-  const result = await page.evaluate(() => window.axe.run(document, { runOnly: { type: "tag", values: TAGS } }).then((r) => ({
-    violations: r.violations.map((v) => ({ id: v.id, impact: v.impact, help: v.help, nodes: v.nodes.map((n) => n.target.join(" ")).slice(0, 4) })),
+  // TAGS is passed in: the function below runs in the page, where this file's constants don't exist.
+  const result = await page.evaluate((tags) => window.axe.run(document, { runOnly: { type: "tag", values: tags } }).then((r) => ({
+    violations: r.violations.map((v) => ({ id: v.id, impact: v.impact, help: v.help, nodes: v.nodes.map((n) => `${n.target.join(" ")} ${n.html.slice(0, 240)}`).slice(0, 4) })),
     incomplete: r.incomplete.length,
-  })));
+  })), TAGS);
   const blocking = result.violations.filter((v) => BLOCKING.has(v.impact));
   const minor = result.violations.filter((v) => !BLOCKING.has(v.impact));
   for (const v of minor) console.log(`      note ${v.impact} ${v.id}: ${v.help} (${v.nodes.join(" | ")})`);

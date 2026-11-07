@@ -335,7 +335,7 @@ try {
   await badge.click();
   await A.getByRole("menuitem", { name: "Remove photo" }).click();
   await A.getByRole("dialog", { name: "Remove profile photo?" }).getByRole("button", { name: "Remove", exact: true }).click();
-  await check("Ada's own profile shows initials after removing the photo", waitAvatar(A, `button[aria-label="Add profile photo"]`, "initials"));
+  await check("Ada's own profile shows initials after removing the photo", waitAvatar(A, `button[aria-label$="Add profile photo"]`, "initials"));
   await check("Ben sees Ada's initials again in the header, live", waitAvatar(B, benHeader, "initials"));
   await check("and in the chat list", waitAvatar(B, benRow, "initials"));
   await B.reload();
@@ -346,7 +346,7 @@ try {
   log((await fetchStatus(B, adaSrc)) === 404, "the removed photo's file is deleted from the server");
   await A.reload();
   await A.getByRole("button", { name: "Add profile photo" }).waitFor({ timeout: T });
-  log((await avatarState(A, `button[aria-label="Add profile photo"]`)).kind === "initials", "after a reload Ada's profile still shows initials");
+  log((await avatarState(A, `button[aria-label$="Add profile photo"]`)).kind === "initials", "after a reload Ada's profile still shows initials");
   await B.screenshot({ path: path.join(OUT, "10-ben-initials-again.png") });
 } catch (err) {
   // The first lines of Playwright's message name the locator that timed out, so they are kept.
