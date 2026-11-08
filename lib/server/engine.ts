@@ -62,6 +62,7 @@ import { isBubbleChoice } from "../bubbles";
 import { isPhotoWallpaper } from "../look";
 import { isAppIcon, isAppTheme, isPlusWallpaper, isPremiumAppIcon, isPremiumAppTheme } from "../billing-rules";
 import { plusFor } from "./billing";
+import { MOTION_MAX_BYTES, MOTION_MIME, photoFileId, photoPath } from "@/lib/photo-path";
 
 // Family supervision's requests, holds and alerts (lib/server/family.ts). That module writes with this one's `send`, so it
 // is loaded when first needed rather than imported, and the two don't import each other.
@@ -1253,16 +1254,21 @@ const PHOTO_MAX_BYTES = 512 * 1024;
 // The media id behind a photo the actor uploaded for their profile or a group. "" removes the photo. A sealed photo (a sealed
 // profile's, or an encrypted group's) is an encrypted file: the server can't see that it is a JPEG, only that it is no bigger
 // than one would be with its nonce and tag.
-async function photoMedia(actor: string, src: string, sealed = false): Promise<{ id: string | null } | { error: ErrorCode }> {
+// `moving`: a profile's picture may be a short video, which is kept as a moving photo (photo_motion). A sealed one can't be
+// told apart from a still by the server, so it takes the larger limit; its browsers say what it is in the sealed reference.
+async function photoMedia(actor: string, src: string, sealed = false, moving = false): Promise<{ id: string | null; motion?: boolean } | { error: ErrorCode }> {
   if (src === "") return { id: null };
-  const id = /^\/media\/([A-Za-z0-9_-]{8,64})$/.exec(src)?.[1];
+  const id = photoFileId(src) ?? undefined;
   const row = id
     ? await one<{ owner_id: string; mime: string; size: number }>("SELECT owner_id, mime, size FROM media WHERE id = ?", [id])
     : undefined;
   if (!id || !row || row.owner_id !== actor) return { error: "media.photoNotUploaded" };
-  if (row.mime !== (sealed ? "application/octet-stream" : "image/jpeg")) return { error: "media.photoUnusable" };
-  if (row.size > PHOTO_MAX_BYTES + (sealed ? 28 : 0)) return { error: "media.photoOverLimit" };
-  return { id };
+  const video = !sealed && moving && (MOTION_MIME as readonly string[]).includes(row.mime);
+  const kindOk = sealed ? row.mime === "application/octet-stream" : row.mime === "image/jpeg" || video;
+  if (!kindOk) return { error: "media.photoUnusable" };
+  const limit = moving && (sealed || video) ? MOTION_MAX_BYTES : PHOTO_MAX_BYTES;
+  if (row.size > limit + (sealed ? 28 : 0)) return { error: "media.photoOverLimit" };
+  return { id, motion: video };
 }
 
 // A sealed photo's change from a browser: the file it names and its sealed reference, or neither ("" for both) to remove it.
@@ -1735,15 +1741,16 @@ async function dispatch(actor: string, op: Op, clientId: string): Promise<Result
       // profile's photo is an encrypted file, and its reference goes sealed under the profile key: the owner's tabs open it.
       const row = await userRow(actor);
       const sealed = row?.profile_epoch != null;
-      const media = await photoMedia(actor, op.src, sealed);
+      const media = await photoMedia(actor, op.src, sealed, op.type === "photo");
       if ("error" in media) return failure(media.error);
       if (sealed && !sealedPhotoChange(op.src, op.cipher)) return failure("profile.locked");
       if (!sealed && op.cipher !== undefined) return failure("profile.keyChanged");
       const before = (op.type === "photo" ? row?.photo : row?.banner) ?? null;
       const cipher = sealed && media.id ? (op.cipher as string) : null;
-      if (op.type === "photo") await run("UPDATE users SET photo = ?, photo_cipher = ? WHERE id = ?", [media.id, cipher, actor]);
+      const motion = !!media.motion;
+      if (op.type === "photo") await run("UPDATE users SET photo = ?, photo_cipher = ?, photo_motion = ? WHERE id = ?", [media.id, cipher, motion, actor]);
       else await run("UPDATE users SET banner = ?, banner_cipher = ? WHERE id = ?", [media.id, cipher, actor]);
-      const src = media.id && !sealed ? `/media/${media.id}` : "";
+      const src = media.id && !sealed ? photoPath(media.id, motion) : "";
       await send(actor, [sealed ? { type: op.type, src, cipher: cipher ?? "" } : { type: op.type, src }], clientId);
       // Each person gets the photo only if the owner's privacy choice lets them see it.
       for (const c of await audienceOf(actor)) await send(c, await usersOp(c, [actor]));

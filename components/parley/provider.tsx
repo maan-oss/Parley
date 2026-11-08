@@ -73,6 +73,7 @@ export const BACKUP_EVENT = "parley:backup";
 export const CHANNEL_EVENT = "parley:channel";
 import { powerSaveOn, useBattery } from "./power";
 import { bumpMatched } from "./bump-store";
+import { openMyPhoto } from "@/lib/e2e/profile";
 
 interface Toast {
   id: string;
@@ -1070,7 +1071,12 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
           // So do a sealed profile's and a sealed group photo's sealed copies (lib/e2e/profile.ts, lib/e2e/group.ts): the server
           // sends them to this person's other tabs, not back to this one.
           if (op.type === "profile" && wire.type === "profile" && wire.aboutCipher !== undefined) dispatch({ ...op, aboutCipher: wire.aboutCipher });
-          if ((op.type === "photo" || op.type === "banner") && wire.type === op.type && wire.cipher !== undefined) dispatch({ ...op, cipher: wire.cipher });
+          // A sealed photo's path here is the one its reference opens to (a moving photo carries its mark); the op's own path is the
+          // plain file, which a sealed profile does not show.
+          if ((op.type === "photo" || op.type === "banner") && wire.type === op.type && wire.cipher !== undefined) {
+            const shown = wire.cipher ? await openMyPhoto(stateRef.current.me, op.type, wire.cipher) : "";
+            dispatch({ ...op, src: shown ?? op.src, cipher: wire.cipher });
+          }
           // The screens kept on the device are drawn in the account's language: kept again in the new one (lib/sw-client.ts).
           if (op.type === "settings" && op.patch.language !== undefined && keepRef.current) keepScreens(true);
           await settled();

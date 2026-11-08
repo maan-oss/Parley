@@ -274,6 +274,13 @@ export const de: Translation<typeof en> = {
   "photo.avatar.style.arcs": "Ringe",
   "photo.avatar.style.dots": "Punkte",
   "photo.avatar.style.figure": "Figur",
+  "photo.moving": "Kurzes Video verwenden",
+  "photo.motion.title": "Bewegtes Foto",
+  "photo.motion.hint": "Bis zu {seconds} Sekunden. Läuft stumm als Schleife, im Kreis zugeschnitten.",
+  "photo.motion.startAt": "Beginnt bei {time}",
+  "photo.motion.making": "Dein bewegtes Foto wird erstellt…",
+  "photo.motion.notMade": "Dieser Browser kann kein bewegtes Foto erstellen. Versuche ein Standbild.",
+  "photo.avatar.making": "Dein Avatar wird erstellt…",
   "photo.removeAction": "Entfernen",
   "banner.title": "Banner", // en
   "banner.add": "Banner hinzufügen",

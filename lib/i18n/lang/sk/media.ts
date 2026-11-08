@@ -277,6 +277,13 @@ export const sk: Translation<typeof en> = {
   "photo.avatar.style.arcs": "Kruhy",
   "photo.avatar.style.dots": "Bodky",
   "photo.avatar.style.figure": "Postava",
+  "photo.moving": "Použiť krátke video",
+  "photo.motion.title": "Pohyblivá fotka",
+  "photo.motion.hint": "Až {seconds} sekúnd. Opakuje sa bez zvuku, orezaná do kruhu.",
+  "photo.motion.startAt": "Začína pri {time}",
+  "photo.motion.making": "Vytvára sa vaša pohyblivá fotka…",
+  "photo.motion.notMade": "Tento prehliadač nemôže vytvoriť pohyblivú fotku. Skúste statickú fotku.",
+  "photo.avatar.making": "Vytvára sa váš avatar…",
   "photo.removeAction": "Odstrániť",
   "banner.title": "Banner", // en
   "banner.add": "Pridať banner",

@@ -274,6 +274,13 @@ export const uz: Translation<typeof en> = {
   "photo.avatar.style.arcs": "Halqalar",
   "photo.avatar.style.dots": "Nuqtalar",
   "photo.avatar.style.figure": "Shakl",
+  "photo.moving": "Qisqa videodan foydalanish",
+  "photo.motion.title": "Harakatlanuvchi foto",
+  "photo.motion.hint": "{seconds} soniyagacha. Ovozsiz takrorlanadi, doira shaklida kesiladi.",
+  "photo.motion.startAt": "{time} dan boshlanadi",
+  "photo.motion.making": "Harakatlanuvchi fotongiz tayyorlanmoqda…",
+  "photo.motion.notMade": "Bu brauzer harakatlanuvchi foto yarata olmaydi. Harakatsiz rasmni sinab ko‘ring.",
+  "photo.avatar.making": "Avatringiz tayyorlanmoqda…",
   "photo.removeAction": "O‘chirish",
   "banner.title": "Banner", // en
   "banner.add": "Banner qo‘shish",

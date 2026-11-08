@@ -20,6 +20,7 @@ import { encryptFile, rememberMediaKey } from "./media";
 import { openPhotoRef, sealPhotoRef } from "./photo-ref";
 import { newKey, openWith, sealWith } from "./secret";
 import type { Id, User } from "../types";
+import { MOTION_MIME, photoFileId } from "@/lib/photo-path";
 
 const ABOUT_MAX = 140;
 // The most people one grant seals to (lib/server/profile-keys.ts, PROFILE_GRANT_MAX).
@@ -113,13 +114,20 @@ export async function sealMyAbout(me: User, text: string): Promise<string | null
   return clean ? sealWith(key, { v: 1, of: `about:${me.id}`, text: clean } satisfies AboutSealed) : "";
 }
 
-// A new photo's or banner's reference, sealed for this person's profile ("" to remove it). The photo was uploaded encrypted
-// (components/parley/profile-photo.tsx), so its key is here. Null when this device can't hold the key, or the file's.
-export async function sealMyPhoto(me: User, field: "photo" | "banner", src: string): Promise<string | null> {
+// A new photo's or banner's file and reference, sealed for this person's profile (both "" to remove it). The photo is normally
+// uploaded encrypted (components/parley/profile-photo.tsx). One chosen while the profile was still plain goes up plain, so its
+// encrypted copy is made here, the way a plain profile's photos are sealed when it is. Null when this device can't hold the key.
+export async function sealMyPhoto(me: User, field: "photo" | "banner", src: string): Promise<{ src: string; cipher: string } | null> {
   const key = await profileKeyOf(me, me.id);
   if (!key) return null;
-  if (!src) return "";
-  return sealPhotoRef(key, `${field}:${me.id}`, src);
+  if (!src) return { src: "", cipher: "" };
+  const of = `${field}:${me.id}`;
+  const direct = await sealPhotoRef(key, of, src);
+  if (direct) return { src, cipher: direct };
+  const copy = await sealedCopyOf(src);
+  if (!copy) return null;
+  const cipher = await sealPhotoRef(key, of, copy);
+  return cipher ? { src: copy, cipher } : null;
 }
 
 // A change of this person's own, as it reaches their other tabs sealed: the about line, or the photo's or banner's path. Null
@@ -138,18 +146,19 @@ export async function openMyPhoto(me: User, field: "photo" | "banner", cipher: s
 
 // ----- Keeping the key where it should be -----
 
-const MEDIA = /^\/media\/([A-Za-z0-9_-]{8,64})$/;
-
 // A plain photo of this person's, encrypted and uploaded again as a sealed one: for a profile from before sealing. Its path, or
 // null when it couldn't be read or sent.
 async function sealedCopyOf(src: string): Promise<string | null> {
-  if (!MEDIA.test(src)) return null;
-  const res = await fetch(src, { credentials: "same-origin", cache: "no-store" });
+  const from = photoFileId(src);
+  if (!from) return null;
+  const res = await fetch(`/media/${from}`, { credentials: "same-origin", cache: "no-store" });
   if (!res.ok) return null;
   const blob = await res.blob();
   const sealed = await encryptFile(blob);
   const id = crypto.randomUUID();
-  await rememberMediaKey(id, { key: sealed.key, mime: blob.type && blob.type.startsWith("image/") ? blob.type : "image/jpeg" });
+  const type = blob.type.split(";")[0];
+  const mime = type.startsWith("image/") || (MOTION_MIME as readonly string[]).includes(type) ? type : "image/jpeg";
+  await rememberMediaKey(id, { key: sealed.key, mime });
   const put = await fetch(`/media/${id}`, { method: "PUT", body: sealed.data, headers: { "Content-Type": "application/octet-stream" }, credentials: "same-origin" });
   return put.ok ? `/media/${id}` : null;
 }
@@ -164,7 +173,7 @@ async function sealWhole(me: User, epoch: number, key: string, upload: boolean):
     const path = upload ? await sealedCopyOf(src) : src;
     if (!path) return null;
     const cipher = await sealPhotoRef(key, `${field}:${me.id}`, path);
-    return cipher ? { media: MEDIA.exec(path)![1], cipher } : null;
+    return cipher ? { media: photoFileId(path)!, cipher } : null;
   };
   const photo = await side("photo", me.photo);
   const banner = await side("banner", me.banner);

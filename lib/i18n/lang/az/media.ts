@@ -274,6 +274,13 @@ export const az: Translation<typeof en> = {
   "photo.avatar.style.arcs": "Halqalar",
   "photo.avatar.style.dots": "Nöqtələr",
   "photo.avatar.style.figure": "Fiqur",
+  "photo.moving": "Qısa video istifadə edin",
+  "photo.motion.title": "Hərəkətli foto",
+  "photo.motion.hint": "{seconds} saniyəyə qədər. Səssiz dövrə edir, dairəyə kəsilir.",
+  "photo.motion.startAt": "{time} anında başlayır",
+  "photo.motion.making": "Hərəkətli fotonuz hazırlanır…",
+  "photo.motion.notMade": "Bu brauzer hərəkətli foto hazırlaya bilmir. Sabit şəkil cəhd edin.",
+  "photo.avatar.making": "Avatarınız hazırlanır…",
   "photo.removeAction": "Sil",
   "banner.title": "Banner", // en
   "banner.add": "Banner əlavə edin",

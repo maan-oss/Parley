@@ -274,6 +274,13 @@ export const rw: Translation<typeof en> = {
   "photo.avatar.style.arcs": "Impeta",
   "photo.avatar.style.dots": "Utudomo",
   "photo.avatar.style.figure": "Ishusho",
+  "photo.moving": "Koresha videwo ngufi",
+  "photo.motion.title": "Ifoto igenda",
+  "photo.motion.hint": "Kugeza ku masegonda {seconds}. Isubirwamo nta majwi, icibwa mu kizenguruka.",
+  "photo.motion.startAt": "Itangira kuri {time}",
+  "photo.motion.making": "Ifoto yawe igenda irimo gukorwa…",
+  "photo.motion.notMade": "Iyi browser ntishobora gukora ifoto igenda. Gerageza ifoto ihagaze.",
+  "photo.avatar.making": "Avatar yawe irimo gukorwa…",
   "photo.removeAction": "Kuraho",
   "banner.title": "Banner", // en
   "banner.add": "Ongeraho banner",

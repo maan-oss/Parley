@@ -279,9 +279,9 @@ export async function sealOp(op: Op, state: State, options: SealOptions = {}): P
       return { type: "profile", name: op.name, about: "", aboutCipher };
     }
     if ((op.type === "photo" || op.type === "banner") && state.me.sealed) {
-      const cipher = await sealMyPhoto(state.me, op.type, op.src);
-      if (cipher === null) return { ok: false, code: "profile.locked" };
-      return { type: op.type, src: op.src, cipher };
+      const sealed = await sealMyPhoto(state.me, op.type, op.src);
+      if (sealed === null) return { ok: false, code: "profile.locked" };
+      return { type: op.type, src: sealed.src, cipher: sealed.cipher };
     }
     if (op.type === "chat" && op.patch.draft !== undefined) {
       // A draft leaves the browser only as its envelope, sealed to this person's devices. The words stay here.

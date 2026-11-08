@@ -274,6 +274,13 @@ export const nb: Translation<typeof en> = {
   "photo.avatar.style.arcs": "Ringer",
   "photo.avatar.style.dots": "Prikker",
   "photo.avatar.style.figure": "Figur",
+  "photo.moving": "Bruk en kort video",
+  "photo.motion.title": "Bevegelig bilde",
+  "photo.motion.hint": "Opptil {seconds} sekunder. Gjentas uten lyd, beskåret i en sirkel.",
+  "photo.motion.startAt": "Starter ved {time}",
+  "photo.motion.making": "Lager det bevegelige bildet ditt…",
+  "photo.motion.notMade": "Denne nettleseren kan ikke lage et bevegelig bilde. Prøv et stillbilde.",
+  "photo.avatar.making": "Lager avataren din…",
   "photo.removeAction": "Fjern",
   "banner.title": "Banner", // en
   "banner.add": "Legg til en banner",

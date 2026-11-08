@@ -1,4 +1,5 @@
 import { all, one, run, tx } from "./pg";
+import { MOTION_MAX_BYTES } from "@/lib/photo-path";
 import { emit } from "./bus";
 import { docPrivacy } from "./docs";
 import { contactListOf } from "./contacts";
@@ -157,7 +158,7 @@ export interface SealedProfileInput {
 
 const MEDIA_ID = /^[A-Za-z0-9_-]{8,64}$/;
 // A sealed photo: the JPEG the browser cropped (at most 512 KB) with its 12-byte nonce and 16-byte tag.
-const SEALED_PHOTO_MAX = 512 * 1024 + 28;
+const SEALED_PHOTO_MAX = MOTION_MAX_BYTES + 28;
 
 // Whether a stored file can be a sealed photo of this person's: theirs, encrypted (the server can't see what it is), and small.
 export async function sealedPhotoOk(owner: string, id: string): Promise<boolean> {
@@ -193,7 +194,7 @@ export async function sealProfile(owner: string, input: SealedProfileInput): Pro
       for (const id of [photo, banner]) if (id !== null && !(await sealedPhotoOk(owner, id))) return failure("media.photoUnusable");
     }
     await run(
-      `UPDATE users SET about = '', profile_epoch = ?, profile_vault = ?, about_cipher = ?, photo = ?, photo_cipher = ?, banner = ?, banner_cipher = ? WHERE id = ?`,
+      `UPDATE users SET about = '', profile_epoch = ?, profile_vault = ?, about_cipher = ?, photo = ?, photo_cipher = ?, photo_motion = FALSE, banner = ?, banner_cipher = ? WHERE id = ?`,
       [input.epoch, input.vault, input.about || null, photo, input.photo.cipher || null, banner, input.banner.cipher || null, owner],
     );
     await run("DELETE FROM profile_keys WHERE owner_id = ?", [owner]);

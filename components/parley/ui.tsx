@@ -11,6 +11,7 @@ import { cn } from "@/lib/cn";
 import { hueGradient } from "@/lib/hues";
 import { initials } from "@/lib/format";
 import { copyToClipboard } from "@/lib/clipboard";
+import { isMotionPath } from "@/lib/photo-path";
 import { useApp, useToastList } from "./provider";
 import { useI18n } from "./i18n";
 import { useTooltip, withTip, type TipSide } from "./tooltip";
@@ -231,6 +232,44 @@ const onlineInset = (size: number) => Math.round((size / 2) * (1 - Math.SQRT1_2)
 
 // A person's or group's picture. With a photo it shows the photo; without one, or while it can't be
 // loaded, the initials on the person's colour.
+// A moving profile photo: its short clip loops, silent, while it is on screen, and rests on its first frame for people who
+// asked for less motion. Off screen it pauses, so a long list of them costs little.
+function MotionPhoto({ src, onError }: { src: string; onError: () => void }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const video = ref.current;
+    if (!video) return;
+    video.muted = true;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches || typeof IntersectionObserver === "undefined") return;
+    const watch = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) void video.play().catch(() => {});
+        else video.pause();
+      },
+      { rootMargin: "48px" },
+    );
+    watch.observe(video);
+    return () => watch.disconnect();
+  }, [src]);
+  return (
+    <video
+      ref={ref}
+      src={src}
+      muted
+      loop
+      playsInline
+      preload="auto"
+      disablePictureInPicture
+      disableRemotePlayback
+      aria-hidden
+      tabIndex={-1}
+      draggable={false}
+      onError={onError}
+      className="absolute inset-0 z-20 size-full object-cover"
+    />
+  );
+}
+
 export function Avatar({
   name,
   hue,
@@ -258,7 +297,8 @@ export function Avatar({
       >
         {/* The initials are a picture of the name, which the control around it already says. */}
         <span aria-hidden className="relative z-10 drop-shadow-[0_1px_1px_rgb(0_0_0/0.25)]">{glyph ?? initials(name)}</span>
-        {shown && (
+        {shown && isMotionPath(shown) && <MotionPhoto src={shown} onError={() => setFailed(shown)} />}
+        {shown && !isMotionPath(shown) && (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={shown} alt="" draggable={false} decoding="async" onError={() => setFailed(shown)} className="absolute inset-0 z-20 size-full object-cover" />
         )}

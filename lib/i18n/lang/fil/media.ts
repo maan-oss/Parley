@@ -274,6 +274,13 @@ export const fil: Translation<typeof en> = {
   "photo.avatar.style.arcs": "Mga singsing",
   "photo.avatar.style.dots": "Mga tuldok",
   "photo.avatar.style.figure": "Pigura",
+  "photo.moving": "Gumamit ng maikling video",
+  "photo.motion.title": "Gumagalaw na larawan",
+  "photo.motion.hint": "Hanggang {seconds} segundo. Umuulit nang walang tunog, nakapabilog.",
+  "photo.motion.startAt": "Nagsisimula sa {time}",
+  "photo.motion.making": "Ginagawa ang iyong gumagalaw na larawan…",
+  "photo.motion.notMade": "Hindi kayang gumawa ng gumagalaw na larawan ang browser na ito. Subukan ang nakatigil na larawan.",
+  "photo.avatar.making": "Ginagawa ang iyong avatar…",
   "photo.removeAction": "Alisin",
   "banner.title": "Banner", // en
   "banner.add": "Magdagdag ng banner",

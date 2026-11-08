@@ -5,7 +5,7 @@ import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { createPortal } from "react-dom";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
-import { Camera, Eye, ImagePlus, Sparkles, Trash2, X, ZoomIn, ZoomOut } from "lucide-react";
+import { Camera, Eye, Film, ImagePlus, Sparkles, Trash2, X, ZoomIn, ZoomOut } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { initials } from "@/lib/format";
 import type { Key } from "@/lib/i18n";
@@ -13,6 +13,8 @@ import { useI18n } from "./i18n";
 import { useApp, uid } from "./provider";
 import { fade, ActionMenu, Avatar, Button, IconButton, spring, settleSpring, sheetSpring, useIsDesktop, useLayer, useMounted, useReduceMotion, type MenuItem, ConfirmSheet } from "./ui";
 import { AvatarMaker } from "./avatar-maker";
+import { MotionMaker } from "./motion-maker";
+import { MOTION_MIME, isMotionPath, photoPath } from "@/lib/photo-path";
 import { dataUrlToBlob, uploadBlob } from "./upload";
 import { whenIdle } from "./lazy";
 
@@ -94,11 +96,23 @@ export function EditablePhoto({
   const [viewing, setViewing] = useState(false);
   const [confirm, setConfirm] = useState<null | { title: string; body: string; label: string; danger?: boolean; run: () => void }>(null);
   const [making, setMaking] = useState(false);
+  // A video picked for a profile, made into a moving photo (MotionMaker): its object URL, freed when the sheet closes.
+  const [clip, setClip] = useState<string | null>(null);
+  const closeClip = () =>
+    setClip((made) => {
+      if (made) URL.revokeObjectURL(made);
+      return null;
+    });
+  const motionInput = useRef<HTMLInputElement>(null);
   const reduce = useReduceMotion();
   const viewKey = `photo-of-${name}-${photo}`;
 
   const pick = async (file: File | undefined) => {
     if (!file) return;
+    if (file.type.startsWith("video/")) {
+      if (subject !== "profile") return toast(t("errors.media.choosePhoto"));
+      return setClip(URL.createObjectURL(file));
+    }
     if (!file.type.startsWith("image/")) return toast(t("errors.media.choosePhoto"));
     if (file.size > MAX_SOURCE_BYTES) return toast(t("errors.media.photoTooLarge", { size: t("common.size.megabytes", { n: format.number(MAX_SOURCE_BYTES / 1024 / 1024) }) }));
     try {
@@ -120,16 +134,20 @@ export function EditablePhoto({
     requestAnimationFrame(() => badge.current?.focus());
   }, []);
 
-  const save = async (dataUrl: string) => {
+  // A file as the photo: a still JPEG, a moving clip, or a made avatar. Sealed when the profile is.
+  const saveFile = async (file: Blob) => {
     const id = uid();
-    const res = await uploadBlob(id, await dataUrlToBlob(dataUrl), seal ? SEALED_UPLOAD : {});
+    const res = await uploadBlob(id, file, seal ? SEALED_UPLOAD : {});
     if (!res.ok) {
       toast(errorText(res));
       return false;
     }
-    onSave(`/media/${id}`);
+    // A moving file's path carries its mark here at once, as the server's and the other tabs' do.
+    const type = file.type.split(";")[0];
+    onSave(photoPath(id, (MOTION_MIME as readonly string[]).includes(type)));
     return true;
   };
+  const save = async (dataUrl: string) => saveFile(await dataUrlToBlob(dataUrl));
 
   const openMenu = () => {
     const r = badge.current?.getBoundingClientRect();
@@ -143,7 +161,12 @@ export function EditablePhoto({
           { key: "camera", label: t("media.photo.take"), icon: Camera, onSelect: () => camera.current?.click() },
           { key: "gallery", label: t("media.photo.gallery"), icon: ImagePlus, onSelect: () => gallery.current?.click() },
         ]),
-    ...(subject === "profile" ? [{ key: "avatar", label: t("media.photo.makeAvatar"), icon: Sparkles, onSelect: () => setMaking(true) }] : []),
+    ...(subject === "profile"
+      ? [
+          { key: "avatar", label: t("media.photo.makeAvatar"), icon: Sparkles, onSelect: () => setMaking(true) },
+          { key: "moving", label: t("media.photo.moving"), icon: Film, onSelect: () => motionInput.current?.click() },
+        ]
+      : []),
     ...(photo
       ? [
           { key: "view", label: t("media.photo.view"), icon: Eye, onSelect: () => setViewing(true) },
@@ -227,15 +250,29 @@ export function EditablePhoto({
               e.target.value = "";
             }}
           />
+          {subject === "profile" && (
+            <input
+              ref={motionInput}
+              type="file"
+              accept="video/*"
+              className="hidden"
+              data-motion-input
+              onChange={(e) => {
+                void pick(e.target.files?.[0]);
+                e.target.value = "";
+              }}
+            />
+          )}
           <ActionMenu open={!!menu} onClose={() => setMenu(null)} items={items} anchor={menu} title={t(words.title)} />
           <PhotoCropper picked={picked} title={t(words.title)} aspect={1} onCancel={close} onSave={save} onDone={close} />
-          {subject === "profile" && <AvatarMaker open={making} name={name} onClose={() => setMaking(false)} onUse={save} />}
+          {subject === "profile" && <AvatarMaker open={making} name={name} onClose={() => setMaking(false)} onUse={saveFile} />}
+          {subject === "profile" && clip && <MotionMaker url={clip} onClose={closeClip} onUse={saveFile} />}
           <ConfirmSheet state={confirm} onClose={() => setConfirm(null)} />
         </>
       )}
       <AnimatePresence>
         {viewing && photo && (
-          <PhotoViewer key={viewKey} items={[{ key: viewKey, src: photo, w: PHOTO_SIDE, h: PHOTO_SIDE, caption: name }]} onClose={() => setViewing(false)} />
+          <PhotoViewer key={viewKey} items={[{ key: viewKey, src: photo, w: PHOTO_SIDE, h: PHOTO_SIDE, caption: name, kind: isMotionPath(photo) ? "video" : "image" }]} onClose={() => setViewing(false)} />
         )}
       </AnimatePresence>
     </div>

@@ -277,6 +277,13 @@ export const ro: Translation<typeof en> = {
   "photo.avatar.style.arcs": "Inele",
   "photo.avatar.style.dots": "Puncte",
   "photo.avatar.style.figure": "Siluetă",
+  "photo.moving": "Folosește un videoclip scurt",
+  "photo.motion.title": "Fotografie animată",
+  "photo.motion.hint": "Până la {seconds} secunde. Se repetă fără sunet, decupată în cerc.",
+  "photo.motion.startAt": "Începe la {time}",
+  "photo.motion.making": "Se creează fotografia ta animată…",
+  "photo.motion.notMade": "Acest browser nu poate crea o fotografie animată. Încearcă o fotografie statică.",
+  "photo.avatar.making": "Se creează avatarul tău…",
   "photo.removeAction": "Eliminați",
   "banner.title": "Banner", // en
   "banner.add": "Adăugați un banner",

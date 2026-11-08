@@ -1,5 +1,6 @@
 import { cookies } from "next/headers";
 import { all, one } from "./pg";
+import { photoPath } from "@/lib/photo-path";
 import { SESSION_COOKIE, SESSION_DAYS, cookieOptions, cookieSecure, lookupSession, revokeDevice, sessionFromToken, userRow } from "./accounts";
 import { MAX_ACCOUNTS, WALLET_COOKIE, WALLET_SEP, sessionsOf, type Held } from "./wallet-cookie";
 import { supervisionsOf } from "./family-rules";
@@ -146,7 +147,7 @@ export async function deviceAccounts(): Promise<DeviceAccount[]> {
       name: row.name,
       handle: row.handle,
       hue: row.hue,
-      photo: row.photo ? `/media/${row.photo}` : "",
+      photo: row.photo ? photoPath(row.photo, row.photo_motion) : "",
       unread: await unreadFor(row.id),
       active: h.token === activeToken,
     });

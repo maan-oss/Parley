@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import * as motion from "motion/react-m";
 import { cn } from "@/lib/cn";
 import { initials } from "@/lib/format";
-import { AVATAR_STYLES, AVATAR_TONES, avatarJpeg, drawAvatar, type AvatarStyle } from "@/lib/avatar-art";
+import { AVATAR_LOOP_SECONDS, AVATAR_STYLES, AVATAR_TONES, avatarJpeg, drawAvatar, type AvatarStyle } from "@/lib/avatar-art";
+import { recordCanvas } from "@/lib/record-loop";
 import type { Key } from "@/lib/i18n";
 import { useI18n } from "./i18n";
 import { Button, Sheet, spring, useReduceMotion } from "./ui";
@@ -28,29 +29,47 @@ const TONE_NAME: Record<string, Key> = {
   rose: "settings.plus.colour.rose",
 };
 
+// The size the moving photo is kept at: the same square a profile photo is cropped to.
+const FRAME = 512;
+
 // The app's text face, read from the page, so the letters in a picture match the rest of the app.
 function textFace(): string {
   return typeof document === "undefined" ? "sans-serif" : getComputedStyle(document.body).fontFamily || "sans-serif";
 }
 
-// One avatar on a canvas, drawn at the device's density and redrawn when its choice changes or the text face arrives.
-function AvatarCanvas({ style, tone, text, px, className }: { style: AvatarStyle; tone: number; text: string; px: number; className?: string }) {
+// One avatar on a canvas at the device's density. Moving, it turns through its loop while it is shown; for people who asked
+// for less motion it rests on one moment. Redrawn when its choice changes or the text face arrives.
+function AvatarCanvas({ style, tone, text, px, moving = true, className }: { style: AvatarStyle; tone: number; text: string; px: number; moving?: boolean; className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
+  const reduce = useReduceMotion();
+  const still = reduce || !moving;
   useEffect(() => {
     const canvas = ref.current;
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
-    const paint = () => drawAvatar(ctx, canvas.width, style, AVATAR_TONES[tone], text, textFace());
-    paint();
-    void document.fonts?.ready.then(paint);
-  }, [style, tone, text, px]);
+    let font = textFace();
+    let frame = 0;
+    const began = performance.now();
+    const paint = (now: number) => {
+      const p = still ? 0.2 : (((now - began) / 1000) % AVATAR_LOOP_SECONDS) / AVATAR_LOOP_SECONDS;
+      drawAvatar(ctx, canvas.width, style, AVATAR_TONES[tone], text, font, p);
+      if (!still) frame = requestAnimationFrame(paint);
+    };
+    paint(began);
+    void document.fonts?.ready.then(() => {
+      font = textFace();
+      if (still) paint(performance.now());
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [style, tone, text, px, still]);
   const device = Math.round(px * (typeof window === "undefined" ? 2 : Math.min(2, window.devicePixelRatio || 1)));
   return <canvas ref={ref} width={device} height={device} style={{ width: px, height: px }} className={cn("block rounded-full", className)} aria-hidden />;
 }
 
-// The sheet that makes a custom avatar: a picture in one of six styles and one of six colour sets, saved as the profile photo.
-// It is free for everyone; the photo is kept like any other.
-export function AvatarMaker({ open, name, onClose, onUse }: { open: boolean; name: string; onClose: () => void; onUse: (dataUrl: string) => Promise<boolean> }) {
+// The sheet that makes a custom avatar: a picture in one of six styles and one of six colour sets, moving as it is shown. It
+// is saved as a moving profile photo (one turn of its loop, recorded), or as a still where the browser can't record. Free for
+// everyone; the picture is kept like any other.
+export function AvatarMaker({ open, name, onClose, onUse }: { open: boolean; name: string; onClose: () => void; onUse: (file: Blob) => Promise<boolean> }) {
   const { t } = useI18n();
   const reduce = useReduceMotion();
   const [style, setStyle] = useState<AvatarStyle>("metal");
@@ -59,10 +78,19 @@ export function AvatarMaker({ open, name, onClose, onUse }: { open: boolean; nam
   const text = initials(name);
 
   const use = async () => {
-    const jpeg = avatarJpeg(style, AVATAR_TONES[tone], text, textFace());
-    if (!jpeg) return;
     setBusy(true);
-    const saved = await onUse(jpeg);
+    await document.fonts?.ready;
+    const font = textFace();
+    const canvas = document.createElement("canvas");
+    canvas.width = FRAME;
+    canvas.height = FRAME;
+    const ctx = canvas.getContext("2d");
+    const picture = (at: number) => {
+      if (ctx) drawAvatar(ctx, FRAME, style, AVATAR_TONES[tone], text, font, at / AVATAR_LOOP_SECONDS);
+    };
+    const clip = ctx ? await recordCanvas(canvas, AVATAR_LOOP_SECONDS, picture) : null;
+    const file = clip?.blob ?? (await avatarJpeg(style, AVATAR_TONES[tone], text, font, FRAME));
+    const saved = file ? await onUse(file) : false;
     setBusy(false);
     if (saved) onClose();
   };
@@ -126,7 +154,7 @@ export function AvatarMaker({ open, name, onClose, onUse }: { open: boolean; nam
         </div>
 
         <Button className="w-full" disabled={busy} onClick={() => void use()}>
-          {t("media.photo.avatar.use")}
+          {busy ? t("media.photo.avatar.making") : t("media.photo.avatar.use")}
         </Button>
       </div>
     </Sheet>

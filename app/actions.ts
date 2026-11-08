@@ -3,6 +3,7 @@
 import { createHmac, randomInt } from "node:crypto";
 import { cookies, headers } from "next/headers";
 import { all, one, run, tx } from "@/lib/server/pg";
+import { photoPath } from "@/lib/photo-path";
 import {
   SESSION_COOKIE,
   SESSION_DAYS,
@@ -426,7 +427,7 @@ export async function signOutAllHere(): Promise<Result> {
 export async function activeAccount(): Promise<{ id: string; name: string; handle: string; hue: number; photo: string } | null> {
   const id = await settleActive();
   const row = id ? await userRow(id) : undefined;
-  return row ? { id: row.id, name: row.name, handle: row.handle, hue: row.hue, photo: row.photo ? `/media/${row.photo}` : "" } : null;
+  return row ? { id: row.id, name: row.name, handle: row.handle, hue: row.hue, photo: row.photo ? photoPath(row.photo, row.photo_motion) : "" } : null;
 }
 
 export async function changePassword(input: { current: string; next: string }): Promise<Result> {

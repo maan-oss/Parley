@@ -274,6 +274,13 @@ export const ptPT: Translation<typeof en> = {
   "photo.avatar.style.arcs": "Anéis",
   "photo.avatar.style.dots": "Pontos",
   "photo.avatar.style.figure": "Figura",
+  "photo.moving": "Usar um vídeo curto",
+  "photo.motion.title": "Foto em movimento",
+  "photo.motion.hint": "Até {seconds} segundos. Repete-se sem som, recortada em círculo.",
+  "photo.motion.startAt": "Começa em {time}",
+  "photo.motion.making": "A criar a sua foto em movimento…",
+  "photo.motion.notMade": "Este navegador não consegue criar uma foto em movimento. Experimente uma foto fixa.",
+  "photo.avatar.making": "A criar o seu avatar…",
   "photo.removeAction": "Remover",
   "banner.title": "Banner", // en
   "banner.add": "Adicionar um banner",

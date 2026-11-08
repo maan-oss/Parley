@@ -1116,6 +1116,7 @@ export const SCHEMA = `
   ALTER TABLE users ADD COLUMN IF NOT EXISTS about_cipher TEXT;
   ALTER TABLE users ADD COLUMN IF NOT EXISTS photo_cipher TEXT;
   ALTER TABLE users ADD COLUMN IF NOT EXISTS banner_cipher TEXT;
+  ALTER TABLE users ADD COLUMN IF NOT EXISTS photo_motion BOOLEAN NOT NULL DEFAULT FALSE;
   -- Who holds which profile key: one row per person the owner's browser sent it to, with their copy of the envelope (only the
   -- entries for their devices) and the devices it covers, so a device they add later is sent it again. Every row is for the
   -- current epoch: a new key removes them all.

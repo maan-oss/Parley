@@ -281,6 +281,13 @@ export const it: Translation<typeof en> = {
   "photo.avatar.style.arcs": "Anelli",
   "photo.avatar.style.dots": "Punti",
   "photo.avatar.style.figure": "Figura",
+  "photo.moving": "Usa un video breve",
+  "photo.motion.title": "Foto in movimento",
+  "photo.motion.hint": "Fino a {seconds} secondi. Si ripete senza audio, ritagliata in cerchio.",
+  "photo.motion.startAt": "Inizia a {time}",
+  "photo.motion.making": "Creazione della foto in movimento…",
+  "photo.motion.notMade": "Questo browser non può creare una foto in movimento. Prova con una foto fissa.",
+  "photo.avatar.making": "Creazione dell’avatar…",
   "photo.removeAction": "Rimuovi",
   "banner.title": "Banner", // en
   "banner.add": "Aggiungi un banner",

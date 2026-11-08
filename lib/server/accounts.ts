@@ -1,5 +1,6 @@
 import { cookies, headers } from "next/headers";
 import { all, one, run } from "./pg";
+import { photoPath } from "@/lib/photo-path";
 import { PRIVACY_DEFAULTS, docPrivacies, docPrivacy } from "./docs";
 import { listedBy, listedByAmong, visibleTo } from "./contacts";
 import { randomToken, sha256 } from "./security";
@@ -31,6 +32,7 @@ interface UserRow {
   about: string;
   hue: number;
   photo: string | null;
+  photo_motion: boolean;
   banner: string | null;
   password_hash: string;
   recovery_hash: string;
@@ -103,7 +105,7 @@ export async function userFor(viewerId: string, targetId: string): Promise<User 
     phone: self ? row.phone ?? "" : "",
     hue: row.hue,
     about: !sealed && aboutOk ? row.about : "",
-    photo: !sealed && row.photo && photoOk ? `/media/${row.photo}` : "",
+    photo: !sealed && row.photo && photoOk ? photoPath(row.photo, row.photo_motion) : "",
     banner: !sealed && row.banner && photoOk ? `/media/${row.banner}` : "",
     online: self ? true : (await isOnline(targetId)) && seen,
     lastSeen: self || !seen || reciprocal ? null : row.last_seen,
@@ -122,7 +124,7 @@ export async function usersFor(viewerId: string, targetIds: Iterable<string>): P
   if (ids.length === 0) return [];
   const others = ids.filter((id) => id !== viewerId);
   const [rows, privacy, blockedBy, listing, businesses, keys] = await Promise.all([
-    all<UserRow>("SELECT id, handle, phone, name, about, hue, photo, banner, last_seen, profile_epoch, profile_vault, about_cipher, photo_cipher, banner_cipher FROM users WHERE id = ANY(?::text[])", [ids]),
+    all<UserRow>("SELECT id, handle, phone, name, about, hue, photo, photo_motion, banner, last_seen, profile_epoch, profile_vault, about_cipher, photo_cipher, banner_cipher FROM users WHERE id = ANY(?::text[])", [ids]),
     docPrivacies([...others, viewerId]),
     others.length ? all<{ user_id: string }>("SELECT user_id FROM blocks WHERE blocked_id = ? AND user_id = ANY(?::text[])", [viewerId, others]) : [],
     // The people who have the viewer on their contact list (contacts.ts isContact, asked of every owner at once).
@@ -156,7 +158,7 @@ export async function usersFor(viewerId: string, targetIds: Iterable<string>): P
       phone: self ? row.phone ?? "" : "",
       hue: row.hue,
       about: !sealed && aboutOk ? row.about : "",
-      photo: !sealed && row.photo && photoOk ? `/media/${row.photo}` : "",
+      photo: !sealed && row.photo && photoOk ? photoPath(row.photo, row.photo_motion) : "",
       banner: !sealed && row.banner && photoOk ? `/media/${row.banner}` : "",
       online: self ? true : (online.get(id) ?? false) && seen,
       lastSeen: self || !seen || (!self && reciprocal) ? null : row.last_seen,

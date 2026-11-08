@@ -274,6 +274,13 @@ export const nl: Translation<typeof en> = {
   "photo.avatar.style.arcs": "Ringen",
   "photo.avatar.style.dots": "Stippen",
   "photo.avatar.style.figure": "Figuur",
+  "photo.moving": "Een korte video gebruiken",
+  "photo.motion.title": "Bewegende foto",
+  "photo.motion.hint": "Tot {seconds} seconden. Herhaalt zonder geluid, rond bijgesneden.",
+  "photo.motion.startAt": "Begint bij {time}",
+  "photo.motion.making": "Je bewegende foto wordt gemaakt…",
+  "photo.motion.notMade": "Deze browser kan geen bewegende foto maken. Probeer een stilstaande foto.",
+  "photo.avatar.making": "Je avatar wordt gemaakt…",
   "photo.removeAction": "Verwijderen",
   "banner.title": "Banner", // en
   "banner.add": "Een banner toevoegen",
