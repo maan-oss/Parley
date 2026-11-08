@@ -276,7 +276,6 @@ export const af: Translation<typeof en> = {
   "photo.avatar.style.figure": "Figuur",
   "photo.moving": "Gebruik 'n kort video",
   "photo.motion.title": "Bewegende foto",
-  "photo.motion.hint": "Tot {seconds} sekondes.",
   "photo.motion.startAt": "Begin by {time}",
   "photo.motion.making": "Maak jou bewegende foto…",
   "photo.motion.notMade": "Hierdie blaaier kan nie 'n bewegende foto maak nie. Probeer 'n stilfoto.",

@@ -276,7 +276,6 @@ export const ko: Translation<typeof en> = {
   "photo.avatar.style.figure": "인물",
   "photo.moving": "짧은 동영상 사용",
   "photo.motion.title": "움직이는 사진",
-  "photo.motion.hint": "최대 {seconds}초.",
   "photo.motion.startAt": "{time}부터 시작",
   "photo.motion.making": "움직이는 사진을 만드는 중…",
   "photo.motion.notMade": "이 브라우저에서는 움직이는 사진을 만들 수 없습니다. 일반 사진을 선택해 보세요.",

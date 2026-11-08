@@ -276,7 +276,6 @@ export const ms: Translation<typeof en> = {
   "photo.avatar.style.figure": "Figura",
   "photo.moving": "Guna video pendek",
   "photo.motion.title": "Foto bergerak",
-  "photo.motion.hint": "Sehingga {seconds} saat.",
   "photo.motion.startAt": "Bermula pada {time}",
   "photo.motion.making": "Foto bergerak anda sedang dibuat…",
   "photo.motion.notMade": "Pelayar ini tidak boleh membuat foto bergerak. Cuba foto pegun.",

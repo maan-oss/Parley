@@ -276,7 +276,6 @@ export const zhCN: Translation<typeof en> = {
   "photo.avatar.style.figure": "人像",
   "photo.moving": "使用短视频",
   "photo.motion.title": "动态照片",
-  "photo.motion.hint": "最长 {seconds} 秒。",
   "photo.motion.startAt": "从 {time} 开始",
   "photo.motion.making": "正在制作你的动态照片…",
   "photo.motion.notMade": "此浏览器无法制作动态照片。请改用静态照片。",

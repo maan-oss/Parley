@@ -276,7 +276,6 @@ export const et: Translation<typeof en> = {
   "photo.avatar.style.figure": "Kuju",
   "photo.moving": "Kasuta lühikest videot",
   "photo.motion.title": "Liikuv foto",
-  "photo.motion.hint": "Kuni {seconds} sekundit.",
   "photo.motion.startAt": "Algab kohast {time}",
   "photo.motion.making": "Liikuva foto valmistamine…",
   "photo.motion.notMade": "See brauser ei saa liikuvat fotot teha. Proovi tavalist pilti.",

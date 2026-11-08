@@ -276,7 +276,6 @@ export const ka: Translation<typeof en> = {
   "photo.avatar.style.figure": "ფიგურა",
   "photo.moving": "მოკლე ვიდეოს გამოყენება",
   "photo.motion.title": "მოძრავი ფოტო",
-  "photo.motion.hint": "{seconds} წამამდე.",
   "photo.motion.startAt": "იწყება {time}-ზე",
   "photo.motion.making": "თქვენი მოძრავი ფოტო მზადდება…",
   "photo.motion.notMade": "ეს ბრაუზერი მოძრავ ფოტოს ვერ ქმნის. სცადეთ სტატიკური ფოტო.",

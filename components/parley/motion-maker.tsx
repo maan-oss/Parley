@@ -42,12 +42,15 @@ function StartSlider({ value, max, label, shown, disabled, onChange }: { value: 
   const rtl = dir === "rtl";
   const share = max > 0 ? Math.min(1, Math.max(0, value / max)) : 0;
   // The bar runs left to right, or right to left in a right-to-left language, so the fill always starts where the bar starts.
+  // The knob's centre runs from half a knob in from each end, so the bar's ends are the knob's edges at either end and the bar
+  // lines up with the buttons under it. The native input's thumb travels the same way.
   const x = rtl ? 1 - share : share;
-  const at = `${(x * 100).toFixed(3)}%`;
+  const along = (f: number) => `calc(${KNOB / 2}px + (100% - ${KNOB}px) * ${f.toFixed(4)})`;
+  const at = along(x);
   return (
     <div className="relative h-14 w-full touch-none select-none">
-      <div aria-hidden className="absolute inset-x-3 top-1/2 h-2 -translate-y-1/2 overflow-hidden rounded-full bg-foreground/12">
-        <div className="h-full rounded-full bg-foreground" style={{ width: at }} />
+      <div aria-hidden className="absolute inset-x-0 top-1/2 h-2 -translate-y-1/2 overflow-hidden rounded-full bg-foreground/12">
+        <div className="absolute inset-y-0 bg-foreground" style={rtl ? { right: 0, width: along(share) } : { left: 0, width: along(share) }} />
       </div>
       <input
         type="range"
@@ -66,7 +69,7 @@ function StartSlider({ value, max, label, shown, disabled, onChange }: { value: 
           "[&::-moz-range-thumb]:size-6 [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-transparent",
         )}
       />
-      <div aria-hidden className="pointer-events-none absolute inset-x-3 top-0 h-full">
+      <div aria-hidden className="pointer-events-none absolute inset-0">
         <span
           className="absolute top-1/2 grid -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white shadow-[0_2px_10px_rgb(0_0_0/0.22)] ring-1 ring-black/10 transition-shadow"
           style={{ left: at, width: KNOB, height: KNOB }}
@@ -157,12 +160,11 @@ export function MotionMaker({ url, onClose, onUse }: { url: string; onClose: () 
     }
   };
 
-  const length = Math.min(CLIP_SECONDS, Math.max(0, duration - start));
   const longer = duration > CLIP_SECONDS + 0.2;
   return (
     <Sheet open onClose={onClose} title={t("media.photo.motion.title")}>
-      <div className="flex flex-col items-center gap-5 px-5 pb-6">
-        <div className="relative size-[208px] overflow-hidden rounded-full bg-black shadow-[0_22px_44px_-18px_rgb(0_0_0/0.45)]">
+      <div className="flex flex-col items-center gap-4 px-5 pt-1 pb-5">
+        <div className="relative size-[176px] overflow-hidden rounded-full bg-black shadow-[0_18px_36px_-16px_rgb(0_0_0/0.45)]">
           <video
             ref={preview}
             src={url}
@@ -179,23 +181,15 @@ export function MotionMaker({ url, onClose, onUse }: { url: string; onClose: () 
         </div>
 
         {longer && (
-          <div className="flex w-full flex-col">
-            <StartSlider
-              value={start}
-              max={duration - CLIP_SECONDS}
-              label={t("media.photo.motion.startAt", { time: clock(start) })}
-              shown={clock(start)}
-              disabled={busy}
-              onChange={pick}
-            />
-            <div className="flex items-center justify-between px-1 text-[12.5px] font-medium tabular-nums text-muted-foreground">
-              <span>{t("media.photo.motion.startAt", { time: clock(start) })}</span>
-              <span>{clock(duration)}</span>
-            </div>
-          </div>
+          <StartSlider
+            value={start}
+            max={duration - CLIP_SECONDS}
+            label={t("media.photo.motion.startAt", { time: clock(start) })}
+            shown={clock(start)}
+            disabled={busy}
+            onChange={pick}
+          />
         )}
-
-        <p className="max-w-[300px] text-center text-[13px] leading-snug text-muted-foreground">{t("media.photo.motion.hint", { seconds: Math.round(length) || CLIP_SECONDS })}</p>
 
         {problem && (
           <p role="alert" className="text-center text-[13px] text-destructive">
@@ -203,7 +197,7 @@ export function MotionMaker({ url, onClose, onUse }: { url: string; onClose: () 
           </p>
         )}
 
-        <Button className="w-full" disabled={busy || !duration} onClick={() => void make()}>
+        <Button className="h-12 w-full" disabled={busy || !duration} onClick={() => void make()}>
           {busy ? t("media.photo.motion.making") : t("media.photo.avatar.use")}
         </Button>
       </div>

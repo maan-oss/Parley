@@ -285,7 +285,6 @@ export const be: Translation<typeof en> = {
   "photo.avatar.style.figure": "Фігура",
   "photo.moving": "Выкарыстаць кароткае відэа",
   "photo.motion.title": "Рухомае фота",
-  "photo.motion.hint": "Да {seconds} секунд.",
   "photo.motion.startAt": "Пачынаецца на {time}",
   "photo.motion.making": "Ствараецца ваша рухомае фота…",
   "photo.motion.notMade": "Гэты браўзер не можа стварыць рухомае фота. Паспрабуйце нерухомае.",

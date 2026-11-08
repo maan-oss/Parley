@@ -276,7 +276,6 @@ export const gu: Translation<typeof en> = {
   "photo.avatar.style.figure": "આકૃતિ",
   "photo.moving": "ટૂંકી વિડિયો વાપરો",
   "photo.motion.title": "ચાલતો ફોટો",
-  "photo.motion.hint": "{seconds} સેકન્ડ સુધી.",
   "photo.motion.startAt": "{time} પર શરૂ થાય છે",
   "photo.motion.making": "તમારો ચાલતો ફોટો બની રહ્યો છે…",
   "photo.motion.notMade": "આ બ્રાઉઝર ચાલતો ફોટો બનાવી શકતું નથી. સ્થિર ફોટો અજમાવો.",

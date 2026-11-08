@@ -279,7 +279,6 @@ export const hr: Translation<typeof en> = {
   "photo.avatar.style.figure": "Lik",
   "photo.moving": "Koristi kratak video",
   "photo.motion.title": "Pokretna fotografija",
-  "photo.motion.hint": "Do {seconds} sekundi.",
   "photo.motion.startAt": "Počinje u {time}",
   "photo.motion.making": "Izrađujemo tvoju pokretnu fotografiju…",
   "photo.motion.notMade": "Ovaj preglednik ne može napraviti pokretnu fotografiju. Pokušaj s nepomičnom.",

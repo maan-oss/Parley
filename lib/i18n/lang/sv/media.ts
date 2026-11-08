@@ -276,7 +276,6 @@ export const sv: Translation<typeof en> = {
   "photo.avatar.style.figure": "Figur",
   "photo.moving": "Använd en kort video",
   "photo.motion.title": "Rörligt foto",
-  "photo.motion.hint": "Upp till {seconds} sekunder.",
   "photo.motion.startAt": "Startar vid {time}",
   "photo.motion.making": "Ditt rörliga foto skapas…",
   "photo.motion.notMade": "Den här webbläsaren kan inte skapa ett rörligt foto. Prova ett stillbild.",

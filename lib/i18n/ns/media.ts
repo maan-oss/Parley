@@ -285,7 +285,6 @@ export const en = {
   "photo.avatar.style.figure": "Figure",
   "photo.moving": "Use a short video",
   "photo.motion.title": "Moving photo",
-  "photo.motion.hint": "Up to {seconds} seconds.",
   "photo.motion.startAt": "Starts at {time}",
   "photo.motion.making": "Making your moving photo…",
   "photo.motion.notMade": "This browser can’t make a moving photo. Try a still picture.",

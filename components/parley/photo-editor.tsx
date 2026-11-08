@@ -1699,7 +1699,8 @@ export function PhotoEditor({
       exit={{ opacity: 0 }}
       transition={fade}
     >
-      <div style={barWidth} className={cn("mx-auto flex min-h-[60px] w-full max-w-[640px] items-center gap-1 px-2 pt-[max(10px,env(safe-area-inset-top))] pb-2", bars)}>
+      {/* The bars take the picture's width exactly, so the buttons on their edges line up with the picture's edges. */}
+      <div style={barWidth} className={cn("mx-auto flex min-h-[60px] w-full max-w-[640px] items-center gap-1 pt-[max(10px,env(safe-area-inset-top))] pb-2", !barWidth && "px-2", bars)}>
         {cropping ? (
           <>
             <button type="button" onClick={cancelCrop} className="h-10 rounded-full px-4 text-[14.5px] font-medium text-white/85 transition-colors hover:bg-white/10 focus-light">
@@ -1932,7 +1933,7 @@ export function PhotoEditor({
         <p id="photo-editor-text-hint" className="sr-only">{t("media.editor.textHint")}</p>
       </div>
 
-      <div className={cn("px-4 pt-2 pb-[max(14px,env(safe-area-inset-bottom))] md:px-6", bars)}>
+      <div className={cn("pt-2 pb-[max(14px,env(safe-area-inset-bottom))]", !barWidth && "px-4 md:px-6", bars)}>
         <div style={barWidth} className="mx-auto w-full max-w-[640px]">
           {cropping ? (
             <div className="flex items-center gap-2">

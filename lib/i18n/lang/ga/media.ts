@@ -285,7 +285,6 @@ export const ga: Translation<typeof en> = {
   "photo.avatar.style.figure": "Figiúr",
   "photo.moving": "Úsáid físeán gearr",
   "photo.motion.title": "Grianghraf bogtha",
-  "photo.motion.hint": "Suas le {seconds} soicind.",
   "photo.motion.startAt": "Tosaíonn ag {time}",
   "photo.motion.making": "Do ghrianghraf bogtha á dhéanamh…",
   "photo.motion.notMade": "Ní féidir leis an mbrabhsálaí seo grianghraf bogtha a dhéanamh. Bain triail as grianghraf statach.",

@@ -276,7 +276,6 @@ export const fa: Translation<typeof en> = {
   "photo.avatar.style.figure": "چهره",
   "photo.moving": "استفاده از ویدیوی کوتاه",
   "photo.motion.title": "عکس متحرک",
-  "photo.motion.hint": "تا {seconds} ثانیه.",
   "photo.motion.startAt": "شروع از {time}",
   "photo.motion.making": "در حال ساخت عکس متحرک شما…",
   "photo.motion.notMade": "این مرورگر نمی\u200cتواند عکس متحرک بسازد. یک عکس ثابت امتحان کنید.",

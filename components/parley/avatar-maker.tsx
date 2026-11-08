@@ -175,7 +175,7 @@ export function AvatarMaker({ open, name, onClose, onUse }: { open: boolean; nam
           })}
         </div>
 
-        <Button className="w-full" disabled={busy} onClick={() => void use()}>
+        <Button className="h-12 w-full" disabled={busy} onClick={() => void use()}>
           {busy ? t("media.photo.avatar.making") : t("media.photo.avatar.use")}
         </Button>
       </div>

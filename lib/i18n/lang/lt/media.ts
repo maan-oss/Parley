@@ -278,7 +278,6 @@ export const lt: Translation<typeof en> = {
   "photo.avatar.style.figure": "Figūra",
   "photo.moving": "Naudoti trumpą vaizdo įrašą",
   "photo.motion.title": "Judanti nuotrauka",
-  "photo.motion.hint": "Iki {seconds} sekundžių.",
   "photo.motion.startAt": "Pradedama nuo {time}",
   "photo.motion.making": "Kuriama jūsų judanti nuotrauka…",
   "photo.motion.notMade": "Ši naršyklė negali sukurti judančios nuotraukos. Pabandykite nejudančią.",

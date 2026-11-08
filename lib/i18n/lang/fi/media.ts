@@ -276,7 +276,6 @@ export const fi: Translation<typeof en> = {
   "photo.avatar.style.figure": "Hahmo",
   "photo.moving": "Käytä lyhyttä videota",
   "photo.motion.title": "Liikkuva kuva",
-  "photo.motion.hint": "Enintään {seconds} sekuntia.",
   "photo.motion.startAt": "Alkaa kohdasta {time}",
   "photo.motion.making": "Liikkuvaa kuvaasi tehdään…",
   "photo.motion.notMade": "Tämä selain ei voi tehdä liikkuvaa kuvaa. Kokeile paikallaan olevaa kuvaa.",

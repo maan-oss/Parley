@@ -276,7 +276,6 @@ export const ur: Translation<typeof en> = {
   "photo.avatar.style.figure": "شخصیت",
   "photo.moving": "چھوٹی ویڈیو استعمال کریں",
   "photo.motion.title": "متحرک تصویر",
-  "photo.motion.hint": "{seconds} سیکنڈ تک۔",
   "photo.motion.startAt": "{time} سے شروع",
   "photo.motion.making": "آپ کی متحرک تصویر بن رہی ہے…",
   "photo.motion.notMade": "یہ براؤزر متحرک تصویر نہیں بنا سکتا۔ ساکن تصویر آزمائیں۔",

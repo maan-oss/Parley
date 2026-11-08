@@ -276,7 +276,6 @@ export const lo: Translation<typeof en> = {
   "photo.avatar.style.figure": "ຮູບຄົນ",
   "photo.moving": "ໃຊ້ວິດີໂອສັ້ນ",
   "photo.motion.title": "ຮູບເຄື່ອນໄຫວ",
-  "photo.motion.hint": "ສູງສຸດ {seconds} ວິນາທີ.",
   "photo.motion.startAt": "ເລີ່ມທີ່ {time}",
   "photo.motion.making": "ກຳລັງສ້າງຮູບເຄື່ອນໄຫວຂອງທ່ານ…",
   "photo.motion.notMade": "ເບຣາວເຊີນີ້ສ້າງຮູບເຄື່ອນໄຫວບໍ່ໄດ້. ລອງໃຊ້ຮູບນິ່ງ.",

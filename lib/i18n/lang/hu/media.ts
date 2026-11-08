@@ -276,7 +276,6 @@ export const hu: Translation<typeof en> = {
   "photo.avatar.style.figure": "Alak",
   "photo.moving": "Rövid videó használata",
   "photo.motion.title": "Mozgó fotó",
-  "photo.motion.hint": "Legfeljebb {seconds} másodperc.",
   "photo.motion.startAt": "Kezdés: {time}",
   "photo.motion.making": "A mozgó fotó készül…",
   "photo.motion.notMade": "Ez a böngésző nem tud mozgó fotót készíteni. Próbálj álló képet.",

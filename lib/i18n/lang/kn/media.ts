@@ -276,7 +276,6 @@ export const kn: Translation<typeof en> = {
   "photo.avatar.style.figure": "ಆಕೃತಿ",
   "photo.moving": "ಚಿಕ್ಕ ವೀಡಿಯೊ ಬಳಸಿ",
   "photo.motion.title": "ಚಲಿಸುವ ಫೋಟೋ",
-  "photo.motion.hint": "{seconds} ಸೆಕೆಂಡ್‌ಗಳವರೆಗೆ.",
   "photo.motion.startAt": "{time} ರಿಂದ ಪ್ರಾರಂಭ",
   "photo.motion.making": "ನಿಮ್ಮ ಚಲಿಸುವ ಫೋಟೋ ತಯಾರಾಗುತ್ತಿದೆ…",
   "photo.motion.notMade": "ಈ ಬ್ರೌಸರ್ ಚಲಿಸುವ ಫೋಟೋ ಮಾಡಲಾಗುವುದಿಲ್ಲ. ನಿಶ್ಚಲ ಚಿತ್ರವನ್ನು ಪ್ರಯತ್ನಿಸಿ.",

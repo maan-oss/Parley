@@ -1,7 +1,7 @@
 "use client";
 
 import * as motion from "motion/react-m";
-import { useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
+import { useId, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
 import { cn } from "@/lib/cn";
 import { haptic } from "@/lib/haptics";
 import { MotionGlyph } from "./motion-glyph";
@@ -17,6 +17,8 @@ import { spring } from "./ui";
 // `at` is the chosen moment in seconds, null for the camera's own photo. `stillAt` is where that is in the clip, when the
 // camera says (Google's do); when it doesn't, the camera's photo sits in the middle of the strip, where the knob starts, and
 // going back there brings it back. `photo` is a small copy of the camera's photo, shown in the knob while it is the one.
+//
+// Every control in the row is the same height as the caption and the send button under it, so the row sits on one line.
 
 export function MotionStrip({
   frames,
@@ -42,6 +44,7 @@ export function MotionStrip({
   const { t, dir, locale } = useI18n();
   const rtl = dir === "rtl";
   const trackRef = useRef<HTMLDivElement>(null);
+  const hintId = useId();
   const drag = useRef<{ id: number; frame: number } | null>(null);
   const [dragAt, setDragAt] = useState<number | null>(null);
   const step = duration / Math.max(1, frames.length);
@@ -109,83 +112,85 @@ export function MotionStrip({
   };
 
   const knob = at === null && dragAt === null && photo ? photo : frames[frameOf(shown)];
+  const hint = on ? t("media.editor.motionOnHint") : t("media.editor.motionOffHint");
   return (
-    <div data-motion-strip className="mb-2.5 flex flex-col gap-2">
-      <div className="flex items-center gap-2">
-        {/* A switch, labelled, so it reads as what it does: the clip goes with the photo while it is on. */}
-        <button
-          type="button"
-          aria-pressed={on}
-          aria-label={t("media.editor.motionLabel")}
-          title={on ? t("media.editor.motionOnHint") : t("media.editor.motionOffHint")}
-          onClick={onToggle}
-          data-haptic="selection"
-          data-motion-toggle={on ? "on" : "off"}
-          className={cn(
-            "hit-area flex h-11 shrink-0 items-center gap-2 rounded-full ps-3 pe-2 text-[13px] font-semibold transition-[background-color,color] duration-200 focus-light",
-            on ? "metal-bright" : "bg-white/10 text-white/80 hover:bg-white/[0.14] hover:text-white",
-          )}
-        >
-          <MotionGlyph size={18} />
-          <span className="leading-none">{t("media.editor.motionOn")}</span>
-          <span aria-hidden className={cn("relative inline-flex h-6 w-10 shrink-0 items-center rounded-full transition-colors duration-200", on ? "bg-[#1f1d1a]" : "bg-white/25")}>
-            <motion.span
-              className="absolute start-[3px] size-[18px] rounded-full bg-white shadow-[0_1px_3px_rgb(0_0_0/0.35)]"
-              initial={false}
-              animate={{ x: on ? (rtl ? -16 : 16) : 0 }}
-              transition={spring}
-            />
-          </span>
-        </button>
-        <div
-          ref={trackRef}
-          role="slider"
-          tabIndex={0}
-          aria-label={t("media.editor.coverFrame")}
-          aria-valuemin={0}
-          aria-valuemax={Math.round(duration * 10) / 10}
-          aria-valuenow={Math.round(shown * 10) / 10}
-          aria-valuetext={at === null && dragAt === null ? t("media.editor.coverCamera") : seconds(shown)}
-          onPointerDown={down}
-          onPointerMove={move}
-          onPointerUp={up}
-          onPointerCancel={cancel}
-          onKeyDown={onKey}
-          data-motion-frames={frames.length}
-          className="relative h-11 min-w-0 flex-1 cursor-pointer touch-none rounded-[12px] outline-none select-none focus-light"
-        >
-          <div className="flex size-full overflow-hidden rounded-[12px] ring-1 ring-white/15">
-            {frames.map((src, i) => (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img key={i} src={src} alt="" draggable={false} className="block h-full min-w-0 flex-1 object-cover" />
-            ))}
-          </div>
-          {/* The camera's own moment. */}
-          {duration > 0 && (
-            <span
-              aria-hidden
-              data-motion-still
-              className="pointer-events-none absolute -bottom-2 size-1.5 rounded-full bg-white/85"
-              style={{ insetInlineStart: `calc(${(camera / duration) * 100}% - 3px)` }}
-            />
-          )}
-          {/* The frame that is the photo, raised out of the strip; it follows the finger exactly and springs when picked. */}
-          {knob && (
-            <motion.span
-              aria-hidden
-              data-motion-knob
-              className="pointer-events-none absolute -top-1.5 -bottom-1.5 -ms-4 w-8 overflow-hidden rounded-[9px] bg-black shadow-[0_6px_18px_-4px_rgb(0_0_0/0.6)] ring-2 ring-white"
-              initial={false}
-              animate={rtl ? { right: `${share * 100}%` } : { left: `${share * 100}%` }}
-              transition={dragAt !== null ? { duration: 0 } : spring}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={knob} alt="" draggable={false} className="block size-full object-cover" />
-            </motion.span>
-          )}
+    <div data-motion-strip className="mb-3 flex h-12 items-center gap-2">
+      {/* The switch: labelled, and on while the clip goes with the photo. Its hint is in the tooltip and read out, not shown. */}
+      <button
+        type="button"
+        aria-pressed={on}
+        aria-label={t("media.editor.motionLabel")}
+        aria-describedby={hintId}
+        title={hint}
+        onClick={onToggle}
+        data-haptic="selection"
+        data-motion-toggle={on ? "on" : "off"}
+        className={cn(
+          "hit-area flex h-12 shrink-0 items-center gap-2.5 rounded-full ps-3.5 pe-2 text-[14px] font-semibold transition-[background-color,color] duration-200 focus-light",
+          on ? "metal-bright" : "bg-white/10 text-white/80 hover:bg-white/[0.14] hover:text-white",
+        )}
+      >
+        <MotionGlyph size={18} />
+        <span className="leading-none">{t("media.editor.motionOn")}</span>
+        <span aria-hidden className={cn("relative inline-flex h-6 w-10 shrink-0 items-center rounded-full transition-colors duration-200", on ? "bg-[#1f1d1a]" : "bg-white/25")}>
+          <motion.span
+            className="absolute start-[3px] top-[3px] size-[18px] rounded-full bg-white shadow-[0_1px_3px_rgb(0_0_0/0.35)]"
+            initial={false}
+            animate={{ x: on ? (rtl ? -16 : 16) : 0 }}
+            transition={spring}
+          />
+        </span>
+      </button>
+      <div
+        ref={trackRef}
+        role="slider"
+        tabIndex={0}
+        aria-label={t("media.editor.coverFrame")}
+        aria-valuemin={0}
+        aria-valuemax={Math.round(duration * 10) / 10}
+        aria-valuenow={Math.round(shown * 10) / 10}
+        aria-valuetext={at === null && dragAt === null ? t("media.editor.coverCamera") : seconds(shown)}
+        onPointerDown={down}
+        onPointerMove={move}
+        onPointerUp={up}
+        onPointerCancel={cancel}
+        onKeyDown={onKey}
+        data-motion-frames={frames.length}
+        className="relative h-12 min-w-0 flex-1 cursor-pointer touch-none rounded-full outline-none select-none focus-light"
+      >
+        <div className="flex size-full overflow-hidden rounded-full ring-1 ring-white/15">
+          {frames.map((src, i) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img key={i} src={src} alt="" draggable={false} className="block h-full min-w-0 flex-1 object-cover" />
+          ))}
         </div>
+        {/* The camera's own moment. */}
+        {duration > 0 && (
+          <span
+            aria-hidden
+            data-motion-still
+            className="pointer-events-none absolute -bottom-2 size-1.5 rounded-full bg-white/85"
+            style={{ insetInlineStart: `calc(${(camera / duration) * 100}% - 3px)` }}
+          />
+        )}
+        {/* The frame that is the photo, raised out of the strip; it follows the finger exactly and springs when picked. */}
+        {knob && (
+          <motion.span
+            aria-hidden
+            data-motion-knob
+            className="pointer-events-none absolute -top-1.5 -bottom-1.5 -ms-4 w-8 overflow-hidden rounded-[9px] bg-black shadow-[0_6px_18px_-4px_rgb(0_0_0/0.6)] ring-2 ring-white"
+            initial={false}
+            animate={rtl ? { right: `${share * 100}%` } : { left: `${share * 100}%` }}
+            transition={dragAt !== null ? { duration: 0 } : spring}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={knob} alt="" draggable={false} className="block size-full object-cover" />
+          </motion.span>
+        )}
       </div>
-      <p className="ps-1 text-[12.5px] leading-snug text-white/60">{on ? t("media.editor.motionOnHint") : t("media.editor.motionOffHint")}</p>
+      <span id={hintId} className="sr-only">
+        {hint}
+      </span>
     </div>
   );
 }

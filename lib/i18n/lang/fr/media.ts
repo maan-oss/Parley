@@ -276,7 +276,6 @@ export const fr: Translation<typeof en> = {
   "photo.avatar.style.figure": "Silhouette",
   "photo.moving": "Utiliser une courte vidéo",
   "photo.motion.title": "Photo animée",
-  "photo.motion.hint": "Jusqu’à {seconds} secondes.",
   "photo.motion.startAt": "Commence à {time}",
   "photo.motion.making": "Création de votre photo animée…",
   "photo.motion.notMade": "Ce navigateur ne peut pas créer de photo animée. Essayez une photo fixe.",

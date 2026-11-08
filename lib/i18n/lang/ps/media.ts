@@ -276,7 +276,6 @@ export const ps: Translation<typeof en> = {
   "photo.avatar.style.figure": "بڼه",
   "photo.moving": "لنډ ویډیو وکاروئ",
   "photo.motion.title": "حرکت کوونکی عکس",
-  "photo.motion.hint": "تر {seconds} ثانیو پورې.",
   "photo.motion.startAt": "له {time} څخه پیل کیږي",
   "photo.motion.making": "ستاسو حرکت کوونکی عکس جوړیږي…",
   "photo.motion.notMade": "دا براوزر حرکت کوونکی عکس نشي جوړولی. ټاکلی عکس وازمایئ.",

@@ -276,7 +276,6 @@ export const sw: Translation<typeof en> = {
   "photo.avatar.style.figure": "Umbo",
   "photo.moving": "Tumia video fupi",
   "photo.motion.title": "Picha inayosonga",
-  "photo.motion.hint": "Hadi sekunde {seconds}.",
   "photo.motion.startAt": "Huanza saa {time}",
   "photo.motion.making": "Picha yako inayosonga inatengenezwa…",
   "photo.motion.notMade": "Kivinjari hiki hakiwezi kutengeneza picha inayosonga. Jaribu picha tulivu.",

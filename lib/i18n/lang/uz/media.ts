@@ -276,7 +276,6 @@ export const uz: Translation<typeof en> = {
   "photo.avatar.style.figure": "Shakl",
   "photo.moving": "Qisqa videodan foydalanish",
   "photo.motion.title": "Harakatlanuvchi foto",
-  "photo.motion.hint": "{seconds} soniyagacha.",
   "photo.motion.startAt": "{time} dan boshlanadi",
   "photo.motion.making": "Harakatlanuvchi fotongiz tayyorlanmoqda…",
   "photo.motion.notMade": "Bu brauzer harakatlanuvchi foto yarata olmaydi. Harakatsiz rasmni sinab ko‘ring.",

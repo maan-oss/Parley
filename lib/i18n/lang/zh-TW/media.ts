@@ -276,7 +276,6 @@ export const zhTW: Translation<typeof en> = {
   "photo.avatar.style.figure": "人像",
   "photo.moving": "使用短影片",
   "photo.motion.title": "動態照片",
-  "photo.motion.hint": "最長 {seconds} 秒。",
   "photo.motion.startAt": "從 {time} 開始",
   "photo.motion.making": "正在製作你的動態照片…",
   "photo.motion.notMade": "此瀏覽器無法製作動態照片。請改用靜態照片。",

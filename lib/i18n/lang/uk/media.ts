@@ -282,7 +282,6 @@ export const uk: Translation<typeof en> = {
   "photo.avatar.style.figure": "Силует",
   "photo.moving": "Використати коротке відео",
   "photo.motion.title": "Рухоме фото",
-  "photo.motion.hint": "До {seconds} секунд.",
   "photo.motion.startAt": "Починається з {time}",
   "photo.motion.making": "Створюємо ваше рухоме фото…",
   "photo.motion.notMade": "Цей браузер не може створити рухоме фото. Спробуйте нерухоме.",

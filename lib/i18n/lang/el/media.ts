@@ -276,7 +276,6 @@ export const el: Translation<typeof en> = {
   "photo.avatar.style.figure": "Σιλουέτα",
   "photo.moving": "Χρήση σύντομου βίντεο",
   "photo.motion.title": "Κινούμενη φωτογραφία",
-  "photo.motion.hint": "Έως {seconds} δευτερόλεπτα.",
   "photo.motion.startAt": "Αρχή στο {time}",
   "photo.motion.making": "Δημιουργία της κινούμενης φωτογραφίας σας…",
   "photo.motion.notMade": "Αυτό το πρόγραμμα περιήγησης δεν μπορεί να δημιουργήσει κινούμενη φωτογραφία. Δοκιμάστε μια στατική.",

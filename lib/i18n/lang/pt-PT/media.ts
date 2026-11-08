@@ -276,7 +276,6 @@ export const ptPT: Translation<typeof en> = {
   "photo.avatar.style.figure": "Figura",
   "photo.moving": "Usar um vídeo curto",
   "photo.motion.title": "Foto em movimento",
-  "photo.motion.hint": "Até {seconds} segundos.",
   "photo.motion.startAt": "Começa em {time}",
   "photo.motion.making": "A criar a sua foto em movimento…",
   "photo.motion.notMade": "Este navegador não consegue criar uma foto em movimento. Experimente uma foto fixa.",

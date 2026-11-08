@@ -276,7 +276,6 @@ export const ca: Translation<typeof en> = {
   "photo.avatar.style.figure": "Figura",
   "photo.moving": "Usa un vídeo curt",
   "photo.motion.title": "Foto en moviment",
-  "photo.motion.hint": "Fins a {seconds} segons.",
   "photo.motion.startAt": "Comença a {time}",
   "photo.motion.making": "Fent la teva foto en moviment…",
   "photo.motion.notMade": "Aquest navegador no pot fer una foto en moviment. Prova amb una foto fixa.",

@@ -276,7 +276,6 @@ export const sq: Translation<typeof en> = {
   "photo.avatar.style.figure": "Figura",
   "photo.moving": "Përdor një video të shkurtër",
   "photo.motion.title": "Foto në lëvizje",
-  "photo.motion.hint": "Deri në {seconds} sekonda.",
   "photo.motion.startAt": "Fillon në {time}",
   "photo.motion.making": "Po krijohet foto jote në lëvizje…",
   "photo.motion.notMade": "Ky shfletues nuk mund të krijojë foto në lëvizje. Provo një foto statike.",

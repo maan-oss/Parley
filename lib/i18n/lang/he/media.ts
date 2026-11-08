@@ -276,7 +276,6 @@ export const he: Translation<typeof en> = {
   "photo.avatar.style.figure": "דמות",
   "photo.moving": "שימוש בסרטון קצר",
   "photo.motion.title": "תמונה נעה",
-  "photo.motion.hint": "עד {seconds} שניות.",
   "photo.motion.startAt": "מתחיל ב-{time}",
   "photo.motion.making": "התמונה הנעה שלך נוצרת…",
   "photo.motion.notMade": "הדפדפן הזה לא יכול ליצור תמונה נעה. נסו תמונה סטטית.",

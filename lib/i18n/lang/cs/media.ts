@@ -279,7 +279,6 @@ export const cs: Translation<typeof en> = {
   "photo.avatar.style.figure": "Postava",
   "photo.moving": "Použít krátké video",
   "photo.motion.title": "Pohyblivá fotka",
-  "photo.motion.hint": "Až {seconds} sekund.",
   "photo.motion.startAt": "Začíná na {time}",
   "photo.motion.making": "Vytváříme vaši pohyblivou fotku…",
   "photo.motion.notMade": "Tento prohlížeč nedokáže vytvořit pohyblivou fotku. Zkuste statický obrázek.",
