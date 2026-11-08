@@ -20,6 +20,7 @@ import {
 } from "react";
 import { Crop, Maximize2, Pencil, RotateCw, Trash2, Type, Undo2, X, ZoomIn, ZoomOut } from "lucide-react";
 import { Send } from "./glyphs";
+import { DrawToolArt } from "./draw-tools";
 import { cn } from "@/lib/cn";
 import { haptic } from "@/lib/haptics";
 import { failure, type Failure } from "@/lib/i18n/errors";
@@ -1976,7 +1977,7 @@ export function PhotoEditor({
                       className="focus-light grid h-[88px] w-[46px] shrink-0 items-end justify-items-center rounded-[16px] transition-colors hover:bg-white/[0.06] md:h-[116px] md:w-[68px]"
                     >
                       <span className={cn("block transition-transform duration-200 ease-out motion-reduce:transition-none", on ? "-translate-y-2.5" : "translate-y-0")}>
-                        <ToolArt kind={id} ink={pen.color} />
+                        <DrawToolArt kind={id} ink={pen.color} on={on} />
                       </span>
                     </button>
                   );
@@ -2341,95 +2342,6 @@ function StyleGlyph({ style }: { style: TextStyle }) {
       >
         A
       </text>
-    </svg>
-  );
-}
-
-// The drawing tools as the objects Markup shows: a tapered nib on a body, and a band in the ink's colour. The size lives in
-// the slider above, not on the tool. Drawn as vectors, so they stay sharp at any size.
-function ToolArt({ kind, ink }: { kind: DrawTool; ink: string }) {
-  const g = `tool-${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
-  const graphite = `${g}-graphite`;
-  const cap = `${g}-cap`;
-  const body = `${g}-body`;
-  const ruler = `${g}-ruler`;
-  const ticks = Array.from({ length: 11 }, (_, i) => 15 + i * 4.6);
-  return (
-    <svg viewBox="0 0 44 72" aria-hidden className="block h-[72px] w-[44px] overflow-visible drop-shadow-[0_3px_3px_rgb(0_0_0/0.45)] md:h-[92px] md:w-[56px]">
-      <defs>
-        <linearGradient id={graphite} x1="0" x2="1" y1="0" y2="0">
-          <stop offset="0" stopColor="#6c6c72" />
-          <stop offset="0.35" stopColor="#3a3a40" />
-          <stop offset="0.75" stopColor="#222226" />
-          <stop offset="1" stopColor="#141416" />
-        </linearGradient>
-        <linearGradient id={cap} x1="0" x2="1" y1="0" y2="0">
-          <stop offset="0" stopColor="#ffc7c7" />
-          <stop offset="0.5" stopColor="#ec8289" />
-          <stop offset="1" stopColor="#c45c65" />
-        </linearGradient>
-        <linearGradient id={body} x1="0" x2="1" y1="0" y2="0">
-          <stop offset="0" stopColor="#f4f4f7" />
-          <stop offset="0.5" stopColor="#c6c6cd" />
-          <stop offset="1" stopColor="#9a9aa3" />
-        </linearGradient>
-        <linearGradient id={ruler} x1="0" x2="1" y1="0" y2="0">
-          <stop offset="0" stopColor="#84848b" />
-          <stop offset="0.45" stopColor="#505057" />
-          <stop offset="1" stopColor="#2c2c31" />
-        </linearGradient>
-      </defs>
-      {kind === "pen" && (
-        <>
-          <path d="M22 3 C23.2 10 26.6 17 26.6 26 L17.4 26 C17.4 17 20.8 10 22 3 Z" fill={`url(#${graphite})`} />
-          <rect x="17.4" y="26" width="9.2" height="46" fill={`url(#${graphite})`} />
-          <rect x="18.8" y="26" width="1.2" height="46" fill="#ffffff" opacity="0.2" />
-          <rect x="17.4" y="46" width="9.2" height="4.5" fill={ink} />        </>
-      )}
-      {kind === "marker" && (
-        <>
-          <path d="M14 31 C14 21 17.5 12 22 8.5 C26.5 12 30 21 30 31 Z" fill={ink} />
-          <rect x="14" y="31" width="16" height="41" rx="2.4" fill={`url(#${graphite})`} />
-          <rect x="15.6" y="31" width="1.3" height="41" fill="#ffffff" opacity="0.2" />
-          <rect x="14" y="44" width="16" height="5" fill={ink} />        </>
-      )}
-      {kind === "highlighter" && (
-        <>
-          <path d="M13 31 L13 22 C13 17 15.5 14.4 20.5 13.2 L28.5 11 C30.4 10.5 31 11.6 31 13.4 L31 31 Z" fill={ink} />
-          <rect x="13" y="31" width="18" height="41" rx="2.4" fill={`url(#${graphite})`} />
-          <rect x="14.8" y="31" width="1.3" height="41" fill="#ffffff" opacity="0.2" />
-          <rect x="13" y="44" width="18" height="5" fill={ink} />        </>
-      )}
-      {kind === "eraser" && (
-        <>
-          <rect x="14" y="36" width="16" height="36" rx="2.2" fill={`url(#${body})`} />
-          <path d="M14 36 L14 19 C14 13.5 17.5 10.5 22 10.5 C26.5 10.5 30 13.5 30 19 L30 36 Z" fill={`url(#${cap})`} />
-        </>
-      )}
-      {kind === "ruler" && (
-        <>
-          <rect x="13" y="8" width="18" height="64" rx="1.8" fill={`url(#${ruler})`} />
-          {ticks.map((y, i) => (
-            <line key={i} x1="13" x2={i % 5 === 0 ? 20 : 17} y1={y} y2={y} stroke="rgb(255 255 255 / 0.55)" strokeWidth="0.8" />
-          ))}
-        </>
-      )}
-      {kind === "lasso" && (
-        <>
-          {/* Shifted left so the drawing's own bounds sit on the centre line, like the other tools. */}
-          <g transform="translate(-2.6 0)">
-            <path
-              d="M23 12 C33 9 40 16 38.5 25 C37 34 27 37 19.5 35 C11 33 8.5 25 12 18.5 C14.5 13.5 19 11.8 23 12 Z"
-              fill="none"
-              stroke="#ffffff"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeDasharray="2.4 2.2"
-            />
-            <path d="M21 35 C21.5 42 24 47 22 54" fill="none" stroke="#ffffff" strokeWidth="1.8" strokeLinecap="round" />
-          </g>
-        </>
-      )}
     </svg>
   );
 }
