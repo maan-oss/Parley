@@ -500,7 +500,7 @@ export function SendVoiceButton({ onClick, ref, label, autoFocus }: { onClick: (
       transition={spring}
       className="metal hit-area relative grid size-10 shrink-0 place-items-center rounded-full active:scale-90"
     >
-      <Send size={17} strokeWidth={2} className="rtl:-scale-x-100" />
+      <Send size={18} strokeWidth={2} className="rtl:-scale-x-100" />
     </motion.button>
   );
 }

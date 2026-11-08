@@ -416,7 +416,7 @@ export function ShareButton({ label, disabled, onClick, light = false, icon }: {
     >
       <AnimatePresence mode="popLayout" initial={false}>
         <motion.span key={later ? "later" : icon ? "icon" : "send"} initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.6 }} transition={spring} className="grid place-items-center">
-          {mark ?? <Send size={21} strokeWidth={2} className="translate-x-[-1px] rtl:translate-x-[1px] rtl:-scale-x-100" />}
+          {mark ?? <Send size={22} strokeWidth={2} className="rtl:-scale-x-100" />}
         </motion.span>
       </AnimatePresence>
     </motion.button>

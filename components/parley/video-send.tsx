@@ -9,7 +9,6 @@ import { VideoGlyph as Video } from "./call-glyphs";
 import { cn } from "@/lib/cn";
 import { useI18n } from "./i18n";
 import { fade, useLayer, useMounted, ViewOnceIcon } from "./ui";
-import { sendIconNudge } from "./send-nudge";
 import { HdButton, QualityHint, useQualityHint } from "./media-quality";
 import type { MediaQuality } from "@/lib/types";
 import { planVideo } from "@/lib/media/video-plan";
@@ -50,7 +49,7 @@ export function VideoSend({
   onSend: (choice: { caption: string; viewOnce: boolean; quality: MediaQuality; gif: boolean }) => void;
 }) {
   const mounted = useMounted();
-  const { t, dir, format } = useI18n();
+  const { t, format } = useI18n();
   const [caption, setCaption] = useState("");
   const [viewOnce, setViewOnce] = useState(false);
   const [sound, setSound] = useState(false);
@@ -67,7 +66,6 @@ export function VideoSend({
   const goes = plan?.bytes ?? file.size;
   const rootRef = useRef<HTMLDivElement>(null);
   useLayer(true, onCancel, rootRef);
-  const rtl = dir === "rtl";
 
   const toggleOnce = () => {
     if (!viewOnce && goes > viewOnceMax) return onTooBigForViewOnce();
@@ -186,7 +184,6 @@ export function VideoSend({
               </button>
             )}
           </label>
-          {/* The icon is nudged to the optical middle of the circle (see sendIconNudge). */}
           <button
             type="button"
             aria-label={gif ? t("thread.gif.sendMade") : t("media.videoSend.label")}
@@ -194,7 +191,7 @@ export function VideoSend({
             onClick={send}
             className="metal-bright grid size-12 shrink-0 place-items-center rounded-full leading-none transition-transform active:scale-[0.92] focus-light"
           >
-            <Send size={20} strokeWidth={2} className="block rtl:-scale-x-100" style={{ translate: sendIconNudge(20, rtl) }} />
+            <Send size={20} strokeWidth={2} className="block rtl:-scale-x-100" />
           </button>
         </div>
       </div>

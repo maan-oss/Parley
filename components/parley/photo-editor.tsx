@@ -1,7 +1,6 @@
 "use client";
 
 import { stripPhotoMetadata } from "@/lib/media/strip-metadata";
-import { sendIconNudge } from "./send-nudge";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { createPortal } from "react-dom";
@@ -1775,7 +1774,7 @@ export function PhotoEditor({
               <Type size={20} strokeWidth={1.8} />
             </button>
             <button ref={drawButtonRef} type="button" data-editor-tool="draw" aria-label={t("media.editor.draw")} title={t("media.editor.draw")} onClick={startDraw} disabled={!bmp} className={tool}>
-              <Pencil size={19} strokeWidth={1.8} />
+              <Pencil size={20} strokeWidth={1.8} />
             </button>
           </>
         )}
@@ -1974,7 +1973,7 @@ export function PhotoEditor({
                       aria-label={t(`media.editor.tool.${id}`)}
                       title={t(`media.editor.tool.${id}`)}
                       onClick={() => chooseBrush(id)}
-                      className="focus-light grid h-[88px] w-[46px] shrink-0 place-items-end rounded-[16px] transition-colors hover:bg-white/[0.06] md:h-[116px] md:w-[68px]"
+                      className="focus-light grid h-[88px] w-[46px] shrink-0 items-end justify-items-center rounded-[16px] transition-colors hover:bg-white/[0.06] md:h-[116px] md:w-[68px]"
                     >
                       <span className={cn("block transition-transform duration-200 ease-out motion-reduce:transition-none", on ? "-translate-y-2.5" : "translate-y-0")}>
                         <ToolArt kind={id} ink={pen.color} />
@@ -2052,7 +2051,7 @@ export function PhotoEditor({
                     onClick={() => setOriginal((v) => !v)}
                     className={cn("hit-area relative grid size-9 shrink-0 place-items-center rounded-full transition-colors", original ? "metal-bright" : "text-white/75 hover:bg-white/10 hover:text-white")}
                   >
-                    <Maximize2 size={19} strokeWidth={original ? 2.1 : 1.8} />
+                    <Maximize2 size={20} strokeWidth={original ? 2.1 : 1.8} />
                   </button>
                   {allowViewOnce && (
                     <button
@@ -2071,7 +2070,6 @@ export function PhotoEditor({
                     </button>
                   )}
                 </label>
-                {/* The icon is nudged to the optical middle of the circle (see sendIconNudge). */}
                 <button
                   type="button"
                   aria-label={sendLabel ?? t("media.editor.send")}
@@ -2080,7 +2078,7 @@ export function PhotoEditor({
                   disabled={!bmp}
                   className="metal-bright grid size-12 shrink-0 place-items-center rounded-full leading-none transition-transform active:scale-[0.92] disabled:opacity-40 focus-light"
                 >
-                  <Send size={20} strokeWidth={2} className="block rtl:-scale-x-100" style={{ translate: sendIconNudge(20, rtl) }} />
+                  <Send size={20} strokeWidth={2} className="block rtl:-scale-x-100" />
                 </button>
               </div>
               {footer && <div className="mt-2.5">{footer}</div>}
@@ -2418,15 +2416,18 @@ function ToolArt({ kind, ink }: { kind: DrawTool; ink: string }) {
       )}
       {kind === "lasso" && (
         <>
-          <path
-            d="M23 12 C33 9 40 16 38.5 25 C37 34 27 37 19.5 35 C11 33 8.5 25 12 18.5 C14.5 13.5 19 11.8 23 12 Z"
-            fill="none"
-            stroke="#ffffff"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeDasharray="2.4 2.2"
-          />
-          <path d="M21 35 C21.5 42 24 47 22 54" fill="none" stroke="#ffffff" strokeWidth="1.8" strokeLinecap="round" />
+          {/* Shifted left so the drawing's own bounds sit on the centre line, like the other tools. */}
+          <g transform="translate(-2.6 0)">
+            <path
+              d="M23 12 C33 9 40 16 38.5 25 C37 34 27 37 19.5 35 C11 33 8.5 25 12 18.5 C14.5 13.5 19 11.8 23 12 Z"
+              fill="none"
+              stroke="#ffffff"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeDasharray="2.4 2.2"
+            />
+            <path d="M21 35 C21.5 42 24 47 22 54" fill="none" stroke="#ffffff" strokeWidth="1.8" strokeLinecap="round" />
+          </g>
         </>
       )}
     </svg>

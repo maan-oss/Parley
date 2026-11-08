@@ -1064,7 +1064,7 @@ function Story({
                         transition={spring}
                         className="metal-bright grid size-10 shrink-0 place-items-center rounded-full"
                       >
-                        <Send size={17} className="rtl:-scale-x-100" />
+                        <Send size={18} className="rtl:-scale-x-100" />
                       </motion.button>
                     </form>
                   ) : (

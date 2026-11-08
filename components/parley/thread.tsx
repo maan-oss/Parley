@@ -1097,7 +1097,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
               >
                 {/* On a phone the arrow sits near the edge and the picture and name close beside it, and the call keys sit out at
                     the other edge, so the name has the most room between them. */}
-                <IconButton label={t("chats.backToChats")} icon={ArrowLeft} mirror tone="ghost" size="md" iconSize={23} className="split:hidden" onClick={() => router.push("/chats")} />
+                <IconButton label={t("chats.backToChats")} icon={ArrowLeft} mirror tone="ghost" size="md" iconSize={22} className="split:hidden" onClick={() => router.push("/chats")} />
                 <button
                   data-chat-header
                   onClick={() => !safety && router.push(`/chats/${chat.id}/info`)}
@@ -1143,7 +1143,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                       {/* Full-size keys with large icons, as a phone's call keys are. The handset is drawn a little smaller than
                           the camera, so the two weigh the same. */}
                       <IconButton label={t("thread.call.video")} icon={VideoGlyph} tone="ghost" size="md" iconSize={28} tip="bottom" onClick={() => router.push(`/call/${partner.id}?media=video&dir=out`)} />
-                      <IconButton label={t("thread.call.voice")} icon={Phone} tone="ghost" size="md" iconSize={23} tip="bottom" onClick={() => router.push(`/call/${partner.id}?media=voice&dir=out`)} />
+                      <IconButton label={t("thread.call.voice")} icon={Phone} tone="ghost" size="md" iconSize={22} tip="bottom" onClick={() => router.push(`/call/${partner.id}?media=voice&dir=out`)} />
                     </>
                   )}
                   {canGroupCall && <GroupCallMenu chat={chat} />}
@@ -1156,7 +1156,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                       icon={EllipsisVertical}
                       tone="ghost"
                       size="md"
-                      iconSize={23}
+                      iconSize={22}
                       tip="bottom"
                       onClick={(e) => {
                         const r = e.currentTarget.getBoundingClientRect();

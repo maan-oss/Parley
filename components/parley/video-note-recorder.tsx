@@ -652,7 +652,7 @@ export function RecordFace({ mode }: { mode: RecordMode }) {
         exit={{ opacity: 0, scale: 0.5, rotate: mode === "video" ? 90 : -90 }}
         transition={spring}
       >
-        {mode === "video" ? <VideoNoteIcon size={21} strokeWidth={1.9} /> : <Mic size={19} strokeWidth={1.9} />}
+        {mode === "video" ? <VideoNoteIcon size={20} strokeWidth={1.9} /> : <Mic size={20} strokeWidth={1.9} />}
       </motion.span>
     </AnimatePresence>
   );

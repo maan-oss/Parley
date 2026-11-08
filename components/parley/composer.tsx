@@ -2054,7 +2054,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
                   transition={spring}
                   className="metal hit-area relative grid size-10 shrink-0 place-items-center rounded-full active:scale-90"
                 >
-                  {editing ? <Check size={18} strokeWidth={2.2} /> : <Send size={17} strokeWidth={2} className="rtl:-scale-x-100" />}
+                  {editing ? <Check size={18} strokeWidth={2.2} /> : <Send size={18} strokeWidth={2} className="rtl:-scale-x-100" />}
                 </motion.button>
               ) : (
                 <motion.button
@@ -2445,7 +2445,7 @@ function PhotoTray({
               />
             </label>
             <button type="button" onClick={send} aria-label={t("thread.composer.send")} className="metal-bright hit-area relative grid size-12 shrink-0 place-items-center rounded-full transition-transform active:scale-90">
-              <Send size={19} strokeWidth={2} className="rtl:-scale-x-100" />
+              <Send size={20} strokeWidth={2} className="rtl:-scale-x-100" />
             </button>
           </div>
         </div>
