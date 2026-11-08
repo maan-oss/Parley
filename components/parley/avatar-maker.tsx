@@ -114,6 +114,22 @@ export function AvatarMaker({ open, name, onClose, onUse }: { open: boolean; nam
           <AvatarCanvas style={style} tone={tone} text={text} px={208} />
         </motion.div>
 
+        {/* The name of what is shown: the style, and its colour set beneath it. */}
+        <div className="-mt-2 flex flex-col items-center gap-1 text-center" aria-live="polite">
+          <motion.p
+            key={style}
+            initial={reduce ? false : { opacity: 0, y: 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={spring}
+            className="text-[18px] leading-tight font-semibold tracking-[-0.015em] text-foreground"
+          >
+            {t(STYLE_NAME[style])}
+          </motion.p>
+          <motion.p key={`tone-${tone}`} initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} className="text-[13px] font-medium text-muted-foreground">
+            {t(TONE_NAME[AVATAR_TONES[tone].id] ?? "settings.plus.colours")}
+          </motion.p>
+        </div>
+
         <div role="radiogroup" aria-label={t("media.photo.avatar.styles")} className="grid w-full grid-cols-3 gap-x-2 gap-y-4">
           {AVATAR_STYLES.map((s) => {
             const on = s === style;
@@ -130,7 +146,7 @@ export function AvatarMaker({ open, name, onClose, onUse }: { open: boolean; nam
                 <span className={cn("block rounded-full p-[3px] transition-shadow duration-200", on ? "shadow-[0_0_0_2px_var(--background),0_0_0_3.5px_var(--foreground)]" : "")}>
                   <AvatarCanvas style={s} tone={tone} text={text} px={68} />
                 </span>
-                <span className={cn("text-[12.5px] leading-none", on ? "font-semibold text-foreground" : "font-medium text-muted-foreground")}>{t(STYLE_NAME[s])}</span>
+                <span className={cn("text-[13px] leading-none font-semibold tracking-[-0.005em] transition-colors duration-200", on ? "text-foreground" : "text-foreground/45")}>{t(STYLE_NAME[s])}</span>
               </button>
             );
           })}

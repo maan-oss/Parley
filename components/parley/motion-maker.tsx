@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { recordCanvas } from "@/lib/record-loop";
+import { cn } from "@/lib/cn";
 import { useI18n } from "./i18n";
 import { Button, Sheet } from "./ui";
 
@@ -9,6 +10,8 @@ import { Button, Sheet } from "./ui";
 export const CLIP_SECONDS = 6;
 // The clip is kept at the same square a profile photo is cropped to.
 const FRAME = 512;
+// The knob's width. The native range input uses a thumb of the same width, so the two line up exactly.
+const KNOB = 24;
 
 // m:ss, for the place a clip starts.
 function clock(seconds: number): string {
@@ -31,6 +34,54 @@ function seek(video: HTMLVideoElement, at: number): Promise<void> {
   });
 }
 
+// Where the clip starts, along the whole video. The bar fills from its start to the knob: the fill grows as the knob moves on and
+// empties as it comes back. A pill above the knob shows the time the clip starts at. The native range input sits over the bar, so
+// dragging, the keyboard and screen readers all work as they do for any slider.
+function StartSlider({ value, max, label, shown, disabled, onChange }: { value: number; max: number; label: string; shown: string; disabled: boolean; onChange: (to: number) => void }) {
+  const { dir } = useI18n();
+  const rtl = dir === "rtl";
+  const share = max > 0 ? Math.min(1, Math.max(0, value / max)) : 0;
+  // The bar runs left to right, or right to left in a right-to-left language, so the fill always starts where the bar starts.
+  const x = rtl ? 1 - share : share;
+  const at = `${(x * 100).toFixed(3)}%`;
+  return (
+    <div className="relative h-14 w-full touch-none select-none">
+      <div aria-hidden className="absolute inset-x-3 top-1/2 h-2 -translate-y-1/2 overflow-hidden rounded-full bg-foreground/12">
+        <div className="h-full rounded-full bg-foreground" style={{ width: at }} />
+      </div>
+      <input
+        type="range"
+        min={0}
+        max={max}
+        step={0.1}
+        value={value}
+        disabled={disabled}
+        dir={dir}
+        onChange={(e) => onChange(Number(e.target.value))}
+        aria-label={label}
+        aria-valuetext={shown}
+        className={cn(
+          "absolute inset-0 m-0 size-full cursor-pointer appearance-none bg-transparent opacity-0 disabled:cursor-default",
+          "[&::-webkit-slider-thumb]:size-6 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:border-0 [&::-webkit-slider-thumb]:bg-transparent",
+          "[&::-moz-range-thumb]:size-6 [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-transparent",
+        )}
+      />
+      <div aria-hidden className="pointer-events-none absolute inset-x-3 top-0 h-full">
+        <span
+          className="absolute top-1/2 grid -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white shadow-[0_2px_10px_rgb(0_0_0/0.22)] ring-1 ring-black/10 transition-shadow"
+          style={{ left: at, width: KNOB, height: KNOB }}
+        />
+        <span
+          className="absolute bottom-[calc(50%+17px)] -translate-x-1/2 rounded-full bg-foreground px-2.5 py-[3px] text-[12px] leading-none font-semibold tabular-nums whitespace-nowrap text-background shadow-[0_6px_14px_-6px_rgb(0_0_0/0.4)]"
+          style={{ left: at }}
+        >
+          {shown}
+        </span>
+      </div>
+    </div>
+  );
+}
+
 // A video the person picked, made into a moving profile photo: a clip of up to CLIP_SECONDS from where they choose, cropped to
 // a square in the middle and recorded as it plays. The clip loops on the profile, silent, in a circle.
 export function MotionMaker({ url, onClose, onUse }: { url: string; onClose: () => void; onUse: (clip: Blob) => Promise<boolean> }) {
@@ -40,23 +91,32 @@ export function MotionMaker({ url, onClose, onUse }: { url: string; onClose: () 
   const [start, setStart] = useState(0);
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<"unreadable" | "notMade" | null>(null);
+  // The start the preview loops from, read each frame, so moving the knob moves the preview without restarting its loop.
+  const from = useRef(0);
 
-  // The preview loops the chosen part, so it shows what the profile will show.
+  // The preview loops the chosen part, so it shows what the profile will show. A seek waits for the one before it to land, so a
+  // drag shows the moments it passes without stuttering.
   useEffect(() => {
     const video = preview.current;
     if (!video || !duration) return;
-    const end = Math.min(duration, start + CLIP_SECONDS);
     let frame = 0;
     const tick = () => {
-      if (video.currentTime >= end - 0.05 || video.currentTime < start - 0.1) video.currentTime = start;
+      const begin = from.current;
+      const end = Math.min(duration, begin + CLIP_SECONDS);
+      const at = video.currentTime;
+      if ((at < begin - 0.05 || at >= end - 0.05) && !video.seeking) video.currentTime = begin;
       if (video.paused) void video.play().catch(() => {});
       frame = requestAnimationFrame(tick);
     };
-    video.currentTime = start;
     void video.play().catch(() => {});
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [duration, start]);
+  }, [duration]);
+
+  const pick = (to: number) => {
+    from.current = to;
+    setStart(to);
+  };
 
   const make = async () => {
     if (!duration) return;
@@ -98,40 +158,41 @@ export function MotionMaker({ url, onClose, onUse }: { url: string; onClose: () 
   };
 
   const length = Math.min(CLIP_SECONDS, Math.max(0, duration - start));
+  const longer = duration > CLIP_SECONDS + 0.2;
   return (
     <Sheet open onClose={onClose} title={t("media.photo.motion.title")}>
-      <div className="flex flex-col items-center gap-6 px-5 pb-6">
+      <div className="flex flex-col items-center gap-5 px-5 pb-6">
         <div className="relative size-[208px] overflow-hidden rounded-full bg-black shadow-[0_22px_44px_-18px_rgb(0_0_0/0.45)]">
           <video
-              ref={preview}
-              src={url}
-              muted
-              playsInline
-              preload="auto"
-              disablePictureInPicture
-              aria-hidden
-              className="absolute inset-0 size-full object-cover"
-              onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
-              onError={() => setProblem("unreadable")}
-            />
+            ref={preview}
+            src={url}
+            muted
+            playsInline
+            preload="auto"
+            disablePictureInPicture
+            aria-hidden
+            className="absolute inset-0 size-full object-cover"
+            onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
+            onError={() => setProblem("unreadable")}
+          />
           <span aria-hidden className="pointer-events-none absolute inset-0 rounded-full shadow-[inset_0_0_0_1px_rgb(0_0_0/0.08)]" />
         </div>
 
-        {duration > CLIP_SECONDS + 0.2 && (
-          <label className="flex w-full flex-col gap-2.5">
-            <span className="text-[13px] font-medium text-muted-foreground">{t("media.photo.motion.startAt", { time: clock(start) })}</span>
-            <input
-              type="range"
-              min={0}
-              max={duration - CLIP_SECONDS}
-              step={0.1}
+        {longer && (
+          <div className="flex w-full flex-col">
+            <StartSlider
               value={start}
+              max={duration - CLIP_SECONDS}
+              label={t("media.photo.motion.startAt", { time: clock(start) })}
+              shown={clock(start)}
               disabled={busy}
-              onChange={(e) => setStart(Number(e.target.value))}
-              aria-label={t("media.photo.motion.startAt", { time: clock(start) })}
-              className="h-1.5 w-full cursor-pointer appearance-none rounded-full border-0 bg-foreground/15 accent-foreground [&::-webkit-slider-thumb]:size-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-0 [&::-webkit-slider-thumb]:bg-foreground [&::-webkit-slider-thumb]:shadow-md [&::-moz-range-thumb]:size-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-foreground"
+              onChange={pick}
             />
-          </label>
+            <div className="flex items-center justify-between px-1 text-[12.5px] font-medium tabular-nums text-muted-foreground">
+              <span>{t("media.photo.motion.startAt", { time: clock(start) })}</span>
+              <span>{clock(duration)}</span>
+            </div>
+          </div>
         )}
 
         <p className="max-w-[300px] text-center text-[13px] leading-snug text-muted-foreground">{t("media.photo.motion.hint", { seconds: Math.round(length) || CLIP_SECONDS })}</p>

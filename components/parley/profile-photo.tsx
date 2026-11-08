@@ -272,7 +272,7 @@ export function EditablePhoto({
       )}
       <AnimatePresence>
         {viewing && photo && (
-          <PhotoViewer key={viewKey} items={[{ key: viewKey, src: photo, w: PHOTO_SIDE, h: PHOTO_SIDE, caption: name, kind: isMotionPath(photo) ? "video" : "image" }]} onClose={() => setViewing(false)} />
+          <PhotoViewer key={viewKey} items={[{ key: viewKey, src: photo, w: PHOTO_SIDE, h: PHOTO_SIDE, caption: name, kind: isMotionPath(photo) ? "video" : "image", gif: isMotionPath(photo) }]} onClose={() => setViewing(false)} />
         )}
       </AnimatePresence>
     </div>

@@ -25,7 +25,7 @@ export interface ViewerItem {
   sub?: string;
   // A video plays here with the viewer's own controls; its still frame shows until it starts.
   kind?: "image" | "video";
-  // A GIF (lib/gifs.ts): it plays on a loop, silent, as it does in the chat.
+  // A silent loop: a GIF (lib/gifs.ts), as it plays in the chat, or a moving profile photo. It has no controls, only a tap to pause.
   gif?: boolean;
   // A motion photo's clip: it plays over the photo once when the photo comes up, again from the Motion button, and for as
   // long as the photo is pressed and held.
@@ -675,6 +675,22 @@ function VideoBar({ play, onToggle, onSeek, onMute }: { play: Playback; onToggle
   );
 }
 
+// A clip the browser recorded has no length in its file, so the video reports it as infinite until it has been played to its end.
+// This asks for that end once, then comes back to the start, so the bar and the time show the real length.
+const settling = new WeakSet<HTMLVideoElement>();
+function settleLength(v: HTMLVideoElement) {
+  if (v.duration !== Infinity || settling.has(v)) return;
+  settling.add(v);
+  const back = () => {
+    if (!Number.isFinite(v.duration)) return;
+    v.removeEventListener("durationchange", back);
+    settling.delete(v);
+    v.currentTime = 0;
+  };
+  v.addEventListener("durationchange", back);
+  v.currentTime = 1e101;
+}
+
 // The video element's events, kept as state for the controls.
 function playbackHandlers(set: (fn: (p: Playback) => Playback) => void) {
   return {
@@ -687,7 +703,9 @@ function playbackHandlers(set: (fn: (p: Playback) => Playback) => void) {
       set((p) => (Math.abs(p.at - at) < 0.05 ? p : { ...p, at }));
     },
     onDurationChange: (e: { currentTarget: HTMLVideoElement }) => {
-      const length = e.currentTarget.duration;
+      const v = e.currentTarget;
+      settleLength(v);
+      const length = v.duration;
       set((p) => ({ ...p, length: Number.isFinite(length) ? length : 0 }));
     },
     onVolumeChange: (e: { currentTarget: HTMLVideoElement }) => {
@@ -1190,7 +1208,8 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
             <span className="rounded-full bg-white/12 px-2.5 py-1 text-[12px] font-semibold text-white/90 tabular-nums">{t("media.viewer.position", { index: index + 1, count })}</span>
           )}
           {item.caption && <p dir="auto" className="max-h-[30vh] w-full overflow-y-auto px-3 text-center text-[15px] leading-relaxed text-white/90">{item.caption}</p>}
-          {video && (
+          {/* A loop plays by itself, silent, with no bar: a tap on the picture pauses it, and its play button shows when it stops. */}
+          {video && !item.gif && (
             <div className="w-full">
               <VideoBar play={play} onToggle={toggleVideo} onSeek={seekVideo} onMute={muteVideo} />
             </div>
