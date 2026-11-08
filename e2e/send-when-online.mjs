@@ -127,6 +127,17 @@ try {
     if (rows.some((r) => r.op.includes(WORDS.held))) throw new Error("the held text's words are in its copy");
   })());
 
+  // Only the other person coming online sends a when-online text. Ada's own return to Parley (her events stream reconnecting)
+  // must leave it held, and still show in her bar.
+  await check("Ada coming back online herself does not send it to Ben", (async () => {
+    await A.reload({ waitUntil: "domcontentloaded" });
+    await composer(A).waitFor({ timeout: T });
+    await row(A, WORDS.held).waitFor({ timeout: T });
+    await A.waitForTimeout(6_000);
+    const rows = await heldTimes(chatId);
+    if (!rows.some((r) => r.at === WHEN_ONLINE)) throw new Error("the held copy went when the sender came back");
+  })());
+
   // Ben opens Parley again on the same device. His events stream connecting makes him online, and the text goes.
   B = await benContext.newPage();
   await B.goto(directUrl, { waitUntil: "domcontentloaded" });
