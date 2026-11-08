@@ -170,7 +170,7 @@ export const id: Translation<typeof en> = {
   "starredUnstar": "Hapus bintang pesan",
   "nav.label": "Utama",
   "nav.chats": "Chat",
-  "nav.people": "Orang",
+  "nav.people": "Terhubung",
   "nav.updates": "Pembaruan",
   "nav.groups": "Grup",
   "nav.calls": "Panggilan",

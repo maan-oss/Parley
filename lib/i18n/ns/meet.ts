@@ -117,7 +117,7 @@ export const en = {
   "section.none": "Not set",
 
   // The People screen.
-  "people.title": "People",
+  "people.title": "Connect",
   "people.forYou": "For you",
   "people.requests": "Requests",
   "people.filter": "Show people",

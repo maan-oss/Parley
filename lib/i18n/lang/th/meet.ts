@@ -97,7 +97,7 @@ export const th: Translation<typeof en> = {
   "section.interests": "ความสนใจ",
   "section.area": "พื้นที่ของคุณ",
   "section.none": "ยังไม่ได้ตั้งค่า",
-  "people.title": "ผู้คน",
+  "people.title": "เชื่อมต่อ",
   "people.forYou": "สำหรับคุณ",
   "people.requests": "คำขอ",
   "people.filter": "แสดงผู้คน",

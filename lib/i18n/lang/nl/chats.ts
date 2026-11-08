@@ -170,7 +170,7 @@ export const nl: Translation<typeof en> = {
   "starredUnstar": "Ster verwijderen",
   "nav.label": "Hoofdnavigatie",
   "nav.chats": "Chats", // en
-  "nav.people": "Mensen",
+  "nav.people": "Verbinden",
   "nav.updates": "Updates", // en
   "nav.groups": "Groepen",
   "nav.calls": "Oproepen",

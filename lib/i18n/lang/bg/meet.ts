@@ -97,7 +97,7 @@ export const bg: Translation<typeof en> = {
   "section.interests": "Интереси",
   "section.area": "Вашият район",
   "section.none": "Не е зададено",
-  "people.title": "Хора",
+  "people.title": "Свържи се",
   "people.forYou": "За вас",
   "people.requests": "Заявки",
   "people.filter": "Покажи хора",

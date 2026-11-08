@@ -97,7 +97,7 @@ export const ka: Translation<typeof en> = {
   "section.interests": "ინტერესები",
   "section.area": "თქვენი ტერიტორია",
   "section.none": "არ არის დაყენებული",
-  "people.title": "ადამიანები",
+  "people.title": "დაკავშირება",
   "people.forYou": "თქვენთვის",
   "people.requests": "მოთხოვნები",
   "people.filter": "ადამიანების ჩვენება",

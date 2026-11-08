@@ -97,7 +97,7 @@ export const rw: Translation<typeof en> = {
   "section.interests": "Inyungu",
   "section.area": "Agace utuyemo",
   "section.none": "Ntibyashyizweho",
-  "people.title": "Abantu",
+  "people.title": "Huza",
   "people.forYou": "Ku bwawe",
   "people.requests": "Ubusabe",
   "people.filter": "Erekana abantu",

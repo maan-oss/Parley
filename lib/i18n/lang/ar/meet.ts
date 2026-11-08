@@ -100,7 +100,7 @@ export const ar: Translation<typeof en> = {
   "section.interests": "الاهتمامات",
   "section.area": "منطقتك",
   "section.none": "غير مُحدد",
-  "people.title": "الأشخاص",
+  "people.title": "تواصل",
   "people.forYou": "لك",
   "people.requests": "الطلبات",
   "people.filter": "عرض الأشخاص",

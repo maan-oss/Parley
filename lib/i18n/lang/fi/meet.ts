@@ -97,7 +97,7 @@ export const fi: Translation<typeof en> = {
   "section.interests": "Kiinnostukset",
   "section.area": "Alueenne",
   "section.none": "Ei asetettu",
-  "people.title": "Ihmiset",
+  "people.title": "Yhdistä",
   "people.forYou": "Teille",
   "people.requests": "Pyynnöt",
   "people.filter": "Näytä ihmiset",

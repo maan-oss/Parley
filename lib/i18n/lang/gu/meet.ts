@@ -97,7 +97,7 @@ export const gu: Translation<typeof en> = {
   "section.interests": "રસ",
   "section.area": "તમારો વિસ્તાર",
   "section.none": "સેટ નથી",
-  "people.title": "લોકો",
+  "people.title": "જોડાઓ",
   "people.forYou": "તમારા માટે",
   "people.requests": "વિનંતીઓ",
   "people.filter": "લોકો બતાવો",

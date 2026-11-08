@@ -175,7 +175,7 @@ export const lt: Translation<typeof en> = {
   "starredUnstar": "Nebepažymėti žinutės",
   "nav.label": "Pagrindinis",
   "nav.chats": "Pokalbiai",
-  "nav.people": "Žmonės",
+  "nav.people": "Susisiekti",
   "nav.updates": "Naujienos",
   "nav.groups": "Grupės",
   "nav.calls": "Skambučiai",

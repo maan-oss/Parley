@@ -170,7 +170,7 @@ export const ml: Translation<typeof en> = {
   "starredUnstar": "സ്റ്റാർ മാറ്റുക",
   "nav.label": "പ്രധാനം",
   "nav.chats": "ചാറ്റുകൾ",
-  "nav.people": "ആളുകൾ",
+  "nav.people": "ബന്ധപ്പെടുക",
   "nav.updates": "അപ്‌ഡേറ്റുകൾ",
   "nav.groups": "ഗ്രൂപ്പുകൾ",
   "nav.calls": "കോളുകൾ",

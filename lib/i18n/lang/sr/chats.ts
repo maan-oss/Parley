@@ -173,7 +173,7 @@ export const sr: Translation<typeof en> = {
   "starredUnstar": "Ukloni zvezdicu sa poruke",
   "nav.label": "Glavni",
   "nav.chats": "Ćaskanja",
-  "nav.people": "Ljudi",
+  "nav.people": "Повежи се",
   "nav.updates": "Ažuriranja",
   "nav.groups": "Grupe",
   "nav.calls": "Pozivi",

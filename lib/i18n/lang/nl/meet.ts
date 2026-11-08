@@ -97,7 +97,7 @@ export const nl: Translation<typeof en> = {
   "section.interests": "Interesses",
   "section.area": "Uw gebied",
   "section.none": "Niet ingesteld",
-  "people.title": "Mensen",
+  "people.title": "Verbinden",
   "people.forYou": "Voor u",
   "people.requests": "Verzoeken",
   "people.filter": "Mensen tonen",

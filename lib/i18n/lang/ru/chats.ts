@@ -176,7 +176,7 @@ export const ru: Translation<typeof en> = {
   "starredUnstar": "Убрать из избранного",
   "nav.label": "Основное",
   "nav.chats": "Чаты",
-  "nav.people": "Люди",
+  "nav.people": "Связаться",
   "nav.updates": "Обновления",
   "nav.groups": "Группы",
   "nav.calls": "Звонки",

@@ -97,7 +97,7 @@ export const el: Translation<typeof en> = {
   "section.interests": "Ενδιαφέροντα",
   "section.area": "Η περιοχή σας",
   "section.none": "Δεν έχει οριστεί",
-  "people.title": "Άνθρωποι",
+  "people.title": "Σύνδεση",
   "people.forYou": "Για εσάς",
   "people.requests": "Αιτήματα",
   "people.filter": "Εμφάνιση ατόμων",

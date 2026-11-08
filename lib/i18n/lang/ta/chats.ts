@@ -170,7 +170,7 @@ export const ta: Translation<typeof en> = {
   "starredUnstar": "நட்சத்திரத்தை நீக்கு",
   "nav.label": "முதன்மை",
   "nav.chats": "உரையாடல்கள்",
-  "nav.people": "நபர்கள்",
+  "nav.people": "இணை",
   "nav.updates": "புதுப்பிப்புகள்",
   "nav.groups": "குழுக்கள்",
   "nav.calls": "அழைப்புகள்",

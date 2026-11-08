@@ -170,7 +170,7 @@ export const sw: Translation<typeof en> = {
   "starredUnstar": "Ondoa nyota kwenye ujumbe",
   "nav.label": "Kuu",
   "nav.chats": "Mazungumzo",
-  "nav.people": "Watu",
+  "nav.people": "Unganisha",
   "nav.updates": "Masasisho",
   "nav.groups": "Vikundi",
   "nav.calls": "Simu",

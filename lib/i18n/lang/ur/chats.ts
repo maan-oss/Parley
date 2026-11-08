@@ -170,7 +170,7 @@ export const ur: Translation<typeof en> = {
   "starredUnstar": "پیغام سے ستارہ ہٹائیں",
   "nav.label": "بنیادی",
   "nav.chats": "چیٹس",
-  "nav.people": "لوگ",
+  "nav.people": "جڑیں",
   "nav.updates": "اپ ڈیٹس",
   "nav.groups": "گروپس",
   "nav.calls": "کالز",

@@ -97,7 +97,7 @@ export const sv: Translation<typeof en> = {
   "section.interests": "Intressen",
   "section.area": "Ert område",
   "section.none": "Inte angivet",
-  "people.title": "Personer",
+  "people.title": "Koppla",
   "people.forYou": "För er",
   "people.requests": "Förfrågningar",
   "people.filter": "Visa personer",

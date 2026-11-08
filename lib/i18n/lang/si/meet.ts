@@ -97,7 +97,7 @@ export const si: Translation<typeof en> = {
   "section.interests": "රුචිකත්ව",
   "section.area": "ඔබේ ප්‍රදේශය",
   "section.none": "සකසා නැත",
-  "people.title": "මිනිසුන්",
+  "people.title": "සම්බන්ධ වන්න",
   "people.forYou": "ඔබ සඳහා",
   "people.requests": "ඉල්ලීම්",
   "people.filter": "මිනිසුන් පෙන්වන්න",

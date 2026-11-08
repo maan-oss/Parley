@@ -97,7 +97,7 @@ export const et: Translation<typeof en> = {
   "section.interests": "Huvid",
   "section.area": "Teie piirkond",
   "section.none": "Pole seadistatud",
-  "people.title": "Inimesed",
+  "people.title": "Ühenda",
   "people.forYou": "Teile sobivad",
   "people.requests": "Taotlused",
   "people.filter": "Näita inimesi",

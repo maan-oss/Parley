@@ -97,7 +97,7 @@ export const mk: Translation<typeof en> = {
   "section.interests": "Интереси",
   "section.area": "Вашата област",
   "section.none": "Не е поставено",
-  "people.title": "Луѓе",
+  "people.title": "Поврзи се",
   "people.forYou": "За вас",
   "people.requests": "Барања",
   "people.filter": "Прикажи луѓе",

@@ -190,7 +190,7 @@ export const ar: Translation<typeof en> = {
   "starredUnstar": "إلغاء تمييز الرسالة بنجمة",
   "nav.label": "التنقل الرئيسي",
   "nav.chats": "الدردشات",
-  "nav.people": "الأشخاص",
+  "nav.people": "تواصل",
   "nav.updates": "التحديثات",
   "nav.groups": "المجموعات",
   "nav.calls": "المكالمات",

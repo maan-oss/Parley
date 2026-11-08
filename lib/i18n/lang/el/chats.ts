@@ -170,7 +170,7 @@ export const el: Translation<typeof en> = {
   "starredUnstar": "Αφαίρεση αστεριού",
   "nav.label": "Κύριο",
   "nav.chats": "Συνομιλίες",
-  "nav.people": "Άνθρωποι",
+  "nav.people": "Σύνδεση",
   "nav.updates": "Ενημερώσεις",
   "nav.groups": "Ομάδες",
   "nav.calls": "Κλήσεις",

@@ -7,11 +7,12 @@
 
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { AppWindow, Lock, Palette, Paintbrush } from "lucide-react";
+import { AppWindow, Check, Lock, Palette, Paintbrush, Sparkles } from "lucide-react";
 import { DEFAULT_APP_ICON, DEFAULT_APP_THEME, formatPrice, isPremiumAppIcon, isPremiumAppTheme, type Interval } from "@/lib/billing-rules";
 import { findWallpaper } from "@/lib/look";
 import { inPhoneApp } from "@/lib/native/plugin";
 import type { ErrorCode } from "@/lib/i18n/errors";
+import type { Key } from "@/lib/i18n";
 import { useI18n, useT } from "./i18n";
 import { useApp } from "./provider";
 import { Button, Group, Spinner, Sheet, useMounted, usePrefersReducedMotion } from "./ui";
@@ -106,6 +107,19 @@ const COLOUR_NAME = {
   rose: "settings.plus.colour.rose",
 } as const;
 const iconSrc = (id: string) => (id === DEFAULT_APP_ICON ? "/icon.svg" : `/plus-icons/${id}.svg`);
+
+// A look is one choice of the three things Plus adds, set together: the app colours, the chat wallpaper that every chat
+// without its own uses, and the browser icon. Each part is still changed on its own below. Every look is named for the
+// colour set it carries, so the names are the ones the colour sets already have.
+type Look = { id: string; name: Key; colour: string; wallpaper: string; icon: string };
+const LOOKS: Look[] = [
+  { id: "dawn", name: "settings.plus.wallpaper.dawn", colour: DEFAULT_APP_THEME, wallpaper: "plus-dawn", icon: DEFAULT_APP_ICON },
+  { id: "tide", name: "settings.plus.colour.tide", colour: "tide", wallpaper: "plus-lagoon", icon: "tide" },
+  { id: "ember", name: "settings.plus.colour.ember", colour: "ember", wallpaper: "plus-ember", icon: "ember" },
+  { id: "fern", name: "settings.plus.colour.fern", colour: "fern", wallpaper: "plus-moss", icon: "fern" },
+  { id: "dusk", name: "settings.plus.colour.dusk", colour: "dusk", wallpaper: "plus-nocturne", icon: "dusk" },
+  { id: "rose", name: "settings.plus.colour.rose", colour: "rose", wallpaper: "plus-blossom", icon: "rose" },
+];
 
 // Browser only: the return address is read when the panel first appears, never during server rendering or hydration.
 export function PlusPanel({ onClose }: { onClose?: () => void }) {
@@ -242,12 +256,13 @@ function PlusPanelBody({ onClose }: { onClose?: () => void }) {
       </div>
 
       <Group>
+        <Perk icon={<Sparkles size={18} strokeWidth={1.8} aria-hidden />} title={t("settings.plus.perk.looks")} note={t("settings.plus.perk.looksNote")} />
         <Perk icon={<Palette size={18} strokeWidth={1.8} aria-hidden />} title={t("settings.plus.perk.wallpapers")} note={t("settings.plus.perk.wallpapersNote")} />
         <Perk icon={<Paintbrush size={18} strokeWidth={1.8} aria-hidden />} title={t("settings.plus.perk.colours")} note={t("settings.plus.perk.coloursNote")} />
         <Perk icon={<AppWindow size={18} strokeWidth={1.8} aria-hidden />} title={t("settings.plus.perk.icon")} note={t("settings.plus.perk.iconNote")} />
       </Group>
 
-      <PlusLooks colour={state.settings.plusTheme} icon={state.settings.appIcon} premium={plusNow} />
+      <PlusLooks colour={state.settings.plusTheme} icon={state.settings.appIcon} wallpaper={state.settings.wallpaperDefault} premium={plusNow} />
 
       {cancelled && <p className="text-[13.5px] leading-snug text-muted-foreground">{t("settings.plus.cancelledNote")}</p>}
 
@@ -266,7 +281,6 @@ function PlusPanelBody({ onClose }: { onClose?: () => void }) {
               <Button className="w-full" onClick={() => void manage()} disabled={busy}>
                 {busy ? <Spinner size={16} /> : t("settings.plus.manage")}
               </Button>
-              <p className="text-[12.5px] leading-snug text-muted-foreground">{t("settings.plus.manageNote")}</p>
             </>
           )}
         </div>
@@ -349,13 +363,52 @@ function Perk({ icon, title, note }: { icon: ReactNode; title: string; note: str
 
 // "Make it yours": the colour sets and browser icon. Subscribers pick them here, and the choice is saved to the account. Everyone
 // else sees the same choices, with the ones that need Plus locked. A swatch is the metal itself, so it shows the set as it looks.
-function PlusLooks({ colour, icon, premium }: { colour: string; icon: string; premium: boolean }) {
+function PlusLooks({ colour, icon, wallpaper, premium }: { colour: string; icon: string; wallpaper: string; premium: boolean }) {
   const t = useT();
   const { act } = useApp();
   const pick = (patch: { plusTheme?: string; appIcon?: string }) => {
     if (premium) act({ type: "settings", patch });
   };
+  const apply = (look: Look) => {
+    if (premium) act({ type: "settings", patch: { plusTheme: look.colour, appIcon: look.icon, wallpaperDefault: look.wallpaper } });
+  };
   return (
+    <>
+    <section aria-labelledby="plus-look-set" className="flex flex-col gap-3">
+      <div className="flex flex-col gap-1 px-1">
+        <h3 id="plus-look-set" className="text-[17px] font-semibold">{t("settings.plus.looks")}</h3>
+        <p className="text-[13.5px] leading-snug text-muted-foreground">{t(premium ? "settings.plus.looksNote" : "settings.plus.makeYoursLocked")}</p>
+      </div>
+      <div role="radiogroup" aria-label={t("settings.plus.looks")} className="grid grid-cols-2 gap-3">
+        {LOOKS.map((look) => {
+          const on = look.colour === colour && look.icon === icon && look.wallpaper === wallpaper;
+          const locked = !premium;
+          const name = t(look.name);
+          return (
+            <button
+              key={look.id}
+              type="button"
+              role="radio"
+              aria-checked={on}
+              aria-label={name}
+              onClick={() => apply(look)}
+              disabled={locked}
+              className={`glass relative overflow-hidden rounded-[20px] text-start transition-transform duration-150 active:scale-[0.98] ${on ? "ring-2 ring-foreground ring-offset-2 ring-offset-background" : ""}`}
+            >
+              <span aria-hidden className="relative block h-[78px]" style={{ background: findWallpaper(look.wallpaper)?.css }}>
+                <span data-plus-theme={look.colour} className="metal absolute end-3 bottom-3 h-3.5 w-12 rounded-[8px] rounded-se-[3px] shadow-[0_1px_1px_rgb(31_29_26/0.08)]" />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={iconSrc(look.icon)} alt="" width={30} height={30} className="absolute start-3 top-3 block size-[30px] rounded-[9px] shadow-[0_1px_2px_rgb(31_29_26/0.2)]" />
+              </span>
+              <span className="flex items-center justify-between gap-2 px-3.5 py-3">
+                <span className="truncate text-[14.5px] font-medium">{name}</span>
+                {locked ? <Lock size={13} strokeWidth={2} aria-hidden className="shrink-0 text-muted-foreground" /> : on ? <Check size={16} strokeWidth={2.2} aria-hidden className="shrink-0" /> : null}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    </section>
     <section aria-labelledby="plus-looks" className="flex flex-col gap-3">
       <div className="flex flex-col gap-1 px-1">
         <h3 id="plus-looks" className="text-[17px] font-semibold">{t("settings.plus.makeYours")}</h3>
@@ -425,6 +478,7 @@ function PlusLooks({ colour, icon, premium }: { colour: string; icon: string; pr
         </div>
       </Group>
     </section>
+    </>
   );
 }
 

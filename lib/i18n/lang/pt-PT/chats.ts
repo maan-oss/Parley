@@ -170,7 +170,7 @@ export const ptPT: Translation<typeof en> = {
   "starredUnstar": "Remover estrela",
   "nav.label": "Principal",
   "nav.chats": "Conversas",
-  "nav.people": "Pessoas",
+  "nav.people": "Ligar",
   "nav.updates": "Atualizações",
   "nav.groups": "Grupos",
   "nav.calls": "Chamadas",

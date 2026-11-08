@@ -224,8 +224,8 @@ try {
   // 5. Status
   step = "status";
   await A.goto(`${BASE}/updates`);
-  await A.getByRole("button", { name: "Add to my status" }).first().click();
-  await A.getByLabel("Status text", { exact: true }).fill("Hello from Ada");
+  await A.getByRole("button", { name: "Add to my updates" }).first().click();
+  await A.getByLabel("Update text", { exact: true }).fill("Hello from Ada");
   // Done shows the update as it will be posted; Share update posts it.
   await A.getByRole("button", { name: "Done", exact: true }).click();
   await A.getByRole("button", { name: /Share update/ }).click();

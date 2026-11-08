@@ -97,7 +97,7 @@ export const pa: Translation<typeof en> = {
   "section.interests": "ਦਿਲਚਸਪੀਆਂ",
   "section.area": "ਤੁਹਾਡਾ ਇਲਾਕਾ",
   "section.none": "ਸੈੱਟ ਨਹੀਂ",
-  "people.title": "ਲੋਕ",
+  "people.title": "ਜੁੜੋ",
   "people.forYou": "ਤੁਹਾਡੇ ਲਈ",
   "people.requests": "ਬੇਨਤੀਆਂ",
   "people.filter": "ਲੋਕ ਦਿਖਾਓ",

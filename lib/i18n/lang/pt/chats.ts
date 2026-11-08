@@ -170,7 +170,7 @@ export const pt: Translation<typeof en> = {
   "starredUnstar": "Desfavoritar mensagem",
   "nav.label": "Navegação principal",
   "nav.chats": "Conversas",
-  "nav.people": "Pessoas",
+  "nav.people": "Conectar",
   "nav.updates": "Atualizações",
   "nav.groups": "Grupos",
   "nav.calls": "Ligações",

@@ -382,7 +382,7 @@ export const en = {
   "settings.downloadUnavailable": "That download choice isn't available.",
   "settings.unavailable": "That setting isn't available.",
   "settings.privacyUnavailable": "That privacy choice isn't available.",
-  "settings.statusAudienceUnavailable": "That status choice isn’t available.",
+  "settings.statusAudienceUnavailable": "That updates choice isn’t available.",
   "settings.statusListInvalid": "That list of people isn’t valid.",
   "settings.nameEmpty": "Your name can't be empty.",
   "status.cantShare": "That update couldn’t be shared.",

@@ -170,7 +170,7 @@ export const fa: Translation<typeof en> = {
   "starredUnstar": "برداشتن ستاره از پیام",
   "nav.label": "اصلی",
   "nav.chats": "گفتگوها",
-  "nav.people": "افراد",
+  "nav.people": "ارتباط",
   "nav.updates": "به‌روزرسانی‌ها",
   "nav.groups": "گروه‌ها",
   "nav.calls": "تماس‌ها",

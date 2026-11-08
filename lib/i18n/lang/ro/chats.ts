@@ -174,7 +174,7 @@ export const ro: Translation<typeof en> = {
   "starredUnstar": "Eliminați steaua",
   "nav.label": "Principal",
   "nav.chats": "Conversații",
-  "nav.people": "Persoane",
+  "nav.people": "Conectează-te",
   "nav.updates": "Actualizări",
   "nav.groups": "Grupuri",
   "nav.calls": "Apeluri",

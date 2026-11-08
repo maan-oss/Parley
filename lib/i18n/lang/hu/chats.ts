@@ -170,7 +170,7 @@ export const hu: Translation<typeof en> = {
   "starredUnstar": "Csillagozás megszüntetése",
   "nav.label": "Fő navigáció",
   "nav.chats": "Csevegések",
-  "nav.people": "Emberek",
+  "nav.people": "Kapcsolódás",
   "nav.updates": "Állapotok",
   "nav.groups": "Csoportok",
   "nav.calls": "Hívások",

@@ -97,7 +97,7 @@ export const bn: Translation<typeof en> = {
   "section.interests": "আগ্রহ",
   "section.area": "আপনার এলাকা",
   "section.none": "সেট করা নেই",
-  "people.title": "মানুষ",
+  "people.title": "সংযোগ",
   "people.forYou": "আপনার জন্য",
   "people.requests": "অনুরোধ",
   "people.filter": "মানুষ দেখান",

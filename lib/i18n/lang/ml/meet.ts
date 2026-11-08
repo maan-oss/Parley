@@ -97,7 +97,7 @@ export const ml: Translation<typeof en> = {
   "section.interests": "താൽപ്പര്യങ്ങൾ",
   "section.area": "നിങ്ങളുടെ പ്രദേശം",
   "section.none": "സെറ്റ് ചെയ്തിട്ടില്ല",
-  "people.title": "ആളുകൾ",
+  "people.title": "ബന്ധപ്പെടുക",
   "people.forYou": "നിങ്ങൾക്കായി",
   "people.requests": "അഭ്യർത്ഥനകൾ",
   "people.filter": "ആളുകളെ കാണിക്കുക",

@@ -170,7 +170,7 @@ export const te: Translation<typeof en> = {
   "starredUnstar": "స్టార్ తీసేయండి",
   "nav.label": "ప్రధానం",
   "nav.chats": "చాట్‌లు",
-  "nav.people": "వ్యక్తులు",
+  "nav.people": "కనెక్ట్",
   "nav.updates": "అప్‌డేట్‌లు",
   "nav.groups": "గ్రూప్‌లు",
   "nav.calls": "కాల్స్",

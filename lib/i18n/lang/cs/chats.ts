@@ -178,7 +178,7 @@ export const cs: Translation<typeof en> = {
   "starredUnstar": "Zrušit označení zprávy",
   "nav.label": "Hlavní",
   "nav.chats": "Chaty",
-  "nav.people": "Lidé",
+  "nav.people": "Propojit",
   "nav.updates": "Aktualizace",
   "nav.groups": "Skupiny",
   "nav.calls": "Hovory",

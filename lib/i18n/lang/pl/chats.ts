@@ -186,7 +186,7 @@ export const pl: Translation<typeof en> = {
   "starredUnstar": "Usuń oznaczenie wiadomości",
   "nav.label": "Główna nawigacja",
   "nav.chats": "Czaty",
-  "nav.people": "Osoby",
+  "nav.people": "Połącz",
   "nav.updates": "Aktualizacje",
   "nav.groups": "Grupy",
   "nav.calls": "Połączenia",

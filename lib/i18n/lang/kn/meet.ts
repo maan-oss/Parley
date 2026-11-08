@@ -97,7 +97,7 @@ export const kn: Translation<typeof en> = {
   "section.interests": "ಆಸಕ್ತಿಗಳು",
   "section.area": "ನಿಮ್ಮ ಪ್ರದೇಶ",
   "section.none": "ಹೊಂದಿಸಿಲ್ಲ",
-  "people.title": "ಜನರು",
+  "people.title": "ಸಂಪರ್ಕಿಸಿ",
   "people.forYou": "ನಿಮಗಾಗಿ",
   "people.requests": "ವಿನಂತಿಗಳು",
   "people.filter": "ಜನರನ್ನು ತೋರಿಸಿ",

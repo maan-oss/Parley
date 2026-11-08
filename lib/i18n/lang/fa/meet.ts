@@ -97,7 +97,7 @@ export const fa: Translation<typeof en> = {
   "section.interests": "علاقه‌ها",
   "section.area": "منطقه شما",
   "section.none": "تنظیم نشده",
-  "people.title": "افراد",
+  "people.title": "ارتباط",
   "people.forYou": "برای شما",
   "people.requests": "درخواست‌ها",
   "people.filter": "نمایش افراد",

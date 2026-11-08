@@ -170,7 +170,7 @@ export const fr: Translation<typeof en> = {
   "starredUnstar": "Retirer des favoris",
   "nav.label": "Navigation principale",
   "nav.chats": "Discussions",
-  "nav.people": "Personnes",
+  "nav.people": "Relier",
   "nav.updates": "Actualités",
   "nav.groups": "Groupes",
   "nav.calls": "Appels",

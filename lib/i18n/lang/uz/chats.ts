@@ -170,7 +170,7 @@ export const uz: Translation<typeof en> = {
   "starredUnstar": "Yulduzchani olib tashlash",
   "nav.label": "Asosiy",
   "nav.chats": "Suhbatlar",
-  "nav.people": "Odamlar",
+  "nav.people": "Bog‘lanish",
   "nav.updates": "Yangilanishlar",
   "nav.groups": "Guruhlar",
   "nav.calls": "Qo‘ng‘iroqlar",

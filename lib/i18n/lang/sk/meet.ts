@@ -98,7 +98,7 @@ export const sk: Translation<typeof en> = {
   "section.interests": "Záujmy",
   "section.area": "Vaša oblasť",
   "section.none": "Nenastavené",
-  "people.title": "Ľudia",
+  "people.title": "Prepojiť",
   "people.forYou": "Pre vás",
   "people.requests": "Žiadosti",
   "people.filter": "Zobraziť ľudí",

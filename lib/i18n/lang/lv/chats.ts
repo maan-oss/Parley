@@ -175,7 +175,7 @@ export const lv: Translation<typeof en> = {
   "starredUnstar": "Noņemt atzīmi",
   "nav.label": "Galvenā navigācija",
   "nav.chats": "Tērzēšanas",
-  "nav.people": "Cilvēki",
+  "nav.people": "Savienoties",
   "nav.updates": "Atjauninājumi",
   "nav.groups": "Grupas",
   "nav.calls": "Zvani",

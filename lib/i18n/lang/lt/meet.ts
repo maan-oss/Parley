@@ -98,7 +98,7 @@ export const lt: Translation<typeof en> = {
   "section.interests": "Pomėgiai",
   "section.area": "Jūsų rajonas",
   "section.none": "Nenustatyta",
-  "people.title": "Žmonės",
+  "people.title": "Susisiekti",
   "people.forYou": "Jums",
   "people.requests": "Prašymai",
   "people.filter": "Rodyti žmones",

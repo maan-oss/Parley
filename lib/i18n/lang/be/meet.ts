@@ -104,7 +104,7 @@ export const be: Translation<typeof en> = {
   "section.interests": "Інтарэсы",
   "section.area": "Ваш раён",
   "section.none": "Не зададзена",
-  "people.title": "Людзі",
+  "people.title": "Звязацца",
   "people.forYou": "Для вас",
   "people.requests": "Запыты",
   "people.filter": "Паказаць людзей",

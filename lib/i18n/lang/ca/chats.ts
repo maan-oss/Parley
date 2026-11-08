@@ -170,7 +170,7 @@ export const ca: Translation<typeof en> = {
   "starredUnstar": "Desmarcar com a destacat",
   "nav.label": "Principal",
   "nav.chats": "Xats",
-  "nav.people": "Persones",
+  "nav.people": "Connecta",
   "nav.updates": "Actualitzacions",
   "nav.groups": "Grups",
   "nav.calls": "Trucades",

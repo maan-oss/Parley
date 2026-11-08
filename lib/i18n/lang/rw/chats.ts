@@ -170,7 +170,7 @@ export const rw: Translation<typeof en> = {
   "starredUnstar": "Kuramo inyenyeri ku butumwa",
   "nav.label": "Ibanze",
   "nav.chats": "Ibiganiro",
-  "nav.people": "Abantu",
+  "nav.people": "Huza",
   "nav.updates": "Amakuru",
   "nav.groups": "Amatsinda",
   "nav.calls": "Amahamagarwa",

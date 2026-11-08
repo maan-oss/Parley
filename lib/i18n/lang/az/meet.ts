@@ -97,7 +97,7 @@ export const az: Translation<typeof en> = {
   "section.interests": "Maraqlar",
   "section.area": "Əraziniz",
   "section.none": "Təyin edilməyib",
-  "people.title": "İnsanlar",
+  "people.title": "Əlaqə",
   "people.forYou": "Sizin üçün",
   "people.requests": "Sorğular",
   "people.filter": "İnsanları göstərin",

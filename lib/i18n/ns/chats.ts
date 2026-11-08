@@ -177,7 +177,7 @@ export const en = {
   starredUnstar: "Unstar message",
   "nav.label": "Primary",
   "nav.chats": "Chats",
-  "nav.people": "People",
+  "nav.people": "Connect",
   "nav.updates": "Updates",
   "nav.groups": "Groups",
   "nav.calls": "Calls",

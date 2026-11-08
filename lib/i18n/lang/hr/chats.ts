@@ -178,7 +178,7 @@ export const hr: Translation<typeof en> = {
   "starredUnstar": "Ukloni oznaku s poruke",
   "nav.label": "Glavno",
   "nav.chats": "Razgovori",
-  "nav.people": "Osobe",
+  "nav.people": "Poveži se",
   "nav.updates": "Ažuriranja",
   "nav.groups": "Grupe",
   "nav.calls": "Pozivi",

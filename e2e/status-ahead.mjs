@@ -133,14 +133,14 @@ async function openTextComposer(page) {
   await page.goto(`${BASE}/updates`);
   await page.locator("[data-scroll-page]").evaluateAll((els) => els.forEach((el) => { el.scrollTop = 0; }));
   await page.waitForTimeout(300);
-  const add = page.getByRole("button", { name: "Add to my status" });
+  const add = page.getByRole("button", { name: "Add to my updates" });
   await add.click({ timeout: 4000 }).catch(() => add.dispatchEvent("click"));
-  await page.getByLabel("Status text", { exact: true }).waitFor({ timeout: T });
+  await page.getByLabel("Update text", { exact: true }).waitFor({ timeout: T });
 }
 // Shares a text update from the composer: Done shows it as it will go, and the round button shares (or books) it.
 async function shareText(page, text, { close = false, later = false } = {}) {
   await openTextComposer(page);
-  await page.getByLabel("Status text", { exact: true }).fill(text);
+  await page.getByLabel("Update text", { exact: true }).fill(text);
   if (close) {
     await page.getByRole("button", { name: /^Who can see this:/ }).click();
     const sheet = page.getByRole("dialog", { name: "Who gets this update" });
@@ -166,7 +166,7 @@ async function inAnHour(page) {
 async function privacySheet(page) {
   await page.goto(`${BASE}/settings/privacy#status`);
   const sheet = page.getByRole("dialog").first();
-  await sheet.getByRole("radiogroup", { name: "Who can see my status updates" }).waitFor({ timeout: T });
+  await sheet.getByRole("radiogroup", { name: "Who can see my updates" }).waitFor({ timeout: T });
   return sheet;
 }
 async function setCloseFriends(page, people) {
@@ -240,7 +240,7 @@ try {
     await waitFor(async () => (await statusCount(ADA)) === 1, "the everyone update didn't reach the server");
     // The close friends choice, in the composer's audience sheet.
     await openTextComposer(A);
-    await A.getByLabel("Status text", { exact: true }).fill(CLOSE_TEXT);
+    await A.getByLabel("Update text", { exact: true }).fill(CLOSE_TEXT);
     await A.getByRole("button", { name: /^Who can see this:/ }).click();
     const who = A.getByRole("dialog", { name: "Who gets this update" });
     await who.waitFor({ timeout: T });
@@ -286,7 +286,7 @@ try {
     // Only share with Cy: the close friends update stays with close friends.
     const sheet = await privacySheet(A);
     await sheet.getByRole("radio", { name: "Only share with…", exact: true }).click();
-    const only = A.getByRole("dialog", { name: "Share status with…" });
+    const only = A.getByRole("dialog", { name: "Share updates with…" });
     await only.getByRole("button", { name: new RegExp(CY.name) }).click();
     await only.getByRole("button", { name: "Done", exact: true }).click();
     await A.waitForTimeout(800);
@@ -321,7 +321,7 @@ try {
   if (on("archive")) {
     const before = await statusCount(ADA);
     await A.goto(`${BASE}/updates`);
-    await A.getByRole("button", { name: "Add to my status" }).click();
+    await A.getByRole("button", { name: "Add to my updates" }).click();
     await A.locator('input[type=file][accept*="video/webm"]').setInputFiles(PHOTO);
     await A.getByLabel("Caption", { exact: true }).fill(`Teal wall ${TAG}`);
     await A.getByRole("button", { name: "Share photo" }).click();
@@ -403,7 +403,7 @@ try {
     const before = await statusCount(ADA);
     // A booked update that mentions Ben.
     await openTextComposer(A);
-    const box = A.getByLabel("Status text", { exact: true });
+    const box = A.getByLabel("Update text", { exact: true });
     await box.pressSequentially(`${LATER_TEXT} @Be`);
     const list = A.getByRole("listbox", { name: "People to mention" });
     await list.getByRole("option", { name: new RegExp(BEN.name) }).click();
@@ -492,7 +492,7 @@ try {
     await check("Ben gets it then", B.getByRole("button", { name: new RegExp(`^${ADA.name}: ${LATER_TEXT}`) }).waitFor({ timeout: T }));
     // The chat's address is the same on both sides.
     await B.goto(adaBen);
-    await check("followed by the note that it mentions him", B.locator("[data-status-mention-card]").last().getByText("Ada mentioned you in their status", { exact: true }).waitFor({ timeout: T }));
+    await check("followed by the note that it mentions him", B.locator("[data-status-mention-card]").last().getByText("Ada mentioned you in their update", { exact: true }).waitFor({ timeout: T }));
     log(!(await withDb((db) => db.one("SELECT 1 FROM scheduled_statuses WHERE user_id = ?", adaId))), "nothing of Ada's is waiting on the server any more");
     await A.goto(`${BASE}/updates`);
     await A.waitForTimeout(1500);

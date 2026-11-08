@@ -97,7 +97,7 @@ export const te: Translation<typeof en> = {
   "section.interests": "ఆసక్తులు",
   "section.area": "మీ ప్రాంతం",
   "section.none": "సెట్ చేయలేదు",
-  "people.title": "వ్యక్తులు",
+  "people.title": "కనెక్ట్",
   "people.forYou": "మీ కోసం",
   "people.requests": "అభ్యర్థనలు",
   "people.filter": "వ్యక్తులను చూపించు",

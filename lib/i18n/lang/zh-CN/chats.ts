@@ -170,7 +170,7 @@ export const zhCN: Translation<typeof en> = {
   "starredUnstar": "取消星标",
   "nav.label": "主导航",
   "nav.chats": "聊天",
-  "nav.people": "用户",
+  "nav.people": "连接",
   "nav.updates": "动态",
   "nav.groups": "群组",
   "nav.calls": "通话",

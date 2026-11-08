@@ -97,7 +97,7 @@ export const ps: Translation<typeof en> = {
   "section.interests": "علاقې",
   "section.area": "ستاسو سیمه",
   "section.none": "نه ده ټاکل شوی",
-  "people.title": "خلک",
+  "people.title": "اړیکه",
   "people.forYou": "ستاسو لپاره",
   "people.requests": "غوښتنې",
   "people.filter": "خلک وښایئ",

@@ -170,7 +170,7 @@ export const ka: Translation<typeof en> = {
   "starredUnstar": "შეტყობინების მონიშვნის მოხსნა",
   "nav.label": "მთავარი",
   "nav.chats": "ჩატები",
-  "nav.people": "ადამიანები",
+  "nav.people": "დაკავშირება",
   "nav.updates": "განახლებები",
   "nav.groups": "ჯგუფები",
   "nav.calls": "ზარები",

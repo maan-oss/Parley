@@ -179,7 +179,7 @@ export const ga: Translation<typeof en> = {
   "starredUnstar": "Bain an réalta den teachtaireacht",
   "nav.label": "Príomh",
   "nav.chats": "Comhráite",
-  "nav.people": "Daoine",
+  "nav.people": "Ceangail",
   "nav.updates": "Nuashonruithe",
   "nav.groups": "Grúpaí",
   "nav.calls": "Glaonna",

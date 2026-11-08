@@ -170,7 +170,7 @@ export const fil: Translation<typeof en> = {
   "starredUnstar": "Alisin ang star sa mensahe",
   "nav.label": "Pangunahin",
   "nav.chats": "Mga chat",
-  "nav.people": "Mga tao",
+  "nav.people": "Kumonekta",
   "nav.updates": "Mga update",
   "nav.groups": "Mga grupo",
   "nav.calls": "Mga tawag",

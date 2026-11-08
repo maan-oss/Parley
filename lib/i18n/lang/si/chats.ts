@@ -170,7 +170,7 @@ export const si: Translation<typeof en> = {
   "starredUnstar": "තරු ලකුණ ඉවත් කරන්න",
   "nav.label": "ප්‍රධාන",
   "nav.chats": "චැට්",
-  "nav.people": "පුද්ගලයින්",
+  "nav.people": "සම්බන්ධ වන්න",
   "nav.updates": "යාවත්කාලීන",
   "nav.groups": "ග්‍රූප්",
   "nav.calls": "ඇමතුම්",

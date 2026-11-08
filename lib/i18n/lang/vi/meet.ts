@@ -97,7 +97,7 @@ export const vi: Translation<typeof en> = {
   "section.interests": "Sở thích",
   "section.area": "Khu vực của bạn",
   "section.none": "Chưa đặt",
-  "people.title": "Mọi người",
+  "people.title": "Kết nối",
   "people.forYou": "Dành cho bạn",
   "people.requests": "Yêu cầu",
   "people.filter": "Hiển thị mọi người",

@@ -170,7 +170,7 @@ export const sv: Translation<typeof en> = {
   "starredUnstar": "Ta bort stjärnmarkering",
   "nav.label": "Huvudnavigering",
   "nav.chats": "Chattar",
-  "nav.people": "Personer",
+  "nav.people": "Koppla",
   "nav.updates": "Uppdateringar",
   "nav.groups": "Grupper",
   "nav.calls": "Samtal",

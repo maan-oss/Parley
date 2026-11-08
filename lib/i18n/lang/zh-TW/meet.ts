@@ -97,7 +97,7 @@ export const zhTW: Translation<typeof en> = {
   "section.interests": "興趣",
   "section.area": "你的地區",
   "section.none": "未設定",
-  "people.title": "找人",
+  "people.title": "連結",
   "people.forYou": "為你推薦",
   "people.requests": "要求",
   "people.filter": "顯示的人",

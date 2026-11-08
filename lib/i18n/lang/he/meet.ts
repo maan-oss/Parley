@@ -97,7 +97,7 @@ export const he: Translation<typeof en> = {
   "section.interests": "תחומי עניין",
   "section.area": "האזור שלך",
   "section.none": "לא הוגדר",
-  "people.title": "אנשים",
+  "people.title": "התחברות",
   "people.forYou": "בשבילך",
   "people.requests": "בקשות",
   "people.filter": "הצג אנשים",

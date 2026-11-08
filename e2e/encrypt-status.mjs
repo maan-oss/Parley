@@ -201,8 +201,8 @@ try {
   // ===== Ada posts a text update; Ben's screen takes it live =====
   await check("Ada posts a text update, and Ben's Updates screen shows it live", (async () => {
     await A.goto(`${BASE}/updates`);
-    await A.getByRole("button", { name: "Add to my status" }).click();
-    await A.getByLabel("Status text", { exact: true }).fill(TEXT);
+    await A.getByRole("button", { name: "Add to my updates" }).click();
+    await A.getByLabel("Update text", { exact: true }).fill(TEXT);
     await A.getByRole("button", { name: "Background Blue", exact: true }).click();
     // Done shows the update as it will be posted; Share update posts it (redesign).
     await A.getByRole("button", { name: "Done", exact: true }).click();
@@ -214,7 +214,7 @@ try {
   // ===== Ada posts a photo update, with a caption; Ben's screen takes it live =====
   const photo = await makePng(A, "sealed-photo.png");
   await check("Ada posts a photo update, and Ben's Updates screen shows it live", (async () => {
-    await A.getByRole("button", { name: "Add to my status" }).click();
+    await A.getByRole("button", { name: "Add to my updates" }).click();
     await A.locator('input[type=file][accept*="video/webm"]').setInputFiles(photo);
     await A.getByLabel("Caption", { exact: true }).fill(CAPTION);
     await A.getByRole("button", { name: "Share photo" }).click();
@@ -245,7 +245,7 @@ try {
   // ===== After a reload, both updates still open for Ben (the key comes from his envelope) =====
   await check("after a reload Ben still reads both updates", (async () => {
     await B.reload();
-    await B.getByText("My status", { exact: true }).waitFor({ timeout: T });
+    await B.getByText("My updates", { exact: true }).waitFor({ timeout: T });
     await adaTile(B).click();
     await viewer(B).getByText(TEXT, { exact: false }).first().waitFor({ timeout: T });
     await B.getByRole("button", { name: "Next update" }).click();

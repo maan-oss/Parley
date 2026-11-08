@@ -176,7 +176,7 @@ export const it: Translation<typeof en> = {
   "starredUnstar": "Rimuovi dagli speciali",
   "nav.label": "Principale",
   "nav.chats": "Chat",
-  "nav.people": "Persone",
+  "nav.people": "Connetti",
   "nav.updates": "Aggiornamenti",
   "nav.groups": "Gruppi",
   "nav.calls": "Chiamate",

@@ -170,7 +170,7 @@ export const bn: Translation<typeof en> = {
   "starredUnstar": "স্টার সরান",
   "nav.label": "প্রধান",
   "nav.chats": "চ্যাট",
-  "nav.people": "মানুষ",
+  "nav.people": "সংযোগ",
   "nav.updates": "আপডেট",
   "nav.groups": "গ্রুপ",
   "nav.calls": "কল",

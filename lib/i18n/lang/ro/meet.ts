@@ -98,7 +98,7 @@ export const ro: Translation<typeof en> = {
   "section.interests": "Interese",
   "section.area": "Zona dumneavoastră",
   "section.none": "Nesetat",
-  "people.title": "Persoane",
+  "people.title": "Conectează-te",
   "people.forYou": "Pentru dumneavoastră",
   "people.requests": "Cereri",
   "people.filter": "Afișați persoanele",

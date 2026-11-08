@@ -97,7 +97,7 @@ export const fil: Translation<typeof en> = {
   "section.interests": "Mga hilig",
   "section.area": "Iyong lugar",
   "section.none": "Hindi pa nakatakda",
-  "people.title": "Mga tao",
+  "people.title": "Kumonekta",
   "people.forYou": "Para sa iyo",
   "people.requests": "Mga hiling",
   "people.filter": "Ipakita ang mga tao",

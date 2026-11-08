@@ -170,7 +170,7 @@ export const bg: Translation<typeof en> = {
   "starredUnstar": "Премахни звездичката",
   "nav.label": "Основни",
   "nav.chats": "Чатове",
-  "nav.people": "Хора",
+  "nav.people": "Свържи се",
   "nav.updates": "Актуализации",
   "nav.groups": "Групи",
   "nav.calls": "Обаждания",

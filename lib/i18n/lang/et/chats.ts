@@ -170,7 +170,7 @@ export const et: Translation<typeof en> = {
   "starredUnstar": "Eemalda tärn",
   "nav.label": "Peamine",
   "nav.chats": "Vestlused",
-  "nav.people": "Inimesed",
+  "nav.people": "Ühenda",
   "nav.updates": "Olekud",
   "nav.groups": "Grupid",
   "nav.calls": "Kõned",

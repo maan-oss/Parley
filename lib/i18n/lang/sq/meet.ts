@@ -97,7 +97,7 @@ export const sq: Translation<typeof en> = {
   "section.interests": "Pëlqimet",
   "section.area": "Zona juaj",
   "section.none": "Nuk është vendosur",
-  "people.title": "Persona",
+  "people.title": "Lidhu",
   "people.forYou": "Për ju",
   "people.requests": "Kërkesat",
   "people.filter": "Shfaq personat",

@@ -97,7 +97,7 @@ export const mr: Translation<typeof en> = {
   "section.interests": "आवडी",
   "section.area": "तुमचा भाग",
   "section.none": "सेट केलेले नाही",
-  "people.title": "लोक",
+  "people.title": "जोडा",
   "people.forYou": "तुमच्यासाठी",
   "people.requests": "विनंत्या",
   "people.filter": "लोक दाखवा",

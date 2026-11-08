@@ -170,7 +170,7 @@ export const ha: Translation<typeof en> = {
   "starredUnstar": "Cire tauraro daga saƙo",
   "nav.label": "Babba",
   "nav.chats": "Hirori",
-  "nav.people": "Mutane",
+  "nav.people": "Haɗa",
   "nav.updates": "Sabuntawa",
   "nav.groups": "Rukunoni",
   "nav.calls": "Kira",

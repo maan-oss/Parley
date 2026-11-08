@@ -99,7 +99,7 @@ export const uk: Translation<typeof en> = {
   "section.interests": "Інтереси",
   "section.area": "Ваш район",
   "section.none": "Не вказано",
-  "people.title": "Люди",
+  "people.title": "Зв’язатися",
   "people.forYou": "Для вас",
   "people.requests": "Запити",
   "people.filter": "Показувати людей",

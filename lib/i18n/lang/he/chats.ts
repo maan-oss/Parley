@@ -170,7 +170,7 @@ export const he: Translation<typeof en> = {
   "starredUnstar": "הסר כוכב מההודעה",
   "nav.label": "ראשי",
   "nav.chats": "צ'אטים",
-  "nav.people": "אנשים",
+  "nav.people": "התחברות",
   "nav.updates": "עדכונים",
   "nav.groups": "קבוצות",
   "nav.calls": "שיחות",

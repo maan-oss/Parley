@@ -92,7 +92,7 @@ async function setAudience(page, option, person) {
   await page.goto(`${BASE}/settings/privacy#status`);
   await page.getByRole("dialog").first().getByRole("radio", { name: option, exact: true }).click();
   if (!person) return;
-  const sheet = page.getByRole("dialog", { name: option === "My contacts except…" ? "Hide status from…" : "Share status with…" });
+  const sheet = page.getByRole("dialog", { name: option === "My contacts except…" ? "Hide updates from…" : "Share updates with…" });
   await sheet.waitFor({ timeout: T });
   await sheet.getByRole("button", { name: new RegExp(person.name) }).click();
   await sheet.getByRole("button", { name: new RegExp(person.name) }).and(page.locator("[aria-pressed=true]")).waitFor({ timeout: T });
@@ -118,14 +118,14 @@ try {
 
   // 1. Ada shares a text update and a video update.
   await A.goto(`${BASE}/updates`);
-  await A.getByRole("button", { name: "Add to my status" }).click();
-  await A.getByLabel("Status text", { exact: true }).fill(TEXT);
+  await A.getByRole("button", { name: "Add to my updates" }).click();
+  await A.getByLabel("Update text", { exact: true }).fill(TEXT);
   await A.getByRole("button", { name: "Background Blue", exact: true }).click();
   // Done shows the update as it will be posted; Share update posts it from there (redesign).
   await A.getByRole("button", { name: "Done", exact: true }).click();
   await A.getByRole("button", { name: "Share update" }).click();
   await A.getByText("1 update ·", { exact: false }).waitFor({ timeout: T });
-  await A.getByRole("button", { name: "Add to my status" }).click();
+  await A.getByRole("button", { name: "Add to my updates" }).click();
   await A.locator('input[type=file][accept*="video/webm"]').setInputFiles(CLIP);
   await A.getByLabel("Caption", { exact: true }).fill(CAPTION);
   await A.waitForTimeout(700);
@@ -197,13 +197,13 @@ try {
   const replyRow = A.locator("div[id^='m-']").filter({ hasText: REPLY }).first();
   await check(replyRow.waitFor({ timeout: T }), "Ada receives Ben's reply in their chat");
   const quote = replyRow.locator("[data-status-quote]");
-  await check(quote.getByText("You · Status", { exact: true }).waitFor({ timeout: T }).then(() => quote.getByText(TEXT, { exact: true }).first().waitFor({ timeout: T })), "the reply carries a quote of Ada's update");
+  await check(quote.getByText("You · Update", { exact: true }).waitFor({ timeout: T }).then(() => quote.getByText(TEXT, { exact: true }).first().waitFor({ timeout: T })), "the reply carries a quote of Ada's update");
   await A.waitForTimeout(600);
   await A.screenshot({ path: path.join(OUT, "6-ada-reply-quote.png") });
 
   // 6. Ada's viewers list shows Ben, when he looked, and his reaction.
   await A.goto(`${BASE}/updates`);
-  await A.getByRole("button", { name: /^My status/ }).click();
+  await A.getByRole("button", { name: /^My updates/ }).click();
   await viewer(A).getByText(TEXT, { exact: true }).waitFor({ timeout: T });
   const views = A.getByRole("button", { name: "1 view, 1 reaction", exact: true });
   await check(views.waitFor({ timeout: T }), "Ada's update shows 1 view and 1 reaction");
@@ -233,7 +233,7 @@ try {
   await A.screenshot({ path: path.join(OUT, "9-ada-privacy.png") });
   await check(adaTile(C).waitFor({ state: "detached", timeout: T }), "Cy's open Updates list loses Ada's card live");
   await C.reload();
-  await C.getByText("My status", { exact: true }).waitFor({ timeout: T });
+  await C.getByText("My updates", { exact: true }).waitFor({ timeout: T });
   log((await adaTile(C).count()) === 0, "after a reload Cy still has no card for Ada");
   let html = await pageHtml(C);
   const leaks = [TEXT, CAPTION, videoSrc, posterSrc].filter((x) => x && html.includes(x));
@@ -251,7 +251,7 @@ try {
   await B.reload();
   await check(adaTile(B).waitFor({ timeout: T }), "Ben, on the list, still sees Ada's updates");
   await C.reload();
-  await C.getByText("My status", { exact: true }).waitFor({ timeout: T });
+  await C.getByText("My updates", { exact: true }).waitFor({ timeout: T });
   html = await pageHtml(C);
   log((await adaTile(C).count()) === 0 && !html.includes(TEXT), "Cy, not on the list, gets none of them");
 
@@ -279,7 +279,7 @@ try {
   // 10. Ada deletes the video update. It leaves Ben's open list at once, and its file is gone.
   await B.getByRole("button", { name: `${ADA.name}: video update, 2 updates`, exact: true }).waitFor({ timeout: T });
   await A.goto(`${BASE}/updates`);
-  await A.getByRole("button", { name: /^My status/ }).click();
+  await A.getByRole("button", { name: /^My updates/ }).click();
   await viewer(A).getByText(TEXT, { exact: true }).waitFor({ timeout: T });
   await A.keyboard.press("ArrowRight");
   await A.getByRole("button", { name: "Play video" }).waitFor({ timeout: T });
@@ -299,14 +299,14 @@ try {
 
   // 11. Back to My contacts: Cy, on the Updates screen, gets Ada's update again without reloading.
   await C.goto(`${BASE}/updates`);
-  await C.getByText("My status", { exact: true }).waitFor({ timeout: T });
+  await C.getByText("My updates", { exact: true }).waitFor({ timeout: T });
   await A.goto(`${BASE}/settings/privacy#status`);
   await A.getByRole("dialog").first().getByRole("radio", { name: "My contacts", exact: true }).click();
   await check(adaTile(C).waitFor({ timeout: T }), "switching back to My contacts gives Cy the update live");
 
   // 12. Photo updates still work: Ada shares one with a caption, Ben opens it.
   await A.goto(`${BASE}/updates`);
-  await A.getByRole("button", { name: "Add to my status" }).click();
+  await A.getByRole("button", { name: "Add to my updates" }).click();
   await A.locator('input[type=file][accept*="video/webm"]').setInputFiles(PHOTO);
   await A.getByLabel("Caption", { exact: true }).fill("Bench view");
   await A.getByRole("button", { name: "Share photo" }).click();
@@ -323,7 +323,7 @@ try {
 
   // 12b. The colours for a text update, on Ben's phone: WhatsApp's bold row, Teal first, Cream the one light colour.
   await B.goto(`${BASE}/updates`);
-  await B.getByRole("button", { name: "Add to my status" }).first().click();
+  await B.getByRole("button", { name: "Add to my updates" }).first().click();
   const swatches = B.locator("[data-status-swatches]");
   await check(
     (async () => {
@@ -351,10 +351,10 @@ try {
     })(),
     "on a 390-pixel phone the row scrolls inside the screen, its far edge faded",
   );
-  await B.getByLabel("Status text", { exact: true }).fill("Chai at four?");
+  await B.getByLabel("Update text", { exact: true }).fill("Chai at four?");
   await B.getByRole("button", { name: "Background Cream", exact: true }).click();
   await check(
-    B.waitForFunction(() => getComputedStyle(document.querySelector('textarea[aria-label="Status text"]')).color === "rgb(29, 27, 24)", null, { timeout: 5000 }),
+    B.waitForFunction(() => getComputedStyle(document.querySelector('textarea[aria-label="Update text"]')).color === "rgb(29, 27, 24)", null, { timeout: 5000 }),
     "Cream, the light colour, takes dark words",
   );
   await B.waitForTimeout(500);
@@ -368,19 +368,19 @@ try {
       await db.run("UPDATE statuses SET created_at = created_at - 25 * 3600000 WHERE user_id = (SELECT id FROM users WHERE handle = ?)", ADA.handle);
     });
     await B.goto(`${BASE}/updates`);
-    await B.getByText("My status", { exact: true }).waitFor({ timeout: T });
+    await B.getByText("My updates", { exact: true }).waitFor({ timeout: T });
     // The list draws from this browser's copy first; the server's answer, which drops the old update, comes with the next sync.
     for (let i = 0; i < 30 && (await adaTile(B).count()) > 0; i++) await B.waitForTimeout(1000);
     log((await adaTile(B).count()) === 0, "updates more than a day old are gone from Ben's list");
     log((await fetchStatus(B, photoSrc)) === 404, "and the media route stops serving their files");
     // Cy has no reply quoting it, so nothing of it may be left in the page the server sends him.
     await C.goto(`${BASE}/updates`);
-    await C.getByText("My status", { exact: true }).waitFor({ timeout: T });
+    await C.getByText("My updates", { exact: true }).waitFor({ timeout: T });
     for (let i = 0; i < 30 && (await adaTile(C).count()) > 0; i++) await C.waitForTimeout(1000);
     html = await pageHtml(C);
     log((await adaTile(C).count()) === 0 && !html.includes(TEXT), "and from Cy's list and what the server sends him");
     await A.goto(`${BASE}/updates`);
-    await check(A.getByText("Tap to add a status update", { exact: true }).waitFor({ timeout: T }), "and from Ada's own My status");
+    await check(A.getByText("Tap to add an update", { exact: true }).waitFor({ timeout: T }), "and from Ada's own My updates");
   } else {
     console.log("SKIP expiry check: set DATABASE_URL to the test server's database");
   }

@@ -97,7 +97,7 @@ export const kk: Translation<typeof en> = {
   "section.interests": "Қызығушылықтар",
   "section.area": "Сіздің ауданыңыз",
   "section.none": "Орнатылмаған",
-  "people.title": "Адамдар",
+  "people.title": "Байланыс",
   "people.forYou": "Сізге",
   "people.requests": "Сұраныстар",
   "people.filter": "Адамдарды көрсету",

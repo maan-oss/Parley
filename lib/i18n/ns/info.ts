@@ -180,7 +180,7 @@ export const en = {
   "keys.viewer": "Photo viewer",
   "keys.photoStep": "Previous or next photo",
   "keys.closePhoto": "Close the photo",
-  "keys.status": "Status updates",
+  "keys.status": "Updates",
   "keys.updateStep": "Previous or next update",
   "keys.pause": "Pause, or play a video",
   "keys.mute": "Mute or unmute a video",

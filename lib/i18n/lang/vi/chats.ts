@@ -170,7 +170,7 @@ export const vi: Translation<typeof en> = {
   "starredUnstar": "Bỏ gắn dấu sao",
   "nav.label": "Chính",
   "nav.chats": "Trò chuyện",
-  "nav.people": "Mọi người",
+  "nav.people": "Kết nối",
   "nav.updates": "Cập nhật",
   "nav.groups": "Nhóm",
   "nav.calls": "Cuộc gọi",

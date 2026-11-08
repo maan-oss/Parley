@@ -170,7 +170,7 @@ export const mk: Translation<typeof en> = {
   "starredUnstar": "Отстрани ознака",
   "nav.label": "Главно",
   "nav.chats": "Разговори",
-  "nav.people": "Луѓе",
+  "nav.people": "Поврзи се",
   "nav.updates": "Новости",
   "nav.groups": "Групи",
   "nav.calls": "Повици",

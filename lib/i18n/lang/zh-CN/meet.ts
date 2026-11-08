@@ -97,7 +97,7 @@ export const zhCN: Translation<typeof en> = {
   "section.interests": "兴趣",
   "section.area": "你的区域",
   "section.none": "未设置",
-  "people.title": "用户",
+  "people.title": "连接",
   "people.forYou": "为你推荐",
   "people.requests": "请求",
   "people.filter": "显示用户",

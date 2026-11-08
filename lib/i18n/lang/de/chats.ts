@@ -170,7 +170,7 @@ export const de: Translation<typeof en> = {
   "starredUnstar": "Markierung entfernen",
   "nav.label": "Hauptnavigation",
   "nav.chats": "Chats", // en
-  "nav.people": "Personen",
+  "nav.people": "Vernetzen",
   "nav.updates": "Status",
   "nav.groups": "Gruppen",
   "nav.calls": "Anrufe",

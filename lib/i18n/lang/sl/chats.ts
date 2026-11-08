@@ -186,7 +186,7 @@ export const sl: Translation<typeof en> = {
   "starredUnstar": "Odstrani oznako sporočila",
   "nav.label": "Glavno",
   "nav.chats": "Klepeti",
-  "nav.people": "Ljudje",
+  "nav.people": "Poveži se",
   "nav.updates": "Posodobitve",
   "nav.groups": "Skupine",
   "nav.calls": "Klici",

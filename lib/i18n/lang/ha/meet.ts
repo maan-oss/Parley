@@ -97,7 +97,7 @@ export const ha: Translation<typeof en> = {
   "section.interests": "Abubuwan da kuke so",
   "section.area": "Yankinku",
   "section.none": "Ba a saita ba",
-  "people.title": "Mutane",
+  "people.title": "Haɗa",
   "people.forYou": "A gare ku",
   "people.requests": "Buƙatu",
   "people.filter": "Nuna mutane",

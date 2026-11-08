@@ -170,7 +170,7 @@ export const kn: Translation<typeof en> = {
   "starredUnstar": "ನಕ್ಷತ್ರ ತೆಗೆದುಹಾಕಿ",
   "nav.label": "ಮುಖ್ಯ",
   "nav.chats": "ಚಾಟ್‌ಗಳು",
-  "nav.people": "ಜನರು",
+  "nav.people": "ಸಂಪರ್ಕಿಸಿ",
   "nav.updates": "ಅಪ್‌ಡೇಟ್‌ಗಳು",
   "nav.groups": "ಗುಂಪುಗಳು",
   "nav.calls": "ಕರೆಗಳು",

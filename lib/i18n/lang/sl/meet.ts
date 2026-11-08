@@ -99,7 +99,7 @@ export const sl: Translation<typeof en> = {
   "section.interests": "Interesi",
   "section.area": "Vaše območje",
   "section.none": "Ni nastavljeno",
-  "people.title": "Ljudje",
+  "people.title": "Poveži se",
   "people.forYou": "Za vas",
   "people.requests": "Zahteve",
   "people.filter": "Pokaži osebe",

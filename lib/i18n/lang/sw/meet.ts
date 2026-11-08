@@ -97,7 +97,7 @@ export const sw: Translation<typeof en> = {
   "section.interests": "Mambo unayopenda",
   "section.area": "Eneo lako",
   "section.none": "Haijawekwa",
-  "people.title": "Watu",
+  "people.title": "Unganisha",
   "people.forYou": "Kwa ajili yako",
   "people.requests": "Maombi",
   "people.filter": "Onyesha watu",

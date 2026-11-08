@@ -170,7 +170,7 @@ export const sq: Translation<typeof en> = {
   "starredUnstar": "Hiq yllin nga mesazhi",
   "nav.label": "Kryesore",
   "nav.chats": "Biseda",
-  "nav.people": "Persona",
+  "nav.people": "Lidhu",
   "nav.updates": "Përditësime",
   "nav.groups": "Grupe",
   "nav.calls": "Telefonata",

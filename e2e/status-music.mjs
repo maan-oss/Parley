@@ -106,8 +106,8 @@ try {
 
   await check("Ada adds a song to a text update, picks the part that plays and hears it", (async () => {
     await A.goto(`${BASE}/updates`);
-    await A.getByRole("button", { name: "Add to my status" }).click();
-    await A.getByLabel("Status text", { exact: true }).fill(TEXT);
+    await A.getByRole("button", { name: "Add to my updates" }).click();
+    await A.getByLabel("Update text", { exact: true }).fill(TEXT);
     await A.getByRole("button", { name: "Add music", exact: true }).click();
     const sheet = A.getByRole("dialog", { name: "Music" });
     await sheet.locator("input[type=file]").setInputFiles(SONG);

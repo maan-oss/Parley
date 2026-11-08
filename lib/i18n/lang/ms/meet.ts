@@ -97,7 +97,7 @@ export const ms: Translation<typeof en> = {
   "section.interests": "Minat",
   "section.area": "Kawasan anda",
   "section.none": "Tidak ditetapkan",
-  "people.title": "Orang",
+  "people.title": "Sambung",
   "people.forYou": "Untuk anda",
   "people.requests": "Permintaan",
   "people.filter": "Tunjukkan orang",

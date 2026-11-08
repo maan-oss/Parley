@@ -170,7 +170,7 @@ export const ms: Translation<typeof en> = {
   "starredUnstar": "Nyahbintang mesej",
   "nav.label": "Utama",
   "nav.chats": "Sembang",
-  "nav.people": "Orang",
+  "nav.people": "Sambung",
   "nav.updates": "Kemas kini",
   "nav.groups": "Kumpulan",
   "nav.calls": "Panggilan",

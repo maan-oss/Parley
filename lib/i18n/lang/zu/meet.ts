@@ -97,7 +97,7 @@ export const zu: Translation<typeof en> = {
   "section.interests": "Izintandokazi",
   "section.area": "Indawo yakho",
   "section.none": "Akukasethwa",
-  "people.title": "Abantu",
+  "people.title": "Xhuma",
   "people.forYou": "Kuwe",
   "people.requests": "Izicelo",
   "people.filter": "Bonisa abantu",

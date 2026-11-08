@@ -170,7 +170,7 @@ export const ps: Translation<typeof en> = {
   "starredUnstar": "ستوری لرې کړئ",
   "nav.label": "لومړنی",
   "nav.chats": "چټونه",
-  "nav.people": "خلک",
+  "nav.people": "اړیکه",
   "nav.updates": "حالتونه",
   "nav.groups": "ډلې",
   "nav.calls": "زنګونه",

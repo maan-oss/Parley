@@ -97,7 +97,7 @@ export const ja: Translation<typeof en> = {
   "section.interests": "興味",
   "section.area": "お住まいの地域",
   "section.none": "未設定",
-  "people.title": "人を探す",
+  "people.title": "つながる",
   "people.forYou": "おすすめ",
   "people.requests": "リクエスト",
   "people.filter": "表示する人",

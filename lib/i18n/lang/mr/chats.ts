@@ -170,7 +170,7 @@ export const mr: Translation<typeof en> = {
   "starredUnstar": "संदेशावरील स्टार काढा",
   "nav.label": "मुख्य नेव्हिगेशन",
   "nav.chats": "चॅट",
-  "nav.people": "लोक",
+  "nav.people": "जोडा",
   "nav.updates": "अपडेट",
   "nav.groups": "ग्रुप",
   "nav.calls": "कॉल",

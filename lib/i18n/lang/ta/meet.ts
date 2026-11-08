@@ -97,7 +97,7 @@ export const ta: Translation<typeof en> = {
   "section.interests": "ஆர்வங்கள்",
   "section.area": "உங்கள் பகுதி",
   "section.none": "அமைக்கப்படவில்லை",
-  "people.title": "நபர்கள்",
+  "people.title": "இணை",
   "people.forYou": "உங்களுக்காக",
   "people.requests": "கோரிக்கைகள்",
   "people.filter": "நபர்களைக் காட்டு",

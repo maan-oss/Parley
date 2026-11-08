@@ -100,7 +100,7 @@ export const ga: Translation<typeof en> = {
   "section.interests": "Spéiseanna",
   "section.area": "Do limistéar",
   "section.none": "Gan socrú",
-  "people.title": "Daoine",
+  "people.title": "Ceangail",
   "people.forYou": "Duit",
   "people.requests": "Iarratais",
   "people.filter": "Taispeáin daoine",

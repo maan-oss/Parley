@@ -170,7 +170,7 @@ export const zu: Translation<typeof en> = {
   "starredUnstar": "Susa inkanyezi kulo mlayezo",
   "nav.label": "Okuyinhloko",
   "nav.chats": "Izingxoxo",
-  "nav.people": "Abantu",
+  "nav.people": "Xhuma",
   "nav.updates": "Izibuyekezo",
   "nav.groups": "Amaqembu",
   "nav.calls": "Amakholi",

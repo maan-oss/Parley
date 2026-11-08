@@ -2,7 +2,7 @@
 // chats, so each is the others' contact.
 //
 //  1. Mentions: Ada types "@Be" in a text update, picks Ben from the list and shares. Ben gets a note in his chat with Ada
-//     ("Ada mentioned you in their status") and an alert saying so; the update picks his name out and says "Mentioned you".
+//     ("Ada mentioned you in their update") and an alert saying so; the update picks his name out and says "Mentioned you".
 //     He reshares it from the note: his own update, marked "Reshared from Ada Moreau", which Ada then sees. The server never
 //     stores the words or who was mentioned in a readable form.
 //  2. Poll sticker: Ada shares an update with a poll; Ben and Cy vote. Ada sees the tally and who voted for what; Ben sees only
@@ -196,20 +196,20 @@ async function waitForDevice(who, page) {
 
 const viewer = (page) => page.getByRole("dialog", { name: /’s update$/ });
 const tile = (page, who) => page.getByRole("button", { name: new RegExp(`^${who.name}: `) });
-const myStatus = (page) => page.getByRole("button", { name: /^My status/ }).first();
+const myStatus = (page) => page.getByRole("button", { name: /^My updates/ }).first();
 const userId = (who) => withDb(async (db) => (await db.one("SELECT id FROM users WHERE handle = ?", who.handle)).id);
 
 async function openTextComposer(page) {
   await page.goto(`${BASE}/updates`);
-  // The list can come back scrolled a little, which puts “Add to my status” under the page header; bring every scroll page to its top.
+  // The list can come back scrolled a little, which puts “Add to my updates” under the page header; bring every scroll page to its top.
   await page.locator("[data-scroll-page]").evaluateAll((els) => els.forEach((el) => { el.scrollTop = 0; }));
   await page.waitForTimeout(300);
   // If the page header sits over the button (the list can settle a little way down), a click lands on the header; dispatch the click instead.
-  const add = page.getByRole("button", { name: "Add to my status" });
+  const add = page.getByRole("button", { name: "Add to my updates" });
   await add.click({ timeout: 4000 }).catch(() => add.dispatchEvent("click"));
-  await page.getByLabel("Status text", { exact: true }).waitFor({ timeout: T });
+  await page.getByLabel("Update text", { exact: true }).waitFor({ timeout: T });
 }
-// My status counts n updates. The page stays where it is: a reload while an update is still being sealed would drop it.
+// My updates count n updates. The page stays where it is: a reload while an update is still being sealed would drop it.
 // Waits for My status to count n updates, failing straight away (with the reason) if the one being shared doesn't send.
 async function countUpdates(page, n, timeout = 120_000) {
   const counted = page.getByText(n === 1 ? "1 update ·" : `${n} updates ·`, { exact: false });
@@ -305,14 +305,14 @@ try {
     window.__alerts.length = 0;
   });
   await openTextComposer(A);
-  const box = A.getByLabel("Status text", { exact: true });
+  const box = A.getByLabel("Update text", { exact: true });
   await box.pressSequentially(`${MENTION_TEXT} @Be`);
   const list = A.getByRole("listbox", { name: "People to mention" });
   await check("typing @ in a text update lists the people it will be shared with", list.getByRole("option", { name: new RegExp(BEN.name) }).waitFor({ timeout: T }));
   await A.waitForTimeout(400);
   await shot(A, "01-ada-mention-list-desktop.png");
   await list.getByRole("option", { name: new RegExp(BEN.name) }).click();
-  await check("picking Ben writes his name into the words", A.waitForFunction((want) => document.querySelector('textarea[aria-label="Status text"]')?.value.includes(want), `@${BEN.name}`, { timeout: T }));
+  await check("picking Ben writes his name into the words", A.waitForFunction((want) => document.querySelector('textarea[aria-label="Update text"]')?.value.includes(want), `@${BEN.name}`, { timeout: T }));
   // Done shows the update as it will be posted; Share update posts it (redesign).
   await A.getByRole("button", { name: "Done", exact: true }).click();
   await A.getByRole("button", { name: "Share update" }).click();
@@ -320,15 +320,15 @@ try {
 
   const alert = await B.waitForFunction(() => window.__alerts.find((a) => a.title.includes("mentioned you")), null, { timeout: T }).then((h) => h.jsonValue()).catch(() => null);
   // Alerts show no words until previews are turned on (the default), so it says only that it is a status update.
-  log(!!alert && alert.title === "Ada mentioned you in their status" && alert.body === "Status update", "Ben gets an alert: “Ada mentioned you in their status”", JSON.stringify(alert));
+  log(!!alert && alert.title === "Ada mentioned you in their update" && alert.body === "Update", "Ben gets an alert: “Ada mentioned you in their update”", JSON.stringify(alert));
   await B.evaluate(() => (window.__hidden = false));
   await B.goto(`${BASE}${benAda}`);
   const note = B.locator("[data-status-mention-card]").last();
-  await check("the note arrives in Ben's chat with Ada", note.getByText("Ada mentioned you in their status", { exact: true }).waitFor({ timeout: T }));
+  await check("the note arrives in Ben's chat with Ada", note.getByText("Ada mentioned you in their update", { exact: true }).waitFor({ timeout: T }));
   await B.waitForTimeout(500);
   await shot(B, "02-ben-mention-note-phone.png");
   await A.goto(`${BASE}${benAda}`);
-  await check("Ada's side of the chat says whom she mentioned", A.locator("[data-status-mention-card]").last().getByText("You mentioned them in your status", { exact: true }).waitFor({ timeout: T }));
+  await check("Ada's side of the chat says whom she mentioned", A.locator("[data-status-mention-card]").last().getByText("You mentioned them in your update", { exact: true }).waitFor({ timeout: T }));
   await shot(A, "02b-ada-mention-note-desktop.png");
 
   await openUpdate(B, ADA, () => viewer(B).getByText(MENTION_TEXT, { exact: false }));
@@ -346,7 +346,7 @@ try {
   await check("Reshare opens Ben's text composer with Ada's words and her name on it", (async () => {
     await B.waitForURL("**/updates", { timeout: T });
     await B.getByText(`Reshared from ${ADA.name}`, { exact: true }).waitFor({ timeout: T });
-    const v = await B.getByLabel("Status text", { exact: true }).inputValue();
+    const v = await B.getByLabel("Update text", { exact: true }).inputValue();
     if (!v.includes(MENTION_TEXT)) throw new Error(v);
   })());
   await B.waitForTimeout(400);
@@ -382,7 +382,7 @@ try {
   await shot(A, "06-ada-poll-sheet-desktop.png");
   await sheet.getByRole("button", { name: "Done" }).click();
   await check("the poll sits on the update in the composer", A.locator('[data-status-sticker="poll"]').getByText(POLL_Q).waitFor({ timeout: T }));
-  await A.getByLabel("Status text", { exact: true }).fill("Vote!");
+  await A.getByLabel("Update text", { exact: true }).fill("Vote!");
   await A.waitForTimeout(400);
   // The words move out of the sticker's way, into the larger space it leaves (above it, where it's put by default).
   const clear = async (page, words) => {
@@ -390,7 +390,7 @@ try {
     const s = await page.locator("[data-status-sticker]").boundingBox();
     return !!w && !!s && w.y + w.height <= s.y + 1;
   };
-  log(await clear(A, A.getByLabel("Status text", { exact: true })), "the words sit above the sticker in the composer, not under it");
+  log(await clear(A, A.getByLabel("Update text", { exact: true })), "the words sit above the sticker in the composer, not under it");
   await shot(A, "07-ada-poll-composer-desktop.png");
   // Done shows the update as it will be posted; Share update posts it (redesign).
   await A.getByRole("button", { name: "Done", exact: true }).click();
@@ -632,7 +632,7 @@ try {
   // ===== 7. Text polish =====
   if (on("text")) {
   await openTextComposer(A);
-  const ta = A.getByLabel("Status text", { exact: true });
+  const ta = A.getByLabel("Update text", { exact: true });
   await ta.fill("Hi");
   const shortSize = await ta.evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
   await ta.fill("A longer update that goes on for a while, to see the words drawn smaller so that all of them fit on the card at once without running off the edge, however long it gets.");
@@ -669,8 +669,8 @@ try {
     log(!seen.includes("Typewriter") && (await faceName()) === "Clean", `${code}: the faces cycle Clean, Serif, Handwriting, Condensed, leaving out the typewriter`, seen.join(", "));
   }
   await B.goto(`${BASE}/updates`);
-  await B.getByRole("button", { name: "Add to my status" }).click();
-  await B.getByLabel("Status text", { exact: true }).fill(scripts[1][1]);
+  await B.getByRole("button", { name: "Add to my updates" }).click();
+  await B.getByLabel("Update text", { exact: true }).fill(scripts[1][1]);
   await B.getByRole("button", { name: /^Font: / }).click();
   await B.getByRole("button", { name: /^Font: / }).click();
   await B.waitForTimeout(800);

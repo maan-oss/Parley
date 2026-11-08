@@ -170,7 +170,7 @@ export const hi: Translation<typeof en> = {
   "starredUnstar": "मैसेज से स्टार हटाएँ",
   "nav.label": "मुख्य नेविगेशन",
   "nav.chats": "चैट",
-  "nav.people": "लोग",
+  "nav.people": "जुड़ें",
   "nav.updates": "अपडेट",
   "nav.groups": "ग्रुप",
   "nav.calls": "कॉल",

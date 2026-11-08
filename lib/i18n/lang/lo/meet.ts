@@ -97,7 +97,7 @@ export const lo: Translation<typeof en> = {
   "section.interests": "ຄວາມສົນໃຈ",
   "section.area": "ພື້ນທີ່ຂອງທ່ານ",
   "section.none": "ບໍ່ໄດ້ຕັ້ງ",
-  "people.title": "ຄົນ",
+  "people.title": "ເຊື່ອມຕໍ່",
   "people.forYou": "ສຳລັບທ່ານ",
   "people.requests": "ຄຳຂໍ",
   "people.filter": "ສະແດງຄົນ",

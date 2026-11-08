@@ -170,7 +170,7 @@ export const lo: Translation<typeof en> = {
   "starredUnstar": "ຍົກເລີກດາວຂໍ້ຄວາມ",
   "nav.label": "ຫຼັກ",
   "nav.chats": "ແຊັດ",
-  "nav.people": "ຄົນ",
+  "nav.people": "ເຊື່ອມຕໍ່",
   "nav.updates": "ອັບເດດ",
   "nav.groups": "ກຸ່ມ",
   "nav.calls": "ການໂທ",

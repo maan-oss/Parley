@@ -97,7 +97,7 @@ export const ur: Translation<typeof en> = {
   "section.interests": "دلچسپیاں",
   "section.area": "آپ کا علاقہ",
   "section.none": "مقرر نہیں",
-  "people.title": "لوگ",
+  "people.title": "جڑیں",
   "people.forYou": "آپ کے لیے",
   "people.requests": "درخواستیں",
   "people.filter": "لوگ دکھائیں",

@@ -97,7 +97,7 @@ export const nb: Translation<typeof en> = {
   "section.interests": "Interesser",
   "section.area": "Ditt område",
   "section.none": "Ikke angitt",
-  "people.title": "Personer",
+  "people.title": "Koble til",
   "people.forYou": "For deg",
   "people.requests": "Forespørsler",
   "people.filter": "Vis personer",

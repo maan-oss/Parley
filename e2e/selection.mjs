@@ -188,8 +188,8 @@ try {
 
   // 6. Status viewers: Ben views Ada's update, Ada sees who.
   await A.goto(`${BASE}/updates`);
-  await A.getByRole("button", { name: "Add to my status" }).first().click();
-  await A.getByLabel("Status text", { exact: true }).fill("Viewers test");
+  await A.getByRole("button", { name: "Add to my updates" }).first().click();
+  await A.getByLabel("Update text", { exact: true }).fill("Viewers test");
   // Done shows the update as it will be posted; Share update posts it from there (redesign).
   await A.getByRole("button", { name: "Done", exact: true }).click();
   await A.getByRole("button", { name: /Share update/ }).click();
@@ -199,7 +199,7 @@ try {
   await B.waitForTimeout(800);
   await B.keyboard.press("Escape");
   await A.goto(`${BASE}/updates`);
-  await A.getByText("My status", { exact: true }).click();
+  await A.getByText("My updates", { exact: true }).click();
   const views = A.getByRole("button", { name: "1 view", exact: true });
   await views.waitFor({ timeout: T });
   log(true, "Ada sees a view count on her update");

@@ -170,7 +170,7 @@ export const da: Translation<typeof en> = {
   "starredUnstar": "Fjern stjernemarkering",
   "nav.label": "Hoved",
   "nav.chats": "Chats", // en
-  "nav.people": "Personer",
+  "nav.people": "Forbind",
   "nav.updates": "Opdateringer",
   "nav.groups": "Grupper",
   "nav.calls": "Opkald",

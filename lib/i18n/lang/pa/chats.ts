@@ -170,7 +170,7 @@ export const pa: Translation<typeof en> = {
   "starredUnstar": "ਸਟਾਰ ਹਟਾਓ",
   "nav.label": "ਮੁੱਖ",
   "nav.chats": "ਚੈਟਾਂ",
-  "nav.people": "ਲੋਕ",
+  "nav.people": "ਜੁੜੋ",
   "nav.updates": "ਅੱਪਡੇਟ",
   "nav.groups": "ਗਰੁੱਪ",
   "nav.calls": "ਕਾਲਾਂ",

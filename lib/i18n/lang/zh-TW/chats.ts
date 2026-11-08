@@ -170,7 +170,7 @@ export const zhTW: Translation<typeof en> = {
   "starredUnstar": "取消星號",
   "nav.label": "主要",
   "nav.chats": "聊天",
-  "nav.people": "找人",
+  "nav.people": "連結",
   "nav.updates": "動態",
   "nav.groups": "群組",
   "nav.calls": "通話",

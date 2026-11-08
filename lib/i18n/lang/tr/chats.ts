@@ -170,7 +170,7 @@ export const tr: Translation<typeof en> = {
   "starredUnstar": "Yıldızı kaldır",
   "nav.label": "Ana gezinme",
   "nav.chats": "Sohbetler",
-  "nav.people": "Kişiler",
+  "nav.people": "Bağlan",
   "nav.updates": "Güncellemeler",
   "nav.groups": "Gruplar",
   "nav.calls": "Aramalar",

@@ -170,7 +170,7 @@ export const fi: Translation<typeof en> = {
   "starredUnstar": "Poista viestin tähti",
   "nav.label": "Päänavigointi",
   "nav.chats": "Keskustelut",
-  "nav.people": "Ihmiset",
+  "nav.people": "Yhdistä",
   "nav.updates": "Päivitykset",
   "nav.groups": "Ryhmät",
   "nav.calls": "Puhelut",

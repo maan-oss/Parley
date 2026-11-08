@@ -170,7 +170,7 @@ export const gu: Translation<typeof en> = {
   "starredUnstar": "મેસેજમાંથી સ્ટાર હટાવો",
   "nav.label": "મુખ્ય",
   "nav.chats": "ચૅટ",
-  "nav.people": "લોકો",
+  "nav.people": "જોડાઓ",
   "nav.updates": "અપડેટ",
   "nav.groups": "ગ્રુપ",
   "nav.calls": "કૉલ",

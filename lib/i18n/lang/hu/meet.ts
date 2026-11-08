@@ -97,7 +97,7 @@ export const hu: Translation<typeof en> = {
   "section.interests": "Érdeklődési körök",
   "section.area": "Az Ön környéke",
   "section.none": "Nincs beállítva",
-  "people.title": "Emberek",
+  "people.title": "Kapcsolódás",
   "people.forYou": "Önnek",
   "people.requests": "Kérések",
   "people.filter": "Emberek megjelenítése",

@@ -170,7 +170,7 @@ export const ja: Translation<typeof en> = {
   "starredUnstar": "スターを外す",
   "nav.label": "メイン",
   "nav.chats": "チャット",
-  "nav.people": "人を探す",
+  "nav.people": "つながる",
   "nav.updates": "アップデート",
   "nav.groups": "グループ",
   "nav.calls": "通話",

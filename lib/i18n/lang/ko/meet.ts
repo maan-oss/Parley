@@ -97,7 +97,7 @@ export const ko: Translation<typeof en> = {
   "section.interests": "관심사",
   "section.area": "내 지역",
   "section.none": "설정 안 함",
-  "people.title": "사람",
+  "people.title": "연결",
   "people.forYou": "추천",
   "people.requests": "요청",
   "people.filter": "보여 줄 사람",

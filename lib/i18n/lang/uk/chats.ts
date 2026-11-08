@@ -186,7 +186,7 @@ export const uk: Translation<typeof en> = {
   "starredUnstar": "Прибрати зірочку",
   "nav.label": "Головна навігація",
   "nav.chats": "Чати",
-  "nav.people": "Люди",
+  "nav.people": "Зв’язатися",
   "nav.updates": "Оновлення",
   "nav.groups": "Групи",
   "nav.calls": "Дзвінки",

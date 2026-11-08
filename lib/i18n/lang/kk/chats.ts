@@ -170,7 +170,7 @@ export const kk: Translation<typeof en> = {
   "starredUnstar": "Жұлдызшаны алу",
   "nav.label": "Негізгі",
   "nav.chats": "Чаттар",
-  "nav.people": "Адамдар",
+  "nav.people": "Байланыс",
   "nav.updates": "Жаңалықтар",
   "nav.groups": "Топтар",
   "nav.calls": "Қоңыраулар",

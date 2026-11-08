@@ -170,7 +170,7 @@ export const ko: Translation<typeof en> = {
   "starredUnstar": "별표 해제",
   "nav.label": "기본",
   "nav.chats": "채팅",
-  "nav.people": "사람",
+  "nav.people": "연결",
   "nav.updates": "업데이트",
   "nav.groups": "그룹",
   "nav.calls": "통화",

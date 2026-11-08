@@ -97,7 +97,7 @@ export const id: Translation<typeof en> = {
   "section.interests": "Minat",
   "section.area": "Wilayah Anda",
   "section.none": "Belum diatur",
-  "people.title": "Orang",
+  "people.title": "Terhubung",
   "people.forYou": "Untuk Anda",
   "people.requests": "Permintaan",
   "people.filter": "Tampilkan orang",

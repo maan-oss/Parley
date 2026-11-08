@@ -170,7 +170,7 @@ export const th: Translation<typeof en> = {
   "starredUnstar": "เลิกติดดาวข้อความ",
   "nav.label": "หลัก",
   "nav.chats": "แชท",
-  "nav.people": "ผู้คน",
+  "nav.people": "เชื่อมต่อ",
   "nav.updates": "อัปเดต",
   "nav.groups": "กลุ่ม",
   "nav.calls": "การโทร",

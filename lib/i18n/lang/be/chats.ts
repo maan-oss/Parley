@@ -184,7 +184,7 @@ export const be: Translation<typeof en> = {
   "starredUnstar": "Прыбраць зорку",
   "nav.label": "Асноўныя",
   "nav.chats": "Чаты",
-  "nav.people": "Людзі",
+  "nav.people": "Звязацца",
   "nav.updates": "Статусы",
   "nav.groups": "Групы",
   "nav.calls": "Званкі",
