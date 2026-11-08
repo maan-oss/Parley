@@ -1,8 +1,9 @@
 import { useId, type CSSProperties, type ReactNode } from "react";
 
-// The six drawing tools of the photo editor, drawn as the objects they are. Each stands on one shared sheet, 44 by 72: tip at the
-// top, end on the shelf line at the bottom. Every solid part takes the same gloss, so the set reads as one light. A part that takes
-// the ink colour is drawn in it. The tool in hand lifts, tilts and glows in the ink; the rest of the shelf is greyed back.
+// The six drawing tools of the photo editor, drawn as the objects they are. Each stands on one shared sheet, 44 by 72, on the shelf
+// line at the bottom. The writing tools point their tips down to the shelf. Solid parts take one shared gloss, so the set reads as
+// one light; the eraser turns a side face into the light. The ink colour fills the parts that carry it. The tool in hand lifts,
+// tilts and glows in the ink; the rest of the shelf is greyed back.
 
 export type DrawArtKind = "pen" | "marker" | "highlighter" | "ruler" | "eraser" | "lasso";
 
@@ -82,29 +83,20 @@ export function DrawToolArt({ kind, ink, on }: { kind: DrawArtKind; ink: string;
 
       {kind === "pen" && (
         <>
-          {part("nib", ref("silver"), (f) => (
-            <path d="M16.2 29.2 L21.3 6.4 Q22 3.3 22.7 6.4 L27.8 29.2 Z" fill={f} />
-          ))}
-          <path d="M22 9 V26" stroke="#0b0c0e" strokeOpacity="0.45" strokeWidth="0.7" />
-          {part("collar", ink, (f) => (
-            <rect x="15.4" y="28.4" width="13.2" height="5" rx="1.6" fill={f} />
-          ))}
-          {part("barrel", ref("graphite"), (f) => (
-            <rect x="16" y="33.2" width="12" height="35.4" rx="3.4" fill={f} />
-          ))}
-          {part("ring-a", ref("silver"), (f) => <rect x="16" y="50" width="12" height="1.2" fill={f} />)}
-          {part("ring-b", ref("silver"), (f) => <rect x="16" y="54.4" width="12" height="1.2" fill={f} />)}
-          {part("end", ref("silver"), (f) => (
-            <rect x="16.4" y="66.2" width="11.2" height="3" rx="1.5" fill={f} />
-          ))}
+          {part("cap", ink, (f) => <path d="M15 25 V11.5 Q15 4.5 22 4.5 Q29 4.5 29 11.5 V25 Z" fill={f} />)}
+          {part("cap-ring", ref("silver"), (f) => <rect x="14.4" y="24" width="15.2" height="2.4" rx="1" fill={f} />)}
+          {part("barrel", ref("graphite"), (f) => <rect x="15.4" y="26.4" width="13.2" height="19.6" rx="1.4" fill={f} />)}
+          {part("clip", ref("silver"), (f) => <rect x="27.6" y="9" width="1.8" height="16" rx="0.9" fill={f} />)}
+          {part("grip-ring", ref("silver"), (f) => <rect x="15" y="45.6" width="14" height="2" rx="1" fill={f} />)}
+          {part("section", ref("graphite"), (f) => <path d="M15.8 47.6 H28.2 L24.6 58.6 H19.4 Z" fill={f} />)}
+          {part("collet", ref("silver"), (f) => <rect x="19" y="58.6" width="6" height="2.2" fill={f} />)}
+          {part("nib", ref("silver"), (f) => <path d="M19.8 60.8 H24.2 L22 67.6 Z" fill={f} />)}
         </>
       )}
 
       {kind === "marker" && (
         <>
-          {part("cap", ref("graphite"), (f) => (
-            <rect x="12.6" y="3" width="18.8" height="25" rx="4.6" fill={f} />
-          ))}
+          {part("cap", ref("graphite"), (f) => <rect x="12.6" y="3" width="18.8" height="25" rx="4.6" fill={f} />)}
           {part("band", ink, (f) => <rect x="12.6" y="25.4" width="18.8" height="4.4" fill={f} />)}
           {part("barrel", ink, (f) => <rect x="12.6" y="29.8" width="18.8" height="34.2" rx="2.4" fill={f} />)}
           {part("nib", ink, (f) => <path d="M15.8 64 H28.2 L25.4 71 H18.6 Z" fill={f} />)}
@@ -113,9 +105,7 @@ export function DrawToolArt({ kind, ink, on }: { kind: DrawArtKind; ink: string;
 
       {kind === "highlighter" && (
         <>
-          {part("cap", ref("graphite"), (f) => (
-            <rect x="9.6" y="3" width="24.8" height="17" rx="4.6" fill={f} />
-          ))}
+          {part("cap", ref("graphite"), (f) => <rect x="9.6" y="3" width="24.8" height="17" rx="4.6" fill={f} />)}
           {part("band", ink, (f) => <rect x="9.6" y="18.6" width="24.8" height="4.6" fill={f} />)}
           {part("barrel", ink, (f) => <rect x="9.6" y="23.2" width="24.8" height="35.8" rx="2.6" fill={f} />)}
           {part("chisel", ink, (f) => <path d="M9.6 58 H34.4 L24.6 71 H17.4 Z" fill={f} />)}
@@ -136,11 +126,12 @@ export function DrawToolArt({ kind, ink, on }: { kind: DrawArtKind; ink: string;
 
       {kind === "eraser" && (
         <>
-          {part("tip", ref("pink"), (f) => (
-            <path d="M10.4 38.4 V17 C10.4 10.4 15.2 6.2 21.4 6.2 C27.6 6.2 32.6 10.4 32.6 17 V38.4 Z" fill={f} />
-          ))}
-          {part("band", ref("graphite"), (f) => <rect x="10.4" y="34.8" width="22.2" height="4.8" fill={f} />)}
-          {part("sleeve", ref("sleeve"), (f) => <rect x="10.4" y="39.6" width="22.2" height="27.4" rx="2.6" fill={f} />)}
+          {/* The block: top and side faces give it depth; the front is pink, wrapped in a blue sleeve at its foot. */}
+          <polygon points="8,20 14,15 36,15 30,20" fill="#ffe2e6" />
+          <polygon points="30,20 36,15 36,53 30,58" fill="#b5485a" />
+          {part("front", ref("pink"), (f) => <rect x="8" y="20" width="22" height="38" rx="2" fill={f} />)}
+          {part("sleeve", ref("sleeve"), (f) => <rect x="8" y="41" width="22" height="17" rx="2" fill={f} />)}
+          <polygon points="30,41 36,36 36,53 30,58" fill="#1f3f8c" />
         </>
       )}
 
