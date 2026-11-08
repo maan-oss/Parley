@@ -841,6 +841,13 @@ function SheetView({
   bare?: boolean;
 }) {
   const mounted = useMounted();
+  // The close sound (tones.ts): the moment `open` turns false, before the panel's exit animation. Every way out of a sheet
+  // gets here, whether Escape, the backdrop, the close button, a drag, or the sheet's own Done button.
+  const wasOpen = useRef(open);
+  useEffect(() => {
+    if (wasOpen.current && !open) playAppSound("close");
+    wasOpen.current = open;
+  }, [open]);
   if (!mounted) return null;
   return createPortal(
     <AnimatePresence>
@@ -880,7 +887,7 @@ function SheetPanel({
   const drag = useDragControls();
   const titleId = useId();
   useLayer(true, onClose, panel);
-  // A sheet or dialog that opens makes its sound (tones.ts). Its close is left silent: the panel leaves after its exit animation.
+  // A sheet or dialog that opens makes its sound (tones.ts). Its close makes the close sound in SheetView, as the panel starts to leave.
   useEffect(() => {
     playAppSound("open");
   }, []);
