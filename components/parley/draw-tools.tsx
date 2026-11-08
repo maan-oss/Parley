@@ -1,6 +1,6 @@
-// The six drawing tools of the photo editor. Each is a cut-out of a drawn object, standing on the shelf with its tip down.
-// The parts that take the chosen ink (the pen body, the marker and highlighter barrels) are tinted through a mask: the ink sits
-// in the colour and the shading stays. The tool in hand lifts, tilts and glows in the ink; the rest of the shelf is greyed back.
+// The six drawing tools of the photo editor: cut-outs of the tools, standing with their tips up. They sit in a light capsule and
+// the capsule's bottom edge crops them. The parts that take the chosen ink (the pen cone, the marker nib, the highlighter cap)
+// are tinted through a mask and multiplied with the ink, so the shading stays. The tool in hand lifts and glows; the rest are greyed back.
 
 export type DrawArtKind = "pen" | "marker" | "highlighter" | "ruler" | "eraser" | "lasso";
 
@@ -27,10 +27,10 @@ export function DrawToolArt({ kind, ink, on }: { kind: DrawArtKind; ink: string;
       }}
     >
       {/* eslint-disable-next-line @next/next/no-img-element -- a small fixed set of local cut-outs, sized by the dock */}
-      <img src={`${BASE}/${kind}.png`} alt="" draggable={false} className="block h-[72px] w-auto select-none md:h-[92px]" />
+      <img src={`${BASE}/${kind}.png`} alt="" draggable={false} className="block h-[100px] w-auto select-none md:h-[120px]" />
       {tint && (
         <span
-          className="absolute inset-0 mix-blend-color"
+          className="absolute inset-0 mix-blend-multiply"
           style={{
             background: ink,
             maskImage: `url(${tint})`,

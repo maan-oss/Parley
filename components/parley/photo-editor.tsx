@@ -1961,8 +1961,8 @@ export function PhotoEditor({
             </div>
           ) : drawing ? (
             <Dock>
-              {/* The tools, as the objects they are on a shelf: the one in hand rises, and the rest sit where they are. */}
-              <div role="radiogroup" aria-label={t("media.editor.tools")} className="flex w-full items-end justify-center gap-1 border-b border-white/25 md:gap-2">
+              {/* The tools in a light capsule, as Markup has them: they rise out of its bottom edge, and the one in hand lifts and glows. */}
+              <div role="radiogroup" aria-label={t("media.editor.tools")} className="flex h-[96px] w-full items-start justify-center gap-1 overflow-hidden rounded-[30px] bg-[rgb(243_243_245/0.94)] px-2 pt-3 shadow-[0_10px_26px_-12px_rgb(0_0_0/0.7),inset_0_1px_0_rgb(255_255_255/0.9)] ring-1 ring-inset ring-white/70 md:h-[116px] md:gap-2">
                 {DRAW_TOOLS.map((id) => {
                   const on = brush === id;
                   return (
@@ -1974,7 +1974,7 @@ export function PhotoEditor({
                       aria-label={t(`media.editor.tool.${id}`)}
                       title={t(`media.editor.tool.${id}`)}
                       onClick={() => chooseBrush(id)}
-                      className="focus-light grid h-[88px] w-[46px] shrink-0 items-end justify-items-center rounded-[16px] transition-colors hover:bg-white/[0.06] md:h-[116px] md:w-[68px]"
+                      className="focus-light grid h-full w-[46px] shrink-0 items-start justify-items-center rounded-[16px] transition-colors hover:bg-black/[0.04] md:w-[68px]"
                     >
                       <span className={cn("block transition-transform duration-200 ease-out motion-reduce:transition-none", on ? "-translate-y-2.5" : "translate-y-0")}>
                         <DrawToolArt kind={id} ink={pen.color} on={on} />
