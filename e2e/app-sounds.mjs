@@ -104,6 +104,19 @@ try {
     await switchNamed("Sounds in the app").waitFor({ timeout: T });
     if (await switchNamed("Sounds in the app").getAttribute("aria-checked") !== "true") throw new Error("it reads off after reloading");
   })());
+
+  // A sheet makes its close sound as it starts to leave (ui.tsx, SheetView), so Escape on the QR code sheet is a sound too.
+  await check("closing a sheet makes the close sound", (async () => {
+    await page.goto(`${BASE}/settings`);
+    await page.getByRole("button", { name: "QR code", exact: true }).click();
+    await page.getByRole("dialog", { name: "QR code", exact: true }).waitFor({ timeout: T });
+    await settle();
+    const before = await count();
+    await page.keyboard.press("Escape");
+    await settle();
+    const after = await count();
+    if (after <= before) throw new Error(`no close sound (count ${before} → ${after})`);
+  })());
 } catch (err) {
   log(false, "the app-sounds run", String(err?.message ?? err).split("\n")[0]);
 } finally {
