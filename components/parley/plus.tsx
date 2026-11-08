@@ -364,7 +364,7 @@ function PlusLooks({ colour, icon, premium }: { colour: string; icon: string; pr
       <Group>
         <div className="flex flex-col gap-3 px-4 py-3.5">
           <p className="text-[15px] font-medium">{t("settings.plus.colours")}</p>
-          <div role="radiogroup" aria-label={t("settings.plus.colours")} className="flex flex-wrap gap-2.5">
+          <div role="radiogroup" aria-label={t("settings.plus.colours")} className="grid grid-cols-3 justify-items-center gap-3 sm:grid-cols-6 sm:gap-2.5">
             {COLOUR_CHOICES.map((id) => {
               const locked = isPremiumAppTheme(id) && !premium;
               const on = id === colour;
@@ -393,7 +393,7 @@ function PlusLooks({ colour, icon, premium }: { colour: string; icon: string; pr
             <p className="text-[15px] font-medium">{t("settings.plus.icon")}</p>
             <p className="text-[12.5px] leading-snug text-muted-foreground">{t("settings.plus.iconNote")}</p>
           </div>
-          <div role="radiogroup" aria-label={t("settings.plus.icon")} className="flex flex-wrap gap-2.5">
+          <div role="radiogroup" aria-label={t("settings.plus.icon")} className="grid grid-cols-3 justify-items-center gap-3 sm:grid-cols-6 sm:gap-2.5">
             {ICON_CHOICES.map((id) => {
               const locked = isPremiumAppIcon(id) && !premium;
               const on = id === icon;

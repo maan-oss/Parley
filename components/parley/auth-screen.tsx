@@ -2,11 +2,10 @@
 
 import { AnimatePresence, MotionConfig } from "motion/react";
 import * as motion from "motion/react-m";
-import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent, type InputHTMLAttributes, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore, type FormEvent, type InputHTMLAttributes, type ReactNode } from "react";
 import { Check, CircleAlert, Download, Eye, EyeOff, KeyRound } from "lucide-react";
 import { recoverAccount, signIn, signUp, accountStatus, accountsHere, passkeySignIn, passkeySignInOptions, botCheckSiteKey } from "@/app/actions";
 import { announceSpace, forgetAllCopies, forgetOtherSpaces, holdForAdding } from "@/lib/account-space";
-import { browserSupportsWebAuthn, startAuthentication } from "@simplewebauthn/browser";
 import { cn } from "@/lib/cn";
 import { browserRegion } from "@/lib/region";
 import { ageGate } from "@/lib/age";
@@ -14,7 +13,8 @@ import type { Key, Lang } from "@/lib/i18n";
 import type { Vars } from "@/lib/i18n/types";
 import { failure, type Failure } from "@/lib/i18n/errors";
 import { ActionButton, Button, CharCount, CopyButton, fadeFast, HoldButton, Logo, nearLimit, popSpring, Reveal, Segmented, Spinner, useShake } from "./ui";
-import { LinkWithCode } from "./link-with-code";
+// Only the link-from-another-device screen needs it, so its code loads when that screen opens.
+const LinkWithCode = lazy(() => import("./link-with-code").then((m) => ({ default: m.LinkWithCode })));
 import { useI18n } from "./i18n";
 import { LanguageButton } from "./language-picker";
 import { SimOptions } from "./sim-gate";
@@ -111,6 +111,8 @@ function afterSignUp() {
 // `linkToken` is set when the page was opened by scanning a link code's QR code with a phone's camera.
 // Nothing outside the page changes what a browser can do, so there is nothing to subscribe to.
 const noSubscribe = () => () => {};
+// The same check as browserSupportsWebAuthn() in @simplewebauthn/browser, without loading that library on the sign-in page.
+const passkeysInBrowser = () => typeof window.PublicKeyCredential === "function";
 
 // Signed in on the welcome screen: the app opens with a full load, so everything it keeps on the device opens under the
 // account's own names from its first script (lib/account-space.ts). The things kept for accounts that are no longer signed in
@@ -198,7 +200,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
   const [picked, setPicked] = useState(false);
   const [needsCode, setNeedsCode] = useState(false);
   // Whether this browser can sign in with a passkey. The server has no such check, so it starts as not offered.
-  const canPasskey = useSyncExternalStore(noSubscribe, browserSupportsWebAuthn, () => false);
+  const canPasskey = useSyncExternalStore(noSubscribe, passkeysInBrowser, () => false);
   // Whether this browser's language points at India, so the phone number is asked for (problemOf). Off on the server and
   // the first paint, so the label never disagrees with the page it hydrates into.
   const inBrowser = useSyncExternalStore(noSubscribe, () => browserRegion() === "IN", () => false);
@@ -278,6 +280,8 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
     try {
       const started = await passkeySignInOptions();
       if (!started.ok) return refuse(started);
+      // Loaded when a passkey is used, so the sign-in page does not wait for it.
+      const { startAuthentication } = await import("@simplewebauthn/browser");
       const response = await startAuthentication({ optionsJSON: started.options });
       const res = await passkeySignIn(response, chosen);
       if (!res.ok) return refuse(res);
@@ -445,11 +449,13 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
   if (mode === "link") {
     return (
       <Shell>
-        <LinkWithCode
-          initialToken={linkToken}
-          onBack={() => switchMode("in")}
-          onSignedIn={() => (adding ? adding.onAdded(false) : void arrive(afterSignIn()))}
-        />
+        <Suspense fallback={null}>
+          <LinkWithCode
+            initialToken={linkToken}
+            onBack={() => switchMode("in")}
+            onSignedIn={() => (adding ? adding.onAdded(false) : void arrive(afterSignIn()))}
+          />
+        </Suspense>
       </Shell>
     );
   }
