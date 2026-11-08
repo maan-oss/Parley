@@ -2,7 +2,7 @@
 // e2e/mock-services.mjs under /__stripe, and the server is pointed at it with a test key:
 //
 //   PARLEY_STRIPE_SECRET_KEY=sk_test_mock_1234567 PARLEY_STRIPE_WEBHOOK_SECRET=whsec_mock_secret_1234567 \
-//   PARLEY_STRIPE_PRICE_MONTHLY=price_mock_monthly PARLEY_STRIPE_PRICE_YEARLY=price_mock_yearly \
+//   PARLEY_STRIPE_PRICE_MONTHLY=price_mock_monthly PARLEY_STRIPE_PRICE_ONCE=price_mock_once \
 //   PARLEY_STRIPE_API_BASE=http://localhost:3199/__stripe PARLEY_PUBLIC_URL=http://localhost:3100 npm start
 //
 // It answers the REST calls lib/server/billing.ts makes (customers, checkout sessions, prices, subscriptions, the portal and
@@ -19,7 +19,8 @@ const DAY = 86_400;
 
 const PRICES = {
   price_mock_monthly: { id: "price_mock_monthly", interval: "month", unit_amount: 9900, currency: "inr" },
-  price_mock_yearly: { id: "price_mock_yearly", interval: "year", unit_amount: 99900, currency: "inr" },
+  // The one-time price has no interval: it is a single payment, not a subscription.
+  price_mock_once: { id: "price_mock_once", interval: null, unit_amount: 49900, currency: "inr" },
 };
 
 const state = { n: 0, customers: new Map(), sessions: new Map(), subs: new Map(), idem: new Map(), log: [] };
@@ -108,26 +109,30 @@ export async function stripeStand(req, res, url, raw) {
     const session = state.sessions.get(id);
     if (!session) return html(404, "<!doctype html><p>No such checkout.</p>");
     if (session.status !== "complete") {
-      const price = PRICES[session.priceId];
-      const subId = newId("sub");
-      const s = {
-        id: subId,
-        object: "subscription",
-        customer: session.customer,
-        status: "active",
-        created: now(),
-        current_period_end: now() + (price.interval === "year" ? 365 : 30) * DAY,
-        cancel_at_period_end: false,
-        livemode: false,
-        metadata: session.subscription_metadata,
-        priceId: session.priceId,
-      };
-      state.subs.set(subId, s);
       session.status = "complete";
       session.payment_status = "paid";
-      session.subscription = subId;
-      sendWebhook("customer.subscription.created", pub(s));
-      sendWebhook("checkout.session.completed", { ...session, url: undefined });
+      if (session.mode === "payment") {
+        // A one-time payment: there is no subscription, only the paid session.
+        sendWebhook("checkout.session.completed", { ...session, url: undefined });
+      } else {
+        const subId = newId("sub");
+        const s = {
+          id: subId,
+          object: "subscription",
+          customer: session.customer,
+          status: "active",
+          created: now(),
+          current_period_end: now() + 30 * DAY,
+          cancel_at_period_end: false,
+          livemode: false,
+          metadata: session.subscription_metadata,
+          priceId: session.priceId,
+        };
+        state.subs.set(subId, s);
+        session.subscription = subId;
+        sendWebhook("customer.subscription.created", pub(s));
+        sendWebhook("checkout.session.completed", { ...session, url: undefined });
+      }
     }
     res.writeHead(303, { location: session.success_url.replace("{CHECKOUT_SESSION_ID}", session.id), "cache-control": "no-store" });
     return res.end();
@@ -165,9 +170,9 @@ export async function stripeStand(req, res, url, raw) {
         active: true,
         currency: p.currency,
         unit_amount: p.unit_amount,
-        type: "recurring",
+        type: p.interval ? "recurring" : "one_time",
         livemode: false,
-        recurring: { interval: p.interval, interval_count: 1 },
+        recurring: p.interval ? { interval: p.interval, interval_count: 1 } : null,
       }),
     );
   }
@@ -175,7 +180,11 @@ export async function stripeStand(req, res, url, raw) {
     const priceId = form.get("line_items[0][price]") ?? "";
     const price = PRICES[priceId];
     if (!price) return remember(errorBody(400, "resource_missing", "No such price"));
-    if (form.get("mode") !== "subscription") return remember(errorBody(400, "parameter_invalid_empty", "mode must be subscription"));
+    const mode = form.get("mode");
+    if (mode !== "subscription" && mode !== "payment") return remember(errorBody(400, "parameter_invalid_empty", "mode must be subscription or payment"));
+    // A subscription needs a recurring price; a payment needs a one-time one. Stripe refuses the other pairings, and so does this.
+    const recurring = !!PRICES[priceId].interval;
+    if (mode === "subscription" ? !recurring : recurring) return remember(errorBody(400, "parameter_invalid_empty", "the price does not match the mode"));
     const customer = form.get("customer") ?? "";
     if (!state.customers.has(customer)) return remember(errorBody(400, "resource_missing", "No such customer"));
     // Stripe's session ids are letters and digits only (lib/server/billing.ts checks that).
@@ -183,7 +192,7 @@ export async function stripeStand(req, res, url, raw) {
     const session = {
       id,
       object: "checkout.session",
-      mode: "subscription",
+      mode,
       status: "open",
       payment_status: "unpaid",
       customer,
@@ -204,7 +213,9 @@ export async function stripeStand(req, res, url, raw) {
     const s = state.sessions.get(decodeURIComponent(path.slice("/v1/checkout/sessions/".length)));
     if (!s) return send(errorBody(404, "resource_missing", "No such checkout session"));
     const out = { ...s, url: undefined };
-    if (url.searchParams.get("expand[0]") === "subscription" && s.subscription) out.subscription = pub(state.subs.get(s.subscription));
+    const expanded = [...url.searchParams.values()];
+    if (expanded.includes("subscription") && s.subscription) out.subscription = pub(state.subs.get(s.subscription));
+    if (expanded.includes("line_items")) out.line_items = { object: "list", data: [{ id: `li_${s.id}`, object: "item", price: { id: s.priceId }, quantity: 1 }], has_more: false };
     return send(body(200, out));
   }
   if (req.method === "POST" && path === "/v1/billing_portal/sessions") {

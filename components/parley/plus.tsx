@@ -1,14 +1,14 @@
 "use client";
 
-// Parley Plus in the app: what it gives, the monthly or yearly choice with Stripe's prices, the hand-off to Stripe's payment page,
+// Parley Plus in the app: what it gives, the monthly or one-time choice with Stripe's prices, the hand-off to Stripe's payment page,
 // the confirmation when someone comes back from it, the app colours and browser icon it adds, and the state of the subscription.
 // The server decides everything that matters (lib/server/billing.ts and lib/server/engine.ts); this only shows it. Hidden in the
 // phone apps, where Plus isn't sold (lib/native/plugin.ts).
 
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { AppWindow, Heart, Lock, Palette, Paintbrush } from "lucide-react";
-import { DEFAULT_APP_ICON, DEFAULT_APP_THEME, formatPrice, isPremiumAppIcon, isPremiumAppTheme, yearlySavingPercent, type Interval } from "@/lib/billing-rules";
+import { AppWindow, Lock, Palette, Paintbrush } from "lucide-react";
+import { DEFAULT_APP_ICON, DEFAULT_APP_THEME, formatPrice, isPremiumAppIcon, isPremiumAppTheme, type Interval } from "@/lib/billing-rules";
 import { findWallpaper } from "@/lib/look";
 import { inPhoneApp } from "@/lib/native/plugin";
 import type { ErrorCode } from "@/lib/i18n/errors";
@@ -20,7 +20,7 @@ import { playAppSound } from "./tones";
 
 export type PlusStatus = { enabled: boolean; plus: boolean; interval?: Interval; status?: string; endsAt?: number; cancelAtEnd?: boolean };
 type PriceView = { amount: number; currency: string; interval: Interval };
-type Prices = { monthly: PriceView; yearly: PriceView } | { unavailable: true } | null;
+type Prices = { monthly: PriceView; once: PriceView } | { unavailable: true } | null;
 
 // How long the confirmation waits for the payment to show up (a few seconds, normally), in two-second steps.
 const CONFIRM_STEPS = 20;
@@ -122,7 +122,7 @@ function PlusPanelBody({ onClose }: { onClose?: () => void }) {
   const { status, refresh } = usePlus(true);
   const [ret] = useState<Return>(readReturn);
   const [prices, setPrices] = useState<Prices>(null);
-  const [plan, setPlan] = useState<Interval>("yearly");
+  const [plan, setPlan] = useState<Interval>("monthly");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [confirming, setConfirming] = useState(ret.kind === "success");
@@ -217,10 +217,15 @@ function PlusPanelBody({ onClose }: { onClose?: () => void }) {
   const plusNow = !!status?.plus;
   const pastDue = plusNow && status?.status === "past_due";
   const monthly = prices && "monthly" in prices ? prices.monthly : null;
-  const yearly = prices && "yearly" in prices ? prices.yearly : null;
-  const saving = monthly && yearly ? yearlySavingPercent(monthly, yearly) : 0;
-  const chosen = plan === "monthly" ? monthly : yearly;
-  const dates = status?.cancelAtEnd ? t("settings.plus.endsOn", { date: dateText(status.endsAt, lang) }) : t("settings.plus.renewsOn", { date: dateText(status?.endsAt, lang) });
+  const once = prices && "once" in prices ? prices.once : null;
+  const chosen = plan === "monthly" ? monthly : once;
+  // A one-time payment never ends: it has no renewal or end date, and nothing to manage.
+  const forever = status?.interval === "once";
+  const dates = forever
+    ? t("settings.plus.forever")
+    : status?.cancelAtEnd
+      ? t("settings.plus.endsOn", { date: dateText(status.endsAt, lang) })
+      : t("settings.plus.renewsOn", { date: dateText(status?.endsAt, lang) });
 
   return (
     <div className="flex flex-col gap-5 px-4 pb-10 md:px-5">
@@ -240,7 +245,6 @@ function PlusPanelBody({ onClose }: { onClose?: () => void }) {
         <Perk icon={<Palette size={18} strokeWidth={1.8} aria-hidden />} title={t("settings.plus.perk.wallpapers")} note={t("settings.plus.perk.wallpapersNote")} />
         <Perk icon={<Paintbrush size={18} strokeWidth={1.8} aria-hidden />} title={t("settings.plus.perk.colours")} note={t("settings.plus.perk.coloursNote")} />
         <Perk icon={<AppWindow size={18} strokeWidth={1.8} aria-hidden />} title={t("settings.plus.perk.icon")} note={t("settings.plus.perk.iconNote")} />
-        <Perk icon={<Heart size={18} strokeWidth={1.8} aria-hidden />} title={t("settings.plus.perk.support")} note={t("settings.plus.perk.supportNote")} />
       </Group>
 
       <PlusLooks colour={state.settings.plusTheme} icon={state.settings.appIcon} premium={plusNow} />
@@ -257,10 +261,14 @@ function PlusPanelBody({ onClose }: { onClose?: () => void }) {
           ) : (
             <p className="text-[14px] text-muted-foreground" suppressHydrationWarning>{dates}</p>
           )}
-          <Button className="w-full" onClick={() => void manage()} disabled={busy}>
-            {busy ? <Spinner size={16} /> : t("settings.plus.manage")}
-          </Button>
-          <p className="text-[12.5px] leading-snug text-muted-foreground">{t("settings.plus.manageNote")}</p>
+          {!forever && (
+            <>
+              <Button className="w-full" onClick={() => void manage()} disabled={busy}>
+                {busy ? <Spinner size={16} /> : t("settings.plus.manage")}
+              </Button>
+              <p className="text-[12.5px] leading-snug text-muted-foreground">{t("settings.plus.manageNote")}</p>
+            </>
+          )}
         </div>
       ) : confirming ? (
         <div role="status" className="flex items-center gap-4 rounded-[18px] glass px-4 py-4">
@@ -285,7 +293,7 @@ function PlusPanelBody({ onClose }: { onClose?: () => void }) {
           ) : (
             <>
               <div role="radiogroup" aria-label={t("settings.plus.title")} className="glass grid grid-cols-2 gap-1 rounded-full p-1">
-                {(["monthly", "yearly"] as const).map((key) => {
+                {(["monthly", "once"] as const).map((key) => {
                   const on = plan === key;
                   return (
                     <button
@@ -300,8 +308,7 @@ function PlusPanelBody({ onClose }: { onClose?: () => void }) {
                         <motion.span layoutId="plus-interval" transition={reduce ? { duration: 0 } : spring} aria-hidden className="metal absolute inset-0 rounded-full" />
                       )}
                       <span className={on ? "relative text-(--metal-text)" : "relative text-muted-foreground"}>
-                        {key === "monthly" ? t("settings.plus.monthly") : t("settings.plus.yearly")}
-                        {key === "yearly" && saving > 0 && <span className="ms-1.5 text-[12px] opacity-80">{t("settings.plus.saving", { percent: saving })}</span>}
+                        {key === "monthly" ? t("settings.plus.monthly") : t("settings.plus.once")}
                       </span>
                     </button>
                   );
@@ -309,7 +316,7 @@ function PlusPanelBody({ onClose }: { onClose?: () => void }) {
               </div>
               <p className="min-h-6 text-center text-[16px] font-semibold" suppressHydrationWarning>
                 {chosen
-                  ? t(plan === "monthly" ? "settings.plus.perMonth" : "settings.plus.perYear", { price: formatPrice(chosen.amount, chosen.currency, lang) })
+                  ? t(plan === "monthly" ? "settings.plus.perMonth" : "settings.plus.perOnce", { price: formatPrice(chosen.amount, chosen.currency, lang) })
                   : <Spinner size={16} />}
               </p>
               <Button className="w-full" onClick={() => void start()} disabled={busy || !chosen}>

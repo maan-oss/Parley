@@ -120,9 +120,9 @@ try {
   await signUp(B, ub);
   const bId = await userIdOf(ub.handle);
 
-  // ----- A pays for yearly (the real flow, without the browser's clicks) -----
-  const a1 = await checkout(A, { plan: "yearly" });
-  log(a1.status === 200 && !!a1.session, "A starts a yearly checkout");
+  // ----- A pays for monthly (the real flow, without the browser's clicks) -----
+  const a1 = await checkout(A, { plan: "monthly" });
+  log(a1.status === 200 && !!a1.session, "A starts a monthly checkout");
   const payStatus = await pay(a1.url);
   log(payStatus === 303, "the stand-in's payment completes and sends Stripe's return", `status ${payStatus}`);
   let aSub = null;
@@ -171,11 +171,11 @@ try {
   log((await subsOf(aId)).length === 1, "a replayed event creates no second row");
 
   // ----- checkout -----
-  const cNoCookie = await anon.request.post(`${BASE}/api/billing/checkout`, { data: { plan: "yearly" }, headers: { origin: BASE } });
+  const cNoCookie = await anon.request.post(`${BASE}/api/billing/checkout`, { data: { plan: "monthly" }, headers: { origin: BASE } });
   log(cNoCookie.status() === 401, "checkout without a session is refused", `status ${cNoCookie.status()}`);
 
   // A page can't set Origin itself, so these go out as the request context: A's cookies, another site's Origin.
-  const cCross = await ctxA.request.post(`${BASE}/api/billing/checkout`, { data: { plan: "yearly" }, headers: { origin: "https://evil.example" } });
+  const cCross = await ctxA.request.post(`${BASE}/api/billing/checkout`, { data: { plan: "monthly" }, headers: { origin: "https://evil.example" } });
   log(cCross.status() === 403, "a checkout request from another site is refused, even with A's session", `status ${cCross.status()}`);
   const pCross = await ctxA.request.post(`${BASE}/api/billing/portal`, { data: {}, headers: { origin: "https://evil.example" } });
   log(pCross.status() === 403, "a billing portal request from another site is refused", `status ${pCross.status()}`);
@@ -185,13 +185,13 @@ try {
   const c3 = await checkout(A, { plan: "lifetime" });
   log(c3.status === 400 && codeIn(c3.text) === "billing.badRequest", "an unknown plan is refused");
 
-  // A price chosen in the browser is ignored: the server's yearly/monthly choice is the only one.
-  const c4 = await checkout(B, { plan: "monthly", price: "price_mock_yearly", priceId: "price_mock_yearly", amount: 1 });
+  // A price chosen in the browser is ignored: the server's choice of plan is the only one.
+  const c4 = await checkout(B, { plan: "monthly", price: "price_mock_once", priceId: "price_mock_once", amount: 1 });
   log(c4.status === 200 && (await lastSessionPrice()) === "price_mock_monthly", "a price sent by the browser is ignored (monthly was asked, monthly is charged)", `price ${await lastSessionPrice()}`);
 
   const c5 = await A.evaluate(async () => (await fetch("/api/billing/checkout", { method: "POST", headers: { "content-type": "application/json" }, body: "{not json" })).status);
   log(c5 === 400, "a malformed checkout body is refused", `status ${c5}`);
-  const c6 = await A.evaluate(async () => (await fetch("/api/billing/checkout", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ plan: "yearly", pad: "x".repeat(4000) }) })).status);
+  const c6 = await A.evaluate(async () => (await fetch("/api/billing/checkout", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ plan: "monthly", pad: "x".repeat(4000) }) })).status);
   log(c6 === 413 || c6 === 400, "an oversized checkout body is refused", `status ${c6}`);
 
   // ----- sync: someone else's or an unpaid session -----
@@ -282,7 +282,7 @@ try {
   log(kept === "tide", "a lapsed account keeps the colour set it had", `dataset ${kept}`);
 
   // ----- duplicate live subscriptions: one is kept, the other is cancelled -----
-  const b1 = await checkout(B, { plan: "yearly" });
+  const b1 = await checkout(B, { plan: "monthly" });
   await pay(b1.url);
   let bSub = null;
   for (let i = 0; i < 30 && !bSub; i++) {
@@ -291,12 +291,47 @@ try {
   }
   log(!!bSub, "B subscribes for real");
   const bCustomer = await customerOf(bId);
-  const dup = signed("customer.subscription.created", subObject({ id: "sub_sec_dup", customer: bCustomer, userId: bId, price: "price_mock_yearly" }));
+  const dup = signed("customer.subscription.created", subObject({ id: "sub_sec_dup", customer: bCustomer, userId: bId, price: "price_mock_monthly" }));
   await hook(dup.payload, dup.header);
   await sleep(1500);
   const bLive = await liveOf(bId);
   log(bLive.length === 1, "a second live subscription doesn't stack: one is kept", `live ${bLive.length}`);
   log(bLive[0]?.id === bSub?.id, "the first subscription is the one kept");
+
+  // ----- one time: keeps Plus for good, is recorded once, and can't be stacked on -----
+  const ctxC = await browser.newContext({ locale: "en-US" });
+  const C = await ctxC.newPage();
+  const uc = { name: "Cy Once", handle: `cy${R}`, pw: "sec-pass-6" };
+  await signUp(C, uc);
+  const cId = await userIdOf(uc.handle);
+  const o1 = await checkout(C, { plan: "once" });
+  log(o1.status === 200 && !!o1.session, "C starts a one-time checkout");
+  log((await lastSessionPrice()) === "price_mock_once", "a one-time checkout is charged the one-time price");
+  log((await pay(o1.url)) === 303, "the one-time payment completes");
+  let oRow = null;
+  for (let i = 0; i < 30 && !oRow; i++) {
+    await sleep(500);
+    oRow = (await liveOf(cId))[0] ?? null;
+  }
+  log(oRow?.billing_interval === "once" && oRow?.status === "active" && oRow?.price_id === "price_mock_once", "the one-time payment arrives through the webhook as a row that never ends", JSON.stringify(oRow));
+  log(Number(oRow?.period_end) >= Date.UTC(9000, 0, 1), "...and it runs for good");
+  const oSync = await C.evaluate(async (sess) => (await fetch("/api/billing/sync", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ session: sess }) })).text(), o1.session);
+  log(/"plus":true/.test(oSync) && (await subsOf(cId)).length === 1, "checking the paid session again changes nothing");
+  const o2 = await checkout(C, { plan: "monthly" });
+  log(codeIn(o2.text) === "billing.alreadyPlus", "someone with a one-time Plus can't start a subscription on top of it");
+  // A monthly subscription that arrives beside the one-time row is kept: the one-time row is not a duplicate to cancel.
+  const cCustomer = await customerOf(cId);
+  const late = signed("customer.subscription.created", subObject({ id: "sub_sec_late", customer: cCustomer, userId: cId, price: "price_mock_monthly" }));
+  await hook(late.payload, late.header);
+  await sleep(1500);
+  const lateRow = (await subsOf(cId)).find((r) => r.id === "sub_sec_late");
+  log(lateRow?.status === "active", "a subscription that arrives beside a one-time payment is not cancelled as a duplicate", JSON.stringify(lateRow ?? null));
+  // A signed "paid" event for a session Stripe doesn't know grants nothing.
+  const forged = signed("checkout.session.completed", { id: "cs_test_0123456789abcdef01234567", object: "checkout.session", mode: "payment" });
+  const fo = await hook(forged.payload, forged.header);
+  log(fo.status >= 400, "a signed payment event for a session Stripe doesn't know grants nothing", `status ${fo.status}`);
+  log((await subsOf(cId)).filter((r) => r.billing_interval === "once").length === 1, "...and adds no one-time row");
+  await ctxC.close();
 
   // ----- deleting the account while paying -----
   const ctxD = await browser.newContext({ locale: "en-US" });

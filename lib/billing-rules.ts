@@ -7,12 +7,17 @@ export const PLUS_WALLPAPER_PREFIX = "plus-";
 // A payment that fails keeps Plus for this long after the period ends, so a card that is fixed in time keeps working.
 export const PAST_DUE_GRACE_MS = 7 * 86_400_000;
 
-export const INTERVALS = ["monthly", "yearly"] as const;
+// The two ways to have Plus: a monthly subscription, or a one-time payment that keeps it for good. (The type keeps the name
+// "Interval" because it was first the billing period; "once" is a payment, not a period.)
+export const INTERVALS = ["monthly", "once"] as const;
 export type Interval = (typeof INTERVALS)[number];
 
 export function isInterval(value: unknown): value is Interval {
-  return value === "monthly" || value === "yearly";
+  return value === "monthly" || value === "once";
 }
+
+// A one-time payment keeps Plus until this moment, which is far enough away to be forever. Stored like any period end.
+export const FOREVER_MS = Date.UTC(9999, 11, 31);
 
 export function isPlusWallpaper(id: unknown): boolean {
   return typeof id === "string" && id.startsWith(PLUS_WALLPAPER_PREFIX);
@@ -75,12 +80,4 @@ export function formatPrice(amount: number, currency: string, locale: string): s
   } catch {
     return `${major} ${currency.toUpperCase()}`;
   }
-}
-
-// How much less a year costs than twelve months, as a whole percent. Zero when the prices can't be compared.
-export function yearlySavingPercent(monthly: { amount: number; currency: string }, yearly: { amount: number; currency: string }): number {
-  if (monthly.currency.toUpperCase() !== yearly.currency.toUpperCase()) return 0;
-  if (!(monthly.amount > 0) || !(yearly.amount > 0)) return 0;
-  const pct = Math.round(100 * (1 - yearly.amount / (12 * monthly.amount)));
-  return Math.max(0, Math.min(90, pct));
 }

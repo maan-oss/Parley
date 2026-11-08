@@ -1,7 +1,7 @@
 // Parley Plus's pure rules: the webhook signature, what a subscription grants and when, how prices read, the form Stripe takes,
 // and which links the server will follow. No server or database is needed. Run with `npm run test:unit`.
 import crypto from "node:crypto";
-import { PAST_DUE_GRACE_MS, formatPrice, grantsPlus, isAppIcon, isAppTheme, isInterval, isPlusWallpaper, isPremiumAppIcon, isPremiumAppTheme, minorDigits, yearlySavingPercent } from "../lib/billing-rules.ts";
+import { FOREVER_MS, PAST_DUE_GRACE_MS, formatPrice, grantsPlus, isAppIcon, isAppTheme, isInterval, isPlusWallpaper, isPremiumAppIcon, isPremiumAppTheme, minorDigits } from "../lib/billing-rules.ts";
 import { verifyStripeSignature, WEBHOOK_MAX_BYTES, WEBHOOK_TOLERANCE_SECONDS } from "../lib/server/stripe-signature.ts";
 import { encodeForm, safeStripeUrl } from "../lib/server/stripe-form.ts";
 
@@ -59,7 +59,7 @@ check(!grantsPlus({ status: "active", periodEnd: 0, cancelAtEnd: false }, NOW), 
 // ----- Looks and intervals -----
 check(isPlusWallpaper("plus-dawn") && isPlusWallpaper("plus-blossom"), "plus- looks are Plus looks");
 check(!isPlusWallpaper("sage") && !isPlusWallpaper("custom:40:93") && !isPlusWallpaper(undefined) && !isPlusWallpaper(7), "other looks are not");
-check(isInterval("monthly") && isInterval("yearly") && !isInterval("lifetime") && !isInterval("Monthly") && !isInterval(undefined), "only monthly and yearly are plans");
+check(isInterval("monthly") && isInterval("once") && !isInterval("yearly") && !isInterval("lifetime") && !isInterval("Monthly") && !isInterval(undefined), "only monthly and one-time are plans");
 
 // ----- Plus's colour sets and browser icons: closed lists, the default free -----
 check(isAppTheme("ink") && isAppTheme("tide") && isAppTheme("rose"), "the default colours and the five Plus sets are known");
@@ -76,11 +76,10 @@ check(formatPrice(9900, "inr", "en-IN").includes("99"), "99 rupees reads as 99",
 check(formatPrice(500, "jpy", "en").replace(/\s/g, "") === "¥500" || formatPrice(500, "jpy", "en").includes("500"), "500 yen is 500 (not 5)", formatPrice(500, "jpy", "en"));
 check(formatPrice(1234, "kwd", "en").includes("1.234"), "1234 fils is 1.234 dinar", formatPrice(1234, "kwd", "en"));
 check(formatPrice(999, "zzz", "en").includes("9.99"), "an unknown currency still shows the amount", formatPrice(999, "zzz", "en"));
-check(yearlySavingPercent({ amount: 9900, currency: "inr" }, { amount: 99900, currency: "INR" }) === 16, "a yearly price 16% under twelve months saves 16%");
-check(yearlySavingPercent({ amount: 9900, currency: "inr" }, { amount: 118800, currency: "inr" }) === 0, "no saving when the year costs the same");
-check(yearlySavingPercent({ amount: 9900, currency: "inr" }, { amount: 1, currency: "usd" }) === 0, "prices in different currencies are not compared");
-check(yearlySavingPercent({ amount: 9900, currency: "inr" }, { amount: 1, currency: "inr" }) === 90, "a saving is capped at 90%");
-check(yearlySavingPercent({ amount: 0, currency: "inr" }, { amount: 100, currency: "inr" }) === 0, "a zero price saves nothing");
+// A one-time payment keeps Plus for good: its period end is far enough away to outlast any reading of "now", and it still grants.
+check(Number.isFinite(FOREVER_MS) && FOREVER_MS > Date.UTC(9000, 0, 1), "the one-time period end is far enough away to be forever");
+check(grantsPlus({ status: "active", periodEnd: FOREVER_MS, cancelAtEnd: false }, NOW + 100 * 365 * D), "a one-time payment still grants Plus a hundred years on");
+check(!grantsPlus({ status: "canceled", periodEnd: FOREVER_MS, cancelAtEnd: false }, NOW), "and a one-time row that is marked canceled grants nothing");
 
 // ----- The form Stripe takes -----
 check(encodeForm({ line_items: [{ price: "price_a", quantity: 1 }] }) === "line_items%5B0%5D%5Bprice%5D=price_a&line_items%5B0%5D%5Bquantity%5D=1", "arrays of objects are written as Stripe reads them");

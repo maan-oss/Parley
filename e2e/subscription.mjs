@@ -1,7 +1,8 @@
-// Parley Plus, the happy path in a browser: a person opens Settings → Parley Plus, picks yearly, pays on Stripe's page (the
-// stand-in in e2e/mock-stripe.mjs), comes back, sees the welcome once, and has the subscription in the database. Also: the
-// monthly price, a cancelled payment, and that a second visit doesn't celebrate again. Needs PARLEY_URL, DATABASE_URL, and the
-// server and mock started as the README for these tests says (the billing variables, pointed at the stand-in).
+// Parley Plus, the happy paths in a browser: a person opens Settings → Parley Plus and takes the monthly plan (a subscription),
+// pays on Stripe's page (the stand-in in e2e/mock-stripe.mjs), comes back, sees the welcome once, and has the subscription in
+// the database. Another person takes the one-time payment, which keeps Plus for good, with no renewal and nothing to manage. A
+// third cancels their payment and is charged nothing. Needs PARLEY_URL, DATABASE_URL, and the server and mock started as the
+// README for these tests says (the billing variables, pointed at the stand-in).
 import { chromium } from "playwright-core";
 import os from "node:os";
 import fs from "node:fs";
@@ -16,6 +17,7 @@ if (!DB_URL) throw new Error("DATABASE_URL must be set, to read the subscription
 const R = Date.now().toString(36).slice(-5);
 const PIA = { name: "Pia Plus", handle: `pia${R}`, pw: "plus-pass-1" };
 const NO = { name: "Nina Free", handle: `nina${R}`, pw: "plus-pass-2" };
+const OM = { name: "Omar Cancel", handle: `omar${R}`, pw: "plus-pass-3" };
 const T = 30000;
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox"] });
 let failed = 0;
@@ -43,10 +45,19 @@ const userIdOf = (handle) => withDb(async (db) => (await db.one("SELECT id FROM 
 const subsOf = (userId) =>
   withDb((db) => db.all("SELECT status, billing_interval, price_id, cancel_at_end, period_end FROM subscriptions WHERE user_id = ? ORDER BY started", userId));
 const mockLog = () => fetch(`${STRIPE}/__log`).then((r) => r.json());
+const lastSession = async () => (await mockLog()).filter((e) => e.path === "/v1/checkout/sessions").at(-1);
 await fetch(`${STRIPE}/__reset`, { method: "POST" });
 
+// Pays on the stand-in's page and waits for the welcome, then closes it.
+async function payAndWelcome(page) {
+  await page.getByRole("button", { name: "Pay", exact: true }).click();
+  const welcome = page.getByRole("dialog", { name: "Welcome to Parley Plus" });
+  await welcome.waitFor({ timeout: 30000 });
+  return welcome;
+}
+
 try {
-  // ----- Pia: the first purchase -----
+  // ----- Pia: the monthly plan, a subscription -----
   const ctx = await browser.newContext({ locale: "en-US" });
   const page = await ctx.newPage();
   await signUp(page, PIA);
@@ -54,35 +65,30 @@ try {
 
   await page.goto(`${BASE}/settings/plus`);
   await page.getByRole("heading", { name: "Parley Plus", level: 2 }).waitFor({ timeout: T });
-  const yearly = page.getByRole("radio", { name: /Yearly/ });
-  log((await yearly.getAttribute("aria-checked")) === "true", "yearly is the default plan");
-  log(await page.getByText("Save 16%").isVisible(), "the yearly plan shows the saving against twelve months");
-  log(await page.getByText(/₹999/).first().isVisible(), "the yearly price is shown in rupees (99900 minor units)");
-  await shot(page, "1-plus-panel-yearly.png");
-
-  // Monthly is a real choice: the price changes. The saving badge belongs to the yearly option, so it stays on that option
-  // and is never on the monthly one.
   const monthly = page.getByRole("radio", { name: /Monthly/ });
+  const once = page.getByRole("radio", { name: /One time/ });
+  log((await monthly.getAttribute("aria-checked")) === "true", "monthly is the default plan");
+  log(await page.getByText(/₹99\.00 a month|₹99 a month/).first().isVisible(), "the monthly price is shown in rupees (9900 minor units)");
+  log((await page.getByText(/Save \d+%/).count()) === 0, "no plan is advertised with a saving");
+  await shot(page, "1-plus-panel-monthly.png");
+
+  // The one-time choice is a real choice: its price and its no-renewals note replace the monthly ones.
+  await once.click();
+  log(await page.getByText(/₹499(\.00)?, once\. No renewals\./).first().isVisible(), "the one-time price is shown, with no renewals");
+  log((await once.getAttribute("aria-checked")) === "true", "one time shows as chosen");
   await monthly.click();
-  log(await page.getByText(/₹99\.00 a month|₹99 a month/).first().isVisible(), "the monthly price is shown, not the yearly one");
-  log(!/Save \d+%/.test((await monthly.textContent()) ?? ""), "the monthly plan shows no saving");
-  await yearly.click();
 
   await page.getByRole("button", { name: "Continue to payment", exact: true }).click();
   await page.waitForURL(/\/__stripe\/checkout\//, { timeout: T });
   log(page.url().includes("/__stripe/checkout/"), "continue goes to the hosted payment page");
-
-  const created = (await mockLog()).filter((e) => e.path === "/v1/checkout/sessions");
-  const last = created.at(-1);
-  log(last?.form?.["line_items[0][price]"] === "price_mock_yearly", "the checkout session carries the yearly price the server chose");
-  log(last?.form?.mode === "subscription", "the checkout session is a subscription");
+  const last = await lastSession();
+  log(last?.form?.["line_items[0][price]"] === "price_mock_monthly", "the checkout session carries the monthly price the server chose");
+  log(last?.form?.mode === "subscription", "the monthly checkout session is a subscription");
   log(last?.form?.["subscription_data[metadata][userId]"] === piaId, "the subscription is tagged with the user it belongs to");
   log(last?.form?.client_reference_id === piaId, "the session is tied to the same user");
   await shot(page, "2-stand-in-checkout.png");
 
-  await page.getByRole("button", { name: "Pay", exact: true }).click();
-  const welcome = page.getByRole("dialog", { name: "Welcome to Parley Plus" });
-  await welcome.waitFor({ timeout: 30000 });
+  const welcome = await payAndWelcome(page);
   log(await welcome.isVisible(), "coming back from payment shows the welcome, once the payment is confirmed");
   log(/\/settings\/plus$/.test(new URL(page.url()).pathname) && !new URL(page.url()).search.includes("checkout"), "the return address is cleaned up after reading it");
   // Let the entrance settle before the picture, so it shows the welcome as a person sees it, not mid-animation.
@@ -96,7 +102,8 @@ try {
   await welcome.waitFor({ state: "detached", timeout: T }).catch(() => {});
   log((await page.getByRole("dialog", { name: "Welcome to Parley Plus" }).count()) === 0, "closing the welcome leaves no dialog behind");
   log(await page.getByText("You have Parley Plus").isVisible(), "the panel now shows the active subscription");
-  log(await page.getByText(/Renews on/).isVisible(), "the active panel says when it renews");
+  log(await page.getByText(/Renews on/).isVisible(), "the active monthly panel says when it renews");
+  log(await page.getByRole("button", { name: "Manage subscription", exact: true }).isVisible(), "a monthly subscriber can manage the subscription");
   await shot(page, "4-active.png");
 
   // Plus unlocks the looks: a colour set takes effect on the spot, and the choice shows as chosen.
@@ -110,7 +117,7 @@ try {
 
   const rows = await subsOf(piaId);
   log(rows.length === 1, "exactly one subscription row for the user", `rows=${rows.length}`);
-  log(rows[0]?.status === "active" && rows[0]?.billing_interval === "yearly" && rows[0]?.price_id === "price_mock_yearly", "the stored subscription is active, yearly, on the yearly price", JSON.stringify(rows[0] ?? null));
+  log(rows[0]?.status === "active" && rows[0]?.billing_interval === "monthly" && rows[0]?.price_id === "price_mock_monthly", "the stored subscription is active, monthly, on the monthly price", JSON.stringify(rows[0] ?? null));
   log(rows[0]?.cancel_at_end === false, "the subscription is not set to end");
 
   // A second visit doesn't celebrate again.
@@ -119,21 +126,46 @@ try {
   await page.waitForTimeout(800);
   log((await page.getByRole("dialog", { name: "Welcome to Parley Plus" }).count()) === 0, "reloading the page does not celebrate again");
   log((await page.evaluate(() => document.documentElement.dataset.plusTheme ?? null)) === "tide", "the chosen colour set is still there after a reload");
-
   await ctx.close();
 
-  // ----- Nina: pays, then backs out -----
+  // ----- Nina: the one-time payment, which keeps Plus for good -----
   const ctx2 = await browser.newContext({ locale: "en-US" });
   const nina = await ctx2.newPage();
   await signUp(nina, NO);
   const ninaId = await userIdOf(NO.handle);
-  await nina.goto(`${BASE}/settings/plus?checkout=cancelled`);
-  await nina.getByText("Payment was cancelled. Nothing was charged.").waitFor({ timeout: T });
-  log(true, "a cancelled payment says nothing was charged");
-  log((await nina.getByRole("dialog", { name: "Welcome to Parley Plus" }).count()) === 0, "a cancelled payment shows no welcome");
-  log((await subsOf(ninaId)).length === 0, "a cancelled payment creates no subscription");
-  await shot(nina, "5-cancelled.png");
+  await nina.goto(`${BASE}/settings/plus`);
+  await nina.getByRole("heading", { name: "Parley Plus", level: 2 }).waitFor({ timeout: T });
+  await nina.getByRole("radio", { name: /One time/ }).click();
+  await nina.getByRole("button", { name: "Continue to payment", exact: true }).click();
+  await nina.waitForURL(/\/__stripe\/checkout\//, { timeout: T });
+  const onceSession = await lastSession();
+  log(onceSession?.form?.["line_items[0][price]"] === "price_mock_once" && onceSession?.form?.mode === "payment", "a one-time payment is a payment session on the one-time price");
+  log(onceSession?.form?.["subscription_data[metadata][userId]"] === undefined, "a one-time payment attaches no subscription");
+  log(onceSession?.form?.client_reference_id === ninaId, "the one-time session is tied to the same user");
+
+  const ninaWelcome = await payAndWelcome(nina);
+  await nina.getByRole("button", { name: "Done", exact: true }).click();
+  await ninaWelcome.waitFor({ state: "detached", timeout: T }).catch(() => {});
+  log(await nina.getByText("Yours for good. Thank you for supporting Parley.").isVisible(), "a one-time supporter sees that Plus is theirs for good");
+  log((await nina.getByText(/Renews on|Ends on/).count()) === 0, "a one-time supporter has no renewal or end date");
+  log((await nina.getByRole("button", { name: "Manage subscription", exact: true }).count()) === 0, "there is nothing to manage for a one-time supporter");
+  await shot(nina, "4c-one-time.png");
+  const ninaRows = await subsOf(ninaId);
+  log(ninaRows.length === 1 && ninaRows[0]?.status === "active" && ninaRows[0]?.billing_interval === "once" && ninaRows[0]?.price_id === "price_mock_once", "the stored one-time payment is active, one time, on the one-time price", JSON.stringify(ninaRows[0] ?? null));
+  log(Number(ninaRows[0]?.period_end) >= Date.UTC(9000, 0, 1), "the one-time payment keeps Plus far into the future");
   await ctx2.close();
+
+  // ----- Omar: backs out of the payment -----
+  const ctx3 = await browser.newContext({ locale: "en-US" });
+  const omar = await ctx3.newPage();
+  await signUp(omar, OM);
+  const omarId = await userIdOf(OM.handle);
+  await omar.goto(`${BASE}/settings/plus?checkout=cancelled`);
+  log(await omar.getByText("Payment was cancelled. Nothing was charged.").isVisible({ timeout: T }).catch(() => false), "a cancelled payment says nothing was charged");
+  log((await omar.getByRole("dialog", { name: "Welcome to Parley Plus" }).count()) === 0, "a cancelled payment shows no welcome");
+  log((await subsOf(omarId)).length === 0, "a cancelled payment creates no subscription");
+  await shot(omar, "5-cancelled.png");
+  await ctx3.close();
 } catch (err) {
   failed += 1;
   console.log(`FAIL unexpected: ${err?.stack ?? err}`);

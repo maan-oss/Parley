@@ -1,11 +1,12 @@
-// Parley Plus on the server: Stripe Checkout to start a subscription, the Billing Portal to manage it, and the webhook that keeps
+// Parley Plus on the server: Stripe Checkout to start Plus (a monthly subscription, or a one-time payment that keeps it for good),
+// the Billing Portal to manage a subscription, and the webhook that keeps
 // the subscriptions table true. Who has Plus is decided here from that table (plusFor). The rules are in lib/billing-rules.ts.
 //
 // Stripe is the source of truth for money. The webhook (signed, and deduplicated in the same transaction as the change it
 // makes) is what gives or takes Plus. The success page only asks Stripe, with our key, about the session the browser named,
 // and only for the signed-in person who started it. Nothing in a URL grants Plus.
 
-import { grantsPlus, isInterval, PAST_DUE_GRACE_MS, type Interval } from "../billing-rules";
+import { FOREVER_MS, grantsPlus, isInterval, PAST_DUE_GRACE_MS, type Interval } from "../billing-rules";
 import { all, one, run, tx } from "./pg";
 import { encodeForm, safeStripeUrl } from "./stripe-form";
 import { verifyStripeSignature } from "./stripe-signature";
@@ -31,13 +32,13 @@ export function billingConfig(): BillingConfig | null {
   const key = env.PARLEY_STRIPE_SECRET_KEY?.trim() ?? "";
   const webhookSecret = env.PARLEY_STRIPE_WEBHOOK_SECRET?.trim() ?? "";
   const monthly = env.PARLEY_STRIPE_PRICE_MONTHLY?.trim() ?? "";
-  const yearly = env.PARLEY_STRIPE_PRICE_YEARLY?.trim() ?? "";
+  const once = env.PARLEY_STRIPE_PRICE_ONCE?.trim() ?? "";
   const publicUrl = (env.PARLEY_PUBLIC_URL ?? "").trim().replace(/\/+$/, "");
-  if (!key || !webhookSecret || !monthly || !yearly || !publicUrl) return null;
+  if (!key || !webhookSecret || !monthly || !once || !publicUrl) return null;
   if (!/^(sk|rk)_(live|test)_[A-Za-z0-9_]{8,200}$/.test(key)) throw new Error("PARLEY_STRIPE_SECRET_KEY is not a Stripe key");
   if (!/^whsec_[A-Za-z0-9_]{8,200}$/.test(webhookSecret)) throw new Error("PARLEY_STRIPE_WEBHOOK_SECRET is not a Stripe webhook secret");
-  if (!/^price_[A-Za-z0-9_]{1,200}$/.test(monthly) || !/^price_[A-Za-z0-9_]{1,200}$/.test(yearly) || monthly === yearly) {
-    throw new Error("PARLEY_STRIPE_PRICE_MONTHLY and PARLEY_STRIPE_PRICE_YEARLY must be two different Stripe price ids");
+  if (!/^price_[A-Za-z0-9_]{1,200}$/.test(monthly) || !/^price_[A-Za-z0-9_]{1,200}$/.test(once) || monthly === once) {
+    throw new Error("PARLEY_STRIPE_PRICE_MONTHLY and PARLEY_STRIPE_PRICE_ONCE must be two different Stripe price ids");
   }
   const live = key.includes("_live_");
   const apiBase = (env.PARLEY_STRIPE_API_BASE?.trim() || DEFAULT_API).replace(/\/+$/, "");
@@ -49,7 +50,7 @@ export function billingConfig(): BillingConfig | null {
       throw new Error("PARLEY_STRIPE_API_BASE can only be changed for a test key, and a live key always uses Stripe's own address");
     }
   }
-  return { apiBase, key, live, webhookSecret, prices: { monthly, yearly }, publicUrl };
+  return { apiBase, key, live, webhookSecret, prices: { monthly, once }, publicUrl };
 }
 
 export function billingEnabled(): boolean {
@@ -115,14 +116,19 @@ type StripeCheckoutSession = {
   id: string;
   mode?: string;
   status?: string;
+  payment_status?: string;
+  created?: number;
   client_reference_id?: string | null;
   customer?: string | null;
   subscription?: string | StripeSubscription | null;
+  line_items?: { data?: { price?: { id?: string } }[] };
   url?: string | null;
   livemode?: boolean;
 };
 
 const SUBSCRIPTION_EVENTS = new Set(["customer.subscription.created", "customer.subscription.updated", "customer.subscription.deleted"]);
+// A one-time payment is recorded when Stripe says it is paid (at once for a card, later for a bank transfer).
+const ONE_TIME_EVENTS = new Set(["checkout.session.completed", "checkout.session.async_payment_succeeded"]);
 const SESSION_ID = /^cs_(test|live)_[A-Za-z0-9]{8,200}$/;
 function logFailure(where: string, err: unknown): void {
   if (err instanceof StripeFailure) console.error(`billing: ${where} failed (Stripe ${err.status}${err.code ? ` ${err.code}` : ""})`);
@@ -159,12 +165,13 @@ function rateOk(key: string, limit = 12, windowMs = 60_000): boolean {
 // ----- Prices (shown in the app; Stripe holds them) -----
 
 export type PriceView = { amount: number; currency: string; interval: Interval };
-let priceCache: { at: number; value: { monthly: PriceView; yearly: PriceView } } | null = null;
+export type PublicPrices = { monthly: PriceView; once: PriceView };
+let priceCache: { at: number; value: PublicPrices } | null = null;
 let priceFailedAt = 0;
 const PRICE_TTL_MS = 3_600_000;
 const PRICE_RETRY_MS = 60_000;
 
-async function priceOf(cfg: BillingConfig, id: string, interval: Interval): Promise<PriceView> {
+async function priceOf(cfg: BillingConfig, id: string, plan: Interval): Promise<PriceView> {
   const p = await stripe<{
     id: string;
     active?: boolean;
@@ -174,28 +181,20 @@ async function priceOf(cfg: BillingConfig, id: string, interval: Interval): Prom
     livemode?: boolean;
     recurring?: { interval?: string; interval_count?: number } | null;
   }>(cfg, "GET", `/v1/prices/${encodeURIComponent(id)}`);
-  const want = interval === "monthly" ? "month" : "year";
-  if (
-    p.id !== id ||
-    p.active !== true ||
-    p.type !== "recurring" ||
-    p.livemode !== cfg.live ||
-    p.recurring?.interval !== want ||
-    (p.recurring.interval_count ?? 1) !== 1 ||
-    typeof p.currency !== "string" ||
-    typeof p.unit_amount !== "number"
-  ) {
-    throw new Error(`price ${interval} is not a live monthly or yearly price`);
+  // A monthly plan is a recurring monthly price; the one-time plan is a one-time price with no recurring part.
+  const shapeOk = plan === "once" ? p.type === "one_time" : p.type === "recurring" && p.recurring?.interval === "month" && (p.recurring.interval_count ?? 1) === 1;
+  if (p.id !== id || p.active !== true || p.livemode !== cfg.live || !shapeOk || typeof p.currency !== "string" || typeof p.unit_amount !== "number") {
+    throw new Error(`price ${plan} is not a live ${plan === "once" ? "one-time" : "monthly"} price`);
   }
-  return { amount: p.unit_amount, currency: p.currency.toUpperCase(), interval };
+  return { amount: p.unit_amount, currency: p.currency.toUpperCase(), interval: plan };
 }
 
 // The prices Stripe reports, cached for an hour. If Stripe can't be asked, the last good prices are shown; if there are none,
 // the caller shows that prices are unavailable.
 // One request to Stripe at a time: callers that arrive while it is in flight share its answer, so a slow Stripe can't be flooded
 // by people opening the Plus section.
-let priceFlight: Promise<{ monthly: PriceView; yearly: PriceView } | null> | null = null;
-export async function publicPrices(): Promise<{ monthly: PriceView; yearly: PriceView } | null> {
+let priceFlight: Promise<PublicPrices | null> | null = null;
+export async function publicPrices(): Promise<PublicPrices | null> {
   const cfg = billingConfig();
   if (!cfg) return null;
   const now = Date.now();
@@ -204,8 +203,8 @@ export async function publicPrices(): Promise<{ monthly: PriceView; yearly: Pric
   if (priceFlight) return priceFlight;
   priceFlight = (async () => {
     try {
-      const [monthly, yearly] = await Promise.all([priceOf(cfg, cfg.prices.monthly, "monthly"), priceOf(cfg, cfg.prices.yearly, "yearly")]);
-      priceCache = { at: Date.now(), value: { monthly, yearly } };
+      const [monthly, once] = await Promise.all([priceOf(cfg, cfg.prices.monthly, "monthly"), priceOf(cfg, cfg.prices.once, "once")]);
+      priceCache = { at: Date.now(), value: { monthly, once } };
       return priceCache.value;
     } catch (err) {
       priceFailedAt = Date.now();
@@ -224,7 +223,8 @@ type GrantRow = { id: string; billing_interval: string; status: string; period_e
 
 async function grantFor(userId: string, now: number): Promise<GrantRow | undefined> {
   const rows = await all<GrantRow>(
-    "SELECT id, billing_interval, status, period_end, cancel_at_end FROM subscriptions WHERE user_id = ? AND period_end > ? ORDER BY period_end DESC LIMIT 5",
+    // A monthly subscription is listed ahead of a one-time payment, so its Manage button is shown when both exist.
+    "SELECT id, billing_interval, status, period_end, cancel_at_end FROM subscriptions WHERE user_id = ? AND period_end > ? ORDER BY (billing_interval = 'once') ASC, period_end DESC LIMIT 5",
     [userId, now - PAST_DUE_GRACE_MS],
   );
   return rows.find((r) => grantsPlus({ status: r.status, periodEnd: Number(r.period_end), cancelAtEnd: r.cancel_at_end }, now));
@@ -295,11 +295,12 @@ export async function startCheckout(userId: string, plan: Interval): Promise<Out
         "POST",
         "/v1/checkout/sessions",
         {
-          mode: "subscription",
+          // A monthly plan is a subscription; the one-time plan is a single payment that keeps Plus for good.
+          mode: plan === "once" ? "payment" : "subscription",
           customer,
           client_reference_id: userId,
           line_items: [{ price: cfg.prices[plan], quantity: 1 }],
-          subscription_data: { metadata: { userId } },
+          ...(plan === "once" ? {} : { subscription_data: { metadata: { userId } } }),
           success_url: `${cfg.publicUrl}/settings/plus?checkout=success&session={CHECKOUT_SESSION_ID}`,
           cancel_url: `${cfg.publicUrl}/settings/plus?checkout=cancelled`,
           allow_promotion_codes: false,
@@ -315,7 +316,7 @@ export async function startCheckout(userId: string, plan: Interval): Promise<Out
   }
 }
 
-// The success page asks: did the session the browser named belong to this person, and is its subscription live? It is
+// The success page asks: did the session the browser named belong to this person, and is its payment or subscription live? It is
 // answered from Stripe, and the result is applied only if the session is theirs.
 export async function syncCheckout(userId: string, sessionId: string): Promise<Out<{ plus: boolean; pending: boolean }>> {
   if (!SESSION_ID.test(sessionId)) return fail("billing.sessionInvalid", 400);
@@ -326,10 +327,15 @@ export async function syncCheckout(userId: string, sessionId: string): Promise<O
     // Stamped with the time before Stripe is asked. A change Stripe makes after that is newer than this answer, and its webhook
     // (stamped with Stripe's own time) is never overwritten by this write.
     const readAt = Math.floor(Date.now() / 1000);
-    const session = await stripe<StripeCheckoutSession>(cfg, "GET", `/v1/checkout/sessions/${sessionId}`, { expand: ["subscription"] });
-    // Someone else's session, or one that isn't a subscription, reads as not found: nothing about it is revealed.
-    if (session.client_reference_id !== userId || session.mode !== "subscription" || session.livemode !== cfg.live) {
+    const session = await stripe<StripeCheckoutSession>(cfg, "GET", `/v1/checkout/sessions/${sessionId}`, { expand: ["subscription", "line_items"] });
+    // Someone else's session, or one that isn't a Plus purchase, reads as not found: nothing about it is revealed.
+    if (session.client_reference_id !== userId || (session.mode !== "subscription" && session.mode !== "payment") || session.livemode !== cfg.live) {
       return fail("billing.sessionNotFound", 404);
+    }
+    if (session.mode === "payment") {
+      if (session.status !== "complete" || session.payment_status !== "paid") return { ok: true, plus: await plusFor(userId), pending: true };
+      await tx(() => recordOneTime(cfg, session, readAt));
+      return { ok: true, plus: await plusFor(userId), pending: false };
     }
     const sub = await subscriptionOf(cfg, session.subscription);
     if (session.status !== "complete" || !sub) return { ok: true, plus: await plusFor(userId), pending: true };
@@ -399,6 +405,13 @@ export async function handleWebhook(raw: string, signature: string | null): Prom
       if (SUBSCRIPTION_EVENTS.has(event.type)) {
         const sub = event.data?.object as StripeSubscription | undefined;
         if (sub && typeof sub.id === "string" && sub.object === "subscription") await applySubscription(cfg, sub, event.created);
+      } else if (ONE_TIME_EVENTS.has(event.type)) {
+        // The event shows only the session's id, so the session is read from Stripe (with its price) before anything is written.
+        const shown = event.data?.object as { id?: unknown; mode?: unknown } | undefined;
+        if (shown && typeof shown.id === "string" && SESSION_ID.test(shown.id) && shown.mode === "payment") {
+          const session = await stripe<StripeCheckoutSession>(cfg, "GET", `/v1/checkout/sessions/${shown.id}`, { expand: ["line_items"] });
+          await recordOneTime(cfg, session, event.created);
+        }
       }
     });
     return 200;
@@ -406,6 +419,25 @@ export async function handleWebhook(raw: string, signature: string | null): Prom
     logFailure("webhook", err);
     return 500;
   }
+}
+
+// Records a paid one-time Plus payment as a row that never ends (FOREVER_MS). Keyed by the Checkout session, so the same payment
+// recorded twice (the success page and the webhook both see it) makes one row. Only a paid session that belongs to the customer
+// it names, for the one price we sell as a one-time price, grants anything. Runs inside a transaction.
+async function recordOneTime(cfg: BillingConfig, session: StripeCheckoutSession, eventCreated: number): Promise<void> {
+  if (session.mode !== "payment" || session.status !== "complete" || session.payment_status !== "paid" || session.livemode !== cfg.live) return;
+  if (typeof session.customer !== "string") return;
+  const link = await one<{ user_id: string }>("SELECT user_id FROM billing_customers WHERE customer_id = ?", [session.customer]);
+  if (!link || session.client_reference_id !== link.user_id) return;
+  if (!(await one("SELECT 1 AS present FROM users WHERE id = ?", [link.user_id]))) return;
+  const items = session.line_items?.data ?? [];
+  if (items.length !== 1 || items[0].price?.id !== cfg.prices.once) return;
+  await run(
+    `INSERT INTO subscriptions (id, user_id, customer_id, price_id, billing_interval, status, period_end, cancel_at_end, started, event_created, updated_at)
+     VALUES (?, ?, ?, ?, 'once', 'active', ?, false, ?, ?, ?)
+     ON CONFLICT (id) DO NOTHING`,
+    [`once:${session.id}`, link.user_id, session.customer, cfg.prices.once, FOREVER_MS, Number(session.created ?? eventCreated), eventCreated, Date.now()],
+  );
 }
 
 // Writes what Stripe says about one subscription, but only for an account we know and only for a plan we sell. Runs inside a
@@ -421,7 +453,7 @@ async function applySubscription(cfg: BillingConfig, sub: StripeSubscription, ev
   const items = sub.items?.data ?? [];
   if (items.length !== 1) return;
   const priceId = items[0].price?.id ?? "";
-  const interval: Interval | null = priceId === cfg.prices.monthly ? "monthly" : priceId === cfg.prices.yearly ? "yearly" : null;
+  const interval: Interval | null = priceId === cfg.prices.monthly ? "monthly" : null;
   if (!interval) return;
   const periodEnd = Number(sub.current_period_end ?? items[0].current_period_end ?? 0) * 1000;
   const now = Date.now();
@@ -434,7 +466,7 @@ async function applySubscription(cfg: BillingConfig, sub: StripeSubscription, ev
     [sub.id, link.user_id, sub.customer, priceId, interval, sub.status, periodEnd, sub.cancel_at_period_end === true, Number(sub.created), eventCreated, now],
   );
   const live = await all<{ id: string }>(
-    "SELECT id FROM subscriptions WHERE user_id = ? AND status IN ('active', 'trialing') AND period_end > ? ORDER BY started ASC, id ASC",
+    "SELECT id FROM subscriptions WHERE user_id = ? AND billing_interval <> 'once' AND status IN ('active', 'trialing') AND period_end > ? ORDER BY started ASC, id ASC",
     [link.user_id, now],
   );
   for (const extra of live.slice(1)) {

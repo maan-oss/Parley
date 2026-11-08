@@ -4,7 +4,7 @@ import { answer, jsonBody, sameOrigin } from "@/lib/server/request";
 import { isInterval } from "@/lib/billing-rules";
 import { NextResponse } from "next/server";
 
-// Starts a Plus subscription: the person chooses monthly or yearly, and the server answers with Stripe's checkout page.
+// Starts Plus: the person chooses monthly or one time, and the server answers with Stripe's checkout page.
 // The browser then goes there (a full-page visit, not a popup).
 export async function POST(req: Request) {
   if (!sameOrigin(req)) return answer({ error: "billing.forbidden" }, 403);
