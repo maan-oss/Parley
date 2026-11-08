@@ -1159,6 +1159,9 @@ export const SCHEMA = `
     updated_at BIGINT NOT NULL
   );
   CREATE INDEX IF NOT EXISTS subscriptions_user ON subscriptions(user_id);
+  -- The Stripe payment a one-time row came from, so a refund of that payment finds its row (charge.refunded).
+  ALTER TABLE subscriptions ADD COLUMN IF NOT EXISTS payment_intent TEXT;
+  CREATE INDEX IF NOT EXISTS subscriptions_payment ON subscriptions(payment_intent);
   CREATE TABLE IF NOT EXISTS billing_events (
     id TEXT PRIMARY KEY,
     type TEXT NOT NULL,

@@ -68,7 +68,9 @@ try {
   const monthly = page.getByRole("radio", { name: /Monthly/ });
   const once = page.getByRole("radio", { name: /One time/ });
   log((await monthly.getAttribute("aria-checked")) === "true", "monthly is the default plan");
-  log(await page.getByText(/₹99\.00 a month|₹99 a month/).first().isVisible(), "the monthly price is shown in rupees (9900 minor units)");
+  // The price comes from the server after the panel opens, so wait for it rather than look once.
+  const monthlyPrice = await page.getByText(/₹99\.00 a month|₹99 a month/).first().waitFor({ timeout: T }).then(() => true, () => false);
+  log(monthlyPrice, "the monthly price is shown in rupees (9900 minor units)");
   log((await page.getByText(/Save \d+%/).count()) === 0, "no plan is advertised with a saving");
   await shot(page, "1-plus-panel-monthly.png");
 

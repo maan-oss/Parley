@@ -83,6 +83,17 @@ export async function stripeStand(req, res, url, raw) {
     state.log.length = 0;
     return send(body(200, { ok: true }));
   }
+  // Refunds a paid one-time payment: all of it by default, or part of it with ?amount=. Stripe sends charge.refunded.
+  if (req.method === "POST" && path.startsWith("/__refund/")) {
+    const session = state.sessions.get(path.slice("/__refund/".length));
+    if (!session || !session.payment_intent) return send(errorBody(404, "resource_missing", "No such paid payment"));
+    const amount = session.amount_total ?? 0;
+    const part = Number(url.searchParams.get("amount") ?? amount);
+    const refunded = Math.min(part, amount);
+    const charge = { object: "charge", id: session.charge, payment_intent: session.payment_intent, customer: session.customer, amount, amount_refunded: refunded, refunded: refunded >= amount, currency: "inr", livemode: false };
+    sendWebhook("charge.refunded", charge);
+    return send(body(200, { ok: true, amount_refunded: refunded }));
+  }
   if (req.method === "POST" && path.startsWith("/__set/")) {
     const s = state.subs.get(path.slice("/__set/".length));
     if (!s) return send(errorBody(404, "resource_missing", "No such subscription"));
@@ -112,7 +123,9 @@ export async function stripeStand(req, res, url, raw) {
       session.status = "complete";
       session.payment_status = "paid";
       if (session.mode === "payment") {
-        // A one-time payment: there is no subscription, only the paid session.
+        // A one-time payment: there is no subscription, only the paid session, and the payment it made (a charge refunds against it).
+        session.payment_intent = newId("pi");
+        session.charge = newId("ch");
         sendWebhook("checkout.session.completed", { ...session, url: undefined });
       } else {
         const subId = newId("sub");
@@ -200,6 +213,7 @@ export async function stripeStand(req, res, url, raw) {
       subscription: null,
       livemode: false,
       currency: price.currency,
+      amount_total: price.unit_amount,
       priceId,
       success_url: form.get("success_url") ?? "",
       cancel_url: form.get("cancel_url") ?? "",

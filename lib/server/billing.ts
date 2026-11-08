@@ -121,14 +121,26 @@ type StripeCheckoutSession = {
   client_reference_id?: string | null;
   customer?: string | null;
   subscription?: string | StripeSubscription | null;
+  payment_intent?: string | null;
   line_items?: { data?: { price?: { id?: string } }[] };
   url?: string | null;
+  livemode?: boolean;
+};
+// A charge, as a refund event shows it: how much was paid and how much refunded, and the payment it belongs to.
+type StripeCharge = {
+  object?: string;
+  payment_intent?: string | null;
+  amount?: number;
+  amount_refunded?: number;
+  refunded?: boolean;
   livemode?: boolean;
 };
 
 const SUBSCRIPTION_EVENTS = new Set(["customer.subscription.created", "customer.subscription.updated", "customer.subscription.deleted"]);
 // A one-time payment is recorded when Stripe says it is paid (at once for a card, later for a bank transfer).
 const ONE_TIME_EVENTS = new Set(["checkout.session.completed", "checkout.session.async_payment_succeeded"]);
+// A refund of a one-time payment takes its Plus away (a full refund; a partial one is logged and keeps Plus).
+const REFUND_EVENTS = new Set(["charge.refunded"]);
 const SESSION_ID = /^cs_(test|live)_[A-Za-z0-9]{8,200}$/;
 function logFailure(where: string, err: unknown): void {
   if (err instanceof StripeFailure) console.error(`billing: ${where} failed (Stripe ${err.status}${err.code ? ` ${err.code}` : ""})`);
@@ -412,6 +424,11 @@ export async function handleWebhook(raw: string, signature: string | null): Prom
           const session = await stripe<StripeCheckoutSession>(cfg, "GET", `/v1/checkout/sessions/${shown.id}`, { expand: ["line_items"] });
           await recordOneTime(cfg, session, event.created);
         }
+      } else if (REFUND_EVENTS.has(event.type)) {
+        const charge = event.data?.object as StripeCharge | undefined;
+        if (charge?.object === "charge" && typeof charge.payment_intent === "string" && charge.livemode === cfg.live) {
+          await revokeOneTime(charge, event.created);
+        }
       }
     });
     return 200;
@@ -432,17 +449,92 @@ async function recordOneTime(cfg: BillingConfig, session: StripeCheckoutSession,
   if (!(await one("SELECT 1 AS present FROM users WHERE id = ?", [link.user_id]))) return;
   const items = session.line_items?.data ?? [];
   if (items.length !== 1 || items[0].price?.id !== cfg.prices.once) return;
+  const now = Date.now();
+  // ON CONFLICT keeps a row that already exists: a refunded payment (its row canceled) is not revived by a repeat of its event.
   await run(
-    `INSERT INTO subscriptions (id, user_id, customer_id, price_id, billing_interval, status, period_end, cancel_at_end, started, event_created, updated_at)
-     VALUES (?, ?, ?, ?, 'once', 'active', ?, false, ?, ?, ?)
+    `INSERT INTO subscriptions (id, user_id, customer_id, price_id, billing_interval, status, period_end, cancel_at_end, started, event_created, updated_at, payment_intent)
+     VALUES (?, ?, ?, ?, 'once', 'active', ?, false, ?, ?, ?, ?)
      ON CONFLICT (id) DO NOTHING`,
-    [`once:${session.id}`, link.user_id, session.customer, cfg.prices.once, FOREVER_MS, Number(session.created ?? eventCreated), eventCreated, Date.now()],
+    [
+      `once:${session.id}`,
+      link.user_id,
+      session.customer,
+      cfg.prices.once,
+      FOREVER_MS,
+      Number(session.created ?? eventCreated),
+      eventCreated,
+      now,
+      typeof session.payment_intent === "string" ? session.payment_intent : null,
+    ],
+  );
+  await endMonthlyBesideForever(cfg, link.user_id, now);
+}
+
+// Whether the account holds a one-time Plus that stands now (a payment that is not refunded).
+async function holdsForever(userId: string, now: number): Promise<boolean> {
+  return (await one("SELECT 1 AS present FROM subscriptions WHERE user_id = ? AND billing_interval = 'once' AND status = 'active' AND period_end > ?", [userId, now])) !== undefined;
+}
+
+// The account's monthly subscriptions that are live now, oldest first (what a second one is judged against).
+async function liveMonthly(userId: string, now: number): Promise<{ id: string }[]> {
+  return all<{ id: string }>(
+    "SELECT id FROM subscriptions WHERE user_id = ? AND billing_interval <> 'once' AND status IN ('active', 'trialing') AND period_end > ? ORDER BY started ASC, id ASC",
+    [userId, now],
   );
 }
 
+// Every monthly subscription that could still charge: live, past due (Stripe keeps retrying it) or not yet paid. Used when a
+// one-time Plus is held, so none of them keeps charging.
+async function openMonthly(userId: string): Promise<{ id: string }[]> {
+  return all<{ id: string }>(
+    "SELECT id FROM subscriptions WHERE user_id = ? AND billing_interval <> 'once' AND status NOT IN ('canceled', 'incomplete_expired') ORDER BY started ASC, id ASC",
+    [userId],
+  );
+}
+
+// One payment gives Plus for good, so a monthly subscription beside it is ended at once, and logged for a refund of what it
+// took after the payment. Only while the one-time Plus stands, so a repeat of an old payment's event ends nothing.
+async function endMonthlyBesideForever(cfg: BillingConfig, userId: string, now: number): Promise<void> {
+  if (!(await holdsForever(userId, now))) return;
+  await endSubscriptions(cfg, (await openMonthly(userId)).map((r) => r.id), now, "forever");
+}
+
+// Ends subscriptions in Stripe and in our table, and logs each for a refund check. `reason` is "duplicate" (a second monthly one)
+// or "forever" (it is beside a one-time payment). Runs inside a transaction.
+async function endSubscriptions(cfg: BillingConfig, ids: string[], now: number, reason: "duplicate" | "forever"): Promise<void> {
+  for (const id of ids) {
+    await cancelQuietly(cfg, id);
+    await run("UPDATE subscriptions SET status = 'canceled', updated_at = ? WHERE id = ?", [now, id]);
+    await run("INSERT INTO billing_events (id, type, at) VALUES (?, ?, ?) ON CONFLICT (id) DO NOTHING", [`${reason}:${id}`, `${reason}.cancelled`, now]);
+    console.warn(
+      reason === "duplicate"
+        ? `billing: cancelled a duplicate subscription (${id}); check it for a refund`
+        : `billing: ended a subscription (${id}) beside a one-time payment that keeps Plus; check it for a refund`,
+    );
+  }
+}
+
+// A full refund of a one-time payment ends the Plus it gave, at once. A partial refund keeps it, and is logged for a look. Runs
+// inside a transaction (the webhook's).
+async function revokeOneTime(charge: StripeCharge, eventCreated: number): Promise<void> {
+  const amount = Number(charge.amount ?? 0);
+  const refunded = Number(charge.amount_refunded ?? 0);
+  const full = charge.refunded === true || (amount > 0 && refunded >= amount);
+  if (!full) {
+    console.warn(`billing: a partial refund of a one-time payment (${charge.payment_intent}) keeps its Plus; check it`);
+    return;
+  }
+  const ended = await all<{ id: string }>(
+    "UPDATE subscriptions SET status = 'canceled', updated_at = ? WHERE payment_intent = ? AND billing_interval = 'once' AND status <> 'canceled' RETURNING id",
+    [Date.now(), charge.payment_intent],
+  );
+  for (const row of ended) console.warn(`billing: a one-time payment was refunded in full; its Plus ended (${row.id}, event ${eventCreated})`);
+}
+
 // Writes what Stripe says about one subscription, but only for an account we know and only for a plan we sell. Runs inside a
-// transaction. An older event never overwrites a newer one (by Stripe's event time). If the account ends up with two live
-// subscriptions, the one started first is kept and the other is cancelled, and that is logged for a refund.
+// transaction. An older event never overwrites a newer one (by Stripe's event time). A monthly subscription that leaves the
+// account with two live ones is cancelled (the one started first is kept), and one beside a one-time Plus is cancelled too; each
+// is logged for a refund.
 async function applySubscription(cfg: BillingConfig, sub: StripeSubscription, eventCreated: number): Promise<void> {
   if (sub.livemode !== cfg.live) return;
   const link = await one<{ user_id: string }>("SELECT user_id FROM billing_customers WHERE customer_id = ?", [sub.customer]);
@@ -465,15 +557,13 @@ async function applySubscription(cfg: BillingConfig, sub: StripeSubscription, ev
      WHERE subscriptions.event_created <= EXCLUDED.event_created`,
     [sub.id, link.user_id, sub.customer, priceId, interval, sub.status, periodEnd, sub.cancel_at_period_end === true, Number(sub.created), eventCreated, now],
   );
-  const live = await all<{ id: string }>(
-    "SELECT id FROM subscriptions WHERE user_id = ? AND billing_interval <> 'once' AND status IN ('active', 'trialing') AND period_end > ? ORDER BY started ASC, id ASC",
-    [link.user_id, now],
-  );
-  for (const extra of live.slice(1)) {
-    await cancelQuietly(cfg, extra.id);
-    await run("UPDATE subscriptions SET status = 'canceled', updated_at = ? WHERE id = ?", [now, extra.id]);
-    await run("INSERT INTO billing_events (id, type, at) VALUES (?, ?, ?) ON CONFLICT (id) DO NOTHING", [`duplicate:${extra.id}`, "duplicate.cancelled", now]);
-    console.warn(`billing: cancelled a duplicate subscription (${extra.id}); check it for a refund`);
+  // A monthly subscription beside a one-time Plus is ended (one payment, Plus for good). Otherwise, of two monthly ones, the one
+  // started first is kept.
+  if (await holdsForever(link.user_id, now)) {
+    await endSubscriptions(cfg, (await openMonthly(link.user_id)).map((r) => r.id), now, "forever");
+  } else {
+    const live = await liveMonthly(link.user_id, now);
+    await endSubscriptions(cfg, live.slice(1).map((r) => r.id), now, "duplicate");
   }
 }
 

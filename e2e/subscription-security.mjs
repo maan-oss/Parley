@@ -147,14 +147,14 @@ try {
   const w3 = await hook(big, `t=${Math.floor(Date.now() / 1000)},v1=${"0".repeat(64)}`);
   log(w3.status === 413, "an oversized webhook body is refused before anything is read", `status ${w3.status}`);
 
-  const unknown = signed("customer.subscription.created", subObject({ id: "sub_sec_unknown", customer: "cus_nobody_here", userId: aId }));
+  const unknown = signed("customer.subscription.created", subObject({ id: `sub_sec_unknown_${R}`, customer: "cus_nobody_here", userId: aId }));
   const w4 = await hook(unknown.payload, unknown.header);
   log(w4.status < 500, "a valid event for a customer we don't know is not an error", `status ${w4.status}`);
-  log((await withDb((db) => db.all("SELECT id FROM subscriptions WHERE id = ?", "sub_sec_unknown"))).length === 0, "...and creates no subscription");
+  log((await withDb((db) => db.all("SELECT id FROM subscriptions WHERE id = ?", `sub_sec_unknown_${R}`))).length === 0, "...and creates no subscription");
 
-  const mismatch = signed("customer.subscription.created", subObject({ id: "sub_sec_mismatch", customer: aCustomer, userId: bId }));
+  const mismatch = signed("customer.subscription.created", subObject({ id: `sub_sec_mismatch_${R}`, customer: aCustomer, userId: bId }));
   const w5 = await hook(mismatch.payload, mismatch.header);
-  log(w5.status < 500 && (await withDb((db) => db.all("SELECT id FROM subscriptions WHERE id = ?", "sub_sec_mismatch"))).length === 0, "an event tagged with another user's id is not attached to anyone");
+  log(w5.status < 500 && (await withDb((db) => db.all("SELECT id FROM subscriptions WHERE id = ?", `sub_sec_mismatch_${R}`))).length === 0, "an event tagged with another user's id is not attached to anyone");
   log((await liveOf(bId)).length === 0, "B gets nothing from A's customer");
 
   // A stale cancellation (created an hour ago) must not undo a newer active state.
@@ -291,7 +291,7 @@ try {
   }
   log(!!bSub, "B subscribes for real");
   const bCustomer = await customerOf(bId);
-  const dup = signed("customer.subscription.created", subObject({ id: "sub_sec_dup", customer: bCustomer, userId: bId, price: "price_mock_monthly" }));
+  const dup = signed("customer.subscription.created", subObject({ id: `sub_sec_dup_${R}`, customer: bCustomer, userId: bId, price: "price_mock_monthly" }));
   await hook(dup.payload, dup.header);
   await sleep(1500);
   const bLive = await liveOf(bId);
@@ -319,19 +319,67 @@ try {
   log(/"plus":true/.test(oSync) && (await subsOf(cId)).length === 1, "checking the paid session again changes nothing");
   const o2 = await checkout(C, { plan: "monthly" });
   log(codeIn(o2.text) === "billing.alreadyPlus", "someone with a one-time Plus can't start a subscription on top of it");
-  // A monthly subscription that arrives beside the one-time row is kept: the one-time row is not a duplicate to cancel.
+  // A monthly subscription that arrives beside the one-time payment is ended at once: one payment gives Plus for good, so nothing
+  // keeps charging for it. It is logged for a refund check (lib/server/billing.ts, endSubscriptions).
   const cCustomer = await customerOf(cId);
-  const late = signed("customer.subscription.created", subObject({ id: "sub_sec_late", customer: cCustomer, userId: cId, price: "price_mock_monthly" }));
+  const late = signed("customer.subscription.created", subObject({ id: `sub_sec_late_${R}`, customer: cCustomer, userId: cId, price: "price_mock_monthly" }));
   await hook(late.payload, late.header);
-  await sleep(1500);
-  const lateRow = (await subsOf(cId)).find((r) => r.id === "sub_sec_late");
-  log(lateRow?.status === "active", "a subscription that arrives beside a one-time payment is not cancelled as a duplicate", JSON.stringify(lateRow ?? null));
+  let lateRow = null;
+  for (let i = 0; i < 20; i++) {
+    await sleep(300);
+    lateRow = (await subsOf(cId)).find((r) => r.id === `sub_sec_late_${R}`);
+    if (lateRow?.status === "canceled") break;
+  }
+  log(lateRow?.status === "canceled", "a monthly subscription that arrives beside a one-time payment is ended, not kept", JSON.stringify(lateRow ?? null));
+  log((await subsOf(cId)).find((r) => r.billing_interval === "once")?.status === "active", "...and the one-time Plus stands");
   // A signed "paid" event for a session Stripe doesn't know grants nothing.
   const forged = signed("checkout.session.completed", { id: "cs_test_0123456789abcdef01234567", object: "checkout.session", mode: "payment" });
   const fo = await hook(forged.payload, forged.header);
   log(fo.status >= 400, "a signed payment event for a session Stripe doesn't know grants nothing", `status ${fo.status}`);
   log((await subsOf(cId)).filter((r) => r.billing_interval === "once").length === 1, "...and adds no one-time row");
+
+  // Refunds: a partial refund keeps the one-time Plus; a full refund ends it at once, and a repeat of its paid event doesn't bring it back.
+  const partial = await fetch(`${STRIPE}/__refund/${o1.session}?amount=100`, { method: "POST" });
+  await sleep(800);
+  log(partial.status === 200 && (await subsOf(cId)).find((r) => r.billing_interval === "once")?.status === "active", "a partial refund keeps the one-time Plus");
+  const full = await fetch(`${STRIPE}/__refund/${o1.session}`, { method: "POST" });
+  let oneAfter = null;
+  for (let i = 0; i < 20; i++) {
+    await sleep(300);
+    oneAfter = (await subsOf(cId)).find((r) => r.billing_interval === "once");
+    if (oneAfter?.status === "canceled") break;
+  }
+  log(full.status === 200 && oneAfter?.status === "canceled", "a full refund ends the one-time Plus at once", JSON.stringify(oneAfter ?? null));
+  const repeatPaid = signed("checkout.session.completed", { id: o1.session, object: "checkout.session", mode: "payment" });
+  await hook(repeatPaid.payload, repeatPaid.header);
+  await sleep(800);
+  log((await subsOf(cId)).find((r) => r.billing_interval === "once")?.status === "canceled", "a repeat of the paid event does not bring a refunded payment back");
+  await C.goto(`${BASE}/settings/plus`);
+  log(await C.getByRole("button", { name: "Continue to payment", exact: true }).isVisible({ timeout: T }).catch(() => false), "after a full refund the account can choose a plan again");
   await ctxC.close();
+
+  // ----- a one-time and a monthly checkout open together: the one-time payment ends the monthly subscription -----
+  const ctxRace = await browser.newContext({ locale: "en-US" });
+  const raceP = await ctxRace.newPage();
+  const ue = { name: "Eve Both", handle: `eve${R}`, pw: "sec-pass-7" };
+  await signUp(raceP, ue);
+  const eId = await userIdOf(ue.handle);
+  const eOnce = await checkout(raceP, { plan: "once" });
+  const eMonthly = await checkout(raceP, { plan: "monthly" });
+  log(eOnce.status === 200 && eMonthly.status === 200, "raceP starts a one-time and a monthly checkout while neither is paid");
+  await pay(eMonthly.url);
+  for (let i = 0; i < 30 && (await liveOf(eId)).length === 0; i++) await sleep(500);
+  log((await liveOf(eId)).length === 1, "raceP's monthly subscription starts");
+  await pay(eOnce.url);
+  let eMonthlyRow = null;
+  for (let i = 0; i < 30; i++) {
+    await sleep(300);
+    eMonthlyRow = (await subsOf(eId)).find((r) => r.billing_interval === "monthly");
+    if (eMonthlyRow?.status === "canceled") break;
+  }
+  log(eMonthlyRow?.status === "canceled", "a one-time payment that lands beside a monthly subscription ends the monthly one", JSON.stringify(eMonthlyRow ?? null));
+  log((await subsOf(eId)).find((r) => r.billing_interval === "once")?.status === "active", "...and the one-time Plus stands");
+  await ctxRace.close();
 
   // ----- deleting the account while paying -----
   const ctxD = await browser.newContext({ locale: "en-US" });
