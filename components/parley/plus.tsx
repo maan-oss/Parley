@@ -92,7 +92,7 @@ export function usePlusOffered(): boolean {
 
 function dateText(ms: number | undefined, lang: string): string {
   if (!ms) return "";
-  return new Intl.DateTimeFormat(lang, { dateStyle: "medium" }).format(new Date(ms));
+  return new Intl.DateTimeFormat(lang, { dateStyle: "long" }).format(new Date(ms));
 }
 
 // The colour sets and browser icons Plus includes, in the order they show. "ink" and "default" are what everyone has.
@@ -241,41 +241,17 @@ function PlusPanelBody({ onClose }: { onClose?: () => void }) {
       ? t("settings.plus.endsOn", { date: dateText(status.endsAt, lang) })
       : t("settings.plus.renewsOn", { date: dateText(status?.endsAt, lang) });
 
-  return (
-    <div className="flex flex-col gap-5 px-4 pb-10 md:px-5">
-      {/* The look, as a preview of what Plus adds. */}
-      <div className="glass overflow-hidden rounded-[24px]">
-        <div aria-hidden className="relative h-[132px]" style={{ background: look?.css }}>
-          <span className="absolute end-5 bottom-5 h-6 w-28 rounded-[16px] rounded-se-[6px] bg-(--bubble-out) shadow-[0_1px_1px_rgb(31_29_26/0.07)]" />
-          <span className="absolute start-5 bottom-14 h-5 w-20 rounded-[14px] rounded-ss-[6px] bg-background/85 shadow-[0_1px_1px_rgb(31_29_26/0.07)]" />
-        </div>
-        <div className="flex flex-col gap-2 p-5">
-          <h2 className="text-[22px] font-bold tracking-[-0.02em]">{t("settings.plus.title")}</h2>
-          <p className="text-[14.5px] leading-relaxed text-muted-foreground">{t("settings.plus.intro")}</p>
-        </div>
-      </div>
-
-      <Group>
-        <Perk icon={<Sparkles size={18} strokeWidth={1.8} aria-hidden />} title={t("settings.plus.perk.looks")} note={t("settings.plus.perk.looksNote")} />
-        <Perk icon={<Palette size={18} strokeWidth={1.8} aria-hidden />} title={t("settings.plus.perk.wallpapers")} note={t("settings.plus.perk.wallpapersNote")} />
-        <Perk icon={<Paintbrush size={18} strokeWidth={1.8} aria-hidden />} title={t("settings.plus.perk.colours")} note={t("settings.plus.perk.coloursNote")} />
-        <Perk icon={<AppWindow size={18} strokeWidth={1.8} aria-hidden />} title={t("settings.plus.perk.icon")} note={t("settings.plus.perk.iconNote")} />
-      </Group>
-
-      <PlusLooks colour={state.settings.plusTheme} icon={state.settings.appIcon} wallpaper={state.settings.wallpaperDefault} premium={plusNow} />
-
-      {cancelled && <p className="text-[13.5px] leading-snug text-muted-foreground">{t("settings.plus.cancelledNote")}</p>}
-
-      {error && <p role="alert" className="text-[13.5px] leading-snug text-(--danger)">{errorText({ error: "", code: error as ErrorCode })}</p>}
-
-      {plusNow ? (
+  // The subscription: the plan and its renewal when Plus is on (under the banner), or the choice of plan when it is not.
+  const subscription = plusNow ? (
         <div className="flex flex-col gap-3">
-          <p className="text-[17px] font-semibold">{t("settings.plus.activeTitle")}</p>
-          {pastDue ? (
-            <p role="status" className="text-[14px] leading-snug text-(--danger)">{t("settings.plus.pastDue")}</p>
-          ) : (
-            <p className="text-[14px] text-muted-foreground" suppressHydrationWarning>{dates}</p>
-          )}
+          <div className="flex flex-col gap-1">
+            <p className="text-[17px] font-semibold">{t("settings.plus.activeTitle")}</p>
+            {pastDue ? (
+              <p role="status" className="text-[14px] leading-snug text-(--danger)">{t("settings.plus.pastDue")}</p>
+            ) : (
+              <p className="text-[14px] text-muted-foreground" suppressHydrationWarning>{dates}</p>
+            )}
+          </div>
           {!forever && (
             <>
               <Button className="w-full" onClick={() => void manage()} disabled={busy}>
@@ -339,7 +315,38 @@ function PlusPanelBody({ onClose }: { onClose?: () => void }) {
             </>
           )}
         </div>
-      )}
+      );
+
+  return (
+    <div className="flex flex-col gap-5 px-4 pb-10 md:px-5">
+      {/* The look, as a preview of what Plus adds. */}
+      <div className="glass overflow-hidden rounded-[24px]">
+        <div aria-hidden className="relative h-[132px]" style={{ background: look?.css }}>
+          <span className="absolute end-5 bottom-5 h-6 w-28 rounded-[16px] rounded-se-[6px] bg-(--bubble-out) shadow-[0_1px_1px_rgb(31_29_26/0.07)]" />
+          <span className="absolute start-5 bottom-14 h-5 w-20 rounded-[14px] rounded-ss-[6px] bg-background/85 shadow-[0_1px_1px_rgb(31_29_26/0.07)]" />
+        </div>
+        <div className="flex flex-col gap-2 p-5">
+          <h2 className="text-[22px] font-bold tracking-[-0.02em]">{t("settings.plus.title")}</h2>
+        </div>
+      </div>
+
+      {plusNow && subscription}
+
+      <Group>
+        <Perk icon={<Sparkles size={18} strokeWidth={1.8} aria-hidden />} title={t("settings.plus.perk.looks")} note={t("settings.plus.perk.looksNote")} />
+        <Perk icon={<Palette size={18} strokeWidth={1.8} aria-hidden />} title={t("settings.plus.perk.wallpapers")} note={t("settings.plus.perk.wallpapersNote")} />
+        <Perk icon={<Paintbrush size={18} strokeWidth={1.8} aria-hidden />} title={t("settings.plus.perk.colours")} note={t("settings.plus.perk.coloursNote")} />
+        <Perk icon={<AppWindow size={18} strokeWidth={1.8} aria-hidden />} title={t("settings.plus.perk.icon")} note={t("settings.plus.perk.iconNote")} />
+      </Group>
+
+      <PlusLooks colour={state.settings.plusTheme} icon={state.settings.appIcon} wallpaper={state.settings.wallpaperDefault} premium={plusNow} />
+
+      {cancelled && <p className="text-[13.5px] leading-snug text-muted-foreground">{t("settings.plus.cancelledNote")}</p>}
+
+      {error && <p role="alert" className="text-[13.5px] leading-snug text-(--danger)">{errorText({ error: "", code: error as ErrorCode })}</p>}
+
+      {!plusNow && subscription}
+
 
       {/* Shown once, and only after coming back from a payment. */}
       <AnimatePresence>
@@ -377,7 +384,7 @@ function PlusLooks({ colour, icon, wallpaper, premium }: { colour: string; icon:
     <section aria-labelledby="plus-look-set" className="flex flex-col gap-3">
       <div className="flex flex-col gap-1 px-1">
         <h3 id="plus-look-set" className="text-[17px] font-semibold">{t("settings.plus.looks")}</h3>
-        <p className="text-[13.5px] leading-snug text-muted-foreground">{t(premium ? "settings.plus.looksNote" : "settings.plus.makeYoursLocked")}</p>
+        {!premium && <p className="text-[13.5px] leading-snug text-muted-foreground">{t("settings.plus.makeYoursLocked")}</p>}
       </div>
       <div role="radiogroup" aria-label={t("settings.plus.looks")} className="grid grid-cols-2 gap-3">
         {LOOKS.map((look) => {
@@ -412,7 +419,7 @@ function PlusLooks({ colour, icon, wallpaper, premium }: { colour: string; icon:
     <section aria-labelledby="plus-looks" className="flex flex-col gap-3">
       <div className="flex flex-col gap-1 px-1">
         <h3 id="plus-looks" className="text-[17px] font-semibold">{t("settings.plus.makeYours")}</h3>
-        <p className="text-[13.5px] leading-snug text-muted-foreground">{t(premium ? "settings.plus.makeYoursNote" : "settings.plus.makeYoursLocked")}</p>
+        {!premium && <p className="text-[13.5px] leading-snug text-muted-foreground">{t("settings.plus.makeYoursLocked")}</p>}
       </div>
       <Group>
         <div className="flex flex-col gap-3 px-4 py-3.5">

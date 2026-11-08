@@ -180,12 +180,12 @@ export function AudienceChip({ light = false }: { light?: boolean }) {
   const close = choice.circle === "close";
   const who = close ? t("status.close.title") : audienceText(state.settings, t);
   const chip = cn(
-    "inline-flex h-9 max-w-full min-w-0 items-center gap-1.5 rounded-full text-[13px] font-medium transition-[background-color,transform] duration-150 active:scale-[0.97] hit-area relative",
+    "inline-flex h-10 max-w-full min-w-0 items-center gap-1.5 rounded-full text-[13px] font-medium transition-[background-color,transform] duration-150 active:scale-[0.97] hit-area relative",
     light ? "bg-[#1d1b18]/[0.08] text-[#1d1b18] hover:bg-[#1d1b18]/[0.13]" : "glass-dark hover:bg-black/50",
   );
   return (
     <>
-      <button type="button" onClick={() => setOpen("who")} aria-label={t("status.compose.audience", { audience: who })} data-audience={choice.circle} className={cn(chip, close ? "ps-1.5 pe-2.5" : "ps-3 pe-2.5")}>
+      <button type="button" onClick={() => setOpen("who")} aria-label={t("status.compose.audience", { audience: who })} data-audience={choice.circle} className={cn(chip, "flex-1 justify-start", close ? "ps-1.5 pe-2.5" : "ps-3 pe-2.5")}>
         <AnimatePresence initial={false} mode="popLayout">
           <motion.span key={choice.circle} initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.6 }} transition={spring} className="grid shrink-0 place-items-center">
             {close ? <CloseMark size={22} /> : <Lock size={13} strokeWidth={2} className="opacity-80" />}
@@ -207,20 +207,20 @@ export function AudienceChip({ light = false }: { light?: boolean }) {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.9 }}
             transition={spring}
-            className={cn(chip, "w-9 shrink-0 justify-center")}
+            className={cn(chip, "w-10 shrink-0 justify-center")}
             data-schedule-button
           >
             <CalendarClock size={16} strokeWidth={1.9} />
           </motion.button>
         ) : (
           <motion.span key="later" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }} transition={spring} className={cn(chip, "gap-0 p-0")} data-scheduled-at={choice.at}>
-            <button type="button" onClick={() => setOpen("when")} aria-label={t("status.schedule.set", { when: when(choice.at) })} className="hit-area relative inline-flex h-9 min-w-0 items-center gap-1.5 rounded-full ps-2.5 pe-1">
+            <button type="button" onClick={() => setOpen("when")} aria-label={t("status.schedule.set", { when: when(choice.at) })} className="hit-area relative inline-flex h-10 min-w-0 items-center gap-1.5 rounded-full ps-2.5 pe-1">
               <CalendarClock size={14} strokeWidth={2} className="shrink-0" />
               <span suppressHydrationWarning className="truncate tabular-nums">
                 {when(choice.at, undefined, true)}
               </span>
             </button>
-            <button type="button" onClick={() => setChoice({ at: null })} aria-label={t("status.schedule.clear")} title={t("status.schedule.clear")} className="hit-area relative grid size-9 shrink-0 place-items-center rounded-full opacity-75 hover:opacity-100">
+            <button type="button" onClick={() => setChoice({ at: null })} aria-label={t("status.schedule.clear")} title={t("status.schedule.clear")} className="hit-area relative grid size-10 shrink-0 place-items-center rounded-full opacity-75 hover:opacity-100">
               <X size={14} strokeWidth={2.2} />
             </button>
           </motion.span>
@@ -412,7 +412,7 @@ export function ShareButton({ label, disabled, onClick, light = false, icon }: {
       whileTap={{ scale: 0.92 }}
       animate={{ scale: disabled ? 0.92 : 1, opacity: disabled ? 0.45 : 1 }}
       transition={spring}
-      className={cn("grid size-14 shrink-0 place-items-center rounded-full focus-light disabled:cursor-not-allowed", light ? "metal-ink" : "metal-bright")}
+      className={cn("grid size-13 shrink-0 place-items-center rounded-full focus-light disabled:cursor-not-allowed", light ? "metal-ink" : "metal-bright")}
     >
       <AnimatePresence mode="popLayout" initial={false}>
         <motion.span key={later ? "later" : icon ? "icon" : "send"} initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.6 }} transition={spring} className="grid place-items-center">
@@ -426,7 +426,7 @@ export function ShareButton({ label, disabled, onClick, light = false, icon }: {
 // The card's text area, for fitting words to it (lib/look.ts, fitStatusText): the card's width less the side margins, and a
 // height in proportion, so the words break the same way in the composer, the viewer and on every phone of that width.
 // On a short screen the words also fit the height there is (`room`).
-export const STATUS_TEXT_INSET = 28;
+export const STATUS_TEXT_INSET = 56;
 export function textBox(cardWidth: number, room = Infinity) {
   const w = Math.max(120, cardWidth - STATUS_TEXT_INSET * 2);
   return { w, h: Math.max(120, Math.min(Math.round(w * 1.55), room)) };
@@ -678,7 +678,7 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
 
       {/* The tools, down the end side: the font, the colour, a sticker, a mention, an emoji. */}
       {!previewing && (
-        <div role="toolbar" aria-orientation="vertical" aria-label={t("status.compose.tools")} className={cn("absolute end-3 top-[calc(max(12px,env(safe-area-inset-top))+64px)] z-10 flex flex-col items-center gap-3", ink)}>
+        <div role="toolbar" aria-orientation="vertical" aria-label={t("status.compose.tools")} className={cn("absolute end-2 top-[calc(max(12px,env(safe-area-inset-top))+64px)] z-10 flex flex-col items-center gap-2.5", ink)}>
           <StageButton label={t("status.compose.font", { name: t(`status.font.${face}`) })} onClick={nextFont} light={light}>
             <span aria-hidden className="text-[17px] leading-none" style={{ fontFamily: statusTextStyle("Aa", face).fontFamily, fontWeight: statusTextStyle("Aa", face).fontWeight, fontStretch: statusTextStyle("Aa", face).fontStretch }}>
               Aa
@@ -798,13 +798,13 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
           ) : (
             <AudienceChip light={light} />
           )}
-          <span className="flex-1" />
+          {previewing && <span className="flex-1" />}
           {!previewing && (
             <>
-              <StageButton label={t("status.collage.open")} onClick={onLayout} light={light} className="size-12">
+              <StageButton label={t("status.collage.open")} onClick={onLayout} light={light}>
                 <LayoutGrid size={19} strokeWidth={1.8} />
               </StageButton>
-              <StageButton label={t("status.compose.photoOrVideo")} onClick={onMedia} light={light} className="size-12">
+              <StageButton label={t("status.compose.photoOrVideo")} onClick={onMedia} light={light}>
                 <Camera size={20} strokeWidth={1.8} />
               </StageButton>
             </>

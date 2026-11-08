@@ -6,8 +6,8 @@ import { useAppRouter, useInPlaceLinks } from "./app-nav";
 import { AnimatePresence, MotionConfig, useMotionValue } from "motion/react";
 import * as motion from "motion/react-m";
 import { memo, useCallback, useEffect, useEffectEvent, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
-import { Bug, ChevronRight, MessageCircle, Phone, Search, Settings, UserRound } from "lucide-react";
-import { ChannelsGlyph, ChannelsGlyphSolid, NAV_ICON, UpdatesGlyph, UpdatesGlyphSolid, type Glyph } from "./nav-glyphs";
+import { Bug, ChevronRight, MessageCircle, Phone, Search, Settings } from "lucide-react";
+import { ChannelsGlyph, ChannelsGlyphSolid, ConnectGlyph, ConnectGlyphSolid, NAV_ICON, UpdatesGlyph, UpdatesGlyphSolid, type Glyph } from "./nav-glyphs";
 import { cn } from "@/lib/cn";
 import { useApp, type Link as LinkState, useCallView, useGroupView, useLink, useOutbox, useRequests, useCalmMotion } from "./provider";
 import { applyUpdate, updateCostsNothing, useUpdateReady } from "@/lib/sw-client";
@@ -55,7 +55,7 @@ interface RootTab {
 const ROOT_TABS: RootTab[] = [
   { href: "/chats", label: "chats.nav.chats", icon: MessageCircle },
   { href: "/updates", label: "chats.nav.updates", icon: UpdatesGlyph, solid: UpdatesGlyphSolid },
-  { href: "/people", label: "chats.nav.people", icon: UserRound },
+  { href: "/people", label: "chats.nav.people", icon: ConnectGlyph, solid: ConnectGlyphSolid },
   { href: "/channels", label: "channels.navLabel", icon: ChannelsGlyph, solid: ChannelsGlyphSolid },
   { href: "/calls", label: "chats.nav.calls", icon: Phone },
   { href: "/settings", label: "chats.nav.settings", icon: Settings, solid: SolidGear },

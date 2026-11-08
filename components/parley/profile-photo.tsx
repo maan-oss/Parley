@@ -5,13 +5,14 @@ import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { createPortal } from "react-dom";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
-import { Camera, Eye, ImagePlus, Trash2, X, ZoomIn, ZoomOut } from "lucide-react";
+import { Camera, Eye, ImagePlus, Sparkles, Trash2, X, ZoomIn, ZoomOut } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { initials } from "@/lib/format";
 import type { Key } from "@/lib/i18n";
 import { useI18n } from "./i18n";
 import { useApp, uid } from "./provider";
-import { fade, ActionMenu, Avatar, Button, IconButton, spring, settleSpring, sheetSpring, useIsDesktop, useLayer, useMounted, type MenuItem, ConfirmSheet } from "./ui";
+import { fade, ActionMenu, Avatar, Button, IconButton, spring, settleSpring, sheetSpring, useIsDesktop, useLayer, useMounted, useReduceMotion, type MenuItem, ConfirmSheet } from "./ui";
+import { AvatarMaker } from "./avatar-maker";
 import { dataUrlToBlob, uploadBlob } from "./upload";
 import { whenIdle } from "./lazy";
 
@@ -92,6 +93,8 @@ export function EditablePhoto({
   const [picked, setPicked] = useState<Picked | null>(null);
   const [viewing, setViewing] = useState(false);
   const [confirm, setConfirm] = useState<null | { title: string; body: string; label: string; danger?: boolean; run: () => void }>(null);
+  const [making, setMaking] = useState(false);
+  const reduce = useReduceMotion();
   const viewKey = `photo-of-${name}-${photo}`;
 
   const pick = async (file: File | undefined) => {
@@ -140,6 +143,7 @@ export function EditablePhoto({
           { key: "camera", label: t("media.photo.take"), icon: Camera, onSelect: () => camera.current?.click() },
           { key: "gallery", label: t("media.photo.gallery"), icon: ImagePlus, onSelect: () => gallery.current?.click() },
         ]),
+    ...(subject === "profile" ? [{ key: "avatar", label: t("media.photo.makeAvatar"), icon: Sparkles, onSelect: () => setMaking(true) }] : []),
     ...(photo
       ? [
           { key: "view", label: t("media.photo.view"), icon: Eye, onSelect: () => setViewing(true) },
@@ -180,7 +184,14 @@ export function EditablePhoto({
         data-photo={viewKey}
         className={cn("block rounded-full disabled:cursor-default [--focus-offset:4px]", !still && "transition-transform duration-200 enabled:active:scale-[0.97]")}
       >
-        <Avatar name={name} hue={hue} photo={photo} size={size} online={online} />
+        <motion.span
+          initial={!reduce && size >= 96 ? { scale: 0.88, opacity: 0 } : false}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={spring}
+          className="block"
+        >
+          <Avatar name={name} hue={hue} photo={photo} size={size} online={online} />
+        </motion.span>
       </button>
       {canEdit && (
         <>
@@ -218,6 +229,7 @@ export function EditablePhoto({
           />
           <ActionMenu open={!!menu} onClose={() => setMenu(null)} items={items} anchor={menu} title={t(words.title)} />
           <PhotoCropper picked={picked} title={t(words.title)} aspect={1} onCancel={close} onSave={save} onDone={close} />
+          {subject === "profile" && <AvatarMaker open={making} name={name} onClose={() => setMaking(false)} onUse={save} />}
           <ConfirmSheet state={confirm} onClose={() => setConfirm(null)} />
         </>
       )}

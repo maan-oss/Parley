@@ -49,3 +49,22 @@ export function UpdatesGlyph({ size = 22, strokeWidth = 1.7, className }: GlyphP
 export function UpdatesGlyphSolid({ size = 22 }: { size?: number | string }) {
   return <UpdatesGlyph size={size} strokeWidth={2.3} />;
 }
+
+// Connect is two rings, linked: the people you can reach and the ones you have connected with. It is not a person, so it
+// cannot be read as Updates' person in a ring, and the solid form is the same drawing with a heavier stroke.
+function ConnectArt({ size, stroke }: { size: number | string; stroke: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" strokeWidth={stroke} {...SHARED}>
+      <circle cx="9" cy="12" r="5.5" />
+      <circle cx="15" cy="12" r="5.5" />
+    </svg>
+  );
+}
+
+export function ConnectGlyph({ size = 22 }: GlyphProps) {
+  return <ConnectArt size={size} stroke={1.7} />;
+}
+
+export function ConnectGlyphSolid({ size = 22 }: { size?: number | string }) {
+  return <ConnectArt size={size} stroke={2.3} />;
+}
