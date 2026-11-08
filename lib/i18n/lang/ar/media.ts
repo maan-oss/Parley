@@ -285,7 +285,7 @@ export const ar: Translation<typeof en> = {
   "photo.avatar.style.figure": "شخصية",
   "photo.moving": "استخدام فيديو قصير",
   "photo.motion.title": "صورة متحركة",
-  "photo.motion.hint": "حتى {seconds} ثانية. تُكرَّر بصمت داخل دائرة.",
+  "photo.motion.hint": "حتى {seconds} ثانية.",
   "photo.motion.startAt": "يبدأ عند {time}",
   "photo.motion.making": "جارٍ إنشاء صورتك المتحركة…",
   "photo.motion.notMade": "لا يستطيع هذا المتصفح إنشاء صورة متحركة. جرّب صورة ثابتة.",

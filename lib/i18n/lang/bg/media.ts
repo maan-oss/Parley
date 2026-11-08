@@ -276,7 +276,7 @@ export const bg: Translation<typeof en> = {
   "photo.avatar.style.figure": "Фигура",
   "photo.moving": "Използвай кратко видео",
   "photo.motion.title": "Движеща се снимка",
-  "photo.motion.hint": "До {seconds} секунди. Се повтаря беззвучно, в кръг.",
+  "photo.motion.hint": "До {seconds} секунди.",
   "photo.motion.startAt": "Започва от {time}",
   "photo.motion.making": "Създаваме движещата се снимка…",
   "photo.motion.notMade": "Този браузър не може да създаде движеща се снимка. Опитайте със статична.",

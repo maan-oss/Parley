@@ -279,7 +279,7 @@ export const sr: Translation<typeof en> = {
   "photo.avatar.style.figure": "Фигура",
   "photo.moving": "Користи кратак видео",
   "photo.motion.title": "Покретна фотографија",
-  "photo.motion.hint": "До {seconds} секунди. Понавља се без звука, исечена у круг.",
+  "photo.motion.hint": "До {seconds} секунди.",
   "photo.motion.startAt": "Почиње на {time}",
   "photo.motion.making": "Правимо вашу покретну фотографију…",
   "photo.motion.notMade": "Овај прегледач не може да направи покретну фотографију. Пробајте непокретну.",

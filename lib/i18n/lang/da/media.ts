@@ -276,7 +276,7 @@ export const da: Translation<typeof en> = {
   "photo.avatar.style.figure": "Figur",
   "photo.moving": "Brug en kort video",
   "photo.motion.title": "Bevægeligt billede",
-  "photo.motion.hint": "Op til {seconds} sekunder. Den gentages lydløst, beskåret til en cirkel.",
+  "photo.motion.hint": "Op til {seconds} sekunder.",
   "photo.motion.startAt": "Starter ved {time}",
   "photo.motion.making": "Dit bevægelige profilbillede laves…",
   "photo.motion.notMade": "Denne browser kan ikke lave et bevægeligt billede. Prøv et almindeligt billede.",

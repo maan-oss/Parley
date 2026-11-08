@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import * as motion from "motion/react-m";
 import { cn } from "@/lib/cn";
 import { initials } from "@/lib/format";
-import { AVATAR_LOOP_SECONDS, AVATAR_STYLES, AVATAR_TONES, avatarJpeg, drawAvatar, type AvatarStyle } from "@/lib/avatar-art";
+import { AVATAR_LOOP_SECONDS, AVATAR_STYLES, AVATAR_TONES, avatarJpeg, drawAvatar, loadAvatarArt, type AvatarStyle } from "@/lib/avatar-art";
 import { recordCanvas } from "@/lib/record-loop";
 import type { Key } from "@/lib/i18n";
 import { useI18n } from "./i18n";
@@ -49,18 +49,24 @@ function AvatarCanvas({ style, tone, text, px, moving = true, className }: { sty
     if (!canvas || !ctx) return;
     let font = textFace();
     let frame = 0;
+    let live = true;
     const began = performance.now();
     const paint = (now: number) => {
+      if (!live) return;
       const p = still ? 0.2 : (((now - began) / 1000) % AVATAR_LOOP_SECONDS) / AVATAR_LOOP_SECONDS;
       drawAvatar(ctx, canvas.width, style, AVATAR_TONES[tone], text, font, p);
       if (!still) frame = requestAnimationFrame(paint);
     };
-    paint(began);
-    void document.fonts?.ready.then(() => {
+    // The picture waits for its artwork and the text face, so it never shows the plain colour first.
+    void Promise.all([loadAvatarArt(), document.fonts?.ready]).then(() => {
+      if (!live) return;
       font = textFace();
-      if (still) paint(performance.now());
+      paint(performance.now());
     });
-    return () => cancelAnimationFrame(frame);
+    return () => {
+      live = false;
+      cancelAnimationFrame(frame);
+    };
   }, [style, tone, text, px, still]);
   const device = Math.round(px * (typeof window === "undefined" ? 2 : Math.min(2, window.devicePixelRatio || 1)));
   return <canvas ref={ref} width={device} height={device} style={{ width: px, height: px }} className={cn("block rounded-full", className)} aria-hidden />;
@@ -79,7 +85,7 @@ export function AvatarMaker({ open, name, onClose, onUse }: { open: boolean; nam
 
   const use = async () => {
     setBusy(true);
-    await document.fonts?.ready;
+    await Promise.all([document.fonts?.ready, loadAvatarArt()]);
     const font = textFace();
     const canvas = document.createElement("canvas");
     canvas.width = FRAME;

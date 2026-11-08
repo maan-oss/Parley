@@ -276,7 +276,7 @@ export const tr: Translation<typeof en> = {
   "photo.avatar.style.figure": "Figür",
   "photo.moving": "Kısa bir video kullan",
   "photo.motion.title": "Hareketli fotoğraf",
-  "photo.motion.hint": "En fazla {seconds} saniye. Sessiz olarak döngüde oynar, daire içine kırpılır.",
+  "photo.motion.hint": "En fazla {seconds} saniye.",
   "photo.motion.startAt": "{time} anından başlar",
   "photo.motion.making": "Hareketli fotoğrafın hazırlanıyor…",
   "photo.motion.notMade": "Bu tarayıcı hareketli fotoğraf oluşturamıyor. Durağan bir fotoğraf dene.",

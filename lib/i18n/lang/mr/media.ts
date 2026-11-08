@@ -276,7 +276,7 @@ export const mr: Translation<typeof en> = {
   "photo.avatar.style.figure": "आकृती",
   "photo.moving": "छोटा व्हिडिओ वापरा",
   "photo.motion.title": "हलणारा फोटो",
-  "photo.motion.hint": "{seconds} सेकंदांपर्यंत. आवाजाशिवाय लूप होतो, वर्तुळात कापलेला.",
+  "photo.motion.hint": "{seconds} सेकंदांपर्यंत.",
   "photo.motion.startAt": "{time} पासून सुरू",
   "photo.motion.making": "तुमचा हलणारा फोटो तयार होत आहे…",
   "photo.motion.notMade": "हा ब्राउझर हलणारा फोटो बनवू शकत नाही. स्थिर फोटो वापरून पहा.",

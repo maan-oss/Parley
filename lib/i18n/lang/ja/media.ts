@@ -276,7 +276,7 @@ export const ja: Translation<typeof en> = {
   "photo.avatar.style.figure": "人物",
   "photo.moving": "短い動画を使う",
   "photo.motion.title": "動く写真",
-  "photo.motion.hint": "最長{seconds}秒。音なしでループし、円形に切り抜かれます。",
+  "photo.motion.hint": "最長{seconds}秒。",
   "photo.motion.startAt": "{time} から開始",
   "photo.motion.making": "動く写真を作成中…",
   "photo.motion.notMade": "このブラウザでは動く写真を作成できません。静止画をお試しください。",

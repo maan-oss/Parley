@@ -279,7 +279,7 @@ export const lv: Translation<typeof en> = {
   "photo.avatar.style.figure": "Figūra",
   "photo.moving": "Izmantot īsu video",
   "photo.motion.title": "Kustīgs foto",
-  "photo.motion.hint": "Līdz {seconds} sekundēm. Atkārtojas bez skaņas, apgriezts aplī.",
+  "photo.motion.hint": "Līdz {seconds} sekundēm.",
   "photo.motion.startAt": "Sākas no {time}",
   "photo.motion.making": "Tiek veidots jūsu kustīgais foto…",
   "photo.motion.notMade": "Šis pārlūks nevar izveidot kustīgu foto. Izmēģiniet statisku attēlu.",

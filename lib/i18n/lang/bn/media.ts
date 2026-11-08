@@ -276,7 +276,7 @@ export const bn: Translation<typeof en> = {
   "photo.avatar.style.figure": "অবয়ব",
   "photo.moving": "একটি ছোট ভিডিও ব্যবহার করুন",
   "photo.motion.title": "চলমান ছবি",
-  "photo.motion.hint": "{seconds} সেকেন্ড পর্যন্ত। নিঃশব্দে বৃত্তাকারে বারবার চলে।",
+  "photo.motion.hint": "সর্বোচ্চ {seconds} সেকেন্ড।",
   "photo.motion.startAt": "{time} থেকে শুরু",
   "photo.motion.making": "আপনার চলমান ছবি তৈরি হচ্ছে…",
   "photo.motion.notMade": "এই ব্রাউজারে চলমান ছবি তৈরি করা যায় না। একটি স্থির ছবি চেষ্টা করুন।",

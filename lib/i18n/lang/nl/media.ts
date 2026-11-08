@@ -276,7 +276,7 @@ export const nl: Translation<typeof en> = {
   "photo.avatar.style.figure": "Figuur",
   "photo.moving": "Een korte video gebruiken",
   "photo.motion.title": "Bewegende foto",
-  "photo.motion.hint": "Tot {seconds} seconden. Herhaalt zonder geluid, rond bijgesneden.",
+  "photo.motion.hint": "Maximaal {seconds} seconden.",
   "photo.motion.startAt": "Begint bij {time}",
   "photo.motion.making": "Je bewegende foto wordt gemaakt…",
   "photo.motion.notMade": "Deze browser kan geen bewegende foto maken. Probeer een stilstaande foto.",

@@ -276,7 +276,7 @@ export const si: Translation<typeof en> = {
   "photo.avatar.style.figure": "රූපය",
   "photo.moving": "කෙටි වීඩියෝවක් භාවිත කරන්න",
   "photo.motion.title": "චලන ඡායාරූපය",
-  "photo.motion.hint": "තත්පර {seconds} දක්වා. ශබ්දයකින් තොරව නැවත වේ, කවයකට කපා ඇත.",
+  "photo.motion.hint": "තත්පර {seconds} දක්වා.",
   "photo.motion.startAt": "{time} සිට ආරම්භ වේ",
   "photo.motion.making": "ඔබේ චලන ඡායාරූපය සාදමින්…",
   "photo.motion.notMade": "මෙම බ්\u200dරව්සරයට චලන ඡායාරූපයක් සෑදිය නොහැක. නිශ්චල පින්තූරයක් උත්සාහ කරන්න.",

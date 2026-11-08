@@ -282,7 +282,7 @@ export const sl: Translation<typeof en> = {
   "photo.avatar.style.figure": "Lik",
   "photo.moving": "Uporabi kratek video",
   "photo.motion.title": "Premikajoča se fotografija",
-  "photo.motion.hint": "Do {seconds} sekund. Ponavlja se brez zvoka, obrezano v krog.",
+  "photo.motion.hint": "Do {seconds} sekund.",
   "photo.motion.startAt": "Začne se pri {time}",
   "photo.motion.making": "Ustvarjanje premikajoče se fotografije…",
   "photo.motion.notMade": "Ta brskalnik ne more ustvariti premikajoče se fotografije. Poskusite z nepremično.",

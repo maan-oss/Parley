@@ -276,7 +276,7 @@ export const kk: Translation<typeof en> = {
   "photo.avatar.style.figure": "Фигура",
   "photo.moving": "Қысқа бейнені пайдалану",
   "photo.motion.title": "Қозғалмалы фото",
-  "photo.motion.hint": "{seconds} секундқа дейін. Дыбыссыз қайталанады, шеңберге кесіледі.",
+  "photo.motion.hint": "{seconds} секундқа дейін.",
   "photo.motion.startAt": "{time} сәтінен басталады",
   "photo.motion.making": "Қозғалмалы фотоңыз жасалуда…",
   "photo.motion.notMade": "Бұл браузер қозғалмалы фото жасай алмайды. Қозғалмайтын суретті көріңіз.",

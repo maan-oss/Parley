@@ -276,7 +276,7 @@ export const vi: Translation<typeof en> = {
   "photo.avatar.style.figure": "Hình người",
   "photo.moving": "Dùng video ngắn",
   "photo.motion.title": "Ảnh động",
-  "photo.motion.hint": "Tối đa {seconds} giây. Phát lặp không tiếng, cắt tròn.",
+  "photo.motion.hint": "Tối đa {seconds} giây.",
   "photo.motion.startAt": "Bắt đầu lúc {time}",
   "photo.motion.making": "Đang tạo ảnh động của bạn…",
   "photo.motion.notMade": "Trình duyệt này không tạo được ảnh động. Hãy thử ảnh tĩnh.",

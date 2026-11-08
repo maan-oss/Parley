@@ -276,7 +276,7 @@ export const te: Translation<typeof en> = {
   "photo.avatar.style.figure": "ఆకృతి",
   "photo.moving": "చిన్న వీడియోను ఉపయోగించు",
   "photo.motion.title": "కదిలే ఫోటో",
-  "photo.motion.hint": "{seconds} సెకన్ల వరకు. శబ్దం లేకుండా లూప్ అవుతుంది, వృత్తంలో కత్తిరించబడుతుంది.",
+  "photo.motion.hint": "{seconds} సెకన్ల వరకు.",
   "photo.motion.startAt": "{time} వద్ద మొదలవుతుంది",
   "photo.motion.making": "మీ కదిలే ఫోటో తయారవుతోంది…",
   "photo.motion.notMade": "ఈ బ్రౌజర్ కదిలే ఫోటోను తయారు చేయలేదు. నిశ్చల ఫోటోను ప్రయత్నించండి.",

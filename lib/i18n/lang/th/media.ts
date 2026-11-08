@@ -276,7 +276,7 @@ export const th: Translation<typeof en> = {
   "photo.avatar.style.figure": "รูปคน",
   "photo.moving": "ใช้วิดีโอสั้น",
   "photo.motion.title": "ภาพเคลื่อนไหว",
-  "photo.motion.hint": "สูงสุด {seconds} วินาที เล่นวนซ้ำโดยไม่มีเสียง ตัดเป็นวงกลม",
+  "photo.motion.hint": "สูงสุด {seconds} วินาที",
   "photo.motion.startAt": "เริ่มที่ {time}",
   "photo.motion.making": "กำลังสร้างภาพเคลื่อนไหวของคุณ…",
   "photo.motion.notMade": "เบราว์เซอร์นี้สร้างภาพเคลื่อนไหวไม่ได้ ลองใช้ภาพนิ่ง",

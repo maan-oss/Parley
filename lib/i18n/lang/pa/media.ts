@@ -276,7 +276,7 @@ export const pa: Translation<typeof en> = {
   "photo.avatar.style.figure": "ਸ਼ਕਲ",
   "photo.moving": "ਛੋਟੀ ਵੀਡੀਓ ਵਰਤੋ",
   "photo.motion.title": "ਚਲਦੀ ਤਸਵੀਰ",
-  "photo.motion.hint": "{seconds} ਸਕਿੰਟ ਤੱਕ। ਬਿਨਾਂ ਆਵਾਜ਼ ਦੇ ਲੂਪ ਹੁੰਦੀ ਹੈ, ਗੋਲ ਕੱਟੀ ਹੋਈ।",
+  "photo.motion.hint": "{seconds} ਸਕਿੰਟ ਤੱਕ।",
   "photo.motion.startAt": "{time} ਤੋਂ ਸ਼ੁਰੂ",
   "photo.motion.making": "ਤੁਹਾਡੀ ਚਲਦੀ ਤਸਵੀਰ ਬਣ ਰਹੀ ਹੈ…",
   "photo.motion.notMade": "ਇਹ ਬ੍ਰਾਊਜ਼ਰ ਚਲਦੀ ਤਸਵੀਰ ਨਹੀਂ ਬਣਾ ਸਕਦਾ। ਇੱਕ ਸਥਿਰ ਤਸਵੀਰ ਅਜ਼ਮਾਓ।",

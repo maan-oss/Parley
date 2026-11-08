@@ -276,7 +276,7 @@ export const zu: Translation<typeof en> = {
   "photo.avatar.style.figure": "Isimo",
   "photo.moving": "Sebenzisa ividiyo emfushane",
   "photo.motion.title": "Isithombe esinyakazayo",
-  "photo.motion.hint": "Kuya kuma-{seconds} amasekhondi. Siphindwa ngokuthula, sinqunywe sibe yisiyingi.",
+  "photo.motion.hint": "Kuze kufike kumasekhondi {seconds}.",
   "photo.motion.startAt": "Siqala ngo-{time}",
   "photo.motion.making": "Kwenziwa isithombe sakho esinyakazayo…",
   "photo.motion.notMade": "Lesi sisheshi asikwazi ukwenza isithombe esinyakazayo. Zama isithombe esinganyakazi.",

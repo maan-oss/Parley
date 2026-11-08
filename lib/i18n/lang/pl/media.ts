@@ -282,7 +282,7 @@ export const pl: Translation<typeof en> = {
   "photo.avatar.style.figure": "Postać",
   "photo.moving": "Użyj krótkiego filmu",
   "photo.motion.title": "Ruchome zdjęcie",
-  "photo.motion.hint": "Do {seconds} sekund. Odtwarza się w pętli bez dźwięku, w kole.",
+  "photo.motion.hint": "Do {seconds} sekund.",
   "photo.motion.startAt": "Zaczyna się od {time}",
   "photo.motion.making": "Tworzymy ruchome zdjęcie…",
   "photo.motion.notMade": "Ta przeglądarka nie może utworzyć ruchomego zdjęcia. Spróbuj ze zdjęciem nieruchomym.",

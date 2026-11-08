@@ -276,7 +276,7 @@ export const fil: Translation<typeof en> = {
   "photo.avatar.style.figure": "Pigura",
   "photo.moving": "Gumamit ng maikling video",
   "photo.motion.title": "Gumagalaw na larawan",
-  "photo.motion.hint": "Hanggang {seconds} segundo. Umuulit nang walang tunog, nakapabilog.",
+  "photo.motion.hint": "Hanggang {seconds} segundo.",
   "photo.motion.startAt": "Nagsisimula sa {time}",
   "photo.motion.making": "Ginagawa ang iyong gumagalaw na larawan…",
   "photo.motion.notMade": "Hindi kayang gumawa ng gumagalaw na larawan ang browser na ito. Subukan ang nakatigil na larawan.",

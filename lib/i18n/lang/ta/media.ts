@@ -276,7 +276,7 @@ export const ta: Translation<typeof en> = {
   "photo.avatar.style.figure": "உருவம்",
   "photo.moving": "சிறிய வீடியோவைப் பயன்படுத்து",
   "photo.motion.title": "நகரும் புகைப்படம்",
-  "photo.motion.hint": "{seconds} வினாடிகள் வரை. ஒலியின்றி சுழலும், வட்டமாக வெட்டப்படும்.",
+  "photo.motion.hint": "{seconds} விநாடிகள் வரை.",
   "photo.motion.startAt": "{time} இல் தொடங்கும்",
   "photo.motion.making": "உங்கள் நகரும் புகைப்படம் உருவாக்கப்படுகிறது…",
   "photo.motion.notMade": "இந்த உலாவியால் நகரும் புகைப்படத்தை உருவாக்க முடியாது. நிலையான படத்தை முயற்சிக்கவும்.",

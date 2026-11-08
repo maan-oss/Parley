@@ -276,7 +276,7 @@ export const hi: Translation<typeof en> = {
   "photo.avatar.style.figure": "आकृति",
   "photo.moving": "छोटा वीडियो इस्तेमाल करें",
   "photo.motion.title": "चलती हुई तस्वीर",
-  "photo.motion.hint": "{seconds} सेकंड तक। बिना आवाज़ के लूप में चलती है, गोल कटी हुई।",
+  "photo.motion.hint": "{seconds} सेकंड तक।",
   "photo.motion.startAt": "{time} से शुरू",
   "photo.motion.making": "आपकी चलती हुई तस्वीर बन रही है…",
   "photo.motion.notMade": "यह ब्राउज़र चलती तस्वीर नहीं बना सकता। स्थिर तस्वीर आज़माएँ।",

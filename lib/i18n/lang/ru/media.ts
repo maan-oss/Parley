@@ -276,7 +276,7 @@ export const ru: Translation<typeof en> = {
   "photo.avatar.style.figure": "Силуэт",
   "photo.moving": "Использовать короткое видео",
   "photo.motion.title": "Движущееся фото",
-  "photo.motion.hint": "До {seconds} сек. Зацикливается без звука, обрезается по кругу.",
+  "photo.motion.hint": "До {seconds} секунд.",
   "photo.motion.startAt": "Начинается с {time}",
   "photo.motion.making": "Создаём ваше движущееся фото…",
   "photo.motion.notMade": "Этот браузер не может создать движущееся фото. Попробуйте неподвижное.",

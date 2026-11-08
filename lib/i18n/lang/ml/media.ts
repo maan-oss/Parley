@@ -276,7 +276,7 @@ export const ml: Translation<typeof en> = {
   "photo.avatar.style.figure": "രൂപം",
   "photo.moving": "ചെറിയ വീഡിയോ ഉപയോഗിക്കുക",
   "photo.motion.title": "ചലിക്കുന്ന ഫോട്ടോ",
-  "photo.motion.hint": "{seconds} സെക്കൻഡ് വരെ. ശബ്ദമില്ലാതെ ആവർത്തിക്കുന്നു, വൃത്താകൃതിയിൽ മുറിച്ചത്.",
+  "photo.motion.hint": "{seconds} സെക്കൻഡ് വരെ.",
   "photo.motion.startAt": "{time} മുതൽ ആരംഭിക്കുന്നു",
   "photo.motion.making": "നിങ്ങളുടെ ചലിക്കുന്ന ഫോട്ടോ ഉണ്ടാക്കുന്നു…",
   "photo.motion.notMade": "ഈ ബ്രൗസറിന് ചലിക്കുന്ന ഫോട്ടോ ഉണ്ടാക്കാനാകില്ല. നിശ്ചല ചിത്രം പരീക്ഷിക്കുക.",

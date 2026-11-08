@@ -276,7 +276,7 @@ export const ha: Translation<typeof en> = {
   "photo.avatar.style.figure": "Siffa",
   "photo.moving": "Yi amfani da gajeren bidiyo",
   "photo.motion.title": "Hoton motsi",
-  "photo.motion.hint": "Har zuwa daƙiƙa {seconds}. Yana maimaituwa cikin shiru, an yanke shi zagaye.",
+  "photo.motion.hint": "Har zuwa daƙiƙa {seconds}.",
   "photo.motion.startAt": "Yana farawa a {time}",
   "photo.motion.making": "Ana yin hoton motsin ku…",
   "photo.motion.notMade": "Wannan burauza ba zai iya yin hoton motsi ba. Gwada hoto mai tsayawa.",

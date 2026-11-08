@@ -276,7 +276,7 @@ export const rw: Translation<typeof en> = {
   "photo.avatar.style.figure": "Ishusho",
   "photo.moving": "Koresha videwo ngufi",
   "photo.motion.title": "Ifoto igenda",
-  "photo.motion.hint": "Kugeza ku masegonda {seconds}. Isubirwamo nta majwi, icibwa mu kizenguruka.",
+  "photo.motion.hint": "Kugeza ku masegonda {seconds}.",
   "photo.motion.startAt": "Itangira kuri {time}",
   "photo.motion.making": "Ifoto yawe igenda irimo gukorwa…",
   "photo.motion.notMade": "Iyi browser ntishobora gukora ifoto igenda. Gerageza ifoto ihagaze.",
