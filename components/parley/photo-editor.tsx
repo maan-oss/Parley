@@ -186,12 +186,11 @@ const SWATCHES = [
   { key: "black", value: "#161514" },
   { key: "red", value: "#f03e3e" },
   { key: "orange", value: "#ff8a1c" },
-  { key: "yellow", value: "#ffd43b" },
   { key: "green", value: "#2fb36d" },
   { key: "blue", value: "#2f74f0" },
   { key: "purple", value: "#9452f0" },
 ] as const;
-const LIGHT = new Set<string>(["#ffffff", "#ffd43b"]);
+const LIGHT = new Set<string>(["#ffffff"]);
 const INK = "#161514";
 const RTL_TEXT = /^[^A-Za-zÀ-ɏͰ-ϿЀ-ӿऀ-෿]*[֐-ࣿיִ-﷿ﹰ-﻿]/;
 
@@ -657,7 +656,7 @@ export function PhotoEditor({
   // Draw: the pen is on, and a stroke is being drawn now. Text: a piece of text is being written.
   const [drawing, setDrawing] = useState(false);
   const [stroking, setStroking] = useState(false);
-  const [pen, setPen] = useState<{ color: string; size: number }>({ color: SWATCHES[4].value, size: 8 });
+  const [pen, setPen] = useState<{ color: string; size: number }>({ color: INK, size: 8 });
   // The tool in hand, the strokes the lasso picked, and the lasso's loop while it is drawn.
   const [brush, setBrush] = useState<DrawTool>("pen");
   const [selection, setSelection] = useState<string[]>([]);
@@ -1961,8 +1960,8 @@ export function PhotoEditor({
             </div>
           ) : drawing ? (
             <Dock>
-              {/* The tools in a light capsule, as Markup has them: they rise out of its bottom edge, and the one in hand lifts and glows. */}
-              <div role="radiogroup" aria-label={t("media.editor.tools")} className="flex h-[96px] w-full items-start justify-center gap-1 overflow-hidden rounded-[30px] bg-[rgb(243_243_245/0.94)] px-2 pt-3 shadow-[0_10px_26px_-12px_rgb(0_0_0/0.7),inset_0_1px_0_rgb(255_255_255/0.9)] ring-1 ring-inset ring-white/70 md:h-[116px] md:gap-2">
+              {/* The tools in a light capsule, as Markup has them: they rise out of its bottom edge, and the one in hand lifts straight up. */}
+              <div role="radiogroup" aria-label={t("media.editor.tools")} className="flex h-[104px] w-full items-start justify-center gap-1 overflow-hidden rounded-[30px] bg-[rgb(243_243_245/0.94)] px-2 pt-5 shadow-[0_10px_26px_-12px_rgb(0_0_0/0.7),inset_0_1px_0_rgb(255_255_255/0.9)] ring-1 ring-inset ring-white/70 md:h-[124px] md:gap-2">
                 {DRAW_TOOLS.map((id) => {
                   const on = brush === id;
                   return (
@@ -1976,7 +1975,7 @@ export function PhotoEditor({
                       onClick={() => chooseBrush(id)}
                       className="focus-light grid h-full w-[46px] shrink-0 items-start justify-items-center rounded-[16px] transition-colors hover:bg-black/[0.04] md:w-[68px]"
                     >
-                      <span className={cn("block transition-transform duration-200 ease-out motion-reduce:transition-none", on ? "-translate-y-2.5" : "translate-y-0")}>
+                      <span className={cn("block transition-transform duration-200 ease-out motion-reduce:transition-none", on ? "-translate-y-3" : "translate-y-0")}>
                         <DrawToolArt kind={id} ink={pen.color} on={on} />
                       </span>
                     </button>
