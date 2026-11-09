@@ -14,7 +14,7 @@ import { archiveSnapshot, archivedPicture, archivedUpdate, serverArchive, subscr
 import type { Id, Status, StatusMeta, User } from "@/lib/types";
 import { openDirect } from "@/app/actions";
 import { useApp, useCalmMotion } from "./provider";
-import { Avatar, IconButton, ActionMenu, PageTitle, spring, useNow, useReduceMotion } from "./ui";
+import { Avatar, Button, IconButton, ActionMenu, PageTitle, spring, useNow, useReduceMotion } from "./ui";
 import { ScrollPage } from "./shell";
 import { useFileInput } from "./file-input";
 import type { PickedVideo, TextStart } from "./status-composer";
@@ -331,7 +331,13 @@ export function UpdatesScreen() {
         <PageTitle
           className="md:px-0"
           title={t("chats.nav.updates")}
-          trailing={<IconButton label={t("status.privacyButton")} icon={Lock} size="md" iconSize={18} onClick={() => router.push("/settings/privacy#status")} />}
+          // Labelled, not just an icon: a phone has no hover to show what the lock is for.
+          trailing={
+            <Button variant="glass" size="sm" onClick={() => router.push("/settings/privacy#status")}>
+              <Lock size={15} strokeWidth={1.8} aria-hidden />
+              {t("status.privacyButton")}
+            </Button>
+          }
         />
       </div>
       <ScrollPage className="snap-y snap-proximity">
