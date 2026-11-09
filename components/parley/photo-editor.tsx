@@ -21,6 +21,7 @@ import {
 import { Crop, Maximize2, Pencil, RotateCw, Trash2, Type, Undo2, X, ZoomIn, ZoomOut } from "lucide-react";
 import { Send } from "./glyphs";
 import { DrawToolArt } from "./draw-tools";
+import { ColourPopover } from "./colour-popover";
 import { cn } from "@/lib/cn";
 import { haptic } from "@/lib/haptics";
 import { failure, type Failure } from "@/lib/i18n/errors";
@@ -657,11 +658,14 @@ export function PhotoEditor({
   const [drawing, setDrawing] = useState(false);
   const [stroking, setStroking] = useState(false);
   const [pen, setPen] = useState<{ color: string; size: number }>({ color: INK, size: 8 });
-  // The colour wheel opens the palette under the tools; the plus takes any colour from the system's colour sheet.
+  // The colour wheel opens the colour popover above the tools; the plus saves the colour in use to the popover's saved row.
   const [colourOpen, setColourOpen] = useState(false);
-  const colourInput = useRef<HTMLInputElement>(null);
+  const [savedColours, setSavedColours] = useState<string[]>([]);
+  const colourButton = useRef<HTMLButtonElement>(null);
   // The tool in hand, the strokes the lasso picked, and the lasso's loop while it is drawn.
   const [brush, setBrush] = useState<DrawTool>("pen");
+  // The popover is shown only while a tool with ink is in hand.
+  const colourShown = colourOpen && brush !== "eraser";
   const [selection, setSelection] = useState<string[]>([]);
   const [lasso, setLasso] = useState<Point[] | null>(null);
   const [typing, setTyping] = useState<Typing | null>(null);
@@ -683,7 +687,6 @@ export function PhotoEditor({
   const trashRef = useRef<HTMLSpanElement>(null);
   const drawButtonRef = useRef<HTMLButtonElement>(null);
   const textButtonRef = useRef<HTMLButtonElement>(null);
-  const swatchesRef = useRef<HTMLDivElement>(null);
   const before = useRef<{ rotation: Rotation; frame: Frame } | null>(null);
   const drag = useRef<{ kind: DragKind; start: Frame; px: number; py: number } | null>(null);
   const pointers = useRef(new Map<number, { x: number; y: number }>());
@@ -1045,11 +1048,22 @@ export function PhotoEditor({
   const startDraw = () => {
     setSelection([]);
     setLasso(null);
+    setColourOpen(false);
     setDrawing(true);
-    requestAnimationFrame(() => swatchesRef.current?.querySelector<HTMLElement>("[aria-checked=true]")?.focus());
+  };
+  // The popover closes by Escape (and then the wheel has focus again) or by a press outside it.
+  const closeColour = (viaKey: boolean) => {
+    setColourOpen(false);
+    if (viaKey) colourButton.current?.focus({ preventScroll: true });
+  };
+  // The plus saves the colour in use, most recent first, and opens the popover so the saved colour can be seen.
+  const saveColour = () => {
+    setSavedColours((list) => [pen.color, ...list.filter((c) => c !== pen.color)].slice(0, 8));
+    setColourOpen(true);
   };
   const finishDraw = useCallback(() => {
     setDrawing(false);
+    setColourOpen(false);
     setSelection([]);
     setLasso(null);
     requestAnimationFrame(() => drawButtonRef.current?.focus());
@@ -1062,6 +1076,7 @@ export function PhotoEditor({
     setBrush(next);
     setSelection([]);
     setLasso(null);
+    if (next === "eraser") setColourOpen(false);
   };
 
   // The strokes the lasso picked, with their box in the photo's pixels (null when nothing is picked).
@@ -1963,67 +1978,79 @@ export function PhotoEditor({
             </div>
           ) : drawing ? (
             <Dock>
-              {/* The tools, the colour wheel and the plus, in one light capsule as Markup has them: the tools rise out of its bottom
-                  edge, and the one in hand lifts straight up. The wheel opens the palette; the plus takes any colour. */}
-              <div className="flex h-[104px] w-full items-start gap-2 overflow-hidden rounded-[30px] bg-[rgb(243_243_245/0.94)] px-3 pt-5 shadow-[0_10px_26px_-12px_rgb(0_0_0/0.7),inset_0_1px_0_rgb(255_255_255/0.9)] ring-1 ring-inset ring-white/70 md:h-[124px]">
-                <div role="radiogroup" aria-label={t("media.editor.tools")} className="flex h-full min-w-0 flex-1 items-start justify-evenly">
-                  {DRAW_TOOLS.map((id) => {
-                    const on = brush === id;
-                    return (
-                      <button
-                        key={id}
-                        type="button"
-                        role="radio"
-                        aria-checked={on}
-                        aria-label={t(`media.editor.tool.${id}`)}
-                        title={t(`media.editor.tool.${id}`)}
-                        onClick={() => chooseBrush(id)}
-                        className="focus-light grid h-full w-[46px] shrink-0 items-start justify-items-center rounded-[16px] transition-colors hover:bg-black/[0.04] md:w-[58px]"
-                      >
-                        <span className={cn("block transition-transform duration-200 ease-out motion-reduce:transition-none", on ? "-translate-y-3" : "translate-y-0")}>
-                          <DrawToolArt kind={id} ink={pen.color} on={on} />
-                        </span>
-                      </button>
-                    );
-                  })}
+              {/* The tools and the colour wheel in one light capsule, as Markup has them: the tools rise out of its bottom edge,
+                  and the one in hand lifts straight up. The wheel opens the colour popover above the capsule; the plus saves the
+                  colour in use to the popover's saved row. */}
+              <div className="relative w-full">
+                <div className="flex h-[104px] w-full items-start gap-2 overflow-hidden rounded-[30px] bg-[rgb(243_243_245/0.94)] px-3 pt-5 shadow-[0_10px_26px_-12px_rgb(0_0_0/0.7),inset_0_1px_0_rgb(255_255_255/0.9)] ring-1 ring-inset ring-white/70 md:h-[124px]">
+                  <div role="radiogroup" aria-label={t("media.editor.tools")} className="flex h-full min-w-0 flex-1 items-start justify-evenly">
+                    {DRAW_TOOLS.map((id) => {
+                      const on = brush === id;
+                      return (
+                        <button
+                          key={id}
+                          type="button"
+                          role="radio"
+                          aria-checked={on}
+                          aria-label={t(`media.editor.tool.${id}`)}
+                          title={t(`media.editor.tool.${id}`)}
+                          onClick={() => chooseBrush(id)}
+                          className="focus-light grid h-full w-[46px] shrink-0 items-start justify-items-center rounded-[16px] transition-colors hover:bg-black/[0.04] md:w-[58px]"
+                        >
+                          <span className={cn("block transition-transform duration-200 ease-out motion-reduce:transition-none", on ? "-translate-y-3" : "translate-y-0")}>
+                            <DrawToolArt kind={id} ink={pen.color} on={on} />
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <button
+                    ref={colourButton}
+                    type="button"
+                    data-colour-toggle
+                    aria-label={t("media.editor.colour")}
+                    title={t("media.editor.colour")}
+                    aria-haspopup="dialog"
+                    aria-expanded={colourShown}
+                    disabled={brush === "eraser"}
+                    onClick={() => setColourOpen((o) => !o)}
+                    className="focus-light grid size-[38px] shrink-0 place-items-center self-center rounded-full p-[4px] transition-transform hover:scale-105 active:scale-95 disabled:opacity-40 disabled:hover:scale-100 md:size-[42px]"
+                    style={{ background: "conic-gradient(#ff3b30, #ff9500, #ffcc00, #34c759, #5ac8fa, #007aff, #af52de, #ff2d55, #ff3b30)" }}
+                  >
+                    <span aria-hidden className="block size-full rounded-full ring-[2.5px] ring-white" style={{ background: pen.color }} />
+                  </button>
+                  <button
+                    type="button"
+                    data-colour-toggle
+                    aria-label={t("media.editor.addColour")}
+                    title={t("media.editor.addColour")}
+                    disabled={brush === "eraser"}
+                    onClick={saveColour}
+                    className="focus-light grid size-[38px] shrink-0 place-items-center self-center rounded-full bg-[rgb(206_206_210)] text-[rgb(38_38_42)] transition-transform hover:scale-105 active:scale-95 disabled:opacity-40 disabled:hover:scale-100 md:size-[42px]"
+                  >
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
+                      <path d="M12 5v14M5 12h14" />
+                    </svg>
+                  </button>
                 </div>
-                <button
-                  type="button"
-                  aria-label={t("media.editor.colour")}
-                  title={t("media.editor.colour")}
-                  aria-expanded={colourOpen && brush !== "eraser"}
-                  disabled={brush === "eraser"}
-                  onClick={() => setColourOpen((o) => !o)}
-                  className="focus-light grid size-[38px] shrink-0 place-items-center self-center rounded-full p-[4px] transition-transform hover:scale-105 active:scale-95 disabled:opacity-40 disabled:hover:scale-100 md:size-[42px]"
-                  style={{ background: "conic-gradient(#ff3b30, #ff9500, #ffcc00, #34c759, #5ac8fa, #007aff, #af52de, #ff2d55, #ff3b30)" }}
-                >
-                  <span aria-hidden className="block size-full rounded-full ring-[2.5px] ring-white" style={{ background: pen.color }} />
-                </button>
-                <button
-                  type="button"
-                  aria-label={t("media.editor.addColour")}
-                  title={t("media.editor.addColour")}
-                  disabled={brush === "eraser"}
-                  onClick={() => colourInput.current?.click()}
-                  className="focus-light grid size-[38px] shrink-0 place-items-center self-center rounded-full bg-[rgb(206_206_210)] text-[rgb(38_38_42)] transition-transform hover:scale-105 active:scale-95 disabled:opacity-40 disabled:hover:scale-100 md:size-[42px]"
-                >
-                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
-                    <path d="M12 5v14M5 12h14" />
-                  </svg>
-                </button>
+                {colourShown && (
+                  <ColourPopover
+                    value={pen.color}
+                    presets={SWATCHES.map((s) => ({ value: s.value, label: t(`media.editor.color.${s.key}`) }))}
+                    saved={savedColours}
+                    labels={{
+                      dialog: t("media.editor.colour"),
+                      shade: t("media.editor.shade"),
+                      hue: t("media.editor.hue"),
+                      hex: t("media.editor.hexColour"),
+                      presets: t("media.editor.presetColours"),
+                      saved: t("media.editor.savedColours"),
+                    }}
+                    onPick={(color) => setPen((p) => ({ ...p, color }))}
+                    onClose={closeColour}
+                  />
+                )}
               </div>
-              <input
-                ref={colourInput}
-                type="color"
-                tabIndex={-1}
-                aria-hidden
-                className="sr-only"
-                value={pen.color}
-                onChange={(e) => setPen((p) => ({ ...p, color: e.target.value }))}
-              />
-              {colourOpen && brush !== "eraser" && (
-                <Swatches ref={swatchesRef} label={t("media.editor.colour")} value={pen.color} rtl={rtl} onChange={(color) => setPen((p) => ({ ...p, color }))} />
-              )}
               {brush !== "lasso" && (
                 <SizeSlider
                   label={t(brush === "eraser" ? "media.editor.eraserSize" : "media.editor.penSize")}

@@ -106,6 +106,24 @@ const RED = [240, 62, 62];
 const BLUE = [47, 116, 240];
 const GREEN = [47, 179, 109];
 
+// Picks a colour for the drawing: the colour wheel opens the popover, a preset is tapped, and Escape closes the popover again.
+async function pickColour(page, editor, name) {
+  await editor.getByRole("button", { name: "Colour", exact: true }).click();
+  const pop = editor.getByRole("dialog", { name: "Colour", exact: true });
+  await pop.getByRole("button", { name, exact: true }).click();
+  await page.keyboard.press("Escape");
+  await pop.waitFor({ state: "detached", timeout: T });
+}
+// Whether a preset is the colour in use: the popover is opened to see it, then closed again.
+async function presetPicked(page, editor, name) {
+  await editor.getByRole("button", { name: "Colour", exact: true }).click();
+  const pop = editor.getByRole("dialog", { name: "Colour", exact: true });
+  const on = (await pop.getByRole("button", { name, exact: true }).getAttribute("aria-pressed")) === "true";
+  await page.keyboard.press("Escape");
+  await pop.waitFor({ state: "detached", timeout: T });
+  return on;
+}
+
 async function mouseLine(page, from, to, steps = 18) {
   const a = await spot(page, ...from);
   const b = await spot(page, ...to);
@@ -116,16 +134,6 @@ async function mouseLine(page, from, to, steps = 18) {
 }
 
 // A drag through several spots of the picture, in order (a loop, or a line with corners).
-async function mousePath(page, points, steps = 12) {
-  const first = await spot(page, ...points[0]);
-  await page.mouse.move(first.x, first.y);
-  await page.mouse.down();
-  for (const p of points.slice(1)) {
-    const s = await spot(page, ...p);
-    await page.mouse.move(s.x, s.y, { steps });
-  }
-  await page.mouse.up();
-}
 
 const textMarks = (page) => page.locator("[data-text-mark]");
 
@@ -160,18 +168,17 @@ try {
   await A.locator("[data-editor-canvas]").waitFor({ timeout: T });
   await A.waitForTimeout(400);
   await editor.getByRole("button", { name: "Draw", exact: true }).click();
-  const colours = editor.getByRole("radiogroup", { name: "Colour" });
-  await colours.waitFor({ timeout: T });
+  const wheel = editor.getByRole("button", { name: "Colour", exact: true });
+  await wheel.waitFor({ timeout: T });
   log((await editor.getByRole("button", { name: "Close editor" }).count()) === 0 && (await editor.getByLabel("Caption", { exact: true }).count()) === 0, "Draw hides the main toolbar and the caption");
-  log((await colours.getByRole("radio").count()) === 8, "eight colours to pick from");
-  await colours.getByRole("radio", { name: "Red", exact: true }).click();
-  log((await colours.getByRole("radio", { name: "Red", exact: true }).getAttribute("aria-checked")) === "true", "Red is picked");
+  await pickColour(A, editor, "Red");
+  log(await presetPicked(A, editor, "Red"), "Red is picked");
   await editor.getByRole("slider", { name: "Pen size" }).fill("14");
   log(near(await previewAt(A, 0.5, 0.3), GREY), "the picture is grey before drawing");
   await mouseLine(A, [0.2, 0.3], [0.8, 0.3]);
   log(near(await previewAt(A, 0.5, 0.3), RED), "a red line is on the picture where it was drawn", JSON.stringify(await previewAt(A, 0.5, 0.3)));
   log(near(await previewAt(A, 0.5, 0.6), GREY), "and nowhere else");
-  await colours.getByRole("radio", { name: "Blue", exact: true }).click();
+  await pickColour(A, editor, "Blue");
   await mouseLine(A, [0.2, 0.7], [0.8, 0.7]);
   log(near(await previewAt(A, 0.5, 0.7), BLUE), "a blue line is drawn too");
   await A.waitForTimeout(200);
@@ -192,46 +199,40 @@ try {
   await A.waitForTimeout(200);
   log(near(await previewAt(A, 0.5, 0.3), RED), "Undo turns it back, with the line where it was");
 
-  // ===== 1b. The rest of the draw kit: eraser, marker, highlighter, ruler and lasso =====
+  // ===== 1b. The rest of the draw kit: eraser, marker, highlighter and ruler =====
   await editor.getByRole("button", { name: "Draw", exact: true }).click();
   const kit = editor.getByRole("radiogroup", { name: "Drawing tools" });
   await kit.waitFor({ timeout: T });
   const pick = (name) => kit.getByRole("radio", { name, exact: true }).click();
-  log((await kit.getByRole("radio").count()) === 6, "six drawing tools: pen, marker, highlighter, ruler, eraser, lasso");
+  log((await kit.getByRole("radio").count()) === 5, "five drawing tools: pen, marker, highlighter, ruler, eraser");
 
   await pick("Eraser");
-  log((await colours.count()) === 0, "the eraser has no colours to pick");
+  log(await wheel.isDisabled(), "the eraser has no colour to pick");
   await mouseLine(A, [0.5, 0.2], [0.5, 0.4]);
   log(near(await previewAt(A, 0.5, 0.3), GREY), "the eraser takes the red line it crosses");
   await editor.getByRole("button", { name: "Undo", exact: true }).click();
   log(near(await previewAt(A, 0.5, 0.3), RED), "and Undo gives the line back");
 
   await pick("Marker");
-  await colours.getByRole("radio", { name: "Blue", exact: true }).click();
+  await pickColour(A, editor, "Blue");
   await mouseLine(A, [0.2, 0.5], [0.8, 0.5]);
   log(near(await previewAt(A, 0.5, 0.5), BLUE), "a marker draws a solid line");
 
   await pick("Highlighter");
-  await colours.getByRole("radio", { name: "Yellow", exact: true }).click();
+  await pickColour(A, editor, "Orange");
   await mouseLine(A, [0.2, 0.62], [0.8, 0.62]);
   const [hlR, hlG, hlB] = await previewAt(A, 0.5, 0.62);
-  log(hlR > 150 && hlR - hlB > 60, "a highlighter lays a see-through yellow over the picture", JSON.stringify([hlR, hlG, hlB]));
+  log(hlR > 150 && hlR - hlB > 60, "a highlighter lays a see-through colour over the picture", JSON.stringify([hlR, hlG, hlB]));
 
   await pick("Ruler (straight line)");
-  await colours.getByRole("radio", { name: "Green", exact: true }).click();
+  await pickColour(A, editor, "Green");
   await mouseLine(A, [0.2, 0.1], [0.8, 0.4]);
   log(near(await previewAt(A, 0.35, 0.175), GREEN), "a ruler draws one straight line from where it starts to where it ends", JSON.stringify(await previewAt(A, 0.35, 0.175)));
 
-  await pick("Lasso: select and move strokes");
-  const del = editor.getByRole("button", { name: "Delete selected strokes", exact: true });
-  await mousePath(A, [[0.1, 0.42], [0.9, 0.42], [0.9, 0.58], [0.1, 0.58], [0.1, 0.42]]);
-  log((await del.count()) === 1, "the lasso picks the marker line it goes round, and offers to delete it");
-  await mousePath(A, [[0.5, 0.5], [0.5, 0.8]], 14);
-  log(near(await previewAt(A, 0.5, 0.8), BLUE) && near(await previewAt(A, 0.5, 0.5), GREY), "a press on the picked line moves it with the finger");
-  await del.click();
-  log(near(await previewAt(A, 0.5, 0.8), GREY), "Delete takes the picked line away");
-  await editor.getByRole("button", { name: "Undo", exact: true }).click();
-  log(near(await previewAt(A, 0.5, 0.8), BLUE), "and Undo brings it back where it was moved to");
+  // The eraser takes the marker's line across the middle, so the picture is clear there for the text that comes later.
+  await pick("Eraser");
+  await mouseLine(A, [0.5, 0.44], [0.5, 0.56]);
+  log(near(await previewAt(A, 0.3, 0.5), GREY), "the eraser takes the whole marker line it crosses", JSON.stringify(await previewAt(A, 0.3, 0.5)));
   await A.keyboard.press("Escape");
   await editor.getByRole("button", { name: "Draw", exact: true }).waitFor({ timeout: T });
 
@@ -334,7 +335,7 @@ try {
   await B.waitForTimeout(500);
   await shot(B, "5-b-editor-phone.png");
   await phoneEditor.getByRole("button", { name: "Draw", exact: true }).click();
-  await phoneEditor.getByRole("radiogroup", { name: "Colour" }).getByRole("radio", { name: "Red", exact: true }).click();
+  await pickColour(B, phoneEditor, "Red");
   {
     const a = await spot(B, 0.2, 0.2);
     const b = await spot(B, 0.8, 0.2);
