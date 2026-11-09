@@ -121,10 +121,21 @@ function recognizerCtor(): RecognizerCtor | null {
   return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
 }
 
+// Asking a browser's own on-device recognition (available()) ends the whole page when the browser has the class but not the
+// speech service behind it: headless Chromium does, and the renderer is killed for the call. So a native class in a headless
+// build or an Android WebView never takes the on-device path; it uses the speech service path. Other browsers, and test
+// doubles (not native), are asked as before.
+function canAskOnDevice(Ctor: RecognizerCtor): boolean {
+  const native = typeof Ctor.available === "function" && /\[native code\]/.test(Function.prototype.toString.call(Ctor.available));
+  if (!native || typeof navigator === "undefined") return true;
+  return !/HeadlessChrome|; wv\)/.test(navigator.userAgent);
+}
+
 // Chrome's on-device recognition: the static available() and install(), and processLocally on each recognizer. A browser
 // that has these also takes a MediaStreamTrack in start(), which writing down a received note needs.
 function localCtor(): (RecognizerCtor & Required<Pick<RecognizerCtor, "available" | "install">>) | null {
   const Ctor = recognizerCtor();
+  if (Ctor && !canAskOnDevice(Ctor)) return null;
   if (!Ctor || typeof Ctor.available !== "function" || typeof Ctor.install !== "function" || !("processLocally" in Ctor.prototype)) return null;
   return Ctor as RecognizerCtor & Required<Pick<RecognizerCtor, "available" | "install">>;
 }

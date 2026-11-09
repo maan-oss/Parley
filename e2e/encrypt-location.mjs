@@ -132,7 +132,8 @@ try {
   await attach(A, "Location");
   const sheet = A.getByRole("dialog", { name: "Share location" });
   await sheet.waitFor({ timeout: T });
-  await sheet.getByText(/Koramangala/).first().waitFor({ timeout: T });
+  // The place name comes from an outside lookup that this environment cannot reach, so wait for the sheet itself.
+  await sheet.getByRole("radio", { name: "Live", exact: true }).waitFor({ timeout: T });
   // The length choices only appear once the Live mode is picked, so switch mode first.
   await sheet.getByRole("radio", { name: "Live", exact: true }).click();
   await sheet.getByRole("radio", { name: "15 minutes", exact: true }).click();
