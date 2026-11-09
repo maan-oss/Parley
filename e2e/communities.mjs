@@ -213,6 +213,7 @@ try {
     await B.getByText(`Ada removed this group from the community “${RENAMED}”`, { exact: true }).locator("visible=true").first().waitFor({ timeout: T });
   });
 
+  let quietUrl = "";
   await check("a private community's name stays sealed: the group's line says only that Ada added it to a private community", async () => {
     await A.goto(`${BASE}/communities`);
     await A.getByRole("button", { name: "New community" }).first().click();
@@ -220,6 +221,7 @@ try {
     await A.getByRole("switch", { name: "List in Discover", exact: true, checked: false }).waitFor({ timeout: T });
     await A.getByRole("button", { name: "Create community", exact: true }).click();
     await A.waitForURL(/\/communities\/cm_/, { timeout: T });
+    quietUrl = A.url();
     await A.getByText("Private · end-to-end encrypted", { exact: true }).locator("visible=true").first().waitFor({ timeout: T });
     await A.getByRole("button", { name: /^Manage groups/ }).click();
     const sheet = A.getByRole("dialog", { name: "Manage groups" });
@@ -231,6 +233,21 @@ try {
     await B.goto(`${BASE}/chats/${groupId}`);
     await B.getByText("Ada added this group to a private community", { exact: true }).locator("visible=true").first().waitFor({ timeout: T });
     if ((await B.getByText(`Quiet ${R}`, { exact: false }).count()) > 0) throw new Error("Ben's group shows the private community's name");
+  });
+
+  await check("Ben, in a private community's group but not in it, sees that it is private, with no Join to press", async () => {
+    await B.goto(quietUrl);
+    await B.getByText("This community is private. Ask one of its admins to add you.", { exact: true }).locator("visible=true").first().waitFor({ timeout: T });
+    if ((await B.getByRole("button", { name: "Join community", exact: true }).count()) > 0) throw new Error("a private community has a Join button");
+    await shot(B, "6-private-phone");
+  });
+
+  await check("a community that isn't there says so, with the way back to the list", async () => {
+    await B.goto(`${BASE}/communities/cm_gone${R}`);
+    await B.getByRole("heading", { name: "Community not found.", exact: true }).waitFor({ timeout: T });
+    await shot(B, "6-not-found-phone");
+    await B.getByRole("link", { name: "Communities", exact: true }).click();
+    await B.waitForURL(/\/communities\/?$/, { timeout: T });
   });
 
   await check("someone who isn't an admin has neither Edit community nor Manage groups", async () => {

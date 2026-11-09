@@ -15,6 +15,7 @@ import { useApp, useCalmMotion } from "./provider";
 import { Button, Empty, IconButton, Row, Sheet, Switch, spring, Group as UiGroup, stagger, useFirstShow, Loading, ConfirmSheet, useIsSplit, usePrefersReducedMotion, Avatar, SHEET_CARD, useNow } from "./ui";
 import { openAt } from "./reminder-cards";
 import { Column, ScrollPage } from "./shell";
+import { StatusAction, StatusScreen } from "./status-screen";
 import { PUSHED, PullEdge, usePush } from "./screen-push";
 import { cn } from "@/lib/cn";
 import { useI18n } from "./i18n";
@@ -269,8 +270,20 @@ function CommunityDetail({ id }: { id: string }) {
     };
   }, [id, state.chats.length, communityGroupCount, reload]);
 
+  // Someone who isn't in a community (or whose copy of it is gone) doesn't have it at all, so the way on is the list, where
+  // Discover is: the title says what happened, and the metal button is the one way forward.
   if (!community) {
-    return <div className="p-8 text-muted-foreground">{t("groups.community.notFound")}</div>;
+    return (
+      <StatusScreen
+        icon={Users}
+        title={t("groups.community.notFound")}
+        actions={
+          <StatusAction href="/communities" primary>
+            {t("groups.community.title")}
+          </StatusAction>
+        }
+      />
+    );
   }
   const announcement = state.chats.find((c) => c.id === community.announcementChatId);
   const groups = state.chats.filter((c) => c.communityId === community.id && c.kind === "group" && !c.exited);
@@ -292,6 +305,13 @@ function CommunityDetail({ id }: { id: string }) {
     if (!res.ok) return toast(errorText(res));
     await sync();
     router.push("/communities");
+  };
+
+  // A failed join says why (the server's own words), rather than doing nothing.
+  const joinHere = async () => {
+    const res = await joinCommunity(community.id, true);
+    if (!res.ok) return toast(errorText(res));
+    await sync();
   };
 
   return (
@@ -338,12 +358,15 @@ function CommunityDetail({ id }: { id: string }) {
           {admin && <Row icon={Layers} title={t("groups.community.manage")} subtitle={t("groups.community.manageSub")} onClick={() => setManaging(true)} />}
         </UiGroup>
 
+        {/* A private community takes people in only when its admins add them, so there is no Join to press: the line says so. */}
         {community.joined ? (
           <UiGroup className="mb-0">
             <Row icon={LogOut} title={t("groups.community.leaveTitle")} danger chevron={false} onClick={() => setConfirmLeave(true)} />
           </UiGroup>
+        ) : sealed ? (
+          <p className="px-6 text-center text-[13.5px] leading-relaxed text-muted-foreground">{errorText(failure("community.private"))}</p>
         ) : (
-          <Button variant="glass" className="w-full" onClick={() => void joinCommunity(community.id, true).then(sync)}>
+          <Button variant="glass" className="w-full" onClick={() => void joinHere()}>
             {t("groups.community.join")}
           </Button>
         )}

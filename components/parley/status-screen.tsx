@@ -21,7 +21,8 @@ export function StatusScreen({
 }: {
   icon: LucideIcon;
   title: string;
-  text: string;
+  // A screen whose title says it all can leave the line of help out.
+  text?: string;
   actions: ReactNode;
   // Small print under the buttons (an error's code).
   note?: string;
@@ -43,7 +44,7 @@ export function StatusScreen({
           <Icon size={34} strokeWidth={1.5} aria-hidden />
         </span>
         <h1 className="mt-6 text-[24px] leading-tight font-bold tracking-[-0.02em] md:text-[26px]">{title}</h1>
-        <p className="mt-2 max-w-[38ch] text-[14.5px] leading-relaxed text-muted-foreground">{text}</p>
+        {text && <p className="mt-2 max-w-[38ch] text-[14.5px] leading-relaxed text-muted-foreground">{text}</p>}
         <div className="mt-7 flex flex-wrap items-center justify-center gap-2.5">{actions}</div>
         {note && <p className="mt-5 text-[12px] text-muted-foreground tabular-nums">{note}</p>}
       </motion.div>
