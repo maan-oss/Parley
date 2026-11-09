@@ -102,26 +102,38 @@ async function spot(page, fx, fy) {
 
 const near = (rgb, target, tol = 40) => rgb.every((v, i) => Math.abs(v - target[i]) <= tol);
 const GREY = [128, 128, 128];
-const RED = [240, 62, 62];
-const BLUE = [47, 116, 240];
+const RED = [242, 7, 7];
+const BLUE = [7, 85, 241];
+const GREEN_INK = [7, 241, 46];
+// The text's green is the swatch's (the text colours are still the seven swatches).
 const GREEN = [47, 179, 109];
 
-// Picks a colour for the drawing: the colour wheel opens the popover, a preset is tapped, and Escape closes the popover again.
-async function pickColour(page, editor, name) {
+// Picks a colour for the drawing: the colour wheel opens the popover, the hue slider sets the hue, a tap near the square's
+// top-right corner takes it to full strength, and Escape closes the popover again.
+async function pickColour(page, editor, hue) {
   await editor.getByRole("button", { name: "Colour", exact: true }).click();
   const pop = editor.getByRole("dialog", { name: "Colour", exact: true });
-  await pop.getByRole("button", { name, exact: true }).click();
+  await pop.getByRole("slider", { name: "Hue", exact: true }).evaluate((el, h) => {
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(el, String(h));
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+  }, hue);
+  const box = await pop.getByLabel("Shade and brightness", { exact: true }).boundingBox();
+  await page.mouse.click(box.x + box.width - 8, box.y + 8);
   await page.keyboard.press("Escape");
   await pop.waitFor({ state: "detached", timeout: T });
 }
-// Whether a preset is the colour in use: the popover is opened to see it, then closed again.
-async function presetPicked(page, editor, name) {
+// Sets the pen's stroke size in the colour popover, then closes it.
+async function setPenSize(page, editor, size) {
   await editor.getByRole("button", { name: "Colour", exact: true }).click();
   const pop = editor.getByRole("dialog", { name: "Colour", exact: true });
-  const on = (await pop.getByRole("button", { name, exact: true }).getAttribute("aria-pressed")) === "true";
+  await pop.getByRole("slider", { name: "Pen size", exact: true }).fill(String(size));
   await page.keyboard.press("Escape");
   await pop.waitFor({ state: "detached", timeout: T });
-  return on;
+}
+// The colour in use, as the colour wheel shows it.
+async function inkOf(editor) {
+  const bg = await editor.getByRole("button", { name: "Colour", exact: true }).evaluate((b) => getComputedStyle(b.querySelector("span")).backgroundColor);
+  return bg.match(/\d+/g).map(Number);
 }
 
 async function mouseLine(page, from, to, steps = 18) {
@@ -171,14 +183,14 @@ try {
   const wheel = editor.getByRole("button", { name: "Colour", exact: true });
   await wheel.waitFor({ timeout: T });
   log((await editor.getByRole("button", { name: "Close editor" }).count()) === 0 && (await editor.getByLabel("Caption", { exact: true }).count()) === 0, "Draw hides the main toolbar and the caption");
-  await pickColour(A, editor, "Red");
-  log(await presetPicked(A, editor, "Red"), "Red is picked");
-  await editor.getByRole("slider", { name: "Pen size" }).fill("14");
+  await pickColour(A, editor, 0);
+  log(near(await inkOf(editor), RED), "Red is picked", JSON.stringify(await inkOf(editor)));
+  await setPenSize(A, editor, 14);
   log(near(await previewAt(A, 0.5, 0.3), GREY), "the picture is grey before drawing");
   await mouseLine(A, [0.2, 0.3], [0.8, 0.3]);
   log(near(await previewAt(A, 0.5, 0.3), RED), "a red line is on the picture where it was drawn", JSON.stringify(await previewAt(A, 0.5, 0.3)));
   log(near(await previewAt(A, 0.5, 0.6), GREY), "and nowhere else");
-  await pickColour(A, editor, "Blue");
+  await pickColour(A, editor, 220);
   await mouseLine(A, [0.2, 0.7], [0.8, 0.7]);
   log(near(await previewAt(A, 0.5, 0.7), BLUE), "a blue line is drawn too");
   await A.waitForTimeout(200);
@@ -214,20 +226,20 @@ try {
   log(near(await previewAt(A, 0.5, 0.3), RED), "and Undo gives the line back");
 
   await pick("Marker");
-  await pickColour(A, editor, "Blue");
+  await pickColour(A, editor, 220);
   await mouseLine(A, [0.2, 0.5], [0.8, 0.5]);
   log(near(await previewAt(A, 0.5, 0.5), BLUE), "a marker draws a solid line");
 
   await pick("Highlighter");
-  await pickColour(A, editor, "Orange");
+  await pickColour(A, editor, 30);
   await mouseLine(A, [0.2, 0.62], [0.8, 0.62]);
   const [hlR, hlG, hlB] = await previewAt(A, 0.5, 0.62);
   log(hlR > 150 && hlR - hlB > 60, "a highlighter lays a see-through colour over the picture", JSON.stringify([hlR, hlG, hlB]));
 
   await pick("Ruler (straight line)");
-  await pickColour(A, editor, "Green");
+  await pickColour(A, editor, 130);
   await mouseLine(A, [0.2, 0.1], [0.8, 0.4]);
-  log(near(await previewAt(A, 0.35, 0.175), GREEN), "a ruler draws one straight line from where it starts to where it ends", JSON.stringify(await previewAt(A, 0.35, 0.175)));
+  log(near(await previewAt(A, 0.35, 0.175), GREEN_INK), "a ruler draws one straight line from where it starts to where it ends", JSON.stringify(await previewAt(A, 0.35, 0.175)));
 
   // The eraser takes the marker's line across the middle, so the picture is clear there for the text that comes later.
   await pick("Eraser");
@@ -335,7 +347,7 @@ try {
   await B.waitForTimeout(500);
   await shot(B, "5-b-editor-phone.png");
   await phoneEditor.getByRole("button", { name: "Draw", exact: true }).click();
-  await pickColour(B, phoneEditor, "Red");
+  await pickColour(B, phoneEditor, 0);
   {
     const a = await spot(B, 0.2, 0.2);
     const b = await spot(B, 0.8, 0.2);
@@ -410,8 +422,13 @@ try {
     await rtlEditor.locator("[data-editor-tool=draw]").click();
     const done = await rtlEditor.locator("[data-editor-tool=done]").boundingBox();
     log(done.x + done.width / 2 < middle, "in Draw, Done is on the left", JSON.stringify(done));
-    const fill = await rtlEditor.locator("input[type=range]").evaluate((el) => el.style.background);
+    // The pen's size is in the colour popover: open it to read its slider, then close it again.
+    // (The labels are in Arabic here, so the wheel and the popup are found by their attributes: the size is the popup's last slider.)
+    await rtlEditor.locator("[data-colour-toggle][aria-haspopup]").click();
+    const sizeSlider = rtlEditor.locator("div[role=dialog] input[type=range]").last();
+    const fill = await sizeSlider.evaluate((el) => el.style.background);
     log(fill.includes("270deg"), "the pen size fills from the right", fill);
+    await A.keyboard.press("Escape");
     await A.waitForTimeout(250);
     await shot(A, "9-a-draw-arabic.png");
     await A.keyboard.press("Escape");

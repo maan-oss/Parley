@@ -81,8 +81,6 @@ export const ko: Translation<typeof en> = {
   "editor.addColour": "Save this colour",
   "editor.shade": "Shade and brightness",
   "editor.hue": "Hue",
-  "editor.hexColour": "Hex colour",
-  "editor.presetColours": "Colours",
   "editor.savedColours": "Saved colours",
   "editor.color.white": "흰색",
   "editor.color.black": "검은색",

@@ -4,25 +4,15 @@ import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } fr
 import { cn } from "@/lib/cn";
 import { useLayer } from "./ui";
 
-// The colour popover the draw dock opens above its capsule. A square of shades and a hue slider mix any colour; a field takes
-// one typed in; the usual colours are one tap each; the colours saved so far sit at the end. It is plain pointer events and
-// native controls, so a finger on Android or iOS, a mouse, and a keyboard all work the same.
+// The popover the draw dock opens above its capsule, as Markup's colour and stroke controls are: a square of shades and a hue
+// slider to mix the colour, the colours saved with the plus, and at the bottom the stroke size between a thin and a thick
+// stroke. It is plain pointer events and native controls, so a finger on Android or iOS, a mouse and a keyboard all work alike.
 
-export type ColourPreset = { value: string; label: string };
-
-export type ColourPopoverLabels = { dialog: string; shade: string; hue: string; hex: string; presets: string; saved: string };
+export type ColourPopoverLabels = { dialog: string; shade: string; hue: string; saved: string; size: string };
 
 type Hsv = { h: number; s: number; v: number };
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
-
-// A colour as #rrggbb (lower case), or null when the text is not a hex colour.
-export function parseHex(text: string): string | null {
-  const m = /^#?([0-9a-f]{6}|[0-9a-f]{3})$/i.exec(text.trim());
-  if (!m) return null;
-  const digits = m[1].length === 3 ? [...m[1]].map((c) => c + c).join("") : m[1];
-  return `#${digits.toLowerCase()}`;
-}
 
 function toHsv(hex: string): Hsv {
   const n = parseInt(hex.slice(1), 16);
@@ -52,12 +42,39 @@ function toHex({ h, s, v }: Hsv): string {
   return `#${part(r)}${part(g)}${part(b)}`;
 }
 
-// The hue slider: the spectrum, with a white metal thumb like the editor's other sliders.
+// The stroke at either end of the size slider: the same squiggle, thin at the start and thick at the end.
+export function StrokeIcon({ thick = false }: { thick?: boolean }) {
+  return (
+    <svg
+      aria-hidden
+      viewBox="0 0 28 20"
+      width="28"
+      height="20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={thick ? 4.2 : 1.5}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="shrink-0"
+    >
+      <path d="M3.5 13.5C7 6.5 9.5 6.5 11.5 12.5S16 17 19 9.5 22.5 6 24.5 6.5" />
+    </svg>
+  );
+}
+
+// The hue slider: the spectrum, with a white thumb.
 const HUE = cn(
   "h-[22px] w-full min-w-0 cursor-pointer appearance-none rounded-full ring-1 ring-inset ring-black/10 [--focus-offset:3px] focus-light",
   "bg-[linear-gradient(90deg,#ff0000,#ffff00,#00ff00,#00ffff,#0000ff,#ff00ff,#ff0000)]",
   "[&::-webkit-slider-thumb]:size-[26px] [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-[2.5px] [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:shadow-[0_2px_6px_rgb(0_0_0/0.35)]",
   "[&::-moz-range-thumb]:size-[24px] [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-[2.5px] [&::-moz-range-thumb]:border-white [&::-moz-range-thumb]:bg-transparent",
+);
+
+// The stroke size: a track that fills dark up to the thumb, with a white thumb.
+const SIZE = cn(
+  "h-1.5 min-w-0 flex-1 cursor-pointer appearance-none rounded-full [--focus-offset:3px] focus-light",
+  "[&::-webkit-slider-thumb]:size-[26px] [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-0 [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:shadow-[0_1px_3px_rgb(0_0_0/0.3),0_0_0_0.5px_rgb(0_0_0/0.08)]",
+  "[&::-moz-range-thumb]:size-[24px] [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-white",
 );
 
 function ColourChip({ colour, label, on, onPick }: { colour: string; label: string; on: boolean; onPick: (colour: string) => void }) {
@@ -80,17 +97,25 @@ function ColourChip({ colour, label, on, onPick }: { colour: string; label: stri
 
 export function ColourPopover({
   value,
-  presets,
   saved,
+  size,
+  sizeMin,
+  sizeMax,
+  rtl,
   labels,
   onPick,
+  onSize,
   onClose,
 }: {
   value: string;
-  presets: ColourPreset[];
   saved: string[];
+  size: number;
+  sizeMin: number;
+  sizeMax: number;
+  rtl: boolean;
   labels: ColourPopoverLabels;
   onPick: (colour: string) => void;
+  onSize: (size: number) => void;
   onClose: (viaKey: boolean) => void;
 }) {
   const current = toHsv(value);
@@ -98,8 +123,6 @@ export function ColourPopover({
   // default ink starts with red as its hue, so the square opens on the usual red-to-black gradient.
   const [hueKept, setHueKept] = useState(() => (hasHue(current) ? current.h : 0));
   const hsv: Hsv = { h: hasHue(current) ? current.h : hueKept, s: current.s, v: current.v };
-  // The hex field shows what is being typed; it returns to the colour in use once it loses focus.
-  const [draft, setDraft] = useState<string | null>(null);
   const root = useRef<HTMLDivElement>(null);
   const shade = useRef<HTMLDivElement>(null);
 
@@ -108,7 +131,7 @@ export function ColourPopover({
     setHueKept(next.h);
     onPick(toHex(next));
   };
-  // A colour that is already known: a preset, a saved one, or one typed in.
+  // A colour that is already saved.
   const choose = (colour: string) => {
     const known = toHsv(colour);
     if (hasHue(known)) setHueKept(known.h);
@@ -138,7 +161,7 @@ export function ColourPopover({
   };
 
   // The popover takes focus when it opens. The latest onClose is read through a ref, so that a colour changing (which
-  // re-renders the parent) does not move focus out of the hex field while it is being typed in.
+  // re-renders the parent) does not move focus away from the shade while it is being moved.
   const closeRef = useRef(onClose);
   useEffect(() => {
     closeRef.current = onClose;
@@ -162,6 +185,7 @@ export function ColourPopover({
 
   const pure = toHex({ h: hsv.h, s: 1, v: 1 });
   const ink = value.toLowerCase();
+  const sizePct = ((size - sizeMin) / (sizeMax - sizeMin)) * 100;
 
   return (
     <div
@@ -200,40 +224,29 @@ export function ColourPopover({
         />
       </div>
 
-      <div className="mt-3.5 flex items-center gap-2.5">
-        <span aria-hidden className="size-8 shrink-0 rounded-full ring-1 ring-inset ring-black/15" style={{ background: value }} />
-        <input
-          type="text"
-          aria-label={labels.hex}
-          value={draft ?? value.toUpperCase()}
-          maxLength={7}
-          autoComplete="off"
-          autoCapitalize="characters"
-          spellCheck={false}
-          onChange={(e) => {
-            const text = e.target.value;
-            setDraft(text);
-            const hex = /^#?[0-9a-f]{6}$/i.test(text.trim()) ? parseHex(text) : null;
-            if (hex) choose(hex);
-          }}
-          onBlur={() => setDraft(null)}
-          className="focus-light h-9 min-w-0 flex-1 rounded-[11px] bg-white px-3 text-[15px] font-medium tracking-[0.06em] text-[rgb(28_28_30)] ring-1 ring-inset ring-black/10 [--focus-offset:2px] tabular-nums"
-        />
-      </div>
-
-      <div role="group" aria-label={labels.presets} className="mt-3.5 flex flex-wrap items-center justify-between gap-1.5">
-        {presets.map((p) => (
-          <ColourChip key={p.value} colour={p.value} label={p.label} on={p.value.toLowerCase() === ink} onPick={choose} />
-        ))}
-      </div>
-
       {saved.length > 0 && (
-        <div role="group" aria-label={labels.saved} className="mt-3.5 flex flex-wrap items-center gap-1.5 border-t border-black/10 pt-3.5">
+        <div role="group" aria-label={labels.saved} className="mt-3.5 flex flex-wrap items-center gap-1.5">
           {saved.map((c) => (
             <ColourChip key={c} colour={c} label={c.toUpperCase()} on={c.toLowerCase() === ink} onPick={choose} />
           ))}
         </div>
       )}
+
+      <div className="mt-4 flex items-center gap-3 border-t border-black/10 pt-4">
+        <StrokeIcon />
+        <input
+          type="range"
+          min={sizeMin}
+          max={sizeMax}
+          step={1}
+          value={size}
+          aria-label={labels.size}
+          onChange={(e) => onSize(Number(e.target.value))}
+          className={SIZE}
+          style={{ background: `linear-gradient(${rtl ? "270deg" : "90deg"}, rgb(28 28 30) ${sizePct}%, rgb(210 210 215) ${sizePct}%)` }}
+        />
+        <StrokeIcon thick />
+      </div>
     </div>
   );
 }

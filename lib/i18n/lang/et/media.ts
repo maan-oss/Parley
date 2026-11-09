@@ -81,8 +81,6 @@ export const et: Translation<typeof en> = {
   "editor.addColour": "Save this colour",
   "editor.shade": "Shade and brightness",
   "editor.hue": "Hue",
-  "editor.hexColour": "Hex colour",
-  "editor.presetColours": "Colours",
   "editor.savedColours": "Saved colours",
   "editor.color.white": "Valge",
   "editor.color.black": "Must",

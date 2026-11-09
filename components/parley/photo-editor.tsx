@@ -21,7 +21,7 @@ import {
 import { Crop, Maximize2, Pencil, RotateCw, Trash2, Type, Undo2, X, ZoomIn, ZoomOut } from "lucide-react";
 import { Send } from "./glyphs";
 import { DrawToolArt } from "./draw-tools";
-import { ColourPopover } from "./colour-popover";
+import { ColourPopover, StrokeIcon } from "./colour-popover";
 import { cn } from "@/lib/cn";
 import { haptic } from "@/lib/haptics";
 import { failure, type Failure } from "@/lib/i18n/errors";
@@ -2036,30 +2036,34 @@ export function PhotoEditor({
                 {colourShown && (
                   <ColourPopover
                     value={pen.color}
-                    presets={SWATCHES.map((s) => ({ value: s.value, label: t(`media.editor.color.${s.key}`) }))}
                     saved={savedColours}
+                    size={pen.size}
+                    sizeMin={PEN_MIN}
+                    sizeMax={PEN_MAX}
+                    rtl={rtl}
                     labels={{
                       dialog: t("media.editor.colour"),
                       shade: t("media.editor.shade"),
                       hue: t("media.editor.hue"),
-                      hex: t("media.editor.hexColour"),
-                      presets: t("media.editor.presetColours"),
                       saved: t("media.editor.savedColours"),
+                      size: t("media.editor.penSize"),
                     }}
                     onPick={(color) => setPen((p) => ({ ...p, color }))}
+                    onSize={(size) => setPen((p) => ({ ...p, size }))}
                     onClose={closeColour}
                   />
                 )}
               </div>
-              {brush !== "lasso" && (
+              {/* The pens' stroke size is in the colour popover; the eraser has no popover, so its size sits here. */}
+              {brush === "eraser" && (
                 <SizeSlider
-                  label={t(brush === "eraser" ? "media.editor.eraserSize" : "media.editor.penSize")}
+                  label={t("media.editor.eraserSize")}
                   value={pen.size}
                   min={PEN_MIN}
                   max={PEN_MAX}
                   rtl={rtl}
                   onChange={(size) => setPen((p) => ({ ...p, size }))}
-                  ends={[<span key="thin" className="block size-1.5 rounded-full bg-current" />, <span key="thick" className="block size-4 rounded-full bg-current" />]}
+                  ends={[<StrokeIcon key="thin" />, <StrokeIcon key="thick" thick />]}
                 />
               )}
             </Dock>
