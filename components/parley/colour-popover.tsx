@@ -1,16 +1,18 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { cn } from "@/lib/cn";
 import { useLayer } from "./ui";
 
-// The popover the draw dock opens above its capsule, as Markup's colour controls are: a rainbow slider for the hue, and a
-// transparency slider that fades the ink into a checker. Both are native range inputs, so a finger on Android or iOS, a mouse
-// and a keyboard all work alike.
+// The popover the draw dock opens above its capsule, as Markup's colour controls are: a square of shades (lighter and darker,
+// duller and brighter) and a hue slider to mix the colour. It is plain pointer events and native controls, so a finger on
+// Android or iOS, a mouse and a keyboard all work alike.
 
-export type ColourPopoverLabels = { dialog: string; hue: string; transparency: string };
+export type ColourPopoverLabels = { dialog: string; shade: string; hue: string };
 
 type Hsv = { h: number; s: number; v: number };
+
+const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 
 function toHsv(hex: string): Hsv {
   const n = parseInt(hex.slice(1), 16);
@@ -60,61 +62,69 @@ export function StrokeIcon({ thick = false }: { thick?: boolean }) {
   );
 }
 
-// Both sliders share a slim track with a white thumb.
-const SLIDER = cn(
+// The hue slider: the spectrum, with a white thumb.
+const HUE = cn(
   "h-[22px] w-full min-w-0 cursor-pointer appearance-none rounded-full ring-1 ring-inset ring-black/10 [--focus-offset:3px] focus-light",
+  "bg-[linear-gradient(90deg,#ff0000,#ffff00,#00ff00,#00ffff,#0000ff,#ff00ff,#ff0000)]",
   "[&::-webkit-slider-thumb]:size-[26px] [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-[2.5px] [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:shadow-[0_2px_6px_rgb(0_0_0/0.35)]",
   "[&::-moz-range-thumb]:size-[24px] [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-[2.5px] [&::-moz-range-thumb]:border-white [&::-moz-range-thumb]:bg-transparent",
 );
 
-// The hue: the spectrum.
-const HUE = cn(SLIDER, "bg-[linear-gradient(90deg,#ff0000,#ffff00,#00ff00,#00ffff,#0000ff,#ff00ff,#ff0000)]");
-
-// The transparency: the ink fading from see-through at the left to solid at the right, over a checker so the fade reads.
-const fade = (colour: string): CSSProperties => ({
-  backgroundImage: `linear-gradient(90deg, ${colour}00, ${colour}), repeating-conic-gradient(#ffffff 0% 25%, #d4d4d8 0% 50%)`,
-  backgroundSize: "100% 100%, 12px 12px",
-});
-
 export function ColourPopover({
   value,
-  opacity,
   labels,
   onPick,
-  onOpacity,
   onClose,
 }: {
   value: string;
-  opacity: number;
   labels: ColourPopoverLabels;
   onPick: (colour: string) => void;
-  onOpacity: (opacity: number) => void;
   onClose: (viaKey: boolean) => void;
 }) {
   const current = toHsv(value);
   // A grey or a black has no hue of its own, so the hue last chosen is kept until a colour that has one is picked. The
-  // default ink starts with red as its hue.
+  // default ink starts with red as its hue, so the square opens on the usual red-to-black gradient.
   const [hueKept, setHueKept] = useState(() => (hasHue(current) ? current.h : 0));
-  const hue = hasHue(current) ? current.h : hueKept;
+  const hsv: Hsv = { h: hasHue(current) ? current.h : hueKept, s: current.s, v: current.v };
   const root = useRef<HTMLDivElement>(null);
-  const hueInput = useRef<HTMLInputElement>(null);
+  const shade = useRef<HTMLDivElement>(null);
 
-  // The rainbow picks a colour at full strength of its hue.
-  const pickHue = (h: number) => {
-    setHueKept(h);
-    onPick(toHex({ h, s: 1, v: 1 }));
+  // A colour mixed on the square or the slider.
+  const mix = (next: Hsv) => {
+    setHueKept(next.h);
+    onPick(toHex(next));
   };
-  // A grey or black ink has no hue yet, and a slider that already stands at a spot does not fire a change when it is pressed
-  // there: so letting go on the rainbow picks the spot too, and the red end of it always works from black.
+
+  const reach = (e: PointerEvent<HTMLDivElement>) => {
+    const box = e.currentTarget.getBoundingClientRect();
+    mix({ h: hsv.h, s: clamp((e.clientX - box.left) / box.width, 0, 1), v: clamp(1 - (e.clientY - box.top) / box.height, 0, 1) });
+  };
+  const onShadeDown = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0) return;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    reach(e);
+  };
+  const onShadeMove = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) reach(e);
+  };
+  // The arrow keys move through the shades, a little further with Shift.
+  const onShadeKey = (e: KeyboardEvent<HTMLDivElement>) => {
+    const step = e.shiftKey ? 0.1 : 0.05;
+    const dx = e.key === "ArrowRight" ? step : e.key === "ArrowLeft" ? -step : 0;
+    const dy = e.key === "ArrowUp" ? step : e.key === "ArrowDown" ? -step : 0;
+    if (!dx && !dy) return;
+    e.preventDefault();
+    mix({ h: hsv.h, s: clamp(hsv.s + dx, 0, 1), v: clamp(hsv.v + dy, 0, 1) });
+  };
 
   // The popover takes focus when it opens. The latest onClose is read through a ref, so that a colour changing (which
-  // re-renders the parent) does not move focus away while a slider is being moved.
+  // re-renders the parent) does not move focus away from the shade while it is being moved.
   const closeRef = useRef(onClose);
   useEffect(() => {
     closeRef.current = onClose;
   });
   useEffect(() => {
-    hueInput.current?.focus({ preventScroll: true });
+    shade.current?.focus({ preventScroll: true });
   }, []);
   // As the newest layer over the editor, Escape closes this popover and nothing beneath it; focus goes back where it was.
   useLayer(true, () => onClose(true), root);
@@ -130,38 +140,42 @@ export function ColourPopover({
     return () => document.removeEventListener("pointerdown", onPress);
   }, []);
 
+  const pure = toHex({ h: hsv.h, s: 1, v: 1 });
+
   return (
     <div
       ref={root}
       role="dialog"
       aria-label={labels.dialog}
-      className="absolute bottom-full left-1/2 mb-3 w-[min(17rem,calc(100vw-2rem))] -translate-x-1/2 rounded-[24px] bg-[rgb(243_243_245)] p-4 text-[rgb(28_28_30)] shadow-[0_18px_40px_-14px_rgb(0_0_0/0.7),inset_0_1px_0_rgb(255_255_255/0.9)] ring-1 ring-inset ring-white/70 select-none"
+      className="absolute bottom-full left-1/2 mb-3 w-[min(20rem,calc(100vw-2rem))] -translate-x-1/2 rounded-[24px] bg-[rgb(243_243_245)] p-4 text-[rgb(28_28_30)] shadow-[0_18px_40px_-14px_rgb(0_0_0/0.7),inset_0_1px_0_rgb(255_255_255/0.9)] ring-1 ring-inset ring-white/70 select-none"
     >
-      <div className="flex flex-col gap-4">
+      <div
+        ref={shade}
+        tabIndex={0}
+        aria-label={labels.shade}
+        onPointerDown={onShadeDown}
+        onPointerMove={onShadeMove}
+        onKeyDown={onShadeKey}
+        className="focus-light relative h-[150px] w-full cursor-crosshair touch-none rounded-[16px] ring-1 ring-black/10 [--focus-offset:3px]"
+        style={{ background: `linear-gradient(to top, #000, rgb(0 0 0 / 0)), linear-gradient(to right, #fff, ${pure})` }}
+      >
+        <span
+          aria-hidden
+          className="pointer-events-none absolute size-[22px] -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-white shadow-[0_0_0_1px_rgb(0_0_0/0.25),0_2px_6px_rgb(0_0_0/0.4)]"
+          style={{ left: `${hsv.s * 100}%`, top: `${(1 - hsv.v) * 100}%`, background: value }}
+        />
+      </div>
+
+      <div className="mt-3.5">
         <input
-          ref={hueInput}
           type="range"
           min={0}
           max={359}
           step={1}
-          value={Math.round(hue) % 360}
+          value={Math.round(hsv.h) % 360}
           aria-label={labels.hue}
-          onChange={(e) => pickHue(Number(e.target.value))}
-          onPointerUp={(e) => {
-            if (!hasHue(current)) pickHue(Number(e.currentTarget.value));
-          }}
+          onChange={(e) => mix({ h: Number(e.target.value), s: hsv.s, v: hsv.v })}
           className={HUE}
-        />
-        <input
-          type="range"
-          min={5}
-          max={100}
-          step={1}
-          value={Math.round(opacity * 100)}
-          aria-label={labels.transparency}
-          onChange={(e) => onOpacity(Number(e.target.value) / 100)}
-          className={SLIDER}
-          style={fade(value)}
         />
       </div>
     </div>

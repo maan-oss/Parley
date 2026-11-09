@@ -106,8 +106,6 @@ interface Stroke {
   width: number;
   points: Point[];
   tool?: InkTool;
-  // How see-through the ink is, from 0 to 1 (solid when left out, as strokes made before it had a transparency).
-  opacity?: number;
 }
 
 // Plain letters, letters on a box of colour, or letters outlined in a colour that shows on the photo.
@@ -202,10 +200,9 @@ const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v
 const clock = () => Date.now();
 const mid = (a: Point, b: Point): Point => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
 
-// Whether a stroke is drawn again whole while it is made, rather than piece by piece: a ruler changes shape as the finger
-// moves, and a see-through stroke (a highlighter, or an ink with its transparency turned down) would show where its pieces
-// overlap.
-const redrawsWhole = (t?: InkTool, opacity = 1) => t === "ruler" || t === "highlighter" || opacity < 1;
+// Whether a kind of ink is drawn again whole while it is made, rather than piece by piece: a ruler changes shape as the
+// finger moves, and a highlighter is see-through, so pieces drawn one by one would show where they overlap.
+const redrawsWhole = (t?: InkTool) => t === "ruler" || t === "highlighter";
 
 // How far a point of the photo is from one piece of a line (a segment between two points).
 function segmentDistance(p: Point, a: Point, b: Point): number {
@@ -334,8 +331,8 @@ function place(ctx: CanvasRenderingContext2D, w: number, h: number, bmp: ImageBi
 function strokeStyle(ctx: CanvasRenderingContext2D, s: Stroke) {
   ctx.strokeStyle = s.color;
   ctx.fillStyle = s.color;
-  // Set on every stroke, so a see-through never leaks into the next thing drawn: a highlighter's, and an ink's transparency.
-  ctx.globalAlpha = (s.tool === "highlighter" ? HIGHLIGHT_ALPHA : 1) * (s.opacity ?? 1);
+  // Set on every stroke, so a highlighter's see-through never leaks into the next thing drawn.
+  ctx.globalAlpha = s.tool === "highlighter" ? HIGHLIGHT_ALPHA : 1;
   ctx.lineWidth = s.width;
   ctx.lineCap = "round";
   ctx.lineJoin = "round";
@@ -660,8 +657,8 @@ export function PhotoEditor({
   // Draw: the pen is on, and a stroke is being drawn now. Text: a piece of text is being written.
   const [drawing, setDrawing] = useState(false);
   const [stroking, setStroking] = useState(false);
-  // The ink's colour, its size, and how see-through it is (1 is solid). The colour wheel opens the colour popover above the tools.
-  const [pen, setPen] = useState<{ color: string; size: number; opacity: number }>({ color: INK, size: 8, opacity: 1 });
+  // The colour wheel opens the colour popover above the tools.
+  const [pen, setPen] = useState<{ color: string; size: number }>({ color: INK, size: 8 });
   const [colourOpen, setColourOpen] = useState(false);
   const colourButton = useRef<HTMLButtonElement>(null);
   // The tool in hand, the strokes the lasso picked, and the lasso's loop while it is drawn.
@@ -1129,9 +1126,9 @@ export function PhotoEditor({
     if (!p) return;
     e.preventDefault();
     e.currentTarget.setPointerCapture(e.pointerId);
-    const stroke: Stroke = { id: `s${(nextId.current += 1)}`, color: pen.color, width: (pen.size * INK_WIDTH[ink]) / scale, points: [p], tool: ink, opacity: pen.opacity };
+    const stroke: Stroke = { id: `s${(nextId.current += 1)}`, color: pen.color, width: (pen.size * INK_WIDTH[ink]) / scale, points: [p], tool: ink };
     live.current = { pointerId: e.pointerId, stroke };
-    if (redrawsWhole(ink, stroke.opacity)) paintLive(stroke);
+    if (redrawsWhole(ink)) paintLive(stroke);
     else paint((ctx) => paintPiece(ctx, stroke, 0));
     setStroking(true);
   };
@@ -1161,19 +1158,19 @@ export function PhotoEditor({
       if (Math.hypot(p.x - last.x, p.y - last.y) < gap) continue;
       pts.push(p);
       added = true;
-      if (!redrawsWhole(s.tool, s.opacity)) {
+      if (!redrawsWhole(s.tool)) {
         const k = pts.length - 1;
         paint((ctx) => paintPiece(ctx, s, k));
       }
     }
-    if (added && redrawsWhole(s.tool, s.opacity)) paintLive(s);
+    if (added && redrawsWhole(s.tool)) paintLive(s);
   };
   const endStroke = (e: ReactPointerEvent<HTMLDivElement>) => {
     const l = live.current;
     if (!l || l.pointerId !== e.pointerId) return;
     live.current = null;
     const s = l.stroke;
-    if (!redrawsWhole(s.tool, s.opacity) && s.points.length > 1) paint((ctx) => paintPiece(ctx, s, s.points.length - 1, true));
+    if (!redrawsWhole(s.tool) && s.points.length > 1) paint((ctx) => paintPiece(ctx, s, s.points.length - 1, true));
     setStroking(false);
     remember(snapshot("draw"));
     setMarks((m) => ({ ...m, strokes: [...m.strokes, s] }));
@@ -2018,10 +2015,8 @@ export function PhotoEditor({
                 {colourShown && (
                   <ColourPopover
                     value={pen.color}
-                    opacity={pen.opacity}
-                    labels={{ dialog: t("media.editor.colour"), hue: t("media.editor.hue"), transparency: t("media.editor.transparency") }}
+                    labels={{ dialog: t("media.editor.colour"), shade: t("media.editor.shade"), hue: t("media.editor.hue") }}
                     onPick={(color) => setPen((p) => ({ ...p, color }))}
-                    onOpacity={(opacity) => setPen((p) => ({ ...p, opacity }))}
                     onClose={closeColour}
                   />
                 )}
