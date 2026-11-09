@@ -102,31 +102,33 @@ async function spot(page, fx, fy) {
 
 const near = (rgb, target, tol = 40) => rgb.every((v, i) => Math.abs(v - target[i]) <= tol);
 const GREY = [128, 128, 128];
-const RED = [242, 7, 7];
-const BLUE = [7, 85, 241];
-const GREEN_INK = [7, 241, 46];
+const RED = [255, 0, 0];
+const BLUE = [0, 85, 255];
+const GREEN_INK = [0, 255, 43];
 // The text's green is the swatch's (the text colours are still the seven swatches).
 const GREEN = [47, 179, 109];
 
-// Picks a colour for the drawing: the colour wheel opens the popover, the hue slider sets the hue, a tap near the square's
-// top-right corner takes it to full strength, and Escape closes the popover again.
+// Picks a colour for the drawing: the colour wheel opens the popover, the rainbow slider sets the hue, and Escape closes the
+// popover again.
 async function pickColour(page, editor, hue) {
   await editor.getByRole("button", { name: "Colour", exact: true }).click();
   const pop = editor.getByRole("dialog", { name: "Colour", exact: true });
   await pop.getByRole("slider", { name: "Hue", exact: true }).evaluate((el, h) => {
-    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(el, String(h));
-    el.dispatchEvent(new Event("input", { bubbles: true }));
+    const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+    // A step away first, so the slider moves even when it already stands at this hue (as from black, at red).
+    for (const v of [(h + 1) % 360, h]) {
+      set.call(el, String(v));
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+    }
   }, hue);
-  const box = await pop.getByLabel("Shade and brightness", { exact: true }).boundingBox();
-  await page.mouse.click(box.x + box.width - 8, box.y + 8);
   await page.keyboard.press("Escape");
   await pop.waitFor({ state: "detached", timeout: T });
 }
-// Sets the pen's stroke size in the colour popover, then closes it.
-async function setPenSize(page, editor, size) {
+// Sets the ink's transparency (5 to 100 percent) in the colour popover, then closes it.
+async function setTransparency(page, editor, percent) {
   await editor.getByRole("button", { name: "Colour", exact: true }).click();
   const pop = editor.getByRole("dialog", { name: "Colour", exact: true });
-  await pop.getByRole("slider", { name: "Pen size", exact: true }).fill(String(size));
+  await pop.getByRole("slider", { name: "Transparency", exact: true }).fill(String(percent));
   await page.keyboard.press("Escape");
   await pop.waitFor({ state: "detached", timeout: T });
 }
@@ -185,7 +187,8 @@ try {
   log((await editor.getByRole("button", { name: "Close editor" }).count()) === 0 && (await editor.getByLabel("Caption", { exact: true }).count()) === 0, "Draw hides the main toolbar and the caption");
   await pickColour(A, editor, 0);
   log(near(await inkOf(editor), RED), "Red is picked", JSON.stringify(await inkOf(editor)));
-  await setPenSize(A, editor, 14);
+  // The pen's size is in the draw dock, under the tools.
+  await editor.getByRole("slider", { name: "Pen size", exact: true }).fill("14");
   log(near(await previewAt(A, 0.5, 0.3), GREY), "the picture is grey before drawing");
   await mouseLine(A, [0.2, 0.3], [0.8, 0.3]);
   log(near(await previewAt(A, 0.5, 0.3), RED), "a red line is on the picture where it was drawn", JSON.stringify(await previewAt(A, 0.5, 0.3)));
@@ -217,6 +220,21 @@ try {
   await kit.waitFor({ timeout: T });
   const pick = (name) => kit.getByRole("radio", { name, exact: true }).click();
   log((await kit.getByRole("radio").count()) === 5, "five drawing tools: pen, marker, highlighter, ruler, eraser");
+
+  // The transparency: the colour popover holds only the hue and the transparency, and at half a red line blends into the grey
+  // picture. Undo takes that line back, and the ink is solid again.
+  await pick("Pen");
+  await pickColour(A, editor, 0);
+  await wheel.click();
+  const pop = editor.getByRole("dialog", { name: "Colour", exact: true });
+  log((await pop.getByRole("slider").count()) === 2 && (await pop.getByRole("button").count()) === 0, "the colour popover holds only the hue and the transparency");
+  await pop.getByRole("slider", { name: "Transparency", exact: true }).fill("50");
+  await A.keyboard.press("Escape");
+  await pop.waitFor({ state: "detached", timeout: T });
+  await mouseLine(A, [0.2, 0.9], [0.8, 0.9]);
+  log(near(await previewAt(A, 0.5, 0.9), [191, 64, 64], 30), "a half-transparent red line blends into the picture", JSON.stringify(await previewAt(A, 0.5, 0.9)));
+  await editor.getByRole("button", { name: "Undo", exact: true }).click();
+  await setTransparency(A, editor, 100);
 
   await pick("Eraser");
   log(await wheel.isDisabled(), "the eraser has no colour to pick");
@@ -422,14 +440,11 @@ try {
     await rtlEditor.locator("[data-editor-tool=draw]").click();
     const done = await rtlEditor.locator("[data-editor-tool=done]").boundingBox();
     log(done.x + done.width / 2 < middle, "in Draw, Done is on the left", JSON.stringify(done));
-    // The pen's size is in the colour popover: open it to read its slider, then close it again.
-    // (The labels are in Arabic here, so the wheel and the popup are found by their attributes: the size is the popup's last slider.)
-    await rtlEditor.locator("[data-colour-toggle][aria-haspopup]").click();
-    const sizeSlider = rtlEditor.locator("div[role=dialog] input[type=range]").last();
+    // The pen's size is in the draw dock, under the tools: its track fills from the right. The labels are in Arabic here, so the
+    // slider is found by its place in the dock.
+    const sizeSlider = rtlEditor.locator("input[type=range]").first();
     const fill = await sizeSlider.evaluate((el) => el.style.background);
     log(fill.includes("270deg"), "the pen size fills from the right", fill);
-    await A.keyboard.press("Escape");
-    await A.waitForTimeout(250);
     await shot(A, "9-a-draw-arabic.png");
     await A.keyboard.press("Escape");
     await rtlEditor.locator("[data-editor-tool=close]").click();

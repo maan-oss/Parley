@@ -106,6 +106,8 @@ interface Stroke {
   width: number;
   points: Point[];
   tool?: InkTool;
+  // How see-through the ink is, from 0 to 1 (solid when left out, as strokes made before it had a transparency).
+  opacity?: number;
 }
 
 // Plain letters, letters on a box of colour, or letters outlined in a colour that shows on the photo.
@@ -200,9 +202,10 @@ const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v
 const clock = () => Date.now();
 const mid = (a: Point, b: Point): Point => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
 
-// Whether a kind of ink is drawn again whole while it is made, rather than piece by piece: a ruler changes shape as the
-// finger moves, and a highlighter is see-through, so pieces drawn one by one would show where they overlap.
-const redrawsWhole = (t?: InkTool) => t === "ruler" || t === "highlighter";
+// Whether a stroke is drawn again whole while it is made, rather than piece by piece: a ruler changes shape as the finger
+// moves, and a see-through stroke (a highlighter, or an ink with its transparency turned down) would show where its pieces
+// overlap.
+const redrawsWhole = (t?: InkTool, opacity = 1) => t === "ruler" || t === "highlighter" || opacity < 1;
 
 // How far a point of the photo is from one piece of a line (a segment between two points).
 function segmentDistance(p: Point, a: Point, b: Point): number {
@@ -331,8 +334,8 @@ function place(ctx: CanvasRenderingContext2D, w: number, h: number, bmp: ImageBi
 function strokeStyle(ctx: CanvasRenderingContext2D, s: Stroke) {
   ctx.strokeStyle = s.color;
   ctx.fillStyle = s.color;
-  // Set on every stroke, so a highlighter's see-through never leaks into the next thing drawn.
-  ctx.globalAlpha = s.tool === "highlighter" ? HIGHLIGHT_ALPHA : 1;
+  // Set on every stroke, so a see-through never leaks into the next thing drawn: a highlighter's, and an ink's transparency.
+  ctx.globalAlpha = (s.tool === "highlighter" ? HIGHLIGHT_ALPHA : 1) * (s.opacity ?? 1);
   ctx.lineWidth = s.width;
   ctx.lineCap = "round";
   ctx.lineJoin = "round";
@@ -657,10 +660,9 @@ export function PhotoEditor({
   // Draw: the pen is on, and a stroke is being drawn now. Text: a piece of text is being written.
   const [drawing, setDrawing] = useState(false);
   const [stroking, setStroking] = useState(false);
-  const [pen, setPen] = useState<{ color: string; size: number }>({ color: INK, size: 8 });
-  // The colour wheel opens the colour popover above the tools; the plus saves the colour in use to the popover's saved row.
+  // The ink's colour, its size, and how see-through it is (1 is solid). The colour wheel opens the colour popover above the tools.
+  const [pen, setPen] = useState<{ color: string; size: number; opacity: number }>({ color: INK, size: 8, opacity: 1 });
   const [colourOpen, setColourOpen] = useState(false);
-  const [savedColours, setSavedColours] = useState<string[]>([]);
   const colourButton = useRef<HTMLButtonElement>(null);
   // The tool in hand, the strokes the lasso picked, and the lasso's loop while it is drawn.
   const [brush, setBrush] = useState<DrawTool>("pen");
@@ -1056,11 +1058,6 @@ export function PhotoEditor({
     setColourOpen(false);
     if (viaKey) colourButton.current?.focus({ preventScroll: true });
   };
-  // The plus saves the colour in use, most recent first, and opens the popover so the saved colour can be seen.
-  const saveColour = () => {
-    setSavedColours((list) => [pen.color, ...list.filter((c) => c !== pen.color)].slice(0, 8));
-    setColourOpen(true);
-  };
   const finishDraw = useCallback(() => {
     setDrawing(false);
     setColourOpen(false);
@@ -1132,9 +1129,9 @@ export function PhotoEditor({
     if (!p) return;
     e.preventDefault();
     e.currentTarget.setPointerCapture(e.pointerId);
-    const stroke: Stroke = { id: `s${(nextId.current += 1)}`, color: pen.color, width: (pen.size * INK_WIDTH[ink]) / scale, points: [p], tool: ink };
+    const stroke: Stroke = { id: `s${(nextId.current += 1)}`, color: pen.color, width: (pen.size * INK_WIDTH[ink]) / scale, points: [p], tool: ink, opacity: pen.opacity };
     live.current = { pointerId: e.pointerId, stroke };
-    if (redrawsWhole(ink)) paintLive(stroke);
+    if (redrawsWhole(ink, stroke.opacity)) paintLive(stroke);
     else paint((ctx) => paintPiece(ctx, stroke, 0));
     setStroking(true);
   };
@@ -1164,19 +1161,19 @@ export function PhotoEditor({
       if (Math.hypot(p.x - last.x, p.y - last.y) < gap) continue;
       pts.push(p);
       added = true;
-      if (!redrawsWhole(s.tool)) {
+      if (!redrawsWhole(s.tool, s.opacity)) {
         const k = pts.length - 1;
         paint((ctx) => paintPiece(ctx, s, k));
       }
     }
-    if (added && redrawsWhole(s.tool)) paintLive(s);
+    if (added && redrawsWhole(s.tool, s.opacity)) paintLive(s);
   };
   const endStroke = (e: ReactPointerEvent<HTMLDivElement>) => {
     const l = live.current;
     if (!l || l.pointerId !== e.pointerId) return;
     live.current = null;
     const s = l.stroke;
-    if (!redrawsWhole(s.tool) && s.points.length > 1) paint((ctx) => paintPiece(ctx, s, s.points.length - 1, true));
+    if (!redrawsWhole(s.tool, s.opacity) && s.points.length > 1) paint((ctx) => paintPiece(ctx, s, s.points.length - 1, true));
     setStroking(false);
     remember(snapshot("draw"));
     setMarks((m) => ({ ...m, strokes: [...m.strokes, s] }));
@@ -1979,8 +1976,7 @@ export function PhotoEditor({
           ) : drawing ? (
             <Dock>
               {/* The tools and the colour wheel in one light capsule, as Markup has them: the tools rise out of its bottom edge,
-                  and the one in hand lifts straight up. The wheel opens the colour popover above the capsule; the plus saves the
-                  colour in use to the popover's saved row. */}
+                  and the one in hand lifts straight up. The wheel opens the colour popover above the capsule. */}
               <div className="relative w-full">
                 <div className="flex h-[104px] w-full items-start gap-2 overflow-hidden rounded-[30px] bg-[rgb(243_243_245/0.94)] px-3 pt-5 shadow-[0_10px_26px_-12px_rgb(0_0_0/0.7),inset_0_1px_0_rgb(255_255_255/0.9)] ring-1 ring-inset ring-white/70 md:h-[124px]">
                   <div role="radiogroup" aria-label={t("media.editor.tools")} className="flex h-full min-w-0 flex-1 items-start justify-evenly">
@@ -2018,54 +2014,28 @@ export function PhotoEditor({
                     style={{ background: "conic-gradient(#ff3b30, #ff9500, #ffcc00, #34c759, #5ac8fa, #007aff, #af52de, #ff2d55, #ff3b30)" }}
                   >
                     <span aria-hidden className="block size-full rounded-full ring-[2.5px] ring-white" style={{ background: pen.color }} />
-                  </button>
-                  <button
-                    type="button"
-                    data-colour-toggle
-                    aria-label={t("media.editor.addColour")}
-                    title={t("media.editor.addColour")}
-                    disabled={brush === "eraser"}
-                    onClick={saveColour}
-                    className="focus-light grid size-[38px] shrink-0 place-items-center self-center rounded-full bg-[rgb(206_206_210)] text-[rgb(38_38_42)] transition-transform hover:scale-105 active:scale-95 disabled:opacity-40 disabled:hover:scale-100 md:size-[42px]"
-                  >
-                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
-                      <path d="M12 5v14M5 12h14" />
-                    </svg>
-                  </button>
-                </div>
+                  </button>                </div>
                 {colourShown && (
                   <ColourPopover
                     value={pen.color}
-                    saved={savedColours}
-                    size={pen.size}
-                    sizeMin={PEN_MIN}
-                    sizeMax={PEN_MAX}
-                    rtl={rtl}
-                    labels={{
-                      dialog: t("media.editor.colour"),
-                      shade: t("media.editor.shade"),
-                      hue: t("media.editor.hue"),
-                      saved: t("media.editor.savedColours"),
-                      size: t("media.editor.penSize"),
-                    }}
+                    opacity={pen.opacity}
+                    labels={{ dialog: t("media.editor.colour"), hue: t("media.editor.hue"), transparency: t("media.editor.transparency") }}
                     onPick={(color) => setPen((p) => ({ ...p, color }))}
-                    onSize={(size) => setPen((p) => ({ ...p, size }))}
+                    onOpacity={(opacity) => setPen((p) => ({ ...p, opacity }))}
                     onClose={closeColour}
                   />
                 )}
               </div>
-              {/* The pens' stroke size is in the colour popover; the eraser has no popover, so its size sits here. */}
-              {brush === "eraser" && (
-                <SizeSlider
-                  label={t("media.editor.eraserSize")}
-                  value={pen.size}
-                  min={PEN_MIN}
-                  max={PEN_MAX}
-                  rtl={rtl}
-                  onChange={(size) => setPen((p) => ({ ...p, size }))}
-                  ends={[<StrokeIcon key="thin" />, <StrokeIcon key="thick" thick />]}
-                />
-              )}
+              {/* The stroke size sits under the tools for every ink and for the eraser: thin at the start, thick at the end. */}
+              <SizeSlider
+                label={brush === "eraser" ? t("media.editor.eraserSize") : t("media.editor.penSize")}
+                value={pen.size}
+                min={PEN_MIN}
+                max={PEN_MAX}
+                rtl={rtl}
+                onChange={(size) => setPen((p) => ({ ...p, size }))}
+                ends={[<StrokeIcon key="thin" />, <StrokeIcon key="thick" thick />]}
+              />
             </Dock>
           ) : (
             <>
