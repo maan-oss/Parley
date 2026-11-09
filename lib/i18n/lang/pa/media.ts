@@ -78,6 +78,7 @@ export const pa: Translation<typeof en> = {
   "editor.eraserSize": "ਇਰੇਜ਼ਰ ਦਾ ਆਕਾਰ",
   "editor.textSize": "ਟੈਕਸਟ ਦਾ ਆਕਾਰ",
   "editor.colour": "ਰੰਗ",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "ਚਿੱਟਾ",
   "editor.color.black": "ਕਾਲਾ",
   "editor.color.red": "ਲਾਲ",

@@ -78,6 +78,7 @@ export const ka: Translation<typeof en> = {
   "editor.eraserSize": "საშლელის ზომა",
   "editor.textSize": "ტექსტის ზომა",
   "editor.colour": "ფერი",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "თეთრი",
   "editor.color.black": "შავი",
   "editor.color.red": "წითელი",

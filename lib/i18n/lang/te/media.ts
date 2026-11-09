@@ -78,6 +78,7 @@ export const te: Translation<typeof en> = {
   "editor.eraserSize": "ఎరేజర్ పరిమాణం",
   "editor.textSize": "టెక్స్ట్ సైజ్",
   "editor.colour": "రంగు",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "తెలుపు",
   "editor.color.black": "నలుపు",
   "editor.color.red": "ఎరుపు",

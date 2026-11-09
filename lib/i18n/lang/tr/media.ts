@@ -78,6 +78,7 @@ export const tr: Translation<typeof en> = {
   "editor.eraserSize": "Silgi boyutu",
   "editor.textSize": "Metin boyutu",
   "editor.colour": "Renk",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "Beyaz",
   "editor.color.black": "Siyah",
   "editor.color.red": "Kırmızı",

@@ -78,6 +78,7 @@ export const de: Translation<typeof en> = {
   "editor.eraserSize": "Radierergröße",
   "editor.textSize": "Textgröße",
   "editor.colour": "Farbe",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "Weiß",
   "editor.color.black": "Schwarz",
   "editor.color.red": "Rot",

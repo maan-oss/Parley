@@ -78,6 +78,7 @@ export const id: Translation<typeof en> = {
   "editor.eraserSize": "Ukuran penghapus",
   "editor.textSize": "Ukuran teks",
   "editor.colour": "Warna",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "Putih",
   "editor.color.black": "Hitam",
   "editor.color.red": "Merah",

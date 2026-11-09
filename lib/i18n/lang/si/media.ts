@@ -78,6 +78,7 @@ export const si: Translation<typeof en> = {
   "editor.eraserSize": "මකනයේ ප්‍රමාණය",
   "editor.textSize": "පෙළේ ප්‍රමාණය",
   "editor.colour": "වර්ණය",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "සුදු",
   "editor.color.black": "කළු",
   "editor.color.red": "රතු",

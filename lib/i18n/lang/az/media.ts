@@ -78,6 +78,7 @@ export const az: Translation<typeof en> = {
   "editor.eraserSize": "Pozanın ölçüsü",
   "editor.textSize": "Mətn ölçüsü",
   "editor.colour": "Rəng",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "Ağ",
   "editor.color.black": "Qara",
   "editor.color.red": "Qırmızı",

@@ -78,6 +78,7 @@ export const zu: Translation<typeof en> = {
   "editor.eraserSize": "Usayizi wesisusi",
   "editor.textSize": "Usayizi wombhalo",
   "editor.colour": "Umbala",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "Mhlophe",
   "editor.color.black": "Mnyama",
   "editor.color.red": "Bomvu",

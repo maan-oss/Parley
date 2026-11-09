@@ -78,6 +78,7 @@ export const hu: Translation<typeof en> = {
   "editor.eraserSize": "Radír mérete",
   "editor.textSize": "Szövegméret",
   "editor.colour": "Szín",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "Fehér",
   "editor.color.black": "Fekete",
   "editor.color.red": "Piros",

@@ -78,6 +78,7 @@ export const ta: Translation<typeof en> = {
   "editor.eraserSize": "அழிப்பான் அளவு",
   "editor.textSize": "உரை அளவு",
   "editor.colour": "நிறம்",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "வெள்ளை",
   "editor.color.black": "கருப்பு",
   "editor.color.red": "சிவப்பு",

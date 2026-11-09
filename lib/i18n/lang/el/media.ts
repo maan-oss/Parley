@@ -78,6 +78,7 @@ export const el: Translation<typeof en> = {
   "editor.eraserSize": "Μέγεθος γόμας",
   "editor.textSize": "Μέγεθος κειμένου",
   "editor.colour": "Χρώμα",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "Λευκό",
   "editor.color.black": "Μαύρο",
   "editor.color.red": "Κόκκινο",

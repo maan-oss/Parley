@@ -78,6 +78,7 @@ export const uz: Translation<typeof en> = {
   "editor.eraserSize": "O‘chirg‘ich o‘lchami",
   "editor.textSize": "Matn o‘lchami",
   "editor.colour": "Rang",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "Oq",
   "editor.color.black": "Qora",
   "editor.color.red": "Qizil",

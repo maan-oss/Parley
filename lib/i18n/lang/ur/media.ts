@@ -78,6 +78,7 @@ export const ur: Translation<typeof en> = {
   "editor.eraserSize": "ربڑ کا سائز",
   "editor.textSize": "متن کا سائز",
   "editor.colour": "رنگ",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "سفید",
   "editor.color.black": "سیاہ",
   "editor.color.red": "سرخ",

@@ -87,6 +87,7 @@ export const be: Translation<typeof en> = {
   "editor.eraserSize": "Памер гумкі",
   "editor.textSize": "Памер тэксту",
   "editor.colour": "Колер",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "Белы",
   "editor.color.black": "Чорны",
   "editor.color.red": "Чырвоны",

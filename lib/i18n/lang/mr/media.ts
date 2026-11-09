@@ -78,6 +78,7 @@ export const mr: Translation<typeof en> = {
   "editor.eraserSize": "खोडरबरचा आकार",
   "editor.textSize": "मजकुराचा आकार",
   "editor.colour": "रंग",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "पांढरा",
   "editor.color.black": "काळा",
   "editor.color.red": "लाल",

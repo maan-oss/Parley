@@ -10,7 +10,6 @@ const TINT: Partial<Record<DrawArtKind, string>> = {
   pen: `${BASE}/pen-tint.png`,
   marker: `${BASE}/marker-tint.png`,
   highlighter: `${BASE}/highlighter-tint.png`,
-  lasso: `${BASE}/lasso-tint.png`,
 };
 
 export function DrawToolArt({ kind, ink, on }: { kind: DrawArtKind; ink: string; on: boolean }) {

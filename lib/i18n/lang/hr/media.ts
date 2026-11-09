@@ -81,6 +81,7 @@ export const hr: Translation<typeof en> = {
   "editor.eraserSize": "Veličina gumice",
   "editor.textSize": "Veličina teksta",
   "editor.colour": "Boja",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "Bijela",
   "editor.color.black": "Crna",
   "editor.color.red": "Crvena",

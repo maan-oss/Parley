@@ -78,6 +78,7 @@ export const et: Translation<typeof en> = {
   "editor.eraserSize": "Kustutuskummi suurus",
   "editor.textSize": "Teksti suurus",
   "editor.colour": "Värv",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "Valge",
   "editor.color.black": "Must",
   "editor.color.red": "Punane",

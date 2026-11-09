@@ -84,6 +84,7 @@ export const pl: Translation<typeof en> = {
   "editor.eraserSize": "Rozmiar gumki",
   "editor.textSize": "Rozmiar tekstu",
   "editor.colour": "Kolor",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "Biały",
   "editor.color.black": "Czarny",
   "editor.color.red": "Czerwony",

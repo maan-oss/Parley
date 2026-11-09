@@ -78,6 +78,7 @@ export const ca: Translation<typeof en> = {
   "editor.eraserSize": "Mida de la goma",
   "editor.textSize": "Mida del text",
   "editor.colour": "Color",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "Blanc",
   "editor.color.black": "Negre",
   "editor.color.red": "Vermell",

@@ -78,6 +78,7 @@ export const fi: Translation<typeof en> = {
   "editor.eraserSize": "Pyyhekumin koko",
   "editor.textSize": "Tekstin koko",
   "editor.colour": "Väri",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "Valkoinen",
   "editor.color.black": "Musta",
   "editor.color.red": "Punainen",

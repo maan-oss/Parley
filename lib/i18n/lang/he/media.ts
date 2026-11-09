@@ -78,6 +78,7 @@ export const he: Translation<typeof en> = {
   "editor.eraserSize": "גודל המחק",
   "editor.textSize": "גודל טקסט",
   "editor.colour": "צבע",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "לבן",
   "editor.color.black": "שחור",
   "editor.color.red": "אדום",

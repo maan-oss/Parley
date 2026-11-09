@@ -84,6 +84,7 @@ export const sl: Translation<typeof en> = {
   "editor.eraserSize": "Velikost radirke",
   "editor.textSize": "Velikost besedila",
   "editor.colour": "Barva",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "Bela",
   "editor.color.black": "Črna",
   "editor.color.red": "Rdeča",

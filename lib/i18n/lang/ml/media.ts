@@ -78,6 +78,7 @@ export const ml: Translation<typeof en> = {
   "editor.eraserSize": "ഇറേസറിന്റെ വലുപ്പം",
   "editor.textSize": "ടെക്സ്റ്റിന്റെ വലുപ്പം",
   "editor.colour": "നിറം",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "വെള്ള",
   "editor.color.black": "കറുപ്പ്",
   "editor.color.red": "ചുവപ്പ്",

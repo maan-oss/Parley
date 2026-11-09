@@ -78,6 +78,7 @@ export const sv: Translation<typeof en> = {
   "editor.eraserSize": "Suddgummits storlek",
   "editor.textSize": "Textstorlek",
   "editor.colour": "Färg",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "Vit",
   "editor.color.black": "Svart",
   "editor.color.red": "Röd",

@@ -78,6 +78,7 @@ export const gu: Translation<typeof en> = {
   "editor.eraserSize": "ઇરેઝરનું કદ",
   "editor.textSize": "ટેક્સ્ટનું કદ",
   "editor.colour": "રંગ",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "સફેદ",
   "editor.color.black": "કાળો",
   "editor.color.red": "લાલ",

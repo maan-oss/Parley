@@ -81,6 +81,7 @@ export const lv: Translation<typeof en> = {
   "editor.eraserSize": "Dzēšgumijas izmērs",
   "editor.textSize": "Teksta izmērs",
   "editor.colour": "Krāsa",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "Balts",
   "editor.color.black": "Melns",
   "editor.color.red": "Sarkans",

@@ -78,6 +78,7 @@ export const ky: Translation<typeof en> = {
   "editor.eraserSize": "Өчүргүчтүн өлчөмү",
   "editor.textSize": "Текст өлчөмү",
   "editor.colour": "Түс",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "Ак",
   "editor.color.black": "Кара",
   "editor.color.red": "Кызыл",

@@ -78,6 +78,7 @@ export const vi: Translation<typeof en> = {
   "editor.eraserSize": "Kích thước tẩy",
   "editor.textSize": "Cỡ chữ",
   "editor.colour": "Màu",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "Trắng",
   "editor.color.black": "Đen",
   "editor.color.red": "Đỏ",

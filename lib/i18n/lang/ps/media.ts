@@ -78,6 +78,7 @@ export const ps: Translation<typeof en> = {
   "editor.eraserSize": "د پاکوونکي اندازه",
   "editor.textSize": "د متن اندازه",
   "editor.colour": "رنګ",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "سپین",
   "editor.color.black": "تور",
   "editor.color.red": "سور",

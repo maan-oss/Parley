@@ -87,6 +87,7 @@ export const ar: Translation<typeof en> = {
   "editor.eraserSize": "حجم الممحاة",
   "editor.textSize": "حجم النص",
   "editor.colour": "اللون",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "أبيض",
   "editor.color.black": "أسود",
   "editor.color.red": "أحمر",

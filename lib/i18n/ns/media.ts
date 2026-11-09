@@ -87,6 +87,7 @@ export const en = {
   "editor.eraserSize": "Eraser size",
   "editor.textSize": "Text size",
   "editor.colour": "Colour",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "White",
   "editor.color.black": "Black",
   "editor.color.red": "Red",

@@ -85,6 +85,7 @@ export const it: Translation<typeof en> = {
   "editor.eraserSize": "Dimensione gomma",
   "editor.textSize": "Dimensione del testo",
   "editor.colour": "Colore",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "Bianco",
   "editor.color.black": "Nero",
   "editor.color.red": "Rosso",

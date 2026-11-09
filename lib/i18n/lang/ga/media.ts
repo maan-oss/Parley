@@ -87,6 +87,7 @@ export const ga: Translation<typeof en> = {
   "editor.eraserSize": "Méid an scriosáin",
   "editor.textSize": "Méid téacs",
   "editor.colour": "Dath",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "Bán",
   "editor.color.black": "Dubh",
   "editor.color.red": "Dearg",

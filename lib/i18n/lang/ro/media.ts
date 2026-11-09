@@ -81,6 +81,7 @@ export const ro: Translation<typeof en> = {
   "editor.eraserSize": "Dimensiunea radierei",
   "editor.textSize": "Mărimea textului",
   "editor.colour": "Culoare",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "Alb",
   "editor.color.black": "Negru",
   "editor.color.red": "Roșu",

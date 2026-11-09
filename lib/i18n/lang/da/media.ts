@@ -78,6 +78,7 @@ export const da: Translation<typeof en> = {
   "editor.eraserSize": "Størrelse på viskelæder",
   "editor.textSize": "Tekststørrelse",
   "editor.colour": "Farve",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "Hvid",
   "editor.color.black": "Sort",
   "editor.color.red": "Rød",

@@ -78,6 +78,7 @@ export const nl: Translation<typeof en> = {
   "editor.eraserSize": "Gumgrootte",
   "editor.textSize": "Tekstgrootte",
   "editor.colour": "Kleur",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "Wit",
   "editor.color.black": "Zwart",
   "editor.color.red": "Rood",

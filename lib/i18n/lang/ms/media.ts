@@ -78,6 +78,7 @@ export const ms: Translation<typeof en> = {
   "editor.eraserSize": "Saiz pemadam",
   "editor.textSize": "Saiz teks",
   "editor.colour": "Warna",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "Putih",
   "editor.color.black": "Hitam",
   "editor.color.red": "Merah",

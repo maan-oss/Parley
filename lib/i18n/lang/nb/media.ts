@@ -78,6 +78,7 @@ export const nb: Translation<typeof en> = {
   "editor.eraserSize": "Viskelærstørrelse",
   "editor.textSize": "Tekststørrelse",
   "editor.colour": "Farge",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "Hvit",
   "editor.color.black": "Svart",
   "editor.color.red": "Rød",

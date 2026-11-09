@@ -78,6 +78,7 @@ export const sw: Translation<typeof en> = {
   "editor.eraserSize": "Ukubwa wa kifutio",
   "editor.textSize": "Ukubwa wa maandishi",
   "editor.colour": "Rangi",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "Nyeupe",
   "editor.color.black": "Nyeusi",
   "editor.color.red": "Nyekundu",

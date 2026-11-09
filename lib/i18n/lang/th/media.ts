@@ -78,6 +78,7 @@ export const th: Translation<typeof en> = {
   "editor.eraserSize": "ขนาดยางลบ",
   "editor.textSize": "ขนาดตัวอักษร",
   "editor.colour": "สี",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "ขาว",
   "editor.color.black": "ดำ",
   "editor.color.red": "แดง",

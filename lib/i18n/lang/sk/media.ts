@@ -81,6 +81,7 @@ export const sk: Translation<typeof en> = {
   "editor.eraserSize": "Veľkosť gumy",
   "editor.textSize": "Veľkosť textu",
   "editor.colour": "Farba",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "Biela",
   "editor.color.black": "Čierna",
   "editor.color.red": "Červená",

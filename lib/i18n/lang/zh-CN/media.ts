@@ -78,6 +78,7 @@ export const zhCN: Translation<typeof en> = {
   "editor.eraserSize": "橡皮擦大小",
   "editor.textSize": "文字大小",
   "editor.colour": "颜色",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "白色",
   "editor.color.black": "黑色",
   "editor.color.red": "红色",

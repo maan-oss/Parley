@@ -78,6 +78,7 @@ export const ha: Translation<typeof en> = {
   "editor.eraserSize": "Girman gogewa",
   "editor.textSize": "Girman rubutu",
   "editor.colour": "Launi",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "Fari",
   "editor.color.black": "Baƙi",
   "editor.color.red": "Ja",

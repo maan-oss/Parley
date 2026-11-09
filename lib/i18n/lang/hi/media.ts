@@ -78,6 +78,7 @@ export const hi: Translation<typeof en> = {
   "editor.eraserSize": "रबर का साइज़",
   "editor.textSize": "टेक्स्ट का साइज़",
   "editor.colour": "रंग",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "सफ़ेद",
   "editor.color.black": "काला",
   "editor.color.red": "लाल",

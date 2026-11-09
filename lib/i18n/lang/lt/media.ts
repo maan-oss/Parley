@@ -80,6 +80,7 @@ export const lt: Translation<typeof en> = {
   "editor.eraserSize": "Trintuko dydis",
   "editor.textSize": "Teksto dydis",
   "editor.colour": "Spalva",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "Balta",
   "editor.color.black": "Juoda",
   "editor.color.red": "Raudona",

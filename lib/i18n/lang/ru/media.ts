@@ -78,6 +78,7 @@ export const ru: Translation<typeof en> = {
   "editor.eraserSize": "Размер ластика",
   "editor.textSize": "Размер текста",
   "editor.colour": "Цвет",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "Белый",
   "editor.color.black": "Чёрный",
   "editor.color.red": "Красный",

@@ -78,6 +78,7 @@ export const bn: Translation<typeof en> = {
   "editor.eraserSize": "ইরেজারের মাপ",
   "editor.textSize": "লেখার আকার",
   "editor.colour": "রং",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "সাদা",
   "editor.color.black": "কালো",
   "editor.color.red": "লাল",

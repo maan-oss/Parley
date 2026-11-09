@@ -78,6 +78,7 @@ export const es: Translation<typeof en> = {
   "editor.eraserSize": "Tamaño del borrador",
   "editor.textSize": "Tamaño del texto",
   "editor.colour": "Color",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "Blanco",
   "editor.color.black": "Negro",
   "editor.color.red": "Rojo",

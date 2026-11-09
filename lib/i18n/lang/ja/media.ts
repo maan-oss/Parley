@@ -78,6 +78,7 @@ export const ja: Translation<typeof en> = {
   "editor.eraserSize": "消しゴムのサイズ",
   "editor.textSize": "文字サイズ",
   "editor.colour": "色",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "白",
   "editor.color.black": "黒",
   "editor.color.red": "赤",

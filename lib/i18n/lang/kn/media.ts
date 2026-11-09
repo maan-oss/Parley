@@ -78,6 +78,7 @@ export const kn: Translation<typeof en> = {
   "editor.eraserSize": "ಎರೇಸರ್ ಗಾತ್ರ",
   "editor.textSize": "ಪಠ್ಯ ಗಾತ್ರ",
   "editor.colour": "ಬಣ್ಣ",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "ಬಿಳಿ",
   "editor.color.black": "ಕಪ್ಪು",
   "editor.color.red": "ಕೆಂಪು",

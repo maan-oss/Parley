@@ -84,6 +84,7 @@ export const uk: Translation<typeof en> = {
   "editor.eraserSize": "Розмір гумки",
   "editor.textSize": "Розмір тексту",
   "editor.colour": "Колір",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "Білий",
   "editor.color.black": "Чорний",
   "editor.color.red": "Червоний",

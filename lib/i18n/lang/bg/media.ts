@@ -78,6 +78,7 @@ export const bg: Translation<typeof en> = {
   "editor.eraserSize": "Размер на гумата",
   "editor.textSize": "Размер на текста",
   "editor.colour": "Цвят",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "Бял",
   "editor.color.black": "Черен",
   "editor.color.red": "Червен",

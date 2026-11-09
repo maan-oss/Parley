@@ -78,6 +78,7 @@ export const fil: Translation<typeof en> = {
   "editor.eraserSize": "Laki ng pambura",
   "editor.textSize": "Laki ng teksto",
   "editor.colour": "Kulay",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "Puti",
   "editor.color.black": "Itim",
   "editor.color.red": "Pula",

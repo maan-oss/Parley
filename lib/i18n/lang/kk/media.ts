@@ -78,6 +78,7 @@ export const kk: Translation<typeof en> = {
   "editor.eraserSize": "Өшіргіш өлшемі",
   "editor.textSize": "Мәтін өлшемі",
   "editor.colour": "Түс",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "Ақ",
   "editor.color.black": "Қара",
   "editor.color.red": "Қызыл",

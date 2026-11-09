@@ -78,6 +78,7 @@ export const fa: Translation<typeof en> = {
   "editor.eraserSize": "اندازه پاک‌کن",
   "editor.textSize": "اندازه متن",
   "editor.colour": "رنگ",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "سفید",
   "editor.color.black": "مشکی",
   "editor.color.red": "قرمز",

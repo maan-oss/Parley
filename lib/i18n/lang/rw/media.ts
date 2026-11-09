@@ -78,6 +78,7 @@ export const rw: Translation<typeof en> = {
   "editor.eraserSize": "Ingano y’igisiba",
   "editor.textSize": "Ingano y’inyandiko",
   "editor.colour": "Ibara",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "Umweru",
   "editor.color.black": "Umukara",
   "editor.color.red": "Umutuku",

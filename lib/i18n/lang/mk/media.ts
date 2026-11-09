@@ -78,6 +78,7 @@ export const mk: Translation<typeof en> = {
   "editor.eraserSize": "Големина на гумичката",
   "editor.textSize": "Големина на текстот",
   "editor.colour": "Боја",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "Бела",
   "editor.color.black": "Црна",
   "editor.color.red": "Црвена",

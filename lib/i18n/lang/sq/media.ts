@@ -78,6 +78,7 @@ export const sq: Translation<typeof en> = {
   "editor.eraserSize": "Madhësia e gomës",
   "editor.textSize": "Madhësia e tekstit",
   "editor.colour": "Ngjyra",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "E bardhë",
   "editor.color.black": "E zezë",
   "editor.color.red": "E kuqe",

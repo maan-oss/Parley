@@ -78,6 +78,7 @@ export const lo: Translation<typeof en> = {
   "editor.eraserSize": "ຂະໜາດຢາງລຶບ",
   "editor.textSize": "ຂະໜາດຕົວໜັງສື",
   "editor.colour": "ສີ",
+  "editor.addColour": "Pick any colour",
   "editor.color.white": "ສີຂາວ",
   "editor.color.black": "ສີດຳ",
   "editor.color.red": "ສີແດງ",
