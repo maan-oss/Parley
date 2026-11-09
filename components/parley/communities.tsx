@@ -343,7 +343,7 @@ function CommunityDetail({ id }: { id: string }) {
             <Row icon={LogOut} title={t("groups.community.leaveTitle")} danger chevron={false} onClick={() => setConfirmLeave(true)} />
           </UiGroup>
         ) : (
-          <Button className="w-full" onClick={() => void joinCommunity(community.id, true).then(sync)}>
+          <Button variant="glass" className="w-full" onClick={() => void joinCommunity(community.id, true).then(sync)}>
             {t("groups.community.join")}
           </Button>
         )}
