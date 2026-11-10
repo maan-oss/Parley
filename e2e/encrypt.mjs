@@ -389,6 +389,8 @@ let mediaId = null;
 await check("Ben sees the photo, decrypted, as an image", (async () => {
   const img = thread(B).locator("img[src^='/media/']").last();
   await img.waitFor({ state: "visible", timeout: T });
+  // Photos in a thread load lazily: a picture away from the screen is not fetched until it is scrolled to, as it would be for a reader.
+  await img.scrollIntoViewIfNeeded();
   mediaId = (await img.getAttribute("src")).split("/media/")[1]?.split(/[?#]/)[0] ?? null;
   await B.waitForFunction((el) => el.complete && el.naturalWidth > 0, await img.elementHandle(), { timeout: T });
   const size = await img.evaluate((el) => `${el.naturalWidth}x${el.naturalHeight}`);

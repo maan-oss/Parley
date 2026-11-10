@@ -21,14 +21,16 @@ if (!fs.existsSync(CLIP)) {
     process.exit(0);
   }
 }
-// About 5 MB: noise keeps the encoder from squeezing it small. And one over the 4 GB limit (MAX_FILE_GB in lib/e2e/chunks.ts).
+// About 5 MB of ordinary footage (a moving test picture, 5 Mbps), which a phone or a browser's encoder makes much smaller.
+// Pure noise is not used: a software encoder in headless Chromium ignores its bitrate on noise and comes out bigger. And one
+// over the 4 GB limit (MAX_FILE_GB in lib/e2e/chunks.ts).
 const MB = 1024 * 1024;
 const LIMIT = 4 * 1024 * MB;
 const BIG = process.env.BIG_CLIP ?? path.join(OUT, "clip-5mb.webm");
 const HUGE = path.join(OUT, "clip-over-2gb.webm");
-const makeNoisy = (file, size, seconds, rate) =>
-  execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-f", "lavfi", "-i", `testsrc2=duration=${seconds}:size=${size}:rate=30,noise=alls=40:allf=t`, "-c:v", "libvpx", "-b:v", rate, "-deadline", "realtime", "-cpu-used", "8", file]);
-if (!fs.existsSync(BIG)) makeNoisy(BIG, "960x540", 8, "5M");
+const makeClip = (file, size, seconds, rate) =>
+  execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-f", "lavfi", "-i", `testsrc2=duration=${seconds}:size=${size}:rate=30`, "-c:v", "libvpx", "-b:v", rate, "-deadline", "realtime", "-cpu-used", "8", file]);
+if (!fs.existsSync(BIG)) makeClip(BIG, "960x540", 8, "5M");
 // A file just over the limit, sparse so nothing of it is written: the size is all that's checked before anything is sent.
 if (!fs.existsSync(HUGE) || fs.statSync(HUGE).size <= LIMIT) {
   fs.writeFileSync(HUGE, Buffer.alloc(0));
@@ -159,7 +161,8 @@ try {
     const plain = total - 16 * parts;
     const sealed = plain + 16 * Math.ceil(plain / PART);
     log(total === sealed && plain > 0, "the server holds every byte of it, encrypted in parts", `${total} bytes for ${plain}`);
-    // Pure noise is the worst case for an encoder (nothing repeats), so this only asks that it came out smaller.
+    // Ordinary footage at 5 Mbps should come out at the standard rate (about 1.2 Mbps), so this asks only that it came out
+    // clearly smaller, not an exact size.
     log(plain < bigSize * 0.9, "and it went made smaller, in standard quality", `${(bigSize / MB).toFixed(2)} MB → ${(plain / MB).toFixed(2)} MB`);
   }
   await B.screenshot({ path: path.join(OUT, "5-b-big-playing.png") });

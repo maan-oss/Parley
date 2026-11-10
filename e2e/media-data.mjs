@@ -61,8 +61,10 @@ if (!fs.existsSync(CLIP)) {
     "-c:v", "libvpx", "-b:v", "8M", "-deadline", "realtime", "-cpu-used", "8", "-c:a", "libopus", "-b:a", "128k", CLIP]);
 }
 // The same as H.264, which this test browser (Chromium without its licensed codecs) can't read: it goes as it is.
-const H264 = path.join(OUT, "clip-h264.mp4");
-if (!fs.existsSync(H264)) ff(["-f", "lavfi", "-i", "testsrc2=duration=3:size=1280x720:rate=30", "-c:v", "libx264", "-preset", "veryfast", "-b:v", "6M", "-pix_fmt", "yuv420p", H264]);
+// A clip the browser can't read: MPEG-4 Part 2, which WebCodecs can't decode. (H.264 is readable in Chrome, so such a clip is
+// made smaller instead; see the video checks.)
+const UNREADABLE = path.join(OUT, "clip-mpeg4.mp4");
+if (!fs.existsSync(UNREADABLE)) ff(["-f", "lavfi", "-i", "testsrc2=duration=3:size=1280x720:rate=30", "-c:v", "mpeg4", "-b:v", "6M", "-pix_fmt", "yuv420p", UNREADABLE]);
 // A camera-sized photo: 3000 × 2000 with fine detail.
 const PHOTO = path.join(OUT, "photo-3000.jpg");
 if (!fs.existsSync(PHOTO)) ff(["-f", "lavfi", "-i", "testsrc2=size=3000x2000,noise=alls=10:allf=t", "-frames:v", "1", "-q:v", "3", PHOTO]);
@@ -295,10 +297,10 @@ try {
   });
 
   // ===== Video: one the browser can't read goes as it is =====
-  await check("a clip this browser can't read (H.264 here) goes as it is, within the limit", async () => {
-    const bytes = fs.statSync(H264).size;
+  await check("a clip this browser can't read (MPEG-4 here) goes as it is, within the limit", async () => {
+    const bytes = fs.statSync(UNREADABLE).size;
     const n = await bubbles(A);
-    await sendClip(H264, { estimate: false });
+    await sendClip(UNREADABLE, { estimate: false });
     const id = await waitSent(A, n);
     const size = await plainSize(A, await fileOf(A, id));
     if (size !== bytes) throw new Error(`${size} of ${bytes}`);

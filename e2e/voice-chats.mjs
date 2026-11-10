@@ -238,9 +238,13 @@ try {
   });
 
   await check("live captions are offered only where the browser recognizes speech on the device", async () => {
+    // The app asks the browser about on-device speech only where that is safe: a headless browser (or a WebView) answers
+    // with a crash, so there captions are not offered (components/parley/transcript.ts, canAskOnDevice). The test follows the same rule.
     const local = await A.evaluate(() => {
       const R = window.SpeechRecognition ?? window.webkitSpeechRecognition;
-      return !!R && typeof R.available === "function" && typeof R.install === "function" && "processLocally" in R.prototype;
+      if (!(!!R && typeof R.available === "function" && typeof R.install === "function" && "processLocally" in R.prototype)) return false;
+      const native = /\[native code\]/.test(Function.prototype.toString.call(R.available));
+      return !native || !/HeadlessChrome|; wv\)/.test(navigator.userAgent);
     });
     const toggle = dock(A).getByRole("button", { name: "Turn on live captions", exact: true });
     const shown = (await toggle.count()) > 0;

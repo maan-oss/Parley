@@ -102,10 +102,30 @@ async function forwardFrom(page, text) {
   await sheet(page).waitFor({ timeout: T });
 }
 
+// The chat's messages load in steps: until the count of bubbles holding `text` stops changing, the newest copy may not be
+// on the screen yet, and forwarding the one before it would count wrongly.
+async function settled(page, text) {
+  const shown = () => page.locator("[data-bubble]").filter({ hasText: text }).count();
+  let last = -1;
+  let since = Date.now();
+  const until = Date.now() + 15000;
+  while (Date.now() < until) {
+    const n = await shown();
+    if (n !== last) {
+      last = n;
+      since = Date.now();
+    } else if (Date.now() - since >= 1500 && n > 0) {
+      return;
+    }
+    await page.waitForTimeout(250);
+  }
+}
+
 // Forwards the newest bubble holding `text` to one chat, and waits for it to go.
 async function forwardOnce(page, chatUrl, text, to) {
   await page.goto(chatUrl);
   await bubble(page, text).waitFor({ timeout: T });
+  await settled(page, text);
   await forwardFrom(page, text);
   await row(page, to).click();
   await sheet(page).getByRole("button", { name: "Send", exact: true }).click();
@@ -256,8 +276,10 @@ try {
   const popup = ctxs[CY.handle].waitForEvent("page", { timeout: T });
   await ask.getByRole("button", { name: "Search", exact: true }).click();
   const tab = await popup;
+  // The new tab starts blank and then goes to the search: wait for it to get there before reading its address.
+  await tab.waitForURL((u) => u.hostname === "www.google.com", { timeout: T }).catch(() => {});
   await tab.waitForLoadState("domcontentloaded").catch(() => {});
-  const url = new URL(tab.url());
+  const url = new URL(tab.url() || "about:blank");
   log(url.hostname === "www.google.com" && url.searchParams.get("q") === NEWS, "the search opens in a new tab with the message's words", tab.url());
   await tab.close();
 

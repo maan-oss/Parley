@@ -299,8 +299,17 @@ try {
   // Cleo sees it on Sam's profile.
   await C.goto(`${cleoChat}/info`);
   await check("Cleo sees the item in Sam's catalogue", C.locator(`[data-catalogue-item="${ITEM}"]`).waitFor({ timeout: T }));
-  await C.locator(`[data-catalogue-item="${ITEM}"]`).click();
-  await check("opening it shows its price", C.locator("[data-item-sheet]").getByText("₹40", { exact: false }).first().waitFor({ timeout: T }));
+  // The tile fades in when the catalogue opens: tap it once it is fully there.
+  await C.waitForFunction((n) => { const el = document.querySelector(`[data-catalogue-item="${n}"]`); return !!el && getComputedStyle(el.closest("li")).opacity === "1"; }, ITEM, { timeout: T });
+  await C.waitForTimeout(1000);
+  // Open the sheet. It covers the tile once open, so tap again only while it is still shut (a first tap sometimes lands before the tile is ready).
+  for (let tries = 0; tries < 3; tries++) {
+    if ((await C.locator("[data-item-sheet]").count()) > 0) break;
+    await C.locator(`[data-catalogue-item="${ITEM}"]`).click({ timeout: 5000 }).catch(() => {});
+    if (await C.locator("[data-item-sheet]").waitFor({ timeout: 4000 }).then(() => true, () => false)) break;
+  }
+  // Rupees print as ₹40.00 in most locales and as INR 40.00 in some (en-AU): either is the price of 40 rupees.
+  await check("opening it shows its price", C.locator("[data-item-sheet]").getByText(/(₹|INR)\s?40(\.00)?(?!\d)/).first().waitFor({ timeout: T }));
   await C.locator("[data-item-sheet]").getByRole("button", { name: "Ask about this", exact: true }).click();
   await C.waitForURL(/\/chats\/[^/?]+$/, { timeout: T });
   await check("Ask about this opens the chat with the item over the box", C.locator("[data-ask-bar]").filter({ hasText: ITEM }).waitFor({ timeout: T }));

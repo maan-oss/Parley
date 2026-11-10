@@ -143,10 +143,13 @@ const textMarks = (page) => page.locator("[data-text-mark]");
 
 // The received photo's pixels at spots given as shares of its size.
 async function receivedAt(page, rowText, spots) {
-  const img = page.locator("div[id^='m-']").filter({ hasText: rowText }).last().locator("img").first();
-  await img.waitFor({ timeout: T });
-  await page.waitForFunction((el) => el.complete && el.naturalWidth > 0, await img.elementHandle(), { timeout: T });
-  return img.evaluate((el, spots) => {
+  const row = page.locator("div[id^='m-']").filter({ hasText: rowText }).last();
+  await row.locator("img").first().waitFor({ timeout: T });
+  // The bubble shows a tiny blur-up thumbnail until the photo itself has loaded (BlurThumb in messages.tsx): wait for
+  // a picture that is the photo's own size, then read that one, not the thumbnail.
+  await page.waitForFunction((r) => [...r.querySelectorAll("img")].some((i) => i.complete && i.naturalWidth >= 400), await row.elementHandle(), { timeout: T });
+  return row.evaluate((r, spots) => {
+    const el = [...r.querySelectorAll("img")].filter((i) => i.complete).sort((a, b) => b.naturalWidth - a.naturalWidth)[0];
     const c = document.createElement("canvas");
     c.width = el.naturalWidth;
     c.height = el.naturalHeight;

@@ -142,7 +142,12 @@ await check("the second device shows the three earlier texts within 40 seconds, 
   await C.goto(directUrl);
   await composer(C).waitFor({ timeout: T });
   for (const text of [WORDS.first, WORDS.second, WORDS.reply]) {
-    await thread(C).getByText(text, { exact: false }).first().waitFor({ timeout: SHARED });
+    await thread(C).getByText(text, { exact: false }).first().waitFor({ timeout: SHARED }).catch(async (err) => {
+      // On a miss, show what the second device's thread holds, so a slow sync can be told from a stuck one.
+      const shown = await thread(C).innerText({ timeout: 5000 }).catch(() => "(no thread text)");
+      console.log(`DIAG second device thread when "${text}" missed: ${shown.slice(0, 900).replace(/\s+/g, " ")}`);
+      throw err;
+    });
   }
   const waiting = await thread(C).getByText(WAITING, { exact: false }).count();
   if (waiting) throw new Error(`${waiting} message(s) still say "${WAITING}"`);
