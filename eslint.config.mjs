@@ -26,6 +26,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Local working files (git-excluded, from earlier sessions): scripts and captures, not source.
+    "scratchpad/**",
     // Native app projects (Capacitor): their build output and copied web files are generated, not source.
     "android/**",
     "ios/**",

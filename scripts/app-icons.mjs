@@ -17,7 +17,6 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..")
 const file = (p) => path.join(ROOT, p);
 const VIEW = 1024;
 // The mark's own bounds in the path's coordinates (measured from public/icon.svg): 462 × 525, centred on (232.5, 264.5).
-const MARK_W = 462;
 const MARK_H = 525;
 const MARK_CX = 232.5;
 const MARK_CY = 264.5;

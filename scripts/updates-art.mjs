@@ -5,7 +5,6 @@
 //   node scripts/updates-art.mjs
 //
 // The glyph is drawn on a 24-unit grid; here it is scaled 18 times and centred on (240, 240), a 480 px picture.
-import fs from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
 
