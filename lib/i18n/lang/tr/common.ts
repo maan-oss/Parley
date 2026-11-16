@@ -113,7 +113,6 @@ export const tr: Translation<typeof en> = {
   "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "Sayfa bulunamadı",
   "notFound.title": "Bu sayfa burada değil",
-  "notFound.text": "Bağlantı bozulmuş olabilir ya da sayfa taşınmış olabilir. Sohbetleriniz bıraktığınız yerde duruyor.",
   "notFound.home": "Sohbetlere git",
   "error.title": "Bir sorun oluştu",
   "error.text": "Parley bu ekranı gösteremedi. Mesajlarınız güvende. Tekrar deneyin; sorun sürerse sayfayı yenileyin.",

@@ -378,6 +378,7 @@ export const gu: Translation<typeof en> = {
   "settings.statusListInvalid": "લોકોની એ યાદી માન્ય નથી.",
   "settings.nameEmpty": "તમારું નામ ખાલી રાખી શકાતું નથી.",
   "status.cantShare": "એ સ્ટેટસ શેર કરી શકાયું નહીં.",
+  "status.audienceTooLarge": "અપડેટ શેર કરવા માટે ઘણા બધા લોકો છે.",
   "status.kindUnsupported": "આ પ્રકારનું સ્ટેટસ સપોર્ટેડ નથી.",
   "status.empty": "શેર કરવા માટે કંઈક લખો.",
   "status.tooLong": "એ સ્ટેટસ ઘણું લાંબું છે.",
@@ -469,5 +470,6 @@ export const gu: Translation<typeof en> = {
   "profile.locked": "આ ડિવાઇસ હજી તમારી પ્રોફાઇલ ખોલી શકતું નથી. તમારા બીજા કોઈ ડિવાઇસ પર Parley ખોલો, પછી ફરી પ્રયાસ કરો.",
   "e2e.keyHeld": "રાહ જોઈ રહ્યું છે: તેમનો સુરક્ષા નંબર બદલાયો છે. તેને તપાસો, અથવા “તો પણ મોકલો” પસંદ કરો.",
   "auth.birthDateNeeded": "ખાતું બનાવવા માટે તમારી જન્મ તારીખ દાખલ કરો.",
-  "auth.tooYoung": "Parley 13 વર્ષ કે તેથી વધુ વયના લોકો માટે છે, તેથી આ ખાતું બનાવી શકાતું નથી.",
+  "auth.tooYoung": "Parley વાપરવા માટે તમારી ઉંમર 13 વર્ષ કે તેથી વધુ હોવી જોઈએ.",
+  "groups.slowMode": "ધીમો મોડ ચાલુ છે. બીજો સંદેશ મોકલતાં પહેલાં થોડી રાહ જુઓ.",
 };

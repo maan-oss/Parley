@@ -378,6 +378,7 @@ export const he: Translation<typeof en> = {
   "settings.statusListInvalid": "רשימת האנשים הזו אינה תקינה.",
   "settings.nameEmpty": "השם שלך לא יכול להיות ריק.",
   "status.cantShare": "אי אפשר לשתף את העדכון הזה.",
+  "status.audienceTooLarge": "יש יותר מדי אנשים כדי לשתף איתם עדכון.",
   "status.kindUnsupported": "סוג העדכון הזה אינו נתמך.",
   "status.empty": "כתוב משהו לשיתוף.",
   "status.tooLong": "העדכון הזה ארוך מדי.",
@@ -469,5 +470,6 @@ export const he: Translation<typeof en> = {
   "profile.locked": "המכשיר הזה עדיין לא יכול לפתוח את הפרופיל שלך. פתח את Parley באחד המכשירים האחרים שלך, ואז נסה שוב.",
   "e2e.keyHeld": "ממתין: מספר הבטיחות שלו השתנה. בדוק אותו, או בחר “שלח בכל זאת”.",
   "auth.birthDateNeeded": "הזינו את תאריך הלידה שלכם כדי ליצור חשבון.",
-  "auth.tooYoung": "Parley מיועד לאנשים בני 13 ומעלה, ולכן לא ניתן ליצור חשבון זה.",
+  "auth.tooYoung": "גילך חייב להיות 13 ומעלה כדי להשתמש ב-Parley.",
+  "groups.slowMode": "מצב איטי פעיל. המתן רגע לפני ששולחים הודעה נוספת.",
 };

@@ -145,6 +145,7 @@ export const ka: Translation<typeof en> = {
   "waiting.note": "პასუხის გაცემით მიმდინარე ზარი დასრულდება.",
   "waiting.noteJoin": "შემოერთებით მიმდინარე ზარი დასრულდება.",
   "start.call": "დარეკვა",
+  "start.more": "დარეკვის სხვა გზები",
   "start.join": "ზარში შემოერთება",
   "start.select": "ადამიანების არჩევა",
   "start.sendLink": "ზარის ბმულის გაგზავნა",

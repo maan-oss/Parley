@@ -113,7 +113,6 @@ export const lo: Translation<typeof en> = {
   "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "ບໍ່ພົບໜ້ານີ້",
   "notFound.title": "ບໍ່ມີໜ້ານີ້ຢູ່ບ່ອນນີ້",
-  "notFound.text": "ລິ້ງອາດຈະເສຍ ຫຼື ໜ້ານີ້ອາດຈະຍ້າຍໄປແລ້ວ. ແຊັດຂອງທ່ານຢູ່ບ່ອນທີ່ທ່ານອອກມາ.",
   "notFound.home": "ໄປທີ່ແຊັດ",
   "error.title": "ມີບາງຢ່າງຜິດພາດ",
   "error.text": "Parley ບໍ່ສາມາດສະແດງໜ້າຈໍນີ້ໄດ້. ຂໍ້ຄວາມຂອງທ່ານປອດໄພ. ລອງໃໝ່ອີກຄັ້ງ ແລະ ຖ້າຍັງເປັນແບບນີ້ ໃຫ້ໂຫຼດໜ້າໃໝ່.",

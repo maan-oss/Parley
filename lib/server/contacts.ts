@@ -6,14 +6,16 @@ import type { Visibility } from "../types";
 // profile photo, about) asks this. Someone is your contact when either:
 //   - you are both in the same one-to-one chat or the same group (community announcement
 //     channels don't count: they can hold everyone in a community), or
-//   - you added them (calling someone from the Calls screen adds them).
-// It is your list, so it runs one way: you adding someone doesn't make you their contact.
+//   - you added them (calling someone from the Calls screen adds them),
+// unless you deleted them from your contacts (Chat info → Delete contact, contact_removals): then neither counts until you
+// add them again. It is your list, so it runs one way: you adding someone doesn't make you their contact.
 //
 // A chat you haven't said yes to doesn't count (lib/server/screening.ts): a one-to-one chat someone outside your contacts
 // started stays a message request until you accept or reply, and a group someone outside your contacts added you to stays
 // on its safety card until you choose Stay. Until then the people in it get only what you show everyone.
 export async function isContact(owner: string, other: string): Promise<boolean> {
   if (owner === other) return true;
+  if (await isRemoved(owner, other)) return false;
   const shared = await one(
     `SELECT 1 FROM chat_members a
        JOIN chat_members b ON b.chat_id = a.chat_id
@@ -34,6 +36,7 @@ export async function isContact(owner: string, other: string): Promise<boolean> 
 const CALL_CONTACT_MARGIN_MS = 60_000;
 export async function knownBefore(owner: string, other: string, callStart: number): Promise<boolean> {
   if (owner === other) return true;
+  if (await isRemoved(owner, other)) return false;
   const shared = await one(
     `SELECT 1 FROM chat_members a
        JOIN chat_members b ON b.chat_id = a.chat_id
@@ -56,8 +59,10 @@ export async function contactListOf(owner: string): Promise<string[]> {
        JOIN chats c ON c.id = a.chat_id
        WHERE a.user_id = ? AND b.user_id != ? AND c.kind IN ('direct', 'group') AND a.screen IS NULL
        UNION
-       SELECT contact_id AS id FROM contacts WHERE user_id = ?`,
-    [owner, owner, owner],
+       SELECT contact_id AS id FROM contacts WHERE user_id = ?
+       EXCEPT
+       SELECT contact_id AS id FROM contact_removals WHERE user_id = ?`,
+    [owner, owner, owner, owner],
   );
   return rows.map((r) => r.id);
 }
@@ -70,8 +75,10 @@ export async function listedBy(person: string): Promise<string[]> {
        JOIN chats c ON c.id = a.chat_id
        WHERE b.user_id = ? AND a.user_id != ? AND c.kind IN ('direct', 'group') AND a.screen IS NULL
        UNION
-       SELECT user_id AS id FROM contacts WHERE contact_id = ?`,
-    [person, person, person],
+       SELECT user_id AS id FROM contacts WHERE contact_id = ?
+       EXCEPT
+       SELECT user_id AS id FROM contact_removals WHERE contact_id = ?`,
+    [person, person, person, person],
   );
   return rows.map((r) => r.id);
 }
@@ -86,8 +93,10 @@ export async function listedByAmong(person: string, among: string[]): Promise<st
        JOIN chats c ON c.id = a.chat_id
        WHERE b.user_id = ? AND a.user_id = ANY(?::text[]) AND a.user_id != ? AND c.kind IN ('direct', 'group') AND a.screen IS NULL
        UNION
-       SELECT user_id AS id FROM contacts WHERE contact_id = ? AND user_id = ANY(?::text[])`,
-    [person, among, person, person, among],
+       SELECT user_id AS id FROM contacts WHERE contact_id = ? AND user_id = ANY(?::text[])
+       EXCEPT
+       SELECT user_id AS id FROM contact_removals WHERE contact_id = ?`,
+    [person, among, person, person, among, person],
   );
   return rows.map((r) => r.id);
 }
@@ -96,6 +105,23 @@ export async function listedByAmong(person: string, among: string[]): Promise<st
 // they were first made.
 export async function addToContacts(owner: string, other: string, via: "call" | null = null) {
   await run("INSERT INTO contacts (user_id, contact_id, created_at, via) VALUES (?, ?, ?, ?) ON CONFLICT (user_id, contact_id) DO NOTHING", [owner, other, Date.now(), via]);
+  await run("DELETE FROM contact_removals WHERE user_id = ? AND contact_id = ?", [owner, other]);
+}
+
+// Whether the owner deleted this person from their contacts (and hasn't added them back).
+export async function isRemoved(owner: string, other: string): Promise<boolean> {
+  return (await one("SELECT 1 FROM contact_removals WHERE user_id = ? AND contact_id = ?", [owner, other])) !== undefined;
+}
+
+// Chat info → Delete contact: the person stops being a contact (whatever chats are shared), until they are added back,
+// which `value` false does here and any other way of adding someone does too (addToContacts).
+export async function setRemoved(owner: string, other: string, value: boolean): Promise<void> {
+  if (value) {
+    await run("DELETE FROM contacts WHERE user_id = ? AND contact_id = ?", [owner, other]);
+    await run("INSERT INTO contact_removals (user_id, contact_id, at) VALUES (?, ?, ?) ON CONFLICT (user_id, contact_id) DO NOTHING", [owner, other, Date.now()]);
+  } else {
+    await run("DELETE FROM contact_removals WHERE user_id = ? AND contact_id = ?", [owner, other]);
+  }
 }
 
 // Whether the owner's choice lets this viewer see something of theirs. You always see your own,

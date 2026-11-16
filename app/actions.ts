@@ -3,6 +3,10 @@
 import { createHmac, randomInt } from "node:crypto";
 import { cookies, headers } from "next/headers";
 import { all, one, run, tx } from "@/lib/server/pg";
+import { STRIP_MAX, stripOpenedBy } from "@/lib/server/envelopes";
+import { archivedPage, purgeArchive } from "@/lib/server/archive";
+import { TIMER_MS } from "@/lib/server/retention";
+import { askForFile as askFile, wantedFor } from "@/lib/server/file-supply";
 import { photoPath } from "@/lib/photo-path";
 import {
   SESSION_COOKIE,
@@ -105,7 +109,8 @@ import { cancelLink, claimLink, decideLink, linked, pollLink, startLink, withdra
 import { deleteSubscription, hasSubscription, saveSubscription, sendTestPush, vapidPublicKey, type PushSubscriptionInput } from "@/lib/server/push";
 import { MAX_ACCOUNTS, activateHeld, addRefusal, adoptSession, deviceAccounts, mayJoin, removeAllHeld, removeHeld, settleActive, type DeviceAccount } from "@/lib/server/wallet";
 import { saveNativeToken } from "@/lib/server/native-push";
-import { grantStatusKey as grantStatusKeyEngine, statusContactsFor } from "@/lib/server/statuses";
+import { MAX_SCOPE_DEVICES, grantStatusKey as grantStatusKeyEngine, mayPostTo, statusContactsFor } from "@/lib/server/statuses";
+import { parseCircle, scopeOf } from "@/lib/server/status-audience";
 import { previewForSend } from "@/lib/server/link-preview";
 import { changePin, checkPin, lockChat as lockChatEngine, lockState, removeChatLock, unlockChat as unlockChatEngine, type PinResult as PinOutcome } from "@/lib/server/chat-lock";
 import { emptyState, defaultSettings } from "@/lib/defaults";
@@ -120,7 +125,7 @@ import { isLang, parseLang } from "@/lib/i18n/languages";
 import { ageGate } from "@/lib/age";
 import { t } from "@/lib/i18n";
 import type { Op } from "@/lib/ops";
-import { addKeys, audienceDevicesOf, claimKeys, devicesOf, groupDevicesOf, registerDevice, unclaimedFor, type DeviceInfo, type DeviceRegistration, type KeyClaim, type PublicKeyInput } from "@/lib/server/e2e";
+import { addKeys, audienceDevicesOf, claimKeys, devicesOf, groupDevicesOf, kemKeysOf, registerDevice, rotateKem, unclaimedFor, type DeviceInfo, type DeviceRegistration, type KemKey, type KeyClaim, type PublicKeyInput } from "@/lib/server/e2e";
 import { ackBatch, batchesFor, relayBatch, requestEarlier } from "@/lib/server/history";
 import { ackShare, sharesFor, type ShareForDevice } from "@/lib/server/member-share";
 import { ackKeys, hydrateMessages, pendingKeys, sendTargets, shareSession } from "@/lib/server/sender-keys";
@@ -151,9 +156,10 @@ export type Result<T = object> = ({ ok: true } & T) | Failure;
 // browser's session ends after six hours.
 async function startSession(userId: string, sim: string | null = null) {
   if (!isGuestId(userId) && (await activateHeld(userId))) return;
-  const ua = (await headers()).get("user-agent") ?? "";
+  const reqHeaders = await headers();
+  const ua = reqHeaders.get("user-agent") ?? "";
   const device = deviceLabel(ua);
-  const token = await createSession(userId, device, sessionKindOf(ua), sim);
+  const token = await createSession(userId, device, sessionKindOf(ua), sim, clientAddress(reqHeaders));
   if (isGuestId(userId)) (await cookies()).set(SESSION_COOKIE, token, cookieOptions(await cookieSecure(), SESSION_DAYS * 86_400));
   else await adoptSession(token, userId);
 }
@@ -273,6 +279,14 @@ async function browserSignInRefused(stored: string | null | undefined): Promise<
 }
 
 // `language` is the one on screen while signing up; the new account starts with it.
+// The sign-up form asks as the person types whether a username is taken. Only a well-formed name is looked up, and the asks are
+// limited per address, like the other sign-in checks.
+export async function handleTaken(handle: string): Promise<boolean> {
+  if (!HANDLE.test(handle)) return false;
+  if (!(await takeAttempt(`handle-check:${clientAddress(await headers())}`, 60, 60_000))) return false;
+  return !!(await userRowByHandle(handle));
+}
+
 export async function signUp(input: { name: string; handle: string; password: string; phone: string; birthDate?: string; region?: string; language?: string; botToken?: string; sim?: string }): Promise<Result<{ recoveryCode: string }>> {
   // Accounts from one address are limited, so the sign-up form can't be used to try phone numbers one after another.
   const address = clientAddress(await headers());
@@ -569,9 +583,10 @@ export async function deviceLinkStatus(): Promise<{ state: DeviceLinkState; deci
   if (out.state !== "approved") return { state: out.state };
   const refused = await mayJoin(out.userId);
   if (refused) return { state: "refused", problem: refused };
-  const ua = (await headers()).get("user-agent") ?? "";
+  const reqHeaders = await headers();
+  const ua = reqHeaders.get("user-agent") ?? "";
   const device = deviceLabel(ua);
-  if (!(await activateHeld(out.userId))) await adoptSession(await createSession(out.userId, device, sessionKindOf(ua)), out.userId);
+  if (!(await activateHeld(out.userId))) await adoptSession(await createSession(out.userId, device, sessionKindOf(ua), null, clientAddress(reqHeaders)), out.userId);
   await rememberLanguage(await accountLanguage(out.userId));
   linked(out.userId, out.id, device);
   return { state: "approved" };
@@ -640,11 +655,11 @@ export async function passkeySignIn(response: AuthenticationResponseJSON, langua
   return { ok: true };
 }
 
-export async function getDevices(): Promise<{ devices: { id: string; device: string; lastSeen: number; createdAt: number; current: boolean }[] }> {
+export async function getDevices(): Promise<{ devices: { id: string; device: string; lastSeen: number; createdAt: number; current: boolean; ip: string | null }[] }> {
   const session = await currentSession();
   if (!session) return { devices: [] };
   return {
-    devices: (await listDevices(session.userId)).map((d) => ({ id: d.id, device: d.device, lastSeen: d.last_seen, createdAt: d.created_at, current: d.id === session.sessionId })),
+    devices: (await listDevices(session.userId)).map((d) => ({ id: d.id, device: d.device, lastSeen: d.last_seen, createdAt: d.created_at, current: d.id === session.sessionId, ip: d.ip })),
   };
 }
 
@@ -696,6 +711,8 @@ export async function deleteAccount(password: string): Promise<Result<{ next: st
     await purgeVault(row.id);
     // The account's chat backup: its sealed parts go now, and its rows with the account.
     await purgeBackups(row.id);
+    // Its old messages, put away in bundles (lib/server/archive.ts).
+    await purgeArchive(row.id);
     await run("DELETE FROM users WHERE id = ?", [row.id]);
     forgetDoc(row.id);
     return ids;
@@ -777,9 +794,17 @@ export async function olderMessages(chatId: string, before: number): Promise<{ o
   const userId = await requireUser();
   const doc = userId ? await readDoc(userId) : null;
   if (!doc || !doc.chats.some((c) => c.id === chatId)) return failure("chats.gone");
-  const list = (doc.messages[chatId] ?? []).filter((m) => m.createdAt <= before).sort((a, b) => a.createdAt - b.createdAt);
-  const messages = await hydrateMessages(list.slice(-HISTORY_PAGE));
-  return { ok: true, messages, more: list.length > messages.length };
+  const byTime = (a: Message, b: Message) => a.createdAt - b.createdAt;
+  const list = (doc.messages[chatId] ?? []).filter((m) => m.createdAt <= before).sort(byTime);
+  // Older messages put away (lib/server/archive.ts) fill the page after the table's. A message in both is read from the table.
+  const floor = list.length >= HISTORY_PAGE ? list[list.length - HISTORY_PAGE].createdAt : -Infinity;
+  const chat = doc.chats.find((c) => c.id === chatId);
+  const ttl = chat && chat.disappearing !== "off" ? (TIMER_MS[chat.disappearing] ?? 0) : 0;
+  const away = await archivedPage(userId!, chatId, before, HISTORY_PAGE, floor, ttl);
+  const here = new Set(list.map((m) => m.id));
+  const merged = away.messages.length ? [...away.messages.filter((m) => !here.has(m.id)), ...list].sort(byTime) : list;
+  const messages = await hydrateMessages(merged.slice(-HISTORY_PAGE));
+  return { ok: true, messages, more: merged.length > messages.length || away.more };
 }
 
 // Messages this browser holds but couldn't open, as the server keeps them (sealed), so it can try them again once their
@@ -1111,10 +1136,25 @@ export async function statusContacts(): Promise<User[]> {
 
 // Files in parts (lib/e2e/chunks.ts, lib/server/uploads.ts): the browser starts one with its size, sends each part with
 // PUT /media/<id>/parts/<n> and finishes it here. A message can use the file once it is finished.
-export async function startMedia(id: string, size: number): Promise<Result<{ parts: number }>> {
+export async function startMedia(id: string, size: number, purpose?: "message"): Promise<Result<{ parts: number }>> {
   const userId = await requireUser();
   if (!userId) return failure("session.signInAgain");
-  return await startChunked(userId, id, size);
+  return await startChunked(userId, id, size, purpose === "message" ? "message" : undefined);
+}
+
+// A message's file whose bytes have left the server (lib/server/file-supply.ts): the chat's devices are asked for it. "back"
+// when it is whole on the server again already.
+export async function askForFile(id: string, chatId: string): Promise<Result<{ back: boolean }>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  if (!takeTurn(`file-ask:${userId}`, 120, 60_000)) return failure("media.fileGone");
+  return await askFile(userId, id, chatId);
+}
+
+// The files people in this person's chats are waiting for, so this device sends back any it has.
+export async function wantedFiles(): Promise<{ id: string; chatId: string }[]> {
+  const userId = await requireUser();
+  return userId ? await wantedFor(userId) : [];
 }
 
 export async function finishMedia(id: string): Promise<Result> {
@@ -1627,12 +1667,19 @@ export async function e2eDevices(userIds: string[]): Promise<Result<{ devices: D
   return { ok: true, devices: await devicesOf(userId, userIds.filter((x) => typeof x === "string")) };
 }
 
-// The devices a status update is sealed to: this person's own, and those of everyone who may see their updates now, by the
-// update's circle (their status privacy, or "close": their close friends list). Read-only.
-export async function statusAudienceDevices(circle: "rule" | "close" = "rule"): Promise<Result<{ devices: DeviceInfo[] }>> {
+// The devices a status update is sealed to: this person's own, and those of everyone who may see it now, by its circle: their
+// status privacy ("rule"), their close friends ("close"), or a group or channel they may post to ("group:<id>", "channel:<id>").
+// A group or channel update goes to no more than MAX_SCOPE_DEVICES devices. Read-only.
+export async function statusAudienceDevices(circle: string = "rule"): Promise<Result<{ devices: DeviceInfo[] }>> {
   const userId = await requireUser();
   if (!userId) return failure("session.signInAgain");
-  return { ok: true, devices: await audienceDevicesOf(userId, circle === "close" ? "close" : "rule") };
+  const parsed = parseCircle(circle);
+  if (!parsed) return failure("status.cantShare");
+  const scope = scopeOf(parsed);
+  if (scope && !(await mayPostTo(userId, scope.kind, scope.id))) return failure("status.cantShare");
+  const devices = await audienceDevicesOf(userId, parsed);
+  if (scope && devices.length > MAX_SCOPE_DEVICES) return failure("status.audienceTooLarge");
+  return { ok: true, devices };
 }
 
 // One key per device, to start a session with it.
@@ -1643,6 +1690,24 @@ export async function e2eClaim(deviceIds: string[], group: { chatId: string | nu
   if (group !== null && !(group && (group.chatId === null || typeof group.chatId === "string"))) return failure("e2e.badKeys");
   const out = await claimKeys(userId, deviceIds.filter((x) => typeof x === "string"), group);
   return out.ok ? { ok: true, claims: out.claims } : failure(out.code);
+}
+
+// The post-quantum keys of some devices, to seal to them (lib/e2e/pq.ts). Allowed where a one-time key could be claimed.
+export async function e2eKemKeys(deviceIds: string[], group: { chatId: string | null } | null = null): Promise<Result<{ keys: KemKey[] }>> {
+  const userId = await requireCaller();
+  if (!userId) return failure("session.signInAgain");
+  if (!Array.isArray(deviceIds) || deviceIds.length > 1000) return failure("e2e.badKeys");
+  if (group !== null && !(group && (group.chatId === null || typeof group.chatId === "string"))) return failure("e2e.badKeys");
+  const out = await kemKeysOf(userId, deviceIds.filter((x) => typeof x === "string"), group);
+  return out.ok ? { ok: true, keys: out.keys } : failure(out.code);
+}
+
+// Replaces this browser's device's post-quantum key with a new one it has signed.
+export async function e2eRotateKem(kem: PublicKeyInput): Promise<Result> {
+  const session = await currentSession();
+  if (!session) return failure("session.signInAgain");
+  const out = await rotateKem(session.userId, session.sessionId, kem);
+  return out.ok ? { ok: true } : failure(out.code);
 }
 
 // ----- Sender keys for groups (lib/server/sender-keys.ts; the browser side is lib/e2e/sender-keys.ts) -----
@@ -1674,6 +1739,16 @@ export async function ackGroupKeys(sessionIds: string[]): Promise<Result> {
   const session = await currentSession();
   if (!session) return failure("session.signInAgain");
   return await ackKeys(session.userId, session.sessionId, sessionIds);
+}
+
+// This browser has opened these messages and kept what they said: its entry comes out of each of the person's copies on the
+// server (lib/server/envelopes.ts, stripOpened), and a copy every device has opened is cleared.
+export async function envelopesOpened(ids: string[]): Promise<Result<{ cleared: number }>> {
+  const session = await currentSession();
+  if (!session) return failure("session.signInAgain");
+  if (!Array.isArray(ids)) return failure("e2e.badKeys");
+  const want = ids.filter((id): id is string => typeof id === "string" && id.length > 0 && id.length <= 100).slice(0, STRIP_MAX);
+  return { ok: true, cleared: await stripOpenedBy(session.userId, session.sessionId, want) };
 }
 
 // ----- Earlier messages for a new device (lib/server/history.ts; the browser side is lib/e2e/history.ts) -----

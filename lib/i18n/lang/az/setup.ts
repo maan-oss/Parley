@@ -7,6 +7,8 @@ export const az: Translation<typeof en> = {
   "done.title": "Hər şey hazırdır, {name}.",
   "name.title": "İnsanlar sizi necə çağırsın?",
   "name.addPhoto": "Şəkil əlavə edin",
+  "name.greet": "Tanış olmağımıza şadıq, {name}.",
+  "name.photoReason": "Şəkil əlavə edin ki, insanlar sizi tanısın.",
   "name.changePhoto": "Şəkli dəyişin",
   "alerts.title": "Bildirişlər alınsın?",
   "label": "Parley-i quraşdırın",

@@ -7,6 +7,8 @@ export const fi: Translation<typeof en> = {
   "done.title": "Kaikki valmista, {name}.",
   "name.title": "Mitä ihmisten pitäisi kutsua teitä?",
   "name.addPhoto": "Lisää kuva",
+  "name.greet": "Hauska tutustua, {name}.",
+  "name.photoReason": "Lisää kuva, niin muut tietävät, että se olet sinä.",
   "name.changePhoto": "Vaihda kuva",
   "alerts.title": "Otetaanko ilmoitukset käyttöön?",
   "label": "Määritä Parley",

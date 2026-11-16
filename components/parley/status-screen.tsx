@@ -6,12 +6,14 @@ import type { ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { spring } from "./motion";
+import { EmptyArt, type EmptyArtVariant } from "./empty-art";
 
 // A whole screen that explains where you are when it isn't where you meant to be: a page that doesn't exist,
 // a chat that's gone, a screen that failed. The icon on glass, a title, a line of help, and the ways on.
 // Used inside the app (beside the rail) and on its own (the 404 and error pages), so it takes its words as props.
 export function StatusScreen({
   icon: Icon,
+  art,
   title,
   text,
   actions,
@@ -20,6 +22,8 @@ export function StatusScreen({
   className,
 }: {
   icon: LucideIcon;
+  // The screen's picture, from the same set as every empty screen's (empty-art.tsx); without one, its icon.
+  art?: EmptyArtVariant;
   title: string;
   // A screen whose title says it all can leave the line of help out.
   text?: string;
@@ -40,12 +44,17 @@ export function StatusScreen({
         animate={{ opacity: 1, y: 0 }}
         transition={spring}
       >
-        <span className="glass grid size-20 place-items-center rounded-[26px] text-muted-foreground">
-          <Icon size={34} strokeWidth={1.5} aria-hidden />
-        </span>
-        <h1 className="mt-6 text-[24px] leading-tight font-bold tracking-[-0.02em] md:text-[26px]">{title}</h1>
-        {text && <p className="mt-2 max-w-[38ch] text-[14.5px] leading-relaxed text-muted-foreground">{text}</p>}
-        <div className="mt-7 flex flex-wrap items-center justify-center gap-2.5">{actions}</div>
+        {/* Drawn as every empty screen is (Empty, ui.tsx): the icon as a fine line, large, on nothing. */}
+        {art ? (
+          <EmptyArt variant={art} />
+        ) : (
+          <span className="grid size-24 place-items-center text-foreground/85">
+            <Icon size={64} strokeWidth={1.15} aria-hidden />
+          </span>
+        )}
+        <h1 className="mt-6 text-[20px] leading-tight font-semibold tracking-[-0.01em] text-balance md:text-[22px]">{title}</h1>
+        {text && <p className="mt-1.5 max-w-[36ch] text-[14.5px] leading-relaxed text-pretty text-muted-foreground">{text}</p>}
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">{actions}</div>
         {note && <p className="mt-5 text-[12px] text-muted-foreground tabular-nums">{note}</p>}
       </motion.div>
     </Root>
@@ -58,7 +67,7 @@ const base =
 // The buttons on it: the way on in metal, the others on glass. A link when it goes somewhere; `reload` makes it
 // a full page load (from the root error page, where the app's own navigation may be what broke).
 export function StatusAction({ href, onClick, primary = false, reload = false, children }: { href?: string; onClick?: () => void; primary?: boolean; reload?: boolean; children: ReactNode }) {
-  const look = cn(base, primary ? "metal hover:brightness-110" : "glass hover:bg-foreground/[0.05]");
+  const look = cn(base, primary ? "metal metal-hover" : "glass hover:bg-foreground/[0.05]");
   if (href && reload) {
     return (
       <a href={href} className={look}>

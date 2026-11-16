@@ -145,6 +145,7 @@ export const te: Translation<typeof en> = {
   "waiting.note": "జవాబిస్తే, మీరు ఉన్న కాల్ ముగుస్తుంది.",
   "waiting.noteJoin": "చేరితే, మీరు ఉన్న కాల్ ముగుస్తుంది.",
   "start.call": "కాల్ చేయండి",
+  "start.more": "కాల్ చేయడానికి మరిన్ని మార్గాలు",
   "start.join": "కాల్‌లో చేరండి",
   "start.select": "వ్యక్తులను ఎంచుకోండి",
   "start.sendLink": "కాల్ లింక్ పంపండి",

@@ -69,7 +69,6 @@ export const ta: Translation<typeof en> = {
   "voiceChat.handsUp_other": "{count} கைகள் உயர்ந்துள்ளன",
   "voiceChat.invite": "பேச அழை",
   "voiceChat.inviteName": "{name} ஐப் பேச அழை",
-  "voiceChat.inviteSub": "அவர்களிடம் கேட்கப்படும். அவர்கள் தேர்ந்தெடுக்கும் வரை அவர்களின் மைக்ரோஃபோன் அணைந்தே இருக்கும்.",
   "voiceChat.invited": "{name} ஐப் பேசச் சொல்லிக் கேட்கப்பட்டது",
   "voiceChat.lower": "கையைக் கீழே இறக்கு",
   "voiceChat.lowerName": "{name} இன் கையைக் கீழே இறக்கு",
@@ -81,6 +80,5 @@ export const ta: Translation<typeof en> = {
   "voiceChat.captionsOff": "நேரடி வசனங்களை நிறுத்து",
   "voiceChat.captionsPreparing": "இந்தச் சாதனத்தில் வசனங்கள் தயாராகின்றன…",
   "voiceChat.captionsWaiting": "மக்கள் பேசுவது இங்கே தோன்றும்.",
-  "voiceChat.captionsNote": "இவை இந்தச் சாதனத்திலேயே எழுதப்படுகின்றன. அழைப்பின் ஒலி எங்கும் அனுப்பப்படுவதில்லை.",
   "voiceChat.captionsUnavailable": "உங்கள் மொழியில் நேரடி வசனங்கள் இந்தச் சாதனத்தில் கிடைக்காது.",
 };

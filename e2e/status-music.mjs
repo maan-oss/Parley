@@ -45,11 +45,15 @@ const composer = (page) => page.getByLabel("Message", { exact: true });
 // Calls the app's commit server action directly with any op, the way a modified browser could.
 async function signUp(page, who) {
   await page.goto(`${BASE}/welcome`);
-  await page.getByRole("tab", { name: "Create account", exact: true }).click();
+  await page.getByRole("button", { name: "Create account", exact: true }).click();
   await page.getByLabel("Your name", { exact: true }).fill(who.name);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Password", { exact: true }).fill(who.pw);
+  await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
+  await page.locator("form button[type=submit]").click();
   await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup", { timeout: T });
@@ -118,16 +122,18 @@ try {
     for (let i = 0; i < 5; i++) await A.keyboard.press("ArrowRight");
     const after = Number(await slider.getAttribute("aria-valuenow"));
     if (after !== before + 5) throw new Error(`the part moved from ${before} to ${after}`);
-    await sheet.getByRole("button", { name: "Listen", exact: true }).click();
+    // A song starts playing as soon as it is chosen, so the part is heard as it is placed; Stop and Listen still work.
     await sheet.getByRole("button", { name: "Stop", exact: true }).waitFor({ timeout: T });
     await shot(A, "music-sheet.png");
+    await sheet.getByRole("button", { name: "Stop", exact: true }).click();
+    await sheet.getByRole("button", { name: "Listen", exact: true }).click();
+    await sheet.getByRole("button", { name: "Stop", exact: true }).waitFor({ timeout: T });
     await sheet.getByRole("button", { name: "Stop", exact: true }).click();
     await sheet.getByRole("button", { name: "Add music", exact: true }).click();
     await A.locator("[data-music-chip]").filter({ hasText: "Harbour Lights" }).waitFor({ timeout: T });
   })());
   await shot(A, "music-composer.png");
   await check("Ada shares it, and it goes up with its music", (async () => {
-    await A.getByRole("button", { name: "Done", exact: true }).click();
     await A.getByRole("button", { name: "Share update" }).click();
     await A.getByText("1 update ·", { exact: false }).waitFor({ timeout: 60_000 });
   })());

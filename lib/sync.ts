@@ -33,6 +33,7 @@ export const SINGLE_KEYS = [
   "communities",
   "favorites",
   "blocked",
+  "removedContacts",
   "reports",
   "onboarding",
   "meet",

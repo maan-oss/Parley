@@ -113,7 +113,6 @@ export const ja: Translation<typeof en> = {
   "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "ページが見つかりません",
   "notFound.title": "このページは見つかりません",
-  "notFound.text": "リンクが壊れているか、ページが移動した可能性があります。チャットは、そのまま残っています。",
   "notFound.home": "チャットへ移動",
   "error.title": "問題が発生しました",
   "error.text": "Parleyでこの画面を表示できませんでした。メッセージは安全です。もう一度お試しください。繰り返し発生する場合は、ページを再読み込みしてください。",

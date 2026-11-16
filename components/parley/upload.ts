@@ -47,6 +47,9 @@ interface UploadOptions {
   once?: boolean;
   // Each part the server now has, for a send kept across reloads (lib/outgoing-files.ts).
   onPart?: (idx: number) => void;
+  // A message's file: the server may let its bytes go after a time and fetch them back from a device that kept them
+  // (lib/server/file-supply.ts). Profile photos, statuses and the rest are kept for good.
+  forMessage?: boolean;
 }
 
 function newId(): string {
@@ -165,7 +168,7 @@ async function sendParts(id: string, blob: Blob, opts: UploadOptions): Promise<U
     // An earlier try of this same file keeps its key, so the parts already sent still open with the rest.
     const old = await mediaKey(id);
     const same = old?.format === 2 && old.size === size && old.parts === parts && old.prefix ? { key: old.key, prefix: old.prefix } : null;
-    const started = await startMedia(id, size);
+    const started = await startMedia(id, size, opts.forMessage ? "message" : undefined);
     if (!started.ok) return started;
     let listed = await partsOnServer(id);
     if (!listed.ok) return listed;
@@ -178,7 +181,7 @@ async function sendParts(id: string, blob: Blob, opts: UploadOptions): Promise<U
     // could never open with the rest, so they are cleared and the file starts over under a new key.
     if (!same && listed.have.length) {
       await cancelUpload(id);
-      const again = await startMedia(id, size);
+      const again = await startMedia(id, size, opts.forMessage ? "message" : undefined);
       if (!again.ok) return again;
       listed = { ok: true, have: [], complete: false };
     }
@@ -347,7 +350,7 @@ export async function sendKept(id: string, opts: { onProgress?: (fraction: numbe
   };
   try {
     if (opts.signal?.aborted) return failure("media.uploadFailed");
-    const started = await startMedia(id, size);
+    const started = await startMedia(id, size, "message");
     if (!started.ok) return started;
     const listed = await partsOnServer(id);
     if (!listed.ok) return listed;
@@ -429,6 +432,7 @@ export async function uploadSpec(spec: SendSpec, report: Report, signal: AbortSi
     if (!(opened instanceof Blob)) return opened;
     const res = await uploadBlob(f.media, opened, {
       encrypt: true,
+      forMessage: true,
       signal,
       onProgress: (p) => report((before + p * f.size) / total, undefined, { done: before + p * f.size, total }),
       onPart: (i) => hooks.onPart?.(f.media, i),

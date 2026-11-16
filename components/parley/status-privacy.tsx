@@ -3,13 +3,13 @@
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { useCallback, useEffect, useId, useState, useSyncExternalStore } from "react";
-import { Archive, Check, ChevronRight, Trash2 } from "lucide-react";
+import { Archive, Check, ChevronRight, Trash2, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { Id, Settings, StatusAudience, User } from "@/lib/types";
 import { statusContacts } from "@/app/actions";
-import { ARCHIVE_MAX_KEPT, archiveSnapshot, archiveSwitchSnapshot, clearAccountArchive, serverArchive, setArchiveOn, subscribeArchive, subscribeArchiveSwitch } from "@/lib/status-archive";
+import { archiveSnapshot, archiveSwitchSnapshot, clearAccountArchive, serverArchive, setArchiveOn, subscribeArchive, subscribeArchiveSwitch } from "@/lib/status-archive";
 import { useApp } from "./provider";
-import { Avatar, Button, Row, SectionLabel, Sheet, spring, Loading, Switch, Tick } from "./ui";
+import { AutoHeight, Avatar, Button, RadioMark, Row, SectionLabel, Sheet, spring, Loading, Switch } from "./ui";
 import { PickerSheet, SearchField } from "./pickers";
 import { CloseMark } from "./status-bits";
 import { useI18n } from "./i18n";
@@ -55,18 +55,18 @@ export function StatusPrivacy({ inSheet = false, layer, archive = false }: { inS
   const card = inSheet ? "rounded-[20px] border border-foreground/[0.07] bg-foreground/[0.035]" : "glass rounded-[22px]";
   const note = cn("pt-2.5 text-[13px] leading-relaxed text-muted-foreground", inSheet ? "px-1 pt-3" : "px-4");
 
-  const options: { value: StatusAudience; label: string; sub: string; picks: boolean }[] = [
-    { value: "contacts", label: t("settings.visibility.contacts"), sub: t("status.privacy.contactsSub"), picks: false },
+  const options: { value: StatusAudience; label: string; sub?: string; picks: boolean }[] = [
+    { value: "contacts", label: t("settings.visibility.contacts"), picks: false },
     {
       value: "except",
       label: t("status.privacy.except"),
-      sub: s.statusExcept.length ? t("status.privacy.exceptSub", { who: named(s.statusExcept) }) : t("status.privacy.exceptEmpty"),
+      sub: s.statusExcept.length ? t("status.privacy.exceptSub", { who: named(s.statusExcept) }) : undefined,
       picks: true,
     },
     {
       value: "only",
       label: t("status.privacy.only"),
-      sub: s.statusOnly.length ? t("status.privacy.onlySub", { who: named(s.statusOnly) }) : t("status.privacy.onlyEmpty"),
+      sub: s.statusOnly.length ? t("status.privacy.onlySub", { who: named(s.statusOnly) }) : undefined,
       picks: true,
     },
   ];
@@ -103,16 +103,14 @@ export function StatusPrivacy({ inSheet = false, layer, archive = false }: { inS
               role="radio"
               aria-checked={on}
               aria-label={o.label}
-              aria-describedby={`${idBase}-${o.value}`}
+              aria-describedby={o.sub ? `${idBase}-${o.value}` : undefined}
               onClick={() => choose(o.value)}
               className="focus-inset flex min-h-[60px] w-full items-center gap-3.5 px-4 py-3 text-start transition-colors hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.05] active:bg-foreground/[0.07] md:min-h-[56px] md:py-2.5"
             >
-              <span className={cn("grid size-[22px] shrink-0 place-items-center rounded-full border-[1.5px] transition-colors", on ? "metal border-transparent" : "border-foreground/30")}>
-                <Tick on={on} size={13} strokeWidth={2.6} />
-              </span>
+              <RadioMark on={on} group={idBase} />
               <span className="min-w-0 flex-1">
                 <span className="block text-[15.5px] font-medium">{o.label}</span>
-                <span id={`${idBase}-${o.value}`} className="mt-0.5 line-clamp-2 text-[13px] leading-snug text-muted-foreground">{o.sub}</span>
+                {o.sub && <span id={`${idBase}-${o.value}`} className="mt-0.5 line-clamp-2 text-[13px] leading-snug text-muted-foreground">{o.sub}</span>}
               </span>
               {o.picks && <ChevronRight size={18} aria-hidden className="shrink-0 text-muted-foreground/70 rtl:-scale-x-100" />}
             </button>
@@ -193,7 +191,7 @@ export function CloseFriendsSheet({ open, onClose, onDone, layer }: { open: bool
 
 // "Keep my updates in the archive on this device", and a way to clear what is kept. The switch is this device's own
 // (lib/status-archive.ts), so it is read from there, not from the account's settings.
-function ArchiveSetting({ card, note, inSheet }: { card: string; note: string; inSheet: boolean }) {
+export function ArchiveSetting({ card, note, inSheet, heading = true }: { card: string; note: string; inSheet: boolean; heading?: boolean }) {
   const { state, toast } = useApp();
   const { t } = useI18n();
   const me = state.me.id;
@@ -203,12 +201,13 @@ function ArchiveSetting({ card, note, inSheet }: { card: string; note: string; i
   const [asking, setAsking] = useState(false);
   return (
     <>
-      <SectionLabel className={cn("pt-6", inSheet && "px-1")}>{t("status.archive.title")}</SectionLabel>
+      {heading && <SectionLabel className={cn("pt-6", inSheet && "px-1")}>{t("status.archive.title")}</SectionLabel>}
       <div className={cn("divide-y divide-foreground/[0.07] overflow-hidden", card)}>
         <Row icon={Archive} title={t("status.archive.setting")} chevron={false} trailing={<Switch checked={on} onChange={setArchiveOn} label={t("status.archive.setting")} />} />
         {kept > 0 && <Row icon={Trash2} danger title={t("status.archive.clear")} value={kept} chevron={false} onClick={() => setAsking(true)} />}
       </div>
-      <p className={note}>{t("status.archive.settingNote", { max: ARCHIVE_MAX_KEPT })}</p>
+      {/* One line: where it's kept. */}
+      <p className={note}>{t("status.archive.onlyHere")}</p>
       <Sheet open={asking} onClose={() => setAsking(false)} title={t("status.archive.clearTitle")} layer="z-[60]">
         <div className="flex flex-col gap-4 px-5 pt-0.5 pb-6">
           <p className="text-[14.5px] leading-relaxed text-muted-foreground">{t("status.archive.clearBody", { count: kept })}</p>
@@ -277,6 +276,11 @@ function StatusPeopleSheet({
   const needle = q.trim().toLowerCase();
   const list = (people ?? []).filter((u) => !needle || u.name.toLowerCase().includes(needle) || u.handle.includes(needle));
   const count = picked.size;
+  const { state } = useApp();
+  // Picked people as they were picked (a Set keeps that order), found among the contacts or, while they load, among the people known.
+  const pickedList = Array.from(picked)
+    .map((id) => people?.find((u) => u.id === id) ?? state.users[id])
+    .filter((u): u is User => !!u);
   const toggle = (id: Id) =>
     setPicked((prev) => {
       const next = new Set(prev);
@@ -306,13 +310,47 @@ function StatusPeopleSheet({
       title={shown === "except" ? t("status.privacy.hideFrom") : shown === "close" ? t("status.close.title") : t("status.privacy.shareWith")}
       footer={
         <div className="flex items-center gap-3">
-          <p className="min-w-0 flex-1 text-[13px] text-muted-foreground" aria-live="polite">{summary}</p>
+          <p className="relative min-w-0 flex-1 overflow-hidden text-[13px] text-muted-foreground" aria-live="polite">
+            {/* The count rolls to its new value. */}
+            <AnimatePresence initial={false} mode="popLayout">
+              <motion.span key={summary} className="block truncate" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={spring}>
+                {summary}
+              </motion.span>
+            </AnimatePresence>
+          </p>
           <Button onClick={() => mode && onDone(mode, Array.from(picked))} disabled={people === null}>
             {t("common.done")}
           </Button>
         </div>
       }
     >
+      {/* The people picked so far, in the order they were picked: each comes in as it is picked and goes as it is taken off. */}
+      <AutoHeight>
+        {pickedList.length > 0 && (
+          <ul role="list" aria-label={summary} className="-mx-1 flex gap-1 overflow-x-auto overscroll-x-contain px-1 pt-1 pb-3 [scrollbar-width:none]" data-picked-strip>
+            <AnimatePresence initial={false} mode="popLayout">
+              {pickedList.map((u) => (
+                <motion.li key={u.id} layout initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.5 }} transition={spring} className="shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => toggle(u.id)}
+                    aria-label={t("status.privacy.unpick", { name: u.name })}
+                    className="group flex w-[64px] flex-col items-center gap-1 rounded-2xl py-1 transition-transform active:scale-[0.96]"
+                  >
+                    <span className="relative">
+                      <Avatar name={u.name} hue={u.hue} photo={u.photo} size={46} />
+                      <span aria-hidden className="absolute -end-0.5 -bottom-0.5 grid size-[18px] place-items-center rounded-full bg-foreground/60 text-background ring-2 ring-(--sheet-bg,var(--background)) transition-colors group-hover:bg-foreground/80">
+                        <X size={11} strokeWidth={2.8} />
+                      </span>
+                    </span>
+                    <span dir="auto" className="w-full truncate text-center text-[11.5px] text-muted-foreground">{u.name.split(" ")[0]}</span>
+                  </button>
+                </motion.li>
+              ))}
+            </AnimatePresence>
+          </ul>
+        )}
+      </AutoHeight>
       <SearchField value={q} onChange={setQ} placeholder={t("status.privacy.search")} />
       {people === null && <Loading label={t("status.privacy.loading")} className="pt-6 pb-2" />}
       {people && people.length === 0 && (

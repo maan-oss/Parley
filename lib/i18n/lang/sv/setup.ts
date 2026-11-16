@@ -7,6 +7,8 @@ export const sv: Translation<typeof en> = {
   "done.title": "Allt är klart, {name}.",
   "name.title": "Vad ska personer kalla er?",
   "name.addPhoto": "Lägg till ett foto",
+  "name.greet": "Trevligt att träffas, {name}.",
+  "name.photoReason": "Lägg till ett foto, så att andra vet att det är du.",
   "name.changePhoto": "Byt foto",
   "alerts.title": "Vill ni ha aviseringar?",
   "label": "Ställ in Parley",

@@ -113,7 +113,6 @@ export const zu: Translation<typeof en> = {
   "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "Ikhasi alitholakali",
   "notFound.title": "Ikhasi alikho lapha",
-  "notFound.text": "Isixhumanisi singase sibe sophukile, noma ikhasi lihambile. Izingxoxo zakho zisezindaweni ozishiye ngazo.",
   "notFound.home": "Yiya ezingxoxweni",
   "error.title": "Kukhona okungahambanga kahle",
   "error.text": "I-Parley ayikwazanga ukukhombisa lesi sikrini. Imilayezo yakho iphephile. Zama futhi, uma lokhu kuqhubeka, layisha kabusha ikhasi.",

@@ -40,11 +40,15 @@ async function check(label, fn) {
 
 async function signUp(page, who) {
   await page.goto(`${BASE}/welcome`);
-  await page.getByRole("tab", { name: "Create account", exact: true }).click();
+  await page.getByRole("button", { name: "Create account", exact: true }).click();
   await page.getByLabel("Your name", { exact: true }).fill(who.name);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Password", { exact: true }).fill(who.pw);
+  await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
+  await page.locator("form button[type=submit]").click();
   await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup**", { timeout: T });
@@ -101,6 +105,7 @@ try {
 
   await check("Ada starts a voice chat from the call button: it docks in the chat and rings nobody", async () => {
     await A.getByRole("button", { name: "Call", exact: true }).click();
+    await A.getByRole("button", { name: "More ways to call", exact: true }).click();
     await A.getByRole("menuitem", { name: "Voice chat", exact: true }).click();
     await dock(A).waitFor({ timeout: T });
     await dock(A).getByText("Waiting for others to join", { exact: true }).waitFor({ timeout: T });

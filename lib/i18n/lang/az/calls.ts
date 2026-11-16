@@ -145,6 +145,7 @@ export const az: Translation<typeof en> = {
   "waiting.note": "Cavab versəniz, hazırkı zənginiz bitəcək.",
   "waiting.noteJoin": "Qoşulsanız, hazırkı zənginiz bitəcək.",
   "start.call": "Zəng et",
+  "start.more": "Zəng etməyin digər yolları",
   "start.join": "Zəngə qoşul",
   "start.select": "İştirakçıları seç",
   "start.sendLink": "Zəng keçidi göndər",

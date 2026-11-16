@@ -7,6 +7,8 @@ export const cs: Translation<typeof en> = {
   "done.title": "Hotovo, {name}.",
   "name.title": "Jak vám mají lidé říkat?",
   "name.addPhoto": "Přidat fotografii",
+  "name.greet": "Rádi vás poznáváme, {name}.",
+  "name.photoReason": "Přidejte fotografii, ať lidé vědí, že jste to vy.",
   "name.changePhoto": "Změnit fotografii",
   "alerts.title": "Chcete upozornění?",
   "label": "Nastavit Parley",

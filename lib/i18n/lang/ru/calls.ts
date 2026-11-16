@@ -145,6 +145,7 @@ export const ru: Translation<typeof en> = {
   "waiting.note": "Если ответить, текущий звонок завершится.",
   "waiting.noteJoin": "Если присоединиться, текущий звонок завершится.",
   "start.call": "Позвонить",
+  "start.more": "Другие способы позвонить",
   "start.join": "Присоединиться к звонку",
   "start.select": "Выбрать участников",
   "start.sendLink": "Отправить ссылку на звонок",

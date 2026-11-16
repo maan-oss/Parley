@@ -113,7 +113,6 @@ export const bn: Translation<typeof en> = {
   "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "পেজ পাওয়া যায়নি",
   "notFound.title": "এই পেজটি এখানে নেই",
-  "notFound.text": "লিংকটি ভাঙা থাকতে পারে, অথবা পেজটি সরে গিয়ে থাকতে পারে। আপনার চ্যাটগুলো যেখানে ছিল, সেখানেই আছে।",
   "notFound.home": "চ্যাটে যান",
   "error.title": "কিছু একটা ভুল হয়েছে",
   "error.text": "Parley এই স্ক্রিনটি দেখাতে পারেনি। আপনার মেসেজ নিরাপদ আছে। আবার চেষ্টা করুন, আর বারবার হলে পেজটি রিলোড করুন।",

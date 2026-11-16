@@ -1,4 +1,5 @@
 import { newestPage } from "../message-pages";
+import { archivedChats } from "./archive";
 import { usersFor } from "./accounts";
 import { readDocAt } from "./docs";
 import { groupFieldsFor } from "./engine";
@@ -63,9 +64,13 @@ export async function projectBase(userId: string): Promise<{ state: State; rev: 
   const chats = doc.chats.map(withScreen).map((c) => {
     if (c.kind === "direct") return c;
     const fields = groups.get(c.id);
-    // A sealed photo's reference comes only from the chat as it is now, and only for its members.
-    const { photoCipher: _, ...rest } = c;
+    // A sealed photo's and banner's references, and the banner and its colour, come only from the chat as it is now, and only for
+    // its members.
+    const { photoCipher: _, banner: _banner, bannerCipher: _bannerCipher, bannerHue: _bannerHue, ...rest } = c;
     void _;
+    void _banner;
+    void _bannerCipher;
+    void _bannerHue;
     return fields ? { ...rest, ...fields } : { ...rest, photo: "" };
   });
   // Applying the fresh profiles also refreshes each one-to-one chat's name, colour and photo.
@@ -81,8 +86,14 @@ export async function projectBase(userId: string): Promise<{ state: State; rev: 
 // messages sealed once get their sealed copy back (lib/server/sender-keys.ts). `cursor` is where the browser's delta sync
 // starts from (lib/server/sync.ts).
 export async function projectState(userId: string): Promise<State | null> {
-  const base = await projectBase(userId);
+  const [base, archived] = await Promise.all([projectBase(userId), archivedChats(userId)]);
   if (!base) return null;
-  const page = newestPage(base.state, HISTORY_PAGE);
+  const page = withArchived(newestPage(base.state, HISTORY_PAGE), archived);
   return { ...page, messages: await hydrateState(page.messages), cursor: await syncCursor(base.rev) };
+}
+
+// A chat with messages put away (lib/server/archive.ts) has more to load, however few of its messages are still in the table.
+export function withArchived(state: State, archived: ReadonlySet<string>): State {
+  if (archived.size === 0) return state;
+  return { ...state, chats: state.chats.map((c) => (archived.has(c.id) && !c.historyMore ? { ...c, historyMore: true } : c)) };
 }

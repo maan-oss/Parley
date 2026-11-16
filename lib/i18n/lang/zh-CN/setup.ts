@@ -7,6 +7,8 @@ export const zhCN: Translation<typeof en> = {
   "done.title": "一切就绪，{name}。",
   "name.title": "别人应该怎么称呼你？",
   "name.addPhoto": "添加照片",
+  "name.greet": "很高兴认识你，{name}。",
+  "name.photoReason": "添加一张照片，让大家认出你。",
   "name.changePhoto": "更换照片",
   "alerts.title": "开启提醒？",
   "label": "设置 Parley",

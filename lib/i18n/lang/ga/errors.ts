@@ -384,6 +384,7 @@ export const ga: Translation<typeof en> = {
   "settings.statusListInvalid": "Níl an liosta daoine sin bailí.",
   "settings.nameEmpty": "Ní féidir d’ainm a bheith folamh.",
   "status.cantShare": "Níorbh fhéidir an nuashonrú sin a roinnt.",
+  "status.audienceTooLarge": "Tá an iomarca daoine ann le nuashonrú a roinnt leo.",
   "status.kindUnsupported": "Ní thacaítear leis an gcineál nuashonraithe sin.",
   "status.empty": "Scríobh rud éigin le roinnt.",
   "status.tooLong": "Tá an nuashonrú sin ró-fhada.",
@@ -484,5 +485,6 @@ export const ga: Translation<typeof en> = {
   "profile.locked": "Ní féidir leis an ngléas seo do phróifíl a oscailt go fóill. Oscail Parley ar cheann de do ghléasanna eile, ansin bain triail eile as.",
   "e2e.keyHeld": "Ag fanacht: d’athraigh a n-uimhir shábháilteachta. Seiceáil í, nó roghnaigh Seol ar aon nós.",
   "auth.birthDateNeeded": "Cuir isteach do dháta breithe chun cuntas a chruthú.",
-  "auth.tooYoung": "Tá Parley do dhaoine 13 bliana d’aois agus os a chionn, mar sin ní féidir an cuntas seo a chruthú.",
+  "auth.tooYoung": "Caithfidh tú a bheith 13 bliana d’aois nó níos sine chun Parley a úsáid.",
+  "groups.slowMode": "Tá an mód mall ar siúl. Fan nóiméad sula seolann tú teachtaireacht eile.",
 };

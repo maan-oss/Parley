@@ -77,7 +77,6 @@ export const cs: Translation<typeof en> = {
   "voiceChat.handsUp_many": "{count} zvednuté ruky",
   "voiceChat.invite": "Pozvat k promluvě",
   "voiceChat.inviteName": "Pozvat kontakt {name} k promluvě",
-  "voiceChat.inviteSub": "Dostanou pozvání. Jejich mikrofon zůstane vypnutý, dokud se sami nerozhodnou.",
   "voiceChat.invited": "Pozvání k promluvě odesláno: {name}",
   "voiceChat.lower": "Spustit ruku",
   "voiceChat.lowerName": "Spustit ruku: {name}",
@@ -89,6 +88,5 @@ export const cs: Translation<typeof en> = {
   "voiceChat.captionsOff": "Vypnout živé titulky",
   "voiceChat.captionsPreparing": "Příprava titulků v tomto zařízení…",
   "voiceChat.captionsWaiting": "To, co lidé říkají, se zobrazí tady.",
-  "voiceChat.captionsNote": "Vytváří se v tomto zařízení. Zvuk hovoru se nikam neodesílá.",
   "voiceChat.captionsUnavailable": "Živé titulky nejsou ve vašem jazyce v tomto zařízení dostupné.",
 };

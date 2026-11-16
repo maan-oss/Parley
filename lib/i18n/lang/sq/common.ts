@@ -113,7 +113,6 @@ export const sq: Translation<typeof en> = {
   "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "Faqja nuk u gjet",
   "notFound.title": "Kjo faqe nuk ekziston",
-  "notFound.text": "Lidhja mund të jetë e prishur, ose faqja mund të jetë zhvendosur. Bisedat tuaja janë aty ku i keni lënë.",
   "notFound.home": "Shko te bisedat",
   "error.title": "Diçka shkoi keq",
   "error.text": "Parley nuk mundi ta shfaqte këtë ekran. Mesazhet tuaja janë të sigurta. Provoni përsëri, dhe nëse vazhdon, rifreskoni faqen.",

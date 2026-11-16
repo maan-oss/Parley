@@ -172,7 +172,6 @@ function EventForm({ onSend }: { onSend: (meta: Meta) => void }) {
               </button>
             ))}
           </div>
-          <p className="mt-2.5 text-[12.5px] leading-snug text-muted-foreground">{t("thread.event.remind.formHint")}</p>
         </div>
         <div className="glass flex flex-col rounded-[22px]">
           <div className="flex items-center justify-between gap-3 border-b border-foreground/[0.07] px-4 py-3">
@@ -190,7 +189,6 @@ function EventForm({ onSend }: { onSend: (meta: Meta) => void }) {
               </span>
               <Switch checked={callLink} onChange={setCallLink} label={t("thread.event.callLink")} />
             </div>
-            {callLink && <p className="mt-1 pe-12 text-[12.5px] leading-snug text-muted-foreground">{t("thread.event.callLinkNote")}</p>}
           </div>
         </div>
       </div>

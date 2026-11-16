@@ -16,6 +16,7 @@ export const sv: Translation<typeof en> = {
   "openPhoto": "Öppna foto",
   "openPhotoOf": "Öppna foto {index} av {count}",
   "photoUnavailable": "Fotot är inte tillgängligt",
+  "fromChat": "Hämtas från någon i chatten",
   "playVideo": "Spela upp video",
   "videoLength": "Video · {length}", // en
   "tapToLoad": "Tryck för att läsa in",
@@ -95,7 +96,6 @@ export const sv: Translation<typeof en> = {
   "editor.textField": "Text", // en
   "editor.textPlaceholder": "Skriv något",
   "editor.textItem": "Text: {text}", // en
-  "editor.textHint": "Dra för att flytta den, nyp för att ändra storlek eller vrida den, tryck för att ändra den. Med tangentbordet flyttar piltangenterna den, plus och minus ändrar storleken, Enter ändrar den och Delete tar bort den.",
   "editor.releaseToDelete": "Släpp för att ta bort texten",
   "viewer.label": "Foto {index} av {count}",
   "viewer.position": "{index} av {count}",
@@ -293,8 +293,6 @@ export const sv: Translation<typeof en> = {
   "banner.removeBody": "Bannern tas bort för alla som kan se er profil.",
   "banner.removeAction": "Ta bort",
   "photo.cropLabel": "{title}: flytta och skala",
-  "photo.hintDesktop": "Dra för att flytta. Rulla eller använd skjutreglaget för att zooma.",
-  "photo.hintPhone": "Dra för att flytta. Nyp eller skjut för att zooma.",
   "photo.stage": "Beskärning av foto. Piltangenterna flyttar fotot, plus och minus zoomar, 0 återställer.",
   "photo.stageRole": "beskärningsyta",
   "photo.zoomOut": "Zooma ut",
@@ -305,7 +303,6 @@ export const sv: Translation<typeof en> = {
   "files.title": "Filer",
   "files.add": "Lägg till fil",
   "files.empty": "Inga filer sparade än",
-  "files.emptyText": "Spara foton, videor, röstmeddelanden och dokument från valfri chatt med Spara i mina filer, eller lägg till en fil här. Bara ni kan se dem.",
   "files.total_one": "{count} fil · {size}",
   "files.total_other": "{count} filer · {size}",
   "files.saved": "Sparad i mina filer",
@@ -314,9 +311,7 @@ export const sv: Translation<typeof en> = {
   "hd.on": "Skickar i HD-kvalitet",
   "hd.off": "Skicka i HD-kvalitet",
   "hd.hintOnTitle": "HD-kvalitet",
-  "hd.hintOn": "skarpare, använder mer data",
   "hd.hintOffTitle": "Standardkvalitet",
-  "hd.hintOff": "mindre, snabbare att skicka",
   "preparingVideo": "Förbereder",
   "photosSize_one": "{count} foto · {size}",
   "photosSize_other": "{count} foton · {size}",

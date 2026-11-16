@@ -7,6 +7,8 @@ export const zu: Translation<typeof en> = {
   "done.title": "Konke kulungile, {name}.",
   "name.title": "Abantu kufanele bakubize ngani?",
   "name.addPhoto": "Engeza isithombe",
+  "name.greet": "Siyajabula ukukwazi, {name}.",
+  "name.photoReason": "Engeza isithombe ukuze abantu bazi ukuthi nguwe.",
   "name.changePhoto": "Shintsha isithombe",
   "alerts.title": "Thola izexwayiso?",
   "label": "Setha i-Parley",

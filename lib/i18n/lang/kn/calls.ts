@@ -145,6 +145,7 @@ export const kn: Translation<typeof en> = {
   "waiting.note": "ಉತ್ತರಿಸಿದರೆ ನೀವಿರುವ ಕರೆ ಕೊನೆಗೊಳ್ಳುತ್ತದೆ.",
   "waiting.noteJoin": "ಸೇರಿದರೆ ನೀವಿರುವ ಕರೆ ಕೊನೆಗೊಳ್ಳುತ್ತದೆ.",
   "start.call": "ಕರೆ ಮಾಡಿ",
+  "start.more": "ಕರೆ ಮಾಡಲು ಇನ್ನಷ್ಟು ಮಾರ್ಗಗಳು",
   "start.join": "ಕರೆಗೆ ಸೇರಿ",
   "start.select": "ಜನರನ್ನು ಆಯ್ಕೆಮಾಡಿ",
   "start.sendLink": "ಕರೆ ಲಿಂಕ್ ಕಳುಹಿಸಿ",

@@ -7,6 +7,8 @@ export const ml: Translation<typeof en> = {
   "done.title": "എല്ലാം തയ്യാർ, {name}.",
   "name.title": "ആളുകൾ നിങ്ങളെ എന്ത് വിളിക്കണം?",
   "name.addPhoto": "ഫോട്ടോ ചേർക്കുക",
+  "name.greet": "പരിചയപ്പെട്ടതിൽ സന്തോഷം, {name}.",
+  "name.photoReason": "ഇത് നിങ്ങളാണെന്ന് ആളുകൾ അറിയാൻ ഒരു ഫോട്ടോ ചേർക്കുക.",
   "name.changePhoto": "ഫോട്ടോ മാറ്റുക",
   "alerts.title": "അറിയിപ്പുകൾ വേണോ?",
   "label": "Parley സെറ്റ് ചെയ്യുക",

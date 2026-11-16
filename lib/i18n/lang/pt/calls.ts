@@ -145,6 +145,7 @@ export const pt: Translation<typeof en> = {
   "waiting.note": "Ao atender, a ligação atual será encerrada.",
   "waiting.noteJoin": "Ao entrar, a ligação atual será encerrada.",
   "start.call": "Ligar",
+  "start.more": "Mais formas de ligar",
   "start.join": "Entrar na ligação",
   "start.select": "Selecionar pessoas",
   "start.sendLink": "Enviar link de ligação",

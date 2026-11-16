@@ -378,6 +378,7 @@ export const ms: Translation<typeof en> = {
   "settings.statusListInvalid": "Senarai orang itu tidak sah.",
   "settings.nameEmpty": "Nama anda tidak boleh kosong.",
   "status.cantShare": "Kemas kini itu tidak dapat dikongsi.",
+  "status.audienceTooLarge": "Terlalu ramai orang untuk berkongsi kemas kini.",
   "status.kindUnsupported": "Jenis kemas kini itu tidak disokong.",
   "status.empty": "Tulis sesuatu untuk dikongsi.",
   "status.tooLong": "Kemas kini itu terlalu panjang.",
@@ -469,5 +470,6 @@ export const ms: Translation<typeof en> = {
   "profile.locked": "Peranti ini belum dapat membuka profil anda. Buka Parley pada salah satu peranti anda yang lain, kemudian cuba lagi.",
   "e2e.keyHeld": "Menunggu: nombor keselamatan mereka berubah. Semak nombor itu, atau pilih Hantar juga.",
   "auth.birthDateNeeded": "Masukkan tarikh lahir anda untuk membuat akaun.",
-  "auth.tooYoung": "Parley untuk orang berusia 13 tahun ke atas, jadi akaun ini tidak dapat dibuat.",
+  "auth.tooYoung": "Anda mesti berumur 13 tahun ke atas untuk menggunakan Parley.",
+  "groups.slowMode": "Mod perlahan dihidupkan. Tunggu sebentar sebelum menghantar mesej lain.",
 };

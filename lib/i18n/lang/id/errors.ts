@@ -378,6 +378,7 @@ export const id: Translation<typeof en> = {
   "settings.statusListInvalid": "Daftar orang itu tidak valid.",
   "settings.nameEmpty": "Nama Anda tidak boleh kosong.",
   "status.cantShare": "Pembaruan itu tidak dapat dibagikan.",
+  "status.audienceTooLarge": "Terlalu banyak orang untuk membagikan pembaruan.",
   "status.kindUnsupported": "Jenis pembaruan itu tidak didukung.",
   "status.empty": "Tulis sesuatu untuk dibagikan.",
   "status.tooLong": "Pembaruan itu terlalu panjang.",
@@ -469,5 +470,6 @@ export const id: Translation<typeof en> = {
   "profile.locked": "Perangkat ini belum bisa membuka profil Anda. Buka Parley di salah satu perangkat Anda yang lain, lalu coba lagi.",
   "e2e.keyHeld": "Menunggu: nomor keamanan mereka berubah. Periksa nomornya, atau pilih Tetap kirim.",
   "auth.birthDateNeeded": "Masukkan tanggal lahir Anda untuk membuat akun.",
-  "auth.tooYoung": "Parley untuk orang berusia 13 tahun ke atas, jadi akun ini tidak dapat dibuat.",
+  "auth.tooYoung": "Anda harus berusia 13 tahun ke atas untuk menggunakan Parley.",
+  "groups.slowMode": "Mode lambat aktif. Tunggu sebentar sebelum mengirim pesan lain.",
 };

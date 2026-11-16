@@ -145,6 +145,7 @@ export const be: Translation<typeof en> = {
   "waiting.note": "Калі вы адкажаце, бягучы выклік завершыцца.",
   "waiting.noteJoin": "Калі вы далучыцеся, бягучы выклік завершыцца.",
   "start.call": "Патэлефанаваць",
+  "start.more": "Іншыя спосабы патэлефанаваць",
   "start.join": "Далучыцца да выкліку",
   "start.select": "Выбраць удзельнікаў",
   "start.sendLink": "Даслаць спасылку на выклік",

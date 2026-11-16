@@ -69,7 +69,6 @@ export const uz: Translation<typeof en> = {
   "voiceChat.handsUp_other": "{count} ta qo‘l ko‘tarilgan",
   "voiceChat.invite": "Gapirishga taklif qilish",
   "voiceChat.inviteName": "{name} ni gapirishga taklif qilish",
-  "voiceChat.inviteSub": "Ulardan so‘raladi. O‘zlari tanlamaguncha mikrofoni o‘chiq qoladi.",
   "voiceChat.invited": "{name} gapirishga taklif qilindi",
   "voiceChat.lower": "Qo‘lni tushirish",
   "voiceChat.lowerName": "{name} qo‘lini tushirish",
@@ -81,6 +80,5 @@ export const uz: Translation<typeof en> = {
   "voiceChat.captionsOff": "Jonli taglavhalarni o‘chirish",
   "voiceChat.captionsPreparing": "Bu qurilmada taglavhalar tayyorlanmoqda…",
   "voiceChat.captionsWaiting": "Odamlar aytgan so‘zlar shu yerda ko‘rinadi.",
-  "voiceChat.captionsNote": "Bu qurilmada yoziladi. Qo‘ng‘iroq ovozi hech qayoqqa yuborilmaydi.",
   "voiceChat.captionsUnavailable": "Jonli taglavhalar bu qurilmada sizning tilingizda mavjud emas.",
 };

@@ -123,15 +123,12 @@ async function pinnedKey(): Promise<string> {
 }
 
 async function signedBy(key: string, head: SignedHead): Promise<boolean> {
-  const Olm = await e2eCore.olm();
-  const utility = new Olm.Utility();
+  const lib = await e2eCore.olm();
   try {
-    utility.ed25519_verify(key, headText(head), head.sig);
+    lib.ed25519_verify(key, headText(head), head.sig);
     return true;
   } catch {
     return false;
-  } finally {
-    utility.free();
   }
 }
 

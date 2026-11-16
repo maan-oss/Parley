@@ -14,6 +14,9 @@ export interface Connection {
   end: () => void;
   // When the tab last checked in: when its stream opened, or its latest ping.
   seen: number;
+  // The tab said, at its latest check-in, that it is out of sight and can't show an alert itself: the app in the background,
+  // or a phone's browser tab put away. Messages still reach it, but its person is alerted as if it were closed.
+  away?: boolean;
 }
 
 // Indexed three ways, so a send visits only the tabs of the person it is for, not every tab on the server.
@@ -30,7 +33,8 @@ const NODE_BEAT_MS = 20_000;
 // This machine's name in the registry: PARLEY_NODE_ID (on Fly, the machine id), or a random name per process.
 const NODE = process.env.PARLEY_NODE_ID?.trim() || randomUUID();
 
-type Entry = { n: string; c: string; s: string; u: string; t: number };
+// `a`: 1 while the tab is away (Connection.away).
+type Entry = { n: string; c: string; s: string; u: string; t: number; a?: number };
 // What one machine receives from another: an event for a person's tabs, or sessions to sign out.
 // `xe`: what the tab named by `x` gets instead of `ev`.
 type Wire = { k: "e"; u: string; x: string | null; ev: ServerEvent; xe?: ServerEvent } | { k: "d"; ss: string[] };
@@ -212,6 +216,7 @@ for i = 1, #fields, 2 do
   if ok and e.c == ARGV[1] and e.s == ARGV[2] and e.n ~= ARGV[4] then
     if redis.call('EXISTS', ARGV[5] .. e.n) == 1 then
       e.t = tonumber(now)
+      e.a = tonumber(ARGV[9])
       redis.call('HSET', KEYS[1], fields[i], cjson.encode(e))
       refreshed = refreshed + 1
     end
@@ -221,14 +226,16 @@ if refreshed > 0 then redis.call('EXPIRE', KEYS[1], ARGV[6]) end
 return refreshed
 `;
 
-// A tab's check-in. Returns whether that tab still has its stream open, on this machine or another.
-export async function checkIn(userId: string, sessionId: string, clientId: string): Promise<boolean> {
+// A tab's check-in, and whether it is away (Connection.away). Returns whether that tab still has its stream open, on this
+// machine or another.
+export async function checkIn(userId: string, sessionId: string, clientId: string, away = false): Promise<boolean> {
   const now = Date.now();
   let open = false;
   const here: Connection[] = [];
   for (const c of byUser.get(userId) ?? []) {
     if (c.sessionId !== sessionId || c.clientId !== clientId) continue;
     c.seen = now;
+    c.away = away;
     open = true;
     here.push(c);
   }
@@ -236,7 +243,7 @@ export async function checkIn(userId: string, sessionId: string, clientId: strin
   if (!n) return open;
   try {
     const own = here[0];
-    const ownJson = own ? JSON.stringify({ n: NODE, c: clientId, s: sessionId, u: userId, t: now }) : "";
+    const ownJson = own ? JSON.stringify({ n: NODE, c: clientId, s: sessionId, u: userId, t: now, a: away ? 1 : 0 }) : "";
     const refreshed = await n.pub.eval(
       CHECK_IN,
       1,
@@ -249,6 +256,7 @@ export async function checkIn(userId: string, sessionId: string, clientId: strin
       String(KEY_TTL_S),
       own ? own.id : "",
       ownJson,
+      away ? "1" : "0",
     );
     if (Number(refreshed) > 0) open = true;
   } catch (err) {
@@ -285,6 +293,23 @@ export async function isOnline(userId: string): Promise<boolean> {
   } catch (err) {
     console.error("bus: online check failed", err instanceof Error ? err.message : err);
     return false;
+  }
+}
+
+// Whether a person has a tab open anywhere that can show them an alert itself: one that isn't away (Connection.away). A
+// message or a call to someone without one alerts their devices, even while a tab of theirs is still connected.
+export async function isAttentive(userId: string): Promise<boolean> {
+  for (const c of byUser.get(userId) ?? []) if (!c.away) return true;
+  const n = net();
+  if (!n) return false;
+  try {
+    const entries = (await freshEntries(n.pub, userKey(userId))).filter(([, e]) => !e.a && e.n !== NODE);
+    if (entries.length === 0) return false;
+    const up = await aliveNodes(n.pub, entries.map(([, e]) => e.n));
+    return entries.some(([, e]) => up.has(e.n));
+  } catch (err) {
+    console.error("bus: attention check failed", err instanceof Error ? err.message : err);
+    return true;
   }
 }
 

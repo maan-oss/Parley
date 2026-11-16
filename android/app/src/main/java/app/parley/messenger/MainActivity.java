@@ -69,6 +69,8 @@ public class MainActivity extends BridgeActivity {
             uri = intent.getData();
         }
         if (uri == null) return;
+        // A Parley link (App Links) isn't a file: the app plugin hands it to the web app (components/parley/app-links.tsx).
+        if ("https".equals(uri.getScheme()) || "http".equals(uri.getScheme())) return;
         intent.setAction(null);
         final Uri shared = uri;
         new Thread(() -> {

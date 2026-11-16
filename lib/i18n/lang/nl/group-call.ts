@@ -69,7 +69,6 @@ export const nl: Translation<typeof en> = {
   "voiceChat.handsUp_other": "{count} handen omhoog",
   "voiceChat.invite": "Uitnodigen om te spreken",
   "voiceChat.inviteName": "{name} uitnodigen om te spreken",
-  "voiceChat.inviteSub": "Ze krijgen een verzoek. Hun microfoon blijft uit totdat ze zelf kiezen.",
   "voiceChat.invited": "{name} gevraagd om te spreken",
   "voiceChat.lower": "Hand laten zakken",
   "voiceChat.lowerName": "Hand van {name} laten zakken",
@@ -81,6 +80,5 @@ export const nl: Translation<typeof en> = {
   "voiceChat.captionsOff": "Live ondertiteling uitzetten",
   "voiceChat.captionsPreparing": "Ondertiteling wordt op dit apparaat voorbereid…",
   "voiceChat.captionsWaiting": "Wat mensen zeggen, verschijnt hier.",
-  "voiceChat.captionsNote": "Op dit apparaat geschreven. De audio van de oproep wordt nergens naartoe verzonden.",
   "voiceChat.captionsUnavailable": "Live ondertiteling is op dit apparaat niet beschikbaar in uw taal.",
 };

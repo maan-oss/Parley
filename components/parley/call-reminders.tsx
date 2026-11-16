@@ -12,6 +12,9 @@ import { useI18n } from "./i18n";
 import { PickerSheet } from "./pickers";
 import { uid, useApp } from "./provider";
 import { Button, useNow } from "./ui";
+import { Calendar } from "./date-picker";
+import { TimeWheels } from "./schedule";
+import { cn } from "@/lib/cn";
 
 // Reminders to call back, for a call this person missed: "Remind me" on the call (its bubble in the chat, or its menu in
 // Calls) offers a few times, or a day and time picked. When it's time, Parley says "Call Ben back" — a card in the app
@@ -55,9 +58,11 @@ function quickTimes(now: number): { key: string; at: number; icon: typeof Clock3
 // The sheet for setting, moving or removing the reminder on a missed call.
 export function RemindSheet({ call, open, onClose }: { call: CallLog | null; open: boolean; onClose: () => void }) {
   const { state, act, toast } = useApp();
-  const { t, format } = useI18n();
+  const { t, format, locale } = useI18n();
   const current = useCallReminder(call?.id);
   const [picking, setPicking] = useState(false);
+  const [calendar, setCalendar] = useState(false);
+  const [clock, setClock] = useState(false);
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
   const [problem, setProblem] = useState(false);
@@ -147,14 +152,55 @@ export function RemindSheet({ call, open, onClose }: { call: CallLog | null; ope
         {picking && (
           <motion.div key="pick" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.2, ease: [0.2, 0.7, 0.3, 1] }} className="overflow-hidden">
             <div className="flex flex-col gap-2.5 pt-3">
-              <label className="glass flex h-12 items-center justify-between gap-3 rounded-2xl px-4">
-                <span className="text-[15px]">{t("calls.callback.date")}</span>
-                <input type="date" value={date} min={openedAt ? dayKey(new Date(openedAt)) : undefined} onChange={(e) => { setDate(e.target.value); setProblem(false); }} className="min-w-0 bg-transparent text-[15px] outline-none" />
-              </label>
-              <label className="glass flex h-12 items-center justify-between gap-3 rounded-2xl px-4">
-                <span className="text-[15px]">{t("calls.callback.time")}</span>
-                <input type="time" step={60} value={time} onChange={(e) => { setTime(e.target.value); setProblem(false); }} className="min-w-0 bg-transparent text-[15px] outline-none" />
-              </label>
+              {/* The day on Parley's own calendar, opened under its row: this is a sheet already, so no second one over it. */}
+              <div className="glass overflow-hidden rounded-2xl">
+                <button type="button" aria-expanded={calendar} onClick={() => { setCalendar((c) => !c); setClock(false); }} className="focus-inset flex h-12 w-full items-center justify-between gap-3 px-4 text-start">
+                  <span className="text-[15px]">{t("calls.callback.date")}</span>
+                  <span suppressHydrationWarning className={cn("rounded-full px-3 py-1 text-[14.5px] font-semibold tabular-nums transition-colors", calendar ? "metal" : "bg-foreground/[0.06]")}>
+                    {date ? new Intl.DateTimeFormat(locale, { weekday: "short", day: "numeric", month: "short" }).format(new Date(`${date}T12:00`)) : "—"}
+                  </span>
+                </button>
+                <AnimatePresence initial={false}>
+                  {calendar && (
+                    <motion.div key="cal" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.24, ease: [0.2, 0.7, 0.3, 1] }} className="overflow-hidden">
+                      <Calendar
+                        className="px-2 pb-2"
+                        value={date}
+                        min={openedAt ? dayKey(new Date(openedAt)) : undefined}
+                        onPick={(iso) => {
+                          setDate(iso);
+                          setProblem(false);
+                          setCalendar(false);
+                        }}
+                      />
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+              {/* The time on the same wheels as a scheduled message's, opened under its row. */}
+              <div className="glass overflow-hidden rounded-2xl">
+                <button type="button" aria-expanded={clock} onClick={() => setClock((c) => !c)} className="focus-inset flex h-12 w-full items-center justify-between gap-3 px-4 text-start">
+                  <span className="text-[15px]">{t("calls.callback.time")}</span>
+                  <span suppressHydrationWarning className={cn("rounded-full px-3 py-1 text-[14.5px] font-semibold tabular-nums transition-colors", clock ? "metal" : "bg-foreground/[0.06]")}>
+                    {date && time ? format.clock(new Date(`${date}T${time}`).getTime()) : "—"}
+                  </span>
+                </button>
+                <AnimatePresence initial={false}>
+                  {clock && date && time && (
+                    <motion.div key="clock" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.24, ease: [0.2, 0.7, 0.3, 1] }} className="overflow-hidden">
+                      <div className="pt-1">
+                        <TimeWheels
+                          value={new Date(`${date}T${time}`).getTime()}
+                          onChange={(at) => {
+                            setTime(timeKey(new Date(at)));
+                            setProblem(false);
+                          }}
+                        />
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
               {problem && (
                 <p role="alert" className="px-1 text-[13px] leading-snug text-destructive">
                   {t("calls.callback.badTime")}
@@ -169,7 +215,6 @@ export function RemindSheet({ call, open, onClose }: { call: CallLog | null; ope
           <Trash2 size={17} aria-hidden /> {t("calls.callback.remove")}
         </button>
       )}
-      <p className="mt-3 px-1 text-[12.5px] leading-snug text-muted-foreground">{t("calls.callback.note")}</p>
     </PickerSheet>
   );
 }

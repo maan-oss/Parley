@@ -113,7 +113,6 @@ export const fi: Translation<typeof en> = {
   "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "Sivua ei löytynyt",
   "notFound.title": "Tätä sivua ei ole",
-  "notFound.text": "Linkki on ehkä rikki tai sivu on siirretty. Keskustelunne ovat siellä, missä jätitte ne.",
   "notFound.home": "Siirry keskusteluihin",
   "error.title": "Jotain meni pieleen",
   "error.text": "Parley ei voinut näyttää tätä näkymää. Viestinne ovat turvassa. Yritä uudelleen, ja jos ongelma jatkuu, lataa sivu uudelleen.",

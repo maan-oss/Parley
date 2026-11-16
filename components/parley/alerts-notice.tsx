@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { createPortal } from "react-dom";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { X } from "lucide-react";
+import { cn } from "@/lib/cn";
 import { useI18n } from "./i18n";
 import { Button, IconButton, useIsDesktop } from "./ui";
 
@@ -37,32 +37,33 @@ export function AlertsNotice() {
   const [hidden, setHidden] = useState(wasHidden);
   const [, bump] = useState(0);
   // The line waits for the first touch, key or scroll. Drawn at load it would push the chat list down as the page settles.
+  // It comes once that first gesture has finished, and a moment later: drawn on the press itself it could land under the
+  // finger or pointer and take the click meant for the button there.
   const [engaged, setEngaged] = useState(false);
   useEffect(() => {
     if (engaged) return;
-    const on = () => setEngaged(true);
-    const events = ["pointerdown", "keydown", "touchstart", "wheel"] as const;
-    const options = { once: true, passive: true, capture: true };
+    let timer = 0;
+    const on = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => setEngaged(true), 400);
+    };
+    const events = ["pointerup", "keyup", "touchend", "wheel"] as const;
+    const options = { passive: true, capture: true };
     events.forEach((e) => window.addEventListener(e, on, options));
-    return () => events.forEach((e) => window.removeEventListener(e, on, options));
+    return () => {
+      window.clearTimeout(timer);
+      events.forEach((e) => window.removeEventListener(e, on, options));
+    };
   }, [engaged]);
   const shown = engaged && perm !== "granted" && perm !== "unsupported" && !hidden;
-  const box = useRef<HTMLDivElement>(null);
-  // On a computer the line sits at the bottom right with the other notices, and they stand clear of it: ui.tsx's Toasts reads
-  // --alerts-lift, the line's height. A phone keeps the line in the list.
+  // For a moment after it comes, a press goes through the line to whatever is under it: a tap or click already on its way
+  // when the line came in was meant for that, not for the line.
+  const [live, setLive] = useState(false);
   useEffect(() => {
-    const el = box.current;
-    if (!desktop || !shown || !el) return;
-    const root = document.documentElement;
-    const measure = () => root.style.setProperty("--alerts-lift", `${el.offsetHeight + 8}px`);
-    measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(el);
-    return () => {
-      ro.disconnect();
-      root.style.removeProperty("--alerts-lift");
-    };
-  }, [desktop, shown]);
+    if (!shown) return;
+    const id = window.setTimeout(() => setLive(true), 600);
+    return () => window.clearTimeout(id);
+  }, [shown]);
   if (!shown) return null;
 
   const allow = async () => {
@@ -72,7 +73,7 @@ export function AlertsNotice() {
 
   const line = (
     // Solid white, as every notice is: nothing behind it shows through.
-    <div ref={box} role="status" className="menu-surface pointer-events-auto flex w-max max-w-[min(420px,100%)] items-center gap-2 rounded-[20px] ps-4 pe-1.5 py-1.5 text-[13.5px] font-medium">
+    <div role="status" className={cn(live ? "pointer-events-auto" : "pointer-events-none", "menu-surface flex w-max max-w-[min(420px,100%)] items-center gap-2 rounded-[20px] ps-4 pe-1.5 py-1.5 text-[13.5px] font-medium [animation:enter-rise_320ms_var(--ease-out)_both]")}>
       <span className="min-w-0 flex-1 truncate">{desktop ? t("chats.alerts.off") : t("settings.notify.pushOff")}</span>
       {perm === "default" && (
         <Button size="sm" variant="glass" onClick={() => void allow()}>
@@ -92,9 +93,7 @@ export function AlertsNotice() {
       />
     </div>
   );
-  if (!desktop) return line;
-  return createPortal(
-    <div className="pointer-events-none fixed end-6 z-[60] max-w-[calc(100vw-var(--list-reserve,24px)-24px)] bottom-[calc(var(--toast-lift,0px)+24px)]">{line}</div>,
-    document.body,
-  );
+  // At the foot of the chat list on every size, as a desktop app keeps it in its list, clear of the conversation and of the
+  // notices in the corner.
+  return line;
 }

@@ -75,7 +75,6 @@ export const hr: Translation<typeof en> = {
   "voiceChat.handsUp_few": "{count} podignute ruke",
   "voiceChat.invite": "Pozovi da govori",
   "voiceChat.inviteName": "Pozovi osobu {name} da govori",
-  "voiceChat.inviteSub": "Dobivaju poziv. Njihov mikrofon ostaje isključen dok ne odluče.",
   "voiceChat.invited": "Poziv za govor poslan osobi {name}",
   "voiceChat.lower": "Spusti ruku",
   "voiceChat.lowerName": "Spusti ruku: {name}",
@@ -87,6 +86,5 @@ export const hr: Translation<typeof en> = {
   "voiceChat.captionsOff": "Isključi titlove uživo",
   "voiceChat.captionsPreparing": "Priprema titlova na ovom uređaju…",
   "voiceChat.captionsWaiting": "Ovdje će se prikazivati ono što ljudi govore.",
-  "voiceChat.captionsNote": "Stvaraju se na ovom uređaju. Zvuk poziva ne šalje se nikamo.",
   "voiceChat.captionsUnavailable": "Titlovi uživo nisu dostupni na vašem jeziku na ovom uređaju.",
 };

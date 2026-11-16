@@ -23,11 +23,15 @@ const log = (ok, label, extra = "") => {
 
 async function signUp(page, who) {
   await page.goto(`${BASE}/welcome`);
-  await page.getByRole("tab", { name: "Create account", exact: true }).click();
+  await page.getByRole("button", { name: "Create account", exact: true }).click();
   await page.getByLabel("Your name", { exact: true }).fill(who.name);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Password", { exact: true }).fill(who.pw);
+  await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
+  await page.locator("form button[type=submit]").click();
   await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   // A new account opens on the first-run setup. These tests skip it.
@@ -149,7 +153,8 @@ try {
     () => log(false, "unpinning the last message removes the banner"),
   );
   await B.goto(benChat);
-  await B.getByText("Not pinned", { exact: true }).waitFor({ timeout: T });
+  // The reloaded page may draw its kept copy first (the banner still there for a frame), so this waits for the message alone.
+  await B.getByText("Not pinned", { exact: true }).first().waitFor({ timeout: T });
   await B.waitForTimeout(600);
   const leftover = await banner(B).count();
   log(leftover === 0, "Ben's chat has no banner once everything is unpinned", `${leftover} banners`);

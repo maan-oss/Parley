@@ -79,7 +79,9 @@ export function useMuteToggle() {
       toast(t("info.mute.unmuted"));
     } else setTarget(chat);
   };
-  return { toggle, sheet: <MuteSheet chat={target} onClose={() => setTarget(null)} /> };
+  // The sheet itself, whatever the chat's state: it has Off among its choices (a chat's info opens it this way).
+  const choose = (chat: Chat) => setTarget(chat);
+  return { toggle, choose, sheet: <MuteSheet chat={target} onClose={() => setTarget(null)} /> };
 }
 
 export function MuteMark({ chat, left }: { chat: Chat; left: string | null }) {
@@ -110,7 +112,7 @@ export function useOpenLocked() {
         open={!!asking}
         onClose={() => setAsking(null)}
         title={t("chats.locked")}
-        steps={[{ key: "pin", title: t("info.pin.enter"), hint: t("info.pin.enterHint") }]}
+        steps={[{ key: "pin", title: t("info.pin.enter") }]}
         submitLabel={t("info.pin.openLocked")}
         onSubmit={({ pin }) => openLockedChats(pin)}
         onDone={() => reveal(!!asking?.go)}

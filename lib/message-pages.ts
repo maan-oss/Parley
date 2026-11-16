@@ -5,6 +5,15 @@ import type { Message, State } from "./types";
 
 const byTime = (a: Message, b: Message) => a.createdAt - b.createdAt;
 
+// A message this browser has already opened, sent again (a sync from an older cursor, a full copy after a reload) in an envelope
+// it can no longer open: an envelope opens once, and the text kept from it may not have reached the device's store before the
+// page went. The copy that came keeps what changed on the server (ticks, reactions, a star), and the text read here stays,
+// rather than the message turning into one that waits to be opened. A message deleted for everyone takes the copy that came.
+export function keepOpened(fresh: Message, had: Message | undefined): Message {
+  if (!had || fresh.deleted || !fresh.meta?.undecryptable || had.meta?.undecryptable || had.deleted) return fresh;
+  return { ...fresh, body: had.body, meta: had.meta };
+}
+
 // The newest `size` messages of each chat. A chat with more says so (historyMore), so the browser asks for the rest.
 export function newestPage(state: State, size: number): State {
   const messages: State["messages"] = {};
@@ -27,7 +36,9 @@ export function keepLoadedHistory(fresh: State, current: State): State {
   const chats = fresh.chats.map((c) => {
     const had = current.chats.find((x) => x.id === c.id);
     if (!had) return c;
-    const got = fresh.messages[c.id] ?? [];
+    const opened = new Map((current.messages[c.id] ?? []).map((m) => [m.id, m]));
+    const got = (fresh.messages[c.id] ?? []).map((m) => keepOpened(m, opened.get(m.id)));
+    if (got.length) messages[c.id] = got;
     if (got.length) {
       const oldest = got.reduce((min, m) => Math.min(min, m.createdAt), Infinity);
       const older = (current.messages[c.id] ?? []).filter((m) => m.createdAt < oldest);

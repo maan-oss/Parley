@@ -4,8 +4,9 @@ import { DAY, normaliseState } from "../defaults";
 import { TIMER_MS, keptCallLogs } from "./retention";
 import { isLive } from "../status";
 import { reduce, type Op } from "../ops";
-import { isGroupCipher } from "../e2e/envelope";
+import { holdsEntries, holdsEnvelope, isGroupCipher } from "../e2e/envelope";
 import { dropUnreferenced } from "./sender-keys";
+import { HEAVY_ROWS, cutArchive, messageIdsOf, noteHeavy, takeArchived } from "./archive";
 import type { Message, State, Visibility } from "../types";
 
 // Each person has one saved copy of what they see: their chats, messages, statuses and calls.
@@ -77,13 +78,42 @@ function keep(userId: string, e: Entry) {
 }
 
 // Every write of a message row takes the next number from message_rev, so a device can ask for the rows changed since a
-// number it has seen (lib/server/sync.ts). The person's copy keeps the highest (docs.rev).
+// number it has seen (lib/server/sync.ts). The person's copy keeps the highest (docs.rev). sealed_at is when the row first
+// took the envelope it holds (lib/server/envelopes.ts): a reaction or a star written later doesn't move it.
 const UPSERT_MESSAGE =
-  "INSERT INTO messages (user_id, id, chat_id, created_at, json, rev) VALUES (?, ?, ?, ?, ?, nextval('message_rev')) ON CONFLICT(user_id, id) DO UPDATE SET chat_id = excluded.chat_id, created_at = excluded.created_at, json = excluded.json, rev = excluded.rev RETURNING rev";
+  "INSERT INTO messages (user_id, id, chat_id, created_at, json, rev, sealed_at) VALUES (?, ?, ?, ?, ?, nextval('message_rev'), ?) ON CONFLICT(user_id, id) DO UPDATE SET chat_id = excluded.chat_id, created_at = excluded.created_at, json = excluded.json, rev = excluded.rev, sealed_at = CASE WHEN excluded.sealed_at IS NULL THEN NULL ELSE COALESCE(messages.sealed_at, excluded.sealed_at) END RETURNING rev";
 
+// An envelope cut for a person with none of their devices in it (the sender's copy, when they send from their only device) holds
+// nothing to clear: it takes no clock, so it never waits for the sweep (lib/server/envelopes.ts) and can be put away with the
+// rest of the old messages (lib/server/archive.ts).
 async function upsertMessage(userId: string, chatId: string, m: Message): Promise<number> {
-  const row = await one<{ rev: number }>(UPSERT_MESSAGE, [userId, m.id, chatId, m.createdAt, JSON.stringify(m)]);
+  const sealed = holdsEntries(m) ? Date.now() : null;
+  const row = await one<{ rev: number }>(UPSERT_MESSAGE, [userId, m.id, chatId, m.createdAt, JSON.stringify(m), sealed]);
   return row?.rev ?? 0;
+}
+
+// The envelopes lib/server/envelopes.ts has just cleared in the database, cleared in the copy held here too, so their memory
+// goes with them. A copy another process holds keeps them until it is read again. That is harmless: a device opens what it
+// kept either way, and a change that process writes to one of those messages only puts its envelope back for another round.
+export function clearedInMemory(userId: string, ids: readonly string[], cipher: string): void {
+  ciphersInMemory(userId, new Map(ids.map((id) => [id, cipher])));
+}
+
+// clearedInMemory with a cipher of its own for each message: the envelopes lib/server/envelopes.ts has just cut down to the
+// devices that haven't opened them yet (stripOpened).
+export function ciphersInMemory(userId: string, ciphers: ReadonlyMap<string, string>): void {
+  const e = copies.get(userId);
+  if (!e) return;
+  for (const [id, cipher] of ciphers) {
+    const m = e.refs.get(id);
+    if (!m || !holdsEnvelope(m)) continue;
+    const next = { ...m, cipher };
+    const list = e.lists.get(m.chatId);
+    const at = list ? list.indexOf(m) : -1;
+    if (!list || at < 0) continue;
+    list[at] = next;
+    e.refs.set(id, next);
+  }
 }
 
 // A removed message leaves a note with a number of its own, so a device that had it drops it at its next sync. An empty id
@@ -133,6 +163,8 @@ async function loadEntry(userId: string): Promise<Entry | null> {
     e.refs.set(m.id, m);
   }
   e.count = rows.length;
+  // A copy this big has old rows to put away (lib/server/archive.ts): it is looked at first.
+  if (e.count > HEAVY_ROWS) noteHeavy(userId);
   e.state = { ...e.state, messages: Object.fromEntries(e.lists) };
   return e;
 }
@@ -143,6 +175,8 @@ async function loadEntry(userId: string): Promise<Entry | null> {
 async function persist(userId: string, e: Entry, messages: State["messages"]): Promise<number> {
   const sealedGone: string[] = [];
   const notes: [string, string][] = [];
+  // Chats emptied (cleared) or gone from the copy: their put-away messages go too (lib/server/archive.ts).
+  const cut: string[] = [];
   let top = 0;
   const gone = (m: Message) => {
     if (isGroupCipher(m.cipher)) sealedGone.push(m.id);
@@ -150,6 +184,7 @@ async function persist(userId: string, e: Entry, messages: State["messages"]): P
   for (const [chatId, list] of Object.entries(messages)) {
     const before = e.lists.get(chatId);
     if (before === list) continue;
+    if (list.length === 0) cut.push(chatId);
     let added = 0;
     for (const m of list) {
       const old = e.refs.get(m.id);
@@ -184,10 +219,12 @@ async function persist(userId: string, e: Entry, messages: State["messages"]): P
       gone(m);
     }
     if (before.length) notes.push([chatId, ""]);
+    cut.push(chatId);
     e.count -= before.length;
     e.lists.delete(chatId);
   }
   if (sealedGone.length) await dropUnreferenced(sealedGone);
+  await cutArchive(userId, cut);
   return Math.max(top, await noteGone(userId, notes));
 }
 
@@ -277,10 +314,57 @@ export function forgetDoc(userId: string) {
 // The read, the change and the save are one transaction: nothing else can save this copy in between.
 // One person's copy is changed by one save at a time: the row lock taken first makes a second save of the same copy wait
 // for the first to commit, and then read what it wrote. Saves of different people's copies don't wait for each other.
-async function mutateDoc(userId: string, fn: (s: State) => State): Promise<{ state: State; rev: RevSpan } | null> {
+// Brings put-away messages (lib/server/archive.ts) that `ids` name back into the copy and its rows, so a change to an old
+// message (a reaction, an edit, a star, a delete) finds it. Each takes a new rev, so devices hear of it with the change.
+// Run while holding the copy's row. Returns how many came back.
+async function thawInto(userId: string, ids: readonly string[]): Promise<number> {
+  if (ids.length === 0) return 0;
+  const e = await entryOf(userId);
+  if (!e) return 0;
+  const missing = [...new Set(ids)].filter((id) => !e.refs.has(id));
+  if (missing.length === 0) return 0;
+  const back = await takeArchived(userId, missing);
+  if (back.size === 0) return 0;
+  // The copy in memory changes as the rows are written, so a rollback must take it away (read again next time).
+  ifRolledBack(() => copies.delete(userId));
+  const messages = { ...e.state.messages };
+  for (const m of back.values()) {
+    e.rev = Math.max(e.rev, await upsertMessage(userId, m.chatId, m));
+    const list = e.lists.get(m.chatId) ?? [];
+    let at = list.length;
+    while (at > 0 && list[at - 1].createdAt > m.createdAt) at--;
+    list.splice(at, 0, m);
+    e.lists.set(m.chatId, list);
+    messages[m.chatId] = list;
+    e.refs.set(m.id, m);
+    e.count += 1;
+  }
+  e.state = { ...e.state, messages };
+  return back.size;
+}
+
+// thawInto on its own, for a check that reads the copy before any change is made to it (lib/server/engine.ts, commitOp): the
+// copy's row takes the new rev, so every server reads it again with these messages in it.
+export async function thawMessages(userId: string, ids: readonly string[]): Promise<void> {
+  if (ids.length === 0) return;
+  await tx(
+    async () => {
+      if (!(await one("SELECT 1 FROM docs WHERE user_id = ? FOR UPDATE", [userId]))) return;
+      if ((await thawInto(userId, ids)) === 0) return;
+      const e = copies.get(userId);
+      if (!e) return;
+      const saved = await one<{ version: string }>("UPDATE docs SET rev = GREATEST(rev, ?) WHERE user_id = ? RETURNING xmin::text AS version", [e.rev, userId]);
+      e.version = saved?.version ?? "";
+    },
+    { readCommitted: true },
+  );
+}
+
+async function mutateDoc(userId: string, fn: (s: State) => State, ids: readonly string[] = []): Promise<{ state: State; rev: RevSpan } | null> {
   return tx(
     async () => {
       if (!(await one("SELECT 1 FROM docs WHERE user_id = ? FOR UPDATE", [userId]))) return null;
+      await thawInto(userId, ids);
       const current = await readDoc(userId);
       if (!current) return null;
       const next = fn(current);
@@ -293,13 +377,13 @@ async function mutateDoc(userId: string, fn: (s: State) => State): Promise<{ sta
 
 export async function applyOps(userId: string, ops: Op[]): Promise<State | null> {
   if (ops.length === 0) return readDoc(userId);
-  return (await mutateDoc(userId, (s) => ops.reduce(reduce, s)))?.state ?? null;
+  return (await mutateDoc(userId, (s) => ops.reduce(reduce, s), messageIdsOf(ops)))?.state ?? null;
 }
 
 // applyOps, saying what the save did to the person's message rows, for the live event that tells their tabs (engine.ts send).
 export async function applyOpsAt(userId: string, ops: Op[]): Promise<RevSpan | null> {
   if (ops.length === 0) return null;
-  return (await mutateDoc(userId, (s) => ops.reduce(reduce, s)))?.rev ?? null;
+  return (await mutateDoc(userId, (s) => ops.reduce(reduce, s), messageIdsOf(ops)))?.rev ?? null;
 }
 
 // applyOpsAt, only if the copy as it stands passes `when` (a big group's message goes straight into each copy that already
@@ -309,6 +393,7 @@ export async function applyOpsWhen(userId: string, when: (s: State) => boolean, 
   return tx(
     async () => {
       if (!(await one("SELECT 1 FROM docs WHERE user_id = ? FOR UPDATE", [userId]))) return null;
+      await thawInto(userId, messageIdsOf(ops));
       const current = await readDoc(userId);
       if (!current) return null;
       if (!when(current)) return "skipped";

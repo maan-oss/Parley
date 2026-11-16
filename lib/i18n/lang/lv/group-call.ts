@@ -75,7 +75,6 @@ export const lv: Translation<typeof en> = {
   "voiceChat.handsUp_zero": "{count} paceltu roku",
   "voiceChat.invite": "Uzaicināt runāt",
   "voiceChat.inviteName": "Uzaicināt runāt: {name}",
-  "voiceChat.inviteSub": "Viņiem tiek jautāts. Viņu mikrofons paliek izslēgts, kamēr viņi neizvēlas.",
   "voiceChat.invited": "{name} uzaicināts runāt",
   "voiceChat.lower": "Nolaist roku",
   "voiceChat.lowerName": "Nolaist roku: {name}",
@@ -87,6 +86,5 @@ export const lv: Translation<typeof en> = {
   "voiceChat.captionsOff": "Izslēgt subtitrus reāllaikā",
   "voiceChat.captionsPreparing": "Subtitri tiek sagatavoti šajā ierīcē…",
   "voiceChat.captionsWaiting": "Šeit parādīsies tas, ko cilvēki saka.",
-  "voiceChat.captionsNote": "Tiek rakstīts šajā ierīcē. Zvana audio netiek nekur sūtīts.",
   "voiceChat.captionsUnavailable": "Subtitri reāllaikā šajā ierīcē jūsu valodā nav pieejami.",
 };

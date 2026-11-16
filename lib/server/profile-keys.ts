@@ -3,7 +3,7 @@ import { MOTION_MAX_BYTES } from "@/lib/photo-path";
 import { emit } from "./bus";
 import { docPrivacy } from "./docs";
 import { contactListOf } from "./contacts";
-import { checkEnvelope, copyOrNull, type DeviceInfo } from "./e2e";
+import { DEVICE_COLUMNS, checkEnvelope, copyOrNull, deviceInfo, type DeviceInfo, type DeviceRow } from "./e2e";
 import { removeMedia } from "./uploads";
 import { MAX_ENVELOPE_CHARS, type Envelope } from "../e2e/envelope";
 import { failure, type Failure } from "../i18n/errors";
@@ -113,8 +113,8 @@ export async function profileGrantDevices(owner: string, userIds: string[]): Pro
   const want = new Set(await profileAudience(owner));
   const ids = [...new Set(userIds)].filter((id) => typeof id === "string" && want.has(id)).slice(0, PROFILE_GRANT_MAX);
   if (ids.length === 0) return [];
-  const rows = await all<{ id: string; user_id: string; curve25519: string; ed25519: string }>("SELECT id, user_id, curve25519, ed25519 FROM e2e_devices WHERE user_id = ANY(?::text[])", [ids]);
-  return rows.map((r) => ({ deviceId: r.id, userId: r.user_id, curve25519: r.curve25519, ed25519: r.ed25519 }));
+  const rows = await all<DeviceRow>(`SELECT ${DEVICE_COLUMNS} FROM e2e_devices WHERE user_id = ANY(?::text[])`, [ids]);
+  return rows.map(deviceInfo);
 }
 
 // Keeps the profile key the owner's browser sealed for some people: one envelope with entries for their devices, of which each
@@ -206,7 +206,7 @@ export async function sealProfile(owner: string, input: SealedProfileInput): Pro
 // Deletes the plain files a first sealing replaced, once nothing else shows them.
 export async function dropReplaced(ids: string[]): Promise<void> {
   for (const id of ids) {
-    const used = await one("SELECT 1 FROM users WHERE photo = ? OR banner = ? UNION ALL SELECT 1 FROM chats WHERE photo = ? LIMIT 1", [id, id, id]);
+    const used = await one("SELECT 1 FROM users WHERE photo = ? OR banner = ? UNION ALL SELECT 1 FROM chats WHERE photo = ? OR banner = ? LIMIT 1", [id, id, id, id]);
     if (!used) await removeMedia(id);
   }
 }

@@ -47,7 +47,7 @@ export function Chip({ selected = false, className, children, ...rest }: ButtonH
     <button
       type="button"
       aria-pressed={selected}
-      className={cn(CHIP, selected ? "metal text-(--metal-text) hover:brightness-110" : "glass text-foreground hover:bg-foreground/[0.05]", className)}
+      className={cn(CHIP, selected ? "metal text-(--metal-text) metal-hover" : "glass text-foreground hover:bg-foreground/[0.05]", className)}
       {...rest}
     >
       {children}
@@ -101,10 +101,10 @@ function radioKeys<T>(e: KeyboardEvent<HTMLElement>, values: readonly T[], curre
   e.currentTarget.querySelectorAll<HTMLElement>("[role=radio]")[to]?.focus();
 }
 
-// A search box with the same field treatment as every other text field: the glass, and the soft halo on focus.
+// A search box, the same shape as every other search field (search-field in globals.css).
 function SearchBox({ value, onChange, placeholder, clearLabel, trailing }: { value: string; onChange: (v: string) => void; placeholder: string; clearLabel?: string; trailing?: ReactNode }) {
   return (
-    <div className="field flex h-[52px] items-center gap-2.5 rounded-[20px] ps-4 pe-1.5">
+    <div data-search-field className="search-field flex h-11 items-center gap-2.5 rounded-full ps-4 pe-1">
       <Search size={17} strokeWidth={1.9} aria-hidden className="shrink-0 text-muted-foreground" />
       <input
         value={value}
@@ -165,7 +165,7 @@ export function LanguagesEditor({ value, onChange }: { value: string[]; onChange
                 onClick={() => remove(code)}
                 aria-label={t("meet.speak.remove", { language: englishName(code) })}
                 title={englishName(code)}
-                className={cn(CHIP, "metal h-10 gap-2 pe-3 text-(--metal-text) hover:brightness-110")}
+                className={cn(CHIP, "metal h-10 gap-2 pe-3 text-(--metal-text) metal-hover")}
               >
                 <span dir="auto">{nativeName(code)}</span>
                 <X size={14} strokeWidth={2.4} aria-hidden className="opacity-70" />
@@ -497,7 +497,7 @@ export function AreaEditor({ value, onChange }: { value: Area | null; onChange: 
                 onClick={() => pickReach(r.value)}
                 className={cn(
                   "flex min-h-[78px] flex-col items-start justify-center rounded-[20px] px-4 py-3 text-start transition-[transform,background-color,filter] duration-base active:scale-[0.98] [&:last-child:nth-child(odd)]:col-span-2",
-                  on ? "metal hover:brightness-110" : "glass hover:bg-foreground/[0.05]",
+                  on ? "metal metal-hover" : "glass hover:bg-foreground/[0.05]",
                 )}
               >
                 <span className="text-[17px] leading-tight font-semibold tracking-[-0.01em]">{r.title}</span>

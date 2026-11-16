@@ -3,11 +3,12 @@ import { failure, type ErrorCode, type Failure } from "../i18n/errors";
 import { isLang, languageInfo, parseLang, type Lang } from "../i18n/languages";
 import { t } from "../i18n";
 import { all, one, run, tx } from "./pg";
-import { emit, isOnline } from "./bus";
+import { emit, isAttentive, isOnline } from "./bus";
 import { saveMeet } from "./meet-profile";
-import { applyOps, applyOpsAt, applyOpsWhen, readDoc, type RevSpan } from "./docs";
+import { applyOps, applyOpsAt, applyOpsWhen, readDoc, thawMessages, type RevSpan } from "./docs";
+import { archivedMessage, messageIdsOf } from "./archive";
 import { userFor, userRow, usersFor } from "./accounts";
-import { addToContacts, audienceOf, contactListOf, groupGate, mayAddToGroups, mayMessage, messageGate } from "./contacts";
+import { addToContacts, audienceOf, contactListOf, groupGate, mayAddToGroups, mayMessage, messageGate, setRemoved } from "./contacts";
 import { heldIn, meetAllowed, supervisionOf } from "./family-rules";
 import { familyRefuses } from "../family";
 import {
@@ -15,6 +16,7 @@ import {
   deleteStatus,
   postStatus,
   reactToStatus,
+  scopeMembersChanged,
   statusAudienceChanged,
   statusPairBefore,
   statusPairChanged,
@@ -59,10 +61,12 @@ import { AUTO_DOWNLOAD_CHOICES, AUTO_MEDIA_KINDS } from "../auto-download";
 import { darkHoursOk, isThemeMode } from "../theme";
 import type { AutoDownload, BroadcastCopy, BroadcastList, Chat, ChatFolder, Community, Disappearing, GroupPermissions, GroupWho, Message, MessageKind, Reminder, ScheduledCall, Settings, SettingsPatch, State, Ticks, ToneName, User, Visibility } from "../types";
 import { isBubbleChoice } from "../bubbles";
+import { SLOW_STEPS, slowStep, slowWaitMs } from "../slow-mode";
 import { isPhotoWallpaper } from "../look";
 import { isAppIcon, isAppTheme, isPlusWallpaper, isPremiumAppIcon, isPremiumAppTheme } from "../billing-rules";
 import { plusFor } from "./billing";
 import { MOTION_MAX_BYTES, MOTION_MIME, photoFileId, photoPath } from "@/lib/photo-path";
+import { mark } from "./timing";
 
 // Family supervision's requests, holds and alerts (lib/server/family.ts). That module writes with this one's `send`, so it
 // is loaded when first needed rather than imported, and the two don't import each other.
@@ -86,6 +90,8 @@ interface ChatRow {
   advanced_privacy: number;
   // Group setting: 1 when people who join with the invite link wait for an admin to approve them.
   join_approval: number;
+  // Group setting: seconds between one member's messages (0 is off; lib/slow-mode.ts).
+  slow_seconds: number;
   perm_send: string;
   perm_add: string;
   // Who may set member tags ('all' or 'admins'). Rows from before tags read as 'all'.
@@ -98,6 +104,10 @@ interface ChatRow {
   // An encrypted group's photo: its reference and its file's key, sealed under the group's key. Null for a plain photo (one set
   // before the group's photos were sealed, which stays until it is changed) or none.
   photo_cipher?: string | null;
+  // A group's banner picture (a media id, or null for none), its sealed reference for an encrypted group, and its colour's hue.
+  banner?: string | null;
+  banner_cipher?: string | null;
+  banner_hue?: number | null;
 }
 
 // A sealed name or description as the browser sends it: "nonce.ciphertext" in base64url, of a size no longer than a name or
@@ -269,7 +279,18 @@ async function tagsOf(chatId: string): Promise<Record<string, string>> {
 // What a fresh copy shows of each group and channel in a person's list, as projection.ts sets it over the saved chat: the photo
 // for members only, and for members the name, description, admins, rules and (encrypted groups) the key fields. Five queries
 // in all, whatever the number of groups. A chat that no longer exists maps to null (it shows with no photo).
-export type GroupFields = Partial<Pick<Chat, "photo" | "photoCipher" | "name" | "description" | "admins" | "permissions" | "nameCipher" | "descriptionCipher" | "keyEnvelope" | "keyFrom" | "keyless" | "tagCiphers">>;
+export type GroupFields = Partial<Pick<Chat, "photo" | "photoCipher" | "banner" | "bannerCipher" | "bannerHue" | "name" | "description" | "admins" | "permissions" | "nameCipher" | "descriptionCipher" | "keyEnvelope" | "keyFrom" | "keyless" | "tagCiphers">>;
+
+// A group's banner for the people in it: the picture as a /media/ path (a plain banner), or its sealed reference (an encrypted
+// group's, which their browsers open), and the colour. Everything is "" or missing for someone who is not in the group.
+function bannerFields(row: Pick<ChatRow, "banner" | "banner_cipher" | "banner_hue">, isIn: boolean): Pick<GroupFields, "banner" | "bannerCipher" | "bannerHue"> {
+  if (!isIn) return { banner: "" };
+  return {
+    banner: row.banner && !row.banner_cipher ? `/media/${row.banner}` : "",
+    bannerCipher: row.banner_cipher || undefined,
+    bannerHue: row.banner_hue ?? undefined,
+  };
+}
 export async function groupFieldsFor(viewer: string, chatIds: string[]): Promise<Map<string, GroupFields | null>> {
   const out = new Map<string, GroupFields | null>();
   if (chatIds.length === 0) return out;
@@ -307,12 +328,13 @@ export async function groupFieldsFor(viewer: string, chatIds: string[]): Promise
     // A sealed photo goes to members as its sealed reference only (photoFields), which their browsers open.
     const photo = row.photo && isIn && !row.photo_cipher ? `/media/${row.photo}` : "";
     if (!isIn) {
-      out.set(id, { photo });
+      out.set(id, { photo, ...bannerFields(row, false) });
       continue;
     }
     const fields: GroupFields = {
       photo,
       ...photoFields(row),
+      ...bannerFields(row, true),
       name: row.name,
       description: row.description,
       admins: (adminsBy.get(id) ?? []).map((r) => r.user_id),
@@ -368,6 +390,7 @@ async function chatView(viewer: string, row: ChatRow, members: string[], lastAt:
     locked: false,
     advancedPrivacy: row.advanced_privacy === 1,
     joinApproval: row.join_approval === 1,
+    slowSeconds: slowStep(row.slow_seconds),
     unread: 0,
     draft: "",
     lastAt,
@@ -508,7 +531,11 @@ function cleanMeta(meta: Message["meta"]): Message["meta"] {
   // A video message's mark is a plain true (and only a clip keeps it: see commitInsert).
   if (out.videoNote !== true) delete out.videoNote;
   if (out.mentionAll !== true) delete out.mentionAll;
+  // A role mention: the message reaches people only through a member tag (lib/message-meta.ts findMentions).
+  if (out.mentionRole !== true) delete out.mentionRole;
   if (out.mentions !== undefined && (!Array.isArray(out.mentions) || out.mentions.some((id) => typeof id !== "string"))) delete out.mentions;
+  // A reply to one photo of an album names it by its place in the album.
+  if (out.replyItem !== undefined && !(Number.isInteger(out.replyItem) && out.replyItem >= 0 && out.replyItem < MAX_ALBUM)) delete out.replyItem;
   if (out.src !== undefined && !out.src.startsWith("/media/")) delete out.src;
   if (out.poster !== undefined && !out.poster.startsWith("/media/")) delete out.poster;
   if (out.items !== undefined) {
@@ -576,6 +603,7 @@ async function deliverMessage(actor: string, chatId: string, message: Message, c
     { type: "insert" as const, message: await copyFor(sent, actor), bumpUnread: false },
   ];
   await send(actor, senderOps, clientId);
+  mark("sender-saved", message.id);
 
   // The sender's copy is kept, so the message is the server's now: the send is answered here, and the sender's screen shows
   // Sent at once, however many people the chat has. Everyone else's copy follows straight after, in the background, in the
@@ -611,10 +639,12 @@ async function deliverToMembers(actor: string, chatId: string, message: Message,
   const quiet = message.kind === "pin";
   let reached = false;
   const others = members.filter((m) => m !== actor);
+  mark("members", message.id);
   // What the alerts need to know about everyone, asked once for the whole chat rather than once for each member: who has an
   // alert to send to at all (a browser or phone set up for alerts), whose chat is on a safety card or is a request, and who
   // has blocked the sender or been blocked by them.
   const [pushable, screened, blocked] = quiet ? [new Set<string>(), new Set<string>(), new Set<string>()] : await alertFacts(chatId, actor, others);
+  mark("facts", message.id);
   // Each member's copy is written to their own store, so several go at once: a big group's message reaches its last member in
   // about the time a small group's does, not one member after another. FAN_OUT stays under the database pool (lib/server/pg.ts).
   await eachAtOnce(others, FAN_OUT, async (m) => {
@@ -630,12 +660,20 @@ async function deliverToMembers(actor: string, chatId: string, message: Message,
     const saved = await applyOpsWhen(m, (s) => s.chats.some((c) => c.id === chatId), slimOps(ops));
     if (saved === null) return;
     let tabs = 0;
+    mark(`saved ${m.slice(0, 4)}`, message.id);
+    const online = saved !== "skipped" && (await isOnline(m));
     if (saved === "skipped") tabs = await send(m, [...(await chatOps(m, chatId)), ...ops]);
     // Someone with no tab open anywhere has nothing to hear it: they read it from their copy when they next open Parley.
-    else if (await isOnline(m)) tabs = await announce(m, ops, saved.rev);
-    if (tabs > 0) reached = true;
-    else if (!quiet && pushable.has(m) && !screened.has(m) && !blocked.has(m)) await alertWhileClosed(m, chatId, sent);
+    else if (online) tabs = await announce(m, ops, saved.rev);
+    mark(`tabs ${m.slice(0, 4)} ${tabs}`, message.id);
+    // A tab on another machine got it too (announce counts this machine's), so being online anywhere counts as delivered.
+    const here = tabs > 0 || online || (saved === "skipped" && (await isOnline(m)));
+    if (here) reached = true;
+    // The alert goes unless one of their tabs can show it itself. A tab still connected but away (the app in the background,
+    // where it can't) doesn't stop it, or the message would arrive and nobody would be told.
+    if (!quiet && pushable.has(m) && !screened.has(m) && !blocked.has(m) && !(here && (await isAttentive(m)))) await alertWhileClosed(m, chatId, sent);
   });
+  mark("delivered", message.id);
   // "Delivered" means at least one other person's open tab received it.
   if (reached) await setTicks(actor, [message.id], "delivered");
 }
@@ -662,6 +700,9 @@ async function alertFacts(chatId: string, sender: string, people: string[]): Pro
   ];
 }
 
+// The buzz of a role or @everyone alert, when the chat has none of its own: three long pulses, so it isn't mistaken for a name.
+const ROLE_VIBRATE = [180, 90, 180, 90, 180];
+
 // Someone with no open tab gets a Web Push alert, if their own settings allow it for this chat.
 // Runs after the message is applied to their copy, so the chat and sender are already in it.
 // Being mentioned by name gets through a muted group, as it does on the open-tab alerts.
@@ -674,7 +715,8 @@ async function alertWhileClosed(recipient: string, chatId: string, message: Mess
   const chat = doc?.chats.find((c) => c.id === chatId);
   if (!doc || !chat || chat.screen) return;
   const mention = mentionsUser(message, recipient);
-  if (isMuted(chat) && mention !== "direct") return;
+  // Being named, or reached through a role you hold, gets through a muted group. @everyone does not.
+  if (isMuted(chat) && mention !== "direct" && mention !== "role") return;
   const enabled = chat.kind === "direct" ? doc.settings.notifications.messages : doc.settings.notifications.groups;
   if (!enabled) return;
   // A note that someone mentioned them in a status update alerts only when Status is on (Settings → Notifications).
@@ -694,12 +736,20 @@ async function alertWhileClosed(recipient: string, chatId: string, message: Mess
   const feel = alertFeel(chat);
   if (mention) {
     const me = doc.me.name;
+    // A role or everyone alert is told apart from a name: its own title, and a longer buzz unless the chat has its own.
+    const title =
+      mention === "role"
+        ? t(lang, "chats.alert.mentionedRole", { name: sender, chat: label })
+        : mention === "everyone"
+          ? t(lang, "chats.alert.mentionedEveryone", { name: sender, chat: label })
+          : t(lang, "chats.alert.mentioned", { name: sender, chat: label });
+    const buzz = mention === "direct" || feel.silent ? feel : Object.keys(feel).length ? feel : { vibrate: ROLE_VIBRATE };
     void pushToUser(recipient, {
-      title: t(lang, "chats.alert.mentioned", { name: sender, chat: label }),
-      body: doc.settings.notifications.previews ? text : mention === "direct" ? `@${me}` : "@everyone",
+      title,
+      body: doc.settings.notifications.previews ? text : mention === "direct" ? `@${me}` : mention === "everyone" ? "@everyone" : text,
       tag: `chat-${chatId}`,
       url: `/chats/${chatId}`,
-      ...feel,
+      ...buzz,
     });
     return;
   }
@@ -752,7 +802,28 @@ export async function sendRefusal(actor: string, chatId: string): Promise<ErrorC
   if (row.kind === "announcement" && (await roleOf(row.id, actor)) !== "admin") return "groups.announcementAdminsOnly";
   if (row.kind === "group" && !(await allowedIn(row, actor, "send"))) return "groups.sendAdminsOnly";
   if (await blockedInChat(row.id, actor)) return "chats.blocked";
+  // Slow mode, checked early so the browser hears of the wait at once. The send itself claims the place (claimSlowSlot).
+  const seconds = row.kind === "group" ? slowStep(row.slow_seconds) : 0;
+  if (seconds > 0 && (await roleOf(row.id, actor)) !== "admin") {
+    const last = await one<{ at: number }>("SELECT at FROM slow_sends WHERE chat_id = ? AND user_id = ?", [row.id, actor]);
+    if (slowWaitMs(last?.at, seconds, Date.now()) > 0) return "groups.slowMode";
+  }
   return null;
+}
+
+// Claims a member's place in a group for a message sent now, or says the wait isn't over. Every group send is recorded,
+// slow mode on or off, so the wait always counts from a member's last message, as the browser shows it. One statement,
+// so two sends at once can't both get past it. Admins, and groups without a wait, always claim.
+async function claimSlowSlot(actor: string, row: ChatRow): Promise<boolean> {
+  if (row.kind !== "group") return true;
+  const seconds = slowStep(row.slow_seconds);
+  const waitMs = seconds > 0 && (await roleOf(row.id, actor)) !== "admin" ? seconds * 1000 : 0;
+  const now = Date.now();
+  const { changes } = await run(
+    "INSERT INTO slow_sends (chat_id, user_id, at) VALUES (?, ?, ?) ON CONFLICT (chat_id, user_id) DO UPDATE SET at = EXCLUDED.at WHERE slow_sends.at <= ?",
+    [row.id, actor, now, now - waitMs],
+  );
+  return changes === 1;
 }
 
 // Sends a message from the actor to a chat they belong to.
@@ -772,6 +843,7 @@ async function commitInsert(actor: string, op: Extract<Op, { type: "insert" }>, 
   if (!KINDS.includes(m.kind)) return failure("message.kindUnsupported");
   if (typeof m.body !== "string" || m.body.length > 4000) return failure("message.tooLong");
   if (typeof m.id !== "string" || !MESSAGE_ID.test(m.id) || typeof m.chatId !== "string") return failure("sync.failed");
+  mark("commit", m.id);
   // Sent again (a retry after a dropped connection): the first copy stands, and nothing is sent twice.
   const own = await readDoc(actor);
   if (own && findMessage(own, m.id)) return { ok: true };
@@ -852,12 +924,16 @@ async function commitInsert(actor: string, op: Extract<Op, { type: "insert" }>, 
   if (live) return failure(live);
   const mentions = await checkMentions(actor, row, message);
   if (mentions) return failure(mentions);
+  // Slow mode: the last check, so a send refused for another reason doesn't use up the member's wait.
+  if (!(await claimSlowSlot(actor, row))) return failure("groups.slowMode");
   if (message.meta.viewOnce && !(await registerViewOnce(mediaIdOf(message.meta.src)!, message.id, row.id, actor))) return failure("media.viewOnceAlreadySent");
   // The one sealed copy of a group message, kept before it goes to anyone.
   if (group && !(await keepGroupMessage(message, group))) return failure("sync.failed");
   // Replying to a message request accepts it, and writing in a group on its safety card is choosing to stay.
   if (await screenKindOf(row.id, actor)) await endScreen(actor, row.id);
+  mark("checked", m.id);
   await deliverMessage(actor, row.id, message, clientId, held);
+  mark("returned", m.id);
   return { ok: true };
 }
 
@@ -934,13 +1010,17 @@ async function checkMentions(actor: string, row: ChatRow, message: Message): Pro
   if (row.kind !== "group" || message.kind !== "text") {
     delete meta.mentions;
     delete meta.mentionAll;
+    delete meta.mentionRole;
     return null;
   }
   if (meta.mentionAll && (await roleOf(row.id, actor)) !== "admin") return "groups.mentionAllAdminsOnly";
   const members = new Set(await memberIds(row.id));
   const ids = Array.from(new Set(meta.mentions ?? [])).filter((id) => id !== actor && members.has(id)).slice(0, 64);
   if (ids.length) meta.mentions = ids;
-  else delete meta.mentions;
+  else {
+    delete meta.mentions;
+    delete meta.mentionRole;
+  }
   return null;
 }
 
@@ -1194,7 +1274,7 @@ export async function broadcastPresence(userId: string) {
 const VISIBILITY: Visibility[] = ["everyone", "contacts", "nobody"];
 const DISAPPEARING: Disappearing[] = ["off", "24h", "7d", "90d"];
 const TONES: ToneName[] = ["glass", "pop", "chime", "drop", "silent"];
-const LIST_FILTERS: Settings["listFilter"][] = ["all", "unread", "favorites", "groups", "personal"];
+const LIST_FILTERS: Settings["listFilter"][] = ["all", "unread", "unanswered", "favorites", "groups", "personal"];
 const AUTO_DOWNLOAD: readonly AutoDownload[] = AUTO_DOWNLOAD_CHOICES;
 const AUTO_KINDS: readonly string[] = AUTO_MEDIA_KINDS;
 const CLEANUPS: readonly string[] = ["off", "30d", "90d", "1y"];
@@ -1223,7 +1303,7 @@ function settingsProblem(patch: SettingsPatch): ErrorCode | null {
   }
   if (patch.mediaCleanup !== undefined && !CLEANUPS.includes(patch.mediaCleanup)) return "settings.unavailable";
   if (patch.mediaQuality !== undefined && patch.mediaQuality !== "standard" && patch.mediaQuality !== "hd") return "settings.unavailable";
-  for (const k of ["keepArchived", "showUpdates", "linkPreviews", "voiceTranscripts", "lockedChatsInList", "silenceUnknownCalls", "fullQualityPhotos", "lessDataCalls", "protectCallIp", "allowCameraEffects", "securityAlerts", "darkBlack", "mediaStrangersTap", "verifiedHold", "haptics"] as const) {
+  for (const k of ["keepArchived", "showUpdates", "linkPreviews", "voiceTranscripts", "lockedChatsInList", "silenceUnknownCalls", "fullQualityPhotos", "lessDataCalls", "protectCallIp", "allowCameraEffects", "securityAlerts", "darkBlack", "mediaStrangersTap", "verifiedHold", "haptics", "scamShield", "sendGuard"] as const) {
     if (patch[k] !== undefined && typeof patch[k] !== "boolean") return "settings.unavailable";
   }
   if (patch.callScreening !== undefined && !["never", "ask", "silence"].includes(patch.callScreening)) return "settings.unavailable";
@@ -1277,10 +1357,10 @@ function sealedPhotoChange(src: string, cipher: unknown): boolean {
   return src !== "" && sealedTextOk(cipher);
 }
 
-// A replaced or removed photo is deleted, unless a profile or group still shows it.
+// A replaced or removed photo or banner is deleted, unless a profile or group still shows it.
 async function dropPhotoMedia(id: string | null) {
   if (!id) return;
-  const used = await one("SELECT 1 FROM users WHERE photo = ? OR banner = ? UNION ALL SELECT 1 FROM chats WHERE photo = ? LIMIT 1", [id, id, id]);
+  const used = await one("SELECT 1 FROM users WHERE photo = ? OR banner = ? UNION ALL SELECT 1 FROM chats WHERE photo = ? OR banner = ? LIMIT 1", [id, id, id, id]);
   if (!used) await removeMedia(id);
 }
 
@@ -1311,6 +1391,43 @@ async function commitChatPhoto(actor: string, op: Extract<Op, { type: "chatPhoto
     await send(m, [{ type: "chatPhoto", chatId: row.id, src, message: lineFor(base, actor, m, line), ...(sealed ? { cipher: cipher ?? "" } : {}) }]);
   });
   await dropPhotoMedia(row.photo);
+  return { ok: true };
+}
+
+// A group's banner picture: the same rules as its photo, and an encrypted group's goes as an encrypted file sealed under its key.
+// Changing it doesn't post a line in the chat: the banner is the group's look, not news.
+async function commitChatBanner(actor: string, op: Extract<Op, { type: "chatBanner" }>): Promise<Result> {
+  const row = await chatRow(op.chatId);
+  if (!row || row.kind === "direct") return failure("groups.photoGroupsOnly");
+  if (!(await isMember(row.id, actor))) return failure("groups.notMember");
+  if (!(await allowedIn(row, actor, "editInfo"))) return failure("groups.photoAdminsOnly");
+  const sealed = isSealedGroup(row);
+  if (sealed && (op.cipher === undefined || !sealedPhotoChange(op.src, op.cipher))) return failure("e2e.badKeys");
+  if (!sealed && op.cipher !== undefined) return failure("e2e.badKeys");
+  const media = await photoMedia(actor, op.src, sealed);
+  if ("error" in media) return failure(media.error);
+  if (media.id === row.banner) return { ok: true };
+  const cipher = sealed && media.id ? (op.cipher as string) : null;
+  await run("UPDATE chats SET banner = ?, banner_cipher = ? WHERE id = ?", [media.id, cipher, row.id]);
+  const src = media.id && !sealed ? `/media/${media.id}` : "";
+  await eachAtOnce(await memberIds(row.id), FAN_OUT, async (m) => {
+    await send(m, [{ type: "chatBanner", chatId: row.id, src, ...(sealed ? { cipher: cipher ?? "" } : {}) }]);
+  });
+  await dropPhotoMedia(row.banner ?? null);
+  return { ok: true };
+}
+
+// A group's banner colour. Null goes back to the automatic colour. The same people may change it as the banner.
+async function commitChatTone(actor: string, op: Extract<Op, { type: "chatTone" }>): Promise<Result> {
+  const row = await chatRow(op.chatId);
+  if (!row || row.kind === "direct") return failure("groups.photoGroupsOnly");
+  if (!(await isMember(row.id, actor))) return failure("groups.notMember");
+  if (!(await allowedIn(row, actor, "editInfo"))) return failure("groups.photoAdminsOnly");
+  if (op.hue !== null && !(Number.isInteger(op.hue) && op.hue >= 0 && op.hue < 360)) return failure("settings.unavailable");
+  await run("UPDATE chats SET banner_hue = ? WHERE id = ?", [op.hue, row.id]);
+  await eachAtOnce(await memberIds(row.id), FAN_OUT, async (m) => {
+    await send(m, [{ type: "chatTone", chatId: row.id, hue: op.hue }]);
+  });
   return { ok: true };
 }
 
@@ -1416,6 +1533,22 @@ async function commitChatSwitch(actor: string, op: Extract<Op, { type: "chatPriv
   return { ok: true };
 }
 
+// Slow mode: the admins of a group set how long each member waits between their messages (0 is off). Only a step in
+// SLOW_STEPS is kept, and everyone in the group hears of the change at once, as with the other group settings.
+async function commitSlowMode(actor: string, op: Extract<Op, { type: "slowMode" }>): Promise<Result> {
+  const row = await chatRow(op.chatId);
+  if (!row || !(await isMember(row.id, actor))) return failure("chats.notMember");
+  if (row.kind !== "group") return failure("groups.settingsGroupsOnly");
+  if ((await roleOf(row.id, actor)) !== "admin") return failure("groups.settingsAdminsOnly");
+  if (!(SLOW_STEPS as readonly number[]).includes(op.seconds)) return failure("settings.unavailable");
+  if (slowStep(row.slow_seconds) === op.seconds) return { ok: true };
+  await run("UPDATE chats SET slow_seconds = ? WHERE id = ?", [op.seconds, row.id]);
+  await eachAtOnce(await memberIds(row.id), FAN_OUT, async (m) => {
+    await send(m, [{ type: "slowMode", chatId: row.id, seconds: op.seconds }]);
+  });
+  return { ok: true };
+}
+
 // Admins make someone else an admin, or dismiss one. A group always keeps at least one admin.
 // Only the person it happens to gets a line about it, as in WhatsApp.
 async function commitAdmin(actor: string, op: Extract<Op, { type: "admin" }>): Promise<Result> {
@@ -1444,6 +1577,7 @@ async function commitRemoveMember(actor: string, op: Extract<Op, { type: "remove
   if (op.userId === actor) return failure("groups.removeSelf");
   if (!(await isMember(row.id, op.userId))) return { ok: true };
   await run("DELETE FROM chat_members WHERE chat_id = ? AND user_id = ?", [row.id, op.userId]);
+  await scopeMembersChanged("group", row.id, [], [op.userId]);
   const remaining = await memberIds(row.id);
   const who = await nameOf(actor);
   const them = await nameOf(op.userId);
@@ -1662,6 +1796,8 @@ export async function applySettings(actor: string, patch: SettingsPatch, clientI
 
 export async function commitOp(actor: string, op: Op, clientId: string): Promise<Result> {
   try {
+    // An old message put away (lib/server/archive.ts) comes back into the actor's copy first, so the checks below find it.
+    await thawMessages(actor, messageIdsOf([op]));
     return await tx(() => dispatch(actor, op, clientId));
   } catch (err) {
     console.error("commit failed", op.type, err);
@@ -1703,6 +1839,18 @@ async function dispatch(actor: string, op: Op, clientId: string): Promise<Result
       await statusPairChanged(actor, op.userId, statusesBefore);
       // Someone blocked stops seeing the photo, about and last seen; unblocking gives them back. A sealed profile's key is
       // replaced, so they can't open anything the blocker changes after (lib/server/profile-keys.ts).
+      if ((await readDoc(op.userId))?.users[actor]) await send(op.userId, await usersOp(op.userId, [actor]));
+      profileKeysChanged(actor);
+      return { ok: true };
+    }
+
+    case "removeContact": {
+      if (op.userId === actor || typeof op.value !== "boolean" || !(await userRow(op.userId))) return failure("contacts.notOnParley");
+      // As a block does, it can change which updates each sees and what they see of the other's profile.
+      const statusesBefore = await statusPairBefore(actor, op.userId);
+      await setRemoved(actor, op.userId, op.value);
+      await send(actor, [{ type: "removeContact", userId: op.userId, value: op.value }], clientId);
+      await statusPairChanged(actor, op.userId, statusesBefore);
       if ((await readDoc(op.userId))?.users[actor]) await send(op.userId, await usersOp(op.userId, [actor]));
       profileKeysChanged(actor);
       return { ok: true };
@@ -1761,6 +1909,12 @@ async function dispatch(actor: string, op: Op, clientId: string): Promise<Result
     case "chatPhoto":
       return commitChatPhoto(actor, op);
 
+    case "chatBanner":
+      return commitChatBanner(actor, op);
+
+    case "chatTone":
+      return commitChatTone(actor, op);
+
     case "groupInfo":
       return commitGroupInfo(actor, op);
 
@@ -1770,6 +1924,9 @@ async function dispatch(actor: string, op: Op, clientId: string): Promise<Result
     case "chatPrivacy":
     case "joinApproval":
       return commitChatSwitch(actor, op);
+
+    case "slowMode":
+      return commitSlowMode(actor, op);
 
     case "admin":
       return commitAdmin(actor, op);
@@ -2132,6 +2289,8 @@ export async function makeContact(viewer: string, other: string, via: "call" | n
     const statusesBefore = await statusPairBefore(viewer, other);
     await addToContacts(viewer, other, via);
     await statusPairChanged(viewer, other, statusesBefore);
+    // Someone deleted from the contacts and added again this way (a call, a QR code) is back on the list on every device.
+    if ((await readDoc(viewer))?.removedContacts?.includes(other)) await send(viewer, [{ type: "removeContact", userId: other, value: false }]);
     await send(viewer, await usersOp(viewer, [other]));
     // They are now this person's contact, so their view of this person may show more (photo, about, last seen).
     if ((await readDoc(other))?.users[viewer]) await send(other, await usersOp(other, [viewer]));
@@ -2394,6 +2553,7 @@ async function commitMembers(actor: string, op: Extract<Op, { type: "members" }>
     const joining = (await roleOf(row.id, actor)) === null;
     if (joining) await run("INSERT INTO chat_members (chat_id, user_id, role, joined_at) VALUES (?, ?, 'member', ?)", [row.id, actor, Date.now()]);
     if (joining) await (await familyHooks()).membersChanged(row.id, [actor]);
+    if (joining && row.kind === "group") await scopeMembersChanged("group", row.id, [actor], []);
     const members = await memberIds(row.id);
     await send(actor, await chatOps(actor, row.id, []));
     await eachAtOnce(
@@ -2474,7 +2634,8 @@ export async function shareRecentHistory(
     const shared: Message[] = [];
     // Anything else named is left out (a message that has since gone, say).
     for (const id of new Set(ids)) {
-      const m = typeof id === "string" ? byId.get(id) : undefined;
+      // One older than the table keeps is read from the person's put-away messages (lib/server/archive.ts).
+      const m = typeof id !== "string" ? undefined : (byId.get(id) ?? (await archivedMessage(actor, id, row.id)) ?? undefined);
       if (!m || m.deleted || m.kind === "system" || m.meta.viewOnce || m.createdAt < now - SHARE_MAX_AGE_MS) continue;
       shared.push(m);
     }
@@ -2561,6 +2722,7 @@ async function insertAdds(actor: string, row: ChatRow, adds: string[], keyFor: (
       ...screenColumns(screen, actor, now),
     ]);
   }
+  if (row.kind === "group") await scopeMembersChanged("group", row.id, adds, []);
   const members = await memberIds(row.id);
   if (keyless.length) askForKeys(row.id, keyless, members);
   // "You added Ben and Cy" for whoever added them, "Ada added you" for each of them, "Ada added Ben and Cy" for the rest.
@@ -2726,6 +2888,7 @@ async function admit(chatId: string, joiner: string, keys: SealedKeys | null, se
       await send(m, [...(await usersOp(m, [joiner])), { type: "memberDelta", chatId, add: [joiner], remove: [], message: sys }]);
     }
   });
+  if (row?.kind === "group") await scopeMembersChanged("group", chatId, [joiner], []);
   await (await familyHooks()).membersChanged(chatId, [joiner]);
 }
 
@@ -2801,6 +2964,7 @@ export async function leaveChat(actor: string, chatId: string): Promise<Result> 
   if (row.kind === "direct") return failure("groups.leaveDirect");
   if (!(await isMember(chatId, actor))) return { ok: true };
   await run("DELETE FROM chat_members WHERE chat_id = ? AND user_id = ?", [chatId, actor]);
+  if (row.kind === "group") await scopeMembersChanged("group", chatId, [], [actor]);
   const remaining = await memberIds(chatId);
   // The last admin leaving hands the group to whoever has been in it longest, as WhatsApp does.
   const heir = row.kind === "group" && remaining.length > 0 && (await adminsOf(chatId)).length === 0 ? remaining[0] : null;
@@ -3082,13 +3246,17 @@ export async function setCommunityMembership(actor: string, communityId: string,
 // The Discover list: communities that still have their announcements (one without them has nothing to join), the biggest
 // first, then the newest. One query for the counts, however many there are.
 export async function listCommunities(viewer: string): Promise<(Community & { members: number })[]> {
-  // A sealed community isn't listed: its name is known only to its members.
-  const rows = await all<CommunityRow & { members: number; role: string | null }>(
-    `SELECT c.*, (SELECT COUNT(*) FROM chat_members m WHERE m.chat_id = c.announcement_chat_id) AS members,
-            (SELECT m.role FROM chat_members m WHERE m.chat_id = c.announcement_chat_id AND m.user_id = ?) AS role
+  // A sealed community isn't listed: its name is known only to its members. Recommended first: the communities that the
+  // people who share a community with the viewer are in, the most of them first; then the biggest. Only counts are read.
+  const rows = await all<CommunityRow & { members: number; role: string | null; fans: number }>(
+    `WITH mine AS (SELECT m.chat_id FROM chat_members m WHERE m.user_id = ? AND m.chat_id IN (SELECT announcement_chat_id FROM communities)),
+          peers AS (SELECT DISTINCT m.user_id FROM chat_members m WHERE m.chat_id IN (SELECT chat_id FROM mine) AND m.user_id <> ?)
+     SELECT c.*, (SELECT COUNT(*) FROM chat_members m WHERE m.chat_id = c.announcement_chat_id) AS members,
+            (SELECT m.role FROM chat_members m WHERE m.chat_id = c.announcement_chat_id AND m.user_id = ?) AS role,
+            (SELECT COUNT(*) FROM chat_members m WHERE m.chat_id = c.announcement_chat_id AND m.user_id IN (SELECT user_id FROM peers)) AS fans
        FROM communities c WHERE c.name_cipher IS NULL AND EXISTS (SELECT 1 FROM chats a WHERE a.id = c.announcement_chat_id)
-       ORDER BY members DESC, c.created_at DESC LIMIT 500`,
-    [viewer],
+       ORDER BY fans DESC, members DESC, c.created_at DESC LIMIT 500`,
+    [viewer, viewer, viewer],
   );
   return rows.map((row) => ({
     id: row.id,

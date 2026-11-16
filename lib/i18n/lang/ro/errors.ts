@@ -384,6 +384,7 @@ export const ro: Translation<typeof en> = {
   "settings.statusListInvalid": "Această listă de persoane nu este validă.",
   "settings.nameEmpty": "Numele dumneavoastră nu poate fi gol.",
   "status.cantShare": "Starea nu a putut fi partajată.",
+  "status.audienceTooLarge": "Sunt prea multe persoane cu care să partajezi o actualizare.",
   "status.kindUnsupported": "Acest tip de stare nu este acceptat.",
   "status.empty": "Scrieți ceva ca să partajați.",
   "status.tooLong": "Starea este prea lungă.",
@@ -478,5 +479,6 @@ export const ro: Translation<typeof en> = {
   "profile.locked": "Acest dispozitiv nu vă poate deschide încă profilul. Deschideți Parley pe unul dintre celelalte dispozitive, apoi încercați din nou.",
   "e2e.keyHeld": "În așteptare: numărul de siguranță al persoanei s-a schimbat. Verificați-l sau alegeți Trimiteți oricum.",
   "auth.birthDateNeeded": "Introduceți data nașterii pentru a crea un cont.",
-  "auth.tooYoung": "Parley este pentru persoane de 13 ani și peste, deci acest cont nu poate fi creat.",
+  "auth.tooYoung": "Trebuie să ai cel puțin 13 ani ca să folosești Parley.",
+  "groups.slowMode": "Modul lent este activat. Așteptați puțin înainte de a trimite un alt mesaj.",
 };

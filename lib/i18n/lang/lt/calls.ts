@@ -145,6 +145,7 @@ export const lt: Translation<typeof en> = {
   "waiting.note": "Atsiliepus baigsis dabartinis skambutis.",
   "waiting.noteJoin": "Prisijungus baigsis dabartinis skambutis.",
   "start.call": "Skambinti",
+  "start.more": "Daugiau skambinimo būdų",
   "start.join": "Prisijungti prie skambučio",
   "start.select": "Pasirinkti žmones",
   "start.sendLink": "Siųsti skambučio nuorodą",

@@ -378,6 +378,7 @@ export const bn: Translation<typeof en> = {
   "settings.statusListInvalid": "মানুষের এই তালিকাটি বৈধ নয়।",
   "settings.nameEmpty": "আপনার নাম খালি রাখা যাবে না।",
   "status.cantShare": "এই আপডেটটি শেয়ার করা যায়নি।",
+  "status.audienceTooLarge": "একটি আপডেট শেয়ার করার জন্য এখানে অনেক বেশি মানুষ আছেন।",
   "status.kindUnsupported": "এই ধরনের আপডেট সমর্থিত নয়।",
   "status.empty": "শেয়ার করার জন্য কিছু লিখুন।",
   "status.tooLong": "এই আপডেটটি অনেক বড়।",
@@ -469,5 +470,6 @@ export const bn: Translation<typeof en> = {
   "profile.locked": "এই ডিভাইস এখনও আপনার প্রোফাইল খুলতে পারছে না। আপনার অন্য কোনো ডিভাইসে Parley খুলুন, তারপর আবার চেষ্টা করুন।",
   "e2e.keyHeld": "অপেক্ষায়: তাঁদের সেফটি নম্বর বদলে গেছে। সেটি যাচাই করুন, অথবা “তবুও পাঠান” বেছে নিন।",
   "auth.birthDateNeeded": "অ্যাকাউন্ট তৈরি করতে আপনার জন্ম তারিখ লিখুন।",
-  "auth.tooYoung": "Parley ১৩ বছর বা তার বেশি বয়সীদের জন্য, তাই এই অ্যাকাউন্ট তৈরি করা যাবে না।",
+  "auth.tooYoung": "Parley ব্যবহার করতে আপনার বয়স ১৩ বা তার বেশি হতে হবে।",
+  "groups.slowMode": "ধীর মোড চালু আছে। আরেকটি বার্তা পাঠানোর আগে একটু অপেক্ষা করুন।",
 };

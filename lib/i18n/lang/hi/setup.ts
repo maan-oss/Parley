@@ -7,6 +7,8 @@ export const hi: Translation<typeof en> = {
   "done.title": "सब तैयार है, {name}।",
   "name.title": "लोग आपको किस नाम से बुलाएँ?",
   "name.addPhoto": "फ़ोटो जोड़ें",
+  "name.greet": "आपसे मिलकर अच्छा लगा, {name}।",
+  "name.photoReason": "फ़ोटो जोड़ें, ताकि लोग जानें कि यह आप हैं।",
   "name.changePhoto": "फ़ोटो बदलें",
   "alerts.title": "नोटिफ़िकेशन चाहिए?",
   "label": "Parley सेट अप करें",

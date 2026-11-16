@@ -145,6 +145,7 @@ export const ptPT: Translation<typeof en> = {
   "waiting.note": "Se atender, a chamada atual termina.",
   "waiting.noteJoin": "Se entrar, a chamada atual termina.",
   "start.call": "Chamar",
+  "start.more": "Mais formas de ligar",
   "start.join": "Entrar na chamada",
   "start.select": "Selecionar pessoas",
   "start.sendLink": "Enviar ligação de chamada",

@@ -7,6 +7,7 @@
 // service worker reports. Finding duplicates (lib/media-dupes.ts) and removing old media (lib/media-cleanup.ts) build on it. The file keys stay where they always were (lib/e2e/media.ts); without them the parts here are
 // unreadable, and signing out removes both. Each account on this browser keeps its media apart (lib/account-space.ts): the
 // cache's name and the lists here carry the account's suffix.
+import { fileGoneHere } from "./file-supply";
 import { getItem, setItem } from "@/lib/e2e/store";
 import { spaced } from "@/lib/account-space";
 import { mediaKey } from "@/lib/e2e/media";
@@ -432,6 +433,9 @@ export function startMediaCache(): void {
     } else if (d.type === "media-dropped" && d.id) {
       files?.delete(d.id);
       changed();
+    } else if (d.type === "media-gone" && d.id) {
+      // Its bytes have left the server: the chat is asked for it (lib/file-supply.ts).
+      fileGoneHere(d.id);
     }
   });
   // Downloads that stopped when the network went carry on by themselves when it is back, from the parts kept here.
@@ -484,6 +488,17 @@ function setPaused(src: string, on: boolean): void {
 function setDownload(src: string, state: DownloadState | null): void {
   if (state) downloads.set(src, state);
   else downloads.delete(src);
+  progressChanged();
+}
+
+// A file that has come back to the server (lib/file-supply.ts): a download that stopped on it starts again.
+export function retryBack(id: string): void {
+  for (const [src, state] of [...downloads]) {
+    if (state !== "failed" || !src.includes(id)) continue;
+    downloads.delete(src);
+    tries.delete(src);
+    void prefetchMedia(src);
+  }
   progressChanged();
 }
 

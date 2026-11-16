@@ -2,25 +2,26 @@
 
 import { usePathname } from "next/navigation";
 import * as motion from "motion/react-m";
+import { AnimatePresence } from "motion/react";
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { PanelGlyph } from "./panel-glyph";
 
 import dynamic from "next/dynamic";
 import { cn } from "@/lib/cn";
 import { isBroadcastId } from "@/lib/groups";
-import { followLink } from "@/lib/native/browser";
 import { setPageTheme } from "@/lib/theme";
-import { BrowserPage, usePagePane } from "./browser-pane";
+import { usePagePane } from "./page-pane";
 import { ChatList } from "./chat-list";
-import { Avatar, Kbd, Logo, useIsSplit, useModKey, usePrefersReducedMotion } from "./ui";
+import { Logo, useIsSplit, usePrefersReducedMotion } from "./ui";
 import { useTooltip } from "./tooltip";
 import { PanelIn, screenEnter, useWide, type ScreenMove } from "./shell";
 import { useApp, useCalmMotion } from "./provider";
 import { PUSHED, PullEdge, usePush } from "./screen-push";
 import { whenIdle } from "./lazy";
-import { moveInChats } from "./app-nav";
+import { goBack, moveInChats } from "./app-nav";
 import { LIST_MAX, LIST_MIN, LIST_WIDTH, clampListWidth, setListHidden, setListWidth, useListHidden, useListWidth } from "./list-layout";
 import { useI18n } from "./i18n";
+import { HANDOFF_TARGET } from "@/lib/first-run";
 
 // The pull tab's pocket, in a 60 by 120 box whose divider sits at x 5.5. From the divider it dips out to x 56 between y 28 and
 // 92, with rounded corners where it turns. PULL_FILL is that pocket, closed back past the divider over the list's own border, so
@@ -53,11 +54,26 @@ function useViewportWidth() {
 // one layout to the other slides like any screen change (AppShell). A link opened on the iPhone or iPad comes up in
 // a browser pane (browser-pane.tsx): beside the chat, the chat slides left over the list and takes the left half while the
 // page slides in on the right; on a phone the page covers the chat.
+// Back inside the chats area: a step back through the tab's history, or, opened straight from a link, a move in place to the parent.
+const chatsRouter = { back: () => window.history.back(), replace: (href: string) => void moveInChats(href, true) };
+
+// The screens a computer opens in the list's place, beside the chat that stays open (as WhatsApp's side panels do): a new chat,
+// group or broadcast list, starred messages and imported chats. One imported chat opens beside its list, where a chat would.
+// A phone shows each as a screen of its own.
+const DRAWER_PATH = /^\/(?:new\/[^/]+|starred|imports)(?:\/|$)/;
+const IMPORT_PATH = /^\/imports\/([^/]+)/;
+const ImportsList = dynamic(() => import("./imports").then((m) => m.ImportsScreen));
+// The browser pane for a link, fetched when a link first opens in it (its bookkeeping, usePagePane, is in page-pane.ts).
+const BrowserPage = dynamic(() => import("./browser-pane").then((m) => m.BrowserPage), { ssr: false });
+
 export function ChatsFrame({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const selectedId = /^\/chats\/([^/]+)/.exec(pathname)?.[1];
   const open = !!selectedId;
   const split = useIsSplit();
+  const drawer = DRAWER_PATH.test(pathname);
+  const importOpen = IMPORT_PATH.test(pathname);
+  const { state } = useApp();
   const hidden = useListHidden();
   const saved = useListWidth();
   const viewport = useViewportWidth();
@@ -74,7 +90,7 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
   const listRef = useRef<HTMLDivElement>(null);
   const paneRef = useRef<HTMLDivElement>(null);
   const shadeRef = useRef<HTMLDivElement>(null);
-  const push = usePush({ under: listRef, over: paneRef, shade: shadeRef }, { top: open, enabled: !split, rtl: dir === "rtl", still: reduce, onBack: () => moveInChats("/chats") });
+  const push = usePush({ under: listRef, over: paneRef, shade: shadeRef }, { top: open, enabled: !split, rtl: dir === "rtl", still: reduce, onBack: () => goBack(chatsRouter, "/chats") });
   // The browser pane for a link (browser-pane.tsx). Opening a different chat or screen closes it.
   const pane = usePagePane();
   // A page that is sliding away no longer holds the chat's half of the screen: the chat is already moving back.
@@ -84,7 +100,17 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
   useEffect(() => {
     dropPage();
   }, [pathname, dropPage]);
-  const paneChat = selectedId ?? (push.both ? lastChat : undefined);
+  // Whether a side panel has finished sliding in (a page opened on one has nothing to slide). Closing one starts over.
+  const [panelSettled, setPanelSettled] = useState(drawer);
+  const [panelWas, setPanelWas] = useState(drawer);
+  if (panelWas !== drawer) {
+    setPanelWas(drawer);
+    setPanelSettled(false);
+  }
+  const listUnder = !(split && drawer && panelSettled);
+  // Beside a side panel the chat that was open stays open, while it is still there.
+  const keptChat = split && drawer && !importOpen && lastChat && state.chats.some((c) => c.id === decodeURIComponent(lastChat)) ? lastChat : undefined;
+  const paneChat = selectedId ?? (push.both ? lastChat : keptChat);
   const onInfo = !!selectedId && /^\/chats\/[^/]+\/info\/?$/.test(pathname);
 
   // Beside the list, the chat pane moves on its own while the list stays put: a chat's info slides in over the
@@ -98,7 +124,8 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
     const infoOf = (p: string) => /^\/chats\/[^/]+\/info$/.test(p);
     const from = chatOf(prev);
     const to = chatOf(pathname);
-    if (!to) return;
+    // Closing a side panel leaves the chat beside it as it was.
+    if (!to || DRAWER_PATH.test(prev)) return;
     let move: ScreenMove;
     if (from === to) {
       if (trio) return;
@@ -181,6 +208,8 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
     };
   }, [split, pageOpen, edge, rtl, viewport]);
 
+  if (drawer && !split) return <div className="relative flex min-h-0 min-w-0 flex-1 flex-col">{children}</div>;
+
   return (
     <div
       ref={frameRef}
@@ -211,8 +240,31 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
         aria-hidden={listGone || undefined}
         inert={listGone || undefined}
       >
-        <div ref={listRef} className="flex h-full min-h-0 w-full flex-col split:w-(--list-w)">
-          <ChatList selectedId={selectedId} className="min-h-0 flex-1" />
+        <div ref={listRef} className="relative flex h-full min-h-0 w-full flex-col split:w-(--list-w)">
+          {/* Under a side panel the list is out of reach and out of the screen reader's view. Once the panel has slid in, the list
+              isn't drawn at all, so nothing of it is found twice; it is back the moment the panel starts to close. */}
+          {listUnder && (
+            <div className="flex min-h-0 flex-1 flex-col" inert={(split && drawer) || undefined} aria-hidden={(split && drawer) || undefined}>
+              <ChatList selectedId={selectedId ?? keptChat} className="min-h-0 flex-1" />
+            </div>
+          )}
+          {/* A side panel slides in over the list from its start edge, and back out when it closes. */}
+          <AnimatePresence initial={false}>
+            {split && drawer && (
+              <motion.div
+                key="drawer"
+                data-side-panel
+                initial={reduce ? { opacity: 0 } : { x: dir === "rtl" ? 28 : -28, opacity: 0 }}
+                animate={{ x: 0, opacity: 1 }}
+                exit={reduce ? { opacity: 0 } : { x: dir === "rtl" ? 28 : -28, opacity: 0 }}
+                transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+                onAnimationComplete={() => setPanelSettled(true)}
+                className="absolute inset-0 z-20 flex min-h-0 flex-col bg-surface"
+              >
+                {importOpen ? <ImportsList /> : children}
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </div>
       {push.both && <div ref={shadeRef} aria-hidden className="pointer-events-none absolute inset-0 z-10 bg-black/[0.1] opacity-0" />}
@@ -242,13 +294,14 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
             </div>
           )}
           {/* The pull tab: the divider dips out to the right around a pocket, and the panel toggle sits inside it. The
-              pocket is the list's white, so it reads as part of the list, and it is pinned low, clear of the message
-              bar. Folded, the toggle points the other way: out, to bring the list back. The tab is drawn in its own
+              pocket is the list's white, so it reads as part of the list, and it rides just above the message bar. Folded, the toggle points the other way: out, to bring the list back. The tab is drawn in its own
               box, mirrored for right-to-left, so the pocket always opens into the chat. It is there only with a chat
               open: it comes in on a slide and a fade when one opens, and goes the same way when none is open. */}
           <div
             className={cn(
-              "pointer-events-none absolute start-[2px] bottom-[72px] h-[90px] w-[45px] rtl:-scale-x-100 transition-[opacity,translate] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+              // It sits just above the message box and rises with it as the box grows (a long message, a reply above it), so
+              // the two never meet.
+              "pointer-events-none absolute start-[2px] bottom-[calc(var(--composer-h,64px)+10px)] h-[90px] w-[45px] rtl:-scale-x-100 transition-[opacity,translate,bottom] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
               open ? "translate-x-0 opacity-100" : "-translate-x-2 opacity-0",
             )}
             style={{ transformOrigin: "4px 50%" }}
@@ -288,7 +341,13 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
           push.both && PUSHED,
         )}
       >
-        {paneChat ? <ChatPane chatId={decodeURIComponent(paneChat)} info={onInfo} split={split} still={reduce} covered={showingPage} /> : children}
+        {paneChat ? (
+          <ChatPane chatId={decodeURIComponent(paneChat)} info={onInfo} split={split} still={reduce} covered={showingPage} />
+        ) : drawer && !importOpen ? (
+          <DesktopEmpty />
+        ) : (
+          children
+        )}
         {/* With the info open, its own edge pulls it back to the chat (ChatPane). */}
         {!onInfo && <PullEdge push={push} />}
       </div>
@@ -303,7 +362,8 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
           onGone={pane.gone}
           onFail={(failed) => {
             pane.gone();
-            followLink(failed);
+            // Loaded here, not up front: the chat list's first load doesn't need the native browser code.
+            void import("@/lib/native/browser").then((m) => m.followLink(failed));
           }}
         />
       )}
@@ -331,8 +391,10 @@ function ChatPane({ chatId, info, split, still, covered }: { chatId: string; inf
   const threadRef = useRef<HTMLDivElement>(null);
   const infoRef = useRef<HTMLDivElement>(null);
   const shadeRef = useRef<HTMLDivElement>(null);
-  const push = usePush({ under: threadRef, over: infoRef, shade: shadeRef }, { top: info, enabled: !split, rtl: dir === "rtl", still, onBack: () => moveInChats(`/chats/${chatId}`) });
+  const push = usePush({ under: threadRef, over: infoRef, shade: shadeRef }, { top: info, enabled: !split, rtl: dir === "rtl", still, onBack: () => goBack(chatsRouter, `/chats/${chatId}`) });
   const showInfo = (info || push.both) && !covered;
+  // Beside the chat, the info closes as it opened: it narrows away to the end side as the conversation widens into its room.
+  const trio = useWide("(min-width: 78.75rem)");
   // The info's code comes once the chat has settled, so it slides in drawn rather than filling in after.
   useEffect(() => whenIdle(loadInfo, 1500), []);
   // On a phone the browser's own bar (the address bar, or an installed app's title bar) takes the chat header's colour (white,
@@ -372,40 +434,33 @@ function ChatPane({ chatId, info, split, still, covered }: { chatId: string; inf
         {list ? <BroadcastThread key={chatId} listId={chatId} className="flex-1" /> : <ThreadScreen key={chatId} chatId={chatId} className="flex-1" covered={covered} />}
       </motion.div>
       {push.both && <div ref={shadeRef} aria-hidden className="pointer-events-none absolute inset-0 z-10 bg-black/[0.1] opacity-0" />}
-      {showInfo && (
-        <div ref={infoRef} className={cn("relative flex min-h-0 w-full flex-1 flex-col trio:w-[400px] trio:flex-none trio:border-s trio:border-foreground/[0.07]", push.both && PUSHED)}>
-          <PanelIn className="min-h-0 flex-1">{list ? <BroadcastInfo listId={chatId} className="min-h-0 flex-1" /> : <InfoScreen chatId={chatId} className="min-h-0 flex-1" />}</PanelIn>
-          <PullEdge push={push} />
-        </div>
-      )}
+      <AnimatePresence initial={false}>
+        {showInfo && (
+          <motion.div
+            key="info"
+            ref={infoRef}
+            className={cn("relative flex min-h-0 w-full flex-1 flex-col trio:w-[400px] trio:flex-none trio:overflow-hidden trio:border-s trio:border-foreground/[0.07]", push.both && PUSHED)}
+            exit={trio && !still ? { width: 0, opacity: 0, transition: { duration: 0.32, ease: [0.32, 0.72, 0, 1] } } : { opacity: 1, transition: { duration: 0 } }}
+          >
+            <PanelIn className="min-h-0 flex-1 trio:w-[400px] trio:shrink-0">{list ? <BroadcastInfo listId={chatId} className="min-h-0 flex-1" /> : <InfoScreen chatId={chatId} className="min-h-0 flex-1" />}</PanelIn>
+            <PullEdge push={push} />
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
 
 export function DesktopEmpty() {
-  const { state } = useApp();
   const { t } = useI18n();
-  const mod = useModKey();
-  // "Use Ctrl+K to search…": the keys sit inside the sentence wherever the language puts them.
-  const [before, after = ""] = t("chats.desktop.hint").split("{keys}");
   return (
-    <div className="hidden flex-1 flex-col items-center justify-center gap-6 px-10 text-center split:flex">
-      <Logo size={96} className="drop-shadow-[0_22px_28px_rgb(0_0_0/0.22)]" />
-      <div>
-        <h2 className="text-[26px] font-bold tracking-[-0.02em]">{t("chats.desktop.title")}</h2>
-        <p className="mx-auto mt-2 max-w-[38ch] text-[14.5px] leading-relaxed text-muted-foreground">
-          {before}
-          <bdi dir="ltr" className="inline-flex translate-y-[-1px] items-center gap-1 align-middle">
-            <Kbd>{mod}</Kbd>
-            <Kbd>K</Kbd>
-          </bdi>
-          {after}
-        </p>
-      </div>
-      <div className="glass flex items-center gap-3 rounded-full py-1.5 ps-1.5 pe-4">
-        <Avatar name={state.me.name} hue={state.me.hue} photo={state.me.photo} size={30} />
-        <span className="text-[13px] text-muted-foreground">{t("chats.desktop.signedIn", { name: state.me.name })}</span>
-      </div>
+    // The same frame as every empty pane (Empty, `pane`), with the mark in the picture's place.
+    <div className="hidden min-h-0 flex-1 flex-col items-center justify-center px-10 pb-[6vh] text-center split:flex">
+      {/* The first run's mark lands here (components/parley/first-run.tsx). */}
+      <span {...{ [HANDOFF_TARGET]: "mark" }} className="block">
+        <Logo size={88} className="drop-shadow-[0_22px_28px_rgb(0_0_0/0.22)]" />
+      </span>
+      <h2 className="mt-6 text-[20px] font-semibold tracking-[-0.01em]">{t("chats.desktop.title")}</h2>
     </div>
   );
 }

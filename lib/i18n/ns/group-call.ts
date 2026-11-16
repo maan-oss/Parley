@@ -73,7 +73,6 @@ export const en = {
   "voiceChat.handsUp_other": "{count} hands up",
   "voiceChat.invite": "Invite to speak",
   "voiceChat.inviteName": "Invite {name} to speak",
-  "voiceChat.inviteSub": "They’re asked. Their microphone stays off until they choose.",
   "voiceChat.invited": "Asked {name} to speak",
   "voiceChat.lower": "Lower hand",
   "voiceChat.lowerName": "Lower {name}’s hand",
@@ -85,6 +84,5 @@ export const en = {
   "voiceChat.captionsOff": "Turn off live captions",
   "voiceChat.captionsPreparing": "Getting captions ready on this device…",
   "voiceChat.captionsWaiting": "What people say will show here.",
-  "voiceChat.captionsNote": "Written on this device. The call’s audio isn’t sent anywhere.",
   "voiceChat.captionsUnavailable": "Live captions aren’t available in your language on this device.",
 } satisfies Messages;

@@ -113,7 +113,6 @@ export const ga: Translation<typeof en> = {
   "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "Níl an leathanach ann",
   "notFound.title": "Níl an leathanach seo ann",
-  "notFound.text": "B’fhéidir go bhfuil an nasc briste, nó gur bogadh an leathanach. Tá do chomhráite mar a d’fhág tú iad.",
   "notFound.home": "Téigh go dtí na comhráite",
   "error.title": "Tharla rud éigin mícheart",
   "error.text": "Níorbh fhéidir le Parley an scáileán seo a thaispeáint. Tá do theachtaireachtaí slán. Bain triail eile as, agus má leanann sé ag tarlú, athlódáil an leathanach.",

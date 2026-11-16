@@ -17,6 +17,7 @@ export const cs: Translation<typeof en> = {
   "openPhoto": "Otevřít fotografii",
   "openPhotoOf": "Otevřít fotografii {index} z {count}",
   "photoUnavailable": "Fotografie není k dispozici",
+  "fromChat": "Získává se od někoho v chatu",
   "playVideo": "Přehrát video",
   "videoLength": "Video · {length}", // en
   "tapToLoad": "Klepněte pro načtení",
@@ -98,7 +99,6 @@ export const cs: Translation<typeof en> = {
   "editor.textField": "Text", // en
   "editor.textPlaceholder": "Napište něco",
   "editor.textItem": "Text: {text}", // en
-  "editor.textHint": "Přetažením ho posunete, roztažením nebo stažením prstů změníte velikost nebo ho otočíte, klepnutím ho upravíte. Na klávesnici ho šipky posouvají, plus a minus mění velikost, Enter ho upraví a Delete ho odstraní.",
   "editor.releaseToDelete": "Pusťte pro smazání textu",
   "viewer.label": "Fotografie {index} z {count}",
   "viewer.position": "{index} z {count}",
@@ -296,8 +296,6 @@ export const cs: Translation<typeof en> = {
   "banner.removeBody": "Banner se odebere všem, kdo mohou váš profil vidět.",
   "banner.removeAction": "Odebrat",
   "photo.cropLabel": "{title}: posunout a přiblížit",
-  "photo.hintDesktop": "Přetažením posunete. Přiblížíte kolečkem myši nebo posuvníkem.",
-  "photo.hintPhone": "Přetažením posunete. Přiblížíte roztažením prstů nebo posuvníkem.",
   "photo.stage": "Ořez fotografie. Šipkami posouváte fotografii, plus a minus přibližují, 0 obnoví.",
   "photo.stageRole": "oblast ořezu",
   "photo.zoomOut": "Oddálit",
@@ -308,7 +306,6 @@ export const cs: Translation<typeof en> = {
   "files.title": "Soubory",
   "files.add": "Přidat soubor",
   "files.empty": "Zatím nejsou uloženy žádné soubory",
-  "files.emptyText": "Fotografie, videa, hlasové zprávy a dokumenty z libovolného chatu uložíte pomocí možnosti „Uložit do mých souborů“, nebo sem přidejte soubor. Vidíte je jen vy.",
   "files.total_one": "{count} soubor · {size}",
   "files.total_other": "{count} souborů · {size}",
   "files.total_few": "{count} soubory · {size}",
@@ -318,9 +315,7 @@ export const cs: Translation<typeof en> = {
   "hd.on": "Odesílá se v kvalitě HD",
   "hd.off": "Odeslat v kvalitě HD",
   "hd.hintOnTitle": "Kvalita HD",
-  "hd.hintOn": "ostřejší, spotřebuje víc dat",
   "hd.hintOffTitle": "Standardní kvalita",
-  "hd.hintOff": "menší, rychlejší k odeslání",
   "preparingVideo": "Příprava",
   "photosSize_one": "{count} fotografie · {size}",
   "photosSize_other": "{count} fotografií · {size}",

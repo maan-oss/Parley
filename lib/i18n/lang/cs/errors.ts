@@ -384,6 +384,7 @@ export const cs: Translation<typeof en> = {
   "settings.statusListInvalid": "Tento seznam osob není platný.",
   "settings.nameEmpty": "Jméno nemůže být prázdné.",
   "status.cantShare": "Tuto aktualizaci nešlo sdílet.",
+  "status.audienceTooLarge": "S tolika lidmi nelze aktualizaci sdílet.",
   "status.kindUnsupported": "Tento typ aktualizace není podporován.",
   "status.empty": "Napište něco ke sdílení.",
   "status.tooLong": "Tato aktualizace je příliš dlouhá.",
@@ -478,5 +479,6 @@ export const cs: Translation<typeof en> = {
   "profile.locked": "Toto zařízení zatím nemůže otevřít váš profil. Otevřete Parley v jednom z ostatních zařízení a zkuste to znovu.",
   "e2e.keyHeld": "Čeká: jejich bezpečnostní číslo se změnilo. Zkontrolujte ho, nebo vyberte „Přesto odeslat“.",
   "auth.birthDateNeeded": "Pro vytvoření účtu zadejte datum narození.",
-  "auth.tooYoung": "Parley je určen lidem od 13 let, proto tento účet nelze vytvořit.",
+  "auth.tooYoung": "Pro používání Parley vám musí být alespoň 13 let.",
+  "groups.slowMode": "Pomalý režim je zapnutý. Před odesláním další zprávy chvíli počkejte.",
 };

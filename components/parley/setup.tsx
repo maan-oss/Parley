@@ -3,17 +3,20 @@
 import { useRouter } from "next/navigation";
 import { AnimatePresence, MotionConfig, type Variants } from "motion/react";
 import * as motion from "motion/react-m";
-import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from "react";
-import { ArrowLeft, Bell, BellOff, CalendarClock, Check, CircleAlert, MessageCircle, Minus, Phone, TriangleAlert, X, type LucideIcon } from "lucide-react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from "react";
+import { Bell, BellOff, CalendarClock, Check, ChevronLeft, CircleAlert, MessageCircle, Minus, Phone, TriangleAlert, X, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { Settings } from "@/lib/types";
 import { useApp, useCalmMotion } from "./provider";
 import { enablePush, parseAlertChoice, pushState, pushSupported, readAlertChoiceRaw, subscribeAlertChoice, writeAlertChoice, type AlertKind, type PushProblem } from "./push";
-import { Button, CharCount, fade, fadeFast, IconButton, nearLimit, popSpring, spring, usePrefersReducedMotion, useReduceMotion, useShake } from "./ui";
+import { Button, CharCount, fade, fadeFast, IconButton, nearLimit, spring, usePrefersReducedMotion, useShake } from "./ui";
 import { EditableBanner, EditablePhoto } from "./profile-photo";
 import { useI18n, useT } from "./i18n";
 import { ImportPanel, useChatImport, type ChatImport } from "./import-chats";
-import { Logo } from "./logo";
+import { RibbonMark, RIBBON_PIECES } from "./ribbon-mark";
+import { LANDED_EVENT, markOnItsWay, startHandoff, Words } from "./first-run";
+import { HANDOFF_TARGET } from "@/lib/first-run";
+import { EASE_CSS } from "./motion";
 
 // The first-run setup: one question a screen. Next saves what changed on that screen, Skip leaves it as it was, and
 // Back keeps the edits on screen without saving them. The photo and alerts act at once, as their buttons say.
@@ -26,7 +29,7 @@ type StepKey = (typeof STEPS)[number];
 const NAME_MAX = 40;
 
 // How long the "all set" beat stays before a first run goes on to Chats by itself. The button goes there at once.
-const DONE_MS = 1800;
+const DONE_MS = 1500;
 
 // Only a path inside Parley, never another site.
 function landing(next: string | null) {
@@ -41,18 +44,17 @@ function enterKey(e: KeyboardEvent<HTMLInputElement>, onEnter: () => void) {
   }
 }
 
-// Screens slide in from the end of the line going forward (from the start going back), mirrored in Arabic, while
-// the one they replace slides the other way and fades. The whole screen moves as one piece, heading and fields
-// together, on the app's spring. Under reduced motion they only cross-fade.
+// Each screen rises in whole under the mark, as the create-account questions before it do (auth-screen.tsx), while the one it
+// replaces fades where it was. Under reduced motion they only cross-fade.
 const SCREEN: Variants = {
-  enter: (d: number) => ({ opacity: 0, x: d * 44 }),
-  center: { opacity: 1, x: 0, transition: { x: spring, opacity: fade } },
-  exit: (d: number) => ({ opacity: 0, x: d * -44, transition: { x: spring, opacity: fadeFast } }),
+  enter: { opacity: 0, y: 14 },
+  center: { opacity: 1, y: 0, transition: { y: spring, opacity: fade } },
+  exit: { opacity: 0, transition: fadeFast },
 };
 
 export function Setup({ next }: { next: string | null }) {
   const { state, act, flush } = useApp();
-  const { t, dir: textDir } = useI18n();
+  const { t } = useI18n();
   const router = useRouter();
   const deviceReduce = usePrefersReducedMotion();
   const calm = useCalmMotion();
@@ -60,11 +62,12 @@ export function Setup({ next }: { next: string | null }) {
   // Fixed when the page opens: finishing the first run turns the account to "done" before leaving.
   const [firstRun] = useState(() => state.onboarding === "pending");
   const [step, setStep] = useState(0);
-  const [dir, setDir] = useState(1);
   const [moved, setMoved] = useState(false);
   const [leaving, setLeaving] = useState(false);
   // After the last screen of a first run: the "all set" beat is up, and the page is due to go on to Chats.
   const [finished, setFinished] = useState(false);
+  // Where the progress mark was when the last screen was finished: the all-set beat's mark grows from there.
+  const [progressAt, setProgressAt] = useState<DOMRect | null>(null);
   // Set once the page starts to leave, so the beat's timer and the button can't both leave.
   const left = useRef(false);
   const mounted = useRef(false);
@@ -89,11 +92,11 @@ export function Setup({ next }: { next: string | null }) {
   const asking = key === "alerts" && (alerts.status.kind === "checking" || alerts.status.kind === "ready" || alerts.status.kind === "busy");
   const asksBrowser = asking && alerts.anyOn;
   const name = nameEdit ?? state.me.name;
+  // The first name the account was made with, fixed when the page opens, for a first run's greeting.
+  const [greet] = useState(() => (firstRun ? (state.me.name.trim().split(/\s+/)[0] ?? "") || null : null));
   const nameMissing = !name.trim();
-  const slide = reduce ? 0 : textDir === "rtl" ? -dir : dir;
 
   const go = (to: number) => {
-    setDir(to > step ? 1 : -1);
     setMoved(true);
     setStep(to);
     scroller.current?.scrollTo({ top: 0 });
@@ -119,9 +122,12 @@ export function Setup({ next }: { next: string | null }) {
     if (leaving || left.current) return;
     left.current = true;
     setLeaving(true);
+    const to = firstRun || next ? landing(next) : "/settings/help";
+    // A first run that goes on to Chats takes its mark with it, so the two screens are one picture (first-run.tsx).
+    if (firstRun && to === "/chats") startHandoff(document.querySelector("[data-first-run-mark]"), reduce);
     if (firstRun) act({ type: "onboarded" });
     await flush();
-    router.replace(firstRun || next ? landing(next) : "/settings/help");
+    router.replace(to);
   };
 
   const onNext = () => {
@@ -135,6 +141,7 @@ export function Setup({ next }: { next: string | null }) {
     if (!last) return go(step + 1);
     if (!firstRun) return void leave();
     // The first run's last screen ends on the "all set" beat, then goes on to Chats; the button there goes at once.
+    setProgressAt(document.querySelector("[data-first-run-mark]")?.getBoundingClientRect() ?? null);
     setFinished(true);
     window.setTimeout(() => {
       if (mounted.current) void leave();
@@ -149,117 +156,149 @@ export function Setup({ next }: { next: string | null }) {
   };
 
   const body: Record<StepKey, ReactNode> = {
-    name: <NameStep focus={moved} name={name} nameMissing={nameMissing} tries={nameTries} onName={setNameEdit} onEnter={onNext} />,
+    name: <NameStep focus={moved} greet={greet} name={name} nameMissing={nameMissing} tries={nameTries} onName={setNameEdit} onEnter={onNext} />,
     chats: <ChatsStep focus={moved} flow={imports} />,
     alerts: <AlertsStep focus={moved} alerts={alerts} />,
   };
 
+  // The foot's one button, the size and weight of the create-account screens' Next.
+  const main = "h-14 w-full text-[17px] font-semibold";
   const primary = finished ? (
-    <Button onClick={() => void leave()} disabled={leaving} className="h-[52px] w-full text-[16px]">
+    <Button onClick={() => void leave()} disabled={leaving} className={main}>
       {t("setup.done.open")}
     </Button>
   ) : asksBrowser ? (
-    <Button onClick={() => void alerts.turnOn()} disabled={alerts.status.kind !== "ready" || leaving} className="h-[52px] w-full text-[16px]">
+    <Button onClick={() => void alerts.turnOn()} disabled={alerts.status.kind !== "ready" || leaving} className={main}>
       <Bell size={17} strokeWidth={1.9} aria-hidden />
       {alerts.status.kind === "busy" ? t("setup.alerts.turningOn") : t("setup.alerts.turnOn")}
     </Button>
   ) : (
-    <Button onClick={onNext} disabled={leaving || importBusy} className="h-[52px] w-full text-[16px]">
-      {!last ? t("common.next") : firstRun ? t("setup.done.open") : t("setup.finish")}
+    <Button onClick={onNext} disabled={leaving || importBusy} className={main}>
+      {/* The label turns over when the last screen is reached: Next becomes Finish. */}
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={last ? "finish" : "next"}
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -8 }}
+          transition={{ duration: 0.18 }}
+          className="inline-block"
+        >
+          {last ? t("setup.finish") : t("common.next")}
+        </motion.span>
+      </AnimatePresence>
     </Button>
   );
 
+  const quiet = "-me-2 shrink-0 whitespace-nowrap text-foreground/70 hover:text-foreground";
   return (
     // Motion follows the device's reduced-motion setting, and the app's own Reduce motion switch.
     <MotionConfig reducedMotion={calm ? "always" : "user"}>
-      <div className="flex min-h-0 flex-1 justify-center md:items-center md:p-6">
-        <section
-          aria-label={firstRun ? t("setup.label") : t("setup.labelAgain")}
-          className="flex min-h-0 w-full flex-1 flex-col md:glass-strong md:h-auto md:max-h-[min(720px,calc(100dvh-48px))] md:max-w-[480px] md:flex-none md:rounded-[32px]"
-        >
-          <header className="flex min-h-[calc(env(safe-area-inset-top)+48px)] items-center gap-3 px-5 pt-[calc(env(safe-area-inset-top)+14px)] md:min-h-0 md:px-7 md:pt-7">
-            {/* Back on the screens after the first. The slot keeps its width without it, so the bar doesn't move. */}
-            <div className="flex w-20 shrink-0 justify-start">
-              {step > 0 && !finished && (
-                <IconButton label={t("common.back")} icon={ArrowLeft} tone="ghost" size="sm" mirror disabled={leaving} onClick={() => go(step - 1)} className="-ms-1.5" />
-              )}
-            </div>
-            <Progress step={step} total={STEPS.length} />
-            <div className="flex w-20 shrink-0 justify-end">
-              {finished ? null : asking ? (
-                <Button variant="ghost" size="sm" onClick={onSkip} disabled={leaving} className="-me-2 shrink-0 whitespace-nowrap">
-                  {t("setup.alerts.notNow")}
-                </Button>
-              ) : step === 0 && firstRun ? (
-                <Button variant="ghost" size="sm" onClick={onSkip} disabled={leaving} className="-me-2 shrink-0 whitespace-nowrap">
-                  {t("setup.skipSetup")}
-                </Button>
-              ) : step === 1 ? (
-                <Button variant="ghost" size="sm" onClick={onSkip} disabled={leaving || importBusy} className="-me-2 shrink-0 whitespace-nowrap">
-                  {t("common.skip")}
-                </Button>
-              ) : !firstRun ? (
-                <IconButton label={t("setup.close")} icon={X} tone="ghost" size="sm" className="-me-1.5" onClick={() => router.push("/settings/help")} />
-              ) : null}
-            </div>
-          </header>
-
-          {/* The screen scrolls between the steps and the buttons, fading out at both edges. Its side padding leaves
-              room for a focused field's halo. */}
-          <div
-            ref={scroller}
-            className="relative min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain px-5 pb-8 [mask-image:linear-gradient(to_bottom,transparent,#000_14px,#000_calc(100%-32px),transparent)] md:px-7"
-          >
-            {finished ? (
-              <DoneStep name={name.trim()} reduce={reduce} />
-            ) : (
-              <AnimatePresence mode="popLayout" initial={false} custom={slide}>
-                <motion.div key={key} custom={slide} variants={SCREEN} initial="enter" animate="center" exit="exit">
-                  {body[key]}
-                </motion.div>
-              </AnimatePresence>
-            )}
+      {/* The same frame as the create-account questions before it (auth-screen.tsx), at every width: one column, the mark small at
+          the top with Back on one side and the way out on the other, the question under it, and one button at the foot. The
+          mark is in the same place as on those screens, so going on from the recovery code it doesn't move. */}
+      <section
+        aria-label={firstRun ? t("setup.label") : t("setup.labelAgain")}
+        // On a first run the mark's first piece is laid as the screen opens (Progress); a replay rises in once.
+        className="mx-auto flex min-h-0 w-full max-w-[440px] flex-1 flex-col px-5 pt-[calc(env(safe-area-inset-top)+1rem)] md:max-w-[620px] md:px-10 md:pt-[11vh]"
+      >
+        {/* On a first run the mark arrives carried from the recovery code and stays put; a replay's top rises in with the rest. */}
+        <header className={cn("relative flex h-[46px] shrink-0 items-center justify-center", !firstRun && "[animation:enter-rise_480ms_var(--ease-out)_both]")}>
+          {step > 0 && !finished && (
+            <button
+              type="button"
+              onClick={() => go(step - 1)}
+              disabled={leaving || importBusy}
+              aria-label={t("common.back")}
+              className="hit-area absolute start-0 top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-full text-foreground/70 transition-[background-color,color,scale] duration-150 hover:bg-foreground/[0.06] hover:text-foreground active:scale-95 disabled:opacity-40 rtl:-scale-x-100 [animation:enter-rise_320ms_var(--ease-out)_both]"
+            >
+              <ChevronLeft size={24} strokeWidth={2} />
+            </button>
+          )}
+          {finished ? null : <Progress step={step} total={STEPS.length} still={reduce} />}
+          <div className="absolute end-0 top-1/2 flex -translate-y-1/2 justify-end">
+            {finished ? null : asking ? (
+              <Button variant="ghost" size="sm" onClick={onSkip} disabled={leaving} className={quiet}>
+                {t("setup.alerts.notNow")}
+              </Button>
+            ) : step === 0 && firstRun ? (
+              <Button variant="ghost" size="sm" onClick={onSkip} disabled={leaving} className={quiet}>
+                {t("setup.skipSetup")}
+              </Button>
+            ) : step === 1 ? (
+              <Button variant="ghost" size="sm" onClick={onSkip} disabled={leaving || importBusy} className={quiet}>
+                {t("common.skip")}
+              </Button>
+            ) : !firstRun ? (
+              <IconButton label={t("setup.close")} icon={X} tone="ghost" size="sm" className="-me-1.5" onClick={() => router.push("/settings/help")} />
+            ) : null}
           </div>
+        </header>
 
-          {/* One full-width button under the screen, the same on a phone and on a computer. */}
-          <footer className="px-5 pt-2 pb-[max(16px,env(safe-area-inset-bottom))] md:px-7 md:pb-7">{primary}</footer>
-        </section>
-      </div>
+        {/* The screen scrolls between the mark and the foot, fading out at both edges. Its side padding leaves room for a
+            focused field's halo. */}
+        <div
+          ref={scroller}
+          className="relative -mx-5 min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain px-5 pt-12 pb-8 [animation:enter-rise_480ms_var(--ease-out)_both] [mask-image:linear-gradient(to_bottom,transparent,#000_14px,#000_calc(100%-32px),transparent)] md:-mx-10 md:px-10 md:pt-20"
+        >
+          {finished ? (
+            <DoneStep name={name.trim().split(/\s+/)[0] ?? ""} reduce={reduce} from={progressAt} />
+          ) : (
+            <AnimatePresence mode="popLayout" initial={false}>
+              <motion.div key={key} variants={SCREEN} initial="enter" animate="center" exit="exit">
+                {body[key]}
+              </motion.div>
+            </AnimatePresence>
+          )}
+        </div>
+
+        <footer className="shrink-0 pt-3 pb-[max(0.9rem,env(safe-area-inset-bottom))] [animation:enter-rise_640ms_var(--ease-out)_140ms_both] md:pb-7">{primary}</footer>
+      </section>
     </MotionConfig>
   );
 }
 
-// The first run's last beat: the mark with a check on it, the name, and one line. It is a moment, not a screen to act on,
+// The first run's last beat: the finished mark, grown from the progress at the top, and the name. It is a moment, not a screen to act on,
 // so the footer's button is its only control. The heading takes focus, so a screen reader reads the news first.
-function DoneStep({ name, reduce }: { name: string; reduce: boolean }) {
+function DoneStep({ name, reduce, from }: { name: string; reduce: boolean; from: DOMRect | null }) {
   const t = useT();
   const ref = useRef<HTMLHeadingElement>(null);
+  const mark = useRef<HTMLDivElement>(null);
   useEffect(() => {
     ref.current?.focus({ preventScroll: true });
   }, []);
+  // Finishing lays the last piece: the mark arrives with two and is whole a moment later.
+  const [whole, setWhole] = useState(reduce);
+  useEffect(() => {
+    const id = window.setTimeout(() => setWhole(true), 60);
+    return () => window.clearTimeout(id);
+  }, []);
+  // The mark starts where the progress mark was, at its size, and grows into its place here.
+  useLayoutEffect(() => {
+    const el = mark.current;
+    if (!el || !from || reduce) return;
+    const to = el.getBoundingClientRect();
+    if (to.width === 0) return;
+    const dx = from.left + from.width / 2 - (to.left + to.width / 2);
+    const dy = from.top + from.height / 2 - (to.top + to.height / 2);
+    el.animate([{ transform: `translate(${dx}px, ${dy}px) scale(${from.width / to.width})` }, { transform: "none" }], { duration: 520, easing: EASE_CSS });
+  }, [from, reduce]);
   const instant = { duration: 0 };
   return (
     <div className="flex h-full min-h-[280px] flex-col items-center justify-center pb-6 text-center">
-      <motion.div initial={reduce ? false : { scale: 0.72, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={reduce ? instant : spring} className="relative">
-        <Logo size={96} className="drop-shadow-[0_18px_26px_rgb(0_0_0/0.24)]" />
-        <motion.span
-          initial={reduce ? false : { scale: 0 }}
-          animate={{ scale: 1 }}
-          transition={reduce ? instant : { ...popSpring, delay: 0.22 }}
-          className="metal absolute -end-1.5 -bottom-1 grid size-10 place-items-center rounded-full ring-4 ring-background"
-        >
-          <Check size={19} strokeWidth={2.4} aria-hidden />
-        </motion.span>
-      </motion.div>
+      {/* The mark from the top of the screen, whole now, grown into the middle. It is the tick. */}
+      <div ref={mark} data-first-run-mark className="w-24">
+        <RibbonMark ghost progress={whole ? RIBBON_PIECES : RIBBON_PIECES - 1} instant={reduce} className="block w-full overflow-visible" />
+      </div>
       <motion.h1
         ref={ref}
         tabIndex={-1}
         initial={reduce ? false : { opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={reduce ? instant : { ...fade, delay: 0.32 }}
-        className="mt-8 text-[28px] leading-[1.12] font-bold tracking-[-0.02em] outline-none md:text-[30px]"
+        className="mt-8 text-[30px] leading-[1.1] font-bold tracking-[-0.025em] text-balance outline-none md:text-[44px]"
       >
-        {t("setup.done.title", { name })}
+        <Words text={t("setup.done.title", { name })} delay={reduce ? 0 : 260} />
       </motion.h1>
     </div>
   );
@@ -267,43 +306,53 @@ function DoneStep({ name, reduce }: { name: string; reduce: boolean }) {
 
 // ----- Steps -----
 
-// Progress through the setup, with no words. On a phone, three dots: the screen you are on is a pill, the others stay small, and a
-// dot fills with the metal once its screen is reached. On a computer, three thin bars that fill the same way. The heading names
-// the screen.
-function Progress({ step, total }: { step: number; total: number }) {
-  const { t, dir } = useI18n();
-  const reduce = useReduceMotion();
-  const move = reduce ? { duration: 0 } : spring;
+// Progress through the setup, with no words: Parley's mark, laid down a piece for each screen done (the stem, the band,
+// the wedge), over an outline of the whole. The first run opens by laying the same ribbon (first-run.tsx), so the mark
+// a person saw drawn is the one they finish. The all-set beat's mark grows out of this one.
+function Progress({ step, total, still }: { step: number; total: number; still: boolean }) {
+  const t = useT();
   const position = t("setup.progress", { step: step + 1, total });
-  const screens = Array.from({ length: total }, (_, i) => i);
+  // How the mark opens. Arriving from the recovery code, the whole mark is carried here (first-run.tsx): it lands whole, and
+  // at once the ribbon lifts off, leaving the outline to be laid again, a piece for each screen done. Otherwise it is the
+  // outline from the start.
+  const [open, setOpen] = useState<"whole" | "empty" | "shown">(still ? "shown" : "empty");
+  useEffect(() => {
+    if (still) return;
+    if (!markOnItsWay()) {
+      const id = window.setTimeout(() => setOpen("shown"), 120);
+      return () => window.clearTimeout(id);
+    }
+    // Whichever comes first wins: if the mark has already landed, the whole mark is never put up after it.
+    let landed = false;
+    const whole = window.setTimeout(() => {
+      if (!landed) setOpen("whole");
+    }, 0);
+    const show = () => {
+      landed = true;
+      setOpen("shown");
+    };
+    window.addEventListener(LANDED_EVENT, show, { once: true });
+    const late = window.setTimeout(show, 4000);
+    return () => {
+      window.removeEventListener(LANDED_EVENT, show);
+      window.clearTimeout(whole);
+      window.clearTimeout(late);
+    };
+  }, [still]);
+  // A piece for each screen done: nothing on the first screen, and the last piece is laid by finishing (the all-set mark).
+  const laid = open === "whole" ? RIBBON_PIECES : open === "empty" ? 0 : (step * RIBBON_PIECES) / total;
   return (
-    <div role="progressbar" aria-label={t("setup.label")} aria-valuemin={1} aria-valuemax={total} aria-valuenow={step + 1} aria-valuetext={position} className="flex min-w-0 flex-1 items-center">
-      <div aria-hidden className="flex w-full items-center justify-center gap-2 md:hidden">
-        {screens.map((i) => (
-          <motion.span key={i} initial={false} animate={{ width: i === step ? 24 : 8 }} transition={move} className="relative block h-2 shrink-0 overflow-hidden rounded-full bg-foreground/[0.10]">
-            <motion.span initial={false} animate={{ opacity: i <= step ? 1 : 0 }} transition={move} className="metal absolute inset-0 block rounded-full" />
-          </motion.span>
-        ))}
-      </div>
-      <div aria-hidden className="hidden w-full items-center gap-1.5 md:flex">
-        {screens.map((i) => (
-          <span key={i} className="relative h-1 flex-1 overflow-hidden rounded-full bg-foreground/[0.10]">
-            <motion.span
-              initial={false}
-              animate={{ scaleX: i <= step ? 1 : 0 }}
-              transition={move}
-              style={{ transformOrigin: dir === "rtl" ? "right" : "left" }}
-              className="metal absolute inset-0 block rounded-full"
-            />
-          </span>
-        ))}
+    <div role="progressbar" aria-label={t("setup.label")} aria-valuemin={1} aria-valuemax={total} aria-valuenow={step + 1} aria-valuetext={position} className="flex min-w-0 flex-1 items-center justify-center">
+      <div data-first-run-mark {...{ [HANDOFF_TARGET]: "mark" }} className="w-10">
+        <RibbonMark ghost progress={laid} instant={still || open === "whole"} className="block w-full overflow-visible" />
       </div>
     </div>
   );
 }
 
-// A screen's heading. Each screen asks one thing, so the heading is all the text it has.
-function StepHead({ title, focus }: { title: string; focus: boolean }) {
+// A screen's heading: the question, set as the create-account questions are (auth-screen.tsx), with its reason under it when
+// it has one.
+function StepHead({ title, reason, focus }: { title: string; reason?: string; focus: boolean }) {
   const ref = useRef<HTMLHeadingElement>(null);
   // When the screen changes, focus moves to its heading so a screen reader starts there.
   useEffect(() => {
@@ -311,10 +360,11 @@ function StepHead({ title, focus }: { title: string; focus: boolean }) {
   }, [focus]);
   return (
     // On a short window (a phone turned sideways) the heading takes less room, so the question still fits above the fold.
-    <div className="pt-4 pb-6 md:pt-6 md:pb-7 [@media(max-height:560px)]:pt-2 [@media(max-height:560px)]:pb-3">
-      <h1 ref={ref} tabIndex={-1} className="text-[28px] leading-[1.12] font-bold tracking-[-0.02em] outline-none md:text-[30px]">
+    <div className="mb-7 md:mb-9 [@media(max-height:560px)]:mb-3">
+      <h1 ref={ref} tabIndex={-1} className="text-[30px] leading-[1.1] font-bold tracking-[-0.025em] text-balance outline-none md:text-[44px]">
         {title}
       </h1>
+      {reason && <p className="mt-2.5 text-[15px] leading-relaxed text-muted-foreground md:mt-4 md:text-[17px]">{reason}</p>}
     </div>
   );
 }
@@ -366,14 +416,15 @@ function TextField({ id, label, value, onChange, onEnter, max, invalid, describe
 
 // ----- 1. Name (and a photo, which is optional) -----
 
-function NameStep({ focus, name, nameMissing, tries, onName, onEnter }: { focus: boolean; name: string; nameMissing: boolean; tries: number; onName: (v: string) => void; onEnter: () => void }) {
+function NameStep({ focus, greet, name, nameMissing, tries, onName, onEnter }: { focus: boolean; greet: string | null; name: string; nameMissing: boolean; tries: number; onName: (v: string) => void; onEnter: () => void }) {
   const { state, act, toast } = useApp();
   const t = useT();
   const field = useShake<HTMLDivElement>(tries);
   const showError = nameMissing && tries > 0;
   return (
     <>
-      <StepHead title={t("setup.name.title")} focus={focus} />
+      {/* A first run has just been asked the name: this screen greets by it and asks for the photo. A replay asks the name. */}
+      {greet ? <StepHead title={t("setup.name.greet", { name: greet })} reason={t("setup.name.photoReason")} focus={focus} /> : <StepHead title={t("setup.name.title")} focus={focus} />}
       {/* Portrait: the profile as it will show, the banner with the photo over its lower edge, then the name. A short
           window: the photo beside the name, and no banner. */}
       <div className="[@media(max-height:560px)]:grid [@media(max-height:560px)]:grid-cols-[auto_minmax(0,1fr)] [@media(max-height:560px)]:items-start [@media(max-height:560px)]:gap-x-5">
@@ -436,7 +487,7 @@ function ChatsStep({ focus, flow }: { focus: boolean; flow: ChatImport }) {
   return (
     <>
       <StepHead title={t(title)} focus={focus} />
-      <ImportPanel flow={flow} heading={false} explain={false} />
+      <ImportPanel flow={flow} heading={false} />
     </>
   );
 }

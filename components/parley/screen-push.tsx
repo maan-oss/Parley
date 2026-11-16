@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type RefObject } from "react";
 import { flushSync } from "react-dom";
+import { appBackAt } from "./app-nav";
 
 // A phone's push, as iOS does it: a new screen slides in over the one it came from, which steps back a little and dims
 // under it, and going back slides it off again. Both screens are on the page for the move (the chat list stays mounted
@@ -104,7 +105,8 @@ export function usePush(
   useEffect(() => {
     const onPop = (e: PopStateEvent) => {
       popped.current = performance.now();
-      browserSlid.current = (e as PopStateEvent & { hasUAVisualTransition?: boolean }).hasUAVisualTransition;
+      // Parley's own back arrow stepped back (app-nav.ts goBack): no browser slid, so the move is played here.
+      browserSlid.current = performance.now() - appBackAt < 400 ? false : (e as PopStateEvent & { hasUAVisualTransition?: boolean }).hasUAVisualTransition;
     };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);

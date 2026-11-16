@@ -12,10 +12,12 @@ import { grantKeylessStatus } from "./status-grant";
 import { mediaKey, mediaRecordOf, payloadMediaOf, rememberMediaKey } from "./media";
 import { newKey, openWith, sealWith } from "./secret";
 import { newReactionKey, openReaction, reactionKeyOf, sealReaction, withReactions } from "./reactions";
-import { E2EError, forgetPlain, keepDraft, keptDraft, openDraft, openEnvelope, plainFor, rememberPlain, sealDraft, sealFor, sealForAudience, sealForDirect } from "./client";
-import { groupKeyOf, isEncryptedGroup, keptGroupKey, openChatText, openCommunity, openGroupInfo, openGroupPhoto, sealGroupPhoto, type GroupInfoPatch } from "./group";
+import { E2EError, forgetPlain, keepDraft, keptDraft, openDraft, openEnvelope, plainFor, rememberPlain, sealDraft, sealFor, sealForAudience, sealForDirect, thisDeviceId } from "./client";
+import { noteOpened } from "./opened";
+import { groupKeyOf, isEncryptedGroup, keptGroupKey, openChatText, openCommunity, openGroupBanner, openGroupInfo, openGroupPhoto, sealGroupBanner, sealGroupPhoto, type GroupInfoPatch } from "./group";
 import { openMyAbout, openMyPhoto, openUser, openUserMap, openUsers, sealMyAbout, sealMyPhoto } from "./profile";
 import type { Lang } from "../i18n/languages";
+import { ctime } from "../client-timing";
 
 const MEDIA = /^\/media\/([A-Za-z0-9_-]{8,64})$/;
 
@@ -162,6 +164,7 @@ export async function sealOp(op: Op, state: State, options: SealOptions = {}): P
       // (the provider adds it as the message is made); any other gets one here.
       const meta = typeof op.message.meta.rk === "string" ? op.message.meta : { ...op.message.meta, rk: newReactionKey() };
       const payload = await payloadFor(op.message.body, meta, await previewCard(op.message.kind, op.message.body));
+      ctime("seal.payload");
       // Hold messages on a new safety number (Settings → Account → Security): a message to a verified contact whose number has
       // changed since waits until it is checked again or sent anyway (lib/e2e/key-notices.ts).
       const guard = chat.kind === "direct" && state.settings.verifiedHold === true ? chat.memberIds.find((m) => m !== state.me.id) : undefined;
@@ -170,6 +173,7 @@ export async function sealOp(op: Op, state: State, options: SealOptions = {}): P
         : chat.kind === "direct"
           ? await sealForDirect(payload, chat.memberIds, chatAloneFor(chat, state), options.refresh, guard)
           : await sealFor(payload, chat.memberIds, chatAloneFor(chat, state));
+      ctime("seal.cipher");
       await rememberPlain(id, payload);
       // Sending carries the chat's draft away with the message: the words kept here for that draft are let go too, so an older
       // copy of the draft read back after a reload (one sent before the server cleared it) doesn't bring it back.
@@ -272,6 +276,15 @@ export async function sealOp(op: Op, state: State, options: SealOptions = {}): P
       if (!cipher) return { ok: false, code: "e2e.badKeys" };
       return { ...op, cipher };
     }
+    // A group's banner is sealed the same way as its photo, under the same key with its own label.
+    if (op.type === "chatBanner") {
+      const chat = state.chats.find((c) => c.id === op.chatId);
+      if (!chat || !isEncryptedGroup(chat)) return op;
+      if (!op.src) return { ...op, cipher: "" };
+      const cipher = await sealGroupBanner(chat, op.src);
+      if (!cipher) return { ok: false, code: "e2e.badKeys" };
+      return { ...op, cipher };
+    }
     // A sealed profile's about line and photos go sealed under the profile key (lib/e2e/profile.ts); the name stays plain.
     if (op.type === "profile" && state.me.sealed) {
       const aboutCipher = await sealMyAbout(state.me, op.about);
@@ -295,6 +308,8 @@ export async function sealOp(op: Op, state: State, options: SealOptions = {}): P
     return op;
   } catch (err) {
     if (err instanceof E2EError) return { ok: false, code: err.code };
+    // Anything else is a fault in this browser (no Web Crypto at an insecure address, say): said in the console, so it can be told.
+    console.warn("[parley] a message couldn't be sealed:", err);
     return { ok: false, code: "e2e.badEnvelope" };
   }
 }
@@ -342,9 +357,12 @@ async function sealStatus(s: Status, ownerId: string): Promise<Op | SealFailure>
   const payload: Payload = { v: ENVELOPE_VERSION, body: "", meta: { key } };
   const pollKey = s.meta?.sticker?.kind === "poll" ? s.meta.pollKey : undefined;
   const own: Payload | undefined = pollKey ? { v: ENVELOPE_VERSION, body: "", meta: { key, pollKey } } : undefined;
-  // A close friends update's key goes only to the devices of the people on that list (lib/server/status-audience.ts).
+  // A close friends update's key goes only to the devices of the people on that list; a group's or channel's only to the devices
+  // of its members or followers (lib/server/status-audience.ts).
   const close = s.audience === "close";
-  const envelope = await sealForAudience(payload, own ? { payload: own, userId: ownerId } : undefined, close ? "close" : "rule");
+  const scoped = s.audience === "group" || s.audience === "channel" ? s.scope : undefined;
+  const circle = close ? "close" : scoped ? `${s.audience}:${scoped}` : "rule";
+  const envelope = await sealForAudience(payload, own ? { payload: own, userId: ownerId } : undefined, circle);
   // This browser keeps the key for its own copy, so its own update opens here without its envelope.
   await rememberPlain(s.id, own ?? payload);
   const wire: Status = {
@@ -358,6 +376,7 @@ async function sealStatus(s: Status, ownerId: string): Promise<Op | SealFailure>
     cipher: sealed,
     envelope,
     ...(close ? { audience: "close" as const } : {}),
+    ...(scoped ? { audience: s.audience, scope: scoped } : {}),
     ...(s.kind === "text" ? {} : { meta: { src: s.body, ...(s.meta?.poster ? { poster: s.meta.poster } : {}) } }),
   };
   return sealedWith({ type: "addStatus", status: wire }, () => forgetPlain(s.id));
@@ -383,8 +402,11 @@ export async function openMessage(m: Message): Promise<Message> {
   // A message deleted for everyone shows no text, even where an older copy still holds its envelope.
   if (m.deleted) return rest;
   // A group message sealed once is opened with the sender's group session (lib/e2e/sender-keys.ts); any other with Olm.
-  const payload = isGroupCipher(cipher) ? await openGroupMessage(m.id, m.chatId, m.senderId, cipher) : await openEnvelope(m.id, m.senderId, cipher);
+  const group = isGroupCipher(cipher);
+  const payload = group ? await openGroupMessage(m.id, m.chatId, m.senderId, cipher) : await openEnvelope(m.id, m.senderId, cipher);
   if (!payload) return { ...rest, body: "", meta: { ...rest.meta, undecryptable: true } };
+  // Its text is kept here now, so the server can let go of this device's entry (lib/e2e/opened.ts).
+  if (!group) noteOpened(m.id, cipher, thisDeviceId);
   const meta: Meta = trustedPictures({ ...(payload.meta as Meta), ...rest.meta, undecryptable: undefined });
   return withReactions({ ...rest, body: payload.body, meta });
 }
@@ -395,8 +417,10 @@ export async function openMessage(m: Message): Promise<Message> {
 export async function openEdited(m: Message): Promise<Message> {
   if (!m.cipher || m.deleted || !m.edited) return openMessage(m);
   const { cipher, ...rest } = m;
-  const payload = isGroupCipher(cipher) ? await openGroupMessage(m.id, m.chatId, m.senderId, cipher, true) : await openEnvelope(m.id, m.senderId, cipher, true);
+  const group = isGroupCipher(cipher);
+  const payload = group ? await openGroupMessage(m.id, m.chatId, m.senderId, cipher, true) : await openEnvelope(m.id, m.senderId, cipher, true);
   if (!payload) return openMessage(m);
+  if (!group) noteOpened(m.id, cipher, thisDeviceId);
   return withReactions({ ...rest, body: payload.body, meta: trustedPictures({ ...(payload.meta as Meta), ...rest.meta, undecryptable: undefined }) });
 }
 
@@ -504,6 +528,11 @@ export async function openOps(ops: Op[], ctx: OpsContext): Promise<Op[]> {
       const chat = ctx.chatOf(op.chatId) ?? arrived.get(op.chatId);
       const key = chat ? await groupKeyOf(chat) : await keptGroupKey(op.chatId);
       out.push({ ...op, src: (key ? await openGroupPhoto(key, op.chatId, op.cipher) : null) ?? "" });
+    } else if (op.type === "chatBanner" && op.cipher) {
+      // An encrypted group's new banner, opened with the group's key the same way.
+      const chat = ctx.chatOf(op.chatId) ?? arrived.get(op.chatId);
+      const key = chat ? await groupKeyOf(chat) : await keptGroupKey(op.chatId);
+      out.push({ ...op, src: (key ? await openGroupBanner(key, op.chatId, op.cipher) : null) ?? "" });
     } else if ((op.type === "schedule" || op.type === "reschedule") && op.call.noteCipher) {
       out.push({ ...op, call: await openCallNote(op.call) });
     } else if (op.type === "upsertCommunity" && op.community.nameCipher !== undefined) {
@@ -545,6 +574,7 @@ export async function openOps(ops: Op[], ctx: OpsContext): Promise<Op[]> {
           : await openEnvelope(op.messageId, message.senderId, op.cipher, true);
       // An edit this browser can't read is left out, so the message keeps the text it had.
       if (payload) out.push({ type: "edit", messageId: op.messageId, body: payload.body });
+      if (payload && !isGroupCipher(op.cipher)) noteOpened(op.messageId, op.cipher, thisDeviceId);
     } else if (op.type === "react" && op.cipher !== undefined) {
       // A sealed reaction, opened with the message's reaction key into the person's pick. One that doesn't open still replaces
       // their last pick (with none), and its sealed copy is kept for when the key turns up.

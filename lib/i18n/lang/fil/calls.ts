@@ -145,6 +145,7 @@ export const fil: Translation<typeof en> = {
   "waiting.note": "Kapag sumagot ka, matatapos ang kasalukuyan mong tawag.",
   "waiting.noteJoin": "Kapag sumali ka, matatapos ang kasalukuyan mong tawag.",
   "start.call": "Tumawag",
+  "start.more": "Iba pang paraan ng pagtawag",
   "start.join": "Sumali sa tawag",
   "start.select": "Pumili ng mga tao",
   "start.sendLink": "Ipadala ang link ng tawag",

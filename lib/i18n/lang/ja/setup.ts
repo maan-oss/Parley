@@ -7,6 +7,8 @@ export const ja: Translation<typeof en> = {
   "done.title": "準備ができました、{name}さん。",
   "name.title": "どのような名前で表示しますか？",
   "name.addPhoto": "写真を追加",
+  "name.greet": "はじめまして、{name}さん。",
+  "name.photoReason": "写真を追加すると、あなただとすぐにわかります。",
   "name.changePhoto": "写真を変更",
   "alerts.title": "通知を受け取りますか？",
   "label": "Parleyをセットアップ",

@@ -249,7 +249,7 @@ export function StickerPanel({ onPick, onCreate, onSharePack }: { onPick: (pick:
       }}
     >
       <div className="px-2 pt-2">
-        <label className="flex h-9 items-center gap-2 rounded-full bg-foreground/[0.06] px-3 transition-colors focus-within:bg-foreground/[0.09]">
+        <label data-search-field className="search-field flex h-9 items-center gap-2 rounded-full px-3">
           <Search size={15} className="shrink-0 text-muted-foreground" />
           <input
             value={q}
@@ -320,7 +320,6 @@ export function StickerPanel({ onPick, onCreate, onSharePack }: { onPick: (pick:
           ) : (
             <div className="flex h-full flex-col items-center justify-center gap-1 px-6 text-center">
               <p className="text-[14px] font-medium">{t("thread.sticker.noResults", { query: q.trim() })}</p>
-              <p className="text-[12.5px] text-muted-foreground">{t("thread.sticker.searchNote")}</p>
             </div>
           )
         ) : (

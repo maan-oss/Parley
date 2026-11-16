@@ -13,12 +13,13 @@ import { AppShell } from "@/components/parley/shell";
 import { IncomingCall, IncomingGroupCall, NativeCalls } from "@/components/parley/call-gates";
 import { LiveLocationSharer } from "@/components/parley/live-location";
 import { NativePush } from "@/components/parley/native-push";
+import { AppLinks } from "@/components/parley/app-links";
 import { IncomingFiles } from "@/components/parley/incoming-files";
 import { AppLockGate } from "@/components/parley/app-lock-gate";
 import { SimGate } from "@/components/parley/sim-gate";
-import { CallbackReminders } from "@/components/parley/call-reminder-cards";
-import { DueReminders } from "@/components/parley/reminder-cards";
+import { ReminderHosts } from "@/components/parley/reminder-hosts";
 import { FeaturesProvider } from "@/components/parley/features";
+import { FirstRunHandoff } from "@/components/parley/first-run-handoff";
 import { giphyOn } from "@/lib/server/giphy";
 
 export const instant = false;
@@ -56,14 +57,15 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
             </AppLockGate>
           </SimGate>
         </FeaturesProvider>
+        <FirstRunHandoff />
         <IncomingCall />
         <IncomingGroupCall />
         <NativeCalls />
         <LiveLocationSharer />
         <NativePush />
+        <AppLinks />
         <IncomingFiles />
-        <CallbackReminders />
-        <DueReminders />
+        <ReminderHosts />
       </AppProvider>
     </>
   );

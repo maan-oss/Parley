@@ -90,6 +90,9 @@ export async function scheduleStatus(actor: string, s: Status, sendAt: number, n
   if (late) return late;
   const checked = await checkSealedStatus(actor, s);
   if (!checked.ok) return checked;
+  // A booked update goes to the owner's contacts only (its audience is kept as one of those); group and channel updates are
+  // posted as they are shared, not booked.
+  if (checked.scope) return failure("status.cantShare");
   const wanted = Array.isArray(notes) ? notes.filter((n): n is string => typeof n === "string" && n.length <= 64).slice(0, STATUS_MENTIONS_MAX) : [];
   // The duplicate check, the pending count and the insert are one write, so two bookings can't both pass the limit.
   return tx(async () => {

@@ -18,7 +18,7 @@ import {
   type ReactNode,
   type Ref,
 } from "react";
-import { Crop, Maximize2, Pencil, RotateCw, Trash2, Type, Undo2, X, ZoomIn, ZoomOut } from "lucide-react";
+import { Crop, FileImage, Pencil, RotateCw, Trash2, Type, Undo2, X, ZoomIn, ZoomOut } from "lucide-react";
 import { Send } from "./glyphs";
 import { DrawToolArt } from "./draw-tools";
 import { ColourPopover, StrokeIcon } from "./colour-popover";
@@ -411,6 +411,13 @@ const TEXT_STYLES: TextStyle[] = ["plain", "box", "outline"];
 const OUTLINE_EM = 0.16;
 // The look of a button in the tool rows: round, and a metal-white fill when it is the one in use.
 const CHOICE = "hit-area relative grid h-11 w-full place-items-center rounded-[14px] transition-[background-color,color] focus-light";
+// The bars' sets of buttons, and how a set comes and goes as the mode changes (the top drops in, the bottom rises in).
+const barSet = "flex min-w-0 flex-1 items-center gap-1";
+const barIn = { opacity: 0, y: -8 };
+const barRest = { opacity: 1, y: 0 };
+const barOut = { opacity: 0, y: 6 };
+const dockIn = { opacity: 0, y: 14 };
+const dockOut = { opacity: 0, y: 10 };
 const fontFamilyOf = (font: TextFont | undefined, page: string) => TEXT_FONTS.find((f) => f.key === (font ?? "sans"))?.stack || page || "sans-serif";
 
 // Canvas text: no hinting, so its edges stay smooth at any size where the browser supports it, and the picture is
@@ -590,6 +597,7 @@ export function PhotoEditor({
   keepOriginal = false,
   initialQuality = "standard",
   initialCaption = "",
+  instant = false,
   initialViewOnce = false,
   allowViewOnce = true,
   sendLabel,
@@ -607,6 +615,8 @@ export function PhotoEditor({
   // Standard or HD to start with (Settings → Your data → Media upload quality); the HD button changes it for this photo.
   initialQuality?: MediaQuality;
   initialCaption?: string;
+  // Taking over from another full-screen composer: there at once, with no fade in over it.
+  instant?: boolean;
   initialViewOnce?: boolean;
   // Off where view once can't be sent (a broadcast list): the "1" button isn't shown.
   allowViewOnce?: boolean;
@@ -882,7 +892,9 @@ export function PhotoEditor({
   // Repaint whenever the picture, the turn, the region, the space, the drawings or the text change.
   const hidden = typing?.id ?? null;
   const faded = dragging?.over ? dragging.id : null;
-  useEffect(() => {
+  // Drawn before the screen is painted, so a new shape (a turn, cropping starting or ending) never shows the last picture
+  // stretched to it for a frame.
+  useLayoutEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas || !bmp || !box.width) return;
     // The device's own pixels, and at least twice that many, so text is drawn finer than the screen and smooths out on
@@ -924,19 +936,96 @@ export function PhotoEditor({
 
   // ----- Turn and crop -----
 
-  // A turn is an instant 90-degree snap: no ghost copy glides into place, so nothing spins.
+  // A turn is seen to turn: a copy of the picture as it was turns a quarter round and settles into the new shape, and the
+  // picture, drawn turned under it, takes over as it lands.
+  const turnGhost = useRef<HTMLCanvasElement>(null);
+  const turning = useRef<{ cx: number; cy: number; w: number; h: number } | null>(null);
+  const turnRun = useRef<Animation | null>(null);
   const rotate = () => {
+    turnRun.current?.finish();
+    const cv = canvasRef.current;
+    const g = turnGhost.current;
+    const st = stageRef.current;
+    const bx = boxRef.current;
+    if (!reduce && cv && g && st && bx && cv.width) {
+      const sr = st.getBoundingClientRect();
+      const r = cv.getBoundingClientRect();
+      g.width = cv.width;
+      g.height = cv.height;
+      g.getContext("2d")?.drawImage(cv, 0, 0);
+      Object.assign(g.style, { display: "block", left: `${r.left - sr.left}px`, top: `${r.top - sr.top}px`, width: `${r.width}px`, height: `${r.height}px` });
+      turning.current = { cx: r.left + r.width / 2, cy: r.top + r.height / 2, w: r.width, h: r.height };
+      bx.style.opacity = "0";
+    }
     if (!cropping) remember(snapshot("transform"));
     setRotation((r) => ((r + 90) % 360) as Rotation);
     setFrame((f) => ({ crop: rotateRect(f.crop), view: rotateRect(f.view) }));
   };
+  useLayoutEffect(() => {
+    const was = turning.current;
+    turning.current = null;
+    const g = turnGhost.current;
+    const bx = boxRef.current;
+    if (!was || !g || !bx) return;
+    const n = bx.getBoundingClientRect();
+    const k = n.width / Math.max(1, was.h);
+    const run = g.animate(
+      [{ transform: "none" }, { transform: `translate(${n.left + n.width / 2 - was.cx}px, ${n.top + n.height / 2 - was.cy}px) rotate(90deg) scale(${k})` }],
+      { duration: 420, easing: "cubic-bezier(0.32, 0.72, 0, 1)" },
+    );
+    turnRun.current = run;
+    const done = () => {
+      if (turnRun.current === run) turnRun.current = null;
+      g.style.display = "none";
+      bx.style.opacity = "";
+    };
+    run.onfinish = done;
+    run.oncancel = done;
+  }, [rotation]);
+
+  // Cropping starts and ends without a jump: the part kept stays where it was on screen and the rest of the picture opens
+  // out round it, and on Done the part kept grows back into the picture's place.
+  const flip = useRef<{ kind: "in" | "out" | "plain"; from: DOMRect } | null>(null);
+  useLayoutEffect(() => {
+    const was = flip.current;
+    flip.current = null;
+    const bx = boxRef.current;
+    if (!was || !bx || reduce) return;
+    const n = bx.getBoundingClientRect();
+    if (!n.width || !was.from.width) return;
+    const nx = n.left + n.width / 2;
+    const ny = n.top + n.height / 2;
+    const o = was.from;
+    let tx: number;
+    let ty: number;
+    let sx: number;
+    let sy: number;
+    const c = was.kind === "in" ? cropBoxRef.current?.getBoundingClientRect() : null;
+    if (c && c.width) {
+      // The crop's part of the new picture lands where the whole picture was.
+      sx = sy = o.width / c.width;
+      tx = o.left + o.width / 2 - nx - sx * (c.left + c.width / 2 - nx);
+      ty = o.top + o.height / 2 - ny - sy * (c.top + c.height / 2 - ny);
+    } else {
+      sx = o.width / n.width;
+      sy = was.kind === "out" ? sx : o.height / n.height;
+      tx = o.left + o.width / 2 - nx;
+      ty = o.top + o.height / 2 - ny;
+    }
+    if (Math.abs(sx - 1) < 0.002 && Math.abs(sy - 1) < 0.002 && Math.abs(tx) < 0.5 && Math.abs(ty) < 0.5) return;
+    bx.animate([{ transform: `translate(${tx}px, ${ty}px) scale(${sx}, ${sy})` }, { transform: "none" }], { duration: 440, easing: "cubic-bezier(0.32, 0.72, 0, 1)" });
+  }, [cropping, reduce]);
 
   const startCrop = () => {
+    const r = boxRef.current?.getBoundingClientRect();
+    if (r) flip.current = { kind: "in", from: r };
     before.current = { rotation, frame };
     setCropping(true);
     requestAnimationFrame(() => cropBoxRef.current?.focus());
   };
   const finishCrop = () => {
+    const r = cropBoxRef.current?.getBoundingClientRect();
+    if (r) flip.current = { kind: "out", from: r };
     const was = before.current;
     if (was && (was.rotation !== rotation || was.frame !== frame)) remember({ ...was, marks, kind: "transform" });
     before.current = null;
@@ -944,6 +1033,8 @@ export function PhotoEditor({
     requestAnimationFrame(() => captionRef.current?.focus());
   };
   const cancelCrop = () => {
+    const r = boxRef.current?.getBoundingClientRect();
+    if (r) flip.current = { kind: "plain", from: r };
     if (before.current) {
       setRotation(before.current.rotation);
       setFrame(before.current.frame);
@@ -1705,15 +1796,17 @@ export function PhotoEditor({
       aria-label={t("media.editor.label")}
       tabIndex={-1}
       className="focus-light fixed inset-0 z-[70] flex flex-col bg-[#0d0d0c] text-white outline-none"
-      initial={{ opacity: 0 }}
+      initial={instant ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={fade}
     >
       {/* The bars take the picture's width exactly, so the buttons on their edges line up with the picture's edges. */}
-      <div style={barWidth} className={cn("mx-auto flex min-h-[60px] w-full max-w-[640px] items-center gap-1 pt-[max(10px,env(safe-area-inset-top))] pb-2", !barWidth && "px-2", bars)}>
+      <div style={barWidth} className={cn("relative mx-auto flex min-h-[60px] w-full max-w-[640px] items-center gap-1 pt-[max(10px,env(safe-area-inset-top))] pb-2", !barWidth && "px-2", bars)}>
+        {/* Each mode's buttons come in as the last mode's go: a short drop and a fade, so the bar is seen to change. */}
+        <AnimatePresence mode="popLayout" initial={false}>
         {cropping ? (
-          <>
+          <motion.div key="crop" className={barSet} initial={barIn} animate={barRest} exit={barOut} transition={spring}>
             <button type="button" onClick={cancelCrop} className="h-10 rounded-full px-4 text-[14.5px] font-medium text-white/85 transition-colors hover:bg-white/10 focus-light">
               {t("common.cancel")}
             </button>
@@ -1728,9 +1821,9 @@ export function PhotoEditor({
             <button type="button" aria-label={t("media.editor.rotate")} title={t("media.editor.rotate")} onClick={rotate} disabled={!bmp} className={tool}>
               <RotateCw size={20} strokeWidth={1.8} />
             </button>
-          </>
+          </motion.div>
         ) : drawing ? (
-          <>
+          <motion.div key="draw" className={barSet} initial={barIn} animate={barRest} exit={barOut} transition={spring}>
             <button type="button" aria-label={t("media.editor.undoStep")} title={t("media.editor.undoStep")} onClick={undoStroke} disabled={lastKind !== "draw"} className={tool}>
               <Undo2 size={20} strokeWidth={1.8} />
             </button>
@@ -1749,9 +1842,9 @@ export function PhotoEditor({
             <button type="button" data-editor-tool="done" onClick={finishDraw} className={doneButton}>
               {t("common.done")}
             </button>
-          </>
+          </motion.div>
         ) : (
-          <>
+          <motion.div key="main" className={barSet} initial={barIn} animate={barRest} exit={barOut} transition={spring}>
             <button type="button" data-editor-tool="close" aria-label={t("media.editor.close")} title={t("media.editor.close")} onClick={onCancel} className={tool}>
               <X size={20} strokeWidth={1.8} />
             </button>
@@ -1788,8 +1881,9 @@ export function PhotoEditor({
             <button ref={drawButtonRef} type="button" data-editor-tool="draw" aria-label={t("media.editor.draw")} title={t("media.editor.draw")} onClick={startDraw} disabled={!bmp} className={tool}>
               <Pencil size={20} strokeWidth={1.8} />
             </button>
-          </>
+          </motion.div>
         )}
+        </AnimatePresence>
       </div>
       <QualityHint quality={hint} className="absolute inset-x-0 top-[calc(max(10px,env(safe-area-inset-top))+56px)] z-[3]" />
 
@@ -1804,6 +1898,7 @@ export function PhotoEditor({
         onPointerUp={onStagePointerUp}
         onPointerCancel={onStagePointerUp}
       >
+        <canvas ref={turnGhost} aria-hidden className="pointer-events-none absolute z-[2] hidden rounded-[4px]" />
         {bmp && box.width > 0 && (
           <div ref={boxRef} data-editor-box className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" style={{ width: box.width, height: box.height }}>
             <canvas ref={canvasRef} aria-hidden data-editor-canvas data-flight-source="solid" className={cn("block size-full", !cropping && "rounded-[4px]")} style={{ width: box.width, height: box.height }} />
@@ -1941,13 +2036,13 @@ export function PhotoEditor({
             )}
           </div>
         )}
-        <p id="photo-editor-text-hint" className="sr-only">{t("media.editor.textHint")}</p>
       </div>
 
       <div className={cn("pt-2 pb-[max(14px,env(safe-area-inset-bottom))]", !barWidth && "px-4 md:px-6", bars)}>
-        <div style={barWidth} className="mx-auto w-full max-w-[640px]">
+        <div style={barWidth} className="relative mx-auto w-full max-w-[640px]">
+          <AnimatePresence mode="popLayout" initial={false}>
           {cropping ? (
-            <div className="flex items-center gap-2">
+            <motion.div key="crop" className="flex items-center gap-2" initial={dockIn} animate={barRest} exit={dockOut} transition={spring}>
               <button type="button" aria-label={t("media.photo.zoomOut")} title={t("media.photo.zoomOut")} onClick={() => zoomStep(zoom - ZOOM_STEP)} disabled={zoom <= 1.001} className={tool}>
                 <ZoomOut size={20} strokeWidth={1.8} />
               </button>
@@ -1969,8 +2064,9 @@ export function PhotoEditor({
               <button type="button" onClick={finishCrop} className={cn(doneButton, "ms-2")}>
                 {t("common.done")}
               </button>
-            </div>
+            </motion.div>
           ) : drawing ? (
+            <motion.div key="draw" initial={dockIn} animate={barRest} exit={dockOut} transition={spring}>
             <Dock>
               {/* The tools and the colour wheel in one light capsule, as Markup has them: the tools rise out of its bottom edge,
                   and the one in hand lifts straight up. The wheel opens the colour popover above the capsule. */}
@@ -2032,8 +2128,9 @@ export function PhotoEditor({
                 ends={[<StrokeIcon key="thin" />, <StrokeIcon key="thick" thick />]}
               />
             </Dock>
+            </motion.div>
           ) : (
-            <>
+            <motion.div key="main" initial={dockIn} animate={barRest} exit={dockOut} transition={spring}>
               {original && edited && <p className="mb-2 text-center text-[12.5px] leading-snug text-white/65">{t("media.editor.originalNoEdits")}</p>}
               {/* A motion photo, as the camera made it: whether its clip goes, and which moment of it is the photo. Once it
                   is cropped, turned or drawn on, or made view once, it goes as a still. */}
@@ -2086,7 +2183,8 @@ export function PhotoEditor({
                     onClick={() => setOriginal((v) => !v)}
                     className={cn("hit-area relative grid size-9 shrink-0 place-items-center rounded-full transition-colors", original ? "metal-bright" : "text-white/75 hover:bg-white/10 hover:text-white")}
                   >
-                    <Maximize2 size={20} strokeWidth={original ? 2.1 : 1.8} />
+                    {/* The file itself, as it is: a picture with a folded corner, not a "full screen" mark. */}
+                    <FileImage size={20} strokeWidth={original ? 2.1 : 1.8} />
                   </button>
                   {allowViewOnce && (
                     <button
@@ -2096,12 +2194,26 @@ export function PhotoEditor({
                       title={viewOnce ? t("media.editor.viewOnceOn") : t("media.viewOnce.title")}
                       onClick={() => setViewOnce((v) => !v)}
                       className={cn(
-                        "hit-area relative flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full transition-[background-color,color,padding] duration-200 focus-light",
-                        viewOnce ? "metal-bright px-3 text-[13px] font-semibold" : "size-9 text-white/75 hover:bg-white/10 hover:text-white",
+                        "hit-area relative flex h-9 shrink-0 items-center justify-center rounded-full px-2 transition-[background-color,color] duration-200 focus-light",
+                        viewOnce ? "metal-bright text-[13px] font-semibold" : "text-white/75 hover:bg-white/10 hover:text-white",
                       )}
                     >
                       <ViewOnceIcon size={20} strokeWidth={viewOnce ? 2.1 : 1.8} />
-                      {viewOnce && <span className="leading-none">{t("media.viewOnce.title")}</span>}
+                      {/* Its name opens out beside the mark when it's on, and folds back when it's off. */}
+                      <AnimatePresence initial={false}>
+                        {viewOnce && (
+                          <motion.span
+                            key="once"
+                            className="overflow-hidden leading-none whitespace-nowrap"
+                            initial={{ width: 0, opacity: 0 }}
+                            animate={{ width: "auto", opacity: 1 }}
+                            exit={{ width: 0, opacity: 0 }}
+                            transition={spring}
+                          >
+                            <span className="inline-block ps-1.5 pe-1">{t("media.viewOnce.title")}</span>
+                          </motion.span>
+                        )}
+                      </AnimatePresence>
                     </button>
                   )}
                 </label>
@@ -2117,8 +2229,9 @@ export function PhotoEditor({
                 </button>
               </div>
               {footer && <div className="mt-2.5">{footer}</div>}
-            </>
+            </motion.div>
           )}
+          </AnimatePresence>
         </div>
       </div>
 
@@ -2222,7 +2335,12 @@ export function PhotoEditor({
               </div>
             </div>
           </div>
-          <div className="flex shrink-0 justify-center bg-linear-to-t from-black/85 to-transparent px-4 pt-8 pb-[max(10px,env(safe-area-inset-bottom))]">
+          <motion.div
+            className="flex shrink-0 justify-center bg-linear-to-t from-black/85 to-transparent px-4 pt-8 pb-[max(10px,env(safe-area-inset-bottom))]"
+            initial={reduce ? { opacity: 0 } : { opacity: 0, y: 28 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ ...spring, delay: 0.04 }}
+          >
           <Dock>
             <SizeSlider
               label={t("media.editor.textSize")}
@@ -2283,7 +2401,7 @@ export function PhotoEditor({
               }}
             />
           </Dock>
-          </div>
+          </motion.div>
         </motion.div>
       )}
     </motion.div>,

@@ -382,6 +382,7 @@ export const hr: Translation<typeof en> = {
   "settings.statusListInvalid": "Taj popis osoba nije valjan.",
   "settings.nameEmpty": "Vaše ime ne može biti prazno.",
   "status.cantShare": "Ta objava nije mogla biti podijeljena.",
+  "status.audienceTooLarge": "Previše je ljudi za dijeljenje ove objave.",
   "status.kindUnsupported": "Ta vrsta objave nije podržana.",
   "status.empty": "Napišite nešto za dijeljenje.",
   "status.tooLong": "Ta je objava predugačka.",
@@ -476,5 +477,6 @@ export const hr: Translation<typeof en> = {
   "profile.locked": "Ovaj uređaj još ne može otvoriti vaš profil. Otvorite Parley na jednom od svojih drugih uređaja pa pokušajte ponovo.",
   "e2e.keyHeld": "Na čekanju: njihov sigurnosni broj promijenio se. Provjerite ga ili odaberite „Ipak pošalji“.",
   "auth.birthDateNeeded": "Unesite datum rođenja da biste stvorili račun.",
-  "auth.tooYoung": "Parley je namijenjen osobama od 13 godina i starijima, pa se ovaj račun ne može stvoriti.",
+  "auth.tooYoung": "Za korištenje Parleyja morate imati najmanje 13 godina.",
+  "groups.slowMode": "Spori način je uključen. Pričekajte trenutak prije slanja sljedeće poruke.",
 };

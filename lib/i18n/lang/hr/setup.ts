@@ -7,6 +7,8 @@ export const hr: Translation<typeof en> = {
   "done.title": "Sve je spremno, {name}.",
   "name.title": "Kako vas ljudi trebaju zvati?",
   "name.addPhoto": "Dodaj fotografiju",
+  "name.greet": "Drago nam je, {name}.",
+  "name.photoReason": "Dodaj fotografiju da ljudi znaju da si to ti.",
   "name.changePhoto": "Promijeni fotografiju",
   "alerts.title": "Želite obavijesti?",
   "label": "Postavi Parley",

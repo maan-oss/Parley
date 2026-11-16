@@ -52,11 +52,15 @@ async function tap(loc) {
 
 // Fills the sign-up form (on the welcome page, or over the app when adding) and lands on Chats.
 async function fillSignUp(page, scope, who) {
-  await tap(scope.getByRole("tab", { name: "Create account", exact: true }));
+  await tap(scope.getByRole("button", { name: "Create account", exact: true }));
   await scope.getByLabel("Your name", { exact: true }).fill(who.name);
+  await scope.locator("form button[type=submit]").click();
   await scope.getByLabel("Username", { exact: true }).fill(who.handle);
+  await scope.locator("form button[type=submit]").click();
   await scope.getByLabel("Password", { exact: true }).fill(who.pw);
+  await scope.locator("form button[type=submit]").click();
   await scope.locator("#auth-birthDate").fill("2000-01-01");
+  await scope.locator("form button[type=submit]").click();
   await scope.locator("form button[type=submit]").click();
   await scope.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup", { timeout: T });
@@ -237,7 +241,7 @@ try {
   await switchTo(me, ADA, adaId);
   await openSheet(me);
   await tap(me.getByRole("button", { name: `More for ${BEA.name}`, exact: true }));
-  await tap(me.getByRole("menuitem", { name: "Remove from this device" }));
+  await tap(me.getByRole("button", { name: "Remove from this device", exact: true }));
   await tap(me.getByRole("button", { name: "Remove", exact: true }));
   await until("Bea's session here to end", async () => (await sessionsOf(beaId)) === 0);
   log(true, "removing Bea ends her session on this browser");

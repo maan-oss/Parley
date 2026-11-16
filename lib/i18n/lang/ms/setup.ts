@@ -7,6 +7,8 @@ export const ms: Translation<typeof en> = {
   "done.title": "Semuanya sedia, {name}.",
   "name.title": "Apa nama yang patut orang gunakan untuk memanggil anda?",
   "name.addPhoto": "Tambah foto",
+  "name.greet": "Gembira berkenalan dengan anda, {name}.",
+  "name.photoReason": "Tambah foto supaya orang tahu itu anda.",
   "name.changePhoto": "Tukar foto",
   "alerts.title": "Mahu dapatkan makluman?",
   "label": "Sediakan Parley",

@@ -145,6 +145,7 @@ export const si: Translation<typeof en> = {
   "waiting.note": "පිළිතුරු දීමෙන් ඔබ සිටින ඇමතුම අවසන් වේ.",
   "waiting.noteJoin": "එක්වීමෙන් ඔබ සිටින ඇමතුම අවසන් වේ.",
   "start.call": "අමතන්න",
+  "start.more": "ඇමතීමට තවත් ක්‍රම",
   "start.join": "ඇමතුමට එක්වන්න",
   "start.select": "පුද්ගලයින් තෝරන්න",
   "start.sendLink": "ඇමතුම් සබැඳිය යවන්න",

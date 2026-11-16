@@ -145,6 +145,7 @@ export const bn: Translation<typeof en> = {
   "waiting.note": "উত্তর দিলে আপনার চলমান কলটি শেষ হবে।",
   "waiting.noteJoin": "যোগ দিলে আপনার চলমান কলটি শেষ হবে।",
   "start.call": "কল করুন",
+  "start.more": "কল করার আরও উপায়",
   "start.join": "কলে যোগ দিন",
   "start.select": "অংশগ্রহণকারী বেছে নিন",
   "start.sendLink": "কল লিংক পাঠান",

@@ -12,7 +12,7 @@ import { forgetDevice } from "@/lib/e2e/client";
 import { haptic } from "@/lib/haptics";
 import { cn } from "@/lib/cn";
 import { rootScreen, useApp, useCallView, useGroupView } from "./provider";
-import { ActionMenu, Avatar, ConfirmSheet, IconButton, PopBadge, Sheet, sheetSpring, settleSpring, fade, useIsDesktop, usePrefersReducedMotion } from "./ui";
+import { Avatar, IconButton, PopBadge, Sheet, sheetSpring, settleSpring, fade, useIsDesktop, usePrefersReducedMotion } from "./ui";
 import { SwitchVeil } from "./switch-veil";
 import { disablePush, joinBrowserAlerts } from "./push";
 import { useI18n } from "./i18n";
@@ -170,13 +170,22 @@ function AccountsSheet({ open, onClose, onAdd }: { open: boolean; onClose: () =>
   const group = useGroupView();
   const desktop = useIsDesktop();
   const me = state.me;
-  const [menu, setMenu] = useState<{ account: DeviceAccount; at: { x: number; y: number } | null } | null>(null);
+  // One sheet, never one over another: a row's ⋯ opens its actions under it, and a removal is asked inside the sheet, which
+  // turns to the question and back.
+  const [opened, setOpened] = useState<string | null>(null);
   const [confirm, setConfirm] = useState<null | { title: string; body: string; label: string; danger?: boolean; run: () => void }>(null);
+  const [wasOpen, setWasOpen] = useState(open);
+  if (wasOpen !== open) {
+    setWasOpen(open);
+    if (!open) {
+      setOpened(null);
+      setConfirm(null);
+    }
+  }
   const [busy, setBusy] = useState(false);
   // Until the server's list arrives, this account alone: it is certainly here.
   const accounts: DeviceAccount[] = list?.accounts.length ? list.accounts : [{ id: me.id, name: me.name, handle: me.handle, hue: me.hue, photo: me.photo, unread: 0, active: true }];
   const many = accounts.length > 1;
-  const max = list?.max ?? 5;
   const refused = list?.addRefused ?? null;
 
   const pick = (account: DeviceAccount, row: Element | null) => {
@@ -241,117 +250,179 @@ function AccountsSheet({ open, onClose, onAdd }: { open: boolean; onClose: () =>
     });
 
   const rowOf = (a: DeviceAccount) => document.querySelector(`[data-account-row="${CSS.escape(a.id)}"]`);
+  const still = usePrefersReducedMotion();
+  const turn = still ? { duration: 0.15 } : settleSpring;
 
   return (
-    <>
-      <Sheet open={open} onClose={onClose} title={t("settings.accounts.title")}>
-        <div className="flex flex-col px-4 pb-5 md:px-5">
-          <ul className="glass inset-rows overflow-hidden rounded-[22px]">
-            {accounts.map((a, i) => (
-              <motion.li key={a.id} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ ...settleSpring, delay: Math.min(i, 5) * 0.03 }} className="flex items-center">
-                <button
-                  type="button"
-                  data-account-row={a.id}
-                  data-account-handle={a.handle}
-                  aria-current={a.id === me.id ? "true" : undefined}
-                  onClick={(e) => pick(a, e.currentTarget)}
-                  onContextMenu={(e) => {
-                    e.preventDefault();
-                    setMenu({ account: a, at: { x: e.clientX, y: e.clientY } });
-                  }}
-                  className={cn(ROW, "min-h-[64px] min-w-0 flex-1 py-2.5 ps-4")}
-                >
-                  <span className="relative">
-                    <Avatar name={a.name} hue={a.hue} photo={a.photo} size={44} />
-                    {a.id === me.id && (
-                      <span aria-hidden className="absolute -end-0.5 -bottom-0.5 grid size-[18px] place-items-center rounded-full bg-foreground text-background ring-2 ring-(--glass-strong)">
-                        <Check size={11} strokeWidth={3} />
-                      </span>
-                    )}
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate text-[15.5px] leading-snug font-semibold">
-                      <bdi>{a.name}</bdi>
-                    </span>
-                    <span className="mt-0.5 block truncate text-[13px] text-muted-foreground">
-                      <bdi dir="ltr">@{a.handle}</bdi>
-                      {a.id === me.id && <span> · {t("settings.accounts.inUse")}</span>}
-                    </span>
-                  </span>
-                  <PopBadge show={a.id !== me.id && a.unread > 0} value={a.unread} data-account-unread={a.handle} label={t("settings.accounts.unread", { count: a.unread })} className={COUNT}>
-                    {a.unread > 99 ? t("chats.nav.badgeMax", { count: 99 }) : format.number(a.unread)}
-                  </PopBadge>
-                </button>
-                <IconButton
-                  label={t("settings.accounts.more", { name: a.name })}
-                  icon={MoreHorizontal}
-                  tone="ghost"
-                  className="ms-1 me-2"
-                  onClick={(e) => {
-                    const r = e.currentTarget.getBoundingClientRect();
-                    setMenu({ account: a, at: { x: r.left, y: r.bottom + 4 } });
-                  }}
-                />
-              </motion.li>
-            ))}
-            <li>
-              <button type="button" data-accounts-add onClick={onAdd} disabled={!!refused} className={cn(ROW, "min-h-[60px] px-4 py-3 disabled:pointer-events-none")}>
-                <span className={cn("grid size-11 shrink-0 place-items-center rounded-full border border-dashed border-foreground/25", refused && "opacity-50")}>
-                  <UserPlus size={20} strokeWidth={1.8} aria-hidden />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className={cn("block text-[15.5px] leading-snug font-medium", refused && "text-muted-foreground")}>{t("settings.accounts.add")}</span>
-                  <span className="mt-0.5 block text-[13px] leading-snug text-muted-foreground">{refused ? errorText(refused) : t("settings.accounts.addSub", { max })}</span>
-                </span>
+    <Sheet open={open} onClose={confirm ? () => setConfirm(null) : onClose} title={confirm ? confirm.title : t("settings.accounts.title")}>
+      <AnimatePresence mode="popLayout" initial={false}>
+        {confirm ? (
+          <motion.div
+            key="confirm"
+            data-accounts-confirm
+            initial={still ? { opacity: 0 } : { opacity: 0, x: 40 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={still ? { opacity: 0 } : { opacity: 0, x: 40 }}
+            transition={turn}
+            className="flex flex-col px-5 pb-6"
+          >
+            <p className="text-[14.5px] leading-relaxed text-muted-foreground">{confirm.body}</p>
+            <div className="mt-6 grid grid-cols-2 gap-2.5">
+              <button type="button" onClick={() => setConfirm(null)} className="glass h-12 rounded-full text-[15.5px] font-semibold transition-transform duration-fast active:scale-[0.97]">
+                {t("common.cancel")}
               </button>
-            </li>
-          </ul>
-          <p className="px-4 pt-2.5 text-[13px] leading-relaxed text-muted-foreground">
-            {t("settings.accounts.note")} {t(desktop ? "settings.accounts.holdDesktop" : "settings.accounts.holdPhone")}
-          </p>
-          {many && (
-            <div className="glass mt-5 overflow-hidden rounded-[22px]">
               <button
                 type="button"
                 disabled={busy}
-                onClick={() =>
-                  setConfirm({
-                    title: t("settings.accounts.signOutAllTitle"),
-                    body: t("settings.accounts.signOutAllBody"),
-                    label: t("settings.accounts.signOutAllAction"),
-                    danger: true,
-                    run: () => void signOutAll(),
-                  })
-                }
-                className={cn(ROW, "min-h-[56px] px-4 py-3 text-(--danger) disabled:opacity-50")}
+                aria-busy={busy || undefined}
+                onClick={() => {
+                  const run = confirm.run;
+                  setConfirm(null);
+                  run();
+                }}
+                className={cn("h-12 rounded-full text-[15.5px] font-semibold transition-transform duration-fast active:scale-[0.97] disabled:opacity-50", confirm.danger ? "bg-(--danger) text-white" : "metal")}
               >
-                <span className="grid h-9 w-6 shrink-0 place-items-center">
-                  <LogOut size={22} strokeWidth={1.8} aria-hidden className="rtl:-scale-x-100" />
-                </span>
-                <span className="text-[15.5px] font-medium">{t("settings.accounts.signOutAll")}</span>
+                {confirm.label}
               </button>
             </div>
-          )}
-        </div>
-      </Sheet>
-      <ActionMenu
-        open={!!menu}
-        onClose={() => setMenu(null)}
-        anchor={menu?.at ?? null}
-        title={menu ? `@${menu.account.handle}` : undefined}
-        items={
-          menu
-            ? [
-                ...(menu.account.id !== me.id
-                  ? [{ key: "switch", label: t("settings.accounts.switchTo"), icon: ArrowRightLeft, onSelect: () => pick(menu.account, rowOf(menu.account)) }]
-                  : []),
-                { key: "remove", label: t("settings.accounts.remove"), icon: UserMinus, danger: true, onSelect: () => askRemove(menu.account) },
-              ]
-            : []
-        }
-      />
-      <ConfirmSheet state={confirm} onClose={() => setConfirm(null)} />
-    </>
+          </motion.div>
+        ) : (
+          <motion.div
+            key="list"
+            initial={still ? { opacity: 0 } : { opacity: 0, x: -40 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={still ? { opacity: 0 } : { opacity: 0, x: -40 }}
+            transition={turn}
+            className="flex flex-col px-4 pb-5 md:px-5"
+          >
+            <ul className="glass inset-rows overflow-hidden rounded-[22px]">
+              {accounts.map((a, i) => {
+                const actionsOpen = opened === a.id;
+                return (
+                  <motion.li key={a.id} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ ...settleSpring, delay: Math.min(i, 5) * 0.03 }} className="flex flex-col">
+                    <div className="flex items-center">
+                      <button
+                        type="button"
+                        data-account-row={a.id}
+                        data-account-handle={a.handle}
+                        aria-current={a.id === me.id ? "true" : undefined}
+                        onClick={(e) => pick(a, e.currentTarget)}
+                        onContextMenu={(e) => {
+                          e.preventDefault();
+                          setOpened(a.id);
+                        }}
+                        className={cn(ROW, "min-h-[64px] min-w-0 flex-1 py-2.5 ps-4")}
+                      >
+                        <span className="relative">
+                          <Avatar name={a.name} hue={a.hue} photo={a.photo} size={44} />
+                          {a.id === me.id && (
+                            <span aria-hidden className="absolute -end-0.5 -bottom-0.5 grid size-[18px] place-items-center rounded-full bg-foreground text-background ring-2 ring-(--glass-strong)">
+                              <Check size={11} strokeWidth={3} />
+                            </span>
+                          )}
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate text-[15.5px] leading-snug font-semibold">
+                            <bdi>{a.name}</bdi>
+                          </span>
+                          <span className="mt-0.5 block truncate text-[13px] text-muted-foreground">
+                            <bdi dir="ltr">@{a.handle}</bdi>
+                            {a.id === me.id && <span> · {t("settings.accounts.inUse")}</span>}
+                          </span>
+                        </span>
+                        <PopBadge show={a.id !== me.id && a.unread > 0} value={a.unread} data-account-unread={a.handle} label={t("settings.accounts.unread", { count: a.unread })} className={COUNT}>
+                          {a.unread > 99 ? t("chats.nav.badgeMax", { count: 99 }) : format.number(a.unread)}
+                        </PopBadge>
+                      </button>
+                      <IconButton
+                        label={t("settings.accounts.more", { name: a.name })}
+                        icon={MoreHorizontal}
+                        tone="ghost"
+                        aria-expanded={actionsOpen}
+                        className={cn("ms-1 me-2 transition-transform duration-base", actionsOpen && "rotate-90")}
+                        onClick={() => setOpened(actionsOpen ? null : a.id)}
+                      />
+                    </div>
+                    {/* The row's actions open under it, in the same card: no second sheet over this one. */}
+                    <AnimatePresence initial={false}>
+                      {actionsOpen && (
+                        <motion.div
+                          key="actions"
+                          data-account-actions={a.handle}
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={still ? { duration: 0.15 } : settleSpring}
+                          className="overflow-hidden"
+                        >
+                          <div className="flex gap-2 px-4 pt-0.5 pb-3.5">
+                            {a.id !== me.id && (
+                              <button
+                                type="button"
+                                onClick={() => pick(a, rowOf(a))}
+                                className="glass-strong flex h-10 min-w-0 flex-1 items-center justify-center gap-2 rounded-full px-3 text-[14px] font-semibold transition-transform duration-fast active:scale-[0.97]"
+                              >
+                                <ArrowRightLeft size={16} aria-hidden className="shrink-0" />
+                                <span className="truncate">{t("settings.accounts.switchTo")}</span>
+                              </button>
+                            )}
+                            <button
+                              type="button"
+                              onClick={() => askRemove(a)}
+                              className="flex h-10 min-w-0 flex-1 items-center justify-center gap-2 rounded-full bg-(--danger)/12 px-3 text-[14px] font-semibold text-(--danger) transition-transform duration-fast active:scale-[0.97]"
+                            >
+                              <UserMinus size={16} aria-hidden className="shrink-0" />
+                              <span className="truncate">{t("settings.accounts.remove")}</span>
+                            </button>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </motion.li>
+                );
+              })}
+              <li>
+                <button type="button" data-accounts-add onClick={onAdd} disabled={!!refused} className={cn(ROW, "min-h-[60px] px-4 py-3 disabled:pointer-events-none")}>
+                  <span className={cn("grid size-11 shrink-0 place-items-center rounded-full border border-dashed border-foreground/25", refused && "opacity-50")}>
+                    <UserPlus size={20} strokeWidth={1.8} aria-hidden />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className={cn("block text-[15.5px] leading-snug font-medium", refused && "text-muted-foreground")}>{t("settings.accounts.add")}</span>
+                    <span className="mt-0.5 block text-[13px] leading-snug text-muted-foreground">{refused ? errorText(refused) : undefined}</span>
+                  </span>
+                </button>
+              </li>
+            </ul>
+            <p className="px-4 pt-2.5 text-[13px] leading-relaxed text-muted-foreground">
+              {t("settings.accounts.note")} {t(desktop ? "settings.accounts.holdDesktop" : "settings.accounts.holdPhone")}
+            </p>
+            {many && (
+              <div className="glass mt-5 overflow-hidden rounded-[22px]">
+                <button
+                  type="button"
+                  disabled={busy}
+                  onClick={() =>
+                    setConfirm({
+                      title: t("settings.accounts.signOutAllTitle"),
+                      body: t("settings.accounts.signOutAllBody"),
+                      label: t("settings.accounts.signOutAllAction"),
+                      danger: true,
+                      run: () => void signOutAll(),
+                    })
+                  }
+                  className={cn(ROW, "min-h-[56px] px-4 py-3 text-(--danger) disabled:opacity-50")}
+                >
+                  <span className="grid h-9 w-6 shrink-0 place-items-center">
+                    <LogOut size={22} strokeWidth={1.8} aria-hidden className="rtl:-scale-x-100" />
+                  </span>
+                  <span className="text-[15.5px] font-medium">{t("settings.accounts.signOutAll")}</span>
+                </button>
+              </div>
+            )}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </Sheet>
   );
 }
 

@@ -383,6 +383,7 @@ export const lv: Translation<typeof en> = {
   "settings.statusListInvalid": "Šis personu saraksts nav derīgs.",
   "settings.nameEmpty": "Jūsu vārds nevar būt tukšs.",
   "status.cantShare": "Šo atjauninājumu nevarēja kopīgot.",
+  "status.audienceTooLarge": "Ir pārāk daudz cilvēku, lai dalītos ar atjauninājumu.",
   "status.kindUnsupported": "Šāda veida atjauninājums netiek atbalstīts.",
   "status.empty": "Ierakstiet kaut ko, ko kopīgot.",
   "status.tooLong": "Šis atjauninājums ir pārāk garš.",
@@ -477,5 +478,6 @@ export const lv: Translation<typeof en> = {
   "profile.locked": "Šī ierīce vēl nevar atvērt jūsu profilu. Atveriet Parley kādā citā savā ierīcē un mēģiniet vēlreiz.",
   "e2e.keyHeld": "Gaida: viņu drošības numurs mainījās. Pārbaudiet to vai izvēlieties Tomēr sūtīt.",
   "auth.birthDateNeeded": "Ievadiet dzimšanas datumu, lai izveidotu kontu.",
-  "auth.tooYoung": "Parley ir paredzēts cilvēkiem, kuri ir vismaz 13 gadus veci, tāpēc šo kontu nevar izveidot.",
+  "auth.tooYoung": "Parley var lietot tikai no 13 gadu vecuma.",
+  "groups.slowMode": "Lēnais režīms ir ieslēgts. Uzgaidiet mirkli, pirms sūtāt nākamo ziņojumu.",
 };

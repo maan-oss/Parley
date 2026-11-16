@@ -7,6 +7,8 @@ export const ur: Translation<typeof en> = {
   "done.title": "سب تیار ہے، {name}۔",
   "name.title": "لوگ آپ کو کیا کہہ کر پکاریں؟",
   "name.addPhoto": "تصویر شامل کریں",
+  "name.greet": "آپ سے مل کر خوشی ہوئی، {name}۔",
+  "name.photoReason": "تصویر شامل کریں، تاکہ لوگ جان لیں کہ یہ آپ ہیں۔",
   "name.changePhoto": "تصویر بدلیں",
   "alerts.title": "الرٹس چاہیے؟",
   "label": "Parley ترتیب دیں",

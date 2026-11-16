@@ -104,7 +104,10 @@ async function decryptFile(sealed: ArrayBuffer, raw: Uint8Array<ArrayBuffer>): P
 // ---- the server ----
 
 async function readState(): Promise<ServerState> {
-  return (await call("/api/vault")).json() as Promise<ServerState>;
+  const state = (await (await call("/api/vault")).json()) as ServerState | { device: false };
+  // This browser's device isn't registered yet: nothing to sync until it is (syncVault treats it as signed out).
+  if ("device" in state) throw new VaultError(401, "session.signInAgain");
+  return state;
 }
 
 // Makes the account's vault. Answers false when another device made it first.

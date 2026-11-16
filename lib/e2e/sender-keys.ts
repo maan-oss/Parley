@@ -13,8 +13,9 @@
 // - Each device keeps the sessions it was given (and its own), and opens every message on them. A message names its id, chat
 //   and the time it was sealed inside the ciphertext, so its sealed copy can't be shown as another message or an older edit.
 //
-// Megolm and Olm here are libolm's (@matrix-org/olm), as for one-to-one chats. This module is the only one that touches the
-// Megolm classes, so moving to vodozemac changes only here and client.ts (README, End-to-end encryption).
+// Megolm and Olm here are vodozemac's, through Parley's binding (crypto/, lib/e2e/crypto-lib.ts), as for one-to-one chats. A
+// session libolm kept (from before the move) is read as it is and written back in vodozemac's form. A session's key reaches
+// each device through client.ts, so it travels under the post-quantum layer too (lib/e2e/pq.ts).
 import { ackGroupKeys, fetchGroupKeys, groupSendTargets, shareGroupKeys } from "@/app/actions";
 import type { GroupKeyRow } from "../protocol";
 import { ENVELOPE_VERSION, isDeviceId, isSessionId, parseGroupEnvelope, type EnvelopeEntry, type GroupKeyShare, type Payload } from "./envelope";
@@ -58,12 +59,19 @@ const placeKey = (messageId: string) => `mg-msg:${messageId}`;
 
 type Olm = Awaited<ReturnType<typeof e2eCore.olm>>;
 
+// A group message's text as it is sealed, padded with spaces (which JSON ignores) to a multiple of 256 characters, so the
+// ciphertext's length gives less away about the message's.
+const PAD_BLOCK = 256;
+function padded(payload: Payload): string {
+  const text = JSON.stringify(payload);
+  return text + " ".repeat((PAD_BLOCK - (text.length % PAD_BLOCK)) % PAD_BLOCK);
+}
+
 // Keeps a session to read with. An existing one stays unless the new one opens from an earlier index.
 async function keepInbound(olm: Olm, pickleKey: string, sessionKey: string, imported: boolean, record: Omit<Inbound, "pickle" | "first">, sessionId: string): Promise<boolean> {
-  const session = new olm.InboundGroupSession();
+  let session: ReturnType<Olm["GroupIn"]["create"]> | null = null;
   try {
-    if (imported) session.import_session(sessionKey);
-    else session.create(sessionKey);
+    session = imported ? olm.GroupIn.import(sessionKey) : olm.GroupIn.create(sessionKey);
     if (session.session_id() !== sessionId) return false;
     const first = session.first_known_index();
     const key = inKey(record.sender, record.sd, sessionId);
@@ -74,7 +82,7 @@ async function keepInbound(olm: Olm, pickleKey: string, sessionKey: string, impo
   } catch {
     return false;
   } finally {
-    session.free();
+    session?.free();
   }
 }
 
@@ -101,13 +109,12 @@ export function sealForGroup(chatId: string, messageId: string, payload: Payload
     const me = (await getItem<string>("kv", "owner")) ?? "";
     const now = Date.now();
     let kept = await getItem<Outbound>("sessions", outKey(chatId));
-    let session = new olm.OutboundGroupSession();
+    let session = new olm.GroupOut();
     try {
       let fresh = false;
       const begin = async () => {
         session.free();
-        session = new olm.OutboundGroupSession();
-        session.create();
+        session = new olm.GroupOut();
         kept = { pickle: session.pickle(self.pickleKey), s: session.session_id(), at: now };
         // This device reads its own messages with the same session, from its first index.
         await keepInbound(olm, self.pickleKey, session.session_key(), false, { chat: chatId, sender: me, sd: self.deviceId }, kept.s);
@@ -117,7 +124,9 @@ export function sealForGroup(chatId: string, messageId: string, payload: Payload
       if (kept) {
         let worn = true;
         try {
-          session.unpickle(self.pickleKey, kept.pickle);
+          const read = olm.GroupOut.from_pickle(kept.pickle, self.pickleKey);
+          session.free();
+          session = read;
           worn = session.message_index() >= ROTATE_MESSAGES || now - kept.at >= ROTATE_MS;
         } catch {
           // A session that no longer reads is replaced.
@@ -141,7 +150,7 @@ export function sealForGroup(chatId: string, messageId: string, payload: Payload
         await share(chatId, kept!.s, session.session_key(), self.deviceId, missing);
       }
       const index = session.message_index();
-      const body = session.encrypt(JSON.stringify({ ...payload, ref: { m: messageId, c: chatId, at: now } } satisfies Payload));
+      const body = session.encrypt(padded({ ...payload, ref: { m: messageId, c: chatId, at: now } }));
       await setItem("sessions", outKey(chatId), { ...kept!, pickle: session.pickle(self.pickleKey) } satisfies Outbound);
       await setItem("kv", placeKey(messageId), { sd: self.deviceId, s: kept!.s, i: index, at: now } satisfies Placed);
       return JSON.stringify({ v: 2, sd: self.deviceId, s: kept!.s, b: body });
@@ -161,18 +170,22 @@ async function openUnlocked(messageId: string, chatId: string, senderId: string,
   const held = await getItem<Inbound>("sessions", inKey(senderId, envelope.sd, envelope.s));
   if (!held) return "missing";
   if (held.chat !== chatId) return null;
-  const session = new olm.InboundGroupSession();
   let out: { message_index: number; plaintext: string };
+  let session: ReturnType<Olm["GroupIn"]["create"]> | null = null;
   try {
-    session.unpickle(self.pickleKey, held.pickle);
+    session = olm.GroupIn.from_pickle(held.pickle, self.pickleKey);
     try {
-      out = session.decrypt(envelope.b);
+      const opened = session.decrypt(envelope.b);
+      out = { message_index: opened.message_index, plaintext: opened.plaintext };
+      opened.free();
     } catch (err) {
       // Sealed before the index this device's key opens from: the sender can still give it (Ask again).
       return /UNKNOWN_MESSAGE_INDEX/.test(String(err)) ? "missing" : null;
     }
+  } catch {
+    return null;
   } finally {
-    session.free();
+    session?.free();
   }
   const payload = e2eCore.payload(out.plaintext);
   const ref = payload?.ref;
@@ -297,15 +310,15 @@ export function groupKeyFor(messageId: string): Promise<GroupKeyShare | null> {
     if (!held) return null;
     const olm = await e2eCore.olm();
     const self = await e2eCore.device();
-    const session = new olm.InboundGroupSession();
+    let session: ReturnType<Olm["GroupIn"]["create"]> | null = null;
     try {
-      session.unpickle(self.pickleKey, held.pickle);
+      session = olm.GroupIn.from_pickle(held.pickle, self.pickleKey);
       if (session.first_known_index() > placed.i) return null;
       return { c: held.chat, s: placed.s, sd: placed.sd, k: session.export_session(placed.i), x: true, i: placed.i };
     } catch {
       return null;
     } finally {
-      session.free();
+      session?.free();
     }
   });
 }
@@ -343,14 +356,14 @@ export function exportInbound(after: string | null, limit: number): Promise<{ ro
       const held = value as Inbound;
       const s = key.split(":").pop() ?? "";
       if (!held || typeof held.pickle !== "string" || !isSessionId(s)) continue;
-      const session = new olm.InboundGroupSession();
+      let session: ReturnType<Olm["GroupIn"]["create"]> | null = null;
       try {
-        session.unpickle(self.pickleKey, held.pickle);
+        session = olm.GroupIn.from_pickle(held.pickle, self.pickleKey);
         rows.push({ sender: held.sender, sd: held.sd, chat: held.chat, s, k: session.export_session(session.first_known_index()) });
       } catch {
         // A session that no longer opens is left out.
       } finally {
-        session.free();
+        session?.free();
       }
     }
     return { rows, next: page.length < limit ? null : page[page.length - 1][0], seen: page.length };

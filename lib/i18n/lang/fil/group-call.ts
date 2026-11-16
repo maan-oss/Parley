@@ -69,7 +69,6 @@ export const fil: Translation<typeof en> = {
   "voiceChat.handsUp_other": "{count} kamay ang nakataas",
   "voiceChat.invite": "Anyayahang magsalita",
   "voiceChat.inviteName": "Anyayahan si {name} na magsalita",
-  "voiceChat.inviteSub": "Tatanungin sila. Mananatiling naka-off ang mikropono nila hanggang sila mismo ang pumili.",
   "voiceChat.invited": "Inanyayahan si {name} na magsalita",
   "voiceChat.lower": "Ibaba ang kamay",
   "voiceChat.lowerName": "Ibaba ang kamay ni {name}",
@@ -81,6 +80,5 @@ export const fil: Translation<typeof en> = {
   "voiceChat.captionsOff": "I-off ang live na caption",
   "voiceChat.captionsPreparing": "Inihahanda ang mga caption sa device na ito…",
   "voiceChat.captionsWaiting": "Lalabas dito ang sinasabi ng mga tao.",
-  "voiceChat.captionsNote": "Isinusulat sa device na ito. Hindi ipinapadala saanman ang audio ng tawag.",
   "voiceChat.captionsUnavailable": "Hindi available ang live na caption sa wika mo sa device na ito.",
 };

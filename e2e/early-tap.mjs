@@ -30,11 +30,15 @@ try {
   const page = await desk.newPage();
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto(`${BASE}/welcome`);
-  await page.getByRole("tab", { name: "Create account", exact: true }).click();
+  await page.getByRole("button", { name: "Create account", exact: true }).click();
   await page.getByLabel("Your name", { exact: true }).fill(ANN.name);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(ANN.handle);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Password", { exact: true }).fill(ANN.pw);
+  await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
+  await page.locator("form button[type=submit]").click();
   await page.locator("form button[type=submit]").click();
   await page.locator("button", { hasText: /^I’ve saved it$/ }).focus({ timeout: T });
   await page.keyboard.press("Enter");
@@ -62,7 +66,7 @@ try {
     // The phone is a separate browser, so it signs in on its own. The desktop context is still signed in from above.
     if (label === "phone") {
       await p.goto(`${BASE}/welcome`);
-      await p.getByRole("tab", { name: "Sign in", exact: true }).click();
+      await p.getByRole("button", { name: "Sign in", exact: true }).waitFor(); // sign in is the first screen
       await p.getByLabel("Username", { exact: true }).fill(ANN.handle);
       await p.getByLabel("Password", { exact: true }).fill(ANN.pw);
       await p.locator("form button[type=submit]").click();

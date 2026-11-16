@@ -113,7 +113,6 @@ export const et: Translation<typeof en> = {
   "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "Lehte ei leitud",
   "notFound.title": "Seda lehte ei ole",
-  "notFound.text": "Link võib olla katki või leht on ehk kolitud. Teie vestlused on seal, kus te need jätsite.",
   "notFound.home": "Mine vestlustesse",
   "error.title": "Midagi läks valesti",
   "error.text": "Parley ei suutnud seda ekraani kuvada. Teie sõnumid on turvaliselt alles. Proovige uuesti ja kui see korduvalt juhtub, laadige lehekülg uuesti.",

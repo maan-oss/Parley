@@ -69,7 +69,6 @@ export const ka: Translation<typeof en> = {
   "voiceChat.handsUp_other": "{count} ხელი აწეულია",
   "voiceChat.invite": "ლაპარაკის შეთავაზება",
   "voiceChat.inviteName": "{name}-ისთვის ლაპარაკის შეთავაზება",
-  "voiceChat.inviteSub": "მას ეკითხებიან. მიკროფონი გამორთული რჩება, სანამ თავად არ აირჩევს.",
   "voiceChat.invited": "{name}-ს ლაპარაკი შესთავაზეს",
   "voiceChat.lower": "ხელის დაშვება",
   "voiceChat.lowerName": "{name}-ის ხელის დაშვება",
@@ -81,6 +80,5 @@ export const ka: Translation<typeof en> = {
   "voiceChat.captionsOff": "პირდაპირი ტიტრების გამორთვა",
   "voiceChat.captionsPreparing": "ტიტრები ამ მოწყობილობაზე მზადდება…",
   "voiceChat.captionsWaiting": "აქ გამოჩნდება, რასაც ადამიანები იტყვიან.",
-  "voiceChat.captionsNote": "იწერება ამ მოწყობილობაზე. ზარის ხმა არსად იგზავნება.",
   "voiceChat.captionsUnavailable": "პირდაპირი ტიტრები თქვენს ენაზე ამ მოწყობილობაზე მიუწვდომელია.",
 };

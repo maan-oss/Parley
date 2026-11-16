@@ -145,6 +145,7 @@ export const et: Translation<typeof en> = {
   "waiting.note": "Vastamine lõpetab teie praeguse kõne.",
   "waiting.noteJoin": "Liitumine lõpetab teie praeguse kõne.",
   "start.call": "Helista",
+  "start.more": "Veel helistamisviise",
   "start.join": "Liitu kõnega",
   "start.select": "Vali inimesed",
   "start.sendLink": "Saada kõnelink",

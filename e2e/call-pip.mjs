@@ -56,11 +56,15 @@ B.on("pageerror", (e) => errors.push(`Ben: ${e.message}`));
 
 async function signUp(page, who) {
   await page.goto(`${BASE}/welcome`);
-  await page.getByRole("tab", { name: "Create account", exact: true }).click();
+  await page.getByRole("button", { name: "Create account", exact: true }).click();
   await page.getByLabel("Your name", { exact: true }).fill(who.name);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Password", { exact: true }).fill(who.pw);
+  await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
+  await page.locator("form button[type=submit]").click();
   await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup", { timeout: T });
@@ -145,7 +149,7 @@ try {
         const end = doc?.querySelector('[data-call-pip] button[aria-label="End call"]');
         return end ? doc.defaultView.getComputedStyle(end).backgroundColor : "";
       });
-      if (red !== "rgb(234, 0, 56)") throw new Error(`End call is ${red || "missing"}`);
+      if (red !== "rgb(229, 72, 77)") throw new Error(`End call is ${red || "missing"}`);
     });
     await A.screenshot({ path: path.join(OUT, "1-ada-with-the-call-floating.png") });
     await check("Mute in the window mutes the call: Ben sees Ada muted, and the window's key says Unmute", async () => {

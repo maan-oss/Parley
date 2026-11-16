@@ -84,11 +84,15 @@ for (const [n, p] of [["A", A], ["B", B], ["C", C]]) p.on("pageerror", (e) => er
 
 async function signUp(page, who) {
   await page.goto(`${BASE}/welcome`);
-  await page.getByRole("tab", { name: "Create account", exact: true }).click();
+  await page.getByRole("button", { name: "Create account", exact: true }).click();
   await page.getByLabel("Your name", { exact: true }).fill(who.name);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Password", { exact: true }).fill(who.pw);
+  await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
+  await page.locator("form button[type=submit]").click();
   await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup", { timeout: T });
@@ -150,7 +154,6 @@ async function shareText(page, text, { close = false, later = false } = {}) {
     await page.locator('[data-audience="close"]').waitFor({ timeout: T });
   }
   if (later) await later(page);
-  await page.getByRole("button", { name: "Done", exact: true }).click();
   await page.getByRole("button", { name: later ? "Schedule update" : "Share update" }).click();
 }
 // The composer's Schedule button, and the quick pick for an hour from now.
@@ -175,11 +178,12 @@ async function setCloseFriends(page, people) {
   const picker = page.getByRole("dialog", { name: "Close friends" });
   await picker.waitFor({ timeout: T });
   for (const who of people.on ?? []) {
-    const row = picker.getByRole("button", { name: new RegExp(who.name) });
+    // The person's row in the list (the row of people picked at the top has a button for them too, to take them off).
+    const row = picker.locator("button[aria-pressed]").filter({ hasText: who.name });
     if ((await row.getAttribute("aria-pressed")) !== "true") await row.click();
   }
   for (const who of people.off ?? []) {
-    const row = picker.getByRole("button", { name: new RegExp(who.name) });
+    const row = picker.locator("button[aria-pressed]").filter({ hasText: who.name });
     if ((await row.getAttribute("aria-pressed")) === "true") await row.click();
   }
   return picker;
@@ -249,7 +253,6 @@ try {
     await who.getByRole("radio", { name: "Close friends", exact: true }).click();
     await check("picking Close friends marks the composer's audience chip", A.locator('[data-audience="close"]').waitFor({ timeout: T }));
     await shot(A, "04-ada-composer-close-desktop.png");
-    await A.getByRole("button", { name: "Done", exact: true }).click();
     await A.getByRole("button", { name: "Share update" }).click();
     await waitFor(async () => (await statusCount(ADA)) === 2, "the close friends update didn't reach the server");
     const close = await newestStatus(ADA);
@@ -287,7 +290,7 @@ try {
     const sheet = await privacySheet(A);
     await sheet.getByRole("radio", { name: "Only share with…", exact: true }).click();
     const only = A.getByRole("dialog", { name: "Share updates with…" });
-    await only.getByRole("button", { name: new RegExp(CY.name) }).click();
+    await only.locator("button[aria-pressed]").filter({ hasText: CY.name }).click();
     await only.getByRole("button", { name: "Done", exact: true }).click();
     await A.waitForTimeout(800);
     await C.reload();
@@ -417,7 +420,6 @@ try {
     await when.waitFor({ state: "detached", timeout: T });
     await check("the composer shows when it will go", A.locator("[data-scheduled-at]").waitFor({ timeout: T }));
     await shot(A, "14-ada-composer-scheduled-desktop.png");
-    await A.getByRole("button", { name: "Done", exact: true }).click();
     await A.getByRole("button", { name: "Schedule update" }).click();
     const booked = await (async () => {
       let row;

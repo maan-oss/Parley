@@ -38,10 +38,9 @@ export function LockScreen({ onUnlock }: { onUnlock: () => void }) {
           <ShieldCheck size={26} aria-hidden />
         </div>
         <h1 id="app-lock-title" className="text-center text-[22px] font-bold tracking-[-0.01em]">{t("settings.appLock.lockedTitle")}</h1>
-        <p className="mt-1 text-center text-[14px] text-muted-foreground">{t("settings.appLock.lockedSub")}</p>
         <div className="mt-6">
           <PinFlow
-            steps={[{ key: "pin", title: t("settings.appLock.enter"), hint: t("settings.appLock.lockedHint") }]}
+            steps={[{ key: "pin", title: t("settings.appLock.enter") }]}
             submitLabel={t("settings.appLock.unlock")}
             onSubmit={({ pin }) => checkAppPin(pin)}
             onDone={onUnlock}
@@ -80,17 +79,16 @@ export function AppLockSettings() {
     refresh();
   };
   return (
-    <Group title={t("settings.appLock.title")} note={t("settings.appLock.note")}>
+    <Group title={t("settings.appLock.title")}>
       <Row
         icon={ShieldCheck}
         title={t("settings.appLock.title")}
-        subtitle={lock ? t("settings.appLock.onSub") : t("settings.appLock.offSub")}
         chevron={false}
         trailing={<Switch checked={lock !== null} onChange={(v) => setAsk(v ? "set" : "off")} label={t("settings.appLock.title")} />}
       />
       {lock && (
         <Reveal>
-          <Row icon={KeyRound} title={t("settings.appLock.change")} subtitle={t("settings.appLock.changeSub")} chevron={false} onClick={() => setAsk("change")} />
+          <Row icon={KeyRound} title={t("settings.appLock.change")} chevron={false} onClick={() => setAsk("change")} />
         </Reveal>
       )}
       {lock && canBiometric && (
@@ -124,8 +122,8 @@ export function AppLockSettings() {
         onClose={() => setAsk(null)}
         title={t("settings.appLock.setTitle")}
         steps={[
-          { key: "pin", title: t("settings.appLock.newPin"), hint: t("settings.appLock.newPinHint") },
-          { key: "again", title: t("settings.appLock.again"), hint: t("info.lock.againHint"), confirms: "pin" },
+          { key: "pin", title: t("settings.appLock.newPin") },
+          { key: "again", title: t("settings.appLock.again"), confirms: "pin" },
         ]}
         submitLabel={t("settings.appLock.turnOn")}
         onSubmit={({ pin }) => setAppPin(pin, 60_000)}
@@ -139,9 +137,9 @@ export function AppLockSettings() {
         onClose={() => setAsk(null)}
         title={t("settings.appLock.change")}
         steps={[
-          { key: "current", title: t("settings.appLock.currentPin"), hint: t("settings.appLock.currentPinHint") },
-          { key: "next", title: t("settings.appLock.newPin"), hint: t("settings.appLock.newPinHint") },
-          { key: "again", title: t("settings.appLock.again"), hint: t("info.lock.againHint"), confirms: "next" },
+          { key: "current", title: t("settings.appLock.currentPin") },
+          { key: "next", title: t("settings.appLock.newPin") },
+          { key: "again", title: t("settings.appLock.again"), confirms: "next" },
         ]}
         submitLabel={t("settings.appLock.change")}
         onSubmit={({ current, next }) => changeAppPin(current, next)}
@@ -151,7 +149,7 @@ export function AppLockSettings() {
         open={ask === "off"}
         onClose={() => setAsk(null)}
         title={t("settings.appLock.turnOff")}
-        steps={[{ key: "pin", title: t("info.pin.enter"), hint: t("settings.appLock.offHint") }]}
+        steps={[{ key: "pin", title: t("info.pin.enter") }]}
         submitLabel={t("settings.appLock.turnOff")}
         onSubmit={({ pin }) => turnOffAppLock(pin)}
         onDone={() => {

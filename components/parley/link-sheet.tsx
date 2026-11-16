@@ -9,7 +9,7 @@ import { Globe, ShieldAlert } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { isMapLink, linkRisk, type LinkRisk } from "@/lib/link-check";
 import { followLink, inIosBrowser, inPhoneBrowser, openInBrowserSheet } from "@/lib/native/browser";
-import { openPage } from "./browser-pane";
+import { openPage } from "./page-pane";
 import { useI18n } from "./i18n";
 import { Button, Sheet, SheetActions } from "./ui";
 
@@ -120,7 +120,6 @@ function LinkBody({ link, done }: { link: Pending; done: () => void }) {
           <div className="flex flex-col gap-1.5">
             <p className="text-[17px] leading-snug font-semibold">{t("thread.linkCheck.title")}</p>
             <p className="text-[14.5px] leading-relaxed">{why}</p>
-            <p className="text-[12.5px] leading-snug text-muted-foreground">{t("thread.linkCheck.note")}</p>
           </div>
         </>
       ) : (

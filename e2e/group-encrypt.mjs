@@ -76,11 +76,15 @@ const spy = (page) => page.evaluate(() => window.__frames ?? { transforms: [], k
 
 async function signUp(page, who) {
   await page.goto(`${BASE}/welcome`);
-  await page.getByRole("tab", { name: "Create account", exact: true }).click();
+  await page.getByRole("button", { name: "Create account", exact: true }).click();
   await page.getByLabel("Your name", { exact: true }).fill(who.name);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Password", { exact: true }).fill(who.pw);
+  await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
+  await page.locator("form button[type=submit]").click();
   await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup", { timeout: T });
@@ -135,7 +139,7 @@ try {
   // Ada starts a video call, Ben accepts, and Cy joins from the banner.
   await A.goto(`${BASE}/chats/${chatId}`);
   await A.getByRole("button", { name: "Call", exact: true }).click();
-  await A.getByRole("menuitem", { name: "Video call", exact: true }).click();
+  await A.getByRole("button", { name: "Video call", exact: true }).click();
   await A.waitForURL(/\/group-call\//, { timeout: T });
   const ring = B.getByRole("dialog", { name: "Incoming group call" });
   await ring.waitFor({ timeout: T });
@@ -250,7 +254,7 @@ try {
   const deeChat = new URL(D.url()).pathname.split("/").pop();
   await D.goto(`${BASE}/chats/${deeChat}`);
   await D.getByRole("button", { name: "Call", exact: true }).click();
-  await D.getByRole("menuitem", { name: "Video call", exact: true }).click();
+  await D.getByRole("button", { name: "Video call", exact: true }).click();
   await D.waitForURL(/\/group-call\//, { timeout: T });
   const ringBen = B.getByRole("dialog", { name: "Incoming group call" });
   await ringBen.waitFor({ timeout: T });

@@ -60,10 +60,7 @@ export function QualityHint({ quality, className }: { quality: MediaQuality | nu
             transition={fade}
           >
             <HdIcon size={18} strokeWidth={1.8} className={quality === "hd" ? "text-white" : "text-white/55"} />
-            <span>
-              <span className="font-semibold">{quality === "hd" ? t("media.hd.hintOnTitle") : t("media.hd.hintOffTitle")}</span>
-              <span className="text-white/70"> · {quality === "hd" ? t("media.hd.hintOn") : t("media.hd.hintOff")}</span>
-            </span>
+            <span className="font-semibold">{quality === "hd" ? t("media.hd.hintOnTitle") : t("media.hd.hintOffTitle")}</span>
           </motion.p>
         )}
       </AnimatePresence>

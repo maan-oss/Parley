@@ -71,7 +71,6 @@ export const ca: Translation<typeof en> = {
   "voiceChat.handsUp_many": "{count} de mans aixecades",
   "voiceChat.invite": "Convidar a parlar",
   "voiceChat.inviteName": "Convidar {name} a parlar",
-  "voiceChat.inviteSub": "Se li pregunta. El seu micròfon continua apagat fins que decideixi.",
   "voiceChat.invited": "S’ha convidat {name} a parlar",
   "voiceChat.lower": "Abaixa la mà",
   "voiceChat.lowerName": "Abaixa la mà de {name}",
@@ -83,6 +82,5 @@ export const ca: Translation<typeof en> = {
   "voiceChat.captionsOff": "Desactivar els subtítols en directe",
   "voiceChat.captionsPreparing": "Preparant els subtítols en aquest dispositiu…",
   "voiceChat.captionsWaiting": "Aquí es mostrarà el que diguin les persones.",
-  "voiceChat.captionsNote": "Escrits en aquest dispositiu. L’àudio de la trucada no s’envia enlloc.",
   "voiceChat.captionsUnavailable": "Els subtítols en directe no estan disponibles en el seu idioma en aquest dispositiu.",
 };

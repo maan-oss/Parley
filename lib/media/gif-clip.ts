@@ -18,14 +18,33 @@ export interface MadeGif {
   duration: number;
 }
 
-export async function makeGifClip(file: Blob, stretch: { start: number; end: number }, opts: { signal?: AbortSignal; onProgress?: (fraction: number) => void } = {}): Promise<MadeGif | null> {
+// The part of the picture kept, as fractions of its width and height (Make a GIF's crop frame); all of it when not given.
+export interface CropFraction {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+export async function makeGifClip(file: Blob, stretch: { start: number; end: number }, opts: { signal?: AbortSignal; onProgress?: (fraction: number) => void; crop?: CropFraction } = {}): Promise<MadeGif | null> {
   if (typeof VideoEncoder === "undefined" || typeof VideoDecoder === "undefined") return null;
   const input = new Input({ source: new BlobSource(file), formats: [MP4, QTFF, WEBM, MATROSKA] });
   try {
     const video = await input.getPrimaryVideoTrack();
     if (!video || !(await video.canDecode())) return null;
-    const dw = await video.getDisplayWidth();
-    const dh = await video.getDisplayHeight();
+    const fullW = await video.getDisplayWidth();
+    const fullH = await video.getDisplayHeight();
+    // The crop is in the picture as it is shown (after its rotation), in whole pixels, inside the picture.
+    const c = opts.crop;
+    const cut = c && (c.w < 0.999 || c.h < 0.999)
+      ? (() => {
+          const left = Math.max(0, Math.round(c.x * fullW));
+          const top = Math.max(0, Math.round(c.y * fullH));
+          return { left, top, width: Math.max(2, Math.min(fullW - left, Math.round(c.w * fullW))), height: Math.max(2, Math.min(fullH - top, Math.round(c.h * fullH))) };
+        })()
+      : null;
+    const dw = cut?.width ?? fullW;
+    const dh = cut?.height ?? fullH;
     const scale = Math.min(1, GIF_SIDE / Math.max(dw, dh));
     const even = (n: number) => Math.max(2, Math.round((n * scale) / 2) * 2);
     const width = even(dw);
@@ -40,7 +59,7 @@ export async function makeGifClip(file: Blob, stretch: { start: number; end: num
       output,
       tracks: "primary",
       trim: { start: Math.max(0, stretch.start), end: Math.max(stretch.start + 0.1, stretch.end) },
-      video: { width, height, fit: "fill", codec, quality: new Quality({ bitrate }), frameRate: GIF_FPS, keyFrameInterval: 2, forceTranscode: true },
+      video: { width, height, fit: "fill", ...(cut ? { crop: cut } : {}), codec, quality: new Quality({ bitrate }), frameRate: GIF_FPS, keyFrameInterval: 2, forceTranscode: true },
       // A GIF has no sound, and none of the clip's goes along.
       audio: { discard: true },
       // Nor the clip's details, such as where it was filmed.

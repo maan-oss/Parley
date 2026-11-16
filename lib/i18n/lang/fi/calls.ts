@@ -145,6 +145,7 @@ export const fi: Translation<typeof en> = {
   "waiting.note": "Vastaaminen lopettaa nykyisen puhelunne.",
   "waiting.noteJoin": "Liittyminen lopettaa nykyisen puhelunne.",
   "start.call": "Soita",
+  "start.more": "Lisää tapoja soittaa",
   "start.join": "Liity puheluun",
   "start.select": "Valitse henkilöt",
   "start.sendLink": "Lähetä puhelulinkki",

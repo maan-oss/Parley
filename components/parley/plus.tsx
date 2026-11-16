@@ -265,7 +265,6 @@ function PlusPanelBody({ onClose }: { onClose?: () => void }) {
           <SealWait reduce={reduce} />
           <span className="min-w-0">
             <span className="block text-[15px] font-medium">{t("settings.plus.confirming")}</span>
-            <span className="mt-0.5 block text-[13px] leading-snug text-muted-foreground">{t("settings.plus.confirmingNote")}</span>
           </span>
         </div>
       ) : (
@@ -333,10 +332,10 @@ function PlusPanelBody({ onClose }: { onClose?: () => void }) {
       {plusNow && subscription}
 
       <Group>
-        <Perk icon={<Sparkles size={18} strokeWidth={1.8} aria-hidden />} title={t("settings.plus.perk.looks")} note={t("settings.plus.perk.looksNote")} />
-        <Perk icon={<Palette size={18} strokeWidth={1.8} aria-hidden />} title={t("settings.plus.perk.wallpapers")} note={t("settings.plus.perk.wallpapersNote")} />
-        <Perk icon={<Paintbrush size={18} strokeWidth={1.8} aria-hidden />} title={t("settings.plus.perk.colours")} note={t("settings.plus.perk.coloursNote")} />
-        <Perk icon={<AppWindow size={18} strokeWidth={1.8} aria-hidden />} title={t("settings.plus.perk.icon")} note={t("settings.plus.perk.iconNote")} />
+        <Perk icon={<Sparkles size={18} strokeWidth={1.8} aria-hidden />} title={t("settings.plus.perk.looks")} />
+        <Perk icon={<Palette size={18} strokeWidth={1.8} aria-hidden />} title={t("settings.plus.perk.wallpapers")} />
+        <Perk icon={<Paintbrush size={18} strokeWidth={1.8} aria-hidden />} title={t("settings.plus.perk.colours")} />
+        <Perk icon={<AppWindow size={18} strokeWidth={1.8} aria-hidden />} title={t("settings.plus.perk.icon")} />
       </Group>
 
       <PlusLooks colour={state.settings.plusTheme} icon={state.settings.appIcon} wallpaper={state.settings.wallpaperDefault} premium={plusNow} />
@@ -356,14 +355,11 @@ function PlusPanelBody({ onClose }: { onClose?: () => void }) {
   );
 }
 
-function Perk({ icon, title, note }: { icon: ReactNode; title: string; note: string }) {
+function Perk({ icon, title }: { icon: ReactNode; title: string }) {
   return (
-    <div className="flex items-start gap-3.5 px-4 py-3.5">
+    <div className="flex items-center gap-3.5 px-4 py-3">
       <span className="glass grid size-9 shrink-0 place-items-center rounded-[12px]">{icon}</span>
-      <span className="min-w-0 flex-1">
-        <span className="block text-[15px] font-medium">{title}</span>
-        <span className="mt-0.5 block text-[13px] leading-snug text-muted-foreground">{note}</span>
-      </span>
+      <span className="min-w-0 flex-1 text-[15px] font-medium">{title}</span>
     </div>
   );
 }
@@ -451,7 +447,6 @@ function PlusLooks({ colour, icon, wallpaper, premium }: { colour: string; icon:
         <div className="flex flex-col gap-3 px-4 py-3.5">
           <div className="flex flex-col gap-0.5">
             <p className="text-[15px] font-medium">{t("settings.plus.icon")}</p>
-            <p className="text-[12.5px] leading-snug text-muted-foreground">{t("settings.plus.iconNote")}</p>
           </div>
           <div role="radiogroup" aria-label={t("settings.plus.icon")} className="grid grid-cols-3 justify-items-center gap-3 sm:grid-cols-6 sm:gap-2.5">
             {ICON_CHOICES.map((id) => {

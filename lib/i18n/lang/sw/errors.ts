@@ -378,6 +378,7 @@ export const sw: Translation<typeof en> = {
   "settings.statusListInvalid": "Orodha hiyo ya watu si sahihi.",
   "settings.nameEmpty": "Jina lako haliwezi kuwa tupu.",
   "status.cantShare": "Sasisho hilo halikuweza kushirikiwa.",
+  "status.audienceTooLarge": "Kuna watu wengi mno wa kushiriki nao sasisho.",
   "status.kindUnsupported": "Aina hiyo ya sasisho haitumiki.",
   "status.empty": "Andika kitu cha kushiriki.",
   "status.tooLong": "Sasisho hilo ni refu mno.",
@@ -469,5 +470,6 @@ export const sw: Translation<typeof en> = {
   "profile.locked": "Kifaa hiki hakiwezi kufungua wasifu wako bado. Fungua Parley kwenye kimojawapo cha vifaa vyako vingine, kisha ujaribu tena.",
   "e2e.keyHeld": "Inasubiri: nambari yao ya usalama imebadilika. Iangalie, au chagua Tuma hata hivyo.",
   "auth.birthDateNeeded": "Weka tarehe yako ya kuzaliwa ili kuunda akaunti.",
-  "auth.tooYoung": "Parley ni kwa watu wenye umri wa miaka 13 au zaidi, kwa hivyo akaunti hii haiwezi kuundwa.",
+  "auth.tooYoung": "Lazima uwe na umri wa miaka 13 au zaidi ili kutumia Parley.",
+  "groups.slowMode": "Hali ya polepole imewashwa. Subiri kidogo kabla ya kutuma ujumbe mwingine.",
 };

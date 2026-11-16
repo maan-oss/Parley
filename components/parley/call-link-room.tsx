@@ -6,10 +6,11 @@ import { Copy, Link2, Link2Off, Lock, LockKeyhole, MicOff, RotateCw, Share2, Use
 // The camera of a video call, drawn to match the chat header's call keys (call-glyphs.tsx).
 import { VideoGlyph as Video } from "./call-glyphs";
 import type { CallLinkRoomInfo } from "@/lib/server/calls";
+import { cn } from "@/lib/cn";
 import { useI18n } from "./i18n";
 import { useApp, useGroupView } from "./provider";
 import { Avatar, useNow } from "./ui";
-import { CallButton, CallHalo, CallHeader, CallStatusLine, ControlBar, EncryptedLine, EndButton, EndedActions, LabelledKey, MinimiseIcon, PoorConnection, ProblemNote, StreamView, TopButton } from "./call-screen";
+import { CallButton, callGlow, CallHalo, CallHeader, CallStatusLine, ControlBar, EncryptedLine, EndButton, EndedActions, LabelledKey, MinimiseIcon, PoorConnection, ProblemNote, StreamView, TopButton } from "./call-screen";
 import { problemDevice } from "./call-media";
 import { GROUP_END_KEY, type GroupView } from "./group-call-controller";
 import { CameraChips, callTiles, GroupControls, GroupEffects, GroupStage, type CallLayout } from "./group-call-screen";
@@ -103,9 +104,21 @@ export function CallLinkRoom({ info, cameraOff = false, guest = false, onLeave }
     guest: (name) => t("calls.guest.label", { name }),
   });
   const alone = inCall && others.length === 0;
+  // Alone with the camera off: the link's picture in the middle (its mark for its maker, the maker's picture for anyone
+  // else), as before the room opened, not a large empty tile.
+  const solo = alone && !group.cameraOn && !group.sharing;
+  const soloArt = info.mine ? (
+    <span className="grid size-[156px] place-items-center rounded-full bg-(--call-card) md:size-[168px]">
+      <Link2 size={52} strokeWidth={1.6} className="text-(--call-ink)" />
+    </span>
+  ) : (
+    <CallHalo name={info.creator.name} hue={hue} photo={info.creator.photo} size={156} />
+  );
   // Once others are in, the call is named after them ("Ben, Cy"), as a call that grew from a one-to-one call should be.
   const peerNames = others.length > 0 ? listNames(others.map((p) => { const u = state.users[p.id]; const n = first(u?.name ?? t("common.someone")); return u?.guest ? t("calls.guest.label", { name: n }) : n; }), lang) : "";
   const deviceStop = ended && group.endReason === "permission" && !!group.error;
+  // Over: the name stays at the top, large, over how it ended, as on every call's end.
+  const over = ended && !deviceStop && !admission;
 
   const removedBy = ended && group.endReason === "removed" ? (group.removedBy ? (state.users[group.removedBy]?.name ?? info.creator.name) : info.creator.name) : null;
   const statusText = (() => {
@@ -129,7 +142,11 @@ export function CallLinkRoom({ info, cameraOff = false, guest = false, onLeave }
 
   return (
     <div className="focus-light relative flex min-h-0 flex-1 flex-col overflow-hidden bg-(--call-stage) text-white select-none">
+      {/* Outside the call (waiting to be let in, or after it) and while alone in it, the link maker's colour lights the
+          stage, as on every call. */}
+      {(!inCall || solo) && <div aria-hidden className={cn("pointer-events-none absolute inset-0 transition-opacity duration-700 ease-out", ended ? "opacity-40" : "opacity-100")} style={{ background: callGlow(hue) }} />}
       <CallHeader
+        large={solo || over}
         start={
           inCall && !guest ? (
             <TopButton label={t("calls.control.minimise")} onClick={() => router.push("/calls")}>
@@ -137,9 +154,11 @@ export function CallLinkRoom({ info, cameraOff = false, guest = false, onLeave }
             </TopButton>
           ) : null
         }
-        title={inCall ? (peerNames || title) : undefined}
+        title={inCall ? (peerNames || title) : over ? title : undefined}
         status={
-          inCall ? (
+          over ? (
+            <CallStatusLine className="truncate" text={statusText} running={false} />
+          ) : inCall ? (
             <>
               <Lock size={11} strokeWidth={2.5} className="shrink-0" role="img" aria-label={t("calls.screen.encrypted")} />
               <CallStatusLine className="truncate tabular-nums" text={group.reconnecting ? t("calls.status.reconnecting") : statusText} running={inCall && !alone && !ended && !elsewhere && !group.reconnecting} />
@@ -173,6 +192,7 @@ export function CallLinkRoom({ info, cameraOff = false, guest = false, onLeave }
           people={people}
           onPeople={setPeople}
           layout={layout}
+          solo={solo ? soloArt : undefined}
           host={
             info.mine
               ? {
@@ -219,16 +239,17 @@ export function CallLinkRoom({ info, cameraOff = false, guest = false, onLeave }
       )}
 
       {!inCall && (
-        <div className="relative z-10 flex min-h-0 flex-1 flex-col items-center px-6 pt-[calc(max(8px,env(safe-area-inset-top))+64px)] text-center">
-          <div className="max-w-full">
-            <h1 className="truncate text-[26px] font-semibold tracking-[-0.01em] md:text-[30px]">{title}</h1>
-            {!deviceStop && (
-              <p className="mt-1 text-[15px] text-(--call-dim)" role="status" aria-live="polite">
-                {statusText}
-              </p>
-            )}
-            {admission && <p className="mt-0.5 text-[13.5px] text-(--call-dim)">{admission === "waiting" ? t("calls.waitRoom.note") : t("calls.waitRoom.deniedNote")}</p>}
-          </div>
+        <div className={cn("relative z-10 flex min-h-0 flex-1 flex-col items-center px-6 text-center", over ? "pt-[calc(max(8px,env(safe-area-inset-top))+96px)]" : "pt-[calc(max(8px,env(safe-area-inset-top))+64px)]")}>
+          {!over && (
+            <div className="max-w-full">
+              <h1 className="truncate text-[26px] font-semibold tracking-[-0.01em] md:text-[30px]">{title}</h1>
+              {!deviceStop && (
+                <p className="mt-1 text-[15px] text-(--call-dim)" role="status" aria-live="polite">
+                  {statusText}
+                </p>
+              )}
+            </div>
+          )}
           <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-6 py-6">
             {admission && group.cameraOn && group.localStream ? (
               // Waiting with the camera on: their own picture, as it will go into the call, with whose call it is on it.
@@ -240,9 +261,7 @@ export function CallLinkRoom({ info, cameraOff = false, guest = false, onLeave }
                 </span>
               </div>
             ) : info.mine ? (
-              <span className="grid size-[156px] place-items-center rounded-full bg-(--call-card) md:size-[168px]">
-                <Link2 size={52} strokeWidth={1.6} className="text-(--call-ink)" />
-              </span>
+              soloArt
             ) : (
               <CallHalo name={info.creator.name} hue={hue} photo={info.creator.photo} size={156} ringing={admission === "waiting"} />
             )}

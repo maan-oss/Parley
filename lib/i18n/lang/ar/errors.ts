@@ -393,6 +393,7 @@ export const ar: Translation<typeof en> = {
   "settings.statusListInvalid": "قائمة الأشخاص هذه غير صالحة.",
   "settings.nameEmpty": "لا يمكن أن يكون اسمك فارغًا.",
   "status.cantShare": "تعذّرت مشاركة هذه الحالة.",
+  "status.audienceTooLarge": "هناك عدد كبير جدًا من الأشخاص لمشاركة تحديث معهم.",
   "status.kindUnsupported": "هذا النوع من الحالات غير مدعوم.",
   "status.empty": "اكتب شيئًا لمشاركته.",
   "status.tooLong": "هذه الحالة طويلة جدًا.",
@@ -493,5 +494,6 @@ export const ar: Translation<typeof en> = {
   "profile.locked": "لا يستطيع هذا الجهاز فتح ملفك الشخصي بعد. افتح Parley على أحد أجهزتك الأخرى، ثم حاول مرة أخرى.",
   "e2e.keyHeld": "في الانتظار: تغيّر رقم الأمان الخاص به. تحقق منه، أو اختر «إرسال على أي حال».",
   "auth.birthDateNeeded": "أدخل تاريخ ميلادك لإنشاء حساب.",
-  "auth.tooYoung": "Parley للأشخاص بعمر 13 عامًا فأكثر، لذلك لا يمكن إنشاء هذا الحساب.",
+  "auth.tooYoung": "يجب أن يكون عمرك 13 عامًا أو أكثر لاستخدام Parley.",
+  "groups.slowMode": "الوضع البطيء مفعّل. انتظر لحظة قبل إرسال رسالة أخرى.",
 };

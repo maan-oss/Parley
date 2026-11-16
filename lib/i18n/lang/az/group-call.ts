@@ -69,7 +69,6 @@ export const az: Translation<typeof en> = {
   "voiceChat.handsUp_other": "{count} əl qalxıb",
   "voiceChat.invite": "Danışmağa dəvət et",
   "voiceChat.inviteName": "{name} adlı şəxsi danışmağa dəvət et",
-  "voiceChat.inviteSub": "Onlardan soruşulur. Mikrofonları özləri seçənə qədər söndürülü qalır.",
   "voiceChat.invited": "{name} adlı şəxsdən danışmaq xahiş edildi",
   "voiceChat.lower": "Əli endir",
   "voiceChat.lowerName": "{name} adlı şəxsin əlini endir",
@@ -81,6 +80,5 @@ export const az: Translation<typeof en> = {
   "voiceChat.captionsOff": "Canlı altyazıları söndür",
   "voiceChat.captionsPreparing": "Altyazılar bu cihazda hazırlanır…",
   "voiceChat.captionsWaiting": "İnsanların dedikləri burada görünəcək.",
-  "voiceChat.captionsNote": "Bu cihazda yazıya köçürülür. Zəngin səsi heç yerə göndərilmir.",
   "voiceChat.captionsUnavailable": "Canlı altyazılar bu cihazda sizin dilinizdə əlçatan deyil.",
 };

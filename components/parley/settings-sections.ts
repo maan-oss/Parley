@@ -6,6 +6,8 @@ export const SECTION_TITLES: Record<string, Key> = {
   // Parley Plus (components/parley/plus.tsx): only offered where billing is set up, and never in the phone apps.
   plus: "settings.section.plus",
   privacy: "settings.section.privacy",
+  // Settings → Safety: the security check-up and scam protection (settings.tsx, SafetySection).
+  safety: "settings.section.safety",
   meet: "meet.section.title",
   family: "settings.section.family",
   business: "settings.section.business",

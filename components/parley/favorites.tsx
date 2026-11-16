@@ -10,7 +10,7 @@ import { isRequest } from "@/lib/requests";
 import type { Chat, Id } from "@/lib/types";
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
-import { Avatar, Button, Sheet, spring } from "./ui";
+import { Avatar, Button, Empty, Sheet, spring } from "./ui";
 
 // Edit favourites, where the list is put in order, added to and trimmed. It loads when the chat list first needs it; adding a
 // chat from its menu or its info screen is favorite-toggle.ts. The rules are in lib/favorites.ts.
@@ -88,7 +88,6 @@ function FavoritesEditor() {
 
   return (
     <div className="flex flex-col gap-3 px-5 pt-1 pb-6">
-      <p className="px-1 text-[13.5px] leading-relaxed text-muted-foreground">{t("chats.favorites.editNote")}</p>
       {entries.length > 0 ? (
         <Reorder.Group
           axis="y"
@@ -116,19 +115,14 @@ function FavoritesEditor() {
           ))}
         </Reorder.Group>
       ) : (
-        <div className="flex flex-col items-center gap-3 px-6 py-8 text-center">
-          <span aria-hidden className="grid size-16 place-items-center rounded-full bg-foreground/[0.06] text-muted-foreground">
-            <Heart size={26} strokeWidth={1.6} />
-          </span>
-          <p className="text-[16px] font-semibold tracking-tight">{t("chats.favorites.none")}</p>
-          <p className="max-w-[32ch] text-[14px] leading-snug text-muted-foreground">{t("chats.favorites.emptyText")}</p>
-        </div>
+        // Empty: the heart and one line, nothing to read through. The button under it says what to do.
+        <Empty compact icon={Heart} art="favourites" className="py-6" title={t("chats.favorites.none")} text={t("chats.favorites.noneText")} />
       )}
 
       <AnimatePresence initial={false} mode="popLayout">
         {adding ? (
           <motion.section key="add" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={spring} aria-label={t("chats.favorites.addTitle")} className="flex flex-col gap-2.5">
-            <label className="field flex h-11 items-center gap-2.5 rounded-full px-4">
+            <label data-search-field className="search-field flex h-11 items-center gap-2.5 rounded-full px-4">
               <Search size={16} className="shrink-0 text-muted-foreground" aria-hidden />
               <input autoFocus value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("chats.favorites.search")} aria-label={t("chats.favorites.search")} className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted-foreground" />
             </label>

@@ -7,6 +7,8 @@ export const el: Translation<typeof en> = {
   "done.title": "Όλα έτοιμα, {name}.",
   "name.title": "Πώς θέλετε να σας λένε οι άλλοι;",
   "name.addPhoto": "Προσθήκη φωτογραφίας",
+  "name.greet": "Χαρήκαμε για τη γνωριμία, {name}.",
+  "name.photoReason": "Προσθέστε μια φωτογραφία, για να ξέρουν όλοι ότι είστε εσείς.",
   "name.changePhoto": "Αλλαγή φωτογραφίας",
   "alerts.title": "Να λαμβάνετε ειδοποιήσεις;",
   "label": "Ρύθμιση του Parley",

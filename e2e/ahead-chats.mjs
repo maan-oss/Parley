@@ -38,11 +38,15 @@ const shot = (page, name) => page.screenshot({ path: path.join(OUT, name) }).cat
 
 async function signUp(page, who) {
   await page.goto(`${BASE}/welcome`);
-  await page.getByRole("tab", { name: "Create account", exact: true }).click();
+  await page.getByRole("button", { name: "Create account", exact: true }).click();
   await page.getByLabel("Your name", { exact: true }).fill(who.name);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Password", { exact: true }).fill(who.pw);
+  await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
+  await page.locator("form button[type=submit]").click();
   await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup", { timeout: T });
@@ -157,7 +161,8 @@ try {
     await A.getByText("Votes are anonymous", { exact: false }).last().waitFor({ timeout: T });
     await A.getByRole("button", { name: "View results", exact: true }).last().click({ timeout: T });
     const sheet = A.getByRole("dialog", { name: "View results", exact: true });
-    await sheet.getByText("This poll doesn’t show who voted", { exact: false }).waitFor({ timeout: T });
+    await sheet.waitFor({ timeout: T });
+    await A.waitForTimeout(400);
     if (await sheet.getByText("Ben Ahead", { exact: false }).count()) throw new Error("a voter's name shows");
     await A.keyboard.press("Escape");
   })());

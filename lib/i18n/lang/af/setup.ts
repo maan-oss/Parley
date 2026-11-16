@@ -7,6 +7,8 @@ export const af: Translation<typeof en> = {
   "done.title": "Alles is gereed, {name}.",
   "name.title": "Hoe moet mense u noem?",
   "name.addPhoto": "Voeg ’n foto by",
+  "name.greet": "Aangename kennis, {name}.",
+  "name.photoReason": "Voeg ’n foto by, sodat mense weet dis jy.",
   "name.changePhoto": "Verander foto",
   "alerts.title": "Kry waarskuwings?",
   "label": "Stel Parley op",

@@ -51,6 +51,9 @@ export const SCHEMA = `
   -- Whether a session is a browser's or the app's (lib/session-policy.ts), and the SIM an app session is tied to.
   ALTER TABLE sessions ADD COLUMN IF NOT EXISTS kind TEXT NOT NULL DEFAULT 'web';
   ALTER TABLE sessions ADD COLUMN IF NOT EXISTS sim TEXT;
+  -- The address a session signed in from, kept while the device stays linked. Sign-in alerts use it to call out an address
+  -- the account hasn't been seen on before. Sessions made before this have none.
+  ALTER TABLE sessions ADD COLUMN IF NOT EXISTS ip TEXT;
   -- Once, at the update that introduced the six-hour rule, nobody is signed out. Every session that was already there starts
   -- its clock now. A session from a phone stays the phone app's (90 days), since a phone's app and a phone's browser can't be
   -- told apart in the old rows; one from a computer becomes a browser's (six hours). The mark stops a second run.
@@ -100,6 +103,37 @@ export const SCHEMA = `
   );
   CREATE INDEX IF NOT EXISTS message_gone_rev ON message_gone(user_id, rev);
   CREATE INDEX IF NOT EXISTS message_gone_at ON message_gone(at);
+  -- When a row first took a pairwise envelope that is still there (lib/server/envelopes.ts clears it after
+  -- PARLEY_ENVELOPE_KEEP_DAYS). Empty for a row with no envelope, a group message's stub, or a cleared one, so the index holds
+  -- only the rows still to clear.
+  ALTER TABLE messages ADD COLUMN IF NOT EXISTS sealed_at BIGINT;
+  CREATE INDEX IF NOT EXISTS messages_sealed ON messages(sealed_at) WHERE sealed_at IS NOT NULL;
+  -- Old messages put away in bundles in the blob store (lib/server/archive.ts): one row per bundle, with the chats it holds
+  -- and the ids taken back out of it since. A chat cleared or left after a bundle was made has a cut, and its messages in the
+  -- bundles made before then are skipped. archive_state says when a person's rows are next looked at.
+  CREATE TABLE IF NOT EXISTS message_archive (
+    id TEXT PRIMARY KEY,
+    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    first_at BIGINT NOT NULL,
+    last_at BIGINT NOT NULL,
+    count INTEGER NOT NULL,
+    bytes INTEGER NOT NULL,
+    chats TEXT[] NOT NULL,
+    dropped TEXT[] NOT NULL DEFAULT '{}',
+    created_at BIGINT NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS message_archive_user ON message_archive(user_id, last_at);
+  ALTER TABLE message_archive ADD COLUMN IF NOT EXISTS bloom BYTEA;
+  CREATE TABLE IF NOT EXISTS message_archive_cuts (
+    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    chat_id TEXT NOT NULL,
+    at BIGINT NOT NULL,
+    PRIMARY KEY (user_id, chat_id)
+  );
+  CREATE TABLE IF NOT EXISTS archive_state (
+    user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+    next_at BIGINT NOT NULL
+  );
 
   CREATE TABLE IF NOT EXISTS media (
     id TEXT PRIMARY KEY,
@@ -111,6 +145,10 @@ export const SCHEMA = `
   -- Bytes move to files (lib/server/blobs.ts): size is kept here, and data is cleared once the file is written.
   ALTER TABLE media ADD COLUMN IF NOT EXISTS size BIGINT NOT NULL DEFAULT 0;
   ALTER TABLE media ALTER COLUMN data DROP NOT NULL;
+  -- When a file was last read (at most daily), and whether its bytes are in the cold bucket (lib/server/cold-media.ts).
+  ALTER TABLE media ADD COLUMN IF NOT EXISTS read_at BIGINT;
+  ALTER TABLE media ADD COLUMN IF NOT EXISTS cold BOOLEAN NOT NULL DEFAULT false;
+  CREATE INDEX IF NOT EXISTS media_warm ON media ((GREATEST(created_at, COALESCE(read_at, 0)))) WHERE NOT cold;
 
   CREATE TABLE IF NOT EXISTS chats (
     id TEXT PRIMARY KEY,
@@ -137,6 +175,15 @@ export const SCHEMA = `
   ALTER TABLE chats ADD COLUMN IF NOT EXISTS perm_tags TEXT NOT NULL DEFAULT 'all';
   -- Who may share messages forwarded many times: 'all' or 'admins' (lib/groups.ts, lib/forwarding.ts).
   ALTER TABLE chats ADD COLUMN IF NOT EXISTS perm_viral TEXT NOT NULL DEFAULT 'all';
+  -- Slow mode: seconds a member waits between messages in a group (0 is off; admins are never held back).
+  ALTER TABLE chats ADD COLUMN IF NOT EXISTS slow_seconds BIGINT NOT NULL DEFAULT 0;
+  -- When each member last sent in a slow group (the one row per member and group that a send claims, engine.ts claimSlowSlot).
+  CREATE TABLE IF NOT EXISTS slow_sends (
+    chat_id TEXT NOT NULL REFERENCES chats(id) ON DELETE CASCADE,
+    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    at BIGINT NOT NULL,
+    PRIMARY KEY (chat_id, user_id)
+  );
 
   CREATE TABLE IF NOT EXISTS chat_members (
     chat_id TEXT NOT NULL REFERENCES chats(id) ON DELETE CASCADE,
@@ -257,6 +304,15 @@ export const SCHEMA = `
     PRIMARY KEY (user_id, contact_id)
   );
   CREATE INDEX IF NOT EXISTS contacts_contact ON contacts(contact_id);
+  -- People a person deleted from their contacts (Chat info → Delete contact): no shared chat makes them a contact again until
+  -- they are added back (lib/server/contacts.ts).
+  CREATE TABLE IF NOT EXISTS contact_removals (
+    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    contact_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    at BIGINT NOT NULL,
+    PRIMARY KEY (user_id, contact_id)
+  );
+  CREATE INDEX IF NOT EXISTS contact_removals_contact ON contact_removals(contact_id);
   -- How the contact was made: 'call' when placing (or answering) a call made it, null otherwise. The warning before sharing a
   -- screen leaves out the contact a call made as it was placed (lib/server/contacts.ts, knownBefore).
   ALTER TABLE contacts ADD COLUMN IF NOT EXISTS via TEXT;
@@ -345,9 +401,12 @@ export const SCHEMA = `
     PRIMARY KEY (status_id, user_id)
   );
 
-  -- Who an update is for: 'rule' (the owner's status privacy, as it is at any moment) or 'close' (their close friends list).
+  -- Who an update is for: 'rule' (the owner's status privacy, as it is at any moment) or 'close' (their close friends list),
+  -- or 'group' / 'channel' with scope_id set to that group's chat id or that channel's id: its members or followers.
   -- Updates from before close friends are all 'rule'.
   ALTER TABLE statuses ADD COLUMN IF NOT EXISTS audience TEXT NOT NULL DEFAULT 'rule';
+  ALTER TABLE statuses ADD COLUMN IF NOT EXISTS scope_id TEXT;
+  CREATE INDEX IF NOT EXISTS statuses_scope ON statuses(scope_id) WHERE scope_id IS NOT NULL;
 
   -- Status updates booked to be shared later (lib/server/scheduled-statuses.ts). The update is sealed by the browser when it is
   -- booked: status holds its sealed content and the envelope of its key, never its words. own_envelope is the owner's own
@@ -456,6 +515,14 @@ export const SCHEMA = `
     created_at BIGINT NOT NULL
   );
   CREATE INDEX IF NOT EXISTS e2e_devices_user ON e2e_devices(user_id);
+  -- Each device's post-quantum key (ML-KEM-1024), signed by the device (lib/server/e2e.ts, lib/e2e/pq.ts): its id, the key, the
+  -- signature, and when it was set. Every device has one. A device registered before these columns existed is dropped here, once:
+  -- its browser registers again the next time it opens, with the same keys and a post-quantum key, as it does after a sign-in.
+  ALTER TABLE e2e_devices ADD COLUMN IF NOT EXISTS kem_id TEXT;
+  ALTER TABLE e2e_devices ADD COLUMN IF NOT EXISTS kem_key TEXT;
+  ALTER TABLE e2e_devices ADD COLUMN IF NOT EXISTS kem_sig TEXT;
+  ALTER TABLE e2e_devices ADD COLUMN IF NOT EXISTS kem_at BIGINT;
+  DELETE FROM e2e_devices WHERE kem_id IS NULL;
 
   -- Sender keys for groups (lib/server/sender-keys.ts, lib/e2e/sender-keys.ts). A group message is sealed once with the sending
   -- device's Megolm session for the group: group_messages keeps that one ciphertext, and each person's row in messages keeps
@@ -472,6 +539,7 @@ export const SCHEMA = `
     created_at BIGINT NOT NULL
   );
   CREATE INDEX IF NOT EXISTS group_messages_chat ON group_messages(chat_id);
+  CREATE INDEX IF NOT EXISTS group_messages_time ON group_messages(created_at);
   CREATE TABLE IF NOT EXISTS group_sessions (
     id TEXT PRIMARY KEY,
     chat_id TEXT NOT NULL,
@@ -616,6 +684,26 @@ export const SCHEMA = `
   );
   ALTER TABLE media_parts ADD COLUMN IF NOT EXISTS size BIGINT NOT NULL DEFAULT 0;
   ALTER TABLE media_parts ALTER COLUMN data DROP NOT NULL;
+  -- Files kept for a time, then fetched back from a device that has them (lib/server/file-supply.ts). A message's file says so
+  -- when it starts (purpose); each part's hash is kept, so a part sent back is checked against the one first sent. A file
+  -- whose bytes have gone keeps its rows, with when they went (gone_at). Who is waiting for one, and which parts are back.
+  ALTER TABLE media ADD COLUMN IF NOT EXISTS purpose TEXT;
+  ALTER TABLE media ADD COLUMN IF NOT EXISTS gone_at BIGINT;
+  ALTER TABLE media_parts ADD COLUMN IF NOT EXISTS sha256 TEXT;
+  CREATE INDEX IF NOT EXISTS media_expiring ON media ((GREATEST(created_at, COALESCE(read_at, 0)))) WHERE purpose = 'message' AND gone_at IS NULL;
+  CREATE TABLE IF NOT EXISTS media_wanted (
+    media_id TEXT NOT NULL REFERENCES media(id) ON DELETE CASCADE,
+    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    chat_id TEXT NOT NULL,
+    at BIGINT NOT NULL,
+    PRIMARY KEY (media_id, user_id)
+  );
+  CREATE INDEX IF NOT EXISTS media_wanted_chat ON media_wanted(chat_id);
+  CREATE TABLE IF NOT EXISTS media_back (
+    media_id TEXT NOT NULL REFERENCES media(id) ON DELETE CASCADE,
+    idx BIGINT NOT NULL,
+    PRIMARY KEY (media_id, idx)
+  );
 
   -- Native app push tokens (lib/server/native-push.ts): one row per app install that signed in, tied to its session.
   -- One row per app install's token and account, as push_subscriptions above.
@@ -1134,6 +1222,11 @@ export const SCHEMA = `
   -- A sealed group photo (lib/e2e/group.ts): the photo's reference and its file's key, sealed under the group's key. chats.photo
   -- still names the stored file (ciphertext), so only members are given it and a replaced one is deleted. Null for a plain photo.
   ALTER TABLE chats ADD COLUMN IF NOT EXISTS photo_cipher TEXT;
+  -- A group's banner picture (a /media/ id, "" or null for none), sealed under the group's key as its photo is (banner_cipher),
+  -- and its colour (banner_hue, 0-359; null for the automatic colour from the group's own hue).
+  ALTER TABLE chats ADD COLUMN IF NOT EXISTS banner TEXT;
+  ALTER TABLE chats ADD COLUMN IF NOT EXISTS banner_cipher TEXT;
+  ALTER TABLE chats ADD COLUMN IF NOT EXISTS banner_hue INTEGER;
   -- A sealed community: its name and description under the community's key, which is its announcement channel's group key
   -- (the channel's chats.name_cipher holds the same sealed name). Null for a community listed in Discover, whose name is plain.
   ALTER TABLE communities ADD COLUMN IF NOT EXISTS name_cipher TEXT;

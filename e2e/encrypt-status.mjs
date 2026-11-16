@@ -78,11 +78,15 @@ async function rawCommit(page, op) {
 
 async function signUp(page, who) {
   await page.goto(`${BASE}/welcome`);
-  await page.getByRole("tab", { name: "Create account", exact: true }).click();
+  await page.getByRole("button", { name: "Create account", exact: true }).click();
   await page.getByLabel("Your name", { exact: true }).fill(who.name);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Password", { exact: true }).fill(who.pw);
+  await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
+  await page.locator("form button[type=submit]").click();
   await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup", { timeout: T });
@@ -203,9 +207,9 @@ try {
     await A.goto(`${BASE}/updates`);
     await A.getByRole("button", { name: "Add to my updates" }).click();
     await A.getByLabel("Update text", { exact: true }).fill(TEXT);
+    await A.getByRole("button", { name: "Backgrounds", exact: true }).click();
     await A.getByRole("button", { name: "Background Blue", exact: true }).click();
-    // Done shows the update as it will be posted; Share update posts it (redesign).
-    await A.getByRole("button", { name: "Done", exact: true }).click();
+    await A.getByRole("button", { name: "Backgrounds", exact: true }).click();
     await A.getByRole("button", { name: "Share update" }).click();
     await A.getByText("1 update ·", { exact: false }).waitFor({ timeout: T });
     await showsAda(B, `${ADA.name}: ${TEXT}`);

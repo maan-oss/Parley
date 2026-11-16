@@ -129,11 +129,15 @@ for (const [n, p] of Object.entries(pages)) p.on("pageerror", (e) => errors.push
 
 async function signUp(page, who) {
   await page.goto(`${BASE}/welcome`);
-  await page.getByRole("tab", { name: "Create account", exact: true }).click();
+  await page.getByRole("button", { name: "Create account", exact: true }).click();
   await page.getByLabel("Your name", { exact: true }).fill(who.name);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Password", { exact: true }).fill(who.pw);
+  await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
+  await page.locator("form button[type=submit]").click();
   await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup", { timeout: T });
@@ -414,7 +418,7 @@ try {
   await B.goto(`${BASE}/chats`);
   let fromGroup = await mark(A);
   await A.getByRole("button", { name: "Call", exact: true }).click();
-  await A.getByRole("menuitem", { name: "Voice call", exact: true }).click();
+  await A.getByRole("button", { name: "Voice call", exact: true }).click();
   await A.waitForURL(/\/group-call\//, { timeout: T });
   await check("a group call starts the service with the group's name, ringing until someone joins", async () => {
     const start = await serviceCall(A, "group start", (c) => c.method === "start", fromGroup);

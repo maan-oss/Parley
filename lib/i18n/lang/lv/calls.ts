@@ -145,6 +145,7 @@ export const lv: Translation<typeof en> = {
   "waiting.note": "Atbildot tiks beigts pašreizējais zvans.",
   "waiting.noteJoin": "Pievienojoties tiks beigts pašreizējais zvans.",
   "start.call": "Zvanīt",
+  "start.more": "Citi zvanīšanas veidi",
   "start.join": "Pievienoties zvanam",
   "start.select": "Atlasīt cilvēkus",
   "start.sendLink": "Nosūtīt zvana saiti",

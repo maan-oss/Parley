@@ -23,6 +23,31 @@ const quick = { type: "tween", duration: 0.12, ease: [0.22, 1, 0.36, 1] } as con
 // loads the first time it opens (gif-panel.tsx).
 const GifPanel = lazy(() => import("./gif-panel").then((m) => ({ default: m.GifPanel })));
 
+// The first time a device draws a few hundred emoji it looks each one up in its emoji font and draws it, which made the
+// panel's first opening stutter (on Windows especially). Once the app has settled, the first sections are drawn once, out of
+// sight, on a canvas at the grid's size, so the font is loaded and the glyphs are ready before the panel is ever opened.
+let warmed = false;
+function warmEmoji() {
+  if (warmed || typeof window === "undefined") return;
+  warmed = true;
+  const run = () => {
+    try {
+      const canvas = document.createElement("canvas");
+      canvas.width = 64;
+      canvas.height = 64;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      ctx.font = '24px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Android Emoji", "Twemoji Mozilla", sans-serif';
+      for (const c of EMOJI_CATEGORIES.slice(0, 3)) for (const e of EMOJI[c]) ctx.fillText(e.char, 0, 40);
+    } catch {
+      // Nothing to warm: the panel draws them as it opens, as before.
+    }
+  };
+  const idle = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
+  window.setTimeout(() => (idle ? idle(run, { timeout: 3000 }) : run()), 2500);
+}
+warmEmoji();
+
 // What the emoji picker remembers in this browser: the tab it was last on, the emoji used lately and the skin
 // tone. Per-viewer conveniences only, so a browser that won't store them simply starts fresh.
 const PICKER_TAB = "parley.picker.tab";
@@ -308,7 +333,6 @@ function EmojiGrid({ onPick }: { onPick: (emoji: string) => void }) {
       ) : (
         <div className="flex h-full flex-col items-center justify-center gap-1 px-6 text-center">
           <p className="text-[14px] font-medium">{t("thread.emoji.noResults", { query: q.trim() })}</p>
-          <p className="text-[12.5px] text-muted-foreground">{t("thread.emoji.searchNote")}</p>
         </div>
       );
     }
@@ -333,7 +357,7 @@ function EmojiGrid({ onPick }: { onPick: (emoji: string) => void }) {
   return (
     <div className="flex h-full flex-col">
       <div className="flex items-center gap-1.5 px-2 pt-2">
-        <label className="flex h-9 min-w-0 flex-1 items-center gap-2 rounded-full bg-foreground/[0.06] px-3 transition-colors focus-within:bg-foreground/[0.09]">
+        <label data-search-field className="search-field flex h-9 min-w-0 flex-1 items-center gap-2 rounded-full px-3">
           <Search size={15} className="shrink-0 text-muted-foreground" />
           <input
             value={q}

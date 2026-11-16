@@ -378,6 +378,7 @@ export const fi: Translation<typeof en> = {
   "settings.statusListInvalid": "Tuo henkilöluettelo ei ole kelvollinen.",
   "settings.nameEmpty": "Nimenne ei voi olla tyhjä.",
   "status.cantShare": "Tätä päivitystä ei voitu jakaa.",
+  "status.audienceTooLarge": "Päivitystä on liian monen kanssa jaettavaksi.",
   "status.kindUnsupported": "Tämäntyyppinen päivitys ei ole tuettu.",
   "status.empty": "Kirjoita jotain jaettavaksi.",
   "status.tooLong": "Tämä päivitys on liian pitkä.",
@@ -469,5 +470,6 @@ export const fi: Translation<typeof en> = {
   "profile.locked": "Tämä laite ei voi vielä avata profiiliannne. Avaa Parley jollakin toisella laitteellanne ja yritä sitten uudelleen.",
   "e2e.keyHeld": "Odottaa: heidän turvanumeronsa muuttui. Tarkista se tai valitse Lähetä silti.",
   "auth.birthDateNeeded": "Anna syntymäaikasi luodaksesi tilin.",
-  "auth.tooYoung": "Parley on tarkoitettu vähintään 13-vuotiaille, joten tätä tiliä ei voi luoda.",
+  "auth.tooYoung": "Parleyn käyttö edellyttää, että olet vähintään 13-vuotias.",
+  "groups.slowMode": "Hidas tila on päällä. Odota hetki ennen seuraavan viestin lähettämistä.",
 };

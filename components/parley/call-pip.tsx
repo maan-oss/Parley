@@ -20,6 +20,7 @@ import { Mic, MicOff, Phone } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { hasNativePlugin, inPhoneApp } from "@/lib/native/plugin";
 import { VideoGlyph as Video } from "./call-glyphs";
+import { callGlow } from "./call-light";
 import { useI18n } from "./i18n";
 import { useApp, useCallView, useGroupView } from "./provider";
 import { aspectOf, noteAspect } from "./stream-aspect";
@@ -319,7 +320,14 @@ export function PipStage({ call, keys }: { call: PipCall; keys: boolean }) {
   const pictured = !!call.stream;
   const chrome = pictured ? "opacity-0 group-hover/pip:opacity-100 group-focus-within/pip:opacity-100" : "opacity-100";
   return (
-    <div data-call-pip role="region" aria-label={t("calls.control.pip")} className="group/pip absolute inset-0 overflow-hidden bg-(--call-stage) text-white select-none">
+    <div
+      data-call-pip
+      role="region"
+      aria-label={t("calls.control.pip")}
+      // With no picture, the call screen's light in their colour, behind their picture.
+      style={pictured ? undefined : { backgroundImage: callGlow(call.person.hue) }}
+      className="group/pip absolute inset-0 overflow-hidden bg-(--call-stage) text-white select-none"
+    >
       {pictured && call.stream ? (
         <PipVideo stream={call.stream} contain={call.screen} />
       ) : (

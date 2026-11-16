@@ -3,6 +3,9 @@ apply plugin: 'com.android.application'
 // Release signing comes from the environment (README, Native apps): PARLEY_KEYSTORE is the upload keystore's path.
 // Without it, release builds are left unsigned and debug builds use the debug key, as before.
 def releaseKeystore = System.getenv("PARLEY_KEYSTORE")
+// The server the app opens (capacitor.config.ts): its links open in the app (AndroidManifest.xml, App Links).
+def parleyAppUrl = System.getenv("PARLEY_APP_URL") ?: "http://10.0.2.2:3100"
+def parleyHost = new URI(parleyAppUrl).host ?: "localhost"
 
 android {
     namespace = "app.parley.messenger"
@@ -13,6 +16,7 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode = Integer.parseInt(System.getenv("PARLEY_VERSION_CODE") ?: "1")
         versionName = System.getenv("PARLEY_VERSION_NAME") ?: "1.0.0"
+        manifestPlaceholders += [parleyHost: parleyHost]
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.

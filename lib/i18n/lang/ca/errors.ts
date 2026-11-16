@@ -378,6 +378,7 @@ export const ca: Translation<typeof en> = {
   "settings.statusListInvalid": "Aquesta llista de persones no és vàlida.",
   "settings.nameEmpty": "El seu nom no pot estar buit.",
   "status.cantShare": "No s’ha pogut compartir aquesta actualització.",
+  "status.audienceTooLarge": "Hi ha massa persones per compartir-hi una actualització.",
   "status.kindUnsupported": "Aquest tipus d’actualització no és compatible.",
   "status.empty": "Escrigui alguna cosa per compartir.",
   "status.tooLong": "Aquesta actualització és massa llarga.",
@@ -469,5 +470,6 @@ export const ca: Translation<typeof en> = {
   "profile.locked": "Aquest dispositiu encara no pot obrir el seu perfil. Obri Parley en un dels seus altres dispositius i torni-ho a provar.",
   "e2e.keyHeld": "En espera: el número de seguretat ha canviat. Comprovi’l o triï «Enviar igualment».",
   "auth.birthDateNeeded": "Introdueix la teva data de naixement per crear un compte.",
-  "auth.tooYoung": "Parley és per a persones de 13 anys o més, així que no es pot crear aquest compte.",
+  "auth.tooYoung": "Has de tenir 13 anys o més per fer servir Parley.",
+  "groups.slowMode": "El mode lent està activat. Espera una mica abans d’enviar un altre missatge.",
 };

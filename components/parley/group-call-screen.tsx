@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { useCallback, useEffect, useEffectEvent, useRef, useState, type CSSProperties, type RefObject } from "react";
+import { useCallback, useEffect, useEffectEvent, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { Check, Hand, LayoutGrid, Lock, MessageSquareText, Mic, MicOff, MonitorOff, MonitorUp, Phone, Pin, PinOff, Rows2, ShieldAlert, SwitchCamera, UserMinus, UserPlus, Users, Volume2, X, PictureInPicture2 } from "lucide-react";
 // The camera of a video call, drawn to match the chat header's call keys (call-glyphs.tsx).
 import { VideoGlyph as Video } from "./call-glyphs";
@@ -11,7 +11,7 @@ import { cn } from "@/lib/cn";
 import type { CallMedia, Id } from "@/lib/types";
 import { openDirect } from "@/app/actions";
 import type { CallReaction } from "./call-controller";
-import { AddPeopleSheet, CallButton, CallHalo, CallHeader, CallMore, CallNotices, CallSheet, CallSwitch, useCameraCount, ControlBar, DeviceKey, EncryptedLine, EndButton, EndedActions, CallStatusLine, FloatingReactions, MinimiseIcon, PoorConnection, ProblemNote, ReactKey, SheetAction, StreamView, TopButton, useCanShareScreen, type MoreItem, type NoticeItem } from "./call-screen";
+import { AddPeopleSheet, CallButton, callGlow, CallHalo, CallHeader, CallMore, CallNotices, CallSheet, CallSwitch, useCameraCount, ControlBar, DeviceKey, EncryptedLine, EndButton, EndedActions, CallStatusLine, FloatingReactions, IslandRule, MinimiseIcon, PoorConnection, ProblemNote, ReactKey, SheetAction, StreamView, TopButton, useCanShareScreen, type MoreItem, type NoticeItem } from "./call-screen";
 import { useCallSpeaker, useDeviceChoice } from "./call-devices";
 import { useEffectsSupported } from "./camera-effects";
 import { EffectsIcon, EffectsTray } from "./call-effects";
@@ -100,6 +100,13 @@ function useSpeaking(stream: MediaStream | null, off: boolean) {
 // is in the dark theme), so someone is the same colour in the call as in the chat.
 const nameInk = (hue: number) => `oklch(0.79 0.11 ${hue + 25})`;
 
+// A tile with no picture takes a soft light in the person's colour, from behind their picture (at the foot of a large
+// tile, in the middle of a small one), as the one-to-one stage does: the card is theirs, not an empty slate.
+const tileWash = (hue: number, compact: boolean) =>
+  compact
+    ? `radial-gradient(75% 70% at 50% 42%, hsl(${hue} 45% 40% / 0.26) 0%, transparent 78%)`
+    : `radial-gradient(60% 58% at 10% 92%, hsl(${hue} 45% 40% / 0.24) 0%, hsl(${hue} 40% 30% / 0.08) 55%, transparent 80%)`;
+
 // How high each dot of a voice line rises while the person talks. Uneven, so the line moves like a voice.
 const WAVE = [1.8, 2.6, 3.8, 2.4, 4.6, 3.2, 2, 4, 2.8, 1.8, 3.4, 2.2, 1.6, 2.8, 3.6, 2.2, 4.2, 2.6, 1.8, 3, 2.4, 1.6];
 
@@ -166,7 +173,7 @@ function GroupTile({
       data-call-tile={tile.key}
       data-speaking={speaking || undefined}
       data-hand={tile.hand || undefined}
-      style={style}
+      style={tile.video ? style : { ...style, backgroundImage: tileWash(tile.hue, compact) }}
       role={onPress ? "button" : undefined}
       tabIndex={onPress ? 0 : undefined}
       aria-label={onPress ? tile.full : undefined}
@@ -298,6 +305,7 @@ function CallGrid({
   reactions = [],
   onPress,
   onSpeaking,
+  solo,
 }: {
   tiles: Tile[];
   pinned?: string | null;
@@ -306,9 +314,15 @@ function CallGrid({
   reactions?: CallReaction[];
   onPress?: (tile: Tile) => void;
   onSpeaking?: (key: string) => void;
+  solo?: ReactNode;
 }) {
   const { t } = useI18n();
   const desktop = useIsDesktop();
+  // Nobody else here yet and no picture of your own: the call's picture in the middle, as a one-to-one call shows while it
+  // rings, not a large empty tile with your name on it.
+  if (solo && tiles.length === 1 && tiles[0].mine && !tiles[0].video) {
+    return <div className="relative z-10 flex min-h-0 flex-1 flex-col items-center justify-center gap-5 px-6 pt-[calc(env(safe-area-inset-top)+96px)] pb-6">{solo}</div>;
+  }
   // A shared screen takes the big space; then whoever this person pinned; then, in the speaker view, whoever is talking
   // (or the first of the others until someone does).
   const others = tiles.filter((x) => !x.mine);
@@ -375,7 +389,8 @@ const RING_SHOWN_MS = 40_000;
 // aren't in the call (none for a call link's room). `host` is for the person who made a call link, in its room: they let
 // people in from its waiting room, can turn "Require approval to join" on and off, and can remove people from the call.
 // `admin`: this person is an admin of the group whose voice chat this is: they invite people to speak, put hands down, and
-// mute without the limits everyone else has. A call link's maker can also lock the room (`host.locked`).
+// mute without the limits everyone else has. A call link's maker can also lock the room (`host.locked`). `solo` is what
+// the middle shows while this person is alone in the call with their camera off (the group's picture, ringing).
 export function GroupStage({
   tiles,
   others,
@@ -384,6 +399,7 @@ export function GroupStage({
   layout,
   host,
   admin = false,
+  solo,
 }: {
   tiles: Tile[];
   others: Id[];
@@ -392,6 +408,7 @@ export function GroupStage({
   layout: CallLayout;
   host?: { approval: boolean; onApproval: (on: boolean) => void; locked: boolean; onLock: (on: boolean) => void };
   admin?: boolean;
+  solo?: ReactNode;
 }) {
   const { state, groupController: controller, toast } = useApp();
   const group = useGroupView();
@@ -504,7 +521,7 @@ export function GroupStage({
   const lookalike = checking ? lookalikeOf(checkingName, Object.values(state.users).filter((u) => !u.guest && u.id !== state.me.id && u.id !== checking)) : null;
   return (
     <>
-      <CallGrid tiles={tiles} pinned={pin} layout={layout} speaker={speaker} reactions={group.reactions} onPress={(x) => setSheet(x)} onSpeaking={onSpeaking} />
+      <CallGrid tiles={tiles} pinned={pin} layout={layout} speaker={speaker} reactions={group.reactions} onPress={(x) => setSheet(x)} onSpeaking={onSpeaking} solo={solo} />
       <CallNotices
         items={notices}
         lifted={spotlit}
@@ -642,7 +659,6 @@ export function GroupStage({
                   <SheetAction
                     icon={Mic}
                     label={t("group-call.voiceChat.inviteName", { name: current.name })}
-                    note={t("group-call.voiceChat.inviteSub")}
                     onClick={() => {
                       controller.inviteToSpeak(current.key);
                       toast(t("group-call.voiceChat.invited", { name: current.name }));
@@ -1010,7 +1026,7 @@ export function GroupEffects({ onClose }: { onClose: () => void }) {
 
 // The controls of a group call or a call link's room, in WhatsApp's order: more (reactions, raise hand, the people in the
 // call, the speaker view), camera, mute, then the red key to leave. A computer picks devices from the camera and microphone
-// keys, has the reactions and raise hand on the island, and adds screen sharing before the red key.
+// keys, has the reactions and raise hand on the island, adds screen sharing, and sets the red key apart with a hairline.
 export function GroupControls({ onPeople, layout, onLayout }: { onPeople: () => void; layout: CallLayout; onLayout: (layout: CallLayout) => void }) {
   const { groupController: controller } = useApp();
   const group = useGroupView();
@@ -1073,6 +1089,7 @@ export function GroupControls({ onPeople, layout, onLayout }: { onPeople: () => 
         />
       )}
       {desktop && pip.available && <CallButton label={pipLabel} icon={PictureInPicture2} on={pip.open} pressed={pip.open} onClick={() => void pip.toggle()} />}
+      {desktop && <IslandRule />}
       <EndButton label={t("calls.control.leave")} onClick={() => void controller.leave()} />
       {shareGuard.sheet}
       {pip.portal}
@@ -1157,6 +1174,8 @@ export function GroupCallScreen({ chatId, media, dir, cameraOff = false, ring }:
     guest: (name) => t("calls.guest.label", { name }),
   });
   const deviceStop = ended && group.endReason === "permission" && !!group.error;
+  // Alone in the call so far, with no picture: the group's picture rings in the middle, under a large title.
+  const solo = inCall && others.length === 0 && !group.cameraOn && !group.sharing;
 
   // While the call runs with others in it, the status line is its clock (see CallStatusLine).
   const timerShown = !elsewhere && !nothingHere && group.phase === "live" && others.length > 0 && !group.reconnecting && !group.held;
@@ -1193,10 +1212,14 @@ export function GroupCallScreen({ chatId, media, dir, cameraOff = false, ring }:
 
   return (
     <div className="focus-light relative flex min-h-0 flex-1 flex-col overflow-hidden bg-(--call-stage) text-white select-none">
+      {/* Before anyone else is in the call and after it ends, the group's colour lights the stage behind its picture, as on a
+          one-to-one call, and dims once it's over. */}
+      {(!inCall || solo) && <div aria-hidden className={cn("pointer-events-none absolute inset-0 transition-opacity duration-700 ease-out", ended ? "opacity-40" : "opacity-100")} style={{ background: callGlow(chat.hue) }} />}
       {/* The top, as WhatsApp lays it out: the minimise chip, the group's name with its lock and clock (or, before the call
           is up, "End-to-end encrypted" alone), and the add-people chip that opens the list of people in the call. */}
       {inCall ? (
         <CallHeader
+          large={solo}
           start={
             <TopButton label={t("calls.control.minimise")} onClick={back}>
               <MinimiseIcon />
@@ -1218,6 +1241,9 @@ export function GroupCallScreen({ chatId, media, dir, cameraOff = false, ring }:
             </>
           }
         />
+      ) : ended && !deviceStop ? (
+        // Over: the name where it was during the call, over how it ended, as a one-to-one call's end.
+        <CallHeader large start={null} title={chat.name} status={<CallStatusLine className="truncate" text={statusText} running={false} />} />
       ) : (
         <div className="absolute inset-x-0 top-0 z-20 px-3 pt-[max(10px,env(safe-area-inset-top))]">
           <EncryptedLine className="pt-3.5" />
@@ -1225,14 +1251,26 @@ export function GroupCallScreen({ chatId, media, dir, cameraOff = false, ring }:
       )}
       {inCall && group.quality === "poor" && !group.reconnecting && <PoorConnection className="absolute inset-x-0 top-[calc(max(10px,env(safe-area-inset-top))+60px)] z-20" />}
 
-      {inCall && <GroupStage tiles={tiles} others={outside} people={people} onPeople={setPeople} layout={layout} admin={chat.admins.includes(state.me.id)} />}
+      {inCall && (
+        <GroupStage
+          tiles={tiles}
+          others={outside}
+          people={people}
+          onPeople={setPeople}
+          layout={layout}
+          admin={chat.admins.includes(state.me.id)}
+          solo={solo ? <CallHalo name={chat.name} hue={chat.hue} photo={chat.photo} size={desktop ? 168 : 156} ringing /> : undefined}
+        />
+      )}
 
       {!inCall && (
-        <div className="relative z-10 flex min-h-0 flex-1 flex-col items-center px-6 pt-[calc(max(8px,env(safe-area-inset-top))+64px)] text-center">
-          <div className="max-w-full">
-            <h1 className="truncate text-[28px] font-semibold tracking-[-0.01em] md:text-[32px]">{chat.name}</h1>
-            {!deviceStop && <CallStatusLine className="mt-1 text-[15px] text-(--call-dim) tabular-nums" text={statusText} running={timerShown} />}
-          </div>
+        <div className={cn("relative z-10 flex min-h-0 flex-1 flex-col items-center px-6 text-center", ended && !deviceStop ? "pt-[calc(max(8px,env(safe-area-inset-top))+96px)]" : "pt-[calc(max(8px,env(safe-area-inset-top))+64px)]")}>
+          {!(ended && !deviceStop) && (
+            <div className="max-w-full">
+              <h1 className="truncate text-[28px] font-semibold tracking-[-0.01em] md:text-[32px]">{chat.name}</h1>
+              {!deviceStop && <CallStatusLine className="mt-1 text-[15px] text-(--call-dim) tabular-nums" text={statusText} running={timerShown} />}
+            </div>
+          )}
           <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-6 py-6">
             <CallHalo name={chat.name} hue={chat.hue} photo={chat.photo} size={desktop ? 168 : 156} />
             {deviceStop && group.error && <ProblemNote problem={group.error} className="w-full max-w-[400px]" />}

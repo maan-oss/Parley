@@ -5,7 +5,7 @@
 // follows it. One click handler on the page catches any web link that leads away from Parley, wherever it is drawn (a message's
 // words, a calendar link). A link preview is left to its own click. On Android, pressing a link warms its page up before the
 // finger lifts.
-import { isMapLink } from "../link-check";
+import { isMapLink } from "../map-link";
 import { hasNativePlugin, nativePlugin } from "./plugin";
 
 // Where the page sits, in the web page's own points (CSS pixels), and how far off the screen it starts: `dx` is the signed

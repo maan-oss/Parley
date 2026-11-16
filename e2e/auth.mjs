@@ -1,7 +1,7 @@
 // Sign-up and sign-in on the welcome screen. The fields come in the order a person needs them (the optional phone
 // number last). A field is checked when it's left, once it has something in it, and a message goes as soon as the
 // field is right. Nothing is flagged for a field that was never touched until the form is sent, and the first field
-// with a problem takes focus. The recovery code can be downloaded as a text file and is confirmed by holding a button. A field counts its letters near its limit, says how many more it needs, and gets a tick once it's right. Screenshots go to OUT.
+// with a problem takes focus. The recovery code can be downloaded as a text file and is confirmed by holding a button. A field counts its letters near its limit, says how many more it needs, and says nothing more once it's right. Screenshots go to OUT.
 import { chromium } from "playwright-core";
 import fs from "node:fs";
 import os from "node:os";
@@ -35,41 +35,26 @@ async function newPage() {
 try {
   const page = await newPage();
   await page.goto(`${BASE}/welcome`);
-  await page.getByRole("tab", { name: "Create account", exact: true }).click();
+  await page.getByRole("button", { name: "Create account", exact: true }).click();
 
-  // 1. The order of the fields: what's needed first, the optional phone number last.
-  const order = await page.locator("form input").evaluateAll((els) => els.map((e) => e.id));
-  log(JSON.stringify(order) === JSON.stringify(["auth-name", "auth-handle", "auth-password", "auth-birthDate", "auth-phone"]), "sign-up asks for name, username, password and date of birth, then the optional phone number", order.join(", "));
+  // Creating an account asks one thing a screen (name, username, password, date of birth, then the optional phone number).
+  const next = () => page.locator("form button[type=submit]").click();
+  const onStep = (n) => page.locator(`[role="progressbar"][aria-valuenow="${n}"]`).waitFor({ timeout: T });
+  // The answers asked for (the date's calendar has a hidden date field of its own behind its button, left out).
+  const inputs = () => page.locator("form input:not([aria-hidden=true])").evaluateAll((els) => els.map((e) => e.id).join(","));
+  // A right answer is shown by nothing being said about it: no hint and no message under it (the fields carry no ticks).
+  const settled = (id) => page.waitForFunction((x) => !!document.querySelector(`#auth-${x}`) && !document.querySelector(`#auth-${x}-hint`) && !document.querySelector(`#auth-${x}-error`), id, { timeout: T });
 
-  // 2. Nothing is flagged for a field that was never touched, even when it's passed over.
-  await page.getByLabel("Your name", { exact: true }).focus();
-  await page.getByLabel("Username", { exact: true }).focus();
-  log(!(await hasError(page, "name")), "a field that was only passed over isn't flagged");
+  // 1. The first screen asks for the name, and nothing else.
+  log((await inputs()) === "auth-name", "creating an account asks one thing a screen, the name first", await inputs());
+  await check("the question is the screen's heading", page.getByRole("heading", { level: 1, name: "What’s your name?", exact: true }).waitFor({ timeout: T }));
+  await check("the progress says this is the first of five", page.locator('[role="progressbar"][aria-valuenow="1"][aria-valuemax="5"]').waitFor({ timeout: T }));
+  await check("on a computer the answer has the cursor", page.waitForFunction(() => document.activeElement?.id === "auth-name", null, { timeout: T }));
 
-  // 3. The username's rule is shown before anything is wrong, and checked once the field is left.
-  const hint = page.locator("#auth-handle-hint");
-  log((await hint.count()) === 1 && (await hint.innerText()).includes("3"), "the username's rule is shown under the field");
-  await page.getByLabel("Username", { exact: true }).fill("a");
-  await check("a username under 3 characters says how many more it needs", page.waitForFunction(() => document.querySelector("#auth-handle-hint")?.textContent?.includes("2 more"), null, { timeout: T }));
-  await page.getByLabel("Username", { exact: true }).fill("ab");
-  await page.getByLabel("Password", { exact: true }).focus();
-  await check("a username that breaks the rule is flagged when the field is left", errorUnder(page, "handle").waitFor({ timeout: T }));
-  await page.getByLabel("Username", { exact: true }).fill("abc");
-  await check("the message goes as soon as the username is right, before the form is sent", errorUnder(page, "handle").waitFor({ state: "detached", timeout: T }));
-  await page.getByLabel("Username", { exact: true }).fill(ANA.handle);
-  await check("a valid username gets a tick and no hint", page.waitForFunction(() => !!document.querySelector("#auth-handle")?.closest(".field")?.querySelector(".lucide-check") && !document.querySelector("#auth-handle-hint"), null, { timeout: T }));
+  // 2. Nothing is flagged for an answer that hasn't been sent.
+  log(!(await hasError(page, "name")), "a field that only has the cursor isn't flagged");
 
-  // 4. A password under the minimum is flagged when it's left, and that clears once it's long enough.
-  await page.getByLabel("Password", { exact: true }).fill("short");
-  await check("a password under the minimum says how many more it needs", page.waitForFunction(() => document.querySelector("#auth-password-hint")?.textContent?.includes("3 more"), null, { timeout: T }));
-  await page.getByLabel("Your name", { exact: true }).focus();
-  await check("a short password is flagged when the field is left", errorUnder(page, "password").waitFor({ timeout: T }));
-  await page.getByLabel("Password", { exact: true }).fill("long-enough-1");
-  await check("the password message clears once it's long enough", errorUnder(page, "password").waitFor({ state: "detached", timeout: T }));
-  await check("a password that's long enough gets a tick and no hint", page.waitForFunction(() => !!document.querySelector("#auth-password")?.closest(".field")?.querySelector(".lucide-check") && !document.querySelector("#auth-password-hint"), null, { timeout: T }));
-  await shot(page, "1-signup-fixed.png");
-
-  // 4b. A name counts its letters once it's near its limit, says so at the limit, and takes no more.
+  // 3. A name counts its letters once it's near its limit, says so at the limit, and takes no more.
   const nameField = page.getByLabel("Your name", { exact: true });
   await nameField.fill("x".repeat(30));
   await check("a name near its limit shows how much of it is used", page.getByText("30/40", { exact: true }).waitFor({ timeout: T }));
@@ -78,28 +63,92 @@ try {
   await check("a name at its limit says so", page.getByText("Limit reached", { exact: true }).waitFor({ timeout: T }));
   await nameField.pressSequentially("zz");
   log((await nameField.inputValue()).length === 40, "typing past the limit adds nothing", `${(await nameField.inputValue()).length} characters`);
-  await nameField.fill("");
 
-  // 5. Sending an empty form checks everything at once, and the first field with a problem takes focus.
-  await page.getByLabel("Your name", { exact: true }).fill("");
-  await page.getByLabel("Username", { exact: true }).fill("");
-  await page.locator("form button[type=submit]").click();
-  // The field that's refused shakes, once, each time it's refused.
+  // 4. Next with no answer: the answer is flagged and shakes, keeps the cursor, and the screen stays.
+  await nameField.fill("");
+  await next();
   const shook = await page.waitForFunction(() => {
-    const f = document.querySelector("#auth-name")?.closest(".field");
+    const f = document.querySelector("#auth-name")?.parentElement;
     return !!f && getComputedStyle(f).transform !== "none";
   }, null, { timeout: 1500 }).then(() => true, () => false);
-  log(shook, "a field refused on sending shakes");
-  await check("sending the form flags the empty name", errorUnder(page, "name").waitFor({ timeout: T }));
+  log(shook, "an answer refused on Next shakes");
+  await check("Next with no name flags it", errorUnder(page, "name").waitFor({ timeout: T }));
   const focused = await page.evaluate(() => document.activeElement?.id);
-  log(focused === "auth-name", "the first problem takes focus", `focused ${focused}`);
+  log(focused === "auth-name" && (await inputs()) === "auth-name", "the answer keeps the cursor and the screen stays", `focused ${focused}`);
   await shot(page, "2-signup-empty-sent.png");
+  await nameField.fill(ANA.name);
+  await nameField.press("Enter");
+  await check("Enter goes on to the username", onStep(2));
+
+  // 5. The username's rule is shown before anything is wrong, and checked once the field is left.
+  log((await inputs()) === "auth-handle", "the second screen asks for the username alone", await inputs());
+  const hint = page.locator("#auth-handle-hint");
+  log((await hint.count()) === 1 && (await hint.innerText()).includes("3"), "the username's rule is shown under the answer");
+  await page.getByLabel("Username", { exact: true }).fill("a");
+  await check("a username under 3 characters says how many more it needs", page.waitForFunction(() => document.querySelector("#auth-handle-hint")?.textContent?.includes("2 more"), null, { timeout: T }));
+  await page.getByLabel("Username", { exact: true }).fill("ab");
+  await page.getByLabel("Username", { exact: true }).blur();
+  await check("a username that breaks the rule is flagged when the field is left", errorUnder(page, "handle").waitFor({ timeout: T }));
+  await next();
+  log((await inputs()) === "auth-handle", "and Next does not go on past it");
+  await page.getByLabel("Username", { exact: true }).fill("abc");
+  await check("the message goes as soon as the username is right", errorUnder(page, "handle").waitFor({ state: "detached", timeout: T }));
+  await page.getByLabel("Username", { exact: true }).fill(ANA.handle);
+  await check("a valid username shows no hint and no message", settled("handle"));
+  await next();
+  await check("then the password is asked for", onStep(3));
+
+  // 5b. A password under the minimum is flagged when it's left, and that clears once it's long enough.
+  await page.getByLabel("Password", { exact: true }).fill("short");
+  await check("a password under the minimum says how many more it needs", page.waitForFunction(() => document.querySelector("#auth-password-hint")?.textContent?.includes("3 more"), null, { timeout: T }));
+  await page.getByLabel("Password", { exact: true }).blur();
+  await check("a short password is flagged when the field is left", errorUnder(page, "password").waitFor({ timeout: T }));
+  await page.getByLabel("Password", { exact: true }).fill("long-enough-1");
+  await check("the password message clears once it's long enough", errorUnder(page, "password").waitFor({ state: "detached", timeout: T }));
+  // The password gets no tick (it would only say "long enough"); its rule line goes once it is met.
+  await check("a password that's long enough has no hint left under it", page.waitForFunction(() => !document.querySelector("#auth-password-hint"), null, { timeout: T }));
+  await shot(page, "1-signup-fixed.png");
+  await next();
+  await check("then the date of birth, with why it is asked", page.getByText("Parley is for people aged 13 and over.", { exact: false }).waitFor({ timeout: T }));
+  log(/^auth-birthDate(,auth-birthDate-(day|month|year)){2}$/.test(await inputs()), "the fourth screen asks for the date of birth alone, in three parts", await inputs());
+  // The date is typed part by part with the number pad, each part going on to the next when it is full (this browser is
+  // American English, so month first). A month of 4 can only be one figure, so it is taken as 04 and goes on by itself.
+  const born = () => page.locator("[role=group][data-value]").getAttribute("data-value");
+  const order = await page.locator("[role=group][data-value] input:not([aria-hidden=true])").evaluateAll((els) => els.map((e) => e.getAttribute("autocomplete")).join(" "));
+  log(order === "bday-month bday-day bday-year", "the parts are in the browser's own order: month, day, year here", order);
+  await page.locator("#auth-birthDate").click();
+  await page.keyboard.type("4");
+  await check("a month of 4 is taken as 04 and goes on to the day", page.waitForFunction(() => document.activeElement?.getAttribute("autocomplete") === "bday-day" && document.querySelector("#auth-birthDate")?.value === "04", null, { timeout: T }));
+  await page.keyboard.type("142015");
+  await check("a whole date of someone under 13 is refused as it is typed", errorUnder(page, "birthDate").filter({ hasText: "13" }).waitFor({ timeout: T }));
+  log((await born()) === "2015-04-14", "the date is given whole once its three parts are in", await born());
+  await page.keyboard.press("Backspace");
+  await page.keyboard.press("Backspace");
+  await page.keyboard.press("Backspace");
+  await page.keyboard.press("Backspace");
+  await page.keyboard.press("Backspace");
+  log((await page.evaluate(() => document.activeElement?.getAttribute("autocomplete"))) === "bday-day", "Backspace in an empty part goes back to the part before");
+  log((await born()) === "", "a date with a part missing gives nothing", await born());
+  await page.locator("#auth-birthDate").fill("2000-01-01");
+  log((await born()) === "2000-01-01", "a whole date filled into one part (pasted, or by the browser) is taken whole", await born());
+  await next();
+  await check("the optional phone number is last, and its button makes the account", page.getByRole("button", { name: "Create account", exact: true }).waitFor({ timeout: T }));
+  log((await inputs()) === "auth-phone", "the fifth screen asks for the phone number alone", await inputs());
+  await page.getByRole("button", { name: "Back", exact: true }).click();
+  await check("Back returns to the screen before, with its answer kept", page.waitForFunction(() => document.querySelector("[role=group][data-value]")?.getAttribute("data-value") === "2000-01-01", null, { timeout: T }));
+  for (let i = 0; i < 4; i += 1) await page.getByRole("button", { name: "Back", exact: true }).click();
+  await check("Back from the first screen is sign in", page.getByRole("button", { name: "Sign in", exact: true }).waitFor({ timeout: T }));
+  await page.getByRole("button", { name: "Create account", exact: true }).click();
 
   // 6. A full account: the recovery code comes back, and can be downloaded as a text file that holds it.
   await page.getByLabel("Your name", { exact: true }).fill(ANA.name);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(ANA.handle);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Password", { exact: true }).fill(ANA.pw);
+  await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
+  await page.locator("form button[type=submit]").click();
   await page.locator("form button[type=submit]").click();
   // The code is drawn as four groups in a plate whose label is the code with spaces for its dashes.
   const plate = page.locator('div[role="group"][dir="ltr"]').filter({ has: page.locator("li") }).first();

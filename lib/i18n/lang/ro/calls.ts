@@ -145,6 +145,7 @@ export const ro: Translation<typeof en> = {
   "waiting.note": "Dacă răspundeți, apelul curent se încheie.",
   "waiting.noteJoin": "Dacă vă alăturați, apelul curent se încheie.",
   "start.call": "Sunați",
+  "start.more": "Alte moduri de a apela",
   "start.join": "Alăturați-vă apelului",
   "start.select": "Selectați persoane",
   "start.sendLink": "Trimiteți linkul de apel",

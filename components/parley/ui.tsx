@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, LayoutGroup, useDragControls, useReducedMotionConfig } from "motion/react";
+import { AnimatePresence, LayoutGroup, animate, useDragControls, useMotionValue, useReducedMotionConfig } from "motion/react";
 import * as motion from "motion/react-m";
 import { createPortal } from "react-dom";
 import { memo, useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type ButtonHTMLAttributes, type ComponentProps, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type MouseEvent as ReactMouseEvent, type RefObject } from "react";
-import { Check, CheckCheck, ChevronRight, Clock, Copy, X, type LucideIcon } from "lucide-react";
+import { Check, CheckCheck, ChevronRight, Clock, Copy, Lock, X, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { hueGradient } from "@/lib/hues";
 import { initials } from "@/lib/format";
@@ -157,7 +157,8 @@ export function useIsDesktop() {
   );
 }
 
-function useMedia(query: string) {
+// `guess`: what the server goes by, which knows only the window's width.
+function useMedia(query: string, guess = query) {
   const { width } = useServerHint();
   return useSyncExternalStore(
     (cb) => {
@@ -166,7 +167,7 @@ function useMedia(query: string) {
       return () => mq.removeEventListener("change", cb);
     },
     () => window.matchMedia(query).matches,
-    () => matchesAtWidth(query, width),
+    () => matchesAtWidth(guess, width),
   );
 }
 
@@ -174,6 +175,12 @@ function useMedia(query: string) {
 // globals.css, which is SPLIT_QUERY. Narrower windows show one of them at a time, as a phone does.
 export function useIsSplit() {
   return useMedia(SPLIT_QUERY);
+}
+
+// A mouse or a trackpad: something that hovers and points finely, not a finger. Before the page runs it can't be asked,
+// so a window wide enough to split is taken for a computer's.
+export function useFinePointer() {
+  return useMedia("(hover: hover) and (pointer: fine)", SPLIT_QUERY);
 }
 
 // One screen sliding over another, as on a phone: the new screen comes in from the end of the line (from the
@@ -226,9 +233,6 @@ export function useMounted() {
   );
 }
 
-// The online dot's size, and how far its edge sits in from the picture's box so its centre is on the circle at 45 degrees.
-const onlineDot = (size: number) => Math.round(Math.min(16, Math.max(10, size * 0.22)));
-const onlineInset = (size: number) => Math.round((size / 2) * (1 - Math.SQRT1_2) - onlineDot(size) / 2);
 
 // A person's or group's picture. With a photo it shows the photo; without one, or while it can't be
 // loaded, the initials on the person's colour.
@@ -274,23 +278,26 @@ export function Avatar({
   name,
   hue,
   size = 44,
-  online = false,
   glyph,
   photo,
   className,
+  lead = false,
 }: {
   name: string;
   hue: number;
   size?: number;
+  // Accepted and not drawn: whether someone is online is said in words under their name, not as a dot on the picture.
   online?: boolean;
   glyph?: string;
   photo?: string;
   className?: string;
+  // The picture that leads a row in a card of rows: the rule between two such rows starts where their names start (globals.css).
+  lead?: boolean;
 }) {
   const [failed, setFailed] = useState<string | null>(null);
   const shown = !glyph && !!photo && failed !== photo ? photo : null;
   return (
-    <div className={cn("relative shrink-0", className)} style={{ width: size, height: size }} data-avatar={shown ? "photo" : "initials"}>
+    <div className={cn("relative shrink-0", className)} style={{ width: size, height: size }} data-avatar={shown ? "photo" : "initials"} data-row-avatar={lead ? "" : undefined}>
       <div
         className="relative isolate flex h-full w-full items-center justify-center overflow-hidden rounded-full font-semibold text-white select-none"
         style={{ background: hueGradient(hue), fontSize: Math.round(size * 0.36) }}
@@ -311,20 +318,6 @@ export function Avatar({
         />
         {shown && <span aria-hidden className="pointer-events-none absolute inset-0 z-30 rounded-full shadow-[inset_0_0_0_1px_rgb(0_0_0/0.08)]" />}
       </div>
-      {online && (
-        // A small dot centred on the circle's edge, low on the far side, as iOS draws it: 10 to 16 px whatever the picture's
-        // size (a share of a large picture made a disc), with a ring of the page around it, thicker on a large picture.
-        <span
-          className="absolute rounded-full bg-(--fresh)"
-          style={{
-            width: onlineDot(size),
-            height: onlineDot(size),
-            insetInlineEnd: onlineInset(size),
-            bottom: onlineInset(size),
-            boxShadow: `0 0 0 ${size >= 64 ? 3 : 2}px var(--background)`,
-          }}
-        />
-      )}
     </div>
   );
 }
@@ -402,6 +395,51 @@ export function VideoNoteIcon({ size = 20, className, strokeWidth = 1.8 }: { siz
   );
 }
 
+// A text field drawn as an outline, its name inside it until it is used, then up on the outline itself, which opens round the
+// name (globals.css, .notched). Nothing takes the cursor until the field is pressed.
+export function NotchedField({ id, label, value, onChange, className, inputClassName, ...rest }: { id: string; label: string; value: string; onChange: (value: string) => void; className?: string; inputClassName?: string } & Omit<ComponentProps<"input">, "id" | "value" | "onChange" | "className">) {
+  return (
+    <div className={cn("notched h-14", className)} data-filled={value ? "true" : undefined}>
+      <input id={id} value={value} onChange={(e) => onChange(e.target.value)} className={cn("h-full w-full min-w-0 rounded-2xl px-4 text-[16px] outline-none", inputClassName)} {...rest} />
+      <fieldset aria-hidden>
+        <legend>
+          <span>{label}</span>
+        </legend>
+      </fieldset>
+      <label htmlFor={id}>{label}</label>
+    </div>
+  );
+}
+
+// A short label in a fixed slot (a tab, a rail item, a round action's name) that shrinks to fit rather than losing its end,
+// as a phone's own tab bar does with a long word ("Einstellungen"). It never goes below `min` of its size; past that it
+// ends in an ellipsis. Measured again when its slot changes size and once the fonts have loaded.
+export function FitText({ children, className, min = 0.78, dir }: { children: ReactNode; className?: string; min?: number; dir?: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const fit = () => {
+      el.style.fontSize = "";
+      const box = el.clientWidth;
+      const need = el.scrollWidth;
+      if (!box || need <= box + 0.5) return;
+      const base = parseFloat(getComputedStyle(el).fontSize);
+      el.style.fontSize = `${Math.max(base * min, (base * box) / need - 0.05).toFixed(2)}px`;
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    if (el.parentElement) ro.observe(el.parentElement);
+    void document.fonts?.ready.then(fit);
+    return () => ro.disconnect();
+  }, [children, min]);
+  return (
+    <span ref={ref} dir={dir} className={cn("block max-w-full overflow-hidden text-ellipsis whitespace-nowrap", className)}>
+      {children}
+    </span>
+  );
+}
+
 // A count on a badge (unread messages): it pops in when it first shows, with a little overshoot, rolls up to the new
 // number when it changes, and shrinks away once there is nothing to count. Drawn as it is when its screen first shows.
 const BADGE_POP = { type: "spring", stiffness: 620, damping: 22, mass: 0.7 } as const;
@@ -472,7 +510,7 @@ export function IconButton({ label, icon: Icon, tone = "glass", size = "md", ico
         dims,
         tone === "glass" && "glass text-foreground hover:bg-foreground/[0.06]",
         tone === "ghost" && "text-foreground hover:bg-foreground/[0.07]",
-        tone === "metal" && "metal hover:brightness-110",
+        tone === "metal" && "metal metal-hover",
         className,
       )}
       {...withTip(rest, bubble.props)}
@@ -481,6 +519,25 @@ export function IconButton({ label, icon: Icon, tone = "glass", size = "md", ico
     </button>
     {bubble.node}
     </>
+  );
+}
+
+// The close mark of a sheet, a dialog or a panel: the X alone, with no circle behind it, 32 px tall so it centres on a
+// title's first line. It darkens a little under a pointer, and shrinks a touch when pressed.
+export function CloseX({ label, onClick, className, icon: Icon = X }: { label: string; onClick: () => void; className?: string; icon?: LucideIcon }) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      title={label}
+      onClick={onClick}
+      className={cn(
+        "hit-area relative inline-flex size-8 shrink-0 items-center justify-center text-foreground/55 transition-[color,scale] duration-base hover:text-foreground active:scale-90",
+        className,
+      )}
+    >
+      <Icon size={22} strokeWidth={1.9} />
+    </button>
   );
 }
 
@@ -504,7 +561,7 @@ export function Button({
       className={cn(
         "hit-area relative inline-flex items-center justify-center gap-2 rounded-full font-medium select-none transition-[transform,filter,background-color,opacity] duration-base active:scale-[0.97] disabled:pointer-events-none disabled:opacity-40",
         size === "md" ? "h-11 px-5 text-[15px]" : "h-9 px-4 text-sm",
-        variant === "metal" && "metal-sheen hover:brightness-110",
+        variant === "metal" && "metal-sheen metal-hover",
         variant === "glass" && "glass hover:bg-foreground/[0.05]",
         variant === "ghost" && "text-foreground hover:bg-foreground/[0.06]",
         variant === "danger" && "text-(--danger) hover:bg-(--danger)/10",
@@ -654,12 +711,26 @@ export function Tick({ on, size = 13, strokeWidth = 2.6, className }: { on: bool
   );
 }
 
+// A radio's round mark. The filled disc is one per list (`group`, a useId of the list), so picking another choice moves it
+// there rather than one going out and another coming in. `fill` colours the disc (close friends has its own green).
+export function RadioMark({ on, group, fill = "metal", className }: { on: boolean; group: string; fill?: string; className?: string }) {
+  return (
+    <span aria-hidden className={cn("relative grid size-[22px] shrink-0 place-items-center rounded-full border-[1.5px] border-foreground/30", className)}>
+      {on && (
+        <motion.span layoutId={`radio-${group}`} transition={spring} className={cn("absolute -inset-[1.5px] grid place-items-center rounded-full", fill)}>
+          <Check size={13} strokeWidth={2.6} />
+        </motion.span>
+      )}
+    </span>
+  );
+}
+
 // A list of choices inside a sheet: a flat card on the sheet's glass, so no shadow is cut by the sheet's edge.
 export const SHEET_CARD = "overflow-hidden rounded-[20px] border border-foreground/[0.07] bg-foreground/[0.035]";
 
 // One choice of a few, each with a line saying what it does: a round marker that fills with a tick when picked. Settings
 // and Chat info both use it inside their sheets.
-export function Choices<T extends string>({ label, value, options, onChange }: { label: string; value: T; options: { value: T; label: string; sub: string }[]; onChange: (v: T) => void }) {
+export function Choices<T extends string>({ label, value, options, onChange }: { label: string; value: T; options: { value: T; label: string; sub?: string }[]; onChange: (v: T) => void }) {
   return (
     <div role="radiogroup" aria-label={label} className="divide-y divide-foreground/[0.07]">
       {options.map((o) => {
@@ -678,7 +749,7 @@ export function Choices<T extends string>({ label, value, options, onChange }: {
             </span>
             <span className="min-w-0 flex-1">
               <span className="block text-[15.5px] leading-snug font-medium">{o.label}</span>
-              <span className="mt-0.5 block text-[13px] leading-snug text-muted-foreground">{o.sub}</span>
+              {o.sub && <span className="mt-0.5 block text-[13px] leading-snug text-muted-foreground">{o.sub}</span>}
             </span>
           </button>
         );
@@ -836,6 +907,33 @@ export function HoldButton({ onConfirm, holdMs = 1000, className, children }: { 
   );
 }
 
+// A block whose contents change (one form for another, a row added): it eases to its new height rather than jumping. It
+// clips only while it moves, so a focused field's halo shows in full at rest.
+export function AutoHeight({ children, className }: { children: ReactNode; className?: string }) {
+  const inner = useRef<HTMLDivElement>(null);
+  const [h, setH] = useState<number | "auto">("auto");
+  const [moving, setMoving] = useState(false);
+  useLayoutEffect(() => {
+    const el = inner.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setH(el.offsetHeight));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return (
+    <motion.div
+      initial={false}
+      animate={{ height: h }}
+      transition={{ type: "spring", visualDuration: 0.32, bounce: 0 }}
+      onAnimationStart={() => setMoving(true)}
+      onAnimationComplete={() => setMoving(false)}
+      className={cn(moving && "overflow-hidden", className)}
+    >
+      <div ref={inner}>{children}</div>
+    </motion.div>
+  );
+}
+
 // A field, panel or note that comes and goes: it opens to its height and fades in, and folds away. It clips only
 // while it's moving: at rest a field's focus halo and a card's shadow show in full instead of being cut at its edge.
 export function Reveal({ children }: { children: ReactNode }) {
@@ -857,12 +955,43 @@ export function Reveal({ children }: { children: ReactNode }) {
 
 // A closed sheet draws nothing, so while it stays closed it isn't drawn again with the screen around it. Opening and
 // closing change `open`, so those still draw, and AnimatePresence plays the way out on its own.
+// The lock at a card's top corner (the parent is `relative`). Its words open in the same pop-up a chat's encryption opens, so
+// the note is one control everywhere: a sealed profile, a sealed family, a sealed anything.
+// The encryption note as a lock key. Over a card it sits in the card's top corner (`inline` off). In a page's title row it
+// sits in the row, top right, level with the title (`inline`).
+export function LockChip({ label, title, text, inline = false }: { label: string; title: string; text: string; inline?: boolean }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button
+        type="button"
+        data-lock-chip
+        aria-label={label}
+        title={label}
+        onClick={() => setOpen(true)}
+        className={cn("glass-strong grid size-9 shrink-0 place-items-center rounded-full text-foreground transition-transform duration-150 active:scale-[0.94]", !inline && "absolute end-3 top-3 z-10")}
+      >
+        <Lock size={15} strokeWidth={2.1} aria-hidden />
+      </button>
+      <Sheet open={open} onClose={() => setOpen(false)} title={title}>
+        <div className="flex flex-col items-center gap-2.5 px-5 pt-1 pb-6 text-center">
+          <span aria-hidden className="grid size-14 place-items-center rounded-full bg-foreground/[0.06] text-foreground/85">
+            <Lock size={24} strokeWidth={1.8} />
+          </span>
+          <p className="max-w-[340px] text-[15px] leading-relaxed text-muted-foreground">{text}</p>
+        </div>
+      </Sheet>
+    </>
+  );
+}
+
 export const Sheet = memo(SheetView, (a, b) => !a.open && !b.open);
 
 function SheetView({
   open,
   onClose,
   title,
+  description,
   children,
   className,
   bodyClassName,
@@ -872,6 +1001,8 @@ function SheetView({
   open: boolean;
   onClose: () => void;
   title?: string;
+  // A line under the title, in the header rather than the scrolling body, so it sits close under the title.
+  description?: string;
   children: ReactNode;
   className?: string;
   bodyClassName?: string;
@@ -892,7 +1023,7 @@ function SheetView({
   return createPortal(
     <AnimatePresence>
       {open && (
-        <SheetPanel key="sheet" onClose={onClose} title={title} className={className} bodyClassName={bodyClassName} layer={layer} bare={bare}>
+        <SheetPanel key="sheet" onClose={onClose} title={title} description={description} className={className} bodyClassName={bodyClassName} layer={layer} bare={bare}>
           {children}
         </SheetPanel>
       )}
@@ -903,10 +1034,11 @@ function SheetView({
 
 // Every sheet and dialog in Parley. On a phone it rises from the bottom on a spring, with a handle; dragging the
 // handle or the title down (or flicking) closes it. On a computer it is a dialog in the middle of the window.
-// Either way the page behind dims and blurs, focus moves into it and stays there, and Escape closes it.
+// Either way the page behind dims (no blur: blurring the whole page each frame of the slide made it stutter), focus moves into it and stays there, and Escape closes it.
 function SheetPanel({
   onClose,
   title,
+  description,
   children,
   className,
   bodyClassName,
@@ -915,6 +1047,7 @@ function SheetPanel({
 }: {
   onClose: () => void;
   title?: string;
+  description?: string;
   children: ReactNode;
   className?: string;
   bodyClassName?: string;
@@ -927,6 +1060,91 @@ function SheetPanel({
   const drag = useDragControls();
   const titleId = useId();
   useLayer(true, onClose, panel);
+  // The sheet's place, which the handle's drag, a pull on its body and its own coming and going all move.
+  const y = useMotionValue(0);
+  const still = usePrefersReducedMotion();
+  // A sheet sized by what is in it follows its content's height as it changes (a choice opening, a list filling), gliding to
+  // the new size instead of jumping. A sheet given its own height (className h-…) keeps it.
+  const fits = !/(^|\s)(md:)?h-\[/.test(className ?? "");
+  const body = useRef<HTMLDivElement>(null);
+  const inner = useRef<HTMLDivElement>(null);
+  const [fit, setFit] = useState<{ h: number; glide: boolean } | null>(null);
+  useLayoutEffect(() => {
+    const el = inner.current;
+    if (!fits || !el) return;
+    let first = true;
+    let lastAt = 0;
+    const measure = () => {
+      const h = el.offsetHeight;
+      // A change on its own (a step swapped, a list filled) glides. One that comes frame after frame is something inside
+      // already easing its own height (a row opening), which the sheet simply follows.
+      const at = performance.now();
+      const glide = !first && at - lastAt > 90;
+      lastAt = at;
+      first = false;
+      setFit((was) => (was && was.h === h ? was : { h, glide }));
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [fits]);
+  // On a phone the whole sheet can be pulled down, not just its handle: from anywhere in it, once its content is scrolled to
+  // the top (a pull lower down scrolls the content, as it should). Pulled far enough, or flicked, it goes; otherwise it springs
+  // back. Fields and sliders keep their own touches.
+  useEffect(() => {
+    const el = body.current;
+    if (desktop || !el) return;
+    let start: { y: number; on: boolean } | null = null;
+    let lastY = 0;
+    let lastT = 0;
+    let speed = 0;
+    const onStart = (e: TouchEvent) => {
+      if (e.touches.length !== 1) return;
+      if ((e.target as HTMLElement).closest("input, textarea, select, [contenteditable=true], [role=slider], [data-no-sheet-drag]")) return;
+      start = { y: e.touches[0].clientY, on: false };
+      lastY = start.y;
+      lastT = performance.now();
+      speed = 0;
+    };
+    const onMove = (e: TouchEvent) => {
+      if (!start) return;
+      const cy = e.touches[0].clientY;
+      const dy = cy - start.y;
+      const now = performance.now();
+      speed = ((cy - lastY) / Math.max(1, now - lastT)) * 1000;
+      lastY = cy;
+      lastT = now;
+      if (!start.on) {
+        if (dy > 6 && el.scrollTop <= 0) start.on = true;
+        else if (Math.abs(dy) > 6) {
+          start = null;
+          return;
+        } else return;
+      }
+      e.preventDefault();
+      const pull = dy - 6;
+      // Up past where it sits, it gives a little and no more.
+      y.set(pull >= 0 ? pull : pull * 0.2);
+    };
+    const onEnd = () => {
+      const was = start;
+      start = null;
+      if (!was?.on) return;
+      if (y.get() > 110 || speed > 650) onClose();
+      else void animate(y, 0, still ? { duration: 0.15 } : settleSpring);
+    };
+    el.addEventListener("touchstart", onStart, { passive: true });
+    el.addEventListener("touchmove", onMove, { passive: false });
+    el.addEventListener("touchend", onEnd);
+    el.addEventListener("touchcancel", onEnd);
+    return () => {
+      el.removeEventListener("touchstart", onStart);
+      el.removeEventListener("touchmove", onMove);
+      el.removeEventListener("touchend", onEnd);
+      el.removeEventListener("touchcancel", onEnd);
+    };
+  }, [desktop, onClose, y, still]);
   // A sheet or dialog that opens makes its sound (tones.ts). Its close makes the close sound in SheetView, as the panel starts to leave.
   useEffect(() => {
     playAppSound("open");
@@ -942,7 +1160,7 @@ function SheetPanel({
     <div className={cn("fixed inset-0 flex items-end justify-center md:items-center md:p-6", layer)}>
       <motion.div
         aria-hidden
-        className="absolute inset-0 bg-black/30 backdrop-blur-[3px] dark:bg-black/50"
+        className="absolute inset-0 bg-black/35 dark:bg-black/55"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
@@ -955,11 +1173,13 @@ function SheetPanel({
         aria-modal="true"
         aria-label={title}
         aria-labelledby={title && !bare ? titleId : undefined}
+        aria-describedby={title && description && !bare ? `${titleId}-d` : undefined}
         tabIndex={-1}
         className={cn(
           "glass-strong relative flex max-h-[90dvh] w-full flex-col overflow-hidden rounded-t-[28px] border-transparent! pb-[env(safe-area-inset-bottom)] outline-none! md:max-h-[82vh] md:max-w-[520px] md:rounded-[28px] md:pb-0 md:shadow-[inset_0_1px_0_var(--glass-edge),0_40px_80px_-32px_rgb(0_0_0/0.45)]",
           className,
         )}
+        style={{ y }}
         initial={desktop ? { opacity: 0, scale: 0.96, y: 10 } : { y: "100%" }}
         animate={desktop ? { opacity: 1, scale: 1, y: 0 } : { y: 0 }}
         // Away on a spring with no bounce, keeping the speed of a flick that sent it.
@@ -978,19 +1198,43 @@ function SheetPanel({
           <div className="flex justify-center pt-2.5 pb-1 md:hidden" aria-hidden>
             <span className="h-[5px] w-10 rounded-full bg-foreground/20" />
           </div>
+          {/* The title sits up at the top start, larger than the body, and the close X is a bare mark on the same line as
+              it, centred on the title's first line, with no circle behind it. */}
           {title && !bare && (
-            <div className="flex items-center gap-3 px-5 pt-2 pb-3 md:pt-5">
-              <h2 id={titleId} className="min-w-0 flex-1 text-[17px] leading-snug font-semibold tracking-tight">
-                {title}
-              </h2>
-              <IconButton label={t("common.close")} icon={X} size="sm" className="-me-1" onClick={onClose} />
+            <div className="flex items-start gap-3 ps-5 pe-3 pt-1 pb-3 md:pt-4">
+              <div className="min-w-0 flex-1">
+                <h2 id={titleId} className="text-[21px] leading-[32px] font-bold tracking-[-0.015em]">
+                  {title}
+                </h2>
+                {description && (
+                  <p id={`${titleId}-d`} className="mt-0.5 text-[14px] leading-snug text-muted-foreground">
+                    {description}
+                  </p>
+                )}
+              </div>
+              <CloseX label={t("common.close")} onClick={onClose} />
             </div>
           )}
         </div>
         {/* Its own layout group for each opening: a sliding highlight inside (a chosen tab, a picked colour) starts where
             it is, rather than flying in from where it was when this sheet last closed. */}
         <LayoutGroup id={titleId}>
-          <div className={cn("min-h-0 flex-1 overflow-y-auto overscroll-contain", bodyClassName)}>{children}</div>
+          {fits ? (
+            <div
+              ref={body}
+              className={cn("min-h-0 shrink overflow-y-auto overscroll-contain", fit?.glide && !still && "transition-[height] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] [scrollbar-width:none]")}
+              style={fit ? { height: fit.h } : undefined}
+              onTransitionEnd={(e) => e.target === e.currentTarget && setFit((f) => (f?.glide ? { ...f, glide: false } : f))}
+            >
+              <div ref={inner} className={bodyClassName}>
+                {children}
+              </div>
+            </div>
+          ) : (
+            <div ref={body} className={cn("min-h-0 flex-1 overflow-y-auto overscroll-contain", bodyClassName)}>
+              {children}
+            </div>
+          )}
         </LayoutGroup>
       </motion.div>
     </div>
@@ -1016,6 +1260,16 @@ export interface MenuItem {
 // Like a sheet, a closed menu isn't drawn again while it stays closed.
 export const ActionMenu = memo(ActionMenuView, (a, b) => !a.open && !b.open);
 
+// Under the focused control (where a menu opened from the keyboard belongs), or the middle of the window.
+function focusedPoint(): { x: number; y: number } {
+  const el = document.activeElement;
+  if (el instanceof HTMLElement && el !== document.body) {
+    const r = el.getBoundingClientRect();
+    if (r.width || r.height) return { x: r.right - 264 < 12 ? r.left : r.right - 264, y: r.bottom + 6 };
+  }
+  return { x: (window.innerWidth - 264) / 2, y: window.innerHeight / 3 };
+}
+
 function ActionMenuView({
   open,
   onClose,
@@ -1023,12 +1277,18 @@ function ActionMenuView({
   title,
   anchor,
   layer = "z-50",
+  preview,
+  onPreview,
 }: {
   open: boolean;
   onClose: () => void;
   items: MenuItem[];
   title?: string;
   anchor?: { x: number; y: number } | null;
+  // On a phone, what was held, lifted over the blurred screen above the menu (a chat's last messages, a person's
+  // update). A tap on it runs `onPreview` (opening it); without one, the tap closes the menu.
+  preview?: ReactNode;
+  onPreview?: () => void;
   // Stacking layer for menus opened over full-screen layers (the status viewer).
   layer?: string;
 }) {
@@ -1038,6 +1298,13 @@ function ActionMenuView({
   const listRef = useRef<HTMLDivElement>(null);
   // Escape closes the menu (and only the menu, when it sits over a sheet). Tab closes it too, below.
   useLayer(open, onClose);
+  // Where a menu opened with no point goes, read once as it opens (focus moves into the menu after).
+  const [wasOpen, setWasOpen] = useState(open);
+  const [fallback, setFallback] = useState<{ x: number; y: number } | null>(() => (open && !anchor && typeof document !== "undefined" ? focusedPoint() : null));
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open && !anchor && typeof document !== "undefined") setFallback(focusedPoint());
+  }
 
   // On a computer a menu (from a right-click or the keyboard) takes focus, so the arrow keys work in it, and
   // gives it back when it closes. On a phone it's a sheet for a finger, and nothing is shown as focused.
@@ -1071,17 +1338,21 @@ function ActionMenuView({
   };
 
   if (!mounted) return null;
-  const x = anchor ? Math.max(12, Math.min(anchor.x, window.innerWidth - 276)) : 0;
+  // Opened with no point to open at (from the keyboard, say), a computer's menu opens under whatever has focus, the control
+  // that asked for it, rather than in the window's corner; with nothing focused, in the middle of the window.
+  const at = anchor ?? (desktop ? fallback : null);
+  const x = at ? Math.max(12, Math.min(at.x, window.innerWidth - 276)) : 0;
   // A long menu near the bottom of the window opens upwards from the point instead of running off the screen.
   const tall = 12 + items.length * 36 + items.filter((i) => i.divider).length * 13;
-  const y = anchor ? Math.max(12, anchor.y + tall > window.innerHeight - 12 ? Math.min(anchor.y, window.innerHeight - 12) - tall : anchor.y) : 0;
+  const up = !!at && at.y + tall > window.innerHeight - 12;
+  const y = at ? Math.max(12, up ? Math.min(at.y, window.innerHeight - 12) - tall : at.y) : 0;
 
   return createPortal(
     <AnimatePresence>
       {open && (
-        <div className={cn("fixed inset-0", layer)}>
+        <div className={cn("fixed inset-0 flex flex-col justify-end md:block", layer)}>
           <motion.div
-            className={cn("absolute inset-0", !desktop && "bg-black/30 backdrop-blur-[3px] dark:bg-black/50")}
+            className={cn("absolute inset-0", !desktop && (preview ? "bg-black/35 backdrop-blur-[14px] dark:bg-black/55" : "bg-black/35 dark:bg-black/55"))}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -1092,12 +1363,32 @@ function ActionMenuView({
               onClose();
             }}
           />
+          {preview && !desktop && (
+            // The held thing rises out of the screen as the menu comes up under it, and settles with a little spring.
+            <div className="pointer-events-none relative flex min-h-0 flex-1 items-center justify-center overflow-hidden px-4 pt-[calc(env(safe-area-inset-top)+16px)] pb-4">
+              <motion.div
+                data-menu-preview
+                className="pointer-events-auto flex max-h-full min-h-0 origin-bottom flex-col"
+                initial={{ opacity: 0, scale: 0.86, y: 28 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.94, y: 12, transition: fadeFast }}
+                transition={{ type: "spring", stiffness: 420, damping: 30, mass: 0.9 }}
+                onClick={() => {
+                  onClose();
+                  onPreview?.();
+                }}
+              >
+                {preview}
+              </motion.div>
+            </div>
+          )}
           <motion.div
             role="menu"
             aria-label={title ?? t("common.menu")}
-            style={desktop && anchor ? { left: x, top: y } : undefined}
+            // It grows out of the corner nearest the point it was opened at.
+            style={desktop && at ? { left: x, top: y, transformOrigin: `${at.x - x <= 132 ? "left" : "right"} ${up ? "bottom" : "top"}` } : undefined}
             className={cn(
-              "menu-surface absolute right-0 bottom-0 left-0 overflow-hidden rounded-t-[26px] pb-[calc(env(safe-area-inset-bottom)+8px)] md:right-auto md:bottom-auto md:w-[264px] md:rounded-[18px] md:p-1.5 md:pb-1.5",
+              "menu-surface relative w-full shrink-0 overflow-hidden md:absolute rounded-t-[26px] pb-[calc(env(safe-area-inset-bottom)+8px)] md:right-auto md:bottom-auto md:w-[264px] md:rounded-[18px] md:p-1.5 md:pb-1.5",
             )}
             // On a computer it opens where it was asked for in a quick fade and scale, not a spring.
             initial={desktop ? { opacity: 0, scale: 0.96 } : { y: "100%" }}
@@ -1110,7 +1401,7 @@ function ActionMenuView({
                 <span className="h-1.5 w-10 rounded-full bg-foreground/20" />
               </div>
             )}
-            {title && !desktop && <p className="px-5 pt-1.5 pb-2 text-center text-[13px] text-muted-foreground">{title}</p>}
+            {title && !desktop && !preview && <p className="px-5 pt-1.5 pb-2 text-center text-[13px] text-muted-foreground">{title}</p>}
             <div ref={listRef} className="flex flex-col" onKeyDown={onMenuKey}>
               {items.map((item) => (
                 <div key={item.key}>
@@ -1148,8 +1439,10 @@ function ActionMenuView({
 // unless `chevron` is false; rows that act at once pass false. Destructive rows tint their tile and words red.
 export function Row({
   icon: Icon,
+  leading,
   title,
   subtitle,
+  subtitleLines = 2,
   trailing,
   value,
   href,
@@ -1160,8 +1453,13 @@ export function Row({
   chevron = true,
 }: {
   icon?: LucideIcon;
+  // In place of the icon, a mark of the row's own (a device's browser and system, on Linked devices).
+  leading?: ReactNode;
   title: ReactNode;
   subtitle?: ReactNode;
+  // How many lines the line under the title may take before it is cut: three where a second fact sits on its own line (a
+  // device's address under its activity, which on a phone beside a button already takes two).
+  subtitleLines?: 2 | 3;
   trailing?: ReactNode;
   // A short value at the end, before the chevron: a count, "None".
   value?: ReactNode;
@@ -1176,16 +1474,17 @@ export function Row({
   // The row's own content: an icon, the words and a value.
   const main = (
     <>
-      {Icon && (
-        // The icon sits on the card's own inset, so it lines up with the label over the card and the words start one
-        // step after it.
-        <span data-row-icon className={cn("grid h-9 w-6 shrink-0 place-items-center", danger ? "text-(--danger)" : "text-foreground")}>
-          <Icon size={22} strokeWidth={1.8} />
-        </span>
-      )}
+      {leading ??
+        (Icon && (
+          // The icon sits on the card's own inset, so it lines up with the label over the card and the words start one
+          // step after it.
+          <span data-row-icon className={cn("grid h-9 w-6 shrink-0 place-items-center", danger ? "text-(--danger)" : "text-foreground")}>
+            <Icon size={22} strokeWidth={1.8} />
+          </span>
+        ))}
       <span className="min-w-0 flex-1">
         <span className={cn("line-clamp-2 text-[15.5px] leading-snug font-medium [overflow-wrap:anywhere]", danger && "text-(--danger)")}>{title}</span>
-        {subtitle && <span className="mt-0.5 line-clamp-2 text-[13px] leading-snug text-muted-foreground">{subtitle}</span>}
+        {subtitle && <span className={cn("mt-0.5 text-[13px] leading-snug text-muted-foreground", subtitleLines === 3 ? "line-clamp-3" : "line-clamp-2")}>{subtitle}</span>}
       </span>
       {value !== undefined && value !== null && <span className="shrink-0 text-[14px] text-muted-foreground tabular-nums">{value}</span>}
     </>
@@ -1326,17 +1625,48 @@ export function Group({ title, note, children, className, plain = false }: { tit
   );
 }
 
-// `tight` lifts the block on a phone, so an action at the foot of a list clears the tab bar when the list first shows.
-export function Empty({ icon: Icon, title, text, action, art, tight }: { icon: LucideIcon; title: string; text?: string; action?: ReactNode; art?: EmptyArtVariant; tight?: boolean }) {
+// Every empty screen in Parley, one design: a line picture (empty-art.tsx), a short title, at most one line under it, and at
+// most one way forward. Three sizes, the same proportions:
+// - the default, a list with nothing in it;
+// - `pane`, the space beside the list on a computer (nothing open yet), centred a little above the middle of the pane;
+// - `compact`, an empty list inside a sheet or under a search, where the picture is smaller.
+// `tight` lifts the default on a phone, so an action at the foot of a list clears the tab bar when the list first shows.
+export function Empty({
+  icon: Icon,
+  title,
+  text,
+  action,
+  art,
+  tight,
+  pane,
+  compact,
+  className,
+}: {
+  icon: LucideIcon;
+  title: string;
+  text?: string;
+  action?: ReactNode;
+  art?: EmptyArtVariant;
+  tight?: boolean;
+  pane?: boolean;
+  compact?: boolean;
+  className?: string;
+}) {
   return (
-    <div className={cn("flex flex-col items-center justify-center gap-5 px-8 text-center", tight ? "py-8 md:py-16" : "py-16")}>
-      {/* The screen's own picture when it has one, otherwise its icon: both drawn in the mark (empty-art.tsx), so every empty screen is one design. */}
-      {art ? <EmptyArt variant={art} /> : <EmptyIcon icon={Icon} />}
-      <div>
-        <p className="text-[17px] font-semibold tracking-tight">{title}</p>
-        {text && <p className="mx-auto mt-1 max-w-[30ch] text-[14px] leading-relaxed text-muted-foreground">{text}</p>}
+    <div
+      data-empty
+      className={cn(
+        "flex flex-col items-center text-center",
+        pane ? "min-h-0 flex-1 justify-center px-10 pb-[6vh]" : compact ? "px-8 py-10" : tight ? "justify-center px-8 py-8 md:py-16" : "justify-center px-8 py-14",
+        className,
+      )}
+    >
+      {art ? <EmptyArt variant={art} className={compact ? "w-[160px]" : pane ? "w-[232px]" : undefined} /> : <EmptyIcon icon={Icon} size={compact ? 72 : 96} />}
+      <div className={compact ? "mt-4" : "mt-6"}>
+        <p className={cn("font-semibold tracking-[-0.01em] text-balance", pane ? "text-[20px]" : compact ? "text-[16px]" : "text-[17px]")}>{title}</p>
+        {text && <p className="mx-auto mt-1.5 max-w-[34ch] text-[14.5px] leading-relaxed text-pretty text-muted-foreground">{text}</p>}
       </div>
-      {action}
+      {action && <div className={cn("flex flex-wrap items-center justify-center gap-2", compact ? "mt-5" : "mt-6")}>{action}</div>}
     </div>
   );
 }
@@ -1415,7 +1745,9 @@ export function Toasts() {
       role="status"
       aria-live="polite"
       aria-relevant="additions text"
-      className="pointer-events-none fixed inset-x-0 bottom-[calc(max(var(--toast-lift,0px),env(safe-area-inset-bottom))+12px)] z-[60] flex flex-col items-center gap-2 px-4 transition-[bottom] duration-[280ms] ease-[cubic-bezier(0.32,0.72,0,1)] md:start-auto md:end-6 md:bottom-[calc(var(--toast-lift,0px)+var(--alerts-lift,0px)+24px)] md:items-end md:px-0"
+      // A phone's at the foot, in the middle; a computer's in the bottom corner on the end side, as a desktop app's are,
+      // clear of the conversation. Over everything, a composer or the photo editor included, so a notice about them shows.
+      className="pointer-events-none fixed inset-x-0 bottom-[calc(max(var(--toast-lift,0px),env(safe-area-inset-bottom))+12px)] z-[100] flex flex-col items-center gap-2 px-4 transition-[bottom] duration-[280ms] ease-[cubic-bezier(0.32,0.72,0,1)] md:bottom-[calc(var(--toast-lift,0px)+24px)] md:items-end md:px-6"
     >
       <AnimatePresence initial={false}>
         {toasts.map((toast) => (

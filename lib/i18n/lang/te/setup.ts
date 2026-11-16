@@ -7,6 +7,8 @@ export const te: Translation<typeof en> = {
   "done.title": "అన్నీ సిద్ధంగా ఉన్నాయి, {name}.",
   "name.title": "ప్రజలు మిమ్మల్ని ఏమని పిలవాలి?",
   "name.addPhoto": "ఫోటో జోడించండి",
+  "name.greet": "మిమ్మల్ని కలవడం సంతోషం, {name}.",
+  "name.photoReason": "ఇది మీరేనని అందరికీ తెలిసేలా ఫోటో జోడించండి.",
   "name.changePhoto": "ఫోటో మార్చండి",
   "alerts.title": "అలర్ట్‌లు కావాలా?",
   "label": "Parleyని సెటప్ చేయండి",

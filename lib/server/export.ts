@@ -1,6 +1,7 @@
 import { all, one } from "./pg";
 import { userRow } from "./accounts";
 import { readDoc } from "./docs";
+import { archivedAll } from "./archive";
 import { chatRow, isMember } from "./engine";
 import { statusesFor } from "./statuses";
 import { meetExport } from "./meet";
@@ -92,7 +93,10 @@ async function visibleMedia(userId: Id, doc: State, ownPhoto: string | null): Pr
   }
   for (const c of doc.chats) {
     const row = c.kind !== "direct" ? await chatRow(c.id) : undefined;
-    if (row?.photo && (await isMember(c.id, userId))) open.add(row.photo);
+    if (row && (row.photo || row.banner) && (await isMember(c.id, userId))) {
+      if (row.photo) open.add(row.photo);
+      if (row.banner) open.add(row.banner);
+    }
   }
   for (const id of open) ids.add(id);
   for (const id of restricted) if (!open.has(id) && id !== ownPhoto) ids.delete(id);
@@ -110,8 +114,21 @@ function communityName(c: Community | undefined): string | undefined {
   return c.nameCipher !== undefined ? "(encrypted)" : c.name;
 }
 
+// The copy with every message put away (lib/server/archive.ts) back in its chat, so an export holds the whole history. A message
+// in both is the table's.
+function withPutAway(doc: State | null, away: Map<string, Message[]>): State | null {
+  if (!doc || away.size === 0) return doc;
+  const messages = { ...doc.messages };
+  for (const [chatId, old] of away) {
+    const here = messages[chatId] ?? [];
+    const ids = new Set(here.map((m) => m.id));
+    messages[chatId] = [...old.filter((m) => !ids.has(m.id)), ...here].sort((a, b) => a.createdAt - b.createdAt);
+  }
+  return { ...doc, messages };
+}
+
 export async function buildExport(userId: Id): Promise<BuiltExport | null> {
-  const doc = await readDoc(userId);
+  const doc = withPutAway(await readDoc(userId), await archivedAll(userId));
   const row = await userRow(userId);
   if (!doc || !row) return null;
   const now = new Date();

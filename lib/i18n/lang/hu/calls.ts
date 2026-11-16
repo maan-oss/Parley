@@ -145,6 +145,7 @@ export const hu: Translation<typeof en> = {
   "waiting.note": "A fogadással befejeződik a jelenlegi hívása.",
   "waiting.noteJoin": "A csatlakozással befejeződik a jelenlegi hívása.",
   "start.call": "Hívás",
+  "start.more": "További hívási lehetőségek",
   "start.join": "Csatlakozás a híváshoz",
   "start.select": "Személyek kiválasztása",
   "start.sendLink": "Hívási hivatkozás küldése",

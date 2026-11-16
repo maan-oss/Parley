@@ -115,7 +115,6 @@ export const en = {
   "title.unread": "({count}) {title}",
   "notFound.docTitle": "Page not found",
   "notFound.title": "This page isn’t here",
-  "notFound.text": "The link may be broken, or the page may have moved. Your chats are where you left them.",
   "notFound.home": "Go to chats",
   "error.title": "Something went wrong",
   "error.text": "Parley couldn’t show this screen. Your messages are safe. Try again, and if it keeps happening, reload the page.",

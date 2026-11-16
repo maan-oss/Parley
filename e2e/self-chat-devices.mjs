@@ -72,11 +72,15 @@ try {
   // Ann signs up on the first device and starts her chat with herself.
   await check("Ann signs up on the first device", (async () => {
     await A.goto(`${BASE}/welcome`);
-    await A.getByRole("tab", { name: "Create account", exact: true }).click();
+    await A.getByRole("button", { name: "Create account", exact: true }).click();
     await A.getByLabel("Your name", { exact: true }).fill(ANN.name);
+    await A.locator("form button[type=submit]").click();
     await A.getByLabel("Username", { exact: true }).fill(ANN.handle);
+    await A.locator("form button[type=submit]").click();
     await A.getByLabel("Password", { exact: true }).fill(ANN.pw);
+    await A.locator("form button[type=submit]").click();
     await A.locator("#auth-birthDate").fill("2000-01-01");
+    await A.locator("form button[type=submit]").click();
     await A.locator("form button[type=submit]").click();
     await A.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
     await A.waitForURL("**/setup", { timeout: T });

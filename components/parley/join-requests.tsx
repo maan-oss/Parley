@@ -49,7 +49,6 @@ export function JoinRequestsSheet({ open, onClose, chat }: { open: boolean; onCl
   return (
     <Sheet open={open} onClose={onClose} title={t("info.requests.title")}>
       <div className="flex flex-col gap-3 px-5 pt-1 pb-6">
-        <p className="text-[13px] leading-relaxed text-muted-foreground">{t("info.requests.hint")}</p>
         {list !== null && list.length === 0 && <p className="py-6 text-center text-[14px] text-muted-foreground">{t("info.requests.empty")}</p>}
         {list !== null && list.length > 0 && (
           <ul role="list" className="flex flex-col gap-2">

@@ -113,7 +113,6 @@ export const sw: Translation<typeof en> = {
   "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "Ukurasa haujapatikana",
   "notFound.title": "Ukurasa huu haupo hapa",
-  "notFound.text": "Kiungo huenda kimevunjika, au ukurasa umehamishwa. Mazungumzo yako yako pale ulipoyaacha.",
   "notFound.home": "Nenda kwenye mazungumzo",
   "error.title": "Kuna tatizo lililotokea",
   "error.text": "Parley haikuweza kuonyesha skrini hii. Ujumbe wako uko salama. Jaribu tena, na tatizo likiendelea, pakia upya ukurasa.",

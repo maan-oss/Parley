@@ -56,7 +56,6 @@ function PackBody({ onSend }: { onSend: (stickers: Blob[], name: string) => void
 
   return (
     <div className="flex flex-col gap-4" data-sticker-pack-sheet>
-      <p className="text-[13px] leading-snug text-muted-foreground">{t("thread.stickerPack.intro")}</p>
       <label className="flex flex-col gap-1.5">
         <span className="px-1 text-[12px] font-semibold text-muted-foreground">{t("thread.stickerPack.name")}</span>
         <input

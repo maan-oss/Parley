@@ -1,8 +1,10 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
-import { AudioLines, CalendarClock, Check, ChevronDown, CircleCheck, Link2, Phone } from "lucide-react";
+import { useRef, useState } from "react";
+import { AnimatePresence } from "motion/react";
+import * as motion from "motion/react-m";
+import { AudioLines, CalendarClock, Check, CircleCheck, Ellipsis, Link2, Phone, X } from "lucide-react";
 // The camera of a video call, drawn to match the chat header's call keys (call-glyphs.tsx).
 import { VideoGlyph as Video } from "./call-glyphs";
 import { cn } from "@/lib/cn";
@@ -12,7 +14,8 @@ import { CallLinkSheet } from "./call-link";
 import { ScheduleSheet } from "./schedule";
 import { useI18n } from "./i18n";
 import { useApp, useGroupView } from "./provider";
-import { ActionMenu, Avatar, Sheet, type MenuItem } from "./ui";
+import { ActionMenu, Avatar, Sheet, useLayer, useReduceMotion, type MenuItem } from "./ui";
+import { popSpring } from "./motion";
 
 // A group chat's call button, as WhatsApp has it since 2025: one camera key with a small arrow, which opens Voice call,
 // Video call, Select people, Send call link and Schedule call. While a call is going on in the group, it joins that call.
@@ -53,23 +56,27 @@ export function GroupCallMenu({ chat }: { chat: Chat }) {
   }
   return (
     <>
-      <button
-        type="button"
-        aria-label={live?.voiceChat ? t("group-call.voiceChat.joinLabel") : live ? t("calls.start.join") : t("calls.start.call")}
-        title={live?.voiceChat ? t("group-call.voiceChat.joinLabel") : live ? t("calls.start.join") : t("calls.start.call")}
-        aria-haspopup={live ? undefined : "menu"}
-        onClick={(e) => {
-          // The group's voice chat is joined where it docks, in the chat.
-          if (live?.voiceChat) return here ? undefined : void groupController.join(chat.id, chat.name, chat.hue);
-          if (live) return router.push(groupCallHref(chat.id, live.media, live));
-          const r = e.currentTarget.getBoundingClientRect();
-          setMenu({ x: dir === "rtl" ? r.left : Math.min(r.right - 264, window.innerWidth - 280), y: r.bottom + 6 });
-        }}
-        className="hit-area relative inline-flex h-10 shrink-0 items-center gap-0.5 rounded-full px-2 text-foreground transition-[transform,background-color] duration-base hover:bg-foreground/[0.07] active:scale-[0.94]"
-      >
-        {live?.voiceChat ? <AudioLines size={23} strokeWidth={1.8} aria-hidden /> : <Video size={26} />}
-        {!live && <ChevronDown size={15} strokeWidth={2.2} aria-hidden />}
-      </button>
+      {live ? (
+        <button
+          type="button"
+          aria-label={live.voiceChat ? t("group-call.voiceChat.joinLabel") : t("calls.start.join")}
+          title={live.voiceChat ? t("group-call.voiceChat.joinLabel") : t("calls.start.join")}
+          onClick={() => {
+            // The group's voice chat is joined where it docks, in the chat.
+            if (live.voiceChat) return here ? undefined : void groupController.join(chat.id, chat.name, chat.hue);
+            router.push(groupCallHref(chat.id, live.media, live));
+          }}
+          className="hit-area relative inline-flex h-10 shrink-0 items-center gap-0.5 rounded-full px-2 text-foreground transition-[transform,background-color] duration-base hover:bg-foreground/[0.07] active:scale-[0.94]"
+        >
+          {live.voiceChat ? <AudioLines size={23} strokeWidth={1.8} aria-hidden /> : <Video size={26} />}
+        </button>
+      ) : (
+        <CallMorph
+          onVoice={() => router.push(groupCallHref(chat.id, "voice"))}
+          onVideo={() => router.push(groupCallHref(chat.id, "video"))}
+          onMore={(r) => setMenu({ x: dir === "rtl" ? r.left : Math.min(r.right - 264, window.innerWidth - 280), y: r.bottom + 6 })}
+        />
+      )}
       <ActionMenu open={!!menu} onClose={() => setMenu(null)} items={items} anchor={menu} />
       <SelectPeopleSheet open={selecting} onClose={() => setSelecting(false)} chat={chat} onCall={(media, ids) => router.push(`${groupCallHref(chat.id, media)}&ring=${ids.join(",")}`)} />
       <CallLinkSheet open={linking} onClose={() => setLinking(false)} linkId={null} />
@@ -154,5 +161,71 @@ function SelectPeopleSheet({ open, onClose, chat, onCall }: { open: boolean; onC
         </div>
       </div>
     </Sheet>
+  );
+}
+
+// The idle call key of a group: a phone. A tap grows it into a selector, with Voice call, Video call, More (the rest of the
+// call choices) and a close key. It grows from the key itself, so it reads as one control; a tap outside folds it back.
+function CallMorph({ onVoice, onVideo, onMore }: { onVoice: () => void; onVideo: () => void; onMore: (anchor: DOMRect) => void }) {
+  const { t } = useI18n();
+  const reduce = useReduceMotion();
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  useLayer(open, () => setOpen(false), ref);
+  const key = "hit-area relative grid size-10 shrink-0 place-items-center rounded-full text-foreground transition-[transform,background-color] duration-base hover:bg-foreground/[0.07] active:scale-[0.92]";
+  return (
+    <motion.div ref={ref} layout transition={reduce ? { duration: 0 } : popSpring} className="glass relative flex h-10 shrink-0 items-center overflow-hidden rounded-full">
+      <AnimatePresence initial={false}>
+        {open ? (
+          <motion.div
+            key="open"
+            className="flex items-center gap-0.5 px-1"
+            initial={reduce ? false : { opacity: 0, scale: 0.92 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.92 }}
+            transition={reduce ? { duration: 0 } : popSpring}
+          >
+            <button type="button" aria-label={t("thread.call.voice")} title={t("thread.call.voice")} onClick={() => { setOpen(false); onVoice(); }} className={key}>
+              <Phone size={22} strokeWidth={1.8} aria-hidden />
+            </button>
+            <button type="button" aria-label={t("thread.call.video")} title={t("thread.call.video")} onClick={() => { setOpen(false); onVideo(); }} className={key}>
+              <Video size={26} />
+            </button>
+            <button
+              type="button"
+              aria-label={t("calls.start.more")}
+              title={t("calls.start.more")}
+              onClick={() => {
+                const r = ref.current?.getBoundingClientRect();
+                setOpen(false);
+                if (r) onMore(r);
+              }}
+              className={key}
+            >
+              <Ellipsis size={20} strokeWidth={1.9} aria-hidden />
+            </button>
+            <button type="button" aria-label={t("common.close")} title={t("common.close")} onClick={() => setOpen(false)} className={cn(key, "text-muted-foreground")}>
+              <X size={18} strokeWidth={2} aria-hidden />
+            </button>
+          </motion.div>
+        ) : (
+          <motion.button
+            key="idle"
+            type="button"
+            aria-label={t("calls.start.call")}
+            aria-expanded={false}
+            title={t("calls.start.call")}
+            onClick={() => setOpen(true)}
+            className={key}
+            initial={reduce ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={reduce ? { duration: 0 } : { duration: 0.14 }}
+          >
+            <Phone size={22} strokeWidth={1.8} aria-hidden />
+          </motion.button>
+        )}
+      </AnimatePresence>
+    </motion.div>
   );
 }

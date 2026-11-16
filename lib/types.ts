@@ -78,6 +78,9 @@ export interface User {
   // A sealed profile (lib/e2e/profile.ts): the server sends "" for about, photo and banner, and these instead, which the
   // browser opens with the person's profile key. Missing for a profile from before sealing, which is plain.
   sealed?: SealedProfile;
+  // The account was made in the last two weeks (lib/server/accounts.ts, NEW_ACCOUNT_MS). Sent to other people only, never to
+  // its owner: a message request from a brand-new account is a common opening for a scam, so it is said beside the request.
+  newAccount?: boolean;
 }
 
 // What the server gives one viewer of a sealed profile. Each field is there only when the owner's privacy choice lets this
@@ -133,6 +136,8 @@ export interface Meta {
   keyNotice?: boolean;
   // A reply to a message from another chat: the copy the reply quotes (see Quote).
   quote?: Quote;
+  // A reply to one photo of an album (the photo viewer's Reply): which of the album's photos, from 0. The quote shows that one.
+  replyItem?: number;
   // A voice message's words, written down by the sender's browser (components/parley/transcript.ts).
   transcript?: string;
   // images, stickers, videos
@@ -239,6 +244,8 @@ export interface Meta {
   // Mentions in a group: the people named with @, checked against the group by the server. Admins can mention everyone.
   mentions?: Id[];
   mentionAll?: boolean;
+  // Set when a mention reaches its people only through a member tag (a role, such as @Treasurer): their alert says so.
+  mentionRole?: boolean;
   // A card for the first web link in a text message. Built by the server, never taken from the browser.
   preview?: LinkPreview;
   // Live location: where the sender is now, until the share runs out or they stop it.
@@ -415,6 +422,8 @@ export interface Chat {
   advancedPrivacy?: boolean;
   // A group that approves new members: people who join with the invite link wait for an admin.
   joinApproval?: boolean;
+  // Slow mode: seconds between one member's messages in a group. Missing or 0 is off (lib/slow-mode.ts).
+  slowSeconds?: number;
   exited: boolean;
   // A group's rules, set by its admins. Missing on one-to-one chats and on copies saved before they existed
   // (see groupPermissions in lib/groups.ts for the defaults).
@@ -427,6 +436,12 @@ export interface Chat {
   // An encrypted group's photo: its reference and its file's key, sealed under the group's key (lib/e2e/group.ts). The server
   // sends "" for `photo`; the browser fills it in from this. "" when the group has no photo; missing for a plain photo.
   photoCipher?: string;
+  // A group's banner picture: a /media/ path, "" for none. An encrypted group's banner goes sealed (bannerCipher), as its photo
+  // does: the server sends "" for `banner` and the browser fills it in from this (lib/e2e/group.ts).
+  banner?: string;
+  bannerCipher?: string;
+  // A group's banner colour, as a hue (0-359). Missing for the automatic colour, which is the group's own hue.
+  bannerHue?: number;
   // This person's envelope for the group's key, and who sealed it. "" when this person has no key yet.
   keyEnvelope?: string;
   keyFrom?: Id;
@@ -507,7 +522,12 @@ export interface Status {
   viewed: boolean;
   // "close": shared with the owner's close friends only (Settings.statusClose), picked as it was shared. Missing: it goes to
   // whoever the owner's status privacy lets see their updates. The server keeps it in the clear, since it decides who gets it.
-  audience?: "close";
+  // "group": shared with the members of the group `scope` (a chat id); "channel": with the followers of the channel `scope`.
+  audience?: "close" | "group" | "channel";
+  scope?: Id;
+  // A channel's update: the channel's name and colour (a group's name is sealed, so the screen takes it from the group's chat).
+  scopeName?: string;
+  scopeHue?: number;
   // Photos and videos: the size, a caption, a tiny preview for replies, and for a video its still frame and length.
   meta?: StatusMeta;
   // Who has looked at your update, and when. Only filled in on your own copy.
@@ -708,7 +728,7 @@ export interface Settings {
     // A sound when you send a message, with the chat's own tone (Settings → Notifications). Off: sending is silent.
     outgoingSound: boolean;
   };
-  listFilter: "all" | "unread" | "favorites" | "groups" | "personal";
+  listFilter: "all" | "unread" | "unanswered" | "favorites" | "groups" | "personal";
   // The sound an incoming message plays while Parley is open, when Sounds is on.
   tone: ToneName;
   // New chats start with this disappearing-messages timer. Each chat can still change its own.
@@ -779,6 +799,11 @@ export interface Settings {
   // messages to them wait in that chat until you check it again or choose Send anyway (lib/e2e/key-notices.ts). Strict mode
   // turns it on.
   verifiedHold?: boolean;
+  // Settings → Safety → Warn me about scam chats: the band over a chat that looks like a scam, copies a contact's name, or comes
+  // from a contact whose safety number just changed and asks for money (scam-warning.tsx). Missing means on.
+  scamShield?: boolean;
+  // Settings → Safety → Ask before sending card numbers, codes and passwords (send-guard.tsx). Missing means on.
+  sendGuard?: boolean;
   // Settings → Privacy → Strict mode (lib/strict-mode.ts), and what the settings it changes were before it was turned on.
   strictMode?: boolean;
   strictBefore?: import("./strict-mode").StrictBefore;
@@ -846,6 +871,9 @@ export interface State {
   // groups (the chat's id). The Calls tab shows the people; the Favourites filter in Chats shows the chats.
   favorites: Id[];
   blocked: Id[];
+  // People taken off this person's contacts (Chat info → Delete contact): a chat you share no longer makes them a contact,
+  // so they see only what you show everyone, and they leave New chat's list. Missing on copies saved before it.
+  removedContacts?: Id[];
   reports: { chatId: Id; at: number }[];
   settings: Settings;
   // First-run setup. A new account starts "pending" and turns "done" once the setup is finished or skipped.

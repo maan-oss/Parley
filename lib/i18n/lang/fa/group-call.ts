@@ -69,7 +69,6 @@ export const fa: Translation<typeof en> = {
   "voiceChat.handsUp_other": "{count} دست بالا",
   "voiceChat.invite": "دعوت به صحبت",
   "voiceChat.inviteName": "دعوت از {name} برای صحبت",
-  "voiceChat.inviteSub": "از آن‌ها خواسته می‌شود. میکروفونشان تا وقتی خودشان تصمیم بگیرند خاموش می‌ماند.",
   "voiceChat.invited": "از {name} خواسته شد صحبت کند",
   "voiceChat.lower": "پایین آوردن دست",
   "voiceChat.lowerName": "پایین آوردن دست {name}",
@@ -81,6 +80,5 @@ export const fa: Translation<typeof en> = {
   "voiceChat.captionsOff": "خاموش کردن زیرنویس زنده",
   "voiceChat.captionsPreparing": "در حال آماده‌سازی زیرنویس روی این دستگاه…",
   "voiceChat.captionsWaiting": "آنچه افراد می‌گویند اینجا نمایش داده می‌شود.",
-  "voiceChat.captionsNote": "روی این دستگاه نوشته می‌شود. صدای تماس به هیچ‌جا فرستاده نمی‌شود.",
   "voiceChat.captionsUnavailable": "زیرنویس زنده روی این دستگاه به زبان شما در دسترس نیست.",
 };

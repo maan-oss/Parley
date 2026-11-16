@@ -3,20 +3,23 @@
 import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
 import { useI18n } from "./i18n";
 
-// The two choices a person makes for an update as they share it, whichever composer it is in (text, photo, video, voice,
-// collage): who gets it ("rule", their status privacy, or "close", their close friends), and whether it goes now or at a time
-// they pick. The Updates screen holds them while a composer is open and lets them go when it closes, so the next update starts
+// The choices a person makes for an update as they share it, whichever composer it is in (text, photo, video, voice,
+// collage): who gets it ("rule", their status privacy; "close", their close friends; or "group" or "channel", the members or
+// followers named by `scope`), and whether it goes now or at a time they pick. The Updates screen holds them while a composer is open and lets them go when it closes, so the next update starts
 // from the usual: to the status privacy, now. Kept apart from the composers so the list can hold them without loading those.
 
-type ShareCircle = "rule" | "close";
+type ShareCircle = "rule" | "close" | "group" | "channel";
 
 export interface ShareChoice {
   circle: ShareCircle;
-  // When it is shared, or null for now.
+  // For a group or a channel: its chat id or channel id, and its name as the sheet shows it. Null otherwise.
+  scope: string | null;
+  label: string | null;
+  // When it is shared, or null for now. A group's or channel's update can't be booked, so this is null for one.
   at: number | null;
 }
 
-const USUAL: ShareChoice = { circle: "rule", at: null };
+const USUAL: ShareChoice = { circle: "rule", scope: null, label: null, at: null };
 
 interface ShareChoiceValue {
   choice: ShareChoice;

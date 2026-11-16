@@ -17,7 +17,7 @@ import { GROUP_ENVELOPE_VERSION, GROUP_STUB, isDeviceId, isEnvelopeEntry, isGrou
 import type { GroupKeyRow } from "../protocol";
 import type { Op } from "../ops";
 import type { Message, State } from "../types";
-import type { DeviceInfo } from "./e2e";
+import { deviceInfo, type DeviceInfo, type DeviceRow } from "./e2e";
 
 const DAY = 24 * 3_600_000;
 // Backstops for a browser that doesn't replace its session. The browser starts a new one after 100 messages or 7 days.
@@ -53,11 +53,11 @@ async function groupMember(chatId: string, actor: string): Promise<boolean> {
 
 // Every device of everyone in a chat now.
 export async function memberDevices(chatId: string): Promise<DeviceInfo[]> {
-  const rows = await all<{ id: string; user_id: string; curve25519: string; ed25519: string }>(
-    "SELECT d.id, d.user_id, d.curve25519, d.ed25519 FROM chat_members m JOIN e2e_devices d ON d.user_id = m.user_id WHERE m.chat_id = ? ORDER BY m.joined_at, m.seq, d.created_at",
+  const rows = await all<DeviceRow>(
+    "SELECT d.id, d.user_id, d.curve25519, d.ed25519, d.kem_id FROM chat_members m JOIN e2e_devices d ON d.user_id = m.user_id WHERE m.chat_id = ? ORDER BY m.joined_at, m.seq, d.created_at",
     [chatId],
   );
-  return rows.map((r) => ({ deviceId: r.id, userId: r.user_id, curve25519: r.curve25519, ed25519: r.ed25519 }));
+  return rows.map(deviceInfo);
 }
 
 function sessionRow(id: string): Promise<SessionRow | undefined> {

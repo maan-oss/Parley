@@ -1,4 +1,5 @@
 import type { Id, Message, Meta, User } from "./types";
+import { resolveName } from "./name-match";
 
 // Rules about message extras that the browser and the server both need: live location timing,
 // the web link a preview is built for, and the names a mention shows as.
@@ -86,22 +87,34 @@ export function mentionLabels(m: Pick<Message, "meta">, users: Record<Id, User |
     const name = users[id]?.name;
     if (name) out.push({ label: `@${name}`, id });
   }
-  if (m.meta.mentionAll) out.push({ label: `@${EVERYONE}`, id: EVERYONE });
+  if (m.meta.mentionAll) for (const word of EVERYONE_WORDS) out.push({ label: `@${word}`, id: EVERYONE });
   return out.sort((a, b) => b.label.length - a.label.length);
 }
 
-// Whether a message names this person, directly or with @everyone.
-export function mentionsUser(m: Pick<Message, "meta" | "senderId" | "kind">, userId: Id): "direct" | "everyone" | null {
+// Whether a message names this person: directly, by a role (a member tag such as @Treasurer), or with @everyone.
+// A role mention is one a message makes only through its tag (meta.mentionRole); a name in the message makes it direct.
+export function mentionsUser(m: Pick<Message, "meta" | "senderId" | "kind">, userId: Id): "direct" | "role" | "everyone" | null {
   if (m.senderId === userId || m.kind !== "text") return null;
-  if (m.meta.mentions?.includes(userId)) return "direct";
+  if (m.meta.mentions?.includes(userId)) return m.meta.mentionRole ? "role" : "direct";
   if (m.meta.mentionAll) return "everyone";
   return null;
 }
 
-// The people a composer's text mentions: every "@Name" of someone in the group, and "@everyone" when allowed.
+// What the words "@everyone" can also be written as. "@all" is the same mention.
+export const EVERYONE_WORDS = ["everyone", "all"] as const;
+
+// The people a composer's text mentions: every "@Name" of someone in the group, and "@everyone" (or "@all") when allowed.
 // `tags` (a group's member tags, by tag, with who has each): a mention of a tag, "@Treasurer", mentions everyone with it.
-export function findMentions(text: string, members: User[], allowEveryone: boolean, tags?: ReadonlyMap<string, { tag: string; ids: Id[] }>): { mentions: Id[]; mentionAll: boolean } {
+// A name that isn't written out in full ("@xiaoming", "@Ming", "@xm") mentions the one person it clearly fits (lib/name-match.ts).
+// `mentionRole` is set when every person the text reaches comes through a tag, so their alert can say so.
+export function findMentions(
+  text: string,
+  members: User[],
+  allowEveryone: boolean,
+  tags?: ReadonlyMap<string, { tag: string; ids: Id[] }>,
+): { mentions: Id[]; mentionAll: boolean; mentionRole: boolean } {
   const mentions: Id[] = [];
+  const viaTag: Id[] = [];
   const lower = text.toLowerCase();
   for (const { tag, ids } of [...(tags?.values() ?? [])].sort((a, b) => b.tag.length - a.tag.length)) {
     const label = `@${tag}`.toLowerCase();
@@ -110,7 +123,7 @@ export function findMentions(text: string, members: User[], allowEveryone: boole
       const before = at === 0 ? " " : lower[at - 1];
       const after = lower[at + label.length] ?? " ";
       if (/\s|[(“"']/.test(before) && !/[\p{L}\p{N}_]/u.test(after)) {
-        mentions.push(...ids);
+        viaTag.push(...ids);
         break;
       }
       at = lower.indexOf(label, at + 1);
@@ -130,6 +143,21 @@ export function findMentions(text: string, members: User[], allowEveryone: boole
       at = lower.indexOf(label, at + 1);
     }
   }
-  const mentionAll = allowEveryone && /(^|\s)@everyone(?![\p{L}\p{N}_])/iu.test(text);
-  return { mentions: Array.from(new Set(mentions)), mentionAll };
+  // A name written differently from the member's own (xiaoming for 小明, a first name alone): each "@word" that a single
+  // person clearly fits is a mention of them. Words that already matched in full, and "@everyone"/"@all", are left out.
+  for (const [, token] of text.matchAll(/(^|\s)@([^\s@]{1,32})/gu)) {
+    const word = token.replace(/[.,;:!?)"”'’]+$/u, "");
+    if (!word || (EVERYONE_WORDS as readonly string[]).includes(word.toLowerCase())) continue;
+    // A word that begins a full name already mentioned ("@Ben" within "@Ben Pin") is that mention, not a second one.
+    if (members.some((u) => u.name.toLowerCase().startsWith(word.toLowerCase()) && lower.includes(`@${u.name}`.toLowerCase()))) continue;
+    const found = resolveName(word, members);
+    if (found) mentions.push(found.id);
+  }
+  const mentionAll = allowEveryone && /(^|\s)@(everyone|all)(?![\p{L}\p{N}_])/iu.test(text);
+  // A role mention is one that reaches people only through a tag: when the text names no one, the tag holders are the role.
+  return {
+    mentions: Array.from(new Set([...mentions, ...viaTag])),
+    mentionAll,
+    mentionRole: viaTag.length > 0 && mentions.length === 0,
+  };
 }

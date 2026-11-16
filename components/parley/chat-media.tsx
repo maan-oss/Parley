@@ -2,7 +2,7 @@
 
 import type { Translate } from "@/lib/i18n";
 import type { Chat, ChatMediaDownload } from "@/lib/types";
-import { isRequest, onSafetyCard } from "@/lib/requests";
+
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
 import { Choices, SHEET_CARD } from "./ui";
@@ -24,11 +24,10 @@ export function ChatMediaSheet({ open, onClose, chat }: { open: boolean; onClose
   const { act } = useApp();
   const { t } = useI18n();
   const value: ChatMediaDownload = chat.mediaDownload ?? "default";
-  const waiting = isRequest(chat) || onSafetyCard(chat);
-  const options: { value: ChatMediaDownload; label: string; sub: string }[] = [
-    { value: "default", label: t("info.mediaDownload.default"), sub: t("info.mediaDownload.defaultSub") },
-    { value: "always", label: t("info.mediaDownload.always"), sub: chat.kind === "direct" ? t("info.mediaDownload.alwaysSub") : t("info.mediaDownload.alwaysGroupSub") },
-    { value: "never", label: t("info.mediaDownload.never"), sub: t("info.mediaDownload.neverSub") },
+  const options: { value: ChatMediaDownload; label: string; sub?: string }[] = [
+    { value: "default", label: t("info.mediaDownload.default") },
+    { value: "always", label: t("info.mediaDownload.always") },
+    { value: "never", label: t("info.mediaDownload.never") },
   ];
   return (
     <PickerSheet open={open} onClose={onClose} title={t("info.mediaDownload.title")}>
@@ -43,7 +42,6 @@ export function ChatMediaSheet({ open, onClose, chat }: { open: boolean; onClose
           }}
         />
       </div>
-      <p className="px-1 pt-3 text-[13px] leading-relaxed text-muted-foreground">{waiting ? t("info.mediaDownload.waitingNote") : t("info.mediaDownload.note")}</p>
     </PickerSheet>
   );
 }

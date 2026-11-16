@@ -88,7 +88,6 @@ export function ContactsFilePanel({ incoming, onRead }: { incoming?: SharedFileI
 
       {contacts === null ? (
         <>
-          <p className="pt-3 text-[14.5px] leading-relaxed text-muted-foreground">{t("settings.import.contacts.text")}</p>
           <div className="pt-4">
             <Button variant="glass" onClick={() => input.current?.click()} disabled={busy !== null} className="w-full md:w-auto">
               <FileUp size={17} strokeWidth={1.9} aria-hidden />
@@ -140,7 +139,6 @@ export function ContactsFilePanel({ incoming, onRead }: { incoming?: SharedFileI
               ))}
             </ul>
           )}
-          <p className="pt-3 text-[12.5px] leading-relaxed text-muted-foreground">{t("chats.new.importNote")}</p>
         </div>
       )}
 

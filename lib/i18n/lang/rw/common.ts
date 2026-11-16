@@ -113,7 +113,6 @@ export const rw: Translation<typeof en> = {
   "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "Paje ntiboneka",
   "notFound.title": "Iyi paje ntiyaboneka hano",
-  "notFound.text": "Ahari umurongo wacitse, cyangwa paje yimutse. Ibiganiro byawe biri aho wabisize.",
   "notFound.home": "Jya ku biganiro",
   "error.title": "Habaye ikibazo",
   "error.text": "Parley ntiyashoboye kwerekana iyi ecran. Ubutumwa bwawe burizewe. Ongera ugerageze, kandi niba bikomeza, ongera upakire paje.",

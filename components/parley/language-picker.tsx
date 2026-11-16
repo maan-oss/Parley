@@ -142,8 +142,8 @@ export function LanguagePicker({ value, onPick, fit = false }: { value: Lang; on
             spellCheck={false}
             data-search-field
             className={cn(
-              "w-full bg-foreground/[0.06] ps-10 pe-4 text-[15px] outline-none transition-[background-color,box-shadow] duration-150 placeholder:text-muted-foreground",
-              fit ? "h-12 rounded-[16px]" : "h-10 rounded-full",
+              "search-field w-full ps-10 pe-4 text-[15px] outline-none placeholder:text-muted-foreground focus:border-foreground/15 focus:bg-(--surface)",
+              fit ? "h-11 rounded-full" : "h-10 rounded-full",
               // The browser's own clear button is replaced by one drawn like the app's.
               "pe-11 [&::-webkit-search-cancel-button]:appearance-none",
             )}

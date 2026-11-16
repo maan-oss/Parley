@@ -5,5 +5,11 @@
 	<!-- Alerts while Parley is closed. "development" signs for the APNs sandbox; the App Store build is signed for production. -->
 	<key>aps-environment</key>
 	<string>development</string>
+	<!-- Parley's own links open in the app (Universal Links): the server the app is built for, set as PARLEY_APP_HOST in
+	     ios/debug.xcconfig, serves /.well-known/apple-app-site-association once PARLEY_IOS_APP_ID is set (app/api/app-links). -->
+	<key>com.apple.developer.associated-domains</key>
+	<array>
+		<string>applinks:$(PARLEY_APP_HOST)</string>
+	</array>
 </dict>
 </plist>

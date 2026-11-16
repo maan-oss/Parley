@@ -113,7 +113,6 @@ export const zhCN: Translation<typeof en> = {
   "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "找不到页面",
   "notFound.title": "此页面不存在",
-  "notFound.text": "链接可能已失效，或页面已被移动。你的聊天都还在原处。",
   "notFound.home": "前往聊天",
   "error.title": "出了点问题",
   "error.text": "Parley 无法显示此页面。你的消息是安全的。请重试；如果问题仍然存在，请刷新页面。",

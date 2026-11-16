@@ -8,6 +8,7 @@
 // needs one). Without it, server translation is off and the screens say so.
 import { one, run } from "./pg";
 import { readDoc } from "./docs";
+import { archivedMessage } from "./archive";
 import { isMember } from "./engine";
 import { failure, type Failure } from "../i18n/errors";
 import { isLanguageCode } from "../meet";
@@ -39,7 +40,7 @@ export async function translateFor(viewer: string, chatId: string, messageId: st
   if (!isLanguageCode(target)) return failure("meet.translateFailed");
   if (!(await isMember(chatId, viewer))) return failure("chats.notMember");
   const doc = await readDoc(viewer);
-  const message = doc?.messages[chatId]?.find((m) => m.id === messageId);
+  const message = doc?.messages[chatId]?.find((m) => m.id === messageId) ?? (doc ? await archivedMessage(viewer, messageId, chatId) : null);
   if (!message || message.deleted) return failure("message.gone");
   const words = message.cipher !== undefined ? (sentText ?? "") : message.body;
   if (message.kind !== "text" || !words) return failure("meet.translateKind");

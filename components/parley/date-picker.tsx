@@ -1,0 +1,425 @@
+"use client";
+
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode, type RefObject } from "react";
+import { createPortal } from "react-dom";
+import { AnimatePresence } from "motion/react";
+import * as motion from "motion/react-m";
+import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
+import { cn } from "@/lib/cn";
+import { useI18n } from "./i18n";
+import { IconButton, Sheet, useIsDesktop, useLayer, useMounted, usePrefersReducedMotion } from "./ui";
+import { settleSpring, spring } from "./motion";
+
+// Parley's own date picker, drawn the same in every browser. A phone gets it as a sheet from the bottom of the screen; a
+// computer gets it as a card under the button that opened it. Inside, a month at a time (swiped or stepped), and the month's
+// name opens the years, then the months of the year picked, so a date long ago (a birthday) is three taps away.
+// Dates go in and out as "YYYY-MM-DD", in local time.
+
+type Iso = string;
+type View = "days" | "months" | "years";
+
+const pad = (n: number) => String(n).padStart(2, "0");
+export const isoOf = (d: Date): Iso => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+function dateOf(iso: Iso | undefined): Date | null {
+  const m = iso ? /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso) : null;
+  if (!m) return null;
+  const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  return Number.isNaN(d.getTime()) ? null : d;
+}
+const monthKey = (d: Date) => d.getFullYear() * 12 + d.getMonth();
+const fromKey = (k: number) => new Date(Math.floor(k / 12), k % 12, 1);
+
+// The day a week starts on in the person's locale (1 Monday … 7 Sunday), from Intl where the browser knows it.
+function firstWeekday(locale: string): number {
+  try {
+    const loc = new Intl.Locale(locale) as Intl.Locale & { getWeekInfo?: () => { firstDay: number }; weekInfo?: { firstDay: number } };
+    const info = loc.getWeekInfo?.() ?? loc.weekInfo;
+    if (info?.firstDay) return info.firstDay;
+  } catch {
+    // An older browser: the usual answer below.
+  }
+  return /^en(-US)?$/i.test(locale) || /-(US|CA|BR|IN|JP)$/i.test(locale) || locale === "pt" ? 7 : 1;
+}
+
+// The calendar itself, for a page or a sheet of its own (a call reminder's date sits in a sheet already, so it opens there).
+export function Calendar({
+  value,
+  min,
+  max,
+  start,
+  startView = "days",
+  onPick,
+  className,
+}: {
+  value: Iso;
+  min?: Iso;
+  max?: Iso;
+  // The month shown first when there is no date yet.
+  start?: Iso;
+  startView?: View;
+  onPick: (iso: Iso) => void;
+  className?: string;
+}) {
+  const { t, locale, format, dir } = useI18n();
+  const desktop = useIsDesktop();
+  const still = usePrefersReducedMotion();
+  const chosen = dateOf(value);
+  const lo = dateOf(min);
+  const hi = dateOf(max);
+  const [today] = useState(() => isoOf(new Date()));
+  const [month, setMonth] = useState(() => monthKey(chosen ?? dateOf(start) ?? new Date()));
+  const [view, setView] = useState<View>(startView);
+  // Which way the month moved, for the slide: 1 on to a later month, -1 back.
+  const [way, setWay] = useState(1);
+  // A day moved to with the arrow keys in another month: it takes focus once that month is drawn.
+  const focusNext = useRef<Iso | null>(null);
+  // The calendar, to find a day in by its date (the month on its way out may still be on screen beside the new one).
+  const grid = useRef<HTMLDivElement>(null);
+  const loKey = lo ? monthKey(lo) : -Infinity;
+  const hiKey = hi ? monthKey(hi) : Infinity;
+  const go = (to: number) => {
+    const next = Math.min(hiKey, Math.max(loKey, to));
+    if (next === month) return;
+    setWay(next > month ? 1 : -1);
+    setMonth(next);
+  };
+
+  const shown = fromKey(month);
+  const first = firstWeekday(locale);
+  const fmt = useMemo(
+    () => ({
+      title: new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }),
+      head: new Intl.DateTimeFormat(locale, { weekday: "narrow" }),
+      long: new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long", year: "numeric" }),
+      monthShort: new Intl.DateTimeFormat(locale, { month: "short" }),
+      year: new Intl.NumberFormat(locale, { useGrouping: false }),
+    }),
+    [locale],
+  );
+  // Jan 4 2026 is a Sunday: weekday n (1 Monday … 7 Sunday) is Jan 4 + n.
+  const heads = Array.from({ length: 7 }, (_, i) => fmt.head.format(new Date(2026, 0, 4 + (((first - 1 + i) % 7) + 1))));
+  const lead = (shown.getDay() + 7 - (first % 7)) % 7;
+  const daysIn = new Date(shown.getFullYear(), shown.getMonth() + 1, 0).getDate();
+  // Always six weeks, so the card keeps its height from month to month.
+  const cells = Array.from({ length: 42 }, (_, i) => {
+    const n = i - lead + 1;
+    return n >= 1 && n <= daysIn ? new Date(shown.getFullYear(), shown.getMonth(), n) : null;
+  });
+  const outside = (d: Date) => (lo !== null && d < lo) || (hi !== null && d > hi);
+  const chosenHere = chosen !== null && monthKey(chosen) === month;
+  const todayHere = monthKey(dateOf(today) ?? new Date()) === month;
+
+  useLayoutEffect(() => {
+    const day = focusNext.current;
+    if (!day) return;
+    focusNext.current = null;
+    grid.current?.querySelector<HTMLButtonElement>(`[data-day="${day}"]`)?.focus({ preventScroll: true });
+  }, [month]);
+
+  const onGridKey = (e: ReactKeyboardEvent<HTMLDivElement>) => {
+    const at = dateOf((e.target as HTMLElement).dataset?.day);
+    if (!at) return;
+    const rtl = dir === "rtl" ? -1 : 1;
+    const step =
+      e.key === "ArrowRight" ? rtl : e.key === "ArrowLeft" ? -rtl : e.key === "ArrowDown" ? 7 : e.key === "ArrowUp" ? -7 : e.key === "PageDown" ? 0 : e.key === "PageUp" ? 0 : null;
+    if (step === null) return;
+    e.preventDefault();
+    const next = new Date(at);
+    if (e.key === "PageDown") next.setMonth(next.getMonth() + 1);
+    else if (e.key === "PageUp") next.setMonth(next.getMonth() - 1);
+    else next.setDate(next.getDate() + step);
+    if (outside(next)) return;
+    if (monthKey(next) !== month) {
+      focusNext.current = isoOf(next);
+      go(monthKey(next));
+    } else grid.current?.querySelector<HTMLButtonElement>(`[data-day="${isoOf(next)}"]`)?.focus({ preventScroll: true });
+  };
+
+  const slide = still ? 0 : 56;
+  const turn = still ? { duration: 0.12 } : settleSpring;
+  const s = dir === "rtl" ? -1 : 1;
+
+  return (
+    <div ref={grid} className={cn("select-none", className)}>
+      <div className="flex items-center gap-1 px-1 pb-1.5">
+        <button
+          type="button"
+          aria-expanded={view !== "days"}
+          onClick={() => setView((v) => (v === "days" ? "years" : "days"))}
+          className="focus-light flex min-w-0 items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[15.5px] font-semibold tracking-[-0.01em] transition-colors hover:bg-foreground/[0.05]"
+        >
+          <span className="truncate" aria-live="polite">
+            {view === "days" ? fmt.title.format(shown) : fmt.year.format(shown.getFullYear())}
+          </span>
+          <ChevronDown size={16} strokeWidth={2.2} aria-hidden className={cn("shrink-0 text-muted-foreground transition-transform duration-200", view !== "days" && "rotate-180")} />
+        </button>
+        <span className="flex-1" />
+        <div className={cn("flex items-center gap-0.5 transition-opacity duration-150", view !== "days" && "pointer-events-none opacity-0")}>
+          <IconButton label={t("thread.schedule.prevMonth")} icon={ChevronLeft} mirror tone="ghost" size="sm" disabled={month <= loKey} onClick={() => go(month - 1)} />
+          <IconButton label={t("thread.schedule.nextMonth")} icon={ChevronRight} mirror tone="ghost" size="sm" disabled={month >= hiKey} onClick={() => go(month + 1)} />
+        </div>
+      </div>
+
+      <div className="relative h-[300px] overflow-hidden">
+        <AnimatePresence initial={false} mode="popLayout">
+          {view === "days" ? (
+            <motion.div key="days" initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.98 }} transition={turn} className="absolute inset-0">
+              <div className="grid grid-cols-7 text-center" aria-hidden>
+                {heads.map((h, i) => (
+                  <span key={i} className="py-1.5 text-[11.5px] font-semibold text-muted-foreground">
+                    {h}
+                  </span>
+                ))}
+              </div>
+              <div className="relative">
+                <AnimatePresence initial={false} mode="popLayout" custom={way}>
+                  <motion.div
+                    key={month}
+                    custom={way}
+                    variants={{
+                      enter: (w: number) => ({ x: w * slide * s, opacity: 0 }),
+                      center: { x: 0, opacity: 1 },
+                      leave: (w: number) => ({ x: -w * slide * s, opacity: 0 }),
+                    }}
+                    initial="enter"
+                    animate="center"
+                    exit="leave"
+                    transition={turn}
+                    role="grid"
+                    aria-label={fmt.title.format(shown)}
+                    onKeyDown={onGridKey}
+                    // A phone turns the month with a swipe across the days.
+                    drag={desktop ? false : "x"}
+                    dragConstraints={{ left: 0, right: 0 }}
+                    dragElastic={0.3}
+                    dragSnapToOrigin
+                    onDragEnd={(_, info) => {
+                      const by = info.offset.x * s;
+                      if (by < -48 || info.velocity.x * s < -500) go(month + 1);
+                      else if (by > 48 || info.velocity.x * s > 500) go(month - 1);
+                    }}
+                    className="grid touch-pan-y grid-cols-7 gap-y-0.5"
+                  >
+                    {cells.map((d, i) => {
+                      if (!d) return <span key={`b-${i}`} className="h-10" />;
+                      const iso = isoOf(d);
+                      const on = iso === value;
+                      const off = outside(d);
+                      const isToday = iso === today;
+                      // One day in the month takes Tab: the chosen one, else today, else the first.
+                      const tabStop = chosenHere ? on : todayHere ? isToday : d.getDate() === 1;
+                      return (
+                        <span key={iso} className="grid place-items-center">
+                          <button
+                            type="button"
+                            data-day={iso}
+                            disabled={off}
+                            tabIndex={tabStop ? 0 : -1}
+                            aria-pressed={on}
+                            aria-label={fmt.long.format(d)}
+                            aria-current={isToday ? "date" : undefined}
+                            onClick={() => onPick(iso)}
+                            className={cn(
+                              "focus-light relative grid size-10 place-items-center rounded-full text-[15px] tabular-nums transition-[background-color,color,transform] duration-150 active:scale-90 disabled:pointer-events-none",
+                              on ? "font-semibold text-(--metal-text)" : off ? "text-muted-foreground/35" : "hover:bg-foreground/[0.07]",
+                              isToday && !on && "font-semibold text-(--fresh)",
+                            )}
+                          >
+                            {on && <motion.span layoutId="calendar-day" aria-hidden className="metal absolute inset-0 rounded-full" transition={still ? { duration: 0 } : spring} />}
+                            <span className="relative">{format.number(d.getDate())}</span>
+                          </button>
+                        </span>
+                      );
+                    })}
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+            </motion.div>
+          ) : view === "years" ? (
+            <motion.div key="years" initial={{ opacity: 0, scale: 1.02 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 1.02 }} transition={turn} className="absolute inset-0">
+              <Years
+                from={lo ? lo.getFullYear() : new Date().getFullYear() - 120}
+                to={hi ? hi.getFullYear() : new Date().getFullYear() + 10}
+                current={shown.getFullYear()}
+                show={(y) => fmt.year.format(y)}
+                onPick={(y) => {
+                  setMonth(Math.min(hiKey, Math.max(loKey, y * 12 + shown.getMonth())));
+                  setView("months");
+                }}
+              />
+            </motion.div>
+          ) : (
+            <motion.div key="months" initial={{ opacity: 0, scale: 1.02 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.98 }} transition={turn} className="absolute inset-0 grid grid-cols-3 content-start gap-2 px-1 pt-2">
+              {Array.from({ length: 12 }, (_, m) => {
+                const key = shown.getFullYear() * 12 + m;
+                const off = key < loKey || key > hiKey;
+                const on = chosen ? monthKey(chosen) === key : key === month;
+                return (
+                  <button
+                    key={m}
+                    type="button"
+                    disabled={off}
+                    onClick={() => {
+                      setWay(key >= month ? 1 : -1);
+                      setMonth(key);
+                      setView("days");
+                    }}
+                    className={cn(
+                      "focus-light h-14 rounded-2xl text-[15px] font-medium capitalize transition-[background-color,transform] duration-150 active:scale-95 disabled:pointer-events-none disabled:opacity-35",
+                      on ? "metal font-semibold" : "bg-foreground/[0.045] hover:bg-foreground/[0.08]",
+                    )}
+                  >
+                    {fmt.monthShort.format(new Date(2026, m, 1))}
+                  </button>
+                );
+              })}
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+}
+
+// Every year that can be picked, four across, opening on the one shown in the middle of the list.
+function Years({ from, to, current, show, onPick }: { from: number; to: number; current: number; show: (y: number) => string; onPick: (y: number) => void }) {
+  const box = useRef<HTMLDivElement>(null);
+  const years = useMemo(() => Array.from({ length: Math.max(0, to - from + 1) }, (_, i) => from + i), [from, to]);
+  useLayoutEffect(() => {
+    const el = box.current?.querySelector<HTMLElement>(`[data-year="${current}"]`);
+    const root = box.current;
+    if (el && root) root.scrollTop = el.offsetTop - root.clientHeight / 2 + el.offsetHeight / 2;
+    // Only as the years open.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  return (
+    <div ref={box} className="no-scrollbar relative h-full overflow-y-auto overscroll-contain px-1 pt-1 pb-2 [mask-image:linear-gradient(to_bottom,transparent,black_18px,black_calc(100%-18px),transparent)]">
+      <div className="grid grid-cols-4 gap-2">
+        {years.map((y) => (
+          <button
+            key={y}
+            type="button"
+            data-year={y}
+            onClick={() => onPick(y)}
+            className={cn(
+              "focus-light h-11 rounded-full text-[15px] tabular-nums transition-[background-color,transform] duration-150 active:scale-95",
+              y === current ? "metal font-semibold" : "hover:bg-foreground/[0.07]",
+            )}
+          >
+            {show(y)}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// The picker over the page: a sheet on a phone, a card under the button on a computer. Picking a day closes it a moment
+// later, once the day has been seen to light.
+export function DatePicker({
+  open,
+  onClose,
+  anchor,
+  title,
+  value,
+  min,
+  max,
+  start,
+  startView,
+  onPick,
+}: {
+  open: boolean;
+  onClose: () => void;
+  anchor: RefObject<HTMLElement | null>;
+  title: string;
+  value: Iso;
+  min?: Iso;
+  max?: Iso;
+  start?: Iso;
+  startView?: View;
+  onPick: (iso: Iso) => void;
+}) {
+  const desktop = useIsDesktop();
+  const [picked, setPicked] = useState(value);
+  const [wasOpen, setWasOpen] = useState(open);
+  if (wasOpen !== open) {
+    setWasOpen(open);
+    if (open) setPicked(value);
+  }
+  const closing = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(closing.current), []);
+  const pick = (iso: Iso) => {
+    setPicked(iso);
+    onPick(iso);
+    window.clearTimeout(closing.current);
+    closing.current = window.setTimeout(onClose, 220);
+  };
+  const body = <Calendar value={picked} min={min} max={max} start={start} startView={value ? "days" : startView} onPick={pick} />;
+  if (!desktop)
+    return (
+      // Over everything, as the screen it opens from can itself be over the app (adding an account).
+      <Sheet open={open} onClose={onClose} title={title} layer="z-[70]">
+        <div className="px-3 pb-5">{body}</div>
+      </Sheet>
+    );
+  return (
+    <Popover open={open} onClose={onClose} anchor={anchor} title={title} width={CARD_W} height={CARD_H}>
+      {body}
+    </Popover>
+  );
+}
+
+// A card under its button (above it, where there is no room below), at its end edge, as a computer's own pickers open. Also
+// the time picker's card (time-field.tsx), on a phone too: it is small, and often opens from inside a sheet.
+export function Popover({ open, onClose, anchor, title, width, height, children }: { open: boolean; onClose: () => void; anchor: RefObject<HTMLElement | null>; title: string; width: number; height: number; children: ReactNode }) {
+  const mounted = useMounted();
+  if (!mounted) return null;
+  return createPortal(
+    <AnimatePresence>
+      {open && (
+        <PopoverCard key="card" onClose={onClose} anchor={anchor} title={title} width={width} height={height}>
+          {children}
+        </PopoverCard>
+      )}
+    </AnimatePresence>,
+    document.body,
+  );
+}
+
+const CARD_W = 340;
+const CARD_H = 392;
+
+function PopoverCard({ onClose, anchor, title, width: CARD_W, height: CARD_H, children }: { onClose: () => void; anchor: RefObject<HTMLElement | null>; title: string; width: number; height: number; children: ReactNode }) {
+  const card = useRef<HTMLDivElement>(null);
+  const { dir } = useI18n();
+  useLayer(true, onClose, card);
+  const [at] = useState(() => {
+    const r = anchor.current?.getBoundingClientRect();
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    if (!r) return { left: Math.max(12, (vw - CARD_W) / 2), top: Math.max(12, (vh - CARD_H) / 2), up: false };
+    const up = r.bottom + 8 + CARD_H > vh - 12 && r.top - 8 - CARD_H > 12;
+    const edge = dir === "rtl" ? r.left : r.right - CARD_W;
+    return { left: Math.max(12, Math.min(vw - CARD_W - 12, edge)), top: up ? r.top - 8 - CARD_H : Math.min(vh - CARD_H - 12, r.bottom + 8), up };
+  });
+  return (
+    <div className="fixed inset-0 z-[70]" onPointerDown={(e) => e.target === e.currentTarget && onClose()}>
+      <motion.div
+        ref={card}
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
+        tabIndex={-1}
+        data-date-picker
+        initial={{ opacity: 0, scale: 0.94, y: at.up ? 8 : -8 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        exit={{ opacity: 0, scale: 0.97, y: at.up ? 4 : -4, transition: { duration: 0.14 } }}
+        transition={spring}
+        style={{ left: at.left, top: at.top, width: Math.min(CARD_W, window.innerWidth - 24), transformOrigin: `${dir === "rtl" ? "left" : "right"} ${at.up ? "bottom" : "top"}` }}
+        className="glass-strong absolute rounded-[26px] p-3 outline-none shadow-[inset_0_1px_0_var(--glass-edge),0_30px_70px_-24px_rgb(0_0_0/0.5)]"
+      >
+        {children}
+      </motion.div>
+    </div>
+  );
+}

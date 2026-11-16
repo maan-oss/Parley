@@ -145,6 +145,7 @@ export const vi: Translation<typeof en> = {
   "waiting.note": "Trả lời sẽ kết thúc cuộc gọi hiện tại của bạn.",
   "waiting.noteJoin": "Tham gia sẽ kết thúc cuộc gọi hiện tại của bạn.",
   "start.call": "Gọi",
+  "start.more": "Thêm cách gọi",
   "start.join": "Tham gia cuộc gọi",
   "start.select": "Chọn người",
   "start.sendLink": "Gửi liên kết cuộc gọi",

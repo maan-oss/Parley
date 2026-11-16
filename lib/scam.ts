@@ -5,7 +5,7 @@
 //
 // No imports: this file is also run on its own by the tests (e2e/scam-signals.mjs).
 
-export type ScamSignal = "link" | "shortLink" | "app" | "urgency" | "money" | "codes" | "prize" | "official" | "secrecy" | "moneyRequest";
+export type ScamSignal = "link" | "shortLink" | "app" | "urgency" | "money" | "codes" | "prize" | "official" | "secrecy" | "moneyRequest" | "newNumber";
 
 // Each signal counts once however many messages show it, so one repeated word can't warn on its own. Codes weigh more
 // than anything else: no bank, company or government office asks for a one-time code in a chat.
@@ -13,7 +13,21 @@ const RULES: ReadonlyArray<{ signal: ScamSignal; weight: number; patterns: reado
   { signal: "link", weight: 1, patterns: [/\bhttps?:\/\/\S+/i, /\bwww\.\S+/i] },
   { signal: "shortLink", weight: 2, patterns: [/\b(?:bit\.ly|tinyurl\.com|t\.co|goo\.gl|rb\.gy|cutt\.ly|is\.gd|shorturl\.at|ow\.ly|tiny\.cc)\//i] },
   // An app to install from a message is one of the most common ways a stranger gets onto a phone, so it weighs more.
-  { signal: "app", weight: 3, patterns: [/\.apk\b/i, /\b(?:install|download) (?:this|the|our) app\b/i] },
+  // A remote-control app (AnyDesk, TeamViewer and the like) hands over the whole phone or computer.
+  { signal: "app", weight: 3, patterns: [/\.apk\b/i, /\b(?:install|download) (?:this|the|our) app\b/i, /\b(?:anydesk|teamviewer|quicksupport|rustdesk|airdroid|ultraviewer)\b/i] },
+  // "Hi Mum, this is my new number": someone you know, on a number you don't, about to need money. It warns by itself.
+  {
+    signal: "newNumber",
+    weight: 4,
+    patterns: [
+      /\b(?:this is|it'?s) my new (?:number|phone|mobile)\b/i,
+      /\b(?:my )?new (?:number|phone number|mobile number)\b/i,
+      /\b(?:lost|broke|dropped|smashed|damaged) my (?:phone|mobile)\b/i,
+      /\bmy (?:phone|mobile) (?:is |got )?(?:broken|smashed|stolen|dead)\b/i,
+      /^\s*hi+ (?:mum|mom|mam|mummy|mommy|dad|daddy|papa|mama|maa|amma)\b/i,
+      /नया नंबर|मेरा नया नंबर/,
+    ],
+  },
   {
     signal: "urgency",
     weight: 2,
@@ -89,6 +103,11 @@ export function scamSignals(texts: readonly string[]): ScamSignal[] {
 
 export function scamScore(signals: readonly ScamSignal[]): number {
   return RULES.reduce((sum, rule) => (signals.includes(rule.signal) ? sum + rule.weight : sum), 0);
+}
+
+// Whether a stranger's warning is the "new number" kind (someone claiming to be family or a friend on a new number).
+export function claimsNewNumber(texts: readonly string[]): boolean {
+  return scamSignals(texts).includes("newNumber");
 }
 
 // Whether these texts from one person are worth a warning.

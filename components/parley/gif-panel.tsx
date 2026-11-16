@@ -397,7 +397,7 @@ export function GifPanel({ giphy, onPick, onMake }: { giphy: boolean; onPick: (g
     >
       {giphy && (
         <div className="flex flex-col gap-1.5 px-2 pt-2 pb-1.5">
-          <label className="flex h-9 items-center gap-2 rounded-full bg-foreground/[0.06] px-3 transition-colors focus-within:bg-foreground/[0.09]">
+          <label data-search-field className="search-field flex h-9 items-center gap-2 rounded-full px-3">
             <Search size={15} className="shrink-0 text-muted-foreground" />
             <input
               value={q}
@@ -641,9 +641,6 @@ function YourGifs({ shelf, still, onMake, tile }: { shelf: GifShelf; still: bool
           {own.map((g) => <KeptTile key={`o-${g.id}`} gif={g} still={still} handlers={tile(g)} />)}
         </div>
       </section>
-      {recent.length === 0 && favourites.length === 0 && own.length === 0 && (
-        <p className="px-3 pt-4 text-center text-[12.5px] leading-snug text-muted-foreground">{t("thread.gif.emptyYours")}</p>
-      )}
     </div>
   );
 }

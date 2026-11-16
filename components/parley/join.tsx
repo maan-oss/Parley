@@ -39,8 +39,8 @@ export function JoinCard({ token, preview }: { token: string; preview: InvitePre
       <div className="app-canvas flex min-h-dvh items-center justify-center p-6">
         <Empty
           icon={Link2Off}
+          art="expired"
           title={t("groups.join.invalidTitle")}
-          text={t("groups.join.invalidText")}
           action={<Button variant="glass" onClick={() => router.push("/chats")}>{t("chats.backToChats")}</Button>}
         />
       </div>
@@ -90,7 +90,7 @@ export function JoinCard({ token, preview }: { token: string; preview: InvitePre
             : requested
               ? t("groups.join.requestedNote")
               : preview.approval
-                ? t("groups.join.requestNote")
+                ? undefined
                 : t("groups.join.note")}
         </p>
         {requested && !preview.alreadyIn && <p className="mt-3 text-[14.5px] font-medium">{t("groups.join.requested")}</p>}

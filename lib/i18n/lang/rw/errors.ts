@@ -378,6 +378,7 @@ export const rw: Translation<typeof en> = {
   "settings.statusListInvalid": "Urutonde rw’abantu ntirwemewe.",
   "settings.nameEmpty": "Izina ryawe ntirishobora kuba ubusa.",
   "status.cantShare": "Ayo makuru ntiyashoboye gusangizwa.",
+  "status.audienceTooLarge": "Hari abantu benshi cyane kugira ngo basangire ivugurura.",
   "status.kindUnsupported": "Ubwo bwoko bw’amakuru ntibushyigikirwa.",
   "status.empty": "Andika ikintu cyo gusangiza.",
   "status.tooLong": "Ayo makuru ni maremare cyane.",
@@ -469,5 +470,6 @@ export const rw: Translation<typeof en> = {
   "profile.locked": "Iki gikoresho ntikiremera gufungura umwirondoro wawe. Fungura Parley ku kimwe mu bindi bikoresho byawe, hanyuma ongera ugerageze.",
   "e2e.keyHeld": "Biratereje: umubare wabo w’umutekano wahindutse. Wugenzure, cyangwa uhitemo Ohereza uko byagenda kose.",
   "auth.birthDateNeeded": "Andika itariki y'amavuko yawe kugira ngo ukore konti.",
-  "auth.tooYoung": "Parley ni iy'abantu bafite imyaka 13 cyangwa irenga, ni yo mpamvu iyi konti idashobora gukorwa.",
+  "auth.tooYoung": "Ugomba kuba ufite imyaka 13 cyangwa irenga kugira ngo ukoreshe Parley.",
+  "groups.slowMode": "Uburyo bwihuta buke burakora. Tegereza akanya mbere yo kohereza ubundi butumwa.",
 };

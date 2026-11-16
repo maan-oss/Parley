@@ -7,6 +7,8 @@ export const th: Translation<typeof en> = {
   "done.title": "พร้อมแล้ว {name}",
   "name.title": "ให้คนอื่นเรียกคุณว่าอะไร",
   "name.addPhoto": "เพิ่มรูป",
+  "name.greet": "ยินดีที่ได้รู้จัก {name}",
+  "name.photoReason": "เพิ่มรูปเพื่อให้คนอื่นรู้ว่าเป็นคุณ",
   "name.changePhoto": "เปลี่ยนรูป",
   "alerts.title": "ต้องการรับการแจ้งเตือนหรือไม่",
   "label": "ตั้งค่า Parley",

@@ -51,11 +51,15 @@ const pages = {};
 
 async function signUp(page, who) {
   await page.goto(`${BASE}/welcome`);
-  await page.getByRole("tab", { name: "Create account", exact: true }).click();
+  await page.getByRole("button", { name: "Create account", exact: true }).click();
   await page.getByLabel("Your name", { exact: true }).fill(who.name);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Password", { exact: true }).fill(who.pw);
+  await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
+  await page.locator("form button[type=submit]").click();
   await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup", { timeout: T });
@@ -63,11 +67,14 @@ async function signUp(page, who) {
   await page.waitForURL("**/chats", { timeout: T });
 }
 
-// Picks something from the call's ••• (More): a reaction, Raise hand, Send message. On a computer Raise hand is a key on
-// the island itself; on a phone it's in the More sheet.
+// Picks something from the call's ••• (More): a reaction, Raise hand, Send message. On a computer a group call has Raise
+// hand as a key on the island itself; a one-to-one call, and a phone, have it in the More sheet.
 async function fromMenu(page, name) {
   await page.mouse.move(200, 200);
-  if (!PHONE && /hand$/.test(name)) return page.getByRole("button", { name, exact: true }).click();
+  if (!PHONE && /hand$/.test(name)) {
+    const key = page.getByRole("button", { name, exact: true });
+    if (await key.count()) return key.first().click();
+  }
   await page.getByRole("button", { name: "More options", exact: true }).click();
   await page.getByRole("dialog", { name: "More options", exact: true }).getByRole("button", { name, exact: true }).click();
 }
@@ -109,6 +116,7 @@ try {
   // Ada starts a voice call with Select people: everyone starts picked, she unpicks Dee. Ben and Cy are rung and join;
   // Dee isn't rung.
   await A.getByRole("button", { name: "Call", exact: true }).click();
+  await A.getByRole("button", { name: "More ways to call", exact: true }).click();
   await shot(A, "0-group-call-menu");
   await A.getByRole("menuitem", { name: "Select people", exact: true }).click();
   const select = A.getByRole("dialog", { name: "Select people" });

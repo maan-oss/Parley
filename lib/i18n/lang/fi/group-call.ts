@@ -69,7 +69,6 @@ export const fi: Translation<typeof en> = {
   "voiceChat.handsUp_other": "{count} kättä ylhäällä",
   "voiceChat.invite": "Kutsu puhumaan",
   "voiceChat.inviteName": "Kutsu {name} puhumaan",
-  "voiceChat.inviteSub": "Heiltä kysytään. Mikrofoni pysyy pois päältä, kunnes he itse valitsevat sen.",
   "voiceChat.invited": "Kutsuttu {name} puhumaan",
   "voiceChat.lower": "Laske käsi",
   "voiceChat.lowerName": "Laske henkilön {name} käsi",
@@ -81,6 +80,5 @@ export const fi: Translation<typeof en> = {
   "voiceChat.captionsOff": "Poista live-tekstitys käytöstä",
   "voiceChat.captionsPreparing": "Valmistellaan tekstitystä tällä laitteella…",
   "voiceChat.captionsWaiting": "Se, mitä ihmiset sanovat, näkyy tässä.",
-  "voiceChat.captionsNote": "Kirjoitetaan tällä laitteella. Puhelun ääntä ei lähetetä minnekään.",
   "voiceChat.captionsUnavailable": "Live-tekstitys ei ole saatavilla kielellänne tällä laitteella.",
 };

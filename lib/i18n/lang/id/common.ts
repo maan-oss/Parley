@@ -113,7 +113,6 @@ export const id: Translation<typeof en> = {
   "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "Halaman tidak ditemukan",
   "notFound.title": "Halaman ini tidak ada",
-  "notFound.text": "Tautannya mungkin rusak, atau halamannya sudah dipindahkan. Chat Anda ada di tempat terakhir Anda tinggalkan.",
   "notFound.home": "Buka chat",
   "error.title": "Terjadi kesalahan",
   "error.text": "Parley tidak dapat menampilkan layar ini. Pesan Anda aman. Coba lagi, dan jika terus terjadi, muat ulang halaman.",

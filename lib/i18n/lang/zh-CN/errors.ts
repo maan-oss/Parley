@@ -378,6 +378,7 @@ export const zhCN: Translation<typeof en> = {
   "settings.statusListInvalid": "该人员列表无效。",
   "settings.nameEmpty": "名称不能为空。",
   "status.cantShare": "无法分享该动态。",
+  "status.audienceTooLarge": "人数太多，无法分享这条动态。",
   "status.kindUnsupported": "不支持该类型的动态。",
   "status.empty": "请输入内容后再分享。",
   "status.tooLong": "该动态太长。",
@@ -469,5 +470,6 @@ export const zhCN: Translation<typeof en> = {
   "profile.locked": "此设备暂时无法打开你的资料。请在你的其他设备上打开 Parley，然后重试。",
   "e2e.keyHeld": "等待中：对方的安全码已更改。请核对，或选择“仍然发送”。",
   "auth.birthDateNeeded": "请输入出生日期以创建账户。",
-  "auth.tooYoung": "Parley 面向 13 岁及以上的用户，因此无法创建此账户。",
+  "auth.tooYoung": "你必须年满 13 岁才能使用 Parley。",
+  "groups.slowMode": "慢速模式已开启。请稍等片刻再发送下一条消息。",
 };

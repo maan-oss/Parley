@@ -74,7 +74,6 @@ export const he: Translation<typeof en> = {
   "voiceChat.handsUp_two": "{count} ידיים מורמות",
   "voiceChat.invite": "הזמן לדבר",
   "voiceChat.inviteName": "הזמן את {name} לדבר",
-  "voiceChat.inviteSub": "הם נשאלים. המיקרופון שלהם נשאר כבוי עד שהם יבחרו.",
   "voiceChat.invited": "ביקשת מ-{name} לדבר",
   "voiceChat.lower": "הורד יד",
   "voiceChat.lowerName": "הורד את היד של {name}",
@@ -86,6 +85,5 @@ export const he: Translation<typeof en> = {
   "voiceChat.captionsOff": "כבה כתוביות חיות",
   "voiceChat.captionsPreparing": "מכין כתוביות במכשיר הזה…",
   "voiceChat.captionsWaiting": "מה שאנשים אומרים יופיע כאן.",
-  "voiceChat.captionsNote": "נכתב במכשיר הזה. האודיו של השיחה לא נשלח לשום מקום.",
   "voiceChat.captionsUnavailable": "כתוביות חיות לא זמינות בשפה שלך במכשיר הזה.",
 };

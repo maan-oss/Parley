@@ -90,6 +90,23 @@
   --tw-duration: var(--dur-slow);
   transition-duration: var(--dur-slow);
 }
+/* A sheet's Cancel and Save stay in reach at its foot while what's above them scrolls under, on a window too short for the
+   whole sheet, instead of scrolling away (or sitting cut off at the edge). Its top fades into the sheet. */
+@utility sheet-foot {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  margin-inline: -1.25rem;
+  margin-bottom: -1.5rem;
+  padding: 0.875rem 1.25rem 1.5rem;
+  background: linear-gradient(to bottom, transparent, var(--glass-strong) 0.875rem);
+}
+/* A row that scrolls sideways (the chat filters) softens at its edges, so a chip running off the side reads as more to
+   scroll to rather than as cut off. The row's end padding is wider than the fade, so the last chip, scrolled in, is clear. */
+@utility edge-fade {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12px, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 12px, #000 calc(100% - 28px), transparent);
+}
 /* Emoji in the device's own emoji font. The app's stack lists the script faces before it, and their Google subsets name
    U+200D (the joiner inside 👩‍💻 or 🏳️‍🌈): an emoji left in that stack fetches a dozen faces it never uses, and the page is
    laid out again as each arrives. For text that is only emoji (the panel, reactions) and the joined emoji in messages. */
@@ -145,6 +162,8 @@
   --metal-text: #f5f1e8;
   --chrome-fill: #fbf8f2;
   --logo: #000000;
+  /* The lit underside of the mark's ribbon as it is laid down (components/parley/ribbon-mark.tsx). */
+  --ribbon-turn: #8f887b;
   --surface: #ffffff;
 }
 
@@ -196,6 +215,7 @@
   --metal-text: #1f1d1a;
   --chrome-fill: #1f1d1a;
   --logo: #f2ede3;
+  --ribbon-turn: #8b867c;
   --surface: #23211d;
 }
 
@@ -643,17 +663,23 @@ html[data-input="pointer"] :focus-visible {
 @utility focus-inset {
   --focus-offset: -2px;
 }
-/* A search field shows it is being typed in by its own shape: it turns white with a soft halo that follows its corners,
-   not the ink ring (which read as a black outline, and as a pill on a squarer field). A field drawn by a label around
-   the input (`data-search-field` on the label) shows it on the label. */
-[data-search-field]:focus-visible,
-[data-search-field]:has(input:focus-visible) {
-  outline: none;
-  background-color: var(--surface);
-  box-shadow:
-    0 0 0 1px color-mix(in oklab, var(--foreground) 14%, transparent),
-    0 0 0 5px color-mix(in oklab, var(--foreground) 6%, transparent);
+/* Every search field in Parley is this one shape (search-field): a pill of glass with a fine line round it and no shadow.
+   Being typed in, it lights up: the face turns the plain surface colour and the line darkens a little. Nothing goes round
+   it, no halo and no ring, so it never touches what sits above or below it. */
+@utility search-field {
+  background-color: var(--glass);
+  border: 1px solid var(--glass-line);
+  box-shadow: none;
+  transition:
+    background-color var(--dur-base) cubic-bezier(0.22, 1, 0.36, 1),
+    border-color var(--dur-base) cubic-bezier(0.22, 1, 0.36, 1);
+  &:has(input:focus) {
+    background-color: var(--surface);
+    border-color: color-mix(in oklab, var(--foreground) 16%, transparent);
+  }
 }
+[data-search-field]:focus-visible,
+[data-search-field]:has(input:focus-visible),
 [data-search-field] input:focus-visible {
   outline: none;
 }
@@ -706,20 +732,32 @@ textarea:-webkit-autofill {
   }
 }
 
+/* A page that arrives carrying the first run's mark (lib/first-run.ts) starts under a sheet of the canvas, with the mark on it. */
+html[data-carry]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  background-image: radial-gradient(900px 480px at 50% -140px, var(--sheen), transparent 72%);
+  background-color: var(--background);
+}
+
 /* The app's canvas: a soft sheen at the top over the flat background. No logo behind the content. */
 @utility app-canvas {
   background-image: radial-gradient(900px 480px at 50% -140px, var(--sheen), transparent 72%);
   background-color: var(--background);
 }
 
-/* Glass: a translucent surface with a blur, a light top edge and a soft shadow. */
+/* Glass: a translucent surface with a blur, a fine line round it and a soft shadow. No bright line inside its top edge: on
+   a button, a chip or a round icon that line showed as a white strip across the top as soon as the face darkened under a
+   pointer. The large panels that keep one (a dialog) set it themselves. */
 @utility glass {
   background-color: var(--glass);
   -webkit-backdrop-filter: blur(24px) saturate(1.5);
   backdrop-filter: blur(24px) saturate(1.5);
   border: 1px solid var(--glass-line);
   box-shadow:
-    inset 0 1px 0 var(--glass-edge),
     0 1px 2px rgb(0 0 0 / 0.05),
     0 18px 40px -20px var(--glass-shadow);
 }
@@ -845,7 +883,6 @@ html[data-contrast="high"].dark {
   backdrop-filter: blur(28px) saturate(1.6);
   border: 1px solid var(--glass-line);
   box-shadow:
-    inset 0 1px 0 var(--glass-edge),
     0 1px 2px rgb(0 0 0 / 0.05),
     0 24px 50px -28px var(--glass-shadow);
 }
@@ -881,6 +918,62 @@ html[data-contrast="high"].dark {
     box-shadow: inset 0 1px 0 var(--glass-edge);
   }
 }
+/* An outlined field whose name rises onto its own border line, which opens round it (NotchedField, ui.tsx): the line is a
+   fieldset, and its legend (the name's width, hidden) cuts the gap, so whatever is behind shows through it. No fill. */
+.notched { position: relative; }
+.notched > fieldset {
+  position: absolute;
+  inset: -6px 0 0;
+  margin: 0;
+  padding: 0 11px;
+  border: 1px solid color-mix(in oklab, var(--foreground) 22%, transparent);
+  border-radius: 16px;
+  pointer-events: none;
+  min-width: 0;
+  text-align: start;
+  transition: border-color var(--dur-base) cubic-bezier(0.22, 1, 0.36, 1);
+}
+.notched > fieldset > legend {
+  float: unset;
+  width: auto;
+  display: block;
+  padding: 0;
+  height: 12px;
+  font-size: 12px;
+  visibility: hidden;
+  max-width: 0.01px;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: max-width 60ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.notched > fieldset > legend > span { display: inline-block; padding: 0 5px; }
+.notched > label {
+  position: absolute;
+  inset-inline-start: 16px;
+  top: 50%;
+  max-width: calc(100% - 32px);
+  transform: translateY(-50%);
+  transform-origin: 0 50%;
+  font-size: 16px;
+  line-height: 1.25;
+  color: var(--muted-foreground);
+  pointer-events: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition:
+    top 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 180ms ease;
+}
+[dir="rtl"] .notched > label { transform-origin: 100% 50%; }
+.notched:focus-within > fieldset { border-color: color-mix(in oklab, var(--foreground) 70%, transparent); }
+.notched:focus-within > fieldset > legend,
+.notched[data-filled="true"] > fieldset > legend { max-width: 100%; transition-duration: 120ms; transition-delay: 40ms; }
+.notched:focus-within > label,
+.notched[data-filled="true"] > label { top: 0; transform: translateY(-50%) scale(0.75); }
+.notched:focus-within > label { color: var(--foreground); }
+.notched > input { background: transparent; }
 /* With Increase contrast on, the focused field's edge takes the ink colour at full strength. */
 html[data-contrast="high"] .field:focus-within:not([data-invalid="true"]) {
   border-color: var(--foreground);
@@ -937,6 +1030,18 @@ html[data-contrast="high"] .field:focus-within:not([data-invalid="true"]) {
     inset 0 -1px 0 rgb(0 0 0 / 0.3),
     0 10px 22px -12px rgb(0 0 0 / 0.6);
 }
+/* Metal answering a pointer. A brightness filter hardly moves near-black metal (or near-white, in the dark theme), so the face
+   takes a wash of its own text colour instead: lighter on dark metal, deeper on light metal. Only where a pointer can hover, so
+   a tap on a phone doesn't leave a button lit. */
+@utility metal-hover {
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      background-image:
+        linear-gradient(color-mix(in oklab, var(--metal-text) 12%, transparent), color-mix(in oklab, var(--metal-text) 12%, transparent)),
+        linear-gradient(180deg, var(--metal-top) 0%, var(--metal-mid) 55%, var(--metal-bottom) 100%);
+    }
+  }
+}
 
 @utility glass-dark {
   background-color: rgb(18 18 17 / 0.4);
@@ -991,21 +1096,22 @@ html[data-contrast="high"] .field:focus-within:not([data-invalid="true"]) {
   --close-ring-b: #23a45a;
 }
 
-/* Calls, in WhatsApp's dark call colours: the stage behind everything, the cards and menus on it, a control key
-   that's off, the black island the controls sit on, text and its quieter grey, and the red that ends a call and
-   the green that answers it. The same in both themes: a call is always on its dark stage. */
+/* Calls, on Parley's own warm dark (the dark theme's ink, a step deeper): the stage behind everything, the cards and
+   menus on it, a control key that's off, the island the controls sit on, text and its quieter grey, and the red that
+   ends a call and the green that answers it, calm rather than neon. The same in both themes: a call is always on its
+   dark stage. */
 :root {
-  --call-stage: #0b141a;
-  --call-card: #1f2c33;
-  --call-key: #233138;
-  --call-key-hover: #2c3e47;
-  --call-island: rgb(8 10 11 / 0.94);
-  --call-ink: #e9edef;
-  --call-dim: #8696a0;
-  --call-end: #ea0038;
-  --call-end-hover: #d10032;
-  --call-accept: #21c063;
-  --call-accept-hover: #1daa58;
+  --call-stage: #121110;
+  --call-card: #23211d;
+  --call-key: #2b2925;
+  --call-key-hover: #37342f;
+  --call-island: rgb(16 15 13 / 0.94);
+  --call-ink: #f2ede3;
+  --call-dim: #a59e91;
+  --call-end: #e5484d;
+  --call-end-hover: #d63f44;
+  --call-accept: #2e9e66;
+  --call-accept-hover: #288a59;
 }
 
 /* A person's name over their message in a group, in their colour. OKLCH keeps every hue at the same
@@ -1060,11 +1166,20 @@ body {
   width: 10px;
   height: 10px;
 }
+/* The bar shows while the pointer is over the list it scrolls, as a desktop's own overlay bars do; the rest of the time
+   the pane is clean. */
 ::-webkit-scrollbar-thumb {
-  background: color-mix(in oklab, var(--foreground) 14%, transparent);
+  background: transparent;
   border-radius: 999px;
   border: 3px solid transparent;
   background-clip: padding-box;
+}
+:hover::-webkit-scrollbar-thumb {
+  background-color: color-mix(in oklab, var(--foreground) 16%, transparent);
+}
+::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:active {
+  background-color: color-mix(in oklab, var(--foreground) 30%, transparent);
 }
 ::-webkit-scrollbar-track {
   background: transparent;
@@ -1112,6 +1227,10 @@ body {
 }
 .inset-rows > *:has([data-row-icon]) + *:has([data-row-icon])::before {
   inset-inline-start: calc(1rem + 1.5rem + 0.875rem);
+}
+/* Rows led by a picture (people, groups) start their rule where their names start. */
+.inset-rows > *:has([data-row-avatar]) + *:has([data-row-avatar])::before {
+  inset-inline-start: calc(1rem + 42px + 0.875rem);
 }
 
 /* The edge under a screen's header. At the top of a page there is none; once the page scrolls under the header a
@@ -1174,6 +1293,42 @@ html[data-reduce-motion="true"] .scroll-recede {
   from {
     opacity: 0;
     transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* The opening film's title (components/parley/first-run.tsx): the letters of the name rise into place from under their own
+   baseline, then the line and the two ways in come up, in that order (--i is each one's delay in milliseconds). */
+[data-film-title] [data-in] {
+  opacity: 0;
+}
+[data-film-title][data-on="1"] [data-in] {
+  animation: film-in 620ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 1ms);
+}
+[data-film-title][data-on="1"] [data-in="letter"] {
+  animation: film-letter 820ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 1ms);
+}
+[data-film-title][data-on="now"] [data-in] {
+  opacity: 1;
+}
+@keyframes film-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes film-letter {
+  from {
+    opacity: 1;
+    transform: translateY(108%);
   }
   to {
     opacity: 1;
@@ -1586,3 +1741,13 @@ html[data-switching][data-reduce-motion="true"] body::after {
    carries data-plus-theme="ink" (lib/plus-look.ts removes it), so these only reach the swatch. */
 [data-plus-theme="ink"] { --metal-top: #4a4742; --metal-mid: #1f1d1a; --metal-bottom: #12110f; --metal-text: #f5f1e8; }
 .dark [data-plus-theme="ink"], :root.dark[data-plus-theme="ink"] { --metal-top: #fffcf5; --metal-mid: #ece6da; --metal-bottom: #cdc6b7; --metal-text: #1f1d1a; }
+
+/* A create-account screen's button before its answer is ready (auth-screen.tsx): no metal, just a quiet tint of the ink and its
+   words faint, so it reads as waiting rather than broken. It can still be pressed, which says what is missing. Outside the
+   layers, so it wins over the metal and its hover. */
+button[data-ready="false"]:not([aria-busy="true"]) {
+  background-image: none;
+  background-color: color-mix(in oklab, var(--foreground) 7%, transparent);
+  color: color-mix(in oklab, var(--foreground) 38%, transparent);
+  box-shadow: none;
+}

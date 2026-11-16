@@ -145,6 +145,7 @@ export const gu: Translation<typeof en> = {
   "waiting.note": "જવાબ આપવાથી તમારો હાલનો કૉલ સમાપ્ત થશે.",
   "waiting.noteJoin": "જોડાવાથી તમારો હાલનો કૉલ સમાપ્ત થશે.",
   "start.call": "કૉલ કરો",
+  "start.more": "કૉલ કરવાની વધુ રીતો",
   "start.join": "કૉલમાં જોડાઓ",
   "start.select": "લોકોને પસંદ કરો",
   "start.sendLink": "કૉલ લિંક મોકલો",

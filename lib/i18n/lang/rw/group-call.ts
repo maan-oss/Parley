@@ -69,7 +69,6 @@ export const rw: Translation<typeof en> = {
   "voiceChat.handsUp_other": "Amaboko {count} azamuye",
   "voiceChat.invite": "Tumira kuvuga",
   "voiceChat.inviteName": "Tumira {name} kuvuga",
-  "voiceChat.inviteSub": "Barabazwa. Mikoro yabo iguma ifunze kugeza bahisemo.",
   "voiceChat.invited": "{name} yatumiwe kuvuga",
   "voiceChat.lower": "Manura ukuboko",
   "voiceChat.lowerName": "Manura ukuboko kwa {name}",
@@ -81,6 +80,5 @@ export const rw: Translation<typeof en> = {
   "voiceChat.captionsOff": "Zimya amagambo y’ako kanya",
   "voiceChat.captionsPreparing": "Turi gutegura amagambo kuri iki gikoresho…",
   "voiceChat.captionsWaiting": "Ibyo abantu bavuga bizagaragara hano.",
-  "voiceChat.captionsNote": "Byandikirwa kuri iki gikoresho. Amajwi y’ihamagarwa ntagira aho yoherezwa.",
   "voiceChat.captionsUnavailable": "Amagambo y’ako kanya ntaboneka mu rurimi rwawe kuri iki gikoresho.",
 };

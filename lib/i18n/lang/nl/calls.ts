@@ -145,6 +145,7 @@ export const nl: Translation<typeof en> = {
   "waiting.note": "Als u opneemt, wordt uw huidige oproep beëindigd.",
   "waiting.noteJoin": "Als u deelneemt, wordt uw huidige oproep beëindigd.",
   "start.call": "Bellen",
+  "start.more": "Meer manieren om te bellen",
   "start.join": "Deelnemen aan oproep",
   "start.select": "Personen selecteren",
   "start.sendLink": "Oproeplink versturen",

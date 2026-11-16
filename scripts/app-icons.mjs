@@ -11,9 +11,10 @@
 //   public/plus-icons/<look>-192.png                rounded, for the Plus browser icon
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const file = (p) => path.join(ROOT, p);
 const VIEW = 1024;
 // The mark's own bounds in the path's coordinates (measured from public/icon.svg): 462 × 525, centred on (232.5, 264.5).

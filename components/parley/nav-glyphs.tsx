@@ -50,13 +50,15 @@ export function UpdatesGlyphSolid({ size = 22 }: { size?: number | string }) {
   return <UpdatesGlyph size={size} strokeWidth={2.3} />;
 }
 
-// Connect is two rings, linked: the people you can reach and the ones you have connected with. It is not a person, so it
-// cannot be read as Updates' person in a ring, and the solid form is the same drawing with a heavier stroke.
+// Connect is two people side by side, their shoulders meeting: the people you can talk with, not a ring or a picture of one.
+// It sits on the same grid and round ends as the other tabs, and the solid form is the same drawing with a heavier stroke.
 function ConnectArt({ size, stroke }: { size: number | string; stroke: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" strokeWidth={stroke} {...SHARED}>
-      <circle cx="9" cy="12" r="5.5" />
-      <circle cx="15" cy="12" r="5.5" />
+      <circle cx="8.6" cy="8.4" r="3.1" />
+      <path d="M3.4 19.6c0-3.2 2.2-5.2 5.2-5.2 2.1 0 3.6.9 4.4 2.5" />
+      <circle cx="15.4" cy="8.4" r="3.1" />
+      <path d="M20.6 19.6c0-3.2-2.2-5.2-5.2-5.2-2.1 0-3.6.9-4.4 2.5" />
     </svg>
   );
 }
@@ -67,4 +69,28 @@ export function ConnectGlyph({ size = 22 }: GlyphProps) {
 
 export function ConnectGlyphSolid({ size = 22 }: { size?: number | string }) {
   return <ConnectArt size={size} stroke={2.3} />;
+}
+
+// Communities is a group of groups: one person in front, and two more a step behind on either side, their shoulders going
+// in behind the first one's. No frame round them, so it sits with the other tabs' open drawings; Connect is two people side
+// by side, this is three in depth.
+function CommunitiesArt({ size, stroke }: { size: number | string; stroke: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" strokeWidth={stroke} {...SHARED}>
+      <circle cx="12" cy="7.8" r="3" />
+      <path d="M6.7 19.3c0-3.3 2.3-5.6 5.3-5.6s5.3 2.3 5.3 5.6" />
+      <circle cx="4.9" cy="10.2" r="2.1" />
+      <path d="M1.6 18.3c0-2.4 1.5-3.9 3.4-3.9.45 0 .85.07 1.2.2" />
+      <circle cx="19.1" cy="10.2" r="2.1" />
+      <path d="M22.4 18.3c0-2.4-1.5-3.9-3.4-3.9-.45 0-.85.07-1.2.2" />
+    </svg>
+  );
+}
+
+export function CommunitiesGlyph({ size = 22 }: GlyphProps) {
+  return <CommunitiesArt size={size} stroke={1.6} />;
+}
+
+export function CommunitiesGlyphSolid({ size = 22 }: { size?: number | string }) {
+  return <CommunitiesArt size={size} stroke={2.2} />;
 }

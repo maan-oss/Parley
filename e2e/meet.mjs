@@ -111,12 +111,19 @@ async function pickLanguage(page, name) {
 
 async function signUp(page, who) {
   await page.goto(`${BASE}/welcome`);
-  await tap(page.getByRole("tab", { name: "Create account", exact: true }));
+  await tap(page.getByRole("button", { name: "Create account", exact: true }));
+  // One question a screen; each screen's button goes on to the next, and the last (the optional phone number) makes the account.
+  const next = () => page.locator("form button[type=submit]").click();
   await typeText(page.getByLabel("Your name", { exact: true }), who.name);
+  await next();
   await typeText(page.getByLabel("Username", { exact: true }), who.handle);
+  await next();
   await typeText(page.getByLabel("Password", { exact: true }), who.pw);
+  await next();
   await page.locator("#auth-birthDate").fill("2000-01-01");
-  await tap(page.locator("form button[type=submit]"));
+  await next();
+  await page.locator("#auth-phone").waitFor({ timeout: T });
+  await next();
   // Going on from the recovery code is a hold for a mouse; the keyboard confirms it at once.
   await ready(page.getByRole("button", { name: "I’ve saved it", exact: true }));
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");

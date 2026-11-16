@@ -50,14 +50,36 @@ function isStatusBackground(value: unknown): value is StatusBackground {
   return typeof value === "string" && Object.hasOwn(STATUS_COLORS, value);
 }
 
+// A colour of the person's own, mixed in the composer's colour picker: its hex is the update's colour.
+const OWN_COLOUR = /^#[0-9a-f]{6}$/i;
+export const isOwnStatusColour = (id: string | undefined): id is string => !!id && OWN_COLOUR.test(id);
+// How light a colour reads (0 black, 1 white), for whether its words go dark.
+function lightness(hex: string): number {
+  const n = parseInt(hex.slice(1), 16);
+  const lin = (c: number) => {
+    const v = c / 255;
+    return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  };
+  return 0.2126 * lin((n >> 16) & 255) + 0.7152 * lin((n >> 8) & 255) + 0.0722 * lin(n & 255);
+}
+
+// An update's colour as a plain hex: the colour picker starts from it, and the ready colours are offered as these.
+export function statusColourHex(id: string | undefined): string {
+  if (isOwnStatusColour(id)) return id;
+  return isStatusBackground(id) ? STATUS_COLORS[id] : STATUS_COLORS[DEFAULT_STATUS_BACKGROUND];
+}
+export const STATUS_COLOUR_HEXES: string[] = Object.values(STATUS_COLORS);
+
 // The CSS background for an update's colour, current or legacy. One this version doesn't know draws as the default.
 export function statusBackground(id: string | undefined): string {
   if (isStatusBackground(id)) return STATUS_BACKGROUNDS[id];
+  if (isOwnStatusColour(id)) return statusWash(id, lightness(id) > 0.45 ? 6 : 14);
   return (id && Object.hasOwn(LEGACY_STATUS_BACKGROUNDS, id) ? LEGACY_STATUS_BACKGROUNDS[id] : undefined) ?? STATUS_BACKGROUNDS[DEFAULT_STATUS_BACKGROUND];
 }
 
 // Light status backgrounds need dark text; everything else takes white.
 export function isLightStatus(bg: string | undefined) {
+  if (isOwnStatusColour(bg)) return lightness(bg) > 0.45;
   return bg === "cream" || bg === "paper" || bg === "sand";
 }
 

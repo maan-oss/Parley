@@ -2,10 +2,11 @@
 
 import * as motion from "motion/react-m";
 import { useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
-import { Check, Link2, MessageSquare, Pencil, Tag, UserPlus } from "lucide-react";
+import { Check, Link2, MessageSquare, Pencil, Tag, Timer, UserPlus } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { hueFor } from "@/lib/hues";
 import { groupPermissions, type GroupAction } from "@/lib/groups";
+import { SLOW_STEPS, slowStep } from "@/lib/slow-mode";
 import type { Chat, GroupWho } from "@/lib/types";
 import { inviteRefused } from "@/app/actions";
 import { sendInviteLink } from "@/lib/e2e/group";
@@ -121,11 +122,20 @@ const WHO: { value: GroupWho; label: Key }[] = [
   { value: "admins", label: "groups.admin.onlyAdmins" },
 ];
 
-// Only shown to admins; the server refuses anyone else. Each change saves at once and posts a line in the group.
+// A slow-mode step as the picker shows it: "10s", "5m", "1h" in the language's own short units.
+function slowLabel(seconds: number, locale: string): string {
+  const unit = seconds >= 3600 ? "hour" : seconds >= 60 ? "minute" : "second";
+  const n = seconds >= 3600 ? seconds / 3600 : seconds >= 60 ? seconds / 60 : seconds;
+  return new Intl.NumberFormat(locale, { style: "unit", unit, unitDisplay: "narrow" }).format(n);
+}
+
+// Only shown to admins; the server refuses anyone else. Each change saves at once.
 export function GroupPermissionsSheet({ open, onClose, chat }: { open: boolean; onClose: () => void; chat: Chat }) {
   const { act } = useApp();
   const t = useT();
+  const { locale } = useI18n();
   const rules = groupPermissions(chat);
+  const slow = slowStep(chat.slowSeconds);
   return (
     <Sheet open={open} onClose={onClose} title={t("info.permissions")}>
       <div className="flex flex-col gap-3 px-5 pt-1 pb-6">
@@ -166,7 +176,40 @@ export function GroupPermissionsSheet({ open, onClose, chat }: { open: boolean; 
             </div>
           </section>
         ))}
-        <p className="px-1 text-[13px] leading-relaxed text-muted-foreground">{t("groups.admin.note")}</p>
+        {/* Slow mode: how long each member waits between their messages. Admins are never held back. */}
+        <section className="glass rounded-[22px] p-4" aria-labelledby="slow-mode-title">
+          <div className="flex items-start gap-3.5">
+            <span className="metal grid size-9 shrink-0 place-items-center rounded-[11px]">
+              <Timer size={17} strokeWidth={1.8} />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span id="slow-mode-title" className="block text-[15.5px] font-medium">{t("groups.slowMode.label")}</span>
+            </span>
+          </div>
+          <div role="radiogroup" aria-labelledby="slow-mode-title" className="mt-3.5 grid grid-cols-7 gap-0.5 rounded-full bg-foreground/[0.05] p-1">
+            {SLOW_STEPS.map((s) => {
+              const on = slow === s;
+              return (
+                <button
+                  key={s}
+                  type="button"
+                  role="radio"
+                  aria-checked={on}
+                  onClick={() => {
+                    if (!on) act({ type: "slowMode", chatId: chat.id, seconds: s });
+                  }}
+                  className={cn(
+                    "relative h-9 min-w-0 rounded-full text-[12.5px] font-medium tabular-nums transition-colors duration-200 [--focus-offset:1px]",
+                    on ? "text-(--metal-text)" : "text-muted-foreground hover:text-foreground",
+                  )}
+                >
+                  {on && <motion.span layoutId="slow-mode-pill" className="metal absolute inset-0 rounded-full" transition={spring} />}
+                  <span className="relative">{s === 0 ? t("groups.slowMode.off") : slowLabel(s, locale)}</span>
+                </button>
+              );
+            })}
+          </div>
+        </section>
       </div>
     </Sheet>
   );

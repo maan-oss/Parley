@@ -89,11 +89,15 @@ const bubble = (page, text) => page.locator("[data-bubble]").filter({ hasText: t
 
 async function signUp(page, who) {
   await page.goto(`${BASE}/welcome`);
-  await page.getByRole("tab", { name: "Create account", exact: true }).click();
+  await page.getByRole("button", { name: "Create account", exact: true }).click();
   await page.getByLabel("Your name", { exact: true }).fill(who.name);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Password", { exact: true }).fill(who.pw);
+  await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
+  await page.locator("form button[type=submit]").click();
   await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup", { timeout: T });
@@ -204,6 +208,9 @@ try {
   await check("both browsers register their keys", Promise.all([waitForDevice(A), waitForDevice(B)]));
 
   // ===== Haptics =====
+  // Haptics is a phone's setting: a computer with only a mouse doesn't list it. Ann's browser plays a touch screen for this part.
+  const touch = await ctxA.newCDPSession(A);
+  await touch.send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 5 });
   await A.goto(`${BASE}/settings/appearance`);
   const theme = A.getByRole("tablist", { name: "Theme", exact: true });
   await check("a segmented control ticks with the selection pattern", (async () => {
@@ -239,6 +246,7 @@ try {
     if (!got.includes(String(SELECTION))) throw new Error(`felt ${JSON.stringify(got)}`);
   })());
   await shot(A, "haptics-setting");
+  await touch.send("Emulation.setTouchEmulationEnabled", { enabled: false });
 
   // ===== The chat =====
   await A.goto(`${BASE}/new/chat`);

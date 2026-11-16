@@ -145,6 +145,7 @@ export const sv: Translation<typeof en> = {
   "waiting.note": "Om ni svarar avslutas samtalet ni är i.",
   "waiting.noteJoin": "Om ni ansluter avslutas samtalet ni är i.",
   "start.call": "Ring",
+  "start.more": "Fler sätt att ringa",
   "start.join": "Anslut till samtalet",
   "start.select": "Välj personer",
   "start.sendLink": "Skicka samtalslänk",

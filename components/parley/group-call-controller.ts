@@ -11,6 +11,7 @@ import { judgeQuality, sampleStats, setDeviceChoice, type CallQuality, type Qual
 import { MeshCall } from "./group-call-mesh";
 import { frameCryptoSupported, fromBase64, newFrameKey, openCallKey, sealCallKey, sealCallKeyFor, toBase64, type CallKeyMessage } from "@/lib/call-keys";
 import { LESS_LAYER_BPS, VIDEO_LAYERS, layerFor, layerForTile, type TileSize } from "./video-layers";
+import { DISPLAY_MEDIA, mixScreenAudio, type ScreenMix } from "./screen-audio";
 
 // "Use less data for calls": the most the microphone sends. The same limit as the one-to-one calls (call-controller.ts).
 const LESS_AUDIO_BPS = 32_000;
@@ -274,6 +275,8 @@ export class GroupCallController {
   // Camera and screen changes go out one at a time, so two at once can't make two video producers.
   private videoChain: Promise<void> = Promise.resolve();
   private screenTrack: MediaStreamTrack | null = null;
+  // The shared screen's sound mixed with the microphone, sent in the microphone's place while the screen is shared.
+  private screenMix: ScreenMix | null = null;
   // Frame encryption (public/call-frames.mjs): the worker that encrypts and decrypts this call's media, this person's
   // own key, and when each person was last asked for their key.
   private worker: Worker | null = null;
@@ -801,8 +804,9 @@ export class GroupCallController {
       return;
     }
     track.enabled = !this.view.muted && !this.view.held;
-    if (this.mode === "mesh") this.mesh?.setAudio(track);
-    else await this.audioP?.replaceTrack({ track }).catch(() => {});
+    // While a screen is shared with its sound, the new microphone goes into that mix instead.
+    if (this.screenMix) this.screenMix.setMic(track);
+    else await this.sendAudio(track);
     const old = this.view.localStream;
     old?.getAudioTracks().forEach((t) => t.stop());
     this.set({ localStream: new MediaStream([track, ...(old?.getVideoTracks() ?? [])]) });
@@ -922,20 +926,32 @@ export class GroupCallController {
     }
     let stream: MediaStream;
     try {
-      stream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: false });
+      stream = await navigator.mediaDevices.getDisplayMedia(DISPLAY_MEDIA);
     } catch (err) {
       // Cancelling the picker is not an error worth showing.
       if ((err as DOMException)?.name !== "NotAllowedError") this.set({ error: failure("calls.screenFailed") });
       return;
     }
     const track = stream.getVideoTracks()[0];
-    if (!track) return;
+    if (!track) {
+      stream.getTracks().forEach((t) => t.stop());
+      return;
+    }
     track.onended = () => {
       if (this.screenTrack === track) void this.stopScreen();
     };
     this.endScreenTrack();
     this.screenTrack = track;
     await this.putVideo(track);
+    // The screen's sound, when "Share audio" was ticked, goes with the microphone (screen-audio.ts). Someone only listening
+    // (a voice chat's audience) sends no sound at all.
+    if (!this.view.listening) {
+      const mix = mixScreenAudio(this.view.localStream?.getAudioTracks()[0], stream.getAudioTracks()[0]);
+      if (mix) {
+        this.screenMix = mix;
+        await this.sendAudio(mix.track);
+      }
+    } else stream.getAudioTracks().forEach((t) => t.stop());
     this.set({ sharing: true, screenStream: new MediaStream([track]), error: null });
     this.announce();
   }
@@ -1102,8 +1118,9 @@ export class GroupCallController {
       this.markMediaReady?.();
       // This person's key is sent to everyone already in the call before any of their media goes out.
       this.shareKey(callId, this.view.peers.map((p) => p.id));
+      // A screen shared with its sound sends the mix (screen-audio.ts).
       const audio = this.view.localStream?.getAudioTracks()[0];
-      if (audio) this.audioP = await this.produceSecure(sendT, "audio", audio);
+      if (audio) this.audioP = await this.produceSecure(sendT, "audio", this.screenMix?.track ?? audio);
       await this.putVideo(this.outgoingVideo());
       await this.receive(session, callId, room.producers);
     } catch {
@@ -1497,7 +1514,7 @@ export class GroupCallController {
     );
     this.mesh = mesh;
     mesh.setLessData(this.lessData);
-    mesh.setAudio(this.view.localStream?.getAudioTracks()[0] ?? null);
+    mesh.setAudio(this.screenMix?.track ?? this.view.localStream?.getAudioTracks()[0] ?? null);
     const video = this.outgoingVideo();
     mesh.setVideo(video, this.isScreen(video));
     for (const id of offerTo) void mesh.connect(id);
@@ -1596,6 +1613,20 @@ export class GroupCallController {
     const track = this.screenTrack;
     this.screenTrack = null;
     track?.stop();
+    // The microphone goes back on its own.
+    const mix = this.screenMix;
+    this.screenMix = null;
+    if (mix) {
+      mix.stop();
+      const mic = this.view.localStream?.getAudioTracks()[0];
+      if (mic && !this.view.listening) void this.sendAudio(mic);
+    }
+  }
+
+  // What the call sends as this person's sound: to each person in a mesh call, or as the media server's audio.
+  private async sendAudio(track: MediaStreamTrack): Promise<void> {
+    if (this.mode === "mesh") this.mesh?.setAudio(track);
+    else await this.audioP?.replaceTrack({ track }).catch(() => {});
   }
 
   private finish(reason: string, detail?: CallProblem) {

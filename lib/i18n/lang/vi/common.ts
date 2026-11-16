@@ -113,7 +113,6 @@ export const vi: Translation<typeof en> = {
   "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "Không tìm thấy trang",
   "notFound.title": "Trang này không còn ở đây",
-  "notFound.text": "Liên kết có thể bị hỏng, hoặc trang có thể đã được chuyển đi. Các trò chuyện của bạn vẫn ở nơi bạn để lại.",
   "notFound.home": "Đến Trò chuyện",
   "error.title": "Đã xảy ra lỗi",
   "error.text": "Parley không thể hiển thị màn hình này. Tin nhắn của bạn vẫn an toàn. Hãy thử lại, và nếu lỗi vẫn tiếp diễn, hãy tải lại trang.",

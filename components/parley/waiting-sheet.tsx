@@ -23,7 +23,6 @@ export function WaitingSheet({ open, onClose, list }: { open: boolean; onClose: 
   return (
     <Sheet open={open} onClose={onClose} title={t("chats.waiting.title")}>
       <div data-waiting-list className="flex flex-col px-3 pb-6">
-        <p className="px-2 pb-3 text-[13.5px] leading-snug text-muted-foreground">{t("chats.waiting.note")}</p>
         {list.length === 0 && <p className="px-2 py-6 text-center text-[14.5px] text-muted-foreground">{t("chats.waiting.none")}</p>}
         {list.map(({ message: m, chat }, i) => (
           <motion.button

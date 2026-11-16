@@ -141,13 +141,15 @@ export function ClipTrimmer({
         <span ref={line} aria-hidden className="pointer-events-none absolute inset-y-1 w-[2px] -translate-x-1/2 rounded-full bg-white opacity-0 shadow-[0_0_0_1px_rgb(0_0_0/0.25)]" />
         {/* The frame: its body moves the stretch, its two sides change its ends. */}
         <div
-          className={cn("absolute inset-y-0 cursor-grab rounded-[14px] border-y-[3px] border-white shadow-[0_0_0_1px_rgb(0_0_0/0.2)]", active === "move" && "cursor-grabbing")}
+          className={cn("absolute inset-y-0 cursor-grab rounded-[14px]", active === "move" && "cursor-grabbing")}
           style={{ insetInlineStart: pct(value.start), width: `calc(${pct(value.end)} - ${pct(value.start)})` }}
           onPointerDown={(e) => onDown(e, "move")}
           onPointerMove={onMove}
           onPointerUp={onUp}
           onPointerCancel={onUp}
         >
+          {/* Its edge: one rounded white line all the way round, so its corners are as round as the strip's. */}
+          <span aria-hidden className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0_0_0_3px_white,0_0_0_1px_rgb(0_0_0/0.2)]" />
           {(["start", "end"] as const).map((part) => (
             <button
               key={part}
@@ -166,8 +168,8 @@ export function ClipTrimmer({
               onKeyDown={(e) => onKey(e, part)}
               className={cn(
                 // 44 px to touch, drawn as a 14 px grip.
-                "absolute inset-y-[-3px] grid w-[14px] cursor-ew-resize place-items-center bg-white transition-[background-color] after:absolute after:inset-y-0 after:-inset-x-[15px] after:content-[''] focus-visible:bg-[#ffe9a8] focus-visible:outline-none",
-                part === "start" ? "-start-px rounded-s-[14px]" : "-end-px rounded-e-[14px]",
+                "absolute inset-y-0 grid w-[14px] cursor-ew-resize place-items-center bg-white transition-[background-color] after:absolute after:inset-y-0 after:-inset-x-[15px] after:content-[''] focus-visible:bg-[#ffe9a8] focus-visible:outline-none",
+                part === "start" ? "start-0 rounded-s-[14px]" : "end-0 rounded-e-[14px]",
               )}
             >
               <span aria-hidden className="h-5 w-[3px] rounded-full bg-black/35" />

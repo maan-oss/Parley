@@ -113,7 +113,6 @@ export const sk: Translation<typeof en> = {
   "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "Stránka sa nenašla",
   "notFound.title": "Táto stránka tu nie je",
-  "notFound.text": "Odkaz môže byť chybný alebo sa stránka mohla presunúť. Vaše chaty sú tam, kde ste ich nechali.",
   "notFound.home": "Prejsť na chaty",
   "error.title": "Niečo sa pokazilo",
   "error.text": "Parley nemohol zobraziť túto obrazovku. Vaše správy sú v bezpečí. Skúste to znova a ak sa to opakuje, obnovte stránku.",

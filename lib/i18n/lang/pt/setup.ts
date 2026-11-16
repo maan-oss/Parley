@@ -7,6 +7,8 @@ export const pt: Translation<typeof en> = {
   "done.title": "Tudo pronto, {name}.",
   "name.title": "Como as pessoas devem te chamar?",
   "name.addPhoto": "Adicionar foto",
+  "name.greet": "Prazer em conhecer você, {name}.",
+  "name.photoReason": "Adicione uma foto para que as pessoas saibam que é você.",
   "name.changePhoto": "Trocar foto",
   "alerts.title": "Ativar alertas?",
   "label": "Configurar o Parley",

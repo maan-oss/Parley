@@ -35,11 +35,15 @@ try {
 
   // Sign up, then skip setup: the same path the other suites take.
   await A.goto(`${BASE}/welcome`);
-  await A.getByRole("tab", { name: "Create account", exact: true }).click();
+  await A.getByRole("button", { name: "Create account", exact: true }).click();
   await A.getByLabel("Your name", { exact: true }).fill(ANA.name);
+  await A.locator("form button[type=submit]").click();
   await A.getByLabel("Username", { exact: true }).fill(ANA.handle);
+  await A.locator("form button[type=submit]").click();
   await A.getByLabel("Password", { exact: true }).fill(ANA.pw);
+  await A.locator("form button[type=submit]").click();
   await A.locator("#auth-birthDate").fill("2000-01-01");
+  await A.locator("form button[type=submit]").click();
   await A.locator("form button[type=submit]").click();
   await A.locator("button", { hasText: /^I’ve saved it$/ }).focus({ timeout: T });
   await A.keyboard.press("Enter");
@@ -50,6 +54,8 @@ try {
   const chatList = A.locator('aside[aria-label="Chats"]');
   // Updates is a tab on the rail beside the chat list (it used to be a row in the list itself).
   const updatesRow = () => A.locator('nav[aria-label="Primary"] a[href="/updates"]:visible');
+  // The list is up once its search field is (on a computer, Communities is a rail tab, not a row in the list).
+  const listReady = () => chatList.getByRole("searchbox").or(chatList.getByRole("textbox")).first().waitFor({ timeout: T });
 
   // Alerts are off in this browser, so the test alert can't be sent yet.
   await A.goto(`${BASE}/settings/notifications`);
@@ -60,19 +66,19 @@ try {
 
   // Updates shows by default.
   await A.goto(`${BASE}/chats`);
-  await check("the Updates row shows by default", chatList.getByText("Communities", { exact: true }).waitFor({ timeout: T }).then(() => updatesRow().waitFor({ timeout: T })));
+  await check("the Updates row shows by default", listReady().then(() => updatesRow().waitFor({ timeout: T })));
 
   // Hide it from Settings → Chats.
   await A.goto(`${BASE}/settings/chats`);
   const showUpdates = A.getByRole("switch", { name: "Show Updates", exact: true });
   await showUpdates.click();
-  await check("Settings says the Updates are hidden", A.getByText("Updates are hidden from your chat list", { exact: true }).waitFor({ timeout: T }));
+  await check("the Show Updates switch turns off", A.locator('[role=switch][aria-label="Show Updates"][aria-checked="false"]').waitFor({ timeout: T }));
   await A.waitForTimeout(800);
   await A.reload();
-  await check("the hidden setting is saved", A.getByText("Updates are hidden from your chat list", { exact: true }).waitFor({ timeout: T }));
+  await check("the hidden setting is saved", A.locator('[role=switch][aria-label="Show Updates"][aria-checked="false"]').waitFor({ timeout: T }));
 
   await A.goto(`${BASE}/chats`);
-  await check("the chat list has no Updates row when hidden", chatList.getByText("Communities", { exact: true }).waitFor({ timeout: T }).then(async () => {
+  await check("the chat list has no Updates row when hidden", listReady().then(async () => {
     if ((await updatesRow().count()) !== 0) throw new Error("the Updates row is still shown");
   }));
 
@@ -82,11 +88,11 @@ try {
   // Show it again.
   await A.goto(`${BASE}/settings/chats`);
   await A.getByRole("switch", { name: "Show Updates", exact: true }).click();
-  await check("Settings says the Updates are shown", A.getByText("Updates appear in your chat list", { exact: true }).waitFor({ timeout: T }));
+  await check("the Show Updates switch turns on", A.locator('[role=switch][aria-label="Show Updates"][aria-checked="true"]').waitFor({ timeout: T }));
   await A.waitForTimeout(800);
   await A.reload();
   await A.goto(`${BASE}/chats`);
-  await check("the Updates row comes back when shown again", chatList.getByText("Communities", { exact: true }).waitFor({ timeout: T }).then(() => updatesRow().waitFor({ timeout: T })));
+  await check("the Updates row comes back when shown again", listReady().then(() => updatesRow().waitFor({ timeout: T })));
 
   if (errors.length) log(false, "no page errors", errors.join(" | "));
 } catch (err) {

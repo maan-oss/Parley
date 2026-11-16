@@ -113,7 +113,6 @@ export const ko: Translation<typeof en> = {
   "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "페이지를 찾을 수 없음",
   "notFound.title": "이 페이지가 없어요",
-  "notFound.text": "링크가 잘못되었거나 페이지가 옮겨졌을 수 있어요. 채팅은 그대로 있어요.",
   "notFound.home": "채팅으로 가기",
   "error.title": "문제가 생겼어요",
   "error.text": "Parley에서 이 화면을 보여드릴 수 없었어요. 메시지는 안전해요. 다시 시도해 보시고, 계속 같으면 페이지를 새로고침해 주세요.",

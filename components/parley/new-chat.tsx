@@ -8,7 +8,8 @@ import { ArrowLeft, ArrowRight, ContactRound, Megaphone, NotebookPen, ScanQrCode
 import { cn } from "@/lib/cn";
 import { browserRegion } from "@/lib/region";
 import { hueFor } from "@/lib/hues";
-import type { User } from "@/lib/types";
+import type { Id, State, User } from "@/lib/types";
+import { matchesQuery } from "@/lib/search-fold";
 import { findByNumbers, newGroup, openDirect } from "@/app/actions";
 import { isNativeShell } from "@/lib/native/files";
 import { phoneContacts, type PhoneContact } from "@/lib/native/contacts";
@@ -22,6 +23,7 @@ import { PhoneContactsSheet } from "./phone-contacts";
 import { QrCodeSheet } from "./qr-code";
 import { useI18n } from "./i18n";
 import { answered, failure, type Failure } from "@/lib/i18n/errors";
+import { goBack } from "./app-nav";
 
 function header(title: string, backLabel: string, onBack: () => void, right?: React.ReactNode) {
   return (
@@ -39,11 +41,11 @@ export function NewChatScreen({ mode }: { mode: "chat" | "group" | "broadcast" }
 
 // One of the ways to start something, above the people: its icon in a round metal mark the size of their pictures, so
 // the icons, the names and the words all line up down the page.
-const ACTION_ROW = "flex w-full items-center gap-3.5 px-4 py-2.5 text-start transition-colors hover:bg-foreground/[0.04] active:bg-foreground/[0.06] md:px-6";
+const ACTION_ROW = "group flex w-full items-center gap-3.5 px-4 py-2.5 text-start transition-colors hover:bg-foreground/[0.04] active:bg-foreground/[0.06] md:px-6";
 function Action({ icon: Icon, title, subtitle, href, onClick }: { icon: LucideIcon; title: string; subtitle?: string; href?: string; onClick?: () => void }) {
   const body = (
     <>
-      <span aria-hidden className="metal grid size-[46px] shrink-0 place-items-center rounded-full">
+      <span aria-hidden className="glass-strong grid size-[46px] shrink-0 place-items-center rounded-full text-foreground transition-[background-color,box-shadow] duration-200 group-hover:bg-foreground/[0.05]">
         <Icon size={20} strokeWidth={1.9} />
       </span>
       <span className="min-w-0 flex-1">
@@ -85,6 +87,19 @@ function Person({ u, trailing, onClick, index = 0 }: { u: User; trailing?: React
       )}
     </motion.li>
   );
+}
+
+// The people listed as contacts here: those you have a one-to-one chat with that you said yes to. A message request someone
+// sent (chat.screen), someone blocked either way and someone you deleted from your contacts aren't, though a search still
+// finds them.
+function contactIdsOf(state: Pick<State, "chats" | "blocked" | "removedContacts">): Set<Id> {
+  const out = new Set<Id>();
+  const removed = new Set(state.removedContacts ?? []);
+  for (const c of state.chats) {
+    if (c.kind !== "direct" || c.screen) continue;
+    for (const id of c.memberIds) if (!removed.has(id) && !state.blocked.includes(id)) out.add(id);
+  }
+  return out;
 }
 
 // The phone's contact list, where the browser offers it (the Contact Picker: Chrome on Android, at present). Nothing is read
@@ -154,11 +169,11 @@ function NewChat() {
   };
 
   const contacts = useMemo(() => {
-    const direct = new Set(state.chats.filter((c) => c.kind === "direct").flatMap((c) => c.memberIds));
+    const direct = contactIdsOf({ chats: state.chats, blocked: state.blocked, removedContacts: state.removedContacts });
     return Object.values(state.users)
-      .filter((u) => !u.isMe && direct.has(u.id) && u.name.toLowerCase().includes(q.toLowerCase()))
+      .filter((u) => !u.isMe && direct.has(u.id) && matchesQuery(q, u.name, u.handle, u.phone))
       .sort((a, b) => a.name.localeCompare(b.name));
-  }, [state.users, state.chats, q]);
+  }, [state.users, state.chats, state.blocked, state.removedContacts, q]);
 
   const contactIds = new Set(contacts.map((u) => u.id));
   const others = results.filter((u) => !contactIds.has(u.id));
@@ -169,26 +184,26 @@ function NewChat() {
     setOpening(null);
     if (!res.ok) return toast(errorText(res));
     await sync();
-    router.push(`/chats/${res.chatId}`);
+    router.replace(`/chats/${res.chatId}`);
   };
 
   return (
     <>
-      {header(t("chats.newChat"), t("common.back"), () => router.push("/chats"))}
+      {header(t("chats.newChat"), t("common.back"), () => goBack(router, "/chats"))}
       <div className="px-4 pb-3 md:px-6">
         <SearchField value={q} onChange={setQ} placeholder={t("chats.new.search")} />
       </div>
       <div className="edge-top min-h-0 flex-1 overflow-y-auto pb-28 md:pb-10">
         <div className="mb-2">
-          <Action icon={NotebookPen} title={t("chats.messageYourself")} subtitle={t("chats.messageYourselfHint")} onClick={() => open(state.me.id)} />
+          <Action icon={NotebookPen} title={t("chats.messageYourself")} onClick={() => open(state.me.id)} />
           <Action icon={Users} title={t("chats.menu.newGroup")} href="/new/group" />
-          <Action icon={ScanQrCode} title={t("chats.new.scanQr")} subtitle={t("chats.new.scanQrHint")} onClick={() => setScanning(true)} />
-          <Action icon={Megaphone} title={t("chats.menu.newBroadcast")} subtitle={t("chats.new.broadcastHint")} href="/new/broadcast" />
+          <Action icon={ScanQrCode} title={t("chats.new.scanQr")} onClick={() => setScanning(true)} />
+          <Action icon={Megaphone} title={t("chats.menu.newBroadcast")} href="/new/broadcast" />
           {canImport && (
             <Action
               icon={ContactRound}
               title={t("chats.new.fromContacts")}
-              subtitle={importing ? t("chats.new.importing") : t("chats.new.fromContactsHint")}
+              subtitle={importing ? t("chats.new.importing") : undefined}
               onClick={importFromContacts}
             />
           )}
@@ -226,7 +241,6 @@ function NewChat() {
                 ))}
               </ul>
             )}
-            <p className="px-8 pb-4 text-center text-[12.5px] leading-relaxed text-muted-foreground">{t("chats.new.importNote")}</p>
           </>
         )}
         {q.trim().length >= 2 || q.replace(/\D/g, "").length >= 4 ? (
@@ -244,7 +258,7 @@ function NewChat() {
         ) : (
           contacts.length === 0 && (
             <div className="px-8 py-12">
-              <Empty icon={UserPlus} art="contacts" title={t("chats.empty.action")} text={t("chats.new.emptyText")} />
+              <Empty compact icon={UserPlus} art="contacts" title={t("chats.empty.action")} />
             </div>
           )
         )}
@@ -278,11 +292,11 @@ function NewGroup() {
   const { results, searching } = useDirectory(q);
 
   const contacts = useMemo(() => {
-    const direct = new Set(state.chats.filter((c) => c.kind === "direct").flatMap((c) => c.memberIds));
+    const direct = contactIdsOf({ chats: state.chats, blocked: state.blocked, removedContacts: state.removedContacts });
     return Object.values(state.users)
-      .filter((u) => !u.isMe && direct.has(u.id) && u.name.toLowerCase().includes(q.toLowerCase()))
+      .filter((u) => !u.isMe && direct.has(u.id) && matchesQuery(q, u.name, u.handle, u.phone))
       .sort((a, b) => a.name.localeCompare(b.name));
-  }, [state.users, state.chats, q]);
+  }, [state.users, state.chats, state.blocked, state.removedContacts, q]);
   const contactIds = new Set(contacts.map((u) => u.id));
   const others = results.filter((u) => !contactIds.has(u.id) && !picked[u.id]);
   const pickedList = Object.values(picked);
@@ -328,7 +342,7 @@ function NewGroup() {
       setRefused({ chatId: res.chatId, chatName: name.trim(), refused: res.refused, canInvite: true });
       return;
     }
-    router.push(`/chats/${res.chatId}`);
+    router.replace(`/chats/${res.chatId}`);
   };
 
   if (step === 1) {
@@ -336,7 +350,7 @@ function NewGroup() {
     const unpickedOthers = others.filter((u) => !picked[u.id]);
     return (
       <div className="flex min-h-0 flex-1 flex-col">
-        {header(t("chats.menu.newGroup"), t("common.back"), () => router.push(community ? `/communities/${community.id}` : "/chats"), null)}
+        {header(t("chats.menu.newGroup"), t("common.back"), () => goBack(router, community ? `/communities/${community.id}` : "/chats"), null)}
         <div className="px-4 pb-3 md:px-6">
           <SearchField value={q} onChange={setQ} placeholder={t("chats.group.search")} />
         </div>
@@ -361,7 +375,7 @@ function NewGroup() {
             </>
           )}
           {contacts.length === 0 && q.trim().length < 2 && pickedList.length === 0 && (
-            <li><Empty icon={Users} art="contacts" title={t("chats.empty.action")} text={t("chats.group.hint")} /></li>
+            <li><Empty compact icon={Users} art="contacts" title={t("chats.empty.action")} /></li>
           )}
         </ul>
         <div className="flex shrink-0 items-center justify-between gap-3 border-t border-foreground/[0.08] bg-background/85 px-5 pt-3 pb-[calc(env(safe-area-inset-bottom)+12px)] backdrop-blur-xl md:px-7 md:pb-4">
@@ -411,7 +425,7 @@ function NewGroup() {
         onClose={() => {
           const id = refused?.chatId;
           setRefused(null);
-          if (id) router.push(`/chats/${id}`);
+          if (id) router.replace(`/chats/${id}`);
         }}
       />
     </>

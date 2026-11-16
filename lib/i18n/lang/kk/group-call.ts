@@ -69,7 +69,6 @@ export const kk: Translation<typeof en> = {
   "voiceChat.handsUp_other": "{count} қол көтерілген",
   "voiceChat.invite": "Сөйлеуге шақыру",
   "voiceChat.inviteName": "{name} адамын сөйлеуге шақыру",
-  "voiceChat.inviteSub": "Олардан сұралады. Өздері таңдағанша микрофоны өшірулі қалады.",
   "voiceChat.invited": "{name} адамынан сөйлеуді сұрадыңыз",
   "voiceChat.lower": "Қолды түсіру",
   "voiceChat.lowerName": "{name} қолын түсіру",
@@ -81,6 +80,5 @@ export const kk: Translation<typeof en> = {
   "voiceChat.captionsOff": "Тікелей субтитрлерді өшіру",
   "voiceChat.captionsPreparing": "Осы құрылғыда субтитрлер дайындалуда…",
   "voiceChat.captionsWaiting": "Адамдар айтқан сөздер осы жерде көрінеді.",
-  "voiceChat.captionsNote": "Осы құрылғыда жазылады. Қоңырау дыбысы ешқайда жіберілмейді.",
   "voiceChat.captionsUnavailable": "Тікелей субтитрлер бұл құрылғыда сіздің тіліңізде қолжетімсіз.",
 };

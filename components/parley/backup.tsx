@@ -68,9 +68,8 @@ export function BackupSheet({ open, onClose }: { open: boolean; onClose: () => v
   return (
     <Sheet open={open} onClose={onClose} title={t("settings.chatBackup.fileRow")}>
       <div className="flex flex-col gap-4 px-5 pt-0.5 pb-6">
-        <p className="text-[14px] leading-relaxed text-muted-foreground">{t("settings.backup.sub")}</p>
         <form onSubmit={save} className="glass flex flex-col gap-3 rounded-[22px] p-4">
-          <BackupHead icon={Download} title={t("settings.backup.saveTitle")} text={t("settings.backup.saveBody")} />
+          <BackupHead icon={Download} title={t("settings.backup.saveTitle")} />
           <input
             type="password"
             autoComplete="new-password"
@@ -94,7 +93,7 @@ export function BackupSheet({ open, onClose }: { open: boolean; onClose: () => v
           </Button>
         </form>
         <form onSubmit={restore} className="glass flex flex-col gap-3 rounded-[22px] p-4">
-          <BackupHead icon={Upload} title={t("settings.backup.restoreTitle")} text={t("settings.backup.restoreBody")} />
+          <BackupHead icon={Upload} title={t("settings.backup.restoreTitle")} />
           <label className="field flex h-14 cursor-pointer items-center gap-2.5 rounded-2xl px-4 text-[15px] transition-colors hover:bg-foreground/[0.03]">
             <FileUp size={16} className="shrink-0 text-muted-foreground" aria-hidden />
             <span className={cn("min-w-0 flex-1 truncate", !file && "text-muted-foreground")}>{file ? file.name : t("settings.backup.file")}</span>
@@ -125,15 +124,15 @@ export function BackupSheet({ open, onClose }: { open: boolean; onClose: () => v
 }
 
 // A section's heading in the backup sheet: its icon on a metal tile, its title, and what it does.
-function BackupHead({ icon: Icon, title, text }: { icon: LucideIcon; title: string; text: string }) {
+function BackupHead({ icon: Icon, title, text }: { icon: LucideIcon; title: string; text?: string }) {
   return (
-    <div className="flex items-start gap-3.5">
+    <div className={cn("flex gap-3.5", text ? "items-start" : "items-center")}>
       <span className="metal grid size-10 shrink-0 place-items-center rounded-[13px]">
         <Icon size={18} strokeWidth={1.9} aria-hidden />
       </span>
-      <div className="min-w-0 flex-1 pt-0.5">
+      <div className={cn("min-w-0 flex-1", text && "pt-0.5")}>
         <h3 className="text-[15.5px] leading-snug font-semibold">{title}</h3>
-        <p className="mt-0.5 text-[13.5px] leading-relaxed text-muted-foreground">{text}</p>
+        {text && <p className="mt-0.5 text-[13.5px] leading-relaxed text-muted-foreground">{text}</p>}
       </div>
     </div>
   );

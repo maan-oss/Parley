@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { ArrowLeft, FileText, FileUp, FileX, ImageOff, Lock, Trash2 } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { cn } from "@/lib/cn";
 import { chatDetails, listChats, loadMessages, mediaUrl, subscribeImports, type ChatDetails, type ImportSource, type StoredMessage } from "@/lib/import/store";
 import { clearImportedMedia, removeImportedChat } from "@/lib/import/vault";
@@ -13,19 +13,21 @@ import { ScrollPage } from "./shell";
 import { ImportPanel, useChatImport } from "./import-chats";
 import { ContactsFilePanel } from "./contacts-file";
 import { useI18n, useT } from "./i18n";
+import { goBack } from "./app-nav";
 
 // The chats brought in from other apps, kept on this device. The list opens one chat at a time; a chat reads
 // as it was in the export, and nothing in it is sent anywhere.
 
 const SOURCE: Record<ImportSource, string> = { whatsapp: "WhatsApp", telegram: "Telegram", messenger: "Messenger", instagram: "Instagram", imessage: "iMessage" };
 
-function back(router: ReturnType<typeof useRouter>) {
-  if (window.history.length > 1) router.back();
-  else router.push("/imports");
+function back(router: ReturnType<typeof useRouter>, parent = "/imports") {
+  goBack(router, parent);
 }
 
 export function ImportsScreen() {
   const router = useRouter();
+  // On a computer one imported chat opens beside this list (ChatsFrame), and its row stays lit.
+  const openId = /^\/imports\/([^/]+)/.exec(usePathname())?.[1];
   const t = useT();
   const flow = useChatImport();
   const [chats, setChats] = useState<ChatDetails[] | null>(null);
@@ -87,7 +89,7 @@ export function ImportsScreen() {
   return (
     <>
       <header className="flex items-center gap-1 ps-1.5 pe-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:gap-2 md:px-6 md:pt-6">
-        <IconButton label={t("common.back")} icon={ArrowLeft} mirror tone="ghost" onClick={() => back(router)} />
+        <IconButton label={t("common.back")} icon={ArrowLeft} mirror tone="ghost" onClick={() => back(router, "/settings/storage")} />
         <div className="min-w-0 flex-1">
           <h1 className="truncate text-[20px] leading-tight font-bold tracking-[-0.01em]">{t("settings.import.title")}</h1>
         </div>
@@ -96,7 +98,8 @@ export function ImportsScreen() {
         {chats === null ? (
           <Loading className="py-12" />
         ) : chats.length === 0 ? (
-          <Empty icon={FileUp} art="imports" title={t("settings.import.empty.title")} text={t("settings.import.empty.text")} />
+          // Small, so what the page is for (bringing chats in, just below) is in view without scrolling.
+          <Empty icon={FileUp} art="imports" title={t("settings.import.empty.title")} compact />
         ) : (
           <>
             {chats.some((c) => c.pending) && (
@@ -112,15 +115,15 @@ export function ImportsScreen() {
                 title={c.title}
                 subtitle={[t("settings.import.count", { count: c.messageCount }), SOURCE[c.source]].join(" · ")}
                 href={`/imports/${encodeURIComponent(c.id)}`}
+                active={!!openId && decodeURIComponent(openId) === c.id}
               />
             ))}
           </Group>
           </>
         )}
-        <section className="px-4 pt-6 md:px-6" aria-label={t("settings.import.row.title")}>
-          <div className="glass rounded-[22px] p-4">
-            <ImportPanel flow={flow} />
-          </div>
+        {/* The sources are cards of their own, so they sit on the page rather than in a card around them. */}
+        <section className="px-4 pt-4 md:px-6" aria-label={t("settings.import.row.title")}>
+          <ImportPanel flow={flow} />
         </section>
         <section className="px-4 pt-6 pb-2 md:px-6" aria-label={t("settings.import.contacts.title")}>
           <div className="glass rounded-[22px] p-4">
@@ -196,7 +199,8 @@ export function ImportedChatScreen({ id }: { id: string }) {
   return (
     <>
       <header className="flex items-center gap-1 ps-1.5 pe-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:gap-2 md:px-6 md:pt-6">
-        <IconButton label={t("common.back")} icon={ArrowLeft} mirror tone="ghost" onClick={() => back(router)} />
+        {/* Beside its list on a computer, the list is the way back. */}
+        <IconButton label={t("common.back")} icon={ArrowLeft} mirror tone="ghost" className="split:hidden" onClick={() => back(router)} />
         <div className="min-w-0 flex-1">
           <h1 dir="auto" className="truncate text-[20px] leading-tight font-bold tracking-[-0.01em]">
             {chat ? chat.title : t("settings.import.title")}
@@ -210,7 +214,7 @@ export function ImportedChatScreen({ id }: { id: string }) {
       </header>
       <ScrollPage>
         {chat === undefined && <Loading className="py-12" />}
-        {chat === null && <Empty icon={FileX} art="imports" title={t("settings.import.empty.title")} text={t("settings.import.empty.text")} />}
+        {chat === null && <Empty icon={FileX} art="imports" title={t("settings.import.empty.title")} />}
         {chat && (
           <>
             <p className="mx-5 mb-4 flex items-start gap-2.5 rounded-2xl bg-foreground/[0.04] px-3.5 py-2.5 text-[12.5px] leading-relaxed text-muted-foreground md:mx-4">

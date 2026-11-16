@@ -113,7 +113,6 @@ export const sv: Translation<typeof en> = {
   "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "Sidan hittades inte",
   "notFound.title": "Den här sidan finns inte här",
-  "notFound.text": "Länken kan vara trasig, eller så kan sidan ha flyttats. Era chattar finns kvar där ni lämnade dem.",
   "notFound.home": "Gå till chattarna",
   "error.title": "Något gick fel",
   "error.text": "Parley kunde inte visa den här skärmen. Era meddelanden är säkra. Försök igen, och om det fortsätter, ladda om sidan.",

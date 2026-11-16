@@ -2,7 +2,7 @@
 
 import { serverNow } from "@/lib/clock";
 import Link from "next/link";
-import { useAppRouter } from "./app-nav";
+import { goBack, useAppRouter } from "./app-nav";
 import { copyToClipboard } from "@/lib/clipboard";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
@@ -16,7 +16,7 @@ import type { BroadcastList, Chat, Id, Message, State, User } from "@/lib/types"
 import { broadcastContacts, openDirect } from "@/app/actions";
 import { useApp, uid, type SendInput, type UploadJob } from "./provider";
 import { answered, failure, type Failure } from "@/lib/i18n/errors";
-import { ActionMenu, Avatar, Button, Empty, Group, IconButton, Row, Sheet, spring, useIsDesktop, type MenuItem, Loading, Tick, ConfirmSheet } from "./ui";
+import { ActionMenu, Avatar, Button, CloseX, Empty, Group, IconButton, Row, Sheet, spring, useIsDesktop, type MenuItem, Loading, Tick, ConfirmSheet } from "./ui";
 import { SearchField } from "./pickers";
 import { Composer } from "./composer";
 import { MessageRow, previewBody } from "./messages";
@@ -157,7 +157,7 @@ export function NewBroadcast() {
   const [name, setName] = useState("");
   const { people } = useCandidates([]);
   const back = (
-    <IconButton label={t("common.back")} icon={ArrowLeft} mirror tone="ghost" onClick={() => (step === 2 ? setStep(1) : router.push("/chats"))} />
+    <IconButton label={t("common.back")} icon={ArrowLeft} mirror tone="ghost" onClick={() => (step === 2 ? setStep(1) : goBack(router, "/chats"))} />
   );
   const headerFor = (sub: string) => (
     <header className="flex items-center gap-1 ps-1.5 pe-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:gap-2 md:px-6 md:pt-6">
@@ -184,9 +184,10 @@ export function NewBroadcast() {
         {headerFor(t("groups.broadcast.pickedOf", { count: picked.length, max: BROADCAST_MAX }))}
         {people !== null && people.length === 0 ? (
           <Empty
+            compact
             icon={Users}
-            art="contacts" title={t("groups.broadcast.noContacts")}
-            text={t("groups.broadcast.noContactsText")}
+            art="contacts"
+            title={t("groups.broadcast.noContacts")}
             action={<Button onClick={() => router.push("/new/chat")}>{t("chats.empty.action")}</Button>}
           />
         ) : (
@@ -395,8 +396,8 @@ function useListUploads(listId: Id) {
 }
 
 export function BroadcastThread({ listId, className }: { listId: Id; className?: string }) {
-  const { state, act, toast } = useApp();
-  const { t, format: f, dir } = useI18n();
+  const { state, act, toast, sync } = useApp();
+  const { t, format: f, dir, errorText } = useI18n();
   const router = useAppRouter();
   const desktop = useIsDesktop();
   const list = state.broadcasts.find((b) => b.id === listId);
@@ -407,6 +408,15 @@ export function BroadcastThread({ listId, className }: { listId: Id; className?:
   const [viewer, setViewer] = useState<{ items: ViewerItem[]; start: number } | null>(null);
   const [menu, setMenu] = useState<{ x: number; y: number } | null>(null);
   const actions = useListActions(list);
+  // A contact card or a mention in a message sent to the list opens a chat with that person, as it does in any chat.
+  const openChatWith = async (id: Id) => {
+    const direct = state.chats.find((c) => c.kind === "direct" && c.memberIds.includes(id) && c.memberIds.length === 2);
+    if (direct) return router.push(`/chats/${direct.id}`);
+    const res = await answered(() => openDirect(id));
+    if (!res.ok) return toast(errorText(res));
+    await sync();
+    router.push(`/chats/${res.chatId}`);
+  };
   const scrollRef = useRef<HTMLDivElement>(null);
   const uploads = useListUploads(listId);
   const pending = uploads.pending;
@@ -470,7 +480,7 @@ export function BroadcastThread({ listId, className }: { listId: Id; className?:
   return (
     <section className={cn("flex min-h-0 min-w-0 flex-1 flex-col", className)} aria-label={t("groups.broadcast.label", { name: list.name })}>
       <header className="glass-strong relative z-20 flex items-center gap-2 border-b border-foreground/[0.06] px-2 pt-[calc(env(safe-area-inset-top)+8px)] pb-2 md:gap-3 md:px-4 md:py-2.5 md:pt-2.5">
-        <IconButton label={t("chats.backToChats")} icon={ArrowLeft} mirror tone="ghost" className="split:hidden" onClick={() => router.push("/chats")} />
+        <IconButton label={t("chats.backToChats")} icon={ArrowLeft} mirror tone="ghost" className="split:hidden" onClick={() => goBack(router, "/chats")} />
         <button onClick={() => router.push(`/chats/${list.id}/info`)} className="flex min-w-0 flex-1 items-center gap-3 rounded-2xl px-1.5 py-1 text-start transition-colors hover:bg-foreground/[0.04]" aria-label={t("groups.broadcast.info")}>
           <BroadcastAvatar size={desktop ? 40 : 38} />
           <span className="min-w-0 flex-1">
@@ -499,11 +509,7 @@ export function BroadcastThread({ listId, className }: { listId: Id; className?:
           </div>
 
           {shownMessages.length === 0 && (
-            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={spring} className="mx-auto mt-[8vh] flex max-w-[34ch] flex-col items-center gap-3 text-center">
-              <BroadcastAvatar size={64} />
-              <p className="text-[17px] font-semibold">{t("groups.broadcast.emptyTitle")}</p>
-              <p className="text-[14px] leading-relaxed text-muted-foreground">{t("groups.broadcast.emptyText")}</p>
-            </motion.div>
+            <Empty icon={Megaphone} art="broadcast" className="mt-[4vh]" title={t("groups.broadcast.emptyTitle")} text={t("groups.broadcast.emptyText")} />
           )}
 
           {shownMessages.map((m, i) => {
@@ -531,10 +537,11 @@ export function BroadcastThread({ listId, className }: { listId: Id; className?:
                   flash={false}
                   fresh={m.createdAt > nowAtMount}
                   onReply={() => {}}
+                  replyable={false}
                   onFocus={(x, y) => setFocus({ message: m, x, y })}
                   onJump={() => {}}
                   onOpenMedia={(items, index) => setViewer({ items, start: index })}
-                  onOpenContact={() => {}}
+                  onOpenContact={(id) => void openChatWith(id)}
                   quoted={null}
                   picking={false}
                   picked={false}
@@ -644,11 +651,14 @@ export function BroadcastInfo({ listId, className }: { listId: Id; className?: s
     >
       <header
         className={cn(
-          "sticky top-0 z-20 flex items-center gap-1 ps-1.5 pe-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-2 transition-[background-color,box-shadow] duration-200 md:gap-2 md:px-5 md:pt-4",
-          scrolled ? "bg-[color-mix(in_oklab,var(--background)_92%,transparent)] shadow-[0_1px_0_var(--glass-line)] backdrop-blur-xl" : "bg-transparent",
+          // As tall as the list's thread header beside it, with its line carrying on that header's line, as a contact's info is.
+          "sticky top-0 z-20 flex shrink-0 items-center gap-1 ps-1.5 pe-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-2 transition-[background-color,box-shadow] duration-200 md:h-[68px] md:gap-2 md:ps-2.5 md:pe-2 md:py-0",
+          scrolled ? "bg-(--surface) shadow-[0_1px_0_var(--glass-line)]" : "bg-transparent trio:bg-(--surface) trio:shadow-[0_1px_0_var(--glass-line)]",
         )}
       >
-        <IconButton label={t("groups.broadcast.backToList")} icon={ArrowLeft} mirror tone="ghost" onClick={() => router.push(`/chats/${list.id}`)} />
+        {/* As a chat's info: an arrow where it stands in for the list's thread, a close mark where it sits beside it. */}
+        <IconButton label={t("groups.broadcast.backToList")} icon={ArrowLeft} mirror tone="ghost" className="trio:hidden" onClick={() => router.push(`/chats/${list.id}`)} />
+        <CloseX label={t("groups.broadcast.backToList")} className="hidden size-10 trio:inline-flex" onClick={() => router.push(`/chats/${list.id}`)} />
         <h1 className="min-w-0 flex-1 truncate text-[17px] font-semibold tracking-tight">{t("groups.broadcast.info")}</h1>
       </header>
 
@@ -663,11 +673,6 @@ export function BroadcastInfo({ listId, className }: { listId: Id; className?: s
       </div>
 
       <div className="flex flex-col gap-5 px-4 md:px-5">
-        <p className="flex items-start gap-2.5 rounded-[20px] bg-foreground/[0.04] px-4 py-3 text-[13px] leading-relaxed text-muted-foreground">
-          <Megaphone size={15} className="mt-0.5 shrink-0" />
-          {t("groups.broadcast.infoNote")}
-        </p>
-
         <Group title={recipientsLabel(list, t)} className="mb-0">
           <Row icon={UserPlus} title={t("groups.broadcast.editRecipients")} onClick={actions.editRecipients} />
           {people.map((u) => (

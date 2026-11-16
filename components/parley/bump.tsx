@@ -82,7 +82,7 @@ export function BumpSheet() {
       {open && (
         <motion.div
           key="bump"
-          className="fixed inset-0 z-[85] flex items-stretch justify-center md:items-center md:bg-black/40 md:p-6 md:backdrop-blur-[3px]"
+          className="fixed inset-0 z-[85] flex items-stretch justify-center md:items-center md:bg-black/45 md:p-6"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}

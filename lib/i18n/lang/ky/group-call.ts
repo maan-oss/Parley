@@ -69,7 +69,6 @@ export const ky: Translation<typeof en> = {
   "voiceChat.handsUp_other": "{count} кол көтөрүлгөн",
   "voiceChat.invite": "Сүйлөөгө чакыруу",
   "voiceChat.inviteName": "{name} адамды сүйлөөгө чакыруу",
-  "voiceChat.inviteSub": "Алардан суралат. Өздөрү тандамайынча микрофону өчүк бойдон калат.",
   "voiceChat.invited": "{name} адамдан сүйлөө суралды",
   "voiceChat.lower": "Колду түшүрүү",
   "voiceChat.lowerName": "{name} колун түшүрүү",
@@ -81,6 +80,5 @@ export const ky: Translation<typeof en> = {
   "voiceChat.captionsOff": "Түз коштомо жазууларды өчүрүү",
   "voiceChat.captionsPreparing": "Бул түзмөктө коштомо жазуулар даярдалууда…",
   "voiceChat.captionsWaiting": "Адамдар айтканы ушул жерде көрүнөт.",
-  "voiceChat.captionsNote": "Бул түзмөктө жазылат. Чалуунун үнү эч жакка жөнөтүлбөйт.",
   "voiceChat.captionsUnavailable": "Түз коштомо жазуулар бул түзмөктө сиздин тилде жеткиликсиз.",
 };

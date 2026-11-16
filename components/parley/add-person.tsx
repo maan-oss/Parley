@@ -36,7 +36,6 @@ function AddForm({ chat, person, onClose, onAdd }: { chat: Chat; person: User; o
   const [span, setSpan] = useState<ShareSpan>("none");
   const [busy, setBusy] = useState(false);
   const [now] = useState(() => Date.now());
-  const first = person.name.split(" ")[0];
   // How many messages each span would share, as this device has them.
   const counts = useMemo(() => Object.fromEntries(SPANS.map((s) => [s.span, messagesInSpan(state, chat.id, s.span, now).length])) as Record<ShareSpan, number>, [state, chat.id, now]);
   const add = async () => {
@@ -77,7 +76,6 @@ function AddForm({ chat, person, onClose, onAdd }: { chat: Chat; person: User; o
             );
           })}
         </ul>
-        <p className="mt-2 px-1 text-[12.5px] leading-relaxed text-muted-foreground">{t("groups.share.note", { name: first })}</p>
       </section>
       <div className="grid grid-cols-2 gap-2.5">
         <Button variant="glass" onClick={onClose}>{t("common.cancel")}</Button>

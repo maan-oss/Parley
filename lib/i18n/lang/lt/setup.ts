@@ -7,6 +7,8 @@ export const lt: Translation<typeof en> = {
   "done.title": "Viskas paruošta, {name}.",
   "name.title": "Kaip žmonės turėtų jus vadinti?",
   "name.addPhoto": "Pridėti nuotrauką",
+  "name.greet": "Malonu susipažinti, {name}.",
+  "name.photoReason": "Pridėkite nuotrauką, kad žmonės žinotų, jog tai jūs.",
   "name.changePhoto": "Keisti nuotrauką",
   "alerts.title": "Gauti pranešimus?",
   "label": "Nustatyti Parley",

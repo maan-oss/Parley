@@ -225,7 +225,7 @@ function WhenForm({ preview, item, onDone, onSave }: { preview: ComposerPreview;
               className="glass min-h-[104px] w-full resize-none rounded-[18px] px-4 py-3 text-[15px] leading-relaxed outline-none placeholder:text-muted-foreground"
             />
             <div className="flex items-center justify-between gap-3 px-1">
-              <p className="text-[12.5px] text-muted-foreground">{item.media || item.poll ? t("channels.scheduled.keeps") : ""}</p>
+              <p className="text-[12.5px] text-muted-foreground">{item.media || item.poll ? undefined : ""}</p>
               <CharCount value={body} max={CHANNEL_POST_MAX} />
             </div>
           </div>
@@ -274,7 +274,6 @@ function WhenForm({ preview, item, onDone, onSave }: { preview: ComposerPreview;
         </div>
 
         <DateTimeCard value={at} min={now} max={now + CHANNEL_SCHEDULE_AHEAD_MS} onChange={setAt} />
-        <p className="text-[12.5px] leading-snug text-muted-foreground">{t("channels.scheduled.note")}</p>
       </div>
 
       <div className="sticky bottom-0 mt-auto flex flex-col gap-2 border-t border-foreground/[0.06] bg-[color-mix(in_oklab,var(--card)_86%,transparent)] px-5 pt-3 pb-4 backdrop-blur-xl">

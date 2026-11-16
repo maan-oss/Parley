@@ -17,14 +17,14 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type RefObject, type WheelEvent as ReactWheelEvent } from "react";
 import { Type, X, ZoomIn, ZoomOut } from "lucide-react";
-import { Send } from "./glyphs";
 import { cn } from "@/lib/cn";
 import { ANIMATED_STICKER_FPS, ANIMATED_STICKER_SECONDS } from "@/lib/gifs";
 import { STICKER_SIDE } from "@/lib/stickers";
 import type { ClipSource } from "@/lib/media/clip-frames";
 import { useI18n } from "./i18n";
 import { PickerSheet } from "./pickers";
-import { Button, Segmented, Spinner, Switch } from "./ui";
+import { AnimatePresence } from "motion/react";
+import { Button, Reveal, Segmented, Spinner, Switch } from "./ui";
 import { ClipTrimmer, type Stretch } from "./clip-trimmer";
 
 export interface MadeSticker {
@@ -201,13 +201,15 @@ function drawText(ctx: CanvasRenderingContext2D, text: StickerText, page: string
 
 // Draws the sticker into `out` (STICKER_SIDE square). `flat` is for a looping clip, which can't be see-through: the
 // rounded square fills to the frame's edge with no shadow, and the chat cuts it to shape.
-function render(out: HTMLCanvasElement, src: Source, v: View, shape: Shape, outline: boolean, text: StickerText | null, page: string, flat = false) {
+// `outline` is how much of the white outline shows, 0 to 1: it grows in and shrinks away rather than snapping.
+function render(out: HTMLCanvasElement, src: Source, v: View, shape: Shape, outline: number, text: StickerText | null, page: string, flat = false) {
   const ctx = out.getContext("2d");
   if (!ctx) return;
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.clearRect(0, 0, STICKER_SIDE, STICKER_SIDE);
+  const o = OUTLINE * outline;
   if (flat) {
-    ctx.fillStyle = outline ? "#ffffff" : "#000000";
+    ctx.fillStyle = outline >= 0.5 ? "#ffffff" : "#000000";
     ctx.fillRect(0, 0, STICKER_SIDE, STICKER_SIDE);
   }
   const photo = pad("a");
@@ -217,11 +219,11 @@ function render(out: HTMLCanvasElement, src: Source, v: View, shape: Shape, outl
     photo.globalCompositeOperation = "destination-in";
     place(photo, src.mask, v);
     photo.globalCompositeOperation = "source-over";
-    if (outline) {
+    if (outline > 0.01) {
       // The outline: the person's shape spread by OUTLINE in every direction, filled white.
       const ring = pad("b");
-      for (const r of [OUTLINE, OUTLINE * 0.55]) {
-        const n = r === OUTLINE ? 28 : 14;
+      for (const r of [o, o * 0.55]) {
+        const n = r === o ? 28 : 14;
         for (let k = 0; k < n; k++) {
           const a = (k / n) * Math.PI * 2;
           ring.drawImage(photo.canvas, Math.cos(a) * r, Math.sin(a) * r);
@@ -230,7 +232,10 @@ function render(out: HTMLCanvasElement, src: Source, v: View, shape: Shape, outl
       ring.globalCompositeOperation = "source-in";
       ring.fillStyle = "#fff";
       ring.fillRect(0, 0, STICKER_SIDE, STICKER_SIDE);
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, outline * 1.5);
       withShadow(ctx, () => ctx.drawImage(ring.canvas, 0, 0));
+      ctx.restore();
       ctx.drawImage(photo.canvas, 0, 0);
     } else {
       withShadow(ctx, () => ctx.drawImage(photo.canvas, 0, 0));
@@ -238,16 +243,18 @@ function render(out: HTMLCanvasElement, src: Source, v: View, shape: Shape, outl
   } else {
     // A rounded square of the photo, inside the outline when there is one.
     const radius = (STICKER_SIDE - MARGIN * 2) * CORNER;
-    const inset = outline ? MARGIN + OUTLINE : MARGIN;
-    roundedRect(photo, inset, outline ? radius - OUTLINE * 0.7 : radius);
+    roundedRect(photo, MARGIN + o, radius - o * 0.7);
     photo.clip();
     place(photo, src.image, v);
-    if (outline && !flat) {
+    if (outline > 0.01 && !flat) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, outline * 1.5);
       withShadow(ctx, () => {
         roundedRect(ctx, MARGIN, radius);
         ctx.fillStyle = "#fff";
         ctx.fill();
       });
+      ctx.restore();
       ctx.drawImage(photo.canvas, 0, 0);
     } else if (flat) {
       ctx.drawImage(photo.canvas, 0, 0);
@@ -359,6 +366,27 @@ function MakerBody({ file, onClose, onDone }: { file: File; onClose: () => void;
   const [view, setView] = useState<View>({ zoom: 1, x: 0, y: 0 });
   const [shape, setShape] = useState<Shape>("rounded");
   const [outline, setOutline] = useState(true);
+  // How much of the outline the preview shows: it eases to the switch's side over a quarter of a second.
+  const [outlineShown, setOutlineShown] = useState(1);
+  const outlineNow = useRef(1);
+  useEffect(() => {
+    const to = outline ? 1 : 0;
+    const from = outlineNow.current;
+    if (from === to) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const began = performance.now();
+    const ms = reduce ? 0 : 260;
+    let id = 0;
+    const step = (now: number) => {
+      const k = ms ? Math.min(1, (now - began) / ms) : 1;
+      const eased = 1 - Math.pow(1 - k, 3);
+      outlineNow.current = from + (to - from) * eased;
+      setOutlineShown(outlineNow.current);
+      if (k < 1) id = requestAnimationFrame(step);
+    };
+    id = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(id);
+  }, [outline]);
   const [text, setText] = useState<StickerText | null>(null);
   const [cutting, setCutting] = useState(false);
   const [note, setNote] = useState<string | null>(null);
@@ -374,9 +402,9 @@ function MakerBody({ file, onClose, onDone }: { file: File; onClose: () => void;
   // While a moving sticker is written, its frames are drawn by the writer alone.
   const encoding = useRef(false);
   // What the moving preview draws with, read on every frame, so a drag or a new word doesn't restart its playback.
-  const look = useRef({ view, outline, text, page });
+  const look = useRef({ view, outline: outlineShown, text, page });
   useEffect(() => {
-    look.current = { view, outline, text, page };
+    look.current = { view, outline: outlineShown, text, page };
   });
   const moving = !!clip;
 
@@ -445,14 +473,31 @@ function MakerBody({ file, onClose, onDone }: { file: File; onClose: () => void;
     };
   }, [file]);
 
+  // Rounded and Cut out cross over: the sticker as it was is copied over the frame and fades as the new shape is drawn under
+  // it, so a switch (and the person framed afresh) is seen to happen rather than jumping.
+  const ghost = useRef<HTMLCanvasElement>(null);
+  const drawnAs = `${shape}|${!!source?.mask}`;
+  const lastDrawnAs = useRef(drawnAs);
+  useLayoutEffect(() => {
+    if (lastDrawnAs.current === drawnAs) return;
+    lastDrawnAs.current = drawnAs;
+    const g = ghost.current;
+    const c = out.current;
+    const gx = g?.getContext("2d");
+    if (!g || !c || !gx || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    gx.clearRect(0, 0, g.width, g.height);
+    gx.drawImage(c, 0, 0);
+    g.animate([{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "scale(1.03)" }], { duration: 340, easing: "cubic-bezier(0.32, 0.72, 0, 1)", fill: "forwards" });
+  }, [drawnAs]);
+
   // A still sticker is drawn again whenever anything changes, at most once a frame. One that moves is drawn on every
   // frame from its clip, the stretch playing on a loop, until it is sent.
   useLayoutEffect(() => {
     const c = out.current;
     if (!c || !source || clip) return;
-    const id = requestAnimationFrame(() => render(c, source, view, shape, outline, text, page));
+    const id = requestAnimationFrame(() => render(c, source, view, shape, outlineShown, text, page));
     return () => cancelAnimationFrame(id);
-  }, [source, view, shape, outline, text, page, clip]);
+  }, [source, view, shape, outlineShown, text, page, clip]);
   const sending = busy !== null;
   useEffect(() => {
     const c = out.current;
@@ -585,7 +630,7 @@ function MakerBody({ file, onClose, onDone }: { file: File; onClose: () => void;
       const parts: Uint8Array[] = [];
       for (const [i, at] of times.entries()) {
         intoFrame(src.image, await from.frameAt(at), from);
-        render(c, src, view, "rounded", outline, text, page);
+        render(c, src, view, "rounded", outline ? 1 : 0, text, page);
         const blob = await toBlob(c, "image/webp", quality);
         const part = blob && blob.type === "image/webp" ? await webpFrame(blob) : null;
         if (!part) return null;
@@ -614,7 +659,7 @@ function MakerBody({ file, onClose, onDone }: { file: File; onClose: () => void;
     for (const [i, at] of times.entries()) {
       const shown = performance.now();
       intoFrame(src.image, await from.frameAt(at), from);
-      render(c, src, view, "rounded", outline, text, page, true);
+      render(c, src, view, "rounded", outline ? 1 : 0, text, page, true);
       setBusy((i + 1) / times.length);
       await new Promise((r) => setTimeout(r, Math.max(0, 1000 / ANIMATED_STICKER_FPS - (performance.now() - shown))));
     }
@@ -631,7 +676,7 @@ function MakerBody({ file, onClose, onDone }: { file: File; onClose: () => void;
     setNote(null);
     if (!clip) {
       setBusy(0);
-      render(c, source, view, shape, outline, text, page);
+      render(c, source, view, shape, outline ? 1 : 0, text, page);
       const blob = await exportSticker(c);
       setBusy(null);
       if (blob) onDone({ blob });
@@ -681,6 +726,7 @@ function MakerBody({ file, onClose, onDone }: { file: File; onClose: () => void;
       >
         {/* Sending, the new sticker flies from here to its place in the chat (lib/send-flight.ts). */}
         <canvas ref={out} data-flight-source="" width={STICKER_SIDE} height={STICKER_SIDE} className={cn("absolute inset-0 size-full transition-opacity duration-200", (!source || cutting) && "opacity-40")} />
+        <canvas ref={ghost} aria-hidden width={STICKER_SIDE} height={STICKER_SIDE} className="pointer-events-none absolute inset-0 size-full opacity-0" />
         {moving && (
           <span aria-hidden className="absolute start-2.5 top-2.5 rounded-full bg-black/50 px-2 py-0.5 text-[11px] font-semibold text-white backdrop-blur-sm">
             {t("thread.stickerMaker.moving")}
@@ -703,9 +749,7 @@ function MakerBody({ file, onClose, onDone }: { file: File; onClose: () => void;
         <ClipTrimmer duration={clip.duration} max={ANIMATED_STICKER_SECONDS} value={stretch} onChange={setStretch} frames={frames} playhead={() => live.current?.time() ?? null} />
       )}
 
-      <p className="text-center text-[12.5px] leading-snug text-muted-foreground">
-        {note ?? (moving ? t("thread.stickerMaker.hintMoving", { seconds: ANIMATED_STICKER_SECONDS }) : t("thread.stickerMaker.hint"))}
-      </p>
+      {note && <p className="text-center text-[12.5px] leading-snug text-muted-foreground">{note}</p>}
 
       <div className="flex items-center gap-2.5 px-1">
         <button type="button" aria-label={t("thread.stickerMaker.zoomOut")} disabled={!source || view.zoom <= minZoom + 0.001} onClick={() => update({ ...view, zoom: view.zoom / 1.2 })} className="hit-area relative grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/[0.06] hover:text-foreground disabled:opacity-35">
@@ -745,16 +789,23 @@ function MakerBody({ file, onClose, onDone }: { file: File; onClose: () => void;
         <Switch checked={outline} onChange={setOutline} label={t("thread.stickerMaker.outline")} />
       </div>
 
-      {text ? (
-        <TextTools text={text} page={page} inputRef={textField} onChange={setText} onRemove={() => setText(null)} />
-      ) : (
-        <Button variant="glass" className="w-full" disabled={!source} onClick={addText} data-sticker-add-text>
-          <Type size={17} strokeWidth={1.9} /> {t("media.editor.addText")}
-        </Button>
-      )}
+      {/* Add text opens into the words' own tools, and they fold back into the button when the words are taken off. */}
+      <AnimatePresence initial={false}>
+        {text ? (
+          <Reveal key="tools">
+            <TextTools text={text} page={page} inputRef={textField} onChange={setText} onRemove={() => setText(null)} />
+          </Reveal>
+        ) : (
+          <Reveal key="add">
+            <Button variant="glass" className="w-full" disabled={!source} onClick={addText} data-sticker-add-text>
+              <Type size={17} strokeWidth={1.9} /> {t("media.editor.addText")}
+            </Button>
+          </Reveal>
+        )}
+      </AnimatePresence>
 
       <Button className="mt-1 w-full" disabled={working} onClick={() => void send()} data-sticker-send>
-        <Send size={16} className="rtl:-scale-x-100" /> {t("thread.stickerMaker.send")}
+        {t("thread.stickerMaker.send")}
       </Button>
     </div>
   );

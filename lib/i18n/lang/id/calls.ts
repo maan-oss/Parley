@@ -145,6 +145,7 @@ export const id: Translation<typeof en> = {
   "waiting.note": "Menjawab akan mengakhiri panggilan Anda saat ini.",
   "waiting.noteJoin": "Bergabung akan mengakhiri panggilan Anda saat ini.",
   "start.call": "Panggil",
+  "start.more": "Cara lain untuk menelepon",
   "start.join": "Gabung ke panggilan",
   "start.select": "Pilih orang",
   "start.sendLink": "Kirim tautan panggilan",

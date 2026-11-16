@@ -71,7 +71,6 @@ export const ptPT: Translation<typeof en> = {
   "voiceChat.handsUp_many": "{count} de mãos levantadas",
   "voiceChat.invite": "Convidar a falar",
   "voiceChat.inviteName": "Convidar {name} a falar",
-  "voiceChat.inviteSub": "A pessoa é consultada. O microfone dela continua desligado até decidir.",
   "voiceChat.invited": "Convite para falar enviado a {name}",
   "voiceChat.lower": "Baixar a mão",
   "voiceChat.lowerName": "Baixar a mão de {name}",
@@ -83,6 +82,5 @@ export const ptPT: Translation<typeof en> = {
   "voiceChat.captionsOff": "Desativar legendas em direto",
   "voiceChat.captionsPreparing": "A preparar as legendas neste dispositivo…",
   "voiceChat.captionsWaiting": "O que as pessoas disserem aparecerá aqui.",
-  "voiceChat.captionsNote": "Escritas neste dispositivo. O áudio da chamada não é enviado para lado nenhum.",
   "voiceChat.captionsUnavailable": "As legendas em direto não estão disponíveis no seu idioma neste dispositivo.",
 };

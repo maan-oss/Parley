@@ -145,6 +145,7 @@ export const ml: Translation<typeof en> = {
   "waiting.note": "സ്വീകരിച്ചാൽ ഇപ്പോഴത്തെ കോൾ അവസാനിക്കും.",
   "waiting.noteJoin": "ചേർന്നാൽ ഇപ്പോഴത്തെ കോൾ അവസാനിക്കും.",
   "start.call": "വിളിക്കുക",
+  "start.more": "വിളിക്കാൻ കൂടുതൽ വഴികൾ",
   "start.join": "കോളിൽ ചേരുക",
   "start.select": "ആളുകളെ തിരഞ്ഞെടുക്കുക",
   "start.sendLink": "കോൾ ലിങ്ക് അയയ്ക്കുക",

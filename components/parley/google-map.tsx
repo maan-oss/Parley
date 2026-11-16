@@ -3,15 +3,14 @@
 // A Google map with one standard red pin, for location bubbles and the location sheet. Only rendered when a Maps key is
 // set (mapsEnabled); callers draw the drawn map (MapArt) otherwise. Also the place-name hooks: a spot's name from
 // Google's geocoder, in the reader's language, for the bubbles, the sheet and the chat list.
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import * as motion from "motion/react-m";
 import { cn } from "@/lib/cn";
-import { MAP_ID, boundsOf, mapsApi, mapsEnabled, placeNameFor, type GMap, type GMarker, type LatLng, type MapsApi } from "@/lib/google-maps";
-import type { Message } from "@/lib/types";
-import type { Translate } from "@/lib/i18n";
-import { placeLabel } from "./activity";
+import { MAP_ID, addressFor, boundsOf, mapsApi, mapsEnabled, mapsLink, type GMap, type GMarker, type LatLng, type MapsApi } from "@/lib/google-maps";
 import { useI18n } from "./i18n";
 import { useReduceMotion } from "./ui";
+import { PhotoPin, type PinPerson } from "./map-art";
 
 // Within this (about a centimetre) a map already sits where it should, so it is not moved again.
 const SAME = 1e-7;
@@ -32,6 +31,8 @@ function flagElement(): HTMLElement {
 // `movable`: the pin is fixed at the middle and the map moves under it (the pinned-spot mode); `onMoved` gets the middle
 // once the map stops. Otherwise the pin is a Google marker on `center`, which the map follows.
 // `to`: a live share's destination. Its flag is a second marker, and the map frames both instead of following `center`.
+// `who`: whose pin it is; their photo shows in it (PhotoPin) instead of Google's red pin.
+// The map fades in once its first tiles are drawn, over whatever is under it, so it never shows as a grey box filling in.
 export function GoogleMap({
   center,
   to = null,
@@ -39,6 +40,7 @@ export function GoogleMap({
   interactive = false,
   movable = false,
   dim = false,
+  who = null,
   onMoved,
 }: {
   center: LatLng;
@@ -47,6 +49,7 @@ export function GoogleMap({
   interactive?: boolean;
   movable?: boolean;
   dim?: boolean;
+  who?: PinPerson | null;
   onMoved?: (at: LatLng) => void;
 }) {
   const host = useRef<HTMLDivElement>(null);
@@ -56,6 +59,9 @@ export function GoogleMap({
   const [moving, setMoving] = useState(false);
   // Bumped once the map exists, so the destination's marker is placed then.
   const [ready, setReady] = useState(0);
+  const [painted, setPainted] = useState(false);
+  // The element a photo pin is drawn into, as the marker's content.
+  const [pinNode, setPinNode] = useState<HTMLElement | null>(null);
   const still = useReduceMotion();
   const { lat, lng } = center;
   const toLat = to?.lat ?? null;
@@ -68,7 +74,7 @@ export function GoogleMap({
 
   // Created once, with the mode it mounts in: a caller changes the mode by giving it a new key (remounting it).
   // The first position is the latest one by the time the API has loaded.
-  const [mode] = useState({ interactive, movable });
+  const [mode] = useState({ interactive, movable, photo: !!who });
   useEffect(() => {
     const el = host.current;
     if (!el || !mapsEnabled) return;
@@ -86,9 +92,12 @@ export function GoogleMap({
         clickableIcons: false,
         ...(mode.interactive ? {} : { draggable: false, disableDoubleClickZoom: true }),
       });
-      const marker = mode.movable ? null : new api.AdvancedMarkerElement({ map, position: latest.current });
+      const node = mode.photo ? document.createElement("div") : null;
+      const marker = mode.movable ? null : new api.AdvancedMarkerElement({ map, position: latest.current, ...(node ? { content: node } : {}) });
       view.current = { api, map, marker, flag: null };
       setReady((n) => n + 1);
+      if (node && !mode.movable) setPinNode(node);
+      map.addListener("tilesloaded", () => alive && setPainted(true));
       if (mode.movable) {
         map.addListener("dragstart", () => setMoving(true));
         map.addListener("idle", () => {
@@ -139,7 +148,8 @@ export function GoogleMap({
         className,
       )}
     >
-      <div ref={host} className="absolute inset-0" />
+      <div ref={host} className={cn("absolute inset-0 transition-opacity duration-300", painted ? "opacity-100" : "opacity-0")} />
+      {pinNode && createPortal(who ? <PhotoPin who={who} size={interactive ? 40 : 36} /> : <RedPin />, pinNode)}
       {movable && (
         <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-full">
           <motion.div animate={still ? undefined : { y: moving ? -12 : 0 }} transition={{ type: "spring", stiffness: 520, damping: 34 }}>
@@ -167,41 +177,47 @@ function RedPin() {
   );
 }
 
-// The name of a spot from Google's geocoder, in the reader's language. Undefined with no key or while it is looked up;
-// null once looked up when Google has no name for the spot.
-export function usePlaceName(at: LatLng | null): string | null | undefined {
+// "Open in Google Maps": the spot by its street address when Google has one (addressFor), else its coordinates. The address is
+// looked up as the pointer or a finger comes to the link; one still on its way when it is clicked opens a tab at once, which
+// goes to the address as soon as it is known (or to the coordinates, after a moment).
+export function MapsAnchor({ at, className, children, label }: { at: LatLng; className?: string; children: ReactNode; label?: string }) {
   const { lang } = useI18n();
-  const lat = at?.lat ?? null;
-  const lng = at?.lng ?? null;
-  const [found, setFound] = useState<{ key: string; name: string | null } | null>(null);
-  const key = mapsEnabled && lat !== null && lng !== null ? `${lang}|${lat.toFixed(5)},${(lng ?? 0).toFixed(5)}` : null;
-  useEffect(() => {
-    if (!key || lat === null || lng === null) return;
-    let alive = true;
-    placeNameFor({ lat, lng }, lang).then(
-      (name) => alive && setFound({ key, name }),
-      () => alive && setFound({ key, name: null }),
-    );
-    return () => {
-      alive = false;
+  const key = `${lang}|${at.lat.toFixed(5)},${at.lng.toFixed(5)}`;
+  const [address, setAddress] = useState<{ key: string; text: string | null } | null>(null);
+  const known = address?.key === key ? address.text : undefined;
+  const look = () => {
+    if (!mapsEnabled || known !== undefined) return;
+    void addressFor(at, lang).then((text) => setAddress({ key, text }));
+  };
+  const open = (e: MouseEvent<HTMLAnchorElement>) => {
+    if (!mapsEnabled || known !== undefined) return;
+    const tab = window.open("", "_blank");
+    // A browser that won't open a tab from here follows the link as it is, to the coordinates.
+    if (!tab) return;
+    e.preventDefault();
+    tab.opener = null;
+    let gone = false;
+    const go = (text: string | null) => {
+      if (gone) return;
+      gone = true;
+      tab.location.href = mapsLink(at, text);
     };
-  }, [key, lat, lng, lang]);
-  return key && found?.key === key ? found.name : undefined;
+    const late = window.setTimeout(() => go(null), 2500);
+    addressFor(at, lang).then(
+      (text) => {
+        window.clearTimeout(late);
+        setAddress({ key, text });
+        go(text);
+      },
+      () => go(null),
+    );
+  };
+  return (
+    <a href={mapsLink(at, known)} target="_blank" rel="noreferrer" aria-label={label} onPointerEnter={look} onTouchStart={look} onFocus={look} onClick={open} className={className}>
+      {children}
+    </a>
+  );
 }
 
-// A location message's point, when it is a pin or a finished share (a live share moves; it has no name here).
-export function locationPin(m: Message | undefined): LatLng | null {
-  if (!m || m.deleted || m.kind !== "location" || m.meta.live || m.meta.arrived) return null;
-  const { lat, lng } = m.meta;
-  return typeof lat === "number" && typeof lng === "number" ? { lat, lng } : null;
-}
-
-// Whether a pin's name is Parley's own default (sent without a name), which a reader may replace with the spot's name.
-export function isDefaultPlace(place: string | undefined): boolean {
-  return !place || place === "My current location";
-}
-
-// The name a location shows: the spot's name from Google when the message has no name of its own, else the words placeLabel gives.
-export function shownPlace(place: string | undefined, named: string | null | undefined, t: Translate): string {
-  return named && isDefaultPlace(place) ? named : placeLabel(place, t);
-}
+// Naming a spot lives in place-name.ts, so the chat list can use it without loading the map.
+export { isDefaultPlace, locationPin, shownPlace, usePlaceName } from "./place-name";

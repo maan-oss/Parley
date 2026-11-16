@@ -145,6 +145,7 @@ export const ga: Translation<typeof en> = {
   "waiting.note": "Má fhreagraíonn tú, críochnófar an glao ina bhfuil tú.",
   "waiting.noteJoin": "Má théann tú isteach, críochnófar an glao ina bhfuil tú.",
   "start.call": "Glaoigh",
+  "start.more": "Tuilleadh bealaí le glaoch",
   "start.join": "Téigh isteach sa ghlao",
   "start.select": "Roghnaigh daoine",
   "start.sendLink": "Seol nasc glao",

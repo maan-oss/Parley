@@ -378,6 +378,7 @@ export const nl: Translation<typeof en> = {
   "settings.statusListInvalid": "Die lijst met mensen is niet geldig.",
   "settings.nameEmpty": "Uw naam mag niet leeg zijn.",
   "status.cantShare": "Die update kon niet worden gedeeld.",
+  "status.audienceTooLarge": "Dat zijn te veel mensen om een update mee te delen.",
   "status.kindUnsupported": "Dat soort update wordt niet ondersteund.",
   "status.empty": "Schrijf iets om te delen.",
   "status.tooLong": "Die update is te lang.",
@@ -469,5 +470,6 @@ export const nl: Translation<typeof en> = {
   "profile.locked": "Dit apparaat kan uw profiel nog niet openen. Open Parley op een van uw andere apparaten en probeer het dan opnieuw.",
   "e2e.keyHeld": "Wacht: hun veiligheidsnummer is gewijzigd. Controleer het of kies “Toch verzenden”.",
   "auth.birthDateNeeded": "Vul je geboortedatum in om een account aan te maken.",
-  "auth.tooYoung": "Parley is bedoeld voor mensen van 13 jaar en ouder, dus dit account kan niet worden aangemaakt.",
+  "auth.tooYoung": "Je moet 13 jaar of ouder zijn om Parley te gebruiken.",
+  "groups.slowMode": "Langzame modus staat aan. Wacht even voordat je nog een bericht stuurt.",
 };

@@ -145,6 +145,7 @@ export const zhCN: Translation<typeof en> = {
   "waiting.note": "接听将结束你当前的通话。",
   "waiting.noteJoin": "加入将结束你当前的通话。",
   "start.call": "发起通话",
+  "start.more": "更多通话方式",
   "start.join": "加入通话",
   "start.select": "选择成员",
   "start.sendLink": "发送通话链接",

@@ -5,6 +5,7 @@ import { failure, type Failure } from "../i18n/errors";
 import { hueFor } from "../hues";
 import { removeMedia } from "./uploads";
 import { usersFor } from "./accounts";
+import { scopeMembersChanged } from "./statuses";
 import type { User } from "../types";
 import {
   CHANNEL_ADMINS_MAX,
@@ -403,13 +404,19 @@ export async function overviewFor(viewer: string): Promise<ChannelOverview> {
       ORDER BY COALESCE(lp.created_at, c.created_at) DESC`,
     [viewer],
   );
-  const discover = await all<InfoRow>(
-    `SELECT ${INFO} FROM channels c
+  // Recommended first: the channels that the people who follow what the viewer follows also follow, the most of them first.
+  // Someone who follows nothing yet gets the most followed, as before. Only counts are read: no one's follows are named.
+  const discover = await all<InfoRow & { fans: number }>(
+    `WITH mine AS (SELECT channel_id FROM channel_follows WHERE user_id = ?),
+          peers AS (SELECT DISTINCT user_id FROM channel_follows WHERE channel_id IN (SELECT channel_id FROM mine) AND user_id <> ?)
+     SELECT ${INFO},
+            (SELECT COUNT(*) FROM channel_follows x WHERE x.channel_id = c.id AND x.user_id IN (SELECT user_id FROM peers)) AS fans
+       FROM channels c
       WHERE c.visibility = 'discoverable'
         AND NOT EXISTS (SELECT 1 FROM channel_follows f WHERE f.channel_id = c.id AND f.user_id = ?)
-      ORDER BY followers DESC, c.created_at DESC
+      ORDER BY fans DESC, followers DESC, c.created_at DESC
       LIMIT ${DISCOVER_LIMIT}`,
-    [viewer],
+    [viewer, viewer, viewer],
   );
   return {
     following: followed.map((r): FollowedChannel => {
@@ -445,6 +452,15 @@ export async function viewFor(viewer: string, channelId: string): Promise<Channe
   };
 }
 
+// The channels this person owns or runs: the ones they may share a status update with, to their followers.
+export async function postingChannelsFor(viewer: string): Promise<{ id: string; name: string; hue: number }[]> {
+  const rows = await all<{ id: string; name: string; hue: number | string }>(
+    "SELECT c.id, c.name, c.hue FROM channels c WHERE c.owner_id = ? OR EXISTS (SELECT 1 FROM channel_admins a WHERE a.channel_id = c.id AND a.user_id = ?) ORDER BY c.name",
+    [viewer, viewer],
+  );
+  return rows.map((r) => ({ id: r.id, name: r.name, hue: Number(r.hue) }));
+}
+
 // Follows or unfollows a channel. The owner always follows their own channel, so they can't unfollow it. An admin who
 // unfollows stops being one.
 export async function setFollow(viewer: string, channelId: string, follow: boolean): Promise<Result> {
@@ -458,13 +474,19 @@ export async function setFollow(viewer: string, channelId: string, follow: boole
       "INSERT INTO channel_follows (channel_id, user_id, muted, seen_at, created_at) VALUES (?, ?, FALSE, ?, ?) ON CONFLICT (channel_id, user_id) DO NOTHING",
       [channelId, viewer, now, now],
     );
-    if (changes > 0) await countDay(channelId, "follows", 1, now);
+    if (changes > 0) {
+      await countDay(channelId, "follows", 1, now);
+      await scopeMembersChanged("channel", channelId, [viewer], []);
+    }
     return { ok: true };
   }
   if (channel.owner_id === viewer) return failure("channels.ownerCannotUnfollow");
   const { changes } = await run("DELETE FROM channel_follows WHERE channel_id = ? AND user_id = ?", [channelId, viewer]);
   await run("DELETE FROM channel_admins WHERE channel_id = ? AND user_id = ?", [channelId, viewer]);
-  if (changes > 0) await countDay(channelId, "unfollows");
+  if (changes > 0) {
+    await countDay(channelId, "unfollows");
+    await scopeMembersChanged("channel", channelId, [], [viewer]);
+  }
   return { ok: true };
 }
 

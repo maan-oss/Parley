@@ -145,6 +145,7 @@ export const kk: Translation<typeof en> = {
   "waiting.note": "Жауап берсеңіз, қазіргі қоңырауыңыз аяқталады.",
   "waiting.noteJoin": "Қосылсаңыз, қазіргі қоңырауыңыз аяқталады.",
   "start.call": "Қоңырау шалу",
+  "start.more": "Қоңырау шалудың басқа тәсілдері",
   "start.join": "Қоңырауға қосылу",
   "start.select": "Адамдарды таңдау",
   "start.sendLink": "Қоңырау сілтемесін жіберу",

@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { answered } from "@/lib/i18n/errors";
-import { useAppRouter } from "./app-nav";
+import { goBack, useAppRouter } from "./app-nav";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import {
-  X, ArrowLeft, AtSign, FolderInput, CalendarClock, Zap, EllipsisVertical, Bell, BellOff, Copy, Download, Eraser, Eye, Flag, Globe, Hand, Image as ImageIcon, ImageDown, Images, Link2, Mic, Lock, LockOpen, LogOut, Phone, Server, Plus, QrCode, RotateCw, Search, Share2, Star, Timer, Trash2, UserCheck, UserX, Wallpaper, Users, FileText, Pencil, SlidersHorizontal, MessageCircle, ShieldCheck, ShieldOff, UserMinus, Languages, UserPlus, Heart, Tag, Tags, BellRing, ChevronDown, Radio, type LucideIcon,
+  ArrowLeft, AtSign, FolderInput, CalendarClock, Zap, EllipsisVertical, Bell, BellOff, Copy, Download, Share, Eraser, Eye, EyeOff, Pin, PinOff, Flag, Globe, Image as ImageIcon, ImageDown, Images, Link2, Mic, Lock, LockOpen, Palette, LogOut, Phone, Server, Plus, QrCode, RotateCw, Search, Share2, Star, Timer, Trash2, UserCheck, UserX, Wallpaper, Users, FileText, Pencil, SlidersHorizontal, MessageCircle, ShieldCheck, ShieldOff, UserMinus, Languages, UserPlus, Heart, Tag, Tags, BellRing, ChevronDown, Radio, type LucideIcon,
 } from "lucide-react";
 import { LiveNowSheet, liveNowLine, useLiveSharesIn } from "./live-now";
 import { Send } from "./glyphs";
@@ -31,9 +31,11 @@ import { inviteLinkOf, inviteText, isEncryptedGroup, keyEnvelopeForPeople } from
 import { GROUP_DESCRIPTION_MAX, GROUP_NAME_MAX, mayInGroup } from "@/lib/groups";
 import type { Chat, Id, Message, State, User } from "@/lib/types";
 import { useApp } from "./provider";
-import { Avatar, ActionMenu, Button, Empty, Group, IconButton, Row, Segmented, SectionLabel, Sheet, Switch, spring, useNow, type MenuItem, Tick, ConfirmSheet } from "./ui";
+import { Avatar, ActionMenu, CloseX, Button, Empty, Group, IconButton, Row, Segmented, Sheet, Switch, spring, useNow, type MenuItem, ConfirmSheet } from "./ui";
+import { openChatWithFlight } from "./chat-morph";
+import { StarredList } from "./starred";
 import { SafetyNumberSheet } from "./safety-number";
-import { ContactSheet, ForwardSheet, PickerSheet, SearchField, WallpaperSheet, disappearingLength, wallpaperName } from "./pickers";
+import { ContactSheet, DisappearingSheet, ForwardSheet, PickerSheet, SearchField, WallpaperSheet, disappearingLength, wallpaperName } from "./pickers";
 import { bubbleName } from "./theme-bubbles";
 import { retrySealedImage } from "./sealed-retry";
 import { chatBubble } from "@/lib/bubbles";
@@ -43,10 +45,12 @@ import { VoiceNote, mediaItems } from "./messages";
 import { rememberServerAnswer, translationTarget } from "./translation";
 import { partnerOf } from "./thread";
 import { ScheduleSheet } from "./schedule";
-import { EditablePhoto, bannerTone } from "./profile-photo";
+import { EditableBanner, EditablePhoto, bannerTone } from "./profile-photo";
+import { BannerToneSheet } from "./banner-tone-sheet";
 import { PinSheet, useChatDecisions, useMuteToggle } from "./chat-controls";
 import { AddToFolderSheet } from "./folders";
-import { LabelChatSheet, LabelDot } from "./labels";
+import { LabelDot } from "./labels";
+import { LabelChatSheet } from "./label-sheets";
 import { BusinessDetails, BusinessPill } from "./business-view";
 import { LockGate } from "./chat-sheets";
 import { GroupPermissionsSheet, GroupTextSheet, RefusedSheet, permissionsSummary, type RefusedResult } from "./group-admin";
@@ -79,6 +83,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
   const [wall, setWall] = useState(false);
   const [addOpen, setAddOpen] = useState(false);
   const [viewer, setViewer] = useState<{ items: ViewerItem[]; start: number } | null>(null);
+  const [starredOpen, setStarredOpen] = useState(false);
   const [more, setMore] = useState<{ x: number; y: number } | null>(null);
   const [confirm, setConfirm] = useState<null | { title: string; body: string; label: string; danger?: boolean; run: () => void }>(null);
   const [editText, setEditText] = useState<null | "name" | "description">(null);
@@ -99,6 +104,9 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
   const [invite, setInvite] = useState<string | null>(null);
   const [translating, setTranslating] = useState(false);
   const [bannerOpen, setBannerOpen] = useState(false);
+  const [toneOpen, setToneOpen] = useState(false);
+  // Opens the banner's photo picker from the colour sheet's upload tile (EditableBanner sets it).
+  const bannerPick = useRef<(() => void) | null>(null);
   // The person picked to add, while "Add Ben?" (with Share recent messages) asks.
   const [addTarget, setAddTarget] = useState<User | null>(null);
   const [notifyOpen, setNotifyOpen] = useState(false);
@@ -161,6 +169,8 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
   // Message yourself shares your own card.
   const shareUser: User | undefined = partner ?? (selfChat ? state.me : undefined);
   const blocked = !!partner && state.blocked.includes(partner.id);
+  // Taken off the contacts (Delete contact): the chat stays, and they see only what is shown to everyone.
+  const removed = !!partner && (state.removedContacts ?? []).includes(partner.id);
   const messages: Message[] = state.messages[chat.id] ?? [];
   const photoMessages = messages.filter((m) => (m.kind === "image" || m.kind === "album") && !m.deleted);
   const photos = photoMessages.flatMap((m) => mediaItems(m, state.users[m.senderId]?.name ?? t("common.unknown"), lang));
@@ -184,7 +194,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
     const tag = tags[u.id];
     const body = (
       <>
-        <Avatar name={u.name} hue={u.hue} photo={u.photo} size={42} online={u.online} />
+        <Avatar name={u.name} hue={u.hue} photo={u.photo} size={42} online={u.online} lead />
         <span className="min-w-0 flex-1">
           <span className="block truncate text-[15.5px] font-medium"><bdi>{u.isMe ? t("common.you") : u.name}</bdi></span>
           <span className="flex min-w-0 items-center gap-1.5 text-[13px] text-muted-foreground">
@@ -238,8 +248,10 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
   const canExport = !chat.advancedPrivacy;
   const first = partner?.name.split(" ")[0] ?? chat.name;
   const language = nativeName(translationTarget(state));
-  // A person's banner, as their privacy lets this viewer see it. A group has none: its band takes the group's colour.
-  const banner = partner?.banner || (selfChat ? state.me.banner : "") || "";
+  // A person's banner, as their privacy lets this viewer see it. A group's is its own banner picture, and its band takes the
+  // group's colour unless the group has chosen one (chat.bannerHue).
+  const banner = isGroup ? chat.banner ?? "" : partner?.banner || (selfChat ? state.me.banner : "") || "";
+  const bandHue = isGroup ? chat.bannerHue ?? chat.hue : chat.hue;
   // This chat's labels, when this person runs a business (labels.tsx).
   const chatLabels = (state.labels ?? []).filter((l) => l.chatIds.includes(chat.id));
 
@@ -260,10 +272,18 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
   };
 
   const menu: MenuItem[] = [
+    // The chat's own place in the list, as its row's menu has it: pinned, read or not, and a shortcut.
+    { key: "pin", label: chat.pinned ? t("chats.row.unpin") : t("chats.row.pin"), icon: chat.pinned ? PinOff : Pin, onSelect: () => act({ type: "chat", chatId: chat.id, patch: { pinned: !chat.pinned } }) },
+    {
+      key: "read",
+      label: chat.unread ? t("chats.row.markRead") : t("chats.row.markUnread"),
+      icon: chat.unread ? Eye : EyeOff,
+      onSelect: () => (chat.unread ? act({ type: "read", chatId: chat.id }) : act({ type: "chat", chatId: chat.id, patch: { unread: 1 } })),
+    },
     { key: "shortcut", label: isShortcut ? t("chats.shortcut.remove") : t("chats.shortcut.add"), icon: Zap, onSelect: toggleShortcut },
     ...(shareUser ? [{ key: "share", label: t("info.share.contact"), icon: QrCode, onSelect: () => setSharing(true) }] : []),
     ...(canInvite ? [{ key: "invite", label: t("groups.invite.title"), icon: Link2, onSelect: () => void openInvite() }] : []),
-    ...(canExport ? [{ key: "export", label: t("info.export"), icon: Download, onSelect: () => decisions.exportChat(chat) }] : []),
+    ...(canExport ? [{ key: "export", label: t("info.export"), icon: Share, onSelect: () => decisions.exportChat(chat) }] : []),
     ...(chat.locked || chat.exited ? [] : [{ key: "folder", label: t("chats.folders.addTo"), icon: FolderInput, onSelect: () => setFolderOpen(true) }]),
     ...(state.me.business && !chat.locked && !chat.exited ? [{ key: "labels", label: t("chats.labels.menu"), icon: Tags, onSelect: () => setLabelOpen(true) }] : []),
     { key: "clear", label: t("info.clear.action"), icon: Eraser, danger: true, divider: true, onSelect: () => decisions.clear(chat) },
@@ -399,7 +419,8 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
   const title = isGroup ? (chat.kind === "announcement" ? t("info.channelInfo") : t("info.groupInfo")) : t("info.contactInfo");
 
   const mediaCount = photos.length + docs.length + links.length + voices.length;
-  const strip = photos.slice(-10).reverse();
+  // The four latest, as WhatsApp shows them; the rest are a tap away in the gallery.
+  const strip = photos.slice(-4).reverse();
   const disappearingOn = chat.disappearing !== "off";
 
   return (
@@ -412,40 +433,69 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
           something is beneath it (no frosted glass: nothing shows through it, and nothing is blurred on every frame). */}
       <header
         className={cn(
-          "sticky top-0 z-20 flex items-center gap-1 ps-1.5 pe-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-2 transition-[background-color,box-shadow] duration-200 md:gap-2 md:px-5 md:pt-4",
-          scrolled ? "bg-(--surface) shadow-[0_1px_0_var(--glass-line)]" : "bg-transparent",
+          // On a computer it is exactly as tall as the chat's header beside it, so the two lines under them meet as one.
+          "sticky top-0 z-20 flex shrink-0 items-center gap-1 ps-1.5 pe-1.5 pt-[calc(env(safe-area-inset-top)+10px)] pb-2 transition-[background-color,box-shadow] duration-200 md:h-[68px] md:ps-2.5 md:pe-2 md:py-0",
+          // Beside the chat its line is always there, carrying on the chat header's line.
+          scrolled ? "bg-(--surface) shadow-[0_1px_0_var(--glass-line)]" : "bg-transparent trio:bg-(--surface) trio:shadow-[0_1px_0_var(--glass-line)]",
         )}
       >
         {/* Back to the chat: an arrow where the info stands in for the chat, a close where it sits beside it. */}
-        <IconButton label={t("info.backToChat")} icon={ArrowLeft} mirror tone="ghost" className="trio:hidden" onClick={() => router.push(`/chats/${chat.id}`)} />
-        <IconButton label={t("info.backToChat")} icon={X} tone="ghost" className="hidden trio:inline-flex" onClick={() => router.push(`/chats/${chat.id}`)} />
-        <h1 className="min-w-0 flex-1 truncate text-[17px] font-semibold tracking-tight">{title}</h1>
+        <IconButton
+          label={t("info.backToChat")}
+          icon={ArrowLeft}
+          mirror
+          tone="ghost"
+          className="trio:hidden"
+          onClick={() => openChatWithFlight(document.querySelector<HTMLElement>(`[data-info-avatar="${chat.id}"]`), chat.id, () => goBack(router, `/chats/${chat.id}`), matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.reduceMotion === "true")}
+        />
+        {/* Beside the chat: a bare close mark at the top corner, and the title straight after it. */}
+        <CloseX label={t("info.backToChat")} className="hidden size-10 trio:inline-flex" onClick={() => goBack(router, `/chats/${chat.id}`)} />
+        <h1 className="min-w-0 flex-1 truncate text-[18px] font-bold tracking-[-0.01em]">{title}</h1>
         <IconButton label={t("common.more")} icon={EllipsisVertical} tone="ghost" onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); setMore({ x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 }); }} />
       </header>
 
       {/* The banner band across the top, with the photo over its lower edge: the person's banner when they have one
-          (tap to see it whole), the chat's own colour otherwise. */}
+          (tap to see it whole), the chat's own colour otherwise. Whoever may edit a group's info changes its banner from the
+          band, and its colour from the band's menu. */}
       <div className="px-4 pt-1 md:px-5">
-        <motion.div
-          initial={{ opacity: 0, y: 6 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={spring}
-          className="relative aspect-[3/1] w-full overflow-hidden rounded-[24px] shadow-[inset_0_0_0_1px_var(--glass-line)]"
-          style={banner ? undefined : { background: bannerTone(chat.hue) }}
-          data-info-banner={banner ? "photo" : "tone"}
-        >
-          {banner && (
-            <button type="button" onClick={() => setBannerOpen(true)} aria-label={t("info.bannerView", { name: shareUser?.name ?? chat.name })} className="focus-inset block size-full">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={banner} alt="" className="size-full object-cover" draggable={false} />
-            </button>
-          )}
-          <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/[0.12] to-transparent" />
-        </motion.div>
+        {isGroup && canEditPhoto ? (
+          <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={spring} data-info-banner={banner ? "photo" : "tone"}>
+            <EditableBanner
+              name={chat.name}
+              hue={bandHue}
+              banner={banner}
+              seal={isEncryptedGroup(chat)}
+              // A group's banner goes up as an encrypted file for an encrypted group (lib/e2e/group.ts), as its photo does.
+              onSave={(src) => {
+                act({ type: "chatBanner", chatId: chat.id, src });
+                toast(src ? t("settings.profile.bannerUpdated") : t("settings.profile.bannerRemoved"));
+              }}
+              extra={[{ key: "colour", label: t("info.banner.colour"), icon: Palette, onSelect: () => setToneOpen(true) }]}
+              pickRef={bannerPick}
+            />
+          </motion.div>
+        ) : (
+          <motion.div
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={spring}
+            className="relative aspect-[3/1] w-full overflow-hidden rounded-[24px] shadow-[inset_0_0_0_1px_var(--glass-line)]"
+            style={banner ? undefined : { background: bannerTone(bandHue) }}
+            data-info-banner={banner ? "photo" : "tone"}
+          >
+            {banner && (
+              <button type="button" onClick={() => setBannerOpen(true)} aria-label={t("info.bannerView", { name: shareUser?.name ?? chat.name })} className="focus-inset block size-full">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={banner} alt="" className="size-full object-cover" draggable={false} />
+              </button>
+            )}
+            <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/[0.12] to-transparent" />
+          </motion.div>
+        )}
       </div>
 
       <div className="-mt-[52px] flex flex-col items-center gap-1.5 px-6 pb-6 text-center md:-mt-[56px]">
-        <div className="relative rounded-full ring-[5px] ring-background">
+        <div data-info-avatar={chat.id} className="relative rounded-full ring-[5px] ring-background">
           <EditablePhoto
             still
             name={chat.name}
@@ -521,7 +571,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
             ) : chat.descriptionCipher ? null : (
               // A description sealed to the group that this device hasn't opened yet is not "none": offering to add one
               // here would write over it. Nothing is offered until it opens.
-              <Row icon={Plus} title={t("info.description.add")} subtitle={t("info.description.addHint")} chevron={false} onClick={() => setEditText("description")} />
+              <Row icon={Plus} title={t("info.description.add")} chevron={false} onClick={() => setEditText("description")} />
             )}
           </Group>
         )}
@@ -539,19 +589,33 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
 
         {/* Media, links and documents: a row that opens the gallery, a tab for each kind, and the latest photos. */}
         <Group className="mb-0">
-          <div>
+          {/* One block: the row and the photos under it light up together on hover, and a press between the photos opens the
+              gallery as the row does, so the block never shows half lit. */}
+          <div className={cn("transition-colors duration-fast", strip.length > 0 && "hover:bg-foreground/[0.04] has-[button:active]:bg-foreground/[0.07]")} data-media-block>
             {/* The row opens the gallery, whose tabs split media, links, documents and audio; under it, the latest photos.
                 With nothing shared yet, the row says so, as Starred messages does. */}
-            <Row icon={Images} title={t("info.media.title")} value={mediaCount > 0 ? format.number(mediaCount) : t("info.starredNone")} onClick={() => setGallery("media")} />
+            <Row
+              icon={Images}
+              title={t("info.media.title")}
+              value={mediaCount > 0 ? format.number(mediaCount) : t("info.starredNone")}
+              onClick={() => setGallery("media")}
+              className={strip.length > 0 ? "hover:bg-transparent active:bg-transparent" : undefined}
+            />
             {strip.length > 0 && (
-              <div className="no-scrollbar flex gap-2 overflow-x-auto px-4 pt-0.5 pb-3.5" role="list" aria-label={t("info.media.tabMedia")}>
+              // The latest photos start where the row's words start, on the same line as the rule under them.
+              <div
+                className="grid cursor-pointer grid-cols-4 gap-2 ps-[52px] pe-4 pt-0.5 pb-3.5"
+                role="list"
+                aria-label={t("info.media.tabMedia")}
+                onClick={(e) => e.target === e.currentTarget && setGallery("media")}
+              >
                 {strip.map((p) => (
                   <button
                     key={p.key}
                     role="listitem"
                     onClick={() => setViewer({ items: photos, start: photos.findIndex((x) => x.key === p.key) })}
                     data-photo={gallery ? undefined : p.key}
-                    className="size-[76px] shrink-0 overflow-hidden rounded-[14px] bg-foreground/[0.06] transition-[filter] duration-150 active:brightness-90 md:size-[72px]"
+                    className="aspect-square overflow-hidden rounded-[14px] bg-foreground/[0.06] transition-[filter,transform] duration-150 hover:brightness-95 active:scale-[0.97]"
                     aria-label={t("media.openPhoto")}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -561,7 +625,8 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
               </div>
             )}
           </div>
-          <Row icon={Star} title={t("chats.starred")} value={starred.length ? format.number(starred.length) : t("info.starredNone")} href={`/starred?chat=${chat.id}`} />
+          {/* Opens over the info in a sheet, as Media, links and docs does. */}
+          <Row icon={Star} title={t("chats.starred")} value={starred.length ? format.number(starred.length) : t("info.starredNone")} onClick={() => setStarredOpen(true)} />
         </Group>
 
         {/* How this chat behaves for you: each row a name, a switch and one line saying what it does. */}
@@ -570,22 +635,20 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
             <Row
               icon={Heart}
               title={t("chats.favorites.rowTitle")}
-              subtitle={<OneLine>{t("chats.favorites.rowHint")}</OneLine>}
               trailing={<Switch checked={isFavorite(state, chat)} onChange={() => toggleFavorite(chat)} label={t("chats.favorites.rowTitle")} />}
               chevron={false}
               onClick={() => toggleFavorite(chat)}
             />
           )}
+          {/* No switch: the row says how it is now, and opens the choices, Off among them. */}
           <Row
             icon={muted ? BellOff : Bell}
             title={t("info.mute.title")}
-            subtitle={<OneLine>{now !== null && muted ? muteSummary(chat, now, lang) : t("info.mute.offHint")}</OneLine>}
-            trailing={<Switch checked={muted} onChange={() => mute.toggle(chat)} label={t("info.mute.title")} />}
-            chevron={false}
-            onClick={() => mute.toggle(chat)}
+            subtitle={now !== null && muted ? <OneLine>{muteSummary(chat, now, lang)}</OneLine> : undefined}
+            onClick={() => mute.choose(chat)}
           />
           {!chat.locked && !chat.exited && (
-            <Row icon={FolderInput} title={t("chats.folders.addTo")} subtitle={<OneLine>{t("chats.folders.addToRow")}</OneLine>} onClick={() => setFolderOpen(true)} />
+            <Row icon={FolderInput} title={t("chats.folders.addTo")} onClick={() => setFolderOpen(true)} />
           )}
           {/* A business's own labels on this chat (labels.tsx). Only the business sees them. */}
           {state.me.business && !chat.locked && !chat.exited && (
@@ -616,26 +679,14 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
           <Row
             icon={Timer}
             title={t("thread.disappearing.title")}
-            subtitle={<OneLine>{disappearingOn ? t("info.disappearing.rowOn", { length: disappearingLength(chat.disappearing as Exclude<Chat["disappearing"], "off">, locale) }) : t("thread.disappearing.offHint")}</OneLine>}
-            trailing={
-              <Switch
-                checked={disappearingOn}
-                label={t("thread.disappearing.title")}
-                onChange={(on) => {
-                  if (on) return setDis(true);
-                  act({ type: "chat", chatId: chat.id, patch: { disappearing: "off" } });
-                  toast(t("thread.disappearing.offToast"));
-                }}
-              />
-            }
-            chevron={false}
+            subtitle={disappearingOn ? <OneLine>{t("info.disappearing.rowOn", { length: disappearingLength(chat.disappearing as Exclude<Chat["disappearing"], "off">, locale) })}</OneLine> : undefined}
             onClick={() => setDis(true)}
           />
           {!selfChat && (
             <Row
               icon={Languages}
               title={t("meet.translate.autoTitle")}
-              subtitle={<OneLine>{t("info.translate.rowHint", { language })}</OneLine>}
+              subtitle={chat.autoTranslate ? <OneLine>{language}</OneLine> : undefined}
               trailing={<Switch checked={!!chat.autoTranslate} onChange={(v) => act({ type: "chat", chatId: chat.id, patch: { autoTranslate: v } })} label={t("meet.translate.autoTitle")} />}
               chevron={false}
               onClick={() => setTranslating(true)}
@@ -645,11 +696,10 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
         </Group>
 
         <Group title={t("info.section.privacy")} className="mb-0">
-          {chat.kind === "direct" && partner && <Row icon={ShieldCheck} title={t("info.encryption.title")} subtitle={<OneLine>{t("info.encryption.subtitle")}</OneLine>} onClick={() => setSafety(true)} />}
+          {chat.kind === "direct" && partner && <Row icon={ShieldCheck} title={t("info.encryption.title")} onClick={() => setSafety(true)} />}
           <Row
             icon={chat.locked ? Lock : LockOpen}
             title={t("info.lock.title")}
-            subtitle={<OneLine>{chat.locked ? t("info.lock.onHint") : t("info.lock.offHint")}</OneLine>}
             trailing={<Switch checked={chat.locked} onChange={() => void toggleLock()} label={t("info.lock.title")} />}
             chevron={false}
             onClick={() => void toggleLock()}
@@ -657,7 +707,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
           <Row
             icon={ShieldOff}
             title={t("info.privacy.name")}
-            subtitle={<OneLine>{!canSetPrivacy && chat.kind !== "direct" ? t("info.privacy.adminsOnly") : chat.advancedPrivacy ? t("info.privacy.onShort") : t("info.privacy.offShort")}</OneLine>}
+            subtitle={!canSetPrivacy && chat.kind !== "direct" ? <OneLine>{t("info.privacy.adminsOnly")}</OneLine> : undefined}
             trailing={<Switch checked={!!chat.advancedPrivacy} disabled={!canSetPrivacy} onChange={(v) => act({ type: "chatPrivacy", chatId: chat.id, value: v })} label={t("info.privacy.name")} />}
             chevron={false}
             onClick={canSetPrivacy ? () => act({ type: "chatPrivacy", chatId: chat.id, value: !chat.advancedPrivacy }) : undefined}
@@ -666,26 +716,25 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
             <Row
               icon={UserCheck}
               title={t("info.joinApproval.title")}
-              subtitle={<OneLine>{chat.joinApproval ? t("info.joinApproval.onHint") : t("info.joinApproval.offHint")}</OneLine>}
               trailing={<Switch checked={!!chat.joinApproval} onChange={(v) => act({ type: "joinApproval", chatId: chat.id, value: v })} label={t("info.joinApproval.title")} />}
               chevron={false}
               onClick={() => act({ type: "joinApproval", chatId: chat.id, value: !chat.joinApproval })}
             />
           )}
-          {amAdmin && chat.kind === "group" && chat.joinApproval && <Row icon={UserPlus} title={t("info.requests.title")} subtitle={<OneLine>{t("info.requests.hint")}</OneLine>} onClick={() => setRequestsOpen(true)} />}
+          {amAdmin && chat.kind === "group" && chat.joinApproval && <Row icon={UserPlus} title={t("info.requests.title")} onClick={() => setRequestsOpen(true)} />}
           {amAdmin && chat.kind === "group" && <Row icon={SlidersHorizontal} title={t("info.permissions")} subtitle={<OneLine>{permissionsSummary(chat, t)}</OneLine>} onClick={() => setRulesOpen(true)} />}
         </Group>
 
         {/* Sharing: a person's card with its QR code, or a group's invite link; and the chat as a text file. */}
         {(shareUser || canInvite || canExport) && (
           <Group title={t("info.share.section")} className="mb-0">
-            {shareUser && <Row icon={QrCode} title={t("info.share.contact")} subtitle={<OneLine>{selfChat ? t("info.share.selfHint") : t("info.share.contactHint", { name: first })}</OneLine>} onClick={() => setSharing(true)} />}
-            {canInvite && <Row icon={Link2} title={t("groups.invite.title")} subtitle={<OneLine>{t("groups.invite.subtitle")}</OneLine>} onClick={() => void openInvite()} />}
+            {shareUser && <Row icon={QrCode} title={t("info.share.contact")} onClick={() => setSharing(true)} />}
+            {canInvite && <Row icon={Link2} title={t("groups.invite.title")} onClick={() => void openInvite()} />}
             {/* Eases in and out, so the rows below move smoothly when it appears or goes. */}
             <AnimatePresence initial={false}>
               {canExport && (
                 <motion.div key="export" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={spring} className="overflow-hidden">
-                  <Row icon={Download} title={t("info.export")} subtitle={<OneLine>{t("info.export.hint")}</OneLine>} onClick={() => decisions.exportChat(chat)} />
+                  <Row icon={Share} title={t("info.export")} onClick={() => decisions.exportChat(chat)} />
                 </motion.div>
               )}
             </AnimatePresence>
@@ -695,8 +744,6 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
         {isGroup && (
           <Group
             title={t("info.members", { count: chat.kind === "announcement" ? channelCount : members.length })}
-            // A member of a community's announcements sees its admins only, as in WhatsApp (chatOps in lib/server/engine.ts).
-            note={chat.kind === "announcement" && channelCount > members.length ? t("info.channelMembersHidden") : undefined}
             className="mb-0"
           >
             {/* Your own member tag: a short label beside your name in this group, sealed with the group's key. */}
@@ -704,7 +751,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
               <Row
                 icon={Tag}
                 title={t("groups.tags.yours")}
-                subtitle={<OneLine>{tags[state.me.id] ? <bdi>{tags[state.me.id]}</bdi> : t("groups.tags.addHint")}</OneLine>}
+                subtitle={tags[state.me.id] ? <OneLine><bdi>{tags[state.me.id]}</bdi></OneLine> : undefined}
                 onClick={() => setTagFor(state.me.id)}
               />
             )}
@@ -713,7 +760,6 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
               <Row
                 icon={Users}
                 title={t("info.membersSeeAll", { count: members.length })}
-                subtitle={<OneLine>{t("info.membersSeeAllHint")}</OneLine>}
                 onClick={() => setAllMembers(true)}
               />
             )}
@@ -723,7 +769,18 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
         {/* The groups you're both in, newest first, as WhatsApp lists them on a contact; and a new group with them. */}
         {partner && !selfChat && (
           <Group title={commonGroups.length ? t("info.common.title", { count: commonGroups.length }) : t("info.common.none")} className="mb-0">
-            {!blocked && <Row icon={Users} title={t("info.common.create", { name: first })} onClick={() => router.push(`/new/group?with=${encodeURIComponent(partner.id)}`)} />}
+            {/* Its mark is as wide as the groups' pictures under it, so all their names start on one line. */}
+            {!blocked && (
+              <Row
+                leading={
+                  <span data-row-avatar className="grid size-[42px] shrink-0 place-items-center rounded-full bg-foreground/[0.07]">
+                    <Users size={20} strokeWidth={1.8} />
+                  </span>
+                }
+                title={t("info.common.create", { name: first })}
+                onClick={() => router.push(`/new/group?with=${encodeURIComponent(partner.id)}`)}
+              />
+            )}
             {(allCommon ? commonGroups : commonGroups.slice(0, 4)).map((g) => (
               <Link
                 key={g.id}
@@ -731,7 +788,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
                 data-common-group={g.id}
                 className="focus-inset flex min-h-[60px] items-center gap-3.5 px-4 py-2.5 transition-colors hover:bg-foreground/[0.04] active:bg-foreground/[0.07]"
               >
-                <Avatar name={g.name} hue={g.hue} photo={g.photo} size={42} />
+                <Avatar name={g.name} hue={g.hue} photo={g.photo} size={42} lead />
                 <span className="min-w-0 flex-1">
                   <span dir="auto" className="block truncate text-start text-[15.5px] font-medium">{g.name}</span>
                   <span className="block truncate text-[13px] text-muted-foreground">{commonLine(g)}</span>
@@ -750,6 +807,22 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
         {/* What can't be undone comes last, in red. Each one asks first what the person wants, with what each choice does. */}
         <Group className="mb-0">
           {isGroup && !chat.exited && <Row icon={LogOut} title={t("info.exit.action")} danger chevron={false} onClick={() => decisions.exit(chat)} />}
+          {chat.kind === "direct" && partner && !selfChat && !blocked && (
+            <Row
+              icon={removed ? UserPlus : UserMinus}
+              title={removed ? t("info.contact.add") : t("info.contact.delete")}
+              danger={!removed}
+              chevron={false}
+              onClick={() => {
+                const change = (value: boolean) => {
+                  act({ type: "removeContact", userId: partner.id, value });
+                  toast(t(value ? "info.contact.deleted" : "info.contact.added", { name: first }));
+                };
+                if (removed) return change(false);
+                setConfirm({ title: t("info.contact.deleteTitle", { name: partner.name }), body: t("info.contact.deleteBody"), label: t("info.contact.delete"), danger: true, run: () => change(true) });
+              }}
+            />
+          )}
           {chat.kind === "direct" && partner && (
             <Row
               icon={blocked ? UserCheck : UserX}
@@ -770,6 +843,11 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
       </div>
 
       <MediaSheet tab={gallery} onClose={() => setGallery(null)} photos={photos} photoDates={photoDates} docs={docs} voices={voices} state={state} links={links} onOpenPhoto={(start) => setViewer({ items: photos, start })} />
+      <Sheet open={starredOpen} onClose={() => setStarredOpen(false)} title={t("chats.starred")} className="md:max-w-[560px]">
+        <div className="pb-5">
+          <StarredList chatId={chat.id} onOpen={() => setStarredOpen(false)} />
+        </div>
+      </Sheet>
       <ScheduleSheet open={scheduling} onClose={() => setScheduling(false)} presetUserId={partner?.id} />
       <DisappearingSheet open={dis} onClose={() => setDis(false)} chat={chat} />
       <TranslateSheet open={translating} onClose={() => setTranslating(false)} chat={chat} language={language} />
@@ -801,7 +879,6 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
         label={t("groups.tags.label")}
         initial={tags[tagFor ?? ""] ?? ""}
         max={MEMBER_TAG_MAX}
-        hint={t("groups.tags.hint")}
         preview={tagFor ? { name: state.users[tagFor]?.name ?? "", hue: state.users[tagFor]?.hue ?? 0, photo: state.users[tagFor]?.photo ?? "" } : undefined}
         onSave={(text) => void saveTag(tagFor, text)}
       />
@@ -821,7 +898,6 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
         initial={chat.name}
         max={GROUP_NAME_MAX}
         required
-        hint={t("info.nameHint")}
         preview={{ name: chat.name, hue: chat.hue, photo: chat.photo }}
         onSave={(name) => {
           act({ type: "groupInfo", chatId: chat.id, patch: { name }, message: null });
@@ -836,7 +912,6 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
         initial={chat.description}
         max={GROUP_DESCRIPTION_MAX}
         multiline
-        hint={t("info.descriptionHint")}
         preview={{ name: chat.name, hue: chat.hue, photo: chat.photo }}
         onSave={(description) => {
           act({ type: "groupInfo", chatId: chat.id, patch: { description }, message: null });
@@ -848,6 +923,22 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
       <AnimatePresence>
         <JoinRequestsSheet open={requestsOpen} onClose={() => setRequestsOpen(false)} chat={chat} />
         {viewer && <PhotoViewer key={viewer.items[viewer.start]?.key} items={viewer.items} start={viewer.start} onClose={() => setViewer(null)} canSave={!chat.advancedPrivacy} />}
+        {isGroup && (
+          <BannerToneSheet
+            open={toneOpen}
+            onClose={() => setToneOpen(false)}
+            current={chat.bannerHue ?? null}
+            onPick={(hue) => {
+              setToneOpen(false);
+              act({ type: "chatTone", chatId: chat.id, hue });
+            }}
+            // The picker opens inside the tap, as a browser asks, and the sheet goes as the crop screen comes up.
+            onUpload={() => {
+              bannerPick.current?.();
+              setToneOpen(false);
+            }}
+          />
+        )}
         {bannerOpen && banner && (
           <PhotoViewer key={`banner-${banner}`} items={[{ key: `banner-${banner}`, src: banner, w: 1500, h: 500, caption: shareUser?.name ?? chat.name }]} onClose={() => setBannerOpen(false)} canSave={false} />
         )}
@@ -863,8 +954,8 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
         onClose={() => setPinAsk(null)}
         title={t("info.lock.createTitle")}
         steps={[
-          { key: "pin", title: t("info.lock.choose"), hint: t("info.lock.chooseHint") },
-          { key: "again", title: t("info.lock.again"), hint: t("info.lock.againHint"), confirms: "pin" },
+          { key: "pin", title: t("info.lock.choose") },
+          { key: "again", title: t("info.lock.again"), confirms: "pin" },
         ]}
         submitLabel={t("info.lock.lockAction")}
         onSubmit={async ({ pin }) => {
@@ -894,63 +985,6 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
 // ----- Disappearing messages -----
 
 // How long new messages stay: off, a day, a week or three months. The current one is ticked; a tap sets it.
-function DisappearingSheet({ open, onClose, chat }: { open: boolean; onClose: () => void; chat: Chat }) {
-  const { act, toast } = useApp();
-  const { t, locale } = useI18n();
-  const options: { value: Chat["disappearing"]; label: string; hint: string }[] = [
-    { value: "24h", label: disappearingLength("24h", locale), hint: t("thread.disappearing.dayHint") },
-    { value: "7d", label: disappearingLength("7d", locale), hint: t("thread.disappearing.weekHint") },
-    { value: "90d", label: disappearingLength("90d", locale), hint: t("thread.disappearing.monthsHint") },
-    { value: "off", label: t("thread.disappearing.off"), hint: t("thread.disappearing.offHint") },
-  ];
-  const pick = (value: Chat["disappearing"], label: string) => {
-    if (value !== chat.disappearing) {
-      act({ type: "chat", chatId: chat.id, patch: { disappearing: value } });
-      toast(value === "off" ? t("thread.disappearing.offToast") : t("thread.disappearing.onToast", { length: label }));
-    }
-    onClose();
-  };
-  return (
-    <Sheet open={open} onClose={onClose} title={t("thread.disappearing.title")}>
-      <div className="flex flex-col gap-4 px-5 pt-0.5 pb-6">
-        <div className="flex items-center gap-3.5">
-          <span className="metal grid size-12 shrink-0 place-items-center rounded-full shadow-[0_14px_28px_-16px_rgb(0_0_0/0.6)]">
-            <Timer size={21} strokeWidth={1.8} />
-          </span>
-          <p className="text-[14px] leading-relaxed text-muted-foreground">{t("info.disappearing.lead")}</p>
-        </div>
-        <div role="radiogroup" aria-label={t("thread.disappearing.title")} className="glass divide-y divide-foreground/[0.07] overflow-hidden rounded-[22px]">
-          {options.map((o) => {
-            const on = chat.disappearing === o.value;
-            return (
-              <button
-                key={o.value}
-                type="button"
-                role="radio"
-                aria-checked={on}
-                onClick={() => pick(o.value, o.label)}
-                className={cn("focus-inset flex w-full items-center gap-3.5 px-4 py-3.5 text-start transition-colors duration-fast hover:bg-foreground/[0.04]", on && "bg-foreground/[0.05]")}
-              >
-                <span className="min-w-0 flex-1">
-                  <span className="block text-[15px] leading-snug font-medium">{o.label}</span>
-                  <span className="mt-0.5 block text-[13px] leading-snug text-muted-foreground">{o.hint}</span>
-                </span>
-                <span aria-hidden className={cn("grid size-[22px] shrink-0 place-items-center rounded-full border-[1.5px] transition-[background-color,border-color] duration-fast", on ? "metal border-transparent" : "border-foreground/25")}>
-                  <Tick on={on} size={12} strokeWidth={3} />
-                </span>
-              </button>
-            );
-          })}
-        </div>
-        <p className="flex items-start gap-2 px-1 text-[12.5px] leading-relaxed text-muted-foreground">
-          <Timer size={14} className="mt-[3px] shrink-0" aria-hidden />
-          {t("thread.disappearing.note")}
-        </p>
-      </div>
-    </Sheet>
-  );
-}
-
 // ----- Translation -----
 
 // Translating this chat: the switch for new messages, the language they come out in (from Meet people), whether Parley's
@@ -966,45 +1000,21 @@ function TranslateSheet({ open, onClose, chat, language }: { open: boolean; onCl
     rememberServerAnswer(chat.id, v);
     act({ type: "chat", chatId: chat.id, patch: { serverTranslate: v } });
   };
-  const tips: { icon: LucideIcon; text: string }[] = [
-    { icon: Hand, text: t("info.translate.tipOne") },
-    { icon: Eye, text: t("info.translate.tipOriginal") },
-    { icon: ShieldCheck, text: t("info.translate.tipDevice") },
-  ];
   return (
     <Sheet open={open} onClose={onClose} title={t("info.translate.title")}>
       <div className="flex flex-col gap-4 px-5 pt-0.5 pb-6">
-        <div className="flex items-center gap-3.5">
-          <span className="metal grid size-12 shrink-0 place-items-center rounded-full shadow-[0_14px_28px_-16px_rgb(0_0_0/0.6)]">
-            <Languages size={21} strokeWidth={1.8} />
-          </span>
-          <p className="text-[14px] leading-relaxed text-muted-foreground">{t("info.translate.lead", { language })}</p>
-        </div>
         <Group className="mb-0">
-          <Row icon={Languages} title={t("meet.translate.autoTitle")} subtitle={<OneLine>{on ? t("info.translate.onHint", { language }) : t("info.translate.offHint")}</OneLine>} trailing={<Switch checked={on} onChange={toggle} label={t("meet.translate.autoTitle")} />} chevron={false} onClick={() => toggle(!on)} />
-          <Row icon={Globe} title={t("info.translate.into")} subtitle={<OneLine>{t("info.translate.intoHint")}</OneLine>} value={language} href="/settings/meet" />
+          <Row icon={Languages} title={t("meet.translate.autoTitle")} trailing={<Switch checked={on} onChange={toggle} label={t("meet.translate.autoTitle")} />} chevron={false} onClick={() => toggle(!on)} />
+          <Row icon={Globe} title={t("info.translate.into")} value={language} href="/settings/meet" />
           <Row
             icon={Server}
             title={t("info.translate.server")}
-            subtitle={server === true ? t("info.translate.serverOn") : server === false ? t("info.translate.serverOff") : t("info.translate.serverAsk")}
+            subtitle={server === true ? t("info.translate.serverOn") : undefined}
             trailing={<Switch checked={server === true} onChange={toggleServer} label={t("info.translate.server")} />}
             chevron={false}
             onClick={() => toggleServer(server !== true)}
           />
         </Group>
-        <section aria-labelledby="translate-tips">
-          <SectionLabel id="translate-tips" className="px-1">{t("info.translate.tipsTitle")}</SectionLabel>
-          <ul role="list" className="flex flex-col gap-2.5 px-1">
-            {tips.map((tip) => (
-              <li key={tip.text} className="flex items-start gap-3 text-[13.5px] leading-relaxed text-muted-foreground">
-                <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-[9px] bg-foreground/[0.06] text-foreground/75">
-                  <tip.icon size={15} strokeWidth={1.8} />
-                </span>
-                {tip.text}
-              </li>
-            ))}
-          </ul>
-        </section>
       </div>
     </Sheet>
   );
@@ -1019,11 +1029,10 @@ function ShareTile({ icon: Icon, label, onClick, disabled, mirror }: { icon: Luc
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="glass flex min-w-0 flex-col items-center gap-1.5 rounded-[20px] px-1.5 py-3 text-[12.5px] font-medium transition-[transform,background-color] duration-fast hover:bg-foreground/[0.04] active:scale-95 disabled:opacity-40"
+      // The same tile as the info's own actions (Audio, Video, Search): the mark and its name, one size for all.
+      className="glass flex min-h-[76px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-[20px] px-1.5 py-3 text-[13px] font-medium transition-[transform,background-color] duration-fast hover:bg-foreground/[0.04] active:scale-[0.97] disabled:opacity-40"
     >
-      <span className="metal grid size-9 place-items-center rounded-full">
-        <Icon size={16} strokeWidth={1.9} className={mirror ? "rtl:-scale-x-100" : undefined} />
-      </span>
+      <Icon size={20} strokeWidth={1.8} className={mirror ? "rtl:-scale-x-100" : undefined} />
       <span className="line-clamp-2 max-w-full text-center leading-tight">{label}</span>
     </button>
   );
@@ -1055,22 +1064,21 @@ function ShareContactBody({ user }: { user: User }) {
   return (
     <div className="flex min-w-0 flex-col gap-4 px-5 pt-0.5 pb-6">
       <div className="glass w-full min-w-0 overflow-hidden rounded-[26px] pb-5">
-        <div className="relative h-16 w-full" style={user.banner ? undefined : { background: bannerTone(user.hue) }}>
+        <div className="relative h-[84px] w-full" style={user.banner ? undefined : { background: bannerTone(user.hue) }}>
           {user.banner && (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={user.banner} alt="" className="size-full object-cover" draggable={false} />
           )}
         </div>
-        <div className="-mt-8 flex flex-col items-center px-5 text-center">
+        <div className="-mt-10 flex flex-col items-center px-5 text-center">
           <span className="rounded-full ring-4 ring-(--card)">
-            <Avatar name={user.name} hue={user.hue} photo={user.photo} size={60} />
+            <Avatar name={user.name} hue={user.hue} photo={user.photo} size={72} />
           </span>
           <p className="mt-2 max-w-full truncate text-[17px] font-semibold tracking-tight" dir="auto">{user.name}</p>
           <p className="text-[13px] text-muted-foreground"><bdi dir="ltr">@{user.handle}</bdi></p>
-          <div className="mt-3.5 w-[min(200px,54vw)] rounded-[22px] p-1.5 shadow-[0_18px_40px_-22px_rgb(0_0_0/0.55)] ring-1 ring-foreground/10" data-share-qr>
+          <div className="mt-4 w-[min(212px,56vw)] rounded-[22px] p-1.5 shadow-[0_18px_40px_-22px_rgb(0_0_0/0.55)] ring-1 ring-foreground/10" data-share-qr>
             <QrPlate value={url} label={t("info.share.qr", { name: user.name })} center={<Avatar name={user.name} hue={user.hue} photo={user.photo} size={40} className="!size-full" />} />
           </div>
-          <p className="mt-3 max-w-[30ch] text-[12.5px] leading-relaxed text-muted-foreground">{t("info.share.scan", { name: first })}</p>
         </div>
       </div>
 
@@ -1150,7 +1158,6 @@ function InviteBody({ chat, url, onUrl }: { chat: Chat; url: string; onUrl: (url
         <div className="mt-3.5 grid w-[min(200px,54vw)] place-items-center rounded-[22px] p-1.5 shadow-[0_18px_40px_-22px_rgb(0_0_0/0.55)] ring-1 ring-foreground/10" data-invite-qr>
           <QrPlate value={url} label={t("groups.invite.qr", { name: chat.name })} center={<Avatar name={chat.name} hue={chat.hue} photo={chat.photo} size={40} className="!size-full" />} />
         </div>
-        <p className="mt-3 max-w-[30ch] text-[12.5px] leading-relaxed text-muted-foreground">{t("groups.invite.scan", { name: chat.name })}</p>
       </div>
 
       <LinkField url={url} onCopy={copy} />
@@ -1162,7 +1169,6 @@ function InviteBody({ chat, url, onUrl }: { chat: Chat; url: string; onUrl: (url
       </div>
 
       <div className="flex flex-col items-center gap-1 pt-1">
-        <p className="max-w-[40ch] text-center text-[12.5px] leading-relaxed text-muted-foreground">{t("groups.invite.body", { name: chat.name })}</p>
         <Button variant="danger" size="sm" disabled={busy} onClick={() => void reset()}>
           <RotateCw size={14} aria-hidden /> {t("groups.invite.reset")}
         </Button>
@@ -1277,7 +1283,7 @@ function MediaBody({ initial, photos, photoDates, docs, voices, state, links, on
       <div className="min-h-[50dvh] flex-1 overflow-y-auto overscroll-contain px-5 pb-6 md:min-h-0">
         {tab === "media" &&
           (months.length === 0 ? (
-            <Empty icon={ImageIcon} art="photos" title={t("info.media.emptyMedia")} text={t("info.media.emptyMediaText")} />
+            <Empty compact icon={ImageIcon} art="photos" title={t("info.media.emptyMedia")} />
           ) : (
             months.map((m) => (
               <section key={m.label} className="mb-4">
@@ -1303,7 +1309,7 @@ function MediaBody({ initial, photos, photoDates, docs, voices, state, links, on
           ))}
         {tab === "docs" &&
           (newestDocs.length === 0 ? (
-            <Empty icon={FileText} art="docs" title={t("info.media.emptyDocs")} text={t("info.media.emptyDocsText")} />
+            <Empty compact icon={FileText} art="docs" title={t("info.media.emptyDocs")} />
           ) : (
             <ul role="list" className="glass divide-y divide-foreground/[0.07] overflow-hidden rounded-[22px]">
               {newestDocs.map((m) => (
@@ -1324,7 +1330,7 @@ function MediaBody({ initial, photos, photoDates, docs, voices, state, links, on
           ))}
         {tab === "audio" &&
           (newestVoices.length === 0 ? (
-            <Empty icon={Mic} art="audio" title={t("info.media.emptyAudio")} text={t("info.media.emptyAudioText")} />
+            <Empty compact icon={Mic} art="audio" title={t("info.media.emptyAudio")} />
           ) : (
             <ul role="list" className="flex flex-col gap-2.5">
               {newestVoices.map((m) => (
@@ -1343,7 +1349,7 @@ function MediaBody({ initial, photos, photoDates, docs, voices, state, links, on
           ))}
         {tab === "links" &&
           (links.length === 0 ? (
-            <Empty icon={Link2} art="links" title={t("info.media.emptyLinks")} text={t("info.media.emptyLinksText")} />
+            <Empty compact icon={Link2} art="links" title={t("info.media.emptyLinks")} />
           ) : (
             <ul role="list" className="glass divide-y divide-foreground/[0.07] overflow-hidden rounded-[22px]">
               {links.map((l) => (

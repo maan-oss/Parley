@@ -71,7 +71,6 @@ export const it: Translation<typeof en> = {
   "voiceChat.handsUp_many": "{count} di mani alzate",
   "voiceChat.invite": "Invita a parlare",
   "voiceChat.inviteName": "Invita {name} a parlare",
-  "voiceChat.inviteSub": "Alla persona viene chiesto. Il suo microfono resta spento finché non decide.",
   "voiceChat.invited": "Invito a parlare inviato a {name}",
   "voiceChat.lower": "Abbassa la mano",
   "voiceChat.lowerName": "Abbassa la mano di {name}",
@@ -83,6 +82,5 @@ export const it: Translation<typeof en> = {
   "voiceChat.captionsOff": "Disattiva i sottotitoli in tempo reale",
   "voiceChat.captionsPreparing": "Preparazione dei sottotitoli su questo dispositivo…",
   "voiceChat.captionsWaiting": "Quello che dicono le persone comparirà qui.",
-  "voiceChat.captionsNote": "Scritti su questo dispositivo. L’audio della chiamata non viene inviato da nessuna parte.",
   "voiceChat.captionsUnavailable": "I sottotitoli in tempo reale non sono disponibili nella Sua lingua su questo dispositivo.",
 };

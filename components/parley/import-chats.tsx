@@ -143,7 +143,7 @@ function SourceMark({ source, size = "md", pulse = false }: { source: ImportSour
 
 // The file picker and each step's body. The picker is always here, so a source's tile can open it from the idle step, and
 // "Choose another file" from the others. `heading` puts the section's label above (on the Imported chats page), and `explain` keeps the line about what an import does (the first-run setup leaves it out).
-export function ImportPanel({ flow, heading = true, explain = true }: { flow: ChatImport; heading?: boolean; explain?: boolean }) {
+export function ImportPanel({ flow, heading = true }: { flow: ChatImport; heading?: boolean }) {
   const t = useT();
   const { format: f } = useI18n();
   const input = useRef<HTMLInputElement>(null);
@@ -162,7 +162,7 @@ export function ImportPanel({ flow, heading = true, explain = true }: { flow: Ch
   const spans = (i: number) => i === tiles.length - 1 && tiles.length % 2 === 1;
 
   return (
-    <div className="flex flex-col">
+    <div className="@container/imp flex flex-col">
       {/* The picker is always here, so a tile or "Choose another file" can open it from any step. */}
       <input
         ref={input}
@@ -188,14 +188,15 @@ export function ImportPanel({ flow, heading = true, explain = true }: { flow: Ch
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4, transition: fadeFast }}
             transition={fade}
-            className={cn("flex flex-col", heading ? "pt-4" : "pt-1")}
+            className="flex flex-col pt-1"
           >
             {phase === "idle" && (
               <>
-                {explain && <p className="text-[14px] leading-relaxed text-muted-foreground">{t("settings.import.auto")}</p>}
-                <ul role="list" className="mt-4 grid grid-cols-2 gap-3">
+                {/* Two across where there's room for them; in a narrow column (the list beside a chat on a computer) one
+                    under another, each a row with its mark beside its name, so no line breaks into three. */}
+                <ul role="list" className="grid grid-cols-1 gap-2.5 @[24rem]/imp:grid-cols-2 @[24rem]/imp:gap-3">
                   {tiles.map((which, i) => (
-                    <li key={which} className={cn(spans(i) && "col-span-2")}>
+                    <li key={which} className={cn(spans(i) && "@[24rem]/imp:col-span-2")}>
                       <motion.button
                         type="button"
                         onClick={() => open(which)}
@@ -205,7 +206,7 @@ export function ImportPanel({ flow, heading = true, explain = true }: { flow: Ch
                         whileHover={reduce ? undefined : { y: -3 }}
                         whileTap={reduce ? undefined : { scale: 0.97 }}
                         aria-label={`${SOURCES[which].name}. ${t(`settings.import.source.${which}`)}`}
-                        className={cn("glass flex h-full w-full gap-3 rounded-[22px] p-4 text-start transition-colors hover:bg-foreground/[0.04]", spans(i) ? "items-center gap-4" : "flex-col items-start")}
+                        className={cn("glass flex h-full w-full items-center gap-4 rounded-[22px] p-4 text-start transition-colors hover:bg-foreground/[0.04]", !spans(i) && "@[24rem]/imp:flex-col @[24rem]/imp:items-start @[24rem]/imp:gap-3")}
                       >
                         <SourceMark source={which} />
                         <span className="min-w-0">
@@ -263,7 +264,6 @@ export function ImportPanel({ flow, heading = true, explain = true }: { flow: Ch
                 </motion.span>
                 <div className="min-w-0 flex-1">
                   <p className="text-[15px] font-semibold">{t("settings.import.done.title")}</p>
-                  <p className="mt-0.5 text-[14px] leading-relaxed text-muted-foreground">{t("settings.import.done.text")}</p>
                   <p className="mt-2 text-[13px] text-muted-foreground tabular-nums">
                     {[t("settings.import.count", { count: result.messages }), result.media > 0 ? t("settings.import.files", { count: result.media }) : null].filter(Boolean).join(" · ")}
                   </p>

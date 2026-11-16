@@ -113,7 +113,6 @@ export const th: Translation<typeof en> = {
   "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "ไม่พบหน้า",
   "notFound.title": "ไม่พบหน้านี้",
-  "notFound.text": "ลิงก์อาจเสียหาย หรือหน้านี้อาจถูกย้ายไปแล้ว แชทของคุณยังอยู่ตรงที่คุณทิ้งไว้",
   "notFound.home": "ไปที่แชท",
   "error.title": "เกิดข้อผิดพลาดบางอย่าง",
   "error.text": "Parley ไม่สามารถแสดงหน้านี้ได้ ข้อความของคุณปลอดภัย กรุณาลองอีกครั้ง และหากยังเกิดขึ้นอีก กรุณาโหลดหน้าใหม่",

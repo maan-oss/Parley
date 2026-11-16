@@ -82,7 +82,6 @@ export function NewCallLinkRow({ onClick }: { onClick: () => void }) {
         </span>
         <span className="min-w-0 flex-1">
           <span className="block text-[15.5px] font-semibold">{t("calls.link.new")}</span>
-          <span className="block truncate text-[13px] text-muted-foreground">{t("calls.link.newHint")}</span>
         </span>
       </button>
     </Tilt>
@@ -285,7 +284,6 @@ function NewLinkForm({ onMade }: { onMade: (made: { linkId: Id; media: CallMedia
               </motion.div>
             )}
           </AnimatePresence>
-          {scheduled && <p className="mt-2.5 text-[12.5px] leading-snug text-muted-foreground">{t("calls.link.lastsScheduled")}</p>}
         </div>
         {/* A call for later: when it starts, and the maker's reminder. */}
         <div className="glass flex flex-col rounded-[22px]">
@@ -295,7 +293,6 @@ function NewLinkForm({ onMade }: { onMade: (made: { linkId: Id; media: CallMedia
                 <CalendarClock size={17} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />
                 {t("calls.link.schedule")}
               </span>
-              <span className="mt-0.5 block ps-[25px] text-[12.5px] leading-snug text-muted-foreground">{t("calls.link.scheduleSub")}</span>
             </span>
             <Switch checked={scheduled} onChange={setScheduled} label={t("calls.link.schedule")} />
           </div>
@@ -323,7 +320,7 @@ function NewLinkForm({ onMade }: { onMade: (made: { linkId: Id; media: CallMedia
           </AnimatePresence>
         </div>
         <Group className="mb-0">
-          <Row icon={ShieldCheck} title={t("calls.approval.title")} subtitle={t("calls.approval.sub")} chevron={false} trailing={<Switch checked={approval} onChange={setApproval} label={t("calls.approval.title")} />} />
+          <Row icon={ShieldCheck} title={t("calls.approval.title")} chevron={false} trailing={<Switch checked={approval} onChange={setApproval} label={t("calls.approval.title")} />} />
         </Group>
       </div>
       <div className="sticky bottom-0 mt-auto flex flex-col gap-2 border-t border-foreground/[0.06] bg-[color-mix(in_oklab,var(--card)_86%,transparent)] px-5 pt-3 pb-4 backdrop-blur-xl">
@@ -429,7 +426,7 @@ function LinkDetails({ info, onClose }: { info: LinkFacts; onClose: () => void }
 
       {status === "open" && mine && (
         <Group className="mb-0">
-          <Row icon={ShieldCheck} title={t("calls.approval.title")} subtitle={t("calls.approval.sub")} chevron={false} trailing={<Switch checked={approvalOn} onChange={(v) => void changeApproval(v)} label={t("calls.approval.title")} />} />
+          <Row icon={ShieldCheck} title={t("calls.approval.title")} chevron={false} trailing={<Switch checked={approvalOn} onChange={(v) => void changeApproval(v)} label={t("calls.approval.title")} />} />
         </Group>
       )}
 
@@ -550,7 +547,6 @@ function ScheduledCard({ info, url }: { info: LinkFacts & { startsAt: number }; 
               <Download size={20} strokeWidth={1.8} aria-hidden className="shrink-0" />
               <span className="min-w-0 flex-1">
                 <span className="block text-[15.5px] font-medium">{t("thread.event.calendar.file")}</span>
-                <span className="block text-[13px] leading-snug text-muted-foreground">{t("thread.event.calendar.fileHint")}</span>
               </span>
             </button>
           </li>

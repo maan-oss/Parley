@@ -1,16 +1,17 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { AnimatePresence } from "motion/react";
+import { AnimatePresence, useIsPresent } from "motion/react";
 import * as motion from "motion/react-m";
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowLeft, CalendarClock, Camera, Check, ChevronDown, Clock3, LayoutGrid, Link2, Lock, Mic, Music, Repeat2, Smile, Sticker, Volume2, VolumeX, X } from "lucide-react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { CalendarClock, Camera, ChevronDown, Clock3, LayoutGrid, Link2, Lock, Mic, Music, Repeat2, Smile, Sticker, Volume2, VolumeX, X } from "lucide-react";
 import { Send } from "./glyphs";
 import { VideoGlyph as Video } from "./call-glyphs";
 import { cn } from "@/lib/cn";
-import { DEFAULT_STATUS_BACKGROUND, STATUS_BACKGROUND_IDS, STATUS_FONT_IDS, fitStatusText, isLightStatus, refitStatusText, statusBackground, statusFontsFor, statusTextStyle, type StatusBackground, type StatusFont } from "@/lib/look";
+import { DEFAULT_STATUS_BACKGROUND, STATUS_BACKGROUND_IDS, STATUS_FONT_IDS, fitStatusText, isLightStatus, refitStatusText, statusBackground, statusColourHex, statusFontsFor, statusTextStyle, type StatusFont } from "@/lib/look";
 import { STATUS_VIDEO_MAX_BYTES, STATUS_VIDEO_MAX_SECONDS, STATUS_VIDEO_SOURCE_MAX_BYTES, STATUS_VIDEO_TYPES, THUMB_MAX_CHARS } from "@/lib/status";
 import { failure } from "@/lib/i18n/errors";
+import { postingChannels } from "@/app/channel-actions";
 import { firstLink } from "@/lib/message-meta";
 import { planVideo } from "@/lib/media/video-plan";
 import { compressVideo } from "@/lib/media/video-compress";
@@ -19,8 +20,9 @@ import type { Translate } from "@/lib/i18n";
 import type { Id, LinkPreview, Settings, Status, StatusMeta } from "@/lib/types";
 import { useApp } from "./provider";
 import { retryStatus, shareInBackground, usePendingStatuses, type PendingStatus } from "./status-pending";
-import { fadeFast, fade, Sheet, spring, Tick, useLayer } from "./ui";
-import { StatusPicker } from "./pickers";
+import { DUR, EASE, fadeFast, fade, RadioMark, Sheet, spring, useLayer } from "./ui";
+import { ColourPopover } from "./colour-popover";
+import { STATUS_BACKGROUND_NAMES } from "./pickers";
 import { EmojiPanel } from "./emoji-panel";
 import type { EditedPhoto, PhotoEditorError } from "./photo-editor";
 import { CloseFriendsSheet, StatusPrivacy, closeFriendsLabel } from "./status-privacy";
@@ -60,7 +62,9 @@ export function useShareStatus() {
   const { t, errorText } = useI18n();
   const when = useScheduleWhen();
   return (status: Status): "now" | "later" => {
-    const s: Status = choice.circle === "close" ? { ...status, audience: "close" } : status;
+    const { circle, scope } = choice;
+    const s: Status =
+      (circle === "group" || circle === "channel") && scope ? { ...status, audience: circle, scope } : circle === "close" ? { ...status, audience: "close" } : status;
     const at = choice.at;
     if (at !== null) {
       void bookStatus(app, s, at)
@@ -178,14 +182,15 @@ export function AudienceChip({ light = false }: { light?: boolean }) {
   const { choice, setChoice } = useShareChoice();
   const [open, setOpen] = useState<"who" | "when" | null>(null);
   const close = choice.circle === "close";
-  const who = close ? t("status.close.title") : audienceText(state.settings, t);
+  const scoped = (choice.circle === "group" || choice.circle === "channel") && choice.scope !== null;
+  const who = close ? t("status.close.title") : scoped && choice.label ? choice.label : audienceText(state.settings, t);
   const chip = cn(
     "inline-flex h-10 max-w-full min-w-0 items-center gap-1.5 rounded-full text-[13px] font-medium transition-[background-color,transform] duration-150 active:scale-[0.97] hit-area relative",
     light ? "bg-[#1d1b18]/[0.08] text-[#1d1b18] hover:bg-[#1d1b18]/[0.13]" : "glass-dark hover:bg-black/50",
   );
   return (
     <>
-      <button type="button" onClick={() => setOpen("who")} aria-label={t("status.compose.audience", { audience: who })} data-audience={choice.circle} className={cn(chip, "flex-1 justify-start", close ? "ps-1.5 pe-2.5" : "ps-3 pe-2.5")}>
+      <button type="button" onClick={() => setOpen("who")} aria-label={t("status.compose.audience", { audience: who })} data-audience={choice.circle} className={cn(chip, "shrink justify-start", close ? "ps-1.5 pe-2.5" : "ps-3 pe-2.5")}>
         <AnimatePresence initial={false} mode="popLayout">
           <motion.span key={choice.circle} initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.6 }} transition={spring} className="grid shrink-0 place-items-center">
             {close ? <CloseMark size={22} /> : <Lock size={13} strokeWidth={2} className="opacity-80" />}
@@ -196,7 +201,7 @@ export function AudienceChip({ light = false }: { light?: boolean }) {
       </button>
       {/* When: a round button until a time is picked, then the time, with a way to go back to sharing now. */}
       <AnimatePresence initial={false} mode="popLayout">
-        {choice.at === null ? (
+        {scoped ? null : choice.at === null ? (
           <motion.button
             key="now"
             type="button"
@@ -226,10 +231,23 @@ export function AudienceChip({ light = false }: { light?: boolean }) {
           </motion.span>
         )}
       </AnimatePresence>
+      {/* The chip is as wide as its words; the room after it keeps the buttons at the end. */}
+      <span aria-hidden className="min-w-0 flex-1" />
       <AudienceSheet open={open === "who"} onClose={() => setOpen(null)} />
       <ScheduleStatusSheet open={open === "when"} onClose={() => setOpen(null)} />
     </>
   );
+}
+
+// One row of the audience sheet: the person's status privacy, their close friends, a group they are in, or a channel they run.
+interface ShareOption {
+  key: string;
+  value: "rule" | "close" | "group" | "channel";
+  scope: string | null;
+  label: string;
+  sub?: string;
+  edit?: string;
+  onEdit?: () => void;
 }
 
 // Who gets this update: the person's status privacy as it stands (with a way to change it), or their close friends (with a way to
@@ -242,54 +260,76 @@ function AudienceSheet({ open, onClose }: { open: boolean; onClose: () => void }
   // Set when the list was opened by picking close friends with nobody on it: once it has people, the update goes to them.
   const [toClose, setToClose] = useState(false);
   const s = state.settings;
-  const options = [
-    { value: "rule" as const, label: t("status.share.rule"), sub: audienceText(s, t), edit: t("status.audience.change"), onEdit: () => setInner("privacy") },
-    { value: "close" as const, label: t("status.close.title"), sub: closeFriendsLabel(s, state.users, t, locale), edit: t("status.close.editShort"), onEdit: () => setInner("close") },
+  // The channels I run, asked for when the sheet opens. Groups are the ones I'm in, not locked away.
+  const [channels, setChannels] = useState<{ id: string; name: string; hue: number }[]>([]);
+  useEffect(() => {
+    if (!open) return;
+    let live = true;
+    void postingChannels()
+      .then((res) => {
+        if (live && res.ok) setChannels(res.channels);
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [open]);
+  const groups = state.chats.filter((c) => c.kind === "group" && !c.locked && !c.archived && c.memberIds.includes(state.me.id));
+  const options: ShareOption[] = [
+    { key: "rule", value: "rule", scope: null, label: t("status.share.rule"), sub: audienceText(s, t), edit: t("status.audience.change"), onEdit: () => setInner("privacy") },
+    { key: "close", value: "close", scope: null, label: t("status.close.title"), sub: closeFriendsLabel(s, state.users, t, locale), edit: t("status.close.editShort"), onEdit: () => setInner("close") },
+    ...groups.map((g): ShareOption => ({ key: `group:${g.id}`, value: "group", scope: g.id, label: g.name })),
+    ...channels.map((c): ShareOption => ({ key: `channel:${c.id}`, value: "channel", scope: c.id, label: c.name })),
   ];
-  const pick = (value: "rule" | "close") => {
-    if (value === "close" && s.statusClose.length === 0) {
+  const pick = (o: ShareOption) => {
+    if (o.value === "close" && s.statusClose.length === 0) {
       setToClose(true);
       setInner("close");
       return;
     }
-    setChoice({ circle: value });
-    onClose();
+    // A group's or channel's update is not booked for later, so picking one clears any time that was set.
+    const was = choice.circle === o.value && choice.scope === o.scope;
+    if (o.value === "group" || o.value === "channel") setChoice({ circle: o.value, scope: o.scope, label: o.label, at: null });
+    else setChoice({ circle: o.value, scope: null, label: null });
+    // The disc moves to the choice, and the sheet goes a moment later, so the pick is seen.
+    if (was) onClose();
+    else window.setTimeout(onClose, 260);
   };
+  const radios = useId();
   return (
     <>
       <Sheet open={open} onClose={onClose} title={t("status.share.whoTitle")} layer="z-[80]">
         <div className="flex flex-col px-4 pt-1 pb-5">
           <div role="radiogroup" aria-label={t("status.share.whoTitle")} className="divide-y divide-foreground/[0.07] overflow-hidden rounded-[20px] border border-foreground/[0.07] bg-foreground/[0.035]">
             {options.map((o) => {
-              const on = choice.circle === o.value;
+              const on = choice.circle === o.value && choice.scope === o.scope;
               return (
-                <div key={o.value} className="flex items-center transition-colors hover:bg-foreground/[0.04]">
+                <div key={o.key} className="flex items-center transition-colors hover:bg-foreground/[0.04]">
                   <button
                     type="button"
                     role="radio"
                     aria-checked={on}
                     aria-label={o.label}
                     data-circle={o.value}
-                    onClick={() => pick(o.value)}
+                    onClick={() => pick(o)}
                     className="focus-inset flex min-h-[64px] min-w-0 flex-1 items-center gap-3.5 ps-4 py-3 text-start active:bg-foreground/[0.07]"
                   >
-                    <span className={cn("grid size-[22px] shrink-0 place-items-center rounded-full border-[1.5px] transition-colors", on ? (o.value === "close" ? "border-transparent bg-(--close) text-(--close-ink)" : "metal border-transparent") : "border-foreground/30")}>
-                      <Tick on={on} size={13} strokeWidth={2.6} />
-                    </span>
+                    <RadioMark on={on} group={radios} fill={o.value === "close" ? "bg-(--close) text-(--close-ink)" : "metal"} />
                     {o.value === "close" ? <CloseMark size={26} /> : <span className="grid size-[26px] shrink-0 place-items-center rounded-full bg-foreground/[0.07]"><Lock size={13} strokeWidth={2} /></span>}
                     <span className="min-w-0 flex-1">
                       <span className="block text-[15.5px] font-medium">{o.label}</span>
-                      <span className="mt-0.5 line-clamp-2 text-[13px] leading-snug text-muted-foreground">{o.sub}</span>
+                      {o.sub && <span className="mt-0.5 block truncate text-[13px] leading-snug text-muted-foreground">{o.sub}</span>}
                     </span>
                   </button>
-                  <button type="button" onClick={o.onEdit} className="hit-area relative me-2 h-9 shrink-0 rounded-full px-3 text-[13px] font-medium text-foreground transition-colors hover:bg-foreground/[0.07]">
-                    {o.edit}
-                  </button>
+                  {o.onEdit && o.edit ? (
+                    <button type="button" onClick={o.onEdit} className="hit-area relative me-2 h-9 shrink-0 rounded-full px-3 text-[13px] font-medium text-foreground transition-colors hover:bg-foreground/[0.07]">
+                      {o.edit}
+                    </button>
+                  ) : null}
                 </div>
               );
             })}
           </div>
-          <p className="px-1 pt-3 text-[13px] leading-relaxed text-muted-foreground">{t("status.share.note")}</p>
         </div>
       </Sheet>
       <Sheet open={inner === "privacy"} onClose={() => setInner(null)} title={t("status.privacyButton")} layer="z-[90]">
@@ -334,9 +374,58 @@ export function ReshareLine({ name, light = false, className }: { name: string; 
 
 // Full screen on a phone; on a computer a card the shape of a phone in the middle of a dark backdrop, the same
 // card the viewer uses. Escape closes it, and focus stays inside while it's open.
+// How many stages are on screen. One opening while another is still there (Layout from the text composer, say) takes over
+// in place: it is there at once, over the one going, so the page behind never shows through between them.
+let stagesShown = 0;
+// Whether a stage is on screen now: a composer that isn't a Stage (the photo editor) takes over in place too.
+export const stageShowing = () => stagesShown > 0;
+// A full-screen composer that isn't a Stage counts as one while it is up, so a stage taking over from it does so in place.
+function useCountAsStage() {
+  useLayoutEffect(() => {
+    takeOver();
+    stagesShown += 1;
+    return () => {
+      stagesShown -= 1;
+    };
+  }, []);
+}
+// How a stage leaves. Closed, it sinks and fades, as it rose. Swapped for another composer (AnimatePresence's custom is
+// true), it stays just as it is a moment longer, under the one taking its place (which may take a beat to load the first
+// time), and then goes at once: the page behind never shows between them.
+const SWAP_OUT = { opacity: 0, transition: { duration: 0, delay: 1.5 } };
+// The stages on their way out after a swap. The one taking over hides them the moment it is on screen (takeOver).
+const leaving = new Set<HTMLElement>();
+function takeOver() {
+  for (const el of leaving) el.style.visibility = "hidden";
+  leaving.clear();
+}
+// Marks this stage as going once AnimatePresence has let go of it.
+function useLeaving(ref: React.RefObject<HTMLElement | null>) {
+  const present = useIsPresent();
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (present || !el) return;
+    leaving.add(el);
+    return () => {
+      leaving.delete(el);
+    };
+  }, [present, ref]);
+}
+const stageOut = (swap?: boolean) => (swap ? SWAP_OUT : { opacity: 0, transition: { ...fade, delay: 0.04 } });
+const cardOut = (swap?: boolean) => (swap ? SWAP_OUT : { opacity: 0, y: 34, scale: 0.97, transition: { duration: DUR.slow, ease: EASE } });
+
 export function Stage({ label, background, onClose, children, stageRef }: { label: string; background: string; onClose: () => void; children: ReactNode; stageRef?: React.Ref<HTMLDivElement> }) {
   const ref = useRef<HTMLDivElement>(null);
   useLayer(true, onClose, ref);
+  const [handover] = useState(() => stagesShown > 0);
+  useLeaving(ref);
+  useLayoutEffect(() => {
+    takeOver();
+    stagesShown += 1;
+    return () => {
+      stagesShown -= 1;
+    };
+  }, []);
   return (
     <motion.div
       ref={ref}
@@ -345,20 +434,22 @@ export function Stage({ label, background, onClose, children, stageRef }: { labe
       aria-label={label}
       tabIndex={-1}
       className="fixed inset-0 z-[60] flex items-center justify-center outline-none md:p-6"
-      initial={{ opacity: 0 }}
+      initial={handover ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}
-      exit={{ opacity: 0, transition: fadeFast }}
+      variants={{ out: stageOut }}
+      exit="out"
       transition={fade}
     >
-      <div aria-hidden className="absolute inset-0 bg-[#0b0b0a]/85 backdrop-blur-md" onClick={onClose} />
+      <div aria-hidden className="absolute inset-0 bg-[#0b0b0a]/90" onClick={onClose} />
       <motion.div
         ref={stageRef}
         data-status-stage
         className="relative flex h-dvh w-full flex-col overflow-hidden md:h-[86vh] md:w-[calc(86vh*9/16)] md:rounded-[28px] md:shadow-[0_40px_90px_-30px_rgb(0_0_0/0.8),0_0_0_1px_rgb(255_255_255/0.08)]"
         style={{ background }}
-        initial={{ opacity: 0, y: 28, scale: 0.98 }}
+        initial={handover ? false : { opacity: 0, y: 28, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={{ opacity: 0, y: 18, scale: 0.98 }}
+        variants={{ out: cardOut }}
+        exit="out"
         transition={spring}
       >
         {children}
@@ -513,7 +604,7 @@ export interface TextStart {
   reshare?: StatusMeta["reshare"];
 }
 
-export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, start }: { onClose: () => void; onMedia: () => void; onLayout: () => void; onVoice: (bg: string) => void; onPosted?: (id: Id) => void; start?: TextStart }) {
+export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, start }: { onClose: () => void; onMedia: (draft: TextStart) => void; onLayout: () => void; onVoice: (bg: string) => void; onPosted?: (id: Id) => void; start?: TextStart }) {
   const { state, uid } = useApp();
   const share = useShareStatus();
   const later = useShareChoice().choice.at !== null;
@@ -534,8 +625,6 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
   const [musicOpen, setMusicOpen] = useState(false);
   // The link's card: looked up a moment after the link is typed. `off` once taken off, for that link.
   const [card, setCard] = useState<{ url: string; preview: LinkPreview | null; off: boolean } | null>(start?.preview ? { url: start.preview.url, preview: start.preview, off: false } : null);
-  // Done: the update as it will be posted, with Back to keep editing and the round button to post it.
-  const [previewing, setPreviewing] = useState(false);
   const taRef = useRef<HTMLTextAreaElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const stage = useSize(stageRef);
@@ -577,7 +666,12 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
   }, [body, size, face]);
   useEffect(() => {
     const id = requestAnimationFrame(() => taRef.current?.focus({ preventScroll: true }));
-    return () => cancelAnimationFrame(id);
+    // The photo editor's code, fetched now, so a photo picked from here opens in place at once, with no gap while it loads.
+    const warm = window.setTimeout(() => void import("./photo-editor"), 400);
+    return () => {
+      cancelAnimationFrame(id);
+      clearTimeout(warm);
+    };
   }, []);
   useEffect(() => {
     if (!flash) return;
@@ -601,10 +695,9 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
     setFont(faces[(faces.indexOf(face) + 1) % faces.length] ?? "sans");
     setFlash(Date.now());
   };
-  const nextBg = () => {
-    const ids = STATUS_BACKGROUND_IDS;
-    setBg(ids[(ids.indexOf(bg as StatusBackground) + 1) % ids.length] ?? DEFAULT_STATUS_BACKGROUND);
-  };
+  // The colour: one button at the top of the tools, which opens a picker beside it with the ready colours over a square for
+  // any shade, and the full rainbow under it.
+  const [colourOpen, setColourOpen] = useState(false);
 
   const insert = (e: string) => {
     const el = taRef.current;
@@ -677,16 +770,43 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
       )}
 
       {/* The tools, down the end side: the font, the colour, a sticker, a mention, an emoji. */}
-      {!previewing && (
         <div role="toolbar" aria-orientation="vertical" aria-label={t("status.compose.tools")} className={cn("absolute end-2 top-[calc(max(12px,env(safe-area-inset-top))+64px)] z-10 flex flex-col items-center gap-2.5", ink)}>
           <StageButton label={t("status.compose.font", { name: t(`status.font.${face}`) })} onClick={nextFont} light={light}>
             <span aria-hidden className="text-[17px] leading-none" style={{ fontFamily: statusTextStyle("Aa", face).fontFamily, fontWeight: statusTextStyle("Aa", face).fontWeight, fontStretch: statusTextStyle("Aa", face).fontStretch }}>
               Aa
             </span>
           </StageButton>
-          <StageButton label={t("status.compose.backgrounds")} onClick={nextBg} light={light}>
-            <span aria-hidden className="size-[18px] rounded-full ring-2 ring-current/35" style={{ background: statusBackground(bg) }} />
-          </StageButton>
+          <span className="relative">
+            <span data-colour-toggle className="contents">
+              <StageButton label={t("status.compose.backgrounds")} pressed={colourOpen} onClick={() => setColourOpen((v) => !v)} light={light}>
+                <span aria-hidden className="size-[20px] rounded-full ring-2 ring-white/80" style={{ background: "conic-gradient(#ff3b30, #ff9500, #ffcc00, #34c759, #5ac8fa, #007aff, #af52de, #ff2d55, #ff3b30)" }} />
+              </StageButton>
+            </span>
+            <AnimatePresence>
+              {colourOpen && (
+                <motion.div
+                  key="colours"
+                  className="absolute end-full top-0 z-30 me-3 origin-top-right rtl:origin-top-left"
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.94, transition: fadeFast }}
+                  transition={spring}
+                >
+                  <ColourPopover
+                    value={statusColourHex(bg)}
+                    placement="end-0 top-0"
+                    presets={STATUS_BACKGROUND_IDS.map((id) => ({ colour: statusColourHex(id), label: t("thread.background.label", { name: t(STATUS_BACKGROUND_NAMES[id]) }) }))}
+                    labels={{ dialog: t("media.editor.colour"), shade: t("media.editor.shade"), hue: t("media.editor.hue") }}
+                    onPick={(hex) => {
+                      const ready = STATUS_BACKGROUND_IDS.find((id) => statusColourHex(id).toLowerCase() === hex.toLowerCase());
+                      setBg(ready ?? hex);
+                    }}
+                    onClose={() => setColourOpen(false)}
+                  />
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </span>
           <StageButton label={sticker ? t("status.sticker.editTitle") : t("status.sticker.add")} pressed={!!sticker} onClick={() => setStickerOpen(true)} light={light}>
             <Sticker size={19} strokeWidth={1.8} />
           </StageButton>
@@ -698,18 +818,16 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
             <Smile size={20} strokeWidth={1.8} />
           </StageButton>
         </div>
-      )}
 
       <div
         ref={wordsRef}
         className="relative flex min-h-0 flex-1 flex-col items-center justify-center overflow-y-auto py-4"
         style={{ paddingInline: STATUS_TEXT_INSET, ...(room ? { paddingTop: Math.max(16, room.top - area.top), paddingBottom: Math.max(16, room.bottom - (stage.h - area.top - area.h)) } : {}) }}
-        onClick={() => !previewing && taRef.current?.focus()}
+        onClick={() => taRef.current?.focus()}
       >
         <textarea
           ref={taRef}
           value={body}
-          readOnly={previewing}
           onChange={(e) => {
             const value = e.target.value.slice(0, STATUS_TEXT_MAX);
             setBody(value);
@@ -739,7 +857,7 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
         <AnimatePresence>
           {preview && (
             <motion.div key={preview.url} className="mt-5 w-full max-w-[320px]" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 6 }} transition={spring} onClick={(e) => e.stopPropagation()}>
-              <StatusLinkCard preview={preview} light={light} onRemove={previewing ? undefined : () => setCard((c) => (c ? { ...c, off: true } : c))} />
+              <StatusLinkCard preview={preview} light={light} onRemove={() => setCard((c) => (c ? { ...c, off: true } : c))} />
             </motion.div>
           )}
         </AnimatePresence>
@@ -761,15 +879,25 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
       </div>
 
       {sticker && (
-        <PlacedSticker sticker={sticker.sticker} onMove={previewing ? undefined : (x, y) => setSticker((d) => (d ? { ...d, sticker: { ...d.sticker, x, y } } : d))} onTap={previewing ? undefined : () => setStickerOpen(true)} onHeight={setStickerH}>
+        <PlacedSticker sticker={sticker.sticker} onMove={(x, y) => setSticker((d) => (d ? { ...d, sticker: { ...d.sticker, x, y } } : d))} onTap={() => setStickerOpen(true)} onHeight={setStickerH}>
           {sticker.sticker.kind === "question" ? <QuestionSticker prompt={sticker.sticker.prompt} mode="compose" /> : <PollSticker sticker={sticker.sticker} mode="compose" />}
         </PlacedSticker>
       )}
 
       <AnimatePresence initial={false}>
-        {emoji && !previewing && (
-          <motion.div key="emoji" className="relative z-10 px-3 pb-2" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 12 }} transition={spring}>
-            <EmojiPanel onPick={insert} />
+        {emoji && (
+          // Opens to its height and folds away to nothing, quickly, so the bar under it moves with it instead of jumping after.
+          <motion.div
+            key="emoji"
+            className="relative z-10 overflow-hidden"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ type: "spring", visualDuration: 0.26, bounce: 0 }}
+          >
+            <div className="px-3 pb-2">
+              <EmojiPanel onPick={insert} />
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
@@ -785,34 +913,18 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
             </div>
           )}
         </AnimatePresence>
-        {!previewing && <StatusPicker value={bg} onChange={setBg} light={light} />}
         <div className="flex items-center gap-2">
-          {previewing ? (
-            <button
-              type="button"
-              onClick={() => setPreviewing(false)}
-              className={cn("inline-flex h-11 items-center gap-2 rounded-full px-5 text-[14.5px] font-semibold transition-transform active:scale-[0.97]", light ? "bg-[#1d1b18]/[0.08] text-[#1d1b18]" : "glass-dark")}
-            >
-              <ArrowLeft size={17} strokeWidth={2} className="rtl:-scale-x-100" /> {t("common.back")}
-            </button>
-          ) : (
-            <AudienceChip light={light} />
-          )}
-          {previewing && <span className="flex-1" />}
-          {!previewing && (
-            <>
-              <StageButton label={t("status.collage.open")} onClick={onLayout} light={light}>
-                <LayoutGrid size={19} strokeWidth={1.8} />
-              </StageButton>
-              <StageButton label={t("status.compose.photoOrVideo")} onClick={onMedia} light={light}>
-                <Camera size={20} strokeWidth={1.8} />
-              </StageButton>
-            </>
-          )}
-          {previewing ? (
+          <AudienceChip light={light} />
+          <StageButton label={t("status.collage.open")} onClick={onLayout} light={light}>
+            <LayoutGrid size={19} strokeWidth={1.8} />
+          </StageButton>
+          <StageButton label={t("status.compose.photoOrVideo")} onClick={() => onMedia({ body, bg, font: face, reshare: start?.reshare })} light={light}>
+            <Camera size={20} strokeWidth={1.8} />
+          </StageButton>
+          {/* One round button that stays put: the microphone while there's nothing to share, the send arrow once there is,
+              which shares it straight away. */}
+          {ready ? (
             <ShareButton label={t("status.compose.share")} onClick={send} light={light} />
-          ) : ready ? (
-            <ShareButton label={t("common.done")} onClick={() => setPreviewing(true)} light={light} icon={<Check size={22} strokeWidth={2.2} />} />
           ) : (
             <ShareButton label={t("status.voice.record")} onClick={() => onVoice(bg)} light={light} icon={<Mic size={22} strokeWidth={2} />} />
           )}
@@ -899,8 +1011,11 @@ function Sharing({ sentKey, onClose }: { sentKey: Id; onClose: () => void }) {
 // The chat's photo editor, for a status: crop and turn, a caption (with @mentions), and the audience under it. The picture goes
 // up in the background while the composer stays open over the editor; once it is shared the composer closes and the viewer opens
 // on it (onPosted). If it stops, the composer shows why, with a way to try again.
-export function PhotoComposer({ file, onClose, onPosted, reshare }: { file: File; onClose: () => void; onPosted?: (id: Id) => void; reshare?: StatusMeta["reshare"] }) {
+export function PhotoComposer({ file, onClose, onPosted, reshare, caption: startCaption = "" }: { file: File; onClose: (sent?: boolean) => void; onPosted?: (id: Id) => void; reshare?: StatusMeta["reshare"]; caption?: string }) {
   const { state, uid, toast } = useApp();
+  // Opened from another composer (a photo picked in the text one): there at once, in its place.
+  const [instant] = useState(stageShowing);
+  useCountAsStage();
   const share = useShareStatus();
   const { t, errorText } = useI18n();
   const people = useMentionable(state.settings);
@@ -941,7 +1056,7 @@ export function PhotoComposer({ file, onClose, onPosted, reshare }: { file: File
       (status) => {
         const went = share(status);
         if (alive.current) {
-          onClose();
+          onClose(true);
           if (went === "now") onPosted?.(status.id);
         }
       },
@@ -952,6 +1067,8 @@ export function PhotoComposer({ file, onClose, onPosted, reshare }: { file: File
     <>
       <PhotoEditor
         file={file}
+        instant={instant}
+        initialCaption={startCaption.slice(0, CAPTION_MAX)}
         allowViewOnce={false}
         allowOriginal={false}
         sendLabel={t("status.compose.sharePhoto")}
@@ -981,7 +1098,7 @@ export function PhotoComposer({ file, onClose, onPosted, reshare }: { file: File
             {reshare && <ReshareLine name={reshare.name} />}
           </div>
         }
-        onCancel={onClose}
+        onCancel={() => onClose()}
         onSend={onSend}
         onError={onError}
       />
@@ -997,7 +1114,7 @@ export function PhotoComposer({ file, onClose, onPosted, reshare }: { file: File
       {sentKey && (
         <div className="fixed inset-0 z-[70] flex items-end justify-center bg-black/45 p-3 pb-[max(14px,env(safe-area-inset-bottom))] md:items-center">
           <div className="w-full max-w-sm">
-            <Sharing sentKey={sentKey} onClose={onClose} />
+            <Sharing sentKey={sentKey} onClose={() => onClose(true)} />
           </div>
         </div>
       )}
@@ -1009,11 +1126,11 @@ export function PhotoComposer({ file, onClose, onPosted, reshare }: { file: File
 
 // The clip plays as it will be shared, with a caption (and @mentions) under it. It is made smaller in the browser before it goes
 // up, at standard quality as a video message is (lib/media/video-compress.ts), so a minute comes to about 9 MB.
-export function VideoComposer({ video, onClose, onPickAnother, onPosted, reshare }: { video: PickedVideo; onClose: () => void; onPickAnother: () => void; onPosted?: (id: Id) => void; reshare?: StatusMeta["reshare"] }) {
+export function VideoComposer({ video, onClose, onPickAnother, onPosted, reshare, caption: startCaption = "" }: { video: PickedVideo; onClose: (sent?: boolean) => void; onPickAnother: () => void; onPosted?: (id: Id) => void; reshare?: StatusMeta["reshare"]; caption?: string }) {
   const { state, uid } = useApp();
   const share = useShareStatus();
   const { t, format: f } = useI18n();
-  const [caption, setCaption] = useState("");
+  const [caption, setCaption] = useState(() => startCaption.slice(0, CAPTION_MAX));
   const [sound, setSound] = useState(false);
   const [sentKey, setSentKey] = useState<Id | null>(null);
   const alive = useAlive();
@@ -1069,7 +1186,7 @@ export function VideoComposer({ video, onClose, onPickAnother, onPosted, reshare
       (status) => {
         const went = share(status);
         if (alive.current) {
-          onClose();
+          onClose(true);
           if (went === "now") onPosted?.(status.id);
         }
       },
@@ -1077,7 +1194,7 @@ export function VideoComposer({ video, onClose, onPickAnother, onPosted, reshare
   };
 
   return (
-    <Stage label={t("status.newUpdate")} background="#0b0b0a" onClose={onClose}>
+    <Stage label={t("status.newUpdate")} background="#0b0b0a" onClose={() => onClose()}>
       <video
         src={video.src}
         poster={video.poster}
@@ -1092,7 +1209,7 @@ export function VideoComposer({ video, onClose, onPickAnother, onPosted, reshare
       <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-black/75 to-transparent" />
 
       <div className="relative z-10 flex items-center gap-2 px-3 pt-[max(12px,env(safe-area-inset-top))] pb-2 text-white">
-        <StageButton label={t("status.compose.close")} onClick={onClose}>
+        <StageButton label={t("status.compose.close")} onClick={() => onClose()}>
           <X size={20} />
         </StageButton>
         <span className="flex-1" />
@@ -1123,7 +1240,7 @@ export function VideoComposer({ video, onClose, onPickAnother, onPosted, reshare
             </button>
           </motion.div>
         ) : sentKey ? (
-          <Sharing sentKey={sentKey} onClose={onClose} />
+          <Sharing sentKey={sentKey} onClose={() => onClose(true)} />
         ) : (
           <div className="flex items-center gap-2">
             <input

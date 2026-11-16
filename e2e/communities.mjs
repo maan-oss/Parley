@@ -44,11 +44,15 @@ async function check(label, fn) {
 
 async function signUp(page, who) {
   await page.goto(`${BASE}/welcome`);
-  await page.getByRole("tab", { name: "Create account", exact: true }).click();
+  await page.getByRole("button", { name: "Create account", exact: true }).click();
   await page.getByLabel("Your name", { exact: true }).fill(who.name);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Password", { exact: true }).fill(who.pw);
+  await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
+  await page.locator("form button[type=submit]").click();
   await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup**", { timeout: T });
@@ -158,7 +162,6 @@ try {
     const annId = B.url().match(/\/chats\/(ann_[^/?#]+)/)[1];
     await B.goto(`${BASE}/chats/${annId}/info`);
     await B.getByText("3 members", { exact: false }).first().waitFor({ timeout: T });
-    await B.getByText("In a community’s announcements, members see only its admins, and only the admins see who else is in it.", { exact: true }).waitFor({ timeout: T });
     const cyListed = await B.getByText(CY.name, { exact: true }).count();
     if (cyListed > 0) throw new Error("Ben's announcements list Cy");
     await B.getByText(ADA.name, { exact: false }).first().waitFor({ timeout: T });

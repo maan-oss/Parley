@@ -145,6 +145,7 @@ export const el: Translation<typeof en> = {
   "waiting.note": "Αν απαντήσετε, θα τερματιστεί η τρέχουσα κλήση σας.",
   "waiting.noteJoin": "Αν συμμετάσχετε, θα τερματιστεί η τρέχουσα κλήση σας.",
   "start.call": "Κλήση",
+  "start.more": "Περισσότεροι τρόποι κλήσης",
   "start.join": "Συμμετοχή στην κλήση",
   "start.select": "Επιλογή ατόμων",
   "start.sendLink": "Αποστολή συνδέσμου κλήσης",

@@ -378,6 +378,7 @@ export const et: Translation<typeof en> = {
   "settings.statusListInvalid": "Inimeste loend ei ole õige.",
   "settings.nameEmpty": "Teie nimi ei tohi olla tühi.",
   "status.cantShare": "Seda uuendust ei õnnestunud jagada.",
+  "status.audienceTooLarge": "Sellele on liiga palju inimesi, et uuendust jagada.",
   "status.kindUnsupported": "Seda tüüpi uuendust ei toetata.",
   "status.empty": "Kirjutage midagi jagamiseks.",
   "status.tooLong": "See uuendus on liiga pikk.",
@@ -469,5 +470,6 @@ export const et: Translation<typeof en> = {
   "profile.locked": "See seade ei saa teie profiili veel avada. Avage Parley mõnes oma teises seadmes ja proovige siis uuesti.",
   "e2e.keyHeld": "Ootel: nende turvanumber muutus. Kontrollige seda või valige Saada ikkagi.",
   "auth.birthDateNeeded": "Konto loomiseks sisestage oma sünnikuupäev.",
-  "auth.tooYoung": "Parley on mõeldud 13-aastastele ja vanematele inimestele, seetõttu ei saa seda kontot luua.",
+  "auth.tooYoung": "Parley kasutamiseks pead olema vähemalt 13-aastane.",
+  "groups.slowMode": "Aeglane režiim on sees. Oota natuke, enne kui saadad järgmise sõnumi.",
 };

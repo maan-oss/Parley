@@ -69,7 +69,6 @@ export const hu: Translation<typeof en> = {
   "voiceChat.handsUp_other": "{count} kéz feltartva",
   "voiceChat.invite": "Felkérés a megszólalásra",
   "voiceChat.inviteName": "{name} felkérése a megszólalásra",
-  "voiceChat.inviteSub": "Felkérést kap. A mikrofonja kikapcsolva marad, amíg nem dönt úgy.",
   "voiceChat.invited": "{name} felkérve a megszólalásra",
   "voiceChat.lower": "Kéz leengedése",
   "voiceChat.lowerName": "{name} kezének leengedése",
@@ -81,6 +80,5 @@ export const hu: Translation<typeof en> = {
   "voiceChat.captionsOff": "Élő feliratok kikapcsolása",
   "voiceChat.captionsPreparing": "A feliratok előkészítése ezen az eszközön…",
   "voiceChat.captionsWaiting": "Itt jelenik meg, amit az emberek mondanak.",
-  "voiceChat.captionsNote": "Ezen az eszközön készül. A hívás hangja nem megy sehová.",
   "voiceChat.captionsUnavailable": "Az élő feliratok az Ön nyelvén nem érhetők el ezen az eszközön.",
 };

@@ -44,11 +44,15 @@ const box = async (locator) => {
 
 async function signUp(page, who) {
   await page.goto(`${BASE}/welcome`);
-  await page.getByRole("tab", { name: "Create account", exact: true }).click();
+  await page.getByRole("button", { name: "Create account", exact: true }).click();
   await page.getByLabel("Your name", { exact: true }).fill(who.name);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Password", { exact: true }).fill(who.pw);
+  await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
+  await page.locator("form button[type=submit]").click();
   await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup", { timeout: T });
@@ -180,7 +184,7 @@ try {
   const menuB = B.getByRole("menu");
   // On a phone the menu holds only what the phone can't reach another way (New group is a row on the compose screen), so
   // the check looks for an item the phone menu does show.
-  await check("the chat list menu opens in Arabic", menuB.getByRole("menuitem", { name: "تحديث", exact: true }).waitFor({ timeout: T }));
+  await check("the chat list menu opens in Arabic", menuB.getByRole("menuitem", { name: "الرسائل المميزة بنجمة", exact: true }).waitFor({ timeout: T }));
   left = await englishLeft(menuB, omarWords);
   log(left.length === 0, "no English in the chat list menu", left.join(", "));
   await shot(B, "04-arabic-list-menu.png");
@@ -252,9 +256,9 @@ try {
   for (const name of ["ऑडियो", "वीडियो", "शेड्यूल", "चैट पर वापस जाएँ"]) {
     await check(`info button “${name}”`, infoA.getByRole("button", { name, exact: true }).waitFor({ timeout: T }));
   }
-  for (const name of ["नोटिफ़िकेशन म्यूट करें", "चैट लॉक"]) {
-    await check(`info switch “${name}”`, infoA.getByRole("switch", { name, exact: true }).waitFor({ timeout: T }));
-  }
+  // Mute is a row that opens its choices; Chat lock is a switch.
+  await check("info row “नोटिफ़िकेशन म्यूट करें”", infoA.getByRole("button", { name: /^नोटिफ़िकेशन म्यूट करें/ }).first().waitFor({ timeout: T }));
+  await check("info switch “चैट लॉक”", infoA.getByRole("switch", { name: "चैट लॉक", exact: true }).waitFor({ timeout: T }));
   // The media section: with nothing shared yet it is one row that says "None", and it opens a sheet with a tab per kind,
   // each named in Hindi.
   await check("the media section is in Hindi", (async () => {
@@ -280,7 +284,7 @@ try {
   for (const name of ["صوت", "فيديو", "جدولة", "العودة إلى الدردشة"]) {
     await check(`info button “${name}”`, infoB.getByRole("button", { name, exact: true }).waitFor({ timeout: T }));
   }
-  await check("the mute switch is in Arabic", infoB.getByRole("switch", { name: "كتم الإشعارات", exact: true }).waitFor({ timeout: T }));
+  await check("the mute row is in Arabic", infoB.getByRole("button", { name: /^كتم الإشعارات/ }).first().waitFor({ timeout: T }));
   await check("the media section is in Arabic", (async () => {
     const row = infoB.getByRole("button", { name: /^الوسائط والروابط والمستندات/ }).first();
     await row.waitFor({ timeout: T });
@@ -295,10 +299,10 @@ try {
   const infoTitle = await box(infoB.getByRole("heading", { name: "معلومات جهة الاتصال" }));
   log(backInfo.x > infoTitle.x, "the info header reads right to left", `back x=${Math.round(backInfo.x)}, title x=${Math.round(infoTitle.x)}`);
   // Row icons sit at the start (right) of each row, with the words after them.
-  const muteRow = infoB.getByRole("button", { name: /كتم الإشعارات/ }).first();
-  const muteSwitch = await box(infoB.getByRole("switch", { name: "كتم الإشعارات", exact: true }));
-  const muteRowBox = await box(muteRow);
-  log(muteSwitch.x < muteRowBox.x + muteRowBox.width / 2, "the switch sits at the end (left) of its row", `switch x=${Math.round(muteSwitch.x)}`);
+  const lockSwitch = infoB.getByRole("switch", { name: "قفل الدردشة", exact: true });
+  const lockSwitchBox = await box(lockSwitch);
+  const lockRowBox = await box(lockSwitch.locator("xpath=ancestor::div[contains(@class,'items-center')][1]"));
+  log(lockSwitchBox.x < lockRowBox.x + lockRowBox.width / 2, "the switch sits at the end (left) of its row", `switch x=${Math.round(lockSwitchBox.x)}`);
   await B.waitForTimeout(400);
   left = await englishLeft(B.locator("body"), omarWords);
   log(left.length === 0, "no English left on Omar's chat info", left.join(", "));
@@ -308,12 +312,12 @@ try {
   await shot(B, "10-arabic-info-end.png");
 
   // Mute from info: the sheet, its lengths and the toast are Arabic.
-  await infoB.getByRole("switch", { name: "كتم الإشعارات", exact: true }).click();
+  await infoB.getByRole("button", { name: /^كتم الإشعارات/ }).first().click();
   const muteSheet = B.getByRole("dialog", { name: "كتم الإشعارات" });
-  await check("the mute sheet is in Arabic", muteSheet.getByRole("button", { name: /^[8٨] ساعات/ }).waitFor({ timeout: T }));
+  await check("the mute sheet is in Arabic", muteSheet.getByRole("radio", { name: /^[8٨] ساعات/ }).waitFor({ timeout: T }));
   left = await englishLeft(muteSheet, omarWords);
   log(left.length === 0, "no English in the mute sheet", left.join(", "));
-  await muteSheet.getByRole("button", { name: /^[8٨] ساعات/ }).click();
+  await muteSheet.getByRole("radio", { name: /^[8٨] ساعات/ }).click();
   await check("the toast says it was muted, in Arabic", B.getByText(/^تم الكتم لمدة [8٨] ساعات$/).waitFor({ timeout: T }));
   await check("and chat info says until when, in Arabic", infoB.getByText(/^مكتومة حتى/).waitFor({ timeout: T }));
   await B.waitForTimeout(400);

@@ -378,6 +378,7 @@ export const ptPT: Translation<typeof en> = {
   "settings.statusListInvalid": "Esta lista de pessoas não é válida.",
   "settings.nameEmpty": "O seu nome não pode estar vazio.",
   "status.cantShare": "Não foi possível partilhar esta atualização.",
+  "status.audienceTooLarge": "Há demasiadas pessoas para partilhar uma atualização.",
   "status.kindUnsupported": "Este tipo de atualização não é suportado.",
   "status.empty": "Escreva algo para partilhar.",
   "status.tooLong": "Esta atualização é demasiado longa.",
@@ -469,5 +470,6 @@ export const ptPT: Translation<typeof en> = {
   "profile.locked": "Este dispositivo ainda não consegue abrir o seu perfil. Abra o Parley num dos seus outros dispositivos e tente novamente.",
   "e2e.keyHeld": "Em espera: o número de segurança mudou. Verifique-o ou escolha “Enviar mesmo assim”.",
   "auth.birthDateNeeded": "Introduza a sua data de nascimento para criar uma conta.",
-  "auth.tooYoung": "O Parley destina-se a pessoas com 13 anos ou mais, por isso esta conta não pode ser criada.",
+  "auth.tooYoung": "Tem de ter 13 anos ou mais para usar o Parley.",
+  "groups.slowMode": "O modo lento está ativado. Aguarde um pouco antes de enviar outra mensagem.",
 };

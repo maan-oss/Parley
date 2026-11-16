@@ -113,7 +113,6 @@ export const hr: Translation<typeof en> = {
   "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "Stranica nije pronađena",
   "notFound.title": "Ova stranica nije ovdje",
-  "notFound.text": "Poveznica možda ne radi ili je stranica premještena. Vaši razgovori čekaju tamo gdje ste ih ostavili.",
   "notFound.home": "Idi na razgovore",
   "error.title": "Nešto nije u redu",
   "error.text": "Parley nije mogao prikazati ovaj zaslon. Vaše poruke su sigurne. Pokušajte ponovo, a ako se problem ponavlja, ponovo učitajte stranicu.",

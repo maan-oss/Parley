@@ -27,11 +27,15 @@ const shot = (page, name) => page.screenshot({ path: path.join(OUT, name) }).cat
 
 async function signUp(page, who) {
   await page.goto(`${BASE}/welcome`);
-  await page.getByRole("tab", { name: "Create account", exact: true }).click();
+  await page.getByRole("button", { name: "Create account", exact: true }).click();
   await page.getByLabel("Your name", { exact: true }).fill(who.name);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Password", { exact: true }).fill(who.pw);
+  await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
+  await page.locator("form button[type=submit]").click();
   await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup", { timeout: T });
@@ -84,7 +88,7 @@ const bareSticker = (img) =>
 
 // The share of the maker's canvas that is see-through.
 const clearShare = (page) =>
-  page.locator("[data-sticker-maker] canvas").evaluate((c) => {
+  page.locator("[data-sticker-maker] canvas[data-flight-source]").evaluate((c) => {
     const { data } = c.getContext("2d").getImageData(0, 0, c.width, c.height);
     let clear = 0;
     for (let i = 3; i < data.length; i += 4) if (data[i] < 8) clear += 1;
@@ -275,7 +279,7 @@ try {
   const cut = await clearShare(A);
   log((await A.getByRole("tab", { name: "Cut out person", exact: true }).getAttribute("aria-selected")) === "true" && cut > rounded + 0.1, "Cut out keeps only the person", `${Math.round(cut * 100)}% clear`);
   await shot(A, "5-a-maker-cutout.png");
-  await A.getByRole("button", { name: "Send sticker", exact: true }).click();
+  await A.getByRole("button", { name: "Make sticker", exact: true }).click();
   await check("the maker closes on Send", maker.waitFor({ state: "detached", timeout: 5000 }));
   const custom = B.locator("[data-sticker-message=custom] img").last();
   await check("Ben gets the sticker made from the photo", custom.waitFor({ timeout: T }));

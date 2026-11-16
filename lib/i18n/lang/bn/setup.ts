@@ -7,6 +7,8 @@ export const bn: Translation<typeof en> = {
   "done.title": "সব প্রস্তুত, {name}।",
   "name.title": "মানুষ আপনাকে কী নামে ডাকবে?",
   "name.addPhoto": "একটি ছবি যোগ করুন",
+  "name.greet": "আপনার সঙ্গে পরিচিত হয়ে ভালো লাগল, {name}।",
+  "name.photoReason": "একটি ছবি যোগ করুন, যাতে সবাই বুঝতে পারে এটি আপনি।",
   "name.changePhoto": "ছবি বদলান",
   "alerts.title": "বিজ্ঞপ্তি চালু করবেন?",
   "label": "Parley সেট আপ করুন",

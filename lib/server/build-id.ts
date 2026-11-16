@@ -1,7 +1,8 @@
 import { readdirSync, readFileSync, type Dirent } from "node:fs";
 import path from "node:path";
 
-const dist = () => path.join(process.cwd(), process.env.PARLEY_DIST_DIR || ".next");
+// The comment stops the bundler from tracing the whole project because of a path it can't see statically.
+const dist = () => path.join(/*turbopackIgnore: true*/ process.cwd(), process.env.PARLEY_DIST_DIR || ".next");
 
 // The id of the build this server runs (Next writes it to <distDir>/BUILD_ID). The service worker keeps each build's files
 // under it (app/sw.js/route.ts), and each page says which build drew it ((app)/layout.tsx). Null in development, where

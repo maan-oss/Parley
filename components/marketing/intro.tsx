@@ -36,7 +36,10 @@ export function IntroOverlay() {
       <div className="h-[2px] w-44 overflow-hidden rounded-full bg-[var(--muted)]">
         <div className="h-full origin-left rounded-full metal motion-safe:animate-[intro-fill_900ms_ease-out_200ms_both]" />
       </div>
-      <p className="absolute bottom-8 text-[13px] text-muted-foreground">Click to skip</p>
+      <p className="absolute bottom-8 text-[13px] text-muted-foreground">
+        <span className="pointer-coarse:hidden">Click to skip</span>
+        <span className="hidden pointer-coarse:inline">Tap to skip</span>
+      </p>
     </div>
   );
 }

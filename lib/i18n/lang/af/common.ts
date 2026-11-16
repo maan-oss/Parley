@@ -113,7 +113,6 @@ export const af: Translation<typeof en> = {
   "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "Bladsy nie gevind nie",
   "notFound.title": "Hierdie bladsy is nie hier nie",
-  "notFound.text": "Die skakel is dalk gebroke, of die bladsy het dalk geskuif. U klette is waar u hulle gelos het.",
   "notFound.home": "Gaan na klets",
   "error.title": "Iets het verkeerd gegaan",
   "error.text": "Parley kon nie hierdie skerm wys nie. U boodskappe is veilig. Probeer weer, en as dit aanhou gebeur, laai die bladsy weer.",

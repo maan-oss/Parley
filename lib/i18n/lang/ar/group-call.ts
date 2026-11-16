@@ -89,7 +89,6 @@ export const ar: Translation<typeof en> = {
   "voiceChat.handsUp_many": "{count} يدًا مرفوعة",
   "voiceChat.invite": "دعوة للتحدث",
   "voiceChat.inviteName": "دعوة {name} للتحدث",
-  "voiceChat.inviteSub": "يُوجَّه إليهم الطلب. يبقى الميكروفون متوقفًا حتى يقرروا تشغيله.",
   "voiceChat.invited": "طُلب من {name} التحدث",
   "voiceChat.lower": "خفض اليد",
   "voiceChat.lowerName": "خفض يد {name}",
@@ -101,6 +100,5 @@ export const ar: Translation<typeof en> = {
   "voiceChat.captionsOff": "إيقاف التسميات التوضيحية المباشرة",
   "voiceChat.captionsPreparing": "جارٍ تجهيز التسميات التوضيحية على هذا الجهاز…",
   "voiceChat.captionsWaiting": "سيظهر هنا ما يقوله الناس.",
-  "voiceChat.captionsNote": "تُكتب على هذا الجهاز. لا يُرسل صوت المكالمة إلى أي مكان.",
   "voiceChat.captionsUnavailable": "التسميات التوضيحية المباشرة غير متاحة بلغتك على هذا الجهاز.",
 };

@@ -69,7 +69,6 @@ export const zhTW: Translation<typeof en> = {
   "voiceChat.handsUp_other": "{count} 人舉手",
   "voiceChat.invite": "邀請發言",
   "voiceChat.inviteName": "邀請 {name} 發言",
-  "voiceChat.inviteSub": "會向對方發出詢問。在對方選擇之前，對方的麥克風維持關閉。",
   "voiceChat.invited": "已邀請 {name} 發言",
   "voiceChat.lower": "放下手",
   "voiceChat.lowerName": "放下 {name} 的手",
@@ -81,6 +80,5 @@ export const zhTW: Translation<typeof en> = {
   "voiceChat.captionsOff": "關閉即時字幕",
   "voiceChat.captionsPreparing": "正在此裝置上準備字幕…",
   "voiceChat.captionsWaiting": "大家說的話會顯示在這裡。",
-  "voiceChat.captionsNote": "字幕在此裝置上產生，通話音訊不會傳送到任何地方。",
   "voiceChat.captionsUnavailable": "此裝置上暫不支援你所用語言的即時字幕。",
 };

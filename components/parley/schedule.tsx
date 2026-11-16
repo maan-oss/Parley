@@ -387,7 +387,6 @@ function ScheduleForm({ initial, presetUserId, onDone }: { initial: ScheduledCal
             );
           })}
         </div>
-        <p className="mt-3 text-[12.5px] text-muted-foreground">{t("calls.schedule.dashedHint")}</p>
       </section>
 
       <section>
@@ -575,10 +574,9 @@ function ScheduleMessageForm({ words, online, onDone, onSchedule }: { words: str
 
         {!waiting && <DateTimeCard value={at} min={now} max={now + YEAR} onChange={choose} />}
 
-        {!waiting && <p className="text-[12.5px] leading-snug text-muted-foreground">{t("thread.schedule.note")}</p>}
       </div>
 
-      <div className="sticky bottom-0 mt-auto flex flex-col gap-2 border-t border-foreground/[0.06] bg-[color-mix(in_oklab,var(--card)_86%,transparent)] px-5 pt-3 pb-4 backdrop-blur-xl md:px-6">
+      <div className="mt-auto flex flex-col gap-2 px-5 pt-1 pb-5 md:px-6">
         {(problem || bad) && (
           <p role="alert" className="text-center text-[12.5px] leading-snug text-(--danger)">
             {t("errors.schedule.badTime")}
@@ -737,7 +735,7 @@ const WHEEL_SHOWN = 5;
 
 // The hour and minute (and morning or afternoon, on a 12-hour clock) as wheels that scroll and settle on a value, with
 // the chosen row lit across all of them. Arrow keys step each wheel.
-function TimeWheels({ value, onChange }: { value: number; onChange: (at: number) => void }) {
+export function TimeWheels({ value, onChange }: { value: number; onChange: (at: number) => void }) {
   const { t, locale } = useI18n();
   const style = clockStyle(locale);
   const digits = new Intl.NumberFormat(locale, { minimumIntegerDigits: 2, useGrouping: false });
@@ -799,6 +797,20 @@ function Wheel({ label, values, value, show, onChange, wide = false }: { label: 
     if (next !== undefined && next !== value) onChange(next);
   };
 
+  // With a mouse the wheel can be dragged as a finger drags it: its snapping waits while it moves, and on letting go it glides
+  // to the nearest row. A press that didn't move is still a tap on that row.
+  const drag = useRef<{ y: number; top: number; moved: boolean; id: number } | null>(null);
+  const swallow = useRef(false);
+  const endDrag = () => {
+    const d = drag.current;
+    drag.current = null;
+    const el = ref.current;
+    if (!d?.moved || !el) return;
+    swallow.current = true;
+    el.style.scrollSnapType = "";
+    el.scrollTo({ top: Math.round(el.scrollTop / WHEEL_ROW) * WHEEL_ROW, behavior: "smooth" });
+  };
+
   return (
     <div
       ref={ref}
@@ -816,7 +828,32 @@ function Wheel({ label, values, value, show, onChange, wide = false }: { label: 
         }
       }}
       // A finger, a mouse wheel or a tap on a row takes over from a glide.
-      onPointerDown={() => (gliding.current = null)}
+      onPointerDown={(e) => {
+        gliding.current = null;
+        if (e.pointerType !== "mouse" || e.button !== 0 || !ref.current) return;
+        drag.current = { y: e.clientY, top: ref.current.scrollTop, moved: false, id: e.pointerId };
+      }}
+      onPointerMove={(e) => {
+        const d = drag.current;
+        const el = ref.current;
+        if (!d || !el || e.pointerId !== d.id) return;
+        const dy = e.clientY - d.y;
+        if (!d.moved && Math.abs(dy) < 4) return;
+        if (!d.moved) {
+          d.moved = true;
+          el.setPointerCapture(e.pointerId);
+          el.style.scrollSnapType = "none";
+        }
+        el.scrollTop = d.top - dy;
+      }}
+      onPointerUp={endDrag}
+      onPointerCancel={endDrag}
+      onClickCapture={(e) => {
+        if (!swallow.current) return;
+        swallow.current = false;
+        e.preventDefault();
+        e.stopPropagation();
+      }}
       onWheel={() => (gliding.current = null)}
       onScroll={(e) => {
         const el = e.currentTarget;
@@ -832,7 +869,7 @@ function Wheel({ label, values, value, show, onChange, wide = false }: { label: 
         }, 90);
       }}
       className={cn(
-        "no-scrollbar relative snap-y snap-mandatory overflow-y-auto overscroll-contain rounded-[14px] outline-none focus-visible:ring-2 focus-visible:ring-foreground/25",
+        "no-scrollbar relative cursor-grab snap-y snap-mandatory overflow-y-auto overscroll-contain rounded-[14px] outline-none select-none focus-visible:ring-2 focus-visible:ring-foreground/25 active:cursor-grabbing",
         wide ? "w-[72px]" : "w-16",
       )}
       style={{

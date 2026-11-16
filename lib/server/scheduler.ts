@@ -2,6 +2,10 @@ import { parseLang, t } from "../i18n";
 import { normaliseState } from "../defaults";
 import { all, one, run } from "./pg";
 import { moveLegacyMessages, pruneGone } from "./docs";
+import { clearEnvelopes, clearGroupEnvelopes } from "./envelopes";
+import { sweepArchive } from "./archive";
+import { expireFiles, sweepWanted } from "./file-supply";
+import { moveColdMedia } from "./cold-media";
 import { pushToUser } from "./push";
 import { sweepStatuses } from "./statuses";
 import { deliverDue } from "./scheduled";
@@ -147,6 +151,19 @@ export function startScheduler() {
       } catch (err) {
         console.error("family sweep", err);
       }
+      // Envelopes past PARLEY_ENVELOPE_KEEP_DAYS (lib/server/envelopes.ts), a few seconds' worth each tick.
+      try {
+        await clearEnvelopes();
+        await clearGroupEnvelopes();
+      } catch (err) {
+        console.error("envelope sweep", err);
+      }
+      // Old, quiet messages leave the table for bundles in the blob store (lib/server/archive.ts), a few people each tick.
+      try {
+        await sweepArchive();
+      } catch (err) {
+        console.error("archive sweep", err);
+      }
       try {
         await sweepStaleUploads();
         await sweepStaleBackups();
@@ -161,6 +178,11 @@ export function startScheduler() {
         groupsSweptAt = Date.now();
         try {
           await sweepGroupData();
+          await moveColdMedia();
+          // Message files nobody has opened for PARLEY_MEDIA_KEEP_DAYS leave the server; devices that kept them can send
+          // them back (lib/server/file-supply.ts).
+          await expireFiles();
+          await sweepWanted();
           await pruneGone();
         } catch (err) {
           console.error("group sweep", err);

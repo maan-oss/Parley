@@ -69,7 +69,6 @@ export const th: Translation<typeof en> = {
   "voiceChat.handsUp_other": "ยกมือ {count} คน",
   "voiceChat.invite": "เชิญให้พูด",
   "voiceChat.inviteName": "เชิญ {name} ให้พูด",
-  "voiceChat.inviteSub": "ระบบจะถามเขา ไมโครโฟนของเขาจะปิดอยู่จนกว่าเขาจะเลือกเปิด",
   "voiceChat.invited": "เชิญ {name} ให้พูดแล้ว",
   "voiceChat.lower": "เอามือลง",
   "voiceChat.lowerName": "เอามือของ {name} ลง",
@@ -81,6 +80,5 @@ export const th: Translation<typeof en> = {
   "voiceChat.captionsOff": "ปิดคำบรรยายสด",
   "voiceChat.captionsPreparing": "กำลังเตรียมคำบรรยายบนอุปกรณ์นี้…",
   "voiceChat.captionsWaiting": "สิ่งที่ผู้คนพูดจะแสดงที่นี่",
-  "voiceChat.captionsNote": "เขียนบนอุปกรณ์นี้ เสียงของการโทรไม่ถูกส่งไปที่ใด",
   "voiceChat.captionsUnavailable": "คำบรรยายสดยังไม่รองรับภาษาของคุณบนอุปกรณ์นี้",
 };

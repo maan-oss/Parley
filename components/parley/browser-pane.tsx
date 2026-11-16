@@ -4,7 +4,7 @@
 // pane's header; the page itself is a web view the app places in the pane's open space (ParleyBrowserPlugin.swift), so a site
 // shows as it does in Safari. The pane slides in from its side and back out on the same curve as the chat beside it (ChatsFrame),
 // and the web view slides on that curve too on the app's side.
-import { useCallback, useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type RefObject } from "react";
+import { useEffect, useEffectEvent, useLayoutEffect, useRef, type RefObject } from "react";
 import { Lock } from "lucide-react";
 import { closeNativePage, moveNativePage, openNativePage, type PaneRect } from "@/lib/native/browser";
 import { useI18n } from "./i18n";
@@ -12,37 +12,8 @@ import { PanelGlyph } from "./panel-glyph";
 import { useTooltip } from "./tooltip";
 import { EASE_CSS, usePrefersReducedMotion } from "./ui";
 
-// Each chat screen that can hold the pane (ChatsFrame) says so here. A link asks for the pane through openPage.
-type Show = (url: string) => void;
-const hosts = new Set<Show>();
-
-// Shows a link in the browser pane. False when no chat screen is up to hold it, so the caller follows the link itself.
-export function openPage(url: string): boolean {
-  if (hosts.size === 0) return false;
-  for (const show of hosts) show(url);
-  return true;
-}
-
-// The pane's state, as the chat screen keeps it: the address to show, and whether it is sliding away. A link that arrives while a
-// page is open turns the same pane to the new address. One that arrives while it slides away starts a new pane: the app has already
-// sent that page away, so the page is opened again rather than the old pane being brought back.
-export type PagePane = { url: string; key: number; closing: boolean } | null;
-
-export function usePagePane() {
-  const [page, setPage] = useState<PagePane>(null);
-  useEffect(() => {
-    const show: Show = (url) => setPage((cur) => ({ url, key: cur && !cur.closing ? cur.key : Date.now(), closing: false }));
-    hosts.add(show);
-    return () => {
-      hosts.delete(show);
-    };
-  }, []);
-  // Close slides the page away first; the page reports back when it has gone (BrowserPage).
-  const close = useCallback(() => setPage((cur) => (cur ? { ...cur, closing: true } : cur)), []);
-  // Gone at once: a screen change underneath it, or the end of the slide away.
-  const gone = useCallback(() => setPage(null), []);
-  return { page, close, gone };
-}
+// The pane's bookkeeping lives in page-pane.ts, so it loads with the chat screen and this file only with a link.
+export { openPage, usePagePane, type PagePane } from "./page-pane";
 
 // The pane over the chat screen. `frame` is that screen: when `split` (an iPad, or an iPhone Duo open wide enough for two panes)
 // the pane takes the screen's right half and the chat keeps the left; on a phone the pane covers the whole screen. The page's

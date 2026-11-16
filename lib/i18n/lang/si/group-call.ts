@@ -69,7 +69,6 @@ export const si: Translation<typeof en> = {
   "voiceChat.handsUp_other": "අත් {count} ක් ඔසවා ඇත",
   "voiceChat.invite": "කතා කිරීමට ආරාධනා කරන්න",
   "voiceChat.inviteName": "{name} ට කතා කිරීමට ආරාධනා කරන්න",
-  "voiceChat.inviteSub": "ඔවුන්ගෙන් විමසනු ලැබේ. ඔවුන් තෝරන තුරු ඔවුන්ගේ මයික්‍රොෆෝනය ක්‍රියාවිරහිතව පවතී.",
   "voiceChat.invited": "{name} ගෙන් කතා කිරීමට ඉල්ලා සිටියා",
   "voiceChat.lower": "අත පහත් කරන්න",
   "voiceChat.lowerName": "{name} ගේ අත පහත් කරන්න",
@@ -81,6 +80,5 @@ export const si: Translation<typeof en> = {
   "voiceChat.captionsOff": "සජීවී උපසිරැසි ක්‍රියාවිරහිත කරන්න",
   "voiceChat.captionsPreparing": "මෙම උපාංගයේ උපසිරැසි සූදානම් කරමින්…",
   "voiceChat.captionsWaiting": "මිනිසුන් කියන දේ මෙහි පෙන්වයි.",
-  "voiceChat.captionsNote": "මෙය මෙම උපාංගයේම ලියනු ලැබේ. ඇමතුමේ ශ්‍රව්‍ය කොතැනකටවත් නොයැවේ.",
   "voiceChat.captionsUnavailable": "මෙම උපාංගයේ ඔබේ භාෂාවෙන් සජීවී උපසිරැසි නොමැත.",
 };

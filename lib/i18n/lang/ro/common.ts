@@ -113,7 +113,6 @@ export const ro: Translation<typeof en> = {
   "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "Pagina nu a fost găsită",
   "notFound.title": "Această pagină nu există",
-  "notFound.text": "Este posibil ca linkul să fie greșit sau pagina să fi fost mutată. Conversațiile dumneavoastră sunt exact unde le-ați lăsat.",
   "notFound.home": "Mergeți la conversații",
   "error.title": "A apărut o problemă",
   "error.text": "Parley nu a putut afișa acest ecran. Mesajele dumneavoastră sunt în siguranță. Încercați din nou și, dacă problema persistă, reîncărcați pagina.",

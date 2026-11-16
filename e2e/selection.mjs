@@ -21,11 +21,15 @@ const log = (ok, label, extra = "") => {
 
 async function signUp(page, who) {
   await page.goto(`${BASE}/welcome`);
-  await page.getByRole("tab", { name: "Create account", exact: true }).click();
+  await page.getByRole("button", { name: "Create account", exact: true }).click();
   await page.getByLabel("Your name", { exact: true }).fill(who.name);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Password", { exact: true }).fill(who.pw);
+  await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
+  await page.locator("form button[type=submit]").click();
   await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   // A new account opens on the first-run setup. These tests skip it.
@@ -190,8 +194,6 @@ try {
   await A.goto(`${BASE}/updates`);
   await A.getByRole("button", { name: "Add to my updates" }).first().click();
   await A.getByLabel("Update text", { exact: true }).fill("Viewers test");
-  // Done shows the update as it will be posted; Share update posts it from there (redesign).
-  await A.getByRole("button", { name: "Done", exact: true }).click();
   await A.getByRole("button", { name: /Share update/ }).click();
   await B.goto(`${BASE}/updates`);
   await B.getByRole("button", { name: `${ADA.name}: Viewers test` }).click();

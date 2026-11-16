@@ -1,8 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import { AnimatePresence } from "motion/react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import * as motion from "motion/react-m";
 import { Copy, Image as ImageIcon, RotateCw, ScanQrCode, Share2 } from "lucide-react";
 import { myContactLink } from "@/app/actions";
@@ -10,7 +9,8 @@ import { copyToClipboard } from "@/lib/clipboard";
 import { answered, failure, type Failure } from "@/lib/i18n/errors";
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
-import { Avatar, Button, Loading, Segmented, Sheet, spring, ConfirmSheet } from "./ui";
+import { cn } from "@/lib/cn";
+import { Avatar, Button, Loading, Segmented, Sheet, ConfirmSheet, usePrefersReducedMotion } from "./ui";
 import { QrPlate } from "./qr-plate";
 import { QrScanner, decodeQrImage } from "./link-with-code";
 
@@ -53,8 +53,27 @@ export function QrCodeSheet({ open, onClose, tab = "mine" }: { open: boolean; on
 }
 
 function QrBody({ first, onClose }: { first: QrTab; onClose: () => void }) {
-  const { t } = useI18n();
+  const { t, dir } = useI18n();
   const [tab, setTab] = useState<QrTab>(first);
+  const still = usePrefersReducedMotion();
+  // Both stay in place, one over the other, so the sheet keeps its size and a switch is only a quick slide and fade: no
+  // waiting for one to go before the other comes, and My code doesn't load again. The camera runs only while Scan shows.
+  const side = (k: QrTab) => (k === tab ? 0 : (k === "mine" ? -1 : 1) * (dir === "rtl" ? -1 : 1) * 28);
+  const panel = (k: QrTab, body: ReactNode) => (
+    <motion.div
+      key={k}
+      role="tabpanel"
+      aria-label={t(k === "mine" ? "settings.qr.mine" : "settings.qr.scan")}
+      aria-hidden={k !== tab || undefined}
+      inert={k !== tab || undefined}
+      className={cn("col-start-1 row-start-1 flex min-w-0 flex-col", k !== tab && "pointer-events-none")}
+      initial={false}
+      animate={{ opacity: k === tab ? 1 : 0, x: still ? 0 : side(k) }}
+      transition={{ type: "spring", visualDuration: 0.24, bounce: 0 }}
+    >
+      {body}
+    </motion.div>
+  );
   return (
     <div className="flex flex-col gap-4 px-5 pt-0.5 pb-6">
       <Segmented
@@ -67,11 +86,10 @@ function QrBody({ first, onClose }: { first: QrTab; onClose: () => void }) {
           { value: "scan", label: t("settings.qr.scan") },
         ]}
       />
-      <AnimatePresence initial={false} mode="wait">
-        <motion.div key={tab} role="tabpanel" aria-label={t(tab === "mine" ? "settings.qr.mine" : "settings.qr.scan")} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={spring}>
-          {tab === "mine" ? <MyCode /> : <ScanCode onOpen={onClose} />}
-        </motion.div>
-      </AnimatePresence>
+      <div className="grid overflow-hidden">
+        {panel("mine", <MyCode />)}
+        {panel("scan", <ScanCode active={tab === "scan"} onOpen={onClose} />)}
+      </div>
     </div>
   );
 }
@@ -144,7 +162,6 @@ function MyCode() {
           )}
         </div>
       </div>
-      <p className="px-2 text-center text-[12.5px] leading-relaxed text-muted-foreground">{t("settings.qr.private")}</p>
       <div className={native ? "grid grid-cols-2 gap-2.5" : "grid"}>
         <Button variant={native ? "glass" : "metal"} disabled={!url} onClick={copy}>
           <Copy size={16} aria-hidden /> {t("settings.qr.copyLink")}
@@ -168,7 +185,7 @@ function MyCode() {
   );
 }
 
-function ScanCode({ onOpen }: { onOpen: () => void }) {
+function ScanCode({ active, onOpen }: { active: boolean; onOpen: () => void }) {
   const router = useRouter();
   const { t, errorText } = useI18n();
   const [camera, setCamera] = useState(true);
@@ -213,9 +230,9 @@ function ScanCode({ onOpen }: { onOpen: () => void }) {
   };
 
   return (
-    <div className="flex flex-col gap-3.5">
+    <div className="flex flex-1 flex-col gap-3.5">
       <div className="mx-auto w-full max-w-[360px]">
-        {camera ? (
+        {camera && active ? (
           <QrScanner
             key={round}
             hint={t("settings.qr.pointCamera")}
@@ -241,8 +258,7 @@ function ScanCode({ onOpen }: { onOpen: () => void }) {
           {errorText(problem)}
         </p>
       )}
-      <p className="px-2 text-center text-[13px] leading-relaxed text-muted-foreground">{t("settings.qr.scanHint")}</p>
-      <Button variant="glass" className="w-full" disabled={reading} onClick={() => file.current?.click()}>
+      <Button variant="glass" className="mt-auto w-full" disabled={reading} onClick={() => file.current?.click()}>
         <ImageIcon size={17} aria-hidden /> {reading ? t("settings.qr.reading") : t("settings.qr.fromPhoto")}
       </Button>
       <input

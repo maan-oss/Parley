@@ -82,7 +82,8 @@ function WhenPicker({ value, now, onChange }: { value: number; now: number; onCh
   );
 }
 
-const FOOT = "sticky bottom-0 mt-auto flex flex-col gap-2 border-t border-foreground/[0.06] bg-[color-mix(in_oklab,var(--card)_86%,transparent)] px-5 pt-3 pb-4 backdrop-blur-xl md:px-6";
+// The buttons at the foot sit on the sheet itself, with no band of their own behind them.
+const FOOT = "mt-auto flex flex-col gap-2 px-5 pt-1 pb-5 md:px-6";
 
 // ----- In a composer -----
 
@@ -111,7 +112,6 @@ function ScheduleStatusForm({ onDone }: { onDone: () => void }) {
     <div className="flex min-h-full flex-col" data-status-schedule>
       <div className="flex flex-col gap-4 px-5 pb-4 md:px-6">
         <WhenPicker value={at} now={now} onChange={setAt} />
-        <p className="text-[12.5px] leading-snug text-muted-foreground">{t("status.schedule.note")}</p>
       </div>
       <div className={FOOT}>
         {bad && (
@@ -370,7 +370,6 @@ function EditScheduled({
           </div>
         </div>
         <WhenPicker value={at} now={now} onChange={setAt} />
-        <p className="text-[12.5px] leading-snug text-muted-foreground">{t("status.scheduled.editNote")}</p>
       </div>
       <div className={FOOT}>
         {bad && (

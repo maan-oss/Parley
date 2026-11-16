@@ -7,6 +7,8 @@ export const rw: Translation<typeof en> = {
   "done.title": "Byose biteguye, {name}.",
   "name.title": "Abantu bakwite iki?",
   "name.addPhoto": "Ongeraho ifoto",
+  "name.greet": "Twishimiye kukumenya, {name}.",
+  "name.photoReason": "Ongeraho ifoto kugira ngo abantu bamenye ko ari wowe.",
   "name.changePhoto": "Hindura ifoto",
   "alerts.title": "Ushaka amatangazo?",
   "label": "Shyiraho Parley",

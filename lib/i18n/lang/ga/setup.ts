@@ -7,6 +7,8 @@ export const ga: Translation<typeof en> = {
   "done.title": "Tá gach rud réidh, {name}.",
   "name.title": "Cad ba cheart do dhaoine a ghlaoch ort?",
   "name.addPhoto": "Cuir grianghraf leis",
+  "name.greet": "Tá áthas orainn bualadh leat, {name}.",
+  "name.photoReason": "Cuir grianghraf leis, ionas go mbeidh a fhios ag daoine gur tusa atá ann.",
   "name.changePhoto": "Athraigh an grianghraf",
   "alerts.title": "Fógraí a fháil?",
   "label": "Socraigh Parley",

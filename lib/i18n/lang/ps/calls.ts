@@ -145,6 +145,7 @@ export const ps: Translation<typeof en> = {
   "waiting.note": "ځواب ورکول به ستاسو اوسنی زنګ پای ته ورسوي.",
   "waiting.noteJoin": "ګډون به ستاسو اوسنی زنګ پای ته ورسوي.",
   "start.call": "زنګ ووهئ",
+  "start.more": "د زنګ وهلو نورې لارې",
   "start.join": "زنګ ته ګډون وکړئ",
   "start.select": "کسان وټاکئ",
   "start.sendLink": "د زنګ لینک ولېږئ",

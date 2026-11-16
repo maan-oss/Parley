@@ -145,6 +145,7 @@ export const bg: Translation<typeof en> = {
   "waiting.note": "Ако отговорите, текущото ви обаждане ще приключи.",
   "waiting.noteJoin": "Ако се включите, текущото ви обаждане ще приключи.",
   "start.call": "Обади се",
+  "start.more": "Още начини за обаждане",
   "start.join": "Включи се в обаждането",
   "start.select": "Избери хора",
   "start.sendLink": "Изпрати връзка за обаждане",

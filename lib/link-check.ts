@@ -43,6 +43,13 @@ const BRANDS: ReadonlyArray<{ name: string; tokens: readonly string[]; domains: 
   { name: "FedEx", tokens: ["fedex"], domains: ["fedex.com"] },
   { name: "Blue Dart", tokens: ["bluedart"], domains: ["bluedart.com"] },
   { name: "Australia Post", tokens: ["auspost"], domains: ["auspost.com.au"] },
+  { name: "Linkt", tokens: ["linkt"], domains: ["linkt.com.au"] },
+  { name: "CommBank", tokens: ["commbank", "netbank"], domains: ["commbank.com.au", "netbank.com.au"] },
+  { name: "Westpac", tokens: ["westpac"], domains: ["westpac.com.au", "westpac.co.nz"] },
+  { name: "Telstra", tokens: ["telstra"], domains: ["telstra.com.au", "telstra.com"] },
+  { name: "Optus", tokens: ["optus"], domains: ["optus.com.au"] },
+  { name: "Services Australia", tokens: ["servicesaustralia", "centrelink", "medicare"], domains: ["servicesaustralia.gov.au", "humanservices.gov.au"] },
+  { name: "ATO", tokens: ["atogov", "ato-gov", "atorefund", "ato-refund"], domains: ["ato.gov.au"] },
   { name: "myGov", tokens: ["mygov"], domains: ["my.gov.au", "mygov.in"] },
 ];
 
@@ -74,12 +81,6 @@ function oddLetters(raw: string, host: string): boolean {
   return latin && other;
 }
 
-// A link to a map. It goes to the phone's maps app (or Google Maps), not into a browser, so it never waits in a link sheet.
-export function isMapLink(url: URL): boolean {
-  if (/(^|\.)google\.[a-z.]+$/.test(url.hostname) && url.pathname.startsWith("/maps")) return true;
-  return url.hostname === "maps.app.goo.gl" || url.hostname === "maps.google.com";
-}
-
 // What might be wrong with a link, or null when nothing here stands out. `href` is the link as written in the message.
 export function linkRisk(href: string): LinkRisk | null {
   let url: URL;
@@ -106,3 +107,5 @@ export function linkRisk(href: string): LinkRisk | null {
   }
   return null;
 }
+
+export { isMapLink } from "./map-link";

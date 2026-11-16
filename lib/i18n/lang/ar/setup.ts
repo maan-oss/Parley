@@ -7,6 +7,8 @@ export const ar: Translation<typeof en> = {
   "done.title": "كل شيء جاهز، {name}.",
   "name.title": "بماذا يناديك الناس؟",
   "name.addPhoto": "أضف صورة",
+  "name.greet": "تشرّفنا بمعرفتك يا {name}.",
+  "name.photoReason": "أضف صورة ليعرف الناس أنه أنت.",
   "name.changePhoto": "تغيير الصورة",
   "alerts.title": "تفعيل التنبيهات؟",
   "label": "إعداد Parley",

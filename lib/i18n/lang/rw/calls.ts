@@ -145,6 +145,7 @@ export const rw: Translation<typeof en> = {
   "waiting.note": "Niwitaba, ihamagarwa urimo rirarangira.",
   "waiting.noteJoin": "Niwinjira, ihamagarwa urimo rirarangira.",
   "start.call": "Hamagara",
+  "start.more": "Ubundi buryo bwo guhamagara",
   "start.join": "Injira mu ihamagarwa",
   "start.select": "Hitamo abantu",
   "start.sendLink": "Ohereza umurongo w’ihamagarwa",

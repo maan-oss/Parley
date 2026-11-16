@@ -110,7 +110,6 @@ export const en = {
 
   // Settings → Meet people.
   "section.title": "Meet people",
-  "section.sub": "Language, area and interests",
   "section.languages": "Languages",
   "section.interests": "Interests",
   "section.area": "Your area",
@@ -128,10 +127,8 @@ export const en = {
   "people.interestPick": "Choose an interest",
   "people.intro": "People who speak your languages, live close by or share your interests. Each suggestion says why it’s here.",
   "people.setupTitle": "Find people you can talk with",
-  "people.setupText": "Add your area, languages or interests. Parley uses only these to suggest people.",
   "people.setupButton": "Set up Meet people",
   "people.emptyTitle": "No suggestions yet",
-  "people.emptyText": "New people show up here as they join. Try another filter, or widen how far you look in Settings.",
   "people.emptyButton": "Open Meet settings",
   "people.loading": "Finding people…",
   "people.loadFailed": "People couldn’t be loaded. Check your connection and try again.",
@@ -157,7 +154,6 @@ export const en = {
   // Saying hi.
   "sayHi.title": "Say hi to {name}",
   "sayHi.text": "Add a short note if you like. {name} can accept or decline. If they say no, nobody else is told, and you can ask again after {days} days.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.",
   "sayHi.noteLabel": "Add a short note if you like",
   "sayHi.note": "Your note",
   "sayHi.notePlaceholder": "What would you like to talk about?",
@@ -184,7 +180,7 @@ export const en = {
   "requests.blocked": "{name} is blocked.",
   "requests.takenBack": "Request taken back.",
   "requests.emptyTitle": "No requests yet",
-  "requests.emptyText": "When someone asks to talk, it shows up here. Requests you send show here too.",
+  "requests.emptyText": "When someone asks to talk with you, it shows up here.",
   "requests.openChat": "Open chat",
   "requests.more": "More options",
 

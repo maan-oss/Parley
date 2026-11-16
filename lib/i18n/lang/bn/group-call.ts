@@ -69,7 +69,6 @@ export const bn: Translation<typeof en> = {
   "voiceChat.handsUp_other": "{count}টি হাত তোলা",
   "voiceChat.invite": "বলার জন্য আমন্ত্রণ জানান",
   "voiceChat.inviteName": "{name}-কে বলার জন্য আমন্ত্রণ জানান",
-  "voiceChat.inviteSub": "তাঁকে জিজ্ঞেস করা হয়। তিনি নিজে না বেছে নেওয়া পর্যন্ত তাঁর মাইক্রোফোন বন্ধ থাকে।",
   "voiceChat.invited": "{name}-কে বলতে বলা হয়েছে",
   "voiceChat.lower": "হাত নামান",
   "voiceChat.lowerName": "{name}-এর হাত নামান",
@@ -81,6 +80,5 @@ export const bn: Translation<typeof en> = {
   "voiceChat.captionsOff": "লাইভ ক্যাপশন বন্ধ করুন",
   "voiceChat.captionsPreparing": "এই ডিভাইসে ক্যাপশন তৈরি হচ্ছে…",
   "voiceChat.captionsWaiting": "লোকে যা বলবে তা এখানে দেখা যাবে।",
-  "voiceChat.captionsNote": "এই ডিভাইসেই লেখা হয়। কলের অডিও কোথাও পাঠানো হয় না।",
   "voiceChat.captionsUnavailable": "এই ডিভাইসে আপনার ভাষায় লাইভ ক্যাপশন পাওয়া যায় না।",
 };

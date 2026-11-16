@@ -77,7 +77,6 @@ export const lt: Translation<typeof en> = {
   "voiceChat.handsUp_many": "{count} pakeltos rankos",
   "voiceChat.invite": "Pakviesti kalbėti",
   "voiceChat.inviteName": "Pakviesti kalbėti: {name}",
-  "voiceChat.inviteSub": "Jų paklausiama. Jų mikrofonas lieka išjungtas, kol jie nepasirinks.",
   "voiceChat.invited": "{name} pakviestas kalbėti",
   "voiceChat.lower": "Nuleisti ranką",
   "voiceChat.lowerName": "Nuleisti {name} ranką",
@@ -89,6 +88,5 @@ export const lt: Translation<typeof en> = {
   "voiceChat.captionsOff": "Išjungti subtitrus realiu laiku",
   "voiceChat.captionsPreparing": "Subtitrai ruošiami šiame įrenginyje…",
   "voiceChat.captionsWaiting": "Čia bus rodoma, ką sako žmonės.",
-  "voiceChat.captionsNote": "Rašoma šiame įrenginyje. Skambučio garsas niekur nesiunčiamas.",
   "voiceChat.captionsUnavailable": "Subtitrai realiu laiku šiame įrenginyje jūsų kalba nepasiekiami.",
 };

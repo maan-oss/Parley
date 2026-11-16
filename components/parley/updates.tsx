@@ -6,15 +6,17 @@ import { answered } from "@/lib/i18n/errors";
 import { AnimatePresence, LayoutGroup } from "motion/react";
 import * as motion from "motion/react-m";
 import { memo, useCallback, useEffect, useEffectEvent, useMemo, useRef, useState, useSyncExternalStore, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
-import { Music, Archive, Bell, BellOff, Camera, ChevronDown, ChevronRight, Lock, MessageCircle, Mic, MoreHorizontal, Pencil, Plus, RotateCw, X } from "lucide-react";
+import { Music, Archive, Bell, BellOff, CircleDashed, ChevronDown, ChevronRight, Lock, MessageCircle, Mic, MoreHorizontal, Plus, RotateCw, X } from "lucide-react";
+import { PickerSheet } from "./pickers";
+import { StatusPrivacy } from "./status-privacy";
 import { cn } from "@/lib/cn";
 import { isLightStatus, statusBackground } from "@/lib/look";
-import { COLLAGE_MIN, STATUS_VIDEO_MAX_BYTES, STATUS_VIDEO_TYPES, isLive, storyPeople } from "@/lib/status";
-import { archiveSnapshot, archivedPicture, archivedUpdate, serverArchive, subscribeArchive, type ArchivedUpdate } from "@/lib/status-archive";
+import { COLLAGE_MIN, STATUS_VIDEO_MAX_BYTES, STATUS_VIDEO_TYPES, isLive, isScopeKey, scopeUserOf, storyKeyOf, storyPeople } from "@/lib/status";
+import { archiveSnapshot, archivedUpdate, serverArchive, subscribeArchive, type ArchivedUpdate } from "@/lib/status-archive";
 import type { Id, Status, StatusMeta, User } from "@/lib/types";
 import { openDirect } from "@/app/actions";
 import { useApp, useCalmMotion } from "./provider";
-import { Avatar, Button, IconButton, ActionMenu, PageTitle, spring, useNow, useReduceMotion } from "./ui";
+import { Avatar, Button, Empty, IconButton, ActionMenu, PageTitle, spring, useNow, useReduceMotion } from "./ui";
 import { ScrollPage } from "./shell";
 import { useFileInput } from "./file-input";
 import type { PickedVideo, TextStart } from "./status-composer";
@@ -24,8 +26,9 @@ import { CloseMark, UpdateThumb, useStatusTime } from "./status-bits";
 import { ShareChoiceProvider } from "./status-share";
 import { whenIdle } from "./lazy";
 import { StoryRing, describeStatus } from "./status-strip";
-import { EmptyArt } from "./empty-art";
 import { useI18n } from "./i18n";
+import { haptic } from "@/lib/haptics";
+import { swallowNextClick } from "@/lib/swallow-click";
 
 // The Updates screen, as a stories feed: your own status first, then the people with updates you haven't seen, the ones you
 // have, and the people you've muted, folded away at the foot. Each person is a card the shape of a phone, with their newest
@@ -37,6 +40,14 @@ import { useI18n } from "./i18n";
 // The viewer and the composers load when first opened, so the list itself loads light. They are fetched once the screen has
 // settled, so a first tap on a story or on New update doesn't wait for them.
 const loadComposer = () => import("./status-composer");
+// The composers' code, fetched once the page has settled, so the first tap on one opens it at once and one composer can
+// hand over to another (text to voice, a photo picked) without a gap while it loads.
+const warmComposers = () => {
+  void loadComposer();
+  void import("./status-voice");
+  void import("./status-collage");
+  void import("./photo-editor");
+};
 const loadViewer = () => import("./status-viewer");
 const StatusViewer = dynamic(() => loadViewer().then((m) => m.StatusViewer), { ssr: false });
 const TextComposer = dynamic(() => loadComposer().then((m) => m.TextComposer), { ssr: false });
@@ -51,8 +62,10 @@ const readVideo = async (file: File) => (await loadComposer()).readVideo(file);
 type Reshare = StatusMeta["reshare"];
 type Compose =
   | { mode: "text"; start?: TextStart }
-  | { mode: "photo"; file: File; reshare?: Reshare }
-  | { mode: "video"; video: PickedVideo; reshare?: Reshare }
+  // `from`: the words of the text composer a photo or clip was picked in. They go with it as its caption, and closing it
+  // goes back to them.
+  | { mode: "photo"; file: File; reshare?: Reshare; from?: TextStart }
+  | { mode: "video"; video: PickedVideo; reshare?: Reshare; from?: TextStart }
   | { mode: "voice"; bg?: string; take?: VoiceTake; reshare?: Reshare }
   | { mode: "collage"; files: File[] }
   | null;
@@ -107,23 +120,22 @@ export function UpdatesScreen() {
   const [compose, setCompose] = useState<Compose>(null);
   const [viewing, setViewing] = useState<Viewing | null>(null);
   const [snap, setSnap] = useState<Snapshot | null>(null);
-  useEffect(() => whenIdle(() => Promise.all([loadViewer(), loadComposer()]), 1200), []);
+  useEffect(() => whenIdle(() => Promise.all([loadViewer(), warmComposers()]), 1200), []);
   const [menu, setMenu] = useState<{ person: Person; anchor: { x: number; y: number } | null } | null>(null);
   const [showMuted, setShowMuted] = useState(false);
   const meId = state.me.id;
 
   // Updates last a day. The server drops them; the screen stops showing them on the minute too.
   const live = useMemo(() => (now === null ? state.statuses : state.statuses.filter((s) => isLive(s, now))), [state.statuses, now]);
-  const mine = useMemo(() => live.filter((s) => s.userId === meId).sort((a, b) => a.createdAt - b.createdAt), [live, meId]);
+  // My status is my own updates to my contacts; a group's or channel's update is listed in that group's or channel's row.
+  const mine = useMemo(() => live.filter((s) => storyKeyOf(s) === meId).sort((a, b) => a.createdAt - b.createdAt), [live, meId]);
   const people = useMemo<Person[]>(
     () =>
-      storyPeople(live, meId, (id) => !!state.users[id]).map((p) => ({
-        user: state.users[p.userId],
-        items: p.items,
-        latest: p.latest,
-        unseen: p.unseen,
-      })),
-    [live, state.users, meId],
+      storyPeople(live, meId, (id) => !!state.users[id]).flatMap((p) => {
+        const user = isScopeKey(p.userId) ? scopeUserOf(p.userId, state.chats, p.latest) : state.users[p.userId];
+        return user ? [{ user, items: p.items, latest: p.latest, unseen: p.unseen }] : [];
+      }),
+    [live, state.users, state.chats, meId],
   );
   const muted = useMemo(() => new Set(state.mutedUpdates ?? []), [state.mutedUpdates]);
   const isRecent = (p: Person) => p.unseen > 0 || !!snap?.recent.has(p.user.id);
@@ -156,6 +168,8 @@ export function UpdatesScreen() {
     setViewing({ ids: run.flatMap((p) => p.items.map((x) => x.id)), start: Math.max(0, first), origin: originOf(e) });
   }, []);
   const openMenu = useCallback((personId: Id, anchor: { x: number; y: number } | null) => {
+    // A group's or channel's row has no menu: muting is for people.
+    if (isScopeKey(personId)) return;
     const s = sections.current;
     const person = [...s.recent, ...s.seen, ...s.quiet].find((p) => p.user.id === personId);
     if (person) setMenu({ person, anchor });
@@ -212,17 +226,22 @@ export function UpdatesScreen() {
     else if (reason === "length") toast(t("status.compose.lengthUnknown"));
     else toast(t("status.compose.unreadable"));
   };
+  const draft = useRef<TextStart | undefined>(undefined);
   const choose = async (files: File[]) => {
+    const from = draft.current?.body.trim() ? draft.current : undefined;
+    draft.current = undefined;
     const photos = files.filter((f) => f.type.startsWith("image/"));
     if (photos.length >= COLLAGE_MIN) return setCompose({ mode: "collage", files: photos });
     const file = files[0];
     if (!file) return;
-    if (file.type.startsWith("image/")) return setCompose({ mode: "photo", file });
+    if (file.type.startsWith("image/")) return setCompose({ mode: "photo", file, from, reshare: from?.reshare });
     const res = await readVideo(file);
-    if (res.ok) return setCompose({ mode: "video", video: res.video });
+    if (res.ok) return setCompose({ mode: "video", video: res.video, from, reshare: from?.reshare });
     videoProblem(res.reason);
   };
   const media = useFileInput(`image/*,${STATUS_VIDEO_TYPES.join(",")}`, true, (files) => void choose([...files]));
+  // A photo or clip closed without sharing goes back to the words it was picked over, if any.
+  const closeMedia = (from: TextStart | undefined, sent?: boolean) => setCompose(from && !sent ? { mode: "text", start: from } : null);
   // The photos for a collage: from the Layout button, or more for a collage already open.
   const moreFor = useRef<((files: File[]) => void) | null>(null);
   const layoutPicker = useFileInput("image/*", true, (files) => {
@@ -283,7 +302,7 @@ export function UpdatesScreen() {
         window.setTimeout(() => setCompose({ mode: "text" }), 0);
         return;
       }
-      const list = (story === "mine" ? state.statuses.filter((x) => x.userId === meId) : state.statuses.filter((x) => x.userId === story)).filter((x) => isLive(x)).sort((a, b) => a.createdAt - b.createdAt);
+      const list = (story === "mine" ? state.statuses.filter((x) => storyKeyOf(x) === meId) : state.statuses.filter((x) => storyKeyOf(x) === story)).filter((x) => isLive(x)).sort((a, b) => a.createdAt - b.createdAt);
       if (list.length === 0) return;
       const first = list.findIndex((x) => !x.viewed);
       window.setTimeout(() => setViewing({ ids: list.map((x) => x.id), start: Math.max(0, first), origin: null }), 0);
@@ -294,7 +313,7 @@ export function UpdatesScreen() {
     if (!s) return;
     asked.current = true;
     router.replace("/updates");
-    const person = state.statuses.filter((x) => x.userId === s.userId && isLive(x)).sort((a, b) => a.createdAt - b.createdAt);
+    const person = state.statuses.filter((x) => storyKeyOf(x) === storyKeyOf(s) && isLive(x)).sort((a, b) => a.createdAt - b.createdAt);
     // Opened once the screen has drawn, as a tap on the update would.
     window.setTimeout(() => {
       if (s.meta?.undecryptable || !isLive(s)) return toast(t("status.reshare.gone"));
@@ -307,14 +326,16 @@ export function UpdatesScreen() {
   }, [state.statuses]);
 
   // Off in Settings → Chats: this screen goes back to the chat list, and shows nothing meanwhile.
+  const [privacyOpen, setPrivacyOpen] = useState(false);
   const showUpdates = state.settings.showUpdates;
   useEffect(() => {
     if (!showUpdates) router.replace("/chats");
   }, [showUpdates, router]);
   if (!showUpdates) return null;
 
+  // A phone shows one card under another; a computer lays them out in rows across the window.
   const cards = (key: "recent" | "seen", section: Person[]) => (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-5 split:grid split:grid-cols-[repeat(auto-fill,minmax(196px,1fr))] split:gap-4">
       <AnimatePresence initial={false}>
         {section.map((p) => (
           <StoryCard key={p.user.id} section={key} person={p} now={now} seenKey={p.items.map((s) => (shownSeen(s) ? "1" : "0")).join("")} onOpen={open} onMenu={openMenu} />
@@ -327,13 +348,14 @@ export function UpdatesScreen() {
     <>
       {/* Statuses is a tab now, so its header is the same title row as Chats and Calls, not a step in from somewhere. */}
       {/* The title sits where every tab's title sits, so switching tabs never moves it. */}
-      <div className="mx-auto w-full max-w-[400px]">
+      <div className="mx-auto w-full max-w-[400px] split:max-w-[880px] split:px-2">
         <PageTitle
-          className="md:px-0"
+          className="md:px-0 split:px-6"
           title={t("chats.nav.updates")}
-          // Labelled, not just an icon: a phone has no hover to show what the lock is for.
+          // Labelled, not just an icon: a phone has no hover to show what the lock is for. It opens the choice here, over the
+          // page, and nothing moves behind it.
           trailing={
-            <Button variant="glass" size="sm" onClick={() => router.push("/settings/privacy#status")}>
+            <Button variant="glass" size="sm" onClick={() => setPrivacyOpen(true)}>
               <Lock size={15} strokeWidth={1.8} aria-hidden />
               {t("status.privacyButton")}
             </Button>
@@ -346,7 +368,9 @@ export function UpdatesScreen() {
         {/* The top of the page is a resting place too (snap-start), so the page opens at the top with your status in view
             rather than snapping down to the middle of the first story. */}
         <div aria-hidden className="h-0 snap-start" />
-        <div className="mx-auto flex w-full max-w-[400px] flex-col gap-7 px-4 pb-6 md:px-0">
+        <div className="mx-auto flex w-full max-w-[400px] flex-col gap-7 px-4 pb-6 md:px-0 split:max-w-[880px] split:px-8">
+          {/* Your own status, then what's scheduled and the archive under it, one column in the middle of the page. */}
+          <div className="flex flex-col gap-3">
           <MyStatusCard
             mine={mine}
             pending={pending}
@@ -354,10 +378,10 @@ export function UpdatesScreen() {
             onView={openMine}
             onAdd={addFirst}
             onText={() => setCompose({ mode: "text" })}
-            onMedia={() => media.open()}
           />
           <ScheduledUpdates mine={mine} />
           <ArchiveRow />
+          </div>
 
           <LayoutGroup>
             {recent.length > 0 && (
@@ -400,15 +424,8 @@ export function UpdatesScreen() {
             )}
           </LayoutGroup>
 
-          {people.length === 0 && (
-            <div className="flex flex-col items-center px-6 pt-4 pb-10 text-center">
-              {/* The action is the My status row above, so the empty picture carries no button of its own. */}
-              <EmptyArt variant="updates" />
-              <p className="mt-5 text-[17px] font-semibold tracking-tight">{t("status.empty.title")}</p>
-              {/* The nudge to share is for someone who hasn't yet; with an update of your own up, the title says it all. */}
-              {mine.length === 0 && <p className="mx-auto mt-1.5 max-w-[30ch] text-[14px] leading-relaxed text-muted-foreground">{t("status.empty.text")}</p>}
-            </div>
-          )}
+          {/* The action is the My status row above, so the empty picture carries no button of its own. */}
+          {people.length === 0 && <Empty icon={CircleDashed} art="updates" title={t("status.empty.title")} text={t("status.empty.text")} className="pt-6" />}
         </div>
       </ScrollPage>
 
@@ -417,6 +434,19 @@ export function UpdatesScreen() {
         onClose={() => setMenu(null)}
         anchor={menu?.anchor}
         title={menu ? menu.person.user.name : undefined}
+        // Held on a phone: their newest update lifts over the page, with who it is, above the menu.
+        preview={
+          menu ? (
+            <div className="relative aspect-[9/16] h-[min(46dvh,380px)] overflow-hidden rounded-[24px] bg-[#12110f] shadow-[0_30px_70px_-26px_rgb(0_0_0/0.7)] ring-1 ring-white/10">
+              <UpdateThumb status={menu.person.latest} size={240} />
+              <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/75 to-transparent" />
+              <span className="absolute inset-x-0 bottom-0 flex items-center gap-2.5 p-3 text-white">
+                <Avatar name={menu.person.user.name} hue={menu.person.user.hue} photo={menu.person.user.photo} size={32} />
+                <span className="min-w-0 truncate text-[15px] font-semibold [text-shadow:0_1px_3px_rgb(0_0_0/0.5)]">{menu.person.user.name}</span>
+              </span>
+            </div>
+          ) : undefined
+        }
         items={
           menu
             ? [
@@ -429,23 +459,31 @@ export function UpdatesScreen() {
         }
       />
 
+      <PickerSheet open={privacyOpen} onClose={() => setPrivacyOpen(false)} title={t("status.privacyButton")}>
+        <StatusPrivacy inSheet archive />
+      </PickerSheet>
+
       {viewing && <StatusViewer key={`${viewing.ids[0]}-${viewing.start}`} ids={viewing.ids} start={viewing.start} origin={viewing.origin} onClose={closeViewer} onReshare={(s) => void reshare(s)} />}
 
       {/* Who gets the update and when it goes, chosen in whichever composer is open, and let go when it closes. */}
       <ShareChoiceProvider open={compose !== null}>
-        <AnimatePresence>
+        {/* Swapping one composer for another (custom) is in place: the one going leaves at once, under the one coming. */}
+        <AnimatePresence custom={compose !== null}>
           {compose?.mode === "text" && (
             <TextComposer
               key="text"
               start={compose.start}
               onClose={() => setCompose(null)}
               onPosted={posted}
-              onMedia={() => media.open()}
+              onMedia={(d) => {
+                draft.current = d;
+                media.open();
+              }}
               onLayout={() => layoutPicker.open()}
               onVoice={(bg) => setCompose({ mode: "voice", bg })}
             />
           )}
-          {compose?.mode === "video" && <VideoComposer key={compose.video.src} video={compose.video} reshare={compose.reshare} onClose={() => setCompose(null)} onPickAnother={() => media.open()} onPosted={posted} />}
+          {compose?.mode === "video" && <VideoComposer key={compose.video.src} video={compose.video} reshare={compose.reshare} caption={compose.from?.body} onClose={(sent) => closeMedia(compose.from, sent)} onPickAnother={() => media.open()} onPosted={posted} />}
           {compose?.mode === "voice" && <VoiceComposer key="voice" initialBg={compose.bg} take={compose.take} reshare={compose.reshare} onClose={() => setCompose(null)} />}
           {compose?.mode === "collage" && (
             <CollageComposer
@@ -458,8 +496,10 @@ export function UpdatesScreen() {
               }}
             />
           )}
+          {compose?.mode === "photo" && (
+            <PhotoComposer key={`${compose.file.name}-${compose.file.lastModified}`} file={compose.file} reshare={compose.reshare} caption={compose.from?.body} onClose={(sent) => closeMedia(compose.from, sent)} onPosted={posted} />
+          )}
         </AnimatePresence>
-        {compose?.mode === "photo" && <PhotoComposer key={`${compose.file.name}-${compose.file.lastModified}`} file={compose.file} reshare={compose.reshare} onClose={() => setCompose(null)} onPosted={posted} />}
       </ShareChoiceProvider>
     </>
   );
@@ -501,7 +541,6 @@ function MyStatusCard({
   onView,
   onAdd,
   onText,
-  onMedia,
 }: {
   mine: Status[];
   pending: PendingStatus[];
@@ -509,7 +548,6 @@ function MyStatusCard({
   onView: (e: ReactMouseEvent<HTMLElement>) => void;
   onAdd: (e: ReactMouseEvent<HTMLElement>) => void;
   onText: () => void;
-  onMedia: () => void;
 }) {
   const { state } = useApp();
   const { t, locale, errorText } = useI18n();
@@ -533,7 +571,7 @@ function MyStatusCard({
   ) : mine.length ? (
     t("status.mine.summary", { count: mine.length, time: when(latest.createdAt, now) })
   ) : (
-    t("status.mine.tapToAdd")
+    t("status.mine.addHint")
   );
   const label = failed.length ? t("status.mine.retryLabel") : mine.length ? t("status.mine.label", { count: mine.length }) : t("status.mine.add");
 
@@ -571,7 +609,8 @@ function MyStatusCard({
   );
 
   return (
-    <div className="relative flex items-center gap-1 rounded-[24px] bg-card p-2 pe-2 text-card-foreground shadow-[0_1px_0_rgb(31_29_26/0.06),0_8px_24px_-16px_rgb(31_29_26/0.35)]">
+    // The whole card is the button: its hover and press fill it edge to edge.
+    <div className="relative flex items-center rounded-[24px] bg-card text-card-foreground shadow-[0_1px_0_rgb(31_29_26/0.06),0_8px_24px_-16px_rgb(31_29_26/0.35)]">
       <button
         type="button"
         onClick={(e) => {
@@ -580,7 +619,7 @@ function MyStatusCard({
           onAdd(e);
         }}
         aria-label={label}
-        className="flex min-w-0 flex-1 items-center gap-3.5 rounded-[18px] px-1.5 py-1.5 text-start transition-colors outline-none focus-light hover:bg-foreground/[0.04] active:bg-foreground/[0.06]"
+        className="flex min-w-0 flex-1 items-center gap-3.5 rounded-[24px] px-3.5 py-3.5 text-start transition-colors outline-none focus-light hover:bg-foreground/[0.04] active:bg-foreground/[0.06]"
       >
         {/* Green when the newest update is for close friends, as the people it went to see it. */}
         <StoryRing tone={tone} progress={going?.progress ?? 0} orbit={tone === "live" && !still} close={latest?.audience === "close"}>
@@ -588,9 +627,11 @@ function MyStatusCard({
         </StoryRing>
         <span className="min-w-0 flex-1">
           <span className="block text-[16px] font-semibold">{t("status.mine.title")}</span>
-          <span suppressHydrationWarning className="line-clamp-2 block text-[13px] leading-snug text-muted-foreground tabular-nums">
-            {subtitle}
-          </span>
+          {subtitle && (
+            <span suppressHydrationWarning className="line-clamp-2 block text-[13px] leading-snug text-muted-foreground tabular-nums">
+              {subtitle}
+            </span>
+          )}
         </span>
       </button>
       {/* The + adds another update: it sits beside the card's button, so both are real buttons. */}
@@ -604,14 +645,7 @@ function MyStatusCard({
       >
         <Plus size={13} strokeWidth={2.6} />
       </motion.button>
-      {failed.length > 0 ? (
-        <IconButton label={t("status.mine.discard")} icon={X} tone="ghost" size="md" onClick={() => failed.forEach((p) => discardStatus(p.key))} />
-      ) : (
-        <>
-          <IconButton label={t("status.compose.photoOrVideo")} icon={Camera} tone="ghost" size="md" onClick={onMedia} />
-          <IconButton label={t("status.newText")} icon={Pencil} tone="ghost" size="md" onClick={onText} />
-        </>
-      )}
+      {failed.length > 0 && <IconButton label={t("status.mine.discard")} icon={X} tone="ghost" size="md" className="me-2" onClick={() => failed.forEach((p) => discardStatus(p.key))} />}
     </div>
   );
 }
@@ -627,7 +661,6 @@ function ArchiveRow() {
   const kept = useSyncExternalStore(subscribe, archiveSnapshot, serverArchive).items;
   const newest = kept[0];
   if (!newest) return null;
-  const picture = archivedPicture(newest);
   return (
     <motion.button
       type="button"
@@ -639,11 +672,9 @@ function ArchiveRow() {
       data-archive-row
       className="flex min-h-[60px] w-full items-center gap-3.5 rounded-[22px] bg-card px-3 py-2 text-start text-card-foreground shadow-[0_1px_0_rgb(31_29_26/0.06),0_8px_24px_-16px_rgb(31_29_26/0.35)] transition-[background-color,transform] duration-150 outline-none focus-light hover:bg-[color-mix(in_oklab,var(--card),var(--foreground)_3%)] active:scale-[0.99]"
     >
-      <span className="relative h-[46px] w-[34px] shrink-0 overflow-hidden rounded-[10px] bg-[#12110f]">
-        <UpdateThumb status={newest} size={34} image={picture} />
-        <span aria-hidden className="absolute inset-0 grid place-items-center bg-black/30 text-white">
-          <Archive size={15} strokeWidth={2} />
-        </span>
+      {/* The archive's own mark, as a settings row has one; what is in it is said under its name. */}
+      <span aria-hidden className="grid size-[46px] shrink-0 place-items-center rounded-full bg-foreground/[0.06] text-foreground/80">
+        <Archive size={20} strokeWidth={1.8} />
       </span>
       <span className="min-w-0 flex-1">
         <span className="block text-[15px] leading-tight font-semibold">{t("status.archive.title")}</span>
@@ -685,23 +716,66 @@ const StoryCard = memo(
     const light = s.kind === "voice" || s.kind === "text" ? isLightStatus(s.bg) : false;
     const ink = light ? "text-[#1d1b18]" : "text-white";
     const caption = s.meta?.caption;
+    // Held under a finger, the card presses in a little, then lifts over the page with its menu (ActionMenu's preview).
+    // Lifting the finger after a hold opens nothing.
+    const hold = useRef<{ x: number; y: number; timer: number } | null>(null);
+    const held = useRef(false);
+    const [pressing, setPressing] = useState(false);
+    const endHold = () => {
+      if (hold.current) window.clearTimeout(hold.current.timer);
+      hold.current = null;
+      setPressing(false);
+    };
     return (
       <motion.div
+        onPointerDown={(e) => {
+          held.current = false;
+          if (e.pointerType === "mouse") return;
+          endHold();
+          setPressing(true);
+          hold.current = {
+            x: e.clientX,
+            y: e.clientY,
+            timer: window.setTimeout(() => {
+              held.current = true;
+              hold.current = null;
+              setPressing(false);
+              haptic("light");
+              swallowNextClick();
+              onMenu(user.id, null);
+            }, 440),
+          };
+        }}
+        onPointerMove={(e) => {
+          const h = hold.current;
+          if (h && Math.hypot(e.clientX - h.x, e.clientY - h.y) > 8) endHold();
+        }}
+        onPointerUp={endHold}
+        onPointerCancel={endHold}
+        onPointerLeave={endHold}
         layout="position"
         layoutId={`status-person-${user.id}`}
         initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
+        animate={{ opacity: 1, y: 0, scale: pressing ? 0.97 : 1 }}
         exit={{ opacity: 0 }}
         transition={spring}
         className="relative mx-auto aspect-[9/16] w-full max-w-[340px] snap-center overflow-hidden rounded-[26px] bg-[#12110f] shadow-[0_18px_40px_-22px_rgb(31_29_26/0.55)]"
         onContextMenu={(e) => {
           e.preventDefault();
+          if (held.current) return;
+          endHold();
           onMenu(user.id, { x: e.clientX, y: e.clientY });
         }}
       >
         <button
           type="button"
-          onClick={(e) => onOpen(section, user.id, e)}
+          onClick={(e) => {
+            if (held.current) {
+              held.current = false;
+              return;
+            }
+            onOpen(section, user.id, e);
+          }}
           aria-label={label}
           data-status-thumb={user.id}
           className={cn("group absolute inset-0 block size-full overflow-hidden text-start outline-none focus-light", ink)}

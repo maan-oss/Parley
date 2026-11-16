@@ -113,7 +113,6 @@ export const fil: Translation<typeof en> = {
   "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "Hindi nahanap ang pahina",
   "notFound.title": "Wala rito ang pahinang ito",
-  "notFound.text": "Maaaring sira ang link, o lumipat na ang pahina. Nasa dating lugar pa rin ang iyong mga chat.",
   "notFound.home": "Pumunta sa mga chat",
   "error.title": "May nagkamali",
   "error.text": "Hindi maipakita ng Parley ang screen na ito. Ligtas ang iyong mga mensahe. Subukan ulit, at kung paulit-ulit ito, i-reload ang pahina.",

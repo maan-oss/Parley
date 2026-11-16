@@ -56,6 +56,8 @@ export type Op =
   // a few ids rather than the whole list again.
   | { type: "memberDelta"; chatId: Id; add: Id[]; remove: Id[]; message: Message | null }
   | { type: "block"; userId: Id; value: boolean }
+  // Takes someone off your contacts (value true), or puts them back (false). The server keeps it (lib/server/contacts.ts).
+  | { type: "removeContact"; userId: Id; value: boolean }
   | { type: "report"; chatId: Id; at: number }
   | { type: "settings"; patch: SettingsPatch }
   // Your name and about line. A sealed profile (lib/e2e/profile.ts) carries the about line sealed (aboutCipher, "" for none) and
@@ -75,6 +77,10 @@ export type Op =
   // an encrypted file whose reference and key go sealed under the group's key (cipher, "" for none); the server then sends ""
   // for `src`, and each member's browser opens the cipher into it (lib/e2e/group.ts).
   | { type: "chatPhoto"; chatId: Id; src: string; message: Message | null; cipher?: string }
+  // A group's banner picture, set by whoever may edit its info. Sealed the same way as the group's photo (cipher, "" for none).
+  | { type: "chatBanner"; chatId: Id; src: string; cipher?: string }
+  // A group's banner colour: a hue (0-359), or null for the automatic colour. Plain: a colour is nothing a name or a photo says.
+  | { type: "chatTone"; chatId: Id; hue: number | null }
   // A group's name or description, and its rules. The server checks who may, and adds the line saying who did it.
   // A group's name or description. An encrypted group carries them sealed (nameCipher, descriptionCipher; "" for no description),
   // and the server never sees them in clear; a legacy group carries them plain.
@@ -123,6 +129,8 @@ export type Op =
   | { type: "chatPrivacy"; chatId: Id; value: boolean }
   // Whether a group approves new members (the server checks that only its admins change it).
   | { type: "joinApproval"; chatId: Id; value: boolean }
+  // A group's slow mode: seconds between one member's messages (the server checks that only its admins set it, and only a step in SLOW_STEPS).
+  | { type: "slowMode"; chatId: Id; seconds: number }
   | { type: "replace"; state: State } // local only: a full copy from the server
   // Local only: older messages read back from this device's copy (lib/device-store.ts). Any the state already has stay as
   // they are.
@@ -480,6 +488,11 @@ export function reduce(state: State, op: Op): State {
     case "block":
       return { ...state, blocked: op.value ? Array.from(new Set([...state.blocked, op.userId])) : state.blocked.filter((u) => u !== op.userId) };
 
+    case "removeContact": {
+      const was = state.removedContacts ?? [];
+      return { ...state, removedContacts: op.value ? Array.from(new Set([...was, op.userId])) : was.filter((u) => u !== op.userId) };
+    }
+
     case "report":
       return { ...state, reports: [...state.reports, { chatId: op.chatId, at: op.at }] };
 
@@ -510,6 +523,29 @@ export function reduce(state: State, op: Op): State {
     // Handled by the browser (lib/e2e/profile.ts); a saved copy has nothing to change.
     case "profileKeys":
       return state;
+
+    case "chatBanner": {
+      const chats = state.chats.map((c) => {
+        if (c.id !== op.chatId) return c;
+        // bannerCipher is there only while a sealed banner is (removing one sends "").
+        const next: Chat = { ...c, banner: op.src };
+        if (op.cipher) next.bannerCipher = op.cipher;
+        else delete next.bannerCipher;
+        return next;
+      });
+      return { ...state, chats };
+    }
+
+    case "chatTone": {
+      const chats = state.chats.map((c) => {
+        if (c.id !== op.chatId) return c;
+        const next: Chat = { ...c };
+        if (op.hue === null) delete next.bannerHue;
+        else next.bannerHue = op.hue;
+        return next;
+      });
+      return { ...state, chats };
+    }
 
     case "chatPhoto": {
       const chats = state.chats.map((c) => {
@@ -621,10 +657,16 @@ export function reduce(state: State, op: Op): State {
         ...state,
         statuses: state.statuses.map((s) => {
           if (s.id !== op.statusId) return s;
+          // An empty emoji is a reaction taken back.
           if (s.userId === state.me.id) {
-            return { ...s, reactions: [...(s.reactions ?? []).filter((r) => r.id !== op.userId), { id: op.userId, emoji: op.emoji, at: op.at }] };
+            const others = (s.reactions ?? []).filter((r) => r.id !== op.userId);
+            return { ...s, reactions: op.emoji ? [...others, { id: op.userId, emoji: op.emoji, at: op.at }] : others };
           }
-          return op.userId === state.me.id ? { ...s, myReaction: op.emoji } : s;
+          if (op.userId !== state.me.id) return s;
+          if (op.emoji) return { ...s, myReaction: op.emoji };
+          const rest = { ...s };
+          delete rest.myReaction;
+          return rest;
         }),
       };
 
@@ -716,6 +758,9 @@ export function reduce(state: State, op: Op): State {
 
     case "joinApproval":
       return { ...state, chats: state.chats.map((c) => (c.id === op.chatId ? { ...c, joinApproval: op.value } : c)) };
+
+    case "slowMode":
+      return { ...state, chats: state.chats.map((c) => (c.id === op.chatId ? { ...c, slowSeconds: op.seconds } : c)) };
 
     case "schedule":
       return { ...state, scheduled: sortScheduled([...state.scheduled.filter((s) => s.id !== op.call.id), op.call]) };

@@ -155,9 +155,36 @@ export function placeNameFor(exact: LatLng, lang: string): Promise<string | null
   return found;
 }
 
-// Google's Maps link for a spot. Same on every device: it opens the app where there is one.
-export function mapsLink(at: LatLng): string {
+// Google's Maps link for a spot. Same on every device: it opens the app where there is one. With the spot's street address
+// (addressFor), Maps opens on that address by name; without it, on the coordinates.
+export function mapsLink(at: LatLng, address?: string | null): string {
+  if (address) return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
   return `https://www.google.com/maps/search/?api=1&query=${at.lat},${at.lng}`;
+}
+
+// A spot's street address, for opening it in Google Maps by name. This one is looked up at the exact spot (a street address
+// needs it): only when someone is about to open the spot in Google Maps, which is given the spot then anyway. Kept for the page's life.
+const addresses = new Map<string, Promise<string | null>>();
+const PRECISE = ["street_address", "premise", "subpremise", "establishment", "point_of_interest", "route", "intersection"];
+export function addressFor(exact: LatLng, lang: string): Promise<string | null> {
+  if (!mapsEnabled) return Promise.resolve(null);
+  const key = `${lang}|${exact.lat.toFixed(5)},${exact.lng.toFixed(5)}`;
+  const known = addresses.get(key);
+  if (known) return known;
+  const found = mapsApi().then(async (api) => {
+    try {
+      const { results } = await new api.Geocoder().geocode({ location: { lat: exact.lat, lng: exact.lng }, language: lang });
+      // The first answer that names a building or a street; a suburb or a city alone would open somewhere else in Maps.
+      const best = results.find((r) => r.types.some((t) => PRECISE.includes(t)));
+      return best?.formatted_address ?? null;
+    } catch {
+      addresses.delete(key);
+      return null;
+    }
+  });
+  if (addresses.size >= MAX_NAMES) addresses.delete(addresses.keys().next().value as string);
+  addresses.set(key, found);
+  return found;
 }
 
 // Places search, as someone types. A session token ties the typing and the pick together for billing; it ends

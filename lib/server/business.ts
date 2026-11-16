@@ -250,8 +250,8 @@ async function dropPhotos(paths: string[]): Promise<void> {
     // An id may hold "_", which LIKE reads as any letter, so it is escaped.
     const used = await one(
       `SELECT 1 FROM business_items WHERE photos LIKE ? ESCAPE '\\' UNION ALL SELECT 1 FROM users WHERE photo = ? OR banner = ?
-         UNION ALL SELECT 1 FROM chats WHERE photo = ? UNION ALL SELECT 1 FROM channel_posts WHERE media = ? LIMIT 1`,
-      [`%"${path.replace(/_/g, "\\_")}"%`, id, id, id, id],
+         UNION ALL SELECT 1 FROM chats WHERE photo = ? OR banner = ? UNION ALL SELECT 1 FROM channel_posts WHERE media = ? LIMIT 1`,
+      [`%"${path.replace(/_/g, "\\_")}"%`, id, id, id, id, id],
     );
     if (!used) await removeMedia(id);
   }

@@ -145,6 +145,7 @@ export const ko: Translation<typeof en> = {
   "waiting.note": "전화를 받으면 지금 통화가 종료돼요.",
   "waiting.noteJoin": "참여하면 지금 통화가 종료돼요.",
   "start.call": "통화",
+  "start.more": "다른 통화 방법",
   "start.join": "통화 참여하기",
   "start.select": "사람 선택",
   "start.sendLink": "통화 링크 보내기",

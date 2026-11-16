@@ -145,6 +145,7 @@ export const sr: Translation<typeof en> = {
   "waiting.note": "Ako se javite, trenutni poziv će se završiti.",
   "waiting.noteJoin": "Ako se pridružite, trenutni poziv će se završiti.",
   "start.call": "Pozovi",
+  "start.more": "Још начина за позив",
   "start.join": "Pridruži se pozivu",
   "start.select": "Izaberi osobe",
   "start.sendLink": "Pošalji vezu za poziv",

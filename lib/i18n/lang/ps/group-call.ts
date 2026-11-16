@@ -69,7 +69,6 @@ export const ps: Translation<typeof en> = {
   "voiceChat.handsUp_other": "{count} لاسونه پورته",
   "voiceChat.invite": "د خبرو بلنه ورکړئ",
   "voiceChat.inviteName": "{name} ته د خبرو بلنه ورکړئ",
-  "voiceChat.inviteSub": "له هغوی څخه پوښتنه کېږي. مایکروفون یې تر هغه بند پاتې کېږي چې پخپله یې وټاکي.",
   "voiceChat.invited": "له {name} څخه وغوښتل شول چې خبرې وکړي",
   "voiceChat.lower": "لاس ښکته کړئ",
   "voiceChat.lowerName": "د {name} لاس ښکته کړئ",
@@ -81,6 +80,5 @@ export const ps: Translation<typeof en> = {
   "voiceChat.captionsOff": "ژوندي فرعي سرلیکونه بند کړئ",
   "voiceChat.captionsPreparing": "پدې وسیله کې فرعي سرلیکونه چمتو کېږي…",
   "voiceChat.captionsWaiting": "هغه څه چې خلک یې وايي دلته ښکاري.",
-  "voiceChat.captionsNote": "پدې وسیله کې لیکل کېږي. د زنګ غږ هیڅ ځای ته نه لېږل کېږي.",
   "voiceChat.captionsUnavailable": "ژوندي فرعي سرلیکونه پدې وسیله کې ستاسو په ژبه نشته.",
 };

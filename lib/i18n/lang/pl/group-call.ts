@@ -81,7 +81,6 @@ export const pl: Translation<typeof en> = {
   "voiceChat.handsUp_many": "{count} podniesionych rąk",
   "voiceChat.invite": "Zaproś do mówienia",
   "voiceChat.inviteName": "Zaproś osobę {name} do mówienia",
-  "voiceChat.inviteSub": "Dostają zaproszenie. Ich mikrofon pozostaje wyłączony, dopóki sami nie zdecydują.",
   "voiceChat.invited": "Wysłano zaproszenie do mówienia: {name}",
   "voiceChat.lower": "Opuść rękę",
   "voiceChat.lowerName": "Opuść rękę: {name}",
@@ -93,6 +92,5 @@ export const pl: Translation<typeof en> = {
   "voiceChat.captionsOff": "Wyłącz napisy na żywo",
   "voiceChat.captionsPreparing": "Przygotowywanie napisów na tym urządzeniu…",
   "voiceChat.captionsWaiting": "To, co mówią ludzie, pojawi się tutaj.",
-  "voiceChat.captionsNote": "Tworzone na tym urządzeniu. Dźwięk rozmowy nie jest nigdzie wysyłany.",
   "voiceChat.captionsUnavailable": "Napisy na żywo nie są dostępne w Twoim języku na tym urządzeniu.",
 };

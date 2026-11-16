@@ -145,6 +145,7 @@ export const sw: Translation<typeof en> = {
   "waiting.note": "Ukijibu, simu uliyopo itaisha.",
   "waiting.noteJoin": "Ukijiunga, simu uliyopo itaisha.",
   "start.call": "Piga simu",
+  "start.more": "Njia zaidi za kupiga simu",
   "start.join": "Jiunge na simu",
   "start.select": "Chagua watu",
   "start.sendLink": "Tuma kiungo cha simu",

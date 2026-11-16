@@ -378,6 +378,7 @@ export const ps: Translation<typeof en> = {
   "settings.statusListInvalid": "دا د خلکو لیست معتبر نه دی.",
   "settings.nameEmpty": "ستاسو نوم خالي نشي کېدای.",
   "status.cantShare": "دا حالت نشو شریکېدای.",
+  "status.audienceTooLarge": "د تازه کولو شریکولو لپاره ډیر خلک دي.",
   "status.kindUnsupported": "دا ډول حالت ملاتړ نه کېږي.",
   "status.empty": "د شریکولو لپاره یو څه ولیکئ.",
   "status.tooLong": "دا حالت ډیر اوږد دی.",
@@ -469,5 +470,6 @@ export const ps: Translation<typeof en> = {
   "profile.locked": "دا وسیله لا نشي کولی ستاسو پروفایل پرانیزي. Parley په خپلو نورو وسیلو کې په یوه کې پرانیزئ، بیا بیا هڅه وکړئ.",
   "e2e.keyHeld": "انتظار: د دوی د خوندیتوب شمېره بدله شوې. وګورئ یې، یا “بیا هم ولېږئ” وټاکئ.",
   "auth.birthDateNeeded": "د حساب جوړولو لپاره خپله د زیږون نیټه ولیکئ.",
-  "auth.tooYoung": "Parley د 13 کلنو او پورته خلکو لپاره دی، نو دا حساب نشي جوړیدای.",
+  "auth.tooYoung": "د Parley کارولو لپاره باید ستاسو عمر 13 کاله یا ډېر وي.",
+  "groups.slowMode": "ورو حالت فعال دی. مخکې له دې چې بل پیغام واستوئ، لږ انتظار وکړئ.",
 };

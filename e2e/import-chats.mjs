@@ -116,11 +116,15 @@ try {
 
   // Sign up, then reach the setup's chats screen.
   await A.goto(`${BASE}/welcome`);
-  await A.getByRole("tab", { name: "Create account", exact: true }).click();
+  await A.getByRole("button", { name: "Create account", exact: true }).click();
   await A.getByLabel("Your name", { exact: true }).fill(ANA.name);
+  await A.locator("form button[type=submit]").click();
   await A.getByLabel("Username", { exact: true }).fill(ANA.handle);
+  await A.locator("form button[type=submit]").click();
   await A.getByLabel("Password", { exact: true }).fill(ANA.pw);
+  await A.locator("form button[type=submit]").click();
   await A.locator("#auth-birthDate").fill("2000-01-01");
+  await A.locator("form button[type=submit]").click();
   await A.locator("form button[type=submit]").click();
   await A.locator("button", { hasText: /^I’ve saved it$/ }).focus({ timeout: T });
   await A.keyboard.press("Enter");
@@ -189,7 +193,7 @@ try {
 
   // Import again, from the Imported chats page this time.
   await picker(A).setInputFiles(fixture);
-  await check("the page says the chat is imported", A.getByText("They're here now, and they reach your other devices as they sync.", { exact: false }).waitFor({ timeout: T }));
+  await check("the page says the chat is imported", A.getByText("Chats imported", { exact: true }).waitFor({ timeout: T }));
   await check("the list shows the chat again", A.getByRole("link", { name: /Ben Test/ }).waitFor({ timeout: T }));
 
   // A contacts file: its number is checked once, and it isn't on Parley, so the page says so.

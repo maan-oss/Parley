@@ -69,7 +69,6 @@ export const gu: Translation<typeof en> = {
   "voiceChat.handsUp_other": "{count} હાથ ઊંચા",
   "voiceChat.invite": "બોલવા માટે આમંત્રણ આપો",
   "voiceChat.inviteName": "{name} ને બોલવા માટે આમંત્રણ આપો",
-  "voiceChat.inviteSub": "તેમને પૂછવામાં આવે છે. તેઓ પોતે પસંદ ન કરે ત્યાં સુધી તેમનો માઇક્રોફોન બંધ રહે છે.",
   "voiceChat.invited": "{name} ને બોલવા કહેવામાં આવ્યું",
   "voiceChat.lower": "હાથ નીચો કરો",
   "voiceChat.lowerName": "{name} નો હાથ નીચો કરો",
@@ -81,6 +80,5 @@ export const gu: Translation<typeof en> = {
   "voiceChat.captionsOff": "લાઇવ કૅપ્શન બંધ કરો",
   "voiceChat.captionsPreparing": "આ ડિવાઇસ પર કૅપ્શન તૈયાર થઈ રહ્યાં છે…",
   "voiceChat.captionsWaiting": "લોકો જે બોલશે તે અહીં દેખાશે.",
-  "voiceChat.captionsNote": "આ ડિવાઇસ પર જ લખાય છે. કૉલનો ઑડિયો ક્યાંય મોકલાતો નથી.",
   "voiceChat.captionsUnavailable": "આ ડિવાઇસ પર તમારી ભાષામાં લાઇવ કૅપ્શન ઉપલબ્ધ નથી.",
 };

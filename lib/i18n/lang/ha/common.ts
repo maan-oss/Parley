@@ -113,7 +113,6 @@ export const ha: Translation<typeof en> = {
   "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "Ba a sami shafi ba",
   "notFound.title": "Wannan shafin ba ya nan",
-  "notFound.text": "Hanyar haɗin na iya kasancewa a karye, ko shafin ya koma wani wuri. Hirorinku suna nan inda kuka bar su.",
   "notFound.home": "Je zuwa hirori",
   "error.title": "Wani abu ya lalace",
   "error.text": "Parley ya kasa nuna wannan allon. Saƙonninku suna nan lafiya. Sake gwadawa, idan hakan ya ci gaba da faruwa, sake loda shafin.",

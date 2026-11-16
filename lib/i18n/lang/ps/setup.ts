@@ -7,6 +7,8 @@ export const ps: Translation<typeof en> = {
   "done.title": "ټول چمتو دي، {name}.",
   "name.title": "خلک تاسو ته باید څه ووایي؟",
   "name.addPhoto": "عکس اضافه کړئ",
+  "name.greet": "ستاسو په پېژندلو خوشحاله یو، {name}.",
+  "name.photoReason": "عکس اضافه کړئ، چې خلک پوه شي چې دا تاسو یاست.",
   "name.changePhoto": "عکس بدل کړئ",
   "alerts.title": "خبرتیاوې ترلاسه کړئ؟",
   "label": "Parley ترتیب کړئ",

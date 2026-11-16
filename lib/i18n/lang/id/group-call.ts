@@ -69,7 +69,6 @@ export const id: Translation<typeof en> = {
   "voiceChat.handsUp_other": "{count} tangan terangkat",
   "voiceChat.invite": "Undang bicara",
   "voiceChat.inviteName": "Undang {name} bicara",
-  "voiceChat.inviteSub": "Mereka akan ditanya. Mikrofon mereka tetap mati sampai mereka memilih.",
   "voiceChat.invited": "{name} diminta bicara",
   "voiceChat.lower": "Turunkan tangan",
   "voiceChat.lowerName": "Turunkan tangan {name}",
@@ -81,6 +80,5 @@ export const id: Translation<typeof en> = {
   "voiceChat.captionsOff": "Matikan teks langsung",
   "voiceChat.captionsPreparing": "Menyiapkan teks di perangkat ini…",
   "voiceChat.captionsWaiting": "Ucapan orang akan muncul di sini.",
-  "voiceChat.captionsNote": "Ditulis di perangkat ini. Audio panggilan tidak dikirim ke mana pun.",
   "voiceChat.captionsUnavailable": "Teks langsung tidak tersedia dalam bahasa Anda di perangkat ini.",
 };

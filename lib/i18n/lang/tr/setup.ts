@@ -7,6 +7,8 @@ export const tr: Translation<typeof en> = {
   "done.title": "Her şey hazır, {name}.",
   "name.title": "İnsanlar size nasıl hitap etsin?",
   "name.addPhoto": "Fotoğraf ekle",
+  "name.greet": "Tanıştığımıza memnun olduk, {name}.",
+  "name.photoReason": "Herkes sizi tanısın diye bir fotoğraf ekleyin.",
   "name.changePhoto": "Fotoğrafı değiştir",
   "alerts.title": "Bildirimler alınsın mı?",
   "label": "Parley’i kur",

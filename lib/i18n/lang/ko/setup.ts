@@ -7,6 +7,8 @@ export const ko: Translation<typeof en> = {
   "done.title": "준비됐어요, {name}님.",
   "name.title": "사람들이 어떻게 부르면 좋을까요?",
   "name.addPhoto": "사진 추가",
+  "name.greet": "반가워요, {name}님.",
+  "name.photoReason": "사진을 추가하면 사람들이 알아보기 쉬워요.",
   "name.changePhoto": "사진 바꾸기",
   "alerts.title": "알림을 받을까요?",
   "label": "Parley 설정하기",

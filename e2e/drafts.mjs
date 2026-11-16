@@ -85,11 +85,15 @@ async function databaseHolds(text) {
 
 try {
   await desk.goto(`${BASE}/welcome`);
-  await desk.getByRole("tab", { name: "Create account", exact: true }).click();
+  await desk.getByRole("button", { name: "Create account", exact: true }).click();
   await desk.getByLabel("Your name", { exact: true }).fill(BEN.name);
+  await desk.locator("form button[type=submit]").click();
   await desk.getByLabel("Username", { exact: true }).fill(BEN.handle);
+  await desk.locator("form button[type=submit]").click();
   await desk.getByLabel("Password", { exact: true }).fill(BEN.pw);
+  await desk.locator("form button[type=submit]").click();
   await desk.locator("#auth-birthDate").fill("2000-01-01");
+  await desk.locator("form button[type=submit]").click();
   await desk.locator("form button[type=submit]").click();
   await desk.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await desk.waitForURL("**/setup", { timeout: T });

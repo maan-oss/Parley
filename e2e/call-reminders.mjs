@@ -35,11 +35,15 @@ async function check(label, fn) {
 
 async function signUp(page, who) {
   await page.goto(`${BASE}/welcome`);
-  await page.getByRole("tab", { name: "Create account", exact: true }).click();
+  await page.getByRole("button", { name: "Create account", exact: true }).click();
   await page.getByLabel("Your name", { exact: true }).fill(who.name);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Password", { exact: true }).fill(who.pw);
+  await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
+  await page.locator("form button[type=submit]").click();
   await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup**", { timeout: T });
@@ -76,7 +80,8 @@ try {
   });
 
   await check("in Calls, the missed call's menu has Remind me to call back, with quick times", async () => {
-    await A.getByRole("button", { name: new RegExp(`^${BEN.name}`) }).first().click();
+    // On a computer a call's row opens its info beside the log, and its menu is a right-click.
+    await A.getByRole("button", { name: new RegExp(`^${BEN.name}`) }).first().click({ button: "right" });
     await A.getByRole("menuitem", { name: "Remind me to call back" }).click();
     await A.getByRole("dialog", { name: "Remind me to call Ben back" }).waitFor({ timeout: T });
     for (const label of ["In 30 minutes", "In 2 hours", "Tomorrow morning", "Pick a date and time"]) await A.getByRole("button", { name: new RegExp(`^${label}`) }).waitFor({ timeout: T });
@@ -97,9 +102,10 @@ try {
   });
 
   await check("the missed call's bubble in the chat shows the reminder", async () => {
+    // The row opens the call's info beside the log, on a computer.
     await A.getByRole("button", { name: new RegExp(`^${BEN.name}`) }).first().click();
-    await A.getByRole("menuitem", { name: "Call info" }).click();
-    await A.getByRole("dialog", { name: "Call info" }).getByRole("button", { name: "Message", exact: true }).click();
+    await A.getByRole("heading", { name: "Call info", exact: true }).waitFor({ timeout: T });
+    await A.getByRole("button", { name: "Message", exact: true }).click();
     await A.waitForURL(/\/chats\//, { timeout: T });
     await A.locator("[data-call-row]").getByText(/^Reminder · /).waitFor({ timeout: T });
     await A.waitForTimeout(400);
@@ -116,8 +122,28 @@ try {
     // The next minute that's more than a minute away.
     const at = new Date(Math.ceil((Date.now() + 65_000) / 60_000) * 60_000);
     due = at.getTime();
-    await sheet.getByLabel("Date").fill(`${at.getFullYear()}-${pad(at.getMonth() + 1)}-${pad(at.getDate())}`);
-    await sheet.getByLabel("Time").fill(`${pad(at.getHours())}:${pad(at.getMinutes())}`);
+    // The day on the calendar under its row, then the time on the wheels under theirs.
+    await sheet.getByRole("button", { name: /^Date/ }).click();
+    await sheet.locator(`[data-day="${at.getFullYear()}-${pad(at.getMonth() + 1)}-${pad(at.getDate())}"]`).click();
+    await sheet.getByRole("button", { name: /^Time/ }).click();
+    const spinTo = async (name, order, target) => {
+      const wheel = sheet.getByRole("spinbutton", { name, exact: true });
+      if (!(await wheel.count())) return;
+      for (let i = 0; i < 80; i++) {
+        const now = Number(await wheel.getAttribute("aria-valuenow"));
+        if (now === target) return;
+        await wheel.press(order.indexOf(target) > order.indexOf(now) ? "ArrowDown" : "ArrowUp");
+        await A.waitForTimeout(40);
+      }
+      throw new Error(`the ${name} wheel didn't reach ${target}`);
+    };
+    const twelve = await sheet.getByRole("spinbutton", { name: "AM or PM", exact: true }).count().catch(() => 0);
+    const h = at.getHours();
+    if (twelve) {
+      await spinTo("AM or PM", [0, 1], h >= 12 ? 1 : 0);
+      await spinTo("Hour", [12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], h % 12 === 0 ? 12 : h % 12);
+    } else await spinTo("Hour", Array.from({ length: 24 }, (_, i) => i), h);
+    await spinTo("Minute", Array.from({ length: 60 }, (_, i) => i), at.getMinutes());
     await A.waitForTimeout(300);
     await shot(A, "4-pick-time");
     await A.getByRole("button", { name: "Set reminder", exact: true }).click();

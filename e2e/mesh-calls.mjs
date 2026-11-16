@@ -95,11 +95,15 @@ for (const [n, p] of [["Ada", A], ["Ben", B], ["Cy", C]]) p.on("pageerror", (e) 
 
 async function signUp(page, who) {
   await page.goto(`${BASE}/welcome`);
-  await page.getByRole("tab", { name: "Create account", exact: true }).click();
+  await page.getByRole("button", { name: "Create account", exact: true }).click();
   await page.getByLabel("Your name", { exact: true }).fill(who.name);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Password", { exact: true }).fill(who.pw);
+  await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
+  await page.locator("form button[type=submit]").click();
   await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup", { timeout: T });
@@ -207,7 +211,7 @@ try {
   // Part 1. Ada starts a video call through the media server, and Cy accepts. Then Ben joins, from his browser.
   await A.goto(`${BASE}/chats/${chatId}`);
   await A.getByRole("button", { name: "Call", exact: true }).click();
-  await A.getByRole("menuitem", { name: "Video call", exact: true }).click();
+  await A.getByRole("button", { name: "Video call", exact: true }).click();
   await A.waitForURL(/\/group-call\//, { timeout: T });
   const ringCy = C.getByRole("dialog", { name: "Incoming group call" });
   await ringCy.waitFor({ timeout: T });
@@ -254,7 +258,7 @@ try {
   await A.goto(`${BASE}/chats/${chatId}`);
   await B.goto(`${BASE}/chats/${chatId}`);
   await B.getByRole("button", { name: "Call", exact: true }).click();
-  await B.getByRole("menuitem", { name: "Video call", exact: true }).click();
+  await B.getByRole("button", { name: "Video call", exact: true }).click();
   await B.waitForURL(/\/group-call\//, { timeout: T });
   const ringAda = A.getByRole("dialog", { name: "Incoming group call" });
   await ringAda.waitFor({ timeout: T });

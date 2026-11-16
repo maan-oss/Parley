@@ -225,7 +225,6 @@ function PollForm({ initial, onDone }: { initial: ChannelPollDraft | null; onDon
               </button>
             ))}
           </div>
-          <p className="text-[12.5px] leading-snug text-muted-foreground">{t("channels.poll.endsNote")}</p>
         </div>
         <p className="px-1 text-[12.5px] leading-snug text-muted-foreground">{t("channels.poll.privacy")}</p>
       </div>

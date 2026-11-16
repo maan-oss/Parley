@@ -37,11 +37,15 @@ for (const [n, p] of [["A", A], ["B", B]]) p.on("pageerror", (e) => errors.push(
 
 async function signUp(page, who) {
   await page.goto(`${BASE}/welcome`);
-  await page.getByRole("tab", { name: "Create account", exact: true }).click();
+  await page.getByRole("button", { name: "Create account", exact: true }).click();
   await page.getByLabel("Your name", { exact: true }).fill(who.name);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Password", { exact: true }).fill(who.pw);
+  await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
+  await page.locator("form button[type=submit]").click();
   await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup", { timeout: T });
@@ -177,7 +181,12 @@ try {
   await editor.getByRole("button", { name: "Draw", exact: true }).click();
   const wheel = editor.getByRole("button", { name: "Colour", exact: true });
   await wheel.waitFor({ timeout: T });
-  log((await editor.getByRole("button", { name: "Close editor" }).count()) === 0 && (await editor.getByLabel("Caption", { exact: true }).count()) === 0, "Draw hides the main toolbar and the caption");
+  // The main bar and the caption slide away as the draw tools come in.
+  const gone = await Promise.all([
+    editor.getByRole("button", { name: "Close editor" }).waitFor({ state: "detached", timeout: 3000 }).then(() => true, () => false),
+    editor.getByLabel("Caption", { exact: true }).waitFor({ state: "detached", timeout: 3000 }).then(() => true, () => false),
+  ]);
+  log(gone.every(Boolean), "Draw hides the main toolbar and the caption");
   await pickColour(A, editor, 0);
   log(near(await inkOf(editor), RED), "Red is picked", JSON.stringify(await inkOf(editor)));
   // The pen's size is in the draw dock, under the tools.

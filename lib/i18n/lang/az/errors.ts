@@ -378,6 +378,7 @@ export const az: Translation<typeof en> = {
   "settings.statusListInvalid": "Bu şəxslər siyahısı düzgün deyil.",
   "settings.nameEmpty": "Adınız boş ola bilməz.",
   "status.cantShare": "Bu yeniləmə paylaşıla bilmədi.",
+  "status.audienceTooLarge": "Bu qədər çox adama yeniləmə paylaşmaq mümkün deyil.",
   "status.kindUnsupported": "Bu növ yeniləmə dəstəklənmir.",
   "status.empty": "Paylaşmaq üçün nəsə yazın.",
   "status.tooLong": "Bu yeniləmə çox uzundur.",
@@ -469,5 +470,6 @@ export const az: Translation<typeof en> = {
   "profile.locked": "Bu cihaz profilinizi hələ aça bilmir. Digər cihazlarınızdan birində Parley-ni açın, sonra yenidən cəhd edin.",
   "e2e.keyHeld": "Gözləyir: onların təhlükəsizlik nömrəsi dəyişib. Yoxlayın və ya “Yenə də göndər” seçimini edin.",
   "auth.birthDateNeeded": "Hesab yaratmaq üçün doğum tarixinizi daxil edin.",
-  "auth.tooYoung": "Parley 13 yaş və yuxarı insanlar üçündür, ona görə bu hesab yaradıla bilməz.",
+  "auth.tooYoung": "Parley-dən istifadə etmək üçün ən azı 13 yaşınız olmalıdır.",
+  "groups.slowMode": "Yavaş rejim aktivdir. Başqa mesaj göndərməzdən əvvəl bir az gözləyin.",
 };

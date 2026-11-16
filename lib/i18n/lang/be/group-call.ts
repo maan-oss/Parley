@@ -86,7 +86,6 @@ export const be: Translation<typeof en> = {
   "voiceChat.handsUp_many": "{count} паднятых рук",
   "voiceChat.invite": "Запрасіць выступіць",
   "voiceChat.inviteName": "Запрасіць {name} выступіць",
-  "voiceChat.inviteSub": "Запрашэнне адпраўлена. Мікрафон застанецца выключаным, пакуль чалавек сам яго не ўключыць.",
   "voiceChat.invited": "Запрашэнне выступіць адпраўлена: {name}",
   "voiceChat.lower": "Апусціць руку",
   "voiceChat.lowerName": "Апусціць руку: {name}",
@@ -98,6 +97,5 @@ export const be: Translation<typeof en> = {
   "voiceChat.captionsOff": "Выключыць жывыя субтытры",
   "voiceChat.captionsPreparing": "Рыхтуем субтытры на гэтай прыладзе…",
   "voiceChat.captionsWaiting": "Тут з’явіцца тое, што кажуць людзі.",
-  "voiceChat.captionsNote": "Тэкст ствараецца на гэтай прыладзе. Гук выкліку нікуды не адпраўляецца.",
   "voiceChat.captionsUnavailable": "Жывыя субтытры вашай мовай на гэтай прыладзе недаступныя.",
 };

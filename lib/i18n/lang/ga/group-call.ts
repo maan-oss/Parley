@@ -87,7 +87,6 @@ export const ga: Translation<typeof en> = {
   "voiceChat.handsUp_many": "{count} lámh ardaithe",
   "voiceChat.invite": "Tabhair cuireadh labhairt",
   "voiceChat.inviteName": "Tabhair cuireadh do {name} labhairt",
-  "voiceChat.inviteSub": "Fiafraítear díobh. Fanann a micreafón as go roghnaíonn siad.",
   "voiceChat.invited": "Iarradh ar {name} labhairt",
   "voiceChat.lower": "Ísligh lámh",
   "voiceChat.lowerName": "Ísligh lámh {name}",
@@ -99,6 +98,5 @@ export const ga: Translation<typeof en> = {
   "voiceChat.captionsOff": "Cuir fotheidil bheo as",
   "voiceChat.captionsPreparing": "Ag réiteach na bhfotheidil ar an ngléas seo…",
   "voiceChat.captionsWaiting": "Taispeánfar anseo an méid a deir daoine.",
-  "voiceChat.captionsNote": "Scríofa ar an ngléas seo. Ní sheoltar fuaim an ghlao áit ar bith.",
   "voiceChat.captionsUnavailable": "Níl fotheidil bheo ar fáil i do theanga ar an ngléas seo.",
 };

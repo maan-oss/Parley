@@ -7,6 +7,8 @@ export const lv: Translation<typeof en> = {
   "done.title": "Viss ir gatavs, {name}.",
   "name.title": "Kā cilvēkiem jūs saukt?",
   "name.addPhoto": "Pievienot fotoattēlu",
+  "name.greet": "Prieks iepazīties, {name}.",
+  "name.photoReason": "Pievienojiet fotoattēlu, lai citi zinātu, ka tas esat jūs.",
   "name.changePhoto": "Mainīt fotoattēlu",
   "alerts.title": "Saņemt paziņojumus?",
   "label": "Iestatīt Parley",

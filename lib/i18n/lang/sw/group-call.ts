@@ -69,7 +69,6 @@ export const sw: Translation<typeof en> = {
   "voiceChat.handsUp_other": "Mikono {count} imeinuliwa",
   "voiceChat.invite": "Alika kuzungumza",
   "voiceChat.inviteName": "Mwalike {name} kuzungumza",
-  "voiceChat.inviteSub": "Wanaulizwa. Maikrofoni yao inabaki imezimwa hadi watakapochagua.",
   "voiceChat.invited": "{name} amealikwa kuzungumza",
   "voiceChat.lower": "Shusha mkono",
   "voiceChat.lowerName": "Shusha mkono wa {name}",
@@ -81,6 +80,5 @@ export const sw: Translation<typeof en> = {
   "voiceChat.captionsOff": "Zima manukuu ya moja kwa moja",
   "voiceChat.captionsPreparing": "Inaandaa manukuu kwenye kifaa hiki…",
   "voiceChat.captionsWaiting": "Wanachosema watu kitaonekana hapa.",
-  "voiceChat.captionsNote": "Yanaandikwa kwenye kifaa hiki. Sauti ya simu haitumwi popote.",
   "voiceChat.captionsUnavailable": "Manukuu ya moja kwa moja hayapatikani kwa lugha yako kwenye kifaa hiki.",
 };

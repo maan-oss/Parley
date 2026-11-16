@@ -11,10 +11,12 @@ import { isLive } from "@/lib/status";
 import { archiveSnapshot, archiveSwitchSnapshot, archivedPicture, fileUrl, removeArchived, serverArchive, subscribeArchive, subscribeArchiveSwitch, type ArchivedUpdate } from "@/lib/status-archive";
 import { useApp } from "./provider";
 import { Button, Empty, IconButton, Sheet, fade, fadeFast, spring, stagger, useFirstShow, useLayer } from "./ui";
-import { ScrollPage } from "./shell";
+import { Crumb, ScrollPage } from "./shell";
 import { ClosePill, CloseMark, StatusWords, UpdateThumb, WaveBars } from "./status-bits";
 import { describeStatus } from "./status-strip";
+import { ArchiveSetting } from "./status-privacy";
 import { useI18n } from "./i18n";
+import { goBack } from "./app-nav";
 
 // The status archive (/updates/archive): this person's own updates, kept on this device after they leave the status
 // (lib/status-archive.ts). A grid of them by month, newest first, each with its day; tap one to see it, then Share again (a new
@@ -36,6 +38,7 @@ export function StatusArchiveScreen() {
   const on = useSyncExternalStore(subscribeArchiveSwitch, archiveSwitchSnapshot, () => true);
   const firstShow = useFirstShow("status-archive");
   const [open, setOpen] = useState<string | null>(null);
+  const [settingsOpen, setSettingsOpen] = useState(false);
 
   // By month, newest first, as the items already are.
   const months = useMemo(() => {
@@ -52,40 +55,47 @@ export function StatusArchiveScreen() {
 
   // Back to where it was opened from; opened on its own, back to Updates.
   const back = () => {
-    if (window.history.length > 1) router.back();
-    else router.push("/updates");
+    goBack(router, "/updates");
   };
   let tile = 0;
 
   return (
     <>
       <header className="flex items-center gap-1 ps-1.5 pe-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:gap-2 md:px-6 md:pt-6">
-        <IconButton label={t("common.back")} icon={ArrowLeft} mirror tone="ghost" onClick={back} />
+        <IconButton label={t("common.back")} icon={ArrowLeft} mirror tone="ghost" className="split:hidden" onClick={back} />
         <div className="min-w-0 flex-1">
-          <h1 className="truncate text-[20px] leading-tight font-bold tracking-[-0.01em]">{t("status.archive.title")}</h1>
-          <p className="flex items-center gap-1 truncate text-[13px] text-muted-foreground">
+          <div className="flex min-w-0 items-center gap-1.5">
+            <Crumb href="/updates" label={t("chats.nav.updates")} />
+            <h1 className="truncate text-[20px] leading-tight font-bold tracking-[-0.01em] split:text-[26px] split:leading-[1.2]">{t("status.archive.title")}</h1>
+          </div>
+          <p className="flex items-center gap-1 truncate text-[13px] text-muted-foreground split:mt-1.5">
             <Smartphone size={13} strokeWidth={2} aria-hidden className="shrink-0" />
             <span className="truncate">{t("status.archive.onlyHere")}</span>
           </p>
         </div>
-        <IconButton label={t("status.archive.settings")} icon={Settings2} tone="ghost" onClick={() => router.push("/settings/privacy#status")} />
+        {/* The archive's own switch opens over it, rather than taking the person off to Settings. */}
+        <IconButton label={t("status.archive.settings")} icon={Settings2} tone="ghost" onClick={() => setSettingsOpen(true)} />
       </header>
       <ScrollPage>
-        <div className="mx-auto w-full max-w-[640px] px-3 md:px-6">
+        <div className="mx-auto w-full max-w-[640px] px-3 md:px-6 split:max-w-none split:px-8">
+          <AnimatePresence initial={false}>
           {!on && (
-            <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={spring} className="glass mb-4 flex items-start gap-3 rounded-[20px] px-4 py-3.5" role="note">
+            <motion.div key="off" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={spring} className="overflow-hidden" role="note">
+            <div className="glass mb-4 flex items-start gap-3 rounded-[20px] px-4 py-3.5">
               <Archive size={20} strokeWidth={1.8} aria-hidden className="mt-0.5 shrink-0 text-muted-foreground" />
               <div className="min-w-0 flex-1">
                 <p className="text-[14.5px] font-semibold">{t("status.archive.offTitle")}</p>
                 <p className="mt-0.5 text-[13px] leading-snug text-muted-foreground">{t("status.archive.offText")}</p>
-                <Button variant="glass" size="sm" className="mt-2.5" onClick={() => router.push("/settings/privacy#status")}>
+                <Button variant="glass" size="sm" className="mt-2.5" onClick={() => setSettingsOpen(true)}>
                   {t("status.archive.settings")}
                 </Button>
               </div>
+            </div>
             </motion.div>
           )}
+          </AnimatePresence>
           {loaded && items.length === 0 ? (
-            <Empty icon={Archive} title={t("status.archive.emptyTitle")} text={t("status.archive.emptyText")} />
+            <Empty icon={Archive} art="archived" title={t("status.archive.emptyTitle")} text={t("status.archive.emptyText")} />
           ) : (
             months.map((m) => (
               <section key={m.key} aria-labelledby={`archive-${m.key}`} className="pb-5" data-archive-month>
@@ -94,7 +104,7 @@ export function StatusArchiveScreen() {
                   <span className="min-w-0 flex-1 truncate text-[15px] font-semibold capitalize">{m.label}</span>
                   <span className="shrink-0 text-[12.5px] text-muted-foreground tabular-nums">{t("status.archive.count", { count: m.items.length })}</span>
                 </h2>
-                <ul role="list" className="grid grid-cols-3 gap-1.5 min-[480px]:grid-cols-4 md:grid-cols-5 md:gap-2">
+                <ul role="list" className="grid grid-cols-3 gap-1.5 min-[480px]:grid-cols-4 md:grid-cols-5 md:gap-2 split:grid-cols-[repeat(auto-fill,minmax(150px,1fr))] split:gap-3">
                   <AnimatePresence initial={false}>
                     {m.items.map((u) => (
                       <ArchiveTile key={u.id} update={u} index={tile++} firstShow={firstShow} onOpen={() => setOpen(u.id)} />
@@ -106,6 +116,11 @@ export function StatusArchiveScreen() {
           )}
         </div>
       </ScrollPage>
+      <Sheet open={settingsOpen} onClose={() => setSettingsOpen(false)} title={t("status.archive.settings")}>
+        <div className="px-4 pb-5">
+          <ArchiveSetting inSheet heading={false} card="rounded-[20px] border border-foreground/[0.07] bg-foreground/[0.035]" note="px-1 pt-3 text-[13px] leading-relaxed text-muted-foreground" />
+        </div>
+      </Sheet>
       <AnimatePresence>
         {open !== null && items.length > 0 && (
           <ArchiveViewer
@@ -236,7 +251,7 @@ function ArchiveViewer({
       transition={fade}
       data-archive-viewer
     >
-      <div aria-hidden className="absolute inset-0 bg-[#0b0b0a]/85 backdrop-blur-md" onClick={onClose} />
+      <div aria-hidden className="absolute inset-0 bg-[#0b0b0a]/90" onClick={onClose} />
       <motion.div
         className="relative flex h-dvh w-full flex-col overflow-hidden md:h-[86vh] md:w-[calc(86vh*9/16)] md:rounded-[28px] md:shadow-[0_40px_90px_-30px_rgb(0_0_0/0.8),0_0_0_1px_rgb(255_255_255/0.08)]"
         style={{ background }}

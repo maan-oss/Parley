@@ -298,7 +298,6 @@ function DirectorySheet({ open, onClose, name, failed }: { open: boolean; onClos
             </li>
           ))}
         </ol>
-        <p className="text-[12.5px] leading-[1.5] text-muted-foreground">{t("info.encryption.directory.howFoot")}</p>
       </div>
     </Sheet>
   );

@@ -77,7 +77,7 @@ try {
   const first = await htmlAttrs(A);
   log(first.lang === "en-AU" && first.dir === "ltr", "with no choice made, the welcome screen is English, left to right", JSON.stringify(first));
   await pickWelcomeLanguage(A, "हिन्दी");
-  await check("picking हिन्दी turns the welcome screen to Hindi at once", A.getByRole("tab", { name: "साइन इन", exact: true }).waitFor({ timeout: T }));
+  await check("picking हिन्दी turns the welcome screen to Hindi at once", A.getByRole("button", { name: "खाता बनाएँ", exact: true }).waitFor({ timeout: T }));
   await expectHtml(A, "hi", "ltr");
   log(true, 'the document says lang="hi" dir="ltr"');
   log((await langCookie(ctxA)) === "hi", "the choice is kept in the parley_lang cookie", await langCookie(ctxA));
@@ -88,7 +88,7 @@ try {
   const served = await res.text();
   log(/<html[^>]*\blang="hi"/.test(served) && /<html[^>]*\bdir="ltr"/.test(served), "after a reload the server sends <html lang=\"hi\" dir=\"ltr\">");
   log(served.includes("सुकून भरी जगह") && !served.includes("in one calm place"), "and the page it sends is already in Hindi, with no English to flash first");
-  log(served.includes("साइन इन"), "the sign-in tab is Hindi in the server's page");
+  log(served.includes("साइन इन"), "sign in is Hindi in the server's page");
 
   // A refusal from the server arrives as a code, and shows in Hindi.
   await A.getByLabel("यूज़रनेम", { exact: true }).fill(`nobody${R}`);
@@ -99,13 +99,20 @@ try {
   await shot(A, "01-hindi-welcome-error.png");
 
   // ----- 2. Asha signs up in Hindi -----
-  await A.getByRole("tab", { name: "खाता बनाएँ", exact: true }).click();
+  // Creating an account asks one thing a screen; each screen's button goes on to the next.
+  const nextA = () => A.locator("form button[type=submit]").click();
+  await A.getByRole("button", { name: "खाता बनाएँ", exact: true }).click();
+  await check("the first question is in Hindi", A.getByRole("heading", { level: 1, name: "आपका नाम क्या है?", exact: true }).waitFor({ timeout: T }));
   await A.getByLabel("आपका नाम", { exact: true }).fill(ASHA.name);
+  await nextA();
   await A.getByLabel("यूज़रनेम", { exact: true }).fill(ASHA.handle);
+  await nextA();
   log((await A.getByLabel("पासवर्ड", { exact: true }).getAttribute("placeholder")) === "पासवर्ड (कम से कम 8 अक्षर)", "the password hint is Hindi, with its number filled in");
   await A.getByLabel("पासवर्ड", { exact: true }).fill(ASHA.pw);
+  await nextA();
   await A.locator("#auth-birthDate").fill("2000-01-01");
-  await A.locator("form button[type=submit]").click();
+  await nextA();
+  await nextA();
   await check("the recovery code screen is in Hindi", A.getByRole("heading", { name: "अपना रिकवरी कोड सेव करें" }).waitFor({ timeout: T }));
   await shot(A, "02-hindi-recovery.png");
   // Going on from the recovery code is a hold; the keyboard press confirms at once.
@@ -143,28 +150,35 @@ try {
   await pickWelcomeLanguage(B, "العربية");
   await expectHtml(B, "ar", "rtl");
   log(true, 'picking العربية makes the document lang="ar" dir="rtl"');
-  await check("the welcome screen is in Arabic", B.getByRole("tab", { name: "تسجيل الدخول", exact: true }).waitFor({ timeout: T }));
-  // Mirrored: fields run right to left, and the sign-in / create-account switch reads from the right.
-  const signInTab = await box(B.getByRole("tab", { name: "تسجيل الدخول", exact: true }));
-  const signUpTab = await box(B.getByRole("tab", { name: "إنشاء حساب", exact: true }));
-  log(signInTab.x > signUpTab.x, "the sign-in / create-account switch is mirrored");
+  await check("the welcome screen is in Arabic", B.getByRole("button", { name: "تسجيل الدخول", exact: true }).waitFor({ timeout: T }));
+  // Mirrored: fields run right to left.
   const fieldDir = await B.getByLabel("اسم المستخدم", { exact: true }).evaluate((el) => getComputedStyle(el).direction + " " + getComputedStyle(el).textAlign);
   log(fieldDir.startsWith("rtl"), "the fields type right to left", fieldDir);
   const servedAr = await (await B.goto(`${BASE}/welcome`)).text();
   log(/<html[^>]*\bdir="rtl"/.test(servedAr) && /<html[^>]*\blang="ar"/.test(servedAr), "a reload is served right to left from the start");
-  await B.getByRole("tab", { name: "تسجيل الدخول", exact: true }).waitFor({ timeout: T });
+  await B.getByRole("button", { name: "تسجيل الدخول", exact: true }).waitFor({ timeout: T });
   await B.waitForTimeout(400);
   await shot(B, "05-arabic-welcome.png");
 
-  await B.getByRole("tab", { name: "إنشاء حساب", exact: true }).click();
+  const nextB = () => B.locator("form button[type=submit]").click();
+  await B.getByRole("button", { name: "إنشاء حساب", exact: true }).click();
+  await check("the first question is in Arabic", B.getByRole("heading", { level: 1, name: "ما اسمك؟", exact: true }).waitFor({ timeout: T }));
+  // Mirrored: Back is on the right, where a right-to-left screen starts.
+  const backBox = await box(B.locator("main button.hit-area").first());
+  const barBox = await box(B.locator('[role="progressbar"]'));
+  log(backBox.x + backBox.width / 2 > barBox.x + barBox.width / 2, "the create-account screens are mirrored: Back is on the right");
   await B.getByLabel("اسمك", { exact: true }).fill(OMAR.name);
+  await nextB();
   await B.getByLabel("اسم المستخدم", { exact: true }).fill(OMAR.handle);
+  await nextB();
   await B.getByLabel("كلمة المرور", { exact: true }).fill("short");
   await B.waitForTimeout(200);
   await shot(B, "06-arabic-sign-up.png");
   await B.getByLabel("كلمة المرور", { exact: true }).fill(OMAR.pw);
+  await nextB();
   await B.locator("#auth-birthDate").fill("2000-01-01");
-  await B.locator("form button[type=submit]").click();
+  await nextB();
+  await nextB();
   await check("the recovery code screen is in Arabic", B.getByRole("heading", { name: "احفظ رمز الاسترداد" }).waitFor({ timeout: T }));
   await shot(B, "07-arabic-recovery.png");
   await B.getByRole("button", { name: "حفظته", exact: true }).press("Enter");

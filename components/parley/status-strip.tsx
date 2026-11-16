@@ -60,3 +60,21 @@ export function StoryRing({ tone, progress = 0, orbit = false, close = false, ch
     </span>
   );
 }
+
+// A thin ring round a picture that is already in place (a chat's row, a chat's header), drawn just outside it so nothing around
+// it moves: the update colours while there is one you haven't seen, a faint grey once you've seen them all, as WhatsApp marks a
+// contact's status. It fades in and between the two.
+const HALO_BAND = "radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px))";
+export function StatusHalo({ ring, children }: { ring: "new" | "seen" | null; children: ReactNode }) {
+  return (
+    <span className="relative grid shrink-0 place-items-center rounded-full" data-status-ring={ring ?? undefined}>
+      {children}
+      <span
+        aria-hidden
+        className="pointer-events-none absolute -inset-[4px] rounded-full transition-opacity duration-500"
+        style={{ background: ring === "seen" ? GREY : LIVE, WebkitMaskImage: HALO_BAND, maskImage: HALO_BAND, opacity: ring ? 1 : 0 }}
+      />
+    </span>
+  );
+}
+

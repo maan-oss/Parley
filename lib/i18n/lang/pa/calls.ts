@@ -145,6 +145,7 @@ export const pa: Translation<typeof en> = {
   "waiting.note": "ਕਾਲ ਚੁੱਕਣ ਨਾਲ ਤੁਹਾਡੀ ਮੌਜੂਦਾ ਕਾਲ ਖ਼ਤਮ ਹੋ ਜਾਵੇਗੀ।",
   "waiting.noteJoin": "ਸ਼ਾਮਲ ਹੋਣ ਨਾਲ ਤੁਹਾਡੀ ਮੌਜੂਦਾ ਕਾਲ ਖ਼ਤਮ ਹੋ ਜਾਵੇਗੀ।",
   "start.call": "ਕਾਲ ਕਰੋ",
+  "start.more": "ਕਾਲ ਕਰਨ ਦੇ ਹੋਰ ਤਰੀਕੇ",
   "start.join": "ਕਾਲ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਵੋ",
   "start.select": "ਲੋਕ ਚੁਣੋ",
   "start.sendLink": "ਕਾਲ ਲਿੰਕ ਭੇਜੋ",

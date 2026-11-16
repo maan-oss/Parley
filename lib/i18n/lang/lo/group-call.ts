@@ -69,7 +69,6 @@ export const lo: Translation<typeof en> = {
   "voiceChat.handsUp_other": "ຍົກມື {count} ຄົນ",
   "voiceChat.invite": "ເຊີນໃຫ້ເວົ້າ",
   "voiceChat.inviteName": "ເຊີນ {name} ໃຫ້ເວົ້າ",
-  "voiceChat.inviteSub": "ເຂົາຈະຖືກຖາມ. ໄມໂຄຣໂຟນຂອງເຂົາຍັງປິດຢູ່ຈົນກວ່າເຂົາຈະເລືອກເປີດ.",
   "voiceChat.invited": "ເຊີນ {name} ໃຫ້ເວົ້າແລ້ວ",
   "voiceChat.lower": "ເອົາມືລົງ",
   "voiceChat.lowerName": "ເອົາມືຂອງ {name} ລົງ",
@@ -81,6 +80,5 @@ export const lo: Translation<typeof en> = {
   "voiceChat.captionsOff": "ປິດຄຳບັນຍາຍສົດ",
   "voiceChat.captionsPreparing": "ກຳລັງກະກຽມຄຳບັນຍາຍໃນອຸປະກອນນີ້…",
   "voiceChat.captionsWaiting": "ສິ່ງທີ່ຄົນເວົ້າຈະສະແດງຢູ່ບ່ອນນີ້.",
-  "voiceChat.captionsNote": "ຂຽນໃນອຸປະກອນນີ້. ສຽງຂອງການໂທບໍ່ໄດ້ຖືກສົ່ງໄປບ່ອນໃດ.",
   "voiceChat.captionsUnavailable": "ຄຳບັນຍາຍສົດຍັງບໍ່ຮອງຮັບພາສາຂອງທ່ານໃນອຸປະກອນນີ້.",
 };

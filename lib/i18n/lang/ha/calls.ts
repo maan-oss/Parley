@@ -145,6 +145,7 @@ export const ha: Translation<typeof en> = {
   "waiting.note": "Amsawa za ta ƙare kiran da kuke ciki.",
   "waiting.noteJoin": "Shiga zai ƙare kiran da kuke ciki.",
   "start.call": "Kira",
+  "start.more": "Ƙarin hanyoyin kira",
   "start.join": "Shiga kira",
   "start.select": "Zaɓi mutane",
   "start.sendLink": "Aika hanyar haɗin kira",

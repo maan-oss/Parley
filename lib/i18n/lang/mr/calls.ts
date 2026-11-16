@@ -145,6 +145,7 @@ export const mr: Translation<typeof en> = {
   "waiting.note": "उत्तर दिल्यास तुमचा सध्याचा कॉल संपेल.",
   "waiting.noteJoin": "सामील झाल्यास तुमचा सध्याचा कॉल संपेल.",
   "start.call": "कॉल करा",
+  "start.more": "कॉल करण्याचे आणखी मार्ग",
   "start.join": "कॉलमध्ये सामील व्हा",
   "start.select": "लोक निवडा",
   "start.sendLink": "कॉल लिंक पाठवा",

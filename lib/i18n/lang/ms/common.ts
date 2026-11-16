@@ -113,7 +113,6 @@ export const ms: Translation<typeof en> = {
   "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "Halaman tidak dijumpai",
   "notFound.title": "Halaman ini tiada",
-  "notFound.text": "Pautan mungkin rosak, atau halaman telah dipindahkan. Sembang anda kekal di tempat anda tinggalkannya.",
   "notFound.home": "Pergi ke sembang",
   "error.title": "Ada yang tidak kena",
   "error.text": "Parley tidak dapat memaparkan skrin ini. Mesej anda selamat. Cuba lagi, dan jika masalah ini berterusan, muat semula halaman.",

@@ -145,6 +145,7 @@ export const ca: Translation<typeof en> = {
   "waiting.note": "Si respon, finalitzarà la trucada actual.",
   "waiting.noteJoin": "Si s’hi uneix, finalitzarà la trucada actual.",
   "start.call": "Truca",
+  "start.more": "Més maneres de trucar",
   "start.join": "Uneix-te a la trucada",
   "start.select": "Selecciona persones",
   "start.sendLink": "Envia l’enllaç de trucada",

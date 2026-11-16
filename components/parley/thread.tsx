@@ -1,6 +1,6 @@
 "use client";
 
-import { JUMP_EVENT, useAppRouter } from "./app-nav";
+import { JUMP_EVENT, goBack, useAppRouter } from "./app-nav";
 import { EDIT_WINDOW_MS, MAX_PINS, UNSEND_WINDOW_MS, type PinFor } from "@/lib/message-policy";
 import { isPinMessage, pinChange, pinnedNow } from "@/lib/pins";
 import { AnimatePresence } from "motion/react";
@@ -9,7 +9,7 @@ import * as motion from "motion/react-m";
 import { copyToClipboard } from "@/lib/clipboard";
 import { answered } from "@/lib/i18n/errors";
 import { Fragment, useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
-import { takeChatSearch } from "./chat-search";
+import { onChatSearch, takeChatSearch } from "./chat-search";
 import {
   ArrowLeft, BellOff, Bell, Check, ChevronDown, Download, Eraser, EllipsisVertical, Flag, Forward, List,
   Lock, LogOut, Pencil, Phone, Pin, PinOff, Plus, Reply, RotateCw, Search, Smile, Star, Timer, Trash2, Wallpaper,
@@ -40,7 +40,8 @@ import { LinkSheetHost } from "./link-sheet";
 import { AUTO_BUBBLE, bubbleColourStyle, bubbleShape, chatBubble } from "@/lib/bubbles";
 import { sameDay } from "@/lib/format";
 import { isMuted } from "@/lib/mute";
-import type { Chat, Id, Message, Meta, ScheduledCall, State } from "@/lib/types";
+import type { Chat, Id, Message, Meta, ScheduledCall, State, User } from "@/lib/types";
+import { openInfoWithFlight } from "./chat-morph";
 import { useApp, type SendInput, useOutbox, useTyping, useCalmMotion } from "./provider";
 import { fadeFast, Avatar, ActionMenu, Sheet, Button, IconButton, spring, settleSpring, useIsDesktop, useNow, usePrefersReducedMotion, type MenuItem, ConfirmSheet, PopBadge } from "./ui";
 import { ScheduleSheet } from "./schedule";
@@ -52,7 +53,8 @@ import { EmojiPanel } from "./emoji-panel";
 import { encryptsKind } from "@/lib/e2e/envelope";
 import { forwardedManyTimes, nextForwards, searchableText, webSearchUrl } from "@/lib/forwarding";
 import { isRequest, onSafetyCard, requestChats } from "@/lib/requests";
-import { GroupSafetyCard, RequestPanel, useRequestActions } from "./requests";
+import { useRequestActions } from "./requests";
+import { GroupSafetyCard, RequestPanel } from "./request-cards";
 import { MessageRow, TypingBubble, captionOf, previewBody, quoteThumb, retryable, useRowState } from "./messages";
 import { ActivityMark, activityLine, nameList } from "./activity";
 import { ServerTranslateQuestion, requestTranslation, setTranslationOpen, translationEntry, translationTarget } from "./translation";
@@ -69,14 +71,17 @@ import { PhotoViewer, type ViewerItem } from "./viewer";
 import { useChatDecisions, useMuteToggle } from "./chat-controls";
 import { LockGate } from "./chat-sheets";
 import { SavedFilesSheet, isFileMessage, useSaveToFiles } from "./saved-files";
-import { ScamWarning } from "./scam-warning";
+import { ScamWarning, type ChatRisk } from "./scam-warning";
+import { copiedName, TAKEOVER_WINDOW_MS } from "@/lib/identity-guard";
 import { BusinessMark, GreetingCard, categoryName } from "./business-view";
-import { strangerWarning } from "@/lib/scam";
+import { claimsNewNumber, scamSignals, strangerWarning } from "@/lib/scam";
 import { useI18n } from "./i18n";
 import type { Translate } from "@/lib/i18n";
 import { StatusAction, StatusScreen } from "./status-screen";
 import { GroupEncryptionSheet, SafetyNumberSheet, useKeyNotices } from "./safety-number";
 import { KeyHoldPanel, useKeyHold, useReleaseHeld } from "./key-hold";
+import { storyRingOf } from "@/lib/status";
+import { StatusHalo } from "./status-strip";
 
 const FIVE_MIN = 5 * 60_000;
 // The space between the composer and the emoji panel above it (its mb-2, composer.tsx).
@@ -146,7 +151,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
   // A locked chat asks for the PIN before showing anything, and isn't marked read until then.
   const gated = !!chat?.locked && !lockedOpen;
   // A group someone outside your contacts added you to shows its safety card instead of its messages until you choose
-  // (components/parley/requests.tsx), and isn't marked read until then either.
+  // (components/parley/request-cards.tsx), and isn't marked read until then either.
   const safety = !!chat && onSafetyCard(chat);
   const mute = useMuteToggle();
   // Where the "unread messages" line goes: above the oldest message that was unread when the chat opened,
@@ -161,6 +166,12 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
   // A private chat opened from a group message ("Message privately") starts with that message quoted in the reply box.
   // The waiting message is read once, when this chat opens, and then cleared so it can't turn up again later.
   const [replyTo, setReplyTo] = useState<Message | null>(() => (chat ? peekPrivateReply({ id: chatId, kind: chat.kind }) : null));
+  // A reply to one photo of an album (the photo viewer's Reply): which one, for that message.
+  const [replyPart, setReplyPart] = useState<{ id: Id; part: number } | null>(null);
+  const replyWith = (m: Message | null, part?: number) => {
+    setReplyTo(m);
+    setReplyPart(m && part !== undefined ? { id: m.id, part } : null);
+  };
   useEffect(() => {
     clearPrivateReply();
   }, [chatId]);
@@ -198,10 +209,12 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
     setReturnTo(null);
   };
   const [search, setSearch] = useState<string | null>(null);
-  // Search asked for from the chat's info (chat-search.ts) opens here, once, on mount.
+  // Search asked for from the chat's info (chat-search.ts) opens here: on mount, or at once when this thread is already on
+  // screen beside the info.
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (takeChatSearch(chatId)) setSearch("");
+    return onChatSearch(chatId, () => setSearch(""));
   }, [chatId]);
   const [headerMenu, setHeaderMenu] = useState<{ x: number; y: number } | null>(null);
   const [wallOpen, setWallOpen] = useState(false);
@@ -406,6 +419,22 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
   const readerRow = useRef<{ id: string; top: number } | null>(null);
   // How many rows past the first page are drawn, for the effect that follows your own new message.
   const drawnExtra = useRef(0);
+  // Older messages that arrive while the reader is already at the top (the history loading in the background, from this device
+  // or the server) are drawn at once, as scrolling up to them would draw them: at the top there is no scroll left to do it.
+  // The reader's place is held as it is when scrolling draws them.
+  const drawArrived = useEffectEvent(() => {
+    const el = scrollRef.current;
+    if (!el || windowStart === 0 || growing.current || el.scrollTop >= GROW_AHEAD) return;
+    growing.current = true;
+    const top = el.getBoundingClientRect().top;
+    const row = [...el.querySelectorAll<HTMLElement>('[id^="m-"]')].find((r) => r.getBoundingClientRect().top > top + 1);
+    readerRow.current = row ? { id: row.id, top: row.getBoundingClientRect().top } : null;
+    const start = Math.max(0, windowStart - GROW);
+    drawRows(start, Math.min(windowEnd, start + MAX_DRAWN), false);
+  });
+  useEffect(() => {
+    drawArrived();
+  }, [windowStart, visible.length]);
   useLayoutEffect(() => {
     drawnExtra.current = current.extra;
     const el = scrollRef.current;
@@ -589,16 +618,45 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
     partnerForCalls && now !== null
       ? state.scheduled.filter((s) => s.userId === partnerForCalls.id && s.at > now - 5 * 60_000).sort((a, b) => a.at - b.at)[0]
       : undefined;
-  // The person a chat with a scam warning is from: someone outside your contacts who wrote first, with text that
-  // looks like a scam (lib/scam.ts). Not a self chat, and not someone you share a group with. Set before any early
-  // return, so the hooks run in the same order every time.
-  const scamFrom = useMemo(() => {
-    if (!chat || chat.kind !== "direct" || chat.memberIds.length !== 2) return null;
+  // What the chat's warning band is about (scam-warning.tsx), if anything. A one-to-one chat only, never your own. Set before any
+  // early return, so the hooks run in the same order every time.
+  // - Someone outside your contacts (no group shared with them, and they wrote first) who uses the name of someone you know: an
+  //   impersonation (lib/identity-guard.ts). This one stays even after you reply.
+  // - Someone outside your contacts whose messages look like a scam, before you've written back (lib/scam.ts).
+  // - A contact whose safety number changed in the last few days, asking for money, a code or an app since: their account may
+  //   be in someone else's hands.
+  // Settings → Safety → Warn me about scam chats turns all of it off.
+  const changeNotices = useKeyNotices(keyPartner && keyPartner !== state.me.id ? keyPartner : undefined);
+  const lastChange = changeNotices.length ? changeNotices[changeNotices.length - 1] : 0;
+  const risk = useMemo<ChatRisk | null>(() => {
+    if (!chat || chat.kind !== "direct" || chat.memberIds.length !== 2 || state.settings.scamShield === false) return null;
     const other = chat.memberIds.find((id) => id !== state.me.id);
     if (!other || !state.users[other]) return null;
-    if (state.chats.some((c) => c.kind === "group" && c.memberIds.includes(other) && c.memberIds.includes(state.me.id))) return null;
-    return strangerWarning({ myId: state.me.id, senderId: other, messages: state.messages[chat.id] ?? [] }) ? other : null;
-  }, [chat, state.chats, state.me.id, state.messages, state.users]);
+    const list = state.messages[chat.id] ?? [];
+    const shared = state.chats.some((c) => c.kind === "group" && c.memberIds.includes(other) && c.memberIds.includes(state.me.id));
+    const startedByThem = !!chat.screen || list.find((m) => !m.deleted && m.kind !== "system")?.senderId === other;
+    if (!shared && startedByThem) {
+      // The people you know: everyone in your other chats that you've said yes to.
+      const known = new Map<Id, User>();
+      for (const c of state.chats) {
+        if (c.id === chat.id || c.screen || (c.kind !== "direct" && c.kind !== "group")) continue;
+        for (const id of c.memberIds) if (id !== state.me.id && id !== other && state.users[id]) known.set(id, state.users[id]);
+      }
+      const real = copiedName(state.users[other], [...known.values()]);
+      if (real) return { kind: "copy", from: other, real: { id: real.id, name: real.name } };
+      if (strangerWarning({ myId: state.me.id, senderId: other, messages: list })) {
+        const texts = list.filter((m) => m.senderId === other && m.kind === "text" && !m.deleted).map((m) => m.body);
+        return { kind: "scam", from: other, newNumber: claimsNewNumber(texts) };
+      }
+      return null;
+    }
+    if (lastChange && (now ?? nowAtMount) - lastChange < TAKEOVER_WINDOW_MS) {
+      const since = list.filter((m) => m.senderId === other && !m.deleted && m.createdAt >= lastChange);
+      const signals = scamSignals(since.filter((m) => m.kind === "text").map((m) => m.body));
+      if (signals.some((x) => x === "money" || x === "codes" || x === "app" || x === "moneyRequest")) return { kind: "takeover", from: other, since: lastChange };
+    }
+    return null;
+  }, [chat, state.chats, state.me.id, state.messages, state.users, state.settings.scamShield, lastChange, now, nowAtMount]);
   // The group's member tags, beside each sender's name (member-tags.tsx).
   const tags = useMemberTags(chat);
   const toggleFavorite = useToggleFavorite();
@@ -665,8 +723,8 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
     return (
       <StatusScreen
         icon={MessageCircleX}
+        art="chats"
         title={t("thread.gone")}
-        text={t("thread.goneText")}
         actions={
           <StatusAction href="/chats" primary>
             {t("chats.backToChats")}
@@ -680,7 +738,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
     return (
       <section className={cn("flex min-h-0 min-w-0 flex-1 flex-col", className)} aria-label={t("info.lockedChat")}>
         <header className="flex items-center gap-2 px-2 pt-[calc(env(safe-area-inset-top)+8px)] pb-2 md:px-4 md:pt-2.5">
-          <IconButton label={t("chats.backToChats")} icon={ArrowLeft} mirror tone="ghost" className="split:hidden" onClick={() => router.push("/chats")} />
+          <IconButton label={t("chats.backToChats")} icon={ArrowLeft} mirror tone="ghost" className="split:hidden" onClick={() => goBack(router, chat.communityId ? [`/communities/${chat.communityId}`, "/chats"] : "/chats")} />
         </header>
         <LockGate />
       </section>
@@ -691,6 +749,8 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
   const partner = chat.kind === "direct" ? state.users[partnerOf(chat, state.me.id)] : undefined;
   const selfChat = chat.kind === "direct" && chat.memberIds.every((id) => id === state.me.id);
   const blocked = !!partner && state.blocked.includes(partner.id);
+  // Their story ring round the header's picture (lib/status.ts), while they have a live update. Not after a block.
+  const storyRing = partner && !selfChat && !blocked ? storyRingOf(state.statuses, partner.id, state.mutedUpdates ?? []) : null;
   // Calls are one-to-one only. Groups and announcement channels don't have a call button.
   const canCall = chat.kind === "direct" && !!partner && !blocked && !chat.exited;
   const canPost = chat.kind !== "announcement" || chat.admins.includes(state.me.id);
@@ -941,7 +1001,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
     // "You deleted this message" is already gone: there is nothing left to do with it, so no menu at all.
     if (m.deleted) return [];
     const items: MenuItem[] = [];
-    if (canReply) items.push({ key: "reply", label: t("thread.msg.reply"), icon: Reply, onSelect: () => setReplyTo(m) });
+    if (canReply) items.push({ key: "reply", label: t("thread.msg.reply"), icon: Reply, onSelect: () => replyWith(m) });
     // In a group, the person who sent a message can be messaged privately from it.
     if (chat.kind === "group" && !mine && !chat.exited) items.push({ key: "private", label: t("thread.msg.privately"), icon: MessageCircle, onSelect: () => { setPrivateReply(m); void messageContact(m.senderId); } });
     // React: on a computer, the row of quick reactions over the message; on a phone that row is already showing,
@@ -1079,7 +1139,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={spring}
-                className="glass-strong relative flex items-center gap-2 border-x-0! border-t-0! bg-surface! [backdrop-filter:none]! [-webkit-backdrop-filter:none]! px-2 pt-[calc(env(safe-area-inset-top)+8px)] pb-2 md:px-4 md:py-2.5 md:pt-2.5"
+                className="glass-strong relative flex items-center gap-2 border-x-0! border-t-0! bg-surface! [backdrop-filter:none]! [-webkit-backdrop-filter:none]! px-2 pt-[calc(env(safe-area-inset-top)+8px)] pb-2 md:h-[69px] md:px-4 md:py-0"
               >
                 <IconButton label={t("thread.select.cancel")} icon={X} tone="ghost" onClick={endPick} />
                 <p className="min-w-0 flex-1 truncate text-[16px] font-semibold tabular-nums" aria-live="polite">
@@ -1093,19 +1153,28 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={spring}
-                className="glass-strong relative flex items-center gap-0 border-x-0! border-t-0! bg-surface! [backdrop-filter:none]! [-webkit-backdrop-filter:none]! ps-0.5 pe-0.5 pt-[calc(env(safe-area-inset-top)+8px)] pb-2 md:gap-2 md:px-4 md:py-2.5 md:pt-2.5"
+                className="glass-strong relative flex items-center gap-0 border-x-0! border-t-0! bg-surface! [backdrop-filter:none]! [-webkit-backdrop-filter:none]! ps-0.5 pe-0.5 pt-[calc(env(safe-area-inset-top)+8px)] pb-2 md:h-[69px] md:gap-2 md:px-4 md:py-0"
               >
                 {/* On a phone the arrow sits near the edge and the picture and name close beside it, and the call keys sit out at
                     the other edge, so the name has the most room between them. */}
-                <IconButton label={t("chats.backToChats")} icon={ArrowLeft} mirror tone="ghost" size="md" iconSize={22} className="split:hidden" onClick={() => router.push("/chats")} />
+                <IconButton label={t("chats.backToChats")} icon={ArrowLeft} mirror tone="ghost" size="md" iconSize={22} className="split:hidden" onClick={() => goBack(router, chat.communityId ? [`/communities/${chat.communityId}`, "/chats"] : "/chats")} />
                 <button
                   data-chat-header
-                  onClick={() => !safety && router.push(`/chats/${chat.id}/info`)}
+                  onClick={(e) => {
+                    if (safety) return;
+                    // A tap on the picture of someone with an update opens their updates, as their ring says it would.
+                    if (storyRing && partner && (e.target as HTMLElement).closest("[data-chat-open-avatar]")) return router.push(`/updates?story=${encodeURIComponent(partner.id)}`);
+                    // The info comes in beside the chat, or over it on a phone (chat-morph.ts).
+                    openInfoWithFlight(e.currentTarget.querySelector<HTMLElement>("[data-chat-open-avatar]"), chat.id, () => router.push(`/chats/${chat.id}/info`), calm || matchMedia("(prefers-reduced-motion: reduce)").matches);
+                  }}
                   className="flex min-w-0 flex-1 items-center gap-2.5 rounded-2xl py-1 ps-0 pe-1.5 text-start transition-colors hover:bg-foreground/[0.04] active:bg-foreground/[0.06] md:gap-3 md:ps-1.5"
                 >
-                  <span data-chat-open-avatar={chat.id} className="flex shrink-0">
-                    {/* A chat with yourself shows your picture, as its row does, so the picture that flies up from the row lands on the same one. */}
-                    <Avatar name={chat.kind === "direct" && chat.memberIds.every((id) => id === state.me.id) ? state.me.name : chat.name} hue={chat.hue} photo={chat.photo} size={desktop ? 40 : 38} online={!!partner?.online && !blocked} />
+                  <span data-chat-open-avatar={chat.id} className="flex shrink-0" title={storyRing && partner ? t("status.story.label", { name: partner.name.split(" ")[0] }) : undefined}>
+                    {/* A chat with yourself shows your picture, as its row does, so the picture that flies up from the row lands on the same one.
+                        Someone with a live update has their story ring round it (StatusHalo). */}
+                    <StatusHalo ring={storyRing}>
+                      <Avatar name={chat.kind === "direct" && chat.memberIds.every((id) => id === state.me.id) ? state.me.name : chat.name} hue={chat.hue} photo={chat.photo} size={desktop ? 40 : 38} online={!!partner?.online && !blocked} />
+                    </StatusHalo>
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="flex min-w-0 items-center gap-1.5">
@@ -1243,7 +1312,9 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
           layoutScroll
           data-thread-scroll
           onScroll={(e) => onScroll(e.currentTarget)}
-          className="relative min-h-0 flex-1 select-none overflow-x-hidden overflow-y-auto overscroll-contain px-3 [--dock-h:inherit] [--head-h:inherit] pb-[calc(var(--dock-h,0px)+12px)] [scroll-padding-top:calc(var(--head-h,64px)+8px)] md:px-[6%]"
+          // No scrollbar of its own (a wheel, a trackpad or a finger scrolls it), so nothing takes a strip off its edge and the
+          // banners under the header, the pinned tab among them, reach the side of the window.
+          className="no-scrollbar relative min-h-0 flex-1 select-none overflow-x-hidden overflow-y-auto overscroll-contain px-3 [--dock-h:inherit] [--head-h:inherit] pb-[calc(var(--dock-h,0px)+12px)] [scroll-padding-top:calc(var(--head-h,64px)+8px)] md:px-[6%]"
           // The composer floats over the foot of the chat. The messages scroll on under it and fade out as they reach
           // it, so the only thing at the bottom of the screen is the floating dock itself, over the chat's own background.
           style={{ maskImage: DOCK_FADE, WebkitMaskImage: DOCK_FADE } as CSSProperties}
@@ -1252,10 +1323,10 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
               labels below measure from the top of the scroll area in every browser. */}
           <div aria-hidden className="h-[calc(var(--head-h,64px)+16px)] shrink-0 [--head-h:inherit]" />
           {/* Banners stick under the header. The messages scroll under them and fade out. */}
-          <div className="sticky top-[var(--head-h,64px)] z-10 -mx-3 -mt-4 flex flex-col [--head-h:inherit] md:-mx-[6%]">
+          <div className="sticky top-[var(--head-h,64px)] z-10 -mx-3 -mt-4 flex flex-col [--head-h:inherit] md:-mx-[calc(6%/0.88)]">
             <GroupCallBanner chatId={chat.id} />
-            {scamFrom && state.users[scamFrom] && (
-              <ScamWarning key={`scam-${chat.id}`} chat={chat} partnerId={scamFrom} partnerName={state.users[scamFrom].name} />
+            {risk && state.users[risk.from] && (
+              <ScamWarning key={`scam-${chat.id}-${risk.kind}`} chat={chat} risk={risk} name={state.users[risk.from].name} onCheckNumber={() => setCryptoOpen(true)} />
             )}
             <AnimatePresence initial={false}>
               {pinnedList.length > 0 && <PinnedBar key="pins" pins={pinnedList} state={state} onJump={(id) => jump(id)} onList={() => setPinsOpen(true)} startOpen={desktop} />}
@@ -1300,7 +1371,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                 const inner = (
                   <>
                     <Icon aria-hidden size={11} strokeWidth={2.3} className="me-1 inline-block align-[-1px] text-foreground/60" />
-                    {words}
+                    <span>{words}</span>
                     {chat.disappearing !== "off" && (
                       <span className="mt-0.5 block text-muted-foreground/75">{t("thread.intro.disappearing", { length: disappearingLength(chat.disappearing, locale) })}</span>
                     )}
@@ -1308,7 +1379,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                 );
                 // A quiet note, not a card: narrow, centred, as wide as its text up to a short measure.
                 // White with the same soft shadow as the day chip under it, so the two read as one family.
-                const look = "block w-fit max-w-[min(300px,100%)] rounded-[16px] bg-surface px-3.5 py-2 text-center text-[12px] leading-[17px] text-muted-foreground shadow-[0_6px_16px_-10px_rgb(0_0_0/0.35)]";
+                const look = "block w-fit max-w-[min(380px,100%)] rounded-[16px] bg-surface px-3.5 py-2 text-center text-[12px] leading-[17px] text-balance text-muted-foreground shadow-[0_6px_16px_-10px_rgb(0_0_0/0.35)]";
                 return sealed ? (
                   <button
                     type="button"
@@ -1402,7 +1473,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                           fresh={m.createdAt > nowAtMount}
                           replyable={canReply}
                           onReply={() => {
-                            if (canReply) setReplyTo(m);
+                            if (canReply) replyWith(m);
                           }}
                           onFocus={(x, y, showMenu, bubble) => setFocus({ message: m, x, y, showMenu, bubble, rect: bubble?.getBoundingClientRect() ?? null, at: Date.now() })}
                           onReactions={() => setReactionsOf(m.id)}
@@ -1484,7 +1555,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
               {request && <RequestPanel key="request" chat={chat} actions={requestActions} />}
               {held !== null && partner && !request && <KeyHoldPanel key="key-hold" chat={chat} partner={partner.id} name={partner.name.split(" ")[0]} onCheck={() => setCryptoOpen(true)} />}
             </AnimatePresence>
-            {!blocked && canPost && !adminsOnly && <Composer key={chat.id} chat={chat} replyTo={replyTo} onCancelReply={() => setReplyTo(null)} editing={editing} onCancelEdit={() => setEditing(null)} />}
+            {!blocked && canPost && !adminsOnly && <Composer key={chat.id} chat={chat} replyTo={replyTo} replyPart={replyPart && replyPart.id === replyTo?.id ? replyPart.part : undefined} onCancelReply={() => replyWith(null)} editing={editing} onCancelEdit={() => setEditing(null)} />}
           </div>
         )}
         </>
@@ -1635,7 +1706,12 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
       )}
       <DisappearingSheet open={disOpen} onClose={() => setDisOpen(false)} chat={chat} />
       <AnimatePresence>
-        {viewer && <PhotoViewer key={viewer.items[viewer.start]?.key} items={viewer.items} start={viewer.start} onClose={() => setViewer(null)} canSave={!chat.advancedPrivacy} onShowInChat={(messageId, index) => {
+        {viewer && <PhotoViewer key={viewer.items[viewer.start]?.key} items={viewer.items} start={viewer.start} onClose={() => setViewer(null)} canSave={!chat.advancedPrivacy} onReply={canReply ? (messageId, part) => {
+          const m = (state.messages[chatId] ?? []).find((x) => x.id === messageId);
+          if (!m) return;
+          setViewer(null);
+          replyWith(m, part);
+        } : undefined} onShowInChat={(messageId, index) => {
           setReturnTo({ chatId, items: viewer?.items ?? [], start: index, scrollTop: scrollRef.current?.scrollTop ?? 0 });
           setViewer(null);
           requestAnimationFrame(() => requestAnimationFrame(() => jumpTo(messageId)));
@@ -2070,29 +2146,38 @@ function ReactionsSheet({ message, state, onRemove, onClose }: { message: Messag
   const open = !!message && total > 0;
   return (
     <Sheet open={open} onClose={onClose} title={t("thread.react.title")}>
-      <div role="tablist" aria-label={t("thread.react.title")} className="no-scrollbar flex gap-1.5 overflow-x-auto px-5 pt-1 pb-3">
-        {[["all", total] as const, ...entries.map(([e, users]) => [e, users.length] as const)].map(([key, n]) => (
-          <button
-            key={key}
-            type="button"
-            role="tab"
-            aria-selected={current === key}
-            onClick={() => setTab({ id: message?.id ?? null, emoji: key })}
-            className={cn(
-              "flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-[14px] font-medium transition-colors",
-              current === key ? "metal" : "glass text-muted-foreground hover:text-foreground",
-            )}
-          >
-            {key === "all" ? t("thread.react.all", { count: n }) : (
-              <>
-                <span className="text-[17px] leading-none">{key}</span>
-                <span className="tabular-nums">{format.number(n)}</span>
-              </>
-            )}
-          </button>
-        ))}
+      {/* One tab per emoji, and All in front of them once there are two kinds or more (with one kind, All would only repeat
+          it). The chosen tab's dark face slides from tab to tab. The row has room under it for that face's shadow, so the
+          shadow isn't cut off in a straight line at the row's edge. */}
+      <div role="tablist" aria-label={t("thread.react.title")} className="no-scrollbar -mb-1 flex gap-1.5 overflow-x-auto px-5 pt-0.5 pb-4">
+        {[...(entries.length > 1 ? [["all", total] as const] : []), ...entries.map(([e, users]) => [e, users.length] as const)].map(([key, n]) => {
+          const on = current === key || (entries.length === 1 && key === entries[0][0]);
+          return (
+            <button
+              key={key}
+              type="button"
+              role="tab"
+              aria-selected={on}
+              onClick={() => setTab({ id: message?.id ?? null, emoji: key })}
+              className={cn(
+                "relative flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-[14px] font-medium transition-colors duration-base",
+                on ? "text-(--metal-text)" : "glass text-muted-foreground hover:text-foreground",
+              )}
+            >
+              {on && <motion.span layoutId={`react-tab-${message?.id ?? ""}`} className="metal absolute inset-0 rounded-full shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_6px_12px_-8px_rgb(0_0_0/0.55)]!" transition={spring} />}
+              <span className="relative flex items-center gap-1.5">
+                {key === "all" ? t("thread.react.all", { count: n }) : (
+                  <>
+                    <span className="text-[17px] leading-none">{key}</span>
+                    <span className="tabular-nums">{format.number(n)}</span>
+                  </>
+                )}
+              </span>
+            </button>
+          );
+        })}
       </div>
-      <ul role="list" className="flex flex-col px-3 pb-6">
+      <ul role="list" className="flex flex-col px-3 pb-5">
         {people.map((p) => {
           const you = p.id === state.me.id;
           const u = state.users[p.id];
@@ -2221,7 +2306,7 @@ function PinSheet({ open, full, onClose, onPin }: { open: boolean; full: boolean
   return (
     <Sheet open={open} onClose={onClose} title={t("thread.pinSheet.title")}>
       <div className="flex flex-col gap-4 px-5 pt-1 pb-6">
-        <p className="text-[14px] leading-relaxed text-muted-foreground">{full ? t("thread.pinSheet.full", { count: MAX_PINS }) : t("thread.pinSheet.note")}</p>
+        <p className="text-[14px] leading-relaxed text-muted-foreground">{full ? t("thread.pinSheet.full", { count: MAX_PINS }) : undefined}</p>
         <div role="radiogroup" aria-label={t("thread.pinSheet.title")} className="glass flex flex-col overflow-hidden rounded-[20px]">
           {PIN_CHOICES.map((choice) => {
             const on = choice === span;
@@ -2309,7 +2394,7 @@ function PinnedBar({ pins, state, onJump, onList, startOpen }: { pins: Message[]
           "pointer-events-auto overflow-hidden bg-surface",
           open
             ? "w-full border-b border-foreground/[0.07] px-1.5 md:px-[6%]"
-            : "mt-2 border border-e-0 border-foreground/[0.07] shadow-[0_8px_22px_-10px_rgb(0_0_0/0.35)]",
+            : "mt-3.5 border border-e-0 border-foreground/[0.07] shadow-[0_8px_22px_-10px_rgb(0_0_0/0.35)] transition-colors duration-150 hover:bg-[color-mix(in_oklab,var(--surface)_94%,var(--foreground))]",
         )}
       >
         {open ? (
@@ -2358,7 +2443,17 @@ function PinnedBar({ pins, state, onJump, onList, startOpen }: { pins: Message[]
                 )}
               </button>
               {many && <IconButton label={t("thread.pinned.all")} icon={List} tone="ghost" size="sm" onClick={onList} />}
-              <IconButton label={t("common.close")} icon={ChevronRight} mirror tone="ghost" size="sm" onClick={() => setOpen(false)} aria-expanded />
+              {/* Folding the bar away: the arrow alone, no circle behind it. */}
+              <button
+                type="button"
+                aria-label={t("common.close")}
+                title={t("common.close")}
+                aria-expanded
+                onClick={() => setOpen(false)}
+                className="hit-area relative grid size-9 shrink-0 place-items-center text-foreground/55 transition-[color,scale] duration-150 hover:text-foreground active:scale-90"
+              >
+                <ChevronRight size={20} strokeWidth={1.9} className="rtl:-scale-x-100" />
+              </button>
             </motion.div>
           ) : (
             <motion.button
@@ -2369,9 +2464,9 @@ function PinnedBar({ pins, state, onJump, onList, startOpen }: { pins: Message[]
               onClick={() => setOpen(true)}
               aria-label={label}
               aria-expanded={false}
-              className="flex h-11 w-[40px] flex-col items-center justify-center gap-0.5 ps-1 text-foreground transition-colors active:bg-foreground/[0.05]"
+              className="flex h-[52px] w-[48px] flex-col items-center justify-center gap-0.5 ps-1 text-foreground"
             >
-              <Pin aria-hidden size={16} strokeWidth={2} className="rotate-45" />
+              <Pin aria-hidden size={18} strokeWidth={2} className="rotate-45" />
               {/* How many pins, small under the pin. */}
               {many && <span aria-hidden className="text-[10.5px] leading-none font-bold tabular-nums">{format.number(pins.length)}</span>}
             </motion.button>
@@ -2427,7 +2522,7 @@ function PinsSheet({ open, pins, state, canUnpin, onClose, onJump, onUnpin }: { 
 // Search by date: a month calendar of the days this chat has messages on, from its first to today. Picking a day jumps to its
 // first message. While older messages are still loading (lib/message-pages.ts), the calendar reaches as far back as they have.
 function DateJumpSheet({ open, onClose, messages, onPick }: { open: boolean; onClose: () => void; messages: Message[]; onPick: (messageId: Id) => void }) {
-  const { t, format } = useI18n();
+  const { t } = useI18n();
   const shown = useMemo(() => messages.filter((m) => !m.meta.callLog && m.kind !== "system"), [messages]);
   const days = useMemo(() => {
     const out = new Map<number, Id>();
@@ -2460,9 +2555,6 @@ function DateJumpSheet({ open, onClose, messages, onPick }: { open: boolean; onC
                 }}
               />
             </div>
-            <p suppressHydrationWarning className="px-1 text-[12.5px] leading-snug text-muted-foreground">
-              {t("thread.search.byDateNote", { from: format.date(first) })}
-            </p>
           </>
         )}
       </div>

@@ -76,6 +76,36 @@ export async function joinBrowserAlerts(): Promise<void> {
   await savePushSubscription({ endpoint: sub.endpoint, p256dh: json.keys?.p256dh ?? "", auth: json.keys?.auth ?? "" }).catch(() => undefined);
 }
 
+// Keeps this browser's alerts coming for this account. A push service can replace or drop a subscription after a while (and
+// the server forgets one it is told has gone, or whose session ended), so each time Parley opens with alerts allowed here it
+// saves the subscription again, or makes a new one when the browser has none. Not when the person turned them off here, and
+// at most twice a day.
+const RENEWED_KEY = "parley.pushRenewed";
+const RENEW_EVERY_MS = 12 * 60 * 60 * 1000;
+export async function renewBrowserAlerts(): Promise<void> {
+  if (!pushSupported() || Notification.permission !== "granted" || turnedOff()) return;
+  try {
+    if (Date.now() - Number(localStorage.getItem(spaced(RENEWED_KEY)) ?? 0) < RENEW_EVERY_MS) return;
+  } catch {
+    // Not kept: renewed each time Parley opens, which costs one small request.
+  }
+  try {
+    const reg = await navigator.serviceWorker.getRegistration();
+    if (!reg) return;
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) {
+      const key = await pushPublicKey().catch(() => null);
+      if (!key) return;
+      sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(key) });
+    }
+    const json = sub.toJSON();
+    const saved = await savePushSubscription({ endpoint: sub.endpoint, p256dh: json.keys?.p256dh ?? "", auth: json.keys?.auth ?? "" }).catch(() => null);
+    if (saved?.ok) localStorage.setItem(spaced(RENEWED_KEY), String(Date.now()));
+  } catch {
+    // Tried again the next time Parley opens.
+  }
+}
+
 // Whether a subscription was made with this application server key already, so it can be kept as it is.
 function sameKey(sub: PushSubscription, key: Uint8Array): boolean {
   const have = sub.options?.applicationServerKey;
@@ -132,11 +162,12 @@ export async function enablePush(): Promise<PushProblem | null> {
 // goes (`everyone` ends the browser's own subscription too: signing out of every account).
 export async function disablePush(everyone = false): Promise<void> {
   if (!pushSupported()) return;
+  // Kept off: renewBrowserAlerts doesn't turn them back on by itself.
+  if (!everyone) markOff(true);
   const reg = await navigator.serviceWorker.getRegistration();
   const sub = await reg?.pushManager.getSubscription();
   if (!sub) return;
   if (sharedBrowser() && !everyone) {
-    markOff(true);
     await removePushSubscription(sub.endpoint);
     return;
   }

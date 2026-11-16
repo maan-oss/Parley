@@ -69,7 +69,6 @@ export const kn: Translation<typeof en> = {
   "voiceChat.handsUp_other": "{count} ಕೈಗಳನ್ನು ಎತ್ತಲಾಗಿದೆ",
   "voiceChat.invite": "ಮಾತನಾಡಲು ಆಹ್ವಾನಿಸಿ",
   "voiceChat.inviteName": "{name} ಅವರನ್ನು ಮಾತನಾಡಲು ಆಹ್ವಾನಿಸಿ",
-  "voiceChat.inviteSub": "ಅವರನ್ನು ಕೇಳಲಾಗುತ್ತದೆ. ಅವರು ಆರಿಸುವವರೆಗೆ ಅವರ ಮೈಕ್ರೋಫೋನ್ ಆಫ್ ಆಗಿಯೇ ಇರುತ್ತದೆ.",
   "voiceChat.invited": "{name} ಅವರನ್ನು ಮಾತನಾಡಲು ಕೇಳಲಾಗಿದೆ",
   "voiceChat.lower": "ಕೈ ಇಳಿಸಿ",
   "voiceChat.lowerName": "{name} ಅವರ ಕೈ ಇಳಿಸಿ",
@@ -81,6 +80,5 @@ export const kn: Translation<typeof en> = {
   "voiceChat.captionsOff": "ನೇರ ಉಪಶೀರ್ಷಿಕೆಗಳನ್ನು ಆಫ್ ಮಾಡಿ",
   "voiceChat.captionsPreparing": "ಈ ಸಾಧನದಲ್ಲಿ ಉಪಶೀರ್ಷಿಕೆಗಳನ್ನು ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ…",
   "voiceChat.captionsWaiting": "ಜನರು ಹೇಳುವುದು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ.",
-  "voiceChat.captionsNote": "ಇವುಗಳನ್ನು ಈ ಸಾಧನದಲ್ಲೇ ಬರೆಯಲಾಗುತ್ತದೆ. ಕರೆಯ ಆಡಿಯೊವನ್ನು ಎಲ್ಲಿಗೂ ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ.",
   "voiceChat.captionsUnavailable": "ಈ ಸಾಧನದಲ್ಲಿ ನಿಮ್ಮ ಭಾಷೆಯಲ್ಲಿ ನೇರ ಉಪಶೀರ್ಷಿಕೆಗಳು ಲಭ್ಯವಿಲ್ಲ.",
 };

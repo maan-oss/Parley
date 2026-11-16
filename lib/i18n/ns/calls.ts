@@ -154,6 +154,7 @@ export const en = {
   "waiting.note": "Answering ends the call you’re on.",
   "waiting.noteJoin": "Joining ends the call you’re on.",
   "start.call": "Call",
+  "start.more": "More ways to call",
   "start.join": "Join call",
   "start.select": "Select people",
   "start.sendLink": "Send call link",

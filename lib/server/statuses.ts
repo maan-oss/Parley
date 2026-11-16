@@ -6,7 +6,7 @@ import { removeMedia, mediaUnusable } from "./uploads";
 import { listedBy, contactListOf } from "./contacts";
 import { isViewOnceMedia } from "./view-once";
 import { checkEnvelope, envelopeFor } from "./e2e";
-import { audienceOf, circleOf, statusOwnersVisibleTo, statusReach, statusRule, statusVisibleTo, type Reach, type StatusRule, type UpdateCircle } from "./status-audience";
+import { audienceOf, circleOf, isContactCircle, scopeOf, statusOwnersVisibleTo, statusReach, statusRule, statusVisibleTo, type Reach, type StatusRule, type UpdateCircle } from "./status-audience";
 import { MAX_ENVELOPE_CHARS } from "../e2e/envelope";
 import { SINGLE_EMOJI, STATUS_TTL, isLive } from "../status";
 import { failure, type ErrorCode, type Failure } from "../i18n/errors";
@@ -42,8 +42,9 @@ interface StatusRow {
   created_at: number;
   // The sealed content of an encrypted update (null for one sent in the clear).
   cipher: string | null;
-  // 'rule' or 'close' (circleOf).
+  // 'rule', 'close', 'group' or 'channel' (circleOf), and for a group or channel the chat or channel it is shared with.
   audience: string;
+  scope_id: string | null;
 }
 
 // Writes ops into one person's saved copy and pushes them to their open tabs.
@@ -69,7 +70,7 @@ async function liveRowsOf(owner: string, now = Date.now()): Promise<StatusRow[]>
 }
 
 const rowLive = (row: StatusRow, now = Date.now()) => isLive({ createdAt: row.created_at }, now);
-const circle = (row: Pick<StatusRow, "audience">): UpdateCircle => circleOf(row.audience);
+const circle = (row: Pick<StatusRow, "audience" | "scope_id">): UpdateCircle => circleOf(row.audience, row.scope_id);
 
 function parseMeta(raw: string): StatusMeta | undefined {
   try {
@@ -91,6 +92,8 @@ interface Extras {
   views: Map<string, { id: string; at: number }[]>;
   reactions: Map<string, { id: string; emoji: string; at: number }[]>;
   votes: Map<string, { id: string; cipher: string; at: number }[]>;
+  // A channel's name and colour, for its updates (a channel's name is not sealed).
+  channels: Map<string, { name: string; hue: number }>;
 }
 
 const IN_CHUNK = 500;
@@ -110,13 +113,17 @@ function pushTo<K, V>(map: Map<K, V[]>, key: K, value: V) {
 }
 
 async function extrasFor(viewer: string, rows: StatusRow[]): Promise<Extras> {
-  const x: Extras = { envelopes: new Map(), seen: new Set(), myReactions: new Map(), myVotes: new Map(), views: new Map(), reactions: new Map(), votes: new Map() };
+  const x: Extras = { envelopes: new Map(), seen: new Set(), myReactions: new Map(), myVotes: new Map(), views: new Map(), reactions: new Map(), votes: new Map(), channels: new Map() };
   if (rows.length === 0) return x;
   const own = rows.filter((r) => r.user_id === viewer).map((r) => r.id);
   const others = rows.filter((r) => r.user_id !== viewer).map((r) => r.id);
   const sealed = rows.filter((r) => r.cipher !== null).map((r) => r.id);
   for (const e of await inChunks<{ status_id: string; envelope: string }>((m) => `SELECT status_id, envelope FROM status_envelopes WHERE user_id = ? AND status_id IN (${m})`, sealed, [viewer])) {
     x.envelopes.set(e.status_id, e.envelope);
+  }
+  const channelIds = [...new Set(rows.map((r) => circle(r)).filter((c) => c.startsWith("channel:")).map((c) => c.slice("channel:".length)))];
+  if (channelIds.length) {
+    for (const c of await inChunks<{ id: string; name: string; hue: number }>((m) => `SELECT id, name, hue FROM channels WHERE id IN (${m})`, channelIds)) x.channels.set(c.id, { name: c.name, hue: Number(c.hue) });
   }
   if (others.length) {
     for (const v of await inChunks<{ status_id: string }>((m) => `SELECT status_id FROM status_views WHERE viewer_id = ? AND status_id IN (${m})`, others, [viewer])) x.seen.add(v.status_id);
@@ -144,7 +151,17 @@ async function extrasFor(viewer: string, rows: StatusRow[]): Promise<Extras> {
 async function toStatus(viewer: string, row: StatusRow, known?: Extras): Promise<Status> {
   const x = known ?? (await extrasFor(viewer, [row]));
   const s: Status = { id: row.id, userId: row.user_id, kind: row.kind, body: row.body, bg: row.bg, createdAt: row.created_at, viewed: false };
-  if (circle(row) === "close") s.audience = "close";
+  const c = circle(row);
+  if (c === "close") s.audience = "close";
+  else if (scopeOf(c) && row.scope_id) {
+    s.audience = scopeOf(c)!.kind;
+    s.scope = row.scope_id;
+    const channel = s.audience === "channel" ? x.channels.get(row.scope_id) : undefined;
+    if (channel) {
+      s.scopeName = channel.name;
+      s.scopeHue = channel.hue;
+    }
+  }
   if (row.cipher !== null) {
     s.body = "";
     s.bg = "";
@@ -179,6 +196,26 @@ async function deliverable(viewer: string, row: StatusRow, known?: Extras): Prom
   return s;
 }
 
+// The live updates shared with a group or channel this person is in or follows, minus anyone either side has blocked. One
+// query for the scopes and one for the blocks, however many groups and channels there are.
+async function groupAndChannelUpdatesFor(viewer: string, now: number): Promise<StatusRow[]> {
+  const rows = await all<StatusRow>(
+    `SELECT * FROM statuses WHERE created_at > ? AND (
+       (audience = 'group' AND scope_id IN (SELECT chat_id FROM chat_members WHERE user_id = ?))
+       OR (audience = 'channel' AND scope_id IN (SELECT channel_id FROM channel_follows WHERE user_id = ?))
+     ) ORDER BY created_at`,
+    [now - STATUS_TTL, viewer, viewer],
+  );
+  const others = [...new Set(rows.map((r) => r.user_id).filter((o) => o !== viewer))];
+  if (others.length === 0) return rows;
+  const blocks = await all<{ user_id: string; blocked_id: string }>(
+    "SELECT user_id, blocked_id FROM blocks WHERE (user_id = ? AND blocked_id = ANY(?::text[])) OR (blocked_id = ? AND user_id = ANY(?::text[]))",
+    [viewer, others, viewer, others],
+  );
+  const hidden = new Set(blocks.map((b) => (b.user_id === viewer ? b.blocked_id : b.user_id)));
+  return rows.filter((r) => r.user_id === viewer || !hidden.has(r.user_id));
+}
+
 // Every live update this person may see, their own first-hand, for a fresh copy (lib/server/projection.ts). The live updates of
 // everyone who lists this person come in one query; only the owners who have one are then checked for whether this person may
 // see them (statusOwnersVisibleTo, two queries in all), and the kept updates' envelopes, views, reactions and votes are read
@@ -186,14 +223,20 @@ async function deliverable(viewer: string, row: StatusRow, known?: Extras): Prom
 export async function statusesFor(viewer: string): Promise<Status[]> {
   const now = Date.now();
   const owners = [...new Set([viewer, ...(await listedBy(viewer))])];
-  const rows = await all<StatusRow>("SELECT * FROM statuses WHERE user_id = ANY(?::text[]) AND created_at > ? ORDER BY created_at", [owners, now - STATUS_TTL]);
+  const rows = await all<StatusRow>("SELECT * FROM statuses WHERE user_id = ANY(?::text[]) AND audience IN ('rule', 'close') AND created_at > ? ORDER BY created_at", [owners, now - STATUS_TTL]);
   const byOwner = new Map<string, StatusRow[]>();
   for (const row of rows) byOwner.set(row.user_id, [...(byOwner.get(row.user_id) ?? []), row]);
   const posting = owners.filter((o) => byOwner.has(o));
   // Everyone in `owners` lists the viewer as a contact, which is the first half of statusVisibleTo. Each update is then kept
   // by its own circle: a close friends update only where the viewer is on the owner's list.
   const allowed = await statusOwnersVisibleTo(posting, viewer);
-  const kept = posting.flatMap((o) => byOwner.get(o)!.filter((row) => allowed[circle(row)].has(o)));
+  const kept = posting.flatMap((o) =>
+    byOwner.get(o)!.filter((row) => {
+      const c = circle(row);
+      return isContactCircle(c) && allowed[c].has(o);
+    }),
+  );
+  kept.push(...(await groupAndChannelUpdatesFor(viewer, now)));
   const extras = await extrasFor(viewer, kept);
   const out: Status[] = [];
   for (const row of kept) {
@@ -237,15 +280,63 @@ async function storeKey(statusId: string, userId: string, envelope: string) {
 
 type CheckedEnvelope = Extract<Awaited<ReturnType<typeof checkEnvelope>>, { ok: true }>;
 
+// A checked update: its envelope, its sealed content and files, and the circle it is shared to (for a group or channel, its
+// scope too).
+type Checked = {
+  ok: true;
+  sent: CheckedEnvelope;
+  cipher: string;
+  media: string | null;
+  poster: string | null;
+  audience: "rule" | "close" | "group" | "channel";
+  scope: string | null;
+  circle: UpdateCircle;
+};
+
+const SCOPE_ID = /^[A-Za-z0-9_-]{1,80}$/;
+
+// The most devices a group or channel update may be sealed to. Each device is one entry in the update's envelope, and an envelope
+// is at most MAX_ENVELOPE_CHARS, so a bigger audience couldn't be sealed at all: it is refused here with a message instead.
+export const MAX_SCOPE_DEVICES = 1000;
+
+// Whether this person may post an update to a group they are in, or to a channel they own or run.
+// Whether this person may post an update to a group they are in, or a channel they own or run.
+export async function mayPostTo(actor: string, kind: "group" | "channel", id: string): Promise<boolean> {
+  if (kind === "group") {
+    return (await one("SELECT 1 FROM chats c JOIN chat_members m ON m.chat_id = c.id WHERE c.id = ? AND c.kind = 'group' AND m.user_id = ?", [id, actor])) !== undefined;
+  }
+  return (
+    (await one("SELECT 1 FROM channels c WHERE c.id = ? AND (c.owner_id = ? OR EXISTS (SELECT 1 FROM channel_admins a WHERE a.channel_id = c.id AND a.user_id = ?))", [id, actor, actor])) !==
+    undefined
+  );
+}
+
+// How many devices the given people have, for the device cap above.
+async function deviceCountOf(userIds: string[]): Promise<number> {
+  if (userIds.length === 0) return 0;
+  const row = await one<{ n: number | string }>("SELECT COUNT(*) AS n FROM e2e_devices WHERE user_id = ANY(?::text[])", [userIds]);
+  return Number(row?.n ?? 0);
+}
+
 // What a sealed update sent by a browser must be before it is shared or booked for later (lib/server/scheduled-statuses.ts):
 // an id of the right shape, a kind the app shows, sealed content of a sensible size, an envelope from one of the poster's
 // devices, and its files the poster's own and finished. Gives back the checked envelope and the files' ids.
-export async function checkSealedStatus(actor: string, s: Status): Promise<{ ok: true; sent: CheckedEnvelope; cipher: string; media: string | null; poster: string | null } | Failure> {
+export async function checkSealedStatus(actor: string, s: Status): Promise<Checked | Failure> {
   if (!s || typeof s.id !== "string" || !/^[A-Za-z0-9_-]{8,64}$/.test(s.id)) return failure("status.cantShare");
   if (s.kind !== "text" && s.kind !== "photo" && s.kind !== "video" && s.kind !== "voice") return failure("status.kindUnsupported");
   if (typeof s.cipher !== "string" || s.cipher.length === 0 || s.cipher.length > MAX_STATUS_CIPHER_CHARS) return failure("e2e.badEnvelope");
   if (typeof s.envelope !== "string") return failure("e2e.badEnvelope");
-  if (s.audience !== undefined && s.audience !== "close") return failure("status.cantShare");
+  const scoped = s.audience === "group" || s.audience === "channel";
+  if (s.audience !== undefined && s.audience !== "close" && !scoped) return failure("status.cantShare");
+  // A group or channel update names the group or channel it is shared with, and the poster must be able to post there: a
+  // member of the group, or the owner or an admin of the channel. Nobody else can put an update in front of its members.
+  let scope: string | null = null;
+  if (scoped) {
+    if (typeof s.scope !== "string" || !SCOPE_ID.test(s.scope) || !(await mayPostTo(actor, s.audience as "group" | "channel", s.scope))) {
+      return failure("status.cantShare");
+    }
+    scope = s.scope;
+  }
   // Empty is allowed: an update with nobody else to see it still keeps the poster's own copy.
   const sent = await checkEnvelope(actor, s.envelope, MAX_ENVELOPE_CHARS, true);
   if (!sent.ok) return failure(sent.code);
@@ -259,7 +350,8 @@ export async function checkSealedStatus(actor: string, s: Status): Promise<{ ok:
     poster = await ownedFile(actor, s.meta?.poster);
     if (!poster) return failure("media.posterNotUploaded");
   }
-  return { ok: true, sent, cipher: s.cipher, media, poster };
+  const audience = scoped ? (s.audience as "group" | "channel") : s.audience === "close" ? "close" : "rule";
+  return { ok: true, sent, cipher: s.cipher, media, poster, audience, scope, circle: circleOf(audience, scope) };
 }
 
 async function hasDevice(userId: string): Promise<boolean> {
@@ -276,13 +368,14 @@ async function hasDevice(userId: string): Promise<boolean> {
 export async function postStatus(actor: string, s: Status, clientId: string, late = false): Promise<Result> {
   const checked = await checkSealedStatus(actor, s);
   if (!checked.ok) return checked;
-  const { sent, cipher, media, poster } = checked;
-  const to = circleOf(s.audience);
+  const { sent, cipher, media, poster, audience, scope, circle: to } = checked;
   // The check for an update with this id, and the insert, are one write, so a repeated post can't insert twice.
   return tx<Result>(async () => {
     const existing = await statusRow(s.id);
     if (existing) return existing.user_id === actor ? ok : failure("status.cantShare");
-    await run("INSERT INTO statuses (id, user_id, kind, body, bg, meta, media, poster, created_at, cipher, audience) VALUES (?, ?, ?, '', '', '{}', ?, ?, ?, ?, ?)", [
+    const members = await audienceOf(actor, to);
+    if (scope && (await deviceCountOf(members)) > MAX_SCOPE_DEVICES) return failure("status.audienceTooLarge");
+    await run("INSERT INTO statuses (id, user_id, kind, body, bg, meta, media, poster, created_at, cipher, audience, scope_id) VALUES (?, ?, ?, '', '', '{}', ?, ?, ?, ?, ?, ?)", [
       s.id,
       actor,
       s.kind,
@@ -290,13 +383,14 @@ export async function postStatus(actor: string, s: Status, clientId: string, lat
       poster,
       Date.now(),
       cipher,
-      to,
+      audience,
+      scope,
     ]);
     const row = (await statusRow(s.id))!;
     await storeKey(s.id, actor, envelopeFor(sent.envelope, sent.owners, actor));
     const copies: { userId: string; copy: string }[] = [];
     const keyless: string[] = [];
-    for (const c of await audienceOf(actor, to)) {
+    for (const c of members) {
       const copy = envelopeFor(sent.envelope, sent.owners, c);
       if (hasEntries(copy)) copies.push({ userId: c, copy });
       else if (late && (await hasDevice(c))) keyless.push(c);
@@ -341,8 +435,8 @@ export async function dropMedia(row: { media: string | null; poster: string | nu
   for (const id of [row.media, row.poster]) {
     if (!id) continue;
     const used = await one(
-      "SELECT 1 FROM users WHERE photo = ? OR banner = ? UNION ALL SELECT 1 FROM chats WHERE photo = ? UNION ALL SELECT 1 FROM statuses WHERE media = ? OR poster = ? UNION ALL SELECT 1 FROM scheduled_statuses WHERE media = ? OR poster = ? LIMIT 1",
-      [id, id, id, id, id, id, id],
+      "SELECT 1 FROM users WHERE photo = ? OR banner = ? UNION ALL SELECT 1 FROM chats WHERE photo = ? OR banner = ? UNION ALL SELECT 1 FROM statuses WHERE media = ? OR poster = ? UNION ALL SELECT 1 FROM scheduled_statuses WHERE media = ? OR poster = ? LIMIT 1",
+      [id, id, id, id, id, id, id, id],
     );
     if (!used) await removeMedia(id);
   }
@@ -404,15 +498,17 @@ export async function viewStatus(actor: string, id: string, clientId: string): P
 }
 
 // One reaction per person per update; a new pick replaces the old one. The owner sees it with the viewers.
+// An empty emoji takes the reaction back (a second tap on the heart).
 export async function reactToStatus(actor: string, statusId: string, emoji: string, clientId: string): Promise<Result> {
-  if (typeof emoji !== "string" || emoji.length > 32 || !SINGLE_EMOJI.test(emoji)) return failure("status.pickEmoji");
+  if (typeof emoji !== "string" || emoji.length > 32 || (emoji !== "" && !SINGLE_EMOJI.test(emoji))) return failure("status.pickEmoji");
   // Checking that the update is still there and may be reacted to, and recording the reaction, are one write.
   return tx<Result>(async () => {
     const row = typeof statusId === "string" ? await statusRow(statusId) : undefined;
     if (!row || !rowLive(row) || !(await statusVisibleTo(row.user_id, actor, undefined, circle(row)))) return failure("status.gone");
     if (row.user_id === actor) return failure("status.reactOwn");
     const at = Date.now();
-    await run("INSERT INTO status_reactions (status_id, user_id, emoji, at) VALUES (?, ?, ?, ?) ON CONFLICT(status_id, user_id) DO UPDATE SET emoji = excluded.emoji, at = excluded.at", [row.id, actor, emoji, at]);
+    if (emoji === "") await run("DELETE FROM status_reactions WHERE status_id = ? AND user_id = ?", [row.id, actor]);
+    else await run("INSERT INTO status_reactions (status_id, user_id, emoji, at) VALUES (?, ?, ?, ?) ON CONFLICT(status_id, user_id) DO UPDATE SET emoji = excluded.emoji, at = excluded.at", [row.id, actor, emoji, at]);
     const op: Op = { type: "statusReact", statusId: row.id, userId: actor, emoji, at };
     await deliver(actor, [op], clientId);
     await deliver(row.user_id, [...(await recordView(actor, row)), op]);
@@ -473,9 +569,10 @@ export const STATUS_SETTING_KEYS = ["statusAudience", "statusExcept", "statusOnl
 // to the privacy choice leaves close friends updates where they are.
 async function resync(owner: string, viewer: string, was: Reach, now: Reach) {
   if (was.rule === now.rule && was.close === now.close) return;
-  const live = await liveRowsOf(owner);
-  const gained = live.filter((row) => !was[circle(row)] && now[circle(row)]);
-  const lost = live.filter((row) => was[circle(row)] && !now[circle(row)]);
+  // A group or channel update doesn't follow the privacy choice: it is only for the people in that group or channel.
+  const live = (await liveRowsOf(owner)).filter((row) => isContactCircle(circle(row)));
+  const gained = live.filter((row) => !was[circle(row) as "rule" | "close"] && now[circle(row) as "rule" | "close"]);
+  const lost = live.filter((row) => was[circle(row) as "rule" | "close"] && !now[circle(row) as "rule" | "close"]);
   if (gained.length) {
     const ops: Op[] = await profileOps(viewer, owner);
     // An encrypted update this person has no key for (they were added after it was posted): the owner's browser is asked for one.
@@ -519,11 +616,42 @@ export async function statusPairChanged(a: string, b: string, before: { ab: Reac
 // only while the update is live and they may see it (by the update's own circle). A file of an update booked for later is the
 // owner's alone until it is shared.
 export async function statusMediaAllowed(viewer: string, mediaId: string): Promise<boolean | null> {
-  const row = await one<{ user_id: string; created_at: number; audience: string }>("SELECT user_id, created_at, audience FROM statuses WHERE media = ? OR poster = ? LIMIT 1", [mediaId, mediaId]);
+  const row = await one<{ user_id: string; created_at: number; audience: string; scope_id: string | null }>(
+    "SELECT user_id, created_at, audience, scope_id FROM statuses WHERE media = ? OR poster = ? LIMIT 1",
+    [mediaId, mediaId],
+  );
   if (!row) {
     const booked = await one<{ user_id: string }>("SELECT user_id FROM scheduled_statuses WHERE media = ? OR poster = ? LIMIT 1", [mediaId, mediaId]);
     return booked ? booked.user_id === viewer : null;
   }
   if (row.user_id === viewer) return true;
   return isLive({ createdAt: row.created_at }) && (await statusVisibleTo(row.user_id, viewer, undefined, circle(row)));
+}
+
+// ----- Groups and channels -----
+
+// The live updates shared with one group or channel.
+async function liveScopedRows(kind: "group" | "channel", id: string): Promise<StatusRow[]> {
+  return await all<StatusRow>("SELECT * FROM statuses WHERE audience = ? AND scope_id = ? AND created_at > ? ORDER BY created_at", [kind, id, Date.now() - STATUS_TTL]);
+}
+
+// Called after people join or leave a group, or follow or unfollow a channel. Someone who has left loses the group's live updates
+// and their copies of their keys, at once. Someone who has joined has no key for them yet: the poster's browser is asked for one
+// (the keyless path, as for a contact added after an update was posted), and it is only given if they may see it then.
+export async function scopeMembersChanged(kind: "group" | "channel", id: string, joined: string[], left: string[]) {
+  const live = await liveScopedRows(kind, id);
+  if (live.length === 0) return;
+  for (const person of left) {
+    const others = live.filter((row) => row.user_id !== person);
+    if (others.length === 0) continue;
+    await run(`DELETE FROM status_envelopes WHERE user_id = ? AND status_id IN (${others.map(() => "?").join(",")})`, [person, ...others.map((r) => r.id)]);
+    await deliver(person, others.map((row): Op => ({ type: "removeStatus", id: row.id })));
+  }
+  for (const person of joined) {
+    for (const row of live) {
+      if (row.user_id === person) continue;
+      if (await one("SELECT 1 FROM status_envelopes WHERE status_id = ? AND user_id = ?", [row.id, person])) continue;
+      await deliver(row.user_id, [{ type: "addStatus", status: { ...(await toStatus(row.user_id, row)), keyless: [person] } }]);
+    }
+  }
 }

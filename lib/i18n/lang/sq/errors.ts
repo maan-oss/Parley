@@ -378,6 +378,7 @@ export const sq: Translation<typeof en> = {
   "settings.statusListInvalid": "Kjo listë personash nuk është e vlefshme.",
   "settings.nameEmpty": "Emri juaj nuk mund të jetë bosh.",
   "status.cantShare": "Ky përditësim nuk mund të ndahej.",
+  "status.audienceTooLarge": "Janë shumë njerëz për të ndarë një përditësim me ta.",
   "status.kindUnsupported": "Ky lloj përditësimi nuk mbështetet.",
   "status.empty": "Shkruani diçka për ta ndarë.",
   "status.tooLong": "Ky përditësim është shumë i gjatë.",
@@ -469,5 +470,6 @@ export const sq: Translation<typeof en> = {
   "profile.locked": "Kjo pajisje nuk mund ta hapë ende profilin tuaj. Hapni Parley në një nga pajisjet tuaja të tjera, pastaj provoni përsëri.",
   "e2e.keyHeld": "Në pritje: numri i tyre i sigurisë ndryshoi. Kontrollojeni, ose zgjidhni Dërgo gjithsesi.",
   "auth.birthDateNeeded": "Shkruani datën e lindjes për të krijuar një llogari.",
-  "auth.tooYoung": "Parley është për persona 13 vjeç e lart, prandaj kjo llogari nuk mund të krijohet.",
+  "auth.tooYoung": "Duhet të jeni 13 vjeç ose më shumë për të përdorur Parley.",
+  "groups.slowMode": "Modaliteti i ngadaltë është aktiv. Prisni pak përpara se të dërgoni një mesazh tjetër.",
 };

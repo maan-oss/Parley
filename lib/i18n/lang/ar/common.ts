@@ -113,7 +113,6 @@ export const ar: Translation<typeof en> = {
   "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "الصفحة غير موجودة",
   "notFound.title": "هذه الصفحة غير موجودة هنا",
-  "notFound.text": "ربما يكون الرابط معطّلًا أو نُقلت الصفحة. دردشاتك في مكانها كما تركتها.",
   "notFound.home": "الذهاب إلى الدردشات",
   "error.title": "حدث خطأ ما",
   "error.text": "تعذّر على Parley عرض هذه الشاشة. رسائلك في أمان. حاول مرة أخرى، وإذا تكرر ذلك فأعد تحميل الصفحة.",

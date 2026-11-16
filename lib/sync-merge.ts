@@ -2,6 +2,7 @@
 // so the reducer applies it (the "synced" operation in lib/ops.ts) to the state as it is at that moment.
 import { SINGLE_KEYS, type ListDelta, type SyncDelta } from "./sync";
 import { TIMER_MS } from "./server/retention";
+import { keepOpened } from "./message-pages";
 import type { Chat, Message, State, Status, User } from "./types";
 
 // A delta with everything sealed in it opened: the chats (names, drafts), the status updates and the messages.
@@ -79,7 +80,8 @@ export function mergeDelta(state: State, opened: OpenedDelta, now: number): Stat
     const had = messages[chatId] ?? [];
     if (delta.fresh && Object.hasOwn(delta.fresh, chatId)) {
       const ids = new Set(list.map((m) => m.id));
-      messages[chatId] = [...list, ...had.filter((m) => m.ticks === "sending" && !ids.has(m.id))].sort((a, b) => a.createdAt - b.createdAt);
+      const opened = new Map(had.map((m) => [m.id, m]));
+      messages[chatId] = [...list.map((m) => keepOpened(m, opened.get(m.id))), ...had.filter((m) => m.ticks === "sending" && !ids.has(m.id))].sort((a, b) => a.createdAt - b.createdAt);
       more.set(chatId, delta.fresh[chatId]);
       continue;
     }
@@ -90,7 +92,7 @@ export function mergeDelta(state: State, opened: OpenedDelta, now: number): Stat
     const added: Message[] = [];
     for (const m of list) {
       const at = index.get(m.id);
-      if (at !== undefined) next[at] = m;
+      if (at !== undefined) next[at] = keepOpened(m, had[at]);
       else if (!(chat?.historyMore && m.createdAt < oldest)) added.push(m);
     }
     messages[chatId] = added.length ? [...next, ...added].sort((a, b) => a.createdAt - b.createdAt) : next;

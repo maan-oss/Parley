@@ -69,7 +69,6 @@ export const pa: Translation<typeof en> = {
   "voiceChat.handsUp_other": "{count} ਹੱਥ ਉੱਪਰ",
   "voiceChat.invite": "ਬੋਲਣ ਲਈ ਸੱਦਾ ਦਿਓ",
   "voiceChat.inviteName": "{name} ਨੂੰ ਬੋਲਣ ਲਈ ਸੱਦਾ ਦਿਓ",
-  "voiceChat.inviteSub": "ਉਨ੍ਹਾਂ ਤੋਂ ਪੁੱਛਿਆ ਜਾਂਦਾ ਹੈ। ਜਦ ਤੱਕ ਉਹ ਆਪ ਨਹੀਂ ਚੁਣਦੇ, ਉਨ੍ਹਾਂ ਦਾ ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਬੰਦ ਰਹਿੰਦਾ ਹੈ।",
   "voiceChat.invited": "{name} ਨੂੰ ਬੋਲਣ ਲਈ ਕਿਹਾ ਗਿਆ",
   "voiceChat.lower": "ਹੱਥ ਹੇਠਾਂ ਕਰੋ",
   "voiceChat.lowerName": "{name} ਦਾ ਹੱਥ ਹੇਠਾਂ ਕਰੋ",
@@ -81,6 +80,5 @@ export const pa: Translation<typeof en> = {
   "voiceChat.captionsOff": "ਲਾਈਵ ਕੈਪਸ਼ਨ ਬੰਦ ਕਰੋ",
   "voiceChat.captionsPreparing": "ਇਸ ਡਿਵਾਈਸ ਉੱਤੇ ਕੈਪਸ਼ਨ ਤਿਆਰ ਹੋ ਰਹੇ ਹਨ…",
   "voiceChat.captionsWaiting": "ਲੋਕ ਜੋ ਬੋਲਣਗੇ, ਉਹ ਇੱਥੇ ਦਿਖੇਗਾ।",
-  "voiceChat.captionsNote": "ਇਹ ਇਸ ਡਿਵਾਈਸ ਉੱਤੇ ਹੀ ਲਿਖੇ ਜਾਂਦੇ ਹਨ। ਕਾਲ ਦੀ ਆਡੀਓ ਕਿਤੇ ਨਹੀਂ ਭੇਜੀ ਜਾਂਦੀ।",
   "voiceChat.captionsUnavailable": "ਇਸ ਡਿਵਾਈਸ ਉੱਤੇ ਤੁਹਾਡੀ ਭਾਸ਼ਾ ਵਿੱਚ ਲਾਈਵ ਕੈਪਸ਼ਨ ਉਪਲਬਧ ਨਹੀਂ ਹਨ।",
 };

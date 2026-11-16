@@ -62,11 +62,15 @@ const shot = (page, name) => page.screenshot({ path: path.join(OUT, name) }).cat
 
 async function signUp(page, who) {
   await page.goto(`${BASE}/welcome`);
-  await page.getByRole("tab", { name: "Create account", exact: true }).click();
+  await page.getByRole("button", { name: "Create account", exact: true }).click();
   await page.getByLabel("Your name", { exact: true }).fill(who.name);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Password", { exact: true }).fill(who.pw);
+  await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
+  await page.locator("form button[type=submit]").click();
   await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup", { timeout: T });
@@ -339,7 +343,7 @@ try {
   await A.locator("[data-sticker-font=impact]").click();
   await A.locator("[data-sticker-colour=yellow]").click();
   await A.waitForTimeout(400);
-  const ink = await A.locator("[data-sticker-maker] canvas").evaluate((c) => {
+  const ink = await A.locator("[data-sticker-maker] canvas[data-flight-source]").evaluate((c) => {
     const { data } = c.getContext("2d").getImageData(0, 0, c.width, c.height);
     let yellow = 0;
     let white = 0;

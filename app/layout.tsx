@@ -49,6 +49,7 @@ import {
 import { languageInfo, loadLanguage, stringsFor, t } from "@/lib/i18n";
 import { requestAccount, requestLanguage, requestTheme } from "@/lib/server/language";
 import { ARRIVAL_SCRIPT } from "@/lib/switch-veil";
+import { CARRY_SCRIPT } from "@/lib/first-run";
 import { SwitchArrival } from "@/components/parley/switch-veil";
 import { THEME_BAR, THEME_SCRIPT } from "@/lib/theme";
 import { MOTION_COOKIE, ROWS_COOKIE, WIDTH_COOKIE, WIDTH_SCRIPT, serverHint } from "@/lib/viewport";
@@ -238,6 +239,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         {/* A page loading in from an account switch keeps the switch's veil up from its first paint (lib/switch-veil.ts). */}
         <script dangerouslySetInnerHTML={{ __html: ARRIVAL_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: CARRY_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: WIDTH_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: EARLY_TAP_SCRIPT }} />
       </head>

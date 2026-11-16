@@ -4,14 +4,14 @@ import { AnimatePresence, animate, useMotionValue, useMotionValueEvent, useTrans
 import * as motion from "motion/react-m";
 import { retrySealed, retrySealedImage } from "./sealed-retry";
 import { forwardRef, useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
-import { ChevronLeft, ChevronRight, Download, Film, Image as ImageIcon, MessageSquareShare, Maximize2, Minimize2, Pause, Play, Volume2, VolumeX, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Download, Film, Image as ImageIcon, MessageSquareShare, Maximize2, Minimize2, Pause, Play, Reply, Volume2, VolumeX, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { haptic } from "@/lib/haptics";
 import type { Id } from "@/lib/types";
 import { useI18n } from "./i18n";
 import { MotionGlyph } from "./motion-glyph";
 import { useApp } from "./provider";
-import { ActionMenu, Avatar, ViewOnceIcon, fade, spring, useLayer, useReduceMotion } from "./ui";
+import { ActionMenu, Avatar, ViewOnceIcon, fade, fadeFast, spring, useLayer, useReduceMotion } from "./ui";
 import { SaveGlyph, useSaveFile } from "./save-feedback";
 
 // One photo or video in the viewer. `key` names the thumbnail it came from, so a photo can fly out of that tile
@@ -38,6 +38,8 @@ export interface ViewerItem {
   at?: number;
   // The message this came from, so the viewer can take you to it in the chat.
   messageId?: Id;
+  // Which photo of its album this is, from 0, so a reply can be to this one alone.
+  part?: number;
 }
 
 const MAX_ZOOM = 4;
@@ -68,12 +70,20 @@ const carry = (v: number) => Math.max(-1800, Math.min(1800, v * 0.7));
 // The viewer's own rounding of a photo at rest.
 const REST_RADIUS = 6;
 
-// The tile a photo opened from, when it's on screen.
+// The tile a photo opened from, when it's on screen. An album shows four tiles, the fourth with "+N" on it: a photo past the
+// fourth has no tile of its own, so it flies from and back to that fourth tile, which stands for the rest.
+// The tile a photo opened from and closes back to. The same photo can be on screen twice (in the chat, and in its gallery
+// open over it): the one in the sheet or panel on top wins, as that is the one that was tapped.
 function tileOf(key: string) {
-  const el = document.querySelector<HTMLElement>(`[data-photo="${CSS.escape(key)}"]`);
-  if (!el) return null;
-  const r = el.getBoundingClientRect();
-  return r.width > 0 && r.bottom > 0 && r.top < window.innerHeight ? el : null;
+  const album = /^(.*)-(\d+)$/.exec(key);
+  const seen = (k: string) =>
+    [...document.querySelectorAll<HTMLElement>(`[data-photo="${CSS.escape(k)}"]`)].filter((el) => {
+      const r = el.getBoundingClientRect();
+      return r.width > 0 && r.bottom > 0 && r.top < window.innerHeight;
+    });
+  let found = seen(key);
+  if (!found.length && album && Number(album[2]) >= 4) found = seen(`${album[1]}-3`);
+  return found.find((el) => el.closest("[role=dialog]")) ?? found[0] ?? null;
 }
 
 // How round the tile's corners are: its own, or those of the bubble that clips it (a round profile photo counts).
@@ -764,7 +774,7 @@ function Chrome({ shown, fadeOut, edge, children }: { shown: boolean; fadeOut: M
 // to its tile when the tile is still on screen. Pinch, double-tap, the wheel or + and − zoom; a drag looks around.
 // Right to left, the next item is to the left: the arrows, the swipe and the slide all follow reading order.
 // canSave is off in a chat with advanced chat privacy on: the viewer then has no way to save the photo or video.
-export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowInChat }: { items: ViewerItem[]; start?: number; onClose: () => void; canSave?: boolean; onShowInChat?: (messageId: Id, index: number) => void }) {
+export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowInChat, onReply }: { items: ViewerItem[]; start?: number; onClose: () => void; canSave?: boolean; onShowInChat?: (messageId: Id, index: number) => void; onReply?: (messageId: Id, part: number | undefined) => void }) {
   const { t, dir: textDir } = useI18n();
   const sign = textDir === "rtl" ? -1 : 1;
   const [index, setIndex] = useState(start);
@@ -929,8 +939,9 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
   // The photos either side hide while the one shown is pulled down to close, so they don't edge in as it shrinks.
   const sides = useTransform(dragY, [0, 36], [1, 0]);
 
-  // Closing. The photo shown flies back into its tile, so the thumbnail is the last thing seen. A video, a zoomed photo,
-  // or a photo whose tile isn't on screen (one past the album's fourth, or scrolled away) just fades out.
+  // Closing. The photo shown flies back into its tile, so the thumbnail is the last thing seen (a photo past an album's fourth
+  // goes back into the fourth, the one with "+N" on it). A video, a zoomed photo, or a photo whose tile is scrolled away just
+  // fades out.
   // A flick sends it on its way at the finger's speed, and it curves round into the tile from there.
   const fly = (fling: Fling) => {
     if (flying) return;
@@ -938,7 +949,18 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
     const img = mediaRef.current;
     const tile = tileOf(item.key);
     // Whichever photo is shown flies home to its own tile, when that tile is in the chat on screen.
-    if (reduce || !img || !tile || video || zoom.s.get() > 1.01 || document.fullscreenElement) return onClose();
+    if (reduce || !img) return onClose();
+    // With no tile to go back to (a video or a GIF, a zoomed photo, one scrolled away): the photo sinks back a little as it
+    // fades and the dark lifts, rather than the whole viewer just fading.
+    if (!tile || video || zoom.s.get() > 1.01 || document.fullscreenElement) {
+      setFlying(true);
+      void animate(dim, 0, { duration: 0.26, ease: "easeOut" });
+      void animate(intro, 0, { duration: 0.18, ease: "easeOut" });
+      animate(fk, fk.get() * 0.88, { duration: 0.28, ease: [0.32, 0.72, 0, 1] });
+      img.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: "ease-out", fill: "forwards" });
+      window.setTimeout(onClose, 250);
+      return;
+    }
     const to = tile.getBoundingClientRect();
     const now = img.getBoundingClientRect();
     // How much everything around the photo is scaled (the pull-down shrinks it), so its own moves are in its own terms.
@@ -1034,7 +1056,7 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
     >
       {/* The page's own ink, not a flat black, with the chat blurred through it: seen as it comes up, and again as the
           photo is pulled down to close. */}
-      <motion.div aria-hidden className="absolute inset-0 bg-[rgb(13_12_10/0.94)] backdrop-blur-xl" style={{ opacity: backdrop }} />
+      <motion.div aria-hidden className="absolute inset-0 bg-[rgb(13_12_10/0.96)]" style={{ opacity: backdrop }} />
 
       <div
         ref={stageRef}
@@ -1117,6 +1139,12 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
           {!video && item.motion && (
             <ViewerButton label={t("media.viewer.playMotion")} onClick={() => setReplay((n) => n + 1)}>
               <MotionGlyph size={20} />
+            </ViewerButton>
+          )}
+          {/* Reply to this photo: one of an album is quoted on its own, as WhatsApp does. */}
+          {onReply && item.messageId && (
+            <ViewerButton label={t("thread.msg.reply")} onClick={() => onReply(item.messageId!, item.part)}>
+              <Reply {...ICON} />
             </ViewerButton>
           )}
           {onShowInChat && item.messageId && (
@@ -1305,6 +1333,8 @@ export function ViewOnceViewer({ src, kind, sub, senderId, at, round = false, on
     >
       <motion.div aria-hidden className="absolute inset-0 bg-black" style={{ opacity: ground }} />
       <div ref={stageRef} className={cn("absolute inset-0 touch-none select-none", zoom.zoomed ? "cursor-grab active:cursor-grabbing" : kind === "image" ? "cursor-zoom-in" : "cursor-default")} {...gestures}>
+        {/* The photo or video rises into place as it opens and sinks back as it closes, under the dark coming and going. */}
+        <motion.div className="absolute inset-0" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.94, transition: fadeFast }} transition={spring}>
         <motion.div className="absolute inset-0 flex items-center justify-center" style={{ y: dragY, scale: shrink }}>
           <motion.div className="relative" style={{ width: box.width, height: box.height, x: zoom.x, y: zoom.y, scale: zoom.s }}>
             {kind === "video" ? (
@@ -1344,6 +1374,7 @@ export function ViewOnceViewer({ src, kind, sub, senderId, at, round = false, on
               />
             )}
           </motion.div>
+        </motion.div>
         </motion.div>
       </div>
 

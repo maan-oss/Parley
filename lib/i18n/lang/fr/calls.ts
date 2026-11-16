@@ -145,6 +145,7 @@ export const fr: Translation<typeof en> = {
   "waiting.note": "Répondre mettra fin à votre appel en cours.",
   "waiting.noteJoin": "Rejoindre mettra fin à votre appel en cours.",
   "start.call": "Appeler",
+  "start.more": "Autres façons d’appeler",
   "start.join": "Rejoindre l’appel",
   "start.select": "Sélectionner des personnes",
   "start.sendLink": "Envoyer le lien d’appel",

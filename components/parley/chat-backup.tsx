@@ -47,6 +47,7 @@ import { Choices, SHEET_CARD, SubHeader } from "./settings";
 import { PickerSheet } from "./pickers";
 import { BackupSheet } from "./backup";
 import { deviceName } from "./device-name";
+import { goBack } from "./app-nav";
 
 type Refusal = Pick<Failure, "code" | "vars">;
 
@@ -253,11 +254,11 @@ export function ChatBackupPage() {
     void refresh();
   };
 
-  const frequencies: { value: BackupFrequency; label: string; sub: string }[] = [
-    { value: "daily", label: t("settings.chatBackup.daily"), sub: t("settings.chatBackup.dailySub") },
-    { value: "weekly", label: t("settings.chatBackup.weekly"), sub: t("settings.chatBackup.weeklySub") },
-    { value: "monthly", label: t("settings.chatBackup.monthly"), sub: t("settings.chatBackup.monthlySub") },
-    { value: "off", label: t("settings.chatBackup.off"), sub: t("settings.chatBackup.offSub") },
+  const frequencies: { value: BackupFrequency; label: string; sub?: string }[] = [
+    { value: "daily", label: t("settings.chatBackup.daily") },
+    { value: "weekly", label: t("settings.chatBackup.weekly") },
+    { value: "monthly", label: t("settings.chatBackup.monthly") },
+    { value: "off", label: t("settings.chatBackup.off") },
   ];
 
   let note: string | null = null;
@@ -267,9 +268,9 @@ export function ChatBackupPage() {
 
   return (
     <>
-      <SubHeader title={t("settings.section.chatBackup")} back="/settings/chats" onBack={() => (window.history.length > 1 ? router.back() : router.push("/settings/chats"))} />
+      <SubHeader title={t("settings.section.chatBackup")} back="/settings/chats" onBack={() => goBack(router, "/settings/chats")} />
       <ScrollPage>
-        <div className="px-4 pb-10 md:px-8">
+        <div className="px-4 pb-10 md:px-6">
           {status === null ? (
             failed ? (
               <div className="glass mb-6 flex flex-col items-start gap-3 rounded-[24px] p-5">
@@ -291,7 +292,7 @@ export function ChatBackupPage() {
                   <h2 id="backup-off" className="text-[18px] leading-snug font-semibold tracking-tight">
                     {t("settings.chatBackup.offTitle")}
                   </h2>
-                  <p className="mt-1.5 max-w-[60ch] text-[14px] leading-relaxed text-muted-foreground">{t("settings.chatBackup.offBody")}</p>
+                  <p className="mt-1 text-[14px] leading-relaxed text-muted-foreground">{t("settings.chatBackup.offText")}</p>
                 </div>
               </div>
               <Button className="w-full md:w-auto md:self-start" onClick={() => setProtect({ purpose: "on", start: "choose" })}>
@@ -344,7 +345,7 @@ export function ChatBackupPage() {
 
           {on && (
             <>
-              <Group title={t("settings.chatBackup.settings")} note={t("settings.chatBackup.settingsNote")}>
+              <Group title={t("settings.chatBackup.settings")}>
                 <Row
                   icon={Clock}
                   title={t("settings.chatBackup.frequency")}
@@ -354,7 +355,6 @@ export function ChatBackupPage() {
                 <Row
                   icon={Video}
                   title={t("settings.chatBackup.videos")}
-                  subtitle={settings.videos ? t("settings.chatBackup.videosOn") : t("settings.chatBackup.videosOff")}
                   chevron={false}
                   trailing={<Switch checked={settings.videos} onChange={(v) => void patch({ videos: v })} label={t("settings.chatBackup.videos")} />}
                 />
@@ -362,7 +362,6 @@ export function ChatBackupPage() {
                   <Row
                     icon={Wifi}
                     title={t("settings.chatBackup.wifi")}
-                    subtitle={settings.wifiOnly ? t("settings.chatBackup.wifiOn") : t("settings.chatBackup.wifiOff")}
                     chevron={false}
                     trailing={<Switch checked={settings.wifiOnly} onChange={(v) => void patch({ wifiOnly: v })} label={t("settings.chatBackup.wifi")} />}
                   />
@@ -383,14 +382,14 @@ export function ChatBackupPage() {
               </Group>
               {backup && (
                 <Group>
-                  <Row icon={ArchiveRestore} title={t("settings.chatBackup.restoreRow")} subtitle={t("settings.chatBackup.restoreRowSub")} onClick={() => setUnlock("restore")} />
+                  <Row icon={ArchiveRestore} title={t("settings.chatBackup.restoreRow")} onClick={() => setUnlock("restore")} />
                 </Group>
               )}
             </>
           )}
 
           <Group title={t("settings.chatBackup.fileGroup")}>
-            <Row icon={FileKey} title={t("settings.chatBackup.fileRow")} subtitle={t("settings.backup.sub")} onClick={() => setFile(true)} />
+            <Row icon={FileKey} title={t("settings.chatBackup.fileRow")} onClick={() => setFile(true)} />
           </Group>
 
           {on && (
@@ -420,16 +419,15 @@ export function ChatBackupPage() {
           <div className={SHEET_CARD}>
             {(backup?.mode ?? "key") === "key" ? (
               <>
-                <Row icon={RotateCcw} title={t("settings.chatBackup.changeKey")} subtitle={t("settings.chatBackup.changeKeySub")} onClick={() => (setChange(false), setProtect({ purpose: "change", start: "key" }))} />
+                <Row icon={RotateCcw} title={t("settings.chatBackup.changeKey")} onClick={() => (setChange(false), setProtect({ purpose: "change", start: "key" }))} />
                 {support !== "no" && (
-                  <Row icon={Fingerprint} title={t("settings.chatBackup.usePasskey")} subtitle={t("settings.chatBackup.usePasskeySub")} onClick={() => (setChange(false), setProtect({ purpose: "change", start: "passkey" }))} />
+                  <Row icon={Fingerprint} title={t("settings.chatBackup.usePasskey")} onClick={() => (setChange(false), setProtect({ purpose: "change", start: "passkey" }))} />
                 )}
               </>
             ) : (
-              <Row icon={KeyRound} title={t("settings.chatBackup.useKey")} subtitle={t("settings.chatBackup.useKeySub")} onClick={() => (setChange(false), setProtect({ purpose: "change", start: "key" }))} />
+              <Row icon={KeyRound} title={t("settings.chatBackup.useKey")} onClick={() => (setChange(false), setProtect({ purpose: "change", start: "key" }))} />
             )}
           </div>
-          <p className="px-1 text-[13px] leading-relaxed text-muted-foreground">{t("settings.chatBackup.changeNote")}</p>
         </div>
       </Sheet>
 
@@ -483,7 +481,7 @@ export function ChatBackupRow() {
 
 // ----- Turning protection on, or changing it -----
 
-function OptionCard({ icon: Icon, title, sub, badge, picked, disabled, onPick }: { icon: LucideIcon; title: string; sub: string; badge?: string; picked: boolean; disabled?: boolean; onPick: () => void }) {
+function OptionCard({ icon: Icon, title, sub, badge, picked, disabled, onPick }: { icon: LucideIcon; title: string; sub?: string; badge?: string; picked: boolean; disabled?: boolean; onPick: () => void }) {
   return (
     <button
       type="button"
@@ -505,7 +503,7 @@ function OptionCard({ icon: Icon, title, sub, badge, picked, disabled, onPick }:
           <span className="text-[15.5px] leading-snug font-semibold">{title}</span>
           {badge && <span className="rounded-full bg-foreground/[0.08] px-2 py-0.5 text-[11.5px] font-medium">{badge}</span>}
         </span>
-        <span className="mt-1 block text-[13px] leading-snug text-muted-foreground">{sub}</span>
+        {sub && <span className="mt-1 block text-[13px] leading-snug text-muted-foreground">{sub}</span>}
       </span>
       <span className={cn("mt-2.5 grid size-[22px] shrink-0 place-items-center rounded-full border-[1.5px]", picked ? "metal border-transparent" : "border-foreground/30")}>
         <Tick on={picked} size={13} strokeWidth={2.6} />
@@ -657,13 +655,13 @@ function ProtectSheet({ state, support, onClose, onProtected }: { state: null | 
               <OptionCard
                 icon={Fingerprint}
                 title={t("settings.chatBackup.passkeyOption")}
-                sub={support === "no" ? t("settings.chatBackup.passkeyNo") : t("settings.chatBackup.passkeyOptionSub")}
+                sub={support === "no" ? t("settings.chatBackup.passkeyNo") : undefined}
                 badge={support === "yes" ? t("settings.chatBackup.recommended") : undefined}
                 picked={pick === "passkey"}
                 disabled={support === "no"}
                 onPick={() => setPick("passkey")}
               />
-              <OptionCard icon={KeyRound} title={t("settings.chatBackup.keyOption")} sub={t("settings.chatBackup.keyOptionSub")} picked={pick === "key"} onPick={() => setPick("key")} />
+              <OptionCard icon={KeyRound} title={t("settings.chatBackup.keyOption")} picked={pick === "key"} onPick={() => setPick("key")} />
             </div>
             <Button
               className="w-full"
@@ -748,7 +746,6 @@ function ProtectSheet({ state, support, onClose, onProtected }: { state: null | 
           <>
             <div className="flex flex-col items-center gap-4 pt-2 text-center">
               <Tile icon={Fingerprint} size="lg" />
-              <p className="max-w-[36ch] text-[14px] leading-relaxed text-muted-foreground">{t("settings.chatBackup.passkeyOptionSub")}</p>
             </div>
             {busy ? (
               <Loading label={t("settings.chatBackup.passkeyWaiting")} className="py-2" />
@@ -857,9 +854,6 @@ function UnlockSheet({
             {result.messages > 0 ? t("settings.chatBackup.restored", { count: result.messages }) : t("settings.chatBackup.restoredNone")}
           </p>
         </div>
-        <p className="text-[13.5px] leading-relaxed text-muted-foreground" suppressHydrationWarning>
-          {t("settings.chatBackup.restoredNote", { when: when(result.madeAt, true) })}
-        </p>
         <Button className="w-full" onClick={onClose}>
           {t("settings.chatBackup.close")}
         </Button>
@@ -888,7 +882,6 @@ function UnlockSheet({
           <ProgressBlock progress={progress} />
         ) : passkey ? (
           <>
-            <p className="text-[14px] leading-relaxed text-muted-foreground">{purpose === "unlock" ? t("settings.chatBackup.unlockPasskeyBody") : t("settings.chatBackup.restorePasskeyBody")}</p>
             <ErrorText refusal={refusal} />
             <Button className="w-full" onClick={() => void go()} disabled={busy}>
               <Fingerprint size={17} aria-hidden /> {busy ? t("settings.chatBackup.checking") : purpose === "unlock" ? t("settings.chatBackup.unlockPasskey") : t("settings.chatBackup.restorePasskey")}
@@ -902,7 +895,6 @@ function UnlockSheet({
               void go();
             }}
           >
-            <p className="text-[14px] leading-relaxed text-muted-foreground">{purpose === "unlock" ? t("settings.chatBackup.unlockBody") : t("settings.chatBackup.restoreBody")}</p>
             <label className="mt-1 flex flex-col gap-1.5">
               <span className="flex items-baseline justify-between px-1">
                 <span className="text-[12.5px] font-medium text-muted-foreground">{t("settings.chatBackup.keyLabel")}</span>

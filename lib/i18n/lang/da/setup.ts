@@ -7,6 +7,8 @@ export const da: Translation<typeof en> = {
   "done.title": "Alt er klar, {name}.",
   "name.title": "Hvad skal folk kalde dig?",
   "name.addPhoto": "Tilføj et foto",
+  "name.greet": "Rart at møde dig, {name}.",
+  "name.photoReason": "Tilføj et foto, så folk kan se, at det er dig.",
   "name.changePhoto": "Skift foto",
   "alerts.title": "Vil du have notifikationer?",
   "label": "Opsæt Parley",

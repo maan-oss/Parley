@@ -69,7 +69,6 @@ export const te: Translation<typeof en> = {
   "voiceChat.handsUp_other": "{count} చేతులు ఎత్తారు",
   "voiceChat.invite": "మాట్లాడమని ఆహ్వానించండి",
   "voiceChat.inviteName": "{name}ని మాట్లాడమని ఆహ్వానించండి",
-  "voiceChat.inviteSub": "వారిని అడగడం జరుగుతుంది. వారు ఎంచుకునే వరకు వారి మైక్రోఫోన్ ఆఫ్‌లోనే ఉంటుంది.",
   "voiceChat.invited": "{name}ని మాట్లాడమని అడిగారు",
   "voiceChat.lower": "చేయి దించండి",
   "voiceChat.lowerName": "{name} చేయి దించండి",
@@ -81,6 +80,5 @@ export const te: Translation<typeof en> = {
   "voiceChat.captionsOff": "లైవ్ క్యాప్షన్‌లను ఆఫ్ చేయండి",
   "voiceChat.captionsPreparing": "ఈ పరికరంలో క్యాప్షన్‌లు సిద్ధమవుతున్నాయి…",
   "voiceChat.captionsWaiting": "ప్రజలు చెప్పేది ఇక్కడ కనిపిస్తుంది.",
-  "voiceChat.captionsNote": "ఇవి ఈ పరికరంలోనే రాయబడతాయి. కాల్ ఆడియో ఎక్కడికీ పంపబడదు.",
   "voiceChat.captionsUnavailable": "ఈ పరికరంలో మీ భాషలో లైవ్ క్యాప్షన్‌లు అందుబాటులో లేవు.",
 };

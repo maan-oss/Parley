@@ -69,7 +69,6 @@ export const zu: Translation<typeof en> = {
   "voiceChat.handsUp_other": "Izandla ziphakanyisiwe: {count}",
   "voiceChat.invite": "Mema ukuthi akhulume",
   "voiceChat.inviteName": "Mema u-{name} ukuthi akhulume",
-  "voiceChat.inviteSub": "Bayabuzwa. Imakrofoni yabo ihlala ivaliwe kuze kube yilapho bekhetha.",
   "voiceChat.invited": "Kumenywe u-{name} ukuthi akhulume",
   "voiceChat.lower": "Yehlisa isandla",
   "voiceChat.lowerName": "Yehlisa isandla sika-{name}",
@@ -81,6 +80,5 @@ export const zu: Translation<typeof en> = {
   "voiceChat.captionsOff": "Vala izicaphuno eziphilayo",
   "voiceChat.captionsPreparing": "Silungiselela izicaphuno kule divayisi…",
   "voiceChat.captionsWaiting": "Lokho abantu abakushoyo kuzovela lapha.",
-  "voiceChat.captionsNote": "Kubhalwa kule divayisi. Umsindo wekholi awuthunyelwandawo.",
   "voiceChat.captionsUnavailable": "Izicaphuno eziphilayo azitholakali ngolimi lwakho kule divayisi.",
 };

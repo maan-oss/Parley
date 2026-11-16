@@ -378,6 +378,7 @@ export const da: Translation<typeof en> = {
   "settings.statusListInvalid": "Den liste over personer er ikke gyldig.",
   "settings.nameEmpty": "Dit navn kan ikke være tomt.",
   "status.cantShare": "Opdateringen kunne ikke deles.",
+  "status.audienceTooLarge": "Der er for mange personer til at dele en opdatering med.",
   "status.kindUnsupported": "Den type opdatering understøttes ikke.",
   "status.empty": "Skriv noget at dele.",
   "status.tooLong": "Opdateringen er for lang.",
@@ -469,5 +470,6 @@ export const da: Translation<typeof en> = {
   "profile.locked": "Denne enhed kan ikke åbne din profil endnu. Åbn Parley på en af dine andre enheder, og prøv igen.",
   "e2e.keyHeld": "Venter: deres sikkerhedsnummer er ændret. Tjek det, eller vælg „Send alligevel“.",
   "auth.birthDateNeeded": "Indtast din fødselsdato for at oprette en konto.",
-  "auth.tooYoung": "Parley er for personer på 13 år og derover, så denne konto kan ikke oprettes.",
+  "auth.tooYoung": "Du skal være mindst 13 år for at bruge Parley.",
+  "groups.slowMode": "Langsom tilstand er slået til. Vent et øjeblik, før du sender en ny besked.",
 };

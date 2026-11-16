@@ -27,8 +27,8 @@ export function ContactLinkCard({ token, card, preview, signedOut = false }: { t
       <div className="app-canvas flex min-h-dvh items-center justify-center p-6">
         <Empty
           icon={QrCode}
+          art="qr"
           title={t("chats.contactLink.invalidTitle")}
-          text={t("chats.contactLink.invalidText")}
           action={
             signedOut ? (
               <Button variant="glass" onClick={() => router.push("/welcome")}>{t("chats.contactLink.openParley")}</Button>

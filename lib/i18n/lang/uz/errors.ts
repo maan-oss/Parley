@@ -378,6 +378,7 @@ export const uz: Translation<typeof en> = {
   "settings.statusListInvalid": "Bu odamlar ro‘yxati to‘g‘ri emas.",
   "settings.nameEmpty": "Ismingiz bo‘sh bo‘lishi mumkin emas.",
   "status.cantShare": "Bu yangilanishni ulashib bo‘lmadi.",
+  "status.audienceTooLarge": "Yangilanishni ulashish uchun juda ko‘p odam bor.",
   "status.kindUnsupported": "Bu turdagi yangilanish qo‘llab-quvvatlanmaydi.",
   "status.empty": "Ulashish uchun nimadir yozing.",
   "status.tooLong": "Bu yangilanish juda uzun.",
@@ -469,5 +470,6 @@ export const uz: Translation<typeof en> = {
   "profile.locked": "Bu qurilma profilingizni hali ocha olmaydi. Boshqa qurilmalaringizdan birida Parley’ni ochib, qayta urinib ko‘ring.",
   "e2e.keyHeld": "Kutilmoqda: ularning xavfsizlik raqami o‘zgardi. Uni tekshiring yoki “Baribir yuborish” ni tanlang.",
   "auth.birthDateNeeded": "Hisob yaratish uchun tug‘ilgan sanangizni kiriting.",
-  "auth.tooYoung": "Parley 13 yosh va undan katta odamlar uchun, shuning uchun bu hisobni yaratib bo‘lmaydi.",
+  "auth.tooYoung": "Parley’dan foydalanish uchun kamida 13 yoshda bo‘lishingiz kerak.",
+  "groups.slowMode": "Sekin rejim yoqilgan. Yana xabar yuborishdan oldin biroz kuting.",
 };

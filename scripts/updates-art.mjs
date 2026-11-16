@@ -6,9 +6,10 @@
 //
 // The glyph is drawn on a 24-unit grid; here it is scaled 18 times and centred on (240, 240), a 480 px picture.
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const INK = "#1f1d1a";
 const K = 18;
 const at = (x, y) => [240 + (x - 12) * K, 240 + (y - 12) * K];

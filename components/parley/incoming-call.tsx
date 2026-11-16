@@ -11,6 +11,7 @@ import type { Key } from "@/lib/i18n";
 import { answered } from "@/lib/i18n/errors";
 import type { Id } from "@/lib/types";
 import { AnswerButtons, CallHalo, CallSheet, EncryptedLine, SheetAction, VideoOffPill } from "./call-screen";
+import { callGlow } from "./call-light";
 import { ScreenedWords } from "./call-screening";
 import { useI18n, useT } from "./i18n";
 import { useApp, useCallView, useGroupView } from "./provider";
@@ -226,6 +227,8 @@ function RingScreen({ label, kind, name, hue, photo, from, video, onAccept, onDe
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={fade}
+      // The caller's colour lights the stage behind their picture, as it will once the call is on.
+      style={{ backgroundImage: callGlow(hue) }}
       className="focus-light fixed inset-0 z-[70] flex flex-col items-center bg-(--call-stage) px-6 pt-[calc(env(safe-area-inset-top)+20px)] pb-[calc(env(safe-area-inset-bottom)+40px)] text-white"
     >
       <EncryptedLine />

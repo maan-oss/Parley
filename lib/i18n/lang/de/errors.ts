@@ -378,6 +378,7 @@ export const de: Translation<typeof en> = {
   "settings.statusListInvalid": "Diese Personenliste ist ungültig.",
   "settings.nameEmpty": "Ihr Name darf nicht leer sein.",
   "status.cantShare": "Dieses Update konnte nicht geteilt werden.",
+  "status.audienceTooLarge": "Dafür sind zu viele Personen, um ein Update zu teilen.",
   "status.kindUnsupported": "Diese Art von Status-Update wird nicht unterstützt.",
   "status.empty": "Schreiben Sie etwas zum Teilen.",
   "status.tooLong": "Dieses Update ist zu lang.",
@@ -469,5 +470,6 @@ export const de: Translation<typeof en> = {
   "profile.locked": "Dieses Gerät kann Ihr Profil noch nicht öffnen. Öffnen Sie Parley auf einem Ihrer anderen Geräte und versuchen Sie es dann erneut.",
   "e2e.keyHeld": "Wartet: Die Sicherheitsnummer hat sich geändert. Prüfen Sie sie oder wählen Sie „Trotzdem senden“.",
   "auth.birthDateNeeded": "Gib dein Geburtsdatum ein, um ein Konto zu erstellen.",
-  "auth.tooYoung": "Parley richtet sich an Menschen ab 13 Jahren, daher kann dieses Konto nicht erstellt werden.",
+  "auth.tooYoung": "Parley kann erst ab 13 Jahren genutzt werden.",
+  "groups.slowMode": "Langsamer Modus ist an. Warte kurz, bevor du eine weitere Nachricht sendest.",
 };

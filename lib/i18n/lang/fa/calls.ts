@@ -145,6 +145,7 @@ export const fa: Translation<typeof en> = {
   "waiting.note": "با پاسخ دادن، تماس فعلی شما پایان می‌یابد.",
   "waiting.noteJoin": "با پیوستن، تماس فعلی شما پایان می‌یابد.",
   "start.call": "تماس",
+  "start.more": "راه‌های دیگر برای تماس",
   "start.join": "پیوستن به تماس",
   "start.select": "انتخاب افراد",
   "start.sendLink": "ارسال پیوند تماس",

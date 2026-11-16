@@ -29,3 +29,22 @@ Page.prototype.goto = async function gotoHydrated(url, options) {
   }
   return response;
 };
+
+// A browser that has never opened Parley is shown the opening film, which rests on its title until Create account or Sign in
+// is chosen (components/parley/first-run.tsx). The suites are about what comes after it, so every browser they open has
+// already seen it, as a returning person's has. The first-run suite takes the cookie away again to watch the film itself.
+const { Browser } = require(fileURLToPath(new URL("../node_modules/playwright-core/lib/client/browser.js", import.meta.url)));
+const newContextOnce = Browser.prototype.newContext;
+Browser.prototype.newContext = async function newContextSeen(options) {
+  const context = await newContextOnce.call(this, options);
+  await context.addCookies([{ name: "parley-hello", value: "1", url: APP }]);
+  return context;
+};
+
+// A suite that signs out by clearing every cookie is still a browser that has been here before.
+const { BrowserContext } = require(fileURLToPath(new URL("../node_modules/playwright-core/lib/client/browserContext.js", import.meta.url)));
+const clearCookiesOnce = BrowserContext.prototype.clearCookies;
+BrowserContext.prototype.clearCookies = async function clearCookiesSeen(options) {
+  await clearCookiesOnce.call(this, options);
+  if (!options || Object.keys(options).length === 0) await this.addCookies([{ name: "parley-hello", value: "1", url: APP }]);
+};

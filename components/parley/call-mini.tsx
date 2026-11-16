@@ -3,11 +3,11 @@
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { Link2, Maximize2, Mic, MicOff, PhoneOff } from "lucide-react";
+import { Link2, Maximize2, Mic, MicOff } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { useI18n } from "./i18n";
 import { useApp, useCallView, useGroupView } from "./provider";
-import { callBackdrop, StreamView } from "./call-screen";
+import { callBackdrop, HangUp, StreamView } from "./call-screen";
 import { useListHidden } from "./list-layout";
 import { Avatar, spring, useNow } from "./ui";
 
@@ -85,7 +85,7 @@ export function CallMini() {
             aria-label={t("calls.control.end")}
             className="hit-area relative grid size-10 shrink-0 place-items-center rounded-full bg-(--call-end) text-white transition-transform active:scale-90"
           >
-            <PhoneOff size={18} />
+            <HangUp size={19} />
           </button>
         </motion.div>
       )}
@@ -173,7 +173,7 @@ export function GroupCallMini() {
               aria-label={t("calls.control.leave")}
               className="hit-area relative grid size-10 shrink-0 place-items-center rounded-full bg-(--call-end) text-white transition-transform active:scale-90"
             >
-              <PhoneOff size={18} />
+              <HangUp size={19} />
             </button>
           </motion.div>
         )}

@@ -4,7 +4,7 @@ import { photoPath } from "@/lib/photo-path";
 import { PRIVACY_DEFAULTS, docPrivacies, docPrivacy } from "./docs";
 import { listedBy, listedByAmong, visibleTo } from "./contacts";
 import { randomToken, sha256 } from "./security";
-import { dropSessions, isOnline } from "./bus";
+import { dropSessions, isAttentive } from "./bus";
 import { businessCards } from "./business";
 import type { SealedProfile, User, Visibility } from "../types";
 import { sessionEnded, type SessionKind } from "../session-policy";
@@ -77,6 +77,10 @@ export async function userRowByHandle(handle: string): Promise<UserRow | undefin
 // How one person appears to another. Last seen and online, the photo and the about line each follow
 // the owner's privacy choice for that viewer (see contacts.ts). Hidden parts come back empty, so they
 // never reach the viewer's browser.
+// How long an account counts as new for the people it writes to (User.newAccount).
+export const NEW_ACCOUNT_MS = 14 * 24 * 60 * 60 * 1000;
+const isNew = (row: Pick<UserRow, "id" | "created_at">, self: boolean) => !self && !row.id.startsWith("gu_") && Date.now() - Number(row.created_at) < NEW_ACCOUNT_MS;
+
 export async function userFor(viewerId: string, targetId: string): Promise<User | null> {
   const row = await userRow(targetId);
   if (!row) return null;
@@ -107,12 +111,14 @@ export async function userFor(viewerId: string, targetId: string): Promise<User 
     about: !sealed && aboutOk ? row.about : "",
     photo: !sealed && row.photo && photoOk ? photoPath(row.photo, row.photo_motion) : "",
     banner: !sealed && row.banner && photoOk ? `/media/${row.banner}` : "",
-    online: self ? true : (await isOnline(targetId)) && seen,
+    // Online is Parley in use: a tab on screen (or a computer's, which alerts in the background), not the app put away.
+    online: self ? true : (await isAttentive(targetId)) && seen,
     lastSeen: self || !seen || reciprocal ? null : row.last_seen,
     isMe: self,
     ...(row.id.startsWith("gu_") ? { guest: true } : {}),
     ...(showBusiness ? { business } : {}),
     ...(sealed ? { sealed } : {}),
+    ...(isNew(row, self) ? { newAccount: true } : {}),
   };
 }
 
@@ -124,7 +130,7 @@ export async function usersFor(viewerId: string, targetIds: Iterable<string>): P
   if (ids.length === 0) return [];
   const others = ids.filter((id) => id !== viewerId);
   const [rows, privacy, blockedBy, listing, businesses, keys] = await Promise.all([
-    all<UserRow>("SELECT id, handle, phone, name, about, hue, photo, photo_motion, banner, last_seen, profile_epoch, profile_vault, about_cipher, photo_cipher, banner_cipher FROM users WHERE id = ANY(?::text[])", [ids]),
+    all<UserRow>("SELECT id, handle, phone, name, about, hue, photo, photo_motion, banner, last_seen, created_at, profile_epoch, profile_vault, about_cipher, photo_cipher, banner_cipher FROM users WHERE id = ANY(?::text[])", [ids]),
     docPrivacies([...others, viewerId]),
     others.length ? all<{ user_id: string }>("SELECT user_id FROM blocks WHERE blocked_id = ? AND user_id = ANY(?::text[])", [viewerId, others]) : [],
     // The people who have the viewer on their contact list (contacts.ts isContact, asked of every owner at once).
@@ -136,7 +142,7 @@ export async function usersFor(viewerId: string, targetIds: Iterable<string>): P
   const byId = new Map(rows.map((r) => [r.id, r]));
   const blocked = new Set(blockedBy.map((r) => r.user_id));
   const listed = new Set(listing);
-  const online = new Map(await Promise.all(others.map(async (id) => [id, await isOnline(id)] as const)));
+  const online = new Map(await Promise.all(others.map(async (id) => [id, await isAttentive(id)] as const)));
   const reciprocal = privacy.get(viewerId)?.lastSeen === "nobody";
   const out: User[] = [];
   for (const id of ids) {
@@ -166,6 +172,7 @@ export async function usersFor(viewerId: string, targetIds: Iterable<string>): P
       ...(row.id.startsWith("gu_") ? { guest: true } : {}),
       ...(business ? { business } : {}),
       ...(sealed ? { sealed } : {}),
+      ...(isNew(row, self) ? { newAccount: true } : {}),
     });
   }
   return out;
@@ -189,18 +196,21 @@ export function deviceLabel(userAgent: string): string {
 }
 
 // `kind` says whether this is a browser's session (six hours) or the Android app's (lib/session-policy.ts); `sim` is the SIM the
-// app's session is tied to, when the app reported one.
-export async function createSession(userId: string, device: string, kind: SessionKind = "web", sim: string | null = null): Promise<string> {
+// app's session is tied to, when the app reported one. `ip` is the address the sign-in came from (clientAddress), kept while the
+// device stays linked.
+export async function createSession(userId: string, device: string, kind: SessionKind = "web", sim: string | null = null, ip: string | null = null): Promise<string> {
   const token = randomToken();
   const now = Date.now();
   const id = randomToken().slice(0, 22);
   // Sessions that ran out in browsers that never came back are removed when this person signs in again.
-  const lingering = await all<{ id: string; created_at: number; kind: SessionKind }>("SELECT id, created_at, kind FROM sessions WHERE user_id = ?", [userId]);
-  const ran = lingering.filter((r) => sessionEnded(r.kind, r.created_at, now)).map((r) => r.id);
+  const lingering = await all<{ id: string; created_at: number; last_seen: number; kind: SessionKind }>("SELECT id, created_at, last_seen, kind FROM sessions WHERE user_id = ?", [userId]);
+  const ran = lingering.filter((r) => sessionEnded(r.kind, r.created_at, now, r.last_seen)).map((r) => r.id);
   if (ran.length) await run(`DELETE FROM sessions WHERE id IN (${ran.map(() => "?").join(", ")})`, ran);
-  await run("INSERT INTO sessions (token_hash, id, user_id, device, created_at, last_seen, kind, sim) VALUES (?, ?, ?, ?, ?, ?, ?, ?)", [sha256(token), id, userId, device, now, now, kind, sim]);
+  // "direct" is clientAddress's answer when no proxy sent an address, so there is nothing to keep.
+  const address = ip && ip !== "direct" ? ip : null;
+  await run("INSERT INTO sessions (token_hash, id, user_id, device, created_at, last_seen, kind, sim, ip) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)", [sha256(token), id, userId, device, now, now, kind, sim, address]);
   // The person's other devices hear about it (Security notifications), once the sign-in has gone through.
-  void import("./sign-in-alert").then((m) => m.alertNewSignIn(userId, id, device));
+  void import("./sign-in-alert").then((m) => m.alertNewSignIn(userId, id, device, address));
   return token;
 }
 
@@ -223,7 +233,7 @@ export type SessionLookup = { row: SessionRow } | "ranOut" | null;
 export async function lookupSession(token: string, { remove = false }: { remove?: boolean } = {}): Promise<SessionLookup> {
   const row = await one<SessionRow>("SELECT id, user_id, created_at, last_seen, kind FROM sessions WHERE token_hash = ?", [sha256(token)]);
   if (!row) return null;
-  if (sessionEnded(row.kind, row.created_at)) {
+  if (sessionEnded(row.kind, row.created_at, Date.now(), row.last_seen)) {
     if (remove) await run("DELETE FROM sessions WHERE id = ?", [row.id]);
     return "ranOut";
   }
@@ -287,12 +297,13 @@ interface DeviceRow {
   device: string;
   created_at: number;
   last_seen: number;
+  ip: string | null;
 }
 
 export async function listDevices(userId: string): Promise<DeviceRow[]> {
-  const rows = await all<DeviceRow & { kind: SessionKind }>("SELECT id, device, created_at, last_seen, kind FROM sessions WHERE user_id = ? ORDER BY last_seen DESC", [userId]);
+  const rows = await all<DeviceRow & { kind: SessionKind }>("SELECT id, device, created_at, last_seen, kind, ip FROM sessions WHERE user_id = ? ORDER BY last_seen DESC", [userId]);
   // A session that has run out is not a device signed in, even while its row waits for its browser (lookupSession).
-  return rows.filter((r) => !sessionEnded(r.kind, r.created_at)).map((r) => ({ id: r.id, device: r.device, created_at: r.created_at, last_seen: r.last_seen }));
+  return rows.filter((r) => !sessionEnded(r.kind, r.created_at, Date.now(), r.last_seen)).map((r) => ({ id: r.id, device: r.device, created_at: r.created_at, last_seen: r.last_seen, ip: r.ip ?? null }));
 }
 
 // A signed-out device stops at once: its live stream is closed here, not at its next heartbeat.
@@ -309,8 +320,8 @@ export async function revokeOtherDevices(userId: string, keepSessionId: string):
 
 // Whether a session is still signed in (not revoked, not expired). The live stream checks this as it beats.
 async function sessionAlive(sessionId: string): Promise<boolean> {
-  const row = await one<{ created_at: number; kind: SessionKind }>("SELECT created_at, kind FROM sessions WHERE id = ?", [sessionId]);
-  return !!row && !sessionEnded(row.kind, row.created_at);
+  const row = await one<{ created_at: number; last_seen: number; kind: SessionKind }>("SELECT created_at, last_seen, kind FROM sessions WHERE id = ?", [sessionId]);
+  return !!row && !sessionEnded(row.kind, row.created_at, Date.now(), row.last_seen);
 }
 
 // The session's kind, the SIM it is tied to (the Android app only) and the account's number, for the SIM check

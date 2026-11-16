@@ -9,7 +9,7 @@ import { Music, AtSign, Bell, BellOff, ChevronLeft, ChevronRight, ChevronUp, Eye
 import { Send } from "./glyphs";
 import { cn } from "@/lib/cn";
 import { isLightStatus, statusBackground } from "@/lib/look";
-import { STATUS_REACTIONS, STATUS_VIDEO_MAX_SECONDS, isLive } from "@/lib/status";
+import { STATUS_REACTIONS, STATUS_VIDEO_MAX_SECONDS, isLive, scopeUserOf, storyKeyOf } from "@/lib/status";
 import type { Id, Status } from "@/lib/types";
 import { openDirect } from "@/app/actions";
 import { plainFor } from "@/lib/e2e/client";
@@ -114,6 +114,25 @@ export function StatusViewer({ ids: opened, start, origin, onClose, onReshare }:
   useEffect(() => {
     if (!current) onClose();
   }, [current, onClose]);
+
+  // The next two updates' pictures (a photo, or a clip's still frame) are fetched while this one plays, so tapping on finds
+  // them ready instead of waiting on the network.
+  useEffect(() => {
+    if (at < 0) return;
+    const held: HTMLImageElement[] = [];
+    for (const id of ids.slice(at + 1, at + 3)) {
+      const s = present.get(id);
+      const src = s?.kind === "photo" ? s.body : s?.kind === "video" ? s.meta?.poster : undefined;
+      if (!src) continue;
+      const img = new Image();
+      img.decoding = "async";
+      img.src = src;
+      held.push(img);
+    }
+    return () => {
+      held.length = 0;
+    };
+  }, [at, ids, present]);
 
   // ----- Opening out of the list, closing back into it -----
   const overlayRef = useRef<HTMLDivElement>(null);
@@ -247,7 +266,9 @@ export function StatusViewer({ ids: opened, start, origin, onClose, onReshare }:
   const coloured = current.kind === "text" || current.kind === "voice";
   const backPhoto = coloured ? undefined : (current.meta?.thumb ?? (current.kind === "photo" ? current.body : current.meta?.poster));
   const owned = current.userId === state.me.id;
-  const who = owned ? state.me : state.users[current.userId];
+  // A group's or channel's update is shown as the group or channel it went to.
+  const scopedRow = current.audience === "group" || current.audience === "channel";
+  const who = scopedRow ? scopeUserOf(storyKeyOf(current), state.chats, current) : owned ? state.me : state.users[current.userId];
   return (
     <div
       ref={overlayRef}
@@ -270,9 +291,10 @@ export function StatusViewer({ ids: opened, start, origin, onClose, onReshare }:
       </motion.div>
 
       {desktop && (
-        <motion.div style={{ opacity: chrome }} className="pointer-events-none absolute inset-0 hidden md:block">
+        <motion.div style={{ opacity: chrome }} className="pointer-events-none absolute inset-0 z-[2] hidden md:block">
+          {/* Each arrow is there only when there is an update that way. */}
           <SideArrow side="start" label={t("status.story.previous")} disabled={prevIndex === -1} onClick={goPrev} dir={dir} />
-          <SideArrow side="end" label={t("status.story.next")} disabled={false} onClick={goNext} dir={dir} />
+          <SideArrow side="end" label={t("status.story.next")} disabled={nextIndex === -1} onClick={goNext} dir={dir} />
         </motion.div>
       )}
 
@@ -386,7 +408,12 @@ function Story({
   const now = useNow(30_000);
   const when = useStatusTime();
   const meId = state.me.id;
-  const user = current.userId === meId ? state.me : state.users[current.userId];
+  const user =
+    current.audience === "group" || current.audience === "channel"
+      ? scopeUserOf(storyKeyOf(current), state.chats, current)
+      : current.userId === meId
+        ? state.me
+        : state.users[current.userId];
   const own = current.userId === meId;
   const [progress, setProgress] = useState(0);
   const progressRef = useRef(0);
@@ -611,6 +638,13 @@ function Story({
     setMoreOpen(false);
     if (!reduce) setBurst({ emoji, key: Date.now() });
     setAnnounce(t("status.story.reacted", { emoji, name: first }));
+  };
+
+  // A second tap on the heart takes it back, quietly.
+  const unreact = () => {
+    act({ type: "statusReact", statusId: current.id, userId: meId, emoji: "", at: Date.now() });
+    setReactOpen(false);
+    setMoreOpen(false);
   };
 
   const directChat = () => state.chats.find((c) => c.kind === "direct" && c.memberIds.includes(current.userId) && c.memberIds.includes(meId))?.id;
@@ -1083,7 +1117,7 @@ function Story({
                     aria-label={t("status.story.reactWith", { emoji: "❤️" })}
                     aria-pressed={hearted}
                     whileTap={reduce ? undefined : { scale: 0.82 }}
-                    onClick={() => react("❤️")}
+                    onClick={() => (hearted ? unreact() : react("❤️"))}
                     className="glass-dark grid size-12 shrink-0 place-items-center rounded-full transition-colors hover:bg-black/55"
                   >
                     <Heart size={22} strokeWidth={2} className={cn("transition-colors duration-200", hearted ? "fill-[#ff4d6d] text-[#ff4d6d]" : "text-white")} aria-hidden />

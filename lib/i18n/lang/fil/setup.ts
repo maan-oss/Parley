@@ -7,6 +7,8 @@ export const fil: Translation<typeof en> = {
   "done.title": "Handa ka na, {name}.",
   "name.title": "Ano ang dapat itawag sa iyo ng mga tao?",
   "name.addPhoto": "Magdagdag ng larawan",
+  "name.greet": "Ikinagagalak kitang makilala, {name}.",
+  "name.photoReason": "Magdagdag ng larawan para malaman ng mga tao na ikaw ito.",
   "name.changePhoto": "Palitan ang larawan",
   "alerts.title": "Kumuha ng alerto?",
   "label": "I-set up ang Parley",

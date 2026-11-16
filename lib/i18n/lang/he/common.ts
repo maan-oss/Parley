@@ -113,7 +113,6 @@ export const he: Translation<typeof en> = {
   "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "הדף לא נמצא",
   "notFound.title": "הדף הזה לא קיים",
-  "notFound.text": "ייתכן שהקישור שבור, או שהדף הועבר. הצ'אטים שלך נשארו בדיוק איפה שהשארת אותם.",
   "notFound.home": "מעבר לצ'אטים",
   "error.title": "משהו השתבש",
   "error.text": "Parley לא הצליח להציג את המסך הזה. ההודעות שלך בטוחות. נסה שוב, ואם זה חוזר, טען מחדש את הדף.",

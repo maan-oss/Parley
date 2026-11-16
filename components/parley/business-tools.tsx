@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState, type KeyboardEvent, type ReactNode } from
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { AlignLeft, Check, Clock, Eye, Globe, ImagePlus, LayoutGrid, Mail, MapPin, MessageSquareText, MoonStar, Plus, ShoppingBag, Store, Tags, Timer, Trash2, X, Zap } from "lucide-react";
+import { TimeField } from "./time-field";
 import { cn } from "@/lib/cn";
 import { answered, type Failure } from "@/lib/i18n/errors";
 import { deviceZone } from "@/lib/events";
@@ -51,7 +52,9 @@ import { useFileInput } from "./file-input";
 import { Avatar, Button, ConfirmSheet, Group, Reveal, Row, Sheet, Spinner, Switch, Tick, spring, useNow } from "./ui";
 import { SHEET_CARD } from "./settings";
 import { BusinessDetails, BusinessPill, CatalogueGrid, ItemPicture, categoryName, dayHoursText, hoursLine, weekOrder, weekdayName } from "./business-view";
-import { LabelDot, LabelSheet, useLabels } from "./labels";
+import { LabelDot, useLabels } from "./labels";
+import { LabelSheet } from "./label-sheets";
+import { EmptyArt } from "./empty-art";
 
 // Settings → Business tools: the business account switch, then the public profile, opening hours, the greeting and away notes,
 // quick replies, labels and the catalogue (lib/business.ts has the rules). Everything is free and nothing here is sent into a
@@ -177,18 +180,17 @@ export function BusinessSettings() {
             transition={spring}
             className="glass mb-6 flex flex-col items-center gap-3 rounded-[24px] px-6 py-7 text-center"
           >
-            <span className="metal grid size-14 place-items-center rounded-[18px]"><Store size={26} strokeWidth={1.9} aria-hidden /></span>
+            <EmptyArt variant="business" className="mb-1" />
             <p className="text-[18px] font-semibold tracking-tight">{t("settings.business.introTitle")}</p>
-            <p className="max-w-[44ch] text-[14px] leading-relaxed text-muted-foreground">{t("settings.business.introBody")}</p>
+            <p className="max-w-[340px] text-[14px] leading-relaxed text-muted-foreground">{t("settings.business.introText")}</p>
           </motion.section>
         )}
       </AnimatePresence>
 
-      <Group note={on ? t("settings.business.free") : undefined}>
+      <Group>
         <Row
           icon={Store}
           title={t("settings.business.account")}
-          subtitle={on ? t("settings.business.accountOn") : t("settings.business.accountOff")}
           chevron={false}
           trailing={<Switch checked={on} disabled={busy} onChange={(v) => void turn(v)} label={t("settings.business.account")} />}
         />
@@ -209,16 +211,16 @@ export function BusinessSettings() {
               <Row
                 icon={Clock}
                 title={t("settings.business.hoursRow")}
-                subtitle={profile.hours ? (hours ? (hours.sub ? t("settings.business.hoursSummary", { state: hours.title, when: hours.sub }) : hours.title) : "") : t("settings.business.hoursNone")}
+                subtitle={profile.hours ? (hours ? (hours.sub ? t("settings.business.hoursSummary", { state: hours.title, when: hours.sub }) : hours.title) : "") : t("settings.business.notSet")}
                 onClick={() => setSheet("hours")}
               />
             </Group>
 
-            <Group title={t("settings.business.notesTitle")} note={t("settings.business.notesNote")}>
+            <Group title={t("settings.business.notesTitle")}>
               <Row
                 icon={MessageSquareText}
                 title={t("settings.business.greeting")}
-                subtitle={profile.greetingOn && profile.greeting ? line(profile.greeting) : t("settings.business.greetingSub")}
+                subtitle={profile.greetingOn && profile.greeting ? line(profile.greeting) : undefined}
                 onClick={() => setSheet("greeting")}
                 trailing={
                   <Switch
@@ -231,14 +233,13 @@ export function BusinessSettings() {
               <Row
                 icon={MoonStar}
                 title={t("settings.business.away")}
-                subtitle={profile.awayOn && profile.away ? line(profile.away) : t("settings.business.awaySub")}
+                subtitle={profile.awayOn && profile.away ? line(profile.away) : undefined}
                 onClick={() => setSheet("away")}
                 trailing={<Switch checked={profile.awayOn && !!profile.away} label={t("settings.business.away")} onChange={(v) => (v && !profile.away ? setSheet("away") : void save({ awayOn: v }))} />}
               />
               <Row
                 icon={Timer}
                 title={t("settings.business.awayNow")}
-                subtitle={t("settings.business.awayNowSub")}
                 chevron={false}
                 trailing={
                   <Switch
@@ -258,9 +259,9 @@ export function BusinessSettings() {
             </Group>
 
             <Group title={t("settings.business.toolsTitle")}>
-              <Row icon={Zap} title={t("settings.business.quickReplies")} subtitle={t("settings.business.quickRepliesSub")} value={quick.length ? quick.length : undefined} onClick={() => setSheet("quick")} />
-              <Row icon={Tags} title={t("settings.business.labels")} subtitle={t("settings.business.labelsSub")} value={labels.length ? labels.length : undefined} onClick={() => setSheet("labels")} />
-              <Row icon={ShoppingBag} title={t("settings.business.catalogue")} subtitle={t("settings.business.catalogueSub")} value={data.items.length ? data.items.length : undefined} onClick={() => setSheet("catalogue")} />
+              <Row icon={Zap} title={t("settings.business.quickReplies")} value={quick.length ? quick.length : undefined} onClick={() => setSheet("quick")} />
+              <Row icon={Tags} title={t("settings.business.labels")} value={labels.length ? labels.length : undefined} onClick={() => setSheet("labels")} />
+              <Row icon={ShoppingBag} title={t("settings.business.catalogue")} value={data.items.length ? data.items.length : undefined} onClick={() => setSheet("catalogue")} />
             </Group>
 
             <Group>
@@ -319,7 +320,6 @@ export function BusinessSettings() {
             open={sheet === "greeting"}
             onClose={() => setSheet(null)}
             title={t("settings.business.greeting")}
-            hint={t("settings.business.greetingSub")}
             initial={profile.greeting}
             max={NOTE_MAX}
             multiline
@@ -331,7 +331,6 @@ export function BusinessSettings() {
             open={sheet === "away"}
             onClose={() => setSheet(null)}
             title={t("settings.business.away")}
-            hint={t("settings.business.awaySub")}
             initial={profile.away}
             max={NOTE_MAX}
             multiline
@@ -500,11 +499,6 @@ function CategorySheet({ open, value, onClose, onPick }: { open: boolean; value:
 
 // ----- Opening hours -----
 
-const minutesToField = (m: number) => `${String(Math.floor((m % 1440) / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
-const fieldToMinutes = (v: string) => {
-  const [h, m] = v.split(":").map(Number);
-  return Number.isFinite(h) && Number.isFinite(m) ? h * 60 + m : null;
-};
 // A new week of hours: Monday to Saturday, nine to six, closed on Sunday, on this device's clock.
 const STARTER: (DayHours | null)[] = [null, ...Array.from({ length: 6 }, () => ({ open: 9 * 60, close: 18 * 60 }))];
 
@@ -555,10 +549,9 @@ function HoursForm({ hours, onClose, onSave }: { hours: BusinessHours | null; on
     setSaving(false);
     if (ok) onClose();
   };
-  const timeField = "field h-11 w-full min-w-0 rounded-xl px-3 text-[15px] tabular-nums outline-none";
+  const timeField = "h-11 rounded-xl px-3 text-[15px]";
   return (
     <div className="flex flex-col gap-4 px-5 pt-1 pb-6" data-hours-form>
-      <p className="px-1 text-[13px] leading-relaxed text-muted-foreground">{t("settings.business.hoursSetHint")}</p>
       <div className={SHEET_CARD}>
         {order.map((d) => {
           const day = days[d];
@@ -580,35 +573,15 @@ function HoursForm({ hours, onClose, onSave }: { hours: BusinessHours | null; on
                     <div className="flex flex-col gap-2 pt-2.5">
                       {!allDay && (
                         <div className="grid grid-cols-2 gap-2.5">
-                          <label className="flex flex-col gap-1">
+                          <div className="flex flex-col gap-1">
                             <span className="px-1 text-[12px] font-medium text-muted-foreground">{t("settings.business.hoursOpen")}</span>
-                            <input
-                              type="time"
-                              step={300}
-                              value={minutesToField(day.open)}
-                              aria-label={t("settings.business.hoursOpenOn", { day: name })}
-                              onChange={(e) => {
-                                const m = fieldToMinutes(e.target.value);
-                                if (m !== null) setDay(d, { ...day, open: m % 1440 });
-                              }}
-                              className={timeField}
-                            />
-                          </label>
-                          <label className="flex flex-col gap-1">
+                            <TimeField minutes={day.open} label={t("settings.business.hoursOpenOn", { day: name })} onChange={(m) => setDay(d, { ...day, open: m % 1440 })} className={timeField} />
+                          </div>
+                          <div className="flex flex-col gap-1">
                             <span className="px-1 text-[12px] font-medium text-muted-foreground">{t("settings.business.hoursClose")}</span>
-                            <input
-                              type="time"
-                              step={300}
-                              value={minutesToField(day.close)}
-                              aria-label={t("settings.business.hoursCloseOn", { day: name })}
-                              onChange={(e) => {
-                                const m = fieldToMinutes(e.target.value);
-                                // Midnight as a closing time is the end of the day.
-                                if (m !== null) setDay(d, { ...day, close: m === 0 ? 1440 : m });
-                              }}
-                              className={timeField}
-                            />
-                          </label>
+                            {/* Midnight as a closing time is the end of the day. */}
+                            <TimeField minutes={day.close % 1440} label={t("settings.business.hoursCloseOn", { day: name })} onChange={(m) => setDay(d, { ...day, close: m === 0 ? 1440 : m })} className={timeField} />
+                          </div>
                         </div>
                       )}
                       <div className="flex flex-wrap items-center gap-2">
@@ -642,7 +615,6 @@ function HoursForm({ hours, onClose, onSave }: { hours: BusinessHours | null; on
             </option>
           ))}
         </select>
-        <span className="px-1 text-[12.5px] leading-relaxed text-muted-foreground">{t("settings.business.hoursZoneHint")}</span>
       </label>
       {problem && <p role="alert" className="px-1 text-[13px] text-(--danger)">{problem}</p>}
       <div className="mt-1 grid grid-cols-2 gap-2.5">
@@ -686,9 +658,7 @@ function QuickRepliesSheet({ open, onClose }: { open: boolean; onClose: () => vo
     <>
       <Sheet open={open} onClose={onClose} title={t("settings.business.quick.title")}>
         <div className="flex flex-col gap-4 px-5 pt-1 pb-6" data-quick-replies>
-          {replies.length === 0 ? (
-            <p className="px-1 text-[14px] leading-relaxed text-muted-foreground">{t("settings.business.quick.empty")}</p>
-          ) : (
+          {replies.length > 0 && (
             <ul role="list" className={cn(SHEET_CARD, "divide-y divide-foreground/[0.07]")}>
               {replies.map((r) => (
                 <li key={r.id}>
@@ -749,7 +719,7 @@ function QuickReplyForm({ reply, onClose, onDelete }: { reply: QuickReply | null
           />
         </span>
       </label>
-      {taken ? <p role="alert" className="px-1 text-[13px] text-(--danger)">{t("settings.business.quick.taken")}</p> : <p className="px-1 text-[13px] text-muted-foreground">{t("settings.business.quick.shortcutHint")}</p>}
+      {taken && <p role="alert" className="px-1 text-[13px] text-(--danger)">{t("settings.business.quick.taken")}</p>}
       <label className="field flex flex-col gap-1.5 rounded-[20px] px-4 pt-3 pb-2.5">
         <span className="flex items-center justify-between text-[12.5px] font-medium text-muted-foreground">
           {t("settings.business.quick.text")}
@@ -792,7 +762,6 @@ function LabelsSheet({ open, onClose }: { open: boolean; onClose: () => void }) 
     <>
       <Sheet open={open} onClose={onClose} title={t("settings.business.labels.title")}>
         <div className="flex flex-col gap-4 px-5 pt-1 pb-6" data-labels-sheet>
-          <p className="px-1 text-[13px] leading-relaxed text-muted-foreground">{t("settings.business.labels.hint")}</p>
           {labels.length === 0 ? (
             <p className="px-1 text-[14px] text-muted-foreground">{t("settings.business.labels.empty")}</p>
           ) : (
@@ -852,7 +821,6 @@ function CatalogueSheet({ open, items, onClose, onItems }: { open: boolean; item
           {items.length === 0 ? (
             <div className="flex flex-col items-center gap-3 py-4 text-center">
               <span className="glass grid size-16 place-items-center rounded-[22px] text-muted-foreground"><ShoppingBag size={28} strokeWidth={1.5} aria-hidden /></span>
-              <p className="max-w-[38ch] text-[14px] leading-relaxed text-muted-foreground">{t("settings.business.items.empty")}</p>
             </div>
           ) : (
             <>
@@ -993,7 +961,6 @@ function ItemForm({ item, onClose, onDelete, onSaved }: { item: CatalogueItem | 
             </button>
           )}
         </div>
-        <p className="px-1 text-[12.5px] text-muted-foreground">{t("settings.business.items.photosHint", { max: ITEM_PHOTOS })}</p>
       </div>
       <Labelled label={t("settings.business.items.name")} count={`${f.number(name.length)}/${f.number(ITEM_NAME_MAX)}`}>
         <input value={name} onChange={(e) => setName(e.target.value.slice(0, ITEM_NAME_MAX))} maxLength={ITEM_NAME_MAX} dir="auto" aria-label={t("settings.business.items.name")} className={field} />

@@ -145,6 +145,7 @@ export const ta: Translation<typeof en> = {
   "waiting.note": "பதிலளித்தால், நீங்கள் இருக்கும் அழைப்பு முடிந்துவிடும்.",
   "waiting.noteJoin": "சேர்ந்தால், நீங்கள் இருக்கும் அழைப்பு முடிந்துவிடும்.",
   "start.call": "அழை",
+  "start.more": "அழைக்க மேலும் வழிகள்",
   "start.join": "அழைப்பில் சேர்",
   "start.select": "நபர்களைத் தேர்ந்தெடு",
   "start.sendLink": "அழைப்பு இணைப்பை அனுப்பு",

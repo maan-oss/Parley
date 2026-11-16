@@ -6,6 +6,7 @@ import { failure, type Failure } from "@/lib/i18n/errors";
 import { cameraFacing, cameraVideo, captureForCall, deviceProblem, openCamera, reopenMic } from "./call-media";
 import { judgeQuality, sampleStats, setDeviceChoice, type CallQuality, type QualitySample } from "./call-devices";
 import { CallCamera, setEffectsChoice, type EffectsChoice } from "./camera-effects";
+import { DISPLAY_MEDIA, mixScreenAudio, type ScreenMix } from "./screen-audio";
 
 // Browser side of a call: capture the microphone and camera, set up a WebRTC connection
 // with the other person, and use the server only to pass setup messages between the two.
@@ -131,6 +132,8 @@ export class CallController {
   private pc: RTCPeerConnection | null = null;
   private videoSender: RTCRtpSender | null = null;
   private screenTrack: MediaStreamTrack | null = null;
+  // The shared screen's sound mixed with the microphone, sent in the microphone's place while the screen is shared.
+  private screenMix: ScreenMix | null = null;
   private remoteTracks = new Map<string, MediaStreamTrack>();
   private pendingIce: RTCIceCandidateInit[] = [];
   private remoteDescriptionSet = false;
@@ -422,7 +425,9 @@ export class CallController {
       return;
     }
     track.enabled = !this.view.muted && !this.view.held;
-    await this.audioSender?.replaceTrack(track).catch(() => {});
+    // While a screen is shared with its sound, the new microphone goes into that mix instead.
+    if (this.screenMix) this.screenMix.setMic(track);
+    else await this.audioSender?.replaceTrack(track).catch(() => {});
     const old = this.view.localStream;
     old?.getAudioTracks().forEach((t) => t.stop());
     this.set({ localStream: new MediaStream([track, ...(old?.getVideoTracks() ?? [])]) });
@@ -520,20 +525,29 @@ export class CallController {
     }
     let stream: MediaStream;
     try {
-      stream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: false });
+      stream = await navigator.mediaDevices.getDisplayMedia(DISPLAY_MEDIA);
     } catch (err) {
       // Cancelling the picker is not an error worth showing.
       if ((err as DOMException)?.name !== "NotAllowedError") this.set({ error: failure("calls.screenFailed") });
       return;
     }
     const track = stream.getVideoTracks()[0];
-    if (!track) return;
+    if (!track) {
+      stream.getTracks().forEach((t) => t.stop());
+      return;
+    }
     track.onended = () => {
       if (this.screenTrack === track) void this.stopScreen();
     };
     this.endScreenTrack();
     this.screenTrack = track;
     await this.videoSender.replaceTrack(track);
+    // The screen's sound, when "Share audio" was ticked, goes with the microphone (screen-audio.ts).
+    const mix = mixScreenAudio(this.view.localStream?.getAudioTracks()[0], stream.getAudioTracks()[0]);
+    if (mix) {
+      this.screenMix = mix;
+      await this.audioSender?.replaceTrack(mix.track).catch(() => {});
+    }
     this.set({ sharing: true, screenStream: new MediaStream([track]), error: null });
     this.announceVideo();
   }
@@ -841,6 +855,13 @@ export class CallController {
     const track = this.screenTrack;
     this.screenTrack = null;
     track?.stop();
+    // The microphone goes back on its own.
+    const mix = this.screenMix;
+    this.screenMix = null;
+    if (mix) {
+      mix.stop();
+      void this.audioSender?.replaceTrack(this.view.localStream?.getAudioTracks()[0] ?? null).catch(() => {});
+    }
   }
 
   // The connection couldn't be made or kept. The call ends here, and the server is told so the other person's side ends too.

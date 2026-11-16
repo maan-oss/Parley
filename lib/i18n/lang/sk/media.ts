@@ -17,6 +17,7 @@ export const sk: Translation<typeof en> = {
   "openPhoto": "Otvoriť fotografiu",
   "openPhotoOf": "Otvoriť fotografiu {index} z {count}",
   "photoUnavailable": "Fotografia nie je dostupná",
+  "fromChat": "Získava sa od niekoho v chate",
   "playVideo": "Prehrať video",
   "videoLength": "Video · {length}", // en
   "tapToLoad": "Klepnutím načítať",
@@ -98,7 +99,6 @@ export const sk: Translation<typeof en> = {
   "editor.textField": "Text", // en
   "editor.textPlaceholder": "Napíšte niečo",
   "editor.textItem": "Text: {text}", // en
-  "editor.textHint": "Potiahnutím ho presuniete, roztiahnutím alebo stiahnutím prstov zmeníte jeho veľkosť alebo ho otočíte, ťuknutím ho upravíte. Na klávesnici ho šípky posúvajú, plus a mínus menia jeho veľkosť, Enter ho upraví a Delete ho odstráni.",
   "editor.releaseToDelete": "Pustite a text sa vymaže",
   "viewer.label": "Fotografia {index} z {count}",
   "viewer.position": "{index} z {count}",
@@ -296,8 +296,6 @@ export const sk: Translation<typeof en> = {
   "banner.removeBody": "Banner sa odstráni pre všetkých, ktorí môžu vidieť váš profil.",
   "banner.removeAction": "Odstrániť",
   "photo.cropLabel": "{title}: posun a zväčšenie",
-  "photo.hintDesktop": "Ťahaním posuniete. Posúvaním kolieska alebo jazdca priblížite.",
-  "photo.hintPhone": "Ťahaním posuniete. Roztiahnutím prstov alebo jazdcom priblížite.",
   "photo.stage": "Orezanie fotografie. Šípkami posuniete fotografiu, plus a mínus priblížia, 0 obnoví pôvodné zobrazenie.",
   "photo.stageRole": "oblasť orezania",
   "photo.zoomOut": "Oddialiť",
@@ -308,7 +306,6 @@ export const sk: Translation<typeof en> = {
   "files.title": "Súbory",
   "files.add": "Pridať súbor",
   "files.empty": "Zatiaľ nie sú uložené žiadne súbory",
-  "files.emptyText": "Fotky, videá, hlasové správy a dokumenty z ľubovoľnej konverzácie ukladajte cez „Uložiť do mojich súborov“ alebo tu pridajte súbor. Vidíte ich iba vy.",
   "files.total_one": "{count} súbor · {size}",
   "files.total_other": "{count} súborov · {size}",
   "files.total_few": "{count} súbory · {size}",
@@ -319,9 +316,7 @@ export const sk: Translation<typeof en> = {
   "hd.on": "Odosiela sa v kvalite HD",
   "hd.off": "Odoslať v kvalite HD",
   "hd.hintOnTitle": "Kvalita HD",
-  "hd.hintOn": "ostrejšie, spotrebuje viac dát",
   "hd.hintOffTitle": "Štandardná kvalita",
-  "hd.hintOff": "menšie, rýchlejšie na odoslanie",
   "preparingVideo": "Príprava",
   "photosSize_one": "{count} fotografia · {size}",
   "photosSize_other": "{count} fotografií · {size}",

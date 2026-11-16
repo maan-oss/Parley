@@ -102,11 +102,15 @@ for (const [n, p] of [["A", A], ["B", B], ["B2", B2], ["C", C]]) p.on("pageerror
 
 async function signUp(page, who) {
   await page.goto(`${BASE}/welcome`);
-  await page.getByRole("tab", { name: "Create account", exact: true }).click();
+  await page.getByRole("button", { name: "Create account", exact: true }).click();
   await page.getByLabel("Your name", { exact: true }).fill(who.name);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Password", { exact: true }).fill(who.pw);
+  await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
+  await page.locator("form button[type=submit]").click();
   await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup", { timeout: T });
@@ -169,7 +173,7 @@ async function setLinkPreviews(page, on) {
     await sw.click();
     await page.waitForTimeout(400);
   }
-  await page.getByText(on ? "Cards for web links in chats" : "No cards, and nothing fetched for links you send").waitFor({ timeout: T });
+  await page.locator(`[role=switch][aria-label="Link previews"][aria-checked="${on}"]`).waitFor({ timeout: T });
   await page.waitForTimeout(800);
   await page.reload();
   await page.locator(`[role=switch][aria-label="Link previews"][aria-checked="${on}"]`).waitFor({ timeout: T });
@@ -440,7 +444,7 @@ try {
   await B.getByLabel("Message", { exact: true }).fill("");
 
   await box.click();
-  await A.keyboard.type("@ev");
+  await A.keyboard.type("@every");
   await list.waitFor({ timeout: T });
   await A.keyboard.press("Enter");
   await A.keyboard.type("lunch at one");

@@ -113,7 +113,6 @@ export const ptPT: Translation<typeof en> = {
   "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "Página não encontrada",
   "notFound.title": "Esta página não existe",
-  "notFound.text": "A ligação pode estar errada ou a página pode ter sido movida. As suas conversas continuam onde as deixou.",
   "notFound.home": "Ir para as conversas",
   "error.title": "Algo correu mal",
   "error.text": "O Parley não conseguiu mostrar este ecrã. As suas mensagens estão seguras. Tente novamente e, se o problema continuar, recarregue a página.",

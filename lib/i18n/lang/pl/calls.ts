@@ -145,6 +145,7 @@ export const pl: Translation<typeof en> = {
   "waiting.note": "Odebranie zakończy bieżącą rozmowę.",
   "waiting.noteJoin": "Dołączenie zakończy bieżącą rozmowę.",
   "start.call": "Zadzwoń",
+  "start.more": "Więcej sposobów połączenia",
   "start.join": "Dołącz do rozmowy",
   "start.select": "Wybierz osoby",
   "start.sendLink": "Wyślij link do rozmowy",

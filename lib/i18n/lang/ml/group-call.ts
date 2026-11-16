@@ -69,7 +69,6 @@ export const ml: Translation<typeof en> = {
   "voiceChat.handsUp_other": "{count} കൈകൾ ഉയർന്നു",
   "voiceChat.invite": "സംസാരിക്കാൻ ക്ഷണിക്കുക",
   "voiceChat.inviteName": "{name}-നെ സംസാരിക്കാൻ ക്ഷണിക്കുക",
-  "voiceChat.inviteSub": "അവരോട് ചോദിക്കും. അവർ തിരഞ്ഞെടുക്കുന്നതുവരെ അവരുടെ മൈക്രോഫോൺ ഓഫായിരിക്കും.",
   "voiceChat.invited": "{name}-നോട് സംസാരിക്കാൻ ആവശ്യപ്പെട്ടു",
   "voiceChat.lower": "കൈ താഴ്ത്തുക",
   "voiceChat.lowerName": "{name}-ന്റെ കൈ താഴ്ത്തുക",
@@ -81,6 +80,5 @@ export const ml: Translation<typeof en> = {
   "voiceChat.captionsOff": "ലൈവ് ക്യാപ്ഷനുകൾ ഓഫാക്കുക",
   "voiceChat.captionsPreparing": "ഈ ഉപകരണത്തിൽ ക്യാപ്ഷനുകൾ തയ്യാറാക്കുന്നു…",
   "voiceChat.captionsWaiting": "ആളുകൾ പറയുന്നത് ഇവിടെ കാണിക്കും.",
-  "voiceChat.captionsNote": "ഇവ ഈ ഉപകരണത്തിൽ തന്നെയാണ് എഴുതുന്നത്. കോളിന്റെ ഓഡിയോ എവിടെയും അയയ്ക്കില്ല.",
   "voiceChat.captionsUnavailable": "ഈ ഉപകരണത്തിൽ നിങ്ങളുടെ ഭാഷയിൽ ലൈവ് ക്യാപ്ഷനുകൾ ലഭ്യമല്ല.",
 };

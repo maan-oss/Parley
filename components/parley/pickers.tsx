@@ -4,7 +4,7 @@ import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, type Ref } from "react";
 import { createPortal } from "react-dom";
-import { Check, Forward, Search, Plus, Minus, Timer, X } from "lucide-react";
+import { Check, Forward, Search, Plus, Minus, X } from "lucide-react";
 import { Send } from "./glyphs";
 import { cn } from "@/lib/cn";
 import { ARTWORK_WALLPAPERS, STATUS_BACKGROUNDS, STATUS_BACKGROUND_IDS, customParts, wallpaperTile, type StatusBackground, type Wallpaper } from "@/lib/look";
@@ -14,7 +14,7 @@ import { mayInGroup } from "@/lib/groups";
 import type { Chat, Id, Message, Meta, SettingsPatch, State, User } from "@/lib/types";
 import { findPeople } from "@/app/actions";
 import { useApp } from "./provider";
-import { Avatar, Button, ForwardedManyIcon, Segmented, Sheet, Spinner, Switch, spring, useLayer, useReduceMotion, Tick } from "./ui";
+import { Avatar, Button, ForwardedManyIcon, Segmented, Sheet, Spinner, Switch, popSpring, spring, useLayer, useReduceMotion, Tick } from "./ui";
 
 import { nameList } from "./activity";
 import { useFileInput } from "./file-input";
@@ -26,7 +26,8 @@ import { PlusSheet, usePlus, usePlusOffered } from "./plus";
 import { PLUS_WALLPAPERS, findWallpaper, photoWallpaperId, photoWallpapers, wallpaperPhoto } from "@/lib/look";
 import { bubbleName } from "./theme-bubbles";
 import { uid } from "./provider";
-import { canvasToJpeg, uploadBlob } from "./upload";
+import { uploadBlob } from "./upload";
+import { PhotoCropper, readPicked, type Picked } from "./profile-photo";
 
 // How long disappearing messages last, in the language's own words: "24 hours", "7 days" (or "24h", "7d").
 export function disappearingLength(value: Exclude<Chat["disappearing"], "off">, locale: string, display: "long" | "narrow" = "long"): string {
@@ -124,7 +125,7 @@ export function wallpaperName(id: string, t: Translate): string {
   return key ? t(key) : t("settings.wallpaper.plain");
 }
 
-const STATUS_BACKGROUND_NAMES: Record<StatusBackground, Key> = {
+export const STATUS_BACKGROUND_NAMES: Record<StatusBackground, Key> = {
   teal: "status.bg.teal",
   green: "status.bg.green",
   blue: "status.bg.blue",
@@ -212,14 +213,14 @@ export function ContactSheet({
   return (
     <PickerSheet open={open} onClose={onClose} title={title ?? t("thread.contactSheet.title")}>
       <SearchField value={q} onChange={setQ} placeholder={t("thread.contactSheet.search")} />
-      {contacts.length > 0 && <h4 className="mt-4 mb-1 px-1 text-[12px] font-semibold text-muted-foreground">{t("thread.contactSheet.contacts")}</h4>}
-      <ul role="list" className="flex flex-col">
+      {contacts.length > 0 && <h4 className="mt-4 mb-1 text-[12px] font-semibold text-muted-foreground">{t("thread.contactSheet.contacts")}</h4>}
+      <ul role="list" className="-mx-2 flex flex-col">
         {contacts.map((u) => (
           <PersonButton key={u.id} u={u} onClick={() => onPick(u.id, u)} />
         ))}
       </ul>
-      {others.length > 0 && <h4 className="mt-4 mb-1 px-1 text-[12px] font-semibold text-muted-foreground">{t("chats.new.onParley")}</h4>}
-      <ul role="list" className="flex flex-col">
+      {others.length > 0 && <h4 className="mt-4 mb-1 text-[12px] font-semibold text-muted-foreground">{t("chats.new.onParley")}</h4>}
+      <ul role="list" className="-mx-2 flex flex-col">
         {others.map((u) => (
           <PersonButton key={u.id} u={u} onClick={() => onPick(u.id, u)} />
         ))}
@@ -246,7 +247,7 @@ function PersonButton({ u, onClick }: { u: User; onClick: () => void }) {
 
 export function SearchField({ value, onChange, placeholder }: { value: string; onChange: (v: string) => void; placeholder: string }) {
   return (
-    <label data-search-field className="glass flex h-11 items-center gap-2.5 rounded-full px-4 transition-[background-color,box-shadow] duration-150">
+    <label data-search-field className="search-field flex h-11 items-center gap-2.5 rounded-full px-4">
       <Search size={17} className="text-muted-foreground" />
       <input value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted-foreground" aria-label={placeholder} />
     </label>
@@ -264,6 +265,8 @@ export function PollSheet({ open, onClose, onCreate }: { open: boolean; onClose:
   const { t } = useI18n();
   const [question, setQuestion] = useState("");
   const [options, setOptions] = useState(["", ""]);
+  // A key that stays with each option while others come and go, so a row going out is the one that was taken out.
+  const [optionKeys, setOptionKeys] = useState(() => [uid(), uid()]);
   const [multi, setMulti] = useState(false);
   const [ends, setEnds] = useState<PollEnd>("never");
   // A quiz has one right answer (an index into the options as typed) and, if wanted, why it's right.
@@ -278,6 +281,7 @@ export function PollSheet({ open, onClose, onCreate }: { open: boolean; onClose:
   const reset = () => {
     setQuestion("");
     setOptions(["", ""]);
+    setOptionKeys([uid(), uid()]);
     setMulti(false);
     setEnds("never");
     setQuiz(false);
@@ -288,6 +292,7 @@ export function PollSheet({ open, onClose, onCreate }: { open: boolean; onClose:
   };
   const removeOption = (i: number) => {
     setOptions((arr) => arr.filter((_, j) => j !== i));
+    setOptionKeys((arr) => arr.filter((_, j) => j !== i));
     setAnswer((a) => (a === null || a === i ? null : a > i ? a - 1 : a));
   };
   return (
@@ -315,60 +320,93 @@ export function PollSheet({ open, onClose, onCreate }: { open: boolean; onClose:
           onClose();
           reset();
         }}>
-          <Send size={16} className="rtl:-scale-x-100" /> {t("thread.poll.send")}
+          {t("thread.poll.send")}
         </Button>
       }
     >
       <div className="flex flex-col gap-3">
         <input value={question} onChange={(e) => setQuestion(e.target.value)} placeholder={t("thread.poll.question")} aria-label={t("thread.poll.question")} maxLength={120} className="glass h-12 rounded-2xl px-4 text-[15.5px] outline-none placeholder:text-muted-foreground" />
-        {options.map((o, i) => {
-          const right = quiz && answer === i;
-          return (
-            <div key={i} className={cn("glass flex h-12 items-center gap-2 rounded-2xl pe-2 transition-[padding] duration-200", quiz ? "ps-2" : "ps-4")}>
-              <AnimatePresence initial={false}>
-                {quiz && (
-                  <motion.button
-                    key="right"
-                    type="button"
-                    role="radio"
-                    aria-checked={right}
-                    aria-label={t("thread.poll.pickRight", { option: o.trim() || t("thread.poll.option", { n: i + 1 }) })}
-                    initial={{ scale: 0, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    exit={{ scale: 0, opacity: 0 }}
-                    transition={spring}
-                    onClick={() => setAnswer(i)}
-                    className="hit-area relative grid size-8 shrink-0 place-items-center rounded-full"
-                  >
-                    <span className={cn("grid size-[22px] place-items-center rounded-full border-[1.5px] transition-[background-color,border-color] duration-150", right ? "border-transparent bg-[#22A06B] text-white" : "border-foreground/30")}>
-                      {right && <Check size={13} strokeWidth={2.8} />}
-                    </span>
-                  </motion.button>
-                )}
-              </AnimatePresence>
-              <input
-                value={o}
-                onChange={(e) => setOptions((arr) => arr.map((x, j) => (j === i ? e.target.value : x)))}
-                placeholder={t("thread.poll.option", { n: i + 1 })}
-                aria-label={t("thread.poll.option", { n: i + 1 })}
-                maxLength={100}
-                className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted-foreground"
-              />
-              {options.length > 2 && (
-                <button aria-label={t("thread.poll.removeOption")} onClick={() => removeOption(i)} className="hit-area relative grid size-7 place-items-center rounded-full text-muted-foreground hover:bg-foreground/[0.07]">
-                  <Minus size={15} />
-                </button>
-              )}
-            </div>
-          );
-        })}
+        {/* Options come in by growing open under the last one, and go by folding shut, and the rows below close up. In a quiz
+            each row's circle grows in at its start and the words slide over to make room; off, they slide back. */}
+        <AnimatePresence initial={false}>
+          {options.map((o, i) => {
+            const right = quiz && answer === i;
+            return (
+              <motion.div
+                key={optionKeys[i]}
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: 48, opacity: 1 }}
+                exit={{ height: 0, opacity: 0, marginTop: -12 }}
+                transition={spring}
+                className="shrink-0"
+              >
+                <div className="glass flex h-12 items-center rounded-2xl ps-2 pe-2">
+                  <AnimatePresence initial={false}>
+                    {quiz && (
+                      <motion.span key="right" initial={{ width: 0, opacity: 0 }} animate={{ width: 36, opacity: 1 }} exit={{ width: 0, opacity: 0 }} transition={spring} className="flex shrink-0 justify-start overflow-hidden">
+                        <button
+                          type="button"
+                          role="radio"
+                          aria-checked={right}
+                          aria-label={t("thread.poll.pickRight", { option: o.trim() || t("thread.poll.option", { n: i + 1 }) })}
+                          onClick={() => setAnswer(i)}
+                          className="hit-area relative grid size-8 shrink-0 place-items-center rounded-full"
+                        >
+                          <span className={cn("grid size-[22px] place-items-center rounded-full border-[1.5px] transition-[background-color,border-color] duration-200", right ? "border-transparent bg-[#22A06B] text-white" : "border-foreground/30")}>
+                            <AnimatePresence initial={false}>
+                              {right && (
+                                <motion.span key="tick" initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0, opacity: 0 }} transition={popSpring} className="grid place-items-center">
+                                  <Check size={13} strokeWidth={2.8} />
+                                </motion.span>
+                              )}
+                            </AnimatePresence>
+                          </span>
+                        </button>
+                      </motion.span>
+                    )}
+                  </AnimatePresence>
+                  <input
+                    value={o}
+                    onChange={(e) => setOptions((arr) => arr.map((x, j) => (j === i ? e.target.value : x)))}
+                    placeholder={t("thread.poll.option", { n: i + 1 })}
+                    aria-label={t("thread.poll.option", { n: i + 1 })}
+                    maxLength={100}
+                    className="ms-2 min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted-foreground"
+                  />
+                  <AnimatePresence initial={false}>
+                    {options.length > 2 && (
+                      <motion.button
+                        key="minus"
+                        initial={{ scale: 0, opacity: 0 }}
+                        animate={{ scale: 1, opacity: 1 }}
+                        exit={{ scale: 0, opacity: 0 }}
+                        transition={spring}
+                        aria-label={t("thread.poll.removeOption")}
+                        onClick={() => removeOption(i)}
+                        className="hit-area relative grid size-7 place-items-center rounded-full text-muted-foreground hover:bg-foreground/[0.07]"
+                      >
+                        <Minus size={15} />
+                      </motion.button>
+                    )}
+                  </AnimatePresence>
+                </div>
+              </motion.div>
+            );
+          })}
+        </AnimatePresence>
         {options.length < POLL_OPTIONS_MAX && (
-          <button onClick={() => setOptions((arr) => [...arr, ""])} className="flex h-11 items-center justify-center gap-2 rounded-2xl text-[14px] font-medium text-muted-foreground transition-colors hover:bg-foreground/[0.05] hover:text-foreground">
+          <button
+            onClick={() => {
+              setOptions((arr) => [...arr, ""]);
+              setOptionKeys((arr) => [...arr, uid()]);
+            }}
+            className="flex h-11 items-center justify-center gap-2 rounded-2xl text-[14px] font-medium text-muted-foreground transition-colors hover:bg-foreground/[0.05] hover:text-foreground"
+          >
             <Plus size={16} /> {t("thread.poll.addOption")}
           </button>
         )}
         <div className="glass flex flex-col rounded-2xl">
-          <PollSwitch label={t("thread.poll.quizMode")} note={quiz ? (answer === null ? t("thread.poll.pickRightFirst") : t("thread.poll.quizModeNote")) : undefined} checked={quiz} onChange={(on) => {
+          <PollSwitch label={t("thread.poll.quizMode")} note={quiz && answer === null ? t("thread.poll.pickRightFirst") : undefined} checked={quiz} onChange={(on) => {
             setQuiz(on);
             if (on) setAddable(false);
           }} />
@@ -382,12 +420,13 @@ export function PollSheet({ open, onClose, onCreate }: { open: boolean; onClose:
             )}
           </AnimatePresence>
           <PollSwitch label={t("thread.poll.multiple")} checked={multi && !quiz} disabled={quiz} onChange={setMulti} />
-          <PollSwitch label={t("thread.poll.hideVoters")} note={hideVoters ? t("thread.poll.hideVotersNote") : undefined} checked={hideVoters} onChange={setHideVoters} />
+          <PollSwitch label={t("thread.poll.hideVoters")} checked={hideVoters} onChange={setHideVoters} />
           <PollSwitch label={t("thread.poll.letAdd")} checked={addable && !quiz} disabled={quiz} onChange={setAddable} />
         </div>
         <div className="glass flex flex-col gap-2.5 rounded-2xl px-4 pt-3 pb-3.5">
           <span id="poll-ends" className="text-[15px]">{t("thread.poll.ends")}</span>
-          <div role="radiogroup" aria-labelledby="poll-ends" className="no-scrollbar -mx-1 flex gap-1.5 overflow-x-auto px-1">
+          {/* The choices wrap onto a second line when they don't fit, so none is cut off at the card's edge. */}
+          <div role="radiogroup" aria-labelledby="poll-ends" className="flex flex-wrap gap-1">
             {POLL_END_CHOICES.map((choice) => (
               <button
                 key={choice}
@@ -396,11 +435,12 @@ export function PollSheet({ open, onClose, onCreate }: { open: boolean; onClose:
                 aria-checked={ends === choice}
                 onClick={() => setEnds(choice)}
                 className={cn(
-                  "h-8 shrink-0 rounded-full px-3.5 text-[13.5px] font-medium transition-colors",
-                  ends === choice ? "metal" : "bg-foreground/[0.06] text-muted-foreground hover:text-foreground",
+                  "relative h-8 shrink-0 rounded-full px-3 text-[13px] font-medium transition-colors duration-base",
+                  ends === choice ? "text-(--metal-text)" : "bg-foreground/[0.06] text-muted-foreground hover:text-foreground",
                 )}
               >
-                {t(`thread.poll.end.${choice}`)}
+                {ends === choice && <motion.span layoutId="poll-ends" className="metal absolute inset-0 rounded-full shadow-none!" transition={spring} />}
+                <span className="relative">{t(`thread.poll.end.${choice}`)}</span>
               </button>
             ))}
           </div>
@@ -419,7 +459,21 @@ export function PollSwitch({ label, note, checked, disabled, onChange }: { label
         <span className="text-[15px]">{label}</span>
         <Switch checked={checked} disabled={disabled} onChange={onChange} label={label} />
       </div>
-      {note && <p className="mt-1 pe-12 text-[12.5px] leading-snug text-muted-foreground">{note}</p>}
+      {/* A note opens under its switch (and closes again), and a note that changes its words fades from one to the next. */}
+      <AnimatePresence initial={false} mode="popLayout">
+        {note && (
+          <motion.p
+            key={note}
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={spring}
+            className="overflow-hidden pe-12 text-[12.5px] leading-snug text-muted-foreground"
+          >
+            <span className="block pt-1">{note}</span>
+          </motion.p>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
@@ -443,7 +497,8 @@ export function ForwardSheet({ open, onClose, chatIds, onPick, title }: { open: 
   const list = sendableChats(state, lockedOpen, chatIds);
   return (
     <PickerSheet open={open} onClose={onClose} title={title ?? t("thread.forward.title")}>
-      <ul role="list" className="flex flex-col">
+      {/* The rows' pictures start on the title's line; their highlight reaches a little past it. */}
+      <ul role="list" className="-mx-2 flex flex-col">
         {list.map((c) => (
           <li key={c.id}>
             <button onClick={() => onPick(c.id)} className="flex w-full items-center gap-3.5 rounded-2xl px-2 py-2.5 text-start transition-colors hover:bg-foreground/[0.05] active:bg-foreground/[0.07]">
@@ -893,19 +948,48 @@ export function WallpaperSheet({
     say(t("thread.wallpaper.bubbleApplied", { name: id === "default" ? t("thread.wallpaper.default") : (bubbleColour(id) ?? bubbleName(id, t)) }));
   };
 
-  // The photo is turned upright, scaled down and sent as a JPEG, as a profile photo is. It joins the list, then becomes the theme.
+  // A photo first opens in the cropper, framed the shape of this screen: drag and zoom it to the part wanted. That part goes up
+  // as a JPEG of up to 4K, joins the list, and becomes the theme.
+  const [adjusting, setAdjusting] = useState<Picked | null>(null);
   const addPhoto = async (file: File | undefined) => {
     if (!file || busy) return;
     if (!file.type.startsWith("image/")) return toast(t("errors.media.choosePhoto"));
     if (file.size > WALLPAPER_SOURCE_BYTES) return toast(t("errors.media.photoTooLarge", { size: t("common.size.megabytes", { n: format.number(WALLPAPER_SOURCE_BYTES / 1024 / 1024) }) }));
-    setBusy(true);
-    const up = await uploadWallpaper(file).finally(() => setBusy(false));
-    if (!up) return toast(t("errors.media.photoUnreadableTry"));
-    if (!up.ok) return toast(errorText(up));
-    const id = up.id;
-    act({ type: "settings", patch: { wallpaperPhotos: [...photos.filter((p) => p !== id), id] } });
-    pickWall(id, t("settings.wallpaper.photoSet"));
+    const picked = await readPicked(file);
+    if (!picked) return toast(t("errors.media.photoUnreadableTry"));
+    setAdjusting(picked);
   };
+  const dropAdjusting = () =>
+    setAdjusting((p) => {
+      if (p) {
+        p.bmp.close();
+        URL.revokeObjectURL(p.url);
+      }
+      return null;
+    });
+  const saveAdjusted = async (dataUrl: string): Promise<boolean> => {
+    setBusy(true);
+    try {
+      const blob = await (await fetch(dataUrl)).blob();
+      const media = uid();
+      const res = await uploadBlob(media, blob);
+      if (!res.ok) {
+        toast(errorText(res));
+        return false;
+      }
+      const id = photoWallpaperId(media);
+      act({ type: "settings", patch: { wallpaperPhotos: [...photos.filter((p) => p !== id), id] } });
+      pickWall(id, t("settings.wallpaper.photoSet"));
+      return true;
+    } catch {
+      toast(t("errors.media.photoUnreadableTry"));
+      return false;
+    } finally {
+      setBusy(false);
+    }
+  };
+  // The frame takes the shape of the screen the chat is read on, within reason.
+  const screenShape = typeof window === "undefined" ? 9 / 16 : Math.min(1.8, Math.max(0.45, window.innerWidth / Math.max(1, window.innerHeight)));
   const picker = useFileInput("image/*", false, (files) => void addPhoto(files[0]));
 
   // Removing photos: they leave the list, and anything that drew one (Settings, or a chat) goes back to plain.
@@ -965,8 +1049,9 @@ export function WallpaperSheet({
       </div>
     );
   };
+  // Select turns into the count, Cancel and Delete in place, and back: the line changes over rather than jumping.
   const photosHead = selecting ? (
-    <>
+    <motion.div key="selecting" className="flex min-w-0 flex-1 items-center gap-2" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 6 }} transition={spring}>
       <span className="min-w-0 flex-1 text-[13px] text-muted-foreground" aria-live="polite">
         {t("thread.wallpaper.selected", { n: format.number(picked.length) })}
       </span>
@@ -976,17 +1061,25 @@ export function WallpaperSheet({
       <Button variant="danger" size="sm" disabled={picked.length === 0 || busy} onClick={removePicked}>
         <Trash2 size={15} strokeWidth={1.9} /> {t("thread.wallpaper.deleteSelected", { n: format.number(picked.length) })}
       </Button>
-    </>
+    </motion.div>
   ) : (
     photos.length > 0 && (
-      <Button variant="glass" size="sm" className="ms-auto" onClick={() => setSelecting(true)}>
-        {t("thread.wallpaper.select")}
-      </Button>
+      <motion.div key="select" className="ms-auto" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 6 }} transition={spring}>
+        <Button variant="glass" size="sm" onClick={() => setSelecting(true)}>
+          {t("thread.wallpaper.select")}
+        </Button>
+      </motion.div>
     )
   );
   const background = (
     <>
-      {(selecting || photos.length > 0) && <div className="mb-2 flex min-h-8 items-center gap-2">{photosHead}</div>}
+      {(selecting || photos.length > 0) && (
+        <div className="relative mb-2 flex min-h-8 items-center gap-2">
+          <AnimatePresence initial={false} mode="popLayout">
+            {photosHead}
+          </AnimatePresence>
+        </div>
+      )}
       <div role="group" aria-label={t("thread.wallpaper.tabBackground")} className="grid grid-cols-3 gap-x-3 gap-y-4 pt-1">
         <AnimatePresence initial={false}>
           {photos.map((id, i) => {
@@ -1107,48 +1200,16 @@ export function WallpaperSheet({
           {tab === "background" ? background : bubbles}
         </motion.div>
       </AnimatePresence>
-      <p className="mt-4 text-center text-[12.5px] leading-relaxed text-muted-foreground">{chat ? t("thread.wallpaper.chatOnly") : t("thread.wallpaper.defaultHint")}</p>
     </PickerSheet>
     <PlusSheet open={plusOpen} onClose={() => setPlusOpen(false)} />
+    <PhotoCropper picked={adjusting} title={t("settings.wallpaper.photo")} aspect={screenShape} output={WALLPAPER_OUTPUT} onCancel={dropAdjusting} onSave={saveAdjusted} onDone={dropAdjusting} />
     </>
   );
 }
 
-// A photo for a chat theme may start this big; it is saved at most this many pixels on its longer side.
-const WALLPAPER_SOURCE_BYTES = 30 * 1024 * 1024;
-const WALLPAPER_SIDE = 1920;
-
-// A photo sent as a wallpaper: its wallpaper id, or null when it can't be read.
-async function uploadWallpaper(file: File): Promise<{ ok: true; id: string } | Exclude<Awaited<ReturnType<typeof uploadBlob>>, { ok: true }> | null> {
-  const blob = await wallpaperJpeg(file);
-  if (!blob) return null;
-  const media = uid();
-  const res = await uploadBlob(media, blob);
-  if (!res.ok) return res;
-  return { ok: true, id: photoWallpaperId(media) };
-}
-
-// The photo upright, scaled down to WALLPAPER_SIDE, as a JPEG. Null when the browser can't read it.
-async function wallpaperJpeg(file: File): Promise<Blob | null> {
-  try {
-    const bmp = await createImageBitmap(file, { imageOrientation: "from-image" });
-    const scale = Math.min(1, WALLPAPER_SIDE / Math.max(bmp.width, bmp.height));
-    const canvas = document.createElement("canvas");
-    canvas.width = Math.max(1, Math.round(bmp.width * scale));
-    canvas.height = Math.max(1, Math.round(bmp.height * scale));
-    const ctx = canvas.getContext("2d");
-    if (!ctx) {
-      bmp.close();
-      return null;
-    }
-    ctx.imageSmoothingQuality = "high";
-    ctx.drawImage(bmp, 0, 0, canvas.width, canvas.height);
-    bmp.close();
-    return await canvasToJpeg(canvas, 0.86);
-  } catch {
-    return null;
-  }
-}
+// A photo for a chat theme may start this big; the part kept is saved at up to 4K on its longer side, under 6 MB.
+const WALLPAPER_SOURCE_BYTES = 40 * 1024 * 1024;
+const WALLPAPER_OUTPUT = { side: 3840, maxBytes: 6 * 1024 * 1024 };
 
 // One theme in the chat-theme sheet: its picture and its name. The picked one is ringed inside its own edge (so nothing
 // is cut by the sheet) and carries a tick. While several are being chosen (`picked` is set), it carries a check circle instead.
@@ -1189,8 +1250,20 @@ function ThemeTile({
       data-theme-tile={bubble ? undefined : data}
       data-bubble-tile={bubble ? data : undefined}
       onClick={onClick}
-      className={cn("group flex w-full min-w-0 flex-col items-center gap-2 rounded-[18px] disabled:cursor-default", disabled && "opacity-45")}
+      className={cn("group relative flex w-full min-w-0 flex-col items-center gap-2 rounded-[18px] disabled:cursor-default", disabled && "opacity-45")}
     >
+      {/* The one tick, shared by layout id: picking another look moves it from the old tile to the new one, nothing else.
+          It sits on the button, outside the tile's clipped picture, so it is seen the whole way across. */}
+      {on && !selecting && (
+        <motion.span
+          layoutId={bubble ? "bubble-tick" : "theme-tick"}
+          transition={spring}
+          aria-hidden
+          className="pointer-events-none absolute end-2 top-2 z-10 grid size-6 place-items-center rounded-full bg-foreground text-background shadow-[0_2px_6px_rgb(0_0_0/0.3)]"
+        >
+          <Check size={13} strokeWidth={2.8} />
+        </motion.span>
+      )}
       <span
         className={cn(
           "relative block w-full overflow-hidden rounded-[16px] border transition-transform duration-base group-active:scale-[0.94]",
@@ -1200,35 +1273,18 @@ function ThemeTile({
         style={background ? { background } : undefined}
       >
         {children}
-        {on && !selecting && (
+        {selecting && (
           <>
-            {/* The ring is shared by layout id, so it glides from the tile picked before to this one. */}
-            <motion.span
-              layoutId={bubble ? "bubble-ring" : "theme-ring"}
-              transition={spring}
-              aria-hidden
-              className="pointer-events-none absolute inset-0 rounded-[15px] shadow-[inset_0_0_0_2px_var(--foreground),inset_0_0_0_4px_var(--background)]"
-            />
+            {picked && <span aria-hidden className="pointer-events-none absolute inset-0 rounded-[15px] shadow-[inset_0_0_0_2px_var(--foreground),inset_0_0_0_4px_var(--background)]" />}
             <motion.span
               aria-hidden
               initial={{ scale: 0.4, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              transition={spring}
-              className="absolute end-2 top-2 grid size-5 place-items-center rounded-full bg-foreground text-background shadow-[0_1px_4px_rgb(0_0_0/0.25)]"
-            >
-              <Check size={12} strokeWidth={2.8} />
-            </motion.span>
-          </>
-        )}
-        {selecting && (
-          <>
-            {picked && <span aria-hidden className="pointer-events-none absolute inset-0 rounded-[15px] shadow-[inset_0_0_0_2px_var(--foreground),inset_0_0_0_4px_var(--background)]" />}
-            <span
-              aria-hidden
+              transition={popSpring}
               className={cn("absolute end-2 top-2 grid size-5 place-items-center rounded-full border-2 transition-colors duration-base", picked ? "metal border-transparent text-(--metal-text)" : "border-white bg-black/25")}
             >
               {picked && <Check size={12} strokeWidth={2.8} />}
-            </span>
+            </motion.span>
           </>
         )}
       </span>
@@ -1237,41 +1293,60 @@ function ThemeTile({
   );
 }
 
+// Disappearing messages for a chat, from its info and from the chat: Off and three lengths, the one in use ticked. Picking
+// another moves the tick there, and the sheet goes a moment after.
 export function DisappearingSheet({ open, onClose, chat }: { open: boolean; onClose: () => void; chat: Chat }) {
   const { act, toast } = useApp();
   const { t, locale } = useI18n();
-  const options: { value: Chat["disappearing"]; label: string; hint: string }[] = [
-    { value: "off", label: t("thread.disappearing.off"), hint: t("thread.disappearing.offHint") },
-    { value: "24h", label: disappearingLength("24h", locale), hint: t("thread.disappearing.dayHint") },
-    { value: "7d", label: disappearingLength("7d", locale), hint: t("thread.disappearing.weekHint") },
-    { value: "90d", label: disappearingLength("90d", locale), hint: t("thread.disappearing.monthsHint") },
+  const options: { value: Chat["disappearing"]; label: string }[] = [
+    { value: "off", label: t("thread.disappearing.off") },
+    { value: "24h", label: disappearingLength("24h", locale) },
+    { value: "7d", label: disappearingLength("7d", locale) },
+    { value: "90d", label: disappearingLength("90d", locale) },
   ];
+  // The tick travels to the length picked, and the sheet goes a moment after, so the change is seen.
+  const [picked, setPicked] = useState<Chat["disappearing"] | null>(null);
+  const shown = picked ?? chat.disappearing;
+  const pick = (value: Chat["disappearing"], label: string) => {
+    if (value === chat.disappearing) return onClose();
+    setPicked(value);
+    act({ type: "chat", chatId: chat.id, patch: { disappearing: value } });
+    toast(value === "off" ? t("thread.disappearing.offToast") : t("thread.disappearing.onToast", { length: label }));
+    window.setTimeout(() => {
+      onClose();
+      setPicked(null);
+    }, 260);
+  };
   return (
-    <PickerSheet open={open} onClose={onClose} title={t("thread.disappearing.title")}>
-      <div className="mb-3 flex items-center gap-3 rounded-2xl bg-foreground/[0.04] p-3.5 text-[13px] text-muted-foreground">
-        <Timer size={18} className="shrink-0" /> {t("thread.disappearing.note")}
+    <Sheet open={open} onClose={onClose} title={t("thread.disappearing.title")}>
+      <div className="flex flex-col gap-3.5 px-5 pb-6">
+        <div role="radiogroup" aria-label={t("thread.disappearing.title")} className="glass divide-y divide-foreground/[0.07] overflow-hidden rounded-[22px]">
+          {options.map((o) => {
+            const on = shown === o.value;
+            return (
+              <button
+                key={o.value}
+                type="button"
+                role="radio"
+                aria-checked={on}
+                onClick={() => pick(o.value, o.label)}
+                className="focus-inset flex min-h-[60px] w-full items-center gap-3.5 px-4 py-2.5 text-start transition-colors duration-fast hover:bg-foreground/[0.04]"
+              >
+                <span className="min-w-0 flex-1 text-[15.5px] leading-snug font-medium">{o.label}</span>
+                <span aria-hidden className="relative grid size-6 shrink-0 place-items-center">
+                  {on && (
+                    <motion.span layoutId={`disappearing-tick-${chat.id}`} transition={spring} className="metal absolute inset-0 grid place-items-center rounded-full">
+                      <Check size={14} strokeWidth={2.6} />
+                    </motion.span>
+                  )}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+        <p className="px-1 text-[13px] leading-snug text-muted-foreground">{t("thread.disappearing.note")}</p>
       </div>
-      <ul role="list" className="glass overflow-hidden rounded-[22px] divide-y divide-foreground/[0.07]">
-        {options.map((o) => (
-          <li key={o.value}>
-            <button
-              onClick={() => {
-                act({ type: "chat", chatId: chat.id, patch: { disappearing: o.value } });
-                toast(o.value === "off" ? t("thread.disappearing.offToast") : t("thread.disappearing.onToast", { length: o.label }));
-                onClose();
-              }}
-              className="flex w-full items-center gap-3 px-4 py-3.5 text-start hover:bg-foreground/[0.04]"
-            >
-              <span className="flex-1">
-                <span className="block text-[15px] font-medium">{o.label}</span>
-                <span className="block text-[12.5px] text-muted-foreground">{o.hint}</span>
-              </span>
-              <Tick on={chat.disappearing === o.value} size={18} strokeWidth={2} />
-            </button>
-          </li>
-        ))}
-      </ul>
-    </PickerSheet>
+    </Sheet>
   );
 }
 

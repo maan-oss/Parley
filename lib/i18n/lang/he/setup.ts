@@ -7,6 +7,8 @@ export const he: Translation<typeof en> = {
   "done.title": "הכול מוכן, {name}.",
   "name.title": "איך אנשים יקראו לך?",
   "name.addPhoto": "הוסף תמונה",
+  "name.greet": "נעים להכיר, {name}.",
+  "name.photoReason": "הוסף תמונה כדי שאנשים יידעו שזה אתה.",
   "name.changePhoto": "החלף תמונה",
   "alerts.title": "לקבל התראות?",
   "label": "הגדרת Parley",

@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { ChevronDown, ChevronLeft, ChevronRight, Clock, ExternalLink, Globe, Info, Mail, MapPin, MessageCircle, MoonStar, ShoppingBag, Store, X } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight, Clock, ExternalLink, Globe, Mail, MapPin, MessageCircle, MoonStar, ShoppingBag, Store, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { answered } from "@/lib/i18n/errors";
 import type { Translate } from "@/lib/i18n";
@@ -434,7 +434,6 @@ export function BusinessDetails({ user, preview = false }: { user: User; preview
           </div>
         </section>
       )}
-      {!preview && <p className="-mt-2 flex items-start gap-2 px-4 text-[12.5px] leading-relaxed text-muted-foreground"><Info size={13} aria-hidden className="mt-[3px] shrink-0" />{t("info.business.publicNote")}</p>}
 
       <Sheet open={all} onClose={() => setAll(false)} title={t("info.business.catalogue")}>
         {all && items && (
@@ -505,10 +504,6 @@ export function GreetingCard({ user }: { user: User }) {
         </span>
       </div>
       <p dir="auto" className="mt-3 text-[15px] leading-relaxed whitespace-pre-wrap break-words">{greeting}</p>
-      <p className="mt-3 flex items-start gap-1.5 text-[11.5px] leading-snug text-muted-foreground">
-        <Info size={12} aria-hidden className="mt-px shrink-0" />
-        {t("thread.business.greetingNote", { name: user.name.split(" ")[0] })}
-      </p>
     </motion.div>
   );
 }

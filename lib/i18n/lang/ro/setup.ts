@@ -7,6 +7,8 @@ export const ro: Translation<typeof en> = {
   "done.title": "Totul este gata, {name}.",
   "name.title": "Ce nume doriți să vadă ceilalți?",
   "name.addPhoto": "Adăugați o fotografie",
+  "name.greet": "Încântați de cunoștință, {name}.",
+  "name.photoReason": "Adăugați o fotografie, ca oamenii să știe că sunteți dumneavoastră.",
   "name.changePhoto": "Schimbați fotografia",
   "alerts.title": "Doriți notificări?",
   "label": "Configurați Parley",

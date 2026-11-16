@@ -10,6 +10,13 @@ const nextConfig: NextConfig = {
   distDir: process.env.PARLEY_DIST_DIR || ".next",
   // Pages are never shown inside another site, and the browser keeps what it sends and asks for to Parley's own
   // address. Camera and microphone are for Parley's own pages (calls and voice notes); nothing else is asked for.
+  // The files that let the Parley app open Parley's links (app/api/app-links).
+  async rewrites() {
+    return [
+      { source: "/.well-known/assetlinks.json", destination: "/api/app-links/android" },
+      { source: "/.well-known/apple-app-site-association", destination: "/api/app-links/apple" },
+    ];
+  },
   async headers() {
     return [
       {

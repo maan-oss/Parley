@@ -7,7 +7,8 @@ import { AnimatePresence, MotionConfig, useMotionValue } from "motion/react";
 import * as motion from "motion/react-m";
 import { memo, useCallback, useEffect, useEffectEvent, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
 import { Bug, ChevronRight, MessageCircle, Phone, Search, Settings } from "lucide-react";
-import { ChannelsGlyph, ChannelsGlyphSolid, ConnectGlyph, ConnectGlyphSolid, NAV_ICON, UpdatesGlyph, UpdatesGlyphSolid, type Glyph } from "./nav-glyphs";
+import { InsecureBar } from "./insecure-bar";
+import { ChannelsGlyph, ChannelsGlyphSolid, CommunitiesGlyph, CommunitiesGlyphSolid, ConnectGlyph, ConnectGlyphSolid, NAV_ICON, UpdatesGlyph, UpdatesGlyphSolid, type Glyph } from "./nav-glyphs";
 import { cn } from "@/lib/cn";
 import { useApp, type Link as LinkState, useCallView, useGroupView, useLink, useOutbox, useRequests, useCalmMotion } from "./provider";
 import { applyUpdate, updateCostsNothing, useUpdateReady } from "@/lib/sw-client";
@@ -15,7 +16,7 @@ import { CallMini, GroupCallMini } from "./call-gates";
 import dynamic from "next/dynamic";
 import { usePhase } from "./bump-store";
 import { useLatch, whenIdle } from "./lazy";
-import { Avatar, DUR, EASE_CSS, Loading, Spinner, Toasts, spring, useIsDesktop, useIsSplit, usePrefersReducedMotion, useReduceMotion, PopBadge } from "./ui";
+import { Avatar, DUR, EASE_CSS, Loading, Spinner, Toasts, spring, useIsDesktop, useIsSplit, usePrefersReducedMotion, useReduceMotion, PopBadge, FitText } from "./ui";
 import { FeedbackSheet } from "./chat-controls";
 import { Tooltip } from "./tooltip";
 import { isQuiet } from "@/lib/requests";
@@ -29,7 +30,7 @@ import { SECTION_TITLES } from "./settings-sections";
 import { useI18n } from "./i18n";
 import { matchesAtWidth } from "@/lib/viewport";
 import { useServerHint } from "./viewport";
-import { useSelectBarUp } from "./chat-select";
+import { useSelectBarUp } from "./select-bars";
 import { pushedOnPhone } from "./screen-push";
 import { AccountGlyph, OthersDot, useAccountsPress, useOtherAccounts } from "./accounts-store";
 
@@ -60,6 +61,10 @@ const ROOT_TABS: RootTab[] = [
   { href: "/calls", label: "chats.nav.calls", icon: Phone },
   { href: "/settings", label: "chats.nav.settings", icon: Settings, solid: SolidGear },
 ];
+
+// On a computer Communities has a place on the rail too, after Channels, so it opens as a place of its own beside the chats rather
+// than a step in from them. A phone reaches it from the chat list.
+const RAIL_ONLY: RootTab = { href: "/communities", label: "groups.community.title", icon: CommunitiesGlyph, solid: CommunitiesGlyphSolid };
 
 // Statuses have a tab only while the setting that shows them is on; without it the rail and the phone bar are the other five.
 function railTabs(showUpdates: boolean) {
@@ -195,6 +200,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       {/* data-shell-ready: the app has drawn, so an account switch's veil may lift (switch-veil.tsx). */}
       <div data-shell-ready className="app-canvas flex h-dvh w-full flex-col overflow-hidden">
         <ConnectionBar />
+        <InsecureBar />
         <UpdateBar />
         <div className="flex min-h-0 w-full flex-1 overflow-hidden">
           <Rail pathname={pathname} onSearch={openPalette} />
@@ -236,12 +242,19 @@ export function screenEnter(el: HTMLElement | null, move: ScreenMove, rtl: boole
         : move === "swap"
           ? [{ opacity: 0.4 }, { opacity: 1 }]
           : move === "tab-forward"
-            ? [{ transform: `translate3d(${s * 56}px,0,0)`, opacity: 0.3 }, { transform: "none", opacity: 1 }]
+            ? [{ transform: `translate3d(${s * 28}px,0,0)`, opacity: 0.45 }, { transform: "none", opacity: 1 }]
             : move === "tab-back"
-              ? [{ transform: `translate3d(${s * -56}px,0,0)`, opacity: 0.3 }, { transform: "none", opacity: 1 }]
+              ? [{ transform: `translate3d(${s * -28}px,0,0)`, opacity: 0.45 }, { transform: "none", opacity: 1 }]
               : [{ transform: "translate3d(0,8px,0)", opacity: 0.2 }, { transform: "none", opacity: 1 }];
-  const ms = move === "forward" ? 380 : move === "back" ? 340 : move === "swap" ? DUR.base * 1000 : move.startsWith("tab") ? 320 : 260;
+  const ms = move === "forward" ? 380 : move === "back" ? 340 : move === "swap" ? DUR.base * 1000 : move.startsWith("tab") ? 240 : 260;
   el.animate(frames, { duration: ms, easing: EASE_CSS });
+}
+
+// A move that brings its own motion (a call folding away into its bar, call-screen.tsx) asks the next change of screen to come
+// in still, so the two don't fight. It lapses on its own if no move follows.
+let quietMove = 0;
+export function holdNextMove() {
+  quietMove = performance.now() + 1200;
 }
 
 // Moving between screens, the way a phone does it: a screen opened from another slides in from the end of the
@@ -263,7 +276,16 @@ function usePageTransition(pathname: string, mainRef: RefObject<HTMLElement | nu
     else stack.push(pathname);
     if (stack.length > 40) stack.splice(0, stack.length - 40);
     if (prev === undefined) return;
-    const area = (p: string) => p.split("/")[1] ?? "";
+    if (quietMove > performance.now()) {
+      quietMove = 0;
+      return;
+    }
+    // The side panels of the chats area (a new chat, starred messages, imported chats) open beside the chat on a computer, so
+    // they count as the chats area there (ChatsFrame).
+    const area = (p: string) => {
+      const a = p.split("/")[1] ?? "";
+      return split && (a === "new" || a === "starred" || a === "imports") ? "chats" : a;
+    };
     const depth = (p: string) => p.split("/").filter(Boolean).length;
     const tabs = ROOT_PATHS.has(prev) && ROOT_PATHS.has(pathname);
     if (split) {
@@ -561,7 +583,8 @@ export const SIDEBAR_ITEMS: readonly string[] = ["profile", "chats", "people", "
 // over its name, so the column reads as one. It scrolls on a window too short for all of it, so nothing is cut off.
 const RAIL_ITEM =
   "group relative flex h-[54px] w-[64px] shrink-0 flex-col items-center justify-center gap-[5px] rounded-[18px] text-muted-foreground transition-[color,background-color,transform] duration-base hover:bg-foreground/[0.06] hover:text-foreground active:scale-[0.95]";
-const RAIL_LABEL = "relative max-w-full truncate px-1 text-[10.5px] leading-[1.15] font-medium";
+// A name may run past its item's edges into the rail's own margin ("Communities"), and is cut short only at the rail's width.
+const RAIL_LABEL = "relative max-w-[72px] shrink-0 text-[10.5px] leading-[1.25] font-medium tracking-[-0.01em]";
 
 // The rail and the phone bar read the little they show from the app's state here, and draw only when that changes: a
 // message in a chat that doesn't move the badge leaves them be.
@@ -586,9 +609,22 @@ const RailView = memo(function RailView({
   const requests = useRequests();
   const { t, format } = useI18n();
   const [feedback, setFeedback] = useState(false);
-  const meActive = isActive(pathname, "/settings/account");
+  // As on the phone's bar: the item clicked lights at once, before its screen has loaded (TabBarView).
+  const [tapped, setTapped] = useState<string | null>(null);
+  const [tappedFrom, setTappedFrom] = useState(pathname);
+  if (tappedFrom !== pathname) {
+    setTappedFrom(pathname);
+    if (tapped) setTapped(null);
+  }
+  useEffect(() => {
+    if (!tapped) return;
+    const id = window.setTimeout(() => setTapped(null), 2500);
+    return () => window.clearTimeout(id);
+  }, [tapped]);
+  const here = tapped ?? pathname;
+  const meActive = isActive(here, "/settings/account");
   // The rail has no Settings item: your photo at its top is the way in, to your profile and the settings beside it.
-  const tabs = railTabs(showUpdates).filter((tab) => tab.href !== "/settings");
+  const tabs = railTabs(showUpdates).flatMap((tab) => (tab.href === "/settings" ? [] : tab.href === "/channels" ? [tab, RAIL_ONLY] : [tab]));
   // Pressing and holding (or right-clicking) your photo opens the Accounts sheet (accounts-store.tsx).
   const press = useAccountsPress();
 
@@ -600,19 +636,27 @@ const RailView = memo(function RailView({
           <Avatar name={me.name} hue={me.hue} photo={me.photo} size={28} />
           <OthersDot meId={me.id} className="-top-0.5 -end-0.5 ring-2 ring-sidebar" />
         </span>
-        <span className={cn(RAIL_LABEL, meActive && "text-foreground")} dir="auto">
+        <FitText className={cn(RAIL_LABEL, meActive && "text-foreground")} dir="auto">
           {me.name.split(" ")[0]}
-        </span>
+        </FitText>
       </Link>
       </Tooltip>
       <span aria-hidden className="my-1 h-px w-8 shrink-0 bg-foreground/10" />
       {tabs.map((tab) => {
-        const active = isActive(pathname, tab.href);
+        const active = isActive(here, tab.href);
         const badge = tab.href === "/chats" ? unread : tab.href === "/people" ? requests : 0;
         const label = t(tab.label);
         return (
           <Tooltip key={tab.href} text={label} side="end">
-          <Link href={tab.href} aria-label={badge > 0 ? badgeName(t, tab.href, label, badge) : label} aria-current={active ? "page" : undefined} className={RAIL_ITEM}>
+          <Link
+            href={tab.href}
+            aria-label={badge > 0 ? badgeName(t, tab.href, label, badge) : label}
+            aria-current={isActive(pathname, tab.href) ? "page" : undefined}
+            className={RAIL_ITEM}
+            onClick={(e) => {
+              if (!e.defaultPrevented && !e.metaKey && !e.ctrlKey && !isActive(pathname, tab.href)) setTapped(tab.href);
+            }}
+          >
             {active && <motion.span layoutId="rail-pill" aria-hidden className="absolute inset-0 rounded-[18px] bg-foreground/[0.08]" transition={lensSpring} />}
             <motion.span key={active ? "on" : "off"} initial={active ? { scale: 0.72 } : false} animate={{ scale: 1 }} transition={popSpring} className={cn("relative grid place-items-center", active && "text-foreground")}>
               <TabIcon tab={tab} active={active} />
@@ -620,7 +664,7 @@ const RailView = memo(function RailView({
                 {badge > 99 ? t("chats.nav.badgeMax", { count: 99 }) : format.number(badge)}
               </PopBadge>
             </motion.span>
-            <span className={cn(RAIL_LABEL, active && "text-foreground")}>{label}</span>
+            <FitText className={cn(RAIL_LABEL, active && "text-foreground")}>{label}</FitText>
           </Link>
           </Tooltip>
         );
@@ -629,13 +673,13 @@ const RailView = memo(function RailView({
         <Tooltip text={t("chats.feedback.title")} side="end">
           <button type="button" onClick={() => setFeedback(true)} aria-label={t("chats.feedback.title")} className={RAIL_ITEM}>
             <Bug size={NAV_ICON} strokeWidth={1.7} aria-hidden />
-            <span className={RAIL_LABEL} aria-hidden>{t("chats.nav.feedback")}</span>
+            <span aria-hidden className="contents"><FitText className={RAIL_LABEL}>{t("chats.nav.feedback")}</FitText></span>
           </button>
         </Tooltip>
         <Tooltip text={t("chats.nav.search")} side="end">
           <button type="button" onClick={onSearch} aria-label={t("chats.nav.search")} className={RAIL_ITEM}>
             <Search size={NAV_ICON} strokeWidth={1.7} aria-hidden />
-            <span className={RAIL_LABEL} aria-hidden>{t("common.search")}</span>
+            <span aria-hidden className="contents"><FitText className={RAIL_LABEL}>{t("common.search")}</FitText></span>
           </button>
         </Tooltip>
       </div>
@@ -667,7 +711,21 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
   const reduce = useReduceMotion();
   const calm = useCalmMotion();
   const still = reduce || calm;
-  const index = Math.max(0, tabs.findIndex((tab) => isActive(pathname, tab.href)));
+  // The tab just tapped is the open one at once: the lens and the icon move on the tap, not when the next screen has loaded,
+  // so the bar never seems to wait. Once the address has caught up (or the move came to nothing) the address leads again.
+  const [tapped, setTapped] = useState<string | null>(null);
+  const [tappedFrom, setTappedFrom] = useState(pathname);
+  if (tappedFrom !== pathname) {
+    setTappedFrom(pathname);
+    if (tapped) setTapped(null);
+  }
+  useEffect(() => {
+    if (!tapped) return;
+    const id = window.setTimeout(() => setTapped(null), 2500);
+    return () => window.clearTimeout(id);
+  }, [tapped]);
+  const here = tapped ?? pathname;
+  const index = Math.max(0, tabs.findIndex((tab) => isActive(here, tab.href)));
 
   const bar = useRef<HTMLDivElement>(null);
   // The lens is kept in pixels from the bar's start. `cell` is one tab's width; `sign` is -1 when the page runs right to left.
@@ -789,20 +847,23 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
           style={{ transform: `translateX(${lens.get()}px)`, width: cell, opacity: cell ? 1 : 0, scale: lifted ? 1.06 : 1 }}
         />
         {tabs.map((tab) => {
-          const active = isActive(pathname, tab.href);
+          const active = isActive(here, tab.href);
           const badge = tab.href === "/chats" ? unread : tab.href === "/people" ? requests : 0;
           const settings = tab.href === "/settings";
           return (
             <Link
               key={tab.href}
               href={tab.href}
-              aria-current={active ? "page" : undefined}
+              aria-current={isActive(pathname, tab.href) ? "page" : undefined}
               aria-label={badge > 0 ? badgeName(t, tab.href, t(tab.label), badge) : undefined}
               draggable={false}
               {...(settings ? press : {})}
               onClick={(e) => {
                 // Tapping the tab you're already on takes its list back to the top, as a phone's tab bar does.
-                if (pathname !== tab.href) return;
+                if (pathname !== tab.href) {
+                  if (!e.defaultPrevented && !e.metaKey && !e.ctrlKey) setTapped(tab.href);
+                  return;
+                }
                 e.preventDefault();
                 backToTop(still);
               }}
@@ -814,7 +875,7 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
                   {badge > 99 ? t("chats.nav.badgeMax", { count: 99 }) : format.number(badge)}
                 </PopBadge>
               </motion.span>
-              <span className={cn("relative max-w-full truncate text-[11px] font-medium", active && "text-foreground")}>{t(tab.label)}</span>
+              <FitText className={cn("relative text-[11px] leading-[1.25] font-medium", active && "text-foreground")}>{t(tab.label)}</FitText>
             </Link>
           );
         })}
@@ -831,7 +892,7 @@ function backToTop(still: boolean) {
 
 // The Chats badge counts unread messages, leaving out muted, archived and locked chats, message requests and groups still on
 // their safety card (lib/requests.ts): those show a quiet count on their own row instead.
-function unreadBadge(chats: Pick<Chat, "unread" | "archived" | "locked" | "mutedUntil" | "screen">[]) {
+export function unreadBadge(chats: Pick<Chat, "unread" | "archived" | "locked" | "mutedUntil" | "screen">[]) {
   return chats.reduce((n, c) => n + (c.archived || c.locked || isQuiet(c) ? 0 : c.unread), 0);
 }
 
@@ -863,4 +924,23 @@ export function ScrollPage({ children, className, edge = true }: { children: Rea
 
 export function Column({ children }: { children: ReactNode }) {
   return <div className="mx-auto flex min-h-0 w-full max-w-[760px] flex-1 flex-col">{children}</div>;
+}
+
+// A page that lays itself out across a computer's window (grids of cards rather than one phone-wide column): a phone's column
+// below `split`, and up to a wide desk above it.
+export function Wide({ children }: { children: ReactNode }) {
+  return <div className="mx-auto flex min-h-0 w-full max-w-[760px] flex-1 flex-col split:max-w-[960px]">{children}</div>;
+}
+
+// Where a page sits, on a computer: the place it was opened from, as a link, before its own title ("Updates › Archive"). A phone
+// has the back arrow instead (the caller hides it from `split` up), so this shows only from `split` up.
+export function Crumb({ href, label }: { href: string; label: string }) {
+  return (
+    <span className="hidden min-w-0 shrink items-center gap-1.5 split:flex">
+      <Link href={href} className="focus-light min-w-0 truncate rounded-lg px-1 text-[26px] leading-[1.2] font-bold tracking-[-0.02em] text-muted-foreground transition-colors hover:text-foreground">
+        {label}
+      </Link>
+      <ChevronRight size={22} strokeWidth={2.2} aria-hidden className="shrink-0 text-muted-foreground/60 rtl:-scale-x-100" />
+    </span>
+  );
 }

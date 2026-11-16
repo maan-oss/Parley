@@ -145,6 +145,7 @@ export const af: Translation<typeof en> = {
   "waiting.note": "As u antwoord, word u huidige oproep beëindig.",
   "waiting.noteJoin": "As u aansluit, word u huidige oproep beëindig.",
   "start.call": "Bel",
+  "start.more": "Meer maniere om te bel",
   "start.join": "Sluit aan by oproep",
   "start.select": "Kies mense",
   "start.sendLink": "Stuur oproepskakel",

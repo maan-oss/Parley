@@ -69,7 +69,6 @@ export const ja: Translation<typeof en> = {
   "voiceChat.handsUp_other": "{count}人が挙手",
   "voiceChat.invite": "発言を依頼",
   "voiceChat.inviteName": "{name}さんに発言を依頼",
-  "voiceChat.inviteSub": "相手に確認が届きます。相手が選ぶまで、マイクはオフのままです。",
   "voiceChat.invited": "{name}さんに発言を依頼しました",
   "voiceChat.lower": "手を下げる",
   "voiceChat.lowerName": "{name}さんの手を下げる",
@@ -81,6 +80,5 @@ export const ja: Translation<typeof en> = {
   "voiceChat.captionsOff": "ライブキャプションをオフにする",
   "voiceChat.captionsPreparing": "この端末でキャプションを準備しています…",
   "voiceChat.captionsWaiting": "話した内容がここに表示されます。",
-  "voiceChat.captionsNote": "この端末で文字に起こしています。通話の音声はどこにも送信されません。",
   "voiceChat.captionsUnavailable": "この端末では、ライブキャプションはお使いの言語に対応していません。",
 };

@@ -9,7 +9,7 @@ import { copyToClipboard } from "@/lib/clipboard";
 import { CHANNEL_COMMENT_MAX, type ChannelComment, type CommentThread } from "@/lib/channel";
 import { CHANNEL_EVENT, useApp } from "./provider";
 import { useI18n } from "./i18n";
-import { ActionMenu, Avatar, CharCount, ConfirmSheet, IconButton, Loading, Sheet, fade, type MenuItem } from "./ui";
+import { ActionMenu, Avatar, CharCount, ConfirmSheet, Empty, IconButton, Loading, Sheet, fade, type MenuItem } from "./ui";
 import { Send } from "./glyphs";
 import { LinkedText } from "./channel-parts";
 
@@ -185,10 +185,8 @@ function Thread({ postId, channelId, onCount }: { postId: string; channelId: str
     <div ref={listRef} className="flex min-h-full flex-col">
       <ol className="flex flex-1 flex-col gap-3.5 px-4 pt-1 pb-4 md:px-5" aria-label={t("channels.comments.title")}>
         {thread.comments.length === 0 && (
-          <li className="flex flex-1 flex-col items-center justify-center gap-2 py-10 text-center">
-            <MessageCircle size={26} strokeWidth={1.6} aria-hidden className="text-muted-foreground" />
-            <p className="text-[15px] font-semibold">{t("channels.comments.emptyTitle")}</p>
-            <p className="max-w-[28ch] text-[13.5px] leading-relaxed text-muted-foreground">{t("channels.comments.emptyText")}</p>
+          <li className="flex flex-1 flex-col items-center justify-center">
+            <Empty compact icon={MessageCircle} art="comments" title={t("channels.comments.emptyTitle")} text={t("channels.comments.emptyText")} />
           </li>
         )}
         {thread.comments.map((c) => {

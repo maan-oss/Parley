@@ -7,6 +7,8 @@ export const et: Translation<typeof en> = {
   "done.title": "Kõik on valmis, {name}.",
   "name.title": "Mida inimesed teid kutsuvad?",
   "name.addPhoto": "Lisa foto",
+  "name.greet": "Meeldiv tutvuda, {name}.",
+  "name.photoReason": "Lisa foto, et inimesed teaksid, et see oled sina.",
   "name.changePhoto": "Muuda fotot",
   "alerts.title": "Kas soovite teavitusi?",
   "label": "Seadista Parley",

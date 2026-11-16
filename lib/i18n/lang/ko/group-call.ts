@@ -69,7 +69,6 @@ export const ko: Translation<typeof en> = {
   "voiceChat.handsUp_other": "{count}명 손 듦",
   "voiceChat.invite": "발언 요청",
   "voiceChat.inviteName": "{name}님에게 발언 요청",
-  "voiceChat.inviteSub": "상대에게 요청이 가요. 상대가 선택하기 전까지 마이크는 꺼져 있어요.",
   "voiceChat.invited": "{name}님에게 발언을 요청했어요",
   "voiceChat.lower": "손 내리기",
   "voiceChat.lowerName": "{name}님의 손 내리기",
@@ -81,6 +80,5 @@ export const ko: Translation<typeof en> = {
   "voiceChat.captionsOff": "실시간 자막 끄기",
   "voiceChat.captionsPreparing": "이 기기에서 자막을 준비하는 중…",
   "voiceChat.captionsWaiting": "사람들이 말하는 내용이 여기에 표시돼요.",
-  "voiceChat.captionsNote": "이 기기에서 작성돼요. 통화 오디오는 어디로도 전송되지 않아요.",
   "voiceChat.captionsUnavailable": "이 기기에서는 사용 중인 언어의 실시간 자막을 지원하지 않아요.",
 };

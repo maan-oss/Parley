@@ -33,11 +33,15 @@ B.on("pageerror", (e) => errors.push(e.message));
 
 async function signUp(p, who) {
   await p.goto(`${BASE}/welcome`);
-  await p.getByRole("tab", { name: "Create account", exact: true }).click();
+  await p.getByRole("button", { name: "Create account", exact: true }).click();
   await p.getByLabel("Your name", { exact: true }).fill(who.name);
+  await p.locator("form button[type=submit]").click();
   await p.getByLabel("Username", { exact: true }).fill(who.handle);
+  await p.locator("form button[type=submit]").click();
   await p.getByLabel("Password", { exact: true }).fill(who.pw);
+  await p.locator("form button[type=submit]").click();
   await p.locator("#auth-birthDate").fill("2000-01-01");
+  await p.locator("form button[type=submit]").click();
   await p.locator("form button[type=submit]").click();
   await p.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await p.waitForURL("**/setup", { timeout: T });

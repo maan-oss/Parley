@@ -44,11 +44,15 @@ async function audit(page, label) {
 
 async function createAccount(page, who) {
   await page.goto(`${BASE}/welcome`);
-  await page.getByRole("tab", { name: "Create account", exact: true }).click();
+  await page.getByRole("button", { name: "Create account", exact: true }).click();
   await page.getByLabel("Your name", { exact: true }).fill(who.name);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Password", { exact: true }).fill(who.pw);
+  await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
+  await page.locator("form button[type=submit]").click();
   await page.locator("form button[type=submit]").click();
   await page.locator("[role=group]:has(> ol)").first().waitFor({ timeout: T });
   const saved = page.getByRole("button", { name: "I’ve saved it", exact: true });
@@ -64,7 +68,7 @@ try {
   const welcome = await context.newPage();
   await welcome.goto(`${BASE}/welcome`, { waitUntil: "domcontentloaded" });
   await audit(welcome, "welcome, sign in (phone)");
-  await welcome.getByRole("tab", { name: "Create account", exact: true }).click();
+  await welcome.getByRole("button", { name: "Create account", exact: true }).click();
   await audit(welcome, "welcome, create account (phone)");
   await welcome.close();
   const wideWelcome = await desk.newPage();

@@ -1,17 +1,24 @@
-// End-to-end encryption, the browser side. Each browser is a device with its own Olm account (libolm, via
-// @matrix-org/olm). A message is encrypted once for each device that should read it. Each device keeps the text it
-// has read in its own store (lib/e2e/store.ts), because an Olm message key is used up once it has been read.
-// Private keys never leave the browser. The server only holds public keys and one-time keys (lib/server/e2e.ts).
+// End-to-end encryption, the browser side. Each browser is a device with its own Olm account (vodozemac, through Parley's
+// own binding: crypto/, lib/e2e/crypto-lib.ts). A message is encrypted once for each device that should read it, with Olm, and
+// that ciphertext is sealed again under a key agreed with ML-KEM-1024 (lib/e2e/pq.ts), so reading it takes breaking both. Each
+// device keeps the text it has read in its own store (lib/e2e/store.ts), because an Olm message key is used up once it has
+// been read. Private keys never leave the browser. The server only holds public keys and one-time keys (lib/server/e2e.ts).
+//
+// A browser that used libolm before keeps its device: the binding reads what libolm kept (its account and sessions), and
+// writes it back in vodozemac's form the next time each is saved.
 import { isHeld, noteDeviceKeys } from "./key-notices";
 import { KEPT_THROUGH_SIGN_OUT } from "../key-directory";
 import { MAX_SIGNAL_CHARS } from "@/lib/protocol";
-import { e2eAddKeys, e2eClaim, e2eDevices, e2eRegisterDevice, e2eUnclaimed, statusAudienceDevices } from "@/app/actions";
+import { e2eAddKeys, e2eClaim, e2eDevices, e2eKemKeys, e2eRegisterDevice, e2eRotateKem, e2eUnclaimed, statusAudienceDevices } from "@/app/actions";
+import { loadCrypto, type CryptoLib } from "./crypto-lib";
+import { KEM_ROTATE_MS, isPqBody, kemSignedText, needsEpoch, newKemKey, pqKey, pqUnwrap, pqWrap, rotatedKem, type KemOwn, type KemPublic, type PqPeer } from "./pq";
 import { ENVELOPE_VERSION, MAX_HISTORY_CHARS, parseEnvelope, type Envelope, type HistoryBatch, type Payload } from "./envelope";
 import { clearAll, deleteItem, getItem, getItems, sealStore, setItem, setItems } from "./store";
 import { clearDeviceCopy, unsealDeviceCopy } from "../device-store";
 import { forgetKeptScreens } from "../sw-client";
 import { knownAccounts, spaced } from "../account-space";
 import { mediaRecordOf, rememberMediaKey, toBase64 } from "./media";
+import { ctime } from "../client-timing";
 
 // Topped up when the server holds fewer than this many one-time keys for this device.
 const LOW_KEYS = 20;
@@ -24,41 +31,29 @@ export class E2EError extends Error {
   }
 }
 
-type Olm = typeof import("@matrix-org/olm");
-type Account = InstanceType<Olm["Account"]>;
-type Session = InstanceType<Olm["Session"]>;
-export type Device = { deviceId: string; userId: string; curve25519: string; ed25519: string };
+type Account = CryptoLib["OlmAccount"]["prototype"];
+type Session = CryptoLib["OlmSession"]["prototype"];
+// `kem`: the id of the device's current post-quantum key (lib/e2e/pq.ts).
+export type Device = { deviceId: string; userId: string; curve25519: string; ed25519: string; kem?: string };
 
 // Encryption work runs one piece at a time. Web Locks also keep it to one piece at a time across tabs, since
 // every tab shares the same store. Code inside a piece must call the unlocked helpers, never the locked ones.
 let chain: Promise<unknown> = Promise.resolve();
 function exclusive<T>(work: () => Promise<T>): Promise<T> {
   const run: Promise<T> = chain.then(() => {
-    if (typeof navigator !== "undefined" && navigator.locks) return navigator.locks.request(spaced("parley-e2e"), () => work()) as Promise<T>;
+    ctime("lock.request");
+    if (typeof navigator !== "undefined" && navigator.locks)
+      return navigator.locks.request(spaced("parley-e2e"), () => {
+        ctime("lock.held");
+        return work();
+      }) as Promise<T>;
     return work();
   });
   chain = run.catch(() => undefined);
   return run;
 }
 
-// libolm is a file of its own, loaded the first time encryption is needed (the app asks for it as it starts), so the
-// first screen doesn't wait for it.
-let olmReady: Promise<Olm> | null = null;
-function loadOlm(): Promise<Olm> {
-  olmReady ??= import("@matrix-org/olm").then(async (lib) => {
-    await lib.init({ locateFile: () => "/e2e/olm.wasm" });
-    return liveOlm(lib);
-  });
-  return olmReady;
-}
-
-// libolm adds its classes (Account, Session, ...) to the object it exports once it has started. A namespace import is
-// a copy taken before that, so the classes are read from the live export (the namespace's `default`) instead.
-function liveOlm(lib: Olm): Olm {
-  const exported = (lib as unknown as { default?: Olm }).default;
-  if (!exported || typeof exported.Account !== "function") throw new E2EError("e2e.badKeys");
-  return exported;
-}
+const loadOlm = loadCrypto;
 
 function randomId(bytes: number): string {
   return toBase64(crypto.getRandomValues(new Uint8Array(bytes))).replace(/[+/=]/g, (c) => ({ "+": "-", "/": "_", "=": "" })[c] ?? "");
@@ -99,9 +94,8 @@ async function identityUnlocked(): Promise<Identity> {
   if (!deviceId || !pickleKey || !pickled) {
     deviceId = randomId(16);
     pickleKey = randomId(32);
-    const fresh = new Olm.Account();
+    const fresh = new Olm.OlmAccount();
     try {
-      fresh.create();
       pickled = fresh.pickle(pickleKey);
     } finally {
       fresh.free();
@@ -110,17 +104,25 @@ async function identityUnlocked(): Promise<Identity> {
     await setItem("kv", "account", pickled);
     await setItem("kv", "deviceId", deviceId);
   }
-  const account = new Olm.Account();
+  const account = Olm.OlmAccount.from_pickle(pickled, pickleKey);
   try {
-    account.unpickle(pickleKey, pickled);
     const id = JSON.parse(account.identity_keys()) as { curve25519: string; ed25519: string };
+    // The device's post-quantum key (lib/e2e/pq.ts), made the first time and kept with the account. A browser from before it
+    // existed has none yet, and registers again with one.
+    let kem = await getItem<KemOwn>("kv", "kem");
+    const hadKem = !!kem;
+    if (!kem) {
+      kem = { cur: newKemKey(Olm, deviceId, (text) => account.sign(text), Date.now()), old: [] };
+      await setItem("kv", "kem", kem);
+    }
     // The server forgets a device when its session ends, so a browser that signs in again registers afresh, even though
     // it remembers having registered before.
     const unclaimed = await e2eUnclaimed();
-    if ((await getItem<string>("kv", "registered")) !== deviceId || unclaimed === null) {
-      await registerUnlocked(account, pickleKey, deviceId, id);
+    if ((await getItem<string>("kv", "registered")) !== deviceId || unclaimed === null || !hadKem) {
+      await registerUnlocked(account, pickleKey, deviceId, id, kem);
     } else {
       await topUpUnlocked(account, pickleKey, unclaimed);
+      await rotateKemUnlocked(Olm, account, deviceId, kem);
     }
     identityCache = { deviceId, pickleKey, curve25519: id.curve25519, ed25519: id.ed25519 };
     return identityCache;
@@ -238,17 +240,29 @@ async function clearDeviceKept(): Promise<void> {
 }
 
 function publishable(account: Account): { keyId: string; publicKey: string; signature: string }[] {
-  const keys = (JSON.parse(account.one_time_keys()) as { curve25519: Record<string, string> }).curve25519 ?? {};
+  const keys = JSON.parse(account.one_time_keys()) as Record<string, string>;
   return Object.entries(keys).map(([keyId, publicKey]) => ({ keyId, publicKey, signature: account.sign(publicKey) }));
 }
 
-async function registerUnlocked(account: Account, pickleKey: string, deviceId: string, id: { curve25519: string; ed25519: string }) {
+// Replaces this device's post-quantum key once it is a week old. The new key is kept here before the server hears of it,
+// and the old one stays for a month, for messages still on their way to it. Unlocked: call only from inside exclusive().
+async function rotateKemUnlocked(lib: CryptoLib, account: Account, deviceId: string, kem: KemOwn): Promise<void> {
+  const now = Date.now();
+  if (now - kem.cur.at < KEM_ROTATE_MS) return;
+  const next = rotatedKem(kem, newKemKey(lib, deviceId, (text) => account.sign(text), now), now);
+  await setItem("kv", "kem", next);
+  const res = await e2eRotateKem({ keyId: next.cur.id, publicKey: next.cur.pub, signature: next.cur.sig }).catch(() => null);
+  // Not taken by the server (no network just now): the old key stays the one published, and is still held here.
+  if (!res?.ok) await setItem("kv", "kem", { cur: kem.cur, old: next.old.filter((k) => k.id !== kem.cur.id) } satisfies KemOwn);
+}
+
+async function registerUnlocked(account: Account, pickleKey: string, deviceId: string, id: { curve25519: string; ed25519: string }, kem: KemOwn) {
   account.generate_one_time_keys(KEYS_PER_BATCH);
   account.generate_fallback_key();
   // The new keys are kept on this browser before the server hears of them, so a message sealed with one of them finds
   // its private half here.
   await setItem("kv", "account", account.pickle(pickleKey));
-  const fallbackKeys = (JSON.parse(account.fallback_key()) as { curve25519: Record<string, string> }).curve25519 ?? {};
+  const fallbackKeys = JSON.parse(account.fallback_key()) as Record<string, string>;
   const [fallbackId, fallbackPublic] = Object.entries(fallbackKeys)[0] ?? [];
   if (!fallbackId || !fallbackPublic) throw new E2EError("e2e.badKeys");
   const res = await e2eRegisterDevice({
@@ -257,6 +271,7 @@ async function registerUnlocked(account: Account, pickleKey: string, deviceId: s
     ed25519: id.ed25519,
     oneTimeKeys: publishable(account),
     fallbackKey: { keyId: fallbackId, publicKey: fallbackPublic, signature: account.sign(fallbackPublic) },
+    kem: { keyId: kem.cur.id, publicKey: kem.cur.pub, signature: kem.cur.sig },
   });
   if (!res.ok) throw new E2EError(res.code ?? "e2e.badKeys");
   account.mark_keys_as_published();
@@ -355,10 +370,6 @@ async function sessionsWith(deviceId: string): Promise<string[]> {
   return Array.isArray(kept) ? kept : [kept];
 }
 
-function saveSessions(deviceId: string, pickles: string[]): Promise<void> {
-  return setItem("sessions", deviceId, pickles.slice(0, MAX_SESSIONS));
-}
-
 // Seals a text for every device of the given people, or only for the one device `onlyDevice` when it is given.
 // Messages go through sealFor; a batch of earlier messages goes to one device (sealHistoryBatch).
 // noOthers: the chat is the sender's own (message yourself). With no other device of theirs, an envelope with no entries is
@@ -373,6 +384,7 @@ function sealText(text: string, userIds: string[], onlyDevice?: string, fresh = 
 async function sealUnlocked(text: string, userIds: string[], onlyDevice?: string, fresh = false, noOthers = false, known?: Device[], group: { chatId: string | null } | null = null, listAge = 0, guard?: string): Promise<string> {
   const Olm = await loadOlm();
   const self = await identityUnlocked();
+  ctime("seal.identity");
   // Asked of the server each time: a device that signed out or was replaced must not be sealed for, and a new one must be.
   // `known` is the device list already asked for (a status update's audience), used instead of the people's devices. A
   // one-to-one message may use a list up to `listAge` old, since the server checks it (sealForDirect).
@@ -386,10 +398,15 @@ async function sealUnlocked(text: string, userIds: string[], onlyDevice?: string
   if (known) directoryCheck(known);
   const targets = listed.filter((d) => d.deviceId !== self.deviceId && (onlyDevice === undefined || d.deviceId === onlyDevice));
   if (targets.length === 0 && !noOthers) throw new E2EError("e2e.noDevices");
+  ctime("seal.devices");
   const heldBy = await sessionsOf(targets.map((d) => d.deviceId));
-  const account = new Olm.Account();
+  const pqHeld = await getItems<PqPeer>("sessions", targets.map((d) => pqKey(d.deviceId)));
+  ctime("seal.sessions");
+  const now = Date.now();
+  const account = Olm.OlmAccount.from_pickle((await getItem<string>("kv", "account"))!, self.pickleKey);
+  const made: Session[] = [];
   try {
-    account.unpickle(self.pickleKey, (await getItem<string>("kv", "account"))!);
+    ctime("seal.account");
     // A fresh session is made with each device sealed for, even where one is held (a copy sent again, lib/e2e/resend.ts).
     const needed = targets.filter((d) => fresh || (heldBy.get(d.deviceId) ?? []).length === 0);
     const claims = new Map<string, string>();
@@ -400,39 +417,67 @@ async function sealUnlocked(text: string, userIds: string[], onlyDevice?: string
         const claim = res.claims.find((c) => c.deviceId === d.deviceId);
         if (!claim) throw new E2EError("e2e.noDevices");
         // The one-time key must be signed by the device it was claimed for.
-        const utility = new Olm.Utility();
         try {
-          utility.ed25519_verify(d.ed25519, claim.publicKey, claim.signature);
+          Olm.ed25519_verify(d.ed25519, claim.publicKey, claim.signature);
         } catch {
           throw new E2EError("e2e.badKeys");
-        } finally {
-          utility.free();
         }
         claims.set(d.deviceId, claim.publicKey);
       }
     }
+    // The post-quantum keys of the devices a new epoch starts with (lib/e2e/pq.ts): asked for once, and each must be signed
+    // by the device it is for. A device with no such key is never sealed to.
+    const kems = new Map<string, KemPublic>();
+    const epochs = targets.filter((d) => needsEpoch(pqHeld.get(pqKey(d.deviceId)), d.kem, now, fresh));
+    if (epochs.length) {
+      const res = await e2eKemKeys(epochs.map((d) => d.deviceId), group);
+      if (!res.ok) throw new E2EError(res.code ?? "e2e.badKeys");
+      for (const d of epochs) {
+        const k = res.keys.find((x) => x.deviceId === d.deviceId);
+        if (!k) throw new E2EError("e2e.badKeys");
+        try {
+          Olm.ed25519_verify(d.ed25519, kemSignedText(d.deviceId, k.keyId, k.publicKey), k.signature);
+        } catch {
+          throw new E2EError("e2e.badKeys");
+        }
+        kems.set(d.deviceId, { id: k.keyId, key: k.publicKey });
+        // The list this device came from may be older than the key: it now names the key just used, so the next message
+        // doesn't start another epoch over it.
+        d.kem = k.keyId;
+      }
+    }
+    ctime("seal.kem");
     const entries: Record<string, { t: 0 | 1; b: string }> = {};
-    const updated: [string, string[]][] = [];
+    const updated: [string, unknown][] = [];
     for (const d of targets) {
       const held = heldBy.get(d.deviceId) ?? [];
       const claimed = claims.get(d.deviceId);
-      const session = new Olm.Session();
-      try {
-        // A new session goes first, so it is the one used to send; the sessions held stay for messages still to come on them.
-        // Otherwise the most recent session is the one used to send.
-        if (claimed !== undefined) session.create_outbound(account, d.curve25519, claimed);
-        else if (held[0]) session.unpickle(self.pickleKey, held[0]);
-        else throw new E2EError("e2e.noDevices");
-        const out = session.encrypt(text);
-        entries[d.deviceId] = { t: out.type as 0 | 1, b: out.body };
-        updated.push([d.deviceId, [session.pickle(self.pickleKey), ...(claimed !== undefined ? held : held.slice(1))].slice(0, MAX_SESSIONS)]);
-      } finally {
-        session.free();
-      }
+      // A new session goes first, so it is the one used to send; the sessions held stay for messages still to come on them.
+      // Otherwise the most recent session is the one used to send.
+      let session: Session;
+      if (claimed !== undefined) session = account.create_outbound(d.curve25519, claimed);
+      else if (held[0]) session = Olm.OlmSession.from_pickle(held[0], self.pickleKey);
+      else throw new E2EError("e2e.noDevices");
+      made.push(session);
+      const out = session.encrypt(text);
+      const t = out.type as 0 | 1;
+      const body = out.body;
+      out.free();
+      // Sealed again under the key agreed with the device's post-quantum key.
+      const kem = kems.get(d.deviceId) ?? null;
+      const wrapped = await pqWrap(Olm, pqHeld.get(pqKey(d.deviceId)), kem, { sd: self.deviceId, rd: d.deviceId, t }, body, now, fresh).catch(() => {
+        throw new E2EError("e2e.badKeys");
+      });
+      entries[d.deviceId] = { t, b: wrapped.b };
+      updated.push([d.deviceId, [session.pickle(self.pickleKey), ...(claimed !== undefined ? held : held.slice(1))].slice(0, MAX_SESSIONS)]);
+      updated.push([pqKey(d.deviceId), wrapped.peer]);
     }
+    ctime("seal.encrypted");
     await setItems("sessions", updated);
+    ctime("seal.saved");
     return JSON.stringify({ v: ENVELOPE_VERSION, sd: self.deviceId, c: entries });
   } finally {
+    for (const session of made) session.free();
     account.free();
   }
 }
@@ -463,8 +508,9 @@ export function sealKeyFor(payload: Payload, devices: Device[], chatId: string |
 // `own`, with the poster's id: what the poster's own other devices get instead of `payload` (the key of a poll sticker's results
 // travels only to them, lib/e2e/status-poll.ts). The two are sealed apart and joined into one envelope, whose entries the server
 // shares out by device as before, so each person keeps only the entries for their own devices.
-// `circle`: "close" for a close friends update, sealed only to the devices of the people on that list (and this person's own).
-export async function sealForAudience(payload: Payload, own?: { payload: Payload; userId: string }, circle: "rule" | "close" = "rule"): Promise<string> {
+// `circle`: "close" for a close friends update, sealed only to the devices of the people on that list; "group:<id>" or
+// "channel:<id>" for one shared with a group's members or a channel's followers (and this person's own). The server checks each.
+export async function sealForAudience(payload: Payload, own?: { payload: Payload; userId: string }, circle: string = "rule"): Promise<string> {
   const res = await statusAudienceDevices(circle);
   if (!res.ok) throw new E2EError(res.code ?? "e2e.badKeys");
   if (!own) return sealText(JSON.stringify(payload), [], undefined, false, true, res.devices);
@@ -623,12 +669,26 @@ async function decryptUnlocked(envelope: Envelope, senderId: string): Promise<st
   const sender = (await devicesUnlocked([senderId])).find((d) => d.deviceId === envelope.sd) ?? (await devicesUnlocked([senderId], true)).find((d) => d.deviceId === envelope.sd);
   if (!sender) return null;
 
-  const account = new Olm.Account();
+  // The post-quantum layer comes off first (lib/e2e/pq.ts). A device that has sent with it is never read without it again,
+  // so a message can't be passed off as one from before the layer existed.
+  const peer = await getItem<PqPeer>("sessions", pqKey(envelope.sd));
+  let body = mine.b;
+  let peerNext: PqPeer | null = null;
+  if (isPqBody(mine.b)) {
+    const own = await getItem<KemOwn>("kv", "kem");
+    const opened = own ? await pqUnwrap(Olm, peer, own, { sd: envelope.sd, rd: self.deviceId, t: mine.t }, mine.b, Date.now()) : null;
+    if (!opened) return null;
+    body = opened.body;
+    peerNext = opened.peer;
+  } else if (peer?.latest) {
+    return null;
+  }
+
+  const account = Olm.OlmAccount.from_pickle((await getItem<string>("kv", "account"))!, self.pickleKey);
   let session: Session | null = null;
   let text: string | null = null;
   let rest: string[] = [];
   try {
-    account.unpickle(self.pickleKey, (await getItem<string>("kv", "account"))!);
     const held = await sessionsWith(envelope.sd);
     if (mine.t === 0) {
       // A pre-key message belongs to a session held already when one matches it (a repeat of the first message).
@@ -636,36 +696,35 @@ async function decryptUnlocked(envelope: Envelope, senderId: string): Promise<st
       // with one of them.
       let matched = -1;
       for (let i = 0; i < held.length && !session; i++) {
-        const candidate = new Olm.Session();
-        candidate.unpickle(self.pickleKey, held[i]);
-        if (candidate.matches_inbound(mine.b)) {
+        const candidate = Olm.OlmSession.from_pickle(held[i], self.pickleKey);
+        if (candidate.matches_inbound(body)) {
           session = candidate;
           matched = i;
         } else {
           candidate.free();
         }
       }
-      if (!session) {
-        const started = new Olm.Session();
-        started.create_inbound(account, mine.b);
-        // Only a session with the device the server lists for the sender is accepted.
-        if (!started.matches_inbound_from(sender.curve25519, mine.b)) {
+      if (session) {
+        text = session.decrypt(mine.t, body);
+      } else {
+        // Only a session with the device the server lists for the sender is accepted: the message must name that device's
+        // key. Starting the session uses up the one-time key it was sealed to, and opens the message.
+        const started = account.create_inbound(sender.curve25519, body);
+        try {
+          text = started.plaintext;
+          session = started.take_session();
+        } finally {
           started.free();
-          return null;
         }
-        account.remove_one_time_keys(started);
         await setItem("kv", "account", account.pickle(self.pickleKey));
-        session = started;
       }
-      text = session.decrypt(mine.t, mine.b);
       rest = held.filter((_, i) => i !== matched);
     } else {
       // A normal message is read by whichever held session it was encrypted with. A session that fails is left as it was.
       for (let i = 0; i < held.length && !session; i++) {
-        const candidate = new Olm.Session();
-        candidate.unpickle(self.pickleKey, held[i]);
+        const candidate = Olm.OlmSession.from_pickle(held[i], self.pickleKey);
         try {
-          text = candidate.decrypt(mine.t, mine.b);
+          text = candidate.decrypt(mine.t, body);
           session = candidate;
           rest = held.filter((_, j) => j !== i);
         } catch {
@@ -674,8 +733,9 @@ async function decryptUnlocked(envelope: Envelope, senderId: string): Promise<st
       }
       if (!session) return null;
     }
-    // The session that read the message goes first, so it is the one used to send next.
-    await saveSessions(envelope.sd, [session.pickle(self.pickleKey), ...rest]);
+    // The session that read the message goes first, so it is the one used to send next. Olm has now shown the message is
+    // from that device, so what the post-quantum layer learned from it is kept too.
+    await setItems("sessions", [[envelope.sd, [session.pickle(self.pickleKey), ...rest].slice(0, MAX_SESSIONS)], ...(peerNext ? [[pqKey(envelope.sd), peerNext] as [string, unknown]] : [])]);
   } catch {
     return null;
   } finally {

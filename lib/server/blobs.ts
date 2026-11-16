@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { DeleteObjectCommand, GetObjectCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
+import { DeleteObjectCommand, GetObjectCommand, HeadObjectCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
 import { all, run } from "./pg";
 
 // The bytes of uploaded files. The database keeps the metadata (owner, type, size, which parts exist), never the bytes,
@@ -16,6 +16,11 @@ import { all, run } from "./pg";
 //   a conditional PUT, which R2 refuses when the key already exists (checked against the real bucket).
 //
 // Keys: a media id for a whole file, and "<id>.<n>" for part n of a file in parts.
+//
+// A second, cheaper bucket can hold files nobody has opened for a while (lib/server/cold-media.ts): COLD_BUCKET, with
+// COLD_ENDPOINT, COLD_REGION and its keys, on any S3-compatible service (Backblaze B2 is a third of R2's price per GB and
+// lets three times what it stores be downloaded free each month). A read looks in the main store first and then there, so
+// a file reads the same wherever it is; a delete removes it from both.
 
 const setting = (process.env.PARLEY_BLOB_STORE ?? "disk").trim().toLowerCase();
 if (setting !== "disk" && setting !== "r2") throw new Error(`PARLEY_BLOB_STORE must be "disk" or "r2", not "${setting}"`);
@@ -44,6 +49,9 @@ function locate(key: string): string {
 // ---- R2 -------------------------------------------------------------------------------------------------------------
 
 type R2 = { client: S3Client; bucket: string };
+// PARLEY_S3_PATH_STYLE=1 puts the bucket in the path instead of the host name, for an S3 stand-in on a plain address
+// (the tests use one). R2 and B2 take either.
+const pathStyle = process.env.PARLEY_S3_PATH_STYLE?.trim() === "1";
 function r2(): R2 {
   const g = globalThis as typeof globalThis & { __parleyR2?: R2 };
   if (!g.__parleyR2) {
@@ -57,6 +65,7 @@ function r2(): R2 {
       client: new S3Client({
         region: "auto",
         endpoint: need("R2_ENDPOINT"),
+        forcePathStyle: pathStyle,
         credentials: { accessKeyId: need("R2_ACCESS_KEY_ID"), secretAccessKey: need("R2_SECRET_ACCESS_KEY") },
       }),
     };
@@ -64,14 +73,40 @@ function r2(): R2 {
   return g.__parleyR2;
 }
 
+// The cold bucket, or null when none is set. All four settings or none: half a setup is an error, not a quiet "none".
+function cold(): R2 | null {
+  const g = globalThis as typeof globalThis & { __parleyCold?: R2 | null };
+  if (g.__parleyCold === undefined) {
+    const names = ["COLD_BUCKET", "COLD_ENDPOINT", "COLD_ACCESS_KEY_ID", "COLD_SECRET_ACCESS_KEY"] as const;
+    const values = names.map((n) => process.env[n]?.trim() ?? "");
+    if (values.every((v) => !v)) g.__parleyCold = null;
+    else {
+      const missing = names.filter((_, i) => !values[i]);
+      if (missing.length) throw new Error(`${missing.join(", ")} not set (a cold bucket needs COLD_BUCKET, COLD_ENDPOINT and its keys)`);
+      g.__parleyCold = {
+        bucket: values[0],
+        client: new S3Client({
+          region: process.env.COLD_REGION?.trim() || "auto",
+          endpoint: values[1],
+          forcePathStyle: pathStyle,
+          credentials: { accessKeyId: values[2], secretAccessKey: values[3] },
+        }),
+      };
+    }
+  }
+  return g.__parleyCold;
+}
+
+export const hasColdStore = (): boolean => cold() !== null;
+
 function httpStatus(err: unknown): number | undefined {
   return (err as { $metadata?: { httpStatusCode?: number } }).$metadata?.httpStatusCode;
 }
 
 // Writes an object. With onlyIfAbsent, R2 refuses (412) when the key already holds an object, and this returns false.
-async function r2Put(key: string, data: Uint8Array, onlyIfAbsent: boolean): Promise<boolean> {
+async function r2Put(key: string, data: Uint8Array, onlyIfAbsent: boolean, store: R2 = r2()): Promise<boolean> {
   checkKey(key);
-  const { client, bucket } = r2();
+  const { client, bucket } = store;
   try {
     await client.send(
       new PutObjectCommand({
@@ -91,9 +126,9 @@ async function r2Put(key: string, data: Uint8Array, onlyIfAbsent: boolean): Prom
 }
 
 // Reads a whole object, or one byte range of it (inclusive), or null when there is none.
-async function r2Get(key: string, range?: { start: number; end: number }): Promise<Uint8Array | null> {
+async function r2Get(key: string, range?: { start: number; end: number }, store: R2 = r2()): Promise<Uint8Array | null> {
   checkKey(key);
-  const { client, bucket } = r2();
+  const { client, bucket } = store;
   try {
     const res = await client.send(
       new GetObjectCommand({ Bucket: bucket, Key: key, Range: range ? `bytes=${range.start}-${range.end}` : undefined }),
@@ -190,6 +225,14 @@ export async function putBlob(key: string, data: Uint8Array): Promise<void> {
   await diskPut(key, data);
 }
 
+// Stores bytes that are rarely read from the start (old messages, lib/server/archive.ts): in the cold bucket when there is one,
+// otherwise in the main store. Read and deleted like any other blob.
+export async function putColdBlob(key: string, data: Uint8Array): Promise<void> {
+  const store = cold();
+  if (store) await r2Put(key, data, false, store);
+  else await putBlob(key, data);
+}
+
 // Stores the bytes only if nothing is stored under the key yet. False when something already is, and then nothing changes.
 export async function createBlob(key: string, data: Uint8Array): Promise<boolean> {
   if (BACKEND === "r2") return r2Put(key, data, true);
@@ -198,18 +241,32 @@ export async function createBlob(key: string, data: Uint8Array): Promise<boolean
 
 // The whole of a stored blob, or null when there is none.
 export async function readBlob(key: string): Promise<Uint8Array | null> {
-  if (BACKEND === "r2") return r2Get(key);
-  return diskRead(key);
+  const hot = await readHot(key);
+  if (hot) return hot;
+  const store = cold();
+  return store ? r2Get(key, undefined, store) : null;
 }
 
 // The bytes from start to end (inclusive) of a stored blob, or null when there is none.
 export async function readBlobRange(key: string, start: number, end: number): Promise<Uint8Array | null> {
-  if (BACKEND === "r2") return r2Get(key, { start, end });
-  return diskReadRange(key, start, end);
+  const hot = BACKEND === "r2" ? await r2Get(key, { start, end }) : await diskReadRange(key, start, end);
+  if (hot) return hot;
+  const store = cold();
+  return store ? r2Get(key, { start, end }, store) : null;
 }
 
-// Removes a blob. Removing one that is already gone is not an error.
+// Removes a blob, from the cold bucket too. Removing one that is already gone is not an error.
 export async function deleteBlob(key: string): Promise<void> {
+  await deleteHot(key);
+  const store = cold();
+  if (store) await store.client.send(new DeleteObjectCommand({ Bucket: store.bucket, Key: key }));
+}
+
+function readHot(key: string): Promise<Uint8Array | null> {
+  return BACKEND === "r2" ? r2Get(key) : diskRead(key);
+}
+
+async function deleteHot(key: string): Promise<void> {
   if (BACKEND === "r2") {
     checkKey(key);
     const { client, bucket } = r2();
@@ -217,6 +274,32 @@ export async function deleteBlob(key: string): Promise<void> {
     return;
   }
   await fs.rm(locate(key), { force: true });
+}
+
+async function coldHas(key: string, store: R2): Promise<boolean> {
+  checkKey(key);
+  try {
+    await store.client.send(new HeadObjectCommand({ Bucket: store.bucket, Key: key }));
+    return true;
+  } catch (err) {
+    if (httpStatus(err) === 404 || (err as { name?: string }).name === "NotFound") return false;
+    throw err;
+  }
+}
+
+// Moves blobs from the main store to the cold bucket: each is written there first and taken out of the main store only
+// after, so a failure part way leaves every blob readable from one place or the other. False when there is no cold
+// bucket, or when a blob is in neither place (nothing is taken out then).
+export async function moveToCold(keys: readonly string[]): Promise<boolean> {
+  const store = cold();
+  if (!store) return false;
+  for (const key of keys) {
+    const data = await readHot(key);
+    if (data) await r2Put(key, data, false, store);
+    else if (!(await coldHas(key, store))) return false;
+  }
+  for (const key of keys) await deleteHot(key);
+  return true;
 }
 
 // Moves bytes an older database kept in its own rows out to the blob store, a few rows at a time, and clears them from

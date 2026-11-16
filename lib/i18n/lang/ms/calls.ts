@@ -145,6 +145,7 @@ export const ms: Translation<typeof en> = {
   "waiting.note": "Menjawab akan menamatkan panggilan semasa anda.",
   "waiting.noteJoin": "Menyertai akan menamatkan panggilan semasa anda.",
   "start.call": "Panggil",
+  "start.more": "Lebih banyak cara untuk memanggil",
   "start.join": "Sertai panggilan",
   "start.select": "Pilih orang",
   "start.sendLink": "Hantar pautan panggilan",

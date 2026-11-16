@@ -22,18 +22,22 @@ import type { AlbumItem, Chat, Id, LiveDest, MediaQuality, Message, Meta, User }
 import type { TypingKind } from "@/lib/protocol";
 import { quoteOf } from "@/lib/private-reply";
 import { EVERYONE, findMentions, isVideoNote } from "@/lib/message-meta";
+import { loadNamePinyin, namePinyinReady, rankNames } from "@/lib/name-match";
+import { slowStep } from "@/lib/slow-mode";
 import { useApp, type SendInput, type UploadJob } from "./provider";
 import { PollSheet, SearchField, useDirectory, useFileInput } from "./pickers";
 import { EmojiPanel } from "./emoji-panel";
 import { EventSheet } from "./event-sheet";
-import { LocationSheet } from "./location-sheet";
+import { LocationSheet, warmLocation } from "./location-sheet";
 import { useTooltip } from "./tooltip";
 import { useEventReminder } from "./reminders";
 import { ScheduleMessageSheet } from "./schedule";
 import { DraftTranslateSheet } from "./draft-translate";
 import { ScheduledBar } from "./scheduled-bar";
+import { useSendGuard } from "./send-guard";
+import { SlowCountdown } from "./slow-countdown";
 import { captionOf, previewBody, quoteThumb } from "./messages";
-import { EASE, fade, Avatar, Button, Sheet, spring, useIsDesktop, useLayer, useMounted } from "./ui";
+import { EASE, fade, Avatar, Button, Sheet, spring, useFinePointer, useIsDesktop, useIsSplit, useLayer, useMounted, VideoNoteIcon } from "./ui";
 import type { EditedPhoto, PhotoEditorError } from "./photo-editor";
 import { VideoSend } from "./video-send";
 import { rememberLiveShare } from "./live-location";
@@ -45,7 +49,7 @@ import { stripPhotoMetadata } from "@/lib/media/strip-metadata";
 import { compressVideo } from "@/lib/media/video-compress";
 
 // Every file in a message is encrypted before it goes up (lib/e2e/media.ts).
-const uploadMessageBlob = (id: string, blob: Blob, opts: Parameters<typeof uploadBlobRaw>[2] = {}) => uploadBlobRaw(id, blob, { ...opts, encrypt: true });
+const uploadMessageBlob = (id: string, blob: Blob, opts: Parameters<typeof uploadBlobRaw>[2] = {}) => uploadBlobRaw(id, blob, { ...opts, encrypt: true, forMessage: true });
 import { HoldBar, LockPill, LockedBar, ReviewBar, SendVoiceButton, useVoiceRecorder, type VoiceNote } from "./voice-recorder";
 import { RecordFace, VideoLockedBar, VideoNoteStage, setRecordMode, useRecordMode, useVideoNoteRecorder, type VideoNoteTake } from "./video-note-recorder";
 import { useI18n } from "./i18n";
@@ -100,7 +104,7 @@ function liveFrom(ms: number): { until: number; at: number } {
 interface AttachItem {
   key: string;
   label: string;
-  icon: LucideIcon;
+  icon: LucideIcon | typeof VideoNoteIcon;
   run: () => void;
 }
 
@@ -112,6 +116,7 @@ const DocScanner = dynamic(() => import("./doc-scanner").then((m) => m.DocScanne
 const ATTACH_TONES: Record<string, string> = {
   gallery: "#2f6feb",
   camera: "#e0366f",
+  videoNote: "#b4308f",
   location: "#1d9a57",
   contact: "#0a8fc2",
   document: "#6e52e0",
@@ -257,6 +262,8 @@ function placeCaret(ref: { current: number | null }, at: number) {
 interface Props {
   chat: Chat;
   replyTo: Message | null;
+  // A reply to one photo of an album: which one (Meta.replyItem).
+  replyPart?: number;
   onCancelReply: () => void;
   editing: Message | null;
   onCancelEdit: () => void;
@@ -274,10 +281,10 @@ const NOTE_HOLD_DELAY = 180;
 const PANEL_CARD = "menu-surface";
 // The + turns into a × as its menu opens, on a spring with a little life.
 const TURN = { type: "spring", visualDuration: 0.3, bounce: 0.32 } as const;
-// The emoji panel, once opened in this visit, is built ahead in every chat after (on a quiet moment), so it opens at once.
+// The emoji panel is built ahead in every chat (on a quiet moment), so it opens at once; sooner once used in this visit.
 let emojiUsed = false;
 
-export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, broadcast }: Props) {
+export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onCancelEdit, broadcast }: Props) {
   "use memo";
   const { state, act, send, sendWithUpload, scheduleSend, toast, notifyTyping } = useApp();
   const remindEvent = useEventReminder();
@@ -287,7 +294,12 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
   // A reply to a message in this chat points at it. One to a message in another chat (Message privately) carries a copy.
   const reply = replyTo && replyTo.chatId === chat.id ? replyTo.id : null;
   const quote = replyTo && replyTo.chatId !== chat.id ? quoteOf(replyTo) : null;
-  const withQuote = (input: SendInput): SendInput => (quote ? { ...input, meta: { ...(input.meta ?? {}), quote } } : input);
+  // A reply to one photo of an album says which (Meta.replyItem), so its quote shows that photo.
+  const withQuote = (input: SendInput): SendInput => {
+    let out = quote ? { ...input, meta: { ...(input.meta ?? {}), quote } } : input;
+    if (replyPart !== undefined && reply && out.replyToId === reply) out = { ...out, meta: { ...(out.meta ?? {}), replyItem: replyPart } };
+    return out;
+  };
   // Everything sent from here flies into the chat from where it was sent (lib/send-flight.ts): words from the box (armed
   // in submit), the rest from the preview, tile or bar it left from, else from the box.
   // Every send from here is felt as a light tap (lib/haptics.ts). A voice or video message is felt as its recording stops.
@@ -306,6 +318,13 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
     [broadcast, notifyTyping, chat.id],
   );
   const desktop = useIsDesktop();
+  // The quiet voice-or-video switch beside the record button is for a mouse on a wide screen. A finger switches with a tap
+  // on the record button itself, as in WhatsApp, so a phone's box keeps that room for words; a mouse in a narrow window
+  // finds Video message in the + menu instead.
+  const finePointer = useFinePointer();
+  const split = useIsSplit();
+  const recordSwitch = desktop && split && finePointer && !broadcast;
+  const guard = useSendGuard(chat);
   const [text, setText] = useState(chat.draft);
   // The saved copy is opened after the first render (lib/e2e/flow.ts), so a draft can arrive after the box opened, and a draft
   // can be cleared elsewhere (a message sent from another device, or resent after a reload). The box follows the chat's draft
@@ -321,6 +340,10 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
   }, [chat.draft]);
   // One popover at a time over the box: emoji (with GIFs and stickers), or the attach menu.
   const [panel, setPanel] = useState<null | "emoji" | "attach">(null);
+  // The attach menu opening is the moment to start finding where you are, so Location opens on a spot (location-sheet.tsx).
+  useEffect(() => {
+    if (panel === "attach") warmLocation();
+  }, [panel]);
   // The dock's two icon-only buttons say what they do on hover or focus, above them (tooltip.tsx).
   const attachTip = useTooltip(panel === "attach" ? t("thread.composer.closeAttach") : t("thread.composer.attach"), "top");
   const emojiTip = useTooltip(panel === "emoji" && !desktop ? t("thread.composer.keyboard") : t("thread.composer.emoji"), "top");
@@ -363,17 +386,36 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
   const [hint, setHint] = useState<string | null>(null);
   const taRef = useRef<HTMLTextAreaElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
+  // How tall the message box is, as it grows with the words or a reply above it: the chat list's pull tab (chats-frame.tsx)
+  // keeps clear of it by that much.
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el) return;
+    const root = document.documentElement;
+    const ro = new ResizeObserver(() => root.style.setProperty("--composer-h", `${Math.round(el.offsetHeight)}px`));
+    ro.observe(el);
+    return () => {
+      ro.disconnect();
+      root.style.removeProperty("--composer-h");
+    };
+  }, []);
   // The emoji panel stays built once it has been opened (it is heavy to build), and shows and hides in place.
   const emojiRef = useRef<HTMLDivElement | null>(null);
   const attachRef = useRef<HTMLDivElement | null>(null);
   const [emojiBuilt, setEmojiBuilt] = useState(false);
   if (panel === "emoji" && !emojiBuilt) setEmojiBuilt(true);
+  // Built ahead, hidden, once the chat has settled, so even the first opening is only the move and not the build (which
+  // made the first one stutter). Sooner in a visit where it has been used already.
   useEffect(() => {
-    if (!emojiUsed || emojiBuilt) return;
+    if (emojiBuilt) return;
     const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 600));
     const cancel = window.cancelIdleCallback ?? window.clearTimeout;
-    const id = idle(() => setEmojiBuilt(true));
-    return () => cancel(id);
+    let id = 0;
+    const wait = window.setTimeout(() => (id = idle(() => setEmojiBuilt(true), { timeout: 3000 })), emojiUsed ? 0 : 1500);
+    return () => {
+      window.clearTimeout(wait);
+      if (id) cancel(id);
+    };
   }, [emojiBuilt]);
   useEffect(() => {
     if (panel === "emoji") emojiUsed = true;
@@ -732,31 +774,46 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
 
   // ----- Words -----
 
+  // Set once the Chinese-name tables have loaded, so the suggestion is ranked again with them (lib/name-match.ts).
+  const [, setNamesReady] = useState(false);
+
   // An "@" at the start of a word, with the caret after it, opens the list of people in the group.
   const detectMention = (value: string, caret: number | null) => {
     if (!isGroup || caret === null) return setMention(null);
     const match = /(^|\s)@([^\s@]{0,32})$/.exec(value.slice(0, caret));
     if (!match) return setMention(null);
+    // The pinyin tables (about a megabyte) load the first time "@" is typed in a group, not before.
+    if (!namePinyinReady()) void loadNamePinyin().then(() => setNamesReady(true));
     const next = { start: caret - match[2].length - 1, query: match[2] };
     if (mention?.query === next.query && mention.start === next.start) return;
     setMentionIndex(0);
     setMention(next);
   };
 
+  // The "@" list. Nothing typed after it lists the member tags, the people and, for admins, everyone. Once a name is typed
+  // it suggests the one tag, person or "everyone" that fits best (lib/name-match.ts: the name, the handle, the Chinese
+  // characters and their pinyin, and "all" for everyone). A tie or a weak fit suggests nothing rather than guess.
   const mentionOptions: { id: string; name: string; sub: string; user?: User }[] = (() => {
     if (!mention) return [];
-    const q = mention.query.toLowerCase();
-    const people = members
-      .filter((u) => !q || u.name.toLowerCase().split(/\s+/).some((w) => w.startsWith(q)) || u.name.toLowerCase().startsWith(q) || u.handle.startsWith(q))
+    const people = [...members]
       .sort((a, b) => a.name.localeCompare(b.name))
       .map((u) => ({ id: u.id, name: u.name, sub: `@${u.handle}`, user: u }));
-    const all = isAdmin && EVERYONE.startsWith(q) ? [{ id: EVERYONE, name: EVERYONE, sub: t("thread.mention.everyone") }] : [];
     // Member tags: one mention reaches everyone with the tag.
     const tagged = [...tagGroups.values()]
-      .filter((g) => !q || g.tag.toLowerCase().split(/\s+/).some((w) => w.startsWith(q)) || g.tag.toLowerCase().startsWith(q))
       .sort((a, b) => a.tag.localeCompare(b.tag))
       .map((g) => ({ id: `tag:${g.tag}`, name: g.tag, sub: t("thread.mention.tag", { count: g.ids.length }) }));
-    return [...tagged, ...people, ...all].slice(0, 30);
+    const all = isAdmin ? [{ id: EVERYONE, name: EVERYONE, sub: t("thread.mention.everyone") }] : [];
+    const options = [...tagged, ...people, ...all];
+    if (!mention.query) return options.slice(0, 30);
+    const names = [
+      ...people.map((p) => ({ id: p.id, name: p.name })),
+      ...people.map((p) => ({ id: p.id, name: p.user.handle })),
+      ...tagged.map((g) => ({ id: g.id, name: g.name })),
+      // Both words a mention of everyone can be written as (lib/message-meta.ts EVERYONE_WORDS).
+      ...(isAdmin ? [{ id: EVERYONE, name: "everyone" }, { id: EVERYONE, name: "all" }] : []),
+    ];
+    const best = rankNames(mention.query, names)[0];
+    return best ? options.filter((o) => o.id === best.id) : [];
   })();
   const mentionOpen = !!mention && mentionOptions.length > 0;
   const activeMention = mentionOpen ? mentionOptions[Math.min(mentionIndex, mentionOptions.length - 1)] : null;
@@ -803,9 +860,25 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
 
   // The @ mentions in a group's words, as a message carries them (none outside a group).
   const mentionsFor = (body: string) => {
-    const found = isGroup ? findMentions(body, members, isAdmin, tagGroups) : { mentions: [], mentionAll: false };
-    return found.mentions.length || found.mentionAll ? { ...(found.mentions.length ? { mentions: found.mentions } : {}), ...(found.mentionAll ? { mentionAll: true } : {}) } : undefined;
+    const found = isGroup ? findMentions(body, members, isAdmin, tagGroups) : { mentions: [], mentionAll: false, mentionRole: false };
+    if (!found.mentions.length && !found.mentionAll) return undefined;
+    return {
+      ...(found.mentions.length ? { mentions: found.mentions } : {}),
+      ...(found.mentionAll ? { mentionAll: true } : {}),
+      ...(found.mentionRole ? { mentionRole: true } : {}),
+    };
   };
+
+  // Slow mode (a group's, for everyone but its admins): the wait it sets, and when this person last sent here. Only the
+  // newest 200 messages are looked at, which is enough to find their own last one.
+  const slowSeconds = isGroup && !isAdmin ? slowStep(chat.slowSeconds) : 0;
+  const lastSentAt = useMemo(() => {
+    const list = state.messages[chat.id] ?? [];
+    for (let i = list.length - 1; i >= 0 && i >= list.length - 200; i--) if (list[i].senderId === state.me.id) return list[i].createdAt;
+    return 0;
+  }, [state.messages, chat.id, state.me.id]);
+  // Whether the countdown above the box is running: the send waits for it (SlowCountdown reports each change).
+  const [slowWaiting, setSlowWaiting] = useState(false);
 
   // ----- Quick replies: a business's saved answers, listed by "/" at the start of the box -----
 
@@ -824,9 +897,14 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
     if (ask) requestAnimationFrame(() => taRef.current?.focus({ preventScroll: true }));
   }, [ask]);
 
-  const submit = () => {
+  // `checked`: the person has seen the private-number check (send-guard.tsx) and chose Send anyway.
+  const submit = (checked = false) => {
     const body = text.trim();
     if (!body) return;
+    // Slow mode: the countdown above the box says how long to wait, and the words stay in the box until then.
+    if (!editing && slowWaiting) return;
+    // A card number, a one-time code, a password or an ID number asks first, and stays in the box until then.
+    if (!editing && !checked && guard.check(body, () => submit(true))) return;
     typingNow(null);
     if (editing) {
       // The box goes back to the unsent words it held before the edit (see above).
@@ -1407,6 +1485,19 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
   const allItems: AttachItem[] = [
     { key: "gallery", label: t("media.attach.gallery"), icon: Images, run: () => gallery.open() },
     { key: "camera", label: t("media.attach.camera"), icon: Camera, run: () => camera.open() },
+    ...(!broadcast && finePointer && !recordSwitch
+      ? [
+          {
+            key: "videoNote",
+            label: t("thread.preview.videoNote"),
+            icon: VideoNoteIcon,
+            run: () => {
+              setFocusSend(true);
+              beginNote("locked");
+            },
+          },
+        ]
+      : []),
     { key: "location", label: t("thread.preview.location"), icon: MapPin, run: () => setSheet("location") },
     { key: "contact", label: t("thread.preview.contact"), icon: Contact, run: () => setSheet("contact") },
     { key: "document", label: t("thread.preview.document"), icon: FileText, run: () => void pickDocument() },
@@ -1470,6 +1561,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
           if (!f) return;
           if (!f.type.startsWith("image/") && !f.type.startsWith("video/")) return toast(t("errors.media.choosePhoto"));
           if (f.size > MAX_UPLOAD_BYTES) return toast(t("errors.media.fileTooBig", { size: sizeLimit }));
+          setPanel(null);
           setStickerPhoto(f);
         }}
       />
@@ -1485,6 +1577,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
           if (!f) return;
           if (!f.type.startsWith("video/")) return toast(t("errors.media.videoUnreadable"));
           if (f.size > MAX_UPLOAD_BYTES) return toast(t("errors.media.videoTooBig", { size: sizeLimit }));
+          setPanel(null);
           setGifVideo(f);
         }}
       />
@@ -1547,7 +1640,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
               const target = (editing ?? replyTo) as Message;
               const own = target.senderId === state.me.id;
               const hue = own ? state.me.hue : (state.users[target.senderId]?.hue ?? 0);
-              const thumb = editing ? null : quoteThumb(target);
+              const thumb = editing ? null : quoteThumb(target, replyPart);
               return (
                 <div className="glass-strong mb-2 flex items-center gap-3 overflow-hidden rounded-2xl py-2 ps-3 pe-2" style={{ "--nh": hue } as CSSProperties}>
                   <span className="h-10 w-[3px] shrink-0 rounded-full" style={{ background: editing ? "var(--dusk)" : hueGradient(hue) }} />
@@ -1625,6 +1718,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
       {/* The dock: the attach button, the message pill, and the menus that open from them. It is its own layer above
           the scheduled list and the reply bar, so a menu opening from it covers them rather than hiding behind them. */}
       <div data-composer-dock className="relative z-20">
+        {slowSeconds > 0 && <SlowCountdown lastAt={lastSentAt} seconds={slowSeconds} onWaiting={setSlowWaiting} />}
         <AnimatePresence>
           {mentionOpen && (
             <motion.div
@@ -1697,8 +1791,8 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
             />
           )}
           {panel === "attach" && (
-            // Out of the +: the card grows from the button and the tiles fly out of it to their places; closing sends
-            // them all back in.
+            // Out of the +: the menu scales up from the button with its tiles rising in just behind (morph-panel.tsx);
+            // closing shrinks it back towards the button.
             <MorphPanel
               key="attach"
               ref={attachRef}
@@ -1767,7 +1861,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
         </AnimatePresence>
         {emojiBuilt && (
           // Out of the emoji button, the same way the + menu comes out of the +, floating over the chat (which stays
-          // where it is). It stays built once opened, so opening it again is only the move.
+          // where it is). It stays built once opened, so opening it again is only the move, on the compositor.
           <MorphPanel
             ref={emojiRef}
             open={emojiOpen}
@@ -1781,10 +1875,9 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
                 surface={false}
                 onPick={insertEmoji}
                 onSticker={broadcast ? undefined : sendSticker}
-                onCreateSticker={() => {
-                  setPanel(null);
-                  stickerInput.current?.click();
-                }}
+                // The panel stays while a photo or video is picked, and goes once one is: a picker closed without one
+                // leaves it where it was.
+                onCreateSticker={() => stickerInput.current?.click()}
                 onSharePack={
                   broadcast
                     ? undefined
@@ -1794,10 +1887,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
                       }
                 }
                 onGif={sendGif}
-                onMakeGif={() => {
-                  setPanel(null);
-                  gifInput.current?.click();
-                }}
+                onMakeGif={() => gifInput.current?.click()}
               />
             </div>
           </MorphPanel>
@@ -1968,10 +2058,11 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
                   dir="auto"
                   className="max-h-[168px] min-h-10 min-w-0 flex-1 resize-none [field-sizing:content] bg-transparent px-1 py-[9px] text-start text-[0.96875rem] leading-[22px] outline-none placeholder:text-muted-foreground"
                 />
-                {/* On a computer a click on the record button records, so switching between voice and video messages is
-                    this quiet button beside it, showing the other kind. (On a phone a tap on the record button switches.) */}
-                <AnimatePresence initial={false}>
-                  {desktop && !broadcast && !hasWords && (
+                {/* With a mouse a click on the record button records, so switching between voice and video messages is
+                    this quiet button beside it, showing the other kind (on a wide screen only: recordSwitch). On a phone a
+                    tap on the record button switches, and the box keeps the room. */}
+                <AnimatePresence initial={false} mode="popLayout">
+                  {recordSwitch && !hasWords && (
                     <motion.button
                       key="record-switch"
                       type="button"
@@ -1992,7 +2083,8 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
                 </AnimatePresence>
                 {/* The camera, one tap away in an empty box on a phone, as in WhatsApp and Messages. It steps aside
                     while there are words, for the send button's sake. */}
-                <AnimatePresence initial={false}>
+                {/* Leaving or coming back, the camera takes no room while it fades, so nothing beside it slides (popLayout). */}
+                <AnimatePresence initial={false} mode="popLayout">
                   {!desktop && !hasWords && (
                     <motion.button
                       key="camera"
@@ -2015,7 +2107,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
             )}
             <AnimatePresence>{holding && (recState.phase === "recording" || noteState.phase === "recording") && <LockPill key="lock" dragY={dragY} />}</AnimatePresence>
             {/* Translates the words in the box before they go (draft-translate.tsx). Only while there are words to send. */}
-            <AnimatePresence initial={false}>
+            <AnimatePresence initial={false} mode="popLayout">
               {hasWords && !editing && !reviewing && !lockedRec && !noteLocked && (
                 <motion.button
                   key="translate"
@@ -2047,7 +2139,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
                   type="button"
                   aria-label={editing ? t("thread.composer.saveEdit") : t("thread.composer.send")}
                   onMouseDown={(e) => desktop && e.preventDefault()}
-                  onClick={submit}
+                  onClick={() => submit()}
                   initial={{ scale: 0.5, opacity: 0, rotate: -45 }}
                   animate={{ scale: 1, opacity: 1, rotate: 0 }}
                   exit={{ scale: 0.5, opacity: 0, rotate: 30 }}
@@ -2114,6 +2206,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
           }}
         />
       )}
+      {guard.sheet}
       <ScheduleMessageSheet open={sheet === "schedule"} words={text.trim()} online={chat.kind === "direct"} onClose={() => setSheet(null)} onSchedule={scheduleLater} />
       <DraftTranslateSheet
         open={sheet === "translate"}
@@ -2531,7 +2624,8 @@ function ShareContactSheet({ open, onClose, onSend }: { open: boolean; onClose: 
   return (
     <Sheet open={open} onClose={close} title={t("thread.contactSheet.title")}>
       <div className="flex min-h-full flex-col">
-        <div className="sticky top-0 z-10 bg-[color-mix(in_oklab,var(--card)_86%,transparent)] px-5 pt-0.5 pb-3 backdrop-blur-xl">
+        {/* The search sits straight under the title, on the sheet itself: no band of its own round it. */}
+        <div className="px-5 pb-3">
           <SearchField value={q} onChange={setQ} placeholder={t("thread.contactSheet.search")} />
           <AnimatePresence initial={false}>
             {picked.length > 0 && (
@@ -2583,7 +2677,6 @@ function ShareContactSheet({ open, onClose, onSend }: { open: boolean; onClose: 
               reset();
             }}
           >
-            <Send size={16} className="rtl:-scale-x-100" />
             {picked.length ? t("thread.contactSheet.send", { count: picked.length }) : t("thread.contactSheet.pick")}
           </Button>
         </div>

@@ -1,9 +1,12 @@
 #!/usr/bin/env bash
-# One-time setup of a Parley server on a fresh Ubuntu 24.04 VM with a public IPv4 address (Akamai/Linode in Mumbai, see
-# HANDOFF.md). The database is a managed PostgreSQL service, not this VM, so the first run needs its connection string.
-# deploy.sh runs it as root from the unpacked repository:
+# One-time setup of a Parley server on a fresh Ubuntu 24.04 VM with a public IPv4 address (Contabo in Mumbai, see
+# HANDOFF.md section 3; any provider works). The database is on its own server (deploy/db/postgres.sh) or a managed
+# service, not this VM, so the first run needs its connection string. deploy.sh runs it as root from the unpacked repository:
 #   sudo PARLEY_DOMAIN=chat.example.com PARLEY_PUBLIC_IP=203.0.113.10 DATABASE_URL='postgres://...?sslmode=require' \
 #     bash deploy/vm/bootstrap.sh
+# With PARLEY_TURN=1 it also runs a TURN relay (coturn) on this VM, for the calls that can't connect directly (about one in
+# five, behind strict mobile or office networks), and points Parley at it. Bandwidth on this VM is not metered, so relayed
+# calls cost nothing extra here; a metered TURN service would bill each relayed GB.
 # Running it again is safe: each step checks what is already there before it changes anything.
 set -euo pipefail
 
@@ -118,6 +121,60 @@ caddy validate --config /etc/caddy/Caddyfile
 systemctl enable --now caddy
 systemctl reload caddy
 
+if [ "${PARLEY_TURN:-0}" = 1 ]; then
+  step "TURN relay (coturn) for calls that can't connect directly"
+  apt-get install -y --no-install-recommends coturn
+  if [ ! -s /etc/parley/turn.secret ]; then
+    openssl rand -hex 32 > /etc/parley/turn.secret
+    chown root:parley /etc/parley/turn.secret
+    chmod 0640 /etc/parley/turn.secret
+  fi
+  turn_secret="$(cat /etc/parley/turn.secret)"
+  # Parley signs a credential for each person that runs out within the hour (app/actions.ts, iceServers); coturn checks
+  # it with the same secret. The relay never reaches private or local addresses, so it can't be used to probe this network.
+  cat > /etc/turnserver.conf <<CONF
+listening-port=3478
+listening-ip=0.0.0.0
+external-ip=$PARLEY_PUBLIC_IP
+relay-ip=$PARLEY_PUBLIC_IP
+min-port=49152
+max-port=49999
+realm=$PARLEY_DOMAIN
+use-auth-secret
+static-auth-secret=$turn_secret
+fingerprint
+no-cli
+no-tls
+no-dtls
+no-multicast-peers
+stale-nonce=600
+user-quota=12
+total-quota=1200
+max-bps=1500000
+denied-peer-ip=0.0.0.0-0.255.255.255
+denied-peer-ip=10.0.0.0-10.255.255.255
+denied-peer-ip=100.64.0.0-100.127.255.255
+denied-peer-ip=127.0.0.0-127.255.255.255
+denied-peer-ip=169.254.0.0-169.254.255.255
+denied-peer-ip=172.16.0.0-172.31.255.255
+denied-peer-ip=192.168.0.0-192.168.255.255
+denied-peer-ip=::1
+denied-peer-ip=fc00::-fdff:ffff:ffff:ffff:ffff:ffff:ffff:ffff
+denied-peer-ip=fe80::-febf:ffff:ffff:ffff:ffff:ffff:ffff:ffff
+simple-log
+log-file=/var/log/turnserver.log
+CONF
+  sed -i 's/^#\?TURNSERVER_ENABLED=.*/TURNSERVER_ENABLED=1/' /etc/default/coturn 2>/dev/null || true
+  systemctl enable coturn
+  systemctl restart coturn
+  turn_urls="turn:$PARLEY_DOMAIN:3478?transport=udp,turn:$PARLEY_DOMAIN:3478?transport=tcp"
+  for kv in "PARLEY_TURN_URLS=$turn_urls" "PARLEY_TURN_SECRET=$turn_secret"; do
+    key="${kv%%=*}"
+    sed -i "/^#\? *$key=/d" /etc/parley/parley.env
+    echo "$kv" >> /etc/parley/parley.env
+  done
+fi
+
 step "Firewall: web (TCP 80 and 443), HTTP/3 (UDP 443), and call media (TCP and UDP 40000-40999)"
 # Ubuntu's image ends the INPUT chain with a REJECT rule, so each port is inserted above it.
 open_port() {
@@ -136,8 +193,14 @@ open_port tcp 443
 open_port udp 443
 open_port tcp 40000:40999
 open_port udp 40000:40999
+if [ "${PARLEY_TURN:-0}" = 1 ]; then
+  open_port udp 3478
+  open_port tcp 3478
+  open_port udp 49152:49999
+fi
 netfilter-persistent save
 
 step "Done"
 echo "Next: deploy.sh uploads the code, builds it on this VM and starts Parley."
-echo "The database keeps its own backups (the managed service's point-in-time restore). Files are in R2. See HANDOFF.md."
+echo "Backups: the database server ships its own to the bucket (deploy/db/postgres.sh), or the managed service keeps them."
+echo "Files are in R2. See HANDOFF.md, section 3."

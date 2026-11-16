@@ -202,7 +202,6 @@ export function RemindMessageSheet({ message, onClose }: { message: Message | nu
           <Trash2 size={17} aria-hidden /> {t("chats.reminder.remove")}
         </button>
       )}
-      <p className="mt-3 px-1 text-[12.5px] leading-snug text-muted-foreground">{t("chats.reminder.note")}</p>
     </PickerSheet>
   );
 }
@@ -311,7 +310,6 @@ export function EventReminderSheet({ message, onClose }: { message: Message | nu
           </button>
         </li>
       </ul>
-      <p className="mt-3 px-1 text-[12.5px] leading-snug text-muted-foreground">{t("chats.reminder.note")}</p>
     </PickerSheet>
   );
 }

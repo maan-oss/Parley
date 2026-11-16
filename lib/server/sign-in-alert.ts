@@ -8,17 +8,21 @@ import { t } from "../i18n";
 import { parseLang } from "../i18n/languages";
 import { sessionEnded, type SessionKind } from "../session-policy";
 
-export async function alertNewSignIn(userId: string, sessionId: string, device: string): Promise<void> {
+export async function alertNewSignIn(userId: string, sessionId: string, device: string, ip: string | null): Promise<void> {
   try {
-    const others = await all<{ created_at: number; kind: SessionKind }>("SELECT created_at, kind FROM sessions WHERE user_id = ? AND id <> ?", [userId, sessionId]);
+    const others = await all<{ created_at: number; last_seen: number; kind: SessionKind; ip: string | null }>("SELECT created_at, last_seen, kind, ip FROM sessions WHERE user_id = ? AND id <> ?", [userId, sessionId]);
     // A session that has run out is not another device (lookupSession keeps its row until its browser comes back).
-    if (!others.some((o) => !sessionEnded(o.kind, o.created_at))) return;
+    if (!others.some((o) => !sessionEnded(o.kind, o.created_at, Date.now(), o.last_seen))) return;
     const doc = await readDoc(userId);
     if (!doc || doc.settings.securityAlerts === false) return;
     const lang = parseLang(doc.settings.language);
+    // An address is unfamiliar when the account has been signed in from other addresses and not from this one. Sessions without
+    // an address (made before addresses were kept, or with none sent) count for neither.
+    const known = others.map((o) => o.ip).filter((a): a is string => !!a);
+    const unfamiliar = ip !== null && known.length > 0 && !known.includes(ip);
     await pushEvenIfOpen(userId, {
       title: t(lang, "settings.security.alertTitle"),
-      body: t(lang, "settings.security.alertBody", { device }),
+      body: unfamiliar && ip ? t(lang, "settings.security.alertNewAddress", { device, ip }) : t(lang, "settings.security.alertBody", { device: ip ? `${device} · ${ip}` : device }),
       tag: `sign-in-${sessionId}`,
       url: "/settings/devices",
     });

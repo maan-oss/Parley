@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { createPortal } from "react-dom";
-import { useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
 import { Camera, Eye, Film, ImagePlus, Sparkles, Trash2, X, ZoomIn, ZoomOut } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { initials } from "@/lib/format";
@@ -39,9 +39,26 @@ const BANNER_SHARE = 0.9;
 // A sealed photo goes up encrypted in one request (lib/e2e/media.ts), and this browser keeps its key to seal its reference.
 const SEALED_UPLOAD = { encrypt: true, once: true } as const;
 
-interface Picked {
+export interface Picked {
   bmp: ImageBitmap;
   url: string;
+}
+
+// A photo file, read upright for the cropper. Null when the browser can't read it.
+export async function readPicked(file: File): Promise<Picked | null> {
+  try {
+    const bmp = await createImageBitmap(file, { imageOrientation: "from-image" });
+    return { bmp, url: URL.createObjectURL(file) };
+  } catch {
+    return null;
+  }
+}
+
+// What the cropper hands back: its longest side at most, and its largest size. A profile photo and a banner have their own;
+// a chat's background photo is kept at up to 4K.
+export interface CropOutput {
+  side: number;
+  maxBytes: number;
 }
 
 // Whose photo it is. Each has its own words, since languages don't build "View group photo" the same way.
@@ -224,7 +241,7 @@ export function EditablePhoto({
             onClick={openMenu}
             aria-label={t(words.change)}
             title={t(words.change)}
-            className="metal hit-area absolute end-0 bottom-0 grid size-9 place-items-center rounded-full ring-4 ring-background transition-transform duration-fast hover:brightness-110 active:scale-90"
+            className="metal hit-area absolute end-0 bottom-0 grid size-9 place-items-center rounded-full ring-4 ring-background transition-transform duration-fast metal-hover active:scale-90"
           >
             <Camera size={16} strokeWidth={2} />
           </button>
@@ -281,13 +298,46 @@ export function EditablePhoto({
 
 // ----- The editable banner: the wide picture behind a profile, framed at three to one -----
 
-// `seal`: the banner of a sealed profile (lib/e2e/profile.ts), uploaded encrypted, as the photo is.
-export function EditableBanner({ name, hue, banner, onSave, seal = false }: { name: string; hue: number; banner: string; onSave: (src: string) => void; seal?: boolean }) {
+// `seal`: the banner of a sealed profile (lib/e2e/profile.ts), uploaded encrypted, as the photo is. `extra`: more choices for the
+// banner's menu, after its own (a group's colour, for one).
+// `pickRef` lets a control outside the banner (a group's colour sheet) open the photo picker, which leads to the same crop screen.
+// A surface of another shape (a community's cover) gives its own `className` in place of the banner's proportions, its own
+// `background` for the colour with no picture, and `children` drawn over the picture (they let taps through to it).
+export function EditableBanner({
+  name,
+  hue,
+  banner,
+  onSave,
+  seal = false,
+  extra = [],
+  pickRef,
+  className,
+  background = bannerTone,
+  children,
+}: {
+  name: string;
+  hue: number;
+  banner: string;
+  onSave: (src: string) => void;
+  seal?: boolean;
+  extra?: MenuItem[];
+  pickRef?: RefObject<(() => void) | null>;
+  className?: string;
+  background?: (hue: number) => string;
+  children?: ReactNode;
+}) {
   const { toast } = useApp();
   useEffect(() => whenIdle(loadViewer, 3000), []);
   const { t, format, errorText } = useI18n();
   const desktop = useIsDesktop();
   const gallery = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (!pickRef) return;
+    pickRef.current = () => gallery.current?.click();
+    return () => {
+      pickRef.current = null;
+    };
+  }, [pickRef]);
   const camera = useRef<HTMLInputElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const [menu, setMenu] = useState<{ x: number; y: number } | null>(null);
@@ -349,17 +399,19 @@ export function EditableBanner({ name, hue, banner, onSave, seal = false }: { na
           },
         ]
       : []),
+    ...extra,
   ];
 
-  // With no banner, a computer goes straight to the file picker. Otherwise the banner's menu opens.
+  // With no banner, a computer goes straight to the file picker, unless there are more choices (a group's colour) to reach.
+  // Otherwise the banner's menu opens.
   const onBanner = () => {
-    if (desktop && !banner) return gallery.current?.click();
+    if (desktop && !banner && extra.length === 0) return gallery.current?.click();
     const r = trigger.current?.getBoundingClientRect();
     setMenu(r ? { x: r.left + 12, y: r.bottom - 12 } : { x: 0, y: 0 });
   };
 
   return (
-    <div className="relative w-full overflow-hidden rounded-[22px]" style={{ aspectRatio: `${BANNER_ASPECT}` }}>
+    <div className={cn("relative w-full overflow-hidden", className ?? "rounded-[22px]")} style={className ? undefined : { aspectRatio: `${BANNER_ASPECT}` }}>
       <button
         ref={trigger}
         type="button"
@@ -367,13 +419,14 @@ export function EditableBanner({ name, hue, banner, onSave, seal = false }: { na
         aria-label={banner ? t("media.banner.change") : t("media.banner.add")}
         data-banner-trigger
         className="absolute inset-0 block size-full"
-        style={banner ? undefined : { background: bannerTone(hue) }}
+        style={banner ? undefined : { background: background(hue) }}
       >
         {banner && (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={banner} alt="" className="size-full object-cover" />
         )}
       </button>
+      {children}
       <span className="metal pointer-events-none absolute end-3 bottom-3 grid size-9 place-items-center rounded-full">
         <Camera size={16} strokeWidth={2} aria-hidden />
       </span>
@@ -448,7 +501,7 @@ function jpegBytes(dataUrl: string) {
 
 // The frame's part of the picture as a JPEG: square for a photo (PHOTO_SIDE at most), three to one for a banner
 // (BANNER_WIDTH wide at most).
-function renderCrop(bmp: ImageBitmap, v: View, aspect: number): string {
+function renderCrop(bmp: ImageBitmap, v: View, aspect: number, output?: CropOutput): string {
   const w = bmp.width;
   const h = bmp.height;
   const kz = coverOf(w, h, aspect).k * v.zoom; // frame widths per source pixel, at this zoom
@@ -456,7 +509,9 @@ function renderCrop(bmp: ImageBitmap, v: View, aspect: number): string {
   const regionH = 1 / (aspect * kz); // source pixels down the frame
   const sx = Math.min(w - regionW, Math.max(0, w / 2 - v.x * regionW - regionW / 2));
   const sy = Math.min(h - regionH, Math.max(0, h / 2 - v.y * regionH - regionH / 2));
-  const outW = Math.max(1, Math.min(aspect > 1 ? BANNER_WIDTH : PHOTO_SIDE, Math.round(regionW)));
+  // The longer side is capped: the width for a wide frame, the height for a tall one.
+  const cap = output?.side ?? (aspect > 1 ? BANNER_WIDTH : PHOTO_SIDE);
+  const outW = Math.max(1, Math.round(aspect >= 1 ? Math.min(cap, regionW) : Math.min(cap * aspect, regionW)));
   const outH = Math.max(1, Math.round(outW / aspect));
   const canvas = document.createElement("canvas");
   canvas.width = outW;
@@ -470,23 +525,25 @@ function renderCrop(bmp: ImageBitmap, v: View, aspect: number): string {
   ctx.drawImage(bmp, sx, sy, regionW, regionH, 0, 0, outW, outH);
   for (const q of [0.88, 0.78, 0.66, 0.52]) {
     const url = canvas.toDataURL("image/jpeg", q);
-    if (jpegBytes(url) <= MAX_JPEG_BYTES) return url;
+    if (jpegBytes(url) <= (output?.maxBytes ?? MAX_JPEG_BYTES)) return url;
   }
   throw new Error("too large");
 }
 
-function PhotoCropper({
+export function PhotoCropper({
   picked,
   title,
   aspect,
+  output,
   onCancel,
   onSave,
   onDone,
 }: {
   picked: Picked | null;
   title: string;
-  // Width over height of the frame: 1 for a round photo, BANNER_ASPECT for a banner.
+  // Width over height of the frame: 1 for a round photo, BANNER_ASPECT for a banner, the screen's own for a background.
   aspect: number;
+  output?: CropOutput;
   onCancel: () => void;
   onSave: (dataUrl: string) => Promise<boolean>;
   onDone: () => void;
@@ -604,7 +661,7 @@ function PhotoCropper({
     setBusy(true);
     let dataUrl: string;
     try {
-      dataUrl = renderCrop(picked.bmp, view, aspect);
+      dataUrl = renderCrop(picked.bmp, view, aspect, output);
     } catch {
       setBusy(false);
       return toast(t("errors.media.photoNotSaved"));
@@ -625,7 +682,7 @@ function PhotoCropper({
       {picked && (
         <div className="fixed inset-0 z-[80] flex items-stretch justify-center md:items-center md:p-6">
           <motion.div
-            className="absolute inset-0 bg-black/45 backdrop-blur-[3px]"
+            className="absolute inset-0 bg-black/50"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -648,7 +705,6 @@ function PhotoCropper({
               <IconButton label={t("common.cancel")} icon={X} tone="ghost" onClick={onCancel} disabled={busy} />
               <div className="min-w-0 flex-1 text-center md:text-start">
                 <h2 className="text-[17px] font-semibold tracking-tight">{title}</h2>
-                <p className="text-[12.5px] text-muted-foreground">{desktop ? t("media.photo.hintDesktop") : t("media.photo.hintPhone")}</p>
               </div>
               <span className="size-10 md:hidden" />
             </header>

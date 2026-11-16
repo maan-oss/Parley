@@ -4,7 +4,7 @@
 // line about the person. Your own card is editable in place: tap the banner to change it, the photo to change it,
 // and the name or the line to type a new one. Anyone else's card (a bump) is read-only.
 import { useEffect, useRef, useState } from "react";
-import { Lock, Pencil } from "lucide-react";
+import { Pencil } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { User } from "@/lib/types";
 import { useI18n } from "./i18n";
@@ -28,7 +28,7 @@ export function ProfileCard({ person, editable = false, compact = false }: { per
   };
 
   return (
-    <section aria-label={person.name} data-profile-card className="flex flex-col">
+    <section aria-label={person.name} data-profile-card className="relative flex flex-col">
       {editable ? (
         <EditableBanner
           name={person.name}
@@ -94,12 +94,6 @@ export function ProfileCard({ person, editable = false, compact = false }: { per
                 maxLength={139}
                 onCommit={(about) => saveText(person.name, about)}
               />
-              {sealed && (
-                <p data-profile-sealed className={cn("flex max-w-[34ch] items-start justify-center gap-1.5 text-muted-foreground", compact ? "mt-1.5 text-[12px]" : "mt-2.5 text-[12.5px] leading-snug")}>
-                  <Lock size={12} strokeWidth={2.1} aria-hidden className="mt-[3px] shrink-0" />
-                  <span>{t("settings.profile.sealedNote")}</span>
-                </p>
-              )}
             </>
           ) : (
             <>
@@ -199,3 +193,4 @@ function EditableLine({
     />
   );
 }
+

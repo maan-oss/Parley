@@ -7,6 +7,8 @@ export const pa: Translation<typeof en> = {
   "done.title": "ਸਭ ਤਿਆਰ ਹੈ, {name}।",
   "name.title": "ਲੋਕ ਤੁਹਾਨੂੰ ਕੀ ਕਹਿ ਕੇ ਬੁਲਾਉਣ?",
   "name.addPhoto": "ਫ਼ੋਟੋ ਜੋੜੋ",
+  "name.greet": "ਤੁਹਾਨੂੰ ਮਿਲ ਕੇ ਖੁਸ਼ੀ ਹੋਈ, {name}।",
+  "name.photoReason": "ਫ਼ੋਟੋ ਜੋੜੋ, ਤਾਂ ਜੋ ਲੋਕ ਜਾਣਨ ਕਿ ਇਹ ਤੁਸੀਂ ਹੋ।",
   "name.changePhoto": "ਫ਼ੋਟੋ ਬਦਲੋ",
   "alerts.title": "ਅਲਰਟ ਚਾਹੀਦੇ ਹਨ?",
   "label": "Parley ਸੈੱਟ ਕਰੋ",

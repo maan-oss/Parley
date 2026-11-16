@@ -7,6 +7,8 @@ export const ka: Translation<typeof en> = {
   "done.title": "ყველაფერი მზადაა, {name}.",
   "name.title": "როგორ უნდა გიწოდონ?",
   "name.addPhoto": "ფოტოს დამატება",
+  "name.greet": "სასიამოვნოა თქვენი გაცნობა, {name}.",
+  "name.photoReason": "დაამატეთ ფოტო, რომ ხალხმა იცოდეს, რომ ეს თქვენ ხართ.",
   "name.changePhoto": "ფოტოს შეცვლა",
   "alerts.title": "შეტყობინებების ჩართვა?",
   "label": "Parley-ს დაყენება",

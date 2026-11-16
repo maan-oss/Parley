@@ -113,7 +113,6 @@ export const fr: Translation<typeof en> = {
   "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "Page introuvable",
   "notFound.title": "Cette page n’est pas ici",
-  "notFound.text": "Le lien est peut-être cassé, ou la page a été déplacée. Vos discussions sont là où vous les avez laissées.",
   "notFound.home": "Aller aux discussions",
   "error.title": "Un problème est survenu",
   "error.text": "Parley n’a pas pu afficher cet écran. Vos messages sont en sécurité. Réessayez et, si cela se reproduit, rechargez la page.",

@@ -16,6 +16,7 @@ import {
   insightsFor,
   markSeen,
   overviewFor,
+  postingChannelsFor,
   reportChannel,
   setAdmin,
   setCommentsOn,
@@ -63,6 +64,14 @@ export async function channelOverview(): Promise<Result<{ overview: ChannelOverv
   if (!me) return failure("session.signInAgain");
   if (await channelsOff(me)) return failure("family.channelsOff");
   return { ok: true, overview: await overviewFor(me) };
+}
+
+// The channels I own or run, for sharing a status update with their followers. Teens whose channels are off get none.
+export async function postingChannels(): Promise<Result<{ channels: { id: string; name: string; hue: number }[] }>> {
+  const me = await signedIn();
+  if (!me) return failure("session.signInAgain");
+  if (await channelsOff(me)) return { ok: true, channels: [] };
+  return { ok: true, channels: await postingChannelsFor(me) };
 }
 
 // One channel: its details, and its posts if I follow it. For its owner and admins, the posts waiting to go out too.

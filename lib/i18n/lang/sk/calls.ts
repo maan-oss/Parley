@@ -145,6 +145,7 @@ export const sk: Translation<typeof en> = {
   "waiting.note": "Prijatím ukončíte aktuálny hovor.",
   "waiting.noteJoin": "Pripojením ukončíte aktuálny hovor.",
   "start.call": "Zavolať",
+  "start.more": "Ďalšie spôsoby volania",
   "start.join": "Pripojiť sa k hovoru",
   "start.select": "Vybrať ľudí",
   "start.sendLink": "Poslať odkaz na hovor",

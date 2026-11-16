@@ -26,11 +26,15 @@ const shot = (page, name) => page.screenshot({ path: path.join(OUT, name) }).cat
 
 async function signUp(page, who) {
   await page.goto(`${BASE}/welcome`);
-  await page.getByRole("tab", { name: "Create account", exact: true }).click();
+  await page.getByRole("button", { name: "Create account", exact: true }).click();
   await page.getByLabel("Your name", { exact: true }).fill(who.name);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Password", { exact: true }).fill(who.pw);
+  await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
+  await page.locator("form button[type=submit]").click();
   await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup", { timeout: T });
@@ -112,7 +116,13 @@ try {
   await A.getByRole("button", { name: "Save", exact: true }).click();
   await A.getByRole("tab", { name: "Team", exact: true }).waitFor({ timeout: T });
   log((await A.getByRole("tab", { name: "Work", exact: true }).count()) === 0, "renaming replaces the tab's name");
+  // The renamed folder is still the one open, so a second tap on its tab opens it for editing (as Telegram's tabs do).
   await A.getByRole("tab", { name: "Team", exact: true }).click();
+  const editing = A.getByLabel("Folder name", { exact: true });
+  await editing.waitFor({ timeout: T });
+  log((await editing.inputValue()) === "Team", "a second tap on the open folder's tab opens it for editing");
+  await A.keyboard.press("Escape");
+  await editing.waitFor({ state: "detached", timeout: T });
 
   // ----- 4. Delete: its chats stay in All -----
   await openMenu(A, "Edit folder");

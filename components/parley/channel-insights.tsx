@@ -129,7 +129,6 @@ function InsightsBody({ channelId }: { channelId: string }) {
         )}
       </section>
 
-      <p className="px-1 text-[12.5px] leading-relaxed text-muted-foreground">{t("channels.insights.note")}</p>
     </div>
   );
 }

@@ -113,7 +113,6 @@ export const ur: Translation<typeof en> = {
   "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "صفحہ نہیں ملا",
   "notFound.title": "یہ صفحہ یہاں نہیں ہے",
-  "notFound.text": "ہو سکتا ہے لنک ٹوٹا ہوا ہو، یا صفحہ کہیں اور منتقل ہو گیا ہو۔ آپ کی چیٹس وہیں ہیں جہاں آپ نے انہیں چھوڑا تھا۔",
   "notFound.home": "چیٹس پر جائیں",
   "error.title": "کچھ غلط ہو گیا",
   "error.text": "Parley یہ اسکرین نہیں دکھا سکا۔ آپ کے پیغامات محفوظ ہیں۔ دوبارہ کوشش کریں، اور اگر ایسا بار بار ہو تو صفحہ دوبارہ لوڈ کریں۔",

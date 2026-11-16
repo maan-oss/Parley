@@ -41,11 +41,15 @@ const shot = async (page, name) => {
 
 async function signUp(page, who) {
   await page.goto(`${BASE}/welcome`);
-  await page.getByRole("tab", { name: "Create account", exact: true }).click();
+  await page.getByRole("button", { name: "Create account", exact: true }).click();
   await page.getByLabel("Your name", { exact: true }).fill(who.name);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Password", { exact: true }).fill(who.pw);
+  await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
+  await page.locator("form button[type=submit]").click();
   await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup", { timeout: T });
@@ -223,8 +227,8 @@ try {
   await A.evaluate(() => window.__battery(0.5, false));
   await A.waitForTimeout(500);
   log((await html(A, "powerSave")) === "false", "above 20% it stays off");
-  const laterNote = (await A.locator("[data-power-auto]").textContent()) ?? "";
-  log(laterNote.includes("20%"), "the note says when it will turn on", laterNote);
+  // Waiting for the battery to run down, there is nothing to say: no note.
+  log((await A.locator("[data-power-auto]").count()) === 0, "no note while Automatic waits");
   await A.evaluate(() => window.__battery(0.12, false));
   await powerSaveIs(A, "true");
   log((await html(A, "powerSave")) === "true", "dropping below 20% turns it on again");

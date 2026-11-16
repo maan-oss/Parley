@@ -7,6 +7,8 @@ export const fa: Translation<typeof en> = {
   "done.title": "همه‌چیز آماده است، {name}.",
   "name.title": "مردم چه نامی شما را صدا بزنند؟",
   "name.addPhoto": "افزودن عکس",
+  "name.greet": "از آشنایی با شما خوشحالیم، {name}.",
+  "name.photoReason": "عکسی اضافه کنید تا دیگران بدانند خودتان هستید.",
   "name.changePhoto": "تغییر عکس",
   "alerts.title": "هشدار دریافت کنید؟",
   "label": "راه‌اندازی Parley",

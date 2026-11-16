@@ -46,6 +46,9 @@ check(sessionEnded("web", t0, t0 + 7 * HOUR), "a browser session at seven hours 
 check(!sessionEnded("app", t0, t0 + 7 * HOUR), "an app session at seven hours is still open");
 check(!sessionEnded("app", t0, t0 + 89 * DAY), "an app session at 89 days is still open");
 check(sessionEnded("app", t0, t0 + 91 * DAY), "an app session at 91 days has ended");
+check(!sessionEnded("app", t0, t0 + 200 * DAY, t0 + 150 * DAY), "an app session used 50 days ago is still open, however old it is");
+check(sessionEnded("app", t0, t0 + 200 * DAY, t0 + 100 * DAY), "an app session unused for 100 days has ended");
+check(sessionEnded("web", t0, t0 + 7 * HOUR, t0 + 7 * HOUR), "a browser session's use doesn't extend its six hours");
 
 // ----- Accounts tied to a SIM: Indian mobile numbers, as stored -----
 check(isIndianMobile("919876543210"), "an Indian mobile as stored (91, then 6 to 9) is tied to a SIM");

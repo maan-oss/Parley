@@ -145,6 +145,7 @@ export const ur: Translation<typeof en> = {
   "waiting.note": "جواب دینے سے آپ کی موجودہ کال ختم ہو جائے گی۔",
   "waiting.noteJoin": "شامل ہونے سے آپ کی موجودہ کال ختم ہو جائے گی۔",
   "start.call": "کال کریں",
+  "start.more": "کال کرنے کے مزید طریقے",
   "start.join": "کال میں شامل ہوں",
   "start.select": "لوگ منتخب کریں",
   "start.sendLink": "کال لنک بھیجیں",

@@ -7,11 +7,16 @@ import type { StatusAudience, Settings } from "../types";
 // deleting, views, the page a reload gets and the media route, and lib/server/e2e.ts asks it which devices a person may reach
 // for an update (an update's key is sealed to them). It sits in its own module so both can use it without importing each other.
 //
-// Each update is for one of two circles, picked as it is shared: "rule", the owner's status privacy (all contacts, all but
-// some, or only some), read as it is at the moment it is asked; or "close", the owner's close friends list, whatever the
-// privacy choice says. Either way the viewer must be on the owner's contact list and neither may have blocked the other.
+// Each update is for one of four circles, picked as it is shared:
+// - "rule": the owner's status privacy (all contacts, all but some, or only some), read as it is at the moment it is asked.
+//   The viewer must be on the owner's contact list.
+// - "close": the owner's close friends list, whatever the privacy choice says. The viewer must be on that list and a contact.
+// - "group:<chat id>": the members of a group. Nobody has to be a contact: being in the group is what lets them see it.
+// - "channel:<channel id>": the followers of a channel. The same: following is what lets them see it.
+// Blocks either way hide an update from both sides of a group or channel too.
 
-export type UpdateCircle = "rule" | "close";
+export type UpdateCircle = "rule" | "close" | `group:${string}` | `channel:${string}`;
+export type UpdateScope = { kind: "group" | "channel"; id: string };
 
 export interface StatusRule {
   audience: StatusAudience;
@@ -30,9 +35,31 @@ export interface Reach {
 
 const NONE: Reach = { rule: false, close: false };
 
-// The circle an update was shared to, as the database or a browser gives it. Anything but "close" is the privacy choice.
-export function circleOf(raw: unknown): UpdateCircle {
+// The circle an update was shared to, as the database or a browser gives it: its audience and, for a group or channel, its
+// scope (the chat or channel id). Anything unknown is the privacy choice.
+export function circleOf(raw: unknown, scope?: unknown): UpdateCircle {
+  if (typeof scope === "string" && scope.length > 0) {
+    if (raw === "group") return `group:${scope}`;
+    if (raw === "channel") return `channel:${scope}`;
+  }
   return raw === "close" ? "close" : "rule";
+}
+
+// The group or channel an update is shared with, or null for the two circles about the owner's contacts.
+export function scopeOf(circle: UpdateCircle): UpdateScope | null {
+  if (circle.startsWith("group:")) return { kind: "group", id: circle.slice("group:".length) };
+  if (circle.startsWith("channel:")) return { kind: "channel", id: circle.slice("channel:".length) };
+  return null;
+}
+
+// Whether an update is shared with the owner's contacts (rule or close), as opposed to a group or channel.
+export const isContactCircle = (circle: UpdateCircle): circle is "rule" | "close" => circle === "rule" || circle === "close";
+
+// The circle a client names for an update it is sealing: "rule", "close", or "group:<id>" / "channel:<id>". Anything else is null.
+export function parseCircle(raw: unknown): UpdateCircle | null {
+  if (raw === "rule" || raw === "close") return raw;
+  if (typeof raw !== "string") return null;
+  return /^(group|channel):[A-Za-z0-9_-]{1,80}$/.test(raw) ? (raw as UpdateCircle) : null;
 }
 
 // The owner's choice, read from their saved settings. Accounts from before the choice existed share with all contacts, and
@@ -52,7 +79,7 @@ export async function statusRule(owner: string): Promise<StatusRule> {
   return ruleOf(row ? (JSON.parse(row.json) as { settings?: Partial<Settings> | null }).settings : null);
 }
 
-function ruleAllows(rule: StatusRule, viewer: string, circle: UpdateCircle = "rule"): boolean {
+function ruleAllows(rule: StatusRule, viewer: string, circle: "rule" | "close" = "rule"): boolean {
   if (circle === "close") return rule.close.has(viewer);
   if (rule.audience === "except" && rule.except.has(viewer)) return false;
   if (rule.audience === "only" && !rule.only.has(viewer)) return false;
@@ -63,12 +90,25 @@ async function blockedEitherWay(a: string, b: string): Promise<boolean> {
   return (await one("SELECT 1 FROM blocks WHERE (user_id = ? AND blocked_id = ?) OR (user_id = ? AND blocked_id = ?)", [a, b, b, a])) !== undefined;
 }
 
-// Whether this viewer may see the owner's updates of one circle: they must be on the owner's contact list
-// (lib/server/contacts.ts), allowed by the owner's choice for that circle, and neither may have blocked the other.
+// Whether this viewer is in a group or follows a channel: the only thing a group or channel update asks of them, apart from
+// blocks. One lookup, so a member's check costs the same as a contact's.
+async function inScope(scope: UpdateScope, person: string): Promise<boolean> {
+  const row =
+    scope.kind === "group"
+      ? await one("SELECT 1 FROM chat_members WHERE chat_id = ? AND user_id = ?", [scope.id, person])
+      : await one("SELECT 1 FROM channel_follows WHERE channel_id = ? AND user_id = ?", [scope.id, person]);
+  return row !== undefined;
+}
+
+// Whether this viewer may see the owner's updates of one circle: for a privacy or close friends update, they must be on the
+// owner's contact list (lib/server/contacts.ts) and allowed by the owner's choice; for a group or channel update, they must be in
+// that group or follow that channel. In every case neither may have blocked the other.
 export async function statusVisibleTo(owner: string, viewer: string, known?: StatusRule, circle: UpdateCircle = "rule"): Promise<boolean> {
   if (owner === viewer) return true;
+  const scope = scopeOf(circle);
+  if (scope) return (await inScope(scope, viewer)) && !(await blockedEitherWay(owner, viewer));
   const rule = known ?? (await statusRule(owner));
-  if (!ruleAllows(rule, viewer, circle)) return false;
+  if (!ruleAllows(rule, viewer, circle as "rule" | "close")) return false;
   if (await blockedEitherWay(owner, viewer)) return false;
   return await isContact(owner, viewer);
 }
@@ -116,8 +156,24 @@ export async function statusOwnersVisibleTo(owners: string[], viewer: string): P
   return out;
 }
 
-// Everyone who may see this owner's updates of one circle right now.
+// Everyone who may see this owner's updates of one circle right now. For a group or channel, that is its members or followers
+// (apart from the owner, and those either side has blocked).
 export async function audienceOf(owner: string, circle: UpdateCircle = "rule"): Promise<string[]> {
+  const scope = scopeOf(circle);
+  if (scope) {
+    const rows = await all<{ user_id: string }>(
+      scope.kind === "group" ? "SELECT user_id FROM chat_members WHERE chat_id = ?" : "SELECT user_id FROM channel_follows WHERE channel_id = ?",
+      [scope.id],
+    );
+    const ids = rows.map((r) => r.user_id).filter((id) => id !== owner);
+    if (ids.length === 0) return [];
+    const blocked = await all<{ user_id: string; blocked_id: string }>(
+      "SELECT user_id, blocked_id FROM blocks WHERE (user_id = ? AND blocked_id = ANY(?::text[])) OR (blocked_id = ? AND user_id = ANY(?::text[]))",
+      [owner, ids, owner, ids],
+    );
+    const hidden = new Set(blocked.map((b) => (b.user_id === owner ? b.blocked_id : b.user_id)));
+    return ids.filter((id) => !hidden.has(id));
+  }
   const rule = await statusRule(owner);
   // A close friends update can only reach people on the list, so only they are checked.
   const candidates = circle === "close" ? (await contactListOf(owner)).filter((c) => rule.close.has(c)) : await contactListOf(owner);
@@ -126,10 +182,25 @@ export async function audienceOf(owner: string, circle: UpdateCircle = "rule"): 
   return out;
 }
 
+// Whether one of two people follows a channel the other owns or runs. A channel's update is sealed to its followers, so a
+// follower who isn't anyone's contact still needs the poster's devices, and the poster the follower's.
+async function sharesChannel(a: string, b: string): Promise<boolean> {
+  if (await blockedEitherWay(a, b)) return false;
+  const runs = "(c.owner_id = ? OR EXISTS (SELECT 1 FROM channel_admins x WHERE x.channel_id = c.id AND x.user_id = ?))";
+  const row = await one(
+    `SELECT 1 FROM channel_follows f JOIN channels c ON c.id = f.channel_id
+      WHERE (f.user_id = ? AND ${runs}) OR (f.user_id = ? AND ${runs})
+      LIMIT 1`,
+    [a, b, b, b, a, a],
+  );
+  return row !== undefined;
+}
+
 // Whether one person may reach the other's devices because of their status updates: either one may see the other's
-// updates, of either circle. An encrypted update's key is sealed to the devices of its audience, and the people in it need
-// the poster's devices to open it (lib/e2e/client.ts).
+// updates, of either circle, or they follow the same channel's poster. An encrypted update's key is sealed to the devices of
+// its audience, and the people in it need the poster's devices to open it (lib/e2e/client.ts).
 export async function statusReaches(a: string, b: string): Promise<boolean> {
+  if (await sharesChannel(a, b)) return true;
   const ab = await statusReach(a, b);
   if (ab.rule || ab.close) return true;
   const ba = await statusReach(b, a);

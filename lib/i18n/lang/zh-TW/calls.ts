@@ -145,6 +145,7 @@ export const zhTW: Translation<typeof en> = {
   "waiting.note": "接聽會結束你目前的通話。",
   "waiting.noteJoin": "加入會結束你目前的通話。",
   "start.call": "撥打",
+  "start.more": "更多通話方式",
   "start.join": "加入通話",
   "start.select": "選擇對象",
   "start.sendLink": "傳送通話連結",

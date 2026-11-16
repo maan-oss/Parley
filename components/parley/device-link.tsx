@@ -224,7 +224,6 @@ export function LinkDeviceSheet({ open, onClose, onLinked }: { open: boolean; on
             </span>
             <div>
               <p className="text-[17px] font-semibold">{t("calls.device.expiredTitle")}</p>
-              <p className="mt-1 text-[14px] text-muted-foreground">{t("calls.device.expiredText")}</p>
             </div>
             <Button onClick={again}>{t("calls.device.newCode")}</Button>
           </div>
@@ -238,7 +237,6 @@ export function LinkDeviceSheet({ open, onClose, onLinked }: { open: boolean; on
           <Outcome
             icon={Check}
             title={t("calls.device.linked", { device: deviceName(phase.device, t) })}
-            text={t("calls.device.linkedText", { section: t("settings.section.devices") })}
             action={<Button onClick={onClose}>{t("common.done")}</Button>}
           />
         )}
@@ -309,7 +307,7 @@ function Ask({ device, at, name, allowing, onDecide }: { device: string; at: num
   );
 }
 
-function Outcome({ icon: Icon, title, text, action }: { icon: typeof Check; title: string; text: string; action: React.ReactNode }) {
+function Outcome({ icon: Icon, title, text, action }: { icon: typeof Check; title: string; text?: string; action: React.ReactNode }) {
   return (
     <div className="flex flex-col items-center gap-4 py-8 text-center" role="status">
       <span className="metal grid size-16 place-items-center rounded-[22px]">
@@ -317,7 +315,7 @@ function Outcome({ icon: Icon, title, text, action }: { icon: typeof Check; titl
       </span>
       <div>
         <p className="text-[17px] font-semibold">{title}</p>
-        <p className="mx-auto mt-1 max-w-[34ch] text-[14px] leading-relaxed text-muted-foreground">{text}</p>
+        {text && <p className="mx-auto mt-1 max-w-[34ch] text-[14px] leading-relaxed text-muted-foreground">{text}</p>}
       </div>
       {action}
     </div>

@@ -378,6 +378,7 @@ export const ko: Translation<typeof en> = {
   "settings.statusListInvalid": "그 사람 목록이 올바르지 않아요.",
   "settings.nameEmpty": "이름은 비워 둘 수 없어요.",
   "status.cantShare": "그 업데이트를 공유할 수 없었어요.",
+  "status.audienceTooLarge": "업데이트를 공유하기에는 사람이 너무 많습니다.",
   "status.kindUnsupported": "그 종류의 업데이트는 지원하지 않아요.",
   "status.empty": "공유할 내용을 입력하세요.",
   "status.tooLong": "업데이트가 너무 길어요.",
@@ -469,5 +470,6 @@ export const ko: Translation<typeof en> = {
   "profile.locked": "이 기기에서는 아직 프로필을 열 수 없어요. 다른 기기 중 하나에서 Parley를 연 다음 다시 시도하세요.",
   "e2e.keyHeld": "대기 중: 상대의 보안 번호가 바뀌었어요. 확인하거나 “그래도 보내기”를 선택하세요.",
   "auth.birthDateNeeded": "계정을 만들려면 생년월일을 입력하세요.",
-  "auth.tooYoung": "Parley는 만 13세 이상을 위한 서비스이므로 이 계정은 만들 수 없습니다.",
+  "auth.tooYoung": "Parley는 만 13세 이상만 사용할 수 있습니다.",
+  "groups.slowMode": "저속 모드가 켜져 있어요. 다음 메시지를 보내기 전에 잠시 기다려 주세요.",
 };

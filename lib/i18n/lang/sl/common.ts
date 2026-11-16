@@ -113,7 +113,6 @@ export const sl: Translation<typeof en> = {
   "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "Stran ni najdena",
   "notFound.title": "Te strani tukaj ni",
-  "notFound.text": "Povezava je morda pokvarjena ali pa se je stran premaknila. Vaši klepeti so tam, kjer ste jih pustili.",
   "notFound.home": "Pojdite na klepete",
   "error.title": "Nekaj je šlo narobe",
   "error.text": "Parley ni mogel prikazati tega zaslona. Vaša sporočila so varna. Poskusite znova, če se to ponavlja, pa ponovno naložite stran.",

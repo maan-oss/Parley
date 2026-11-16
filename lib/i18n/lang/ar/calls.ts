@@ -145,6 +145,7 @@ export const ar: Translation<typeof en> = {
   "waiting.note": "سيؤدي الرد إلى إنهاء مكالمتك الحالية.",
   "waiting.noteJoin": "سيؤدي الانضمام إلى إنهاء مكالمتك الحالية.",
   "start.call": "اتصال",
+  "start.more": "طرق أخرى للاتصال",
   "start.join": "الانضمام إلى المكالمة",
   "start.select": "تحديد أشخاص",
   "start.sendLink": "إرسال رابط المكالمة",

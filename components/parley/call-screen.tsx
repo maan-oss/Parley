@@ -20,19 +20,19 @@ import { useEffectsSupported } from "./camera-effects";
 import { EffectsIcon, EffectsTray } from "./call-effects";
 import type { Key } from "@/lib/i18n";
 import { useI18n } from "./i18n";
-import { useApp, useCallView } from "./provider";
-import { Avatar, Reveal, spring, useIsDesktop, useLayer, useMounted, useNow, VideoNoteIcon } from "./ui";
+import { useApp, useCalmMotion, useCallView } from "./provider";
+import { holdNextMove } from "./shell";
+import { Avatar, Reveal, spring, useIsDesktop, useLayer, useMounted, useNow, usePrefersReducedMotion, VideoNoteIcon } from "./ui";
 import { ScreenedWords, ScreeningPanel, ScreeningSent } from "./call-screening";
 import { useScreenShareGuard } from "./screen-share-guard";
 import { useCallPip, useOnePip } from "./call-pip";
+import { callBackdrop, callGlow } from "./call-light";
 import { noteAspect } from "./stream-aspect";
 
 type Problem = Pick<Failure, "error" | "code" | "vars">;
 
-// One hue, three depths: a clear top light falling into a deep base. Built from a single colour family so it never goes muddy.
-export function callBackdrop(hue: number) {
-  return `radial-gradient(130% 80% at 50% -10%, hsl(${hue} 62% 50%) 0%, hsl(${hue} 55% 26%) 52%, hsl(${hue} 50% 11%) 100%)`;
-}
+// The call stage's light (call-light.ts), here too for the screens that already take it from this file.
+export { callBackdrop, callGlow };
 
 // A stream in a video element. Its audio plays through the same element, so each stream is played once, through the
 // speaker the person picked on a computer (call-devices.ts). The picture's shape is noted for picture in picture.
@@ -121,8 +121,8 @@ export function CallButton({ label, icon: Icon, on, pressed, expanded, disabled,
   );
 }
 
-// A handset turned down: WhatsApp's hang-up glyph, on its red key and the decline button.
-function HangUp({ size }: { size: number }) {
+// A handset turned down: WhatsApp's hang-up glyph, on its red key, the decline button and the call bar's end key.
+export function HangUp({ size }: { size: number }) {
   return <Phone size={size} fill="currentColor" strokeWidth={1.4} className="rotate-[135deg]" aria-hidden />;
 }
 
@@ -149,6 +149,11 @@ export function ControlBar({ hidden, children }: { hidden?: boolean; children: R
       <div className="flex items-center gap-3.5 rounded-[26px] bg-(--call-island) px-3.5 py-3 shadow-[0_18px_44px_-18px_rgb(0_0_0/0.9)] ring-1 ring-white/[0.06] backdrop-blur-xl md:gap-4 md:px-4">{children}</div>
     </div>
   );
+}
+
+// A hairline on the island between the keys and the red one, so ending the call never sits flush with the rest.
+export function IslandRule() {
+  return <span aria-hidden className="-mx-1 h-8 w-px shrink-0 bg-white/[0.1] md:-mx-1.5" />;
 }
 
 // One of the less-used actions in the More sheet.
@@ -785,6 +790,37 @@ export function EndedActions({ onDone, doneLabel, again, record }: { onDone: () 
 // Answering a ring. On the full screen ring they're WhatsApp's round keys at the foot: decline in red on the start side,
 // accept in green, and (for a one-to-one call) a message key on the end side to turn it down with a quick reply. On a
 // computer's ring card, two pills side by side. A group call's keys read Ignore and Join.
+// A call screen being left while the call goes on folds up into the call bar at the top of the screen: a copy of it is held
+// over the page and drawn in to a pill at the top as it fades, while the next screen comes in still beneath it (holdNextMove).
+// Its pictures are left out of the copy (the call's sound stays with the real one, which the call bar keeps).
+function foldIntoBar(el: HTMLElement | null, still: boolean) {
+  if (!el || still) return;
+  const r = el.getBoundingClientRect();
+  if (!r.width || !r.height) return;
+  const ghost = el.cloneNode(true) as HTMLElement;
+  ghost.querySelectorAll("video, audio, canvas").forEach((v) => v.remove());
+  ghost.removeAttribute("id");
+  ghost.setAttribute("aria-hidden", "true");
+  ghost.inert = true;
+  Object.assign(ghost.style, { position: "fixed", left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px`, margin: "0", zIndex: "80", pointerEvents: "none" });
+  document.body.appendChild(ghost);
+  holdNextMove();
+  const side = Math.max(12, r.width * 0.04);
+  const bottom = Math.max(0, r.height - 64);
+  const fold = ghost.animate(
+    [
+      { clipPath: "inset(0px 0px 0px 0px round 0px)", opacity: 1, transform: "none" },
+      { clipPath: `inset(10px ${side}px ${bottom * 0.55}px ${side}px round 28px)`, opacity: 0.9, offset: 0.55 },
+      { clipPath: `inset(10px ${side}px ${bottom}px ${side}px round 28px)`, opacity: 0, transform: "translateY(-6px)" },
+    ],
+    { duration: 440, easing: "cubic-bezier(0.32, 0.72, 0, 1)", fill: "forwards" },
+  );
+  const drop = () => ghost.remove();
+  fold.onfinish = drop;
+  fold.oncancel = drop;
+  window.setTimeout(drop, 900);
+}
+
 export function AnswerButtons({ video, onDecline, onAccept, onMessage, declineLabel, acceptLabel, compact = false }: { video: boolean; onDecline: () => void; onAccept: () => void; onMessage?: () => void; declineLabel?: string; acceptLabel?: string; compact?: boolean }) {
   const { t } = useI18n();
   const Accept = video ? Video : Phone;
@@ -944,6 +980,8 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
   const pip = useCallPip(pipCall && call.other?.id === id ? pipCall : null, remoteVideo);
   const started = useRef(false);
   const stage = useRef<HTMLDivElement>(null);
+  const calmMotion = useCalmMotion();
+  const reduceMotion = usePrefersReducedMotion() || calmMotion;
   const now = useNow(1000);
   const known = state.users[id];
   // Someone found by search isn't in this account's state yet: their card is fetched so the call can start.
@@ -1031,7 +1069,7 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
         if (call.screening === "screen") return t("calls.screening.status");
         return call.callId ? t("calls.status.ringing") : t("calls.status.placing");
       case "incoming":
-        return media === "video" ? t("calls.incoming.video") : t("calls.incoming.voice");
+        return call.media === "video" ? t("calls.incoming.video") : t("calls.incoming.voice");
       case "connecting":
         return t("calls.status.connecting");
       case "active":
@@ -1060,12 +1098,18 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
     void controller.start(person, onThisCall ? call.media : media);
   };
 
-  // The call keeps going: the floating call bar takes over once this screen is left.
-  const minimise = () => router.push("/chats");
-  // Opens this person's chat while the call goes on: the call bar stays at the top until the call ends.
+  // The call keeps going: the floating call bar takes over once this screen is left. The screen folds up into that bar as the
+  // chats come in under it.
+  const minimise = () => {
+    foldIntoBar(stage.current, reduceMotion);
+    router.push("/chats");
+  };
+  // Opens this person's chat while the call goes on: the call bar stays at the top until the call ends. The call folds away
+  // into the bar, uncovering the chat.
   const messageDuringCall = async () => {
     const r = await openDirect(id);
     if (!r.ok) return toast(errorText(r));
+    foldIntoBar(stage.current, reduceMotion);
     router.push(`/chats/${r.chatId}`);
   };
   // After nobody answered: opens the chat already recording a message for them, as WhatsApp offers: a voice message after
@@ -1120,6 +1164,8 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
       onClick={() => setLastMove(Date.now())}
       className="focus-light relative flex min-h-0 flex-1 flex-col overflow-hidden bg-(--call-stage) text-white select-none"
     >
+      {/* With no picture on the stage, it takes the person's colour as a soft light behind them. */}
+      {!remoteVideoOn && !swap && <div aria-hidden className={cn("pointer-events-none absolute inset-0 transition-opacity duration-700 ease-out", ended ? "opacity-40" : "opacity-100")} style={{ background: callGlow(hue) }} />}
       {/* One element carries the other person's picture and voice. Hidden when there is no picture, or while the pictures
           are swapped (the small one then shows it, muted). */}
       {onThisCall && call.remoteStream && (
@@ -1153,7 +1199,25 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
 
       {/* The top, as WhatsApp lays it out: the minimise chip, the name with the call's status (the lock and "End-to-end
           encrypted" while it connects), and chips down the end side: message, and flip camera while the camera is on. Once
-          the call has ended, the name moves down and grows, over the reason. */}
+          the call has ended the name stays where it was, over how it ended and how long it lasted, and the light dims. */}
+      {ended && !deviceStop && (
+        <CallHeader
+          large
+          start={null}
+          title={name}
+          status={
+            <>
+              <CallStatusLine className="truncate" text={statusText} running={false} />
+              {endedHere && call.startedAt && (
+                <>
+                  <span aria-hidden>·</span>
+                  <span className="shrink-0 tabular-nums">{format.callDuration(elapsed)}</span>
+                </>
+              )}
+            </>
+          }
+        />
+      )}
       {!ended && (
         <CallHeader
           hidden={!chrome && remoteVideoOn}
@@ -1211,14 +1275,8 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
       {/* While there is no picture to show: the person's picture large in the middle, with their mute under it. After the
           call: the name large at the top, with how it ended, as WhatsApp shows "No answer". */}
       {!remoteVideoOn && !swap && (
-        <div className={cn("relative z-10 flex min-h-0 flex-1 flex-col items-center px-6 text-center", ended ? "pt-[calc(max(8px,env(safe-area-inset-top))+48px)]" : "pt-[calc(max(8px,env(safe-area-inset-top))+96px)]")}>
-          {ended && (
-            <div className="max-w-full">
-              <h1 className="truncate text-[28px] font-semibold tracking-[-0.01em] md:text-[32px]">{name}</h1>
-              {!deviceStop && <CallStatusLine className="mt-1 text-[15px] text-(--call-dim) tabular-nums" text={statusText} running={false} />}
-              {endedHere && call.startedAt && !deviceStop && <p className="mt-0.5 text-[13.5px] text-(--call-dim) tabular-nums">{format.callDuration(elapsed)}</p>}
-            </div>
-          )}
+        <div className={cn("relative z-10 flex min-h-0 flex-1 flex-col items-center px-6 text-center", deviceStop ? "pt-[calc(max(8px,env(safe-area-inset-top))+48px)]" : "pt-[calc(max(8px,env(safe-area-inset-top))+96px)]")}>
+          {deviceStop && <h1 className="max-w-full truncate text-[28px] font-semibold tracking-[-0.01em] md:text-[32px]">{name}</h1>}
           <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-5 py-6">
             <CallHalo name={name} hue={hue} photo={person.photo} size={screeningShown ? (desktop ? 120 : 104) : desktop ? 168 : 156} ringing={ringing && !screeningShown} />
             {/* A screened call: the caller says why they're calling before it rings; then their words, sent. The person
@@ -1274,13 +1332,14 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
       )}
 
       {/* Call controls, in WhatsApp's order: more, camera, mute, then hang up. A computer picks devices from the camera and
-          microphone keys, has the reactions and raise hand on the island, and adds screen sharing before the red key. */}
+          microphone keys, has the reactions, screen sharing and picture in picture on the island, and a hairline before the
+          red key. Raise hand is in More on every size. */}
       {live && !incoming && (
         <Reveal>
           <ControlBar hidden={!chrome && remoteVideoOn}>
             <CallMore
               onReact={active ? (emoji) => controller.react(emoji) : undefined}
-              hand={active && !desktop ? { up: call.hand, toggle: () => controller.toggleHand() } : undefined}
+              hand={active ? { up: call.hand, toggle: () => controller.toggleHand() } : undefined}
               items={moreItems}
               noise={{ on: choice.noise, set: (on) => void controller.setNoise(on) }}
               quality={active ? call.quality : null}
@@ -1301,7 +1360,6 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
               micKey
             )}
             {desktop && active && <ReactKey onReact={(emoji) => controller.react(emoji)} />}
-            {desktop && active && <CallButton label={call.hand ? t("calls.hand.lower") : t("calls.hand.raise")} icon={Hand} on={call.hand} pressed={call.hand} onClick={() => controller.toggleHand()} />}
             {canShare && desktop && (
               <CallButton
                 label={call.sharing ? t("calls.control.stopSharing") : t("calls.control.shareScreen")}
@@ -1312,19 +1370,13 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
               />
             )}
             {desktop && pip.available && <CallButton label={pip.open ? t("calls.pip.close") : t("calls.control.pip")} icon={PictureInPicture2} on={pip.open} pressed={pip.open} onClick={() => void pip.toggle()} />}
+            {desktop && <IslandRule />}
             <EndButton label={call.phase === "outgoing" ? t("calls.control.cancel") : t("calls.control.end")} onClick={() => void end()} />
           </ControlBar>
         </Reveal>
       )}
       {pip.portal}
 
-      {incoming && (
-        <Reveal>
-          <div className="relative z-20 flex justify-center px-6 pb-[max(36px,env(safe-area-inset-bottom))]">
-            <AnswerButtons video={media === "video"} onDecline={() => void controller.decline().then(() => toast(t("calls.declined")))} onAccept={() => void controller.accept()} />
-          </div>
-        </Reveal>
-      )}
 
       {effectsShown && (
         <div className="absolute inset-0 z-30 flex flex-col bg-(--call-stage)">

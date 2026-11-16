@@ -69,7 +69,6 @@ export const sv: Translation<typeof en> = {
   "voiceChat.handsUp_other": "{count} händer uppräckta",
   "voiceChat.invite": "Bjud in att tala",
   "voiceChat.inviteName": "Bjud in {name} att tala",
-  "voiceChat.inviteSub": "De får en fråga. Deras mikrofon förblir av tills de själva väljer.",
   "voiceChat.invited": "Bad {name} att tala",
   "voiceChat.lower": "Ta ner handen",
   "voiceChat.lowerName": "Ta ner {name}s hand",
@@ -81,6 +80,5 @@ export const sv: Translation<typeof en> = {
   "voiceChat.captionsOff": "Slå av liveundertexter",
   "voiceChat.captionsPreparing": "Gör undertexterna redo på den här enheten…",
   "voiceChat.captionsWaiting": "Det folk säger visas här.",
-  "voiceChat.captionsNote": "Skrivs på den här enheten. Samtalets ljud skickas ingenstans.",
   "voiceChat.captionsUnavailable": "Liveundertexter är inte tillgängliga på ert språk på den här enheten.",
 };

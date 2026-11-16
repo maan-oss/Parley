@@ -378,6 +378,7 @@ export const zu: Translation<typeof en> = {
   "settings.statusListInvalid": "Lolu hlu lwabantu alivumelekile.",
   "settings.nameEmpty": "Igama lakho alikwazi ukushiywa lingenalutho.",
   "status.cantShare": "Leso sibuyekezo asikwazanga ukwabelwa.",
+  "status.audienceTooLarge": "Kukhona abantu abaningi kakhulu ukwabelana ngesibuyekezo.",
   "status.kindUnsupported": "Lolo hlobo lwesibuyekezo alusekelwe.",
   "status.empty": "Bhala okuthile ukuze wabelane.",
   "status.tooLong": "Leso sibuyekezo side kakhulu.",
@@ -469,5 +470,6 @@ export const zu: Translation<typeof en> = {
   "profile.locked": "Le divayisi ayikwazi ukuvula iphrofayili yakho okwamanje. Vula i-Parley kwenye yamadivayisi akho, bese uyazama futhi.",
   "e2e.keyHeld": "Kuyalinda: inombolo yabo yokuphepha ishintshile. Iyihlole, noma ukhethe Thumela noma kunjalo.",
   "auth.birthDateNeeded": "Faka usuku lokuzalwa lwakho ukuze udale i-akhawunti.",
-  "auth.tooYoung": "I-Parley ngabantu abaneminyaka engu-13 nangaphezulu, ngakho le-akhawunti ayikwazi ukudalwa.",
+  "auth.tooYoung": "Kufanele ube neminyaka engu-13 noma ngaphezulu ukuze usebenzise i-Parley.",
+  "groups.slowMode": "Imodi yokuhamba kancane iyavuleka. Linda kancane ngaphambi kokuthumela omunye umlayezo.",
 };

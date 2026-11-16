@@ -145,6 +145,7 @@ export const de: Translation<typeof en> = {
   "waiting.note": "Wenn Sie annehmen, wird Ihr aktueller Anruf beendet.",
   "waiting.noteJoin": "Wenn Sie beitreten, wird Ihr aktueller Anruf beendet.",
   "start.call": "Anrufen",
+  "start.more": "Weitere Anrufoptionen",
   "start.join": "Anruf beitreten",
   "start.select": "Personen auswählen",
   "start.sendLink": "Anruf-Link senden",

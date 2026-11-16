@@ -69,7 +69,6 @@ export const et: Translation<typeof en> = {
   "voiceChat.handsUp_other": "{count} kätt üleval",
   "voiceChat.invite": "Kutsu rääkima",
   "voiceChat.inviteName": "Kutsu {name} rääkima",
-  "voiceChat.inviteSub": "Neilt küsitakse. Nende mikrofon jääb väljas, kuni nad ise valivad.",
   "voiceChat.invited": "{name} kutsuti rääkima",
   "voiceChat.lower": "Langeta käsi",
   "voiceChat.lowerName": "Langeta {name} käsi",
@@ -81,6 +80,5 @@ export const et: Translation<typeof en> = {
   "voiceChat.captionsOff": "Lülita reaalajas pealdised välja",
   "voiceChat.captionsPreparing": "Pealdiste ettevalmistamine selles seadmes…",
   "voiceChat.captionsWaiting": "Siin kuvatakse, mida inimesed ütlevad.",
-  "voiceChat.captionsNote": "Kirjutatakse selles seadmes. Kõne heli ei saadeta kuhugi.",
   "voiceChat.captionsUnavailable": "Reaalajas pealdised ei ole teie keeles selles seadmes saadaval.",
 };

@@ -6,6 +6,7 @@ import { randomUUID } from "node:crypto";
 import { all, one, run, tx } from "./pg";
 import { emit } from "./bus";
 import { readDoc } from "./docs";
+import { archivedMessage } from "./archive";
 import { parseEnvelope } from "../e2e/envelope";
 import type { ResendEvent } from "../protocol";
 import { failure, type Failure } from "../i18n/errors";
@@ -38,7 +39,9 @@ async function senderOf(requesterId: string, messageId: string): Promise<string 
     const m = list.find((x) => x.id === messageId);
     if (m) return m.deleted ? null : m.senderId;
   }
-  return null;
+  // An old message put away (lib/server/archive.ts) can be asked for again too.
+  const old = await archivedMessage(requesterId, messageId);
+  return old && !old.deleted ? old.senderId : null;
 }
 
 export async function requestResend(requesterId: string, sessionId: string, messageId: string): Promise<{ ok: true; id: string } | Failure> {

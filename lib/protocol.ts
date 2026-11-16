@@ -35,8 +35,10 @@ export function isCallReaction(value: unknown): value is (typeof CALL_REACTIONS)
 
 // A SignalPayload sealed to the other person's devices (lib/call-signal.ts, sealCallSignal). The server relays it as it is.
 export type SealedSignal = { kind: "sealed"; cipher: string };
-// The longest sealed signal the server passes on. An SDP is a few kilobytes; a candidate is a few hundred bytes.
-export const MAX_SIGNAL_CHARS = 200_000;
+// The longest sealed signal the server passes on. An SDP is a few kilobytes; a candidate is a few hundred bytes. A group call's
+// key goes to every device in the call in one envelope, and an entry that starts a post-quantum epoch with its device
+// (lib/e2e/pq.ts) is about 3,500 characters, so the first key in a full call is the largest signal there is.
+export const MAX_SIGNAL_CHARS = 1_000_000;
 
 // Group calls and call-link rooms. Media goes through the media server (lib/server/sfu.ts), and these events say who
 // is in the call and which of their tracks are going up: "producer" when someone starts sending one, and
@@ -148,4 +150,8 @@ export type ServerEvent =
   | { type: "backup" }
   // A comment was added to or deleted from a channel post whose comments this person has open (lib/server/channel-comments.ts).
   // The sheet asks the server for the thread again; the event carries only the post's id.
-  | { type: "channel"; postId: Id };
+  | { type: "channel"; postId: Id }
+  // A message's file whose bytes have left the server (lib/server/file-supply.ts): someone in the chat wants it (back: false),
+  // and a device of this person that has it sends it back; or it is whole on the server again (back: true), and pages
+  // waiting for it open it.
+  | { type: "file"; id: Id; chatId: Id; back: boolean };

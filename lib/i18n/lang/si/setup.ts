@@ -7,6 +7,8 @@ export const si: Translation<typeof en> = {
   "done.title": "සියල්ල සූදානම්, {name}.",
   "name.title": "මිනිසුන් ඔබව කුමක් ලෙස අමතන්නද?",
   "name.addPhoto": "ඡායාරූපයක් එකතු කරන්න",
+  "name.greet": "ඔබව හඳුනා ගැනීමට ලැබීම සතුටක්, {name}.",
+  "name.photoReason": "මේ ඔබ බව අන් අය දැන ගැනීමට ඡායාරූපයක් එකතු කරන්න.",
   "name.changePhoto": "ඡායාරූපය වෙනස් කරන්න",
   "alerts.title": "දැනුම්දීම් ලබා ගන්නද?",
   "label": "Parley සකසන්න",

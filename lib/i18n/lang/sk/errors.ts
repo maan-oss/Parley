@@ -383,6 +383,7 @@ export const sk: Translation<typeof en> = {
   "settings.statusListInvalid": "Tento zoznam osôb nie je platný.",
   "settings.nameEmpty": "Vaše meno nemôže byť prázdne.",
   "status.cantShare": "Túto aktualizáciu nebolo možné zdieľať.",
+  "status.audienceTooLarge": "S týmto počtom ľudí nie je možné aktualizáciu zdieľať.",
   "status.kindUnsupported": "Tento typ aktualizácie nie je podporovaný.",
   "status.empty": "Napíšte niečo, čo chcete zdieľať.",
   "status.tooLong": "Táto aktualizácia je príliš dlhá.",
@@ -477,5 +478,6 @@ export const sk: Translation<typeof en> = {
   "profile.locked": "Toto zariadenie zatiaľ nemôže otvoriť váš profil. Otvorte Parley v jednom z ostatných zariadení a skúste to znova.",
   "e2e.keyHeld": "Čaká sa: ich bezpečnostné číslo sa zmenilo. Skontrolujte ho, alebo vyberte „Napriek tomu odoslať“.",
   "auth.birthDateNeeded": "Na vytvorenie účtu zadajte dátum narodenia.",
-  "auth.tooYoung": "Parley je určený ľuďom od 13 rokov, preto tento účet nemožno vytvoriť.",
+  "auth.tooYoung": "Na používanie Parley musíte mať aspoň 13 rokov.",
+  "groups.slowMode": "Pomalý režim je zapnutý. Pred odoslaním ďalšej správy chvíľu počkajte.",
 };

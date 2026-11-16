@@ -13,7 +13,6 @@ import {
   Ban,
   Check,
   ChevronRight,
-  Download,
   FileText,
   Flag,
   HeartCrack,
@@ -21,12 +20,13 @@ import {
   MessageSquareWarning,
   MoreHorizontal,
   ShieldAlert,
+  Share,
   ShieldCheck,
   type LucideIcon,
 } from "lucide-react";
 import { Send } from "./glyphs";
 import { cn } from "@/lib/cn";
-import { MUTE_CHOICES, muteChoiceLabel, muteUntil } from "@/lib/mute";
+import { MUTE_CHOICES, isMuted, muteChoiceLabel, muteSummary, muteUntil } from "@/lib/mute";
 import { systemText } from "@/lib/notices";
 import type { Chat, Message, State } from "@/lib/types";
 import { openLockedChats, type PinResult } from "@/app/actions";
@@ -46,38 +46,74 @@ import { answered, type Failure } from "@/lib/i18n/errors";
 export function MuteSheet({ chat, onClose }: { chat: Chat | null; onClose: () => void }) {
   const { act, toast } = useApp();
   const { t, lang } = useI18n();
-  const pick = (key: (typeof MUTE_CHOICES)[number]["key"]) => {
-    if (!chat) return;
-    act({ type: "chat", chatId: chat.id, patch: { mutedUntil: muteUntil(key) } });
-    toast(key === "always" ? t("info.mute.muted") : t("info.mute.mutedFor", { length: muteChoiceLabel(key, lang) }));
-    onClose();
+  const now = useNow(30_000) ?? 0;
+  // Off is one of the choices, so the sheet always shows where the chat is now, with a tick; picking another moves the
+  // tick there, and the sheet goes a moment later.
+  const current: Choice4 | null = !chat ? null : chat.mutedUntil === "always" ? "always" : !now || !isMuted(chat, now) ? "off" : (chat.mutedUntil as number) - now <= 8 * 3_600_000 + 60_000 ? "8h" : "1w";
+  const [picked, setPicked] = useState<Choice4 | null>(null);
+  const shown = picked ?? current;
+  const pick = (key: Choice4) => {
+    if (!chat || key === current) return onClose();
+    setPicked(key);
+    if (key === "off") {
+      act({ type: "chat", chatId: chat.id, patch: { mutedUntil: 0 } });
+      toast(t("info.mute.unmuted"));
+    } else {
+      act({ type: "chat", chatId: chat.id, patch: { mutedUntil: muteUntil(key) } });
+      toast(key === "always" ? t("info.mute.muted") : t("info.mute.mutedFor", { length: muteChoiceLabel(key, lang) }));
+    }
+    window.setTimeout(() => {
+      onClose();
+      setPicked(null);
+    }, 260);
   };
+  const rows: { key: Choice4; label: string; hint?: string }[] = [
+    { key: "off", label: t("info.mute.summaryOff") },
+    ...MUTE_CHOICES.map((o) => ({
+      key: o.key,
+      label: muteChoiceLabel(o.key, lang),
+      // The length it is on now says until when.
+      hint: o.key === current && chat && o.key !== "always" ? muteSummary(chat, now, lang) : undefined,
+    })),
+  ];
   return (
     <Sheet open={!!chat} onClose={onClose} title={t("info.mute.title")}>
-      <div className="flex flex-col gap-3 px-5 pb-6">
-        <p className="text-[13.5px] leading-relaxed text-muted-foreground">
-          {t("info.mute.body", { name: chat?.name ?? t("info.mute.thisChat") })}
-        </p>
-        <ul role="list" className="glass overflow-hidden rounded-[22px] divide-y divide-foreground/[0.07]" aria-label={t("info.mute.for")}>
-          {MUTE_CHOICES.map((o) => (
-            <li key={o.key}>
-              <button
-                type="button"
-                onClick={() => pick(o.key)}
-                className="focus-inset flex w-full items-center gap-3 px-4 py-3.5 text-start transition-colors hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.05]"
-              >
-                <span className="flex-1 text-[15px] font-medium">{muteChoiceLabel(o.key, lang)}</span>
-                <span className="text-[12.5px] text-muted-foreground">{o.key === "always" ? t("info.mute.untilUnmute") : t("info.mute.auto")}</span>
-              </button>
-            </li>
-          ))}
+      <div className="flex flex-col gap-3.5 px-5 pb-6">
+        <ul role="radiogroup" className="glass overflow-hidden rounded-[22px] divide-y divide-foreground/[0.07]" aria-label={t("info.mute.for")}>
+          {rows.map((o) => {
+            const on = shown === o.key;
+            return (
+              <li key={o.key}>
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={on}
+                  data-mute-choice={o.key}
+                  onClick={() => pick(o.key)}
+                  className="focus-inset flex min-h-[60px] w-full items-center gap-3 px-4 py-2.5 text-start transition-colors hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.05]"
+                >
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[15.5px] font-medium">{o.label}</span>
+                    {o.hint && <span suppressHydrationWarning className="block text-[13px] text-muted-foreground">{o.hint}</span>}
+                  </span>
+                  {/* One tick, which travels to the choice picked. */}
+                  <span className="relative grid size-6 shrink-0 place-items-center">
+                    {on && (
+                      <motion.span layoutId={`mute-tick-${chat?.id ?? ""}`} transition={spring} className="metal absolute inset-0 grid place-items-center rounded-full">
+                        <Check size={14} strokeWidth={2.6} />
+                      </motion.span>
+                    )}
+                  </span>
+                </button>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </Sheet>
   );
 }
-
-
+type Choice4 = "off" | "8h" | "1w" | "always";
 
 // ----- PIN entry -----
 
@@ -88,7 +124,7 @@ const PEEK_MS = 900;
 interface PinStep {
   key: string;
   title: string;
-  hint: string;
+  hint?: string;
   // This step repeats an earlier one; a mismatch sends the person back to it.
   confirms?: string;
 }
@@ -234,30 +270,42 @@ export function PinFlow({
       <span className="metal grid size-14 place-items-center rounded-full shadow-[0_18px_36px_-18px_rgb(0_0_0/0.6)]">
         {step.confirms ? <ShieldCheck size={22} strokeWidth={1.8} /> : <Lock size={22} strokeWidth={1.8} />}
       </span>
+      {/* Where the steps are: the one being typed is a short bar, the others are dots. The bar slides from one to the next. */}
       {steps.length > 1 && (
         <span className="-mb-1 flex items-center gap-1.5" aria-hidden>
           {steps.map((s, i) => (
-            <span key={s.key} className={cn("h-1 rounded-full transition-[width,background-color] duration-base", i === index ? "w-6 bg-foreground" : i < index ? "w-3 bg-foreground/45" : "w-3 bg-foreground/15")} />
+            <span key={s.key} className={cn("h-1.5 rounded-full transition-[width,background-color] duration-[320ms] ease-[cubic-bezier(0.32,0.72,0,1)]", i === index ? "w-6 bg-foreground" : i < index ? "w-1.5 bg-foreground/45" : "w-1.5 bg-foreground/15")} />
           ))}
         </span>
       )}
-      <div>
-        <p className="text-[17px] font-semibold tracking-tight">{step.title}</p>
-        <p className="mx-auto mt-1 max-w-[34ch] text-[13.5px] leading-relaxed text-muted-foreground">{step.hint}</p>
-      </div>
-      <PinSlots
-        key={step.key}
-        value={pin}
-        onChange={(v) => {
-          setPin(v);
-          if (error && !waiting) setError(null);
-        }}
-        label={step.title}
-        disabled={busy || waiting}
-        autoFocus={autoFocus}
-        shake={shake}
-        reveal={!step.confirms}
-      />
+      {/* Each step's words and slots come in from the side the steps go, as the last ones go out the other way. */}
+      <AnimatePresence mode="popLayout" initial={false} custom={index}>
+        <motion.div
+          key={step.key}
+          initial={{ opacity: 0, x: 28 }}
+          animate={{ opacity: 1, x: 0 }}
+          exit={{ opacity: 0, x: -28 }}
+          transition={spring}
+          className="flex w-full flex-col items-center gap-4"
+        >
+          <div>
+            <p className="text-[17px] font-semibold tracking-tight">{step.title}</p>
+            {step.hint && <p className="mx-auto mt-1 max-w-[34ch] text-[13.5px] leading-relaxed text-muted-foreground">{step.hint}</p>}
+          </div>
+          <PinSlots
+            value={pin}
+            onChange={(v) => {
+              setPin(v);
+              if (error && !waiting) setError(null);
+            }}
+            label={step.title}
+            disabled={busy || waiting}
+            autoFocus={autoFocus}
+            shake={shake}
+            reveal={!step.confirms}
+          />
+        </motion.div>
+      </AnimatePresence>
       <p role="alert" aria-live="assertive" className={cn("min-h-[20px] max-w-[36ch] text-[13.5px] leading-snug", error ? "text-(--danger)" : "text-muted-foreground")}>
         {waiting
           ? t("errors.pin.wait", { count: seconds })
@@ -265,9 +313,7 @@ export function PinFlow({
             ? "key" in error
               ? t(error.key, error.vars)
               : errorText(error.failure)
-            : steps.length > 1
-              ? t("info.pin.step", { step: index + 1, total: steps.length })
-              : ""}
+            : ""}
       </p>
       <Button type="submit" className="w-full max-w-[320px]" disabled={busy || waiting || pin.length < 4}>
         {busy ? t("info.pin.checking") : last ? submitLabel : t("common.next")}
@@ -304,7 +350,7 @@ export function LockGate({ className }: { className?: string }) {
     <div className={cn("flex min-h-0 flex-1 flex-col items-center justify-center px-6 py-10", className)}>
       <div className="w-full max-w-[360px]">
         <PinFlow
-          steps={[{ key: "pin", title: t("info.lock.gateTitle"), hint: t("info.lock.gateHint") }]}
+          steps={[{ key: "pin", title: t("info.lock.gateTitle") }]}
           submitLabel={t("info.lock.unlock")}
           onSubmit={({ pin }) => openLockedChats(pin)}
           onDone={() => setLockedOpen(true)}
@@ -419,7 +465,6 @@ export function ShortcutsSheet({ open, onClose }: { open: boolean; onClose: () =
             </ul>
           </section>
         ))}
-        <p className="px-1 text-[12.5px] leading-relaxed text-muted-foreground">{t("info.keys.note")}</p>
       </div>
     </Sheet>
   );
@@ -434,7 +479,7 @@ function SheetFoot({ children }: { children: ReactNode }) {
 }
 
 // The "done" face of a sheet: a check on metal, what happened, and a button to close.
-function DoneFace({ title, text, extra, onClose }: { title: string; text: string; extra?: string | null; onClose: () => void }) {
+function DoneFace({ title, text, extra, onClose }: { title: string; text?: string; extra?: string | null; onClose: () => void }) {
   const { t } = useI18n();
   return (
     <motion.div key="done" role="status" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={spring} className="flex flex-col items-center gap-4 px-6 pt-3 pb-7 text-center">
@@ -443,7 +488,7 @@ function DoneFace({ title, text, extra, onClose }: { title: string; text: string
       </motion.span>
       <div>
         <p className="text-[18px] font-semibold tracking-tight">{title}</p>
-        <p className="mx-auto mt-1 max-w-[34ch] text-[14px] leading-relaxed text-muted-foreground">{text}</p>
+        {text && <p className="mx-auto mt-1 max-w-[34ch] text-[14px] leading-relaxed text-muted-foreground">{text}</p>}
         {extra && <p className="mx-auto mt-2 max-w-[34ch] text-[13.5px] leading-relaxed font-medium">{extra}</p>}
       </div>
       <Button className="w-full max-w-[320px]" onClick={onClose}>{t("common.done")}</Button>
@@ -494,7 +539,7 @@ function FeedbackForm({ onClose }: { onClose: () => void }) {
   return (
     <AnimatePresence mode="wait" initial={false}>
       {phase === "sent" ? (
-        <DoneFace key="done" title={t("chats.feedback.thanksTitle")} text={t("chats.feedback.thanksText")} onClose={onClose} />
+        <DoneFace key="done" title={t("chats.feedback.thanksTitle")} onClose={onClose} />
       ) : (
         <motion.form
           key="write"
@@ -717,7 +762,7 @@ function ReportFlow({ chat, then, onClose, onSent, onGone }: { chat: Chat; then:
         </motion.div>
       )}
       {step === "sent" && (
-        <DoneFace key="sent" title={t("info.report.sentTitle")} text={t("info.report.sentText")} extra={alsoOn && also ? alsoDone[also] : null} onClose={onClose} />
+        <DoneFace key="sent" title={t("info.report.sentTitle")} extra={alsoOn && also ? alsoDone[also] : null} onClose={onClose} />
       )}
     </AnimatePresence>
   );
@@ -884,26 +929,41 @@ function ExportBody({ chat, thenClear, onClose }: { chat: Chat; thenClear: boole
         <h3 id="export-log" className="flex items-center gap-2 px-1 pb-2 text-[12.5px] font-semibold text-muted-foreground">
           <FileText size={13} aria-hidden /> {t("info.export.preview")}
         </h3>
+        {/* The preview follows the choices below: lines come and go as a kind is ticked or not, and with nothing ticked
+            the empty card takes the list's place. */}
+        <AnimatePresence initial={false} mode="popLayout">
         {lines.length === 0 ? (
-          <div className="glass flex flex-col items-center gap-2 rounded-[20px] px-6 py-8 text-center">
+          <motion.div key="empty" initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.97 }} transition={spring} className="glass flex flex-col items-center gap-2 rounded-[20px] px-6 py-8 text-center">
             <span className="grid size-12 place-items-center rounded-[16px] bg-foreground/[0.06] text-muted-foreground">
               <FileText size={22} strokeWidth={1.6} />
             </span>
             <p className="text-[15px] font-semibold">{t("info.export.emptyTitle")}</p>
-            <p className="max-w-[30ch] text-[13px] leading-relaxed text-muted-foreground">{t("info.export.emptyText")}</p>
-          </div>
+          </motion.div>
         ) : (
-          <div className="glass overflow-hidden rounded-[20px]">
+          <motion.div key="log" layout initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.97 }} transition={spring} className="glass overflow-hidden rounded-[20px]">
             {hidden > 0 && <p className="border-b border-foreground/[0.07] px-4 py-2 text-[12px] text-muted-foreground">{t("info.export.more", { count: hidden })}</p>}
             <ol className="flex flex-col gap-1 px-4 py-3 font-mono text-[11.5px] leading-relaxed text-foreground/85">
-              {shown.map((line, i) => (
-                <li key={i} dir="auto" className="truncate text-start" suppressHydrationWarning>
-                  {line}
-                </li>
-              ))}
+              <AnimatePresence initial={false} mode="popLayout">
+                {shown.map((line, i) => (
+                  <motion.li
+                    key={shown.indexOf(line) === i ? line : `${line}#${i}`}
+                    layout
+                    initial={{ opacity: 0, y: 4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0 }}
+                    transition={spring}
+                    dir="auto"
+                    className="truncate text-start"
+                    suppressHydrationWarning
+                  >
+                    {line}
+                  </motion.li>
+                ))}
+              </AnimatePresence>
             </ol>
-          </div>
+          </motion.div>
         )}
+        </AnimatePresence>
       </section>
 
       <div role="group" aria-label={t("info.export")} className="flex flex-col gap-1.5">
@@ -928,7 +988,6 @@ function ExportBody({ chat, thenClear, onClose }: { chat: Chat; thenClear: boole
             <span className="min-w-0 flex-1">{o.label}</span>
           </button>
         ))}
-        <p className="px-1 pt-1 text-[12.5px] leading-snug text-muted-foreground">{t("info.export.incPrivate")}</p>
       </div>
 
       <SheetFoot>
@@ -936,7 +995,7 @@ function ExportBody({ chat, thenClear, onClose }: { chat: Chat; thenClear: boole
           {t("common.cancel")}
         </Button>
         <Button variant={thenClear ? "destructive" : "metal"} disabled={lines.length === 0 || !Object.values(parts).some(Boolean)} onClick={save}>
-          <Download size={16} aria-hidden /> {thenClear ? t("info.clear.exportAction") : t("info.export")}
+          <Share size={16} aria-hidden /> {thenClear ? t("info.clear.exportAction") : t("info.export")}
         </Button>
       </SheetFoot>
     </div>

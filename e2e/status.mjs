@@ -59,11 +59,15 @@ const check = (promise, label) => promise.then(() => log(true, label), (e) => lo
 
 async function signUp(page, who) {
   await page.goto(`${BASE}/welcome`);
-  await page.getByRole("tab", { name: "Create account", exact: true }).click();
+  await page.getByRole("button", { name: "Create account", exact: true }).click();
   await page.getByLabel("Your name", { exact: true }).fill(who.name);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Password", { exact: true }).fill(who.pw);
+  await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
+  await page.locator("form button[type=submit]").click();
   await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   // A new account opens on the first-run setup. These tests skip it.
@@ -94,8 +98,10 @@ async function setAudience(page, option, person) {
   if (!person) return;
   const sheet = page.getByRole("dialog", { name: option === "My contacts except…" ? "Hide updates from…" : "Share updates with…" });
   await sheet.waitFor({ timeout: T });
-  await sheet.getByRole("button", { name: new RegExp(person.name) }).click();
-  await sheet.getByRole("button", { name: new RegExp(person.name) }).and(page.locator("[aria-pressed=true]")).waitFor({ timeout: T });
+  await sheet.locator("button[aria-pressed]").filter({ hasText: person.name }).click();
+  await sheet.locator("button[aria-pressed=true]").filter({ hasText: person.name }).waitFor({ timeout: T });
+  // And it joins the row of people picked at the top of the sheet.
+  await sheet.locator("[data-picked-strip]").getByRole("button", { name: `Take ${person.name} off`, exact: true }).waitFor({ timeout: T });
   return sheet;
 }
 
@@ -120,9 +126,10 @@ try {
   await A.goto(`${BASE}/updates`);
   await A.getByRole("button", { name: "Add to my updates" }).click();
   await A.getByLabel("Update text", { exact: true }).fill(TEXT);
+  // The colour button opens the picker beside the tools, with the ready colours over its square.
+  await A.getByRole("button", { name: "Backgrounds", exact: true }).click();
   await A.getByRole("button", { name: "Background Blue", exact: true }).click();
-  // Done shows the update as it will be posted; Share update posts it from there (redesign).
-  await A.getByRole("button", { name: "Done", exact: true }).click();
+  await A.getByRole("button", { name: "Backgrounds", exact: true }).click();
   await A.getByRole("button", { name: "Share update" }).click();
   await A.getByText("1 update ·", { exact: false }).waitFor({ timeout: T });
   await A.getByRole("button", { name: "Add to my updates" }).click();
@@ -321,38 +328,34 @@ try {
   await B.getByRole("button", { name: "Close updates" }).click();
   log((await fetchStatus(B, photoSrc)) === 200, "the media route serves Ben the photo while it lasts");
 
-  // 12b. The colours for a text update, on Ben's phone: WhatsApp's bold row, Teal first, Cream the one light colour.
+  // 12b. The colours for a text update, on Ben's phone: one colour button at the top of the tools opens a picker with the ready
+  // colours (Teal first, Cream the one light colour) over a square for any shade, and the rainbow under it.
   await B.goto(`${BASE}/updates`);
   await B.getByRole("button", { name: "Add to my updates" }).first().click();
-  const swatches = B.locator("[data-status-swatches]");
+  const colours = B.getByRole("dialog", { name: "Colour" });
   await check(
     (async () => {
-      await swatches.waitFor({ timeout: T });
-      const ids = await swatches.locator("[data-status-bg]").evaluateAll((els) => els.map((e) => e.getAttribute("data-status-bg")));
-      const want = ["teal", "green", "blue", "indigo", "violet", "magenta", "rose", "coral", "orange", "amber", "slate", "midnight", "cream"];
-      if (ids.join() !== want.join()) throw new Error(ids.join());
-      const first = await swatches.locator('[aria-pressed="true"]').getAttribute("data-status-bg");
-      if (first !== "teal") throw new Error(`starts on ${first}`);
+      await B.getByRole("button", { name: "Backgrounds", exact: true }).click();
+      await colours.waitFor({ timeout: T });
+      const names = await colours.locator("button[aria-label]").evaluateAll((els) => els.map((e) => e.getAttribute("aria-label")));
+      const want = ["Teal", "Green", "Blue", "Indigo", "Violet", "Magenta", "Rose", "Coral", "Orange", "Amber", "Slate", "Midnight", "Cream"].map((n) => `Background ${n}`);
+      if (names.join() !== want.join()) throw new Error(names.join());
+      const first = await colours.locator('[aria-pressed="true"]').getAttribute("aria-label");
+      if (first !== "Background Teal") throw new Error(`starts on ${first}`);
     })(),
     "a text update offers twelve bold colours and a light one, starting on Teal",
   );
   await check(
     (async () => {
-      // The fade is set when the row is measured, a moment after it is drawn, so wait for it (up to the usual time).
-      const measure = () => swatches.evaluate((el) => ({ sw: el.scrollWidth, cw: el.clientWidth, right: el.getBoundingClientRect().right, vw: innerWidth, page: document.documentElement.scrollWidth, mask: getComputedStyle(el).maskImage || getComputedStyle(el).webkitMaskImage }));
-      const end = Date.now() + T;
-      let m = await measure();
-      while (!/transparent|rgba\(0, 0, 0, 0\)/.test(m.mask) && Date.now() < end) {
-        await B.waitForTimeout(100);
-        m = await measure();
-      }
-      if (!(m.sw > m.cw) || m.right > m.vw || m.page > m.vw) throw new Error(JSON.stringify(m));
-      if (!m.mask.includes("transparent") && !m.mask.includes("rgba(0, 0, 0, 0)")) throw new Error(`no fade: ${m.mask}`);
+      const box = await colours.boundingBox();
+      const vw = await B.evaluate(() => innerWidth);
+      if (!box || box.x < 0 || box.x + box.width > vw + 1) throw new Error(JSON.stringify({ box, vw }));
     })(),
-    "on a 390-pixel phone the row scrolls inside the screen, its far edge faded",
+    "on a 390-pixel phone the colour picker stays inside the screen",
   );
-  await B.getByLabel("Update text", { exact: true }).fill("Chai at four?");
   await B.getByRole("button", { name: "Background Cream", exact: true }).click();
+  await B.getByRole("button", { name: "Backgrounds", exact: true }).click();
+  await B.getByLabel("Update text", { exact: true }).fill("Chai at four?");
   await check(
     B.waitForFunction(() => getComputedStyle(document.querySelector('textarea[aria-label="Update text"]')).color === "rgb(29, 27, 24)", null, { timeout: 5000 }),
     "Cream, the light colour, takes dark words",
@@ -360,7 +363,7 @@ try {
   await B.waitForTimeout(500);
   await B.screenshot({ path: path.join(OUT, "12b-ben-cream-composer.png") });
   await B.getByRole("button", { name: "Close without sharing", exact: true }).click();
-  await swatches.waitFor({ state: "detached", timeout: T });
+  await B.getByLabel("Update text", { exact: true }).waitFor({ state: "detached", timeout: T });
 
   // 12. A day later the update is gone everywhere.
   if (DB_URL) {
@@ -380,7 +383,8 @@ try {
     html = await pageHtml(C);
     log((await adaTile(C).count()) === 0 && !html.includes(TEXT), "and from Cy's list and what the server sends him");
     await A.goto(`${BASE}/updates`);
-    await check(A.getByText("Tap to add an update", { exact: true }).waitFor({ timeout: T }), "and from Ada's own My updates");
+    // With nothing left, My updates is its name alone (the + on the picture says how to add one).
+    await check(A.getByRole("button", { name: "My updates: add an update", exact: true }).waitFor({ timeout: T }), "and from Ada's own My updates");
   } else {
     console.log("SKIP expiry check: set DATABASE_URL to the test server's database");
   }

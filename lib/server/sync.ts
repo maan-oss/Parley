@@ -1,5 +1,6 @@
 import { all } from "./pg";
 import { HISTORY_PAGE, projectBase } from "./projection";
+import { archivedChats } from "./archive";
 import { hydrateMessages } from "./sender-keys";
 import { TIMER_MS } from "./retention";
 import { goneHorizon, syncCursor, syncEpoch } from "./sync-epoch";
@@ -111,6 +112,7 @@ export async function syncFor(userId: string, cursor: unknown, have: SyncHave): 
     }
     const show = kept(state, Date.now());
     const out: Message[] = [];
+    let archived: Set<string> | undefined;
     for (const [chatId, ids] of byChat) {
       const list = (state.messages[chatId] ?? []).filter(show);
       if (ids.size > HISTORY_PAGE) {
@@ -118,7 +120,8 @@ export async function syncFor(userId: string, cursor: unknown, have: SyncHave): 
         // full load (lib/message-pages.ts).
         const sorted = [...list].sort((a, b) => a.createdAt - b.createdAt);
         out.push(...sorted.slice(-HISTORY_PAGE));
-        (delta.fresh ??= {})[chatId] = sorted.length > HISTORY_PAGE;
+        archived ??= await archivedChats(userId);
+        (delta.fresh ??= {})[chatId] = sorted.length > HISTORY_PAGE || archived.has(chatId);
       } else {
         for (const m of list) if (ids.has(m.id)) out.push(m);
       }

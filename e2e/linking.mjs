@@ -47,11 +47,15 @@ for (const [n, p] of [["A", A], ["E", E]]) p.on("pageerror", (e) => errors.push(
 
 async function signUp(page, who) {
   await page.goto(`${BASE}/welcome`);
-  await page.getByRole("tab", { name: "Create account", exact: true }).click();
+  await page.getByRole("button", { name: "Create account", exact: true }).click();
   await page.getByLabel("Your name", { exact: true }).fill(who.name);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Password", { exact: true }).fill(who.pw);
+  await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
+  await page.locator("form button[type=submit]").click();
   await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup", { timeout: T });
@@ -144,7 +148,8 @@ try {
   await ask.getByRole("button", { name: "Allow", exact: true }).click();
   await D.waitForURL("**/chats", { timeout: T });
   await D.goto(`${BASE}/settings`);
-  await D.getByText(`Signed in as @${ADA.handle}`, { exact: true }).waitFor({ timeout: T });
+  // The profile card at the top of Settings shows whose account it is.
+  await D.getByText(`@${ADA.handle}`, { exact: true }).first().waitFor({ timeout: T });
   log(true, "the new browser is signed in as Ada");
   await A.getByText("Chrome on Linux is signed in", { exact: true }).waitFor({ timeout: T });
   log(true, "Ada's sheet says the new browser is signed in");

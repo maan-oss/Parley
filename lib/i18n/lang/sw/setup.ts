@@ -7,6 +7,8 @@ export const sw: Translation<typeof en> = {
   "done.title": "Kila kitu kiko tayari, {name}.",
   "name.title": "Watu wakuiteje?",
   "name.addPhoto": "Ongeza picha",
+  "name.greet": "Tunafurahi kukufahamu, {name}.",
+  "name.photoReason": "Ongeza picha ili watu wajue ni wewe.",
   "name.changePhoto": "Badilisha picha",
   "alerts.title": "Upate arifa?",
   "label": "Sanidi Parley",

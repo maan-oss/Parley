@@ -82,11 +82,15 @@ await B.addInitScript(() => {
 
 async function signUp(p, who) {
   await p.goto(`${BASE}/welcome`);
-  await p.getByRole("tab", { name: "Create account", exact: true }).click();
+  await p.getByRole("button", { name: "Create account", exact: true }).click();
   await p.getByLabel("Your name", { exact: true }).fill(who.name);
+  await p.locator("form button[type=submit]").click();
   await p.getByLabel("Username", { exact: true }).fill(who.handle);
+  await p.locator("form button[type=submit]").click();
   await p.getByLabel("Password", { exact: true }).fill(who.pw);
+  await p.locator("form button[type=submit]").click();
   await p.locator("#auth-birthDate").fill("2000-01-01");
+  await p.locator("form button[type=submit]").click();
   await p.locator("form button[type=submit]").click();
   await p.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await p.waitForURL("**/setup", { timeout: T });
@@ -196,17 +200,14 @@ try {
   await B.reload();
   const roamingAfter = (await B.getByRole("button", { name: /^When roaming/ }).innerText()).replace(/\s+/g, " ");
   const roamingSheet = await openList(B, "roaming");
-  const roamingNote = await roamingSheet.innerText();
   await B.screenshot({ path: path.join(OUT, "roaming-list.png") });
   await roamingSheet.getByRole("button", { name: "Close", exact: true }).click();
   log(/Documents/.test(roamingAfter) && !/Photos/.test(roamingAfter), "ticking Documents for roaming is saved, on its own", roamingAfter);
-  log(/can’t tell when it’s roaming/.test(roamingNote), "on a computer the roaming list says this device can't tell when it's roaming");
   log((await B.getByRole("button", { name: /^When connected on Wi-Fi/ }).innerText()).includes("Videos"), "the roaming list leaves the Wi-Fi list as it was");
 
   // From people who aren't your contacts: only when you tap, on by default.
   const strangers = B.getByRole("switch", { name: "Only when you tap, from people who aren’t your contacts", exact: true });
   log((await strangers.getAttribute("aria-checked")) === "true", "media from people who aren't your contacts waits for a tap by default");
-  log((await B.getByText("Only when you tap", { exact: true }).count()) === 1, "Settings says so under the switch");
 
   // ===== Ann sends Ben a photo, a video and a voice note =====
   await A.goto(`${BASE}/new/chat`);

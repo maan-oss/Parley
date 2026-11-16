@@ -113,7 +113,6 @@ export const fa: Translation<typeof en> = {
   "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "صفحه پیدا نشد",
   "notFound.title": "این صفحه اینجا نیست",
-  "notFound.text": "ممکن است پیوند خراب باشد یا صفحه جابه‌جا شده باشد. گفتگوهای شما همان‌جایی هستند که گذاشتید.",
   "notFound.home": "رفتن به گفتگوها",
   "error.title": "مشکلی پیش آمد",
   "error.text": "Parley نتوانست این صفحه را نشان دهد. پیام‌های شما در امان هستند. دوباره امتحان کنید و اگر ادامه داشت، صفحه را دوباره بارگذاری کنید.",

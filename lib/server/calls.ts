@@ -1,7 +1,7 @@
 import { screeningMode } from "../call-screening";
 import { randomUUID } from "node:crypto";
 import { liveFn } from "./live";
-import { emit, isOnline } from "./bus";
+import { emit, isAttentive, isOnline } from "./bus";
 import { userFor, userRow } from "./accounts";
 import { isContact, knownBefore } from "./contacts";
 import { screenKindOf } from "./screening";
@@ -242,10 +242,10 @@ async function startCall$impl(caller: string, callee: string, media: CallMedia):
   if (await isOnline(callee)) {
     const from = await userFor(callee, caller);
     if (from) callEvent(callee, { kind: "ring", callId: id, from, media });
-  } else {
-    // No tab open: the devices ring, and a tab that opens while it rings gets the ring (connectionBack).
-    await alertIncoming(callee, caller, media, id);
   }
+  // No tab that can ring by itself (none open, or only the app in the background): the devices ring too, and a tab that
+  // opens while it rings gets the ring (connectionBack).
+  if (!(await isAttentive(callee))) await alertIncoming(callee, caller, media, id);
   call.timer = setTimeout(() => {
     if (live.has(id) && !call.answeredAt) finish(call, "missed").catch(logBackground("ending a call"));
   }, RING_MS);
@@ -319,7 +319,8 @@ async function screenReason$impl(caller: string, callId: string, cipher: string)
   if (await isOnline(callee)) {
     const from = await userFor(callee, caller);
     if (from) callEvent(callee, { kind: "ring", callId, from, media: call.media, reason: cipher });
-  } else {
+  }
+  if (!(await isAttentive(callee))) {
     await alertIncoming(callee, caller, call.media, callId);
   }
   call.timer = setTimeout(() => {
@@ -634,7 +635,7 @@ async function startGroupCall$impl(caller: string, chatId: string, media: CallMe
   if (voiceChat) {
     const from = await userRow(caller);
     for (const m of await memberIds(chatId)) {
-      if (m === caller || (await isOnline(m))) continue;
+      if (m === caller || (await isAttentive(m))) continue;
       await alertVoiceChat(m, from?.name ?? "", chatId, await labelFor(m, chat));
     }
     voiceChatAlone(grp);
@@ -651,13 +652,12 @@ async function startGroupCall$impl(caller: string, chatId: string, media: CallMe
     // An encrypted group's name reads as "Group" here (lib/server/engine.ts labelFor).
     const label = await labelFor(m, chat);
     grp.invited.add(m);
-    if (!(await isOnline(m))) {
-      // No tab was open, so the push rings the phone. The invite is kept, and a tab that opens while the call rings gets it again.
-      grp.missed.add(m);
-      await alertGroupCall(m, from.name, chatId, label);
-      continue;
-    }
-    groupEvent(m, { kind: "invite", callId: grp.id, chatId, chatName: label, chatHue: chat.hue, from, media, inCall: [...grp.members.keys()] });
+    // No tab open: the invite is kept, and a tab that opens while the call rings gets it again.
+    const online = await isOnline(m);
+    if (online) groupEvent(m, { kind: "invite", callId: grp.id, chatId, chatName: label, chatHue: chat.hue, from, media, inCall: [...grp.members.keys()] });
+    else grp.missed.add(m);
+    // The push rings the phone unless a tab of theirs can ring by itself (not the app in the background).
+    if (!online || !(await isAttentive(m))) await alertGroupCall(m, from.name, chatId, label);
   }
   // Nobody has joined after the ring time: the call ends.
   grp.timer = setTimeout(() => {
@@ -1250,12 +1250,10 @@ async function ringGroupMember$impl(actor: string, callId: string, userId: strin
   grp.declined.delete(userId);
   grp.invited.add(userId);
   const label = await labelFor(userId, chat);
-  if (!(await isOnline(userId))) {
-    grp.missed.add(userId);
-    await alertGroupCall(userId, from.name, grp.chatId, label);
-  } else {
-    groupEvent(userId, { kind: "invite", callId: grp.id, chatId: grp.chatId, chatName: label, chatHue: chat.hue, from, media: grp.media, inCall: [...grp.members.keys()] });
-  }
+  const online = await isOnline(userId);
+  if (online) groupEvent(userId, { kind: "invite", callId: grp.id, chatId: grp.chatId, chatName: label, chatHue: chat.hue, from, media: grp.media, inCall: [...grp.members.keys()] });
+  else grp.missed.add(userId);
+  if (!online || !(await isAttentive(userId))) await alertGroupCall(userId, from.name, grp.chatId, label);
   // Unanswered, the ring stops: they're told the call is over for them (it isn't for the room, which they can still join).
   setTimeout(() => {
     if (groupsByChat.get(grp.chatId) !== grp || grp.members.has(userId) || !grp.invited.delete(userId)) return;
@@ -1554,12 +1552,10 @@ async function addToCall$impl(actor: string, callId: string, invitees: unknown):
     const from = await userFor(id, actor);
     if (!from) continue;
     grp.invited.add(id);
-    if (!(await isOnline(id))) {
-      grp.missed.add(id);
-      await alertGroupCall(id, from.name, row.id, from.name);
-    } else {
-      groupEvent(id, { kind: "invite", callId: grp.id, chatId: row.id, chatName: from.name, chatHue: from.hue, from, media: grp.media, inCall: [actor, other], room: "link" });
-    }
+    const online = await isOnline(id);
+    if (online) groupEvent(id, { kind: "invite", callId: grp.id, chatId: row.id, chatName: from.name, chatHue: from.hue, from, media: grp.media, inCall: [actor, other], room: "link" });
+    else grp.missed.add(id);
+    if (!online || !(await isAttentive(id))) await alertGroupCall(id, from.name, row.id, from.name);
     // Unanswered, the ring stops: they're told the call is over for them (it isn't for the room).
     setTimeout(() => {
       if (groupsByChat.get(row.id) !== grp || grp.members.has(id) || !grp.invited.delete(id)) return;

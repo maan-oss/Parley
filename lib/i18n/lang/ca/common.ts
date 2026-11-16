@@ -113,7 +113,6 @@ export const ca: Translation<typeof en> = {
   "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "No s’ha trobat la pàgina",
   "notFound.title": "Aquesta pàgina no hi és",
-  "notFound.text": "És possible que l’enllaç estigui trencat o que la pàgina s’hagi mogut. Els seus xats són on els va deixar.",
   "notFound.home": "Anar als xats",
   "error.title": "Alguna cosa no ha anat bé",
   "error.text": "Parley no ha pogut mostrar aquesta pantalla. Els seus missatges estan a salvo. Torni-ho a provar i, si continua passant, recarregui la pàgina.",

@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import * as motion from "motion/react-m";
 import { MapPin } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { Avatar } from "./ui";
 
 // The drawn map a shared place shows, and its pin: in the bubble (messages.tsx) and in the sheet that shares a place
 // (pickers.tsx). Kept apart from the message renderer, so a screen that only shares a place doesn't load every bubble.
@@ -173,14 +174,47 @@ export function mapSeed(lat: number, lng: number) {
 
 // The pin on a drawn map: brushed metal, its point on the middle of the map, with a small shadow under the point.
 // `waiting` fades it while the place is still being found.
-export function PinMark({ waiting = false }: { waiting?: boolean }) {
+// Whose pin it is: their photo (or their initials on their colour) shows in it.
+export interface PinPerson {
+  name: string;
+  hue: number;
+  photo?: string;
+}
+
+// A map pin with someone's photo in it: a white disc with a point at its foot, the point on the spot. The same pin on the
+// drawn map and, as a marker's content, on Google's (google-map.tsx).
+export function PhotoPin({ who, size = 40, waiting = false }: { who: PinPerson; size?: number; waiting?: boolean }) {
+  const ring = 3;
+  const d = size + ring * 2;
+  const h = d + 9;
+  return (
+    <span aria-hidden className={cn("relative block drop-shadow-[0_6px_10px_rgb(0_0_0/0.32)] transition-opacity duration-300", waiting && "opacity-60")} style={{ width: d, height: h }}>
+      <svg width={d} height={h} viewBox={`0 0 ${d} ${h}`} className="absolute inset-0 text-white">
+        <circle cx={d / 2} cy={d / 2} r={d / 2} fill="currentColor" />
+        <path d={`M${d / 2 - 7} ${d - 5} L${d / 2} ${h - 1} L${d / 2 + 7} ${d - 5} Z`} fill="currentColor" stroke="currentColor" strokeWidth={2} strokeLinejoin="round" />
+      </svg>
+      <span className="absolute" style={{ top: ring, left: ring }}>
+        <Avatar name={who.name} hue={who.hue} photo={who.photo} size={size} />
+      </span>
+    </span>
+  );
+}
+
+export function PinMark({ waiting = false, who, size = 40 }: { waiting?: boolean; who?: PinPerson | null; size?: number }) {
   return (
     <>
       <span aria-hidden className="absolute top-1/2 left-1/2 h-[7px] w-4 -translate-x-1/2 -translate-y-1/2 rounded-[50%] bg-black/30 blur-[1.5px]" />
-      {/* One ordinary map pin, its point on the spot. */}
-      <span aria-hidden className={cn("absolute left-1/2 -translate-x-1/2 transition-opacity duration-300", waiting && "opacity-55")} style={{ top: "calc(50% - 40px)" }}>
-        <MapPin size={40} strokeWidth={1.9} className="fill-background text-foreground drop-shadow-[0_8px_10px_rgb(0_0_0/0.35)]" />
-      </span>
+      {who ? (
+        // Their photo in the pin, its point on the spot.
+        <span aria-hidden className="absolute left-1/2 -translate-x-1/2" style={{ top: `calc(50% - ${size + 15}px)` }}>
+          <PhotoPin who={who} waiting={waiting} size={size} />
+        </span>
+      ) : (
+        // One ordinary map pin, its point on the spot.
+        <span aria-hidden className={cn("absolute left-1/2 -translate-x-1/2 transition-opacity duration-300", waiting && "opacity-55")} style={{ top: "calc(50% - 40px)" }}>
+          <MapPin size={40} strokeWidth={1.9} className="fill-background text-foreground drop-shadow-[0_8px_10px_rgb(0_0_0/0.35)]" />
+        </span>
+      )}
     </>
   );
 }

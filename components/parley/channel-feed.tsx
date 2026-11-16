@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
@@ -26,7 +26,8 @@ import { copyToClipboard } from "@/lib/clipboard";
 import { CHANNEL_POST_MAX, canPost, reactionsWith, type ChannelPollDraft, type ChannelPost, type ChannelView, type ScheduledChannelPost } from "@/lib/channel";
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
-import { ActionMenu, Button, CharCount, ConfirmSheet, Empty, IconButton, Loading, fade, type MenuItem } from "./ui";
+import { ActionMenu, Button, CharCount, ConfirmSheet, Empty, IconButton, Loading, Spinner, fade, type MenuItem } from "./ui";
+import { Send } from "./glyphs";
 import { PickerSheet, useFileInput } from "./pickers";
 import { EmojiPanel } from "./emoji-panel";
 import { ChannelAvatar } from "./channel-parts";
@@ -38,6 +39,7 @@ import { EditScheduledSheet, ScheduledStrip, SchedulePostSheet } from "./channel
 import { ChannelInfoSheet } from "./channel-info";
 import { InsightsSheet } from "./channel-insights";
 import { mediaIdFor, uploadBlob } from "./upload";
+import { goBack } from "./app-nav";
 
 // The feed reads again this often while it is in view, so new posts arrive without a reload.
 const FEED_POLL_MS = 30_000;
@@ -53,12 +55,12 @@ type Refusal = Pick<Failure, "error" | "code" | "vars">;
 export function ChannelFeed({ id }: { id: string }) {
   const router = useRouter();
   const { toast } = useApp();
-  const { t, format, errorText } = useI18n();
+  const { t, format, errorText, dir } = useI18n();
   const [view, setView] = useState<ChannelView | null>(null);
   const [missing, setMissing] = useState(false);
   // The posts the feed showed the first time it loaded. Any post after them is new, and eases in.
   const [firstIds, setFirstIds] = useState<ReadonlySet<string> | null>(null);
-  const [menu, setMenu] = useState(false);
+  const [menu, setMenu] = useState<{ x: number; y: number } | null>(null);
   const [confirm, setConfirm] = useState<Confirm>(null);
   const [picker, setPicker] = useState<string | null>(null);
   // The owner's post being changed, and its words as they are being written.
@@ -79,8 +81,13 @@ export function ChannelFeed({ id }: { id: string }) {
   // The refusal itself, not its words, so it follows a change of language.
   const [postError, setPostError] = useState<Refusal | null>(null);
 
+  // Each read is numbered, and a change (follow, mute) moves the number on: an answer that left the server before the latest
+  // read or change is dropped, so a slow poll can't put back a follow or a mute the person just changed.
+  const reads = useRef(0);
   const load = useCallback(async () => {
+    const ticket = ++reads.current;
     const res = await answered(() => channelView(id));
+    if (ticket !== reads.current) return;
     if (!res.ok) {
       if (res.code === "channels.notFound") setMissing(true);
       return;
@@ -124,6 +131,21 @@ export function ChannelFeed({ id }: { id: string }) {
 
   const channel = view?.channel;
   const posts = view?.posts ?? null;
+  // The feed opens at its foot (the newest post) and stays there as posts arrive, unless you've scrolled up to read.
+  const feedRef = useRef<HTMLDivElement>(null);
+  const atFoot = useRef(true);
+  const settled = useRef(false);
+  const newest = posts?.[0]?.id ?? null;
+  const onFeedScroll = () => {
+    const el = feedRef.current;
+    if (el) atFoot.current = el.scrollHeight - el.scrollTop - el.clientHeight < 96;
+  };
+  useLayoutEffect(() => {
+    const el = feedRef.current;
+    if (!el || !newest || !atFoot.current) return;
+    el.scrollTo({ top: el.scrollHeight, behavior: settled.current ? "smooth" : "auto" });
+    settled.current = true;
+  }, [newest]);
   const staff = canPost(channel?.role ?? null);
   const fresh = (p: ChannelPost) => firstIds !== null && !firstIds.has(p.id);
   const patchPosts = (update: (list: ChannelPost[]) => ChannelPost[]) => setView((v) => (v && v.posts ? { ...v, posts: update(v.posts) } : v));
@@ -133,8 +155,15 @@ export function ChannelFeed({ id }: { id: string }) {
 
   const follow = async (on: boolean) => {
     if (!channel) return;
+    // Shown at once; a read already on its way is dropped (reads).
+    reads.current++;
+    const was = channel.following;
+    setView((v) => (v ? { ...v, channel: { ...v.channel, following: on } } : v));
     const res = await answered(() => followChannelAction(id, on));
-    if (!res.ok) return toast(errorText(res));
+    if (!res.ok) {
+      setView((v) => (v ? { ...v, channel: { ...v.channel, following: was } } : v));
+      return toast(errorText(res));
+    }
     toast(on ? t("channels.feed.followed", { name: channel.name }) : t("channels.feed.unfollowed", { name: channel.name }));
     await load();
     // Following shows the posts, so they are read now (and count as seen for the owner).
@@ -144,6 +173,7 @@ export function ChannelFeed({ id }: { id: string }) {
   const toggleMute = async () => {
     if (!channel) return;
     const next = !channel.muted;
+    reads.current++;
     setView((v) => (v ? { ...v, channel: { ...v.channel, muted: next } } : v));
     const res = await answered(() => setChannelMuted(id, next));
     if (!res.ok) {
@@ -247,6 +277,8 @@ export function ChannelFeed({ id }: { id: string }) {
     setBusy(false);
     if (!res.ok) return setPostError(res);
     clearComposer();
+    // Your own post lands at the foot, where you wrote it, and the feed follows it there.
+    atFoot.current = true;
     setView((v) => (v && v.posts ? { ...v, posts: [res.post, ...v.posts.filter((p) => p.id !== res.post.id)] } : v));
   };
 
@@ -305,7 +337,7 @@ export function ChannelFeed({ id }: { id: string }) {
   if (missing) {
     return (
       <div className="flex min-h-0 flex-1 items-center justify-center">
-        <Empty icon={Radio} title={t("channels.feed.missingTitle")} text={t("channels.feed.missingText")} />
+        <Empty icon={Radio} art="channels" title={t("channels.feed.missingTitle")} />
       </div>
     );
   }
@@ -315,7 +347,7 @@ export function ChannelFeed({ id }: { id: string }) {
     return (
       <section className="flex min-h-0 flex-1 flex-col">
         <header className="flex items-center gap-1 ps-1.5 pe-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:gap-2 md:px-6 md:pt-5">
-          <IconButton label={t("common.back")} icon={ArrowLeft} mirror tone="ghost" className="md:hidden" onClick={() => router.push("/channels")} />
+          <IconButton label={t("common.back")} icon={ArrowLeft} mirror tone="ghost" className="md:hidden" onClick={() => goBack(router, "/channels")} />
           {peek ? <ChannelAvatar name={peek.name} hue={peek.hue} size={44} /> : <span aria-hidden className="size-11 shrink-0 rounded-[30%] bg-foreground/[0.07]" />}
           <div className="min-w-0 flex-1">
             {peek ? (
@@ -365,7 +397,7 @@ export function ChannelFeed({ id }: { id: string }) {
   return (
     <section className="flex min-h-0 flex-1 flex-col">
       <header className="flex items-center gap-1 ps-1.5 pe-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:gap-2 md:px-6 md:pt-5">
-        <IconButton label={t("common.back")} icon={ArrowLeft} mirror tone="ghost" className="md:hidden" onClick={() => router.push("/channels")} />
+        <IconButton label={t("common.back")} icon={ArrowLeft} mirror tone="ghost" className="md:hidden" onClick={() => goBack(router, "/channels")} />
         <ChannelAvatar name={channel.name} hue={channel.hue} size={44} />
         <div className="min-w-0 flex-1 ps-1.5">
           {/* The name opens the channel's info, as a chat's name opens its own. */}
@@ -399,11 +431,22 @@ export function ChannelFeed({ id }: { id: string }) {
         {!channel.owner && channel.following && (
           <IconButton label={channel.muted ? t("channels.feed.unmute") : t("channels.feed.mute")} icon={channel.muted ? BellOff : Bell} tone="ghost" onClick={() => void toggleMute()} />
         )}
-        <IconButton label={t("channels.feed.more")} icon={EllipsisVertical} tone="ghost" aria-haspopup="menu" aria-expanded={menu} onClick={() => setMenu(true)} />
+        <IconButton
+          label={t("channels.feed.more")}
+          icon={EllipsisVertical}
+          tone="ghost"
+          aria-haspopup="menu"
+          aria-expanded={!!menu}
+          onClick={(e) => {
+            const r = e.currentTarget.getBoundingClientRect();
+            setMenu({ x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 });
+          }}
+        />
       </header>
 
-      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
-        <div className="mx-auto flex w-full max-w-[640px] flex-col gap-3 px-4 pt-1 pb-6 md:px-6">
+      <div ref={feedRef} onScroll={onFeedScroll} className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+        {/* Oldest at the top and newest at the foot, by the box you post from, as a chat reads; a short feed sits at the foot. */}
+        <div className="mx-auto flex min-h-full w-full max-w-[640px] flex-col justify-end gap-3 px-4 pt-1 pb-4 md:px-6">
           {channel.description && (
             <p dir="auto" className="px-1 pb-2 text-[15px] leading-relaxed break-words whitespace-pre-wrap text-muted-foreground">
               {channel.description}
@@ -419,9 +462,9 @@ export function ChannelFeed({ id }: { id: string }) {
               </Button>
             </div>
           ) : posts.length === 0 ? (
-            <p className="px-2 py-10 text-center text-[15px] text-muted-foreground">{staff ? t("channels.feed.emptyOwner") : t("channels.feed.emptyFollower")}</p>
+            <Empty compact icon={Radio} art="channels" title={staff ? t("channels.feed.emptyOwner") : t("channels.feed.emptyFollower")} />
           ) : (
-            posts.map((p) => (
+            [...posts].reverse().map((p) => (
               <PostCard
                 key={p.id}
                 post={p}
@@ -449,12 +492,13 @@ export function ChannelFeed({ id }: { id: string }) {
             e.preventDefault();
             void post();
           }}
-          className="glass-strong border-t border-foreground/[0.07] px-3 pt-3 pb-[calc(env(safe-area-inset-bottom)+12px)] md:px-6"
+          data-dock
+          className="px-3 pt-2 pb-[calc(env(safe-area-inset-bottom)+10px)] md:px-6 md:pb-4"
         >
           <div className="mx-auto flex w-full max-w-[640px] flex-col gap-2">
             <AnimatePresence initial={false}>
               {(picked || poll) && (
-                <motion.div key="attached" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 6 }} transition={fade} className="flex flex-wrap items-start gap-2">
+                <motion.div key="attached" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 6 }} transition={fade} className="flex flex-wrap items-start gap-2 ps-14">
                   {picked && (
                     <div className="relative w-fit">
                       {/* A browser address for the picture before it is sent, which next/image can't take. */}
@@ -479,53 +523,63 @@ export function ChannelFeed({ id }: { id: string }) {
               )}
             </AnimatePresence>
             {postError && (
-              <p role="alert" className="px-1 text-[13.5px] text-(--danger)">
+              <p role="alert" className="ps-14 text-[13.5px] text-(--danger)">
                 {errorText(postError)}
               </p>
             )}
-            <div className="flex items-end gap-1.5 md:gap-2">
+            {/* The same dock as a chat's: a round +, the words in a pill that grows with them (scheduling at its end), and a
+                round button that posts. */}
+            <div className="flex items-end gap-2">
               {input}
-              <IconButton
-                label={t("channels.composer.add")}
-                icon={Plus}
-                tone="ghost"
-                className="mb-0.5"
+              <button
+                type="button"
+                aria-label={t("channels.composer.add")}
                 aria-haspopup="menu"
                 aria-expanded={!!attach}
                 onClick={(e) => {
                   const r = e.currentTarget.getBoundingClientRect();
                   setAttach({ x: r.left, y: r.top - 8 });
                 }}
-              />
-              <textarea
-                value={text}
-                onChange={(e) => setText(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
-                    e.preventDefault();
-                    void post();
-                  }
-                }}
-                rows={2}
-                maxLength={CHANNEL_POST_MAX}
-                placeholder={t("channels.composer.placeholder")}
-                aria-label={t("channels.composer.placeholder")}
-                dir="auto"
-                className="field max-h-40 min-h-11 min-w-0 flex-1 resize-none rounded-2xl px-4 py-2.5 text-[15px] outline-none placeholder:text-muted-foreground"
-              />
-              <IconButton label={t("channels.composer.schedule")} icon={CalendarClock} tone="ghost" className="mb-0.5" disabled={busy || !ready} onClick={() => setScheduling(true)} />
-              <Button type="submit" disabled={busy || !ready}>
-                {busy ? t("channels.composer.posting") : t("channels.composer.post")}
-              </Button>
+                className="hit-area relative grid size-12 shrink-0 place-items-center rounded-full bg-surface text-foreground shadow-[0_8px_22px_-14px_rgb(0_0_0/0.35)] transition-transform active:scale-90"
+              >
+                <Plus size={21} strokeWidth={1.9} />
+              </button>
+              <div className="flex min-h-12 min-w-0 flex-1 items-end gap-0.5 rounded-[24px] bg-surface p-1 shadow-[0_8px_22px_-14px_rgb(0_0_0/0.35)]">
+                <textarea
+                  value={text}
+                  onChange={(e) => setText(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
+                      e.preventDefault();
+                      void post();
+                    }
+                  }}
+                  rows={1}
+                  maxLength={CHANNEL_POST_MAX}
+                  placeholder={t("channels.composer.placeholder")}
+                  aria-label={t("channels.composer.placeholder")}
+                  dir="auto"
+                  className="max-h-40 min-w-0 flex-1 resize-none bg-transparent py-2.5 ps-3 text-[15.5px] leading-[1.45] outline-none [field-sizing:content] placeholder:text-muted-foreground"
+                />
+                <IconButton label={t("channels.composer.schedule")} icon={CalendarClock} tone="ghost" size="md" disabled={busy || !ready} onClick={() => setScheduling(true)} />
+              </div>
+              <button
+                type="submit"
+                disabled={busy || !ready}
+                aria-label={busy ? t("channels.composer.posting") : t("channels.composer.post")}
+                className="metal-bright hit-area relative grid size-12 shrink-0 place-items-center rounded-full transition-[transform,opacity] duration-150 active:scale-90 disabled:opacity-40 disabled:active:scale-100"
+              >
+                {busy ? <Spinner size={18} /> : <Send size={20} strokeWidth={2} className="rtl:-scale-x-100" />}
+              </button>
             </div>
-            <div className="flex justify-end">
+            <div className="flex justify-end empty:hidden">
               <CharCount value={text} max={CHANNEL_POST_MAX} />
             </div>
           </div>
         </form>
       )}
 
-      <ActionMenu open={menu} onClose={() => setMenu(false)} items={menuItems} title={channel.name} />
+      <ActionMenu open={!!menu} onClose={() => setMenu(null)} items={menuItems} title={channel.name} anchor={menu} />
       <ActionMenu open={!!attach} onClose={() => setAttach(null)} items={attachItems} anchor={attach} />
       <PickerSheet open={picker !== null} onClose={() => setPicker(null)} title={t("channels.post.chooseReaction")}>
         <EmojiPanel onPick={pickReaction} />
@@ -541,7 +595,6 @@ export function ChannelFeed({ id }: { id: string }) {
             rows={5}
             className="glass min-h-[120px] w-full resize-none rounded-[18px] px-4 py-3 text-[15px] leading-relaxed outline-none"
           />
-          <p className="px-1 text-[12.5px] text-muted-foreground">{t("channels.post.editNote")}</p>
           <div className="grid grid-cols-2 gap-2.5">
             <Button variant="glass" onClick={() => setEditing(null)}>{t("common.cancel")}</Button>
             <Button

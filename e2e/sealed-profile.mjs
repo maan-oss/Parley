@@ -55,11 +55,15 @@ const composer = (page) => page.getByLabel("Message", { exact: true });
 
 async function signUp(page, who) {
   await page.goto(`${BASE}/welcome`);
-  await page.getByRole("tab", { name: "Create account", exact: true }).click();
+  await page.getByRole("button", { name: "Create account", exact: true }).click();
   await page.getByLabel("Your name", { exact: true }).fill(who.name);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Password", { exact: true }).fill(who.pw);
+  await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
+  await page.locator("form button[type=submit]").click();
   await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup", { timeout: T });
@@ -69,7 +73,7 @@ async function signUp(page, who) {
 
 async function signIn(page, who) {
   await page.goto(`${BASE}/welcome`);
-  await page.getByRole("tab", { name: "Sign in", exact: true }).click();
+  await page.getByRole("button", { name: "Sign in", exact: true }).waitFor(); // sign in is the first screen
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
   await page.getByLabel("Password", { exact: true }).fill(who.pw);
   await page.locator("form button[type=submit]").click();
@@ -215,7 +219,7 @@ try {
     const b = document.querySelector('button[aria-label="Edit about"]');
     return !!b && Object.keys(b).some((k) => k.startsWith("__reactProps"));
   });
-  await check("Ada's profile card says her about line and photos are end-to-end encrypted", A.locator("[data-profile-sealed]").waitFor({ timeout: T }));
+  await check("Ada's profile card says her about line and photos are end-to-end encrypted", A.locator("[data-profile-sealed], [data-lock-chip]").first().waitFor({ timeout: T }));
   await A.getByRole("button", { name: "Edit about", exact: true }).click();
   await A.getByRole("textbox", { name: "Edit about", exact: true }).fill(ABOUT);
   await A.getByRole("textbox", { name: "Edit about", exact: true }).press("Enter");
@@ -401,6 +405,25 @@ try {
     return !!row || "no copy of the new key for Cy";
   }, "Cy's new key").then(cySearch));
   await shot(B, "9-ben-blocked.png");
+
+  // ===== Unblocked: Ben gets Ada's picture and about line back =====
+  await check("Ada unblocks Ben", (async () => {
+    const res = await rawCommit(A, { type: "block", userId: benId, value: false });
+    if (res.includes('"ok":false')) throw new Error(res.slice(0, 160));
+  })());
+  await check("Ada's browser sends Ben the current key again", until(async () => {
+    const row = await userRow(ADA);
+    const copy = await withDb((db) => db.one("SELECT 1 AS x FROM profile_keys WHERE owner_id = ? AND viewer_id = ? AND epoch = ?", row.id, benId, row.profile_epoch));
+    return !!copy || "no copy of the current key for Ben";
+  }, "Ben's key after the unblock"));
+  await check("Ben sees Ada's photo again", (async () => {
+    await B.goto(`${BASE}/chats/${dm}`);
+    await waitAvatar(B, "button[data-chat-header]", "photo");
+  })());
+  await check("and her about line", (async () => {
+    await B.goto(`${BASE}/chats/${dm}/info`);
+    await B.getByText(ABOUT, { exact: true }).waitFor({ timeout: T });
+  })());
 
   log(errors.length === 0, "no uncaught errors on any page", errors.slice(0, 3).join(" | "));
 } catch (err) {

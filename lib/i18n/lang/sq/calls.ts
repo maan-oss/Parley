@@ -145,6 +145,7 @@ export const sq: Translation<typeof en> = {
   "waiting.note": "Nëse përgjigjeni, telefonata ku jeni përfundon.",
   "waiting.noteJoin": "Nëse bashkoheni, telefonata ku jeni përfundon.",
   "start.call": "Telefono",
+  "start.more": "Më shumë mënyra për të telefonuar",
   "start.join": "Bashkohu me telefonatën",
   "start.select": "Zgjidh personat",
   "start.sendLink": "Dërgo linkun e telefonatës",

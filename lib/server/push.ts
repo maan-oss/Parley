@@ -1,6 +1,6 @@
 import webpush from "web-push";
 import { afterCommit, all, inTx, one, run, tx } from "./pg";
-import { isOnline } from "./bus";
+import { isAttentive } from "./bus";
 import { sendNative } from "./native-push";
 import { quietNow } from "./family-rules";
 import { forAccount, sharesDevice } from "./wallet";
@@ -118,7 +118,9 @@ export async function hasSubscription(userId: string, endpoint: string): Promise
   return !!(await one("SELECT 1 FROM push_subscriptions WHERE endpoint = ? AND user_id = ?", [endpoint, userId]));
 }
 
-// Sends to every saved device of one person. Skips people who have Parley open, since they see it in the app.
+// Sends to every saved device of one person. Skips people who have Parley open where it can alert them itself (on screen, or a
+// computer's browser tab in the background), since they see it in the app; a tab that is only connected, the app in the
+// background, doesn't count (lib/server/bus.ts, isAttentive).
 // The same alert goes to the person's Capacitor apps (lib/server/native-push.ts), when they have one.
 // Inside a transaction the alert waits for the commit (a retried transaction must not alert twice), and the online check
 // then is the one that holds at send time.
@@ -131,7 +133,7 @@ export function pushToUser(userId: string, payload: PushPayload): Promise<void> 
 }
 
 async function pushNow(userId: string, payload: PushPayload): Promise<void> {
-  if (await isOnline(userId)) return;
+  if (await isAttentive(userId)) return;
   // A supervised teen's quiet hours (lib/family.ts): no alerts on their devices. A call's ring is the exception, since only
   // their parent's calls ring then (lib/server/calls.ts).
   if (!payload.ring && (await quietNow(userId))) return;

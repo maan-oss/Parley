@@ -440,7 +440,8 @@ function FindField({ value, onChange, found, onStep, inputRef, inline }: { value
         e.preventDefault();
         inputRef.current?.focus();
       }}
-      className={cn("field flex h-10 min-w-0 items-center gap-2 rounded-full ps-3.5", inline ? "w-[316px] shrink-0 pe-1" : "pe-3")}
+      data-search-field
+      className={cn("search-field flex h-10 min-w-0 items-center gap-2 rounded-full ps-3.5", inline ? "w-[316px] shrink-0 pe-1" : "pe-3")}
     >
       <Search size={16} aria-hidden className="shrink-0 text-muted-foreground" />
       <input

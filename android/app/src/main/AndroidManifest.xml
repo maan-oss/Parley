@@ -27,6 +27,21 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
+            <!-- Parley's own links (a group invite, a contact's code, a call link, a channel, a community) open in the app,
+                 not the browser, once the server says the app is Parley's (app/api/app-links, PARLEY_ANDROID_CERT_SHA256).
+                 The host is the server the app is built for (PARLEY_APP_URL, android/app/build.gradle). -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="${parleyHost}" />
+                <data android:pathPrefix="/join/" />
+                <data android:pathPrefix="/add/" />
+                <data android:pathPrefix="/call-link/" />
+                <data android:pathPrefix="/channels/" />
+                <data android:pathPrefix="/communities/" />
+            </intent-filter>
+
             <!-- Share → Parley: a WhatsApp or Telegram export, or a contacts file, from another app's share sheet. -->
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />

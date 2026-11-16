@@ -1,18 +1,22 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useEffectEvent, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import * as motion from "motion/react-m";
-import { ArrowLeft, Megaphone, Users, LogOut, Plus, Hash, Globe, Lock, UserPlus, CalendarDays, Layers, Pencil } from "lucide-react";
+import { ArrowLeft, Megaphone, Users, LogOut, Plus, Hash, Globe, Lock, UserPlus, CalendarDays, Layers, Pencil, Palette } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
-import { discoverCommunities, joinCommunity, newCommunity, addCommunityGroup, communityDetails, groupsToAdd, removeCommunityGroup, updateCommunity } from "@/app/actions";
-import { newAnnouncementId, rememberGroupKey, sealCommunityEdit, sealNewCommunity } from "@/lib/e2e/group";
+import { addGroupMembers, discoverCommunities, joinCommunity, newCommunity, addCommunityGroup, communityDetails, groupsToAdd, removeCommunityGroup, updateCommunity } from "@/app/actions";
+import { isEncryptedGroup, keyEnvelopeForPeople, newAnnouncementId, rememberGroupKey, sealCommunityEdit, sealNewCommunity } from "@/lib/e2e/group";
+import { EditableBanner } from "./profile-photo";
+import { BannerToneSheet } from "./banner-tone-sheet";
+import { ContactSheet } from "./pickers";
+import { RefusedSheet, type RefusedResult } from "./group-admin";
 import { hueFor, hueGradient } from "@/lib/hues";
 import { sameDay } from "@/lib/format";
 import { eventPast, eventStart } from "@/lib/events";
 import type { Community, Id } from "@/lib/types";
 import { useApp, useCalmMotion } from "./provider";
-import { Button, Empty, IconButton, Row, Sheet, Switch, spring, Group as UiGroup, stagger, useFirstShow, Loading, ConfirmSheet, useIsSplit, usePrefersReducedMotion, Avatar, SHEET_CARD, useNow } from "./ui";
+import { Button, Empty, IconButton, Row, Sheet, Switch, spring, Group as UiGroup, stagger, useFirstShow, Loading, ConfirmSheet, useIsDesktop, usePrefersReducedMotion, Avatar, SHEET_CARD, useNow } from "./ui";
 import { openAt } from "./reminder-cards";
 import { Column, ScrollPage } from "./shell";
 import { StatusAction, StatusScreen } from "./status-screen";
@@ -20,20 +24,82 @@ import { PUSHED, PullEdge, usePush } from "./screen-push";
 import { cn } from "@/lib/cn";
 import { useI18n } from "./i18n";
 import { answered, failure, type Failure } from "@/lib/i18n/errors";
+import { goBack } from "./app-nav";
 
 type Discoverable = Community & { members: number };
 
-function Cover({ hue, name, count }: { hue: number; name: string; count?: number }) {
+// A community's card in the list: its banner picture when it has one (kept on its announcements, sealed with them), otherwise
+// its colour.
+function Cover({ hue, name, count, photo }: { hue: number; name: string; count?: number; photo?: string }) {
   const { t } = useI18n();
   return (
-    <div className="relative h-[108px] overflow-hidden rounded-[24px]" style={{ background: hueGradient(hue) }}>
-      <div className="absolute inset-0 bg-gradient-to-t from-black/35 to-transparent" />
+    <div data-community-cover className="relative h-[108px] overflow-hidden rounded-[24px]" style={photo ? undefined : { background: hueGradient(hue) }}>
+      {photo && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={photo} alt="" className="absolute inset-0 size-full object-cover" />
+      )}
+      <div className={cn("absolute inset-0 bg-gradient-to-t to-transparent", photo ? "from-black/65 via-black/15" : "from-black/35")} />
       <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-4 text-white">
-        <p className="text-[19px] font-bold tracking-[-0.01em] drop-shadow-sm">{name}</p>
-        {count !== undefined && <span className="glass rounded-full px-2.5 py-1 text-[12px] font-medium text-foreground">{t("groups.community.members", { count })}</span>}
+        <p data-cover-name className={cn("origin-bottom-left text-[19px] font-bold tracking-[-0.01em] drop-shadow-sm rtl:origin-bottom-right", photo && "[text-shadow:0_1px_2px_rgb(0_0_0/0.4),0_2px_14px_rgb(0_0_0/0.5)]")}>{name}</p>
+        {/* A plain dark chip on the picture: no glass layer of its own, which drew a second edge and a pale line on it. */}
+        {count !== undefined && <span data-cover-chip className="rounded-full bg-black/35 px-2.5 py-1 text-[12px] font-medium text-white backdrop-blur-md">{t("groups.community.members", { count })}</span>}
       </div>
     </div>
   );
+}
+
+// The card just opened: its cover, which the community's page grows its own cover out of (morphCover).
+let leaving: { id: string; cover: HTMLElement; at: number } | null = null;
+
+// Opening a community from the list, on a computer: the card's cover grows into the page's cover in one movement, its place,
+// width, height and corners all changing together (the box itself, so nothing stretches), and the name grows to the page's
+// size on the way. A copy of the card's cover makes the journey over everything, while the page's own cover waits unseen;
+// when the copy arrives it is the page's cover's exact size and place, and gives way to it. The rest of the page rises in
+// behind (480 ms). A phone slides the page over the list instead (screen-push.tsx).
+function morphCover(card: HTMLElement, box: HTMLElement): (() => void) | undefined {
+  if (!window.matchMedia("(min-width: 48rem)").matches) return;
+  const target = box.querySelector<HTMLElement>(":scope > div:first-child");
+  if (!target) return;
+  const from = card.getBoundingClientRect();
+  const to = target.getBoundingClientRect();
+  if (!from.width || !to.width) return;
+  const ghost = card.cloneNode(true) as HTMLElement;
+  ghost.removeAttribute("data-community-cover");
+  Object.assign(ghost.style, { position: "fixed", left: `${from.left}px`, top: `${from.top}px`, width: `${from.width}px`, height: `${from.height}px`, margin: "0", zIndex: "70", pointerEvents: "none" });
+  document.body.appendChild(ghost);
+  target.style.opacity = "0";
+  const ease = "cubic-bezier(0.32, 0.72, 0, 1)";
+  const ms = 460;
+  const flight = ghost.animate(
+    [
+      { left: `${from.left}px`, top: `${from.top}px`, width: `${from.width}px`, height: `${from.height}px`, borderRadius: "24px" },
+      { left: `${to.left}px`, top: `${to.top}px`, width: `${to.width}px`, height: `${to.height}px`, borderRadius: "30px" },
+    ],
+    { duration: ms, easing: ease, fill: "forwards" },
+  );
+  // The name grows from the card's 19 px to the page's 28 px, from its corner, and comes in to the page's padding.
+  const name = ghost.querySelector<HTMLElement>("[data-cover-name]");
+  name?.animate([{ transform: "translate(0, 0) scale(1)" }, { transform: `translate(${(document.dir === "rtl" ? -8 : 8)}px, -${to.height > from.height ? 36 : 0}px) scale(${28 / 19})` }], { duration: ms, easing: ease, fill: "forwards" });
+  ghost.querySelector<HTMLElement>("[data-cover-chip]")?.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms * 0.4, fill: "forwards" });
+  const rest = Array.from(box.parentElement?.children ?? []).filter((el) => el !== box && el.tagName !== "HEADER") as HTMLElement[];
+  box.querySelectorAll<HTMLElement>(":scope > :not(:first-child)").forEach((el) => rest.push(el));
+  for (const el of rest) el.animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 480, delay: ms * 0.45, easing: ease, fill: "backwards" });
+  let done = false;
+  const land = () => {
+    if (done) return;
+    done = true;
+    target.style.opacity = "";
+    void ghost.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, fill: "forwards" }).finished.then(
+      () => ghost.remove(),
+      () => ghost.remove(),
+    );
+  };
+  flight.finished.then(land, land);
+  return () => {
+    flight.cancel();
+    target.style.opacity = "";
+    ghost.remove();
+  };
 }
 
 function CreateCommunity({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -81,17 +147,15 @@ function CreateCommunity({ open, onClose }: { open: boolean; onClose: () => void
         <input required value={name} onChange={(e) => setName(e.target.value)} maxLength={60} placeholder={t("groups.community.name")} aria-label={t("groups.community.name")} dir="auto" className="field h-14 rounded-2xl px-4 text-[16px] outline-none placeholder:text-muted-foreground" />
         <textarea value={description} onChange={(e) => setDescription(e.target.value)} maxLength={300} rows={3} placeholder={t("groups.community.about")} aria-label={t("groups.community.description")} dir="auto" className="field resize-none rounded-2xl px-4 py-3 text-[15px] outline-none placeholder:text-muted-foreground" />
         {/* Private and sealed, or listed in Discover: one switch, with what each means said under it. */}
-        <div className="glass flex min-h-[60px] items-center gap-3 rounded-2xl ps-4 pe-3.5 py-3">
+        <div className="glass flex min-h-[64px] items-center gap-3 rounded-2xl ps-3.5 pe-3.5 py-3">
           <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-[12px] bg-foreground/[0.06] text-foreground">
             {listed ? <Globe size={18} strokeWidth={1.9} /> : <Lock size={17} strokeWidth={2} />}
           </span>
           <span className="min-w-0 flex-1">
             <span className="block text-[15px] leading-snug font-medium">{t("groups.community.listed")}</span>
-            <span className="mt-0.5 block text-[12.5px] leading-snug text-muted-foreground">{listed ? t("groups.community.listedOn") : t("groups.community.listedOff")}</span>
           </span>
           <Switch checked={listed} onChange={setListed} label={t("groups.community.listed")} />
         </div>
-        <p className="px-1 text-[13px] leading-relaxed text-muted-foreground">{t("groups.community.note")}</p>
         {error && <p role="alert" className="px-1 text-[13.5px] text-(--danger)">{errorText(error)}</p>}
         <Button type="submit" className="mt-1 w-full" disabled={!name.trim() || busy}>
           {busy ? t("chats.group.creating") : t("groups.community.create")}
@@ -109,29 +173,53 @@ export function CommunitiesFrame({ children }: { children: ReactNode }) {
   const router = useRouter();
   const { dir } = useI18n();
   const id = /^\/communities\/([^/?#]+)/.exec(pathname)?.[1];
-  const split = useIsSplit();
+  // On a computer the list stays on the left and the community opens beside it, as Channels does; on a phone a community is
+  // pushed over the list.
+  const split = useIsDesktop();
   const calm = useCalmMotion();
   const reduce = usePrefersReducedMotion() || calm;
   const listRef = useRef<HTMLDivElement>(null);
   const paneRef = useRef<HTMLDivElement>(null);
   const shadeRef = useRef<HTMLDivElement>(null);
-  const push = usePush({ under: listRef, over: paneRef, shade: shadeRef }, { top: !!id, enabled: !split, rtl: dir === "rtl", still: reduce, onBack: () => router.push("/communities") });
+  const push = usePush({ under: listRef, over: paneRef, shade: shadeRef }, { top: !!id, enabled: !split, rtl: dir === "rtl", still: reduce, onBack: () => goBack(router, "/communities") });
   const [last, setLast] = useState(id);
   if (id && id !== last) setLast(id);
   const shown = id ?? (push.both ? last : undefined);
+  // On a computer the pane beside the list moves on its own: a community opened slides in from the list's side as it fades
+  // up, and another one taking its place does the same, a shorter way. Closing one fades the index back.
+  const paneShown = useRef(shown);
+  useLayoutEffect(() => {
+    const prev = paneShown.current;
+    paneShown.current = shown;
+    const el = paneRef.current;
+    if (!split || prev === shown || !el) return;
+    if (reduce) {
+      el.animate([{ opacity: 0.6 }, { opacity: 1 }], { duration: 180, easing: "ease-out" });
+      return;
+    }
+    const s = dir === "rtl" ? -1 : 1;
+    const by = !shown ? 0 : prev ? 18 : 36;
+    el.animate(
+      [
+        { transform: `translate3d(${s * by}px,${by ? 0 : 6}px,0)`, opacity: prev && shown ? 0.35 : 0.15 },
+        { transform: "none", opacity: 1 },
+      ],
+      { duration: prev && shown ? 280 : 360, easing: "cubic-bezier(0.32, 0.72, 0, 1)" },
+    );
+  }, [shown, split, reduce, dir]);
   return (
     <div className="relative flex min-h-0 min-w-0 flex-1">
-      <div ref={listRef} className={cn("flex min-h-0 w-full flex-col", id && !push.both && "hidden")}>
-        <Column>
-          <CommunitiesScreen />
-        </Column>
+      <div ref={listRef} className={cn("min-h-0 min-w-0 flex-col md:flex md:w-[360px] md:flex-none md:shrink-0 md:border-e md:border-foreground/[0.07] lg:w-[380px]", id && !push.both ? "hidden" : "flex flex-1")}>
+        <CommunitiesScreen selectedId={id ? decodeURIComponent(id) : undefined} compact={split} />
       </div>
       {push.both && <div ref={shadeRef} aria-hidden className="pointer-events-none absolute inset-0 z-10 bg-black/[0.1] opacity-0" />}
-      <div ref={paneRef} className={cn("relative min-h-0 min-w-0 flex-1 flex-col", shown ? "flex" : "hidden", push.both && PUSHED)}>
-        {shown && (
+      <div ref={paneRef} className={cn("relative min-h-0 min-w-0 flex-1 flex-col", shown ? "flex" : "hidden md:flex", push.both && PUSHED)}>
+        {shown ? (
           <Column>
             <CommunityDetail key={shown} id={decodeURIComponent(shown)} />
           </Column>
+        ) : (
+          <CommunityIndex />
         )}
         <PullEdge push={push} />
       </div>
@@ -140,7 +228,31 @@ export function CommunitiesFrame({ children }: { children: ReactNode }) {
   );
 }
 
-function CommunitiesScreen() {
+// The right side on a computer with no community open: the picture, and a way to start one (the list's sheet opens).
+const NEW_COMMUNITY = "parley:new-community";
+function CommunityIndex() {
+  const { t } = useI18n();
+  const { state } = useApp();
+  const none = !state.communities.some((c) => c.joined);
+  return (
+    <div className="flex min-h-0 flex-1 flex-col">
+      <Empty
+        pane
+        icon={Users}
+        art="communities"
+        title={t("groups.community.title")}
+        text={none ? t("groups.community.empty") : undefined}
+        action={
+          <Button onClick={() => window.dispatchEvent(new Event(NEW_COMMUNITY))}>
+            <Plus size={15} /> {t("groups.community.new")}
+          </Button>
+        }
+      />
+    </div>
+  );
+}
+
+function CommunitiesScreen({ selectedId, compact }: { selectedId?: string; compact?: boolean }) {
   const router = useRouter();
   const firstShow = useFirstShow("communities");
   const { state, sync, toast } = useApp();
@@ -165,6 +277,12 @@ function CommunitiesScreen() {
     };
   }, [joinedCount]);
 
+  useEffect(() => {
+    const open = () => setCreating(true);
+    window.addEventListener(NEW_COMMUNITY, open);
+    return () => window.removeEventListener(NEW_COMMUNITY, open);
+  }, []);
+
   const join = async (c: Discoverable) => {
     const res = await joinCommunity(c.id, true);
     if (!res.ok) return toast(errorText(res));
@@ -175,20 +293,62 @@ function CommunitiesScreen() {
   return (
     <>
       <header className="flex items-center gap-1 ps-1.5 pe-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:gap-2 md:px-6 md:pt-6">
-        <IconButton label={t("common.back")} icon={ArrowLeft} mirror tone="ghost" onClick={() => (window.history.length > 1 ? router.back() : router.push("/chats"))} />
+        {/* On a computer Communities is on the rail, so its list is a place of its own, with no way back to show. */}
+        <IconButton label={t("common.back")} icon={ArrowLeft} mirror tone="ghost" className="md:hidden" onClick={() => goBack(router, "/chats")} />
         <h1 className="min-w-0 flex-1 truncate text-[20px] leading-tight font-bold tracking-[-0.01em]">{t("groups.community.title")}</h1>
         {!empty && <IconButton label={t("groups.community.new")} icon={Plus} tone="glass" size="sm" onClick={() => setCreating(true)} />}
       </header>
       <ScrollPage>
-        {joined.length > 0 && <h3 className="px-4 pt-4 pb-2 text-[12.5px] font-semibold text-muted-foreground md:px-6">{t("groups.community.yours")}</h3>}
-        <div className="grid grid-cols-[minmax(0,1fr)] gap-3 px-4 md:grid-cols-2 md:gap-4 md:px-6">
+        {joined.length > 0 && <h3 className="px-4 pt-4 pb-2 text-[12.5px] font-semibold text-muted-foreground md:px-6 md:pt-1">{t("groups.community.yours")}</h3>}
+        <div className={cn("grid grid-cols-[minmax(0,1fr)] gap-2 px-4", compact && "gap-0.5 px-2.5")}>
           {joined.map((c, i) => {
             const announcement = state.chats.find((x) => x.id === c.announcementChatId);
             const groupCount = state.chats.filter((x) => x.communityId === c.id && x.kind === "group" && !x.exited).length + (announcement ? 1 : 0);
+            const photo = announcement?.banner || undefined;
+            // On a computer the list is a column of rows, as the chat list is: the cover as a tile, the name and what it is
+            // beside it. The community opens in the pane beside the list.
+            if (compact)
+              return (
+                <Link
+                  key={c.id}
+                  href={`/communities/${c.id}`}
+                  aria-current={selectedId === c.id ? "page" : undefined}
+                  className={cn(
+                    "group flex items-center gap-3 rounded-[16px] px-2.5 py-2 transition-colors duration-base hover:bg-foreground/[0.04] active:bg-foreground/[0.06]",
+                    selectedId === c.id && "bg-foreground/[0.07] hover:bg-foreground/[0.07]",
+                  )}
+                >
+                  <span aria-hidden className="relative size-12 shrink-0 overflow-hidden rounded-[14px] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.12)]" style={photo ? undefined : { background: hueGradient(announcement?.bannerHue ?? c.hue) }}>
+                    {photo ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={photo} alt="" className="absolute inset-0 size-full object-cover" />
+                    ) : (
+                      <span className="absolute inset-0 grid place-items-center text-[18px] font-bold text-white/95 drop-shadow-sm">{Array.from(c.name.trim())[0]?.toUpperCase()}</span>
+                    )}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-[15px] leading-snug font-semibold">{c.name}</span>
+                    <span className="block truncate text-[13px] leading-snug text-muted-foreground">{c.description || t("groups.community.groups", { count: groupCount })}</span>
+                  </span>
+                </Link>
+              );
             return (
               <motion.div key={c.id} initial={firstShow ? { opacity: 0, y: 10 } : false} animate={{ opacity: 1, y: 0 }} transition={{ ...spring, delay: stagger(i, 0.05) }}>
-                <Link href={`/communities/${c.id}`} className="group block rounded-[26px] p-1.5 transition-colors hover:bg-foreground/[0.03] active:bg-foreground/[0.05]">
-                  <Cover hue={c.hue} name={c.name} count={announcement ? (announcement.memberCount ?? announcement.memberIds.length) : 0} />
+                <Link
+                  href={`/communities/${c.id}`}
+                  onClick={(e) => {
+                    const cover = e.currentTarget.querySelector<HTMLElement>("[data-community-cover]");
+                    if (cover) leaving = { id: c.id, cover, at: performance.now() };
+                  }}
+                  aria-current={selectedId === c.id ? "page" : undefined}
+                  className={cn("group block rounded-[26px] p-1.5 transition-colors hover:bg-foreground/[0.03] active:bg-foreground/[0.05]", selectedId === c.id && "bg-foreground/[0.06] hover:bg-foreground/[0.06]")}
+                >
+                  <Cover
+                    hue={announcement?.bannerHue ?? c.hue}
+                    photo={announcement?.banner || undefined}
+                    name={c.name}
+                    count={announcement ? (announcement.memberCount ?? announcement.memberIds.length) : 0}
+                  />
                   <p className="line-clamp-2 px-3 pt-2.5 pb-1 text-[14px] leading-snug text-muted-foreground">{c.description || t("groups.community.groups", { count: groupCount })}</p>
                 </Link>
               </motion.div>
@@ -199,13 +359,15 @@ function CommunitiesScreen() {
         {/* The directory as one grouped list, as Settings is: a row each, the lines between them starting at the words, and
             its label in from the card's edge as every label over a card is. */}
         {discover && discover.length > 0 && (
-          <div className="px-4 pt-7 md:px-6">
+          <div className={cn("px-4 pt-7", compact && "px-3 pt-6")}>
             <h3 className="px-4 pb-2 text-[12.5px] font-semibold text-muted-foreground">{t("groups.community.discover")}</h3>
             <ul role="list" className="glass scroll-rise overflow-hidden rounded-[22px]">
               {discover.map((c) => (
                 <li key={c.id} className="group/row flex items-center gap-3.5 ps-3.5">
-                  <span aria-hidden className="glass-strong grid size-11 shrink-0 place-items-center rounded-[14px] text-foreground">
-                    <Users size={19} />
+                  {/* Its colour and first letter, the same tile a joined community has, so the list reads as communities and
+                      not as the same grey icon down the side. */}
+                  <span aria-hidden className="relative grid size-11 shrink-0 place-items-center overflow-hidden rounded-[14px] text-[17px] font-bold text-white/95 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.12)]" style={{ background: hueGradient(c.hue) }}>
+                    <span className="drop-shadow-sm">{Array.from(c.name.trim())[0]?.toUpperCase()}</span>
                   </span>
                   <span className="flex min-w-0 flex-1 items-center gap-3 border-t border-foreground/[0.07] py-3 pe-3.5 group-first/row:border-t-0">
                     <span className="min-w-0 flex-1">
@@ -257,6 +419,22 @@ function CommunityDetail({ id }: { id: string }) {
   const [editing, setEditing] = useState(false);
   const [managing, setManaging] = useState(false);
   const [reload, setReload] = useState(0);
+  // Add members: the people picker opens here, over the community, and whoever is picked is added to its announcements.
+  const [adding, setAdding] = useState(false);
+  const [refused, setRefused] = useState<RefusedResult | null>(null);
+  // The cover's colour sheet, and the cover's photo picker for the sheet's upload tile (EditableBanner sets it).
+  const [toneOpen, setToneOpen] = useState(false);
+  const coverPick = useRef<(() => void) | null>(null);
+  const coverBox = useRef<HTMLDivElement>(null);
+  const calm = useCalmMotion();
+  const still = usePrefersReducedMotion() || calm;
+  useLayoutEffect(() => {
+    const from = leaving;
+    leaving = null;
+    const box = coverBox.current;
+    if (!from || from.id !== id || still || performance.now() - from.at > 1500 || !box) return;
+    return morphCover(from.cover, box);
+  }, [id, still]);
 
   // Groups added or taken out change the chats this person has, or their community: either reads the page again.
   const communityGroupCount = state.chats.filter((c) => c.communityId === id).length;
@@ -276,6 +454,7 @@ function CommunityDetail({ id }: { id: string }) {
     return (
       <StatusScreen
         icon={Users}
+        art="communities"
         title={t("groups.community.notFound")}
         actions={
           <StatusAction href="/communities" primary>
@@ -292,6 +471,31 @@ function CommunityDetail({ id }: { id: string }) {
   const admin = community.admin === true || (!!announcement && announcement.admins.includes(state.me.id));
   const sealed = community.nameCipher !== undefined;
 
+  const coverHue = announcement?.bannerHue ?? community.hue;
+  const coverPhoto = announcement?.banner ?? "";
+  // The name and counts over the cover. They let taps through, so an admin's tap reaches the cover's own menu.
+  const coverWords = (
+    <>
+      {/* Deeper under a picture, which can be light anywhere, than under the community's own colour. */}
+      <div className={cn("pointer-events-none absolute inset-0 bg-gradient-to-t to-transparent", coverPhoto ? "from-black/70 via-black/25" : "from-black/45 via-black/5")} />
+      {/* Over a picture the words also carry a soft shadow of their own, so they hold on a light one. */}
+      <div className={cn("pointer-events-none absolute inset-x-0 bottom-0 p-6 pe-16 text-white", coverPhoto && "[text-shadow:0_1px_2px_rgb(0_0_0/0.4),0_2px_18px_rgb(0_0_0/0.5)]")}>
+        <h2 className="text-[28px] leading-tight font-bold tracking-[-0.02em]" dir="auto">
+          {community.name}
+        </h2>
+        <p className="mt-1 text-[13.5px] text-white/85" data-community-count>
+          {t("groups.community.members", { count: members })} · {t("groups.community.groups", { count: (info ? info.groups.length : groups.length) + (announcement ? 1 : 0) })}
+        </p>
+        {/* A private community's name and description are sealed (lib/e2e/group.ts): said once, quietly, under its name. */}
+        {sealed && (
+          <p className="mt-1.5 flex items-center gap-1.5 text-[12.5px] text-white/80">
+            <Lock size={12} strokeWidth={2.2} aria-hidden /> {t("groups.community.privateNote")}
+          </p>
+        )}
+      </div>
+    </>
+  );
+
   // An encrypted group's name is not known to someone outside it, so it is shown as the placeholder (lib/server/engine.ts communityGroups).
   const nameOf = (g: { name: string; encrypted: boolean }) => (g.encrypted ? t("chats.palette.group") : g.name);
 
@@ -304,7 +508,7 @@ function CommunityDetail({ id }: { id: string }) {
     const res = await joinCommunity(community.id, false);
     if (!res.ok) return toast(errorText(res));
     await sync();
-    router.push("/communities");
+    goBack(router, "/communities");
   };
 
   // A failed join says why (the server's own words), rather than doing nothing.
@@ -317,26 +521,40 @@ function CommunityDetail({ id }: { id: string }) {
   return (
     <ScrollPage className="pb-10" edge={false}>
       <header className="flex items-center gap-1 ps-1.5 pe-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:gap-2 md:px-6 md:pt-6">
-        <IconButton label={t("common.back")} icon={ArrowLeft} mirror tone="ghost" onClick={() => router.push("/communities")} />
-        <h1 className="flex-1 text-[20px] font-bold tracking-[-0.01em]">{t("groups.community.heading")}</h1>
+        {/* On a computer the list is beside it, so there is nothing to go back to. */}
+        <IconButton label={t("common.back")} icon={ArrowLeft} mirror tone="ghost" className="md:hidden" onClick={() => goBack(router, "/communities")} />
+        <h1 className="flex-1 text-[20px] font-bold tracking-[-0.01em] md:ps-1">{t("groups.community.heading")}</h1>
         {admin && <IconButton label={t("groups.community.edit")} icon={Pencil} tone="glass" size="sm" onClick={() => setEditing(true)} />}
       </header>
-      <div className="px-4 md:px-6">
-        <div className="relative h-[200px] overflow-hidden rounded-[30px]" style={{ background: hueGradient(community.hue) }}>
-          <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-black/5 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 p-6 text-white">
-            <h2 className="text-[28px] leading-tight font-bold tracking-[-0.02em]" dir="auto">{community.name}</h2>
-            <p className="mt-1 text-[13.5px] text-white/85" data-community-count>
-              {t("groups.community.members", { count: members })} · {t("groups.community.groups", { count: (info ? info.groups.length : groups.length) + (announcement ? 1 : 0) })}
-            </p>
-            {/* A private community's name and description are sealed (lib/e2e/group.ts): said once, quietly, under its name. */}
-            {sealed && (
-              <p className="mt-1.5 flex items-center gap-1.5 text-[12.5px] text-white/80">
-                <Lock size={12} strokeWidth={2.2} aria-hidden /> {t("groups.community.privateNote")}
-              </p>
+      <div ref={coverBox} className="px-4 md:px-6">
+        {/* The cover's picture and colour are its announcements' banner (chatBanner and chatTone on that channel), so a private
+            community's picture is sealed with its key, as a group's is. Its admins change it from the cover itself. */}
+        {admin && announcement ? (
+          <EditableBanner
+            name={community.name}
+            hue={coverHue}
+            banner={coverPhoto}
+            seal={isEncryptedGroup(announcement)}
+            className="h-[200px] rounded-[30px]"
+            background={hueGradient}
+            onSave={(src) => {
+              act({ type: "chatBanner", chatId: announcement.id, src });
+              toast(src ? t("settings.profile.bannerUpdated") : t("settings.profile.bannerRemoved"));
+            }}
+            extra={[{ key: "colour", label: t("info.banner.colour"), icon: Palette, onSelect: () => setToneOpen(true) }]}
+            pickRef={coverPick}
+          >
+            {coverWords}
+          </EditableBanner>
+        ) : (
+          <div className="relative h-[200px] overflow-hidden rounded-[30px]" style={coverPhoto ? undefined : { background: hueGradient(coverHue) }}>
+            {coverPhoto && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={coverPhoto} alt="" className="absolute inset-0 size-full object-cover" />
             )}
+            {coverWords}
           </div>
-        </div>
+        )}
         {community.description && <p className="px-2 pt-4 text-[15px] leading-relaxed text-muted-foreground" dir="auto">{community.description}</p>}
 
         <CommunityEvents community={community} />
@@ -345,7 +563,7 @@ function CommunityDetail({ id }: { id: string }) {
           {announcement && <Row icon={Megaphone} title={announcement.name} subtitle={t("groups.community.announcements")} href={`/chats/${announcement.id}`} />}
           {/* People come into a private community by being added to its announcements, by its admins. */}
           {sealed && announcement && announcement.admins.includes(state.me.id) && (
-            <Row icon={UserPlus} title={t("groups.community.addMembers")} subtitle={t("groups.community.addMembersSub")} href={`/chats/${announcement.id}/info`} />
+            <Row icon={UserPlus} title={t("groups.community.addMembers")} onClick={() => setAdding(true)} />
           )}
           {groups.map((g) => (
             <Row key={g.id} icon={Hash} title={g.name} subtitle={t("groups.community.members", { count: g.memberIds.length })} href={`/chats/${g.id}`} />
@@ -355,7 +573,7 @@ function CommunityDetail({ id }: { id: string }) {
           ))}
           {!announcement && groups.length === 0 && joinable.length === 0 && (info === null ? <Loading className="py-5" /> : <p className="px-4 py-5 text-[14px] text-muted-foreground">{t("groups.community.noGroups")}</p>)}
           {community.joined && <Row icon={Plus} title={t("groups.community.newGroup")} href={`/new/group?community=${community.id}`} />}
-          {admin && <Row icon={Layers} title={t("groups.community.manage")} subtitle={t("groups.community.manageSub")} onClick={() => setManaging(true)} />}
+          {admin && <Row icon={Layers} title={t("groups.community.manage")} onClick={() => setManaging(true)} />}
         </UiGroup>
 
         {/* A private community takes people in only when its admins add them, so there is no Join to press: the line says so. */}
@@ -380,6 +598,44 @@ function CommunityDetail({ id }: { id: string }) {
         onClose={() => setConfirmLeave(false)}
       />
       {admin && <EditCommunity open={editing} onClose={() => setEditing(false)} community={community} />}
+      {admin && announcement && (
+        <BannerToneSheet
+          open={toneOpen}
+          onClose={() => setToneOpen(false)}
+          current={announcement.bannerHue ?? null}
+          tone={hueGradient}
+          onPick={(hue) => {
+            setToneOpen(false);
+            act({ type: "chatTone", chatId: announcement.id, hue });
+          }}
+          onUpload={() => {
+            coverPick.current?.();
+            setToneOpen(false);
+          }}
+        />
+      )}
+      {announcement && (
+        <ContactSheet
+          open={adding}
+          onClose={() => setAdding(false)}
+          title={t("groups.community.addMembers")}
+          exclude={announcement.memberIds}
+          emptyText={t("info.addNoMatch")}
+          onPick={(person, user) => {
+            setAdding(false);
+            void (async () => {
+              const res = await addGroupMembers(announcement.id, [person], await keyEnvelopeForPeople(announcement, [person]));
+              if (!res.ok) return toast(errorText(res));
+              if (res.refused.length) return setRefused({ chatId: announcement.id, chatName: community.name, refused: res.refused, canInvite: false });
+              if (res.added.length) {
+                toast(t("info.addedTo", { name: user.name.split(" ")[0], group: community.name }));
+                setReload((n) => n + 1);
+              }
+            })();
+          }}
+        />
+      )}
+      <RefusedSheet result={refused} onClose={() => setRefused(null)} />
       {admin && <ManageGroups open={managing} onClose={() => setManaging(false)} community={community} inIt={info?.groups ?? []} onChanged={() => setReload((n) => n + 1)} />}
     </ScrollPage>
   );
@@ -489,22 +745,21 @@ function ManageGroups({ open, onClose, community, inIt, onChanged }: { open: boo
   };
   return (
     <Sheet open={open} onClose={onClose} title={t("groups.community.manage")}>
-      <div className="flex flex-col gap-5 px-5 pt-1 pb-6">
+      <div className="flex flex-col gap-4 px-5 pb-6">
         <section>
-          <h3 className="px-1 pb-2 text-[12.5px] font-semibold text-muted-foreground">{t("groups.community.inThis", { count: inIt.length })}</h3>
-          {inIt.length ? <ul className={cn(SHEET_CARD, "divide-y divide-foreground/[0.07]")}>{inIt.map((g) => item(g, false))}</ul> : <p className="px-1 text-[14px] text-muted-foreground">{t("groups.community.noGroups")}</p>}
+          <h3 className="pb-1.5 text-[12.5px] font-semibold text-muted-foreground">{t("groups.community.inThis", { count: inIt.length })}</h3>
+          {inIt.length ? <ul className={cn(SHEET_CARD, "divide-y divide-foreground/[0.07]")}>{inIt.map((g) => item(g, false))}</ul> : <p className="text-[14px] text-muted-foreground">{t("groups.community.noGroups")}</p>}
         </section>
         <section>
-          <h3 className="px-1 pb-2 text-[12.5px] font-semibold text-muted-foreground">{t("groups.community.yourGroups")}</h3>
+          <h3 className="pb-1.5 text-[12.5px] font-semibold text-muted-foreground">{t("groups.community.yourGroups")}</h3>
           {addable === null ? (
             <Loading className="py-5" />
           ) : candidates.length ? (
             <ul className={cn(SHEET_CARD, "divide-y divide-foreground/[0.07]")}>{candidates.map((id) => item({ id }, true))}</ul>
           ) : (
-            <p className="px-1 text-[14px] leading-relaxed text-muted-foreground">{t("groups.community.noneToAdd")}</p>
+            <p className="text-[14px] leading-relaxed text-muted-foreground">{t("groups.community.noneToAdd")}</p>
           )}
         </section>
-        <p className="px-1 text-[12.5px] leading-snug text-muted-foreground">{t("groups.community.manageNote")}</p>
       </div>
     </Sheet>
   );

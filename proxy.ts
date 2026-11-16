@@ -55,6 +55,14 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(new URL(linkId ? `/guest/${linkId}` : "/welcome", request.url));
   }
   if (pathname === "/" && document && session) return NextResponse.redirect(new URL("/chats", request.url));
+  // The app's sign-in lasts from its latest use (lib/session-policy.ts), so its cookie is renewed for the same span as it is
+  // opened. A browser's keeps the time it was given.
+  if (document && session && session.kind === "app") {
+    const res = NextResponse.next();
+    const secure = request.headers.get("x-forwarded-proto") === "https" || process.env.PARLEY_SECURE_COOKIES === "1";
+    res.cookies.set(SESSION_COOKIE, token!, cookieOptions(secure, SESSION_DAYS * 86_400));
+    return res;
+  }
   // A browser whose six hours ran out (lib/session-policy.ts) is sent to the sign-in screen saying why. A session that was
   // signed out or removed elsewhere is sent there with no note, as before.
   if (document && !session && pathname !== "/") return NextResponse.redirect(new URL(ranOut ? "/welcome?ended=1" : "/welcome", request.url));

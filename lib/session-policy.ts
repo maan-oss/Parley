@@ -5,7 +5,8 @@
 
 export const HOUR_MS = 60 * 60 * 1000;
 
-// A browser or desktop session ends six hours after it began; the Parley app keeps the 90 days it always had.
+// A browser or desktop session ends six hours after it began. The Parley app's lasts 90 days from when it was last used, so a
+// phone in use stays signed in (and keeps getting its alerts), as WhatsApp's does.
 export const WEB_SESSION_MS = 6 * HOUR_MS;
 export const APP_SESSION_MS = 90 * 24 * HOUR_MS;
 
@@ -23,9 +24,11 @@ export function sessionLifetimeMs(kind: SessionKind): number {
   return kind === "app" ? APP_SESSION_MS : WEB_SESSION_MS;
 }
 
-// Whether a session has run past its lifetime. The check is absolute: a busy session still ends at the limit.
-export function sessionEnded(kind: SessionKind, createdAt: number, now: number = Date.now()): boolean {
-  return now - createdAt > sessionLifetimeMs(kind);
+// Whether a session has run past its lifetime. A browser's check is absolute: a busy session still ends at six hours. An app's
+// counts from `lastSeen`, its latest use, when that is known.
+export function sessionEnded(kind: SessionKind, createdAt: number, now: number = Date.now(), lastSeen?: number | null): boolean {
+  const from = kind === "app" ? Math.max(createdAt, Number(lastSeen ?? createdAt)) : createdAt;
+  return now - from > sessionLifetimeMs(kind);
 }
 
 // An Indian mobile number as Parley stores it: the country code 91, then ten digits starting 6 to 9. Only these accounts are

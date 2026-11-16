@@ -59,7 +59,6 @@ function LobbySchedule({ startsAt, now, media, creator, mine, url }: { startsAt:
           </span>
         </span>
       </div>
-      {startsAt > now && <p className="mt-2 text-[12.5px] leading-snug text-muted-foreground">{t("calls.lobby.startsSoon")}</p>}
       <div className="mt-3 flex gap-2">
         <a href={googleCalendarUrl(event)} target="_blank" rel="noopener noreferrer" className={chip} data-calendar-google>
           <CalendarDays size={15} aria-hidden /> {t("thread.event.calendar.google")}
@@ -152,7 +151,7 @@ export function CallLinkLobby({ token, preview, signedOut = false }: { token: st
     return (
       <div className="app-canvas flex min-h-dvh items-center justify-center p-6">
         <div role="alert">
-          <Empty icon={Link2Off} title={copy.title} text={copy.text} action={<Button variant="glass" onClick={() => router.push(signedOut ? "/welcome" : "/calls")}>{signedOut ? t("calls.guest.openParley") : t("calls.lobby.goToCalls")}</Button>} />
+          <Empty icon={Link2Off} art="expired" title={copy.title} text={copy.text} action={<Button variant="glass" onClick={() => router.push(signedOut ? "/welcome" : "/calls")}>{signedOut ? t("calls.guest.openParley") : t("calls.lobby.goToCalls")}</Button>} />
         </div>
       </div>
     );

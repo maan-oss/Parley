@@ -69,7 +69,6 @@ export const el: Translation<typeof en> = {
   "voiceChat.handsUp_other": "{count} χέρια σηκωμένα",
   "voiceChat.invite": "Πρόσκληση για ομιλία",
   "voiceChat.inviteName": "Πρόσκληση του/της {name} για ομιλία",
-  "voiceChat.inviteSub": "Το άτομο ειδοποιείται. Το μικρόφωνό του μένει κλειστό μέχρι να το ανοίξει.",
   "voiceChat.invited": "Στάλθηκε πρόσκληση ομιλίας στον/στην {name}",
   "voiceChat.lower": "Κατέβασμα χεριού",
   "voiceChat.lowerName": "Κατέβασμα του χεριού του/της {name}",
@@ -81,6 +80,5 @@ export const el: Translation<typeof en> = {
   "voiceChat.captionsOff": "Απενεργοποίηση ζωντανών υποτίτλων",
   "voiceChat.captionsPreparing": "Προετοιμασία υποτίτλων σε αυτή τη συσκευή…",
   "voiceChat.captionsWaiting": "Όσα λένε οι συμμετέχοντες θα εμφανίζονται εδώ.",
-  "voiceChat.captionsNote": "Γράφονται σε αυτή τη συσκευή. Ο ήχος της κλήσης δεν στέλνεται πουθενά.",
   "voiceChat.captionsUnavailable": "Οι ζωντανοί υπότιτλοι δεν είναι διαθέσιμοι στη γλώσσα σας σε αυτή τη συσκευή.",
 };

@@ -12,7 +12,7 @@ import type { ChannelInfo, ChannelOverview, FollowedChannel } from "@/lib/channe
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
 import { Button, IconButton, PageTitle, SectionLabel } from "./ui";
-import { useAppRouter } from "./app-nav";
+import { useAppRouter, goBack } from "./app-nav";
 import { SearchField } from "./pickers";
 import { ChannelAvatar } from "./channel-parts";
 import { rememberChannels, useOpenCreate } from "./channel-context";
@@ -65,11 +65,12 @@ function FollowingRow({ channel, selected }: { channel: FollowedChannel; selecte
 }
 
 // A channel I could follow, with a Follow button. The name opens its page, where its posts are only for followers.
-function DiscoverRow({ channel, onFollow }: { channel: ChannelInfo; onFollow: (channel: ChannelInfo) => void }) {
+function DiscoverRow({ channel, onFollow, selected }: { channel: ChannelInfo; onFollow: (channel: ChannelInfo) => void; selected: boolean }) {
   const { t } = useI18n();
+  // The channel open beside the list is lit here as it is among the ones followed.
   return (
-    <div className="flex items-center gap-3 rounded-[20px] px-3 py-2.5">
-      <Link data-nav href={`/channels/${channel.id}`} className="flex min-w-0 flex-1 items-center gap-3">
+    <div className={cn("flex items-center gap-3 rounded-[20px] px-3 py-2.5 transition-colors hover:bg-foreground/[0.04]", selected && "bg-foreground/[0.07] hover:bg-foreground/[0.07]")}>
+      <Link data-nav href={`/channels/${channel.id}`} aria-current={selected ? "page" : undefined} className="flex min-w-0 flex-1 items-center gap-3">
         <ChannelAvatar name={channel.name} hue={channel.hue} size={46} />
         <span className="min-w-0 flex-1">
           <span className="block truncate text-[15px] font-medium" dir="auto">
@@ -80,8 +81,9 @@ function DiscoverRow({ channel, onFollow }: { channel: ChannelInfo; onFollow: (c
           </span>
         </span>
       </Link>
-      <Button data-nav size="sm" variant="glass" onClick={() => onFollow(channel)} className="shrink-0">
-        <Plus size={15} strokeWidth={2} aria-hidden />
+      {/* Compact, so the channel's name keeps the room. */}
+      <Button data-nav size="sm" variant="glass" onClick={() => onFollow(channel)} className="h-8 shrink-0 gap-1 px-3 text-[13.5px]">
+        <Plus size={14} strokeWidth={2.2} aria-hidden />
         {t("channels.follow")}
       </Button>
     </div>
@@ -161,20 +163,17 @@ export function ChannelList({ selectedId }: { selectedId?: string }) {
           a new channel is the + beside it. On a computer it is one of the rail's tabs, with the same title row as Chats,
           Updates, People and Calls. */}
       <header className="flex items-center gap-1 ps-1.5 pe-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:hidden">
-        <IconButton label={t("common.back")} icon={ArrowLeft} mirror tone="ghost" onClick={() => (window.history.length > 1 ? router.back() : router.push("/chats"))} />
+        <IconButton label={t("common.back")} icon={ArrowLeft} mirror tone="ghost" onClick={() => goBack(router, "/chats")} />
         <h1 className="min-w-0 flex-1 truncate text-[20px] leading-tight font-bold tracking-[-0.01em]">{t("channels.title")}</h1>
         {!off && <IconButton label={t("channels.create")} icon={Plus} tone="glass" size="sm" onClick={openCreate} />}
       </header>
-      <PageTitle title={t("channels.title")} className="hidden md:flex" />
+      {/* A computer's title row has the + as Communities' does, rather than a wide button over the list. */}
+      <PageTitle title={t("channels.title")} className="hidden md:flex" trailing={!off ? <IconButton label={t("channels.create")} icon={Plus} tone="glass" onClick={openCreate} /> : undefined} />
       {off ? (
         <FamilyOff icon={Megaphone} title={t("settings.family.channelsOff.title")} text={t("settings.family.channelsOff.text", { name: firstName(sup.parent.name) })} />
       ) : (
         <>
           <div className="flex flex-col gap-2.5 px-4 pb-3 md:px-6">
-            <Button variant="glass" className="w-full max-md:hidden" onClick={openCreate}>
-              <Plus size={16} strokeWidth={2} aria-hidden />
-              {t("channels.create")}
-            </Button>
             <SearchField value={query} onChange={setQuery} placeholder={t("channels.filter")} />
           </div>
           <div ref={listRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pb-28 md:px-3 md:pb-10">
@@ -189,7 +188,7 @@ export function ChannelList({ selectedId }: { selectedId?: string }) {
             <SectionLabel className="pt-5">{t("channels.discover")}</SectionLabel>
             <div className="flex flex-col gap-0.5">
               {discover.map((c) => (
-                <DiscoverRow key={c.id} channel={c} onFollow={follow} />
+                <DiscoverRow key={c.id} channel={c} onFollow={follow} selected={c.id === selectedId} />
               ))}
             </div>
             {discoverEmpty && <p className="px-4 pb-2 text-[14px] text-muted-foreground">{t("channels.discoverEmpty")}</p>}

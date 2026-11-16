@@ -145,6 +145,7 @@ export const zu: Translation<typeof en> = {
   "waiting.note": "Ukuphendula kuqeda ikholi okuyo.",
   "waiting.noteJoin": "Ukujoyina kuqeda ikholi okuyo.",
   "start.call": "Shayela",
+  "start.more": "Ezinye izindlela zokushaya ucingo",
   "start.join": "Joyina ikholi",
   "start.select": "Khetha abantu",
   "start.sendLink": "Thumela ixhumanisi lekholi",

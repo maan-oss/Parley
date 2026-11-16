@@ -116,7 +116,7 @@ export function Palette({ open, onClose }: { open: boolean; onClose: () => void 
     <AnimatePresence onExitComplete={() => setShown(false)}>
       {open && (
         <div className="fixed inset-0 z-[55] flex items-start justify-center px-3 pt-[max(12px,env(safe-area-inset-top))] md:pt-[12vh]">
-          <motion.div className="absolute inset-0 bg-black/30 backdrop-blur-[3px] dark:bg-black/50" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={fade} onClick={onClose} />
+          <motion.div className="absolute inset-0 bg-black/35 dark:bg-black/55" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={fade} onClick={onClose} />
           <motion.div
             ref={panelRef}
             role="dialog"
@@ -158,10 +158,10 @@ export function Palette({ open, onClose }: { open: boolean; onClose: () => void 
             <div ref={listRef} id="palette-results" role="listbox" className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-2">
               {noChats && (
                 <Empty
+                  compact
                   icon={MessageCircle}
                   art="chats"
                   title={t("chats.empty.title")}
-                  text={t("chats.empty.text")}
                   action={
                     <Button
                       onClick={() => {

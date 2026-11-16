@@ -7,6 +7,8 @@ export const bg: Translation<typeof en> = {
   "done.title": "Всичко е готово, {name}.",
   "name.title": "Как да ви казват хората?",
   "name.addPhoto": "Добавете снимка",
+  "name.greet": "Приятно ни е да се запознаем, {name}.",
+  "name.photoReason": "Добавете снимка, за да знаят хората, че сте вие.",
   "name.changePhoto": "Смени снимката",
   "alerts.title": "Да получавам ли известия?",
   "label": "Настройване на Parley",

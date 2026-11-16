@@ -49,11 +49,15 @@ const middle = (b) => b.x + b.width / 2;
 
 async function signUp(page, who) {
   await page.goto(`${BASE}/welcome`);
-  await page.getByRole("tab", { name: "Create account", exact: true }).click();
+  await page.getByRole("button", { name: "Create account", exact: true }).click();
   await page.getByLabel("Your name", { exact: true }).fill(who.name);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Password", { exact: true }).fill(who.pw);
+  await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
+  await page.locator("form button[type=submit]").click();
   await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup", { timeout: T });
@@ -113,11 +117,11 @@ const L = {
     settings: "Paramètres",
     rows: ["Compte", "Confidentialité", "Appareils connectés", "Discussions", "Notifications", "Apparence", "Vos données", "Aide et informations"],
     signOut: "Se déconnecter",
-    account: { title: "Compte", buttons: ["Modifier le nom", "Changer de nom d’utilisateur", "Enregistrer le numéro", "Changer de mot de passe", "Configurer", "Créer un nouveau code de récupération"], username: "Nom d’utilisateur", current: "Mot de passe actuel", del: /^Supprimer le compte/, delSheet: `Supprimer votre compte${NB}?`, keep: "Garder le compte" },
+    account: { title: "Compte", buttons: ["Modifier le nom", "Changer de mot de passe", "Configurer", "Créer un nouveau code de récupération"], saveUsername: "Changer de nom d’utilisateur", username: "Nom d’utilisateur", current: "Mot de passe actuel", del: /^Supprimer le compte/, delSheet: `Supprimer votre compte${NB}?`, keep: "Garder le compte" },
     privacy: { title: "Confidentialité", photo: "Photo de profil", everyone: "Tout le monde", status: "Statut", except: "Mes contacts sauf…", contacts: "Mes contacts", hideSheet: "Masquer mon statut pour…", none: "Tous vos contacts verront vos statuts", one: "1 personne ne verra pas vos statuts", done: "Terminé", receipts: "Confirmations de lecture", blocked: "Bloqués", blockedTitle: "Bloqués", noneBlocked: "Personne n’est bloqué" },
     devices: { title: "Appareils connectés", lead: "Utiliser Parley dans un autre navigateur", signedIn: "Connectés", row: /Chrome sur Linux · cet appareil/, active: /^Actif maintenant · depuis /, link: "Associer un nouvel appareil" },
     chats: { title: "Discussions", display: "Affichage", enter: "Entrée pour envoyer", opensOn: "La liste des discussions s’ouvre sur", unread: "Non lues", download: "Téléchargement auto des médias", wifi: "Wi-Fi uniquement", timer: /^Messages éphémères par défaut/, timerSheet: "Messages éphémères par défaut", h24: /^24 heures/, timerOn: `Nouvelles discussions${NB}: 24 heures`, lockedShow: "Afficher les discussions verrouillées dans la liste", clearAll: /^Vider toutes les discussions/, clearSheet: `Vider toutes les discussions${NB}?`, cancel: "Annuler" },
-    notifications: { title: "Notifications", desktop: "Alertes sur ordinateur", closed: "Alertes quand Parley est fermé", sounds: "Sons", tone: "Son des messages", glass: /^Cristal/, play: "Écouter Cristal" },
+    notifications: { title: "Notifications", desktop: "Alertes sur ordinateur", phone: "Alertes sur ce téléphone", closed: "Alertes quand Parley est fermé", sounds: "Sons", tone: "Son des messages", glass: /^Cristal/, play: "Écouter Cristal" },
     appearance: { title: "Apparence", theme: "Thème" },
     accessibility: { title: "Accessibilité", motion: "Réduire les animations", size: "Taille du texte", larger: "Grande" },
     storage: { title: "Vos données", saved: "Enregistré pour votre compte", texts: "Messages texte", download: /^Télécharger mes données/, action: "Télécharger" },
@@ -131,11 +135,11 @@ const L = {
     settings: "सेटिंग्स",
     rows: ["खाता", "प्राइवेसी", "लिंक किए गए डिवाइस", "चैट", "नोटिफ़िकेशन", "दिखावट", "आपका डेटा", "मदद और जानकारी"],
     signOut: "साइन आउट करें",
-    account: { title: "खाता", buttons: ["नाम बदलें", "यूज़रनेम बदलें", "नंबर सेव करें", "पासवर्ड बदलें", "सेट अप करें", "नया रिकवरी कोड बनाएँ"], username: "यूज़रनेम", current: "मौजूदा पासवर्ड", del: /^खाता डिलीट करें/, delSheet: "अपना खाता डिलीट करें?", keep: "खाता रखें" },
+    account: { title: "खाता", buttons: ["नाम बदलें", "पासवर्ड बदलें", "सेट अप करें", "नया रिकवरी कोड बनाएँ"], saveUsername: "यूज़रनेम बदलें", username: "यूज़रनेम", current: "मौजूदा पासवर्ड", del: /^खाता डिलीट करें/, delSheet: "अपना खाता डिलीट करें?", keep: "खाता रखें" },
     privacy: { title: "प्राइवेसी", photo: "प्रोफ़ाइल फ़ोटो", everyone: "सभी", status: "स्टेटस", except: "मेरे कॉन्टैक्ट, इनको छोड़कर…", contacts: "मेरे कॉन्टैक्ट", hideSheet: "स्टेटस इनसे छिपाएँ…", none: "आपके सभी कॉन्टैक्ट आपके अपडेट देखेंगे", one: "1 व्यक्ति आपके अपडेट नहीं देखेगा", done: "हो गया", receipts: "पढ़ने की रसीद", blocked: "ब्लॉक किए गए", blockedTitle: "ब्लॉक किए गए", noneBlocked: "किसी को ब्लॉक नहीं किया गया है" },
     devices: { title: "लिंक किए गए डिवाइस", lead: "किसी दूसरे ब्राउज़र पर Parley इस्तेमाल करें", signedIn: "साइन इन", row: /Linux पर Chrome · यह डिवाइस/, active: /^अभी सक्रिय · .+ से$/, link: "नया डिवाइस लिंक करें" },
     chats: { title: "चैट", display: "डिस्प्ले", enter: "Enter से भेजें", opensOn: "चैट सूची इस पर खुले", unread: "अपठित", download: "मीडिया अपने-आप डाउनलोड", wifi: "सिर्फ़ Wi-Fi", timer: /^डिफ़ॉल्ट गायब होने वाले मैसेज/, timerSheet: "डिफ़ॉल्ट गायब होने वाले मैसेज", h24: /^24 घंटे/, timerOn: "नई चैट में टाइमर: 24 घंटे", lockedShow: "लॉक की गई चैट को चैट सूची में दिखाएँ", clearAll: /^सभी चैट खाली करें/, clearSheet: "सभी चैट खाली करें?", cancel: "रद्द करें" },
-    notifications: { title: "नोटिफ़िकेशन", desktop: "डेस्कटॉप नोटिफ़िकेशन", closed: "Parley बंद होने पर नोटिफ़िकेशन", sounds: "आवाज़", tone: "मैसेज टोन", glass: /^ग्लास/, play: "ग्लास चलाएँ" },
+    notifications: { title: "नोटिफ़िकेशन", desktop: "डेस्कटॉप नोटिफ़िकेशन", phone: "इस फ़ोन पर सूचनाएँ", closed: "Parley बंद होने पर नोटिफ़िकेशन", sounds: "आवाज़", tone: "मैसेज टोन", glass: /^ग्लास/, play: "ग्लास चलाएँ" },
     appearance: { title: "दिखावट", theme: "थीम" },
     accessibility: { title: "सुलभता", motion: "एनिमेशन कम करें", size: "टेक्स्ट का साइज़", larger: "बड़ा" },
     storage: { title: "आपका डेटा", saved: "आपके खाते में सेव", texts: "टेक्स्ट मैसेज", download: /^मेरा डेटा डाउनलोड करें/, action: "डाउनलोड करें" },
@@ -177,6 +181,13 @@ async function settingsTour(page, lang, prefix) {
   await check(`${lang}: Account heading`, sectionHeading(s.account.title).waitFor({ timeout: T }));
   for (const name of s.account.buttons) await check(`${lang}: account button “${name}”`, page.getByRole("button", { name, exact: true }).waitFor({ timeout: T }));
   await check(`${lang}: username field`, page.getByRole("textbox", { name: s.account.username, exact: true }).waitFor({ timeout: T }));
+  // A Save button shows only once there is something to save: typing a new username brings it, putting it back takes it away.
+  const handleField = page.getByRole("textbox", { name: s.account.username, exact: true });
+  const handleWas = await handleField.inputValue();
+  await handleField.fill(`${handleWas}x`);
+  await check(`${lang}: account button “${s.account.saveUsername}” once the username changes`, page.getByRole("button", { name: s.account.saveUsername, exact: true }).waitFor({ timeout: T }));
+  await handleField.fill(handleWas);
+  await check(`${lang}: and gone again when it is put back`, page.getByRole("button", { name: s.account.saveUsername, exact: true }).waitFor({ state: "detached", timeout: T }));
   await check(`${lang}: current password field`, page.getByRole("textbox", { name: s.account.current, exact: true }).waitFor({ timeout: T }));
   await page.getByRole("button", { name: s.account.del }).click();
   await check(`${lang}: delete account asks first`, page.getByRole("dialog", { name: s.account.delSheet }).waitFor({ timeout: T }));
@@ -258,7 +269,9 @@ async function settingsTour(page, lang, prefix) {
   // Notifications
   await page.goto(`${BASE}/settings/notifications`);
   await check(`${lang}: Notifications heading`, sectionHeading(s.notifications.title).waitFor({ timeout: T }));
-  await check(`${lang}: desktop alerts row`, page.getByText(s.notifications.desktop, { exact: true }).waitFor({ timeout: T }));
+  // The row is named for the device: alerts on a computer, or on this phone.
+  const onPhone = (page.viewportSize()?.width ?? 1280) < 768;
+  await check(`${lang}: alerts row for this ${onPhone ? "phone" : "computer"}`, page.getByText(onPhone ? s.notifications.phone : s.notifications.desktop, { exact: true }).waitFor({ timeout: T }));
   await check(`${lang}: alerts-when-closed switch`, page.getByRole("switch", { name: s.notifications.closed }).waitFor({ timeout: T }));
   await check(`${lang}: sounds switch`, page.getByRole("switch", { name: s.notifications.sounds, exact: true }).waitFor({ timeout: T }));
   await check(`${lang}: message tones`, page.getByRole("radiogroup", { name: s.notifications.tone }).getByRole("radio", { name: s.notifications.glass }).waitFor({ timeout: T }));
@@ -286,7 +299,6 @@ async function settingsTour(page, lang, prefix) {
   // Help
   await page.goto(`${BASE}/settings/help`);
   await check(`${lang}: Help heading`, sectionHeading(s.help.title).waitFor({ timeout: T }));
-  await check(`${lang}: set up again`, page.getByRole("link", { name: s.help.again }).waitFor({ timeout: T }));
   await check(`${lang}: first question, open`, page.getByRole("button", { name: s.help.faq, expanded: true }).waitFor({ timeout: T }));
   // Keyboard shortcuts are listed on a computer only.
   if ((page.viewportSize()?.width ?? 0) >= 768) await check(`${lang}: shortcuts row`, page.getByRole("button", { name: s.help.keys }).waitFor({ timeout: T }));
@@ -300,8 +312,6 @@ async function postStatus(page, lang, prefix) {
   await check(`${lang}: Updates is titled ${u.title}`, page.getByRole("heading", { name: u.title, exact: true }).waitFor({ timeout: T }));
   await page.getByRole("button", { name: u.add, exact: true }).click();
   await page.getByRole("textbox", { name: u.text, exact: true }).fill(u.status);
-  // Done comes first and shows the update as it will be posted; then the share button posts it (redesign).
-  await page.getByRole("button", { name: { fr: "Terminé", hi: "हो गया" }[lang], exact: true }).click();
   await page.getByRole("button", { name: u.share, exact: true }).click();
   await check(`${lang}: the new status is counted (“${u.one}”)`, page.getByText(u.one, { exact: false }).waitFor({ timeout: T }));
   await noEnglish(page, lang, "Updates");

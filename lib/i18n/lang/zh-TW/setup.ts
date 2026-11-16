@@ -7,6 +7,8 @@ export const zhTW: Translation<typeof en> = {
   "done.title": "一切就緒，{name}。",
   "name.title": "大家該怎麼稱呼你？",
   "name.addPhoto": "新增照片",
+  "name.greet": "很高興認識你，{name}。",
+  "name.photoReason": "新增一張照片，讓大家認出你。",
   "name.changePhoto": "更換照片",
   "alerts.title": "要開啟通知嗎？",
   "label": "設定 Parley",

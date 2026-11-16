@@ -1,18 +1,20 @@
 "use client";
 
 // Make a GIF, from the GIF tab's tile (gif-panel.tsx): a video from the gallery, cut to at most six seconds on its
-// filmstrip (clip-trimmer.tsx), goes as a GIF: a muted clip that loops (lib/media/gif-clip.ts). The preview plays the
-// stretch picked on a loop, silent, as it will look. Loaded only when it opens.
+// filmstrip (clip-trimmer.tsx) and cropped to the part of the picture wanted (crop-frame.tsx), goes as a GIF: a muted clip
+// that loops (lib/media/gif-clip.ts). The preview plays the stretch picked on a loop, silent, as it will look. Loaded only
+// when it opens.
 
 import { useEffect, useRef, useState } from "react";
-import { Send } from "./glyphs";
+import { AnimatePresence } from "motion/react";
 import { tinyThumb } from "@/lib/media/image";
 import { GIF_MAX_SECONDS } from "@/lib/gifs";
 import { filmstrip, openClip, type ClipSource } from "@/lib/media/clip-frames";
 import { useI18n } from "./i18n";
 import { PickerSheet } from "./pickers";
-import { Button, Spinner } from "./ui";
+import { Button, Reveal, Spinner } from "./ui";
 import { ClipTrimmer, type Stretch } from "./clip-trimmer";
+import { CropFrame, WHOLE, isWhole, type CropRect } from "./crop-frame";
 
 export interface MadeGifClip {
   blob: Blob;
@@ -42,6 +44,7 @@ function MakerBody({ file, onDone, onClose }: { file: File; onDone: (gif: MadeGi
   const [failed, setFailed] = useState(false);
   const [busy, setBusy] = useState<number | null>(null);
   const [note, setNote] = useState<string | null>(null);
+  const [crop, setCrop] = useState<CropRect>(WHOLE);
   const video = useRef<HTMLVideoElement>(null);
   const stop = useRef<AbortController | null>(null);
 
@@ -112,7 +115,7 @@ function MakerBody({ file, onDone, onClose }: { file: File; onDone: (gif: MadeGi
     const ctl = new AbortController();
     stop.current = ctl;
     const { makeGifClip } = await import("@/lib/media/gif-clip");
-    const made = await makeGifClip(file, stretch, { signal: ctl.signal, onProgress: (p) => setBusy(p) });
+    const made = await makeGifClip(file, stretch, { signal: ctl.signal, onProgress: (p) => setBusy(p), crop });
     if (ctl.signal.aborted) return;
     setBusy(null);
     if (made) return onDone({ blob: made.blob, w: made.width, h: made.height, thumb });
@@ -131,7 +134,11 @@ function MakerBody({ file, onDone, onClose }: { file: File; onDone: (gif: MadeGi
 
   return (
     <div className="flex flex-col gap-4" data-gif-maker>
-      <div className="relative mx-auto grid w-full max-w-[420px] place-items-center overflow-hidden rounded-[22px] bg-black" style={{ aspectRatio: `${Math.max(0.75, Math.min(16 / 9, shape.w / shape.h))}` }}>
+      {/* The preview is the clip's own shape, as large as the sheet allows, so nothing frames it but its rounded corners. */}
+      <div
+        className="relative mx-auto overflow-hidden rounded-[22px] bg-foreground/[0.06] [transform:translateZ(0)]"
+        style={{ aspectRatio: `${shape.w} / ${shape.h}`, width: `min(100%, calc(40dvh * ${shape.w / shape.h}))` }}
+      >
         <video
           ref={video}
           src={src}
@@ -144,9 +151,9 @@ function MakerBody({ file, onDone, onClose }: { file: File; onDone: (gif: MadeGi
           onTimeUpdate={onTime}
           onLoadedMetadata={(e) => takeMeta(e.currentTarget)}
           onError={() => setFailed(true)}
-          className="size-full object-contain"
+          className="absolute inset-0 size-full rounded-[22px] object-cover"
         />
-        <span aria-hidden className="absolute start-2.5 top-2.5 rounded-[6px] bg-black/55 px-1.5 py-0.5 text-[11px] font-bold tracking-[0.06em] text-white backdrop-blur-sm">{t("thread.preview.gif")}</span>
+        {duration !== null && busy === null && <CropFrame value={crop} onChange={setCrop} label={t("media.editor.crop")} radius={22} />}
         {busy !== null && (
           <span className="absolute inset-0 grid place-items-center bg-black/35" aria-live="polite">
             <span className="glass-strong flex items-center gap-2 rounded-full px-3.5 py-2 text-[13px] font-medium">
@@ -157,16 +164,26 @@ function MakerBody({ file, onDone, onClose }: { file: File; onDone: (gif: MadeGi
         )}
       </div>
 
+      <AnimatePresence initial={false}>
+        {!isWhole(crop) && busy === null && (
+          <Reveal key="reset">
+            <div className="-mt-1 flex justify-center">
+              <Button size="sm" variant="glass" onClick={() => setCrop(WHOLE)}>{t("media.editor.reset")}</Button>
+            </div>
+          </Reveal>
+        )}
+      </AnimatePresence>
+
       {duration !== null ? (
         <ClipTrimmer duration={duration} max={GIF_MAX_SECONDS} value={stretch} onChange={changeStretch} frames={frames} playhead={() => video.current?.currentTime ?? null} />
       ) : (
         <div className="h-[84px]" aria-busy="true" />
       )}
 
-      <p className="text-center text-[12.5px] leading-snug text-muted-foreground">{note ?? t("thread.gif.makeHint", { seconds: GIF_MAX_SECONDS })}</p>
+      {note && <p className="text-center text-[12.5px] leading-snug text-muted-foreground">{note}</p>}
 
       <Button className="w-full" disabled={duration === null || busy !== null} onClick={() => void send()} data-gif-send>
-        <Send size={16} className="rtl:-scale-x-100" /> {t("thread.gif.sendMade")}
+        {t("thread.gif.sendMade")}
       </Button>
     </div>
   );

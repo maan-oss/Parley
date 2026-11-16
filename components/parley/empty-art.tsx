@@ -6,12 +6,14 @@ import * as motion from "motion/react-m";
 import type { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { EASE } from "./motion";
+import { HANDOFF_TARGET } from "@/lib/first-run";
 
 // The picture comes into focus when it appears: soft and a little large, then sharp and settled on its frame. It is the
 // one moment an empty screen has; reduced motion shows it at once.
-const FOCUS_FROM = { opacity: 0, scale: 0.94, filter: "blur(14px)" };
-const FOCUS_TO = { opacity: 1, scale: 1, filter: "blur(0px)" };
-const FOCUS_IN = { duration: 0.7, ease: EASE };
+// Opacity and scale only: both run on the compositor, where a blur redrawn every frame stuttered on slower phones.
+const FOCUS_FROM = { opacity: 0, scale: 0.95 };
+const FOCUS_TO = { opacity: 1, scale: 1 };
+const FOCUS_IN = { duration: 0.5, ease: EASE };
 
 // Every empty screen has one hand-inked picture, in public/empty. Each is black ink on a transparent ground, so it sits
 // on the page as it is. There is no accent colour: the art is ink only, like the rest of the app. At night the ink turns
@@ -32,25 +34,56 @@ export type EmptyArtVariant =
   | "photos"
   | "docs"
   | "links"
-  | "audio";
+  | "audio"
+  | "settings"
+  | "business"
+  | "family"
+  | "devices"
+  | "locked"
+  | "search"
+  | "filter"
+  | "expired"
+  | "qr"
+  | "storage"
+  | "comments"
+  | "broadcast"
+  | "duplicates"
+  | "offline";
+
+// The set the pictures belong to: a new set gets a new number, so no browser or cache keeps showing an old picture.
+const ART_SET = 3;
 
 const PICTURES: Record<EmptyArtVariant, string> = {
-  chats: "/empty/chats.webp",
-  calls: "/empty/calls.webp",
-  starred: "/empty/starred.webp",
-  archived: "/empty/archived.webp",
-  favourites: "/empty/favourites.webp",
-  requests: "/empty/requests.webp",
-  communities: "/empty/communities.webp",
-  updates: "/empty/updates.webp",
-  channels: "/empty/channels.webp",
-  imports: "/empty/imports.webp",
-  people: "/empty/people.webp",
-  contacts: "/empty/contacts.webp",
-  photos: "/empty/photos.webp",
-  docs: "/empty/docs.webp",
-  links: "/empty/links.webp",
-  audio: "/empty/audio.webp",
+  chats: `/empty/chats.webp?v=${ART_SET}`,
+  calls: `/empty/calls.webp?v=${ART_SET}`,
+  starred: `/empty/starred.webp?v=${ART_SET}`,
+  archived: `/empty/archived.webp?v=${ART_SET}`,
+  favourites: `/empty/favourites.webp?v=${ART_SET}`,
+  requests: `/empty/requests.webp?v=${ART_SET}`,
+  communities: `/empty/communities.webp?v=${ART_SET}`,
+  updates: `/empty/updates.webp?v=${ART_SET}`,
+  channels: `/empty/channels.webp?v=${ART_SET}`,
+  imports: `/empty/imports.webp?v=${ART_SET}`,
+  people: `/empty/people.webp?v=${ART_SET}`,
+  contacts: `/empty/contacts.webp?v=${ART_SET}`,
+  photos: `/empty/photos.webp?v=${ART_SET}`,
+  docs: `/empty/docs.webp?v=${ART_SET}`,
+  links: `/empty/links.webp?v=${ART_SET}`,
+  audio: `/empty/audio.webp?v=${ART_SET}`,
+  settings: `/empty/settings.webp?v=${ART_SET}`,
+  business: `/empty/business.webp?v=${ART_SET}`,
+  family: `/empty/family.webp?v=${ART_SET}`,
+  devices: `/empty/devices.webp?v=${ART_SET}`,
+  locked: `/empty/locked.webp?v=${ART_SET}`,
+  search: `/empty/search.webp?v=${ART_SET}`,
+  filter: `/empty/filter.webp?v=${ART_SET}`,
+  expired: `/empty/expired.webp?v=${ART_SET}`,
+  qr: `/empty/qr.webp?v=${ART_SET}`,
+  storage: `/empty/storage.webp?v=${ART_SET}`,
+  comments: `/empty/comments.webp?v=${ART_SET}`,
+  broadcast: `/empty/broadcast.webp?v=${ART_SET}`,
+  duplicates: `/empty/duplicates.webp?v=${ART_SET}`,
+  offline: `/empty/offline.webp?v=${ART_SET}`,
 };
 
 // The picture for an empty screen: centred, on the same frame everywhere, with one soft fade and then still. The frame is
@@ -72,6 +105,8 @@ export function EmptyArt({ variant, className }: { variant: EmptyArtVariant; cla
       animate={still || loaded || broken ? FOCUS_TO : FOCUS_FROM}
       transition={FOCUS_IN}
       className={cn("mx-auto block aspect-square w-[216px] max-w-full", className)}
+      // The first run's mark lands on the first Chats screen's drawing (components/parley/first-run.tsx).
+      {...(variant === "chats" ? { [HANDOFF_TARGET]: "art" } : null)}
     >
       {broken ? (
         <span aria-hidden="true" className="block aspect-square w-full" />
@@ -94,19 +129,21 @@ export function EmptyArt({ variant, className }: { variant: EmptyArtVariant; cla
   );
 }
 
-// A screen with no picture of its own shows its icon on the same kind of soft tile, so every empty screen reads as one.
+// A screen with no picture of its own shows its icon, drawn large and fine like the pictures, so every empty screen reads as one set.
 export function EmptyIcon({ icon: Icon, size = 96 }: { icon: LucideIcon; size?: number }) {
   const still = useReducedMotionConfig() ?? false;
+  // Drawn as the pictures are: a dark line on nothing, at the pictures' weight, so a screen without a picture of its own
+  // still looks like one of the set rather than a tile.
   return (
     <motion.span
       initial={still ? false : FOCUS_FROM}
       animate={FOCUS_TO}
       transition={FOCUS_IN}
       style={{ width: size, height: size }}
-      className="relative mx-auto grid place-items-center rounded-[28px] bg-(--muted) text-foreground"
+      className="mx-auto grid place-items-center text-foreground/85"
+      aria-hidden
     >
-      <span aria-hidden className="absolute -inset-3 -z-10 rounded-[38px] bg-(--foreground)/[0.04]" />
-      <Icon size={Math.round(size * 0.34)} strokeWidth={1.6} />
+      <Icon size={Math.round(size * 0.66)} strokeWidth={1.15} />
     </motion.span>
   );
 }

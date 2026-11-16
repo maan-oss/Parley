@@ -113,7 +113,6 @@ export const nl: Translation<typeof en> = {
   "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "Pagina niet gevonden",
   "notFound.title": "Deze pagina is hier niet",
-  "notFound.text": "De link is misschien kapot, of de pagina is verplaatst. Uw chats staan nog waar u ze achterliet.",
   "notFound.home": "Naar chats",
   "error.title": "Er is iets misgegaan",
   "error.text": "Parley kon dit scherm niet tonen. Uw berichten zijn veilig. Probeer het opnieuw. Als dit blijft gebeuren, kunt u de pagina opnieuw laden.",

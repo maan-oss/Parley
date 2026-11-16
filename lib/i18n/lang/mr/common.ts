@@ -113,7 +113,6 @@ export const mr: Translation<typeof en> = {
   "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "पान सापडले नाही",
   "notFound.title": "हे पान इथे नाही",
-  "notFound.text": "लिंक तुटलेली असू शकते, किंवा पान हलवले गेले असेल. तुमच्या चॅट जिथे सोडल्या होत्या तिथेच आहेत.",
   "notFound.home": "चॅटवर जा",
   "error.title": "काहीतरी चुकले",
   "error.text": "Parley हे स्क्रीन दाखवू शकले नाही. तुमचे संदेश सुरक्षित आहेत. पुन्हा प्रयत्न करा, आणि तरीही असे होत असेल तर पान रीलोड करा.",

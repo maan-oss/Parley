@@ -26,6 +26,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // The encryption binding: its Rust build output, and the glue wasm-bindgen writes (crypto/build.sh).
+    "crypto/target/**",
+    "crypto/pkg/**",
+    "lib/e2e/wasm/**",
     // Local working files (git-excluded, from earlier sessions): scripts and captures, not source.
     "scratchpad/**",
     // Native app projects (Capacitor): their build output and copied web files are generated, not source.

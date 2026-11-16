@@ -145,6 +145,7 @@ export const da: Translation<typeof en> = {
   "waiting.note": "Hvis du besvarer, afsluttes dit nuværende opkald.",
   "waiting.noteJoin": "Hvis du deltager, afsluttes dit nuværende opkald.",
   "start.call": "Ring op",
+  "start.more": "Flere måder at ringe på",
   "start.join": "Deltag i opkaldet",
   "start.select": "Vælg personer",
   "start.sendLink": "Send opkaldslink",

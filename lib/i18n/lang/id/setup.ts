@@ -7,6 +7,8 @@ export const id: Translation<typeof en> = {
   "done.title": "Semua siap, {name}.",
   "name.title": "Apa yang sebaiknya dipanggil orang kepada Anda?",
   "name.addPhoto": "Tambahkan foto",
+  "name.greet": "Senang berkenalan dengan Anda, {name}.",
+  "name.photoReason": "Tambahkan foto agar orang tahu ini Anda.",
   "name.changePhoto": "Ganti foto",
   "alerts.title": "Aktifkan notifikasi?",
   "label": "Atur Parley",

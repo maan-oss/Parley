@@ -69,7 +69,6 @@ export const da: Translation<typeof en> = {
   "voiceChat.handsUp_other": "{count} hænder oppe",
   "voiceChat.invite": "Inviter til at tale",
   "voiceChat.inviteName": "Inviter {name} til at tale",
-  "voiceChat.inviteSub": "De bliver spurgt. Deres mikrofon forbliver slået fra, til de selv vælger.",
   "voiceChat.invited": "Bad {name} om at tale",
   "voiceChat.lower": "Tag hånden ned",
   "voiceChat.lowerName": "Tag {name}s hånd ned",
@@ -81,6 +80,5 @@ export const da: Translation<typeof en> = {
   "voiceChat.captionsOff": "Slå live-undertekster fra",
   "voiceChat.captionsPreparing": "Gør undertekster klar på denne enhed…",
   "voiceChat.captionsWaiting": "Det, folk siger, vises her.",
-  "voiceChat.captionsNote": "Skrevet på denne enhed. Opkaldets lyd sendes ikke nogen steder.",
   "voiceChat.captionsUnavailable": "Live-undertekster er ikke tilgængelige på dit sprog på denne enhed.",
 };

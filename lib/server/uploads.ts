@@ -3,6 +3,7 @@ import { failure, type Failure } from "../i18n/errors";
 import { MAX_FILE_BYTES, SEALED_PART_BYTES, SINGLE_FILE_BYTES, partCount, sealedPartBytes } from "../e2e/chunks";
 import { blobKey, createBlob, deleteBlob, putBlob, readBlob } from "./blobs";
 import { limitFromEnv } from "./security";
+import { partHash } from "./file-supply";
 
 // Uploaded files: photos, videos, voice notes and documents. The browser sends the bytes as they are, never as text.
 // There are two ways in, and both keep their bytes in files (lib/server/blobs.ts), with the metadata in the database:
@@ -153,16 +154,18 @@ export interface ChunkedFile {
   size: number;
   parts: number;
   complete: number;
+  // When its bytes left the server (lib/server/file-supply.ts), or null while they are here.
+  gone_at: number | null;
 }
 
 // The metadata of a file in parts, or undefined for a single upload (or no file at all).
 export async function chunkedFile(id: string): Promise<ChunkedFile | undefined> {
-  return await one<ChunkedFile>("SELECT owner_id, size, parts, complete FROM media_chunks WHERE media_id = ?", [id]);
+  return await one<ChunkedFile>("SELECT c.owner_id, c.size, c.parts, c.complete, m.gone_at FROM media_chunks c JOIN media m ON m.id = c.media_id WHERE c.media_id = ?", [id]);
 }
 
 // Starts a file in parts: its media row (its bytes are in the parts) and the number of parts it takes. Starting it
 // again, by the same person with the same size, is fine: the parts already received stay, and the browser sends the rest.
-export async function startChunked(owner: string, id: string, size: number): Promise<Outcome<{ parts: number }>> {
+export async function startChunked(owner: string, id: string, size: number, purpose?: "message"): Promise<Outcome<{ parts: number }>> {
   if (!validUploadId(id)) return failure("media.fileType");
   if (!Number.isSafeInteger(size) || size < 0) return failure("media.fileType");
   if (size === 0) return failure("media.uploadEmpty");
@@ -178,7 +181,8 @@ export async function startChunked(owner: string, id: string, size: number): Pro
     const sum = async (where: string, args: unknown[]) => (await one<{ n: number }>(`SELECT CAST(COALESCE(SUM(size), 0) AS BIGINT) AS n FROM media_chunks WHERE ${where}`, args))?.n ?? 0;
     if ((await sum("owner_id = ? AND complete = 0", [owner])) + size > PENDING_GB * GB) return failure("media.uploadsPending", { gb: PENDING_GB });
     if ((await sum("owner_id = ? AND created_at > ?", [owner, now - DAY_MS])) + size > DAILY_GB * GB) return failure("media.uploadDailyLimit", { gb: DAILY_GB });
-    await run("INSERT INTO media (id, owner_id, mime, size, created_at) VALUES (?, ?, 'application/octet-stream', 0, ?)", [id, owner, now]);
+    // A message's file may leave the server after a time and come back from a device (lib/server/file-supply.ts); others never do.
+    await run("INSERT INTO media (id, owner_id, mime, size, created_at, purpose) VALUES (?, ?, 'application/octet-stream', 0, ?, ?)", [id, owner, now, purpose === "message" ? "message" : null]);
     await run("INSERT INTO media_chunks (media_id, owner_id, format, size, parts, complete, created_at, touched_at) VALUES (?, ?, 2, ?, ?, 0, ?, ?)", [id, owner, size, parts, now, now]);
     return { ok: true, parts };
   });
@@ -224,7 +228,11 @@ export async function storePart(owner: string, id: string, idx: number, data: Ui
     if (!want.ok) return want;
     if (data.byteLength !== want.bytes) return failure("media.partWrongSize");
     await putBlob(blobKey(id, idx), data);
-    await run("INSERT INTO media_parts (media_id, idx, size) VALUES (?, ?, ?) ON CONFLICT (media_id, idx) DO UPDATE SET size = EXCLUDED.size", [id, idx, data.byteLength]);
+    // Its hash is kept, so a part sent back later from a device is checked against it (lib/server/file-supply.ts).
+    await run(
+      "INSERT INTO media_parts (media_id, idx, size, sha256) VALUES (?, ?, ?, ?) ON CONFLICT (media_id, idx) DO UPDATE SET size = EXCLUDED.size, sha256 = EXCLUDED.sha256",
+      [id, idx, data.byteLength, partHash(data)],
+    );
     await run("UPDATE media_chunks SET touched_at = ? WHERE media_id = ?", [Date.now(), id]);
     return { ok: true };
   });

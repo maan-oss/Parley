@@ -7,6 +7,8 @@ export const sq: Translation<typeof en> = {
   "done.title": "Gjithçka është gati, {name}.",
   "name.title": "Si duhet t’ju thërrasin personat?",
   "name.addPhoto": "Shto një foto",
+  "name.greet": "Kënaqësi që u njohëm, {name}.",
+  "name.photoReason": "Shto një foto, që njerëzit ta dinë se je ti.",
   "name.changePhoto": "Ndrysho foton",
   "alerts.title": "Të merren njoftime?",
   "label": "Konfiguro Parley",

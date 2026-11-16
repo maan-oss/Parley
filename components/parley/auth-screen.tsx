@@ -2,20 +2,24 @@
 
 import { AnimatePresence, MotionConfig } from "motion/react";
 import * as motion from "motion/react-m";
-import { lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore, type FormEvent, type InputHTMLAttributes, type ReactNode } from "react";
-import { Check, CircleAlert, Download, Eye, EyeOff, KeyRound } from "lucide-react";
-import { recoverAccount, signIn, signUp, accountStatus, accountsHere, passkeySignIn, passkeySignInOptions, botCheckSiteKey } from "@/app/actions";
+import { Fragment, lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type FormEvent, type InputHTMLAttributes, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
+import { CalendarDays, ChevronLeft, CircleAlert, Download, KeyRound } from "lucide-react";
+import { recoverAccount, signIn, signUp, handleTaken, accountStatus, accountsHere, passkeySignIn, passkeySignInOptions, botCheckSiteKey } from "@/app/actions";
 import { announceSpace, forgetAllCopies, forgetOtherSpaces, holdForAdding } from "@/lib/account-space";
 import { cn } from "@/lib/cn";
+import { DatePicker, isoOf } from "./date-picker";
 import { browserRegion } from "@/lib/region";
 import { ageGate } from "@/lib/age";
 import type { Key, Lang } from "@/lib/i18n";
 import type { Vars } from "@/lib/i18n/types";
 import { failure, type Failure } from "@/lib/i18n/errors";
-import { ActionButton, Button, CharCount, CopyButton, fadeFast, HoldButton, Logo, nearLimit, popSpring, Reveal, Segmented, Spinner, useShake } from "./ui";
+import { ActionButton, Button, CharCount, CopyButton, fadeFast, HoldButton, Logo, nearLimit, Reveal, Spinner, useReduceMotion, useShake } from "./ui";
+import { InsecureBar } from "./insecure-bar";
 // Only the link-from-another-device screen needs it, so its code loads when that screen opens.
 const LinkWithCode = lazy(() => import("./link-with-code").then((m) => ({ default: m.LinkWithCode })));
 import { useI18n } from "./i18n";
+import { HelloFilm, LAUNCH_MARK, LIGHTS_UP_MS, markFollows, startCarry, type Way } from "./first-run";
+import { EASE_CSS } from "./motion";
 import { LanguageButton } from "./language-picker";
 import { SimOptions } from "./sim-gate";
 import { canListSims, requestSimAccess, simStatus, type SimStatus } from "@/lib/native/sim";
@@ -67,9 +71,13 @@ const HANDLE_RULE = /^[a-z0-9_.]{3,24}$/;
 
 // The order the fields appear in, so the first one with a problem is the one that takes focus.
 const FIELD_ORDER: FieldName[] = ["name", "handle", "recovery", "password", "birthDate", "code", "phone"];
+// Creating an account asks one thing a screen, in this order. The phone number is last because it is the only one that can
+// be left empty, so its screen is the one that makes the account.
+const STEPS = ["name", "handle", "password", "birthDate", "phone"] as const satisfies readonly FieldName[];
+const STEP_TITLE = { name: "auth.step.name", handle: "auth.step.username", password: "auth.step.password", birthDate: "auth.step.birthDate", phone: "auth.step.phone" } as const;
 
 const submit =
-  "metal inline-flex h-12 w-full items-center justify-center gap-2 rounded-full text-[15.5px] font-semibold select-none transition-[transform,filter,opacity] duration-200 hover:brightness-110 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40";
+  "metal inline-flex h-12 w-full items-center justify-center gap-2 rounded-full text-[15.5px] font-semibold select-none transition-[transform,filter,opacity] duration-200 metal-hover active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40";
 const textLink = "rounded-full px-3 py-1.5 font-medium text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline";
 // The two links under the sign-in form sit close together, so their padding is smaller.
 const footLink = "rounded-full px-3 py-0.5 font-medium text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline";
@@ -141,16 +149,43 @@ async function askAdding<T>(mode: "up" | "in" | "recover", input: object): Promi
 // `create` opens on Create account (a contact link's Create account button). `adding`: the screen is opened over the app to add
 // another account (components/parley/accounts.tsx): the account signed in stays, nothing kept on the device is touched, and
 // `onAdded` takes over once the new one is in.
-export function AuthScreen({ linkToken = null, create = false, adding, endedNote = false }: { linkToken?: string | null; create?: boolean; endedNote?: boolean; adding?: { onAdded: (created: boolean) => void; onCode?: () => void } }) {
+export function AuthScreen({ linkToken = null, create = false, adding, endedNote = false, seen = true, inApp = false }: { linkToken?: string | null; create?: boolean; endedNote?: boolean; seen?: boolean; inApp?: boolean; adding?: { onAdded: (created: boolean) => void; onCode?: () => void } }) {
   const { t, lang, setLang, errorText } = useI18n();
-  const [mode, setMode] = useState<Mode>(linkToken ? "link" : create ? "up" : "in");
+  // A browser that is shown the opening film (below) starts on Create account, the film's first choice, so choosing it has
+  // nothing to draw again; Sign in switches the tab as the lights come up.
+  const [mode, setMode] = useState<Mode>(linkToken ? "link" : create || (!seen && !adding && !endedNote) ? "up" : "in");
   const [busy, setBusy] = useState(false);
-  // The first screen opens on the mark alone, in the middle, as the native splash does; it settles into its place after a moment.
-  const [settled, setSettled] = useState(false);
-  useEffect(() => {
-    const id = window.setTimeout(() => setSettled(true), LAUNCH_MS);
-    return () => window.clearTimeout(id);
+  // Which of the create-account screens is showing (STEPS).
+  const [step, setStep] = useState(0);
+  const stepping = mode === "up";
+  const asked: FieldName | null = stepping ? STEPS[step] : null;
+  // A browser that has never opened Parley is shown the opening film first (HelloFilm, components/parley/first-run.tsx), which
+  // ends on a choice of Create account or Sign in. The launch itself (the mark alone, then settled) is the frame's own state
+  // (Shell), so settling doesn't draw the form again. Someone whose session ran out has been here before, whatever the browser
+  // remembers.
+  const hello = !seen && !adding && !linkToken && !endedNote;
+  // On a computer the first field has the cursor from the first frame, so typing works at once. A phone is left alone: focus
+  // there would raise the keyboard. (During the film the form can't take the cursor; it is given it when the film ends, below.)
+  const focusFirst = useCallback((which: Mode) => {
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    document.getElementById(which === "up" ? "auth-name" : "auth-handle")?.focus({ preventScroll: true });
   }, []);
+  useEffect(() => {
+    if (adding || linkToken || hello) return;
+    focusFirst(create ? "up" : "in");
+  }, [adding, linkToken, create, hello, focusFirst]);
+  // Each create-account screen opens with its field ready to type in, as a phone's own sign-ups do. Not on arrival, where a
+  // phone would raise its keyboard before the screen has been seen (a computer's first field is given the cursor above).
+  const arrived = useRef(false);
+  useEffect(() => {
+    if (!arrived.current) {
+      arrived.current = true;
+      return;
+    }
+    if (!asked) return;
+    const id = window.setTimeout(() => document.getElementById(`auth-${asked}`)?.focus({ preventScroll: true }), 40);
+    return () => window.clearTimeout(id);
+  }, [asked]);
   // The bot check's site key, once the server says it is on, and the token it gives for the next try.
   const [botKey, setBotKey] = useState<string | null>(null);
   const botBox = useRef<HTMLDivElement>(null);
@@ -218,6 +253,9 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
   const [showPassword, setShowPassword] = useState(false);
   const [name, setName] = useState("");
   const [handle, setHandle] = useState("");
+  // The username that the server said is taken, as the person types on sign-up (see handleTaken). Kept with the name it was
+  // asked for, so a name typed on since is not shown as taken.
+  const [takenNow, setTakenNow] = useState<string | null>(null);
   const [phone, setPhone] = useState("");
   // On the Android app an Indian number is tied to a SIM (lib/session-policy.ts), so sign-up asks which SIM has it, before
   // the account is made. Where the phone can't list its SIMs, nothing is asked here.
@@ -239,6 +277,23 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
       live = false;
     };
   }, [simAsked]);
+  // On sign-up, asks as the person types whether the username is taken. Waits for a pause in typing, so one ask covers a burst of
+  // keys.
+  useEffect(() => {
+    if (mode !== "up" || !HANDLE_RULE.test(handle)) return;
+    let live = true;
+    const wait = window.setTimeout(() => {
+      handleTaken(handle)
+        .then((taken) => {
+          if (live) setTakenNow(taken ? handle : null);
+        })
+        .catch(() => {});
+    }, 400);
+    return () => {
+      live = false;
+      window.clearTimeout(wait);
+    };
+  }, [handle, mode]);
   const allowSims = async () => {
     try {
       const s = await requestSimAccess();
@@ -263,13 +318,41 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
 
   const switchMode = (next: Mode) => {
     setMode(next);
+    setStep(0);
     setProblems({});
     setNeedsCode(false);
     setShowPassword(false);
   };
+  // Back, on a create-account screen: the one before it, or sign in from the first.
+  const stepBack = () => {
+    setProblems({});
+    if (step > 0) setStep(step - 1);
+    else switchMode("in");
+  };
+  // The film's title was answered: the form opens on that tab, and on a computer its first field takes the cursor once the
+  // form can (the frame frees it as the lights come up).
+  const chooseWay = (way: Way) => {
+    if (way !== mode) switchMode(way);
+    // A phone raises its keyboard only for a field given the cursor within the tap itself. So Create account, tapped on the
+    // film, puts the cursor in the first question there and then (the form is already under the film, held out of reach until
+    // now), and the keyboard comes up as the dark clears, the way a phone's own sign-up opens with it. Sign in leaves the
+    // keyboard down, so its foot can be seen.
+    if (way === "up" && mode === "up" && !window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      const field = document.getElementById("auth-name");
+      const page = field?.closest("main");
+      if (field && page) {
+        page.inert = false;
+        field.focus({ preventScroll: true });
+        return;
+      }
+    }
+    window.setTimeout(() => focusFirst(way), 60);
+  };
 
   const done = () => {
     if (adding) return adding.onAdded(created);
+    // A new account goes on to setup, a page loaded afresh: the mark is carried across the load (first-run.tsx).
+    if (created) startCarry(document.querySelector("[data-intro-mark]"), "/setup");
     void arrive(created ? afterSignUp() : afterSignIn());
   };
 
@@ -378,6 +461,17 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
       return next;
     });
 
+  // A whole date of birth is checked as soon as it's in: under 13, the field shakes and says why, without waiting for it to be
+  // left. A date field gives a value only once the whole date is there, and the years it passes through while one is typed
+  // (0002, 0020, 0201) are never too young, so it doesn't fire half way.
+  const editBirthDate = (raw: string) => {
+    edit("birthDate", setBirthDate)(raw);
+    if (mode === "up" && ageGate(raw) === "tooYoung") {
+      setProblems((p) => ({ ...p, birthDate: { check: "errors.auth.tooYoung" } }));
+      bump(["birthDate"]);
+    }
+  };
+
   // Every check at once, when the form is sent. The first field with a problem takes focus, and each one shakes.
   const check = (): boolean => {
     const found: Partial<Record<FieldName, Problem>> = {};
@@ -388,7 +482,12 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
     setProblems(found);
     const bad = FIELD_ORDER.filter((f) => found[f]);
     bump(bad);
-    if (bad[0]) formRef.current?.querySelector<HTMLInputElement>(`#auth-${bad[0]}`)?.focus();
+    if (bad[0]) {
+      // Creating an account: the screen that asks for it comes back (its field takes the cursor when it does).
+      const at = stepping ? STEPS.indexOf(bad[0] as (typeof STEPS)[number]) : -1;
+      if (at >= 0 && at !== step) setStep(at);
+      else formRef.current?.querySelector<HTMLInputElement>(`#auth-${bad[0]}`)?.focus();
+    }
     return bad.length === 0;
   };
 
@@ -398,13 +497,29 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
     setProblems({ [field ?? "form"]: { failure } });
     if (field) {
       bump([field]);
-      formRef.current?.querySelector<HTMLInputElement>(`#auth-${field}`)?.focus();
+      const at = stepping ? STEPS.indexOf(field as (typeof STEPS)[number]) : -1;
+      if (at >= 0 && at !== step) setStep(at);
+      else formRef.current?.querySelector<HTMLInputElement>(`#auth-${field}`)?.focus();
     }
   };
 
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (busy || !check()) return;
+    if (busy) return;
+    // Creating an account, before its last screen: this screen's answer is checked, and the next one asked.
+    if (asked && step < STEPS.length - 1) {
+      const problem: Problem | undefined = problemOf(asked, values[asked]) ?? (asked === "handle" && handleTakenNow ? { failure: failure("auth.handleTaken") } : undefined);
+      if (problem) {
+        setProblems({ [asked]: problem });
+        bump([asked]);
+        formRef.current?.querySelector<HTMLInputElement>(`#auth-${asked}`)?.focus();
+        return;
+      }
+      setProblems({});
+      setStep(step + 1);
+      return;
+    }
+    if (!check()) return;
     setBusy(true);
     // Adding an account: the server makes the new one active the moment it answers, so this page holds from before it asks
     // (lib/account-space.ts, holdForAdding) and lets go only if nobody was signed in.
@@ -474,16 +589,39 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
       return true;
     };
     return (
-      <Shell>
-        <div className="flex flex-col items-center gap-4 text-center">
-          <span className="metal grid size-16 place-items-center rounded-[22px] shadow-[0_18px_36px_-16px_rgb(0_0_0/0.55)]">
-            <KeyRound size={28} strokeWidth={1.7} />
-          </span>
-          <div>
-            <h1 className="text-[26px] leading-tight font-bold tracking-[-0.02em]">{t("auth.recovery.title")}</h1>
-            <p className="mx-auto mt-2 max-w-[36ch] text-[15px] leading-relaxed text-muted-foreground">{t("auth.recovery.body")}</p>
+      // The mark stays where it was on the form (a new account's first run never loses sight of it); only what is under it
+      // changes. Adding an account over the app has no mark, so there the screen keeps its key.
+      <Shell
+        intro={!adding}
+        stage="recovery"
+        // Held, not clicked: the code is the only way back in, so going on takes a deliberate press. It is at the foot, where
+        // each question's Next was.
+        foot={
+          <>
+            <HoldButton onConfirm={done} className={cn(submit, "h-14 text-[17px]")}>
+              {t("auth.recovery.continue")}
+            </HoldButton>
+            <p className="text-center text-[13px] text-muted-foreground">{t("auth.recovery.hold")}</p>
+          </>
+        }
+      >
+        {adding ? (
+          <div className="flex flex-col items-center gap-4 text-center">
+            <span className="metal grid size-16 place-items-center rounded-[22px] shadow-[0_18px_36px_-16px_rgb(0_0_0/0.55)]">
+              <KeyRound size={28} strokeWidth={1.7} />
+            </span>
+            <div>
+              <h1 className="text-[26px] leading-tight font-bold tracking-[-0.02em]">{t("auth.recovery.title")}</h1>
+              <p className="mx-auto mt-2 max-w-[36ch] text-[15px] leading-relaxed text-muted-foreground">{t("auth.recovery.body")}</p>
+            </div>
           </div>
-        </div>
+        ) : (
+          // A new account's first run: the same screen as the questions before it, the mark staying small at the top.
+          <div className="mb-2 text-start">
+            <h1 className="text-[30px] leading-[1.1] font-bold tracking-[-0.025em] text-balance md:text-[44px]">{t("auth.recovery.title")}</h1>
+            <p className="mt-2.5 text-[15px] leading-relaxed text-muted-foreground md:mt-4 md:text-[17px]">{t("auth.recovery.body")}</p>
+          </div>
+        )}
         <RecoveryPlate code={recoveryCode} />
         <div className="grid grid-cols-2 gap-2.5">
           <CopyButton text={recoveryCode} onCopied={(ok) => { if (!ok) refuse({ error: t("common.copyFailed") }); }} className="w-full" />
@@ -495,22 +633,18 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
             {words(problems.form)}
           </p>
         )}
-        {/* Held, not clicked: the code is the only way back in, so going on takes a deliberate press. */}
-        <div className="flex flex-col gap-2.5">
-          <HoldButton onConfirm={done} className={submit}>
-            {t("auth.recovery.continue")}
-          </HoldButton>
-          <p className="text-center text-[13px] text-muted-foreground">{t("auth.recovery.hold")}</p>
-        </div>
       </Shell>
     );
   }
 
+  // The line under a create-account question: why it is asked, or its rule.
+  const stepReason = asked === "birthDate" ? t("auth.field.birthDateHint") : asked === "phone" ? (inBrowser ? t("auth.field.phoneHintIndia") : t("auth.field.phoneHint")) : null;
   const passwordLabel = mode === "recover" ? t("auth.field.newPassword") : t("auth.field.password");
   // A recovery code belongs to one username, so the code can't be pasted or sent until the username is typed.
   const needsName = mode === "recover" && !handle.trim();
   // The username and password each say how far they are from their rule, and get a check once they pass it.
   const handleOk = mode === "up" && HANDLE_RULE.test(handle);
+  const handleTakenNow = handleOk && takenNow === handle;
   const handleHint =
     mode === "up" && !handleOk
       ? handle.length > 0 && handle.length < MIN_HANDLE
@@ -525,18 +659,57 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
         ? t("auth.field.addMore", { count: MIN_PASSWORD - password.length })
         : t("auth.field.passwordRule", { min: MIN_PASSWORD });
 
+  // Whether this create-account screen's answer is ready to go on with. Next is quiet until it is (it can still be pressed:
+  // that is how an answer that isn't right gets told what is wrong with it).
+  const stepReady = asked === "name" ? !!name.trim() : asked === "handle" ? handleOk && !handleTakenNow : asked === "password" ? passwordOk : asked === "birthDate" ? ageGate(birthDate) === "ok" : true;
   return (
-    <Shell intro={intro ? <Intro settled={settled} /> : undefined} launching={intro && !settled}>
+    <Shell
+      intro={intro}
+      hello={hello}
+      splash={inApp}
+      onWay={chooseWay}
+      stage={stepping ? "steps" : "form"}
+      // The foot of the screen, as on a phone's own sign-in and sign-ups: on sign in, the way out to making an account; and
+      // the language, which over the app (adding an account) is the signed-in account's.
+      foot={
+        <>
+          {mode === "in" && !needsCode && (
+            <button type="button" data-to="up" onClick={() => switchMode("up")} className="flex h-12 w-full items-center justify-center rounded-full border border-foreground/15 text-[15.5px] font-semibold transition-[background-color,border-color,scale] duration-150 hover:border-foreground/30 active:scale-[0.98]">
+              {t("auth.mode.signUp")}
+            </button>
+          )}
+          {!adding && <LanguageButton value={lang} onChange={chooseLanguage} />}
+        </>
+      }
+      bar={
+        stepping ? (
+          <>
+            <button type="button" onClick={stepBack} aria-label={t("common.back")} className="hit-area absolute start-0 top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-full text-foreground/70 transition-[background-color,color,scale] duration-150 hover:bg-foreground/[0.06] hover:text-foreground active:scale-95 rtl:-scale-x-100">
+              <ChevronLeft size={24} strokeWidth={2} />
+            </button>
+            {/* Progress: a hairline under the bar, a part for each screen, filled up to this one. */}
+            <div role="progressbar" aria-valuemin={1} aria-valuemax={STEPS.length} aria-valuenow={step + 1} aria-valuetext={t("setup.progress", { step: step + 1, total: STEPS.length })} className="absolute inset-x-0 -bottom-4 flex gap-1.5 md:-bottom-6">
+              {STEPS.map((f, i) => (
+                <span key={f} className="h-[3px] flex-1 overflow-hidden rounded-full bg-foreground/10">
+                  <span className={cn("block h-full origin-left rounded-full bg-foreground transition-transform duration-500 ease-out rtl:origin-right", i <= step ? "scale-x-100" : "scale-x-0")} />
+                </span>
+              ))}
+            </div>
+          </>
+        ) : null
+      }
+    >
       <AnimatePresence mode="wait" initial={false}>
         {mode === "recover" ? (
           <motion.div key="recover" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={fadeFast} className="flex flex-col items-center gap-4 text-center">
             <Logo size={56} className="drop-shadow-[0_16px_22px_rgb(0_0_0/0.22)]" />
             <div>
               <h1 className="text-[26px] leading-tight font-bold tracking-[-0.02em]">{t("auth.recover.title")}</h1>
-              <p className="mx-auto mt-2 max-w-[36ch] text-[14.5px] leading-relaxed text-muted-foreground">{t("auth.recover.text")}</p>
             </div>
           </motion.div>
-        ) : intro ? null : (
+        ) : intro || asked ? null : (
+          // Over the app (adding an account) the mark and the name head sign in only; a create-account question is its own
+          // heading under Back and the progress.
           <motion.div key="brand" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={fadeFast} className="flex flex-col items-center gap-3 text-center">
             <Logo size={76} className="mb-1 drop-shadow-[0_18px_26px_rgb(0_0_0/0.24)]" />
             <h1 className="text-[30px] leading-none font-bold tracking-[-0.025em]">Parley</h1>
@@ -550,32 +723,26 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
         </p>
       )}
 
-      {mode !== "recover" && (
-        <Segmented
-          id="auth-mode"
-          label={t("auth.mode.label")}
-          value={mode}
-          onChange={(v) => switchMode(v as Mode)}
-          options={[
-            { value: "in", label: t("auth.mode.signIn") },
-            { value: "up", label: t("auth.mode.signUp") },
-          ]}
-        />
-      )}
-
-      <form ref={formRef} onSubmit={onSubmit} noValidate className="-mb-2 flex flex-col">
+      {/* Creating an account, the form is one screen a question: keyed by the screen, so each rises in whole. */}
+      <form ref={formRef} key={asked ? `step-${asked}` : "form"} onSubmit={onSubmit} noValidate className={cn("flex flex-col", asked ? "flex-1 [animation:enter-rise_460ms_var(--ease-out)_both]" : "-mb-2")}>
+        {asked && (
+          <div className="mb-7 text-start md:mb-9">
+            <h1 className="text-[30px] leading-[1.1] font-bold tracking-[-0.025em] text-balance md:text-[44px]">{t(STEP_TITLE[asked])}</h1>
+            {stepReason && <p className="mt-2.5 text-[15px] leading-relaxed text-muted-foreground md:mt-4 md:text-[17px]">{stepReason}</p>}
+          </div>
+        )}
         <AnimatePresence initial={false}>
-          {mode === "up" && (
+          {asked === "name" && (
             <Reveal key="name">
               <TextField
                 id="auth-name"
+                big
                 label={t("auth.field.name")}
                 value={name}
                 onChange={edit("name", setName)}
                 onBlur={left("name")}
                 maxLength={MAX_NAME}
                 limit={MAX_NAME}
-                ok={!!name.trim()}
                 autoComplete="name"
                 error={words(problems.name)}
                 shake={tries.name}
@@ -583,22 +750,24 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
             </Reveal>
           )}
         </AnimatePresence>
+        {(!asked || asked === "handle") && (
         <TextField
           id="auth-handle"
+          big={stepping}
           label={t("auth.field.username")}
           value={handle}
           onChange={edit("handle", setHandle, (v) => v.toLowerCase())}
           onBlur={left("handle")}
           maxLength={MAX_HANDLE}
           limit={MAX_HANDLE}
-          ok={handleOk}
           autoComplete="username"
           autoCapitalize="none"
           spellCheck={false}
           hint={handleHint}
-          error={words(problems.handle)}
+          error={words(problems.handle) ?? (handleTakenNow ? errorText(failure("auth.handleTaken")) : null)}
           shake={tries.handle}
         />
+        )}
         <AnimatePresence initial={false}>
           {mode === "recover" && (
             <Reveal key="recovery">
@@ -619,8 +788,10 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
             </Reveal>
           )}
         </AnimatePresence>
+        {(!asked || asked === "password") && (
         <TextField
           id="auth-password"
+          big={stepping}
           label={passwordLabel}
           type={showPassword ? "text" : "password"}
           value={password}
@@ -628,40 +799,40 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
           onBlur={left("password")}
           autoComplete={mode === "in" ? "current-password" : "new-password"}
           placeholder={mode === "recover" ? t("auth.field.newPasswordHint", { min: MIN_PASSWORD }) : mode === "up" ? t("auth.field.passwordHint", { min: MIN_PASSWORD }) : undefined}
-          ok={passwordOk}
           error={words(problems.password)}
           hint={passwordHint}
           shake={tries.password}
           // Hidden, the password is dots: they're spaced out and a touch larger so each one reads as its own mark.
           // The field stays a real password input, so password managers and autofill still work with it.
-          inputClassName={showPassword ? undefined : "tracking-[0.2em] text-[18px]"}
+          // On its own screen the placeholder carries the rule, which is longer than a name: it is set smaller so it fits a phone.
+          inputClassName={stepping ? cn("placeholder:text-[19px] placeholder:tracking-normal md:placeholder:text-[26px]", !showPassword && "tracking-[0.12em]") : showPassword ? undefined : "tracking-[0.2em] text-[18px]"}
           trailing={
             <button
               type="button"
               onClick={() => setShowPassword((v) => !v)}
               aria-label={showPassword ? t("auth.field.hidePassword") : t("auth.field.showPassword")}
               aria-pressed={showPassword}
-              className="hit-area relative me-2 grid size-9 shrink-0 place-items-center rounded-xl text-muted-foreground transition-[background-color,color,transform] duration-150 ease-out hover:bg-foreground/[0.06] hover:text-foreground focus:outline-none focus-visible:bg-foreground/[0.06] focus-visible:text-foreground active:scale-95"
+              className={cn(
+                "hit-area relative grid shrink-0 place-items-center rounded-full text-muted-foreground transition-[color,transform] duration-150 ease-out hover:text-foreground focus:outline-none focus-visible:text-foreground active:scale-90",
+                stepping ? "size-11" : "me-2 size-9",
+              )}
             >
-              {showPassword ? <EyeOff size={18} strokeWidth={1.8} /> : <Eye size={18} strokeWidth={1.8} />}
+              <EyeMark open={showPassword} size={stepping ? 24 : 19} />
             </button>
           }
         />
+        )}
         {/* Needed to make an account. Checked here and on the server, and not kept (lib/age.ts). */}
         <AnimatePresence initial={false}>
-          {mode === "up" && (
+          {asked === "birthDate" && (
             <Reveal key="birth">
-              <TextField
+              <BirthDateField
                 id="auth-birthDate"
-                type="date"
-                lifted
                 label={t("auth.field.birthDate")}
+                pickLabel={t("auth.field.birthDatePick")}
                 value={birthDate}
-                onChange={edit("birthDate", setBirthDate)}
+                onChange={editBirthDate}
                 onBlur={left("birthDate")}
-                autoComplete="bday"
-                ok={ageGate(birthDate) === "ok"}
-                hint={t("auth.field.birthDateHint")}
                 error={words(problems.birthDate)}
                 shake={tries.birthDate}
               />
@@ -670,9 +841,9 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
         </AnimatePresence>
         {/* Optional, so it comes after everything that's needed. */}
         <AnimatePresence initial={false}>
-          {mode === "up" && (
+          {asked === "phone" && (
             <Reveal key="phone">
-              <TextField id="auth-phone" label={inBrowser ? t("auth.field.phoneIndia") : t("auth.field.phone")} value={phone} onChange={edit("phone", setPhone)} inputMode="tel" autoComplete="tel" error={words(problems.phone)} shake={tries.phone} hint={inBrowser ? t("auth.field.phoneHintIndia") : t("auth.field.phoneHint")} />
+              <TextField id="auth-phone" big label={inBrowser ? t("auth.field.phoneIndia") : t("auth.field.phone")} value={phone} onChange={edit("phone", setPhone)} inputMode="tel" autoComplete="tel" error={words(problems.phone)} shake={tries.phone} />
               {simAsked && simRead && (
                 <div className="mt-3 rounded-2xl border border-border p-4">
                   {simRead.permission !== "granted" ? (
@@ -727,8 +898,10 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
           )}
         </AnimatePresence>
 
+        {/* A create-account screen's button is at the foot of the screen, above the keyboard on a phone. */}
+        {asked && <div className="min-h-8 flex-1" />}
         {botKey && <div ref={botBox} className="mt-3 flex justify-center" />}
-        <button type="submit" disabled={busy || needsName} aria-busy={busy || undefined} className={`${submit} mt-1 mb-2`}>
+        <button type="submit" disabled={busy || needsName} aria-busy={busy || undefined} data-ready={asked ? stepReady : undefined} className={cn(submit, asked ? "h-14 text-[17px]" : "mt-1 mb-2")}>
           {busy && <Spinner size={17} />}
           {busy
             ? t("common.working")
@@ -737,7 +910,9 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
                 ? t("common.confirm")
                 : t("auth.submit.signIn")
               : mode === "up"
-                ? t("auth.submit.signUp")
+                ? step < STEPS.length - 1
+                  ? t("common.next")
+                  : t("auth.submit.signUp")
                 : t("auth.submit.reset")}
         </button>
       </form>
@@ -766,12 +941,6 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
         )}
       </div>
 
-      {/* Over the app the language is the signed-in account's; a new account starts in it. */}
-      {!adding && (
-        <div className="-mt-2 flex justify-center">
-          <LanguageButton value={lang} onChange={chooseLanguage} />
-        </div>
-      )}
     </Shell>
   );
 }
@@ -792,9 +961,285 @@ function RecoveryPlate({ code }: { code: string }) {
   );
 }
 
+// The show-password mark says what the field shows now: an open eye while the password can be read, the same eye struck
+// through while it is dots. Changing over, the stroke draws across the eye (or is taken back off it) and the eye blinks
+// shut and open round it, in 260 ms.
+function EyeMark({ open, size }: { open: boolean; size: number }) {
+  const reduce = useReduceMotion();
+  const ease = [0.22, 1, 0.36, 1] as const;
+  const timing = reduce ? { duration: 0 } : { duration: 0.26, ease };
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <motion.g
+        key={open ? "open" : "shut"}
+        initial={reduce ? false : { scaleY: 0.2 }}
+        animate={{ scaleY: 1 }}
+        transition={reduce ? { duration: 0 } : { duration: 0.24, ease }}
+        style={{ transformOrigin: "12px 12px" }}
+      >
+        <path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0" />
+        <circle cx="12" cy="12" r="3" />
+      </motion.g>
+      {/* The stroke through it, with a gap cut either side in the field's colour so it reads over the eye's lines. */}
+      <motion.path d="M3 3 21 21" initial={false} animate={{ pathLength: open ? 0 : 1, opacity: open ? 0 : 1 }} transition={timing} stroke="var(--background)" strokeWidth={4.6} />
+      <motion.path d="M3 3 21 21" initial={false} animate={{ pathLength: open ? 0 : 1, opacity: open ? 0 : 1 }} transition={timing} />
+    </svg>
+  );
+}
+
+// ----- The date of birth -----
+
+type DatePart = "day" | "month" | "year";
+type DateParts = Record<DatePart, string>;
+const PART_LENGTH: Record<DatePart, number> = { day: 2, month: 2, year: 4 };
+// The zero of each set of digits a phone's keyboard may type in (Arabic, Persian, the Indian scripts, Thai, Lao, Burmese,
+// Khmer, full width), so a date typed in any of them reads as the same numbers.
+const DIGIT_ZEROS = [0x30, 0x660, 0x6f0, 0x966, 0x9e6, 0xa66, 0xae6, 0xb66, 0xbe6, 0xc66, 0xce6, 0xd66, 0xde6, 0xe50, 0xed0, 0x1040, 0x17e0, 0xff10];
+function westernDigits(text: string): string {
+  let out = "";
+  for (const ch of text) {
+    const cp = ch.codePointAt(0) ?? 0;
+    const zero = DIGIT_ZEROS.find((z) => cp >= z && cp <= z + 9);
+    out += zero === undefined ? ch : String(cp - zero);
+  }
+  return out;
+}
+
+// The order the language writes a date in (day first in most of the world, month first in American English, year first in
+// Chinese, Japanese, Korean, Hungarian, Lithuanian and Persian) and the mark between its parts.
+function dateShape(lang: string): { order: DatePart[]; sep: string } {
+  try {
+    const parts = new Intl.DateTimeFormat(lang, { day: "2-digit", month: "2-digit", year: "numeric", calendar: "gregory", numberingSystem: "latn" }).formatToParts(new Date(2001, 7, 14));
+    const order = parts.filter((p) => p.type === "day" || p.type === "month" || p.type === "year").map((p) => p.type as DatePart);
+    const sep = parts.find((p) => p.type === "literal")?.value.trim().replace(/[^\p{P}\p{S}]/gu, "") || "/";
+    if (order.length === 3) return { order, sep: sep.slice(0, 1) };
+  } catch {
+    // An old browser: day, month, year.
+  }
+  return { order: ["day", "month", "year"], sep: "/" };
+}
+
+// What each empty part shows: the first letter of the part's name in the language, as each language writes the pattern
+// (DD MM YYYY, TT MM JJJJ, JJ MM AAAA, ДД ММ ГГГГ). A script with no letters to speak of in that way gets DD MM YYYY.
+function datePlaceholders(lang: string): DateParts {
+  const fallback = { day: "DD", month: "MM", year: "YYYY" };
+  try {
+    const names = new Intl.DisplayNames(lang, { type: "dateTimeField" });
+    const first = (p: DatePart) => (names.of(p) ?? "").trim().charAt(0).toLocaleUpperCase(lang);
+    const letters = { day: first("day"), month: first("month"), year: first("year") };
+    if (!Object.values(letters).every((l) => /^[\p{Script=Latin}\p{Script=Cyrillic}\p{Script=Greek}]$/u.test(l))) return fallback;
+    return { day: letters.day.repeat(2), month: letters.month.repeat(2), year: letters.year.repeat(4) };
+  } catch {
+    return fallback;
+  }
+}
+
+const fieldSizing = () => CSS.supports("field-sizing", "content");
+const noFieldSizing = () => false;
+
+function partsOf(iso: string): DateParts {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  return m ? { year: m[1], month: m[2], day: m[3] } : { day: "", month: "", year: "" };
+}
+
+// A whole date typed or pasted into one part (or filled by the browser): 2001-08-14, or the language's own order with any
+// marks between (14/8/2001, 8.14.2001).
+function wholeDate(text: string, order: DatePart[]): DateParts | null {
+  const iso = /^\s*(\d{4})\D(\d{1,2})\D(\d{1,2})\s*$/.exec(text);
+  if (iso) return { year: iso[1], month: iso[2].padStart(2, "0"), day: iso[3].padStart(2, "0") };
+  const local = /^\s*(\d{1,4})\D(\d{1,4})\D(\d{1,4})\s*$/.exec(text);
+  if (!local) return null;
+  const got = {} as DateParts;
+  order.forEach((p, i) => (got[p] = local[i + 1]));
+  if (got.year.length !== 4 || got.day.length > 2 || got.month.length > 2) return null;
+  return { year: got.year, month: got.month.padStart(2, "0"), day: got.day.padStart(2, "0") };
+}
+
+// The date of birth as three parts typed large on one line, in the language's order: day, month and year each in a part of
+// its own, with the number pad, going on to the next part as each is full. It gives the date as YYYY-MM-DD once it is whole,
+// and nothing before. Backspace in an empty part goes back to the part before. A whole date typed, pasted or filled into
+// any part is taken whole.
+function BirthDateField({ id, label, pickLabel, value, onChange, onBlur, error, shake }: { id: string; label: string; pickLabel: string; value: string; onChange: (iso: string) => void; onBlur?: () => void; error?: string | null; shake?: number }) {
+  const { lang } = useI18n();
+  const pickerButton = useRef<HTMLButtonElement>(null);
+  const [picking, setPicking] = useState(false);
+  const shaker = useShake<HTMLDivElement>(shake);
+  // The browser's own form of the language where it has one, so English in Australia or India is day first and in the US
+  // month first.
+  const locale = useMemo(() => (typeof navigator === "undefined" ? lang : (navigator.languages ?? []).find((l) => l.split("-")[0].toLowerCase() === lang.split("-")[0].toLowerCase()) ?? lang), [lang]);
+  const { order, sep } = useMemo(() => dateShape(locale), [locale]);
+  const holders = useMemo(() => datePlaceholders(lang), [lang]);
+  const [parts, setParts] = useState<DateParts>(() => partsOf(value));
+  const boxes = useRef<Partial<Record<DatePart, HTMLInputElement | null>>>({});
+  // `field-sizing: content` lets each part be as wide as what it shows; a browser without it gets fixed widths.
+  const sized = useSyncExternalStore(noSubscribe, fieldSizing, noFieldSizing);
+
+  const give = (next: DateParts) => {
+    setParts(next);
+    const whole = next.year.length === 4 && next.month.length === 2 && next.day.length === 2;
+    onChange(whole ? `${next.year}-${next.month}-${next.day}` : "");
+  };
+  const go = (part: DatePart, step: 1 | -1, at: "start" | "end") => {
+    const to = order[order.indexOf(part) + step];
+    const el = to ? boxes.current[to] : null;
+    if (!el) return false;
+    el.focus();
+    const end = at === "end" ? el.value.length : 0;
+    el.setSelectionRange(end, end);
+    return true;
+  };
+
+  const type = (part: DatePart, raw: string) => {
+    const text = westernDigits(raw);
+    const whole = wholeDate(text, order);
+    if (whole) {
+      give(whole);
+      boxes.current[order[2]]?.focus();
+      return;
+    }
+    const max = PART_LENGTH[part];
+    const typed = text.replace(/\D/g, "");
+    let own = typed.slice(0, max);
+    let over = typed.slice(max);
+    if (part !== "year") {
+      const top = part === "day" ? 31 : 12;
+      // A second figure that would make no day or month (a 4 after a 1 in the month, 00) isn't taken: the first figure is the
+      // whole part, and the second starts the next one.
+      if (own.length === 2 && (Number(own) > top || own === "00")) {
+        over = own[1] + over;
+        own = own === "00" ? "0" : `0${own[0]}`;
+      }
+      // A day of 4 to 9, or a month of 2 to 9, can only be one figure: it is taken as 04 or 02 and goes on. So does a part
+      // ended early with a mark (1/ for the 1st).
+      const ended = /\D/.test(text);
+      if (own.length === 1 && own !== "0" && (ended || Number(own) > Math.floor(top / 10))) own = own.padStart(2, "0");
+    }
+    const next = { ...parts, [part]: own };
+    const following = order[order.indexOf(part) + 1];
+    if (own.length === max && following) {
+      if (over) next[following] = over.slice(0, PART_LENGTH[following]);
+      give(next);
+      go(part, 1, "end");
+      return;
+    }
+    give(next);
+  };
+
+  const key = (part: DatePart, e: ReactKeyboardEvent<HTMLInputElement>) => {
+    const el = e.currentTarget;
+    const atStart = el.selectionStart === 0 && el.selectionEnd === 0;
+    const atEnd = el.selectionStart === el.value.length;
+    if (e.key === "Backspace" && el.value === "" && go(part, -1, "end")) e.preventDefault();
+    else if (e.key === "ArrowLeft" && atStart && go(part, document.dir === "rtl" ? 1 : -1, "end")) e.preventDefault();
+    else if (e.key === "ArrowRight" && atEnd && go(part, document.dir === "rtl" ? -1 : 1, "start")) e.preventDefault();
+  };
+
+  const note = error ? `${id}-error` : undefined;
+  const auto: Record<DatePart, string> = { day: "bday-day", month: "bday-month", year: "bday-year" };
+  const names = useMemo(() => {
+    try {
+      const d = new Intl.DisplayNames(lang, { type: "dateTimeField" });
+      return { day: d.of("day") ?? "day", month: d.of("month") ?? "month", year: d.of("year") ?? "year" };
+    } catch {
+      return { day: "day", month: "month", year: "year" };
+    }
+  }, [lang]);
+  return (
+    <div className="pb-3">
+      <div
+        ref={shaker}
+        role="group"
+        aria-label={label}
+        data-value={value}
+        onBlur={(e) => {
+          if (!picking && !e.currentTarget.contains(e.relatedTarget as Node | null)) onBlur?.();
+        }}
+        className={cn("flex h-[60px] items-center gap-1 border-b-2 transition-colors duration-200 md:h-[72px] md:gap-2", error ? "border-destructive" : "border-foreground/15 focus-within:border-foreground")}
+      >
+        {/* The parts sit in the language's order, read left to right even in a right-to-left language, as dates are typed;
+            the row itself starts on the language's side. */}
+        <span dir="ltr" className="flex h-full items-center gap-1 md:gap-2">
+          {order.map((part, i) => (
+            <Fragment key={part}>
+              {i > 0 && (
+                <span aria-hidden className="text-[27px] font-medium text-foreground/25 md:text-[36px]">
+                  {sep}
+                </span>
+              )}
+              <input
+                ref={(el) => {
+                  boxes.current[part] = el;
+                }}
+                // The first part carries the field's id, so the question's label and a whole date filled in reach it.
+                id={i === 0 ? id : `${id}-${part}`}
+                aria-label={`${label}: ${names[part]}`}
+                aria-invalid={error ? true : undefined}
+                aria-describedby={note}
+                inputMode="numeric"
+                autoComplete={auto[part]}
+                enterKeyHint={i === 2 ? "next" : undefined}
+                value={parts[part]}
+                placeholder={holders[part]}
+                onChange={(e) => type(part, e.target.value)}
+                onKeyDown={(e) => key(part, e)}
+                onFocus={(e) => e.currentTarget.select()}
+                style={sized ? undefined : { width: `${PART_LENGTH[part] * 0.68 + 0.2}em` }}
+                className={cn(
+                  "h-full min-w-0 bg-transparent p-0 text-start text-[27px] font-semibold tracking-[-0.01em] tabular-nums outline-none placeholder:font-medium placeholder:text-foreground/25 md:text-[36px]",
+                  sized && "[field-sizing:content] min-w-[1.2em]",
+                )}
+              />
+            </Fragment>
+          ))}
+        </span>
+        <span className="flex-1" />
+        {/* The calendar at the end: Parley's own (date-picker.tsx), a sheet on a phone and a card under the button on a
+            computer, opening on the date typed so far or, with none, on the years. What is picked fills the three parts. */}
+        <button
+          ref={pickerButton}
+          type="button"
+          aria-label={pickLabel}
+          title={pickLabel}
+          aria-haspopup="dialog"
+          aria-expanded={picking}
+          onClick={() => setPicking(true)}
+          className={cn("hit-area relative grid size-11 shrink-0 place-items-center rounded-full transition-[color,transform,background-color] duration-150 hover:text-foreground active:scale-90", picking ? "bg-foreground/[0.07] text-foreground" : "text-muted-foreground")}
+        >
+          <CalendarDays size={23} strokeWidth={1.8} />
+        </button>
+      </div>
+      <DatePicker
+        open={picking}
+        onClose={() => setPicking(false)}
+        anchor={pickerButton}
+        title={label}
+        value={value}
+        min="1900-01-01"
+        max={isoOf(new Date())}
+        start={`${new Date().getFullYear() - 20}-01-01`}
+        startView="years"
+        onPick={(iso) => {
+          const picked = partsOf(iso);
+          if (!picked.year) return;
+          give(picked);
+          boxes.current[order[2]]?.focus({ preventScroll: true });
+        }}
+      />
+      {error && (
+        <div className="px-1 pt-1.5">
+          <motion.p key="error" id={`${id}-error`} role="alert" initial={{ opacity: 0, y: -3 }} animate={{ opacity: 1, y: 0 }} transition={fadeFast} className="flex items-start gap-1.5 text-[13px] leading-snug text-destructive">
+            <CircleAlert size={14} className="mt-[2px] shrink-0" />
+            {error}
+          </motion.p>
+        </div>
+      )}
+    </div>
+  );
+}
+
 // A text field whose label sits inside it and moves up out of the way once there's something typed, so the
 // field keeps its name when filled. Under it sits its problem, or a hint, and on the right how much of its limit is
-// used once that's near. A field that passes its check shows a tick. A refused field shakes.
+// used once that's near. A refused field shakes.
 function TextField({
   id,
   label,
@@ -804,12 +1249,14 @@ function TextField({
   inputClassName,
   onChange,
   limit,
-  ok = false,
   shake,
   disabled,
   lifted,
+  big = false,
   ...input
 }: Omit<InputHTMLAttributes<HTMLInputElement>, "onChange"> & {
+  // The answer to a create-account question: no box, typed large on a line, with the field's name as its placeholder.
+  big?: boolean;
   id: string;
   label: string;
   error?: string | null;
@@ -819,7 +1266,6 @@ function TextField({
   onChange: (value: string) => void;
   // The most the field takes; the count shows once it's near.
   limit?: number;
-  ok?: boolean;
   // Goes up each time the field is refused on sending.
   shake?: number;
   disabled?: boolean;
@@ -837,7 +1283,15 @@ function TextField({
   return (
     <div className="pb-3">
       {/* The field clips what is painted inside it, so a browser's own fill (autofill) keeps the rounded corners. */}
-      <div ref={shaker} className={cn("field relative flex h-14 items-center overflow-hidden rounded-2xl", disabled && "opacity-60")} data-invalid={error ? "true" : undefined}>
+      <div
+        ref={shaker}
+        className={cn(
+          "relative flex items-center",
+          big ? cn("h-[60px] border-b-2 transition-colors duration-200 md:h-[72px]", error ? "border-destructive" : "border-foreground/15 focus-within:border-foreground") : "field h-14 overflow-hidden rounded-2xl",
+          disabled && "opacity-60",
+        )}
+        data-invalid={error ? "true" : undefined}
+      >
         <input
           id={id}
           aria-label={label}
@@ -848,12 +1302,17 @@ function TextField({
           {...input}
           // The label does the placeholder's job; the placeholder (kept for screen readers' hints) stays unseen,
           // and is what tells the label whether the field is empty.
-          placeholder={input.placeholder || " "}
-          className={cn("peer h-full min-w-0 flex-1 rounded-none bg-transparent ps-4 pe-4 pt-[19px] pb-[5px] text-start text-[16px] outline-none placeholder:text-transparent disabled:cursor-not-allowed", inputClassName)}
+          placeholder={big ? input.placeholder || label : input.placeholder || " "}
+          className={cn(
+            "peer h-full min-w-0 flex-1 rounded-none bg-transparent text-start outline-none disabled:cursor-not-allowed",
+            big ? "p-0 text-[27px] font-semibold tracking-[-0.02em] placeholder:font-medium placeholder:tracking-[-0.02em] placeholder:text-foreground/25 md:text-[36px]" : "ps-4 pe-4 pt-[19px] pb-[5px] text-[16px] placeholder:text-transparent",
+            inputClassName,
+          )}
         />
         <label
           htmlFor={id}
           className={cn(
+            big && "sr-only",
             "pointer-events-none absolute start-4 top-1/2 max-w-[calc(100%-2rem)] origin-[0_50%] -translate-y-1/2 truncate text-[16px] text-muted-foreground transition-[top,scale,color] duration-150 ease-out rtl:origin-[100%_50%]",
             filled ? "top-[17px] scale-[0.74]" : "peer-focus:top-[17px] peer-focus:scale-[0.74]",
             error && "peer-focus:text-destructive",
@@ -861,21 +1320,6 @@ function TextField({
         >
           {label}
         </label>
-        <AnimatePresence initial={false}>
-          {ok && (
-            <motion.span
-              key="ok"
-              aria-hidden
-              initial={{ opacity: 0, scale: 0.5 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.5 }}
-              transition={popSpring}
-              className="grid size-8 shrink-0 place-items-center rounded-full text-(--fresh-ink)"
-            >
-              <Check size={16} strokeWidth={2.4} />
-            </motion.span>
-          )}
-        </AnimatePresence>
         {trailing}
       </div>
       {showRow && (
@@ -902,66 +1346,208 @@ function TextField({
   );
 }
 
-// The mark is drawn in one place, the same size in the launch cover and on the first screen, so it moves rather than changes.
-const LAUNCH_MARK = "parley-launch-mark";
-const LAUNCH_SIZE = 96;
-// How long the mark is alone in the middle of the screen, as the native splash holds it, before it settles into its place.
-const LAUNCH_MS = 480;
-const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
-// The name and the lines start once the mark has landed in its place (the mark's glide takes about 0.3 s from the settle).
-const TEXT_DELAY = 0.3;
+const LAUNCH_SIZE = LAUNCH_MARK;
+// How long the whole mark is alone in the middle of the screen before it settles into its place, for a browser that has been
+// here before. Short: a returning person is at the form in well under a second.
+const LAUNCH_MS = 260;
+// How long after the mark leaves the middle of the screen the form starts to rise: the mark is clear of it by then.
+const FORM_AFTER_MS = 170;
+// How long the mark takes from the middle of the screen to its place.
+const SETTLE_MS = 420;
+const MARK_SHADOW = "drop-shadow(0 18px 26px rgb(0 0 0 / 0.24))";
+const MARK_SHADOW_OFF = "drop-shadow(0 18px 26px rgb(0 0 0 / 0))";
 
-// The first screen is the mark and the name, and nothing else. The mark glides from the middle of the screen to its place at the
-// top, and the name rises in after it. The form sits below them, centred, at every width.
-function Intro({ settled }: { settled: boolean }) {
+// The launch position the mark last flew in from (Intro): each launch is flown once.
+let flown: DOMRect | null = null;
+
+// The first screen is the mark and the name, and nothing else. The mark moves from the middle of the screen (where the launch
+// held it, at `from`) to its place at the top, and the name rises in after it. The form sits below them, centred, at every
+// width. The move, the shadow and the name's rise are all left to the browser's own animator (no script runs per frame), so
+// the hand-over stays smooth on a slow phone.
+function Intro({ settled, from, quiet, compact = false }: { settled: boolean; from: DOMRect | null; quiet: boolean; compact?: boolean }) {
+  const mark = useRef<HTMLDivElement>(null);
+  const lit = useRef<HTMLDivElement>(null);
+  const shown = useRef(false);
+  useLayoutEffect(() => {
+    const el = mark.current;
+    if (!settled || !el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const first = !shown.current;
+    shown.current = true;
+    // The launch's flight is made once: a mark drawn again later (back from linking with a code, where the frame stays and
+    // keeps the launch's place) comes up where it stands instead, a short fade, rather than flying in again from the middle.
+    if (!from || from === flown) {
+      if (first) el.animate([{ opacity: 0, transform: "scale(0.94)" }, { opacity: 1, transform: "none" }], { duration: 320, easing: EASE_CSS });
+      return;
+    }
+    flown = from;
+    const to = el.getBoundingClientRect();
+    if (to.width === 0) return;
+    const dx = from.left + from.width / 2 - (to.left + to.width / 2);
+    const dy = from.top + from.height / 2 - (to.top + to.height / 2);
+    el.animate([{ transform: `translate(${dx}px, ${dy}px) scale(${from.width / to.width})` }, { transform: "none" }], { duration: SETTLE_MS, easing: EASE_CSS });
+    // After the opening film, its mark (in light, fading as the dark clears) makes the same move above this one.
+    markFollows(to, SETTLE_MS, EASE_CSS);
+    // The mark's shadow comes in once it has landed: while it is still shrinking into place, a shadow would be drawn at the
+    // larger size and read as a haze.
+    lit.current?.animate([{ filter: MARK_SHADOW_OFF }, { filter: MARK_SHADOW }], { duration: 360, delay: SETTLE_MS - 120, easing: EASE_CSS, fill: "backwards" });
+  }, [settled, from]);
+  // Between sign in (the mark large, the name under it) and the create-account screens (the mark small, alone at the top),
+  // the mark moves and changes size as one thing, from where it was drawn last.
+  const last = useRef<DOMRect | null>(null);
+  useLayoutEffect(() => {
+    const el = mark.current;
+    const was = last.current;
+    if (!el || !was || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const to = el.getBoundingClientRect();
+    if (to.width === 0 || Math.abs(to.width - was.width) < 1) return;
+    const dx = was.left + was.width / 2 - (to.left + to.width / 2);
+    const dy = was.top + was.height / 2 - (to.top + to.height / 2);
+    el.animate([{ transform: `translate(${dx}px, ${dy}px) scale(${was.width / to.width})` }, { transform: "none" }], { duration: 380, easing: EASE_CSS });
+  }, [compact]);
+  useLayoutEffect(() => {
+    last.current = mark.current?.getBoundingClientRect() ?? null;
+  });
   return (
-    <div className="flex flex-col items-center gap-6 text-center">
-      <div className="grid h-[109px] w-[96px] place-items-center">
+    <div className={cn("flex flex-col items-center text-center", compact ? "gap-0" : "gap-6")}>
+      <div className={cn("grid place-items-center", compact ? "h-[46px] w-[40px]" : "h-[109px] w-[96px]")}>
         {settled && (
-          <motion.div layoutId={LAUNCH_MARK} className="drop-shadow-[0_18px_26px_rgb(0_0_0/0.24)]">
-            <Logo size={LAUNCH_SIZE} />
-          </motion.div>
+          <div ref={mark} data-intro-mark>
+            <div ref={lit} style={{ filter: compact ? "none" : MARK_SHADOW }}>
+              <Logo size={compact ? 40 : LAUNCH_SIZE} />
+            </div>
+          </div>
         )}
       </div>
-      <motion.h1
-        initial={{ opacity: 0, y: 10 }}
-        animate={settled ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
-        transition={{ duration: 0.42, ease: EASE, delay: TEXT_DELAY }}
-        className="text-[34px] leading-none font-bold tracking-[-0.03em] md:text-[46px]"
-      >
-        Parley
-      </motion.h1>
+      {/* The screen's heading on the form; on a screen with a heading of its own (the recovery code) it is the name only. One
+          element either way, so the name stays put when the screen under it changes. A create-account screen's question is
+          its heading, and the mark stands alone. */}
+      {!compact && (
+        <div
+          {...(quiet ? null : { role: "heading", "aria-level": 1 })}
+          className={cn("text-[34px] leading-none font-bold tracking-[-0.03em] md:text-[46px]", settled ? "[animation:enter-rise_420ms_var(--ease-out)_300ms_both]" : "opacity-0")}
+        >
+          Parley
+        </div>
+      )}
     </div>
   );
 }
 
+// Whether this visit's launch has played (Shell): set as the mark first lands, and read by every later first screen.
+let introPlayed = false;
+
 // The screen's frame. With an intro, the mark and the name sit at the top and the form goes below them, centred at every width;
 // without one, the form sits centred alone. `launching` holds the mark alone in the middle of the screen until the intro takes it.
-function Shell({ children, intro, launching = false }: { children: ReactNode; intro?: ReactNode; launching?: boolean }) {
+function Shell({ children, intro = false, hello = false, splash = false, stage = "form", bar = null, foot = null, onWay }: { children: ReactNode; intro?: boolean; hello?: boolean; splash?: boolean; stage?: "form" | "recovery" | "steps"; bar?: ReactNode; foot?: ReactNode; onWay?: (way: Way) => void }) {
+  // A phone's keyboard covers the foot of the page without the page being told. The space it takes is left under the foot,
+  // so the foot (a create-account screen's Next) rides above it.
+  const page = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const vv = window.visualViewport;
+    if (!vv) return;
+    const fit = () => page.current?.style.setProperty("padding-bottom", `${Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop))}px`);
+    fit();
+    vv.addEventListener("resize", fit);
+    vv.addEventListener("scroll", fit);
+    return () => {
+      vv.removeEventListener("resize", fit);
+      vv.removeEventListener("scroll", fit);
+    };
+  }, []);
+  // The create-account screens, and the recovery code after them: the mark small at the top (with Back beside it and the
+  // progress under it on a question, `bar`), and the screen starting near the top, where a phone's keyboard can't cover it;
+  // sign in sits in the middle.
+  const steps = stage === "steps" || stage === "recovery";
+  // The first screen opens on the mark alone, in the middle; it settles into its place after a moment (LAUNCH_MS), or when
+  // the opening says it is done. Kept here, not in the screen, so that settling draws only this frame again and not the form:
+  // on a slow phone that keeps the hand-over to one short frame.
+  // The launch plays once a visit: coming back to this screen later (from linking with a code, say) finds the mark in place.
+  const [settled, setSettled] = useState(() => intro && introPlayed);
+  // Where the mark was in the middle of the screen when the launch ended: the first screen's mark moves from there.
+  const [from, setFrom] = useState<DOMRect | null>(null);
+  // The film ended with its dark still on screen: its layer stays, clearing, while the first screen comes up under it.
+  const [lifting, setLifting] = useState(false);
+  const chose = useRef(onWay);
+  useEffect(() => {
+    chose.current = onWay;
+  }, [onWay]);
+  const landed = useCallback((way?: Way, lit?: boolean) => {
+    setFrom(document.querySelector("[data-launch-mark]")?.getBoundingClientRect() ?? null);
+    setSettled(true);
+    introPlayed = true;
+    if (lit) {
+      setLifting(true);
+      window.setTimeout(() => setLifting(false), LIGHTS_UP_MS + 80);
+    }
+    if (way) chose.current?.(way);
+  }, []);
+  useEffect(() => {
+    if (hello || !intro || settled) return;
+    const id = window.setTimeout(() => landed(), LAUNCH_MS);
+    return () => window.clearTimeout(id);
+  }, [hello, intro, settled, landed]);
+  const launching = intro && !settled;
+  // The form waits for the mark to clear the middle of the screen on its way to the top, then rises. A screen with no launch
+  // (the recovery code, adding an account) shows its form at once.
+  const [risen, setRisen] = useState(() => !intro || introPlayed);
+  useEffect(() => {
+    if (launching || risen) return;
+    const id = window.setTimeout(() => setRisen(true), FORM_AFTER_MS);
+    return () => window.clearTimeout(id);
+  }, [launching, risen]);
   return (
     // Motion here follows the device's reduced-motion setting; there's no account setting to read yet.
     <MotionConfig reducedMotion="user">
-      <AnimatePresence>
-        {launching && (
-          <motion.div key="launch" aria-hidden exit={{ opacity: 0 }} transition={{ duration: 0.22, ease: EASE }} className="app-canvas fixed inset-0 z-50 grid place-items-center">
-            <motion.div layoutId={LAUNCH_MARK}>
+      {/* The launch layer: the mark alone in the middle of the screen, over the same canvas the first screen has (the form
+          under it is hidden until the mark has settled). On a later visit it goes at once, with no fade, so the mark is handed
+          to its place on the first screen as one solid thing. On a first visit it is the film, which has two buttons on its
+          last frame, so it is not hidden from a screen reader; it stays a moment after the choice while its dark clears. */}
+      {(launching || lifting) && (
+        <div aria-hidden={hello && !lifting ? undefined : true} data-launch className={cn("fixed inset-0 z-50 grid place-items-center", lifting && "pointer-events-none")}>
+          {hello ? (
+            <HelloFilm onDone={landed} splash={splash} />
+          ) : (
+            <div data-launch-mark>
               <Logo size={LAUNCH_SIZE} />
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            </div>
+          )}
+        </div>
+      )}
+      {/* At an address where the browser withholds encryption, signing up would leave an account that can't send: said first. */}
+      {!launching && <InsecureBar />}
       {intro ? (
-        <main className="app-canvas flex min-h-0 flex-1 flex-col overflow-y-auto">
-          <div className="m-auto flex w-full max-w-[400px] shrink-0 flex-col items-center gap-10 px-5 py-10 md:px-10 md:py-16">
-            {intro}
-            {/* During the launch the form waits, hidden, so it rises after the mark has landed, not under the cover. */}
-            <div className={`${launching ? "opacity-0" : "enter-stagger"} flex w-full flex-col gap-5`}>{children}</div>
+        // While the film plays, the form under it can't be reached by a key or a screen reader.
+        <main ref={page} inert={hello && launching} className="app-canvas flex min-h-0 flex-1 flex-col overflow-y-auto">
+          {/* One column, the full height of the screen: the screen's own content, then the foot. Sign in sits in the middle of
+              what is left; a create-account screen starts at the top and its form reaches down to the foot. */}
+          <div className={cn("mx-auto flex w-full flex-1 shrink-0 flex-col items-center px-5 md:px-10", steps ? "max-w-[440px] pt-[calc(env(safe-area-inset-top)+1rem)] md:max-w-[620px] md:pt-[11vh]" : "max-w-[400px]")}>
+            <div className={cn("flex w-full flex-col items-center", steps ? "flex-1 gap-12 md:gap-20" : "my-auto gap-10 py-10 md:py-14")}>
+              <div className="relative flex w-full justify-center">
+                {/* Back and the progress wait with the form: nothing of the screen shows before the mark has landed. */}
+                {bar && <div className={cn("absolute inset-0", risen ? "[animation:enter-rise_640ms_var(--ease-out)_both]" : "opacity-0")}>{bar}</div>}
+                <Intro settled={settled} from={from} quiet={stage !== "form"} compact={steps} />
+              </div>
+              {/* During the launch the form waits, hidden, so it rises after the mark has landed, not under the cover. */}
+              {/* Keyed by what the screen is showing, so a new one rises in under the mark, which stays. (Sign in and the
+                  create-account screens share a key: each of those screens rises in by itself.) */}
+              <div key={stage === "recovery" ? stage : "form"} className={cn(risen ? "enter-stagger" : "opacity-0", "flex w-full flex-col gap-5", steps && "flex-1")}>
+                {children}
+              </div>
+            </div>
+            {foot && <div className={cn("flex w-full flex-col items-center gap-1.5 pt-3 pb-[max(0.9rem,env(safe-area-inset-bottom))] md:pb-7", risen ? "[animation:enter-rise_640ms_var(--ease-out)_140ms_both]" : "opacity-0")}>{foot}</div>}
           </div>
         </main>
       ) : (
-        <main className="app-canvas flex min-h-0 flex-1 flex-col overflow-y-auto px-4 py-10">
-          {/* Centred in the space there is; a taller screen (a phone, a small window) scrolls from its top. */}
-          <div className="enter-stagger m-auto flex w-full max-w-[400px] shrink-0 flex-col gap-5">{children}</div>
+        <main className="app-canvas flex min-h-0 flex-1 flex-col overflow-y-auto px-5 pt-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] md:px-10 md:pb-10">
+          {/* Sign in is centred in the space there is; a taller screen (a phone, a small window) scrolls from its top. The
+              create-account questions sit as they do on the first screen: one column from near the top, the question under
+              Back and the progress, Next at the foot. */}
+          <div className={cn("enter-stagger flex w-full shrink-0 flex-col gap-5", steps ? "mx-auto max-w-[440px] flex-1 md:max-w-[620px] md:pt-[7vh]" : "m-auto max-w-[400px] py-6")}>
+            {/* Over the app (adding an account) there is no mark: Back and the progress have a row of their own. */}
+            {bar && <div className="relative mb-6 h-10 w-full md:mb-10">{bar}</div>}
+            {children}
+            {foot && <div className="flex flex-col items-center gap-1.5">{foot}</div>}
+          </div>
         </main>
       )}
     </MotionConfig>

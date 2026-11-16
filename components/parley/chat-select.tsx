@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useState } from "react";
+import { changeBars } from "./select-bars";
 import * as motion from "motion/react-m";
 import { Archive, Bell, BellOff, Eye, EllipsisVertical, Heart, HeartOff, Trash2, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -11,22 +12,7 @@ import { useI18n } from "./i18n";
 import { useApp } from "./provider";
 import { ActionMenu, IconButton, spring, type MenuItem } from "./ui";
 
-// How many select bars are up on a phone. The tab bar steps aside while one is (shell.tsx).
-let barsUp = 0;
-const barListeners = new Set<() => void>();
-function changeBars(by: number) {
-  barsUp += by;
-  barListeners.forEach((l) => l());
-}
-function subscribeBars(listener: () => void) {
-  barListeners.add(listener);
-  return () => {
-    barListeners.delete(listener);
-  };
-}
-export function useSelectBarUp(): boolean {
-  return useSyncExternalStore(subscribeBars, () => barsUp > 0, () => false);
-}
+// How many select bars are up lives in select-bars.ts, so the tab bar (shell.tsx) can watch it without loading this file.
 
 interface SelectProps {
   chats: Chat[];

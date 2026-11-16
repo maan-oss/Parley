@@ -113,7 +113,6 @@ export const ps: Translation<typeof en> = {
   "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "پاڼه ونه موندل شوه",
   "notFound.title": "دا پاڼه دلته نشته",
-  "notFound.text": "شاید لینک ماتشوی وي، یا پاڼه بل ځای ته لاړه وي. ستاسو چټونه هغه ځای کې دي چیرې چې تاسو یې پرېښي وو.",
   "notFound.home": "چټونو ته لاړ شئ",
   "error.title": "یوه ستونزه پېښه شوه",
   "error.text": "Parley نشي کولی دا پاڼه وښيي. ستاسو پیغامونه خوندي دي. بیا هڅه وکړئ، او که دا ستونزه دوام وکړي، پاڼه بیا پورته کړئ.",

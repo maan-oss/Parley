@@ -69,7 +69,6 @@ export const ms: Translation<typeof en> = {
   "voiceChat.handsUp_other": "{count} tangan diangkat",
   "voiceChat.invite": "Jemput bercakap",
   "voiceChat.inviteName": "Jemput {name} bercakap",
-  "voiceChat.inviteSub": "Mereka akan ditanya. Mikrofon mereka kekal dimatikan sehingga mereka memilih.",
   "voiceChat.invited": "{name} diminta bercakap",
   "voiceChat.lower": "Turunkan tangan",
   "voiceChat.lowerName": "Turunkan tangan {name}",
@@ -81,6 +80,5 @@ export const ms: Translation<typeof en> = {
   "voiceChat.captionsOff": "Matikan sari kata langsung",
   "voiceChat.captionsPreparing": "Menyediakan sari kata pada peranti ini…",
   "voiceChat.captionsWaiting": "Apa yang orang katakan akan dipaparkan di sini.",
-  "voiceChat.captionsNote": "Ditulis pada peranti ini. Audio panggilan tidak dihantar ke mana-mana.",
   "voiceChat.captionsUnavailable": "Sari kata langsung tidak tersedia dalam bahasa anda pada peranti ini.",
 };

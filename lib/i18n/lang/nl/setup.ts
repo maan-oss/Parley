@@ -7,6 +7,8 @@ export const nl: Translation<typeof en> = {
   "done.title": "Alles is klaar, {name}.",
   "name.title": "Hoe moeten mensen u noemen?",
   "name.addPhoto": "Een foto toevoegen",
+  "name.greet": "Leuk u te ontmoeten, {name}.",
+  "name.photoReason": "Voeg een foto toe, zodat mensen weten dat u het bent.",
   "name.changePhoto": "Foto wijzigen",
   "alerts.title": "Meldingen ontvangen?",
   "label": "Parley instellen",

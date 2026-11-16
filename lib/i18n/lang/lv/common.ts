@@ -113,7 +113,6 @@ export const lv: Translation<typeof en> = {
   "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "Lapa nav atrasta",
   "notFound.title": "Šīs lapas nav",
-  "notFound.text": "Saite, iespējams, ir bojāta vai lapa ir pārvietota. Jūsu tērzēšanas ir tur, kur tās atstājāt.",
   "notFound.home": "Iet uz tērzēšanām",
   "error.title": "Radās kļūda",
   "error.text": "Parley nevarēja parādīt šo ekrānu. Jūsu ziņas ir drošībā. Mēģiniet vēlreiz, un, ja kļūda atkārtojas, pārlādējiet lapu.",

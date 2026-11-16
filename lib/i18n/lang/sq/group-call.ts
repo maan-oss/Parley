@@ -69,7 +69,6 @@ export const sq: Translation<typeof en> = {
   "voiceChat.handsUp_other": "{count} duar të ngritura",
   "voiceChat.invite": "Fto të flasë",
   "voiceChat.inviteName": "Fto {name} të flasë",
-  "voiceChat.inviteSub": "Ata po ftohen. Mikrofoni i tyre mbetet joaktiv derisa të zgjedhin.",
   "voiceChat.invited": "{name} u ftua të flasë",
   "voiceChat.lower": "Ul dorën",
   "voiceChat.lowerName": "Ul dorën e {name}",
@@ -81,6 +80,5 @@ export const sq: Translation<typeof en> = {
   "voiceChat.captionsOff": "Çaktivizo titrat e drejtpërdrejtë",
   "voiceChat.captionsPreparing": "Po përgatiten titrat në këtë pajisje…",
   "voiceChat.captionsWaiting": "Ajo që thonë njerëzit do të shfaqet këtu.",
-  "voiceChat.captionsNote": "Shkruhet në këtë pajisje. Zëri i telefonatës nuk dërgohet askund.",
   "voiceChat.captionsUnavailable": "Titrat e drejtpërdrejtë nuk janë të disponueshëm në gjuhën tuaj në këtë pajisje.",
 };

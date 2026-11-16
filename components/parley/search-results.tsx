@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import type { Chat, Message, State } from "@/lib/types";
 import { cn } from "@/lib/cn";
 import { localTranscript } from "./voice-words";
+import { fold } from "@/lib/search-fold";
 
 // Search shared by the chat list and the Ctrl+K palette: which chats and which messages match, and how a
 // match is drawn. Messages people write are matched as typed; the query is matched without regard to case.
@@ -17,7 +18,8 @@ export interface MessageHit {
 // chats it keeps, lib/device-store.ts), so search works the same without a network. `waiting`: messages still on their way
 // out that aren't in the chats yet (a photo whose file waits for the network), found too.
 export function searchMessages(state: State, chats: Chat[], query: string, limit = 50, waiting: readonly Message[] = []): MessageHit[] {
-  const q = query.trim().toLowerCase();
+  // Without regard to case, Unicode form or Latin accents (lib/search-fold.ts).
+  const q = fold(query.trim());
   if (!q) return [];
   const hits: MessageHit[] = [];
   const seen = new Set<string>();
@@ -26,7 +28,7 @@ export function searchMessages(state: State, chats: Chat[], query: string, limit
     if (seen.has(message.id) || message.deleted || message.kind === "system" || message.kind === "pin") return;
     seen.add(message.id);
     const text = messageText(message);
-    if (text && text.toLowerCase().includes(q)) hits.push({ chat, message });
+    if (text && fold(text).includes(q)) hits.push({ chat, message });
   };
   for (const chat of chats) for (const message of state.messages[chat.id] ?? []) consider(chat, message);
   for (const message of waiting) {

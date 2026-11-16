@@ -7,6 +7,8 @@ export const lo: Translation<typeof en> = {
   "done.title": "ທຸກຢ່າງພ້ອມແລ້ວ, {name}.",
   "name.title": "ຄົນອື່ນຄວນເອີ້ນທ່ານວ່າແນວໃດ?",
   "name.addPhoto": "ເພີ່ມຮູບ",
+  "name.greet": "ຍິນດີທີ່ໄດ້ຮູ້ຈັກ, {name}.",
+  "name.photoReason": "ເພີ່ມຮູບ ເພື່ອໃຫ້ຄົນອື່ນຮູ້ວ່າແມ່ນທ່ານ.",
   "name.changePhoto": "ປ່ຽນຮູບ",
   "alerts.title": "ເປີດການແຈ້ງເຕືອນບໍ?",
   "label": "ຕັ້ງຄ່າ Parley",

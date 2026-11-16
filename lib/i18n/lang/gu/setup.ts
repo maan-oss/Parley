@@ -9,6 +9,8 @@ export const gu: Translation<typeof en> = {
   "done.title": "બધું તૈયાર છે, {name}.",
   "name.title": "લોકો તમને શું કહીને બોલાવે?",
   "name.addPhoto": "ફોટો ઉમેરો",
+  "name.greet": "તમને મળીને આનંદ થયો, {name}.",
+  "name.photoReason": "ફોટો ઉમેરો, જેથી લોકો જાણે કે આ તમે છો.",
   "name.changePhoto": "ફોટો બદલો",
   "alerts.title": "નોટિફિકેશન ચાલુ કરીએ?",
   "label": "Parley સેટ કરો",

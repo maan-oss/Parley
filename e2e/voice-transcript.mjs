@@ -106,11 +106,15 @@ B.on("request", (r) => {
 
 async function signUp(p, who) {
   await p.goto(`${BASE}/welcome`);
-  await p.getByRole("tab", { name: "Create account", exact: true }).click();
+  await p.getByRole("button", { name: "Create account", exact: true }).click();
   await p.getByLabel("Your name", { exact: true }).fill(who.name);
+  await p.locator("form button[type=submit]").click();
   await p.getByLabel("Username", { exact: true }).fill(who.handle);
+  await p.locator("form button[type=submit]").click();
   await p.getByLabel("Password", { exact: true }).fill(who.pw);
+  await p.locator("form button[type=submit]").click();
   await p.locator("#auth-birthDate").fill("2000-01-01");
+  await p.locator("form button[type=submit]").click();
   await p.locator("form button[type=submit]").click();
   await p.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await p.waitForURL("**/setup", { timeout: T });
@@ -153,10 +157,10 @@ try {
   );
   log((await A.evaluate(() => window.__lastLocal)) === true, "Ann's note was written down on her device (processLocally)");
   await A.goto(`${BASE}/settings/chats`);
-  await settingsNote(A, "Your voice messages are written down on this device.").waitFor({ timeout: T }).then(
-    () => log(true, "Settings says the recording doesn't leave the device"),
-    (e) => log(false, "Settings says the recording doesn't leave the device", e.message.split("\n")[0]),
-  );
+  // Written down on the device: nothing leaves it, so Settings has no note to make about it.
+  await A.getByRole("switch", { name: "Voice message transcripts" }).waitFor({ timeout: T });
+  await A.waitForTimeout(600);
+  log((await settingsNote(A, "speech service").count()) === 0, "Settings says nothing about a speech service when the recording stays on the device");
 
   // ----- 2. A language that needs a download first: started now, and this note goes as before -----
   await A.evaluate(() => sessionStorage.setItem("fakeSpeechState", "downloadable"));

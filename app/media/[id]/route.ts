@@ -7,6 +7,7 @@ import { isMember } from "@/lib/server/engine";
 import { claimServe, viewOnceAccess } from "@/lib/server/view-once";
 import { SINGLE_UPLOAD_BYTES, chunkedFile, fromOwnPage, readCapped, storeUpload, streamSealed, tooBig, uploadType, validUploadId, type ChunkedFile } from "@/lib/server/uploads";
 import { blobKey, readBlob, readBlobRange } from "@/lib/server/blobs";
+import { noteRead } from "@/lib/server/cold-media";
 import { sealedBytes } from "@/lib/e2e/chunks";
 import { failure, type Failure } from "@/lib/i18n/errors";
 
@@ -81,6 +82,11 @@ function spanOf(header: string | null, size: number): Span | "unsatisfiable" {
 // (public/sw-core.js), asking for the byte ranges of the parts it needs. Parts are read one at a time as the body goes out.
 function serveChunked(request: Request, id: string, file: ChunkedFile): Response {
   if (!file.complete) return new Response("Not found", { status: 404, headers: { "Cache-Control": "no-store" } });
+  // A message's file whose bytes have left the server (lib/server/file-supply.ts). Not a refusal: a device that kept the file
+  // goes on opening its own copy, and one that didn't asks the chat for it (public/sw-core.js).
+  if (file.gone_at !== null && file.gone_at !== undefined) {
+    return Response.json({ gone: true }, { status: 202, headers: { "Cache-Control": "no-store", "X-Parley-Gone": "1" } });
+  }
   const total = sealedBytes(file.size);
   const span = spanOf(request.headers.get("range"), total);
   if (span === "unsatisfiable") return new Response(null, { status: 416, headers: { ...common("application/octet-stream"), "Content-Range": `bytes */${total}` } });
@@ -103,6 +109,8 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
   if ((await statusMediaAllowed(viewer, id)) === false) return new Response("Not found", { status: 404 });
   const once = await viewOnceAccess(viewer, id, isMember);
   if (once === "refused") return new Response("Not found", { status: 404, headers: { "Cache-Control": "no-store" } });
+  // Read lately, so it stays in the main store (lib/server/cold-media.ts). Not waited for.
+  void noteRead(id);
   const file = await chunkedFile(id);
   if (file) return serveChunked(request, id, file);
   const row = await one<{ mime: string; size: number }>("SELECT mime, size FROM media WHERE id = ?", [id]);

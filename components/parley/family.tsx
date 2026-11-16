@@ -39,7 +39,8 @@ import {
   withdrawFamilyJoin,
 } from "@/app/family-actions";
 import { answered, failure, type Failure } from "@/lib/i18n/errors";
-import { DEFAULT_QUIET, endsAt, type FamilyAsk, type FamilyGroups, type FamilyLink, type FamilyMessages, type FamilyPerson, type FamilyProfile, type FamilyRules } from "@/lib/family";
+import { DEFAULT_FAMILY_RULES, DEFAULT_QUIET, endsAt, type FamilyAsk, type FamilyGroups, type FamilyLink, type FamilyMessages, type FamilyPerson, type FamilyProfile, type FamilyRules } from "@/lib/family";
+import { TimeField } from "./time-field";
 import { cn } from "@/lib/cn";
 import { useApp, useCalmMotion } from "./provider";
 import { useI18n } from "./i18n";
@@ -49,7 +50,7 @@ import { PickerSheet } from "./pickers";
 import { Choices, SHEET_CARD } from "./settings";
 import { QrPlate } from "./qr-plate";
 import { CodeCells, QrScanner } from "./link-with-code";
-import { firstName, minutesLabel, quietSpan } from "./family-parts";
+import { firstName, quietSpan } from "./family-parts";
 
 // Settings → Family. Three faces: someone in no family (what supervision is, and the two ways in), a parent (each teen's
 // rules, what waits for their yes, and ending it), and a supervised teen (who supervises them, exactly what is set, what
@@ -93,10 +94,10 @@ function Intro() {
     <>
       <Hero icon={ShieldHouse} title={t("settings.family.intro.title")} text={t("settings.family.intro.text")} />
       <Group title={t("settings.family.start.group")}>
-        <Row icon={ShieldUser} title={t("settings.family.start.supervise")} subtitle={t("settings.family.start.superviseSub")} onClick={() => setSheet("code")} />
-        <Row icon={UserRoundPlus} title={t("settings.family.start.join")} subtitle={t("settings.family.start.joinSub")} onClick={() => setSheet("join")} />
+        <Row icon={ShieldUser} title={t("settings.family.start.supervise")} onClick={() => setSheet("code")} />
+        <Row icon={UserRoundPlus} title={t("settings.family.start.join")} onClick={() => setSheet("join")} />
       </Group>
-      <SeesList who="anyone" />
+      <StartingRules />
       <CodeSheet open={sheet === "code"} onClose={() => setSheet(null)} />
       <JoinSheet
         open={sheet === "join"}
@@ -110,10 +111,33 @@ function Intro() {
   );
 }
 
-// The card at the top of the page: a metal tile with the section's mark, a title and a line under it.
+// The rules a new link starts with (DEFAULT_FAMILY_RULES, which the server applies), each as the parent's screen words its
+// value. A parent sees the same rules, with the controls to change them, once the teen is linked.
+function StartingRules() {
+  const { t } = useI18n();
+  const r = DEFAULT_FAMILY_RULES;
+  const messages = r.messages === "approve" ? t("settings.family.parent.messagesApprove") : t("settings.family.teen.messagesContacts");
+  const groups = r.groups === "approve" ? t("settings.family.parent.groupsApprove") : r.groups === "nobody" ? t("settings.family.parent.groupsNobody") : t("settings.family.teen.groupsContacts");
+  const profile = r.profile === "nobody" ? t("settings.family.parent.profileNobody") : t("settings.family.teen.profileContacts");
+  const onOff = (v: boolean) => (v ? t("settings.family.on") : t("settings.family.off"));
+  return (
+    <Group title={t("settings.family.start.rules")}>
+      <Row icon={MessageCircle} title={t("settings.family.teen.messages")} value={messages} chevron={false} />
+      <Row icon={Users} title={t("settings.family.teen.groups")} value={groups} chevron={false} />
+      <Row icon={CircleUserRound} title={t("settings.family.teen.profile")} value={profile} chevron={false} />
+      <Row icon={Megaphone} title={t("settings.family.teen.channels")} value={onOff(r.channels)} chevron={false} />
+      <Row icon={Compass} title={t("settings.family.teen.meet")} value={onOff(r.meet)} chevron={false} />
+      <Row icon={UsersRound} title={t("settings.family.teen.accounts")} value={onOff(r.accounts)} chevron={false} />
+      <Row icon={MoonStar} title={t("settings.family.teen.quiet")} value={onOff(!!r.quiet)} chevron={false} />
+    </Group>
+  );
+}
+
+// The card at the top of the page: a metal tile with the section's mark, a title and a line under it. The encryption note
+// is not on the card: it is the lock in the page's title row (settings.tsx, SettingsSection).
 function Hero({ icon: Icon, title, text, person }: { icon?: LucideIcon; title: ReactNode; text?: ReactNode; person?: FamilyPerson }) {
   return (
-    <section className="glass mb-6 flex items-center gap-4 rounded-[24px] p-5" data-family-hero>
+    <section className={cn("glass relative mb-6 flex gap-4 rounded-[24px] p-5", text ? "items-start" : "items-center")} data-family-hero>
       {person ? (
         <Avatar name={person.name} hue={person.hue} photo={person.photo} size={56} />
       ) : Icon ? (
@@ -129,23 +153,17 @@ function Hero({ icon: Icon, title, text, person }: { icon?: LucideIcon; title: R
   );
 }
 
-// What a parent sees and never sees, said the same way on every face of the page: to anyone deciding whether to start, to
-// the parent, and to the teen in their own words.
-function SeesList({ who, name = "", approving = true }: { who: "anyone" | "teen"; name?: string; approving?: boolean }) {
+// What their parent sees and never sees, told to the teen in their own words. The parent's page doesn't repeat it.
+function SeesList({ name = "", approving = true }: { name?: string; approving?: boolean }) {
   const { t } = useI18n();
-  const teen = who === "teen";
-  const sees = teen
-    ? [t("settings.family.teen.sees.groups"), t("settings.family.teen.sees.size"), t("settings.family.teen.sees.requests"), ...(approving ? [t("settings.family.teen.sees.approve")] : [])]
-    : [t("settings.family.sees.groups"), t("settings.family.sees.size"), t("settings.family.sees.requests"), t("settings.family.sees.approve")];
-  const never = teen
-    ? [t("settings.family.teen.never.messages"), t("settings.family.teen.never.who"), t("settings.family.teen.never.groups")]
-    : [t("settings.family.never.messages"), t("settings.family.never.who"), t("settings.family.never.groups")];
+  const sees = [t("settings.family.teen.sees.groups"), t("settings.family.teen.sees.size"), t("settings.family.teen.sees.requests"), ...(approving ? [t("settings.family.teen.sees.approve")] : [])];
+  const never = [t("settings.family.teen.never.messages"), t("settings.family.teen.never.who"), t("settings.family.teen.never.groups")];
   return (
     <>
-      <Group title={teen ? t("settings.family.teen.sees.title", { name }) : t("settings.family.sees.title")}>
+      <Group title={t("settings.family.teen.sees.title", { name })}>
         <Lines icon={Eye} lines={sees} />
       </Group>
-      <Group title={teen ? t("settings.family.teen.never.title", { name }) : t("settings.family.never.title")} note={teen ? t("settings.family.teen.never.note", { name }) : t("settings.family.never.note")}>
+      <Group title={t("settings.family.teen.never.title", { name })}>
         <Lines icon={EyeOff} lines={never} />
       </Group>
     </>
@@ -232,7 +250,7 @@ function CodeSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
             ) : phase.kind === "error" ? (
               <Outcome icon={ShieldHouse} title={t("settings.family.code.failed")} text={errorText(phase.why)} action={<Button variant="glass" onClick={close}>{t("common.close")}</Button>} />
             ) : expired ? (
-              <Outcome icon={Hourglass} title={t("settings.family.code.expiredTitle")} text={t("settings.family.code.expiredText")} action={<Button onClick={again}>{t("settings.family.code.new")}</Button>} />
+              <Outcome icon={Hourglass} title={t("settings.family.code.expiredTitle")} action={<Button onClick={again}>{t("settings.family.code.new")}</Button>} />
             ) : (
               <>
                 <div className="mx-auto aspect-square w-[min(232px,64vw)] rounded-[22px] p-1.5 shadow-[0_18px_40px_-22px_rgb(0_0_0/0.55)] ring-1 ring-foreground/10" data-family-qr>
@@ -264,7 +282,7 @@ function CodeSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
   );
 }
 
-function Outcome({ icon: Icon, title, text, action }: { icon: LucideIcon; title: string; text: string; action: ReactNode }) {
+function Outcome({ icon: Icon, title, text, action }: { icon: LucideIcon; title: string; text?: string; action: ReactNode }) {
   return (
     <div className="flex flex-col items-center gap-4 py-8 text-center" role="status">
       <span className="metal grid size-16 place-items-center rounded-[22px]">
@@ -272,7 +290,7 @@ function Outcome({ icon: Icon, title, text, action }: { icon: LucideIcon; title:
       </span>
       <div>
         <p className="text-[17px] font-semibold">{title}</p>
-        <p className="mx-auto mt-1 max-w-[34ch] text-[14px] leading-relaxed text-muted-foreground">{text}</p>
+        {text && <p className="mx-auto mt-1 max-w-[34ch] text-[14px] leading-relaxed text-muted-foreground">{text}</p>}
       </div>
       {action}
     </div>
@@ -531,7 +549,7 @@ function TeenView({ link }: { link: FamilyLink }) {
   if (link.state === "pending") {
     return (
       <>
-        <Hero person={link.parent} title={t("settings.family.pending.title", { name: link.parent.name })} text={t("settings.family.pending.text", { name })} />
+        <Hero person={link.parent} title={t("settings.family.pending.title", { name: link.parent.name })} />
         <Group>
           <Row
             icon={UserRoundX}
@@ -543,7 +561,7 @@ function TeenView({ link }: { link: FamilyLink }) {
             }
           />
         </Group>
-        <SeesList who="teen" name={name} />
+        <SeesList name={name} />
       </>
     );
   }
@@ -580,7 +598,6 @@ function TeenView({ link }: { link: FamilyLink }) {
               <Row
                 icon={Hourglass}
                 title={<span suppressHydrationWarning>{t("settings.family.teen.ending", { date: format.date(ends) })}</span>}
-                subtitle={t("settings.family.teen.endingSub", { name })}
                 chevron={false}
                 trailing={
                   <Button
@@ -596,12 +613,12 @@ function TeenView({ link }: { link: FamilyLink }) {
           </Reveal>
         )}
       </AnimatePresence>
-      <Group title={t("settings.family.teen.setTitle", { name })} note={t("settings.family.teen.lockedNote", { name })}>
+      <Group title={t("settings.family.teen.setTitle", { name })}>
         {set.map((s) => (
           <Row key={s.title} icon={s.icon} title={s.title} subtitle={s.value} onClick={held} trailing={lock} />
         ))}
       </Group>
-      <SeesList who="teen" name={name} approving={rules.messages === "approve" || rules.groups === "approve"} />
+      <SeesList name={name} approving={rules.messages === "approve" || rules.groups === "approve"} />
       {ends === null && (
         <Group className="mb-0">
           <Row
@@ -646,7 +663,7 @@ function ParentView({ links }: { links: FamilyLink[] }) {
         </motion.div>
       </AnimatePresence>
       <Group className="mb-0">
-        <Row icon={UserRoundPlus} title={t("settings.family.parent.another")} subtitle={t("settings.family.parent.anotherSub")} onClick={() => setCode(true)} />
+        <Row icon={UserRoundPlus} title={t("settings.family.parent.another")} onClick={() => setCode(true)} />
       </Group>
       <CodeSheet open={code} onClose={() => setCode(false)} />
     </>
@@ -693,18 +710,18 @@ function TeenControls({ link }: { link: FamilyLink }) {
   };
   const ends = endsAt(link);
 
-  const messages: { value: FamilyMessages; label: string; sub: string }[] = [
-    { value: "contacts", label: t("settings.family.parent.messagesContacts"), sub: t("settings.family.parent.messagesContactsSub", { name }) },
-    { value: "approve", label: t("settings.family.parent.messagesApprove"), sub: t("settings.family.parent.messagesApproveSub", { name }) },
+  const messages: { value: FamilyMessages; label: string; sub?: string }[] = [
+    { value: "contacts", label: t("settings.family.parent.messagesContacts") },
+    { value: "approve", label: t("settings.family.parent.messagesApprove") },
   ];
-  const groups: { value: FamilyGroups; label: string; sub: string }[] = [
-    { value: "contacts", label: t("settings.family.parent.groupsContacts"), sub: t("settings.family.parent.groupsContactsSub", { name }) },
-    { value: "approve", label: t("settings.family.parent.groupsApprove"), sub: t("settings.family.parent.groupsApproveSub", { name }) },
-    { value: "nobody", label: t("settings.family.parent.groupsNobody"), sub: t("settings.family.parent.groupsNobodySub", { name }) },
+  const groups: { value: FamilyGroups; label: string; sub?: string }[] = [
+    { value: "contacts", label: t("settings.family.parent.groupsContacts") },
+    { value: "approve", label: t("settings.family.parent.groupsApprove") },
+    { value: "nobody", label: t("settings.family.parent.groupsNobody") },
   ];
-  const profile: { value: FamilyProfile; label: string; sub: string }[] = [
-    { value: "contacts", label: t("settings.family.parent.profileContacts"), sub: t("settings.family.parent.profileContactsSub") },
-    { value: "nobody", label: t("settings.family.parent.profileNobody"), sub: t("settings.family.parent.profileNobodySub") },
+  const profile: { value: FamilyProfile; label: string; sub?: string }[] = [
+    { value: "contacts", label: t("settings.family.parent.profileContacts") },
+    { value: "nobody", label: t("settings.family.parent.profileNobody") },
   ];
   const label = <T extends string>(list: { value: T; label: string }[], v: T) => list.find((o) => o.value === v)?.label ?? "";
   const sheet =
@@ -758,19 +775,19 @@ function TeenControls({ link }: { link: FamilyLink }) {
         <Row icon={Users} title={t("settings.family.parent.groups", { name })} subtitle={label(groups, rules.groups)} onClick={() => choose("groups")} />
       </Group>
       <Group title={t("settings.family.parent.use", { name })}>
-        <Row icon={Megaphone} title={t("settings.family.parent.channels")} subtitle={t("settings.family.parent.channelsSub")} chevron={false} trailing={<Switch checked={rules.channels} onChange={(v) => save({ channels: v })} label={t("settings.family.parent.channels")} />} />
-        <Row icon={Compass} title={t("settings.family.parent.meet")} subtitle={t("settings.family.parent.meetSub")} chevron={false} trailing={<Switch checked={rules.meet} onChange={(v) => save({ meet: v })} label={t("settings.family.parent.meet")} />} />
-        <Row icon={UsersRound} title={t("settings.family.parent.accounts")} subtitle={t("settings.family.parent.accountsSub")} chevron={false} trailing={<Switch checked={rules.accounts} onChange={(v) => save({ accounts: v })} label={t("settings.family.parent.accounts")} />} />
+        <Row icon={Megaphone} title={t("settings.family.parent.channels")} chevron={false} trailing={<Switch checked={rules.channels} onChange={(v) => save({ channels: v })} label={t("settings.family.parent.channels")} />} />
+        <Row icon={Compass} title={t("settings.family.parent.meet")} chevron={false} trailing={<Switch checked={rules.meet} onChange={(v) => save({ meet: v })} label={t("settings.family.parent.meet")} />} />
+        <Row icon={UsersRound} title={t("settings.family.parent.accounts")} chevron={false} trailing={<Switch checked={rules.accounts} onChange={(v) => save({ accounts: v })} label={t("settings.family.parent.accounts")} />} />
       </Group>
       <Group title={t("settings.family.parent.profileGroup")}>
         <Row icon={CircleUserRound} title={t("settings.family.parent.profile")} subtitle={label(profile, rules.profile)} onClick={() => choose("profile")} />
-        <Row icon={ImageOff} title={t("settings.family.parent.media")} subtitle={t("settings.family.parent.mediaSub", { name })} chevron={false} trailing={<Lock size={16} strokeWidth={1.9} aria-hidden className="text-muted-foreground" />} />
+        <Row icon={ImageOff} title={t("settings.family.parent.media")} chevron={false} trailing={<Lock size={16} strokeWidth={1.9} aria-hidden className="text-muted-foreground" />} />
       </Group>
-      <Group title={t("settings.family.parent.quiet")} note={t("settings.family.parent.quietNote", { name })}>
+      <Group title={t("settings.family.parent.quiet")}>
         <Row
           icon={MoonStar}
           title={t("settings.family.parent.quiet")}
-          subtitle={quiet ? quietSpan(locale, quiet, t) : t("settings.family.parent.quietSub", { name })}
+          subtitle={quiet ? quietSpan(locale, quiet, t) : undefined}
           chevron={false}
           trailing={<Switch checked={!!quiet} onChange={(v) => save({ quiet: v ? DEFAULT_QUIET : null })} label={t("settings.family.parent.quiet")} />}
         />
@@ -779,25 +796,21 @@ function TeenControls({ link }: { link: FamilyLink }) {
             <Reveal key="times">
               <div className="grid grid-cols-2 gap-3 px-4 pt-1 pb-4">
                 {(["from", "to"] as const).map((part) => (
-                  <label key={part} className="flex min-w-0 flex-col gap-1.5">
+                  <div key={part} className="flex min-w-0 flex-col gap-1.5">
                     <span className="px-1 text-[12.5px] font-semibold text-muted-foreground">{t(part === "from" ? "settings.family.parent.quietFrom" : "settings.family.parent.quietTo")}</span>
-                    <input
-                      type="time"
-                      value={timeValue(quiet[part])}
-                      onChange={(e) => setQuiet(part, e.target.value)}
-                      aria-label={`${t("settings.family.parent.quiet")}: ${t(part === "from" ? "settings.family.parent.quietFrom" : "settings.family.parent.quietTo")}`}
-                      title={minutesLabel(locale, quiet[part])}
+                    <TimeField
+                      minutes={quiet[part]}
+                      onChange={(m) => setQuiet(part, timeValue(m))}
+                      label={`${t("settings.family.parent.quiet")}: ${t(part === "from" ? "settings.family.parent.quietFrom" : "settings.family.parent.quietTo")}`}
                       data-family-quiet={part}
-                      className="field h-12 w-full min-w-0 rounded-2xl px-4 text-[15.5px] tabular-nums outline-none"
                     />
-                  </label>
+                  </div>
                 ))}
               </div>
             </Reveal>
           )}
         </AnimatePresence>
       </Group>
-      <SeesList who="anyone" />
       <Group>
         <Row
           icon={UserRoundX}
@@ -859,7 +872,7 @@ function Asks({ link }: { link: FamilyLink }) {
     <AnimatePresence initial={false}>
       {asks.length > 0 && (
         <Reveal key="asks">
-          <Group title={t("settings.family.parent.waiting")} note={t("settings.family.parent.askNote")}>
+          <Group title={t("settings.family.parent.waiting")}>
             <ul role="list" className="divide-y divide-foreground/[0.07]" data-family-asks>
               <AnimatePresence initial={false}>
                 {asks.map((ask) => (

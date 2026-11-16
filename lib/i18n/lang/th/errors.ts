@@ -378,6 +378,7 @@ export const th: Translation<typeof en> = {
   "settings.statusListInvalid": "รายชื่อคนนั้นใช้ไม่ได้",
   "settings.nameEmpty": "ชื่อของคุณต้องไม่ว่างเปล่า",
   "status.cantShare": "ไม่สามารถแชร์การอัปเดตนั้นได้",
+  "status.audienceTooLarge": "มีคนมากเกินไปที่จะแชร์อัปเดตนี้ด้วยได้",
   "status.kindUnsupported": "ไม่รองรับการอัปเดตประเภทนั้น",
   "status.empty": "พิมพ์ข้อความเพื่อแชร์",
   "status.tooLong": "การอัปเดตนั้นยาวเกินไป",
@@ -469,5 +470,6 @@ export const th: Translation<typeof en> = {
   "profile.locked": "อุปกรณ์นี้ยังเปิดโปรไฟล์ของคุณไม่ได้ เปิด Parley บนอุปกรณ์เครื่องอื่นของคุณ แล้วลองอีกครั้ง",
   "e2e.keyHeld": "กำลังรอ: หมายเลขความปลอดภัยของเขาเปลี่ยนไป ตรวจสอบหมายเลข หรือเลือกส่งอยู่ดี",
   "auth.birthDateNeeded": "ป้อนวันเกิดของคุณเพื่อสร้างบัญชี",
-  "auth.tooYoung": "Parley สำหรับผู้ที่มีอายุ 13 ปีขึ้นไป จึงไม่สามารถสร้างบัญชีนี้ได้",
+  "auth.tooYoung": "คุณต้องมีอายุ 13 ปีขึ้นไปจึงจะใช้ Parley ได้",
+  "groups.slowMode": "โหมดช้าเปิดอยู่ โปรดรอสักครู่ก่อนส่งข้อความถัดไป",
 };

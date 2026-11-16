@@ -145,6 +145,7 @@ export const he: Translation<typeof en> = {
   "waiting.note": "מענה יסיים את השיחה הנוכחית שלך.",
   "waiting.noteJoin": "הצטרפות תסיים את השיחה הנוכחית שלך.",
   "start.call": "התקשר",
+  "start.more": "דרכים נוספות להתקשר",
   "start.join": "הצטרף לשיחה",
   "start.select": "בחר אנשים",
   "start.sendLink": "שלח קישור לשיחה",

@@ -145,6 +145,7 @@ export const th: Translation<typeof en> = {
   "waiting.note": "การรับสายจะวางสายที่คุณกำลังคุยอยู่",
   "waiting.noteJoin": "การเข้าร่วมจะวางสายที่คุณกำลังคุยอยู่",
   "start.call": "โทร",
+  "start.more": "วิธีโทรเพิ่มเติม",
   "start.join": "เข้าร่วมการโทร",
   "start.select": "เลือกคน",
   "start.sendLink": "ส่งลิงก์การโทร",

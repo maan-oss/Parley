@@ -386,6 +386,7 @@ export const en = {
   "settings.statusListInvalid": "That list of people isn’t valid.",
   "settings.nameEmpty": "Your name can't be empty.",
   "status.cantShare": "That update couldn’t be shared.",
+  "status.audienceTooLarge": "That’s too many people to share an update with.",
   "status.kindUnsupported": "That kind of update isn’t supported.",
   "status.empty": "Write something to share.",
   "status.tooLong": "That update is too long.",
@@ -483,5 +484,6 @@ export const en = {
   "profile.locked": "This device can’t open your profile yet. Open Parley on one of your other devices, then try again.",
   "e2e.keyHeld": "Waiting: their safety number changed. Check it, or choose Send anyway.",
   "auth.birthDateNeeded": "Enter your date of birth to create an account.",
-  "auth.tooYoung": "Parley is for people aged 13 and over, so this account can’t be created.",
+  "auth.tooYoung": "You must be 13 or over to use Parley.",
+  "groups.slowMode": "Slow mode is on. Wait a moment before sending another message.",
 } satisfies Messages;

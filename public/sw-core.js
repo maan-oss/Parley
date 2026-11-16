@@ -29,7 +29,7 @@ const SHELLS = ["/chats", "/people", "/calls", "/settings", "/updates"];
 const SHELL_PREFIX = "/__parley-shell";
 const BUILT_KEY = "/__parley-built";
 // Kept with every build, whatever its screens load.
-const ALWAYS = ["/e2e/olm.wasm", "/icon-192.png", "/icon.svg", "/manifest.webmanifest"];
+const ALWAYS = ["/e2e/parley-crypto.wasm", "/icon-192.png", "/icon.svg", "/manifest.webmanifest"];
 // The app's own addresses, which open from a kept screen.
 const APP_PATH = /^\/(?:chats|people|calls|settings|updates|communities|starred|new|imports)(?:\/|$)/;
 
@@ -301,6 +301,30 @@ async function plainMedia(request) {
     throw err;
   }
 }
+
+// The push service replaced this browser's subscription (it does now and then): a new one is made with the same key and
+// saved for the signed-in account straight away (app/api/push/renew), so alerts keep coming while Parley stays closed.
+// Parley also saves it again each time it opens (components/parley/push.ts, renewBrowserAlerts).
+self.addEventListener("pushsubscriptionchange", (event) => {
+  event.waitUntil(
+    (async () => {
+      const old = event.oldSubscription;
+      let sub = event.newSubscription;
+      if (!sub) {
+        const key = old && old.options ? old.options.applicationServerKey : null;
+        if (!key) return;
+        sub = await self.registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
+      }
+      const json = sub.toJSON();
+      await fetch("/api/push/renew", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ old: old ? old.endpoint : null, endpoint: sub.endpoint, p256dh: (json.keys && json.keys.p256dh) || "", auth: (json.keys && json.keys.auth) || "" }),
+      });
+    })().catch(() => {}),
+  );
+});
 
 // The alert's words are in the payload (lib/server/push.ts), so it is shown at once. Only a sealed alert (a reminder) waits to
 // be opened on this device first.
@@ -795,6 +819,13 @@ async function sealedPart(id, idx, length, track) {
         credentials: "same-origin",
         cache: "no-store",
       });
+      // A message's file whose bytes have left the server (lib/server/file-supply.ts): the page asks the chat for it, and
+      // opens it again once a device that kept it has sent it back.
+      if (res.status === 202 && res.headers.get("X-Parley-Gone")) {
+        res.body?.cancel().catch(() => {});
+        void everyWindow({ type: "media-gone", id });
+        throw new Error(`part ${idx}: gone`);
+      }
       if (res.status !== 206) throw new Error(`part ${idx}: ${res.status}`);
       const bytes = await readAll(res, length, track);
       await keepPart(id, idx, bytes);

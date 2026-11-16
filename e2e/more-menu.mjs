@@ -17,9 +17,9 @@ const PHONE = { name: "Pia More", handle: `mphone${R}`, pw: "more-pass-2" };
 const T = 20000;
 
 // What the menu holds on a computer: every item except the one the rail shows (Report a bug).
-const COMPUTER_MENU = ["New group", "New broadcast list", "New folder", "Refresh", "Mark all as read", "Archived chats", "Starred messages", "Keyboard shortcuts"];
+const COMPUTER_MENU = ["New group", "New broadcast list", "New folder", "Mark all as read", "Archived chats", "Starred messages", "Keyboard shortcuts"];
 // What it holds on a phone: Report a bug, and the items a phone can't reach another way.
-const PHONE_MENU = ["New folder", "Refresh", "Mark all as read", "Starred messages", "Report a bug"];
+const PHONE_MENU = ["New folder", "Mark all as read", "Starred messages", "Report a bug"];
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox"] });
 let failed = 0;
@@ -32,11 +32,15 @@ const same = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
 
 async function signUp(page, who) {
   await page.goto(`${BASE}/welcome`);
-  await page.getByRole("tab", { name: "Create account", exact: true }).click();
+  await page.getByRole("button", { name: "Create account", exact: true }).click();
   await page.getByLabel("Your name", { exact: true }).fill(who.name);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Password", { exact: true }).fill(who.pw);
+  await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
+  await page.locator("form button[type=submit]").click();
   await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup", { timeout: T });

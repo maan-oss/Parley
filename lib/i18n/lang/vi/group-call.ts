@@ -69,7 +69,6 @@ export const vi: Translation<typeof en> = {
   "voiceChat.handsUp_other": "{count} tay đang giơ",
   "voiceChat.invite": "Mời phát biểu",
   "voiceChat.inviteName": "Mời {name} phát biểu",
-  "voiceChat.inviteSub": "Họ sẽ được hỏi. Micro của họ vẫn tắt cho đến khi họ tự chọn bật.",
   "voiceChat.invited": "Đã mời {name} phát biểu",
   "voiceChat.lower": "Hạ tay",
   "voiceChat.lowerName": "Hạ tay của {name}",
@@ -81,6 +80,5 @@ export const vi: Translation<typeof en> = {
   "voiceChat.captionsOff": "Tắt phụ đề trực tiếp",
   "voiceChat.captionsPreparing": "Đang chuẩn bị phụ đề trên thiết bị này…",
   "voiceChat.captionsWaiting": "Những gì mọi người nói sẽ hiện ở đây.",
-  "voiceChat.captionsNote": "Được viết ngay trên thiết bị này. Âm thanh cuộc gọi không được gửi đi đâu cả.",
   "voiceChat.captionsUnavailable": "Phụ đề trực tiếp chưa hỗ trợ ngôn ngữ của bạn trên thiết bị này.",
 };

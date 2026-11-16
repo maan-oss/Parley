@@ -24,13 +24,19 @@ const phone = () => `9${String(Math.floor(Math.random() * 1e9)).padStart(9, "0")
 
 async function createAccount(page, who) {
   await page.goto(`${BASE}/welcome`);
-  await page.getByRole("tab", { name: "Create account", exact: true }).click();
+  await page.getByRole("button", { name: "Create account", exact: true }).click();
+  const next = () => page.locator("form button[type=submit]").click();
   await page.getByLabel("Your name", { exact: true }).fill(who.name);
+  await next();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
+  await next();
   await page.getByLabel("Password", { exact: true }).fill(who.pw);
+  await next();
   await page.locator("#auth-birthDate").fill("2000-01-01");
+  await next();
   if (who.phone) await page.locator("#auth-phone").fill(who.phone);
-  await page.locator("form button[type=submit]").click();
+  else await page.locator("#auth-phone").waitFor({ timeout: T });
+  await next();
   await page.locator("[role=group]:has(> ol)").first().waitFor({ timeout: T });
   const saved = page.getByRole("button", { name: "I’ve saved it", exact: true });
   await saved.focus();
@@ -46,16 +52,21 @@ try {
   const cover = page.locator(".fixed.inset-0.z-50");
   await cover.waitFor({ state: "attached", timeout: T });
   await page.waitForTimeout(160);
+  // Counted before the screenshot, which can take longer than the cover stays up on a busy machine.
+  const covers = await cover.count();
   await page.screenshot({ path: path.join(OUT, "launch-phone-160ms.png") });
-  log(await cover.count() === 1, "the first screen opens on the mark alone, in the middle of the screen");
-  await page.waitForTimeout(1300);
+  log(covers === 1, "the first screen opens on the mark alone, in the middle of the screen", `${covers} found`);
+  // (A browser that has never opened Parley is shown the opening film first; that is e2e/first-run.mjs. Every other suite's
+  // browser has seen it, e2e/wait-for-hydration.mjs.)
+  await cover.waitFor({ state: "detached", timeout: 3000 }).catch(() => {});
   log(await cover.count() === 0, "the cover is gone once the mark has taken its place");
+  await page.waitForTimeout(900);
   const title = page.getByRole("heading", { level: 1, name: "Parley", exact: true });
   log(await title.isVisible(), "the name sits under the mark once it has settled");
   // The first screen is the mark and the name only: no tagline and no lines of copy under them.
   const copy = (await page.getByText("Text, voice notes and files, in one place.", { exact: true }).count()) + (await page.getByText("Messages, calls and updates, in one calm place.", { exact: true }).count());
   log(copy === 0, "the first screen is the mark and the name, with no lines of copy", `${copy} lines found`);
-  log(await page.locator("#auth-mode").isVisible() || (await page.getByRole("tab", { name: "Create account", exact: true }).isVisible()), "the sign-in and create-account choice is on the first screen");
+  log((await page.getByRole("button", { name: "Sign in", exact: true }).isVisible()) && (await page.getByRole("button", { name: "Create account", exact: true }).isVisible()), "the first screen is sign in, with Create account at its foot");
   const fits = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
   log(fits, "the first screen fits a phone's width, with no sideways scroll");
   const phonePhoto = await page.locator('img[src*="hero-laughing-phone"]').isVisible();
@@ -85,11 +96,15 @@ try {
   const inCtx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: "en-IN" });
   const ip = await inCtx.newPage();
   await ip.goto(`${BASE}/welcome`);
-  await ip.getByRole("tab", { name: "Create account", exact: true }).click();
+  await ip.getByRole("button", { name: "Create account", exact: true }).click();
   await ip.getByLabel("Your name", { exact: true }).fill("India Test");
+  await ip.locator("form button[type=submit]").click();
   await ip.getByLabel("Username", { exact: true }).fill(`in${R}`);
+  await ip.locator("form button[type=submit]").click();
   await ip.getByLabel("Password", { exact: true }).fill("india-pass-1");
+  await ip.locator("form button[type=submit]").click();
   await ip.locator("#auth-birthDate").fill("2000-01-01");
+  await ip.locator("form button[type=submit]").click();
   await ip.locator("form button[type=submit]").click();
   const phoneErr = ip.locator("#auth-phone-error");
   await phoneErr.waitFor({ timeout: T });

@@ -113,7 +113,6 @@ export const zhTW: Translation<typeof en> = {
   "title.unread": "（{count}）{title}",
   "notFound.docTitle": "找不到頁面",
   "notFound.title": "這個頁面不存在",
-  "notFound.text": "連結可能已損壞，或頁面已移動。你的聊天都還在原本的位置。",
   "notFound.home": "前往聊天",
   "error.title": "發生錯誤",
   "error.text": "Parley 無法顯示此畫面。你的訊息都很安全。請再試一次；如果仍然發生，請重新載入頁面。",

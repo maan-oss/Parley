@@ -59,7 +59,7 @@ export function ChatNotificationsSheet({ open, onClose, chat }: { open: boolean;
     { value: "default", label: t("info.notify.default", { name: toneName(state.settings.tone, t) }), tone: state.settings.tone },
     // Silent is listed once, below, with the chat's own wording (TONES has a Silent entry for the app's sound list too).
     ...TONES.filter((x) => x.id !== "silent").map((x) => ({ value: x.id, label: t(x.label), hint: t(x.hint), tone: x.id })),
-    { value: "silent", label: t("info.notify.silent"), hint: t("info.notify.silentHint") },
+    { value: "silent", label: t("info.notify.silent") },
   ];
   const current = chatTone(chat);
   const row = "focus-inset flex min-h-[56px] w-full items-center gap-3 px-4 py-2.5 text-start transition-colors hover:bg-foreground/[0.04] active:bg-foreground/[0.07]";

@@ -69,7 +69,6 @@ export const ur: Translation<typeof en> = {
   "voiceChat.handsUp_other": "{count} ہاتھ اٹھے ہوئے",
   "voiceChat.invite": "بولنے کی دعوت دیں",
   "voiceChat.inviteName": "{name} کو بولنے کی دعوت دیں",
-  "voiceChat.inviteSub": "ان سے پوچھا جاتا ہے۔ ان کا مائیکروفون اس وقت تک بند رہتا ہے جب تک وہ خود نہ چنیں۔",
   "voiceChat.invited": "{name} سے بولنے کو کہا گیا",
   "voiceChat.lower": "ہاتھ نیچے کریں",
   "voiceChat.lowerName": "{name} کا ہاتھ نیچے کریں",
@@ -81,6 +80,5 @@ export const ur: Translation<typeof en> = {
   "voiceChat.captionsOff": "لائیو کیپشنز بند کریں",
   "voiceChat.captionsPreparing": "اس ڈیوائس پر کیپشنز تیار ہو رہے ہیں…",
   "voiceChat.captionsWaiting": "لوگ جو کہیں گے وہ یہاں نظر آئے گا۔",
-  "voiceChat.captionsNote": "اس ڈیوائس پر لکھے جاتے ہیں۔ کال کی آواز کہیں نہیں بھیجی جاتی۔",
   "voiceChat.captionsUnavailable": "اس ڈیوائس پر آپ کی زبان میں لائیو کیپشنز دستیاب نہیں ہیں۔",
 };

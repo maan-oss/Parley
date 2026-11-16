@@ -113,7 +113,6 @@ export const gu: Translation<typeof en> = {
   "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "પેજ મળ્યું નથી",
   "notFound.title": "આ પેજ અહીં નથી",
-  "notFound.text": "લિંક તૂટેલી હોઈ શકે, અથવા પેજ ક્યાંક ખસેડાયું હોય. તમારી ચૅટ્સ જ્યાં તમે છોડી હતી ત્યાં જ છે.",
   "notFound.home": "ચૅટ પર જાઓ",
   "error.title": "કંઈક ખોટું થયું",
   "error.text": "Parley આ સ્ક્રીન બતાવી શક્યું નહીં. તમારા મેસેજ સુરક્ષિત છે. ફરી પ્રયાસ કરો, અને જો આવું વારંવાર થાય તો પેજ રીલોડ કરો.",

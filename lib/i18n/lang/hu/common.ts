@@ -113,7 +113,6 @@ export const hu: Translation<typeof en> = {
   "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "Az oldal nem található",
   "notFound.title": "Ez az oldal nincs itt",
-  "notFound.text": "Lehet, hogy a hivatkozás hibás, vagy az oldal máshova került. A csevegései ott vannak, ahol utoljára hagyta őket.",
   "notFound.home": "Ugrás a csevegésekhez",
   "error.title": "Valami hiba történt",
   "error.text": "A Parley nem tudta megjeleníteni ezt a képernyőt. Az üzenetei biztonságban vannak. Próbálja újra, és ha továbbra is előfordul, töltse újra az oldalt.",

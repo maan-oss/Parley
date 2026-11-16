@@ -382,6 +382,7 @@ export const lt: Translation<typeof en> = {
   "settings.statusListInvalid": "Šis asmenų sąrašas netinkamas.",
   "settings.nameEmpty": "Jūsų vardas negali būti tuščias.",
   "status.cantShare": "Šio atnaujinimo nepavyko bendrinti.",
+  "status.audienceTooLarge": "Per daug žmonių, kad galėtumėte bendrinti naujinį.",
   "status.kindUnsupported": "Šio tipo atnaujinimai nepalaikomi.",
   "status.empty": "Parašykite, ką bendrinti.",
   "status.tooLong": "Šis atnaujinimas per ilgas.",
@@ -476,5 +477,6 @@ export const lt: Translation<typeof en> = {
   "profile.locked": "Šis įrenginys dar negali atidaryti jūsų profilio. Atidarykite Parley viename iš kitų savo įrenginių ir bandykite dar kartą.",
   "e2e.keyHeld": "Laukiama: jų saugos numeris pasikeitė. Patikrinkite jį arba pasirinkite Siųsti vis tiek.",
   "auth.birthDateNeeded": "Įveskite gimimo datą, kad sukurtumėte paskyrą.",
-  "auth.tooYoung": "Parley skirta 13 metų ir vyresniems žmonėms, todėl šios paskyros sukurti negalima.",
+  "auth.tooYoung": "Kad galėtumėte naudotis Parley, jums turi būti bent 13 metų.",
+  "groups.slowMode": "Lėtasis režimas įjungtas. Palaukite šiek tiek prieš siųsdami kitą žinutę.",
 };

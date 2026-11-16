@@ -145,6 +145,7 @@ export const ja: Translation<typeof en> = {
   "waiting.note": "応答すると、現在の通話は終了します。",
   "waiting.noteJoin": "参加すると、現在の通話は終了します。",
   "start.call": "発信",
+  "start.more": "その他の通話方法",
   "start.join": "通話に参加",
   "start.select": "メンバーを選択",
   "start.sendLink": "通話リンクを送信",

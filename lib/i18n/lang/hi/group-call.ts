@@ -69,7 +69,6 @@ export const hi: Translation<typeof en> = {
   "voiceChat.handsUp_other": "{count} हाथ उठे",
   "voiceChat.invite": "बोलने के लिए बुलाएँ",
   "voiceChat.inviteName": "{name} को बोलने के लिए बुलाएँ",
-  "voiceChat.inviteSub": "उनसे पूछा जाता है। जब तक वे खुद न चुनें, उनका माइक्रोफ़ोन बंद रहता है।",
   "voiceChat.invited": "{name} से बोलने के लिए कहा गया",
   "voiceChat.lower": "हाथ नीचे करें",
   "voiceChat.lowerName": "{name} का हाथ नीचे करें",
@@ -81,6 +80,5 @@ export const hi: Translation<typeof en> = {
   "voiceChat.captionsOff": "लाइव कैप्शन बंद करें",
   "voiceChat.captionsPreparing": "इस डिवाइस पर कैप्शन तैयार हो रहे हैं…",
   "voiceChat.captionsWaiting": "लोग जो बोलेंगे, वह यहाँ दिखेगा।",
-  "voiceChat.captionsNote": "ये इसी डिवाइस पर लिखे जाते हैं। कॉल की आवाज़ कहीं नहीं भेजी जाती।",
   "voiceChat.captionsUnavailable": "इस डिवाइस पर आपकी भाषा में लाइव कैप्शन उपलब्ध नहीं हैं।",
 };

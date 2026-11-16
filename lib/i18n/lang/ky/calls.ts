@@ -145,6 +145,7 @@ export const ky: Translation<typeof en> = {
   "waiting.note": "Жооп берсеңиз, учурдагы чалууңуз аяктайт.",
   "waiting.noteJoin": "Кошулсаңыз, учурдагы чалууңуз аяктайт.",
   "start.call": "Чалуу",
+  "start.more": "Чалуунун башка жолдору",
   "start.join": "Чалууга кошулуу",
   "start.select": "Адамдарды тандоо",
   "start.sendLink": "Чалуу шилтемесин жөнөтүү",

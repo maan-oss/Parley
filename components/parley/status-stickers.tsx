@@ -8,7 +8,7 @@ import { cn } from "@/lib/cn";
 import { POLL_OPTION_MAX, POLL_OPTIONS_MAX, POLL_OPTIONS_MIN, STICKER_PROMPT_MAX } from "@/lib/status";
 import type { Id, Status, StatusSticker, User } from "@/lib/types";
 import { newPollKeys } from "@/lib/e2e/status-poll";
-import { Avatar, Button, Segmented, spring } from "./ui";
+import { AutoHeight, Avatar, Button, Segmented, spring } from "./ui";
 import { PickerSheet } from "./pickers";
 import { useI18n } from "./i18n";
 
@@ -44,6 +44,16 @@ export function StickerSheet({ open, onClose, draft, onDone, onRemove }: { open:
   const [prompt, setPrompt] = useState("");
   const [question, setQuestion] = useState("");
   const [options, setOptions] = useState<string[]>(["", ""]);
+  // Each option's own key, so one added opens in place and one taken out folds away, the rest sliding to close the gap.
+  const [optionKeys, setOptionKeys] = useState<number[]>([0, 1]);
+  const addOption = () => {
+    setOptions((arr) => [...arr, ""]);
+    setOptionKeys((k) => [...k, Math.max(-1, ...k) + 1]);
+  };
+  const removeOption = (i: number) => {
+    setOptions((arr) => arr.filter((_, j) => j !== i));
+    setOptionKeys((k) => k.filter((_, j) => j !== i));
+  };
   const [busy, setBusy] = useState(false);
   const firstRef = useRef<HTMLInputElement>(null);
 
@@ -56,7 +66,9 @@ export function StickerSheet({ open, onClose, draft, onDone, onRemove }: { open:
       setKind(s?.kind ?? "question");
       setPrompt(s?.kind === "question" ? s.prompt : "");
       setQuestion(s?.kind === "poll" ? s.question : "");
-      setOptions(s?.kind === "poll" ? [...s.options] : ["", ""]);
+      const opts = s?.kind === "poll" ? [...s.options] : ["", ""];
+      setOptions(opts);
+      setOptionKeys(opts.map((_, i) => i));
     }
   }
   // The first field takes the keys once the sheet has risen, unless a field already has them.
@@ -99,7 +111,7 @@ export function StickerSheet({ open, onClose, draft, onDone, onRemove }: { open:
             </Button>
           )}
           <Button className="flex-1" disabled={!valid || busy} onClick={() => void done()}>
-            <Check size={16} strokeWidth={2.4} /> {t("common.done")}
+            {t("common.done")}
           </Button>
         </div>
       }
@@ -115,8 +127,11 @@ export function StickerSheet({ open, onClose, draft, onDone, onRemove }: { open:
             { value: "poll", label: t("status.sticker.poll") },
           ]}
         />
+        {/* Question and Poll change over in place: one form slides out as the other slides in, and the sheet eases to its height. */}
+        <AutoHeight>
+        <AnimatePresence initial={false} mode="popLayout">
         {kind === "question" ? (
-          <div className="flex flex-col gap-2">
+          <motion.div key="question" initial={{ opacity: 0, x: -24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} transition={spring} className="flex flex-col gap-2">
             <input
               ref={firstRef}
               value={prompt}
@@ -128,13 +143,21 @@ export function StickerSheet({ open, onClose, draft, onDone, onRemove }: { open:
               dir="auto"
               className={field}
             />
-            <p className="px-1 text-[13px] leading-snug text-muted-foreground">{t("status.sticker.questionNote")}</p>
-          </div>
+          </motion.div>
         ) : (
-          <div className="flex flex-col gap-2.5">
+          <motion.div key="poll" initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 24 }} transition={spring} className="flex flex-col gap-2.5">
             <input ref={firstRef} value={question} onChange={(e) => setQuestion(e.target.value)} maxLength={STICKER_PROMPT_MAX} placeholder={t("status.sticker.pollQuestion")} aria-label={t("status.sticker.pollQuestion")} dir="auto" className={field} />
+            <AnimatePresence initial={false}>
             {options.map((o, i) => (
-              <div key={i} className="glass flex h-12 items-center gap-2 rounded-2xl ps-4 pe-2">
+              <motion.div
+                key={optionKeys[i] ?? i}
+                layout
+                initial={{ opacity: 0, height: 0, marginTop: -10 }}
+                animate={{ opacity: 1, height: 48, marginTop: 0 }}
+                exit={{ opacity: 0, height: 0, marginTop: -10 }}
+                transition={spring}
+                className="glass flex items-center gap-2 overflow-hidden rounded-2xl ps-4 pe-2"
+              >
                 <input
                   value={o}
                   onChange={(e) => setOptions((arr) => arr.map((x, j) => (j === i ? e.target.value : x)))}
@@ -144,21 +167,37 @@ export function StickerSheet({ open, onClose, draft, onDone, onRemove }: { open:
                   dir="auto"
                   className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted-foreground"
                 />
-                {options.length > POLL_OPTIONS_MIN && (
-                  <button type="button" aria-label={t("thread.poll.removeOption")} onClick={() => setOptions((arr) => arr.filter((_, j) => j !== i))} className="hit-area relative grid size-7 place-items-center rounded-full text-muted-foreground hover:bg-foreground/[0.07]">
-                    <Minus size={15} />
-                  </button>
-                )}
-              </div>
+                <AnimatePresence initial={false}>
+                  {options.length > POLL_OPTIONS_MIN && (
+                    <motion.button
+                      key="minus"
+                      type="button"
+                      aria-label={t("thread.poll.removeOption")}
+                      onClick={() => removeOption(i)}
+                      initial={{ opacity: 0, scale: 0.5 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.5 }}
+                      transition={spring}
+                      className="hit-area relative grid size-7 place-items-center rounded-full text-muted-foreground hover:bg-foreground/[0.07]"
+                    >
+                      <Minus size={15} />
+                    </motion.button>
+                  )}
+                </AnimatePresence>
+              </motion.div>
             ))}
-            {options.length < POLL_OPTIONS_MAX && (
-              <button type="button" onClick={() => setOptions((arr) => [...arr, ""])} className="flex h-11 items-center justify-center gap-2 rounded-2xl text-[14px] font-medium text-muted-foreground transition-colors hover:bg-foreground/[0.05] hover:text-foreground">
-                <Plus size={16} /> {t("thread.poll.addOption")}
-              </button>
-            )}
-            <p className="px-1 text-[13px] leading-snug text-muted-foreground">{t("status.sticker.pollNote")}</p>
-          </div>
+            </AnimatePresence>
+            <AnimatePresence initial={false}>
+              {options.length < POLL_OPTIONS_MAX && (
+                <motion.button key="add" layout type="button" onClick={addOption} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={spring} className="flex h-11 items-center justify-center gap-2 rounded-2xl text-[14px] font-medium text-muted-foreground transition-colors hover:bg-foreground/[0.05] hover:text-foreground">
+                  <Plus size={16} /> {t("thread.poll.addOption")}
+                </motion.button>
+              )}
+            </AnimatePresence>
+          </motion.div>
         )}
+        </AnimatePresence>
+        </AutoHeight>
       </div>
     </PickerSheet>
   );

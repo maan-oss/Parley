@@ -21,6 +21,8 @@ const DEE = { name: "Dee Before", handle: `deeo${R}`, pw: "setup-pass-4" };
 const NAME2 = "Ada Lovelace";
 const TOTAL = 3; // name (and photo), chats (optional import), alerts
 const NAME_Q = "What should people call you?";
+// A first run has just been asked the name, so its first screen greets by it and asks for the photo instead.
+const HELLO = (first) => `Nice to meet you, ${first}.`;
 const CHATS_Q = "Bring in your chats?";
 const ALERTS_Q = "Get alerts?";
 const T = 20000;
@@ -60,11 +62,15 @@ async function waitDoc(handle, test, label) {
 
 async function createAccount(page, who) {
   await page.goto(`${BASE}/welcome`);
-  await page.getByRole("tab", { name: "Create account", exact: true }).click();
+  await page.getByRole("button", { name: "Create account", exact: true }).click();
   await page.getByLabel("Your name", { exact: true }).fill(who.name);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Password", { exact: true }).fill(who.pw);
+  await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
+  await page.locator("form button[type=submit]").click();
   await page.locator("form button[type=submit]").click();
   // The recovery code, drawn as its plate (auth-screen.tsx, RecoveryPlate).
   await page.locator("[role=group]:has(> ol)").first().waitFor({ timeout: T });
@@ -142,14 +148,15 @@ try {
   // 1. A new account lands on the setup after the recovery code, not on Chats. Its first screen asks for a name.
   await createAccount(A, ADA);
   await A.waitForURL("**/setup", { timeout: T });
-  await atStep(A, 1, NAME_Q);
-  log(true, "after the recovery code, a new account opens on the setup's first screen, which asks for a name");
+  await atStep(A, 1, HELLO("Ada"));
+  log(true, "after the recovery code, a new account opens on the setup's first screen, which greets by the name just given");
+  log((await A.getByText("Add a photo, so people know it’s you.", { exact: true }).count()) === 1, "and asks for a photo");
   await shot(A, "1-desktop-name.png");
 
   // 2. Ben skips everything on his phone and lands on Chats, with nothing changed.
   await createAccount(B, BEN);
   await B.waitForURL("**/setup", { timeout: T });
-  await atStep(B, 1, NAME_Q);
+  await atStep(B, 1, HELLO("Ben"));
   await shot(B, "2-phone-name.png");
   await button(B, "Skip setup").click();
   await check("Skip setup on the first screen lands on Chats", B.waitForURL("**/chats", { timeout: T }));
@@ -199,8 +206,9 @@ try {
   await shot(A, "5-desktop-alerts.png");
 
   // 5. The last screen's button opens Chats. A reload keeps it, and the setup never returns.
-  await button(A, "Open chats").click();
+  await button(A, "Finish").click();
   await check("the last screen ends on an all-set beat with the name", A.getByRole("heading", { level: 1, name: /You’re all set, / }).waitFor({ timeout: T }));
+  await A.waitForTimeout(400); // Back leaves with a short fade
   log((await button(A, "Back").count()) === 0 && (await button(A, "Skip").count()) === 0, "the all-set beat has no Back or Skip, and goes on to Chats by itself");
   await A.waitForTimeout(1000); // the beat's own entrance has finished by now (it leaves itself after about 1.8s)
   await shot(A, "10-desktop-all-set.png");
@@ -222,7 +230,7 @@ try {
   // 7. Cy leaves partway. The next visit opens the setup again, with what was saved kept.
   await createAccount(C, CY);
   await C.waitForURL("**/setup", { timeout: T });
-  await atStep(C, 1, NAME_Q);
+  await atStep(C, 1, HELLO("Cy"));
   // An empty name isn't saved. The field shakes and says why, and Next stays pressable.
   await C.getByLabel("Name", { exact: true }).fill("");
   await button(C, "Next").click();
@@ -239,7 +247,7 @@ try {
   watch("C", C);
   await C.goto(`${BASE}/chats`);
   await check("leaving partway brings the setup back on the next visit", C.waitForURL("**/setup", { timeout: T }));
-  await atStep(C, 1, NAME_Q);
+  await atStep(C, 1, HELLO("Cy"));
   log((await C.getByLabel("Name", { exact: true }).inputValue()) === "Cy Partway", "the setup starts again with the name saved before leaving");
 
   // 8. Skip on the import screen keeps nothing from it, and goes on to alerts.
@@ -254,8 +262,8 @@ try {
     C.getByRole("status").getByText(/Your browser has blocked alerts|Alerts are still off|This browser can’t show alerts/).waitFor({ timeout: T }),
   );
   await shot(C, "8-phone-alerts-refused.png");
-  // Refused alerts leave Open chats as the only button here: the screen has said why, and nothing else is left to skip.
-  await button(C, "Open chats").click();
+  // Refused alerts leave Finish as the only button here: the screen has said why, and nothing else is left to skip.
+  await button(C, "Finish").click();
   await check("the all-set beat shows after refused alerts", C.getByRole("heading", { level: 1, name: /You’re all set, / }).waitFor({ timeout: T }));
   await C.waitForTimeout(1000);
   await shot(C, "10-phone-all-set.png");
@@ -268,11 +276,11 @@ try {
   // 9. Ada replays the setup from Settings → Help. It starts from her values; only the name changes, and finishing
   // goes back to Help.
   const before = await docOf(ADA.handle);
-  await A.goto(`${BASE}/settings/help`);
-  await A.getByText("Set up Parley again", { exact: true }).click();
+  // Help no longer lists the setup; its address still replays it.
+  await A.goto(`${BASE}/setup`);
   await A.waitForURL("**/setup", { timeout: T });
   await atStep(A, 1, NAME_Q);
-  log((await button(A, "Close setup").count()) === 1, "the replay opens from Settings → Help with a way to close it");
+  log((await button(A, "Close setup").count()) === 1, "the replay opens with a way to close it");
   await shot(A, "10-desktop-replay.png");
   const name = await A.getByLabel("Name", { exact: true }).inputValue();
   const hasPhoto = await A.locator('button[aria-label="View profile photo"] img').count();

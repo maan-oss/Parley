@@ -79,7 +79,7 @@ export function CallBubble({ message, onRecord }: { message: Message; onRecord: 
   const Arrow = mine ? ArrowUpRight : ArrowDownLeft;
   const callBack = () => router.push(`/call/${call.userId}?media=${call.media}&dir=out`);
   return (
-    <div data-call-row className={cn("my-1 flex px-3 md:px-6", mine ? "justify-end" : "justify-start")}>
+    <div data-call-row className={cn("flex pt-3", mine ? "justify-end" : "justify-start")}>
       <div
         className={cn(
           "relative w-[276px] max-w-[85%] rounded-[18px]",

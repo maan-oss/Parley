@@ -145,6 +145,7 @@ export const lo: Translation<typeof en> = {
   "waiting.note": "ການຮັບສາຍຈະວາງສາຍທີ່ທ່ານກຳລັງໂທຢູ່.",
   "waiting.noteJoin": "ການເຂົ້າຮ່ວມຈະວາງສາຍທີ່ທ່ານກຳລັງໂທຢູ່.",
   "start.call": "ໂທ",
+  "start.more": "ວິທີໂທອື່ນໆ",
   "start.join": "ເຂົ້າຮ່ວມການໂທ",
   "start.select": "ເລືອກຄົນ",
   "start.sendLink": "ສົ່ງລິ້ງການໂທ",

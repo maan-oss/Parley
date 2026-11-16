@@ -142,11 +142,15 @@ function nativeShell({ platform, token }) {
 
 async function signUp(page, who) {
   await page.goto(`${BASE}/welcome`);
-  await page.getByRole("tab", { name: "Create account", exact: true }).click();
+  await page.getByRole("button", { name: "Create account", exact: true }).click();
   await page.getByLabel("Your name", { exact: true }).fill(who.name);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Password", { exact: true }).fill(who.pw);
+  await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
+  await page.locator("form button[type=submit]").click();
   await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup", { timeout: T });
@@ -238,6 +242,33 @@ try {
   check("the APNs request has the topic, alert type and priority 10", req?.headers["apns-topic"] === "app.parley.messenger" && req.headers["apns-push-type"] === "alert" && req.headers["apns-priority"] === "10", JSON.stringify(req?.headers));
   check("the APNs JWT is signed with the test key", req?.jwt.ok && req.jwt.header.kid === "TESTKEY123" && req.jwt.claims.iss === "TEAM123456", JSON.stringify(req?.jwt));
   check("the APNs alert names Ada, says New message, never the text", req?.body.aps?.alert?.body === "New message" && /Ada/.test(req.body.aps.alert.title) && !JSON.stringify(req.body).includes(SECOND) && req.body.url?.startsWith("/chats/"), JSON.stringify(req?.body));
+  // Ben's Android app open: on screen, it plays the message itself and nothing is pushed. Put in the background (where its
+  // page is paused and can't alert), it says so as it goes (away=1), and the next message is pushed though it is still
+  // connected (lib/server/bus.ts, isAttentive).
+  const ctxBg = await browser.newContext();
+  await ctxBg.addInitScript(nativeShell, { platform: "android", token: ANDROID_TOKEN });
+  const benBg = await ctxBg.newPage();
+  await signIn(benBg, BEN);
+  await sleep(2500);
+  const fcmFor = () => seen.fcm.filter((s) => s.accepted && s.body.message?.token === ANDROID_TOKEN && s.body.message?.data?.ring !== "1").length;
+  const onScreen = fcmFor();
+  await send(ada, `${SECOND} on screen`);
+  await sleep(2500);
+  check("with the app on screen, the message isn't pushed", fcmFor() === onScreen, `${fcmFor() - onScreen} sent`);
+  const away = benBg.waitForRequest((r) => r.url().includes("/api/events/alive") && r.url().includes("away=1"), { timeout: T });
+  await benBg.evaluate(() => {
+    Object.defineProperty(document, "visibilityState", { value: "hidden", configurable: true });
+    Object.defineProperty(document, "hidden", { value: true, configurable: true });
+    document.dispatchEvent(new Event("visibilitychange"));
+  });
+  await away;
+  await sleep(500);
+  const inBackground = fcmFor();
+  await send(ada, `${SECOND} in the background`);
+  await until("the push for the app in the background", () => fcmFor() > inBackground);
+  check("with the app in the background (still connected), the message is pushed", fcmFor() === inBackground + 1, `${fcmFor() - inBackground} sent`);
+  await ctxBg.close();
+
   // A call to Ben while his app is closed. His Android phone gets a data-only ring: its own service rings and shows the
   // full-screen alert (CallRing.java), so the message carries no notification of its own, which the system would show as
   // a plain banner. It carries the two buttons in his language, and it lasts a minute.

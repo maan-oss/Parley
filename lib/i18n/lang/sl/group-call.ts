@@ -81,7 +81,6 @@ export const sl: Translation<typeof en> = {
   "voiceChat.handsUp_few": "{count} dvignjene roke",
   "voiceChat.invite": "Povabi k govoru",
   "voiceChat.inviteName": "Povabi osebo {name} k govoru",
-  "voiceChat.inviteSub": "Prejmejo povabilo. Njihov mikrofon ostane izklopljen, dokler se sami ne odločijo.",
   "voiceChat.invited": "Povabilo k govoru poslano: {name}",
   "voiceChat.lower": "Spusti roko",
   "voiceChat.lowerName": "Spusti roko: {name}",
@@ -93,6 +92,5 @@ export const sl: Translation<typeof en> = {
   "voiceChat.captionsOff": "Izklopi podnapise v živo",
   "voiceChat.captionsPreparing": "Priprava podnapisov v tej napravi…",
   "voiceChat.captionsWaiting": "Tukaj bo prikazano, kar govorijo ljudje.",
-  "voiceChat.captionsNote": "Ustvarjeni so v tej napravi. Zvok klica se nikamor ne pošilja.",
   "voiceChat.captionsUnavailable": "Podnapisi v živo v vašem jeziku v tej napravi niso na voljo.",
 };

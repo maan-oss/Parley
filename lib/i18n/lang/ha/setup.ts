@@ -7,6 +7,8 @@ export const ha: Translation<typeof en> = {
   "done.title": "Komai ya shirya, {name}.",
   "name.title": "Wane suna mutane za su kira ku?",
   "name.addPhoto": "Ƙara hoto",
+  "name.greet": "Mun ji daɗin saninka, {name}.",
+  "name.photoReason": "Ƙara hoto, don mutane su san kai ne.",
   "name.changePhoto": "Canja hoto",
   "alerts.title": "Kuna son sanarwa?",
   "label": "Saita Parley",

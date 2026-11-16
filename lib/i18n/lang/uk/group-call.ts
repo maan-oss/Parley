@@ -81,7 +81,6 @@ export const uk: Translation<typeof en> = {
   "voiceChat.handsUp_many": "{count} піднятих рук",
   "voiceChat.invite": "Запросити виступити",
   "voiceChat.inviteName": "Запросити {name} виступити",
-  "voiceChat.inviteSub": "Запрошення надіслано. Мікрофон лишатиметься вимкненим, доки людина сама його не ввімкне.",
   "voiceChat.invited": "Запрошення виступити надіслано: {name}",
   "voiceChat.lower": "Опустити руку",
   "voiceChat.lowerName": "Опустити руку: {name}",
@@ -93,6 +92,5 @@ export const uk: Translation<typeof en> = {
   "voiceChat.captionsOff": "Вимкнути живі субтитри",
   "voiceChat.captionsPreparing": "Готуємо субтитри на цьому пристрої…",
   "voiceChat.captionsWaiting": "Тут з’явиться те, що кажуть люди.",
-  "voiceChat.captionsNote": "Текст створюється на цьому пристрої. Звук дзвінка нікуди не надсилається.",
   "voiceChat.captionsUnavailable": "Живі субтитри вашою мовою на цьому пристрої недоступні.",
 };

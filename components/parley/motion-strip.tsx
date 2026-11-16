@@ -126,7 +126,7 @@ export function MotionStrip({
         data-haptic="selection"
         data-motion-toggle={on ? "on" : "off"}
         className={cn(
-          "hit-area flex h-12 shrink-0 items-center gap-2.5 rounded-full ps-3.5 pe-2 text-[14px] font-semibold transition-[background-color,color] duration-200 focus-light",
+          "hit-area relative flex h-12 shrink-0 items-center gap-2.5 rounded-full ps-3.5 pe-2 text-[14px] font-semibold transition-[background-color,color] duration-200 focus-light",
           on ? "metal-bright" : "bg-white/10 text-white/80 hover:bg-white/[0.14] hover:text-white",
         )}
       >

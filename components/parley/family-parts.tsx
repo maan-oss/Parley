@@ -30,7 +30,7 @@ export function quietSpan(locale: string, quiet: QuietHours, t: ReturnType<typeo
 }
 
 // The Family row in the settings list: this account's side, in a few words.
-export function familySubtitle(family: FamilyView | null | undefined, t: ReturnType<typeof useI18n>["t"]): string {
+export function familySubtitle(family: FamilyView | null | undefined, t: ReturnType<typeof useI18n>["t"]): string | undefined {
   if (family?.role === "teen") {
     const name = firstName(family.link.parent.name);
     return family.link.state === "active" ? t("settings.home.familySupervisedBy", { name }) : t("settings.home.familyWaiting", { name });
@@ -39,7 +39,7 @@ export function familySubtitle(family: FamilyView | null | undefined, t: ReturnT
     if (family.links.length === 1) return t("settings.home.familySupervising", { name: firstName(family.links[0].teen.name) });
     return t("settings.home.familySupervisingMany", { count: family.links.length });
   }
-  return t("settings.home.familySub");
+  return undefined;
 }
 
 // The end of a row the parent holds: a lock and "Set by Mum". The row itself, when tapped, says how to get it changed.
@@ -58,7 +58,7 @@ export function LockedBy({ name }: { name: string }) {
 export function FamilyOff({ icon, title, text }: { icon: LucideIcon; title: string; text: string }) {
   return (
     <div data-family-off>
-      <Empty icon={icon} title={title} text={text} />
+      <Empty icon={icon} art="family" title={title} text={text} />
     </div>
   );
 }

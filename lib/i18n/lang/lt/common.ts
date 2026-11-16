@@ -113,7 +113,6 @@ export const lt: Translation<typeof en> = {
   "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "Puslapis nerastas",
   "notFound.title": "Šio puslapio čia nėra",
-  "notFound.text": "Nuoroda gali būti sugedusi arba puslapis galėjo būti perkeltas. Jūsų pokalbiai lieka ten, kur juos palikote.",
   "notFound.home": "Eiti į pokalbius",
   "error.title": "Kažkas nepavyko",
   "error.text": "Parley negalėjo parodyti šio ekrano. Jūsų žinutės saugios. Bandykite dar kartą, o jei tai kartojasi, perkraukite puslapį.",

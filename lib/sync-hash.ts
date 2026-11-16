@@ -58,6 +58,8 @@ function comparableChat(c: Chat): Record<string, unknown> {
   if (c.nameCipher !== undefined) delete out.name;
   if (c.descriptionCipher !== undefined) delete out.description;
   if (c.photoCipher !== undefined || c.kind === "direct") delete out.photo;
+  // A sealed banner is compared through its sealed reference too, as the photo is.
+  if (c.bannerCipher !== undefined) delete out.banner;
   return out;
 }
 

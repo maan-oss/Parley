@@ -145,6 +145,7 @@ export const nb: Translation<typeof en> = {
   "waiting.note": "Hvis du svarer, avsluttes samtalen du er i.",
   "waiting.noteJoin": "Hvis du blir med, avsluttes samtalen du er i.",
   "start.call": "Ring",
+  "start.more": "Flere måter å ringe på",
   "start.join": "Bli med i samtalen",
   "start.select": "Velg personer",
   "start.sendLink": "Send samtalelenke",

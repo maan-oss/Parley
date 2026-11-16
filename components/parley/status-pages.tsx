@@ -18,8 +18,8 @@ export function NotFoundView() {
     <StatusScreen
       full
       icon={MessageCircleQuestion}
+      art="search"
       title={t("common.notFound.title")}
-      text={t("common.notFound.text")}
       actions={
         <>
           <StatusAction href="/chats" primary>
@@ -51,6 +51,7 @@ export function ErrorView({ error, retry, inApp = false }: { error: Error & { di
     <StatusScreen
       full={!inApp}
       icon={MessageCircleWarning}
+      art="offline"
       title={t("common.error.title")}
       text={t("common.error.text")}
       note={error.digest ? t("common.error.code", { code: error.digest }) : undefined}

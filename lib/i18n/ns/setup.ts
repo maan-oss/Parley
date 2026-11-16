@@ -9,6 +9,8 @@ export const en = {
   "done.title": "You’re all set, {name}.",
   "name.title": "What should people call you?",
   "name.addPhoto": "Add a photo",
+  "name.greet": "Nice to meet you, {name}.",
+  "name.photoReason": "Add a photo, so people know it’s you.",
   "name.changePhoto": "Change photo",
   "alerts.title": "Get alerts?",
   label: "Set up Parley",

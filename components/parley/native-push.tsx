@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 import { registerNativePush } from "@/app/actions";
 import { useApp } from "./provider";
 
-// Alerts for the Capacitor apps while they are closed. In a browser this renders nothing and does nothing.
+// Alerts for the Capacitor apps while they are closed. In a browser it only keeps the browser's own alerts saved.
 // Signed in with alerts on: ask the platform for permission, register this install with its push service, and send
 // the token to the server (lib/server/native-push.ts). A tap on an alert opens the page it names, through the app router.
 
@@ -29,6 +29,14 @@ export function NativePush() {
   }, [router]);
   const { messages, groups, calls } = state.settings.notifications;
   const alertsOn = messages || groups || calls;
+
+  // In a browser: the browser's own alerts are saved again now and then, so they keep coming (push.ts, renewBrowserAlerts).
+  useEffect(() => {
+    if (!alertsOn || nativeGlobal()?.isNativePlatform?.()) return;
+    // Loaded then, so the chat list's first download doesn't carry it.
+    const timer = window.setTimeout(() => void import("./push").then((m) => m.renewBrowserAlerts()).catch(() => {}), 6000);
+    return () => window.clearTimeout(timer);
+  }, [alertsOn]);
 
   useEffect(() => {
     const cap = nativeGlobal();

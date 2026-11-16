@@ -5,7 +5,7 @@ import type { Chat, GroupPermissions, GroupWho, Id, Message, MessageKind, State,
 export function groupsInCommon(state: Pick<State, "chats" | "me">, userId: Id, includeLocked = false): Chat[] {
   if (userId === state.me.id) return [];
   return state.chats
-    .filter((c) => c.kind === "group" && !c.exited && (includeLocked || !c.locked) && c.memberIds.includes(userId) && c.memberIds.includes(state.me.id))
+    .filter((c) => c.kind === "group" && !c.exited && !c.screen && (includeLocked || !c.locked) && c.memberIds.includes(userId) && c.memberIds.includes(state.me.id))
     .sort((a, b) => b.lastAt - a.lastAt);
 }
 

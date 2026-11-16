@@ -113,7 +113,6 @@ export const nb: Translation<typeof en> = {
   "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "Siden ble ikke funnet",
   "notFound.title": "Denne siden finnes ikke her",
-  "notFound.text": "Lenken kan være ødelagt, eller siden kan være flyttet. Chattene dine er der du slapp dem.",
   "notFound.home": "Gå til chatter",
   "error.title": "Noe gikk galt",
   "error.text": "Parley kunne ikke vise denne skjermen. Meldingene dine er trygge. Prøv igjen, og last siden på nytt hvis det fortsetter.",

@@ -113,7 +113,6 @@ export const de: Translation<typeof en> = {
   "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "Seite nicht gefunden",
   "notFound.title": "Diese Seite gibt es hier nicht",
-  "notFound.text": "Der Link ist vielleicht defekt, oder die Seite wurde verschoben. Ihre Chats sind noch da, wo Sie sie verlassen haben.",
   "notFound.home": "Zu den Chats",
   "error.title": "Etwas ist schiefgelaufen",
   "error.text": "Parley konnte diesen Bildschirm nicht anzeigen. Ihre Nachrichten sind sicher. Versuchen Sie es erneut, und wenn das immer wieder passiert, laden Sie die Seite neu.",

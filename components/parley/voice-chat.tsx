@@ -536,7 +536,6 @@ function CaptionsPanel({ lines, preparing }: { lines: CaptionLine[]; preparing: 
             </AnimatePresence>
           )}
         </div>
-        <p className="mt-1.5 text-[11.5px] text-white/50">{t("group-call.voiceChat.captionsNote")}</p>
       </div>
     </motion.div>
   );
@@ -594,7 +593,6 @@ function PersonSheet({ chat, peerId, place, onClose }: { chat: Chat; peerId: Id 
               <Row
                 icon={Mic}
                 title={t("group-call.voiceChat.inviteName", { name: short })}
-                subtitle={t("group-call.voiceChat.inviteSub")}
                 chevron={false}
                 onClick={() => {
                   controller.inviteToSpeak(peer.id);

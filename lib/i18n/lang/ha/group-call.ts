@@ -69,7 +69,6 @@ export const ha: Translation<typeof en> = {
   "voiceChat.handsUp_other": "Hannuwa {count} a ɗaga",
   "voiceChat.invite": "Gayyaci yin magana",
   "voiceChat.inviteName": "Gayyaci {name} yin magana",
-  "voiceChat.inviteSub": "Ana tambayarsu. Makirifonsu yana nan a kashe har sai sun zaɓa.",
   "voiceChat.invited": "An gayyaci {name} yin magana",
   "voiceChat.lower": "Sauke hannu",
   "voiceChat.lowerName": "Sauke hannun {name}",
@@ -81,6 +80,5 @@ export const ha: Translation<typeof en> = {
   "voiceChat.captionsOff": "Kashe rubutun kai tsaye",
   "voiceChat.captionsPreparing": "Ana shirya rubutun a wannan na'urar…",
   "voiceChat.captionsWaiting": "Abin da mutane ke faɗa zai bayyana a nan.",
-  "voiceChat.captionsNote": "Ana rubuta shi a wannan na'urar. Ba a aika sautin kiran zuwa ko'ina ba.",
   "voiceChat.captionsUnavailable": "Rubutun kai tsaye ba ya samuwa a harshenku a wannan na'urar.",
 };

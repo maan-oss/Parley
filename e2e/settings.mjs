@@ -36,11 +36,15 @@ const shot = (page, name) => page.screenshot({ path: path.join(OUT, name) });
 
 async function signUp(page, who) {
   await page.goto(`${BASE}/welcome`);
-  await page.getByRole("tab", { name: "Create account", exact: true }).click();
+  await page.getByRole("button", { name: "Create account", exact: true }).click();
   await page.getByLabel("Your name", { exact: true }).fill(who.name);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Password", { exact: true }).fill(who.pw);
+  await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
+  await page.locator("form button[type=submit]").click();
   await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup", { timeout: T });
@@ -198,7 +202,7 @@ try {
   await A.getByRole("menuitem", { name: "Mark as read", exact: true }).click();
   await row(A, BEN.name).click({ button: "right" });
   await A.getByRole("menuitem", { name: "Mute notifications", exact: true }).click();
-  await A.getByRole("dialog", { name: "Mute notifications" }).getByRole("button", { name: /^8 hours/ }).click();
+  await A.getByRole("dialog", { name: "Mute notifications" }).getByRole("radio", { name: /^8 hours/ }).click();
   await check(
     "muting for 8 hours shows the mute icon with the time left in the chat list",
     row(A, BEN.name).locator('[data-muted="timed"]').filter({ hasText: "8h" }).waitFor({ timeout: T }),
@@ -217,8 +221,13 @@ try {
 
   await A.goto(`${adaChat}/info`);
   await check("the info screen says until when the chat is muted", A.getByText(/^Muted until/).waitFor({ timeout: T }));
-  await A.getByRole("switch", { name: "Mute notifications" }).click();
-  await check("Unmute from the info screen turns the switch off", A.locator('[role=switch][aria-label="Mute notifications"][aria-checked="false"]').waitFor({ timeout: T }));
+  // The row opens the same choices, with Off among them and the length in use ticked.
+  await A.getByRole("button", { name: /^Mute notifications/ }).click();
+  const muteSheet = A.getByRole("dialog", { name: "Mute notifications" });
+  await muteSheet.getByRole("radio", { name: /^Off/ }).click();
+  // The sheet goes a moment after the tick moves; then the info row says the chat is on again.
+  await muteSheet.waitFor({ state: "detached", timeout: T });
+  await check("Off in the info screen's mute choices unmutes the chat", A.getByText(/^Muted until/).waitFor({ state: "detached", timeout: T }));
 
   // ----- 3. Chat lock -----
   await A.getByRole("switch", { name: "Chat lock" }).click();

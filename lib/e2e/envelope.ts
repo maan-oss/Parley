@@ -8,13 +8,16 @@
 
 export const ENVELOPE_VERSION = 1;
 
-// Largest envelope the server accepts, and the most device entries it may hold.
-export const MAX_ENVELOPE_CHARS = 400_000;
+// Largest envelope the server accepts, and the most device entries it may hold. An entry is a few hundred characters, and about
+// 3,500 when it starts a post-quantum epoch with its device (lib/e2e/pq.ts), which every entry of a first message to many
+// devices can do at once.
+export const MAX_ENVELOPE_CHARS = 4_000_000;
 const MAX_ENVELOPE_DEVICES = 1000;
 
 export interface EnvelopeEntry {
   // 0: a pre-key message, which starts the session. 1: a message on an existing session.
   t: 0 | 1;
+  // The Olm ciphertext, sealed again by the post-quantum layer (lib/e2e/pq.ts): "pq1." and its fields.
   b: string;
 }
 
@@ -86,6 +89,26 @@ export interface HistoryBatch {
   messages: { id: string; p: Payload }[];
   // The keys of encrypted groups (lib/e2e/group.ts), so a new device can read their names. Sent in the first batch only.
   keys?: { chatId: string; key: string }[];
+}
+
+// What a saved copy holds once the server has cleared a message's envelope (lib/server/envelopes.ts). An envelope's message keys
+// are used up the first time a device opens it, and each device keeps what it read (lib/e2e/client.ts, rememberPlain), so once
+// every device has had its chance the envelope is dead weight. The copy still says the message is encrypted: a browser that kept
+// the text shows it, and one that didn't shows "Ask again", as for any message it can't open. It parses as an envelope with no
+// device in it, which no browser can open.
+export const CLEARED_CIPHER = '{"v":1,"sd":"","c":{}}';
+// How an envelope cut for a person ends when it holds none of their devices (lib/server/e2e.ts, envelopeFor writes c last).
+const NO_ENTRIES = '"c":{}}';
+
+// Whether a saved message still holds a pairwise envelope: not a plain message, a group message's stub, or a cleared one.
+export function holdsEnvelope(m: { cipher?: string }): boolean {
+  return typeof m.cipher === "string" && m.cipher.length > 0 && m.cipher !== CLEARED_CIPHER && !isGroupCipher(m.cipher);
+}
+
+// Whether a copy's envelope still has an entry some device of the person could open: an envelope cut for nobody (the sender's
+// own copy, sent from their only device) holds nothing to wait for.
+export function holdsEntries(m: { cipher?: string }): boolean {
+  return holdsEnvelope(m) && !m.cipher!.endsWith(NO_ENTRIES);
 }
 
 // Checks an envelope's shape. The server uses it before storing; the browser uses it before decrypting.

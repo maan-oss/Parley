@@ -24,13 +24,12 @@ import { chromium } from "playwright-core";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { createRequire } from "node:module";
 import { DB_URL, withDb } from "./support/db.mjs";
 import { storedFinds } from "./support/stored.mjs";
 
-const require = createRequire(import.meta.url);
-const Olm = require("@matrix-org/olm");
-await Olm.init();
+// The same binding the browser uses (crypto/), to open what the browsers keep.
+const lib = await import("../lib/e2e/wasm/parley_crypto.js");
+await lib.default({ module_or_path: fs.readFileSync(new URL("../public/e2e/parley-crypto.wasm", import.meta.url)) });
 
 const BASE = process.env.PARLEY_URL ?? "http://localhost:3100";
 if (!DB_URL) throw new Error("DATABASE_URL must be set, to read the database");
@@ -93,11 +92,15 @@ for (const [n, p] of [["A", A], ["B", B], ["C", C]]) p.on("pageerror", (e) => er
 
 async function signUp(page, who) {
   await page.goto(`${BASE}/welcome`);
-  await page.getByRole("tab", { name: "Create account", exact: true }).click();
+  await page.getByRole("button", { name: "Create account", exact: true }).click();
   await page.getByLabel("Your name", { exact: true }).fill(who.name);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Password", { exact: true }).fill(who.pw);
+  await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
+  await page.locator("form button[type=submit]").click();
   await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup", { timeout: T });
@@ -240,14 +243,10 @@ async function heldSessions(page) {
 }
 function openWith(held, cipher) {
   for (const h of held) {
-    const s = new Olm.InboundGroupSession();
     try {
-      s.unpickle(h.pickleKey, h.pickle);
-      return s.decrypt(cipher).plaintext;
+      return lib.GroupIn.from_pickle(h.pickle, h.pickleKey).decrypt(cipher).plaintext;
     } catch {
       // Not this one.
-    } finally {
-      s.free();
     }
   }
   return null;

@@ -113,7 +113,6 @@ export const da: Translation<typeof en> = {
   "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "Siden findes ikke",
   "notFound.title": "Denne side findes ikke her",
-  "notFound.text": "Linket er måske ødelagt, eller siden er flyttet. Dine chats er, hvor du efterlod dem.",
   "notFound.home": "Gå til chats",
   "error.title": "Noget gik galt",
   "error.text": "Parley kunne ikke vise denne skærm. Dine beskeder er i sikkerhed. Prøv igen, og hvis det sker igen, så genindlæs siden.",

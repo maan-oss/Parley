@@ -74,6 +74,7 @@ export const CHANNEL_EVENT = "parley:channel";
 import { powerSaveOn, useBattery } from "./power";
 import { bumpMatched } from "./bump-store";
 import { openMyPhoto } from "@/lib/e2e/profile";
+import { ctime } from "@/lib/client-timing";
 
 interface Toast {
   id: string;
@@ -97,6 +98,16 @@ export type Link = "online" | "connecting" | "offline";
 // server answered with an error.
 function isNetworkError(err: unknown) {
   return (typeof navigator !== "undefined" && !navigator.onLine) || err instanceof TypeError;
+}
+
+// Whether this tab can still alert its person while out of sight: a computer's browser tab with alerts allowed keeps
+// running in the background and shows its own (showAlert). The app in the background and a phone's browser tab are
+// paused, so they can't.
+function canAlertHidden(): boolean {
+  const cap = (window as unknown as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor;
+  if (cap?.isNativePlatform?.()) return false;
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return false;
+  return "Notification" in window && Notification.permission === "granted";
 }
 
 export interface SendInput {
@@ -357,6 +368,8 @@ const OPTIMISTIC = new Set<Op["type"]>([
   "photo",
   "banner",
   "chatPhoto",
+  "chatBanner",
+  "chatTone",
   "groupInfo",
   "groupPermissions",
   "admin",
@@ -376,6 +389,7 @@ const OPTIMISTIC = new Set<Op["type"]>([
   "labels",
   "chatPrivacy",
   "joinApproval",
+  "slowMode",
   "memberTag",
   "favorites",
   "remind",
@@ -812,6 +826,13 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
   useEffect(() => {
     if (copyReady) void startBackfill();
   }, [copyReady, backfills, startBackfill]);
+  // Once the app has settled: files people in this person's chats are waiting for, sent back if this device kept them
+  // (lib/file-supply-work.ts).
+  useEffect(() => {
+    if (!copyReady) return;
+    const timer = window.setTimeout(() => void import("@/lib/file-supply-work").then((m) => m.answerWanted()).catch(() => undefined), 6000);
+    return () => window.clearTimeout(timer);
+  }, [copyReady]);
 
   // Messages this browser holds but couldn't open, opened now if they can be: from text kept here since (earlier messages
   // shared by another device), or, with `askServer`, from their envelopes again (a group session's key that has come since).
@@ -957,6 +978,8 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
   const persist = useCallback(
     (op: Op, resumeKey?: string) => {
       changes.current += 1;
+      // The op's kind in the timing log (lib/client-timing.ts): a message has its id there instead.
+      const opKind = op.type === "insert" ? undefined : op.type === "chat" ? `chat:${Object.keys(op.patch).join(",")}` : op.type;
       // A draft still waiting its turn when a message is sent in its chat is dropped: sending clears the draft anyway
       // (lib/ops.ts), and the message needn't wait behind it.
       if (op.type === "insert") sendsQueued.current.set(op.message.chatId, (sendsQueued.current.get(op.message.chatId) ?? 0) + 1);
@@ -982,7 +1005,9 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
         .then(async () => {
           if (draftOnly && (sendsQueued.current.get(draftOnly) ?? 0) !== sendsBefore) return;
           // Encrypted before it leaves the browser (lib/e2e/flow.ts). A message that can't be encrypted is not sent.
+          ctime("seal-start", op.type === "insert" ? op.message.id : undefined, opKind);
           const sealed = await sealOp(op, stateRef.current);
+          ctime("sealed", op.type === "insert" ? op.message.id : undefined, opKind);
           if ("ok" in sealed) {
             // Only a draft can fail to seal here (no connection, or no device to seal it for). It is saved with the next change.
             if (op.type === "chat") return;
@@ -1001,7 +1026,9 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
           for (let attempt = 0; ; attempt++) {
             for (;;) {
               try {
+                ctime("commit-sent", op.type === "insert" ? op.message.id : undefined, opKind);
                 res = await commit(wire, clientId);
+                ctime("commit-acked", op.type === "insert" ? op.message.id : undefined, opKind);
                 break;
               } catch (err) {
                 if (!isNetworkError(err)) {
@@ -1124,7 +1151,8 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
       if (quietNow(s.family)) return;
       const mention = mentionsUser(m, s.me.id);
       // A muted chat makes no sound and shows no alert until its mute runs out.
-      if (isMuted(chat) && mention !== "direct") return;
+      // Being named, or reached through a role you hold, gets through a mute; @everyone does not (as on the server).
+      if (isMuted(chat) && mention !== "direct" && mention !== "role") return;
       const enabled = chat.kind === "direct" ? s.settings.notifications.messages : s.settings.notifications.groups;
       if (!enabled) return;
       // A note that someone mentioned you in their status update is quiet when Status is off (Settings → Notifications).
@@ -1148,9 +1176,15 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
       }
       const body = previews ? messagePreview(m, lang) : t(lang, "chats.alert.newMessage");
       if (mention) {
-        // "@everyone" is what people type to mention a whole group, so it stays as it is.
-        const words = previews ? body : mention === "direct" ? `@${s.me.name}` : "@everyone";
-        return showAlert(t(lang, "chats.alert.mentioned", { name: sender, chat: chat.name }), words, chat.id, toned);
+        // "@everyone" is what people type to mention a whole group, so it stays as it is. A role or everyone alert has its own title.
+        const words = previews ? body : mention === "direct" ? `@${s.me.name}` : mention === "everyone" ? "@everyone" : body;
+        const title =
+          mention === "role"
+            ? t(lang, "chats.alert.mentionedRole", { name: sender, chat: chat.name })
+            : mention === "everyone"
+              ? t(lang, "chats.alert.mentionedEveryone", { name: sender, chat: chat.name })
+              : t(lang, "chats.alert.mentioned", { name: sender, chat: chat.name });
+        return showAlert(title, words, chat.id, toned);
       }
       showAlert(chat.kind === "direct" ? sender : chat.name, chat.kind === "direct" ? body : t(lang, "chats.alert.fromSender", { name: sender, text: body }), chat.id, toned);
     },
@@ -1228,6 +1262,8 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
   // once when the app goes out of sight, since a phone may close it then.
   // The writing loads once the app has drawn (lib/device-save.ts), so it is there by the first save.
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // When the save the timer waits for is due.
+  const saveDue = useRef(0);
   const firstUnsaved = useRef(0);
   const saver = useRef<typeof import("@/lib/device-save") | null>(null);
   useEffect(() => {
@@ -1254,6 +1290,7 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
   const copiedChats = useRef<Set<string> | null>(null);
   const copiedUsers = useRef<State["users"] | null>(null);
   const copiedSettings = useRef<State["settings"] | null>(null);
+  const copiedMessages = useRef<State["messages"] | null>(null);
   useEffect(() => {
     if (!copyReady || !keep) return;
     const now = Date.now();
@@ -1291,9 +1328,17 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
       return;
     }
     firstUnsaved.current ||= now;
+    // A message that came or went is written sooner than the rest: a reload or a closed tab moments after a message arrived
+    // would otherwise open on a copy without it, and without a network nothing brings it back (e2e/offline.mjs).
+    const messagesMoved = copiedMessages.current !== null && copiedMessages.current !== state.messages;
+    copiedMessages.current = state.messages;
+    // A burst of changes waits at most four seconds. A save already due sooner (a message that just came) isn't put off by a
+    // smaller change after it, such as someone coming online.
+    const delay = now - firstUnsaved.current > 4000 ? 0 : messagesMoved ? 120 : 700;
+    if (saveTimer.current && saveDue.current <= now + delay) return;
     if (saveTimer.current) clearTimeout(saveTimer.current);
-    // A burst of changes waits at most four seconds.
-    saveTimer.current = setTimeout(saveNow, now - firstUnsaved.current > 4000 ? 0 : 700);
+    saveDue.current = now + delay;
+    saveTimer.current = setTimeout(saveNow, delay);
   }, [state, cursor, copyReady, keep, saveNow]);
   // Once the copy is on the device, the service worker keeps the app's screens for this account, so Parley opens without a
   // network (lib/sw-client.ts). They are drawn in the account's language, so they are kept again once the server has a new
@@ -1327,8 +1372,12 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
     const es = new EventSource(`/api/events?client=${encodeURIComponent(clientId)}&as=${encodeURIComponent(stateRef.current.me.id)}`);
     // Checks in with the server now and then, so a tab whose network dropped quietly is let go within about two minutes
     // (and reconnects by itself once it is back). Checks in at once when the tab comes back into view.
+    // Out of sight where it can't alert by itself (the app in the background, a phone's browser put away, or alerts not
+    // allowed), it says it is away, so the server alerts the devices instead of counting on this tab (lib/server/bus.ts).
+    // Sent as it goes, kept alive past the page being put away.
     const checkIn = () => {
-      void fetch(`/api/events/alive?client=${encodeURIComponent(clientId)}`, { cache: "no-store" }).catch(() => {});
+      const away = document.visibilityState === "hidden" && !canAlertHidden();
+      void fetch(`/api/events/alive?client=${encodeURIComponent(clientId)}${away ? "&away=1" : ""}`, { cache: "no-store", keepalive: away }).catch(() => {});
     };
     const pinger = setInterval(checkIn, 20_000);
     document.addEventListener("visibilitychange", checkIn);
@@ -1380,6 +1429,7 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
         }
         case "ops":
           changes.current += 1;
+          ctime("recv", event.ops.find((o) => o.type === "insert")?.message.id, event.ops.map((o) => o.type).join("+"));
           queueInbound(async () => {
             const ops = await openOps(event.ops, {
               messageOf: (id) => findMessage(stateRef.current, id),
@@ -1389,11 +1439,13 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
               userId: stateRef.current.me.id,
               lang: stateRef.current.settings.language,
             });
+            ctime("opened", ops.find((o) => o.type === "insert")?.message.id);
             // In the same render as the changes, so the copy on the device never runs ahead of what it holds.
             if (event.rev) setCursor((c) => advance(c, event.rev));
             for (const op of ops) {
               noteOp(op);
               dispatch(op);
+              ctime("dispatched", op.type === "insert" ? op.message.id : undefined, op.type === "insert" ? undefined : op.type);
               notifyIncoming(op);
               // A message from someone who was typing or recording ends that at once, before the server's "off".
               if (op.type === "insert") dropTyper(op.message.chatId, op.message.senderId);
@@ -1460,6 +1512,11 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
         case "connections":
           refreshRequests();
           window.dispatchEvent(new Event(CONNECTIONS_EVENT));
+          return;
+        // A message's file that left the server: someone in the chat wants it (sent back from here if this device has it), or
+        // it is back (lib/file-supply-work.ts).
+        case "file":
+          void import("@/lib/file-supply-work").then((m) => m.onFileEvent(event)).catch(() => undefined);
           return;
         // Recent messages of a group were shared with this person: their text is taken, then the copy is read again, so
         // the messages show with their words (lib/e2e/member-share.ts).

@@ -378,6 +378,7 @@ export const vi: Translation<typeof en> = {
   "settings.statusListInvalid": "Danh sách người đó không hợp lệ.",
   "settings.nameEmpty": "Tên của bạn không được để trống.",
   "status.cantShare": "Không thể chia sẻ cập nhật đó.",
+  "status.audienceTooLarge": "Có quá nhiều người để chia sẻ bản cập nhật này.",
   "status.kindUnsupported": "Loại cập nhật đó không được hỗ trợ.",
   "status.empty": "Hãy nhập nội dung để chia sẻ.",
   "status.tooLong": "Cập nhật đó quá dài.",
@@ -469,5 +470,6 @@ export const vi: Translation<typeof en> = {
   "profile.locked": "Thiết bị này chưa mở được hồ sơ của bạn. Hãy mở Parley trên một thiết bị khác của bạn, rồi thử lại.",
   "e2e.keyHeld": "Đang chờ: mã an toàn của họ đã thay đổi. Hãy kiểm tra mã, hoặc chọn Vẫn gửi.",
   "auth.birthDateNeeded": "Nhập ngày sinh để tạo tài khoản.",
-  "auth.tooYoung": "Parley dành cho người từ 13 tuổi trở lên, nên không thể tạo tài khoản này.",
+  "auth.tooYoung": "Bạn phải từ 13 tuổi trở lên để dùng Parley.",
+  "groups.slowMode": "Chế độ chậm đang bật. Hãy đợi một chút trước khi gửi tin nhắn khác.",
 };

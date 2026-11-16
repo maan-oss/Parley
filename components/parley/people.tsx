@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { AnimatePresence, type Transition } from "motion/react";
 import * as motion from "motion/react-m";
 import { Clock, Heart, Hand, Languages, MapPin, UserRoundPlus, Users } from "lucide-react";
-import { EmptyArt } from "./empty-art";
 import { answerAsk, askToTalk, meetPeople, meetRequests, notNowPerson, takeBackAsk, type Result } from "@/app/actions";
 import { HIDE_DAYS, NOTE_MAX, nativeName, type Interest, type PersonCard, type Reason } from "@/lib/meet";
 import type { Lang, Translate } from "@/lib/i18n";
@@ -38,6 +37,9 @@ const SCOPE: Record<Filter, "all" | "nearby" | "languages" | "interests"> = {
 
 // Meet people is off for a supervised teen unless their parent turned it on (lib/family.ts): the server finds nobody for them
 // and nobody finds them, and the tab says who turned it off rather than looking empty.
+// On a computer the cards sit in rows across the window, each as wide as a phone's.
+const GRID = "split:grid split:grid-cols-[repeat(auto-fill,minmax(340px,1fr))] split:items-start split:gap-4";
+
 export function PeopleScreen() {
   const sup = useSupervision();
   const { t } = useI18n();
@@ -215,7 +217,7 @@ function PeopleView() {
     <>
       <PageTitle title={t("meet.people.title")} />
       <ScrollPage>
-        <div className="px-4 md:px-5">
+        <div className="px-4 md:px-5 split:max-w-[520px]">
           <Segmented id="meet-tab" label={t("meet.people.title")} options={tabs} value={tab} onChange={setTab} />
         </div>
 
@@ -247,14 +249,18 @@ function PeopleView() {
             <div className="mt-4 px-4 md:px-5">
               {!hasProfile && (
                 <Reveal>
-                  <div className="flex flex-col items-center px-2 pt-4 pb-2 text-center">
-                    <EmptyArt variant="people" />
-                    <p className="mt-5 text-[18px] font-semibold tracking-tight">{t("meet.people.setupTitle")}</p>
-                    <p className="mx-auto mt-1.5 max-w-[32ch] text-[14px] leading-relaxed text-muted-foreground">{t("meet.people.setupText")}</p>
-                    <Button variant="metal" className="mt-6" onClick={() => router.push("/settings/meet")}>
-                      {t("meet.people.setupButton")}
-                    </Button>
-                  </div>
+                  <Empty
+                    icon={Users}
+                    art="people"
+                    title={t("meet.people.setupTitle")}
+                    text={t("meet.people.intro")}
+                    className="py-6"
+                    action={
+                      <Button variant="metal" onClick={() => router.push("/settings/meet")}>
+                        {t("meet.people.setupButton")}
+                      </Button>
+                    }
+                  />
                 </Reveal>
               )}
             </div>
@@ -263,20 +269,20 @@ function PeopleView() {
               <AnimatePresence initial={false} mode="popLayout">
                 <motion.div key={listKey} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={fadeFast}>
                   {pickingInterest ? (
-                    <Empty icon={Heart} title={t("meet.people.interestPick")} />
+                    <Empty icon={Heart} art="people" title={t("meet.people.interestPick")} />
                   ) : suggestFailed ? (
-                    <Empty icon={Users} title={t("meet.people.loadFailed")} action={<Button variant="glass" onClick={bump}>{t("meet.people.retry")}</Button>} />
+                    <Empty icon={Users} art="offline" title={t("meet.people.loadFailed")} action={<Button variant="glass" onClick={bump}>{t("meet.people.retry")}</Button>} />
                   ) : cards === null ? (
                     <Loading label={t("meet.people.loading")} className="py-16" />
                   ) : cards.length === 0 ? (
                     !hasProfile ? null : <Empty
                       icon={UserRoundPlus}
+                      art="people"
                       title={t("meet.people.emptyTitle")}
-                      text={t("meet.people.emptyText")}
                       action={<Button variant="glass" onClick={() => router.push("/settings/meet")}>{t("meet.people.emptyButton")}</Button>}
                     />
                   ) : (
-                    <ul className="flex flex-col gap-3 px-4 md:px-5">
+                    <ul className={cn("flex flex-col gap-3 px-4 md:px-5", GRID)}>
                       <AnimatePresence initial={false} mode="popLayout">
                         {cards.map((card) => (
                           // A card that is not wanted slides off to the side; the ones under it move up to close the gap.
@@ -304,7 +310,7 @@ function PeopleView() {
         ) : (
           <div className="mt-4 px-4 md:px-5">
             {listFailed ? (
-              <Empty icon={Users} title={t("meet.people.loadFailed")} action={<Button variant="glass" onClick={bump}>{t("meet.people.retry")}</Button>} />
+              <Empty icon={Users} art="offline" title={t("meet.people.loadFailed")} action={<Button variant="glass" onClick={bump}>{t("meet.people.retry")}</Button>} />
             ) : !listed ? (
               <Loading label={t("meet.people.loading")} className="py-16" />
             ) : listed.incoming.length === 0 && listed.outgoing.length === 0 ? (
@@ -316,7 +322,7 @@ function PeopleView() {
                     <h2 id="meet-incoming" className="px-1 pb-2.5 text-[13px] font-semibold text-muted-foreground">
                       {t("meet.requests.incoming")}
                     </h2>
-                    <ul className="flex flex-col gap-3">
+                    <ul className={cn("flex flex-col gap-3", GRID)}>
                       {listed.incoming.map((card) => (
                         <li key={card.requestId ?? card.id}>
                           <PersonView card={card} now={now} lang={lang} t={t} f={f}>
@@ -346,7 +352,7 @@ function PeopleView() {
                     <h2 id="meet-outgoing" className="px-1 pb-2.5 text-[13px] font-semibold text-muted-foreground">
                       {t("meet.requests.outgoing")}
                     </h2>
-                    <ul className="flex flex-col gap-3">
+                    <ul className={cn("flex flex-col gap-3", GRID)}>
                       {listed.outgoing.map((card) => {
                         const waiting = card.relation === "requested";
                         return (
@@ -547,7 +553,6 @@ function SayHiSheet({ open, card, onClose, onSent }: { open: boolean; card: Pers
   return (
     <Sheet open={open} onClose={onClose} title={t("meet.sayHi.title", { name })}>
       <form onSubmit={send} className="space-y-4 px-5 pt-0.5 pb-6">
-        <p className="text-[14.5px] leading-relaxed text-muted-foreground">{t("meet.sayHi.explain", { days: HIDE_DAYS })}</p>
         <div>
           <label htmlFor="meet-note" className="mb-2 block px-0.5 text-[13px] font-medium">
             {t("meet.sayHi.noteLabel")}

@@ -69,7 +69,6 @@ export const bg: Translation<typeof en> = {
   "voiceChat.handsUp_other": "{count} вдигнати ръце",
   "voiceChat.invite": "Покани да говори",
   "voiceChat.inviteName": "Покани {name} да говори",
-  "voiceChat.inviteSub": "Питат се. Микрофонът им остава изключен, докато не решат.",
   "voiceChat.invited": "Поканата да говори е изпратена до {name}",
   "voiceChat.lower": "Свали ръката",
   "voiceChat.lowerName": "Свали ръката на {name}",
@@ -81,6 +80,5 @@ export const bg: Translation<typeof en> = {
   "voiceChat.captionsOff": "Изключи надписите на живо",
   "voiceChat.captionsPreparing": "Подготвяне на надписите на това устройство…",
   "voiceChat.captionsWaiting": "Казаното от хората ще се показва тук.",
-  "voiceChat.captionsNote": "Пишат се на това устройство. Звукът на обаждането не се изпраща никъде.",
   "voiceChat.captionsUnavailable": "Надписите на живо не са налични на вашия език на това устройство.",
 };

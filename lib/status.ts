@@ -1,5 +1,5 @@
 import { DAY } from "./defaults";
-import type { Id, Status } from "./types";
+import type { Chat, Id, Status, User } from "./types";
 
 // Status updates last 24 hours from when they were shared, on the server and on screen alike.
 export const STATUS_TTL = DAY;
@@ -56,13 +56,23 @@ export interface StoryPerson {
   latest: Status;
   unseen: number;
 }
+// The key a status is listed under: its poster's user id, or for a group's or channel's update, its circle ("group:<id>",
+// "channel:<id>"). Every group or channel update gets a row of its own, whoever posted it.
+export function storyKeyOf(s: Status): string {
+  return (s.audience === "group" || s.audience === "channel") && s.scope ? `${s.audience}:${s.scope}` : s.userId;
+}
+
+export const isScopeKey = (key: string) => key.startsWith("group:") || key.startsWith("channel:");
+
 export function storyPeople(statuses: Status[], meId: Id, known: (id: Id) => boolean): StoryPerson[] {
   const by = new Map<Id, Status[]>();
   for (const s of statuses) {
-    if (s.userId === meId || !known(s.userId)) continue;
-    const list = by.get(s.userId);
+    const key = storyKeyOf(s);
+    // Your own updates are left out (My status shows them), except a group's or channel's, which sits in its own row.
+    if (!isScopeKey(key) && (s.userId === meId || !known(s.userId))) continue;
+    const list = by.get(key);
     if (list) list.push(s);
-    else by.set(s.userId, [s]);
+    else by.set(key, [s]);
   }
   const out: StoryPerson[] = [];
   for (const [userId, items] of by) {
@@ -70,4 +80,29 @@ export function storyPeople(statuses: Status[], meId: Id, known: (id: Id) => boo
     out.push({ userId, items, latest: items[items.length - 1], unseen: items.filter((s) => !s.viewed).length });
   }
   return out.sort((a, b) => b.latest.createdAt - a.latest.createdAt);
+}
+
+// The name and colour a group's or channel's row shows: the group's, as this person's chat list has it (its name is sealed, so
+// the server doesn't send it), or the channel's, sent with its updates. Undefined when neither is known, as for a group this
+// person has left. Shaped as a user so the rows and the viewer can show it as they show a person.
+export function scopeUserOf(key: string, chats: Chat[], sample: Status | undefined): User | undefined {
+  const id = key.slice(key.indexOf(":") + 1);
+  const chat = key.startsWith("group:") ? chats.find((c) => c.id === id) : undefined;
+  const name = chat ? chat.name : sample?.scopeName;
+  if (name === undefined) return undefined;
+  const hue = chat ? chat.hue : (sample?.scopeHue ?? 0);
+  return { id: key, name, handle: "", phone: "", hue, about: "", photo: chat?.photo ?? "", banner: "", online: false, lastSeen: null, isMe: false };
+}
+
+// The ring round a person's picture in Chats and in their chat (components/parley/status-strip.tsx, StatusHalo): "new" while
+// they have a live update you haven't seen, "seen" once you've seen them all, and null with none (or with their updates muted).
+export function storyRingOf(statuses: Status[], userId: Id, muted: readonly Id[] = [], now: number = Date.now()): "new" | "seen" | null {
+  if (muted.includes(userId)) return null;
+  let any = false;
+  for (const s of statuses) {
+    if (s.userId !== userId || storyKeyOf(s) !== userId || !isLive(s, now)) continue;
+    if (!s.viewed) return "new";
+    any = true;
+  }
+  return any ? "seen" : null;
 }

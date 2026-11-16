@@ -75,7 +75,6 @@ export const ro: Translation<typeof en> = {
   "voiceChat.handsUp_few": "{count} mâini ridicate",
   "voiceChat.invite": "Invitați să vorbească",
   "voiceChat.inviteName": "Invitați să vorbească: {name}",
-  "voiceChat.inviteSub": "Persoana este invitată. Microfonul rămâne dezactivat până când decide să-l activeze.",
   "voiceChat.invited": "Invitație de a vorbi trimisă către {name}",
   "voiceChat.lower": "Coboară mâna",
   "voiceChat.lowerName": "Coboară mâna: {name}",
@@ -87,6 +86,5 @@ export const ro: Translation<typeof en> = {
   "voiceChat.captionsOff": "Dezactivați subtitrările în timp real",
   "voiceChat.captionsPreparing": "Se pregătesc subtitrările pe acest dispozitiv…",
   "voiceChat.captionsWaiting": "Aici va apărea ce spun participanții.",
-  "voiceChat.captionsNote": "Scrise pe acest dispozitiv. Sunetul apelului nu este trimis nicăieri.",
   "voiceChat.captionsUnavailable": "Subtitrările în timp real nu sunt disponibile în limba dumneavoastră pe acest dispozitiv.",
 };

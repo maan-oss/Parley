@@ -16,6 +16,7 @@ export const de: Translation<typeof en> = {
   "openPhoto": "Foto öffnen",
   "openPhotoOf": "Foto {index} von {count} öffnen",
   "photoUnavailable": "Foto nicht verfügbar",
+  "fromChat": "Wird von jemandem im Chat geholt",
   "playVideo": "Video abspielen",
   "videoLength": "Video · {length}", // en
   "tapToLoad": "Zum Laden tippen",
@@ -95,7 +96,6 @@ export const de: Translation<typeof en> = {
   "editor.textField": "Text", // en
   "editor.textPlaceholder": "Etwas eingeben",
   "editor.textItem": "Text: {text}", // en
-  "editor.textHint": "Ziehen zum Verschieben, mit zwei Fingern zum Ändern der Größe oder zum Drehen, Tippen zum Bearbeiten. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe, Eingabe bearbeitet und Entf entfernt den Text.",
   "editor.releaseToDelete": "Loslassen, um den Text zu löschen",
   "viewer.label": "Foto {index} von {count}",
   "viewer.position": "{index} von {count}",
@@ -293,8 +293,6 @@ export const de: Translation<typeof en> = {
   "banner.removeBody": "Das Banner wird für alle entfernt, die Ihr Profil sehen können.",
   "banner.removeAction": "Entfernen",
   "photo.cropLabel": "{title}: verschieben und skalieren",
-  "photo.hintDesktop": "Ziehen zum Verschieben. Scrollen oder Schieben zum Zoomen.",
-  "photo.hintPhone": "Ziehen zum Verschieben. Mit zwei Fingern zusammen- oder auseinanderziehen oder schieben, um zu zoomen.",
   "photo.stage": "Fotozuschnitt. Mit den Pfeiltasten verschieben Sie das Foto, Plus und Minus zoomen, 0 setzt zurück.",
   "photo.stageRole": "Zuschneidebereich",
   "photo.zoomOut": "Herauszoomen",
@@ -305,7 +303,6 @@ export const de: Translation<typeof en> = {
   "files.title": "Dateien",
   "files.add": "Datei hinzufügen",
   "files.empty": "Noch keine Dateien gespeichert",
-  "files.emptyText": "Speichern Sie Fotos, Videos, Sprachnachrichten und Dokumente aus jedem Chat über „In meine Dateien speichern“ oder fügen Sie hier eine Datei hinzu. Nur Sie können sie sehen.",
   "files.total_one": "{count} Datei · {size}",
   "files.total_other": "{count} Dateien · {size}",
   "files.saved": "In meinen Dateien gespeichert",
@@ -314,9 +311,7 @@ export const de: Translation<typeof en> = {
   "hd.on": "Wird in HD-Qualität gesendet",
   "hd.off": "In HD-Qualität senden",
   "hd.hintOnTitle": "HD-Qualität",
-  "hd.hintOn": "schärfer, braucht mehr Daten",
   "hd.hintOffTitle": "Standardqualität",
-  "hd.hintOff": "kleiner, schneller gesendet",
   "preparingVideo": "Wird vorbereitet",
   "photosSize_one": "{count} Foto · {size}",
   "photosSize_other": "{count} Fotos · {size}",

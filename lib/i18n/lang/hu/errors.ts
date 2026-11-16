@@ -378,6 +378,7 @@ export const hu: Translation<typeof en> = {
   "settings.statusListInvalid": "Ez a személylista nem érvényes.",
   "settings.nameEmpty": "A neve nem lehet üres.",
   "status.cantShare": "Ezt a frissítést nem sikerült megosztani.",
+  "status.audienceTooLarge": "Túl sokan vannak ahhoz, hogy frissítést oszthass meg velük.",
   "status.kindUnsupported": "Ez a fajta frissítés nem támogatott.",
   "status.empty": "Írjon be valamit a megosztáshoz.",
   "status.tooLong": "Ez a frissítés túl hosszú.",
@@ -469,5 +470,6 @@ export const hu: Translation<typeof en> = {
   "profile.locked": "Ez az eszköz még nem tudja megnyitni a profilját. Nyissa meg a Parleyt valamelyik másik eszközén, majd próbálja újra.",
   "e2e.keyHeld": "Várakozik: megváltozott a biztonsági számuk. Ellenőrizze, vagy válassza a Küldés mindenképp lehetőséget.",
   "auth.birthDateNeeded": "Add meg a születési dátumodat a fiók létrehozásához.",
-  "auth.tooYoung": "A Parley 13 éves és idősebb személyeknek készült, ezért ez a fiók nem hozható létre.",
+  "auth.tooYoung": "A Parley használatához legalább 13 évesnek kell lenni.",
+  "groups.slowMode": "A lassú mód be van kapcsolva. Várj egy kicsit, mielőtt újabb üzenetet küldesz.",
 };

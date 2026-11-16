@@ -113,7 +113,6 @@ export const az: Translation<typeof en> = {
   "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "Səhifə tapılmadı",
   "notFound.title": "Bu səhifə burada deyil",
-  "notFound.text": "Linkin səhvi ola bilər, və ya səhifə başqa yerə keçmiş ola bilər. Söhbətləriniz qaldığınız yerdədir.",
   "notFound.home": "Söhbətlərə keçin",
   "error.title": "Nəsə səhv getdi",
   "error.text": "Parley bu ekranı göstərə bilmədi. Mesajlarınız təhlükəsizdir. Yenidən cəhd edin, və əgər təkrarlanarsa, səhifəni yenidən yükləyin.",

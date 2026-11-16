@@ -96,17 +96,17 @@ function InfoBody({ channel, onCopyLink, onInsights, onCommentsChange }: { chann
 
       <Group>
         <Row icon={LinkIcon} title={t("channels.feed.copyLink")} onClick={onCopyLink} chevron={false} />
-        {canPost(channel.role) && <Row icon={BarChart3} title={t("channels.insights.title")} subtitle={t("channels.info.insightsText")} onClick={onInsights} />}
+        {canPost(channel.role) && <Row icon={BarChart3} title={t("channels.insights.title")} onClick={onInsights} />}
       </Group>
 
       {owner && (
-        <Group title={t("channels.info.comments")} note={t("channels.info.commentsNote")}>
+        <Group title={t("channels.info.comments")}>
           <Row icon={MessageCircle} title={t("channels.info.allowComments")} trailing={<Switch checked={channel.comments} onChange={(on) => void toggleComments(on)} label={t("channels.info.allowComments")} />} />
         </Group>
       )}
 
       {channel.following && (
-        <Group title={t("channels.info.admins")} note={t("channels.info.adminsNote", { max: CHANNEL_ADMINS_MAX })}>
+        <Group title={t("channels.info.admins")}>
           {team === null ? (
             <div className="flex min-h-[60px] items-center justify-center">
               <Spinner />

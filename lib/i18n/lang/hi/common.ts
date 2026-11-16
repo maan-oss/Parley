@@ -113,7 +113,6 @@ export const hi: Translation<typeof en> = {
   "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "पेज नहीं मिला",
   "notFound.title": "यह पेज यहाँ नहीं है",
-  "notFound.text": "हो सकता है लिंक टूटा हुआ हो या पेज कहीं और चला गया हो। आपकी चैट वहीं हैं जहाँ आपने छोड़ी थीं।",
   "notFound.home": "चैट पर जाएँ",
   "error.title": "कुछ गड़बड़ हो गई",
   "error.text": "Parley यह स्क्रीन नहीं दिखा सका। आपके मैसेज सुरक्षित हैं। फिर से कोशिश करें, और अगर ऐसा बार-बार हो तो पेज रीलोड करें।",

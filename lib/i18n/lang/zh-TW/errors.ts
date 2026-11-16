@@ -378,6 +378,7 @@ export const zhTW: Translation<typeof en> = {
   "settings.statusListInvalid": "此人員清單無效。",
   "settings.nameEmpty": "你的名字不可空白。",
   "status.cantShare": "無法分享此動態。",
+  "status.audienceTooLarge": "人數太多，無法分享這則動態。",
   "status.kindUnsupported": "不支援此類動態。",
   "status.empty": "請輸入要分享的內容。",
   "status.tooLong": "動態太長。",
@@ -469,5 +470,6 @@ export const zhTW: Translation<typeof en> = {
   "profile.locked": "此裝置暫時無法開啟你的個人資料。請在你的其他裝置上開啟 Parley，然後再試一次。",
   "e2e.keyHeld": "等待中：對方的安全號碼已變更。請核對，或選擇「仍要傳送」。",
   "auth.birthDateNeeded": "請輸入出生日期以建立帳號。",
-  "auth.tooYoung": "Parley 適用於 13 歲以上的使用者，因此無法建立此帳號。",
+  "auth.tooYoung": "你必須年滿 13 歲才能使用 Parley。",
+  "groups.slowMode": "慢速模式已開啟。請稍候再傳送下一則訊息。",
 };

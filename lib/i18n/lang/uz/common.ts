@@ -113,7 +113,6 @@ export const uz: Translation<typeof en> = {
   "title.unread": "({count}) {title}", // en
   "notFound.docTitle": "Sahifa topilmadi",
   "notFound.title": "Bu sahifa mavjud emas",
-  "notFound.text": "Havola buzilgan bo‘lishi yoki sahifa ko‘chirilgan bo‘lishi mumkin. Suhbatlaringiz o‘z joyida.",
   "notFound.home": "Suhbatlarga o‘tish",
   "error.title": "Nimadir noto‘g‘ri ketdi",
   "error.text": "Parley bu ekranni ko‘rsata olmadi. Xabarlaringiz xavfsiz. Qayta urinib ko‘ring, agar muammo davom etsa, sahifani qayta yuklang.",

@@ -69,7 +69,6 @@ export const nb: Translation<typeof en> = {
   "voiceChat.handsUp_other": "{count} hender oppe",
   "voiceChat.invite": "Inviter til å snakke",
   "voiceChat.inviteName": "Inviter {name} til å snakke",
-  "voiceChat.inviteSub": "De blir spurt. Mikrofonen deres forblir av til de selv velger.",
   "voiceChat.invited": "Ba {name} om å snakke",
   "voiceChat.lower": "Ta ned hånden",
   "voiceChat.lowerName": "Ta ned hånden til {name}",
@@ -81,6 +80,5 @@ export const nb: Translation<typeof en> = {
   "voiceChat.captionsOff": "Slå av direkteteksting",
   "voiceChat.captionsPreparing": "Gjør tekstingen klar på denne enheten…",
   "voiceChat.captionsWaiting": "Det folk sier, vises her.",
-  "voiceChat.captionsNote": "Skrevet på denne enheten. Lyden fra samtalen sendes ingen steder.",
   "voiceChat.captionsUnavailable": "Direkteteksting er ikke tilgjengelig på språket ditt på denne enheten.",
 };

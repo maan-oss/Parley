@@ -10,6 +10,7 @@ import { Fragment, Suspense, createContext, lazy, memo, useContext, useEffect, u
 import { AlarmClock, AlertCircle, AtSign, MapPinCheck, BarChart3, Camera, Check, CalendarDays, CalendarPlus, ChevronDown, CircleSlash, Copy, Download, ExternalLink, Eye, EyeOff, FileText, Forward, Globe, GraduationCap, Loader2, Lock, MapPin, MessageCircle, MessageCircleQuestion, Mic, Minus, Pause, Pin, Play, Plus, Repeat2, Reply, RotateCw, Search, ShoppingBag, Smile, Star, Trash2, UserPlus, X, Clock3 } from "lucide-react";
 import { VideoGlyph as Video } from "./call-glyphs";
 import { retrySealed, retrySealedImage } from "./sealed-retry";
+import { supplySrc, useFileSupply } from "@/lib/file-supply";
 import { useRouter } from "next/navigation";
 import { isLive } from "@/lib/status";
 import { castAnswer, openAnswers, sealAnswer, type EventAnswer } from "@/lib/e2e/event";
@@ -36,10 +37,10 @@ import { copyToClipboard } from "@/lib/clipboard";
 import { askAgain, callableUser, openViewOnceMessage } from "@/app/actions";
 import { Avatar, ForwardedManyIcon, Sheet, Ticks, VideoNoteIcon, ViewOnceIcon, fadeFast, popSpring, progressSpring, spring, useMounted, useNow, useReduceMotion } from "./ui";
 import { TypingDots } from "./activity";
-import { GoogleMap, shownPlace, usePlaceName } from "./google-map";
+import { GoogleMap, MapsAnchor, shownPlace, usePlaceName } from "./google-map";
 import { MapArt, PinMark, mapSeed } from "./map-art";
 import { Tail } from "./bubble-tail";
-import { mapsEnabled, mapsLink } from "@/lib/google-maps";
+import { mapsEnabled } from "@/lib/google-maps";
 import { VideoNoteBubble } from "./video-note";
 import { guardLink } from "./link-sheet";
 import { ItemPicture, ItemSheet, PriceText, setAsk, shownFromCard } from "./business-view";
@@ -121,7 +122,7 @@ export function mediaItems(m: Message, senderName: string, lang: Lang = "en"): V
   if (m.meta.viewOnce) return [];
   const sub = `${senderName} · ${clock(m.createdAt, lang)}`;
   if (m.kind === "album") {
-    return (m.meta.items ?? []).map((it, i) => ({ key: `${m.id}-${i}`, messageId: m.id, src: it.src, w: it.w, h: it.h, caption: i === 0 ? m.meta.caption || undefined : undefined, sub }));
+    return (m.meta.items ?? []).map((it, i) => ({ key: `${m.id}-${i}`, messageId: m.id, part: i, src: it.src, w: it.w, h: it.h, caption: i === 0 ? m.meta.caption || undefined : undefined, sub }));
   }
   if (m.kind === "video" && m.meta.src) {
     return [{ key: `${m.id}-0`, messageId: m.id, src: m.meta.src, w: m.meta.w ?? 16, h: m.meta.h ?? 9, kind: "video", poster: m.meta.poster, caption: m.meta.caption || m.body || undefined, sub, ...(isGif(m) ? { gif: true } : {}) }];
@@ -272,7 +273,7 @@ function rowStateOf(state: State, users: State["users"], chat: Chat | undefined,
   return { ...state, users, chats: [...(chat ? [chat] : []), ...(others as Chat[])] };
 }
 
-function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desktop, flash, fresh, onReply, onFocus, onReactions, onJump, onOpenMedia, onOpenContact, quoted, picking, picked, onPick, outgoing, pinned = false, onSearchWeb, tag }: MessageRowProps) {
+function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desktop, flash, fresh, onReply, replyable = true, onFocus, onReactions, onJump, onOpenMedia, onOpenContact, quoted, picking, picked, onPick, outgoing, pinned = false, onSearchWeb, tag }: MessageRowProps) {
   "use memo";
   const { t, dir } = useI18n();
   // Swiping a message towards the middle of the screen replies to it: right in English, left in Arabic.
@@ -301,6 +302,8 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
   const bare = (m.kind === "sticker" && !isStickerPack(m)) || jumbo > 0;
   // A message deleted for everyone is only a line saying so: nothing to press, react to or open a menu on.
   const inert = m.deleted;
+  // A swipe that can't reply (a chat you can't write in, a broadcast list) doesn't pull the bubble at all.
+  const noSwipe = inert || !replyable;
   const press = useLongPress((x0, y0) => onFocus(x0, y0, true, bubbleRef.current), desktop || picking || inert);
   const replyRef = useRef(onReply);
   useEffect(() => {
@@ -370,7 +373,9 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
       className={cn(
         // The space between rows is the row's own padding, so a selected row's wash meets the next one's. The row
         // rises as it scrolls into view; the bubble inside keeps its own drag and layout motion.
-        "scroll-rise group relative flex items-end gap-2",
+        // The room under a bubble for its reactions opens and closes over a moment, so the messages below (or above, with
+        // the chat held to its foot) glide to their new places instead of jumping.
+        "scroll-rise group relative flex items-end gap-2 transition-[padding] duration-[320ms] ease-[cubic-bezier(0.32,0.72,0,1)]",
         mine ? "justify-end" : "justify-start",
         groupPrev ? "pt-[3px]" : "pt-3",
         reactions.length > 0 && "pb-[30px]",
@@ -439,7 +444,7 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
         data-message={m.id}
         data-media-src={m.meta.src?.startsWith("/media/") ? m.meta.src : undefined}
         style={{ x: desktop ? 0 : x, transformOrigin: mine ? "100% 100%" : "0% 100%" }}
-        drag={desktop || picking || inert ? false : "x"}
+        drag={desktop || picking || noSwipe ? false : "x"}
         dragConstraints={sign === 1 ? { left: 0, right: 72 } : { left: -72, right: 0 }}
         dragElastic={0.12}
         dragDirectionLock
@@ -483,7 +488,7 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
             </span>
           </motion.span>
         )}
-        {quoted && !m.deleted && <ReplyQuote quoted={quoted} mine={mine} state={state} onJump={onJump} />}
+        {quoted && !m.deleted && <ReplyQuote quoted={quoted} part={typeof m.meta.replyItem === "number" ? m.meta.replyItem : undefined} mine={mine} state={state} onJump={onJump} />}
         {!quoted && !m.deleted && asked && <ProductQuote card={asked} mine={mine} own={asked.seller === state.me.id} />}
         <OutgoingCtx.Provider value={outgoing ?? null}>
           <PinnedCtx.Provider value={pinned && !m.deleted}>
@@ -1451,6 +1456,7 @@ function GifClip({ m, mine, onOpen }: { m: Message; mine: boolean; onOpen: () =>
   const [ready, setReady] = useState(false);
   const [playing, setPlaying] = useState(false);
   const progress = useDownloadProgress(gate.show && !ready ? id : undefined);
+  const supply = useFileSupply(id);
   const size = fitPhoto(m.meta.w ?? 4, m.meta.h ?? 3);
   useEffect(() => {
     const v = video.current;
@@ -1480,7 +1486,7 @@ function GifClip({ m, mine, onOpen }: { m: Message; mine: boolean; onOpen: () =>
         {m.meta.thumb && !ready && <BlurThumb src={m.meta.thumb} />}
         <video
           ref={video}
-          src={m.meta.src}
+          src={m.meta.src ? supplySrc(m.meta.src, id) : m.meta.src}
           muted
           loop
           playsInline
@@ -1498,6 +1504,7 @@ function GifClip({ m, mine, onOpen }: { m: Message; mine: boolean; onOpen: () =>
             <DownloadRing value={progress.loaded / progress.total} />
           </span>
         )}
+        {supply.waiting && !ready && <FromChat />}
       </button>
       <GifBadge />
     </div>
@@ -1670,10 +1677,13 @@ function Photo({ item, thumb, layoutKey, motion = false, onOpen }: { item: Album
   const size = fitPhoto(item.w, item.h);
   const { t } = useI18n();
   const { loaded: upLoaded, fade: upFade, attach: upAttach, onLoad: upOnLoad } = useBlurUp();
-  const progress = useDownloadProgress(upLoaded ? undefined : mediaIdOf(item.src));
+  const id = mediaIdOf(item.src);
+  const progress = useDownloadProgress(upLoaded ? undefined : id);
+  // A photo whose copy on the server has gone comes back from a device in the chat (lib/file-supply.ts), at a fresh address.
+  const supply = useFileSupply(id);
   // Under power saving a GIF shows its first frame (still-frame.ts); the viewer still plays it.
   const { powerSave } = usePrefs();
-  const shown = useStillSrc(item.src, powerSave);
+  const shown = useStillSrc(supplySrc(item.src, id), powerSave);
   return (
     <button
       type="button"
@@ -1711,14 +1721,38 @@ function Photo({ item, thumb, layoutKey, motion = false, onOpen }: { item: Album
           <DownloadRing value={progress.loaded / progress.total} />
         </span>
       )}
+      {supply.waiting && !upLoaded && <FromChat />}
     </button>
+  );
+}
+
+// On a photo, clip or file whose copy on the server has gone, while a device in the chat that kept it sends it back
+// (lib/file-supply.ts). It opens by itself when it comes. `compact`: an album's tile, too small for the words, which stay for
+// screen readers.
+function FromChat({ compact = false }: { compact?: boolean }) {
+  const { t } = useI18n();
+  return (
+    <span
+      role="status"
+      data-from-chat
+      className={cn(
+        "absolute z-[3] flex items-center justify-center gap-1.5 rounded-full bg-black/50 text-white backdrop-blur-md",
+        // In the middle of the picture, where a download's ring would be, clear of the time in its corner.
+        compact ? "end-1.5 bottom-1.5 size-6" : "inset-0 m-auto h-fit w-fit max-w-[calc(100%-1.5rem)] px-3 py-1.5 text-[12px] leading-tight",
+      )}
+    >
+      <span aria-hidden className="size-3 shrink-0 rounded-full border-[1.5px] border-white/35 border-t-white motion-safe:animate-spin" />
+      <span className={compact ? "sr-only" : "truncate"}>{t("media.fromChat")}</span>
+    </span>
   );
 }
 
 function AlbumTile({ it, thumb }: { it: AlbumItem; thumb?: string }) {
   const { loaded: upLoaded, fade: upFade, attach: upAttach, onLoad: upOnLoad } = useBlurUp();
   const { powerSave } = usePrefs();
-  const shown = useStillSrc(it.src, powerSave);
+  const tileId = mediaIdOf(it.src);
+  const supply = useFileSupply(tileId);
+  const shown = useStillSrc(supplySrc(it.src, tileId), powerSave);
   return (
     <>
       {shown && (
@@ -1736,6 +1770,7 @@ function AlbumTile({ it, thumb }: { it: AlbumItem; thumb?: string }) {
         />
       )}
       {thumb && !upLoaded && <BlurThumb src={thumb} />}
+      {supply.waiting && !upLoaded && <FromChat compact />}
     </>
   );
 }
@@ -1784,6 +1819,9 @@ function VideoClip({ m, mine, overlay, onOpen }: { m: Message; mine: boolean; ov
   usePrefetch(m.meta.src, gate.show && near && !out && !m.meta.viewOnce, kept);
   const progress = useDownloadProgress(gate.show && !playing ? id : undefined);
   const { loaded: upLoaded, fade: upFade, attach: upAttach, onLoad: upOnLoad } = useBlurUp();
+  const posterId = mediaIdOf(m.meta.poster);
+  const supply = useFileSupply(id);
+  const posterSupply = useFileSupply(posterId);
   const w = m.meta.w ?? 16;
   const h = m.meta.h ?? 9;
   const size = fitPhoto(w, h);
@@ -1818,8 +1856,8 @@ function VideoClip({ m, mine, overlay, onOpen }: { m: Message; mine: boolean; ov
   if (playing && m.meta.src) {
     return (
       <video
-        src={m.meta.src}
-        poster={m.meta.poster}
+        src={supplySrc(m.meta.src, id)}
+        poster={m.meta.poster ? supplySrc(m.meta.poster, posterId) : m.meta.poster}
         controls
         autoPlay
         playsInline
@@ -1838,7 +1876,7 @@ function VideoClip({ m, mine, overlay, onOpen }: { m: Message; mine: boolean; ov
         // eslint-disable-next-line @next/next/no-img-element
         <img
           ref={upAttach}
-          src={m.meta.poster}
+          src={supplySrc(m.meta.poster, posterId)}
           alt=""
           onLoad={upOnLoad}
           onError={retrySealedImage}
@@ -1859,6 +1897,7 @@ function VideoClip({ m, mine, overlay, onOpen }: { m: Message; mine: boolean; ov
       )}
       {duration}
       {overlay}
+      {(supply.waiting || posterSupply.waiting) && <FromChat />}
     </button>
       {progress && progress.total > 0 && !out && (
         <span className="absolute end-1.5 top-1.5 flex h-7 items-center gap-1.5 rounded-full bg-black/45 ps-0.5 pe-2.5 text-[11px] font-medium text-white tabular-nums backdrop-blur-sm" data-video-download>
@@ -1965,11 +2004,12 @@ function StatusMentionCard({ quote, mine, state }: { quote: StatusQuote; mine: b
   );
 }
 
-// A small picture of a message, for a quote or the reply bar: a photo, a video's still, the first of an album.
-export function quoteThumb(m: Message): string | null {
+// A small picture of a message, for a quote or the reply bar: a photo, a video's still, an album's first photo (or `part`, the
+// one photo of it a reply is to).
+export function quoteThumb(m: Message, part?: number): string | null {
   if (m.deleted || m.meta.viewOnce) return null;
   if (m.kind === "image") return m.meta.src ?? null;
-  if (m.kind === "album") return m.meta.items?.[0]?.src ?? null;
+  if (m.kind === "album") return m.meta.items?.[part ?? 0]?.src ?? m.meta.items?.[0]?.src ?? null;
   if (m.kind === "video") return m.meta.poster ?? null;
   if (m.kind === "sticker") return stickerThumb(m);
   if (m.kind === "product") return m.meta.product?.photo ?? null;
@@ -1980,11 +2020,11 @@ export function quoteThumb(m: Message): string | null {
 // whoever sent it, set in from the outer edge. A thin line leaves its outer side, turns down on a soft curve and runs
 // into the top of the reply, so the two read as one exchange. It shows whose it was in their colour, up to two lines of
 // it, and a thumbnail for a photo or video. Tapping it jumps to the original.
-function ReplyQuote({ quoted, mine, state, onJump }: { quoted: Message; mine: boolean; state: State; onJump: (id: Id) => void }) {
+function ReplyQuote({ quoted, part, mine, state, onJump }: { quoted: Message; part?: number; mine: boolean; state: State; onJump: (id: Id) => void }) {
   const { t } = useI18n();
   const own = quoted.senderId === state.me.id;
   const hue = own ? state.me.hue : (state.users[quoted.senderId]?.hue ?? 0);
-  const thumb = quoteThumb(quoted);
+  const thumb = quoteThumb(quoted, part);
   const name = own ? t("common.you") : (state.users[quoted.senderId]?.name ?? t("common.unknown"));
   const line = quoted.kind === "text" || quoted.deleted ? previewBody(quoted, t) : captionOf(quoted) || previewBody(quoted, t);
   const note = isVideoNote(quoted);
@@ -2388,7 +2428,6 @@ function CalendarSheet({ message, before, onClose }: { message: Message | null; 
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block text-[15.5px] font-medium">{t("thread.event.calendar.google")}</span>
-                <span className="block text-[13px] leading-snug text-muted-foreground">{t("thread.event.calendar.googleHint")}</span>
               </span>
               <ExternalLink size={16} aria-hidden className="shrink-0 text-muted-foreground" />
             </a>
@@ -2400,7 +2439,6 @@ function CalendarSheet({ message, before, onClose }: { message: Message | null; 
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block text-[15.5px] font-medium">{t("thread.event.calendar.file")}</span>
-                <span className="block text-[13px] leading-snug text-muted-foreground">{t("thread.event.calendar.fileHint")}</span>
               </span>
             </button>
           </li>
@@ -2593,7 +2631,9 @@ function Poll({ m, mine, state, stamp }: { m: Message; mine: boolean; state: Sta
               data-quiz={right ? "right" : wrong ? "wrong" : undefined}
               className="group/opt flex flex-col gap-1.5 rounded-lg text-start disabled:cursor-default"
             >
-              <span className="flex w-full items-center gap-2.5">
+              {/* The mark, the words and the count sit on one 20 px line (the words' first line, when they wrap), and the bar
+                  under them starts where the words start. */}
+              <span className="flex w-full items-start gap-2.5">
                 <span
                   className={cn(
                     "grid size-5 shrink-0 place-items-center border-[1.5px] transition-[background-color,border-color] duration-200",
@@ -2617,11 +2657,11 @@ function Poll({ m, mine, state, stamp }: { m: Message; mine: boolean; state: Sta
                     )}
                   </AnimatePresence>
                 </span>
-                <span dir="auto" className={cn("min-w-0 flex-1 text-start text-[14.5px] leading-snug [overflow-wrap:anywhere]", ((closed && !quiz && o.votes.length > 0 && o.votes.length === top) || right) && "font-semibold")}>
+                <span dir="auto" className={cn("min-w-0 flex-1 text-start text-[14.5px] leading-[20px] [overflow-wrap:anywhere]", ((closed && !quiz && o.votes.length > 0 && o.votes.length === top) || right) && "font-semibold")}>
                   {o.text}
                   {o.by && o.by !== state.me.id && !hidden && <span className="ms-1.5 text-[11.5px] font-normal opacity-60">{t("thread.poll.addedBy", { name: (state.users[o.by]?.name ?? t("common.unknown")).split(" ")[0] })}</span>}
                 </span>
-                {showCounts && <ReactionCount n={o.votes.length} className={cn("shrink-0 text-[12.5px] tabular-nums", o.votes.length ? "opacity-80" : "opacity-40")} />}
+                {showCounts && <ReactionCount n={o.votes.length} className={cn("shrink-0 text-[12.5px] leading-[20px] tabular-nums", o.votes.length ? "opacity-80" : "opacity-40")} />}
               </span>
               <span className="ms-[30px] h-[5px] overflow-hidden rounded-full bg-current/15">
                 <motion.span
@@ -2705,11 +2745,6 @@ function Poll({ m, mine, state, stamp }: { m: Message; mine: boolean; state: Sta
         <Sheet open={results} onClose={() => setResults(false)} title={hidden ? t("thread.poll.viewResults") : t("thread.poll.viewVotes")}>
           <div className="flex flex-col gap-3 px-5 pt-1 pb-6">
             <p dir="auto" className="text-start text-[15.5px] leading-snug font-semibold">{m.meta.question}</p>
-            {hidden && (
-              <p className="flex items-center gap-1.5 text-[13px] text-muted-foreground">
-                <EyeOff size={14} className="shrink-0" /> {t("thread.poll.hiddenNote")}
-              </p>
-            )}
             {options.map((o) => (
               <section key={o.key} className="glass rounded-[20px] px-4 py-3">
                 <div className="flex items-center gap-3">
@@ -2782,6 +2817,8 @@ function DocumentCard({ m, mine, className, restricted }: { m: Message; mine: bo
   // Carried on by itself unless it was paused, or stopped for a reason a tap on Retry should see to.
   usePrefetch(src, gate.show && near && !out && dl !== "paused" && dl !== "failed", kept.whole);
   const fetching = useDownloadProgress(out ? undefined : docId);
+  // A file whose copy on the server has gone, coming back from a device in the chat (lib/file-supply.ts).
+  const supply = useFileSupply(out ? undefined : docId);
   const name = m.meta.name ?? t("thread.preview.document");
   // A document saved from the chat: the button shows it coming down, then a tick (save-feedback.tsx).
   const [saveDocState, saveDoc] = useSaveFile();
@@ -2797,7 +2834,9 @@ function DocumentCard({ m, mine, className, restricted }: { m: Message; mine: bo
   const upDone = out?.sent ?? (out ? (out.progress ?? out.done ?? 0) * upTotal : 0);
   const line = up
     ? { text: transferText(t, format, { state: up, done: upDone, total: upTotal, left: out?.left }), kind: up }
-    : down && plainTotal
+    : supply.waiting
+      ? { text: t("media.fromChat"), kind: "waiting" as const }
+      : down && plainTotal
       ? { text: transferText(t, format, { state: down, done: downDone, total: plainTotal, left: down === "running" ? fetching?.left : null }), kind: down }
       : null;
   const startDownload = () => {
@@ -3646,7 +3685,7 @@ function ViewOnceBubble({ m, state, mine, tail, header, senderName }: { m: Messa
       <span className="relative grid h-11 w-11 shrink-0 place-items-center transition-transform duration-200 group-hover/once:scale-105 group-active/once:scale-95">
         <span aria-hidden className={cn("absolute inset-0 rounded-[12px] transition-transform duration-300 ease-out", mine ? "bg-(--bubble-out-wash)/10" : "bg-foreground/[0.06]", opened ? "translate-x-0 rotate-0" : "-translate-x-1.5 -rotate-[9deg]")} />
         <span aria-hidden className={cn("absolute inset-0 rounded-[12px] transition-transform duration-300 ease-out", mine ? "bg-(--bubble-out-wash)/15" : "bg-foreground/[0.09]", opened ? "translate-x-0 rotate-0" : "translate-x-1.5 rotate-[7deg]")} />
-        <span className={cn("relative grid size-11 place-items-center rounded-[12px] transition-colors duration-300", live ? "metal" : mine ? "bg-(--bubble-out-wash)/20" : "bg-background shadow-sm text-muted-foreground")}>
+        <span className={cn("relative grid size-11 place-items-center rounded-[12px] transition-colors duration-300", live ? "metal" : mine ? "bg-(--bubble-out-wash)/20" : "bg-background shadow-[0_1px_3px_var(--glass-shadow)] text-muted-foreground")}>
           {busy ? <Loader2 size={18} className="animate-spin" /> : <ViewOnceIcon size={20} opened={opened && !mine} />}
         </span>
       </span>
@@ -3721,8 +3760,9 @@ function LocationBubble({ m, state, mine, tail, header }: { m: Message; state: S
   const point = useLivePoint(m.meta);
   // A pin without a name of its own shows the spot's name from Google (when there is a key); a live share has none here.
   const named = usePlaceName(live || m.meta.arrived ? null : point);
-  const maps = point ? mapsLink(point) : undefined;
   const sender = state.users[m.senderId];
+  // The pin carries the sender's photo.
+  const who = sender ? { name: sender.name, hue: sender.hue, photo: sender.photo } : null;
 
   if (m.meta.arrived) {
     // The note a share leaves when its sharer arrives ("Until I arrive"): where, when, and how long it took.
@@ -3744,10 +3784,10 @@ function LocationBubble({ m, state, mine, tail, header }: { m: Message; state: S
             </span>
           </div>
           <div className="flex items-center gap-3 px-3 pt-1.5 pb-2.5">
-            {maps && (
-              <a href={maps} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[12.5px] opacity-75 hover:underline">
+            {point && (
+              <MapsAnchor at={point} className="inline-flex items-center gap-1 text-[12.5px] opacity-75 hover:underline">
                 {t("thread.location.openGoogle")} <ExternalLink size={11} className="rtl:-scale-x-100" />
-              </a>
+              </MapsAnchor>
             )}
             <span className="ms-auto"><Stamp m={m} mine={mine} /></span>
           </div>
@@ -3761,21 +3801,28 @@ function LocationBubble({ m, state, mine, tail, header }: { m: Message; state: S
       <Bubble mine={mine} tail={tail} className="w-[262px] max-w-full overflow-hidden p-0">
         {header && <div className="px-3 pt-2">{header}</div>}
         <div className="flex w-full min-w-0 flex-col">
-          <a href={maps} target="_blank" rel="noreferrer" aria-label={t("thread.location.openGoogle")} className="block overflow-hidden">
-            {mapsEnabled && point ? (
-              <GoogleMap center={point} className="h-[132px] w-full rounded-none" />
+          {(() => {
+            const map = mapsEnabled && point ? (
+              <GoogleMap center={point} who={who} className="h-[132px] w-full rounded-none" />
             ) : (
               <MapArt id={m.id} seed={point ? mapSeed(point.lat, point.lng) : undefined} className="rounded-none">
-                <PinMark />
+                <PinMark who={who} size={36} />
               </MapArt>
-            )}
-          </a>
+            );
+            return point ? (
+              <MapsAnchor at={point} label={t("thread.location.openGoogle")} className="block overflow-hidden">{map}</MapsAnchor>
+            ) : (
+              <div className="block overflow-hidden">{map}</div>
+            );
+          })()}
           <div className="flex items-end justify-between gap-2 px-3 pt-2.5 pb-2.5">
             <span className="min-w-0">
               <span dir="auto" className="block truncate text-start text-[14.5px] font-medium">{shownPlace(m.meta.place, named, t)}</span>
-              <a href={maps} target="_blank" rel="noreferrer" className="mt-0.5 inline-flex items-center gap-1 text-[12.5px] opacity-75 hover:underline">
-                {t("thread.location.openGoogle")} <ExternalLink size={11} className="rtl:-scale-x-100" />
-              </a>
+              {point && (
+                <MapsAnchor at={point} className="mt-0.5 inline-flex items-center gap-1 text-[12.5px] opacity-75 hover:underline">
+                  {t("thread.location.openGoogle")} <ExternalLink size={11} className="rtl:-scale-x-100" />
+                </MapsAnchor>
+              )}
             </span>
             <Stamp m={m} mine={mine} />
           </div>
@@ -3848,9 +3895,11 @@ function LocationBubble({ m, state, mine, tail, header }: { m: Message; state: S
           <p suppressHydrationWarning className="mt-0.5 text-[12.5px] opacity-70">{subline}</p>
           {running && dest && <p suppressHydrationWarning className="mt-0.5 text-[12.5px] opacity-70">{t("thread.location.stopsAtOrUntil", { time: format.clock(live.until) })}</p>}
           <div className="mt-1.5 flex items-center gap-3">
-            <a href={maps} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[12.5px] opacity-75 hover:underline">
-              {t("thread.location.openGoogle")} <ExternalLink size={11} className="rtl:-scale-x-100" />
-            </a>
+            {point && (
+              <MapsAnchor at={point} className="inline-flex items-center gap-1 text-[12.5px] opacity-75 hover:underline">
+                {t("thread.location.openGoogle")} <ExternalLink size={11} className="rtl:-scale-x-100" />
+              </MapsAnchor>
+            )}
             <span className="ms-auto"><Stamp m={m} mine={mine} /></span>
           </div>
           {mine && running && (

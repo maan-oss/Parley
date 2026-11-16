@@ -378,6 +378,7 @@ export const pa: Translation<typeof en> = {
   "settings.statusListInvalid": "ਲੋਕਾਂ ਦੀ ਇਹ ਸੂਚੀ ਠੀਕ ਨਹੀਂ ਹੈ।",
   "settings.nameEmpty": "ਤੁਹਾਡਾ ਨਾਮ ਖਾਲੀ ਨਹੀਂ ਹੋ ਸਕਦਾ।",
   "status.cantShare": "ਇਹ ਅੱਪਡੇਟ ਸਾਂਝਾ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ।",
+  "status.audienceTooLarge": "ਅੱਪਡੇਟ ਸਾਂਝਾ ਕਰਨ ਲਈ ਬਹੁਤ ਸਾਰੇ ਲੋਕ ਹਨ।",
   "status.kindUnsupported": "ਇਸ ਕਿਸਮ ਦਾ ਅੱਪਡੇਟ ਸਮਰਥਿਤ ਨਹੀਂ ਹੈ।",
   "status.empty": "ਸਾਂਝਾ ਕਰਨ ਲਈ ਕੁਝ ਲਿਖੋ।",
   "status.tooLong": "ਇਹ ਅੱਪਡੇਟ ਬਹੁਤ ਲੰਮਾ ਹੈ।",
@@ -469,5 +470,6 @@ export const pa: Translation<typeof en> = {
   "profile.locked": "ਇਹ ਡਿਵਾਈਸ ਹਾਲੇ ਤੁਹਾਡੀ ਪ੍ਰੋਫਾਈਲ ਨਹੀਂ ਖੋਲ੍ਹ ਸਕਦਾ। ਆਪਣੇ ਕਿਸੇ ਹੋਰ ਡਿਵਾਈਸ ਉੱਤੇ Parley ਖੋਲ੍ਹੋ, ਫਿਰ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
   "e2e.keyHeld": "ਉਡੀਕ ਜਾਰੀ ਹੈ: ਉਨ੍ਹਾਂ ਦਾ ਸੁਰੱਖਿਆ ਨੰਬਰ ਬਦਲ ਗਿਆ ਹੈ। ਇਸਨੂੰ ਜਾਂਚੋ, ਜਾਂ “ਫਿਰ ਵੀ ਭੇਜੋ” ਚੁਣੋ।",
   "auth.birthDateNeeded": "ਖਾਤਾ ਬਣਾਉਣ ਲਈ ਆਪਣੀ ਜਨਮ ਮਿਤੀ ਦਾਖ਼ਲ ਕਰੋ।",
-  "auth.tooYoung": "Parley 13 ਸਾਲ ਅਤੇ ਇਸ ਤੋਂ ਵੱਧ ਉਮਰ ਦੇ ਲੋਕਾਂ ਲਈ ਹੈ, ਇਸ ਲਈ ਇਹ ਖਾਤਾ ਨਹੀਂ ਬਣਾਇਆ ਜਾ ਸਕਦਾ।",
+  "auth.tooYoung": "Parley ਵਰਤਣ ਲਈ ਤੁਹਾਡੀ ਉਮਰ 13 ਸਾਲ ਜਾਂ ਇਸ ਤੋਂ ਵੱਧ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ।",
+  "groups.slowMode": "ਹੌਲੀ ਮੋਡ ਚਾਲੂ ਹੈ। ਅਗਲਾ ਸੁਨੇਹਾ ਭੇਜਣ ਤੋਂ ਪਹਿਲਾਂ ਥੋੜ੍ਹਾ ਇੰਤਜ਼ਾਰ ਕਰੋ।",
 };

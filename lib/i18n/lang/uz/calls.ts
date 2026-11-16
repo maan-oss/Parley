@@ -145,6 +145,7 @@ export const uz: Translation<typeof en> = {
   "waiting.note": "Javob bersangiz, joriy qo‘ng‘iroq tugaydi.",
   "waiting.noteJoin": "Qo‘shilsangiz, joriy qo‘ng‘iroq tugaydi.",
   "start.call": "Qo‘ng‘iroq qilish",
+  "start.more": "Qo‘ng‘iroq qilishning boshqa usullari",
   "start.join": "Qo‘ng‘iroqqa qo‘shilish",
   "start.select": "Odamlarni tanlash",
   "start.sendLink": "Qo‘ng‘iroq havolasini yuborish",

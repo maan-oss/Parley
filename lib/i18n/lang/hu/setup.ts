@@ -7,6 +7,8 @@ export const hu: Translation<typeof en> = {
   "done.title": "Minden kész, {name}.",
   "name.title": "Hogyan szólítsák Önt?",
   "name.addPhoto": "Fénykép hozzáadása",
+  "name.greet": "Örülünk, hogy megismerhetünk, {name}.",
+  "name.photoReason": "Adj hozzá egy fényképet, hogy mások tudják, hogy te vagy az.",
   "name.changePhoto": "Fénykép módosítása",
   "alerts.title": "Engedélyezi az értesítéseket?",
   "label": "A Parley beállítása",

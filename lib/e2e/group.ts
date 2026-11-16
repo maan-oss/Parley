@@ -58,13 +58,26 @@ export async function openChatText<C extends Chat>(chat: C, lang: Lang): Promise
   const name = key && chat.nameCipher ? await openGroupText(key, chat.nameCipher) : null;
   const description = key && chat.descriptionCipher ? await openGroupText(key, chat.descriptionCipher) : null;
   const opened = { ...chat, name: name ?? t(lang, "chats.palette.group"), description: description ?? "" };
-  if (chat.photoCipher === undefined) return opened;
-  return { ...opened, photo: (key && chat.photoCipher ? await openGroupPhoto(key, chat.id, chat.photoCipher) : null) ?? "" };
+  const withPhoto = chat.photoCipher === undefined ? opened : { ...opened, photo: (key && chat.photoCipher ? await openGroupPhoto(key, chat.id, chat.photoCipher) : null) ?? "" };
+  if (chat.bannerCipher === undefined) return withPhoto;
+  return { ...withPhoto, banner: (key && chat.bannerCipher ? await openGroupBanner(key, chat.id, chat.bannerCipher) : null) ?? "" };
 }
 
 // A group's photo: its reference opened with the group's key, and the file's key kept for the service worker. Null when it doesn't open.
 export function openGroupPhoto(key: string, chatId: string, cipher: string): Promise<string | null> {
   return openPhotoRef(key, `group:${chatId}`, cipher);
+}
+
+// A group's banner, the same way: its own label, so a banner and a photo of one group never share a reference.
+export function openGroupBanner(key: string, chatId: string, cipher: string): Promise<string | null> {
+  return openPhotoRef(key, `group-banner:${chatId}`, cipher);
+}
+
+// The sealed reference to a new banner of an encrypted group, uploaded encrypted by this browser. Null when this browser doesn't
+// hold the group's key or the file's.
+export async function sealGroupBanner(chat: Pick<Chat, "id" | "keyEnvelope" | "keyFrom">, src: string): Promise<string | null> {
+  const key = await groupKeyOf(chat);
+  return key ? sealPhotoRef(key, `group-banner:${chat.id}`, src) : null;
 }
 
 // The sealed reference to a new photo of an encrypted group, uploaded encrypted by this browser. Null when this browser doesn't

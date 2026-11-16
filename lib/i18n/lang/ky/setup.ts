@@ -7,6 +7,8 @@ export const ky: Translation<typeof en> = {
   "done.title": "Баары даяр, {name}.",
   "name.title": "Адамдар сизди кантип атасын?",
   "name.addPhoto": "Сүрөт кошуу",
+  "name.greet": "Таанышканыбызга кубанычтабыз, {name}.",
+  "name.photoReason": "Адамдар сизди тааныгыдай сүрөт кошуңуз.",
   "name.changePhoto": "Сүрөттү өзгөртүү",
   "alerts.title": "Билдирмелерди аласызбы?",
   "label": "Parley'ди орнотуу",

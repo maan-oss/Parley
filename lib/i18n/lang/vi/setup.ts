@@ -7,6 +7,8 @@ export const vi: Translation<typeof en> = {
   "done.title": "Mọi thứ đã sẵn sàng, {name}.",
   "name.title": "Mọi người nên gọi bạn là gì?",
   "name.addPhoto": "Thêm ảnh",
+  "name.greet": "Rất vui được gặp bạn, {name}.",
+  "name.photoReason": "Thêm ảnh để mọi người biết đó là bạn.",
   "name.changePhoto": "Đổi ảnh",
   "alerts.title": "Bật thông báo?",
   "label": "Thiết lập Parley",

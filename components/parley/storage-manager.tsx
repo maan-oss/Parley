@@ -366,10 +366,9 @@ function Overview({ items, estimate, dupes }: { items: Item[] | null; estimate: 
           {estimate && <Legend swatch="bg-foreground/[0.07] ring-1 ring-foreground/10" label={t("settings.manage.legendFree")} value={f.bytes(free)} />}
         </dl>
       </section>
-      <p className="mb-6 px-4 text-[13px] leading-relaxed text-muted-foreground">{t("settings.manage.honest")}</p>
 
       {items.length === 0 ? (
-        <Empty icon={HardDrive} title={t("settings.manage.emptyTitle")} text={t("settings.manage.emptyText")} />
+        <Empty icon={HardDrive} art="storage" title={t("settings.manage.emptyTitle")} text={t("settings.manage.emptyText")} />
       ) : (
         <>
           <Group title={t("settings.manage.review")}>
@@ -380,7 +379,7 @@ function Overview({ items, estimate, dupes }: { items: Item[] | null; estimate: 
               href={large.length ? "/settings/manage-storage?view=large" : undefined}
               chevron={large.length > 0}
             />
-            <Row icon={ArrowDownWideNarrow} title={t("settings.manage.biggest")} subtitle={t("settings.manage.biggestSub")} href="/settings/manage-storage?view=biggest" />
+            <Row icon={ArrowDownWideNarrow} title={t("settings.manage.biggest")} href="/settings/manage-storage?view=biggest" />
             <Row
               icon={Copy}
               title={t("settings.manage.dupes")}
@@ -415,7 +414,7 @@ function Overview({ items, estimate, dupes }: { items: Item[] | null; estimate: 
               );
             })}
             {status && <PlaceRow icon={CircleDashed} title={t("settings.manage.statuses")} sub={t("settings.manage.files", { count: status.count })} bytes={status.bytes} href="/settings/manage-storage?view=status" />}
-            {other && <PlaceRow icon={FileText} title={t("settings.manage.other")} sub={t("settings.manage.otherSub")} bytes={other.bytes} href="/settings/manage-storage?view=other" />}
+            {other && <PlaceRow icon={FileText} title={t("settings.manage.other")} bytes={other.bytes} href="/settings/manage-storage?view=other" />}
           </Group>
         </>
       )}
@@ -423,7 +422,7 @@ function Overview({ items, estimate, dupes }: { items: Item[] | null; estimate: 
   );
 }
 
-function PlaceRow({ icon: Icon, title, sub, bytes, href }: { icon: LucideIcon; title: string; sub: string; bytes: number; href: string }) {
+function PlaceRow({ icon: Icon, title, sub, bytes, href }: { icon: LucideIcon; title: string; sub?: string; bytes: number; href: string }) {
   const { format: f } = useI18n();
   return (
     <Row
@@ -432,7 +431,7 @@ function PlaceRow({ icon: Icon, title, sub, bytes, href }: { icon: LucideIcon; t
           <span className="grid size-10 shrink-0 place-items-center rounded-full bg-foreground/[0.07]"><Icon size={18} strokeWidth={1.8} /></span>
           <span className="min-w-0 flex-1">
             <span className="block truncate">{title}</span>
-            <span className="block text-[13px] font-normal text-muted-foreground">{sub}</span>
+            {sub && <span className="block text-[13px] font-normal text-muted-foreground">{sub}</span>}
           </span>
         </span>
       }
@@ -509,7 +508,7 @@ function FileGrid({ items, freeUp, layout }: { items: Item[] | null; freeUp: boo
   if (list.length === 0) {
     return (
       <div className="px-4 md:px-8">
-        <Empty icon={HardDrive} title={t("settings.manage.chatEmpty")} action={<Button variant="glass" onClick={() => router.push("/settings/manage-storage")}>{t("settings.manage.back")}</Button>} />
+        <Empty icon={HardDrive} art="storage" title={t("settings.manage.chatEmpty")} action={<Button variant="glass" onClick={() => router.push("/settings/manage-storage")}>{t("settings.manage.back")}</Button>} />
       </div>
     );
   }
@@ -781,7 +780,7 @@ function Duplicates({ dupes }: { dupes: Dupes }) {
   if (groups.length === 0) {
     return (
       <div className="px-4 md:px-8">
-        <Empty icon={CopyCheck} title={t("settings.manage.dupesEmptyTitle")} text={t("settings.manage.dupesEmptyText")} />
+        <Empty icon={CopyCheck} art="duplicates" title={t("settings.manage.dupesEmptyTitle")} />
       </div>
     );
   }
@@ -873,7 +872,6 @@ function Duplicates({ dupes }: { dupes: Dupes }) {
           })}
         </AnimatePresence>
       </ul>
-      <p className="mt-4 px-4 text-[13px] leading-relaxed text-muted-foreground">{t("settings.manage.dupesNote")}</p>
       <ConfirmSheet state={confirm} onClose={() => setConfirm(null)} />
     </div>
   );

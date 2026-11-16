@@ -1,3 +1,4 @@
+import { createPublicKey, verify } from "node:crypto";
 import { all, one, run, tx } from "./pg";
 import { emit } from "./bus";
 import type { ServerEvent } from "../protocol";
@@ -17,6 +18,10 @@ const KEY_ID = /^[A-Za-z0-9+/_-]{1,64}$/;
 const PUBLIC_KEY = /^[A-Za-z0-9+/]{40,50}$/;
 const SIGNATURE = /^[A-Za-z0-9+/]{80,96}$/;
 
+// An ML-KEM-1024 public key is 1568 bytes: 2091 characters of unpadded base64.
+const KEM_KEY = /^[A-Za-z0-9+/]{2091}$/;
+const KEM_KEY_ID = /^[A-Za-z0-9_-]{8,32}$/;
+
 const MAX_KEYS_PER_UPLOAD = 100;
 // Unclaimed one-time keys a device may hold. The browser tops them up when it runs low.
 const MAX_UNCLAIMED_KEYS = 200;
@@ -33,6 +38,8 @@ export interface DeviceRegistration {
   ed25519: string;
   oneTimeKeys: PublicKeyInput[];
   fallbackKey: PublicKeyInput;
+  // The device's post-quantum key (ML-KEM-1024), signed with its Ed25519 key (lib/e2e/pq.ts).
+  kem: PublicKeyInput;
 }
 
 export interface DeviceInfo {
@@ -40,6 +47,46 @@ export interface DeviceInfo {
   userId: string;
   curve25519: string;
   ed25519: string;
+  // The id of the device's current post-quantum key. The key itself is asked for when it is needed (kemKeysOf).
+  kem: string;
+}
+
+// A device's post-quantum key as it is handed out: the key, and the device's signature over it.
+export interface KemKey extends PublicKeyInput {
+  deviceId: string;
+}
+
+// The columns a device is listed with, and the row they come back as.
+export const DEVICE_COLUMNS = "id, user_id, curve25519, ed25519, kem_id";
+export interface DeviceRow {
+  id: string;
+  user_id: string;
+  curve25519: string;
+  ed25519: string;
+  kem_id: string;
+}
+export function deviceInfo(row: DeviceRow): DeviceInfo {
+  return { deviceId: row.id, userId: row.user_id, curve25519: row.curve25519, ed25519: row.ed25519, kem: row.kem_id };
+}
+
+// What a device signs to vouch for its post-quantum key: the key, bound to the device and the key's id. The browser builds
+// the same text (lib/e2e/pq.ts, kemSignedText).
+export function kemSignedText(deviceId: string, keyId: string, publicKey: string): string {
+  return `parley-kem-v1\n${deviceId}\n${keyId}\n${publicKey}`;
+}
+
+// Whether a post-quantum key has the right shape and is signed by the device's Ed25519 key. Other devices check the signature
+// themselves before they use the key; the server checks too, so a key nobody could use is never listed.
+function validKem(deviceId: string, ed25519: string, k: unknown): k is PublicKeyInput {
+  if (!k || typeof k !== "object") return false;
+  const x = k as PublicKeyInput;
+  if (typeof x.keyId !== "string" || !KEM_KEY_ID.test(x.keyId) || typeof x.publicKey !== "string" || !KEM_KEY.test(x.publicKey) || typeof x.signature !== "string" || !SIGNATURE.test(x.signature)) return false;
+  try {
+    const key = createPublicKey({ key: { kty: "OKP", crv: "Ed25519", x: Buffer.from(ed25519, "base64").toString("base64url") }, format: "jwk" });
+    return verify(null, Buffer.from(kemSignedText(deviceId, x.keyId, x.publicKey)), key, Buffer.from(x.signature, "base64"));
+  } catch {
+    return false;
+  }
 }
 
 export interface KeyClaim extends PublicKeyInput {
@@ -71,6 +118,7 @@ export async function registerDevice(userId: string, sessionId: string, input: D
   }
   if (!Array.isArray(input.oneTimeKeys) || input.oneTimeKeys.length > MAX_KEYS_PER_UPLOAD || !input.oneTimeKeys.every(validKey)) return { ok: false, code: "e2e.badKeys" };
   if (!validKey(input.fallbackKey)) return { ok: false, code: "e2e.badKeys" };
+  if (!validKem(input.deviceId, input.ed25519, input.kem)) return { ok: false, code: "e2e.badKeys" };
   // The check that the device id is free (or already this person's) and the write are one transaction, so two people
   // can't register the same device id between them.
   const out = await tx<Outcome>(async () => {
@@ -78,8 +126,8 @@ export async function registerDevice(userId: string, sessionId: string, input: D
     if (taken && taken.user_id !== userId) return { ok: false, code: "e2e.badKeys" };
     await run("DELETE FROM e2e_devices WHERE session_id = ?", [sessionId]);
     await run(
-      "INSERT INTO e2e_devices (id, user_id, session_id, curve25519, ed25519, created_at) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET user_id = EXCLUDED.user_id, session_id = EXCLUDED.session_id, curve25519 = EXCLUDED.curve25519, ed25519 = EXCLUDED.ed25519, created_at = EXCLUDED.created_at",
-      [input.deviceId, userId, sessionId, input.curve25519, input.ed25519, Date.now()],
+      "INSERT INTO e2e_devices (id, user_id, session_id, curve25519, ed25519, created_at, kem_id, kem_key, kem_sig, kem_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET user_id = EXCLUDED.user_id, session_id = EXCLUDED.session_id, curve25519 = EXCLUDED.curve25519, ed25519 = EXCLUDED.ed25519, created_at = EXCLUDED.created_at, kem_id = EXCLUDED.kem_id, kem_key = EXCLUDED.kem_key, kem_sig = EXCLUDED.kem_sig, kem_at = EXCLUDED.kem_at",
+      [input.deviceId, userId, sessionId, input.curve25519, input.ed25519, Date.now(), input.kem.keyId, input.kem.publicKey, input.kem.signature, Date.now()],
     );
     await run("DELETE FROM e2e_keys WHERE device_id = ?", [input.deviceId]);
     await insertKeys(input.deviceId, input.oneTimeKeys, false);
@@ -149,10 +197,8 @@ export async function devicesOf(viewer: string, userIds: string[]): Promise<Devi
   const out: DeviceInfo[] = [];
   for (const id of new Set(userIds)) {
     if (typeof id !== "string" || !(await mayReach(viewer, id))) continue;
-    const rows = await all<{ id: string; user_id: string; curve25519: string; ed25519: string }>("SELECT id, user_id, curve25519, ed25519 FROM e2e_devices WHERE user_id = ?", [id]);
-    for (const row of rows) {
-      out.push({ deviceId: row.id, userId: row.user_id, curve25519: row.curve25519, ed25519: row.ed25519 });
-    }
+    const rows = await all<DeviceRow>(`SELECT ${DEVICE_COLUMNS} FROM e2e_devices WHERE user_id = ?`, [id]);
+    for (const row of rows) out.push(deviceInfo(row));
   }
   return out;
 }
@@ -190,6 +236,43 @@ export async function claimKeys(viewer: string, deviceIds: string[], group: { ch
     claims.push(claim);
   }
   return { ok: true, claims };
+}
+
+// Replaces this session's device's post-quantum key with a new one it has signed. Devices rotate the key on a schedule
+// (lib/e2e/pq.ts); the old key's secret stays on the device for a while, for messages already sealed to it.
+export async function rotateKem(userId: string, sessionId: string, kem: PublicKeyInput): Promise<Outcome> {
+  const device = await one<{ id: string; ed25519: string }>("SELECT id, ed25519 FROM e2e_devices WHERE session_id = ? AND user_id = ?", [sessionId, userId]);
+  if (!device) return { ok: false, code: "e2e.notRegistered" };
+  if (!validKem(device.id, device.ed25519, kem)) return { ok: false, code: "e2e.badKeys" };
+  await run("UPDATE e2e_devices SET kem_id = ?, kem_key = ?, kem_sig = ?, kem_at = ? WHERE id = ?", [kem.keyId, kem.publicKey, kem.signature, Date.now(), device.id]);
+  return { ok: true };
+}
+
+// The post-quantum keys of some devices, for the viewer to seal to. The rule is the one for claiming a one-time key: the
+// viewer may reach the device's owner, or the device is one a group's key may go to.
+export async function kemKeysOf(viewer: string, deviceIds: string[], group: { chatId: string | null } | null = null): Promise<{ ok: true; keys: KemKey[] } | Extract<Outcome, { ok: false }>> {
+  const ids = [...new Set(deviceIds)];
+  if (ids.some((id) => typeof id !== "string" || !DEVICE_ID.test(id))) return { ok: false, code: "e2e.badKeys" };
+  const keys: KemKey[] = [];
+  const allowed = new Map<string, boolean>();
+  for (let i = 0; i < ids.length; i += 500) {
+    const chunk = ids.slice(i, i + 500);
+    const rows = await all<{ id: string; user_id: string; kem_id: string; kem_key: string; kem_sig: string }>(
+      `SELECT id, user_id, kem_id, kem_key, kem_sig FROM e2e_devices WHERE id IN (${chunk.map(() => "?").join(",")})`,
+      chunk,
+    );
+    for (const row of rows) {
+      let ok = allowed.get(row.user_id);
+      if (ok === undefined) {
+        ok = (await mayReach(viewer, row.user_id)) || (!!group && (await mayClaimForGroup(viewer, row.user_id, group.chatId)));
+        allowed.set(row.user_id, ok);
+      }
+      if (!ok) return { ok: false, code: "e2e.notAllowed" };
+      keys.push({ deviceId: row.id, keyId: row.kem_id, publicKey: row.kem_key, signature: row.kem_sig });
+    }
+  }
+  if (keys.length !== ids.length) return { ok: false, code: "e2e.noDevices" };
+  return { ok: true, keys };
 }
 
 // Who owns each of the given devices.
@@ -250,8 +333,8 @@ export async function groupDevicesOf(actor: string, chatId: string | null, userI
       ((await one("SELECT 1 FROM chat_members WHERE chat_id = ? AND user_id = ?", [chatId, id])) !== undefined ||
         (await one("SELECT 1 FROM join_requests WHERE chat_id = ? AND user_id = ?", [chatId, id])) !== undefined);
     if (!known && !(await mayAddToGroups(id, actor))) continue;
-    const rows = await all<{ id: string; user_id: string; curve25519: string; ed25519: string }>("SELECT id, user_id, curve25519, ed25519 FROM e2e_devices WHERE user_id = ?", [id]);
-    for (const row of rows) out.push({ deviceId: row.id, userId: row.user_id, curve25519: row.curve25519, ed25519: row.ed25519 });
+    const rows = await all<DeviceRow>(`SELECT ${DEVICE_COLUMNS} FROM e2e_devices WHERE user_id = ?`, [id]);
+    for (const row of rows) out.push(deviceInfo(row));
   }
   return out;
 }

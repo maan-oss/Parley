@@ -378,6 +378,7 @@ export const ha: Translation<typeof en> = {
   "settings.statusListInvalid": "Wannan jerin mutane ba ta da inganci.",
   "settings.nameEmpty": "Sunanku ba zai iya zama babu komai ba.",
   "status.cantShare": "Ba a iya raba wannan sabuntawar ba.",
+  "status.audienceTooLarge": "Akwai mutane da yawa da ba za a iya raba sabuntawa da su ba.",
   "status.kindUnsupported": "Wannan irin sabuntawa ba a goyon bayansa.",
   "status.empty": "Rubuta wani abu don rabawa.",
   "status.tooLong": "Wannan sabuntawar ta yi tsayi da yawa.",
@@ -469,5 +470,6 @@ export const ha: Translation<typeof en> = {
   "profile.locked": "Wannan na'urar ba za ta iya buɗe bayanin martabarku ba tukuna. Ku buɗe Parley a ɗaya daga cikin sauran na'urorinku, sannan ku sake gwadawa.",
   "e2e.keyHeld": "Ana jira: lambar tsaronsu ta canja. Ku duba ta, ko ku zaɓi Aika ko da haka.",
   "auth.birthDateNeeded": "Shigar da ranar haihuwarka don ƙirƙirar asusu.",
-  "auth.tooYoung": "Parley na mutane masu shekaru 13 zuwa sama ne, don haka ba za a iya ƙirƙirar wannan asusu ba.",
+  "auth.tooYoung": "Dole ne shekarunka su kai 13 ko fiye don amfani da Parley.",
+  "groups.slowMode": "Yanayin jinkiri yana kunne. Jira kaɗan kafin ka aika wani saƙo.",
 };

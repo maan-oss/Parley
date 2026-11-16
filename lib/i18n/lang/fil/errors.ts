@@ -378,6 +378,7 @@ export const fil: Translation<typeof en> = {
   "settings.statusListInvalid": "Hindi wasto ang listahan ng tao na iyon.",
   "settings.nameEmpty": "Hindi maaaring walang laman ang iyong pangalan.",
   "status.cantShare": "Hindi naibahagi ang update na iyon.",
+  "status.audienceTooLarge": "Napakaraming tao para mabahagian ng update.",
   "status.kindUnsupported": "Hindi suportado ang ganyang uri ng update.",
   "status.empty": "Magsulat ng isang bagay na ibabahagi.",
   "status.tooLong": "Masyadong mahaba ang update na iyon.",
@@ -469,5 +470,6 @@ export const fil: Translation<typeof en> = {
   "profile.locked": "Hindi pa mabuksan ng device na ito ang profile mo. Buksan ang Parley sa isa sa iba mong device, saka subukan ulit.",
   "e2e.keyHeld": "Naghihintay: nagbago ang safety number nila. Suriin ito, o piliin ang Ipadala pa rin.",
   "auth.birthDateNeeded": "Ilagay ang petsa ng kapanganakan mo para makagawa ng account.",
-  "auth.tooYoung": "Para sa mga taong 13 taong gulang pataas ang Parley, kaya hindi maaaring gawin ang account na ito.",
+  "auth.tooYoung": "Dapat 13 taong gulang ka pataas para magamit ang Parley.",
+  "groups.slowMode": "Naka-on ang mabagal na mode. Maghintay muna bago magpadala ng isa pang mensahe.",
 };

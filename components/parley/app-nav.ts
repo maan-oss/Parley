@@ -28,6 +28,96 @@ function inChatsArea(path: string): boolean {
   return CHATS.test(path);
 }
 
+// ----- Back -----
+//
+// Every back arrow in Parley goes up to the screen it sits under (goBack, below). It never pushes that screen as a new
+// entry: that left the screen just left ahead in history, so the next back (the arrow, or the phone's) went forward into it
+// again. The tab keeps its own list of the addresses visited in it (every pushState, replaceState and popstate, Next's
+// router's and moveInChats's alike), so an arrow can step back to the parent when it is behind in history.
+const STACK_KEY = "parley.backStack";
+let stack: string[] = [];
+let tracking = false;
+const here = () => window.location.pathname + window.location.search;
+function saveStack() {
+  try {
+    sessionStorage.setItem(STACK_KEY, JSON.stringify(stack.slice(-60)));
+  } catch {
+    // Storage blocked: the list lives for this page only.
+  }
+}
+function trackBack() {
+  if (tracking || typeof window === "undefined") return;
+  tracking = true;
+  try {
+    const kept = JSON.parse(sessionStorage.getItem(STACK_KEY) ?? "[]");
+    if (Array.isArray(kept)) stack = kept.filter((x): x is string => typeof x === "string");
+  } catch {
+    stack = [];
+  }
+  // A reload keeps the list; a fresh tab, or a list that doesn't end here, starts again from this screen.
+  if (stack[stack.length - 1] !== here()) stack = [here()];
+  saveStack();
+  const push = window.history.pushState.bind(window.history);
+  const replace = window.history.replaceState.bind(window.history);
+  window.history.pushState = (data, unused, url) => {
+    push(data, unused, url);
+    if (here() !== stack[stack.length - 1]) {
+      stack.push(here());
+      saveStack();
+    }
+  };
+  window.history.replaceState = (data, unused, url) => {
+    replace(data, unused, url);
+    if (here() !== stack[stack.length - 1]) {
+      stack[Math.max(0, stack.length - 1)] = here();
+      saveStack();
+    }
+  };
+  window.addEventListener("popstate", () => {
+    const at = here();
+    if (stack.length >= 2 && stack[stack.length - 2] === at) stack.pop();
+    else if (stack[stack.length - 1] !== at) stack.push(at);
+    saveStack();
+  });
+}
+trackBack();
+
+// When Parley's own back arrow last stepped back (screen-push.tsx reads it: that move is Parley's to play, not the browser's).
+export let appBackAt = -Infinity;
+
+// Back to the screen this one sits under (`parent`), never just to whatever was open before it: a chat reached from a
+// link in Settings goes back to Chats, not to Settings. When that screen is behind in this tab's history, the arrow steps
+// back to it (through any screens opened on the way, so the phone's back doesn't walk them again); when it isn't (a link
+// opened straight here, or a jump across the app), the address is replaced with it.
+function isParent(entry: string, parent: string) {
+  if (entry === parent) return true;
+  const q = parent.indexOf("?");
+  return q < 0 && entry.split("?")[0] === parent;
+}
+// A screen with more than one home (a community's group sits under its community and under Chats) names them all, the
+// one to fall back on last.
+export function goBack(router: { back: () => void; replace: (href: string) => void }, parents: string | string[]) {
+  trackBack();
+  const list = typeof parents === "string" ? [parents] : parents;
+  const parent = list[list.length - 1];
+  const tos = list.map((p) => pathOf(p) ?? p);
+  for (let i = stack.length - 2; i >= 0; i--) {
+    if (!tos.some((to) => isParent(stack[i], to))) continue;
+    appBackAt = performance.now();
+    const steps = stack.length - 1 - i;
+    if (steps === 1) router.back();
+    else window.history.go(-steps);
+    return;
+  }
+  router.replace(parent);
+}
+
+// The same, as a hook with Next's own router.
+export function useGoBack(): (parent: string | string[]) => void {
+  const router = useRouter();
+  return useMemo(() => (parent: string | string[]) => goBack(router, parent), [router]);
+}
+
 // Said when a move in place lands on a link to one message (#m-…): the open chat scrolls to it (thread.tsx).
 export const JUMP_EVENT = "parley:jump";
 

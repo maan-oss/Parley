@@ -7,6 +7,8 @@ export const ta: Translation<typeof en> = {
   "done.title": "எல்லாம் தயார், {name}.",
   "name.title": "மக்கள் உங்களை எப்படி அழைக்க வேண்டும்?",
   "name.addPhoto": "படம் சேர்",
+  "name.greet": "உங்களைச் சந்தித்ததில் மகிழ்ச்சி, {name}.",
+  "name.photoReason": "இது நீங்கள்தான் என்று மற்றவர்களுக்குத் தெரிய ஒரு படத்தைச் சேர்க்கவும்.",
   "name.changePhoto": "படத்தை மாற்று",
   "alerts.title": "அறிவிப்புகள் வேண்டுமா?",
   "label": "Parley ஐ அமையுங்கள்",

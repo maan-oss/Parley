@@ -5,57 +5,16 @@
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { useRouter } from "next/navigation";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { AlarmClock, CalendarDays, Link2, Phone, X } from "lucide-react";
 import { messagePreview } from "@/lib/preview";
-import { openWith } from "@/lib/e2e/secret";
-import type { Id, Reminder } from "@/lib/types";
+import type { Id } from "@/lib/types";
 import { useI18n } from "./i18n";
 import { useApp } from "./provider";
 import { Avatar, Button, spring, useNow } from "./ui";
-import { openedContent, openedReminders, publishReminders, readContent, subscribeReminders, type OpenedReminder } from "./reminder-store";
+import { openedReminders, subscribeReminders, type OpenedReminder } from "./reminder-store";
 
 const DAY = 86_400_000;
-
-// The account's vault (lib/import/vault.ts) holds the key reminders are sealed with. It loads only once there is a reminder
-// to open, so the first screen doesn't carry it.
-const vault = () => import("@/lib/import/vault");
-
-// Opens the reminders the person's copy holds, as they change. Rendered once, in the app's layout (DueReminders).
-function useReminderSync(reminders: Reminder[]) {
-  const [keyed, setKeyed] = useState(0);
-  const any = reminders.length > 0;
-  // A device that gets the vault key later opens what it couldn't before.
-  useEffect(() => {
-    if (!any) return;
-    let off: (() => void) | undefined;
-    let alive = true;
-    void vault().then((m) => {
-      if (alive) off = m.onVaultKey(() => setKeyed((n) => n + 1));
-    });
-    return () => {
-      alive = false;
-      off?.();
-    };
-  }, [any]);
-  useEffect(() => {
-    let alive = true;
-    const run = async () => {
-      const waiting = reminders.filter((r) => !openedContent.get(r.cipher));
-      if (waiting.length) {
-        const key = await vault()
-          .then((m) => m.accountKey(false))
-          .catch(() => null);
-        for (const r of waiting) openedContent.set(r.cipher, key ? readContent(await openWith(key, r.cipher)) : null);
-      }
-      if (alive) publishReminders(reminders);
-    };
-    void run();
-    return () => {
-      alive = false;
-    };
-  }, [reminders, keyed]);
-}
 
 const EMPTY_OPENED: OpenedReminder[] = [];
 function useOpenedReminders(): OpenedReminder[] {
@@ -78,7 +37,6 @@ export function openAt(router: ReturnType<typeof useRouter>, chatId: Id, message
 // alert pointed at when the device couldn't read the alert (/chats?reminder=<id>).
 export function DueReminders() {
   const { state, act } = useApp();
-  useReminderSync(state.reminders ?? EMPTY_REMINDERS);
   const { t, lang, format } = useI18n();
   const router = useRouter();
   const now = useNow(15_000);
@@ -186,4 +144,3 @@ export function DueReminders() {
   );
 }
 
-const EMPTY_REMINDERS: Reminder[] = [];

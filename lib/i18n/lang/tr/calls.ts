@@ -145,6 +145,7 @@ export const tr: Translation<typeof en> = {
   "waiting.note": "Yanıtlarsanız şu anki aramanız sona erer.",
   "waiting.noteJoin": "Katılırsanız şu anki aramanız sona erer.",
   "start.call": "Ara",
+  "start.more": "Diğer arama seçenekleri",
   "start.join": "Aramaya katıl",
   "start.select": "Kişileri seç",
   "start.sendLink": "Arama bağlantısı gönder",

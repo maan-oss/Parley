@@ -7,7 +7,7 @@ import { FOLDER_NAME_MAX, MAX_FOLDERS, MAX_FOLDER_CHATS } from "@/lib/folders";
 import type { ChatFolder, FolderRules, Id } from "@/lib/types";
 import { useI18n } from "./i18n";
 import { uid, useApp } from "./provider";
-import { Avatar, Button, SectionLabel, Sheet, Switch, Tick } from "./ui";
+import { Avatar, Button, NotchedField, SectionLabel, Sheet, Switch, Tick } from "./ui";
 
 // Making or changing a chat folder: its name and the chats in it. Deleting is asked for by the caller (onDelete),
 // which confirms first.
@@ -52,28 +52,8 @@ function FolderForm({ folder, onClose, onDelete }: { folder: ChatFolder | null; 
 
   return (
     <div className="flex flex-col gap-4 px-5 pt-1 pb-6">
-      <div className="field relative flex h-14 items-center rounded-2xl">
-        <input
-          id="folder-name"
-          autoFocus
-          value={name}
-          onChange={(e) => setName(e.target.value.slice(0, FOLDER_NAME_MAX))}
-          onKeyDown={onKey}
-          maxLength={FOLDER_NAME_MAX}
-          dir="auto"
-          placeholder=" "
-          className="peer h-full min-w-0 flex-1 bg-transparent ps-4 pe-4 pt-[19px] pb-[5px] text-[16px] outline-none placeholder:text-transparent"
-        />
-        <label
-          htmlFor="folder-name"
-          className={cn(
-            "pointer-events-none absolute start-4 top-1/2 max-w-[calc(100%-2rem)] origin-[0_50%] -translate-y-1/2 truncate text-[16px] text-muted-foreground transition-[top,scale,color] duration-150 ease-out rtl:origin-[100%_50%]",
-            name ? "top-[17px] scale-[0.74]" : "peer-focus:top-[17px] peer-focus:scale-[0.74]",
-          )}
-        >
-          {t("chats.folders.name")}
-        </label>
-      </div>
+      {/* The name field waits to be pressed: the sheet opens on its choices, not on a keyboard. */}
+      <NotchedField id="folder-name" label={t("chats.folders.name")} value={name} onChange={(v) => setName(v.slice(0, FOLDER_NAME_MAX))} onKeyDown={onKey} maxLength={FOLDER_NAME_MAX} dir="auto" className="mt-1.5" />
 
       {/* Chats the folder takes in by itself, and the ones it leaves out, so it keeps up without being edited. */}
       <div className="flex flex-col gap-2">
@@ -92,7 +72,6 @@ function FolderForm({ folder, onClose, onDelete }: { folder: ChatFolder | null; 
 
       <div className="flex flex-col gap-2">
         <SectionLabel>{t("chats.folders.chats")}</SectionLabel>
-        <p className="px-1 text-[13px] leading-relaxed text-muted-foreground">{t("chats.folders.hint")}</p>
         {chats.length === 0 ? (
           <p className="px-1 text-[14px] text-muted-foreground">{t("chats.folders.noChats")}</p>
         ) : (
@@ -129,7 +108,13 @@ function FolderForm({ folder, onClose, onDelete }: { folder: ChatFolder | null; 
           {t("chats.folders.limit")}
         </p>
       )}
-      <div className="mt-1 grid grid-cols-2 gap-2.5">
+      {/* Delete sits above the foot, so Cancel and Save stay the last thing in reach. */}
+      {folder && (
+        <Button variant="danger" className="w-full" onClick={() => onDelete(folder)}>
+          <Trash2 size={16} aria-hidden /> {t("chats.folders.delete")}
+        </Button>
+      )}
+      <div className="sheet-foot mt-1 grid grid-cols-2 gap-2.5">
         <Button variant="glass" onClick={onClose}>
           {t("common.cancel")}
         </Button>
@@ -137,11 +122,6 @@ function FolderForm({ folder, onClose, onDelete }: { folder: ChatFolder | null; 
           {t("common.save")}
         </Button>
       </div>
-      {folder && (
-        <Button variant="danger" className="w-full" onClick={() => onDelete(folder)}>
-          <Trash2 size={16} aria-hidden /> {t("chats.folders.delete")}
-        </Button>
-      )}
     </div>
   );
 }
@@ -207,7 +187,6 @@ function AddToFolderForm({ chatId, onClose }: { chatId: Id; onClose: () => void 
         </div>
       ) : (
         <>
-          <p className="px-1 text-[13px] leading-relaxed text-muted-foreground">{t("chats.folders.addToHint")}</p>
           <ul role="list" className="flex max-h-[46vh] flex-col gap-1.5 overflow-y-auto">
             {state.folders.map((f) => {
               const on = picked.includes(f.id);
@@ -240,7 +219,7 @@ function AddToFolderForm({ chatId, onClose }: { chatId: Id; onClose: () => void 
           </button>
         </>
       )}
-      <div className="mt-1 grid grid-cols-2 gap-2.5">
+      <div className="sheet-foot mt-1 grid grid-cols-2 gap-2.5">
         <Button variant="glass" onClick={onClose}>
           {t("common.cancel")}
         </Button>

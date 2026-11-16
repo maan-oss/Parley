@@ -13,7 +13,7 @@ import { cn } from "@/lib/cn";
 import { haptic } from "@/lib/haptics";
 import type { StatusMeta } from "@/lib/types";
 import { useI18n } from "./i18n";
-import { Button, Sheet, Spinner, spring } from "./ui";
+import { AutoHeight, Button, Sheet, Spinner, spring } from "./ui";
 import { uploadBlob } from "./upload";
 
 export const MUSIC_SECONDS = 15;
@@ -145,9 +145,10 @@ export function MusicSheet({ open, initial, onClose, onDone }: { open: boolean; 
     });
     setLoading(false);
     if (!duration) return setProblem(t("status.music.unreadable"));
-    setPlaying(false);
     // A song's best-known part is rarely its first seconds: the window starts a third of the way in, as a guess to move from.
+    // It starts playing at once, so the part is heard as it is placed.
     setPick({ file, title: titleOf(file.name), start: Math.max(0, Math.min(duration - MUSIC_SECONDS, duration / 3)), duration });
+    setPlaying(true);
   };
 
   // Dragging the window along the song.
@@ -176,8 +177,16 @@ export function MusicSheet({ open, initial, onClose, onDone }: { open: boolean; 
       <div className="flex flex-col gap-4 px-5 pb-6">
         <input ref={input} type="file" accept="audio/*" hidden onChange={(e) => void choose(e.target.files?.[0]).finally(() => (e.target.value = ""))} />
         {url && <audio ref={audio} src={url} preload="auto" />}
+        {/* Choosing a song turns the card into the song itself: the one slides away as the other rises, and the sheet eases to its height. */}
+        <AutoHeight>
+        <AnimatePresence initial={false} mode="popLayout">
         {!pick ? (
-          <button
+          <motion.button
+            key="choose"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={spring}
             type="button"
             onClick={() => input.current?.click()}
             className="glass flex flex-col items-center gap-3 rounded-[22px] px-6 py-8 text-center transition-colors hover:bg-foreground/[0.04]"
@@ -186,10 +195,9 @@ export function MusicSheet({ open, initial, onClose, onDone }: { open: boolean; 
               {loading ? <Spinner size={20} /> : <Music size={24} strokeWidth={1.8} />}
             </span>
             <span className="text-[16px] font-semibold">{t("status.music.choose")}</span>
-            <span className="max-w-[280px] text-[13.5px] leading-[1.45] text-muted-foreground">{t("status.music.chooseNote")}</span>
-          </button>
+          </motion.button>
         ) : (
-          <>
+          <motion.div key={`song-${pick.title}`} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={spring} className="flex flex-col gap-4">
             <div className="flex items-center gap-3">
               <span aria-hidden className="grid size-12 shrink-0 place-items-center rounded-[14px] bg-foreground/[0.07]">
                 <Music size={20} strokeWidth={1.9} />
@@ -241,10 +249,11 @@ export function MusicSheet({ open, initial, onClose, onDone }: { open: boolean; 
                   const pos = i / all.length;
                   const inside = pos >= left / 100 && pos < left / 100 + span;
                   return (
+                    // The song's shape grows up out of the line as soon as it is worked out, left to right.
                     <span
                       key={i}
-                      className={cn("min-w-0 flex-1 rounded-full transition-colors duration-150", inside ? "bg-foreground" : "bg-foreground/20")}
-                      style={{ height: `${Math.round(10 + v * 44)}px` }}
+                      className={cn("min-w-0 flex-1 rounded-full transition-[height,background-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]", inside ? "bg-foreground" : "bg-foreground/20")}
+                      style={{ height: `${Math.round(10 + v * 44)}px`, transitionDelay: peaks ? `${i * 4}ms, 0ms` : "0ms" }}
                     />
                   );
                 })}
@@ -259,7 +268,6 @@ export function MusicSheet({ open, initial, onClose, onDone }: { open: boolean; 
                 </AnimatePresence>
               </span>
             </div>
-            <p className="px-1 text-[12.5px] leading-[1.5] text-muted-foreground">{t("status.music.dragNote")}</p>
             <div className="grid grid-cols-2 gap-2.5">
               <Button variant="glass" onClick={() => input.current?.click()}>
                 {t("status.music.another")}
@@ -273,8 +281,10 @@ export function MusicSheet({ open, initial, onClose, onDone }: { open: boolean; 
                 {t("status.music.add")}
               </Button>
             </div>
-          </>
+          </motion.div>
         )}
+        </AnimatePresence>
+        </AutoHeight>
         {problem && <p role="alert" className="px-1 text-[13px] text-(--danger)">{problem}</p>}
       </div>
     </Sheet>
