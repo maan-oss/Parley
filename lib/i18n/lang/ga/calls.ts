@@ -631,4 +631,6 @@ export const ga: Translation<typeof en> = {
   "native.ongoingVoice": "Glao gutha ar siúl",
   "native.ongoingVideo": "Glao físe ar siúl",
   "native.channel": "Glaonna ar siúl",
+  "mini.elsewhere": "Ar ghléas eile",
+  "mini.elsewhereLabel": "Glao le {name} ar ghléas eile",
 };

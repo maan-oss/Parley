@@ -616,4 +616,6 @@ export const ro: Translation<typeof en> = {
   "native.ongoingVoice": "Apel vocal în desfășurare",
   "native.ongoingVideo": "Apel video în desfășurare",
   "native.channel": "Apeluri în desfășurare",
+  "mini.elsewhere": "Pe alt dispozitiv",
+  "mini.elsewhereLabel": "Apel cu {name} pe alt dispozitiv",
 };

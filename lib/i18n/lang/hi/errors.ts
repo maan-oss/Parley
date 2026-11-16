@@ -472,4 +472,6 @@ export const hi: Translation<typeof en> = {
   "auth.birthDateNeeded": "खाता बनाने के लिए अपनी जन्म तिथि दर्ज करें।",
   "auth.tooYoung": "Parley इस्तेमाल करने के लिए आपकी उम्र 13 वर्ष या उससे अधिक होनी चाहिए।",
   "groups.slowMode": "धीमा मोड चालू है। कोई और संदेश भेजने से पहले थोड़ा इंतज़ार करें।",
+  "schedule.tooManyRepeats": "आपके अधिकतम {count} दोहराए जाने वाले मैसेज हो सकते हैं। पहले एक बंद करें।",
+  "calls.answeredElsewhere": "आपने यह कॉल किसी दूसरे डिवाइस पर उठाया।",
 };

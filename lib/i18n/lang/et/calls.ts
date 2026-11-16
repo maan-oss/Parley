@@ -598,4 +598,6 @@ export const et: Translation<typeof en> = {
   "native.ongoingVoice": "Käimasolev häälkõne",
   "native.ongoingVideo": "Käimasolev videokõne",
   "native.channel": "Käimasolevad kõned",
+  "mini.elsewhere": "Teises seadmes",
+  "mini.elsewhereLabel": "Kõne kasutajaga {name} teises seadmes",
 };

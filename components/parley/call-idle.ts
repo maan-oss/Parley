@@ -35,6 +35,7 @@ export const EMPTY_CALL: CallView = {
   movedTo: null,
   screening: null,
   reason: null,
+  elsewhere: null,
 };
 
 export const EMPTY_GROUP: GroupView = {

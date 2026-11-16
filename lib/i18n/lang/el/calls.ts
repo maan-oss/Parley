@@ -598,4 +598,6 @@ export const el: Translation<typeof en> = {
   "native.ongoingVoice": "Φωνητική κλήση σε εξέλιξη",
   "native.ongoingVideo": "Βιντεοκλήση σε εξέλιξη",
   "native.channel": "Κλήσεις σε εξέλιξη",
+  "mini.elsewhere": "Σε άλλη συσκευή",
+  "mini.elsewhereLabel": "Κλήση με {name} σε άλλη συσκευή",
 };

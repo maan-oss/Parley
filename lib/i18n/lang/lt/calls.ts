@@ -614,4 +614,6 @@ export const lt: Translation<typeof en> = {
   "native.ongoingVoice": "Vykstantis balso skambutis",
   "native.ongoingVideo": "Vykstantis vaizdo skambutis",
   "native.channel": "Vykstantys skambučiai",
+  "mini.elsewhere": "Kitame įrenginyje",
+  "mini.elsewhereLabel": "Skambutis su {name} kitame įrenginyje",
 };

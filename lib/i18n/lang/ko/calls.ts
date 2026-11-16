@@ -598,4 +598,6 @@ export const ko: Translation<typeof en> = {
   "native.ongoingVoice": "진행 중인 음성 통화",
   "native.ongoingVideo": "진행 중인 영상 통화",
   "native.channel": "진행 중인 통화",
+  "mini.elsewhere": "다른 기기에서 통화 중",
+  "mini.elsewhereLabel": "다른 기기에서 {name}님과 통화 중",
 };

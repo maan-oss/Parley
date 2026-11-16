@@ -603,4 +603,6 @@ export const he: Translation<typeof en> = {
   "native.ongoingVoice": "שיחה קולית פעילה",
   "native.ongoingVideo": "שיחת וידאו פעילה",
   "native.channel": "שיחות פעילות",
+  "mini.elsewhere": "במכשיר אחר",
+  "mini.elsewhereLabel": "שיחה עם {name} במכשיר אחר",
 };

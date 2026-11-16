@@ -472,4 +472,6 @@ export const bn: Translation<typeof en> = {
   "auth.birthDateNeeded": "অ্যাকাউন্ট তৈরি করতে আপনার জন্ম তারিখ লিখুন।",
   "auth.tooYoung": "Parley ব্যবহার করতে আপনার বয়স ১৩ বা তার বেশি হতে হবে।",
   "groups.slowMode": "ধীর মোড চালু আছে। আরেকটি বার্তা পাঠানোর আগে একটু অপেক্ষা করুন।",
+  "schedule.tooManyRepeats": "আপনার সর্বোচ্চ {count}টি পুনরাবৃত্ত বার্তা থাকতে পারে। আগে একটি বন্ধ করুন।",
+  "calls.answeredElsewhere": "আপনি অন্য একটি ডিভাইসে এই কলের উত্তর দিয়েছেন।",
 };

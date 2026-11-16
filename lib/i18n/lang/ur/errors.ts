@@ -472,4 +472,6 @@ export const ur: Translation<typeof en> = {
   "auth.birthDateNeeded": "اکاؤنٹ بنانے کے لیے اپنی تاریخ پیدائش درج کریں۔",
   "auth.tooYoung": "Parley استعمال کرنے کے لیے آپ کی عمر 13 سال یا اس سے زیادہ ہونی چاہیے۔",
   "groups.slowMode": "سست موڈ آن ہے۔ اگلا پیغام بھیجنے سے پہلے ذرا انتظار کریں۔",
+  "schedule.tooManyRepeats": "آپ کے زیادہ سے زیادہ {count} دہرائے جانے والے پیغامات ہو سکتے ہیں۔ پہلے ایک روکیں۔",
+  "calls.answeredElsewhere": "آپ نے یہ کال کسی دوسری ڈیوائس پر اٹھائی۔",
 };

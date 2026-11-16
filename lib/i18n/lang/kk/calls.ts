@@ -598,4 +598,6 @@ export const kk: Translation<typeof en> = {
   "native.ongoingVoice": "Жүріп жатқан дауыстық қоңырау",
   "native.ongoingVideo": "Жүріп жатқан бейнеқоңырау",
   "native.channel": "Жүріп жатқан қоңыраулар",
+  "mini.elsewhere": "Басқа құрылғыда",
+  "mini.elsewhereLabel": "{name} қоңырауы басқа құрылғыда",
 };

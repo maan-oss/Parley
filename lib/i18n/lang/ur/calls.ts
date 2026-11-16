@@ -598,4 +598,6 @@ export const ur: Translation<typeof en> = {
   "native.ongoingVoice": "جاری صوتی کال",
   "native.ongoingVideo": "جاری ویڈیو کال",
   "native.channel": "جاری کالز",
+  "mini.elsewhere": "دوسری ڈیوائس پر",
+  "mini.elsewhereLabel": "دوسری ڈیوائس پر {name} کے ساتھ کال",
 };

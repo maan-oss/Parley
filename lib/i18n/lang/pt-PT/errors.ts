@@ -472,4 +472,6 @@ export const ptPT: Translation<typeof en> = {
   "auth.birthDateNeeded": "Introduza a sua data de nascimento para criar uma conta.",
   "auth.tooYoung": "Tem de ter 13 anos ou mais para usar o Parley.",
   "groups.slowMode": "O modo lento está ativado. Aguarde um pouco antes de enviar outra mensagem.",
+  "schedule.tooManyRepeats": "Pode ter até {count} mensagens repetidas. Pare uma primeiro.",
+  "calls.answeredElsewhere": "Atendeu esta chamada noutro dispositivo.",
 };

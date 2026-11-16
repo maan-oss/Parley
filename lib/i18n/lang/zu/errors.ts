@@ -472,4 +472,6 @@ export const zu: Translation<typeof en> = {
   "auth.birthDateNeeded": "Faka usuku lokuzalwa lwakho ukuze udale i-akhawunti.",
   "auth.tooYoung": "Kufanele ube neminyaka engu-13 noma ngaphezulu ukuze usebenzise i-Parley.",
   "groups.slowMode": "Imodi yokuhamba kancane iyavuleka. Linda kancane ngaphambi kokuthumela omunye umlayezo.",
+  "schedule.tooManyRepeats": "Ungaba nemilayezo ephindwayo efika ku-{count}. Qala umise owodwa.",
+  "calls.answeredElsewhere": "Uphendule le kholi kwenye idivayisi.",
 };

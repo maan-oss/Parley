@@ -598,4 +598,6 @@ export const hu: Translation<typeof en> = {
   "native.ongoingVoice": "Folyamatban lévő hanghívás",
   "native.ongoingVideo": "Folyamatban lévő videóhívás",
   "native.channel": "Folyamatban lévő hívások",
+  "mini.elsewhere": "Másik eszközön",
+  "mini.elsewhereLabel": "Hívás vele: {name}, másik eszközön",
 };

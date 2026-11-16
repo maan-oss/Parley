@@ -93,6 +93,7 @@ import {
   mediaProduce,
   mediaRoom,
   mediaTransport,
+  moveCall,
   relaySignal,
   respondCall,
   setGroupState,
@@ -131,7 +132,7 @@ import { ackShare, sharesFor, type ShareForDevice } from "@/lib/server/member-sh
 import { ackKeys, hydrateMessages, pendingKeys, sendTargets, shareSession } from "@/lib/server/sender-keys";
 import type { EnvelopeEntry } from "@/lib/e2e/envelope";
 import { fetchResendFor, relayResend, requestResend } from "@/lib/server/resend";
-import { cancelScheduled, scheduleSend, scheduledFor, sendScheduledNow, type Scheduled } from "@/lib/server/scheduled";
+import { cancelScheduled, extendSeries, scheduleSend, scheduleSeries, scheduledFor, sendScheduledNow, seriesOf, stopSeries, type Scheduled, type Series } from "@/lib/server/scheduled";
 import { cancelScheduledStatus, rescheduleStatus, scheduleStatus, scheduledStatusesOf, shareScheduledNow, type ScheduledStatus } from "@/lib/server/scheduled-statuses";
 import { dropSessions } from "@/lib/server/bus";
 import { createGuest, deleteGuest, guestName, isGuestId } from "@/lib/server/guests";
@@ -1222,11 +1223,12 @@ export async function bumpAccept(matchId: string): Promise<Result> {
   return await acceptMatch(userId, matchId);
 }
 
-export async function placeCall(otherId: string, media: CallMedia): Promise<Result<{ callId?: string; status?: "ringing" | "waiting" | "unavailable" | "busy" | "screen" }>> {
+// `tab`: the browser tab the call is in, so the person's other tabs and devices can move it to themselves (moveCall).
+export async function placeCall(otherId: string, media: CallMedia, tab?: string): Promise<Result<{ callId?: string; status?: "ringing" | "waiting" | "unavailable" | "busy" | "screen" }>> {
   const userId = await requireUser();
   if (!userId) return failure("session.signInAgain");
   if (isGuestId(otherId)) return failure("calls.notOnParley");
-  return await startCall(userId, otherId, media);
+  return await startCall(userId, otherId, media, tab);
 }
 
 // A screened call: why this person is calling, sealed to the devices of the person they're calling.
@@ -1237,10 +1239,17 @@ export async function screenReason(callId: string, cipher: string): Promise<Resu
   return out.ok ? { ok: true, status: out.status } : out;
 }
 
-export async function answerCall(callId: string, accept: boolean): Promise<Result> {
+export async function answerCall(callId: string, accept: boolean, tab?: string): Promise<Result> {
   const userId = await requireUser();
   if (!userId) return failure("session.signInAgain");
-  return await respondCall(userId, callId, accept);
+  return await respondCall(userId, callId, accept, tab);
+}
+
+// Moves this person's side of a call to this tab (call transfer).
+export async function moveCallHere(callId: string, tab: string): Promise<Result> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return await moveCall(userId, String(callId), tab);
 }
 
 export async function hangUp(callId: string): Promise<Result> {
@@ -1824,6 +1833,31 @@ export async function sendScheduledMessageNow(id: string): Promise<Result> {
   const userId = await requireUser();
   if (!userId) return failure("session.signInAgain");
   return await sendScheduledNow(userId, id);
+}
+
+// Repeating messages (lib/repeat.ts): the browser seals the first few times, and seals more as they go (repeat-send.ts).
+export async function scheduleRepeating(items: { op: Op; sendAt: number }[], repeat: string, anchor: number): Promise<Result<{ series: string }>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return await scheduleSeries(userId, items, repeat, anchor);
+}
+
+export async function extendRepeating(seriesId: string, items: { op: Op; sendAt: number }[]): Promise<Result> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return await extendSeries(userId, String(seriesId), items);
+}
+
+export async function listRepeating(): Promise<Result<{ series: Series[] }>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return { ok: true, series: await seriesOf(userId) };
+}
+
+export async function stopRepeating(seriesId: string): Promise<Result> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return await stopSeries(userId, String(seriesId));
 }
 
 // Status updates booked for later (lib/server/scheduled-statuses.ts). The browser seals the update as it books it; the server

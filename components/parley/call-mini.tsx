@@ -26,9 +26,50 @@ export function CallMini() {
   const show = !!person && !onCallScreen && (call.phase === "outgoing" || call.phase === "connecting" || call.phase === "active");
   const elapsed = call.startedAt && now ? Math.max(0, Math.floor((now - call.startedAt) / 1000)) : 0;
   const pictured = call.phase === "active" && call.remoteVideo && !!call.remoteStream;
+  // In a call on another tab or device, with none here: Join here moves it to this one (call transfer).
+  const away = call.elsewhere;
+  const awayShown = !!away && !show && !onCallScreen && (call.phase === "idle" || call.phase === "ended");
+  const joinHere = () => {
+    if (!away) return;
+    void controller.moveHere();
+    router.push(`/call/${away.other.id}?media=${away.media}&dir=in`);
+  };
 
   return (
     <AnimatePresence>
+      {awayShown && away && (
+        <motion.div
+          key="call-elsewhere"
+          initial={{ opacity: 0, y: -14, scale: 0.97 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: -10, scale: 0.97 }}
+          transition={spring}
+          role="region"
+          aria-label={t("calls.mini.elsewhereLabel", { name: away.other.name })}
+          data-call-elsewhere
+          className={cn(
+            "glass-strong relative z-[45] mx-3 mt-[calc(env(safe-area-inset-top)+6px)] mb-1 flex shrink-0 items-center gap-3 rounded-[22px] p-2 shadow-[0_18px_44px_-18px_rgb(0_0_0/0.5)]",
+            "md:fixed md:top-auto md:start-[88px] md:m-0 md:w-[336px]",
+            listHidden ? "md:bottom-[92px]" : "md:bottom-5",
+          )}
+        >
+          <span className="grid h-12 w-14 shrink-0 place-items-center overflow-hidden rounded-[15px] text-white" style={{ background: callBackdrop(away.other.hue) }}>
+            <Avatar name={away.other.name} hue={away.other.hue} photo={state.users[away.other.id]?.photo ?? away.other.photo} size={34} />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-[14px] font-semibold">{away.other.name}</span>
+            <span className="block truncate text-[12.5px] text-muted-foreground">{t("calls.mini.elsewhere")}</span>
+          </span>
+          <button
+            type="button"
+            onClick={joinHere}
+            aria-label={t("calls.start.joinHereLabel")}
+            className="hit-area relative me-1 h-10 shrink-0 rounded-full bg-(--call-accept) px-4 text-[14px] font-semibold text-white transition-transform active:scale-95"
+          >
+            {t("calls.start.joinHere")}
+          </button>
+        </motion.div>
+      )}
       {show && person && (
         <motion.div
           key="call-mini"

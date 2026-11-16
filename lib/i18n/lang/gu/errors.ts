@@ -472,4 +472,6 @@ export const gu: Translation<typeof en> = {
   "auth.birthDateNeeded": "ખાતું બનાવવા માટે તમારી જન્મ તારીખ દાખલ કરો.",
   "auth.tooYoung": "Parley વાપરવા માટે તમારી ઉંમર 13 વર્ષ કે તેથી વધુ હોવી જોઈએ.",
   "groups.slowMode": "ધીમો મોડ ચાલુ છે. બીજો સંદેશ મોકલતાં પહેલાં થોડી રાહ જુઓ.",
+  "schedule.tooManyRepeats": "તમારી પાસે વધુમાં વધુ {count} પુનરાવર્તિત સંદેશા હોઈ શકે. પહેલાં એક બંધ કરો.",
+  "calls.answeredElsewhere": "તમે આ કૉલનો જવાબ બીજા ડિવાઇસ પર આપ્યો.",
 };

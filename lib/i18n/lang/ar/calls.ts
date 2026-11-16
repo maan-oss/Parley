@@ -656,4 +656,6 @@ export const ar: Translation<typeof en> = {
   "native.ongoingVoice": "مكالمة صوتية جارية",
   "native.ongoingVideo": "مكالمة فيديو جارية",
   "native.channel": "المكالمات الجارية",
+  "mini.elsewhere": "على جهاز آخر",
+  "mini.elsewhereLabel": "مكالمة مع {name} على جهاز آخر",
 };

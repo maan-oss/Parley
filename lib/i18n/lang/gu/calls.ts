@@ -598,4 +598,6 @@ export const gu: Translation<typeof en> = {
   "native.ongoingVoice": "ચાલુ વૉઇસ કૉલ",
   "native.ongoingVideo": "ચાલુ વીડિયો કૉલ",
   "native.channel": "ચાલુ કૉલ",
+  "mini.elsewhere": "બીજા ડિવાઇસ પર",
+  "mini.elsewhereLabel": "બીજા ડિવાઇસ પર {name} સાથે કૉલ",
 };

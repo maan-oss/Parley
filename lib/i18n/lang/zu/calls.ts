@@ -598,4 +598,6 @@ export const zu: Translation<typeof en> = {
   "native.ongoingVoice": "Ikholi yezwi eqhubekayo",
   "native.ongoingVideo": "Ikholi yevidiyo eqhubekayo",
   "native.channel": "Amakholi aqhubekayo",
+  "mini.elsewhere": "Kwenye idivayisi",
+  "mini.elsewhereLabel": "Ikholi no-{name} kwenye idivayisi",
 };

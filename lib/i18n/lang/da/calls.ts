@@ -598,4 +598,6 @@ export const da: Translation<typeof en> = {
   "native.ongoingVoice": "Igangværende taleopkald",
   "native.ongoingVideo": "Igangværende videoopkald",
   "native.channel": "Igangværende opkald",
+  "mini.elsewhere": "På en anden enhed",
+  "mini.elsewhereLabel": "Opkald med {name} på en anden enhed",
 };

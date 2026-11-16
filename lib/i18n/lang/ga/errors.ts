@@ -487,4 +487,6 @@ export const ga: Translation<typeof en> = {
   "auth.birthDateNeeded": "Cuir isteach do dháta breithe chun cuntas a chruthú.",
   "auth.tooYoung": "Caithfidh tú a bheith 13 bliana d’aois nó níos sine chun Parley a úsáid.",
   "groups.slowMode": "Tá an mód mall ar siúl. Fan nóiméad sula seolann tú teachtaireacht eile.",
+  "schedule.tooManyRepeats": "Is féidir suas le {count} teachtaireacht athdhéanta a bheith agat. Stop ceann acu ar dtús.",
+  "calls.answeredElsewhere": "D’fhreagair tú an glao seo ar ghléas eile.",
 };

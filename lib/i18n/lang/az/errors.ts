@@ -472,4 +472,6 @@ export const az: Translation<typeof en> = {
   "auth.birthDateNeeded": "Hesab yaratmaq üçün doğum tarixinizi daxil edin.",
   "auth.tooYoung": "Parley-dən istifadə etmək üçün ən azı 13 yaşınız olmalıdır.",
   "groups.slowMode": "Yavaş rejim aktivdir. Başqa mesaj göndərməzdən əvvəl bir az gözləyin.",
+  "schedule.tooManyRepeats": "Ən çoxu {count} təkrarlanan mesajınız ola bilər. Əvvəlcə birini dayandırın.",
+  "calls.answeredElsewhere": "Bu zəngə başqa cihazda cavab verdiniz.",
 };

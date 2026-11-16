@@ -598,4 +598,6 @@ export const nb: Translation<typeof en> = {
   "native.ongoingVoice": "Pågående stemmesamtale",
   "native.ongoingVideo": "Pågående videosamtale",
   "native.channel": "Pågående samtaler",
+  "mini.elsewhere": "På en annen enhet",
+  "mini.elsewhereLabel": "Samtale med {name} på en annen enhet",
 };

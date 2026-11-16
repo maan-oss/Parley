@@ -598,4 +598,6 @@ export const sq: Translation<typeof en> = {
   "native.ongoingVoice": "Telefonatë zanore në vazhdim",
   "native.ongoingVideo": "Telefonatë video në vazhdim",
   "native.channel": "Telefonata në vazhdim",
+  "mini.elsewhere": "Në një pajisje tjetër",
+  "mini.elsewhereLabel": "Thirrje me {name} në një pajisje tjetër",
 };

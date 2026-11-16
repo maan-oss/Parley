@@ -472,4 +472,6 @@ export const fi: Translation<typeof en> = {
   "auth.birthDateNeeded": "Anna syntymäaikasi luodaksesi tilin.",
   "auth.tooYoung": "Parleyn käyttö edellyttää, että olet vähintään 13-vuotias.",
   "groups.slowMode": "Hidas tila on päällä. Odota hetki ennen seuraavan viestin lähettämistä.",
+  "schedule.tooManyRepeats": "Sinulla voi olla enintään {count} toistuvaa viestiä. Lopeta ensin yksi.",
+  "calls.answeredElsewhere": "Vastasit tähän puheluun toisella laitteella.",
 };

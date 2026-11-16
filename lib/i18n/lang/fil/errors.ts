@@ -472,4 +472,6 @@ export const fil: Translation<typeof en> = {
   "auth.birthDateNeeded": "Ilagay ang petsa ng kapanganakan mo para makagawa ng account.",
   "auth.tooYoung": "Dapat 13 taong gulang ka pataas para magamit ang Parley.",
   "groups.slowMode": "Naka-on ang mabagal na mode. Maghintay muna bago magpadala ng isa pang mensahe.",
+  "schedule.tooManyRepeats": "Hanggang {count} umuulit na mensahe lang ang puwede. Itigil muna ang isa.",
+  "calls.answeredElsewhere": "Sinagot mo ang tawag na ito sa ibang device.",
 };

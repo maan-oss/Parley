@@ -472,4 +472,6 @@ export const kk: Translation<typeof en> = {
   "auth.birthDateNeeded": "Аккаунт жасау үшін туған күніңізді енгізіңіз.",
   "auth.tooYoung": "Parley-ді пайдалану үшін кемінде 13 жаста болуыңыз керек.",
   "groups.slowMode": "Баяу режим қосулы. Келесі хабарды жібермес бұрын біраз күтіңіз.",
+  "schedule.tooManyRepeats": "Ең көбі {count} қайталанатын хабарлама болуы мүмкін. Алдымен біреуін тоқтатыңыз.",
+  "calls.answeredElsewhere": "Бұл қоңырауға басқа құрылғыда жауап бердіңіз.",
 };

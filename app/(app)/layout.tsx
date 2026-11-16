@@ -13,6 +13,7 @@ import { AppShell } from "@/components/parley/shell";
 import { IncomingCall, IncomingGroupCall, NativeCalls } from "@/components/parley/call-gates";
 import { LiveLocationSharer } from "@/components/parley/live-location";
 import { NativePush } from "@/components/parley/native-push";
+import { RepeatKeeper } from "@/components/parley/repeat-keeper";
 import { AppLinks } from "@/components/parley/app-links";
 import { IncomingFiles } from "@/components/parley/incoming-files";
 import { AppLockGate } from "@/components/parley/app-lock-gate";
@@ -63,6 +64,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
         <NativeCalls />
         <LiveLocationSharer />
         <NativePush />
+        <RepeatKeeper />
         <AppLinks />
         <IncomingFiles />
         <ReminderHosts />

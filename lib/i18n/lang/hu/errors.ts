@@ -472,4 +472,6 @@ export const hu: Translation<typeof en> = {
   "auth.birthDateNeeded": "Add meg a születési dátumodat a fiók létrehozásához.",
   "auth.tooYoung": "A Parley használatához legalább 13 évesnek kell lenni.",
   "groups.slowMode": "A lassú mód be van kapcsolva. Várj egy kicsit, mielőtt újabb üzenetet küldesz.",
+  "schedule.tooManyRepeats": "Legfeljebb {count} ismétlődő üzeneted lehet. Előbb állíts le egyet.",
+  "calls.answeredElsewhere": "Ezt a hívást egy másik eszközön fogadtad.",
 };

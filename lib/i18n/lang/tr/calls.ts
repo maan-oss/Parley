@@ -598,4 +598,6 @@ export const tr: Translation<typeof en> = {
   "native.ongoingVoice": "Devam eden sesli arama",
   "native.ongoingVideo": "Devam eden görüntülü arama",
   "native.channel": "Devam eden aramalar",
+  "mini.elsewhere": "Başka bir cihazda",
+  "mini.elsewhereLabel": "{name} ile arama başka bir cihazda",
 };

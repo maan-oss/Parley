@@ -598,4 +598,6 @@ export const ky: Translation<typeof en> = {
   "native.ongoingVoice": "Учурдагы үн чалуусу",
   "native.ongoingVideo": "Учурдагы видео чалуу",
   "native.channel": "Учурдагы чалуулар",
+  "mini.elsewhere": "Башка түзмөктө",
+  "mini.elsewhereLabel": "{name} менен чалуу башка түзмөктө",
 };

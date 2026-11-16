@@ -598,4 +598,6 @@ export const te: Translation<typeof en> = {
   "native.ongoingVoice": "కొనసాగుతున్న వాయిస్ కాల్",
   "native.ongoingVideo": "కొనసాగుతున్న వీడియో కాల్",
   "native.channel": "కొనసాగుతున్న కాల్స్",
+  "mini.elsewhere": "వేరే పరికరంలో",
+  "mini.elsewhereLabel": "వేరే పరికరంలో {name}తో కాల్",
 };

@@ -598,4 +598,6 @@ export const ja: Translation<typeof en> = {
   "native.ongoingVoice": "進行中の音声通話",
   "native.ongoingVideo": "進行中のビデオ通話",
   "native.channel": "進行中の通話",
+  "mini.elsewhere": "別のデバイスで通話中",
+  "mini.elsewhereLabel": "別のデバイスで {name} と通話中",
 };

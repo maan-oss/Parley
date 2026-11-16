@@ -1,4 +1,5 @@
 import { EMPTY_CALL } from "./call-idle";
+import { TAB } from "./call-tab";
 import { isCallReaction, type CallEvent, type SealedSignal, type SignalPayload } from "@/lib/protocol";
 import type { CallMedia, User } from "@/lib/types";
 import type { Key } from "@/lib/i18n";
@@ -75,12 +76,16 @@ export interface CallView {
   // ("sent"). For the person called: why the caller says they're calling (the ring of a screened call), once opened.
   screening: "screen" | "sent" | null;
   reason: string | null;
+  // A call this person is in on another tab or device: it can be moved here (moveHere), as WhatsApp's call transfer does.
+  elsewhere: { callId: string; other: User; media: CallMedia; since: number } | null;
 }
 
 interface CallApi {
-  placeCall(otherId: string, media: CallMedia): Promise<{ ok: true; callId?: string; status?: "ringing" | "waiting" | "unavailable" | "busy" | "screen" } | Failure>;
+  // `tab`: this tab (call-tab.ts), so the person's other tabs and devices can move the call to themselves.
+  placeCall(otherId: string, media: CallMedia, tab?: string): Promise<{ ok: true; callId?: string; status?: "ringing" | "waiting" | "unavailable" | "busy" | "screen" } | Failure>;
   screenReason(callId: string, cipher: string): Promise<{ ok: true; status?: string } | Failure>;
-  answerCall(callId: string, accept: boolean): Promise<{ ok: true } | Failure>;
+  answerCall(callId: string, accept: boolean, tab?: string): Promise<{ ok: true } | Failure>;
+  moveCallHere(callId: string, tab: string): Promise<{ ok: true } | Failure>;
   hangUp(callId: string): Promise<{ ok: true } | Failure>;
   // The setup signals go to the server sealed (lib/call-signal.ts): `seal` for the other person's devices, `open` for
   // what they sent. `seal` throws when that person can't receive one yet, with the reason as its code.
@@ -119,6 +124,7 @@ export const END_KEY: Record<string, Key> = {
   busy: "calls.end.busy",
   failed: "calls.end.failed",
   permission: "calls.end.permission",
+  moved: "group-call.end.transferred",
 };
 
 // Whether the ICE servers include a relay (TURN), which "Protect IP address in calls" needs.
@@ -149,6 +155,9 @@ export class CallController {
   // The signals not yet sent, one after another (see send).
   private outbox: Promise<void> = Promise.resolve();
   private lessData = false;
+  // This side makes the offers: the caller, or the side the call was moved to. It also asks for a fresh route when the
+  // connection drops (startReconnecting).
+  private offerer = false;
 
   constructor(api: CallApi) {
     this.api = api;
@@ -209,7 +218,7 @@ export class CallController {
     }
     // A camera that can't be used leaves a voice call, with the reason on screen.
     this.set({ localStream: sent, cameraOn: sent.getVideoTracks().length > 0, error: problem });
-    const res = await this.api.placeCall(other.id, media);
+    const res = await this.api.placeCall(other.id, media, TAB);
     if (this.nowPhase() !== "outgoing") {
       // Ended while the call was being placed: the call that went out is taken back, so the other person isn't left ringing.
       if (res.ok && res.callId && res.status !== "unavailable" && res.status !== "busy") void this.api.hangUp(res.callId).catch(() => {});
@@ -270,8 +279,92 @@ export class CallController {
     }
     // The call ended while the connection was being prepared (the other person hung up): nothing more is sent.
     if (this.nowPhase() !== "connecting") return;
-    const res = await this.api.answerCall(callId, true);
+    this.offerer = false;
+    const res = await this.api.answerCall(callId, true, TAB);
     if (!res.ok) this.finish("failed", res);
+  }
+
+  // Moves the call this person is in on another tab or device to this one. That one leaves the call quietly; the other person
+  // stays on, and their side takes the new connection this tab offers.
+  async moveHere(): Promise<void> {
+    const away = this.view.elsewhere;
+    if (!away || (this.view.phase !== "idle" && this.view.phase !== "ended")) return;
+    this.teardown();
+    this.set({ ...EMPTY_CALL, phase: "connecting", callId: away.callId, other: away.other, media: away.media, direction: "in", startedAt: away.since, elsewhere: null });
+    const still = () => this.nowPhase() === "connecting" && this.view.callId === away.callId;
+    const back = () => {
+      this.teardown();
+      this.set({ ...EMPTY_CALL, elsewhere: away });
+    };
+    const { stream: local, problem } = await captureForCall(away.media);
+    if (!still()) {
+      local?.getTracks().forEach((t) => t.stop());
+      return;
+    }
+    if (!local) {
+      back();
+      this.set({ error: problem ?? failure("calls.permission") });
+      return;
+    }
+    const sent = await this.withEffects(local);
+    if (!still()) {
+      sent.getTracks().forEach((t) => t.stop());
+      this.camera.stop();
+      return;
+    }
+    this.set({ localStream: sent, cameraOn: sent.getVideoTracks().length > 0, error: problem });
+    this.offerer = true;
+    try {
+      await this.createPeer(away.callId, true);
+    } catch {
+      return back();
+    }
+    const res = await this.api.moveCallHere(away.callId, TAB).catch(() => null);
+    if (!still()) return;
+    if (!res?.ok) {
+      // The call ended meanwhile; or it couldn't move, and it goes on where it was.
+      if (res && !res.ok && res.code === "calls.ended") return this.finish("hangup");
+      return back();
+    }
+    const pc = this.pc;
+    if (!pc) return;
+    try {
+      await this.sendOn(pc);
+      const offer = await pc.createOffer();
+      await pc.setLocalDescription(offer);
+      await this.capBitrate();
+      this.send(away.callId, { kind: "offer", sdp: offer.sdp ?? "" });
+    } catch {
+      this.failCall(away.callId);
+    }
+  }
+
+  // The other person moved the call to another of their devices: this side drops the old connection, keeps its microphone
+  // and camera, and takes the new one, which comes as an offer from there. "Reconnecting…" shows meanwhile.
+  private async takeHandoff(callId: string) {
+    this.stopReconnecting();
+    if (this.qualityTimer) clearInterval(this.qualityTimer);
+    this.qualityTimer = null;
+    if (this.pc) {
+      this.pc.ontrack = null;
+      this.pc.onicecandidate = null;
+      this.pc.onconnectionstatechange = null;
+      this.pc.close();
+      this.pc = null;
+    }
+    this.audioSender = null;
+    this.videoSender = null;
+    this.offerer = false;
+    this.set({ reconnecting: true, remoteStream: null, remoteVideo: false, remoteScreen: false, remoteHand: false });
+    try {
+      const pc = await this.createPeer(callId, false);
+      // Nothing from the other device within the usual wait: the call ends, as a drop that doesn't come back does.
+      this.disconnectTimer = setTimeout(() => {
+        if (this.pc === pc && pc.connectionState !== "connected") this.failCall(this.view.callId);
+      }, RECONNECT_GIVE_UP_MS);
+    } catch {
+      this.failCall(callId);
+    }
   }
 
   async decline(): Promise<void> {
@@ -567,7 +660,8 @@ export class CallController {
   // Returns the controller to idle once the person has seen how a call ended.
   reset() {
     this.teardown();
-    this.set({ ...EMPTY_CALL, startedAt: null });
+    // A call on another device goes on there: it stays offered here.
+    this.set({ ...EMPTY_CALL, startedAt: null, elsewhere: this.view.elsewhere });
   }
 
   // ----- Server events -----
@@ -596,6 +690,7 @@ export class CallController {
       }
       case "accepted": {
         if (event.callId !== this.view.callId || this.view.phase !== "outgoing") return;
+        this.offerer = true;
         this.set({ phase: "connecting" });
         void this.createPeer(event.callId, true)
           .then(async () => {
@@ -614,13 +709,15 @@ export class CallController {
         if (event.callId === this.view.callId) this.finish("declined");
         return;
       case "ended":
+        if (this.view.elsewhere?.callId === event.callId) this.set({ elsewhere: null });
         // The call waiting stopped ringing (the caller gave up): it goes, and this call carries on.
         if (this.view.waiting?.callId === event.callId) {
           this.set({ waiting: null });
           return;
         }
         if (this.view.callId && event.callId !== this.view.callId) return;
-        if (this.view.phase === "idle") return;
+        // Ended here already (hung up, or moved to another device): it keeps the reason it ended with here.
+        if (this.view.phase === "idle" || this.view.phase === "ended") return;
         this.finish(event.reason === "missed" ? "missed" : event.reason);
         return;
       case "signal":
@@ -629,6 +726,34 @@ export class CallController {
       case "upgrade":
         // The other person added people: this call moves to their room.
         if (event.callId === this.view.callId) this.moveTo(event.linkId);
+        return;
+      case "live": {
+        // This tab is the one in the call.
+        if (event.tab === TAB) {
+          if (this.view.elsewhere?.callId === event.callId) this.set({ elsewhere: null });
+          return;
+        }
+        const away = { callId: event.callId, other: event.with, media: event.media, since: event.since };
+        const { phase, callId } = this.view;
+        if (callId === event.callId && phase !== "idle" && phase !== "ended") {
+          // A tab that didn't say which it is (an older one) can't be told apart from this one: nothing changes here.
+          if (event.tab === null) return;
+          // Answered on another tab or device: the ring stops here. Moved to another one: this tab leaves the call quietly.
+          if (phase === "incoming") {
+            this.teardown();
+            this.set({ ...EMPTY_CALL, elsewhere: away });
+          } else {
+            this.finish("moved");
+            this.set({ elsewhere: away });
+          }
+          return;
+        }
+        this.set({ elsewhere: away });
+        return;
+      }
+      case "handoff":
+        if (event.callId !== this.view.callId || (this.view.phase !== "active" && this.view.phase !== "connecting")) return;
+        void this.takeHandoff(event.callId);
         return;
     }
   }
@@ -655,7 +780,9 @@ export class CallController {
 
   private async onSealed(callId: string, sealed: SealedSignal) {
     const from = this.view.other?.id;
-    if (!from || callId !== this.view.callId) return;
+    // A tab that has left the call (it moved to another tab or device) doesn't open its signals: on the same device, opening
+    // one uses its key up, and the tab the call is in then couldn't.
+    if (!from || callId !== this.view.callId || this.view.phase === "ended" || this.view.phase === "idle") return;
     const payload = await this.api.open(from, sealed);
     if (payload) await this.onSignal(callId, payload);
   }
@@ -799,7 +926,7 @@ export class CallController {
     this.disconnectTimer ??= setTimeout(() => {
       if (this.pc === pc && pc.connectionState !== "connected") this.failCall(this.view.callId);
     }, RECONNECT_GIVE_UP_MS);
-    if (this.view.direction !== "out" || this.retryTimer) return;
+    if (!this.offerer || this.retryTimer) return;
     const restart = async () => {
       this.retryTimer = null;
       if (this.pc !== pc || pc.connectionState === "connected" || this.view.callId !== callId) return;

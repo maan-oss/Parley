@@ -598,4 +598,6 @@ export const sw: Translation<typeof en> = {
   "native.ongoingVoice": "Simu ya sauti inayoendelea",
   "native.ongoingVideo": "Simu ya video inayoendelea",
   "native.channel": "Simu zinazoendelea",
+  "mini.elsewhere": "Kwenye kifaa kingine",
+  "mini.elsewhereLabel": "Simu na {name} kwenye kifaa kingine",
 };

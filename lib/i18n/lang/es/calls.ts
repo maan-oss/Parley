@@ -602,4 +602,6 @@ export const es: Translation<typeof en> = {
   "native.ongoingVoice": "Llamada de voz en curso",
   "native.ongoingVideo": "Videollamada en curso",
   "native.channel": "Llamadas en curso",
+  "mini.elsewhere": "En otro dispositivo",
+  "mini.elsewhereLabel": "Llamada con {name} en otro dispositivo",
 };

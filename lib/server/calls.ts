@@ -34,6 +34,8 @@ interface LiveCall {
   // A call that was screened (call filtering's "Ask why they're calling"): why the caller says they're calling, sealed
   // to the person called. Answering it is what makes the two contacts.
   reason?: string;
+  // The browser tab each person has the call in (tabOf), so their other tabs and devices can offer to move it there (moveCall).
+  tabs?: Record<string, string | undefined>;
 }
 
 type Globals = typeof globalThis & { __parleyLiveCalls?: Map<string, LiveCall> };
@@ -199,7 +201,7 @@ async function alertIncoming(callee: string, caller: string, media: CallMedia, c
   });
 }
 
-async function startCall$impl(caller: string, callee: string, media: CallMedia): Promise<Outcome> {
+async function startCall$impl(caller: string, callee: string, media: CallMedia, tab?: unknown): Promise<Outcome> {
   if (callee === caller || !(await userRow(callee))) return failure("calls.notOnParley");
   if (media !== "voice" && media !== "video") return failure("calls.pickMedia");
   if ((await isBlocked(callee, caller)) || (await isBlocked(caller, callee))) return failure("calls.blocked");
@@ -228,7 +230,7 @@ async function startCall$impl(caller: string, callee: string, media: CallMedia):
   if (busy(caller)) return failure("calls.busy");
 
   const id = randomUUID();
-  const call: LiveCall = { id, callerId: caller, calleeId: callee, media, ringingAt: Date.now(), answeredAt: null, timer: null, graceTimer: null };
+  const call: LiveCall = { id, callerId: caller, calleeId: callee, media, ringingAt: Date.now(), answeredAt: null, timer: null, graceTimer: null, tabs: { [caller]: tabOf(tab) } };
 
   // Someone on another call hears it as call waiting, as in WhatsApp: they can end that call and answer, or turn this one
   // down. Someone with a call already ringing, or with no tab open while on a call, is busy.
@@ -252,15 +254,19 @@ async function startCall$impl(caller: string, callee: string, media: CallMedia):
   return { ok: true, callId: id, status: waiting ? "waiting" : "ringing" };
 }
 
-async function respondCall$impl(callee: string, callId: string, accept: boolean): Promise<Outcome> {
+async function respondCall$impl(callee: string, callId: string, accept: boolean, tab?: unknown): Promise<Outcome> {
   const call = live.get(callId);
   if (!call || call.calleeId !== callee) return failure("calls.ended");
-  if (call.answeredAt) return { ok: true, callId };
+  // Answered already, on another tab or device: this one doesn't take it (it can move the call here instead, moveCall).
+  if (call.answeredAt) return accept && call.tabs?.[callee] !== undefined && call.tabs[callee] !== tabOf(tab) ? failure("calls.answeredElsewhere") : { ok: true, callId };
   if (accept) {
     call.answeredAt = Date.now();
     if (call.timer) clearTimeout(call.timer);
     call.timer = null;
+    call.tabs = { ...call.tabs, [callee]: tabOf(tab) };
     callEvent(call.callerId, { kind: "accepted", callId });
+    // Each person's other tabs and devices: the ring stops there, and they can move the call to themselves.
+    await announceLive(call);
     // A screened call: answering it is what makes the two contacts, as an ordinary call does when it's placed.
     if (call.reason !== undefined) {
       await makeContact(callee, call.callerId, "call");
@@ -329,6 +335,38 @@ async function screenReason$impl(caller: string, callId: string, cipher: string)
   return { ok: true, callId, status: "ringing" };
 }
 
+// Tells each person in an answered call, on all their tabs and devices, that they're in it and on which tab. The others
+// offer Join here (moveCall); a tab ringing for it stops.
+async function announceLive(call: LiveCall, only?: string) {
+  if (!call.answeredAt) return;
+  for (const me of [call.callerId, call.calleeId]) {
+    if (only && me !== only) continue;
+    const other = partyOf(call, me);
+    const them = other ? await userFor(me, other) : null;
+    if (!them || !live.has(call.id)) continue;
+    callEvent(me, { kind: "live", callId: call.id, with: them, media: call.media, since: call.answeredAt, tab: call.tabs?.[me] ?? null });
+  }
+}
+
+// Moves this person's side of a call to another tab or device of theirs (WhatsApp's call transfer). The tab it was on is told
+// first and leaves the call quietly; then the other person's side is told to take a new connection, which the new tab offers.
+async function moveCall$impl(actor: string, callId: string, tab: unknown): Promise<Outcome> {
+  const call = live.get(callId);
+  const other = call ? partyOf(call, actor) : null;
+  if (!call || !other || !call.answeredAt) return failure("calls.ended");
+  const to = tabOf(tab);
+  if (!to) return failure("calls.badSignal");
+  if (call.tabs?.[actor] === to) return { ok: true, callId };
+  call.tabs = { ...call.tabs, [actor]: to };
+  if (call.graceTimer) {
+    clearTimeout(call.graceTimer);
+    call.graceTimer = null;
+  }
+  await announceLive(call, actor);
+  callEvent(other, { kind: "handoff", callId });
+  return { ok: true, callId };
+}
+
 function relaySignal$impl(actor: string, callId: string, payload: SealedSignal): Outcome {
   const call = live.get(callId);
   if (!call) return failure("calls.ended");
@@ -385,6 +423,8 @@ async function connectionBack$impl(userId: string) {
       const from = await userFor(userId, call.callerId);
       if (from && live.has(call.id) && !call.answeredAt) callEvent(userId, { kind: "ring", callId: call.id, from, media: call.media, ...(call.reason !== undefined ? { reason: call.reason } : {}) });
     }
+    // A call they're in on another device: the tab that just opened can offer to move it here.
+    if (call.answeredAt) await announceLive(call, userId);
   }
   for (const grp of groupsByChat.values()) {
     clearGrace(grp, userId);
@@ -1590,6 +1630,7 @@ export const startCall = liveFn("calls.startCall", startCall$impl);
 export const respondCall = liveFn("calls.respondCall", respondCall$impl);
 export const endCall = liveFn("calls.endCall", endCall$impl);
 export const relaySignal = liveFn("calls.relaySignal", relaySignal$impl);
+export const moveCall = liveFn("calls.moveCall", moveCall$impl);
 export const screenReason = liveFn("calls.screenReason", screenReason$impl);
 export const connectionLost = liveFn("calls.connectionLost", connectionLost$impl);
 export const connectionBack = liveFn("calls.connectionBack", connectionBack$impl);

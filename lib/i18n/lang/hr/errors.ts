@@ -479,4 +479,6 @@ export const hr: Translation<typeof en> = {
   "auth.birthDateNeeded": "Unesite datum rođenja da biste stvorili račun.",
   "auth.tooYoung": "Za korištenje Parleyja morate imati najmanje 13 godina.",
   "groups.slowMode": "Spori način je uključen. Pričekajte trenutak prije slanja sljedeće poruke.",
+  "schedule.tooManyRepeats": "Možete imati do {count} ponavljajućih poruka. Prvo zaustavite jednu.",
+  "calls.answeredElsewhere": "Na ovaj ste poziv odgovorili na drugom uređaju.",
 };

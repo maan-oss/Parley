@@ -472,4 +472,6 @@ export const zhCN: Translation<typeof en> = {
   "auth.birthDateNeeded": "请输入出生日期以创建账户。",
   "auth.tooYoung": "你必须年满 13 岁才能使用 Parley。",
   "groups.slowMode": "慢速模式已开启。请稍等片刻再发送下一条消息。",
+  "schedule.tooManyRepeats": "最多可以有 {count} 条重复消息。请先停止一条。",
+  "calls.answeredElsewhere": "你已在另一台设备上接听了此通话。",
 };

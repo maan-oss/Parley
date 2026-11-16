@@ -10,7 +10,12 @@ export type CallEvent =
   | { kind: "ended"; callId: Id; reason: "hangup" | "missed" | "unavailable" | "busy" | "timeout" }
   | { kind: "signal"; callId: Id; payload: SealedSignal }
   // The call moved to a room of its own, because someone in it added people (see addToCall in lib/server/calls.ts).
-  | { kind: "upgrade"; callId: Id; linkId: Id };
+  | { kind: "upgrade"; callId: Id; linkId: Id }
+  // This person is in this answered call, on the tab named (null: a tab that didn't say). Their other tabs and devices offer
+  // Join here, and one ringing for it stops (call transfer, moveCall in lib/server/calls.ts).
+  | { kind: "live"; callId: Id; with: User; media: CallMedia; since: number; tab: string | null }
+  // The other person moved the call to another of their devices: a new connection comes from there.
+  | { kind: "handoff"; callId: Id };
 
 // What two people in a one-to-one call tell each other to set up the connection. "video" tells the other side whether
 // this person is sending video now, and whether it is a screen share. These are only ever read on the two devices: they

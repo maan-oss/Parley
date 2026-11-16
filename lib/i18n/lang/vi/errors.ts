@@ -472,4 +472,6 @@ export const vi: Translation<typeof en> = {
   "auth.birthDateNeeded": "Nhập ngày sinh để tạo tài khoản.",
   "auth.tooYoung": "Bạn phải từ 13 tuổi trở lên để dùng Parley.",
   "groups.slowMode": "Chế độ chậm đang bật. Hãy đợi một chút trước khi gửi tin nhắn khác.",
+  "schedule.tooManyRepeats": "Bạn có thể có tối đa {count} tin nhắn lặp lại. Hãy dừng một tin trước.",
+  "calls.answeredElsewhere": "Bạn đã trả lời cuộc gọi này trên thiết bị khác.",
 };

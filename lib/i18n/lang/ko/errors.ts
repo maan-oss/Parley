@@ -472,4 +472,6 @@ export const ko: Translation<typeof en> = {
   "auth.birthDateNeeded": "계정을 만들려면 생년월일을 입력하세요.",
   "auth.tooYoung": "Parley는 만 13세 이상만 사용할 수 있습니다.",
   "groups.slowMode": "저속 모드가 켜져 있어요. 다음 메시지를 보내기 전에 잠시 기다려 주세요.",
+  "schedule.tooManyRepeats": "반복 메시지는 최대 {count}개까지 둘 수 있습니다. 먼저 하나를 중지하세요.",
+  "calls.answeredElsewhere": "다른 기기에서 이 통화를 받았습니다.",
 };

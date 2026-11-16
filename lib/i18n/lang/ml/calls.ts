@@ -598,4 +598,6 @@ export const ml: Translation<typeof en> = {
   "native.ongoingVoice": "നടന്നുകൊണ്ടിരിക്കുന്ന വോയ്സ് കോൾ",
   "native.ongoingVideo": "നടന്നുകൊണ്ടിരിക്കുന്ന വീഡിയോ കോൾ",
   "native.channel": "നടന്നുകൊണ്ടിരിക്കുന്ന കോളുകൾ",
+  "mini.elsewhere": "മറ്റൊരു ഉപകരണത്തിൽ",
+  "mini.elsewhereLabel": "മറ്റൊരു ഉപകരണത്തിൽ {name}-നൊപ്പം കോൾ",
 };

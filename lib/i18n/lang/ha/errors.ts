@@ -472,4 +472,6 @@ export const ha: Translation<typeof en> = {
   "auth.birthDateNeeded": "Shigar da ranar haihuwarka don ƙirƙirar asusu.",
   "auth.tooYoung": "Dole ne shekarunka su kai 13 ko fiye don amfani da Parley.",
   "groups.slowMode": "Yanayin jinkiri yana kunne. Jira kaɗan kafin ka aika wani saƙo.",
+  "schedule.tooManyRepeats": "Za ka iya samun saƙonni masu maimaituwa har {count}. Fara tsayar da ɗaya.",
+  "calls.answeredElsewhere": "Ka amsa wannan kiran a wata na’ura.",
 };

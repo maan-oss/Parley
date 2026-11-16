@@ -598,4 +598,6 @@ export const si: Translation<typeof en> = {
   "native.ongoingVoice": "පවතින හඬ ඇමතුම",
   "native.ongoingVideo": "පවතින වීඩියෝ ඇමතුම",
   "native.channel": "පවතින ඇමතුම්",
+  "mini.elsewhere": "වෙනත් උපාංගයක",
+  "mini.elsewhereLabel": "වෙනත් උපාංගයක {name} සමඟ ඇමතුම",
 };

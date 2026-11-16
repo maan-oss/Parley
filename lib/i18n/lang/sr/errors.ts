@@ -481,4 +481,6 @@ export const sr: Translation<typeof en> = {
   "auth.birthDateNeeded": "Unesite datum rođenja da biste napravili nalog.",
   "auth.tooYoung": "Morate imati najmanje 13 godina da biste koristili Parley.",
   "groups.slowMode": "Spori režim je uključen. Sačekajte trenutak pre slanja sledeće poruke.",
+  "schedule.tooManyRepeats": "Можете имати до {count} порука које се понављају. Прво зауставите једну.",
+  "calls.answeredElsewhere": "Одговорили сте на овај позив на другом уређају.",
 };

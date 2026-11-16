@@ -598,4 +598,6 @@ export const hi: Translation<typeof en> = {
   "native.ongoingVoice": "चल रही वॉइस कॉल",
   "native.ongoingVideo": "चल रही वीडियो कॉल",
   "native.channel": "चल रही कॉल",
+  "mini.elsewhere": "दूसरे डिवाइस पर",
+  "mini.elsewhereLabel": "दूसरे डिवाइस पर {name} के साथ कॉल",
 };

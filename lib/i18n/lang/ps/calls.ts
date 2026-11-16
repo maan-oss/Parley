@@ -598,4 +598,6 @@ export const ps: Translation<typeof en> = {
   "native.ongoingVoice": "روان غږیز زنګ",
   "native.ongoingVideo": "روان ویډیو زنګ",
   "native.channel": "روان زنګونه",
+  "mini.elsewhere": "په بله وسیله",
+  "mini.elsewhereLabel": "له {name} سره زنګ په بله وسیله",
 };

@@ -626,4 +626,6 @@ export const sl: Translation<typeof en> = {
   "native.ongoingVoice": "Glasovni klic v teku",
   "native.ongoingVideo": "Videoklic v teku",
   "native.channel": "Klici v teku",
+  "mini.elsewhere": "V drugi napravi",
+  "mini.elsewhereLabel": "Klic z osebo {name} v drugi napravi",
 };

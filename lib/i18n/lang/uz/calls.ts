@@ -598,4 +598,6 @@ export const uz: Translation<typeof en> = {
   "native.ongoingVoice": "Davom etayotgan ovozli qo‘ng‘iroq",
   "native.ongoingVideo": "Davom etayotgan video qo‘ng‘iroq",
   "native.channel": "Davom etayotgan qo‘ng‘iroqlar",
+  "mini.elsewhere": "Boshqa qurilmada",
+  "mini.elsewhereLabel": "{name} bilan qo‘ng‘iroq boshqa qurilmada",
 };

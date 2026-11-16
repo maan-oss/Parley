@@ -472,4 +472,6 @@ export const sw: Translation<typeof en> = {
   "auth.birthDateNeeded": "Weka tarehe yako ya kuzaliwa ili kuunda akaunti.",
   "auth.tooYoung": "Lazima uwe na umri wa miaka 13 au zaidi ili kutumia Parley.",
   "groups.slowMode": "Hali ya polepole imewashwa. Subiri kidogo kabla ya kutuma ujumbe mwingine.",
+  "schedule.tooManyRepeats": "Unaweza kuwa na hadi ujumbe {count} unaojirudia. Simamisha mmoja kwanza.",
+  "calls.answeredElsewhere": "Ulijibu simu hii kwenye kifaa kingine.",
 };

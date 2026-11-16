@@ -472,4 +472,6 @@ export const et: Translation<typeof en> = {
   "auth.birthDateNeeded": "Konto loomiseks sisestage oma sünnikuupäev.",
   "auth.tooYoung": "Parley kasutamiseks pead olema vähemalt 13-aastane.",
   "groups.slowMode": "Aeglane režiim on sees. Oota natuke, enne kui saadad järgmise sõnumi.",
+  "schedule.tooManyRepeats": "Sul võib olla kuni {count} korduvat sõnumit. Lõpeta enne üks.",
+  "calls.answeredElsewhere": "Vastasid sellele kõnele teises seadmes.",
 };

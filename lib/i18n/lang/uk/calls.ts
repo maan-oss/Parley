@@ -634,4 +634,6 @@ export const uk: Translation<typeof en> = {
   "native.ongoingVoice": "Поточний голосовий дзвінок",
   "native.ongoingVideo": "Поточний відеодзвінок",
   "native.channel": "Поточні дзвінки",
+  "mini.elsewhere": "На іншому пристрої",
+  "mini.elsewhereLabel": "Дзвінок з {name} на іншому пристрої",
 };

@@ -64,10 +64,11 @@ export function IncomingGroupCall() {
 }
 
 // The bar of a one-to-one call going on while the person is elsewhere in Parley. It also keeps the call's sound playing.
+// It also offers Join here for a call the person is in on another tab or device (call transfer).
 export function CallMini() {
   const call = useCallView();
   useEffect(() => whenIdle(loadMini), []);
-  return useLatch(call.phase === "outgoing" || call.phase === "connecting" || call.phase === "active") ? <Mini /> : null;
+  return useLatch(call.phase === "outgoing" || call.phase === "connecting" || call.phase === "active" || !!call.elsewhere) ? <Mini /> : null;
 }
 
 // A phone's call alerts, where the device can buzz: a short one when the person you called picks up, and two when a call

@@ -472,4 +472,6 @@ export const ps: Translation<typeof en> = {
   "auth.birthDateNeeded": "د حساب جوړولو لپاره خپله د زیږون نیټه ولیکئ.",
   "auth.tooYoung": "د Parley کارولو لپاره باید ستاسو عمر 13 کاله یا ډېر وي.",
   "groups.slowMode": "ورو حالت فعال دی. مخکې له دې چې بل پیغام واستوئ، لږ انتظار وکړئ.",
+  "schedule.tooManyRepeats": "تاسو تر {count} پورې تکراري پیغامونه لرلی شئ. لومړی یو ودروئ.",
+  "calls.answeredElsewhere": "تاسو دې زنګ ته په بله وسیله ځواب ورکړ.",
 };

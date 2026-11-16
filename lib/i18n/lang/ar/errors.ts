@@ -496,4 +496,6 @@ export const ar: Translation<typeof en> = {
   "auth.birthDateNeeded": "أدخل تاريخ ميلادك لإنشاء حساب.",
   "auth.tooYoung": "يجب أن يكون عمرك 13 عامًا أو أكثر لاستخدام Parley.",
   "groups.slowMode": "الوضع البطيء مفعّل. انتظر لحظة قبل إرسال رسالة أخرى.",
+  "schedule.tooManyRepeats": "يمكنك إضافة ما يصل إلى {count} من الرسائل المتكررة. أوقف واحدة أولًا.",
+  "calls.answeredElsewhere": "لقد أجبت عن هذه المكالمة على جهاز آخر.",
 };

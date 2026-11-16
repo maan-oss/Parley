@@ -620,4 +620,6 @@ export const be: Translation<typeof en> = {
   "native.ongoingVoice": "Ідзе галасавы выклік",
   "native.ongoingVideo": "Ідзе відэавыклік",
   "native.channel": "Бягучыя выклікі",
+  "mini.elsewhere": "На іншай прыладзе",
+  "mini.elsewhereLabel": "Выклік з {name} на іншай прыладзе",
 };

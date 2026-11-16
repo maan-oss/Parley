@@ -602,4 +602,6 @@ export const ptPT: Translation<typeof en> = {
   "native.ongoingVoice": "Chamada de voz em curso",
   "native.ongoingVideo": "Videochamada em curso",
   "native.channel": "Chamadas em curso",
+  "mini.elsewhere": "Noutro dispositivo",
+  "mini.elsewhereLabel": "Chamada com {name} noutro dispositivo",
 };

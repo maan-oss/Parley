@@ -472,4 +472,6 @@ export const de: Translation<typeof en> = {
   "auth.birthDateNeeded": "Gib dein Geburtsdatum ein, um ein Konto zu erstellen.",
   "auth.tooYoung": "Parley kann erst ab 13 Jahren genutzt werden.",
   "groups.slowMode": "Langsamer Modus ist an. Warte kurz, bevor du eine weitere Nachricht sendest.",
+  "schedule.tooManyRepeats": "Du kannst bis zu {count} wiederholte Nachrichten haben. Beende zuerst eine.",
+  "calls.answeredElsewhere": "Du hast diesen Anruf auf einem anderen Gerät angenommen.",
 };

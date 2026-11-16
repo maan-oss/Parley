@@ -598,4 +598,6 @@ export const fil: Translation<typeof en> = {
   "native.ongoingVoice": "Kasalukuyang voice call",
   "native.ongoingVideo": "Kasalukuyang video call",
   "native.channel": "Mga kasalukuyang tawag",
+  "mini.elsewhere": "Sa ibang device",
+  "mini.elsewhereLabel": "Tawag kay {name} sa ibang device",
 };

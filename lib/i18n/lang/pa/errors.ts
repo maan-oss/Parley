@@ -472,4 +472,6 @@ export const pa: Translation<typeof en> = {
   "auth.birthDateNeeded": "ਖਾਤਾ ਬਣਾਉਣ ਲਈ ਆਪਣੀ ਜਨਮ ਮਿਤੀ ਦਾਖ਼ਲ ਕਰੋ।",
   "auth.tooYoung": "Parley ਵਰਤਣ ਲਈ ਤੁਹਾਡੀ ਉਮਰ 13 ਸਾਲ ਜਾਂ ਇਸ ਤੋਂ ਵੱਧ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ।",
   "groups.slowMode": "ਹੌਲੀ ਮੋਡ ਚਾਲੂ ਹੈ। ਅਗਲਾ ਸੁਨੇਹਾ ਭੇਜਣ ਤੋਂ ਪਹਿਲਾਂ ਥੋੜ੍ਹਾ ਇੰਤਜ਼ਾਰ ਕਰੋ।",
+  "schedule.tooManyRepeats": "ਤੁਹਾਡੇ ਵੱਧ ਤੋਂ ਵੱਧ {count} ਦੁਹਰਾਏ ਜਾਣ ਵਾਲੇ ਸੁਨੇਹੇ ਹੋ ਸਕਦੇ ਹਨ। ਪਹਿਲਾਂ ਇੱਕ ਰੋਕੋ।",
+  "calls.answeredElsewhere": "ਤੁਸੀਂ ਇਹ ਕਾਲ ਕਿਸੇ ਹੋਰ ਡਿਵਾਈਸ 'ਤੇ ਚੁੱਕੀ।",
 };

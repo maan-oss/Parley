@@ -9,6 +9,7 @@ import { VideoGlyph as Video } from "./call-glyphs";
 import { cn } from "@/lib/cn";
 import { hueGradient } from "@/lib/hues";
 import { isWhenOnline, WHEN_ONLINE } from "@/lib/when-online";
+import { REPEATS, type Repeat } from "@/lib/repeat";
 import { playAppSound } from "./tones";
 import type { Translate } from "@/lib/i18n";
 import type { CallMedia, Id, ScheduledCall, State } from "@/lib/types";
@@ -489,7 +490,7 @@ function clockStyle(locale: string) {
 
 /** Books the composer's words to go later. Quick picks first, then the date and the time, each in a picker of the
  *  app's own: a month calendar, and wheels for the hour and minute. The words show at the top, as they will go. */
-export function ScheduleMessageSheet({ open, words, online = false, onClose, onSchedule }: { open: boolean; words: string; online?: boolean; onClose: () => void; onSchedule: (sendAt: number) => Promise<boolean> }) {
+export function ScheduleMessageSheet({ open, words, online = false, onClose, onSchedule }: { open: boolean; words: string; online?: boolean; onClose: () => void; onSchedule: (sendAt: number, repeat?: Repeat) => Promise<boolean> }) {
   const t = useI18n().t;
   return (
     <Sheet open={open} onClose={onClose} title={t("thread.schedule.title")}>
@@ -499,7 +500,10 @@ export function ScheduleMessageSheet({ open, words, online = false, onClose, onS
 }
 
 // `online`: offer "When online" (lib/when-online.ts), which sends as soon as the other person is online rather than at a time.
-function ScheduleMessageForm({ words, online, onDone, onSchedule }: { words: string; online: boolean; onDone: () => void; onSchedule: (sendAt: number) => Promise<boolean> }) {
+// The words for each repeat (lib/repeat.ts), "Never" first.
+export const REPEAT_KEY = { daily: "thread.schedule.repeatDaily", weekly: "thread.schedule.repeatWeekly", monthly: "thread.schedule.repeatMonthly", yearly: "thread.schedule.repeatYearly" } as const;
+
+function ScheduleMessageForm({ words, online, onDone, onSchedule }: { words: string; online: boolean; onDone: () => void; onSchedule: (sendAt: number, repeat?: Repeat) => Promise<boolean> }) {
   const { t, locale, format } = useI18n();
   const liveNow = useNow(15_000);
   const [opened] = useState(() => Date.now());
@@ -508,6 +512,8 @@ function ScheduleMessageForm({ words, online, onDone, onSchedule }: { words: str
   const [at, setAt] = useState(() => Math.ceil((opened + 60 * MIN) / (5 * MIN)) * 5 * MIN);
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState(false);
+  // Repeat: off, or every day, week, month or year from the time picked. "When online" doesn't repeat.
+  const [repeat, setRepeat] = useState<Repeat | null>(null);
   const waiting = isWhenOnline(at);
   const tooSoon = !waiting && at < now + MIN;
   const tooFar = !waiting && at > now + YEAR;
@@ -532,7 +538,7 @@ function ScheduleMessageForm({ words, online, onDone, onSchedule }: { words: str
     }
     setBusy(true);
     // A request that can't reach the server counts as not booked, so the sheet is usable again.
-    const booked = await onSchedule(at).catch(() => false);
+    const booked = await onSchedule(at, waiting ? undefined : (repeat ?? undefined)).catch(() => false);
     setBusy(false);
     if (booked) {
       playAppSound("success");
@@ -573,6 +579,27 @@ function ScheduleMessageForm({ words, online, onDone, onSchedule }: { words: str
         </div>
 
         {!waiting && <DateTimeCard value={at} min={now} max={now + YEAR} onChange={choose} />}
+
+        {!waiting && (
+          <div role="group" aria-labelledby="schedule-repeat" className="flex flex-col gap-2">
+            <p id="schedule-repeat" className="px-1 text-[12.5px] font-medium text-muted-foreground">{t("thread.schedule.repeat")}</p>
+            <div className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 md:-mx-6 md:px-6">
+              {([null, ...REPEATS] as (Repeat | null)[]).map((r) => (
+                <button
+                  key={r ?? "never"}
+                  type="button"
+                  aria-pressed={repeat === r}
+                  onClick={() => setRepeat(r)}
+                  data-repeat={r ?? "never"}
+                  className={cn("h-9 shrink-0 rounded-full px-3.5 text-[13.5px] font-medium transition-[background-color,color] duration-150", repeat === r ? "metal" : "glass hover:bg-foreground/[0.05]")}
+                >
+                  {r ? t(REPEAT_KEY[r]) : t("thread.schedule.repeatNever")}
+                </button>
+              ))}
+            </div>
+            {repeat && <p className="px-1 text-[12.5px] leading-snug text-muted-foreground">{t("thread.schedule.repeatNote")}</p>}
+          </div>
+        )}
 
       </div>
 

@@ -598,4 +598,6 @@ export const ha: Translation<typeof en> = {
   "native.ongoingVoice": "Kiran murya da ake yi",
   "native.ongoingVideo": "Kiran bidiyo da ake yi",
   "native.channel": "Kiraye-kirayen da ake yi",
+  "mini.elsewhere": "A wata na’ura",
+  "mini.elsewhereLabel": "Kira da {name} a wata na’ura",
 };

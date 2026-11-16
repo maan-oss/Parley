@@ -598,4 +598,6 @@ export const kn: Translation<typeof en> = {
   "native.ongoingVoice": "ನಡೆಯುತ್ತಿರುವ ಧ್ವನಿ ಕರೆ",
   "native.ongoingVideo": "ನಡೆಯುತ್ತಿರುವ ವೀಡಿಯೊ ಕರೆ",
   "native.channel": "ನಡೆಯುತ್ತಿರುವ ಕರೆಗಳು",
+  "mini.elsewhere": "ಬೇರೆ ಸಾಧನದಲ್ಲಿ",
+  "mini.elsewhereLabel": "ಬೇರೆ ಸಾಧನದಲ್ಲಿ {name} ಜೊತೆ ಕರೆ",
 };

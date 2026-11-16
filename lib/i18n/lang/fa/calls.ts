@@ -598,4 +598,6 @@ export const fa: Translation<typeof en> = {
   "native.ongoingVoice": "تماس صوتی در جریان",
   "native.ongoingVideo": "تماس تصویری در جریان",
   "native.channel": "تماس‌های در جریان",
+  "mini.elsewhere": "در دستگاه دیگر",
+  "mini.elsewhereLabel": "تماس با {name} در دستگاه دیگر",
 };

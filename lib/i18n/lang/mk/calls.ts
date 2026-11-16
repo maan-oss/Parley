@@ -598,4 +598,6 @@ export const mk: Translation<typeof en> = {
   "native.ongoingVoice": "Гласовен повик во тек",
   "native.ongoingVideo": "Видео повик во тек",
   "native.channel": "Повици во тек",
+  "mini.elsewhere": "На друг уред",
+  "mini.elsewhereLabel": "Повик со {name} на друг уред",
 };

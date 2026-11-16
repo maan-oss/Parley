@@ -472,4 +472,6 @@ export const sq: Translation<typeof en> = {
   "auth.birthDateNeeded": "Shkruani datën e lindjes për të krijuar një llogari.",
   "auth.tooYoung": "Duhet të jeni 13 vjeç ose më shumë për të përdorur Parley.",
   "groups.slowMode": "Modaliteti i ngadaltë është aktiv. Prisni pak përpara se të dërgoni një mesazh tjetër.",
+  "schedule.tooManyRepeats": "Mund të kesh deri në {count} mesazhe që përsëriten. Ndalo një fillimisht.",
+  "calls.answeredElsewhere": "Iu përgjigje kësaj thirrjeje në një pajisje tjetër.",
 };

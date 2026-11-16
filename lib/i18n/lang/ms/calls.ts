@@ -598,4 +598,6 @@ export const ms: Translation<typeof en> = {
   "native.ongoingVoice": "Panggilan suara sedang berlangsung",
   "native.ongoingVideo": "Panggilan video sedang berlangsung",
   "native.channel": "Panggilan sedang berlangsung",
+  "mini.elsewhere": "Pada peranti lain",
+  "mini.elsewhereLabel": "Panggilan dengan {name} pada peranti lain",
 };

@@ -598,4 +598,6 @@ export const bn: Translation<typeof en> = {
   "native.ongoingVoice": "চলমান ভয়েস কল",
   "native.ongoingVideo": "চলমান ভিডিও কল",
   "native.channel": "চলমান কল",
+  "mini.elsewhere": "অন্য ডিভাইসে",
+  "mini.elsewhereLabel": "অন্য ডিভাইসে {name}-এর সাথে কল",
 };

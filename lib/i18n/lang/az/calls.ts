@@ -598,4 +598,6 @@ export const az: Translation<typeof en> = {
   "native.ongoingVoice": "Davam edən səsli zəng",
   "native.ongoingVideo": "Davam edən video zəng",
   "native.channel": "Davam edən zənglər",
+  "mini.elsewhere": "Başqa cihazda",
+  "mini.elsewhereLabel": "{name} ilə zəng başqa cihazda",
 };

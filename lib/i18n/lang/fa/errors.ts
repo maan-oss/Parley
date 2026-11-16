@@ -472,4 +472,6 @@ export const fa: Translation<typeof en> = {
   "auth.birthDateNeeded": "برای ساخت حساب، تاریخ تولد خود را وارد کنید.",
   "auth.tooYoung": "برای استفاده از Parley باید ۱۳ سال یا بیشتر داشته باشید.",
   "groups.slowMode": "حالت آهسته روشن است. پیش از ارسال پیام بعدی کمی صبر کنید.",
+  "schedule.tooManyRepeats": "حداکثر {count} پیام تکراری می‌توانید داشته باشید. اول یکی را متوقف کنید.",
+  "calls.answeredElsewhere": "این تماس را در دستگاه دیگری پاسخ دادید.",
 };

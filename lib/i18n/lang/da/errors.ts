@@ -472,4 +472,6 @@ export const da: Translation<typeof en> = {
   "auth.birthDateNeeded": "Indtast din fødselsdato for at oprette en konto.",
   "auth.tooYoung": "Du skal være mindst 13 år for at bruge Parley.",
   "groups.slowMode": "Langsom tilstand er slået til. Vent et øjeblik, før du sender en ny besked.",
+  "schedule.tooManyRepeats": "Du kan have op til {count} gentagne beskeder. Stop én først.",
+  "calls.answeredElsewhere": "Du besvarede opkaldet på en anden enhed.",
 };

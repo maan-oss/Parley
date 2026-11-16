@@ -612,4 +612,6 @@ export const hr: Translation<typeof en> = {
   "native.ongoingVoice": "Glasovni poziv u tijeku",
   "native.ongoingVideo": "Video poziv u tijeku",
   "native.channel": "Pozivi u tijeku",
+  "mini.elsewhere": "Na drugom uređaju",
+  "mini.elsewhereLabel": "Poziv s osobom {name} na drugom uređaju",
 };

@@ -604,4 +604,6 @@ export const lv: Translation<typeof en> = {
   "native.ongoingVoice": "Notiekošs balss zvans",
   "native.ongoingVideo": "Notiekošs video zvans",
   "native.channel": "Notiekoši zvani",
+  "mini.elsewhere": "Citā ierīcē",
+  "mini.elsewhereLabel": "Zvans ar {name} citā ierīcē",
 };

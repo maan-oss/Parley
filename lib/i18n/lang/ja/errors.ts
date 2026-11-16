@@ -472,4 +472,6 @@ export const ja: Translation<typeof en> = {
   "auth.birthDateNeeded": "アカウントを作成するには生年月日を入力してください。",
   "auth.tooYoung": "Parley を利用するには13歳以上である必要があります。",
   "groups.slowMode": "スローモードが有効です。次のメッセージを送るまで少し待ってください。",
+  "schedule.tooManyRepeats": "繰り返しメッセージは {count} 件までです。先に 1 件停止してください。",
+  "calls.answeredElsewhere": "この通話には別のデバイスで応答しました。",
 };

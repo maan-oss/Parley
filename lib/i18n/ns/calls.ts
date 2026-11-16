@@ -611,4 +611,6 @@ export const en = {
   "native.ongoingVoice": "Ongoing voice call",
   "native.ongoingVideo": "Ongoing video call",
   "native.channel": "Ongoing calls",
+  "mini.elsewhere": "On another device",
+  "mini.elsewhereLabel": "Call with {name} on another device",
 } satisfies Messages;

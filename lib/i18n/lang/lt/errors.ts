@@ -479,4 +479,6 @@ export const lt: Translation<typeof en> = {
   "auth.birthDateNeeded": "Įveskite gimimo datą, kad sukurtumėte paskyrą.",
   "auth.tooYoung": "Kad galėtumėte naudotis Parley, jums turi būti bent 13 metų.",
   "groups.slowMode": "Lėtasis režimas įjungtas. Palaukite šiek tiek prieš siųsdami kitą žinutę.",
+  "schedule.tooManyRepeats": "Galite turėti iki {count} kartojamų žinučių. Pirmiausia sustabdykite vieną.",
+  "calls.answeredElsewhere": "Į šį skambutį atsiliepėte kitame įrenginyje.",
 };

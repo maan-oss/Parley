@@ -598,4 +598,6 @@ export const ta: Translation<typeof en> = {
   "native.ongoingVoice": "நடப்பு குரல் அழைப்பு",
   "native.ongoingVideo": "நடப்பு வீடியோ அழைப்பு",
   "native.channel": "நடப்பு அழைப்புகள்",
+  "mini.elsewhere": "வேறொரு சாதனத்தில்",
+  "mini.elsewhereLabel": "வேறொரு சாதனத்தில் {name} உடன் அழைப்பு",
 };

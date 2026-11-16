@@ -602,4 +602,6 @@ export const ca: Translation<typeof en> = {
   "native.ongoingVoice": "Trucada de veu en curs",
   "native.ongoingVideo": "Videotrucada en curs",
   "native.channel": "Trucades en curs",
+  "mini.elsewhere": "En un altre dispositiu",
+  "mini.elsewhereLabel": "Trucada amb {name} en un altre dispositiu",
 };

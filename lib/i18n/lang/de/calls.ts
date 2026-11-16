@@ -598,4 +598,6 @@ export const de: Translation<typeof en> = {
   "native.ongoingVoice": "Laufender Sprachanruf",
   "native.ongoingVideo": "Laufender Videoanruf",
   "native.channel": "Laufende Anrufe",
+  "mini.elsewhere": "Auf einem anderen Gerät",
+  "mini.elsewhereLabel": "Anruf mit {name} auf einem anderen Gerät",
 };

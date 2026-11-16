@@ -598,4 +598,6 @@ export const bg: Translation<typeof en> = {
   "native.ongoingVoice": "Текущо гласово обаждане",
   "native.ongoingVideo": "Текущо видеообаждане",
   "native.channel": "Текущи обаждания",
+  "mini.elsewhere": "На друго устройство",
+  "mini.elsewhereLabel": "Обаждане с {name} на друго устройство",
 };

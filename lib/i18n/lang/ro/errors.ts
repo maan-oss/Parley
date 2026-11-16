@@ -481,4 +481,6 @@ export const ro: Translation<typeof en> = {
   "auth.birthDateNeeded": "Introduceți data nașterii pentru a crea un cont.",
   "auth.tooYoung": "Trebuie să ai cel puțin 13 ani ca să folosești Parley.",
   "groups.slowMode": "Modul lent este activat. Așteptați puțin înainte de a trimite un alt mesaj.",
+  "schedule.tooManyRepeats": "Poți avea până la {count} mesaje repetate. Oprește mai întâi unul.",
+  "calls.answeredElsewhere": "Ai răspuns la acest apel pe alt dispozitiv.",
 };

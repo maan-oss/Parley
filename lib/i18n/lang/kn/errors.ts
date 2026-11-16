@@ -472,4 +472,6 @@ export const kn: Translation<typeof en> = {
   "auth.birthDateNeeded": "ಖಾತೆ ರಚಿಸಲು ನಿಮ್ಮ ಜನ್ಮ ದಿನಾಂಕವನ್ನು ನಮೂದಿಸಿ.",
   "auth.tooYoung": "Parley ಬಳಸಲು ನಿಮಗೆ 13 ವರ್ಷ ಅಥವಾ ಹೆಚ್ಚು ವಯಸ್ಸಾಗಿರಬೇಕು.",
   "groups.slowMode": "ನಿಧಾನ ಮೋಡ್ ಆನ್ ಆಗಿದೆ. ಮುಂದಿನ ಸಂದೇಶ ಕಳುಹಿಸುವ ಮೊದಲು ಸ್ವಲ್ಪ ಕಾಯಿರಿ.",
+  "schedule.tooManyRepeats": "ನೀವು ಗರಿಷ್ಠ {count} ಪುನರಾವರ್ತಿತ ಸಂದೇಶಗಳನ್ನು ಹೊಂದಬಹುದು. ಮೊದಲು ಒಂದನ್ನು ನಿಲ್ಲಿಸಿ.",
+  "calls.answeredElsewhere": "ನೀವು ಈ ಕರೆಗೆ ಬೇರೆ ಸಾಧನದಲ್ಲಿ ಉತ್ತರಿಸಿದ್ದೀರಿ.",
 };

@@ -804,6 +804,21 @@ export const SCHEMA = `
   CREATE INDEX IF NOT EXISTS scheduled_messages_user ON scheduled_messages(user_id, chat_id);
   -- A machine that is sending a scheduled message holds it until this time, so no other machine sends it too.
   ALTER TABLE scheduled_messages ADD COLUMN IF NOT EXISTS claimed_until BIGINT;
+  -- A repeating message (lib/repeat.ts): its rule and first time, and the latest time sealed so far. Its times wait in
+  -- scheduled_messages, each sealed on its own by the device that booked it, which seals more as they go (series).
+  CREATE TABLE IF NOT EXISTS scheduled_series (
+    id TEXT PRIMARY KEY,
+    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    chat_id TEXT NOT NULL,
+    repeat TEXT NOT NULL,
+    anchor_at BIGINT NOT NULL,
+    last_at BIGINT NOT NULL,
+    last_message_id TEXT NOT NULL,
+    created_at BIGINT NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS scheduled_series_user ON scheduled_series(user_id);
+  ALTER TABLE scheduled_messages ADD COLUMN IF NOT EXISTS series TEXT;
+  CREATE INDEX IF NOT EXISTS scheduled_messages_series ON scheduled_messages(series) WHERE series IS NOT NULL;
 
   -- Scheduled-call reminders already sent, one row each, so one machine sends each reminder.
   CREATE TABLE IF NOT EXISTS call_reminders (key TEXT PRIMARY KEY, sent_at BIGINT NOT NULL);

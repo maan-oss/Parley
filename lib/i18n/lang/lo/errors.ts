@@ -472,4 +472,6 @@ export const lo: Translation<typeof en> = {
   "auth.birthDateNeeded": "ໃສ່ວັນເດືອນປີເກີດຂອງທ່ານເພື່ອສ້າງບັນຊີ.",
   "auth.tooYoung": "ທ່ານຕ້ອງມີອາຍຸ 13 ປີຂຶ້ນໄປຈຶ່ງຈະໃຊ້ Parley ໄດ້.",
   "groups.slowMode": "ໂໝດຊ້າເປີດຢູ່. ລໍຖ້າສັກໜ້ອຍກ່ອນສົ່ງຂໍ້ຄວາມຕໍ່ໄປ.",
+  "schedule.tooManyRepeats": "ທ່ານມີຂໍ້ຄວາມທີ່ເຮັດຊ້ຳໄດ້ສູງສຸດ {count} ອັນ. ຢຸດອັນໜຶ່ງກ່ອນ.",
+  "calls.answeredElsewhere": "ທ່ານໄດ້ຮັບສາຍນີ້ໃນອຸປະກອນອື່ນ.",
 };

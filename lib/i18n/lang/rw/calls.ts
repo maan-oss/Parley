@@ -598,4 +598,6 @@ export const rw: Translation<typeof en> = {
   "native.ongoingVoice": "Ihamagarwa ry’amajwi rirakomeje",
   "native.ongoingVideo": "Ihamagarwa rya video rirakomeje",
   "native.channel": "Amahamagarwa akomeje",
+  "mini.elsewhere": "Ku kindi gikoresho",
+  "mini.elsewhereLabel": "Guhamagara {name} ku kindi gikoresho",
 };

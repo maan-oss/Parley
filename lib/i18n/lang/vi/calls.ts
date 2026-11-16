@@ -598,4 +598,6 @@ export const vi: Translation<typeof en> = {
   "native.ongoingVoice": "Cuộc gọi thoại đang diễn ra",
   "native.ongoingVideo": "Cuộc gọi video đang diễn ra",
   "native.channel": "Cuộc gọi đang diễn ra",
+  "mini.elsewhere": "Trên thiết bị khác",
+  "mini.elsewhereLabel": "Cuộc gọi với {name} trên thiết bị khác",
 };

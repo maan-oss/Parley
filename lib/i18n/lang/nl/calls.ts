@@ -598,4 +598,6 @@ export const nl: Translation<typeof en> = {
   "native.ongoingVoice": "Lopende spraakoproep",
   "native.ongoingVideo": "Lopende videooproep",
   "native.channel": "Lopende oproepen",
+  "mini.elsewhere": "Op een ander apparaat",
+  "mini.elsewhereLabel": "Gesprek met {name} op een ander apparaat",
 };

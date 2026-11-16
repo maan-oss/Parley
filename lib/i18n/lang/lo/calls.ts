@@ -598,4 +598,6 @@ export const lo: Translation<typeof en> = {
   "native.ongoingVoice": "ການໂທດ້ວຍສຽງທີ່ກຳລັງດຳເນີນຢູ່",
   "native.ongoingVideo": "ການໂທວິດີໂອທີ່ກຳລັງດຳເນີນຢູ່",
   "native.channel": "ການໂທທີ່ກຳລັງດຳເນີນຢູ່",
+  "mini.elsewhere": "ໃນອຸປະກອນອື່ນ",
+  "mini.elsewhereLabel": "ໂທກັບ {name} ໃນອຸປະກອນອື່ນ",
 };

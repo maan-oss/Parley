@@ -598,4 +598,6 @@ export const pa: Translation<typeof en> = {
   "native.ongoingVoice": "ਜਾਰੀ ਵੌਇਸ ਕਾਲ",
   "native.ongoingVideo": "ਜਾਰੀ ਵੀਡੀਓ ਕਾਲ",
   "native.channel": "ਜਾਰੀ ਕਾਲਾਂ",
+  "mini.elsewhere": "ਕਿਸੇ ਹੋਰ ਡਿਵਾਈਸ 'ਤੇ",
+  "mini.elsewhereLabel": "ਕਿਸੇ ਹੋਰ ਡਿਵਾਈਸ 'ਤੇ {name} ਨਾਲ ਕਾਲ",
 };

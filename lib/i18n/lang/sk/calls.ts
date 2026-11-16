@@ -616,4 +616,6 @@ export const sk: Translation<typeof en> = {
   "native.ongoingVoice": "Prebiehajúci hlasový hovor",
   "native.ongoingVideo": "Prebiehajúci video hovor",
   "native.channel": "Prebiehajúce hovory",
+  "mini.elsewhere": "Na inom zariadení",
+  "mini.elsewhereLabel": "Hovor s {name} na inom zariadení",
 };

@@ -598,4 +598,6 @@ export const af: Translation<typeof en> = {
   "native.ongoingVoice": "Stemoproep aan die gang",
   "native.ongoingVideo": "Video-oproep aan die gang",
   "native.channel": "Oproepe aan die gang",
+  "mini.elsewhere": "Op ’n ander toestel",
+  "mini.elsewhereLabel": "Oproep met {name} op ’n ander toestel",
 };

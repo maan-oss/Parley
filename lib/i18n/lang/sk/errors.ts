@@ -480,4 +480,6 @@ export const sk: Translation<typeof en> = {
   "auth.birthDateNeeded": "Na vytvorenie účtu zadajte dátum narodenia.",
   "auth.tooYoung": "Na používanie Parley musíte mať aspoň 13 rokov.",
   "groups.slowMode": "Pomalý režim je zapnutý. Pred odoslaním ďalšej správy chvíľu počkajte.",
+  "schedule.tooManyRepeats": "Môžete mať najviac {count} opakovaných správ. Najprv jednu zastavte.",
+  "calls.answeredElsewhere": "Tento hovor ste prijali na inom zariadení.",
 };

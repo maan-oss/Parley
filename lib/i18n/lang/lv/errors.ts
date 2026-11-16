@@ -480,4 +480,6 @@ export const lv: Translation<typeof en> = {
   "auth.birthDateNeeded": "Ievadiet dzimšanas datumu, lai izveidotu kontu.",
   "auth.tooYoung": "Parley var lietot tikai no 13 gadu vecuma.",
   "groups.slowMode": "Lēnais režīms ir ieslēgts. Uzgaidiet mirkli, pirms sūtāt nākamo ziņojumu.",
+  "schedule.tooManyRepeats": "Varat turēt līdz {count} atkārtotām ziņām. Vispirms apturiet vienu.",
+  "calls.answeredElsewhere": "Uz šo zvanu atbildējāt citā ierīcē.",
 };

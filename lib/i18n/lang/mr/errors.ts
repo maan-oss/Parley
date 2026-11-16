@@ -472,4 +472,6 @@ export const mr: Translation<typeof en> = {
   "auth.birthDateNeeded": "खाते तयार करण्यासाठी तुमची जन्मतारीख टाका.",
   "auth.tooYoung": "Parley वापरण्यासाठी तुमचे वय १३ वर्षे किंवा त्याहून अधिक असणे आवश्यक आहे.",
   "groups.slowMode": "संथ मोड चालू आहे. दुसरा संदेश पाठवण्यापूर्वी थोडा वेळ थांबा.",
+  "schedule.tooManyRepeats": "तुमच्याकडे जास्तीत जास्त {count} पुनरावृत्ती संदेश असू शकतात. आधी एक थांबवा.",
+  "calls.answeredElsewhere": "तुम्ही हा कॉल दुसऱ्या डिव्हाइसवर उचलला.",
 };

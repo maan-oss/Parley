@@ -472,4 +472,6 @@ export const af: Translation<typeof en> = {
   "auth.birthDateNeeded": "Voer jou geboortedatum in om ’n rekening te skep.",
   "auth.tooYoung": "Jy moet 13 of ouer wees om Parley te gebruik.",
   "groups.slowMode": "Stadige modus is aan. Wag ’n oomblik voordat jy nog ’n boodskap stuur.",
+  "schedule.tooManyRepeats": "Jy kan tot {count} herhalende boodskappe hê. Stop eers een.",
+  "calls.answeredElsewhere": "Jy het hierdie oproep op ’n ander toestel beantwoord.",
 };

@@ -620,4 +620,6 @@ export const cs: Translation<typeof en> = {
   "native.ongoingVoice": "Probíhající hlasový hovor",
   "native.ongoingVideo": "Probíhající videohovor",
   "native.channel": "Probíhající hovory",
+  "mini.elsewhere": "Na jiném zařízení",
+  "mini.elsewhereLabel": "Hovor s {name} na jiném zařízení",
 };

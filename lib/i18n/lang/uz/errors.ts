@@ -472,4 +472,6 @@ export const uz: Translation<typeof en> = {
   "auth.birthDateNeeded": "Hisob yaratish uchun tug‘ilgan sanangizni kiriting.",
   "auth.tooYoung": "Parley’dan foydalanish uchun kamida 13 yoshda bo‘lishingiz kerak.",
   "groups.slowMode": "Sekin rejim yoqilgan. Yana xabar yuborishdan oldin biroz kuting.",
+  "schedule.tooManyRepeats": "Ko‘pi bilan {count} ta takrorlanuvchi xabar bo‘lishi mumkin. Avval bittasini to‘xtating.",
+  "calls.answeredElsewhere": "Bu qo‘ng‘iroqqa boshqa qurilmada javob berdingiz.",
 };

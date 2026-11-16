@@ -472,4 +472,6 @@ export const rw: Translation<typeof en> = {
   "auth.birthDateNeeded": "Andika itariki y'amavuko yawe kugira ngo ukore konti.",
   "auth.tooYoung": "Ugomba kuba ufite imyaka 13 cyangwa irenga kugira ngo ukoreshe Parley.",
   "groups.slowMode": "Uburyo bwihuta buke burakora. Tegereza akanya mbere yo kohereza ubundi butumwa.",
+  "schedule.tooManyRepeats": "Ushobora kugira ubutumwa busubirwamo bugera kuri {count}. Banza uhagarike bumwe.",
+  "calls.answeredElsewhere": "Witabye iyi hamagara ku kindi gikoresho.",
 };

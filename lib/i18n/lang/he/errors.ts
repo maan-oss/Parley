@@ -472,4 +472,6 @@ export const he: Translation<typeof en> = {
   "auth.birthDateNeeded": "הזינו את תאריך הלידה שלכם כדי ליצור חשבון.",
   "auth.tooYoung": "גילך חייב להיות 13 ומעלה כדי להשתמש ב-Parley.",
   "groups.slowMode": "מצב איטי פעיל. המתן רגע לפני ששולחים הודעה נוספת.",
+  "schedule.tooManyRepeats": "אפשר להחזיק עד {count} הודעות חוזרות. יש להפסיק אחת קודם.",
+  "calls.answeredElsewhere": "ענית לשיחה הזו במכשיר אחר.",
 };

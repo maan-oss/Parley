@@ -31,7 +31,8 @@ import { EventSheet } from "./event-sheet";
 import { LocationSheet, warmLocation } from "./location-sheet";
 import { useTooltip } from "./tooltip";
 import { useEventReminder } from "./reminders";
-import { ScheduleMessageSheet } from "./schedule";
+import { REPEAT_KEY, ScheduleMessageSheet } from "./schedule";
+import type { Repeat } from "@/lib/repeat";
 import { DraftTranslateSheet } from "./draft-translate";
 import { ScheduledBar } from "./scheduled-bar";
 import { useSendGuard } from "./send-guard";
@@ -935,12 +936,12 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
   };
 
   // Books the box's words to go at sendAt, then clears the box. Resolves to whether the server took the message.
-  const scheduleLater = async (sendAt: number): Promise<boolean> => {
+  const scheduleLater = async (sendAt: number, repeat?: Repeat): Promise<boolean> => {
     const body = text.trim();
     if (!body) return false;
     let res: Awaited<ReturnType<typeof scheduleSend>>;
     try {
-      res = await scheduleSend(chat.id, withQuote({ kind: "text", body, meta: withAsk(mentionsFor(body)), replyToId: reply }), sendAt);
+      res = await scheduleSend(chat.id, withQuote({ kind: "text", body, meta: withAsk(mentionsFor(body)), replyToId: reply }), sendAt, repeat);
     } catch {
       toast(t("errors.sync.offline"));
       return false;
@@ -956,7 +957,8 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
     window.clearTimeout(draftTimer.current);
     if (chat.draft) act({ type: "chat", chatId: chat.id, patch: { draft: "" } });
     setBookings((n) => n + 1);
-    toast(t("thread.schedule.booked", { when: `${format.date(sendAt)}, ${format.clock(sendAt)}` }));
+    const when = `${format.date(sendAt)}, ${format.clock(sendAt)}`;
+    toast(repeat ? t("thread.schedule.bookedRepeat", { rule: t(REPEAT_KEY[repeat]), when }) : t("thread.schedule.booked", { when }));
     return true;
   };
 

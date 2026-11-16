@@ -634,4 +634,6 @@ export const pl: Translation<typeof en> = {
   "native.ongoingVoice": "Trwające połączenie głosowe",
   "native.ongoingVideo": "Trwające połączenie wideo",
   "native.channel": "Trwające połączenia",
+  "mini.elsewhere": "Na innym urządzeniu",
+  "mini.elsewhereLabel": "Połączenie z: {name} na innym urządzeniu",
 };

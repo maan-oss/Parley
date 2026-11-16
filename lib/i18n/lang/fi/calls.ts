@@ -598,4 +598,6 @@ export const fi: Translation<typeof en> = {
   "native.ongoingVoice": "Käynnissä oleva äänipuhelu",
   "native.ongoingVideo": "Käynnissä oleva videopuhelu",
   "native.channel": "Käynnissä olevat puhelut",
+  "mini.elsewhere": "Toisella laitteella",
+  "mini.elsewhereLabel": "Puhelu: {name} toisella laitteella",
 };

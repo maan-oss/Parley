@@ -598,4 +598,6 @@ export const zhTW: Translation<typeof en> = {
   "native.ongoingVoice": "語音通話進行中",
   "native.ongoingVideo": "視訊通話進行中",
   "native.channel": "進行中的通話",
+  "mini.elsewhere": "在另一部裝置上",
+  "mini.elsewhereLabel": "在另一部裝置上與 {name} 通話",
 };

@@ -1,19 +1,21 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { Clock3 } from "lucide-react";
-import { cancelScheduledMessage, listScheduled, sendScheduledMessageNow } from "@/app/actions";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Clock3, Repeat2 } from "lucide-react";
+import { cancelScheduledMessage, listScheduled, sendScheduledMessageNow, stopRepeating } from "@/app/actions";
 import { plainFor } from "@/lib/e2e/client";
 import { failure } from "@/lib/i18n/errors";
 import type { Scheduled } from "@/lib/server/scheduled";
 import type { Id } from "@/lib/types";
 import { isWhenOnline } from "@/lib/when-online";
-import { useApp } from "./provider";
+import { uid, useApp } from "./provider";
 import { useI18n } from "./i18n";
+import { REPEAT_KEY } from "./schedule";
 
 // The messages booked to go later in this chat, above the box. Each shows its words (read from this device, where they
-// were typed; another device shows a plain label), when it goes or why it couldn't, and Send now or Cancel. While
-// something is booked it reloads when the chat's messages change, since a booked message going out shows up as one.
+// were typed; another device shows a plain label), when it goes or why it couldn't, and Send now or Cancel. A repeating
+// message shows once, with its rule and next time, and Skip (that time) or Stop (all of it). While something is booked it
+// reloads when the chat's messages change, since a booked message going out shows up as one.
 export function ScheduledBar({ chatId, refreshKey }: { chatId: Id; refreshKey: number }) {
   const { state, toast } = useApp();
   const { t, format, errorText } = useI18n();
@@ -21,7 +23,27 @@ export function ScheduledBar({ chatId, refreshKey }: { chatId: Id; refreshKey: n
   const [words, setWords] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState<string | null>(null);
   const messages = state.messages[chatId];
-  const mine = useMemo(() => rows.filter((r) => r.chatId === chatId), [rows, chatId]);
+  // A repeating message's next time stands for it: the rest of its times wait behind it.
+  const mine = useMemo(() => {
+    const seen = new Set<string>();
+    return rows.filter((r) => {
+      if (r.chatId !== chatId) return false;
+      if (!r.series || r.failed) return true;
+      if (seen.has(r.series)) return false;
+      seen.add(r.series);
+      return true;
+    });
+  }, [rows, chatId]);
+  const stateRef = useRef(state);
+  useEffect(() => {
+    stateRef.current = state;
+  }, [state]);
+  // A repeating message here is sealed ahead again by this device, if it has the words (repeat-send.ts).
+  const repeating = mine.some((r) => r.series && !r.failed);
+  useEffect(() => {
+    if (!repeating) return;
+    void import("./repeat-send").then((m) => m.keepSeries(() => stateRef.current, uid)).catch(() => {});
+  }, [repeating]);
 
   // Loads when the chat opens and when the bar's own list changes. While something is booked it loads again when the
   // chat's messages change, since a booked message going out shows up as one. With nothing booked there is nothing to
@@ -82,6 +104,15 @@ export function ScheduledBar({ chatId, refreshKey }: { chatId: Id; refreshKey: n
     await load();
   };
 
+  const stop = async (series: string, id: string) => {
+    setBusy(id);
+    const res = await stopRepeating(series).catch(() => null);
+    setBusy(null);
+    if (!res) toast(t("errors.sync.offline"));
+    else if (!res.ok) toast(errorText(res));
+    await load();
+  };
+
   if (mine.length === 0) return null;
 
   return (
@@ -98,16 +129,34 @@ export function ScheduledBar({ chatId, refreshKey }: { chatId: Id; refreshKey: n
               <p dir="auto" className="truncate text-start text-[14px]">{words[r.messageId] ?? t("thread.schedule.hidden")}</p>
               {r.failed ? (
                 <p className="text-[12.5px] leading-snug text-destructive">{errorText(failure(r.failed))}</p>
+              ) : r.repeat ? (
+                <p suppressHydrationWarning className="flex min-w-0 items-center gap-1 text-[12.5px] text-muted-foreground" data-repeat-line>
+                  <Repeat2 size={13} strokeWidth={2} aria-hidden className="shrink-0" />
+                  <span className="truncate">{t("thread.schedule.repeatNext", { rule: t(REPEAT_KEY[r.repeat]), when: `${format.date(r.sendAt)}, ${format.clock(r.sendAt)}` })}</span>
+                </p>
               ) : (
                 <p suppressHydrationWarning className="text-[12.5px] text-muted-foreground">{isWhenOnline(r.sendAt) ? t("thread.schedule.actionOnline") : t("thread.schedule.sendsAt", { when: `${format.date(r.sendAt)}, ${format.clock(r.sendAt)}` })}</p>
               )}
             </div>
-            <button disabled={busy === r.id} onClick={() => sendNow(r.id)} className="hit-area relative h-8 shrink-0 rounded-full px-3 text-[13px] font-medium text-foreground transition-colors hover:bg-foreground/[0.07] disabled:opacity-50">
-              {t("thread.schedule.sendNow")}
-            </button>
-            <button disabled={busy === r.id} onClick={() => cancel(r.id)} className="hit-area relative h-8 shrink-0 rounded-full px-3 text-[13px] text-muted-foreground transition-colors hover:bg-foreground/[0.07] disabled:opacity-50">
-              {t("thread.schedule.cancel")}
-            </button>
+            {r.series && r.repeat && !r.failed ? (
+              <>
+                <button disabled={busy === r.id} onClick={() => cancel(r.id)} className="hit-area relative h-8 shrink-0 rounded-full px-3 text-[13px] font-medium text-foreground transition-colors hover:bg-foreground/[0.07] disabled:opacity-50">
+                  {t("thread.schedule.skip")}
+                </button>
+                <button disabled={busy === r.id} onClick={() => r.series && void stop(r.series, r.id)} className="hit-area relative h-8 shrink-0 rounded-full px-3 text-[13px] text-muted-foreground transition-colors hover:bg-foreground/[0.07] disabled:opacity-50">
+                  {t("thread.schedule.stop")}
+                </button>
+              </>
+            ) : (
+              <>
+                <button disabled={busy === r.id} onClick={() => sendNow(r.id)} className="hit-area relative h-8 shrink-0 rounded-full px-3 text-[13px] font-medium text-foreground transition-colors hover:bg-foreground/[0.07] disabled:opacity-50">
+                  {t("thread.schedule.sendNow")}
+                </button>
+                <button disabled={busy === r.id} onClick={() => cancel(r.id)} className="hit-area relative h-8 shrink-0 rounded-full px-3 text-[13px] text-muted-foreground transition-colors hover:bg-foreground/[0.07] disabled:opacity-50">
+                  {t("thread.schedule.cancel")}
+                </button>
+              </>
+            )}
           </li>
         ))}
       </ul>

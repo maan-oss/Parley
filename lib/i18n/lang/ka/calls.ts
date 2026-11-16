@@ -598,4 +598,6 @@ export const ka: Translation<typeof en> = {
   "native.ongoingVoice": "მიმდინარე ხმოვანი ზარი",
   "native.ongoingVideo": "მიმდინარე ვიდეოზარი",
   "native.channel": "მიმდინარე ზარები",
+  "mini.elsewhere": "სხვა მოწყობილობაზე",
+  "mini.elsewhereLabel": "ზარი {name}-თან სხვა მოწყობილობაზე",
 };

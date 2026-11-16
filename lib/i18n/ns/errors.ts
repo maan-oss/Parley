@@ -486,4 +486,6 @@ export const en = {
   "auth.birthDateNeeded": "Enter your date of birth to create an account.",
   "auth.tooYoung": "You must be 13 or over to use Parley.",
   "groups.slowMode": "Slow mode is on. Wait a moment before sending another message.",
+  "schedule.tooManyRepeats": "You can have up to {count} repeating messages. Stop one first.",
+  "calls.answeredElsewhere": "You answered this call on another device.",
 } satisfies Messages;

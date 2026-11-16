@@ -634,4 +634,6 @@ export const ru: Translation<typeof en> = {
   "native.ongoingVoice": "Текущий голосовой звонок",
   "native.ongoingVideo": "Текущий видеозвонок",
   "native.channel": "Текущие звонки",
+  "mini.elsewhere": "На другом устройстве",
+  "mini.elsewhereLabel": "Звонок с {name} на другом устройстве",
 };

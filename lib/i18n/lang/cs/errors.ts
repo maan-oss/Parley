@@ -481,4 +481,6 @@ export const cs: Translation<typeof en> = {
   "auth.birthDateNeeded": "Pro vytvoření účtu zadejte datum narození.",
   "auth.tooYoung": "Pro používání Parley vám musí být alespoň 13 let.",
   "groups.slowMode": "Pomalý režim je zapnutý. Před odesláním další zprávy chvíli počkejte.",
+  "schedule.tooManyRepeats": "Můžete mít nejvýše {count} opakovaných zpráv. Nejdřív jednu zastavte.",
+  "calls.answeredElsewhere": "Tento hovor jste přijali na jiném zařízení.",
 };

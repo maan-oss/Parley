@@ -15,7 +15,7 @@ import type { Chat, Id, Message, MessageKind, Meta, SettingsPatch, State, User }
 import { messagePreview } from "@/lib/preview";
 import { mentionsUser } from "@/lib/message-meta";
 import { isMuted } from "@/lib/mute";
-import { addToCall, admitAllWaiting, answerCall, answerJoinRequest, cancelJoinRequest, commit, lockCallRoom, fetchState, olderMessages, groupKey, groupSignal, groupMediaConnect, groupMediaConsume, groupMediaLayer, groupMediaProduce, groupRing, groupMediaRoom, groupMediaTransport, meetIncomingCount, groupState, hangUp, iceServers, joinCallLink, joinGroupCall, leaveGroupCall, placeCall, removeFromCall, scheduleMessage, screenReason, sealedMessages, setLinkApproval, signal, startGroupCall, activeAccount } from "@/app/actions";
+import { addToCall, admitAllWaiting, answerCall, moveCallHere, answerJoinRequest, cancelJoinRequest, commit, lockCallRoom, fetchState, olderMessages, groupKey, groupSignal, groupMediaConnect, groupMediaConsume, groupMediaLayer, groupMediaProduce, groupRing, groupMediaRoom, groupMediaTransport, meetIncomingCount, groupState, hangUp, iceServers, joinCallLink, joinGroupCall, leaveGroupCall, placeCall, removeFromCall, scheduleMessage, screenReason, sealedMessages, setLinkApproval, signal, startGroupCall, activeAccount } from "@/app/actions";
 import type { CallController, CallView } from "./call-controller";
 import type { GroupCallController, GroupView } from "./group-call-controller";
 import { EMPTY_CALL, EMPTY_GROUP } from "./call-idle";
@@ -26,6 +26,7 @@ import { AccountLanguage } from "./i18n";
 import { t, type Lang } from "@/lib/i18n";
 import { failure, type ErrorCode, type Failure } from "@/lib/i18n/errors";
 import { newReactionKey } from "@/lib/e2e/reactions";
+import type { Repeat } from "@/lib/repeat";
 import { isWhenOnline } from "@/lib/when-online";
 import { encryptsKind } from "@/lib/e2e/envelope";
 import { RESEAL_CODES, openFromKept, openMessage, openOps, openState, sealOp, findMessage, undoSealed } from "@/lib/e2e/flow";
@@ -250,7 +251,8 @@ interface AppContext {
   // Books a text to go at sendAt (lib/server/scheduled.ts). It isn't shown in the chat until it goes.
   // The booking's id comes back, so a booking made along with another (the notes of a booked status update) can be moved or
   // cancelled with it.
-  scheduleSend: (chatId: Id, input: SendInput, sendAt: number) => Promise<{ ok: true; id?: string } | Failure>;
+  // `repeat`: a repeating message (lib/repeat.ts), from sendAt on.
+  scheduleSend: (chatId: Id, input: SendInput, sendAt: number, repeat?: Repeat) => Promise<{ ok: true; id?: string } | Failure>;
   // What this person is doing in a chat: typing, recording a voice message, or neither (null).
   notifyTyping: (chatId: Id, kind: TypingKind | null) => void;
   toast: (text: string) => void;
@@ -396,7 +398,7 @@ const OPTIMISTIC = new Set<Op["type"]>([
   "unremind",
 ]);
 
-const CALLABLE_API = { placeCall, answerCall, hangUp, signal, iceServers, addToCall, screenReason, seal: sealCallSignal, open: openCallSignal };
+const CALLABLE_API = { placeCall, answerCall, moveCallHere, hangUp, signal, iceServers, addToCall, screenReason, seal: sealCallSignal, open: openCallSignal };
 // Settings the controllers are given before any call: kept for them without loading their code (call-lazy.ts).
 const QUIET_CALL = ["setRelayOnly", "setLessData", "applyEffects", "setAdmins"] as const;
 const GROUP_API = {
@@ -1873,11 +1875,13 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
   // Books a text to go at a later time. It is sealed here like any message, so the server keeps only the sealed copy,
   // and it joins the chat when it goes.
   const scheduleSend = useCallback(
-    async (chatId: Id, input: SendInput, sendAt: number): Promise<{ ok: true; id?: string } | Failure> => {
+    async (chatId: Id, input: SendInput, sendAt: number, repeat?: Repeat): Promise<{ ok: true; id?: string } | Failure> => {
       const current = stateRef.current;
       const target = current.chats.find((c) => c.id === chatId);
       if (!target || target.exited) return failure("chats.gone");
       if (input.kind !== "text") return failure("schedule.textOnly");
+      // Each time of a repeating message is sealed on its own, by code loaded only for it.
+      if (repeat && !isWhenOnline(sendAt)) return (await import("./repeat-send")).bookSeries(current, chatId, input, sendAt, repeat, uid);
       const message: Message = {
         id: uid(),
         chatId,

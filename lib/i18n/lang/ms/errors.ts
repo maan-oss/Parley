@@ -472,4 +472,6 @@ export const ms: Translation<typeof en> = {
   "auth.birthDateNeeded": "Masukkan tarikh lahir anda untuk membuat akaun.",
   "auth.tooYoung": "Anda mesti berumur 13 tahun ke atas untuk menggunakan Parley.",
   "groups.slowMode": "Mod perlahan dihidupkan. Tunggu sebentar sebelum menghantar mesej lain.",
+  "schedule.tooManyRepeats": "Anda boleh ada sehingga {count} mesej berulang. Hentikan satu dahulu.",
+  "calls.answeredElsewhere": "Anda menjawab panggilan ini pada peranti lain.",
 };
