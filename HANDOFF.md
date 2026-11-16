@@ -1,12 +1,12 @@
 # Parley: handoff
 
-Status at 7 November 2026; hosting plan revised 15 November 2026 (section 3). Branch `polish-pass`, committed locally, not pushed. Parley is not live.
+Status at 16 November 2026. Branch `polish-pass` on GitHub (`maan-oss/parley`, private), with the newest commits local until pushed. Parley is not live. The test-keys commit and the old branches are gone: only `main` and `polish-pass` remain.
 
 This file has two readers. Section 1 is the owner's list: what must be done, by you, before launch. Section 2 is for the engineer who picks the code up: what was verified, what is open, and how the system is laid out. The README covers setup, configuration and the limits in detail.
 
 ## 1. Owner: what you need to do
 
-Nothing here has been done for you. Creating accounts, entering payment details and making legal decisions have to be yours. Do them in this order.
+Nothing here has been done for you. Creating accounts, entering payment details and making legal decisions have to be yours. Do them in this order. The same list, with a link and the steps for each account and key, is the doc "Parley launch checklist: accounts, keys and steps" (https://claude.ai/artifact/DSibNdj7hUMi2iQmcDgPBR).
 
 ### Accounts and services
 
@@ -16,7 +16,7 @@ Nothing here has been done for you. Creating accounts, entering payment details 
 - [ ] **No managed database and no Redis at launch.** The database runs on the `db` machine (`deploy/db/postgres.sh`) and backs itself up to the `parley-db` bucket. Keep the backup passphrase it prints in your password manager: without it the backups can't be read. Redis comes with a second web server, not before.
 - [ ] **The archive key.** Make one (`openssl rand -hex 32`) and set `PARLEY_ARCHIVE_KEY` to it on every server before launch. Keep it in your password manager with the backup passphrase: old messages are sealed with it, and can't be read without it.
 - [ ] **Backblaze B2, later.** Not at launch. When R2's bill for files passes about $50 a month, create a private B2 bucket `parley-cold` and an application key for that bucket only, then set the `COLD_*` lines in `/etc/parley/parley.env` (section 3, item 4).
-- [ ] **Firebase (FCM).** A project for Android push, and a service account JSON. Keep the JSON in your password manager as well as the server.
+- [ ] **Firebase (FCM).** A project for Android push, and a service account JSON. Keep the JSON in your password manager as well as the server. Done 16 November 2026: project `parley-359ac` on the Parley Google account (support.parley@gmail.com), FCM v1 on, `android/app/google-services.json` in the repo (not a secret), and the service account key downloaded for the password manager. Left: put the key on the app server as `/etc/parley/fcm.json`.
 - [ ] **Apple.** A developer account, an APNs key (`.p8`), its key ID and your team ID. Keep an offline copy of the `.p8`; Apple will not show it again (from general knowledge, not checked).
 - [ ] **Google Play Console**, app `app.parley.messenger`. Create the upload keystore and keep it and its two passwords safe. Turn on Play App Signing. Fill in the data-safety form.
 - [ ] **Monitoring.** Sentry (free plan first; Team is $26 a month past 5,000 errors). Grafana Cloud (free tier). Better Stack (free tier, for uptime and the status page). Set Sentry to scrub message text: Parley's messages are end-to-end encrypted, and nothing readable should leave a device.
@@ -38,12 +38,6 @@ Nothing here has been done for you. Creating accounts, entering payment details 
 - [x] **SIM binding: existing users.** Decided 2026-11-07: nobody is signed out by the update. The one-time migration in `lib/server/db.ts` starts every existing session's clock at the update. Sessions from a phone keep 90 days, since the old rows cannot tell a phone's browser from the app; sessions from a computer get six hours from the update. Counsel to confirm the phone-browser case. Tell users before release.
 - [x] **SIM binding: missing SIM.** Decided 2026-11-07: a tied SIM may be out of the phone for one hour before the app covers itself (`SIM_GRACE_MS`, `components/parley/sim-gate.tsx`).
 
-### Security and history
-
-- [ ] **Test keys in git history.** The initial commit on the local branches (`2c8654a8`) includes test keys for the native-push tests: a Firebase service account JSON and an APNs `.p8`. They are not on `polish-pass` or `origin/main`. Tell the engineer whether they were ever real credentials. If they were, rotate them now.
-- [ ] **Local `main` and the other branches still contain that commit.** Do not push them until you decide: rewrite history to remove it, or keep it and rotate the keys.
-- [ ] **Old branches.** 45 other local branches (`main`, `next-security-upgrade`, `work/*`, and 37 `worktree-agent-*`) are not merged into `polish-pass`. Decide which to keep. Nothing has been deleted.
-
 ### Launch
 
 - [ ] The engineer runs the checks in section 2.3 on one staging VM first.
@@ -51,7 +45,7 @@ Nothing here has been done for you. Creating accounts, entering payment details 
 - [ ] **iPhone and iPad browser pane and layout (built on a Mac, never compiled here).** A link opened on the iPhone or iPad now shows in an in-app browser pane instead of Safari. The code is ios/App/App/ParleyBrowserPlugin.swift (a WKWebView placed over the pane's open space), registered in MainViewController.swift and added to ios/App/App.xcodeproj. The web side is components/parley/browser-pane.tsx and components/parley/chats-frame.tsx. No Mac or Xcode was available, so the Swift file has not been built. On a Mac: open ios/App in Xcode, build for an iPhone and an iPad simulator, and fix any compile error in ParleyBrowserPlugin.swift first. Then check on an iPad in landscape and portrait, and on an iPhone Duo (folded, open, and half-folded): a chat link shows the popup; Open slides the chat to the left over the list and brings the page in from the right, in 0.4 seconds on the same curve as the web side (the native slide is UIViewPropertyAnimator with UICubicTimingParameters, new in this change and not compiled); the close tile on the pane's start edge slides the page back (its panel glyph shows the chevron on hover or keyboard focus, and always on a touch screen, which has no hover; the chevron points right while the page is open, the way it folds on a click, and turns left as it closes, the way the page leaves, with a clear gap between the chevron and the line, and the line moves with the chevron, on the pane's 0.4-second curve; the owner should check on the iPad that the chevron reads as a control and turns as the page slides away; on a keyboard Esc does the same) and the chat slides back to the list, which keeps its width underneath, so its avatars never disappear; check that the chat's edge and the page's edge meet while they move, and that tapping the same link again while the page slides away brings it back; turning the device or folding and unfolding moves the page to fit. On an iPhone in portrait the page covers the chat. Check that a link to a phone number or an app store page leaves for the system, and that a page that opens a new window stays in the pane. The layout change: a window 744px wide and up that is 600px tall and up now shows the list beside the chat (it was 900px wide before). A desktop window in that size range changes too. Android is unchanged. The web cannot see an iPhone Duo's hinge: the pane works from the width and height of the window, so if the hinge crosses the page, the native side would need to read the fold (UIHingeInteraction or the reserved region), which is not done.
 - [ ] **Android SIM check: Play declaration.** The Android app, with `ParleySimPlugin.java` and every other plugin, now builds (16 November 2026: `npx cap sync android`, then `./gradlew assembleDebug` with SDK 36 and build-tools 36.0.0, no errors or warnings). Check whether Play asks for a declaration for `READ_PHONE_STATE`. If it does, make it.
 - [ ] **Android SIM check: test on phones.** Use a dual-SIM phone with the account's number on SIM 2, an eSIM-only phone, and a phone with no SIM. Check: the SIM choice appears on sign-up with an Indian number; the cover appears when the tied SIM is removed, within a minute or on return to the app; an account with a non-Indian number is never covered; refusing phone access shows the allow screen, and allowing it clears the screen. None of this runs in the e2e suite (section 2.7).
-- [ ] Merge `polish-pass` into `main` after you have reviewed it. Nothing is pushed yet.
+- [ ] Merge `polish-pass` into `main` after you have reviewed it.
 - [ ] Deploy to production. Then run `npm run test:e2e` against the live address using a throwaway database. Make a group call and a call link across two networks.
 
 ## 2. Engineer: state of the code
@@ -153,7 +147,7 @@ Ordered by risk.
 
 ### 2.6 Local artifacts (not in git)
 
-`data/` (about 2.8 GB of blobs and test media), `.next/` (the build) and `tsconfig.tsbuildinfo` are safe to delete. The app recreates them. `node_modules/` can stay.
+`data/` (blobs and test media), `.next/` (the build), `android/app/build/` (the debug APK) and `tsconfig.tsbuildinfo` are safe to delete. The app and the build recreate them. `node_modules/` can stay. Cleared on 16 November 2026: `data/`, the dev and build caches under `.next/`, and the old test screenshots and logs.
 
 ### 2.7 SIM binding and session lifetimes
 

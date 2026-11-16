@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "362256006759",
+    "project_id": "parley-359ac",
+    "storage_bucket": "parley-359ac.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:362256006759:android:421217d3ccf30de2685ec2",
+        "android_client_info": {
+          "package_name": "app.parley.messenger"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCIBp_lpwsI7ctdMfp6uJMbvGKCOlylucQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
