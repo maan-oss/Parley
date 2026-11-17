@@ -775,11 +775,33 @@ function partAdditionalData(idx, parts, size) {
   return aad;
 }
 
+// A decrypted file is served from Parley's own address, with the type its sender wrote into the message. A sender can write
+// any type, and a page of type text/html or image/svg+xml opened from here would run its script as Parley, with this
+// device's keys. So only types that draw as a picture, a video, a sound, a PDF or plain text keep theirs; anything else is
+// served as plain bytes to save, and no file served here may run script or load anything (the sandbox).
+const SAFE_TYPE = /^(image\/(png|jpeg|gif|webp|heic|heif|avif|bmp)|video\/[a-z0-9.+-]+|audio\/[a-z0-9.+-]+|application\/pdf|text\/plain)$/;
+function safeType(mime) {
+  const raw = typeof mime === "string" ? mime.trim() : "";
+  const base = raw.split(";")[0].trim().toLowerCase();
+  if (!SAFE_TYPE.test(base)) return "application/octet-stream";
+  // Its parameters (a voice note's codecs) only when they are plain.
+  return /^[\w.+\-/=;", ]*$/.test(raw) ? raw : base;
+}
+function fileHeaders(mime) {
+  const type = safeType(mime);
+  const inline = /^(image|video|audio)\//.test(type) || type === "application/pdf";
+  return {
+    "Content-Type": type,
+    "X-Content-Type-Options": "nosniff",
+    ...(inline ? {} : { "Content-Disposition": "attachment" }),
+    ...(type === "application/pdf" ? {} : { "Content-Security-Policy": "sandbox; default-src 'none'; img-src 'self' blob: data:; media-src 'self' blob:; style-src 'unsafe-inline'" }),
+  };
+}
+
 function mediaHeaders(mime) {
   return {
-    "Content-Type": mime,
+    ...fileHeaders(mime),
     "Cache-Control": "private, max-age=3600",
-    "X-Content-Type-Options": "nosniff",
     "Accept-Ranges": "bytes",
   };
 }
@@ -934,12 +956,7 @@ async function serveMedia(request, id, clientId) {
   }
   if (!entry) return new Response("Not found", { status: 404 });
   const total = entry.buffer.byteLength;
-  const common = {
-    "Content-Type": entry.mime,
-    "Cache-Control": "private, max-age=3600",
-    "X-Content-Type-Options": "nosniff",
-    "Accept-Ranges": "bytes",
-  };
+  const common = mediaHeaders(entry.mime);
   const span = spanOf(request.headers.get("range"), total);
   if (span === "unsatisfiable") return new Response(null, { status: 416, headers: { ...common, "Content-Range": `bytes */${total}` } });
   if (span.partial) {

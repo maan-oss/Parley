@@ -16,6 +16,10 @@
 	# Empty unless bootstrap.sh found a Cloudflare origin certificate (see HANDOFF.md, section 3).
 	@TLS@
 
+	# Browsers that have been here once never go to Parley over plain http again, so nobody on the network can strip the
+	# https off a later visit. A year; not for other names under the domain, and not on the browsers' preload list.
+	header Strict-Transport-Security "max-age=31536000"
+
 	# The live event stream: each event goes out the moment it is written, so it is never buffered or compressed.
 	handle /api/events* {
 		reverse_proxy 127.0.0.1:3000 {
