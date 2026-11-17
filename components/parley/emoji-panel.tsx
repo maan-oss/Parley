@@ -8,7 +8,7 @@ import { Clock3, Hand, Heart, Leaf, Lightbulb, Pizza, Plane, Search, Smile, Trop
 import { cn } from "@/lib/cn";
 import { EMOJI, EMOJI_CATEGORIES, SKIN_TONES, searchEmoji, withTone, type EmojiCategory } from "@/lib/emoji";
 import { spring } from "./ui";
-import { StickerPanel, type StickerPick } from "./sticker-panel";
+import type { StickerPick } from "./sticker-panel";
 import { useI18n } from "./i18n";
 import { useFeatures } from "./features";
 import type { Key } from "@/lib/i18n";
@@ -22,6 +22,9 @@ const quick = { type: "tween", duration: 0.12, ease: [0.22, 1, 0.36, 1] } as con
 // only needs a sheet or a contact list doesn't load the emoji, the sticker packs and GIF search. The GIF tab's own code
 // loads the first time it opens (gif-panel.tsx).
 const GifPanel = lazy(() => import("./gif-panel").then((m) => ({ default: m.GifPanel })));
+// The sticker tab's code loads as the panel opens (it is drawn 700 ms later), so the composer doesn't carry it.
+const loadStickers = () => import("./sticker-panel");
+const StickerPanel = lazy(() => loadStickers().then((m) => ({ default: m.StickerPanel })));
 
 // The first time a device draws a few hundred emoji it looks each one up in its emoji font and draws it, which made the
 // panel's first opening stutter (on Windows especially). Once the app has settled, the first sections are drawn once, out of
@@ -165,6 +168,7 @@ export function EmojiPanel({
   const hasStickers = !!onSticker;
   useEffect(() => {
     if (!hasStickers) return;
+    void loadStickers().catch(() => {});
     const id = window.setTimeout(() => startTransition(() => setOpened((o) => (o.has("stickers") ? o : new Set(o).add("stickers")))), 700);
     return () => window.clearTimeout(id);
   }, [hasStickers]);
@@ -217,7 +221,9 @@ export function EmojiPanel({
                       <GifPanel giphy={giphy} onPick={onGif} onMake={() => onMakeGif?.()} />
                     </Suspense>
                   ) : k === "stickers" && onSticker ? (
-                    <StickerPanel onPick={onSticker} onCreate={() => onCreateSticker?.()} onSharePack={onSharePack} />
+                    <Suspense fallback={null}>
+                      <StickerPanel onPick={onSticker} onCreate={() => onCreateSticker?.()} onSharePack={onSharePack} />
+                    </Suspense>
                   ) : null)}
               </div>
             );

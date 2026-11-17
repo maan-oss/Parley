@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { MessageCircleQuestion, MessageCircleWarning, RotateCw } from "lucide-react";
 import { StatusScreen, StatusAction } from "./status-screen";
 import { useI18n } from "./i18n";
+import { useReloadForNewBuild } from "@/lib/new-build";
 
 // The page for a link that goes nowhere (app/not-found.tsx): what happened, and the way back into Parley.
 export function NotFoundView() {
@@ -37,16 +38,20 @@ export function NotFoundView() {
 // beside the rail, so the rest of Parley stays usable.
 export function ErrorView({ error, retry, inApp = false }: { error: Error & { digest?: string }; retry: () => void; inApp?: boolean }) {
   const { t } = useI18n();
+  // A screen from the build before a deploy: the page loads again instead (lib/new-build.ts).
+  const reloading = useReloadForNewBuild(error);
   useEffect(() => {
     console.error(error);
   }, [error]);
   useEffect(() => {
+    if (reloading) return;
     const before = document.title;
     document.title = t("common.title.page", { page: t("common.error.title") });
     return () => {
       document.title = before;
     };
-  }, [t]);
+  }, [t, reloading]);
+  if (reloading) return null;
   return (
     <StatusScreen
       full={!inApp}

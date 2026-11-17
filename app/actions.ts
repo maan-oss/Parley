@@ -513,6 +513,10 @@ export async function setPhone(raw: string, region?: string): Promise<Result> {
   const current = (await one<{ phone: string | null }>("SELECT phone FROM users WHERE id = ?", [userId]))?.phone ?? null;
   const phone = storedFromTyped(raw, readingCountries(current, region));
   if (phone === "invalid") return failure("auth.phoneInvalid");
+  // As at sign-up: from India an account keeps a number, so removing it in Settings can't step around the SIM rule. A new
+  // number applies the rule afresh: a browser's password sign-in reads it (browserSignInRefused), and the app's SIM check
+  // asks for the binding again when it next opens or comes to the front (sim-cover.tsx).
+  if (phone === null && region === "IN") return failure("auth.phoneRequired");
   // Checking that the number is free and saving it are one write, so two people can't take the same number at once.
   return tx<Result>(async () => {
     if (phone && (await one("SELECT 1 FROM users WHERE phone = ? AND id != ?", [phone, userId]))) return failure("auth.phoneTaken");

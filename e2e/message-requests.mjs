@@ -490,7 +490,13 @@ try {
   await incoming.getByRole("button", { name: "Accept", exact: true }).click();
   await Rp.waitForURL(/\/call\//, { timeout: T });
   await Rp.getByRole("button", { name: "Share screen", exact: true }).waitFor({ timeout: T });
-  log((await screenOf(idOf(zedChat), RAE.handle)) === null, "answering Zed's call accepts his request, as replying would");
+  // The call screen answers once it is drawn (answerWhenShown), so the server may say yes a moment after its keys show.
+  let zedScreen = await screenOf(idOf(zedChat), RAE.handle);
+  for (let waited = 0; zedScreen !== null && waited < T; waited += 250) {
+    await sleep(250);
+    zedScreen = await screenOf(idOf(zedChat), RAE.handle);
+  }
+  log(zedScreen === null, "answering Zed's call accepts his request, as replying would");
   await sleep(2500);
   await Rp.getByRole("button", { name: "Share screen", exact: true }).click();
   const warn = Rp.getByRole("dialog", { name: `Share your screen with ${ZED.name.split(" ")[0]}?` });

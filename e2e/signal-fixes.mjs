@@ -341,6 +341,26 @@ try {
     await D.getByRole("button", { name: "Save number", exact: true }).click();
     await D.getByText("Phone number removed", { exact: true }).waitFor({ timeout: T });
   })());
+  // ===== 6b. From India, as at sign-up, an account keeps a number: removing it in Settings is refused =====
+  await check("from an Indian browser, removing the phone number is refused", (async () => {
+    // The browser's region is read from its languages (lib/region.ts).
+    await D.addInitScript(() => {
+      Object.defineProperty(Navigator.prototype, "languages", { configurable: true, get: () => ["en-IN"] });
+      Object.defineProperty(Navigator.prototype, "language", { configurable: true, get: () => "en-IN" });
+    });
+    await D.goto(`${BASE}/settings/account`);
+    const field = D.getByLabel("Phone number", { exact: true });
+    await field.waitFor({ timeout: T });
+    await field.fill("+61 400 000 112");
+    await D.getByRole("button", { name: "Save number", exact: true }).click();
+    await D.getByText("Phone number saved", { exact: true }).waitFor({ timeout: T });
+    await field.fill("");
+    await D.getByRole("button", { name: "Save number", exact: true }).click();
+    await D.getByText("Add your phone number. Accounts made in India need one.", { exact: true }).waitFor({ timeout: T });
+    await D.reload();
+    await field.waitFor({ timeout: T });
+    if (!(await field.inputValue()).replace(/\D/g, "").endsWith("400000112")) throw new Error(`the number went anyway: "${await field.inputValue()}"`);
+  })());
   // ===== 7. A group call to someone whose Parley is closed rings for them when they open it =====
   // Ada's 1:1 call ends first (she is busy until it does). Dan's Parley is then closed, and the group call rings for him.
   await D.close();

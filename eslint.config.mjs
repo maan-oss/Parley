@@ -21,7 +21,7 @@ const eslintConfig = defineConfig([
   globalIgnores([
     // Default ignores of eslint-config-next:
     ".next/**",
-    // A second build kept beside the running one (PARLEY_DIST_DIR, as the deploy script does with .next-next).
+    // A second build kept beside the running one (PARLEY_DIST_DIR).
     ".next-*/**",
     "out/**",
     "build/**",

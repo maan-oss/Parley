@@ -13,7 +13,9 @@
 //
 // Each sealed value names whose and which field it is, so the server can't show one person's about line as another's.
 import { grantProfileKey, profileGrantTargets, profileKeyState, sealMyProfile } from "@/app/profile-actions";
-import { accountKey } from "../import/vault";
+// The vault (lib/import/vault.ts) holds the account's key for the owner's own devices. It loads when the owner's own profile
+// key is first needed, so every page doesn't carry the imported chats' sync with it.
+const accountKey = async (create: boolean): Promise<string | null> => (await import("../import/vault")).accountKey(create);
 import { E2EError, openEnvelope, plainFor, rememberPlain, sealToDevices } from "./client";
 import { ENVELOPE_VERSION, type Payload } from "./envelope";
 import { encryptFile, rememberMediaKey } from "./media";

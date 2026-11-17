@@ -21,7 +21,7 @@ import { useI18n } from "./i18n";
 import { HelloFilm, LAUNCH_MARK, LIGHTS_UP_MS, markFollows, startCarry, type Way } from "./first-run";
 import { EASE_CSS } from "./motion";
 import { LanguageButton } from "./language-picker";
-import { SimOptions } from "./sim-gate";
+import { SimOptions } from "./sim-cover";
 import { canListSims, requestSimAccess, simStatus, type SimStatus } from "@/lib/native/sim";
 
 // An Indian mobile as typed, with or without +91 or 0. A rough check that decides whether sign-up asks which SIM has the

@@ -11,6 +11,7 @@ import { useAppRouter } from "./app-nav";
 import { useI18n } from "./i18n";
 import { useApp } from "./provider";
 import { spaced } from "@/lib/account-space";
+import { LIVE_SHARES_KEY } from "./live-location-host";
 
 // Live location, on the sharing device. The device that started a share keeps sending its position: at most every 15
 // seconds, when it has moved, or once a minute to show it's still live. It stops at the share's end time, or when the
@@ -25,7 +26,6 @@ import { spaced } from "@/lib/account-space";
 // "Until I arrive": a share with a destination (meta.dest, sealed in its payload) stops by itself once a position is within
 // ARRIVE_WITHIN_M of it, and the device posts a sealed arrival note in the chat (meta.arrived) before it stops the share.
 
-const KEY = "parley.liveShares";
 const ARRIVED_KEY = "parley.liveArrived";
 const HEARTBEAT_MS = 60_000;
 
@@ -46,14 +46,14 @@ function writeList(key: string, ids: string[]) {
   }
 }
 
-const readShares = () => readList(KEY);
+const readShares = () => readList(LIVE_SHARES_KEY);
 
 export function rememberLiveShare(id: string) {
-  writeList(KEY, [...readShares().filter((x) => x !== id), id]);
+  writeList(LIVE_SHARES_KEY, [...readShares().filter((x) => x !== id), id]);
 }
 
 export function forgetLiveShare(id: string) {
-  writeList(KEY, readShares().filter((x) => x !== id));
+  writeList(LIVE_SHARES_KEY, readShares().filter((x) => x !== id));
 }
 
 // Whether this browser can keep the screen on while it shares (the share sheet says so).

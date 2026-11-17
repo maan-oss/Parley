@@ -38,15 +38,30 @@ rm -f /tmp/parley.tgz
 
 sudo PARLEY_DOMAIN='$domain' PARLEY_PUBLIC_IP='$ip' bash /opt/parley-src/deploy/vm/bootstrap.sh
 
-sudo rsync -a --delete --exclude node_modules --exclude '.next*' /opt/parley-src/ /opt/parley/
-sudo chown -R parley:parley /opt/parley
+echo "== Build (in its own folder: the running server keeps its files, node_modules included, until the swap)"
+sudo rm -rf /opt/parley-next
+sudo rsync -a --exclude node_modules --exclude '.next*' /opt/parley-src/ /opt/parley-next/
+sudo chown -R parley:parley /opt/parley-next
+sudo -u parley bash -c 'cd /opt/parley-next && PIP_BREAK_SYSTEM_PACKAGES=1 npm ci --include=dev && NODE_ENV=production npm run build && npm prune --omit=dev'
 
-echo "== Build (a new folder beside the running one)"
-sudo -u parley bash -c 'cd /opt/parley && PIP_BREAK_SYSTEM_PACKAGES=1 npm ci --include=dev && PARLEY_DIST_DIR=.next-next NODE_ENV=production npm run build && npm prune --omit=dev'
+echo "== Keep the last builds' scripts, styles and language files for pages still open on them"
+# A tab open across the deploy still runs the last build and loads its files as it goes; without them it fails to draw
+# (the page then loads again by itself, lib/new-build.ts). Their names are hashes of their contents, so no file of the new
+# build is replaced (-n). They keep their own dates (-a), and any older than 14 days that the new build doesn't use goes.
+# The service worker keeps only the new build's own files (scripts/build-files.mjs lists them before these are added).
+for dir in .next/static public/i18n; do
+  if [ -d "/opt/parley/\$dir" ] && [ -d "/opt/parley-next/\$dir" ]; then
+    sudo -u parley cp -a -n "/opt/parley/\$dir/." "/opt/parley-next/\$dir/"
+    sudo -u parley find "/opt/parley-next/\$dir" -type f -mtime +14 -delete
+  fi
+done
 
 echo "== Swap in the new build and restart"
-sudo -u parley bash -c 'cd /opt/parley && rm -rf .next-old && { [ ! -d .next ] || mv .next .next-old; } && mv .next-next .next && rm -rf .next-old'
+sudo rm -rf /opt/parley-old
+if [ -d /opt/parley ]; then sudo mv /opt/parley /opt/parley-old; fi
+sudo mv /opt/parley-next /opt/parley
 sudo systemctl restart parley
+sudo rm -rf /opt/parley-old
 sudo systemctl reload caddy
 sleep 6
 curl -fsS -o /dev/null http://127.0.0.1:3000/welcome && echo "local check: the server answers"

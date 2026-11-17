@@ -2,25 +2,50 @@
 
 // India's SIM-binding rule, in the Android app (lib/session-policy.ts). An account whose number is an Indian mobile is tied to
 // the SIM it was signed in with: while that SIM isn't in this phone, the app covers itself and nothing under the cover takes a
-// click. The first time, the person picks the SIM that carries the number. A browser, an iPhone, and a phone whose app can't
-// list its SIMs have nothing to check here, so nothing is drawn over them.
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
-import { bindSim, simBinding } from "@/app/actions";
-import { canListSims, requestSimAccess, simStatus, type SimStatus } from "@/lib/native/sim";
-import { simGraceOver, simReported, type SimReport } from "@/lib/session-policy";
-import { Button } from "./ui";
-import { useT } from "./i18n";
+// click. A browser, an iPhone, and a phone whose app can't list its SIMs have nothing to check here, so nothing is drawn over
+// them, and they don't load the checks or the cover either (sim-cover.tsx loads only in the Android app).
+import dynamic from "next/dynamic";
+import { useCallback, useState, useSyncExternalStore, type ReactNode } from "react";
+import { canListSims } from "@/lib/native/sim";
+import { simGraceOver } from "@/lib/session-policy";
+import { spaced } from "@/lib/account-space";
 
-// The SIMs are looked at again this often while the app is open, and at once when it comes back to the front.
-const RECHECK_MS = 60_000;
+const SimCover = dynamic(() => import("./sim-cover").then((m) => m.SimCover), { ssr: false });
 
 const noChange = () => () => {};
+
+// What the server last said about this account's binding on this device, kept so the app opens at once next time: "free"
+// when there is nothing to check (no Indian number), or the SIM the session is tied to. The checks still ask the server
+// again when the app opens and comes back to the front, so a change of number applies without signing in again.
+const BINDING_KEY = "parley.simBinding";
+export type KnownBinding = { required: false } | { required: true; sim: string | null };
+
+export function knownBinding(): KnownBinding | null {
+  try {
+    const raw: unknown = JSON.parse(window.localStorage.getItem(spaced(BINDING_KEY)) ?? "null");
+    if (!raw || typeof raw !== "object") return null;
+    const b = raw as { required?: unknown; sim?: unknown };
+    if (b.required === false) return { required: false };
+    if (b.required === true) return { required: true, sim: typeof b.sim === "string" ? b.sim : null };
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+export function keepBinding(b: KnownBinding) {
+  try {
+    window.localStorage.setItem(spaced(BINDING_KEY), JSON.stringify(b));
+  } catch {
+    // Not kept: the next open asks the server before it opens.
+  }
+}
 
 // When the app first saw the tied SIM missing. It is kept on the device, so an app that restarts doesn't start the hour again;
 // if the device can't keep it, the app keeps it for as long as it runs, so the hour can't be reset that way either.
 const MISSING_KEY = "parley.simMissingSince";
 let remembered: number | null = null;
-function missingSince(): number | null {
+export function missingSince(): number | null {
   try {
     const v = Number(window.localStorage.getItem(MISSING_KEY));
     return v > 0 ? v : remembered;
@@ -28,7 +53,7 @@ function missingSince(): number | null {
     return remembered;
   }
 }
-function markMissing(): number {
+export function markMissing(): number {
   const since = missingSince() ?? Date.now();
   remembered = since;
   try {
@@ -38,7 +63,7 @@ function markMissing(): number {
   }
   return since;
 }
-function clearMissing() {
+export function clearMissing() {
   remembered = null;
   try {
     window.localStorage.removeItem(MISSING_KEY);
@@ -47,194 +72,51 @@ function clearMissing() {
   }
 }
 
-type Phase = "checking" | "open" | "pick" | "access" | "missing";
+// Whether the cover is up, for what draws outside the app's screens: a call doesn't ring through the cover, since it couldn't
+// be answered under it (call-gates.tsx, call-native.ts).
+let coveredNow = false;
+const coverListeners = new Set<() => void>();
+function setCovered(on: boolean) {
+  if (on === coveredNow) return;
+  coveredNow = on;
+  for (const l of coverListeners) l();
+}
+function onCover(change: () => void) {
+  coverListeners.add(change);
+  return () => coverListeners.delete(change);
+}
+export const simCovered = () => coveredNow;
+export function useSimCovered(): boolean {
+  return useSyncExternalStore(onCover, simCovered, () => false);
+}
 
-// The SIMs in this phone, as one choice each (a SIM by its slot, an eSIM by its name), with the carrier under it. Used by the
-// gate and by sign-up, so the choice reads the same in both.
-export function SimOptions({ sims, value, onChange, labelledBy }: { sims: SimReport[]; value: string | null; onChange: (id: string) => void; labelledBy?: string }) {
-  const t = useT();
-  return (
-    <div role="radiogroup" aria-labelledby={labelledBy} className="grid gap-2">
-      {sims.map((s) => {
-        const selected = value === s.id;
-        return (
-          <button
-            key={s.id}
-            type="button"
-            role="radio"
-            aria-checked={selected}
-            onClick={() => onChange(s.id)}
-            className={`flex w-full items-center justify-between rounded-2xl border px-4 py-3 text-left ${selected ? "border-foreground bg-foreground/5" : "border-border"}`}
-          >
-            <span>
-              <span className="block text-[15px] font-semibold">{s.embedded ? t("auth.sim.esim") : t("auth.sim.slot", { slot: s.slot + 1 })}</span>
-              {s.carrier && <span className="block text-[13px] text-muted-foreground">{s.carrier}</span>}
-            </span>
-            <span aria-hidden className={`size-4 rounded-full border ${selected ? "bg-foreground" : "border-border"}`} />
-          </button>
-        );
-      })}
-    </div>
-  );
+// Before the checks have loaded: covered when this device has never heard from the server (the first open after signing
+// in), or when the tied SIM was already gone past its hour. Otherwise the app opens at once while the checks run; a SIM that
+// has just gone keeps an hour's grace anyway (simGraceOver), so nothing is shown that the rule would hide.
+function startsCovered(): boolean {
+  if (!canListSims()) return false;
+  const known = knownBinding();
+  if (!known) return true;
+  const since = known.required ? missingSince() : null;
+  return since !== null && simGraceOver(since);
 }
 
 export function SimGate({ children }: { children: ReactNode }) {
-  const t = useT();
-  // Whether this is the Android app with the SIM plugin, read from the page's native globals (lib/native/plugin.ts). A
-  // browser, which has no such globals, gets no cover at all.
   const listable = useSyncExternalStore(noChange, canListSims, () => false);
-  const [phase, setPhase] = useState<Phase>("checking");
-  const [sims, setSims] = useState<SimReport[]>([]);
-  const [choice, setChoice] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
-  // The account's binding, asked for once the app has said it is signed in: the SIM the session is tied to, if any.
-  const bound = useRef<{ required: boolean; sim: string | null } | null>(null);
-  const tying = useRef(false);
-
-  const tie = useCallback(async (sim: string) => {
-    tying.current = true;
-    setBusy(true);
-    try {
-      const r = await bindSim(sim);
-      if (r.ok && r.sim) {
-        bound.current = { required: true, sim: r.sim };
-        setPhase("open");
-      }
-    } catch {
-      // Still no SIM tied: the picker stays, and the person can try again.
-    } finally {
-      tying.current = false;
-      setBusy(false);
-    }
+  const [up, setUp] = useState<boolean | null>(null);
+  const covered = listable && (up ?? startsCovered());
+  const report = useCallback((on: boolean) => {
+    setUp(on);
+    setCovered(on);
   }, []);
-
-  const check = useCallback(async () => {
-    if (tying.current || !canListSims()) return;
-    try {
-      if (!bound.current) {
-        const b = await simBinding();
-        // No session, or an account without an Indian number: nothing to check. A network failure throws instead, and the
-        // cover stays as it is until the next look.
-        if (!b.ok || !b.app || !b.required) {
-          bound.current = { required: false, sim: null };
-        } else {
-          bound.current = { required: true, sim: b.sim };
-        }
-      }
-      if (!bound.current.required) return setPhase("open");
-      const status: SimStatus = await simStatus();
-      if (status.permission !== "granted") return setPhase("access");
-      const want = bound.current.sim;
-      // The SIM is missing: the app works for an hour from the first look that found it so, then covers itself.
-      const absent = () => setPhase(simGraceOver(markMissing()) ? "missing" : "open");
-      if (!want) {
-        if (status.sims.length === 0) return absent();
-        // One SIM in the phone: that is the one the number is on, so it is tied at once.
-        if (status.sims.length === 1) return void (await tie(status.sims[0].id));
-        setSims(status.sims);
-        return setPhase("pick");
-      }
-      if (simReported(want, status.sims)) {
-        clearMissing();
-        return setPhase("open");
-      }
-      return absent();
-    } catch {
-      // The plugin or the server didn't answer: the cover stays, and the next look tries again.
-    }
-  }, [tie]);
-
-  useEffect(() => {
-    if (!listable) return;
-    // The first look waits a tick, so the page's first paint is never a state change made inside the effect.
-    const first = window.setTimeout(() => void check(), 0);
-    const timer = window.setInterval(() => void check(), RECHECK_MS);
-    const onVisible = () => {
-      if (document.visibilityState === "visible") void check();
-    };
-    document.addEventListener("visibilitychange", onVisible);
-    return () => {
-      window.clearTimeout(first);
-      window.clearInterval(timer);
-      document.removeEventListener("visibilitychange", onVisible);
-    };
-  }, [listable, check]);
-
-  const blocked = phase === "pick" || phase === "access" || phase === "missing";
-  const covered = listable && (phase === "checking" || blocked);
-
-  const allow = async () => {
-    setBusy(true);
-    try {
-      const status = await requestSimAccess();
-      if (status.permission === "granted") await check();
-    } catch {
-      // Still not allowed: the same screen stays.
-    } finally {
-      setBusy(false);
-    }
-  };
-
   return (
     <>
       <div className="contents" inert={covered ? true : undefined} aria-hidden={covered || undefined}>
         {children}
       </div>
-      {covered && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="sim-gate-title"
-          className="fixed inset-0 z-[400] grid place-items-center overflow-y-auto bg-background px-6 py-10"
-        >
-          {blocked && (
-            <div className="w-full max-w-[360px]">
-              {phase === "access" && (
-                <>
-                  <h1 id="sim-gate-title" className="text-center text-[22px] font-bold tracking-[-0.01em]">
-                    {t("auth.sim.allowPhone")}
-                  </h1>
-                  <p className="mt-2 text-center text-[14px] text-muted-foreground">{t("auth.sim.noPermission")}</p>
-                  <div className="mt-6">
-                    <Button variant="metal" className="w-full" disabled={busy} onClick={() => void allow()}>
-                      {t("auth.sim.allowPhone")}
-                    </Button>
-                  </div>
-                </>
-              )}
-              {phase === "missing" && (
-                <>
-                  <h1 id="sim-gate-title" className="text-center text-[22px] font-bold tracking-[-0.01em]">
-                    {t("auth.sim.missingTitle")}
-                  </h1>
-                  <p className="mt-2 text-center text-[14px] text-muted-foreground">{t("auth.sim.missingBody")}</p>
-                  <div className="mt-6">
-                    <Button variant="metal" className="w-full" disabled={busy} onClick={() => void check()}>
-                      {t("auth.sim.check")}
-                    </Button>
-                  </div>
-                </>
-              )}
-              {phase === "pick" && (
-                <>
-                  <h1 id="sim-gate-title" className="text-center text-[22px] font-bold tracking-[-0.01em]">
-                    {t("auth.sim.pick")}
-                  </h1>
-                  <p className="mt-2 text-center text-[14px] text-muted-foreground">{t("auth.sim.pickHint")}</p>
-                  <div className="mt-6">
-                    <SimOptions sims={sims} value={choice} onChange={setChoice} labelledBy="sim-gate-title" />
-                  </div>
-                  <div className="mt-6">
-                    <Button variant="metal" className="w-full" disabled={busy || !choice} onClick={() => choice && void tie(choice)}>
-                      {t("common.next")}
-                    </Button>
-                  </div>
-                </>
-              )}
-            </div>
-          )}
-        </div>
-      )}
+      {listable && <SimCover onCovered={report} />}
+      {/* Covered before the cover's own code has arrived: a plain screen, so nothing under it shows. */}
+      {covered && up === null && <div aria-hidden className="fixed inset-0 z-[400] bg-background" />}
     </>
   );
 }

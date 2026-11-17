@@ -31,6 +31,9 @@ export interface NativeCallDeps {
   open: (path: string) => void;
   // Whether the server lets calls into the phone's call system (PARLEY_ANDROID_TELECOM), as the app's state says now.
   telecom: () => boolean;
+  // The SIM cover is up (sim-gate.tsx): an answer from the phone's own ring isn't taken, since the call couldn't be seen
+  // or ended under the cover.
+  covered?: () => boolean;
   // The app went into picture in picture (true) or came back out of it.
   onPip: (on: boolean) => void;
 }
@@ -234,7 +237,7 @@ export function bindNativeCalls(deps: NativeCallDeps): { refresh: () => void; st
 
   const answerRing = () => {
     if (!ring) return;
-    if (Date.now() > ring.until) {
+    if (Date.now() > ring.until || deps.covered?.()) {
       ring = null;
       return;
     }

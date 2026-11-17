@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/cn";
-import { labelColor, type ChatLabel } from "@/lib/business";
+import { labelColor, type ChatLabel } from "@/lib/labels";
 import type { Id } from "@/lib/types";
 import { useI18n } from "./i18n";
 import { useApp } from "./provider";

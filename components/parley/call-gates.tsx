@@ -11,6 +11,7 @@ import { useApp, useCallView, useGroupView } from "./provider";
 import { useLatch, whenIdle } from "./lazy";
 import { hasNativePlugin } from "@/lib/native/plugin";
 import { haptic } from "@/lib/haptics";
+import { simCovered, useSimCovered } from "./sim-gate";
 
 const loadIncoming = () => import("./incoming-call");
 const loadMini = () => import("./call-mini");
@@ -26,6 +27,9 @@ export function IncomingCall() {
   const call = useCallView();
   const { t } = useI18n();
   const router = useRouter();
+  // Under the SIM cover (sim-gate.tsx) a call doesn't ring here: it couldn't be answered under it. It rings on the
+  // person's other devices as usual.
+  const covered = useSimCovered();
   const need = useLatch(call.phase === "incoming" || !!call.waiting);
   useEffect(() => whenIdle(loadIncoming), []);
   useCallBuzz(call.phase === "active", call.direction === "out");
@@ -53,14 +57,15 @@ export function IncomingCall() {
     }
   }, [call.phase, call.other, call.media, call.endReason, toast, t]);
 
-  return need ? <Ringing /> : null;
+  return need && !covered ? <Ringing /> : null;
 }
 
 export function IncomingGroupCall() {
   const group = useGroupView();
   // A group call buzzes only as it ends for you: joining one is your own tap.
   useCallBuzz(group.phase === "live" && group.peers.length > 0, false);
-  return useLatch(group.phase === "incoming") ? <GroupRinging /> : null;
+  const covered = useSimCovered();
+  return useLatch(group.phase === "incoming") && !covered ? <GroupRinging /> : null;
 }
 
 // The bar of a one-to-one call going on while the person is elsewhere in Parley. It also keeps the call's sound playing.
@@ -118,6 +123,7 @@ export function NativeCalls() {
         chatName: (id) => latest.current.state.chats.find((c) => c.id === id)?.name,
         open: (path) => latest.current.router.push(path),
         telecom: () => latest.current.state.androidTelecom !== false,
+        covered: simCovered,
         onPip: setSmall,
       });
       // The picture in picture's cover is ready before the first video call needs it.

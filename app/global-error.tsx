@@ -4,6 +4,7 @@ import { useEffect, useState, type CSSProperties } from "react";
 import { MessageCircleWarning, RotateCw } from "lucide-react";
 import { LANG_COOKIE, languageInfo, parseLang, t } from "@/lib/i18n";
 import { StatusScreen, StatusAction } from "@/components/parley/status-screen";
+import { useReloadForNewBuild } from "@/lib/new-build";
 import "./globals.css";
 
 // The page draws in the device's own fonts: the app's are loaded by the layout this page replaces.
@@ -21,6 +22,8 @@ function cookieLang() {
 export default function GlobalError({ error, retry }: { error: Error & { digest?: string }; retry: () => void }) {
   const [lang] = useState(cookieLang);
   const { locale, dir } = languageInfo(lang);
+  // From the build before a deploy: the page loads again instead of showing this (lib/new-build.ts).
+  const reloading = useReloadForNewBuild(error);
   useEffect(() => {
     console.error(error);
   }, [error]);
@@ -30,7 +33,7 @@ export default function GlobalError({ error, retry }: { error: Error & { digest?
         <title>{t(lang, "common.title.page", { page: t(lang, "common.error.title") })}</title>
       </head>
       <body className="flex h-dvh flex-col overflow-hidden">
-        <StatusScreen
+        {!reloading && <StatusScreen
           full
           icon={MessageCircleWarning}
           title={t(lang, "common.error.title")}
@@ -47,7 +50,7 @@ export default function GlobalError({ error, retry }: { error: Error & { digest?
               </StatusAction>
             </>
           }
-        />
+        />}
       </body>
     </html>
   );

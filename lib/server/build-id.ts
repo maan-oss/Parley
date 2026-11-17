@@ -38,12 +38,23 @@ export function buildId(): string | null {
 }
 
 // Every script and stylesheet of the build, as the browser asks for them (/_next/static/...): what the service worker keeps
-// so every screen of this build opens without a network.
+// so every screen of this build opens without a network. The list written after the build (scripts/build-files.mjs) when
+// there is one: a deploy adds the earlier builds' files to the same folder for tabs still open on them, and those aren't this
+// build's. Without the list, the folder itself.
 let files: string[] | undefined;
 export function buildFiles(): string[] {
   if (files) return files;
   const out: string[] = [];
   if (baseId()) {
+    try {
+      const listed: unknown = JSON.parse(readFileSync(path.join(dist(), "PARLEY_FILES.json"), "utf8"));
+      if (Array.isArray(listed) && listed.every((f) => typeof f === "string")) {
+        files = listed as string[];
+        return files;
+      }
+    } catch {
+      // No list: walk the folder below.
+    }
     const root = path.join(dist(), "static");
     const walk = (dir: string, prefix: string) => {
       let entries: Dirent[];

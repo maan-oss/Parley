@@ -1,5 +1,9 @@
 import { isTimeZone } from "./i18n/format";
 import type { Id } from "./types";
+import { LABEL_COLORS, type ChatLabel } from "./labels";
+
+// Chat labels live in lib/labels.ts, so the chat list can show them without loading the rest of this file.
+export { LABEL_COLORS, labelColor, labelFilter, labelOfFilter, type ChatLabel } from "./labels";
 
 // Business tools (Settings → Business tools): what a shop gets in Parley, free, with no ads and every chat still end-to-end
 // encrypted. Shared by the browser and the server, which checks everything a browser sends against the same limits.
@@ -133,23 +137,11 @@ export interface ProductCard {
   link?: string;
 }
 
-// A label on chats (New customer, Paid…): a name, one of LABEL_COLORS, and the chats it is on.
-export interface ChatLabel {
-  id: Id;
-  name: string;
-  color: number;
-  chatIds: Id[];
-}
-
 export interface QuickReply {
   id: Id;
   shortcut: string;
   text: string;
 }
-
-// The label colours: strong enough to read as a dot on white and on the dark theme's grey.
-export const LABEL_COLORS = ["#1f9d63", "#2f6feb", "#d18f00", "#e0434a", "#7c5ce0", "#0f8577", "#d6457f", "#e5602a", "#64748b", "#0a8fc2"] as const;
-export const labelColor = (index: number) => LABEL_COLORS[Math.abs(Math.trunc(index)) % LABEL_COLORS.length];
 
 // The labels a new business starts with, as WhatsApp Business's are. Their names are written in the person's language when
 // they are made, and are then the person's own words.
@@ -353,13 +345,6 @@ export function awayNow(card: Pick<BusinessCard, "away" | "awayNow" | "hours">, 
 }
 
 // ----- Labels and quick replies, checked the same way on both sides -----
-
-const LABEL_FILTER = "label:";
-// The chat list's filter value for a label, like a folder's (lib/folders.ts).
-export const labelFilter = (id: string) => `${LABEL_FILTER}${id}`;
-export function labelOfFilter(filter: string, labels: ChatLabel[]): ChatLabel | undefined {
-  return filter.startsWith(LABEL_FILTER) ? labels.find((l) => l.id === filter.slice(LABEL_FILTER.length)) : undefined;
-}
 
 // A label as it arrives from a browser, without the check that its chats are the person's own (the server does that).
 export function cleanLabel(raw: unknown): ChatLabel | null {

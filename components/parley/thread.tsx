@@ -67,7 +67,8 @@ import { GroupCallMenu } from "./group-call-start";
 import { CallBubble, callRows, GroupCallLine } from "./call-bubble";
 import { Band } from "./banner";
 import { LiveNowBand, LiveNowSheet, useLiveSharesIn } from "./live-now";
-import { PhotoViewer, type ViewerItem } from "./viewer";
+import type { ViewerItem } from "./viewer";
+import { PhotoViewer, usePreloadViewer } from "./viewer-load";
 import { useChatDecisions, useMuteToggle } from "./chat-controls";
 import { LockGate } from "./chat-sheets";
 import { SavedFilesSheet, isFileMessage, useSaveToFiles } from "./saved-files";
@@ -200,6 +201,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
   const [reactionsOf, setReactionsOf] = useState<Id | null>(null);
   const [moreFor, setMoreFor] = useState<Id | null>(null);
   const [viewer, setViewer] = useState<{ items: ViewerItem[]; start: number } | null>(null);
+  usePreloadViewer();
   // The viewer, and the chat's scroll, from when the viewer took you to a message: a chip brings you back to the same spot.
   const [returnTo, setReturnTo] = useState<{ chatId: Id; items: ViewerItem[]; start: number; scrollTop: number } | null>(null);
   const backToMedia = () => {

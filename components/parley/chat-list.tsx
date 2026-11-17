@@ -14,14 +14,14 @@ import { AlertCircle, AtSign, Megaphone, Archive, ArchiveRestore, BellOff, Chevr
 import { VideoGlyph as Video } from "./call-glyphs";
 import { ChannelsGlyph, CommunitiesGlyph, type Glyph } from "./nav-glyphs";
 import { isRequest, requestChats } from "@/lib/requests";
-import { strangerWarning } from "@/lib/scam";
-import { copiedName } from "@/lib/identity-guard";
+import type { strangerWarning } from "@/lib/scam";
+import type { copiedName } from "@/lib/identity-guard";
 import { useRequestActions } from "./requests";
 import { cn } from "@/lib/cn";
 import { translator, type Lang, type Translate } from "@/lib/i18n";
 import { systemText } from "@/lib/notices";
 import { folderFilter, folderOf, inFolder } from "@/lib/folders";
-import { labelColor, labelFilter, labelOfFilter, type ChatLabel } from "@/lib/business";
+import { labelColor, labelFilter, labelOfFilter, type ChatLabel } from "@/lib/labels";
 import { canFavorite, favoriteIdOf, isFavorite } from "@/lib/favorites";
 import { groupsInCommon } from "@/lib/groups";
 import { matchesQuery } from "@/lib/search-fold";
@@ -1148,25 +1148,57 @@ function RequestRows({ chats, selectedId, desktop, now }: { chats: Chat[]; selec
   );
 }
 
+// The checks on a stranger's words and name (lib/scam.ts, lib/identity-guard.ts) load with the first request row: most
+// people have no requests, so the chat list doesn't carry them. A row shows its tag a moment after it first draws.
+type StrangerChecks = { strangerWarning: typeof strangerWarning; copiedName: typeof copiedName };
+let strangerChecks: StrangerChecks | null = null;
+let strangerChecksLoad: Promise<StrangerChecks> | null = null;
+function loadStrangerChecks(): Promise<StrangerChecks> {
+  strangerChecksLoad ??= Promise.all([import("@/lib/scam"), import("@/lib/identity-guard")]).then(([scam, guard]) => {
+    strangerChecks = { strangerWarning: scam.strangerWarning, copiedName: guard.copiedName };
+    return strangerChecks;
+  });
+  return strangerChecksLoad;
+}
+function useStrangerChecks(): StrangerChecks | null {
+  const [checks, setChecks] = useState(strangerChecks);
+  useEffect(() => {
+    if (checks) return;
+    let live = true;
+    loadStrangerChecks().then(
+      (c) => live && setChecks(c),
+      () => {
+        // Not loaded (offline on a build whose file isn't kept): the next row to draw tries again.
+        strangerChecksLoad = null;
+      },
+    );
+    return () => {
+      live = false;
+    };
+  }, [checks]);
+  return checks;
+}
+
 function RequestRow({ chat, selected, desktop, now, onMenu }: { chat: Chat; selected: boolean; desktop: boolean; now: number | null; onMenu: (x: number, y: number) => void }) {
   const { state, markRead } = useApp();
   const { t, lang, dir, format } = useI18n();
+  const checks = useStrangerChecks();
   const other = chat.memberIds.find((id) => id !== state.me.id) ?? "";
   const messages = state.messages[chat.id];
   const last = lastShown(messages);
   const preview = withPlaceName(previewOf(last, state, now, t, lang), last, usePlaceName(locationPin(last)));
-  const scam = useMemo(() => strangerWarning({ myId: state.me.id, senderId: other, messages: messages ?? [] }), [state.me.id, other, messages]);
+  const scam = useMemo(() => checks?.strangerWarning({ myId: state.me.id, senderId: other, messages: messages ?? [] }) ?? null, [checks, state.me.id, other, messages]);
   // A stranger with the name of someone you know (lib/identity-guard.ts) says whose name it copies, before anything else.
   const copies = useMemo(() => {
     const them = state.users[other];
-    if (!them || state.settings.scamShield === false) return null;
+    if (!checks || !them || state.settings.scamShield === false) return null;
     const known = new Map<Id, User>();
     for (const c of state.chats) {
       if (c.screen || (c.kind !== "direct" && c.kind !== "group")) continue;
       for (const id of c.memberIds) if (id !== state.me.id && id !== other && state.users[id]) known.set(id, state.users[id]);
     }
-    return copiedName(them, [...known.values()]);
-  }, [state.users, state.chats, state.me.id, state.settings.scamShield, other]);
+    return checks.copiedName(them, [...known.values()]);
+  }, [checks, state.users, state.chats, state.me.id, state.settings.scamShield, other]);
   const press = useRef<number | null>(null);
   const held = useRef(false);
   const sign = dir === "rtl" ? -1 : 1;

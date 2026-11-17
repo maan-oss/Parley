@@ -54,7 +54,8 @@ import { Swap, TransferLine, TransferRing, transferText, type TransferState } fr
 import { forgetLiveShare } from "./live-location";
 import { arrivalOf, useLivePoint } from "./live-points";
 import { AvatarPin, DrawnTrail } from "./live-map";
-import { ViewOnceViewer, type ViewerItem } from "./viewer";
+import type { ViewerItem } from "./viewer";
+import { ViewOnceViewer } from "./viewer-load";
 import { TranslatedText } from "./translation";
 import { HeardWords } from "./voice-transcribe";
 import { useI18n } from "./i18n";
