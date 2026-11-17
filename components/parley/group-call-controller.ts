@@ -116,6 +116,8 @@ export interface GroupView {
   from: User | null;
   ringIn: Id[];
   startedAt: number | null;
+  // When it ended here, so the ended screen can say how long it lasted.
+  endedAt: number | null;
   muted: boolean;
   cameraOn: boolean;
   sharing: boolean;
@@ -1639,6 +1641,7 @@ export class GroupCallController {
       muted: false,
       peers: [],
       endReason: reason,
+      endedAt: Date.now(),
       error: detail ?? null,
       hand: false,
       reactions: [],

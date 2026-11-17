@@ -185,10 +185,10 @@ function CallMorph({ onVoice, onVideo, onMore }: { onVoice: () => void; onVideo:
             exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.92 }}
             transition={reduce ? { duration: 0 } : popSpring}
           >
-            <button type="button" aria-label={t("thread.call.voice")} title={t("thread.call.voice")} onClick={() => { setOpen(false); onVoice(); }} className={key}>
+            <button type="button" data-opens-call aria-label={t("thread.call.voice")} title={t("thread.call.voice")} onClick={() => { setOpen(false); onVoice(); }} className={key}>
               <Phone size={22} strokeWidth={1.8} aria-hidden />
             </button>
-            <button type="button" aria-label={t("thread.call.video")} title={t("thread.call.video")} onClick={() => { setOpen(false); onVideo(); }} className={key}>
+            <button type="button" data-opens-call aria-label={t("thread.call.video")} title={t("thread.call.video")} onClick={() => { setOpen(false); onVideo(); }} className={key}>
               <Video size={26} />
             </button>
             <button

@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { AnimatePresence } from "motion/react";
 import { Copy, Link2, Link2Off, Lock, LockKeyhole, MicOff, RotateCw, Share2, Users, X } from "lucide-react";
 // The camera of a video call, drawn to match the chat header's call keys (call-glyphs.tsx).
 import { VideoGlyph as Video } from "./call-glyphs";
@@ -299,7 +300,7 @@ export function CallLinkRoom({ info, cameraOff = false, guest = false, onLeave }
       )}
 
       {inCall && <GroupControls onPeople={() => setPeople(true)} layout={layout} onLayout={setLayout} />}
-      {effects && inCall && group.cameraOn && !group.sharing && <GroupEffects onClose={() => setEffects(false)} />}
+      <AnimatePresence>{effects && inCall && group.cameraOn && !group.sharing && <GroupEffects key="effects" onClose={() => setEffects(false)} />}</AnimatePresence>
 
       {/* Waiting to be let in: the microphone and camera can be set before joining, and Cancel gives up. Turned away:
           Ask again, or Done. */}

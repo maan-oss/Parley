@@ -1,13 +1,38 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useIsPresent } from "motion/react";
+import * as motion from "motion/react-m";
 import { Ban, Check, ImagePlus, Lightbulb, RotateCcw, ScanFace, Sparkles, SunMedium, X, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { Key } from "@/lib/i18n";
 import type { BackgroundId, FilterId, TouchUp } from "@/lib/video-effects/catalogue";
 import { addOwnPhoto, listOwnPhotos, removeOwnPhoto, subscribeOwnPhotos } from "@/lib/video-effects/own-photos";
 import { useI18n } from "./i18n";
-import { StreamView } from "./call-screen";
+import { StreamView, useFirstFrame } from "./call-screen";
+import { frameOf } from "./call-motion";
+import { useCalmMotion } from "./provider";
+import { usePrefersReducedMotion } from "./ui";
+
+// The layer the effects tray sits in over a call: it rises in a little as it opens and fades as Done closes it, so the
+// call comes back under it rather than cutting in. Put it inside AnimatePresence. While it leaves it takes no taps.
+export function EffectsLayer({ children }: { children: ReactNode }) {
+  const present = useIsPresent();
+  const calm = useCalmMotion();
+  const still = usePrefersReducedMotion() || calm;
+  return (
+    <motion.div
+      className={cn("absolute inset-0 z-30 flex flex-col bg-(--call-stage)", !present && "pointer-events-none")}
+      inert={!present}
+      initial={still ? { opacity: 0 } : { opacity: 0, y: 24 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={still ? { opacity: 0 } : { opacity: 0, y: 12 }}
+      transition={{ duration: still ? 0.15 : 0.26, ease: [0.22, 1, 0.36, 1] }}
+    >
+      {children}
+    </motion.div>
+  );
+}
 import { BLUR_IDS, FILTER_IDS, NONE, SCENE_IDS, appearanceOn, backgroundThumb, filterThumb, hasAny, useEffectsChoice, type EffectsChoice } from "./camera-effects";
 
 // The tray that picks a video call's effects (camera-effects.ts keeps the choice and puts it on the camera). Three tabs,
@@ -134,6 +159,11 @@ function Toggle({ icon: Icon, label, on, onToggle }: { icon: LucideIcon; label: 
 export function EffectsTray({ stream, mirror, onChange, onClose }: { stream: MediaStream | null; mirror: boolean; onChange: (patch: Partial<EffectsChoice>) => void; onClose: () => void }) {
   const { t } = useI18n();
   const s = useEffectsChoice();
+  // The large picture starts from a still of the small one, so it isn't black for the moment its video takes to start.
+  const [poster] = useState(() => frameOf(stream, 720));
+  const preview = useRef<HTMLVideoElement | null>(null);
+  const previewEl = useCallback(() => preview.current, []);
+  const drawn = useFirstFrame(!!stream, previewEl);
   const [tab, setTab] = useState<Tab>(() => firstTab(s));
   const photos = useOwnPhotos();
   const [adding, setAdding] = useState(false);
@@ -194,7 +224,13 @@ export function EffectsTray({ stream, mirror, onChange, onClose }: { stream: Med
     <div className="relative z-30 flex min-h-0 flex-1 flex-col">
       <div className="flex min-h-0 flex-1 items-center justify-center px-4 pt-[calc(max(10px,env(safe-area-inset-top))+64px)] pb-3">
         <div className="relative aspect-[3/4] h-full max-h-[min(56dvh,520px)] min-h-[180px] overflow-hidden rounded-[28px] bg-(--call-card) shadow-[0_24px_60px_-28px_rgb(0_0_0/0.9)] ring-1 ring-white/[0.08]">
-          {stream && <StreamView stream={stream} muted mirror={mirror} fit="cover" className="absolute inset-0 size-full" />}
+          {poster && !drawn && (
+            // eslint-disable-next-line @next/next/no-img-element -- a still drawn on this device, shown until the video draws
+            <img src={poster} alt="" aria-hidden className={cn("absolute inset-0 size-full object-cover object-[50%_30%]", mirror && "-scale-x-100")} />
+          )}
+          {stream && (
+            <StreamView stream={stream} muted mirror={mirror} fit="cover" elementRef={(el) => (preview.current = el)} className={cn("absolute inset-0 size-full", poster && !drawn && "opacity-0")} />
+          )}
           <span className="absolute start-3 top-3 rounded-full bg-black/45 px-2.5 py-1 text-[12.5px] font-medium backdrop-blur-md">{t("calls.control.yourVideo")}</span>
         </div>
       </div>

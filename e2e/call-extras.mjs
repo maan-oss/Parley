@@ -325,7 +325,9 @@ try {
   // After a video call nobody answers, it's Record video message: the chat opens recording a round video message.
   await A.getByRole("button", { name: "Video call", exact: true }).click();
   await A.waitForURL(/\/call\//, { timeout: T });
-  await A.getByText("No answer", { exact: true }).first().waitFor({ timeout: 70_000 });
+  // Waits for the call screen's own key: as the call screen opens, the chat it opened over (which has "No answer" calls in
+  // it) is still drawn under it for a moment.
+  await A.getByRole("button", { name: "Record video message", exact: true }).waitFor({ timeout: 70_000 });
   await A.getByRole("button", { name: "Record video message", exact: true }).click();
   await check("after a video call, Record video message opens the chat recording a video message", A.locator("[data-note-stage=locked]").waitFor({ timeout: T }));
   await shot(A, "16-recording-video");

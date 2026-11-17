@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { createPortal } from "react-dom";
 import { AnimatePresence, animate, useMotionValue } from "motion/react";
 import * as motion from "motion/react-m";
-import { useCallback, useEffect, useEffectEvent, useRef, useState, useSyncExternalStore, type ComponentType, type ReactNode, type RefObject } from "react";
+import { Fragment, useCallback, useEffect, useEffectEvent, useRef, useState, useSyncExternalStore, type ComponentType, type ReactNode, type RefObject } from "react";
 import { Check, ChevronUp, Ellipsis, Hand, Lock, MessageSquareText, Mic, MicOff, Minimize2, MonitorOff, MonitorUp, Phone, PictureInPicture2, RotateCw, Smile, SwitchCamera, UserPlus, VideoOff, Volume2, X } from "lucide-react";
 // The camera of a video call, drawn to match the chat header's call keys (call-glyphs.tsx).
 import { VideoGlyph as Video } from "./call-glyphs";
@@ -17,11 +17,11 @@ import { CALL_REACTIONS } from "@/lib/protocol";
 import { DEVICE_FIX, problemDevice } from "./call-media";
 import { applySpeaker, canPickSpeaker, setDeviceChoice, useCallSpeaker, useDeviceChoice, useDeviceLists, type CallQuality } from "./call-devices";
 import { useEffectsSupported } from "./camera-effects";
-import { EffectsIcon, EffectsTray } from "./call-effects";
+import { EffectsIcon, EffectsLayer, EffectsTray } from "./call-effects";
 import type { Key } from "@/lib/i18n";
 import { useI18n } from "./i18n";
 import { useApp, useCalmMotion, useCallView } from "./provider";
-import { enterCall, fadeAway, foldIntoBar } from "./call-motion";
+import { enterCall, fadeAway, foldIntoBar, frameOf } from "./call-motion";
 import { screenBefore } from "./shell";
 import { AutoHeight, Avatar, fade, Reveal, spring, useIsDesktop, useLayer, useMounted, useNow, usePrefersReducedMotion, VideoNoteIcon } from "./ui";
 import { ScreenedWords, ScreeningPanel, ScreeningSent } from "./call-screening";
@@ -974,11 +974,52 @@ function SelfView({ stage, stream, mirror, contain, label, top, bottom, onTap }:
       className="absolute end-3 z-10 h-[164px] w-[108px] cursor-grab touch-none overflow-hidden rounded-[14px] bg-black shadow-[0_18px_40px_-12px_rgb(0_0_0/0.7)] ring-1 ring-white/15 active:cursor-grabbing md:end-6 md:h-[160px] md:w-[240px]"
       aria-label={label}
     >
-      {/* A new picture here (the two swapped) fades up from the dark rather than cutting in. */}
-      <motion.div key={stream?.id ?? "none"} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={fade} className="size-full">
-        <StreamView stream={stream} muted fit={contain ? "contain" : "cover"} mirror={mirror} className="pointer-events-none size-full" />
-      </motion.div>
+      <SmallPicture stream={stream} mirror={mirror} contain={contain} />
     </motion.div>
+  );
+}
+
+// The small picture's video. When it changes to another stream (the two pictures swapped), the one it showed stays until the
+// new one has a frame to draw, which then fades up over it: never a black square between them.
+function SmallPicture({ stream, mirror, contain }: { stream: MediaStream | null; mirror: boolean; contain: boolean }) {
+  const [shown, setShown] = useState<{ stream: MediaStream | null; mirror: boolean; poster?: string | null }[]>([{ stream, mirror }]);
+  const latest = shown[shown.length - 1];
+  // A new picture starts from a still of that stream as the big picture shows it now (a swap), so the same face isn't
+  // in both places while its video starts; with no still, the old picture stays until the new one draws.
+  if (latest.stream !== stream) setShown([latest, { stream, mirror, poster: frameOf(stream) }]);
+  else if (latest.mirror !== mirror) setShown([...shown.slice(0, -1), { ...latest, mirror }]);
+  const top = useRef<HTMLVideoElement | null>(null);
+  const topEl = useCallback(() => top.current, []);
+  const changing = shown.length > 1;
+  const drawn = useFirstFrame(changing, topEl);
+  if (changing && drawn) setShown([shown[shown.length - 1]]);
+  return (
+    <>
+      {shown.map((layer, i) => {
+        const last = i === shown.length - 1;
+        return (
+          <Fragment key={layer.stream?.id ?? "none"}>
+            {last && changing && layer.poster ? (
+              // eslint-disable-next-line @next/next/no-img-element -- a still drawn on this device, shown for a moment
+              <img
+                src={layer.poster}
+                alt=""
+                aria-hidden
+                className={cn("pointer-events-none absolute inset-0 size-full bg-black", contain ? "object-contain" : "object-cover object-[50%_30%]", layer.mirror && "-scale-x-100")}
+              />
+            ) : null}
+            <StreamView
+              stream={layer.stream}
+              muted
+              fit={contain ? "contain" : "cover"}
+              mirror={layer.mirror}
+              elementRef={last ? (el) => (top.current = el) : undefined}
+              className={cn("pointer-events-none absolute inset-0 size-full", last && changing && !drawn && "opacity-0")}
+            />
+          </Fragment>
+        );
+      })}
+    </>
   );
 }
 
@@ -1040,8 +1081,13 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
   const live = onThisCall && (call.phase === "outgoing" || call.phase === "incoming" || call.phase === "connecting" || call.phase === "active");
   const active = onThisCall && call.phase === "active";
   const remoteVideoOn = active && call.remoteVideo && !!call.remoteStream;
-  // Shown once it has a frame to draw (useFirstFrame).
-  const pictured = useFirstFrame(remoteVideoOn, remoteVideo);
+  // Shown once it has a frame to draw (useFirstFrame). Coming back to a call whose picture is already on (from the bar, or
+  // the chat), the stage starts from a still of it, taken from the bar's small picture as this screen opens, so their photo
+  // doesn't stand in for the moment the video takes to start again.
+  const drawnFrame = useFirstFrame(remoteVideoOn, remoteVideo);
+  const [poster, setPoster] = useState(() => (remoteVideoOn ? frameOf(call.remoteStream, 960) : null));
+  if (poster && (drawnFrame || !remoteVideoOn)) setPoster(null);
+  const pictured = drawnFrame || (!!poster && remoteVideoOn);
   // The other person's picture fills the screen, except an upright phone's picture on a computer's wide window: filled, that
   // would be a band across their face, magnified, so it is shown whole, as a computer's video apps show one. (A wide
   // picture on a phone fills it, as WhatsApp's does: its middle, where the face is, is what's kept.)
@@ -1191,8 +1237,14 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
   };
   // Opens this person's chat while the call goes on: the call bar stays at the top until the call ends. The call folds away
   // into the bar, uncovering the chat.
+  // The chat with them is opened at once when it's already here (folding the call into its bar on the tap); a first chat is
+  // made first. Its page is fetched while the call is on, so it's there by the tap.
+  const knownChat = state.chats.find((c) => c.kind === "direct" && c.memberIds.length === 2 && c.memberIds.includes(id) && c.memberIds.includes(state.me.id) && !c.exited)?.id;
+  useEffect(() => {
+    if (knownChat && active) router.prefetch(`/chats/${knownChat}`);
+  }, [knownChat, active, router]);
   const messageDuringCall = async () => {
-    const r = await openDirect(id);
+    const r = knownChat ? { ok: true as const, chatId: knownChat } : await openDirect(id);
     if (!r.ok) return toast(errorText(r));
     foldIntoBar(stage.current, reduceMotion);
     router.push(`/chats/${r.chatId}`);
@@ -1268,6 +1320,10 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
       {/* Their camera's "on" comes a moment before its first frame (a second or two on a slow network). Until a frame is
           drawn the stage stays as it was, their picture and colour, and then the picture comes up through it. */}
       {remoteVideoOn && !swap && <div aria-hidden className={cn("pointer-events-none absolute inset-0 bg-(--call-stage) transition-opacity duration-300", pictured && "opacity-0")} />}
+      {poster && remoteVideoOn && !swap && (
+        // eslint-disable-next-line @next/next/no-img-element -- a still drawn on this device, shown until the video draws
+        <img src={poster} alt="" aria-hidden className={cn("pointer-events-none absolute inset-0 size-full", call.remoteScreen || remoteFit === "contain" ? "object-contain" : "object-cover object-[50%_30%]")} />
+      )}
       {/* With no picture on the stage, it takes the person's colour as a soft light behind them. It fades as their picture
           comes in, and dims once the call is over. */}
       <div aria-hidden className={cn("pointer-events-none absolute inset-0 transition-opacity duration-500 ease-out", pictured || swap ? "opacity-0" : ended ? "opacity-40" : "opacity-100")} style={{ background: callGlow(hue) }} />
@@ -1513,11 +1569,13 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
       </AutoHeight>
       {pip.portal}
 
-      {effectsShown && (
-        <div className="absolute inset-0 z-30 flex flex-col bg-(--call-stage)">
-          <EffectsTray stream={ownPicture} mirror={ownMirror} onChange={(patch) => void controller.setEffects(patch)} onClose={() => setEffects(false)} />
-        </div>
-      )}
+      <AnimatePresence>
+        {effectsShown && (
+          <EffectsLayer key="effects">
+            <EffectsTray stream={ownPicture} mirror={ownMirror} onChange={(patch) => void controller.setEffects(patch)} onClose={() => setEffects(false)} />
+          </EffectsLayer>
+        )}
+      </AnimatePresence>
 
       <AddPeopleSheet
         open={adding}

@@ -186,6 +186,12 @@ export function AppShell({ children }: { children: ReactNode }) {
         <DocumentTitle pathname={pathname} />
         <div data-shell-ready className="app-canvas flex h-dvh w-full flex-col overflow-hidden">
           {children}
+          {/* The call bars are kept loaded under a call screen, unseen, so leaving the screen finds the bar's code ready and it
+              is in place with the next page: loaded only then, it came up a few hundred milliseconds after the page. */}
+          <div hidden>
+            <CallMini />
+            <GroupCallMini />
+          </div>
           <Toasts />
         </div>
       </MotionConfig>
@@ -254,7 +260,7 @@ export function screenEnter(el: HTMLElement | null, move: ScreenMove, rtl: boole
 // in still, so the two don't fight. It lapses on its own if no move follows.
 let quietMove = 0;
 export function holdNextMove() {
-  quietMove = performance.now() + 1200;
+  quietMove = performance.now() + 2000;
 }
 
 // The screens visited in this tab, newest last, as the moves between them read them. A call screen closing goes back to the

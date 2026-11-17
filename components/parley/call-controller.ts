@@ -484,7 +484,7 @@ export class CallController {
     this.camera.stopCamera(cam);
     const track = await this.camera.wrap(opened);
     track.enabled = enabled;
-    await this.videoSender?.replaceTrack(track).catch(() => {});
+    await this.videoSender?.replaceTrack(this.sendable(track)).catch(() => {});
     const audio = this.view.localStream?.getAudioTracks() ?? [];
     this.set({ localStream: new MediaStream([...audio, track]), facing: "user" });
   }
@@ -503,7 +503,7 @@ export class CallController {
     const swap = await this.camera.apply(cam);
     if (!swap || this.view.localStream?.getVideoTracks()[0] !== cam) return swap?.done();
     swap.track.enabled = cam.enabled;
-    if (!this.view.sharing) await this.videoSender?.replaceTrack(swap.track).catch(() => {});
+    if (!this.view.sharing) await this.videoSender?.replaceTrack(this.sendable(swap.track)).catch(() => {});
     swap.done();
     const audio = this.view.localStream?.getAudioTracks() ?? [];
     this.set({ localStream: new MediaStream([...audio, swap.track]) });
@@ -560,9 +560,27 @@ export class CallController {
       return;
     }
     const cameraOff = !this.view.cameraOff;
-    cam.enabled = !cameraOff;
     this.set({ cameraOff, cameraOn: !cameraOff });
     this.announceVideo();
+    void this.sendCamera(cam, !cameraOff);
+  }
+
+  // The camera leaves the call by taking its picture off the connection rather than sending a dark one: until the other
+  // side hears it went off, they keep its last picture, not a black frame, and then their screen goes to this person's
+  // photo. Off, the camera's track is also disabled, so its light goes out. Turned back on quickly, the later choice wins.
+  private async sendCamera(cam: MediaStreamTrack, on: boolean) {
+    if (on) {
+      cam.enabled = true;
+      if (!this.view.sharing) await this.videoSender?.replaceTrack(cam).catch(() => {});
+      return;
+    }
+    if (!this.view.sharing) await this.videoSender?.replaceTrack(null).catch(() => {});
+    if (this.view.cameraOff) cam.enabled = false;
+  }
+
+  // What goes on the call's video slot for this camera track: nothing while the camera is switched off.
+  private sendable(track: MediaStreamTrack | null): MediaStreamTrack | null {
+    return this.view.cameraOff ? null : track;
   }
 
   // Puts the front camera onto the call. Also ends a screen share, since one video slot carries one picture.
@@ -610,7 +628,7 @@ export class CallController {
     if (!opened || !this.videoSender) return;
     const track = await this.camera.wrap(opened);
     track.enabled = enabled;
-    await this.videoSender.replaceTrack(track);
+    await this.videoSender.replaceTrack(this.sendable(track));
     const audio = this.view.localStream?.getAudioTracks() ?? [];
     this.set({ localStream: new MediaStream([...audio, track]), facing: now });
   }
@@ -655,10 +673,9 @@ export class CallController {
   async stopScreen(): Promise<void> {
     if (!this.view.sharing) return;
     this.endScreenTrack();
-    // The camera goes back onto the slot even when it is switched off. Switching it off only disables the
-    // track, so switching it on again needs nothing sent.
+    // The camera goes back onto the slot, unless it is switched off: then the slot stays empty until it is turned on.
     const cam = this.view.localStream?.getVideoTracks()[0] ?? null;
-    await this.videoSender?.replaceTrack(cam);
+    await this.videoSender?.replaceTrack(this.sendable(cam));
     this.set({ sharing: false, screenStream: null, cameraOn: !!cam && !this.view.cameraOff });
     this.announceVideo();
   }
@@ -893,12 +910,17 @@ export class CallController {
     const cam = local?.getVideoTracks()[0] ?? null;
     const mic = local?.getAudioTracks()[0] ?? null;
     for (const t of pc.getTransceivers()) {
+      // The call can end while a track goes on (the caller gave up): a closed connection takes no more.
+      if (pc.signalingState === "closed") return;
       const isAudio = t.receiver.track.kind === "audio";
       if (isAudio) this.audioSender = t.sender;
       else this.videoSender = t.sender;
       t.direction = "sendrecv";
-      await t.sender.replaceTrack(isAudio ? mic : cam);
+      await t.sender.replaceTrack(isAudio ? mic : cam).catch((e: unknown) => {
+        if (pc.signalingState !== "closed") throw e;
+      });
     }
+    if (pc.signalingState === "closed") return;
     await this.capBitrate();
   }
 

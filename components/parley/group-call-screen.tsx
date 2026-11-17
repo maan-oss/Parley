@@ -14,13 +14,13 @@ import type { CallReaction } from "./call-controller";
 import { AddPeopleSheet, CallButton, callGlow, useFirstFrame, CallHalo, CallHeader, CallMore, CallNotices, CallSheet, CallSwitch, useCameraCount, ControlBar, DeviceKey, EncryptedLine, EndButton, EndedActions, CallStatusLine, FloatingReactions, IslandRule, MinimiseIcon, PoorConnection, ProblemNote, ReactKey, SheetAction, StreamView, TopButton, useCanShareScreen, type MoreItem, type NoticeItem } from "./call-screen";
 import { useCallSpeaker, useDeviceChoice } from "./call-devices";
 import { useEffectsSupported } from "./camera-effects";
-import { EffectsIcon, EffectsTray } from "./call-effects";
+import { EffectsIcon, EffectsLayer, EffectsTray } from "./call-effects";
 import { problemDevice } from "./call-media";
 import { canMuteNow, GROUP_END_KEY, handQueue, MUTE_LIMIT, type GroupView } from "./group-call-controller";
 import { lookalikeOf, mixedScripts } from "@/lib/guest-name";
 import { useI18n } from "./i18n";
 import { useApp, useCalmMotion, useGroupView } from "./provider";
-import { enterCall, fadeAway, foldIntoBar } from "./call-motion";
+import { enterCall, fadeAway, foldIntoBar, frameOf } from "./call-motion";
 import { Band } from "./banner";
 import { Avatar, useIsDesktop, useNow, usePrefersReducedMotion } from "./ui";
 import { useScreenShareGuard } from "./screen-share-guard";
@@ -169,10 +169,19 @@ function GroupTile({
   }, [speaking, mine, onSpeaking, tile.key]);
   const ref = useRef<HTMLDivElement>(null);
   useTileReport(ref, tile.mine ? null : tile.key, fit);
-  // Someone's picture shows once it has a frame to draw; until then their card stays, rather than a black tile.
+  // Someone's picture shows once it has a frame to draw; until then their card stays, rather than a black tile. Their card
+  // comes back as soon as their picture's track is gone (they are leaving), before the call says they left.
   const videoEl = useRef<HTMLVideoElement | null>(null);
   const pictureEl = useCallback(() => videoEl.current, []);
-  const pictured = useFirstFrame(tile.video, pictureEl);
+  const hasPicture = tile.video && !!tile.stream?.getVideoTracks().some((track) => track.readyState === "live");
+  const drawn = useFirstFrame(hasPicture, pictureEl);
+  // Back on the call from its bar, a picture that was already on starts from a still of it (the bar keeps everyone's video
+  // playing), so the card doesn't stand in while the video starts again. The still stays under the video until the picture
+  // goes.
+  const [poster, setPoster] = useState(() => (hasPicture ? frameOf(tile.stream ?? null, 480) : null));
+  if (poster && !hasPicture) setPoster(null);
+  const pictured = drawn || (!!poster && hasPicture);
+  const mirrored = tile.mine && !tile.screen && tile.mirror !== false;
   const ink = nameInk(tile.hue);
   const name = label ?? tile.name;
   // The corners are drawn from the style, so they stay round while the tile changes size.
@@ -206,13 +215,17 @@ function GroupTile({
       }
       className={cn("relative min-h-0 min-w-0 overflow-hidden bg-(--call-card)", onPress && "cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white", className)}
     >
+      {poster && hasPicture && (
+        // eslint-disable-next-line @next/next/no-img-element -- a still drawn on this device, under the video until it draws
+        <img src={poster} alt="" aria-hidden className={cn("pointer-events-none absolute inset-0 size-full", fit === "contain" ? "object-contain" : "object-cover object-[50%_30%]", mirrored && "-scale-x-100")} />
+      )}
       <StreamView
         stream={tile.stream}
         elementRef={(el) => (videoEl.current = el)}
         muted={tile.mine}
         fit={fit}
-        mirror={tile.mine && !tile.screen && tile.mirror !== false}
-        className={cn("absolute inset-0 size-full transition-opacity duration-300", !pictured && "opacity-0")}
+        mirror={mirrored}
+        className={cn("absolute inset-0 size-full transition-opacity duration-300", !drawn && "opacity-0")}
       />
       {pictured ? (
         <motion.div layout="position" layoutDependency={moves} className={cn("pointer-events-none absolute inset-x-0 top-0 flex items-center gap-1.5 bg-gradient-to-b from-black/50 to-transparent [text-shadow:0_1px_2px_rgb(0_0_0/0.55)]", compact ? "px-2 pt-1.5 pb-4" : "px-3 pt-2.5 pb-7")}>
@@ -1044,9 +1057,9 @@ export function GroupEffects({ onClose }: { onClose: () => void }) {
   const { groupController: controller } = useApp();
   const group = useGroupView();
   return (
-    <div className="absolute inset-0 z-30 flex flex-col bg-(--call-stage)">
+    <EffectsLayer>
       <EffectsTray stream={group.localStream} mirror={group.facing === "user"} onChange={(patch) => void controller.setEffects(patch)} onClose={onClose} />
-    </div>
+    </EffectsLayer>
   );
 }
 
@@ -1304,7 +1317,22 @@ export function GroupCallScreen({ chatId, media, dir, cameraOff = false, ring }:
         />
       ) : ended && !deviceStop ? (
         // Over: the name where it was during the call, over how it ended, as a one-to-one call's end.
-        <CallHeader large start={null} title={chat.name} status={<CallStatusLine className="truncate" text={statusText} running={false} />} />
+        <CallHeader
+          large
+          start={null}
+          title={chat.name}
+          status={
+            <>
+              <CallStatusLine className="truncate" text={statusText} running={false} />
+              {group.endReason === "hangup" && group.startedAt && group.endedAt && (
+                <>
+                  <span aria-hidden>·</span>
+                  <span className="shrink-0 tabular-nums">{format.callDuration(Math.max(0, Math.floor((group.endedAt - group.startedAt) / 1000)))}</span>
+                </>
+              )}
+            </>
+          }
+        />
       ) : !deviceStop ? (
         // Joining, or nothing to join here: the name where the ring had it and the call will keep it.
         <CallHeader
@@ -1370,7 +1398,7 @@ export function GroupCallScreen({ chatId, media, dir, cameraOff = false, ring }:
           </div>
         )}
       </div>
-      {effectsShown && <GroupEffects onClose={() => setEffects(false)} />}
+      <AnimatePresence>{effectsShown && <GroupEffects key="effects" onClose={() => setEffects(false)} />}</AnimatePresence>
     </div>
   );
 }

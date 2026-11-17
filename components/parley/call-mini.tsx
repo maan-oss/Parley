@@ -24,11 +24,18 @@ function BarIn({ children, landed }: { children: ReactNode; landed: boolean }) {
   );
 }
 
+// Whether the bar, as it appears, lands under a call screen that has just folded into it (justFolded): then it's in place
+// from its first frame, and the page under it doesn't move after the fold. Judged afresh each time the bar appears.
+function useLandedWhen(shown: boolean) {
+  const [seen, setSeen] = useState({ shown, landed: shown && justFolded() });
+  if (seen.shown !== shown) setSeen({ shown, landed: shown && justFolded() });
+  return seen.landed;
+}
+
 // A call that is running while the person is somewhere else in Parley. Tap it to go back to the call screen.
 // It also keeps the other person's voice playing, so a call never goes silent when the screen is left.
 export function CallMini() {
   const { controller, state } = useApp();
-  const [landed] = useState(justFolded);
   const call = useCallView();
   const { t, format } = useI18n();
   const router = useRouter();
@@ -38,6 +45,7 @@ export function CallMini() {
   const person = call.other;
   const onCallScreen = pathname.startsWith("/call/");
   const show = !!person && !onCallScreen && (call.phase === "outgoing" || call.phase === "connecting" || call.phase === "active");
+  const landed = useLandedWhen(show);
   const elapsed = call.startedAt && now ? Math.max(0, Math.floor((now - call.startedAt) / 1000)) : 0;
   const pictured = call.phase === "active" && call.remoteVideo && !!call.remoteStream;
   const thumb = useRef<HTMLVideoElement | null>(null);
@@ -165,7 +173,6 @@ export function CallMini() {
 // Everyone's voices keep playing from here, so the call never goes silent when its screen is left.
 export function GroupCallMini() {
   const { groupController: controller, state } = useApp();
-  const [landed] = useState(justFolded);
   const group = useGroupView();
   const { t, format } = useI18n();
   const router = useRouter();
@@ -181,6 +188,7 @@ export function GroupCallMini() {
   // A voice chat docks in its own chat (voice-chat.tsx), so there it needs no bar; elsewhere the bar leads back to the chat.
   const inVoiceChatHere = group.voiceChat && !!chat && pathname === `/chats/${chat.id}`;
   const show = inCall && !onGroupScreen && !!chat && !inVoiceChatHere;
+  const landed = useLandedWhen(show);
   const elapsed = group.startedAt && now ? Math.max(0, Math.floor((now - group.startedAt) / 1000)) : 0;
   const back = (e: React.MouseEvent<HTMLElement>) => {
     if (!chat) return;

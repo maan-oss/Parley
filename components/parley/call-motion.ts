@@ -4,7 +4,7 @@
 // computer. Once the call is over it fades off the screen behind it. Under reduced motion it only fades in, and goes at once.
 //
 // The folding and fading are done on a copy of the screen held over the page, so the next screen comes in still under it
-// (holdNextMove) and nothing waits for the motion. The copy's pictures are stills: the call's sound stays with the real ones.
+// (holdNextMove) and nothing waits for the motion; the copy waits for the next screen, and moves once it's there. The copy's pictures are stills: the call's sound stays with the real ones.
 import { EASE_CSS } from "./motion";
 import { holdNextMove } from "./shell";
 
@@ -30,12 +30,43 @@ if (typeof window !== "undefined") {
   );
 }
 
+// The page a call screen opens over, held as a copy under it while it opens: the call screen takes the whole window, so
+// the page itself is gone by then, and the screen would otherwise grow out of an empty window. Held when a key that opens
+// a call is pressed (marked data-opens-call, or the call bar); it lapses on its own if no call screen comes.
+let held: { ghost: HTMLElement; at: number } | null = null;
+function dropPage() {
+  held?.ghost.remove();
+  held = null;
+}
+export function holdPage() {
+  dropPage();
+  const page = document.querySelector<HTMLElement>("[data-shell-ready]");
+  const copy = ghostOf(page, 79);
+  if (!copy) return;
+  copy.ghost.removeAttribute("data-shell-ready");
+  const mine = { ghost: copy.ghost, at: performance.now() };
+  held = mine;
+  window.setTimeout(() => {
+    if (held === mine) dropPage();
+  }, 2500);
+}
+if (typeof window !== "undefined") {
+  window.addEventListener(
+    "click",
+    (e) => {
+      if (e.target instanceof Element && e.target.closest("[data-opens-call]")) holdPage();
+    },
+    { capture: true },
+  );
+}
+
 // The call bar that was tapped to come back to the call (call-mini.tsx).
 let bar: { box: Box; at: number } | null = null;
 export function openFromBar(el: Element | null) {
   if (!el) return;
   const r = el.getBoundingClientRect();
   bar = { box: { left: r.left, top: r.top, right: r.right, bottom: r.bottom }, at: performance.now() };
+  holdPage();
 }
 
 const inset = (b: Box, r: DOMRect, round: number) => `inset(${b.top - r.top}px ${r.right - b.right}px ${r.bottom - b.bottom}px ${b.left - r.left}px round ${round}px)`;
@@ -47,25 +78,33 @@ export function enterCall(el: HTMLElement, still: boolean) {
   const now = performance.now();
   const from = bar && now - bar.at < 1500 ? bar.box : null;
   const at = tap && now - tap.at < 1500 ? tap : null;
+  const page = held && now - held.at < 2500 ? held.ghost : null;
   bar = null;
   tap = null;
-  if (!r.width || !r.height) return;
-  if (still) {
-    el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: EASE_CSS });
-    return;
-  }
-  if (from) {
-    el.animate([{ clipPath: inset(from, r, 22), opacity: 0.6 }, { opacity: 1, offset: 0.35 }, { clipPath: WHOLE, opacity: 1 }], { duration: 440, easing: FOLD });
-    return;
-  }
+  held = null;
+  // The page it opens over stays under it until it has opened.
+  if (page) el.style.zIndex = "81";
+  const opened = (run?: Animation) => {
+    if (!page) return;
+    const done = () => {
+      page.remove();
+      el.style.zIndex = "";
+    };
+    if (!run) return done();
+    run.onfinish = done;
+    run.oncancel = done;
+    window.setTimeout(done, 1500);
+  };
+  if (!r.width || !r.height) return opened();
+  if (still) return opened(el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: EASE_CSS }));
+  if (from) return opened(el.animate([{ clipPath: inset(from, r, 22) }, { clipPath: WHOLE }], { duration: 440, easing: FOLD }));
   if (at && at.x >= r.left && at.x <= r.right && at.y >= r.top && at.y <= r.bottom) {
     const x = at.x - r.left;
     const y = at.y - r.top;
     const far = Math.hypot(Math.max(x, r.width - x), Math.max(y, r.height - y));
-    el.animate([{ clipPath: `circle(22px at ${x}px ${y}px)` }, { clipPath: `circle(${far}px at ${x}px ${y}px)` }], { duration: 480, easing: EASE_CSS });
-    return;
+    return opened(el.animate([{ clipPath: `circle(22px at ${x}px ${y}px)` }, { clipPath: `circle(${far}px at ${x}px ${y}px)` }], { duration: 480, easing: EASE_CSS }));
   }
-  el.animate([{ opacity: 0, transform: "scale(0.985)" }, { opacity: 1, transform: "none" }], { duration: 260, easing: EASE_CSS });
+  opened(el.animate([{ opacity: 0, transform: "scale(0.985)" }, { opacity: 1, transform: "none" }], { duration: 260, easing: EASE_CSS }));
 }
 
 // A still of what a video element is showing, drawn as it is drawn on the page (filled or whole, where its picture is
@@ -96,13 +135,41 @@ function stillOf(v: HTMLVideoElement): HTMLCanvasElement | null {
   return canvas;
 }
 
+// The picture a stream is showing right now, taken from a video on the page that plays it, as a small image: a stand-in
+// for a video that is about to show the same stream but hasn't drawn yet (the small picture after a swap). Null when no
+// video is showing it.
+export function frameOf(stream: MediaStream | null, width = 360): string | null {
+  if (!stream || typeof document === "undefined") return null;
+  for (const v of document.querySelectorAll("video")) {
+    if (v.srcObject !== stream || !v.videoWidth || !v.videoHeight || v.readyState < 2) continue;
+    const scale = Math.min(1, width / v.videoWidth);
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(v.videoWidth * scale);
+    canvas.height = Math.round(v.videoHeight * scale);
+    try {
+      canvas.getContext("2d")?.drawImage(v, 0, 0, canvas.width, canvas.height);
+      return canvas.toDataURL("image/jpeg", 0.85);
+    } catch {
+      return null;
+    }
+  }
+  return null;
+}
+
 // A copy of the screen, held over the page while it moves. Null when there's nothing to copy. Its pictures are stills of
 // what they show now (the call's sound stays with the real ones).
-function ghostOf(el: HTMLElement | null): { ghost: HTMLElement; r: DOMRect } | null {
+function ghostOf(el: HTMLElement | null, z = 80): { ghost: HTMLElement; r: DOMRect } | null {
   if (!el) return null;
   const r = el.getBoundingClientRect();
   if (!r.width || !r.height) return null;
   const ghost = el.cloneNode(true) as HTMLElement;
+  // A copy starts unscrolled: the places that were scrolled (a chat, a list) are scrolled to match once it's in the page.
+  const from = el.querySelectorAll("*");
+  const to = ghost.querySelectorAll("*");
+  const scrolled: [Element, number, number][] = [];
+  from.forEach((node, i) => {
+    if ((node.scrollTop || node.scrollLeft) && to[i]) scrolled.push([to[i], node.scrollTop, node.scrollLeft]);
+  });
   const live = [...el.querySelectorAll("video")];
   ghost.querySelectorAll("video").forEach((copy, i) => {
     const still = live[i] ? stillOf(live[i]) : null;
@@ -113,8 +180,11 @@ function ghostOf(el: HTMLElement | null): { ghost: HTMLElement; r: DOMRect } | n
   ghost.removeAttribute("id");
   ghost.setAttribute("aria-hidden", "true");
   ghost.inert = true;
-  Object.assign(ghost.style, { position: "fixed", left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px`, margin: "0", zIndex: "80", pointerEvents: "none" });
+  Object.assign(ghost.style, { position: "fixed", left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px`, margin: "0", zIndex: String(z), pointerEvents: "none" });
   document.body.appendChild(ghost);
+  for (const [node, top, left] of scrolled) {
+    node.scrollTo({ top, left, behavior: "instant" });
+  }
   holdNextMove();
   return { ghost, r };
 }
@@ -125,6 +195,24 @@ function play(ghost: HTMLElement, frames: Keyframe[], duration: number, easing: 
   run.onfinish = drop;
   run.oncancel = drop;
   window.setTimeout(drop, duration + 500);
+}
+
+// Copies waiting for their screen to go (playWhenGone).
+let waiting = 0;
+
+// The copy holds still over the screen until the screen itself has gone, so the next one is in place under it before it
+// moves: a move to another page can take a moment to arrive, and a copy moving over the same screen shows nothing. If the
+// screen is still there after a while, it moves anyway.
+function playWhenGone(el: HTMLElement, ghost: HTMLElement, frames: Keyframe[], duration: number, easing: string, onStart?: () => void) {
+  waiting++;
+  const since = performance.now();
+  const check = () => {
+    if (el.isConnected && performance.now() - since < 1500) return void requestAnimationFrame(check);
+    waiting--;
+    onStart?.();
+    play(ghost, frames, duration, easing);
+  };
+  requestAnimationFrame(check);
 }
 
 // The height of the phone's status bar, which the call bar sits under.
@@ -154,7 +242,7 @@ function barBox(r: DOMRect): Box {
 // page under it doesn't move after the fold.
 let foldedAt = -Infinity;
 export function justFolded() {
-  return performance.now() - foldedAt < 1200;
+  return waiting > 0 || performance.now() - foldedAt < 1200;
 }
 
 // Leaving a call screen while the call goes on: the screen folds up into the call bar, still the call's dark until it is
@@ -166,7 +254,9 @@ export function foldIntoBar(el: HTMLElement | null, still: boolean) {
   if (!held) return;
   const { ghost, r } = held;
   const to = inset(barBox(r), r, 22);
-  play(ghost, [{ clipPath: WHOLE, opacity: 1 }, { clipPath: to, opacity: 0.92, offset: 0.7 }, { clipPath: to, opacity: 0 }], 460, FOLD);
+  playWhenGone(el!, ghost, [{ clipPath: WHOLE, opacity: 1 }, { clipPath: to, opacity: 0.92, offset: 0.7 }, { clipPath: to, opacity: 0 }], 460, FOLD, () => {
+    foldedAt = performance.now();
+  });
 }
 
 // Closing a call that's over: the screen fades off the one behind it, easing back a touch as it goes.
@@ -174,5 +264,5 @@ export function fadeAway(el: HTMLElement | null, still: boolean) {
   if (still) return;
   const held = ghostOf(el);
   if (!held) return;
-  play(held.ghost, [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(1.015)" }], 300, EASE_CSS);
+  playWhenGone(el!, held.ghost, [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(1.015)" }], 300, EASE_CSS);
 }

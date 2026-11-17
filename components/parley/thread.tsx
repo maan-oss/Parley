@@ -1211,8 +1211,8 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                     <>
                       {/* Full-size keys with large icons, as a phone's call keys are. The handset is drawn a little smaller than
                           the camera, so the two weigh the same. */}
-                      <IconButton label={t("thread.call.video")} icon={VideoGlyph} tone="ghost" size="md" iconSize={28} tip="bottom" onClick={() => router.push(`/call/${partner.id}?media=video&dir=out`)} />
-                      <IconButton label={t("thread.call.voice")} icon={Phone} tone="ghost" size="md" iconSize={22} tip="bottom" onClick={() => router.push(`/call/${partner.id}?media=voice&dir=out`)} />
+                      <IconButton label={t("thread.call.video")} icon={VideoGlyph} tone="ghost" size="md" iconSize={28} tip="bottom" data-opens-call onClick={() => router.push(`/call/${partner.id}?media=video&dir=out`)} />
+                      <IconButton label={t("thread.call.voice")} icon={Phone} tone="ghost" size="md" iconSize={22} tip="bottom" data-opens-call onClick={() => router.push(`/call/${partner.id}?media=voice&dir=out`)} />
                     </>
                   )}
                   {canGroupCall && <GroupCallMenu chat={chat} />}

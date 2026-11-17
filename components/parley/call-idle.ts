@@ -48,6 +48,7 @@ export const EMPTY_GROUP: GroupView = {
   media: "voice",
   from: null,
   startedAt: null,
+  endedAt: null,
   muted: false,
   cameraOn: false,
   sharing: false,
