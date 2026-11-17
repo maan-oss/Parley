@@ -1680,7 +1680,7 @@ export function Empty({
 const TEXT_FIELD = 'input:not([type="checkbox"], [type="radio"], [type="range"], [type="button"], [type="submit"], [type="file"], [type="color"]), textarea, [contenteditable="true"], [contenteditable=""]';
 // The bars a notice rises above. The chat's whole dock counts, not only the message box inside it: a message request's panel
 // sits above the box, and a notice that rose only to the box would cover the panel's Accept.
-const LIFTED_BARS = "[data-tab-bar], [data-dock], [data-composer-dock], [data-selection-bar]";
+const LIFTED_BARS = "[data-tab-bar], [data-dock], [data-composer-dock], [data-selection-bar], [data-call-keys]";
 
 export function Toasts() {
   const { dismissToast } = useApp();
@@ -1716,8 +1716,10 @@ export function Toasts() {
     // A bar that gains or loses something while the screen stays put (a message request's panel arriving on an open chat)
     // moves the lift too. Read once per frame at most, however many changes arrive together.
     let queued = false;
+    // A bar arriving or going (a call's ring with its keys) moves it as well.
+    const isBar = (n: Node) => n instanceof Element && (n.matches(LIFTED_BARS) || !!n.querySelector(LIFTED_BARS));
     const watch = new MutationObserver((records) => {
-      if (queued || !records.some((r) => r.target instanceof Element && r.target.closest(LIFTED_BARS))) return;
+      if (queued || !records.some((r) => (r.target instanceof Element && r.target.closest(LIFTED_BARS)) || [...r.addedNodes].some(isBar) || [...r.removedNodes].some(isBar))) return;
       queued = true;
       requestAnimationFrame(() => {
         queued = false;

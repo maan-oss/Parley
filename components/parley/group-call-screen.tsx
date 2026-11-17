@@ -11,7 +11,7 @@ import { cn } from "@/lib/cn";
 import type { CallMedia, Id } from "@/lib/types";
 import { openDirect } from "@/app/actions";
 import type { CallReaction } from "./call-controller";
-import { AddPeopleSheet, CallButton, callGlow, CallHalo, CallHeader, CallMore, CallNotices, CallSheet, CallSwitch, useCameraCount, ControlBar, DeviceKey, EncryptedLine, EndButton, EndedActions, CallStatusLine, FloatingReactions, IslandRule, MinimiseIcon, PoorConnection, ProblemNote, ReactKey, SheetAction, StreamView, TopButton, useCanShareScreen, type MoreItem, type NoticeItem } from "./call-screen";
+import { AddPeopleSheet, CallButton, callGlow, useFirstFrame, CallHalo, CallHeader, CallMore, CallNotices, CallSheet, CallSwitch, useCameraCount, ControlBar, DeviceKey, EncryptedLine, EndButton, EndedActions, CallStatusLine, FloatingReactions, IslandRule, MinimiseIcon, PoorConnection, ProblemNote, ReactKey, SheetAction, StreamView, TopButton, useCanShareScreen, type MoreItem, type NoticeItem } from "./call-screen";
 import { useCallSpeaker, useDeviceChoice } from "./call-devices";
 import { useEffectsSupported } from "./camera-effects";
 import { EffectsIcon, EffectsTray } from "./call-effects";
@@ -19,9 +19,10 @@ import { problemDevice } from "./call-media";
 import { canMuteNow, GROUP_END_KEY, handQueue, MUTE_LIMIT, type GroupView } from "./group-call-controller";
 import { lookalikeOf, mixedScripts } from "@/lib/guest-name";
 import { useI18n } from "./i18n";
-import { useApp, useGroupView } from "./provider";
+import { useApp, useCalmMotion, useGroupView } from "./provider";
+import { enterCall, fadeAway, foldIntoBar } from "./call-motion";
 import { Band } from "./banner";
-import { Avatar, useIsDesktop, useNow } from "./ui";
+import { Avatar, useIsDesktop, useNow, usePrefersReducedMotion } from "./ui";
 import { useScreenShareGuard } from "./screen-share-guard";
 import { groupCallHref } from "./call-href";
 import { useCallPip, useGroupPip } from "./call-pip";
@@ -143,6 +144,7 @@ function GroupTile({
   reactions = [],
   onPress,
   onSpeaking,
+  moves,
 }: {
   tile: Tile;
   fit?: "cover" | "contain";
@@ -154,6 +156,9 @@ function GroupTile({
   reactions?: CallReaction[];
   onPress?: () => void;
   onSpeaking?: (key: string) => void;
+  // In the grid: what decides where this tile goes. When it changes (someone joins or leaves), the tile moves and resizes to
+  // its new place rather than jumping there.
+  moves?: string;
 }) {
   const { t } = useI18n();
   const speaking = useSpeaking(tile.stream, !!tile.muted);
@@ -164,16 +169,27 @@ function GroupTile({
   }, [speaking, mine, onSpeaking, tile.key]);
   const ref = useRef<HTMLDivElement>(null);
   useTileReport(ref, tile.mine ? null : tile.key, fit);
+  // Someone's picture shows once it has a frame to draw; until then their card stays, rather than a black tile.
+  const videoEl = useRef<HTMLVideoElement | null>(null);
+  const pictureEl = useCallback(() => videoEl.current, []);
+  const pictured = useFirstFrame(tile.video, pictureEl);
   const ink = nameInk(tile.hue);
   const name = label ?? tile.name;
+  // The corners are drawn from the style, so they stay round while the tile changes size.
+  const corner = { borderRadius: compact ? 14 : 18 };
   return (
-    <div
+    <motion.div
       ref={ref}
+      layout={moves !== undefined}
+      layoutDependency={moves}
+      initial={{ opacity: 0, scale: 0.94 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={tileMove}
       data-peer={tile.name}
       data-call-tile={tile.key}
       data-speaking={speaking || undefined}
       data-hand={tile.hand || undefined}
-      style={tile.video ? style : { ...style, backgroundImage: tileWash(tile.hue, compact) }}
+      style={pictured ? { ...style, ...corner } : { ...style, ...corner, backgroundImage: tileWash(tile.hue, compact) }}
       role={onPress ? "button" : undefined}
       tabIndex={onPress ? 0 : undefined}
       aria-label={onPress ? tile.full : undefined}
@@ -188,23 +204,24 @@ function GroupTile({
             }
           : undefined
       }
-      className={cn("relative min-h-0 min-w-0 overflow-hidden rounded-[18px] bg-(--call-card)", onPress && "cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white", className)}
+      className={cn("relative min-h-0 min-w-0 overflow-hidden bg-(--call-card)", onPress && "cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white", className)}
     >
       <StreamView
         stream={tile.stream}
+        elementRef={(el) => (videoEl.current = el)}
         muted={tile.mine}
         fit={fit}
         mirror={tile.mine && !tile.screen && tile.mirror !== false}
-        className={cn("absolute inset-0 size-full", !tile.video && "opacity-0")}
+        className={cn("absolute inset-0 size-full transition-opacity duration-300", !pictured && "opacity-0")}
       />
-      {tile.video ? (
-        <div className={cn("pointer-events-none absolute inset-x-0 top-0 flex items-center gap-1.5 bg-gradient-to-b from-black/50 to-transparent [text-shadow:0_1px_2px_rgb(0_0_0/0.55)]", compact ? "px-2 pt-1.5 pb-4" : "px-3 pt-2.5 pb-7")}>
+      {pictured ? (
+        <motion.div layout="position" layoutDependency={moves} className={cn("pointer-events-none absolute inset-x-0 top-0 flex items-center gap-1.5 bg-gradient-to-b from-black/50 to-transparent [text-shadow:0_1px_2px_rgb(0_0_0/0.55)]", compact ? "px-2 pt-1.5 pb-4" : "px-3 pt-2.5 pb-7")}>
           <span className={cn("min-w-0 truncate font-semibold text-white", compact ? "text-[12px]" : "text-[14px]")}>
             {name}
             {tile.status ? ` · ${tile.status}` : ""}
           </span>
           {tile.muted && <MicOff size={compact ? 12 : 14} className="shrink-0 text-white" role="img" aria-label={t("calls.tile.muted")} />}
-        </div>
+        </motion.div>
       ) : compact ? (
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 p-2">
           <Avatar name={tile.full} hue={tile.hue} photo={tile.photo} size={avatar} />
@@ -215,28 +232,31 @@ function GroupTile({
         </div>
       ) : (
         <>
-          <div className="absolute start-3.5 end-3.5 top-3 min-w-0">
+          <motion.div layout="position" layoutDependency={moves} className="absolute start-3.5 end-3.5 top-3 min-w-0">
             <p className="truncate text-[20px] leading-tight font-semibold md:text-[22px]" style={{ color: ink }}>
               {name}
             </p>
             {tile.status && <p className="mt-0.5 truncate text-[13px] text-(--call-dim)">{tile.status}</p>}
-          </div>
-          <div className="absolute start-3 end-3.5 bottom-3 flex items-center gap-3">
+          </motion.div>
+          <motion.div layout="position" layoutDependency={moves} className="absolute start-3 end-3.5 bottom-3 flex items-center gap-3">
             <Avatar name={tile.full} hue={tile.hue} photo={tile.photo} size={avatar} />
             <VoiceLine on={speaking} muted={!!tile.muted} />
-          </div>
+          </motion.div>
         </>
       )}
       {tile.hand && (
-        <span role="img" aria-label={t("calls.hand.raised")} className={cn("absolute end-2 top-2 grid place-items-center rounded-full bg-white leading-none shadow-[0_4px_12px_-4px_rgb(0_0_0/0.6)]", compact ? "size-6 text-[13px]" : "size-8 text-[17px]")}>
+        <motion.span layout="position" layoutDependency={moves} role="img" aria-label={t("calls.hand.raised")} className={cn("absolute end-2 top-2 grid place-items-center rounded-full bg-white leading-none shadow-[0_4px_12px_-4px_rgb(0_0_0/0.6)]", compact ? "size-6 text-[13px]" : "size-8 text-[17px]")}>
           ✋
-        </span>
+        </motion.span>
       )}
       <FloatingReactions reactions={reactions} className={compact ? "start-1 bottom-1 h-24" : "start-2 bottom-12"} />
       <span aria-hidden className={cn("pointer-events-none absolute inset-0 rounded-[inherit] transition-opacity duration-200", speaking ? "opacity-100" : "opacity-0")} style={{ boxShadow: `inset 0 0 0 2.5px ${ink}` }} />
-    </div>
+    </motion.div>
   );
 }
+
+// How a tile moves to its new place in the grid: quick, with no give, so the grid settles at once.
+const tileMove = { type: "spring", visualDuration: 0.38, bounce: 0 } as const;
 
 // Tells the call how big someone's picture is drawn and whether any of it is on screen (setTile in group-call-controller.ts),
 // so the media server sends the size the tile needs, and nothing while it can't be seen.
@@ -321,7 +341,11 @@ function CallGrid({
   // Nobody else here yet and no picture of your own: the call's picture in the middle, as a one-to-one call shows while it
   // rings, not a large empty tile with your name on it.
   if (solo && tiles.length === 1 && tiles[0].mine && !tiles[0].video) {
-    return <div className="relative z-10 flex min-h-0 flex-1 flex-col items-center justify-center gap-5 px-6 pt-[calc(env(safe-area-inset-top)+96px)] pb-6">{solo}</div>;
+    return (
+      <div className="relative z-10 flex min-h-0 flex-1 flex-col items-center px-6 pt-[calc(max(8px,env(safe-area-inset-top))+96px)]">
+        <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-5 py-6">{solo}</div>
+      </div>
+    );
   }
   // A shared screen takes the big space; then whoever this person pinned; then, in the speaker view, whoever is talking
   // (or the first of the others until someone does).
@@ -348,7 +372,7 @@ function CallGrid({
           {tiles
             .filter((x) => x !== spotlight)
             .map((x) => (
-              <GroupTile key={x.key} tile={x} avatar={36} compact reactions={reactionsOf(x)} onPress={press(x)} onSpeaking={onSpeaking} className="h-[96px] w-[76px] shrink-0 rounded-[14px] md:h-[112px] md:w-[168px]" />
+              <GroupTile key={x.key} tile={x} avatar={36} compact reactions={reactionsOf(x)} onPress={press(x)} onSpeaking={onSpeaking} className="h-[96px] w-[76px] shrink-0 md:h-[112px] md:w-[168px]" />
             ))}
         </div>
       </div>
@@ -373,8 +397,10 @@ function CallGrid({
       )}
       style={{ gridTemplateColumns: `repeat(${plan.cols}, minmax(0, 1fr))`, gridAutoRows: scroll ? (desktop ? "calc((100% - 5 * 0.625rem) / 6.4)" : "calc((100% - 4 * 0.5rem) / 4.4)") : undefined }}
     >
+      {/* Someone joining comes in at their place as the others make room; when someone leaves, the rest close up. A grid that
+          scrolls doesn't move its tiles: there are too many to follow. */}
       {ordered.map((x, i) => (
-        <GroupTile key={x.key} tile={x} avatar={avatar} style={plan.place(i)} reactions={reactionsOf(x)} onPress={press(x)} onSpeaking={onSpeaking} className="min-h-[96px]" />
+        <GroupTile key={x.key} tile={x} avatar={avatar} style={plan.place(i)} reactions={reactionsOf(x)} onPress={press(x)} onSpeaking={onSpeaking} className="min-h-[96px]" moves={scroll ? undefined : `${ordered.length}:${i}:${desktop ? "w" : "n"}`} />
       ))}
     </div>
   );
@@ -1117,6 +1143,19 @@ export function GroupCallScreen({ chatId, media, dir, cameraOff = false, ring }:
   const [people, setPeople] = useState(false);
   const [layout, setLayout] = useState<CallLayout>("grid");
   const [effects, setEffects] = useState(false);
+  const calmMotion = useCalmMotion();
+  const reduceMotion = usePrefersReducedMotion() || calmMotion;
+  // The screen's way in, as its stage is put in the page (call-motion.ts). Opened under the group's ring, it is already
+  // covered and needs none: the ring fades off it.
+  const stage = useRef<HTMLDivElement | null>(null);
+  const entered = useRef(false);
+  const answering = dir === "in" && group.chatId === chatId && group.phase === "incoming";
+  const placeStage = (el: HTMLDivElement | null) => {
+    stage.current = el;
+    if (!el || entered.current) return;
+    entered.current = true;
+    if (!answering) enterCall(el, reduceMotion);
+  };
 
   // Starting or joining happens once per visit, and again after "Try again".
   // Only the first visit starts or joins; the rest is read as it is then.
@@ -1154,6 +1193,20 @@ export function GroupCallScreen({ chatId, media, dir, cameraOff = false, ring }:
     controller.setAdmins(adminList ? adminList.split(",") : []);
   }, [controller, adminList]);
 
+  // A call that was on and ended plainly (everyone left, or this person did) closes by itself after a moment, as a
+  // one-to-one call's does; one that ended any other way waits for Done, so its reason can be read.
+  const closesItself = ended && group.endReason === "hangup" && !group.error;
+  const closeNow = useEffectEvent(() => {
+    fadeAway(stage.current, reduceMotion);
+    controller.reset();
+    router.replace(`/chats/${chatId}`);
+  });
+  useEffect(() => {
+    if (!closesItself) return;
+    const timer = window.setTimeout(closeNow, 2400);
+    return () => window.clearTimeout(timer);
+  }, [closesItself]);
+
   if (!chat) {
     return (
       <div className="flex flex-1 flex-col items-center justify-center gap-4 p-8 text-center">
@@ -1186,7 +1239,10 @@ export function GroupCallScreen({ chatId, media, dir, cameraOff = false, ring }:
       case "live":
         if (group.reconnecting) return t("calls.status.reconnecting");
         if (group.held) return t("calls.status.onHold");
-        return others.length === 0 ? t("calls.status.ringing") : format.callDuration(elapsed);
+        // Alone so far: ringing the group, unless others are in the call already and this person's link to them is still
+        // being made (they joined it).
+        if (others.length === 0) return (liveHere?.count ?? 0) > 1 ? t("calls.status.connecting") : t("calls.status.ringing");
+        return format.callDuration(elapsed);
       case "ended":
         return group.error && !problemDevice(group.error) ? errorText(group.error) : t(GROUP_END_KEY[group.endReason ?? ""] ?? "calls.status.ended");
       default:
@@ -1195,10 +1251,15 @@ export function GroupCallScreen({ chatId, media, dir, cameraOff = false, ring }:
   })();
 
   const done = () => {
+    fadeAway(stage.current, reduceMotion);
     controller.reset();
     router.replace(`/chats/${chatId}`);
   };
-  const back = () => router.push(`/chats/${chatId}`);
+  // Minimised, the call screen folds up into the call bar as the chat comes in under it (call-motion.ts).
+  const back = () => {
+    if (inCall) foldIntoBar(stage.current, reduceMotion);
+    router.push(`/chats/${chatId}`);
+  };
   const retry = () => {
     controller.reset();
     started.current = false;
@@ -1211,7 +1272,7 @@ export function GroupCallScreen({ chatId, media, dir, cameraOff = false, ring }:
   const outside = inCall ? chat.memberIds.filter((id) => id !== state.me.id && !inIds.has(id)) : [];
 
   return (
-    <div className="focus-light relative flex min-h-0 flex-1 flex-col overflow-hidden bg-(--call-stage) text-white select-none">
+    <div ref={placeStage} className="focus-light relative flex min-h-0 flex-1 flex-col overflow-hidden bg-(--call-stage) text-white select-none">
       {/* Before anyone else is in the call and after it ends, the group's colour lights the stage behind its picture, as on a
           one-to-one call, and dims once it's over. */}
       {(!inCall || solo) && <div aria-hidden className={cn("pointer-events-none absolute inset-0 transition-opacity duration-700 ease-out", ended ? "opacity-40" : "opacity-100")} style={{ background: callGlow(chat.hue) }} />}
@@ -1244,6 +1305,19 @@ export function GroupCallScreen({ chatId, media, dir, cameraOff = false, ring }:
       ) : ended && !deviceStop ? (
         // Over: the name where it was during the call, over how it ended, as a one-to-one call's end.
         <CallHeader large start={null} title={chat.name} status={<CallStatusLine className="truncate" text={statusText} running={false} />} />
+      ) : !deviceStop ? (
+        // Joining, or nothing to join here: the name where the ring had it and the call will keep it.
+        <CallHeader
+          large
+          start={null}
+          title={chat.name}
+          status={
+            <>
+              <Lock size={11} strokeWidth={2.5} className="shrink-0" role="img" aria-label={t("calls.screen.encrypted")} />
+              <CallStatusLine className="truncate tabular-nums" text={statusText} running={timerShown} />
+            </>
+          }
+        />
       ) : (
         <div className="absolute inset-x-0 top-0 z-20 px-3 pt-[max(10px,env(safe-area-inset-top))]">
           <EncryptedLine className="pt-3.5" />
@@ -1264,11 +1338,10 @@ export function GroupCallScreen({ chatId, media, dir, cameraOff = false, ring }:
       )}
 
       {!inCall && (
-        <div className={cn("relative z-10 flex min-h-0 flex-1 flex-col items-center px-6 text-center", ended && !deviceStop ? "pt-[calc(max(8px,env(safe-area-inset-top))+96px)]" : "pt-[calc(max(8px,env(safe-area-inset-top))+64px)]")}>
-          {!(ended && !deviceStop) && (
+        <div className={cn("relative z-10 flex min-h-0 flex-1 flex-col items-center px-6 text-center", deviceStop ? "pt-[calc(max(8px,env(safe-area-inset-top))+64px)]" : "pt-[calc(max(8px,env(safe-area-inset-top))+96px)]")}>
+          {deviceStop && (
             <div className="max-w-full">
               <h1 className="truncate text-[28px] font-semibold tracking-[-0.01em] md:text-[32px]">{chat.name}</h1>
-              {!deviceStop && <CallStatusLine className="mt-1 text-[15px] text-(--call-dim) tabular-nums" text={statusText} running={timerShown} />}
             </div>
           )}
           <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-6 py-6">
@@ -1284,17 +1357,20 @@ export function GroupCallScreen({ chatId, media, dir, cameraOff = false, ring }:
         </div>
       )}
 
-      {inCall && <GroupControls onPeople={() => setPeople(true)} layout={layout} onLayout={setLayout} />}
+      {/* The foot: the controls, the keys after the call, or the way back to the chat. While the group's picture is in the
+          middle it is as tall as the ring's keys, so the picture holds its place from the ring into the call. */}
+      <div data-call-keys className={cn("relative z-20 flex shrink-0 flex-col justify-end", (!inCall || solo) && "min-h-[calc(max(32px,env(safe-area-inset-bottom))+105px)]")}>
+        {inCall && <GroupControls onPeople={() => setPeople(true)} layout={layout} onLayout={setLayout} />}
+        {ended && <EndedActions onDone={done} again={deviceStop ? { label: t("calls.end.tryAgain"), onClick: retry } : undefined} />}
+        {(elsewhere || nothingHere) && !ended && (
+          <div className="flex justify-center pb-[max(28px,env(safe-area-inset-bottom))]">
+            <button onClick={back} className="h-12 rounded-full bg-white px-8 text-[15px] font-semibold text-(--call-stage) transition-transform active:scale-[0.97] focus-light">
+              {t("info.backToChat")}
+            </button>
+          </div>
+        )}
+      </div>
       {effectsShown && <GroupEffects onClose={() => setEffects(false)} />}
-
-      {ended && <EndedActions onDone={done} again={deviceStop ? { label: t("calls.end.tryAgain"), onClick: retry } : undefined} />}
-      {(elsewhere || nothingHere) && !ended && (
-        <div className="relative z-20 flex justify-center pb-[max(28px,env(safe-area-inset-bottom))]">
-          <button onClick={back} className="h-12 rounded-full bg-white px-8 text-[15px] font-semibold text-(--call-stage) transition-transform active:scale-[0.97] focus-light">
-            {t("info.backToChat")}
-          </button>
-        </div>
-      )}
     </div>
   );
 }

@@ -21,8 +21,9 @@ import { EffectsIcon, EffectsTray } from "./call-effects";
 import type { Key } from "@/lib/i18n";
 import { useI18n } from "./i18n";
 import { useApp, useCalmMotion, useCallView } from "./provider";
-import { holdNextMove } from "./shell";
-import { Avatar, Reveal, spring, useIsDesktop, useLayer, useMounted, useNow, usePrefersReducedMotion, VideoNoteIcon } from "./ui";
+import { enterCall, fadeAway, foldIntoBar } from "./call-motion";
+import { screenBefore } from "./shell";
+import { AutoHeight, Avatar, fade, Reveal, spring, useIsDesktop, useLayer, useMounted, useNow, usePrefersReducedMotion, VideoNoteIcon } from "./ui";
 import { ScreenedWords, ScreeningPanel, ScreeningSent } from "./call-screening";
 import { useScreenShareGuard } from "./screen-share-guard";
 import { useCallPip, useOnePip } from "./call-pip";
@@ -36,7 +37,7 @@ export { callBackdrop, callGlow };
 
 // A stream in a video element. Its audio plays through the same element, so each stream is played once, through the
 // speaker the person picked on a computer (call-devices.ts). The picture's shape is noted for picture in picture.
-export function StreamView({ stream, muted, fit = "cover", mirror, className, elementRef }: { stream: MediaStream | null; muted?: boolean; fit?: "cover" | "contain"; mirror?: boolean; className?: string; elementRef?: (el: HTMLVideoElement | null) => void }) {
+export function StreamView({ stream, muted, fit = "cover", mirror, className, elementRef, onAspect }: { stream: MediaStream | null; muted?: boolean; fit?: "cover" | "contain"; mirror?: boolean; className?: string; elementRef?: (el: HTMLVideoElement | null) => void; onAspect?: (aspect: number) => void }) {
   const ref = useRef<HTMLVideoElement | null>(null);
   const { speaker } = useDeviceChoice();
   useEffect(() => {
@@ -55,9 +56,62 @@ export function StreamView({ stream, muted, fit = "cover", mirror, className, el
       autoPlay
       playsInline
       muted={muted}
-      onResize={(e) => noteAspect(stream, e.currentTarget.videoWidth, e.currentTarget.videoHeight)}
-      className={cn("bg-black", fit === "contain" ? "object-contain" : "object-cover", mirror && "-scale-x-100", className)}
+      onResize={(e) => {
+        const { videoWidth: w, videoHeight: h } = e.currentTarget;
+        noteAspect(stream, w, h);
+        if (w && h) onAspect?.(w / h);
+      }}
+      // Cropped to fill, a picture keeps its upper middle, where a face is: an upright phone's picture in a wide tile shows the
+      // face rather than a band across the chest.
+      className={cn("bg-black", fit === "contain" ? "object-contain" : "object-cover object-[50%_30%]", mirror && "-scale-x-100", className)}
     />
+  );
+}
+
+// Whether a video element has drawn a frame since `on` became true: a picture whose camera has just come on is shown once
+// there is something to show, not as a black screen while its first frame travels. A frame the browser hands to the
+// screen says so (requestVideoFrameCallback); a browser without it is taken at its picture's size; and after a few seconds
+// the picture is shown whatever, so it can never stay hidden.
+export function useFirstFrame(on: boolean, element: () => HTMLVideoElement | null): boolean {
+  const [drawn, setDrawn] = useState(false);
+  if (!on && drawn) setDrawn(false);
+  useEffect(() => {
+    if (!on) return;
+    const el = element();
+    let live = true;
+    const show = () => {
+      if (live) setDrawn(true);
+    };
+    const timer = window.setTimeout(show, 4000);
+    if (!el) return () => window.clearTimeout(timer);
+    const sized = () => {
+      if (el.videoWidth > 0) show();
+    };
+    let frame = 0;
+    if (typeof el.requestVideoFrameCallback === "function") frame = el.requestVideoFrameCallback(show);
+    else {
+      el.addEventListener("resize", sized);
+      queueMicrotask(sized);
+    }
+    return () => {
+      live = false;
+      window.clearTimeout(timer);
+      if (frame) el.cancelVideoFrameCallback(frame);
+      el.removeEventListener("resize", sized);
+    };
+  }, [on, element]);
+  return on && drawn;
+}
+
+// Whether the screen is clearly wider than it is tall, kept up to date as the window changes or the phone turns.
+function useStageWide(): boolean {
+  return useSyncExternalStore(
+    (cb) => {
+      window.addEventListener("resize", cb);
+      return () => window.removeEventListener("resize", cb);
+    },
+    () => window.innerWidth > window.innerHeight * 1.15,
+    () => false,
   );
 }
 
@@ -701,11 +755,14 @@ export function EncryptedLine({ className }: { className?: string }) {
 }
 
 // The person's picture while there is no video: large and plain, with rings spreading out from it while the call rings.
-export function CallHalo({ name, hue, photo, size, ringing = false }: { name: string; hue: number; photo?: string; size: number; ringing?: boolean }) {
+// `children` hang under it (a mute, the choice of camera on a ring) without moving it, so the picture holds its place from
+// the ring to the call to its end.
+export function CallHalo({ name, hue, photo, size, ringing = false, children }: { name: string; hue: number; photo?: string; size: number; ringing?: boolean; children?: ReactNode }) {
   return (
     <div className="relative grid place-items-center" style={{ width: size, height: size }}>
       {ringing && [0, 1, 2].map((i) => <span key={i} aria-hidden className="call-ring pointer-events-none absolute inset-0 rounded-full border border-white/25" style={{ animationDelay: `${i * 0.8}s` }} />)}
       <Avatar name={name} hue={hue} photo={photo} size={size} />
+      {children && <div className="absolute top-full left-1/2 mt-6 flex w-[min(360px,calc(100vw-48px))] -translate-x-1/2 flex-col items-center gap-3">{children}</div>}
     </div>
   );
 }
@@ -787,40 +844,26 @@ export function EndedActions({ onDone, doneLabel, again, record }: { onDone: () 
   );
 }
 
+// Answering a ring from the ring screen (incoming-call.tsx): the call screen opens under the ring, and answers once it is on
+// screen, so the ring fades off the call itself rather than off the chat list behind it. If the screen hasn't come up in a
+// moment (a slow network), the call is answered anyway.
+let pendingAnswer: { callId: string; timer: number; run: () => void } | null = null;
+export function answerWhenShown(callId: string, run: () => void) {
+  if (pendingAnswer) window.clearTimeout(pendingAnswer.timer);
+  const timer = window.setTimeout(() => takeAnswer(callId)?.(), 2500);
+  pendingAnswer = { callId, timer, run };
+}
+function takeAnswer(callId: string | null): (() => void) | null {
+  const a = pendingAnswer;
+  if (!a || a.callId !== callId) return null;
+  window.clearTimeout(a.timer);
+  pendingAnswer = null;
+  return a.run;
+}
+
 // Answering a ring. On the full screen ring they're WhatsApp's round keys at the foot: decline in red on the start side,
 // accept in green, and (for a one-to-one call) a message key on the end side to turn it down with a quick reply. On a
 // computer's ring card, two pills side by side. A group call's keys read Ignore and Join.
-// A call screen being left while the call goes on folds up into the call bar at the top of the screen: a copy of it is held
-// over the page and drawn in to a pill at the top as it fades, while the next screen comes in still beneath it (holdNextMove).
-// Its pictures are left out of the copy (the call's sound stays with the real one, which the call bar keeps).
-function foldIntoBar(el: HTMLElement | null, still: boolean) {
-  if (!el || still) return;
-  const r = el.getBoundingClientRect();
-  if (!r.width || !r.height) return;
-  const ghost = el.cloneNode(true) as HTMLElement;
-  ghost.querySelectorAll("video, audio, canvas").forEach((v) => v.remove());
-  ghost.removeAttribute("id");
-  ghost.setAttribute("aria-hidden", "true");
-  ghost.inert = true;
-  Object.assign(ghost.style, { position: "fixed", left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px`, margin: "0", zIndex: "80", pointerEvents: "none" });
-  document.body.appendChild(ghost);
-  holdNextMove();
-  const side = Math.max(12, r.width * 0.04);
-  const bottom = Math.max(0, r.height - 64);
-  const fold = ghost.animate(
-    [
-      { clipPath: "inset(0px 0px 0px 0px round 0px)", opacity: 1, transform: "none" },
-      { clipPath: `inset(10px ${side}px ${bottom * 0.55}px ${side}px round 28px)`, opacity: 0.9, offset: 0.55 },
-      { clipPath: `inset(10px ${side}px ${bottom}px ${side}px round 28px)`, opacity: 0, transform: "translateY(-6px)" },
-    ],
-    { duration: 440, easing: "cubic-bezier(0.32, 0.72, 0, 1)", fill: "forwards" },
-  );
-  const drop = () => ghost.remove();
-  fold.onfinish = drop;
-  fold.oncancel = drop;
-  window.setTimeout(drop, 900);
-}
-
 export function AnswerButtons({ video, onDecline, onAccept, onMessage, declineLabel, acceptLabel, compact = false }: { video: boolean; onDecline: () => void; onAccept: () => void; onMessage?: () => void; declineLabel?: string; acceptLabel?: string; compact?: boolean }) {
   const { t } = useI18n();
   const Accept = video ? Video : Phone;
@@ -931,7 +974,10 @@ function SelfView({ stage, stream, mirror, contain, label, top, bottom, onTap }:
       className="absolute end-3 z-10 h-[164px] w-[108px] cursor-grab touch-none overflow-hidden rounded-[14px] bg-black shadow-[0_18px_40px_-12px_rgb(0_0_0/0.7)] ring-1 ring-white/15 active:cursor-grabbing md:end-6 md:h-[160px] md:w-[240px]"
       aria-label={label}
     >
-      <StreamView stream={stream} muted fit={contain ? "contain" : "cover"} mirror={mirror} className="pointer-events-none size-full" />
+      {/* A new picture here (the two swapped) fades up from the dark rather than cutting in. */}
+      <motion.div key={stream?.id ?? "none"} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={fade} className="size-full">
+        <StreamView stream={stream} muted fit={contain ? "contain" : "cover"} mirror={mirror} className="pointer-events-none size-full" />
+      </motion.div>
     </motion.div>
   );
 }
@@ -994,6 +1040,14 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
   const live = onThisCall && (call.phase === "outgoing" || call.phase === "incoming" || call.phase === "connecting" || call.phase === "active");
   const active = onThisCall && call.phase === "active";
   const remoteVideoOn = active && call.remoteVideo && !!call.remoteStream;
+  // Shown once it has a frame to draw (useFirstFrame).
+  const pictured = useFirstFrame(remoteVideoOn, remoteVideo);
+  // The other person's picture fills the screen, except an upright phone's picture on a computer's wide window: filled, that
+  // would be a band across their face, magnified, so it is shown whole, as a computer's video apps show one. (A wide
+  // picture on a phone fills it, as WhatsApp's does: its middle, where the face is, is what's kept.)
+  const [remoteAspect, setRemoteAspect] = useState(0);
+  const stageWide = useStageWide();
+  const remoteFit: "cover" | "contain" = stageWide && remoteAspect > 0 && remoteAspect < 0.85 ? "contain" : "cover";
   const selfVideoOn = onThisCall && (call.cameraOn || call.sharing) && !!call.localStream;
   const hasCamera = onThisCall && !!call.localStream?.getVideoTracks().length;
   const cameras = useCameraCount(onThisCall && call.cameraOn);
@@ -1008,7 +1062,7 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
   const [swapped, setSwapped] = useState(false);
   // "Add people": the people this person knows, other than the one on the call, to ring into it.
   const [adding, setAdding] = useState(false);
-  const swap = swapped && remoteVideoOn && selfVideoOn;
+  const swap = swapped && pictured && selfVideoOn;
   // The speaker key of the phone apps: at the ear for a voice call, on the loudspeaker once there's video.
   const speaker = useCallSpeaker(live && call.phase !== "incoming", onThisCall && (call.cameraOn || remoteVideoOn));
   // Video effects: the wand chip while the camera is on, which opens the effects tray over the call.
@@ -1046,7 +1100,7 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
   // With video on, the controls fade away after a few quiet seconds and return on movement.
   // Idle is worked out from the last movement and the once-a-second clock, so nothing is set inside an effect.
   const [lastMove, setLastMove] = useState(0);
-  const idle = (remoteVideoOn || selfVideoOn) && lastMove > 0 && !!now && now - lastMove > 3500;
+  const idle = (pictured || selfVideoOn) && lastMove > 0 && !!now && now - lastMove > 3500;
   const chrome = !idle;
 
   const elapsed = call.startedAt && now ? Math.max(0, Math.floor(((call.phase === "ended" && call.endedAt ? call.endedAt : now) - call.startedAt) / 1000)) : 0;
@@ -1088,9 +1142,40 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
     if (live) await controller.hangUp();
   };
 
+  // Closing the call screen once the call is over: back to wherever it was opened from (the chat, the chat list, Calls),
+  // or Calls when it was opened on its own. The screen fades off the one behind it.
   const done = () => {
+    fadeAway(stage.current, reduceMotion);
     controller.reset();
-    router.replace("/calls");
+    const from = screenBefore();
+    if (from && !/^\/(call|group-call|call-room)\//.test(from)) router.back();
+    else router.replace("/calls");
+  };
+  // A call that was on and ended plainly closes by itself after a moment, as WhatsApp's does, once its end and how long it
+  // lasted have shown. One that leaves a choice (no answer, a dropped connection, a device refused) waits for it.
+  const closesItself = endedHere && !!call.startedAt && call.endReason === "hangup";
+  const closeNow = useEffectEvent(() => done());
+  useEffect(() => {
+    if (!closesItself) return;
+    const timer = window.setTimeout(closeNow, 2400);
+    return () => window.clearTimeout(timer);
+  }, [closesItself]);
+
+  // Answered on the ring: the screen is up under it now, so the call is answered (answerWhenShown).
+  const ringingHere = onThisCall && call.phase === "incoming";
+  const ringCallId = call.callId;
+  useEffect(() => {
+    if (ringingHere) takeAnswer(ringCallId)?.();
+  }, [ringingHere, ringCallId]);
+
+  // The screen's way in, as its stage is put in the page (call-motion.ts). Opened under the ring, it is already covered and
+  // needs none: the ring fades off it.
+  const entered = useRef(false);
+  const placeStage = (el: HTMLDivElement | null) => {
+    stage.current = el;
+    if (!el || entered.current) return;
+    entered.current = true;
+    if (!ringingHere) enterCall(el, reduceMotion);
   };
 
   const again = () => {
@@ -1159,25 +1244,42 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
 
   return (
     <div
-      ref={stage}
+      ref={placeStage}
       onPointerMove={() => setLastMove(Date.now())}
       onClick={() => setLastMove(Date.now())}
       className="focus-light relative flex min-h-0 flex-1 flex-col overflow-hidden bg-(--call-stage) text-white select-none"
     >
-      {/* With no picture on the stage, it takes the person's colour as a soft light behind them. */}
-      {!remoteVideoOn && !swap && <div aria-hidden className={cn("pointer-events-none absolute inset-0 transition-opacity duration-700 ease-out", ended ? "opacity-40" : "opacity-100")} style={{ background: callGlow(hue) }} />}
-      {/* One element carries the other person's picture and voice. Hidden when there is no picture, or while the pictures
-          are swapped (the small one then shows it, muted). */}
+      {/* A picture whose shape is the other way round from the screen's (a phone held upright, on a computer) is shown whole,
+          over a soft, dim copy of itself, rather than cropped to a band across the middle of a face. */}
+      {remoteVideoOn && !swap && remoteFit === "contain" && !call.remoteScreen && (
+        <StreamView stream={call.remoteStream} muted className="pointer-events-none absolute inset-0 size-full scale-110 opacity-45 blur-2xl" />
+      )}
+      {/* One element carries the other person's picture and voice. Hidden when there is no picture; while the pictures are
+          swapped it stays under this person's own (and the small one shows it too, muted). */}
       {onThisCall && call.remoteStream && (
         <StreamView
           stream={call.remoteStream}
           elementRef={(el) => (remoteVideoEl.current = el)}
-          fit={call.remoteScreen ? "contain" : "cover"}
-          className={remoteVideoOn && !swap ? "absolute inset-0 size-full" : "pointer-events-none absolute size-px opacity-0"}
+          onAspect={setRemoteAspect}
+          fit={call.remoteScreen ? "contain" : remoteFit}
+          className={remoteVideoOn ? cn("absolute inset-0 size-full", remoteFit === "contain" && "bg-transparent") : "pointer-events-none absolute size-px opacity-0"}
         />
       )}
-      {swap && <StreamView stream={ownPicture} muted fit={call.sharing ? "contain" : "cover"} mirror={ownMirror} className="absolute inset-0 size-full" />}
-      {remoteVideoOn && (
+      {/* Their camera's "on" comes a moment before its first frame (a second or two on a slow network). Until a frame is
+          drawn the stage stays as it was, their picture and colour, and then the picture comes up through it. */}
+      {remoteVideoOn && !swap && <div aria-hidden className={cn("pointer-events-none absolute inset-0 bg-(--call-stage) transition-opacity duration-300", pictured && "opacity-0")} />}
+      {/* With no picture on the stage, it takes the person's colour as a soft light behind them. It fades as their picture
+          comes in, and dims once the call is over. */}
+      <div aria-hidden className={cn("pointer-events-none absolute inset-0 transition-opacity duration-500 ease-out", pictured || swap ? "opacity-0" : ended ? "opacity-40" : "opacity-100")} style={{ background: callGlow(hue) }} />
+      {/* Swapped: this person's own picture large, coming up over the other's, which stays under it. */}
+      <AnimatePresence>
+        {swap && (
+          <motion.div key="swap" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={fade} className="absolute inset-0">
+            <StreamView stream={ownPicture} muted fit={call.sharing ? "contain" : "cover"} mirror={ownMirror} className="size-full bg-transparent" />
+          </motion.div>
+        )}
+      </AnimatePresence>
+      {pictured && (
         <>
           <div className={cn("pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/55 to-transparent transition-opacity duration-300", !chrome && "opacity-0")} aria-hidden />
           <div className={cn("pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/55 to-transparent transition-opacity duration-300", !chrome && "opacity-0")} aria-hidden />
@@ -1193,7 +1295,7 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
           label={swap ? t("calls.control.theirVideo", { name: firstName }) : t("calls.control.yourVideo")}
           top={76}
           bottom={selfBottom}
-          onTap={remoteVideoOn ? () => setSwapped((s) => !s) : undefined}
+          onTap={pictured ? () => setSwapped((s) => !s) : undefined}
         />
       )}
 
@@ -1220,9 +1322,9 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
       )}
       {!ended && (
         <CallHeader
-          hidden={!chrome && remoteVideoOn}
-          overVideo={remoteVideoOn || swap}
-          large={!remoteVideoOn && !swap}
+          hidden={!chrome && pictured}
+          overVideo={pictured || swap}
+          large={!pictured && !swap}
           start={
             live ? (
               <TopButton label={t("calls.control.minimise")} onClick={minimise}>
@@ -1239,7 +1341,7 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
               </>
             ) : (
               <>
-                <CallStatusLine className="truncate tabular-nums" text={call.remoteScreen && remoteVideoOn ? t("calls.status.sharing", { status: statusText }) : statusText} running={timerShown} />
+                <CallStatusLine className="truncate tabular-nums" text={call.remoteScreen && pictured ? t("calls.status.sharing", { status: statusText }) : statusText} running={timerShown} />
                 {active && call.remoteMuted && <MicOff size={13} strokeWidth={2.4} className="shrink-0" role="img" aria-label={t("calls.tile.muted")} />}
               </>
             )
@@ -1273,28 +1375,37 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
       {active && call.quality === "poor" && !call.reconnecting && chrome && <PoorConnection className="absolute inset-x-0 top-[calc(max(10px,env(safe-area-inset-top))+60px)] z-20" />}
 
       {/* While there is no picture to show: the person's picture large in the middle, with their mute under it. After the
-          call: the name large at the top, with how it ended, as WhatsApp shows "No answer". */}
-      {!remoteVideoOn && !swap && (
-        <div className={cn("relative z-10 flex min-h-0 flex-1 flex-col items-center px-6 text-center", deviceStop ? "pt-[calc(max(8px,env(safe-area-inset-top))+48px)]" : "pt-[calc(max(8px,env(safe-area-inset-top))+96px)]")}>
-          {deviceStop && <h1 className="max-w-full truncate text-[28px] font-semibold tracking-[-0.01em] md:text-[32px]">{name}</h1>}
-          <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-5 py-6">
-            <CallHalo name={name} hue={hue} photo={person.photo} size={screeningShown ? (desktop ? 120 : 104) : desktop ? 168 : 156} ringing={ringing && !screeningShown} />
-            {/* A screened call: the caller says why they're calling before it rings; then their words, sent. The person
-                called sees the words on the ring. */}
-            {screeningShown && <ScreeningPanel name={firstName} onSend={(text) => controller.sendReason(text)} />}
-            {onThisCall && call.phase === "outgoing" && call.screening === "sent" && call.reason && <ScreeningSent name={firstName} text={call.reason} />}
-            {incoming && call.reason && <ScreenedWords text={call.reason} className="w-full max-w-[360px]" />}
-            {active && call.remoteMuted && (
-              <p className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.1] px-3 py-1 text-[13px] text-(--call-ink)">
-                <MicOff size={14} strokeWidth={2.3} aria-hidden />
-                {t("calls.tile.muted")}
-              </p>
-            )}
-            {deviceStop && call.error && <ProblemNote problem={call.error} className="w-full max-w-[400px]" />}
-          </div>
+          call: the name large at the top, with how it ended, as WhatsApp shows "No answer". While a picture fills the
+          screen it stays in its place, faded out under it, so the picture can come up over it and go back to it. */}
+      <div aria-hidden={pictured || swap || undefined} className={cn("relative z-10 flex min-h-0 flex-1 flex-col items-center px-6 text-center transition-opacity duration-300", deviceStop ? "pt-[calc(max(8px,env(safe-area-inset-top))+48px)]" : "pt-[calc(max(8px,env(safe-area-inset-top))+96px)]", (pictured || swap) && "pointer-events-none opacity-0")}>
+        {deviceStop && <h1 className="max-w-full truncate text-[28px] font-semibold tracking-[-0.01em] md:text-[32px]">{name}</h1>}
+        <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-5 py-6">
+          <CallHalo name={name} hue={hue} photo={person.photo} size={screeningShown ? (desktop ? 120 : 104) : desktop ? 168 : 156} ringing={ringing && !screeningShown}>
+            {/* Their mute hangs under their picture without moving it. */}
+            <AnimatePresence>
+              {active && call.remoteMuted && (
+                <motion.p
+                  key="muted"
+                  initial={{ opacity: 0, y: -4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -4 }}
+                  transition={spring}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.1] px-3 py-1 text-[13px] whitespace-nowrap text-(--call-ink)"
+                >
+                  <MicOff size={14} strokeWidth={2.3} aria-hidden />
+                  {t("calls.tile.muted")}
+                </motion.p>
+              )}
+            </AnimatePresence>
+          </CallHalo>
+          {/* A screened call: the caller says why they're calling before it rings; then their words, sent. The person
+              called sees the words on the ring. */}
+          {screeningShown && <ScreeningPanel name={firstName} onSend={(text) => controller.sendReason(text)} />}
+          {onThisCall && call.phase === "outgoing" && call.screening === "sent" && call.reason && <ScreeningSent name={firstName} text={call.reason} />}
+          {incoming && call.reason && <ScreenedWords text={call.reason} className="w-full max-w-[360px]" />}
+          {deviceStop && call.error && <ProblemNote problem={call.error} className="w-full max-w-[400px]" />}
         </div>
-      )}
-      {(remoteVideoOn || swap) && <div className="flex-1" />}
+      </div>
 
       {/* A hand the other person raised, and the reactions, at the foot of the screen on the start side, as WhatsApp shows them. */}
       <AnimatePresence>{active && call.remoteHand && <RaisedHand key="hand" label={t("calls.notice.hand", { name: firstName })} className="bottom-[calc(env(safe-area-inset-bottom)+120px)]" />}</AnimatePresence>
@@ -1325,58 +1436,82 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
 
       {pill && (
         <Reveal>
-          <div className={cn("relative z-20 mx-auto mb-1 w-[calc(100%-32px)] max-w-[420px] transition-opacity duration-300", !chrome && remoteVideoOn && "opacity-0")}>
+          <div className={cn("relative z-20 mx-auto mb-1 w-[calc(100%-32px)] max-w-[420px] transition-opacity duration-300", !chrome && pictured && "opacity-0")}>
             <ProblemNote problem={pill} onDismiss={() => setClosed(pill)} />
           </div>
         </Reveal>
       )}
 
-      {/* Call controls, in WhatsApp's order: more, camera, mute, then hang up. A computer picks devices from the camera and
-          microphone keys, has the reactions, screen sharing and picture in picture on the island, and a hairline before the
-          red key. Raise hand is in More on every size. */}
-      {live && !incoming && (
-        <Reveal>
-          <ControlBar hidden={!chrome && remoteVideoOn}>
-            <CallMore
-              onReact={active ? (emoji) => controller.react(emoji) : undefined}
-              hand={active ? { up: call.hand, toggle: () => controller.toggleHand() } : undefined}
-              items={moreItems}
-              noise={{ on: choice.noise, set: (on) => void controller.setNoise(on) }}
-              quality={active ? call.quality : null}
-            />
-            {desktop ? (
-              <DeviceKey kind="camera" onPick={(deviceId) => void controller.switchCamera(deviceId)}>
-                {cameraKey}
-              </DeviceKey>
-            ) : (
-              cameraKey
-            )}
-            {speakerKey}
-            {desktop ? (
-              <DeviceKey kind="mic" onPick={(deviceId) => void controller.switchMic(deviceId)}>
-                {micKey}
-              </DeviceKey>
-            ) : (
-              micKey
-            )}
-            {desktop && active && <ReactKey onReact={(emoji) => controller.react(emoji)} />}
-            {canShare && desktop && (
-              <CallButton
-                label={call.sharing ? t("calls.control.stopSharing") : t("calls.control.shareScreen")}
-                icon={call.sharing ? MonitorOff : MonitorUp}
-                on={call.sharing}
-                disabled={!active}
-                onClick={toggleShare}
-              />
-            )}
-            {desktop && pip.available && <CallButton label={pip.open ? t("calls.pip.close") : t("calls.control.pip")} icon={PictureInPicture2} on={pip.open} pressed={pip.open} onClick={() => void pip.toggle()} />}
-            {desktop && <IslandRule />}
-            <EndButton label={call.phase === "outgoing" ? t("calls.control.cancel") : t("calls.control.end")} onClick={() => void end()} />
-          </ControlBar>
-        </Reveal>
-      )}
+      {/* The foot of the screen: the call's controls while it rings and runs, and the keys after it ends. One gives way to the
+          other in place: the old fades as the new rises, while the space between them eases to its new height. The controls
+          are in WhatsApp's order: more, camera, mute, then hang up. A computer picks devices from the camera and microphone
+          keys, has the reactions, screen sharing and picture in picture on the island, and a hairline before the red key.
+          Raise hand is in More on every size. */}
+      <AutoHeight className="relative z-20 shrink-0">
+        {/* As tall as the keys after a call (and the ring's), so the person's picture above stays where it is from the ring
+            to the end. */}
+        <div data-call-keys className="flex min-h-[calc(max(32px,env(safe-area-inset-bottom))+105px)] flex-col justify-end">
+          <AnimatePresence initial={false} mode="popLayout">
+            {live && !incoming ? (
+              <motion.div key="controls" exit={{ opacity: 0, y: 14, transition: { duration: 0.16 } }}>
+                <ControlBar hidden={!chrome && pictured}>
+                  <CallMore
+                    onReact={active ? (emoji) => controller.react(emoji) : undefined}
+                    hand={active ? { up: call.hand, toggle: () => controller.toggleHand() } : undefined}
+                    items={moreItems}
+                    noise={{ on: choice.noise, set: (on) => void controller.setNoise(on) }}
+                    quality={active ? call.quality : null}
+                  />
+                  {desktop ? (
+                    <DeviceKey kind="camera" onPick={(deviceId) => void controller.switchCamera(deviceId)}>
+                      {cameraKey}
+                    </DeviceKey>
+                  ) : (
+                    cameraKey
+                  )}
+                  {speakerKey}
+                  {desktop ? (
+                    <DeviceKey kind="mic" onPick={(deviceId) => void controller.switchMic(deviceId)}>
+                      {micKey}
+                    </DeviceKey>
+                  ) : (
+                    micKey
+                  )}
+                  {desktop && active && <ReactKey onReact={(emoji) => controller.react(emoji)} />}
+                  {canShare && desktop && (
+                    <CallButton
+                      label={call.sharing ? t("calls.control.stopSharing") : t("calls.control.shareScreen")}
+                      icon={call.sharing ? MonitorOff : MonitorUp}
+                      on={call.sharing}
+                      disabled={!active}
+                      onClick={toggleShare}
+                    />
+                  )}
+                  {desktop && pip.available && <CallButton label={pip.open ? t("calls.pip.close") : t("calls.control.pip")} icon={PictureInPicture2} on={pip.open} pressed={pip.open} onClick={() => void pip.toggle()} />}
+                  {desktop && <IslandRule />}
+                  <EndButton label={call.phase === "outgoing" ? t("calls.control.cancel") : t("calls.control.end")} onClick={() => void end()} />
+                </ControlBar>
+              </motion.div>
+            ) : ended ? (
+              <motion.div key="ended" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={spring}>
+                <EndedActions
+                  onDone={done}
+                  doneLabel={noAnswer ? t("common.cancel") : undefined}
+                  record={noAnswer ? { label: recordKind === "video" ? t("calls.end.recordVideo") : t("calls.end.recordVoice"), icon: recordKind === "video" ? VideoNoteIcon : Mic, onClick: () => void recordMessage(recordKind) } : undefined}
+                  again={
+                    deviceStop
+                      ? { label: t("calls.end.tryAgain"), onClick: again }
+                      : (neverConnected && call.direction === "out") || (endedHere && call.endReason === "failed")
+                        ? { label: t("calls.end.callAgain"), icon: callAgainIcon, onClick: again }
+                        : undefined
+                  }
+                />
+              </motion.div>
+            ) : null}
+          </AnimatePresence>
+        </div>
+      </AutoHeight>
       {pip.portal}
-
 
       {effectsShown && (
         <div className="absolute inset-0 z-30 flex flex-col bg-(--call-stage)">
@@ -1399,23 +1534,6 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
         }
       />
       {shareGuard.sheet}
-
-      {ended && (
-        <Reveal>
-          <EndedActions
-            onDone={done}
-            doneLabel={noAnswer ? t("common.cancel") : undefined}
-            record={noAnswer ? { label: recordKind === "video" ? t("calls.end.recordVideo") : t("calls.end.recordVoice"), icon: recordKind === "video" ? VideoNoteIcon : Mic, onClick: () => void recordMessage(recordKind) } : undefined}
-            again={
-              deviceStop
-                ? { label: t("calls.end.tryAgain"), onClick: again }
-                : (neverConnected && call.direction === "out") || (endedHere && call.endReason === "failed")
-                  ? { label: t("calls.end.callAgain"), icon: callAgainIcon, onClick: again }
-                  : undefined
-            }
-          />
-        </Reveal>
-      )}
     </div>
   );
 }

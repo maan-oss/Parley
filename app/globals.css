@@ -1387,11 +1387,11 @@ html[data-reduce-motion="true"] .scroll-recede {
 }
 @keyframes call-answer {
   0% {
-    box-shadow: 0 0 0 0 rgb(33 192 99 / 0.5);
+    box-shadow: 0 0 0 0 rgb(46 158 102 / 0.55);
   }
   70%,
   100% {
-    box-shadow: 0 0 0 16px rgb(33 192 99 / 0);
+    box-shadow: 0 0 0 16px rgb(46 158 102 / 0);
   }
 }
 .call-answer {

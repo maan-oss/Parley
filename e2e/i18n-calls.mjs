@@ -194,7 +194,9 @@ try {
   await A.getByRole("button", { name: "Terminé", exact: true }).click();
   await A.waitForURL("**/calls", { timeout: T });
   await B.getByRole("button", { name: "تم", exact: true }).click();
-  await B.waitForURL("**/calls", { timeout: T });
+  // Done goes back to the screen the call was answered on (Layla was in Settings), as WhatsApp's does.
+  await check("Done takes Layla back to the screen she answered on", B.waitForURL((u) => !u.pathname.startsWith("/call/"), { timeout: T }));
+  await B.goto(`${BASE}/calls`);
 
   // ----- 2. A video call: Layla rings back from her call log's menu -----
   await check("Layla's Calls tab is titled المكالمات", B.getByRole("heading", { name: "المكالمات", exact: true }).waitFor({ timeout: T }));

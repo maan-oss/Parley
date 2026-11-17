@@ -257,6 +257,13 @@ export function holdNextMove() {
   quietMove = performance.now() + 1200;
 }
 
+// The screens visited in this tab, newest last, as the moves between them read them. A call screen closing goes back to the
+// one it was opened from (screenBefore), or to Calls when there was none.
+let trail: string[] = [];
+export function screenBefore(): string | null {
+  return trail.length > 1 ? trail[trail.length - 2] : null;
+}
+
 // Moving between screens, the way a phone does it: a screen opened from another slides in from the end of the
 // line, going back slides the earlier one in from the start, and switching tabs is a quick fade. On a wide
 // window the panes beside each other stay put: only a change of area fades here, and the chat pane beside the
@@ -275,6 +282,7 @@ function usePageTransition(pathname: string, mainRef: RefObject<HTMLElement | nu
     if (at >= 0) stack.length = at + 1;
     else stack.push(pathname);
     if (stack.length > 40) stack.splice(0, stack.length - 40);
+    trail = stack.slice();
     if (prev === undefined) return;
     if (quietMove > performance.now()) {
       quietMove = 0;

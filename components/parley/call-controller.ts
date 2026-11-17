@@ -255,9 +255,13 @@ export class CallController {
   async accept(options: { camera?: boolean } = {}): Promise<void> {
     const { callId, media } = this.view;
     if (!callId || this.view.phase !== "incoming") return;
+    // Answered: the ring stops and the call screen says it's connecting at once, while the camera and microphone open
+    // (a second or more on a phone), rather than leaving the ring up as though the tap hadn't landed.
+    this.set({ phase: "connecting" });
+    const still = () => this.nowPhase() === "connecting" && this.view.callId === callId;
     const { stream: local, problem } = await captureForCall(options.camera === false ? "voice" : media);
     // The caller gave up while the devices were being opened: they are let go.
-    if (this.nowPhase() !== "incoming") {
+    if (!still()) {
       local?.getTracks().forEach((t) => t.stop());
       return;
     }
@@ -266,12 +270,14 @@ export class CallController {
       return this.finish("permission", problem ?? undefined);
     }
     const sent = await this.withEffects(local);
-    if (this.nowPhase() !== "incoming") {
+    if (!still()) {
       sent.getTracks().forEach((t) => t.stop());
       this.camera.stop();
       return;
     }
-    this.set({ localStream: sent, cameraOn: sent.getVideoTracks().length > 0, phase: "connecting", error: problem });
+    // A mute pressed while the devices were opening holds.
+    sent.getAudioTracks().forEach((t) => (t.enabled = !this.view.muted && !this.view.held));
+    this.set({ localStream: sent, cameraOn: sent.getVideoTracks().length > 0, error: problem });
     try {
       await this.createPeer(callId, false);
     } catch {
