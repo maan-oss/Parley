@@ -229,6 +229,7 @@ export const hu: Translation<typeof en> = {
   "e2e.historyFailed": "A korábbi üzeneteket nem sikerült megosztani. Próbálja újra erről az eszközről.",
   "e2e.groupDevices": "A csoport egyik tagjának új eszköze van, ezért az üzenet nem lett elküldve. Próbálja újra elküldeni.",
   "e2e.groupRotate": "A csoport megváltozott, miközben az üzenet úton volt, ezért nem lett elküldve. Próbálja újra elküldeni.",
+  "e2e.groupHidden": "Ebben a csoportban szerepel valaki, aki nem látszik benne, ezért az üzenet nem ment el, hogy ne jusson el hozzá.",
   "e2e.groupTooMany": "Túl sok új titkosítási kulcs az elmúlt órában. Próbálja újra később.",
   "message.empty": "Írjon be valamit az elküldéshez.",
   "message.nothingToChange": "Nincs módosítani való.",

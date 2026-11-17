@@ -229,6 +229,7 @@ export const sw: Translation<typeof en> = {
   "e2e.historyFailed": "Ujumbe wa awali haukuweza kushirikiwa. Jaribu tena kutoka kwenye kifaa hiki.",
   "e2e.groupDevices": "Mtu fulani kwenye kikundi hiki ana kifaa kipya, kwa hiyo ujumbe haukutumwa. Jaribu kuutuma tena.",
   "e2e.groupRotate": "Kikundi hiki kilibadilika ujumbe ukiwa njiani, kwa hiyo haukutumwa. Jaribu kuutuma tena.",
+  "e2e.groupHidden": "Kikundi hiki kinamtaja mtu asiyeonyeshwa ndani yake, kwa hivyo ujumbe haukutumwa ili usimfikie.",
   "e2e.groupTooMany": "Funguo mpya nyingi mno za usimbaji fiche katika saa iliyopita. Jaribu tena baadaye.",
   "message.empty": "Andika kitu cha kutuma.",
   "message.nothingToChange": "Hakuna cha kubadilisha.",

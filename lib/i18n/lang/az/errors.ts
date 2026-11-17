@@ -229,6 +229,7 @@ export const az: Translation<typeof en> = {
   "e2e.historyFailed": "Əvvəlki mesajlar paylaşıla bilmədi. Bu cihazdan yenidən cəhd edin.",
   "e2e.groupDevices": "Bu qrupda kiminsə yeni cihazı var, ona görə mesaj göndərilmədi. Yenidən göndərməyə cəhd edin.",
   "e2e.groupRotate": "Mesaj yolda ikən qrup dəyişdi, ona görə göndərilmədi. Yenidən göndərməyə cəhd edin.",
+  "e2e.groupHidden": "Bu qrup orada göstərilməyən birini siyahıda saxlayır, ona görə mesaj ondan qorumaq üçün göndərilmədi.",
   "e2e.groupTooMany": "Son bir saatda çox sayda yeni şifrələmə açarı yaradılıb. Sonra yenidən cəhd edin.",
   "message.empty": "Göndərmək üçün nəsə yazın.",
   "message.nothingToChange": "Dəyişdiriləcək heç nə yoxdur.",

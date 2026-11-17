@@ -229,6 +229,7 @@ export const ha: Translation<typeof en> = {
   "e2e.historyFailed": "Ba a iya raba saƙonnin da suka gabata ba. Ku sake gwadawa daga wannan na'urar.",
   "e2e.groupDevices": "Wani a cikin wannan rukuni yana da sabuwar na'ura, don haka ba a aika saƙon ba. Ku sake gwada aikawa.",
   "e2e.groupRotate": "Wannan rukunin ya canja yayin da saƙon ke kan hanya, don haka ba a aika shi ba. Ku sake gwada aikawa.",
+  "e2e.groupHidden": "Wannan rukunin ya lissafa wani da ba a nuna a cikinsa ba, don haka ba a aika saƙon ba don kada ya isa gare shi.",
   "e2e.groupTooMany": "Sababbin makullan ɓoyewa sun yi yawa a cikin awar da ta wuce. Ku sake gwadawa daga baya.",
   "message.empty": "Rubuta wani abu don aikawa.",
   "message.nothingToChange": "Babu abin da za a canza.",

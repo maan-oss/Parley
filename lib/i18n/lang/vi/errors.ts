@@ -229,6 +229,7 @@ export const vi: Translation<typeof en> = {
   "e2e.historyFailed": "Không thể chia sẻ các tin nhắn trước đó. Hãy thử lại từ thiết bị này.",
   "e2e.groupDevices": "Có người trong nhóm này dùng thiết bị mới nên tin nhắn chưa được gửi. Hãy thử gửi lại.",
   "e2e.groupRotate": "Nhóm này đã thay đổi trong lúc tin nhắn đang được gửi nên tin nhắn chưa được gửi. Hãy thử gửi lại.",
+  "e2e.groupHidden": "Nhóm này có một người không hiển thị trong nhóm, nên tin nhắn đã không được gửi để không đến tay người đó.",
   "e2e.groupTooMany": "Có quá nhiều khóa mã hóa mới trong giờ qua. Hãy thử lại sau.",
   "message.empty": "Hãy nhập nội dung để gửi.",
   "message.nothingToChange": "Không có gì để thay đổi.",

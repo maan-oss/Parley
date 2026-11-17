@@ -1,5 +1,16 @@
 import type { NextConfig } from "next";
 
+// Where a page's scripts may come from. Only Parley's own, Cloudflare's bot check, and Google Maps when a Maps key was built in,
+// so a script tag slipped into a page can't load code from anywhere else; no eval (Maps needs it, so it is allowed only with
+// Maps), WebAssembly for the encryption and the effects, and workers from Parley or made on the page.
+// Inline scripts are still allowed: a nonce for each page would need every page drawn per request, while Parley's pages are
+// drawn ahead (cacheComponents) and kept on the device for opening offline (public/sw-core.js). React escapes everything
+// people write, and no page puts raw HTML from people on the page, which is what that would guard against.
+const MAPS = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY ? " 'unsafe-eval' blob: https://*.googleapis.com https://*.gstatic.com https://*.google.com" : "";
+// The development server evaluates its modules.
+const DEV = process.env.NODE_ENV !== "production" ? " 'unsafe-eval'" : "";
+const SCRIPT_POLICY = `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://challenges.cloudflare.com${MAPS}${DEV}; worker-src 'self' blob:`;
+
 const nextConfig: NextConfig = {
   cacheComponents: true,
   // The React Compiler memoizes the components marked "use memo": the few that are drawn again on every key or message
@@ -26,7 +37,7 @@ const nextConfig: NextConfig = {
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "X-Frame-Options", value: "DENY" },
           { key: "Permissions-Policy", value: "camera=(self), microphone=(self), display-capture=(self), geolocation=(self), payment=(), usb=()" },
-          { key: "Content-Security-Policy", value: "frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'" },
+          { key: "Content-Security-Policy", value: `frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; ${SCRIPT_POLICY}` },
         ],
       },
     ];

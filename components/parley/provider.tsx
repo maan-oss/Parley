@@ -29,7 +29,7 @@ import { newReactionKey } from "@/lib/e2e/reactions";
 import type { Repeat } from "@/lib/repeat";
 import { isWhenOnline } from "@/lib/when-online";
 import { encryptsKind } from "@/lib/e2e/envelope";
-import { RESEAL_CODES, openFromKept, openMessage, openOps, openState, sealOp, findMessage, undoSealed } from "@/lib/e2e/flow";
+import { HIDDEN_MEMBER, RESEAL_CODES, openFromKept, openMessage, openOps, openState, sealOp, findMessage, undoSealed } from "@/lib/e2e/flow";
 import { clearDeviceCopy, loadOlderFromDevice, takeDeviceCopyNow, loadDeviceCopy, type DeviceCopy } from "@/lib/device-store";
 import { announceSpace, heldForAdding, knownAccounts, onAccountMoved, pageAccount } from "@/lib/account-space";
 import { catchMediaDownloads } from "@/lib/save-media";
@@ -1003,12 +1003,21 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
       const failedHere = async () => {
         if (kept && op.type === "insert") await markPendingFailed(op.message.id);
       };
+      // Sealed with the chats as this browser shows them. A group listing someone not shown here (added a moment ago, before
+      // this browser has heard) is sealed once more against the chats read afresh; someone the group lists who still isn't
+      // shown after that doesn't get its key, and the message isn't sent (lib/e2e/sender-keys.ts, e2e.groupHidden).
+      const sealSeeingAll = async (o: Op, refresh = false) => {
+        const first = await sealOp(o, stateRef.current, refresh ? { refresh: true } : {});
+        if (!("ok" in first) || first.code !== HIDDEN_MEMBER) return first;
+        const fresh = await fetchState().catch(() => null);
+        return fresh ? sealOp(o, { ...stateRef.current, chats: fresh.chats }, { refresh: true }) : first;
+      };
       queue.current = queue.current
         .then(async () => {
           if (draftOnly && (sendsQueued.current.get(draftOnly) ?? 0) !== sendsBefore) return;
           // Encrypted before it leaves the browser (lib/e2e/flow.ts). A message that can't be encrypted is not sent.
           ctime("seal-start", op.type === "insert" ? op.message.id : undefined, opKind);
-          const sealed = await sealOp(op, stateRef.current);
+          const sealed = await sealSeeingAll(op);
           ctime("sealed", op.type === "insert" ? op.message.id : undefined, opKind);
           if ("ok" in sealed) {
             // Only a draft can fail to seal here (no connection, or no device to seal it for). It is saved with the next change.
@@ -1057,7 +1066,7 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
             if (res.ok || !res.code || !RESEAL_CODES.has(res.code) || attempt >= 2) break;
             // What the refused try kept here is taken back first, so the next one starts from the same place.
             await undoSealed(wire);
-            const again = await sealOp(op, stateRef.current, { refresh: true });
+            const again = await sealSeeingAll(op, true);
             // Sealing it again can stop on its own (a verified contact's new safety number holds it): that reason is the one shown.
             if ("ok" in again) {
               res = failure(again.code as ErrorCode);

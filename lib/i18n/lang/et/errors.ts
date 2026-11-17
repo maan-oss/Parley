@@ -229,6 +229,7 @@ export const et: Translation<typeof en> = {
   "e2e.historyFailed": "Varasemaid sõnumeid ei õnnestunud jagada. Proovige seda seadet kasutades uuesti.",
   "e2e.groupDevices": "Kellelgi selles grupis on uus seade, seega sõnumit ei saadetud. Proovige see uuesti saata.",
   "e2e.groupRotate": "See grupp muutus, kui sõnum oli teel, seega seda ei saadetud. Proovige see uuesti saata.",
+  "e2e.groupHidden": "Selles grupis on keegi, keda grupis ei näidata, seega sõnumit ei saadetud, et see temani ei jõuaks.",
   "e2e.groupTooMany": "Viimase tunni jooksul on tehtud liiga palju uusi krüptovõtmeid. Proovige hiljem uuesti.",
   "message.empty": "Kirjutage saatmiseks midagi.",
   "message.nothingToChange": "Muuta pole midagi.",

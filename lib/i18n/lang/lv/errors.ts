@@ -232,6 +232,7 @@ export const lv: Translation<typeof en> = {
   "e2e.historyFailed": "Agrākās ziņas nevarēja kopīgot. Mēģiniet vēlreiz no šīs ierīces.",
   "e2e.groupDevices": "Kādam šajā grupā ir jauna ierīce, tāpēc ziņa netika nosūtīta. Mēģiniet to nosūtīt vēlreiz.",
   "e2e.groupRotate": "Šī grupa mainījās, kamēr ziņa bija ceļā, tāpēc tā netika nosūtīta. Mēģiniet to nosūtīt vēlreiz.",
+  "e2e.groupHidden": "Šajā grupā ir kāds, kurš tajā netiek rādīts, tāpēc ziņa netika nosūtīta, lai tā viņu nesasniegtu.",
   "e2e.groupTooMany": "Pēdējā stundā izveidots pārāk daudz jaunu šifrēšanas atslēgu. Mēģiniet vēlāk.",
   "message.empty": "Ierakstiet kaut ko, ko nosūtīt.",
   "message.nothingToChange": "Nav ko mainīt.",

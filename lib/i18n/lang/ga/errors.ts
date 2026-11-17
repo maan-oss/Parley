@@ -232,6 +232,7 @@ export const ga: Translation<typeof en> = {
   "e2e.historyFailed": "Níorbh fhéidir teachtaireachtaí níos luaithe a roinnt. Bain triail eile as ón ngléas seo.",
   "e2e.groupDevices": "Tá gléas nua ag duine éigin sa ghrúpa seo, mar sin níor seoladh an teachtaireacht. Bain triail eile as í a sheoladh.",
   "e2e.groupRotate": "Athraíodh an grúpa seo agus an teachtaireacht ar a bealach, mar sin níor seoladh í. Bain triail eile as í a sheoladh.",
+  "e2e.groupHidden": "Tá duine liostaithe sa ghrúpa seo nach dtaispeántar ann, mar sin níor seoladh an teachtaireacht chun í a choinneáil uaidh.",
   "e2e.groupTooMany": "An iomarca eochracha criptithe nua san uair an chloig seo caite. Bain triail eile as níos déanaí.",
   "message.empty": "Scríobh rud éigin chun é a sheoladh.",
   "message.nothingToChange": "Níl aon rud le hathrú.",

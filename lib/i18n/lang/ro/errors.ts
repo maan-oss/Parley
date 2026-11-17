@@ -233,6 +233,7 @@ export const ro: Translation<typeof en> = {
   "e2e.historyFailed": "Mesajele anterioare nu au putut fi partajate. Încercați din nou de pe acest dispozitiv.",
   "e2e.groupDevices": "Cineva din acest grup are un dispozitiv nou, așa că mesajul nu a fost trimis. Încercați să-l trimiteți din nou.",
   "e2e.groupRotate": "Acest grup s-a schimbat în timp ce mesajul era în curs de trimitere, așa că nu a fost trimis. Încercați să-l trimiteți din nou.",
+  "e2e.groupHidden": "Acest grup include pe cineva care nu apare în el, așa că mesajul nu a fost trimis, ca să nu ajungă la acea persoană.",
   "e2e.groupTooMany": "Prea multe chei de criptare noi în ultima oră. Încercați din nou mai târziu.",
   "message.empty": "Scrieți ceva ca să trimiteți.",
   "message.nothingToChange": "Nimic de schimbat.",

@@ -229,6 +229,7 @@ export const tr: Translation<typeof en> = {
   "e2e.historyFailed": "Önceki mesajlar paylaşılamadı. Bu cihazdan yeniden deneyin.",
   "e2e.groupDevices": "Bu gruptaki birinin yeni bir cihazı var, bu yüzden mesaj gönderilmedi. Yeniden göndermeyi deneyin.",
   "e2e.groupRotate": "Mesaj yoldayken grup değişti, bu yüzden gönderilmedi. Yeniden göndermeyi deneyin.",
+  "e2e.groupHidden": "Bu grup, içinde gösterilmeyen birini listeliyor; bu yüzden mesaj ona ulaşmasın diye gönderilmedi.",
   "e2e.groupTooMany": "Son bir saatte çok fazla yeni şifreleme anahtarı oluşturuldu. Daha sonra yeniden deneyin.",
   "message.empty": "Göndermek için bir şeyler yazın.",
   "message.nothingToChange": "Değiştirilecek bir şey yok.",

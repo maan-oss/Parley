@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { registerNativePush } from "@/app/actions";
+import { hasNativePlugin, nativePlugin } from "@/lib/native/plugin";
 import { useApp } from "./provider";
 
 // Alerts for the Capacitor apps while they are closed. In a browser it only keeps the browser's own alerts saved.
@@ -13,6 +14,30 @@ type NativeGlobal = { isNativePlatform?: () => boolean; getPlatform?: () => stri
 
 function nativeGlobal(): NativeGlobal | undefined {
   return (window as unknown as { Capacitor?: NativeGlobal }).Capacitor;
+}
+
+// The words of this install's alerts are sealed for it on their way through Google or Apple (lib/server/native-push.ts), with
+// a key it makes once and keeps: here, and on Android where the app opens its alerts (ParleyPush, PushSeal.java). One key for
+// the install, whichever accounts are signed in on it.
+type PushPlugin = {
+  setSealKey(options: { key: string }): Promise<void>;
+  addListener(event: "open", listener: (data: { url?: string }) => void): Promise<{ remove: () => Promise<void> }>;
+};
+const pushPlugin = nativePlugin<PushPlugin>("ParleyPush");
+const SEAL_KEY = "parley.pushSealKey";
+
+function installSealKey(): string | null {
+  try {
+    const kept = localStorage.getItem(SEAL_KEY);
+    if (kept && kept.length === 44) return kept;
+    const bytes = crypto.getRandomValues(new Uint8Array(32));
+    const key = btoa(String.fromCharCode(...bytes));
+    localStorage.setItem(SEAL_KEY, key);
+    return key;
+  } catch {
+    // No storage: alerts come as they did before sealing.
+    return null;
+  }
 }
 
 // The server sends app paths only ("/chats/…", "/calls"). Anything else is ignored, so an alert can't open another site.
@@ -49,15 +74,38 @@ export function NativePush() {
     void (async () => {
       // Loaded only in the native shell, so the browser bundle doesn't change.
       const { PushNotifications } = await import("@capacitor/push-notifications");
+      // The install's key goes to the app's native side before the server has it, so no sealed alert arrives that the app
+      // can't open. An Android app from before ParleyPush, and the iPhone (whose notification extension isn't built yet),
+      // keep the key only here: the server still seals for it, and the iPhone shows "New message" in place of the words.
+      let sealKey = installSealKey();
+      if (sealKey && platform === "android") {
+        if (hasNativePlugin("ParleyPush", "android")) {
+          sealKey = await (await pushPlugin()).plugin.setSealKey({ key: sealKey }).then(
+            () => sealKey,
+            () => null,
+          );
+        } else {
+          sealKey = null;
+        }
+      }
       // Listeners go first, so the token of a fresh registration can't be missed.
       const handles = await Promise.all([
         PushNotifications.addListener("registration", (token) => {
-          void registerNativePush(platform, token.value).catch(() => {});
+          void registerNativePush(platform, token.value, sealKey ?? undefined).catch(() => {});
         }),
         PushNotifications.addListener("pushNotificationActionPerformed", (action) => {
           const path = appPath((action.notification.data as Record<string, unknown> | undefined)?.url);
           if (path) routerRef.current.push(path);
         }),
+        // A tap on an alert the Android app drew itself from a sealed push (MessageNotice.java).
+        ...(platform === "android" && hasNativePlugin("ParleyPush", "android")
+          ? [
+              (await pushPlugin()).plugin.addListener("open", (data) => {
+                const path = appPath(data.url);
+                if (path) routerRef.current.push(path);
+              }),
+            ]
+          : []),
       ]);
       if (cancelled) {
         for (const handle of handles) void handle.remove();

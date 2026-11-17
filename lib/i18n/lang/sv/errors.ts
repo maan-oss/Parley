@@ -229,6 +229,7 @@ export const sv: Translation<typeof en> = {
   "e2e.historyFailed": "Tidigare meddelanden kunde inte delas. Försök igen från den här enheten.",
   "e2e.groupDevices": "Någon i den här gruppen har en ny enhet, så meddelandet skickades inte. Försök skicka det igen.",
   "e2e.groupRotate": "Gruppen ändrades medan meddelandet var på väg, så det skickades inte. Försök skicka det igen.",
+  "e2e.groupHidden": "Den här gruppen listar någon som inte visas i den, så meddelandet skickades inte, så att det inte når den personen.",
   "e2e.groupTooMany": "För många nya krypteringsnycklar den senaste timmen. Försök igen senare.",
   "message.empty": "Skriv något att skicka.",
   "message.nothingToChange": "Inget att ändra.",

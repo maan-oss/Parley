@@ -229,6 +229,7 @@ export const ptPT: Translation<typeof en> = {
   "e2e.historyFailed": "Não foi possível partilhar as mensagens anteriores. Tente novamente a partir deste dispositivo.",
   "e2e.groupDevices": "Alguém neste grupo tem um dispositivo novo, por isso a mensagem não foi enviada. Tente enviá-la novamente.",
   "e2e.groupRotate": "Este grupo mudou enquanto a mensagem estava a caminho, por isso não foi enviada. Tente enviá-la novamente.",
+  "e2e.groupHidden": "Este grupo inclui alguém que não é mostrado nele, por isso a mensagem não foi enviada para não chegar a essa pessoa.",
   "e2e.groupTooMany": "Demasiadas chaves de encriptação novas na última hora. Tente novamente mais tarde.",
   "message.empty": "Escreva algo para enviar.",
   "message.nothingToChange": "Não há nada para alterar.",

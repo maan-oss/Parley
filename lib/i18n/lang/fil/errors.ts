@@ -229,6 +229,7 @@ export const fil: Translation<typeof en> = {
   "e2e.historyFailed": "Hindi naibahagi ang mga naunang mensahe. Subukan ulit mula sa device na ito.",
   "e2e.groupDevices": "May bagong device ang isang tao sa grupong ito, kaya hindi naipadala ang mensahe. Subukan ulit ipadala.",
   "e2e.groupRotate": "Nagbago ang grupong ito habang papunta pa ang mensahe, kaya hindi ito naipadala. Subukan ulit ipadala.",
+  "e2e.groupHidden": "May nakalista sa grupong ito na hindi ipinapakita rito, kaya hindi ipinadala ang mensahe para hindi ito makarating sa kanya.",
   "e2e.groupTooMany": "Masyadong maraming bagong encryption key sa nakaraang oras. Subukan ulit mamaya.",
   "message.empty": "Magsulat ng isang bagay na ipapadala.",
   "message.nothingToChange": "Walang babaguhin.",

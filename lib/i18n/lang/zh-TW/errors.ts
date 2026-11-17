@@ -229,6 +229,7 @@ export const zhTW: Translation<typeof en> = {
   "e2e.historyFailed": "無法分享較早的訊息。請從此裝置再試一次。",
   "e2e.groupDevices": "此群組中有人使用了新裝置，因此訊息未傳送。請再傳送一次。",
   "e2e.groupRotate": "訊息傳送期間此群組有變動，因此未傳送。請再傳送一次。",
+  "e2e.groupHidden": "此群組列出了一位未在群組中顯示的人，為避免訊息送達此人，訊息未傳送。",
   "e2e.groupTooMany": "過去一小時內新增的加密金鑰過多。請稍後再試。",
   "message.empty": "請輸入要傳送的內容。",
   "message.nothingToChange": "沒有需要變更的內容。",

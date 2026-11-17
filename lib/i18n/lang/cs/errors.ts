@@ -233,6 +233,7 @@ export const cs: Translation<typeof en> = {
   "e2e.historyFailed": "Dřívější zprávy nešlo sdílet. Zkuste to znovu z tohoto zařízení.",
   "e2e.groupDevices": "Někdo v této skupině má nové zařízení, proto se zpráva neodeslala. Zkuste ji odeslat znovu.",
   "e2e.groupRotate": "Skupina se změnila, zatímco byla zpráva na cestě, proto se neodeslala. Zkuste ji odeslat znovu.",
+  "e2e.groupHidden": "Tato skupina uvádí někoho, kdo v ní není vidět, takže zpráva nebyla odeslána, aby se k němu nedostala.",
   "e2e.groupTooMany": "Za poslední hodinu vzniklo příliš mnoho nových šifrovacích klíčů. Zkuste to později.",
   "message.empty": "Napište něco k odeslání.",
   "message.nothingToChange": "Nic se nemění.",

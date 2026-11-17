@@ -1,13 +1,23 @@
 import fs from "node:fs";
 import http2 from "node:http2";
-import { createPrivateKey, sign, type KeyObject } from "node:crypto";
+import { createCipheriv, createPrivateKey, randomBytes, sign, type KeyObject } from "node:crypto";
 import { all, run, tx } from "./pg";
 import { forAccount, sharesDevice } from "./wallet";
+import { accountLanguage } from "./language";
+import { t } from "../i18n";
 
 // Alerts for the Capacitor apps (android/ and ios/) while they are closed. pushToUser (push.ts) calls sendNative at
 // the same points as Web Push, so what counts as an alert is decided once. Android goes through Firebase Cloud
 // Messaging (HTTP v1); iPhone and iPad through Apple's push service (APNs, over HTTP/2). Each provider is set up by
 // environment variables (see the README, Native apps). Without them its alerts are skipped, and logged once.
+//
+// What an alert says (who wrote, the chat, a call's caller) is sealed for the app install it goes to, so Google and Apple
+// carry it without reading it, as a browser's Web Push is encrypted to the browser. Each install makes its own 32-byte key
+// and registers it with its token (registerNativePush). The alert's words travel as one AES-256-GCM value, "s": the 12-byte
+// nonce, then the ciphertext and its tag, in base64. The Android app opens it and draws the alert itself
+// (PushSeal.java, CallMessagingService.java). An iPhone shows a plain "New message" or "Incoming call", with the sealed
+// value beside it for a notification extension to open; the extension isn't built yet (HANDOFF.md). An install that
+// registered no key (an app from before) gets the alert as before.
 
 interface NativePayload {
   title: string;
@@ -73,14 +83,17 @@ const state: State = (g.__parleyNative ??= { warned: new Set<string>() });
 // Remembers one app install's push token for the signed-in session. The row goes when that session ends. An install has one
 // token whichever accounts are signed in on it (Settings → Accounts), so each account keeps its own row for it, and another
 // account's row is never taken over.
-export function saveNativeToken(userId: string, sessionId: string, platform: string, token: string): Promise<boolean> {
+const SEAL_KEY = /^[A-Za-z0-9+/]{43}=$/;
+
+export function saveNativeToken(userId: string, sessionId: string, platform: string, token: string, sealKey?: string | null): Promise<boolean> {
   if ((platform !== "android" && platform !== "ios") || !TOKEN.test(token)) return Promise.resolve(false);
+  const key = typeof sealKey === "string" && SEAL_KEY.test(sealKey) ? sealKey : null;
   // The save and the trim to the newest installs are one write.
   return tx(async () => {
     const out = await run(
-      `INSERT INTO native_push (token, user_id, session_id, platform, created_at) VALUES (?, ?, ?, ?, ?)
-       ON CONFLICT(token, user_id) DO UPDATE SET session_id = excluded.session_id, platform = excluded.platform, created_at = excluded.created_at`,
-      [token, userId, sessionId, platform, Date.now()],
+      `INSERT INTO native_push (token, user_id, session_id, platform, created_at, seal_key) VALUES (?, ?, ?, ?, ?, ?)
+       ON CONFLICT(token, user_id) DO UPDATE SET session_id = excluded.session_id, platform = excluded.platform, created_at = excluded.created_at, seal_key = excluded.seal_key`,
+      [token, userId, sessionId, platform, Date.now(), key],
     );
     if (Number(out.changes) === 0) return false;
     // Keep only the newest installs for one account.
@@ -99,15 +112,19 @@ export async function sendNative(userId: string, payload: NativePayload): Promis
     const rows = await all<{
       token: string;
       platform: NativePlatform;
-    }>("SELECT token, platform FROM native_push WHERE user_id = ?", [userId]);
+      seal_key: string | null;
+    }>("SELECT token, platform, seal_key FROM native_push WHERE user_id = ?", [userId]);
     if (rows.length === 0) return;
     // An install where another account is signed in too gets the alert with the account named, opening in that account
     // (lib/server/push.ts, forAccount).
     const shared = await sharesDevice("native_push", userId);
     const labelled = shared.size ? await forAccount(userId, payload) : payload;
+    // The plain words an iPhone shows in place of the sealed ones, in the person's language.
+    const lang = await accountLanguage(userId);
+    const plain = { title: "Parley", body: payload.ring ? t(lang, payload.video ? "calls.incoming.video" : "calls.incoming.voice") : t(lang, "chats.alert.newMessage") };
     await Promise.all(
       rows.map((row) => ({ row, p: shared.has(row.token) ? labelled : payload })).map(({ row, p }) =>
-        (row.platform === "android" ? sendAndroid(row.token, p) : sendIos(row.token, p)).catch((err) =>
+        (row.platform === "android" ? sendAndroid(row.token, p, row.seal_key) : sendIos(row.token, p, row.seal_key, plain)).catch((err) =>
           console.error(`native push (${row.platform}) failed`, (err as Error).message ?? err),
         ),
       ),
@@ -166,31 +183,51 @@ function safeRead(file: string): string | null {
   }
 }
 
-async function sendAndroid(token: string, payload: NativePayload, retry = true): Promise<void> {
+// Seals an alert's words for one install (see the top of this file). The fields are strings, as FCM's data fields are.
+export function sealForInstall(key: string, fields: Record<string, string>): string {
+  const nonce = randomBytes(12);
+  const cipher = createCipheriv("aes-256-gcm", Buffer.from(key, "base64"), nonce);
+  const body = Buffer.concat([cipher.update(JSON.stringify(fields), "utf8"), cipher.final()]);
+  return Buffer.concat([nonce, body, cipher.getAuthTag()]).toString("base64");
+}
+
+// The words of an alert for Android, as its data fields: what the app's ring and its own alerts read.
+function androidFields(payload: NativePayload): Record<string, string> {
+  return payload.ring
+    ? {
+        url: payload.url,
+        tag: payload.tag,
+        title: payload.title,
+        body: payload.body,
+        ring: "1",
+        accept: payload.actions?.accept ?? "Accept",
+        decline: payload.actions?.decline ?? "Decline",
+        name: payload.caller ?? "",
+        video: payload.video ? "1" : "0",
+        telecom: androidTelecomOn() ? "1" : "0",
+      }
+    : { url: payload.url, tag: payload.tag, title: payload.title, body: payload.body };
+}
+
+async function sendAndroid(token: string, payload: NativePayload, sealKey: string | null, retry = true): Promise<void> {
   const cfg = fcmConfig();
   if (!cfg) return;
   const access = await accessToken(cfg);
+  // Sealed: data only, which the app opens and shows itself (CallMessagingService.java), at high priority so it is woken
+  // for it. Nothing in it reads as who or what: a call lasts a minute, a message an hour, as before.
+  const message = sealKey
+    ? { token, data: { s: sealForInstall(sealKey, androidFields(payload)) }, android: { priority: "high", ttl: payload.ring ? "60s" : "3600s" } }
+    : null;
   const res = await fetch(`${cfg.base}/v1/projects/${encodeURIComponent(cfg.projectId)}/messages:send`, {
     method: "POST",
     headers: { authorization: `Bearer ${access}`, "content-type": "application/json" },
     body: JSON.stringify({
-      message: payload.ring
+      message: message ?? (payload.ring
         ? {
             // A call rings through the app's own service (CallRing.java), so it carries no notification of its own: the
             // system would show a plain banner and never ring. Data only, at high priority, and only for a minute.
             token,
-            data: {
-              url: payload.url,
-              tag: payload.tag,
-              title: payload.title,
-              body: payload.body,
-              ring: "1",
-              accept: payload.actions?.accept ?? "Accept",
-              decline: payload.actions?.decline ?? "Decline",
-              name: payload.caller ?? "",
-              video: payload.video ? "1" : "0",
-              telecom: androidTelecomOn() ? "1" : "0",
-            },
+            data: androidFields(payload),
             android: { priority: "high", ttl: "60s" },
           }
         : {
@@ -198,7 +235,7 @@ async function sendAndroid(token: string, payload: NativePayload, retry = true):
             notification: { title: payload.title, body: payload.body },
             data: { url: payload.url, tag: payload.tag },
             android: { priority: "high", notification: { tag: payload.tag } },
-          },
+          }),
     }),
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });
@@ -208,7 +245,7 @@ async function sendAndroid(token: string, payload: NativePayload, retry = true):
     // Our access token was refused (it expired early, or was revoked): fetch a new one and send once more. The refused
     // request delivered nothing, so this can't make a second alert.
     state.access = undefined;
-    if (retry) return sendAndroid(token, payload, false);
+    if (retry) return sendAndroid(token, payload, sealKey, false);
   }
   // The app was uninstalled or its token is no longer valid.
   if (res.status === 404 && reply.includes("UNREGISTERED")) return dropToken(token);
@@ -269,18 +306,33 @@ function apnsConfig(): ApnsConfig | null {
   }
 }
 
-async function sendIos(token: string, payload: NativePayload): Promise<void> {
+async function sendIos(token: string, payload: NativePayload, sealKey: string | null, plain: { title: string; body: string }): Promise<void> {
   const cfg = apnsConfig();
   if (!cfg) return;
-  const body = JSON.stringify({
-    aps: {
-      alert: { title: payload.title, body: payload.body },
-      sound: "default",
-      "thread-id": payload.tag,
-      ...(payload.ring ? { "interruption-level": "time-sensitive" } : {}),
-    },
-    url: payload.url,
-  });
+  // Sealed: Apple sees only "New message" or "Incoming call". The words, the chat and the page to open travel sealed ("s"),
+  // with mutable-content so a notification extension can open them and show them instead. Alerts aren't grouped by chat
+  // then, since the chat's id would show.
+  const body = JSON.stringify(
+    sealKey
+      ? {
+          aps: {
+            alert: plain,
+            sound: "default",
+            "mutable-content": 1,
+            ...(payload.ring ? { "interruption-level": "time-sensitive" } : {}),
+          },
+          s: sealForInstall(sealKey, { url: payload.url, tag: payload.tag, title: payload.title, body: payload.body }),
+        }
+      : {
+          aps: {
+            alert: { title: payload.title, body: payload.body },
+            sound: "default",
+            "thread-id": payload.tag,
+            ...(payload.ring ? { "interruption-level": "time-sensitive" } : {}),
+          },
+          url: payload.url,
+        },
+  );
   const res = await postApns(cfg, token, body);
   if (res.status === 200) return;
   // Unregistered (410), or the token itself is bad: this install won't get alerts again.

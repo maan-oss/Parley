@@ -229,6 +229,7 @@ export const zhCN: Translation<typeof en> = {
   "e2e.historyFailed": "无法共享之前的消息。请从此设备重试。",
   "e2e.groupDevices": "此群组中有人使用了新设备，因此消息未发送。请重新发送。",
   "e2e.groupRotate": "消息发送过程中此群组发生了变化，因此未发送。请重新发送。",
+  "e2e.groupHidden": "此群组列出了一个未在群中显示的人，为避免消息到达此人，消息未发送。",
   "e2e.groupTooMany": "过去一小时内新的加密密钥过多。请稍后重试。",
   "message.empty": "请输入内容后再发送。",
   "message.nothingToChange": "没有需要更改的内容。",

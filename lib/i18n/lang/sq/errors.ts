@@ -229,6 +229,7 @@ export const sq: Translation<typeof en> = {
   "e2e.historyFailed": "Mesazhet e mëparshme nuk u ndanë dot. Provoni përsëri nga kjo pajisje.",
   "e2e.groupDevices": "Dikush në këtë grup ka një pajisje të re, ndaj mesazhi nuk u dërgua. Provoni ta dërgoni përsëri.",
   "e2e.groupRotate": "Ky grup ndryshoi ndërsa mesazhi ishte rrugës, ndaj nuk u dërgua. Provoni ta dërgoni përsëri.",
+  "e2e.groupHidden": "Ky grup përfshin dikë që nuk shfaqet në të, ndaj mesazhi nuk u dërgua që të mos i mbërrijë.",
   "e2e.groupTooMany": "Shumë çelësa të rinj enkriptimi në orën e fundit. Provoni përsëri më vonë.",
   "message.empty": "Shkruani diçka për ta dërguar.",
   "message.nothingToChange": "Nuk ka asgjë për të ndryshuar.",

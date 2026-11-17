@@ -229,6 +229,7 @@ export const da: Translation<typeof en> = {
   "e2e.historyFailed": "Tidligere beskeder kunne ikke deles. Prøv igen fra denne enhed.",
   "e2e.groupDevices": "Nogen i gruppen har en ny enhed, så beskeden blev ikke sendt. Prøv at sende den igen.",
   "e2e.groupRotate": "Gruppen blev ændret, mens beskeden var på vej, så den blev ikke sendt. Prøv at sende den igen.",
+  "e2e.groupHidden": "Denne gruppe har en person på listen, som ikke vises i den, så beskeden blev ikke sendt for at holde den fra vedkommende.",
   "e2e.groupTooMany": "For mange nye krypteringsnøgler den seneste time. Prøv igen senere.",
   "message.empty": "Skriv noget for at sende.",
   "message.nothingToChange": "Der er intet at ændre.",

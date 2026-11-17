@@ -1,5 +1,6 @@
-// Alerts for the Capacitor apps while closed. Ben's closed "android" shell gets one mock-FCM send (title names Ada, body
-// "New message", no text). Then Ben's closed "ios" shell gets one mock-APNs HTTP/2 request. Port 3298 serves the OAuth route,
+// Alerts for the Capacitor apps while closed. Ben's closed "android" shell gets one mock-FCM send, data only, its words sealed
+// with the key the app made (title names Ada, body "New message", no text), so Google reads nothing. Then Ben's closed "ios"
+// shell gets one mock-APNs HTTP/2 request that says only "New message" in the clear, the rest sealed. Port 3298 serves the OAuth route,
 // FCM (HTTP/1.1) and APNs (h2c). Start the server with:
 //   PARLEY_FCM_BASE_URL=http://127.0.0.1:3298 PARLEY_APNS_BASE_URL=http://127.0.0.1:3298
 //   PARLEY_APNS_KEY_FILE=e2e/fixtures/native-push/apns-test.p8 PARLEY_APNS_KEY_ID=TESTKEY123 PARLEY_APNS_TEAM_ID=TEAM123456
@@ -31,6 +32,24 @@ const ANDROID_TOKEN = `android-test-token-${R}`; // unique per run: a token stay
 const IOS_TOKEN = `ios-test-token-${R}`;
 const FIRST = `hello-first-${R}`;
 const SECOND = `hello-second-${R}`;
+
+// The keys the shells made (each new shell makes its own), to open what the stand-ins received (lib/server/native-push.ts).
+const keys = [];
+function opened(sealed) {
+  if (typeof sealed !== "string") return null;
+  const all = Buffer.from(sealed, "base64");
+  for (const key of keys) {
+    try {
+      const d = crypto.createDecipheriv("aes-256-gcm", Buffer.from(key, "base64"), all.subarray(0, 12));
+      d.setAuthTag(all.subarray(all.length - 16));
+      return JSON.parse(Buffer.concat([d.update(all.subarray(12, all.length - 16)), d.final()]).toString("utf8"));
+    } catch {
+      // Another shell's key.
+    }
+  }
+  return null;
+}
+const keyOf = (page) => page.evaluate(() => localStorage.getItem("parley.pushSealKey"));
 
 const results = [];
 const check = (label, ok, detail = "") => {
@@ -124,11 +143,17 @@ function nativeShell({ platform, token }) {
     ["requestPermissions", "promise"],
     ["register", "promise"],
   ].map(([name, rtype]) => ({ name, rtype }));
+  // The Android app's own plugin for sealed alerts (ParleyPush.java): it keeps the key the web app made.
+  const pushMethods = [
+    ["addListener", "callback"],
+    ["removeListener", "promise"],
+    ["setSealKey", "promise"],
+  ].map(([name, rtype]) => ({ name, rtype }));
   window.Capacitor = {
     isNativePlatform: () => true,
     getPlatform: () => platform,
     Plugins: {},
-    PluginHeaders: [{ name: "PushNotifications", methods }],
+    PluginHeaders: [{ name: "PushNotifications", methods }, ...(platform === "android" ? [{ name: "ParleyPush", methods: pushMethods }] : [])],
     nativeCallback(plugin, method, options, callback) {
       if (method === "addListener") (listeners[options.eventName] ??= []).push(callback);
     },
@@ -206,6 +231,7 @@ try {
   const androidSaved = savedToken(ben, ANDROID_TOKEN);
   await signUp(ben, BEN);
   await androidSaved;
+  keys.push(await keyOf(ben));
   // Ben opens a chat with Ada, so her messages reach him as an ordinary chat: a first message from someone who isn't
   // your contact is a message request, which pushes nothing (message-requests.mjs).
   await openChatWith(ben, ADA);
@@ -218,9 +244,11 @@ try {
   await sleep(1000);
   const sends = seen.fcm.filter((s) => s.accepted && s.body.message?.token === ANDROID_TOKEN);
   const m = sends[0]?.body.message ?? {};
+  const words = opened(m.data?.s) ?? {};
   check("exactly one FCM send for the message", sends.length === 1, `got ${sends.length}`);
-  check("the FCM alert names Ada and says New message, never the text", /Ada/.test(m.notification?.title ?? "") && m.notification?.body === "New message" && !JSON.stringify(sends[0]?.body).includes(FIRST), JSON.stringify(m.notification));
-  check("the FCM alert carries a chat path, a tag and high priority", String(m.data?.url).startsWith("/chats/") && String(m.data?.tag).startsWith("chat-") && m.android?.priority === "high", JSON.stringify(m.data));
+  check("the FCM alert is data only and sealed: Google reads no name, chat or text", m.notification === undefined && Object.keys(m.data ?? {}).join() === "s" && !/Ada|chat-|\/chats\//.test(JSON.stringify({ ...m, data: undefined })), JSON.stringify(m));
+  check("opened with the app's key, it names Ada and says New message, never the text", /Ada/.test(words.title ?? "") && words.body === "New message" && !JSON.stringify(words).includes(FIRST), JSON.stringify(words));
+  check("the FCM alert carries a chat path, a tag and high priority", String(words.url).startsWith("/chats/") && String(words.tag).startsWith("chat-") && m.android?.priority === "high", JSON.stringify(words));
   check("the FCM request used an access token from the OAuth route", issued.has(sends[0]?.bearer));
 
   // Ben on iPhone: the shell registers its token, then closes again.
@@ -230,6 +258,7 @@ try {
   const iosSaved = savedToken(benIos, IOS_TOKEN);
   await signIn(benIos, BEN);
   await iosSaved;
+  const iosKey = await keyOf(benIos);
   await ctxIos.close();
   check("Ben's iOS shell registers its token", true);
 
@@ -241,16 +270,22 @@ try {
   check("exactly one APNs request for the iPhone token", apns.length === 1, `got ${apns.length}`);
   check("the APNs request has the topic, alert type and priority 10", req?.headers["apns-topic"] === "app.parley.messenger" && req.headers["apns-push-type"] === "alert" && req.headers["apns-priority"] === "10", JSON.stringify(req?.headers));
   check("the APNs JWT is signed with the test key", req?.jwt.ok && req.jwt.header.kid === "TESTKEY123" && req.jwt.claims.iss === "TEAM123456", JSON.stringify(req?.jwt));
-  check("the APNs alert names Ada, says New message, never the text", req?.body.aps?.alert?.body === "New message" && /Ada/.test(req.body.aps.alert.title) && !JSON.stringify(req.body).includes(SECOND) && req.body.url?.startsWith("/chats/"), JSON.stringify(req?.body));
+  keys.push(iosKey);
+  const iosWords = opened(req?.body.s) ?? {};
+  check("Apple reads only Parley and New message: no name, chat or text", req?.body.aps?.alert?.title === "Parley" && req.body.aps.alert.body === "New message" && req.body.aps["mutable-content"] === 1 && Object.keys(req.body).sort().join() === "aps,s" && !/Ada|chat-|\/chats\//.test(JSON.stringify(req.body.aps)), JSON.stringify(req?.body));
+  check("opened with the app's key, the iPhone's alert names Ada and the chat, never the text", /Ada/.test(iosWords.title ?? "") && String(iosWords.url).startsWith("/chats/") && !JSON.stringify(iosWords).includes(SECOND), JSON.stringify(iosWords));
   // Ben's Android app open: on screen, it plays the message itself and nothing is pushed. Put in the background (where its
   // page is paused and can't alert), it says so as it goes (away=1), and the next message is pushed though it is still
   // connected (lib/server/bus.ts, isAttentive).
   const ctxBg = await browser.newContext();
   await ctxBg.addInitScript(nativeShell, { platform: "android", token: ANDROID_TOKEN });
   const benBg = await ctxBg.newPage();
+  const bgSaved = savedToken(benBg, ANDROID_TOKEN);
   await signIn(benBg, BEN);
+  await bgSaved;
+  keys.push(await keyOf(benBg));
   await sleep(2500);
-  const fcmFor = () => seen.fcm.filter((s) => s.accepted && s.body.message?.token === ANDROID_TOKEN && s.body.message?.data?.ring !== "1").length;
+  const fcmFor = () => seen.fcm.filter((s) => s.accepted && s.body.message?.token === ANDROID_TOKEN && opened(s.body.message?.data?.s)?.ring !== "1").length;
   const onScreen = fcmFor();
   await send(ada, `${SECOND} on screen`);
   await sleep(2500);
@@ -276,16 +311,18 @@ try {
   // not connected, and only then does the server send the ring by push.
   await sleep(Number(process.env.PARLEY_STREAM_STALE_MS ?? 60000) + 5000);
   await ada.getByRole("button", { name: "Voice call", exact: true }).click({ timeout: T });
-  await until("the ring for Ben's Android phone", () => seen.fcm.some((s) => s.accepted && s.body.message?.token === ANDROID_TOKEN && s.body.message?.data?.ring === "1"));
-  const rings = seen.fcm.filter((s) => s.accepted && s.body.message?.token === ANDROID_TOKEN && s.body.message?.data?.ring === "1");
+  const isRing = (s) => s.accepted && s.body.message?.token === ANDROID_TOKEN && opened(s.body.message?.data?.s)?.ring === "1";
+  await until("the ring for Ben's Android phone", () => seen.fcm.some(isRing));
+  const rings = seen.fcm.filter(isRing);
   const ring = rings[0]?.body.message ?? {};
+  const ringWords = opened(ring.data?.s) ?? {};
   check("a call rings Ben's Android phone once", rings.length === 1, `got ${rings.length}`);
-  check("the ring is data only, with no notification of its own", ring.notification === undefined && ring.data?.ring === "1", JSON.stringify(ring));
+  check("the ring is data only and sealed, with no notification of its own", ring.notification === undefined && Object.keys(ring.data ?? {}).join() === "s" && !JSON.stringify({ ...ring, data: undefined }).includes("Ada"), JSON.stringify(ring));
   check("the ring is high priority and lasts a minute", ring.android?.priority === "high" && ring.android?.ttl === "60s", JSON.stringify(ring.android));
-  check("the ring opens the calls page and carries the two buttons", ring.data?.url === "/calls" && ring.data?.accept === "Accept" && ring.data?.decline === "Decline", JSON.stringify(ring.data));
+  check("the ring opens the calls page and carries the two buttons", ringWords.url === "/calls" && ringWords.accept === "Accept" && ringWords.decline === "Decline", JSON.stringify(ringWords));
   // For the phone's call system (ParleyTelecom.java): who is calling, as a car or a watch shows it, that it's a voice call,
   // and the server's switch (on unless PARLEY_ANDROID_TELECOM=0).
-  check("the ring names Ada for the phone's call system, says voice, and has the switch on", ring.data?.name === ADA.name && ring.data?.video === "0" && ring.data?.telecom === (process.env.PARLEY_ANDROID_TELECOM === "0" ? "0" : "1"), JSON.stringify(ring.data));
+  check("the ring names Ada for the phone's call system, says voice, and has the switch on", ringWords.name === ADA.name && ringWords.video === "0" && ringWords.telecom === (process.env.PARLEY_ANDROID_TELECOM === "0" ? "0" : "1"), JSON.stringify(ringWords));
 } catch (err) {
   check("native push scenario", false, err.message);
 } finally {

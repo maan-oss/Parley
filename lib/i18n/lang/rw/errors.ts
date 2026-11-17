@@ -229,6 +229,7 @@ export const rw: Translation<typeof en> = {
   "e2e.historyFailed": "Ubutumwa bwa kera ntibwashoboye gusangizwa. Ongera ugerageze uvuye kuri iki gikoresho.",
   "e2e.groupDevices": "Hari umuntu muri iri tsinda ufite igikoresho gishya, bityo ubutumwa ntibwoherejwe. Gerageza kongera kububohereza.",
   "e2e.groupRotate": "Iri tsinda ryahindutse ubutumwa bukiri mu nzira, bityo ntibwoherejwe. Gerageza kongera kububohereza.",
+  "e2e.groupHidden": "Iri tsinda ririmo umuntu utagaragara muri ryo, bityo ubutumwa ntibwoherejwe kugira ngo butamugeraho.",
   "e2e.groupTooMany": "Hari imfunguzo nshya nyinshi z’ibanga mu isaha ishize. Ongera ugerageze nyuma.",
   "message.empty": "Andika ikintu cyo kohereza.",
   "message.nothingToChange": "Nta cyo guhindura.",

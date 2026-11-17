@@ -229,6 +229,7 @@ export const nl: Translation<typeof en> = {
   "e2e.historyFailed": "Eerdere berichten konden niet worden gedeeld. Probeer het opnieuw vanaf dit apparaat.",
   "e2e.groupDevices": "Iemand in deze groep heeft een nieuw apparaat, dus het bericht is niet verstuurd. Probeer het opnieuw te versturen.",
   "e2e.groupRotate": "Deze groep is gewijzigd terwijl het bericht onderweg was, dus het is niet verstuurd. Probeer het opnieuw te versturen.",
+  "e2e.groupHidden": "Deze groep vermeldt iemand die er niet in wordt getoond. Het bericht is daarom niet verstuurd, zodat het die persoon niet bereikt.",
   "e2e.groupTooMany": "Te veel nieuwe versleutelingssleutels in het afgelopen uur. Probeer het later opnieuw.",
   "message.empty": "Schrijf iets om te versturen.",
   "message.nothingToChange": "Er is niets om te wijzigen.",

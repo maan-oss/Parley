@@ -229,6 +229,7 @@ export const fi: Translation<typeof en> = {
   "e2e.historyFailed": "Aiempia viestejä ei voitu jakaa. Yritä uudelleen tältä laitteelta.",
   "e2e.groupDevices": "Jollakulla tässä ryhmässä on uusi laite, joten viestiä ei lähetetty. Yritä lähettää se uudelleen.",
   "e2e.groupRotate": "Ryhmä muuttui viestin ollessa matkalla, joten sitä ei lähetetty. Yritä lähettää se uudelleen.",
+  "e2e.groupHidden": "Tähän ryhmään kuuluu joku, jota siinä ei näytetä, joten viestiä ei lähetetty, jotta se ei päätyisi hänelle.",
   "e2e.groupTooMany": "Liian monta uutta salausavainta viimeisen tunnin aikana. Yritä myöhemmin uudelleen.",
   "message.empty": "Kirjoita jotain lähetettäväksi.",
   "message.nothingToChange": "Ei muutettavaa.",

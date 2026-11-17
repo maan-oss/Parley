@@ -229,6 +229,7 @@ export const ms: Translation<typeof en> = {
   "e2e.historyFailed": "Mesej terdahulu tidak dapat dikongsi. Cuba lagi dari peranti ini.",
   "e2e.groupDevices": "Seseorang dalam kumpulan ini mempunyai peranti baharu, jadi mesej tidak dihantar. Cuba hantar lagi.",
   "e2e.groupRotate": "Kumpulan ini berubah semasa mesej dalam perjalanan, jadi ia tidak dihantar. Cuba hantar lagi.",
+  "e2e.groupHidden": "Kumpulan ini menyenaraikan seseorang yang tidak ditunjukkan di dalamnya, jadi mesej tidak dihantar supaya tidak sampai kepadanya.",
   "e2e.groupTooMany": "Terlalu banyak kunci penyulitan baharu dalam sejam yang lalu. Cuba lagi nanti.",
   "message.empty": "Tulis sesuatu untuk dihantar.",
   "message.nothingToChange": "Tiada apa untuk diubah.",

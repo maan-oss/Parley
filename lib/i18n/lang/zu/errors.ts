@@ -229,6 +229,7 @@ export const zu: Translation<typeof en> = {
   "e2e.historyFailed": "Imilayezo yangaphambilini ayikwazanga ukwabelwa. Zama futhi kusuka kule divayisi.",
   "e2e.groupDevices": "Othile kuleli qembu unedivayisi entsha, ngakho umlayezo awuthunyelwanga. Zama ukuwuthumela futhi.",
   "e2e.groupRotate": "Leli qembu lishintshile umlayezo usendleleni, ngakho awuthunyelwanga. Zama ukuwuthumela futhi.",
+  "e2e.groupHidden": "Leli qembu libala umuntu ongaboniswa kulo, ngakho umlayezo awuthunyelwanga ukuze ungafiki kuye.",
   "e2e.groupTooMany": "Kunokhiye abasha bokubethela abaningi kakhulu ehoreni eledlule. Zama futhi kamuva.",
   "message.empty": "Bhala okuthile ukuze uthumele.",
   "message.nothingToChange": "Akukho okuzoshintsha.",

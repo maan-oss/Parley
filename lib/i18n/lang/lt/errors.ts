@@ -232,6 +232,7 @@ export const lt: Translation<typeof en> = {
   "e2e.historyFailed": "Ankstesnių žinučių nepavyko bendrinti. Bandykite dar kartą iš šio įrenginio.",
   "e2e.groupDevices": "Kažkas šioje grupėje turi naują įrenginį, todėl žinutė nebuvo išsiųsta. Pabandykite ją išsiųsti dar kartą.",
   "e2e.groupRotate": "Ši grupė pasikeitė, kol žinutė buvo kelyje, todėl ji nebuvo išsiųsta. Pabandykite ją išsiųsti dar kartą.",
+  "e2e.groupHidden": "Šioje grupėje yra žmogus, kurio joje nerodoma, todėl žinutė neišsiųsta, kad jo nepasiektų.",
   "e2e.groupTooMany": "Per pastarąją valandą sukurta per daug naujų šifravimo raktų. Bandykite vėliau.",
   "message.empty": "Parašykite, ką siųsti.",
   "message.nothingToChange": "Nėra ko keisti.",

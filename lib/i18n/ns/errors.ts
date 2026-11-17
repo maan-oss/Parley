@@ -237,6 +237,7 @@ export const en = {
   "e2e.historyFailed": "Earlier messages couldn't be shared. Try again from this device.",
   "e2e.groupDevices": "Someone in this group has a new device, so the message wasn't sent. Try sending it again.",
   "e2e.groupRotate": "This group changed while the message was on its way, so it wasn't sent. Try sending it again.",
+  "e2e.groupHidden": "This group lists someone who isn't shown in it, so the message wasn't sent to keep it from them.",
   "e2e.groupTooMany": "Too many new encryption keys in the last hour. Try again later.",
   "message.empty": "Write something to send.",
   "message.nothingToChange": "Nothing to change.",

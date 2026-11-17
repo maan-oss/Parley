@@ -233,6 +233,7 @@ export const sr: Translation<typeof en> = {
   "e2e.historyFailed": "Ranije poruke nisu mogle da se podele. Pokušajte ponovo sa ovog uređaja.",
   "e2e.groupDevices": "Neko u ovoj grupi ima novi uređaj, pa poruka nije poslata. Pokušajte ponovo da je pošaljete.",
   "e2e.groupRotate": "Grupa se promenila dok je poruka bila na putu, pa nije poslata. Pokušajte ponovo da je pošaljete.",
+  "e2e.groupHidden": "Ова група наводи некога ко се у њој не приказује, па порука није послата да не би стигла до те особе.",
   "e2e.groupTooMany": "Previše novih ključeva za šifrovanje u poslednjih sat vremena. Pokušajte ponovo kasnije.",
   "message.empty": "Napišite nešto za slanje.",
   "message.nothingToChange": "Nema šta da se promeni.",

@@ -229,6 +229,7 @@ export const af: Translation<typeof en> = {
   "e2e.historyFailed": "Vroeëre boodskappe kon nie gedeel word nie. Probeer weer vanaf hierdie toestel.",
   "e2e.groupDevices": "Iemand in hierdie groep het ’n nuwe toestel, so die boodskap is nie gestuur nie. Probeer dit weer stuur.",
   "e2e.groupRotate": "Hierdie groep het verander terwyl die boodskap op pad was, so dit is nie gestuur nie. Probeer dit weer stuur.",
+  "e2e.groupHidden": "Hierdie groep lys iemand wat nie daarin gewys word nie, so die boodskap is nie gestuur nie om dit van hulle te weerhou.",
   "e2e.groupTooMany": "Te veel nuwe enkripsiesleutels in die afgelope uur. Probeer later weer.",
   "message.empty": "Skryf iets om te stuur.",
   "message.nothingToChange": "Niks om te verander nie.",

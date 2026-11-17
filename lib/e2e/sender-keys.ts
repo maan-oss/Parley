@@ -101,8 +101,12 @@ async function share(chatId: string, sessionId: string, sessionKey: string, from
 // Seals a group message (or an edit of one) once, with this device's session for the chat. `refresh` asks the server first whom
 // the session still has to reach, or whether it must be replaced: after the server refused a message for either reason, and
 // always for a new session. Otherwise the message goes on the session as it is, and the server says if it can't.
+// `members`: the people this device shows in the group. The server says which devices the session's key must go to, and a
+// server that wanted to read a group could list a device of someone nobody in it can see. So the key goes only to devices of
+// people shown here; a device of anyone else stops the message (e2e.groupHidden) rather than be given the key. Left out where
+// the list shown is only part of the group (a community's announcements, for someone who isn't one of its admins).
 // Returns the group envelope to send.
-export function sealForGroup(chatId: string, messageId: string, payload: Payload, refresh = false): Promise<string> {
+export function sealForGroup(chatId: string, messageId: string, payload: Payload, refresh = false, members?: readonly string[]): Promise<string> {
   return e2eCore.exclusive(async () => {
     const olm = await e2eCore.olm();
     const self = await e2eCore.device();
@@ -147,6 +151,10 @@ export function sealForGroup(chatId: string, messageId: string, payload: Payload
         // The key at the index the next message takes, so each device reads from this message on. Sent even to nobody (a group
         // of one), so the server knows the session.
         const missing = targets.missing.filter((d) => d.deviceId !== self.deviceId);
+        if (members) {
+          const shown = new Set(members);
+          if (missing.some((d) => !shown.has(d.userId))) throw new E2EError("e2e.groupHidden");
+        }
         await share(chatId, kept!.s, session.session_key(), self.deviceId, missing);
       }
       const index = session.message_index();

@@ -229,6 +229,7 @@ export const pt: Translation<typeof en> = {
   "e2e.historyFailed": "Não foi possível compartilhar as mensagens anteriores. Tente de novo a partir deste dispositivo.",
   "e2e.groupDevices": "Alguém neste grupo tem um dispositivo novo, então a mensagem não foi enviada. Tente enviar de novo.",
   "e2e.groupRotate": "O grupo mudou enquanto a mensagem estava a caminho, então ela não foi enviada. Tente enviar de novo.",
+  "e2e.groupHidden": "Este grupo inclui alguém que não aparece nele, então a mensagem não foi enviada para não chegar a essa pessoa.",
   "e2e.groupTooMany": "Muitas chaves de criptografia novas na última hora. Tente de novo mais tarde.",
   "message.empty": "Escreva algo para enviar.",
   "message.nothingToChange": "Não há nada para mudar.",

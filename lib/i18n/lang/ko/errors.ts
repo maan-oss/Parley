@@ -229,6 +229,7 @@ export const ko: Translation<typeof en> = {
   "e2e.historyFailed": "이전 메시지를 공유하지 못했어요. 이 기기에서 다시 시도하세요.",
   "e2e.groupDevices": "이 그룹의 누군가가 새 기기를 사용하고 있어서 메시지가 전송되지 않았어요. 다시 보내 보세요.",
   "e2e.groupRotate": "메시지를 보내는 동안 그룹이 변경되어 전송되지 않았어요. 다시 보내 보세요.",
+  "e2e.groupHidden": "이 그룹에 표시되지 않는 사람이 포함되어 있어, 그 사람에게 전달되지 않도록 메시지를 보내지 않았어요.",
   "e2e.groupTooMany": "지난 1시간 동안 새 암호화 키가 너무 많아요. 나중에 다시 시도하세요.",
   "message.empty": "보낼 내용을 입력하세요.",
   "message.nothingToChange": "바꿀 내용이 없어요.",

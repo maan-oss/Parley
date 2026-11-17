@@ -229,6 +229,7 @@ export const uz: Translation<typeof en> = {
   "e2e.historyFailed": "Oldingi xabarlarni ulashib bo‘lmadi. Bu qurilmadan qayta urinib ko‘ring.",
   "e2e.groupDevices": "Bu guruhdagi kimdir yangi qurilma qo‘shdi, shuning uchun xabar yuborilmadi. Uni qayta yuborib ko‘ring.",
   "e2e.groupRotate": "Xabar yo‘lda ekan guruh o‘zgardi, shuning uchun u yuborilmadi. Uni qayta yuborib ko‘ring.",
+  "e2e.groupHidden": "Bu guruhda unda ko‘rinmaydigan kimdir bor, shuning uchun xabar unga yetib bormasligi uchun yuborilmadi.",
   "e2e.groupTooMany": "So‘nggi soatda juda ko‘p yangi shifrlash kalitlari yaratildi. Keyinroq qayta urinib ko‘ring.",
   "message.empty": "Yuborish uchun nimadir yozing.",
   "message.nothingToChange": "O‘zgartiradigan narsa yo‘q.",

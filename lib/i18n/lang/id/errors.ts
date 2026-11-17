@@ -229,6 +229,7 @@ export const id: Translation<typeof en> = {
   "e2e.historyFailed": "Pesan sebelumnya tidak dapat dibagikan. Coba lagi dari perangkat ini.",
   "e2e.groupDevices": "Seseorang di grup ini punya perangkat baru, jadi pesan tidak terkirim. Coba kirim lagi.",
   "e2e.groupRotate": "Grup ini berubah saat pesan sedang dikirim, jadi pesan tidak terkirim. Coba kirim lagi.",
+  "e2e.groupHidden": "Grup ini mencantumkan seseorang yang tidak ditampilkan di dalamnya, jadi pesan tidak dikirim agar tidak sampai kepadanya.",
   "e2e.groupTooMany": "Terlalu banyak kunci enkripsi baru dalam satu jam terakhir. Coba lagi nanti.",
   "message.empty": "Tulis sesuatu untuk dikirim.",
   "message.nothingToChange": "Tidak ada yang diubah.",

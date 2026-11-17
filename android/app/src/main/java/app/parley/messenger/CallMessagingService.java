@@ -5,15 +5,29 @@ import com.capacitorjs.plugins.pushnotifications.MessagingService;
 import com.google.firebase.messaging.RemoteMessage;
 import java.util.Map;
 
-// Receives every push for the app. A call ring (data "ring" = "1") rings here while the app is not on screen, unless a call
-// is going on in it already: that call's web app shows the new one as call waiting, with its own short tone, instead of
-// the ringtone at full volume over the call. The ring goes through the phone's call system (ParleyTelecom), which shows
-// it as before, or straight to the ring where that isn't there. Every message is then handed on to the push plugin as
-// before, which passes it to the web app.
+// Receives every push for the app. Its words come sealed for this install ("s", lib/server/native-push.ts) and are opened here
+// (PushSeal); a push from before sealing carries them as they are. A call ring (data "ring" = "1") rings here while the app
+// is not on screen, unless a call is going on in it already: that call's web app shows the new one as call waiting, with its
+// own short tone, instead of the ringtone at full volume over the call. The ring goes through the phone's call system
+// (ParleyTelecom), which shows it as before, or straight to the ring where that isn't there. A sealed message's alert is drawn
+// here (MessageNotice) while the app is not on screen: on screen, the web app shows it. Every push is then handed on to the
+// push plugin as before, which passes it to the web app.
 public class CallMessagingService extends MessagingService {
     @Override
     public void onMessageReceived(RemoteMessage message) {
         Map<String, String> data = message.getData();
+        String sealed = data.get("s");
+        if (sealed != null) {
+            Map<String, String> opened = PushSeal.open(this, sealed);
+            if (opened == null) return;
+            data = opened;
+            if ("1".equals(data.get("ring"))) {
+                if (!MainActivity.foreground && !ParleyCallService.inCall()) ParleyTelecom.ring(this, data);
+            } else if (!MainActivity.foreground) {
+                MessageNotice.show(this, data);
+            }
+            return;
+        }
         if ("1".equals(data.get("ring")) && !MainActivity.foreground && !ParleyCallService.inCall()) {
             ParleyTelecom.ring(this, data);
         }

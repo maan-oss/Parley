@@ -142,8 +142,16 @@ export interface SealOptions {
 // The server refuses a group message with one of these when its session must reach more devices or be replaced. The browser
 // seals it again with `refresh` and sends it again.
 export const RESEAL_CODES: ReadonlySet<string> = new Set(["e2e.groupDevices", "e2e.groupRotate", "e2e.directDevices"]);
+// A group listing someone this device doesn't show: the chats are read again before it is sealed once more (provider.tsx).
+export const HIDDEN_MEMBER = "e2e.groupHidden";
 
 // Whether a chat's messages are sealed once with this device's group session, rather than for each device.
+// The group's members as this device shows them, when that is the whole group (sealForGroup gives its key to no one else).
+// A community's announcements show someone who isn't one of its admins only the admins and themselves: there, undefined.
+function shownMembers(chat: Chat): readonly string[] | undefined {
+  return chat.memberCount !== undefined && chat.memberCount > chat.memberIds.length ? undefined : chat.memberIds;
+}
+
 function sealsOnce(chat: Chat, state: State, options: SealOptions): boolean {
   return state.senderKeys === true && !options.pairwise && chat.kind !== "direct";
 }
@@ -169,7 +177,7 @@ export async function sealOp(op: Op, state: State, options: SealOptions = {}): P
       // changed since waits until it is checked again or sent anyway (lib/e2e/key-notices.ts).
       const guard = chat.kind === "direct" && state.settings.verifiedHold === true ? chat.memberIds.find((m) => m !== state.me.id) : undefined;
       const cipher = sealsOnce(chat, state, options)
-        ? await sealForGroup(chat.id, id, payload, options.refresh)
+        ? await sealForGroup(chat.id, id, payload, options.refresh, shownMembers(chat))
         : chat.kind === "direct"
           ? await sealForDirect(payload, chat.memberIds, chatAloneFor(chat, state), options.refresh, guard)
           : await sealFor(payload, chat.memberIds, chatAloneFor(chat, state));
@@ -231,7 +239,7 @@ export async function sealOp(op: Op, state: State, options: SealOptions = {}): P
       const rk = await reactionKeyOf(message);
       const payload = await payloadFor(op.body, rk ? { ...message.meta, rk } : message.meta);
       const cipher = sealsOnce(chat, state, options)
-        ? await sealForGroup(chat.id, op.messageId, payload, options.refresh)
+        ? await sealForGroup(chat.id, op.messageId, payload, options.refresh, shownMembers(chat))
         : await sealFor(payload, chat.memberIds, chatAloneFor(chat, state));
       const before = await plainFor(op.messageId);
       await rememberPlain(op.messageId, payload);

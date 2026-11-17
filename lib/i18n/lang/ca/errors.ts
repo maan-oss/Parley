@@ -229,6 +229,7 @@ export const ca: Translation<typeof en> = {
   "e2e.historyFailed": "No s’han pogut compartir els missatges anteriors. Provi-ho de nou des d’aquest dispositiu.",
   "e2e.groupDevices": "Algú d’aquest grup té un dispositiu nou, de manera que el missatge no s’ha enviat. Provi d’enviar-lo de nou.",
   "e2e.groupRotate": "Aquest grup ha canviat mentre el missatge anava de camí, de manera que no s’ha enviat. Provi d’enviar-lo de nou.",
+  "e2e.groupHidden": "Aquest grup inclou algú que no s'hi mostra, així que el missatge no s'ha enviat perquè no li arribi.",
   "e2e.groupTooMany": "Massa claus de xifratge noves en l’última hora. Torni-ho a provar més tard.",
   "message.empty": "Escrigui alguna cosa per enviar.",
   "message.nothingToChange": "No hi ha res per canviar.",
