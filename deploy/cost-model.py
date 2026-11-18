@@ -12,11 +12,12 @@
 import math
 
 # ---- Prices (list, excluding tax, read 15-16 Nov 2026) ----
-EUR = 1.119                     # USD per EUR (Wise mid-market, 15 Nov 2026)
+EUR = 1.118                     # USD per EUR (Wise mid-market, 18 Nov 2026)
 INR = 94.46                     # INR per USD (close, 5 Nov 2026)
 # Contabo Cloud VPS, Navi Mumbai (contabo.com/en/locations/india): EUR/month, cores, GB RAM, GB NVMe, GB SSD option, Mbit/s; traffic unlimited
-VPS = {"VPS 10": (5.75, 4, 8, 75, 150, 200), "VPS 20": (8.95, 6, 12, 100, 200, 300), "VPS 30": (17.90, 8, 24, 200, 400, 600),
-       "VPS 40": (31.90, 12, 48, 250, 500, 800), "VPS 50": (47.25, 16, 64, 300, 600, 1000), "VPS 60": (62.55, 18, 96, 350, 700, 1000)}
+# Read 18 Nov 2026 (monthly term). On 15 Nov the same page showed about 14% less (VPS 30 at 17.90).
+VPS = {"VPS 10": (6.65, 4, 8, 75, 150, 200), "VPS 20": (10.35, 6, 12, 100, 200, 300), "VPS 30": (20.70, 8, 24, 200, 400, 600),
+       "VPS 40": (36.90, 12, 48, 250, 500, 800), "VPS 50": (54.65, 16, 64, 300, 600, 1000), "VPS 60": (72.35, 18, 96, 350, 700, 1000)}
 vps = lambda name: VPS[name][0] * EUR
 # Dedicated servers in Mumbai, INR/month excluding GST (bigdomainhost.com/dedicated-server-mumbai.html; OVHcloud via
 # bigdomainhost.com/guide-best-dedicated-server-india.html, both read 16 Nov 2026)

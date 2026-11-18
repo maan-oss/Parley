@@ -1,21 +1,25 @@
 #!/usr/bin/env bash
 # Ships Parley to the VM and starts it. Run from the repository root, on a machine that can SSH to the VM:
-#   deploy/vm/deploy.sh --host ubuntu@203.0.113.10 --domain parley.example.com --ip 203.0.113.10
-# The first run also sets the VM up (bootstrap.sh). Later runs build the new version beside the running one and swap
-# it in, so the restart is the only pause.
+#   deploy/vm/deploy.sh --host root@203.0.113.10 --domain parley.example.com --ip 203.0.113.10 --turn
+# The first run also sets the VM up (bootstrap.sh), and needs the database's address once:
+#   --db 'postgres://parley:...@198.51.100.20:5432/parley?sslmode=require'
+# --turn runs the call relay (coturn) on this VM. Later runs build the new version beside the running one and swap it in,
+# so the restart is the only pause.
 set -euo pipefail
 
-host=""; domain=""; ip=""
+host=""; domain=""; ip=""; db=""; turn=0
 while [ $# -gt 0 ]; do
   case "$1" in
     --host) host="$2"; shift 2 ;;
     --domain) domain="$2"; shift 2 ;;
     --ip) ip="$2"; shift 2 ;;
+    --db) db="$2"; shift 2 ;;
+    --turn) turn=1; shift ;;
     *) echo "unknown option: $1"; exit 1 ;;
   esac
 done
 if [ -z "$host" ] || [ -z "$domain" ] || [ -z "$ip" ]; then
-  echo "usage: deploy/vm/deploy.sh --host user@ip --domain name --ip ip"; exit 1
+  echo "usage: deploy/vm/deploy.sh --host user@ip --domain name --ip ip [--db postgres://...] [--turn]"; exit 1
 fi
 if [ ! -f package.json ] || [ ! -d deploy/vm ]; then echo "run from the repository root"; exit 1; fi
 
@@ -36,13 +40,15 @@ sudo mkdir -p /opt/parley-src
 sudo tar -xzf /tmp/parley.tgz -C /opt/parley-src
 rm -f /tmp/parley.tgz
 
-sudo PARLEY_DOMAIN='$domain' PARLEY_PUBLIC_IP='$ip' bash /opt/parley-src/deploy/vm/bootstrap.sh
+sudo PARLEY_DOMAIN='$domain' PARLEY_PUBLIC_IP='$ip' DATABASE_URL='$db' PARLEY_TURN='$turn' bash /opt/parley-src/deploy/vm/bootstrap.sh
 
 echo "== Build (in its own folder: the running server keeps its files, node_modules included, until the swap)"
 sudo rm -rf /opt/parley-next
 sudo rsync -a --exclude node_modules --exclude '.next*' /opt/parley-src/ /opt/parley-next/
 sudo chown -R parley:parley /opt/parley-next
-sudo -u parley bash -c 'cd /opt/parley-next && PIP_BREAK_SYSTEM_PACKAGES=1 npm ci --include=dev && NODE_ENV=production npm run build && npm prune --omit=dev'
+# Settings marked Build in the README (NEXT_PUBLIC_*, the Google Maps key) are read from the server's settings file here,
+# since they are written into the build.
+sudo -u parley bash -c 'set -a; . <(grep -E "^NEXT_PUBLIC_[A-Z0-9_]+=" /etc/parley/parley.env || true); set +a; cd /opt/parley-next && PIP_BREAK_SYSTEM_PACKAGES=1 npm ci --include=dev && NODE_ENV=production npm run build && npm prune --omit=dev'
 
 echo "== Keep the last builds' scripts, styles and language files for pages still open on them"
 # A tab open across the deploy still runs the last build and loads its files as it goes; without them it fails to draw

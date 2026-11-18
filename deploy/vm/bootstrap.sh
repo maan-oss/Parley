@@ -14,7 +14,7 @@ if [ "$(id -u)" -ne 0 ]; then echo "run as root (sudo)"; exit 1; fi
 : "${PARLEY_DOMAIN:?set PARLEY_DOMAIN to the hostname people will use}"
 : "${PARLEY_PUBLIC_IP:?set PARLEY_PUBLIC_IP to the public IPv4 address of the VM}"
 if [ ! -f /etc/parley/parley.env ]; then
-  : "${DATABASE_URL:?set DATABASE_URL to the managed Postgres connection string (with sslmode=require)}"
+  : "${DATABASE_URL:?set DATABASE_URL (deploy.sh --db) to the database connection string, with sslmode=require}"
 fi
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
