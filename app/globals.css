@@ -1793,17 +1793,21 @@ html[data-reduce-motion="true"] [role="alert"] {
   transition: none;
 }
 
-/* A control that gives under a finger or a click (active:scale) springs back on its own curve rather than in one frame.
-   Tailwind's press uses the `scale` property, which the controls' own transition lists (`transform`, colours) leave out, so
-   the property list is completed here, keeping each control's own duration and curve. */
+/* Parley's press, the same on every control that gives (active:scale): it gives at once under a finger (90 ms, no
+   lag between touch and response) and, let go, springs back a hair past where it was and settles (a spring with some
+   give, as linear()). Colours and the rest ease on one short curve. The press uses the `scale` property, which the
+   controls' own transition lists left out; `transform` is left alone, since motion drives it from script on some. */
 [class*="active:scale-"] {
-  transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, translate, scale, rotate, filter, backdrop-filter;
+  transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, opacity, box-shadow, translate, rotate, filter, backdrop-filter, scale;
+  transition-duration: 180ms, 180ms, 180ms, 180ms, 180ms, 180ms, 180ms, 180ms, 180ms, 180ms, 180ms, 180ms, 180ms, 700ms;
+  transition-timing-function:
+    var(--ease-out), var(--ease-out), var(--ease-out), var(--ease-out), var(--ease-out), var(--ease-out), var(--ease-out), var(--ease-out), var(--ease-out),
+    var(--ease-out), var(--ease-out), var(--ease-out), var(--ease-out),
+    linear(0, 0.03, 0.102, 0.214, 0.332, 0.455, 0.575, 0.688, 0.789, 0.868, 0.941, 0.999, 1.042, 1.073, 1.092, 1.102, 1.104, 1.1, 1.092, 1.08, 1.068, 1.055, 1.042, 1.031, 1.021, 1.012, 1.005, 0.999, 0.995, 0.992, 0.99, 0.989, 0.989, 0.99, 0.991, 0.992, 0.993, 0.994, 0.996, 0.997, 0.998, 0.999, 1);
 }
-/* One with no transition of its own still eases back (a control's own duration, where it has one, wins: utilities come after
-   this layer). */
-@layer base {
-  [class*="active:scale-"] {
-    transition-duration: 160ms;
-    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-  }
+[class*="active:scale-"]:active {
+  transition-duration: 180ms, 180ms, 180ms, 180ms, 180ms, 180ms, 180ms, 180ms, 180ms, 180ms, 180ms, 180ms, 180ms, 90ms;
+  transition-timing-function:
+    var(--ease-out), var(--ease-out), var(--ease-out), var(--ease-out), var(--ease-out), var(--ease-out), var(--ease-out), var(--ease-out), var(--ease-out),
+    var(--ease-out), var(--ease-out), var(--ease-out), var(--ease-out), cubic-bezier(0.2, 0, 0, 1);
 }

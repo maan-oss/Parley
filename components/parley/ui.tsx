@@ -647,14 +647,30 @@ export function CopyButton({ text, label, doneLabel, onCopied, ...rest }: Omit<C
 const SWITCH = { track: 50, inset: 3, knob: 24, held: 28 } as const;
 const KNOB = springCss(0.28, 0.14);
 const THUMB = springCss(0.3, 0.1);
+// Parley's lens: what a finger holds (a thumb, a switch's knob, the tab bar's lens) lifts a little and casts a deeper
+// shadow, on a spring with some give, and settles back as it is let go.
+const LIFT = springCss(0.26, 0.32);
+const LIFT_SCALE = 1.05;
+const LIFT_SHADOW = "0 8px 18px -6px rgb(0 0 0 / 0.38), 0 0 0 0.5px rgb(255 255 255 / 0.12) inset";
 
 export function Switch({ checked, onChange, label, disabled = false }: { checked: boolean; onChange: (v: boolean) => void; label: string; disabled?: boolean }) {
   const { dir } = useI18n();
   const reduce = useReduceMotion();
+  // Held, the knob stretches and lifts (Parley's lens: a touch bigger, a deeper shadow). It can be slid across: it follows
+  // the finger, the track takes the colour of the side it is over, and letting go there sets it. A tap flips it.
   const [held, setHeld] = useState(false);
+  const [drag, setDrag] = useState<{ x: number; dx: number; moved: boolean } | null>(null);
+  const skipClick = useRef(false);
   const width = held && !disabled ? SWITCH.held : SWITCH.knob;
-  const travel = checked ? SWITCH.track - SWITCH.inset * 2 - width : 0;
-  const release = () => setHeld(false);
+  const max = SWITCH.track - SWITCH.inset * 2 - width;
+  const sign = dir === "rtl" ? -1 : 1;
+  const pos = drag?.moved ? Math.max(0, Math.min(max, (checked ? max : 0) + drag.dx * sign)) : checked ? max : 0;
+  const shownOn = drag?.moved ? pos > max / 2 : checked;
+  const release = () => {
+    setHeld(false);
+    setDrag(null);
+  };
+  const lifted = held && !disabled && !reduce;
   return (
     <button
       type="button"
@@ -664,32 +680,57 @@ export function Switch({ checked, onChange, label, disabled = false }: { checked
       aria-disabled={disabled || undefined}
       // It ticks as it flips, as every switch does (lib/haptics.ts gives role="switch" its tick).
       onClick={() => {
+        if (skipClick.current) {
+          skipClick.current = false;
+          return;
+        }
         if (disabled) return;
         onChange(!checked);
       }}
-      onPointerDown={(e) => { if (e.button === 0) setHeld(true); }}
-      onPointerUp={release}
-      onPointerLeave={release}
+      onPointerDown={(e) => {
+        if (e.button !== 0 || disabled) return;
+        e.currentTarget.setPointerCapture(e.pointerId);
+        setHeld(true);
+        setDrag({ x: e.clientX, dx: 0, moved: false });
+      }}
+      onPointerMove={(e) => {
+        if (!drag) return;
+        const dx = e.clientX - drag.x;
+        setDrag({ x: drag.x, dx, moved: drag.moved || Math.abs(dx) > 3 });
+      }}
+      onPointerUp={() => {
+        if (drag?.moved) {
+          skipClick.current = true;
+          if (shownOn !== checked) onChange(shownOn);
+        }
+        release();
+      }}
       onPointerCancel={release}
       onKeyDown={(e) => { if (e.key === " ") setHeld(true); }}
-      onKeyUp={release}
+      onKeyUp={() => setHeld(false)}
       onBlur={release}
       className={cn(
-        "hit-area relative isolate h-[30px] w-[50px] shrink-0 touch-manipulation rounded-full transition-colors duration-slow",
-        checked ? "metal" : "bg-foreground/[0.2] shadow-[inset_0_1px_2px_rgb(0_0_0/0.1)] dark:bg-foreground/20",
+        "hit-area relative isolate h-[30px] w-[50px] shrink-0 touch-pan-y rounded-full transition-colors duration-slow select-none",
+        shownOn ? "metal" : "bg-foreground/[0.2] shadow-[inset_0_1px_2px_rgb(0_0_0/0.1)] dark:bg-foreground/20",
         disabled && "opacity-50",
       )}
     >
       <span
         aria-hidden
         // At night the switch turns over as the accent does: on, an ivory track with an ink knob. The knob runs on the
-        // compositor with a CSS transition on Apple's snappy spring (a touch of give as it lands), so it never stutters
-        // while the page redraws for what the switch changed, and a flick mid-way turns it from where it is.
-        className={cn("absolute start-[3px] top-[3px] block h-6 rounded-full bg-white shadow-[0_2px_6px_rgb(0_0_0/0.25),0_0_0_0.5px_rgb(0_0_0/0.04)]", checked && "dark:bg-(--metal-text)")}
+        // compositor with a CSS transition on Apple's snappy spring (a touch of give as it lands); under a finger it follows
+        // the finger with no transition at all.
+        className={cn("absolute start-[3px] top-[3px] block h-6 rounded-full bg-white shadow-[0_2px_6px_rgb(0_0_0/0.25),0_0_0_0.5px_rgb(0_0_0/0.04)]", shownOn && "dark:bg-(--metal-text)")}
         style={{
           width,
-          transform: `translateX(${dir === "rtl" ? -travel : travel}px)`,
-          transition: reduce ? "none" : `transform ${KNOB.duration}ms ${KNOB.easing}, width 140ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease`,
+          transform: `translateX(${sign * pos}px)`,
+          scale: lifted ? LIFT_SCALE : 1,
+          boxShadow: lifted ? LIFT_SHADOW : undefined,
+          transition: reduce
+            ? "none"
+            : drag?.moved
+              ? `width 140ms cubic-bezier(0.22, 1, 0.36, 1), scale ${LIFT.duration}ms ${LIFT.easing}, box-shadow 200ms ease-out, background-color 200ms ease`
+              : `transform ${KNOB.duration}ms ${KNOB.easing}, width 140ms cubic-bezier(0.22, 1, 0.36, 1), scale ${LIFT.duration}ms ${LIFT.easing}, box-shadow 200ms ease-out, background-color 200ms ease`,
         }}
       />
     </button>
@@ -765,6 +806,54 @@ export function Choices<T extends string>({ label, value, options, onChange }: {
   );
 }
 
+// The thumb of a row of choices (Segmented, the location sheet's modes): held, it lifts (Parley's lens: a touch bigger, a
+// deeper shadow) and can be slid along to another choice, taken where it is let go, with a little give past the ends; a
+// tap on another choice glides it there. It runs on the compositor (CSS transitions on springs), so it never stutters
+// while the page redraws for the choice. Give the row `ref`, the handlers, and `select-none touch-pan-y`; the thumb gets
+// `thumbStyle`; a choice is lit with `lit(i)`. `inset` is the row's padding (the thumb's distance from its edges).
+export function useThumbSlide({ count, at, onPick, inset = 4 }: { count: number; at: number; onPick: (i: number) => void; inset?: number }) {
+  const { dir } = useI18n();
+  const reduce = useReduceMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const [grab, setGrab] = useState<{ x: number; dx: number; moved: boolean; seg: number } | null>(null);
+  const sign = dir === "rtl" ? -1 : 1;
+  const slid = grab?.moved ? Math.max(-at * grab.seg - 14, Math.min((count - 1 - at) * grab.seg + 14, grab.dx * sign)) : 0;
+  const over = grab?.moved ? Math.max(0, Math.min(count - 1, Math.round(at + slid / grab.seg))) : at;
+  const lifted = grab !== null && !reduce;
+  const handlers = {
+    onPointerDown: (e: ReactPointerEvent<HTMLDivElement>) => {
+      const el = ref.current;
+      if (e.button !== 0 || !el) return;
+      const r = el.getBoundingClientRect();
+      const seg = (r.width - inset * 2) / count;
+      const fromStart = dir === "rtl" ? r.right - inset - e.clientX : e.clientX - r.left - inset;
+      if (Math.floor(fromStart / seg) !== at) return;
+      el.setPointerCapture(e.pointerId);
+      setGrab({ x: e.clientX, dx: 0, moved: false, seg });
+    },
+    onPointerMove: (e: ReactPointerEvent<HTMLDivElement>) => {
+      if (!grab) return;
+      const dx = e.clientX - grab.x;
+      setGrab({ ...grab, dx, moved: grab.moved || Math.abs(dx) > 4 });
+    },
+    onPointerUp: () => {
+      if (!grab) return;
+      if (grab.moved && over !== at) onPick(over);
+      setGrab(null);
+    },
+    onPointerCancel: () => setGrab(null),
+  };
+  const thumbStyle: CSSProperties = {
+    width: `calc((100% - ${inset * 2}px) / ${count})`,
+    insetInlineStart: inset,
+    transform: `translateX(calc(${sign * at * 100}% + ${sign * slid}px))`,
+    scale: lifted ? LIFT_SCALE : 1,
+    boxShadow: lifted ? LIFT_SHADOW : undefined,
+    transition: reduce ? "none" : grab?.moved ? `scale ${LIFT.duration}ms ${LIFT.easing}, box-shadow 200ms ease-out` : `transform ${THUMB.duration}ms ${THUMB.easing}, scale ${LIFT.duration}ms ${LIFT.easing}, box-shadow 220ms ease-out`,
+  };
+  return { ref, handlers, thumbStyle, lit: (i: number) => (grab?.moved ? i === over : i === at) };
+}
+
 export function Segmented<T extends string>({
   options,
   value,
@@ -779,8 +868,8 @@ export function Segmented<T extends string>({
   label: string;
 }) {
   const { dir } = useI18n();
-  const reduce = useReduceMotion();
   const at = Math.max(0, options.findIndex((o) => o.value === value));
+  const { ref: slideRef, handlers: slideHandlers, thumbStyle, lit } = useThumbSlide({ count: options.length, at, onPick: (i) => onChange(options[i].value) });
   // Arrow keys move between the options, as in any tab list, following the reading direction.
   const onKeyDown = (e: ReactKeyboardEvent<HTMLDivElement>) => {
     const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
@@ -791,21 +880,10 @@ export function Segmented<T extends string>({
     e.currentTarget.querySelectorAll<HTMLButtonElement>("[role=tab]")[to]?.focus();
   };
   return (
-    <div role="tablist" aria-label={label} className="glass relative isolate flex w-full rounded-full p-1" onKeyDown={onKeyDown}>
-      {/* One thumb that slides between the options. It starts where the choice is (no flight in when the control first
-          shows, as a shared-layout thumb had: it came in from where the last one was, across whatever was below). */}
-      <span
-        aria-hidden
-        className="metal absolute top-1 bottom-1 -z-10 rounded-full"
-        style={{
-          width: `calc((100% - 8px) / ${options.length})`,
-          insetInlineStart: 4,
-          transform: `translateX(${(dir === "rtl" ? -at : at) * 100}%)`,
-          // On the compositor, on the snappy spring: it glides even while the page redraws for the choice (a theme, say).
-          transition: reduce ? "none" : `transform ${THUMB.duration}ms ${THUMB.easing}`,
-        }}
-      />
-      {options.map((o) => {
+    <div ref={slideRef} role="tablist" aria-label={label} className="glass relative isolate flex w-full touch-pan-y rounded-full p-1 select-none" onKeyDown={onKeyDown} {...slideHandlers}>
+      {/* One thumb that slides between the options (useThumbSlide): held, it lifts and follows the finger. */}
+      <span aria-hidden className="metal absolute top-1 bottom-1 -z-10 rounded-full" style={thumbStyle} />
+      {options.map((o, i) => {
         const active = o.value === value;
         return (
           <button
@@ -817,7 +895,7 @@ export function Segmented<T extends string>({
             onClick={() => onChange(o.value)}
             className={cn(
               "hit-area relative flex-1 rounded-full px-3 py-1.5 text-[13px] font-medium transition-colors duration-base",
-              active ? "text-(--metal-text)" : "text-muted-foreground hover:text-foreground",
+              lit(i) ? "text-(--metal-text)" : "text-muted-foreground hover:text-foreground",
             )}
           >
             {o.label}

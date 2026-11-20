@@ -603,6 +603,7 @@ const RAIL_LABEL = "relative max-w-[72px] shrink-0 text-[10.5px] leading-[1.25] 
 const PILL = springCss(0.3, 0.1);
 const TAB_POP = springCss(0.32, 0.3);
 const LENS = springCss(0.32, 0.12);
+const LENS_LIFT = springCss(0.26, 0.32);
 
 // The rail and the phone bar read the little they show from the app's state here, and draw only when that changes: a
 // message in a chat that doesn't move the badge leaves them be.
@@ -861,6 +862,8 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
       lens.set(at);
     }
     gesture.current = { id: e.pointerId, x: e.clientX, y: e.clientY, at: lens.get(), on: false };
+    // A finger on the bar lifts the lens at once (Parley's lens: a touch bigger, a deeper shadow), drag or tap.
+    setLifted(true);
   };
 
   const onPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
@@ -886,9 +889,9 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
   const settle = (e: ReactPointerEvent<HTMLDivElement>, cancelled: boolean) => {
     const g = gesture.current;
     gesture.current = null;
+    setLifted(false);
     if (!g || g.id !== e.pointerId || !g.on) return;
     dragged.current = true;
-    setLifted(false);
     const at = cancelled ? index : Math.min(tabs.length - 1, Math.max(0, Math.round((sign.current * lens.get()) / cell)));
     const to = sign.current * at * cell;
     if (still) lens.set(to);
@@ -930,8 +933,15 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
           ref={lensEl}
           aria-hidden
           data-tab-lens
-          className="pointer-events-none absolute start-1.5 top-1.5 bottom-1.5 rounded-[20px] bg-foreground/[0.09] shadow-[inset_0_1px_0_rgb(255_255_255/0.12)] transition-[scale] duration-200 ease-[cubic-bezier(0.3,1.5,0.5,1)] motion-reduce:transition-none"
-          style={{ transform: `translateX(${lens.get()}px)`, width: cell, opacity: cell ? 1 : 0, scale: lifted ? 1.06 : 1 }}
+          className="pointer-events-none absolute start-1.5 top-1.5 bottom-1.5 rounded-[20px] bg-foreground/[0.09] shadow-[inset_0_1px_0_rgb(255_255_255/0.12)] motion-reduce:transition-none"
+          style={{
+            transform: `translateX(${lens.get()}px)`,
+            width: cell,
+            opacity: cell ? 1 : 0,
+            scale: lifted ? 1.08 : 1,
+            boxShadow: lifted ? "inset 0 1px 0 rgb(255 255 255 / 0.16), 0 8px 18px -8px rgb(0 0 0 / 0.35)" : undefined,
+            transition: `scale ${LENS_LIFT.duration}ms ${LENS_LIFT.easing}, box-shadow 200ms ease-out`,
+          }}
         />
         {tabs.map((tab) => {
           const active = isActive(here, tab.href);

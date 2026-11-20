@@ -12,7 +12,7 @@ import { roundCoord } from "@/lib/meet";
 import { mapsApi, mapsEnabled, placeCoords, suggestPlaces, type LatLng, type PlaceOption } from "@/lib/google-maps";
 import { hasNativePlugin } from "@/lib/native/plugin";
 import type { LiveDest } from "@/lib/types";
-import { Button, IconButton, Reveal, Spinner, useReduceMotion } from "./ui";
+import { Button, IconButton, Reveal, Spinner, useReduceMotion, useThumbSlide } from "./ui";
 import { MapArt, PinMark, mapSeed } from "./map-art";
 import { GoogleMap, MapsAnchor, usePlaceName } from "./google-map";
 import { DestFlag, DrawnTrail } from "./live-map";
@@ -21,12 +21,9 @@ import { PickerSheet, SearchField } from "./pickers";
 import { useI18n } from "./i18n";
 import type { Key } from "@/lib/i18n";
 import { LocateFixed } from "lucide-react";
-import { springCss } from "./spring-css";
 
 // The mode highlight glides across in a fraction of a second, so switching never feels slow; the mode's own part of the
 // sheet slides in from the side it was picked on, and the sheet takes its new height on the same curve.
-// The mode highlight: a CSS transition on the snappy spring, so it runs on the compositor while the part below changes.
-const GLIDE = springCss(0.3, 0.1);
 const paneSlide = {
   enter: (dir: number) => ({ opacity: 0, x: dir * 24 }),
   center: { opacity: 1, x: 0 },
@@ -158,8 +155,7 @@ function noteAsked() {
 }
 
 function LocationBody({ onSendPin, onShareLive }: { onSendPin: (pos: { lat: number; lng: number; place?: string }) => void; onShareLive: (pos: { lat: number; lng: number }, ms: number, dest?: LiveDest) => void }) {
-  const { t, locale, lang, format, dir: textDir } = useI18n();
-  const rtl = textDir === "rtl";
+  const { t, locale, lang, format } = useI18n();
   const { state } = useApp();
   const still = useReduceMotion();
   // Opens on the last spot found, when it's from the last few minutes; the watch below sharpens it.
@@ -426,6 +422,7 @@ function LocationBody({ onSendPin, onShareLive }: { onSendPin: (pos: { lat: numb
   // (Sheet does that for whatever is in it, so nothing here animates a height of its own).
   const [dir, setDir] = useState(1);
   const paneKey = step === "background" ? "background" : mode;
+  const { ref: modeRow, handlers: modeHandlers, thumbStyle: modeThumb, lit: modeLit } = useThumbSlide({ count: modes.length, at: Math.max(0, modes.indexOf(mode)), onPick: (i) => switchTo(modes[i]) });
   const switchTo = (m: LocationMode) => {
     if (m === mode && step === "pick") return;
     setDir(modes.indexOf(m) >= modes.indexOf(mode) ? 1 : -1);
@@ -532,18 +529,10 @@ function LocationBody({ onSendPin, onShareLive }: { onSendPin: (pos: { lat: numb
       </div>
 
       {modes.length > 1 && (
-        <div role="radiogroup" aria-label={t("thread.location.modes")} className="relative isolate grid rounded-full bg-foreground/[0.05] p-1" style={{ gridTemplateColumns: `repeat(${modes.length}, minmax(0, 1fr))` }}>
-          <span
-            aria-hidden
-            className="metal absolute top-1 bottom-1 -z-10 rounded-full"
-            style={{
-              width: `calc((100% - 8px) / ${modes.length})`,
-              insetInlineStart: 4,
-              transform: `translateX(${(rtl ? -1 : 1) * Math.max(0, modes.indexOf(mode)) * 100}%)`,
-              transition: still ? "none" : `transform ${GLIDE.duration}ms ${GLIDE.easing}`,
-            }}
-          />
-          {modes.map((m) => {
+        // The same thumb as every row of choices (useThumbSlide): held, it lifts and slides to the other mode.
+        <div ref={modeRow} role="radiogroup" aria-label={t("thread.location.modes")} className="relative isolate grid touch-pan-y rounded-full bg-foreground/[0.05] p-1 select-none" style={{ gridTemplateColumns: `repeat(${modes.length}, minmax(0, 1fr))` }} {...modeHandlers}>
+          <span aria-hidden className="metal absolute top-1 bottom-1 -z-10 rounded-full" style={modeThumb} />
+          {modes.map((m, i) => {
             const on = mode === m;
             return (
               <button
@@ -552,7 +541,7 @@ function LocationBody({ onSendPin, onShareLive }: { onSendPin: (pos: { lat: numb
                 role="radio"
                 aria-checked={on}
                 onClick={() => switchTo(m)}
-                className={cn("relative h-9 rounded-full text-[13.5px] font-medium transition-colors duration-base", on ? "text-(--metal-text)" : "text-muted-foreground hover:text-foreground")}
+                className={cn("relative h-9 rounded-full text-[13.5px] font-medium transition-colors duration-base", modeLit(i) ? "text-(--metal-text)" : "text-muted-foreground hover:text-foreground")}
               >
                 {t(MODE_LABEL[m])}
               </button>
