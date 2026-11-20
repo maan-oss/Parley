@@ -11,7 +11,7 @@ import { cn } from "@/lib/cn";
 import type { ChannelInfo, ChannelOverview, FollowedChannel } from "@/lib/channel";
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
-import { Button, IconButton, PageTitle, SectionLabel, SUB_HEADER, SUB_TITLE } from "./ui";
+import { Button, Empty, IconButton, PageTitle, SectionLabel, SUB_HEADER, SUB_TITLE } from "./ui";
 import { useAppRouter, goBack } from "./app-nav";
 import { SearchField } from "./pickers";
 import { ChannelAvatar } from "./channel-parts";
@@ -177,6 +177,14 @@ export function ChannelList({ selectedId }: { selectedId?: string }) {
             <SearchField value={query} onChange={setQuery} placeholder={t("channels.filter")} />
           </div>
           <div ref={listRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pb-28 md:px-3 md:pb-10">
+            {/* Nothing followed and nothing to find: on a phone that is an empty screen like every other one, the drawing and
+                the one way forward, rather than two lines of small print. A computer shows the drawing beside the list. */}
+            {followingEmpty && discoverEmpty && (
+              <div className="md:hidden">
+                <Empty icon={Megaphone} art="channels" title={t("channels.title")} text={t("channels.followingEmpty")} action={!off ? <Button onClick={openCreate}><Plus size={15} /> {t("channels.create")}</Button> : undefined} />
+              </div>
+            )}
+            <div className={cn(followingEmpty && discoverEmpty && "max-md:hidden")}>
             <SectionLabel>{t("channels.following")}</SectionLabel>
             <div className="flex flex-col gap-0.5">
               {following.map((c) => (
@@ -193,6 +201,7 @@ export function ChannelList({ selectedId }: { selectedId?: string }) {
             </div>
             {discoverEmpty && <p className="px-4 pb-2 text-[14px] text-muted-foreground">{t("channels.discoverEmpty")}</p>}
             {nothingMatches && <p className="px-4 pt-2 text-[14px] text-muted-foreground">{t("channels.noMatch", { query: query.trim() })}</p>}
+            </div>
           </div>
         </>
       )}

@@ -710,7 +710,7 @@ const StoryCard = memo(
   }) {
     const { t, dir } = useI18n();
     const when = useStatusTime();
-    const { user, latest: s, items, unseen } = person;
+    const { user, latest: s, items } = person;
     const what = describeStatus(s, t);
     const plain = items.length > 1 ? t("status.tile.labelMany", { name: user.name, what, count: items.length }) : t("status.tile.label", { name: user.name, what });
     const label = s.audience === "close" ? t("status.tile.closeLabel", { label: plain }) : plain;
@@ -803,12 +803,10 @@ const StoryCard = memo(
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[14px] leading-tight font-semibold drop-shadow-[0_1px_6px_rgb(0_0_0/0.45)]">{user.name}</span>
                 <span suppressHydrationWarning className="block truncate text-[12px] leading-tight opacity-85">
-                  {when(s.createdAt, now)}
+                  {when(s.createdAt, now, true)}
                 </span>
               </span>
-              {/* New updates: a white dot, since the card is always dark under its top (the app's ink dot vanished there, leaving
-                  only its ring, an empty circle). */}
-              {unseen > 0 && <span aria-hidden className="size-2.5 shrink-0 rounded-full bg-white shadow-[0_0_0_3px_rgb(255_255_255/0.22),0_1px_4px_rgb(0_0_0/0.4)]" />}
+              {/* What is new shows in the bars across the top (bright for unseen, dim for seen), so the name keeps the room. */}
             </span>
           </span>
 

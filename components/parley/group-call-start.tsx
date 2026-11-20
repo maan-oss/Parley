@@ -174,7 +174,8 @@ function CallMorph({ onVoice, onVideo, onMore }: { onVoice: () => void; onVideo:
   useLayer(open, () => setOpen(false), ref);
   const key = "hit-area relative grid size-10 shrink-0 place-items-center rounded-full text-foreground transition-[transform,background-color] duration-base hover:bg-foreground/[0.07] active:scale-[0.92]";
   return (
-    <motion.div ref={ref} layout transition={reduce ? { duration: 0 } : popSpring} className="glass relative flex h-10 shrink-0 items-center overflow-hidden rounded-full">
+    // Closed it is a plain call key, as a one-to-one chat's are; it takes its pill of glass only as it opens into voice and video.
+    <motion.div ref={ref} layout transition={reduce ? { duration: 0 } : popSpring} className={cn("relative flex h-10 shrink-0 items-center overflow-hidden rounded-full border border-transparent transition-[background-color,border-color,box-shadow] duration-base", open && "glass")}>
       <AnimatePresence initial={false}>
         {open ? (
           <motion.div

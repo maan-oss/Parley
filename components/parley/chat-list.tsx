@@ -898,7 +898,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
                     {f.color !== undefined && <span aria-hidden className="me-1.5 inline-block size-2 rounded-full align-[1px]" style={{ background: labelColor(f.color) }} />}
                     {f.label}
                     {f.unread > 0 && (
-                      <span data-filter-unread className={cn("ms-1.5 inline-block min-w-[1.1rem] rounded-full px-1 text-center text-[11px] leading-[1.05rem] font-semibold tabular-nums", active ? "bg-(--metal-text)/15" : "bg-(--fresh) text-white")}>
+                      <span data-filter-unread className={cn("ms-1.5 inline-block min-w-[1.1rem] rounded-full px-1 text-center text-[11px] leading-[1.05rem] font-semibold tabular-nums", active ? "bg-(--metal-text)/15" : "bg-(--badge) text-(--badge-text)")}>
                         {format.number(f.unread)}
                       </span>
                     )}

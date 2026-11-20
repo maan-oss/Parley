@@ -79,22 +79,22 @@ export function CallBubble({ message, onRecord }: { message: Message; onRecord: 
   const Arrow = mine ? ArrowUpRight : ArrowDownLeft;
   const callBack = () => router.push(`/call/${call.userId}?media=${call.media}&dir=out`);
   return (
-    <div data-call-row className={cn("flex pt-3", mine ? "justify-end" : "justify-start")}>
+    <div data-call-row className={cn("flex pt-1.5", mine ? "justify-end" : "justify-start")}>
       <div
         className={cn(
-          "relative w-[276px] max-w-[85%] rounded-[18px]",
+          "relative w-[236px] max-w-[85%] rounded-[18px]",
           mine ? "rounded-se-none bg-(--bubble-out) text-(--bubble-out-text) shadow-[inset_0_1px_0_rgb(255_255_255/0.12),0_2px_6px_rgb(31_29_26/0.1)]" : "rounded-ss-none bg-(--bubble-in) text-foreground shadow-[inset_0_0_0_1px_rgb(31_29_26/0.05),0_1px_2px_rgb(31_29_26/0.07)]",
         )}
       >
         <Tail mine={mine} />
-        <button type="button" onClick={callBack} aria-label={`${title}. ${sub}`} className="flex w-full items-center gap-3 rounded-[inherit] px-3 py-2.5 text-start">
-          <span className={cn("relative grid size-10 shrink-0 place-items-center rounded-full", missed ? "bg-(--danger)/12 text-(--danger)" : mine ? "bg-(--bubble-out-wash)/15" : "bg-foreground/[0.06] text-muted-foreground")}>
+        <button type="button" onClick={callBack} aria-label={`${title}. ${sub}`} className="flex w-full items-center gap-2.5 rounded-[inherit] px-2.5 py-2 text-start">
+          <span className={cn("relative grid size-9 shrink-0 place-items-center rounded-full", missed ? "bg-(--danger)/12 text-(--danger)" : mine ? "bg-(--bubble-out-wash)/15" : "bg-foreground/[0.06] text-muted-foreground")}>
             <Icon size={19} strokeWidth={2} aria-hidden />
             {!missed && <Arrow size={12} strokeWidth={2.6} className={cn("absolute -end-0.5 -bottom-0.5 rounded-full p-[1px]", mine ? "bg-(--bubble-out)" : "bg-(--bubble-in)", call.result === "answered" ? "text-(--fresh-ink)" : "text-(--danger)")} aria-hidden />}
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block truncate text-[15px] font-semibold">{title}</span>
-            <span className={cn("block truncate text-[13px]", mine ? "opacity-75" : "text-muted-foreground")}>{sub}</span>
+            <span className="block truncate text-[15px] leading-tight font-semibold">{title}</span>
+            <span className={cn("block truncate text-[13px] leading-tight", mine ? "opacity-75" : "text-muted-foreground")}>{sub}</span>
           </span>
           <span suppressHydrationWarning className={cn("self-end text-[11.5px] tabular-nums", mine ? "opacity-70" : "text-muted-foreground")}>
             {format.clock(call.at)}

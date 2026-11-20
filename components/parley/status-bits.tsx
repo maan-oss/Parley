@@ -14,10 +14,12 @@ import { useI18n } from "./i18n";
 // "Just now", "5 minutes ago", "Today, 9:12 am", "Yesterday, 9:12 pm": when an update was shared.
 export function useStatusTime() {
   const { t, format: f } = useI18n();
-  return (ts: number, now: number | null) => {
+  // `short` is for a small card: today's updates by their time, earlier ones by their day alone ("Yesterday").
+  return (ts: number, now: number | null, short = false) => {
     const ago = now === null ? Number.POSITIVE_INFINITY : now - ts;
     if (Math.abs(ago) < 60_000) return t("status.time.justNow");
     if (ago < 3_600_000) return f.relative(-Math.max(1, Math.floor(ago / 60_000)), "minute");
+    if (short && now !== null) return new Date(ts).toDateString() === new Date(now).toDateString() ? f.clock(ts) : f.dayLabel(ts);
     return t("status.time.dayAt", { day: f.dayLabel(ts), time: f.clock(ts) });
   };
 }

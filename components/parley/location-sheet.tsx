@@ -601,7 +601,7 @@ function LocationBody({ onSendPin, onShareLive }: { onSendPin: (pos: { lat: numb
           {step === "pick" && mode === "live" && (
             <section className="glass rounded-[20px] p-4" aria-labelledby="live-heading">
               <div className="flex items-center gap-3.5">
-                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-(--fresh) text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.35)]"><Radio size={18} strokeWidth={1.8} /></span>
+                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-(--badge) text-(--badge-text) shadow-[inset_0_1px_0_rgb(255_255_255/0.35)]"><Radio size={18} strokeWidth={1.8} /></span>
                 <span id="live-heading" className="min-w-0 text-[15px] font-medium">{t("thread.location.shareLive")}</span>
               </div>
               <div role="radiogroup" aria-label={t("thread.location.liveFor")} className="mt-3.5 grid grid-cols-3 gap-2">
