@@ -6,9 +6,7 @@ import { goBack, useAppRouter } from "./app-nav";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import {
-  ArrowLeft, AtSign, FolderInput, CalendarClock, Zap, EllipsisVertical, Bell, BellOff, Copy, Download, Share, Eraser, Eye, EyeOff, Pin, PinOff, Flag, Globe, Image as ImageIcon, ImageDown, Images, Link2, Mic, Lock, LockOpen, Palette, LogOut, Phone, Server, Plus, QrCode, RotateCw, Search, Share2, Star, Timer, Trash2, UserCheck, UserX, Wallpaper, Users, FileText, Pencil, SlidersHorizontal, MessageCircle, ShieldCheck, ShieldOff, UserMinus, Languages, UserPlus, Heart, Tag, Tags, BellRing, ChevronDown, Radio, type LucideIcon,
-} from "lucide-react";
+import { AtSign, FolderInput, CalendarClock, Zap, Ellipsis, Bell, BellOff, Copy, Download, Share, Eraser, Eye, EyeOff, Pin, PinOff, Flag, Globe, Image as ImageIcon, ImageDown, Images, Link2, Mic, Lock, LockOpen, Palette, LogOut, Phone, Server, Plus, QrCode, RotateCw, Search, Share2, Star, Timer, Trash2, UserCheck, UserX, Wallpaper, Users, FileText, Pencil, SlidersHorizontal, MessageCircle, ShieldCheck, ShieldOff, UserMinus, Languages, UserPlus, Heart, Tag, Tags, BellRing, ChevronDown, Radio, type LucideIcon } from "lucide-react";
 import { LiveNowSheet, liveNowLine, useLiveSharesIn } from "./live-now";
 import { Send } from "./glyphs";
 import { ChatMediaSheet, chatMediaSummary } from "./chat-media";
@@ -31,7 +29,7 @@ import { inviteLinkOf, inviteText, isEncryptedGroup, keyEnvelopeForPeople } from
 import { GROUP_DESCRIPTION_MAX, GROUP_NAME_MAX, mayInGroup } from "@/lib/groups";
 import type { Chat, Id, Message, State, User } from "@/lib/types";
 import { useApp } from "./provider";
-import { Avatar, ActionMenu, CloseX, Button, Empty, Group, IconButton, Row, Segmented, Sheet, Switch, spring, useNow, type MenuItem, ConfirmSheet } from "./ui";
+import { BackChevron, Avatar, ActionMenu, CloseX, Button, Empty, Group, IconButton, Row, Segmented, Sheet, Switch, spring, useNow, type MenuItem, ConfirmSheet } from "./ui";
 import { openChatWithFlight } from "./chat-morph";
 import { StarredList } from "./starred";
 import { SafetyNumberSheet } from "./safety-number";
@@ -434,7 +432,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
       <header
         className={cn(
           // On a computer it is exactly as tall as the chat's header beside it, so the two lines under them meet as one.
-          "sticky top-0 z-20 flex shrink-0 items-center gap-1 ps-1.5 pe-1.5 pt-[calc(env(safe-area-inset-top)+10px)] pb-2 transition-[background-color,box-shadow] duration-200 md:h-[68px] md:ps-2.5 md:pe-2 md:py-0",
+          "sub-header sticky top-0 z-20 flex shrink-0 items-center gap-1 ps-1.5 pe-1.5 pt-[calc(env(safe-area-inset-top)+10px)] pb-2 transition-[background-color,box-shadow] duration-200 md:h-[68px] md:ps-2.5 md:pe-2 md:py-0",
           // Beside the chat its line is always there, carrying on the chat header's line.
           scrolled ? "bg-(--surface) shadow-[0_1px_0_var(--glass-line)]" : "bg-transparent trio:bg-(--surface) trio:shadow-[0_1px_0_var(--glass-line)]",
         )}
@@ -442,7 +440,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
         {/* Back to the chat: an arrow where the info stands in for the chat, a close where it sits beside it. */}
         <IconButton
           label={t("info.backToChat")}
-          icon={ArrowLeft}
+          icon={BackChevron}
           mirror
           tone="ghost"
           className="trio:hidden"
@@ -450,8 +448,8 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
         />
         {/* Beside the chat: a bare close mark at the top corner, and the title straight after it. */}
         <CloseX label={t("info.backToChat")} className="hidden size-10 trio:inline-flex" onClick={() => goBack(router, `/chats/${chat.id}`)} />
-        <h1 className="min-w-0 flex-1 truncate text-[18px] font-bold tracking-[-0.01em]">{title}</h1>
-        <IconButton label={t("common.more")} icon={EllipsisVertical} tone="ghost" onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); setMore({ x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 }); }} />
+        <h1 className="min-w-0 flex-1 truncate text-[17px] font-semibold tracking-[-0.012em] md:text-[18px] md:font-bold md:tracking-[-0.01em]">{title}</h1>
+        <IconButton label={t("common.more")} icon={Ellipsis} tone="ghost" onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); setMore({ x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 }); }} />
       </header>
 
       {/* The banner band across the top, with the photo over its lower edge: the person's banner when they have one

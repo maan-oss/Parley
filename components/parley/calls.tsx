@@ -3,7 +3,7 @@
 import * as motion from "motion/react-m";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { AnimatePresence } from "motion/react";
-import { AlarmClock, ArrowDownLeft, ArrowUpRight, CalendarClock, ChevronLeft, ChevronRight, Copy, Delete, EllipsisVertical, Grid3x3, Info, Link2, Link2Off, MessageSquareText, Phone, PhoneIncoming, PhoneMissed, Star, Trash2, Plus, X, type LucideIcon } from "lucide-react";
+import { AlarmClock, ArrowDownLeft, ArrowUpRight, CalendarClock, ChevronLeft, ChevronRight, Copy, Delete, Ellipsis, Grid3x3, Info, Link2, Link2Off, MessageSquareText, Phone, PhoneIncoming, PhoneMissed, Star, Trash2, Plus, X, type LucideIcon } from "lucide-react";
 // The camera of a video call, drawn to match the chat header's call keys (call-glyphs.tsx).
 import { VideoGlyph as Video } from "./call-glyphs";
 import { cn } from "@/lib/cn";
@@ -175,7 +175,7 @@ export function CallsScreen() {
         title={t("calls.title")}
         trailing={
           <>
-            <IconButton label={t("calls.header.options")} icon={EllipsisVertical} tone="ghost" onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); setHeaderMenu({ x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 }); }} />
+            <IconButton label={t("calls.header.options")} icon={Ellipsis} tone="ghost" onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); setHeaderMenu({ x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 }); }} />
             <IconButton label={t("calls.header.newCall")} icon={Plus} tone="glass" onClick={() => setNewCall(true)} />
           </>
         }

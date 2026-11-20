@@ -12,7 +12,7 @@ import { springTo } from "./motion-lazy";
 import { useSlidingPill } from "./sliding-pill";
 import { motionReduced } from "./spring-css";
 import { memo, startTransition, useCallback, useDeferredValue, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type ComponentType, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import { AlertCircle, AtSign, Megaphone, Archive, ArchiveRestore, BellOff, ChevronDown, EllipsisVertical, Image as ImageIcon, FileText, MapPin, MessageCircle, Mic, Pin, PinOff, Search, SearchX, SquarePen, BarChart3, CalendarDays, Contact, Sticker, Star, Users, Zap, Eye, EyeOff, Bell, CheckCheck, X, Trash2, Keyboard, Lock, ArrowLeft, FileUp, type LucideIcon, type LucideProps, FolderPlus, FolderPen, Plus, ListFilter, Bug, Check, Flag, MessageCircleQuestion, ShieldAlert, ShieldQuestion, UserX, Heart, HeartOff, FolderInput, CheckSquare, ShoppingBag, Tags, Sparkle } from "lucide-react";
+import { AlertCircle, AtSign, Megaphone, Archive, ArchiveRestore, BellOff, ChevronDown, Ellipsis, Image as ImageIcon, FileText, MapPin, MessageCircle, Mic, Pin, PinOff, Search, SearchX, SquarePen, BarChart3, CalendarDays, Contact, Sticker, Star, Users, Zap, Eye, EyeOff, Bell, CheckCheck, X, Trash2, Keyboard, Lock, FileUp, type LucideIcon, type LucideProps, FolderPlus, FolderPen, Plus, ListFilter, Bug, Check, Flag, MessageCircleQuestion, ShieldAlert, ShieldQuestion, UserX, Heart, HeartOff, FolderInput, CheckSquare, ShoppingBag, Tags, Sparkle } from "lucide-react";
 import { VideoGlyph as Video } from "./call-glyphs";
 import { ChannelsGlyph, CommunitiesGlyph, type Glyph } from "./nav-glyphs";
 import { isRequest, requestChats } from "@/lib/requests";
@@ -39,7 +39,7 @@ import type { TypingKind } from "@/lib/protocol";
 import { useApp, useCalmMotion, useOutbox, useTyping, type Outgoing } from "./provider";
 import { openChatWithFlight } from "./chat-morph";
 import { swallowNextClick } from "@/lib/swallow-click";
-import { fadeFast, ActionMenu, Avatar, FlipList, Button, Empty, IconButton, PageTitle, Tick, Ticks, VideoNoteIcon, ViewOnceIcon, spring, useIsDesktop, useNow, useReduceMotion, type MenuItem, stagger, useFirstShow, ConfirmSheet, PopBadge, SUB_HEADER, SUB_TITLE } from "./ui";
+import { BackChevron, fadeFast, ActionMenu, Avatar, FlipList, Button, Empty, IconButton, PageTitle, Tick, Ticks, VideoNoteIcon, ViewOnceIcon, spring, useIsDesktop, useNow, useReduceMotion, type MenuItem, stagger, useFirstShow, ConfirmSheet, PopBadge, SUB_HEADER, SUB_TITLE } from "./ui";
 import { SPLIT_QUERY } from "@/lib/viewport";
 import { ActivityMark, activityLine, placeLabel } from "./activity";
 import { locationPin, isDefaultPlace, usePlaceName } from "./place-name";
@@ -603,7 +603,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
   const moreButton = (
     <IconButton
       label={t("common.more")}
-      icon={EllipsisVertical}
+      icon={Ellipsis}
       tone="ghost"
       tip="bottom"
       aria-haspopup="menu"
@@ -719,7 +719,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
       ) : (
         // Archived and Locked chats are a step in from Chats, with a way back, like a settings page.
         <header className={SUB_HEADER}>
-          <IconButton label={t("chats.backToChats")} icon={ArrowLeft} mirror tone="ghost" onClick={() => setListView("chats")} />
+          <IconButton label={t("chats.backToChats")} icon={BackChevron} mirror tone="ghost" onClick={() => setListView("chats")} />
           <h1 className={SUB_TITLE}>{view === "archived" ? t("chats.archived") : view === "requests" ? t("chats.requests.title") : t("chats.locked")}</h1>
           {view === "locked" && (
             <IconButton

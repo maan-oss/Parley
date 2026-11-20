@@ -8,8 +8,7 @@ import { PUSHED, PullEdge, usePush } from "./screen-push";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ComponentProps, type FormEvent, type ReactNode } from "react";
-import {
-  ArrowLeft, Bell, Check, ChevronDown, CircleHelp, ScrollText, Contrast, Copy, Database, Download, FileUp, Lock, Compass, LogOut, MessageCircle, Palette, PhoneOff, Smartphone, ShieldCheck, WandSparkles,
+import { Bell, Check, ChevronDown, CircleHelp, ScrollText, Contrast, Copy, Database, Download, FileUp, Lock, Compass, LogOut, MessageCircle, Palette, PhoneOff, Smartphone, ShieldCheck, WandSparkles,
   Trash2, Type, User, Wallpaper, Zap, Sparkles, KeyRound, Timer, History, Image as ImageIcon, Archive, Link2, LockOpen, Eye, Play, Keyboard, QrCode, SmilePlus,
   Vibrate, Store, Mic, EyeOff, Clock3, MoonStar, ShieldHouse, UserRoundX, ImageOff, Globe, Link2Off, Ban, BellRing, CircleDashed, CircleUserRound, Clock, Info, Phone, Users, Volume2, MousePointerClick, UserPlus, MessageSquare, FileText, RotateCcw, HardDrive, Signal, Wifi, Headphones, ImageUp, BadgeCheck, type LucideIcon,
   Settings2,
@@ -60,7 +59,7 @@ import { useApp, useCalmMotion, usePrefs } from "./provider";
 import { useBattery } from "./power";
 import { disablePush, enablePush, pushState, type PushState } from "./push";
 import { forgetDevice } from "@/lib/e2e/client";
-import { Avatar, Button, Choices, DUR, Empty, EASE_CSS, Group, IconButton, LockChip, PageTitle, Reveal, Row, SHEET_CARD, Segmented, Sheet, Spinner, Switch, spring, useIsDesktop, useIsSplit, useMounted, usePrefersReducedMotion, useShake, Tick, ConfirmSheet, SUB_HEADER, SUB_TITLE } from "./ui";
+import { BackChevron, Avatar, Button, Choices, DUR, Empty, EASE_CSS, Group, IconButton, LockChip, PageTitle, Reveal, Row, SHEET_CARD, Segmented, Sheet, Spinner, Switch, spring, useIsDesktop, useIsSplit, useMounted, usePrefersReducedMotion, useShake, Tick, ConfirmSheet, SUB_HEADER, SUB_TITLE } from "./ui";
 import { Crumb, ScrollPage } from "./shell";
 import { SECTION_PARENTS, SECTION_TITLES } from "./settings-sections";
 import { PickerSheet, WallpaperSheet, wallpaperName } from "./pickers";
@@ -410,7 +409,7 @@ export function SubHeader({ title, back, backLabel, trailing, onBack }: { title:
   const parentTitle = parent && Object.hasOwn(SECTION_TITLES, parent) ? t(SECTION_TITLES[parent]) : undefined;
   return (
     <header className={SUB_HEADER}>
-      <IconButton label={backLabel ?? t("settings.back")} icon={ArrowLeft} mirror tone="ghost" className={back && !parentTitle ? undefined : "split:hidden"} onClick={onBack ?? (() => goBack(router, back ?? "/settings"))} />
+      <IconButton label={backLabel ?? t("settings.back")} icon={BackChevron} mirror tone="ghost" className={back && !parentTitle ? undefined : "split:hidden"} onClick={onBack ?? (() => goBack(router, back ?? "/settings"))} />
       {parent && parentTitle && <Crumb href={`/settings/${parent}`} label={parentTitle} />}
       <h1 className={cn(SUB_TITLE, "md:text-[26px] md:leading-none md:tracking-[-0.02em]")}>{title}</h1>
       {trailing}

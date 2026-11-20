@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowLeft, BellOff, Megaphone, Plus } from "lucide-react";
+import { BellOff, Megaphone, Plus } from "lucide-react";
 import { FamilyOff, firstName, useSupervision } from "./family-parts";
 import { channelOverview, followChannelAction } from "@/app/channel-actions";
 import { answered } from "@/lib/i18n/errors";
@@ -11,7 +11,7 @@ import { cn } from "@/lib/cn";
 import type { ChannelInfo, ChannelOverview, FollowedChannel } from "@/lib/channel";
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
-import { Button, Empty, IconButton, PageTitle, SectionLabel, SUB_HEADER, SUB_TITLE } from "./ui";
+import { BackChevron, Button, Empty, IconButton, PageTitle, SectionLabel, SUB_HEADER, SUB_TITLE } from "./ui";
 import { useAppRouter, goBack } from "./app-nav";
 import { SearchField } from "./pickers";
 import { ChannelAvatar } from "./channel-parts";
@@ -163,7 +163,7 @@ export function ChannelList({ selectedId }: { selectedId?: string }) {
           a new channel is the + beside it. On a computer it is one of the rail's tabs, with the same title row as Chats,
           Updates, People and Calls. */}
       <header className={cn(SUB_HEADER, "md:hidden")}>
-        <IconButton label={t("common.back")} icon={ArrowLeft} mirror tone="ghost" onClick={() => goBack(router, "/chats")} />
+        <IconButton label={t("common.back")} icon={BackChevron} mirror tone="ghost" onClick={() => goBack(router, "/chats")} />
         <h1 className={SUB_TITLE}>{t("channels.title")}</h1>
         {!off && <IconButton label={t("channels.create")} icon={Plus} tone="glass" onClick={openCreate} />}
       </header>

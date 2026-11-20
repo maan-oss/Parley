@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import * as motion from "motion/react-m";
-import { ArrowLeft, Megaphone, Users, LogOut, Plus, Hash, Globe, Lock, UserPlus, CalendarDays, Layers, Pencil, Palette } from "lucide-react";
+import { Megaphone, Users, LogOut, Plus, Hash, Globe, Lock, UserPlus, CalendarDays, Layers, Pencil, Palette } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { addGroupMembers, discoverCommunities, joinCommunity, newCommunity, addCommunityGroup, communityDetails, groupsToAdd, removeCommunityGroup, updateCommunity } from "@/app/actions";
 import { isEncryptedGroup, keyEnvelopeForPeople, newAnnouncementId, rememberGroupKey, sealCommunityEdit, sealNewCommunity } from "@/lib/e2e/group";
@@ -16,7 +16,7 @@ import { sameDay } from "@/lib/format";
 import { eventPast, eventStart } from "@/lib/events";
 import type { Community, Id } from "@/lib/types";
 import { useApp, useCalmMotion } from "./provider";
-import { Button, Empty, IconButton, Logo, Row, Sheet, Switch, spring, Group as UiGroup, stagger, useFirstShow, Loading, ConfirmSheet, useIsDesktop, usePrefersReducedMotion, Avatar, SHEET_CARD, useNow, SUB_HEADER, SUB_TITLE, PageTitle } from "./ui";
+import { BackChevron, Button, Empty, IconButton, Logo, Row, Sheet, Switch, spring, Group as UiGroup, stagger, useFirstShow, Loading, ConfirmSheet, useIsDesktop, usePrefersReducedMotion, Avatar, SHEET_CARD, useNow, SUB_HEADER, SUB_TITLE, PageTitle } from "./ui";
 import { openAt } from "./reminder-cards";
 import { Column, ScrollPage } from "./shell";
 import { StatusAction, StatusScreen } from "./status-screen";
@@ -305,7 +305,7 @@ function CommunitiesScreen({ selectedId, compact }: { selectedId?: string; compa
       {/* On a phone a step in from Chats, with the way back. On a computer Communities is on the rail, a tab of its own, with the
           same title row as every tab (PageTitle), so its title sits where theirs do. */}
       <header className={cn(SUB_HEADER, "md:hidden")}>
-        <IconButton label={t("common.back")} icon={ArrowLeft} mirror tone="ghost" onClick={() => goBack(router, "/chats")} />
+        <IconButton label={t("common.back")} icon={BackChevron} mirror tone="ghost" onClick={() => goBack(router, "/chats")} />
         <h1 className={SUB_TITLE}>{t("groups.community.title")}</h1>
         {!empty && <IconButton label={t("groups.community.new")} icon={Plus} tone="glass" onClick={() => setCreating(true)} />}
       </header>
@@ -534,7 +534,7 @@ function CommunityDetail({ id }: { id: string }) {
     <ScrollPage className="pb-10" edge={false}>
       <header className={SUB_HEADER}>
         {/* On a computer the list is beside it, so there is nothing to go back to. */}
-        <IconButton label={t("common.back")} icon={ArrowLeft} mirror tone="ghost" className="md:hidden" onClick={() => goBack(router, "/communities")} />
+        <IconButton label={t("common.back")} icon={BackChevron} mirror tone="ghost" className="md:hidden" onClick={() => goBack(router, "/communities")} />
         <h1 className={SUB_TITLE}>{t("groups.community.heading")}</h1>
         {admin && <IconButton label={t("groups.community.edit")} icon={Pencil} tone="glass" size="sm" onClick={() => setEditing(true)} />}
       </header>

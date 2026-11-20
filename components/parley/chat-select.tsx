@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { changeBars } from "./select-bars";
 import * as motion from "motion/react-m";
-import { Archive, Bell, BellOff, Eye, EllipsisVertical, Heart, HeartOff, Trash2, type LucideIcon } from "lucide-react";
+import { Archive, Bell, BellOff, Eye, Ellipsis, Heart, HeartOff, Trash2, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { MAX_FAVORITES, canFavorite, isFavorite, withFavorite } from "@/lib/favorites";
 import { isMuted } from "@/lib/mute";
@@ -171,7 +171,7 @@ export function SelectHeaderActions(props: SelectProps) {
       ))}
       <IconButton
         label={t("common.more")}
-        icon={EllipsisVertical}
+        icon={Ellipsis}
         size="sm"
         tone="ghost"
         tip="bottom"

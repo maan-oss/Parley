@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import * as motion from "motion/react-m";
-import { ArrowLeft, ArrowRight, ContactRound, Megaphone, NotebookPen, ScanQrCode, UserPlus, Users, type LucideIcon } from "lucide-react";
+import { ArrowRight, ContactRound, Megaphone, NotebookPen, ScanQrCode, UserPlus, Users, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { browserRegion } from "@/lib/region";
 import { hueFor } from "@/lib/hues";
@@ -15,7 +15,7 @@ import { isNativeShell } from "@/lib/native/files";
 import { phoneContacts, type PhoneContact } from "@/lib/native/contacts";
 import { rememberGroupKey, sealNewGroup } from "@/lib/e2e/group";
 import { useApp } from "./provider";
-import { Avatar, Button, Empty, IconButton, spring, Tick, useMounted, SUB_HEADER, SUB_TITLE } from "./ui";
+import { BackChevron, Avatar, Button, Empty, IconButton, spring, Tick, useMounted, SUB_HEADER, SUB_TITLE } from "./ui";
 import { SearchField, useDirectory } from "./pickers";
 import { RefusedSheet, type RefusedResult } from "./group-admin";
 import { NewBroadcast } from "./broadcast";
@@ -28,7 +28,7 @@ import { goBack } from "./app-nav";
 function header(title: string, backLabel: string, onBack: () => void, right?: React.ReactNode) {
   return (
     <header className={SUB_HEADER}>
-      <IconButton label={backLabel} icon={ArrowLeft} mirror tone="ghost" onClick={onBack} />
+      <IconButton label={backLabel} icon={BackChevron} mirror tone="ghost" onClick={onBack} />
       <h1 className={SUB_TITLE}>{title}</h1>
       {right}
     </header>

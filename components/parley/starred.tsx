@@ -2,11 +2,11 @@
 
 import * as motion from "motion/react-m";
 import { useMemo } from "react";
-import { ArrowLeft, Star, StarOff } from "lucide-react";
+import { Star, StarOff } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useApp } from "./provider";
-import { Avatar, Empty, IconButton, spring, stagger, useFirstShow, SUB_HEADER, SUB_TITLE } from "./ui";
+import { BackChevron, Avatar, Empty, IconButton, spring, stagger, useFirstShow, SUB_HEADER, SUB_TITLE } from "./ui";
 import { ScrollPage } from "./shell";
 import { previewBody } from "./messages";
 import { useI18n } from "./i18n";
@@ -27,7 +27,7 @@ export function StarredScreen({ chatId }: { chatId?: string }) {
   return (
     <>
       <header className={SUB_HEADER}>
-        <IconButton label={t("common.back")} icon={ArrowLeft} mirror tone="ghost" onClick={back} />
+        <IconButton label={t("common.back")} icon={BackChevron} mirror tone="ghost" onClick={back} />
         <div className="min-w-0 flex-1">
           <h1 className={SUB_TITLE}>{t("chats.starred")}</h1>
           {only && <p className="truncate text-[13px] text-muted-foreground"><bdi>{only.name}</bdi></p>}

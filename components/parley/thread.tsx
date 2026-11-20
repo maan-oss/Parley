@@ -10,12 +10,7 @@ import { copyToClipboard } from "@/lib/clipboard";
 import { answered } from "@/lib/i18n/errors";
 import { Fragment, useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import { onChatSearch, takeChatSearch } from "./chat-search";
-import {
-  ArrowLeft, BellOff, Bell, Check, ChevronDown, Download, Eraser, EllipsisVertical, Flag, Forward, List,
-  Lock, LogOut, Pencil, Phone, Pin, PinOff, Plus, Reply, RotateCw, Search, Smile, Star, Timer, Trash2, Wallpaper,
-  X, Copy, Info, UserX, UserCheck, Megaphone, ListChecks, ShieldCheck, CalendarClock, MessageCircleX, Languages, FolderDown, FolderOpen, MessageCircle,
-  Heart, HeartOff, AlarmClock, CalendarSearch, Image as ImageIcon, Link2, FileText, Mic, ChevronRight, Captions, Pause, Play,
-} from "lucide-react";
+import { ArrowLeft, BellOff, Bell, Check, ChevronDown, Download, Eraser, Ellipsis, Flag, Forward, List, Lock, LogOut, Pencil, Phone, Pin, PinOff, Plus, Reply, RotateCw, Search, Smile, Star, Timer, Trash2, Wallpaper, X, Copy, Info, UserX, UserCheck, Megaphone, ListChecks, ShieldCheck, CalendarClock, MessageCircleX, Languages, FolderDown, FolderOpen, MessageCircle, Heart, HeartOff, AlarmClock, CalendarSearch, Image as ImageIcon, Link2, FileText, Mic, ChevronRight, Captions, Pause, Play } from "lucide-react";
 import { messageText } from "./search-results";
 import { canFavorite, isFavorite } from "@/lib/favorites";
 import { firstLink } from "@/lib/message-meta";
@@ -43,7 +38,7 @@ import { isMuted } from "@/lib/mute";
 import type { Chat, Id, Message, Meta, ScheduledCall, State, User } from "@/lib/types";
 import { openInfoWithFlight } from "./chat-morph";
 import { useApp, type SendInput, useOutbox, useTyping, useCalmMotion } from "./provider";
-import { fadeFast, Avatar, ActionMenu, Sheet, Button, IconButton, spring, settleSpring, useIsDesktop, useNow, usePrefersReducedMotion, type MenuItem, ConfirmSheet, PopBadge } from "./ui";
+import { BackChevron, fadeFast, Avatar, ActionMenu, Sheet, Button, IconButton, spring, settleSpring, useIsDesktop, useNow, usePrefersReducedMotion, type MenuItem, ConfirmSheet, PopBadge } from "./ui";
 import { ScheduleSheet } from "./schedule";
 import { openDirect } from "@/app/actions";
 import { Composer } from "./composer";
@@ -740,7 +735,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
     return (
       <section className={cn("flex min-h-0 min-w-0 flex-1 flex-col", className)} aria-label={t("info.lockedChat")}>
         <header className="flex items-center gap-2 px-2 pt-[calc(env(safe-area-inset-top)+8px)] pb-2 md:px-4 md:pt-2.5">
-          <IconButton label={t("chats.backToChats")} icon={ArrowLeft} mirror tone="ghost" className="split:hidden" onClick={() => goBack(router, chat.communityId ? [`/communities/${chat.communityId}`, "/chats"] : "/chats")} />
+          <IconButton label={t("chats.backToChats")} icon={BackChevron} mirror tone="ghost" className="split:hidden" onClick={() => goBack(router, chat.communityId ? [`/communities/${chat.communityId}`, "/chats"] : "/chats")} />
         </header>
         <LockGate />
       </section>
@@ -1159,7 +1154,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
               >
                 {/* On a phone the arrow sits near the edge and the picture and name close beside it, and the call keys sit out at
                     the other edge, so the name has the most room between them. */}
-                <IconButton label={t("chats.backToChats")} icon={ArrowLeft} mirror tone="ghost" size="md" iconSize={22} className="split:hidden" onClick={() => goBack(router, chat.communityId ? [`/communities/${chat.communityId}`, "/chats"] : "/chats")} />
+                <IconButton label={t("chats.backToChats")} icon={BackChevron} mirror tone="ghost" size="md" iconSize={22} className="split:hidden" onClick={() => goBack(router, chat.communityId ? [`/communities/${chat.communityId}`, "/chats"] : "/chats")} />
                 <button
                   data-chat-header
                   onClick={(e) => {
@@ -1224,7 +1219,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                   {!safety && (
                     <IconButton
                       label={t("thread.moreOptions")}
-                      icon={EllipsisVertical}
+                      icon={Ellipsis}
                       tone="ghost"
                       size="md"
                       iconSize={22}

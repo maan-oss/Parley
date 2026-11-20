@@ -4,7 +4,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type FormEve
 import { useRouter } from "next/navigation";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { ArrowLeft, BarChart3, Bell, BellOff, CalendarClock, Check, EllipsisVertical, Flag, ImagePlus, Info, Link as LinkIcon, LogOut, Plus, Radio, X } from "lucide-react";
+import { BarChart3, Bell, BellOff, CalendarClock, Check, Ellipsis, Flag, ImagePlus, Info, Link as LinkIcon, LogOut, Plus, Radio, X } from "lucide-react";
 import {
   cancelScheduledChannelPost,
   channelView,
@@ -26,7 +26,7 @@ import { copyToClipboard } from "@/lib/clipboard";
 import { CHANNEL_POST_MAX, canPost, reactionsWith, type ChannelPollDraft, type ChannelPost, type ChannelView, type ScheduledChannelPost } from "@/lib/channel";
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
-import { ActionMenu, Button, CharCount, ConfirmSheet, Empty, IconButton, Loading, Spinner, fade, type MenuItem } from "./ui";
+import { BackChevron, ActionMenu, Button, CharCount, ConfirmSheet, Empty, IconButton, Loading, Spinner, fade, type MenuItem } from "./ui";
 import { Send } from "./glyphs";
 import { PickerSheet, useFileInput } from "./pickers";
 import { EmojiPanel } from "./emoji-panel";
@@ -347,7 +347,7 @@ export function ChannelFeed({ id }: { id: string }) {
     return (
       <section className="flex min-h-0 flex-1 flex-col">
         <header className="flex items-center gap-1 ps-1.5 pe-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:gap-2 md:px-6 md:pt-5">
-          <IconButton label={t("common.back")} icon={ArrowLeft} mirror tone="ghost" className="md:hidden" onClick={() => goBack(router, "/channels")} />
+          <IconButton label={t("common.back")} icon={BackChevron} mirror tone="ghost" className="md:hidden" onClick={() => goBack(router, "/channels")} />
           {peek ? <ChannelAvatar name={peek.name} hue={peek.hue} size={44} /> : <span aria-hidden className="size-11 shrink-0 rounded-[30%] bg-foreground/[0.07]" />}
           <div className="min-w-0 flex-1">
             {peek ? (
@@ -397,7 +397,7 @@ export function ChannelFeed({ id }: { id: string }) {
   return (
     <section className="flex min-h-0 flex-1 flex-col">
       <header className="flex items-center gap-1 ps-1.5 pe-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:gap-2 md:px-6 md:pt-5">
-        <IconButton label={t("common.back")} icon={ArrowLeft} mirror tone="ghost" className="md:hidden" onClick={() => goBack(router, "/channels")} />
+        <IconButton label={t("common.back")} icon={BackChevron} mirror tone="ghost" className="md:hidden" onClick={() => goBack(router, "/channels")} />
         <ChannelAvatar name={channel.name} hue={channel.hue} size={44} />
         <div className="min-w-0 flex-1 ps-1.5">
           {/* The name opens the channel's info, as a chat's name opens its own. */}
@@ -433,7 +433,7 @@ export function ChannelFeed({ id }: { id: string }) {
         )}
         <IconButton
           label={t("channels.feed.more")}
-          icon={EllipsisVertical}
+          icon={Ellipsis}
           tone="ghost"
           aria-haspopup="menu"
           aria-expanded={!!menu}

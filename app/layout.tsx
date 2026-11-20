@@ -44,7 +44,7 @@ import {
   Noto_Sans_Telugu,
   Noto_Sans_Thai,
   Oswald,
-  Sora,
+  Inter,
 } from "next/font/google";
 import { languageInfo, loadLanguage, stringsFor, t } from "@/lib/i18n";
 import { requestAccount, requestLanguage, requestTheme } from "@/lib/server/language";
@@ -62,14 +62,18 @@ import { TitleTips } from "@/components/parley/tooltip";
 import { ViewportHint } from "@/components/parley/viewport";
 import "./globals.css";
 
-const sora = Sora({
-  variable: "--font-sora",
-  subsets: ["latin"],
+// The Latin face: San Francisco itself on Apple devices (the system font, named first in the stack below), and Inter
+// everywhere else, the open face closest to it in shape, spacing and weight. Inter's optical sizes are on, so a large title
+// takes its tighter display cut and body text its open text cut, as San Francisco's do.
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin", "latin-ext"],
   weight: "variable",
+  axes: ["opsz"],
   display: "swap",
 });
 
-// Sora has no Devanagari or Arabic letters, so Hindi and Arabic take these. They aren't preloaded: the
+// Neither face has Devanagari or Arabic letters, so Hindi and Arabic take these. They aren't preloaded: the
 // browser fetches one only when a page has letters in its script (Google's unicode-range subsets).
 const devanagari = Noto_Sans_Devanagari({
   variable: "--font-devanagari",
@@ -146,14 +150,14 @@ const serifIndic = [serifDeva, serifBeng, serifGujr, serifGuru, serifTaml, serif
 const handIndic = [handDeva, handBeng, handGujr, handGuru, handTaml, handTelu, handKnda, handMlym];
 const condensedIndic = [narrowDeva, narrowBeng, narrowGujr, narrowGuru, narrowTaml, narrowTelu, narrowKnda, narrowMlym];
 
-// The order matters. Sora first for Latin letters; then the Devanagari and Arabic faces themselves; then
-// Sora's metric-matched fallback. Each Noto font's own fallback (a local Arial) is left out: Arial has
+// The order matters. The Apple system font first (only Apple devices have it), then Inter for Latin letters; then the
+// Devanagari and Arabic faces themselves; then Inter's metric-matched fallback. Each Noto font's own fallback (a local Arial) is left out: Arial has
 // Arabic letters on Windows and macOS and would win them before Noto Sans Arabic was reached.
 function families(font: { style: { fontFamily: string } }) {
   return font.style.fontFamily.split(",").map((f) => f.trim());
 }
-const [soraFace, ...soraFallback] = families(sora);
-const fontStack = [soraFace, families(devanagari)[0], families(arabic)[0], ...scriptFaces.map((f) => families(f)[0]), ...soraFallback, "system-ui", "sans-serif"].join(", ");
+const [interFace, ...interFallback] = families(inter);
+const fontStack = ["-apple-system", "BlinkMacSystemFont", interFace, families(devanagari)[0], families(arabic)[0], ...scriptFaces.map((f) => families(f)[0]), ...interFallback, "system-ui", "sans-serif"].join(", ");
 
 // A status face's whole stack: the face for Latin letters, its Indian companions, then the app's own stack for every other script.
 const statusStack = (face: { style: { fontFamily: string } }, companions: { style: { fontFamily: string } }[]) =>
@@ -230,7 +234,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html
       lang={locale}
       dir={dir}
-      className={`${sora.variable} ${devanagari.variable} ${arabic.variable} ${scriptFaces.map((f) => f.variable).join(" ")} ${statusFaces} h-full antialiased${theme === "dark" ? " dark" : ""}`}
+      className={`${inter.variable} ${devanagari.variable} ${arabic.variable} ${scriptFaces.map((f) => f.variable).join(" ")} ${statusFaces} h-full antialiased${theme === "dark" ? " dark" : ""}`}
       style={{ "--font-stack": fontStack, ...statusStacks, colorScheme: theme === "dark" ? "dark" : "light" } as CSSProperties}
       data-theme={theme}
       suppressHydrationWarning

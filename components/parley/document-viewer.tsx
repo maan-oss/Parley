@@ -19,13 +19,13 @@ import { AnimatePresence, type TargetAndTransition, type Variants } from "motion
 import * as motion from "motion/react-m";
 import { memo, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { createPortal } from "react-dom";
-import { ArrowLeft, Check, ChevronDown, ChevronUp, Copy, Download, ExternalLink, FileText, LayoutGrid, Minus, Plus, Search, Share, X } from "lucide-react";
+import { Check, ChevronDown, ChevronUp, Copy, Download, ExternalLink, FileText, LayoutGrid, Minus, Plus, Search, Share, X } from "lucide-react";
 import type { PDFDocumentProxy, PDFPageProxy, TextLayer } from "pdfjs-dist";
 import type { TextContent, TextItem } from "pdfjs-dist/types/src/display/api";
 import { copyToClipboard } from "@/lib/clipboard";
 import { cn } from "@/lib/cn";
 import { useI18n } from "./i18n";
-import { IconButton, Sheet, Spinner, popSpring, spring, useIsDesktop, useLayer, useMounted, useReduceMotion } from "./ui";
+import { BackChevron, IconButton, Sheet, Spinner, popSpring, spring, useIsDesktop, useLayer, useMounted, useReduceMotion } from "./ui";
 
 type Size = { w: number; h: number };
 type DocShow = "pdf" | "text" | "table" | "image" | "card";
@@ -303,7 +303,7 @@ function Viewer({ src, name, ext, color, details, size, onClose, origin }: Viewe
             // On a phone the field takes the title's place, with a way back at the start and the steps at the end, as
             // WhatsApp's own search in a chat on Android.
             <motion.div key="find" {...headerSwap} className="grid grid-cols-[auto_1fr_auto] items-center gap-2">
-              <IconButton label={t("thread.pdf.find.close")} icon={ArrowLeft} mirror tone="ghost" iconSize={21} onClick={closeFind} />
+              <IconButton label={t("thread.pdf.find.close")} icon={BackChevron} mirror tone="ghost" iconSize={21} onClick={closeFind} />
               {field(false)}
               <div className="flex items-center gap-1">
                 <IconButton label={t("thread.pdf.find.previous")} icon={ChevronUp} tone="ghost" iconSize={21} disabled={!found?.total} onClick={() => step(-1)} />

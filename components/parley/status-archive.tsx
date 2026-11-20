@@ -4,13 +4,13 @@ import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import { Archive, ArrowLeft, ChevronLeft, ChevronRight, Pause, Play, Repeat2, Settings2, Smartphone, Trash2, X } from "lucide-react";
+import { Archive, ChevronLeft, ChevronRight, Pause, Play, Repeat2, Settings2, Smartphone, Trash2, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { isLightStatus, statusBackground } from "@/lib/look";
 import { isLive } from "@/lib/status";
 import { archiveSnapshot, archiveSwitchSnapshot, archivedPicture, fileUrl, removeArchived, serverArchive, subscribeArchive, subscribeArchiveSwitch, type ArchivedUpdate } from "@/lib/status-archive";
 import { useApp } from "./provider";
-import { Button, Empty, IconButton, Sheet, fade, fadeFast, spring, stagger, useFirstShow, useLayer, SUB_HEADER } from "./ui";
+import { BackChevron, Button, Empty, IconButton, Sheet, fade, fadeFast, spring, stagger, useFirstShow, useLayer, SUB_HEADER } from "./ui";
 import { Crumb, ScrollPage } from "./shell";
 import { ClosePill, CloseMark, StatusWords, UpdateThumb, WaveBars } from "./status-bits";
 import { describeStatus } from "./status-strip";
@@ -62,11 +62,11 @@ export function StatusArchiveScreen() {
   return (
     <>
       <header className={SUB_HEADER}>
-        <IconButton label={t("common.back")} icon={ArrowLeft} mirror tone="ghost" className="split:hidden" onClick={back} />
+        <IconButton label={t("common.back")} icon={BackChevron} mirror tone="ghost" className="split:hidden" onClick={back} />
         <div className="min-w-0 flex-1">
           <div className="flex min-w-0 items-center gap-1.5">
             <Crumb href="/updates" label={t("chats.nav.updates")} />
-            <h1 className="truncate text-[20px] leading-[1.25] font-bold tracking-[-0.01em] split:text-[26px] split:leading-none">{t("status.archive.title")}</h1>
+            <h1 className="truncate text-[17px] leading-[1.3] font-semibold tracking-[-0.012em] md:text-[20px] md:leading-[1.25] md:font-bold md:tracking-[-0.01em] split:text-[26px] split:leading-none">{t("status.archive.title")}</h1>
           </div>
           <p className="flex items-center gap-1 truncate text-[13px] text-muted-foreground split:mt-1.5">
             <Smartphone size={13} strokeWidth={2} aria-hidden className="shrink-0" />

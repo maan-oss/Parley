@@ -7,7 +7,7 @@ import { copyToClipboard } from "@/lib/clipboard";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { ArrowLeft, ArrowRight, Check, CheckCheck, Copy, EllipsisVertical, Info, Megaphone, MessageCircle, Pencil, RotateCw, Trash2, UserPlus, Users, X } from "lucide-react";
+import { ArrowRight, Check, CheckCheck, Copy, Ellipsis, Info, Megaphone, MessageCircle, Pencil, RotateCw, Trash2, UserPlus, Users, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { sameDay } from "@/lib/format";
 import { BROADCAST_KINDS, BROADCAST_MAX, BROADCAST_NAME_MAX, broadcastTicks } from "@/lib/groups";
@@ -16,7 +16,7 @@ import type { BroadcastList, Chat, Id, Message, State, User } from "@/lib/types"
 import { broadcastContacts, openDirect } from "@/app/actions";
 import { useApp, uid, type SendInput, type UploadJob } from "./provider";
 import { answered, failure, type Failure } from "@/lib/i18n/errors";
-import { ActionMenu, Avatar, Button, CloseX, Empty, Group, IconButton, Row, Sheet, spring, useIsDesktop, type MenuItem, Loading, Tick, ConfirmSheet, SUB_HEADER, SUB_TITLE } from "./ui";
+import { BackChevron, ActionMenu, Avatar, Button, CloseX, Empty, Group, IconButton, Row, Sheet, spring, useIsDesktop, type MenuItem, Loading, Tick, ConfirmSheet, SUB_HEADER, SUB_TITLE } from "./ui";
 import { SearchField } from "./pickers";
 import { Composer } from "./composer";
 import { MessageRow, previewBody } from "./messages";
@@ -157,7 +157,7 @@ export function NewBroadcast() {
   const [name, setName] = useState("");
   const { people } = useCandidates([]);
   const back = (
-    <IconButton label={t("common.back")} icon={ArrowLeft} mirror tone="ghost" onClick={() => (step === 2 ? setStep(1) : goBack(router, "/chats"))} />
+    <IconButton label={t("common.back")} icon={BackChevron} mirror tone="ghost" onClick={() => (step === 2 ? setStep(1) : goBack(router, "/chats"))} />
   );
   const headerFor = (sub: string) => (
     <header className={SUB_HEADER}>
@@ -480,7 +480,7 @@ export function BroadcastThread({ listId, className }: { listId: Id; className?:
   return (
     <section className={cn("flex min-h-0 min-w-0 flex-1 flex-col", className)} aria-label={t("groups.broadcast.label", { name: list.name })}>
       <header className="glass-strong relative z-20 flex items-center gap-2 border-b border-foreground/[0.06] px-2 pt-[calc(env(safe-area-inset-top)+8px)] pb-2 md:gap-3 md:px-4 md:py-2.5 md:pt-2.5">
-        <IconButton label={t("chats.backToChats")} icon={ArrowLeft} mirror tone="ghost" className="split:hidden" onClick={() => goBack(router, "/chats")} />
+        <IconButton label={t("chats.backToChats")} icon={BackChevron} mirror tone="ghost" className="split:hidden" onClick={() => goBack(router, "/chats")} />
         <button onClick={() => router.push(`/chats/${list.id}/info`)} className="flex min-w-0 flex-1 items-center gap-3 rounded-2xl px-1.5 py-1 text-start transition-colors hover:bg-foreground/[0.04]" aria-label={t("groups.broadcast.info")}>
           <BroadcastAvatar size={desktop ? 40 : 38} />
           <span className="min-w-0 flex-1">
@@ -490,7 +490,7 @@ export function BroadcastThread({ listId, className }: { listId: Id; className?:
         </button>
         <IconButton
           label={t("thread.moreOptions")}
-          icon={EllipsisVertical}
+          icon={Ellipsis}
           tone="ghost"
           onClick={(e) => {
             const r = e.currentTarget.getBoundingClientRect();
@@ -657,7 +657,7 @@ export function BroadcastInfo({ listId, className }: { listId: Id; className?: s
         )}
       >
         {/* As a chat's info: an arrow where it stands in for the list's thread, a close mark where it sits beside it. */}
-        <IconButton label={t("groups.broadcast.backToList")} icon={ArrowLeft} mirror tone="ghost" className="trio:hidden" onClick={() => router.push(`/chats/${list.id}`)} />
+        <IconButton label={t("groups.broadcast.backToList")} icon={BackChevron} mirror tone="ghost" className="trio:hidden" onClick={() => router.push(`/chats/${list.id}`)} />
         <CloseX label={t("groups.broadcast.backToList")} className="hidden size-10 trio:inline-flex" onClick={() => router.push(`/chats/${list.id}`)} />
         <h1 className="min-w-0 flex-1 truncate text-[17px] font-semibold tracking-tight">{t("groups.broadcast.info")}</h1>
       </header>

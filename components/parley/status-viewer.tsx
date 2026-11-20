@@ -5,7 +5,7 @@ import { answered } from "@/lib/i18n/errors";
 import { AnimatePresence, animate, useDragControls, useMotionValue, useTransform, type MotionValue } from "motion/react";
 import * as motion from "motion/react-m";
 import { useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject, type WheelEvent as ReactWheelEvent } from "react";
-import { Music, AtSign, Bell, BellOff, ChevronLeft, ChevronRight, ChevronUp, Eye, Heart, MessageCircle, MoreVertical, Pause, Play, Plus, Repeat2, Smile, Trash2, Volume2, VolumeX, X } from "lucide-react";
+import { Music, AtSign, Bell, BellOff, ChevronLeft, ChevronRight, ChevronUp, Eye, Heart, MessageCircle, Ellipsis, Pause, Play, Plus, Repeat2, Smile, Trash2, Volume2, VolumeX, X } from "lucide-react";
 import { Send } from "./glyphs";
 import { cn } from "@/lib/cn";
 import { isLightStatus, statusBackground } from "@/lib/look";
@@ -904,7 +904,7 @@ function Story({
                   setMenu({ x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 });
                 }}
               >
-                <MoreVertical size={20} />
+                <Ellipsis size={20} />
               </ViewerButton>
               <ViewerButton label={t("status.story.close")} onClick={requestClose}>
                 <X size={22} />

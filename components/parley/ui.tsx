@@ -5,8 +5,8 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, LayoutGroup, animate, useDragControls, useMotionValue, usePresence, useReducedMotionConfig } from "motion/react";
 import * as motion from "motion/react-m";
 import { createPortal } from "react-dom";
-import { Component, memo, useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type ButtonHTMLAttributes, type ComponentProps, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type MouseEvent as ReactMouseEvent, type RefObject } from "react";
-import { Check, CheckCheck, ChevronRight, Clock, Copy, Lock, X, type LucideIcon } from "lucide-react";
+import { Component, forwardRef, memo, useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type ButtonHTMLAttributes, type ComponentProps, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type MouseEvent as ReactMouseEvent, type RefObject } from "react";
+import { Check, CheckCheck, ChevronLeft, ChevronRight, Clock, Copy, Lock, X, type LucideIcon, type LucideProps } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { hueGradient } from "@/lib/hues";
 import { initials } from "@/lib/format";
@@ -544,6 +544,12 @@ type IconButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   // browser's own title. Without it the button has no tooltip.
   tip?: TipSide;
 };
+
+// The way back, as an iPhone and a Mac draw it: a chevron rather than an arrow, a size up from the icons beside it and a
+// little heavier, so it reads at a glance at the start of a bar.
+export const BackChevron = forwardRef<SVGSVGElement, LucideProps>(function BackChevron(props, ref) {
+  return <ChevronLeft ref={ref} {...props} size={Number(props.size ?? 20) + 7} strokeWidth={2.1} />;
+}) as LucideIcon;
 
 export function IconButton({ label, icon: Icon, tone = "glass", size = "md", iconSize, mirror = false, tip, className, ...rest }: IconButtonProps) {
   const dims = { sm: "size-8", md: "size-10", lg: "size-12" }[size];
@@ -1553,14 +1559,23 @@ function ActionMenuView({
   };
 
   if (!mounted) return null;
+  // How it shows. A computer: a small menu at the point. A phone, as an iPhone does: from a button (a point to open at), a
+  // pull-down card under it; from a held thing (a preview), the thing lifted with the card beneath it; with neither, a sheet.
+  const mode: MenuMode = desktop ? "desktop" : preview ? "context" : anchor ? "pull" : "sheet";
+  const card = mode === "pull" || mode === "context";
   // Opened with no point to open at (from the keyboard, say), a computer's menu opens under whatever has focus, the control
   // that asked for it, rather than in the window's corner; with nothing focused, in the middle of the window.
   const at = anchor ?? (desktop ? fallback : null);
-  const x = at ? Math.max(12, Math.min(at.x, window.innerWidth - 276)) : 0;
+  const width = mode === "pull" ? CARD_W : 264;
+  // A button's menu lines up with the button's far edge (the callers place a computer's 264 px menu so).
+  const ax = at ? (mode === "pull" ? at.x + 264 - CARD_W : at.x) : 0;
+  const x = at ? Math.max(8, Math.min(ax, window.innerWidth - width - 8)) : 0;
   // A long menu near the bottom of the window opens upwards from the point instead of running off the screen.
-  const tall = 12 + items.length * 36 + items.filter((i) => i.divider).length * 13;
+  const row = mode === "pull" ? 46 : 36;
+  const tall = 12 + items.length * row + items.filter((i) => i.divider).length * (mode === "pull" ? 8 : 13);
   const up = !!at && at.y + tall > window.innerHeight - 12;
   const y = at ? Math.max(12, up ? Math.min(at.y, window.innerHeight - 12) - tall : at.y) : 0;
+  const side = at && at.x + width / 2 > window.innerWidth / 2 ? "right" : "left";
 
   return createPortal(
     <AnimatePresence>
@@ -1568,25 +1583,27 @@ function ActionMenuView({
         <MenuLayer
           key="menu"
           layer={layer}
-          desktop={desktop}
+          mode={mode}
           onClose={onClose}
           preview={preview}
           onPreview={onPreview}
-          backdrop={!desktop ? (preview ? "bg-black/35 backdrop-blur-[14px] dark:bg-black/55" : "bg-black/35 dark:bg-black/55") : undefined}
+          // A sheet dims the screen; a held thing's menu blurs it, as an iPhone's does; a button's menu leaves it as it is.
+          backdrop={mode === "context" ? "bg-black/25 backdrop-blur-[18px] dark:bg-black/45" : mode === "sheet" ? "bg-black/35 dark:bg-black/55" : undefined}
           label={title ?? t("common.menu")}
           // It grows out of the corner nearest the point it was opened at.
-          menuStyle={desktop && at ? { left: x, top: y, transformOrigin: `${at.x - x <= 132 ? "left" : "right"} ${up ? "bottom" : "top"}` } : undefined}
+          menuStyle={(mode === "desktop" || mode === "pull") && at ? { left: x, top: y, transformOrigin: `${mode === "pull" ? side : at.x - x <= 132 ? "left" : "right"} ${up ? "bottom" : "top"}` } : undefined}
         >
-          {!desktop && (
+          {mode === "sheet" && (
             <div className="flex justify-center pt-2.5 pb-1">
               <span className="h-1.5 w-10 rounded-full bg-foreground/20" />
             </div>
           )}
-          {title && !desktop && !preview && <p className="px-5 pt-1.5 pb-2 text-center text-[13px] text-muted-foreground">{title}</p>}
+          {title && mode === "sheet" && <p className="px-5 pt-1.5 pb-2 text-center text-[13px] text-muted-foreground">{title}</p>}
           <div ref={listRef} className="flex flex-col" onKeyDown={onMenuKey}>
-            {items.map((item) => (
+            {items.map((item, i) => (
               <div key={item.key}>
-                {item.divider && <div className="my-1.5 h-px bg-foreground/10 md:mx-2" />}
+                {/* On an iPhone's menu card, a hairline between items and a wider band between groups. */}
+                {card ? (item.divider ? <div className="h-2 bg-foreground/[0.07]" /> : i > 0 && <div className="ms-4 h-px bg-foreground/[0.09]" />) : item.divider && <div className="my-1.5 h-px bg-foreground/10 md:mx-2" />}
                 <button
                   role="menuitem"
                   onClick={() => {
@@ -1594,15 +1611,19 @@ function ActionMenuView({
                     item.onSelect();
                   }}
                   className={cn(
-                    "focus-inset flex w-full items-center gap-3 px-5 text-start text-[15.5px] transition-colors duration-fast md:rounded-xl md:px-3 md:py-2 md:text-[14px]",
-                    desktop ? "py-2" : "py-3.5 active:bg-foreground/[0.06]",
+                    "focus-inset flex w-full items-center text-start transition-colors duration-fast",
+                    mode === "desktop" && "gap-3 rounded-xl px-3 py-2 text-[14px]",
+                    mode === "sheet" && "gap-3 px-5 py-3.5 text-[15.5px] active:bg-foreground/[0.06]",
+                    // The label first and its symbol at the far end, in the 17 px of an iPhone's menus.
+                    card && "min-h-[46px] gap-4 px-4 py-2.5 text-[17px] leading-[1.25] tracking-[-0.012em] active:bg-foreground/[0.07]",
                     item.danger ? "text-(--danger)" : "text-foreground",
                     "focus-inset hover:bg-foreground/[0.06] focus-visible:bg-foreground/[0.08]",
                   )}
                 >
-                  {item.icon && <item.icon size={desktop ? 16 : 19} strokeWidth={1.8} className="shrink-0 opacity-80" />}
+                  {item.icon && !card && <item.icon size={desktop ? 16 : 19} strokeWidth={1.8} className="shrink-0 opacity-80" />}
                   <span className="flex-1">{item.label}</span>
-                  {item.hint && <span className="text-[12px] text-muted-foreground">{item.hint}</span>}
+                  {item.hint && <span className={cn("text-muted-foreground", card ? "text-[15px]" : "text-[12px]")}>{item.hint}</span>}
+                  {item.icon && card && <item.icon size={20} strokeWidth={1.8} className="shrink-0" />}
                 </button>
               </div>
             ))}
@@ -1618,9 +1639,13 @@ function ActionMenuView({
 // on the compositor (element.animate), like a sheet's: on a computer a quick fade and scale out of the corner it was opened
 // at; on a phone the menu slides up on the smooth spring while the held thing rises with a little give, and both leave
 // quickly on iOS's curve.
+type MenuMode = "desktop" | "pull" | "context" | "sheet";
+// An iPhone menu card's width.
+const CARD_W = 254;
+
 function MenuLayer({
   layer,
-  desktop,
+  mode,
   onClose,
   preview,
   onPreview,
@@ -1630,7 +1655,7 @@ function MenuLayer({
   children,
 }: {
   layer: string;
-  desktop: boolean;
+  mode: MenuMode;
   onClose: () => void;
   preview?: ReactNode;
   onPreview?: () => void;
@@ -1652,12 +1677,19 @@ function MenuLayer({
       el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 120, easing: "ease-out" });
       return;
     }
-    if (desktop) {
+    if (mode === "desktop") {
       el.animate([{ opacity: 0, transform: "scale(0.95)" }, { opacity: 1, transform: "none" }], { duration: 150, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
       return;
     }
-    const rise = springCss(0.34, 0);
-    el.animate([{ transform: "translateY(100%)" }, { transform: "none" }], { duration: rise.duration, easing: rise.easing });
+    if (mode === "pull" || mode === "context") {
+      // The card unfolds out of the corner it hangs from on a lively spring, and is solid almost at once.
+      const pop = springCss(0.34, 0.16);
+      el.animate([{ transform: "scale(0.4)" }, { transform: "none" }], { duration: pop.duration, easing: pop.easing });
+      el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 140, easing: "ease-out" });
+    } else {
+      const rise = springCss(0.34, 0);
+      el.animate([{ transform: "translateY(100%)" }, { transform: "none" }], { duration: rise.duration, easing: rise.easing });
+    }
     if (lifted.current) {
       const lift = springCss(0.34, 0.18);
       lifted.current.animate([{ transform: "translateY(28px) scale(0.88)" }, { transform: "none" }], { duration: lift.duration, easing: lift.easing });
@@ -1674,13 +1706,50 @@ function MenuLayer({
     for (const part of [shade.current, lifted.current, el]) if (part) part.style.pointerEvents = "none";
     shade.current?.animate([{ opacity: 1 }, { opacity: 0 }], { duration: quiet ? 120 : 200, easing: "ease-out", fill: "forwards" });
     lifted.current?.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(10px) scale(0.95)" }], { duration: 160, easing: "ease-out", fill: "forwards" });
-    const run = quiet || desktop
+    const run = quiet || mode === "desktop"
       ? el.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: quiet ? "none" : "scale(0.97)" }], { duration: 120, easing: "ease-out", fill: "forwards" })
-      : el.animate([{ transform: "none" }, { transform: "translateY(100%)" }], { duration: 260, easing: "cubic-bezier(0.32, 0.72, 0, 1)", fill: "forwards" });
+      : mode === "sheet"
+        ? el.animate([{ transform: "none" }, { transform: "translateY(100%)" }], { duration: 260, easing: "cubic-bezier(0.32, 0.72, 0, 1)", fill: "forwards" })
+        : el.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(0.86)" }], { duration: 170, easing: "cubic-bezier(0.32, 0.72, 0, 1)", fill: "forwards" });
     void run.finished.catch(() => {}).then(() => safeToRemove?.());
-  }, [present, safeToRemove, desktop]);
+  }, [present, safeToRemove, mode]);
+  const card = mode === "pull" || mode === "context";
+  // The held thing rises out of the screen with its menu card under it, and settles with a little spring.
+  const lift = preview && (
+    <div className="pointer-events-none relative flex min-h-0 shrink items-center justify-center self-center overflow-hidden pb-2.5">
+      <div
+        ref={lifted}
+        data-menu-preview
+        className="pointer-events-auto flex max-h-full min-h-0 origin-bottom flex-col"
+        onClick={() => {
+          onClose();
+          onPreview?.();
+        }}
+      >
+        {preview}
+      </div>
+    </div>
+  );
+  const list = (
+    <div
+      ref={menu}
+      role="menu"
+      aria-label={label}
+      style={menuStyle}
+      className={cn(
+        "menu-surface pointer-events-auto relative shrink-0 overflow-hidden",
+        mode === "desktop" && "absolute w-[264px] rounded-[18px] p-1.5",
+        mode === "sheet" && "w-full rounded-t-[26px] pb-[calc(env(safe-area-inset-bottom)+8px)]",
+        card && "w-[254px] rounded-[16px]",
+        mode === "pull" && "absolute",
+        mode === "context" && "origin-top-left rtl:origin-top-right",
+      )}
+    >
+      {children}
+    </div>
+  );
   return (
-    <div className={cn("fixed inset-0 flex flex-col justify-end md:block", layer)}>
+    <div className={cn("fixed inset-0", mode === "context" ? "flex flex-col justify-center px-4 pt-[calc(env(safe-area-inset-top)+16px)] pb-[calc(env(safe-area-inset-bottom)+16px)]" : mode === "sheet" ? "flex flex-col justify-end" : "block", layer)}>
       <div
         ref={shade}
         className={cn("absolute inset-0", backdrop)}
@@ -1690,31 +1759,15 @@ function MenuLayer({
           onClose();
         }}
       />
-      {preview && !desktop && (
-        // The held thing rises out of the screen as the menu comes up under it, and settles with a little spring.
-        <div className="pointer-events-none relative flex min-h-0 flex-1 items-center justify-center overflow-hidden px-4 pt-[calc(env(safe-area-inset-top)+16px)] pb-4">
-          <div
-            ref={lifted}
-            data-menu-preview
-            className="pointer-events-auto flex max-h-full min-h-0 origin-bottom flex-col"
-            onClick={() => {
-              onClose();
-              onPreview?.();
-            }}
-          >
-            {preview}
-          </div>
+      {mode === "context" ? (
+        // The held thing and its card as one column in the middle of the screen, the card hanging from its leading edge.
+        <div className="pointer-events-none relative flex max-h-full min-h-0 w-fit max-w-full flex-col items-start self-center">
+          {lift}
+          {list}
         </div>
+      ) : (
+        list
       )}
-      <div
-        ref={menu}
-        role="menu"
-        aria-label={label}
-        style={menuStyle}
-        className="menu-surface relative w-full shrink-0 overflow-hidden rounded-t-[26px] pb-[calc(env(safe-area-inset-bottom)+8px)] md:absolute md:right-auto md:bottom-auto md:w-[264px] md:rounded-[18px] md:p-1.5 md:pb-1.5"
-      >
-        {children}
-      </div>
     </div>
   );
 }
@@ -2197,17 +2250,19 @@ export function Kbd({ children }: { children: ReactNode }) {
 // The title of a top-level screen (Chats, Updates, Calls, Settings). The row is always as tall as its buttons,
 // so a title with none sits at the same height as one with them, and level with the sub-page headers beside it
 // on a computer (a settings section, New chat, Starred).
-// A screen that is a step in from somewhere (a section, starred messages, a new chat): the back arrow, a 20 px title on one
+// A screen that is a step in from somewhere (a section, starred messages, a new chat): the back chevron, the title on one
 // line, anything else at the end. Every such header has these exact measures, so going from one to another never moves the
-// arrow or the title. On a computer it lines up with the tabs' own title rows (PageTitle).
+// chevron or the title. On a phone the title sits in the middle of the bar in the navigation weight (17 px semibold), as an
+// iPhone's does (globals.css, .sub-header); on a computer it starts the row in 20 px bold and lines up with the tabs' own
+// title rows (PageTitle).
 export const SUB_HEADER =
-  "flex min-h-[calc(env(safe-area-inset-top)+62px)] items-center gap-1 ps-1.5 pe-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:min-h-[80px] md:gap-2 md:px-6 md:pt-6 md:pb-4";
-export const SUB_TITLE = "min-w-0 flex-1 truncate text-[20px] leading-[1.25] font-bold tracking-[-0.01em]";
+  "sub-header relative flex min-h-[calc(env(safe-area-inset-top)+62px)] items-center gap-1 ps-1.5 pe-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:min-h-[80px] md:gap-2 md:px-6 md:pt-6 md:pb-4";
+export const SUB_TITLE = "min-w-0 flex-1 truncate text-[17px] leading-[1.3] font-semibold tracking-[-0.012em] md:text-[20px] md:leading-[1.25] md:font-bold md:tracking-[-0.01em]";
 
 export function PageTitle({ title, trailing, className }: { title: string; trailing?: ReactNode; className?: string }) {
   return (
     <header className={cn("flex min-h-[calc(env(safe-area-inset-top)+66px)] items-center justify-between gap-3 px-4 pt-[calc(env(safe-area-inset-top)+14px)] pb-3 md:min-h-[80px] md:px-6 md:pt-6 md:pb-4", className)}>
-      <h1 className="min-w-0 truncate text-[30px] leading-none font-bold tracking-[-0.02em] md:text-[26px]">{title}</h1>
+      <h1 className="min-w-0 truncate text-[34px] leading-none font-bold tracking-[-0.022em] md:text-[26px] md:tracking-[-0.02em]">{title}</h1>
       <div className="flex h-10 shrink-0 items-center gap-3 md:gap-2">{trailing}</div>
     </header>
   );
