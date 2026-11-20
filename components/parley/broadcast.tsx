@@ -16,7 +16,7 @@ import type { BroadcastList, Chat, Id, Message, State, User } from "@/lib/types"
 import { broadcastContacts, openDirect } from "@/app/actions";
 import { useApp, uid, type SendInput, type UploadJob } from "./provider";
 import { answered, failure, type Failure } from "@/lib/i18n/errors";
-import { ActionMenu, Avatar, Button, CloseX, Empty, Group, IconButton, Row, Sheet, spring, useIsDesktop, type MenuItem, Loading, Tick, ConfirmSheet } from "./ui";
+import { ActionMenu, Avatar, Button, CloseX, Empty, Group, IconButton, Row, Sheet, spring, useIsDesktop, type MenuItem, Loading, Tick, ConfirmSheet, SUB_HEADER, SUB_TITLE } from "./ui";
 import { SearchField } from "./pickers";
 import { Composer } from "./composer";
 import { MessageRow, previewBody } from "./messages";
@@ -160,10 +160,10 @@ export function NewBroadcast() {
     <IconButton label={t("common.back")} icon={ArrowLeft} mirror tone="ghost" onClick={() => (step === 2 ? setStep(1) : goBack(router, "/chats"))} />
   );
   const headerFor = (sub: string) => (
-    <header className="flex items-center gap-1 ps-1.5 pe-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:gap-2 md:px-6 md:pt-6">
+    <header className={SUB_HEADER}>
       {back}
       <div className="min-w-0 flex-1">
-        <h1 className="text-[20px] leading-tight font-bold tracking-[-0.01em]">{t("chats.menu.newBroadcast")}</h1>
+        <h1 className={SUB_TITLE}>{t("chats.menu.newBroadcast")}</h1>
         <p className="text-[12.5px] text-muted-foreground tabular-nums" aria-live="polite">{sub}</p>
       </div>
     </header>

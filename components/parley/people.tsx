@@ -217,7 +217,7 @@ function PeopleView() {
     <>
       <PageTitle title={t("meet.people.title")} />
       <ScrollPage>
-        <div className="px-4 md:px-5 split:max-w-[520px]">
+        <div className="px-4 md:px-6 split:max-w-[520px]">
           <Segmented id="meet-tab" label={t("meet.people.title")} options={tabs} value={tab} onChange={setTab} />
         </div>
 
@@ -225,7 +225,7 @@ function PeopleView() {
           <div className="mt-4">
             {/* The bottom padding is room for the chips' shadows, which the scroll row would otherwise cut off; the margin takes it back.
                 Before Meet people is set up there is nothing to filter, so the chips wait until then. */}
-            {hasProfile && <div {...chipScroll} role="group" aria-label={t("meet.people.filter")} className="-mb-5 flex cursor-grab gap-2 overflow-x-auto select-none active:cursor-grabbing px-4 pt-2 pb-7 [scrollbar-width:none] md:px-5 [&::-webkit-scrollbar]:hidden">
+            {hasProfile && <div {...chipScroll} role="group" aria-label={t("meet.people.filter")} className="-mb-5 flex cursor-grab gap-2 overflow-x-auto select-none active:cursor-grabbing px-4 pt-2 pb-7 [scrollbar-width:none] md:px-6 [&::-webkit-scrollbar]:hidden">
               {filters.map((f) => (
                 <Chip key={f.value} selected={filter === f.value} onClick={() => setFilter(f.value)}>
                   {f.label}
@@ -234,7 +234,7 @@ function PeopleView() {
             </div>}
 
             {hasProfile && filter === "interests" && (
-              <div {...interestScroll} role="group" aria-label={t("meet.people.interestPick")} className="mt-3 -mb-5 flex cursor-grab gap-2 overflow-x-auto select-none active:cursor-grabbing px-4 pt-1 pb-7 [scrollbar-width:none] md:px-5 [&::-webkit-scrollbar]:hidden">
+              <div {...interestScroll} role="group" aria-label={t("meet.people.interestPick")} className="mt-3 -mb-5 flex cursor-grab gap-2 overflow-x-auto select-none active:cursor-grabbing px-4 pt-1 pb-7 [scrollbar-width:none] md:px-6 [&::-webkit-scrollbar]:hidden">
                 {INTEREST_ORDER.map((k) => (
                   <Chip key={k} selected={interest === k} onClick={() => setInterest(interest === k ? null : (k as Interest))} className="ps-3">
                     <span aria-hidden className="text-[15px] leading-none">
@@ -246,7 +246,7 @@ function PeopleView() {
               </div>
             )}
 
-            <div className="mt-4 px-4 md:px-5">
+            <div className="mt-4 px-4 md:px-6">
               {!hasProfile && (
                 <Reveal>
                   <Empty
@@ -282,7 +282,7 @@ function PeopleView() {
                       action={<Button variant="glass" onClick={() => router.push("/settings/meet")}>{t("meet.people.emptyButton")}</Button>}
                     />
                   ) : (
-                    <ul className={cn("flex flex-col gap-3 px-4 md:px-5", GRID)}>
+                    <ul className={cn("flex flex-col gap-3 px-4 md:px-6", GRID)}>
                       <AnimatePresence initial={false} mode="popLayout">
                         {cards.map((card) => (
                           // A card that is not wanted slides off to the side; the ones under it move up to close the gap.
@@ -308,7 +308,7 @@ function PeopleView() {
             </div>
           </div>
         ) : (
-          <div className="mt-4 px-4 md:px-5">
+          <div className="mt-4 px-4 md:px-6">
             {listFailed ? (
               <Empty icon={Users} art="offline" title={t("meet.people.loadFailed")} action={<Button variant="glass" onClick={bump}>{t("meet.people.retry")}</Button>} />
             ) : !listed ? (

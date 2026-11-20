@@ -333,9 +333,10 @@ export function UpdatesScreen() {
   }, [showUpdates, router]);
   if (!showUpdates) return null;
 
-  // A phone shows one card under another; a computer lays them out in rows across the window.
+  // Two to a row on a phone, so a screen shows several people rather than one card the height of the screen; a computer lays
+  // them out in rows across the window.
   const cards = (key: "recent" | "seen", section: Person[]) => (
-    <div className="flex flex-col gap-5 split:grid split:grid-cols-[repeat(auto-fill,minmax(196px,1fr))] split:gap-4">
+    <div className="grid grid-cols-2 gap-3 split:grid-cols-[repeat(auto-fill,minmax(196px,1fr))] split:gap-4">
       <AnimatePresence initial={false}>
         {section.map((p) => (
           <StoryCard key={p.user.id} section={key} person={p} now={now} seenKey={p.items.map((s) => (shownSeen(s) ? "1" : "0")).join("")} onOpen={open} onMenu={openMenu} />
@@ -348,7 +349,7 @@ export function UpdatesScreen() {
     <>
       {/* Statuses is a tab now, so its header is the same title row as Chats and Calls, not a step in from somewhere. */}
       {/* The title sits where every tab's title sits, so switching tabs never moves it. */}
-      <div className="mx-auto w-full max-w-[400px] split:max-w-[880px] split:px-2">
+      <div className="mx-auto w-full max-w-[400px] split:mx-0 split:max-w-none">
         <PageTitle
           className="md:px-0 split:px-6"
           title={t("chats.nav.updates")}
@@ -362,13 +363,13 @@ export function UpdatesScreen() {
           }
         />
       </div>
-      <ScrollPage className="snap-y snap-proximity">
+      <ScrollPage>
         {media.input}
         {layoutPicker.input}
         {/* The top of the page is a resting place too (snap-start), so the page opens at the top with your status in view
             rather than snapping down to the middle of the first story. */}
         <div aria-hidden className="h-0 snap-start" />
-        <div className="mx-auto flex w-full max-w-[400px] flex-col gap-7 px-4 pb-6 md:px-0 split:max-w-[880px] split:px-8">
+        <div className="mx-auto flex w-full max-w-[400px] flex-col gap-7 px-4 pb-6 md:px-0 split:mx-0 split:max-w-[944px] split:px-6">
           {/* Your own status, then what's scheduled and the archive under it, one column in the middle of the page. */}
           <div className="flex flex-col gap-3">
           <MyStatusCard
@@ -759,7 +760,7 @@ const StoryCard = memo(
         animate={{ opacity: 1, y: 0, scale: pressing ? 0.97 : 1 }}
         exit={{ opacity: 0 }}
         transition={spring}
-        className="relative mx-auto aspect-[9/16] w-full max-w-[340px] snap-center overflow-hidden rounded-[26px] bg-[#12110f] shadow-[0_18px_40px_-22px_rgb(31_29_26/0.55)]"
+        className="relative aspect-[9/16] w-full overflow-hidden rounded-[22px] bg-[#12110f] shadow-[0_18px_40px_-22px_rgb(31_29_26/0.55)]"
         onContextMenu={(e) => {
           e.preventDefault();
           if (held.current) return;
@@ -786,22 +787,22 @@ const StoryCard = memo(
           <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-black/55 to-transparent" />
           <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/70 to-transparent" />
 
-          <span className="absolute inset-x-0 top-0 flex flex-col gap-3 px-4 pt-4">
+          <span className="absolute inset-x-0 top-0 flex flex-col gap-2.5 px-3 pt-3">
             <span aria-hidden className="flex gap-1">
               {items.map((it, i) => (
                 // A close friends update's mark is green, dimmer once seen.
                 <span key={it.id} className={cn("h-[3px] flex-1 rounded-full", it.audience === "close" ? (seenKey[i] === "1" ? "bg-(--close-ring-a)/45" : "bg-(--close-ring-a)") : seenKey[i] === "1" ? "bg-white/35" : "bg-white")} />
               ))}
             </span>
-            <span className="flex items-center gap-2.5 text-white">
+            <span className="flex items-center gap-2 text-white">
               {/* The newest update is for close friends: a green ring round the picture, and the mark on it. */}
               <span className={cn("relative shrink-0 rounded-full", s.audience === "close" && "p-[2px] [background:linear-gradient(135deg,var(--close-ring-a),var(--close-ring-b))]")} data-close-friends={s.audience === "close" ? "" : undefined}>
-                <Avatar name={user.name} hue={user.hue} photo={user.photo} size={s.audience === "close" ? 34 : 38} />
+                <Avatar name={user.name} hue={user.hue} photo={user.photo} size={s.audience === "close" ? 28 : 32} />
                 {s.audience === "close" && <CloseMark size={15} className="absolute -end-1 -bottom-1 shadow-[0_0_0_2px_rgb(0_0_0/0.35)]" />}
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-[15px] leading-tight font-semibold drop-shadow-[0_1px_6px_rgb(0_0_0/0.45)]">{user.name}</span>
-                <span suppressHydrationWarning className="block truncate text-[12.5px] leading-tight opacity-85">
+                <span className="block truncate text-[14px] leading-tight font-semibold drop-shadow-[0_1px_6px_rgb(0_0_0/0.45)]">{user.name}</span>
+                <span suppressHydrationWarning className="block truncate text-[12px] leading-tight opacity-85">
                   {when(s.createdAt, now)}
                 </span>
               </span>
@@ -812,7 +813,7 @@ const StoryCard = memo(
           </span>
 
           {caption && s.kind !== "text" && (
-            <span dir="auto" className="absolute inset-x-0 bottom-0 line-clamp-3 px-4 pt-6 pb-16 text-[15px] leading-snug text-white drop-shadow-[0_1px_8px_rgb(0_0_0/0.6)]">
+            <span dir="auto" className="absolute inset-x-0 bottom-0 line-clamp-3 px-3 pt-6 pb-14 text-[14px] leading-snug text-white drop-shadow-[0_1px_8px_rgb(0_0_0/0.6)]">
               {caption}
             </span>
           )}
@@ -826,7 +827,7 @@ const StoryCard = memo(
             const r = e.currentTarget.getBoundingClientRect();
             onMenu(user.id, { x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 });
           }}
-          className="hit-area absolute bottom-3 end-3 z-10 grid size-10 place-items-center rounded-full bg-black/35 text-white backdrop-blur-sm transition-[background-color,transform] duration-150 hover:bg-black/55 active:scale-[0.92] focus-light"
+          className="hit-area absolute bottom-2.5 end-2.5 z-10 grid size-9 place-items-center rounded-full bg-black/35 text-white backdrop-blur-sm transition-[background-color,transform] duration-150 hover:bg-black/55 active:scale-[0.92] focus-light"
         >
           <MoreHorizontal size={19} />
         </button>

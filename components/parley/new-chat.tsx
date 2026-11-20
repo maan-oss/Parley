@@ -15,7 +15,7 @@ import { isNativeShell } from "@/lib/native/files";
 import { phoneContacts, type PhoneContact } from "@/lib/native/contacts";
 import { rememberGroupKey, sealNewGroup } from "@/lib/e2e/group";
 import { useApp } from "./provider";
-import { Avatar, Button, Empty, IconButton, spring, Tick, useMounted } from "./ui";
+import { Avatar, Button, Empty, IconButton, spring, Tick, useMounted, SUB_HEADER, SUB_TITLE } from "./ui";
 import { SearchField, useDirectory } from "./pickers";
 import { RefusedSheet, type RefusedResult } from "./group-admin";
 import { NewBroadcast } from "./broadcast";
@@ -27,9 +27,9 @@ import { goBack } from "./app-nav";
 
 function header(title: string, backLabel: string, onBack: () => void, right?: React.ReactNode) {
   return (
-    <header className="flex items-center gap-1 ps-1.5 pe-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:gap-2 md:px-6 md:pt-6">
+    <header className={SUB_HEADER}>
       <IconButton label={backLabel} icon={ArrowLeft} mirror tone="ghost" onClick={onBack} />
-      <h1 className="flex-1 text-[20px] font-bold tracking-[-0.01em]">{title}</h1>
+      <h1 className={SUB_TITLE}>{title}</h1>
       {right}
     </header>
   );

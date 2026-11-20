@@ -60,7 +60,7 @@ import { useApp, useCalmMotion, usePrefs } from "./provider";
 import { useBattery } from "./power";
 import { disablePush, enablePush, pushState, type PushState } from "./push";
 import { forgetDevice } from "@/lib/e2e/client";
-import { Avatar, Button, Choices, DUR, Empty, EASE_CSS, Group, IconButton, LockChip, PageTitle, Reveal, Row, SHEET_CARD, Segmented, Sheet, Spinner, Switch, spring, useIsDesktop, useIsSplit, useMounted, usePrefersReducedMotion, useShake, Tick, ConfirmSheet } from "./ui";
+import { Avatar, Button, Choices, DUR, Empty, EASE_CSS, Group, IconButton, LockChip, PageTitle, Reveal, Row, SHEET_CARD, Segmented, Sheet, Spinner, Switch, spring, useIsDesktop, useIsSplit, useMounted, usePrefersReducedMotion, useShake, Tick, ConfirmSheet, SUB_HEADER, SUB_TITLE } from "./ui";
 import { Crumb, ScrollPage } from "./shell";
 import { SECTION_PARENTS, SECTION_TITLES } from "./settings-sections";
 import { PickerSheet, WallpaperSheet, wallpaperName } from "./pickers";
@@ -78,7 +78,7 @@ import { StatusPrivacy, statusAudienceLabel } from "./status-privacy";
 import { ChatBackupPage, ChatBackupRow } from "./chat-backup";
 import { deviceName } from "./device-name";
 import { useI18n, useT } from "./i18n";
-import { LanguageList } from "./language-picker";
+import { LanguageSetting } from "./language-picker";
 import type { MeetProfile } from "@/lib/meet";
 import { goBack } from "./app-nav";
 import { screeningMode, type CallScreening } from "@/lib/call-screening";
@@ -209,7 +209,7 @@ function SettingsHome({ selected }: { selected?: string }) {
   return (
     <>
       {/* The title sits above the list on every size, as the other tabs' titles do; the profile card still comes first. */}
-      <PageTitle title={t("settings.title")} className="md:min-h-[72px] md:pt-4 md:pb-3" />
+      <PageTitle title={t("settings.title")} />
       <ScrollPage>
         {/* Who is signed in, at a glance. Account is its own row below; the QR code beside the name is your own code to
             share, and the camera to scan someone else's (as WhatsApp puts it). */}
@@ -307,7 +307,7 @@ export function SettingsFrame({ children }: { children: ReactNode }) {
     <div className="relative flex min-h-0 min-w-0 flex-1">
       <div
         ref={listRef}
-        className={cn("flex min-h-0 w-full flex-col split:w-[360px] split:shrink-0 split:border-e split:border-foreground/[0.07] lg:w-[400px]", open && !push.both && "max-split:hidden")}
+        className={cn("flex min-h-0 w-full flex-col split:w-(--pane-w,360px) split:shrink-0 split:border-e split:border-foreground/[0.07]", open && !push.both && "max-split:hidden")}
       >
         <SettingsHome selected={section} />
       </div>
@@ -409,10 +409,10 @@ export function SubHeader({ title, back, backLabel, trailing, onBack }: { title:
   const parent = back ? /^\/settings\/([^/?#]+)$/.exec(back)?.[1] : undefined;
   const parentTitle = parent && Object.hasOwn(SECTION_TITLES, parent) ? t(SECTION_TITLES[parent]) : undefined;
   return (
-    <header className="flex min-h-[calc(env(safe-area-inset-top)+62px)] items-center gap-1 ps-1.5 pe-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:min-h-[72px] md:gap-2 md:px-6 md:pt-4 md:pb-3">
+    <header className={SUB_HEADER}>
       <IconButton label={backLabel ?? t("settings.back")} icon={ArrowLeft} mirror tone="ghost" className={back && !parentTitle ? undefined : "split:hidden"} onClick={onBack ?? (() => goBack(router, back ?? "/settings"))} />
       {parent && parentTitle && <Crumb href={`/settings/${parent}`} label={parentTitle} />}
-      <h1 className="min-w-0 flex-1 truncate text-[20px] font-bold tracking-[-0.01em] md:text-[26px] md:leading-[1.2]">{title}</h1>
+      <h1 className={cn(SUB_TITLE, "md:text-[26px] md:leading-none md:tracking-[-0.02em]")}>{title}</h1>
       {trailing}
     </header>
   );
@@ -2477,8 +2477,8 @@ function AppearanceSection() {
           }
         />
       </Group>
-      <Group title={t("common.language")} className="mb-0">
-        <LanguageList />
+      <Group className="mb-0">
+        <LanguageSetting />
       </Group>
     </Pad>
   );

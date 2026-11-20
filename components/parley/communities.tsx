@@ -16,7 +16,7 @@ import { sameDay } from "@/lib/format";
 import { eventPast, eventStart } from "@/lib/events";
 import type { Community, Id } from "@/lib/types";
 import { useApp, useCalmMotion } from "./provider";
-import { Button, Empty, IconButton, Logo, Row, Sheet, Switch, spring, Group as UiGroup, stagger, useFirstShow, Loading, ConfirmSheet, useIsDesktop, usePrefersReducedMotion, Avatar, SHEET_CARD, useNow } from "./ui";
+import { Button, Empty, IconButton, Logo, Row, Sheet, Switch, spring, Group as UiGroup, stagger, useFirstShow, Loading, ConfirmSheet, useIsDesktop, usePrefersReducedMotion, Avatar, SHEET_CARD, useNow, SUB_HEADER, SUB_TITLE, PageTitle } from "./ui";
 import { openAt } from "./reminder-cards";
 import { Column, ScrollPage } from "./shell";
 import { StatusAction, StatusScreen } from "./status-screen";
@@ -209,7 +209,7 @@ export function CommunitiesFrame({ children }: { children: ReactNode }) {
   }, [shown, split, reduce, dir]);
   return (
     <div className="relative flex min-h-0 min-w-0 flex-1">
-      <div ref={listRef} className={cn("min-h-0 min-w-0 flex-col md:flex md:w-[360px] md:flex-none md:shrink-0 md:border-e md:border-foreground/[0.07] lg:w-[380px]", id && !push.both ? "hidden" : "flex flex-1")}>
+      <div ref={listRef} className={cn("min-h-0 min-w-0 flex-col md:flex md:w-(--pane-w,360px) md:flex-none md:shrink-0 md:border-e md:border-foreground/[0.07]", id && !push.both ? "hidden" : "flex flex-1")}>
         <CommunitiesScreen selectedId={id ? decodeURIComponent(id) : undefined} compact={split} />
       </div>
       {push.both && <div ref={shadeRef} aria-hidden className="pointer-events-none absolute inset-0 z-10 bg-black/[0.1] opacity-0" />}
@@ -302,12 +302,14 @@ function CommunitiesScreen({ selectedId, compact }: { selectedId?: string; compa
 
   return (
     <>
-      <header className="flex items-center gap-1 ps-1.5 pe-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:gap-2 md:px-6 md:pt-6">
-        {/* On a computer Communities is on the rail, so its list is a place of its own, with no way back to show. */}
-        <IconButton label={t("common.back")} icon={ArrowLeft} mirror tone="ghost" className="md:hidden" onClick={() => goBack(router, "/chats")} />
-        <h1 className="min-w-0 flex-1 truncate text-[20px] leading-tight font-bold tracking-[-0.01em]">{t("groups.community.title")}</h1>
-        {!empty && <IconButton label={t("groups.community.new")} icon={Plus} tone="glass" size="sm" onClick={() => setCreating(true)} />}
+      {/* On a phone a step in from Chats, with the way back. On a computer Communities is on the rail, a tab of its own, with the
+          same title row as every tab (PageTitle), so its title sits where theirs do. */}
+      <header className={cn(SUB_HEADER, "md:hidden")}>
+        <IconButton label={t("common.back")} icon={ArrowLeft} mirror tone="ghost" onClick={() => goBack(router, "/chats")} />
+        <h1 className={SUB_TITLE}>{t("groups.community.title")}</h1>
+        {!empty && <IconButton label={t("groups.community.new")} icon={Plus} tone="glass" onClick={() => setCreating(true)} />}
       </header>
+      <PageTitle title={t("groups.community.title")} className="hidden md:flex" trailing={!empty ? <IconButton label={t("groups.community.new")} icon={Plus} tone="glass" onClick={() => setCreating(true)} /> : undefined} />
       <ScrollPage>
         {joined.length > 0 && <h3 className="px-4 pt-4 pb-2 text-[12.5px] font-semibold text-muted-foreground md:px-6 md:pt-1">{t("groups.community.yours")}</h3>}
         <div className={cn("grid grid-cols-[minmax(0,1fr)] gap-2 px-4", compact && "gap-0.5 px-2.5")}>
@@ -530,10 +532,10 @@ function CommunityDetail({ id }: { id: string }) {
 
   return (
     <ScrollPage className="pb-10" edge={false}>
-      <header className="flex items-center gap-1 ps-1.5 pe-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:gap-2 md:px-6 md:pt-6">
+      <header className={SUB_HEADER}>
         {/* On a computer the list is beside it, so there is nothing to go back to. */}
         <IconButton label={t("common.back")} icon={ArrowLeft} mirror tone="ghost" className="md:hidden" onClick={() => goBack(router, "/communities")} />
-        <h1 className="flex-1 text-[20px] font-bold tracking-[-0.01em] md:ps-1">{t("groups.community.heading")}</h1>
+        <h1 className={SUB_TITLE}>{t("groups.community.heading")}</h1>
         {admin && <IconButton label={t("groups.community.edit")} icon={Pencil} tone="glass" size="sm" onClick={() => setEditing(true)} />}
       </header>
       <div ref={coverBox} className="px-4 md:px-6">

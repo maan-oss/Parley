@@ -175,7 +175,7 @@ export function CallsScreen() {
         title={t("calls.title")}
         trailing={
           <>
-            <IconButton label={t("calls.header.options")} icon={EllipsisVertical} tone="ghost" size="sm" onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); setHeaderMenu({ x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 }); }} />
+            <IconButton label={t("calls.header.options")} icon={EllipsisVertical} tone="ghost" onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); setHeaderMenu({ x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 }); }} />
             <IconButton label={t("calls.header.newCall")} icon={Plus} tone="glass" onClick={() => setNewCall(true)} />
           </>
         }
@@ -336,7 +336,7 @@ export function CallsScreen() {
     <>
       {split ? (
         <div className="flex min-h-0 min-w-0 flex-1">
-          <div className="flex min-h-0 w-[380px] shrink-0 flex-col border-e border-foreground/[0.07] bg-surface lg:w-[420px]">{log}</div>
+          <div className="flex min-h-0 w-(--pane-w,360px) shrink-0 flex-col border-e border-foreground/[0.07] bg-surface">{log}</div>
           <div className="relative flex min-h-0 min-w-0 flex-1 flex-col">
             <AnimatePresence mode="popLayout" initial={false}>
               <motion.div
@@ -349,7 +349,7 @@ export function CallsScreen() {
               >
                 {info ? (
                   <>
-                    <PageTitle title={t("calls.info.title")} trailing={<IconButton label={t("common.close")} icon={X} tone="ghost" onClick={() => setInfo(null)} />} className="md:px-8" />
+                    <PageTitle title={t("calls.info.title")} trailing={<IconButton label={t("common.close")} icon={X} tone="ghost" onClick={() => setInfo(null)} />} />
                     <div className="min-h-0 flex-1 overflow-y-auto">
                       <div className="mx-auto w-full max-w-[460px] pt-4">
                         <CallInfoBody ids={info} onClose={() => setInfo(null)} onCall={onInfoCall} />
@@ -358,7 +358,7 @@ export function CallsScreen() {
                   </>
                 ) : (
                   <>
-                    <PageTitle title={t("calls.keypad.title")} className="md:px-8" />
+                    <PageTitle title={t("calls.keypad.title")} />
                     <div className="grid min-h-0 flex-1 place-items-center overflow-y-auto pb-10">
                       <KeypadPad listen={!covered} onDial={(id) => void dial(id, "voice")} />
                     </div>

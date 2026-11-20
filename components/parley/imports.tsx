@@ -8,7 +8,7 @@ import { chatDetails, listChats, loadMessages, mediaUrl, subscribeImports, type 
 import { clearImportedMedia, removeImportedChat } from "@/lib/import/vault";
 import { onHandedOver, takeHandedOver } from "@/lib/import/handover";
 import { discardSharedFile, sharedFileOf, type SharedFileInfo } from "@/lib/native/files";
-import { Empty, Group, IconButton, Loading, Row, Sheet, Button } from "./ui";
+import { Empty, Group, IconButton, Loading, Row, Sheet, Button, SUB_HEADER, SUB_TITLE } from "./ui";
 import { ScrollPage } from "./shell";
 import { ImportPanel, useChatImport } from "./import-chats";
 import { ContactsFilePanel } from "./contacts-file";
@@ -88,10 +88,10 @@ export function ImportsScreen() {
 
   return (
     <>
-      <header className="flex items-center gap-1 ps-1.5 pe-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:gap-2 md:px-6 md:pt-6">
+      <header className={SUB_HEADER}>
         <IconButton label={t("common.back")} icon={ArrowLeft} mirror tone="ghost" onClick={() => back(router, "/settings/storage")} />
         <div className="min-w-0 flex-1">
-          <h1 className="truncate text-[20px] leading-tight font-bold tracking-[-0.01em]">{t("settings.import.title")}</h1>
+          <h1 className={SUB_TITLE}>{t("settings.import.title")}</h1>
         </div>
       </header>
       <ScrollPage>
@@ -198,11 +198,11 @@ export function ImportedChatScreen({ id }: { id: string }) {
 
   return (
     <>
-      <header className="flex items-center gap-1 ps-1.5 pe-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:gap-2 md:px-6 md:pt-6">
+      <header className={SUB_HEADER}>
         {/* Beside its list on a computer, the list is the way back. */}
         <IconButton label={t("common.back")} icon={ArrowLeft} mirror tone="ghost" className="split:hidden" onClick={() => back(router)} />
         <div className="min-w-0 flex-1">
-          <h1 dir="auto" className="truncate text-[20px] leading-tight font-bold tracking-[-0.01em]">
+          <h1 dir="auto" className={SUB_TITLE}>
             {chat ? chat.title : t("settings.import.title")}
           </h1>
           {chat && (

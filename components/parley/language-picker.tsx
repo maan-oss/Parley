@@ -5,7 +5,7 @@ import { ChevronDown, Globe, Search, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { LANGUAGES, languageInfo, type Lang } from "@/lib/i18n";
 import { useI18n } from "./i18n";
-import { SectionLabel, Sheet, Tick } from "./ui";
+import { Row, SectionLabel, Sheet, Tick } from "./ui";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 
@@ -176,6 +176,28 @@ export function LanguageList() {
         if (code !== lang) setLang(code);
       }}
     />
+  );
+}
+
+// Appearance's Language: one row with the language in use, which opens the full list in a sheet, rather than sixty-eight
+// languages making the page as long as the list.
+export function LanguageSetting() {
+  const { t, lang, setLang } = useI18n();
+  const [open, setOpen] = useState(false);
+  const current = languageInfo(lang);
+  return (
+    <>
+      <Row icon={Globe} title={t("common.language")} subtitle={current.native} onClick={() => setOpen(true)} />
+      <Sheet open={open} onClose={() => setOpen(false)} title={t("common.language")}>
+        <LanguagePicker
+          value={lang}
+          onPick={(code) => {
+            if (code !== lang) setLang(code);
+            setOpen(false);
+          }}
+        />
+      </Sheet>
+    </>
   );
 }
 

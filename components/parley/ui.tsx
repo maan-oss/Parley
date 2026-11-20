@@ -2035,11 +2035,18 @@ export function Kbd({ children }: { children: ReactNode }) {
 // The title of a top-level screen (Chats, Updates, Calls, Settings). The row is always as tall as its buttons,
 // so a title with none sits at the same height as one with them, and level with the sub-page headers beside it
 // on a computer (a settings section, New chat, Starred).
+// A screen that is a step in from somewhere (a section, starred messages, a new chat): the back arrow, a 20 px title on one
+// line, anything else at the end. Every such header has these exact measures, so going from one to another never moves the
+// arrow or the title. On a computer it lines up with the tabs' own title rows (PageTitle).
+export const SUB_HEADER =
+  "flex min-h-[calc(env(safe-area-inset-top)+62px)] items-center gap-1 ps-1.5 pe-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:min-h-[80px] md:gap-2 md:px-6 md:pt-6 md:pb-4";
+export const SUB_TITLE = "min-w-0 flex-1 truncate text-[20px] leading-[1.25] font-bold tracking-[-0.01em]";
+
 export function PageTitle({ title, trailing, className }: { title: string; trailing?: ReactNode; className?: string }) {
   return (
     <header className={cn("flex min-h-[calc(env(safe-area-inset-top)+66px)] items-center justify-between gap-3 px-4 pt-[calc(env(safe-area-inset-top)+14px)] pb-3 md:min-h-[80px] md:px-6 md:pt-6 md:pb-4", className)}>
-      <h1 className="text-[30px] leading-none font-bold tracking-[-0.02em] md:text-[26px]">{title}</h1>
-      {trailing && <div className="flex items-center gap-3 md:gap-2">{trailing}</div>}
+      <h1 className="min-w-0 truncate text-[30px] leading-none font-bold tracking-[-0.02em] md:text-[26px]">{title}</h1>
+      <div className="flex h-10 shrink-0 items-center gap-3 md:gap-2">{trailing}</div>
     </header>
   );
 }

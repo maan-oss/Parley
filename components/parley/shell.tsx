@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useAppRouter, useInPlaceLinks } from "./app-nav";
 import { AnimatePresence, MotionConfig, useMotionValue } from "motion/react";
 import * as motion from "motion/react-m";
-import { memo, useCallback, useEffect, useEffectEvent, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
+import { memo, useCallback, useEffect, useEffectEvent, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject, type CSSProperties } from "react";
 import { Bug, ChevronRight, MessageCircle, Phone, Search, Settings } from "lucide-react";
 import { InsecureBar } from "./insecure-bar";
 import { ChannelsGlyph, ChannelsGlyphSolid, CommunitiesGlyph, CommunitiesGlyphSolid, ConnectGlyph, ConnectGlyphSolid, NAV_ICON, UpdatesGlyph, UpdatesGlyphSolid, type Glyph } from "./nav-glyphs";
@@ -22,7 +22,7 @@ import { Tooltip } from "./tooltip";
 import { isQuiet } from "@/lib/requests";
 import { popSpring } from "./motion";
 import { springCss } from "./spring-css";
-import { setListHidden } from "./list-layout";
+import { setListHidden, useListWidth } from "./list-layout";
 import type { Chat, Id, State } from "@/lib/types";
 import type { WaitingMessage } from "./waiting-sheet";
 import type { Key, Translate } from "@/lib/i18n";
@@ -130,6 +130,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const fullScreen = pathname.startsWith("/call/") || pathname.startsWith("/group-call/") || pathname.startsWith("/call-room/") || pathname === "/setup";
   const needsSetup = state.onboarding === "pending" && confirmed && !fullScreen;
   const mainRef = useRef<HTMLElement>(null);
+  const paneWidth = useListWidth();
   usePageTransition(pathname, mainRef);
   // Links inside the chats area move in place; without a network, a tab opens from this device (app-nav.ts).
   useInPlaceLinks();
@@ -210,7 +211,9 @@ export function AppShell({ children }: { children: ReactNode }) {
         <UpdateBar />
         <div className="flex min-h-0 w-full flex-1 overflow-hidden">
           <Rail pathname={pathname} onSearch={openPalette} />
-          <main ref={mainRef} className="relative flex min-h-0 min-w-0 flex-1 flex-col">
+          {/* Every area's list on a computer (chats, calls, channels, communities, settings) is the chat list's width, so the
+              list's edge and its title stay in one place from tab to tab. */}
+          <main ref={mainRef} className="relative flex min-h-0 min-w-0 flex-1 flex-col" style={{ "--pane-w": `${paneWidth}px` } as CSSProperties}>
             <CallMini />
             <GroupCallMini />
             {children}
@@ -1004,7 +1007,8 @@ export function Column({ children }: { children: ReactNode }) {
 // A page that lays itself out across a computer's window (grids of cards rather than one phone-wide column): a phone's column
 // below `split`, and up to a wide desk above it.
 export function Wide({ children }: { children: ReactNode }) {
-  return <div className="mx-auto flex min-h-0 w-full max-w-[760px] flex-1 flex-col split:max-w-[960px]">{children}</div>;
+  // From `split` up it sits at the start of the window, as every tab's list does, so a tab's title is where the others' are.
+  return <div className="mx-auto flex min-h-0 w-full max-w-[760px] flex-1 flex-col split:mx-0 split:max-w-[992px]">{children}</div>;
 }
 
 // Where a page sits, on a computer: the place it was opened from, as a link, before its own title ("Updates › Archive"). A phone

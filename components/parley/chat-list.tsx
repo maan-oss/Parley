@@ -38,7 +38,7 @@ import type { TypingKind } from "@/lib/protocol";
 import { useApp, useCalmMotion, useOutbox, useTyping, type Outgoing } from "./provider";
 import { openChatWithFlight } from "./chat-morph";
 import { swallowNextClick } from "@/lib/swallow-click";
-import { fadeFast, ActionMenu, Avatar, Button, Empty, IconButton, PageTitle, Tick, Ticks, VideoNoteIcon, ViewOnceIcon, spring, useIsDesktop, useNow, useReduceMotion, type MenuItem, stagger, useFirstShow, ConfirmSheet, PopBadge } from "./ui";
+import { fadeFast, ActionMenu, Avatar, Button, Empty, IconButton, PageTitle, Tick, Ticks, VideoNoteIcon, ViewOnceIcon, spring, useIsDesktop, useNow, useReduceMotion, type MenuItem, stagger, useFirstShow, ConfirmSheet, PopBadge, SUB_HEADER, SUB_TITLE } from "./ui";
 import { SPLIT_QUERY } from "@/lib/viewport";
 import { ActivityMark, activityLine, placeLabel } from "./activity";
 import { locationPin, isDefaultPlace, usePlaceName } from "./place-name";
@@ -214,6 +214,16 @@ const SWIPE_W = 76;
 const START_ACTIONS = 2;
 const END_ACTIONS = 3;
 
+// How many of the six columns a shortcut tile takes, so rows are always full: three to a row (2), two to a row (3) or the
+// whole row (6). Five are three and then two.
+function tileSpan(count: number, index: number): 2 | 3 | 6 {
+  if (count === 1) return 6;
+  if (count === 2 || count === 4) return 3;
+  if (count % 3 === 2 && index >= count - 2) return 3;
+  if (count % 3 === 1 && index >= count - 4) return 3;
+  return 2;
+}
+
 export function ChatList({ className, selectedId }: { className?: string; selectedId?: string }) {
   const { state: liveState, act, toast, listView, setListView, lockedOpen, setLockedOpen, markRead } = useApp();
   // The list follows the app a moment behind, in a render of its own that gives way to taps and keys: sending a message
@@ -309,9 +319,9 @@ export function ChatList({ className, selectedId }: { className?: string; select
       {format.number(n)}
     </span>
   );
-  const shortcuts: { key: string; icon: Glyph | LucideIcon; label: string; ariaLabel?: string; onClick: () => void; badge?: ReactNode; urgent?: boolean }[] = [
+  const shortcuts: { key: string; icon: Glyph | LucideIcon; label: string; short?: string; ariaLabel?: string; onClick: () => void; badge?: ReactNode; urgent?: boolean }[] = [
     ...(showRequestsRow
-      ? [{ key: "requests", icon: MessageCircleQuestion, label: t("chats.requests.title"), ariaLabel: t("chats.requests.row", { count: requests.length }), onClick: () => setListView("requests"), urgent: true, badge: <span data-requests-count className="contents">{count(requests.length, true)}</span> }]
+      ? [{ key: "requests", icon: MessageCircleQuestion, label: t("chats.requests.title"), short: t("meet.people.requests"), ariaLabel: t("chats.requests.row", { count: requests.length }), onClick: () => setListView("requests"), urgent: true, badge: <span data-requests-count className="contents">{count(requests.length, true)}</span> }]
       : []),
     ...(showLockedRow
       ? [{ key: "locked", icon: Lock, label: t("chats.locked"), ariaLabel: lockedUnread ? t("chats.lockedNew") : t("chats.locked"), onClick: () => (lockedOpen ? setListView("locked") : openLocked.ask()), urgent: lockedUnread, badge: lockedUnread ? <span className="size-2.5 shrink-0 rounded-full bg-(--fresh)" aria-hidden /> : undefined }]
@@ -687,16 +697,15 @@ export function ChatList({ className, selectedId }: { className?: string; select
   return (
     <aside className={cn("relative flex min-h-0 flex-col", className)} aria-label={t("chats.title")}>
       {selecting ? (
-        <header className="flex min-h-[calc(env(safe-area-inset-top)+66px)] items-center gap-3 px-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:min-h-[80px] md:px-5 md:pt-6 md:pb-4">
+        <header className={SUB_HEADER}>
           <IconButton label={t("chats.select.cancel")} icon={X} tone="ghost" onClick={exitSelect} />
-          <h1 className="min-w-0 flex-1 truncate text-[20px] font-bold tracking-[-0.01em]" aria-live="polite">
+          <h1 className={SUB_TITLE} aria-live="polite">
             {t("chats.select.count", { count: pickedChats.length })}
           </h1>
           {desktop && <SelectHeaderActions chats={pickedChats} onExit={exitSelect} onDelete={askDeleteSelected} />}
         </header>
       ) : view === "chats" ? (
         <PageTitle
-          className="md:min-h-[68px] md:px-4 md:pt-4 md:pb-2.5"
           title={t("chats.title")}
           trailing={
             <>
@@ -707,9 +716,9 @@ export function ChatList({ className, selectedId }: { className?: string; select
         />
       ) : (
         // Archived and Locked chats are a step in from Chats, with a way back, like a settings page.
-        <header className="flex items-center gap-1 ps-1.5 pe-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:gap-2 md:px-4 md:pt-6 md:pb-4">
+        <header className={SUB_HEADER}>
           <IconButton label={t("chats.backToChats")} icon={ArrowLeft} mirror tone="ghost" onClick={() => setListView("chats")} />
-          <h1 className="min-w-0 flex-1 truncate text-[20px] font-bold tracking-[-0.01em]">{view === "archived" ? t("chats.archived") : view === "requests" ? t("chats.requests.title") : t("chats.locked")}</h1>
+          <h1 className={SUB_TITLE}>{view === "archived" ? t("chats.archived") : view === "requests" ? t("chats.requests.title") : t("chats.locked")}</h1>
           {view === "locked" && (
             <IconButton
               label={t("chats.lockAgain")}
@@ -740,7 +749,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
       )}
       {/* The search sits close under the title, with room under it, so the first row's highlight (Locked chats, Communities,
           a chat) never touches it. */}
-      <div className="px-4 pb-2.5">
+      <div className="px-4 pb-2.5 md:px-6">
         <label data-search-field className="search-field flex h-11 items-center gap-2.5 rounded-full px-4">
           <Search size={17} className="shrink-0 text-muted-foreground" />
           <input
@@ -804,7 +813,9 @@ export function ChatList({ className, selectedId }: { className?: string; select
         <AnimatePresence initial={false}>
           {shelfOpen && shortcuts.length > 0 && (
             <motion.div key="shelf" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={spring} className="overflow-hidden">
-              <div data-shortcuts className="grid grid-cols-2 gap-2 px-4 pt-1.5 pb-0.5 md:px-3">
+              {/* Never an odd one out: three to a row (a compact tile, its icon over its name) when there are three or more, two
+                  to a row when there are two or four, and five as three and two. */}
+              <div data-shortcuts className="grid grid-cols-6 gap-2 px-4 pt-1.5 pb-0.5 md:px-6">
                 <AnimatePresence initial={false} mode="popLayout">
                   {shortcuts.map((s, i) => (
                     <motion.button
@@ -819,17 +830,18 @@ export function ChatList({ className, selectedId }: { className?: string; select
                       aria-label={s.ariaLabel}
                       data-shortcut={s.key}
                       className={cn(
-                        "glass flex h-[52px] min-w-0 items-center gap-2 rounded-[18px] ps-2 pe-2.5 text-start transition-[background-color,transform] duration-150 hover:bg-foreground/[0.03] active:scale-[0.97]",
-                        // An odd one out at the end takes the whole row, so the grid never ends on a half.
-                        shortcuts.length % 2 === 1 && i === shortcuts.length - 1 && "col-span-2",
+                        "glass relative min-w-0 rounded-[18px] transition-[background-color,transform] duration-150 hover:bg-foreground/[0.03] active:scale-[0.97]",
+                        tileSpan(shortcuts.length, i) === 2
+                          ? "col-span-2 flex h-[76px] flex-col items-center justify-center gap-1.5 px-1.5 text-center"
+                          : cn("flex h-[52px] items-center gap-2 ps-2 pe-2.5 text-start", tileSpan(shortcuts.length, i) === 3 ? "col-span-3" : "col-span-6"),
                       )}
                     >
                       <span className={cn("grid size-8 shrink-0 place-items-center rounded-[11px]", s.urgent ? "metal" : "bg-foreground/[0.06] text-foreground/75")}>
                         <s.icon size={18} strokeWidth={1.8} />
                       </span>
                       {/* A long name takes a second line rather than losing its end; a word is only broken where it could never fit. */}
-                      <span className="line-clamp-2 min-w-0 flex-1 text-[14px] leading-[1.2] font-medium tracking-[-0.01em] wrap-break-word hyphens-auto max-[380px]:text-[13.5px]">{s.label}</span>
-                      {s.badge}
+                      <span className={cn("min-w-0 font-medium tracking-[-0.01em] wrap-break-word hyphens-auto", tileSpan(shortcuts.length, i) === 2 ? "line-clamp-1 w-full text-[12.5px] leading-[1.2]" : "line-clamp-2 flex-1 text-[14px] leading-[1.2] max-[380px]:text-[13.5px]")}>{tileSpan(shortcuts.length, i) === 2 ? (s.short ?? s.label) : s.label}</span>
+                      {tileSpan(shortcuts.length, i) === 2 ? s.badge && <span className="absolute end-2 top-2">{s.badge}</span> : s.badge}
                     </motion.button>
                   ))}
                 </AnimatePresence>
@@ -842,7 +854,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
           <div
             ref={filterRow}
             data-chat-filters
-            className="no-scrollbar edge-fade relative flex gap-2 overflow-x-auto px-4 pe-8 pt-3 pb-5 md:cursor-grab md:px-5 md:pe-8"
+            className="no-scrollbar edge-fade relative flex gap-2 overflow-x-auto px-4 pe-8 pt-3 pb-5 md:cursor-grab md:px-6 md:pe-8"
             role="tablist"
             aria-label={t("chats.filter.label")}
             // One stop in the tab order; the arrow keys move between the filters, as in any tab list.
@@ -910,7 +922,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
         )}
 
         {shortcutChats.length > 0 && view === "chats" && !searching && (
-          <div ref={shortcutRowRef} className="no-scrollbar edge-fade flex gap-4 overflow-x-auto px-4 pe-8 pt-1 pb-3 md:cursor-grab md:px-5 md:pe-8" aria-label={t("chats.shortcut.list")}>
+          <div ref={shortcutRowRef} className="no-scrollbar edge-fade flex gap-4 overflow-x-auto px-4 pe-8 pt-1 pb-3 md:cursor-grab md:px-6 md:pe-8" aria-label={t("chats.shortcut.list")}>
             {shortcutChats.map((c, i) => (
               <motion.button
                 key={c.id}
@@ -960,7 +972,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
                   <Link
                     href={`/chats/${hit.chat.id}`}
                     data-row=""
-                    className="focus-inset flex items-center gap-3.5 px-4 py-3 outline-none transition-colors duration-150 hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.06] active:bg-foreground/[0.05] md:mx-2 md:rounded-2xl md:px-3 md:py-2.5"
+                    className="focus-inset flex items-center gap-3.5 px-4 py-3 outline-none transition-colors duration-150 hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.06] active:bg-foreground/[0.05] md:mx-3 md:rounded-2xl md:px-3 md:py-2.5"
                   >
                     <Avatar name={hit.chat.name} hue={hit.chat.hue} photo={hit.chat.photo} size={desktop ? 46 : 52} />
                     <span className="min-w-0 flex-1">
@@ -1218,7 +1230,7 @@ function RequestRow({ chat, selected, desktop, now, onMenu }: { chat: Chat; sele
   };
   return (
     <div className="group relative">
-      {selected && desktop && <motion.span layoutId="row-active" className="glass absolute inset-x-2 inset-y-0 rounded-2xl" transition={spring} />}
+      {selected && desktop && <motion.span layoutId="row-active" className="glass absolute inset-x-3 inset-y-0 rounded-2xl" transition={spring} />}
       <Link
         href={`/chats/${chat.id}`}
         prefetch={false}
@@ -1255,7 +1267,7 @@ function RequestRow({ chat, selected, desktop, now, onMenu }: { chat: Chat; sele
           markRead(chat.id);
         }}
         className={cn(
-          "focus-inset relative flex items-center gap-3.5 px-4 py-3 outline-none select-none [-webkit-touch-callout:none] transition-colors duration-150 md:mx-2 md:rounded-2xl md:px-3 md:py-2.5",
+          "focus-inset relative flex items-center gap-3.5 px-4 py-3 outline-none select-none [-webkit-touch-callout:none] transition-colors duration-150 md:mx-3 md:rounded-2xl md:px-3 md:py-2.5",
           !selected && "md:hover:bg-foreground/[0.04]",
           "focus-visible:bg-foreground/[0.06] active:bg-foreground/[0.05] md:active:bg-transparent",
         )}
@@ -1334,7 +1346,7 @@ function MessageHitRow({ hit, query, desktop }: { hit: MessageHit; query: string
       href={`/chats/${chat.id}#m-${m.id}`}
       prefetch={false}
       data-row=""
-      className="focus-inset flex items-center gap-3.5 px-4 py-3 outline-none transition-colors duration-150 hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.06] active:bg-foreground/[0.05] md:mx-2 md:rounded-2xl md:px-3 md:py-2.5"
+      className="focus-inset flex items-center gap-3.5 px-4 py-3 outline-none transition-colors duration-150 hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.06] active:bg-foreground/[0.05] md:mx-3 md:rounded-2xl md:px-3 md:py-2.5"
     >
       <Avatar name={chat.name} hue={chat.hue} photo={chat.photo} size={desktop ? 46 : 52} />
       <span className="min-w-0 flex-1">
@@ -1629,7 +1641,7 @@ function ChatRowView({
         onDragEnd={onDragEnd}
         className="group relative md:bg-transparent"
       >
-        {selected && desktop && <motion.span layoutId="row-active" className="glass absolute inset-x-2 inset-y-0 rounded-2xl" transition={spring} />}
+        {selected && desktop && <motion.span layoutId="row-active" className="glass absolute inset-x-3 inset-y-0 rounded-2xl" transition={spring} />}
         <Link
           href={`/chats/${chat.id}`}
           prefetch={false}
@@ -1670,7 +1682,7 @@ function ChatRowView({
           className={cn(
             // A row on a phone: the picture on the screen's 16px column, the words a step from it and sitting a little high
             // against it (the name near the picture's top, the last message under it), as a phone's list reads.
-            "relative flex items-center gap-3 px-4 py-2.5 outline-none select-none [-webkit-touch-callout:none] transition-colors duration-150 md:gap-3.5 md:px-4 md:py-2.5",
+            "relative flex items-center gap-3 px-4 py-2.5 outline-none select-none [-webkit-touch-callout:none] transition-colors duration-150 md:gap-3.5 md:px-6 md:py-2.5",
             !selected && "md:hover:bg-foreground/[0.04]",
             "focus-inset focus-visible:bg-foreground/[0.06] active:bg-foreground/[0.05] md:active:bg-transparent",
           )}

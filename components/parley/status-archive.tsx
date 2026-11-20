@@ -10,7 +10,7 @@ import { isLightStatus, statusBackground } from "@/lib/look";
 import { isLive } from "@/lib/status";
 import { archiveSnapshot, archiveSwitchSnapshot, archivedPicture, fileUrl, removeArchived, serverArchive, subscribeArchive, subscribeArchiveSwitch, type ArchivedUpdate } from "@/lib/status-archive";
 import { useApp } from "./provider";
-import { Button, Empty, IconButton, Sheet, fade, fadeFast, spring, stagger, useFirstShow, useLayer } from "./ui";
+import { Button, Empty, IconButton, Sheet, fade, fadeFast, spring, stagger, useFirstShow, useLayer, SUB_HEADER } from "./ui";
 import { Crumb, ScrollPage } from "./shell";
 import { ClosePill, CloseMark, StatusWords, UpdateThumb, WaveBars } from "./status-bits";
 import { describeStatus } from "./status-strip";
@@ -61,12 +61,12 @@ export function StatusArchiveScreen() {
 
   return (
     <>
-      <header className="flex items-center gap-1 ps-1.5 pe-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:gap-2 md:px-6 md:pt-6">
+      <header className={SUB_HEADER}>
         <IconButton label={t("common.back")} icon={ArrowLeft} mirror tone="ghost" className="split:hidden" onClick={back} />
         <div className="min-w-0 flex-1">
           <div className="flex min-w-0 items-center gap-1.5">
             <Crumb href="/updates" label={t("chats.nav.updates")} />
-            <h1 className="truncate text-[20px] leading-tight font-bold tracking-[-0.01em] split:text-[26px] split:leading-[1.2]">{t("status.archive.title")}</h1>
+            <h1 className="truncate text-[20px] leading-[1.25] font-bold tracking-[-0.01em] split:text-[26px] split:leading-none">{t("status.archive.title")}</h1>
           </div>
           <p className="flex items-center gap-1 truncate text-[13px] text-muted-foreground split:mt-1.5">
             <Smartphone size={13} strokeWidth={2} aria-hidden className="shrink-0" />

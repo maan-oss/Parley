@@ -11,7 +11,7 @@ import { cn } from "@/lib/cn";
 import type { ChannelInfo, ChannelOverview, FollowedChannel } from "@/lib/channel";
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
-import { Button, IconButton, PageTitle, SectionLabel } from "./ui";
+import { Button, IconButton, PageTitle, SectionLabel, SUB_HEADER, SUB_TITLE } from "./ui";
 import { useAppRouter, goBack } from "./app-nav";
 import { SearchField } from "./pickers";
 import { ChannelAvatar } from "./channel-parts";
@@ -162,10 +162,10 @@ export function ChannelList({ selectedId }: { selectedId?: string }) {
       {/* On a phone Channels opens from a row in Chats, so it has the way back and the small title that Communities has, and
           a new channel is the + beside it. On a computer it is one of the rail's tabs, with the same title row as Chats,
           Updates, People and Calls. */}
-      <header className="flex items-center gap-1 ps-1.5 pe-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:hidden">
+      <header className={cn(SUB_HEADER, "md:hidden")}>
         <IconButton label={t("common.back")} icon={ArrowLeft} mirror tone="ghost" onClick={() => goBack(router, "/chats")} />
-        <h1 className="min-w-0 flex-1 truncate text-[20px] leading-tight font-bold tracking-[-0.01em]">{t("channels.title")}</h1>
-        {!off && <IconButton label={t("channels.create")} icon={Plus} tone="glass" size="sm" onClick={openCreate} />}
+        <h1 className={SUB_TITLE}>{t("channels.title")}</h1>
+        {!off && <IconButton label={t("channels.create")} icon={Plus} tone="glass" onClick={openCreate} />}
       </header>
       {/* A computer's title row has the + as Communities' does, rather than a wide button over the list. */}
       <PageTitle title={t("channels.title")} className="hidden md:flex" trailing={!off ? <IconButton label={t("channels.create")} icon={Plus} tone="glass" onClick={openCreate} /> : undefined} />

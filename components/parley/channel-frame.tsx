@@ -72,7 +72,7 @@ export function ChannelsFrame({ children }: { children: ReactNode }) {
   return (
     <ChannelsContext.Provider value={context}>
       <div className="relative flex min-h-0 min-w-0 flex-1">
-        <div ref={listRef} className={cn("min-h-0 min-w-0 flex-col md:flex md:w-[360px] md:flex-none md:shrink-0 md:border-e md:border-foreground/[0.07] lg:w-[380px]", selectedId && !push.both ? "hidden" : "flex flex-1")}>
+        <div ref={listRef} className={cn("min-h-0 min-w-0 flex-col md:flex md:w-(--pane-w,360px) md:flex-none md:shrink-0 md:border-e md:border-foreground/[0.07]", selectedId && !push.both ? "hidden" : "flex flex-1")}>
           <ChannelList selectedId={selectedId} />
         </div>
         {push.both && <div ref={shadeRef} aria-hidden className="pointer-events-none absolute inset-0 z-10 bg-black/[0.1] opacity-0" />}
