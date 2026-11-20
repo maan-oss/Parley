@@ -1376,7 +1376,8 @@ function SheetPanel({
     bg.style.pointerEvents = "none";
     const quiet = motionReduced();
     const iosOut = "cubic-bezier(0.32, 0.72, 0, 1)";
-    bg.animate([{ opacity: 1 }, { opacity: 0 }], { duration: quiet ? 120 : 220, easing: "ease-out", fill: "forwards" });
+    // From however far a pull down has already lifted the shade.
+    bg.animate([{ opacity: getComputedStyle(bg).opacity }, { opacity: 0 }], { duration: quiet ? 120 : 220, easing: "ease-out", fill: "forwards" });
     const run = quiet
       ? el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, easing: "ease-out", fill: "forwards" })
       : desktop
@@ -1384,6 +1385,16 @@ function SheetPanel({
         : el.animate([{ transform: `translateY(${y.get()}px)` }, { transform: "translateY(100%)" }], { duration: 280, easing: iosOut, fill: "forwards" });
     void run.finished.catch(() => {}).then(() => safeToRemove?.());
   }, [present, safeToRemove, desktop, y]);
+
+  // Pulled down, the screen behind brightens as the sheet goes, as on an iPhone: the shade follows the sheet's place.
+  useEffect(() => {
+    if (desktop) return;
+    return y.on("change", (v) => {
+      const bg = shade.current;
+      const h = panel.current?.offsetHeight ?? 0;
+      if (bg && h) bg.style.opacity = String(1 - Math.min(1, Math.max(0, v / h)) * 0.85);
+    });
+  }, [desktop, y]);
 
   // Only the handle and the title start a drag, so the sheet's own lists still scroll with a finger.
   const grab = (e: ReactPointerEvent<HTMLDivElement>) => {
@@ -1410,8 +1421,12 @@ function SheetPanel({
         drag={desktop ? false : "y"}
         dragControls={drag}
         dragListener={false}
+        // As an iPhone's sheet: it follows the finger down one for one, gives only a little upwards, and if let go short of
+        // closing, settles back without a bounce.
         dragConstraints={{ top: 0, bottom: 0 }}
-        dragElastic={{ top: 0, bottom: 0.7 }}
+        dragElastic={{ top: 0.06, bottom: 1 }}
+        dragMomentum={false}
+        dragTransition={{ bounceStiffness: 420, bounceDamping: 40 }}
         onDragEnd={(_, info) => {
           if (info.offset.y > 100 || info.velocity.y > 600) onClose();
         }}
@@ -1836,9 +1851,9 @@ export function Row({
   ) : null;
   const chevronEnd = chevron && (href || onClick) && !trailing ? <ChevronRight size={18} aria-hidden className="-me-1 shrink-0 text-muted-foreground/60 rtl:-scale-x-100" /> : null;
   const base = cn(
-    "group focus-inset flex min-h-[60px] w-full items-center gap-3.5 px-4 py-3 text-start transition-[background-color,transform] duration-fast hover:bg-foreground/[0.04] active:bg-foreground/[0.07] md:min-h-[56px] md:py-2.5",
-    // A row that flips a switch does not shrink when pressed: only the switch changes, as on iOS.
-    !trailing && "active:scale-[0.98]",
+    // As a row of an iPhone's list: a press lights it at once (no shrinking inside its card), and letting go fades the light
+    // out a little slower; a pointer over it lights it gently.
+    "group focus-inset flex min-h-[60px] w-full items-center gap-3.5 px-4 py-3 text-start transition-[background-color] duration-[260ms] ease-out hover:bg-foreground/[0.04] hover:duration-100 active:bg-foreground/[0.08] active:duration-0 md:min-h-[56px] md:py-2.5",
     active && "bg-foreground/[0.06] hover:bg-foreground/[0.06]",
     className,
   );
@@ -1854,7 +1869,7 @@ export function Row({
   if (onClick && trailing) {
     // The row's action is a button of its own, beside its control, so the control is not nested inside a button.
     return (
-      <div className={cn("group flex w-full items-center pe-4 transition-colors duration-fast hover:bg-foreground/[0.04] active:bg-foreground/[0.07]", active && "bg-foreground/[0.06] hover:bg-foreground/[0.06]", className)}>
+      <div className={cn("group flex w-full items-center pe-4 transition-colors duration-[260ms] ease-out hover:bg-foreground/[0.04] hover:duration-100 active:bg-foreground/[0.08] active:duration-0", active && "bg-foreground/[0.06] hover:bg-foreground/[0.06]", className)}>
         <button type="button" onClick={onClick} className="focus-inset flex min-h-[60px] min-w-0 flex-1 items-center gap-3.5 ps-4 py-3 text-start md:min-h-[56px] md:py-2.5">
           {main}
         </button>

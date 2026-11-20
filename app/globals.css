@@ -1824,6 +1824,38 @@ html[data-reduce-motion="true"] [role="alert"] {
     var(--ease-out), var(--ease-out), var(--ease-out), var(--ease-out), cubic-bezier(0.2, 0, 0, 1);
 }
 
+/* Parley handles like an app, not a page. Dragging across a list, a card, a bar or a button never paints its words as a
+   selection, and never lifts a link or a picture out of the window as a browser does (a ghost of it under the pointer);
+   a press and hold on a phone opens Parley's own menu, not the browser's link preview. What is there to be read and
+   copied stays selectable: messages (select-text), fields, and anything a screen marks so. All with no specificity, so
+   any class on an element still wins. */
+:where(a, button, label, nav, header, li, summary, [role="button"], [role="tab"], [role="menuitem"], [role="option"], [role="switch"], [role="radio"], [role="slider"], .glass, .glass-strong, .menu-surface):where(:not(.select-text, .select-text *, [contenteditable="true"], [contenteditable="true"] *)) {
+  -webkit-user-select: none;
+  user-select: none;
+}
+:where(a, img):where(:not([draggable="true"])) {
+  -webkit-user-drag: none;
+}
+:where(a):where(:not(.select-text a)) {
+  -webkit-touch-callout: none;
+}
+
+/* A card that opens something rises to meet the pointer, as a card does under an iPad's pointer: a lift of a couple of
+   pixels and a deeper shadow, and a press sets it back down as it gives (the press rule above runs both on the same
+   curves). Only cards (the rounded glass tiles and panels that are themselves a button or a link; never a pill, a chip or
+   a round button, which only light up), and only with a mouse or a trackpad: a finger has nothing to hover. */
+@media (hover: hover) and (pointer: fine) {
+  :is(a, button, [role="button"]):is(.glass, .glass-strong, .bg-card):is([class*="rounded-[18px]"], [class*="rounded-[20px]"], [class*="rounded-[22px]"], [class*="rounded-[24px]"], [class*="rounded-[26px]"])[class*="active:scale-"]:not(:disabled, [aria-disabled="true"]):hover {
+    translate: 0 -2px;
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / 0.06),
+      0 22px 44px -18px var(--glass-shadow);
+  }
+  :is(a, button, [role="button"]):is(.glass, .glass-strong, .bg-card):is([class*="rounded-[18px]"], [class*="rounded-[20px]"], [class*="rounded-[22px]"], [class*="rounded-[24px]"], [class*="rounded-[26px]"])[class*="active:scale-"]:not(:disabled, [aria-disabled="true"]):hover:active {
+    translate: 0 0;
+  }
+}
+
 /* A step-in screen's bar on a phone, as an iPhone's navigation bar: the back chevron at the start, the title (and the line
    under it, when there is one) in the middle of the bar whatever sits at either end, and the bar's buttons at the end. The
    title block is taken out of the row and centred across the whole bar; it keeps its place in the vertical middle of the
